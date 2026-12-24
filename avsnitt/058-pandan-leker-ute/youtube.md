@@ -1,9 +1,10 @@
 # YouTube – Avsnitt 058 Pandan leker ute
 
-**Uppladdad 2026-12-01, schemalagd 9 dec 2026 12:00:** https://youtu.be/5rRZAtm72b0
-Satt till **Privat** 2026-12-08 (schemat borttaget), i väntan på en putsad omrendering.
+**Schemalagd på YouTube 14 jan 2027 kl. 12:00:** https://youtu.be/dJPSO4k-Q-o (uppladdad 2026-12-24, med svenska undertexter).
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-058.mp4` (6:04,9, v2 slutrenderad i molnet 8 dec, efter feedbacken, `film/satt-ihop.sh`; v1 i iCloud som `avsnitt-058-v1.mp4`). **v2 måste laddas upp som ny video** (en publicerad video kan inte få ny fil); den gamla (5rRZAtm72b0) är privat. Undertexter: `film/avsnitt-058.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "5 min"; B-bild `thumbnail/miniatyr-strimma-b.png`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
+Första versionen (https://youtu.be/5rRZAtm72b0) är **Privat** sedan 2026-12-08 och ersätts av den nya.
+
+Kanal: **lilla kritan**. Fil: `film/avsnitt-058.mp4` (6:04,9, slutversion 23 dec, godkänd av Sanna, `film/satt-ihop.sh`; v1 i iCloud som `avsnitt-058-v1.mp4`). Undertexter: `film/avsnitt-058.sv.srt` (Malins exakta repliker). Miniatyr: `thumbnail/miniatyr-strimma.png` (färgstrimman, "6 min"; B-bild `thumbnail/miniatyr-strimma-b.png`, utan text `thumbnail/miniatyr-utan-text.png`). Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång, som 020 Grisen badar: Malin berättar och pandan svarar med ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

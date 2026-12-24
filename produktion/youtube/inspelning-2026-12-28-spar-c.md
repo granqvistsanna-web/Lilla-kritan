@@ -2,6 +2,14 @@
 
 ElevenLabs-krediterna är slut och kommer tillbaka **28 december ca 16.07**. Sanna vill vänta till dess (24/12: *"Wait until the 28th"*). Manusen är godkända (24/12: *"Yes, record them"*). Serienamn, avsnittstitlar och YouTube-texter är **inte** beslutade.
 
+**Snabbare rendering av 104 och 106 (24/12): sätt `NALLE=fframes` först i steg 4.**
+
+- Kommandot: `NALLE=fframes A=104 SPR=de bash verktyg/rendera-plats.sh bash produktion/kritans-resa/nalle-flow/bygg-en.sh`. Hela 104 engelska tog ca 14,5 min i stället för ca 37, och varje ruta är jämförd med den gamla vägen.
+- **106:** samma sak med `A=106`. Svenska 106 är renderad på prov i den nya vägen: alla 8 093 rutor stämmer med den godkända filmen. Med ett annat språks tider är 106 inte provad (det kräver inspelningen), så titta extra på den första.
+- **Om något går fel:** ta bort `NALLE=fframes` och sätt `EN_KONTEXT=1` i stället. Då körs den gamla vägen med nallen i Python. Utan `EN_KONTEXT=1` kan enstaka rutor bli trasiga, som i den gamla engelska 104.
+- Kör du i kopian `~/.cache/lk-resa-sprak`: kopiera också in `nalle-flow/nalle-tabell.py`, `nalle-flow/fika/src/main.rs`, `savann-prov/fframes/src/{lib,nalle_bild,nalle_flow}.rs`, `stopp/src/main.rs` och `utsidan/src/{main,lib}.rs`, efter `till-head.sh`.
+- Ha en stark laddare i (65 W räckte, 45 W gjorde det inte). På tomt batteri somnar datorn mitt i renderingen.
+
 Allt utom rösten är förberett och provat. Ta filmerna i den här ordningen, en i taget.
 
 | # | Film | Manus | Rader | Tecken | Röst | Kort |

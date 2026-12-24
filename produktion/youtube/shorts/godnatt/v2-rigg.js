@@ -5,8 +5,9 @@
 //   const g = L.figur(x, y, skala, parent)        fötterna i (x, y)
 //   L.rita(g, ansikte, pose)                      ansikte = L.blanda('neutral', 'somnig', k) …, pose = L.blandaPose(…)
 //   L.skakaHuvud(f, p, tl) / L.nicka(f, p, tl) / L.vila(f, p, t) → [f, p] (skakar på huvudet / nickar / ser sig omkring medan den väntar), L.ROR.klappa(t) …, L.param(namn), L.FOTTER, L.RIGG, L.POSE0, L.NEUTRAL
-async function v2rigg(mapp) {
-  const bas = `/assets/karaktarer/${mapp}/premium/`, rader = (await (await fetch(bas + 'uttryck.html')).text()).split('\n');
+// under: figurens undermapp, 'premium-v3' för det släta lejonet
+async function v2rigg(mapp, under = 'premium') {
+  const bas = `/assets/karaktarer/${mapp}/${under}/`, rader = (await (await fetch(bas + 'uttryck.html')).text()).split('\n');
   // från "const RIGG", eller "const GOM" när den står före (kons armar som göms bakom kroppen)
   const a = rader.findIndex(r => r.startsWith('const RIGG') || r.startsWith('const GOM')), r0 = rader.findIndex(r => r.startsWith('const ROR ='));
   const b = rader.findIndex((r, i) => i > r0 && r.startsWith('};')) + 1;

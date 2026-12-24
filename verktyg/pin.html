@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pinterest-pins</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,0;1,9..144,600,100,0&family=Fredoka:wght@500&display=block">   <!-- stil B (miniatyr.pinB) -->
 <style>
   body { margin:0; background:#e9e9e9; font:500 13px system-ui, sans-serif; color:#555; }
   main { padding:20px; }
@@ -37,36 +38,58 @@ const PINS = [
   { id:'06', bild: M + 'gissa-ljudet-liggande' + U, hjalte:[1.3, 890, -70], farg:'#D9452B', titel:['Guess the','Sound'], under:'Animals and vehicles', cirkel:['11','min'] },
   { id:'08', bild: A + '063-hosten-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 900, 0], farg:'#C2452D', titel:['Learn the','Seasons'], under:'Spring, summer, fall, winter', cirkel:['50','min'] },
   { id:'09', bild: M + 'mix-4/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 890, 0], farg:'#F28D3C', titel:['Learn','Colors'], under:'A car, a boat, a tractor', cirkel:['24','min'] },
-  { id:'10', bild: A + '055-raven-borstar-tanderna' + U, hjalte:[1.3, 770, 0], farg:'#7B2CBD', titel:['Brushing','Teeth'], under:'A little story with the fox', cirkel:['4','min'] },
-  { id:'11', bild: A + '033-borsta-borsta-dinosaurier' + U, hjalte:[1.3, 800, 0], farg:'#F2B526', titel:['Toothbrush','Song'], under:'Brush along with the dinosaurs', cirkel:['2½','min'] },
-  { id:'12', bild: A + '060-kaninen-gar-pa-pottan' + U, hjalte:[1.3, 895, 0], farg:'#2F6FD6', titel:['Potty','Time'], under:'A little story with the bunny', cirkel:['5','min'] },
-  { id:'13', bild: A + '026-zebran-gar-och-lagger-sig' + U, hjalte:[1.3, 880, 0], farg:'#FFD84A', titel:['Bedtime','Story'], under:'Good night with the zebra', cirkel:['5','min'] },
-  { id:'14', bild: A + '046-kaninen-gar-till-doktorn' + U, hjalte:[1.15, 850, 110], farg:'#E35F4D', titel:['Doctor','Visit'], under:'What happens at the doctor', cirkel:['6','min'] },
-  { id:'15', bild: A + '049-kaninen-gar-till-tandlakaren' + U, hjalte:[1.3, 850, 0], farg:'#E1644C', titel:['Dentist','Visit'], under:'What happens at the dentist', cirkel:['6','min'] },
-  { id:'16', bild: A + '020-grisen-badar' + U, hjalte:[1.5, 700, 0], farg:'#F28D3C', titel:['12 Little','Stories'], under:'Bath time, breakfast, bedtime', cirkel:['55','min'] },
-  { id:'17', bild: A + '058-pandan-leker-ute' + U, hjalte:[1.3, 760, 0], farg:'#8E44C9', titel:['Slow Paced','Stories'], under:'9 little animal stories', cirkel:['42','min'] },
-  { id:'19', bild: A + '065-varen-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 895, -20], farg:'#3E9B35', titel:['Spring','Story'], under:'Help the little flowers grow', cirkel:['5','min'] },
+  { id:'10', bild: A + '055-raven-borstar-tanderna' + U, hjalte:[1.3, 770, 0], farg:'#7B2CBD', titel:['Brushing','Teeth'], under:'A little story with the fox', cirkel:['4','min'],
+    b:{ rubrik:['A story for', 'toothbrush time'], punkter:['Find the toothpaste', 'Brush the top teeth', 'Brush the bottom teeth'] } },
+  { id:'11', bild: A + '033-borsta-borsta-dinosaurier' + U, hjalte:[1.3, 800, 0], farg:'#F2B526', titel:['Toothbrush','Song'], under:'Brush along with the dinosaurs', cirkel:['2½','min'],
+    b:{ rubrik:['Brush along with', 'three dinosaurs'], punkter:['Open wide!', 'Brush the top and the bottom', 'Nice clean teeth! Hooray!'] } },
+  { id:'12', bild: A + '060-kaninen-gar-pa-pottan' + U, hjalte:[1.3, 895, 0], farg:'#2F6FD6', titel:['Potty','Time'], under:'A little story with the bunny', cirkel:['5','min'],
+    b:{ rubrik:['Starting with', 'the potty'], punkter:['The ball waits by the potty', 'Sit and wait with a book', 'Flush, then wash the paws'] } },
+  { id:'13', bild: A + '026-zebran-gar-och-lagger-sig' + U, hjalte:[1.3, 880, 0], farg:'#FFD84A', titel:['Bedtime','Story'], under:'Good night with the zebra', cirkel:['5','min'],
+    b:{ rubrik:['The last story', 'before bed'], punkter:['The crayon draws a pillow', 'Find the teddy', 'Yawn and say good night'] } },
+  { id:'14', bild: A + '046-kaninen-gar-till-doktorn' + U, hjalte:[1.15, 850, 110], farg:'#E35F4D', titel:['Doctor','Visit'], under:'What happens at the doctor', cirkel:['6','min'],
+    b:{ rubrik:['Before a visit', 'to the doctor'], punkter:['The teddy goes first', 'Listen to the tummy', 'Look in the ears, open wide'] } },
+  { id:'15', bild: A + '049-kaninen-gar-till-tandlakaren' + U, hjalte:[1.3, 850, 0], farg:'#E1644C', titel:['Dentist','Visit'], under:'What happens at the dentist', cirkel:['6','min'],
+    b:{ rubrik:['Getting ready for', 'the dentist'], punkter:['The big chair goes up', 'A little mirror for the teeth', 'Open wide and count the teeth'] } },
+  { id:'16', bild: A + '020-grisen-badar' + U, hjalte:[1.5, 700, 0], farg:'#F28D3C', titel:['12 Little','Stories'], under:'Bath time, breakfast, bedtime', cirkel:['55','min'],
+    b:{ rubrik:['Twelve stories about', 'everyday routines'], punkter:['Bath time and breakfast', 'Getting dressed and bedtime', 'One thing happens at a time'] } },
+  { id:'17', bild: A + '058-pandan-leker-ute' + U, hjalte:[1.3, 760, 0], farg:'#8E44C9', titel:['Slow Paced','Stories'], under:'9 little animal stories', cirkel:['42','min'],
+    b:{ rubrik:['Nine little stories', 'to watch together'], punkter:['Sandcastles, apples, bedtime', 'Pauses to look and point', 'Help find what is missing'] } },
+  { id:'19', bild: A + '065-varen-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 895, -20], farg:'#3E9B35', titel:['Spring','Story'], under:'Help the little flowers grow', cirkel:['5','min'],
+    b:{ rubrik:['A first story', 'about spring'], punkter:['The flowers are thirsty', 'Sprinkle, sprinkle, up!', 'Count them: one, two, three'] } },
   // Omgång 2, vecka 5–7 (2026-12-24)
   { id:'21', bild: ABC + 'abc-i-recept-3/thumbnail/flow/miniatyr-utan-text-en.png', hjalte:[1.3, 920, 0], farg:'#8E44C9', titel:['I Is for','Iguana'], under:'Letters I to P, eight stories', cirkel:['36','min'] },
   { id:'22', bild: ABC + 'abc-b-recept-3/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 920, 0], farg:'#2E78D2', titel:['B Is for','Bear'], under:'Letter of the week: B', cirkel:['5','min'] },
-  { id:'23', bild: A + '057-katten-tvattar-handerna/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 870, 0], farg:'#EE5FA4', titel:['Washing','Hands'], under:'A little story with the kitty', cirkel:['5','min'] },
-  { id:'24', bild: A + '054-lammet-badar/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 900, 0], farg:'#E0453A', titel:['Bath','Time'], under:'A little story with the lamb', cirkel:['5','min'] },
-  { id:'25', bild: A + '024-lammet-klar-pa-sig/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 860, 0], farg:'#2F7D4A', titel:['Getting','Dressed'], under:'Where are the boots?', cirkel:['3','min'] },
-  { id:'26', bild: A + '022-kaninen-ater-frukost/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 800, 0], farg:'#C8332B', titel:['Breakfast','Time'], under:'A little story with the bunny', cirkel:['4','min'] },
-  { id:'27', bild: A + '068-musen-och-moroten-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 890, 0], farg:'#E0803A', titel:['How Carrots','Grow'], under:'From tiny seed to big carrot', cirkel:['5','min'] },
-  { id:'28', bild: A + '066-kaninen-och-vanten-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 900, 0], farg:'#7B2CBD', titel:['The Lost','Mitten'], under:'A winter story with the bunny', cirkel:['6','min'] },
-  { id:'29', bild: A + '021-hunden-leker/thumbnail/miniatyr-utan-text.png', hjalte:[1.3, 640, 0], farg:'#F2B526', titel:['Low Stimulation','Stories'], under:'12 little stories in a row', cirkel:['55','min'] },
+  { id:'23', bild: A + '057-katten-tvattar-handerna/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 870, 0], farg:'#EE5FA4', titel:['Washing','Hands'], under:'A little story with the kitty', cirkel:['5','min'],
+    b:{ rubrik:['Learning to', 'wash hands'], punkter:['Water first', 'Then soap and lots of foam', 'Scrub the paint away'] } },
+  { id:'24', bild: A + '054-lammet-badar/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 900, 0], farg:'#E0453A', titel:['Bath','Time'], under:'A little story with the lamb', cirkel:['5','min'],
+    b:{ rubrik:['Watch it before', 'bath time'], punkter:['Hop in with the rubber ducky', 'A hat made of bubbles', 'A big soft towel, ears first'] } },
+  { id:'25', bild: A + '024-lammet-klar-pa-sig/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 860, 0], farg:'#2F7D4A', titel:['Getting','Dressed'], under:'Where are the boots?', cirkel:['3','min'],
+    b:{ rubrik:['When nobody wants', 'to get dressed'], punkter:['Hat on', 'One sock, then the other', 'Find the boots and stomp'] } },
+  { id:'26', bild: A + '022-kaninen-ater-frukost/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 800, 0], farg:'#C8332B', titel:['Breakfast','Time'], under:'A little story with the bunny', cirkel:['4','min'],
+    b:{ rubrik:['A little story', 'for breakfast time'], punkter:['First the banana', 'Then the sandwich', 'Find the glass of milk'] } },
+  { id:'27', bild: A + '068-musen-och-moroten-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 890, 0], farg:'#E0803A', titel:['How Carrots','Grow'], under:'From tiny seed to big carrot', cirkel:['5','min'],
+    b:{ rubrik:['Before you plant', 'seeds together'], punkter:['Plant three seeds', 'Wait for the rain', 'Pull up the carrots'] } },
+  { id:'28', bild: A + '066-kaninen-och-vanten-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 900, 0], farg:'#7B2CBD', titel:['The Lost','Mitten'], under:'A winter story with the bunny', cirkel:['6','min'],
+    b:{ rubrik:['A winter story', 'about a lost mitten'], punkter:['Sled down the hill', 'Look for the pink mitten', 'Warm up with hot chocolate'] } },
+  { id:'29', bild: A + '021-hunden-leker/thumbnail/miniatyr-utan-text.png', hjalte:[1.3, 640, 0], farg:'#F2B526', titel:['Low Stimulation','Stories'], under:'12 little stories in a row', cirkel:['55','min'],
+    b:{ rubrik:['Almost an hour of', 'slow paced stories'], punkter:['The puppy plays with a ball', 'The bunny eats breakfast', 'The fox goes to bed'] } },
   { id:'30', bild: 'produktion/youtube/kanal-en/pinterest/bilder/030-traktor.png', hjalte:[1.3, 880, 0], farg:'#3E9B35', titel:['Learn the','Color Green'], under:'A green tractor song', cirkel:['4','min'] },
   { id:'31', bild: 'produktion/youtube/kanal-en/pinterest/bilder/031-former.png', hjalte:[1.3, 640, 0], farg:'#8E6BD8', titel:['Learn','Shapes'], under:'Circle, square, triangle', cirkel:['4','min'] },   // stillbild ur 053-en 2:01,5, väggen och golvet utdragna
   { id:'32', bild: A + '062-sommaren-i-boken/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 900, 0], farg:'#D9452B', titel:['The Four','Seasons'], under:'All in one pop-up book', cirkel:['50','min'] },
   // Omgång 3, vecka 8–10 och två nya mixar (2026-12-24): nya sidor av de mest sedda videorna. P = stillbilder ur filmerna (1920×1080).
-  { id:'37', bild: P + '037-alligator.jpg', hjalte:[1.05, 527, 70], farg:'#E5302A', titel:['A Is for','Alligator'], under:'Letters A to H, eight stories', cirkel:['36','min'] },   // A-filmen 1:49: alligatorn och äpplet
-  { id:'38', bild: A + '047-katten-aker-buss/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 860, 0], farg:'#2F7D4A', titel:['The Bus to',"Grandma's"], under:'A little story with the kitty', cirkel:['6','min'] },
-  { id:'40', bild: P + '040-dinos.jpg', hjalte:[0.9, 640, 170], farg:'#F28D3C', titel:['Dinosaur','Song'], under:'Three dinos brush their teeth', cirkel:['2½','min'] },   // 033-en 1:48: alla tre borstar
-  { id:'41', bild: P + '041-snogubbe.jpg', hjalte:[1.0, 500, 180], farg:'#3F7FC4', titel:['Build a','Snowman'], under:'Big, middle and little', cirkel:['6','min'] },   // 064-en 5:30
+  { id:'37', bild: P + '037-alligator.jpg', hjalte:[1.05, 527, 70], farg:'#E5302A', titel:['A Is for','Alligator'], under:'Letters A to H, eight stories', cirkel:['36','min'],
+    b:{ rubrik:['Letter of the week','A is for alligator'], punkter:['Alligator, apple, avocado','The crayon draws an apple','Eight letters in one video'], hoger:true } },   // A-filmen 1:49: alligatorn och äpplet
+  { id:'38', bild: A + '047-katten-aker-buss/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 860, 0], farg:'#2F7D4A', titel:['The Bus to',"Grandma's"], under:'A little story with the kitty', cirkel:['6','min'],
+    b:{ rubrik:['Before the first','bus ride'], punkter:['Wait at the bus stop','Find a seat by the window','Push the red button'] } },
+  { id:'40', bild: P + '040-dinos.jpg', hjalte:[0.9, 640, 170], farg:'#F28D3C', titel:['Dinosaur','Song'], under:'Three dinos brush their teeth', cirkel:['2½','min'],
+    b:{ rubrik:['A song to','brush along to'], punkter:['Brush the top','Brush the bottom','One more time!'] } },   // 033-en 1:48: alla tre borstar
+  { id:'41', bild: P + '041-snogubbe.jpg', hjalte:[1.0, 500, 180], farg:'#3F7FC4', titel:['Build a','Snowman'], under:'Big, middle and little', cirkel:['6','min'],
+    b:{ rubrik:['Size words in','a snowman story'], punkter:['Roll three snowballs','Count: one, two, three','A carrot nose and a red scarf'], hoger:true } },   // 064-en 5:30
   { id:'42', bild: ABC + 'abc-k-recept-3/thumbnail/flow/miniatyr-utan-text-en.png', hjalte:[1.3, 880, 0], farg:'#8B4A7E', titel:['K Is for','Kitty'], under:'Letters I to P, eight stories', cirkel:['36','min'] },
-  { id:'44', bild: P + '044-bondgard.jpg', hjalte:[1.12, 640, 0], farg:'#D9452B', titel:['Farm Animal','Sounds'], under:'Who says oink? Who says baa?', cirkel:['11','min'] },   // grisen, fåret och hästen ur ljudleken, satta på filmens papper
-  { id:'46', bild: P + '046-sovsack.jpg', hjalte:[1.05, 640, 250], farg:'#3A4FA0', titel:['Quiet','Time'], under:'50 minutes of little stories', cirkel:['50','min'] },   // 073-en 4:14: kaninen sover i sovsäcken (sista delen i årstidsmixen)
+  { id:'44', bild: P + '044-bondgard.jpg', hjalte:[1.12, 640, 0], farg:'#D9452B', titel:['Farm Animal','Sounds'], under:'Who says oink? Who says baa?', cirkel:['11','min'],
+    b:{ rubrik:['A guessing game','for little ears'], punkter:['Listen to the sound','Guess who it is','Then see who it was'] } },   // grisen, fåret och hästen ur ljudleken, satta på filmens papper
+  { id:'46', bild: P + '046-sovsack.jpg', hjalte:[1.05, 640, 250], farg:'#3A4FA0', titel:['Quiet','Time'], under:'50 minutes of little stories', cirkel:['50','min'],
+    b:{ rubrik:['When everyone needs','to slow down'], punkter:['Ten little pop-up book stories','One thing happens at a time','Nothing is scary'], hoger:true } },   // 073-en 4:14: kaninen sover i sovsäcken (sista delen i årstidsmixen)
   { id:'47', bild: ABC + 'abc-m-recept-3/thumbnail/flow/miniatyr-utan-text-en.png', hjalte:[1.3, 935, 0], farg:'#F39A70', titel:['M Is for','Mouse'], under:'Mouse, moon and milk', cirkel:['36','min'] },
   { id:'48', bild: P + '048-blommor.jpg', hjalte:[1.3, 630, -30], farg:'#EE5FA4', titel:['Learn Colors','with Flowers'], under:'Red, yellow, purple, pink', cirkel:['5','min'] },   // 062-en 3:18, flyttad 80 px uppåt med gräset utdraget under (blommorna ovanför bandet)
   { id:'50', bild: P + '050-morot.jpg', hjalte:[1.3, 640, 0], farg:'#8E44C9', titel:['Seasons','Activities'], under:'Watch a story, then try it', cirkel:['50','min'] },   // 068-en 3:33
@@ -74,19 +97,20 @@ const PINS = [
   { id:'52', bild: M + 'mix-9/thumbnail/flow/miniatyr-utan-text.png', hjalte:[1.3, 880, 0], farg:'#D9452B', titel:['Farm','Animals'], under:'Stories and songs on the farm', cirkel:['26','min'] },
   { id:'53', bild: M + 'gissa-ljudet-v2' + U, hjalte:[1.27, 865, 0], farg:'#E0803A', titel:['Who Makes','That Sound?'], under:'19 animals and vehicles', cirkel:['10','min'] },
 ];
-const NS = 'http://www.w3.org/2000/svg', bara = new URLSearchParams(location.search).get('id'), ut = document.getElementById('ut');
-async function rad(klass, rubrik) {
+const NS = 'http://www.w3.org/2000/svg', Q = new URLSearchParams(location.search), bara = Q.get('id'), stilB = Q.get('stil') === 'b', ut = document.getElementById('ut');
+// Stil B ("sagoboksidan", miniatyr.pinB): raderna med b:{ rubrik, punkter } ritas också i den andra stilen. En enda: ?id=38&stil=b (pin-render.mjs 38b).
+async function rad(klass, rubrik, b = stilB) {
   ut.insertAdjacentHTML('beforeend', `<h2>${rubrik}</h2><div class="rad ${klass}"></div>`);
-  for (const p of PINS.filter(p => !bara || p.id === bara)) {
+  for (const p of PINS.filter(p => (!bara || p.id === bara) && (!b || p.b))) {
     const svg = ut.lastElementChild.appendChild(document.createElementNS(NS, 'svg'));
     svg.setAttribute('viewBox', '0 0 1000 1500');
-    await miniatyr.pin(svg, { ...p, bild: '../' + p.bild });
+    await (b ? miniatyr.pinB : miniatyr.pin)(svg, { ...p, bild: '../' + p.bild });
   }
 }
 (async () => {
   if (bara) document.body.classList.add('en-bild');
   await rad('stor', 'Pins');
-  if (!bara) await rad('mobil', 'I telefonens flöde');
+  if (!bara) { await rad('mobil', 'I telefonens flöde'); await rad('stor', 'Stil B, sagoboksidan (prov)', true); await rad('mobil', 'Stil B i telefonens flöde', true); }
   document.body.dataset.klar = 1;
 })();
 </script>

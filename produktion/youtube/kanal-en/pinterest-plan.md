@@ -676,6 +676,256 @@ Sidor av populära videor som inte passar i februari. Texterna skrivs när det �
 | Mitten av oktober | Snow Tower with the Bunny (251) | bygga torn i snön, räkna till tre, snölyktan |
 | Mitten av oktober | Bus Ride to Grandma's | julresan till farmor, med julgranen i stan |
 
+## Stil B, sagoboksidan: annat utseende och annat tilltal för samma innehåll (20 pins gjorda och godkända av Sanna 2026-12-24)
+
+Sanna 24/12: *"research similar pins for target audience and develop alt look and message style for same content"*. Sex prov gjordes först (`pinterest/pin-37b.png`, `38b`, `40b`, `41b`, `44b`, `46b`), sedan alla 20 stillbilder på tavla B och C (`pinterest/pins-stil-b.jpg`). Mallen är `miniatyr.pinB` i `verktyg/miniatyr.js`; en pin får stil B genom `b:{ rubrik, punkter }` på sin rad i `verktyg/pin.html` och renderas med `node verktyg/pin-render.mjs 38b`.
+
+### Det som syntes i sökningarna
+
+Sju sökningar på Pinterest den 24/12, inloggad som Tiny Crayon TV: *toddler learning videos*, *low stimulation shows for toddlers*, *toddler bedtime routine*, *letter of the week preschool*, *quiet time for toddlers*, *screen time for toddlers tips*. Det är en titt på första skärmarna, inga siffror.
+
+| Sökning | Så ser pinsen ut | Så talar de |
+|---|---|---|
+| Lärvideor för små barn | Som YouTube-miniatyrer: starka färger, tjocka rundade bokstäver med kant, ett ansikte, en bricka med längden. Många korta klipp, 3D-figurer och riktiga barn som pysslar med en textrad över. | Innehållet: *Learn ABC*, *1 Hour of Toddler Learning*, *Watch free on YouTube*. |
+| Lugn skärmtid, läggdags, lugn stund, skärmregler | Dämpat och redaktionellt: krämvitt, salviagrönt, dammrosa, serif eller tunn rubrik med ett ord i kursiv eller handstil, en liten rad i glesa versaler överst, numrerade listor och bockar, mjuka teckningar. | Till föräldern, om förälderns läge: ett löfte eller en lösning med en siffra (*A calmer bedtime in 6 steps*, *Low-stim shows for no screen meltdowns*, *Toddler activities that actually last longer than 10 minutes*). Listan går att använda utan att klicka. |
+| Veckans bokstav | Pysselfoton och arbetsblad, rubrik i versaler och handstil (*"M" is for …*, *26 alphabet crafts*). | Till förskolläraren och föräldern som planerar: *letter of the week*, *free printable*, *lesson plans*. |
+
+Slutsats: dagens pins (stil A) ser ut som det första flödet, fast lugnare. I de flöden där tavla B och C ska synas (rutiner, lugn skärmtid, lugn stund) sticker de ut som videoreklam bland föräldraråd. Där fanns också en kanal som gör just den lugna stilen för sina videor, med en kritteckning på krämvitt och en punktlista. Stil B är gjord för de flödena.
+
+### Utseendet
+
+Putsat 24/12 (Sanna: *"polish visual design"*).
+
+- Ljust papper med korn, ljusare i mitten och lite varmare ut mot kanterna, i stället för färgbandet. Avsnittets färg finns kvar som accent: andra rubrikraden, kritstrecket under den, bladet bakom bilden, bockarna och spela-knappen.
+- Rubrik i serif (Fraunces, mjuk skärning), två rader i olika storlek: första raden mindre i mörkt, andra raden stor, kursiv och i färg med ett kritstreck under.
+- Bilden som en inklistrad boksida: hela bildrutan med vit kant, lite sned, med ett tonat blad snett bakom och en mjuk skugga. Inte en beskuren närbild.
+- Det som känns igen från stil A: den gula åldersetiketten (nu överst, lite sned), den gula kritcirkeln med längden (på bildens hörn), Fredoka i listan och *Tiny Crayon TV on YouTube* nederst under ett tunt kritstreck.
+- Tre korta rader med kritbockar under bilden, hela blocket mitt i pinnen.
+- Kollat i telefonens storlek (183 px bred): rubriken, längden och bilden går att läsa, listan är finstilt där, som i de pins den liknar.
+
+### Tilltalet
+
+Stil A säger vad videon är, med förälderns sökord (*The Bus to Grandma's*, *Quiet Time*). Stil B säger när föräldern behöver den:
+
+- **Rubriken är förälderns läge eller mål**, inte videons namn: en första gång (*Before the first bus ride*), en stund på dagen (*When everyone needs to slow down*), något barnet övar (*Size words in a snowman story*), något läraren planerar (*Letter of the week*).
+- **De tre raderna är det som händer i videon**, i ordning, med verb barnet kan göra efter (*Wait at the bus stop*, *Roll three snowballs*). Inga löften om resultat (inte "helps your toddler sleep"): vi lovar bara det som syns i filmen.
+- Reglerna för alla pins gäller som förut: *toddler*, aldrig djurnamn, *slow paced* bara på berättelser, sångerna kallas inte lugna, inga andra serier.
+- **Pinnens titel och beskrivning** börjar också i förälderns läge, och sökordet kommer direkt efter.
+
+| Pin | Stil A (titel, rad under) | Stil B (rubrik) | Stil B (tre rader) |
+|---|---|---|---|
+| 38 | The Bus to Grandma's, *A little story with the kitty* | Before the first *bus ride* | Wait at the bus stop / Find a seat by the window / Push the red button |
+| 46 | Quiet Time, *50 minutes of little stories* | When everyone needs *to slow down* | Ten little pop-up book stories / One thing happens at a time / Nothing is scary |
+| 37 | A Is for Alligator, *Letters A to H, eight stories* | Letter of the week, *A is for alligator* | Alligator, apple, avocado / The crayon draws an apple / Eight letters in one video |
+| 44 | Farm Animal Sounds, *Who says oink? Who says baa?* | A guessing game *for little ears* | Listen to the sound / Guess who it is / Then see who it was |
+| 41 | Build a Snowman, *Big, middle and little* | Size words in *a snowman story* | Roll three snowballs / Count: one, two, three / A carrot nose and a red scarf |
+| 40 | Dinosaur Song, *Three dinos brush their teeth* | A song to *brush along to* | Brush the top / Brush the bottom / One more time! |
+
+Titel och beskrivning för varje pin står under *De 20 pinsen på tavla B och C*.
+
+### De 20 pinsen på tavla B och C (gjorda och godkända av Sanna 2026-12-24)
+
+Sanna 24/12: *"Make them"*. Alla stillbilder på tavla B (rutiner, 11 st) och tavla C (lugn skärmtid, 9 st) finns nu i stil B: `pinterest/pin-NNb.png`, samlade i `pinterest/pins-stil-b.jpg`. **Sanna godkände alla 20 den 24/12** (*"Approve all 20"*): bilderna, titlarna och beskrivningarna. **Inget är upplagt eller schemalagt**, och den 24/12 går kalendern bara till 22/1, så den första (28b, sön 31/1) går att schemalägga från 2/1. Klippen (18, 20, 34, 35, 43) har ingen stil B. Proven 37b och 44b (tavla A och D) ligger kvar som prov.
+
+- **Samma bilder som i stil A** (hjältebilderna), men hela bildrutan i stället för närbilden. Inga nya bilder är gjorda. Regeln om ny bild för varje pin är alltså bara uppfylld om Pinterest räknar den nya pinnen som ny bild; se *Obekräftat*.
+- **Raderna är lästa mot manusen** (`rost-mall.txt`, `en/rost.txt`, sångtexten till 033) och mixarnas godkända beskrivningar: tre saker som händer i filmen, i ordning.
+- **Länkarna är samma som pinnen med samma nummer i stil A.**
+- Cirkeln med längden sitter på bildens vänstra hörn, där hjältebilderna är tomma. På 41b och 46b sitter den till höger (`hoger: true`), där snögubben och kaninens öron annars hamnar under den.
+- Rendera en pin i stil B med `node verktyg/pin-render.mjs 10b`.
+
+**Ordningen (Sanna 24/12: *"Use that order"*):** de två vinterpinsen på lediga helgdagar medan det är vinter, de övriga 18 en per vardag kl. 21 svensk tid från mån 1/3 till ons 24/3. Förslaget sa lördagarna 30/1 och 20/2, men båda följer på en fredag med tavla C (pin 29 och pin 46), och samma tavla ska aldrig komma två dagar i rad. De ligger därför en dag senare, på söndagarna 31/1 och 21/2. I mars växlar tavla B och C varannan dag; B har fler pins (11 mot 7), så varje vecka börjar och slutar med B, med helgen emellan. De två pinsen till tandborstsången (11b, 40b) och de två till tolvmixen (16b, 29b) ligger två veckor isär. Stil A och stil B till samma video ligger några veckor isär.
+
+| Dag, kl. 21 | Pin | Tavla | Fil |
+|---|---|---|---|
+| sön 31/1 | 28b A Winter Story About a Lost Mitten | C | `pinterest/pin-28b.png` |
+| sön 21/2 | 41b Size Words in a Snowman Story | C | `pinterest/pin-41b.png` |
+| mån 1/3 | 13b The Last Story Before Bed | B | `pinterest/pin-13b.png` |
+| tis 2/3 | 46b When Everyone Needs to Slow Down | C | `pinterest/pin-46b.png` |
+| ons 3/3 | 10b A Story for Toothbrush Time | B | `pinterest/pin-10b.png` |
+| tors 4/3 | 19b A First Story About Spring | C | `pinterest/pin-19b.png` |
+| fre 5/3 | 12b Starting with the Potty? | B | `pinterest/pin-12b.png` |
+| mån 8/3 | 14b Before a Visit to the Doctor | B | `pinterest/pin-14b.png` |
+| tis 9/3 | 16b Twelve Stories About Everyday Routines | C | `pinterest/pin-16b.png` |
+| ons 10/3 | 11b Brush Along with Three Dinosaurs | B | `pinterest/pin-11b.png` |
+| tors 11/3 | 38b Taking the Bus with a Toddler? | C | `pinterest/pin-38b.png` |
+| fre 12/3 | 24b Watch It Before Bath Time | B | `pinterest/pin-24b.png` |
+| mån 15/3 | 25b When Nobody Wants to Get Dressed | B | `pinterest/pin-25b.png` |
+| tis 16/3 | 27b Before You Plant Seeds Together | C | `pinterest/pin-27b.png` |
+| ons 17/3 | 15b Getting Ready for the Dentist | B | `pinterest/pin-15b.png` |
+| tors 18/3 | 17b Nine Little Stories to Watch Together | C | `pinterest/pin-17b.png` |
+| fre 19/3 | 23b Learning to Wash Hands | B | `pinterest/pin-23b.png` |
+| mån 22/3 | 26b A Little Story for Breakfast Time | B | `pinterest/pin-26b.png` |
+| tis 23/3 | 29b Almost an Hour of Slow Paced Stories | C | `pinterest/pin-29b.png` |
+| ons 24/3 | 40b A Song to Brush Along To | B | `pinterest/pin-40b.png` |
+
+**Kalendern:** Pinterest släpper in datum 29 dagar fram. 28b går att schemalägga från 2/1, 41b från 23/1, marsveckorna från 31/1 (mån 1/3) till 23/2 (ons 24/3). Lägg upp 28b först och se att den får visningar innan de andra följer (se *Obekräftat*).
+
+**10b. Stil B, tavla B** · `https://www.youtube.com/watch?v=0UNggw9j9vM` · `pinterest/pin-10b.png`
+```
+A Story for Toothbrush Time | Brushing Teeth with the Fox (4 min)
+```
+```
+For toddlers who are learning to brush. The fox has blueberries on its teeth, finds the toothpaste behind the cup and brushes the top teeth, then the bottom teeth. A slow paced story to watch right before brushing.
+```
+
+**11b. Stil B, tavla B** · `https://www.youtube.com/watch?v=a72-ZAC9Fpg` · `pinterest/pin-11b.png`
+```
+Brush Along with Three Dinosaurs | Toothbrushing Song for Toddlers (2½ min)
+```
+```
+Put this song on when it is time to brush. Three dinosaurs open wide and brush the top and the bottom, and your toddler can brush along. About two and a half minutes, for morning and night.
+```
+
+**12b. Stil B, tavla B** · `https://www.youtube.com/watch?v=5ktW2zuB7Ls` · `pinterest/pin-12b.png`
+```
+Starting with the Potty? A Potty Time Story for Toddlers (5 min)
+```
+```
+For toddlers who are just starting. The bunny stops playing, sits on the potty and waits with a book. Then flush and wash the paws. A slow paced story that shows every step, with a star sticker at the end.
+```
+
+**13b. Stil B, tavla B** · `https://www.youtube.com/watch?v=ipRRDBWUlA8` · `pinterest/pin-13b.png`
+```
+The Last Story Before Bed | Bedtime Story for Toddlers (5 min)
+```
+```
+For the last screen minutes of the day. The zebra gets a soft pillow, looks for the teddy and yawns good night. A slow paced bedtime story with a yawn to copy.
+```
+
+**14b. Stil B, tavla B** · `https://www.youtube.com/watch?v=2t_pGhvv33g` · `pinterest/pin-14b.png`
+```
+Before a Visit to the Doctor | A Check-Up Story for Toddlers (6 min)
+```
+```
+Watch it together before the check-up. The doctor listens to the tummy, looks in the ears and asks the bunny to open wide. The teddy goes first every time. A slow paced story that shows what happens, one small step at a time.
+```
+
+**15b. Stil B, tavla B** · `https://www.youtube.com/watch?v=Vns8n_6VFkM` · `pinterest/pin-15b.png`
+```
+Getting Ready for the Dentist | First Dentist Visit Story for Toddlers (6 min)
+```
+```
+Watch it together before the first visit. The big chair goes up, the lamp clicks on and the dentist counts the teeth with a little mirror. A slow paced story that shows what happens, one small step at a time.
+```
+
+**23b. Stil B, tavla B** · `https://www.youtube.com/watch?v=Pd5hpCq-zsg` · `pinterest/pin-23b.png`
+```
+Learning to Wash Hands | Washing Paws with the Kitty (5 min)
+```
+```
+For toddlers who are learning to wash their hands. The kitty has painted with its paws. Water alone does not help, so then comes soap, lots of foam and scrubbing until the paint is gone. A slow paced little story.
+```
+
+**24b. Stil B, tavla B** · `https://www.youtube.com/watch?v=T1L-EES9ZzI` · `pinterest/pin-24b.png`
+```
+Watch It Before Bath Time | Bath Time Story for Toddlers (5 min)
+```
+```
+A little story to watch before the bath. The lamb hops in with a rubber ducky, gets a hat made of bubbles and is dried with a big soft towel, ears first. Slow paced, and nothing is scary.
+```
+
+**25b. Stil B, tavla B** · `https://www.youtube.com/watch?v=FW_QX6O9yO8` · `pinterest/pin-25b.png`
+```
+When Nobody Wants to Get Dressed | Getting Dressed Story for Toddlers (3 min)
+```
+```
+For the mornings when nobody wants to put their socks on. The lamb puts on a hat, one sock, then the other, and your toddler helps find the boots. A short, slow paced story that ends with a stomp.
+```
+
+**26b. Stil B, tavla B** · `https://www.youtube.com/watch?v=YrDqpV1DOPs` · `pinterest/pin-26b.png`
+```
+A Little Story for Breakfast Time | Breakfast with the Bunny (4 min)
+```
+```
+The bunny has a rumbly tummy. First the banana, then the sandwich, and then your toddler helps find the glass of milk. A slow paced little story to watch around breakfast.
+```
+
+**40b. Stil B, tavla B** · `https://www.youtube.com/watch?v=a72-ZAC9Fpg` · `pinterest/pin-40b.png`
+```
+A Song to Brush Along To | Dinosaur Toothbrushing Song for Toddlers (2½ min)
+```
+```
+A song for the bathroom. Brush the top, brush the bottom, one more time! Three dinosaurs brush along. The song is about two and a half minutes long.
+```
+
+**16b. Stil B, tavla C** · `https://www.youtube.com/watch?v=-XspU0_5JYg` · `pinterest/pin-16b.png`
+```
+Twelve Stories About Everyday Routines | Slow Paced Stories for Toddlers (55 min)
+```
+```
+Bath time, breakfast, getting dressed and bedtime, told as twelve little animal stories. One thing happens at a time, with pauses to look and point. Nothing is scary.
+```
+
+**17b. Stil B, tavla C** · `https://www.youtube.com/watch?v=AMEFxoBRA8A` · `pinterest/pin-17b.png`
+```
+Nine Little Stories to Watch Together | Low Stimulation Stories for Toddlers (42 min)
+```
+```
+Nine slow paced crayon stories about sandcastles, apples and bedtime. A narrator talks with the animals, and there are pauses where your toddler can look, point and help find what is missing.
+```
+
+**19b. Stil B, tavla C** · `https://www.youtube.com/watch?v=LRHVVpH7jqs` · `pinterest/pin-19b.png`
+```
+A First Story About Spring | Spring Story for Toddlers (5 min)
+```
+```
+Open the book and it is spring. The flowers are thirsty, so the little mouse waters them one by one and counts to three. A slow paced crayon story with spring words to say together.
+```
+
+**27b. Stil B, tavla C** · `https://www.youtube.com/watch?v=KR0m8wkqMRg` · `pinterest/pin-27b.png`
+```
+Before You Plant Seeds Together | How Carrots Grow, a Spring Story for Toddlers (5 min)
+```
+```
+Watch it before you plant something together. The little mouse plants three seeds, waits for the rain and pulls up the carrots: small, bigger, biggest. A slow paced spring story in a pop-up book.
+```
+
+**28b. Stil B, tavla C** · `https://www.youtube.com/watch?v=4ZXdWgWP_9M` · `pinterest/pin-28b.png`
+```
+A Winter Story About a Lost Mitten | Slow Paced Story for Toddlers (6 min)
+```
+```
+The bunny sleds down the hill and loses a pink mitten. Look for it together, then warm up with hot chocolate. A slow paced winter story in a pop-up book, good after a day in the snow.
+```
+
+**29b. Stil B, tavla C** · `https://www.youtube.com/watch?v=-XspU0_5JYg` · `pinterest/pin-29b.png`
+```
+Almost an Hour of Slow Paced Stories | Low Stimulation Cartoon for Toddlers (55 min)
+```
+```
+Twelve little crayon stories in a row. The puppy plays with a ball, the bunny eats breakfast and the fox goes to bed. A narrator talks with the animals, and your toddler helps by looking and pointing.
+```
+
+**38b. Stil B, tavla C** · `https://www.youtube.com/watch?v=0yuDZ004Sqg` · `pinterest/pin-38b.png`
+```
+Taking the Bus with a Toddler? Watch This 6 Minute Bus Story First
+```
+```
+A first bus ride is a lot for a toddler. In this slow paced story the kitty waits at the stop, finds a seat by the window and pushes the red button when they are almost there. Watch it together the day before, then look for the same steps on your own trip.
+```
+
+**41b. Stil B, tavla C** · `https://www.youtube.com/watch?v=o01k6M3g4Dw` · `pinterest/pin-41b.png`
+```
+Size Words in a Snowman Story | Big, Middle and Little for Toddlers (6 min)
+```
+```
+Big, middle and little, shown with three snowballs. The bunny rolls them and counts to three, then the snowman gets a carrot nose and a red scarf. A slow paced winter story with size words to say together.
+```
+
+**46b. Stil B, tavla C** · `https://www.youtube.com/watch?v=nVvQ1SD1Bck` · `pinterest/pin-46b.png`
+```
+When Everyone Needs to Slow Down | 50 Minutes of Slow Paced Stories for Toddlers
+```
+```
+For the part of the day when everyone needs a rest. Ten little pop-up book stories, one season after another. One thing happens at a time, there are pauses to look and point, and nothing is scary.
+```
+
+### Förslag: så provas den
+
+- Stil B är en **ny bild till samma länk**, så den kan läggas upp som en egen pin utan att bryta regeln om ny bild för varje pin. Inte bekräftat att Pinterest räknar den som ny när motivet är detsamma; därför olika motiv i A och B för samma video när det går.
+- Börja med tavla B och C (rutiner, lugn skärmtid), där flödet ser ut så här. Stil A stannar på tavla A och D tills vi vet mer.
+- Jämför efter 30 dagar: sparade pins och klick ut per visning för A och B till samma video. Fyra par räcker för en första bild.
+
 ## Det som behöver byggas
 
 1. **En pinmall** (1000×1500) ur miniatyrernas delar. **Byggd 2026-12-24, mallen godkänd av Sanna samma dag, de 16 stillbilderna renderade:** hjältebilden överst, bandet i miniatyrens färg med titeln i Fredoka och en mindre rad under, en gul etikett med åldern på kanten (*For toddlers, ages 1–4*), minutcirkeln och *Tiny Crayon TV on YouTube* nederst. Sanna 24/12: åldersgruppen ska synas, och att det är en YouTube-video för små barn. Koden är `miniatyr.pin` i `verktyg/miniatyr.js`, en rad per pin i `verktyg/pin.html` (`PINS`), och `node verktyg/pin-render.mjs [id]` ger `pinterest/pin-NN.png` och `pinterest/granska.png` (alla stort och i telefonens flöde). Mallen för klippen (1080×1920) gjordes samma dag: samma band, etikett och text som stillbilderna, och i bildens plats rör sig filmen. Ramen ritas av samma `miniatyr.pin`, flyttad ner i en 9:16-ruta, i `pinterest/klipp.html` (raderna `KLIPP`). Koden ligger där och inte i `verktyg/`, så att ändringar i klippen inte stoppar molnrenderingar. Sanna har inte sett mallen än.
@@ -685,8 +935,14 @@ Sidor av populära videor som inte passar i februari. Texterna skrivs när det �
 ## Efter de första fyra veckorna
 
 - **Löpande:** varje ny lång video får en stillbild samma vecka och en andra pin med annan bild och annat sökord några veckor senare. Tre till fem pins i veckan räcker. Rådet om 15–25 pins om dagen är föråldrat.
-- **Fas 2, blad att spara (vecka 5–8):** målarbilder ur kritans konturer (de finns redan i koden) och rutinkartor för läggdags och tandborstning, som pekar på sina videor. Det här är det som föräldrar sparar mest enligt trendrapporten. Bladen behöver en enkel sida att ligga på, och en egen sida kan dessutom kopplas till kontot så att statistiken blir bättre. Beslut för Sanna.
+- **Fas 2, blad att spara (vecka 5–8):** målarbilder är parkerade (se *Parkerat: färgläggningssidor*: kritans gissa-teckningar är för enkla att färglägga, Sanna 2026-12-24). Kvar är rutinkartor för läggdags och tandborstning, som pekar på sina videor. Det här är det som föräldrar sparar mest enligt trendrapporten. Bladen behöver en enkel sida att ligga på, och en egen sida kan dessutom kopplas till kontot så att statistiken blir bättre. Beslut för Sanna.
 - **Årstider:** Pinterest råder till 45–60 dagar i förväg. Vår och påsk från början av februari, sommar från april, höst från augusti, jul från mitten av oktober (julmixen har 696 visningar utan hjälp).
+
+## Parkerat: färgläggningssidor
+
+Idén (2026-12-24): gratis färgläggningssidor som pins, för föräldrar som söker saker att göra ("easy coloring pages for toddlers") och inte videor. Pinnen skulle länka till en sida på lillakritan.se/en med PDF:en och videon.
+
+Åtta provsidor gjordes ur Gissa teckningens streck och togs bort samma dag (sidorna, `farglagg.html` och `farglagg-render.mjs`). Sanna samma dag: *"gissa teckningen are really not nice to fill in, they are very simple and just for guessing game on youtube channel"* och *"maybe in the future if we have more nice drawings"*. Gör alltså inga färgläggningssidor av gissa-teckningarna. Ta upp idén igen när det finns finare teckningar att utgå från.
 
 ## Mätning
 
@@ -704,6 +960,7 @@ Sidor av populära videor som inte passar i februari. Texterna skrivs när det �
 - Pinterest kan märka bilder som "AI modified". Vi märker dem själva (Sanna 24/12), och pinnen får då etiketten *AI-modifierad*. Om märkningen minskar spridningen är okänt.
 - ~~Schemaläggarens gränser.~~ Sett 24/12: kalendern går 30 dagar framåt (till 22/1), och 11 pins i kö gick bra, så gränsen på 10 gäller inte.
 - YouTube säger inte uttryckligen att extern trafik räknas i tittartimmarna, men undantar den inte heller.
+- Om Pinterest räknar en pin i stil B som ny bild när motivet är samma hjältebild som i stil A till samma länk. Lägg upp en först (t.ex. 28b) och se att den får visningar innan de andra följer.
 - Sökvolymen för "low stimulation shows for toddlers". Kolla i Pinterest Trends innan tavla C får fler pins.
 
 ## Källor

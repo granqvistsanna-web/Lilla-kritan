@@ -272,5 +272,69 @@ async function pin(svg, { bild, hjalte = [1.3, 870, 0], farg, titel, under = '',
   }
 }
 
-window.miniatyr = { strimma, STRIMMA, pin };
+// Pinnens andra stil, "sagoboksidan" (prov 2026-12-24, verktyg/pin.html ?stil=b). För föräldern som söker lugn skärmtid, rutiner och
+// saker att göra: där är flödet dämpat och redaktionellt (ljust papper, serif, korta listor) och ser inte ut som YouTube-miniatyrer.
+// Samma innehåll som pin(), men rubriken talar till föräldern: åldersetiketten överst, rubrik på två rader (raden `accent` kursiv i
+// avsnittets färg), bilden som en inklistrad boksida med längden i den gula cirkeln, tre korta rader om vad som händer i videon
+// och "Tiny Crayon TV on YouTube" nederst. b = { rubrik: [rad, rad], punkter: [tre rader], utsnitt: [mitt x, mitt y, bredd] i bilden (1280×720), standard hela höjden }.
+// Cirkeln sitter på bildens vänstra hörn, där hjältebilderna är tomma (som i stil A); hoger: true flyttar den när något viktigt ligger där.
+const BLACK = '#2E2A26', PAPPER = '#FBF3E4';
+const blanda = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+async function pinB(svg, { bild, farg, b: { rubrik, punkter = [], utsnitt = [640, 360, 1196], hoger = false }, etikett = 'For toddlers, ages 1–4', cirkel = [], kanal = 'Tiny Crayon TV on YouTube' }) {
+  defs(svg);
+  if (!svg.querySelector('#mi-korn')) svg.querySelector('defs').insertAdjacentHTML('beforeend', `
+    <filter id="mi-korn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.32  0 0 0 0 0.2  0 0 0 1.1 -0.5"/></filter>
+    <radialGradient id="mi-ljus" cx="50%" cy="40%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#C39A5E" stop-opacity=".11"/></radialGradient>
+    <filter id="mi-skugga-kort" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#5A3A1A" flood-opacity=".2"/><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5A3A1A" flood-opacity=".22"/></filter>`);
+  const alltext = rubrik.join(' ') + punkter.join(' ') + etikett + kanal + '0123456789 min';
+  await Promise.all(['600 100px Fredoka', '500 100px Fredoka', '600 100px Fraunces', 'italic 600 100px Fraunces'].map(f => document.fonts.load(f, alltext)));
+  const ton = ljushet(farg) > 0.22 ? blanda(farg, '#000000', 0.22) : farg;   // ljusa färger mörkare, så att de går att läsa på papperet
+  // papperet: ljusare i mitten, varmare ut mot kanterna, med korn
+  el('rect', { width: 1000, height: 1500, fill: PAPPER }, svg);
+  el('rect', { width: 1000, height: 1500, fill: 'url(#mi-ljus)' }, svg);
+  el('rect', { width: 1000, height: 1500, filter: 'url(#mi-korn)', style: 'mix-blend-mode:multiply' }, svg);
+  el('image', { href: TEXTUR, width: 1000, height: 1500, preserveAspectRatio: 'xMidYMid slice', opacity: 0.35, style: 'mix-blend-mode:soft-light' }, svg);
+  if (etikett) {
+    const m = el('g', { transform: 'rotate(-2 500 100)', filter: 'url(#mi-skugga)' }, svg), r = el('rect', {}, m);
+    const w = text(etikett, 500, 112, 44, 700, '#3A2414', m).getComputedTextLength() + 68;
+    Object.entries({ x: 500 - w / 2, y: 60, width: w, height: 74, rx: 37, fill: '#FFD43B', stroke: '#fff', 'stroke-width': 7 }).forEach(([k, v]) => r.setAttribute(k, v));
+  }
+  // rubriken: första raden mindre, andra raden stor, kursiv och i färg, med ett kritstreck under
+  const serif = { 'font-family': 'Fraunces', style: 'font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:-0.012em' };
+  text(rubrik[0], 500, 250, 96, 860, BLACK, svg, serif);
+  const w2 = Math.min(text(rubrik[1], 500, 382, 130, 850, ton, svg, { ...serif, 'font-style': 'italic' }).getBBox().width * 0.6, 520);
+  el('path', { d: `M${500 - w2 / 2} 426 q${w2 * 0.27} -15 ${w2 * 0.52} -5 t${w2 * 0.48} -3`, fill: 'none', stroke: ton, 'stroke-width': 11, 'stroke-linecap': 'round', opacity: 0.8, filter: 'url(#mi-vax-latt)' }, svg);
+  // bilden: en vit boksida, lite sned, med ett tonat blad bakom
+  el('rect', { x: 62, y: 482, width: 876, height: 540, rx: 44, fill: blanda(farg, PAPPER, 0.62), transform: 'rotate(2.6 500 752)', filter: 'url(#mi-skugga-kort)' }, svg);
+  const k = el('g', { transform: 'rotate(-2 500 752)' }, svg);
+  el('rect', { x: 62, y: 482, width: 876, height: 540, rx: 44, fill: '#fff', filter: 'url(#mi-skugga-kort)' }, k);
+  el('rect', { x: 78, y: 498, width: 844, height: 508, rx: 30 }, el('clipPath', { id: 'mi-klipp-kort' }, svg.querySelector('defs')));
+  const [ux, uy, ub] = utsnitt, uh = ub * 508 / 844;   // utsnittet ur bilden, räknat i en 1280×720-ruta: [mitt x, mitt y, bredd]
+  el('image', { href: bild, width: 1280, height: 720, preserveAspectRatio: 'none' }, el('svg', { x: 78, y: 498, width: 844, height: 508,
+    viewBox: `${Math.min(1280 - ub, Math.max(0, ux - ub / 2))} ${Math.min(720 - uh, Math.max(0, uy - uh / 2))} ${ub} ${uh}` }, el('g', { 'clip-path': 'url(#mi-klipp-kort)' }, k)));   // klippet på en egen grupp: på den inre svg:n räknas det i bildens mått
+  if (cirkel.length) {
+    const [x, y, r] = [hoger ? 884 : 116, 530, 96], c = el('g', { transform: `rotate(${hoger ? 8 : -8} ${x} ${y})` }, el('g', { filter: 'url(#mi-skugga)' }, svg));
+    el('circle', { cx: x, cy: y, r: r + 10, fill: '#fff' }, c);
+    el('circle', { cx: x, cy: y, r, fill: GUL, filter: 'url(#mi-vax)' }, c);
+    text(cirkel[0], x + 3, y + 18, r * 0.86, r * 1.3, MORK_TEXT, c); text(cirkel[1], x + 3, y + 58, r * 0.4, r, MORK_TEXT, c);
+  }
+  // tre korta rader med kritbockar, hela blocket mitt i pinnen
+  const rader = punkter.map((rad, i) => text(rad, 0, 1150 + i * 88, 56, 700, BLACK, svg, { 'text-anchor': 'start', 'font-weight': 500 }));
+  const x0 = Math.max(90, 500 - (86 + Math.max(...rader.map(t => t.getComputedTextLength()))) / 2);
+  rader.forEach((t, i) => {
+    const y = 1150 + i * 88;
+    t.setAttribute('x', x0 + 86);
+    el('path', { d: `M${x0} ${y - 22} q10 8 20 22 q12 -26 38 -48`, fill: 'none', stroke: ton, 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#mi-vax-latt)' }, svg);
+  });
+  if (kanal) {
+    el('path', { d: 'M360 1374 q70 -8 140 0 t140 -2', fill: 'none', stroke: ton, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0.35, filter: 'url(#mi-vax-latt)' }, svg);
+    const f = el('g', { opacity: 0.9 }, svg), w = text(kanal, 528, 1444, 44, 760, BLACK, f).getComputedTextLength(), x = 528 - w / 2 - 42;
+    el('circle', { cx: x, cy: 1429, r: 24, fill: ton }, f);
+    el('path', { d: `M${x - 7} ${1429 - 11} L${x + 12} 1429 L${x - 7} ${1429 + 11} Z`, fill: PAPPER }, f);
+  }
+}
+
+window.miniatyr = { strimma, STRIMMA, pin, pinB };
 })();

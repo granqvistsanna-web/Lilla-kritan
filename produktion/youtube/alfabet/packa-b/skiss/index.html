@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sv" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Kritans ABC, Packa väskan (skiss)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EFE6;--ink:#2B2620;--mute:#7A7163;--line:#DDD5C6;--panel:#FAF8F2;--accent:#E4573D}
+[data-theme=dark]{--bg:#1B1916;--ink:#F3EFE6;--mute:#A39A8B;--line:#3A352E;--panel:#24211D;--accent:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Fredoka,system-ui,sans-serif;padding:76px 28px 60px}
+.bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);z-index:9}
+.bar button{font:500 14px Fredoka;color:var(--ink);background:none;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.bar button b{font:500 12px "DM Mono";color:var(--mute);margin-right:6px}
+.bar button.on{background:var(--ink);color:var(--bg)}
+.bar button.on b{color:var(--bg);opacity:.6}
+header{max-width:1500px;margin:0 auto 26px}
+h1{font:600 clamp(28px,3.4vw,46px)/1.05 Fredoka;letter-spacing:-.02em;margin:0 0 8px}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.wrap{max-width:1500px;margin:0 auto;display:grid;gap:26px}
+.variant h2{font:600 26px/1.1 Fredoka;letter-spacing:-.01em;margin:0 0 4px}
+.variant h2 span{font:500 13px "DM Mono";color:var(--accent);margin-right:10px;vertical-align:middle}
+.variant .idea{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.frames{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{padding:8px 4px 0;font-size:15px}
+figcaption i{font:500 12px "DM Mono";font-style:normal;color:var(--mute);margin-right:8px}
+figcaption em{display:block;font-style:normal;color:var(--mute);font-size:13.5px}
+.note{border:1px dashed var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--mute);align-self:start}
+.note b{color:var(--ink);font-weight:500;display:block;margin-bottom:2px}
+.note p{margin:0 0 10px}
+body[data-view="0"] .wrap{grid-template-columns:repeat(3,1fr)}
+body[data-view="0"] .frames{grid-template-columns:1fr}
+body[data-view="0"] .idea{min-height:4.4em}
+body:not([data-view="0"]) .variant{display:none}
+body[data-view="1"] #v1,body[data-view="2"] #v2,body[data-view="3"] #v3{display:block}
+</style>
+</head>
+<body data-view="0">
+<nav class="bar">
+  <button data-v="1"><b>1</b>Ryggsäcken</button>
+  <button data-v="2"><b>2</b>Väskan med fack</button>
+  <button data-v="3"><b>3</b>Delad bild</button>
+  <button data-v="0"><b>0</b>Alla</button>
+  <button id="dark"><b>d</b>Mörkt</button>
+</nav>
+<header>
+  <h1>Packa väskan: bokstaven B</h1>
+  <p>Älgen ska på picknick, och bara saker på B får följa med. Två bilder: älgen bredvid väskan, och väskan uppifrån där sakerna landar. Bokstaven sitter som en lapp på väskan och svarar med sin ton. Fyra saker på B (banan, bulle, boll, bok) och en som får stanna hemma (filten), ca 4 min.</p>
+</header>
+<main class="wrap" id="wrap"></main>
+<script>
+const CREAM='#FAF8F2', INK='#2B2620';
+const F='font-family="Fredoka" font-weight="600"';
+const rim=(d,fill,extra='')=>`<path d="${d}" fill="${CREAM}" stroke="${CREAM}" stroke-width="30" stroke-linejoin="round"/><path d="${d}" fill="${fill}" ${extra}/>`;
+const circ=(r)=>`M${-r},0a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+const IT={
+ banan:`<g transform="scale(.42) rotate(-8)">${rim('M-250,-70 Q-10,230 255,-105 Q268,-128 240,-140 Q40,70 -215,-112 Q-250,-120 -250,-70Z','#F6CF3F')}<path d="M-225,-78 Q-10,170 238,-118" fill="none" stroke="#E2B32C" stroke-width="12" stroke-linecap="round" opacity=".7"/><path d="M240,-140 Q268,-128 255,-105 L274,-150 Q262,-166 246,-158Z" fill="#7A5A2E"/></g>`,
+ bulle:`${rim(circ(82),'#DDA560')}<path d="M0,0 m-8,4 a14,14 0 1,1 20,-10 a30,30 0 1,1 -44,22 a48,48 0 1,1 76,-34 a64,64 0 0,1 -30,78" fill="none" stroke="#8A5A2B" stroke-width="11" stroke-linecap="round"/><g fill="#fff"><circle cx="-40" cy="-44" r="6"/><circle cx="34" cy="-52" r="6"/><circle cx="52" cy="26" r="6"/><circle cx="-50" cy="30" r="6"/><circle cx="2" cy="58" r="6"/></g>`,
+ boll:`${rim(circ(84),'#3F7FD0')}<path d="M-80,-24 Q0,-70 80,-24 L84,10 Q0,-34 -84,10Z" fill="${CREAM}"/><path d="M-70,46 Q0,10 70,46" fill="none" stroke="#F6CF3F" stroke-width="14" stroke-linecap="round"/>`,
+ bok:`<g transform="rotate(-6)">${rim('M-70,-92 h130 a12,12 0 0 1 12,12 v160 a12,12 0 0 1 -12,12 h-130Z','#7B5CC4')}<rect x="-70" y="-92" width="24" height="184" fill="#5A3FA0"/><rect x="-24" y="-56" width="74" height="46" rx="8" fill="${CREAM}"/></g>`,
+ filt:`${rim('M-110,-70 h220 a16,16 0 0 1 16,16 v108 a16,16 0 0 1 -16,16 h-220 a16,16 0 0 1 -16,-16 v-108 a16,16 0 0 1 16,-16Z','#EE8A4B')}<path d="M-126,-20 h252 M-126,26 h252 M-60,-70 v140 M0,-70 v140 M60,-70 v140" stroke="${CREAM}" stroke-width="9" opacity=".75"/>`
+};
+const item=(n,x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${IT[n]}</g>`;
+const label=(w,x,y,col,size=54)=>`<text x="${x}" y="${y}" text-anchor="middle" ${F} font-size="${size}" fill="${INK}"><tspan fill="${col}">${w[0]}</tspan>${w.slice(1)}</text>`;
+const tag=(x,y,r,col,say)=>`<g><circle cx="${x+3}" cy="${y+7}" r="${r}" fill="#000" opacity=".15"/><circle cx="${x}" cy="${y}" r="${r}" fill="${CREAM}"/><circle cx="${x}" cy="${y}" r="${r*.8}" fill="${col}"/><text x="${x}" y="${y+r*.42}" text-anchor="middle" ${F} font-size="${r*1.2}" fill="${CREAM}">B</text>${say?`<path d="M${x+r+16},${y-r*.5} q22,${r*.5} 0,${r} M${x+r+40},${y-r*.8} q36,${r*.8} 0,${r*1.6}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>`:''}</g>`;
+const crayon=(x,y,rot,col)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0,0 L-18,-44 L18,-44Z" fill="${col}"/><rect x="-25" y="-240" width="50" height="198" rx="10" fill="${col}"/><rect x="-25" y="-190" width="50" height="100" fill="#FFD9B0"/></g>`;
+function elk(x,y,s,mood,look=1){
+  const sk=mood=='skeptisk', gl=mood=='glad';
+  const eye=(cx,narrow)=>`<ellipse cx="${cx}" cy="262" rx="13" ry="${narrow?9:19}" fill="#2B1B12"/><circle cx="${cx-4+look*3}" cy="${narrow?259:254}" r="4.5" fill="#fff"/>`;
+  const face=`${eye(268,false)}${eye(424,sk)}<ellipse cx="236" cy="306" rx="24" ry="14" fill="#E98F86" opacity=".75"/><ellipse cx="456" cy="306" rx="24" ry="14" fill="#E98F86" opacity=".75"/>
+   <ellipse cx="322" cy="300" rx="7" ry="5" fill="#8A5A3A"/><ellipse cx="368" cy="300" rx="7" ry="5" fill="#8A5A3A"/>
+   ${sk?`<path d="M322,340 q22,-8 44,2" fill="none" stroke="#6B3F25" stroke-width="7" stroke-linecap="round"/><path d="M246,226 q22,-20 46,-10" fill="none" stroke="#5A3420" stroke-width="8" stroke-linecap="round"/><path d="M402,238 h46" stroke="#5A3420" stroke-width="8" stroke-linecap="round"/>`
+       :gl?`<path d="M318,332 q27,34 54,0Z" fill="#6B3F25"/>`:`<path d="M322,334 q23,18 46,0" fill="none" stroke="#6B3F25" stroke-width="7" stroke-linecap="round"/>`}`;
+  return `<ellipse cx="${x+348*s}" cy="${y+632*s}" rx="${200*s}" ry="${20*s}" fill="#000" opacity=".09"/><g transform="translate(${x} ${y}) scale(${s}) ${sk?'rotate(5 348 600)':''}"><image href="ella.png" width="700" height="700"/>${face}</g>`;
+}
+const fly=(x1,y1,x2,y2)=>`<path d="M${x1},${y1} Q${(x1+x2)/2},${Math.min(y1,y2)-150} ${x2},${y2}" fill="none" stroke="#0004" stroke-width="8" stroke-dasharray="4 20" stroke-linecap="round"/>`;
+
+/* väskor från sidan */
+const ryggsack=(col,dark,say,big)=>`<g><path d="M930,560 q-60,90 -20,200" fill="none" stroke="${dark}" stroke-width="26" stroke-linecap="round"/>
+ <rect x="900" y="500" width="320" height="300" rx="80" fill="${col}"/><ellipse cx="1060" cy="512" rx="140" ry="40" fill="${dark}"/><ellipse cx="1060" cy="518" rx="118" ry="28" fill="${CREAM}"/>
+ <rect x="960" y="640" width="200" height="120" rx="34" fill="${dark}" opacity=".55"/><path d="M960,676 h200" stroke="${CREAM}" stroke-width="7" stroke-dasharray="14 12" opacity=".8"/>
+ <path d="M1212,600 q30,10 34,46" fill="none" stroke="${INK}" stroke-width="5"/></g>${tag(1250,big?700:690,big?74:54,col,say)}`;
+const resvaska=(col,dark,say,big)=>`<g><rect x="860" y="430" width="440" height="270" rx="34" fill="${dark}"/><rect x="884" y="454" width="392" height="222" rx="20" fill="${CREAM}"/>
+ <path d="M884,560 h392" stroke="${col}" stroke-width="12" opacity=".5"/><rect x="860" y="690" width="440" height="120" rx="30" fill="${col}"/><rect x="880" y="690" width="400" height="22" fill="${CREAM}"/>
+ <rect x="1040" y="740" width="80" height="30" rx="12" fill="${dark}"/><path d="M1296,720 q34,6 40,40" fill="none" stroke="${INK}" stroke-width="5"/></g>${tag(1350,big?810:800,big?74:54,col,say)}`;
+
+/* väskan uppifrån */
+const SL={banan:['banan',0],bulle:['bulle',1],boll:['boll',2],bok:['bok',3]};
+function topRygg(col,dark,packed,say,sil){
+  const xs=[455,685,915,1145], ys=[400,430,395,425], rs=[-6,8,-4,6];
+  let s=`<rect x="236" y="116" width="1140" height="660" rx="210" fill="#000" opacity=".12"/><rect x="230" y="100" width="1140" height="660" rx="210" fill="${col}"/>
+   <rect x="290" y="160" width="1020" height="540" rx="160" fill="${dark}"/><rect x="306" y="176" width="988" height="508" rx="146" fill="${CREAM}"/>
+   <rect x="306" y="176" width="988" height="508" rx="146" fill="none" stroke="${col}" stroke-width="8" stroke-dasharray="16 16" opacity=".55"/>
+   <path d="M330,190 q-90,-60 -150,-40" fill="none" stroke="${INK}" stroke-width="6"/>`;
+  Object.values(SL).forEach(([n,i])=>{ if(packed.includes(n)) s+=`<ellipse cx="${xs[i]}" cy="${ys[i]+92}" rx="90" ry="12" fill="#000" opacity=".08"/>`+item(n,xs[i],ys[i],1.15,rs[i])+label(n,xs[i],ys[i]+175,col); });
+  return s+tag(170,150,84,col,say);
+}
+function topFack(col,dark,packed,say){
+  const cs=[[545,290],[1055,290],[545,580],[1055,580]];
+  let s=`<rect x="256" y="112" width="1100" height="680" rx="60" fill="#000" opacity=".12"/><rect x="250" y="96" width="1100" height="680" rx="60" fill="${col}"/><rect x="290" y="136" width="1020" height="600" rx="34" fill="${CREAM}"/>
+   <path d="M800,136 V736 M290,436 H1310" stroke="${col}" stroke-width="20"/><rect x="760" y="60" width="80" height="50" rx="20" fill="none" stroke="${dark}" stroke-width="16"/>
+   <defs><filter id="sil"><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .32 0"/></filter></defs>
+   <path d="M290,170 q-70,-40 -110,-20" fill="none" stroke="${INK}" stroke-width="6"/>`;
+  Object.values(SL).forEach(([n,i])=>{ const [x,y]=cs[i]; s+= packed.includes(n)? item(n,x,y-22,1.25)+label(n,x,y+128,col,50) : `<g filter="url(#sil)">${item(n,x,y-10,1.25)}</g>`; });
+  return s+tag(170,150,84,col,say);
+}
+
+const T={ // tint, väska, mörk
+ 1:['#DCEEF2','#E4573D','#B93F2A'], 2:['#FBE8DA','#2E8B7A','#216A5D'], 3:['#EEF1DC','#3A66C4','#2A4C97']};
+function side(v,f){
+  const [bg,col,dark]=T[v], bag=v==2?resvaska:ryggsack, mouth=v==2?[1080,560]:[1060,500];
+  let s=`<rect width="1600" height="900" fill="${bg}"/>`;
+  if(f==0) return s+elk(40,56,1.2,'nyfiken',2)+bag(col,dark,false,true)+crayon(v==2?1330:1232,v==2?780:668,48,'#F08A3C');
+  if(f==1) return s+elk(40,56,1.2,'nyfiken',2)+bag(col,dark,false)+fly(1380,330,mouth[0]+40,mouth[1]-30)+item('banan',1400,300,1.5);
+  if(f==3) return s+elk(40,56,1.2,'skeptisk',2)+bag(col,dark,false)+item('filt',1390,330,1.25,6)+`<path d="M1500,430 q40,-10 60,-40 m-6,34 l6,-34 l-32,8" fill="none" stroke="#0005" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function ovan(v,f){
+  const [bg,col,dark]=T[v], fn=v==2?topFack:topRygg;
+  return `<rect width="1600" height="900" fill="${bg}"/>`+fn(col,dark,f==2?['banan']:['banan','bulle','boll','bok'],f==2);
+}
+function split(f){
+  const [bg,col,dark]=T[3];
+  const packed=[[],[],['banan'],['banan','bulle'],['banan','bulle','boll','bok']][f];
+  let s=`<rect width="1600" height="900" fill="${bg}"/><g transform="translate(500 110) scale(.7)">${topRygg(col,dark,packed,f==2)}${f==0?crayon(250,170,48,'#F08A3C'):''}</g>`;
+  s+=elk(-10,170,.88,f==3?'skeptisk':f==4?'glad':'nyfiken',2);
+  if(f==1) s+=fly(600,690,820,470)+item('banan',600,720,1.2);
+  if(f==3) s+=item('filt',610,730,1,6);
+  return s;
+}
+const frame=(v,f)=> v==3?split(f): (f==2||f==4)?ovan(v,f):side(v,f);
+
+const V=[
+ {id:'v1',n:'Ryggsäcken',idea:'Mjuk ryggsäck. Uppifrån ligger sakerna löst i en rund öppning med ordet under. Enklast att bygga, och väskan blir en figur man känner igen.',
+  note:['Plus','Stor, rund och vänlig bild. Samma väska i varje film, bara färgen byts.','Minus','Inget i bilden visar hur många saker som fattas.']},
+ {id:'v2',n:'Väskan med fack',idea:'Resväska med fyra fack. Varje fack har sakens skugga, så barnet ser vad som fattas och kan gissa nästa sak. Filten har inget fack.',
+  note:['Plus','Skuggorna ger en gissning till och en tydlig bild av att väskan fylls. Den felaktiga saken förklarar sig själv: den passar ingenstans.','Minus','Skuggan avslöjar saken innan Malin frågar. Mer att rita per bokstav.']},
+ {id:'v3',n:'Delad bild',idea:'Inga klipp. Älgen står till vänster och väskan ligger uppifrån till höger hela filmen. Lugnast, och barnet ser alltid både älgen och väskan.',
+  note:['Plus','Ingen bild att hålla reda på. Älgens min och väskan syns samtidigt, så reaktionen landar direkt.','Minus','Älgen och sakerna blir mindre i bild. Blandar två vinklar i samma bild, vilket kan se konstigt ut.']}
+];
+const CAP=[
+ ['0:10','”Bara saker på B får följa med.”','Kritan ritar B på väskans lapp. Älgen ska på picknick.'],
+ ['0:35','”En banan! Börjar banan på B?”','Saken glider in. Gisspaus 3 s.'],
+ ['0:45','”Banan börjar på B.”','Lappen svarar med sin glada ton, bananen hoppar över kanten och landar.'],
+ ['1:40','”Filt börjar på F. Filten får stanna hemma.”','Lappen är tyst. Älgen ser tveksam ut och skakar på huvudet.'],
+ ['3:10','”Vad ligger i väskan?”','Varje sak poppar på sitt ord: banan, bulle, boll, bok. Sedan går älgen på picknick.']
+];
+document.getElementById('wrap').innerHTML=V.map((v,vi)=>`<section class="variant" id="${v.id}"><h2><span>${vi+1}</span>${v.n}</h2><p class="idea">${v.idea}</p>
+ <div class="frames">${CAP.map((c,f)=>`<figure><svg viewBox="0 0 1600 900">${frame(vi+1,f)}</svg><figcaption><i>${c[0]}</i>${c[1]}<em>${c[2]}</em></figcaption></figure>`).join('')}
+ <div class="note"><p><b>${v.note[0]}</b>${v.note[1]}</p><p><b>${v.note[2]}</b>${v.note[3]}</p></div></div></section>`).join('');
+const set=v=>{document.body.dataset.view=v;document.querySelectorAll('.bar [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v))};
+const dark=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme=='dark'?'light':'dark'};
+document.querySelectorAll('.bar [data-v]').forEach(b=>b.onclick=()=>set(b.dataset.v));
+document.getElementById('dark').onclick=dark;
+addEventListener('keydown',e=>{if('0123'.includes(e.key))set(e.key);if(e.key=='d')dark()});
+set(location.hash.slice(1)||'0');
+</script>
+</body>
+</html>

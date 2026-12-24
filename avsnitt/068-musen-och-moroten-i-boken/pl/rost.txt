@@ -32,15 +32,15 @@
 32-dra-dra  [playful] Ciągniemy, ciągniemy, ciągniemy.
 33-sitter-fast  [chuckles] Oj! Marchewka nie chce wyjść!
 34-vem-graver  [curious] A kto tam kopie?
-35-en-mullvad  [happy] Krecik! Cześć, kreciku!
-36-drar-och-knuffar  [warm] Myszka ciągnie. Krecik pcha.
+35-en-mullvad  [happy] To kret! Cześć, krecie!
+36-drar-och-knuffar  [warm] Myszka ciągnie. Kret pcha.
 37-dra-upp-3  [playful] Ciągniemy, ciągniemy… hop!
 38-en-stor-morot  [surprised] Och! Jaka wielka marchewka!
-39-en-bit-till-dig  [warm] Dziękujemy, kreciku! Kawałek dla ciebie.
+39-en-bit-till-dig  [warm] Dziękujemy, krecie! Kawałek dla ciebie.
 40-knapra  [playful] Chrup, chrup… mniam!
 41-dags-att-saga-hej-da  [warm] No to robimy pa, pa!
 42-hej-da-molnet  [warm] Pa, pa, chmurko! Pa, pa, słoneczko!
-43-hej-da-mullvaden  [warm] Pa, pa, marchewko! Pa, pa, kreciku!
+43-hej-da-mullvaden  [warm] Pa, pa, marchewko! Pa, pa, krecie!
 45-hej-da-musen  [warm] Pa, pa, myszko!
 46-vi-ses-snart  [warm] Do zobaczenia!
 47-en-spade  [happy] Patrz, łopatka! Kopiemy?

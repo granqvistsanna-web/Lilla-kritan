@@ -58,7 +58,8 @@ Gäller alla `avsnitt/*/pl/rost.txt`. Skriven 13 dec 2026 av Claude. **Ingen pol
 | leoparden | lamparcik | m | lamparciku (osäker) |
 | tvättbjörnen | szop, szop pracz | m | szopiku (osäker) |
 | kon | krówka | f | krówko |
-| ankungen / mullvaden | kaczuszka / krecik | f / m | kaczuszko / kreciku |
+| ankungen | kaczuszka | f | kaczuszko |
+| mullvaden | kret | m | krecie; **aldrig *krecik / kreciku***: det är också namnet på en känd tecknad mullvad (Sanna 24/12, 068: *"Yes, replace it"*) |
 | fåglarna / ekorren | ptaszki / wiewiórka | ptaszek m, wiewiórka f | ptaszki / wiewiórko |
 | grisen | świnka | f | świnko |
 | hunden | piesek | m | piesku |

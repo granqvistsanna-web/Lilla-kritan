@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 091 Der Hund baut einen Spielplatz
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-091-de.mp4` (4:34). Miniatyr: **saknas**, det finns ingen svensk bild att utgå från än. Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-091-de.mp4` (4:34). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (godkänd av Sanna 2026-12-24). Text: *Spielplatz bauen!*, etikett *Fahrzeuge lernen*, 5 min. Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur `de/rost.txt` och manuset, för avsnittet har ingen svensk YouTube-text än. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

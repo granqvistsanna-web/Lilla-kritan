@@ -10,11 +10,12 @@ Varje miniatyr finns med avsnittets vanliga bild (`thumbnail/miniatyr-…-de.png
 
 | Film | Kort | Vad som saknas |
 |---|---|---|
-| 091 Hunden bygger en lekplats | `091-de`, `091-pl` | Ingen miniatyr på något språk, ingen bild utan text, ingen rad i mallen. Tyska filmen är klar. |
-| 092 Kritan överraskar med färger | `092-de`, `092-pl` | Samma. Filmerna är inte klara. |
+| 092 Kritan överraskar med färger | `092-de`, `092-pl` | Ingen miniatyr på något språk, ingen bild utan text, ingen rad i mallen. Filmerna är inte klara. |
 | 098 Traktorn drar loss vagnen | `098-de`, `098-pl` | Samma. Filmerna är inte klara. |
 
 De behöver först en hjältebild på svenska. YouTube-texterna är skrivna, ur manuset.
+
+091 Hunden bygger en lekplats fick sin hjältebild senare på kvällen 24/12 (Google Flow, 0 krediter) och finns på svenska, tyska och polska, godkänd av Sanna samma kväll. Den är inte med på arken.
 
 ## Mät om innan uppladdning
 
@@ -27,6 +28,8 @@ Filmen var inte klar, så längden i cirkeln är uppskattad. Ändra `tid` i `ver
 | `046-de` | 5:41 | 6 min |  |
 | `058-de` | 5:50 | 6 min | rösten är inte inspelad |
 | `061-pl` | 4:11 | 4 min |  |
+| `091-pl` | 4:25 | 4 min | rösten är inte inspelad, nära 4:30 |
+| `091` (svenska) | 4:27 | 4 min | nära 4:30, kan bli 5 min |
 | `093-de` | 3:33 | 4 min | nära 3:30, kan bli 3 min |
 | `093-pl` | 3:31 | 4 min | nära 3:30, kan bli 3 min |
 | `104-de` | 4:40 | 5 min | ur den svenska filmen |
@@ -118,8 +121,8 @@ Bokmallen och Dinoland har ingen längd i bilden.
 | `080-pl` | 080 leoparden odlar morotter i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o ogródku 🐆🥕 Lamparcik i marchewki / Spokojne bajki dla maluchów / Mała Kredka | fanns | uppladdad |
 | `090-de` | 090 leoparden stadar stallet i boken | tyska | klar | `flow/miniatyr-bok-de.png` | sv, en | ja | miniatyr-bok.html | Der Leopard macht den Stall sauber 🐆🚜 / Bilderbuch für Kleinkinder: Pferd und Esel / Kleine Kreide (godkänd 24/12) | ny | nej |
 | `090-pl` | 090 leoparden stadar stallet i boken | polska | klar | `flow/miniatyr-bok-pl.png` | sv, en | ja | miniatyr-bok.html | Bajka o stajni 🐆🚜 Lamparcik sprząta stajnię / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
-| `091-de` | 091 leoparden bygger en lekplats i boken | tyska | klar | **saknas** | – | nej | – | Der Hund baut einen Spielplatz 🐶🏗️ / Bilderbuch für Kleinkinder: Bagger und Kran / Kleine Kreide (godkänd 24/12) | ny | nej |
-| `091-pl` | 091 leoparden bygger en lekplats i boken | polska | inte klar | **saknas** | – | nej | – | Bajka o koparce 🐶🏗️ Piesek buduje plac zabaw / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
+| `091-de` | 091 leoparden bygger en lekplats i boken | tyska | klar | `miniatyr-strimma-de.png` | sv | ja | miniatyr.html | Der Hund baut einen Spielplatz 🐶🏗️ / Bilderbuch für Kleinkinder: Bagger und Kran / Kleine Kreide (godkänd 24/12) | ny | nej |
+| `091-pl` | 091 leoparden bygger en lekplats i boken | polska | inte klar | `miniatyr-strimma-pl.png` | sv | ja | miniatyr.html | Bajka o koparce 🐶🏗️ Piesek buduje plac zabaw / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
 | `092-de` | 092 kritan overraskar med farger | tyska | inte klar | **saknas** | – | nej | – | Farben lernen mit dem Malstift 🍎🍌 / Für Kleinkinder: Welche Farbe hat der Apfel? / Kleine Kreide (godkänd 24/12) | ny | nej |
 | `092-pl` | 092 kritan overraskar med farger | polska | inte klar | **saknas** | – | nej | – | Nauka kolorów 🍎🍌 Jakiego koloru jest jabłko? / Spokojne bajki dla maluchów / Mała Kredka (godkänd 24/12) | ny | nej |
 | `093-de` | 093 god natt bondgarden i boken | tyska | inte klar | `miniatyr-strimma-de.png` | sv | ja | miniatyr.html | Gute Nacht, Bauernhof 🌙🐮 / Gutenachtgeschichte für Kleinkinder: Sterne zählen / Kleine Kreide (godkänd 24/12) | ny | nej |

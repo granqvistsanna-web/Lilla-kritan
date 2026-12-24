@@ -34,7 +34,7 @@ Alla titlar, texter och miniatyrer är godkända av Sanna 24/12 (*"Godkänn alla
 | 8 jan | Dinoland 1: Dinon vill ha frukt | `produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten.mp4` | klar | `thumbnail/miniatyr-dinoland.png` |
 | 10 jan | 090 Leoparden städar stallet | `film/avsnitt-090.mp4` | klar: `youtube.md` | `thumbnail/flow/miniatyr-bok.png` |
 | 12 jan | 103 Vad gör djuren? | `film/avsnitt-103.mp4` | klar: `youtube.md` | `thumbnail/flow/miniatyr-bok.png` |
-| 14 jan | ~~100 Kulan rullar~~ **laddas inte upp** (Sanna 24/12: *"skip kulan rullar"*), dagen är ledig | | | |
+| 14 jan | ~~100 Kulan rullar~~ **laddas inte upp** (Sanna 24/12: *"skip kulan rullar"*), dagen gick till 058 Pandan leker ute (Sanna 24/12) | | | |
 | 16 jan | 093 God natt, bondgården | `film/avsnitt-093.mp4` | klar: `youtube.md` | klar: `thumbnail/miniatyr-strimma.png` |
 | 18 jan | 099 Dinon och ägget | `film/avsnitt-099.mp4` | klar: `youtube.md` | `thumbnail/flow/miniatyr-bok.png` |
 | 20 jan | Tittut med fordonen | `produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4` | klar: `fordon/youtube.md` | klar: `fordon/thumbnail/miniatyr-strimma.png` |
@@ -88,6 +88,7 @@ Titel, text, taggar, språk, spellistor, barninställning, datum och tid lästes
 | Lilla Kritan | Short 083 | 2027-01-11 17:00 | https://youtube.com/shorts/Vl489bvaH9Q |
 | Lilla Kritan | 103 Vad gör djuren? | 2027-01-12 12:00 | https://youtu.be/htPoOCsjqJ4 |
 | Lilla Kritan | Short 084 | 2027-01-13 17:00 | https://youtube.com/shorts/_sH0LXmTlTA |
+| Lilla Kritan | 058 Pandan leker ute (ny version) | 2027-01-14 12:00 | https://youtu.be/dJPSO4k-Q-o |
 | Lilla Kritan | Short 089 | 2027-01-15 17:00 | https://youtube.com/shorts/A7NKM9j6DT8 |
 | Lilla Kritan | 093 God natt, bondgården | 2027-01-16 12:00 | https://youtu.be/PIEgwEQQ1eo |
 | Lilla Kritan | Short 085 | 2027-01-17 17:00 | https://youtube.com/shorts/hmk_xmbVVZk |
@@ -227,7 +228,7 @@ Varje miniatyr i Studio är hämtad och jämförd med filerna i repot. **70 att 
 
 - **Bilden godkänd, filmen inte färdig:** 091, 094, 097, 105 (kort, ljudnivå, text, miniatyr), 098 och Kritans ABC R (bara 960×540, behöver slutrendering).
 - **Nio suddiga shorts** (075, 076, 077, 078) görs om i helskärm först, se `shorts-plan-helskarm.md`. Den första skulle ut 31 dec.
-- **Under granskning:** 058, 092, 106, 108, ABC S–Z och Å–Ö, Gissa ljudet på svenska, hemma och musikinstrument, God natt-mixen, Leka-mixen.
+- **Under granskning:** 092, 106, 108, ABC S–Z och Å–Ö, Gissa ljudet på svenska, hemma och musikinstrument, God natt-mixen, Leka-mixen.
 
 ## 5. Väntar på Sanna
 

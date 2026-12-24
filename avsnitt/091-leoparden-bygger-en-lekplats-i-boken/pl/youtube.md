@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 091 Piesek buduje plac zabaw
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-091-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: **saknas**, det finns ingen svensk bild att utgå från än. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-091-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/miniatyr-strimma-pl.png` (godkänd av Sanna 2026-12-24). Text: *Budujemy plac zabaw*, etikett *Poznaj pojazdy*, 4 min (längden uppskattad, mät om ur slutfilmen). Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur `pl/rost.txt` och manuset, för avsnittet har ingen svensk YouTube-text än. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
