@@ -1,5 +1,5 @@
 {
- "at": 1798147836,
+ "at": 1798147841,
  "jobb": [
   {
    "text": "produktion/fframes-bok",
@@ -120,6 +120,16 @@
    "start": 1798147763,
    "slut": 1798147835,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/platser",
+   "vad": "render",
+   "koad": 1798147841
+  },
+  {
+   "text": "produktion/da2/platser",
+   "vad": "render",
+   "koad": 1798147841
   }
  ]
 }
