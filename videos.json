@@ -21678,5 +21678,13 @@
   "file": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
   "status": "granska",
   "name": "Bussen till floden"
+ },
+ "098-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/098-en-1224-1538.mp4",
+  "duration": 143.0,
+  "rendered": "2026-12-24 15:38 (engelska, full kvalitet, Shanny, prenumerera-kort och bokens musik)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-en.mp4",
+  "status": "granska",
+  "name": "098 Traktorn drar loss vagnen (engelska)"
  }
 }
