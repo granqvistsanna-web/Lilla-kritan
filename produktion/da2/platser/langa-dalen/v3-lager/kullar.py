@@ -13,14 +13,15 @@ VIND = {'kulle-skog': [(.10, .43, .55, .28)], 'kulle-grotta': [(.72, .86, .88, .
 # landformerna (Sanna 24/12: "it just looks like bumps in land not varied landscapes"): fotens övertoning i andel av höjden, bredd i px. Ändarna tonas inte ut: formen slutar själv
 FORM = {'skog-vagg': (.02, 3000), 'klippa': (.012, 3000), 'slanter': (.03, 3000), 'fraken-vagg': (.02, 2400), 'stenar': (.02, 2200)}
 # fortsättningarna (Sanna 24/12: "they need so be a bit longer than shown here so scene can move arond"): samma landform vidare åt ena hållet. Den avskurna kanten göms bakom originalet
-FORM.update({'skog-vagg-2': (.02, 3000), 'klippa-2': (.012, 3000), 'slanter-2': (.03, 2600), 'stenar-2': (.02, 2400)})
+FORM.update({'slanter-0': (.03, 2600), 'skog-vagg-2': (.02, 3000), 'klippa-2': (.012, 3000), 'slanter-2': (.03, 2600), 'stenar-2': (.02, 2400)})
 # fjärrlagret (22–30 m bort): tredje talet är hur mycket färgen dämpas mot horisontbandets dova gröna. Mot vitt dis skulle bandet bakom bli starkare än skogen framför
 FORM.update({'fjarr-skog': (.03, 2000, .5)}); BAND = (124, 137, 105); KALLA = {'fjarr-skog': 'skog-vagg'}   # samma skog en gång till: en egen, enklare bild blev en skogklädd kulle
 MJUK = {'klippa': (.55, .76, .045)}   # grottans sandgolv tonar ut i gräset med ojämn kant (Sanna 24/12: "for cave face the sand in entrance more with grass")
 UTAN_STRECK = {'stenar', 'stenar-2'}
-FARG = {'slanter-2': (.913, .932, .887)}   # fortsättningens färg dras mot originalets, mätt i skarven
+FARG = {'slanter-2': (.913, .932, .887), 'slanter-0': (1.13, 1.11, 1.08)}   # fortsättningens färg dras mot originalets, mätt i skarven
+START = {'slanter': (.05, .115)}   # den mörka släntens branta vänsterkant tonar ut i fortsättningen slanter-0 (Sanna 24/12: "the hill with palm trees ends to abrupt to the left")
 SLUT = {'slanter': (.87, .93)}   # högra änden tonar ut mellan de här andelarna, in i fortsättningen som står bakom (annars blir slänten en spetsig kulle framför den)   # ritad utan rakt streck under: beskärs vid sin egen nederkant
-VIND.update({'fjarr-skog': [], 'skog-vagg-2': [(0, 1, .62, 0)], 'klippa-2': [], 'slanter-2': [(.22, .5, .5, 0)], 'stenar-2': [], 'skog-vagg': [(0, 1, .62, 0)], 'klippa': [], 'slanter': [(.10, .42, .46, .04)], 'fraken-vagg': [(0, 1, .92, 0)], 'stenar': []})
+VIND.update({'fjarr-skog': [], 'slanter-0': [], 'skog-vagg-2': [(0, 1, .62, 0)], 'klippa-2': [], 'slanter-2': [(.22, .5, .5, 0)], 'stenar-2': [], 'skog-vagg': [(0, 1, .62, 0)], 'klippa': [], 'slanter': [(.10, .42, .46, .04)], 'fraken-vagg': [(0, 1, .92, 0)], 'stenar': []})
 if __name__ == '__main__':
     for namn in sys.argv[1:] or FORM:
         TON, BRED, *DIS = FORM.get(namn, (.055, 2200))
@@ -34,6 +35,7 @@ if __name__ == '__main__':
         if namn in MJUK: x0, x1, tn = MJUK[namn]; ton[int(x0 * w):int(x1 * w)] = h * tn; hack = hack * (1 + 2 * ndimage.gaussian_filter1d((ton > h * TON * 1.5).astype(float), 30))
         ton = ndimage.gaussian_filter1d(ton, 12)   # stenen och grottans golv har en tydlig kant mot gräset
         t = np.clip((h - 4 - hack[None] * ton / (h * .055) - np.arange(h)[:, None]) / ton, 0, 1); a[..., 3] *= t * t * (3 - 2 * t)
+        if namn in START: s0, s1 = START[namn]; a[..., 3] *= np.clip((u - s0 * w) / ((s1 - s0) * w), 0, 1)[None]
         if namn in SLUT: s0, s1 = SLUT[namn]; a[..., 3] *= np.clip((s1 * w - u) / ((s1 - s0) * w), 0, 1)[None]
         if namn in FARG: a[..., :3] = np.clip(a[..., :3] * FARG[namn], 0, 255)
         if DIS: a[..., :3] += (np.array(BAND) - a[..., :3]) * DIS[0]
