@@ -1,5 +1,5 @@
 {
- "at": 1798129321,
+ "at": 1798129360,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798127617,
    "start": 1798127617,
    "slut": 1798128735,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-de.mp4",
-   "vad": "render",
-   "koad": 1798128353,
-   "start": 1798128534,
-   "slut": 1798128557,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "kolla.sh",
    "vad": "render",
    "koad": 1798128913,
-   "start": 1798129304
+   "start": 1798129304,
+   "slut": 1798129360,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
