@@ -1,5 +1,5 @@
 {
- "at": 1798155044,
+ "at": 1798155046,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -166,6 +166,11 @@
    "text": "natt1.sh",
    "vad": "render",
    "koad": 1798154985
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798155044
   }
  ]
 }
