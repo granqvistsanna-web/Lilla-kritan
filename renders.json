@@ -1,5 +1,5 @@
 {
- "at": 1798087236,
+ "at": 1798087238,
  "jobb": [
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
@@ -15,14 +15,6 @@
    "koad": 1798085767,
    "start": 1798086474,
    "slut": 1798086590,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken",
-   "vad": "render",
-   "koad": 1798085967,
-   "start": 1798085967,
-   "slut": 1798086047,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "om-mat.sh",
    "vad": "render",
    "koad": 1798087234,
-   "start": 1798087235
+   "start": 1798087235,
+   "slut": 1798087238,
+   "kod": 0
   }
  ]
 }
