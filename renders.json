@@ -1,5 +1,5 @@
 {
- "at": 1798082713,
+ "at": 1798082715,
  "jobb": [
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
@@ -130,6 +130,12 @@
    "start": 1798082703,
    "slut": 1798082713,
    "kod": 0
+  },
+  {
+   "text": "dela-tagning.py",
+   "vad": "render",
+   "koad": 1798082713,
+   "start": 1798082713
   }
  ]
 }
