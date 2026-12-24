@@ -1,14 +1,6 @@
 {
- "at": 1798149855,
+ "at": 1798149863,
  "jobb": [
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798149523,
-   "start": 1798149538,
-   "slut": 1798149559,
-   "kod": 0
-  },
   {
    "text": "strip.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798149853,
-   "start": 1798149854
+   "start": 1798149854,
+   "slut": 1798149863,
+   "kod": 0
   }
  ]
 }
