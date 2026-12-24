@@ -75,7 +75,7 @@ const LS = n => ROST_SV[n - 1][1];
 // puh (14, 21), propp (22), kasta: släppet (27), bar: små/röda/smultron (34) och glimtljuden där, stra (38), plopp (40–42), tillg/mums (44),
 // dig (45), dag (46), hejda: ankungen/badbollen/smultronen (50–52)
 export const ORD = PL   // pl 2026-12-24: silencedetect −35 dB + whisper -ml 1 på Julias filer (puf, zatyczkę, rzucamy, Małe/czerwone/poziomki, trawka/żabko, pyk, jedna/Mniam, ciebie, dzień, kaczuszko/piłko/poziomki)
-  ? { puh: [1.60, 2.41], propp: 0.66, kasta: 1.31, bar: [0.98, 1.51, 2.02], barljud: [0.88, 1.41, 1.92], stra: [0.50, 1.94], plopp: [1.41, 1.35, 1.64], tillg: 0.15, mums: 1.46, dig: 1.45, dag: 1.5, hejda: [0.36, 0.40, 0.36] }
+  ? { puh: [1.60, 2.41], propp: 0.66, kasta: 1.91, bar: [0.98, 1.51, 2.02], barljud: [0.88, 1.41, 1.92], stra: [0.50, 1.94], plopp: [1.41, 1.35, 1.64], tillg: 0.15, mums: 1.46, dig: 1.45, dag: 1.5, hejda: [0.36, 0.40, 0.36] }
   : DE   // de 2026-12-15: whisper -ml 1 + silencedetect −32 dB på Mamas filer (pff, Stöpsel, weg, kleine/rote/Erdbeeren, Grashalm/Frosch, plopp, eine/Mjam, dich, Sommertag, Ente/Wasserball/Erdbeeren)
   ? { puh: [1.47, 2.15], propp: 1.05, kasta: 2.45, bar: [0.85, 1.2, 1.75], barljud: [0.65, 1.0, 1.55], stra: [1.16, 2.15], plopp: [1.32, 1.41, 1.42], tillg: 0.25, mums: 1.68, dig: 1.58, dag: 1.2, hejda: [0.71, 0.44, 0.72] }   // hejda mätt om 2026-12-18 (nya tagningar 49–53)
   : EN
