@@ -1,5 +1,5 @@
 {
- "at": 1798120067,
+ "at": 1798120105,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -187,6 +187,11 @@
    "text": "qa-uttal.py",
    "vad": "render",
    "koad": 1798119727
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "render",
+   "koad": 1798120103
   }
  ]
 }
