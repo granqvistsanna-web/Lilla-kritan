@@ -21230,7 +21230,7 @@
   "duration": 264.7,
   "rendered": "2026-12-24 06:30 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "057 Katten tvättar händerna (polska)"
  },
  "023-pl": {
@@ -21238,7 +21238,7 @@
   "duration": 210.4,
   "rendered": "2026-12-24 06:37 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "023 Björnen tvättar händerna (polska)"
  },
  "022-pl": {
@@ -21246,7 +21246,7 @@
   "duration": 199.0,
   "rendered": "2026-12-24 06:42 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "022 Kaninen äter frukost (polska)"
  },
  "055-pl": {
@@ -21254,7 +21254,7 @@
   "duration": 234.5,
   "rendered": "2026-12-24 06:52 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "055 Räven borstar tänderna (polska)"
  },
  "056-pl": {
@@ -21262,7 +21262,7 @@
   "duration": 222.2,
   "rendered": "2026-12-24 07:15 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "056 Räven går och lägger sig (polska)"
  },
  "054-pl": {
@@ -21270,7 +21270,7 @@
   "duration": 272.2,
   "rendered": "2026-12-24 07:46 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "054 Lammet badar (polska)"
  },
  "029-pl": {
@@ -21278,7 +21278,7 @@
   "duration": 264.3,
   "rendered": "2026-12-24 09:00 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "029 Leoparden plockar äpplen (polska)"
  },
  "dinoland-1-en": {
@@ -21294,7 +21294,7 @@
   "duration": 202.2,
   "rendered": "2026-12-24 09:35 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "022 Kaninen äter frukost (tyska)"
  },
  "053-pl": {
@@ -21302,7 +21302,7 @@
   "duration": 232.1,
   "rendered": "2026-12-24 09:44 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "053 Leoparden städar (polska)"
  },
  "107": {
@@ -21326,7 +21326,7 @@
   "duration": 248.2,
   "rendered": "2026-12-24 13:14 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "059 Räven plockar blåbär (tyska)"
  },
  "059-pl": {
@@ -21334,7 +21334,7 @@
   "duration": 236.4,
   "rendered": "2026-12-24 13:25 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "059 Räven plockar blåbär (polska)"
  },
  "078-en": {
@@ -21668,7 +21668,7 @@
   "duration": 275.9,
   "rendered": "2026-12-24 15:02 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "026 Zebran går och lägger sig (tyska)"
  },
  "110": {
@@ -21885,7 +21885,7 @@
   "duration": 274.0,
   "rendered": "2026-12-24 16:38 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "091 Der Hund baut einen Spielplatz (tyska)",
   "manus": [
    [
@@ -22081,7 +22081,7 @@
   "duration": 205.5,
   "rendered": "2026-12-24 16:39 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "103 Co robią zwierzątka? (polska)",
   "manus": [
    [
@@ -22382,7 +22382,7 @@
   "duration": 310.8,
   "rendered": "2026-12-24 16:39 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "099 Dinozaur i jajko (polska)",
   "manus": [
    [
@@ -22717,7 +22717,7 @@
   "duration": 210.1,
   "rendered": "2026-12-24 17:07 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "090 Der Leopard macht den Stall sauber (tyska)",
   "manus": [
    [
@@ -22977,7 +22977,7 @@
   "duration": 275.6,
   "rendered": "2026-12-24 17:42 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "027 Zebran plockar undan (tyska)"
  },
  "052-pl": {
@@ -22985,7 +22985,7 @@
   "duration": 256.5,
   "rendered": "2026-12-24 17:50 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "052 Zebran klär på sig (polska)"
  },
  "060-pl": {
@@ -22993,7 +22993,7 @@
   "duration": 274.1,
   "rendered": "2026-12-24 18:01 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-pl.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "060 Kaninen går på pottan (polska)"
  },
  "053-de": {
@@ -23001,7 +23001,7 @@
   "duration": 249.5,
   "rendered": "2026-12-24 19:53 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-de.mp4",
-  "status": "granska",
+  "status": "pagar",
   "name": "053 Leoparden städar (tyska)"
  }
 }
