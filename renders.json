@@ -1,5 +1,5 @@
 {
- "at": 1798114850,
+ "at": 1798114856,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -40,14 +40,6 @@
    "vad": "render",
    "koad": 1798101389,
    "start": 1798114829
-  },
-  {
-   "text": "produktion/youtube/bilderbok-intro-en/djur.json --de",
-   "vad": "render",
-   "koad": 1798101956,
-   "start": 1798103012,
-   "slut": 1798103029,
-   "kod": 0
   },
   {
    "text": "stillar.sh",
@@ -176,7 +168,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-pl.mp4",
    "vad": "render",
    "koad": 1798114604,
-   "start": 1798114604
+   "start": 1798114604,
+   "slut": 1798114855,
+   "kod": 0
   },
   {
    "text": "avsnitt/111-bussen-till-skogen/riggtest.py",
