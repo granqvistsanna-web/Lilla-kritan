@@ -1,5 +1,5 @@
 {
- "at": 1798152740,
+ "at": 1798152752,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -182,6 +182,11 @@
    "text": "produktion/da2/dinon-gommer-sig/bild-dal.mp4",
    "vad": "render",
    "koad": 1798152707
+  },
+  {
+   "text": "produktion/da2/god-natt-dinon",
+   "vad": "förhandsvisning",
+   "koad": 1798152751
   }
  ]
 }
