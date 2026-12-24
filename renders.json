@@ -1,5 +1,5 @@
 {
- "at": 1798125567,
+ "at": 1798125582,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798125414
+   "koad": 1798125414,
+   "start": 1798125580
   },
   {
    "text": "rensa-target.py",
