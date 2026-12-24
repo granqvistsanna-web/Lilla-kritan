@@ -1,14 +1,6 @@
 {
- "at": 1798087474,
+ "at": 1798087507,
  "jobb": [
-  {
-   "text": "kor.sh",
-   "vad": "render",
-   "koad": 1798086720,
-   "start": 1798086750,
-   "slut": 1798086763,
-   "kod": 0
-  },
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "b059.sh",
    "vad": "render",
    "koad": 1798087462,
-   "start": 1798087462
+   "start": 1798087462,
+   "slut": 1798087506,
+   "kod": 0
   },
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
