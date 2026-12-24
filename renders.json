@@ -1,5 +1,5 @@
 {
- "at": 1798083210,
+ "at": 1798083213,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798082359,
    "start": 1798082750,
    "slut": 1798082966,
-   "kod": 0
-  },
-  {
-   "text": "dela-tagning.py",
-   "vad": "render",
-   "koad": 1798082703,
-   "start": 1798082703,
-   "slut": 1798082713,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "render",
    "koad": 1798083089,
-   "start": 1798083210
+   "start": 1798083210,
+   "slut": 1798083213,
+   "kod": 0
   },
   {
    "text": "dela.sh",
