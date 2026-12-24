@@ -1,14 +1,6 @@
 {
- "at": 1798150899,
+ "at": 1798150902,
  "jobb": [
-  {
-   "text": "strip-fore.mjs",
-   "vad": "render",
-   "koad": 1798149999,
-   "start": 1798149999,
-   "slut": 1798150009,
-   "kod": 0
-  },
   {
    "text": "stillark.sh",
    "vad": "render",
@@ -131,12 +123,19 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
    "vad": "render",
    "koad": 1798150855,
-   "start": 1798150856
+   "start": 1798150856,
+   "slut": 1798150897,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798150895
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
+   "vad": "render",
+   "koad": 1798150897
   }
  ]
 }
