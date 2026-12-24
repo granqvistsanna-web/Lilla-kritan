@@ -809,7 +809,7 @@ mod test {
     fn varje_bildruta_som_i_js() {
         let d = las("lagen.json");
         let rutor = d["rutor"].as_array().unwrap();
-        assert_eq!(rutor.len(), 6957);
+        assert_eq!(rutor.len(), 6990);
         let (mut max, mut fel) = (BTreeMap::new(), vec![]);
         for (i, r) in rutor.iter().enumerate() {
             // facit genom samma structar, så att bara det Rust läser jämförs

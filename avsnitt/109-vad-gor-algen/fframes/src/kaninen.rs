@@ -157,7 +157,7 @@ mod test {
     fn varje_bildruta_som_i_js() {
         let d = las("lagen.json");
         let rutor = d["rutor"].as_array().unwrap();
-        assert_eq!(rutor.len(), 6957);
+        assert_eq!(rutor.len(), 6990);
         let (mut max, mut fel) = (BTreeMap::new(), vec![]);
         for (i, r) in rutor.iter().enumerate() {
             let vantat = serde_json::to_value(serde_json::from_value::<Kanin>(r["kanin"].clone()).unwrap()).unwrap();
