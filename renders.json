@@ -1,5 +1,5 @@
 {
- "at": 1798117277,
+ "at": 1798117387,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -62,14 +62,6 @@
    "koad": 1798113807,
    "start": 1798115718,
    "slut": 1798115921,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener --de",
-   "vad": "render",
-   "koad": 1798114392,
-   "start": 1798114618,
-   "slut": 1798114807,
    "kod": 0
   },
   {
@@ -182,7 +174,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798116997,
-   "start": 1798116998
+   "start": 1798116998,
+   "slut": 1798117387,
+   "kod": 0
   },
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken",
