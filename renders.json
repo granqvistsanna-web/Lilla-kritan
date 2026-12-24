@@ -1,5 +1,5 @@
 {
- "at": 1798122959,
+ "at": 1798122963,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -33,7 +33,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
-   "koad": 1798116774
+   "koad": 1798116774,
+   "start": 1798122959
   },
   {
    "text": "granser.py",
