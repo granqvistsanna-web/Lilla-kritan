@@ -1,5 +1,5 @@
 {
- "at": 1798100144,
+ "at": 1798100301,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
@@ -187,6 +187,11 @@
    "text": "ord3d.sh",
    "vad": "render",
    "koad": 1798100144
+  },
+  {
+   "text": "rendera-djungel.sh",
+   "vad": "render",
+   "koad": 1798100300
   }
  ]
 }
