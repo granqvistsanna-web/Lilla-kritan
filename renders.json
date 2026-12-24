@@ -1,5 +1,5 @@
 {
- "at": 1798123951,
+ "at": 1798124003,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -39,14 +39,6 @@
    "koad": 1798119677,
    "start": 1798121234,
    "slut": 1798123070,
-   "kod": 0
-  },
-  {
-   "text": "qa-uttal.py",
-   "vad": "render",
-   "koad": 1798119727,
-   "start": 1798120240,
-   "slut": 1798120862,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada/ny.mp4",
    "vad": "render",
    "koad": 1798123654,
-   "start": 1798123730
+   "start": 1798123730,
+   "slut": 1798124002,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
