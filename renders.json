@@ -1,5 +1,5 @@
 {
- "at": 1798101719,
+ "at": 1798101722,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -177,6 +177,16 @@
    "start": 1798101706,
    "slut": 1798101719,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
+   "vad": "render",
+   "koad": 1798101719
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798101721
   }
  ]
 }
