@@ -1,5 +1,5 @@
 {
- "at": 1798115290,
+ "at": 1798115346,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -15,18 +15,12 @@
    "kod": 0
   },
   {
-   "text": "bygg-en.sh",
-   "vad": "render",
-   "koad": 1798100424,
-   "start": 1798103030,
-   "slut": 1798113831,
-   "kod": 0
-  },
-  {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798101389,
-   "start": 1798114829
+   "start": 1798114829,
+   "slut": 1798115346,
+   "kod": 0
   },
   {
    "text": "stillar.sh",
