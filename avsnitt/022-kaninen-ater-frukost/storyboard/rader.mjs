@@ -52,10 +52,8 @@ export const L = n => ROST[n - 1][1];
 // Engelska (Shanny 2026-12-04, silencedetect −35 dB): "Chomp"/"Gulp" och "yum" i 19, 20 och 18-och-mjolken, "Good morning" i 04.
 // Polska (Julia 2026-12-23, whisper -ml 1 + silencedetect −35 dB): hej = "Dzień dobry", tugga = "Am", mums = "mniam", "Łyk" i 18-och-mjolken.
 const ORD_PL = { hej: 1.1,19: { tugga: 1.25, mums: 1.79 }, 20: { tugga: 1.1, mums: 1.9 }, 24: { tugga: 1.19, mums: 1.83 } };
-// ⚠ TYSKA ORDTIDER SAKNAS: mät på rösterna i roster/kaninen-ater-frukost-de/ och fyll i samma nycklar som ORD_PL
-// (hej = hälsningen i 04, tugga/mums i 19, 20 och 18-och-mjolken = 24). Ingen reserv: ?de kastar fel tills tabellen är ifylld.
-const ORD_DE = null;
-if (DE && !ORD_DE) throw new Error('022: ORD_DE (tyska ordtider) är inte ifylld i storyboard/rader.mjs');
+// Tyska (Mama 2026-12-24, whisper -ml 1 + silencedetect −35 dB): hej = "Guten Morgen", tugga = "Haps", mums = "lecker", "Gluck" i 18-och-mjolken.
+const ORD_DE = { hej: 1.47, 19: { tugga: 1.12, mums: 1.72 }, 20: { tugga: 1.49, mums: 2.09 }, 24: { tugga: 1.36, mums: 1.87 } };
 export const ORD = PL ? ORD_PL : DE ? ORD_DE : EN
   ? { hej: 1.6, 19: { tugga: 1.8, mums: 2.56 }, 20: { tugga: 1.5, mums: 2.28 }, 24: { tugga: 1.54, mums: 2.28 } }
   : { hej: 1.1, 19: { tugga: 2.3, mums: 3.35 }, 20: { tugga: 2.2, mums: 3.27 }, 24: { tugga: 1.45, mums: 2.25 } };
