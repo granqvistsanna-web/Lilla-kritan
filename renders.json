@@ -1,5 +1,5 @@
 {
- "at": 1798123079,
+ "at": 1798123085,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -13,14 +13,6 @@
    "start": 1798119334,
    "slut": 1798119563,
    "kod": 1
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798115378,
-   "start": 1798118874,
-   "slut": 1798119334,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -141,7 +133,9 @@
    "text": "rendera.mjs",
    "vad": "render",
    "koad": 1798122135,
-   "start": 1798123073
+   "start": 1798123073,
+   "slut": 1798123084,
+   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
