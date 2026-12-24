@@ -1,14 +1,6 @@
 {
- "at": 1798099378,
+ "at": 1798099391,
  "jobb": [
-  {
-   "text": "avsnitt/056-raven-gar-och-lagger-sig/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798091531,
-   "start": 1798091531,
-   "slut": 1798091603,
-   "kod": 0
-  },
   {
    "text": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-pl.mp4",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798099362,
-   "start": 1798099378
+   "start": 1798099378,
+   "slut": 1798099390,
+   "kod": 0
   }
  ]
 }
