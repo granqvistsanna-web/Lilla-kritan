@@ -194,12 +194,20 @@ fn klippet<'a>(ctx: C<'_, 'a, '_>, n: usize, s: f64, k: Tz) -> Vec<S<'a>> {
             // över badkaret syns bara det som är ovanför kanten (fötterna är över den när de passerar änden)
             l.push(if q.x > TX - 500. * TS { svgr!(<g><clipPath id="vattnet"><rect x="-1200" y="-900" width="2600" height={KANT + 30. + 900.} /></clipPath><g clip-path="url(#vattnet)">{kan}</g></g>) } else { kan });
             let ank = if n == 3 { Some(r::ankan(s)) } else { None };
-            if let Some((p, v, b, false)) = ank { l.push(anka(ctx, p, v, b, k)); }
             if huvud > 0. { let h = |x: f64, y: f64| q.varld([x, y + q.lyft(y)]); let (a, b, c) = (h(505., 214.), h(430., 236.), h(575., 240.)); l.push(tuss(b[0], b[1], 19. * huvud)); l.push(tuss(c[0], c[1], 17. * huvud)); l.push(tuss(a[0], a[1], 27. * huvud)); }
             l.push(kar(ctx, k));
             l.extend(kantskum(m, s, vag, true));
             l.push(tassar(ctx, &q, k));
-            if let Some((p, v, b, true)) = ank { l.push(anka(ctx, p, v, b, k)); }
+            match ank {
+                // Ankan guppar framför tassen och armen (armen går bakom ankan), nersänkt i skummet: det som är under kanten syns inte,
+                // och skummet närmast ankan ligger framför den.
+                Some((p, v, b, false)) => {
+                    l.push(svgr!(<g><clipPath id="ankvatten"><rect x="-1200" y="-900" width="2600" height={KANT + 6. + 900.} /></clipPath><g clip-path="url(#ankvatten)">{anka(ctx, p, v, b, k)}</g></g>));
+                    l.extend(kantskum(m, s, vag, true).into_iter().enumerate().filter(|(i, _)| (TX - 292. + 37. * *i as f64 - p[0]).abs() < 85.).map(|(_, t)| t));
+                }
+                Some((p, v, b, true)) => l.push(anka(ctx, p, v, b, k)),
+                None => {}
+            }
             // dropparna: öronen (3), slagen i vattnet och skakningen (4), och plasket när kaninen landar i badet
             let mut d = vec![];
             if n == 2 {
@@ -227,12 +235,11 @@ fn klippet<'a>(ctx: C<'_, 'a, '_>, n: usize, s: f64, k: Tz) -> Vec<S<'a>> {
             let fm: Vec<S<'a>> = [(-46., 14., 17.), (-24., 34., 20.), (8., 40., 22.), (36., 28., 18.), (50., 8., 13.)].iter().enumerate().map(|(i, (x, y, r))| tuss(512. + x, 462. + y, r * kl(0., 1., m * 1.6 - 0.12 * i as f64))).collect();
             l.push(svgr!(<g transform={svg(a)}>{fm}</g>));
             let (g, v) = r::borste(s);
-            let b = sak(ctx, "tandborsten.png", mul(mul(mul(fl(g[0], g[1]), vr(v)), sk(-BS, BS)), fl(-700., -150.)), BS, k);   // spegelvänd: borsthuvudet mot munnen
+            let b = sak(ctx, "tandborsten.png", mul(mul(mul(fl(g[0], g[1]), vr(v)), sk(-BS, BS)), fl(-GREPP, -150.)), BS, k);   // spegelvänd: borsthuvudet mot munnen
             let mugg = sak(ctx, "tandborstmuggen.png", vid([379., 760.], MUGG, 0., 0.1), 0.1, k);
             let fat = svgr!(<g>{handfat(ctx, k)}{kran(k, "kran")}</g>);
-            // borsten står i muggen tills den lyfts över kanten, sedan är den framför; tassen är framför muggen hela tiden
-            if s < 1.32 || s > 6.65 { l.push(b); l.push(mugg); } else { l.push(mugg); l.push(b); }
-            l.push(tassar(ctx, &q, k)); l.push(fat);
+            // kaninen står bakom handfatet och muggen står på kanten: muggen är framför både borsten och tassen
+            l.push(b); l.push(tassar(ctx, &q, k)); l.push(mugg); l.push(fat);
             let u = stund(s, 7.35, 8.2, 0.2); let h = pa(a, [548., 452.]);
             l.push(glimt(h[0], h[1], 20. * u, 14. * sv(0.5, s)));
         }
@@ -264,16 +271,19 @@ fn klippet<'a>(ctx: C<'_, 'a, '_>, n: usize, s: f64, k: Tz) -> Vec<S<'a>> {
         }
         _ => {
             l.push(sak(ctx, "sangen.png", vid([636., 653.], [0., MARK], 0., SS), SS, k));
-            l.push(sak(ctx, "kudde-v2-tunn.png", vid([414., 620.], [-300., MADRASS + 16.], -6., 0.24), 0.24, k));
+            l.push(sak(ctx, "kudde-v2-tunn.png", vid([414., 620.], [-292., MADRASS + 22.], -8., 0.29), 0.29, k));
             l.push(figur(ctx, &q, folj, k, &utan));
             let p = r::nalle_sang(s);
-            let m = mul(mul(q.plats(), q.grupp()), vid([425., 430.], p, 0., NS));
+            let m = mul(mul(q.plats(), q.grupp()), vid([425., 430.], p, 10. * q.ligg, NS));
             l.push(nalle(ctx, m, NS * K, e(s, 6.2, 6.4), k));
             l.push(tassar(ctx, &q, k));
             let u = r::tacket(s);
             // vikt vid fotändan, sedan uppdraget till hakan
-            let (sx, sy) = (mix(0.2, 0.3, u), mix(0.3, 0.86, e(u, 0., 0.7)));
-            l.push(sak(ctx, "tacket.png", mul(mul(fl(436., MADRASS + 46.), sk(sx, sy)), fl(-1310., -470.)), (sx * sy).sqrt(), k));
+            // uppdraget följer det kroppen: lite över ryggen vid nallens haka, sluttande ner mot fötterna
+            // (vänstra nederkanten ligger kvar på madrassen, fotändan hänger lite längre ner över kanten)
+            // övre vänstra hörnet dras upp och in över ryggen (lut), så att svansen hamnar under täcket
+            let (sx, sy, ner, lut) = (mix(0.2, 0.285, u), mix(0.3, 0.94, e(u, 0., 0.7)), (3.5 * u).to_radians().tan(), 0.08 * u);
+            l.push(sak(ctx, "tacket.png", mul(mul(mul(fl(436., MADRASS + 46. + 1310. * sx * ner), [1., ner, lut, 1., 0., 0.]), sk(sx, sy)), fl(-1310., -470.)), (sx * sy).sqrt(), k));
         }
     }
     l
@@ -305,7 +315,7 @@ const LJUD: &[(usize, f64, &str, f64, Option<f64>)] = &[
     (1, 2.2, "slurp/slurp-3", 0.6, None), (1, 3.0, "slurp/slurp-4", 0.6, None), (1, 3.8, "slurp/slurp-5", 0.6, None), (1, 7.5, "kanin-ny/kanin-ny-mmm-1", 0.8, None),
     (2, 0.9, "hopp-mjuk/hopp-mjuk-1", 0.7, None), (2, 1.93, "plask-stor/plask-stor-1", 0.6, None), (2, 3.55, "skaka-vatten/skaka-vatten-1", 0.4, Some(1.1)), (2, 5.75, "pop/pop-1", 0.6, None), (2, 6.6, "kanin-ny/kanin-ny-mmm-2", 0.7, None),
     (3, 0.4, "badanka-pip/badanka-pip-1", 0.5, None), (3, 0.75, "plask/plask-1", 0.6, None), (3, 1.2, "plask/plask-2", 0.6, None), (3, 1.65, "plask/plask-3", 0.6, None), (3, 2.1, "plask/plask-4", 0.6, None), (3, 2.55, "plask/plask-1", 0.6, None), (3, 3.35, "plask-stor/plask-stor-2", 0.6, None), (3, 4.17, "badanka-pip/badanka-pip-2", 0.6, None), (3, 4.55, "kanin-ny/kanin-ny-fniss-1", 0.8, None), (3, 6.5, "hopp-mjuk/hopp-mjuk-2", 0.7, None), (3, 7.65, "landa-mjuk/landa-mjuk-1", 0.6, None), (3, 7.95, "skaka-vatten/skaka-vatten-1", 0.5, Some(1.1)),
-    (4, 1.8, "handduk-gnugg/handduk-gnugg-1", 0.6, None), (4, 3.95, "handduk-gnugg/handduk-gnugg-2", 0.5, None), (4, 5.2, "handduk-gnugg/handduk-gnugg-3", 0.5, None), (4, 6.45, "handduk-gnugg/handduk-gnugg-4", 0.5, None), (4, 7.3, "pop/pop-2", 0.6, None), (4, 8.95, "pop/pop-3", 0.6, None), (4, 9.2, "kanin-ny/kanin-ny-fortjust-1", 0.8, None),
+    (4, 1.8, "handduk-gnugg/handduk-gnugg-1", 0.6, None), (4, 4.0, "handduk-gnugg/handduk-gnugg-2", 0.5, None), (4, 5.3, "handduk-gnugg/handduk-gnugg-3", 0.5, None), (4, 6.4, "pop/pop-2", 0.6, None), (4, 7.2, "handduk-gnugg/handduk-gnugg-4", 0.5, None), (4, 8.4, "handduk-gnugg/handduk-gnugg-1", 0.5, None), (4, 9.25, "pop/pop-3", 0.6, None), (4, 9.5, "kanin-ny/kanin-ny-fortjust-1", 0.8, None),
     (5, 1.8, "borsta/borsta-1", 0.6, Some(1.5)), (5, 4.8, "borsta/borsta-2", 0.6, Some(1.4)), (5, 7.35, "glimt/glimt-2", 0.6, None),
     (6, 0.35, "kanin-ny/kanin-ny-fortjust-2", 0.8, None), (6, 2.6, "kanin-ny/kanin-ny-mmm-1", 0.7, None), (6, 7.0, "smasteg/smasteg-1", 0.5, Some(2.3)),
     (7, 1.55, "bokblad/bokblad-1", 0.7, None), (7, 4.2, "noff-gullig/noff-gullig-2", 0.7, None), (7, 6.7, "noff-gullig/noff-gullig-4", 0.7, None),

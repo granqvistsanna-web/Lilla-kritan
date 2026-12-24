@@ -34,6 +34,17 @@ pub const GRIS_HAND: [P2; 2] = [[180., 646.], [838., 645.]];
 #[derive(Clone, Copy, Default)]
 pub struct Hand { pub mal: P2, pub rikt: f64, pub k: f64 }
 pub fn hand(x: f64, y: f64, rikt: f64, k: f64) -> Hand { Hand { mal: [x, y], rikt, k } }
+/// En arm som svänger mellan vilan vid sidan (k 0) och ett mål framför kroppen (k 1) kring axeln: tassen går i en båge under axeln, utanför
+/// kroppen, och sträcks sedan in mot målet. Scenen ritar armen hela vägen (k 1); vid k 0 är det riggens egen arm.
+fn sving(fig: &Fig, i: usize, mal: Hand, k: f64) -> Hand {
+    if k <= 0. { return Hand::default(); }
+    let (v, (a, h)) = (fig.vila(i), fig.arm(i));
+    let rikt = mix(v.rikt, mal.rikt, k);
+    let th = |r: f64| (if i == 0 { -r } else { 180. + r }).to_radians();
+    let (l, (t0, t1)) = ((h[0] - a[0]).hypot(h[1] - a[1]), (th(v.rikt), th(rikt)));
+    let runt = [v.mal[0] + l * (t1.cos() - t0.cos()), v.mal[1] + l * (t1.sin() - t0.sin())];
+    Hand { mal: mix2(runt, mal.mal, e(k, 0.35, 1.)), rikt, k: 1. }
+}
 fn hmix(a: Hand, b: Hand, k: f64) -> Hand { Hand { mal: mix2(a.mal, b.mal, k), rikt: mix(a.rikt, b.rikt, k), k: mix(a.k, b.k, k) } }
 
 #[derive(Clone)]
@@ -81,12 +92,22 @@ impl Fig {
         [(m[3] * x - m[2] * y) / d, (m[0] * y - m[1] * x) / d - self.lyft(if self.gris { 582. } else { 567. })]
     }
     /// tassens [mitt, armens vridning ur bilden] i figurens grupp
-    pub fn tass(&self, i: usize) -> (P2, f64) {
+    /// armens fäste (axeln) och tassens mitt i vilan, i figurens ruta
+    pub fn arm(&self, i: usize) -> (P2, P2) {
         let d = &self.rigg().d;
         let n = if i == 1 { "r" } else { "l" };
         let par = |v: &serde_json::Value| [v[0].as_f64().unwrap(), v[1].as_f64().unwrap()];
-        let a = par(&d["RIGG"][format!("arm-{n}")]);
-        let h = if self.gris { GRIS_HAND[i] } else { par(&d["HAND"][n]) };
+        (par(&d["RIGG"][format!("arm-{n}")]), if self.gris { GRIS_HAND[i] } else { par(&d["HAND"][n]) })
+    }
+    /// armens vila som Hand med k 1: samma plats och vinkel som riggens egen arm
+    pub fn vila(&self, i: usize) -> Hand {
+        let mut q = self.clone(); q.hand[i] = Hand::default();
+        let ((pos, v0), (a, h)) = (q.tass(i), self.arm(i));
+        let vila = (h[1] - a[1]).atan2(h[0] - a[0]).to_degrees();
+        Hand { mal: [pos[0], pos[1] - self.lyft(a[1])], rikt: if i == 0 { -v0 - vila } else { v0 - 180. + vila }, k: 1. }
+    }
+    pub fn tass(&self, i: usize) -> (P2, f64) {
+        let (a, h) = self.arm(i);
         let vila = (h[1] - a[1]).atan2(h[0] - a[0]).to_degrees();
         let (sg, fa, pa_) = (if i == 1 { -1. } else { 1. }, self.f.armar[i], self.p.armar[i]);
         let v0 = sg * (if self.gris { fa + pa_ } else { 8. + (fa - 8.) * (1. - pa_.abs() / 30.).max(0.) + pa_ });
@@ -255,6 +276,11 @@ pub fn ankan(s: f64) -> (P2, f64, f64, bool) {
 const TOX: f64 = -400.;
 pub const KNOPP: P2 = [-128., KANT + 20.];
 pub const HS: f64 = 0.24;   // handduken 230 px hög
+/// handdukens flyttar (från, till): magen, vänster kind, vänster öra, höger kind (tassarna byter mitt för ansiktet), höger öra, tillbaka på kanten
+const TO: [P2; 6] = [[1.0, 1.7], [3.5, 4.0], [4.75, 5.25], [6.6, 7.2], [7.85, 8.35], [9.45, 10.3]];
+/// örat är torrt och ploppar upp
+pub const PLOPP: P2 = [6.4, 9.25];
+fn to(s: f64, i: usize) -> f64 { e(s, TO[i][0], TO[i][1]) }
 /// handduken: fästet uppe (bildens 269, 90) i världen, lutning, höjdens skala (hopkramad), släp i sidled (skevning)
 pub fn handduk(s: f64) -> (P2, f64, f64, f64) {
     let fig = torkar_kropp(s);
@@ -262,57 +288,71 @@ pub fn handduk(s: f64) -> (P2, f64, f64, f64) {
     let g = sv(0.95, s);
     let mage = r(512. + 34. * g, 556.);
     let kind = |sida: f64| r(512. + sida * (158. + 6. * g), 398. + 12. * sv(1.9, s));
-    let ora = |sida: f64| r(512. + sida * 258., 268. + 16. * sv(1.7, s));
-    let l: [(f64, f64, P2, f64); 6] = [(1.0, 1.7, mage, 0.62), (3.5, 4.0, kind(1.), 0.46), (4.75, 5.2, kind(-1.), 0.46), (6.0, 6.5, ora(-1.), 0.5), (7.6, 8.2, ora(1.), 0.5), (9.2, 10.2, KNOPP, 1.)];
+    // det våta örat hänger ner längs huvudet: handduken är vid kinden, inte uppe i luften
+    let ora = |sida: f64| r(506. + sida * ORA[0], ORA[1] + 10. * sv(1.7, s));
+    // (mål, höjd, båge neråt i px): till magen i en båge under axeln, så att armen hänger från axeln hela vägen
+    let l = [(mage, 0.62, 48.), (kind(-1.), 0.46, 0.), (ora(-1.), 0.5, 0.), (kind(1.), 0.46, 34.), (ora(1.), 0.5, 0.), (KNOPP, 1., 0.)];
     let (mut q, mut h, mut slap) = (KNOPP, 1., 0.);
-    for (a, b, m, hh) in l { let k = e(s, a, b); let fore = q; q = mix2(q, m, k); h = mix(h, hh, k); slap += (m[0] - fore[0]) * -0.05 * (PI * kl(0., 1., (s - a) / (b - a))).sin(); }
+    for (i, (m, hh, ner)) in l.into_iter().enumerate() { let k = to(s, i); let fore = q; q = mix2(q, m, k); h = mix(h, hh, k);
+        let b = (PI * kl(0., 1., (s - TO[i][0]) / (TO[i][1] - TO[i][0]))).sin();
+        q[1] += ner * (PI * k).sin(); slap += (m[0] - fore[0]) * -0.05 * b; }
     (q, 0., h, kl(-16., 16., slap) - 5. * g * stund(s, 1.7, 3.6, 0.3))
 }
+/// där handduken håller om det hängande örat: [ut från kroppens mitt, y] i figurens ruta
+const ORA: P2 = [284., 345.];
 fn torkar_kropp(s: f64) -> Fig {
-    let mut f = ansikten(s, &[(0., "glad"), (1.6, "jatteglad"), (3.4, "glad"), (4.0, "mallig"), (5.9, "glad"), (7.35, "jatteglad"), (7.6, "glad"), (9.05, "mallig")]);
+    let mut f = ansikten(s, &[(0., "glad"), (1.6, "jatteglad"), (3.4, "glad"), (4.0, "mallig"), (4.7, "glad"), (PLOPP[0], "jatteglad"), (PLOPP[0] + 0.3, "glad"), (7.2, "mallig"), (7.8, "glad"), (PLOPP[1] + 0.1, "mallig")]);
     let mut p = liv(&f, &p0(), s);
-    let (ser, o0, o1) = (stund(s, -1., 1.2, 0.3), stund(s, 6.0, 7.4, 0.4), stund(s, 7.6, 9.1, 0.4));
+    let (ser, o0, o1) = (stund(s, -1., 1.2, 0.3), stund(s, TO[2][0], PLOPP[0] + 0.2, 0.4), stund(s, TO[4][0], PLOPP[1] + 0.15, 0.4));
     f.titt = mix2(f.titt, [11., 2.], ser); f.titt[0] += 9. * (o1 - o0);
-    p.rikt = 0.3 * ser + 0.3 * (o1 - o0) + 0.2 * (stund(s, 3.6, 4.7, 0.3) - stund(s, 4.8, 5.9, 0.3));
-    p.boj = 1.6 * sv(0.95, s) * stund(s, 1.7, 3.6, 0.3); p.upp = 0.3 * e(s, 9.1, 9.4);
-    // ett öra i taget: hänger vått, ploppar upp när handduken släpper
+    p.rikt = 0.3 * ser + 0.3 * (o1 - o0) + 0.2 * (stund(s, 7.0, 7.9, 0.3) - stund(s, 3.6, 4.7, 0.3));
+    p.boj = 1.6 * sv(0.95, s) * stund(s, 1.7, 3.6, 0.3); p.upp = 0.3 * e(s, PLOPP[1] + 0.15, PLOPP[1] + 0.45);
+    // ett öra i taget: hänger vått, viks ner mot kinden i handduken, ploppar upp när det är torrt
     let plopp = |t0: f64| { let q = (s - t0).max(0.); if q == 0. { 1. } else { (-7. * q).exp() * (2. * PI * 1.7 * q).cos() } };
-    let vat = [92. * plopp(7.3), 92. * plopp(8.95)];
-    p.oron = [p.oron[0] + 0.16 * vat[0] + 34. * stund(s, 5.9, 7.45, 0.35), p.oron[1] + 0.16 * vat[1] + 34. * stund(s, 7.5, 9.1, 0.35)];
+    let i_duk = [0, 1].map(|i| e(s, TO[2 * i + 2][0] - 0.1, TO[2 * i + 2][1]) * (1. - e(s, PLOPP[i] - 0.35, PLOPP[i] - 0.05)));   // släpper strax före ploppet
+    let vat = [plopp(PLOPP[0]) * (92. + 58. * i_duk[0]), plopp(PLOPP[1]) * (92. + 58. * i_duk[1])];
+    p.oron = [p.oron[0] + plopp(PLOPP[0]) * (15. + 25. * i_duk[0]), p.oron[1] + plopp(PLOPP[1]) * (15. + 25. * i_duk[1])];
     Fig { vat, ..Fig::ny(f, p, TOX, MARK) }
 }
 pub fn torkar(s: f64) -> Fig {
     let mut fig = torkar_kropp(s);
     let (q, _, h, _) = handduk(s);
     let pa_duk = |dx: f64, d: f64| fig.nar([q[0] + dx, q[1] + d * h]);
-    let hang = 1. - stund(s, 1.0, 10.5, 0.6);   // på badkarets kant når tassen handdukens topp
-    let ora = stund(s, 6.0, 9.7, 0.5);
-    let ut = mix(mix(26., 50., stund(s, 1.1, 3.9, 0.5)), 4., ora);
-    let (a, v) = (pa_duk(mix(ut, 0., hang), mix(96., 17., hang)), pa_duk(-ut, 96.));
-    // höger tass tar handduken, båda gnuggar magen, sedan den tass som är på sakens sida
-    let hoger = [(1.0, 1.7, -346.), (3.5, 4.0, -298.), (7.6, 8.2, -252.), (9.2, 10.2, -160.)].iter().fold(-160., |r, (x, y, w)| mix(r, *w, e(s, *x, *y)));
-    let vanster = [(4.75, 5.2, -298.), (6.0, 6.5, -252.)].iter().fold(-346., |r, (x, y, w)| mix(r, *w, e(s, *x, *y)));
-    let kh = e(s, 0.3, 0.95) * (1. - e(s, 4.5, 5.2) + e(s, 7.4, 8.1)) * (1. - e(s, 10.5, 10.9));
-    let kv = (e(s, 1.3, 1.8) * (1. - e(s, 3.3, 3.7)) + e(s, 4.5, 5.15)) * (1. - e(s, 7.65, 8.55));
-    fig.hand = [hand(v[0], v[1], vanster, kv), hand(a[0], a[1], hoger, kh)];
+    let hang = 1. - stund(s, TO[0][0], TO[5][1] + 0.3, 0.6);   // på badkarets kant når tassen handdukens topp
+    let en = stund(s, TO[2][0], TO[3][0] + 0.2, 0.4) + stund(s, TO[4][0], TO[5][0] + 0.4, 0.4);   // en tass håller den om örat
+    let ut = mix(mix(26., 50., stund(s, 1.1, 3.7, 0.5)), 4., en);
+    let pa = [pa_duk(-ut, 96.), pa_duk(mix(ut, 0., hang), mix(96., 17., hang))];
+    // Tassen som inte har handduken vilar på magen: ingen arm svänger genom luften till och från sidan mitt i klippet.
+    let vila = |sida: f64| [506. + sida * 64., 652. + 3. * sv(0.5, s + 0.3 * sida)];
+    // höger tass hämtar handduken, vänster har den från magen till vänster öra, höger tar över mitt för ansiktet
+    let (v, hg) = (1. - e(s, 6.85, 7.15), 1. - e(s, TO[1][0], TO[1][0] + 0.4) + e(s, 6.7, 7.0));
+    // armens riktning räknad från axeln: utåt (−160) → ner (−90) → inåt över magen (−19) → upp mot kinden (49) → rakt upp längs sidan (94)
+    let rv = mix(mix(mix(-19., 49., to(s, 1)), 94., to(s, 2)), -19., e(s, 6.85, 7.15));
+    let rh = mix(mix(mix(mix(-160., -19., to(s, 0)), 49., e(s, 6.75, 7.2)), 94., to(s, 4)), 200., to(s, 5));
+    // höger arm har gått ett helt varv när handduken hänger igen: 200 är samma riktning som −160, bytet syns inte
+    let rh = if s >= TO[5][1] + 0.1 { rh - 360. } else { rh };
+    let (kv, kh) = (e(s, 1.3, 1.8) * (1. - e(s, 9.5, 10.1)), e(s, 0.3, 0.95) * (1. - e(s, 10.5, 10.9)));
+    fig.hand = [sving(&fig, 0, Hand { mal: mix2(vila(-1.), pa[0], v), rikt: rv, k: 1. }, kv), Hand { mal: mix2(vila(1.), pa[1], hg), rikt: rh, k: kh }];
     fig
 }
 /// fluffet på öronen 0–1
-pub fn fluff(s: f64) -> P2 { [e(s, 7.3, 7.42), e(s, 8.95, 9.07)] }
+pub fn fluff(s: f64) -> P2 { [e(s, PLOPP[0], PLOPP[0] + 0.12), e(s, PLOPP[1], PLOPP[1] + 0.12)] }
 
 // ---- 6 borstar ----
 pub const BS: f64 = 0.17;   // tandborsten, 149 px lång
 pub const MUGG: P2 = [HX - 150., LAPP + 8.];
 const MUN: P2 = [512., 470.];
+/// där tassen håller borsten, x i borstens bild (borsthuvudet på 115, skaftets ände på 876)
+pub const GREPP: f64 = 620.;
 /// borsten: greppet i världen och vinkeln (−90 = i muggen, borsthuvudet uppåt; −20 = i munnen)
 pub fn borste(s: f64) -> (P2, f64) {
     let fig = borstar_kropp(s);
-    let i_mugg = [MUGG[0] + 4., MUGG[1] - 88.];
+    let i_mugg = [MUGG[0] + 4., MUGG[1] - 88. - (700. - GREPP) * BS];
     let (a, b) = (e(s, 0.95, 1.7), e(s, 6.3, 7.0));
     let gn = stund(s, 1.75, 3.35, 0.2) + stund(s, 4.75, 6.25, 0.2);
     let v = -20. + 3. * gn * sv(2.3, s);
     let mun = pa(fig.plats(), pa(fig.grupp(), pa(fig.ansikte(), [MUN[0] + 26. + 20. * gn * sv(2.3, s), MUN[1] + 6.])));
-    let d = pa(vr(v), [585. * BS, -40. * BS]);
+    let d = pa(vr(v), [(GREPP - 115.) * BS, -40. * BS]);
     let i_mun = [mun[0] - d[0], mun[1] - d[1]];
     let mut q = mix2(mix2(i_mugg, i_mun, a), i_mugg, b);
     q[1] -= 60. * ((PI * a).sin() + (PI * b).sin());
@@ -436,7 +476,7 @@ pub fn de_laser(s: f64) -> (Fig, Las) {
     p.armar = [0.; 2];
     let mut k = Fig::ny(f, p, q[0], q[1]);
     let n = famnen(s);
-    k.hand = [hand(n[0] - 98., n[1] + 40., -4., 1.), hand(n[0] + 98., n[1] + 40., -4., 1.)];
+    k.hand = om_nallen(&k, n);
     let mellan = e(s, 2.9, 3.6);
     let ser = stund(s, 0.3, 2.9, 0.3);
     let mut gf = gbl(&gbl(&g("neutral"), &g("glad"), 0.6), &g("glad"), ser);
@@ -451,12 +491,17 @@ pub fn de_laser(s: f64) -> (Fig, Las) {
     k.hand[1] = hmix(k.hand[1], hand(kant[0], kant[1], -176., 1.), e(s, 3.5, 4.0));
     (k, gris)
 }
+/// Tassarna om nallen: armarna går från axlarna snett ner till nallens sidor, inte ut från höften. Nallen ligger i figurens ruta utan
+/// kroppens sänkning, så den dras av här.
+fn om_nallen(fig: &Fig, n: P2) -> [Hand; 2] { let y = n[1] - 15. - fig.lyft(567.); [hand(n[0] - 98., y, -28., 1.), hand(n[0] + 98., y, -28., 1.)] }
 /// nallen i kaninens ruta när den bär den i famnen och har den i knät
 pub fn famnen(s: f64) -> P2 { [512., mix(690., 742., e(s, 2.25, 2.75))] }
 
 // ---- 9 blundar ----
 pub const SS: f64 = 0.74;   // sängen: 942 px bred, mitten på x 0; bildens madrass på y 270, fötterna 653
 pub const MADRASS: f64 = MARK - (653. - 262.) * SS;
+/// hur långt kaninen tippar när den ligger (1 = 90°)
+pub const LIGG: f64 = 0.91;
 pub fn blundar(s: f64) -> Fig {
     let ligg = e(s, 5.6, 7.1);
     let slut = u("sover");
@@ -471,11 +516,14 @@ pub fn blundar(s: f64) -> Fig {
     p.strack += 0.014 * a; p.bred += 0.007 * a;
     let sjunk = e(s, 4.2, 5.0);
     p.nick = [0.3 * sjunk * (1. - ligg), 0.2 * sjunk]; p.luta = -2. * sjunk * (1. - ligg) - 5. * stund(s, 5.2, 6.4, 0.5);
-    p.bred -= 0.13 * ligg; p.sank *= 1. - 0.6 * ligg; p.ben = mix2(p.ben, [0., -14.], ligg); p.svans = 178. * ligg; p.ben_y = mix2(p.ben_y, [-44., -44.], ligg);
-    let mut fig = Fig::ny(f, p, mix(30., -30., ligg), mix(MADRASS + 46., MADRASS + 14., ligg));
-    fig.ligg = ligg; fig.vat = [46. * sjunk * (1. - 0.75 * ligg), -14. * ligg];
+    // benen ihop och indragna, öronen faller mjukt ner mot kudden (det undre vilar på den, det övre viker sig över)
+    p.bred -= 0.13 * ligg; p.sank *= 1. - 0.6 * ligg; p.ben = mix2(p.ben, [6., -30.], ligg); p.svans = 178. * ligg; p.ben_y = mix2(p.ben_y, [-44., -44.], ligg);
+    p.oron = [p.oron[0] + 10. * ligg, p.oron[1] - 22. * ligg];
+    let mut fig = Fig::ny(f, p, mix(30., -55., ligg), mix(MADRASS + 46., MADRASS + 14., ligg));
+    // inte helt platt: huvudet ligger lite högre, på kudden (82°, som i riggsidornas lägg-sig)
+    fig.ligg = LIGG * ligg; fig.vat = [mix(46. * sjunk, 36., ligg), -64. * ligg];
     let n = nalle_sang(s);
-    fig.hand = [hand(n[0] - 94., n[1] + 40., -4., 1.), hand(n[0] + 94., n[1] + 40., -4., 1.)];
+    fig.hand = om_nallen(&fig, n);
     fig
 }
 pub fn nalle_sang(s: f64) -> P2 { [512., mix(742., 700., e(s, 5.6, 7.1))] }
@@ -503,7 +551,7 @@ mod test {
                     ("luta", q.f.luta + p.luta, 3.), ("boj", p.boj, 4.6), ("strack", q.f.strack + p.strack, 0.04), ("rikt", p.rikt, 0.12), ("ligg", q.ligg, 0.05), ("ora", q.vat[0] + p.oron[0], 46.)] };
             for i in 1..(d * 30.) as usize { let s = i as f64 / 30.;
                 if (n == 2 && (s - NARA[0]).abs() < 0.04) || (n == 3 && (s - NARA[1]).abs() < 0.04) { continue; }   // bildklippen i badet
-                for (a, b) in tal(s - 1. / 30.).iter().zip(tal(s)) { if (a.1 - b.1).abs() > b.2 { fel.push(format!("{ord} {s:.2} {}: {:.2} -> {:.2}", b.0, a.1, b.1)); } } }
+                for (a, b) in tal(s - 1. / 30.).iter().zip(tal(s)) { let d = if b.0.starts_with("arm") { ((a.1 - b.1 + 540.).rem_euclid(360.) - 180.).abs() } else { (a.1 - b.1).abs() }; if d > b.2 { fel.push(format!("{ord} {s:.2} {}: {:.2} -> {:.2}", b.0, a.1, b.1)); } } }
         }
         // hoppet i och ur badet: fötterna (±95 px) är över kanten när de passerar badkarets vänstra ände
         for (n, (t0, d)) in [(2, HOPP_IN), (3, HOPP_UR)] { for i in 0..=60 { let q = fig(n, t0 + d * i as f64 / 60.);

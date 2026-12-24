@@ -12,7 +12,7 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 | 2 · Rekvisita | ✅ **alla fjorton sakerna har urklipp** i `assets/rekvisita/<sak>/cut/`, inga nya saker. Sanna valde 2026-12-24 **blått badkar med kran** (`badkar-bla-kran`) och **rutig handduk** (`handduk-rutig`), samma som i riggprovet | *Saker på papperet* nedan, [valbilden](rorelser/val-badkar-och-handduk.png) |
 | 3 · Röst | **kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24: *"we cant record until 28 dec"*). Till dess görs det som inte behöver rösten: grind 2 och 4 | [`rost.txt`](rost.txt) |
 | 4 · Ljud | genomgången mot ljudbankens anteckningar 2026-12-24: **allt finns, inga nya ljud**. Bytt ur första förslaget: `klunk` (är mjölk som hälls) → `slurp-3`–`6` (`slurp-1` och `-2` är tysta), `noff-gullig` → bara `-2` och `-4`. Ingen har lyssnat för den här filmen, se *Ljuden* nedan | kolumnen *Ljud* under Rader |
-| Rörelserna (före 5) | **riggprov klart 2026-12-24, väntar på Sanna** under *Att granska* (`112-rorelser`): alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
+| Rörelserna (före 5) | **riggprov klart 2026-12-24, rättat samma kväll efter Sannas sex punkter, väntar på Sanna** under *Att granska* (`112-rorelser`): alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
 | 5 · Animatik | – (väntar på rösten) | – |
 | 6 · Scenen | craten `ord112` finns med rörelserna, men ingen film (remsan, gången mellan sakerna, märkena och titeln saknas) | [`fframes/`](fframes/) |
 
@@ -66,6 +66,15 @@ Valt under bygget:
 - **Badet** har två bilder med raka klipp: helbild när kaninen hoppar i och ur, halvnära när den sitter i.
 - **Kaninen läser** bredvid grisen med nallen i knät. Den ena tassen håller i boken.
 - **Bladet** som vänds syns bara ovanför pärmen, eftersom boken bara finns stängd.
+
+Rättat 2026-12-24 kväll efter Sannas granskning (förra filmen i `rorelser/aldre/`):
+
+- **Plaskar:** badankan och skumtussarna närmast den ritas framför tassarna, så armen aldrig täcker ankan.
+- **Torkar sig:** ny ordning: magen, vänster kind, vänster öra, handduken byter tass framför ansiktet, höger kind, höger öra, tillbaka på kanten. Armen pendlar runt axeln (`sving`) i stället för att glida in över kroppen, den lediga tassen vilar på magen, och det våta örat viks ner i handduken, så ingen arm är uppe i luften.
+- **Borstar:** muggen ritas framför tassen och borsten, och tassen håller borsten närmare huvudet (`GREPP`).
+- **Nallen i sängen och på kudden:** tassarna håller om nallen från axlarna (`om_nallen`) i stället för lågt nere vid magen.
+- **Blundar:** kaninen ligger på sidan med huvudet på kudden, det övre örat faller ner, nallen följer med, och täcket ligger snett över kroppen med nederkanten på madrassen. Täckets övre hörn dras upp och in över ryggen, så att svansen ligger under täcket.
+- `--draft` ger ryckiga enstaka bildrutor (spöken av öron och fläckar) som inte finns i full kvalitet. Bedöm bara full kvalitet.
 
 Kör: `cargo test --release` (inga ryck, fötterna över badkarskanten), `ord112 render -o …`, `LAGE=marke` och `LAGE=val` för stillbilderna. Byggen och renderingar genom `verktyg/rendera-plats.sh`.
 
