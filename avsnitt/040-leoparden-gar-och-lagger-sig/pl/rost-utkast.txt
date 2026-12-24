@@ -1,0 +1,48 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-adventsstjarna  [happy] Och! Świąteczna gwiazdka!
+04-hej-leoparden  [happy] Cześć, lamparciku!
+05-sager-hej  [happy] Lamparcik też mówi cześć!
+06-kvall-jul  [warm] Już wieczór. A niedługo święta!
+07-kul-det-ska-bli  [happy] Och, ale będzie fajnie!
+08-gor-i-ordning  [cheerful] Szykujemy się do spania.
+09-tvattar-tassarna  [cheerful] Najpierw łapki pod kran. Chlup, chlup!
+10-rena-tassar  [happy] Czyściutkie łapki!
+11-pa-pyjamasen  [warm] Teraz zakładamy piżamkę.
+12-var-ar-leoparden  [playful] Ojej! Gdzie jest lamparcik?
+13-tittut  [laughs] A kuku!
+14-ena-armen  [cheerful] Jedna łapka… i druga łapka!
+15-fin-pyjamas  [happy] Jaka ładna piżamka!
+16-stjarnor-en-tva-tre  [happy] Zobacz, gwiazdki! Jedna, dwie, trzy!
+17-tycker-du-om-stjarnor  [curious] Lubisz gwiazdki?
+18-borstar-tander  [cheerful] Teraz myjemy ząbki.
+19-visa-tanderna  [playful] Pokażesz ząbki?
+20-borsta-rent  [playful] Szoru, szoru… czyste!
+21-borsta-2  [playful] Szoru, szoru, szoru.
+22-redan-klar  [surprised] Już koniec?
+23-lite-till  [playful] Jeszcze troszkę! Te ząbki na dole też myjemy.
+24-sadar-ja  [happy] O, właśnie tak! Brawo!
+25-rena-tander  [laughs] Och, jak błyszczą ząbki!
+26-lite-vatten  [warm] I na koniec troszkę wody.
+27-mmm-gott  [happy sigh] Mmm… pyszna!
+28-ar-du-trott  [warm] Chce ci się spać?
+29-lagga-oss  [cheerful] No to idziemy do łóżka!
+30-nallen  [warm] Zobacz, miś! Ma czapkę Mikołaja. Jak mu ładnie!
+31-det-snoar  [curious] Och, za oknem pada śnieg. Ile śniegu!
+32-upp-i-sangen  [cheerful] Hop! Do łóżka!
+33-kramar-nallen  [happy sigh] Tulimy misia. Jak miło!
+34-slacker-ljusen  [warm] Teraz gasimy świeczki.
+35-vill-inte-slacka  [chuckles] Oj, oj. Nie chcesz gasić świątecznych świeczek?
+36-julljusen-fina  [warm] Te świeczki są takie ładne.
+37-vad-gor-vi  [curious] Hmm… i co teraz?
+38-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+39-en-stjarna-lysa  [happy] Gwiazdka! Może świecić całą noc.
+40-blir-glad  [happy] Ale lamparcik się cieszy!
+41-varsagod  [warm] Proszę, lamparciku.
+42-tack-kritan  [happy] Dziękujemy, kredko!
+43-blasa-ut-ljusen  [playful] Teraz zdmuchujemy świeczki. Fff!
+44-god-natt  [warm] Dobranoc, misiu. Dobranoc, śniegu.
+45-stjarnan-lyser  [warm] Gwiazdka tak ładnie świeci.
+46-sa-trott  [warm] Och, jaki śpiący lamparcik.
+47-god-natt-leoparden  [warm] Dobranoc, lamparciku! Dobranoc, misiu!
+48-hej-da-vi-ses  [warm] Słodkich snów! Do zobaczenia!

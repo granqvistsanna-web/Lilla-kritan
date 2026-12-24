@@ -68,3 +68,9 @@ Filmer som tas här: de elva i tabellen ovan, de nio som återstår i spåret oc
 
 | Kort | 1 Hört mot skrivet | 2 Betydelse | 3 Det tittaren läser | 4 Uttal | Utfall |
 |---|---|---|---|---|---|
+
+## Val gjorda åt Sanna, inte sedda av henne
+
+- **059 polska, rad 12 och 28:** längre paus efter "Oj, nie." ("Oj, nej."). Med kort paus kan raderna höras som "inte för många blåbär" och "inte för högt". Ingen ny inspelning.
+- **063 polska, rad 21c:** 1,4 s gisspaus efter "Kto lubi żołędzie?" ("Vem tycker om ekollon?"), samma som i den tyska filmen.
+- **Smakförslag från extrakontrollen räknas inte som flaggor.** De gäller rader som går att säga men där något annat vore lite bättre. De står här nedanför med svensk betydelse, och filmen kan ändå bli `klar`.

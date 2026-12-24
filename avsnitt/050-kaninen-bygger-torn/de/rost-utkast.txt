@@ -1,0 +1,40 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-spade  [surprised] Oh! Eine Schaufel!
+04-hej-kaninen  [happy] Hallo, kleiner Hase!
+05-vad-glad  [laughs] Oh, du hast ja gute Laune!
+06-julafton-i-morgon  [curious] Freust du dich, weil morgen Heiligabend ist?
+07-ja-saklart  [happy] Na klar! Das wird so schön!
+08-vad-gora-i-dag  [curious] Aber was machen wir denn heute?
+09-sa-mycket-sno  [happy] Oh, so viel Schnee!
+10-graver-du  [curious] Buddelst du mit den Pfoten?
+11-sno-pa-nosen  [surprised] Huch! Schnee auf der Nase! [laughs]
+12-med-tassar  [chuckles] Hm. Mit den Pfoten geht das nicht so gut.
+13-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+14-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+15-en-hink-varsagod  [happy] Ein Eimer! Und eine Schaufel! Bitte schön, kleiner Hase.
+16-tack-kritan  [happy] Danke, lieber Malstift!
+17-kaninen-tackar  [warm] Der Hase sagt auch danke.
+18-nu-bygger-vi  [cheerful] Jetzt bauen wir einen Turm!
+19-fyll-klappa-vand-1  [happy] Füllen… klopfen… umdrehen!
+20-ett-torn-1  [happy] Tada! Ein Turm!
+21-och-igen  [cheerful] Und noch mal!
+22-fyll-klappa  [happy] Füllen… klopfen.
+23-sag-vand  [warm] Kannst du „umdrehen“ sagen?
+24-vand-torn-till  [happy] Umdrehen! Noch ein Turm!
+25-var-ar-kaninen  [laughs] Huch! Wo ist denn der Hase?
+26-tittut  [playful] Kuckuck! Da bist du ja!
+27-hogst-upp  [curious] Zwei Türme. Und noch einer… ganz oben drauf?
+28-fyll-klappa-vand-3  [happy] Füllen… klopfen… umdrehen!
+29-torn-pa-tornen  [surprised] Oh! Ein Turm auf den Türmen!
+30-som-en-julgran  [warm] Oh… das sieht ja aus wie ein Weihnachtsbaum!
+31-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was.
+32-titta-noga  [curious] Schau genau hin. Was wird das wohl?
+33-ett-ljus  [happy] Eine Kerze! Schau mal, sie leuchtet!
+34-en-snolykta  [warm] Eine Schneelaterne!
+35-tack-kritan-2  [happy] Danke, lieber Malstift!
+36-rakna-tornen  [cheerful] Zählen wir die Türme? Eins… zwei… drei!
+37-snart-jul  [warm] Bald ist Weihnachten!
+38-hoppar-runt-lyktan  [laughs] Jetzt hüpft der Hase um die Laterne! Hopp, hopp!
+39-hej-da-kaninen  [happy] Tschüss, kleiner Hase!
+40-vi-ses-snart  [warm] Bis bald! [chuckles]

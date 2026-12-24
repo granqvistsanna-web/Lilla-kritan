@@ -1,0 +1,44 @@
+01-en-bok  [warm] Książeczka!
+03-har-kommer-elefanten  [happy] Idzie słoń! Cześć, słoniu! Ojej, słoń jest duży. Jakie duże zwierzę!
+04-har-kommer-kycklingen  [happy] A tu idzie kurczaczek! Cześć, kurczaczku! Och, kurczaczek jest mały. Jakie małe zwierzątko!
+05-ska-vi-leka  [curious] Pobawimy się?
+06-ja-det-gor-vi  [happy] Tak! Bawimy się!
+21-aka-rutschkana  [happy] Teraz kurczaczek idzie na zjeżdżalnię!
+23-snabbt-eller-langsamt  [curious] Kurczaczek zjechał! Szybko czy wolno?
+24-snabbt  [happy] Szybko! Ale fajnie!
+24b-en-gang-till  [playful] Jeszcze raz! Teraz kurczaczek zjeżdża wolno. Wolno… wolno.
+24d-hamtar-elefanten  [happy] Kurczaczek biegnie po słonia! Szybko, szybko, szybko!
+25-elefanten-kommer  [playful] A tu idzie słoń. Wolno… wolno.
+26-vill-du-aka  [curious] Co mówisz, słoniu? Też chcesz zjechać?
+27-for-liten  [surprised] Ojej! Słoń jest duży. Zjeżdżalnia jest mała.
+27b-stor-eller-liten-rutschkana  [curious] Kredka rysuje jeszcze jedną zjeżdżalnię. Będzie duża czy mała?
+27c-en-stor-rutschkana  [happy] Duża! Duża zjeżdżalnia dla dużego słonia. Proszę, słoniu!
+27d-stor-och-liten-rutschkana  [warm] Duża zjeżdżalnia i mała zjeżdżalnia.
+27e-elefanten-aker  [playful] Słoń zjeżdża wolno.
+27f-var-det-kul  [happy] Fajnie było, słoniu?
+27g-tillsammans  [happy] Teraz zjeżdżają razem! Kurczaczek zjeżdża szybko. Słoń zjeżdża wolno.
+31-tva-kompisar  [warm] Duży i mały. Dwaj przyjaciele!
+32-varm-dag  [warm] Och, jakie gorące słoneczko! Jaki gorący dzień!
+09-flaktar  [playful] Słoń macha uszami. Mach, mach!
+10-ar-du-varm  [curious] Co mówisz, kurczaczku? Gorąco ci?
+11-ritar-till-kycklingen  [curious] Kredka rysuje coś dla kurczaczka. Co to będzie?
+12-en-liten-glass  [happy] Małe lody! Proszę, kurczaczku!
+13-tack-kritan  [happy] Dziękujemy, kredko!
+14-glassen-ar-kall  [surprised] Ojej! Lody są zimne!
+15-brr  [playful] Brr!
+16-varm-eller-kall  [curious] Lody są gorące czy zimne?
+17-kall  [happy] Zimne!
+18-vill-du-ocksa  [curious] Co mówisz, słoniu? Też chcesz lody?
+18b-stor-eller-liten  [curious] Kredka rysuje jeszcze jedne. Będą duże czy małe?
+18c-en-stor-glass  [happy] Duże! Duże lody dla dużego słonia.
+18d-stor-och-liten-glass  [warm] Duże lody i małe lody.
+19-mums  [happy] Mniam! Zimne i pyszne.
+20-solen-varm  [warm] Słoneczko jest gorące. Lody są zimne.
+33-skuggan  [curious] Co mówisz, kurczaczku? Chcecie odpocząć w cieniu?
+34-bra-ide  [happy] Tak, dobry pomysł!
+34b-kritan-ritar-nagot  [curious] Patrz, kredka coś rysuje! Co to będzie?
+34c-ett-parasoll  [happy] Parasol! Teraz mamy cień.
+35-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+36-hej-da-sakerna  [warm] Pa, pa, gorące słoneczko! Pa, pa, duża zjeżdżalnio! Pa, pa, mała zjeżdżalnio!
+37-hej-da-kycklingen  [happy] Pa, pa, kurczaczku!
+38-hej-da-elefanten  [happy] Pa, pa, słoniu! Do zobaczenia!

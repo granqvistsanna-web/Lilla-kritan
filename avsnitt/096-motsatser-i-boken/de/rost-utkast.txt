@@ -1,0 +1,46 @@
+01-en-bok  [warm] Ein Buch!
+02-en-lekplats  [happy] Schau mal, ein Spielplatz im Buch!
+03-hor-du  [curious] Hörst du das? Wer trötet denn da?
+04-hej-elefanten  [happy] Der Elefant! Hallo, lieber Elefant!
+05-hej-kycklingen  [happy] Und da ist das Küken! Hallo, kleines Küken!
+06-klattrar-upp  [curious] Das Küken klettert hoch.
+07-upp-upp  [playful] Hoch, hoch, hoch!
+08-och-ner  [playful] Und runter!
+09-en-gang-till  [curious] Was sagst du, kleines Küken? Noch mal rutschen?
+10-ja-gor-det  [happy] Au ja, noch mal!
+11-elefanten-lyfter  [warm] Der Elefant nimmt das Küken. Und hoch!
+12-ner-igen  [playful] Und wieder runter.
+13-uppe-eller-nere  [curious] Ist das Küken oben oder unten?
+14-uppe  [happy] Oben! Das Küken sitzt oben auf dem Elefanten.
+15-ritar-nagot  [curious] Der Malstift malt was. Was wird das wohl?
+16-en-hink  [happy] Ein Eimer!
+17-varsagod-hinken  [warm] Bitte schön, kleines Küken.
+18-tack-kritan  [happy] Danke, lieber Malstift!
+19-hinken-ar-tom  [curious] Schau mal in den Eimer. Er ist leer.
+20-fyller-med-sand  [warm] Das Küken füllt den Eimer mit Sand.
+21-full  [happy] Jetzt ist der Eimer voll!
+22-tippa-tom  [playful] Umkippen… leer!
+23-elefanten-fyller  [curious] Der Elefant füllt den Eimer mit Wasser.
+24-full-eller-tom  [curious] Ist der Eimer voll oder leer?
+25-full-med-vatten  [happy] Voll! Voll mit Wasser.
+26-oj-vat  [surprised] Huch! Das Küken ist nass!
+27-skaka-skaka  [playful] Schütteln, schütteln!
+28-ritar-igen  [curious] Der Malstift malt noch was. Was wird das wohl?
+29-en-handduk  [happy] Ein Handtuch! Bitte schön, kleines Küken.
+30-tack-kritan-2  [warm] Danke, lieber Malstift!
+31-torkar-sig  [warm] Das Küken trocknet sich ab. Rubbel, rubbel.
+32-torr  [happy] Jetzt ist das Küken trocken!
+33-elefanten-vat  [playful] Und jetzt ist der Elefant nass!
+34-vat-eller-torr  [curious] Ist der Elefant nass oder trocken?
+35-vat  [happy] Nass! Platsch!
+36-hjalper-till  [warm] Das Küken hilft mit. Jetzt ist der Elefant auch trocken!
+37-upp-och-ner  [happy] Hoch und runter!
+38-full-och-tom  [happy] Voll und leer!
+39-vat-och-torr  [happy] Nass und trocken!
+40-harlig-dag  [warm] Ach, was für ein schöner Tag!
+41-ska-ni-vila  [curious] Was sagst du, lieber Elefant? Wollt ihr euch ausruhen?
+42-vad-skont  [happy] Ja, das tut gut!
+43-da-sager-vi-hej-da  [warm] Und jetzt sagen wir Tschüss.
+44-hej-da-sakerna  [warm] Tschüss, Rutsche! Tschüss, Eimer! Tschüss, Handtuch!
+45-hej-da-kycklingen  [happy] Tschüss, kleines Küken!
+46-hej-da-elefanten  [happy] Tschüss, lieber Elefant! Bis bald!

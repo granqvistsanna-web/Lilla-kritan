@@ -1,0 +1,43 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-snoflinga  [surprised] Och! Śnieżynka!
+04-hej-kaninen  [happy] Cześć, króliczku!
+05-alldeles-kall  [surprised] Oj, oj, oj! Ale zmarzłeś!
+06-lekt-i-snon  [warm] Bawiłeś się w śniegu?
+07-satter-pa-vattnet  [cheerful] Odkręcamy wodę!
+08-ar-det-fullt-1  [curious] Wanna już pełna?
+09-inte-an  [warm] Jeszcze nie. Poczekamy chwilkę.
+11-ar-det-fullt-2  [curious] A teraz? Już pełna?
+12-nu-ar-det-fullt  [happy] Tak! Teraz jest pełna!
+13-ett-skutt  [cheerful] Hop… i hop… chlup!
+14-varmt-och-skont  [happy sigh] Mmm… ciepło i przyjemnie.
+15-snon-smalter  [surprised] Zobacz, śnieg się topi!
+16-forst-oronen  [happy] Najpierw uszka. Topi się, topi… i nie ma!
+17-och-nosen  [happy] Teraz nosek. Topi się, topi… i nie ma!
+18-sno-kvar  [curious] Oj, zostało jeszcze trochę śniegu. Tylko gdzie?
+19-kan-du-hjalpa  [warm] Pomożesz króliczkowi? Widzisz śnieg?
+20-ja-dar  [happy] Jest! Na główce!
+21-smalter-borta  [happy] Topi się, topi… i nie ma!
+22-nu-ar-du-varm  [happy] Już ci cieplutko!
+23-vad-ska-vi-leka  [curious] Hmm… w co się pobawimy?
+24-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+25-en-bat  [happy] Łódeczka! Proszę, króliczku.
+28-baten-aker  [playful] Płynie łódeczka. Tu-tuu!
+29-dar-ar-baten  [laughs] Oj! Tu jest łódeczka!
+30-ga-upp  [cheerful] To co, wychodzimy z wanny?
+31-vill-inte  [chuckles] Oj, oj. Nie chcesz wychodzić?
+32-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+33-kritan-ritar-igen  [happy] Patrz! Kredka znowu rysuje!
+34-en-flakt  [happy] Wiatraczek!
+35-tack-kritan  [happy] Dziękujemy, kredko!
+36-flakten-blaser  [playful] Szuuu! Wiatraczek dmucha.
+38-vad-luktar  [curious] Och, co tak pachnie?
+39-sniff  [playful] Niuch, niuch.
+40-pepparkakor  [happy] Pierniczki! Z kuchni!
+41-vill-ga-upp  [laughs] Teraz już chcesz wyjść!
+42-brr  [shivers] Brrr… trochę zimno.
+43-handduken  [happy] Ręcznik! Ciepły i mięciutki.
+44-ata-pepparkakor  [cheerful] Czas na pierniczki. Mniam!
+45-hej-da-kaninen  [happy] Pa, pa, króliczku! Pa, pa, łódeczko!
+46-vi-ses-snart  [warm] Do zobaczenia!
+48-tack-kritan-bat  [happy] Dziękujemy, kredko!

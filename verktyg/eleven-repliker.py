@@ -25,7 +25,7 @@ rader = [re.match(r'(\S+)\s+(.+)', l.strip()).groups() for l in open(rost_txt) i
 ren = lambda t: re.sub(r'\[[^\]]*\]\s*', '', t)   # grannarnas text utan taggar
 os.makedirs(ut, exist_ok=True); tmp = tempfile.mkdtemp()
 for i, (namn, text) in enumerate(rader):
-    if BARA and namn[:2] not in BARA.split(','): continue
+    if BARA and not {namn[:2], namn.split('-')[0]} & set(BARA.split(',')): continue   # 22 tar 22, 22a och 22b; 22a bara den
     body = {'text': text, 'model_id': 'eleven_v4', 'language_code': SPRAK, 'voice_settings': {'stability': 0.5, 'similarity_boost': 0.75},
             'previous_text': ' '.join(ren(t) for _, t in rader[max(0, i - 2):i]), 'next_text': ' '.join(ren(t) for _, t in rader[i + 1:i + 2])}
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{ROST}?output_format=mp3_44100_192', json.dumps(body).encode(),

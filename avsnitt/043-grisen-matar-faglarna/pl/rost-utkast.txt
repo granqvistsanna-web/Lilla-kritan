@@ -1,0 +1,47 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-fagel  [happy] Och! Ptaszek!
+04-hej-grisen  [happy] Cześć, świnko!
+05-vad-har-du-i-pasen  [curious] Co masz w torebce?
+06-fron-till-faglarna  [happy] Ziarenka! Dla ptaszków.
+07-en-rod-fagel  [happy] Zobacz! Czerwony ptaszek.
+08-en-gul-fagel  [happy] I żółty ptaszek!
+09-pick-pick-pick  [happy] Dziób, dziób, dziób. Mniam!
+10-pasen-ar-tom  [surprised] Ojej! Torebka jest pusta.
+11-den-lilla-bla-fageln  [warm] A tu leci mały niebieski ptaszek.
+12-fick-ingenting  [warm] Oj. Dla małego ptaszka nic nie zostało.
+13-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+14-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+15-en-julkarve  [happy] Świąteczny snopek dla ptaszków! Proszę!
+16-hela-vintern  [warm] Ile ziarenek! Ptaszki mają jedzonko na całą zimę.
+17-ska-vi-saga-tack  [curious] Podoba ci się, świnko?
+18-tack  [happy] Dziękujemy, kredko!
+19-en-tva-tre-faglar  [cheerful] Jeden ptaszek… dwa ptaszki… trzy ptaszki!
+20-lilla-fageln-ocksa  [warm] Teraz mały ptaszek też ma jedzonko. Mniam!
+21-faglarnas-mat  [playful] Nie, nie, świnko! To jedzonko dla ptaszków.
+22-pratar-med-varandra  [chuckles] Chrum… ćwir! Chrum… ćwir!
+23-saga-pip  [curious] Powiesz ćwir, świnko?
+24-blev-ett-noff  [laughs] Ha, ha! Wyszło chrum!
+25-fagel-pa-huvudet  [surprised] Ojej! Ptaszek usiadł ci na główce!
+26-hopp-tillbaka  [playful] Hop! I z powrotem na snopek.
+27-det-snoar  [surprised] Oj! Pada śnieg.
+28-inga-korn  [curious] Hmm… nie widać ziarenek.
+29-skaka-bort-snon  [cheerful] Otrzepiesz snopek ze śniegu, świnko?
+30-skaka-pick-1  [happy] Otrzepujemy, otrzepujemy… dziób!
+31-skaka-pick-2  [happy] Otrzepujemy, otrzepujemy… dziób!
+32-kommer-inte  [curious] Ojej, nie ma małego ptaszka. Gdzie się schował?
+33-kan-du-hjalpa  [warm] Pomożesz śwince? Widzisz małego ptaszka?
+34-i-fagelholken  [happy] Jest! Mały niebieski ptaszek! [warm] W ptasim domku. Tam mieszkają ptaszki.
+35-skaka-pick-3  [happy] Otrzepujemy, otrzepujemy… dziób!
+36-alla-ater  [warm] Teraz jedzą wszystkie ptaszki. Mniam!
+37-mer-sno  [surprised] Ojej, znowu śnieg!
+38-kritan-ritar-igen  [curious] O, kredka znowu rysuje!
+39-ett-tak  [happy] Daszek! Teraz śnieg nie spadnie na ziarenka.
+40-tack-kritan  [warm] Dziękujemy, kredko!
+41-faglarna-tackar  [happy] Ptaszki też dziękują. Ćwir, ćwir, ćwir!
+42-tre-faglar-pa-grisen  [laughs] Jeden… dwa… trzy! Trzy ptaszki na śwince!
+43-snoflinga  [surprised] Och! Śnieżynka na ryjku!
+44-kan-du-blasa  [playful] Zdmuchniesz ją?
+45-fff  [playful] Fff!
+46-hej-da-god-jul  [happy] Pa, pa, świnko! Pa, pa, ptaszki! Wesołych Świąt!
+47-vi-ses-snart  [warm] Do zobaczenia! [chuckles]

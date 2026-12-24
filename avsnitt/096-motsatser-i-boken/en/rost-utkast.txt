@@ -1,0 +1,46 @@
+01-en-bok  [warm] A book!
+02-en-lekplats  [happy] Look, a playground in the book!
+03-hor-du  [curious] Do you hear that? Who's making that sound?
+04-hej-elefanten  [happy] The elephant! Hi, elephant!
+05-hej-kycklingen  [happy] And there's the chick! Hi, little chick!
+06-klattrar-upp  [curious] The chick is climbing up.
+07-upp-upp  [playful] Up, up, up!
+08-och-ner  [playful] And down!
+09-en-gang-till  [curious] What's that, little chick? You want to go again?
+10-ja-gor-det  [happy] Yes, one more time!
+11-elefanten-lyfter  [warm] The elephant lifts the chick. Up!
+12-ner-igen  [playful] And down.
+13-uppe-eller-nere  [curious] Is the chick up or down?
+14-uppe  [happy] Up! The chick is up on the elephant's head!
+15-ritar-nagot  [curious] The crayon is drawing something. What will it be?
+16-en-hink  [happy] A bucket!
+17-varsagod-hinken  [warm] Here you go, little chick.
+18-tack-kritan  [happy] Thank you, crayon!
+19-hinken-ar-tom  [curious] Look in the bucket. It's empty.
+20-fyller-med-sand  [warm] The chick fills the bucket with sand.
+21-full  [happy] Now the bucket is full!
+22-tippa-tom  [playful] Tip it over… empty!
+23-elefanten-fyller  [curious] The elephant fills the bucket with water.
+24-full-eller-tom  [curious] Is the bucket full or empty?
+25-full-med-vatten  [happy] Full! Full of water.
+26-oj-vat  [surprised] Uh-oh! The chick is wet!
+27-skaka-skaka  [playful] Shake, shake!
+28-ritar-igen  [curious] The crayon is drawing again. What will it be?
+29-en-handduk  [happy] A towel! Here you go, little chick.
+30-tack-kritan-2  [warm] Thank you, crayon!
+31-torkar-sig  [warm] The chick dries off. Rub, rub.
+32-torr  [happy] Now the chick is dry!
+33-elefanten-vat  [playful] And now the elephant is wet!
+34-vat-eller-torr  [curious] Is the elephant wet or dry?
+35-vat  [happy] Wet! Splash!
+36-hjalper-till  [warm] The chick helps out. Now the elephant is dry too!
+37-upp-och-ner  [happy] Up and down!
+38-full-och-tom  [happy] Full and empty!
+39-vat-och-torr  [happy] Wet and dry!
+40-harlig-dag  [warm] Ahh, what a lovely day!
+41-ska-ni-vila  [curious] What's that, elephant? Do you two want to rest?
+42-vad-skont  [happy] Yes, that feels so nice!
+43-da-sager-vi-hej-da  [warm] Now let's say bye-bye.
+44-hej-da-sakerna  [warm] Bye-bye, slide! Bye-bye, bucket! Bye-bye, towel!
+45-hej-da-kycklingen  [happy] Bye-bye, little chick!
+46-hej-da-elefanten  [happy] And bye-bye, elephant! See you soon!

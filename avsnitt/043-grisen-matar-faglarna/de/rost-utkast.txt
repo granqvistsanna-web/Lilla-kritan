@@ -1,0 +1,47 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-fagel  [happy] Oh! Ein Vogel!
+04-hej-grisen  [happy] Hallo, kleines Schwein!
+05-vad-har-du-i-pasen  [curious] Was hast du denn in der Tüte?
+06-fron-till-faglarna  [happy] Körner! Für die Vögel.
+07-en-rod-fagel  [happy] Schau mal! Ein roter Vogel.
+08-en-gul-fagel  [happy] Und ein gelber Vogel!
+09-pick-pick-pick  [happy] Pick, pick, pick. Lecker!
+10-pasen-ar-tom  [surprised] Ups! Die Tüte ist leer.
+11-den-lilla-bla-fageln  [warm] Und da kommt der kleine blaue Vogel.
+12-fick-ingenting  [warm] Oje. Der kleine Vogel hat gar nichts abbekommen.
+13-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+14-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+15-en-julkarve  [happy] Weihnachtsfutter für die Vögel! Bitte schön!
+16-hela-vintern  [warm] So viele Körner! Davon können die Vögel den ganzen Winter fressen.
+17-ska-vi-saga-tack  [curious] Ooh… gefällt dir das, kleines Schwein?
+18-tack  [happy] Danke, lieber Malstift!
+19-en-tva-tre-faglar  [cheerful] Ein Vogel… zwei Vögel… drei Vögel!
+20-lilla-fageln-ocksa  [warm] Jetzt bekommt der kleine Vogel auch was. Lecker!
+21-faglarnas-mat  [playful] Nein, nein, kleines Schwein! Das ist doch für die Vögel.
+22-pratar-med-varandra  [chuckles] Na, unterhaltet ihr euch?
+23-saga-pip  [curious] Kannst du piep sagen, kleines Schwein?
+24-blev-ett-noff  [laughs] Haha! Das war ja ein Grunzer!
+25-fagel-pa-huvudet  [surprised] Huch! Ein Vogel auf deinem Kopf!
+26-hopp-tillbaka  [playful] Hopp! Zurück zum Futter.
+27-det-snoar  [surprised] Oh! Es schneit.
+28-inga-korn  [curious] Oje. Jetzt sieht man gar keine Körner mehr.
+29-skaka-bort-snon  [cheerful] Kannst du den Schnee abschütteln, kleines Schwein?
+30-skaka-pick-1  [happy] Schüttel, schüttel… pick!
+31-skaka-pick-2  [happy] Schüttel, schüttel… pick!
+32-kommer-inte  [curious] Hm… der kleine Vogel kommt nicht. Wo ist er denn?
+33-kan-du-hjalpa  [warm] Hilfst du dem Schwein? Siehst du den kleinen Vogel?
+34-i-fagelholken  [happy] Ja! Da ist der kleine blaue Vogel! [warm] Im Vogelhäuschen. Da wohnen die Vögel.
+35-skaka-pick-3  [happy] Schüttel, schüttel… pick!
+36-alla-ater  [warm] Jetzt fressen alle Vögel. Lecker!
+37-mer-sno  [surprised] Huch, noch mehr Schnee!
+38-kritan-ritar-igen  [curious] Oh, der Malstift malt noch was.
+39-ett-tak  [happy] Ein Dach! Jetzt fällt kein Schnee mehr auf die Körner.
+40-tack-kritan  [warm] Danke, lieber Malstift!
+41-faglarna-tackar  [happy] Die Vögel sagen auch danke. Piep, piep, piep!
+42-tre-faglar-pa-grisen  [laughs] Eins… zwei… drei! Drei Vögel auf dem Schwein!
+43-snoflinga  [surprised] Huch! Eine Schneeflocke auf dem Rüssel!
+44-kan-du-blasa  [playful] Kannst du sie wegpusten?
+45-fff  [playful] Fff!
+46-hej-da-god-jul  [happy] Tschüss, kleines Schwein! Tschüss, ihr Vögel! Frohe Weihnachten!
+47-vi-ses-snart  [warm] Bis bald! [chuckles]

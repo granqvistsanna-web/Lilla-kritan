@@ -1,0 +1,40 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-spade  [surprised] Och! Łopatka!
+04-hej-kaninen  [happy] Cześć, króliczku!
+05-vad-glad  [laughs] Ojej, jaki jesteś wesoły!
+06-julafton-i-morgon  [curious] To dlatego, że jutro Wigilia?
+07-ja-saklart  [happy] No pewnie! Będzie tak fajnie!
+08-vad-gora-i-dag  [curious] A co porobimy dzisiaj?
+09-sa-mycket-sno  [happy] Zobacz, ile śniegu!
+10-graver-du  [curious] Kopiesz łapkami?
+11-sno-pa-nosen  [surprised] Ojej! Śnieg na nosku! [laughs]
+12-med-tassar  [chuckles] Hmm. Łapkami trudno kopać.
+13-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+14-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+15-en-hink-varsagod  [happy] Wiaderko! I łopatka! Proszę, króliczku.
+16-tack-kritan  [happy] Dziękujemy, kredko!
+17-kaninen-tackar  [warm] Króliczek też dziękuje.
+18-nu-bygger-vi  [cheerful] Budujemy wieżę!
+19-fyll-klappa-vand-1  [happy] Sypiemy… klep, klep… i hop!
+20-ett-torn-1  [happy] Jest wieża!
+21-och-igen  [cheerful] I jeszcze raz!
+22-fyll-klappa  [happy] Sypiemy… klep, klep.
+23-sag-vand  [warm] Powiesz hop?
+24-vand-torn-till  [happy] Hop! Druga wieża!
+25-var-ar-kaninen  [laughs] Ojej! Gdzie jest króliczek?
+26-tittut  [playful] A kuku! Tu jesteś!
+27-hogst-upp  [curious] Dwie wieże. I jeszcze jedna… na samej górze?
+28-fyll-klappa-vand-3  [happy] Sypiemy… klep, klep… i hop!
+29-torn-pa-tornen  [surprised] Och! Wieża na wieżach!
+30-som-en-julgran  [warm] Och… wygląda jak choinka!
+31-kritan-ritar-igen  [curious] Patrz! Kredka znowu rysuje.
+32-titta-noga  [curious] Przyjrzyj się dobrze. Co to będzie?
+33-ett-ljus  [happy] Świeczka! Zobacz, jak świeci!
+34-en-snolykta  [warm] Lampion ze śniegu!
+35-tack-kritan-2  [happy] Dziękujemy, kredko!
+36-rakna-tornen  [cheerful] Policzymy wieże? Jedna… dwie… trzy!
+37-snart-jul  [warm] Już niedługo święta!
+38-hoppar-runt-lyktan  [laughs] Króliczek skacze wokół lampionu! Hop, hop!
+39-hej-da-kaninen  [happy] Pa, pa, króliczku!
+40-vi-ses-snart  [warm] Do zobaczenia! [chuckles]

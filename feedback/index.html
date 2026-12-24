@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Feedback</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@300..700&display=swap">
 <link rel="stylesheet" href="https://granqvistsanna-web.github.io/pumice/tokens.css">
 <style>
 /* Pumice: washes instead of borders, pills for controls, 28px cards, the ink pill is the only accent.
-   Signal colours mark content only (status dots, tag dots). Three tabs on top; a video opens in its own view. */
+   Signal colours mark content only (status dots, tag dots). Tabs on top; a video opens in its own view. */
 :root { --c-bild: var(--ember); --c-ljud: var(--signal); --c-tempo: #7c4dbd; --c-text: #8a6100; --c-bra: var(--ok); --warn: #8a6100; }
 :root[data-theme="dark"] { --c-tempo: #b896ec; --c-text: #e0b04a; --warn: #e0b04a; --ember: #f08a5d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-tempo: #b896ec; --c-text: #e0b04a; --warn: #e0b04a; --ember: #f08a5d; } }
@@ -40,12 +40,12 @@ button { font: inherit; color: inherit; }
 .tab[aria-current="true"] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-1); }
 .right { display: flex; gap: var(--s-6); align-items: center; justify-content: flex-end; }
 .updated { font-size: 12px; color: var(--ink-4); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1280px) { .updated { display: none; } }
 @media (max-width: 760px) {
   .top .inner { grid-template-columns: 1fr auto; padding-block: var(--s-4); row-gap: var(--s-4); }
   .tabs { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; display: flex; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 1 0 auto; justify-content: center; padding: 0 var(--s-5); }
-  .updated { display: none; }
 }
 @media (max-width: 380px) { .tab { font-size: 13px; } }
 
@@ -55,7 +55,8 @@ h1 { font: 500 30px/1.08 var(--font-ui); letter-spacing: -0.012em; color: var(--
 h2.sec { font: 500 13px/1.6 var(--font-ui); color: var(--ink-4); margin: var(--s-10) 0 var(--s-6); display: flex; gap: var(--s-4); align-items: center; }
 h2.sec:first-of-type { margin-top: 0; }
 .lead { color: var(--ink-4); margin: 0; max-width: 60ch; }
-.status { font-size: 13px; color: var(--warn); font-weight: 500; }
+.status { font-size: 13px; color: var(--warn); font-weight: 500; margin-bottom: var(--s-6); }
+.status:empty, #pics:empty, #manus:empty { display: none; }
 
 /* Shared bits */
 .cnt { font: 500 11px/18px var(--font-ui); font-variant-numeric: tabular-nums; padding: 0 7px; border-radius: var(--r-pill); background: var(--wash); color: var(--ink-4); }
@@ -93,15 +94,16 @@ h2.sec:first-of-type { margin-top: 0; }
 .thumb .tr { position: absolute; right: var(--s-4); top: var(--s-4); }
 .pill { font: 500 11px/22px var(--font-ui); padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--scrim); color: #fff; backdrop-filter: blur(6px); white-space: nowrap; }
 .pill.ink { background: var(--ink); color: var(--on-ink); }
-.cmeta { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; padding-inline: var(--s-1); }
-.cmeta .name { color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cmeta .when { grid-column: 2; font-size: 12.5px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+/* the name gets the whole width and two lines; number and date sit under it */
+.cmeta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding-inline: var(--s-1); }
+.cmeta .name { color: var(--ink); font-weight: 500; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.cmeta .when { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); align-items: baseline; font-size: 12.5px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
 .cmeta .when.new { color: var(--ember); }
-.cmeta .state { grid-column: 2; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
-.cmeta .state .file { grid-column: 2; font-weight: 400; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmeta .state { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); min-width: 0; }
+.cmeta .state .file { font-weight: 400; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dot.prov { background: var(--warn); } .dot.okand { background: var(--ink-5); }
 .gcard { position: relative; min-width: 0; display: grid; }
-.gcard .cmeta { padding-right: 56px; }
+.gcard .when { padding-right: 56px; }
 .gcard .hide { position: absolute; right: 0; bottom: 0; border: 0; background: none; cursor: pointer; font: 500 12.5px/26px var(--font-ui); padding: 0 var(--s-3); border-radius: var(--r-pill); color: var(--ink-4); }
 .gcard .hide:hover, .gcard .hide:focus-visible { color: var(--ink); background: var(--wash); }
 @media (hover: hover) { .gcard:not(:hover) .hide:not(:focus-visible) { opacity: 0; } }
@@ -141,7 +143,7 @@ h2.sec:first-of-type { margin-top: 0; }
 .vrow .name { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vrow .st { display: flex; gap: var(--s-3); align-items: center; font-size: 13px; color: var(--ink-3); }
 .vrow .when { font-size: 13px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) { .vrow { grid-template-columns: 56px minmax(0, 1fr) 36px; } .vrow .st, .vrow .when { display: none; } }
+@media (max-width: 640px) { .vrow { grid-template-columns: 56px minmax(0, 1fr) 36px; } .vrow .st, .vrow .when { display: none; } .vrow .name { white-space: normal; } .search { width: 100%; } }
 
 /* Renderas */
 .rrow { grid-template-columns: 64px minmax(0, 1fr) 180px 150px; cursor: default; color: inherit; text-decoration: none; }
@@ -153,45 +155,101 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .rrow progress::-webkit-progress-value { background: var(--ink); } .rrow progress::-moz-progress-bar { background: var(--ink); }
 @media (max-width: 640px) { .rrow { grid-template-columns: 52px minmax(0, 1fr); row-gap: 0; } .rrow .st, .rrow .when { display: flex; grid-column: 2; text-align: left; } .rrow .name { white-space: normal; } }
 
-/* Statistik */
-.kgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: var(--s-7); }
-.kcard { background: var(--surface); border-radius: var(--r-card); padding: var(--s-8); display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
-.kcard h3, .kcols h3 { margin: 0; font: 500 15px/1.4 var(--font-ui); color: var(--ink); }
+/* Statistik: varje kanal har sin krita. Färg betyder alltid kanal, aldrig något annat. */
+#v-statistik { --k-sv: #f2a41c; --k-en: #14a9a5; --k-de: #ee5f4b; --k-pl: #55b266; --k: var(--ink); --font-num: "Fredoka", var(--font-ui); }
+[data-k="sv"] { --k: var(--k-sv); } [data-k="en"] { --k: var(--k-en); } [data-k="de"] { --k: var(--k-de); } [data-k="pl"] { --k: var(--k-pl); }
+.kdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--k); margin-right: var(--s-3); flex: none; }
+.klegend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-7); font-size: 13px; color: var(--ink-3); }
+.klegend span { display: inline-flex; align-items: center; }
+/* Överst: summan för alla kanaler, med varje kanals del som ett kritstreck */
+.ksum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7); margin-bottom: var(--s-11); }
+.ktile { background: var(--surface); border-radius: var(--r-card); padding: var(--s-8); display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.ktile .lbl { font-size: 13px; color: var(--ink-4); }
+.ktile .tal { font: 500 clamp(32px, 4.2vw, 54px)/1 var(--font-num); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ktile .tal small { font-size: .4em; color: var(--ink-4); margin-right: .3em; }
+.ktile .delta { font-size: 13px; color: var(--ink-3); min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.ktile .delta b { font-weight: 500; color: var(--ok); }
+.kshare { display: flex; gap: 3px; height: 10px; margin-top: var(--s-4); filter: url(#vax); }
+.kshare i { flex: var(--n) 0 0; min-width: 3px; border-radius: 3px; background: var(--k); }
+/* Kanalerna: den största får vägen till målet uppritad, de andra var sitt kort */
+.kkan, .kgrid { display: grid; gap: var(--s-7); }
+.kgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.kcard { background: color-mix(in srgb, var(--k) 7%, var(--surface)); border-radius: var(--r-card); padding: var(--s-8); display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
+.kcard.stor { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-11); padding: var(--s-10); align-items: center; }
+.kside { display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
+.kcard h3, .kcols h3 { margin: 0; font: 500 15px/1.4 var(--font-ui); color: var(--ink); display: flex; align-items: center; }
 .kcard h3 a { color: inherit; text-decoration: none; } .kcard h3 a:hover { text-decoration: underline; }
-.kwhen { font: 500 26px/1.2 var(--font-ui); letter-spacing: -.01em; color: var(--ink); }
-.ktext { margin: calc(-1 * var(--s-3)) 0 0; font-size: 14px; color: var(--ink-2); }
+.kwhen { font: 500 28px/1.1 var(--font-num); color: var(--ink); text-wrap: balance; }
+.kcard.stor .kwhen { font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
+.ktext { margin: calc(-1 * var(--s-2)) 0 0; font-size: 14px; color: var(--ink-2); }
 .kintro { margin-bottom: var(--s-7); }
-.kgoal { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.kgoal b { font-weight: 500; color: var(--ink); } .kgoal > :last-child { grid-column: 1 / -1; }
-.kbar { grid-column: 1 / -1; height: 6px; border-radius: var(--r-pill); background: var(--wash-2); overflow: hidden; }
-.kbar i { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--ink); }
+.kgoal { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3) var(--s-4); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.kgoal b { font-weight: 500; color: var(--ink); }
+.kgoal .pct { font: 500 14px/1.4 var(--font-num); color: var(--ink); text-align: right; }
+.kbar { grid-column: 1 / -1; height: 12px; border-radius: var(--r-pill); background: var(--wash); }
+.kbar i { display: block; height: 100%; width: var(--p); min-width: 10px; max-width: 100%; border-radius: var(--r-pill); background: var(--k); filter: url(#vax); }
 .kcard label { margin-top: auto; font-size: 13px; color: var(--ink-4); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
 .kcard input { width: 92px; height: var(--h-chip); border: 0; border-radius: var(--r-pill); padding: 0 var(--s-6); background: var(--wash); color: var(--ink); font: 500 13px var(--font-ui); text-align: right; }
 .kline svg { display: block; width: 100%; height: 56px; overflow: visible; }
-.kline polyline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.kline polyline { fill: none; stroke: var(--k); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.kline polygon { fill: color-mix(in srgb, var(--k) 16%, transparent); }
 .kline rect { fill: transparent; } .kline rect:hover { fill: var(--wash); }
-.kline span { font-size: 12px; color: var(--ink-4); }
+.kline span { display: block; margin-top: var(--s-3); font-size: 12px; color: var(--ink-4); }
+/* Vägen till målet: det heldragna är ritat, det streckade är kvar. Kritan står där vi är idag */
+.kplan { position: relative; min-width: 0; margin-block: var(--s-9) var(--s-8); font-size: 12.5px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.kplan > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kplan path, .kplan circle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kplan .yta { fill: color-mix(in srgb, var(--k) 13%, transparent); }
+.kplan .bas { stroke: var(--rule); stroke-width: 1; }
+.kplan path.mal { stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 2 7; }
+.kplan .vax { filter: url(#vax); }
+.kplan .kvar { stroke: var(--k); stroke-width: 5; stroke-dasharray: 14 13; }
+.kplan .ritat { stroke: var(--k); stroke-width: 9; stroke-dasharray: 1; }
+.kplan path.dub { stroke: var(--k); stroke-width: 3; stroke-dasharray: .1 10; opacity: .55; }
+.kplan circle.dub { fill: var(--k); opacity: .55; }
+.kplan circle.fram { fill: var(--bg); stroke: var(--k); stroke-width: 4; }
+.kplan .e { position: absolute; white-space: nowrap; }
+.kplan .e.mal { left: 0; top: calc(44 / 310 * 100% - 26px); }
+.kplan .e.fram { right: 0; top: calc(44 / 310 * 100% - 38px); font: 500 17px/1.2 var(--font-num); color: var(--ink); }
+.kplan .e.dub { top: calc(44 / 310 * 100% - 26px); transform: translateX(-50%); }
+.kplan .e.nu { left: var(--x); top: var(--y); transform: translate(16px, 6px); color: var(--ink-2); } .kplan .e.nu b { font-weight: 500; color: var(--ink); }
+.kplan .e.start { left: 0; top: calc(100% + 4px); }
+.kkrita { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .22)); }
+.kkrita > span { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: rotate(-125deg); }
+.kkrita svg { position: absolute; left: 0; top: -9px; overflow: visible; }
 .knote { margin-top: var(--s-7); font-size: 13px; max-width: 80ch; }
+/* Bäst innehåll: de tre bästa med stor bild, sedan listan */
+.kpall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-9) var(--s-7); margin-bottom: var(--s-9); }
+.kpod { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5) var(--s-6); align-content: start; text-decoration: none; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 0; }
+.kpod .bild { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--surface-2); transition: transform var(--t-move) var(--spring), box-shadow var(--t-move); }
+.kpod .bild img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.kpod .bild b { position: absolute; left: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #17181a; font: 600 24px/1 var(--font-num); box-shadow: 0 0 0 5px var(--bg); transform: rotate(-6deg); }
+.kpod:hover .bild { transform: translateY(-3px); box-shadow: var(--lift); }
+.kpod .name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink); font-weight: 500; line-height: 1.35; }
+.kpod .varde { text-align: right; } .kpod .varde b { display: block; font: 500 30px/1 var(--font-num); color: var(--ink); }
+.kpod .sub { display: block; margin-top: var(--s-2); }
 .kcols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-7); align-items: start; }
 .kcols .panel { padding: var(--s-8); }
 .kcols .hint { font-size: 13px; color: var(--ink-4); margin: 0 0 var(--s-6); }
-.krow { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); padding: var(--s-4) 0; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.krow .sub, .ktop .sub { color: var(--ink-4); font-size: 12.5px; }
-.ktop { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--s-4); padding: var(--s-5) 0; border-top: 1px solid var(--hairline); color: var(--ink-2); text-decoration: none; font-size: 14px; font-variant-numeric: tabular-nums; }
-.ktop:hover .name { text-decoration: underline; } .ktop .name { display: block; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ktop > :last-child { text-align: right; color: var(--ink); font-weight: 500; } .ktop > :last-child .sub { display: block; font-weight: 400; }
-@media (max-width: 860px) { .kcols { grid-template-columns: minmax(0, 1fr); } }
+.krow { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3) var(--s-4); padding: var(--s-4) 0; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.krow b { font: 500 16px/1.3 var(--font-num); color: var(--ink); }
+.krow .sub, .ktop .sub, .kpod .sub { color: var(--ink-4); font-size: 12.5px; }
+/* Raden fylls bakifrån så långt som videon når mot den bästa */
+.ktop { position: relative; isolation: isolate; display: grid; grid-template-columns: 22px 88px minmax(0, 1fr) auto; gap: var(--s-5); align-items: center; padding: var(--s-3) var(--s-5); margin-inline: calc(-1 * var(--s-5)); border-radius: 14px; color: var(--ink-2); text-decoration: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ktop + .ktop { margin-top: var(--s-2); }
+.ktop::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--p); min-width: 14px; border-radius: inherit; background: color-mix(in srgb, var(--k) 15%, transparent); }
+.ktop:hover { background: var(--wash); }
+.ktop img { width: 88px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--wash); display: block; }
+.ktop > .sub:first-child { text-align: center; }
+.ktop .name { display: block; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ktop > :last-child { text-align: right; color: var(--ink); font: 500 16px/1.3 var(--font-num); } .ktop > :last-child .sub { display: block; font: 400 12.5px/1.4 var(--font-ui); }
+@media (max-width: 860px) { .kcols, .kcard.stor { grid-template-columns: minmax(0, 1fr); } .kcard.stor { padding: var(--s-8); gap: var(--s-8); } .ksum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .kpall, .kgrid { grid-template-columns: minmax(0, 1fr); } .kplan .e.dub { display: none; } .ktile { padding: var(--s-7); border-radius: 22px; }
+  .ktop { grid-template-columns: 18px 64px minmax(0, 1fr) auto; gap: var(--s-4); } .ktop img { width: 64px; } }
 
-/* Julkalendern */
-.jrow { grid-template-columns: 22px minmax(0, 1fr) 170px 40px; }
+/* Manus bredvid det svenska, på videosidan */
 .manus { margin-bottom: var(--s-7); } .manus summary { list-style: none; cursor: pointer; margin: 0; } .manus summary::-webkit-details-marker { display: none; } .manus summary h2::before { content: "▸ "; color: var(--ink-4); } .manus[open] summary h2::before { content: "▾ "; } .manus[open] summary { margin-bottom: var(--s-4); } .manus table { width: 100%; border-collapse: collapse; font-size: 14px; } .manus td, .manus th { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--hairline); }
 .manus th { font-weight: 500; color: var(--ink-4); border-top: 0; } .manus .nm { color: var(--ink-5); font: 12px var(--font-code); white-space: nowrap; } .manus .tg { color: var(--ink-4); font: 12px var(--font-code); }
-.jrow[disabled] { cursor: default; } .jrow[disabled]:hover { background: none; } .jrow[disabled] .name { color: var(--ink-5); }
-.jrow.done .name { color: var(--ink-3); }
-.tick { width: 22px; height: 22px; border-radius: 50%; background: var(--wash-2); display: grid; place-items: center; }
-.tick.on { background: var(--ok); }
-.tick.on::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
-@media (max-width: 640px) { .jrow { grid-template-columns: 22px minmax(0, 1fr) 36px; } }
 
 /* Assets */
 .agrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: var(--s-7) var(--s-6); }
@@ -251,7 +309,7 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .stills figure { margin: 0; } .stills figcaption { font-size: 13px; color: var(--ink-4); padding-top: var(--s-2); }
 
 .side { background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); display: grid; gap: var(--s-6); }
-.side h3 { font: 500 16px var(--font-ui); color: var(--ink); margin: var(--s-2) var(--s-3) 0; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
+.side h2 { font: 500 16px var(--font-ui); color: var(--ink); margin: var(--s-2) var(--s-3) 0; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
 .comments { display: grid; padding-inline: var(--s-3); max-height: 46vh; overflow: auto; }
 @media (max-width: 999px) { .comments { max-height: none; } }
 .comments .item { grid-template-columns: auto 52px minmax(0, 1fr) auto; gap: var(--s-5); }
@@ -269,6 +327,21 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   @keyframes pop { from { transform: translate(-50%, 10px) scale(.96); opacity: 0; } }
   .view:not([hidden]) { animation: rise var(--t-open) var(--rise) both; }
   @keyframes rise { from { transform: translateY(6px); opacity: .6; } }
+  /* Statistik: korten kommer i tur och ordning, strecken ritas, kritan drar linjen fram till idag och svajar sedan */
+  .ktile, .kcard, .kpod { animation: kupp var(--t-rise) var(--rise) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+  @keyframes kupp { from { opacity: 0; transform: translateY(14px); } }
+  .kbar i { animation: stryk 1s var(--rise) both; animation-delay: calc(var(--i, 0) * var(--stagger) + 300ms); }
+  @keyframes stryk { from { width: 0; min-width: 0; } }
+  .kshare { transform-origin: left; animation: bred .9s var(--rise) both; animation-delay: calc(var(--i, 0) * var(--stagger) + 300ms); }
+  @keyframes bred { from { transform: scaleX(0); } }
+  .kplan .ritat { animation: rita 1.1s linear .6s both; }
+  @keyframes rita { from { stroke-dashoffset: 1; } }
+  .kkrita { animation: dra 1.1s linear .6s both; }
+  @keyframes dra { from { left: var(--x0); top: var(--y0); } }
+  .kkrita > span { animation: svaj 2.8s ease-in-out 1.8s infinite alternate; }
+  @keyframes svaj { to { transform: rotate(-116deg); } }
+  .kplan .kvar, .kplan .dub, .kplan .fram, .kplan .e.nu { animation: ton .5s ease 1.7s both; }
+  @keyframes ton { from { opacity: 0; } }
 }
 @media (pointer: coarse) { .btn, .chip, .tab, .search { min-height: var(--h-touch); } }
 @media (max-width: 520px) { h1 { font-size: 26px; } .panel { padding: var(--s-2) var(--s-7); border-radius: 22px; } .item { grid-template-columns: auto 52px minmax(0, 1fr) auto; gap: var(--s-5); } }
@@ -283,24 +356,21 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       <button class="tab" type="button" data-tab="todo">Att göra <span class="cnt" id="nTodo"></span></button>
       <button class="tab" type="button" data-tab="publicera">Publicera <span class="cnt" id="nPub"></span></button>
       <button class="tab" type="button" data-tab="renderas">Renderas <span class="cnt" id="nRend"></span></button>
-      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Mer</span> <span class="cnt" id="nMenu"></span> ▾</summary>
+      <button class="tab" type="button" data-tab="alla">Alla videor</button>
+      <button class="tab" type="button" data-tab="statistik">Statistik</button>
+      <details class="tabmenu" id="tabmenu"><summary class="tab" id="tabmenuBtn"><span id="tabmenuLbl">Mer</span> ▾</summary>
         <div class="menu">
-          <button type="button" data-tab="jul">Julkalendern <span class="cnt" id="nJul"></span></button>
-          <button type="button" data-tab="engelska">Engelska <span class="cnt" id="nEng"></span></button>
-          <button type="button" data-tab="tyska">Tyska <span class="cnt" id="nTy"></span></button>
           <button type="button" data-tab="assets">Assets</button>
           <a href="scen.html">Scenbyggare</a>
         </div>
       </details>
-      <button class="tab" type="button" data-tab="alla">Alla videor</button>
-      <button class="tab" type="button" data-tab="statistik">Statistik</button>
     </nav>
     <div class="right"><span class="updated" id="updated"></span></div>
   </div>
 </header>
 
 <main class="inner">
-  <div class="status" id="dbStatus" style="margin-bottom:var(--s-6)"></div>
+  <div class="status" id="dbStatus" role="status"></div>
 
   <section class="view" id="v-granska" hidden>
     <div class="vhead"><div><h1>Att granska</h1><p class="lead" id="granskaLead"></p></div></div>
@@ -324,38 +394,30 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   </section>
 
   <section class="view" id="v-statistik" hidden>
-    <div class="vhead"><div><h1>Statistik</h1><p class="lead" id="statLead"></p></div></div>
+    <!-- Vaxkrita: lite ojämn kant och korn i färgen, på streck och staplar -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="vax" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".04 .11" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.5 0 0 0 1.72" result="korn"/>
+      <feComposite in="d" in2="korn" operator="in"/>
+    </filter></defs></svg>
+    <div class="vhead"><div><h1>Statistik</h1><p class="lead" id="statLead"></p></div><div class="klegend" id="statLeg"></div></div>
+    <div class="ksum" id="statSum"></div>
     <h2 class="sec">När kan kanalen börja tjäna pengar?</h2>
     <p class="lead kintro" id="statKrav"></p>
-    <div class="kgrid" id="statKan"></div>
+    <div class="kkan" id="statKan"></div>
     <p class="lead knote" id="statNote"></p>
     <h2 class="sec">Bäst innehåll</h2>
     <div class="filters"><span class="filters" id="statK" style="margin:0"></span><span class="filters" id="statS" style="margin:0 0 0 auto"></span></div>
+    <div class="kpall" id="statPall"></div>
     <div class="kcols"><div class="panel" id="statTyp"></div><div class="panel" id="statTop"></div></div>
   </section>
-
-  <section class="view" id="v-jul" hidden>
-    <div class="vhead"><div><h1>Julkalendern</h1><p class="lead" id="julLead"></p></div></div>
-    <div class="panel"><div class="rows" id="julRows"></div></div>
-    <div id="julShorts"></div>
-  </section>
-
-  <section class="view" id="v-engelska" hidden>
-    <div class="vhead"><div><h1>Engelska</h1><p class="lead" id="engLead"></p></div></div>
-    <div class="panel"><div class="rows" id="engRows"></div></div>
-    <div id="engShorts"></div>
-  </section>
-
-  <section class="view" id="v-tyska" hidden>
-    <div class="vhead"><div><h1>Tyska</h1><p class="lead" id="tyLead"></p></div></div>
-    <div class="panel"><div class="rows" id="tyRows"></div></div>
-    <div id="tyShorts"></div>
-  </section>
-
 
   <section class="view" id="v-alla" hidden>
     <div class="vhead"><div><h1>Alla videor</h1><p class="lead" id="allaLead"></p></div></div>
     <div class="filters" id="filters"><span class="filters" id="fchips" style="margin:0"></span><input class="search" type="search" id="q" placeholder="Sök, t.ex. 030 eller kanin" aria-label="Sök"></div>
+    <div class="filters" id="lchips"></div>
     <div class="panel"><div class="rows" id="rows"></div></div>
   </section>
 
@@ -391,7 +453,7 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
       </div>
       <div id="pics"></div>
       <aside class="side">
-        <h3><span id="countLbl">Kommentarer</span></h3>
+        <h2><span id="countLbl">Kommentarer</span></h2>
         <div class="comments" id="comments"></div>
         <form class="composer" id="form" autocomplete="off">
           <textarea id="note" placeholder="Skriv vad som ska ändras. Videon pausas och tiden sparas."></textarea>
@@ -401,28 +463,15 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
             <button class="btn small" type="submit" id="addBtn">Spara <kbd style="background:transparent;box-shadow:none;color:inherit;opacity:.7">⌘↵</kbd></button>
           </div>
         </form>
+        <p class="hint" id="localHint" style="margin:0 var(--s-3)" hidden>Sparas i den här webbläsaren och kopieras direkt. Klistra in det hos Claude.</p>
       </aside>
     </div>
   </section>
 </main>
 
 <script>
-const GROUPS = [
-  { name: "Väntar på granskning", eps: [
-    ["030","Borsta borsta, gulliga djur"],["033","Borsta borsta, dinosaurier"],
-    ["026","Zebran går och lägger sig"],["027","Zebran plockar undan"],
-    ["028","Leoparden bygger i sanden"],["029","Leoparden plockar äpplen"] ]},
-  { name: "Pågår", eps: [
-    ["016","Blinka lilla stjärna"],["017","Mors lilla Olle"],["011","Gula helikoptern"],
-    ["031","Borsta borsta, bondgården"],["032","Borsta borsta, apan"],["025","Katten borstar tänderna"],
-    ["018","Bada bada"] ]},
-  { name: "Julkalender", eps: Object.entries({ 1: "Kaninen åker pulka", 2: "Lammet julkula", 3: "Leoparden går och lägger sig", 4: "Grisen åker pulka", 5: "Tre pussel", 6: "Tittut björnen", 7: "Hunden äter julmat", 12: "Tittut grisen" }).map(([i, n]) => ["J" + i.padStart(2, "0"), n]) },
-  { name: "Live", eps: [
-    ["003","Bussen hälsar på"],["004","Vi ska bada!"],["005","Rosa bilen"],["006","Orangea sången"],
-    ["007","Bruna sången"],["013","Röda sången"],["014","Gröna traktorn"],["015","Ba ba vita lamm"],
-    ["019","Rosa favoritfärg"],["020","Grisen badar"],["021","Hunden leker"],["022","Kaninen äter frukost"],
-    ["023","Björnen tvättar händerna"],["024","Lammet klär på sig"] ]},
-];
+// Namn på de äldsta avsnitten, som saknar namn i videos.json. Allt annat (namn, status) kommer därifrån.
+const NAMES = { "003": "Bussen hälsar på", "004": "Vi ska bada!", "005": "Rosa bilen", "006": "Orangea sången", "007": "Bruna sången", "011": "Gula helikoptern", "013": "Röda sången", "019": "Rosa favoritfärg" };
 
 const STATUSES = [["plan","Plan"],["pagar","Pågår"],["granska","Granska"],["klar","Klar att publicera"],["schemalagd","Schemalagd"],["live","Live"],["arkiv","Arkiv"]];
 // Five quick tags. Older notes carry the detailed keys below; they still show with their old names.
@@ -434,16 +483,21 @@ const OLD = { "vit-kant":["bild","Vit kant för tjock"], stump:["bild","Stump/ro
   "for-lang":["tempo","För långsamt"], "for-kort":["tempo","För snabbt"], klipp:["tempo","Klipp/övergång"], miniatyr:["text","Miniatyr/YouTube-text"] };
 const catOf = k => TAGS.some(t => t[0] === k) ? k : (OLD[k] || [""])[0];
 const tagName = k => (TAGS.find(t => t[0] === k) || [, (OLD[k] || [, k])[1]])[1];
-const TYPES = [["alla","Alla"],["avsnitt","Avsnitt"],["shorts","Shorts"],["jul","Julkalender"],["bg","Bakgrunder"],["ovrigt","Övrigt"],["arkiv","Arkiv"]];
-// Shorts (ABC-SH, Gissa, Tittut, julpromo) har egna id-prefix och hålls borta från avsnittsvyerna. Hela ABC-filmer (ABC-f3) är inte shorts
-const isShort = id => /^(ABC-SH|GA|GB|G|JP|T)-/.test(id) || id.startsWith("gissa-");
-const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : /^J\d\d/.test(id) ? "jul" : id.startsWith("B-") ? "bg" : "ovrigt";
-const ORDER = ["avsnitt", "jul", "ovrigt", "bg"];
+const TYPES = [["alla","Alla"],["avsnitt","Avsnitt"],["shorts","Shorts"],["bg","Bakgrunder"],["ovrigt","Övrigt"],["arkiv","Arkiv"]];
+// Språket står sist i id:t (055-en, gissa-ko-de, 104-en-fframes); utan ändelse är det svenska
+const LANGS = [["sv","Svenska"],["en","Engelska"],["de","Tyska"],["pl","Polska"]];
+const langOf = id => (/-(en|de|pl)(-|$)/.exec(id) || [, "sv"])[1];
+// Shorts (ABC-SH, Gissa, Tittut, julpromo) har egna id-prefix och hålls borta från avsnittsgrupperna. Hela ABC-filmer (ABC-f3) är inte shorts
+const isShort = id => /^(ABC-SH|GA|GB|G|JP|T|short)-/.test(id) || id.startsWith("gissa-");
+const typeOf = id => /^\d{3}/.test(id) ? "avsnitt" : id.startsWith("B-") ? "bg" : "ovrigt";
+const ORDER = ["avsnitt", "ovrigt", "bg"];
 
-const LISTS = ["granska", "todo", "publicera", "renderas", "jul", "engelska", "tyska", "alla", "assets", "statistik"];
-let ALL = GROUPS.flatMap(g => g.eps.map(e => ({ id: e[0], name: e[1], group: g.name })));
+// Vyerna i menyraden. Gamla länkar (#jul, #engelska, #tyska, #shorts) går till Alla videor.
+const VIEWS = { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", renderas: "Renderas", alla: "Alla videor", statistik: "Statistik", assets: "Assets" };
+const LISTS = Object.keys(VIEWS), GONE = ["shorts", "jul", "engelska", "tyska"];
+let ALL = [];
 let items = [], videos = {}, db = null, loaded = false;
-let view = "granska", from = "granska", filter = "alla";
+let view = "granska", from = "granska", filter = "alla", lang = "alla";
 let selected = new Set(), noteTime = null, shownVideo = null, pendingSeek = null;
 
 const $ = s => document.querySelector(s);
@@ -465,11 +519,14 @@ const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "
 const V = id => videos[id] || {};
 const nameOf = id => (ALL.find(e => e.id === id) || { name: id }).name;
 const shortName = id => /^B-/.test(id) ? titleOf(id) : nameOf(id);
-const titleOf = id => /^B-|-bg$/.test(id) ? nameOf(id).replace(/^(Inne|Ute) · /, "") : id + " " + nameOf(id);
+// Avsnitt heter "113 Borsta tänderna"; övriga (dinoland-dal, MIX-leka) bara sitt namn, id:t står i raden under
+const titleOf = id => /^B-|-bg$/.test(id) ? nameOf(id).replace(/^(Inne|Ute) · /, "") : /^\d{3}/.test(id) && nameOf(id) !== id ? id + " " + nameOf(id) : nameOf(id);
+// I listorna får bara korta id:n plats i nummerkolumnen
+const numOf = id => /^B-/.test(id) || id.length > 8 ? "" : id;
 // Bara en miniatyr, ingen film än: inget att granska, så den visas som Pågår tills filmen kommer
 const thumbOnly = id => { const v = V(id), st = v.stills || []; return !v.video && st.length > 0 && st.every(x => /^miniatyr/i.test(x.label || "")); };
 const statusOf = id => { const st = rawStatus(id); return st === "granska" && thumbOnly(id) ? "pagar" : st; };
-const rawStatus = id => V(id).status || { "Väntar på granskning": "granska", "Pågår": "pagar", "Julkalender": "granska", "Live": "live" }[(ALL.find(e => e.id === id) || {}).group] || "plan";
+const rawStatus = id => V(id).status || "plan";
 const statusName = st => (STATUSES.find(s => s[0] === st) || [, st])[1];
 // "Schemalagd 1 dec 05:00": publish = "2026-12-01 05:00"
 const statusText = id => { const st = statusOf(id), p = st === "schemalagd" && rDate(V(id).publish); return statusName(st) + (p ? " " + p.toLocaleDateString("sv", { day: "numeric", month: "short" }).replace(".", "") + " " + p.toLocaleTimeString("sv", { hour: "2-digit", minute: "2-digit" }) : ""); };
@@ -503,7 +560,7 @@ function lazy(el) { el.querySelectorAll("video[data-src]").forEach(v => io ? io.
 function go(v) { if (location.hash.slice(1) !== v) location.hash = v; else route(); }
 function route() {
   let next = location.hash.slice(1); try { next = decodeURIComponent(next); } catch (e) {}
-  next = next === "shorts" ? "alla" : next || "granska";
+  next = GONE.includes(next) ? "alla" : next || "granska";
   if (LISTS.includes(next) && $("#vid")) $("#vid").pause();
   if (LISTS.includes(next)) from = next;
   if (next !== view) { view = next; selected.clear(); noteTime = null; $("#note").value = ""; scrollTo(0, 0); }
@@ -519,19 +576,15 @@ addEventListener("scroll", () => { $("#tabmenu").open = false; }, { passive: tru
 
 function render() {
   const isList = LISTS.includes(view);
-  const nf = fresh().length, nw = waiting().length, nt = openItems().filter(i => !isShort(i.ep)).length;
+  const nf = fresh().length, nw = waiting().length, nt = openItems().length;
   const sh = shortsToReview();
   $("#nGranska").textContent = nf + nw + sh.length || ""; $("#nGranska").className = "cnt" + (nf || sh.some(e => isNew(e.id)) ? " hot" : "");
   $("#nTodo").textContent = nt || "";
-  $("#nPub").textContent = ready().length || "";
-  $("#nJul").textContent = julDone() + "/24";
-  $("#nEng").textContent = engWaiting() + shortsWaiting(isEnShort) || "";
-  $("#nTy").textContent = tyWaiting() || "";
-  const cur = isList ? view : from, inMenu = ["jul", "engelska", "tyska", "assets"].includes(cur);
+  $("#nPub").textContent = ready().length + readyShorts().length || "";
+  const cur = isList ? view : from;
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", String(b.dataset.tab === cur)));
-  $("#tabmenuBtn").setAttribute("aria-current", String(inMenu));
-  $("#tabmenuLbl").textContent = cur === "jul" ? "Julkalendern" : cur === "engelska" ? "Engelska" : cur === "tyska" ? "Tyska" : cur === "assets" ? "Assets" : "Mer";
-  $("#nMenu").textContent = engWaiting() + shortsWaiting(isEnShort) + tyWaiting() || "";
+  $("#tabmenuBtn").setAttribute("aria-current", String(cur === "assets"));
+  $("#tabmenuLbl").textContent = cur === "assets" ? "Assets" : "Mer";
   for (const v of [...LISTS, "video"]) $("#v-" + v).hidden = v !== (isList ? view : "video");
   updated();
   if (view === "granska") renderGranska();
@@ -539,9 +592,6 @@ function render() {
   else if (view === "publicera") renderPub();
   else if (view === "renderas") { renderRend(); loadRend(); }
   else if (view === "statistik") { renderStat(); loadStat(); }
-  else if (view === "jul") renderJul();
-  else if (view === "engelska") renderEng();
-  else if (view === "tyska") renderTy();
   else if (view === "alla") renderAlla();
   else if (view === "assets") renderAssets();
   else renderVideo();
@@ -559,20 +609,16 @@ function card(e, extra = "") {
   return `<button class="vcard" type="button" data-go="${esc(e.id)}"><div class="thumb">${media}
     <div class="tl">${nu ? `<span class="pill ink">Ny</span>` : ""}${tag ? `<span class="pill">${esc(tag)}</span>` : ""}</div>
     ${n ? `<div class="tr"><span class="pill ink">${n} öppna</span></div>` : ""}</div>
-    <div class="cmeta"><span class="num">${/^B-|-bg$/.test(e.id) ? "" : esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
-    <span class="when${nu ? " new" : ""}">${statusOf(e.id) === "klar" && v.approved ? "godkänd " + esc(when(new Date(v.approved))) : d ? "renderad " + esc(when(d)) : ""}</span>${extra}</div></button>`;
+    <div class="cmeta"><span class="name">${esc(shortName(e.id))}</span>
+    <span class="when${nu ? " new" : ""}">${/^B-|-bg$/.test(e.id) ? "" : `<span class="num">${esc(e.id)}</span>`}<span>${statusOf(e.id) === "klar" && v.approved ? "godkänd " + esc(when(new Date(v.approved))) : d ? "renderad " + esc(when(d)) : ""}</span></span>${extra}</div></button>`;
 }
-// Allt som väntar på Sanna ligger här, även shorts (Sanna 2026-12-13: hon hittade dem inte under Engelska, Tyska och Alla videor)
+// Allt som väntar på Sanna ligger här, även shorts på alla språk (Sanna 2026-12-13)
 const shortsToReview = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id)).sort(byNewest);
-const isEnShort = id => /-en$/.test(id);
-const isDeShort = id => /-de$/.test(id);
-const isJulShort = id => !isEnShort(id) && (/^JP-/.test(id) || /^Jul/.test(nameOf(id)));
-const SHORT_GROUPS = [["Shorts på svenska", id => !isEnShort(id) && !isDeShort(id) && !isJulShort(id)], ["Shorts på engelska", isEnShort], ["Shorts på tyska", isDeShort], ["Julens shorts", isJulShort]];
 function renderGranska() {
   const f = fresh(), w = waiting(), sh = shortsToReview(), nya = f.length + sh.filter(e => isNew(e.id)).length;
   $("#granskaLead").textContent = !loaded ? "Laddar…" : `${f.length + w.length} filmer och ${sh.length} shorts väntar på dig. ${nya ? `${nya} är nya sedan du tittade senast.` : "Allt nytt har du sett."}`;
   const groups = [["Nya filmer", f], ...ORDER.map(t => [(f.length ? "Väntar också: " : "") + TYPES.find(x => x[0] === t)[1], w.filter(e => typeOf(e.id) === t)]),
-    ...SHORT_GROUPS.map(([n, ok]) => [n, sh.filter(e => ok(e.id))])].filter(g => g[1].length);
+    ...LANGS.map(([k, n]) => ["Shorts på " + n.toLowerCase(), sh.filter(e => langOf(e.id) === k)])].filter(g => g[1].length);
   put($("#granskaBody"), (groups.length > 1 ? `<div class="filters">${groups.map(([n, eps], i) => `<button class="chip" type="button" data-jump="g-${i}">${n} <span class="cnt">${eps.length}</span></button>`).join("")}</div>` : "")
     + groups.map(([n, eps], i) => `<h2 class="sec" id="g-${i}" style="scroll-margin-top:108px">${n} <span class="cnt${eps === f ? " hot" : ""}">${eps.length}</span></h2><div class="cards">${eps.map(e => `<div class="gcard">${card(e)}<button class="hide" type="button" data-hide="${esc(e.id)}" aria-label="Dölj ${esc(shortName(e.id))} från Att granska">Dölj</button></div>`).join("")}</div>`).join(""));
 }
@@ -597,7 +643,7 @@ const bySec = (a, b) => (a.sec - b.sec) || ((a.at || 0) - (b.at || 0));
 let todoF = "alla";
 $("#todoBody").addEventListener("click", e => { const b = e.target.closest("[data-tf]"); if (b) { todoF = b.dataset.tf; renderTodo(); } });
 function renderTodo() {
-  const open = openItems().filter(i => !isShort(i.ep)), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
+  const open = openItems(), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
   const nPagar = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "pagar").length, nPlan = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "plan").length;
   $("#todoLead").textContent = !loaded ? "Laddar…" : `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}, ${nPagar} pågår, ${nPlan} planerade.`;
   const fb = eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
@@ -611,13 +657,15 @@ function renderTodo() {
   const show = k => todoF === "alla" || todoF === k;
   put($("#todoBody"), chips + (show("fb") ? `<h2 class="sec">Öppen feedback <span class="cnt">${open.length || ""}</span></h2><div class="panel">${fb}</div>` : "")
     + wip.filter(([n]) => show(n === "Pågår" ? "pagar" : "plan")).map(([n, list]) => `<h2 class="sec">${n} <span class="cnt">${list.length}</span></h2><div class="panel"><div class="rows">${list.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
-      return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
+      return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(numOf(e.id))}</span><span class="name">${esc(shortName(e.id))}</span>
       <span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : "–"}</span>
       <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("")}</div></div>`).join(""));
 }
 // Att publicera: approved videos (status klar), oldest approval first = the publishing queue
 const approvedAt = id => V(id).approved || +(rDate(V(id).rendered) || 0);
-const ready = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
+const byApproved = (a, b) => approvedAt(a.id) - approvedAt(b.id);
+const ready = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "klar").sort(byApproved);
+const readyShorts = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) === "klar").sort(byApproved);
 // Slutrenderad eller bara förhandsvisning: final: true/false i videos.json, annars anteckningen i rendered
 const renderKind = id => {
   const v = V(id), n = rNote(v.rendered);
@@ -632,10 +680,11 @@ function pubCard(e) {
   return card(e, `<span class="state"><span class="dot ${k}"></span>${PUB_GROUPS.find(g => g[0] === k)[2]}</span>${k === "klar" && file ? `<span class="state"><span class="file">${esc(file)}</span></span>` : ""}`);
 }
 function renderPub() {
-  const r = ready(), n = k => r.filter(e => renderKind(e.id) === k).length;
-  $("#pubLead").textContent = !loaded ? "Laddar…" : r.length ? `${r.length} godkända: ${n("klar")} klara att ladda upp${n("prov") ? `, ${n("prov")} behöver slutrenderas` : ""}${n("okand") ? `, ${n("okand")} oklara` : ""}. Sätt status Schemalagd eller Live när de är uppe.` : "";
-  const groups = PUB_GROUPS.map(([k, h]) => [h, r.filter(e => renderKind(e.id) === k)]).filter(g => g[1].length);
-  put($("#pubBody"), groups.length ? groups.map(([h, eps]) => `<h2 class="sec">${h} <span class="cnt">${eps.length}</span></h2><div class="cards">${eps.map(pubCard).join("")}</div>`).join("")
+  const r = ready(), s = readyShorts(), n = k => r.filter(e => renderKind(e.id) === k).length;
+  $("#pubLead").textContent = !loaded ? "Laddar…" : r.length + s.length ? [r.length ? `${r.length} godkända ${plural(r.length, "film", "filmer")}: ${n("klar")} klara att ladda upp${n("prov") ? `, ${n("prov")} behöver slutrenderas` : ""}${n("okand") ? `, ${n("okand")} oklara` : ""}.` : "",
+    s.length ? `${s.length} godkända shorts.` : "", "Sätt status Schemalagd eller Live när de är uppe."].filter(Boolean).join(" ") : "";
+  const groups = [...PUB_GROUPS.map(([k, h]) => [h, r.filter(e => renderKind(e.id) === k).map(pubCard)]), ["Shorts", s.map(e => card(e))]].filter(g => g[1].length);
+  put($("#pubBody"), groups.length ? groups.map(([h, cards]) => `<h2 class="sec">${h} <span class="cnt">${cards.length}</span></h2><div class="cards">${cards.join("")}</div>`).join("")
     : `<div class="empty">${loaded ? "Inget godkänt än. Tryck Godkänn på en video när den är klar." : "Laddar…"}</div>`);
 }
 // Renderas: molnet läses direkt ur GitHub Actions, datorns kö ur renders.json (verktyg/renderlage.py).
@@ -737,46 +786,94 @@ function kanalTal(k) {
 function kurva(dagar) {
   if (dagar.length < 2) return `<div class="kline"><span>Här kommer en kurva över följarna i morgon.</span></div>`;
   const xs = dagar.slice(-90), t = xs.map(d => +new Date(d[0])), v = xs.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), w = 300 / xs.length;
-  const X = i => (t[i] - t[0]) / (t[t.length - 1] - t[0]) * 300, Y = n => hi === lo ? 28 : 52 - (n - lo) / (hi - lo) * 48;
-  return `<div class="kline"><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Följare från ${lo} till ${hi}"><polyline points="${xs.map((d, i) => X(i).toFixed(1) + "," + Y(d[1]).toFixed(1)).join(" ")}"/>${
+  const X = i => (t[i] - t[0]) / (t[t.length - 1] - t[0]) * 300, Y = n => hi === lo ? 28 : 52 - (n - lo) / (hi - lo) * 48, pts = xs.map((d, i) => X(i).toFixed(1) + "," + Y(d[1]).toFixed(1)).join(" ");
+  return `<div class="kline"><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Följare från ${lo} till ${hi}"><polygon points="0,56 ${pts} 300,56"/><polyline points="${pts}"/>${
     xs.map((d, i) => `<rect x="${(X(i) - w / 2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="56"><title>${esc(d[0])}: ${nr(d[1])} följare</title></rect>`).join("")}</svg><span>Följare sedan ${esc(when(new Date(xs[0][0]), true))}: ${nr(v[0])} → ${nr(v[v.length - 1])}</span></div>`;
 }
+// Vägen till det krav som tar längst tid: heldraget är det som är gjort, streckat det som är kvar i dagens takt, prickat i dubbel takt
+function plan(x, p, q) {
+  const dagar = x.c.dagar, s = dagar[dagar.length - 1], nu = +new Date(s[0]), t0 = +new Date(x.c.start), t1 = nu + p.n * DAG;
+  const mal = p.folj ? KRAV_FOLJ : p.krav, enhet = p.folj ? "följare" : "timmar", tal = d => p.folj ? d[1] : s[2] ? x.tim * d[2] / s[2] : 0;
+  const X = t => 12 + (t - t0) / (t1 - t0) * 616, Y = n => 300 - Math.min(1, n / mal) * 256, pt = (t, n) => X(t).toFixed(1) + " " + Y(n).toFixed(1), pc = (n, av) => (n / av * 100).toFixed(2) + "%";
+  const ritat = [pt(t0, 0), ...dagar.map(d => pt(+new Date(d[0]), tal(d)))], har = ritat[ritat.length - 1], fram = pt(t1, mal);
+  const dx = q.folj === p.folj && isFinite(q.n) ? X(nu + q.n * DAG).toFixed(1) : "";   // dubbel takt ritas bara när samma krav fortfarande är det som tar längst
+  return `<div class="kplan" style="--x0:${pc(12, 640)};--y0:${pc(300, 310)};--x:${pc(X(nu), 640)};--y:${pc(Y(tal(s)), 310)}">
+    <svg viewBox="0 0 640 310" role="img" aria-label="${nr(tal(s))} av ${nr(mal)} ${enhet} idag. Framme ${manad(p.n).toLowerCase()} i dagens takt.">
+      <polygon class="yta" points="${ritat.join(" ")} ${fram} ${X(t1).toFixed(1)} 300"/><path class="bas" d="M0 300H640"/><path class="mal" d="M0 44H640"/>
+      ${dx ? `<path class="dub" d="M${har}L${dx} 44"/><circle class="dub" cx="${dx}" cy="44" r="5"/>` : ""}
+      <g class="vax"><path class="kvar" d="M${har}L${fram}"/><path class="ritat" pathLength="1" d="M${ritat.join("L")}"/></g>
+      <circle class="fram" cx="${X(t1).toFixed(1)}" cy="44" r="8"/></svg>
+    <span class="e mal">${nr(mal)} ${enhet}</span><span class="e fram">${manad(p.n)}</span>${dx ? `<span class="e dub" style="left:${pc(dx, 640)}">${manad(q.n)} i dubbel takt</span>` : ""}
+    <span class="e nu"><b>Idag</b> ${nr(tal(s))} ${enhet}</span><span class="e start">Start ${esc(when(new Date(x.c.start), true))}</span>
+    <span class="kkrita"><span><svg width="66" height="18" viewBox="0 0 66 18" aria-hidden="true"><path d="M0 9 14 2.5v13Z" fill="var(--k)"/><path d="M0 9 14 2.5v13Z" fill="#000" opacity=".18"/><rect x="13" y="1" width="52" height="16" rx="3.5" fill="var(--k)"/><rect x="22" y="1" width="34" height="16" fill="#fff" opacity=".34"/><path d="M26 1v16M52 1v16" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/></svg></span></span></div>`;
+}
 const tidKvar = n => n < 60 ? `ungefär ${nr(Math.ceil(n))} ${plural(Math.ceil(n), "dag", "dagar")}` : n < 548 ? `ungefär ${nr(n / 30.4)} månader` : `ungefär ${nr(n / 365)} år`;
-function kanalKort(k) {
+function kanalKort(k, i, forst) {
   const x = kanalTal(k), p = prognos(x), q = prognos(x, 2), klar = !p.n, tidigt = x.folj < 20, ca = x.egna == null ? "ca " : "";
   const vecka = p.folj ? x.foljDag * 7 : x.timDag * 7, sak = p.folj ? "följare" : "timmar";
+  const stor = forst && !klar && !tidigt && p.n <= 5 * 365;   // bara då finns det en väg att rita
   // Ett krav: hur långt man kommit, och när just det blir klart
-  const krav = (namn, nu, mal, enhet, n, c) => `<div class="kgoal"><b>${namn}</b><span>${n ? tidigt ? "" : !isFinite(n) ? "räcker inte i dagens takt" : n > 5 * 365 ? "klart om mer än 5 år" : "klart " + manad(n).toLowerCase() : "✓ klart"}</span><div class="kbar"><i style="width:${Math.min(100, nu / mal * 100).toFixed(1)}%"></i></div><span>${c}${nr(nu)} av ${nr(mal)} ${enhet}</span></div>`;
+  const krav = (namn, nu, mal, enhet, n, c) => `<div class="kgoal"><b>${namn}</b><span>${n ? tidigt ? "" : !isFinite(n) ? "räcker inte i dagens takt" : n > 5 * 365 ? "klart om mer än 5 år" : "klart " + manad(n).toLowerCase() : "✓ klart"}</span><div class="kbar"><i style="--p:${Math.min(100, nu / mal * 100).toFixed(1)}%"></i></div><span>${c}${nr(nu)} av ${nr(mal)} ${enhet}</span><span class="pct">${nr(Math.min(100, nu / mal * 100), nu / mal < .01 ? 1 : 0)} %</span></div>`;
   const text = klar ? "Båda kraven ser ut att vara nådda. Kontrollera i Studio och ansök."
     : tidigt ? `Kanalen har ${nr(x.folj)} följare. Det är för få för en rimlig gissning. Datumet kommer när den har 20.`
     : !p.folj && !isFinite(p.n) ? `Tittandet räcker inte till ${nr(p.krav)} timmar på ett år i dagens takt.`
     : `Det saknas ${nr(p.folj ? KRAV_FOLJ - x.folj : p.krav - x.tim)} ${sak}. Det kommer ungefär ${dagTal(vecka)} nya i veckan, så det tar ${tidKvar(p.n)}.`;
-  return `<article class="kcard"><h3><a href="https://www.youtube.com/channel/${esc(x.c.id)}" target="_blank" rel="noopener">${esc(x.c.namn)}</a></h3>
+  const kropp = `<h3><i class="kdot"></i><a href="https://www.youtube.com/channel/${esc(x.c.id)}" target="_blank" rel="noopener">${esc(x.c.namn)}</a></h3>
     <div class="kwhen">${klar ? "Dags att ansöka" : tidigt ? "Går inte att säga än" : manad(p.n).replace("Mer än 5 år bort", "Om mer än 5 år")}</div>
     <p class="ktext">${text}${klar || tidigt || !isFinite(q.n) || q.n > 5 * 365 ? "" : ` Kommer det dubbelt så många blir det ${manad(q.n).toLowerCase()}.`}</p>
-    ${krav("Följare", x.folj, KRAV_FOLJ, "följare", p.f, "")}${krav("Tittande senaste året", x.tim, p.krav, "timmar", p.h, ca)}
-    ${kurva(x.c.dagar)}
-    <label>Riktiga timmar från Studio <input type="number" min="0" inputmode="numeric" data-tim="${k}" value="${x.egna ?? ""}" placeholder="fyll i"></label></article>`;
+    ${krav("Följare", x.folj, KRAV_FOLJ, "följare", p.f, "")}${krav("Tittande senaste året", x.tim, p.krav, "timmar", p.h, ca)}`;
+  const ruta = `<label>Riktiga timmar från Studio <input type="number" min="0" inputmode="numeric" data-tim="${esc(k)}" value="${x.egna ?? ""}" placeholder="fyll i"></label>`;
+  return `<article class="kcard${stor ? " stor" : ""}" data-k="${esc(k)}" style="--i:${i}">${stor ? `<div class="kside">${kropp}${ruta}</div>${plan(x, p, q)}` : kropp + kurva(x.c.dagar) + ruta}</article>`;
+}
+// Överst: alla kanaler ihop. Strecket under varje tal visar hur mycket som är varje kanals
+function summa(ks) {
+  const xs = ks.map(k => ({ k, ...kanalTal(k) })), sum = f => xs.reduce((n, x) => n + f(x), 0), forr = x => x.c.dagar[x.c.dagar.length - 2], sist = x => x.c.dagar[x.c.dagar.length - 1];
+  const matt = xs.filter(forr), sedan = matt.length ? when(new Date(forr(matt[0])[0]), true) : "";
+  const okning = i => { if (!matt.length) return ""; const n = matt.reduce((a, x) => a + sist(x)[i] - forr(x)[i], 0); return n ? `<b>${n > 0 ? "+" : "−"}${nr(Math.abs(n))}</b> sedan ${esc(sedan)}` : `Samma som ${esc(sedan)}`; };
+  const langa = stat.d.videor.filter(v => v.typ !== "Shorts").length, shorts = stat.d.videor.length - langa;
+  const ruta = (i, namn, tal, ca, under, f) => `<div class="ktile" style="--i:${i}"><span class="lbl">${namn}</span><span class="tal">${ca ? "<small>ca</small>" : ""}<span data-tal="${Math.round(tal)}">${nr(tal)}</span></span><span class="delta">${under}</span>
+    <div class="kshare">${xs.map(x => `<i data-k="${esc(x.k)}" style="--n:${f(x).toFixed(1)}" title="${esc(x.c.namn)}: ${nr(f(x))}"></i>`).join("")}</div></div>`;
+  return ruta(0, "Följare", sum(x => x.folj), false, okning(1), x => x.folj) + ruta(1, "Visningar", sum(x => x.visn), false, okning(2), x => x.visn)
+    + ruta(2, "Tittade timmar", sum(x => x.tim), xs.some(x => x.egna == null), "Det senaste året", x => x.tim)
+    + ruta(3, "Videor ute", langa, false, `och ${nr(shorts)} shorts`, x => stat.d.videor.filter(v => v.k === x.k).length);
+}
+// Talen räknar upp när de visas första gången
+function raknaUpp(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.querySelectorAll("[data-tal]").forEach(b => { const n = +b.dataset.tal, t0 = performance.now();
+    const steg = t => { const p = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = nr(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(steg); }; steg(t0); });
 }
 const median = a => { a = [...a].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 function renderStat() {
   if (!stat.d) { $("#statLead").textContent = stat.err || "Laddar…"; return; }
-  const ks = Object.keys(stat.d.kanaler), nu = stat.d.at * 1000, gammal = Date.now() - nu > 2 * DAG;
+  const ks = Object.keys(stat.d.kanaler), nu = stat.d.at * 1000, gammal = Date.now() - nu > 2 * DAG, namn = k => stat.d.kanaler[k].namn;
   $("#statLead").textContent = `Hämtat från YouTube ${when(new Date(nu))}.${gammal ? " Den dagliga hämtningen verkar ha stannat." : ""} ${stat.err}`;
-  if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), ks.map(kanalKort).join(""));   // skriv inte över rutan medan hon fyller i den
+  put($("#statLeg"), ks.map(k => `<span data-k="${esc(k)}"><i class="kdot"></i>${esc(namn(k))}</span>`).join(""));
+  const sum = summa(ks);
+  if ($("#statSum")._h !== sum) { put($("#statSum"), sum); raknaUpp($("#statSum")); }
+  const forst = ks.reduce((a, b) => kanalTal(b).folj > kanalTal(a).folj ? b : a);   // den största kanalen får det stora kortet
+  if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), kanalKort(forst, 0, true) + `<div class="kgrid">${ks.filter(k => k !== forst).map((k, i) => kanalKort(k, i + 1)).join("")}</div>`);   // skriv inte över rutan medan hon fyller i den
   $("#statKrav").textContent = "YouTube betalar först när en kanal har både 1 000 följare och tillräckligt mycket tittande. Datumet visar när båda är klara, om det fortsätter som nu.";
   $("#statNote").textContent = `Tittandet ska vara 4 000 timmar på ett år, men 8 000 från 1 februari 2027. Shorts räknas inte. Efter det granskar YouTube kanalen innan pengarna börjar komma. "Ca" betyder att timmarna är gissade: jag räknar med att ${SEDD * 100} % av varje film ses. Den riktiga siffran står i Studio under Intäkter. Fyller du i den sparas den bara i den här webbläsaren.`;
-  const chip = (typ, v, namn, pa) => `<button class="chip" type="button" data-${typ}="${v}" aria-pressed="${pa}">${esc(namn)}</button>`;
-  put($("#statK"), chip("sk", "alla", "Alla kanaler", stat.kanal === "alla") + ks.map(k => chip("sk", k, stat.d.kanaler[k].namn, stat.kanal === k)).join(""));
+  const chip = (typ, v, txt, pa) => `<button class="chip" type="button" data-${typ}="${esc(v)}" aria-pressed="${pa}">${typ === "sk" && stat.d.kanaler[v] ? `<i class="kdot" data-k="${esc(v)}" style="margin:0"></i>` : ""}${esc(txt)}</button>`;
+  put($("#statK"), chip("sk", "alla", "Alla kanaler", stat.kanal === "alla") + ks.map(k => chip("sk", k, namn(k), stat.kanal === k)).join(""));
   put($("#statS"), chip("ss", "dag", "Per dag", stat.sort === "dag") + chip("ss", "tot", "Totalt", stat.sort === "tot"));
   // Under tre dagar gammal: för få dagar för ett rättvist snitt
   const vs = stat.d.videor.filter(v => stat.kanal === "alla" || v.k === stat.kanal).map(v => ({ ...v, dgr: (nu - +new Date(v.d)) / DAG })).filter(v => v.dgr >= 3).map(v => ({ ...v, tal: stat.sort === "dag" ? v.v / v.dgr : v.v }));
   const per = stat.sort === "dag" ? " per dag" : "", typer = {};
   vs.forEach(v => (typer[v.typ] ||= []).push(v.tal));
   const rad = Object.entries(typer).map(([t, a]) => ({ t, n: a.length, m: median(a) })).sort((a, b) => b.m - a.m), max = Math.max(...rad.map(r => r.m), 0.001);
-  put($("#statTyp"), `<h3>Typ av innehåll</h3><p class="hint">En vanlig video i varje grupp (medianen), visningar${per}.</p>` + (rad.map(r => `<div class="krow"><span>${esc(r.t)} <span class="sub">${r.n} ${plural(r.n, "video", "videor")}</span></span><b style="font-weight:500">${dagTal(r.m)}</b><div class="kbar" style="grid-column:1/-1"><i style="width:${(r.m / max * 100).toFixed(1)}%"></i></div></div>`).join("") || `<div class="empty">Inga videor äldre än tre dagar.</div>`));
-  put($("#statTop"), `<h3>${stat.alla ? `Alla ${vs.length} videor` : "De 15 bästa videorna"}</h3><p class="hint">Visningar${per}. Videor yngre än tre dagar är inte med.</p>` + (vs.sort((a, b) => b.tal - a.tal).slice(0, stat.alla ? vs.length : 15).map((v, i) => `<a class="ktop" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="sub">${i + 1}</span><span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${esc([stat.kanal === "alla" ? stat.d.kanaler[v.k].namn : "", v.typ, v.s ? fmt(v.s) : "", "ute " + when(new Date(v.d), true)].filter(Boolean).join(", "))}</span></span><span>${dagTal(v.tal)}<span class="sub">${per ? nr(v.v) + " totalt" : ""}</span></span></a>`).join("") || `<div class="empty">Inga videor äldre än tre dagar.</div>`)
-    + (vs.length > 15 ? `<button class="btn ghost small" type="button" data-salla style="margin-top:var(--s-6)">${stat.alla ? "Visa bara de 15 bästa" : `Visa alla ${vs.length} videor`}</button>` : ""));
+  $("#statTyp").dataset.k = stat.kanal;   // staplarna får kanalens färg när en kanal är vald
+  put($("#statTyp"), `<h3>Typ av innehåll</h3><p class="hint">En vanlig video i varje grupp (medianen), visningar${per}.</p>` + (rad.map(r => `<div class="krow"><span>${esc(r.t)} <span class="sub">${r.n} ${plural(r.n, "video", "videor")}</span></span><b>${dagTal(r.m)}</b><div class="kbar"><i style="--p:${(r.m / max * 100).toFixed(1)}%"></i></div></div>`).join("") || `<div class="empty">Inga videor äldre än tre dagar.</div>`));
+  const topp = vs.sort((a, b) => b.tal - a.tal), bast = topp[0]?.tal || 1, slut = stat.alla ? topp.length : Math.min(15, topp.length);
+  const lank = v => `href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" data-k="${esc(v.k)}"`, yt = (v, fil) => `https://i.ytimg.com/vi/${esc(v.id)}/${fil}.jpg`;
+  const om = v => esc([stat.kanal === "alla" ? namn(v.k) : "", v.typ, v.s ? fmt(v.s) : "", "ute " + when(new Date(v.d), true)].filter(Boolean).join(", "));
+  // Den stora bilden finns inte för alla videor: YouTube svarar då med en liten grå, och den mindre bilden tar över
+  put($("#statPall"), topp.slice(0, 3).map((v, i) => `<a class="kpod" ${lank(v)} style="--i:${i}"><span class="bild"><img src="${yt(v, "maxresdefault")}" data-liten="${yt(v, "mqdefault")}" onload="if(this.naturalWidth<200&&this.dataset.liten){this.src=this.dataset.liten;delete this.dataset.liten}" alt="" decoding="async"><b>${i + 1}</b></span>
+    <span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${om(v)}</span></span><span class="varde"><b>${dagTal(v.tal)}</b><span class="sub">${per ? "per dag" : "visningar"}</span>${per ? `<span class="sub" style="margin:0">${nr(v.v)} totalt</span>` : ""}</span></a>`).join("") || `<div class="empty" style="grid-column:1/-1">Inga videor äldre än tre dagar.</div>`);
+  $("#statTop").hidden = topp.length < 4;
+  put($("#statTop"), `<h3>Plats 4 till ${slut}</h3><p class="hint">Visningar${per}. Videor yngre än tre dagar är inte med. Raden är fylld så långt som videon når mot den bästa.</p>` + topp.slice(3, slut).map((v, i) => `<a class="ktop" ${lank(v)} style="--p:${(v.tal / bast * 100).toFixed(1)}%"><span class="sub">${i + 4}</span><img src="${yt(v, "mqdefault")}" alt="" loading="lazy" decoding="async"><span style="min-width:0"><span class="name">${esc(v.t)}</span><span class="sub">${om(v)}</span></span><span>${dagTal(v.tal)}<span class="sub">${per ? nr(v.v) + " totalt" : ""}</span></span></a>`).join("")
+    + (topp.length > 15 ? `<button class="btn ghost small" type="button" data-salla style="margin-top:var(--s-6)">${stat.alla ? "Visa bara de 15 bästa" : `Visa alla ${topp.length} videor`}</button>` : ""));
 }
 async function loadStat() {
   if (Date.now() - stat.at < 10 * 60000) return;
@@ -788,86 +885,23 @@ $("#v-statistik").addEventListener("click", e => { const b = e.target.closest("[
 $("#v-statistik").addEventListener("change", e => { const k = e.target.dataset.tim; if (!k) return; const d = readTim(), n = parseFloat(e.target.value);
   if (n >= 0) d[k] = n; else delete d[k]; try { localStorage.setItem("lk-timmar", JSON.stringify(d)); } catch (err) { toast("Webbläsaren sparar inte"); } e.target.blur(); renderStat(); });
 
-// Julkalendern: lucka 1–24 as a checklist. Done = Schemalagd or Live on YouTube.
-const JUL = Array.from({ length: 24 }, (_, i) => "J" + String(i + 1).padStart(2, "0"));
-const julIsDone = id => ["schemalagd", "live"].includes(statusOf(id));
-const julDone = () => JUL.filter(julIsDone).length;
-function renderJul() {
-  const made = JUL.filter(id => ALL.find(e => e.id === id));
-  $("#julLead").textContent = !loaded ? "Laddar…" : `${julDone()} av 24 schemalagda eller live på YouTube. ${made.filter(id => statusOf(id) === "klar").length} godkända men inte uppladdade, ${made.filter(id => statusOf(id) === "granska").length} att granska.`;
-  put($("#julRows"), JUL.map(id => { const has = ALL.find(e => e.id === id), st = statusOf(id), ok = julIsDone(id), c = openItems().filter(i => i.ep === id).length, nm = nameOf(id);
-    return `<button class="vrow jrow${ok ? " done" : ""}" type="button" ${has ? `data-go="${id}"` : "disabled"}><span class="tick${ok ? " on" : ""}" aria-label="${ok ? "Klar" : "Inte klar"}"></span>
-      <span class="name"><span class="num">${+id.slice(1)}</span>&nbsp; ${has && nm !== id ? esc(nm) : has ? "Namn saknas" : "Öppen lucka"}</span>
-      <span class="st">${has ? `<span class="dot ${st}"></span>${esc(st === "klar" ? "Godkänd, inte uppladdad" : statusText(id))}` : ""}</span>
-      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
-  put($("#julShorts"), shortsHtml(shortsAll(isJulShort)));
-}
-// Engelska: de engelska bilderböckerna (`NNN-en`) i planerad ordning. Manus (svenska | engelska) godkänns först, sedan granskas filmen som vanligt.
-const ENG = ["054","055","060","052","057","059","056","046","053","023","021","022","020","024","058","061","026","027","028","029","062","063","064","065","066","068","067","069"];
-const engHas = id => ALL.some(e => e.id === id + "-en");
-const engManus = id => !!V(id + "-en").manus && !V(id + "-en").manusOk && !hasMedia(id + "-en");   // manus väntar på godkännande
-const engFilm = id => statusOf(id + "-en") === "granska" && hasMedia(id + "-en");
-const engWaiting = () => ENG.filter(id => engManus(id) || engFilm(id)).length;
-function renderEng() {
-  const n = f => ENG.filter(f).length;
-  $("#engLead").textContent = !loaded ? "Laddar…" : `${n(engManus)} manus att godkänna, ${n(engFilm)} filmer att granska, ${n(id => julIsDone(id + "-en"))} av ${ENG.length} live eller schemalagda.`;
-  put($("#engRows"), ENG.map(id => { const en = id + "-en", has = engHas(id), ok = julIsDone(en), c = openItems().filter(i => i.ep === en).length, v = V(en), hot = engManus(id);
-    const step = !has ? "Inte påbörjad" : hot ? "Manus att godkänna" : v.manus && v.manusOk && !hasMedia(en) ? "Manus godkänt" : statusText(en);
-    return `<button class="vrow jrow${ok ? " done" : ""}" type="button" ${has ? `data-go="${en}"` : "disabled"}><span class="tick${ok ? " on" : ""}" aria-label="${ok ? "Klar" : "Inte klar"}"></span>
-      <span class="name"><span class="num">${id}</span>&nbsp; ${esc(nameOf(id) !== id ? nameOf(id) : nameOf(en).replace(/\s*\(engelska\)$/, ""))}</span>
-      <span class="st">${has ? `<span class="dot ${hot ? "granska" : statusOf(en)}"></span>${esc(step)}` : esc(step)}</span>
-      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
-  put($("#engShorts"), shortsHtml(shortsAll(isEnShort)));
-}
-// Tyska: alla `NNN-de` som finns på sidan, sedan de tyska shortsen.
-const tyEps = () => ALL.filter(e => /-de$/.test(e.id) && !isShort(e.id) && statusOf(e.id) !== "arkiv");
-const tyWaiting = () => tyEps().filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length + shortsWaiting(isDeShort);
-function renderTy() {
-  const eps = tyEps().sort(byType);
-  $("#tyLead").textContent = !loaded ? "Laddar…" : `${tyWaiting()} att granska: ${tyWaiting() - shortsWaiting(isDeShort)} avsnitt och ${shortsWaiting(isDeShort)} shorts.`;
-  put($("#tyRows"), eps.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
-    return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
-      <span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : "–"}</span>
-      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join(""));
-  put($("#tyShorts"), shortsHtml(shortsAll(isDeShort)));
-}
-// Shorts som väntar på granskning ligger i Att granska. Övriga hålls borta från avsnittsvyerna. Julens shorts (JP-*, Jultittut) visas under Julkalendern, de engelska (*-en) under Engelska, de tyska (*-de) under Tyska,
-// resten under filtret Shorts i Alla videor. Parkerade (arkiv) shorts visas inte.
-const shortsAll = f => ALL.filter(e => isShort(e.id) && f(e.id) && statusOf(e.id) !== "arkiv");
-const shortsWaiting = f => shortsAll(f).filter(e => statusOf(e.id) === "granska" && hasMedia(e.id)).length;
-function shortsHtml(sh) {
-  const f = sh.filter(e => isNew(e.id)).sort(byNewest);
-  const w = sh.filter(e => statusOf(e.id) === "granska" && hasMedia(e.id) && !isNew(e.id)).sort(byNewest);
-  const k = sh.filter(e => statusOf(e.id) === "klar").sort((a, b) => approvedAt(a.id) - approvedAt(b.id));
-  const live = sh.filter(e => statusOf(e.id) === "live").sort((a, b) => a.id.localeCompare(b.id, "sv"));
-  const rest = sh.filter(e => !["granska", "klar", "live"].includes(statusOf(e.id)) || (statusOf(e.id) === "granska" && !hasMedia(e.id))).sort((a, b) => a.id.localeCompare(b.id, "sv"));
-  const ids = new Set(sh.map(e => e.id)), open = openItems().filter(i => ids.has(i.ep));
-  const eps = [...new Set(open.map(i => i.ep))].sort();
-  const rows = list => list.map(e => { const st = statusOf(e.id), d = rDate(V(e.id).rendered), c = open.filter(i => i.ep === e.id).length;
-    return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num"></span><span class="name">${esc(shortName(e.id))}</span>
-      <span class="st"><span class="dot ${st}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
-      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("");
-  return (open.length ? `<h2 class="sec">Shorts: öppen feedback <span class="cnt hot">${open.length}</span></h2><div class="panel">${eps.map(ep => `<div class="todo-ep"><h3><button type="button" data-go="${esc(ep)}">${esc(shortName(ep))}</button><span class="dot ${statusOf(ep)}"></span><span class="cnt">${open.filter(i => i.ep === ep).length}</span></h3>${open.filter(i => i.ep === ep).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")}</div>` : "")
-    + (f.length ? `<h2 class="sec">Shorts: nya renderingar <span class="cnt hot">${f.length}</span></h2><div class="cards">${f.map(card).join("")}</div>` : "")
-    + (w.length ? `<h2 class="sec">Shorts: väntar på granskning <span class="cnt">${w.length}</span></h2><div class="cards">${w.map(card).join("")}</div>` : "")
-    + (k.length ? `<h2 class="sec">Shorts: klara att publicera <span class="cnt">${k.length}</span></h2><div class="cards">${k.map(card).join("")}</div>` : "")
-    + (live.length ? `<h2 class="sec">Shorts: live <span class="cnt">${live.length}</span></h2><div class="panel"><div class="rows">${rows(live)}</div></div>` : "")
-    + (rest.length ? `<h2 class="sec">Shorts: övriga <span class="cnt">${rest.length}</span></h2><div class="panel"><div class="rows">${rows(rest)}</div></div>` : "");
-}
 function renderAlla() {
-  // Archived (old) videos, shorts too, only show under the Arkiv chip; julens, de engelska och de tyska shortsen finns under Julkalendern, Engelska och Tyska
-  const inF = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) && !isEnShort(e.id) && !isDeShort(e.id) && !isJulShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
-  put($("#fchips"), TYPES.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === filter}">${l} <span class="cnt">${ALL.filter(e => inF(e, k)).length}</span></button>`).join(""));
-  const q = fold($("#q").value).trim();
-  const list = ALL.filter(e => inF(e, filter) && (!q || fold(e.id + " " + e.name).includes(q))).sort(byType);
-  $("#allaLead").textContent = `${list.length} av ${ALL.filter(e => inF(e, filter)).length}`;
+  // Arkiverade videor syns bara under Arkiv. Språket väljs för sig, så engelska, tyska och polska versioner går att få fram i alla grupper.
+  const inT = (e, k) => k === "arkiv" ? statusOf(e.id) === "arkiv" : statusOf(e.id) !== "arkiv" && (k === "shorts" ? isShort(e.id) : !isShort(e.id) && (k === "alla" || typeOf(e.id) === k));
+  const inL = (e, k) => k === "alla" || langOf(e.id) === k;
+  const chips = (list, cur, attr, n) => list.filter(([k]) => k === "alla" || k === cur || n(k)).map(([k, l]) => `<button class="chip" type="button" data-${attr}="${k}" aria-pressed="${k === cur}">${l} <span class="cnt">${n(k)}</span></button>`).join("");
+  put($("#fchips"), chips(TYPES, filter, "filter", k => ALL.filter(e => inT(e, k) && inL(e, lang)).length));
+  put($("#lchips"), chips([["alla", "Alla språk"], ...LANGS], lang, "lang", k => ALL.filter(e => inT(e, filter) && inL(e, k)).length));
+  const q = fold($("#q").value).trim(), pool = ALL.filter(e => inT(e, filter) && inL(e, lang));
+  const list = pool.filter(e => !q || fold(e.id + " " + e.name).includes(q)).sort(byType);
+  $("#allaLead").textContent = !loaded ? "Laddar…" : q ? `${list.length} av ${pool.length} videor` : `${pool.length} ${plural(pool.length, "video", "videor")}`;
   const n = id => openItems().filter(i => i.ep === id).length;
   put($("#rows"), list.length ? list.map(e => { const st = statusOf(e.id), d = rDate(V(e.id).rendered), c = n(e.id);
-    return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${/^B-/.test(e.id) ? "" : esc(e.id)}</span><span class="name">${esc(shortName(e.id))}</span>
+    return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(numOf(e.id))}</span><span class="name">${esc(shortName(e.id))}</span>
       <span class="st"><span class="dot ${st}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : V(e.id).youtube ? "på YouTube" : "–"}</span>
-      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("") : `<div class="empty">Inget matchar.</div>`);
+      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("") : `<div class="empty">${loaded ? "Inget matchar." : "Laddar…"}</div>`);
 }
-$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (b) { filter = b.dataset.filter; renderAlla(); } });
+$("#v-alla").addEventListener("click", e => { const b = e.target.closest("[data-filter],[data-lang]"); if (!b) return; if (b.dataset.filter) filter = b.dataset.filter; else lang = b.dataset.lang; renderAlla(); });
 $("#filters").addEventListener("input", e => { if (e.target.id === "q") renderAlla(); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !e.target.closest("[data-seek]")) go(b.dataset.go); });
 
@@ -896,10 +930,10 @@ function renderVideo() {
   const id = view, v = V(id);
   if (!ALL.find(e => e.id === id)) { $("#epTitle").textContent = loaded ? "Hittar inte " + id : "Laddar…";
     for (const s of ["#epMeta", "#player", "#marks", "#pics", "#comments"]) put($(s), ""); shownVideo = null; return; }
-  $("#backBtn").textContent = "← " + { granska: "Att granska", todo: "Att göra", publicera: "Att publicera", jul: "Julkalendern", engelska: "Engelska", tyska: "Tyska", alla: "Alla videor", assets: "Assets" }[from];
+  $("#backBtn").textContent = "← " + VIEWS[from];
   $("#epTitle").textContent = titleOf(id);
   const st = statusOf(id), d = rDate(v.rendered);
-  $("#epMeta").innerHTML = `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
+  $("#epMeta").innerHTML = (titleOf(id).startsWith(id) ? "" : `<span class="num">${esc(id)}</span>`) + `<span><span class="dot ${st}"></span> ${esc(statusText(id))}</span>` + (d ? `<span>Renderad <b>${esc(when(d))}</b>${rNote(v.rendered) ? " · " + esc(rNote(v.rendered)) : ""}</span>` : "")
     + (v.duration ? `<span>Längd <b>${fmt(v.duration)}</b></span>` : "") + (isNew(id) ? `<span class="pill ink">Ny rendering</span>` : "")
     + (V(id + "-bg").stills ? `<a class="chip" href="#${esc(id)}-bg">${picked(id + "-bg") ? "Bakgrund: " + esc(picked(id + "-bg").pick) : "Välj bakgrund"} →</a>` : "");
   $("#statusPick").innerHTML = STATUSES.map(([k, l]) => `<option value="${k}"${k === st ? " selected" : ""}>${l}</option>`).join("");
@@ -912,7 +946,7 @@ function renderVideo() {
   $("#ytLink").hidden = !v.youtube; if (v.youtube) $("#ytLink").href = v.youtube;
   const m = v.manus;
   put($("#manus"), m ? `<details class="panel manus"${v.manusOk || hasMedia(id) ? "" : " open"}><summary class="vhead"><h2 class="sec" style="margin:0">Manus <span class="cnt">${m.length} repliker</span></h2>${v.manusOk ? `<span class="pill ink">Godkänt ${esc(when(new Date(v.manusOk)))}</span><button class="btn ghost small" type="button" data-manus="0">Ångra</button>` : `<button class="btn small" type="button" data-manus="1"${db ? "" : " disabled"}>Godkänn manus</button>`}</summary>
-    <table><tr><th></th><th>Svenska</th><th>Engelska</th></tr>${m.map(([n, sv, en]) => { const t = /^(\[[^\]]*\])\s*(.*)$/.exec(en) || ["", "", en];
+    <table><tr><th></th><th>Svenska</th><th>${(LANGS.find(l => l[0] === langOf(id) && l[0] !== "sv") || LANGS[1])[1]}</th></tr>${m.map(([n, sv, en]) => { const t = /^(\[[^\]]*\])\s*(.*)$/.exec(en) || ["", "", en];
       return `<tr><td class="nm">${esc(n)}</td><td>${esc(sv)}</td><td>${t[1] ? `<span class="tg">${esc(t[1])}</span> ` : ""}${esc(t[2])}</td></tr>`; }).join("")}</table></details>` : "");
   const nx = nextOf(id); $("#nextBtn").textContent = nx ? "Klar, nästa →" : "Klar ✓";
   const key = id + "|" + (v.video || "") + "|" + (v.stills || []).map(s => s.src).join() + "|" + loaded;
@@ -1098,7 +1132,7 @@ const makeWriter = mutate => ({
     delete: () => mutate(c, d => { delete d[id]; }, `${c} ${id}: borttagen`) }; }
 });
 // A key that can't save (wrong rights, expired) is dropped, and the change is saved in the browser instead
-const dropKey = () => { token = ""; try { localStorage.removeItem("lk-gh-token"); } catch (e) {} keyLabel(); db = localWriter;
+const dropKey = () => { token = ""; try { localStorage.removeItem("lk-gh-token"); } catch (e) {} db = localWriter;
   $("#dbStatus").textContent = "Nyckeln fungerade inte, så den är borttagen. Feedbacken sparas i den här webbläsaren i stället."; };
 const writer = makeWriter((...a) => mutate(...a).catch(err => { if (!/nyckeln/.test(err.message)) throw err; dropKey(); return localMutate(...a); }));
 // No key: changes live in this browser only (localStorage, on top of what's on GitHub), and "Kopiera till Claude" carries them over.
@@ -1123,8 +1157,8 @@ function apply() {
   // a few old notes have `at` as a date string; make it a number so sorting and "Uppdaterad" work
   items = Object.entries(store.feedback).map(([id, d]) => ({ id, ...d, at: typeof d.at === "number" ? d.at : +new Date(String(d.at || "").replace(" ", "T")) || 0 }));
   videos = store.videos;
-  // a name in videos.json wins over the list above, so a reused id (e.g. a julkalender lucka) shows its current film
-  for (const id of Object.keys(videos)) { const e = ALL.find(e => e.id === id); if (!e) ALL.push({ id, name: videos[id].name || id, group: "" }); else if (videos[id].name) e.name = videos[id].name; }
+  // "062 Sommaren i boken" → "Sommaren i boken": numret står redan i id:t
+  ALL = Object.keys(videos).map(id => ({ id, name: (videos[id].name || NAMES[id] || id).replace(/^(\d{3})\s+(?=\S)/, (m, n) => id.startsWith(n) ? "" : m) }));
   loaded = true; render();
 }
 // a refresh that started before (or right after) a save may read the old file; it must not undo the tick on screen
@@ -1162,14 +1196,13 @@ async function loadNow() {
       try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch (e) {} }
     store.feedback = merge(f.data, l.feedback); store.videos = merge(v.data, l.videos, true);
     db = token ? writer : localWriter;
-    $("#dbStatus").textContent = token ? "" : "Sparas i den här webbläsaren. Det du skriver kopieras också direkt, klistra in det hos Claude.";
+    $("#dbStatus").textContent = ""; $("#localHint").hidden = !!token;
     apply();
   } catch (err) {
     if (token && /nyckeln/.test(err.message)) { dropKey(); return loadNow(); }
     if (!token) db = localWriter;   // can still save in this browser
     $("#dbStatus").textContent = "Kunde inte läsa feedbacken: " + (err.message || err); loaded = true; render(); }
 }
-function keyLabel() {}
 route();
 load();
 // Pick up what Claude (or another device) saved: every minute while the tab is visible, and when you come back to it

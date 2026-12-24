@@ -1,0 +1,48 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-vantar  [happy] Oh! Handschuhe!
+04-hej-kaninen  [happy] Hallo, kleiner Hase!
+05-ga-ut  [curious] Na, willst du raus?
+06-aka-pulka  [happy] Zum Schlittenfahren?
+07-varma-klader  [shivers] Brrrr… [warm] draußen ist es kalt! Da brauchst du warme Sachen.
+08-har-hanger  [cheerful] Schau mal, da hängen deine Sachen.
+09-borja-strumpor  [curious] Erst mal die Socken?
+10-ena-strumpan  [happy] Erst die eine Socke. Ziehen, ziehen… und an!
+11-andra-strumpan  [happy] Jetzt die andere Socke. Ziehen, ziehen… und an!
+12-nu-overallen  [warm] Jetzt der Schneeanzug.
+13-overall-pa  [happy] Ziehen, ziehen… und an!
+14-stovlarna  [warm] Die Stiefel stehen an der Tür.
+15-tva-stovlar  [happy] Ein Stiefel… zwei Stiefel!
+16-pannbandet  [happy] Stirnband auf!
+17-oj-oronen  [surprised] Huch! Die Ohren!
+18-plopp  [playful] Plopp!… Plopp!
+19-varmt-skont  [happy sigh] Mmm… schön warm!
+20-och-vantarna  [curious] Und die Handschuhe?
+21-vill-inte-vantar  [chuckles] Oje. Die Handschuhe willst du nicht?
+22-vad-gor-vi  [curious] Hm… was machen wir denn da?
+23-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+24-tumvantar  [happy] Fäustlinge!
+25-rosa-varsagod  [happy] Rosa! Deine Lieblingsfarbe! Bitte schön, kleiner Hase.
+26-saga-tack  [curious] Ooh… gefallen sie dir?
+27-tack  [happy] Danke, lieber Malstift!
+28-vantarna-nu  [cheerful] Na, willst du die Fäustlinge jetzt anziehen?
+29-tar-vanten  [warm] Da kommt der erste Fäustling.
+30-inte-pa-orat  [laughs] Ups! Doch nicht aufs Ohr!
+31-vanten-pa-tassen  [playful] Der Fäustling kommt an die Pfote. Ziehen, ziehen… und an!
+32-vanten-ivag  [surprised] Huch! Da rutscht der andere Fäustling weg!
+33-vet-inte-var  [curious] Hm… wo ist er denn hin?
+34-kan-du-hjalpa  [warm] Hilfst du dem Hasen? Siehst du den Fäustling?
+35-bakom-korgen  [happy] Ja, da! Hinter dem Korb!
+36-dra-pa-sista  [happy] Ziehen, ziehen… und an!
+37-fardig  [happy] Fertig! Schön warm eingepackt.
+38-nu-gar-vi-ut  [happy] Jetzt geht's nach draußen!
+39-ingen-pulka  [surprised] Oh, so viel Schnee! Hm… und kein Schlitten?
+40-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was.
+41-pulka-varsagod  [happy] Ein Schlitten! Bitte schön, kleiner Hase.
+42-tack-kritan  [happy] Danke, lieber Malstift!
+43-rakna-till-tre  [warm] Kannst du bis drei zählen?
+44-ett-tva-tre  [playful] Eins… zwei… drei!
+45-wiii  [playful] Hui!
+46-en-gang-till  [happy] Und noch mal! Eins… zwei… drei… hui!
+47-hej-da  [happy] Tschüss, kleiner Hase! Tschüss, Schlitten!
+48-god-jul  [warm] Frohe Weihnachten! Bis bald!

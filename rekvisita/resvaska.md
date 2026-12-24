@@ -4,7 +4,23 @@
 
 Används i: Kritans ABC recept 4, *Packa väskan* (`format/abc-recept-4-packa-vaskan.md`, först B, `produktion/youtube/alfabet/packa-b/`). Färgen byts per bokstav i koden eller med en ny tagning.
 
-**Bilder (2026-12-24, Google Flow, Nano Banana 2.1, 0 krediter, stilreferenser `assets/rekvisita/banan/banan-v2.png` och `assets/rekvisita/kola/cut/kola-karamell-v2.png`):** tagningarna ligger i `assets/rekvisita/resvaska/original/`. Inget är valt eller utklippt än.
+**Bilder (2026-12-24, Google Flow, Nano Banana 2.1, 0 krediter, stilreferenser `assets/rekvisita/banan/banan-v2.png` och `assets/rekvisita/kola/cut/kola-karamell-v2.png`):** tagningarna ligger i `assets/rekvisita/resvaska/original/`. 
+
+**Valt (Sanna 2026-12-24):** *Stängd låg 1* (`original/resvaska-stangd-lag-1-2k.jpeg`) och *Uppifrån 1* (`original/resvaska-uppifran-1-2k.jpeg`). Den första stängda väskan var för hög: *"closed bag should look more low"*, *"like suitcase bag"*. Den öppna väskan från sidan ritades först av Flow (öppen 1 och 2, öppen låg 1 och 2), men ingen av dem är lika bred som den låga stängda. Därför är den öppna väskan nu **samma bild i delar**: locket är utklippt ur den stängda väskan och vänds till sin insida i kod, så att väskan inte byter form när locket fälls upp.
+
+**Urklipp i `assets/rekvisita/resvaska/cut/`** (vit kant ca 1 % av höjden, hålet i handtaget genomskinligt):
+
+| Fil | Vad |
+|---|---|
+| `resvaska-stangd.png` | hela väskan stängd, från sidan |
+| `resvaska-uppifran.png` | öppen uppifrån, fyra fack |
+| `resvaska-bas.png` | lådan under skarven, med spännet |
+| `resvaska-lock-ut.png` | locket utifrån, med handtaget |
+| `resvaska-lock-in.png` | locket inifrån, uppfällt: gräddgult foder, teal kant |
+| `resvaska-oppen.png` | lock-in + bas, för stillbilder |
+| `resvaska-delar.json` | skarvens höjd (vridlinjen) och lagerordningen |
+
+De fyra delarna ligger i samma ruta (1941 × 1401). Lager bakifrån: `lock-in`, saken som packas, `bas`. Stängd väska: `bas` + `lock-ut`. Görs om med `assets/rekvisita/resvaska/skript/kant.py` (kanten) och `skript/delar.py` (delarna), kommandona står överst i filerna. Prompten för *stängd* nedan gav den höga väskan; den låga gjordes med den höga och den öppna som referens och tillägget att väskan ska vara ungefär dubbelt så bred som hög.
 
 Öppen från sidan:
 

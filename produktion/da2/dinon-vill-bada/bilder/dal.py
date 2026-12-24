@@ -23,7 +23,7 @@ i = nd.distance_transform_edt(~vm, return_distances=False, return_indices=True);
 f = f * (1 - va[..., None]) + vatt * va[..., None]; Image.fromarray(np.dstack([np.clip(f, 0, 255), al * 255]).astype(np.uint8)).save('back-full.webp', quality=93)
 # stenen: den fria av de två flata stenarna framför dalens damm
 s = Image.open(D + 'puts-damm-bred.png').convert('RGBA').crop((1560, 296, 1860, 400)); a = np.array(s); n, _ = nd.label(a[..., 3] > 60); n0 = nd.sum(a[..., 3] > 60, n, range(1, n.max() + 1)); a[..., 3] = np.where(n == 1 + int(np.argmax(n0)), a[..., 3], 0); s = Image.fromarray(a); s = s.crop(s.getbbox())
-a = np.array(s); h, w = a.shape[:2]; yy, xx = np.mgrid[:h, :w]; sp = a[:, ::-1]; m = (yy > np.interp(xx / w, [.62, .66, .93, 1], [2 * h, .74 * h, .56 * h, .40 * h])); a = np.where(m[..., None], sp, a); s = Image.fromarray(a)   # nederkanten till höger är vänsterkanten speglad: originalets gräs mot foten lämnade hack
+a = np.array(s); h, w = a.shape[:2]; yy, xx = np.mgrid[:h, :w]; sp = a[:, ::-1]; m = (yy > np.interp(xx / w, [.62, .66, .93, 1], [2 * h, .74 * h, .56 * h, .47 * h])); a = np.where(m[..., None], sp, a); s = Image.fromarray(a)   # nederkanten till höger är vänsterkanten speglad: originalets gräs mot foten lämnade hack
 s.save('sten-flat.webp', quality=95); print('sten', s.size)
 # trädormbunken på palmkortets duk (1337 × 1452, här 1,5 gånger större), så att kortet, foten och gungningen gäller som de är: den inre bladspetsen hamnar på palmens SPETS (507, 540).
 # Flow gav för kort stam (spetsen hängde en tredjedel upp): kronan är som den är, stammen läggs två varv (skarven ligger under ett band, och överst speglas den nedanför kronans fäste, så att den går hel in bakom bladen) och görs så lång och bred som punkterna kräver

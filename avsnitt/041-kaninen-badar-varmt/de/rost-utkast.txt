@@ -1,0 +1,43 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-snoflinga  [surprised] Oh! Eine Schneeflocke!
+04-hej-kaninen  [happy] Hallo, kleiner Hase!
+05-alldeles-kall  [surprised] Oje, oje! Du bist ja ganz durchgefroren!
+06-lekt-i-snon  [warm] Hast du im Schnee gespielt?
+07-satter-pa-vattnet  [cheerful] Jetzt drehen wir das Wasser auf.
+08-ar-det-fullt-1  [curious] Ist die Wanne schon voll?
+09-inte-an  [warm] Nein, noch nicht. Wir warten noch ein bisschen.
+11-ar-det-fullt-2  [curious] Ist die Wanne jetzt voll?
+12-nu-ar-det-fullt  [happy] Ja! Jetzt ist die Wanne voll!
+13-ett-skutt  [cheerful] Einmal hopp… zweimal hopp… platsch!
+14-varmt-och-skont  [happy sigh] Mmm… schön warm.
+15-snon-smalter  [surprised] Schau mal, der Schnee schmilzt!
+16-forst-oronen  [happy] Erst die Ohren. Tropf, tropf… weg!
+17-och-nosen  [happy] Und jetzt die Nase. Tropf, tropf… weg!
+18-sno-kvar  [curious] Huch! Da ist noch ein bisschen Schnee. Aber wo?
+19-kan-du-hjalpa  [warm] Hilfst du dem Hasen? Siehst du den Schnee?
+20-ja-dar  [happy] Ja, da! Oben auf dem Kopf!
+21-smalter-borta  [happy] Tropf, tropf… weg!
+22-nu-ar-du-varm  [happy] Jetzt ist dir wieder warm!
+23-vad-ska-vi-leka  [curious] Hm… was spielen wir denn jetzt?
+24-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+25-en-bat  [happy] Ein Boot! Bitte schön, kleiner Hase.
+28-baten-aker  [playful] Das Boot fährt los. Tut, tut!
+29-dar-ar-baten  [laughs] Huch! Da ist ja das Boot!
+30-ga-upp  [cheerful] Na, willst du jetzt raus aus der Wanne?
+31-vill-inte  [chuckles] Och. Du willst noch gar nicht raus?
+32-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+33-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was.
+34-en-flakt  [happy] Ein Ventilator!
+35-tack-kritan  [happy] Danke, lieber Malstift!
+36-flakten-blaser  [playful] Hui! Der Ventilator pustet.
+38-vad-luktar  [curious] Hm… was riecht denn da so gut?
+39-sniff  [playful] Schnupper, schnupper.
+40-pepparkakor  [happy] Lebkuchen! Aus der Küche!
+41-vill-ga-upp  [laughs] Jetzt willst du aber raus!
+42-brr  [shivers] Brrr… ein bisschen kalt.
+43-handduken  [happy] Das Handtuch! Schön warm und weich.
+44-ata-pepparkakor  [cheerful] Und jetzt gibt's Lebkuchen. Mmm, lecker!
+45-hej-da-kaninen  [happy] Tschüss, kleiner Hase! Tschüss, kleines Boot!
+46-vi-ses-snart  [warm] Bis bald!
+48-tack-kritan-bat  [happy] Danke, lieber Malstift!

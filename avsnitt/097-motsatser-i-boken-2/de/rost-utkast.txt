@@ -1,0 +1,44 @@
+01-en-bok  [warm] Ein Buch!
+03-har-kommer-elefanten  [happy] Da kommt der Elefant! Hallo, lieber Elefant! Oh, der Elefant ist ja groß! So ein großes Tier!
+04-har-kommer-kycklingen  [happy] Und da kommt das Küken! Hallo, kleines Küken! Oh, das Küken ist ja klein! So ein kleines Tier!
+05-ska-vi-leka  [curious] Wollen wir spielen?
+06-ja-det-gor-vi  [happy] Au ja, das machen wir!
+21-aka-rutschkana  [happy] Jetzt will das Küken rutschen!
+23-snabbt-eller-langsamt  [curious] Das Küken ist gerutscht! War das schnell oder langsam?
+24-snabbt  [happy] Schnell! Das macht Spaß!
+24b-en-gang-till  [playful] Noch mal! Jetzt rutscht das Küken langsam. Langsam… langsam.
+24d-hamtar-elefanten  [happy] Das Küken holt den Elefanten! Es rennt schnell, schnell, schnell!
+25-elefanten-kommer  [playful] Und da kommt der Elefant. Langsam… langsam.
+26-vill-du-aka  [curious] Was sagst du, lieber Elefant? Willst du auch mal rutschen?
+27-for-liten  [surprised] Ups! Der Elefant ist groß. Die Rutsche ist klein.
+27b-stor-eller-liten-rutschkana  [curious] Der Malstift malt noch eine Rutsche. Wird sie groß oder klein?
+27c-en-stor-rutschkana  [happy] Groß! Eine große Rutsche für den großen Elefanten. Bitte schön, lieber Elefant!
+27d-stor-och-liten-rutschkana  [warm] Eine große Rutsche und eine kleine Rutsche.
+27e-elefanten-aker  [playful] Der Elefant rutscht ganz langsam.
+27f-var-det-kul  [happy] Hat das Spaß gemacht, lieber Elefant?
+27g-tillsammans  [happy] Jetzt rutschen sie zusammen! Das Küken rutscht schnell. Der Elefant rutscht langsam.
+31-tva-kompisar  [warm] Groß und klein. Zwei Freunde!
+32-varm-dag  [warm] Puh, ist die Sonne warm! So ein warmer Tag!
+09-flaktar  [playful] Der Elefant wedelt mit den Ohren. Flapp, flapp!
+10-ar-du-varm  [curious] Was sagst du, kleines Küken? Ist dir warm?
+11-ritar-till-kycklingen  [curious] Der Malstift malt was für das Küken. Was wird das wohl?
+12-en-liten-glass  [happy] Ein kleines Eis! Bitte schön, kleines Küken!
+13-tack-kritan  [happy] Danke, lieber Malstift!
+14-glassen-ar-kall  [surprised] Huch! Das Eis ist kalt!
+15-brr  [playful] Brr!
+16-varm-eller-kall  [curious] Ist das Eis warm oder kalt?
+17-kall  [happy] Kalt!
+18-vill-du-ocksa  [curious] Was sagst du, lieber Elefant? Willst du auch ein Eis?
+18b-stor-eller-liten  [curious] Der Malstift malt noch eins. Wird es groß oder klein?
+18c-en-stor-glass  [happy] Groß! Ein großes Eis für den großen Elefanten.
+18d-stor-och-liten-glass  [warm] Ein großes Eis und ein kleines Eis.
+19-mums  [happy] Mmm, lecker! So schön kalt!
+20-solen-varm  [warm] Die Sonne ist warm. Das Eis ist kalt.
+33-skuggan  [curious] Was sagst du, kleines Küken? Wollt ihr euch in den Schatten setzen?
+34-bra-ide  [happy] Ja, gute Idee!
+34b-kritan-ritar-nagot  [curious] Der Malstift malt noch was. Was wird das wohl?
+34c-ett-parasoll  [happy] Ein Sonnenschirm! Jetzt haben wir Schatten.
+35-da-sager-vi-hej-da  [warm] Und jetzt sagen wir Tschüss.
+36-hej-da-sakerna  [warm] Tschüss, warme Sonne! Tschüss, große Rutsche! Tschüss, kleine Rutsche!
+37-hej-da-kycklingen  [happy] Tschüss, kleines Küken!
+38-hej-da-elefanten  [happy] Tschüss, lieber Elefant! Bis bald!

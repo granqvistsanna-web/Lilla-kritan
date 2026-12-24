@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-snogubbe  [happy] Oh! Ein Schneemann!
+04-hej-katten  [happy] Hallo, liebe Katze!
+05-vad-vill-du-hitta-pa  [curious] Na, was möchtest du heute machen?
+06-ja-vad-kul  [happy] Einen Schneemann bauen? Au ja!
+07-hur-gor-man  [curious] Hm… wie geht das denn?
+08-forst-en-stor-snoboll  [warm] Erst mal eine große Kugel.
+09-en-stor-boll  [cheerful] Rollen, rollen… eine große Kugel!
+10-en-boll-till  [cheerful] Rollen, rollen… noch eine Kugel!
+11-en-liten-boll  [happy] Rollen, rollen… eine kleine Kugel!
+12-en-riktig-snogubbe  [happy] Oh! Ein richtiger Schneemann!
+13-vad-for-ogon  [curious] Und was nehmen wir für die Augen?
+14-ja-stenar  [happy] Ja, Steine!
+15-dar-ar-stenar  [warm] Schau mal, da liegen Steine. Die kannst du nehmen.
+16-tva-ogon  [warm] Ein Auge… zwei Augen!
+17-en-mun  [happy] Und ein Mund!
+18-knappar  [happy] Und Knöpfe! Eins… zwei… drei!
+19-ingen-nasa  [surprised] Huch! Der Schneemann hat ja keine Nase!
+20-vad-gor-vi-nu  [curious] Hm… was machen wir denn da?
+21-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+22-en-morot  [happy] Eine Karotte! Bitte schön, liebe Katze.
+23-tack-for-moroten  [happy] Danke, lieber Malstift!
+24-inte-pa-magen  [laughs] Ups! Doch nicht auf den Bauch!
+25-upp-pa-nasan  [playful] Hopp! Da kommt die Nase hin.
+26-en-nasa  [warm] Jetzt hat der Schneemann eine Nase. Und er lacht!
+27-inga-armar  [curious] Hm… aber keine Arme! Wollen wir Äste suchen?
+28-leta-en-kvist  [cheerful] Suchen, suchen… ein Ast!
+29-var-ar-kvisten  [curious] Ein Arm! Und wo ist der andere Ast? Die Katze findet ihn nicht.
+30-kan-du-hjalpa  [warm] Hilfst du der Katze? Siehst du den Ast?
+31-ja-dar  [happy] Ja, da! Beim Vogelhäuschen!
+32-leta-en-kvist-2  [happy] Suchen, suchen… ein Ast!
+33-tva-armar  [laughs] Haha! Zwei Arme! Der Schneemann winkt!
+34-oj-en-fagel  [surprised] Oh! Schau mal, ein Vogel!
+35-pa-huvudet  [happy] Er setzt sich dem Schneemann auf den Kopf!
+36-letar-mat  [curious] Na, suchst du Futter, kleiner Vogel?
+37-kritan-ritar-igen  [happy] Der Malstift malt noch was! Eine Tüte Vogelfutter.
+38-varsagod-fageln  [warm] Bitte schön, kleiner Vogel!
+39-pick-pick  [happy] Pick, pick, pick. Lecker!
+40-sager-tack  [warm] Der Vogel sagt danke. Piep!
+41-kan-du-saga-pip  [playful] Kannst du piep sagen?
+42-blev-ett-mjau  [laughs] Haha! Das war ja ein Miau!
+43-vilken-fin-snogubbe  [happy] So ein schöner Schneemann!
+44-hej-da-katten  [happy] Tschüss, liebe Katze! Tschüss, Schneemann! Frohe Weihnachten!
+45-vi-ses-snart  [warm] Bis bald! [chuckles]

@@ -1,5 +1,5 @@
 01-titta-en-kanin  [warm] Titta! En kanin.
-02-kaninen-sover  [quietly] Schh … Kaninen sover.
+02-kaninen-sover  [warm] Schh … Kaninen sover.
 03-var-ar-klockan  [curious] Men var är klockan?
 04-kritan-ritar  [curious] Kritan ritar något. Vad blir det?
 05-en-klocka  [happy] En klocka!
@@ -38,11 +38,11 @@
 44-da-sager-vi-god-natt  [warm] Då säger vi god natt.
 45-god-natt-klockan  [warm] God natt, klockan!
 46-god-natt-manen  [warm] God natt, månen!
-47-god-natt-kaninen  [quietly] God natt, kaninen.
+47-god-natt-kaninen  [warm] God natt, kaninen.
 48-en-gang-till  [happy] En gång till!
 49-sju-vakna  [happy] Klockan sju. Vakna!
 50-tio-leka  [happy] Klockan tio. Leka!
 51-tolv-ata  [happy] Klockan tolv. Äta!
 52-sex-borsta  [warm] Klockan sex. Borsta tänderna!
 53-sju-sova  [warm] Klockan sju. Sova.
-54-hej-da  [quietly] Hej då, kaninen. Vi ses!
+54-hej-da  [warm] Hej då, kaninen. Vi ses!

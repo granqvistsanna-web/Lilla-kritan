@@ -279,7 +279,7 @@ export const GLES = 1.1;
 // hej då-åkningen (24b–24f): kameran glider till nästa sak medan förra raden tonar ut, så slaget i slutet är kortare (QA 29/11, fynd 6 och 9)
 export const GLES_HEJ = 0.5;
 for (const r of RADER) if (!['00', '01a', '01b', '02', '26'].includes(r.id)) r.d += ['24b', '24c', '24e', '24f'].includes(r.id) ? GLES_HEJ : GLES;
-if (DE) RADER.find(r => r.id === '21c').d += 1.4;   // "Wer mag denn Eicheln?" är en gåta: barnet hinner gissa innan ekorren skuttar fram
+if (DE || PL) RADER.find(r => r.id === '21c').d += 1.4;   // PL också (24/12), "Kto lubi żołędzie?"; "Wer mag denn Eicheln?" är en gåta: barnet hinner gissa innan ekorren skuttar fram
 // ekorren skuttar fram ur gömstället i slutet av rad 21c, före "Titta, där är den ju!" (QA 29/11, show don't tell)
 { const r = RADER.find(r => r.id === '21c'); r.ljud.push(['pop/pop-1', r.d - 0.25], ['hopp-mjuk/hopp-mjuk-4', r.d - 0.6, 0.45], ['hopp-mjuk/hopp-mjuk-5', r.d - 0.25, 0.6]); }
 // räven doppar foten i pölen i slutet av rad r7, före "Ska du hoppa i vattenpölen?" (som grodans tå i 062)

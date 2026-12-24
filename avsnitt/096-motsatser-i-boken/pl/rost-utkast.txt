@@ -1,0 +1,46 @@
+01-en-bok  [warm] Książeczka!
+02-en-lekplats  [happy] Zobacz, plac zabaw w książeczce!
+03-hor-du  [curious] Słyszysz? Kto tak trąbi?
+04-hej-elefanten  [happy] Słoń! Cześć, słoniu!
+05-hej-kycklingen  [happy] A tam jest kurczaczek! Cześć, kurczaczku!
+06-klattrar-upp  [curious] Kurczaczek wchodzi na górę.
+07-upp-upp  [playful] W górę, w górę, w górę!
+08-och-ner  [playful] I w dół!
+09-en-gang-till  [curious] Co mówisz, kurczaczku? Jeszcze raz?
+10-ja-gor-det  [happy] Tak, jeszcze raz!
+11-elefanten-lyfter  [warm] Słoń podnosi kurczaczka. W górę!
+12-ner-igen  [playful] I w dół.
+13-uppe-eller-nere  [curious] Kurczaczek jest na górze czy na dole?
+14-uppe  [happy] Na górze! Kurczaczek siedzi na słoniu.
+15-ritar-nagot  [curious] Kredka coś rysuje. Co to będzie?
+16-en-hink  [happy] Wiaderko!
+17-varsagod-hinken  [warm] Proszę, kurczaczku.
+18-tack-kritan  [happy] Dziękujemy, kredko!
+19-hinken-ar-tom  [curious] Zajrzyj do wiaderka. Jest puste.
+20-fyller-med-sand  [warm] Kurczaczek wsypuje piasek do wiaderka.
+21-full  [happy] Teraz wiaderko jest pełne!
+22-tippa-tom  [playful] Odwracamy… puste!
+23-elefanten-fyller  [curious] Słoń wlewa wodę do wiaderka.
+24-full-eller-tom  [curious] Wiaderko jest pełne czy puste?
+25-full-med-vatten  [happy] Pełne! Pełne wody.
+26-oj-vat  [surprised] Ojej! Kurczaczek jest mokry!
+27-skaka-skaka  [playful] Otrzepujemy się!
+28-ritar-igen  [curious] Patrz, kredka znowu rysuje! Co to będzie?
+29-en-handduk  [happy] Ręcznik! Proszę, kurczaczku.
+30-tack-kritan-2  [warm] Dziękujemy, kredko!
+31-torkar-sig  [warm] Kurczaczek się wyciera. Szur, szur.
+32-torr  [happy] Teraz kurczaczek jest suchy!
+33-elefanten-vat  [playful] A teraz słoń jest mokry!
+34-vat-eller-torr  [curious] Słoń jest mokry czy suchy?
+35-vat  [happy] Mokry! Chlup!
+36-hjalper-till  [warm] Kurczaczek pomaga. Teraz słoń też jest suchy!
+37-upp-och-ner  [happy] W górę i w dół!
+38-full-och-tom  [happy] Pełne i puste!
+39-vat-och-torr  [happy] Mokry i suchy!
+40-harlig-dag  [warm] Och, jaki piękny dzień!
+41-ska-ni-vila  [curious] Co mówisz, słoniu? Chcecie odpocząć?
+42-vad-skont  [happy] Tak! Ale przyjemnie!
+43-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+44-hej-da-sakerna  [warm] Pa, pa, zjeżdżalnio! Pa, pa, wiaderko! Pa, pa, ręczniku!
+45-hej-da-kycklingen  [happy] Pa, pa, kurczaczku!
+46-hej-da-elefanten  [happy] Pa, pa, słoniu! Do zobaczenia!

@@ -1,0 +1,55 @@
+01-titta-kritan-ritar  [happy] Patrz, kredka coś rysuje!
+02-hm-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-buss  [surprised] Och! Autobus!
+04-hej-katten-hej-hej  [happy] Cześć, kotku!
+05-idag-ska-katten-aka  [cheerful] Dziś kotek jedzie autobusem. Do babci!
+06-och-nallen-ar-med  [happy] I miś też jedzie!
+06b-du-har-ryggsacken  [happy] Masz już plecaczek!
+07-nu-vantar-vi-pa  [warm] Teraz czekamy na autobus. Czekamy, czekamy.
+08-hor-du-dar-kommer  [curious] Słyszysz? Jedzie autobus! Brum, brum.
+09-dar-ar-bussen-den  [happy] Jest autobus! Zatrzymuje się.
+10-dorren-oppnas-pschhh  [playful] Drzwi się otwierają!
+11-ett-stort-kliv-hopp  [cheerful] Duży krok… i hop!
+12-nu-blippar-vi-kortet  [cheerful] Teraz przykładamy kartę. Pik!
+13-titta-sa-ser-det  [curious] Zobacz, tak jest w autobusie. Siedzenia… i poręcze do trzymania.
+14-och-dar-en-rod  [surprised] A tam! Czerwony guzik.
+15-katten-vill-trycka-pa  [warm] Kotek chce nacisnąć guzik! Jeszcze nie. Naciśniemy, jak będziemy już blisko.
+16-katten-sitter-vid-fonstret  [happy] Kotek siedzi przy oknie. Miś też.
+17-nu-aker-bussen-brum  [cheerful] Jedziemy! Brum, brum!
+18-vi-tittar-ut-genom  [warm] Patrzymy przez okno. Śnieg… i zielone świerki.
+19-roda-hus-med-ljus  [cheerful] Czerwone domki. W oknach świecą światełka.
+20-och-en-sjo-med  [happy] I zamarznięte jezioro. Jak błyszczy!
+21-titta-dar-aker-nagon  [surprised] Zobacz! Ktoś jedzie na sankach. To króliczek!
+22-vinka-till-kaninen  [happy] Pomachaj króliczkowi!
+23-hej-kaninen  [happy] Cześć, króliczku!
+24-bussen-stannar-titta-vad  [curious] Autobus staje. Patrz! Co widzi kotek?
+25-en-snogubbe  [happy] Bałwanek!
+26-hej-snogubben  [happy] Cześć, bałwanku!
+27-oj-en-liten-fagel  [surprised] Och! Mały ptaszek. Usiadł bałwankowi na kapeluszu!
+28-bussen-aker-igen-brum  [cheerful] Jedziemy dalej! Brum, brum!
+29-nu-aker-bussen-genom  [happy] Teraz przez las… i przez most! Stuk, stuk.
+30-bussen-stannar-titta-vad  [curious] Autobus staje. Patrz! A teraz co widzi kotek?
+31-en-snoplog-den-skjuter  [happy] Pług śnieżny! Odgarnia śnieg.
+32-skrap-skrap  [playful] Szur, szur!
+33-bussen-aker-igen-oj  [surprised] Autobus znowu jedzie. Ojej! Okno jest całe białe!
+33b-det-ar-imma  [warm] Szyba zaparowała. Można po niej rysować!
+34-titta-katten-ritar  [curious] Patrz! Kotek rysuje.
+35-ett-hjarta-till-farmor  [warm] Serduszko! Dla babci.
+36-kan-du-ocksa-rita  [warm] Też narysujesz serduszko? Paluszkiem.
+37-nu-ar-vi-i  [happy] Jesteśmy w mieście. Ile światełek!
+38-bussen-stannar-titta-vad  [curious] Autobus staje. Patrz! Co widzi kotek?
+39-en-julgran-med-massor  [happy] Choinka! Cała w światełkach.
+40-snart-ar-katten-hos  [warm] Już niedaleko do babci.
+41-ar-det-dags-nu  [happy] Już teraz? Tak! Teraz kotek może nacisnąć!
+42-tryck-pa-knappen-sa  [cheerful] Naciskamy guzik i autobus wie, że wysiadamy.
+43-kan-du-ocksa-trycka  [playful] Ty też naciśniesz? Naciskamy!
+44-pling  [happy] Dzyń!
+45-bussen-stannar-titta-vems  [curious] Autobus staje. Patrz! Czyj to dom?
+46-farmors-hus  [happy] Dom babci!
+47-pschhh-och-ner-nu  [playful] Pszszsz… i na dół! Idziemy do drzwi.
+48-knacka-pa-knack-knack  [cheerful] Pukamy do drzwi! Puk, puk.
+49-kan-du-ocksa-knacka  [playful] Ty też zapukasz?
+50-dar-ar-farmor-hej  [happy] Jest babcia! Cześć, babciu!
+51-en-stor-kram-katten  [warm] Wielki przytulas. Kotek już u babci!
+52-hej-da-katten-vi  [happy] Pa, pa, kotku! Do zobaczenia! [chuckles]
+41b-ar-det-dags-nu-inte-an  [curious] Już teraz? Jeszcze nie.

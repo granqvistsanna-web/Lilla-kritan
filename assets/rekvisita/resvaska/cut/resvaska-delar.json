@@ -1,0 +1,17 @@
+{
+ "ruta": [
+  1941,
+  1401
+ ],
+ "skarv_y": 918,
+ "skarv_vanster": 910,
+ "skarv_hoger": 908,
+ "kant_px": 16,
+ "stangd_forskjuten_y": 340,
+ "lager": [
+  "resvaska-lock-in.png",
+  "(saken)",
+  "resvaska-bas.png",
+  "resvaska-lock-ut.png"
+ ]
+}

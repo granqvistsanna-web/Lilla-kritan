@@ -1,0 +1,54 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-potta  [happy] Oh! Ein Töpfchen!
+04-hej-hunden  [happy] Hallo, kleiner Hund!
+05-fin-tomteluva  [happy] Ooh, so eine schöne Weihnachtsmütze!
+06-vad-du-leker  [laughs] Oh, du spielst ja so schön!
+07-under-pallen  [chuckles] Haha! Der Ball ist unter den Hocker gerollt.
+08-ar-du-torstig  [warm] Puh! Hast du Durst, kleiner Hund?
+09-glas-vatten  [cheerful] Hier ist ein Glas Wasser. Gluck, gluck… leer!
+10-mer-vatten  [warm] Willst du noch mehr Wasser?
+11-vad-ritar-kritan  [curious] Was malt der Malstift denn jetzt?
+12-mer-vatten-svar  [happy] Noch mehr Wasser!
+13-klunk-2  [happy] Gluck, gluck… leer!
+14-annu-mer  [playful] Immer noch Durst?
+15-kritan-ritar-vatten  [happy] Der Malstift malt noch mehr Wasser!
+16-klunk-3  [happy] Gluck, gluck… leer!
+17-sa-mycket-vatten  [laughs] Oh, so viel Wasser!
+18-vad-gor-du  [surprised] Huch! Was machst du denn da, kleiner Hund?
+19-behover-du-kissa  [warm] Ach so! Musst du mal Pipi?
+20-till-badrummet  [cheerful] Komm, wir gehen ins Bad!
+21-var-ar-pottan  [curious] Hm… wo ist denn das Töpfchen? Kein Töpfchen da!
+22-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+23-en-potta  [happy] Ein Töpfchen! Bitte schön, kleiner Hund.
+24-tack-kritan  [happy] Danke, lieber Malstift!
+25-snabbt-snabbt  [cheerful] Schnell, schnell! Rauf aufs Töpfchen!
+26-ahh  [happy sigh] Ahhh.
+27-vad-bra-pottan  [happy] Juhu! Pipi im Töpfchen!
+28-bra-hunden  [warm] Toll gemacht, kleiner Hund!
+29-inget-papper  [curious] Jetzt abwischen. Huch! Kein Klopapier!
+30-kritan-ritar-igen  [curious] Oh, der Malstift malt noch was.
+31-en-toarulle  [happy] Eine Rolle Klopapier! Bitte schön.
+32-tack-kritan-2  [warm] Danke, lieber Malstift!
+33-rullen-rullar  [surprised] Huch! Die Rolle rollt weg!
+34-var-ar-rullen  [curious] Hm… wo ist sie denn hin?
+35-kan-du-hjalpa  [warm] Hilfst du dem Hund? Siehst du die Rolle?
+36-ja-dar  [happy] Ja, da ist sie!
+37-ett-papper  [cheerful] Ein Stück Papier.
+38-torka-torka  [happy] Wisch, wisch… fertig!
+39-plopp  [playful] Und rein ins Töpfchen… plopp!
+40-vet-du-vad  [warm] Weißt du, was jetzt kommt?
+41-tvatta-handerna  [happy] Pfoten waschen!
+42-upp-pa-pallen  [cheerful] Rauf auf den Hocker. Wasser marsch!
+43-gnugga-1  [happy] Rubbel, rubbel… sauber!
+44-gnugga-2  [happy] Rubbel, rubbel… sauber!
+45-skum-pa-nosen  [laughs] Haha! Schaum auf der Nase! Rubbel, rubbel… sauber!
+46-torka-handduken  [warm] Und mit dem Handtuch abtrocknen.
+47-klappa-handerna  [happy] Prima, kleiner Hund! Wollen wir mal klatschen?
+48-leka-igen  [cheerful] Komm! Jetzt spielen wir weiter!
+49-dar-ar-bollen  [happy] Da ist ja der Ball!
+50-hopp  [playful] Hopp!
+51-det-snoar  [happy] Schau mal! Es schneit!
+52-dansar  [laughs] Jetzt tanzt der Hund!
+53-hej-da-god-jul  [happy] Tschüss, kleiner Hund! Frohe Weihnachten!
+54-vi-ses-snart  [warm] Bis bald! [chuckles]

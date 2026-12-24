@@ -1,0 +1,48 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-vantar  [happy] Och! Rękawiczki!
+04-hej-kaninen  [happy] Cześć, króliczku!
+05-ga-ut  [curious] Chcesz wyjść na dwór?
+06-aka-pulka  [happy] Na sanki? Ale fajnie!
+07-varma-klader  [shivers] Brrr, ale tam zimno! [warm] Trzeba się ciepło ubrać.
+08-har-hanger  [warm] Zobacz, tu wiszą ubranka.
+09-borja-strumpor  [curious] Najpierw skarpetki?
+10-ena-strumpan  [happy] Jedna skarpetka. Wciągamy, wciągamy… i już!
+11-andra-strumpan  [happy] Teraz druga skarpetka. Wciągamy, wciągamy… i już!
+12-nu-overallen  [warm] Teraz kombinezon.
+13-overall-pa  [happy] Wciągamy, wciągamy… i już!
+14-stovlarna  [warm] Kaloszki stoją przy drzwiach.
+15-tva-stovlar  [happy] Jeden kaloszek… dwa kaloszki!
+16-pannbandet  [happy] Opaska na główkę!
+17-oj-oronen  [surprised] Ojej! A uszka?
+18-plopp  [playful] Pyk! … Pyk!
+19-varmt-skont  [happy sigh] Mmm… jak cieplutko!
+20-och-vantarna  [curious] A rękawiczki?
+21-vill-inte-vantar  [chuckles] Oj, oj. Nie chcesz tych rękawiczek?
+22-vad-gor-vi  [curious] Hmm… i co teraz?
+23-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+24-tumvantar  [happy] Nowe rękawiczki!
+25-rosa-varsagod  [happy] Różowe! Twój ulubiony kolor! Proszę, króliczku.
+26-saga-tack  [curious] Podobają ci się?
+27-tack  [happy] Dziękujemy, kredko!
+28-vantarna-nu  [curious] A te rękawiczki chcesz?
+29-tar-vanten  [warm] No to zakładamy rękawiczkę.
+30-inte-pa-orat  [laughs] Ojej! Nie na uszko!
+31-vanten-pa-tassen  [playful] Rękawiczkę zakładamy na łapkę. Wciągamy, wciągamy… i już!
+32-vanten-ivag  [surprised] Ups! Druga rękawiczka poleciała!
+33-vet-inte-var  [curious] Hmm… gdzie się podziała?
+34-kan-du-hjalpa  [warm] Pomożesz króliczkowi? Widzisz rękawiczkę?
+35-bakom-korgen  [happy] Jest! Za koszykiem!
+36-dra-pa-sista  [happy] Wciągamy, wciągamy… i już!
+37-fardig  [happy] Króliczek gotowy! Jak ciepło i milutko!
+38-nu-gar-vi-ut  [cheerful] No to idziemy na dwór!
+39-ingen-pulka  [surprised] Och, ile śniegu! Hmm… a gdzie są sanki?
+40-kritan-ritar-igen  [happy] Patrz! Kredka znowu rysuje!
+41-pulka-varsagod  [happy] Sanki! Proszę, króliczku.
+42-tack-kritan  [happy] Dziękujemy, kredko!
+43-rakna-till-tre  [warm] Policzysz do trzech?
+44-ett-tva-tre  [playful] Raz… dwa… trzy!
+45-wiii  [playful] Juhu!
+46-en-gang-till  [happy] I znowu! Raz… dwa… trzy… juhu!
+47-hej-da  [happy] Pa, pa, króliczku! Pa, pa, sanki!
+48-god-jul  [warm] Wesołych Świąt! Do zobaczenia!

@@ -13,14 +13,14 @@ Orden är **banan, bulle, blåbär, bok** och **bänk**, alla med ett rent b. In
 | Roll | Vad | Finns |
 |---|---|---|
 | Älgen | riggen i `assets/karaktarer/algen-ella/premium/`, uttrycken `skeptisk`, `overraskad`, `klurig`, rörelserna `gladhopp` och ätandet (`apple`) | ja, riggen väntar på godkännande |
-| Väskan | **ny:** resväska på hjul med fyra fack, en bild från sidan (öppen och stängd) och en uppifrån | nej |
+| Väskan | `rekvisita/resvaska`: låg resväska på hjul, från sidan i delar (bas, lock utifrån, lock inifrån) och uppifrån med fyra fack. Urklippt 24/12 | bilderna valda |
 | Lappen | B-märket ur recept 3 som rund lapp i ett snöre, tonerna i `assets/ljud/roster/alfabet/abc-b-recept-3/` | ja |
 | Sak 1 | `rekvisita/banan` | ja |
 | Sak 2 | `rekvisita/kanelbulle` (sägs *bulle*) | ja |
 | Fel sak | `rekvisita/picknickfilt` | ja |
 | Sak 3 | `rekvisita/blabar-klunga` | ja |
 | Sak 4 | `rekvisita/bilderbok` (sägs *bok*) | ja |
-| Sak 5 | **ny:** bänken, kontur och detaljstreck till kritan | nej |
+| Sak 5 | `rekvisita/bank` (bänk 2, urklippt 24/12). Kvar: kontur och detaljstreck till kritan | bilden vald |
 | Siluetter | fyra, i sakens egen färg, med skillen `kritsiluett` | nej |
 
 **Färgen:** ljus persika som botten och teal på väskan och lappen i skissen. B:s färg i recept 3 kan användas i stället, se *Öppet* i receptet.
@@ -86,7 +86,7 @@ Ca 40 repliker, ca 4:15 före prenumerera-kortet och outrot.
 ## Kvar att göra, i ordning
 
 1. Sanna läser manuset och svarar på *Öppet* i receptet.
-2. Väskan och bänken görs tillsammans med Sanna (Flow-bilder, sedan urklipp).
+2. ~~Väskan och bänken görs tillsammans med Sanna (Flow-bilder, sedan urklipp).~~ Klart 24/12: låg stängd väska, väskan uppifrån och bänk 2 är valda och urklippta, se `bilder-vaskan-delar.jpg`.
 3. Siluetterna och konturerna (bokstaven, bänken).
 4. Malins tagningar (v4) och B:s toner ur recept 3.
 5. Scenen i fframes, förhandsvisning med `--snabb`.

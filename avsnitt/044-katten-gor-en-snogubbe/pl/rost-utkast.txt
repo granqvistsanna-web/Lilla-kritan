@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-oj-en-snogubbe  [happy] Och! Bałwanek!
+04-hej-katten  [happy] Cześć, kotku!
+05-vad-vill-du-hitta-pa  [curious] Co chcesz dziś robić, kotku?
+06-ja-vad-kul  [happy] Ulepić bałwanka? Ale fajnie!
+07-hur-gor-man  [curious] Hmm… a jak to się robi?
+08-forst-en-stor-snoboll  [warm] Najpierw duża kula śniegu.
+09-en-stor-boll  [cheerful] Turlu, turlu… duża kula!
+10-en-boll-till  [cheerful] Turlu, turlu… druga kula!
+11-en-liten-boll  [happy] Turlu, turlu… mała kula!
+12-en-riktig-snogubbe  [happy] Ojej! Prawdziwy bałwanek!
+13-vad-for-ogon  [curious] A z czego będą oczka?
+14-ja-stenar  [happy] Tak, z kamyków!
+15-dar-ar-stenar  [warm] Zobacz, tu są kamyki.
+16-tva-ogon  [warm] Jedno oczko… dwa oczka!
+17-en-mun  [happy] I buzia!
+18-knappar  [happy] I guziki! Jeden… dwa… trzy!
+19-ingen-nasa  [surprised] Ojej! Bałwanek nie ma noska!
+20-vad-gor-vi-nu  [curious] Hmm… i co teraz?
+21-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+22-en-morot  [happy] Marchewka! Proszę, kotku.
+23-tack-for-moroten  [happy] Dziękujemy za marchewkę, kredko!
+24-inte-pa-magen  [laughs] Ojej! Nie na brzuszek!
+25-upp-pa-nasan  [playful] Hop! Tu będzie nosek.
+26-en-nasa  [warm] Bałwanek ma już nosek. Jaki wesoły!
+27-inga-armar  [curious] Ale bałwanek nie ma rączek. Poszukamy patyków?
+28-leta-en-kvist  [cheerful] Szukamy, szukamy… patyk!
+29-var-ar-kvisten  [curious] Jedna rączka! Hmm… a gdzie drugi patyk?
+30-kan-du-hjalpa  [warm] Pomożesz kotkowi? Widzisz patyk?
+31-ja-dar  [happy] Jest! Przy ptasim domku!
+32-leta-en-kvist-2  [happy] Szukamy, szukamy… patyk!
+33-tva-armar  [laughs] Ha, ha! Dwie rączki! Bałwanek macha!
+34-oj-en-fagel  [surprised] Och! Zobacz, ptaszek!
+35-pa-huvudet  [happy] Usiadł bałwankowi na głowie!
+36-letar-mat  [curious] Ptaszek szuka jedzonka.
+37-kritan-ritar-igen  [happy] Kredka znowu rysuje! Torebka z ziarenkami.
+38-varsagod-fageln  [warm] Proszę, ptaszku!
+39-pick-pick  [happy] Dziób, dziób, dziób. Mniam!
+40-sager-tack  [warm] Ptaszek dziękuje. Ćwir!
+41-kan-du-saga-pip  [playful] Powiesz ćwir, kotku?
+42-blev-ett-mjau  [laughs] Ha, ha! Wyszło miau!
+43-vilken-fin-snogubbe  [happy] Jaki piękny bałwanek!
+44-hej-da-katten  [happy] Pa, pa, kotku! Pa, pa, bałwanku! Wesołych Świąt!
+45-vi-ses-snart  [warm] Do zobaczenia! [chuckles]

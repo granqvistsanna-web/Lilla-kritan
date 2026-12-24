@@ -1,0 +1,55 @@
+01-titta-kritan-ritar  [warm] Da kommt der Malstift!
+02-hm-vad-blir-det  [curious] Hm… was wird das wohl?
+03-oj-en-buss  [surprised] Oh! Ein Bus!
+04-hej-katten-hej-hej  [happy] Hallo, liebe Katze!
+05-idag-ska-katten-aka  [cheerful] Heute fährt die Katze Bus. Zur Oma!
+06-och-nallen-ar-med  [happy] Und der Teddy kommt mit!
+06b-du-har-ryggsacken  [happy] Und den Rucksack hast du auch dabei!
+07-nu-vantar-vi-pa  [warm] Jetzt warten wir auf den Bus. Warten, warten.
+08-hor-du-dar-kommer  [curious] Hörst du das? Da kommt der Bus! Brumm, brumm.
+09-dar-ar-bussen-den  [happy] Da ist der Bus! Er hält an.
+10-dorren-oppnas-pschhh  [playful] Die Tür geht auf!
+11-ett-stort-kliv-hopp  [cheerful] Ein großer Schritt… und hopp!
+12-nu-blippar-vi-kortet  [cheerful] Jetzt noch die Karte dranhalten. Piep!
+13-titta-sa-ser-det  [curious] So sieht es also im Bus aus. Sitze… und Stangen zum Festhalten.
+14-och-dar-en-rod  [surprised] Und da! Ein roter Knopf.
+15-katten-vill-trycka-pa  [warm] Die Katze will auf den Knopf drücken! Noch nicht. Wir drücken erst, wenn wir fast da sind.
+16-katten-sitter-vid-fonstret  [happy] Die Katze sitzt am Fenster. Der Teddy auch.
+17-nu-aker-bussen-brum  [cheerful] Jetzt fährt der Bus los. Brumm, brumm!
+18-vi-tittar-ut-genom  [warm] Wir schauen aus dem Fenster. Schnee… und Tannen.
+19-roda-hus-med-ljus  [cheerful] Rote Häuser. Mit Lichtern in den Fenstern.
+20-och-en-sjo-med  [happy] Und ein See mit Eis. Glitzer, glitzer!
+21-titta-dar-aker-nagon  [surprised] Oh! Da fährt jemand Schlitten. Das ist ja der Hase!
+22-vinka-till-kaninen  [happy] Wink mal dem Hasen!
+23-hej-kaninen  [happy] Hallo, kleiner Hase!
+24-bussen-stannar-titta-vad  [curious] Der Bus hält an. Schau mal! Was sieht die Katze da?
+25-en-snogubbe  [happy] Einen Schneemann!
+26-hej-snogubben  [happy] Hallo, Schneemann!
+27-oj-en-liten-fagel  [surprised] Oh! Ein kleiner Vogel. Er setzt sich dem Schneemann auf den Hut!
+28-bussen-aker-igen-brum  [cheerful] Der Bus fährt weiter. Brumm, brumm!
+29-nu-aker-bussen-genom  [happy] Jetzt fährt der Bus durch den Wald… und über eine Brücke! Rumpel, rumpel.
+30-bussen-stannar-titta-vad  [curious] Der Bus hält an. Schau mal! Was sieht die Katze jetzt?
+31-en-snoplog-den-skjuter  [happy] Einen Schneepflug! Der schiebt den Schnee weg.
+32-skrap-skrap  [playful] Kratz, kratz!
+33-bussen-aker-igen-oj  [surprised] Der Bus fährt weiter. Huch! Das Fenster ist ja ganz weiß.
+33b-det-ar-imma  [warm] Das Fenster ist beschlagen. Da kann man drauf malen!
+34-titta-katten-ritar  [curious] Oh! Die Katze malt was.
+35-ett-hjarta-till-farmor  [warm] Ein Herz! Für die Oma.
+36-kan-du-ocksa-rita  [warm] Malst du auch ein Herz? Mit dem Finger.
+37-nu-ar-vi-i  [happy] Jetzt sind wir in der Stadt. So viele Lichter!
+38-bussen-stannar-titta-vad  [curious] Der Bus hält an. Schau mal! Was sieht die Katze da?
+39-en-julgran-med-massor  [happy] Einen Weihnachtsbaum! Mit ganz vielen Lichtern.
+40-snart-ar-katten-hos  [warm] Gleich ist die Katze bei der Oma.
+41-ar-det-dags-nu  [happy] Ist es jetzt so weit? Ja! Jetzt darf die Katze drücken!
+42-tryck-pa-knappen-sa  [cheerful] Auf den Knopf drücken! Dann weiß der Bus: Wir steigen aus.
+43-kan-du-ocksa-trycka  [playful] Drückst du auch mal? Drück!
+44-pling  [happy] Pling!
+45-bussen-stannar-titta-vems  [curious] Der Bus hält an. Schau mal! Wer wohnt denn da?
+46-farmors-hus  [happy] Die Oma!
+47-pschhh-och-ner-nu  [playful] Pschhh… und runter! Jetzt gehen wir zur Tür.
+48-knacka-pa-knack-knack  [cheerful] Anklopfen! Klopf, klopf.
+49-kan-du-ocksa-knacka  [playful] Klopfst du auch mal?
+50-dar-ar-farmor-hej  [happy] Da ist die Oma! Hallo, Oma!
+51-en-stor-kram-katten  [warm] Eine ganz dicke Umarmung! Die Katze ist da.
+52-hej-da-katten-vi  [warm] Tschüss, liebe Katze! Bis bald! [chuckles]
+41b-ar-det-dags-nu-inte-an  [curious] Ist es jetzt so weit? Noch nicht.

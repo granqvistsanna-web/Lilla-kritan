@@ -1,0 +1,44 @@
+01-en-bok  [warm] A book!
+03-har-kommer-elefanten  [happy] Here comes the elephant! Hi, elephant! Wow, the elephant is big. Such a big animal!
+04-har-kommer-kycklingen  [happy] And here comes the chick! Hi, little chick! Oh, the chick is small. Such a small animal!
+05-ska-vi-leka  [curious] Do you want to play?
+06-ja-det-gor-vi  [happy] Yes, let's play!
+21-aka-rutschkana  [happy] Now the chick wants to go down the slide!
+23-snabbt-eller-langsamt  [curious] The chick went down the slide! Was that fast or slow?
+24-snabbt  [happy] Fast! That was fun!
+24b-en-gang-till  [playful] One more time! Now the chick goes slow. Slow… slow.
+24d-hamtar-elefanten  [happy] The chick runs to get the elephant! Fast, fast, fast!
+25-elefanten-kommer  [playful] And here comes the elephant. Slow… slow.
+26-vill-du-aka  [curious] What's that, elephant? You want a turn too?
+27-for-liten  [surprised] Uh-oh! The elephant is big. The slide is small.
+27b-stor-eller-liten-rutschkana  [curious] The crayon is drawing another slide. Will it be big or small?
+27c-en-stor-rutschkana  [happy] Big! A big slide for the big elephant. Here you go, elephant!
+27d-stor-och-liten-rutschkana  [warm] A big slide and a small slide.
+27e-elefanten-aker  [playful] Down goes the elephant, nice and slow.
+27f-var-det-kul  [happy] Was that fun, elephant?
+27g-tillsammans  [happy] Now they slide together! The chick goes fast. The elephant goes slow.
+31-tva-kompisar  [warm] Big and small. Two friends!
+32-varm-dag  [warm] Ooh, the sun is hot! What a hot day!
+09-flaktar  [playful] The elephant flaps those big ears. Flap, flap!
+10-ar-du-varm  [curious] What's that, little chick? Are you hot?
+11-ritar-till-kycklingen  [curious] The crayon is drawing something for the chick. What will it be?
+12-en-liten-glass  [happy] A small ice cream! Here you go, little chick!
+13-tack-kritan  [happy] Thank you, crayon!
+14-glassen-ar-kall  [surprised] Oh! The ice cream is cold!
+15-brr  [playful] Brr!
+16-varm-eller-kall  [curious] Is the ice cream hot or cold?
+17-kall  [happy] Cold!
+18-vill-du-ocksa  [curious] What's that, elephant? You want ice cream too?
+18b-stor-eller-liten  [curious] The crayon is drawing one more. Will it be big or small?
+18c-en-stor-glass  [happy] Big! A big ice cream for the big elephant.
+18d-stor-och-liten-glass  [warm] A big ice cream and a small ice cream.
+19-mums  [happy] Yum! Cold and yummy.
+20-solen-varm  [warm] The sun is hot. The ice cream is cold.
+33-skuggan  [curious] What's that, little chick? Do you want to rest in the shade?
+34-bra-ide  [happy] Yes, good idea!
+34b-kritan-ritar-nagot  [curious] The crayon is drawing something else. What will it be?
+34c-ett-parasoll  [happy] An umbrella! Now we have some shade.
+35-da-sager-vi-hej-da  [warm] Now let's say bye-bye.
+36-hej-da-sakerna  [warm] Bye-bye, hot sun! Bye-bye, big slide! Bye-bye, small slide!
+37-hej-da-kycklingen  [happy] Bye-bye, little chick!
+38-hej-da-elefanten  [happy] And bye-bye, elephant! See you soon!

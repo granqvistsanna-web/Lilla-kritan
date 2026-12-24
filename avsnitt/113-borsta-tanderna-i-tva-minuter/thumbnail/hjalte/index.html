@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- 113, hjältebilderna till miniatyren: ?b ger B (alla tre), annars A (lejonet nära). Renderas med render.mjs här bredvid.
+     Figurerna ritas av sina egna riggar (v2rigg), med filmens tunna vita kant där den finns i fframes/media/. -->
+<html lang="sv"><meta charset="utf-8">
+<style>body{margin:0;background:#76bdb2} svg{display:block}</style>
+<svg id="bild" xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <filter id="mjuk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+    <radialGradient id="ljus" cx=".68" cy=".42" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0d4a4a" stop-opacity=".16"/></radialGradient>
+  </defs>
+  <g id="rum"></g><g id="figurer"></g><g id="over"></g>
+</svg>
+<script src="/verktyg/blinka.js"></script>
+<script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
+<script src="scen.js"></script>
+</html>

@@ -1,0 +1,48 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-adventsstjarna  [happy] Oh! Ein Adventsstern!
+04-hej-leoparden  [happy] Hallo, kleiner Leopard!
+05-sager-hej  [happy] Der Leopard sagt Hallo!
+06-kvall-jul  [warm] Es ist schon Abend. Und bald ist Weihnachten!
+07-kul-det-ska-bli  [happy] Ooh, da freuen wir uns schon!
+08-gor-i-ordning  [cheerful] Jetzt machen wir uns bettfertig.
+09-tvattar-tassarna  [cheerful] Erst mal Pfoten waschen. Plitsch, platsch!
+10-rena-tassar  [happy] Alles sauber!
+11-pa-pyjamasen  [warm] Und jetzt der Schlafanzug!
+12-var-ar-leoparden  [playful] Huch! Wo ist denn der Leopard?
+13-tittut  [laughs] Kuckuck! Da bist du ja!
+14-ena-armen  [cheerful] Der eine Arm… und der andere Arm!
+15-fin-pyjamas  [happy] So ein schöner Schlafanzug!
+16-stjarnor-en-tva-tre  [happy] Schau mal, Sterne! Eins… zwei… drei!
+17-tycker-du-om-stjarnor  [curious] Magst du Sterne?
+18-borstar-tander  [cheerful] Und jetzt Zähne putzen!
+19-visa-tanderna  [playful] Zeigst du mal deine Zähne?
+20-borsta-rent  [playful] Putz, putz… sauber!
+21-borsta-2  [playful] Putz, putz, putz.
+22-redan-klar  [surprised] Huch! Schon fertig?
+23-lite-till  [playful] Noch nicht ganz! Unten müssen wir auch noch putzen.
+24-sadar-ja  [happy] Ja, genau so! Toll gemacht!
+25-rena-tander  [laughs] Wie die Zähne glänzen!
+26-lite-vatten  [warm] Und jetzt noch ein Schluck Wasser.
+27-mmm-gott  [happy sigh] Ahh… das tut gut!
+28-ar-du-trott  [warm] Na, bist du jetzt müde?
+29-lagga-oss  [cheerful] Dann ab ins Bett!
+30-nallen  [warm] Schau mal, der Teddy! Der hat ja eine Weihnachtsmütze auf! Wie süß!
+31-det-snoar  [curious] Oh, draußen schneit es! So viel Schnee!
+32-upp-i-sangen  [cheerful] Hopp! Rein ins Bett!
+33-kramar-nallen  [happy sigh] Den Teddy ganz fest drücken. Schön kuschelig!
+34-slacker-ljusen  [warm] Jetzt machen wir die Lichter aus.
+35-vill-inte-slacka  [chuckles] Och. Die Weihnachtskerzen sollen anbleiben?
+36-julljusen-fina  [warm] Die Kerzen sind aber auch schön!
+37-vad-gor-vi  [curious] Hm… was machen wir denn da?
+38-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+39-en-stjarna-lysa  [happy] Ein Stern! Der darf die ganze Nacht leuchten.
+40-blir-glad  [happy] Oh, wie sich der Leopard freut!
+41-varsagod  [warm] Bitte schön, kleiner Leopard.
+42-tack-kritan  [happy] Danke, lieber Malstift!
+43-blasa-ut-ljusen  [playful] Und jetzt die Kerzen auspusten. Fff!
+44-god-natt  [warm] Gute Nacht, Teddy. Gute Nacht, Schnee.
+45-stjarnan-lyser  [warm] Und der Stern leuchtet so schön.
+46-sa-trott  [warm] So müde, kleiner Leopard.
+47-god-natt-leoparden  [warm] Gute Nacht, kleiner Leopard! Gute Nacht, Teddy!
+48-hej-da-vi-ses  [warm] Schlaf schön! Bis bald!

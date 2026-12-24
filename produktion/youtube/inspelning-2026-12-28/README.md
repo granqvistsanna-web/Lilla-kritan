@@ -1,32 +1,43 @@
 # Inspelning den 28 december (spår B)
 
 ElevenLabs-kontot är tomt till **28 dec ca 16.07**. Sanna 24/12: *"Wait until the 28th"*. Nio manus är godkända men inte inspelade: sex ur *"Record the 11"* och 092 på tre språk (*"approve the 092 scripts"*, 24/12).
-Titlarna är förslag, inte godkända. Ingen modersmålstalare har granskat språket.
+Titlarna är godkända av Sanna 24/12 (listan i `sprakkontroller-2026-12-24-b.md`). Ingen modersmålstalare har granskat språket.
 
-| Film | Repliker | Tecken ca | Röst |
-|---|---|---|---|
-| 091 pl | 37 | 1 535 | Julia |
-| 078 de | 63 | 2 852 | Mama |
-| 078 pl | 63 | 2 471 | Julia |
-| 098 de | 28 | 1 118 | Mama |
-| 098 pl | 28 | 1 030 | Julia |
-| 058 de | 65 | 2 535 | Mama |
-| 092 en | 75 | 2 674 | Shanny |
-| 092 de | 75 | 2 793 | Mama |
-| 092 pl | 75 | 2 472 | Julia |
+## Teckenbudget (omräknad natten till 25/12)
 
-Summa ca 19 500 tecken. Taket för böckerna den 28:e är 19 900 (höjt från 16 900 för 092), så det finns ca 400 kvar till omtagningarna i avsnitt 3. De fem raderna i tre tagningar är ca 700 tecken utan grannrader: gör en tagning först och fler bara om den mäter fel. Räcker inte taket: fråga huvudsessionen. Spår B hade använt 10 011 före 24/12.
+Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räknas med), mätt ur manusen som de står nu. De tidigare talen (ca 19 500) var uppskattade utan radbrytningarna.
 
-## 1. Spela in och dela (alla nio)
+| Ordning | Film | Repliker | Tecken | Röst |
+|---|---|---|---|---|
+| 1 | **omtagningar** 099 de (2 rader) och 103 de (3 rader), tre tagningar | 5 × 3 | 714 | Mama |
+| 2 | 091 pl | 37 | 1 493 | Julia |
+| 3 | 078 de | 63 | 2 858 | Mama |
+| 4 | 078 pl | 63 | 2 411 | Julia |
+| 5 | 098 de | 28 | 1 133 | Mama |
+| 6 | 058 de | 65 | 2 573 | Mama |
+| 7 | 092 en | 75 | 2 822 | Shanny |
+| 8 | 092 de | 75 | 2 941 | Mama |
+| 9 | 092 pl | 75 | 2 620 | Julia |
+| | **Summa som ryms** | | **19 565** | |
+| – | 098 pl, **ryms inte** | 28 | 1 004 | Julia |
 
-`spela-in.sh` hoppar över tagningar som redan finns, så den tar bara de nio, 092 sist (`namn.sh` har ordningen och rösterna). `dela.sh` delar vid pauserna och lägger varje replik på −3 dBFS.
+- **Taket är 19 900.** Allt på listan blir 20 569, alltså 669 för mycket. Omtagningarna går först, för de gör två nästan färdiga filmer klara (099 de och 103 de). **098 pl står över**: den är minst och påverkar ingen annan film. `spela-in.sh` hoppar över den av sig själv.
+- **Kvar att göra om nya rader i:** 335 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
+- **Fråga till Sanna:** får taket för böckerna höjas till 20 600, så att 098 pl kommer med? De godkända 45 000 räcker: 10 011 använda + 12 727 (spår C) + 20 569 = 43 307. Vid ja: `MED_098PL=1 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh`.
+- Kontrollera kontots kvot före första raden. Spår B hade använt 10 011 före 24/12.
+
+## 1. Spela in och dela
+
+Omtagningarna först (kommandot står i avsnitt 3), sedan de åtta filmerna.
+
+`spela-in.sh` hoppar över tagningar som redan finns, så den tar bara de åtta, 092 sist (`namn.sh` har ordningen och rösterna). `dela.sh` delar vid pauserna och lägger varje replik på −3 dBFS.
 
 ```bash
 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh
 ```
 
 ```bash
-bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "098 pl" "058 de" "092 en" "092 de" "092 pl"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
+bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "058 de" "092 en" "092 de" "092 pl"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
 ```
 
 Delningen jämför varje fil med sin manusrad och säger till när ett ord ligger i fel fil. Kör jämförelsen en gång till på varje färdig mapp, även efter omtagningar, och rätta innan något renderas (session A hittade felet i tre av fyra polska böcker 24/12, och `qa-uttal.py` visade det inte tydligt):
@@ -64,7 +75,7 @@ Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper or
 5. Stillbilder, push, molnet, `satt-ihop.sh --de`.
 
 **092 en, de och pl** (2D i fframes, renderas lokalt; molnet kan inte rendera den). Växeln är skriven 24/12: `storyboard/rader.mjs`, `fframes/hamta.mjs --sprak`, `fframes/src` (`--sprak`) och `film/satt-ihop.sh --en/--de/--pl`. **Byggt och provat 24/12:** svenskans ljud är identiskt med det i filmen (md5), och provbilder med `--sprak de` och uppskattade tider ritar kulorna och ringarna rätt. Längder med uppskattade repliker: ca 404 s (en), 409 s (de) och 388 s (pl) mot svenska 383 s, inga krockar mellan repliker. Bilden har ingen text utom introts titel.
-Intronen per språk ligger i `intro/intro-v2-<l>.mp4` (8,7 s, instrumentala; i det korta på 5,5 s hinner titeln inte skrivas klart före svepet). Titlarna är förslag: *Learn Colors with Crayon Surprises*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. Byts en titel: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" $PWD/avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --jingel c2`.
+Intronen per språk ligger i `intro/intro-v2-<l>.mp4` (8,7 s, instrumentala; i det korta på 5,5 s hinner titeln inte skrivas klart före svepet). Titlarna är: *Learn Colors with Crayon Surprises*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. Byts en titel: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" $PWD/avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --jingel c2`.
 När rösten finns, per språk (`<l>` = en, de, pl):
 1. `node verktyg/rostdata.mjs avsnitt/092-kritan-overraskar-med-farger --sprak <l> --mapp kritan-overraskar-med-farger`. Den listar `../hmm-1…7` som utan replik, det är rätt: de delade hmm i `roster/<l>/` används.
 2. `ORDTID` i `storyboard/rader.mjs` (nu `null`, hamta.mjs stoppar tills de finns), sekunder in i ljudfilen: `kula` = när första och andra kulan sägs i 38 (*scoop, scoop*; *Kugel, Kugel*; *kulkę, kulkę*), `ring` = två och tre i 43 (*Two, Three*; *Zwei, Drei*; *Dwa, Trzy*).
@@ -82,12 +93,26 @@ Alla: `qa-film.sh` och `qa-uttal.py --sprak <l>` på filmen, svenska filmens md5
 - Inget läggs på YouTube.
 
 ```bash
-python3 verktyg/feedback.py video NNN-de <film> --namn "NNN <titel> (tyska)" --status pagar --not "Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande."
+python3 verktyg/feedback.py video NNN-de <film> --namn "NNN <titel> (tyska)" --status pagar --not "Språket är kollat av maskin, inte av en tysktalande."
 ```
 
 ## 3. Omtagningar i det som redan är inspelat
 
-En film som behöver en omtagning laddas inte upp förrän den är gjord. Tre tagningar per rad, i samma tagning som grannraderna, sedan `qa-uttal.py` på de nya filerna.
+En film som behöver en omtagning laddas inte upp förrän den är gjord. Tre tagningar per rad, med grannraderna som sammanhang (de skickas som text och ska inte räknas som tecken; kontrollera kvoten efter första körningen):
+
+```bash
+bash produktion/youtube/inspelning-2026-12-28/omtagning.sh
+```
+
+De nya filerna hamnar i `produktion/ljud-original/roster/<mapp>/omtag-1`, `-2` och `-3`. Röstmappen rörs inte. Jämför dem med `qa-uttal.py` på en lista (`ljudfil<tab>text` per rad), välj den tagning som mäter bäst för varje rad, flytta den gamla filen till `aldre/` i originalmappen och lägg den nya i `assets/ljud/roster/<mapp>/` med samma namn. Mäter alla tre lika fel som förut: byt orden enligt tabellen i stället för att spela in igen.
+
+| Film | Rad | Tecken × 3 |
+|---|---|---|
+| 099 de | 03-ritar-nagot-runt | 174 |
+| 099 de | 32-hej-da-lila-dinon | 111 |
+| 103 de | 22a-ritar-nagot | 153 |
+| 103 de | 22b-en-radio | 117 |
+| 103 de | 38-gommer-sig-bakom | 159 |
 
 | Film | Rad | Text | Varför |
 |---|---|---|---|

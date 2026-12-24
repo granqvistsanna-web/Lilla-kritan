@@ -1,0 +1,54 @@
+01-kritan-ritar  [warm] O, jest kredka!
+02-vad-blir-det  [curious] Hmm… co to będzie?
+03-en-potta  [happy] Och! Nocniczek!
+04-hej-hunden  [happy] Cześć, piesku!
+05-fin-tomteluva  [happy] Och, jaka ładna czapka Mikołaja!
+06-vad-du-leker  [laughs] Ale się bawisz!
+07-under-pallen  [chuckles] Ha, ha! Piłka wpadła pod stołeczek.
+08-ar-du-torstig  [warm] Uff! Chce ci się pić, piesku?
+09-glas-vatten  [cheerful] Proszę, szklanka wody. Łyk, łyk… i nie ma!
+10-mer-vatten  [warm] Chcesz jeszcze wody?
+11-vad-ritar-kritan  [curious] A co teraz rysuje kredka?
+12-mer-vatten-svar  [happy] Więcej wody!
+13-klunk-2  [happy] Łyk, łyk… i nie ma!
+14-annu-mer  [playful] I jeszcze trochę?
+15-kritan-ritar-vatten  [happy] Kredka znowu rysuje wodę!
+16-klunk-3  [happy] Łyk, łyk… i nie ma!
+17-sa-mycket-vatten  [laughs] Ojej, ile wody!
+18-vad-gor-du  [surprised] Oj! Co robisz, piesku?
+19-behover-du-kissa  [warm] Aha! Chce ci się siusiu?
+20-till-badrummet  [cheerful] Chodź, idziemy do łazienki!
+21-var-ar-pottan  [curious] Hmm… gdzie jest nocniczek? Nie ma nocniczka!
+22-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
+23-en-potta  [happy] Nocniczek! Proszę, piesku.
+24-tack-kritan  [happy] Dziękujemy, kredko!
+25-snabbt-snabbt  [cheerful] Szybko, szybko! Siadamy na nocniczek!
+26-ahh  [happy sigh] Aaach!
+27-vad-bra-pottan  [happy] Hura! Siusiu w nocniczku!
+28-bra-hunden  [warm] Brawo, piesku!
+29-inget-papper  [curious] Teraz się wycieramy. Ojej! Nie ma papieru!
+30-kritan-ritar-igen  [curious] O, kredka znowu rysuje!
+31-en-toarulle  [happy] Rolka papieru! Proszę.
+32-tack-kritan-2  [warm] Dziękujemy, kredko!
+33-rullen-rullar  [surprised] Ojej! Rolka się odturlała!
+34-var-ar-rullen  [curious] Hmm… gdzie jest rolka?
+35-kan-du-hjalpa  [warm] Pomożesz pieskowi? Widzisz rolkę?
+36-ja-dar  [happy] Jest! Tam!
+37-ett-papper  [cheerful] Kawałek papieru.
+38-torka-torka  [happy] Wycieramy, wycieramy… gotowe!
+39-plopp  [playful] A papier do nocniczka. Pyk!
+40-vet-du-vad  [warm] A wiesz, co teraz robimy?
+41-tvatta-handerna  [happy] Myjemy łapki!
+42-upp-pa-pallen  [cheerful] Wchodzimy na schodki. Odkręcamy wodę!
+43-gnugga-1  [happy] Myju, myju… czysta!
+44-gnugga-2  [happy] Myju, myju… czysta!
+45-skum-pa-nosen  [laughs] Ha, ha! Piana na nosku! Myju, myju… czysty!
+46-torka-handduken  [warm] Teraz ręcznik. Szur, szur!
+47-klappa-handerna  [happy] Brawo, piesku! Zaklaszczemy w łapki?
+48-leka-igen  [cheerful] Chodź! Pobawimy się jeszcze!
+49-dar-ar-bollen  [happy] O, tu jest piłka!
+50-hopp  [playful] Hop!
+51-det-snoar  [happy] Zobacz! Pada śnieg!
+52-dansar  [laughs] A teraz piesek tańczy!
+53-hej-da-god-jul  [happy] Pa, pa, piesku! Wesołych Świąt!
+54-vi-ses-snart  [warm] Do zobaczenia! [chuckles]
