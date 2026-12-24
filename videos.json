@@ -23275,5 +23275,36 @@
   "file": "avsnitt/114-kaninens-dag/rorelser/rorelser-prov.mp4",
   "status": "granska",
   "name": "114 Kaninens dag · rörelserna"
+ },
+ "dinoland-dal-vinklar": {
+  "stills": [
+   {
+    "label": "Skogen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-vinklar-1224-2151-1.jpg"
+   },
+   {
+    "label": "Stora ängen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-vinklar-1224-2151-2.jpg"
+   },
+   {
+    "label": "Dammen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-vinklar-1224-2151-3.jpg"
+   },
+   {
+    "label": "Klippan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-vinklar-1224-2151-4.jpg"
+   },
+   {
+    "label": "Jättarnas stig",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-vinklar-1224-2151-5.jpg"
+   },
+   {
+    "label": "Stenbacken",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-vinklar-1224-2151-6.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 21:51",
+  "status": "granska",
+  "name": "Dinoland: varje plats ur åtta kameralägen"
  }
 }
