@@ -1,14 +1,6 @@
 {
- "at": 1798125937,
+ "at": 1798125975,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798123237,
-   "start": 1798123237,
-   "slut": 1798123552,
-   "kod": 0
-  },
   {
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798125560,
-   "start": 1798125937
+   "start": 1798125937,
+   "slut": 1798125974,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-b-recept-3/abc-b-recept-3-en.mp4",
