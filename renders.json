@@ -1,5 +1,5 @@
 {
- "at": 1798083314,
+ "at": 1798083415,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798081981,
    "start": 1798082987,
    "slut": 1798083011,
-   "kod": 0
-  },
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798082757,
-   "start": 1798082967,
-   "slut": 1798082980,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "avsnitt/056-raven-gar-och-lagger-sig",
    "vad": "render",
    "koad": 1798083251,
-   "start": 1798083281
+   "start": 1798083281,
+   "slut": 1798083415,
+   "kod": 0
   },
   {
    "text": "w2.py",
