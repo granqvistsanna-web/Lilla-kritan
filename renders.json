@@ -1,5 +1,5 @@
 {
- "at": 1798079508,
+ "at": 1798079572,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -7,14 +7,6 @@
    "koad": 1798077866,
    "start": 1798078977,
    "slut": 1798079051,
-   "kod": 0
-  },
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798077993,
-   "start": 1798078099,
-   "slut": 1798078214,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig",
    "vad": "render",
    "koad": 1798079459,
-   "start": 1798079459
+   "start": 1798079459,
+   "slut": 1798079571,
+   "kod": 0
   },
   {
    "text": "koll.sh",
