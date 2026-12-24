@@ -1,0 +1,51 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+04-hej-kaninen  [happy] Hallo, kleiner Hase!
+05-dar-ar-doktorn  [cheerful] Schau mal, da ist die Ärztin! Hallo, Frau Doktor!
+06-hos-doktorn  [warm] Heute bist du bei der Ärztin, stimmt's?
+07-lite-osaker  [warm] Och. Ein bisschen schüchtern?
+08-vaxer-och-mar-bra  [warm] Die Ärztin schaut nur mal, wie groß und stark du schon bist.
+09-vad-gor-vi  [curious] Hm… was machen wir denn da?
+10-kritan-ritar-nagot  [happy] Schau mal, der Malstift malt was!
+12-saga-tack  [happy] Danke, lieber Malstift!
+13-tack  [warm] Ooh, ganz fest drücken!
+15-upp-pa-britsen  [cheerful] Rauf auf die Liege! Hopp… und hopp!
+16-ett-stetoskop  [curious] Schau mal, das Stethoskop! Damit horcht die Ärztin an deinem Bauch.
+18-nu-kaninen-lyssna  [happy] Jetzt der Hase. Horch, horch… bumm, bumm!
+19-horde-magen  [cheerful] Prima! Die Ärztin hat deinen Bauch abgehört.
+20-var-ar-magen  [warm] Wo ist denn dein Bauch?
+21-dar-magen  [happy] Da ist er ja!
+22-en-lampa  [curious] Und hier ist eine kleine Lampe. Damit schauen wir in die Ohren.
+24-nu-kaninen-titta  [happy] Jetzt der Hase. So lange Ohren! Schauen, schauen… alles prima!
+25-oret-ramlade  [surprised] Huch! Da klappt das Ohr runter!
+26-upp-igen  [laughs] Haha! Und wieder hoch!
+27-var-ar-oronen  [warm] Und wo sind deine Ohren?
+28-dar-oronen  [happy] Da sind sie ja!
+29-titta-i-munnen  [cheerful] Jetzt schauen wir in den Mund!
+31-nu-kaninen-gapa  [happy] Jetzt der Hase. Mund auf… aaah!
+32-kan-du-gapa  [cheerful] Super! Machst du auch mal den Mund auf?
+33-aaa  [playful] Aaah!
+37-bakom-pallen  [happy] Da ist er ja! Hinter dem Hocker!
+39-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was.
+40-en-stjarna  [happy] Ein Stern! Ein Aufkleber!
+41-till-kaninen  [happy] Einer für den Hasen.
+43-nu-ar-det-klart  [warm] Toll gemacht, kleiner Hase! Fertig!
+44-tack-till-doktorn  [warm] Danke, Frau Doktor!
+45-tack-doktorn  [chuckles] Nick, nick!
+46-hejda-doktorn  [happy] Tschüss, Frau Doktor!
+48-vi-ses-snart  [warm] Bis bald! [chuckles]
+49-ett-stetoskop  [happy] Ein Stethoskop! Zum Horchen!
+50-en-leopard  [happy] Ein Leopard zum Kuscheln! Bitte schön, kleiner Hase.
+51-leoparden-ar-med  [happy sigh] Der Leopard ist mit dabei. Gleich viel besser!
+52-forst-leoparden-lyssna  [happy] Erst mal der Leopard. Horch, horch… bumm, bumm!
+53-forst-leoparden-titta  [happy] Erst mal der Leopard. Schauen, schauen… alles prima!
+54-leoparden-kan-inte-gapa  [chuckles] Erst mal der Leopard. Mund auf… oh! Der geht ja gar nicht auf!
+55-var-ar-leoparden  [surprised] Oje! Wo ist denn der Leopard?
+56-vet-inte-leoparden  [curious] Hm… wo ist er nur hin?
+57-kan-du-hjalpa-leoparden  [warm] Hilfst du dem Hasen? Siehst du den Leoparden?
+58-dar-ar-du-leoparden  [happy] Da bist du ja, kleiner Leopard!
+59-till-leoparden  [laughs] Und einer für den Leoparden!
+60-hejda-kaninen-leoparden  [happy] Tschüss, kleiner Hase! Tschüss, Leopard!
+61-lite-kallt  [surprised] Ooh! Ein bisschen kalt?
+62-det-kittlas  [laughs] Und das kitzelt! Haha!
+63-vad-duktig  [warm] Das machst du ganz toll, kleiner Hase!
