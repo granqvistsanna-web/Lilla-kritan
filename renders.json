@@ -1,5 +1,5 @@
 {
- "at": 1798118618,
+ "at": 1798118620,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -67,14 +67,6 @@
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
    "koad": 1798115665
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-en.mp4",
-   "vad": "render",
-   "koad": 1798115805,
-   "start": 1798115805,
-   "slut": 1798116373,
-   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
@@ -177,7 +169,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118235,
-   "start": 1798118536
+   "start": 1798118536,
+   "slut": 1798118619,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -222,6 +216,12 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798118618
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/prov.sh",
+   "vad": "render",
+   "koad": 1798118619,
+   "start": 1798118619
   }
  ]
 }
