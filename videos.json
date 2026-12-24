@@ -18690,10 +18690,10 @@
  "098": {
   "name": "098 Traktorn drar loss vagnen",
   "status": "klar",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/098-1224-0415.mp4",
-  "duration": 133.3,
-  "rendered": "2026-12-24 04:15 (slutrendering 1920×1080 ur molnet 24/12, samma scen som den godkända förhandsvisningen)",
-  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/098-1224-1328.mp4",
+  "duration": 140.0,
+  "rendered": "2026-12-24 13:29 (nytt: prenumerera-kort, bokens musik i början och slutet, ljudnivån. Bilden är densamma)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098.mp4",
   "approved": 1797623056575,
   "final": false
  },
