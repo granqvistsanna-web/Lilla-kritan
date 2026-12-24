@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Feedbacksidan (feedback/index.html) från terminalen. Data: feedback.json och videos.json på grenen `data`,
-media: releasen `forhandsvisningar-2` (den första, `forhandsvisningar`, blev full 2026-12-13: högst 1 000 filer per release). Kräver gh (inloggad) och ffmpeg.
+media: releasen `forhandsvisningar-3` (`forhandsvisningar` blev full 2026-12-13 och `forhandsvisningar-2` 2026-12-24: högst 1 000 filer per release). Kräver gh (inloggad) och ffmpeg.
 
   python3 verktyg/feedback.py lista [EP]            öppen feedback (alla, eller ett avsnitt)
   python3 verktyg/feedback.py fixad ID [ID ...]     bocka av efter en fix
@@ -17,7 +17,7 @@ import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "granqvistsanna-web/Lilla-kritan"
-RELEASE = "forhandsvisningar-2"
+RELEASE = "forhandsvisningar-3"
 REL = f"https://github.com/{REPO}/releases/download/{RELEASE}/"
 
 
@@ -158,7 +158,7 @@ def manus_abc(nr):
 
 
 def cmd_manus(a):
-    sprak = "de" if a.ep.endswith("-de") else "en"   # 066-de: de/rost.txt bredvid svenskan
+    sprak = a.ep[-2:] if a.ep.endswith(("-de", "-pl")) else "en"   # 066-de: de/rost.txt bredvid svenskan
     nr = a.ep.removesuffix("-" + sprak)
     if nr.startswith("ABC-"):
         manus = manus_abc(nr)

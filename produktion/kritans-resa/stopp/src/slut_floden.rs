@@ -50,11 +50,13 @@ const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 850.;
 /// riggarnas höjd (m)
 const HOJD: [f64; 4] = [0.42, 0.27, 0.17, 0.26];
-/// flodhästens vattenlinje i riggen, och strandkanten i bakgrundsbilden (bildens px när kameran står i K0)
-const LINJE: f64 = 815.;
+/// flodhästens vattenlinje i riggen och px ovanför strandkanten (återblicken), och strandkanten i bakgrundsbilden (bildens px när kameran står i K0)
+const LINJE_VAG: [f64; 2] = [775., 36.];
+/// i hejdå-bilden ligger den djupare och längre ut: som LINJE_VAG
+const LINJE_HEL: [f64; 2] = [760., 78.];
 const STRAND: f64 = 686.;
 /// vid vassen: djuren från bussen (m), och vassens knippen: x, höjd, spegelvänd
-const VID: [f64; 4] = [0.4, 0.9, -0.49, 0.];
+const VID: [f64; 4] = [0.4, 0.9, -0.42, 0.];
 const VASS_X: [(f64, f64, bool); 4] = [(0.58, 0.5, false), (0.68, 0.56, true), (0.5, 0.46, true), (0.76, 0.47, false)];
 /// flodhästens x i bild i hejdå-bilden (den ligger i floden, som är i bakgrunden)
 const FLOD_X: f64 = 400.;
@@ -65,7 +67,7 @@ const VASS: (&str, f64) = ("flod-vass.png", 704. / 1193.);
 const TUVA: (&str, f64) = ("flod-vassliten.png", 170. / 288.);
 const LERA: (&str, f64) = ("flod-lerpol.png", 760. / 270.);
 const ON: (&str, f64) = ("flod-o.png", 460. / 294.);
-const LANGT: [((&str, f64), f64, f64); 4] = [(TRAD, -0.55, 0.5), (BUSKE, 0.35, 0.14), (TRAD, 1.75, 0.52), (BUSKE, 4.0, 0.15)];
+const LANGT: [((&str, f64), f64, f64); 4] = [(TRAD, -0.55, 0.5), (BUSKE, 0.35, 0.14), (TRAD, 1.75, 0.52), (BUSKE, 3.8, 0.15)];
 
 fn buss_x(t: f64) -> f64 {
     let d = T_STOPP - T_BROMS; let u = ((t - T_BROMS) / d).clamp(0., 1.);
@@ -148,13 +150,13 @@ impl SlutFloden {
         fframes::svgr!(<g transform={tr}>{self.djur[i].fl_fri(Lage2 { bl: 1. - blink(t, &blinkar), gul }, &p, ctx)}</g>)
     }
     /// flodhästen i floden: klippt vid en vågig vattenlinje, med ringar
-    fn i_floden<'a>(&self, t: f64, k: Vec3, x: f64, m: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    fn i_floden<'a>(&self, t: f64, k: Vec3, x: f64, m: f64, [linje_y, ut]: [f64; 2], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         if !(-450. ..2370.).contains(&x) { return Svgr::empty(); }
-        let y0 = self.strand(k) - 12.; let s = m * HOJD[3] / FLODHASTEN.rigg_h; let b = 1000. * s;
+        let y0 = self.strand(k) - ut; let s = m * HOJD[3] / FLODHASTEN.rigg_h; let b = 1000. * s;
         let linje: String = (0..=40).map(|i| { let xx = x - b + b * i as f64 / 20.; format!("{}{xx:.1} {:.1}", if i == 0 { "M" } else { " L" }, y0 + 2.2 * (xx / 58. + 1.6 * t).sin() + 1.2 * (xx / 25. - 1.1 * t).sin()) }).collect();
         let r: Vec<Svgr<'a>> = (0..3).map(|j| { let u = (t / 3.4 + j as f64 / 3.).fract(); let rx = 620. * s * (0.85 + 0.35 * u); fframes::svgr!(<ellipse cx={x} cy={y0 + 4.} rx={rx} ry={rx * 0.05} fill="none" stroke="#DDE8C6" stroke-width="3" opacity={0.6 * (PI * u).sin()} />) }).collect();
         fframes::svgr!(<g><clipPath id="ytan-slut"><path d={format!("{linje} L{:.1} -900 L{:.1} -900 Z", x + b, x - b)} /></clipPath>{r}
-            <g clip-path="url(#ytan-slut)">{self.djuret(3, t, x, y0 + (FLODHASTEN.fot[1] - LINJE) * s + 2.5 * (TAU * t / 3.4).sin(), m, 0., ctx)}</g></g>)
+            <g clip-path="url(#ytan-slut)">{self.djuret(3, t, x, y0 + (FLODHASTEN.fot[1] - linje_y) * s + 2.5 * (TAU * t / 3.4).sin(), m, 0., ctx)}</g></g>)
     }
     /// återblickens djur och saker, i ordningen de passerar
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -164,16 +166,16 @@ impl SlutFloden {
         let vass = { let (x, y, m) = p(5); let u = t - ORD[5]; let v = 1.2 * (TAU * t / 3.2).sin() + if u > 0. { 5. * (-0.9 * u).exp() * (TAU * u / 1.3).sin() } else { 0. }; self.bild_ord(5, t, VASS, x, y, 0.42 * m, v, ctx) };
         // ön ligger i floden
         let on = { let (x, _, m) = p(6); self.bild_ord(6, t, ON, x, self.strand(k) - 6., 0.21 * m, 0., ctx) };
-        fframes::svgr!(<g>{on}{self.i_floden(t, k, p(3).0, p(3).2, ctx)}{djur}{lera}{vass}</g>)
+        fframes::svgr!(<g>{on}{self.i_floden(t, k, p(3).0, p(3).2, LINJE_VAG, ctx)}{djur}{lera}{vass}</g>)
     }
-    /// vid den höga vassen: strutsen och noshörningen på stranden redan när bussen stannar, i hejdå-bilden också krokodilen i strandkanten och flodhästen i floden
+    /// vid den höga vassen: strutsen på stranden redan när bussen stannar, i hejdå-bilden också noshörningen (får inte plats hel innan), krokodilen i strandkanten och flodhästen i floden
     fn vassen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT);
         if self.plats(k, xb + VASS_X[2].0, Z).0 > 2300. { return Svgr::empty(); }
         let ny: Vec<Svgr<'a>> = VASS_X.iter().enumerate().map(|(i, &(x, h, v))| { let (sx, sy, m) = self.plats(k, xb + x, Z - 0.06); self.bild(VASS, sx, sy, h * m, 1., v, 0.9 * (TAU * t / 3.3 + 1.7 * i as f64).sin(), ctx) }).collect();
         let st = |i: usize, ligg: f64| { let (x, y, m) = self.plats(k, xb + VID[i], if i == 2 { 0.1 } else { Z }); self.djuret(i, t, x, y, m, ligg, ctx) };
-        let samlade = if t >= K_HEL { let (_, _, m) = self.plats(k, xb, Z); fframes::svgr!(<g>{self.i_floden(t, k, FLOD_X, m, ctx)}{st(2, 1.)}</g>) } else { Svgr::empty() };
-        fframes::svgr!(<g>{samlade}{ny}{st(1, 0.)}{st(0, 0.)}</g>)
+        let samlade = if t >= K_HEL { let (_, _, m) = self.plats(k, xb, Z); fframes::svgr!(<g>{self.i_floden(t, k, FLOD_X, m, LINJE_HEL, ctx)}{st(2, 1.)}</g>) } else { Svgr::empty() };
+        fframes::svgr!(<g>{samlade}{ny}{if t >= K_HEL { st(1, 0.) } else { Svgr::empty() }}{st(0, 0.)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-flod.py) och ljudet (ljud/bygg-flod.py)

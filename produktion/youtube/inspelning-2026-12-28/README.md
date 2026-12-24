@@ -1,7 +1,7 @@
 # Inspelning den 28 december (spår B)
 
-ElevenLabs-kontot är tomt till **28 dec ca 16.07**. Sanna 24/12: *"Wait until the 28th"*. Sex manus är godkända (*"Record the 11"*) men inte inspelade.
-**092 är inte godkänt** och spelas inte in. Titlarna är förslag, inte godkända. Ingen modersmålstalare har granskat språket.
+ElevenLabs-kontot är tomt till **28 dec ca 16.07**. Sanna 24/12: *"Wait until the 28th"*. Nio manus är godkända men inte inspelade: sex ur *"Record the 11"* och 092 på tre språk (*"approve the 092 scripts"*, 24/12).
+Titlarna är förslag, inte godkända. Ingen modersmålstalare har granskat språket.
 
 | Film | Repliker | Tecken ca | Röst |
 |---|---|---|---|
@@ -11,22 +11,25 @@ ElevenLabs-kontot är tomt till **28 dec ca 16.07**. Sanna 24/12: *"Wait until t
 | 098 de | 28 | 1 118 | Mama |
 | 098 pl | 28 | 1 030 | Julia |
 | 058 de | 65 | 2 535 | Mama |
+| 092 en | 75 | 2 674 | Shanny |
+| 092 de | 75 | 2 793 | Mama |
+| 092 pl | 75 | 2 472 | Julia |
 
-Summa ca 11 500 tecken. Spår B har använt 10 011 av taket 27 000.
+Summa ca 19 500 tecken. Taket för böckerna den 28:e är 19 900 (höjt från 16 900 för 092), så det finns ca 400 kvar till omtagningarna i avsnitt 3. De fem raderna i tre tagningar är ca 700 tecken utan grannrader: gör en tagning först och fler bara om den mäter fel. Räcker inte taket: fråga huvudsessionen. Spår B hade använt 10 011 före 24/12.
 
-## 1. Spela in och dela (alla sex)
+## 1. Spela in och dela (alla nio)
 
-`spela-in.sh` hoppar över tagningar som redan finns, så den tar bara de sex. `dela.sh` delar vid pauserna och lägger varje replik på −3 dBFS.
+`spela-in.sh` hoppar över tagningar som redan finns, så den tar bara de nio, 092 sist (`namn.sh` har ordningen och rösterna). `dela.sh` delar vid pauserna och lägger varje replik på −3 dBFS.
 
 ```bash
 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh
 ```
 
 ```bash
-bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "098 pl" "058 de"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
+bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "098 pl" "058 de" "092 en" "092 de" "092 pl"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
 ```
 
-Sedan `qa-uttal.py` på varje röstmapp (tyska: skillen `tysk-ljudkoll`). Lyssna extra på: *Psst* och *Ciii* (078: 44a), *pyr, pyr, pyr* (098 pl: 09).
+Sedan `qa-uttal.py` på varje röstmapp (tyska: skillen `tysk-ljudkoll`). Lyssna extra på: *Psst* och *Ciii* (078: 44a), *pyr, pyr, pyr* (098 pl: 09), *Orange!* (092 de: 30, ska låta som färgen).
 
 ## 2. Kvar per film när rösten finns
 
@@ -54,6 +57,18 @@ Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper or
 4. Introt med pandan är renderat 24/12: `produktion/youtube/bilderbok-intro/intro-de-pandan-pim.mp4` (5,2 s, som de andra tyska; filmen ligger lokalt, inte i git).
 5. Stillbilder, push, molnet, `satt-ihop.sh --de`.
 
+**092 en, de och pl** (2D i fframes, renderas lokalt; molnet kan inte rendera den). Växeln är skriven 24/12: `storyboard/rader.mjs`, `fframes/hamta.mjs --sprak`, `fframes/src` (`--sprak`) och `film/satt-ihop.sh --en/--de/--pl`. **Rust-koden är inte byggd**, det väntar på en tur från förvaltarsessionen. Tiderna är provade i node med uppskattade längder: ca 404 s (en), 409 s (de) och 388 s (pl) mot svenska 383 s, inga krockar mellan repliker. Bilden har ingen text utom introts titel.
+Före den 28:e, när turen kommer (behöver ingen röst):
+- I `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo build --release`. Rendera sedan svenskans ljud till en fil utanför repot (`cargo run --release -- audio render -o …`) och jämför md5 med `scener/rummet/rummet-effekter.wav`: växeln ska inte ändra svenskan.
+- Introt per språk: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --kort` (5,5 s, instrumentalt). Titlarna är förslag: *Learn Colors with Crayon Surprises*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. De är längre än den svenska: titta på en stillbild så att de får plats.
+När rösten finns, per språk (`<l>` = en, de, pl):
+1. `node verktyg/rostdata.mjs avsnitt/092-kritan-overraskar-med-farger --sprak <l> --mapp kritan-overraskar-med-farger`. Den listar `../hmm-1…7` som utan replik, det är rätt: de delade hmm i `roster/<l>/` används.
+2. `ORDTID` i `storyboard/rader.mjs` (nu `null`, hamta.mjs stoppar tills de finns), sekunder in i ljudfilen: `kula` = när första och andra kulan sägs i 38 (*scoop, scoop*; *Kugel, Kugel*; *kulkę, kulkę*), `ring` = två och tre i 43 (*Two, Three*; *Zwei, Drei*; *Dwa, Trzy*).
+3. `node avsnitt/092-kritan-overraskar-med-farger/fframes/hamta.mjs --sprak <l>` skriver `data/rader-<l>.json`. `data/rader.json` ska ha md5 `0539b2cee7de3775e0927641dcd85c0b`.
+4. I `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo run --release -- --sprak <l> render -o ../scener/rummet/rummet-<l>.mp4`, sedan `… -- --sprak <l> audio render -o ../scener/rummet/rummet-<l>-effekter.wav`. Ett språk i taget: ljudmappen i tmp är gemensam.
+5. `bash verktyg/rendera-plats.sh bash avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --<l>`. Slutar med prenumerera-kortet: kaninoutrot säger "lilla kritan" och finns bara på svenska.
+Titta extra på: kulorna (38) och ringarna (43) mot orden, grodan (20, 22) och *Mmm* efter moroten (32). Kaninens *hej*, *tack* och *hejdå* är bytta mot språkets läten eller läten utan ord. På polska finns inget *hej*, där ligger det svenska kvar (*hej* är samma ord på polska).
+
 Alla: `qa-film.sh` och `qa-uttal.py --sprak <l>` på filmen, svenska filmens md5 oförändrad, kort `NNN-<l>` på feedbacksidan. `dump.mjs <scenmapp> <ut.json> sv,en` före och efter ändringar visar att de färdiga språken är orörda.
 
 ## 3. Omtagningar i det som redan är inspelat
@@ -64,7 +79,14 @@ En film som behöver en omtagning laddas inte upp. Tre tagningar per rad, i samm
 |---|---|---|---|
 | 099 de | 03-ritar-nagot-runt | Der Malstift malt was Rundes. Was wird das wohl? | *Malstift* har tyngden på *stift*: MAL 69 dB, stift 77 dB (−12,4, tyska röster −2,6 till 4,8). I rad 11 och 13 mäter samma ord rätt |
 | 099 de | 32-hej-da-lila-dinon | Tschüss, lila Dino! Bis bald! | *ü* låter som *i* (−5,8), samma fel som gjordes om i 075. Ta den i samma omgång |
+| 103 de | 22b-en-radio | Ein Radio! Jetzt gibt es Musik! | *Musik* har tyngden på *Mu* (81 mot 71 dB, −11,6, tyska röster −4,2 till −0,2). Ska vara mu-SIK. Hjälper inte tagningarna: prova *Jetzt machen wir Musik an!* (027: *Wollen wir Musik hören?* mäter −2,9) |
+| 103 de | 22a-ritar-nagot | Der Malstift malt was. Was wird das wohl? | *Malstift* svagt på MAL (−6,2). Raden före 22b, ta den i samma tagning |
+| 103 de | 38-gommer-sig-bakom | Das Lamm versteckt sich hinter der Rutsche! | *versteckt* lite för starkt på *ver* (−4,0, tyska röster −0,7 till 0,6). Osäkert, ta den i samma omgång |
 
 Efter omtagningen av 099 de: `node avsnitt/099-dinon-och-agget-i-boken/fframes/rader-v2.mjs --sprak de` (längderna mäts om), sedan rendering, `film/satt-ihop.sh --de` och QA. Filmen är inte renderad än.
 
 Kollat och lämnat i 099 de: 05 *Dino* (tonen toppar på DI), 27 *Schlafenszeit* (vanlig frågemelodi), 25c (slutet på *Freund* återställt ur tagningen 24/12). 099 pl: inga omtagningar, osäkrast är *robimy* i rad 29.
+
+Efter omtagningen av 103 de: `node verktyg/rostdata.mjs avsnitt/103-vad-gor-djuren-i-boken --sprak de` och `node produktion/fframes-bok/exportera.mjs avsnitt/103-vad-gor-djuren-i-boken --sprak de` (kommer orden på andra tider: rätta ordtiderna i `storyboard/rader.mjs`), sedan rendering, `film/satt-ihop.sh --de` och QA. Filmen är inte renderad än.
+
+103 pl och 091 de: inga omtagningar. 091 de rad 08 *Hörst du das?* lät som *Hast* och är bytt mot samma replik ur 077 (samma röst). 103 pl: *cz* och *dż* larmar genomgående, samma falsklarm som i 090 och 093. Rad 30 *zjeżdża na zjeżdżalni* är osäkrast.

@@ -28,14 +28,25 @@ G.querySelector('.skugga')?.setAttribute('display', 'none');
 await G.klar;   // ödlan och taxen ritar kroppen på en duk och laddar bilden själva: vänta in den
 // bilderna figuren använder (facit.mjs länkar dem till media/<mapp>/), sedan inbakade så att SVG:n går att rita på en duk
 window.bilder = [...new Set([...$('kort').querySelectorAll('image')].map(im => new URL(im.getAttribute('href'), location.href).pathname))];
+// Sakerna i handen (figurens PROVSAKER: muggen, bullen, bollen, hatten) och kläderna (kaninens PROVKLADER, som står efter ROR i
+// sidan och därför läses ur texten). Bara saker som är bilder: en sak ritad i kod (skeden) skrivs i Rust av avsnittet.
+const sidan = await (await fetch(`/assets/karaktarer/${MAPP}/premium/uttryck.html`)).text(), rekv = t => t.replaceAll("'../../../rekvisita/", "'/assets/rekvisita/").replaceAll("'../../../../avsnitt/", "'/avsnitt/");
+const SAKER = L.HAND && L.PROVSAKER ? Object.fromEntries(Object.entries(L.PROVSAKER).filter(([, g]) => /^<image/.test(g().svg))) : {};
+const KLADER = L.kladIn && /^const PROVKLADER = /m.test(sidan) ? new Function('FOTTER', rekv(sidan.match(/^const PROVKLADER = [\s\S]*?\};$/m)[0]) + ' return PROVKLADER;')(L.FOTTER) : {};
+const fil = u => decodeURIComponent(new URL(u, location.href).pathname);
+window.saker = Object.fromEntries(Object.entries(SAKER).map(([n, g]) => { const { svg, ...o } = g(), [, href, w, h] = svg.match(/href="([^"]+)" width="([\d.]+)" height="([\d.]+)"/);
+  window.bilder.push(fil(href)); return [n, { ...o, fil: fil(href).split('/').pop(), w: +w, h: +h }]; }));
+window.klader = Object.fromEntries(Object.entries(KLADER).map(([n, k]) => { if (!k.href) return [n, k]; k.href.forEach(h => window.bilder.push(fil(h))); return [n, { ...k, fil: k.href.map(h => fil(h).split('/').pop()) }]; }));
+window.bilder = [...new Set(window.bilder)];
 const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
-await Promise.all([...$('kort').querySelectorAll('image')].map(async im => im.setAttribute('href', await dataUrl(im.getAttribute('href')))));
+const bakat = {}, bakaIn = () => Promise.all([...$('kort').querySelectorAll('image')].filter(im => !im.getAttribute('href').startsWith('data:')).map(async im => im.setAttribute('href', await (bakat[im.getAttribute('href')] ||= dataUrl(im.getAttribute('href'))))));
+await bakaIn();
 window.kant.lagg(G); const kantF = $('defs').lastElementChild;
 const P = o => ({ ...L.POSE0, ...o }), pose = n => { const { namn, ...q } = L.POSER[n]; return q; }, U = n => L.param(n);
 const GLAD = L.UTTRYCK.glad ? U('glad') : { ...L.NEUTRAL };
 // det som Rust-modulerna utelämnar (v2/mod.rs): ett fall som använder något av det räknas för sig i jamfor.py
-const UTANFOR = ['tand', 'tander', 'tandNere', 'glimt', 'tar', 'tunga', 'ligg', 'liggSk', 'golv', 'borste', 'skum', 'rack', 'sakFri', 'sakMun', 'sakBett', 'sakPa', 'hall',
-  'jacka', 'troja', 'stovlar', 'sovbild', 'steto', 'lampa', 'jord', 'kast', 'hog'];
+// (tandmunnen, tårarna, tandborsten, sakerna i handen, kläderna och ligga/golv räknas sedan 2026-12-24: v2/delar.rs)
+const UTANFOR = ['sovbild', 'jord', 'kast', 'hog'];
 const annat = (v, v0) => v !== undefined && JSON.stringify(v) !== JSON.stringify(v0);   // nyckeln har lämnat sitt vilovärde
 const FALL = [];
 for (const n of Object.keys(L.UTTRYCK)) FALL.push(['u-' + n, U(n), P()]);
@@ -45,10 +56,30 @@ FALL.push(['blink', { ...GLAD, lock: [0.7, 0.4] }, P({ armar: [30, 30] })], ['or
   ['rikt-halv', GLAD, P({ rikt: 0.6, bada: 0.5, upp: 0.5 })], ['x-lyft-boj', GLAD, P({ lyft: -60, x: 40, boj: -4.5, luta: -1.5, ben: [10, 10], benY: [-20, -30], upp: 0.5 })]);
 for (const n of ['klappa', 'hoppa', 'ga', 'dansa', 'nicka', 'skaka']) for (const t of [0.35, 1.1, 1.75, 2.6]) {
   try { const [f, p] = L.ROR[n](t); FALL.push([`r-${n}-${t}`, { ...L.NEUTRAL, ...f, armar: L.NEUTRAL.armar }, P(p)]); } catch (e) { if (t === 0.35) console.log('ingen rörelse', n, e.message); } }
-window.fall = FALL.map(([n, f, p]) => ({ n, f, p, utanfor: UTANFOR.filter(k => annat(f[k], L.NEUTRAL[k]) || annat(p[k], L.POSE0[k])) }));
-window.blink = +(MAPP && (await (await fetch(`/assets/karaktarer/${MAPP}/premium/uttryck.html`)).text()).match(/skapaBlinka\((\d+)\)/)?.[1] || 62);
+// De sex delarna (v2/delar.rs): rörelserna som använder dem, vid tider där något händer. extra = { sak, klad } = saken i handen
+// (sakIn) och plagget (kladIn) i det fallet; ROR.ata och ROR.kla läser sakens namn ur adressen (?sak=).
+const ror = (n, tider, extra = {}, fraga = '') => { if (!L.ROR[n]) return;
+  history.replaceState(null, '', `?figur=${MAPP}${fraga ? '&sak=' + fraga : ''}`);
+  for (const t of tider) try { const [f, p] = L.ROR[n](t); FALL.push([`r-${n}${fraga ? '-' + fraga : ''}-${t}`, { ...L.NEUTRAL, ...f, armar: L.NEUTRAL.armar }, P(p), extra]); }
+    catch (e) { console.log('ingen rörelse', n, fraga, e.message); break; }
+  history.replaceState(null, '', `?figur=${MAPP}`); };
+ror('grata', [0.8, 1.7]); ror('satta', [1.2, 2.6]); ror('lagga', [1.4, 2.5, 3.0, 3.4, 5.5, 9.6]); ror('trappa', [1.0, 2.2, 3.4, 5.0]); ror('klattra', [1.0, 2.5, 4.0]);
+ror('borsta', [0.8, 2.2, 4.0, 6.0, 8.0, 11.5]);
+if (L.UTTRYCK.flinar && L.TANDMUN) FALL.push(['x-glimt', { ...U('flinar'), glimt: 0.5, tander: L.TANDMUN.prov }, P()]);
+if ('jacka' in L.POSE0) FALL.push(['x-jacka', GLAD, P({ jacka: 1 })], ['x-jacka-oppen', GLAD, P({ jacka: 1, jackaOppen: 1 })], ['x-jacka-halv', GLAD, P({ jacka: 0.5, jackaY: -40 })]);
+if (SAKER.mugg) { ror('halla', [0.8, 1.9, 3.5, 3.6, 4.0, 4.7, 6.5], { sak: 'mugg' }, 'mugg'); ror('ata', [1.0, 2.0, 2.6, 3.4], { sak: 'mugg' }, 'mugg'); }
+if (SAKER.bulle) ror('ata', [2.0, 2.6, 3.6, 5.0], { sak: 'bulle' }, 'bulle');
+if (SAKER.boll) ror('plocka', [0.7, 1.0, 1.4, 2.8, 4.4, 5.2], { sak: 'boll' });
+if (SAKER.hatt) ror('kla', [0.7, 1.4, 1.8, 2.4, 3.9], { sak: 'hatt' }, 'mossa');
+if (KLADER.troja) ror('kla', [0.9, 1.3, 1.9, 2.2, 3.9], { klad: 'troja' }, 'troja');
+if (KLADER.stovlar) ror('kla', [0.8, 1.2, 1.9, 2.6, 3.9], { klad: 'stovlar' }, 'stovlar');
+window.fall = FALL.map(([n, f, p, extra]) => ({ n, f, p, ...extra, utanfor: UTANFOR.filter(k => annat(f[k], L.NEUTRAL[k]) || annat(p[k], L.POSE0[k])) }));
+window.blink = +(sidan.match(/skapaBlinka\((\d+)\)/)?.[1] || 62);
 window.rita = async (i, s) => {
-  const { f, p } = window.fall[i];
+  const { f, p, sak, klad } = window.fall[i];
+  if (L.HAND && L.sakIn) L.sakIn(G, sak ? SAKER[sak]() : null);
+  if (L.kladIn && L.HAND) L.kladIn(G, klad ? { [klad]: KLADER[klad] } : null);
+  if (sak || klad) await bakaIn();
   L.rita(G, f, p);
   await 0;   // igelkottens kantkopior följer armen genom en MutationObserver, som körs först efter en mikrouppgift
   $('brus').setAttribute('seed', 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(3));

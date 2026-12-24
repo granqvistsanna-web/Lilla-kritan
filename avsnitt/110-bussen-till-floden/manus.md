@@ -12,9 +12,9 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 | 1b · Rättat efter reglerna 23/12 | 2026-12-24, väntar på Sannas ok i slutkollen: mjölken direkt efter fikafrågan (28b, 39 borttagen), `nalle-glad-1` i stället för `nalle-ja-3` vid 28, lila rullgardin i stället för gul, två nya faktarader (06b, 12b) | den här filen |
 | 2 · Lager och djur | krokodilen ✅ godkänd av Sanna 23/12, lagren klara 24/12 (Flow, 0 krediter), väntar på Sannas ok i slutkollen | [`krokodil-prov.jpg`](krokodil-prov.jpg), [`lager-prov.jpg`](lager-prov.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | ✅ klart, Sannas klipp 24/12 (nallen kliar sig på magen), inlagt i stopp 2 med rad 14 | [`bildlista.md`](bildlista.md) |
-| 4 · Röst | inte inspelad. Sanna sa ja till krediterna 24/12, men ElevenLabs-kontot är slut (622 707 av 622 707) och fylls på 28/12 kl. 16:07. 64 repliker, fem tagningar. Förhandsvisningen har en skissröst (datorns Alva) med uppskattade längder | `rost-*.txt`, `langder.py`, `skissrost.py` |
-| 5 · Ljud | klart 24/12, inte lyssnat på av någon än | listan under **Ljud** |
-| 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
+| 4 · Röst | inte inspelad. Sanna sa ja till krediterna 24/12, men ElevenLabs-kontot är slut (622 707 av 622 707) och fylls på 28/12 kl. 16:07. Sanna 24/12: *"Wait until 28/12"*, så inspelningen väntar till dess, hennes ja gäller då och ingen annan betald röst används. 64 repliker, fem tagningar. Förhandsvisningen har en skissröst (datorns Alva) med uppskattade längder | `rost-*.txt`, `langder.py`, `skissrost.py` |
+| 5 · Ljud | klart 24/12 (melodin sänks 9 dB medan bubblan vilar), inte lyssnat på av någon än | listan under **Ljud** |
+| 6 · Stillbilder, sedan förhandsvisning | väntar på Sanna | `film/avsnitt-110-forhandsvisning.mp4`, 4:58, 24/12. Datorröst (Alva) i stället för Malin. QA utan anmärkningar, −14,6 LUFS. Rättat efter huvudsessionens granskning: trädet bakom nallens huvud, noshörningen kommer först i hejdå-bilden, flodhästen i vattnet ([före och efter](fore-efter-granskning.jpg)) |
 
 ## Kort
 

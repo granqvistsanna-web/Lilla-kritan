@@ -42,7 +42,10 @@ bash produktion/da2/dinon-vill-bada/rendera-snabb.sh
 | Malin, en hel tagning (v4) | ca 1 342 |
 | Omtagning av tre repliker, två försök (`tagning-2`, `tagning-3`, 2 × 213 tecken) | ca 430 |
 | Putsomgången: *Moln nummer två* och *Moln nummer tre*, två försök (`tagning-4`, `tagning-5`, 2 × 124 tecken) | ca 250 |
+| Omgång 3: ett bildförsök stoppades av slut saldo, inget drogs | 0 |
 | **Summa** | **ca 3 050 av 6 000** (putsomgångens tak: 500) |
+
+Omgång 3:s två växtbilder är gjorda i Google Flow (Nano Banana 2.1, två bilder i två varianter var, ett av jobben fick köas om): 0 krediter.
 
 Saldot går inte att läsa med nyckeln, så siffrorna är räknade för hand. Inga nya ljudeffekter: nysningen och flämtningen för rosa dinon gjordes av en syskonsession och låg redan i `assets/ljud/effekter/`.
 
@@ -78,10 +81,40 @@ Hittat på vägen: lilla dinons svans slog ner genom rosa dinons rumpa. Nu svän
 5. ***Moln nummer tre*:** inga fler krediter. Står överst här som det första Sanna ska lyssna på.
 6. **Förhandsvisningen** är omrenderad i 30 bilder/s. `LK_UT=…` i `rendera-snabb.sh` lägger filmen vid sidan om, så att den kan kontrolleras före bytet.
 
-## Kontroller (24/12, versionen kl. 02:34)
+## Omgång 3, bilden och platsen (24/12)
 
-- **Glidkoll och huvudkoll:** det som listas är klipp, hopp, nysningen (0:33), landningen i pölen (1:07), stegen i vattnet (1:33) och skakningen (3:27).
-- **Repliker mot läten:** ur `window.LJUD` och filernas verkliga längd. Två fniss (2:04 och 2:11) tonar ut högst 0,05 s in i nästa replik, resten går fria.
-- **Bildremsor** ur den färdiga filmen: hela filmen glest, och tätare på moln 1–3, landningen på ryggen och scenerna 25–27.
-- **`qa-film.sh` på den färdiga filmen (30 bilder/s):** raderna är tomma. Det svarta 3:43 är pausen före prenumerera-kortet och 3:49 är kortets slut. Ljudet ligger på −14,9 LUFS, toppen på −1,7 dBFS.
-- **Whisper på hela filmen:** alla 33 repliker finns, i manusets ordning. Whisper skriver *mål* för *moln* i *Moln nummer två* (1:20) och *tre* (1:42) och *flasket* för *plasket* (2:05). Ingen har lyssnat.
+Målet var att varje bild ska se ut att höra hemma i samma film som Dinoland 1: rosa och persikofärgad himmel, låga gröna kullar, ren äng med krittuvor och få saker i kraftig krita. Repliker, tider, ljud, handling och själva vattnet är oförändrade.
+
+**Det som var fel:** palmen stod ensam på en tom äng med vita rester vid foten. Lösa blommor och släta stenar var ritade i kod. En hård mörkgrön kant skilde dammen från gräset och inget växte vid vattnet. Många kameror tittade brant nedåt, utan horisont. Fötter klipptes vid palmen, huvuden nuddade överkanten och moln 3 låg mot rosa dinons nos.
+
+**Platsen, Dammen och Fräkenkärret:**
+
+- **Bakgrund:** Dinoland 1:s himmel och kullar. Två målade grupper ur Flow: fräkendungen till vänster om dammen (speglad även bakom palmen) och den låga raden med ormbunkar vid bortre stranden till höger. Raden är tonad mörkare i `film.js`, för den var blekare än dungen.
+- **Scen:** dammen och ängen närmast den. Mitten är tom, där ritas molnen och där går dinorna.
+- **Förgrund:** krittuvor i ruggar där gräset möter jorden, vid växternas och palmens fot och glest på ängen. Trollsländans sten är den målade stenen ur Dinoland 1.
+
+**Kamerorna** (raka klipp, inga zoomar):
+
+| Bild | Ändring |
+|---|---|
+| Hoppet i dammen 0:17, torra dammen 0:25, 0:29 och 0:37 | lägre kamera, horisont och himmel syns, dungen bakom |
+| Palmen 0:43 och 0:52 | hela fötterna i bild, palmen står vid dungen och tuvorna |
+| Regn 1 och 2 (1:07, 1:28), vattnet till magen 1:15, efter regnet 1:35 | horisont i bild, molnen högre upp |
+| Moln 2 och 3 (1:20, 1:42) | molnet ritas mot tom himmel, moln 3 går fritt från nosen. När moln 3 pustar upp sig på land (1:49) är det flyttat 0,22 m åt vänster och 6 % mindre, annars kapades det av den nya kamerans högerkant |
+| Upp på land 1:47, tomma molnet 1:54, plasket 2:02–2:04, efter plasket 2:06 | lägre kamera, strandkanten leder in i bilden |
+| Lilla dinon kommer 2:18–2:22, tårna 2:32, för djupt 2:39, nos mot nos 2:55 | hela kroppar med luft över huvudet, raden bakom |
+| Slutet på land 3:26–3:36 | båda dinorna 0,13 m åt vänster, så att svansen går fri från stammen |
+| Oförändrade kameror | introt, tankebubblan 0:12, före nysningen 0:32, droppen 0:46, moln 1 1:01, fötterna 1:11, svansen 1:59, fontänen 2:12, 2:48, ryggen och trollsländan 3:03–3:22, hejdå 3:41 |
+
+**Gången:** lilla dinon går in på land med avsnitt 3:s gång med viktöverföring (`torr: 1`).
+
+**Stillbilder:** `stills/omgang-3/fore-*.jpg` och `efter-*.jpg`, samma nummer är samma tid, och `ark-fore.jpg` och `ark-efter.jpg` med alla kameror.
+
+## Kontroller (24/12, versionen från omgång 3, kl. 16:01)
+
+- **Glidkoll och huvudkoll** (`rorelsekoll.mjs`): inget nytt. Lilla dinon glider inte. För rosa dinon listas samma ställen som förut: landningen i pölen (1:07), stegen i vattnet (1:33) och skakningen (3:27). Körd före de sista ändringarna, som bara rörde växterna och moln 3.
+- **Ljudet:** inga ljudrader i `film.js` är ändrade, längden är densamma (3:43, 3:50 med kortet). Två fniss (2:05 och 2:11) tonar ut 0,18 s in i nästa replik, som före omgången.
+- **`qa-film.sh` på hela filmen (30 bilder/s):** raderna är tomma. Det svarta 3:43 är pausen före prenumerera-kortet och 3:49 är kortets slut. −14,9 LUFS, toppen −1,7 dBFS.
+- **Bilden:** en stillbild per kamera bredvid samma bild före omgången och bredvid Dinoland 1, hela filmen glest, och 6 bilder/s på hoppet i den torra dammen (0:14), upp på land och moln 3 (1:45), plasket (1:59), lilla dinons gång (2:19) och skakningen (3:24, 3 bilder/s).
+- **Inte kontrollerat:** ingen har lyssnat på *Moln nummer tre* (1:42). Whisper är inte kört om, eftersom rösten är oförändrad. Växtbilderna är 1 376 px breda, till slutrenderingen i 1080p kan de hämtas i 2K ur Flow.
+- **Förra versionen** (kl. 02:34) ligger kvar som `dinon-vill-bada-snabb-forra.mp4` tills den nya är godkänd.

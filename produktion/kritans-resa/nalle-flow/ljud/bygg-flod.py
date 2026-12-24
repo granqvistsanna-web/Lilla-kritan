@@ -46,4 +46,5 @@ STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['st
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-12),
         (Z['nick'],'struts-bo/struts-bo-2',-17),(Z['nick']+.35,'noshorning-puff/noshorning-puff-1',-17),(Z['nick']+.6,'krokodil-brum/krokodil-brum-1',-17),(Z['nick']+.9,'gissa-flodhast/gissa-flodhast-1',-13),(Z['hejda']+1.98,'nalle-hejda/nalle-hejda-1',-12),
         (Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])
+STOPP['flodhasten']['dampa']=((h:=T_('flodhasten')['harm'])-1.5,h,-9)      # tyst medan bubblan vilar mot rutan, plopp på harm
 if __name__=='__main__': kod=open('ljud/bygg-is.py').read(); exec(kod[kod.index('def las('):])

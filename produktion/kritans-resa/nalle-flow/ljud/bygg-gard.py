@@ -67,6 +67,8 @@ luft=bp(mono(o+'broms-801435.mp3',1.5),300,4500); luft/=abs(luft).max()
 for a in BR: i=int((fram(a)-.4)*SR); buss[i:i+len(luft)]+=luft*.24
 buss=np.repeat(buss[:,None],2,1)*db(-13)
 if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((fram(IR)-fram(9.9))*SR/len(m)))); lagg(mel,m[:int((fram(jt)+.5-fram(9.9))*SR)],9.9,float(sys.argv[3]),1.2,3.5)
+for d in DELAR:      # melodin sänks från a till b (svensk deltid), valfritt per stopp: 110:s bubbla mot rutan
+    if 'dampa' in J[d]: a,b,g=J[d]['dampa']; mel*=db(np.interp(T,(ST[d]+a-.6,ST[d]+a,ST[d]+b,ST[d]+b+1.2),(0,g,g,0)))[:,None]
 h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
 for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y
 du=np.interp(np.arange(n),np.arange(len(du))*h,du)[:,None]; mix=rost+ovr+buss*db(-5*du)+mel*db(-2.5*du); k=int(.5*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]

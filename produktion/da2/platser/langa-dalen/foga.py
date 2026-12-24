@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Fogar ihop de fyra målade delarna av den långa dalen till en målning.
-Kör: python3 foga.py   → hela.jpg. Delarna (delar/del-N.jpg) är målade i Flow efter forlaga/del-N.png och ligger därför på samma plats som i förlagan.
+Kör: python3 foga.py   → hela.jpg. Delarna (delar/del-N.jpg) är målade i Flow efter forlaga/v2-del-N.png och ligger därför på samma plats som i förlagan.
 Skarven: i överlappet följer den en slingrande väg där bilderna är som mest lika, med en smal mjuk kant, så att konturer inte blir dubbla."""
 import numpy as np
 from pathlib import Path
 from PIL import Image
-P = Path(__file__).parent; FW, FH, W0 = 985, 422, 2928; X0 = [0, 648, 1295, 1943]
+P = Path(__file__).parent; FW, FH = 821, 352; X0 = [0, 573, 1146, 1719]
 D = [Image.open(P / f'delar/del-{i}.jpg').convert('RGB') for i in (1, 2, 3, 4)]
 H = max(d.height for d in D); s = H / FH; w = round(FW * s); x = [round(a * s) for a in X0]
 D = [np.asarray(d.resize((w, H), Image.LANCZOS), np.float32) for d in D]
@@ -23,6 +23,7 @@ for i in (1, 2, 3):
     vag = np.interp(np.arange(H), np.arange(len(c)) * q, np.array(v[::-1]) * q); m = np.clip((np.arange(ov)[None] - vag[:, None]) / (H * 0.03) + 0.5, 0, 1)[..., None]
     hel[:, x[i]:x[i] + ov] = a * (1 - m) + b[:, :ov] * m; hel[:, x[i] + ov:x[i] + w] = b[:, ov:]
     print(f'skarv {i}: x {x[i] + int(vag.min())}–{x[i] + int(vag.max())}, medelskillnad längs vägen {np.sqrt(e[np.arange(len(e)), v[::-1]]).mean():.1f}')
+hel = hel[:, round(w * 0.108):]   # den yttersta palmen bort: den är en spegelbild av den bredvid
 Image.fromarray(np.clip(hel, 0, 255).astype(np.uint8)).save(P / 'hela.jpg', quality=94); print(hel.shape[1], H)
 # vattnet i dammen som eget lager (vatten.png + vatten.json med läget): de målade ljusa strecken glider sakta i prov.js
 B = np.clip(hel, 0, 255); r, g, b = B[..., 0], B[..., 1], B[..., 2]; m = (b > g + 2) & (b > r + 14); m[:int(H * 0.6)] = False; m[:, :hel.shape[1] // 2] = False

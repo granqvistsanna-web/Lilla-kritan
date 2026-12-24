@@ -21,8 +21,9 @@ Godkänt: **varje fall under 0,5 av 255** i medelfel (`jamfor.py` slutar med 0).
 - `src/main.rs` ritar fall n som bildruta n med `kritan::v2::rita(mapp, …)` i `v2::VB` (−420 −560 1864 1860), s = 0,5, t = 0.
 - `jamfor.py` skriver medelfelet per fall och sparar `sida/<mapp>/NNN-namn.png` (JS | Rust | skillnad × 4) för varje fall som inte
   är godkänt och vart åttonde. **Titta på de bilderna** när ett fall skiljer: skillnaden visar vilken del som ligger fel.
-- Fall märkta `utanför: …` använder något som alla Rust-modulerna utelämnar (tandmunnen `tand`, tårarna `tar`, tungan `tunga`,
-  tandborsten `borste`, saker i handen, kläder, ligga `ligg` och golv). De räknas inte, men får inte krascha.
+- Fall märkta `utanför: …` använder något som ingen Rust-modul har än (`sovbild`, `jord`, `kast`, `hog`: listan `UTANFOR` i
+  `figur.html`). De räknas inte, men får inte krascha. Fall med tandmun, tårar, borste, sak i handen, ligga och golv **räknas**:
+  de går inte igenom förrän modulen har kopplat in delarna (nedan). Kläderna finns inte i Rust än.
 
 ## Så skrivs en modul
 
@@ -45,15 +46,35 @@ Godkänt: **varje fall under 0,5 av 255** i medelfel (`jamfor.py` slutar med 0).
 5. Mått som inte finns i `figurer/<mapp>.json` skrivs som `const` i modulen med JS-namnet i en kommentar (som `RIGG_ARM` i `ludde.rs`).
    Läs inte JSON:en i `rita` (den körs per bildruta på flera trådar): inga filläsningar, ingen panik, saknad bild ger `Svgr::empty()`.
 6. Alla `id` i SVG:n (clipPath, mask, filter) får figurens namn som prefix, så att två figurer i samma bild inte krockar.
-7. Det som utelämnas (som i de färdiga modulerna): skuggan `.skugga`, `tandmun`/`tandmunRita`, `borste*`, `sakRita`, `kladRita`,
-   `kroppRita` (ligg, golv), och ur `kansloRita` tårarna. Tungan (`f.tungan` hos Pip) får vara med om den är enkel. Skriv i modulens
-   huvudkommentar vad som är utelämnat.
+7. Det som utelämnas: skuggan `.skugga` och `kladRita`. Resten kommer ur `src/v2/delar.rs` (nedan), och bara det figurens
+   `rita()` anropar. Skriv i modulens huvudkommentar vad som är utelämnat.
 8. Gången (`p.gang`, `p.sving`), riktningsposen (`p.rikt`, `p.bada`), klappen (`p.klapp`, `p.hand`, `p.gnista`), `p.fram`, `p.benFram`,
    `skak`/`nick`/`boj` (motorns `huvud`) ska vara med: fallen `r-ga`, `r-klappa`, `rikt-…`, `r-nicka`, `r-skaka` prövar dem.
 
+## Delarna i v2/delar.rs
+
+Exemplet är `src/v2/alma.rs`: gör likadant. Koppla bara in det figurens JS-`rita()` anropar, med figurens egna tal ur
+`uttryck.html`. Allt är stumt när nycklarna är 0, så de fall som redan var godkända ska ge samma tal som förut.
+
+| JS | Rust (`delar::…`) | Plats i lagren | Figurens tal |
+|---|---|---|---|
+| `kroppRita(fig, f, p)` | `kropp(f, p, KROPP, FOTTER)` | strängen sätts **först** i `.figuren`:s transform (boj sist, som förut) | `KROPP` = `RORELSE.lagga.kropp`, saknas den `[512., 506., 290., 326.]` |
+| `tandmun(id, kant, form)` + `tandmunRita` | `tandmun(namn, f, cx, mun, &mun_d, kant, form)`, `mun_farg(f, MUNRGB)`, `tand_matt(mun)` | där `${tandmun(…)}` står i `figur()` (Alma: efter framtänderna, före munlinjerna) | `cx` och `mun = [rx, ry, d, my]` (my = `f.mun[3] + MY`) som i `rita()`; `kant` = andra argumentet (`None` utan); `form` = `[Tand; 4]` ur `langa`/`spetsiga`/`mjuka` (annars `[Tand::Rund; 4]`) |
+| `borstMal`, `borstGrepp`, `borstArm` | `borst_mal(p, cx, mun)`, `borst_grepp(&BORSTE, mal)`, `borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0)` | `borst_arm` i armslingan för vänstra armen, före gången och riktningen | `BORSTE` = `Borste { axel, l, lut }` ur `BORSTARM`, `langd` = `TANDMUN.langd` (1), `bubb_dx` = `TANDMUN.bubbDx` (0). `mal` räknas om till figurens ruta som i figurens `rita()` |
+| `borsteBild` + `borsteRita` | `borste(ctx, &BORSTE, p, grepp, mal)` (borsten och bubblorna) | där `${borsteBild(…)}` står (Alma: efter `.kropp`, före benen framför) | som ovan |
+| `kansloRita(fig, f)` | `kanslor(f, OGON, KINDER, ogon_ry, tunga)` | sist i `.drag` | `ogon_ry` = `KANSLOR.ogonRy`, annars `OGONR[1]`, annars 25. `tunga` är modulens egen tunga (`Svgr::empty()` utan); `KANSLOR` `tungaB`/`tungaL` hör till den |
+| `sakIn` + `sakRita` | `sak(ctx, namn, till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op)` → `[bak, fram, over]` | anropas efter armslingan och **före** armarna ritas. `bak` före armarna bakom kroppen, `fram` efter benen framför och före `-fram`-armarna, `over` sist i figuren (efter gnistan) | `HAND` = `Hand { l, r, mun, kant }` ur `const HAND` |
+
+- `sak()` vill ha armarna som `arm_tr: [String; 2]` (samma transform för `.arm-x`, `-fram` och `-klapp`) och
+  `arm_op: [[f64; 3]; 2]` (bak, fram, klapp): den flyttar armen och byter kopia. `drag_tr` ska ha `huvud()`:s förskjutning med, och
+  `HAND.mun` räknas genom `.kropp` och `.drag`. Har figurens `.munnen` en egen transform måste den läggas in i `drag_tr` för anropet.
+- En figur som tar en sak får `pub fn rita_med(ctx, f, p, s, t, vb, till: &Tillagg<'_>)`, `rita()` anropar den med
+  `&Tillagg::default()`, och figuren får en gren i `v2::rita_med` (`src/v2/mod.rs`).
+- En figur utan `sakRita` eller borste hoppar över de raderna; `kropp`, `tandmun` och `kanslor` behöver inget `rita_med`.
+
 ## Regler
 
-- Skriv bara i figurens egen fil `src/v2/<modul>.rs`. Rör inte `src/v2/mod.rs`, `src/rigg.rs`, `src/lib.rs`, `Cargo.toml`, de äldre modulerna,
+- Skriv bara i figurens egen fil `src/v2/<modul>.rs` (tar figuren en sak: också dess gren i `v2::rita_med`). Rör i övrigt inte `src/v2/mod.rs`, `src/v2/delar.rs`, `src/rigg.rs`, `src/lib.rs`, `Cargo.toml`, de äldre modulerna,
   provets filer, `figurer/*.json`, `uttryck.html`, `verktyg/` eller bilderna. Behövs en ändring i något av dem: stanna och rapportera.
 - JS är facit. Ändra aldrig JS-sidan för att få provet att gå igenom, och justera inga tal för att "se rätt ut": hitta raden som skiljer.
 - Ingen ny crate, inget nytt beroende, inga abstraktioner utöver dem som den närmaste färdiga modulen har.

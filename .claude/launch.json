@@ -90,6 +90,15 @@
         "cd /private/tmp/claude-501/s/724022043232/scratchpad/scen && exec python3 -m http.server 8822 --bind 127.0.0.1"
       ],
       "port": 8822
+    },
+    {
+      "name": "lillakritan-docs",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/s/867708848667/scratchpad/site && exec python3 -m http.server 4633 --bind 127.0.0.1"
+      ],
+      "port": 4633
     }
   ]
 }

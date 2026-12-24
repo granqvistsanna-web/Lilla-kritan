@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinterest-klipp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=block">
+<style>
+  body { margin:0; background:#e9e9e9; }
+  main { padding:20px; display:flex; gap:18px; flex-wrap:wrap; }
+  svg { display:block; width:288px; height:512px; border-radius:18px; background:#fff; }
+  body.ram { background:none; } body.ram main { padding:0; } body.ram svg { width:100vw; height:100vh; border-radius:0; background:none; }
+</style>
+</head>
+<body>
+<!-- Pinterest-klippen (video-pins, 1080×1920) för Tiny Crayon TV, se ../pinterest-plan.md. Samma band, etikett och text som
+     stillbilderna (miniatyr.pin i verktyg/miniatyr.js, raderna i verktyg/pin.html), och i bildens plats rör sig filmen.
+     Öppna från repots rot (python3 -m http.server): en ruta per bit, ramen över en stillbild ur biten.
+     ?klipp=03 ger bara ramen, genomskinlig där filmen syns. node klipp-render.mjs gör filmerna.
+     Koden ligger här och inte i verktyg/, så att ändringar i klippen inte stoppar molnrenderingar (molnrender.sh räknar verktyg/). -->
+<main id="ut"></main>
+<script src="/verktyg/miniatyr.js"></script>
+<script>
+// film: den engelska filmen. delar: [start, längd, cx] per bit, i sekunder, med raka klipp mellan bitarna.
+// cx = filmens x (0–1920) som hamnar mitt i pinnen; filmen fyller rutans höjd, så knappt halva bredden syns.
+// Inget viktigt uppe till vänster (Pinterest lägger klippets längd där).
+// Varje bit börjar och slutar i en paus i rösten (mätt i ljudet och med whisper 24/12), så att inget ord klipps.
+const A = 'avsnitt/', M = 'produktion/youtube/mix/', ABC = 'produktion/youtube/alfabet/';
+const KH = 1778, NER = 230, F = (940 + NER) / 1080;   // rutans höjd (9:16), bandet så långt ner, filmens skala i rutan
+const KLIPP = [
+  { id:'03', film: ABC + 'abc-b-recept-3/abc-b-recept-3-en.mp4', farg:'#2E78D2', titel:['The Letter','B'], under:'The bear wants to play', delar:[[2.4, 8.1, 931], [30.2, 5.1, 950]] },
+  { id:'07', film: M + 'gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4', farg:'#D9452B', titel:['Who Says','Moo?'], under:'Guess the animal sound', delar:[[24.5, 12, 950]] },
+  { id:'18', film: A + '064-vintern-i-boken/film/avsnitt-064-en.mp4', farg:'#3F7FC4', titel:['Winter','Story'], under:'A snowman with the bunny', delar:[[0, 4.55, 1000], [34, 9.4, 1100]] },
+  { id:'20', film: A + '069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4', farg:'#C9712E', titel:['The Crayon','Draws'], under:'and the picture comes to life', delar:[[45.05, 7.75, 811]] },
+].map(k => ({ ...k, delar: k.delar.map(([start, langd, cx]) => ({ start, langd, x: Math.round(Math.min(1920 - 1000 / F, Math.max(0, cx - 500 / F))) })) }));   // x: filmens vänstra kant i rutan
+const NS = 'http://www.w3.org/2000/svg', bara = new URLSearchParams(location.search).get('klipp'), ut = document.getElementById('ut');
+const ny = (tag, attr, parent) => { const e = parent.appendChild(document.createElementNS(NS, tag)); for (const a in attr) e.setAttribute(a, attr[a]); return e; };
+// Ramen: stillbildens pin ritad NER längre ner i en 1778 hög ruta. Bilderna tas bort (där syns filmen) och bandet dras ut till nederkanten.
+async function ram(svg, k) {
+  const inre = ny('svg', { y: NER, width: 1000, height: 1500, viewBox: '0 0 1000 1500', overflow: 'visible' }, svg);
+  await miniatyr.pin(inre, { ...k, bild: '', cirkel: [] });
+  inre.querySelectorAll('image').forEach(b => b.getAttribute('href') || b.remove());
+  inre.querySelectorAll('path').forEach(p => p.setAttribute('d', p.getAttribute('d').replace('V1540', 'V1600')));
+}
+(async () => {
+  if (bara) document.body.classList.add('ram');
+  for (const k of KLIPP.filter(k => !bara || k.id === bara)) for (const [i, d] of (bara ? [0] : k.delar).entries()) {
+    const svg = ny('svg', { viewBox: `0 0 1000 ${KH}` }, ut);
+    if (!bara) ny('image', { href: `klipp/klipp-${k.id}-${i + 1}.jpg`, x: -d.x * F, y: 0, width: 1920 * F, height: 1080 * F }, svg);
+    await ram(svg, k);
+  }
+  document.body.dataset.klar = 1;
+})();
+</script>
+</body>
+</html>

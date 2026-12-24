@@ -110,7 +110,8 @@ const O: (&str, f64) = ("flod-o.png", 460. / 294.);
 /// det som står längs vägen före och efter stoppen: fil, bredd/höjd, x från djurets slutplats, botten, höjd. Ön och lerpölen glider förbi före krokodilen, utan replik
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Struts => &[(B.0, B.1, -2350., 800., 250.), (T.0, T.1, -2275., 796., 620.), (S.0, S.1, -1180., 804., 80.)],
+        // fritt bakom nallens huvud tills bussen startar (24/12)
+        Struts => &[(B.0, B.1, -1740., 800., 250.), (T.0, T.1, -1655., 796., 620.), (S.0, S.1, -1180., 804., 80.)],
         Noshorning => &[(S.0, S.1, -1250., 806., 85.), (V.0, V.1, -800., 690., 230.), (V.0, V.1, -690., 694., 200.)],
         Krokodil => &[(T.0, T.1, -2250., 796., 640.), (O.0, O.1, -1560., 640., 100.), (L.0, L.1, -1060., 812., 100.), (V.0, V.1, 700., 690., 240.), (V.0, V.1, 815., 694., 210.), (B.0, B.1, 1750., 800., 260.), (T.0, T.1, 2350., 796., 640.)],
         Flodhast => &[(S.0, S.1, -1500., 806., 85.), (B.0, B.1, -2050., 800., 260.), (V.0, V.1, 640., 690., 250.), (V.0, V.1, 750., 694., 220.), (T.0, T.1, 1700., 796., 640.), (S.0, S.1, 2350., 806., 85.)],

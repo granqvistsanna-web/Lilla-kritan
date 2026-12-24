@@ -5,8 +5,15 @@
 // · ['flytt', sak, t0, d, dit, båge] · ['vanta', sak, t0] · ['ut', sak, t0] · ['nick', t0] (kritan nickar) · ['rulla', t0] (papperet rullas upp).
 // Malins tagning v2 2026-12-18 (v4), fixtagning 1 för 10, 23, 32, 50, 75. 76–82 är de delade hmm-1…7 i roster/.
 export const UPPSKATTAD = false;
-export const ROSTMAPP = 'kritan-overraskar-med-farger-v2';
-export const ROST = [
+// Språken (2026-12-24): ?en, ?de, ?pl i sidan, EN=1, DE=1, PL=1 i node (hamta.mjs --sprak de). Rösternas längder i rostdata-<språk>.mjs
+// (verktyg/rostdata.mjs --mapp kritan-overraskar-med-farger, ur <språk>/rost.txt). Utan språk är allt som i den svenska filmen.
+const pa = l => globalThis.process?.env[l.toUpperCase()] === '1' || new URLSearchParams(globalThis.location?.search).has(l);
+export const SPRAK = ['en', 'de', 'pl'].find(pa) ?? null;
+export const ROSTMAPP = SPRAK ? `kritan-overraskar-med-farger-${SPRAK}` : 'kritan-overraskar-med-farger-v2';
+// orden som bilden väntar på, s in i ljudfilen: 38 = de två kulorna, 43 = två och tre. null = mäts när rösten är inspelad (2026-12-28)
+const ORDTID = SPRAK ? { en: null, de: null, pl: null }[SPRAK] : { kula: [1.8, 3.0], ring: [0.75, 1.5] };
+if (!ORDTID) throw new Error(`092: ordtiderna för ${SPRAK} saknas (ORDTID i storyboard/rader.mjs)`);
+const ROST_SV = [
   ['01-hej-kaninen', 4.00, 'Hej! Titta, där är kaninen. Hej, kaninen!'],
   ['02-en-korg', 2.53, 'Vad har du där, kaninen? En korg!'],
   ['03-picknick', 3.29, 'Kaninen ska ha picknick. Men korgen är tom.'],
@@ -85,10 +92,18 @@ export const ROST = [
   ['../hmm-1', 0.70, 'Hmm …'], ['../hmm-2', 1.88, 'Hmm …'], ['../hmm-3', 1.46, 'Hmm …'], ['../hmm-4', 1.96, 'Hmm …'],
   ['../hmm-5', 2.24, 'Hmm …'], ['../hmm-6', 0.95, 'Hmm …'], ['../hmm-7', 0.60, 'Hmm …'],
 ];
+// hmm finns per språk som 1, 3 och 4 (roster/<språk>/); bara 76, 78 och 80 används, 80 tar hmm-4
+export const ROST = SPRAK ? (await import(`./rostdata-${SPRAK}.mjs`)).ROST.map(r => r[0].startsWith('../') ? [`../${SPRAK}/${{ 1: 'hmm-1', 3: 'hmm-3' }[r[0].slice(-1)] ?? 'hmm-4'}`, ...r.slice(1)] : r) : ROST_SV;
 export const L = n => ROST[n - 1][1];
 const GLES = 0.6, SVAR = 1.4, VAD = 3.0, FARG = 4.0;   // luft efter replik, kaninens svar, gisspauserna (vad, färg)
 const NY = (n, o, v = 0.8) => ['kanin-ny/kanin-ny-' + n, o, v];
 const RIT = (n, o, d) => ['krita-ritar/krita-ritar-' + n, o, 1.0, d];
+
+// kaninens läten som är svenska ord: språkets tagning, eller ett läte utan ord (tack)
+const LJUD_SPRAK = { 'kanin-ny/kanin-ny-hej-1': { en: 'kanin-ny-en/kanin-ny-hej-2', de: 'kanin-ny-de/kanin-ny-hej-2' },
+  'kanin-gullig/kanin-hejda-1': { en: 'kanin-gullig-en/kanin-hejda-3', de: 'kanin-gullig-de/kanin-hejda-3', pl: 'kanin-gullig-pl/kanin-hejda-3' },
+  'kanin-tack/kanin-tack-1': { en: 'kanin-ny/kanin-ny-fortjust-1', de: 'kanin-ny/kanin-ny-fortjust-1', pl: 'kanin-ny/kanin-ny-fortjust-1' } };
+const avr = x => +x.toFixed(3);
 
 // Färgerna i ordning (klickarna överst på väggen, i den ordning de fylls)
 export const FARGER = [
@@ -99,7 +114,7 @@ export const FARGER = [
 const FEL = { banan: '#3C86D0', nalle: '#5E9E3A' };   // kritan skojar: blå banan, grön nalle
 
 export const RADER = [{ id: '00', vy: 'titel', d: 8.7, bild: 'Sångintrot och titelkortet' }];
-const rad = (id, vy, d, o = {}) => RADER.push({ id, vy, d, ...o });
+const rad = (id, vy, d, o = {}) => RADER.push({ id, vy, d, ...o, ...(SPRAK && o.ljud ? { ljud: o.ljud.map(([f, ...x]) => [LJUD_SPRAK[f]?.[SPRAK] ?? f, ...x]) } : {}) });
 
 // --- Hej: kaninen kommer med en tom korg, kritan hjälper till -----------------------------------------------------------------
 rad('i1', 'hej', 0.4 + L(1) + 1.2, { malin: [[1, 0.4]], ljud: [['hopp-mjuk/hopp-mjuk-3', 0.5, 0.5], ['hopp-mjuk/hopp-mjuk-4', 1.0, 0.5], NY('hej-1', 0.5 + L(1))],
@@ -135,7 +150,7 @@ fraga('banan', 17, '-ska');
 fyll('banan', [18, 19]); tillKorg('banan');
 
 // --- 3 Grodan: kaninen gissar fel (en boll?) ---------------------------------------------------------------------------------
-ritar('groda', 3.6, { till: 0, malin: [[20, 0.3]] });
+ritar('groda', Math.max(3.6, 0.6 + L(20)), { till: 0, malin: [[20, 0.3]] });
 rad('groda-boll', 'boll', 1.2 + L(21) + 2.2, { sak: 'groda', malin: [[21, 1.2]], ljud: [NY('fragande-1', 0.2)] });
 ritar('groda', 7.2, { vy: 'ritar-nara', t0: 0.2, malin: [[22, 1.0]] });
 namn('groda', 23, 'fortjust-2'); fraga('groda', 24, '-farg2');
@@ -151,8 +166,9 @@ rad('morot-ge', 'ge', 0.4 + L(31) + 1.2, { sak: 'morot', malin: [[31, 0.4]], ev:
 // feedback 2:35 "improve eating animation" (2026-12-22): ätandet i en egen närbild. Kaninen håller moroten i tassen framför magen, fyra tuggor
 // (BETT), tuggar emellan och blir jätteglad när den är slut. Första knaprandet före Malin.
 export const BETT = [0.6, 1.7, 2.8, 3.9];
-rad('morot-ata', 'ata', 6.6, { sak: 'morot', malin: [[32, 1.1]], ev: [['bett', 'morot', ...BETT]],
-  ljud: [...BETT.map((t, i) => ['knaper-morot/knaper-morot-' + (1 + i % 3), t]), NY('mmm-2', 5.0, 0.7)] });
+const MMM = Math.max(5.0, 1.3 + L(32));   // efter Malin
+rad('morot-ata', 'ata', MMM + 1.6, { sak: 'morot', malin: [[32, 1.1]], ev: [['bett', 'morot', ...BETT]],
+  ljud: [...BETT.map((t, i) => ['knaper-morot/knaper-morot-' + (1 + i % 3), t]), NY('mmm-2', MMM, 0.7)] });
 
 // --- 5 Blåbären: tre små bär, kaninen smakar ett (Sanna 2026-12-22: "remove the blanket", "blueberries"). Namnet sägs först med färgen --
 rad('bar-in', 'in', 0.4 + L(12) + GLES, { sak: 'bar', malin: [[12, 0.4]] });
@@ -165,15 +181,17 @@ rad('bar-smaka', 'smaka', 1.5 + L(37) + 1.0, { sak: 'bar', malin: [[37, 1.5]], e
 tillKorg('bar');
 
 // --- 6 Glassen: strut, kula, kula till ---------------------------------------------------------------------------------------
+const [KU1, KU2] = ORDTID.kula.map(x => avr(0.3 + x));
 rad('glass-rit', 'ritar-nara', 0.3 + L(38) + 3.0, { sak: 'glass', malin: [[38, 0.3]],
-  ev: [['rit', 'glass', 0.4, 2.0, 2], ['rit', 'glass', 2.1, 3.1, 3], ['rit', 'glass', 3.3, 4.2, 4], ['rit', 'glass', 4.4, 6.6, -1]], ljud: [RIT(4, 0.3, 6.4)] });
+  ev: [['rit', 'glass', 0.4, avr(KU1 - 0.1), 2], ['rit', 'glass', KU1, avr(KU2 - 0.2), 3], ['rit', 'glass', KU2, avr(KU2 + 0.9), 4], ['rit', 'glass', avr(KU2 + 1.1), avr(KU2 + 3.3), -1]], ljud: [RIT(4, 0.3, avr(KU2 + 3.1))] });
 namn('glass', 39, 'fortjust-2'); fraga('glass', 40, '-farg2'); fyll('glass', [41], { efter: 0.4 });
 rad('glass-mmm', 'mmm', 0.3 + L(42) + 0.7, { sak: 'glass', malin: [[42, 0.3]], ljud: [['slick/slick-1', 0.4 + L(42)], NY('mmm-2', 0.9 + L(42), 0.7)] });
 tillKorg('glass');
 
 // --- 7 Druvorna: en ring, två, tre -------------------------------------------------------------------------------------------
+const [RI2, RI3] = ORDTID.ring.map(x => avr(0.4 + x));
 rad('druvor-rit', 'ritar-nara', 0.4 + L(43) + 6.4, { sak: 'druvor', malin: [[43, 0.4]],
-  ev: [['rit', 'druvor', 0.4, 1.0, 0], ['rit', 'druvor', 1.15, 1.75, 1], ['rit', 'druvor', 1.9, 2.5, 2], ['rit', 'druvor', 3.0, 8.8, -1]], ljud: [RIT(6, 0.3, 8.6)] });
+  ev: [['rit', 'druvor', 0.4, avr(RI2 - 0.15), 0], ['rit', 'druvor', RI2, avr(RI3 - 0.15), 1], ['rit', 'druvor', RI3, avr(RI3 + 0.6), 2], ['rit', 'druvor', avr(RI3 + 1.1), avr(RI3 + 6.9), -1]], ljud: [RIT(6, 0.3, avr(RI3 + 6.7))] });
 vad('druvor'); namn('druvor', 44, 'fortjust-1'); fraga('druvor', 45); fyll('druvor', [46], { efter: 0.4 }); tillKorg('druvor');
 
 // --- 8 Nallen: grön? Nej, brun som kaninen -------------------------------------------------------------------------------------

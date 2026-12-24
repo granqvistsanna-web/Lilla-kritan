@@ -8,6 +8,9 @@
 //! `pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb) -> Svgr<'a>`.
 //! Bilderna heter som i JS (rut-body-tom.png …) och läggs i avsnittets media/. Riggprovet för alla: prov/figur/ (prov.sh <mapp> <feature>).
 //! Det som är utelämnat i alla (som i de äldre modulerna): skuggan, tandmunnen, tandborsten, saker i handen, kläder, ligga/golv (kroppRita).
+pub mod delar;
+pub use delar::Tillagg;
+
 use crate::rigg::{Ansikte, Pose, Rigg};
 use fframes::{FFramesContext, Svgr};
 use serde_json::{Map, Value};
@@ -83,6 +86,16 @@ pub fn ram<'a>(namn: &str, vb: Vb, s: f64, t: f64, innehall: Svgr<'a>) -> Svgr<'
         </defs>
         <g filter={boil_url}><g filter={kant_url}>{innehall}</g></g>
     </svg>)
+}
+
+/// rita() med Tillagg (en sak i handen): de figurer som har rita_med, övriga ritas utan.
+#[allow(unused_variables, clippy::too_many_arguments)]
+pub fn rita_med<'a>(mapp: &str, ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Option<Svgr<'a>> {
+    match mapp {
+        #[cfg(feature = "alma")]
+        "alpackan-alma" => Some(alma::rita_med(ctx, f, p, s, t, vb, till)),
+        _ => rita(mapp, ctx, f, p, s, t, vb),
+    }
 }
 
 /// Figurlistan: feature och modul, mappen i assets/karaktarer. Ger modulerna, rita(mapp, …) och rigg(mapp).

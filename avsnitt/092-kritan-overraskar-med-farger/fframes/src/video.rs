@@ -29,6 +29,7 @@
 //!
 //! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/rummet/rummet.mp4
 //!   och cargo run --release -- audio render -o ../scener/rummet/rummet-effekter.wav   (samma filnamn som Playwright-scenen)
+//!   Språken: -- --sprak en|de|pl före render/audio, data/rader-<språk>.json (hamta.mjs --sprak), filerna rummet-<språk>.mp4 och -effekter.wav
 use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
 use kritan::kanel;
 use kritan::klistermarke;
@@ -196,11 +197,13 @@ pub struct Rummet {
     ljud: Vec<Ljud>,
 }
 
-impl Default for Rummet { fn default() -> Self { Self::new() } }
+impl Default for Rummet { fn default() -> Self { Self::new(None) } }
 
 impl Rummet {
-    pub fn new() -> Self {
-        let j: Value = serde_json::from_str(include_str!("../data/rader.json")).expect("data/rader.json (node fframes/hamta.mjs)");
+    /// `sprak`: None = svenska, annars data/rader-<språk>.json (längder, tider, röstmapp och ljud ur hamta.mjs --sprak)
+    pub fn new(sprak: Option<&str>) -> Self {
+        let fil = format!("{}/data/rader{}.json", env!("CARGO_MANIFEST_DIR"), sprak.map_or(String::new(), |s| format!("-{s}")));
+        let j: Value = serde_json::from_str(&std::fs::read_to_string(&fil).unwrap_or_else(|e| panic!("{fil}: {e} (node fframes/hamta.mjs)"))).expect("raderna");
         let rost: Vec<(String, f64)> = j["ROST"].as_array().unwrap().iter().map(|r| (r[0].as_str().unwrap().to_string(), r[1].as_f64().unwrap())).collect();
         let mut acc = 0.;
         let mut rader = vec![];
@@ -248,14 +251,13 @@ impl Rummet {
         let farger = j["FARGER"].as_array().unwrap().iter().map(|f| (f["sak"].as_str().unwrap().to_string(), f["hex"].as_str().unwrap().to_string())).collect();
         let mut v = Rummet { rader, rost, rostmapp: j["ROSTMAPP"].as_str().unwrap().into(), farger, saker, regn_rit, ev, t_nick, t_rulla, t_krita_filt, bett, smak,
             duration, rigg: Rigg::kanel(), blink: Blinka::new(92), ljud: vec![] };
-        v.ljud = ljud::las(&v.ljudlista(), ROT);
+        v.ljud = ljud::las(&v.ljudlista(&j), ROT);
         v
     }
     pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, "farger092") }
 
     // ---- ljudet (ljud() i index.html), utan hemmaljudet (feedback 0:46) och med bädden lägre (0:17) ----
-    fn ljudlista(&self) -> String {
-        let j: Value = serde_json::from_str(include_str!("../data/rader.json")).unwrap();
+    fn ljudlista(&self, j: &Value) -> String {
         let e = "assets/ljud/effekter/";
         let vol = |f: &str| { let n = f.rsplit('/').next().unwrap(); if n.starts_with("kanin-") || n.starts_with("glitter") || n.starts_with("pling") { 0.85 } else { 1. } };
         let mut ut = vec![];

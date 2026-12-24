@@ -9,11 +9,12 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-24 (*"Approve script"*). Förslagen under *Öppet* gäller tills Sanna säger annat: *tvättar sig* och *torkar sig*, *blundar* sist, *"God natt, grisen!"* | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Rekvisita | genomgången 2026-12-24: **alla fjorton sakerna har urklipp** i `assets/rekvisita/<sak>/cut/`, inga nya saker. Två val för Sanna: vilket badkar (rosa `badkar`, blå `badkar-bla`, blå med kran) och vilken handduk (`handduk-krok` som hänger, eller den rutiga). Ingen har sett dem ihop på papperet än | *Saker på papperet* nedan |
+| 2 · Rekvisita | ✅ **alla fjorton sakerna har urklipp** i `assets/rekvisita/<sak>/cut/`, inga nya saker. Sanna valde 2026-12-24 **blått badkar med kran** (`badkar-bla-kran`) och **rutig handduk** (`handduk-rutig`), samma som i riggprovet | *Saker på papperet* nedan, [valbilden](rorelser/val-badkar-och-handduk.png) |
 | 3 · Röst | **kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24: *"we cant record until 28 dec"*). Till dess görs det som inte behöver rösten: grind 2 och 4 | [`rost.txt`](rost.txt) |
 | 4 · Ljud | genomgången mot ljudbankens anteckningar 2026-12-24: **allt finns, inga nya ljud**. Bytt ur första förslaget: `klunk` (är mjölk som hälls) → `slurp-3`–`6` (`slurp-1` och `-2` är tysta), `noff-gullig` → bara `-2` och `-4`. Ingen har lyssnat för den här filmen, se *Ljuden* nedan | kolumnen *Ljud* under Rader |
-| 5 · Animatik | – | – |
-| 6 · Scenen | – (fframes, som 109) | – |
+| Rörelserna (före 5) | **riggprov klart 2026-12-24, väntar på Sanna** under *Att granska* (`112-rorelser`): alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
+| 5 · Animatik | – (väntar på rösten) | – |
+| 6 · Scenen | craten `ord112` finns med rörelserna, men ingen film (remsan, gången mellan sakerna, märkena och titeln saknas) | [`fframes/`](fframes/) |
 
 ## Kort
 
@@ -38,7 +39,7 @@ Från vänster till höger på remsan. Allt finns i `rekvisita/` och `assets/rek
 |---|---|---|
 | Handfatet, med muggen och tandborsten på kanten | `handfatet`, `tandborstmuggen`, `tandborsten` | tvättar sig, borstar |
 | Pallen med vällingflaskan | `pall`, `vallingflaska` | dricker |
-| Badkaret, badankan, handduken över kanten | `badkar` (rosa, blå eller blå med kran), `badanka`, `handduk` (`handduk-krok` eller den rutiga) | badar, plaskar, torkar sig |
+| Badkaret, badankan, handduken över kanten | `badkar-bla-kran`, `badanka`, `handduk-rutig` | badar, plaskar, torkar sig |
 | Nallen | `nalle` | kramar |
 | Golvkudden och bilderboken, grisen sitter där | `golvkudde` (från 109), `bilderbok` (stängd, sedd framifrån) | läser |
 | Sängen med kudden och täcket | `sangen`, `kudde`, `tacket` | blundar |
@@ -47,6 +48,26 @@ Från vänster till höger på remsan. Allt finns i `rekvisita/` och `assets/rek
 Tvålen har ingen bild i `assets/rekvisita/`. Skummet i kod räcker, så ingen ny sak behövs.
 
 **Rörelser.** Finns: gången, vinken, `borstar`, `sitter`, `haller`, `magen` och `stolt` i kaninens rigg, `bada` och `skum` i riggarna, grisens `sitter`. **Nya:** tvättar tassarna, dricker ur flaskan, plaskar, torkar öronen, kramar nallen, läser (håller boken), och kaninen **ligger på sidan** (kaninens rigg saknar `sover`-posen som älgen har).
+
+## Rörelserna (riggprov)
+
+Byggt 2026-12-24 i `fframes/`: rörelserna är rena tal i `src/rorelser.rs` (en funktion per ord), ritningen i `src/video.rs`. Animatiken kan anropa samma funktioner med röstens tider.
+
+| Fil | Vad |
+|---|---|
+| [`rorelser/rorelser-prov.mp4`](rorelser/rorelser-prov.mp4) | provfilmen, 91 s: tio klipp i manusordning (*läser* är två: grisen ensam, sedan båda) |
+| [`rorelser/kontaktark.jpg`](rorelser/kontaktark.jpg) | sex bilder per klipp |
+| [`rorelser/marken/`](rorelser/marken/) | nio kandidater till klistermärkena, en per ord (hela bilden, inte frilagda) |
+| [`rorelser/val-badkar-och-handduk.png`](rorelser/val-badkar-och-handduk.png) | valet, avgjort: C (blått med kran) och 2 (rutig) |
+
+Valt under bygget:
+
+- **Kranen** på handfatet är ritad i kod, högre än bildens, så att tassarna får plats under strålen. Muggen med tandborsten står på handfatets vänstra kant, bara i *borstar*.
+- **Badet** har två bilder med raka klipp: helbild när kaninen hoppar i och ur, halvnära när den sitter i.
+- **Kaninen läser** bredvid grisen med nallen i knät. Den ena tassen håller i boken.
+- **Bladet** som vänds syns bara ovanför pärmen, eftersom boken bara finns stängd.
+
+Kör: `cargo test --release` (inga ryck, fötterna över badkarskanten), `ord112 render -o …`, `LAGE=marke` och `LAGE=val` för stillbilderna. Byggen och renderingar genom `verktyg/rendera-plats.sh`.
 
 ## Rader
 

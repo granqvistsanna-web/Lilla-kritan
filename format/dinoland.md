@@ -54,8 +54,14 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 
 ## Introt och slutet
 
-- **Titeln och kameran börjar med musiken.** Första bokstaven är på väg i bild 1 och kameran rör sig neråt från första tonen, utan stopp in i den stora rörelsen (*"looks odd when music start and there is no motion"*).
-- Titeln försvinner uppåt när kameran når marken. Dinon springer redan när hon syns.
+- **Introt är Flygturen** (Sanna 2026-12-24, skiss 4 av fyra: *"i like this! keep this"*; hennes idé: en flygtur över Dinoland, titeln sätter sig i himlen, kameran går ner till avsnittet). 6,8 s till `dino-jingel-b`:
+  - 0–3,9 s: flygklippet över dalen (`produktion/da2/intro/flyg/flygtur-veo.mp4`, gjort i Google Flow ur dalens huvudmålning) glider fram och lyfter mot den rosa himlen.
+  - 3,2 s: *Dinoland* sätter sig i himlen bokstav för bokstav, 4,3 s raden under (*Avsnitt N*, *Episode N*, *Folge N*, *Odcinek N*).
+  - 5,15–6,25 s: kameran går ner till avsnittet, titeln försvinner uppåt. Avsnittet börjar när kameran börjar gå ner, så dinon rör sig redan när hon syns.
+  - Tiderna ändras inte utan att Sanna ber om det. Samma intro i alla avsnitt och språk; bara raden under titeln byts.
+- **Så läggs det på:** avsnittet renderas utan egen titel och får introt med `bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs <avsnitt.mp4> --avsnitt "Avsnitt 2"`. En film som redan har det gamla introt (Dinoland 1) får det nya ovanpå, på samma tider, med `--har-intro`: ljud och längd rörs inte. Se `produktion/da2/intro/README.md`.
+- **Rörelsen börjar med musiken.** Bilden rör sig från första tonen (*"looks odd when music start and there is no motion"*).
+- Det gamla introt (titeln i himlen från bild 1 och kameran rakt ner, 4,2 s) finns kvar i avsnitt 1:s scenkod men används inte i nya avsnitt.
 - **Slutet:** vink, kritringen, ca 0,6 s svart, prenumerera-kortet. Kortets ljud är mycket tystare än filmen: höj det 10 dB.
 - **Kritringen siktar mitt emellan huvudenas ytterkanter**, mätt i bild, så att båda dinorna skärs samtidigt och syns så länge som möjligt (2026-12-23). Mitt emellan ögonen räcker inte: då försvann rosa dinon först.
 
@@ -141,6 +147,23 @@ Sanna 2026-12-24: *"the assets might look better grouped sometimes. like pretty 
 7. **Allt står på marken.** Foten tonar ut i gräs, och det som växer får krittuvor framför sig (*"maybe some small crayon grass to bottom"*).
 8. **Siluetten först.** Hållningen ska gå att läsa som en form mot fonden, och det finns luft i blickens riktning. Den som blundar och räknar syns i halvbild (*"too close cramped"*).
 9. **Planera före bygget:** platsen på kartan, en skiss uppifrån (vad är fond, scen och förgrund), en stillbild per kamera, sedan scenen.
+
+### Den långa dalen
+
+Byggd 2026-12-24, **väntar på Sannas ja** (hon har inte sett horisonten i bild än). Provet: `produktion/da2/platser/dal-gang.mp4`, stillbilder i `stills/dal/`, scenen `dal.html` + `dal.js`.
+
+Hennes ord, i ordning: *"less is more"*, *"we will need a flat surface for the scene with dinos"*, *"the same typ of scene but like x3 … dinos might move and camera might move so diffrent bg will show"*, *"more trees i horisont, and more flat whwere they walk with a bit more grass details and maybe flower in grass"*, *"a bit animation in trees like slight wind rustle"*, *"the water will need to be animated subtle"*. Om den första, kuperade dalen: *"i thin there are too many levels and miss the old horisont"*.
+
+- **Tre nivåer, aldrig fler:** himmel, ett lågt band med mörkgröna kullar och små träd, en enda plan äng. Inga gröna kullar emellan, inga marklinjer i ängen. Mätt i `produktion/da2/platser/granskning.md`.
+- **Horisonten är rak och ligger på 0,449** av bildhöjden, som i Dinoland 1. Träden står med foten på linjen, i ojämna grupper, inte uppe på krönen.
+- **En sak per bildbredd** (9 m), tom äng emellan. Kamerans läge i meter står inom parentes: skogskanten (0), fruktpalmen (5,6), dammen (14), grottan (23,5, grund och ljus), Jättarnas stig (36,6). På kartan är det Skogsbrynet, Stora ängen, Dammen, Stenbacken och Jättarnas stig.
+- **Saker som ligger på marken** (fotspår) dras ut i djupled och pekar rakt bort. Från så låg ögonhöjd läses de annars som pölar.
+- **Allt ligger på sin plats i meter** (`sak(…)` i `dal.js`), så att nära saker glider fort och horisonten långsamt när kameran följer med i sidled. Ängen, solens skugga, kritgräset och fruktpalmen är Dinoland 1:s egna. Sidan körs med `&kritig&ljus`.
+- **Kameran får följa med i sidled när dinorna går.** Annars gäller raka klipp, inga zoomar.
+- **Helbild:** 210 bildpunkter per meter, rosa dinon ca 30 % av bildhöjden.
+- **Vinden** böjer bara kronorna, ca 1 % av bildbredden totalt, och stammens fot står still. **Vattnet** har bara de målade strecken som glider svagt.
+- **Blommor** högst en liten grupp per bildbredd, nedanför dinornas fötter.
+- **Nya saker till dalen:** Flow-bild på vit botten i `langa-dalen/v3-lager/kalla/`, klipp med `saker.py` (räknar bort `&ljus`-filtret, så att färgen blir rätt i sidan). Horisontbandet byggs av `bygg.py`.
 
 **Nya bilder varje avsnitt** (*"dino land always need new asstes that fit the prehistoric and style, use the other assets as ref and create new ones"*) görs i **Google Flow** (Sanna 2026-12-24: *"use google flow"*), aldrig ritade i kod: `mcp__flow__flow_generate`, `model: "Nano Banana 2.1"`, 0 krediter. Stilreferens är alltid Dinoland 1:s egna Flow-bilder, `produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg` och `bakgrund-flow.jpg`, så att allt nytt får samma kraftiga krita, samma färgstyrka och samma enkla former. Växterna är kottepalm, trädormbunke, fräken och ormbunke. **Inga berg i horisonten** (*"remove the moutain in bg i dont like it"*).
 

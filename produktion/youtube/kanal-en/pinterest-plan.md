@@ -34,7 +34,7 @@ Slutsats: pins om alfabetet, färger, årstider och djurläten leder, vardagsrut
 - **Åldern står i varje bild:** *For toddlers, ages 1–4* (Sanna 24/12). Regeln från 17/12 säger lägsta ålder 2 år i texter; vilken som gäller för pins är frågat men inte besvarat.
 - **Våra egna regler gäller:** *toddler*, aldrig *baby*; "slow paced" och "low stimulation" bara på bilderböcker och godnattsagor, inte på sånger och ABC; sångerna kallas inte *calm*; inga djurnamn; inga andra serier eller varumärken, alltså inga listor av typen "10 low stimulation shows" med andras program; skriv inte att något är gjort utan AI.
 - **Lugna bilder.** Små leenden, dova bakgrunder, inget konfetti. Föräldern väljer.
-- Texterna till de 16 stillbilderna är lästa mot de engelska manusen och mixarnas listor 24/12 (sex rättade: 1, 2, 9, 10, 11, 13). Klippens texter (3, 7, 18, 20) är inte lästa än.
+- Texterna till de 16 stillbilderna är lästa mot de engelska manusen och mixarnas listor 24/12 (sex rättade: 1, 2, 9, 10, 11, 13). Klippens texter (3, 7, 18, 20) är lästa mot manusen 24/12 (två rättade: 18 nämnde vante och pulka, som inte finns i 064, och 20 sa att räven kör hem äpplena).
 
 ## Konto (Sanna, ca 20 min)
 
@@ -65,6 +65,42 @@ Fyra tavlor från start, en femte i fas 2. **De fyra är skapade 2026-12-24** (o
 ## De första 20 pinsen
 
 16 stillbilder och 4 korta klipp. Texten i varje stillbild (titel, raden under och minuterna) står i `verktyg/pin.html`, och de 16 bilderna ligger i `pinterest/pin-NN.png`. Stillbilder leder, eftersom ett (svagt) mått visar att de ger fler klick ut än video. Fem pins i veckan i fyra veckor, en per vardag.
+
+### Läget 2026-12-24
+
+Alla 16 stillbilder är upplagda på `pinterest.com/tinycrayontv`, var och en med länken till sin egen YouTube-video och med *Markera som AI-modifierad* påslagen (Sanna 24/12: märk dem). Rutan *AI-genererad person eller röst* är inte ikryssad.
+
+| Pin | Tavla | När |
+|---|---|---|
+| 1 Learn the Alphabet A–H | A | publicerad 24/12, `pinterest.com/pin/281897257923134326/` |
+| 6 Guess the Animal Sound | D | publicerad 24/12 |
+| 10 The Fox Brushes Teeth | B | publicerad 24/12 |
+| 16 12 Slow Paced Stories | C | publicerad 24/12 |
+| 8 Learn the Seasons | D | publicerad 24/12 |
+| 2 ABC I–P | A | fre 25/12 kl. 21 |
+| 11 Toothbrushing Song | B | mån 28/12 kl. 21 |
+| 12 Potty Time | B | tis 29/12 kl. 21 |
+| 13 Bedtime with the Zebra | B | ons 30/12 kl. 21 |
+| 14 Doctor Visit | B | tors 31/12 kl. 21 |
+| 17 9 Little Animal Stories | C | fre 1/1 kl. 21 |
+| 4 Letter D | A | mån 4/1 kl. 21 |
+| 5 Letter of the Week | A | tis 5/1 kl. 21 |
+| 9 Learn Colors | D | ons 6/1 kl. 21 |
+| 15 Dentist Visit | B | tors 7/1 kl. 21 |
+| 19 Spring Story | C | fre 8/1 kl. 21 |
+
+Tiderna är svensk tid (kl. 21 är eftermiddag i USA). De schemalagda syns under profilen → Skapade → *Schemalagd pins* . Pinterests ruta vid schemaläggningen säger att en schemalagd pin inte går att ändra, men att titel och taggar fortfarande kan redigeras (inte provat). Klippen (3, 7, 18, 20) är gjorda 24/12 men inte upplagda, de väntar på Sannas granskning.
+
+| Klipp | Tavla | Fil | Längd | Vad som syns |
+|---|---|---|---|---|
+| 3 The Letter B | A | `pinterest/klipp/klipp-03.mp4` | 13 s | kritan ritar B på klossen, B:et får ögon, björnen ritas och blir levande |
+| 7 Who Says Moo? | D | `pinterest/klipp/klipp-07.mp4` | 12 s | kritan ritar kon, kon blir levande, *"A cow! The cow says moo."* |
+| 18 Winter Story | C | `pinterest/klipp/klipp-18.mp4` | 14 s | boken öppnas, snön lägger sig, kaninen kommer och vinkar |
+| 20 The Crayon Draws | C | `pinterest/klipp/klipp-20.mp4` | 8 s | kritan ritar skottkärran och den blir levande |
+
+Förslag på dagar, i samma takt (en per vardag, kl. 21): mån 11/1 klipp 7, tis 12/1 klipp 3, ons 13/1 klipp 18, tors 14/1 klipp 20. Slå på *Markera som AI-modifierad* som på stillbilderna.
+
+**Så läggs en pin upp** (`pinterest.com/pin-creation-tool/`): flera bilder på en gång blir utkast som ligger kvar i 30 dagar. Fyll i titel, beskrivning, länk och tavla, slå på *Markera som AI-modifierad* och, för senare, *Publicera vid ett senare tillfälle* med datum i kalendern och tid i listan (halvtimmar). Efter varje publicering visas en ruta om Pinterests webbläsartillägg; stäng den.
 
 ### Vecka 1
 
@@ -101,12 +137,12 @@ Twelve little animal stories about everyday things: bath time, breakfast, gettin
 ```
 
 **18. Klipp 8–12 s, tavla C** · `https://www.youtube.com/watch?v=o01k6M3g4Dw`
-Klipp: pop-up-boken öppnas och vintern reser sig.
+Klipp: boken öppnas, snön lägger sig och kaninen kommer.
 ```
 Winter in a Pop-Up Book | Slow Paced Winter Story for Toddlers
 ```
 ```
-Open the book and it is winter. Build a snowman with the bunny in a slow paced crayon story for toddlers. Learn winter words like snow, mitten and sled.
+Open the book and it is winter. Build a snowman with the bunny in a slow paced crayon story for toddlers. Learn winter words like snowflake, snowball and scarf.
 ```
 
 ### Vecka 2
@@ -149,13 +185,13 @@ Klipp: kritan ritar skottkärran och bilden blir levande.
 A Crayon Draws and the Picture Comes to Life | Slow Paced Cartoons for Toddlers
 ```
 ```
-The crayon draws a wheelbarrow, and the fox can carry the apples home. Slow paced crayon stories for toddlers, one small thing at a time.
+The crayon draws a wheelbarrow, and now the fox has somewhere to put the apples. Slow paced crayon stories for toddlers, one small thing at a time.
 ```
 
 ### Vecka 3
 
 **3. Klipp 8–12 s, tavla A** · `https://www.youtube.com/watch?v=GEaQQVSG_uk`
-Klipp: kritan ritar ett stort B och björnen kommer in.
+Klipp: kritan ritar ett stort B, och björnen ritas och blir levande.
 ```
 Letter B for Toddlers | The Bear Wants to Play
 ```
@@ -164,7 +200,7 @@ Letter of the week: B. The crayon draws a big B, and the bear wants to play. A s
 ```
 
 **7. Klipp 8–12 s, tavla D** · `https://www.youtube.com/watch?v=Hu53ZnAEX5k`
-Klipp: en gissning med frågan som text i bild (klippet spelas oftast utan ljud).
+Klipp: kritan ritar kon och den blir levande, med frågan *Who Says Moo?* som text i bandet (klippet spelas oftast utan ljud).
 ```
 Animal Sounds Game for Toddlers | Who Says Moo?
 ```
@@ -240,8 +276,8 @@ Open the book and it is spring. Help the little flowers grow in a slow paced cra
 
 ## Det som behöver byggas
 
-1. **En pinmall** (1000×1500) ur miniatyrernas delar. **Byggd 2026-12-24, mallen godkänd av Sanna samma dag, de 16 stillbilderna renderade:** hjältebilden överst, bandet i miniatyrens färg med titeln i Fredoka och en mindre rad under, en gul etikett med åldern på kanten (*For toddlers, ages 1–4*), minutcirkeln och *Tiny Crayon TV on YouTube* nederst. Sanna 24/12: åldersgruppen ska synas, och att det är en YouTube-video för små barn. Koden är `miniatyr.pin` i `verktyg/miniatyr.js`, en rad per pin i `verktyg/pin.html` (`PINS`), och `node verktyg/pin-render.mjs [id]` ger `pinterest/pin-NN.png` och `pinterest/granska.png` (alla stort och i telefonens flöde). Mallen för klippen (1080×1920) är inte gjord.
-2. **Fyra klipp** ur de färdiga filmerna, stående, med 16:9-bilden i mitten och titeln ovanför.
+1. **En pinmall** (1000×1500) ur miniatyrernas delar. **Byggd 2026-12-24, mallen godkänd av Sanna samma dag, de 16 stillbilderna renderade:** hjältebilden överst, bandet i miniatyrens färg med titeln i Fredoka och en mindre rad under, en gul etikett med åldern på kanten (*For toddlers, ages 1–4*), minutcirkeln och *Tiny Crayon TV on YouTube* nederst. Sanna 24/12: åldersgruppen ska synas, och att det är en YouTube-video för små barn. Koden är `miniatyr.pin` i `verktyg/miniatyr.js`, en rad per pin i `verktyg/pin.html` (`PINS`), och `node verktyg/pin-render.mjs [id]` ger `pinterest/pin-NN.png` och `pinterest/granska.png` (alla stort och i telefonens flöde). Mallen för klippen (1080×1920) gjordes samma dag: samma band, etikett och text som stillbilderna, och i bildens plats rör sig filmen. Ramen ritas av samma `miniatyr.pin`, flyttad ner i en 9:16-ruta, i `pinterest/klipp.html` (raderna `KLIPP`). Koden ligger där och inte i `verktyg/`, så att ändringar i klippen inte stoppar molnrenderingar. Sanna har inte sett mallen än.
+2. **Fyra klipp** ur de färdiga engelska filmerna. **Gjorda 2026-12-24:** `node produktion/youtube/kanal-en/pinterest/klipp-render.mjs [id]` ger `pinterest/klipp/klipp-NN.mp4` (1080×1920, H.264, med filmens ljud), en stillbild per bit och `pinterest/klipp/granska.png`. Filmen fyller rutans höjd och beskärs i sidled (knappt halva bredden syns), i stället för en liten 16:9-ruta i mitten, så att figuren blir stor i flödet. Varje bit börjar och slutar i en paus i rösten (mätt i ljudet och läst med whisper), så inget ord klipps. Klippen går genom `rendera-plats.sh`.
 3. **En CSV** för bulkuppladdning (titel, bildlänk, tavla, beskrivning, länk, datum). Bilderna måste då ligga på en öppen adress. Annars läggs fem pins upp för hand varje vecka, vilket också går fort.
 
 ## Efter de första fyra veckorna
@@ -259,11 +295,11 @@ Open the book and it is spring. Help the little flowers grow in a slow paced cra
 
 ## Obekräftat
 
-- Om en YouTube-länk spelas upp inne i Pinterest eller alltid går vidare till YouTube. Prova med pin 1.
+- ~~Om en YouTube-länk spelas upp inne i Pinterest eller alltid går vidare till YouTube.~~ Bekräftat 24/12 med pin 1: pinnen visar knappen *Besök webbplatsen på youtube.com* och länken går ut till YouTube, ingen uppspelning i Pinterest.
 - Om YouTube-kanalen går att koppla till kontot. Troligen borttaget; titta under Inställningar.
 - Stillbildens format 2:3 står inte på Pinterests specifikationssida i dag, men är den vanliga standarden.
-- Pinterest kan märka bilder som "AI modified". Om märkningen minskar spridningen är okänt.
-- Schemaläggarens gränser: en hjälpsida säger 30 dagar och 10 pins i kö, en annan två veckor.
+- Pinterest kan märka bilder som "AI modified". Vi märker dem själva (Sanna 24/12), och pinnen får då etiketten *AI-modifierad*. Om märkningen minskar spridningen är okänt.
+- ~~Schemaläggarens gränser.~~ Sett 24/12: kalendern går 30 dagar framåt (till 22/1), och 11 pins i kö gick bra, så gränsen på 10 gäller inte.
 - YouTube säger inte uttryckligen att extern trafik räknas i tittartimmarna, men undantar den inte heller.
 - Sökvolymen för "low stimulation shows for toddlers". Kolla i Pinterest Trends innan tavla C får fler pins.
 

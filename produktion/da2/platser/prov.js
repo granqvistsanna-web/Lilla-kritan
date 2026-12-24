@@ -26,6 +26,9 @@
       const m = new THREE.Vector3(F.x, 0, F.z + dz).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot); return m.add(new THREE.Vector3(x, y + F.y + ly + m.z * t, z)); }, () => lut * fram * RG);
     vridL('neck_01', 0.5 * nick * RG, 0.4 * vand * RG, 0); vridL('neck1', 0.5 * nick * RG, 0.6 * vand * RG, 0); for (const n of ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05']) vridL(n, svans * RG, 0, 0); L.grp.updateMatrixWorld(true); if (!lut) lillaSula(y);
     L.skugga.position.set(x, y + 0.004, z); L.skugga.rotation.set(-PI / 2 - lut * RG, 0, 0); }
+  // den mjuka skuggan under kroppen: mörk olivgrön med jämn kärna, så att dinorna står på gräset (bas.html:s egen är för svag mot målningen)
+  { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(44,66,20,0.62)'); gr.addColorStop(0.55, 'rgba(44,66,20,0.42)'); gr.addColorStop(1, 'rgba(44,66,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; for (const m of [skuggaF, L.skugga]) { m.material.map = t; m.material.needsUpdate = true; m.renderOrder = -1; } }
   const fonder = {}, hamta = async f => f && (fonder[f] ??= await lasT(f));
   for (const S of [...LAGEN, { fond: 'langa-dalen/hela.jpg' }]) { await hamta(S.fond); await hamta(S.fram); }
   // utsnittet ur målningen, 16:9: mitt = var i bredd (0–1), hojd = hur stor del av höjden som syns (1 = hela), topp = var utsnittet börjar uppifrån (0–1)
@@ -39,9 +42,21 @@
     for (const [fas, ner] of [[0, 0.05], [0.5, -0.06]]) { const u = (t / 6 + fas) % 1; vc.globalAlpha = 0.85 * Math.sin(PI * u) ** 2; vc.drawImage(VB, VC.width * 0.09 * (u - 0.5), VC.height * ner); }
     vc.globalAlpha = 1; vc.globalCompositeOperation = 'destination-in'; vc.drawImage(VB, 0, 0);
     fc.globalCompositeOperation = 'lighten'; fc.drawImage(VC, (VA.x * img.width - bx) * k, (VA.y * img.height - by) * k, VA.b * img.width * k, VA.h * img.height * k); fc.globalCompositeOperation = 'source-over'; FT.needsUpdate = true; }
+  // vinden i träden (Sanna 24/12: "a bit animation in trees", "like slight wind rustle"): bilden böjs där vind.png är ljus (kronorna; stammens fot är svart och står still).
+  // En långsam gung för hela kronan och ett svagt prassel som skiljer sig från blad till blad, i mjuka vindpustar som drar från vänster till höger
+  const VK = await TL.loadAsync('../platser/langa-dalen/vind.png'), VRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }), VS = new THREE.Scene(), VM = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false,
+    uniforms: { bild: { value: FT }, vind: { value: VK }, ruta: { value: new THREE.Vector4() }, t: { value: 0 }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, k: { value: 1 } },
+    vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `varying vec2 v; uniform sampler2D bild, vind; uniform vec4 ruta; uniform float t, k; uniform vec2 px;
+      void main() { vec2 p = ruta.xy + v * ruta.zw; float s = texture2D(vind, p).r, x = p.x * 40., pust = .55 + .45 * sin(t * .55 - x * .35);
+        vec2 d = vec2(sin(t * 1.15 - x * .8) * 7. * pust + sin(t * 3.6 - x * 9. + p.y * 60.) * 1.6 * pust, sin(t * 3.1 + x * 11. + p.y * 45.) * 1.4 * pust) * s * k;
+        gl_FragColor = texture2D(bild, v - d * px); }` });
+  { const q0 = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), VM); q0.frustumCulled = false; VS.add(q0); } FT.generateMipmaps = false; FT.minFilter = THREE.LinearFilter;
+  function blas(img, S, t) { if (!S.fond.startsWith('langa-dalen/')) { scen.background = FT; return; } const [bx, by, bb, bh] = tack(img, S), U = VM.uniforms; U.ruta.value.set(bx / img.width, 1 - (by + bh) / img.height, bb / img.width, bh / img.height); U.t.value = t; U.k.value = H / 1080 / (S.hojd ?? 1);
+    r.setRenderTarget(VRT); r.render(VS, kam); r.setRenderTarget(null); scen.background = VRT.texture; }
   // ?gang: båda går åt höger och kameran följer med, så att målningen glider förbi (Sanna 24/12: "dinos might move and camera might move so diffrent bg will show"). Farten är hundgångens, så att fötterna står still mot marken
-  const GANG = q.has('gang') && { fran: 0.37, tid: 14, ppm: 285 };
-  const gangLage = t => { const img = fonder['langa-dalen/hela.jpg'].image, x = KLIPP_FART * t; return { fond: 'langa-dalen/hela.jpg', hor: 0.44, fot: 0.9, ppm: GANG.ppm, mitt: GANG.fran + x * GANG.ppm / 1080 * img.height / img.width, rosa: { z: 0.95, gang: t / KLIPP_TID % 1, nick: 3 * Math.sin(2 * PI * t / KLIPP_TID) }, lilla: { z: -1.35, gang: t / 0.62 % 1, steg: KLIPP_FART * 0.62 } }; };
+  const GANG = q.has('gang') && { fran: 0.36, tid: 16, ppm: 285 };
+  const gangLage = t => { const img = fonder['langa-dalen/hela.jpg'].image, x = KLIPP_FART * t; return { fond: 'langa-dalen/hela.jpg', hor: 0.44, fot: 0.855, ppm: GANG.ppm, mitt: GANG.fran + x * GANG.ppm / 1080 * img.height / img.width, rosa: { z: 0.95, gang: t / KLIPP_TID % 1, nick: 3 * Math.sin(2 * PI * t / KLIPP_TID) }, lilla: { z: -1.35, gang: t / 0.62 % 1, steg: KLIPP_FART * 0.62 } }; };
   window.DURATION = GANG ? GANG.tid : LAGEN.length;
   window.seek = async tt => { const S = GANG ? gangLage(tt) : LAGEN[Math.min(LAGEN.length - 1, Math.round(tt))], ppm = S.ppm * H / 1080, D = H / 2 / Math.tan(15 * RG) / ppm;
     // kameran tittar vågrätt ur ögonhöjd; bilden flyttas i höjdled (inte lutas), så att raka stammar förblir raka och horisonten hamnar på S.hor
@@ -49,10 +64,9 @@
     for (const k in UT) UT[k] = 0; for (const k in UTL) UTL[k] = 0; blink = BLINK_L = BARL = 0; Object.assign(window, { BAR: 0, BAR_KLASE: 0, KAST: -1, PALM_GUNG: 0, KLASE_GUNG: 0 });
     hel.visible = skuggaF.visible = L.grp.visible = L.skugga.visible = false; UT.leende = UTL.leende = 0.7; if (S.rosa) { Object.assign(UT, S.rosa.min); rosa(S.rosa); } if (S.lilla) { Object.assign(UTL, S.lilla.min); lilla(S.lilla); }
     // ingen kastad skugga: ytan som tar emot den kan bara luta åt ett håll och skar bort den gula dinon. Var och en har sin mjuka skugga under kroppen
-    skuggaF.material.opacity = L.skugga.material.opacity = 1; skuggaF.renderOrder = L.skugga.renderOrder = -1;
     const L0 = S.rosa ?? S.lilla ?? {}; SKUGGYTA.visible = false;
     sol.position.copy(hel.position).setY(L0.y ?? 0).add(SOL_OFF); sol.target.position.copy(hel.position).setY(L0.y ?? 0); sol.target.updateMatrixWorld();
     tuvor.forEach((s, i) => { const T = S.tuvor?.[i]; s.visible = !!T; if (T) { const [z, h, x = -0.45, y = 0] = T; s.scale.set(h * 1.45, h, 1); s.position.set(x, y, z); } });
-    fondRita(fonder[S.fond].image, S, tt); scen.background = FT; scen.onBeforeRender = () => {};
+    fondRita(fonder[S.fond].image, S, tt); blas(fonder[S.fond].image, S, tt); scen.onBeforeRender = () => {};
     r.render(scen, kam); ctx.clearRect(0, 0, W, H); if (S.rosa) ansikte(); if (S.lilla) ansikteLilla(); if (S.fram) ctx.drawImage(fonder[S.fram].image, ...tack(fonder[S.fram].image, S), 0, 0, W, H); };
 }

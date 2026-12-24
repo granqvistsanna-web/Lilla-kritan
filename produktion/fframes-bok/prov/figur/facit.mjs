@@ -19,6 +19,7 @@ p.on('pageerror', e => console.error('sidfel:', e.message)); p.on('console', m =
 await p.goto(`http://localhost:${server.address().port}/produktion/fframes-bok/prov/figur/figur.html?figur=${MAPP}`);
 await p.waitForFunction(() => window.ready, null, { timeout: 60000 });
 const fall = await p.evaluate(() => window.fall), bilder = await p.evaluate(() => window.bilder), blink = await p.evaluate(() => window.blink);
+const [saker, klader] = await p.evaluate(() => [window.saker, window.klader]);   // sakerna i handen och kläderna (figur.html), för Rust-sidan
 for (const d of [`js/${MAPP}`, `media/${MAPP}`]) { await rm(join(HAR, d), { recursive: true, force: true }); await mkdir(join(HAR, d), { recursive: true }); }
 await mkdir(join(HAR, 'fall'), { recursive: true });
 for (const u of bilder) await symlink(join(ROT, decodeURIComponent(u)), join(HAR, `media/${MAPP}`, basename(decodeURIComponent(u)))).catch(() => {});
@@ -26,6 +27,6 @@ for (const [i, { n }] of fall.entries()) {
   const png = await p.evaluate(([i, s]) => window.rita(i, s), [i, S]);
   await writeFile(join(HAR, `js/${MAPP}/${String(i).padStart(3, '0')}-${n}.png`), Buffer.from(png.split(',')[1], 'base64'));
 }
-await writeFile(join(HAR, `fall/${MAPP}.json`), JSON.stringify({ s: S, blink, bilder: bilder.map(u => basename(u)), fall }, null, 1));
+await writeFile(join(HAR, `fall/${MAPP}.json`), JSON.stringify({ s: S, blink, bilder: bilder.map(u => basename(u)), saker, klader, fall }, null, 1));
 console.log(fall.length, 'fall,', bilder.length, 'bilder, blink', blink);
 await b.close(); server.close();

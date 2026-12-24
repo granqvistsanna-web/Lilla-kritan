@@ -1,6 +1,6 @@
 # Dinoland 7: Dinon och flygdinon (plan och manus 1, utkast 2026-12-24)
 
-Sannas idé 24/12: *"plan a dinoland video with the flying dino, pink dino and flying dino meet"*. Följer [format/dinoland.md](../../../format/dinoland.md). **Inget är godkänt**: varken handlingen, replikerna, namnet eller ordet *flygdinon*. Inget är inspelat, animerat eller provat i bild. Arbetsnamn. Andra förslag: *Dinon vill säga hej*, *Dinon jagar skuggan*.
+Sannas idé 24/12: *"plan a dinoland video with the flying dino, pink dino and flying dino meet"*. Följer [format/dinoland.md](../../../format/dinoland.md). **Inget är godkänt**: varken handlingen, replikerna, namnet eller ordet *flygdinon*. Inget är inspelat eller animerat. Sex stillbilder är gjorda 24/12 ([README.md](README.md), `stills/prov/`): flygdinon i kritlooken, helbilden med stenen och svamparna, studsen, skuggan och flygningen. De väntar på granskning. Arbetsnamn. Andra förslag: *Dinon vill säga hej*, *Dinon jagar skuggan*.
 
 Flygdinon är flygödlan som redan finns som 3D-modell med godkänt ansikte ([`produktion/meshy-prov/da1-flygodla/`](../../meshy-prov/da1-flygodla/README.md), figurbladet [`karaktarer/flygodlan.md`](../../../karaktarer/flygodlan.md)).
 
@@ -117,17 +117,17 @@ Läst ur modellens README, inget är provat i Dinolands scen.
 | stå och byta min | `?uttryck`: glad, jätteglad, skratt, förvånad | titta upp, åt sidorna och ner över kanten (bara huvudet) |
 | lyfta | nej | landningen baklänges med sats |
 | gå | nej, och det behövs inte | manuset låter henne alltid flyga mellan sina platser |
-| se ut som Dinoland | nej | platt färg, vaxkrita och konturskal som rosa dinon (`&kritig`), som en modul likt `trollslanda/trollslanda.js` |
+| se ut som Dinoland | ja, i stillbild (`flygdino.js`, 24/12): platt färg, vaxkrita och rostbrunt konturskal som rosa dinon | samma sak i rörelse, och i fframes |
 
 Övrigt nytt:
 
-- **Skuggan på gräset:** en platt mörk siluett (vingar och kam) som följer flygdinon över marken. Den ska gå att känna igen.
-- **Höga studsar för rosa dinon:** rakt upp, 1 till ca 3 m, med sats, kroppen levande i luften och en landning som fjädrar. Hon vrider sig aldrig i luften.
+- **Skuggan på gräset:** scenens riktiga skugga av 3D-modellen räcker (stillbild 4): den får vingarnas och kammens form och går att känna igen. Kameran behöver stå snett uppifrån för att den ska synas.
+- **Höga studsar för rosa dinon:** rakt upp, med sats, (i stillbildsprovet står fötterna högst 1,67 m upp, en halv meter över jättesvampens hatt), kroppen levande i luften och en landning som fjädrar. Hon vrider sig aldrig i luften.
 - **Svamparna:** tre kort som sviktar (hatten trycks ihop och fjädrar tillbaka). Hatten är bredare än hennes fotavtryck, med marginal.
 - **Bilden på höjden:** 16:9 är bred, och här ska gräs och stentopp rymmas i samma helbild utan att rosa dinon blir liten. Låg kamera som ser uppåt.
 - **Bygget:** nya videor byggs i fframes (Sanna 24/12). Flygdinons rigg finns bara i three.js-sidan och behöver flyttas dit, eller bakas in i en GLB.
 
-**Stillbildsprov före allt annat** (fyra bilder, läggs bredvid en bild ur Dinoland 1):
+**Stillbildsprov före allt annat** (gjorda 24/12, sex bilder i `stills/prov/` och jämförelsen `stills/jamfor-dinoland-1.jpg`, väntar på granskning):
 
 1. flygdinon i kritlook bredvid rosa dinon, i rätt storlek
 2. helbilden: stenen, tre svampar, himlen, båda figurerna
