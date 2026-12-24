@@ -1,14 +1,6 @@
 {
- "at": 1798100303,
+ "at": 1798100421,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798099053,
-   "start": 1798099053,
-   "slut": 1798099083,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
@@ -151,7 +143,9 @@
    "text": "produktion/da2/stenar-till-frukten/rendera-sprak.sh",
    "vad": "render",
    "koad": 1798099721,
-   "start": 1798099722
+   "start": 1798099722,
+   "slut": 1798100421,
+   "kod": 0
   },
   {
    "text": "ljud.sh",
