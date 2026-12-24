@@ -1,14 +1,6 @@
 {
- "at": 1798089047,
+ "at": 1798089055,
  "jobb": [
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798088391,
-   "start": 1798088391,
-   "slut": 1798088426,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet/sovrummet-de-effekter.wav",
    "vad": "render",
    "koad": 1798089046,
-   "start": 1798089046
+   "start": 1798089046,
+   "slut": 1798089054,
+   "kod": 0
   }
  ]
 }
