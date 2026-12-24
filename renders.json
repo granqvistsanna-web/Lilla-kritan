@@ -1,5 +1,5 @@
 {
- "at": 1798084713,
+ "at": 1798084738,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/",
@@ -131,6 +131,11 @@
    "start": 1798084703,
    "slut": 1798084709,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/054-lammet-badar/scener/badet",
+   "vad": "render",
+   "koad": 1798084738
   }
  ]
 }
