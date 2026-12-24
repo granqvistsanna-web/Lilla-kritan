@@ -1,5 +1,5 @@
 {
- "at": 1798152001,
+ "at": 1798152004,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
@@ -8,14 +8,6 @@
    "start": 1798150976,
    "slut": 1798151108,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798150907,
-   "start": 1798151063,
-   "slut": 1798151069,
-   "kod": 1
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798151629,
-   "start": 1798151991
+   "start": 1798151991,
+   "slut": 1798152003,
+   "kod": 0
   },
   {
    "text": "mini.sh --en",
