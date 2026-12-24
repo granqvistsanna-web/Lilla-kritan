@@ -1,5 +1,5 @@
 {
- "at": 1798080758,
+ "at": 1798080759,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -15,14 +15,6 @@
    "koad": 1798079217,
    "start": 1798080314,
    "slut": 1798080451,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig",
-   "vad": "render",
-   "koad": 1798079459,
-   "start": 1798079459,
-   "slut": 1798079571,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
    "vad": "render",
    "koad": 1798080757,
-   "start": 1798080757
+   "start": 1798080757,
+   "slut": 1798080758,
+   "kod": 0
   }
  ]
 }
