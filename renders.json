@@ -1,14 +1,6 @@
 {
- "at": 1798153130,
+ "at": 1798153161,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798152003,
-   "start": 1798152319,
-   "slut": 1798152419,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "render",
    "koad": 1798152542,
-   "start": 1798152979
+   "start": 1798152979,
+   "slut": 1798153161,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
