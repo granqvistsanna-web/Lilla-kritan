@@ -1,5 +1,5 @@
 {
- "at": 1798085815,
+ "at": 1798085897,
  "jobb": [
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet/rader.json",
@@ -15,14 +15,6 @@
    "koad": 1798084738,
    "start": 1798084888,
    "slut": 1798084892,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798084769,
-   "start": 1798084769,
-   "slut": 1798084834,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken",
    "vad": "render",
    "koad": 1798085813,
-   "start": 1798085813
+   "start": 1798085813,
+   "slut": 1798085897,
+   "kod": 0
   }
  ]
 }
