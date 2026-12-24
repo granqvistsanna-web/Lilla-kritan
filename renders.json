@@ -1,14 +1,6 @@
 {
- "at": 1798089073,
+ "at": 1798089076,
  "jobb": [
-  {
-   "text": "radio.mjs",
-   "vad": "render",
-   "koad": 1798088509,
-   "start": 1798088705,
-   "slut": 1798088707,
-   "kod": 0
-  },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet --de",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "bas.mjs",
    "vad": "render",
    "koad": 1798089071,
-   "start": 1798089071
+   "start": 1798089071,
+   "slut": 1798089075,
+   "kod": 0
   }
  ]
 }
