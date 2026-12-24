@@ -1,14 +1,6 @@
 {
- "at": 1798098849,
+ "at": 1798099040,
  "jobb": [
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798090396,
-   "start": 1798090622,
-   "slut": 1798090676,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-pl.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798098847,
-   "start": 1798098847
+   "start": 1798098847,
+   "slut": 1798099039,
+   "kod": 0
   }
  ]
 }
