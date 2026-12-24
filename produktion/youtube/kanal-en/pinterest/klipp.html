@@ -32,6 +32,11 @@ const KLIPP = [
   { id:'07', film: M + 'gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4', farg:'#D9452B', titel:['Who Says','Moo?'], under:'Guess the animal sound', delar:[[24.5, 12, 950]] },
   { id:'18', film: A + '064-vintern-i-boken/film/avsnitt-064-en.mp4', farg:'#3F7FC4', titel:['Winter','Story'], under:'A snowman with the bunny', delar:[[0, 4.55, 1000], [34, 9.4, 1100]] },
   { id:'20', film: A + '069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4', farg:'#C9712E', titel:['The Crayon','Draws'], under:'and the picture comes to life', delar:[[45.05, 7.75, 811]] },
+  // Omgång 2, vecka 5–7 (2026-12-24). 33 pekar på mixen A till H, där filmen om E ligger 17:28 in; bilden tas ur bokstavens egen film.
+  { id:'33', film: ABC + 'abc-e-recept-3/abc-e-recept-3-en.mp4', farg:'#3E9B35', titel:['E Is for','Elephant'], under:'Letters A to H in one video', delar:[[2.8, 6.55, 960], [28, 4.6, 957]] },
+  { id:'34', film: A + '027-zebran-plockar-undan/film/avsnitt-027-en.mp4', farg:'#E0453A', titel:['Clean Up','Time'], under:'Toys in the basket', delar:[[130.2, 2.3, 1130], [137.2, 4.05, 680], [146.4, 4.75, 640]] },
+  { id:'35', film: A + '072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4', farg:'#2F6FD6', titel:['Skating','on the Ice'], under:'The crayon draws ice skates', delar:[[60.3, 4.4, 520], [73.9, 2.65, 520], [92.4, 7.3, 1000]] },
+  { id:'36', film: M + 'gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4', farg:'#E0803A', titel:['What Goes','Chug Chug?'], under:'Guess the vehicle sound', delar:[[440.3, 12.6, 960]] },
 ].map(k => ({ ...k, delar: k.delar.map(([start, langd, cx]) => ({ start, langd, x: Math.round(Math.min(1920 - 1000 / F, Math.max(0, cx - 500 / F))) })) }));   // x: filmens vänstra kant i rutan
 const NS = 'http://www.w3.org/2000/svg', bara = new URLSearchParams(location.search).get('klipp'), ut = document.getElementById('ut');
 const ny = (tag, attr, parent) => { const e = parent.appendChild(document.createElementNS(NS, tag)); for (const a in attr) e.setAttribute(a, attr[a]); return e; };

@@ -98,7 +98,7 @@ Tiderna är svensk tid (kl. 21 är eftermiddag i USA). De schemalagda syns under
 | 18 Winter Story | C | `pinterest/klipp/klipp-18.mp4` | 14 s | boken öppnas, snön lägger sig, kaninen kommer och vinkar |
 | 20 The Crayon Draws | C | `pinterest/klipp/klipp-20.mp4` | 8 s | kritan ritar skottkärran och den blir levande |
 
-Förslag på dagar, i samma takt (en per vardag, kl. 21): mån 11/1 klipp 7, tis 12/1 klipp 3, ons 13/1 klipp 18, tors 14/1 klipp 20. Slå på *Markera som AI-modifierad* som på stillbilderna.
+**Schemalagda 24/12** (Sanna: *"Schedule them"*), en per vardag kl. 21 svensk tid, med *Markera som AI-modifierad* på: mån 11/1 klipp 7, tis 12/1 klipp 3, ons 13/1 klipp 18, tors 14/1 klipp 20. Kön har nu 15 pins (11 stillbilder och 4 klipp), kollat i listan *Schemalagd pins*. Omslaget (bilden som syns innan klippet spelas) väljs under *Redigera omslag*: klipp 3 har det färdiga B:et, klipp 18 kaninen som vinkar, klipp 7 och 20 första bildrutan (kon, kritan som ritar skottkärran).
 
 **Så läggs en pin upp** (`pinterest.com/pin-creation-tool/`): flera bilder på en gång blir utkast som ligger kvar i 30 dagar. Fyll i titel, beskrivning, länk och tavla, slå på *Markera som AI-modifierad* och, för senare, *Publicera vid ett senare tillfälle* med datum i kalendern och tid i listan (halvtimmar). Efter varje publicering visas en ruta om Pinterests webbläsartillägg; stäng den.
 
@@ -272,6 +272,180 @@ Spring Story for Toddlers | Help the Little Flowers Grow
 ```
 ```
 Open the book and it is spring. Help the little flowers grow in a slow paced crayon story for toddlers. Learn spring words together.
+```
+
+## Vecka 5–7: 16 nya pins (gjorda och godkända av Sanna 2026-12-24)
+
+12 stillbilder (21–32) och 4 klipp (33–36), alla till videor som var offentliga på kanalen den 24/12. **Sanna godkände alla 16 den 24/12** (*"Approve all 16"*). **Inget är upplagt eller schemalagt än.** Mallen är den godkända. Texterna är lästa mot de engelska manusen (`en/rost.txt`, `en/rader.txt`) och mixarnas listor. En pin per vardag kl. 21 svensk tid, tavlorna växlar så att samma tavla aldrig kommer två dagar i rad. Vinterpinsen ligger först och vårpinnen sist. Kalendern i Pinterest går 30 dagar framåt, så de sista kan schemaläggas från den 6 januari.
+
+| Dag, kl. 21 | Pin | Tavla | Fil |
+|---|---|---|---|
+| fre 15/1 | 23 Washing Hands Video for Toddlers | B | `pinterest/pin-23.png` |
+| mån 18/1 | 32 Four Seasons for Preschoolers and Toddlers | D | `pinterest/pin-32.png` |
+| tis 19/1 | 21 I Is for Iguana | A | `pinterest/pin-21.png` |
+| ons 20/1 | 28 Winter Story for Toddlers | C | `pinterest/pin-28.png` |
+| tors 21/1 | 34 Clean Up Time for Toddlers | B | `pinterest/klipp/klipp-34.mp4` |
+| fre 22/1 | 31 Learn Shapes for Toddlers | D | `pinterest/pin-31.png` |
+| mån 25/1 | 35 Slow Paced Winter Cartoon for Toddlers | C | `pinterest/klipp/klipp-35.mp4` |
+| tis 26/1 | 22 B Is for Bear | A | `pinterest/pin-22.png` |
+| ons 27/1 | 24 Bath Time Story for Toddlers | B | `pinterest/pin-24.png` |
+| tors 28/1 | 36 Vehicle Sounds for Toddlers | D | `pinterest/klipp/klipp-36.mp4` |
+| fre 29/1 | 29 Low Stimulation Cartoon for Toddlers | C | `pinterest/pin-29.png` |
+| mån 1/2 | 25 Getting Dressed Video for Toddlers | B | `pinterest/pin-25.png` |
+| tis 2/2 | 33 E Is for Elephant | A | `pinterest/klipp/klipp-33.mp4` |
+| ons 3/2 | 30 Learn the Color Green for Toddlers | D | `pinterest/pin-30.png` |
+| tors 4/2 | 26 Breakfast Story for Toddlers | B | `pinterest/pin-26.png` |
+| fre 5/2 | 27 How Do Carrots Grow? | C | `pinterest/pin-27.png` |
+
+**Schemalagda 24/12** (Sanna: *"Schedule them"*), kl. 21 svensk tid, med *Markera som AI-modifierad* på: fre 15/1 pin 23, mån 18/1 pin 32, tis 19/1 pin 21, ons 20/1 pin 28, tors 21/1 klipp 34 (omslag: första bildrutan, zebran), fre 22/1 pin 31. Kön har nu 21 pins, fram till 22/1, kollat i listan *Schemalagd pins*.
+
+**Väntar på kalendern:** Pinterest släpper bara in datum 29 dagar fram (den 24/12 var 22/1 sista valbara dag), så de tio från mån 25/1 till fre 5/2 går inte att lägga in än. Räknat på det går hela veckan 25–29/1 att schemalägga från 31/12 och alla tio från 7/1.
+
+**Bilder:** stillbilderna använder miniatyrernas hjältebilder utan text. Två bilder är gjorda för pinsen och ligger i `pinterest/bilder/`: `031-former.png` är en stillbild ur 053 (2:01) med väggen och golvet utdragna, och `030-traktor.png` är hjältebilden till 014 utan den gröna flaggan i hörnet. Klippens bitar börjar och slutar i pauser i rösten.
+
+**Rendera bara de nya:** ange alltid nummer (`node verktyg/pin-render.mjs 21 22`). Utan nummer skrivs även 01–19 om, och de är redan upplagda.
+
+### Vecka 5 (15–21 januari)
+
+**23. Stillbild, tavla B** · fre 15/1 · `https://www.youtube.com/watch?v=Pd5hpCq-zsg`
+```
+Washing Hands Video for Toddlers | Washing Paws with the Kitty (5 min)
+```
+```
+The kitty has been painting, and now there is a red paw and a yellow paw. Water, soap, scrub, scrub, all clean! A slow paced little story about washing up, for toddlers who are learning to wash their hands.
+```
+
+**32. Stillbild, tavla D** · mån 18/1 · `https://www.youtube.com/watch?v=nVvQ1SD1Bck`
+Andra pinnen till årstidsmixen (första: 8).
+```
+Four Seasons for Preschoolers and Toddlers | Pop-Up Book Stories (50 min)
+```
+```
+What happens in spring, summer, fall and winter? Ten little stories in a pop-up book: grow a carrot with the mouse, build a sandcastle with the frog, pick apples with the fox and skate with the bunny.
+```
+
+**21. Stillbild, tavla A** · tis 19/1 · `https://www.youtube.com/watch?v=LmNomeKVxDE`
+Andra pinnen till mixen I till P (första: 2). Mixen börjar med leguanen.
+```
+I Is for Iguana | Alphabet Stories for Toddlers, Letters I to P (36 min)
+```
+```
+I is for iguana, K is for kitty, O is for owl. Eight little alphabet stories in a row, I to P. The crayon draws the letter and a friend that starts with it, with pauses so your toddler can answer.
+```
+
+**28. Stillbild, tavla C** · ons 20/1 · `https://www.youtube.com/watch?v=4ZXdWgWP_9M`
+```
+Winter Story for Toddlers | The Bunny Lost a Mitten
+```
+```
+The bunny goes sledding, and whoops, there goes a pink mitten! Look for it together. A slow paced winter story in a pop-up book, with a yellow bird and a mug of hot chocolate.
+```
+
+**34. Klipp 11 s, tavla B** · tors 21/1 · `https://www.youtube.com/watch?v=fQl83r8NTOg`
+Klipp: zebran lägger bilen och ankan i korgen.
+```
+Clean Up Time for Toddlers | Tidy Up with the Zebra
+```
+```
+Toys all over the floor? The zebra puts the car and the duck in the basket: one, two! A slow paced little story to watch before you tidy up together.
+```
+
+### Vecka 6 (22–28 januari)
+
+**31. Stillbild, tavla D** · fre 22/1 · `https://www.youtube.com/watch?v=F8rCyimMsyY`
+```
+Learn Shapes for Toddlers | Circle, Square and Triangle (4 min)
+```
+```
+Which hole does the circle go in? The leopard puts the blocks away in a shape sorter box: circle, square and triangle. Name the shapes together, and help find the triangle that went missing.
+```
+
+**35. Klipp 14 s, tavla C** · mån 25/1 · `https://www.youtube.com/watch?v=H9edn__NGUU`
+Klipp: kritan ritar skridskorna och kaninen glider ut på isen.
+```
+Slow Paced Winter Cartoon for Toddlers | The Bunny Goes Skating
+```
+```
+The pond is frozen, so the crayon draws ice skates. Look at the bunny go! A slow paced winter story in a pop-up book for toddlers, with a little red bird who wants to skate too.
+```
+
+**22. Stillbild, tavla A** · tis 26/1 · `https://www.youtube.com/watch?v=GEaQQVSG_uk`
+Första stillbilden till B-filmen (klipp 3 går 12/1).
+```
+B Is for Bear | Letter B Video for Toddlers and Preschoolers (5 min)
+```
+```
+Bear, ball, balloon: they all start with B! The crayon draws the letter and the bear gets something to play with. An easy letter of the week video for toddlers, with a little guessing game.
+```
+
+**24. Stillbild, tavla B** · ons 27/1 · `https://www.youtube.com/watch?v=T1L-EES9ZzI`
+```
+Bath Time Story for Toddlers | Bath Time with the Lamb (5 min)
+```
+```
+Splash! The lamb takes a bath with a rubber ducky and gets a bubble hat. Then a big soft towel, ears first. A slow paced little story to watch before bath time.
+```
+
+**36. Klipp 13 s, tavla D** · tors 28/1 · `https://www.youtube.com/watch?v=Hu53ZnAEX5k`
+Klipp: kritan färglägger traktorn, en paus att gissa i, *"A tractor! The tractor goes chug, chug."* Andra pinnen med klipp till ljudleken (klipp 7 är kon, stillbild 6).
+```
+Vehicle Sounds for Toddlers | What Goes Chug Chug?
+```
+```
+What goes chug, chug? The crayon draws it, and your toddler guesses. Tractor, car, bus, train, boat and more, plus lots of animals, in one 11 minute guessing game.
+```
+
+### Vecka 7 (29 januari–5 februari)
+
+**29. Stillbild, tavla C** · fre 29/1 · `https://www.youtube.com/watch?v=-XspU0_5JYg`
+Andra pinnen till tolvmixen (första: 16). Mixen börjar med hunden.
+```
+Low Stimulation Cartoon for Toddlers | 12 Little Animal Stories (55 min)
+```
+```
+Almost an hour of slow paced crayon stories. The puppy plays with a ball, the bunny eats breakfast, the fox goes to bed. A narrator talks with the animals, and your toddler helps by looking and pointing.
+```
+
+**25. Stillbild, tavla B** · mån 1/2 · `https://www.youtube.com/watch?v=FW_QX6O9yO8`
+```
+Getting Dressed Video for Toddlers | Boots On with the Lamb (3 min)
+```
+```
+The lamb does not want to get dressed. Hat, socks and then the boots, but where did they go? A short, slow paced story for the mornings when nobody wants to put their socks on.
+```
+
+**33. Klipp 11 s, tavla A** · tis 2/2 · `https://www.youtube.com/watch?v=nWhbEMQwc_g`
+Klipp: kritan ritar E på klossen, E:et får ögon, elefanten ritas och blir levande. Tredje pinnen till A till H (1 och 5 är stillbilder); bokstaven E börjar 17:28 i mixen.
+```
+E Is for Elephant | Alphabet Video for Toddlers, Letters A to H
+```
+```
+The crayon draws a big green E, and then an elephant comes to life. Eight letters in one video, A to H, each with its own little story. For toddlers and preschoolers who are learning the alphabet.
+```
+
+**30. Stillbild, tavla D** · ons 3/2 · `https://www.youtube.com/watch?v=WUNGVpNaPK8`
+```
+Learn the Color Green for Toddlers | Green Tractor Song (4 min)
+```
+```
+What is green? The leopard drives a green tractor and finds a frog, a traffic light and three little peas. A color song to sing along to, and you can shout "Green!" together.
+```
+
+**26. Stillbild, tavla B** · tors 4/2 · `https://www.youtube.com/watch?v=YrDqpV1DOPs`
+```
+Breakfast Story for Toddlers | Breakfast Time with the Bunny (4 min)
+```
+```
+The bunny has a rumbly tummy, and the table is empty. A banana, a sandwich and a glass of milk, but where did the milk go? A slow paced little story to watch around breakfast.
+```
+
+**27. Stillbild, tavla C** · fre 5/2 · `https://www.youtube.com/watch?v=KR0m8wkqMRg`
+Vår: läggs ut i början av februari, enligt rådet om 45–60 dagar i förväg.
+```
+How Do Carrots Grow? | Spring Story for Toddlers (5 min)
+```
+```
+Dig a hole, drop a seed, wait for the rain. See how a carrot grows with the little mouse, one small step at a time. A slow paced spring story in a pop-up book, good before you plant seeds together.
 ```
 
 ## Det som behöver byggas
