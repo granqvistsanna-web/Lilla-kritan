@@ -1,5 +1,5 @@
 {
- "at": 1798120243,
+ "at": 1798120862,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -73,14 +73,6 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118508
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798118545,
-   "start": 1798118726,
-   "slut": 1798118734,
-   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken",
@@ -176,7 +168,9 @@
    "text": "qa-uttal.py",
    "vad": "render",
    "koad": 1798119727,
-   "start": 1798120240
+   "start": 1798120240,
+   "slut": 1798120862,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
