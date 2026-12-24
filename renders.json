@@ -1,5 +1,5 @@
 {
- "at": 1798075898,
+ "at": 1798075899,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798075897
+   "koad": 1798075897,
+   "start": 1798075898
   }
  ]
 }
