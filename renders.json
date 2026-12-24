@@ -1,14 +1,6 @@
 {
- "at": 1798143096,
+ "at": 1798143101,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/bygg-en.sh",
-   "vad": "render",
-   "koad": 1798142107,
-   "start": 1798142137,
-   "slut": 1798142290,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-l-recept-3/abc-l-recept-3-en.mp4",
    "vad": "render",
    "koad": 1798143094,
-   "start": 1798143094
+   "start": 1798143094,
+   "slut": 1798143100,
+   "kod": 0
   }
  ]
 }
