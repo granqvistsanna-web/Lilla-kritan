@@ -1,5 +1,5 @@
 {
- "at": 1798151503,
+ "at": 1798151510,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -156,6 +156,11 @@
    "text": "produktion/fframes-bok",
    "vad": "render",
    "koad": 1798151497
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "render",
+   "koad": 1798151510
   }
  ]
 }
