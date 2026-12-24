@@ -1,14 +1,6 @@
 {
- "at": 1798083951,
+ "at": 1798084278,
  "jobb": [
-  {
-   "text": "render.mjs",
-   "vad": "render",
-   "koad": 1798083054,
-   "start": 1798083054,
-   "slut": 1798083061,
-   "kod": 0
-  },
   {
    "text": "w.sh",
    "vad": "render",
@@ -106,7 +98,9 @@
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet",
    "vad": "render",
    "koad": 1798083534,
-   "start": 1798083939
+   "start": 1798083939,
+   "slut": 1798084278,
+   "kod": 1
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-en.mp4",
