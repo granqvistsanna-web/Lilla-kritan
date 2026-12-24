@@ -1,5 +1,5 @@
 {
- "at": 1798152482,
+ "at": 1798152488,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -7,14 +7,6 @@
    "koad": 1798151178,
    "start": 1798151693,
    "slut": 1798152277,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798151314,
-   "start": 1798151543,
-   "slut": 1798151744,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "miniatyr-render.mjs --en",
    "vad": "render",
    "koad": 1798152053,
-   "start": 1798152482
+   "start": 1798152482,
+   "slut": 1798152488,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -177,6 +171,11 @@
    "text": "stillark.sh",
    "vad": "render",
    "koad": 1798152478
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "render",
+   "koad": 1798152488
   }
  ]
 }
