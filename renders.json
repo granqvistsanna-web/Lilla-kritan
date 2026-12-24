@@ -1,5 +1,5 @@
 {
- "at": 1798118571,
+ "at": 1798118573,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -31,14 +31,6 @@
    "text": "verkstad.mjs",
    "vad": "render",
    "koad": 1798103375
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798113807,
-   "start": 1798115718,
-   "slut": 1798115921,
-   "kod": 0
   },
   {
    "text": "fanga.mjs",
@@ -124,7 +116,10 @@
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken",
    "vad": "render",
-   "koad": 1798117228
+   "koad": 1798117228,
+   "start": 1798118571,
+   "slut": 1798118571,
+   "kod": 1
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -211,6 +206,12 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798118545
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken",
+   "vad": "render",
+   "koad": 1798118571,
+   "start": 1798118571
   }
  ]
 }
