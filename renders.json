@@ -1,5 +1,5 @@
 {
- "at": 1798155838,
+ "at": 1798155854,
  "jobb": [
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798153128,
    "start": 1798154361,
    "slut": 1798154663,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798153232,
-   "start": 1798154587,
-   "slut": 1798154630,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "natt1.sh",
    "vad": "render",
    "koad": 1798154985,
-   "start": 1798155798
+   "start": 1798155798,
+   "slut": 1798155853,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
