@@ -1,5 +1,5 @@
 {
- "at": 1798140532,
+ "at": 1798140535,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
    "vad": "render",
-   "koad": 1798140457
+   "koad": 1798140457,
+   "start": 1798140533
   },
   {
    "text": "produktion/three-rum/render-koda.mjs",
