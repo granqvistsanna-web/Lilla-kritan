@@ -4,7 +4,7 @@
 # (Sanna 2026-11-28: "remove lilla kritan intro and start with book"; boken är introt).
 # Prenumerera-kortet: produktion/youtube/prenumerera. Mixen som 058: effekterna +6 dB; mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k → film/avsnitt-067.mp4.
 set -e
-X=""; if [ "$1" = --en ]; then X=-en; shift; elif [ "$1" = --de ]; then X=-de; shift; fi   # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-067-en.mp4 (2026-12-04)
+X=""; if [ "$1" = --en ]; then X=-en; shift; elif [ "$1" = --de ]; then X=-de; shift; elif [ "$1" = --pl ]; then X=-pl; shift; fi   # --en: engelska versionen (boken-en, prenumerera-en) → film/avsnitt-067-en.mp4 (2026-12-04)
 cd "$(dirname "$0")/.."
 UT=${1:-film/avsnitt-067$X.mp4}   # förhandsvisning: satt-ihop.sh [--en] film/avsnitt-067-forhandsvisning.mp4
 PREN=../../produktion/youtube/prenumerera
