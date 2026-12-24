@@ -1,5 +1,5 @@
 {
- "at": 1798094292,
+ "at": 1798094683,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh",
@@ -7,14 +7,6 @@
    "koad": 1798090396,
    "start": 1798090622,
    "slut": 1798090676,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/023-bjornen-tvattar-handerna",
-   "vad": "render",
-   "koad": 1798090523,
-   "start": 1798090523,
-   "slut": 1798090616,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/054-lammet-badar",
    "vad": "render",
    "koad": 1798094291,
-   "start": 1798094291
+   "start": 1798094291,
+   "slut": 1798094683,
+   "kod": 0
   }
  ]
 }
