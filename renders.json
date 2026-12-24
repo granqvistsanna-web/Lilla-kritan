@@ -1,14 +1,6 @@
 {
- "at": 1798139978,
+ "at": 1798140217,
  "jobb": [
-  {
-   "text": "produktion/da2/",
-   "vad": "kort bit",
-   "koad": 1798138272,
-   "start": 1798138272,
-   "slut": 1798138306,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798139587,
-   "start": 1798139978
+   "start": 1798139978,
+   "slut": 1798140215,
+   "kod": 0
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/en/rost.txt --en",
