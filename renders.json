@@ -1,14 +1,6 @@
 {
- "at": 1798138500,
+ "at": 1798138652,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798130775,
-   "start": 1798130895,
-   "slut": 1798131046,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798138416,
-   "start": 1798138476
+   "start": 1798138476,
+   "slut": 1798138651,
+   "kod": 0
   },
   {
    "text": "produktion/da2/",
