@@ -1,5 +1,5 @@
 {
- "at": 1798077973,
+ "at": 1798077982,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
@@ -129,7 +129,8 @@
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
-   "koad": 1798077816
+   "koad": 1798077816,
+   "start": 1798077982
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
