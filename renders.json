@@ -1,5 +1,5 @@
 {
- "at": 1798152781,
+ "at": 1798152782,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -15,14 +15,6 @@
    "koad": 1798151497,
    "start": 1798152279,
    "slut": 1798152310,
-   "kod": 101
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798151671,
-   "start": 1798152033,
-   "slut": 1798152061,
    "kod": 101
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok",
    "vad": "render",
    "koad": 1798152349,
-   "start": 1798152740
+   "start": 1798152740,
+   "slut": 1798152781,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
