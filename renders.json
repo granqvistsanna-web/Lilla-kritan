@@ -1,5 +1,5 @@
 {
- "at": 1798078116,
+ "at": 1798078214,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798073879,
    "start": 1798074105,
    "slut": 1798075646,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798074613,
-   "start": 1798074703,
-   "slut": 1798075013,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "ord.sh",
    "vad": "render",
    "koad": 1798077993,
-   "start": 1798078099
+   "start": 1798078099,
+   "slut": 1798078214,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
