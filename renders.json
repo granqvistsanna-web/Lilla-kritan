@@ -1,5 +1,5 @@
 {
- "at": 1798153171,
+ "at": 1798153173,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "prov.mjs",
    "vad": "render",
-   "koad": 1798152666
+   "koad": 1798152666,
+   "start": 1798153170
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
