@@ -1,5 +1,5 @@
 {
- "at": 1798121232,
+ "at": 1798121235,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -144,7 +144,8 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken --en",
    "vad": "sätter ihop",
-   "koad": 1798119677
+   "koad": 1798119677,
+   "start": 1798121234
   },
   {
    "text": "film-ff2.sh",
