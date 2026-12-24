@@ -1,5 +1,5 @@
 {
- "at": 1798101740,
+ "at": 1798101782,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -61,14 +61,6 @@
    "vad": "render",
    "koad": 1798100144,
    "start": 1798101738
-  },
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798100301,
-   "start": 1798100857,
-   "slut": 1798100940,
-   "kod": 0
   },
   {
    "text": "bygg-en.sh",
@@ -147,7 +139,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798101568,
-   "start": 1798101719
+   "start": 1798101719,
+   "slut": 1798101781,
+   "kod": 0
   },
   {
    "text": "job1.sh",
