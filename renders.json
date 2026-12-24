@@ -1,5 +1,5 @@
 {
- "at": 1798100857,
+ "at": 1798100858,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -167,7 +167,8 @@
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1798100301
+   "koad": 1798100301,
+   "start": 1798100857
   },
   {
    "text": "bygg-en.sh",
