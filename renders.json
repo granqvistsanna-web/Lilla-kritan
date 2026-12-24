@@ -1,5 +1,5 @@
 {
- "at": 1798083534,
+ "at": 1798083564,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798082976,
    "start": 1798083022,
    "slut": 1798083024,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
-   "vad": "render",
-   "koad": 1798082998,
-   "start": 1798083013,
-   "slut": 1798083016,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798083227,
-   "start": 1798083467
+   "start": 1798083467,
+   "slut": 1798083563,
+   "kod": 0
   },
   {
    "text": "kollwav.py",
