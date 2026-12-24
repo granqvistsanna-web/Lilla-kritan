@@ -1,5 +1,5 @@
 {
- "at": 1798154562,
+ "at": 1798154564,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
-   "koad": 1798153164
+   "koad": 1798153164,
+   "start": 1798154562
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
