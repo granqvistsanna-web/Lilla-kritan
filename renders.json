@@ -1,5 +1,5 @@
 {
- "at": 1798143726,
+ "at": 1798143728,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -7,14 +7,6 @@
    "koad": 1798142514,
    "start": 1798142514,
    "slut": 1798143675,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3-en.mp4",
-   "vad": "render",
-   "koad": 1798143276,
-   "start": 1798143321,
-   "slut": 1798143329,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798143723,
-   "start": 1798143724
+   "start": 1798143724,
+   "slut": 1798143727,
+   "kod": 0
   }
  ]
 }
