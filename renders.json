@@ -1,5 +1,5 @@
 {
- "at": 1798100301,
+ "at": 1798100303,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast/rorelsekoll.mjs",
@@ -192,6 +192,11 @@
    "text": "rendera-djungel.sh",
    "vad": "render",
    "koad": 1798100300
+  },
+  {
+   "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798100301
   }
  ]
 }
