@@ -1,5 +1,5 @@
 {
- "at": 1798155621,
+ "at": 1798155623,
  "jobb": [
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "w.sh",
    "vad": "render",
-   "koad": 1798154705
+   "koad": 1798154705,
+   "start": 1798155622
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
