@@ -1,14 +1,6 @@
 {
- "at": 1798154651,
+ "at": 1798154664,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798152615,
-   "start": 1798153128,
-   "slut": 1798153168,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
    "vad": "render",
    "koad": 1798153128,
-   "start": 1798154361
+   "start": 1798154361,
+   "slut": 1798154663,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
