@@ -1,5 +1,5 @@
 {
- "at": 1798075601,
+ "at": 1798075647,
  "jobb": [
   {
    "text": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
@@ -13,7 +13,9 @@
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
    "vad": "render",
    "koad": 1798073879,
-   "start": 1798074105
+   "start": 1798074105,
+   "slut": 1798075646,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
@@ -21,14 +23,6 @@
    "koad": 1798073933,
    "start": 1798073978,
    "slut": 1798074009,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798073949,
-   "start": 1798073949,
-   "slut": 1798073961,
    "kod": 0
   },
   {
