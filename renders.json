@@ -1,5 +1,5 @@
 {
- "at": 1798120105,
+ "at": 1798120200,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -60,14 +60,6 @@
    "start": 1798118704,
    "slut": 1798118726,
    "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798118135,
-   "start": 1798118692,
-   "slut": 1798118703,
-   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -158,7 +150,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118770,
-   "start": 1798120063
+   "start": 1798120063,
+   "slut": 1798120199,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
