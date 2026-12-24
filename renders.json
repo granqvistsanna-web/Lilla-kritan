@@ -1,5 +1,5 @@
 {
- "at": 1798149761,
+ "at": 1798149775,
  "jobb": [
   {
    "text": "k.sh",
@@ -120,6 +120,16 @@
    "start": 1798149751,
    "slut": 1798149761,
    "kod": 0
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798149775
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798149775
   }
  ]
 }
