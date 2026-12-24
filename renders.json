@@ -1,5 +1,5 @@
 {
- "at": 1798144087,
+ "at": 1798144095,
  "jobb": [
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798143675,
    "start": 1798143705,
    "slut": 1798143791,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798143755,
-   "start": 1798143755,
-   "slut": 1798143758,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/fframes/Cargo.toml",
    "vad": "render",
    "koad": 1798144072,
-   "start": 1798144087
+   "start": 1798144087,
+   "slut": 1798144095,
+   "kod": 0
   }
  ]
 }
