@@ -23215,30 +23215,30 @@
   "stills": [
    {
     "label": "Kritan ritar",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2046-1.png"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2301-1.png"
    },
    {
-    "label": "Sju",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2046-2.png"
+    "label": "Sju (gul)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2301-2.png"
    },
    {
-    "label": "Tio",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2046-3.png"
+    "label": "Tio (grön)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2301-3.png"
    },
    {
-    "label": "Tolv",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2046-4.png"
+    "label": "Tolv (orange)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2301-4.png"
    },
    {
-    "label": "Sex",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2046-5.png"
+    "label": "Sex (blå)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2301-5.png"
    },
    {
-    "label": "Sju igen",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2046-6.png"
+    "label": "Sju igen (lila)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-klocka-1224-2301-6.png"
    }
   ],
-  "rendered": "2026-12-24 20:46 (urklipp + kod, grind 2)",
+  "rendered": "2026-12-24 23:01 (urklipp + kod, grind 2, en färg per klockslag)",
   "status": "granska",
   "name": "114 Kaninens dag · klockan (A, röd)"
  },
