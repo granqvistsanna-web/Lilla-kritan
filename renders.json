@@ -1,14 +1,6 @@
 {
- "at": 1798087587,
+ "at": 1798087701,
  "jobb": [
-  {
-   "text": "whl.sh",
-   "vad": "render",
-   "koad": 1798087115,
-   "start": 1798087115,
-   "slut": 1798087136,
-   "kod": 0
-  },
   {
    "text": "dela.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "render",
    "koad": 1798087584,
-   "start": 1798087584
+   "start": 1798087584,
+   "slut": 1798087701,
+   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
