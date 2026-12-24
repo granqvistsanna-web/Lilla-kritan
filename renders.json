@@ -1,5 +1,5 @@
 {
- "at": 1798118573,
+ "at": 1798118586,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -212,6 +212,11 @@
    "vad": "render",
    "koad": 1798118571,
    "start": 1798118571
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/film/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798118585
   }
  ]
 }
