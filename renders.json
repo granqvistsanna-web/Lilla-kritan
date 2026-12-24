@@ -1,14 +1,6 @@
 {
- "at": 1798140460,
+ "at": 1798140531,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798138319,
-   "start": 1798138319,
-   "slut": 1798138471,
-   "kod": 1
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/three-rum/render-koda.mjs",
    "vad": "render",
    "koad": 1798140377,
-   "start": 1798140377
+   "start": 1798140377,
+   "slut": 1798140530,
+   "kod": 0
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-en.mp4",
