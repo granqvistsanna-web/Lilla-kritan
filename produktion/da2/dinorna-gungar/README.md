@@ -98,7 +98,12 @@ Rörelsen: lilla dinon går in med avsnitt 3:s nya gång (`gaFot`). Hon springer
 **Krediter:** 0. Flow kostar inget för bilder, och ElevenLabs används inte till dem längre.
 
 **Kontrollerat:**
-KONTROLLER
+- **Hela filmen** (30 bilder/s, 206,1 s, lika lång som förra): `qa-film.sh` har inget fryst, inget tyst och ingen avklippt röst. Ljudet −14,4 LUFS, topp −1,5 dBFS, som förra. Den flaggar 185–186 s som "boil" (två klipp tätt och gunget) och svart vid 198,5 s (toningen till prenumerera-kortet). Båda fanns i förra versionen.
+- **Glid (`rorelsekoll.mjs`, `glidkoll.py`):** bara 0:03.47 och 0:04.07 för rosa dinon, när hon är utanför bild. Inget för lilla dinon.
+- **Huvudryck (`huvudkoll.py`):** små vridningar i hoppen (högst 4° för rosa dinon), och för lilla dinon vid 0:55, 0:57 och 0:59. Vid 0:59 flyttas hon upp på stocken utanför bild. Samma rader som före omgången.
+- **Stillhet (`stillakoll.py`):** tom för båda.
+- **Ljudplanen:** 279 ljud, repliker och längd lika som före omgången.
+- **Bilden:** alla 61 kameror i stillbild, och täta bilder (6/s) runt lilla dinons entré och hopp till trappsteget.
 
 ## Lilla dinons gränser (mätta 24/12)
 
