@@ -1,5 +1,5 @@
 {
- "at": 1798121239,
+ "at": 1798121921,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -159,11 +159,6 @@
    "start": 1798120240,
    "slut": 1798120862,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798120103
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
