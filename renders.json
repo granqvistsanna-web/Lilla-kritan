@@ -1,5 +1,5 @@
 {
- "at": 1798127147,
+ "at": 1798127177,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,11 @@
    "start": 1798127077,
    "slut": 1798127124,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/fframes",
+   "vad": "render",
+   "koad": 1798127176
   }
  ]
 }
