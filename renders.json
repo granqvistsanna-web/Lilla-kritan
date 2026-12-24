@@ -1,5 +1,5 @@
 {
- "at": 1798148798,
+ "at": 1798148851,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -7,14 +7,6 @@
    "koad": 1798148262,
    "start": 1798148263,
    "slut": 1798148455,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798148344,
-   "start": 1798148359,
-   "slut": 1798148386,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798148659,
-   "start": 1798148660
+   "start": 1798148660,
+   "slut": 1798148850,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
