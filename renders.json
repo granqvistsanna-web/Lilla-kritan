@@ -1,5 +1,5 @@
 {
- "at": 1798117585,
+ "at": 1798117587,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -181,6 +181,12 @@
    "text": "granser.py",
    "vad": "render",
    "koad": 1798117542
+  },
+  {
+   "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-de.mp4",
+   "vad": "render",
+   "koad": 1798117585,
+   "start": 1798117585
   }
  ]
 }
