@@ -23505,5 +23505,13 @@
   "rendered": "2026-12-24 23:30 (två alternativ, inte sedda av Sanna än)",
   "status": "granska",
   "name": "113 Borsta tänderna: miniatyr, välj A eller B"
+ },
+ "115": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/115-1225-0001.mp4",
+  "duration": 314.2,
+  "rendered": "2026-12-25 00:01 (Första förhandsvisningen. Rösten är inte inspelad: Malins repliker står som text längst ner. Med veckosången sist, från 4:30. Utan prenumerera-kort och outro)",
+  "file": "avsnitt/115-algens-vecka/film/algens-vecka-snabb-text.mp4",
+  "status": "granska",
+  "name": "Älgens vecka"
  }
 }
