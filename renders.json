@@ -1,5 +1,5 @@
 {
- "at": 1798087145,
+ "at": 1798087226,
  "jobb": [
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
@@ -15,14 +15,6 @@
    "koad": 1798085767,
    "start": 1798086474,
    "slut": 1798086590,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken",
-   "vad": "render",
-   "koad": 1798085897,
-   "start": 1798085897,
-   "slut": 1798085966,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "dela.sh",
    "vad": "render",
    "koad": 1798087121,
-   "start": 1798087136
+   "start": 1798087136,
+   "slut": 1798087226,
+   "kod": 0
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket --de",
