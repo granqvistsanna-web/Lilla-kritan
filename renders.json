@@ -1,5 +1,5 @@
 {
- "at": 1798072878,
+ "at": 1798072933,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -7,14 +7,6 @@
    "koad": 1798071982,
    "start": 1798072117,
    "slut": 1798072354,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "kort bit",
-   "koad": 1798072147,
-   "start": 1798072177,
-   "slut": 1798072202,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798072634,
-   "start": 1798072754
+   "start": 1798072754,
+   "slut": 1798072933,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
