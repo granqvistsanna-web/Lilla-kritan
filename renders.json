@@ -1,5 +1,5 @@
 {
- "at": 1798127401,
+ "at": 1798127402,
  "jobb": [
   {
    "text": "produktion/da2/platser",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "förhandsvisning",
-   "koad": 1798127400
+   "koad": 1798127400,
+   "start": 1798127400
   }
  ]
 }
