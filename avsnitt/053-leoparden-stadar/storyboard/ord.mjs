@@ -12,6 +12,7 @@ export const ORD = {
   // polska (Julia, 2026-12-24): pyk (31/34/39, Pyk 1,88 / 1,62 / 2,03 s in), "Och," 1,41 s in i 35, Kółko / kwadrat / trójkąt
   // 0,07 / 0,72 / 1,97 s in i 41 (glimten 0,15 s efter ordets början + radens 0,3)
   pl: { plopp: { 31: 1.03, 34: 1.04, 39: 1.04 }, oj: 1.41, glimt: [0.52, 1.17, 2.42] },
-  // tyska: inte mätt än. Byt gettern mot { plopp, oj, glimt } när rösten finns (whisper -ml 1 + silencedetect)
-  get de() { throw new Error('053: tyska ordtider saknas i storyboard/ord.mjs (ORD.de)'); },
+  // tyska (Mama, 2026-12-24), ordstart = slutet på tystnaden: Plopp 2,10 / 2,50 / 2,50 s in i 31 / 34 / 39 (längd 2,50 / 2,92 / 2,91 + 0,6),
+  // "Huch," 1,60 s in i 35, Kreis / Viereck / Dreieck 0,73 / 1,15 / 2,10 s in i 41 (glimten 0,15 s efter ordets början + radens 0,3)
+  de: { plopp: { 31: 1.00, 34: 1.02, 39: 1.01 }, oj: 1.60, glimt: [1.18, 1.60, 2.55] },
 };
