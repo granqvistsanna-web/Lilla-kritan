@@ -1,5 +1,5 @@
 {
- "at": 1798119728,
+ "at": 1798119821,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -125,14 +125,6 @@
    "koad": 1798118618
   },
   {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798118619,
-   "start": 1798118619,
-   "slut": 1798118653,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798118662,
@@ -176,7 +168,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798118891,
-   "start": 1798119568
+   "start": 1798119568,
+   "slut": 1798119820,
+   "kod": 1
   },
   {
    "text": "rendera.mjs",
