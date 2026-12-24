@@ -1,5 +1,5 @@
 {
- "at": 1798155046,
+ "at": 1798155056,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -130,7 +130,8 @@
   {
    "text": "stillark.sh",
    "vad": "render",
-   "koad": 1798154349
+   "koad": 1798154349,
+   "start": 1798155056
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
