@@ -9,9 +9,11 @@
 //  - SLAG: reaktionsslag i slutet av raden efter frågor och händelser, så att leopardens svar hinner synas.
 //  - Leopardens hej/hej då byts till de engelska ljuden (effekter/spinn-gullig-en/, samma filnamn).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { ROST as EN_ROST } from './rostdata-en.mjs';
 import { ORD } from './ord.mjs';
 
+// PL=1 / DE=1 (eller --pl / --de): samma räkning för polska och tyska -> rader-pl.json / rader-de.json (2026-12-23).
+const SPR = ['pl', 'de'].find(s => process.env[s.toUpperCase()] === '1' || process.argv.includes('--' + s)) || 'en';
+const { ROST: EN_ROST } = await import(`./rostdata-${SPR}.mjs`), O = ORD[SPR];   // O = språkets ordtider
 const HÄR = new URL('./', import.meta.url).pathname, EFF = HÄR + '../../../assets/ljud/effekter/';
 const SV = JSON.parse(readFileSync(HÄR + '../scener/sovrummet/rader.json', 'utf8'));
 // Bara svenska: rad 31 väntar ut mjau-spinn (0,67 s under "Hej då, leoparden!" i sv, EN-QA 2026-12-06). I EN slutar mjauet redan 0,07 s
@@ -27,7 +29,9 @@ const FAST = { '21': true };
 const FASTD = { '10b': 1.7 };   // gisspausen: tystnaden under 3 s (EN-QA 2026-12-05; med 2,8 s blev den 4,1 s)   // kastet (S0 + 2,0 i scenen), tassen och dunsen när fyrkanten landar räknas från radens start
 const ORD_RAD = { '20': 31, '22': 34, '27b': 39 };   // ploppet: plopp, klonk −0,04, glitter +0,05 följer ordet
 const plopp = (ord, n, L) => L(n) - ord.plopp[n];   // s in i repliken
-const enLjud = f => f && existsSync(EFF + f.replace('/', '-en/') + '.m4a') ? f.replace('/', '-en/') : f;
+// Leopardens "hej då" (8c, 8e) säger det på svenska: saknas det på språket blir det det ordlösa förtjusta 2 / 2b. "Hej!" (1d) får vara kvar i pl/de.
+const ORDLOST = { 'spinn-gullig/spinn-gullig-8c': 'spinn-gullig/spinn-gullig-2', 'spinn-gullig/spinn-gullig-8e': 'spinn-gullig/spinn-gullig-2b' };
+const enLjud = f => f && existsSync(EFF + f.replace('/', `-${SPR}/`) + '.m4a') ? f.replace('/', `-${SPR}/`) : SPR !== 'en' && ORDLOST[f] || f;
 
 const Lsv = n => SV.ROST[n - 1][1], Len = n => ROST[n - 1][1];
 let bar = 0;   // skillnaden från en replik som gick över i den här raden
@@ -38,11 +42,11 @@ const RADER = SV.RADER.map(r => {
   const malin = r.malin && r.malin.map(([n, o]) => [n, r3(o + flytt(o))]);
   let ljud = r.ljud && r.ljud.map(([f, o, v]) => [enLjud(f), ny(o), v]);
   if (ORD_RAD[r.id]) {   // plopp-raden: ljuden på ordet följer det engelska "plop!"
-    const n = ORD_RAD[r.id], [, o] = r.malin.find(m => m[0] === n), gammal = o + plopp(ORD.sv, n, Lsv), nytt = o + flytt(o) + plopp(ORD.en, n, Len);
+    const n = ORD_RAD[r.id], [, o] = r.malin.find(m => m[0] === n), gammal = o + plopp(ORD.sv, n, Lsv), nytt = o + flytt(o) + plopp(O, n, Len);
     ljud = r.ljud.map(([f, x, v]) => [enLjud(f), /^(plopp|klonk|glitter)\//.test(f) ? r3(x - gammal + nytt) : ny(x), v]);
   }
   if (r.id === '29') {   // hålen glimtar på orden i 41
-    let i = 0; ljud = r.ljud.map(([f, x, v]) => [f, /^glimt\//.test(f) ? ORD.en.glimt[i++] : ny(x), v]);
+    let i = 0; ljud = r.ljud.map(([f, x, v]) => [f, /^glimt\//.test(f) ? O.glimt[i++] : ny(x), v]);
   }
   const over = lin.filter(l => l.slut > r.d + 1e-9);   // repliken fortsätter i nästa rad
   let d = r.d + flytt(Infinity) - over.reduce((s, l) => s + l.dl, 0);
@@ -51,6 +55,6 @@ const RADER = SV.RADER.map(r => {
   d = r3(FASTD[r.id] ?? d + (SLAG[r.id] || 0));
   return { id: r.id, d, ...(malin ? { malin } : {}), ...(ljud ? { ljud } : {}) };
 });
-writeFileSync(HÄR + '../scener/sovrummet/rader-en.json', JSON.stringify({ RADER, ROST }));
+writeFileSync(HÄR + `../scener/sovrummet/rader-${SPR}.json`, JSON.stringify({ RADER, ROST }));
 const sum = a => a.reduce((s, r) => s + r.d, 0);
-console.log(`rader-en.json: ${RADER.length} rader, ${sum(RADER).toFixed(1)} s (svenska ${sum(SV.RADER).toFixed(1)} s)`);
+console.log(`rader-${SPR}.json: ${RADER.length} rader, ${sum(RADER).toFixed(1)} s (svenska ${sum(SV.RADER).toFixed(1)} s)`);

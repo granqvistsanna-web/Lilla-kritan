@@ -1,0 +1,45 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-en-trekant  [happy] Oh! Ein Dreieck!
+04-hej-leoparden  [happy] Hallo, kleiner Leopard!
+05-lekt-med-klossarna  [curious] Hast du mit den Bauklötzen gespielt?
+06-ja-vad-kul  [happy] Oh, das macht Spaß!
+07-oj-klossar-overallt  [laughs] Huch! Überall Bauklötze!
+08-en-cirkel  [warm] Ein Kreis.
+09-en-fyrkant  [warm] ein Viereck.
+10-och-en-trekant  [happy] und ein Dreieck!
+11-ska-vi-stada  [cheerful] Wollen wir die Bauklötze aufräumen?
+12-ja-bra-ide  [happy] Ja, gute Idee!
+13-oj-da  [surprised] Ups! Da ist der Kreis wieder unten!
+14-korgen-ar-full  [curious] Der Korb ist ja schon ganz voll!
+15-far-inte-plats  [warm] Da passen die Bauklötze nicht mehr rein.
+16-inte-sa-latt  [warm] Och. Das Viereck ist auch wieder unten.
+17-vad-gor-vi-nu  [curious] Hm… wo kommen die Bauklötze denn hin?
+18-kritan-ritar-nagot  [happy] Schau mal! Der Malstift malt was für die Bauklötze!
+19-en-lada  [happy] Eine Kiste! Mit drei Löchern!
+20-varsagod  [warm] Bitte schön, kleiner Leopard. Eine Kiste für deine Bauklötze!
+21-tycker-du-om-ladan  [curious] Na, gefällt dir die Kiste?
+22-den-ar-sa-fin  [happy] Oh ja, die ist schön!
+24-tack-kritan  [happy] Danke, lieber Malstift!
+25-vad-ska-du-gora  [curious] Was machst du denn mit dem Dreieck?
+26-oj-en-hatt  [laughs] Oh! Das Dreieck ist ein Hut!
+27-en-spetsig-hatt  [happy] Ein spitzer Hut!
+28-hoppsan  [chuckles] Hoppla! Weg ist der Hut!
+29-forst-cirkeln  [cheerful] Jetzt räumen wir auf! Erst mal der Kreis.
+30-inte-dar  [curious] Hm… da passt er nicht rein!
+31-ner-i-halet-1  [playful] Der Kreis ins runde Loch… plopp!
+32-dar-passade-den  [happy] Juhu! Er passt!
+33-och-fyrkanten  [cheerful] Jetzt das Viereck!
+34-ner-i-halet-2  [playful] Das Viereck ins viereckige Loch… plopp!
+35-var-ar-trekanten  [surprised] Und jetzt das Dreieck… Huch! Wo ist denn das Dreieck?
+36-vet-inte-var  [curious] Weißt du, wo es ist, kleiner Leopard?
+37-kan-du-hjalpa  [warm] Hilfst du dem Leoparden? Siehst du das Dreieck?
+38-ja-dar  [happy] Da ist es ja! Hinter dem Kaktus!
+39-ner-i-halet-3  [playful] Das Dreieck ins dreieckige Loch… plopp!
+40-nu-ar-det-statat  [happy] Alles aufgeräumt!
+41-alla-i-ladan  [happy sigh] Kreis, Viereck und Dreieck. Alle in der Kiste!
+42-det-skramlar  [laughs] Hörst du das? Klapper, klapper!
+43-kul-att-stada  [warm] Hat das Aufräumen Spaß gemacht?
+44-tyckte-jag-ocksa  [happy] Ja! Mir auch!
+45-hej-da-leoparden  [happy] Tschüss, kleiner Leopard! Tschüss, ihr Bauklötze!
+46-vi-ses-snart  [warm] Bis bald!

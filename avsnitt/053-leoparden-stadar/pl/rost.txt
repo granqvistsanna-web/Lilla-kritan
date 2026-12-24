@@ -15,7 +15,7 @@
 15-far-inte-plats  [warm] Klocki się nie mieszczą.
 16-inte-sa-latt  [warm] Och. Kwadrat też spadł.
 17-vad-gor-vi-nu  [curious] Hmm… gdzie schowamy klocki?
-18-kritan-ritar-nagot  [happy] Patrz! Kredka rysuje coś na klocki!
+18-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!
 19-en-lada  [happy] Pudełko! Ma trzy dziurki!
 20-varsagod  [warm] Proszę, lamparciku! Pudełko na klocki!
 21-tycker-du-om-ladan  [curious] Podoba ci się pudełko?
