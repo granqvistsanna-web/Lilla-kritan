@@ -1,5 +1,5 @@
 {
- "at": 1798103010,
+ "at": 1798103013,
  "jobb": [
   {
    "text": "ord.sh",
@@ -147,7 +147,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro-en/djur.json --de",
    "vad": "render",
-   "koad": 1798101956
+   "koad": 1798101956,
+   "start": 1798103012
   },
   {
    "text": "stillar.sh",
