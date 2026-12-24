@@ -1,5 +1,5 @@
 {
- "at": 1798128419,
+ "at": 1798128425,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-en.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "render",
-   "koad": 1798128153
+   "koad": 1798128153,
+   "start": 1798128424
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
