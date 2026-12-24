@@ -1,5 +1,5 @@
 {
- "at": 1798116998,
+ "at": 1798117229,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -79,14 +79,6 @@
    "kod": 0
   },
   {
-   "text": "avsnitt/059-raven-plockar-blabar/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798114421,
-   "start": 1798114421,
-   "slut": 1798114603,
-   "kod": 0
-  },
-  {
    "text": "bevis.sh",
    "vad": "render",
    "koad": 1798114513,
@@ -134,7 +126,8 @@
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1798115057
+   "koad": 1798115057,
+   "start": 1798117228
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/film/satt-ihop.sh --en",
@@ -181,7 +174,9 @@
    "text": "avsnitt/063-hosten-i-boken",
    "vad": "render",
    "koad": 1798116963,
-   "start": 1798116963
+   "start": 1798116963,
+   "slut": 1798117228,
+   "kod": 0
   },
   {
    "text": "slutbit.py",
