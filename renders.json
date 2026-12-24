@@ -1,5 +1,5 @@
 {
- "at": 1798152318,
+ "at": 1798152320,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
-   "koad": 1798152003
+   "koad": 1798152003,
+   "start": 1798152319
   },
   {
    "text": "produktion/da2/hel.py",
