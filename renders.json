@@ -1,14 +1,6 @@
 {
- "at": 1798087444,
+ "at": 1798087462,
  "jobb": [
-  {
-   "text": "cut.py",
-   "vad": "render",
-   "koad": 1798086718,
-   "start": 1798086718,
-   "slut": 1798086736,
-   "kod": 0
-  },
   {
    "text": "kor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
    "vad": "render",
    "koad": 1798087399,
-   "start": 1798087444
+   "start": 1798087444,
+   "slut": 1798087462,
+   "kod": 0
   }
  ]
 }
