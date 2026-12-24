@@ -1,5 +1,5 @@
 {
- "at": 1798078978,
+ "at": 1798078988,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -136,6 +136,11 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn",
    "vad": "render",
    "koad": 1798078910
+  },
+  {
+   "text": "dela-b.sh",
+   "vad": "render",
+   "koad": 1798078988
   }
  ]
 }
