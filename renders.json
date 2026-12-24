@@ -1,5 +1,5 @@
 {
- "at": 1798114606,
+ "at": 1798114615,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -75,14 +75,6 @@
    "koad": 1798101973
   },
   {
-   "text": "avsnitt/053-leoparden-stadar/scener --de",
-   "vad": "render",
-   "koad": 1798102406,
-   "start": 1798102859,
-   "slut": 1798102895,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen/mottagningen-",
    "vad": "render",
    "koad": 1798102902
@@ -151,7 +143,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798114175,
-   "start": 1798114566
+   "start": 1798114566,
+   "slut": 1798114614,
+   "kod": 0
   },
   {
    "text": "job2.sh --de",
