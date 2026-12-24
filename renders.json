@@ -1,5 +1,5 @@
 {
- "at": 1798079741,
+ "at": 1798079867,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -15,14 +15,6 @@
    "koad": 1798078275,
    "start": 1798078966,
    "slut": 1798078976,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798078357,
-   "start": 1798078357,
-   "slut": 1798078441,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen",
    "vad": "render",
    "koad": 1798079739,
-   "start": 1798079740
+   "start": 1798079740,
+   "slut": 1798079866,
+   "kod": 0
   }
  ]
 }
