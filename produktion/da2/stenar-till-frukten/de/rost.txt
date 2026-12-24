@@ -1,0 +1,44 @@
+m01-titta  [curious] Schau mal! Rote Früchte!
+n01-vill-du  [warm] Willst du die Früchte haben, rosa Dino?
+n02-hogt-upp  [curious] Die hängen aber ganz weit oben! Kommst du da ran?
+p01-jatteskutt  [warm] Oje, der rosa Dino kommt nicht ran. Nicht mal mit einem Riesensprung!
+m04b-puttar  [laughs] Haha! Was machst du denn da mit dem Kopf?
+m05-trollslanda  [happy] Oh, eine Libelle!
+m06-ingen-frukt  [curious] Aber keine Früchte.
+m07-ritar  [curious] Der Malstift malt was!
+m08-sten  [happy] Ein Stein!
+m09-en  [happy] Eins.
+m10b-hogre  [warm] Noch nicht. Du musst ein bisschen höher!
+m11-storre  [happy] Ein größerer Stein!
+m12-tva  [happy] Zwei.
+m13-nastan  [curious] Oh, fast!
+p02-jattestor  [happy] Und ein riesengroßer Stein!
+m15-raknar  [happy] Komm, wir zählen! Eins… zwei… drei!
+m16-nar  [happy] Jetzt kommt der rosa Dino ran!
+m17-mums  [happy] Mmm, lecker!
+m18-tack  [warm] Danke, lieber Malstift!
+l19-lilla  [curious] Schau mal, wer da kommt! Der kleine Dino!
+p03-vill-smaka  [warm] Der kleine Dino will auch was abhaben.
+p04-delar  [warm] Oh, wie lieb! Der rosa Dino teilt.
+p05-sa-glad  [happy] Da freut sich der kleine Dino aber!
+p06-tillsammans  [happy] Mmm! Zusammen schmeckt's am besten!
+p07-hopp-hopp  [playful] Hopp… hopp… bis ganz nach oben!
+n16-kan-lilla  [curious] Kann der kleine Dino das auch?
+n17-upp-pa-stenen  [playful] Und noch mal rauf auf den Stein!
+l22-hoppsan  [curious] Hoppla!
+p08-ledsen  [warm] Oje, jetzt ist der kleine Dino traurig.
+q01-fler-stenar  [happy] Schau mal! Der Malstift malt noch mehr Steine.
+p09-en-sten  [warm] Immer schön Stein für Stein, kleiner Dino!
+q02a-hopp  [playful] Hopp!
+q02b-hopp  [playful] Hopp!
+q02c-hopp  [happy] Hopp!
+r01-en  [playful] Eins!
+r02-tva  [playful] Zwei!
+r03-tre  [happy] Drei!
+r04-fyra  [happy] Vier!
+q03-vad-kan  [warm] Toll machst du das!
+r05-fem  [happy] Fünf!
+r06-sex  [happy] Sechs!
+n13-hogt-upp  [happy] Jetzt ist der kleine Dino auch ganz oben!
+p10-munnen  [laughs] Haha! Genau in den Mund!
+p11-hejda  [warm] Tschüss, rosa Dino! Tschüss, kleiner Dino!

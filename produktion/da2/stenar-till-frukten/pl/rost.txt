@@ -1,0 +1,44 @@
+m01-titta  [curious] Zobacz! Czerwone owoce!
+n01-vill-du  [warm] Masz ochotę na owoce, różowy dinozaurze?
+n02-hogt-upp  [curious] Ale wysoko wiszą! Dosięgniesz?
+p01-jatteskutt  [warm] Ojej! Taki wielki skok, a i tak za wysoko!
+m04b-puttar  [laughs] Ha, ha! Pchasz drzewo główką?
+m05-trollslanda  [happy] Och, ważka!
+m06-ingen-frukt  [curious] Ale owoce nie spadły.
+m07-ritar  [curious] Kredka coś rysuje!
+m08-sten  [happy] Kamień!
+m09-en  [happy] Jeden.
+m10b-hogre  [warm] Jeszcze nie. Trzeba troszkę wyżej!
+m11-storre  [happy] Większy kamień!
+m12-tva  [happy] Dwa.
+m13-nastan  [curious] Och, prawie!
+p02-jattestor  [happy] A teraz ogromny kamień!
+m15-raknar  [happy] Policzmy! Jeden, dwa, trzy!
+m16-nar  [happy] Udało się! Różowy dinozaur dosięgnął!
+m17-mums  [happy] Mniam, mniam!
+m18-tack  [warm] Dziękujemy, kredko!
+l19-lilla  [curious] Zobacz, kto przyszedł! Mały dinozaurek!
+p03-vill-smaka  [warm] Mały dinozaurek też chce spróbować.
+p04-delar  [warm] Różowy dinozaur dzieli się owocami.
+p05-sa-glad  [happy] Och, jak mały dinozaurek się cieszy!
+p06-tillsammans  [happy] Mniam! Razem smakuje najlepiej!
+p07-hopp-hopp  [playful] Hop… hop… na samą górę!
+n16-kan-lilla  [curious] A mały dinozaurek też tak potrafi?
+n17-upp-pa-stenen  [playful] Hop na kamień, jeszcze raz!
+l22-hoppsan  [curious] Ojej, bęc!
+p08-ledsen  [warm] Och, małemu dinozaurkowi jest smutno.
+q01-fler-stenar  [happy] Zobacz! Kredka rysuje więcej kamieni.
+p09-en-sten  [warm] Powolutku, dinozaurku. Z kamienia na kamień.
+q02a-hopp  [playful] Hop!
+q02b-hopp  [playful] Hop!
+q02c-hopp  [happy] Hop!
+r01-en  [playful] Jeden!
+r02-tva  [playful] Dwa!
+r03-tre  [happy] Trzy!
+r04-fyra  [happy] Cztery!
+q03-vad-kan  [warm] Świetnie ci idzie!
+r05-fem  [happy] Pięć!
+r06-sex  [happy] Sześć!
+n13-hogt-upp  [happy] Teraz mały dinozaurek też jest na samej górze!
+p10-munnen  [laughs] Ha, ha! Prosto do buzi!
+p11-hejda  [warm] Pa, pa, różowy dinozaurze! Pa, pa, mały dinozaurku!
