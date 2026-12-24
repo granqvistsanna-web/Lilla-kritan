@@ -20926,5 +20926,13 @@
    ]
   ],
   "manusAt": "2026-12-24 04:13"
+ },
+ "099-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-en-1224-0430.mp4",
+  "duration": 336.2,
+  "rendered": "2026-12-24 04:30 (engelska, nattkörning 24/12, fframes)",
+  "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
+  "status": "granska",
+  "name": "099 The Dino and the Egg (EN)"
  }
 }
