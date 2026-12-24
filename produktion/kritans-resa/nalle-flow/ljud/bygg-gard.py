@@ -1,12 +1,16 @@
 """Hela ljudet till avsnitt 108 Bussen till bondgården: Malin och effekterna ur plattor/gard-<del>.json, introt och vägen in ur ljudlista.md, bussljud C som i bygg-ljud.py.
 python3 ljud/bygg-gard.py ut.wav [melodi.m4a dB]     (från nalle-flow/)  → mastrad −14 LUFS. Ingen melodi förrän Sanna har godkänt en.
-AVSNITT=isen ger 106 Bussen till isen, med stoppens tider ur bygg-is.py."""
+AVSNITT=isen ger 106 Bussen till isen, med stoppens tider ur bygg-is.py. AVSNITT=isen EN=en|de|pl: språkversionen vid omräknade tider (../en-karta.mjs <språk> isen); utan EN är allt som förut."""
 import re,subprocess,sys,json,os,glob,numpy as np
 from scipy.signal import butter,sosfiltfilt
 SR=48000; R='../../..'; ef=R+'/assets/ljud/effekter/'; ro=R+'/assets/ljud/roster/bussen-till-bondgarden/'; o=R+'/produktion/ljud-original/047-buss/'; KORT='kort/kort-resa.mp4'   # resans eget prenumerera-kort (kort/bygg.sh)
 DELAR=['kon','grisen','honan','fika','lamm-a','lamm-ute','lamm-b','slut']; D=os.environ.get('TIDER','plattor'); J={d:json.load(open(f'{D}/gard-{d}.json')) for d in DELAR}
 if os.environ.get('AVSNITT')=='isen':
     q={}; exec(open('ljud/bygg-is.py').read().split('\ndef las(')[0],q); ro=q['ro']; DELAR=['salen','raven','valen','fika','isbjornen','slut']; J={d:q['STOPP'][d] for d in DELAR}; J['slut']['tid']=q['Z']
+SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
+if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
+lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
+HEJ=(ef+'brum-gullig/brum-gullig-1.m4a','-6,4') if SPR=='en' else (ef+'nalle-glad/nalle-glad-2.m4a','-11,5'); OJ={'nalle-oj/nalle-oj-5':('nalle-ah/nalle-ah-1',.8)} if SPR in ('en','de') else {}      # nallens "hej" och "oj" på språket (som i bygg-ljud.py), lika starka i röst A
 db=lambda x:10**(x/20); tid=lambda s:int(s.split(':')[0])*60+float(s.split(':')[1]); tal=lambda s:float(s.replace('−','-').replace(',','.'))
 def las(f,a=0,d=None):
     g=glob.glob(f'{ef}nallerost-a/*/{os.path.basename(f)}'); f=g[0] if g else f   # nallens ljud alltid i röst A (ljud/nallerost.py, Sanna 23/12)
@@ -16,29 +20,29 @@ langd=lambda f:float(subprocess.run(['ffprobe','-v','error','-select_streams','v
 # var varje del börjar i filmen
 VI=10.; t=VI+14.6; ST={}
 for d in DELAR: ST[d]=t; t+=J[d]['slut']
-SLUT=t; TOT=SLUT+langd(KORT); n=int(TOT*SR); rost,ovr,mel=(np.zeros((n,2)) for _ in range(3))
+SLUT=t; TOT=fram(SLUT)+langd(KORT); n=int(TOT*SR); rost,ovr,mel=(np.zeros((n,2)) for _ in range(3))
 def lagg(ut,x,t,g=0.,fi=0.,fu=0.):
     x=x*db(g); k=np.arange(len(x))/SR
     if fi: x*=np.minimum(1,k/fi)[:,None]
     if fu: x*=np.clip((len(x)/SR-k)/fu,0,1)[:,None]
-    a=int(t*SR); e=min(n,a+len(x)); ut[a:e]+=x[:e-a]
+    a=int(fram(t)*SR); e=min(n,a+len(x)); ut[a:e]+=x[:e-a]
 tidslista=[]
 # introt och vägen in: samma effekter som i 104, utan de gamla bussljuden, savannljudet och Malin
 for rad in open('ljud/ljudlista.md').read().splitlines():
     c=[q.strip() for q in rad.strip('|').split('|')]
     if len(c)!=8 or not c[3].startswith('`') or c[2] in ('B','Malin') or 'savann' in c[3] or tid(c[0])>=VI+14.6: continue
     f=next(m+c[3].strip('`') for m in ('../utsidan/media/','../intro/media/','intro/media/','../stopp/media/') if os.path.exists(m+c[3].strip('`')))
-    if 'brum-hej-1' in f: f,c[5]=ef+'brum-hej/brum-hej-2.m4a','-5,4'
-    a=tid(c[0]); lagg(ovr,las(f,tal(c[4]),None if c[1]=='filens slut' else min(tid(c[1]),VI+14.6)-a),a,tal(c[5]),tal(c[6]),tal(c[7])); tidslista.append((a,'  '+os.path.basename(f)))
+    if 'brum-hej-1' in f: f,c[5]=HEJ if EN else (ef+'brum-hej/brum-hej-2.m4a','-5,4')
+    a=tid(c[0]); lagg(ovr,las(f,tal(c[4]),None if c[1]=='filens slut' else lang(a,min(tid(c[1]),VI+14.6)-a)),a,tal(c[5]),tal(c[6]),tal(c[7])); tidslista.append((a,'  '+os.path.basename(f)))
 import glob
 def malin(f,a,g=0.): lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
 for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04')): malin(glob.glob(ro+nr+'-*.m4a')[0],VI+a)
 for d in DELAR:
     for a,f,*g in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a,*g)
-    for a,f,g,*l in J[d]['eff']: 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))
+    for a,f,g,*l in J[d]['eff']: f,g=(OJ[f][0],g+OJ[f][1]) if f in OJ else (f,g); l=[lang(ST[d]+a,x) for x in l]; 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))
 for i,x in enumerate((0,.185,.37,.555),1): lagg(ovr,las(f'{ef}skrrrrt-kort/skrrrrt-kort-{i}.m4a'),VI-.9+x,-10)
 lagg(ovr,las(ef+'swoosh/swoosh-1.m4a'),VI+.08,-14.4)
-IR=ST['slut']+J['slut']['tid']['iris']; j=las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'); jt=SLUT+4.46-7.52 if 'resa' in KORT else IR-1.; lagg(ovr,j if 'resa' in KORT else j[:int((SLUT-IR+1.)*SR)],jt,-9,.2,.5);   # resans kort: jingeln går hela vägen, sista slaget (7,52 s) på klockan (4,46 s in i kortet)
+IR=ST['slut']+J['slut']['tid']['iris']; j=las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'); jt=till(fram(SLUT)+4.46-7.52) if 'resa' in KORT else IR-1.; lagg(ovr,j if 'resa' in KORT else j[:int((SLUT-IR+1.)*SR)],jt,-9,.2,.5);   # resans kort: jingeln går hela vägen, sista slaget (7,52 s) på klockan (4,46 s in i kortet)
 lagg(ovr,las(KORT),SLUT)
 # bussen: fart och gas
 pf=[(0,0),(1.2,0),(2,.6),(6.9,.6),(7.5,0),(VI,.7),(VI+1.8,0)]; pg=[(0,.1),(1.2,.1),(1.6,.8),(6.5,.6),(7.2,.1),(VI,.4),(VI+.6,.1)]; TUT=[VI+12.9]; BR=[VI+1.8]
@@ -47,7 +51,7 @@ for d in DELAR:
     if b1>0: pf+=[(a+b0,1),(a+b1,0)]; pg+=[(a+b0-.1,.7),(a+b0+.2,.1)]; BR.append(a+b1)
     if J[d]['tut']<1e3: TUT.append(a+J[d]['tut'])
 for a in TUT: pf+=[(a,0),(a+3.2,1)]; pg+=[(a,.1),(a+.4,1),(a+3.1,1),(a+3.7,.7)]
-T=np.arange(n)/SR; fart,gas=(np.interp(T,*zip(*sorted(p))) for p in (pf,pg)); varv=1+.42*fart
+T=till(np.arange(n)/SR); fart,gas=(np.interp(T,*zip(*sorted(p))) for p in (pf,pg)); varv=1+.42*fart
 for a in TUT: varv+=np.interp(T,(a,a+1.35,a+1.6,a+3.45,a+3.7,a+5),(0,.42,0,.16,0,0))
 f0,f1,av=ST['fika']+J['fika']['broms'][1],ST['fika']+J['fika']['tut'],ST['slut']+J['slut']['broms'][1]
 pa=np.interp(T,(0,1.2,1.7,7.2,8.,9.95,10.1,f0,f0+2,f1-.5,f1,av+.4,av+1),(0,0,.8,.8,0,0,1,1,.12,.12,1,1,0))
@@ -56,9 +60,9 @@ def slinga(x,t=1.): k=int(t*SR); w=np.linspace(0,np.pi/2,k); y=x[:-k].copy(); y[
 diesel=norm(bp(slinga(mono(o+'brum-540398.mp3',1,18)),65,3200)); vag=norm(bp(slinga(mono(o+'brum-453419.mp3',10,120),2.),110,1800))
 buss=(np.interp(np.cumsum(varv)%(len(diesel)-1),np.arange(len(diesel)),diesel)*(.35+.65*gas)*.07+np.resize(vag,n)*fart*.035)*pa
 luft=bp(mono(o+'broms-801435.mp3',1.5),300,4500); luft/=abs(luft).max()
-for a in BR: i=int((a-.4)*SR); buss[i:i+len(luft)]+=luft*.24
+for a in BR: i=int((fram(a)-.4)*SR); buss[i:i+len(luft)]+=luft*.24
 buss=np.repeat(buss[:,None],2,1)*db(-13)
-if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((IR-9.9)*SR/len(m)))); lagg(mel,m[:int((jt+.5-9.9)*SR)],9.9,float(sys.argv[3]),1.2,3.5)
+if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((fram(IR)-fram(9.9))*SR/len(m)))); lagg(mel,m[:int((fram(jt)+.5-fram(9.9))*SR)],9.9,float(sys.argv[3]),1.2,3.5)
 h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
 for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y
 du=np.interp(np.arange(n),np.arange(len(du))*h,du)[:,None]; mix=rost+ovr+buss*db(-5*du)+mel*db(-2.5*du); k=int(.5*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]

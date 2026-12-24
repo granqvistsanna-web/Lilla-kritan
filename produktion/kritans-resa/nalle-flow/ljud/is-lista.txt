@@ -1,0 +1,175 @@
+delar {'salen': 24.6, 'raven': 54.29, 'valen': 88.56, 'fika': 122.7, 'isbjornen': 199.2, 'slut': 235.65} slut 279.83 film 286.53
+0:00.40   resa-jingel-f.m4a
+0:00.46   leksakstut-2.m4a
+0:00.46   pop-2.m4a
+0:00.96   krita-ritar-1.m4a
+0:03.16   krita-ritar-1.m4a
+0:07.66   pop-2.m4a
+0:07.92   leksakstut-2.m4a
+0:08.27   swoosh-1.m4a
+0:11.90   leksakstut-2.m4a
+0:12.20 MALIN 01-bussen-pa-isen.m4a
+0:14.95   swoosh-1.m4a
+0:15.90 MALIN 02-hej-nallen.m4a
+0:18.45   brum-hej-2.m4a
+0:19.95   swoosh-1.m4a
+0:21.10 MALIN 03-vem-bor-pa-isen.m4a
+0:22.90   leksakstut-2.m4a
+0:23.20 MALIN 04-nu-aker-vi.m4a
+0:26.90   blubb/blubb-3
+0:29.95 MALIN 05-vem-ar-det.m4a
+0:32.40   plask/plask-1
+0:33.40   landa-mjuk/landa-mjuk-1
+0:34.78   pop/pop-2
+0:34.83   glimt/glimt-1
+0:34.94   sal/sal-1
+0:35.48 MALIN 06-en-sal.m4a
+0:37.20   is-glid/is-glid-3
+0:37.69 MALIN 07-salen-glider.m4a
+0:40.09 MALIN 08-vad-sot-salen-ar.m4a
+0:46.24 MALIN 09-hej-da-salen.m4a
+0:47.36   brum-gullig/brum-gullig-8
+0:47.81   leksakstut/leksakstut-2
+0:48.51 MALIN 10-nu-aker-vi-2.m4a
+0:59.64 MALIN 11-vem-ar-det-2.m4a
+1:02.01   sno-duns/sno-duns-1
+1:02.84   knarr-sno/knarr-sno-3
+1:04.68   pop/pop-2
+1:04.71   rav-gullig/rav-gullig-1
+1:04.73   glimt/glimt-1
+1:05.38 MALIN 12-en-vit-rav.m4a
+1:07.02 MALIN 12b-raven-fryser-inte.m4a
+1:12.05 MALIN 13-raven-dyker.m4a
+1:12.74   sno-dyk/sno-dyk-1
+1:14.04   sno-duns/sno-duns-2
+1:14.60   rav-gullig/rav-gullig-2
+1:15.90   nalle-oj/nalle-oj-5
+1:17.20 MALIN 14-nallen-hoppar.m4a
+1:18.92   nalle-fniss/nalle-fniss-4
+1:20.56 MALIN 15-hej-da-raven.m4a
+1:21.62   rav-gullig/rav-gullig-3
+1:22.07   leksakstut/leksakstut-2
+1:22.77 MALIN 16-nu-aker-vi-3.m4a
+1:28.96   vagor/vagor-1
+1:30.46 MALIN 28-dar-ar-havet.m4a
+1:31.91   slang-spruta/slang-spruta-1
+1:33.91 MALIN 29-vatten-vem-ar-det.m4a
+1:34.28   slang-spruta/slang-spruta-1
+1:35.16   vagor/vagor-3
+1:37.11   plask-stor/plask-stor-3
+1:37.76   nalle-wow/nalle-wow-2
+1:39.40   val/val-1
+1:39.49   pop/pop-2
+1:39.54   glimt/glimt-1
+1:40.19 MALIN 30-en-val.m4a
+1:41.84   pschhh/pschhh-2
+1:41.88   slang-spruta/slang-spruta-2
+1:42.36 MALIN 31-valen-blaser-fakta.m4a
+1:46.24   pschhh/pschhh-2
+1:46.28   slang-spruta/slang-spruta-2
+1:49.13   puff/puff-1
+1:50.21   puff/puff-3
+1:50.51 MALIN 32-nallen-blaser.m4a
+1:52.69   nalle-glad/nalle-glad-2
+1:54.62 MALIN 33-hej-da-valen.m4a
+1:54.89   plask-stor/plask-stor-2
+1:56.13   leksakstut/leksakstut-2
+1:56.74   vagor/vagor-2
+1:56.83 MALIN 34-nu-aker-vi-5.m4a
+2:05.60 MALIN 17a-bussen-tar-paus.m4a
+2:07.90 MALIN 17b-vill-du-fika.m4a
+2:10.80   nalle-glad/nalle-glad-1
+2:12.83 MALIN 17c-ja-vad-kul.m4a
+2:15.93   slurp/slurp-5
+2:16.53 MALIN 26b-nallen-dricker-varm-mjolk.m4a
+2:21.03   prassel-tyg/prassel-tyg-1
+2:23.13 MALIN 17-kritan-ritar.m4a
+2:23.23   krita-ritar/krita-ritar-1
+2:28.03 MALIN 18-vad-blir-det.m4a
+2:32.65   pling/pling-1
+2:33.85   pop/pop-2
+2:33.90   glimt/glimt-1
+2:34.10 MALIN 19-en-snoflinga.m4a
+2:35.81   huttra/huttra-1
+2:36.26 MALIN 20-snon-ar-kall.m4a
+2:40.10   krita-ritar/krita-ritar-2
+2:44.50 MALIN 21-vad-blir-det-nu.m4a
+2:48.47   pling/pling-1
+2:49.67   pop/pop-2
+2:49.92 MALIN 22-ett-isberg.m4a
+2:51.74   glimt/glimt-1
+2:52.04 MALIN 23-isberget-ar-stort.m4a
+2:55.82   krita-ritar/krita-ritar-3
+2:59.82 MALIN 24-och-vad-blir-det-nu.m4a
+3:03.87   pling/pling-1
+3:05.07   pop/pop-2
+3:05.12   blubb/blubb-1
+3:05.32 MALIN 25-ett-isflak.m4a
+3:06.92   plask/plask-1
+3:08.07   landa-mjuk/landa-mjuk-1
+3:08.17   blubb/blubb-2
+3:09.87 MALIN 26-har-vilar-salen.m4a
+3:13.03 MALIN 27a-tack-kritan.m4a
+3:14.43   prassel-tyg/prassel-tyg-1
+3:16.13 MALIN 27-nu-aker-vi-4.m4a
+3:17.11   leksakstut/leksakstut-2
+3:21.10 MALIN 35-nu-snoar-det.m4a
+3:24.55 MALIN 36-en-nos-vem-ar-det.m4a
+3:26.92   knarr-sno/knarr-sno-3
+3:27.75   sno-duns/sno-duns-1
+3:28.25   sno-duns/sno-duns-2
+3:28.95   sno-duns/sno-duns-2
+3:29.35   knarr-sno/knarr-sno-1
+3:31.08   pop/pop-2
+3:31.13   glimt/glimt-1
+3:31.78 MALIN 37-en-isbjorn.m4a
+3:33.35   nalle-undrar/nalle-undrar-1
+3:34.21 MALIN 38-precis-som-nallen.m4a
+3:36.90   knarr-sno/knarr-sno-2
+3:37.47 MALIN 39-isbjornen-nosen.m4a
+3:38.95   duns/duns-1
+3:41.15   nalle-nojd/nalle-nojd-1
+3:42.00   isbjorn-brum/isbjorn-brum-1
+3:43.02 MALIN 40-nos-mot-nos.m4a
+3:46.40   knarr-sno/knarr-sno-4
+3:47.87 MALIN 41-hej-da-isbjornen.m4a
+3:49.15   brum-gullig/brum-gullig-8
+3:49.49   leksakstut/leksakstut-2
+3:50.19 MALIN 42-nu-aker-vi-6.m4a
+3:56.25 MALIN 43-vad-mycket-vi-sett.m4a
+3:58.90   pop/pop-2
+3:59.15 MALIN 44-salen.m4a
+4:00.19   sal/sal-2
+4:01.05   pop/pop-2
+4:01.30 MALIN 45-raven.m4a
+4:02.25   rav-gullig/rav-gullig-2
+4:03.20   plask-stor/plask-stor-3
+4:04.10   slang-spruta/slang-spruta-2
+4:04.30   pop/pop-2
+4:04.55 MALIN 46-valen.m4a
+4:05.46   val/val-2
+4:07.60   pop/pop-2
+4:07.85 MALIN 47-isbjornen.m4a
+4:09.02   isbjorn-brum/isbjorn-brum-1
+4:09.80   pop/pop-2
+4:09.85   glimt/glimt-1
+4:10.05 MALIN 48-snon.m4a
+4:12.00   pop/pop-2
+4:12.05   glimt/glimt-1
+4:12.25 MALIN 49-isberget.m4a
+4:14.20   pop/pop-2
+4:14.25   blubb/blubb-1
+4:14.45 MALIN 50-och-isflaket.m4a
+4:17.30   pschhh/pschhh-2
+4:18.05 MALIN 51-framme.m4a
+4:21.61 MALIN 52-tack-bussen.m4a
+4:23.00   leksakstut/leksakstut-2
+4:24.70 MALIN 53-vilken-fin-resa.m4a
+4:26.87   nalle-nojd/nalle-nojd-1
+4:28.77 MALIN 54-da-sager-vi-hej-da.m4a
+4:31.29 MALIN 55-hej-da-isen.m4a
+4:32.67   rav-gullig/rav-gullig-3
+4:32.80   slang-spruta/slang-spruta-2
+4:34.75 MALIN 56-hej-da-nallen.m4a
+4:36.73   brum-gullig/brum-gullig-8
+4:37.28   ../musik/kritans-resa/resa-jingel-f

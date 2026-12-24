@@ -255,13 +255,14 @@ impl Intro {
         let k = popp(t, T_NAMN);
         if k < 0.01 { return Svgr::empty(); }
         let (ts, h) = (76., 116.);
-        let b = frame.text_width(ctx, FontQuery { family: "Fredoka", size: ts as _, weight: 700, ..Default::default() }, self.namn).unwrap_or(0) as f64 + 92.;
+        let (typ, vikt) = if self.namn.contains('ł') { ("Fredoka PL", 600) } else { ("Fredoka", 700) };      // Fredoka-Bold saknar ł (Biegun północny)
+        let b = frame.text_width(ctx, FontQuery { family: typ, size: ts as _, weight: vikt, ..Default::default() }, self.namn).unwrap_or(0) as f64 + 92.;
         let tr = format!("translate({x:.1} {:.1}) rotate(-4) scale({k:.3})", (y - h / 2. - 14.).max(h / 2. + 34.));
         fframes::svgr!(<g transform={tr}>
             <rect x={-b / 2. - 9.} y={-h / 2. - 3.} width={b + 18.} height={h + 18.} rx={h / 2. + 9.} fill="#2B4A5E" opacity="0.14" />
             <rect x={-b / 2. - 9.} y={-h / 2. - 9.} width={b + 18.} height={h + 18.} rx={h / 2. + 9.} fill="#FFFDF6" />
             <rect x={-b / 2.} y={-h / 2.} width={b} height={h} rx={h / 2.} fill="#F6DB8C" />
-            <text x={-b / 2. + 46.} y={0.35 * ts} font-family="Fredoka" font-size={ts} font-weight="700" fill="#6B3A1E">{self.namn}</text>
+            <text x={-b / 2. + 46.} y={0.35 * ts} font-family={typ} font-size={ts} font-weight={vikt} fill="#6B3A1E">{self.namn}</text>
         </g>)
     }
 

@@ -2246,7 +2246,7 @@ if (HEL_FILM) {
 // kameran går ner till Rosie som springer in. Hela filmen och ljudet flyttas INTRO s. Introt är aldrig tyst: ängen, fåglar, dinobädden tonar in.
 if (HEL_FILM && !q.has('utanintro')) {
   // titeln (Sanna 21/12: "change title to Dinoland", "a number like avsnitt 1"), avsnittets nummer under
-  const INTRO = 4.2, NER = [INTRO - 1.0, INTRO + 0.9],   /* kameran ner 0,5 s tidigare (Sanna 21/12: "move down camera a bit earlier") */ PMAX = 26 * Math.PI / 180, TEXT = 'Dinoland', UNDER = q.get('avsnitt') ?? (q.has('en') ? 'Episode 1' : 'Avsnitt 1'), FARG = '#C8364A', FS = 190, FS2 = 92;
+  const INTRO = 4.2, NER = [INTRO - 1.0, INTRO + 0.9],   /* kameran ner 0,5 s tidigare (Sanna 21/12: "move down camera a bit earlier") */ PMAX = 26 * Math.PI / 180, TEXT = 'Dinoland', UNDER = q.get('avsnitt') ?? (q.has('en') ? 'Episode 1' : q.has('de') ? 'Folge 1' : q.has('pl') ? 'Odcinek 1' : 'Avsnitt 1'), FARG = '#C8364A', FS = 190, FS2 = 92;
   await document.fonts.load(`700 ${FS}px Fredoka`, TEXT + UNDER);
   const mc = document.createElement('canvas').getContext('2d'); mc.font = `700 ${FS}px Fredoka`;
   const BR = mc.measureText(TEXT).width, BOK = [...TEXT].map((c, i) => ({ c, x: mc.measureText(TEXT.slice(0, i)).width + mc.measureText(c).width / 2 - BR / 2 })).filter(b => b.c !== ' ');
@@ -2280,10 +2280,11 @@ if (HEL_FILM && !q.has('utanintro')) {
   window.LJUD = L.sort((a, b) => a.t - b.t);
   if (window.TIDER?.malin) window.TIDER.malin = window.TIDER.malin.map(([f, t]) => [f, +(t + INTRO).toFixed(2)]);
 }
-// ?en: den engelska versionen, samma bild vid omräknade tider (verktyg/en-tid.mjs, Shannys längder i en/langder.json)
-if (HEL_FILM && q.has('en')) { const { engelska } = await import('/verktyg/en-tid.mjs'), EN_L = await (await fetch('en/langder.json')).json(), ORD = { 'm15-raknar': [[1.18, 1.37], [1.99, 2.41], [2.80, 3.21]] };
+// ?en, ?de, ?pl: språkversionen, samma bild vid omräknade tider (verktyg/en-tid.mjs, röstens längder i <språk>/langder.json: [svensk, språkets, orden i raden om bilden följer dem])
+const SPRV = ['en', 'de', 'pl'].find(l => q.has(l));
+if (HEL_FILM && SPRV) { const { engelska } = await import('/verktyg/en-tid.mjs'), EN_L = await (await fetch(`${SPRV}/langder.json`)).json(), ORD = SPRV === 'en' ? { 'm15-raknar': [[1.18, 1.37], [1.99, 2.41], [2.80, 3.21]] } : {};
   engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; if (!n) return; if (!EN_L[n]) throw new Error('ingen engelsk replik: ' + n);
-    return { sv: EN_L[n][0], en: EN_L[n][1], fil: `assets/ljud/roster/stenar-till-frukten-en/${n}.m4a`, ord: ORD[n] }; }); }
+    return { sv: EN_L[n][0], en: EN_L[n][1], fil: `assets/ljud/roster/stenar-till-frukten-${SPRV}/${n}.m4a`, ord: ORD[n] ?? EN_L[n][2] }; }); }
 window.ready = Promise.resolve();
 if (q.has('bild')) { await bild(q.get('bild')); window.seek = async () => bild(q.get('bild')); window.DURATION = 1; }
 else if (q.has('t')) window.seek(+q.get('t'));

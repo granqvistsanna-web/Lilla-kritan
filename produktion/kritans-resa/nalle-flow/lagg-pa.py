@@ -130,8 +130,8 @@ if os.path.exists('plattor/slut-is.json'):
       klipp=[(0,titta('buss-3',0,2.6,3.7),'klipp'),(a_,titta('buss-1',a_,3.0,4.0,a_+.82,6.6),'klipp'),(a_+2.22,lugn(a_+2.22),'mjuk'),(h_,lugn(h_),'klipp'),(c_,vinka(c_+.35),'klipp')],
       glad=[(.4,2.6),(T['ord'][2]-.2,T['ord'][2]+1.4),(T['tut'],a_-.1),(T['brum']-.2,T['brum']+1.4),(h_+.3,h_+2.),(c_+1.25,99)],blink=[3.1,7.2,14.,a_+1.1,T['da']+.8,c_+.35])
 DELAR['vagen_in_is']={**DELAR['vagen_in'],'film':'lager/vagen-in-is'}
-# EN=1: engelska 104. Delens svenska tid per engelsk bildruta (en-karta.mjs), plattorna i plattor/en/; kameran och läget räknas fram mellan de svenska bildrutorna
-EN=bool(os.environ.get('EN')); TID=[float(x) for x in open(f"plattor/en/tid-{sys.argv[1]}.txt")] if EN and __name__=='__main__' else None
+# EN=en|de|pl: språkversioner av 104. Delens svenska tid per bildruta (en-karta.mjs), plattorna i plattor/<språk>/; kameran och läget räknas fram mellan de svenska bildrutorna
+EN=os.environ.get('EN',''); TID=[float(x) for x in open(f"plattor/{EN}/tid-{sys.argv[1]}.txt")] if EN and __name__=='__main__' else None
 def rad(k,t):
     if not EN: return k[min(round(t*FPS),len(k)-1)]
     x=min(max(t*FPS,0),len(k)-1); i=int(x+1e-3); f=max(x-i,0); return k[i] if f<1e-3 or i+1>=len(k) else k[i]*(1-f)+k[i+1]*f
@@ -292,7 +292,7 @@ def bild(d,pl,j):
     return np.clip(b+.5,0,255).astype(np.uint8)
 def plattor(d,t0):
     f=[f"plattor/{d['film']}-{m}.mp4" for m in ('1','svart','vitt')] if d['ute']>0 else [f"plattor/{d['film']}-utan-nalle.mp4"]
-    if EN: f=[x.replace('plattor/','plattor/en/').replace('en/lager/','en/') for x in f]
+    if EN: f=[x.replace('plattor/',f'plattor/{EN}/').replace(f'{EN}/lager/',f'{EN}/') for x in f]
     return [subprocess.Popen(['ffmpeg','-v','error','-ss',f'{t0:.4f}','-i',x,'-an','-vf','scale=in_color_matrix=smpte170m','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE) for x in f]
 def las_en(pp):
     b=[p.stdout.read(W*H*3) for p in pp]; return None if len(b[0])<W*H*3 else [np.frombuffer(x,np.uint8).reshape(H,W,3).astype(np.int16 if n else np.uint8) for n,x in enumerate(b)]

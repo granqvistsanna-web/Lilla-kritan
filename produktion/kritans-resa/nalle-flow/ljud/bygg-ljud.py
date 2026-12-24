@@ -3,8 +3,8 @@ python3 ljud/bygg-ljud.py ljud/ny-mix.wav   → mastrad −14 LUFS. Sedan LJUD=l
 import re,subprocess,sys,json,glob,os,numpy as np
 from scipy.signal import butter,sosfiltfilt
 SR=48000; R='../../..'; BUSS,MEL=-13.,-13.9; TOT=8051/30
-# EN=1: den engelska versionen (../en-karta.mjs): Shannys repliker, alla tider omräknade, kortet på engelska
-EN=json.load(open('plattor/en/karta.json')) if os.environ.get('EN') else None; fram=till=lambda t:t
+# EN=en|de|pl: språkversionen (../en-karta.mjs): språkets repliker, alla tider omräknade, kortet på språket, och nallens ljud som säger ett svenskt ord utbytta
+SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta.json')) if SPR else None; fram=till=lambda t:t
 if EN: TOT=EN['rutor']/30; KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS)
 n=int(TOT*SR)
 ef=R+'/assets/ljud/effekter/'; o=R+'/produktion/ljud-original/047-buss/'
@@ -34,8 +34,9 @@ for rad in lista.splitlines():
     if hej: c[5]='-5,4'
     NY={'`brum-gullig-2.m4a`':('nalle-glad/nalle-glad-1','-12,2'),'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # inget "ja" från nallen (Sanna 23/12: "sound very odd"), glad i stället, och nallens fasta oj; lika starka som de gamla
     if NY: c[5]=NY[1]
+    if EN and (hej or c[3]=='`nalle-oj-1.m4a`' and SPR!='pl'): NY=(('brum-gullig/brum-gullig-1','-4,7') if SPR=='en' else ('nalle-glad/nalle-glad-2','-8,0')) if hej else ('nalle-ah/nalle-ah-1','-5,1'); hej=False; c[5]=NY[1]     # "hej" blir "Hello!" (en) eller ett glatt hm (de, pl), "oj" blir "åh" (polskan har kvar oj), lika starka
     f=next(p for m in ('../stopp/media/','../utsidan/media/','../intro/media/',R+'/assets/ljud/roster/bussen-till-savannen-fika/',ef+'brum-gullig/',ef+'prassel-tyg/') for p in [m+c[3].strip('`')] if os.path.exists(p)); f=ef+'brum-hej/brum-hej-2.m4a' if hej else ef+NY[0]+'.m4a' if NY else f; t=tid(c[0]); slut=None if c[1]=='filens slut' else t+fram(tid(c[1]))-fram(t) if EN else tid(c[1])
-    if EN and c[2]=='Malin': f=f"{R}/assets/ljud/roster/bussen-till-savannen-en/{EN['malin'].pop(0)}.m4a"; c[5]='0'
+    if EN and c[2]=='Malin': f=f"{R}/assets/ljud/roster/bussen-till-savannen-{SPR}/{EN['malin'].pop(0)}.m4a"; c[5]='0'
     if 'savannmatta' in f:                                          # mattan är 81 s: loopas, annars tyst från zebran (så var det i originalet)
         if 'matta' not in globals(): q=las(f); k=SR; w=np.linspace(0,np.pi/2,k)[:,None]; matta=q[:-k].copy(); matta[:k]=q[:k]*np.sin(w)+q[-k:]*np.cos(w)
         x=matta[(int(tal(c[4])*SR)+np.arange(int((slut-t)*SR)))%len(matta)]
@@ -46,7 +47,7 @@ for t in (10.-.9,):
     for i,d in enumerate((0,.185,.37,.555),1): lagg(ovr,las(f'{ef}skrrrrt-kort/skrrrrt-kort-{i}.m4a'),t+d,-10)
     lagg(ovr,las(ef+'swoosh/swoosh-1.m4a'),t+.98,-14.4)
 lagg(ovr,las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'),ny(259.90)+4.46-7.52,-9,.2,.5)      # sista slaget på kortets klocka, som i bygg-gard.py
-lagg(ovr,las('kort/kort-resa-en.mp4' if EN else 'kort/kort-resa.mp4'),ny(259.90))
+lagg(ovr,las(f'kort/kort-resa-{SPR}.mp4' if EN else 'kort/kort-resa.mp4'),ny(259.90))
 # bussen: farten och gasen ur tabellen "När bussen kör och står"
 pf,pg=[],[]                                                       # brytpunkter (t, fart), (t, gas)
 F=lambda *p:pf.extend(p); G=lambda *p:pg.extend(p)
