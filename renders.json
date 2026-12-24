@@ -1,14 +1,6 @@
 {
- "at": 1798147559,
+ "at": 1798147570,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798146845,
-   "start": 1798146845,
-   "slut": 1798147022,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798147543,
-   "start": 1798147558
+   "start": 1798147558,
+   "slut": 1798147570,
+   "kod": 0
   }
  ]
 }
