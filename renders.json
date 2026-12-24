@@ -1,5 +1,5 @@
 {
- "at": 1798078221,
+ "at": 1798078276,
  "jobb": [
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
@@ -136,6 +136,11 @@
    "vad": "render",
    "koad": 1798078116,
    "start": 1798078221
+  },
+  {
+   "text": "dela-tagning.py",
+   "vad": "render",
+   "koad": 1798078275
   }
  ]
 }
