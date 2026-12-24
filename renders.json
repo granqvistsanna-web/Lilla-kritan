@@ -1,14 +1,6 @@
 {
- "at": 1798100664,
+ "at": 1798100826,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798099114,
-   "start": 1798099114,
-   "slut": 1798099317,
-   "kod": 0
-  },
   {
    "text": "bygg-alla.sh",
    "vad": "render",
@@ -113,7 +105,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798099641,
-   "start": 1798099642
+   "start": 1798099642,
+   "slut": 1798100825,
+   "kod": 143
   },
   {
    "text": "bygg-en.sh",
