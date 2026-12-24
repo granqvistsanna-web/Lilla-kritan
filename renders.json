@@ -1,5 +1,5 @@
 {
- "at": 1798153169,
+ "at": 1798153171,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
-   "koad": 1798152658
+   "koad": 1798152658,
+   "start": 1798153170
   },
   {
    "text": "prov.mjs",
