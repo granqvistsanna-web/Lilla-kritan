@@ -1,14 +1,6 @@
 {
- "at": 1798149948,
+ "at": 1798149962,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/de/rost.txt --de",
-   "vad": "render",
-   "koad": 1798149664,
-   "start": 1798149665,
-   "slut": 1798149700,
-   "kod": 0
-  },
   {
    "text": "strip.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798149931,
-   "start": 1798149946
+   "start": 1798149946,
+   "slut": 1798149961,
+   "kod": 0
   }
  ]
 }
