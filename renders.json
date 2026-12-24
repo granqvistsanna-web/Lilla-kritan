@@ -1,18 +1,10 @@
 {
- "at": 1798118380,
+ "at": 1798118384,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798099504
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798099778,
-   "start": 1798115055,
-   "slut": 1798115286,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -180,7 +172,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-de.mp4",
    "vad": "render",
    "koad": 1798117585,
-   "start": 1798117585
+   "start": 1798117585,
+   "slut": 1798118383,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
