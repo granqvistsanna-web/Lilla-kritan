@@ -1,5 +1,5 @@
 {
- "at": 1798083252,
+ "at": 1798083276,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798081981,
    "start": 1798082987,
    "slut": 1798083011,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/056-raven-gar-och-lagger-sig",
-   "vad": "render",
-   "koad": 1798082359,
-   "start": 1798082750,
-   "slut": 1798082966,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "kollwav.py",
    "vad": "render",
    "koad": 1798083240,
-   "start": 1798083240
+   "start": 1798083240,
+   "slut": 1798083276,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
