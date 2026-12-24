@@ -1,14 +1,6 @@
 {
- "at": 1798129842,
+ "at": 1798129865,
  "jobb": [
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-pl.mp4",
-   "vad": "render",
-   "koad": 1798128557,
-   "start": 1798128738,
-   "slut": 1798128753,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798129386,
-   "start": 1798129702
+   "start": 1798129702,
+   "slut": 1798129864,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
