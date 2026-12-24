@@ -1,5 +1,5 @@
 {
- "at": 1798123406,
+ "at": 1798123554,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -31,14 +31,6 @@
    "koad": 1798118662,
    "start": 1798119563,
    "slut": 1798122957,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798118770,
-   "start": 1798120063,
-   "slut": 1798120199,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798123237,
-   "start": 1798123237
+   "start": 1798123237,
+   "slut": 1798123552,
+   "kod": 0
   },
   {
    "text": "film-ff2.sh",
