@@ -1,5 +1,5 @@
 {
- "at": 1798152413,
+ "at": 1798152421,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -15,14 +15,6 @@
    "koad": 1798151178,
    "start": 1798151693,
    "slut": 1798152277,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "render",
-   "koad": 1798151221,
-   "start": 1798151511,
-   "slut": 1798151531,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798152003,
-   "start": 1798152319
+   "start": 1798152319,
+   "slut": 1798152419,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
