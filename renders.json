@@ -1,5 +1,5 @@
 {
- "at": 1798122858,
+ "at": 1798122887,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -157,11 +157,6 @@
    "text": "rendera.mjs",
    "vad": "render",
    "koad": 1798122135
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten/fframes",
-   "vad": "render",
-   "koad": 1798122784
   }
  ]
 }
