@@ -1,5 +1,5 @@
 {
- "at": 1798072322,
+ "at": 1798072324,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
-   "koad": 1798072321
+   "koad": 1798072321,
+   "start": 1798072321
   }
  ]
 }
