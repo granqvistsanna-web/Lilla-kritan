@@ -28,15 +28,15 @@
 29-kritan-ritar-igen  [happy] Zobacz, kredka znowu rysuje!
 30-en-pall  [happy] Schodki! Proszę, lisku.
 31-tack-kritan  [happy] Dziękujemy, kredko!
-32-upp-pa-pallen  [cheerful] Wchodzimy na górę! Raz… dwa!
+32-upp-pa-pallen  [cheerful] Wchodzimy na schodki! Raz… dwa!
 33-stora-busken  [cheerful] A teraz duży krzaczek. Pyk, pyk… do koszyka!
 34-sa-manga-i-korgen  [happy] O rety! Ile jagód w koszyku!
 35-finns-det-fler  [curious] Są jeszcze jakieś jagody, lisku? Hmm… tylko gdzie?
-36-ser-du-fler-blabar  [warm] Pomożesz liskowi? Widzisz jeszcze jakieś jagody?
+36-ser-du-fler-blabar  [warm] Pomożesz liskowi? Widzisz gdzieś jagódki?
 37-ja-dar  [happy] Są! Za pieńkiem!
 38-sista-busken  [cheerful] I jeszcze jeden krzaczek! Pyk, pyk… do koszyka!
 39-korgen-ar-full  [happy] Ta-dam! Cały koszyk jagód!
-40-smakar-pa-blabaren  [playful] Troszeczkę? Mniam, mniam!
+40-smakar-pa-blabaren  [playful] Jeszcze troszeczkę? Mniam, mniam!
 41-bla-nos  [laughs] Ha, ha! Niebieski nosek… i języczek!
 42-borsta-tanderna  [chuckles] I niebieskie ząbki! Potem je umyjemy, lisku.
 43-hej-da-raven  [happy] Pa, pa, lisku! Pa, pa, koszyku!
