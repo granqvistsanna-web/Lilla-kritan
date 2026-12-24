@@ -1,14 +1,6 @@
 {
- "at": 1798141524,
+ "at": 1798141547,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798138393,
-   "start": 1798138424,
-   "slut": 1798139690,
-   "kod": 0
-  },
   {
    "text": "produktion/three-rum/render-koda.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798141522,
-   "start": 1798141522
+   "start": 1798141522,
+   "slut": 1798141546,
+   "kod": 0
   }
  ]
 }
