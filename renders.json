@@ -1,14 +1,6 @@
 {
- "at": 1798087243,
+ "at": 1798087246,
  "jobb": [
-  {
-   "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
-   "vad": "render",
-   "koad": 1798085482,
-   "start": 1798086053,
-   "slut": 1798086354,
-   "kod": 1
-  },
   {
    "text": "avsnitt/059-raven-plockar-blabar",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "cut.py",
    "vad": "render",
    "koad": 1798087241,
-   "start": 1798087241
+   "start": 1798087241,
+   "slut": 1798087246,
+   "kod": 0
   }
  ]
 }
