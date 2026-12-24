@@ -1,5 +1,5 @@
 {
- "at": 1798101974,
+ "at": 1798102019,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -31,14 +31,6 @@
    "kod": 0
   },
   {
-   "text": "ljud.sh",
-   "vad": "render",
-   "koad": 1798099742,
-   "start": 1798100524,
-   "slut": 1798101003,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798099778
@@ -60,7 +52,9 @@
    "text": "ord3d.sh",
    "vad": "render",
    "koad": 1798100144,
-   "start": 1798101738
+   "start": 1798101738,
+   "slut": 1798102018,
+   "kod": 0
   },
   {
    "text": "bygg-en.sh",
