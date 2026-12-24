@@ -1,5 +1,5 @@
 {
- "at": 1798114615,
+ "at": 1798114619,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -166,7 +166,8 @@
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener --de",
    "vad": "render",
-   "koad": 1798114392
+   "koad": 1798114392,
+   "start": 1798114618
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar/film/satt-ihop.sh",
