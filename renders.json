@@ -1,5 +1,5 @@
 {
- "at": 1798156137,
+ "at": 1798156328,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -7,14 +7,6 @@
    "koad": 1798153441,
    "start": 1798154704,
    "slut": 1798155433,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4",
-   "vad": "render",
-   "koad": 1798153452,
-   "start": 1798154715,
-   "slut": 1798154949,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
    "vad": "render",
    "koad": 1798155685,
-   "start": 1798156136
+   "start": 1798156136,
+   "slut": 1798156327,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
