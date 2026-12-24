@@ -112,7 +112,7 @@ const pappersflik = (x, y, u) => { if (u <= 0.01) return; const l = 18 + 74 * u,
 let VID, PALL_KS, PALL_X0, PALL_Y0, KNAPP_ARM = 100;
 
 let LF = {}, L, G, BLINKA, TT = 0, ZOOM = 1, RAD = [], RR = {}, ROSTER = [], DURATION = 0, KONTUR = {}, ORD = {};
-const DE = new URLSearchParams(location.search).has('de'), EN = DE || new URLSearchParams(location.search).has('en'), X = DE ? '-de' : EN ? '-en' : '';   // ?de: tyska (2026-12-16), som ?en med rader-de.json, Mamas röst och kanin-gullig-de
+const DE = new URLSearchParams(location.search).has('de'), PL = new URLSearchParams(location.search).has('pl'), EN = DE || PL || new URLSearchParams(location.search).has('en'), X = PL ? '-pl' : DE ? '-de' : EN ? '-en' : '';   // ?pl: polska (Julia, 2026-12-24)   // ?de: tyska (2026-12-16), som ?en med rader-de.json, Mamas röst och kanin-gullig-de
 let T_RIT, T_BOK, T_STJ;
 const LN = n => ROSTER[n - 1][1];
 const M = (id, n) => RR[id].malin.find(x => x[0] === n)[1];
@@ -715,6 +715,8 @@ function rita(t) {
 const E = 'assets/ljud/effekter/';
 // ?en: kaninens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/kanin-gullig-en/). hejda-1 har ingen engelsk tagning: rad 31 tar hejda-3 (inte 2 två bilder i rad)
 const EN_LJUD = { 'kanin-gullig/kanin-hej-4': `kanin-gullig${X}/kanin-hej-4`, 'kanin-gullig/kanin-hejda-2': `kanin-gullig${X}/kanin-hejda-2`, 'kanin-gullig/kanin-hejda-1': `kanin-gullig${X}/kanin-hejda-3` };
+// ?pl: "Pa, pa!" ur kanin-gullig-pl (hejda-2 och -3); "Hej!" (hej-4) är en riktig polsk hälsning och får vara kvar
+if (PL) delete EN_LJUD['kanin-gullig/kanin-hej-4'];
 const ROSTMAPP = 'assets/ljud/roster/kaninen-gar-pa-pottan';   // + X; skriven så att qa-scen.py hittar mappen
 const VOL = f => /^kanin-/.test(f) ? 0.85 : /^(glitter|tindra|glimt)/.test(f) ? 0.85 : /^tass/.test(f) ? 0.7 : 1.0;
 function ljud() {
