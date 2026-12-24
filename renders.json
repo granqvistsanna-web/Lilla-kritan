@@ -1,5 +1,5 @@
 {
- "at": 1798080678,
+ "at": 1798080686,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
@@ -20,7 +20,8 @@
   {
    "text": "dela-b.sh",
    "vad": "render",
-   "koad": 1798078988
+   "koad": 1798078988,
+   "start": 1798080685
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
