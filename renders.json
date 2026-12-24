@@ -1,5 +1,5 @@
 {
- "at": 1798082680,
+ "at": 1798082683,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,7 +126,8 @@
   {
    "text": "dela-tagning.py",
    "vad": "render",
-   "koad": 1798082367
+   "koad": 1798082367,
+   "start": 1798082683
   },
   {
    "text": "produktion/youtube/alfabet/abc-r-recept-3/abc-r-recept-3.mp4",
