@@ -1,5 +1,5 @@
 {
- "at": 1798084675,
+ "at": 1798084685,
  "jobb": [
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
@@ -116,7 +116,8 @@
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
-   "koad": 1798084669
+   "koad": 1798084669,
+   "start": 1798084684
   },
   {
    "text": "avsnitt/054-lammet-badar/scener/badet",
