@@ -1,5 +1,5 @@
 {
- "at": 1798089037,
+ "at": 1798089046,
  "jobb": [
   {
    "text": "ord.sh",
@@ -120,6 +120,11 @@
    "start": 1798089019,
    "slut": 1798089036,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet/sovrummet-de-effekter.wav",
+   "vad": "render",
+   "koad": 1798089046
   }
  ]
 }
