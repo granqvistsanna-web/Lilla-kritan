@@ -1,5 +1,5 @@
 {
- "at": 1798154704,
+ "at": 1798154706,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
-   "koad": 1798153441
+   "koad": 1798153441,
+   "start": 1798154704
   },
   {
    "text": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4",
@@ -176,6 +177,11 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798154650
+  },
+  {
+   "text": "w.sh",
+   "vad": "render",
+   "koad": 1798154705
   }
  ]
 }
