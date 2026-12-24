@@ -1,5 +1,5 @@
 {
- "at": 1798100942,
+ "at": 1798101003,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -15,14 +15,6 @@
    "koad": 1798099354,
    "start": 1798099399,
    "slut": 1798099414,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "render",
-   "koad": 1798099390,
-   "start": 1798099390,
-   "slut": 1798099397,
    "kod": 0
   },
   {
@@ -113,7 +105,9 @@
    "text": "ljud.sh",
    "vad": "render",
    "koad": 1798099742,
-   "start": 1798100524
+   "start": 1798100524,
+   "slut": 1798101003,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
