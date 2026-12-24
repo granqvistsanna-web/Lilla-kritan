@@ -1,5 +1,5 @@
 {
- "at": 1798085188,
+ "at": 1798085241,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/",
@@ -120,6 +120,11 @@
    "start": 1798085173,
    "slut": 1798085187,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/053-leoparden-stadar",
+   "vad": "förhandsvisning",
+   "koad": 1798085240
   }
  ]
 }
