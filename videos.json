@@ -19308,9 +19308,11 @@
   "duration": 625.8,
   "rendered": "2026-12-24 00:38 (musen, fåret och katten har två ögon, kattens och musens ögon längre isär)",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Guess the Animal Sound v2 (engelska)",
-  "approved": 1798054923710
+  "approved": 1798054923710,
+  "publish": "2027-01-12 09:00",
+  "youtube": "https://youtu.be/5d4-cbzZPnU"
  },
  "MIX-gissa-ljudet-v2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0037.mp4",
