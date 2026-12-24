@@ -1,5 +1,5 @@
 {
- "at": 1798072214,
+ "at": 1798072241,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -15,14 +15,6 @@
    "koad": 1798071636,
    "start": 1798071711,
    "slut": 1798071723,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798071677,
-   "start": 1798071677,
-   "slut": 1798071705,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798072212,
-   "start": 1798072212
+   "start": 1798072212,
+   "slut": 1798072240,
+   "kod": 0
   }
  ]
 }
