@@ -1,14 +1,6 @@
 {
- "at": 1798101435,
+ "at": 1798101527,
  "jobb": [
-  {
-   "text": "bygg-alla.sh",
-   "vad": "render",
-   "koad": 1798099283,
-   "start": 1798099283,
-   "slut": 1798099719,
-   "kod": 0
-  },
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
    "vad": "render",
@@ -176,7 +168,9 @@
    "text": "avsnitt/053-leoparden-stadar/film/avsnitt-053-pl.mp4",
    "vad": "render",
    "koad": 1798101298,
-   "start": 1798101298
+   "start": 1798101298,
+   "slut": 1798101526,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
