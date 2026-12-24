@@ -22971,5 +22971,13 @@
   "file": "produktion/da2/intro/dinoland-intro-f.mp4",
   "status": "granska",
   "name": "Dinoland intro F: som E, med flygdinon över titeln"
+ },
+ "027-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/027-de-1224-1742.mp4",
+  "duration": 275.6,
+  "rendered": "2026-12-24 17:42 (tyska, spår A 24/12, molnet)",
+  "file": "avsnitt/027-zebran-plockar-undan/film/avsnitt-027-de.mp4",
+  "status": "granska",
+  "name": "027 Zebran plockar undan (tyska)"
  }
 }
