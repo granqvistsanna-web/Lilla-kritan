@@ -1,14 +1,6 @@
 {
- "at": 1798073583,
+ "at": 1798073589,
  "jobb": [
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798071982,
-   "start": 1798072117,
-   "slut": 1798072354,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2-en.mp4",
    "vad": "render",
    "koad": 1798072652,
-   "start": 1798072938
+   "start": 1798072938,
+   "slut": 1798073588,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
