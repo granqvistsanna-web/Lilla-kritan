@@ -1,14 +1,6 @@
 {
- "at": 1798090293,
+ "at": 1798090342,
  "jobb": [
-  {
-   "text": "bas.mjs",
-   "vad": "render",
-   "koad": 1798089067,
-   "start": 1798089067,
-   "slut": 1798089071,
-   "kod": 0
-  },
   {
    "text": "bas.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/023-bjornen-tvattar-handerna/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798090291,
-   "start": 1798090291
+   "start": 1798090291,
+   "slut": 1798090341,
+   "kod": 0
   }
  ]
 }
