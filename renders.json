@@ -1,14 +1,6 @@
 {
- "at": 1798145847,
+ "at": 1798145851,
  "jobb": [
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798145052,
-   "start": 1798145052,
-   "slut": 1798145062,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798145841,
-   "start": 1798145841
+   "start": 1798145841,
+   "slut": 1798145851,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
