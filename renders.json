@@ -1,5 +1,5 @@
 {
- "at": 1798143080,
+ "at": 1798143088,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/bygg-en.sh",
@@ -7,14 +7,6 @@
    "koad": 1798142107,
    "start": 1798142137,
    "slut": 1798142290,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "kort bit",
-   "koad": 1798142173,
-   "start": 1798142248,
-   "slut": 1798142265,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-c-recept-3/abc-c-recept-3-en.mp4",
    "vad": "render",
    "koad": 1798143019,
-   "start": 1798143080
+   "start": 1798143080,
+   "slut": 1798143087,
+   "kod": 0
   }
  ]
 }
