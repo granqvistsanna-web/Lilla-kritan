@@ -1,14 +1,6 @@
 {
- "at": 1798144426,
+ "at": 1798144434,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798143805,
-   "start": 1798143820,
-   "slut": 1798143839,
-   "kod": 143
-  },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798144425,
-   "start": 1798144425
+   "start": 1798144425,
+   "slut": 1798144434,
+   "kod": 0
   }
  ]
 }
