@@ -1,14 +1,6 @@
 {
- "at": 1798152926,
+ "at": 1798152968,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok",
-   "vad": "render",
-   "koad": 1798151497,
-   "start": 1798152279,
-   "slut": 1798152310,
-   "kod": 101
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798152469,
-   "start": 1798152786
+   "start": 1798152786,
+   "slut": 1798152968,
+   "kod": 0
   },
   {
    "text": "stillark.sh",
