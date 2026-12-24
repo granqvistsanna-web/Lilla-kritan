@@ -1,14 +1,6 @@
 {
- "at": 1798113808,
+ "at": 1798113831,
  "jobb": [
-  {
-   "text": "ord.sh",
-   "vad": "render",
-   "koad": 1798099470,
-   "start": 1798101320,
-   "slut": 1798101678,
-   "kod": 143
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
@@ -39,7 +31,9 @@
    "text": "bygg-en.sh",
    "vad": "render",
    "koad": 1798100424,
-   "start": 1798103030
+   "start": 1798103030,
+   "slut": 1798113831,
+   "kod": 0
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
