@@ -1,5 +1,5 @@
 {
- "at": 1798139046,
+ "at": 1798139182,
  "jobb": [
   {
    "text": "klar-inne.sh",
@@ -7,14 +7,6 @@
    "koad": 1798130963,
    "start": 1798131023,
    "slut": 1798131603,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798131103,
-   "start": 1798131223,
-   "slut": 1798131376,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798138743,
-   "start": 1798139046
+   "start": 1798139046,
+   "slut": 1798139182,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
