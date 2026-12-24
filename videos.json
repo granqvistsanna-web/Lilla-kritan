@@ -23456,5 +23456,36 @@
   "rendered": "2026-12-24 23:17",
   "status": "granska",
   "name": "Dinoland 5: Dinon vill bada vid Dammen (stillbilder)"
+ },
+ "dinoland-6-dal": {
+  "stills": [
+   {
+    "label": "De tre kvällsljusen: guld, rosa, violett",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-1.jpg"
+   },
+   {
+    "label": "Bredvid Dinoland 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-2.jpg"
+   },
+   {
+    "label": "Akt 1, i dag till vänster och Klippan till höger",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-3.jpg"
+   },
+   {
+    "label": "Akt 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-4.jpg"
+   },
+   {
+    "label": "Akt 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-5.jpg"
+   },
+   {
+    "label": "Kudden före och efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-6.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 23:18",
+  "status": "granska",
+  "name": "Dinoland 6: God natt, dinon vid grottan (stillbilder)"
  }
 }
