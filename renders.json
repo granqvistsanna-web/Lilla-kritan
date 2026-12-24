@@ -1,5 +1,5 @@
 {
- "at": 1798099284,
+ "at": 1798099285,
  "jobb": [
   {
    "text": "avsnitt/055-raven-borstar-tanderna/film/avsnitt-055-pl.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "bygg-alla.sh",
    "vad": "render",
-   "koad": 1798099283
+   "koad": 1798099283,
+   "start": 1798099283
   }
  ]
 }
