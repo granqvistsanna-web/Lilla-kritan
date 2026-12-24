@@ -1,5 +1,5 @@
 {
- "at": 1798101319,
+ "at": 1798101321,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -20,7 +20,8 @@
   {
    "text": "ord.sh",
    "vad": "render",
-   "koad": 1798099470
+   "koad": 1798099470,
+   "start": 1798101320
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
