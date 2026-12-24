@@ -1,5 +1,5 @@
 {
- "at": 1798129372,
+ "at": 1798129379,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798127617,
    "start": 1798127617,
    "slut": 1798128735,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4",
-   "vad": "render",
-   "koad": 1798128392,
-   "start": 1798128557,
-   "slut": 1798128572,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798128857,
-   "start": 1798129263
+   "start": 1798129263,
+   "slut": 1798129378,
+   "kod": 0
   },
   {
    "text": "rendera-flod.sh",
