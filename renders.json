@@ -1,5 +1,5 @@
 {
- "at": 1798143263,
+ "at": 1798143266,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
    "vad": "render",
-   "koad": 1798143235
+   "koad": 1798143235,
+   "start": 1798143266
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
