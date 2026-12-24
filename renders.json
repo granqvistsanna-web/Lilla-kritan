@@ -1,5 +1,5 @@
 {
- "at": 1798089055,
+ "at": 1798089056,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --en",
@@ -120,6 +120,12 @@
    "start": 1798089046,
    "slut": 1798089054,
    "kod": 0
+  },
+  {
+   "text": "bas.mjs",
+   "vad": "render",
+   "koad": 1798089054,
+   "start": 1798089054
   }
  ]
 }
