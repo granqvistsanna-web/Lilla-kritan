@@ -1,5 +1,5 @@
 {
- "at": 1798082186,
+ "at": 1798082242,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -7,14 +7,6 @@
    "koad": 1798078988,
    "start": 1798080685,
    "slut": 1798080705,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798080483,
-   "start": 1798080663,
-   "slut": 1798080678,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "slutkoll.sh",
    "vad": "render",
    "koad": 1798081298,
-   "start": 1798082109
+   "start": 1798082109,
+   "slut": 1798082242,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
