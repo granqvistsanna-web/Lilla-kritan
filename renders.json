@@ -1,5 +1,5 @@
 {
- "at": 1798088721,
+ "at": 1798088733,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
@@ -120,6 +120,11 @@
    "start": 1798088716,
    "slut": 1798088721,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet --de",
+   "vad": "render",
+   "koad": 1798088733
   }
  ]
 }
