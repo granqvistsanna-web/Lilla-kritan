@@ -1,5 +1,5 @@
 {
- "at": 1798087257,
+ "at": 1798087260,
  "jobb": [
   {
    "text": "avsnitt/059-raven-plockar-blabar",
@@ -7,14 +7,6 @@
    "koad": 1798085767,
    "start": 1798086474,
    "slut": 1798086590,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
-   "vad": "render",
-   "koad": 1798086363,
-   "start": 1798086468,
-   "slut": 1798086473,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket --de",
    "vad": "render",
    "koad": 1798087255,
-   "start": 1798087255
+   "start": 1798087255,
+   "slut": 1798087260,
+   "kod": 0
   }
  ]
 }
