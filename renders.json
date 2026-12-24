@@ -1,5 +1,5 @@
 {
- "at": 1798118696,
+ "at": 1798118704,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -66,14 +66,6 @@
    "koad": 1798116774
   },
   {
-   "text": "avsnitt/063-hosten-i-boken",
-   "vad": "render",
-   "koad": 1798116963,
-   "start": 1798116963,
-   "slut": 1798117228,
-   "kod": 0
-  },
-  {
    "text": "slutbit.py",
    "vad": "render",
    "koad": 1798116982,
@@ -135,7 +127,9 @@
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
    "koad": 1798118135,
-   "start": 1798118692
+   "start": 1798118692,
+   "slut": 1798118703,
+   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
