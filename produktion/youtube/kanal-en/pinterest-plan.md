@@ -299,6 +299,8 @@ Open the book and it is spring. Help the little flowers grow in a slow paced cra
 
 **Schemalagda 24/12** (Sanna: *"Schedule them"*), kl. 21 svensk tid, med *Markera som AI-modifierad* på: fre 15/1 pin 23, mån 18/1 pin 32, tis 19/1 pin 21, ons 20/1 pin 28, tors 21/1 klipp 34 (omslag: första bildrutan, zebran), fre 22/1 pin 31. Kön har nu 21 pins, fram till 22/1, kollat i listan *Schemalagd pins*.
 
+**Ljudkoll och omgjort 24/12:** nivån mättes vid varje klipp i de fyra nya klippen (ingen har lyssnat än). Klipp 35 tonade ut mitt i *"So fast!"*, sista biten är 0,3 s längre. Klipp 34 tonade ut slutet av *"One."* och åldersetiketten täckte zebrans fötter och sakerna på golvet: mittbiten är 0,2 s längre och bilden ligger 100 px högre med golvet utdraget under (`upp: 100` i `klipp.html`). Den schemalagda pinnen togs bort och det nya klippet (11,3 s) schemalades om för tors 21/1 kl. 21 (Sanna: *"Redo it"*).
+
 **Väntar på kalendern:** Pinterest släpper bara in datum 29 dagar fram (den 24/12 var 22/1 sista valbara dag), så de tio från mån 25/1 till fre 5/2 går inte att lägga in än. Räknat på det går hela veckan 25–29/1 att schemalägga från 31/12 och alla tio från 7/1.
 
 **Bilder:** stillbilderna använder miniatyrernas hjältebilder utan text. Två bilder är gjorda för pinsen och ligger i `pinterest/bilder/`: `031-former.png` är en stillbild ur 053 (2:01) med väggen och golvet utdragna, och `030-traktor.png` är hjältebilden till 014 utan den gröna flaggan i hörnet. Klippens bitar börjar och slutar i pauser i rösten.
@@ -360,7 +362,7 @@ Learn Shapes for Toddlers | Circle, Square and Triangle (4 min)
 Which hole does the circle go in? The leopard puts the blocks away in a shape sorter box: circle, square and triangle. Name the shapes together, and help find the triangle that went missing.
 ```
 
-**35. Klipp 14 s, tavla C** · mån 25/1 · `https://www.youtube.com/watch?v=H9edn__NGUU`
+**35. Klipp 15 s, tavla C** · mån 25/1 · `https://www.youtube.com/watch?v=H9edn__NGUU`
 Klipp: kritan ritar skridskorna och kaninen glider ut på isen.
 ```
 Slow Paced Winter Cartoon for Toddlers | The Bunny Goes Skating

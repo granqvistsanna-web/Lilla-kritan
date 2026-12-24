@@ -24,6 +24,7 @@
 // film: den engelska filmen. delar: [start, längd, cx] per bit, i sekunder, med raka klipp mellan bitarna.
 // cx = filmens x (0–1920) som hamnar mitt i pinnen; filmen fyller rutans höjd, så knappt halva bredden syns.
 // Inget viktigt uppe till vänster (Pinterest lägger klippets längd där).
+// upp: bilden flyttas så många px uppåt och golvet dras ut under den, när fötter och saker annars hamnar bakom åldersetiketten (34).
 // Varje bit börjar och slutar i en paus i rösten (mätt i ljudet och med whisper 24/12), så att inget ord klipps.
 const A = 'avsnitt/', M = 'produktion/youtube/mix/', ABC = 'produktion/youtube/alfabet/';
 const KH = 1778, NER = 230, F = (940 + NER) / 1080;   // rutans höjd (9:16), bandet så långt ner, filmens skala i rutan
@@ -34,8 +35,8 @@ const KLIPP = [
   { id:'20', film: A + '069-raven-och-applena-i-boken/film/avsnitt-069-en.mp4', farg:'#C9712E', titel:['The Crayon','Draws'], under:'and the picture comes to life', delar:[[45.05, 7.75, 811]] },
   // Omgång 2, vecka 5–7 (2026-12-24). 33 pekar på mixen A till H, där filmen om E ligger 17:28 in; bilden tas ur bokstavens egen film.
   { id:'33', film: ABC + 'abc-e-recept-3/abc-e-recept-3-en.mp4', farg:'#3E9B35', titel:['E Is for','Elephant'], under:'Letters A to H in one video', delar:[[2.8, 6.55, 960], [28, 4.6, 957]] },
-  { id:'34', film: A + '027-zebran-plockar-undan/film/avsnitt-027-en.mp4', farg:'#E0453A', titel:['Clean Up','Time'], under:'Toys in the basket', delar:[[130.2, 2.3, 1130], [137.2, 4.05, 680], [146.4, 4.75, 640]] },
-  { id:'35', film: A + '072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4', farg:'#2F6FD6', titel:['Skating','on the Ice'], under:'The crayon draws ice skates', delar:[[60.3, 4.4, 520], [73.9, 2.65, 520], [92.4, 7.3, 1000]] },
+  { id:'34', film: A + '027-zebran-plockar-undan/film/avsnitt-027-en.mp4', farg:'#E0453A', titel:['Clean Up','Time'], under:'Toys in the basket', upp: 100, delar:[[130.2, 2.3, 1130], [137.2, 4.25, 680], [146.4, 4.75, 640]] },
+  { id:'35', film: A + '072-kaninen-och-isen-i-boken/film/avsnitt-072-en.mp4', farg:'#2F6FD6', titel:['Skating','on the Ice'], under:'The crayon draws ice skates', delar:[[60.3, 4.4, 520], [73.9, 2.65, 520], [92.4, 7.6, 1000]] },
   { id:'36', film: M + 'gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4', farg:'#E0803A', titel:['What Goes','Chug Chug?'], under:'Guess the vehicle sound', delar:[[440.3, 12.6, 960]] },
 ].map(k => ({ ...k, delar: k.delar.map(([start, langd, cx]) => ({ start, langd, x: Math.round(Math.min(1920 - 1000 / F, Math.max(0, cx - 500 / F))) })) }));   // x: filmens vänstra kant i rutan
 const NS = 'http://www.w3.org/2000/svg', bara = new URLSearchParams(location.search).get('klipp'), ut = document.getElementById('ut');
@@ -51,7 +52,7 @@ async function ram(svg, k) {
   if (bara) document.body.classList.add('ram');
   for (const k of KLIPP.filter(k => !bara || k.id === bara)) for (const [i, d] of (bara ? [0] : k.delar).entries()) {
     const svg = ny('svg', { viewBox: `0 0 1000 ${KH}` }, ut);
-    if (!bara) ny('image', { href: `klipp/klipp-${k.id}-${i + 1}.jpg`, x: -d.x * F, y: 0, width: 1920 * F, height: 1080 * F }, svg);
+    if (!bara) ny('image', { href: `klipp/klipp-${k.id}-${i + 1}.jpg`, x: -d.x * F, y: -(k.upp || 0) / 1.08, width: 1920 * F, height: 1080 * F }, svg);
     await ram(svg, k);
   }
   document.body.dataset.klar = 1;
