@@ -1,5 +1,5 @@
 {
- "at": 1798116374,
+ "at": 1798116382,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -144,7 +144,8 @@
   {
    "text": "avsnitt/111-bussen-till-skogen/riggtest.py",
    "vad": "render",
-   "koad": 1798115040
+   "koad": 1798115040,
+   "start": 1798116381
   },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/film/satt-ihop.sh --de",
