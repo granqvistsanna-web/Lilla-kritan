@@ -1,5 +1,5 @@
 {
- "at": 1798128557,
+ "at": 1798128560,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-e-recept-3/abc-e-recept-3-en.mp4",
    "vad": "render",
-   "koad": 1798128392
+   "koad": 1798128392,
+   "start": 1798128557
   },
   {
    "text": "produktion/da2/platser",
@@ -141,6 +142,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798128488
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-pl.mp4",
+   "vad": "render",
+   "koad": 1798128557
   }
  ]
 }
