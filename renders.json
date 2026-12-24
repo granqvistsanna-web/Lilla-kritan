@@ -1,5 +1,5 @@
 {
- "at": 1798128735,
+ "at": 1798128737,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798127387,
    "start": 1798127387,
    "slut": 1798127562,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/platser",
-   "vad": "render",
-   "koad": 1798127461,
-   "start": 1798127461,
-   "slut": 1798127471,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798128488,
-   "start": 1798128684
+   "start": 1798128684,
+   "slut": 1798128737,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-pl.mp4",
