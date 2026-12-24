@@ -1,5 +1,5 @@
 {
- "at": 1798122136,
+ "at": 1798122380,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -182,6 +182,11 @@
    "text": "rendera.mjs",
    "vad": "render",
    "koad": 1798122135
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "render",
+   "koad": 1798122378
   }
  ]
 }
