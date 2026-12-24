@@ -1,5 +1,5 @@
 {
- "at": 1798085243,
+ "at": 1798085339,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/",
@@ -8,14 +8,6 @@
    "start": 1798084684,
    "slut": 1798084684,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/054-lammet-badar/scener/badet",
-   "vad": "render",
-   "koad": 1798084670,
-   "start": 1798084670,
-   "slut": 1798084674,
-   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
@@ -125,7 +117,9 @@
    "text": "avsnitt/053-leoparden-stadar",
    "vad": "förhandsvisning",
    "koad": 1798085240,
-   "start": 1798085240
+   "start": 1798085240,
+   "slut": 1798085338,
+   "kod": 0
   }
  ]
 }
