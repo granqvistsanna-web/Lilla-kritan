@@ -1,14 +1,6 @@
 {
- "at": 1798154676,
+ "at": 1798154704,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798152658,
-   "start": 1798153170,
-   "slut": 1798153261,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4",
    "vad": "render",
    "koad": 1798153338,
-   "start": 1798154676
+   "start": 1798154676,
+   "slut": 1798154704,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
