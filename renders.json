@@ -1,5 +1,5 @@
 {
- "at": 1798079459,
+ "at": 1798079461,
  "jobb": [
   {
    "text": "dumpa.sh",
@@ -135,6 +135,12 @@
    "start": 1798079361,
    "slut": 1798079459,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/026-zebran-gar-och-lagger-sig",
+   "vad": "render",
+   "koad": 1798079459,
+   "start": 1798079459
   }
  ]
 }
