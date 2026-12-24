@@ -1,5 +1,5 @@
 {
- "at": 1798087717,
+ "at": 1798087719,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket --de",
@@ -124,7 +124,8 @@
   {
    "text": "cut.py",
    "vad": "render",
-   "koad": 1798087716
+   "koad": 1798087716,
+   "start": 1798087717
   }
  ]
 }
