@@ -1,5 +1,5 @@
 {
- "at": 1798125345,
+ "at": 1798125355,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/ny2.mp4",
    "vad": "render",
-   "koad": 1798124495
+   "koad": 1798124495,
+   "start": 1798125355
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-liggande/gissa-ljudet-liggande-en.mp4",
