@@ -1,5 +1,5 @@
 {
- "at": 1798119540,
+ "at": 1798119564,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -20,7 +20,9 @@
    "text": "fanga.mjs",
    "vad": "render",
    "koad": 1798114921,
-   "start": 1798119334
+   "start": 1798119334,
+   "slut": 1798119563,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
@@ -110,14 +112,6 @@
    "koad": 1798118327,
    "start": 1798119499,
    "slut": 1798119534,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig",
-   "vad": "render",
-   "koad": 1798118383,
-   "start": 1798118383,
-   "slut": 1798118570,
    "kod": 0
   },
   {
