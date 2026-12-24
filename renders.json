@@ -1,14 +1,6 @@
 {
- "at": 1798088741,
+ "at": 1798088860,
  "jobb": [
-  {
-   "text": "avsnitt/059-raven-plockar-blabar/scener/skogen --de",
-   "vad": "render",
-   "koad": 1798087764,
-   "start": 1798087944,
-   "slut": 1798088001,
-   "kod": 0
-  },
   {
    "text": "dela060.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig",
    "vad": "render",
    "koad": 1798088739,
-   "start": 1798088739
+   "start": 1798088739,
+   "slut": 1798088860,
+   "kod": 0
   }
  ]
 }
