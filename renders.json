@@ -1,5 +1,5 @@
 {
- "at": 1798119338,
+ "at": 1798119499,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -49,14 +49,6 @@
    "koad": 1798116774
   },
   {
-   "text": "slutbit.py",
-   "vad": "render",
-   "koad": 1798116982,
-   "start": 1798118505,
-   "slut": 1798118515,
-   "kod": 0
-  },
-  {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken",
    "vad": "render",
    "koad": 1798117228,
@@ -68,7 +60,9 @@
    "text": "granser.py",
    "vad": "render",
    "koad": 1798117542,
-   "start": 1798118777
+   "start": 1798118777,
+   "slut": 1798119498,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
