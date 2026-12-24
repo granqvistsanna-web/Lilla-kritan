@@ -1,5 +1,5 @@
 {
- "at": 1798153350,
+ "at": 1798153382,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden --de",
@@ -8,14 +8,6 @@
    "start": 1798152514,
    "slut": 1798152682,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798152280,
-   "start": 1798152582,
-   "slut": 1798152603,
-   "kod": 101
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798152761,
-   "start": 1798153349
+   "start": 1798153349,
+   "slut": 1798153381,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
