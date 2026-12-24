@@ -1,5 +1,5 @@
 {
- "at": 1798083233,
+ "at": 1798083240,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798082359,
    "start": 1798082750,
    "slut": 1798082966,
-   "kod": 0
-  },
-  {
-   "text": "qa-uttal.py",
-   "vad": "render",
-   "koad": 1798082730,
-   "start": 1798082730,
-   "slut": 1798082748,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "render.mjs",
    "vad": "render",
    "koad": 1798083217,
-   "start": 1798083232
+   "start": 1798083232,
+   "slut": 1798083240,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
