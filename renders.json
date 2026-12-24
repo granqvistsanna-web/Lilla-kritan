@@ -1,5 +1,5 @@
 {
- "at": 1798074014,
+ "at": 1798074097,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -30,14 +30,6 @@
    "vad": "render",
    "koad": 1798073633,
    "start": 1798073874
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798073757,
-   "start": 1798073757,
-   "slut": 1798073780,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-musikinstrument/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798073983,
-   "start": 1798074013
+   "start": 1798074013,
+   "slut": 1798074096,
+   "kod": 0
   }
  ]
 }
