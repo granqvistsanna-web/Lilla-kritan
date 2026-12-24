@@ -1,7 +1,7 @@
-// 109 Vad gör älgen?: sparar scenens rörelser som tal till fframes.
-//   node avsnitt/109-vad-gor-algen/fframes/exportera.mjs
-// Rörelserna räknas av riggsidorna (scener/papperet/: alg.js och kanin.js kör älgens och kaninens egna uttryck.html), en gång per
-// bildruta (30/s), utan att något ritas av. Rust (src/) ritar bilden ur talen. → data/lagen.json (stor, inte i git) och data/ljud.json.
+// 109 Vad gör älgen?: sparar JS-scenens rörelser som tal, som facit för Rust.
+//   node avsnitt/109-vad-gor-algen/fframes/exportera.mjs      sedan: cd avsnitt/109-vad-gor-algen/fframes && cargo test --release
+// Filmen räknas och ritas i Rust (src/). JS-scenen (scener/papperet/: alg.js och kanin.js kör älgens och kaninens egna uttryck.html) är
+// förlagan: här räknas den en gång per bildruta (30/s) → data/lagen.json (stor, inte i git) och data/ljud.json, och testet jämför.
 import { createServer } from 'node:http'; import { readFile, writeFile, mkdir } from 'node:fs/promises'; import { join, extname } from 'node:path'; import { homedir } from 'node:os';
 const { chromium } = await import(process.env.PLAYWRIGHT_MJS ?? join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const HAR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname, FPS = 30;

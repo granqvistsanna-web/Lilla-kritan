@@ -137,4 +137,4 @@ Sedan samma film med andra djur och andra saker (kaninen hemma: dricker, tvätta
 5. **Film 1:** älgen och de nio orden i tabellen – godkänn eller byt.
 6. **Namnet:** egen serie eller nästa del av Kritans ord?
 7. **Musik:** ingen ny ([[ingen-ny-musik]]). Vilket befintligt lugnt spår ligger lågt under?
-8. **Teknik:** fframes ([[fframes-framtida-videor]]). Piloten (109): riggen ritas i Rust (`kritan::ella`, provad mot riggsidan) och rörelserna räknas i riggsidan och sparas som tal per bildruta (`avsnitt/109-vad-gor-algen/fframes/exportera.mjs`), se 109:s manus, *Scenen*.
+8. **Teknik:** fframes ([[fframes-framtida-videor]]). Piloten (109): riggen ritas i Rust (`kritan::ella`) och rörelserna räknas i Rust (`avsnitt/109-vad-gor-algen/fframes/src/alg.rs`, riggens gemensamma rörelser i `kritan::rigg`); JS-scenen finns kvar som facit som `cargo test` jämför med, se 109:s manus, *Scenen*.

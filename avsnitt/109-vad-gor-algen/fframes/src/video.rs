@@ -1,14 +1,14 @@
 //! 109 Vad gör älgen? i fframes (grind 6, Kritans ord på papperet): benvitt papper, tunn marklinje, älgen gör nio saker och ett
 //! klistermärke slås upp per ord. Bilden ritas här, i Rust: papperet, marklinjen och tuvorna, sakerna, älgen (kritan::ella),
 //! kaninen (kanin.rs), kameran, titeln, märkena (kritan::klistermarke) och ljudet.
-//! Rörelserna är riggsidornas egna: ../exportera.mjs kör scener/papperet/ (alg.js och kanin.js inne i älgens och kaninens
-//! uttryck.html) och sparar för varje bildruta ansikte, pose, plats och kamera som tal i data/lagen.json. Här räknas alltså ingen
-//! rörelse, bara bilden. Ändras en rörelse: ändra i alg.js/kanin.js, kör exportera.mjs och rendera om.
-use crate::kanin;
+//! Rörelserna räknas också här: alg.rs (älgen, kameran, världen, ljudlistan), kaninen.rs och marken.rs, med tiderna ur
+//! scener/papperet/rader.json. De är flyttade ur JS-scenen (scener/papperet/), som finns kvar som facit: `node exportera.mjs` sparar
+//! dess tal i data/ och `cargo test --release` jämför varje bildruta med dem.
+use crate::{alg, kanin, kaninen, marken, rader};
 use fframes::{AudioMap, AudioTimestamp::Second, AudioTrack, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
 use kritan::ljud::{self, Ljud};
 use kritan::{ella, klistermarke};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 include_media_dir!(pub struct Bilder, "media");
 pub const WIDTH: usize = 1920;
@@ -19,15 +19,19 @@ const PAPPER: &str = "#FAF8F2";
 const LINJE: &str = "#D9CDB6";   // marklinjen och tuvorna: ljus krita
 const SAND: &str = "#E8C77E";
 
-#[derive(Deserialize)] struct Kam { x: f64, y: f64, z: f64 }
-#[derive(Deserialize)] struct Bit { x: f64, d: Vec<String> }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Kam { pub x: f64, pub y: f64, pub z: f64,
+    /// arket: 0–1, hur långt kameran har glidit upp till det tomma papperet (rad 49–59)
+    #[serde(default)] pub ark: Option<f64> }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Bit { pub x: f64, pub d: Vec<String> }
 /// världens fasta delar (alg.js och kanin.js VARLD): marklinjens bitar, sakernas platser [x, y, bredd, höjd] och transformer
-#[derive(Deserialize)] struct Varld { mark: Vec<Bit>, kana: String, gunga: String, gpl: String, halva: String, w: f64, apple: [f64; 4], lada: [f64; 4], hog1: [f64; 4], hog2: [f64; 4] }
-#[derive(Deserialize)] struct Alg { kam: Kam, fig: Option<String>, f: Option<ella::Ansikte>, p: Option<ella::Pose>, plats: Option<String>, tr: Option<String>, gunga: [String; 3],
-    #[serde(rename = "rannaBak")] ranna_bak: bool, apple: bool, korn: Vec<[f64; 4]>, boil: [f64; 2] }
-#[derive(Deserialize)] struct Kanin { syns: bool, f: Option<kanin::Ansikte>, p: Option<kanin::Pose>, plats: Option<String>, tr: Option<String>, spade: Option<String>, korn: Vec<[f64; 4]>, hog2: Option<String>, boil: [f64; 2] }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Varld { pub mark: Vec<Bit>, pub kana: String, pub gunga: String, pub gpl: String, pub halva: String, pub w: f64, pub apple: [f64; 4], pub lada: [f64; 4], pub hog1: [f64; 4], pub hog2: [f64; 4] }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Alg { pub kam: Kam, pub fig: Option<String>, pub f: Option<ella::Ansikte>, pub p: Option<ella::Pose>, pub plats: Option<String>, pub tr: Option<String>, pub gunga: [String; 3],
+    #[serde(rename = "rannaBak")] pub ranna_bak: bool, pub apple: bool, pub korn: Vec<[f64; 4]>, pub boil: [f64; 2],
+    /// så långt (px i bild) klistermärkesarket är från sin plats (alg.js arkDy)
+    #[serde(default)] pub ark: f64 }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Kanin { pub syns: bool, pub f: Option<kanin::Ansikte>, pub p: Option<kanin::Pose>, pub plats: Option<String>, pub tr: Option<String>, pub spade: Option<String>, pub korn: Vec<[f64; 4]>, pub hog2: Option<String>, pub boil: [f64; 2] }
 /// ett klistermärke i bildrutan (index.html marken()): klistermarke(tid, { x, y, d, t0, t1, skiva, tilt, gnistor }) flyttat dy (arket sitter på papperet)
-#[derive(Deserialize)] struct Marke { tid: f64, dy: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64, ord: String, skiva: String, tilt: f64, gnistor: bool }
+#[derive(Clone, Default, Deserialize, Serialize)] pub struct Marke { pub tid: f64, pub dy: f64, pub x: f64, pub y: f64, pub d: f64, pub t0: f64, pub t1: f64, pub ord: String, pub skiva: String, pub tilt: f64, pub gnistor: bool }
 #[derive(Deserialize)] struct Ruta { alg: Alg, kanin: Kanin, titel: f64, marken: Vec<Marke> }
 #[derive(Deserialize)] struct Lagen { varld: Varld, rutor: Vec<Ruta> }
 
@@ -53,10 +57,15 @@ fn markesbild(ord: &str) -> String {
 
 impl Filmen {
     pub fn new() -> Self {
-        let las = |f: &str| std::fs::read_to_string(format!("{}/data/{f}", env!("CARGO_MANIFEST_DIR"))).unwrap_or_else(|_| panic!("data/{f} saknas: kör node exportera.mjs"));
-        let d: Lagen = serde_json::from_str(&las("lagen.json")).expect("lagen.json");
+        // varje bildruta räknas en gång här (ca 1 s), så att render_frame bara ritar
+        let (hog1, hog2) = kaninen::hogar();
+        let rutor = (0..(*rader::LANGD * FPS as f64).round() as usize).map(|i| {
+            let t = i as f64 / FPS as f64; let (a, r) = (alg::alg(t), rader::rad_vid(t)); let s = t - r.t;
+            Ruta { kanin: kaninen::kanin(t, &a.kam), titel: marken::titel(r, s), marken: marken::marken(r, s, t, a.ark), alg: a }
+        }).collect();
+        let d = Lagen { varld: Varld { hog1, hog2, ..alg::varld() }, rutor };
         // musikens bitar börjar inne i filen (ss), resten spelas från början
-        let alla: Vec<serde_json::Value> = serde_json::from_str(&las("ljud.json")).expect("ljud.json");
+        let alla = alg::ljud();
         let (m, e): (Vec<_>, Vec<_>) = alla.into_iter().partition(|x| x.get("ss").is_some());
         let musik: Vec<(Ljud, f32)> = ljud::las(&serde_json::to_string(&m).unwrap(), ROT).into_iter().zip(&m).map(|(l, x)| (l, x["ss"].as_f64().unwrap() as f32)).collect();
         assert_eq!(musik.len(), m.len(), "musiken saknas");
