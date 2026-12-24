@@ -1,5 +1,5 @@
 {
- "at": 1798113566,
+ "at": 1798113612,
  "jobb": [
   {
    "text": "ord.sh",
@@ -45,7 +45,9 @@
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798100502,
-   "start": 1798101781
+   "start": 1798101781,
+   "slut": 1798113611,
+   "kod": 0
   },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener --en",
@@ -59,14 +61,6 @@
    "text": "stillar.sh",
    "vad": "förhandsvisning",
    "koad": 1798101194
-  },
-  {
-   "text": "avsnitt/053-leoparden-stadar/film/avsnitt-053-pl.mp4",
-   "vad": "render",
-   "koad": 1798101298,
-   "start": 1798101298,
-   "slut": 1798101526,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
