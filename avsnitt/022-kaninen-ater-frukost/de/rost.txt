@@ -1,0 +1,29 @@
+01-kritan-ritar  [warm] Da kommt der Malstift!
+02-vad-blir-det  [curious] Hm… was wird das wohl?
+03-kanin  [happy] Oh! Ein Hase!
+04-hej-kaninen-hej  [happy] Hallo, kleiner Hase! Guten Morgen!
+05-det-kurrar-magen  [surprised] Huch! Dein Bauch knurrt ja!
+06-bordet-ar-visst  [warm] Oje. Der Tisch ist ja ganz leer.
+07-vad-gor  [curious] Hm… was machen wir denn da?
+08-titta-kritan-ritar  [happy] Schau mal, der Malstift malt was!
+09-banan-varsagod-kaninen  [happy] Eine Banane! Bitte schön, kleiner Hase.
+10-saga-tack  [curious] Oh! Ist die für dich?
+11-tack  [happy] Juhu! Danke, lieber Malstift!
+12-kritan-ritar-mer  [curious] Und der Malstift malt noch mehr.
+13-smorgas  [happy] Ein Butterbrot!
+14-glas-mjolk  [happy] Und ein Glas Milch!
+gamla/15-sa-mycket-gott  [happy] Mmm! So viele leckere Sachen!
+gamla/16-var-ar-kaninen  [surprised] Huch! Wo ist denn der Hase?
+gamla/17-tittut  [playful] Kuckuck!
+gamla/18-ata-frukost  [warm] Na, wollen wir frühstücken?
+19-forst-bananen-tugga  [cheerful] Erst die Banane. Haps… lecker!
+20-smorgasen-tugga-mums  [cheerful] Jetzt das Butterbrot. Haps… lecker!
+15-glaset-var  [curious] Und die Milch? Hm… wo ist denn das Glas?
+16-kan-du-hitta-glaset  [warm] Hilfst du dem Hasen? Siehst du die Milch?
+17-dar-ar-glaset  [happy] Ja, da! Da ist das Glas!
+18-och-mjolken  [cheerful] Und jetzt die Milch. Gluck… lecker!
+25-dricker-kaninen-mjolk  [happy] Noch mehr Milch? Gluck, gluck, gluck.
+26-mjolkmustasch  [laughs] Oh, ein Milchbart!
+27-mmm-matt-magen  [happy sigh] Mmm… der Bauch ist schön voll.
+28-hej-kaninen  [happy] Tschüss, kleiner Hase!
+29-hej-ses-snart  [warm] Bis bald!

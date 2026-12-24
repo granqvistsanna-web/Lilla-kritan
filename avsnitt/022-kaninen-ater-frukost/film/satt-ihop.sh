@@ -7,10 +7,11 @@ set -e
 cd "$(dirname "$0")/.."
 # --en: engelska versionen → film/avsnitt-022-en.mp4 (som 060, 2026-12-04): introt med kaninen (Little Animal Stories!,
 # intro-en-kaninen-kanel), koket-en och sist prenumerera-en (plan-alla-avsnitt.md, ändring 6). Svenska är som förut, utan kortet.
-X=""; [ "$1" = --en ] && X=-en
+# --pl, --de: samma sak på polska och tyska → film/avsnitt-022-pl.mp4 / -de.mp4 (2026-12-23)
+X=""; case "$1" in --en|--pl|--de) X=-${1#--};; esac
 UT=film/avsnitt-022$X.mp4
 INTRO=../../produktion/youtube/bilderbok-intro
-I=intro; [ -n "$X" ] && I=intro-en-kaninen-kanel
+I=intro; [ -n "$X" ] && I=intro$X-kaninen-kanel
 PREN=../../produktion/youtube/prenumerera
 langd() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 T=film/.tmp; mkdir -p $T

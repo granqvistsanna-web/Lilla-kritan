@@ -13,7 +13,8 @@
      Den äter som ett djur: lutar sig ner mot maten, ingen hand till munnen; en bit försvinner på "tugga" och resten på "mums!"
      (ORD i rader.mjs, mätt med whisper och tystnaden före ordet).
      ?en: engelska versionen (rader.mjs läser Shannys repliker ur rostdata-en.mjs och lägger pauser och reaktionsslag; röstfilerna i
-     roster/kaninen-ater-frukost-en/, kaninens hej och hej då ur kanin-gullig-en/), 2026-12-04. Rendera med render.mjs --en. -->
+     roster/kaninen-ater-frukost-en/, kaninens hej och hej då ur kanin-gullig-en/), 2026-12-04. Rendera med render.mjs --en.
+     ?pl / ?de: polska och tyska versionen på samma sätt (röster -pl/-de, render.mjs --pl / --de), 2026-12-23. -->
 <svg viewBox="0 0 1920 1080">
   <defs>
     <filter id="boil" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000">
@@ -80,7 +81,7 @@
 <script src="/verktyg/kant.js"></script>
 <script src="/produktion/youtube/shorts/godnatt/v2-rigg.js"></script>
 <script type="module">
-import { RADER, ROST, L as LANGD, ORD, EN } from '/avsnitt/022-kaninen-ater-frukost/storyboard/rader.mjs';
+import { RADER, ROST, L as LANGD, ORD, SPR } from '/avsnitt/022-kaninen-ater-frukost/storyboard/rader.mjs';
 const $ = id => document.getElementById(id);
 const A = '/assets/';
 const PLATTA = A + 'bakgrunder/koket/koket-v1.jpeg';   // 1376 × 768, golvlinjen ca y 816 i scenen
@@ -556,9 +557,13 @@ const ERSATT = {
   'mysig suck': ['mmm/mmm-2', 1.2],                     // ⚠ suck saknas
 };
 const LANG = { mums: 1.3, slurp: 1.6, smasteg: 2.0 };
-// ?en: kaninens hej och hej då på engelska ("Hi!", "Bye-bye!", effekter/kanin-gullig-en/), som 060
-const EN_LJUD = { 'kanin-gullig/kanin-hej-4': 'kanin-gullig-en/kanin-hej-4', 'kanin-gullig/kanin-hejda-2': 'kanin-gullig-en/kanin-hejda-2' };
-const ROSTMAPP = 'assets/ljud/roster/kaninen-ater-frukost', X = EN ? '-en' : '';   // + X; skriven så att qa-scen.py hittar mappen   // långa tagningar kortas med uttoning
+// ?en/?de: kaninens hej och hej då på språket ("Hi!", "Bye-bye!", effekter/kanin-gullig-en/, -de/), som 060.
+// ?pl: bara hej då byts, "Hej!" är en riktig polsk hälsning.
+// ?pl/?de: kanin-gullig-2b säger "bye-bye" (whisper 2026-12-23): byts mot det ordlösa babblet kanin-gullig-2.
+const HEJ = (s, n) => ({ [`kanin-gullig/${n}`]: `kanin-gullig-${s}/${n}` });
+const BYE = { 'kanin-gullig/kanin-gullig-2b': 'kanin-gullig/kanin-gullig-2' };
+const SPR_LJUD = { en: { ...HEJ('en', 'kanin-hej-4'), ...HEJ('en', 'kanin-hejda-2') }, pl: { ...BYE, ...HEJ('pl', 'kanin-hejda-2') }, de: { ...BYE, ...HEJ('de', 'kanin-hej-4'), ...HEJ('de', 'kanin-hejda-2') } }[SPR] ?? {};
+const ROSTMAPP = 'assets/ljud/roster/kaninen-ater-frukost', X = SPR ? '-' + SPR : '';   // + X; skriven så att qa-scen.py hittar mappen   // långa tagningar kortas med uttoning
 function ljud() {
   const ut = [];
   for (const r of RAD) {
@@ -568,7 +573,7 @@ function ljud() {
       let vol = typeof v === 'number' ? v * 2.2 : 1.6, langd;
       if (!f) { const e = ERSATT[v]; if (!e) continue; [f, vol, langd] = e; }
       langd ??= LANG[f.split('/')[0]];
-      if (EN && EN_LJUD[f]) f = EN_LJUD[f];
+      f = SPR_LJUD[f] ?? f;
       ut.push({ t: r.s + o, fil: E + f + '.m4a', vol, ...(langd ? { langd, fade: 0.3 } : {}) });
     }
   }
