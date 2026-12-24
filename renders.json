@@ -1,5 +1,5 @@
 {
- "at": 1798154667,
+ "at": 1798154673,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -7,14 +7,6 @@
    "koad": 1798152658,
    "start": 1798153170,
    "slut": 1798153261,
-   "kod": 0
-  },
-  {
-   "text": "prov.mjs",
-   "vad": "render",
-   "koad": 1798152666,
-   "start": 1798153170,
-   "slut": 1798153177,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "prov.mjs",
    "vad": "render",
    "koad": 1798153311,
-   "start": 1798154666
+   "start": 1798154666,
+   "slut": 1798154673,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4",
