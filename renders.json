@@ -1,5 +1,5 @@
 {
- "at": 1798147843,
+ "at": 1798147851,
  "jobb": [
   {
    "text": "produktion/fframes-bok",
@@ -7,14 +7,6 @@
    "koad": 1798147503,
    "start": 1798147518,
    "slut": 1798147537,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798147504,
-   "start": 1798147504,
-   "slut": 1798147514,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798147841,
-   "start": 1798147841
+   "start": 1798147841,
+   "slut": 1798147850,
+   "kod": 0
   },
   {
    "text": "produktion/da2/platser",
