@@ -1,14 +1,6 @@
 {
- "at": 1798093824,
+ "at": 1798094291,
  "jobb": [
-  {
-   "text": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-pl.mp4",
-   "vad": "render",
-   "koad": 1798090341,
-   "start": 1798090341,
-   "slut": 1798090523,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
    "vad": "render",
    "koad": 1798093822,
-   "start": 1798093822
+   "start": 1798093822,
+   "slut": 1798094291,
+   "kod": 0
   }
  ]
 }
