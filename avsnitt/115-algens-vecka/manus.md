@@ -1,6 +1,6 @@
 # Avsnitt 115 – Älgens vecka
 
-Piloten för **Veckodagarna** ([`format/veckodagar.md`](../../format/veckodagar.md)): älgen går längs sju väggar, en färg per dag, och gör det som hör dagen till: förskolan på måndagen, pannkakor på torsdagen, fredagsmys, bad på lördagen. Malin gissar vad älgen gör, ibland fel. Ingen bok, ingen sång. Formen är [109 Vad gör älgen?](../109-vad-gor-algen/manus.md).
+Piloten för **Veckodagarna** ([`format/veckodagar.md`](../../format/veckodagar.md)): älgen går längs sju väggar, en färg per dag, och gör det som hör dagen till: förskolan på måndagen, pannkakor på torsdagen, fredagsmys, bad på lördagen. Malin gissar vad älgen gör, ibland fel. Ingen bok. Veckosången ligger sist på arket (ny 2026-12-24, [`suno.md`](suno.md)). Formen är [109 Vad gör älgen?](../109-vad-gor-algen/manus.md).
 
 Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar style to älgen gör saker but with new wall color for each weekday"*, om stillbilden: *"i like it"*, och efter det första manuset: *"maybe we can come up with things more typical for the weekdays also?"*, *"Skriv om manuset"*). Raderna och sysslorna är Claudes förslag.
 
@@ -9,11 +9,11 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ **version 2 godkänd av Sanna 2026-12-24** (*"Godkänn version 2"*): den typiska veckan, med ordningsfrågan och arkets frågor. Förslagen under *Öppet* gäller tills Sanna säger annat. Version 1, med 109:s sysslor, godkändes samma dag (*"Godkänn manuset"*) och ligger i [`aldre/`](aldre/manus-1.md). Slingan, meningen, de fasta replikerna och arket är oförändrade; sysslorna, sakerna och 10 av de 53 replikerna är nya | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Stillbild och saker | väggarna: Sanna 2026-12-24 *"i like it"* (riktningen; bilden visar version 1:s sysslor). **Pannkakorna är klara** (Sannas bilder 2026-12-24, `rekvisita/pannkakor.md`, prov i `produktion/veckodagar/stillbild/pannkakor-prov.jpg`). Görs ihop med Sanna: papperet med hjärtat, om det inte ritas i kod. Kvar att visa: märket mot sin egen vägg, väggens överkant, den blå filten mot den blå väggen | [`produktion/veckodagar/stillbild/vaggar.jpg`](../../produktion/veckodagar/stillbild/vaggar.jpg), *Saker framför väggarna* nedan |
+| 2 · Stillbild och saker | 🟡 **visas för Sanna.** Väggarna: 2026-12-24 *"i like it"* (riktningen, version 1:s sysslor). Pannkakorna är klara (`rekvisita/pannkakor.md`). Kontaktarket visar version 2:s sysslor, märket mot sin egen vägg, väggens överkant, den blå filten mot den blå väggen och papperet med hjärtat (ett förslag ritat i kod, inte i `rekvisita/`) | [`produktion/veckodagar/stillbild/v2.jpg`](../../produktion/veckodagar/stillbild/v2.jpg) (`node produktion/veckodagar/stillbild/bygg.mjs --v2`) |
 | 3 · Röst | – (kan spelas in tidigast 2026-12-28, som 112) | [`rost.txt`](rost.txt) |
-| 4 · Ljud | förslag i kolumnen *Ljud*. Ett ljud saknas: penseln mot papperet (söks på Openverse). Ingen har lyssnat för den här filmen | *Rader* nedan |
-| 5 · Animatik | – | – |
-| 6 · Scenen | – (fframes, från 109:s `fframes/`) | – |
+| 4 · Ljud | 🟡 alla ljud ligger i förhandsvisningen. Penseln mot papperet kommer från Freesound (`assets/ljud/effekter/pensel/`, **CC BY 4.0**, ska stå i YouTube-texten: *Brush Strokes on a Canvas by ChamoneSteyn (freesound.org), CC BY 4.0*). Ingen har lyssnat för den här filmen | *Rader* nedan, `ljud()` i `fframes/src/veckan.rs` |
+| 5 · Animatik | 🟡 replikernas tider är uppskattade ur textlängden tills rösten finns. `node fframes/bygg-rader.mjs` tar de riktiga längderna när filerna ligger i `assets/ljud/roster/algens-vecka/` och `veckodagar/` | [`fframes/src/rader.json`](fframes/src/rader.json) |
+| 6 · Scenen | 🟡 **första förhandsvisningen 2026-12-24, väntar på Sanna**, utan röst, med sången och effekterna. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4` |
 
 ## Kort
 
@@ -27,8 +27,8 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | **Meningen** | *"På [dag] [gör] älgen [saken]."*, samma form alla sju dagarna |
 | **Felgissningar (2)** | *Målar älgen?* (gräver), *Äter älgen?* (badar). Båda felorden har filmen redan haft |
 | **Klistermärken (7)** | älgen i dagens handling framför dagens vägg, en rund stillbild per dag |
-| **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen |
-| **Längd** | ca 3:40 före prenumerera-kortet och outrot (57 repliker mot 109:s 59). Räknas om ur röstfilerna |
+| **Musik** | `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen, tyst under sången. **Ny:** veckosången `det-blir-sju` (38 s, Sanna gjorde den i Suno 2026-12-24) sist på arket |
+| **Längd** | 5:14 i förhandsvisningen, varav sången 38 s, före prenumerera-kortet och outrot (57 repliker mot 109:s 59). Räknas om ur röstfilerna |
 
 ## Varför de här sysslorna
 
@@ -132,6 +132,7 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 54 | Alla märkena stilla igen. **Gisspaus 2,5 s** | Vilken dag badar älgen? | – |
 | 55 | Lördagens märke studsar till och glimtar | På lördag! | `pop`, `plask` lågt |
 | 56 | Alla sju märkena gungar till en gång tillsammans | En hel vecka! | `glimt` |
+| – **ny** | **Sången** (tillagd 2026-12-24, inte en del av den godkända version 2; replikerna är orörda). Märkena lägger sig i en rad högst upp och kameran åker ner, så att älgen på kudden syns under dem. Varje märke studsar på sitt dagnamn. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke, på *"Måndag vaknar"* studsar måndagens. Älgen vilar och viftar med ett öra i takt | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
 | **Hej då** | | | |
 | 57 | Kameran glider ner till älgen som vilar på kudden | Hej då, älgen. Vi ses! | – |
 | – | Prenumerera-kortet, outrot | – | – |
@@ -154,7 +155,9 @@ Malin, Eleven v4, en tagg per replik: `[happy]`, `[curious]`, `[warm]`, `[playfu
 
 ## Längden
 
-Uppskattning ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30 s, torsdag 21 s, fredag 22 s, lördag 25 s, söndag 20 s, arket 36 s, hej då 6 s. Räknas om ur röstfilerna och igen när rörelserna har fått sin tid (109 växte 12 s där).
+**Förhandsvisningen är 5:14**, varav sången 38 s. Den blev längre än uppskattningen därför att gången mellan sakerna, gisspauserna och älgens svar har fått sin tid. Kortas i så fall i gången, inte i pauserna.
+
+Första uppskattningen, före scenen och sången, var ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30 s, torsdag 21 s, fredag 22 s, lördag 25 s, söndag 20 s, arket 36 s, hej då 6 s. Räknas om ur röstfilerna och igen när rörelserna har fått sin tid (109 växte 12 s där).
 
 ## Gissa, lära, lugnt
 
@@ -165,6 +168,12 @@ Uppskattning ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30
 - **Visa, vänta, säg:** handlingen först, Malin efter.
 - **Lugnt:** inget går genom något (älgen gräver bakom en sandhög, kliver i och ur badet över kanten, pannkakan och penseln går framför kroppen), ingen figur vänds runt, klövarna syns alltid (också under filten och i badet, över kanten), inga stödrepliker, ingen rörelsefråga till barnet, söndagen slutar stilla.
 
+## Avsteg i scenen
+
+- **Rad 11:** älgen kliver inte bakåt för att titta på hjärtat, den lutar sig och ler. En figur som backar ser ut att glida.
+- **Fredagen:** filten byts i två raka klipp, från hopvikt på golvet till över knäna och tillbaka. Den utbredda filten är ritad i kod med yllefiltens färger, så att den kan dras upp.
+- **Klistermärkena** är beskurna ur filmens egna bildrutor (`fframes/marken.py`).
+
 ## Öppet
 
 1. **Sysslorna:** godkänn eller byt, dag för dag.
@@ -174,5 +183,5 @@ Uppskattning ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30
 5. **Lördagen:** badet (förslaget) eller lördagsgodis?
 6. **Söndagen:** *vilar* (förslaget) eller *sover*?
 7. **Andra språk:** pannkakor på torsdagar och bad på lördagar är svenskt. Den engelska filmen behöver minst en egen torsdag, alltså en ny bild och inte bara en ny röst.
-8. **Märket mot sin egen vägg** och den blå filten mot den blå väggen visas i en stillbild före animatiken.
+8. **Märket mot sin egen vägg** och den blå filten mot den blå väggen: visas i kontaktarket och i förhandsvisningen, Sanna väljer.
 9. Receptets öppna punkter (väggfärgerna, prickarna, namnet på väggen, natten) gäller också här.

@@ -115,7 +115,7 @@ const APPLE: SakTal = SakTal { fil: "applet-rott-v3-tunn.png", w: 729., h: 836.,
 const SPADE: SakTal = SakTal { fil: "spade.png", w: 1024., h: 1371., grepp: (505., 200.), grepp_fram: (505., 200.), fot: (511., 1257.), skala: 0.36,
     kant: 12., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: false };
 // fot = greppet på ryggsäcken (handtaget) och spetsen på penseln: sak_fri säger var den punkten är
-const RYGGSACK: SakTal = SakTal { fil: "ryggsack.png", w: 513., h: 604., grepp: (256., 34.), grepp_fram: (256., 34.), fot: (256., 34.), skala: 0.36,
+const RYGGSACK: SakTal = SakTal { fil: "ryggsack.png", w: 513., h: 604., grepp: (256., 34.), grepp_fram: (256., 34.), fot: (256., 34.), skala: 0.42,
     kant: 13., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: true };
 const PENSEL: SakTal = SakTal { fil: "pensel.png", w: 1244., h: 309., grepp: (600., 155.), grepp_fram: (600., 155.), fot: (1212., 112.), skala: 0.34,
     kant: 15., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: true };

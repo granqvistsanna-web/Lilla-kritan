@@ -1,11 +1,18 @@
 // Stillbilden till format/veckodagar.md (grind 2): de sju väggarna med älgen framför var och en, och en skarv.
 //   node produktion/veckodagar/stillbild/bygg.mjs            -> mandag.jpg … sondag.jpg, skarv.jpg, vaggar.jpg (arket)
+//   node produktion/veckodagar/stillbild/bygg.mjs --v2      -> v2.jpg: version 2:s sysslor och det som skulle visas i grind 2, bildrutor ur 115:s fframes-scen (bygg den först)
 //   node produktion/veckodagar/stillbild/bygg.mjs --kolla 147 152 0.2   -> älgens läge per tid, för att hitta en bildruta
 // Älgen och sakerna är 109:s JS-scen (avsnitt/109-vad-gor-algen/scener/papperet/), orörd: väggen läggs bakom den här.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 import { homedir } from 'node:os';
+if (process.argv.includes('--v2')) {
+  const { execFileSync } = await import('node:child_process'), R = new URL('../../../', import.meta.url).pathname;
+  const B = ['06s+1.5 Måndag: ryggsäcken på kroken', '05+1.7 Märket mot sin egen vägg (gul)', '11s+1.4 Tisdag: papperet med hjärtat (förslag, ritat i kod)', '19+3 Onsdag: gräver med kaninen', '24+1.7 Torsdag: pannkakan, märket mot teal',
+    '28+4.4 Fredag: filten är på väg upp', '29+1.6 Den blå filten och märket mot den blå väggen', '37+1.7 Lördag: badet med ankan', '41+1.7 Söndag: vilar, märket mot rött', '39+2 Skarven och dagens namn', '56s+4 Väggens överkant, märkena ovanför', '56+1.6 Arket'];
+  execFileSync('python3', [R + 'avsnitt/115-algens-vecka/fframes/prov.py', R + 'produktion/veckodagar/stillbild/v2.jpg', ...B, '--k', '3', '--tyst'], { stdio: 'inherit' }); process.exit();
+}
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const ROT = new URL('../../../', import.meta.url).pathname, UT = 'produktion/veckodagar/stillbild/';
 
