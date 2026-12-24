@@ -1,5 +1,5 @@
 {
- "at": 1798099417,
+ "at": 1798099418,
  "jobb": [
   {
    "text": "avsnitt/029-leoparden-plockar-applen/film/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "basdump.sh",
    "vad": "render",
-   "koad": 1798099416
+   "koad": 1798099416,
+   "start": 1798099416
   }
  ]
 }
