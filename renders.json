@@ -1,5 +1,5 @@
 {
- "at": 1798146405,
+ "at": 1798146407,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/platser",
    "vad": "render",
-   "koad": 1798146405
+   "koad": 1798146405,
+   "start": 1798146405
   }
  ]
 }
