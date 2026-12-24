@@ -1,5 +1,5 @@
 {
- "at": 1798086048,
+ "at": 1798086053,
  "jobb": [
   {
    "text": "avsnitt/053-leoparden-stadar/scener/sovrummet/rader.json",
@@ -76,7 +76,8 @@
   {
    "text": "avsnitt/052-zebran-klar-pa-sig/scener/sovrummet",
    "vad": "render",
-   "koad": 1798085482
+   "koad": 1798085482,
+   "start": 1798086053
   },
   {
    "text": "produktion/ljud-original/roster/",
