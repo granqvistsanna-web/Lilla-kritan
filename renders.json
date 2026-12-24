@@ -1,5 +1,5 @@
 {
- "at": 1798071101,
+ "at": 1798071138,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -15,14 +15,6 @@
    "koad": 1798070330,
    "start": 1798070511,
    "slut": 1798070542,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798070365,
-   "start": 1798070487,
-   "slut": 1798070508,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798070608,
-   "start": 1798070608
+   "start": 1798070608,
+   "slut": 1798071137,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
