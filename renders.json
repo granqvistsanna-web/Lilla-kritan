@@ -1,14 +1,6 @@
 {
- "at": 1798147756,
+ "at": 1798147764,
  "jobb": [
-  {
-   "text": "_strip-fore.mjs",
-   "vad": "render",
-   "koad": 1798147479,
-   "start": 1798147479,
-   "slut": 1798147488,
-   "kod": 0
-  },
   {
    "text": "strip.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/platser",
    "vad": "render",
    "koad": 1798147754,
-   "start": 1798147754
+   "start": 1798147754,
+   "slut": 1798147763,
+   "kod": 0
   }
  ]
 }
