@@ -1,5 +1,5 @@
 {
- "at": 1798151980,
+ "at": 1798151982,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
@@ -151,6 +151,11 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/pl/rost.txt",
    "vad": "render",
    "koad": 1798151839
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798151980
   }
  ]
 }
