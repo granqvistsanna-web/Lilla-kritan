@@ -1,5 +1,5 @@
 {
- "at": 1798101185,
+ "at": 1798101188,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -185,7 +185,8 @@
   {
    "text": "avsnitt/053-leoparden-stadar/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798101173
+   "koad": 1798101173,
+   "start": 1798101188
   }
  ]
 }
