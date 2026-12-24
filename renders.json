@@ -1,14 +1,6 @@
 {
- "at": 1798082368,
+ "at": 1798082433,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798080756,
-   "start": 1798080756,
-   "slut": 1798080757,
-   "kod": 254
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
    "vad": "render",
@@ -122,7 +114,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798082295,
-   "start": 1798082355
+   "start": 1798082355,
+   "slut": 1798082433,
+   "kod": 0
   },
   {
    "text": "w.sh",
