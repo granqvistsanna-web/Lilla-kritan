@@ -1,14 +1,6 @@
 {
- "at": 1798146993,
+ "at": 1798147002,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798146124,
-   "start": 1798146124,
-   "slut": 1798146325,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798146991,
-   "start": 1798146991
+   "start": 1798146991,
+   "slut": 1798147002,
+   "kod": 0
   }
  ]
 }
