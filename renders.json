@@ -1,5 +1,5 @@
 {
- "at": 1798123138,
+ "at": 1798123193,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -19,14 +19,8 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "förhandsvisning",
    "koad": 1798116774,
-   "start": 1798122959
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/prov.sh",
-   "vad": "render",
-   "koad": 1798118327,
-   "start": 1798119499,
-   "slut": 1798119534,
+   "start": 1798122959,
+   "slut": 1798123193,
    "kod": 0
   },
   {
