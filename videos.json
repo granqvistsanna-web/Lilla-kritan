@@ -23003,5 +23003,13 @@
   "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-de.mp4",
   "status": "pagar",
   "name": "053 Leoparden städar (tyska)"
+ },
+ "090-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-pl-1224-2010.mp4",
+  "duration": 208.4,
+  "rendered": "2026-12-24 20:11 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
+  "status": "granska",
+  "name": "090 polska: Lampart sprząta stajnię"
  }
 }
