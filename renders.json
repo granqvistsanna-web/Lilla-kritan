@@ -1,5 +1,5 @@
 {
- "at": 1798129872,
+ "at": 1798129877,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -126,6 +126,11 @@
    "start": 1798129736,
    "slut": 1798129841,
    "kod": 0
+  },
+  {
+   "text": "kolla.sh",
+   "vad": "render",
+   "koad": 1798129876
   }
  ]
 }
