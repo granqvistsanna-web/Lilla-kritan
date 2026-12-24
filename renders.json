@@ -1,14 +1,6 @@
 {
- "at": 1798078911,
+ "at": 1798078966,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798075287,
-   "start": 1798075647,
-   "slut": 1798075965,
-   "kod": 0
-  },
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
@@ -132,7 +124,9 @@
    "text": "djur.sh",
    "vad": "render",
    "koad": 1798078773,
-   "start": 1798078894
+   "start": 1798078894,
+   "slut": 1798078965,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
