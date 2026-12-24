@@ -1,5 +1,5 @@
 {
- "at": 1798102896,
+ "at": 1798102898,
  "jobb": [
   {
    "text": "ord.sh",
@@ -139,7 +139,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "render",
-   "koad": 1798101719
+   "koad": 1798101719,
+   "start": 1798102895
   },
   {
    "text": "job1.sh",
