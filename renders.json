@@ -1,5 +1,5 @@
 {
- "at": 1798070945,
+ "at": 1798070990,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -152,6 +152,11 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798070944
+  },
+  {
+   "text": "produktion/da2/dinorna-gungar",
+   "vad": "kort bit",
+   "koad": 1798070989
   }
  ]
 }
