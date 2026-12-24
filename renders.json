@@ -1,5 +1,5 @@
 {
- "at": 1798080707,
+ "at": 1798080715,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn",
@@ -15,14 +15,6 @@
    "koad": 1798078988,
    "start": 1798080685,
    "slut": 1798080705,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
-   "vad": "render",
-   "koad": 1798079051,
-   "start": 1798079051,
-   "slut": 1798079206,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "render",
    "koad": 1798080705,
-   "start": 1798080705
+   "start": 1798080705,
+   "slut": 1798080715,
+   "kod": 0
   }
  ]
 }
