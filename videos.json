@@ -23348,5 +23348,32 @@
   "file": "produktion/da2/platser/stills/puts/klipp-skogen-och-dammen.mp4",
   "status": "granska",
   "name": "Dinoland: putsad dal, rörelsen (skogen 0:00, dammen 0:10)"
+ },
+ "dinoland-3-6-platser": {
+  "stills": [
+   {
+    "label": "3 Dinon gömmer sig: Skogsbrynet. Gömställen i skogskanten, buskarna ritas på den öppna sidan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-6-platser-1224-2212-1.jpg"
+   },
+   {
+    "label": "4 Dinorna gungar: Stenbacken. Gungan i luckan mellan stenhögarna",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-6-platser-1224-2212-2.jpg"
+   },
+   {
+    "label": "5 Dinon vill bada: Dammen. Torr i början, bäcken fyller den",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-6-platser-1224-2212-3.jpg"
+   },
+   {
+    "label": "6 God natt, dinon: Klippan, akt 1 i guldljus",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-6-platser-1224-2212-4.jpg"
+   },
+   {
+    "label": "6 God natt, dinon: sängen framför grottan, akt 2 och 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-6-platser-1224-2212-5.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 22:12",
+  "status": "granska",
+  "name": "Dinoland 3–6: platserna i dalen (plan)"
  }
 }
