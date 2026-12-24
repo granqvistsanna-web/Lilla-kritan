@@ -1,14 +1,6 @@
 {
- "at": 1798089323,
+ "at": 1798089484,
  "jobb": [
-  {
-   "text": "de.mjs",
-   "vad": "render",
-   "koad": 1798089012,
-   "start": 1798089012,
-   "slut": 1798089014,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
    "vad": "render",
    "koad": 1798089321,
-   "start": 1798089321
+   "start": 1798089321,
+   "slut": 1798089484,
+   "kod": 0
   }
  ]
 }
