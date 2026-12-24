@@ -1,5 +1,5 @@
 {
- "at": 1798143005,
+ "at": 1798143006,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/bygg-en.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
    "vad": "render",
-   "koad": 1798142913
+   "koad": 1798142913,
+   "start": 1798143005
   },
   {
    "text": "okänt jobb",
