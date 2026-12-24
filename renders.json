@@ -1,5 +1,5 @@
 {
- "at": 1798091531,
+ "at": 1798091533,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --en",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/056-raven-gar-och-lagger-sig/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798091531
+   "koad": 1798091531,
+   "start": 1798091531
   }
  ]
 }
