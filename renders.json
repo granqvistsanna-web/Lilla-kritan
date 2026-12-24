@@ -1,5 +1,5 @@
 {
- "at": 1798140228,
+ "at": 1798140378,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -8,14 +8,6 @@
    "start": 1798138319,
    "slut": 1798138471,
    "kod": 1
-  },
-  {
-   "text": "produktion/da2/",
-   "vad": "kort bit",
-   "koad": 1798138351,
-   "start": 1798138351,
-   "slut": 1798138409,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -131,7 +123,14 @@
    "text": "produktion/three-rum/render-koda.mjs",
    "vad": "render",
    "koad": 1798139971,
-   "start": 1798140227
+   "start": 1798140227,
+   "slut": 1798140377,
+   "kod": 0
+  },
+  {
+   "text": "produktion/three-rum/render-koda.mjs",
+   "vad": "render",
+   "koad": 1798140377
   }
  ]
 }
