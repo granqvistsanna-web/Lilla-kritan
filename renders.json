@@ -1,5 +1,5 @@
 {
- "at": 1798151992,
+ "at": 1798151995,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
@@ -157,6 +157,11 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798151980
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798151994
   }
  ]
 }
