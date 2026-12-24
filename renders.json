@@ -1,5 +1,5 @@
 {
- "at": 1798101194,
+ "at": 1798101272,
  "jobb": [
   {
    "text": "bygg-alla.sh",
@@ -105,11 +105,6 @@
    "start": 1798100487,
    "slut": 1798100524,
    "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "förhandsvisning",
-   "koad": 1798100109
   },
   {
    "text": "ordtid.sh",
