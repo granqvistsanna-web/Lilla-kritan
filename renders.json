@@ -1,5 +1,5 @@
 {
- "at": 1798152278,
+ "at": 1798152280,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -76,7 +76,8 @@
   {
    "text": "produktion/fframes-bok",
    "vad": "render",
-   "koad": 1798151497
+   "koad": 1798151497,
+   "start": 1798152279
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
