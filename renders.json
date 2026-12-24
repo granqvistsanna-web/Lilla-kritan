@@ -1,5 +1,5 @@
 {
- "at": 1798081468,
+ "at": 1798081602,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -23,14 +23,6 @@
    "koad": 1798079507,
    "start": 1798080454,
    "slut": 1798080657,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/053-leoparden-stadar",
-   "vad": "render",
-   "koad": 1798080065,
-   "start": 1798080065,
-   "slut": 1798080203,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798081285,
-   "start": 1798081285
+   "start": 1798081285,
+   "slut": 1798081602,
+   "kod": 0
   },
   {
    "text": "slutkoll.sh",
