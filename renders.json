@@ -1,5 +1,5 @@
 {
- "at": 1798123227,
+ "at": 1798123234,
  "jobb": [
   {
    "text": "verkstad.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "film-ff2.sh",
    "vad": "sätter ihop",
-   "koad": 1798123218
+   "koad": 1798123218,
+   "start": 1798123233
   }
  ]
 }
