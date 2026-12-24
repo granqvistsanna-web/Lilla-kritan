@@ -1,5 +1,5 @@
 {
- "at": 1798156019,
+ "at": 1798156031,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -7,14 +7,6 @@
    "koad": 1798153254,
    "start": 1798154638,
    "slut": 1798154710,
-   "kod": 0
-  },
-  {
-   "text": "prov.mjs",
-   "vad": "render",
-   "koad": 1798153311,
-   "start": 1798154666,
-   "slut": 1798154673,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798154650,
-   "start": 1798155554
+   "start": 1798155554,
+   "slut": 1798156031,
+   "kod": 0
   },
   {
    "text": "w.sh",
