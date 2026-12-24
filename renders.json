@@ -1,5 +1,5 @@
 {
- "at": 1798151167,
+ "at": 1798151170,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798150113,
    "start": 1798150114,
    "slut": 1798151051,
-   "kod": 0
-  },
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798150358,
-   "start": 1798150358,
-   "slut": 1798150372,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
    "koad": 1798150995,
-   "start": 1798151124
+   "start": 1798151124,
+   "slut": 1798151165,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
