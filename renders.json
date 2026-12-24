@@ -1,14 +1,6 @@
 {
- "at": 1798091533,
+ "at": 1798091604,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798089250,
-   "start": 1798089250,
-   "slut": 1798089321,
-   "kod": 0
-  },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/056-raven-gar-och-lagger-sig/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798091531,
-   "start": 1798091531
+   "start": 1798091531,
+   "slut": 1798091603,
+   "kod": 0
   }
  ]
 }
