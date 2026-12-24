@@ -1,14 +1,6 @@
 {
- "at": 1798099425,
+ "at": 1798099440,
  "jobb": [
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798092930,
-   "start": 1798092930,
-   "slut": 1798093054,
-   "kod": 0
-  },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-pl.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "basdump.sh",
    "vad": "render",
    "koad": 1798099416,
-   "start": 1798099416
+   "start": 1798099416,
+   "slut": 1798099440,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
