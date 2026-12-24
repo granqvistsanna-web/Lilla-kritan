@@ -1,14 +1,6 @@
 {
- "at": 1798099611,
+ "at": 1798099642,
  "jobb": [
-  {
-   "text": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
-   "vad": "render",
-   "koad": 1798093822,
-   "start": 1798093822,
-   "slut": 1798094291,
-   "kod": 0
-  },
   {
    "text": "avsnitt/054-lammet-badar",
    "vad": "render",
@@ -156,7 +148,9 @@
    "text": "wh.sh",
    "vad": "render",
    "koad": 1798099609,
-   "start": 1798099609
+   "start": 1798099609,
+   "slut": 1798099641,
+   "kod": 0
   }
  ]
 }
