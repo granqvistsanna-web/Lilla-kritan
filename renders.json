@@ -1,14 +1,6 @@
 {
- "at": 1798155447,
+ "at": 1798155553,
  "jobb": [
-  {
-   "text": "avsnitt/063-hosten-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798152924,
-   "start": 1798153406,
-   "slut": 1798154349,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798154561,
-   "start": 1798155253
+   "start": 1798155253,
+   "slut": 1798155553,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
