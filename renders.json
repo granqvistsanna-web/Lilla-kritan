@@ -1,14 +1,6 @@
 {
- "at": 1798090525,
+ "at": 1798090616,
  "jobb": [
-  {
-   "text": "dump.mjs",
-   "vad": "render",
-   "koad": 1798089082,
-   "start": 1798089082,
-   "slut": 1798089084,
-   "kod": 0
-  },
   {
    "text": "dump.mjs",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "avsnitt/023-bjornen-tvattar-handerna",
    "vad": "render",
    "koad": 1798090523,
-   "start": 1798090523
+   "start": 1798090523,
+   "slut": 1798090616,
+   "kod": 0
   }
  ]
 }
