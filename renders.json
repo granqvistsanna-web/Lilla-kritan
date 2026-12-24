@@ -1,5 +1,5 @@
 {
- "at": 1798081604,
+ "at": 1798081712,
  "jobb": [
   {
    "text": "dela-b.sh",
@@ -23,14 +23,6 @@
    "koad": 1798079507,
    "start": 1798080454,
    "slut": 1798080657,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/059-raven-plockar-blabar",
-   "vad": "render",
-   "koad": 1798080203,
-   "start": 1798080203,
-   "slut": 1798080311,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798081602,
-   "start": 1798081602
+   "start": 1798081602,
+   "slut": 1798081712,
+   "kod": 0
   }
  ]
 }
