@@ -1,5 +1,5 @@
 {
- "at": 1798153173,
+ "at": 1798153178,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -8,14 +8,6 @@
    "start": 1798152360,
    "slut": 1798152541,
    "kod": 1
-  },
-  {
-   "text": "miniatyr-render.mjs --en",
-   "vad": "render",
-   "koad": 1798152053,
-   "start": 1798152482,
-   "slut": 1798152488,
-   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -131,7 +123,9 @@
    "text": "prov.mjs",
    "vad": "render",
    "koad": 1798152666,
-   "start": 1798153170
+   "start": 1798153170,
+   "slut": 1798153177,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --de",
