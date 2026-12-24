@@ -1,14 +1,6 @@
 {
- "at": 1798070826,
+ "at": 1798070874,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798069797,
-   "start": 1798069797,
-   "slut": 1798070487,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
@@ -107,7 +99,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798070652,
-   "start": 1798070825
+   "start": 1798070825,
+   "slut": 1798070873,
+   "kod": 0
   },
   {
    "text": "strip.mjs",
