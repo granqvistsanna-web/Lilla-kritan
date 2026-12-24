@@ -1,5 +1,5 @@
 {
- "at": 1798147706,
+ "at": 1798147707,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
@@ -120,6 +120,12 @@
    "start": 1798147695,
    "slut": 1798147705,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinorna-gungar",
+   "vad": "render",
+   "koad": 1798147707,
+   "start": 1798147707
   }
  ]
 }
