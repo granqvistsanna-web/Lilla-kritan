@@ -1,5 +1,5 @@
 {
- "at": 1798141948,
+ "at": 1798141951,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798141889
+   "koad": 1798141889,
+   "start": 1798141950
   }
  ]
 }
