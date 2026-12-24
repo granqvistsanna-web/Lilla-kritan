@@ -1,5 +1,5 @@
 {
- "at": 1798143704,
+ "at": 1798143705,
  "jobb": [
   {
    "text": "rendera-flod.sh",
@@ -7,14 +7,6 @@
    "koad": 1798142514,
    "start": 1798142514,
    "slut": 1798143675,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/047-katten-aker-buss/film/avsnitt-047-en.mp4",
-   "vad": "render",
-   "koad": 1798143235,
-   "start": 1798143266,
-   "slut": 1798143274,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798143653,
-   "start": 1798143683
+   "start": 1798143683,
+   "slut": 1798143704,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
