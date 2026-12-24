@@ -1,14 +1,6 @@
 {
- "at": 1798143150,
+ "at": 1798143186,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798142254,
-   "start": 1798142300,
-   "slut": 1798142352,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798143134,
-   "start": 1798143149
+   "start": 1798143149,
+   "slut": 1798143186,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
