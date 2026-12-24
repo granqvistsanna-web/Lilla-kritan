@@ -1,5 +1,5 @@
 {
- "at": 1798102606,
+ "at": 1798102704,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -182,11 +182,6 @@
    "text": "avsnitt/062-sommaren-i-boken",
    "vad": "render",
    "koad": 1798101973
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798102400
   },
   {
    "text": "avsnitt/053-leoparden-stadar/scener --de",
