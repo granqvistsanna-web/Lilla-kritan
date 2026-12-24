@@ -1,5 +1,5 @@
 {
- "at": 1798151964,
+ "at": 1798151966,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -135,7 +135,8 @@
   {
    "text": "strip.mjs",
    "vad": "render",
-   "koad": 1798151573
+   "koad": 1798151573,
+   "start": 1798151965
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
