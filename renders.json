@@ -1,18 +1,12 @@
 {
- "at": 1798143672,
+ "at": 1798143675,
  "jobb": [
   {
    "text": "rendera-flod.sh",
    "vad": "render",
    "koad": 1798142514,
-   "start": 1798142514
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798143138,
-   "start": 1798143198,
-   "slut": 1798143206,
+   "start": 1798142514,
+   "slut": 1798143675,
    "kod": 0
   },
   {
