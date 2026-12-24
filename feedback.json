@@ -27623,9 +27623,10 @@
   "sec": 76,
   "tags": [],
   "note": "angle body a bit more so they better match feet",
-  "fixed": false,
+  "fixed": true,
   "at": 1798115737543,
-  "render": "2026-12-24 13:23 (Grind 6, scenen i fframes: älgen och kaninen rör sig på riktigt, 3:52. Röst, ljud och musik som i animatiken. Utan prenumerera-kort och outro.)"
+  "render": "2026-12-24 13:23 (Grind 6, scenen i fframes: älgen och kaninen rör sig på riktigt, 3:52. Röst, ljud och musik som i animatiken. Utan prenumerera-kort och outro.)",
+  "fixedAt": 1798120873042
  },
  "zf8wx12y8pmy1jp3tw": {
   "ep": "109",
