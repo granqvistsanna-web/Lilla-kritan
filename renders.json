@@ -1,5 +1,5 @@
 {
- "at": 1798141106,
+ "at": 1798141211,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -126,6 +126,11 @@
    "start": 1798140958,
    "slut": 1798141105,
    "kod": 0
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/prov.sh",
+   "vad": "render",
+   "koad": 1798141211
   }
  ]
 }
