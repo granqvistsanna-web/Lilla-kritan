@@ -1,5 +1,5 @@
 {
- "at": 1798082334,
+ "at": 1798082335,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
@@ -129,7 +129,8 @@
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet/badet-pl-effekter.wav",
    "vad": "render",
-   "koad": 1798082259
+   "koad": 1798082259,
+   "start": 1798082334
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
