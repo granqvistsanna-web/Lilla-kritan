@@ -1,5 +1,5 @@
 {
- "at": 1798094683,
+ "at": 1798098847,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/film/satt-ihop.sh",
@@ -120,6 +120,11 @@
    "start": 1798094291,
    "slut": 1798094683,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-sitter-fast",
+   "vad": "förhandsvisning",
+   "koad": 1798098847
   }
  ]
 }
