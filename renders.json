@@ -1,5 +1,5 @@
 {
- "at": 1798101575,
+ "at": 1798101665,
  "jobb": [
   {
    "text": "avsnitt/061-tvattbjornen-bygger-i-sanden",
@@ -32,14 +32,6 @@
    "start": 1798099642,
    "slut": 1798100825,
    "kod": 143
-  },
-  {
-   "text": "bygg-en.sh",
-   "vad": "render",
-   "koad": 1798099721,
-   "start": 1798099721,
-   "slut": 1798099721,
-   "kod": 1
   },
   {
    "text": "produktion/da2/stenar-till-frukten/rendera-sprak.sh",
@@ -181,7 +173,9 @@
    "text": "avsnitt/053-leoparden-stadar",
    "vad": "render",
    "koad": 1798101526,
-   "start": 1798101526
+   "start": 1798101526,
+   "slut": 1798101664,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
