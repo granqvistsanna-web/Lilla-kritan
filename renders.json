@@ -1,14 +1,6 @@
 {
- "at": 1798093056,
+ "at": 1798093379,
  "jobb": [
-  {
-   "text": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-pl.mp4",
-   "vad": "render",
-   "koad": 1798089674,
-   "start": 1798089674,
-   "slut": 1798089890,
-   "kod": 0
-  },
   {
    "text": "avsnitt/057-katten-tvattar-handerna",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-pl.mp4",
    "vad": "render",
    "koad": 1798093054,
-   "start": 1798093054
+   "start": 1798093054,
+   "slut": 1798093378,
+   "kod": 0
   }
  ]
 }
