@@ -1,0 +1,54 @@
+warning: variable does not need to be mutable
+  --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/nalle_bild.rs:87:65
+   |
+87 |     for y in 0..h { let r = &b[y * w * 3..(y + 1) * w * 3]; let mut med = |x: usize| alfa(&r[x * 3..x * 3 + 3]) > 0.;
+   |                                                                 ----^^^
+   |                                                                 |
+   |                                                                 help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `rander`
+   --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/lib.rs:663:17
+    |
+663 |             let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
+    |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_rander`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `T_BROMS` is never used
+  --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/utsidan/src/lib.rs:38:7
+   |
+38 | const T_BROMS: f64 = 1.1;               // bromsljudet (som provet: 0,7 s före stoppet)
+   |       ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `blink`
+ --> src/slut_djungeln.rs:4:13
+  |
+4 | use crate::{blink, bump, droppe, djungeln::{APAN, GRODAN, PAPEGOJAN, SENGANGAREN}, gulkrita, mjuk, sl, tona_in, Stopp, StoppFilm, HEI...
+  |             ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/QTKit.framework/QTKit.tbd': tapi error: missing required architecture arm64 in file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/Versions/A/QTKit.tbd
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+stoppet före: djurets högerkant i fönstret vid start -98 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -338 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+rendering 1309 frames
+frames 131/1309 (10%) 10.5s
+frames 262/1309 (20%) 28.9s
+frames 393/1309 (30%) 42.4s
+frames 524/1309 (40%) 52.4s
+frames 655/1309 (50%) 57.3s
+frames 786/1309 (60%) 63.0s
+frames 917/1309 (70%) 68.4s
+frames 1048/1309 (80%) 73.7s
+frames 1179/1309 (90%) 83.6s
+frames 1309/1309 (100%) 89.0s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-slut.mp4 in 90.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/en/del-slut.mp4 frames 0..1309 (0.00s..43.63s) 1920x1080 in 90.8s
