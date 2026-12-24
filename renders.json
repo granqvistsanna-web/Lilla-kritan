@@ -1,11 +1,6 @@
 {
- "at": 1798079461,
+ "at": 1798079502,
  "jobb": [
-  {
-   "text": "dumpa.sh",
-   "vad": "render",
-   "koad": 1798077742
-  },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
