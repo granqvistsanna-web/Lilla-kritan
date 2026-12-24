@@ -23308,5 +23308,37 @@
   "rendered": "2026-12-24 21:51",
   "status": "granska",
   "name": "Dinoland: varje plats ur åtta kameralägen"
+ },
+ "dinoland-dal-puts": {
+  "stills": [
+   {
+    "label": "Skogen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-1224-2200-1.jpg"
+   },
+   {
+    "label": "Stora ängen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-1224-2200-2.jpg"
+   },
+   {
+    "label": "Dammen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-1224-2200-3.jpg"
+   },
+   {
+    "label": "Klippan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-1224-2200-4.jpg"
+   },
+   {
+    "label": "Jättarnas stig",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-1224-2200-5.jpg"
+   },
+   {
+    "label": "Stenbacken",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-puts-1224-2200-6.jpg"
+   }
+  ],
+  "rendered": "2026-12-24 22:00",
+  "status": "granska",
+  "layout": "rader",
+  "name": "Dinoland: putsad dal (före och efter)"
  }
 }
