@@ -27702,9 +27702,10 @@
   "sec": 19,
   "tags": [],
   "note": "avoid overlapping talk",
-  "fixed": false,
+  "fixed": true,
   "at": 1798141087308,
-  "render": "2026-12-24 17:16"
+  "render": "2026-12-24 17:16",
+  "fixedAt": 1798143002398
  },
  "h4plkfkje5my1ysmkq": {
   "ep": "104-en-fframes",
@@ -27712,8 +27713,9 @@
   "sec": 103,
   "tags": [],
   "note": "improve zebra running animaion",
-  "fixed": false,
+  "fixed": true,
   "at": 1798141118281,
-  "render": "2026-12-24 17:16"
+  "render": "2026-12-24 17:16",
+  "fixedAt": 1798143002398
  }
 }
