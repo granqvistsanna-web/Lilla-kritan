@@ -1,5 +1,5 @@
 {
- "at": 1798099264,
+ "at": 1798099266,
  "jobb": [
   {
    "text": "avsnitt/055-raven-borstar-tanderna/film/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "dump.mjs",
    "vad": "render",
-   "koad": 1798099264
+   "koad": 1798099264,
+   "start": 1798099264
   }
  ]
 }
