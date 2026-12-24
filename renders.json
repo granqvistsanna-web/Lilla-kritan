@@ -1,14 +1,6 @@
 {
- "at": 1798152019,
+ "at": 1798152032,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/pl/rost.txt",
-   "vad": "render",
-   "koad": 1798150897,
-   "start": 1798150976,
-   "slut": 1798151108,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "mini.sh --en",
    "vad": "render",
    "koad": 1798151639,
-   "start": 1798152018
+   "start": 1798152018,
+   "slut": 1798152031,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
