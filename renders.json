@@ -1,5 +1,5 @@
 {
- "at": 1798167976,
+ "at": 1798167977,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798167585
+   "koad": 1798167585,
+   "start": 1798167976
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -161,6 +162,11 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798167829
+  },
+  {
+   "text": "avsnitt/093-god-natt-bondgarden-i-boken",
+   "vad": "render",
+   "koad": 1798167977
   }
  ]
 }
