@@ -1,5 +1,5 @@
 {
- "at": 1798166715,
+ "at": 1798166723,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "byt.py",
    "vad": "render",
-   "koad": 1798165835
+   "koad": 1798165835,
+   "start": 1798166722
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
