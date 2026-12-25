@@ -1,5 +1,5 @@
 {
- "at": 1798163422,
+ "at": 1798163424,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798161433,
    "start": 1798161989,
    "slut": 1798162157,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798161630,
-   "start": 1798162066,
-   "slut": 1798162152,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
    "vad": "render",
    "koad": 1798163135,
-   "start": 1798163421
+   "start": 1798163421,
+   "slut": 1798163424,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
