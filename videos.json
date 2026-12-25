@@ -23777,5 +23777,20 @@
   "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-de.mp4",
   "status": "pagar",
   "name": "029 Leoparden plockar äpplen (tyska)"
+ },
+ "115-miniatyr": {
+  "stills": [
+   {
+    "label": "A: alla dagarnas färger",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/115-miniatyr-1225-0312-1.png"
+   },
+   {
+    "label": "B: pannkakorna",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/115-miniatyr-1225-0312-2.png"
+   }
+  ],
+  "rendered": "2026-12-25 03:12",
+  "status": "granska",
+  "name": "Älgens vecka: två miniatyrer att välja mellan"
  }
 }
