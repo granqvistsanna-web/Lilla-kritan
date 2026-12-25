@@ -1,5 +1,5 @@
 {
- "at": 1798177863,
+ "at": 1798177933,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798173445,
    "start": 1798173505,
    "slut": 1798174645,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798173800,
-   "start": 1798173801,
-   "slut": 1798174249,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798177592,
-   "start": 1798177862
+   "start": 1798177862,
+   "slut": 1798177932,
+   "kod": 0
   }
  ]
 }
