@@ -1,14 +1,6 @@
 {
- "at": 1798165120,
+ "at": 1798165243,
  "jobb": [
-  {
-   "text": "produktion/da2/",
-   "vad": "render",
-   "koad": 1798162852,
-   "start": 1798163018,
-   "slut": 1798163915,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798164773,
-   "start": 1798165119
+   "start": 1798165119,
+   "slut": 1798165243,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken",
