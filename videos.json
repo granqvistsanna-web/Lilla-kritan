@@ -24349,5 +24349,13 @@
   "rendered": "2026-12-25 19:57 (stillbilder, rösten spelas in 28/12)",
   "status": "granska",
   "name": "120 Bussen till havet: stillbilder"
+ },
+ "120": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/120-1225-2000.mp4",
+  "duration": 270.7,
+  "rendered": "2026-12-25 20:00 (grov förhandsvisning utan ljud, raderna som text)",
+  "file": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning-text.mp4",
+  "status": "granska",
+  "name": "120 Bussen till havet"
  }
 }
