@@ -1,14 +1,6 @@
 {
- "at": 1798158180,
+ "at": 1798158235,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798156407,
-   "start": 1798157129,
-   "slut": 1798157175,
-   "kod": 0
-  },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
    "koad": 1798157850,
-   "start": 1798158136
+   "start": 1798158136,
+   "slut": 1798158234,
+   "kod": 0
   },
   {
    "text": "ljud-om.sh",
