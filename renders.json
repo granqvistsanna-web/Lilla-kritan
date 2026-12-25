@@ -1,5 +1,5 @@
 {
- "at": 1798217306,
+ "at": 1798217313,
  "jobb": [
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1798217297,
    "start": 1798217297
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798217313
   }
  ]
 }
