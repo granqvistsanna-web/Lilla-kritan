@@ -1,5 +1,5 @@
 {
- "at": 1798242440,
+ "at": 1798242468,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -157,6 +157,11 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798242416
+  },
+  {
+   "text": "produktion/da2/god-natt-dinon",
+   "vad": "kort bit",
+   "koad": 1798242467
   }
  ]
 }
