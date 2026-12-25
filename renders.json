@@ -1,5 +1,5 @@
 {
- "at": 1798167904,
+ "at": 1798167976,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798165243,
    "start": 1798165965,
    "slut": 1798166977,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798165645,
-   "start": 1798166471,
-   "slut": 1798166534,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798167434,
-   "start": 1798167840
+   "start": 1798167840,
+   "slut": 1798167976,
+   "kod": 1
   },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
