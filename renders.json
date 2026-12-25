@@ -1,5 +1,5 @@
 {
- "at": 1798220182,
+ "at": 1798220187,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -7,14 +7,6 @@
    "koad": 1798219660,
    "start": 1798219660,
    "slut": 1798219880,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798219662,
-   "start": 1798219662,
-   "slut": 1798219684,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798220180,
-   "start": 1798220180
+   "start": 1798220180,
+   "slut": 1798220187,
+   "kod": 0
   }
  ]
 }
