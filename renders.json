@@ -1,14 +1,6 @@
 {
- "at": 1798187760,
+ "at": 1798187774,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
-   "vad": "kort bit",
-   "koad": 1798183149,
-   "start": 1798183149,
-   "slut": 1798183200,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "genom.mjs",
    "vad": "render",
    "koad": 1798187758,
-   "start": 1798187758
+   "start": 1798187758,
+   "slut": 1798187774,
+   "kod": 0
   }
  ]
 }
