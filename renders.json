@@ -1,14 +1,6 @@
 {
- "at": 1798209139,
+ "at": 1798209176,
  "jobb": [
-  {
-   "text": "skarv.sh",
-   "vad": "render",
-   "koad": 1798206219,
-   "start": 1798206867,
-   "slut": 1798206983,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798207632,
-   "start": 1798209098
+   "start": 1798209098,
+   "slut": 1798209175,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
