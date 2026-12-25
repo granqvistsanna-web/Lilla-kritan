@@ -1,5 +1,5 @@
 {
- "at": 1798167729,
+ "at": 1798167744,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1798166977
+   "koad": 1798166977,
+   "start": 1798167744
   },
   {
    "text": "remsor.py",
