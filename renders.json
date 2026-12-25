@@ -1,14 +1,6 @@
 {
- "at": 1798240384,
+ "at": 1798240421,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798237308,
-   "start": 1798237309,
-   "slut": 1798237756,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/077-de/boken --de",
    "vad": "kort bit",
    "koad": 1798240324,
-   "start": 1798240370
+   "start": 1798240370,
+   "slut": 1798240421,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
