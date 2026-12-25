@@ -1,14 +1,6 @@
 {
- "at": 1798220390,
+ "at": 1798220406,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798219660,
-   "start": 1798219660,
-   "slut": 1798219880,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798220237,
-   "start": 1798220252
+   "start": 1798220252,
+   "slut": 1798220406,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
