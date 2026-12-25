@@ -1,14 +1,6 @@
 {
- "at": 1798161381,
+ "at": 1798161433,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798158962,
-   "start": 1798159278,
-   "slut": 1798160064,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798160854,
-   "start": 1798161380
+   "start": 1798161380,
+   "slut": 1798161433,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
