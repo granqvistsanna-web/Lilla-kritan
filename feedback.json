@@ -28544,9 +28544,10 @@
   "sec": 202,
   "tags": [],
   "note": "improve water animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798211143457,
-  "render": "2026-12-25 15:54 (Alla åtta punkter: strandkanten blinkar inte, droppen glimrar först, inga siffror i regnet, nya plask och nytt vatten, ny simtur 2:57, de simmar in och går upp 3:24, trollsländan borta)"
+  "render": "2026-12-25 15:54 (Alla åtta punkter: strandkanten blinkar inte, droppen glimrar först, inga siffror i regnet, nya plask och nytt vatten, ny simtur 2:57, de simmar in och går upp 3:24, trollsländan borta)",
+  "fixedAt": 1798218396028
  },
  "nw88x9w619my376da0": {
   "ep": "dinoland-2",
