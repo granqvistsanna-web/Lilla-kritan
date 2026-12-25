@@ -1,14 +1,6 @@
 {
- "at": 1798180750,
+ "at": 1798180759,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798179654,
-   "start": 1798179955,
-   "slut": 1798179988,
-   "kod": 0
-  },
   {
    "text": "py.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798180590,
-   "start": 1798180741
+   "start": 1798180741,
+   "slut": 1798180758,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
