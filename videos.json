@@ -19326,7 +19326,7 @@
  },
  "MIX-gissa-ljudet-v2": {
   "duration": 594.6,
-  "rendered": "2026-12-25 18:26",
+  "rendered": "2026-12-25 18:27 (Alla tolv ansikten är genomgångna en gång till, bilden före/efter ligger på kortet. Före = filmen från 24/12 01:54. Näsborrarna sitter nu ovanför munnen på alla djur som har näsborrar.\n0:31 Kon: två näsborrar ovanför munnen, lite större öga.\n1:03 Grisen: näsborrarna högre upp på trynet.\n1:33 Fåret: två näsborrar mitt över munnen (förut en ute vid kanten).\n2:05 Hästen: två näsborrar ovanför munnen.\n2:33 Hönan: två näsborrar på näbben.\n3:03 Ankan: två näsborrar på näbben.\n3:34 Katten: nosen in från kanten, mitt över munnen.\n4:04 Hunden: två näsborrar, munnen under nosen.\n4:31 Grodan: två näsborrar, bredare mun under dem.\n5:02 Musen: munnen längre ner under nosen.\n5:32 Biet: munnen mitt under ögat.\n6:02 Ugglan: lite större ögon.\nGrisen, kon och fåret i outrot har samma ansikten. Fordon, ljud, röst och längd är som förut.)",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
   "status": "granska",
   "name": "Gissa ljudet v2: djur och fordon",
@@ -19335,7 +19335,8 @@
     "label": "Alla tolv djuren, före och efter",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-gissa-ljudet-v2-1225-1826-1.png"
    }
-  ]
+  ],
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-gissa-ljudet-v2-1225-1826.mp4"
  },
  "MIX-gissa-ljudet-hemma": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-hemma-1224-0125.mp4",
