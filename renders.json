@@ -1,5 +1,5 @@
 {
- "at": 1798211732,
+ "at": 1798211850,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1798207331,
    "start": 1798207482,
    "slut": 1798210756,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798210074,
-   "start": 1798210074,
-   "slut": 1798210087,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798211731,
-   "start": 1798211731
+   "start": 1798211731,
+   "slut": 1798211849,
+   "kod": 1
   }
  ]
 }
