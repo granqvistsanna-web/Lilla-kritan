@@ -3,7 +3,7 @@
 //   kroppMat(TEX, geo) och konturMat() ger materialen. F.flygpose() / F.markpose(), F.vrid, F.vingar, F.nollst, F.ogon(b, glad, stor), F.mun({ le, oppen, o }).
 //   F.syns(kamera) varje bildruta, efter posen: döljer det i ansiktet som vänder sig bort.
 
-export async function skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeometry, kroppMat, konturMat, bas = '../../meshy-prov/da1-flygodla/' }) {
+export async function skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeometry, kroppMat, konturMat, bas = '../../meshy-prov/da1-flygodla/', ogonSkala = 1 }) {
   // ---- modellen: geometrin i världens mått, huvudet rätat framåt ----
   const gltf = await new GLTFLoader().loadAsync(bas + 'flygodla.glb');
   let kalla; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse(o => o.isMesh && (kalla ??= o));
@@ -107,7 +107,7 @@ export async function skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeo
   const skuggMat = map => new THREE.ShaderMaterial({ uniforms: { map: { value: map } }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5,
     vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform sampler2D map; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vec4 c = texture2D(map, vUv); float k = smoothstep(0.08, 0.4, dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(c.rgb, c.a * k); \n#include <colorspace_fragment>\n }' });
-  const OGONEN = [], OGA_R = [0.055, 0.068], RUTA = 0.16;   // ovalens radier och dekalens sida, i dinons mått (skalas med SK)
+  const OGONEN = [], OGA_R = [0.055 * ogonSkala, 0.068 * ogonSkala], RUTA = 0.16;   // ovalens radier och dekalens sida, i dinons mått (skalas med SK)
   const ogaTex = (() => { const cache = {}; return (b, glad = 0, stor = 1) => {
     const k = b > 0.7 ? 1 : b > 0.3 ? 0.5 : 0.08, nyckel = glad > 0.5 ? 'glad' : stor > 1.05 ? 'stor' : k; if (cache[nyckel]) return cache[nyckel];
     const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), s = N / RUTA;
@@ -117,8 +117,8 @@ export async function skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeo
     if (nyckel === 'stor') { x.translate(N / 2, N / 2); x.scale(1.12, 1.12); x.translate(-N / 2, -N / 2); }   // förvånad: lite större ögon
     x.fillStyle = '#1d1416'; x.beginPath(); x.ellipse(N / 2, N / 2, OGA_R[0] * s, OGA_R[1] * k * s, 0, 0, 2 * Math.PI); x.fill();
     if (k > 0.4) { x.fillStyle = '#fff';
-      x.beginPath(); x.arc(N / 2 + 0.016 * s, N / 2 - 0.024 * k * s, 0.018 * s, 0, 2 * Math.PI); x.fill();
-      x.beginPath(); x.arc(N / 2 - 0.014 * s, N / 2 + 0.022 * k * s, 0.008 * s, 0, 2 * Math.PI); x.fill(); }
+      x.beginPath(); x.arc(N / 2 + 0.016 * ogonSkala * s, N / 2 - 0.024 * ogonSkala * k * s, 0.018 * ogonSkala * s, 0, 2 * Math.PI); x.fill();
+      x.beginPath(); x.arc(N / 2 - 0.014 * ogonSkala * s, N / 2 + 0.022 * ogonSkala * k * s, 0.008 * ogonSkala * s, 0, 2 * Math.PI); x.fill(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return cache[k] = t; }; })();
   function blinka(d, b, glad = 0, stor = 1) { d.material.map = ogaTex(b, glad, stor); }
   const SK = 1 * 0.62;   // flygödlans huvud är litet mot dinons (modellen 1,17 hög, vingarna 1,9)
@@ -147,8 +147,8 @@ export async function skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeo
   // Munnens uttryck (Sanna 20/12: "try animate expressions"): le = hur mycket mungipan (bakre änden, vid kinden) går upp,
   // oppen = munnen öppnas nedåt i mitten (skratt), o = en liten rund mun mitt på strecket (förvånad). Ritas om i canvasen.
   const MUNNAR = [];
-  function ritaMun(m, { le = 0, oppen = 0, o = 0 } = {}) {
-    const { c, sk, NC, tät, R } = m, x = c.getContext('2d'), farg = '#5a2a1a';
+  function ritaMun(m, { le = 0, oppen = 0, o = 0, fran = 0 } = {}) {   // fran: hoppa över så stor del av strecket vid kinden (kortare, mindre leende mun)
+    const { c, sk, NC, R } = m, tät = fran ? m.tät.slice(Math.round(fran * (m.tät.length - 1))) : m.tät, x = c.getContext('2d'), farg = '#5a2a1a';
     x.clearRect(0, 0, NC, NC); x.save(); x.translate(NC / 2, NC / 2); x.scale(sk, -sk);
     const L = tät.length - 1, pt = (i, ned = 0) => { const u = i / L; return [tät[i].x, tät[i].y + le * 0.018 * (1 - u) ** 2 - ned * Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.8]; };
     const ow = 1 - o;
@@ -219,7 +219,7 @@ export async function skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeo
   dekaler([[1100, 462]], rundTex('rgba(90,42,26,0.92)', 0.55), [0.011, 0.008], 'ingen näsborre vid');
 
   const ogon = (b, glad = 0, stor = 1) => OGONEN.forEach(d => blinka(d, b, glad, stor));
-  const mun = ({ le, oppen, o } = {}) => { for (const m of MUNNAR) ritaMun(m, { le, oppen, o }); };
+  const mun = E => { for (const m of MUNNAR) ritaMun(m, E); };
   // ett öga som vänder sig bort från kameran döljs, annars syns en flisa av det i huvudets kant (flygvyn, 20/12)
   function syns(kam) { hel.updateWorldMatrix(true, true); for (const d of OGONEN) {
     const p = d.userData.p.clone().applyMatrix4(BEN.huvud.matrixWorld), n = d.userData.n.clone().transformDirection(BEN.huvud.matrixWorld);

@@ -12,6 +12,14 @@ bash produktion/da2/dinon-och-flygdinon/rendera-grov.sh
 
 Stillbilder i `stills/`, tider och mått, och hela grovfilmen med effekter och musik (`dinon-och-flygdinon-grov.mp4`, går själv genom kön).
 
+**Sannas anteckningar 25/12 kväll (åtgärdade i grovfilmen, samma längd och samma repliker):**
+
+- **0:07–0:20, jättedinon** (*"big dino abrupt goes away"*): hon släcktes mitt i bilden vid 0:15. Nu går hon hela vägen: in till vänster, förbi bakom boet när ägget hoppar ur, och ut till höger med svansen sist. Samma sak 2:24–2:38, där hon förut försvann i klippet till ägget som knackar. Vid varje klipp har hon kommit en bit längre (`JPASS`: referenstid, z, slut, början). Stegen är längre (`jd` 1,25), och farten mäts fortfarande på fötterna.
+- **0:16–0:29, rosa dinon är orolig** (*"more worries look on face"*): oroliga bryn (`ORO_`, ritas av `brynR` som i avsnitt 2), sänkta ögonlock och vänd mun, från att ägget rullar tills hon hittar det bakom svansen.
+- **Flygödlans ansikte i hela filmen** (*"mouth less happy and default and smaller eyes"*, 1:21): kortare och rakare mun (`mf`, `m0`, `m1`) och ögonen 72 % (`oga`). Hon är fortfarande glad med blundande ögon där handlingen kräver det. `flygdino.js` har fått valfria `ogonSkala` och `fran`; utan dem ser hon ut som förut, så Dinolands intro är oförändrat.
+- **2:41–2:46, närbilden på ungen** (*"pink dino move down a bit"*): rosa dinons huvud kapades av överkanten. Hon lutar sig bakåt och böjer sig ner till ungen med tassarna kvar på bokanten, och utsnittet är 1,75 m i stället för 1,34. Tassarna får inte flyttas här: ett steg i den branta backen trycker tårna genom bröstet.
+- **Flygödlans storlek** (24/12): 2,5 m mot rosa dinons 1,6 m, inget ändrat.
+
 Saker i koden som inte syns på bilden men som behövs:
 
 - **Skelettet uppdateras för hand** i `seek` (`skeleton.update()` före `r.render`). Three r160 uppdaterar benen en gång per bildruta i skuggpasset. I backen kastar rosa dinon ingen skugga, och då ritades kroppen med förra bildens ben medan ansiktet satt rätt.
