@@ -1,14 +1,6 @@
 {
- "at": 1798218687,
+ "at": 1798218695,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798218242,
-   "start": 1798218303,
-   "slut": 1798218354,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok/prov/figur",
    "vad": "render",
    "koad": 1798218641,
-   "start": 1798218656
+   "start": 1798218656,
+   "slut": 1798218694,
+   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
