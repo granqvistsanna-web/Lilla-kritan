@@ -1,5 +1,5 @@
 {
- "at": 1798204851,
+ "at": 1798204857,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
-   "koad": 1798204375
+   "koad": 1798204375,
+   "start": 1798204857
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
