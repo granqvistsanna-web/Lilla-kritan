@@ -1,14 +1,6 @@
 {
- "at": 1798217357,
+ "at": 1798217358,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4",
-   "vad": "render",
-   "koad": 1798214686,
-   "start": 1798214686,
-   "slut": 1798214710,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798217341,
-   "start": 1798217341
+   "start": 1798217341,
+   "slut": 1798217358,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
