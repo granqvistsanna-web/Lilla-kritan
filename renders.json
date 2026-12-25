@@ -1,14 +1,6 @@
 {
- "at": 1798217403,
+ "at": 1798217405,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798216767,
-   "start": 1798216767,
-   "slut": 1798216794,
-   "kod": 0
-  },
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/del-intro.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798217388,
-   "start": 1798217388
+   "start": 1798217388,
+   "slut": 1798217404,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
