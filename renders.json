@@ -1,5 +1,5 @@
 {
- "at": 1798217225,
+ "at": 1798217227,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
-   "koad": 1798217225
+   "koad": 1798217225,
+   "start": 1798217225
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
