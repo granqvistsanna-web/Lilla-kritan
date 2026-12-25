@@ -1,5 +1,5 @@
 {
- "at": 1798205021,
+ "at": 1798205428,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
@@ -187,6 +187,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798205020
+  },
+  {
+   "text": "produktion/da2/dinon-sitter-fast",
+   "vad": "förhandsvisning",
+   "koad": 1798205427
   }
  ]
 }
