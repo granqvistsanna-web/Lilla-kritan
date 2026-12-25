@@ -1,5 +1,5 @@
 {
- "at": 1798165253,
+ "at": 1798165423,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798163388,
    "start": 1798163524,
    "slut": 1798164422,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798163425,
-   "start": 1798163922,
-   "slut": 1798164029,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken",
    "vad": "sätter ihop",
    "koad": 1798164786,
-   "start": 1798165252
+   "start": 1798165252,
+   "slut": 1798165423,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
