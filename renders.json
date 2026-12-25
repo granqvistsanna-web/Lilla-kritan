@@ -1,14 +1,6 @@
 {
- "at": 1798182993,
+ "at": 1798182999,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok",
-   "vad": "render",
-   "koad": 1798181745,
-   "start": 1798181745,
-   "slut": 1798181760,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/unge-prov",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "render",
    "koad": 1798182795,
-   "start": 1798182992
+   "start": 1798182992,
+   "slut": 1798182998,
+   "kod": 0
   }
  ]
 }
