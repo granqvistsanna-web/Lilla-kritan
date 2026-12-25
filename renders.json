@@ -1,5 +1,5 @@
 {
- "at": 1798171960,
+ "at": 1798171962,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -141,6 +141,11 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798171566
+  },
+  {
+   "text": "avsnitt/094-frukten-dansar/scener/frukten",
+   "vad": "render",
+   "koad": 1798171960
   }
  ]
 }
