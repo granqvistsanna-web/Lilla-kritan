@@ -28031,8 +28031,9 @@
   "sec": 204,
   "tags": [],
   "note": "bigger tree",
-  "fixed": false,
+  "fixed": true,
   "at": 1798199990075,
-  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)"
+  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)",
+  "fixedAt": 1798202786118
  }
 }
