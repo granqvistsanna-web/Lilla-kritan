@@ -1,14 +1,6 @@
 {
- "at": 1798204561,
+ "at": 1798204574,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798202829,
-   "start": 1798203146,
-   "slut": 1798203321,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
    "vad": "render",
    "koad": 1798204047,
-   "start": 1798204469
+   "start": 1798204469,
+   "slut": 1798204574,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
