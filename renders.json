@@ -1,5 +1,5 @@
 {
- "at": 1798175554,
+ "at": 1798175557,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -152,6 +152,11 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798175553
+  },
+  {
+   "text": "rorelsekoll.mjs",
+   "vad": "render",
+   "koad": 1798175557
   }
  ]
 }
