@@ -27871,5 +27871,15 @@
   "at": 1798182354170,
   "render": "2026-12-25 07:51 (utan röst, ombyggd efter Sannas feedback 25/12: klockan fast uppe till vänster, ljus färg per klockslag med vitt golv, sju klockslag (nya: tre dricka, fem bada), lilla och stora visaren. 23 nya repliker väntar på ja. Ingen har lyssnat på ljudet)",
   "fixedAt": 1798183367388
+ },
+ "1v9rw7za7hmy2xot8f": {
+  "ep": "113-v3",
+  "time": "0:41",
+  "sec": 41,
+  "tags": [],
+  "note": "arm twiches oddly",
+  "fixed": false,
+  "at": 1798199726847,
+  "render": "2026-12-25 09:55 (tio bildförbättringar, den gamla ligger kvar på 113)"
  }
 }
