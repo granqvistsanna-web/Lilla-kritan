@@ -1,14 +1,6 @@
 {
- "at": 1798184545,
+ "at": 1798184911,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
-   "vad": "förhandsvisning",
-   "koad": 1798183016,
-   "start": 1798183016,
-   "slut": 1798183016,
-   "kod": 1
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798184543,
-   "start": 1798184543
+   "start": 1798184543,
+   "slut": 1798184911,
+   "kod": 0
   }
  ]
 }
