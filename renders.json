@@ -1,5 +1,5 @@
 {
- "at": 1798165243,
+ "at": 1798165245,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -166,6 +166,11 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798164943
+  },
+  {
+   "text": "avsnitt/062-sommaren-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1798165243
   }
  ]
 }
