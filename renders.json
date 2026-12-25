@@ -1,5 +1,5 @@
 {
- "at": 1798240144,
+ "at": 1798240157,
  "jobb": [
   {
    "text": "produktion/manager/hel089-gammal-ikvall.sh",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1798240142,
    "start": 1798240142
+  },
+  {
+   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798240157
   }
  ]
 }
