@@ -1,5 +1,5 @@
 {
- "at": 1798240159,
+ "at": 1798240266,
  "jobb": [
   {
    "text": "produktion/manager/hel089-gammal-ikvall.sh",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1798240157,
    "start": 1798240157
+  },
+  {
+   "text": "produktion/da2/intro/rendera.mjs",
+   "vad": "render",
+   "koad": 1798240266
   }
  ]
 }
