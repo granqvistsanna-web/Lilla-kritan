@@ -1,5 +1,5 @@
 {
- "at": 1798169608,
+ "at": 1798169611,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "hor.sh",
    "vad": "render",
-   "koad": 1798169414
+   "koad": 1798169414,
+   "start": 1798169610
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
