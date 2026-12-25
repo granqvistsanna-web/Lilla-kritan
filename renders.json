@@ -1,14 +1,6 @@
 {
- "at": 1798206106,
+ "at": 1798206113,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798203899,
-   "start": 1798204064,
-   "slut": 1798204460,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798204507,
-   "start": 1798205620
+   "start": 1798205620,
+   "slut": 1798206112,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
