@@ -80,6 +80,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Slagens
 ## Reglerna i bygget
 
 - **Älgen bär saken högt** i vänster hand (mot väskan och B:et), armen över ca 38°: lägre ligger armen bakom den runda kroppen och saken hamnar över ansiktet. Sakens plats i handen och i kastet mäts med `fframes/mat-hand.py`, så att saken i luften börjar precis där handen släpper den.
+- **Saken framför magen** (bullen `2x`, `g7`–`g8` och `h2`, boken `5c`): båda klövarna håller, en på var sida. Armens rot ligger på den bruna kroppen bredvid saken, bara klöven ligger på sakens kant (`fram_haller`, `GREPP` i `video.rs`). Lyftet görs med armarnas höjd, så att sak och armar följs åt. I `h2` håller bara vänster, höger vinkar.
 - **Inget går genom något:** saken kastas i en båge över väskans kant och ner bakom framkanten. Bäret far över hornen, inte genom älgen. Filten kastas ut åt höger, bort från väskan. Älgen går in i väskan med ett stopp och en duns (boken), inte in i den.
 - **Närbilder** är raka klipp: på saken (steg d, saken stor och ansiktet i kanten) och på ansiktet (steg f, bullen, tuggan).
 - **Ljud utanför bild** bär letandet: skrammel, en smäll, något som flyger förbi. Varje slinga har sitt eget, och boken har tystnad.
@@ -91,7 +92,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Slagens
 
 ## Status
 
-1. Förhandsvisning 3 (25/12): `film/packa-b-snabb.mp4`, hela filmen utan röst (replikerna som textremsa), på feedbacksidan som `ABC-b4`.
+1. Förhandsvisning 4 (25/12, kväll): `film/packa-b-snabb.mp4`, bullens och bokens grepp omgjort efter Sannas *"polish arm and bulle"* (3:59): förr låg hela armen som en lös stump mitt på bullen. Tuggan är tre bågar i stället för en stor. Tiderna är orörda. Hela filmen utan röst (replikerna som textremsa), på feedbacksidan som `ABC-b4`.
 2. **Väntar på Sanna:** filmen, halmhatten och tecknen till inspelningen.
 3. Malins tagningar när tecknen är godkända (ElevenLabs har krediter igen 28/12 ca 16.07). Sedan mäts tiderna i `SLAG` om mot rösten och textremsan tas bort.
 4. Kvar att välja: en riktig bild av den **öppna väskan** från sidan (nu byggd av den stängda bildens delar, locket blir en slät gräddvit yta). Filten sedd uppifrån och skämtet *"filten får inte plats"* är struket.

@@ -17,7 +17,7 @@ jobb = []      # (namn, tid, bild, vinkel, skala i bild, gissning, kamera)
 for i, (n, v, sk) in SAKER.items():
     jobb.append((f"hand {i}", t0[f"{i}e"] + 0.3, n, v, sk * ES, (960, 450), None))
     jobb.append((f"slapp {i}", t0[f"{i}g"] + (1.9 if i == 3 else 0.6) - 1 / 30, n, v, sk * ES, (950, 430), None))
-jobb.append(("BULL_HAND", t0["g7"] + 1.6, "bulle", 0, .62 * ES * .9, (1500, 560), (960, 480, .9)))
+jobb.append(("BULL_HAND", t0["g7"] + 1.6, "bulle", 0, .62 * ES * .9, (1640, 615), (900, 480, .9)))
 d = tempfile.mkdtemp(prefix="mat-")
 subprocess.run(["cargo", "run", "--release", "-q", "--", "frame", ",".join(f"{j[1]:.4f}s" for j in jobb), "-o", d], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 filer = sorted(os.listdir(d), key=lambda f: float(f[:-5]))

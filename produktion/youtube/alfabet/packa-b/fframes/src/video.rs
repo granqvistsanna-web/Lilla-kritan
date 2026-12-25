@@ -57,7 +57,7 @@ const BX: f64 = 1400.;                    // bänkens mitt
 const SITS: f64 = 345.;                   // sitsens ovankant i bänkens bild
 const ALG_BANK: f64 = 1660.;              // där älgen sitter
 const PA_BANK: [f64; 3] = [1050., 1195., 1340.];   // bananen, blåbären och boken på bänken
-const BULL_HAND: [f64; 2] = [1590., 556.];         // bullens mitt i den sittande älgens hand (mätt, mat-hand.py)
+const BULL_HAND: [f64; 2] = [1649., 571.];         // bullens mitt i den sittande älgens hand (mätt, mat-hand.py)
 // eken är stor (Sanna 2026-12-25: "bigger tree"): kronan går ur bild upptill och älgen kommer fram under den. Stammen står i luckan
 // mellan väskan och bänken, så att den syns när älgen har satt sig. Bänken ritas i det öppna till höger, med bara himmel bakom
 const EK: [f64; 2] = [1400., 1529.];               // ekens bild
@@ -78,10 +78,10 @@ const fn sak(fil: &'static str, w: f64, h: f64, grepp: (f64, f64), grepp_fram: (
 // greppet nere på saken, så att den reser sig ur handen och inte täcker ansiktet. Bullen och boken kan också hållas framför magen
 // och lyftas mot munnen (grepp_fram, mun): bullen när älgen luktar på den och äter, boken när älgen läser
 const BANAN: SakTal = sak("banan.png", 420., 389., (48., 266.), (48., 266.), 0.7, None, &[]);
-const BULLE: SakTal = sak("bulle.png", 420., 415., (210., 385.), (210., 235.), 0.62, Some((210., 40.)), &[[210., 10., 125.]]);
+const BULLE: SakTal = sak("bulle.png", 420., 415., (210., 385.), (15., 255.), 0.62, None, &[[212., 42., 82.], [140., 28., 72.], [284., 28., 72.]]);      // tuggan: tre bågar bredvid varandra, mitten först
 const FILT: SakTal = sak("filt.png", 700., 283., (520., 262.), (520., 262.), 0.6, None, &[]);
 const BLABAR: SakTal = sak("blabar.png", 420., 374., (210., 345.), (210., 345.), 0.62, None, &[]);
-const BOK: SakTal = sak("bok.png", 420., 381., (150., 350.), (210., 345.), 0.66, Some((210., 255.)), &[]);
+const BOK: SakTal = sak("bok.png", 420., 381., (150., 350.), (27., 358.), 0.66, None, &[]);
 /// slinga 1–5 i ordning. Filten (3) är den som får stanna hemma
 const TING: [Ting; 5] = [
     Ting { bild: "banan", wh: [420., 389.], ord: "banan", tal: &BANAN, v: -50., ut: 1., hand: [987., 438.], slapp: [965., 432.] },
@@ -253,11 +253,18 @@ fn haller(fp: Fp, h: f64, k: f64, v: f64) -> Fp {
     p.bas.hall[0] = 1.; p.sak_lager = 2.; p.sak_v = v;
     (f, p)
 }
-/// saken framför magen i vänster hand, lyft mot munnen (mun 0–1): greppet och armen som i ata_del
-fn fram_haller((f, mut p): Fp, mun: f64) -> Fp {
-    p.sak_grepp = 1.; p.sak_mun = mun;
+/// Greppet framför magen: armens vinkel och hur långt in axeln flyttas. Armens rot ligger på den bruna kroppen vid sidan av saken, så att
+/// den växer ihop med kroppen, och bara klöven ligger på sakens kant (Sanna 2026-12-25: "polish arm and bulle"; förr låg hela armen på bullen)
+const GREPP: [f64; 2] = [-135., 58.];
+/// armarnas höjd (arm_y) med saken framför magen, och med den lyft till munnen (bullen) eller ansiktet (boken)
+const BULLE_Y: [f64; 2] = [80., 35.];
+const BOK_Y: [f64; 2] = [140., -30.];
+/// saken framför magen, lyft från y[0] till y[1] (upp 0–1). tva: båda klövarna håller, en på var sida. Annars bara vänster (höger vinkar)
+fn fram_haller((f, mut p): Fp, y: [f64; 2], upp: f64, tva: bool) -> Fp {
+    p.sak_grepp = 1.;
     let b = &mut p.bas;
-    b.hall[0] = 1.; b.fram[0] = 1.; b.hand = 1.; b.klapp = FRAM[1]; b.armar[0] = FRAM[0] - 10. * mun; b.arm_y = FRAM[2];
+    b.hall[0] = 1.; b.hand = 1.; b.klapp = GREPP[1]; b.arm_y = mix(y[0], y[1], upp);
+    for i in 0..if tva { 2 } else { 1 } { b.fram[i] = 1.; b.armar[i] = GREPP[0] - f.armar[i]; }
     (f, p)
 }
 /// springer x0 → x1 på d s. hall: saken högt i vänster hand, i den vinkeln (armarna pendlar då inte)
@@ -300,10 +307,10 @@ fn algen(t: f64) -> Option<Alg> {
             // boken: älgen läser, med boken framför ansiktet, och går rakt in i väskan. Då tittar den upp och backar ett steg
             (b'c', 5) => {
                 const STOT: f64 = 1150.;
-                if s < 3.9 { let g = gang(s, UTE_H, STOT, 3.9, 0., 0.25, 112.5, 1.); let (f, mut p) = g.3; p.bas.gang = 0.; (g.0, fram_haller((blinka(f, t), p), 1.), sak) }
+                if s < 3.9 { let g = gang(s, UTE_H, STOT, 3.9, 0., 0.25, 112.5, 1.); let (f, mut p) = g.3; p.bas.gang = 0.; (g.0, fram_haller((blinka(f, t), p), BOK_Y, 1., true), sak) }
                 else { let (f, mut p) = min(min(star_fp(-0.25 * (1. - e(s, 4.9, 5.4)), [-9. * (1. - e(s, 4.9, 5.4)), 2.], t), "overraskad", stund(s, 3.9, 5.0, 0.12)), "jatteglad", e(s, 5.0, 5.3));
                        p.bas.strack -= 0.05 * puls(s, 3.9, 4.25); p.bas.luta += 5. * puls(s, 3.9, 4.4);
-                       (mix(STOT, HEMMA, e(s, 4.2, 5.0)), fram_haller((f, p), 1. - e(s, 3.95, 4.35)), sak) }
+                       (mix(STOT, HEMMA, e(s, 4.2, 5.0)), fram_haller((f, p), BOK_Y, 1. - e(s, 3.95, 4.35), true), sak) }
             }
             // in med saken högt: bromsar med kroppen bakåt och gungar till
             (b'c', _) => if s < 1.7 { let (x, (f, mut p)) = springer(s, UTE_V, HEMMA, 1.7, 0.45, Some(tg.v), t);      // alltid in från vänster
@@ -315,7 +322,7 @@ fn algen(t: f64) -> Option<Alg> {
                 let fp = min(star_fp(0., [-3., 7. * e(s, 0.2, 0.6) * (1. - e(s, 2.4, 2.7))], t), "jatteglad", stund(s, 0.9, 1.6, 0.15) + e(s, 3.3, 3.6));
                 let (f, mut p) = min(gasp_fp(fp, [0.85 * gap, 0.]), "overraskad", stund(s, 2.45, 3.3, 0.12));
                 p.bas.strack += 0.03 * stund(s, 0.9, 1.5, 0.2) - 0.04 * puls(s, 2.4, 2.75); fniss(&mut p, s, stund(s, 3.4, 4.6, 0.2));
-                (HEMMA, fram_haller((f, p), upp), sak)
+                (HEMMA, fram_haller((f, p), BULLE_Y, upp, true), sak)
             }
             // filten far av: armen upp, jätteglad, och filten landar i handen
             (b'x', 3) => { if s < REV { return None; }
@@ -378,18 +385,19 @@ fn algen(t: f64) -> Option<Alg> {
             "g6" => (ALG_BANK, { let (mut f, p) = sitter(9., t); f.titt = [-13., 3.]; (f, p) }),
             // bullen hoppar ur väskan och landar i handen framför magen
             "g7" => (ALG_BANK, { let (mut f, mut p) = sitter(9., t); f.titt = [-12., mix(3., -3., puls(s, 0.3, 1.2))];
-                let k = e(s, 0.5, 0.95);      // handen fram framför magen innan bullen landar i den
-                if k > 0. && s < 1.2 { let b = &mut p.bas; b.fram[0] = 1.; b.hand = 1.; b.klapp = FRAM[1] * k; b.armar[0] = mix(b.armar[0], FRAM[0], k); b.arm_y = FRAM[2] * k; }
+                let k = e(s, 0.4, 1.0);      // armarna fram framför magen innan bullen landar mellan klövarna. Hel rot medan de är utanför kroppen, sedan den tonade
+                if k > 0. && s < 1.2 { let b = &mut p.bas; b.hand = if k < 0.6 { 0. } else { 1. }; b.klapp = GREPP[1] * k; b.arm_y = mix(-20., BULLE_Y[0], k);
+                    for i in 0..2 { b.fram[i] = 1.; b.armar[i] = mix(b.armar[i], GREPP[0] - f.armar[i], k); } }
                 min((f, p), "jatteglad", e(s, 1.2, 1.5)) }),
             // en tugga: ansiktet och handen ur ata_del, på den sittande älgen
             "g8" => (ALG_BANK, { let ((f, a), (_, p)) = (ata_del(s, 0.), sitter(9., t));
-                let (f, mut p) = fram_haller((f, p), a.sak_mun); p.sak_bett = a.sak_bett; p.bas.strack += a.bas.strack; (f, p) }),
+                let (f, mut p) = fram_haller((f, p), BULLE_Y, a.sak_mun, true); p.sak_bett = 3. * a.sak_bett; p.bas.strack += a.bas.strack; (f, p) }),
             "h2" => (ALG_BANK, vinka(sitter(9., t), s - 0.5, stund(s, 0.5, 5.9, 0.4))),
             _ => (if ute(t) { ALG_BORTA } else { HEMMA }, star_fp(0., [0., 0.], t)),
         };
         // bullen i handen från att den landar (g7) till slutet
         let bulle = (t >= t0("g7") + 1.2).then_some(&BULLE);
-        let fp = if bulle.is_some() && sl.id != "g8" { let (f, mut p) = fram_haller(fp, 0.); p.sak_bett = if t > t0("g8") { 1. } else { 0. }; (f, p) } else { fp };
+        let fp = if bulle.is_some() && sl.id != "g8" { let (f, mut p) = fram_haller(fp, BULLE_Y, 0., sl.id == "g7"); p.sak_bett = if t > t0("g8") { 3. } else { 0. }; (f, p) } else { fp };
         (x, fp, bulle)
     };
     let (f, p) = fp;
