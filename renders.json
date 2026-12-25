@@ -1,5 +1,5 @@
 {
- "at": 1798173504,
+ "at": 1798173505,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "kontrollsv.sh",
    "vad": "kontroll",
-   "koad": 1798173445
+   "koad": 1798173445,
+   "start": 1798173505
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
