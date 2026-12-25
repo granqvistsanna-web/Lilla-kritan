@@ -1,14 +1,6 @@
 {
- "at": 1798217703,
+ "at": 1798217717,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798217388,
-   "start": 1798217403,
-   "slut": 1798217418,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798217627,
-   "start": 1798217702
+   "start": 1798217702,
+   "slut": 1798217717,
+   "kod": 137
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -142,6 +136,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798217676
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798217717
   }
  ]
 }
