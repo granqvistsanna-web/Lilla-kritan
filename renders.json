@@ -1,14 +1,6 @@
 {
- "at": 1798169771,
+ "at": 1798169912,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798168253,
-   "start": 1798168658,
-   "slut": 1798168665,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798169555,
-   "start": 1798169736
+   "start": 1798169736,
+   "slut": 1798169911,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
