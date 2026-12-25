@@ -21,6 +21,8 @@ fn plopp(t: f64) -> f64 { if t <= 0. { 0. } else { 1. - (-t * 9.).exp() * (2. * 
 pub static RAV: LazyLock<Rigg> = LazyLock::new(|| kritan::v2::rigg("raven-rut").expect("räven"));
 pub static KANIN: LazyLock<Rigg> = LazyLock::new(Rigg::kanel_sidan);
 
+/// tydligt ledsen (Sanna 2026-12-25: "be more clearly sad"): rak nedåtböjd mun, branta bryn, halvslutna ögon som tittar ner
+fn mycket_ledsen(r: &Rigg) -> Ansikte { let mut f = r.uttryck("ledsen"); f.le = -1.15; f.le_bred = 1.; f.bryn_v = 42.; f.bryn_y = [-2., -2.]; f.titt = [3., 9.]; f.lock = [0.18, 0.18]; f }
 #[derive(Clone)]
 pub struct Fig { pub rav: bool, pub f: Ansikte, pub p: Pose, pub x: f64, pub y: f64 }
 fn rigg(rav: bool) -> &'static Rigg { if rav { &RAV } else { &KANIN } }
@@ -28,7 +30,7 @@ impl Fig {
     /// uttrycken [(från s, namn)], varje byte tar 0,15 s
     fn ny(rav: bool, s: f64, x: f64, l: &[(f64, &str)]) -> Self {
         let r = rigg(rav);
-        let u = |n: &str| if rav { r.uttryck(n) } else { kritan::kanel::ny_uttryck(r, n) };
+        let u = |n: &str| if n == "ledsen+" { mycket_ledsen(r) } else if rav { r.uttryck(n) } else { kritan::kanel::ny_uttryck(r, n) };
         let f = l.iter().skip(1).fold(u(l[0].1), |f, (a, n)| { let k = e(s, *a, a + 0.15); if k <= 0. { f } else if k >= 1. { u(n) } else { r.blanda(&f, &u(n), k) } });
         let f = r.blinka(&f, s + if rav { 0. } else { 1.3 });
         let p = liv(&f, &r.pose0(), s + if rav { 0. } else { 0.9 });
@@ -80,10 +82,10 @@ fn gar_stannar(s: f64) -> Scen {
     let mut rav = Fig::ny(true, s, 420., &[(0., "glad"), (5.2, "nyfiken"), (8.2, "glad")]);
     if s < 5.6 { rav.gar(s, 0.3, 4.5, 420., 1540., (0.4, 0.45), 1.); } else { rav.gar(s, 5.8, 2.0, 1540., 1215., (0.4, 0.4), 1.); }
     rav.p.rikt -= 0.7 * stund(s, 5.0, 6.2, 0.3) * (1. - rav.p.gang);
-    // kaninen stannar tvärt: 0,16 s, sedan gungar kroppen och öronen efter
-    let mut kan = Fig::ny(false, s, -60., &[(0., "glad"), (3.7, "fnissig"), (5.6, "glad")]);
-    kan.gar(s, 0.3, 3.1, -60., 700., (0.4, 0.16), 1.);
-    let d = darr(s - 3.3, 1.5, 1.4);
+    // kaninen stannar tvärt: 0,27 s, sedan gungar kroppen och öronen efter
+    let mut kan = Fig::ny(false, s, -170., &[(0., "glad"), (3.7, "fnissig"), (5.6, "glad")]);
+    kan.gar(s, 0.3, 3.1, -170., 590., (0.4, 0.27), 1.);
+    let d = darr(s - 3.35, 1.5, 1.4);
     kan.p.boj += 5. * d; kan.p.oron = [kan.p.oron[0] - 12. * d, kan.p.oron[1] + 12. * d];
     kan.p.rikt += 0.5 * stund(s, 5.6, 8.6, 0.3);
     Scen { rav, kan, s: Saker::default() }
@@ -106,14 +108,15 @@ fn kistan(s: f64) -> Scen {
     let (f, p) = KANIN.skaka_huvud(&kan.f, &kan.p, s - 6.5, 2., 2.); kan.f = f; kan.p = p;
     rav.skratt(s, 7.7, 9.4); kan.skratt(s, 8.7, 9.6);
     let studs = 0.035 * darr(s - 1.7, 2.2, 0.8) + 0.06 * (darr(s - 5.62, 3., 0.5)).abs();
-    Scen { rav, kan, s: Saker { lock: kl(0., 1.05, upp * (1. - ner) + studs), mossa: Some(Mossa { m: [960., 830.], w: 250., v: 0., ora: [0.; 2] }), ..Default::default() } }
+    Scen { rav, kan, s: Saker { lock: kl(0., 1.05, upp * (1. - ner) + studs), mossa: Some(Mossa { m: [960., 797.], w: 250., v: 0., ora: [0.; 2] }), ..Default::default() } }
 }
 
 // ---- 3 tar på / tar av ----
-const PA: P2 = [560., 490.];
+const PA: P2 = [560., 504.];
+const HOPP: f64 = 7.2; const TAG: f64 = 7.32;
 fn mossan(s: f64) -> Scen {
     let (lyft, ner, upp) = (e(s, 0.7, 1.6), e(s, 1.7, 2.15), e(s, 3.5, 3.9));
-    let mut rav = Fig::ny(true, s, PA[0], &[(0., "nyfiken"), (3.6, "glad"), (4.1, "jatteglad"), (5.2, "glad"), (7.6, "forvanad"), (9.8, "fnissig")]);
+    let mut rav = Fig::ny(true, s, PA[0], &[(0., "nyfiken"), (3.6, "glad"), (4.1, "jatteglad"), (5.2, "glad"), (7.45, "forvanad"), (9.8, "fnissig")]);
     let slapp = 1. - e(s, 0.7, 1.05);
     rav = rav.at(slapp, slapp);
     let armupp = e(s, 0.8, 1.3) * (1. - e(s, 4.0, 4.5));
@@ -121,29 +124,33 @@ fn mossan(s: f64) -> Scen {
     rav.p.strack += 0.04 * stund(s, 0.9, 1.8, 0.3) - 0.04 * stund(s, 1.95, 2.6, 0.2) + 0.03 * stund(s, 3.5, 4.1, 0.2);
     rav.p.luta += 2.5 * sv(0.8, s) * stund(s, 2.4, 3.5, 0.3);   // ser ingenting: vaggar lite
     // öronen viks ut när mössan kommer ner och reser sig när den lyfts av
-    let av = s - 7.55;
-    let vik = e(s, 1.6, 1.95) * (1. - plopp(av));
+    let av = s - TAG - 0.1;
+    let vik = e(s, 1.6, 1.95) * (1. - e(av, 0., 0.3)) - 0.25 * darr(av - 0.25, 1.6, 1.);
     rav.p.oron = [rav.p.oron[0] + 62. * vik, rav.p.oron[1] + 62. * vik];
-    if s > 2.1 && s < 7.5 { rav.p.ovrigt.insert("utanOron".into(), 1.into()); }
-    // kaninen kommer, tar ett litet hopp, tar tag i kanten och tar med sig mössan ner
-    let mut kan = Fig::ny(false, s, 1560., &[(0., "nyfiken"), (7.5, "fnissig")]);
-    if s < 7.0 { kan.gar(s, 5.3, 1.4, 1560., 1090., (0.35, 0.3), 1.); } else { kan.gar(s, 7.9, 1.3, 1090., 1290., (0.3, 0.3), 0.); }
-    let grepp = e(s, 6.65, 7.0);
-    kan.p.rikt = mix(kan.p.rikt, -1., grepp); kan.p.bada = grepp;
-    kan.p.armar = [40. * stund(s, 6.8, 7.9, 0.3); 2];
-    kan.hopp(s, 7.1, 0.7, 95.);
+    if s > 2.1 && s < TAG + 0.08 { rav.p.ovrigt.insert("utanOron".into(), 1.into()); }
+    // kaninen kommer, hoppar bakåt med tassen i mössans kant (TAG = när tassen når dit) och tar ner mössan framför sig
+    let kanin = |s: f64| { let mut k = Fig::ny(false, s, 1620., &[(0., "nyfiken"), (7.4, "fnissig")]);
+        k.gar(s, 5.2, 1.5, 1620., 1060., (0.35, 0.3), 1.);
+        k.hopp(s, HOPP, 0.8, 180.); k.x += 300. * e(s, HOPP + 0.08, HOPP + 0.95);
+        k };
+    let mut kan = kanin(s);
+    let (vand, fram) = (e(s, 6.6, 6.95), e(s, 8.0, 8.5));
+    kan.p.rikt = mix(kan.p.rikt, -1., vand); kan.p.bada = fram;
+    kan.p.armar[0] += 55. * vand * (1. - fram);
     kan.skratt(s, 9.4, 11.);
-    // mössan: ur tassen, i en båge upp över huvudet, ner över ögonen, upp till pannan, av i en båge till kaninens tassar
-    let b = |a: P2, c: P2, k: f64, h: f64| { let p = mix2(a, c, k); [p[0], p[1] - h * 4. * k * (1. - k)] };
-    let mut m = b([PA[0] + 350., 730.], [PA[0], 330.], lyft, 40.);
-    m[1] = mix(m[1], 572., ner); m[1] = mix(m[1], PA[1], upp) + 14. * darr(s - 3.9, 2.2, 0.6);
-    let tag = kl(0., 1., (s - 7.4) / 0.95); let tk = mjuk(tag);
-    let hem = [kan.x - 365., 720.];
-    let q = b(m, hem, tk, 60.);
-    let m = [q[0] - rav.p.luta * 6. * (1. - tk) * -1. * 0.5, q[1] - 175. * e(tag, 0., 0.35) * (1. - e(tag, 0.45, 1.))];
-    let w = mix(mix(330., 430., lyft), 330., tk);
-    let ora = [plopp(s - 4.0), plopp(s - 4.45)].map(|o| o * (1. - e(s, 7.3, 7.45)));
-    Scen { s: Saker { mossa: Some(Mossa { m, w, v: mix(mix(8., 0., lyft) + 0.6 * rav.p.luta * ner * (1. - tk), -8., tk), ora }), ..Default::default() }, rav, kan }
+    // mössan: ur tassen, i en båge upp över huvudet, ner över ögonen, upp till pannan; sedan följer den kaninens tass
+    let p = mix2([PA[0] + 350., 730.], [PA[0], 330.], lyft);
+    let mut m = [p[0], p[1] - 160. * lyft * (1. - lyft)];
+    m[1] = mix(m[1], 562., ner); m[1] = mix(m[1], PA[1], upp) + 14. * darr(s - 3.9, 2.2, 0.6);
+    let pa_tass = |s: f64| { let k = kanin(s); [k.x, MARK + K * k.p.lyft] };
+    let (lutar, h) = (rav.f.luta + rav.p.luta, MARK - m[1]);   // på huvudet lutar och sträcker den sig med räven
+    let m = if s < TAG { [m[0] + ner * h * lutar.to_radians().sin(), m[1] - ner * h * (rav.f.strack + rav.p.strack - 1.)] } else {
+        let (a, b) = (pa_tass(TAG), pa_tass(s)); let sv = e(s, TAG, TAG + 0.25) * (1. - e(s, 7.7, 8.2));
+        mix2([b[0] + PA[0] - a[0] + 78. * e(s, TAG, 7.75), b[1] + PA[1] - a[1] + 6. * sv], [kan.x - 365., 720. + K * kan.p.lyft], fram) };
+    let tk = e(s, TAG, 8.3);
+    let w = mix(mix(330., 392., lyft), 330., tk);
+    let ora = [plopp(s - 4.0), plopp(s - 4.45)].map(|o| o * (1. - e(s, TAG, TAG + 0.08)));
+    Scen { s: Saker { mossa: Some(Mossa { m, w, v: mix(mix(8., 0., lyft) + lutar * ner * (1. - tk), -8., tk), ora }), ..Default::default() }, rav, kan }
 }
 
 // ---- 4 drar / stoppar ----
@@ -192,10 +199,10 @@ fn bygger(s: f64) -> Scen {
         rav.p.luta += 1.5 * ner * (1. - e(s, 2., 2.2)); rav.p.strack += 0.03 * (1. - ner);
         b2 = [rav.x + 390., mix(M2[1] - 34. + rav.p.lyft * 0.6, M2[1], ner)]; tri = None;
     } else {
-        rav.gar(s, BYGG_KLIPP + 0.1, 1.3, 270., 520., (0.35, 0.35), 0.);
+        rav.gar(s, BYGG_KLIPP + 0.1, 1.3, 285., 538., (0.35, 0.35), 0.);
         let (ner, sl) = (e(s, 4.1, 4.4), e(s, 4.5, 4.9));
         rav.p.armar[1] = 92. * (1. - sl); rav.p.strack += 0.03 * (1. - sl); rav.p.luta += 3. * (1. - sl);
-        b2 = M2; tri = Some([rav.x + 440., mix(TRE[1] - 30. + rav.p.lyft * 0.6, TRE[1], ner)]);
+        b2 = M2; tri = Some([rav.x + 422., mix(TRE[1] - 16. + rav.p.lyft * 0.6, TRE[1], ner)]);
         rav.skratt(s, 4.9, 6.);
     }
     let kan = Fig::ny(false, s, 1500., &[(0., "nyfiken")]).at(-1., 0.);
@@ -216,7 +223,7 @@ fn raset(s: f64) -> [Kloss; 3] {
     let g = kl(0., 1., (s - 3.32) / 0.62); let st = kl(0., 1., (s - 3.94) / 0.25);
     let bx = TX - skjut;
     let mut t = [bx - 390. * g - 24. * mjuk(st), 0.]; let tv = -120. * mjuk(g);
-    let luft = mix(TRE[1], golv_tre(-120.), g * g) - 18. * (PI * st).sin();
+    let luft = mix(TRE[1], golv_tre(-120.), g * g) - 280. * g * (1. - g) - 18. * (PI * st).sin();
     t[1] = luft.min(golv_tre(tv));
     [Kloss { m: M1, v: 0. }, Kloss { m, v: -90. * v }, Kloss { m: t, v: tv - 2.5 * stund(s, 1.9, 3.3, 0.3) }]
 }
@@ -226,8 +233,9 @@ pub const FYR_HORN: [P2; 4] = [[-97., -97.], [97., -97.], [97., 97.], [-97., 97.
 pub fn horn(k: Kloss, h: &[P2]) -> Vec<P2> { let (s, c) = k.v.to_radians().sin_cos(); h.iter().map(|[x, y]| [k.m[0] + x * c - y * s, k.m[1] + x * s + y * c]).collect() }
 fn golv_tre(v: f64) -> f64 { MARK - 8. - horn(Kloss { m: [0., 0.], v }, &TRE_HORN).iter().map(|p| p[1]).fold(f64::MIN, f64::max) }
 fn river(s: f64) -> Scen {
-    let mut rav = Fig::ny(true, s, 90., &[(0., "glad"), (2.2, "forvanad"), (4.2, "ledsen")]).at(0.8, 0.);
-    rav.p.oron = rav.p.oron.map(|o| o - 14. * e(s, 4.2, 4.4));
+    let mut rav = Fig::ny(true, s, 30., &[(0., "glad"), (2.2, "forvanad"), (4.2, "ledsen+")]).at(0.8, 0.);
+    let sjunk = e(s, 4.2, 4.8);   // sjunker ihop: öronen slokar, armarna hänger
+    rav.p.oron = rav.p.oron.map(|o| o - 8. * sjunk); rav.p.strack -= 0.05 * sjunk; rav.p.bred += 0.03 * sjunk; rav.p.armar = rav.p.armar.map(|a| a - 14. * sjunk); rav.p.rikt = mix(0.8, 0.5, sjunk);
     rav.p.nick[0] += 0.5 * e(s, 4.3, 4.8);
     let mut kan = Fig::ny(false, s, 0., &[(0., "glad"), (1.9, "fnissig"), (3.6, "skrattar")]);
     let grepp = e(s, 1.3, 1.6) * (1. - e(s, 3.7, 4.1));
@@ -239,9 +247,10 @@ fn river(s: f64) -> Scen {
     Scen { rav, kan, s: Saker { klossar: raset(s).into(), ..Default::default() } }
 }
 fn ger(s: f64) -> Scen {
-    let mut rav = Fig::ny(true, s, 560., &[(0., "ledsen"), (1.3, "glad"), (2.2, "skrattar")]);
+    let mut rav = Fig::ny(true, s, 560., &[(0., "ledsen+"), (1.3, "glad"), (2.2, "skrattar")]);
     let tar = e(s, 1.3, 1.6) * (1. - 0.);
-    rav = rav.at(mix(0.6, 1., tar), tar); rav.p.oron = rav.p.oron.map(|o| o - 14. * (1. - e(s, 1.3, 1.45)));
+    rav = rav.at(mix(0.5, 1., tar), tar); let sjunk = 1. - e(s, 1.3, 1.75);
+    rav.p.oron = rav.p.oron.map(|o| o - 8. * sjunk); rav.p.strack -= 0.05 * sjunk; rav.p.bred += 0.03 * sjunk; rav.p.armar = rav.p.armar.map(|a| a - 14. * sjunk);
     let mut kan = Fig::ny(false, s, 0., &[(0., "glad"), (2.3, "skrattar")]).at(-1., 1. - e(s, 1.8, 2.1));
     kan.gar(s, 0., 1.1, 1470., 1248., (0.1, 0.35), 0.);
     let t = [mix(kan.x - 358., 890., e(s, 1.1, 1.3)), 668. + 0.6 * kan.p.lyft * (1. - tar)];
@@ -256,14 +265,14 @@ fn sover(s: f64) -> Scen {
     let mut rav = Fig::ny(true, s, SOVX, &[(0., "glad"), (0.4, "gapar"), (1.5, "somnig"), (2.2, "sover"), (7.3, "neutral"), (8.1, "glad"), (8.6, "jatteglad")]);
     rav.y = SOVY;
     // ner i en hög, sovbilden tar över när räven är som plattast; upp samma väg
-    let platt = e(s, 1.9, SOV[0]) * (1. - plopp(s - SOV[1]).min(1.02));
+    let platt = e(s, 1.9, SOV[0]) * (1. - e(s, SOV[1], SOV[1] + 0.5) - 0.12 * darr(s - SOV[1] - 0.45, 1.8, 0.9));
     rav.p.strack -= 0.34 * platt; rav.p.bred += 0.16 * platt;
-    rav.p.oron = [rav.p.oron[0] + 30. * platt, rav.p.oron[1] + 30. * platt];
+    rav.p.oron = [rav.p.oron[0] + 12. * platt, rav.p.oron[1] + 12. * platt];
     let gasp = stund(s, 0.4, 1.5, 0.3); rav.p.upp += 0.5 * gasp; rav.p.strack += 0.03 * gasp;
     if s > SOV[1] { let ett = 1. - e(s, 7.65, 7.75); rav.f.lock = [rav.f.lock[0].max(0.), rav.f.lock[1].max(ett)]; }   // först ett öga, sedan båda
     rav.hopp(s, 8.6, 0.55, 45.);
     let mut kan = Fig::ny(false, s, 0., &[(0., "glad"), (6.1, "nyfiken"), (7.6, "glad"), (8.6, "fnissig")]);
-    kan.gar(s, 4.3, 1.7, 2060., 1500., (0.3, 0.35), 1.);
+    kan.gar(s, 4.3, 1.7, 2330., 1500., (0.3, 0.35), 1.);
     if s > 6. { kan.p.rikt = mix(0., -0.8, e(s, 6., 6.3)); kan.p.luta -= 3. * stund(s, 6.3, 7.3, 0.3); kan.p.strack += 0.03 * stund(s, 6.6, 6.9, 0.12); }
     let and = 0.018 * sv(0.32, s - SOV[0]);
     let in_ = 0.10 * (1. - plopp(s - SOV[0])); let ut = 0.08 * e(s, 7.0, SOV[1]);
@@ -272,7 +281,7 @@ fn sover(s: f64) -> Scen {
 
 /// klippen: ordet, längden, kameran [mitten x, y, zoom]
 pub const KLIPP: [(&str, f64, [f64; 3]); 8] = [("1 går / stannar", 9., [800., 560., 0.86]), ("2 öppnar / stänger", 9.8, [950., 560., 1.05]), ("3 tar på / tar av", 11.2, [900., 520., 0.98]),
-    ("4 drar / stoppar", 10., [830., 560., 0.86]), ("5 bygger", 6., [960., 590., 1.]), ("6 river", 6.8, [790., 580., 0.92]), ("7 vännerna", 4.4, [900., 560., 1.05]), ("8 somnar / vaknar", 10., [980., 580., 0.98])];
+    ("4 drar / stoppar", 10., [830., 560., 0.86]), ("5 bygger", 6., [960., 590., 1.]), ("6 river", 6.8, [760., 580., 0.88]), ("7 vännerna", 4.4, [900., 560., 1.05]), ("8 somnar / vaknar", 10., [980., 580., 0.98])];
 pub fn klipp(t: f64) -> (usize, f64) { let mut a = 0.; for (i, k) in KLIPP.iter().enumerate() { if t < a + k.1 { return (i, t - a); } a += k.1; } (KLIPP.len() - 1, KLIPP[KLIPP.len() - 1].1 - 1e-3) }
 pub fn scen(n: usize, s: f64) -> Scen { [gar_stannar, kistan, mossan, vagnen, bygger, river, ger, sover][n](s) }
 

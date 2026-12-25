@@ -6,7 +6,7 @@ En stickad vintermössa i julgrön (`#2F7D46`) sedd rakt framifrån: låg rund k
 
 **Urklippet:** `cut/mossa-oronhal.png` (934 × 910), kant 9 px. Hålen i urklippets pixlar: vänster x 152–307, höger x 629–783, båda y 305–486 (snedställda ovaler). Hålen är gjorda genomskinliga i efterhand (de ljusa hålytorna, fyllda och vidgade 2 px, mjukad kant), den mörkgröna kanten runt dem är kvar.
 
-Används i: 117 Räven och kaninen gör tvärtom (på räven, öronen kommer upp ur hålen). I 039 ersattes den av pannbandet (Sanna 2026-11-17: förenkla).
+Används i: 117 Räven och kaninen gör tvärtom (på räven, öronen kommer upp ur hålen; `cut/mossa-oronhal-rund.png`, lägre och med rundad kant, ur `avsnitt/117-raven-och-kaninen-gor-tvartom/grepp/runda-mossan.py`). I 039 ersattes den av pannbandet (Sanna 2026-11-17: förenkla).
 
 **Bild (2026-11-17, Google Flow, Nano Banana 2.1, 0 krediter, 1:1, bild 1 = `assets/rekvisita/mossan/cut/mossan.png`, bild 2 = `assets/rekvisita/stovlar-gula/cut/stovlar-gula.png`, bild 3 = `assets/karaktarer/kaninen-kanel/premium/kanel-body.png`):** fyra tagningar i `assets/rekvisita/mossa-oronhal/original/mossa-oronhal-1…4.jpeg`, sida vid sida i `original/jamforelse.jpg`. Vald nr 2 (Claudes val, Sanna: "Take your picks"). Kopierad till `assets/rekvisita/mossa-oronhal/mossa-oronhal.jpeg`, urklippt med `verktyg/egen_kant.py` och kanten tunnad till ca 1 % med `verktyg/tunn_kant.py`. Det tjocka klippet ligger kvar i `original/` (`*-cut-tjock-kant.png`).
 

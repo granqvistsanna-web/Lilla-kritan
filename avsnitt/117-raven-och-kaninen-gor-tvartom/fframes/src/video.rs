@@ -39,18 +39,18 @@ fn figur<'a>(ctx: C<'_, 'a, '_>, q: &Fig, folj: &kanel::Ny, k: Tz, fram: bool) -
 }
 
 const MOSSINNE: &str = "#1d5230";
-/// Mössan i egna px (934 × 910): hålens mörka insida, mössan, och öronen som kommer upp ur hålen (klippta mot hålets nedre kant)
+/// Mössan i egna px (934 × 704): hålens mörka insida, mössan, och öronen som kommer upp ur hålen (klippta mot hålets nedre kant)
 fn mossa<'a>(ctx: C<'_, 'a, '_>, m: &Mossa, k: Tz) -> S<'a> {
     let s = m.w / 934.;
-    let hal = [(229., 396., 1., 362., 275., "rut-ear-l.png"), (706., 396., -1., 654., 275., "rut-ear-r.png")];
-    let inne: Vec<S<'a>> = hal.iter().map(|(x, y, sg, ..)| svgr!(<ellipse cx={*x} cy={*y} rx="112" ry="56" transform={format!("rotate({} {x} {y})", -51. * sg)} fill={MOSSINNE} />)).collect();
+    let hal = [(231., 315., 1., 362., 275., "rut-ear-l.png"), (705., 315., -1., 654., 275., "rut-ear-r.png")];
+    let inne: Vec<S<'a>> = hal.iter().map(|(x, y, sg, ..)| svgr!(<ellipse cx={*x} cy={*y} rx="92" ry="40" transform={format!("rotate({} {x} {y})", -28. * sg)} fill={MOSSINNE} />)).collect();
     let oron: Vec<S<'a>> = hal.iter().enumerate().filter(|(i, _)| m.ora[*i] > 0.01).map(|(i, (x, y, sg, rx, ry, fil))| {
         let (id, url) = (format!("hal{i}"), format!("url(#hal{i})"));
         // ner i hålet längs örat: vinkelrätt mot hålets långa axel
-        let v = (-51. * sg).to_radians(); let ner = 330. * (1. - m.ora[i]);
-        svgr!(<g><clipPath id={id}><path transform={format!("translate({x} {y}) rotate({})", -51. * sg)} d="M-600 -900 H600 L112 -34 V0 A112 50 0 0 1 -112 0 V-34Z" /></clipPath>
-            <g clip-path={url}><g transform={format!("translate({:.1} {:.1}) rotate({}) scale(1.55) translate({} {})", x - v.sin() * ner, y + v.cos() * ner, -17. * sg, -rx, -ry)}>{bild(ctx, fil, 1024., 1024.)}</g></g></g>) }).collect();
-    ram("mossan", format!("translate({:.2} {:.2}) rotate({:.2}) scale({s:.4}) translate(-467 -900)", m.m[0], m.m[1], m.v), s, k, 934., 910., svgr!(<g>{inne}{bild(ctx, "mossa-oronhal.png", 934., 910.)}{oron}</g>))
+        let v = (-28f64 * sg).to_radians(); let ner = 330. * (1. - m.ora[i]);
+        svgr!(<g><clipPath id={id}><path transform={format!("translate({x} {y}) rotate({})", -28. * sg)} d="M-600 -900 H600 L122 -34 V0 A122 42 0 0 1 -122 0 V-34Z" /></clipPath>
+            <g clip-path={url}><g transform={format!("translate({:.1} {:.1}) rotate({:.1}) scale(1.62) translate({} {})", x - v.sin() * ner, y + v.cos() * ner, 6. * sg, -rx, -ry)}>{bild(ctx, fil, 1024., 1024.)}</g></g></g>) }).collect();
+    ram("mossan", format!("translate({:.2} {:.2}) rotate({:.2}) scale({s:.4}) translate(-467 -704)", m.m[0], m.m[1], m.v), s, k, 934., 704., svgr!(<g>{inne}{bild(ctx, "mossa-oronhal-rund.png", 934., 704.)}{oron}</g>))
 }
 
 // kistan: 460 px bred, bildens 732 × 600; kroppens överkant på y 257 i bilden
@@ -90,7 +90,10 @@ fn klippet<'a>(ctx: C<'_, 'a, '_>, n: usize, s: f64, k: Tz) -> Vec<S<'a>> {
     match n {
         0 => { l.push(fig(&c.rav, false)); l.push(fig(&c.kan, false)); }
         1 => { l.push(fig(&c.rav, false)); l.push(fig(&c.kan, false)); l.extend(kista(ctx, c.s.lock, &c.s.mossa.unwrap(), k)); if c.rav.p.bada > 0.02 { l.push(fig(&c.rav, true)); } if c.kan.p.bada > 0.02 { l.push(fig(&c.kan, true)); } }
-        2 => { l.push(fig(&c.rav, false)); l.push(fig(&c.kan, false)); l.push(mossa(ctx, &c.s.mossa.unwrap(), k)); if s < 0.95 { l.push(fig(&c.rav, true)); } if c.kan.p.bada > 0.02 { l.push(fig(&c.kan, true)); } }
+        2 => { l.push(fig(&c.rav, false)); l.push(fig(&c.kan, false)); let m = c.s.mossa.unwrap();
+            let sk = r::e(s, 1.95, 2.15) * (1. - r::e(s, 7.28, 7.34));   // mjuk skugga i pannan under kanten
+            if sk > 0. { l.push(svgr!(<path transform={format!("translate({:.2} {:.2}) rotate({:.2}) scale({:.4}) translate(-467 -704)", m.m[0], m.m[1], m.v, m.w / 934.)} d="M70 640 Q467 800 864 640 V600 H70Z" fill="#7a2f0a" opacity={0.22 * sk} />)); }
+            l.push(mossa(ctx, &m, k)); if s < 0.95 { l.push(fig(&c.rav, true)); } if s > 7.2 { l.push(fig(&c.kan, true)); } }
         3 => {
             let v = c.s.vagn.unwrap(); l.push(fig(&c.kan, false)); l.extend(vagn(ctx, v, k));
             let (a, b) = ([v[0] + 536., 846.], [c.rav.x - 295. + 4. * c.rav.p.luta, 690. + K * c.rav.p.lyft]);
@@ -136,9 +139,15 @@ impl Video for Filmen {
             <defs><filter id="mork" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.8 0 0 0 0 0 0.8 0 0 0 0 0 0.8 0 0 0 0 0 1 0" /></filter></defs>
             <rect width="1920" height="1080" fill="#FAF8F2" />{bild_papper(ctx)}
             <g transform={format!("scale({z}) translate({:.2} {:.2})", 960. / z - cx, 540. / z - cy)}>
-                <path d={format!("M-900 {} C-400 {} 100 {} 700 {} S1900 {} 2900 {}", MARK + 3., MARK - 2., MARK + 7., MARK + 2., MARK + 6., MARK + 2.)} fill="none" stroke="#D9CDB6" stroke-width="5" stroke-linecap="round" />{klippet(ctx, n, s, Tz { t, z })}</g>
-            <text x="60" y="96" font-family="Fredoka" font-weight="600" font-size="44" fill="#8a7c66">{KLIPP[n].0}</text>
+{vaggen(ctx)}{klippet(ctx, n, s, Tz { t, z })}</g>
+            <text x="60" y="96" font-family="Fredoka" font-weight="600" font-size="44" fill="#fff">{KLIPP[n].0}</text>
         </svg>)
     }
+}
+/// Väggen (vaggen.py) och golvlisten: väggen slutar bakom figurernas fötter, golvet är det benvita papperet
+fn vaggen<'a>(ctx: C<'_, 'a, '_>) -> S<'a> {
+    svgr!(<g><g transform="translate(-340 -436)">{bild(ctx, "vagg-teal.png", 2600., 1300.)}</g>
+        <path d="M-340 856 C200 853 700 858 1200 855 S1900 857 2260 855 V880 C1700 882 1100 878 600 881 S0 879 -340 881Z" fill="#F1E8D8" />
+        <path d="M-340 881 C0 879 100 884 600 881 S1700 882 2260 880" fill="none" stroke="#D9CDB6" stroke-width="4" /></g>)
 }
 fn bild_papper<'a>(ctx: C<'_, 'a, '_>) -> S<'a> { match ctx.get_image("papper-textur.png") { Some(im) => svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />), None => Svgr::empty() } }

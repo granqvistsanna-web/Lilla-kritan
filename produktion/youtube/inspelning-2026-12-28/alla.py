@@ -42,6 +42,7 @@ tag('dinoland-7', 'sv', 'produktion/da2/dinon-och-flygdinon/rost.txt', 'dinon-hi
 tag('ABC Mix 3 I–L', 'sv', 'assets/ljud/roster/abc-mix-i-l/rost.txt', 'abc-mix-i-l/tagning-1.mp3', 'abc-mix-i-l')   # Sanna 25/12: "Yes, record"; kontot hade 0 krediter, ca 520 tecken
 tag('115 Älgens vecka', 'sv', 'avsnitt/115-algens-vecka/rost.txt', 'algens-vecka/tagning-1.mp3', 'algens-vecka')   # Sanna 25/12: "Yes, record 115"; en tagning
 tag('118 Vad gör elefanten', 'sv', 'avsnitt/118-vad-gor-elefanten/rost.txt', 'vad-gor-elefanten/tagning-1.mp3', 'vad-gor-elefanten')   # Sanna 25/12: "Ja, spela in"; en tagning, 1 696 tecken
+tag('117 Gör tvärtom', 'sv', 'avsnitt/117-raven-och-kaninen-gor-tvartom/rost.txt', 'tvartom/tagning-1.mp3', 'tvartom')   # Sanna 25/12: "Ja, spela in"; en tagning, 1 562 tecken
 # 3. Spår C: Kritans resa och Dinoland 1
 for n, l, m, s in (('106', 'en', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'), ('106', 'de', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'), ('106', 'pl', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'),
                    ('104', 'de', 'avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'), ('104', 'pl', 'avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'),

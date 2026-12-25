@@ -38,6 +38,7 @@ Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räk
 - **115 Älgens vecka (svenska, Malin) ligger också utanför:** Sanna godkände inspelningen den 25/12 (*"Yes, record 115"*): en tagning på 1 539 tecken. Omtagningar kräver ett nytt ja. Ligger i `alla.py` efter ABC Mix 3; delning och film görs efteråt, inte i kl. 16.30-körningen.
 - **118 elefantens nysning (ljudeffekt, inte röst):** Sanna 25/12: *"Gör nysljudet"*, *"vi gör den den 28e lägg till på lista"*. Körs för sig efter `alla.py`, sist i kön: `python3 avsnitt/118-vad-gor-elefanten/gor-nysning.py` (sex korta tagningar, drar krediter utöver tecknen ovan). Sedan whisper, välj två och lägg dem i ljudbanken.
 - **118 Vad gör elefanten (svenska, Malin) ligger också utanför de 45 000:** Sanna godkände inspelningen den 25/12 (*"Ja, spela in"*): en tagning på 1 696 tecken. Omtagningar kräver ett nytt ja. Ligger i `alla.py` efter 115; delning och animatik görs efteråt.
+- **117 Räven och kaninen gör tvärtom (svenska, Malin) ligger också utanför de 45 000:** Sanna godkände inspelningen den 25/12 (*"Ja, spela in"*): en tagning på 1 562 tecken. Omtagningar kräver ett nytt ja. Ligger i `alla.py` efter 118; delning och animatik görs efteråt.
 - Kontrollera kontots kvot före första raden. Spår B hade använt 10 011 före 24/12.
 
 ## 1. Spela in och dela

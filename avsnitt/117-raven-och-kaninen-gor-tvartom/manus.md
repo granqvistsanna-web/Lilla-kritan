@@ -9,11 +9,11 @@ Idé: Sanna 2026-12-25 (*"plan more älgen gör saker videor showing motsatser a
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-25 (*"Godkänn manuset"*). Förslagen under *Öppet* gäller tills Sanna säger annat: *river*, *"Tvärtom!"* efter par 2 och 5 | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Stillbilder och saker | ✅ godkänd av Sanna 2026-12-25 (*"Godkänn bilderna"*): alla grepp går med riggarna som de är och sakerna som finns, inga nya bilder. Snöret på vagnen ingår | [`grepp/grepp.jpg`](grepp/grepp.jpg) (`node grepp/bygg.mjs`), *Greppen* nedan |
-| 3 · Röst | – 58 repliker, 1 502 tecken med taggar. Inte med i inspelningskön, kräver Sannas ja | [`rost.txt`](rost.txt) |
-| 4 · Ljud | förslag i kolumnen *Ljud*. Allt utom kistans gångjärn finns, ingen har lyssnat för den här filmen | *Ljuden* nedan |
+| 2 · Stillbilder och saker | ✅ godkänd av Sanna 2026-12-25 (*"Godkänn bilderna"*): alla grepp går med riggarna som de är och sakerna som finns, inga nya bilder. Snöret på vagnen ingår. **Ändrat efter godkännandet, på Sannas önskemål samma dag:** grön mössa med öronhål som sitter runt huvudet, *drar/stoppar* i stället för *drar/puttar*, och kaninen river tornet (glad kanin, ledsen räv) | [`grepp/grepp.jpg`](grepp/grepp.jpg) (`node grepp/bygg.mjs`), *Greppen* nedan |
+| 3 · Röst | – (58 repliker, 1 562 tecken), ✅ får spelas in 2026-12-28 (Sanna 2026-12-25: *"Ja, spela in"*), en tagning, ligger i `alla.py` | [`rost.txt`](rost.txt) |
+| 4 · Ljud | förslag i kolumnen *Ljud*. Alla ljud finns. Kistans lock och vagnens hjul är godkända av Sanna 2026-12-25; de andra kommer ur ljudbanken och hörs i animatiken | *Ljuden* nedan |
 | 5 · Animatik | – | – |
-| 6 · Scenen | – byggs i fframes. Räven och kaninen finns i Rust (`kritan::v2::rut`, `kritan::kanel`) | – |
+| 6 · Scenen | ✅ **rörelseprovet** (67 s, utan röst och ljud) godkänt av Sanna 2026-12-25 (*"Godkänn rörelserna"*). **Ändrat efteråt, på Sannas önskemål samma dag, nytt prov godkänt 2026-12-25 (*"Godkänn provet"*):** lägre mössa och en tydligt ledsen räv när tornet rasat: de sex paren och trekanten som kaninen ger räven | [`fframes/`](fframes/), `rorelser/rorelseprov.mp4` |
 
 ## Kort
 
@@ -22,7 +22,7 @@ Idé: Sanna 2026-12-25 (*"plan more älgen gör saker videor showing motsatser a
 | **Titel** | Räven och kaninen gör tvärtom (avsnitt 117) |
 | **YouTube-titel (förslag)** | *Motsatser för små barn \| Räven och kaninen gör tvärtom \| Lilla Kritan* |
 | **Figurer (2)** | **räven** ([`raven-rut`](../../karaktarer/raven-rut.md)) börjar, **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) gör tvärtom |
-| **Plats (1)** | papperet: benvitt `#FAF8F2`, tunn ljus kritlinje med några grästuvor |
+| **Plats (1)** | ett enkelt rum: tealfärgad vägg `#3E9C97` med svagt mönster, krämfärgad list, benvitt golv `#FAF8F2` |
 | **Paren (6)** | går/stannar, öppnar/stänger, tar på/tar av, drar/stoppar, bygger/river, somnar/vaknar |
 | **Felgissningar (2)** | *Öppnar kaninen?* (stänger), *Bygger kaninen?* (river). Alltid rävens ord, som barnet just har lärt sig |
 | **Klistermärken (12)** | djuret i handlingen, ett par i taget |
@@ -46,7 +46,7 @@ Från vänster till höger på remsan.
 | Vagnen | `bokstavsvagn` (den röda vagnen från 074, utan bokstav, dragstången åt höger) | drar, stoppar |
 | Klossarna, i vagnen | `klossar` (två blå fyrkanter, en grön trekant överst) | bygger, river |
 | Golvkudden | `golvkudde` (från 109) | somnar, vaknar |
-| Marklinjen, grästuvorna, kistans mörka insida | kod | – |
+| Väggen, listen, kistans mörka insida | kod | – |
 
 ## Rader
 
@@ -54,7 +54,7 @@ Slingan: räven gör något → frågan → **gisspaus 2,5 s** → ordet (märke
 
 | # | Bild | Malin säger | Ljud |
 |---|---|---|---|
-| – | Tomt papper. Titeln står på papperet i 3 s och tonas bort | – | `glimt` |
+| – | Tomt rum. Titeln står på väggen i 3 s och tonas bort | – | `glimt` |
 | 01 | Räven och kaninen går in från vänster, stannar och vinkar (armen bakom kroppen), en i taget på sitt hej | Titta! En räv och en kanin. Hej, räven! Hej, kaninen! | `steg`, `tass`, `rav-gullig-2`, `kanin-gullig-2` |
 | 02 | Halvnära. De tittar på varandra, kaninen ser busig ut | Vad gör de i dag? | – |
 | **1 · går / stannar** | | | |
@@ -80,7 +80,7 @@ Slingan: räven gör något → frågan → **gisspaus 2,5 s** → ordet (märke
 | 20 | Räven öppnar kistan igen, tar upp mössan och sätter den på huvudet. Den glider ner över ögonen, och öronen ligger platt. Gisspaus | Vad gör räven? | `prassel-tyg` |
 | 21 | Mössan glider upp så att ögonen syns, och öronen ploppar upp ur hålen, ett i taget. Märket *tar på* | Jag vet! Tar på! | `pop` |
 | 22 | Närbild räven i mössan, stolt | Räven tar på mössan. | `rav-gullig-2b` |
-| 23 | Kaninen kommer fram, tar tag i pompongen och lyfter av mössan. Rävens öron reser sig. Gisspaus | Och vad gör kaninen? | `prassel-tyg` |
+| 23 | Kaninen kommer fram, hoppar, tar tag i mössans kant och tar den med sig ner. Rävens öron reser sig. Gisspaus | Och vad gör kaninen? | `prassel-tyg` |
 | 24 | Märket *tar av* | Tar av! | `pop` |
 | 25 | Närbild kaninen med mössan i tassen, räven med öronen på sned | Kaninen tar av mössan. | `kanin-gullig-3b` |
 | 26 | Halvnära på båda: mössan på, mössan av | Tar på … och tar av. | `prassel-tyg` |
@@ -107,12 +107,12 @@ Slingan: räven gör något → frågan → **gisspaus 2,5 s** → ordet (märke
 | 44 | Räven gäspar, kliver upp på golvkudden, rullar ihop sig och blundar. Musiken halveras. Gisspaus | Vad gör räven? | `gaspning-2`, `lagga-sig` |
 | 45 | Märket *somnar* faller in mjukt | Jag vet. Somnar. | `pop` lågt |
 | 46 | Närbild ansiktet, lugna andetag | Räven somnar. | `snark-pip-1` |
-| 47 | Kaninen tultar fram och piper litet. Ett rävöra rycker, ett öga öppnas, sedan båda. Gisspaus | Och nu? Vad gör räven? | `tass`, `kanin-gullig-2` |
+| 47 | Kaninen tultar fram och piper litet. Räven reser på huvudet och öppnar ett öga, sedan båda. Gisspaus | Och nu? Vad gör räven? | `tass`, `kanin-gullig-2` |
 | 48 | Räven sätter sig upp. Märket *vaknar*, musiken tillbaka | Vaknar! | `pop`, `rav-gullig-2c` |
 | 49 | Närbild rävens pigga ögon | Räven vaknar. | – |
 | 50 | Halvnära. Räven blundar på *somnar*, tittar upp på *vaknar*, kaninen fnissar | Somnar … och vaknar. | `kanin-gullig-3b` |
 | **Klistermärkesarket** | | | |
-| 51 | Tomt papper. Tolv märken faller in, ett par per spalt: rävens ord överst, motsatsen under | En gång till! | `glimt`, `pop` |
+| 51 | Tomt rum. Tolv märken faller in på väggen, ett par per spalt: rävens ord överst, motsatsen under | En gång till! | `glimt`, `pop` |
 | 52–57 | Ett par i taget, varje märke studsar till på sitt ord, ca 3,5 s per par | Går … stannar! Öppnar … stänger! Tar på … tar av! Drar … stoppar! Bygger … river! Somnar … vaknar! | handlingens ljud lågt |
 | **Hej då** | | | |
 | 58 | Båda vinkar bredvid vagnen, räven har mössan på sig | Hej då, räven! Hej då, kaninen! Vi ses! | `rav-gullig-8`, `kanin-hejda-2` |
@@ -122,7 +122,7 @@ Slingan: räven gör något → frågan → **gisspaus 2,5 s** → ordet (märke
 
 Provade 2026-12-25 i [`grepp/`](grepp/) med JS-riggarna. Skala 0,78, marken på 930.
 
-1. **Mössan på räven:** den gröna mössan med öronhål (Sanna 2026-12-25: *"improve hat on räv and make it green"*). Öronen kommer upp ur hålen: scenen ritar dem framför mössan, klippta mot hålets nedre kant, och rävens egna öron göms. Ögonen är fria. Uttrycket är `glad`; `stolt` ser argt ut under mössan.
+1. **Mössan på räven:** den gröna mössan med öronhål (Sanna 2026-12-25: *"improve hat on räv and make it green"*). Öronen kommer upp ur hålen: scenen ritar dem framför mössan, klippta mot hålets nedre kant, och rävens egna öron göms. Mössan är rundad efter huvudet (`mossa-oronhal-rund.png`, `grepp/runda-mossan.py`, Sanna 2026-12-25: *"mössa need to fit better"*): lägre, smalare och med en kant som följer pannan. Ögonen är fria. Uttrycket är `glad`; `stolt` ser argt ut under mössan.
 2. **Locket:** öppet lock är samma lock, mörkare, uppfällt bakom kroppen med en mörk springa emellan. Mössan står i springan. Djuren står på var sin sida, båda armarna åt kistan.
 3. **Vagnen:** 900 px bred med hela stången. Stången sitter för lågt för rävens tass, så den kortas och räven drar i **ett gult snöre** (kod, förslag). Kaninens tassar når bakkanten precis.
 4. **Tornet:** klossarna är 210 px. Rävens arm når upp till trekanten. Kaninen river med båda tassarna mot den mittersta klossen (Sanna 2026-12-25: *"petar på tornet borde vara river tornet"*). Räven står längre bort, för tornet faller åt rävens håll men landar före den.
@@ -138,15 +138,25 @@ Inget går genom något: mössan lyfts över kistans kant, klossarna över vagne
 - **Kaninen:** stannar tvärt, stänger locket, tar av mössan, håller emot vagnen, river tornet.
 - **Finns:** gången, vinken, `skrattar`, `gapar`, `stolt`, `somnig`, `sover` (räven).
 
+## Rörelseprovet (`fframes/`)
+
+- **Bygg:** `python3 fframes/bygg-media.py` (bilderna, var och en med ett eget mått), sedan i `fframes/`: `cargo test --release` och `bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/ord117 render -o ../rorelser/rorelseprov.mp4`.
+- `src/rorelser.rs` räknar var allt är, `src/video.rs` ritar. Testerna kollar att inget hoppar mellan två bildrutor och att klossarna inte går genom varandra eller golvet när tornet rasar.
+- **Väggen** (Sanna 2026-12-25: *"add color wall bg with subtle pattern"*): jämn färg med små prickar och blad ton i ton (`fframes/vaggen.py`), krämfärgad list och benvitt golv. Ersätter det rena papperet och marklinjen i 117, alltså ett medvetet undantag från receptet *Kritans ord på papperet*. Sanna valde **teal** `#3E9C97` 2026-12-25 (lila och gul provades: [`grepp/vaggfarger.jpg`](grepp/vaggfarger.jpg)).
+- **Tydligt ledsen** (`mycket_ledsen` i `rorelser.rs`): figurens *ledsen* med rakt nedåtböjd mun, brantare bryn, halvslutna ögon som tittar ner, slokande öron och hängande armar. Bara i 117, figurens egen uttryckstabell är orörd.
+- **Locket** vrids kring gångjärnet där bak: framsidan blir lägre och åker upp, och insidan växer fram bakom kistan.
+- **Tar av mössan:** kaninen når inte upp från marken, så den hoppar bakåt med tassen i kanten och tar mössan med sig. Den tar i kanten, inte i pompongen.
+- **Sovbilden** kan inte rycka på ett öra eller öppna ett öga. Räven reser sig därför först och öppnar sedan ett öga i taget.
+
 ## Ljuden
 
-- **Saknas:** ett mjukt gångjärn eller knarr till kistans lock. Sök på Openverse först.
-- **Hjulen:** inget valt. `rull-1` är avvisad tidigare för att den lät som ett tungt klot, `rull-2` är en plastboll. Lyssna, eller sök på Openverse.
+- **Kistans lock och vagnens hjul:** `kista-lock` (1 s) och `vagn-rull` (4,5 och 2,4 s), hämtade från Openverse 2026-12-25 på Sannas ja (CC0). Godkända av Sanna 2026-12-25 (*"Ja, de passar"*), provlyssning: `ljudprov-kista-vagn.m4a`.
 - **Säger ord, använd bara i hejet:** `rav-gullig-1` (*hej*) och `-8` (*hej då*), `kanin-hej` och `kanin-hejda`. `rav-fniss-2` kan låta som *hej hej* och används inte.
 - `snark-pip` ska inte krocka med Malins *"Räven somnar."*
 
 ## Avvikelser från receptet
 
+- **Färgad vägg** i stället för rent papper (Sanna 2026-12-25), se *Väggen* ovan.
 - **Två djur bär filmen**, eftersom varje par behöver någon som gör tvärtom.
 - **Två felgissningar på tolv ord** i stället för vart tredje: de ligger där felet är roligast, och *"Tvärtom!"* kommer direkt efter samma par.
 - **Par 6 görs av räven ensam:** samma djur somnar och vaknar, vilket är tydligast för motsatsen.
