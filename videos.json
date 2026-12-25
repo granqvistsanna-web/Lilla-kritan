@@ -24454,5 +24454,13 @@
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/01-vattna-vattna-staende-de.mp4",
   "status": "pagar",
   "name": "Short 080-1 stående: Plitsch, platsch! 💧🥕 (tyska)"
+ },
+ "short-109-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-2-staende-1226-0052.mp4",
+  "duration": 28.7,
+  "rendered": "2026-12-26 00:52 (förhandsvisning i helskärm 1080×1920. Laddas upp när 109 är publikt)",
+  "file": "avsnitt/109-vad-gor-algen/shorts/02-gungar-kaninen-nej-staende.mp4",
+  "status": "granska",
+  "name": "Short 109-2 stående: Gungar kaninen? Nej!"
  }
 }
