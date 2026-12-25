@@ -1,5 +1,5 @@
 {
- "at": 1798164722,
+ "at": 1798164773,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798162852,
    "start": 1798163018,
    "slut": 1798163915,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798162900,
-   "start": 1798163291,
-   "slut": 1798163313,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "render",
    "koad": 1798163919,
-   "start": 1798164475
+   "start": 1798164475,
+   "slut": 1798164773,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-",
