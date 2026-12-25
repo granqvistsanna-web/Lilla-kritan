@@ -1,5 +1,5 @@
 {
- "at": 1798169513,
+ "at": 1798169521,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
    "vad": "render",
-   "koad": 1798169310
+   "koad": 1798169310,
+   "start": 1798169521
   },
   {
    "text": "hor.sh",
