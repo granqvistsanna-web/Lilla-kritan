@@ -1,5 +1,5 @@
 {
- "at": 1798210674,
+ "at": 1798210675,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
-   "koad": 1798210674
+   "koad": 1798210674,
+   "start": 1798210674
   }
  ]
 }
