@@ -1,5 +1,5 @@
 {
- "at": 1798169320,
+ "at": 1798169415,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798167720,
    "start": 1798168006,
    "slut": 1798168560,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798167754,
-   "start": 1798168085,
-   "slut": 1798168171,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798168561,
-   "start": 1798168726
+   "start": 1798168726,
+   "slut": 1798169414,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
