@@ -1,14 +1,6 @@
 {
- "at": 1798225062,
+ "at": 1798225186,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798222814,
-   "start": 1798222814,
-   "slut": 1798222818,
-   "kod": 101
-  },
   {
    "text": "prov.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "rendera-hav.sh",
    "vad": "render",
    "koad": 1798225060,
-   "start": 1798225060
+   "start": 1798225060,
+   "slut": 1798225186,
+   "kod": 0
   }
  ]
 }
