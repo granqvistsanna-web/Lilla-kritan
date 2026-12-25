@@ -1,5 +1,5 @@
 {
- "at": 1798242634,
+ "at": 1798242636,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-pl/boken",
@@ -137,6 +137,16 @@
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
    "vad": "kort bit",
    "koad": 1798242557
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "förhandsvisning",
+   "koad": 1798242634
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798242635
   }
  ]
 }
