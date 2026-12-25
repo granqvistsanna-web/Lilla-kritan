@@ -1,5 +1,5 @@
 {
- "at": 1798209593,
+ "at": 1798209595,
  "jobb": [
   {
    "text": "produktion/da2/dinon-sitter-fast",
@@ -130,7 +130,8 @@
   {
    "text": "diag.mjs",
    "vad": "render",
-   "koad": 1798209593
+   "koad": 1798209593,
+   "start": 1798209593
   }
  ]
 }
