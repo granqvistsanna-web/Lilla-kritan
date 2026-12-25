@@ -1,5 +1,5 @@
 {
- "at": 1798164786,
+ "at": 1798164787,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798164334
+   "koad": 1798164334,
+   "start": 1798164786
   },
   {
    "text": "diff.mjs",
@@ -151,6 +152,11 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798164773
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1798164786
   }
  ]
 }
