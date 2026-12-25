@@ -1,14 +1,6 @@
 {
- "at": 1798188425,
+ "at": 1798188427,
  "jobb": [
-  {
-   "text": "kor_stum.py",
-   "vad": "render",
-   "koad": 1798187729,
-   "start": 1798187729,
-   "slut": 1798187886,
-   "kod": 137
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188410,
-   "start": 1798188425
+   "start": 1798188425,
+   "slut": 1798188427,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
