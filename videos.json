@@ -21687,9 +21687,11 @@
   "duration": 275.9,
   "rendered": "2026-12-24 15:02 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/026-zebran-gar-och-lagger-sig/film/avsnitt-026-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "026 Zebran går och lägger sig (tyska)",
-  "approved": 1798152720151
+  "approved": 1798152720151,
+  "publish": "2027-01-21 09:00",
+  "youtube": "https://youtu.be/KAZlYEevC-8"
  },
  "110": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/110-1224-2128.mp4",
