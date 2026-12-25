@@ -27878,9 +27878,10 @@
   "sec": 41,
   "tags": [],
   "note": "arm twiches oddly",
-  "fixed": false,
+  "fixed": true,
   "at": 1798199726847,
-  "render": "2026-12-25 09:55 (tio bildförbättringar, den gamla ligger kvar på 113)"
+  "render": "2026-12-25 09:55 (tio bildförbättringar, den gamla ligger kvar på 113)",
+  "fixedAt": 1798202556465
  },
  "g4ta4ne411my2ycrnp": {
   "ep": "114",
