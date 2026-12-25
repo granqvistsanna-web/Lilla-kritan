@@ -1,5 +1,5 @@
 {
- "at": 1798179654,
+ "at": 1798179656,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798179579
+   "koad": 1798179579,
+   "start": 1798179655
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -149,6 +150,11 @@
   },
   {
    "text": "py.py",
+   "vad": "render",
+   "koad": 1798179654
+  },
+  {
+   "text": "produktion/da2/outro",
    "vad": "render",
    "koad": 1798179654
   }
