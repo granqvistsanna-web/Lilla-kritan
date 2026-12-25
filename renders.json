@@ -1,14 +1,6 @@
 {
- "at": 1798183213,
+ "at": 1798183271,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
-   "vad": "render",
-   "koad": 1798182347,
-   "start": 1798182393,
-   "slut": 1798182543,
-   "kod": 0
-  },
   {
    "text": "en.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1798183211,
-   "start": 1798183212
+   "start": 1798183212,
+   "slut": 1798183270,
+   "kod": 0
   }
  ]
 }
