@@ -1,5 +1,5 @@
 {
- "at": 1798181129,
+ "at": 1798181137,
  "jobb": [
   {
    "text": "ren.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
-   "koad": 1798181031
+   "koad": 1798181031,
+   "start": 1798181136
   },
   {
    "text": "en.sh",
