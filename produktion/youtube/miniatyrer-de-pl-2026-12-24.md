@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 04.11 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 06.47 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -16,7 +16,7 @@
 | 090 stallet | fanns | miniatyr fanns, text ny (språk B) | klara |
 | 091 lekplatsen | miniatyr klar, **text ny** | **miniatyr ny**, text ny (språk B) | tyska klar, polska väntar på rösten |
 | 092 färgerna | **text ny**, miniatyr saknar bild | **text ny**, miniatyr saknar bild | text klar, miniatyr saknar bild |
-| 093 god natt | fanns | **miniatyr ny**, text ny (språk B) | miniatyr och text, längd och tider när filmerna blir klara i natt |
+| 093 god natt | fanns | **miniatyr ny**, text ny (språk B) | klara |
 | 098 traktorn | **text ny**, miniatyr saknar bild | text ny (språk B), miniatyr saknar bild | text klar, miniatyr saknar bild |
 | 099 ägget | fanns | **miniatyr ny**, text ny (språk B) | miniatyr och text klara |
 | 103 vad gör djuren | fanns | miniatyr fanns, text ny (språk B) | miniatyr och text klara |
@@ -43,7 +43,7 @@ Längd och kapiteltider är uppmätta i den färdiga filmen.
 | 062-pl | 4:51 | oförändrad |
 | 063-pl | 5:36 | oförändrad |
 
-046 på tyska (och 046 på polska) renderas om i natt: doktorns nick flyttas till orden. Ljudet är detsamma, så tiderna gäller.
+046 på tyska och polska renderades om i natt (doktorns nick flyttades till orden) och 099 på polska fick nytt ljud. Alla tre är mätta igen, och tiderna gäller.
 
 
 ### Flaggor
@@ -116,7 +116,8 @@ Inget tidigare är överskrivet: de äldre engelska miniatyrerna ligger kvar.
 
 ### Inte gjort, och varför
 
-- Längder och kapiteltider för tyska och polska filmer som inte är färdiga, se ovan.
+- **067 på polska** (badbollen): filmen klipps ihop först nästa natt. Texten har platshållare och en uppskattad längd tills dess.
+- **Filmer som väntar på rösten den 28 december** har också platshållare: 091 och 068 på polska, 058 på tyska, 078, 098, 104 och Dinoland 1 på tyska och polska, 092 och 106 på engelska, tyska och polska. 099 och 103 på tyska och en rad i 099 på polska tas om samma dag och mäts igen efter det.
 - Miniatyrer till 092 och 098: bilden väntar på dig.
 <!-- /nattrapport -->
 
