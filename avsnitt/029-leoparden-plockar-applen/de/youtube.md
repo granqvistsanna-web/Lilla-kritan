@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 029 Der Leopard pflückt Äpfel
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-029-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Äpfel / pflücken!". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-029-de.mp4` (4:30). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Äpfel / pflücken!". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-Kapitlen är räknade ur filmens tidsdata, avrundat nedåt, minst 10 s per kapitel. Filmen var inte färdig: jämför med slutfilmen före uppladdning.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 ## Titel
 
@@ -31,7 +31,7 @@ Ein gezeichnetes Bilderbuch übers Äpfelpflücken, für kleine Kinder von etwa 
 3:06 Da! Hinter dem Baum
 3:35 Rauf auf den Baum!
 3:50 Kuckuck!
-4:06 Tschüss, kleiner Leopard!
+4:07 Tschüss, kleiner Leopard!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 
