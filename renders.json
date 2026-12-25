@@ -1,5 +1,5 @@
 {
- "at": 1798160489,
+ "at": 1798160516,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798158234,
    "start": 1798158611,
    "slut": 1798159268,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-pl.mp4",
-   "vad": "render",
-   "koad": 1798158829,
-   "start": 1798159175,
-   "slut": 1798159194,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798160128,
-   "start": 1798160488
+   "start": 1798160488,
+   "slut": 1798160516,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
