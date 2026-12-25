@@ -1,14 +1,6 @@
 {
- "at": 1798209685,
+ "at": 1798209818,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798206748,
-   "start": 1798207441,
-   "slut": 1798207456,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798209676,
-   "start": 1798209676
+   "start": 1798209676,
+   "slut": 1798209817,
+   "kod": 0
   },
   {
    "text": "ljud.mjs",
