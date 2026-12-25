@@ -28,8 +28,8 @@ spel() { local n=$1 i=0 d s tomt; shift; : > $T/$n.txt
   ffmpeg -nostdin -v error -y -i $T/$n.mov -i $T/$n-musik.wav -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.84:level=false[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k kallor/spel-$n.mp4
   echo "spel-$n $(langd kallor/spel-$n.mp4) s: $(for j in $(seq $i); do langd $T/$n-$j.mov; done | tr '\n' ' ')"; }
-# Två eller tre inslag i varje mellanrum (Sanna 2026-12-25: "jag tänker att dt kan vara 2-3 mellan varje video"): sju ljud, tio teckningar och sex pussel.
-# Pussel: 1 brandbilen, 2 ambulansen, 3 bilen, 4 flygplanet, 5 traktorn, 6 båten. Samma fordon ligger minst tre mellanrum isär.
+# Två eller tre inslag i varje mellanrum (Sanna 2026-12-25: "jag tänker att dt kan vara 2-3 mellan varje video"): tio ljud (även de nya helikoptern, brandbilen och raketen), tio teckningar och sex pussel.
+# Pussel: 1 brandbilen, 2 ambulansen, 3 bilen, 4 flygplanet, 5 traktorn, 6 båten. Samma fordon ligger minst två mellanrum isär.
 # Traktorn och tåget ligger som ljud sist i sina mellanrum, direkt före Traktorn kör och Blå tåget.
-M=(- "l:buss t:bil" "t:traktor p:1 t:bat" "l:cykel p:2 t:flygplan" "p:3 t:tag" "t:buss l:traktor" "l:bat p:4 t:raket" "l:bil t:brandbil" "t:cykel p:5 l:tag" "l:flygplan p:6 t:helikopter")
+M=(- "l:buss t:bil l:raket" "t:traktor p:1 t:bat" "l:cykel p:2 t:flygplan" "l:brandbil p:3 t:tag" "l:helikopter t:buss l:traktor" "l:bat p:4 t:raket" "l:bil t:brandbil" "t:cykel p:5 l:tag" "l:flygplan p:6 t:helikopter")
 for n in ${@:-1 2 3 4 5 6 7 8 9}; do spel $n ${M[$n]} & [ $((n % 3)) = 0 ] && wait; done; wait

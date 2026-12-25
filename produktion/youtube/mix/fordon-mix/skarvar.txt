@@ -1,20 +1,20 @@
 8.700 Traktorn drar loss vagnen
-134.566 Gissa ljudet och teckningen: bussen och bilen
-191.066 Tittut med fordonen
-343.666 Gissa teckningen: båten
-366.233 Båten guppar
-484.533 Gissa ljudet och teckningen: cykeln och flygplanet
-536.566 Flygplanet
-648.466 Gissa teckningen: tåget
-669.900 Tåget går
-780.600 Gissa teckningen och ljudet: bussen och traktorn
-837.000 Traktorn kör
-969.300 Gissa ljudet och teckningen: båten och raketen
-1023.566 Silverraketen
-1191.466 Gissa ljudet och teckningen: bilen och brandbilen
-1248.066 Röda brandbilen
-1397.666 Gissa teckningen och ljudet: cykeln och tåget
-1447.633 Blå tåget
-1624.733 Gissa ljudet och teckningen: flygplanet och helikoptern
-1677.533 Gula helikoptern
-1902.733 Prenumerera
+134.566 Gissa ljudet och teckningen: bussen, bilen och raketen
+220.900 Tittut med fordonen
+373.500 Gissa teckningen och pussel: traktorn, brandbilen och båten
+456.800 Båten guppar
+575.100 Gissa och pussel: cykeln, ambulansen och flygplanet
+663.300 Flygplanet
+775.200 Gissa och pussel: brandbilen, bilen och tåget
+865.533 Tåget går
+976.233 Gissa ljudet och teckningen: helikoptern, bussen och traktorn
+1063.500 Traktorn kör
+1195.800 Gissa och pussel: båten, flygplanet och raketen
+1291.233 Silverraketen
+1459.133 Gissa ljudet och teckningen: bilen och brandbilen
+1515.733 Röda brandbilen
+1665.333 Gissa och pussel: cykeln, traktorn och tåget
+1754.700 Blå tåget
+1931.800 Gissa och pussel: flygplanet, båten och helikoptern
+2022.633 Gula helikoptern
+2247.833 Prenumerera
