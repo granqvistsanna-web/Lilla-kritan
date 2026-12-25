@@ -1,5 +1,5 @@
 {
- "at": 1798209243,
+ "at": 1798209258,
  "jobb": [
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798207813
+   "koad": 1798207813,
+   "start": 1798209257
   },
   {
    "text": "qa-film.sh",
