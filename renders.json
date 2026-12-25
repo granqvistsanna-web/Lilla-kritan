@@ -1,5 +1,5 @@
 {
- "at": 1798165966,
+ "at": 1798165990,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -167,6 +167,11 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "kort bit",
    "koad": 1798165912
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/fframes",
+   "vad": "render",
+   "koad": 1798165989
   }
  ]
 }
