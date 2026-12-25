@@ -1,5 +1,5 @@
 {
- "at": 1798188184,
+ "at": 1798188220,
  "jobb": [
   {
    "text": "oppna.sh",
@@ -120,6 +120,11 @@
    "start": 1798188165,
    "slut": 1798188183,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/god-natt-dinon",
+   "vad": "kort bit",
+   "koad": 1798188219
   }
  ]
 }
