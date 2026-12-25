@@ -1,5 +1,5 @@
 {
- "at": 1798173760,
+ "at": 1798173801,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -126,6 +126,11 @@
    "start": 1798173735,
    "slut": 1798173759,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/fframes",
+   "vad": "render",
+   "koad": 1798173800
   }
  ]
 }
