@@ -18698,12 +18698,12 @@
  },
  "098": {
   "name": "098 Traktorn drar loss vagnen",
-  "status": "granska",
+  "status": "klar",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/098-1224-1328.mp4",
   "duration": 140.0,
   "rendered": "2026-12-24 13:29 (nytt: prenumerera-kort, bokens musik i början och slutet, ljudnivån. Bilden är densamma)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098.mp4",
-  "approved": 1797623056575,
+  "approved": 1798116651211,
   "final": false
  },
  "099": {
@@ -19207,9 +19207,9 @@
   "duration": 173.0,
   "rendered": "2026-12-24 02:03 (Samma film som i God natt-mixen utkast 7. Mjukare rörelser och mjukare blundande i hela sången (0:39, 0:55 och 1:27), den nya kaninriggen med mjuka öron och svans. Sången är orörd. Du godkände förra versionen 22/12, så titta gärna en gång till.)",
   "file": "avsnitt/105-blunda-blunda/film/blunda-blunda.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "105 Blunda, blunda (Kritans musik, vaggvisan)",
-  "approved": 1797965047841,
+  "approved": 1798114329688,
   "final": false
  },
  "mix-godnatt": {
@@ -19217,8 +19217,9 @@
   "duration": 1569.9,
   "rendered": "2026-12-24 02:28 (26:10. Bara vaggvisan Blunda, blunda (från 23:10) har ny bild. 23:49: kaninen gungar mjukt utan ryck. 24:05: ögonen sluts och öppnas mjukt i hela sången och är stängda medan orden blunda, blunda sjungs. 24:12: den nya kaninriggen från 23/12 med mjuka öron och svans. 24:37: ingen extra blinkning precis före blunda. Allt före 23:10 och hela ljudet är som i utkast 6. Nya badkaret är inte med än.)",
   "file": "produktion/youtube/mix/godnatt-mix/godnatt-mix-utkast-7.mp4",
-  "status": "granska",
-  "name": "God natt-mixen (utkast 7)"
+  "status": "klar",
+  "name": "God natt-mixen (utkast 7)",
+  "approved": 1798114315200
  },
  "104-stopp-1-4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/104-stopp-1-4-1222-0846.mp4",
@@ -19354,25 +19355,27 @@
   "duration": 350.8,
   "rendered": "2026-12-24 01:26 (Du godkände den 23/12. Bara tre saker är ändrade sedan dess, efter dina anteckningar på den svenska: rörelser på sakerna, ny ringsignal och text i boken. Rösten är densamma. Filmen är 5:51, för varje sak får låta klart innan den lämnar bilden.\nRingsignalen (hörs 0:41, 0:47 och 1:08): klassisk ringklocka, rrrring … rrrring, med paus emellan.\nBoken (4:57): båda sidorna har kritrader som text i stycken och en liten bildruta, inga riktiga bokstäver.\nRörelserna:\n0:34 Dörren ger efter vid varje knackning, handtaget går ner och dörren öppnas.\n1:08 Telefonen skakar medan det ringer och är stilla i pausen, ringstrecken pulserar.\n1:40 Nycklarna svänger var för sig i ringen.\n2:10 Klockans visare hoppar ett steg per tick, sedan går den ut på sina ben.\n2:46 Dammsugarens munstycke går fram och tillbaka och suger in smulor, slangen buktar.\n3:22 Kranen droppar tre gånger, handtaget lyfts och vattnet rinner till en pöl.\n3:55 Tandborstens strån böjs i varje drag, med skumbubblor.\n4:28 Tvättmaskinen är som förut.\n4:59 Boken vänder ett blad på varje prassel.\n5:33 Sängens kudde trycks ner på knarret, täcket höjs och sänks med gäspningen.)",
   "file": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Guess the Sound: At Home (engelska)",
-  "approved": 1798063534857
+  "approved": 1798176359359
  },
  "MIX-gissa-ljudet-musikinstrument": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-musikinstrument-1224-0211.mp4",
   "duration": 350.2,
   "rendered": "2026-12-24 02:11 (Instrumenten spelar nu med sina egna delar, i takt med tonerna. Förut hoppade bara hela bilden några pixlar.\n0:34 trumman: pinnarna slår varannan gång, skinnet buktar in och en ring går ut.\n1:05 pianot: rätt tangent går ner och lyser på varje ton, noter stiger ur flygeln. Tangenterna är omritade, färre och bredare, så att det syns.\n1:41 gitarren: strängarna dras åt sidan, släpps på ackordet och darrar ut.\n2:16 trumpeten: rörde sig nästan inte alls förut. Nu höjs den, en ventil per ton går ner, klockstycket vidgas så länge tonen låter och tre noter far ut.\n2:46 flöjten: luft far genom röret till hålet som låter, ett hål högre upp för varje ton.\n3:18 fiolen: ett stråkdrag per ton och strängarna darrar.\n3:50 triangeln: pinnen slår till, triangeln gungar och klangen syns tills den tystnar.\n4:20 maracas: skakar på varje skak i ljudet.\n4:56 dragspelet: bälgen dras ut och trycks ihop, en knapp och en tangent per ton.\n5:31 xylofonen: klubborna slår en stav per ton uppför trappan, och staven sjunker till.\nRepliken vid 1:38–1:41: förut \"Gitarrens strängar klingar.\", nu \"Strängarna darrar och sjunger.\"\nMusiken ligger på samma nivå som förut.)",
   "file": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument.mp4",
-  "status": "granska",
-  "name": "Gissa ljudet: musikinstrument"
+  "status": "klar",
+  "name": "Gissa ljudet: musikinstrument",
+  "approved": 1798114324780
  },
  "MIX-gissa-ljudet-musikinstrument-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-musikinstrument-en-1224-0211.mp4",
   "duration": 366.3,
   "rendered": "2026-12-24 02:11 (Samma nya rörelser som i den svenska filmen, i takt med tonerna:\n0:35 trumman: pinnarna slår, skinnet buktar in. 1:08 pianot: rätt tangent går ner och lyser. 1:46 gitarren: strängarna darrar. 2:21 trumpeten: en ventil per ton, klockstycket vidgas, noter far ut. 2:53 flöjten: luft till hålet som låter. 3:28 fiolen: ett stråkdrag per ton. 4:01 triangeln: slaget, gunget och klangen. 4:33 maracas: skakar i takt. 5:10 dragspelet: bälgen ut och in, knappar och tangenter. 5:47 xylofonen: en stav per ton.\nRepliken vid 1:43: förut \"Listen to those guitar strings.\", nu \"The strings wiggle and hum.\"\nFler idéer, inte byggda:\n1. Närbild medan det spelar: rakt klipp till ventilerna, tangenterna eller strängarna. Störst skillnad för små barn. Kostar: en ny kamera i alla tio klipp och ny rendering, och kanske skarpare bilder på några instrument.\n2. Instrumenten fortsätter spela på vägen ut, till exempel att trumman slår på varje skutt. Minst kostnad: samma delar och ljud återanvänds, inga nya bilder eller röster, bara ny rendering.\n3. Final där alla tio spelar en kort slinga tillsammans före outrot. Störst kostnad: en helt ny scen, en slinga som sätts ihop av ljuden vi har, och en ny replik per språk.)",
   "file": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument-en.mp4",
-  "status": "granska",
-  "name": "Guess the Sound: Musical Instruments (engelska)"
+  "status": "klar",
+  "name": "Guess the Sound: Musical Instruments (engelska)",
+  "approved": 1798100788705
  },
  "ABC-u3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-u3-1223-2135.mp4",
@@ -19397,9 +19400,9 @@
   "duration": 267.7,
   "rendered": "2026-12-24 00:47 (2:02: Malins replik \"Stril, stril! Nu får grodden vatten.\" är borttagen, utan ny replik. Kannan vattnar, svävar bort och grodden växer lite tätare än förut (2:01–2:09), och Malin säger \"Titta! Grodden växer!\" vid 2:08. Resten av filmen är som förut men kommer 1,6 s tidigare.)",
   "file": "produktion/youtube/alfabet/abc-v-recept-3/abc-v-recept-3.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Kritans ABC V (recept 3): Valen vattnar sitt frö",
-  "approved": 1798063088086
+  "approved": 1798114782682
  },
  "ABC-x3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-x3-1223-1156.mp4",
@@ -19423,9 +19426,9 @@
   "duration": 278.2,
   "rendered": "2026-12-24 00:44 (S-märket säger nu ljudet sss, aldrig ess, i alla toner: 0:08, 0:11, 0:14, 0:34, 1:17 (frågan, stiger uppåt), 1:18 (nej, mörkare), 1:58, 2:28, 2:41, 3:43 och 4:26 (hej då). Bild, Malins repliker och tider är som förut.)",
   "file": "produktion/youtube/alfabet/abc-s-recept-3/abc-s-recept-3.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "Kritans ABC S: Sälen vill sola",
-  "approved": 1798064676757
+  "approved": 1798114787232
  },
  "ABC-t3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-t3-1223-1414.mp4",
@@ -19486,7 +19489,8 @@
   "rendered": "2026-12-24 00:56 (Större älg i hela berättelsen (0:20–2:44) och i discot (3:54–4:06). Ä-märkets toner är nya och låter ä, inte ah (0:09, 0:11, 0:14, 0:33, 1:20, 1:22, 1:52, 2:17, 3:33, 4:17). Malins Bokstaven Ä är också ny (0:06). Ä-märket glider ut ur bild när älgen är nära. Förhandsvisning i låg upplösning.)",
   "file": "produktion/youtube/alfabet/abc-ae-recept-3/abc-ae-recept-3.mp4",
   "status": "granska",
-  "name": "Kritans ABC Ä – recept 3"
+  "name": "Kritans ABC Ä – recept 3",
+  "approved": null
  },
  "108": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/108-1224-0120.mp4",
@@ -19529,8 +19533,9 @@
   "duration": 233.0,
   "rendered": "2026-12-24 14:59 (Grind 6 efter feedbacken 24/12: älgen går hela vägen till stegen och gungan utan klipp, lutar sig bakåt nere på kanan, låg sandlåda, sover på en stor kudde, musiken höjd. 3:53. Utan prenumerera-kort och outro.)",
   "file": "avsnitt/109-vad-gor-algen/scener/papperet/papperet.mp4",
-  "status": "granska",
-  "name": "Vad gör älgen?"
+  "status": "klar",
+  "name": "Vad gör älgen?",
+  "approved": 1798122534423
  },
  "ABC-v3-val": {
   "stills": [
@@ -19638,7 +19643,7 @@
  },
  "080-en": {
   "name": "080 Leoparden odlar morötter i boken (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-en-bok",
@@ -19875,11 +19880,13 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/080-en-1224-0443.mp4",
   "duration": 297.6,
   "rendered": "2026-12-24 04:43 (engelska, nattkörning 24/12, molnet)",
-  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-en.mp4"
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-en.mp4",
+  "manusOk": 1798099842433,
+  "approved": 1798114800215
  },
  "090-en": {
   "name": "090 Leoparden städar stallet i boken (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "01-en-bok",
@@ -20041,11 +20048,12 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/090-en-1224-0618.mp4",
   "duration": 218.0,
   "rendered": "2026-12-24 06:18 (engelska, nattkörning 24/12, molnet)",
-  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4"
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
+  "approved": 1798114804644
  },
  "093-en": {
   "name": "093 God natt, bondgården (engelska)",
-  "status": "granska",
+  "status": "klar",
   "manus": [
    [
     "02-solen-gar-ner-pa-garden",
@@ -20212,7 +20220,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/093-en-1224-0605.mp4",
   "duration": 220.2,
   "rendered": "2026-12-24 06:05 (engelska, nattkörning 24/12, molnet)",
-  "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4"
+  "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4",
+  "approved": 1798114809010
  },
  "100-en": {
   "name": "100 Kulan rullar (engelska)",
@@ -20425,8 +20434,9 @@
   "duration": 206.1,
   "rendered": "2026-12-24 13:54 (Ny plats: Stenbacken med två stengrupper målade i samma krita som Dinoland 1, lugnare utsnitt med luft runt gungan och ny gång för lilla dinon.)",
   "file": "produktion/da2/dinorna-gungar/dinorna-gungar-snabb.mp4",
-  "status": "granska",
-  "name": "Dinoland 4: Dinorna gungar"
+  "status": "arkiv",
+  "name": "Dinoland 4: Dinorna gungar",
+  "approved": null
  },
  "dinoland-3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-3-1224-1416.mp4",
@@ -20457,7 +20467,7 @@
   "duration": 215.0,
   "rendered": "2026-12-25 05:13",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "103 What Are the Animals Doing? (EN)",
   "manus": [
    [
@@ -20751,14 +20761,15 @@
     "[warm] See you next time. Bye-bye!"
    ]
   ],
-  "manusAt": "2026-12-24 03:51"
+  "manusAt": "2026-12-24 03:51",
+  "approved": 1798178468687
  },
  "091-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-en-1224-0413.mp4",
   "duration": 285.4,
   "rendered": "2026-12-24 04:13 (engelska, nattkörning 24/12, fframes)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "091 The Puppy Builds a Playground (EN)",
   "manus": [
    [
@@ -20947,14 +20958,15 @@
     "[happy] And bye-bye, little puppy! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-24 04:13"
+  "manusAt": "2026-12-24 04:13",
+  "approved": 1798113624256
  },
  "099-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-en-1224-0430.mp4",
   "duration": 336.2,
   "rendered": "2026-12-24 04:30 (engelska, nattkörning 24/12, fframes)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "099 The Dino and the Egg (EN)",
   "manus": [
    [
@@ -21233,7 +21245,8 @@
     "[happy] And bye-bye, purple dino! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-24 04:30"
+  "manusAt": "2026-12-24 04:30",
+  "approved": 1798114811511
  },
  "057-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/057-pl-1224-0629.mp4",
@@ -21242,7 +21255,7 @@
   "file": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-pl.mp4",
   "status": "klar",
   "name": "057 Katten tvättar händerna (polska)",
-  "approved": 1798170342720
+  "approved": 1798099829125
  },
  "023-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-pl-1224-0637.mp4",
@@ -21251,7 +21264,7 @@
   "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-pl.mp4",
   "status": "klar",
   "name": "023 Björnen tvättar händerna (polska)",
-  "approved": 1798170331398
+  "approved": 1798099827533
  },
  "022-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/022-pl-1224-0642.mp4",
@@ -21278,7 +21291,7 @@
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-pl.mp4",
   "status": "klar",
   "name": "056 Räven går och lägger sig (polska)",
-  "approved": 1798170339858
+  "approved": 1798099821716
  },
  "054-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-pl-1224-0745.mp4",
@@ -21287,7 +21300,7 @@
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
   "status": "klar",
   "name": "054 Lammet badar (polska)",
-  "approved": 1798170334431
+  "approved": 1798099819741
  },
  "029-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/029-pl-1224-0900.mp4",
@@ -21296,15 +21309,16 @@
   "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-pl.mp4",
   "status": "klar",
   "name": "029 Leoparden plockar äpplen (polska)",
-  "approved": 1798159170237
+  "approved": 1798099818325
  },
  "dinoland-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-1-en-1224-0929.mp4",
   "duration": 241.4,
   "rendered": "2026-12-24 09:29 (engelsk version, Shanny)",
   "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en.mp4",
-  "status": "granska",
-  "name": "Dinoland 1 engelska (Dinon vill ha frukt)"
+  "status": "klar",
+  "name": "Dinoland 1 engelska (Dinon vill ha frukt)",
+  "approved": 1798113606344
  },
  "022-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/022-de-1224-0935.mp4",
@@ -21324,7 +21338,7 @@
   "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-pl.mp4",
   "status": "klar",
   "name": "053 Leoparden städar (polska)",
-  "approved": 1798160716594
+  "approved": 1798113542212
  },
  "107": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/107-1224-1305.mp4",
@@ -21367,7 +21381,7 @@
   "duration": 345.4,
   "rendered": "2026-12-24 13:49 (engelska, full kvalitet, Shanny)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "078 Räven och paraplyet i boken (engelska)",
   "manus": [
    [
@@ -21686,7 +21700,8 @@
     "[happy] And bye-bye, little fox! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-24 13:49"
+  "manusAt": "2026-12-24 13:49",
+  "approved": 1798116647336
  },
  "026-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/026-de-1224-1501.mp4",
@@ -21712,7 +21727,7 @@
   "duration": 143.0,
   "rendered": "2026-12-24 15:38 (engelska, full kvalitet, Shanny, prenumerera-kort och bokens musik)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-en.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "098 Traktorn drar loss vagnen (engelska)",
   "manus": [
    [
@@ -21856,7 +21871,8 @@
     "[happy] And bye-bye, little bunny! See you soon!"
    ]
   ],
-  "manusAt": "2026-12-24 15:38"
+  "manusAt": "2026-12-24 15:38",
+  "approved": 1798139518722
  },
  "dinoland-intro": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-intro-1224-1627.mp4",
@@ -22411,7 +22427,7 @@
    ]
   ],
   "manusAt": "2026-12-24 16:39",
-  "approved": 1798169995297
+  "approved": 1798128086680
  },
  "099-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/099-pl-1225-0521.mp4",
@@ -22723,11 +22739,12 @@
    }
   ],
   "rendered": "2026-12-24 16:55 (Den helt raka versionen, som du tyckte var för rak. En ny med kullar i mellanplanet är på väg.)",
-  "status": "granska",
+  "status": "arkiv",
   "name": "Dinoland: den långa dalen (prov, ny horisont du inte sett än)",
   "duration": 20.0,
   "file": "produktion/da2/platser/v3-prov/dal-gang.mp4",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1655.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-1224-1655.mp4",
+  "approved": null
  },
  "112-rorelser": {
   "stills": [
@@ -22741,12 +22758,13 @@
    }
   ],
   "rendered": "2026-12-24 21:32 (riggprov: svansen ligger under täcket i sovposen (täckets övre hörn uppdraget över ryggen))",
-  "status": "granska",
+  "status": "arkiv",
   "layout": "rader",
   "name": "112 Vad gör kaninen? Rörelserna (riggprov)",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/112-rorelser-1224-2132.mp4",
   "duration": 90.6,
-  "file": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4"
+  "file": "avsnitt/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4",
+  "approved": null
  },
  "090-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-de-1224-1707.mp4",
@@ -22949,27 +22967,30 @@
    }
   ],
   "rendered": "2026-12-24 22:31 (Kullen med palmerna sjunker nu mjukt åt vänster bakom klippan (0:36–0:48).)",
-  "status": "granska",
+  "status": "arkiv",
   "name": "Dinoland: den långa dalen, längre platser och puts (gångprov)",
   "duration": 48.0,
   "file": "produktion/da2/platser/dal-gang.mp4",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-kullar-1224-2231.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-dal-kullar-1224-2231.mp4",
+  "approved": null
  },
  "resa-fframes": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/resa-fframes-1224-1715.mp4",
   "duration": 44.4,
   "rendered": "2026-12-24 17:15",
   "file": "../../../../private/tmp/claude-501/s/459137844713/scratchpad/resa-fframes-jamforelse.mp4",
-  "status": "granska",
-  "name": "Kritans resa i fframes: jämförelse"
+  "status": "klar",
+  "name": "Kritans resa i fframes: jämförelse",
+  "approved": 1798138725571
  },
  "104-en-fframes": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-en-fframes-1224-2109.mp4",
   "duration": 285.1,
   "rendered": "2026-12-24 21:09 (0:19 nallens Hello! väntar tills Shanny pratat klart (filmen 0,8 s längre). 1:43 zebran travar med riktiga steg: benen lutar fram och bak i diagonala par, svansen lyfts)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4",
-  "status": "granska",
-  "name": "104 engelska, ny rendering utan trasiga rutor"
+  "status": "klar",
+  "name": "104 engelska, ny rendering utan trasiga rutor",
+  "approved": 1798144340638
  },
  "dinoland-intro-b": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-b-1224-1719.mp4",
@@ -23029,7 +23050,7 @@
   "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-pl.mp4",
   "status": "klar",
   "name": "052 Zebran klär på sig (polska)",
-  "approved": 1798159172998
+  "approved": 1798138526261
  },
  "060-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/060-pl-1224-1801.mp4",
@@ -23038,7 +23059,7 @@
   "file": "avsnitt/060-kaninen-gar-pa-pottan/film/avsnitt-060-pl.mp4",
   "status": "klar",
   "name": "060 Kaninen går på pottan (polska)",
-  "approved": 1798160722729
+  "approved": 1798138525086
  },
  "053-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/053-de-1224-1952.mp4",
@@ -23255,8 +23276,9 @@
    }
   ],
   "rendered": "2026-12-24 22:31",
-  "status": "granska",
-  "name": "Dinoland: nya dalen, längre platser och puts (stillbilder)"
+  "status": "arkiv",
+  "name": "Dinoland: nya dalen, längre platser och puts (stillbilder)",
+  "approved": null
  },
  "114-klocka": {
   "stills": [
@@ -23322,8 +23344,9 @@
   "duration": 107.9,
   "rendered": "2026-12-24 21:27 (riggprov, utan röst)",
   "file": "avsnitt/114-kaninens-dag/rorelser/rorelser-prov.mp4",
-  "status": "granska",
-  "name": "114 Kaninens dag · rörelserna"
+  "status": "klar",
+  "name": "114 Kaninens dag · rörelserna",
+  "approved": 1798178478541
  },
  "dinoland-dal-vinklar": {
   "stills": [
@@ -23353,8 +23376,9 @@
    }
   ],
   "rendered": "2026-12-24 22:31",
-  "status": "granska",
-  "name": "Dinoland: varje plats ur åtta kameralägen (putsad)"
+  "status": "arkiv",
+  "name": "Dinoland: varje plats ur åtta kameralägen (putsad)",
+  "approved": null
  },
  "dinoland-dal-puts": {
   "stills": [
@@ -23393,8 +23417,9 @@
   "duration": 20.0,
   "rendered": "2026-12-24 22:00",
   "file": "produktion/da2/platser/stills/puts/klipp-skogen-och-dammen.mp4",
-  "status": "granska",
-  "name": "Dinoland: putsad dal, rörelsen (skogen 0:00, dammen 0:10)"
+  "status": "klar",
+  "name": "Dinoland: putsad dal, rörelsen (skogen 0:00, dammen 0:10)",
+  "approved": 1798203980498
  },
  "dinoland-3-6-platser": {
   "stills": [
@@ -23420,8 +23445,9 @@
    }
   ],
   "rendered": "2026-12-24 22:12",
-  "status": "granska",
-  "name": "Dinoland 3–6: platserna i dalen (plan)"
+  "status": "arkiv",
+  "name": "Dinoland 3–6: platserna i dalen (plan)",
+  "approved": null
  },
  "dinoland-4-dal": {
   "stills": [
@@ -23817,7 +23843,7 @@
   "rendered": "2026-12-25 03:12",
   "status": "klar",
   "name": "Älgens vecka: två miniatyrer att välja mellan",
-  "approved": 1798175130076
+  "approved": 1798175082047
  },
  "062-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/062-pl-1225-0402.mp4",
@@ -24021,8 +24047,9 @@
   "duration": 28.0,
   "rendered": "2026-12-25 07:26 (Fyra bitar utan ljud, överst som i dag, underst med figuren ritad på grafikkortet. Ska se likadana ut. En ruta tar 0,02–0,1 s i stället för 0,4–1,3 s. Inget är ändrat i filmerna än: får jag lägga in det?)",
   "file": "../../../../private/tmp/claude-501/s/700487329791/scratchpad/bok-figur.mp4",
-  "status": "granska",
-  "name": "Kritans bok och musik: figuren ritad snabbare, jämförelse"
+  "status": "arkiv",
+  "name": "Kritans bok och musik: figuren ritad snabbare, jämförelse",
+  "approved": 1798205976676
  },
  "dinoland-outro": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-outro-1225-0730.mp4",
@@ -24055,16 +24082,18 @@
   "duration": 113.4,
   "rendered": "2026-12-25 09:42 (utan Malins nya repliker (de står som text), rösten kommer 28 december)",
   "file": "produktion/youtube/pussel/pussel-abc-i-l-hd-rust.mp4",
-  "status": "granska",
-  "name": "ABC Mix 3, I–L: tre pussel (jordgloben, krokodilen, lejonet)"
+  "status": "klar",
+  "name": "ABC Mix 3, I–L: tre pussel (jordgloben, krokodilen, lejonet)",
+  "approved": 1798200799644
  },
  "113-v3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/113-v3-1225-1506.mp4",
   "duration": 173.1,
   "rendered": "2026-12-25 15:06 (ny tandkräm på borsten och rutschkanan 0:05–0:17, annars som 13:42)",
   "file": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-v6-hel.mp4",
-  "status": "granska",
-  "name": "Borsta tänderna i två minuter (ny version: bildlyftet)"
+  "status": "arkiv",
+  "name": "Borsta tänderna i två minuter (ny version: bildlyftet)",
+  "approved": null
  },
  "MIX-9-utkast-9": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-9-1225-1057.mp4",
@@ -24144,7 +24173,7 @@
   "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-borsta-tanderna-pa-bondgarden.mp4",
   "status": "klar",
   "name": "116 Borsta tänderna på bondgården",
-  "approved": 1798216668965
+  "approved": 1798210258809
  },
  "MIX-9-utkast-10": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-10-1225-1439.mp4",
