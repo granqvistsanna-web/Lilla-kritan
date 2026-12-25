@@ -1,14 +1,6 @@
 {
- "at": 1798166159,
+ "at": 1798166187,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "render",
-   "koad": 1798163919,
-   "start": 1798164475,
-   "slut": 1798164773,
-   "kod": 0
-  },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/de/rost.txt",
    "vad": "render",
@@ -45,7 +37,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798164423,
-   "start": 1798164904
+   "start": 1798164904,
+   "slut": 1798166187,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
