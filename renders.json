@@ -1,14 +1,6 @@
 {
- "at": 1798206749,
+ "at": 1798206855,
  "jobb": [
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798204507,
-   "start": 1798205620,
-   "slut": 1798206112,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798206068,
-   "start": 1798206625
+   "start": 1798206625,
+   "slut": 1798206854,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
