@@ -1,14 +1,6 @@
 {
- "at": 1798169948,
+ "at": 1798170016,
  "jobb": [
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "kort bit",
-   "koad": 1798168441,
-   "start": 1798168682,
-   "slut": 1798168700,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "hor.sh",
    "vad": "render",
    "koad": 1798169677,
-   "start": 1798169948
+   "start": 1798169948,
+   "slut": 1798170016,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost-ny.mp4",
