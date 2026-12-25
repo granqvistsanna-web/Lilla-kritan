@@ -1,5 +1,5 @@
 {
- "at": 1798218398,
+ "at": 1798218412,
  "jobb": [
   {
    "text": "strip.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg7-bild.mp4",
    "vad": "render",
-   "koad": 1798218366
+   "koad": 1798218366,
+   "start": 1798218412
   },
   {
    "text": "okänt jobb",
