@@ -1,14 +1,6 @@
 {
- "at": 1798180388,
+ "at": 1798180411,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798179268,
-   "start": 1798179584,
-   "slut": 1798179622,
-   "kod": 101
-  },
   {
    "text": "blink.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798180385,
-   "start": 1798180386
+   "start": 1798180386,
+   "slut": 1798180410,
+   "kod": 0
   }
  ]
 }
