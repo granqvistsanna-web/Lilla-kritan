@@ -1,14 +1,6 @@
 {
- "at": 1798240704,
+ "at": 1798240837,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798238837,
-   "start": 1798238837,
-   "slut": 1798239308,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -69,7 +61,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798240157,
-   "start": 1798240157
+   "start": 1798240157,
+   "slut": 1798240836,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
