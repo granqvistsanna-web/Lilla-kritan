@@ -1,5 +1,5 @@
 {
- "at": 1798157968,
+ "at": 1798157970,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -161,6 +161,11 @@
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
    "koad": 1798157850
+  },
+  {
+   "text": "ljud-om.sh",
+   "vad": "render",
+   "koad": 1798157968
   }
  ]
 }
