@@ -1,14 +1,6 @@
 {
- "at": 1798220450,
+ "at": 1798220455,
  "jobb": [
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c.mp4",
-   "vad": "render",
-   "koad": 1798219737,
-   "start": 1798219842,
-   "slut": 1798219895,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798220383,
-   "start": 1798220384
+   "start": 1798220384,
+   "slut": 1798220454,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-gul.mp4",
