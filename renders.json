@@ -1,5 +1,5 @@
 {
- "at": 1798206666,
+ "at": 1798206669,
  "jobb": [
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798204507,
    "start": 1798205620,
    "slut": 1798206112,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798204519,
-   "start": 1798206038,
-   "slut": 1798206073,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798205920,
-   "start": 1798206613
+   "start": 1798206613,
+   "slut": 1798206669,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
