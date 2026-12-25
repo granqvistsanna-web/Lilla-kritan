@@ -1,5 +1,5 @@
 {
- "at": 1798163137,
+ "at": 1798163138,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
-   "koad": 1798162897
+   "koad": 1798162897,
+   "start": 1798163138
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
