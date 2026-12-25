@@ -1,14 +1,6 @@
 {
- "at": 1798174261,
+ "at": 1798174283,
  "jobb": [
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798172193,
-   "start": 1798172434,
-   "slut": 1798172670,
-   "kod": 0
-  },
   {
    "text": "kontrollsv.sh",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798173802,
-   "start": 1798174253
+   "start": 1798174253,
+   "slut": 1798174283,
+   "kod": 0
   },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
