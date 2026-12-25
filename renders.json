@@ -1,5 +1,5 @@
 {
- "at": 1798240423,
+ "at": 1798240429,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798240384
+   "koad": 1798240384,
+   "start": 1798240429
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-de/boken --de",
