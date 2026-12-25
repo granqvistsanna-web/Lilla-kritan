@@ -1,14 +1,6 @@
 {
- "at": 1798241687,
+ "at": 1798241756,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798239646,
-   "start": 1798239646,
-   "slut": 1798240127,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "render",
    "koad": 1798241169,
-   "start": 1798241321
+   "start": 1798241321,
+   "slut": 1798241755,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-de/boken --de",
