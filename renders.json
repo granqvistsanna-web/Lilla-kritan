@@ -1,5 +1,5 @@
 {
- "at": 1798203974,
+ "at": 1798204009,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
@@ -152,6 +152,11 @@
    "text": "bash rendera-nalle-flod.sh strutsen && bash satt-ihop-flod.sh",
    "vad": "sätter ihop",
    "koad": 1798203974
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798204008
   }
  ]
 }
