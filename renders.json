@@ -1,5 +1,5 @@
 {
- "at": 1798207912,
+ "at": 1798207925,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798206068,
    "start": 1798206625,
    "slut": 1798206854,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798206140,
-   "start": 1798206682,
-   "slut": 1798206713,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798207475,
-   "start": 1798207911
+   "start": 1798207911,
+   "slut": 1798207924,
+   "kod": 0
   },
   {
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film",
