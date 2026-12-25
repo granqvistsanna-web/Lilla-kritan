@@ -24406,5 +24406,13 @@
   "file": "produktion/youtube/shorts/algen-rutschkana/algen-rutschkana.mp4",
   "status": "granska",
   "name": "Short: Älgen och rutschkanan (slutrendering)"
+ },
+ "JP-short-077-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-staende-1225-2332.mp4",
+  "duration": 37.0,
+  "rendered": "2026-12-25 23:32 (helskärm 1080×1920 ur boken, utan suddig ruta)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/02-kon-vill-ata-forst-staende.mp4",
+  "status": "granska",
+  "name": "Short 077-2 stående: Kon vill äta först (14 jan)"
  }
 }
