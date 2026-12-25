@@ -5,12 +5,12 @@
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
-**Uppladdad 17 dec 2026 och schemalagd 26 dec 2026 kl. 17:00 (Europe/Stockholm): https://youtu.be/NtTCXGOZ1uI.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce* och *Zimowe bajki*.
+**Uppladdad 17 dec 2026 och schemalagd 26 dec 2026 kl. 17:00 (Europe/Stockholm): https://youtu.be/NtTCXGOZ1uI.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce* och *Zimowe bajki*. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
 
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång (Kritans bok, vinterkväll): Julia (ElevenLabs) berättar, kaninen, fågeln och ekorren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Boken är introt, rösten börjar vid 0:00.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 Inga ljud kräver kredit, enligt den engelska versionen (`en/youtube.md`). Kontrollera om nya polska djurljud läggs till.
 
@@ -28,19 +28,19 @@ Zobacz, książeczka! W środku jest już wieczór. Ale ciemno… a gdzie jest k
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Czyje to ślady? Poznajemy księżyc i gwiazdki, liczymy do trzech i mówimy dobranoc.
 
 0:00 Książeczka! W środku jest wieczór
-[rad 04] Kredka rysuje coś okrągłego. Księżyc!
-[rad 07] Dwa długie uszka. Cześć, króliczku!
-[rad 11] Niebo jest puste. Kredka rysuje gwiazdkę
-[rad 16] Hop, hop… błysk! Jedna, dwie, trzy
-[rad 18] Spadająca gwiazdka! Pomyśl życzenie
-[rad 20] Ślady na śniegu. Czyje to ślady?
-[rad 23] Ptaszek! To ślady ptaszka
-[rad 25] Wiewiórka! Ślady prowadzą do pieńka
-[rad 27] To ślady króliczka!
-[rad 28b] Dobranoc, ptaszku! Dobranoc, wiewiórko!
-[rad 29] Za zimno. Kredka rysuje kołderkę
-[rad 30] Jaki miły zimowy wieczór!
-[rad 33] Pa, pa, księżycu i gwiazdki!
+0:14 Kredka rysuje coś okrągłego. Księżyc!
+0:30 Dwa długie uszka. Cześć, króliczku!
+0:53 Niebo jest puste. Kredka rysuje gwiazdkę
+1:28 Hop, hop… błysk! Jedna, dwie, trzy
+1:49 Spadająca gwiazdka! Pomyśl życzenie
+2:06 Ślady na śniegu. Czyje to ślady?
+2:24 Ptaszek! To ślady ptaszka
+2:36 Wiewiórka! Ślady prowadzą do pieńka
+2:48 To ślady króliczka!
+2:59 Dobranoc, ptaszku! Dobranoc, wiewiórko!
+3:28 Za zimno. Kredka rysuje kołderkę
+3:52 Jaki miły zimowy wieczór!
+4:05 Pa, pa, księżycu i gwiazdki!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

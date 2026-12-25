@@ -2,13 +2,13 @@
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-024-pl.mp4`. Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`.
 
-**Uppladdad 21 dec 2026 och schemalagd 11 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/JwBWSZa4w8w.** Spellista *Bajki o zwierzątkach*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube.
+**Uppladdad 21 dec 2026 och schemalagd 11 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/JwBWSZa4w8w.** Spellista *Bajki o zwierzątkach*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
 **Intro:** 2D-bok, filmen börjar med det polska serieintrot som planerades i omgång 2 (förslag *Historyjki o zwierzątkach!*, inte byggt än). Inget eget intro i `pl/rost.txt`: den filen får ingen kommentarsrad, eftersom `eleven-tagning.py` läser varje rad som en replik.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Första kapitlet tar med serieintrot.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 Inga CC BY-krediter behövs (rösten och effekterna är ElevenLabs eller CC0; se `en/youtube.md`).
 
@@ -26,16 +26,16 @@ Cześć, baranku! Chcesz pobawić się na dworze? To najpierw się ubierzemy! Oj
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jest baranek? A kuku! Gdzie są kaloszki? Tupiemy razem: tup, tup, tup!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 03] Och, baranek! Cześć, baranku!
-[rad 06] Najpierw się ubierzemy. Nie chcesz?
-[rad 09] Kredka rysuje czapkę
-[rad 11] Dziękujemy, kredko! Czapka na główkę
-[rad 14] Gdzie jest baranek? A kuku!
-[rad 18] Ubieramy się: skarpetki
-[rad 21] Gdzie są kaloszki?
-[rad 23] Są! Za stołeczkiem
-[rad 25] Tup, tup, tup!
-[rad 27] Pa, pa, baranku!
+0:14 Och, baranek! Cześć, baranku!
+0:28 Najpierw się ubierzemy. Nie chcesz?
+0:44 Kredka rysuje czapkę
+1:00 Dziękujemy, kredko! Czapka na główkę
+1:13 Gdzie jest baranek? A kuku!
+1:34 Ubieramy się: skarpetki
+1:56 Gdzie są kaloszki?
+2:13 Są! Za stołeczkiem
+2:25 Tup, tup, tup!
+2:37 Pa, pa, baranku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

@@ -3,12 +3,12 @@
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
-**Uppladdad 17 dec 2026 och schemalagd 24 dec 2026 kl. 17:00 (Europe/Stockholm): https://youtu.be/HSbQo0HfNuM.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce* och *Zimowe bajki*.
+**Uppladdad 17 dec 2026 och schemalagd 24 dec 2026 kl. 17:00 (Europe/Stockholm): https://youtu.be/HSbQo0HfNuM.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce* och *Zimowe bajki*. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
 
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång (Kritans bok, den tredje vinterboken efter 064 och 066): Julia (ElevenLabs) berättar, kaninen och den lilla röda fågeln svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Boken är introt, rösten börjar vid 0:00.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediterna för `puff` och `fagel-pip-5` (CC BY 4.0) måste stå i beskrivningen**, samma som på engelska (`en/youtube.md`).
 
@@ -26,19 +26,19 @@ Zobacz, książeczka! W środku jest zima, a stawek pięknie się błyszczy. Cze
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Kto tak ćwierka? Poznajemy lód i zimę, liczymy do dwóch i mówimy razem: ślizgu, ślizgu… stop!
 
 0:00 Książeczka! W środku jest zima
-[rad 04] Cześć, króliczku! Jedna rękawiczka, dwie rękawiczki
-[rad 06] Ups! Stawek zamarzł
-[rad 09] Zimny i śliski. Jak się bawić na lodzie?
-[rad 11] Kredka rysuje łyżwy! Jedna, dwie
-[rad 16] Hura! Prosto w śnieg!
-[rad 24b] Powolutku… ślizgu, ślizgu, stop!
-[rad 26] Ćwir, ćwir! A kto to? Ptaszek
-[rad 29b] Kredka rysuje coś malutkiego
-[rad 29e] Jedna, dwie! Dwie małe łyżewki
-[rad 31b] Króliczek i ptaszek na lodzie
-[rad 33] Wielkie kółko na lodzie
-[rad 35] Jaki piękny zimowy dzień!
-[rad 38] Pa, pa! Do zobaczenia
+0:16 Cześć, króliczku! Jedna rękawiczka, dwie rękawiczki
+0:32 Ups! Stawek zamarzł
+0:46 Zimny i śliski. Jak się bawić na lodzie?
+0:56 Kredka rysuje łyżwy! Jedna, dwie
+1:24 Hura! Prosto w śnieg!
+1:44 Powolutku… ślizgu, ślizgu, stop!
+1:54 Ćwir, ćwir! A kto to? Ptaszek
+2:16 Kredka rysuje coś malutkiego
+2:28 Jedna, dwie! Dwie małe łyżewki
+2:46 Króliczek i ptaszek na lodzie
+2:57 Wielkie kółko na lodzie
+3:08 Jaki piękny zimowy dzień!
+3:22 Pa, pa! Do zobaczenia
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 00.06 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 00.59 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -48,10 +48,26 @@ Extrakontrollen av de polska och tyska filmerna i språk A hittade detta, och ja
 | 029 pl | en tagg: *jesienna bajka dla dzieci* | höstsaga för barn, rätt böjt |
 | 059 de | *Wo kommen die Beeren denn alle rein?* | "Var ska alla bären få plats?", förut kunde det syfta på tassarna |
 | 059 pl | *Ta-dam*, stavat som i manuset | tadaa |
+| 091 de | tre kapiteltider: 3:33, 3:48 och 4:17 (stod på repliken efter) | flaggat av språk B; alla andra nya filmer kontrollerade och rätta |
 
 Kapitlen slogs ihop för att YouTube kräver minst 10 sekunder per kapitel.
 
 **Att titta på:** miniatyren till 061 Tvättbjörnen bygger i sanden visar ett sandslott, men inget slott byggs i filmen. Bilden är samma på alla språk och är inte ändrad.
+
+**Kapitel att klistra in i 15 polska filmer på Mała Kredka.** De laddades upp utan kapitel eftersom tiderna saknades. Nu är de uppmätta och står i varje `pl/youtube.md`. Inget är ändrat på YouTube. Klistra in raderna i beskrivningen, helst före premiären:
+
+| Premiär | Film |
+|---|---|
+| 24 dec (ute) | 072 |
+| 26 dec | 073 |
+| 28 dec | 066 |
+| 30 dec | 075 |
+| 1 jan | 076 |
+| 5 jan | 080 |
+| 7, 9, 11, 13, 15, 17 jan | 020, 021, 024, 026, 027, 028 |
+| 19, 21, 23 jan | 049, 058, 069 |
+
+**Små förskjutningar i äldre tyska texter.** I flera uppladdade tyska filmer (bland annat 020, 049, 054, 060, 062, 064 och 065) ligger kapitlen någon eller några sekunder från repliken. Det stör knappast, så de är inte ändrade.
 
 **Äldre texter med kapitel under 10 sekunder.** Då visar YouTube troligen inga kapitel alls. De flesta är redan publicerade, så jag har inte ändrat dem:
 

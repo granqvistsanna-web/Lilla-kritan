@@ -2,13 +2,13 @@
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-021-pl.mp4`. Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`.
 
-**Uppladdad 21 dec 2026 och schemalagd 9 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/sfjDfk5WIsg.** Spellista *Bajki o zwierzątkach*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube.
+**Uppladdad 21 dec 2026 och schemalagd 9 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/sfjDfk5WIsg.** Spellista *Bajki o zwierzątkach*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
 **Intro:** 2D-bok, filmen börjar med det polska serieintrot som planerades i omgång 2 (förslag *Historyjki o zwierzątkach!*, inte byggt än). Inget eget intro i `pl/rost.txt`: den filen får ingen kommentarsrad, eftersom `eleven-tagning.py` läser varje rad som en replik.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Första kapitlet tar med serieintrot.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 Inga CC BY-krediter behövs (hundens, bollens och stegens ljud är ElevenLabs, lekplatsljudet och stegen i gräset CC0; se `en/youtube.md`).
 
@@ -26,17 +26,16 @@ Cześć, piesku! Oj, oj, nie masz się czym bawić? Patrz, kredka rysuje piłkę
 Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: gdzie jest piłka? Mówimy razem: turlu, turlu! Dziękujemy, kredko!
 
 0:00 Kredka rysuje. Co to będzie?
-[rad 04] Cześć, piesku! Nie masz się czym bawić?
-[rad 07] Kredka rysuje piłkę
-[rad 11] Noskiem w piłkę! Hau, hop!
-[rad 13] Do wiaderka! Turlu, turlu
-[rad 17] Gdzie jest piłka?
-[rad 19] Jest! Za zjeżdżalnią!
-[rad stege-1] Piłka na dachu!
-[rad stege-3] Kredka rysuje drabinkę
-[rad stege-6] Krok, krok, krok!
-[rad 24] Zabawa! Hop, hop!
-[rad 25] Pa, pa, piesku!
+0:18 Cześć, piesku! Nie masz się czym bawić?
+0:36 Kredka rysuje piłkę
+0:58 Noskiem w piłkę! Hau, hop!
+1:15 Do wiaderka! Turlu, turlu
+1:40 Gdzie jest piłka?
+1:57 Jest! Za zjeżdżalnią!
+2:18 Piłka na dachu!
+2:34 Kredka rysuje drabinkę
+2:52 Krok, krok, krok!
+3:15 Zabawa! Hop, hop! Pa, pa, piesku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

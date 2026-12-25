@@ -3,12 +3,12 @@
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
-**Uppladdad 17 dec 2026 och schemalagd 5 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/fOEK3O9ters.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce*.
+**Uppladdad 17 dec 2026 och schemalagd 5 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/fOEK3O9ters.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce*. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
 
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediten för `klonk-1` (CC BY 4.0) måste stå i beskrivningen.** Den är tagen från den svenska versionen (`youtube.md`); avsnittet har ingen engelsk eller tysk YouTube-text. Kontrollera att ljudet är med i den polska filmen.
 
@@ -26,16 +26,16 @@ Zobacz, jakie duże pole! Cześć, lamparciku! Co jest w taczce? Łopatka, grabk
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co jest w taczce? Co rysuje kredka? Liczymy marchewki do pięciu.
 
 0:00 Książeczka! Duże pole
-[rad 03] Cześć, lamparciku! Co jest w taczce?
-[rad 05] Tu rosną marchewki! Podlewamy
-[rad 12] Niebieski ptaszek je marchewki! A sio!
-[rad 16] Teraz są dwa ptaszki!
-[rad 19] Kredka rysuje strach na wróble
-[rad 24] Ptaszki są głodne. Kulka z ziarenkami
-[rad 28] Dobranoc! Dzień dobry, lamparciku!
-[rad 30] Jakie duże marchewki! Zbieramy
-[rad 34] Policzmy marchewki: pięć!
-[rad 38] Pa, pa, lamparciku!
+0:11 Cześć, lamparciku! Co jest w taczce?
+0:27 Tu rosną marchewki! Podlewamy
+1:12 Niebieski ptaszek je marchewki! A sio!
+1:40 Teraz są dwa ptaszki!
+2:13 Kredka rysuje strach na wróble
+2:47 Ptaszki są głodne. Kulka z ziarenkami
+3:14 Dobranoc! Dzień dobry, lamparciku!
+3:35 Jakie duże marchewki! Zbieramy
+4:04 Policzmy marchewki: pięć!
+4:27 Pa, pa, lamparciku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

@@ -31,9 +31,9 @@ Ein gezeichnetes Bilderbuch über Baustellenfahrzeuge, für kleine Kinder von et
 2:28 Ein Kipplaster bringt den Sand
 2:54 Wer hat einen langen Arm und einen Haken?
 3:08 Die Rutsche ist ganz schön schwer
-3:38 Der Spielplatz ist fertig!
-3:56 Eins, zwei, drei, vier Fahrzeuge
-4:11 Tschüss, kleiner Hund! Bis bald!
+3:33 Der Spielplatz ist fertig!
+3:48 Eins, zwei, drei, vier Fahrzeuge
+4:17 Tschüss, kleiner Hund! Bis bald!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

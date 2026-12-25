@@ -3,12 +3,12 @@
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
-**Uppladdad 17 dec 2026 och schemalagd 1 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/7pchcycbgXE.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce*.
+**Uppladdad 17 dec 2026 och schemalagd 1 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/7pchcycbgXE.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce*. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
 
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel. Kapitlen står i filmens ordning (samma som manuset): hästen kommer före katterna, fast radnumren är högre.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediten för `klonk` (CC BY 4.0) måste stå i beskrivningen** (kattluckan slår igen). Den är tagen från den engelska versionen (`en/youtube.md`). Kontrollera att ljudet är med i den polska filmen.
 
@@ -26,18 +26,18 @@ Zobacz, książeczka! Kredka rysuje stajnię. Cześć, lamparciku! Odwiedzimy zw
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: jak robi konik, kotek i osiołek? Gdzie schowało się kociątko? Liczymy do siedmiu.
 
 0:00 Książeczka! Kredka coś rysuje
-[rad 07] Cześć, lamparciku!
-[rad 31] Kto mieszka w stajni? Konik!
-[rad 68] Jak robi konik? Ihaha!
-[rad 10] Kto mieszka w stodole? Kotek i kociątka
-[rad 70] Gdzie jest czarne kociątko? A kuku!
-[rad 19] Piesek! Chcesz się pobawić?
-[rad 23] Kredka rysuje patyk. Aport!
-[rad 29] Idziemy do stajni. Kto to?
-[rad 56] Piesek pomoże! Cześć, osiołku!
-[rad 84] Jak robi osiołek? Io, io!
-[rad 53] Policzmy zwierzątka: siedem!
-[rad 77] Pa, pa, lamparciku!
+0:24 Cześć, lamparciku!
+0:44 Kto mieszka w stajni? Konik!
+1:12 Jak robi konik? Ihaha!
+1:33 Kto mieszka w stodole? Kotek i kociątka
+2:27 Gdzie jest czarne kociątko? A kuku!
+2:52 Piesek! Chcesz się pobawić?
+3:16 Kredka rysuje patyk. Aport!
+3:56 Idziemy do stajni. Kto to?
+4:35 Piesek pomoże! Cześć, osiołku!
+4:50 Jak robi osiołek? Io, io!
+5:14 Policzmy zwierzątka: siedem!
+5:31 Pa, pa, lamparciku!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 
