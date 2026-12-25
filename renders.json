@@ -1,5 +1,5 @@
 {
- "at": 1798206669,
+ "at": 1798206681,
  "jobb": [
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
@@ -161,6 +161,11 @@
    "text": "produktion/youtube/sang-intro-v2/fframes",
    "vad": "render",
    "koad": 1798206665
+  },
+  {
+   "text": "produktion/da2/dinon-sitter-fast",
+   "vad": "kort bit",
+   "koad": 1798206680
   }
  ]
 }
