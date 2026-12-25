@@ -1,14 +1,6 @@
 {
- "at": 1798168253,
+ "at": 1798168391,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798166159,
-   "start": 1798166985,
-   "slut": 1798167152,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798167822,
-   "start": 1798168228
+   "start": 1798168228,
+   "slut": 1798168391,
+   "kod": 0
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
