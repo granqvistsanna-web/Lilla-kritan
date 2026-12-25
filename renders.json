@@ -1,5 +1,5 @@
 {
- "at": 1798172462,
+ "at": 1798172486,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798170016,
    "start": 1798170317,
    "slut": 1798171140,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798170326,
-   "start": 1798170957,
-   "slut": 1798170988,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798172296,
-   "start": 1798172461
+   "start": 1798172461,
+   "slut": 1798172485,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
