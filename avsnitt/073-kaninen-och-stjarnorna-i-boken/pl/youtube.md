@@ -5,7 +5,7 @@
 **Offentlig sedan 19 dec 2026 kl. 23.45** (Sanna: *"gör fler polska videor offentliga"*, alla schemalagda), i stället för det schemalagda datumet.
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte gjord än. Miniatyr: inte gjord än. Inte uppladdad.
-**Uppladdad 17 dec 2026 och schemalagd 26 dec 2026 kl. 17:00 (Europe/Stockholm): https://youtu.be/NtTCXGOZ1uI.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce* och *Zimowe bajki*. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
+**Uppladdad 17 dec 2026 och schemalagd 26 dec 2026 kl. 17:00 (Europe/Stockholm): https://youtu.be/NtTCXGOZ1uI.** Utan kapitel: kapitelraderna (`[rad NN]`, saknade tider) och 0:00-raden togs bort ur beskrivningen på YouTube; lägg in kapitel med riktiga tider när de är räknade. **19 dec 2026:** miniatyren `thumbnail/miniatyr-bok-pl.png (tills vidare; Flow-versionen kommer)` inlagd, spellista *Bajki w książeczce* och *Zimowe bajki*. **25 dec 2026:** kapitlen nedan är uppmätta i filmen och inlagda i beskrivningen på YouTube samma dag (Sanna: *"Yes, paste them"*).
 
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång (Kritans bok, vinterkväll): Julia (ElevenLabs) berättar, kaninen, fågeln och ekorren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.

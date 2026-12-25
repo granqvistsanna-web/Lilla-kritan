@@ -2,7 +2,7 @@
 
 Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-069-pl.mp4`. Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`.
 
-**Uppladdad 21 dec 2026 och schemalagd 23 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/JwjmY-TeDDA.** Spellista *Bajki w książeczce*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube. **25 dec 2026:** kapitlen nedan är uppmätta i filmen men inte inlagda på YouTube.
+**Uppladdad 21 dec 2026 och schemalagd 23 jan 2027 kl. 17:00 (Europe/Stockholm): https://youtu.be/JwjmY-TeDDA.** Spellista *Bajki w książeczce*, gjord för barn. Utan kapitel (som 020): kapitelraderna togs bort ur beskrivningen på YouTube. **25 dec 2026:** kapitlen nedan är uppmätta i filmen och inlagda i beskrivningen på YouTube samma dag (Sanna: *"Yes, paste them"*).
 
 Utkast 15 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
