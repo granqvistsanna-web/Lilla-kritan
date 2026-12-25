@@ -1,5 +1,5 @@
 {
- "at": 1798209660,
+ "at": 1798209677,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -126,6 +126,11 @@
    "start": 1798209635,
    "slut": 1798209659,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798209676
   }
  ]
 }
