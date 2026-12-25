@@ -1,14 +1,6 @@
 {
- "at": 1798204048,
+ "at": 1798204050,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
-   "vad": "render",
-   "koad": 1798202329,
-   "start": 1798202495,
-   "slut": 1798202976,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "skarv.sh",
    "vad": "render",
    "koad": 1798203879,
-   "start": 1798204044
+   "start": 1798204044,
+   "slut": 1798204050,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
