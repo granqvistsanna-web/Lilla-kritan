@@ -1,5 +1,5 @@
 {
- "at": 1798172399,
+ "at": 1798172427,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798170016,
    "start": 1798170317,
    "slut": 1798171140,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798170239,
-   "start": 1798170916,
-   "slut": 1798170923,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
    "vad": "render",
    "koad": 1798171987,
-   "start": 1798172197
+   "start": 1798172197,
+   "slut": 1798172427,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
