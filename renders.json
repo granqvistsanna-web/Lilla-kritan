@@ -1,5 +1,5 @@
 {
- "at": 1798158831,
+ "at": 1798158840,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -7,14 +7,6 @@
    "koad": 1798157281,
    "start": 1798158063,
    "slut": 1798158113,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
-   "vad": "render",
-   "koad": 1798157487,
-   "start": 1798158073,
-   "slut": 1798158094,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798158618,
-   "start": 1798158829
+   "start": 1798158829,
+   "slut": 1798158840,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
