@@ -1,5 +1,5 @@
 {
- "at": 1798177482,
+ "at": 1798177547,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798173445,
    "start": 1798173505,
    "slut": 1798174645,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798173545,
-   "start": 1798173666,
-   "slut": 1798173691,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798176848,
-   "start": 1798177381
+   "start": 1798177381,
+   "slut": 1798177546,
+   "kod": 0
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
