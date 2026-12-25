@@ -1,14 +1,6 @@
 {
- "at": 1798204775,
+ "at": 1798204801,
  "jobb": [
-  {
-   "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-forhandsvisning-hel.mp4",
-   "vad": "render",
-   "koad": 1798203393,
-   "start": 1798203588,
-   "slut": 1798203750,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/sang-intro-v2/fframes",
    "vad": "render",
    "koad": 1798204323,
-   "start": 1798204774
+   "start": 1798204774,
+   "slut": 1798204800,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
