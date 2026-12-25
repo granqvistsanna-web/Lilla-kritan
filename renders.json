@@ -1,5 +1,5 @@
 {
- "at": 1798163904,
+ "at": 1798163916,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798161649,
    "start": 1798162161,
    "slut": 1798162852,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "render",
-   "koad": 1798162025,
-   "start": 1798162657,
-   "slut": 1798162821,
    "kod": 0
   },
   {
@@ -69,7 +61,9 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798162852,
-   "start": 1798163018
+   "start": 1798163018,
+   "slut": 1798163915,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
