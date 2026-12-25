@@ -1,14 +1,6 @@
 {
- "at": 1798240300,
+ "at": 1798240310,
  "jobb": [
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798235240,
-   "start": 1798235240,
-   "slut": 1798235750,
-   "kod": 0
-  },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798240266,
-   "start": 1798240281
+   "start": 1798240281,
+   "slut": 1798240310,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v2.mp4",
