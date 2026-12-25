@@ -21308,9 +21308,11 @@
   "duration": 202.2,
   "rendered": "2026-12-24 09:35 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/022-kaninen-ater-frukost/film/avsnitt-022-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "022 Kaninen äter frukost (tyska)",
-  "approved": 1798152712189
+  "approved": 1798152712189,
+  "publish": "2027-01-19 09:00",
+  "youtube": "https://youtu.be/Cay9aLmCUmQ"
  },
  "053-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/053-pl-1224-0943.mp4",
