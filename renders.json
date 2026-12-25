@@ -1,14 +1,6 @@
 {
- "at": 1798213367,
+ "at": 1798213537,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798211475,
-   "start": 1798211475,
-   "slut": 1798211610,
-   "kod": 1
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798213365,
-   "start": 1798213365
+   "start": 1798213365,
+   "slut": 1798213537,
+   "kod": 1
   }
  ]
 }
