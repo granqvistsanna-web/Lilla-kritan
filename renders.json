@@ -1,14 +1,6 @@
 {
- "at": 1798182999,
+ "at": 1798183013,
  "jobb": [
-  {
-   "text": "produktion/da2/unge-prov",
-   "vad": "kort bit",
-   "koad": 1798182019,
-   "start": 1798182020,
-   "slut": 1798182061,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "render",
    "koad": 1798182795,
-   "start": 1798182977
+   "start": 1798182977,
+   "slut": 1798183012,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
