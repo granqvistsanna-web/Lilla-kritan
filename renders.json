@@ -1,5 +1,5 @@
 {
- "at": 1798203533,
+ "at": 1798203541,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "stillar.sh",
    "vad": "render",
-   "koad": 1798203376
+   "koad": 1798203376,
+   "start": 1798203541
   },
   {
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-forhandsvisning-hel.mp4",
