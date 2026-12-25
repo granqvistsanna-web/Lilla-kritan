@@ -1,5 +1,5 @@
 {
- "at": 1798220057,
+ "at": 1798220059,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur",
@@ -7,14 +7,6 @@
    "koad": 1798218812,
    "start": 1798218827,
    "slut": 1798219122,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798218853,
-   "start": 1798218853,
-   "slut": 1798218943,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798220056,
-   "start": 1798220056
+   "start": 1798220056,
+   "slut": 1798220058,
+   "kod": 0
   }
  ]
 }
