@@ -1,5 +1,5 @@
 {
- "at": 1798172820,
+ "at": 1798172829,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798172528
+   "koad": 1798172528,
+   "start": 1798172828
   },
   {
    "text": "qa-film.sh",
