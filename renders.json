@@ -1,5 +1,5 @@
 {
- "at": 1798179507,
+ "at": 1798179518,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
@@ -124,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798179126
+   "koad": 1798179126,
+   "start": 1798179518
   },
   {
    "text": "produktion/da2/outro",
