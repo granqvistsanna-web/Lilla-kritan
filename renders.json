@@ -1,5 +1,5 @@
 {
- "at": 1798204828,
+ "at": 1798204849,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798203547,
    "start": 1798203757,
    "slut": 1798204073,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes/film/puts/intro-turkos-puts-utan-svep.mp4",
-   "vad": "render",
-   "koad": 1798203589,
-   "start": 1798203860,
-   "slut": 1798203879,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798204360,
-   "start": 1798204827
+   "start": 1798204827,
+   "slut": 1798204848,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
