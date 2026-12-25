@@ -55,6 +55,11 @@ annat står. En rörelse figuren saknar hoppas över; runt 300 fall per figur.
 Filerna hamnar i `js/<mapp>-tat/`, `fall/<mapp>-tat.json`, `rust/<mapp>-tat/` och `sida/<mapp>-tat/`, och committas inte.
 Standardprovets filer rörs inte.
 
+## Undantag från JS-sidan
+
+- **Kaninens gång** (Sanna 2026-12-25, variant D i `prov/gangarm/`): Rust ritar den mjuka armen (`-fram`) framför kroppen när `gang > 0`,
+  JS-sidan den hela armen med vit kant. `figur.html` byter bilden (`gangArm`), så att allt annat fortfarande jämförs mot sidan.
+
 ## Så skrivs en modul
 
 1. Läs figurens `function figur` och `function rita` i `uttryck.html` (och konstanterna ovanför: RIGG, OGON, KINDER, GOM, UT, MUN …),

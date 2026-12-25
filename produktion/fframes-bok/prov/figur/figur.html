@@ -48,7 +48,14 @@ window.klader = Object.fromEntries(Object.entries(KLADER).map(([n, k]) => { if (
 window.bilder = [...new Set(window.bilder)];
 const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
 const bakat = {}, bakaIn = () => Promise.all([...$('kort').querySelectorAll('image')].filter(im => !im.getAttribute('href').startsWith('data:')).map(async im => im.setAttribute('href', await (bakat[im.getAttribute('href')] ||= dataUrl(im.getAttribute('href'))))));
+// Kaninens gång ritar i Rust den mjuka armen framför kroppen (variant D, Sanna 2026-12-25), JS-sidan den hela: provet byter bilden här
+// (gangArm i rita), så att allt annat fortfarande jämförs mot sidan. Bilden måste också med i media.
+const MJUK = MAPP === 'kaninen-kanel' ? ['l', 'r'].map(n => `/assets/karaktarer/${MAPP}/${UNDER}/cut-tunn/kanel-arm-${n}-fram.png`) : [];
+window.bilder.push(...MJUK);
+const mjuk = await Promise.all(MJUK.map(dataUrl));
 await bakaIn();
+const hel = MJUK.length && ['l', 'r'].map(n => G.querySelectorAll('.arm-' + n)[1].getAttribute('href'));
+const gangArm = p => { if (hel) ['l', 'r'].forEach((n, i) => G.querySelectorAll('.arm-' + n)[1].setAttribute('href', (p.gang > 0 ? mjuk : hel)[i])); };
 window.kant.lagg(G); const kantF = $('defs').lastElementChild;
 const P = o => ({ ...L.POSE0, ...o }), pose = n => { const { namn, ...q } = L.POSER[n]; return q; }, U = n => L.param(n);
 const GLAD = L.UTTRYCK.glad ? U('glad') : { ...L.NEUTRAL };
@@ -118,7 +125,7 @@ window.rita = async (i, s) => {
   if (L.HAND && L.sakIn) L.sakIn(G, sak ? SAKER[sak]() : null);
   if (L.kladIn && L.HAND) L.kladIn(G, klad ? { [klad]: KLADER[klad] } : null);
   if (sak || klad) await bakaIn();
-  L.rita(G, f, p);
+  L.rita(G, f, p); gangArm(p);
   await 0;   // igelkottens kantkopior följer armen genom en MutationObserver, som körs först efter en mikrouppgift
   $('brus').setAttribute('seed', 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(3));
   const ru = 3 / s;   // figurKorts kant 3

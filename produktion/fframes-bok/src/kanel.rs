@@ -264,12 +264,19 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
         let armen: Svgr<'a> = if op == 1. { fframes::svgr!(<g transform={tr.clone()}>{im}{tillagg(Plats::Arm(i))}</g>) }
             else { fframes::svgr!(<g transform={tr.clone()} opacity={op}>{im}{tillagg(Plats::Arm(i))}</g>) };
         match j {
-            Some(j) if klader.is_some() => { let arm_klad = motor::klad_arm(ctx, namn, klader, p, &HAND_SAK, i, j, &format!("kanel-{fil}.png"), tr, op);
+            Some(j) if klader.is_some() => { let arm_klad = motor::klad_arm(ctx, namn, klader, p, &HAND_SAK, i, j, &format!("kanel-{}.png", fil.trim_end_matches("-fram")), tr, op);
                 fframes::svgr!(<g>{armen}{arm_klad}</g>) }
             _ => armen,
         }
     };
     let al = |i: usize| if i == 1 { "arm-r" } else { "arm-l" };
+    // gångens bakre arm framför kroppen är den mjuka (-fram, roten tonad), så att den växer ur kroppen i stället för att hoppa fram med
+    // vit kant (variant D, Sanna 2026-12-25; JS-sidan har kvar den hela armen). Saknar filmens media bilden ritas den hela armen som förut.
+    let al_fram = |i: usize| -> &'static str {
+        if !(o.gang && p.gang > 0.) { return al(i); }
+        let (fil, bild) = if i == 1 { ("arm-r-fram", "kanel-arm-r-fram.png") } else { ("arm-l-fram", "kanel-arm-l-fram.png") };
+        if ctx.get_image(bild).is_some() { fil } else { al(i) }
+    };
     // saken i handen (sakRita, hall 1): handen ur armens läge, samma lager som armen
     let sak_i = if p.hall[1] > p.hall[0] { 1 } else { 0 };
     let sak = |fram: bool| -> Svgr<'a> {
@@ -448,7 +455,7 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
             {borsten}
             {ben(0, true)}{stovel(0, true)}{ben(1, true)}{stovel(1, true)}
             {sak(true)}{hand_fram}
-            {arm(0, al(0), &arm_tr[0], arm_op[0][1], Some(1))}{arm(1, al(1), &arm_tr[1], arm_op[1][1], Some(1))}
+            {arm(0, al_fram(0), &arm_tr[0], arm_op[0][1], Some(1))}{arm(1, al_fram(1), &arm_tr[1], arm_op[1][1], Some(1))}
             {arm(0, "arm-l-klapp", &arm_tr[0], arm_op[0][2], Some(2))}{arm(1, "arm-r-klapp", &arm_tr[1], arm_op[1][2], Some(2))}
             {gnistor}
             {sist}
