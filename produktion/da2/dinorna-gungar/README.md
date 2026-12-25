@@ -220,6 +220,20 @@ Det bortre ögat på rosa dinon syns nu helt eller inte alls när `smal` är på
 
 **Kontroll 25/12:** `dinorna-gungar-dalen.mp4` (06:39) är filmen med de sex punkterna, `-forra.mp4` är den Sanna kommenterade. Samma längd (206,1 s) och −14,4 LUFS. Ljudet är oförändrat utom vingarna 181–182,5 s, som följer den nya flygvägen. `qa-film.sh` flaggar bara svart runt prenumerera-kortet. Inga glidande fötter i bild, ingen står still i 3 s. Inte sedd i 1920 × 1080.
 
+## Druvor och vind 25/12 (kväll)
+
+| Tid | Sanna | Ändrat |
+|---|---|---|
+| 0:30, hela | "create new red fruit graphics, maybe more like a grape klase" | Frukten är en liggande klase röda vindruvor med vinblad (`bilder/frukt.png`, Flow med avsnitt 1:s klase som förlaga, 0 krediter). Två klasar i gräset, den andra spegelvänd och lite närmare kameran, så att båda syns bakifrån (0:22). Bären som byttes ut ligger i `bilder/original/frukt-bar.jpg` |
+| 1:33, hela | "subtle rustle of bg elements such as wave in wind" | Dalens vind är 2,2 gånger starkare (`DALEN.vind(2.2)`, prova med `&vind4=`). Vassens toppar rör sig 7–8 bildpunkter i 960 × 540 (förut knappt 4), ormbunkarna 8–11, palmerna vid horisonten 3. Tuvorna vid stenarna stod still förut och vajar nu också. Klippan och rötterna står still |
+| 1:56 (gamla kortet) | "bushes, they look just placed" | Inga lösa buskar finns kvar sedan flytten till dalen. Fyra ensamma grästuvor mitt på ängen är borttagna. Gräset växer i stället vid blommans fot och intill druvorna |
+
+Röst, ljud, tider, kameror och rörelser är orörda. Miniatyren visar ingen frukt och är inte ändrad.
+
+**Kontrollerat:** `dinorna-gungar-dalen.mp4` har samma längd (206,13 s, 6 184 bildrutor) och exakt samma ljud (samma MD5) som filmen före, `dinorna-gungar-dalen-fore-druvor.mp4`. `qa-film.sh` flaggar bara svart runt prenumerera-kortet. Kastet och 1:33 är sedda i täta bilder ur den färdiga filmen, och vinden är mätt i 15 bilder/s: högst en halv bildpunkt per steg, inga ryck. Inte sedd i 1920 × 1080.
+
+`../platser/dal.js` har fått `vind(k)` och `vaja()`. Med styrka 1, som alla andra avsnitt har, är sex provbilder i `dal.html?vind` identiska med den gamla koden.
+
 ## Lilla dinons gränser (mätta 24/12)
 
 | Led | Går bra | Här slutar det |

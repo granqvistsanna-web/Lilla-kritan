@@ -29,6 +29,8 @@ Adressen: `index.html?rost&dal`. För stillbilder: `FRAGA='&dal' node strip.mjs 
 |---|---|
 | `flytta(meter, z = 0)` | flyttar hela dalen, så att `meter` hamnar på z = `z` i avsnittet |
 | `stall(t)` | varje bildruta: vind, vatten och löv, och himlen, horisonten och solens sken efter kameran. Läser `kam`, vilket läge, vilken höjd och lutning den än har |
+| `vind(k)` | hur mycket vassen, träden, ormbunkarna och tuvorna rör sig. 1 = från början (syns knappt). Avsnitt 4 har 2,2 sedan 25/12 (Sanna: *"subtle rustle of bg elements such as wave in wind"*). Skriv `DALEN.vind(2.2);` efter `flytta`. Över ca 3 blir det för mycket |
+| `vaja(material, z, höjd)` | ger ett avsnitts egna tuvor (`THREE.Sprite`) samma vind |
 | `former` | landformerna: `skog-vagg-2`, `skog-vagg`, `palm`, `fraken-vagg`, `klippa-2`, `klippa`, `slanter-0`, `slanter`, `slanter-2`, `stenar`, `stenar-2`, `fjarr-skog`. `userData.b` är bredden i meter |
 | `vatten` | `back` och `damm` |
 | `tuvor`, `blommor`, `vaxter`, `fransar`, `skuggor`, `solflackar`, `fotspar`, `lov` | listor med allt annat som ligger i dalen |

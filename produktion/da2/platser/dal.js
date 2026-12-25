@@ -39,7 +39,8 @@
     sh.fragmentShader = `uniform float uT, uK; ${mask ? 'uniform sampler2D uM;' : ''}\n` + sh.fragmentShader.replace('#include <map_fragment>', `
       vec2 m = vec2(${z0.toFixed(3)} + vMapUv.x * ${bred.toFixed(3)}, vMapUv.y * ${hojd.toFixed(3)});   // läget i meter
       float s = ${styrka.toFixed(3)} * ${mask ? 'texture2D(uM, vMapUv).r' : `smoothstep(${fran.toFixed(2)}, 1., vMapUv.y)`}, pust = .6 + .4 * sin(uT * .55 - m.x * .35);
-      vec2 d = vec2((sin(uT * 1.15 - m.x * .5) * .06 + sin(uT * 3.6 - m.x * 5. + m.y * 7.) * .014) * pust, sin(uT * 3.1 + m.x * 6. + m.y * 5.) * .014 * pust) * s * uK;
+      float fin = min(uK, 1.);   // det korta prasslet växer inte med styrkan: då blir raka stjälkar krokiga. I stället prasslar hela stjälken
+      vec2 d = vec2((sin(uT * 1.15 - m.x * .5) * .06 * uK + sin(uT * 2.6 - m.x * 2.) * .02 * max(uK - 1., 0.) + sin(uT * 3.6 - m.x * 5. + m.y * 7.) * .014 * fin) * pust, sin(uT * 3.1 + m.x * 6. + m.y * 5.) * .014 * fin * pust) * s;
       diffuseColor *= texture2D(map, vMapUv - d / vec2(${bred.toFixed(3)}, ${hojd.toFixed(3)}));`); }; };
   // vattnet: de målade ljusa strecken glider sakta och tonar in och ut, svagt ("the water will need to be animated subtle")
   const glittra = mat => { mat.onBeforeCompile = sh => { sh.uniforms.uT = VIND; sh.fragmentShader = 'uniform float uT;\nfloat vat(vec4 c) { return smoothstep(.02, .12, c.b - c.r) * c.a; }\n' + sh.fragmentShader.replace('#include <map_fragment>', `
