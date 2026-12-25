@@ -1,5 +1,5 @@
 {
- "at": 1798218258,
+ "at": 1798218295,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798217532,
    "start": 1798217578,
    "slut": 1798217747,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798217573,
-   "start": 1798217648,
-   "slut": 1798217668,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "förhandsvisning",
    "koad": 1798218242,
-   "start": 1798218243
+   "start": 1798218243,
+   "slut": 1798218294,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
