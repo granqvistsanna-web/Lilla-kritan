@@ -1,5 +1,5 @@
 {
- "at": 1798157282,
+ "at": 1798157385,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798155124,
    "start": 1798155921,
    "slut": 1798157117,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798155682,
-   "start": 1798156088,
-   "slut": 1798156134,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798156958,
-   "start": 1798157213
+   "start": 1798157213,
+   "slut": 1798157385,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
