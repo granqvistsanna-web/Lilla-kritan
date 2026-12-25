@@ -1,5 +1,5 @@
 {
- "at": 1798202074,
+ "at": 1798202088,
  "jobb": [
   {
    "text": "skarv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
-   "koad": 1798201952
+   "koad": 1798201952,
+   "start": 1798202087
   },
   {
    "text": "okänt jobb",
