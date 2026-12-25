@@ -1,5 +1,5 @@
 {
- "at": 1798174647,
+ "at": 1798174652,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798174261
+   "koad": 1798174261,
+   "start": 1798174652
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
