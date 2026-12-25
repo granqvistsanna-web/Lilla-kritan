@@ -1,5 +1,5 @@
 {
- "at": 1798172857,
+ "at": 1798172866,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -130,7 +130,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798172670
+   "koad": 1798172670,
+   "start": 1798172866
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
