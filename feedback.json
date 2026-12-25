@@ -28071,9 +28071,10 @@
   "sec": 62,
   "tags": [],
   "note": "there are two diffrent bg in video? why? it gets confusng",
-  "fixed": false,
+  "fixed": true,
   "at": 1798203889827,
-  "render": "2026-12-25 13:48 (Omklippt efter sex punkter: lilla dinon gäspar mot kameran, grästuss på nosen, gräset snurrar och singlar, svansscenen struken, solen går ner i bild innan kritan kommer, trollsländan somnar på huvudet.)"
+  "render": "2026-12-25 13:48 (Omklippt efter sex punkter: lilla dinon gäspar mot kameran, grästuss på nosen, gräset snurrar och singlar, svansscenen struken, solen går ner i bild innan kritan kommer, trollsländan somnar på huvudet.)",
+  "fixedAt": 1798206494244
  },
  "lv97u160vtmy1a8zwd": {
   "ep": "dinoland-5",
