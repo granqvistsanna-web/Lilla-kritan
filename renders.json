@@ -1,5 +1,5 @@
 {
- "at": 1798219463,
+ "at": 1798219465,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kontroll",
-   "koad": 1798219463
+   "koad": 1798219463,
+   "start": 1798219463
   }
  ]
 }
