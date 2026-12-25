@@ -23408,22 +23408,25 @@
  "dinoland-4-dal": {
   "stills": [
    {
-    "label": "Kamerorna 0:05–1:20, gamla platsen till vänster och klippans kant till höger",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2318-1.jpg"
+    "label": "Miniatyr, utkast",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-1.png"
    },
    {
-    "label": "Kamerorna 1:20–2:20",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2318-2.jpg"
+    "label": "Före och efter 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-2.jpg"
    },
    {
-    "label": "Kamerorna 2:20–slutet",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1224-2318-3.jpg"
+    "label": "Före och efter 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-3.jpg"
+   },
+   {
+    "label": "Före och efter 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-4.jpg"
    }
   ],
-  "rendered": "2026-12-25 06:06 (Version 25/12 kl. 03:48, efter oberoende granskning: 9 av 25 fynd rättade (ögon, trollsländan på nosen, fruktsmulor, sucken, stilla stunder). Samma ljud och tider. Inte sett av Sanna än.)",
+  "rendered": "2026-12-25 06:07",
   "status": "granska",
   "name": "Dinoland 4: Dinorna gungar vid klippans kant (film och stillbilder)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0605.mp4",
   "duration": 206.1,
   "file": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4"
  },
