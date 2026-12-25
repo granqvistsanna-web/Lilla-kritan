@@ -1,14 +1,6 @@
 {
- "at": 1798209843,
+ "at": 1798209997,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "kort bit",
-   "koad": 1798207201,
-   "start": 1798207458,
-   "slut": 1798207595,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798209834,
-   "start": 1798209834
+   "start": 1798209834,
+   "slut": 1798209996,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
