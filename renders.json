@@ -1,5 +1,5 @@
 {
- "at": 1798206584,
+ "at": 1798206590,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798205912
+   "koad": 1798205912,
+   "start": 1798206589
   },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
