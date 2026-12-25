@@ -1,5 +1,5 @@
 {
- "at": 1798210104,
+ "at": 1798210106,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
-   "koad": 1798210103
+   "koad": 1798210103,
+   "start": 1798210103
   }
  ]
 }
