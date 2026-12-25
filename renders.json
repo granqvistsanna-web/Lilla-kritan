@@ -1,5 +1,5 @@
 {
- "at": 1798158544,
+ "at": 1798158548,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798158157
+   "koad": 1798158157,
+   "start": 1798158548
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
