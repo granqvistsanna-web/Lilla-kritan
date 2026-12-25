@@ -1,5 +1,5 @@
 {
- "at": 1798162867,
+ "at": 1798162873,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798160667,
    "start": 1798160863,
    "slut": 1798161649,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798160854,
-   "start": 1798161380,
-   "slut": 1798161433,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "prov27.sh",
    "vad": "render",
    "koad": 1798162222,
-   "start": 1798162853
+   "start": 1798162853,
+   "slut": 1798162873,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
