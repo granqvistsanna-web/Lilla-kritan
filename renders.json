@@ -1,18 +1,12 @@
 {
- "at": 1798210675,
+ "at": 1798210756,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798207331,
-   "start": 1798207482
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "kort bit",
-   "koad": 1798207632,
-   "start": 1798209189,
-   "slut": 1798209243,
+   "start": 1798207482,
+   "slut": 1798210756,
    "kod": 0
   },
   {
