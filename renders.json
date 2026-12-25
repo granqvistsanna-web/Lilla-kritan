@@ -1,5 +1,5 @@
 {
- "at": 1798166463,
+ "at": 1798166472,
  "jobb": [
   {
    "text": "diff.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
-   "koad": 1798165645
+   "koad": 1798165645,
+   "start": 1798166471
   },
   {
    "text": "qa-film.sh",
