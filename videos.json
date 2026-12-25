@@ -24050,5 +24050,13 @@
   "status": "klar",
   "name": "Dinoland: eget prenumerera-kort (förslag)",
   "approved": 1798180463909
+ },
+ "fordon-mix": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/fordon-mix-1225-0848.mp4",
+  "duration": 1695.0,
+  "rendered": "2026-12-25 08:50 (utkast 2: tio filmer, nyast först, och nio Gissa teckningen emellan. Ny: helikoptern utan bokstaven H)",
+  "file": "produktion/youtube/mix/fordon-mix/fordon-mix-utkast-2.mp4",
+  "status": "granska",
+  "name": "Fordon-mixen (28 min)"
  }
 }
