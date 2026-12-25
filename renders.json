@@ -1,19 +1,11 @@
 {
- "at": 1798210385,
+ "at": 1798210454,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798207331,
    "start": 1798207482
-  },
-  {
-   "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film",
-   "vad": "sätter ihop",
-   "koad": 1798207493,
-   "start": 1798207930,
-   "slut": 1798208900,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -131,7 +123,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798210279,
-   "start": 1798210279
+   "start": 1798210279,
+   "slut": 1798210454,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
