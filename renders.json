@@ -1,5 +1,5 @@
 {
- "at": 1798209310,
+ "at": 1798209320,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798209139
+   "koad": 1798209139,
+   "start": 1798209320
   },
   {
    "text": "diag.mjs",
