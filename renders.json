@@ -1,5 +1,5 @@
 {
- "at": 1798206332,
+ "at": 1798206486,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798204133,
    "start": 1798204630,
    "slut": 1798204824,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes",
-   "vad": "render",
-   "koad": 1798204323,
-   "start": 1798204774,
-   "slut": 1798204800,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
    "vad": "render",
    "koad": 1798204758,
-   "start": 1798206114
+   "start": 1798206114,
+   "slut": 1798206485,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
