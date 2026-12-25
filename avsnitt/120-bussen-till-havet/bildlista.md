@@ -10,9 +10,9 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 | 2 | Kod | solstrimmor som rör sig, ljusnät på sanden, små bubblor, sandmoln vid hjulen | **ny** i fframes | ☐ |
 | 3 | Kod | glas i bussens fönster utifrån, en svag ljus ton över nallen | **ny** i `utsidan/`. Tonas bort före glidet in | ☐ |
 | 4 | Kod | bubblor bakom träramen i fönsterbilden | **ny** i `stopp/`, i lagret utanför rutan | ☐ |
-| 5 | Lager | stor rosa grenkorall (sju grenar), bred orange buske, fem gula rörsvampar, låg persikofärgad kupol | **ny 25/12 kväll**, prompt nedan | ☐ visad i bussprovet |
-| 6 | Lager | sjögräs: ett högt tätt knippe (sköldpaddan), två lösa strån och ett litet knippe | **ny 25/12 kväll**, prompt nedan | ☐ visad i bussprovet |
-| 7 | Lager | rund sten (krabban), stor låg sten (bläckfisken) | **ny 25/12 kväll**, samma ark som 6 | ☐ visad i bussprovet |
+| 5 | Lager | stor rosa grenkorall (sju grenar), bred orange buske, fem gula rörsvampar, låg persikofärgad kupol | **ny 25/12 kväll**, prompt nedan | ✅ godkänd 2026-12-25 |
+| 6 | Lager | sjögräs: ett högt tätt knippe (sköldpaddan), två lösa strån och ett litet knippe | **ny 25/12 kväll**, prompt nedan | ✅ godkänd 2026-12-25 |
+| 7 | Lager | rund sten (krabban), stor låg sten (bläckfisken) | **ny 25/12 kväll**, samma ark som 6 | ✅ godkänd 2026-12-25 |
 | 8 | Intro | ikonen vågen till planeten (`HAVET` i koden finns) | **ny**, prompt nedan. Ersätter introts gamla våg | ✅ vald 2026-12-25 |
 | 9 | Djur | **krabban**, framifrån | **ny**, prompt nedan | ✅ vald 2026-12-25 |
 | 10 | Djur | **sköldpaddan** i profil | **ny**, prompt nedan | ✅ vald 2026-12-25 |
@@ -25,10 +25,10 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 | 17 | Nallen | klappar, sträcker på halsen, vinkar, dricker, fnissar, gungar | seriens klipp: `klappar`, `stracker`, `arm`, `kakao`, `fnissar`, `gungar`. Inget nytt Flow-klipp | ☑ |
 | 18 | Nallen | letar med blicken, lutar örat mot snäckan | blicken och lutningen i kod, på `andas`. Prova i närbilden | ☐ |
 | 19 | Miniatyr | delfinen stor, nallen i bussfönstret | ny, när delfinen är godkänd | ☐ |
-| 20 | Lager | **revväggen**: fyra mjuka terrasser av persikofärgad revsten med små korallträdgårdar, platsens egen form | **ny**, prompt nedan. Linjefri omritning | ☐ visad i bussprovet |
-| 21 | Lager | bleka revsiluetter långt bort, två rader i en enda ton | **ny**, prompt nedan. Läggs bakom sanden med dis | ☐ visad i bussprovet |
-| 22 | Lager | tre korallgrupper på låga kullar: stor, mellan, liten | **ny**, prompt nedan | ☐ visad i bussprovet |
-| 23 | Lager | förgrund nära kameran: teal sjögräs, rosa rörkoraller, grönt sjögräs, stor gyllenorange kupol | **ny**, prompt nedan. Läggs lite oskarp i nedre hörnen | ☐ visad i bussprovet |
+| 20 | Lager | **revväggen**: fyra mjuka terrasser av persikofärgad revsten med små korallträdgårdar, platsens egen form | **ny**, prompt nedan. Linjefri omritning | ✅ godkänd 2026-12-25 |
+| 21 | Lager | bleka revsiluetter långt bort, två rader i en enda ton | **ny**, prompt nedan. Läggs bakom sanden med dis | ✅ godkänd 2026-12-25 |
+| 22 | Lager | tre korallgrupper på låga kullar: stor, mellan, liten | **ny**, prompt nedan | ✅ godkänd 2026-12-25 |
+| 23 | Lager | förgrund nära kameran: teal sjögräs, rosa rörkoraller, grönt sjögräs, stor gyllenorange kupol | **ny**, prompt nedan. Läggs lite oskarp i nedre hörnen | ✅ godkänd 2026-12-25 |
 
 **Gjort 2026-12-25 (0 krediter):** [`djur-prov.jpg`](djur-prov.jpg) (djuren, A och B), [`lager-prov.jpg`](lager-prov.jpg) (vattnet, lagren och sakerna, A och B) och [`havet-prov.jpg`](havet-prov.jpg) (allt i samma bild, byggt av `prov.py` med grova urklipp och provögon). Originalen ligger i `original/` och `lager/original/`.
 
@@ -39,7 +39,7 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 - Bläckfisken A har huvudet som egen bit, och alla åtta armar syns. I B sitter armarna ihop med huvudet.
 - Delfinen gjordes om en gång. Omgång 1 (`delfin-omgang-1-*.jpeg`) såg ut som en val. Stjärtfenan sitter ihop med kroppen och ska vara en egen bit.
 
-**Nytt hav 2026-12-25 kväll, riktning B Revväggen** (Sanna valde B av tre riktningar, [`riktningar-prov.jpg`](riktningar-prov.jpg) och [`riktningar-med-djur.jpg`](riktningar-med-djur.jpg); A var en korallbåge, C en lagun). Det första havet var tomt och platt. Det nya har djup i tre plan: bleka revsiluetter långt bort med dis, det färgrika mellanplanet (revväggen, korallgrupperna och gömställena) och stora mjuka former nära kameran i nedre hörnen. Sakerna står i täta grupper med olika höjd och stora lugna ytor emellan, där djuren syns. Allt är nyritat i Flow (Nano Banana 2.1, 2K, 0 krediter), ingen äldre havsbild är förlaga. `lager-prov.jpg` och `havet-prov.jpg` visar det första havet och gäller inte längre för lagren.
+**Nytt hav 2026-12-25 kväll, riktning B Revväggen** **Godkänt av Sanna 2026-12-25** (bussprovet med utsidan och de fyra stoppen). (Sanna valde B av tre riktningar, [`riktningar-prov.jpg`](riktningar-prov.jpg) och [`riktningar-med-djur.jpg`](riktningar-med-djur.jpg); A var en korallbåge, C en lagun). Det första havet var tomt och platt. Det nya har djup i tre plan: bleka revsiluetter långt bort med dis, det färgrika mellanplanet (revväggen, korallgrupperna och gömställena) och stora mjuka former nära kameran i nedre hörnen. Sakerna står i täta grupper med olika höjd och stora lugna ytor emellan, där djuren syns. Allt är nyritat i Flow (Nano Banana 2.1, 2K, 0 krediter), ingen äldre havsbild är förlaga. `lager-prov.jpg` och `havet-prov.jpg` visar det första havet och gäller inte längre för lagren.
 
 **Lagren** klipps med `lager/klipp.py` (`python3 lager/klipp.py`, eller ett ark i taget) ur arken i `lager/original/rev-*.jpeg` (2688 px breda) till `lager/*.png`, `lager/havet.jpg` och `lager/havet-sand.png`:
 
@@ -47,6 +47,7 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 - **Bakgrunden** (`vatten()`): blått vrids mot ren turkos (`TURKOS`), sanden får mer gyllene mättnad (`SAND`), ljusnätet dämpas (`NAT`, vita linjer ska synas lite) och kanterna jämnas ut, så att bilden kan läggas spegelvänd bredvid sig själv utan skarv.
 - **`havet-sand.png`** är sanden som eget lager. De bleka reven (`fjarran-1`, `fjarran-2`) läggs mellan `havet.jpg` och sanden, så att deras fot göms bakom dynen. Filmen behöver alltså tre rader som glider olika fort: vattnet, de bleka reven och sanden.
 - Lagren: `revvagg`, `korall-rosa`, `korall-orange`, `svamp-gul`, `korall-kupol`, `gras-hogt`, `gras-1`, `gras-2`, `gras-knippe`, `sten-rund`, `sten-lag`, `grupp-stor`, `grupp-mellan`, `grupp-liten` och förgrunden `fram-gras-teal`, `fram-ror-rosa`, `fram-gras-gron`, `fram-kupol`. De gamla `gras-3`, `korall-gul` och `korall-lila` är borttagna.
+- **I filmens media (2026-12-25, efter godkännandet):** `python3 produktion/kritans-resa/stopp/klipp-havet.py` lägger lagren i `produktion/kritans-resa/stopp/media/` som `havet.jpg`, `havet-sand.png` och `havet-<lager>.png` (26 filer), i ca 1,2 gånger provets storlek. `havet-revvagg`, `havet-sten-rund`, `havet-grupp-mellan` och `havet-grupp-liten` har också en liten kopia (`-liten`) för när de står långt bort, eftersom fframes kan blanda ihop bilder som ritas under halva sin storlek. Dockorna, fiskarna, snäckan och vågen är inte med.
 
 **Bussen under vattnet (stillbild, `buss-prov.py`, `python3 buss-prov.py underlag`):** [`buss-prov.jpg`](buss-prov.jpg), före: [`buss-prov-fore.jpg`](buss-prov-fore.jpg). Bussen är lyft ur filmen från savannen och nallen ur filmen från isen. Platserna står som listor sist i skriptet (`UTE_BAK`, `UTE_FRAM`, `UTE_NARA`, `STOPP`: lager, x, fot, höjd, dis, skugga), bakifrån och fram, så att filmen kan ta måtten därifrån.
 
