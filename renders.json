@@ -1,5 +1,5 @@
 {
- "at": 1798180411,
+ "at": 1798180434,
  "jobb": [
   {
    "text": "blink.sh",
@@ -126,6 +126,11 @@
    "start": 1798180386,
    "slut": 1798180410,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "förhandsvisning",
+   "koad": 1798180433
   }
  ]
 }
