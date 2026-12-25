@@ -1,5 +1,5 @@
 {
- "at": 1798223856,
+ "at": 1798223876,
  "jobb": [
   {
    "text": "produktion/da2/intro/rendera.mjs",
@@ -120,6 +120,11 @@
    "start": 1798223843,
    "slut": 1798223856,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798223876
   }
  ]
 }
