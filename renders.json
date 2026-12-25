@@ -1,5 +1,5 @@
 {
- "at": 1798174283,
+ "at": 1798174295,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1798174039
+   "koad": 1798174039,
+   "start": 1798174294
   },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
