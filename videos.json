@@ -23740,5 +23740,13 @@
   "rendered": "2026-12-25 02:12",
   "status": "granska",
   "name": "114 Kaninens dag · miniatyr, två förslag"
+ },
+ "061-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/061-pl-1225-0214.mp4",
+  "duration": 248.6,
+  "rendered": "2026-12-25 02:15 (polska, spår A 24/12, molnet)",
+  "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061-pl.mp4",
+  "status": "pagar",
+  "name": "061 Tvättbjörnen bygger i sanden (polska)"
  }
 }
