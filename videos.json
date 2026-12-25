@@ -23800,5 +23800,13 @@
   "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-pl.mp4",
   "status": "pagar",
   "name": "062 Sommaren i boken (polska)"
+ },
+ "063-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/063-pl-1225-0416.mp4",
+  "duration": 336.2,
+  "rendered": "2026-12-25 04:16 (polska, spår A 24/12, molnet)",
+  "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-pl.mp4",
+  "status": "pagar",
+  "name": "063 Hösten i boken (polska)"
  }
 }
