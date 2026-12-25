@@ -1,19 +1,11 @@
 {
- "at": 1798210106,
+ "at": 1798210258,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798207331,
    "start": 1798207482
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798207475,
-   "start": 1798207911,
-   "slut": 1798207924,
-   "kod": 0
   },
   {
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798210103,
-   "start": 1798210103
+   "start": 1798210103,
+   "slut": 1798210258,
+   "kod": 0
   }
  ]
 }
