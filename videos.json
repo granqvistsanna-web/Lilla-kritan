@@ -24077,5 +24077,13 @@
   "file": "produktion/youtube/pussel/pussel-abc-i-l-hd-rust.mp4",
   "status": "granska",
   "name": "ABC Mix 3, I–L: tre pussel (jordgloben, krokodilen, lejonet)"
+ },
+ "113-v3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/113-v3-1225-0955.mp4",
+  "duration": 173.1,
+  "rendered": "2026-12-25 09:55 (tio bildförbättringar, den gamla ligger kvar på 113)",
+  "file": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-v3-hel.mp4",
+  "status": "granska",
+  "name": "Borsta tänderna i två minuter (ny version: bildlyftet)"
  }
 }
