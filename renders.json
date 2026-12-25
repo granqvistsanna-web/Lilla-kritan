@@ -1,5 +1,5 @@
 {
- "at": 1798161022,
+ "at": 1798161276,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798158962,
    "start": 1798159278,
    "slut": 1798160064,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken",
-   "vad": "render",
-   "koad": 1798159195,
-   "start": 1798159451,
-   "slut": 1798159495,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798160482,
-   "start": 1798160753
+   "start": 1798160753,
+   "slut": 1798161275,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
