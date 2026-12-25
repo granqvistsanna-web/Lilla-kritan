@@ -1,5 +1,5 @@
 {
- "at": 1798172189,
+ "at": 1798172193,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1798169202,
    "start": 1798169488,
    "slut": 1798170903,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798169770,
-   "start": 1798170251,
-   "slut": 1798170278,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
    "vad": "render",
    "koad": 1798171960,
-   "start": 1798172126
+   "start": 1798172126,
+   "slut": 1798172193,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
