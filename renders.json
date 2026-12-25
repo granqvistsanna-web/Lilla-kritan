@@ -1,5 +1,5 @@
 {
- "at": 1798175390,
+ "at": 1798175395,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798174327
+   "koad": 1798174327,
+   "start": 1798175395
   },
   {
    "text": "kontrollsv.sh",
