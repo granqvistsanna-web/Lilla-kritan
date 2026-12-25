@@ -1,5 +1,5 @@
 {
- "at": 1798177137,
+ "at": 1798177174,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -7,14 +7,6 @@
    "koad": 1798173162,
    "start": 1798173268,
    "slut": 1798173602,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798173303,
-   "start": 1798173483,
-   "slut": 1798173503,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "rorelsekoll.mjs",
    "vad": "render",
    "koad": 1798175557,
-   "start": 1798177137
+   "start": 1798177137,
+   "slut": 1798177173,
+   "kod": 0
   },
   {
    "text": "en.sh",
