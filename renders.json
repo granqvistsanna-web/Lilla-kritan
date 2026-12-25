@@ -1,5 +1,5 @@
 {
- "at": 1798162451,
+ "at": 1798162460,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -152,11 +152,6 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798162266
-  },
-  {
-   "text": "miniatyr-render.mjs --de",
-   "vad": "render",
-   "koad": 1798162451
   }
  ]
 }
