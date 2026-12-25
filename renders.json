@@ -1,14 +1,6 @@
 {
- "at": 1798164416,
+ "at": 1798164423,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798162266,
-   "start": 1798162867,
-   "slut": 1798162948,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798163388,
-   "start": 1798163524
+   "start": 1798163524,
+   "slut": 1798164422,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
