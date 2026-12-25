@@ -1,5 +1,5 @@
 {
- "at": 1798206073,
+ "at": 1798206080,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "nasta.sh",
    "vad": "render",
-   "koad": 1798204711
+   "koad": 1798204711,
+   "start": 1798206080
   },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
