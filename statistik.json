@@ -1,5 +1,5 @@
 {
- "at": 1798112447,
+ "at": 1798198695,
  "kanaler": {
   "sv": {
    "namn": "Lilla Kritan",
@@ -15,6 +15,11 @@
      "2026-12-24",
      119,
      50600
+    ],
+    [
+     "2026-12-25",
+     120,
+     53487
     ]
    ]
   },
@@ -32,6 +37,11 @@
      "2026-12-24",
      26,
      10416
+    ],
+    [
+     "2026-12-25",
+     31,
+     12749
     ]
    ]
   },
@@ -49,6 +59,11 @@
      "2026-12-24",
      6,
      2926
+    ],
+    [
+     "2026-12-25",
+     10,
+     3826
     ]
    ]
   },
@@ -66,15 +81,29 @@
      "2026-12-24",
      2,
      23
+    ],
+    [
+     "2026-12-25",
+     2,
+     31
     ]
    ]
   }
  },
  "videor": [
   {
+   "id": "8rD_o0dZIk8",
+   "t": "Kritans ABC: Bokstaven L | Lammet leker tittut 🐑 Lär dig alfabetet | Lilla Kritan",
+   "v": 0,
+   "s": 283,
+   "typ": "ABC",
+   "k": "sv",
+   "d": "2026-12-25"
+  },
+  {
    "id": "B7QhZFNVMv4",
    "t": "Kritans ABC: Bokstaven K | Kaninen har kalas 🐰 Lär dig alfabetet | Lilla Kritan",
-   "v": 0,
+   "v": 83,
    "s": 273,
    "typ": "ABC",
    "k": "sv",
@@ -83,7 +112,7 @@
   {
    "id": "FhvnLbnOOAI",
    "t": "Lucka 24 🎁 Leoparden vaknar på julafton | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 21,
+   "v": 35,
    "s": 246,
    "typ": "Jul",
    "k": "sv",
@@ -92,7 +121,7 @@
   {
    "id": "KaIsr5gzNi0",
    "t": "Ett, två, tre 🐣🐸 | Räknesång för barn – tre ägg blir tre kycklingar | Lilla Kritan",
-   "v": 16,
+   "v": 30,
    "s": 141,
    "typ": "Sånger",
    "k": "sv",
@@ -101,7 +130,7 @@
   {
    "id": "6cdjvVWxoZM",
    "t": "Kritans ABC: Bokstaven J | Jordgubben fryser 🍓 Lär dig alfabetet | Lilla Kritan",
-   "v": 70,
+   "v": 115,
    "s": 296,
    "typ": "ABC",
    "k": "sv",
@@ -110,7 +139,7 @@
   {
    "id": "e1LlQmoK09k",
    "t": "Lucka 23 ❄️ Kaninen bygger torn | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 54,
+   "v": 70,
    "s": 192,
    "typ": "Jul",
    "k": "sv",
@@ -119,7 +148,7 @@
   {
    "id": "ZaR_1Rzp9gk",
    "t": "Kritans ABC: Bokstaven I | Igelkotten bygger en koja 🦔 Lär dig alfabetet | Lilla Kritan",
-   "v": 113,
+   "v": 164,
    "s": 265,
    "typ": "ABC",
    "k": "sv",
@@ -128,7 +157,7 @@
   {
    "id": "OX1ma_y3Qt8",
    "t": "Lucka 22 🎄 Musen pyntar granen | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 83,
+   "v": 100,
    "s": 270,
    "typ": "Jul",
    "k": "sv",
@@ -137,7 +166,7 @@
   {
    "id": "UTlRpKsys6c",
    "t": "Lär dig bokstäverna E till H 🔤 23 min tecknat barnprogram på svenska | Kritans ABC",
-   "v": 557,
+   "v": 743,
    "s": 1407,
    "typ": "Långa mixar",
    "k": "sv",
@@ -146,7 +175,7 @@
   {
    "id": "QNXR6UDBivE",
    "t": "Kritans ABC: Bokstaven H | Hunden vill ha skugga 🐶 Lär dig alfabetet | Lilla Kritan",
-   "v": 91,
+   "v": 126,
    "s": 287,
    "typ": "ABC",
    "k": "sv",
@@ -155,7 +184,7 @@
   {
    "id": "zRUt2O7ytgU",
    "t": "Tittut i julskogen 🐷🎄 | Lek tittut med grisen i snön | Lilla Kritan",
-   "v": 29,
+   "v": 37,
    "s": 118,
    "typ": "Tittut",
    "k": "sv",
@@ -164,7 +193,7 @@
   {
    "id": "McA6p__W26U",
    "t": "Lucka 21 💗 Rosa sången | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 58,
+   "v": 90,
    "s": 216,
    "typ": "Jul",
    "k": "sv",
@@ -173,7 +202,7 @@
   {
    "id": "BI2A7oQV9D8",
    "t": "Gissa ljudet! 🐄🚂 Lär dig djurljud och fordon för små barn | lilla kritan",
-   "v": 997,
+   "v": 1300,
    "s": 614,
    "typ": "Pussel och gissa",
    "k": "sv",
@@ -182,7 +211,7 @@
   {
    "id": "On7bohWbcUU",
    "t": "Tåget går 🚂🐑 | Barnsång om tåg – tuff, tuff, tuff! | Lilla Kritan",
-   "v": 29,
+   "v": 43,
    "s": 118,
    "typ": "Sånger",
    "k": "sv",
@@ -191,7 +220,7 @@
   {
    "id": "oFwU5Qjd1YQ",
    "t": "Lär dig årstiderna: vinter 🌙⭐🐰 | Kaninen och stjärnorna | Kritans bok | Lilla Kritan",
-   "v": 80,
+   "v": 82,
    "s": 248,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -200,7 +229,7 @@
   {
    "id": "7pFNFLrypvY",
    "t": "Lucka 20 🪥 Borsta, borsta jul | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 88,
+   "v": 110,
    "s": 181,
    "typ": "Jul",
    "k": "sv",
@@ -209,7 +238,7 @@
   {
    "id": "unBwH3WJA5o",
    "t": "Traktorn kör 🚜🥕 | Barnsång om traktor – kaninen kör morötter till hästen | Lilla Kritan",
-   "v": 35,
+   "v": 50,
    "s": 140,
    "typ": "Sånger",
    "k": "sv",
@@ -218,7 +247,7 @@
   {
    "id": "HbamLLGyS5o",
    "t": "Räkna till fem: snögubbens knappar ⛄🐰 | Kritans bok | Lilla Kritan",
-   "v": 109,
+   "v": 115,
    "s": 195,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -227,7 +256,7 @@
   {
    "id": "u9iVuheMvVs",
    "t": "Alla färgsångerna 🎨 Lär dig färger på svenska – 10 färgsånger och Gissa teckningen | Lilla Kritan",
-   "v": 498,
+   "v": 756,
    "s": 2187,
    "typ": "Långa mixar",
    "k": "sv",
@@ -245,7 +274,7 @@
   {
    "id": "fStwC7UUbvg",
    "t": "Lilla morot 🥕🐰 | Barnsång om att så och odla – kaninen sår ett frö | Lilla Kritan",
-   "v": 55,
+   "v": 68,
    "s": 174,
    "typ": "Sånger",
    "k": "sv",
@@ -254,7 +283,7 @@
   {
    "id": "_f_CnfUOhc0",
    "t": "Gröna sången 🚜💚 | Färgsång för barn – leoparden kör grön traktor | Lilla Kritan",
-   "v": 112,
+   "v": 142,
    "s": 221,
    "typ": "Sånger",
    "k": "sv",
@@ -263,7 +292,7 @@
   {
    "id": "g-mQmDT9b1k",
    "t": "Lucka 18 🤎 Bruna sången | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 57,
+   "v": 65,
    "s": 232,
    "typ": "Jul",
    "k": "sv",
@@ -272,7 +301,7 @@
   {
    "id": "ZNXzG24pd5o",
    "t": "Lär dig årstiderna: vinter ⛸️🐰 | Kaninen och isen | Kritans bok | Lilla Kritan",
-   "v": 111,
+   "v": 117,
    "s": 204,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -281,7 +310,7 @@
   {
    "id": "DCWq-BQ9_EA",
    "t": "Lucka 17 🐶 Hunden går på pottan | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 141,
+   "v": 144,
    "s": 240,
    "typ": "Jul",
    "k": "sv",
@@ -290,7 +319,7 @@
   {
    "id": "7gfKXaslk-s",
    "t": "Lär dig årstiderna: sommar 🐸🏐 | Grodan och badbollen | Kritans bok | Lilla Kritan",
-   "v": 136,
+   "v": 144,
    "s": 269,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -299,7 +328,7 @@
   {
    "id": "0Q97GT8Ype0",
    "t": "Lucka 16 🐦 Grisen matar fåglarna | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 79,
+   "v": 81,
    "s": 272,
    "typ": "Jul",
    "k": "sv",
@@ -308,7 +337,7 @@
   {
    "id": "t_jZx2JOFJQ",
    "t": "Kritans ABC: Bokstaven O | Ormen bjuder på fika 🐍 Lär dig alfabetet | Lilla Kritan",
-   "v": 283,
+   "v": 311,
    "s": 255,
    "typ": "ABC",
    "k": "sv",
@@ -317,7 +346,7 @@
   {
    "id": "LBNEKn0oUSk",
    "t": "Lucka 15 🍪 Lammet bakar pepparkakor | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 143,
+   "v": 145,
    "s": 245,
    "typ": "Jul",
    "k": "sv",
@@ -326,7 +355,7 @@
   {
    "id": "LMmbDs6Lb5g",
    "t": "Lär dig årstiderna: vår 🥕🐭 | Musen odlar morötter | Kritans bok | Lilla Kritan",
-   "v": 297,
+   "v": 301,
    "s": 300,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -335,7 +364,7 @@
   {
    "id": "URkmk2Hkdgo",
    "t": "Lucka 14 ❤️ Röda sången | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 324,
+   "v": 349,
    "s": 162,
    "typ": "Jul",
    "k": "sv",
@@ -344,7 +373,7 @@
   {
    "id": "JC6coV6B3O0",
    "t": "Blinka lilla stjärna ⭐🌙 | Barnvisa om stjärnan på natthimlen | Lilla Kritan",
-   "v": 120,
+   "v": 137,
    "s": 160,
    "typ": "Sånger",
    "k": "sv",
@@ -353,7 +382,7 @@
   {
    "id": "5RWMx_d4Ow0",
    "t": "Kritans ABC: Bokstaven F | Fjärilen vill flyga ikapp 🦋 Lär dig alfabetet | Lilla Kritan",
-   "v": 316,
+   "v": 349,
    "s": 267,
    "typ": "ABC",
    "k": "sv",
@@ -362,7 +391,7 @@
   {
    "id": "wYJ_7jiIYXI",
    "t": "Lucka 13 💚 Gröna sången | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 101,
+   "v": 107,
    "s": 219,
    "typ": "Jul",
    "k": "sv",
@@ -371,7 +400,7 @@
   {
    "id": "gIzLMLZhw3k",
    "t": "Silversången 🚀🌙 | Barnsång om färger – katten åker raket till månen | Lilla Kritan",
-   "v": 76,
+   "v": 78,
    "s": 183,
    "typ": "Sånger",
    "k": "sv",
@@ -389,7 +418,7 @@
   {
    "id": "4sjxZsn6w_Q",
    "t": "Turkosa sången 🌊🩵 | Barnsång om färger – apan åker ubåt och letar turkos | Lilla Kritan",
-   "v": 128,
+   "v": 135,
    "s": 177,
    "typ": "Sånger",
    "k": "sv",
@@ -416,7 +445,7 @@
   {
    "id": "8cbpPkPwwLY",
    "t": "Lär dig bokstäverna A till D 🔤 23 min tecknat barnprogram på svenska | Kritans ABC",
-   "v": 2200,
+   "v": 2400,
    "s": 1360,
    "typ": "Långa mixar",
    "k": "sv",
@@ -425,7 +454,7 @@
   {
    "id": "qC3B1XA3krw",
    "t": "Jul för barn 🎄 80 minuter tecknat barnprogram på svenska | Lilla Kritan",
-   "v": 656,
+   "v": 684,
    "s": 4791,
    "typ": "Långa mixar",
    "k": "sv",
@@ -434,7 +463,7 @@
   {
    "id": "70KpMAQVZXU",
    "t": "Lucka 10 🧩 Tre julpussel till | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 35,
+   "v": 37,
    "s": 128,
    "typ": "Jul",
    "k": "sv",
@@ -452,7 +481,7 @@
   {
    "id": "-ic74SNzVmw",
    "t": "Färgsånger 2 🎨 Lär dig färger på svenska – lila, gröna, orangea och blå sången | Lilla Kritan",
-   "v": 1400,
+   "v": 1500,
    "s": 1166,
    "typ": "Långa mixar",
    "k": "sv",
@@ -461,7 +490,7 @@
   {
    "id": "9jhJowykD1U",
    "t": "Orangea sången ⛵🧡 | Barnsång om färger – dinon letar orange | lilla kritan",
-   "v": 331,
+   "v": 358,
    "s": 228,
    "typ": "Sånger",
    "k": "sv",
@@ -470,7 +499,7 @@
   {
    "id": "oJSPzaZp9DM",
    "t": "Lär dig årstiderna: sommar ☀️🐸 | Barnprogram på svenska | Lilla Kritan",
-   "v": 180,
+   "v": 184,
    "s": 263,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -479,7 +508,7 @@
   {
    "id": "9QsAWlncXcQ",
    "t": "Lucka 8 ⛄ Katten gör en snögubbe | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 139,
+   "v": 145,
    "s": 274,
    "typ": "Jul",
    "k": "sv",
@@ -488,7 +517,7 @@
   {
    "id": "avJ4rz8Lpqw",
    "t": "Vår och sommar för barn 🌷 Över en halvtimme sagor och pussel på svenska | Lilla Kritan",
-   "v": 372,
+   "v": 397,
    "s": 2342,
    "typ": "Långa mixar",
    "k": "sv",
@@ -497,7 +526,7 @@
   {
    "id": "Y6i-b6AXD5A",
    "t": "Höst och vinter för barn 🍁 Över 40 minuter sagor och sånger på svenska | Lilla Kritan",
-   "v": 1800,
+   "v": 2000,
    "s": 2691,
    "typ": "Långa mixar",
    "k": "sv",
@@ -506,7 +535,7 @@
   {
    "id": "xGBCGVc8wXA",
    "t": "Lär dig årstiderna: vår 🌷🐭 | Barnprogram på svenska | Lilla Kritan",
-   "v": 808,
+   "v": 854,
    "s": 292,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -515,7 +544,7 @@
   {
    "id": "iG7q7gqFrlk",
    "t": "Lucka 7 🍖 Hunden äter julmat | Julkalender för barn på svenska | Lilla Kritan",
-   "v": 83,
+   "v": 85,
    "s": 236,
    "typ": "Jul",
    "k": "sv",
@@ -524,7 +553,7 @@
   {
    "id": "8qcx9wdSv-M",
    "t": "Lär dig årstiderna: höst 🍂🦊 | Barnprogram på svenska | Lilla Kritan",
-   "v": 300,
+   "v": 309,
    "s": 329,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -533,7 +562,7 @@
   {
    "id": "3xo2oE-Uvkw",
    "t": "Lucka 6 🎁 Katten hittar julklappar | Lilla Kritans julkalender",
-   "v": 306,
+   "v": 300,
    "s": 256,
    "typ": "Jul",
    "k": "sv",
@@ -551,7 +580,7 @@
   {
    "id": "PlUAWZUFsPg",
    "t": "Lila sången 🚲💜 | Barnsång om färger – hunden cyklar och letar lila | Lilla Kritan",
-   "v": 253,
+   "v": 264,
    "s": 241,
    "typ": "Sånger",
    "k": "sv",
@@ -569,7 +598,7 @@
   {
    "id": "dQPgd7YIdn4",
    "t": "Kaninen och vanten i boken 🧤🐰 | Vintersaga för barn på svenska – pulkan | Lilla Kritan",
-   "v": 149,
+   "v": 150,
    "s": 280,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -578,7 +607,7 @@
   {
    "id": "_198_mDERu8",
    "t": "Lucka 4 🛷 Grisen åker pulka | Lilla Kritans julkalender",
-   "v": 70,
+   "v": 71,
    "s": 186,
    "typ": "Jul",
    "k": "sv",
@@ -587,7 +616,7 @@
   {
    "id": "9yqc5y063wQ",
    "t": "Zebran klär på sig 🦓🧣 | Klä på sig – tecknat för barn på svenska | Lilla Kritan",
-   "v": 361,
+   "v": 378,
    "s": 243,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -596,7 +625,7 @@
   {
    "id": "m-0m5dIefeI",
    "t": "Lucka 3 🌙 Leoparden går och lägger sig | Lilla Kritans julkalender",
-   "v": 113,
+   "v": 115,
    "s": 240,
    "typ": "Jul",
    "k": "sv",
@@ -605,7 +634,7 @@
   {
    "id": "gkSWr9khcrA",
    "t": "Katten tvättar händerna 🐱🧼 | Tvätta händerna – barnprogram på svenska | Lilla Kritan",
-   "v": 242,
+   "v": 248,
    "s": 241,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -614,7 +643,7 @@
   {
    "id": "zBMx7D2r3Jw",
    "t": "Leoparden städar 🐆🔺 | Städa med barn – barnprogram på svenska | Lilla Kritan",
-   "v": 161,
+   "v": 170,
    "s": 219,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -623,7 +652,7 @@
   {
    "id": "9p2nvHSxhh0",
    "t": "Lär dig årstiderna: vinter ❄️🐰 | Barnprogram på svenska | Lilla Kritan",
-   "v": 345,
+   "v": 366,
    "s": 324,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -632,7 +661,7 @@
   {
    "id": "PDS61AbBal8",
    "t": "Lucka 2 🎄 Lammet och julkulan | Lilla Kritans julkalender",
-   "v": 136,
+   "v": 138,
    "s": 165,
    "typ": "Jul",
    "k": "sv",
@@ -641,7 +670,7 @@
   {
    "id": "DCJFVL8bZiA",
    "t": "Lucka 1 🛷 Kaninen åker pulka | Lilla Kritans julkalender",
-   "v": 96,
+   "v": 100,
    "s": 273,
    "typ": "Jul",
    "k": "sv",
@@ -650,7 +679,7 @@
   {
    "id": "VXZ6Te6xV9s",
    "t": "Lägg julpussel! 🧩 Gissa vad det blir – 10 pussel för barn | Lilla Kritan",
-   "v": 114,
+   "v": 123,
    "s": 390,
    "typ": "Jul",
    "k": "sv",
@@ -659,7 +688,7 @@
   {
    "id": "kTrM2mZHrkc",
    "t": "Räven borstar tänderna 🦊🪥 | Borsta tänderna – tecknat för barn på svenska | Lilla Kritan",
-   "v": 354,
+   "v": 368,
    "s": 220,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -668,7 +697,7 @@
   {
    "id": "XWoBAwtjtP8",
    "t": "Räven plockar blåbär 🦊🫐 | Barnprogram på svenska – blåbär i skogen | Lilla Kritan",
-   "v": 212,
+   "v": 219,
    "s": 198,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -677,7 +706,7 @@
   {
    "id": "1lJI3nMl3jk",
    "t": "Kaninen går på pottan 🐰🚽 | Pottträning – tecknat för barn på svenska | Lilla Kritan",
-   "v": 151,
+   "v": 159,
    "s": 245,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -695,7 +724,7 @@
   {
    "id": "jqqfrSXKnsA",
    "t": "Lammet badar 🐑🛁 | Badsaga för barn på svenska – hitta borsten | Lilla Kritan",
-   "v": 280,
+   "v": 283,
    "s": 261,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -704,7 +733,7 @@
   {
    "id": "L_FBP0kAXxw",
    "t": "Räven går och lägger sig 🦊🧸 | Godnattsaga för barn på svenska – hitta nallen | Lilla Kritan",
-   "v": 137,
+   "v": 145,
    "s": 202,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -713,7 +742,7 @@
   {
    "id": "om7-TshsNGE",
    "t": "Kritans ABC: Bokstaven E | Elefanten vill leka 🐘 Lär dig alfabetet | Lilla Kritan",
-   "v": 499,
+   "v": 509,
    "s": 255,
    "typ": "ABC",
    "k": "sv",
@@ -722,7 +751,7 @@
   {
    "id": "Y3_8ANXx-SQ",
    "t": "Kritans ABC: Bokstaven D | Dinon knackar på dörren 🦕 Lär dig alfabetet | Lilla Kritan",
-   "v": 418,
+   "v": 422,
    "s": 258,
    "typ": "ABC",
    "k": "sv",
@@ -731,7 +760,7 @@
   {
    "id": "Es0RHPjSU6o",
    "t": "Kritans ABC: Bokstaven C | Citronen vill cykla 🍋 Lär dig alfabetet | Lilla Kritan",
-   "v": 393,
+   "v": 403,
    "s": 258,
    "typ": "ABC",
    "k": "sv",
@@ -740,7 +769,7 @@
   {
    "id": "ICHa597AIiE",
    "t": "Kritans ABC: Bokstaven B | Björnen vill leka 🐻 Lär dig alfabetet | Lilla Kritan",
-   "v": 243,
+   "v": 247,
    "s": 259,
    "typ": "ABC",
    "k": "sv",
@@ -749,7 +778,7 @@
   {
    "id": "VrvVvaZdgXY",
    "t": "Kritans ABC: Bokstaven A | Apan är hungrig 🐒 Lär dig alfabetet | Lilla Kritan",
-   "v": 403,
+   "v": 406,
    "s": 260,
    "typ": "ABC",
    "k": "sv",
@@ -758,7 +787,7 @@
   {
    "id": "0YJDld_yzwY",
    "t": "Barnprogram på svenska 🧩 En timme barnsånger, pussel och sagor | Lilla Kritan",
-   "v": 4100,
+   "v": 4400,
    "s": 4128,
    "typ": "Långa mixar",
    "k": "sv",
@@ -767,7 +796,7 @@
   {
    "id": "m8vnWgYNNVU",
    "t": "Sagor för barn på svenska 📖 Tio vardagssagor – bada, äta, klä på sig och sova | Lilla Kritan",
-   "v": 396,
+   "v": 406,
    "s": 2236,
    "typ": "Långa mixar",
    "k": "sv",
@@ -794,7 +823,7 @@
   {
    "id": "LBneJd6YxcY",
    "t": "Lägg pussel! 🧩 Gissa vad det blir – 11 pussel för barn | Lilla Kritan",
-   "v": 172,
+   "v": 174,
    "s": 498,
    "typ": "Pussel och gissa",
    "k": "sv",
@@ -821,7 +850,7 @@
   {
    "id": "IwpsFBglFiU",
    "t": "Borsta tänderna med dinosaurier 🦕🪥 | Tandborstsång för barn | Lilla Kritan",
-   "v": 743,
+   "v": 755,
    "s": 149,
    "typ": "Sånger",
    "k": "sv",
@@ -830,7 +859,7 @@
   {
    "id": "rKKJeOT4a8k",
    "t": "Mors lilla Olle 🫐🐻 | Barnvisa om Olle och björnen i blåbärsskogen | Lilla Kritan",
-   "v": 379,
+   "v": 399,
    "s": 145,
    "typ": "Sånger",
    "k": "sv",
@@ -866,7 +895,7 @@
   {
    "id": "TV9IVLGtR6w",
    "t": "Borsta tänderna – sång för barn 🪥🦷 | Katten, kaninen och pandan borstar | Lilla Kritan",
-   "v": 642,
+   "v": 654,
    "s": 174,
    "typ": "Sånger",
    "k": "sv",
@@ -875,7 +904,7 @@
   {
    "id": "PLi6DDMyiGw",
    "t": "Zebran går och lägger sig 🦓🌙 | Godnattsaga för barn på svenska | Lilla Kritan",
-   "v": 189,
+   "v": 194,
    "s": 248,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -893,7 +922,7 @@
   {
    "id": "Frmw_b7umAg",
    "t": "Leoparden bygger i sanden 🐆🏖️ | Barnprogram på svenska – hitta spaden | Lilla Kritan",
-   "v": 107,
+   "v": 108,
    "s": 240,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -902,7 +931,7 @@
   {
    "id": "smbXBW6XljQ",
    "t": "Barnprogram på svenska 🎨 Över 45 minuter barnsånger, tittut och sagor | Lilla Kritan",
-   "v": 5400,
+   "v": 5600,
    "s": 2802,
    "typ": "Långa mixar",
    "k": "sv",
@@ -992,7 +1021,7 @@
   {
    "id": "EFhrcqzz7-Q",
    "t": "Röda sången 🚒❤️ | Barnsång om färger – kaninen letar rött | Lilla Kritan",
-   "v": 542,
+   "v": 545,
    "s": 164,
    "typ": "Sånger",
    "k": "sv",
@@ -1001,7 +1030,7 @@
   {
    "id": "bNlrS2eT5WI",
    "t": "Rosa sången 🍦💗 | Barnsång om färger – musen hoppar på rosa moln upp till glassberget | Lilla Kritan",
-   "v": 564,
+   "v": 567,
    "s": 218,
    "typ": "Sånger",
    "k": "sv",
@@ -1037,7 +1066,7 @@
   {
    "id": "UT2OcX_eo7s",
    "t": "Bruna sången 🚚🤎 | Barnsång om färger – grodan drömmer om chokladlandet | lilla kritan",
-   "v": 726,
+   "v": 733,
    "s": 231,
    "typ": "Sånger",
    "k": "sv",
@@ -1046,7 +1075,7 @@
   {
    "id": "t9DABoy7yw4",
    "t": "Gröna sången 🚜💚 | Barnsång om färger – leoparden letar grönt | lilla kritan",
-   "v": 589,
+   "v": 592,
    "s": 218,
    "typ": "Sånger",
    "k": "sv",
@@ -1064,7 +1093,7 @@
   {
    "id": "lPaMJRKpvLk",
    "t": "B som i Boll! Lilla Kvack lär sig bokstaven B 🐥",
-   "v": 210,
+   "v": 214,
    "s": 214,
    "typ": "ABC",
    "k": "sv",
@@ -1073,16 +1102,34 @@
   {
    "id": "KxgodIq7AIQ",
    "t": "Barnsång om bussen 🚌 | Bussen hälsar på kaninen och lammet – tuta tut! | Lilla Kritan",
-   "v": 628,
+   "v": 632,
    "s": 185,
    "typ": "Sånger",
    "k": "sv",
    "d": "2026-11-04"
   },
   {
+   "id": "kXF6SJDE5Xk",
+   "t": "Vad ritar kritan? 🌷 | Gissa teckningen | lilla kritan",
+   "v": 0,
+   "s": 0,
+   "typ": "Shorts",
+   "k": "sv",
+   "d": "2026-12-25"
+  },
+  {
+   "id": "KQgn5VqrYaQ",
+   "t": "Vakna, leoparden! Det är julafton 🎁 | Lucka 24 | lilla kritan #shorts",
+   "v": 1,
+   "s": 0,
+   "typ": "Shorts",
+   "k": "sv",
+   "d": "2026-12-25"
+  },
+  {
    "id": "0ngVRGeIdIc",
    "t": "Vad ritar kritan? 🍦 | Gissa teckningen | lilla kritan",
-   "v": 3,
+   "v": 11,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1091,7 +1138,7 @@
   {
    "id": "yyIfmxYWHuA",
    "t": "Var är den blå julkulan? 🎄 | Lucka 22 | lilla kritan #shorts",
-   "v": 2,
+   "v": 3,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1100,7 +1147,7 @@
   {
    "id": "ofJlEpMLJPQ",
    "t": "Vad ritar kritan? ⛄ | Gissa teckningen | lilla kritan",
-   "v": 14,
+   "v": 16,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1109,7 +1156,7 @@
   {
    "id": "0lu9QvWoET4",
    "t": "Stamp, stamp, stamp! 👢🐑 | Lammet klär på sig | lilla kritan",
-   "v": 4,
+   "v": 5,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1118,7 +1165,7 @@
   {
    "id": "NOMwCz5kJYA",
    "t": "Borsta tänderna med pandan 🐼🎁 | Tandborstsång för barn jul #shorts",
-   "v": 7,
+   "v": 12,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1127,7 +1174,7 @@
   {
    "id": "Zn90aAmQ2RA",
    "t": "Borsta tänderna med kaninen 🐰🎄 | Tandborstsång för barn jul #shorts",
-   "v": 3,
+   "v": 4,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1145,7 +1192,7 @@
   {
    "id": "rx_nqCG1QAw",
    "t": "Borsta tänderna med katten 🐱🎅 | Tandborstsång för barn jul #shorts",
-   "v": 7,
+   "v": 8,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1154,7 +1201,7 @@
   {
    "id": "ar2sBjlvYMo",
    "t": "Var är stövlarna? 👢🐑 | Lammet klär på sig | lilla kritan",
-   "v": 4,
+   "v": 7,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1163,7 +1210,7 @@
   {
    "id": "pvR5k6R2gPo",
    "t": "Tittut! Var är lammet? 🐑 | Lammet klär på sig | lilla kritan",
-   "v": 6,
+   "v": 7,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1172,7 +1219,7 @@
   {
    "id": "fDhwk2nUVYY",
    "t": "En röd mössa till lammet! ❤️🐑 | Lammet klär på sig | lilla kritan",
-   "v": 14,
+   "v": 17,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1181,7 +1228,7 @@
   {
    "id": "rTTFumf0z7Q",
    "t": "Klapp, klapp, klapp! 👏🐻 | Björnen tvättar händerna | lilla kritan",
-   "v": 7,
+   "v": 10,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1190,7 +1237,7 @@
   {
    "id": "FJACmno0ikY",
    "t": "Var är honungen? 🍯🐻 | Björnen tvättar händerna | lilla kritan",
-   "v": 6,
+   "v": 18,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1199,7 +1246,7 @@
   {
    "id": "KFf8FgyYsqg",
    "t": "Gnugga, gnugga … ren! 🐻 | Björnen tvättar händerna | lilla kritan",
-   "v": 26,
+   "v": 29,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1208,7 +1255,7 @@
   {
    "id": "6raWsflJ_y0",
    "t": "Oj, tvålen är hal! 🧼🐻 | Björnen tvättar händerna | lilla kritan",
-   "v": 34,
+   "v": 37,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1334,7 +1381,7 @@
   {
    "id": "I4Stn18AgHU",
    "t": "Ser du fler blåbär? 🫐🦊 | Hjälp räven att leta | Lilla Kritan #shorts",
-   "v": 18,
+   "v": 19,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1397,7 +1444,7 @@
   {
    "id": "kLLHIzy916A",
    "t": "Räven har blå tunga! 🫐🦊 | Räven plockar blåbär | Lilla Kritan #shorts",
-   "v": 83,
+   "v": 86,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1451,7 +1498,7 @@
   {
    "id": "QoP3EW6RxIY",
    "t": "Vad är blått? 💙🚂 | Blå sången | Lilla Kritan #shorts",
-   "v": 26,
+   "v": 28,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1487,7 +1534,7 @@
   {
    "id": "euSMm4f0fog",
    "t": "Vad ritar kritan? 🐶 | Gissa teckningen | lilla kritan",
-   "v": 117,
+   "v": 122,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1523,7 +1570,7 @@
   {
    "id": "37oV-u7vJFo",
    "t": "Busiga kritan! 🐷 Vem är det? | Kritans ABC D | lilla kritan #shorts",
-   "v": 40,
+   "v": 41,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1577,7 +1624,7 @@
   {
    "id": "Lj5f4TteDp4",
    "t": "Busiga kritan! 🚗 Vad blir det? | Kritans ABC A | lilla kritan #shorts",
-   "v": 61,
+   "v": 60,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1595,7 +1642,7 @@
   {
    "id": "sJ-q_Xa_1GU",
    "t": "Vad ritar kritan? 🚲 | Gissa teckningen | lilla kritan",
-   "v": 57,
+   "v": 58,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1631,7 +1678,7 @@
   {
    "id": "1TM9MHyLRks",
    "t": "Vad ritar kritan? 🦆 | Gissa teckningen | lilla kritan",
-   "v": 33,
+   "v": 34,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1685,7 +1732,7 @@
   {
    "id": "L3JJLIknZ5E",
    "t": "Alla borstar tänderna och dansar 🪥💃 | Tandborstsång för barn #shorts",
-   "v": 52,
+   "v": 55,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1694,7 +1741,7 @@
   {
    "id": "hraTIxrJ2PM",
    "t": "Borsta tänderna med lammet 🐑🪥 | Tandborstsång för barn #shorts",
-   "v": 19,
+   "v": 21,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1847,7 +1894,7 @@
   {
    "id": "g49DsLU937U",
    "t": "Var är bollen? Rulla, rulla! 🦓 | Zebran plockar undan | lilla kritan #shorts",
-   "v": 12,
+   "v": 13,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -1964,7 +2011,7 @@
   {
    "id": "uuKmJz01uJQ",
    "t": "God natt, lampan och månen 🌙 | Zebran går och lägger sig | lilla kritan #shorts",
-   "v": 2,
+   "v": 3,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2045,7 +2092,7 @@
   {
    "id": "1zqSV8hNlzA",
    "t": "Borsta tänderna med kaninen 🐰🪥 | Tandborstsång för barn #shorts",
-   "v": 16,
+   "v": 17,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2054,7 +2101,7 @@
   {
    "id": "VXxDf0zMFls",
    "t": "Borsta tänderna med katten 🐱🪥 | Tandborstsång för barn #shorts",
-   "v": 28,
+   "v": 29,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2063,7 +2110,7 @@
   {
    "id": "Kh-ITveMRrE",
    "t": "Stjärnorna dansar ✨ | Blinka lilla stjärna | lilla kritan #shorts",
-   "v": 2,
+   "v": 5,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2072,7 +2119,7 @@
   {
    "id": "Ugfa0Qkjw-4",
    "t": "Blinka igen – nu är det dags att sova 🌙 | Blinka lilla stjärna | lilla kritan #shorts",
-   "v": 2,
+   "v": 5,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2081,7 +2128,7 @@
   {
    "id": "BCJVNw-1KTw",
    "t": "Var är stjärnan? ☁️⭐ | Blinka lilla stjärna | lilla kritan #shorts",
-   "v": 5,
+   "v": 4,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2108,7 +2155,7 @@
   {
    "id": "M9ML72WS9-4",
    "t": "Vad ritar kritan? 🌳 | Gissa teckningen | lilla kritan",
-   "v": 135,
+   "v": 137,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2126,7 +2173,7 @@
   {
    "id": "GumRMCHeNOU",
    "t": "Vad är gult? Svara med oss! 🍌☀️ | Gula sången | lilla kritan #shorts",
-   "v": 4,
+   "v": 3,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2198,7 +2245,7 @@
   {
    "id": "FjpWmV9kaMU",
    "t": "Vad ritar kritan? 🐿️ | Gissa teckningen | lilla kritan",
-   "v": 46,
+   "v": 49,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2288,7 +2335,7 @@
   {
    "id": "81Oi0F5fbCs",
    "t": "Grönt betyder kör! 🚜💚 | Gröna sången | lilla kritan",
-   "v": 3,
+   "v": 4,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2306,7 +2353,7 @@
   {
    "id": "uvU9nrlU-V0",
    "t": "Vad ritar kritan? ⚽ | Gissa teckningen | lilla kritan",
-   "v": 127,
+   "v": 128,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2342,7 +2389,7 @@
   {
    "id": "0yZx8Dquh5g",
    "t": "Vad är rött? 🎈🍎🌸 | Röda sången | lilla kritan",
-   "v": 52,
+   "v": 55,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2414,7 +2461,7 @@
   {
    "id": "l6CcCMSSE-U",
    "t": "Här kommer en brandbil! 🚒 | Röda sången | lilla kritan",
-   "v": 73,
+   "v": 76,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2432,7 +2479,7 @@
   {
    "id": "vg0ui9T-T6I",
    "t": "Vad ritar kritan? 🚗 | Gissa teckningen | lilla kritan",
-   "v": 59,
+   "v": 61,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2450,7 +2497,7 @@
   {
    "id": "OhPMqOXV7hQ",
    "t": "Nyckelpigan bland molnen 🐞☁️ | Godnattsaga för barn | lilla kritan",
-   "v": 5,
+   "v": 6,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2459,7 +2506,7 @@
   {
    "id": "MzKt5W4C2AE",
    "t": "Lammet går hem 🐑🌙 | Godnattsaga för barn | lilla kritan",
-   "v": 6,
+   "v": 7,
    "s": 0,
    "typ": "Shorts",
    "k": "sv",
@@ -2484,9 +2531,27 @@
    "d": "2026-11-06"
   },
   {
+   "id": "hLTm1oIYtsU",
+   "t": "Play Outside with the Panda 🐼⚽ | Little Animal Stories – where did the ball go? | Tiny Crayon TV",
+   "v": 1,
+   "s": 390,
+   "typ": "Sagor och bilderböcker",
+   "k": "en",
+   "d": "2026-12-25"
+  },
+  {
+   "id": "g4KRWSyxbbM",
+   "t": "Good Night with the Fox 🦊🧸 | Little Animal Stories – help the fox find the teddy | Tiny Crayon TV",
+   "v": 238,
+   "s": 251,
+   "typ": "Sagor och bilderböcker",
+   "k": "en",
+   "d": "2026-12-25"
+  },
+  {
    "id": "T1L-EES9ZzI",
    "t": "Bath Time with the Lamb 🐑🛁 | Little Animal Stories – help the lamb find the brush | Tiny Crayon TV",
-   "v": 0,
+   "v": 764,
    "s": 306,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2495,7 +2560,7 @@
   {
    "id": "o01k6M3g4Dw",
    "t": "Winter in the Book ❄️ | Little Animal Stories – build a snowman with the bunny | Tiny Crayon TV",
-   "v": 355,
+   "v": 366,
    "s": 369,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2504,7 +2569,7 @@
   {
    "id": "EhFFp-c2qgE",
    "t": "Fall in the Book 🍂🦊 | Little Animal Stories – keep the little fox warm | Tiny Crayon TV",
-   "v": 328,
+   "v": 450,
    "s": 374,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2513,7 +2578,7 @@
   {
    "id": "3Z_8BPFWIQg",
    "t": "Summer in the Book ☀️🐸 | Little Animal Stories – ice cream and a sandcastle | Tiny Crayon TV",
-   "v": 505,
+   "v": 534,
    "s": 320,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2522,7 +2587,7 @@
   {
    "id": "dHqzXlNMKkA",
    "t": "Snow Tower with the Bunny 🐰❄️ | Little Animal Stories – build a tower in the snow | Tiny Crayon TV",
-   "v": 251,
+   "v": 292,
    "s": 231,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2531,7 +2596,7 @@
   {
    "id": "0yuDZ004Sqg",
    "t": "Bus Ride to Grandma's with the Kitty 🐱🚌 | Little Animal Stories – a snowy bus trip | Tiny Crayon TV",
-   "v": 581,
+   "v": 595,
    "s": 345,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2540,7 +2605,7 @@
   {
    "id": "Hu53ZnAEX5k",
    "t": "Guess the Animal Sound! 🐄🚂 Learn Animal and Vehicle Sounds for Toddlers | Tiny Crayon TV",
-   "v": 544,
+   "v": 600,
    "s": 684,
    "typ": "Pussel och gissa",
    "k": "en",
@@ -2549,7 +2614,7 @@
   {
    "id": "3qc0XOCnQQw",
    "t": "Feed the Birds with the Piggy 🐷🐦 | Little Animal Stories – birds in the snow | Tiny Crayon TV",
-   "v": 75,
+   "v": 73,
    "s": 338,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2558,7 +2623,7 @@
   {
    "id": "oXKGuNs_C7o",
    "t": "Warm Bath with the Bunny 🐰🛁 | Little Animal Stories – a cozy bath on a snowy day | Tiny Crayon TV",
-   "v": 58,
+   "v": 81,
    "s": 283,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2567,7 +2632,7 @@
   {
    "id": "pUV1dDQnZ5A",
    "t": "Christmas Dinner with the Puppy 🐶🍖 | Little Animal Stories – a Christmas treat | Tiny Crayon TV",
-   "v": 20,
+   "v": 25,
    "s": 273,
    "typ": "Jul",
    "k": "en",
@@ -2576,7 +2641,7 @@
   {
    "id": "x1M992JqGRc",
    "t": "Christmas Presents with the Kitty 🐱🎁 | Little Animal Stories – presents in the snow | Tiny Crayon TV",
-   "v": 17,
+   "v": 24,
    "s": 278,
    "typ": "Jul",
    "k": "en",
@@ -2585,7 +2650,7 @@
   {
    "id": "Lodo65jMeDw",
    "t": "Christmas Tree with the Mouse 🐭🎄 | Little Animal Stories – find the ornament | Tiny Crayon TV",
-   "v": 19,
+   "v": 33,
    "s": 298,
    "typ": "Jul",
    "k": "en",
@@ -2594,7 +2659,7 @@
   {
    "id": "a72-ZAC9Fpg",
    "t": "Brush Your Teeth with Dinosaurs 🦕🪥 | Toothbrushing Song for Kids | Tiny Crayon TV",
-   "v": 240,
+   "v": 276,
    "s": 149,
    "typ": "Sånger",
    "k": "en",
@@ -2603,7 +2668,7 @@
   {
    "id": "7ZwqjMQoI3A",
    "t": "Crayon's ABC: The Letter D | The Dino Knocks on the Door 🦕 Learn the Alphabet | Tiny Crayon TV",
-   "v": 169,
+   "v": 188,
    "s": 274,
    "typ": "ABC",
    "k": "en",
@@ -2612,7 +2677,7 @@
   {
    "id": "GEaQQVSG_uk",
    "t": "Crayon's ABC: The Letter B | The Bear Wants to Play 🐻 Learn the Alphabet | Tiny Crayon TV",
-   "v": 306,
+   "v": 325,
    "s": 277,
    "typ": "ABC",
    "k": "en",
@@ -2621,7 +2686,7 @@
   {
    "id": "AMEFxoBRA8A",
    "t": "Little Animal Stories 2! 📖 9 Stories for Toddlers – Sandcastles, Apples, Bedtime | Tiny Crayon TV",
-   "v": 11,
+   "v": 13,
    "s": 2514,
    "typ": "Långa mixar",
    "k": "en",
@@ -2630,7 +2695,7 @@
   {
    "id": "XiKEpjekE1I",
    "t": "Christmas Potty with the Puppy 🐶🎄 | Little Animal Stories – potty time for toddlers | Tiny Crayon TV",
-   "v": 71,
+   "v": 96,
    "s": 309,
    "typ": "Jul",
    "k": "en",
@@ -2639,7 +2704,7 @@
   {
    "id": "TIVEFpxGPCM",
    "t": "Christmas Stories! 🎄 13 Cozy Christmas Stories for Toddlers | Tiny Crayon TV",
-   "v": 696,
+   "v": 761,
    "s": 3648,
    "typ": "Långa mixar",
    "k": "en",
@@ -2648,7 +2713,7 @@
   {
    "id": "LmNomeKVxDE",
    "t": "Crayon's ABC! Letters I to P 🖍️ Learn the Alphabet for Toddlers | Tiny Crayon TV",
-   "v": 917,
+   "v": 1000,
    "s": 2167,
    "typ": "Långa mixar",
    "k": "en",
@@ -2657,7 +2722,7 @@
   {
    "id": "nWhbEMQwc_g",
    "t": "Crayon's ABC! Letters A to H 🖍️ Learn the Alphabet for Toddlers | Tiny Crayon TV",
-   "v": 2600,
+   "v": 3000,
    "s": 2154,
    "typ": "Långa mixar",
    "k": "en",
@@ -2666,7 +2731,7 @@
   {
    "id": "Q-CUuaC9X6s",
    "t": "Color Songs! 🌈 Learn Colors with Cars, Boats and Tractors for Toddlers | Tiny Crayon TV",
-   "v": 57,
+   "v": 59,
    "s": 1457,
    "typ": "Långa mixar",
    "k": "en",
@@ -2675,7 +2740,7 @@
   {
    "id": "nVvQ1SD1Bck",
    "t": "Learn the Seasons in the Book 📖 Spring, Summer, Fall & Winter for Toddlers | Tiny Crayon TV",
-   "v": 522,
+   "v": 537,
    "s": 2995,
    "typ": "Långa mixar",
    "k": "en",
@@ -2684,7 +2749,7 @@
   {
    "id": "-XspU0_5JYg",
    "t": "Little Animal Stories! 📖 12 Stories for Toddlers – Bath Time, Breakfast, Bedtime | Tiny Crayon TV",
-   "v": 38,
+   "v": 39,
    "s": 3292,
    "typ": "Långa mixar",
    "k": "en",
@@ -2702,7 +2767,7 @@
   {
    "id": "gOFqlqZFuAc",
    "t": "Apple Picking with the Leopard 🐆🍎 | Little Animal Stories – find the last apple | Tiny Crayon TV",
-   "v": 70,
+   "v": 74,
    "s": 282,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2720,7 +2785,7 @@
   {
    "id": "OOo5K9QkOvQ",
    "t": "Sandcastles with the Leopard 🐆🏖️ | Little Animal Stories – find the shovel | Tiny Crayon TV",
-   "v": 38,
+   "v": 42,
    "s": 266,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2729,7 +2794,7 @@
   {
    "id": "H9edn__NGUU",
    "t": "The Ice in the Book ⛸️🐰 | Little Animal Stories – the crayon draws ice skates | Tiny Crayon TV",
-   "v": 45,
+   "v": 55,
    "s": 247,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2738,7 +2803,7 @@
   {
    "id": "wMek55yax2I",
    "t": "Christmas Eve with the Leopard 🐆🎁 | Little Animal Stories – help the leopard find the hat",
-   "v": 29,
+   "v": 34,
    "s": 259,
    "typ": "Jul",
    "k": "en",
@@ -2747,7 +2812,7 @@
   {
    "id": "FW_QX6O9yO8",
    "t": "Boots On with the Lamb 🐑🧦 | Little Animal Stories – help the lamb find the boots | Tiny Crayon TV",
-   "v": 30,
+   "v": 31,
    "s": 194,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2756,7 +2821,7 @@
   {
    "id": "AaqrZoQ-3vc",
    "t": "The Apples in the Book 🍎🦊 | Little Animal Stories – the crayon draws a wheelbarrow",
-   "v": 335,
+   "v": 351,
    "s": 273,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2765,7 +2830,7 @@
   {
    "id": "5ktW2zuB7Ls",
    "t": "Potty Time with the Bunny 🐰🚽 | Little Animal Stories – find the toilet paper | Tiny Crayon TV",
-   "v": 65,
+   "v": 72,
    "s": 288,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2774,7 +2839,7 @@
   {
    "id": "fQl83r8NTOg",
    "t": "Tidy Up with the Zebra 🦓🧸 | Little Animal Stories – help the zebra find the ball | Tiny Crayon TV",
-   "v": 54,
+   "v": 56,
    "s": 284,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2792,7 +2857,7 @@
   {
    "id": "KR0m8wkqMRg",
    "t": "The Carrot in the Book 🥕🐭 | Little Animal Stories – grow, little seeds | Tiny Crayon TV",
-   "v": 92,
+   "v": 96,
    "s": 329,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2801,7 +2866,7 @@
   {
    "id": "Pd5hpCq-zsg",
    "t": "Washing Paws with the Kitty 🐱🧼 | Little Animal Stories – find the blue spot | Tiny Crayon TV",
-   "v": 36,
+   "v": 39,
    "s": 292,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2810,7 +2875,7 @@
   {
    "id": "ipRRDBWUlA8",
    "t": "Bedtime with the Zebra 🦓🌙 | Little Animal Stories – help the zebra find the teddy | Tiny Crayon TV",
-   "v": 9,
+   "v": 11,
    "s": 288,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2819,7 +2884,7 @@
   {
    "id": "UiUQxcTAO_4",
    "t": "Christmas Cookies with the Lamb 🐑🍪 | Little Animal Stories – baking gingerbread | Tiny Crayon TV",
-   "v": 85,
+   "v": 87,
    "s": 306,
    "typ": "Jul",
    "k": "en",
@@ -2828,7 +2893,7 @@
   {
    "id": "jKu2j8TiPOY",
    "t": "Christmas Snowman with the Kitty 🐱⛄ | Little Animal Stories – build a snowman | Tiny Crayon TV",
-   "v": 124,
+   "v": 122,
    "s": 322,
    "typ": "Jul",
    "k": "en",
@@ -2837,7 +2902,7 @@
   {
    "id": "4ZXdWgWP_9M",
    "t": "The Mitten in the Book 🧤🐰 | Little Animal Stories – the crayon draws a sled | Tiny Crayon TV",
-   "v": 39,
+   "v": 41,
    "s": 335,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2846,7 +2911,7 @@
   {
    "id": "0UNggw9j9vM",
    "t": "Brushing Teeth with the Fox 🦊🪥 | Little Animal Stories – help the fox find the toothpaste",
-   "v": 69,
+   "v": 78,
    "s": 258,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2855,7 +2920,7 @@
   {
    "id": "USQIumbWVlk",
    "t": "The Beach Ball in the Book 🐸🏖️ | Little Animal Stories – blow it up, puff! | Tiny Crayon TV",
-   "v": 31,
+   "v": 35,
    "s": 290,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2873,7 +2938,7 @@
   {
    "id": "2t_pGhvv33g",
    "t": "Doctor Visit with the Bunny 🐰🩺 | Little Animal Stories – getting ready for the doctor",
-   "v": 51,
+   "v": 52,
    "s": 353,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2882,7 +2947,7 @@
   {
    "id": "LRHVVpH7jqs",
    "t": "Spring in the Book 🌷 | Little Animal Stories – help the little flowers grow | Tiny Crayon TV",
-   "v": 179,
+   "v": 181,
    "s": 327,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2891,7 +2956,7 @@
   {
    "id": "YrDqpV1DOPs",
    "t": "Breakfast Time with the Bunny 🐰🍌 | Little Animal Stories – help the bunny find the milk",
-   "v": 16,
+   "v": 18,
    "s": 211,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2900,7 +2965,7 @@
   {
    "id": "iR0lUdXrpgs",
    "t": "Christmas Sledding with the Bunny 🐰🛷 | Little Animal Stories – help the bunny find the mitten",
-   "v": 34,
+   "v": 35,
    "s": 298,
    "typ": "Jul",
    "k": "en",
@@ -2909,7 +2974,7 @@
   {
    "id": "v_jkmKM5HFw",
    "t": "Play Time with the Puppy 🐶⚽ | Little Animal Stories – help the puppy find the ball | Tiny Crayon TV",
-   "v": 9,
+   "v": 10,
    "s": 243,
    "typ": "Sagor och bilderböcker",
    "k": "en",
@@ -2918,7 +2983,7 @@
   {
    "id": "kCz-ICmDOek",
    "t": "Let's Go Swimming! 🚌💦 | Bus Song for Kids – swim with the frog and the duck | Tiny Crayon TV",
-   "v": 12,
+   "v": 16,
    "s": 257,
    "typ": "Sånger",
    "k": "en",
@@ -2927,7 +2992,7 @@
   {
    "id": "Rzbb1gUDE0Q",
    "t": "The Bus Goes Visiting 🚌 | Bus Song for Kids – toot-toot with the bunny and the lamb | Tiny Crayon TV",
-   "v": 9,
+   "v": 11,
    "s": 200,
    "typ": "Sånger",
    "k": "en",
@@ -2936,7 +3001,7 @@
   {
    "id": "Is6FrzpEACw",
    "t": "The Brown Song 🚚🤎 | Color Song for Kids – the bear looks for brown | Tiny Crayon TV",
-   "v": 7,
+   "v": 11,
    "s": 201,
    "typ": "Sånger",
    "k": "en",
@@ -2945,7 +3010,7 @@
   {
    "id": "WUNGVpNaPK8",
    "t": "The Green Song 🚜💚 | Color Song for Kids – the leopard looks for green | Tiny Crayon TV",
-   "v": 6,
+   "v": 8,
    "s": 213,
    "typ": "Sånger",
    "k": "en",
@@ -2954,7 +3019,7 @@
   {
    "id": "WMbwcv4m798",
    "t": "The Pink Song 🚗💗 | Color Song for Kids – the mouse looks for pink | Tiny Crayon TV",
-   "v": 12,
+   "v": 17,
    "s": 215,
    "typ": "Sånger",
    "k": "en",
@@ -3044,7 +3109,7 @@
   {
    "id": "9AH2hz8SmHM",
    "t": "A giant toothbrush! 🪥🦊 | Fox Brushes Teeth | Tiny Crayon TV #shorts",
-   "v": 13,
+   "v": 14,
    "s": 0,
    "typ": "Shorts",
    "k": "en",
@@ -3053,7 +3118,7 @@
   {
    "id": "UZI5Q0-LKoM",
    "t": "Open wide… aaah! The bunny at the doctor 🐰🩺 | Tiny Crayon TV #shorts",
-   "v": 24,
+   "v": 25,
    "s": 0,
    "typ": "Shorts",
    "k": "en",
@@ -3215,7 +3280,7 @@
   {
    "id": "lceeJH4CFwk",
    "t": "What can it be? 🪣 | Guess the Drawing | Tiny Crayon TV",
-   "v": 4,
+   "v": 3,
    "s": 0,
    "typ": "Shorts",
    "k": "en",
@@ -3242,7 +3307,7 @@
   {
    "id": "DNA-KvUf8Vs",
    "t": "What can it be? ⚖️ | Guess the Drawing | Tiny Crayon TV",
-   "v": 6,
+   "v": 5,
    "s": 0,
    "typ": "Shorts",
    "k": "en",
@@ -3323,7 +3388,7 @@
   {
    "id": "5SymOTRdLVg",
    "t": "Das Schwein badet 🐷🛁 | Bilderbuch für Kleinkinder: Wo ist noch Matsch? | Kleine Kreide",
-   "v": 478,
+   "v": 775,
    "s": 271,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3332,7 +3397,7 @@
   {
    "id": "fpB1FmayxaE",
    "t": "Der Leopard besucht die Tiere 🐴🐱 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 819,
+   "v": 832,
    "s": 383,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3341,7 +3406,7 @@
   {
    "id": "pHzvR7PrgIg",
    "t": "Auf dem Bauernhof 🐄 4 Bilderbuchgeschichten für Kleinkinder: Kuh, Pferd und Möhren | Kleine Kreide",
-   "v": 278,
+   "v": 361,
    "s": 1666,
    "typ": "Långa mixar",
    "k": "de",
@@ -3350,7 +3415,7 @@
   {
    "id": "ZGnrwQUojic",
    "t": "Der Leopard füttert die Tiere 🐄🐷 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 202,
+   "v": 251,
    "s": 417,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3359,7 +3424,7 @@
   {
    "id": "yraSGg6iVNU",
    "t": "Der Leopard pflanzt Möhren 🥕 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 103,
+   "v": 127,
    "s": 309,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3368,7 +3433,7 @@
   {
    "id": "tAlbtLY7GnU",
    "t": "Die vier Jahreszeiten im Buch 🍂 Bilderbuch für Kleinkinder: Frühling bis Winter | Kleine Kreide",
-   "v": 260,
+   "v": 370,
    "s": 1523,
    "typ": "Långa mixar",
    "k": "de",
@@ -3377,7 +3442,7 @@
   {
    "id": "nS76BH_buDU",
    "t": "Kleine Tiergeschichten 📖 6 Geschichten für Kleinkinder: Baden und Zähneputzen | Kleine Kreide",
-   "v": 265,
+   "v": 336,
    "s": 1570,
    "typ": "Långa mixar",
    "k": "de",
@@ -3386,7 +3451,7 @@
   {
    "id": "agAOYNkG5ZI",
    "t": "Herbst im Buch 🍂 | Bilderbuch für Kleinkinder: Blätter, Regen und Pfützen | Kleine Kreide",
-   "v": 137,
+   "v": 167,
    "s": 348,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3395,7 +3460,7 @@
   {
    "id": "lO4t9GvLcbI",
    "t": "Winter im Buch ❄️ | Bilderbuch für Kleinkinder: Wir bauen einen Schneemann | Kleine Kreide",
-   "v": 78,
+   "v": 104,
    "s": 339,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3404,7 +3469,7 @@
   {
    "id": "ZGqbWM-b_e0",
    "t": "Sommer im Buch ☀️ | Bilderbuch für Kleinkinder: Eis und eine Sandburg | Kleine Kreide",
-   "v": 64,
+   "v": 91,
    "s": 300,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3413,7 +3478,7 @@
   {
    "id": "7cVnawWVTeI",
    "t": "Der Waschbär buddelt im Sand 🦝🏖️ | Bilderbuch für Kleinkinder: Wo ist der Eimer? | Kleine Kreide",
-   "v": 119,
+   "v": 152,
    "s": 257,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3422,7 +3487,7 @@
   {
    "id": "cqwvdlZNutY",
    "t": "Die Katze wäscht sich die Pfoten 🐱🧼 | Bilderbuch für Kleinkinder: Hände waschen | Kleine Kreide",
-   "v": 71,
+   "v": 80,
    "s": 271,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3431,7 +3496,7 @@
   {
    "id": "vR6Ue7U6I9U",
    "t": "Der Fuchs putzt sich die Zähne 🦊🪥 | Bilderbuch für Kleinkinder: Zähne putzen | Kleine Kreide",
-   "v": 49,
+   "v": 59,
    "s": 244,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3440,7 +3505,7 @@
   {
    "id": "ZeqA_OsLOtQ",
    "t": "Das Lamm badet 🐑🛁 | Bilderbuch für Kleinkinder: Wo ist die Bürste? | Kleine Kreide",
-   "v": 61,
+   "v": 77,
    "s": 274,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3449,7 +3514,7 @@
   {
    "id": "wr7kCLBrOWc",
    "t": "Das Zebra zieht sich an 🦓🧣 | Bilderbuch für Kleinkinder: Wo ist die Socke? | Kleine Kreide",
-   "v": 40,
+   "v": 50,
    "s": 264,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3458,7 +3523,7 @@
   {
    "id": "33viLaITRjw",
    "t": "Wir melken die Kuh 🐄🥛 | Bilderbuch für Kleinkinder: Auf dem Bauernhof | Kleine Kreide",
-   "v": 95,
+   "v": 109,
    "s": 286,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3476,7 +3541,7 @@
   {
    "id": "zoizjKUCglo",
    "t": "Was malt der Malstift? ⛄ | Ratespiel für Kinder | Kleine Kreide",
-   "v": 0,
+   "v": 3,
    "s": 0,
    "typ": "Shorts",
    "k": "de",
@@ -3485,7 +3550,7 @@
   {
    "id": "kMM4I3bRhwE",
    "t": "Was malt der Malstift? 🚜 | Ratespiel für Kinder | Kleine Kreide",
-   "v": 2,
+   "v": 7,
    "s": 0,
    "typ": "Shorts",
    "k": "de",
@@ -3494,7 +3559,7 @@
   {
    "id": "mPRtxO1cluI",
    "t": "Puzzle dla dzieci 🧩🚜 Zgadnij, co to będzie? Traktor, stodoła i strach na wróble | Mała Kredka",
-   "v": 1,
+   "v": 2,
    "s": 134,
    "typ": "Pussel och gissa",
    "k": "pl",
@@ -3503,7 +3568,7 @@
   {
    "id": "DVmPaqTh9S0",
    "t": "Bajka o krówce 🐄🥛 Doimy krówkę | Spokojne bajki dla maluchów | Mała Kredka",
-   "v": 9,
+   "v": 11,
    "s": 278,
    "typ": "Sagor och bilderböcker",
    "k": "pl",
@@ -3593,7 +3658,7 @@
   {
    "id": "3LxxOI6BfHs",
    "t": "Bajka o śniegu ❄️⛄ Zima w książeczce | Spokojne bajki dla maluchów | Mała Kredka",
-   "v": 3,
+   "v": 4,
    "s": 328,
    "typ": "Sagor och bilderböcker",
    "k": "pl",
