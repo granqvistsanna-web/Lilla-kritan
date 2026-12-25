@@ -24085,5 +24085,13 @@
   "file": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-v3-hel.mp4",
   "status": "granska",
   "name": "Borsta tänderna i två minuter (ny version: bildlyftet)"
+ },
+ "MIX-9-utkast-9": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-9-1225-1057.mp4",
+  "duration": 3243.3,
+  "rendered": "2026-12-25 10:59 (nytt intro, nya Borsta tänderna! (113 v3), fem Gissa ljudet, kort Borsta bondgården sist. Den gamla versionen är schemalagd 5 januari)",
+  "file": "produktion/youtube/mix/mix-9/mix-9-utkast-9.mp4",
+  "status": "granska",
+  "name": "Mix på bondgården, utkast 9 (54 min)"
  }
 }
