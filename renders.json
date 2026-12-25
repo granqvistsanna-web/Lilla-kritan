@@ -1,5 +1,5 @@
 {
- "at": 1798206080,
+ "at": 1798206106,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798203899,
    "start": 1798204064,
    "slut": 1798204460,
-   "kod": 0
-  },
-  {
-   "text": "bash rendera-nalle-flod.sh strutsen && bash satt-ihop-flod.sh",
-   "vad": "sätter ihop",
-   "koad": 1798203974,
-   "start": 1798204140,
-   "slut": 1798204458,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "nasta.sh",
    "vad": "render",
    "koad": 1798204711,
-   "start": 1798206080
+   "start": 1798206080,
+   "slut": 1798206106,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
