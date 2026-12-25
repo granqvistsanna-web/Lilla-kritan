@@ -1,14 +1,6 @@
 {
- "at": 1798201111,
+ "at": 1798201153,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9/mix-9-utkast-9.mp4",
-   "vad": "render",
-   "koad": 1798189385,
-   "start": 1798189386,
-   "slut": 1798191180,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "stillar.sh",
    "vad": "render",
    "koad": 1798200945,
-   "start": 1798201111
+   "start": 1798201111,
+   "slut": 1798201153,
+   "kod": 0
   }
  ]
 }
