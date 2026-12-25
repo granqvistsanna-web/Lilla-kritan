@@ -1,5 +1,5 @@
 {
- "at": 1798172193,
+ "at": 1798172195,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -140,6 +140,11 @@
    "text": "hor.sh",
    "vad": "render",
    "koad": 1798172188
+  },
+  {
+   "text": "qa-film.sh",
+   "vad": "sätter ihop",
+   "koad": 1798172193
   }
  ]
 }
