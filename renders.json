@@ -1,5 +1,5 @@
 {
- "at": 1798189006,
+ "at": 1798189007,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,12 @@
    "start": 1798188990,
    "slut": 1798189006,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/mix-9/bygg.sh",
+   "vad": "render",
+   "koad": 1798189006,
+   "start": 1798189006
   }
  ]
 }
