@@ -23792,5 +23792,13 @@
   "rendered": "2026-12-25 03:12",
   "status": "granska",
   "name": "Älgens vecka: två miniatyrer att välja mellan"
+ },
+ "062-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/062-pl-1225-0402.mp4",
+  "duration": 291.1,
+  "rendered": "2026-12-25 04:02 (polska, spår A 24/12, molnet)",
+  "file": "avsnitt/062-sommaren-i-boken/film/avsnitt-062-pl.mp4",
+  "status": "pagar",
+  "name": "062 Sommaren i boken (polska)"
  }
 }
