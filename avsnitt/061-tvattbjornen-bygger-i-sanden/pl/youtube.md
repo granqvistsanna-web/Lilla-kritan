@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 061 Szop bawi się w piasku
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-061-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Szop / bawi się / w piasku". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-061-pl.mp4` (4:09). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png`, miniatyrtext: "Szop / bawi się / w piasku". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-Kapitlen är räknade ur filmens tidsdata 2026-12-24, avrundat nedåt, minst 10 s per kapitel. Filmen var inte färdig: jämför med slutfilmen före uppladdning.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediterna (CC BY 4.0) måste stå i beskrivningen**, samma som på tyska.
 
