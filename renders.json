@@ -1,5 +1,5 @@
 {
- "at": 1798204375,
+ "at": 1798204459,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798202829,
    "start": 1798203146,
    "slut": 1798203321,
-   "kod": 0
-  },
-  {
-   "text": "stillar.sh",
-   "vad": "render",
-   "koad": 1798202997,
-   "start": 1798203222,
-   "slut": 1798203266,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "bash rendera-nalle-flod.sh strutsen && bash satt-ihop-flod.sh",
    "vad": "sätter ihop",
    "koad": 1798203974,
-   "start": 1798204140
+   "start": 1798204140,
+   "slut": 1798204458,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
