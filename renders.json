@@ -1,5 +1,5 @@
 {
- "at": 1798167728,
+ "at": 1798167729,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798165243,
    "start": 1798165965,
    "slut": 1798166977,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
-   "vad": "render",
-   "koad": 1798165424,
-   "start": 1798166191,
-   "slut": 1798166362,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798166593,
-   "start": 1798167555
+   "start": 1798167555,
+   "slut": 1798167729,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
