@@ -12,8 +12,8 @@ Idé: Sanna 2026-12-25 (*"plan more älgen gör saker videor showing motsatser a
 | 2 · Rekvisita | stubben, ballongen och hinken har urklipp. Fjädern är ny och ritas i kod | *Saker på papperet* |
 | 3 · Röst | – (58 repliker), ✅ får spelas in 2026-12-28 (Sanna 2026-12-25: *"Ja, spela in"*), en tagning, ligger i `alla.py` | [`rost.txt`](rost.txt) |
 | 4 · Ljud | genomgånget mot ljudbankens anteckningar, ingen har lyssnat. **Ett ljud saknas: elefantens nysning.** Sanna sa ja till att göra den 2026-12-25, och den görs den 28 december, när krediterna är tillbaka ([`gor-nysning.py`](gor-nysning.py)) | *Ljuden* |
-| Rörelserna (före 5) | – fyra saker provas i stillbild först | *Rörelserna* |
-| 5 · Animatik | – | – |
+| Rörelserna (före 5) | ✅ stillbildsproven godkända av Sanna 2026-12-25 | [stillbildsprov.jpg](rorelser/stillbildsprov.jpg), `fframes/` (`bash fframes/prov.sh`) |
+| 5 · Animatik | väntar på Malins röst och nysljudet 2026-12-28 (Sanna 2026-12-25: *"Vänta till 28/12"*) | – |
 | 6 · Scenen | – (fframes, som 109 och 112) | – |
 
 ## Kort
@@ -163,11 +163,17 @@ Läst i koden 2026-12-25: `produktion/fframes-bok/src/elsa.rs`, `pip.rs`, `rigg.
 | Kycklingen på huvudet | hjässans punkt `KRONA` i 097:s `tider.rs`, posen `sitter` | att den sitter kvar när elefanten går, sträcker sig och skakar på huvudet |
 | Pekar snett uppåt | armvinkeln i posen `nar` (92), speglad till vänster arm | använd **inte** posen `pekar`: den pekar snett **nedåt** |
 | **Sträcker sig mot ballongen** | posen `strack` (båda armarna uppe, längre ben), kycklingens `nar` | **nytt:** snörets ände möter vingen, ballongen följer kycklingen och bromsar den ner |
-| **Sprutar** | strålen i 096:s animatik (`storyboard/kort.html`, JS), snabelns spets (612, 628) i `tider.rs` | **nytt i Rust:** strålen, dropparna, vattnet som stiger i hinken |
+| **Sprutar** | strålen i 096:s animatik (`storyboard/kort.html`, JS), snabelns spets (648, 568) ur stillbildsprovet | **nytt i Rust:** strålen, dropparna, vattnet som stiger i hinken |
 | **Nyser** | uttrycken `forvanad`, `somnig` och `usch` att blanda | **nytt:** andas in, kniper, stöter framåt, och fjäderns bana |
 | Skrattar | uttrycket `skrattar`, `magen`, fnisset i 097 | – |
 
-**Provas i stillbild före animatiken:**
+**Stillbildsproven (25/12, 12 bilder, `rorelser/stillbildsprov.jpg`)** visar att alla fyra går att göra. Talen står i `fframes/src/main.rs`:
+- Lyftet: armarna `klapp` 152, `arm_y` −28 (på stubben) och −106 (uppe), ritade en gång till över kycklingen utan egen vit kant. Kycklingen täcker snabeln medan den lyfts.
+- Gömstället: stubben 300 bred. När kycklingen är helt gömd syns tofsen och ena vingen men inte fötterna. Elefanten blundar bakom och har en fot synlig.
+- Sprutet och fjädern utgår från **(648, 568)**, snabelns spets. (612, 628) är undersidan av böjen.
+- Höjden: allt ryms i helbild (zoom 0,7) med ballongen i skala 0,33.
+
+**Det som provades:**
 
 1. **Lyftet.** Armarna är korta och i ett stycke, så elefanten når inte ner till marken. Därför hoppar kycklingen först upp på stubben, i höjd med tassarna. Tassarna ska ligga **på** kycklingens sidor.
 2. **Gömstället.** Stubben ska dölja kycklingens ögon men inte tofsen. Förslag i elefantriggens mått: stubben ca 300 bred och 200 hög, kycklingen ca 270 hög. Både kycklingen och elefanten står lite åt sidan, så att en fot syns.
