@@ -569,6 +569,22 @@
     "ora": 0.7,
     "svans": 1,
     "sida": 0
+   },
+   "uttryck": {
+    "klurig": {
+     "sned": 0,
+     "leBred": 1
+    },
+    "skeptisk": {
+     "sned": -7
+    },
+    "mallig": {
+     "sned": 0
+    },
+    "uttrakad": {
+     "sned": -6,
+     "leBred": 0.7
+    }
    }
   }
  },

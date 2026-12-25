@@ -612,9 +612,9 @@
    ],
    "kind": 1,
    "le": 0.85,
-   "leBred": 0.78,
+   "leBred": 1,
    "leX": 6,
-   "sned": 8,
+   "sned": 0,
    "oron": [
     4,
     -6
@@ -693,7 +693,7 @@
    "kind": 1,
    "le": 1.05,
    "leBred": 1.12,
-   "sned": 4,
+   "sned": 0,
    "oron": [
     -7,
     -7
@@ -717,9 +717,9 @@
    "brynV": 10,
    "kind": 0.7,
    "le": -0.2,
-   "leBred": 0.6,
+   "leBred": 0.7,
    "leX": 4,
-   "sned": 4,
+   "sned": -6,
    "oron": [
     18,
     18
