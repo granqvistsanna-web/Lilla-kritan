@@ -1,5 +1,5 @@
 {
- "at": 1798217405,
+ "at": 1798217406,
  "jobb": [
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/del-intro.mp4",
@@ -136,6 +136,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798217388
+  },
+  {
+   "text": "strip.mjs",
+   "vad": "render",
+   "koad": 1798217405
   }
  ]
 }
