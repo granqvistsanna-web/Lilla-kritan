@@ -1,5 +1,5 @@
 {
- "at": 1798168221,
+ "at": 1798168228,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798167822
+   "koad": 1798167822,
+   "start": 1798168228
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
