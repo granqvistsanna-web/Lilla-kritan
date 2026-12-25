@@ -1,5 +1,5 @@
 {
- "at": 1798157396,
+ "at": 1798157486,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798155124,
    "start": 1798155921,
    "slut": 1798157117,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
-   "vad": "render",
-   "koad": 1798155685,
-   "start": 1798156136,
-   "slut": 1798156327,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
    "vad": "render",
    "koad": 1798157064,
-   "start": 1798157395
+   "start": 1798157395,
+   "slut": 1798157486,
+   "kod": 0
   },
   {
    "text": "ljud-om.sh",
