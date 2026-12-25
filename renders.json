@@ -1,5 +1,5 @@
 {
- "at": 1798161570,
+ "at": 1798161577,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
-   "koad": 1798161275
+   "koad": 1798161275,
+   "start": 1798161576
   },
   {
    "text": "okänt jobb",
