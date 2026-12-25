@@ -1,5 +1,5 @@
 {
- "at": 1798187729,
+ "at": 1798187731,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
@@ -124,7 +124,8 @@
   {
    "text": "kor_stum.py",
    "vad": "render",
-   "koad": 1798187729
+   "koad": 1798187729,
+   "start": 1798187729
   }
  ]
 }
