@@ -23035,9 +23035,11 @@
   "duration": 249.5,
   "rendered": "2026-12-24 19:53 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/053-leoparden-stadar/film/avsnitt-053-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "053 Leoparden städar (tyska)",
-  "approved": 1798159175256
+  "approved": 1798159175256,
+  "publish": "2027-01-29 09:00",
+  "youtube": "https://youtu.be/qv0gRda0koA"
  },
  "090-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-pl-1224-2010.mp4",
