@@ -1,14 +1,6 @@
 {
- "at": 1798220921,
+ "at": 1798220985,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798220148,
-   "start": 1798220149,
-   "slut": 1798220162,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-bla.mp4",
    "vad": "render",
    "koad": 1798220919,
-   "start": 1798220919
+   "start": 1798220919,
+   "slut": 1798220984,
+   "kod": 0
   }
  ]
 }
