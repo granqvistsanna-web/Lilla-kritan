@@ -1,14 +1,6 @@
 {
- "at": 1798181266,
+ "at": 1798181274,
  "jobb": [
-  {
-   "text": "ren.sh",
-   "vad": "render",
-   "koad": 1798180059,
-   "start": 1798180120,
-   "slut": 1798180234,
-   "kod": 0
-  },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798181031,
-   "start": 1798181136
+   "start": 1798181136,
+   "slut": 1798181273,
+   "kod": 0
   },
   {
    "text": "en.sh",
