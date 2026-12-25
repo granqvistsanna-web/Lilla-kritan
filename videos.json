@@ -24214,5 +24214,13 @@
   "file": "produktion/da2/intro/dinoland-intro-f-och-g.mp4",
   "status": "granska",
   "name": "Dinolands intro: Flygturen G (F med mer liv)"
+ },
+ "112": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/112-1225-1956.mp4",
+  "duration": 251.4,
+  "rendered": "2026-12-25 19:56 (Hela filmen för första gången, 4:11. Malins repliker står som text tills rösten spelas in 28/12, tiderna är uppskattade. Titta gärna på: kaninen hoppar i badet (0:57), torkar öronen (1:48), nallen under armen till grisen (2:41), de läser ihop (3:03), klippet direkt till sängen (3:19) och arket med de nio klistermärkena på den lila väggen (3:38). Prenumerera-kortet kommer i slutfilmen.)",
+  "file": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-text.mp4",
+  "status": "granska",
+  "name": "112 Vad gör kaninen?"
  }
 }
