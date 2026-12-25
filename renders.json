@@ -1,5 +1,5 @@
 {
- "at": 1798167822,
+ "at": 1798167829,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798165243,
    "start": 1798165965,
    "slut": 1798166977,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798165457,
-   "start": 1798166375,
-   "slut": 1798166406,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798166977,
-   "start": 1798167744
+   "start": 1798167744,
+   "slut": 1798167829,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
