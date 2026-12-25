@@ -28002,5 +28002,35 @@
   "fixed": false,
   "at": 1798201024610,
   "render": "2026-12-25 13:07 (Jämför med 115 (5:15). Utan röst, replikerna som text. Ramsan på arket är borta, dagens namn kommer tidigare och älgen har kortare väg till sakerna. Sången, gisspauserna och arkets två frågor är som förut)"
+ },
+ "91m5gk3lujmy2xs78r": {
+  "ep": "ABC-b4",
+  "time": "0:01",
+  "sec": 1,
+  "tags": [],
+  "note": "generate elk with har to make it fit better",
+  "fixed": false,
+  "at": 1798199884971,
+  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)"
+ },
+ "vugzopiekdmy2xt4io": {
+  "ep": "ABC-b4",
+  "time": "0:19",
+  "sec": 19,
+  "tags": [],
+  "note": "improve transition",
+  "fixed": false,
+  "at": 1798199928096,
+  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)"
+ },
+ "4lfvc5foarmy2xugcb": {
+  "ep": "ABC-b4",
+  "time": "3:24",
+  "sec": 204,
+  "tags": [],
+  "note": "bigger tree",
+  "fixed": false,
+  "at": 1798199990075,
+  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)"
  }
 }
