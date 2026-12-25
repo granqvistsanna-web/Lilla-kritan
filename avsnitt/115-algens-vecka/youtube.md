@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 115 Älgens vecka
 
-**Utkast 2026-12-25, inte sett av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: slutfilmen finns inte än (`bash slutfilm.sh` gör den när rösten är inspelad och Sanna har godkänt förhandsvisningen). Miniatyr: `thumbnail/115-miniatyr-a.png` eller `-b.png` (utkast, två alternativ).
+**Utkast 2026-12-25, texten är inte sedd av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: slutfilmen finns inte än (`bash slutfilm.sh` gör den när rösten är inspelad och Sanna har godkänt förhandsvisningen). Miniatyr: `thumbnail/115-miniatyr-a.png` (Sanna valde A 2026-12-25).
 
 Första filmen om veckodagarna: sju väggar i sju färger, en syssla per dag, klistermärkesarket och veckosången sist.
 
