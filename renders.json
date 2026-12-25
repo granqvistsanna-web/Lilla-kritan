@@ -1,5 +1,5 @@
 {
- "at": 1798176807,
+ "at": 1798176810,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798175410
+   "koad": 1798175410,
+   "start": 1798176809
   },
   {
    "text": "produktion/da2/dinorna-gungar",
