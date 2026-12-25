@@ -1,14 +1,6 @@
 {
- "at": 1798217227,
+ "at": 1798217239,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798213889,
-   "start": 1798213890,
-   "slut": 1798213944,
-   "kod": 1
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
    "koad": 1798217225,
-   "start": 1798217225
+   "start": 1798217225,
+   "slut": 1798217238,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
