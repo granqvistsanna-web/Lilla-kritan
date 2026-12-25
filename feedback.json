@@ -28464,9 +28464,10 @@
   "sec": 21,
   "tags": [],
   "note": "dont go trough tree fix it",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205458455,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "xj743fsvtjmy314l93": {
   "ep": "dinoland-3-dal",
@@ -28474,9 +28475,10 @@
   "sec": 35,
   "tags": [],
   "note": "on kurragömma it should be counting and nu kommer jga, add to script somehow",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205501847,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "vp8suug9ywmy314t1e": {
   "ep": "dinoland-3-dal",
@@ -28484,9 +28486,10 @@
   "sec": 35,
   "tags": [],
   "note": "lower footstep sound a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205511938,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "gc5di6jw18my315050": {
   "ep": "dinoland-3-dal",
@@ -28494,9 +28497,10 @@
   "sec": 38,
   "tags": [],
   "note": "better animation dicovery",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205521140,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "e2du5majt2my315os0": {
   "ep": "dinoland-3-dal",
@@ -28504,9 +28508,10 @@
   "sec": 55,
   "tags": [],
   "note": "maybe some scenes with lilla looking around",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205553072,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "lvbursqfaumy317jmo": {
   "ep": "dinoland-3-dal",
@@ -28514,9 +28519,10 @@
   "sec": 175,
   "tags": [],
   "note": "improve animation of showing from buske",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205639712,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "5dtij9xozmmy317wx6": {
   "ep": "dinoland-3-dal",
@@ -28524,9 +28530,10 @@
   "sec": 168,
   "tags": [],
   "note": "have trollslända just fly past not sit here",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205656938,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "41tdvmfth9my318vci": {
   "ep": "dinoland-3-dal",
@@ -28534,9 +28541,10 @@
   "sec": 231,
   "tags": [],
   "note": "och hejdå trollsländan",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205701554,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "mn1d5gggnamy34hich": {
   "ep": "dinoland-5-dal",
@@ -28577,9 +28585,10 @@
   "sec": 12,
   "tags": [],
   "note": "polish tail overlay tree, zoom out a bit . lower sound foot steps a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798215844539,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "18jb25vbxfmy37b0ao": {
   "ep": "dinoland-3-dal",
@@ -28587,9 +28596,10 @@
   "sec": 62,
   "tags": [],
   "note": "polish transitions, sometimes its do abruptposition change",
-  "fixed": false,
+  "fixed": true,
   "at": 1798215878976,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "hk3dbyzgepmy37bbll": {
   "ep": "dinoland-3-dal",
@@ -28597,9 +28607,10 @@
   "sec": 88,
   "tags": [],
   "note": "make game more clear in story overall",
-  "fixed": false,
+  "fixed": true,
   "at": 1798215893625,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  },
  "s00io3wmbfmy37cey9": {
   "ep": "dinoland-3-dal",
@@ -28607,8 +28618,9 @@
   "sec": 140,
   "tags": [],
   "note": "remove counting animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798215944625,
-  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)"
+  "render": "2026-12-25 14:08 (omgång 6: rosa dinon gömmer sig bakom en egen palm, lilla dinon letar, mjukare ljus)",
+  "fixedAt": 1798218828957
  }
 }
