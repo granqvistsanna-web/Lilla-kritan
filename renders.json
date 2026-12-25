@@ -1,5 +1,5 @@
 {
- "at": 1798206179,
+ "at": 1798206181,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798204029,
    "start": 1798204466,
    "slut": 1798204659,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/fordon-mix/spel.sh",
-   "vad": "render",
-   "koad": 1798204047,
-   "start": 1798204469,
-   "slut": 1798204574,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "render",
    "koad": 1798204768,
-   "start": 1798206122
+   "start": 1798206122,
+   "slut": 1798206181,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
