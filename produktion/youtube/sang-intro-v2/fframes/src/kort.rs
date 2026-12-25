@@ -62,8 +62,9 @@ impl Kort {
             let o = Tecken { ch, x: -tw / 2. + (fore + till) / 2., t0: T_RITA[1] + j as f64 * 0.035 };
             fore = till; o
         }).collect();
-        let varld = Varld::ny(); let kant = ljuskant(&varld);
-        let topp = KY - HOJD - LIN / 2. - kant / 2.;   // knappens överkant, där Fia landar
+        let varld = Varld { flingor: [-40., -270.], ..Varld::ny() };   // snöflingorna i himlen till vänster om Fia, annars hamnar de bakom knappen
+        let kant = ljuskant(&varld);
+        let topp = KY - HOJD - LIN / 2. - 17.;   // strax över knappens kant, så att Fia sitter på kanten och inte når ner till ordet
         Ok(Kort { varld, kant, tecken, flack_d, drag, ruta, under: Under { farg: FARG.into(), k: 0.9, op: 0.82, blur: 0.03 },
             mork: blanda(FARG, "#0a2238", 0.42), ljus: blanda(FARG, "#ffffff", 0.35), kritmatris: kritmatris(FARG),
             landa: [CX - w * 0.17, topp - 58. * FIA_S / 0.34 + 8.], klocka: [CX + w / 2. + 178., KY - 64.], vanta: [CX + w / 2. + 250., KY + 240.] })
@@ -89,15 +90,18 @@ impl Kort {
         let streck_b = |farg: &'a str, bred: String| svgr!(<path d={self.flack_d.as_str()} fill="none" stroke={farg} stroke-width={bred} stroke-linecap="round" stroke-linejoin="round" />);
         let streck = |farg: &'a str| streck_b(farg, bred.clone());
         let klar = t > T_RITA[1];
-        let tunn = self.kant == KVALLSKANT;   // kvällen: den tunna kanten går också runt djupet, som på bokstäverna i introt
+        let tunn = self.kant == KVALLSKANT;   // kvällen: en tunn kant runt hela knappen, ytan och djupet, som på bokstäverna i introt
+        let platt = if self.kant > KVALLSKANT { 0.05 } else { 0.015 };   // utan bred kant: mer än så och djupet sticker upp ovanför ytan när Fia landar
+        let yta = format!("translate({CX} {KY}) translate({} {}) scale({} {}) translate({} {})", f2(3. * tryck), f2(9. * tryck), f4(1. + 0.02 * tryck), f4(1. - platt * tryck), -CX, -KY);
+        let djup = format!("translate({} {})", f2(4. * kl(tu)), f2(13. * kl(tu)));
         let under = klar.then(|| svgr!(<g>
             <g filter="url(#sk-mjuk)" opacity="0.32" transform="translate(10 22)">{streck("#0b2a55")}</g>
-            <g transform={format!("translate({} {})", f2(4. * kl(tu)), f2(13. * kl(tu)))}>{Svgr::from(tunn.then(|| streck(&self.ljus)))}{streck_b(&self.mork, if tunn { f1(LIN) } else { bred.clone() })}</g>
+            {Svgr::from(tunn.then(|| svgr!(<g><g transform={djup.clone()}>{streck(&self.ljus)}</g><g transform={yta.clone()}>{streck(&self.ljus)}</g></g>)))}
+            <g transform={djup.clone()}>{streck_b(&self.mork, if tunn { f1(LIN) } else { bred.clone() })}</g>
         </g>));
-        let yta = format!("translate({CX} {KY}) translate({} {}) scale({} {}) translate({} {})", f2(3. * tryck), f2(9. * tryck), f4(1. + 0.02 * tryck), f4(1. - 0.05 * tryck), -CX, -KY);
         svgr!(<g>
             {Svgr::from(under)}
-            <g transform={yta}>{Svgr::from((klar && self.kant > 0.).then(|| streck(&self.ljus)))}{Svgr::from(rit)}{self.ord(t)}</g>
+            <g transform={yta}>{Svgr::from((klar && self.kant > KVALLSKANT).then(|| streck(&self.ljus)))}{Svgr::from(rit)}{self.ord(t)}</g>
         </g>)
     }
 

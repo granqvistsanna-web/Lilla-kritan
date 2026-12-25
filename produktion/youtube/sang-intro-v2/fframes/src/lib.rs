@@ -209,7 +209,7 @@ pub struct Intro {
 }
 
 /// introts värld: himmel, sol, moln i tre djup, två rader kullar, blommor och suddigt gräs i förgrunden. Också prenumerera-kortets (kort.rs)
-struct Varld { ljus: &'static Ljus, kulle_bak: String, kant_bak: String, kulle_fram: String, kant_fram: String, stran: Vec<(String, &'static str)> }
+struct Varld { ljus: &'static Ljus, flingor: P /* flyttar snöflingorna: introt [0, 0], kortet se kort.rs */, kulle_bak: String, kant_bak: String, kulle_fram: String, kant_fram: String, stran: Vec<(String, &'static str)> }
 
 /// kritan i en färg: rött → färgen, det gräddvita omslaget lämnas orört
 fn kritmatris(farg: &str) -> String {
@@ -598,7 +598,7 @@ impl Varld {
             }
         }
         let kulle = |f: fn(f64) -> f64| format!("M-80 1160 L{} L2000 1160Z", kant(f));
-        Varld { ljus, kulle_bak: kulle(bak), kant_bak: format!("M{}", kant(|x| bak(x) + 62. + 10. * (x / 210.).sin())),
+        Varld { ljus, flingor: [0., 0.], kulle_bak: kulle(bak), kant_bak: format!("M{}", kant(|x| bak(x) + 62. + 10. * (x / 210.).sin())),
             kulle_fram: kulle(fram), kant_fram: format!("M{}", kant(|x| fram(x) + 8.)), stran }
     }
 
@@ -632,7 +632,8 @@ impl Varld {
         let poppar: Vec<(&str, f64, f64, f64, f64, f64)> = match tema() {
             Some(&(n, x, w, h, rot)) => vec![(n, x, w, h, rot, fram(x) + 12.)],
             None => [(340., 0.15, -5.), (462., 0.12, 4.), (248., 0.1, -9.)].into_iter().enumerate().map(|(i, (x, sk, rot))| { let (w, h) = (800. * sk, 1060. * sk);
-                (lj.pop[i], x + w / 2., w, h, rot, lj.pop_y.map_or(fram(x + 60.) + h * 0.28, |y| y[i])) }).collect() };
+                let (dx, y) = lj.pop_y.map_or((0., fram(x + 60.) + h * 0.28), |y| (self.flingor[0], y[i] + self.flingor[1]));
+                (lj.pop[i], x + w / 2. + dx, w, h, rot, y) }).collect() };
         let blommor: Vec<Svgr<'a>> = poppar.into_iter().enumerate().filter_map(|(i, (namn, x, w, h, rot, y))| {
             let s = pop((t - blomtider[i]) / 0.45);
             if s <= 0. { return None; }
