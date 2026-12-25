@@ -1,14 +1,6 @@
 {
- "at": 1798214554,
+ "at": 1798214576,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798212031,
-   "start": 1798212031,
-   "slut": 1798212244,
-   "kod": 1
-  },
   {
    "text": "riggtest.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798214552,
-   "start": 1798214552
+   "start": 1798214552,
+   "slut": 1798214576,
+   "kod": 0
   }
  ]
 }
