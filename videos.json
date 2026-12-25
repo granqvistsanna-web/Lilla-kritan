@@ -24390,5 +24390,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/01-skalen-ar-tom-staende.mp4",
   "status": "granska",
   "name": "Short 077-1 stående: Skålen är tom (5 jan)"
+ },
+ "JP-short-078-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-078-2-staende-1225-2256.mp4",
+  "duration": 33.7,
+  "rendered": "2026-12-25 22:56 (helskärm 1080×1920 ur boken, utan suddig ruta)",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/02-ett-lov-som-gar-staende.mp4",
+  "status": "granska",
+  "name": "Short 078-2 stående: Ett löv som går (9 jan)"
  }
 }
