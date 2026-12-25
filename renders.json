@@ -1,5 +1,5 @@
 {
- "at": 1798172185,
+ "at": 1798172188,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1798169202,
    "start": 1798169488,
    "slut": 1798170903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost-ny.mp4",
-   "vad": "render",
-   "koad": 1798169694,
-   "start": 1798170025,
-   "slut": 1798170238,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798171140,
-   "start": 1798171471
+   "start": 1798171471,
+   "slut": 1798172188,
+   "kod": 0
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
