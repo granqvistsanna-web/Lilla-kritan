@@ -1,14 +1,6 @@
 {
- "at": 1798183016,
+ "at": 1798183018,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798182093,
-   "start": 1798182094,
-   "slut": 1798182225,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
    "vad": "render",
@@ -124,7 +116,10 @@
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "förhandsvisning",
-   "koad": 1798183016
+   "koad": 1798183016,
+   "start": 1798183016,
+   "slut": 1798183016,
+   "kod": 1
   }
  ]
 }
