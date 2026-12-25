@@ -1,5 +1,5 @@
 {
- "at": 1798209084,
+ "at": 1798209099,
  "jobb": [
   {
    "text": "skarv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
-   "koad": 1798207632
+   "koad": 1798207632,
+   "start": 1798209098
   },
   {
    "text": "produktion/da2/god-natt-dinon",
