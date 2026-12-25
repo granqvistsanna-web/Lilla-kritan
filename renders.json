@@ -1,5 +1,5 @@
 {
- "at": 1798169509,
+ "at": 1798169513,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798167720,
    "start": 1798168006,
    "slut": 1798168560,
-   "kod": 0
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798167822,
-   "start": 1798168228,
-   "slut": 1798168391,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "skarv.sh",
    "vad": "render",
    "koad": 1798169014,
-   "start": 1798169465
+   "start": 1798169465,
+   "slut": 1798169512,
+   "kod": 0
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
