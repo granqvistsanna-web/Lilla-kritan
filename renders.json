@@ -1,5 +1,5 @@
 {
- "at": 1798178111,
+ "at": 1798178122,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798174039,
    "start": 1798174294,
    "slut": 1798178012,
-   "kod": 0
-  },
-  {
-   "text": "kontrollsv.sh",
-   "vad": "kontroll",
-   "koad": 1798174645,
-   "start": 1798175441,
-   "slut": 1798176710,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798178097,
-   "start": 1798178097
+   "start": 1798178097,
+   "slut": 1798178122,
+   "kod": 0
   },
   {
    "text": "en.sh",
