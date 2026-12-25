@@ -1,5 +1,5 @@
 {
- "at": 1798216883,
+ "at": 1798217189,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -120,6 +120,11 @@
    "start": 1798216865,
    "slut": 1798216881,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "render",
+   "koad": 1798217188
   }
  ]
 }
