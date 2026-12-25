@@ -1,14 +1,6 @@
 {
- "at": 1798163356,
+ "at": 1798163388,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
-   "vad": "render",
-   "koad": 1798161367,
-   "start": 1798161788,
-   "slut": 1798162023,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "stillark.sh",
    "vad": "render",
    "koad": 1798163016,
-   "start": 1798163317
+   "start": 1798163317,
+   "slut": 1798163388,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
