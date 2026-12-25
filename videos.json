@@ -23801,8 +23801,9 @@
    }
   ],
   "rendered": "2026-12-25 03:12",
-  "status": "granska",
-  "name": "Älgens vecka: två miniatyrer att välja mellan"
+  "status": "klar",
+  "name": "Älgens vecka: två miniatyrer att välja mellan",
+  "approved": 1798175130076
  },
  "062-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/062-pl-1225-0402.mp4",
