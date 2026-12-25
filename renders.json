@@ -1,5 +1,5 @@
 {
- "at": 1798218466,
+ "at": 1798218470,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798218423
+   "koad": 1798218423,
+   "start": 1798218469
   },
   {
    "text": "okänt jobb",
