@@ -1,5 +1,5 @@
 {
- "at": 1798179378,
+ "at": 1798179505,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
@@ -7,14 +7,6 @@
    "koad": 1798178012,
    "start": 1798178043,
    "slut": 1798178733,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798178296,
-   "start": 1798178372,
-   "slut": 1798178443,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798178933,
-   "start": 1798179129
+   "start": 1798179129,
+   "slut": 1798179505,
+   "kod": 0
   },
   {
    "text": "produktion/da2/outro",
