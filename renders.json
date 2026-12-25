@@ -1,5 +1,5 @@
 {
- "at": 1798218816,
+ "at": 1798218817,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
@@ -7,14 +7,6 @@
    "koad": 1798218329,
    "start": 1798218390,
    "slut": 1798218578,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798218465,
-   "start": 1798218495,
-   "slut": 1798218518,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
    "koad": 1798218687,
-   "start": 1798218732
+   "start": 1798218732,
+   "slut": 1798218815,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur",
@@ -131,6 +125,11 @@
    "text": "produktion/fframes-bok/prov/figur",
    "vad": "render",
    "koad": 1798218812
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798218816
   }
  ]
 }
