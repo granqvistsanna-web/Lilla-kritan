@@ -1,5 +1,5 @@
 {
- "at": 1798171142,
+ "at": 1798171144,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken",
    "vad": "sätter ihop",
-   "koad": 1798170948
+   "koad": 1798170948,
+   "start": 1798171143
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
