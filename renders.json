@@ -1,5 +1,5 @@
 {
- "at": 1798157069,
+ "at": 1798157118,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798154650,
    "start": 1798155554,
    "slut": 1798156031,
-   "kod": 0
-  },
-  {
-   "text": "natt1.sh",
-   "vad": "render",
-   "koad": 1798154985,
-   "start": 1798155798,
-   "slut": 1798155853,
    "kod": 0
   },
   {
@@ -29,7 +21,9 @@
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798155124,
-   "start": 1798155921
+   "start": 1798155921,
+   "slut": 1798157117,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
