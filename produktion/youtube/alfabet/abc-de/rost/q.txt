@@ -1,0 +1,33 @@
+q01  [happy] Das ist der Buchstabe Q!
+q02  [happy] Hallo, Q!
+q03  [happy] Ein Quokka!
+q04  [happy] Quokka fängt mit Q an!
+q05  [warm] Hallo, kleines Quokka!
+q06  [surprised] Huch! Der Boden ist aber hart!
+q07  [warm] Das Quokka will weich sitzen.
+q08  [playful] Lieber Malstift, malst du was Weiches?
+q09  [curious] Was sagst du, kleines Quokka?
+q10  [curious] Es soll mit Q anfangen?
+q11  [surprised] Oh! Ein Kissen!
+q12  [playful] Das Kissen ist viel zu klein!
+q13  [playful] Kissen fängt nicht mit Q an.
+q14  [warm] Tschüss, Kissen!
+q15  [playful] Was Weiches mit Q, bitte!
+q16  [happy] Ein Quilt!
+q17  [happy] Quilt fängt auch mit Q an!
+q18  [warm] Das ist eine bunte Decke.
+q19  [happy] Ah, schön weich!
+q20  [curious] Oh! Wer kommt denn da?
+q21  [happy] Eine Quietscheente!
+q22  [happy] Quietscheente fängt auch mit Q an!
+q23  [warm] Hallo, kleine Quietscheente!
+q24  [warm] Komm her! Hier ist Platz für zwei.
+q25  [playful] Quietsch!
+q26  [laughs] Haha! Die Ente quietscht!
+q27  [curious] Wo ist das Quokka?
+q28  [happy] Da ist es!
+q29  [laughs] Haha! Der Malstift hat das Kissen fallen lassen!
+q30  [curious] Was fängt nicht mit Q an?
+q31  [warm] Quokka, Quilt, Quietscheente.
+q32  [happy] Alle drei fangen mit Q an!
+q33  [happy] Tanz, kleines Quokka, tanz!

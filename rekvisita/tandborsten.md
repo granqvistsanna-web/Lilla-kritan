@@ -15,3 +15,4 @@ Images 1 and 2 are STYLE references only: copy their drawing technique exactly (
 ```
 
 - 2026-11-11: kanten tunnad till ca 1 % (tunn_kant 6). Borsten färgades först ljust blågrå (#E2E9EE) så att den inte äts upp som kant. Före: `original/tandborsten-cut-tjock-kant.png`.
+- 2026-12-25: **tre färger** till 113 Borsta tänderna i två minuter (Sanna: "diffrent color for each animal tooth brush"). `cut/tandborsten-korall.png` (`#F07A5F`, zebran) och `cut/tandborsten-gul.png` (`#FFC83D`, alligatorn) är `cut/tandborsten.png` med skaftets turkos (nyans 158–193°) bytt mot den nya färgen, mättnad och ljushet skalade så att kritkornet är kvar; borsten och den vita kanten är orörda. Lejonet har den turkosa. I Rust-riggarna väljs bilden med posens `borstBild` (`delar::borste`).

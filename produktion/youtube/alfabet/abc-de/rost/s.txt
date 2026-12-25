@@ -1,0 +1,30 @@
+s01  [happy] Das ist der Buchstabe S!
+s02  [happy] Hallo, S!
+s03  [happy] Ein Seehund!
+s04  [happy] Seehund fängt mit S an!
+s05  [warm] Hallo, kleiner Seehund!
+s06  [warm] Dem Seehund ist kalt.
+s07  [playful] Lieber Malstift, malst du was Warmes, das leuchtet?
+s08  [curious] Was sagst du, kleiner Seehund?
+s09  [curious] Es soll mit S anfangen?
+s10  [surprised] Oh! Ein Mond!
+s11  [surprised] Huch! Jetzt ist es ja Nacht!
+s12  [playful] Mond fängt nicht mit S an.
+s13  [warm] Tschüss, Mond!
+s14  [playful] Was Warmes mit S, bitte!
+s15  [happy] Eine Sonne!
+s16  [happy] Sonne fängt auch mit S an!
+s17  [warm] Mmm, schön warm!
+s18  [curious] Oh! Wer kommt denn da?
+s19  [happy] Ein Seestern!
+s20  [happy] Seestern fängt auch mit S an!
+s21  [warm] Hallo, kleiner Seestern!
+s22  [curious] Willst du auch in die Sonne?
+s23  [happy] Jetzt liegen beide in der Sonne.
+s24  [curious] Wo ist der Seehund?
+s25  [happy] Da ist er!
+s26  [laughs] Haha! Der Malstift hat den Mond fallen lassen!
+s27  [curious] Was fängt nicht mit S an?
+s28  [warm] Seehund, Sonne, Seestern.
+s29  [happy] Alle drei fangen mit S an!
+s30  [happy] Tanz, kleiner Seehund, tanz!

@@ -66,6 +66,8 @@ Figurer utan sovbild har bara zzz: `ram("<namn>-zzz", vb, s, t, sov::zzz(rad, zt
 
 - **Kaninens gång** (Sanna 2026-12-25, variant D i `prov/gangarm/`): Rust ritar den mjuka armen (`-fram`) framför kroppen när `gang > 0`,
   JS-sidan den hela armen med vit kant. `figur.html` byter bilden (`gangArm`), så att allt annat fortfarande jämförs mot sidan.
+- **Lejonets gång** (Sanna 2026-12-25, variant E): hela armen utan vit kant över manen, `lage-arm-{l,r}-gang.png` (`prov/gangarm/lejonarm.py`),
+  på samma sätt. Lägg båda i filmens `media/`, annars ritas den gamla armen. De andra figurerna med armar har redan den mjuka armen i JS.
 
 ## Så skrivs en modul
 

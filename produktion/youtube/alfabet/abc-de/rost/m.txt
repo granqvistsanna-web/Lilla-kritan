@@ -1,0 +1,32 @@
+m01  [happy] Das ist der Buchstabe M!
+m02  [happy] Hallo, M!
+m03  [happy] Eine Maus!
+m04  [happy] Maus fängt mit M an!
+m05  [warm] Hallo, kleine Maus!
+m06  [warm] Die Maus gähnt. Sie ist müde.
+m07  [warm] Aber es ist so dunkel hier.
+m08  [playful] Lieber Malstift, malst du was, das leuchtet?
+m09  [curious] Was sagst du, kleine Maus?
+m10  [curious] Es soll mit M anfangen?
+m11  [surprised] Oh! Eine Katze!
+m12  [playful] Die Katze will doch spielen, nicht schlafen!
+m13  [playful] Katze fängt nicht mit M an.
+m14  [warm] Tschüss, liebe Katze!
+m15  [playful] Was mit M, das leuchtet, bitte!
+m16  [happy] Ein Mond!
+m17  [happy] Mond fängt auch mit M an!
+m18  [warm] Der Mond leuchtet so schön.
+m19  [surprised] Brrr! Die Maus hat kalte Ohren. Malst du was Warmes, lieber Malstift?
+m20  [happy] Eine Mütze!
+m21  [happy] Mütze fängt auch mit M an!
+m22  [playful] Mütze auf! Über beide Ohren!
+m23  [warm] Ah, schön kuschelig!
+m24  [warm] Gute Nacht, kleine Maus! Schlaf schön!
+m25  [happy] Guten Morgen, kleine Maus!
+m26  [curious] Wo ist die Maus?
+m27  [happy] Da ist sie!
+m28  [laughs] Haha! Der Malstift hat die Katze fallen lassen!
+m29  [curious] Was fängt nicht mit M an?
+m30  [warm] Maus, Mond, Mütze.
+m31  [happy] Alle drei fangen mit M an!
+m32  [happy] Tanz, kleine Maus, tanz!

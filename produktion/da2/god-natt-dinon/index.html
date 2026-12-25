@@ -4,7 +4,7 @@
 <!-- Dinoland 6. Avsnitt 2:s frusna scen (../dinon-sitter-fast/bas.html, ändras aldrig) med fyra filer inlagda sist i dess modul: rorelse.js (gång, hopp, ögon, titel), saker.js (ljusen, bladen,
      poserna), plats.js (skogsbrynet, tuvorna) och film.js (scenerna, kritan, ljudet). Tidslinjen räknas ur rost-langd.json. Kommandona står i README.md. Stillbildsprovet av kvällsljuset: prov.html + ljus-prov.js. -->
 <script>
-const DAL = new URLSearchParams(location.search).has('dal');   // platsen är Klippan i den långa dalen (../platser/README-dalen.md)
+const DAL = !new URLSearchParams(location.search).has('utandal');   // platsen är Klippan, framför grottan (Sanna 2026-12-25: "Vid grottan"), i den långa dalen (../platser/README-dalen.md). &utandal: den gamla platsen
 Promise.all(['../dinon-sitter-fast/bas.html', 'rost-langd.json', 'rorelse.js', 'saker.js', ...(DAL ? ['../platser/dal.js'] : []), 'plats.js', 'film.js'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, rost, ...kod]) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
   document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod.join('\n')}`)); document.close();

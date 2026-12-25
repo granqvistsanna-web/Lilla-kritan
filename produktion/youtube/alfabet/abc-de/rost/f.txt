@@ -1,0 +1,32 @@
+f01  [happy] Das ist der Buchstabe F!
+f02  [happy] Hallo, F!
+f03  [happy] Ein Flugzeug!
+f04  [happy] Flugzeug fängt mit F an!
+f05  [warm] Hallo, liebes Flugzeug!
+f06  [happy] Das Flugzeug will um die Wette fliegen.
+f07  [warm] Aber es ist ganz allein.
+f08  [playful] Lieber Malstift, malst du einen Freund für das Flugzeug?
+f09  [curious] Was sagst du, liebes Flugzeug?
+f10  [curious] Es soll mit F anfangen?
+f11  [surprised] Oh! Eine Kuh!
+f12  [playful] Die Kuh kann doch nicht fliegen!
+f13  [playful] Kuh fängt nicht mit F an.
+f14  [warm] Tschüss, liebe Kuh!
+f15  [playful] Einen Freund mit F, bitte!
+f16  [happy] Eine Fledermaus!
+f17  [happy] Fledermaus fängt auch mit F an!
+f18  [warm] Hallo, kleine Fledermaus!
+f19  [curious] Fliegst du mit?
+f20  [playful] Flatter, flatter, flatter!
+f21  [curious] Aber wohin denn? Malst du es, lieber Malstift?
+f22  [happy] Eine Flagge!
+f23  [happy] Flagge fängt auch mit F an!
+f24  [happy] Eins… zwei… drei… los!
+f25  [happy] Geschafft! Beide sind da!
+f26  [curious] Wo ist das Flugzeug?
+f27  [happy] Da ist es!
+f28  [laughs] Haha! Der Malstift hat die Kuh fallen lassen!
+f29  [curious] Was fängt nicht mit F an?
+f30  [warm] Flugzeug, Fledermaus, Flagge.
+f31  [happy] Alle drei fangen mit F an!
+f32  [happy] Tanz, liebes Flugzeug, tanz!

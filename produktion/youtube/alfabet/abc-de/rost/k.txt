@@ -1,0 +1,33 @@
+k01  [happy] Das ist der Buchstabe K!
+k02  [happy] Hallo, K!
+k03  [happy] Ein Kaninchen!
+k04  [happy] Kaninchen fängt mit K an!
+k05  [warm] Hallo, kleines Kaninchen!
+k06  [happy] Das Kaninchen hat Geburtstag!
+k07  [playful] Lieber Malstift, malst du was Leckeres?
+k08  [curious] Was sagst du, kleines Kaninchen?
+k09  [curious] Es soll mit K anfangen?
+k10  [surprised] Oh! Ein Schwein!
+k11  [playful] Das Schwein will wohl mitfeiern!
+k12  [playful] Schwein fängt nicht mit K an.
+k13  [warm] Tschüss, kleines Schwein!
+k14  [playful] Was Leckeres mit K, bitte!
+k15  [happy] Ein Kuchen!
+k16  [happy] Kuchen fängt auch mit K an!
+k17  [warm] Bitte schön, kleines Kaninchen!
+k18  [curious] Schau mal, da brennt eine Kerze!
+k19  [playful] Pusten!
+k20  [happy] Die Kerze ist aus!
+k21  [playful] Lieber Malstift, malst du noch was Schönes mit K?
+k22  [happy] Eine Krone!
+k23  [happy] Krone fängt auch mit K an!
+k24  [playful] Krone auf!
+k25  [happy] So ein schönes Kaninchen!
+k26  [happy] Alles Gute zum Geburtstag!
+k27  [curious] Wo ist das Kaninchen?
+k28  [happy] Da ist es!
+k29  [laughs] Haha! Der Malstift hat das Schwein fallen lassen!
+k30  [curious] Was fängt nicht mit K an?
+k31  [warm] Kaninchen, Kuchen, Krone.
+k32  [happy] Alle drei fangen mit K an!
+k33  [happy] Tanz, kleines Kaninchen, tanz!

@@ -1,0 +1,33 @@
+v01  [happy] Das ist der Buchstabe V!
+v02  [happy] Hallo, V!
+v03  [happy] Ein Vogel!
+v04  [happy] Vogel fängt mit V an!
+v05  [warm] Hallo, kleiner Vogel!
+v06  [curious] Schau mal, eine Blume!
+v07  [warm] Oje! Die Blume hat Durst.
+v08  [playful] Lieber Malstift, malst du was für die Blume?
+v09  [curious] Was sagst du, kleiner Vogel?
+v10  [curious] Es soll mit V anfangen?
+v11  [surprised] Oh! Ein Stiefel!
+v12  [playful] Der Stiefel ist doch nichts für eine Blume!
+v13  [playful] Stiefel fängt nicht mit V an.
+v14  [warm] Tschüss, Stiefel!
+v15  [playful] Was mit V für die Blume, bitte!
+v16  [happy] Eine Vase!
+v17  [happy] Vase fängt auch mit V an!
+v18  [playful] Wasser rein! Gluck, gluck!
+v19  [playful] Und jetzt die Blume!
+v20  [happy] Schau mal, wie sie sich freut!
+v21  [playful] Lieber Malstift, malst du noch eine Blume mit V?
+v22  [happy] Ein Veilchen!
+v23  [happy] Veilchen fängt auch mit V an!
+v24  [warm] Das Veilchen ist ganz lila.
+v25  [playful] Rein in die Vase!
+v26  [happy] Wie schön!
+v27  [curious] Wo ist der Vogel?
+v28  [happy] Da ist er!
+v29  [laughs] Haha! Der Malstift hat den Stiefel fallen lassen!
+v30  [curious] Was fängt nicht mit V an?
+v31  [warm] Vogel, Vase, Veilchen.
+v32  [happy] Alle drei fangen mit V an!
+v33  [happy] Tanz, kleiner Vogel, tanz!

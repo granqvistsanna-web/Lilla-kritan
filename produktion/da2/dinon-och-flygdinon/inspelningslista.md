@@ -1,6 +1,6 @@
 # Inspelningslista: Dinoland 7, Dinon hittar ett bo
 
-Skriven natten 24–25/12 ur `rost.txt` och grovfilmen (2:53,6). **Inget är inspelat.** Inspelningen kostar krediter och väntar på Sanna, som också väljer röst. Listan är gjord för båda.
+Skriven 25/12 ur `rost.txt` och grovfilmen (3:00,8). **Inget är inspelat.** Inspelningen kostar krediter och väntar på Sanna, som också väljer röst. Listan är gjord för båda.
 
 ## Rösten
 
@@ -12,7 +12,7 @@ Skriven natten 24–25/12 ur `rost.txt` och grovfilmen (2:53,6). **Inget är ins
 | Efterarbete | som i Dinoland 1–6 | rå tagning, ingen EQ eller kompressor |
 | Varför | Dinolands berättare enligt `format/dinoland.md` | berättaren i dinoäventyret (20/12), en äldre sagoröst |
 
-En tagning med alla 24 repliker, en känslotagg var, ca 903 tecken. Kommandona nedan är **inte körda**:
+En tagning med alla 25 repliker, en känslotagg var, ca 1023 tecken. Kommandona nedan är **inte körda**:
 
 ```
 python3 verktyg/eleven-tagning.py produktion/da2/dinon-och-flygdinon/rost.txt assets/ljud/roster/dinon-och-flygdinon/tagning-malin.mp3
@@ -28,48 +28,50 @@ Tagningen delas med `verktyg/dela-tagning.py`. De uppmätta längderna skrivs in
 | Nr | Fil | Tagg | Replik | Börjar | Uppskattad | Plats | Efter |
 |---|---|---|---|---|---|---|---|
 | 1 | `a01-bo` | happy | Titta, ett bo! Med tre ägg. | 0:04,0 | 2,3 s | 2,5 s | klippet till boet nära, ett ägg vickar och piper |
-| 2 | `a02-rullar-ivag` | surprised | Oj! Ett ägg vickar och rullar iväg! | 0:10,0 | 2,5 s | 2,5 s | ägget har tippat över kanten och rullar i backen |
-| 3 | `a03-vill-hem` | warm | Hör! Ägget piper. Det vill hem till boet. | 0:14,2 | 3,5 s | 4,0 s | ägget ligger i gräset och har pipit två gånger; ett tredje pip kommer på "Ägget piper" |
-| 4 | `a04-inte-rakt` | giggly | Haha! Ägget rullar inte rakt. | 0:26,8 | 2,4 s | 2,6 s | ägget har rullat i en båge och kommit tillbaka andra gången |
-| 5 | `a05-puff` | happy | En liten puff i taget. Då går det! | 0:31,7 | 2,8 s | 3,5 s | rosa dinon har börjat putta med små puffar |
-| 6 | `a06-ner-igen` | surprised | Nästan uppe! Men så rullar det ner igen. | 0:41,3 | 3,2 s | 4,8 s | hon är nästan uppe och pustar ut; ägget börjar rulla ca 1,0 s in i repliken, strax före "Men så" |
-| 7 | `b01-svamp` | curious | Kritan ritar … en svamp! | 0:51,5 | 2,1 s | 9,8 s | kritan har kommit in och börjat rita |
-| 8 | `b02-tar-emot` | happy | Svampen stoppar ägget! Nu kan rosa dinon vila. | 1:01,5 | 3,5 s | 4,0 s | ägget ligger mot svampens hatt och rosa dinon har släppt; närbilden kommer strax före repliken |
-| 9 | `b03-en-till` | happy | En svamp till! | 1:08,0 | 1,5 s | 8,7 s | kritan ritar den andra svampen |
-| 10 | `b04-snart-hemma` | warm | Mitt i backen. Snart hemma, lilla ägget. | 1:16,9 | 3,2 s | 6,2 s | ägget vilar mot den andra svampen |
-| 11 | `b05-hogst-upp` | playful | Och en till, högst upp! | 1:25,5 | 2,1 s | 9,4 s | kritan ritar den tredje svampen |
-| 12 | `b06-hemma` | proud | Hemma! Hemma i boet. | 1:39,5 | 1,9 s | 3,6 s | ägget har lyfts över kanten och ligger i boet |
-| 13 | `b07-tack` | warm | Tack, kritan! | 1:43,4 | 1,4 s | 2,1 s | kritan har kommit in igen uppe till höger och svajar, rosa dinon ser på den |
-| 14 | `c01-skugga` | curious | Titta, en skugga! En skugga med vingar. | 1:47,0 | 3,1 s | 3,3 s | skuggan har glidit in över gräset och rosa dinon tittar upp |
-| 15 | `c02-mamma` | happy | Där kommer äggens mamma! En flygödla. | 1:51,5 | 3,1 s | 3,4 s | klippet till himlen, flygödlan syns hel |
-| 16 | `c03-sa-stor` | surprised | Oj, så stor mamman är! | 1:59,8 | 2,0 s | 3,8 s | mamman har landat i boet och fällt vingarna. Efter repliken ler hon mot rosa dinon i 2 s |
-| 17 | `c04-raknar` | curious | Mamman räknar. En. Två. Tre! | 2:04,8 | 4,8 s | 5,2 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
-| 18 | `c05-alla-tre` | happy | Alla tre! | 2:10,3 | 1,1 s | 1,7 s | den tredje siffran har visats och mamman ler |
-| 19 | `c06-sin-mamma` | warm | Nu är ägget hos sin mamma. | 2:14,4 | 2,1 s | 2,6 s | mamman har lagt sig till rätta över boet |
-| 20 | `c07-hej-da-agget` | warm | Hej då, lilla ägget. | 2:20,3 | 1,9 s | 3,5 s | närbilden: rosa dinon hänger med huvudet |
-| 21 | `c08-saga-hej-da` | surprised | Oj! Ägget vill också säga hej då. | 2:27,9 | 2,7 s | 3,0 s | ägget har hoppat ut och ligger på svampen |
-| 22 | `c09-tack-hjalpen` | warm | Tack för hjälpen, rosa dinon! | 2:37,8 | 2,5 s | 3,0 s | näbben nuddar rosa dinons nos |
-| 23 | `c10-alla-vickar` | laughs | Haha! Nu vickar alla tre! | 2:42,1 | 2,2 s | 3,1 s | närbilden på de tre äggen som vickar |
-| 24 | `c11-hej-da` | warm | Hej då, rosa dinon! Hej då, flygödlan! | 2:46,4 | 3,1 s | 3,4 s | helbilden, mamman har brett ut vingarna |
+| 2 | `a02-jatten` | surprised | Marken skakar! Där går en jättedino. | 0:09,3 | 3,4 s | 3,4 s | marken har skakat två gånger och jättedinon syns bakom palmerna |
+| 3 | `a03-hoppade-ur` | surprised | Oj! Ett ägg hoppade ur boet. | 0:16,5 | 2,7 s | 2,7 s | ägget har studsat över kanten och rullar i backen |
+| 4 | `a04-vill-hem` | warm | Hör! Ägget piper. Det vill hem till boet. | 0:20,9 | 3,5 s | 4,0 s | ägget ligger i gräset och har pipit två gånger; ett tredje pip kommer på "Ägget piper" |
+| 5 | `a05-svansen` | giggly | Haha! Där är det, bakom svansen. | 0:31,3 | 3,1 s | 3,4 s | ägget har pipit bakom henne och hon har vänt sig om |
+| 6 | `a06-ner-igen` | surprised | Nästan uppe! Men så rullade det ner igen. | 0:42,2 | 3,8 s | 4,2 s | ägget har börjat rulla ner |
+| 7 | `b01-rakt-ner` | surprised | Hoppsan! Rakt ner till rosa dinon! | 0:53,2 | 3,4 s | 3,7 s | ägget har stannat mot hennes bröst |
+| 8 | `b02-ligga-kvar` | giggly | Ägget vill ligga kvar! | 1:04,7 | 2,2 s | 2,6 s | hon har rest sig två gånger och satt sig igen, ägget är tyst |
+| 9 | `b03-ett-bo` | warm | Då blir rosa dinon ett bo. | 1:09,3 | 2,6 s | 4,9 s | hon har böjt halsen över ägget |
+| 10 | `c01-skugga` | curious | Titta, en skugga! En skugga med vingar. | 1:15,8 | 3,1 s | 3,3 s | skuggan har glidit in över gräset |
+| 11 | `c02-mamma` | happy | Där kommer äggens mamma! En flygödla. | 1:20,2 | 3,1 s | 3,4 s | klippet till himlen, flygödlan syns hel |
+| 12 | `c03-raknar` | curious | Mamman räknar. En. Två. | 1:30,7 | 3,4 s | 5,3 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
+| 13 | `c04-saknas` | curious | Ett ägg saknas! Var är det? | 1:36,2 | 2,7 s | 2,6 s | kritan har börjat rita konturen på den tomma platsen |
+| 14 | `c05-dar` | happy | Där! Hos rosa dinon. | 1:44,8 | 2,1 s | 2,7 s | mamman har sett dem och bilden har klippt till ägget hos rosa dinon |
+| 15 | `c06-vingen` | happy | Mammans vinge stoppar ägget! Nu rullar det inte ner. | 1:54,6 | 4,6 s | 7,8 s | vingen har stoppat ägget |
+| 16 | `c07-hemma` | proud | Hemma i boet! | 2:02,7 | 1,6 s | 2,0 s | ägget har landat i boet |
+| 17 | `c08-alla-tre` | happy | En. Två. Tre! Alla är hemma. | 2:05,8 | 3,9 s | 4,5 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
+| 18 | `c09-tack-hjalpen` | warm | Tack för hjälpen, rosa dinon! | 2:12,1 | 2,5 s | 3,1 s | näbben nuddar rosa dinons nos |
+| 19 | `c10-plats` | warm | Under vingen finns det plats för en till. | 2:17,0 | 3,8 s | 7,2 s | mamman har lagt vingen om rosa dinon |
+| 20 | `c11-alla-hoppar` | laughs | Haha! Alla hoppar, men ingen ramlar ur. | 2:24,5 | 3,6 s | 5,4 s | närbilden, alla har hoppat till |
+| 21 | `c12-spricker` | surprised | Knack, knack! Ägget spricker! | 2:31,7 | 2,8 s | 4,0 s | ägget har knackat tre gånger och fått en spricka |
+| 22 | `c13-fotter` | giggly | Två små fötter! Ägget kan gå! | 2:35,9 | 2,9 s | 3,7 s | två fötter har kommit ut och ägget står på bokanten |
+| 23 | `c14-unge` | happy | En liten unge! Hej, lilla unge! | 2:42,1 | 3,0 s | 3,5 s | toppen har lyft och ungen har öppnat ögonen |
+| 24 | `c15-tittar` | warm | Där är mamma. Och där är rosa dinon. | 2:46,9 | 3,5 s | 5,5 s | ungen tittar upp på mamman, sedan på rosa dinon |
+| 25 | `c16-hej-da` | warm | Hej då, rosa dinon! Hej då, lilla unge! | 2:53,6 | 3,1 s | 3,4 s | helbilden, rosa dinon vickar på huvudet |
 
-## Räkningen (replik 17)
+## De två räkningarna
 
-Mammans näbb går till ett ägg i taget och siffran visas när ordet sägs. Orden ska därför ligga så här, räknat från replikens början (2:04,8):
+Siffran visas när ordet sägs. Orden ska ligga så här, räknat från replikens början:
 
-| Ord | Från replikens början | I filmen | I bild |
+| Replik | Ord | Från början | I filmen |
 |---|---|---|---|
-| *Mamman räknar.* | 0,0 s | 2:04,8 | mamman tittar ner på äggen |
-| *En.* | 1,7 s | 2:06,5 | näbben vid ägg 1, siffran 1 visas |
-| *Två.* | 2,9 s | 2:07,8 | näbben vid ägg 2, siffran 2 visas |
-| *Tre!* | 4,1 s | 2:08,9 | näbben nickar ovanför ägg 3, siffran 3 visas |
+| `c03-raknar` | *En.* | 1,70 s | 1:32,4 |
+| `c03-raknar` | *Två.* | 2,75 s | 1:33,4 |
+| `c08-alla-tre` | *En.* | 0,15 s | 2:06,0 |
+| `c08-alla-tre` | *Två.* | 1,00 s | 2:06,8 |
+| `c08-alla-tre` | *Tre!* | 1,85 s | 2:07,7 |
+| `c08-alla-tre` | *Alla är hemma.* | 2,60 s | 2:08,4 |
 
-Det är 1,2 s mellan orden, längre än rösten gör av sig själv. Skriv därför orden som egna stycken i tagningen (*Mamman räknar.* / *En.* / *Två.* / *Tre!*), dela dem vid pauserna och lägg varje ord på sin tid. Blir orden tätare än 1,2 s i en tagning som ändå låter bra, flytta siffrorna i `film.js` (`ord` i scen 13) till de uppmätta tiderna i stället.
+Skriv orden som egna stycken i tagningen och lägg varje ord på sin tid. Låter en tagning bra med tätare ord, flytta siffrorna i `film.js` (`ord` i scen 14 och 17) i stället.
 
 ## Före inspelningen
 
 - Läs alla repliker i följd utan bild: flyt, att de hänger ihop, och att samma ord inte kommer hela tiden (`format/dinoland.md`, Malins repliker).
-- *Flygödlan* sägs två gånger (replik 15 och 24). Lyssna på uttalet i första tagningen: betoningen ska ligga på *flyg*.
-- Ingen replik får ligga på ett tydligt läte: äggets pip, rosa dinons *oj* och suck, vingslagen. Undantaget är pipet på orden *"Ägget piper"* i replik 3, som ligger lågt med flit.
-- Nio repliker ändrades natten 24–25/12 efter en ny läsning av texten. Den tidigare lydelsen står i `manus.md`.
+- *Flygödlan* sägs två gånger (replik 11 och 21). Lyssna på uttalet i första tagningen: betoningen ska ligga på *flyg*.
+- Ingen replik får ligga på ett tydligt läte: äggets pip, rosa dinons *oj* och suck, vingslagen. Undantaget är pipet på orden *"Ägget piper"* i replik 4, som ligger lågt med flit.
 - Efter inspelningen: mät längderna, skriv in dem i `rost-langd.json`, kör `--tider` och kontrollera att ingen replik går in i nästa.
 

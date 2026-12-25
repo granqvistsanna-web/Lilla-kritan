@@ -82,9 +82,9 @@ window.klader = Object.fromEntries(Object.entries(KLADER).map(([n, k]) => { if (
 window.bilder = [...new Set(window.bilder)];
 const dataUrl = async src => { const b = await (await fetch(src)).blob(); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
 const bakat = {}, bakaIn = () => Promise.all([...$('kort').querySelectorAll('image')].filter(im => !im.getAttribute('href').startsWith('data:')).map(async im => im.setAttribute('href', await (bakat[im.getAttribute('href')] ||= dataUrl(im.getAttribute('href'))))));
-// Kaninens gång ritar i Rust den mjuka armen framför kroppen (variant D, Sanna 2026-12-25), JS-sidan den hela: provet byter bilden här
+// Kaninens och lejonets gång ritar i Rust en mjukare arm framför kroppen (variant D och E, Sanna 2026-12-25), JS-sidan den hela: provet byter bilden här
 // (gangArm i rita), så att allt annat fortfarande jämförs mot sidan. Bilden måste också med i media.
-const MJUK = MAPP === 'kaninen-kanel' ? ['l', 'r'].map(n => `/assets/karaktarer/${MAPP}/${UNDER}/cut-tunn/kanel-arm-${n}-fram.png`) : [];
+const MJUK = ['l', 'r'].flatMap(n => ({ 'kaninen-kanel': `cut-tunn/kanel-arm-${n}-fram.png`, 'lejonet-lage': `cut/lage-arm-${n}-gang.png` })[MAPP] || []).map(f => `/assets/karaktarer/${MAPP}/${UNDER}/${f}`);
 window.bilder.push(...MJUK);
 const mjuk = await Promise.all(MJUK.map(dataUrl));
 await bakaIn();

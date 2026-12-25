@@ -28,10 +28,10 @@ function platsen(t, s) { RSK.visible = s.L !== GULD && s.tatt !== 'tva'; if (RSK
     if (!S.m.visible) continue; S.m.material.color.copy(blad(s.L)).multiply(VARM.set(s.L === GULD ? '#fff3c4' : '#ffffff')); S.sk.material.color.set(s.L.skugga[0]); S.sk.material.opacity = s.L.skugga[1];
     const p = S.m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = S.bas[3 * i], y = Math.max(0, S.bas[3 * i + 1] / S.h); p.setX(i, x + 0.045 * k * y ** 1.5 * (Math.sin(2 * PI * t / 5.5 + 0.35 * x + S.fas) + 0.4 * Math.sin(2 * PI * t / 3.4 + 0.8 * x))); } p.needsUpdate = true; } }
 
-// ---- Klippan i den långa dalen (&dal, ../platser/README-dalen.md) ----
+// ---- Klippan i den långa dalen (standard sedan 2026-12-25, &utandal ger den gamla platsen, ../platser/README-dalen.md) ----
 // Akt 1 ser dalen från sidan, som den är målad. I akt 2 och 3 tittar kameran längs −z: då vrids hela dalen ett kvarts varv runt sängen, så att klippan står bakom den.
 // stall() räknar i dalens egna riktningar, så den körs med kameran tillfälligt vriden tillbaka. V: [meter i dalen som hamnar mitt för, så långt bort skjuts dalen, vridning]
-// &dal=glantan är ett prov (bara stillbilder): samma scener i en öppning mellan de två skogsväggarna, vid −9 m
+// &dal=glantan är ett prov (bara stillbilder, bortvalt av Sanna 2026-12-25): samma scener i en öppning mellan de två skogsväggarna, vid −9 m
 const GLANTA = q.get('dal') === 'glantan', VY = GLANTA ? { sida: [-10, 3, 0], fram: [-9.5, 2, PI / 2 - 0.17] } : { sida: [46.3, 3.5, 0], fram: [50.2, -2.2, PI / 2 - 0.17] }, YAX = new THREE.Vector3(0, 1, 0), STEN = [];
 // stenens ljus per akt (linjära tal som bildens färg gångas med): [ljusa sidor, skuggor, grottans insida]. Insidan är varm och ljus även i violett
 GULD.sten = [[1.14, 0.98, 0.72], [1.0, 0.80, 0.70], [1.14, 0.98, 0.72]]; ROSA.sten = [[1.10, 0.88, 0.86], [0.80, 0.64, 0.84], [1.10, 1.02, 0.95]]; VIOL.sten = [[0.56, 0.52, 0.88], [0.38, 0.37, 0.76], [0.96, 0.84, 0.82]];

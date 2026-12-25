@@ -4,17 +4,24 @@
 04-kritan-ritar  [curious] Kritan ritar något. Vad blir det?
 05-en-klocka  [happy] En klocka!
 06-tick-tack  [playful] Klockan säger tick, tack.
-08-klockan-ar-sju  [warm] Klockan är sju.
+06b-tva-visare  [curious] Klockan har två visare.
+06c-lilla-visaren  [warm] Den lilla visaren.
+06d-stora-visaren  [warm] Och den stora visaren.
+07b-lilla-pa-sju  [warm] Lilla visaren pekar på sju.
+07c-stora-rakt-upp  [warm] Stora visaren pekar rakt upp.
+08-klockan-ar-sju  [happy] Då är klockan sju.
 09-dags-att-vakna  [happy] Dags att vakna!
 10-god-morgon  [happy] God morgon, kaninen!
 11-sovit-gott  [curious] Har du sovit gott?
 12-vad-harligt  [warm] Vad härligt!
+13b-lilla-pa-tio  [warm] Lilla visaren pekar på tio.
 14-klockan-ar-tio  [warm] Klockan är tio.
 15-vad-ska-kaninen-gora-1  [curious] Vad ska kaninen göra nu?
 16-leka  [happy] Leka! Dags att leka.
 17-bygger-ett-torn  [warm] Kaninen bygger ett torn.
 18-oj  [surprised] Oj!
 19-tornet-star-kvar  [happy] Tornet står kvar. Vilket högt torn!
+20b-bada-rakt-upp  [playful] Nu pekar båda visarna rakt upp.
 21-klockan-ar-tolv  [warm] Klockan är tolv.
 23-kurrar-i-magen  [playful] Oj! Det kurrar i magen.
 24-dags-att-ata  [happy] Dags att äta!
@@ -25,13 +32,27 @@
 29-tack-kritan  [happy] Tack, kritan!
 30-mums  [playful] Mums! Kaninen äter moroten.
 31-kaninen-ar-matt  [warm] Nu är kaninen mätt.
+60-var-pekar-lilla-1  [curious] Var pekar lilla visaren nu?
+61-pa-tre  [happy] På tre!
+62-klockan-ar-tre  [warm] Klockan är tre.
+63-dags-att-dricka  [happy] Dags att dricka!
+64-dricker-valling  [warm] Kaninen dricker välling.
+65-vad-gott  [happy] Mm, vad gott!
+70-lilla-pa-fem  [warm] Lilla visaren pekar på fem.
+71-klockan-ar-fem  [warm] Klockan är fem.
+72-dags-att-bada  [happy] Dags att bada!
+73-plaskar  [playful] Plask! Kaninen plaskar med ankan.
+74-kaninen-ar-ren  [warm] Nu är kaninen ren.
+32b-var-pekar-lilla-2  [curious] Var pekar lilla visaren nu?
+32c-pa-sex  [happy] På sex!
 33-klockan-ar-sex  [warm] Klockan är sex.
 34-vad-ska-kaninen-gora-2  [curious] Vad ska kaninen göra nu?
 35-borsta-tanderna  [happy] Borsta tänderna! Dags att borsta tänderna.
 36-kaninen-borstar  [warm] Kaninen borstar tänderna.
 37-rena-tander  [happy] Så rena tänder!
+38b-lilla-pa-sju-igen  [warm] Lilla visaren pekar på sju igen.
 39-klockan-ar-sju-igen  [warm] Klockan är sju igen.
-40-hela-varvet  [warm] Visaren har gått hela varvet runt.
+40-hela-varvet  [warm] Lilla visaren har gått hela varvet runt.
 41-vilken-fin-dag  [happy] Åh, vilken fin dag!
 42-ska-du-sova  [curious] Vad sa du, kaninen? Ska du sova nu?
 43-ja-vad-skont  [warm] Ja, vad skönt!
@@ -43,6 +64,8 @@
 49-sju-vakna  [happy] Klockan sju. Vakna!
 50-tio-leka  [happy] Klockan tio. Leka!
 51-tolv-ata  [happy] Klockan tolv. Äta!
+51b-tre-dricka  [happy] Klockan tre. Dricka!
+51c-fem-bada  [happy] Klockan fem. Bada!
 52-sex-borsta  [warm] Klockan sex. Borsta tänderna!
 53-sju-sova  [warm] Klockan sju. Sova.
 54-hej-da  [warm] Hej då, kaninen. Vi ses!

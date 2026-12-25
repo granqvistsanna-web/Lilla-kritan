@@ -66,3 +66,27 @@ Pausat för att datorn var överbelastad. Uppdelningen mot de nya filmerna står
 | 066 | fanns | sist i molnkön |
 
 Inga ElevenLabs-omtagningar före 28/12 (krediterna slut). Tyska leopardintrot finns nu: `bilderbok-intro/intro-de-leoparden-lova.mp4`.
+
+## Läget 25 dec på morgonen (spår A, efter natten)
+
+Detta ersätter tabellerna ovan. Kontrollerna per film står i `sprakkontroller-2026-12-24-a.md`, steg för steg i `daglogg-2026-12-24-a.md`. Inget är uppladdat till YouTube.
+
+| Avsnitt | Polska | Tyska |
+|---|---|---|
+| 022 | klar | klar |
+| 023 | klar | fanns |
+| 026, 027 | fanns / – | klara |
+| 028 | – | klar |
+| 029 | klar | klar |
+| 046 | klar | film gjord, **en rad tas om 28/12** ("Ärztin", 1:48) |
+| 052 | klar | fanns |
+| 053 | klar | klar |
+| 054–057 | klara | fanns |
+| 059 | film gjord, **en rad tas om 28/12** ("Pyk", 0:37) | klar |
+| 060, 061, 062 | klara | fanns |
+| 063 | film gjord, **en rad tas om 28/12** ("Grzybek", 3:05) | fanns |
+| 066 | fanns | klar |
+| 067 | renderas i molnet (25/12 kl. 06.50) | fanns |
+| 068 | kod och bilder klara, fyra rader spelas in 28/12 (*krecik* → *kret*) | fanns |
+
+Inspelningen den 28/12: texter, kommandon och teckenantal står i dagloggen under "Väntar på krediter (28/12)".

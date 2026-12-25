@@ -1,0 +1,32 @@
+o01  [happy] Das ist der Buchstabe O!
+o02  [happy] Hallo, O!
+o03  [happy] Ein Otter!
+o04  [happy] Otter fängt mit O an!
+o05  [warm] Hallo, kleiner Otter!
+o06  [curious] Schau mal, ein Teller!
+o07  [warm] Der Otter bekommt Besuch.
+o08  [surprised] Huch! Der Teller ist leer!
+o09  [playful] Lieber Malstift, malst du was Leckeres?
+o10  [curious] Was sagst du, kleiner Otter?
+o11  [curious] Es soll mit O anfangen?
+o12  [surprised] Oh! Eine Katze!
+o13  [playful] Die Katze will auch was Leckeres!
+o14  [playful] Katze fängt nicht mit O an.
+o15  [warm] Tschüss, liebe Katze!
+o16  [playful] Was Leckeres mit O, bitte!
+o17  [happy] Eine Orange!
+o18  [happy] Orange fängt auch mit O an!
+o19  [playful] Hopp, auf den Teller!
+o20  [curious] Oh! Wer kommt denn da?
+o21  [happy] Ein Ochse!
+o22  [happy] Ochse fängt auch mit O an!
+o23  [warm] Hallo, lieber Ochse! Komm rein!
+o24  [happy] Der Otter und der Ochse essen zusammen.
+o25  [happy] Mampf, mampf! Lecker!
+o26  [curious] Wo ist der Otter?
+o27  [happy] Da ist er!
+o28  [laughs] Haha! Der Malstift hat die Katze fallen lassen!
+o29  [curious] Was fängt nicht mit O an?
+o30  [warm] Otter, Orange, Ochse.
+o31  [happy] Alle drei fangen mit O an!
+o32  [happy] Tanz, kleiner Otter, tanz!

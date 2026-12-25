@@ -55,7 +55,7 @@ a { color: inherit; }
 figure { margin: 0; } figcaption { font-size: 12px; line-height: 1.6; color: var(--m-ink4); margin-top: 6px; }
 .bred { background: var(--surface, #f7f7f6); border-radius: 28px; padding: 20px; }
 .bred img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.tva { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.tva { display: grid; grid-template-columns: minmax(0, 900px); gap: 16px; }
 .hallet { columns: 2 320px; column-gap: 32px; margin: 0; padding: 0; list-style: none; max-width: 1100px; }
 .hallet li { break-inside: avoid; padding: 0 0 12px 16px; position: relative; font-size: 15px; }
 .hallet li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--m-ink4); }
@@ -76,7 +76,7 @@ figure { margin: 0; } figcaption { font-size: 12px; line-height: 1.6; color: var
   <p class="lead">Filmerna är förhandsvisningar i liten storlek (960 × 540) med samma ljud, repliker och tider som förut. Bara platsen är ny.</p>
   <div class="fyra" id="fyra"></div>
 
-  <h2>Avsnitt 6: grottan eller gläntan</h2>
+  <h2>Avsnitt 6: du valde grottan</h2>
   <p class="lead" id="plats6-text"></p>
   <div class="tva" id="plats6"></div>
 
@@ -88,13 +88,12 @@ figure { margin: 0; } figcaption { font-size: 12px; line-height: 1.6; color: var
 // Allt innehåll står här. Sökvägarna är relativa till produktion/da2/.
 const SIDA = "https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#";
 
-const INGRESS = "Alla fyra avsnitten står nu på var sin plats i dalen och finns som hela filmer. Inget är committat, inget är uppladdat till YouTube och inget har kostat krediter. Introt är orört.";
+const INGRESS = "Alla fyra avsnitten står nu på var sin plats i dalen och finns som hela filmer. En oberoende granskare har sett varje film, och det som gick att rätta utan att ändra repliker, tider eller ljud är rättat. Inget är pushat, inget är uppladdat till YouTube och inget har kostat krediter. Introt är orört.";
 
 const BESTAM = [
-  { ep: "Avsnitt 6", rubrik: "Grottan eller gläntan?", text: "Avsnitt 4 gungar vid klippans kant, tre meter från grottan där 6 somnar. Filmen är byggd vid grottan. Gläntan i skogen finns som stillbilder längre ner." },
-  { ep: "Avsnitt 6", rubrik: "Den nya kudden", text: "Kudden ligger nu snett in under huvudena i stället för framför magen. Det gäller även den gamla platsen. Säg till om den ska tillbaka." },
+  { ep: "Avsnitt 6", rubrik: "Den nya kudden", text: "Kudden har en ny vinkel ur Flow: framifrån, lite snett, med en grop där huvudena vilar. Du godkände den 25/12." },
   { ep: "Avsnitt 5", rubrik: "Ska Dammen se likadan ut överallt?", text: "Avsnittets egen damm gäller i filmen. Dalens damm, som syns från de andra platserna, har en annan form och en högre fräkenvägg." },
-  { ep: "Alla fyra", rubrik: "Godkänn platserna", text: "Efter ditt ja: commit, och slutrendering i 1920 × 1080 i molnet." },
+  { ep: "Alla fyra", rubrik: "Godkänn platserna", text: "Efter ditt ja: push, och slutrendering i 1920 × 1080 i molnet." },
 ];
 
 const AVSNITT = [
@@ -105,16 +104,17 @@ const AVSNITT = [
       "Palmerna vid horisonten är flyttade i 1:30 och 3:25. En stack upp ur huvudet som en tofs.",
       "Lövet på nosen (1:24) täcker nu ögat bakom det.",
       "Buskarnas tuvor växer upp när busken landar.",
+      "Efter granskningen: nio korta bitar är omrenderade och insatta.",
     ],
     val: [
       "Gömpalmen är omritad i skogens färger, utan frukter.",
       "Skogen flyttas i sidled mellan klippen, så att ingen stam står bakom ett huvud. Den står still inom varje bild.",
       "Titeln har två moln i stället för fyra.",
     ],
-    bestam: ["Godkänn platsen."],
-    fynd: null,
+    bestam: ["Godkänn platsen.", "Ska klippet vid 2:39 flyttas, så att svansen syns när Malin säger det?"],
+    fynd: {"rubrik": "29 fynd, 15 rättade, 2 delvis", "rader": [{"ok": 1, "text": "1:59 Bara ögonen och pannan syns över bladen när Malin säger att ögonen sticker upp."}, {"ok": 1, "text": "2:51 Nosarna gick in i varandra. Större avstånd och en lugnare nick."}, {"ok": 1, "text": "En stam stod rakt bakom ett huvud i fem utsnitt. Skogen är flyttad."}, {"ok": 1, "text": "3:26 Trollsländan har en mörk båge på ögonlocken när den blundar."}, {"ok": 1, "text": "3:37 Lövet på lilla dinons huvud sitter där redan när hon tittar fram."}, {"ok": 0, "text": "2:39 Malin säger svansen över en närbild av ansiktet. Förslag: flytta klippet en dryg sekund."}, {"ok": 0, "text": "1:11 och 1:30 Dinorna byter sida om busken mellan två klipp. Kräver nya poser och ny tid."}, {"ok": 0, "text": "Horisonten går som ett streck genom huvudena 1:41–2:15. Kräver flyttad kamera."}]},
     inte: ["Uppspelad med ljud.", "Hela filmen i 1920 × 1080 (sju stillbilder är sedda)."],
-    yt: null },
+    yt: "Dinon gömmer sig 🦕🌿 | Dinoland 3 | Tecknat för barn på svenska | Lilla Kritan" },
   { n: 4, mapp: "dinorna-gungar", namn: "Dinorna gungar", plats: "Klippans kant (ditt val)", langd: "3:26", kort: "dinoland-4-dal",
     andrat: [
       "Vassen är flyttad längre åt vänster. Enstaka strån stack upp ur huvudet i åtta bilder.",
@@ -127,11 +127,12 @@ const AVSNITT = [
       "Introt börjar 5° högre upp i himlen, annars stack klippan upp bakom titeln.",
       "En ormbunke på klippans avsats är suddad. Den såg ut att sväva.",
       "Stocken är lite mörkare och rödare.",
+      "Miniatyren har gula taggar, som lilla dinon. Avsnitt 1 har mörkrosa.",
     ],
-    bestam: ["Godkänn platsen."],
-    fynd: null,
+    bestam: ["Din feedback från i morse (frukten, munnarna, trollsländan på huvudet, ljuset, 3:02) rättas i en egen session."],
+    fynd: {"rubrik": "25 fynd, 9 rättade, 1 delvis", "rader": [{"ok": 1, "text": "3:01–3:06 Rosa dinons ögon var platta streck i 4 s. Hon kniper glatt i stället."}, {"ok": 1, "text": "2:36 Näsborrarna ritades ovanpå trollsländan, och den täckte halva ansiktet."}, {"ok": 1, "text": "Lilla dinons bortre öga var en repa över nosen i fyra klipp."}, {"ok": 1, "text": "0:41 Fruktsmulorna faller från mungipan. 1:10 Sucken sitter framför munnen."}, {"ok": 1, "text": "0:16 och 1:02 Stilla stunder har fått små rörelser, på samma tider."}, {"ok": 0, "text": "1:30–1:54 Räkningen sker i helbild. Kvar med flit: helbilden visar att gungan svarar."}, {"ok": 0, "text": "1:18 Klipp mellan två nästan lika bilder. Kräver en ny kamera."}, {"ok": 0, "text": "Ljudet tindra-1 och tindra-2 är märkta som platshållare. Inte bytta, ljudet var låst."}]},
     inte: ["Uppspelad med ljud efter nattens rättningar.", "Hela filmen i 1920 × 1080 (16 stillbilder är sedda)."],
-    yt: null },
+    yt: "Dinorna gungar 🦕🪨 | Dinoland 4 | Tecknat för barn på svenska | Lilla Kritan" },
   { n: 5, mapp: "dinon-vill-bada", namn: "Dinon vill bada", plats: "Dammen", langd: "3:50", kort: "dinoland-5-dal",
     andrat: [
       "Hela filmen på nya platsen. Bäcken är en torr sandfåra tills vattnet kommer 1:57.",
@@ -145,10 +146,10 @@ const AVSNITT = [
       "Fräkenväggen är 2,1 m hög och flyttas i klippen till molnbilderna.",
       "Trädormbunken är inte gjord om i Flow. Felet satt i toppen och är lagat.",
     ],
-    bestam: ["Godkänn platsen.", "Ska dalens damm göras om efter den här?"],
-    fynd: null,
+    bestam: ["Godkänn platsen.", "Ska dalens damm göras om efter den här?", "Sittposen, ritten och hålet där dinon gräver: ska de göras om?"],
+    fynd: {"rubrik": "49 fynd, 25 rättade, 2 delvis", "rader": [{"ok": 1, "text": "1:57 Bäcken var torr och sedan full mitt i ett klipp. Vattnet rinner nu in före repliken."}, {"ok": 1, "text": "Palmer och väggens kant bakom huvuden i sju utsnitt. Horisonten och väggen är flyttade."}, {"ok": 1, "text": "Dropparna börjar vid vattenlinjen, regnet under molnet, fontänen ur en öppen mun."}, {"ok": 1, "text": "3:28 Trollsländan gick in i lilla dinons panna. Den sitter 5 cm högre."}, {"ok": 1, "text": "1:47 Samma kamera före och efter klippet. Scenen har fått en egen kamera."}, {"ok": 0, "text": "0:33 Sittande pose med framtassarna i luften. Behöver ditt öga."}, {"ok": 0, "text": "3:05 Ritten: ryggtaggarna försvinner in i lilla dinons mage. En ny sits är ny handling."}, {"ok": 0, "text": "0:27 Inget hål syns där dinon gräver."}, {"ok": 0, "text": "Tre repliker kommer strax efter det de beskriver (2:05, 2:11, 3:12). Tiderna är låsta."}]},
     inte: ["Uppspelad med ljud.", "Tempot i vinden och vattnet.", "Hela filmen i 1920 × 1080."],
-    yt: null },
+    yt: "Dinon vill bada 🦕💦 | Dinoland 5 | Tecknat för barn på svenska | Lilla Kritan" },
   { n: 6, mapp: "god-natt-dinon", namn: "God natt, dinon", plats: "Klippan, framför grottan", langd: "3:37", kort: "dinoland-6-dal",
     andrat: [
       "Hela filmen vid grottan, i de tre kvällsljusen.",
@@ -158,26 +159,28 @@ const AVSNITT = [
       "Violett rand och orange strimmor i mynningens kanter är borta.",
     ],
     val: [
-      "Avsnittet stannar vid grottan. Gläntan finns som stillbilder.",
+      "Platsen är grottan. Du valde den 25/12.",
       "Dalen vrids ett kvarts varv mellan akt 1 och 2, så att grottan står bakom sängen.",
       "Kudden ligger snett under huvudena, även på den gamla platsen.",
+      "Miniatyren visar slutet, att båda får plats i sängen. Det finns ett alternativ med bara lilla dinon i sängen.",
     ],
-    bestam: ["Grottan eller gläntan?", "Är kudden bra så?"],
-    fynd: null,
+    bestam: ["Får miniatyren visa slutet?"],
+    fynd: {"rubrik": "34 fynd, 15 rättade, 2 delvis", "rader": [{"ok": 1, "text": "Platsen kändes inte igen efter klippet till kvällen. Grottan syns mer i akt 1 och vassen i akt 2 och 3."}, {"ok": 1, "text": "Ögonlocken fastnade halvvägs på sju ställen. Nu en hel blinkning, sedan sluts ögonen."}, {"ok": 1, "text": "2:34 Rosa dinon svävade när hon satt. Alla tassar når marken."}, {"ok": 1, "text": "0:38 Gräset flög före nysningen. 1:46 Vind och huttrande under Brr."}, {"ok": 1, "text": "2:55 Trollsländan kommer in innan repliken och svänger mjukt."}, {"ok": 0, "text": "1:57–2:08 Lilla dinon är helt täckt i 11 s. Täcket rör sig mer, men tiden är låst."}, {"ok": 0, "text": "2:08 Hoppklipp från täckt till liggande. Kräver en ny rörelse."}, {"ok": 0, "text": "Klippans kant bakom huvudena vid 0:09–0:16 och 0:46–1:03."}, {"ok": 0, "text": "Ljudet tindra-1 och tindra-2 (1:14, 1:37) är platshållare och ska bytas före slutfilmen."}]},
     inte: ["Uppspelad med ljud.", "Hela filmen i 1920 × 1080 (fyra stillbilder är sedda)."],
-    yt: null },
+    yt: "God natt, dinon 🦕🌙 | Dinoland 6 | Tecknat för barn på svenska | Lilla Kritan" },
 ];
 
-const PLATS6_TEXT = "Samma tre ljus och samma kameror. Grottan är byggd som film. Gläntan är bara stillbilder än så länge.";
+const PLATS6_TEXT = "Samma sex tider, en helbild och en närbild per akt. Filmen är byggd vid grottan. Gläntan är bara stillbilder: där står skog på båda sidor, stjärnorna syns över öppningen och avsnittet får en egen plats, skild från gungan i avsnitt 4.";
 const PLATS6 = [
-  { bild: "god-natt-dinon/st/dal-tre-ljus.jpg", text: "Grottan (filmen är byggd här)" },
-  { bild: "god-natt-dinon/st/dal-glantan-tre-ljus.jpg", text: "Gläntan i skogen (bara stillbilder)" },
+  { bild: "god-natt-dinon/st/dal-grottan-eller-glantan.jpg", text: "Grottan till vänster, gläntan till höger. Klicka för full storlek." },
 ];
 
 const HALLET = [
-  ["Commit och push.", "Allt ligger bara i arbetsmappen. I gits senaste version är kudden i avsnitt 6 helt svart, så committa före en molnrendering."],
+  ["Push.", "Nattens arbete är committat lokalt (9c83fb870, en samlad commit från en annan session kl. 06:05) men inte pushat. En molnrendering kräver en push först."],
   ["Slutrendering i 1920 × 1080.", "Görs i molnet när platserna är godkända."],
-  ["YouTube.", "Inget är uppladdat. Texterna och miniatyrerna är utkast."],
+  ["YouTube.", "Inget är uppladdat. Texterna (youtube.md i varje avsnittsmapp) och miniatyrerna är utkast."],
+  ["Den gamla platsen.", "Rättningarna i figurer, ögon och rörelser gäller även utan dalen i avsnitt 3, 4 och 6, men de gamla filmerna är inte omrenderade."],
+  ["Ljud.", "tindra-1 och tindra-2 i avsnitt 4 och 6 är platshållare och ska bytas mot tindra-3 eller -4 före slutfilmen."],
   ["Introt.", "Filmerna har titeln i himlen som förut. Flygturen läggs på när du har bestämt vilket intro som gäller."],
   ["Engelska, tyska och polska.", "Väntar tills svenskan är godkänd."],
   ["Krediter.", "Inga är använda i natt. Nya bilder är gjorda i Google Flow för 0 krediter."],

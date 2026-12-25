@@ -1,0 +1,32 @@
+t01  [happy] Das ist der Buchstabe T!
+t02  [happy] Hallo, T!
+t03  [happy] Ein Teddy!
+t04  [happy] Teddy fängt mit T an!
+t05  [warm] Hallo, kleiner Teddy!
+t06  [happy] Der Teddy klatscht!
+t07  [warm] Er will Musik machen.
+t08  [playful] Lieber Malstift, malst du was zum Musikmachen?
+t09  [curious] Was sagst du, kleiner Teddy?
+t10  [curious] Es soll mit T anfangen?
+t11  [surprised] Oh! Ein Frosch!
+t12  [playful] Der Frosch will auch Musik machen!
+t13  [playful] Frosch fängt nicht mit T an.
+t14  [warm] Tschüss, kleiner Frosch!
+t15  [playful] Was zum Musikmachen mit T, bitte!
+t16  [happy] Eine Trommel!
+t17  [happy] Trommel fängt auch mit T an!
+t18  [playful] Bumm, bumm, bumm!
+t19  [happy] Der Teddy trommelt!
+t20  [curious] Oh! Wer hat die Trommel denn gehört?
+t21  [happy] Ein Triceratops!
+t22  [happy] Triceratops fängt auch mit T an!
+t23  [warm] Hallo, kleiner Triceratops!
+t24  [playful] Stampf, stampf! Er macht mit!
+t25  [happy] Der Teddy trommelt, und der Triceratops stampft.
+t26  [curious] Wo ist der Teddy?
+t27  [happy] Da ist er!
+t28  [laughs] Haha! Der Malstift hat den Frosch fallen lassen!
+t29  [curious] Was fängt nicht mit T an?
+t30  [warm] Teddy, Trommel, Triceratops.
+t31  [happy] Alle drei fangen mit T an!
+t32  [happy] Tanz, kleiner Teddy, tanz!

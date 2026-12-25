@@ -154,6 +154,17 @@ Sanna: *"polish video and make it more visually stunning and engaging"*, *"chara
 
 **Bryter mot:** rutschkanan och studsbubblorna är nya saker i rummet som ritas i kod, inte rekvisita gjord med Sanna.
 
+## Tre tillägg (2026-12-25, morgon)
+
+Sanna: *"Build the foam beard on 'lite mer' and make the duck bob on the beat and hop at the plupp"*, *"diffrent color for each animal tooth brush"*.
+
+| Bild | Byggt så här | Varför |
+|---|---|---|
+| 14, 24, 34, 44 ("lite mer") | **Skumskägget**: vita skumklot i ett U under underläppen, från mungipa till mungipa och fylligast under hakan. Växer från mitten och ut under raden (slag 32,6–37, fullt på ekot), krymper på 0,5 s när borsten sänks och är borta när munnen ler. I runda 4 har alla tre skägg (närbilden visar alligatorn; i helbilden 2:12,3 syns de krympa). Ritas i munnens lager i riggen (`delar::tandmun`, ansiktets `skagg` 0–1), så borsten och armarna ligger framför | Skummet blir roligt, och det händer något nytt på en rad som annars liknar den före |
+| Alla helbilder | **Ankan gungar i takt** (±5° före borstningen, ±3° sedan; tyngden på slaget, som borstarna i muggen) | Liv i förgrunden |
+| 00 | **Ankan hoppar på pluppet** (0:05,21, 0,5 s). Introts kamera står nära handfatet och golvet syns inte, så ankan är **fuskad in i förgrunden** nere till höger i introbilden, med nederdelen under bildkanten. Från helbilden 0:07,5 står den på golvet som förut | Ankan måste synas när pluppet kommer |
+| Alla | **En färg per tandborste**: lejonets turkos (som förut), zebrans korall (`#F07A5F`), alligatorns gul (`#FFC83D`). Samma bild i tre färger (`rekvisita/tandborsten.md`), i tassen, i muggen och i luften i bild 46 | Varje djur har sin egen borste, och rummets tre färger går igen |
+
 ## Avvikelser i bygget: nattpasset (2026-12-25), inte sett av Sanna än
 
 Natten till juldagen gick filmen igenom tätt (6 bilder/s) mot husets regler och mot en oberoende granskning i tolv punkter. Allt här är **val som Sanna inte har sett än**. Förra versionen ligger kvar som `film/aldre/113-forhandsvisning-putsrundan-0019.mp4` (putsrundans, 25/12 00:19). Raderna ersätter de här raderna i tabellen "Avvikelser i bygget" ovan: *11, 13, 14 … Zoom 3,5* (zoomen är kvar, utsnittet är nytt), *32*, *46*, *50, 51d–e* och *10–15, 42* (lejonets `hand` 0).
@@ -178,3 +189,27 @@ Natten till juldagen gick filmen igenom tätt (6 bilder/s) mot husets regler och
 **Inte åtgärdat (låsta bilder):** zebrans och alligatorns framarmsbilder (`*-arm-l-fram.png`) har en tonad rot utan kant, som i närbild syns som en svag prickig ring mot kroppen. Mörka prickar i kanten vid zebrans öronfästen och lejonets ben och svansrot. Båda kräver nya bilder av figurerna.
 
 **Öppet till slutrenderingen:** husets hopsättning mastrar ljudet till −14 LUFS, men sången får inte ändras i nivå. `film/113-forhandsvisning-hel.mp4` är därför hopsatt utan mastring: utkastet med sången orörd och sedan prenumerera-kortet, utan logotyp-outro, som sångfilmerna sedan 080 (`verktyg/satt-ihop-musik.sh`).
+
+## Tandkrämen syns (2026-12-25, förmiddag), inte sett av Sanna än
+
+Sanna: *"slide down toothpaste how can it be more clear that it is toothpaste, maybe closeup of tube and toothpaste pressed out"*. Förhandsvisningen heter `film/113-forhandsvisning-tandkram.mp4` tills Sanna har sett den. Borstningen 0:17,5–2:17,2 är orörd. Raderna ersätter bild 00–02 och rutschkanan i Putsrundan.
+
+| Bild | Byggt så här | Varför |
+|---|---|---|
+| 00b (ny), 0:03,96–0:06,46 | **Närbild på tuben och borsten** (zoom 12, samma rum): mynningen kommer ner över borsthuvudet, och på pluppet (0:05,21) kläms en tjock randig sträng ut längs borsten, i två vågor med en topp i änden. Mynningen följer strängens ände. En gnista när tuben lyfter. Klippen ligger på slag 6 och 10 | Sannas förslag: man ser tandkrämen komma ut ur tuben, stort |
+| Tandkrämen | **Samma sträng överallt** (`kram()`): vit med en turkos rand i varje kant, en korallröd i mitten och en glansrand, med en rund topp med spets i änden. På borsten, i närbilden och i rutschkanan | Kanan lästes som ett randigt band. Nu är den samma tandkräm som barnet just såg på borsten |
+| 01–02, från 0:06,46 | **En stor tub på väggen klämmer ut kanan**: samma tubbild, tre gånger större, snett uppe på den tomma väggen med mynningen ner åt höger. Den kläms ihop, strängen rinner ut och ner till golvet (0:06,62–0:07,47, plupp) och toppen sätter sig i änden. Kanan börjar i mynningen och är kortare och flackare än förut (567 px, var 906). Tuben vaggar lite i takt. Den lilla tuben står inte på handfatet under tiden (korken står kvar) | Det syns hela tiden var tandkrämen kommer ifrån |
+| 01–02 | **Djuren ploppar ut ur tuben**: tuben kläms ihop strax före, djuret kommer ut litet ur mynningen och växer till full storlek på kanans första bit (0,8 s). Lejonet 0:07,71 (radens etta), zebran 0:10,83, alligatorn 0:13,65. Plopp och glidljud för var och en | Förut kom de in ovanför bildkanten. Nu hänger tub, tandkräm och djur ihop, och det blir en överraskning tre gånger |
+| 02, 0:15,75–0:16,7 | **Tuben suger in kanan igen** (slurp), blir smal medan den suger. Den hänger kvar till klippet 0:17,5; sedan står den lilla tuben på sin kork som förut | Samma tub som klämde ut den |
+| 00, 01 | **Ankans hopp ligger på det stora pluppet** (0:06,64, i helbilden) i stället för 0:05,21 | Vid pluppet på borsten står kameran i närbild och ankan syns inte |
+| 00, 00b, 01–02 | **Den öppna tuben har en gängad hals** (Sanna 25/12, med en bild: *"improve tube on open without cap"*): en ljus axel, en hals med tre gängvarv och ett hål i änden, ritad i kod under tubbilden, i stället för en slät kon. På den lilla tuben när korken är av och på den stora på väggen. Hålet syns inte medan kanan är ute. Kanan börjar vid halsens spets (567 px lång) | Det syns att korken är av och var tandkrämen kommer ut |
+| Alla bilder med ankan | **Badankan har ett öga** (Sanna 25/12: *"add eye to duck"*): en mörk prick med en liten glans, ritad i kod över bilden. Bilden `badanka.png` och rekvisitan är orörda, så miniatyrerna har ankan utan öga | Sannas ord |
+| 01–02, från 0:06,46 (ersätter raderna om den stora tuben ovan) | **Jättetuben** (Sanna 25/12: *"make the toothpaste slide more clear - that it comes from a massive tube"* och *"polish shape"*): samma tubbild fem gånger större (skala 0,7, var 0,42), så stor att den veckade änden är kvar ovanför bildkanten. Den glider in uppifrån längs sin egen axel (0:06,46–0:06,91), tandmärket syns, den kläms ihop och trycker ut strängen (0:06,9–0:07,6, pluppet 0:06,92, ankan hoppar då). Efter insuget glider den ut uppåt igen (0:16,9–0:17,35). Den lilla tuben sätter sig på korken (0:06,46–0:06,96) och står kvar på handfatet som jämförelse | Det syns att kanan kommer ur en jättestor tandkrämstub |
+| 01–02 | **Djuren kommer fram bakom halsen**: den som åker ritas bakom jättetuben under åkturen (1,3 s) och framför allt annat sedan | Förut låg det lilla djuret ovanpå tubens ände |
+| 01–02 | **Kanans form**: en jämn båge ur mynningen ner till golvlisten (518 px lång, slutar 1580), i stället för rakt ner och en tvär krok. Klicken i änden har en rund topp i stället för en vass spets | Sannas "polish shape", läst som kanans form |
+| 00b | **Borstarna i muggen dansar bara lite i närbilden** (0,3 av utslaget, 0,55 i helbilden efteråt) | I närbilden fyller de bildens högerkant, och blicken ska ligga på tandkrämen |
+| Ljud | `plupp-1` 0:06,64, `plopp-1` och `glid-1` per djur, `slurp-3` 0:15,75. Bara ljud som finns | – |
+| 20 och 30, helbilderna 0:47,5–0:52,5 och 1:17,4–1:22,3 (de enda där någon väntar) | **De som väntar lever** (Sanna 25/12: *"Levande väntande djur"*): de väntande svajar svagt i takt (kroppen 2°, huvudet 1,4° lite efter, öronen 3° lite efter det). På ekot efter den som borstat klappar alligatorn mjukt tre gånger (slagen 0:49,56, 0:50,18 och 0:50,81, utan gnistor), och lejonet får glada ögon och lyfter sin borste en aning (0:50,3–0:51,7 och 1:20,4–1:21,8). Den som borstar och borstningens tider är orörda | Förut stod de två andra nästan stilla i helbilderna |
+| 43–46, 2:22,5–2:34,5 | **Tittut med tassarna** (Sanna 25/12): på "Var är tänderna?" lägger alla tre tassarna för munnen (zebran först, de andra 0,12 s efter, 0,45 s upp), står så genom frågan och blickarna, och på sitt eget "dom" tar var och en bort dem (0,3 s, klart en halv sekund före ordet) och ler med tänderna: lejonet 2:29,5, zebran 2:32,0, alligatorn 2:34,5. Armarna når inte munnen från axeln, så posen utgår från riggens klapp med hela armbilden framför kroppen, snett uppåt (`tittut()`, tal per djur i `TITTUT`). Riggen i `fframes-bok` är orörd | Sex sekunder nästan utan rörelse. Nu gömmer de tänderna, och "Där är dom!" blir ett tittut |
+
+**Bryter mot:** den stora tuben är samma rekvisita i en annan storlek, och djuren kommer ut ur en tub. Båda är Claudes val och går att ta bort var för sig: utan stor tub kommer strängen uppifrån bildkanten som förut.

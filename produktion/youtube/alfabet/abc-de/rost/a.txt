@@ -1,0 +1,34 @@
+a01  [happy] Das ist der Buchstabe A!
+a02  [happy] Hallo, A!
+a03  [happy] Ein Affe!
+a04  [happy] Affe fängt mit A an!
+a05  [warm] Hallo, kleiner Affe!
+a06  [surprised] Huch! Was knurrt denn da?
+a07  [warm] Der Affe hat Hunger!
+a08  [playful] Lieber Malstift, malst du was Leckeres?
+a09  [curious] Was sagst du, kleiner Affe?
+a10  [curious] Es soll mit A anfangen?
+a11  [surprised] Oh! Eine Socke!
+a12  [playful] Eine Socke kann man doch nicht essen!
+a13  [playful] Socke fängt nicht mit A an.
+a14  [warm] Tschüss, Socke!
+a15  [playful] Was Leckeres mit A, bitte!
+a16  [happy] Ein Apfel!
+a17  [happy] Apfel fängt auch mit A an!
+a18  [playful] Der Apfel rollt. Kuller, kuller!
+a19  [warm] Bitte schön, kleiner Affe!
+a20  [happy] Mampf, mampf! Lecker!
+a21  [curious] Noch mehr? Malst du noch was, lieber Malstift?
+a22  [happy] Eine Ananas!
+a23  [happy] Ananas fängt auch mit A an!
+a24  [playful] Huch! Die Blätter kitzeln!
+a25  [laughs] Ha… ha… hatschi!
+a26  [warm] Gesundheit, kleiner Affe!
+a27  [happy] Jetzt ist der Affe satt!
+a28  [curious] Wo ist der Affe?
+a29  [happy] Da ist er!
+a30  [laughs] Haha! Der Malstift hat die Socke fallen lassen!
+a31  [curious] Was fängt nicht mit A an?
+a32  [warm] Affe, Apfel, Ananas.
+a33  [happy] Alle drei fangen mit A an!
+a34  [happy] Tanz, kleiner Affe, tanz!

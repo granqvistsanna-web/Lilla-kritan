@@ -1,0 +1,30 @@
+eszett01  [happy] Das ist der Buchstabe Eszett!
+eszett02  [happy] Hallo, Eszett!
+eszett03  [happy] Ein Strauß!
+eszett04  [happy] Strauß hat ein Eszett!
+eszett05  [warm] Hallo, lieber Strauß!
+eszett06  [playful] Wir spielen: Der Boden ist Wasser!
+eszett07  [surprised] Huch! Der Strauß steht im Wasser!
+eszett08  [playful] Lieber Malstift, malst du was zum Draufstehen?
+eszett09  [curious] Was sagst du, lieber Strauß?
+eszett10  [curious] Da muss ein Eszett drin sein?
+eszett11  [surprised] Oh! Ein Badeball!
+eszett12  [playful] Der Badeball wackelt viel zu sehr!
+eszett13  [playful] Badeball hat kein Eszett.
+eszett14  [warm] Tschüss, Badeball!
+eszett15  [playful] Was zum Draufstehen mit Eszett, bitte!
+eszett16  [happy] Ein Floß!
+eszett17  [happy] Floß hat auch ein Eszett!
+eszett18  [happy] Hopp! Der Strauß steht auf dem Floß!
+eszett19  [playful] Lieber Malstift, malst du noch was mit Eszett?
+eszett20  [happy] Ein Blumenstrauß!
+eszett21  [happy] Blumenstrauß hat auch ein Eszett!
+eszett22  [laughs] Haha! Ein Strauß für den Strauß!
+eszett23  [warm] Mmm, wie der duftet!
+eszett24  [curious] Wo ist der Strauß?
+eszett25  [happy] Da ist er!
+eszett26  [laughs] Haha! Der Malstift hat den Badeball fallen lassen!
+eszett27  [curious] Was hat kein Eszett?
+eszett28  [warm] Strauß, Floß, Blumenstrauß.
+eszett29  [happy] Alle drei haben ein Eszett!
+eszett30  [happy] Tanz, lieber Strauß, tanz!

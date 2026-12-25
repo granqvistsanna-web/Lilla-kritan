@@ -1,0 +1,31 @@
+c01  [happy] Das ist der Buchstabe C!
+c02  [happy] Hallo, C!
+c03  [happy] Ein Clown!
+c04  [happy] Clown fängt mit C an!
+c05  [warm] Hallo, lieber Clown!
+c06  [warm] Der Clown will losfahren.
+c07  [curious] Aber womit denn?
+c08  [playful] Lieber Malstift, malst du was zum Fahren?
+c09  [curious] Was sagst du, lieber Clown?
+c10  [curious] Es soll mit C anfangen?
+c11  [surprised] Oh! Ein Ball!
+c12  [playful] Mit einem Ball kann man doch nicht fahren!
+c13  [playful] Ball fängt nicht mit C an.
+c14  [warm] Tschüss, Ball!
+c15  [playful] Was zum Fahren mit C, bitte!
+c16  [happy] Ein Cabrio!
+c17  [happy] Cabrio fängt auch mit C an!
+c18  [surprised] Huch! Da fehlt ja ein Rad!
+c19  [playful] Lieber Malstift, malst du was Rundes?
+c20  [happy] Ein Cookie!
+c21  [happy] Cookie fängt auch mit C an!
+c22  [playful] Der Cookie rollt zum Cabrio.
+c23  [happy] Jetzt ist der Cookie ein Rad!
+c24  [happy] Brumm, brumm! Gute Fahrt!
+c25  [curious] Wo ist der Clown?
+c26  [happy] Da ist er!
+c27  [laughs] Haha! Der Malstift hat den Ball fallen lassen!
+c28  [curious] Was fängt nicht mit C an?
+c29  [warm] Clown, Cabrio, Cookie.
+c30  [happy] Alle drei fangen mit C an!
+c31  [happy] Tanz, lieber Clown, tanz!

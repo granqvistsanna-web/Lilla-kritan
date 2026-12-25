@@ -251,6 +251,26 @@ NYA = [
                   (7, None, None), (4, None, None), (1, 'traktorn-ratt', '[excited] Titta, en ratt!'),
                   (8, None, None), (3, None, None), (6, 'traktorn-stort-hjul', '[excited] Och ett stort hjul!')],
          svar=('en-traktor', '[excited] En traktor!'), levande='kora', ljud='tuff-tuff'),
+    # ---------- Svårare, prov (2026-12-25, Sanna: "harder puzzles, more small pieces, more intricate but not too slow") ----------
+    # Ladan igen med 12 och 16 mindre bitar: tätare beskuren, fina snitt (fin = frö) och det raskare tempot (snabb).
+    # Det runda fönstret ligger i två bitar och dörrarna i fyra; fönsterrepliken sägs på den andra halvan, dörrarna på den allra sista biten.
+    # 16 bitar är högsta nivån (Sanna 2026-12-25: "Keep 16"). Inte bestämt än: gissningspausen 3,5 s (4 s i de andra) och var de svårare pusslen ska ligga.
+    dict(namn='ladugarden-12', bild=R + 'ladugard/cut/ladugard.png', bg=(204, 230, 200), hojd=1.12, yfast=0.55, bredd=2, snabb=True,
+         snitt=dict(x=(0.26, 0.50, 0.74), y=(0.43, 0.72), fin=12),
+         # 0–3: taket (1 och 2 med var sin fönsterhalva)  4, 7: väggarna  5, 6: dörrarnas överdel  8, 11: väggarna nertill  9, 10: dörrarnas nederdel
+         ordning=[(8, 'ladugarden-rott', '[curious] Något rött.'), (3, None, None), (0, 'ladugarden-tak', '[curious] Ett tak.'), (11, None, None),
+                  (1, None, None), (2, 'ladugarden-fonster', '[curious] Ett runt fönster.'),
+                  (4, None, None), (7, None, None), (10, None, None), (6, None, None), (9, None, None),
+                  (5, 'ladugarden-dorrar', '[happy] Två stora dörrar!')],
+         svar=('en-rod-lada', '[happy] En röd lada!'), levande='gunga', ljud='mu'),
+    dict(namn='ladugarden-16', bild=R + 'ladugard/cut/ladugard.png', bg=(204, 230, 200), hojd=1.12, yfast=0.0, bredd=2, snabb=True,
+         snitt=dict(x=(0.26, 0.50, 0.74), y=(0.23, 0.49, 0.75), fin=16),
+         # 0–3: takets topp  4, 7: takfoten  5, 6: fönsterhalvorna  8, 11: väggarna  9, 10: dörrarnas överdel  12, 15: väggarna nertill  13, 14: dörrarnas nederdel
+         ordning=[(12, 'ladugarden-rott', '[curious] Något rött.'), (7, None, None), (1, 'ladugarden-tak', '[curious] Ett tak.'), (15, None, None),
+                  (8, None, None), (0, None, None), (5, None, None), (11, None, None), (6, 'ladugarden-fonster', '[curious] Ett runt fönster.'),
+                  (3, None, None), (4, None, None), (2, None, None), (14, None, None), (13, None, None), (10, None, None),
+                  (9, 'ladugarden-dorrar', '[happy] Två stora dörrar!')],
+         svar=('en-rod-lada', '[happy] En röd lada!'), levande='gunga', ljud='mu'),
     # ---------- Resa-mixen, savannen (2026-12-23): dockorna i vila (verktyg/djur_rund_riggtest.py, rita(0)). Båda tittar åt vänster ----------
     dict(namn='noshorningen', bild=B + 'noshorning.png', bg=(246, 228, 170), hojd=1.0, yfast=0.5, bredd=0.97,
          snitt=dict(y=0.57, topp=0.45, botten=(0.36, 0.62)),
@@ -286,6 +306,8 @@ FILMER = {
     'pussel-zima-1': ['snoflingan'],   # polska vintermixen Zima w książeczce (2026-12-16), före 072
     'pussel-zima-2': ['vanten'],   # samma mix, före 066 (vanten)
     **{f'pussel-resa-{i + 1}': [n] for i, n in enumerate(['hunden', 'katten', 'noshorningen', 'strutsen', 'kalken', 'vanten'])},   # resa-mixen (2026-12-23): ett pussel per film, varvas med Gissa ljudet
+    'pussel-svarare-prov': ['ladugarden-16'],   # prov på de svårare pusslen (2026-12-25)
+    'pussel-svarare-prov-12': ['ladugarden-12'],   # samma prov med 12 bitar (2026-12-25)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)
 }
 

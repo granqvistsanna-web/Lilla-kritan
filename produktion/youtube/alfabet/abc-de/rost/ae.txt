@@ -1,0 +1,32 @@
+ae01  [happy] Das ist der Buchstabe Ä!
+ae02  [happy] Hallo, Ä!
+ae03  [happy] Ein Äffchen!
+ae04  [happy] Äffchen fängt mit Ä an!
+ae05  [warm] Hallo, liebes Äffchen!
+ae06  [happy] Schau mal, eine Rutsche!
+ae07  [warm] Das Äffchen will nicht allein rutschen.
+ae08  [playful] Lieber Malstift, malst du was zum Mitrutschen?
+ae09  [curious] Was sagst du, liebes Äffchen?
+ae10  [curious] Es soll mit Ä anfangen?
+ae11  [surprised] Oh! Ein Ballon!
+ae12  [playful] Der Ballon rutscht nicht, der fliegt weg!
+ae13  [playful] Ballon fängt nicht mit Ä an.
+ae14  [warm] Tschüss, Ballon!
+ae15  [playful] Was zum Rutschen mit Ä, bitte!
+ae16  [happy] Äpfel!
+ae17  [happy] Äpfel fängt auch mit Ä an!
+ae18  [playful] Hui! Die Äpfel rutschen!
+ae19  [playful] Und das Äffchen hinterher! Hui!
+ae20  [curious] Wo kommen die Äpfel denn her? Malst du es, lieber Malstift?
+ae21  [happy] Äste!
+ae22  [happy] Äste fängt auch mit Ä an!
+ae23  [happy] Da hängen noch mehr Äpfel!
+ae24  [playful] Pflücken! Und noch mal rutschen!
+ae25  [playful] Hui!
+ae26  [curious] Wo ist das Äffchen?
+ae27  [happy] Da ist es!
+ae28  [laughs] Haha! Der Malstift hat den Ballon fallen lassen!
+ae29  [curious] Was fängt nicht mit Ä an?
+ae30  [warm] Äffchen, Äpfel, Äste.
+ae31  [happy] Alle drei fangen mit Ä an!
+ae32  [happy] Tanz, liebes Äffchen, tanz!

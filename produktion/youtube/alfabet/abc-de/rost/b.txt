@@ -1,0 +1,33 @@
+b01  [happy] Das ist der Buchstabe B!
+b02  [happy] Hallo, B!
+b03  [happy] Ein Bär!
+b04  [happy] Bär fängt mit B an!
+b05  [warm] Hallo, kleiner Bär!
+b06  [warm] Der Bär will spielen.
+b07  [warm] Aber er hat gar nichts zum Spielen.
+b08  [playful] Lieber Malstift, malst du was zum Spielen?
+b09  [curious] Was sagst du, kleiner Bär?
+b10  [curious] Es soll mit B anfangen?
+b11  [surprised] Oh! Eine Kuh!
+b12  [playful] Die Kuh ist doch kein Spielzeug!
+b13  [playful] Kuh fängt nicht mit B an.
+b14  [warm] Tschüss, liebe Kuh!
+b15  [playful] Was zum Spielen mit B, bitte!
+b16  [happy] Ein Ball!
+b17  [happy] Ball fängt auch mit B an!
+b18  [happy] Der Ball hüpft! Boing, boing!
+b19  [happy] Und der Bär hüpft mit!
+b20  [playful] Hopp, hopp, hopp!
+b21  [playful] Lieber Malstift, malst du was, das fliegt?
+b22  [happy] Ein Ballon!
+b23  [happy] Ballon fängt auch mit B an!
+b24  [surprised] Oh! Der Ballon fliegt!
+b25  [playful] Hoch, hoch, hoch!
+b26  [warm] Und wieder runter. Das macht Spaß!
+b27  [curious] Wo ist der Bär?
+b28  [happy] Da ist er!
+b29  [laughs] Haha! Der Malstift hat die Kuh fallen lassen!
+b30  [curious] Was fängt nicht mit B an?
+b31  [warm] Bär, Ball, Ballon.
+b32  [happy] Alle drei fangen mit B an!
+b33  [happy] Tanz, kleiner Bär, tanz!

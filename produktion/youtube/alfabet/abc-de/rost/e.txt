@@ -1,0 +1,33 @@
+e01  [happy] Das ist der Buchstabe E!
+e02  [happy] Hallo, E!
+e03  [happy] Ein Elefant!
+e04  [happy] Elefant fängt mit E an!
+e05  [warm] Hallo, kleiner Elefant!
+e06  [warm] Der Elefant will spielen.
+e07  [warm] Aber er ist ganz allein.
+e08  [playful] Lieber Malstift, malst du einen Freund?
+e09  [curious] Was sagst du, kleiner Elefant?
+e10  [curious] Es soll mit E anfangen?
+e11  [surprised] Oh! Eine Katze!
+e12  [playful] Die Katze will lieber allein spielen!
+e13  [playful] Katze fängt nicht mit E an.
+e14  [warm] Tschüss, liebe Katze!
+e15  [playful] Einen Freund mit E, bitte!
+e16  [happy] Ein Esel!
+e17  [happy] Esel fängt auch mit E an!
+e18  [warm] Hallo, kleiner Esel!
+e19  [curious] Spielst du mit dem Elefanten?
+e20  [happy] Der Esel hüpft, und der Elefant hüpft mit!
+e21  [warm] Oh, der Esel hat Hunger. Malst du was Leckeres, lieber Malstift?
+e22  [happy] Eine Erdbeere!
+e23  [happy] Erdbeere fängt auch mit E an!
+e24  [warm] Bitte schön, kleiner Esel!
+e25  [happy] Mampf, mampf! Lecker!
+e26  [happy] Jetzt ist der Esel satt!
+e27  [curious] Wo ist der Elefant?
+e28  [happy] Da ist er!
+e29  [laughs] Haha! Der Malstift hat die Katze fallen lassen!
+e30  [curious] Was fängt nicht mit E an?
+e31  [warm] Elefant, Esel, Erdbeere.
+e32  [happy] Alle drei fangen mit E an!
+e33  [happy] Tanz, kleiner Elefant, tanz!

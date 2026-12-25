@@ -1,6 +1,6 @@
 # Inspelning av Packa väskan B (Kritans ABC recept 4)
 
-Skriven natten till 2026-12-25 och **inte sedd av Sanna**. Listan gäller bara om Sanna säger ja till manuset (`manus.md`) och till tecknen: receptet och manuset är inte godkända än, och regeln är manus före röst. Tecknen står **inte** i budgeten i `produktion/youtube/inspelning-2026-12-28/README.md`.
+Manus 2, 2026-12-25 (`manus.md`). **Spelas in först när Sanna har godkänt manuset** (manus före röst) och sagt ja till tecknen: de står inte i budgeten i `produktion/youtube/inspelning-2026-12-28/README.md`.
 
 ElevenLabs har inga krediter förrän 28 december ca 16.07.
 
@@ -13,40 +13,42 @@ ElevenLabs har inga krediter förrän 28 december ca 16.07.
 | Inställningar | stability 0,5, similarity 0,75 |
 | Hastighet | orörd |
 
-Varje replik har sin v4-tagg. Inga utdragna ord, ingen *"B, b, banan!"*. Lappens toner spelas inte in: de finns redan (`assets/ljud/roster/alfabet/abc-b-recept-3/b-ljud-1…3.m4a`).
+Varje replik har sin v4-tagg. Inga utdragna ord, ingen *"B, b, banan!"*. B:ets toner spelas inte in: de finns redan (`assets/ljud/roster/alfabet/abc-b-recept-3/b-ljud-1…3.m4a`).
 
 ## Tagningarna
 
-Fyra hela tagningar, en tom rad mellan replikerna (pausen som delningen klipper i). Filerna läggs i `assets/ljud/roster/alfabet/packa-b/` som `NN-kort-namn.m4a`.
+Sex hela tagningar, en tom rad mellan replikerna (pausen som delningen klipper i). Filerna läggs i `assets/ljud/roster/alfabet/packa-b/` som `NN-kort-namn.m4a`.
+
+Sakernas namn (*Banan. Bulle. Blåbär. Bok. Bänk.*) och *"Alla börjar på B!"* spelas in en gång och används igen: i uppräkningen i väskan, på bänken och runt B:et i helbild.
 
 | Tagning | Rader | Repliker | Tecken |
 |---|---|---|---|
-| 1 · Öppningen och bananen | 01 till 12 | 12 | 348 |
-| 2 · Bullen och filten | 13 till 22 | 10 | 298 |
-| 3 · Vad fattas och full väska | 23 till 36 | 14 | 322 |
-| 4 · Framme och hej då | 37 till 49 | 13 | 350 |
-| **Summa** | | **49** | **1318** |
+| 1 · Öppningen och bananen | 01 till 11 | 11 | 319 |
+| 2 · Bullen | 12 till 17 | 6 | 176 |
+| 3 · Filten | 18 till 24 | 7 | 202 |
+| 4 · Blåbären och boken | 25 till 35 | 11 | 301 |
+| 5 · Full väska och orden | 36 till 44 | 9 | 194 |
+| 6 · Picknicken och hej då | 45 till 57 | 13 | 297 |
+| **Summa** | | **57** | **1489** |
 
-Räkna med högst 2100 tecken med en omtagning av två tagningar. Fyra repliker finns redan ordagrant för B i recept 3 (*Hej hej!*, *Bokstaven B!*, *Hmm …*, *Vad blir det?*) och ligger i förhandsvisningen, men spelas in igen här så att tonen blir densamma genom hela filmen.
+Räkna med högst 2200 tecken med en omtagning av hälften.
 
-### Tagning 1 · Öppningen och bananen (12 repliker, 348 tecken)
+### Tagning 1 · Öppningen och bananen (11 repliker, 319 tecken)
 
 ```text
-[happy] Hej hej!
-
-[warm] Hej, älgen!
+[happy] Hej, älgen!
 
 [happy] Älgen ska på picknick!
 
-[warm] Nu packar älgen väskan.
+[curious] Väskan är tom.
 
-[warm] Titta, kritan ritar en bokstav.
+[warm] Kritan ritar en bokstav.
 
 [happy] Bokstaven B!
 
 [warm] Bara saker på B får följa med.
 
-[curious] Titta, väskan är tom.
+[curious] Vad letar älgen efter?
 
 [happy] En banan!
 
@@ -57,18 +59,30 @@ Räkna med högst 2100 tecken med en omtagning av två tagningar. Fyra repliker 
 [warm] Bananen ligger i väskan.
 ```
 
-### Tagning 2 · Bullen och filten (10 repliker, 298 tecken)
+### Tagning 2 · Bullen (6 repliker, 176 tecken)
 
 ```text
+[curious] Vad hämtar älgen nu?
+
 [happy] En bulle!
 
-[warm] Mmm, den doftar gott.
+[surprised] Vänta, älgen!
 
 [curious] Börjar bulle på B?
 
 [happy] Ja! Bulle börjar också på B.
 
 [warm] Bullen ligger i väskan.
+```
+
+### Tagning 3 · Filten (7 repliker, 202 tecken)
+
+```text
+[surprised] Oj! Vad hände?
+
+[curious] Vem är det där?
+
+[happy] Tittut! Det var älgen.
 
 [happy] En filt!
 
@@ -76,29 +90,39 @@ Räkna med högst 2100 tecken med en omtagning av två tagningar. Fyra repliker 
 
 [thoughtful] Nej. Filt börjar på F.
 
-[curious] Filten har inget fack.
-
 [warm] Filten får stanna hemma.
 ```
 
-### Tagning 3 · Vad fattas och full väska (14 repliker, 322 tecken)
+### Tagning 4 · Blåbären och boken (11 repliker, 301 tecken)
 
 ```text
-[curious] Två fack är tomma.
-
 [curious] Vad fattas här?
+
+[surprised] Oj! Ett blåbär rullar iväg.
 
 [happy] Blåbär!
 
 [warm] Blåbär börjar på B.
 
-[curious] Och här?
+[warm] Blåbären ligger i väskan.
+
+[curious] Och vad fattas här?
+
+[curious] Var är älgen?
+
+[happy] Där! Älgen läser.
 
 [happy] En bok!
 
-[warm] Bok börjar också på B.
+[warm] Bok börjar på B.
 
-[warm] Vad ligger i väskan?
+[warm] Boken ligger i väskan.
+```
+
+### Tagning 5 · Full väska och orden (9 repliker, 194 tecken)
+
+```text
+[curious] Vad ligger i väskan?
 
 [happy] Banan.
 
@@ -108,39 +132,43 @@ Räkna med högst 2100 tecken med en omtagning av två tagningar. Fyra repliker 
 
 [happy] Bok.
 
+[happy] Bänk.
+
 [happy] Alla börjar på B!
 
-[happy] Nu går älgen på picknick!
+[warm] Väskan är full.
+
+[happy] Nu går älgen på picknick.
 ```
 
-### Tagning 4 · Framme och hej då (13 repliker, 350 tecken)
+### Tagning 6 · Picknicken och hej då (13 repliker, 297 tecken)
 
 ```text
+[happy] Framme!
+
 [curious] Men var ska älgen sitta?
 
-[warm] Filten är ju hemma.
+[warm] Kritan ritar något på B.
 
-[warm] Kritan, kan du rita något att sitta på?
-
-[happy] På B, tack!
-
-[thoughtful] Hmm …
+[thoughtful] Hmm.
 
 [curious] Vad blir det?
 
 [happy] En bänk!
 
-[warm] Bänk börjar också på B.
+[warm] Bänk börjar på B.
 
 [happy] Tack, kritan!
 
-[warm] Banan, bulle, blåbär och bok.
+[happy] Och en bulle!
 
 [happy] Mums!
 
+[warm] Bokstaven B.
+
 [warm] Hej då, älgen!
 
-[happy] Hej då! Vi ses!
+[happy] Hej då, B!
 ```
 
 ## Efter inspelningen
@@ -148,7 +176,3 @@ Räkna med högst 2100 tecken med en omtagning av två tagningar. Fyra repliker 
 1. Dela tagningarna vid pauserna, −3 dBFS, och kontrollera att ingen fil börjar eller slutar mitt i ett ord.
 2. Mät längderna och sätt replikernas tider i `SLAG` i `fframes/src/video.rs` (Malin 0,4–0,8 s efter rörelsen); ta bort textremsan (`remsa`).
 3. Rendera med `OnePipeline`, kör `verktyg/qa-film.sh` och `verktyg/qa-blixt.py`.
-
-## Annat i ABC utan röst
-
-Alla 29 bokstäver i recept 3 har röstfiler på svenska (`assets/ljud/roster/alfabet/abc-*-recept-3/`, 51–88 filer var), och A–P har engelska (`…-recept-3-en/`). Engelska Q–Ö och de ombyggda Q och W i fframes har jag inte gått igenom i natt: de sessionerna äger sina listor.

@@ -151,11 +151,30 @@ pub fn tandmun<'a, const N: usize>(namn: &str, f: &Ansikte, cx: f64, mun: [f64; 
         let tr = format!("translate({} {}) scale({})", f1(cx + 0.2125 * rx + 0.5 * tw), f1(ovre + 2.), f1((PI * glimt).sin()));
         fframes::svgr!(<path d="M0 -24 Q3 -3 24 0 Q3 3 0 24 Q-3 3 -24 0 Q-3 -3 0 -24Z" transform={tr} fill="#fff" stroke="#6fc3ee" stroke-width="3" stroke-linejoin="round" />)
     } else { Svgr::empty() };
+    // skumskägget (f.ovrigt.skagg 0–1, 113 "lite mer"): vita skumklot i ett U under underläppen, från mungipa till mungipa och
+    // fylligast under hakan. Det växer från mitten och ut. Det ligger i ansiktets lager, så borsten och armarna hamnar framför.
+    let skagg: Svgr<'a> = match tal(&f.ovrigt, "skagg") {
+        g if g > 0. => {
+            let (r0, a, b) = (17., rx + 12., 1.33 * ry + 14.);
+            let n = (2.4 * a / r0).round().max(3.) as usize;
+            let rad = |m: usize, v0: f64, v1: f64, ka: f64, dy: f64, kr: f64, sen: f64| (0..=m).map(move |k| {
+                let v = PI * (v0 + (v1 - v0) * k as f64 / m as f64);
+                [cx + ka * a * v.cos(), my + b * v.sin() + dy, kr * r0 * (0.75 + 0.45 * v.sin()), sen + (v / PI - 0.5).abs() * 2.]
+            });
+            let klot: Vec<[f64; 4]> = rad(n, 0., 1., 1., 0., 1., 0.).chain(rad(n / 3, 0.3, 0.7, 0.92, 0.95 * r0, 0.8, 0.3)).collect();
+            let ring = |dr: f64| klot.iter().map(|&[x, y, r, sen]| {
+                let q = kl(0., 1., (1.6 * g - sen) / 0.3);
+                fframes::svgr!(<circle cx={x} cy={y} r={(r + dr) * q * q * (3. - 2. * q) * (1. + 0.2 * (PI * q).sin())} />)
+            }).collect::<Vec<Svgr<'a>>>();
+            fframes::svgr!(<g><g fill="#c4e1f0">{ring(3.)}</g><g fill="#fff">{ring(0.)}</g></g>)
+        }
+        _ => Svgr::empty(),
+    };
     let (id, url) = (format!("{namn}-mun"), format!("url(#{namn}-mun)"));
     fframes::svgr!(<g>
         <clipPath id={id}><path d={mun_d.to_string()} /></clipPath>
         <g clip-path={url}>{tunga}{tander}</g>
-        {kant}{stjarna}
+        {skagg}{kant}{stjarna}
     </g>)
 }
 
@@ -194,7 +213,9 @@ pub fn borst_arm(b: &Borste, p: &Pose, grepp: [f64; 2], vinkel: f64, (px, py): (
 pub fn borste<'a>(ctx: &FFramesContext<'a, '_>, b: &Borste, p: &Pose, grepp: [f64; 2], mal: [f64; 2]) -> Svgr<'a> {
     let [gx, gy] = grepp;
     let syns = tal(&p.ovrigt, "borste") > 0.5 && p.fram[0] > 0.85;
-    let borsten: Svgr<'a> = match ctx.get_image("tandborsten.png").filter(|_| syns) {
+    // posens borstBild: samma borste i en annan färg (samma form och mått som tandborsten.png), t.ex. en per djur i 113
+    let fil = p.ovrigt.get("borstBild").and_then(Value::as_str).unwrap_or("tandborsten.png");
+    let borsten: Svgr<'a> = match ctx.get_image(fil).filter(|_| syns) {
         Some(im) => {
             let vin = ((mal[1] - gy).atan2(mal[0] - gx) - (HUVUD[1] - GREP[1]).atan2(GREP[0] - HUVUD[0])).to_degrees() + tal(&p.ovrigt, "borstV");
             let sk = SK * b.langd;

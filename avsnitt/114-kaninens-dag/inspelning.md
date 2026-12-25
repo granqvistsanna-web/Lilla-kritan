@@ -1,10 +1,10 @@
 # Inspelning av 114 Kaninens dag (28 december)
 
-Filmen är byggd och saknar bara rösten (klockan, rörelserna och förhandsvisningen väntar fortfarande på Sanna under *Att granska*). Den här dagen spelar vi in Malin, delar tagningarna i 48 filer och renderar. Ingen kod ändras: filmen läser röstfilerna själv och mäter hur långa de är.
+Filmen är byggd och saknar bara rösten (klockan, rörelserna och förhandsvisningen väntar fortfarande på Sanna under *Att granska*). Den här dagen spelar vi in Malin, delar tagningarna i 71 filer och renderar. Ingen kod ändras: filmen läser röstfilerna själv och mäter hur långa de är.
 
-ElevenLabs har inga krediter förrän **28 december ca 16.07**. Manuset är godkänt (Sanna 2026-12-24, *"Approve the script"*). Planen är skriven natten till 2026-12-25 och **inte sedd av Sanna**, se *Val* sist.
+ElevenLabs har inga krediter förrän **28 december ca 16.07**. Manuset med 71 repliker är godkänt (Sanna 2026-12-25, *"Approve the lines"*; de första 48 den 24 december, *"Approve the script"*). Planen är skriven natten till 2026-12-25, omräknad samma dag för de 71 och **inte sedd av Sanna** i övrigt (tecknen är godkända), se *Val* sist.
 
-**Innan du börjar:** de 1 446 tecknen står inte i budgeten i `produktion/youtube/inspelning-2026-12-28/README.md`. Där är 43 400 av 45 000 redan planerade med 098 på polska, och nattens fyra rader till 068 på polska (135 tecken) kommer till. Då räcker det precis till 114, men inte till någon omtagning. Taket sattes dessutom för översättningarna. Sanna behöver säga ja till tecknen för 114, och kontots kvot ska kontrolleras i ElevenLabs före första tagningen.
+**Tecknen är godkända:** Sanna sa ja till **högst 3 300 tecken för 114, utöver de 45 000** (2026-12-25, *"Approve 3,300"*). De 45 000 i `produktion/youtube/inspelning-2026-12-28/README.md` var redan planerade till 43 400, så 114 rymdes inte där. Dagens tak är alltså 48 300 med 114. Godkännandet gäller budgeten, inte kontot: **kontrollera kvoten i ElevenLabs före första tagningen**, och räcker den inte, sluta och fråga.
 
 ## Röst och inställningar
 
@@ -19,21 +19,22 @@ ElevenLabs har inga krediter förrän **28 december ca 16.07**. Manuset är godk
 
 ## Tagningarna
 
-Fyra hela tagningar. Skarvarna ligger där visaren glider utan tal, och mellan *god natt* och dagsarket. En tom rad mellan replikerna ger pausen som delningen klipper i.
+Fem hela tagningar. Skarvarna ligger där ingen pratar: när visaren glider till ett nytt klockslag, och mellan *god natt* och dagsarket. En tom rad mellan replikerna ger pausen som delningen klipper i.
 
 | Tagning | Rader | Repliker | Tecken | Innehåll |
 |---|---|---|---|---|
-| 1 · Morgonen | 01 till 12 | 11 | 316 | från *"Titta! En kanin."* till *"Vad härligt!"* |
-| 2 · Dagen | 14 till 31 | 16 | 477 | klockan tio och tolv, tornet och moroten |
-| 3 · Kvällen | 33 till 47 | 14 | 449 | klockan sex och sju, till *"God natt, kaninen."* |
-| 4 · Dagsarket och hej då | 48 till 54 | 7 | 204 | fem klockslag i rad och *"Vi ses!"* |
-| **Summa** | | **48** | **1 446** | taggar och radbrytningar är med |
+| 1 · Morgonen | 01 till 12 | 16 | 487 | från *"Titta! En kanin."* till *"Vad härligt!"*, med de två visarna och klockan sju |
+| 2 · Förmiddagen | 13b till 31 | 18 | 556 | klockan tio och tolv, tornet och moroten |
+| 3 · Eftermiddagen | 60 till 37 | 18 | 543 | klockan tre, fem och sex, till *"Så rena tänder!"* |
+| 4 · Kvällen | 38b till 47 | 10 | 325 | klockan sju igen, till *"God natt, kaninen."* |
+| 5 · Dagsarket och hej då | 48 till 54 | 9 | 262 | sju klockslag i rad och *"Vi ses!"* |
+| **Summa** | | **71** | **2 173** | taggar och radbrytningar är med |
 
-Räkna med **högst 2 400 tecken** i allt: 1 446 och en omtagning av tagning 2 och 3 (926). Räcker det inte: sluta och fråga Sanna.
+Räkna med **högst 3 300 tecken** i allt (godkänt av Sanna 2026-12-25): 2 173 och en omtagning av de två största tagningarna, 2 och 3 (1 099), uppåt till närmaste hundra. Räcker det inte: sluta och fråga Sanna.
 
 Texterna nedan är ordagrant det som skriptet skickar. De går också att klistra in i ElevenLabs för hand.
 
-### Tagning 1 · Morgonen (11 repliker, 316 tecken)
+### Tagning 1 · Morgonen (16 repliker, 487 tecken)
 
 ```text
 [warm] Titta! En kanin.
@@ -48,7 +49,17 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 
 [playful] Klockan säger tick, tack.
 
-[warm] Klockan är sju.
+[curious] Klockan har två visare.
+
+[warm] Den lilla visaren.
+
+[warm] Och den stora visaren.
+
+[warm] Lilla visaren pekar på sju.
+
+[warm] Stora visaren pekar rakt upp.
+
+[happy] Då är klockan sju.
 
 [happy] Dags att vakna!
 
@@ -59,9 +70,11 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 [warm] Vad härligt!
 ```
 
-### Tagning 2 · Dagen (16 repliker, 477 tecken)
+### Tagning 2 · Förmiddagen (18 repliker, 556 tecken)
 
 ```text
+[warm] Lilla visaren pekar på tio.
+
 [warm] Klockan är tio.
 
 [curious] Vad ska kaninen göra nu?
@@ -73,6 +86,8 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 [surprised] Oj!
 
 [happy] Tornet står kvar. Vilket högt torn!
+
+[playful] Nu pekar båda visarna rakt upp.
 
 [warm] Klockan är tolv.
 
@@ -95,9 +110,35 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 [warm] Nu är kaninen mätt.
 ```
 
-### Tagning 3 · Kvällen (14 repliker, 449 tecken)
+### Tagning 3 · Eftermiddagen (18 repliker, 543 tecken)
 
 ```text
+[curious] Var pekar lilla visaren nu?
+
+[happy] På tre!
+
+[warm] Klockan är tre.
+
+[happy] Dags att dricka!
+
+[warm] Kaninen dricker välling.
+
+[happy] Mm, vad gott!
+
+[warm] Lilla visaren pekar på fem.
+
+[warm] Klockan är fem.
+
+[happy] Dags att bada!
+
+[playful] Plask! Kaninen plaskar med ankan.
+
+[warm] Nu är kaninen ren.
+
+[curious] Var pekar lilla visaren nu?
+
+[happy] På sex!
+
 [warm] Klockan är sex.
 
 [curious] Vad ska kaninen göra nu?
@@ -107,10 +148,16 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 [warm] Kaninen borstar tänderna.
 
 [happy] Så rena tänder!
+```
+
+### Tagning 4 · Kvällen (10 repliker, 325 tecken)
+
+```text
+[warm] Lilla visaren pekar på sju igen.
 
 [warm] Klockan är sju igen.
 
-[warm] Visaren har gått hela varvet runt.
+[warm] Lilla visaren har gått hela varvet runt.
 
 [happy] Åh, vilken fin dag!
 
@@ -127,7 +174,7 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 [warm] God natt, kaninen.
 ```
 
-### Tagning 4 · Dagsarket och hej då (7 repliker, 204 tecken)
+### Tagning 5 · Dagsarket och hej då (9 repliker, 262 tecken)
 
 ```text
 [happy] En gång till!
@@ -138,6 +185,10 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 
 [happy] Klockan tolv. Äta!
 
+[happy] Klockan tre. Dricka!
+
+[happy] Klockan fem. Bada!
+
 [warm] Klockan sex. Borsta tänderna!
 
 [warm] Klockan sju. Sova.
@@ -147,7 +198,7 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 
 ## Filerna
 
-- Hela tagningar: `produktion/ljud-original/roster/kaninens-dag/tagning-1.mp3` till `tagning-4.mp3`, med listan `tagning-N.txt` bredvid.
+- Hela tagningar: `produktion/ljud-original/roster/kaninens-dag/tagning-1.mp3` till `tagning-5.mp3`, med listan `tagning-N.txt` bredvid.
 - Färdiga repliker: `assets/ljud/roster/kaninens-dag/<id>.m4a`, en per rad i `rost.txt`. Namnen måste stämma exakt. En fil som saknas stoppar inte filmen, då räknar den med en uppskattad längd och raden blir tyst.
 
 ```text
@@ -157,17 +208,24 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 04-kritan-ritar.m4a
 05-en-klocka.m4a
 06-tick-tack.m4a
+06b-tva-visare.m4a
+06c-lilla-visaren.m4a
+06d-stora-visaren.m4a
+07b-lilla-pa-sju.m4a
+07c-stora-rakt-upp.m4a
 08-klockan-ar-sju.m4a
 09-dags-att-vakna.m4a
 10-god-morgon.m4a
 11-sovit-gott.m4a
 12-vad-harligt.m4a
+13b-lilla-pa-tio.m4a
 14-klockan-ar-tio.m4a
 15-vad-ska-kaninen-gora-1.m4a
 16-leka.m4a
 17-bygger-ett-torn.m4a
 18-oj.m4a
 19-tornet-star-kvar.m4a
+20b-bada-rakt-upp.m4a
 21-klockan-ar-tolv.m4a
 23-kurrar-i-magen.m4a
 24-dags-att-ata.m4a
@@ -178,11 +236,25 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 29-tack-kritan.m4a
 30-mums.m4a
 31-kaninen-ar-matt.m4a
+60-var-pekar-lilla-1.m4a
+61-pa-tre.m4a
+62-klockan-ar-tre.m4a
+63-dags-att-dricka.m4a
+64-dricker-valling.m4a
+65-vad-gott.m4a
+70-lilla-pa-fem.m4a
+71-klockan-ar-fem.m4a
+72-dags-att-bada.m4a
+73-plaskar.m4a
+74-kaninen-ar-ren.m4a
+32b-var-pekar-lilla-2.m4a
+32c-pa-sex.m4a
 33-klockan-ar-sex.m4a
 34-vad-ska-kaninen-gora-2.m4a
 35-borsta-tanderna.m4a
 36-kaninen-borstar.m4a
 37-rena-tander.m4a
+38b-lilla-pa-sju-igen.m4a
 39-klockan-ar-sju-igen.m4a
 40-hela-varvet.m4a
 41-vilken-fin-dag.m4a
@@ -196,6 +268,8 @@ Texterna nedan är ordagrant det som skriptet skickar. De går också att klistr
 49-sju-vakna.m4a
 50-tio-leka.m4a
 51-tolv-ata.m4a
+51b-tre-dricka.m4a
+51c-fem-bada.m4a
 52-sex-borsta.m4a
 53-sju-sova.m4a
 54-hej-da.m4a
@@ -209,20 +283,20 @@ Kör allt från repots rot, i ordning. Steg 1 och 2 går att köra om: de hoppar
 
 ```bash
 O=produktion/ljud-original/roster/kaninens-dag; mkdir -p $O
-for x in "1 1,11" "2 12,27" "3 28,41" "4 42,48"; do k=${x% *}
+for x in "1 1,16" "2 17,34" "3 35,52" "4 53,62" "5 63,71"; do k=${x% *}
  sed -n "${x#* }p" avsnitt/114-kaninens-dag/rost.txt > $O/tagning-$k.txt
  [ -s $O/tagning-$k.mp3 ] || python3 verktyg/eleven-tagning.py $O/tagning-$k.txt $O/tagning-$k.mp3 --sprak sv
 done
 ```
 
-Skriptet ska skriva 316, 477, 449 och 204 tecken.
+Skriptet ska skriva 487, 556, 543, 325 och 262 tecken.
 
 ### 2. Dela och lägg på −3 dBFS
 
 ```bash
 bash verktyg/rendera-plats.sh bash -c '
 O=produktion/ljud-original/roster/kaninens-dag; U=assets/ljud/roster/kaninens-dag
-for k in 1 2 3 4; do n=$(head -1 $O/tagning-$k.txt | cut -d" " -f1)
+for k in 1 2 3 4 5; do n=$(head -1 $O/tagning-$k.txt | cut -d" " -f1)
  [ -s $O/tagning-$k.mp3 ] || { echo "tagning $k saknas"; continue; }
  [ -s $U/$n.m4a ] || python3 verktyg/dela-tagning.py $O/tagning-$k.mp3 $O/tagning-$k.txt $U
 done
@@ -230,7 +304,7 @@ for f in $U/*.m4a; do D=$(ffmpeg -hide_banner -nostdin -i "$f" -af volumedetect 
  awk "BEGIN{d=$D+3; exit !(d>0.3||d<-0.3)}" || continue
  ffmpeg -nostdin -v error -y -i "$f" -af "volume=$(awk "BEGIN{print -3-($D)}")dB" -c:a aac -b:a 160k "$f.tmp.m4a" && mv "$f.tmp.m4a" "$f"
 done
-echo "$(ls $U/*.m4a | wc -l) filer av 48"'
+echo "$(ls $U/*.m4a | wc -l) filer av 71"'
 ```
 
 ### 3. Kolla orden
@@ -268,11 +342,11 @@ P
 
 - **svag:** mer än 4 dB svagare än mittvärdet. Lyssna, raden kan vara viskad.
 - **lång** eller **kort:** långt från den väntade längden. Lyssna efter utdragna ord och avklippta slut. I 109 blev Malins tal 80 s mot väntade 82 s, så gränserna passar henne.
-- **FLYTTA** (rad 49 till 53): filmen räknar ut när *Vakna!*, *Leka!* och de andra orden sägs, och märket studsar då. Skiljer det mer än 0,2 s: lyssna först, för mätningen kan ta fel paus. Stämmer den: spela in tagning 4 igen, eller be den som har koden att sätta ordtiden i `ark_ord` i `film.rs`.
+- **FLYTTA** (rad 49 till 53, sju rader: 49, 50, 51, 51b, 51c, 52 och 53): filmen räknar ut när *Vakna!*, *Leka!* och de andra orden sägs, och märket studsar då. Skiljer det mer än 0,2 s: lyssna först, för mätningen kan ta fel paus. Stämmer den: spela in tagning 5 igen, eller be den som har koden att sätta ordtiden i `ark_ord` i `film.rs`.
 
 ### 5. Lyssna
 
-En fil med alla 48 repliker i ordning, 0,8 s paus emellan:
+En fil med alla 71 repliker i ordning, 0,8 s paus emellan:
 
 ```bash
 W=$(mktemp -d); mkdir -p avsnitt/114-kaninens-dag/ljud
@@ -293,7 +367,7 @@ mkdir -p $A; mv $O/tagning-$K.mp3 $A/
 while read -r id rest; do [ -f $U/$id.m4a ] && mv $U/$id.m4a $A/; done < $O/tagning-$K.txt
 ```
 
-Undantaget är rad 18, 24 och 44. De har minst fyra sekunder utan tal före sig, så där får en enstaka rad göras om:
+Undantaget är rad 01, 05, 10, 15, 16, 18, 20b, 23, 24, 30, 31, 34, 41, 44, 63, 72 och 74. De har minst fyra sekunder utan tal före sig, så där får en enstaka rad göras om (rad 01 ligger först i filmen):
 
 ```bash
 python3 verktyg/eleven-repliker.py avsnitt/114-kaninens-dag/rost.txt produktion/ljud-original/roster/kaninens-dag/omtag-1 --sprak sv --bara 18
@@ -309,7 +383,7 @@ Ingen kod ändras. Skriv ut tabellen med tider och kapitel:
 (cd avsnitt/114-kaninens-dag/fframes && bash ../../../verktyg/rendera-plats.sh cargo test --release -- --nocapture tider)
 ```
 
-Den ska säga `48 av 48 röstfiler finns`. **Filmen får vara högst 252 s:** musiken är 252,6 s och loopas inte. Utan röst är filmen 245,5 s, så marginalen är sju sekunder (testet skriver den: `musiken är … räcker, … s över`). Blir den längre: säg till innan renderingen.
+Den ska säga `71 av 71 röstfiler finns`. Filmen har ingen längdgräns: musiken (252,6 s) börjar om när den tar slut. Testet skriver raden `musiken är 252.6 s: börjar om vid 4:10.6 med 2 s övertoning`. Utan röst är filmen 342,7 s (`filmen 5:42.7 (342.7 s)`); med rösten blir längden en annan.
 
 ```bash
 (cd avsnitt/114-kaninens-dag/fframes && bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../film/114-kaninens-dag-scen.mp4)
@@ -352,9 +426,11 @@ Lägg sedan in kapitlen från steg 7 i `youtube.md` och uppdatera grind 3, 5 och
 
 | Rad | Vad | Varför |
 |---|---|---|
-| 08, 14, 21, 33, 39 | *sju*, *tio*, *tolv*, *sex*, *sju igen* | klockslagen är filmens kärna. Siffran ska höras klart, och de fem raderna ska låta som samma ramsa fast de ligger i tre tagningar |
-| 49 till 53 | ordet efter klockslaget | märket studsar på ordet, se steg 4. Kort paus efter siffran |
-| 10, 16, 24, 35, 44 | början av repliken | klistermärket slås upp 0,1 s efter att Malin börjar. Första ordet ska komma direkt, utan suck eller andetag före |
+| 08, 14, 21, 62, 71, 33, 39 | *sju*, *tio*, *tolv*, *tre*, *fem*, *sex*, *sju igen* | klockslagen är filmens kärna. Siffran ska höras klart, och de sju raderna ska låta som samma ramsa fast de ligger i fyra tagningar |
+| 06b, 06c, 06d | *Klockan har två visare. Den lilla visaren. Och den stora visaren.* | tre korta rader i följd medan tavlan står stilla (ca 9,5 s). De får inte låta som en uppräkning |
+| 60, 32b | *Var pekar lilla visaren nu?* | frågan kommer två gånger med samma mönster i svaret (61 *På tre!*, 32c *På sex!*). Läsningen behöver variation |
+| 49 till 53 | ordet efter klockslaget | sju rader (49, 50, 51, 51b, 51c, 52, 53) med två meningar var. Märket studsar på ordet, se steg 4. Kort paus efter siffran |
+| 10, 16, 24, 63, 72, 35, 44 | början av repliken | klistermärket slås upp 0,1 s efter att Malin börjar. Första ordet ska komma direkt, utan suck eller andetag före |
 | 04, 15, 26, 34 | frågan | gisspausen börjar när filen tar slut. Ingen lång svans, och tydlig frågeton |
 | 05, 27 | *En klocka!*, *En morot!* | svaret på gissningen, hela ordet ska höras |
 | 02 | *Schh …* | mjukt och kort. *Kaninen sover* ska vara vanlig röst, inte viskad |
@@ -366,18 +442,18 @@ Lägg sedan in kapitlen från steg 7 i `youtube.md` och uppdatera grind 3, 5 och
 
 **Troligast att behöva tas om:**
 
-1. **Tagning 3, slutet (43 till 47):** kvällsrader blir lätt för svaga. I 109 blev två sådana nästan viskade (*"Älgen är trött."* och *"Sover."*) och fick göras om.
-2. **Tagning 4 (53 och 54):** samma sak, och *Sova.* är ett ensamt ord sist.
+1. **Tagning 4, slutet (43 till 47):** kvällsrader blir lätt för svaga. I 109 blev två sådana nästan viskade (*"Älgen är trött."* och *"Sover."*) och fick göras om.
+2. **Tagning 5 (53 och 54):** samma sak, och *Sova.* är ett ensamt ord sist.
 3. **Tagning 1, rad 02:** *Schh* kan dra med sig viskning till resten av raden.
 4. **Tagning 2, rad 18:** *Oj!* är filmens kortaste replik. Den kan hamna i grannens fil.
 
 ## Tider ur filmen
 
-Mätt 2026-12-25 ur filmen **utan röst** (efter nattens rättningar), med varje replik uppskattad till 0,35 s + 0,075 s per tecken. Filmen är 245,5 s och musiken 252,6 s, alltså 7,1 s över.
+Mätt 2026-12-25 ur den ombyggda filmen **utan röst**, med varje replik uppskattad till 0,35 s + 0,075 s per tecken. Filmen är 342,7 s (5:43). Musiken: `musiken är 252.6 s: börjar om vid 4:10.6 med 2 s övertoning`.
 
 - **Malin börjar / slutar:** när repliken ligger i filmen. Tiderna flyttar sig när de riktiga filerna är inne, för varje rad väntar in sin replik.
 - **Ryms utan väntan:** så lång får repliken vara innan raden blir längre och allt efter den flyttas. Är Malins fil längre än så växer filmen med skillnaden. Står det 0,0 s styr repliken radens längd helt.
-- Marginalen mot musiken är 7,1 s för hela filmen. Kommandot i steg 7 skriver tabellen på nytt med de mätta längderna, och raden `musiken är … räcker` ska stå kvar.
+- Kommandot i steg 7 skriver tabellen på nytt med de mätta längderna.
 
 | Rad | Malin börjar | slutar | längd | ryms utan väntan | Replik |
 |---|---|---|---|---|---|
@@ -387,58 +463,81 @@ Mätt 2026-12-25 ur filmen **utan röst** (efter nattens rättningar), med varje
 | `04-kritan-ritar` | 0:16.1 | 0:18.9 | 2.8 s (uppskattad) | 3.6 s | Kritan ritar något. Vad blir det? |
 | `05-en-klocka` | 0:23.1 | 0:24.2 | 1.1 s (uppskattad) | 1.0 s | En klocka! |
 | `06-tick-tack` | 0:26.0 | 0:28.3 | 2.2 s (uppskattad) | 0.1 s | Klockan säger tick, tack. |
-| `08-klockan-ar-sju` | 0:31.1 | 0:32.5 | 1.5 s (uppskattad) | 0.0 s | Klockan är sju. |
-| `09-dags-att-vakna` | 0:35.8 | 0:37.3 | 1.5 s (uppskattad) | 0.1 s | Dags att vakna! |
-| `10-god-morgon` | 0:41.9 | 0:43.8 | 1.9 s (uppskattad) | 0.1 s | God morgon, kaninen! |
-| `11-sovit-gott` | 0:45.4 | 0:47.1 | 1.7 s (uppskattad) | 0.0 s | Har du sovit gott? |
-| `12-vad-harligt` | 0:50.7 | 0:52.0 | 1.2 s (uppskattad) | 0.4 s | Vad härligt! |
-| `14-klockan-ar-tio` | 0:55.9 | 0:57.3 | 1.5 s (uppskattad) | 0.0 s | Klockan är tio. |
-| `15-vad-ska-kaninen-gora-1` | 1:05.0 | 1:07.1 | 2.2 s (uppskattad) | 0.4 s | Vad ska kaninen göra nu? |
-| `16-leka` | 1:11.5 | 1:13.4 | 1.8 s (uppskattad) | 0.0 s | Leka! Dags att leka. |
-| `17-bygger-ett-torn` | 1:16.6 | 1:18.7 | 2.2 s (uppskattad) | 2.4 s | Kaninen bygger ett torn. |
-| `18-oj` | 1:23.6 | 1:24.2 | 0.6 s (uppskattad) | 0.6 s | Oj! |
-| `19-tornet-star-kvar` | 1:25.1 | 1:28.1 | 3.0 s (uppskattad) | 0.4 s | Tornet står kvar. Vilket högt torn! |
-| `21-klockan-ar-tolv` | 1:32.7 | 1:34.2 | 1.5 s (uppskattad) | 0.0 s | Klockan är tolv. |
-| `23-kurrar-i-magen` | 1:38.4 | 1:40.5 | 2.1 s (uppskattad) | 0.4 s | Oj! Det kurrar i magen. |
-| `24-dags-att-ata` | 1:45.4 | 1:46.8 | 1.3 s (uppskattad) | 0.0 s | Dags att äta! |
-| `25-tallriken-ar-tom` | 1:49.7 | 1:51.6 | 1.9 s (uppskattad) | 0.2 s | Men tallriken är tom. |
-| `26-titta-kritan` | 1:53.1 | 1:55.5 | 2.5 s (uppskattad) | 0.0 s | Titta, kritan! Vad blir det? |
-| `27-en-morot` | 1:59.2 | 2:00.3 | 1.0 s (uppskattad) | 0.0 s | En morot! |
-| `28-varsagod` | 2:02.2 | 2:03.9 | 1.7 s (uppskattad) | 0.5 s | Varsågod, kaninen. |
-| `29-tack-kritan` | 2:05.5 | 2:06.8 | 1.3 s (uppskattad) | 0.0 s | Tack, kritan! |
-| `30-mums` | 2:10.8 | 2:13.2 | 2.4 s (uppskattad) | 4.7 s | Mums! Kaninen äter moroten. |
-| `31-kaninen-ar-matt` | 2:17.4 | 2:19.2 | 1.8 s (uppskattad) | 0.9 s | Nu är kaninen mätt. |
-| `33-klockan-ar-sex` | 2:24.6 | 2:26.1 | 1.5 s (uppskattad) | 0.0 s | Klockan är sex. |
-| `34-vad-ska-kaninen-gora-2` | 2:34.9 | 2:37.1 | 2.2 s (uppskattad) | 0.0 s | Vad ska kaninen göra nu? |
-| `35-borsta-tanderna` | 2:40.4 | 2:43.9 | 3.5 s (uppskattad) | 0.0 s | Borsta tänderna! Dags att borsta tänderna. |
-| `36-kaninen-borstar` | 2:46.0 | 2:48.2 | 2.2 s (uppskattad) | 1.4 s | Kaninen borstar tänderna. |
-| `37-rena-tander` | 2:51.1 | 2:52.6 | 1.5 s (uppskattad) | 0.0 s | Så rena tänder! |
-| `39-klockan-ar-sju-igen` | 2:56.3 | 2:58.1 | 1.8 s (uppskattad) | 0.8 s | Klockan är sju igen. |
-| `40-hela-varvet` | 2:59.2 | 3:02.1 | 2.9 s (uppskattad) | 3.1 s | Visaren har gått hela varvet runt. |
-| `41-vilken-fin-dag` | 3:06.3 | 3:08.1 | 1.8 s (uppskattad) | 0.2 s | Åh, vilken fin dag! |
-| `42-ska-du-sova` | 3:10.7 | 3:13.7 | 3.0 s (uppskattad) | 0.5 s | Vad sa du, kaninen? Ska du sova nu? |
-| `43-ja-vad-skont` | 3:15.2 | 3:16.6 | 1.4 s (uppskattad) | 3.7 s | Ja, vad skönt! |
-| `44-da-sager-vi-god-natt` | 3:25.5 | 3:27.4 | 1.9 s (uppskattad) | 0.4 s | Då säger vi god natt. |
-| `45-god-natt-klockan` | 3:30.5 | 3:32.2 | 1.7 s (uppskattad) | 0.0 s | God natt, klockan! |
-| `46-god-natt-manen` | 3:33.8 | 3:35.3 | 1.6 s (uppskattad) | 0.0 s | God natt, månen! |
-| `47-god-natt-kaninen` | 3:38.3 | 3:40.0 | 1.7 s (uppskattad) | 1.7 s | God natt, kaninen. |
-| `48-en-gang-till` | 3:43.4 | 3:44.8 | 1.3 s (uppskattad) | 0.0 s | En gång till! |
-| `49-sju-vakna` | 3:45.6 | 3:47.3 | 1.8 s (uppskattad) | 0.0 s | Klockan sju. Vakna! |
-| `50-tio-leka` | 3:48.2 | 3:49.9 | 1.7 s (uppskattad) | 0.0 s | Klockan tio. Leka! |
-| `51-tolv-ata` | 3:50.8 | 3:52.5 | 1.7 s (uppskattad) | 0.0 s | Klockan tolv. Äta! |
-| `52-sex-borsta` | 3:53.4 | 3:56.0 | 2.5 s (uppskattad) | 0.0 s | Klockan sex. Borsta tänderna! |
-| `53-sju-sova` | 3:56.9 | 3:58.6 | 1.7 s (uppskattad) | 0.0 s | Klockan sju. Sova. |
-| `54-hej-da` | 4:01.4 | 4:03.5 | 2.2 s (uppskattad) | 0.0 s | Hej då, kaninen. Vi ses! |
+| `06b-tva-visare` | 0:29.3 | 0:31.3 | 2.1 s (uppskattad) | 0.0 s | Klockan har två visare. |
+| `06c-lilla-visaren` | 0:32.5 | 0:34.2 | 1.7 s (uppskattad) | 0.0 s | Den lilla visaren. |
+| `06d-stora-visaren` | 0:35.5 | 0:37.5 | 2.0 s (uppskattad) | 0.0 s | Och den stora visaren. |
+| `07b-lilla-pa-sju` | 0:40.5 | 0:42.9 | 2.4 s (uppskattad) | 0.0 s | Lilla visaren pekar på sju. |
+| `07c-stora-rakt-upp` | 0:43.9 | 0:46.4 | 2.5 s (uppskattad) | 0.0 s | Stora visaren pekar rakt upp. |
+| `08-klockan-ar-sju` | 0:47.3 | 0:49.0 | 1.7 s (uppskattad) | 0.0 s | Då är klockan sju. |
+| `09-dags-att-vakna` | 0:52.4 | 0:53.9 | 1.5 s (uppskattad) | 0.1 s | Dags att vakna! |
+| `10-god-morgon` | 0:58.5 | 1:00.4 | 1.9 s (uppskattad) | 0.1 s | God morgon, kaninen! |
+| `11-sovit-gott` | 1:02.0 | 1:03.7 | 1.7 s (uppskattad) | 0.0 s | Har du sovit gott? |
+| `12-vad-harligt` | 1:07.3 | 1:08.6 | 1.2 s (uppskattad) | 0.4 s | Vad härligt! |
+| `13b-lilla-pa-tio` | 1:12.5 | 1:14.8 | 2.4 s (uppskattad) | 0.0 s | Lilla visaren pekar på tio. |
+| `14-klockan-ar-tio` | 1:15.8 | 1:17.2 | 1.5 s (uppskattad) | 0.0 s | Klockan är tio. |
+| `15-vad-ska-kaninen-gora-1` | 1:24.9 | 1:27.1 | 2.2 s (uppskattad) | 0.4 s | Vad ska kaninen göra nu? |
+| `16-leka` | 1:31.5 | 1:33.3 | 1.8 s (uppskattad) | 0.0 s | Leka! Dags att leka. |
+| `17-bygger-ett-torn` | 1:36.5 | 1:38.7 | 2.2 s (uppskattad) | 2.4 s | Kaninen bygger ett torn. |
+| `18-oj` | 1:43.6 | 1:44.2 | 0.6 s (uppskattad) | 0.6 s | Oj! |
+| `19-tornet-star-kvar` | 1:45.1 | 1:48.0 | 3.0 s (uppskattad) | 0.4 s | Tornet står kvar. Vilket högt torn! |
+| `20b-bada-rakt-upp` | 1:52.6 | 1:55.3 | 2.7 s (uppskattad) | 0.0 s | Nu pekar båda visarna rakt upp. |
+| `21-klockan-ar-tolv` | 1:56.2 | 1:57.8 | 1.5 s (uppskattad) | 0.0 s | Klockan är tolv. |
+| `23-kurrar-i-magen` | 2:02.1 | 2:04.1 | 2.1 s (uppskattad) | 0.4 s | Oj! Det kurrar i magen. |
+| `24-dags-att-ata` | 2:09.1 | 2:10.4 | 1.3 s (uppskattad) | 0.0 s | Dags att äta! |
+| `25-tallriken-ar-tom` | 2:13.3 | 2:15.2 | 1.9 s (uppskattad) | 0.2 s | Men tallriken är tom. |
+| `26-titta-kritan` | 2:16.7 | 2:19.2 | 2.4 s (uppskattad) | 0.0 s | Titta, kritan! Vad blir det? |
+| `27-en-morot` | 2:22.9 | 2:23.9 | 1.0 s (uppskattad) | 0.0 s | En morot! |
+| `28-varsagod` | 2:25.8 | 2:27.5 | 1.7 s (uppskattad) | 0.5 s | Varsågod, kaninen. |
+| `29-tack-kritan` | 2:29.1 | 2:30.4 | 1.3 s (uppskattad) | 0.0 s | Tack, kritan! |
+| `30-mums` | 2:34.4 | 2:36.8 | 2.4 s (uppskattad) | 4.7 s | Mums! Kaninen äter moroten. |
+| `31-kaninen-ar-matt` | 2:41.1 | 2:42.9 | 1.8 s (uppskattad) | 0.9 s | Nu är kaninen mätt. |
+| `60-var-pekar-lilla-1` | 2:46.6 | 2:49.0 | 2.4 s (uppskattad) | 0.0 s | Var pekar lilla visaren nu? |
+| `61-pa-tre` | 2:51.8 | 2:52.7 | 0.9 s (uppskattad) | 0.0 s | På tre! |
+| `62-klockan-ar-tre` | 2:53.8 | 2:55.2 | 1.5 s (uppskattad) | 0.0 s | Klockan är tre. |
+| `63-dags-att-dricka` | 3:02.3 | 3:03.8 | 1.6 s (uppskattad) | 0.0 s | Dags att dricka! |
+| `64-dricker-valling` | 3:06.9 | 3:09.1 | 2.2 s (uppskattad) | 1.3 s | Kaninen dricker välling. |
+| `65-vad-gott` | 3:11.8 | 3:13.1 | 1.3 s (uppskattad) | 1.4 s | Mm, vad gott! |
+| `70-lilla-pa-fem` | 3:16.7 | 3:19.1 | 2.4 s (uppskattad) | 0.0 s | Lilla visaren pekar på fem. |
+| `71-klockan-ar-fem` | 3:20.0 | 3:21.5 | 1.5 s (uppskattad) | 0.0 s | Klockan är fem. |
+| `72-dags-att-bada` | 3:29.9 | 3:31.3 | 1.4 s (uppskattad) | 0.0 s | Dags att bada! |
+| `73-plaskar` | 3:33.7 | 3:36.5 | 2.8 s (uppskattad) | 4.3 s | Plask! Kaninen plaskar med ankan. |
+| `74-kaninen-ar-ren` | 3:41.5 | 3:43.2 | 1.7 s (uppskattad) | 0.0 s | Nu är kaninen ren. |
+| `32b-var-pekar-lilla-2` | 3:46.9 | 3:49.3 | 2.4 s (uppskattad) | 0.0 s | Var pekar lilla visaren nu? |
+| `32c-pa-sex` | 3:52.1 | 3:52.9 | 0.9 s (uppskattad) | 0.0 s | På sex! |
+| `33-klockan-ar-sex` | 3:54.0 | 3:55.5 | 1.5 s (uppskattad) | 0.0 s | Klockan är sex. |
+| `34-vad-ska-kaninen-gora-2` | 4:04.4 | 4:06.6 | 2.2 s (uppskattad) | 0.0 s | Vad ska kaninen göra nu? |
+| `35-borsta-tanderna` | 4:09.9 | 4:13.4 | 3.5 s (uppskattad) | 0.0 s | Borsta tänderna! Dags att borsta tänderna. |
+| `36-kaninen-borstar` | 4:15.5 | 4:17.7 | 2.2 s (uppskattad) | 1.4 s | Kaninen borstar tänderna. |
+| `37-rena-tander` | 4:20.6 | 4:22.1 | 1.5 s (uppskattad) | 0.0 s | Så rena tänder! |
+| `38b-lilla-pa-sju-igen` | 4:25.8 | 4:28.5 | 2.8 s (uppskattad) | 0.0 s | Lilla visaren pekar på sju igen. |
+| `39-klockan-ar-sju-igen` | 4:29.4 | 4:31.3 | 1.9 s (uppskattad) | 0.6 s | Klockan är sju igen. |
+| `40-hela-varvet` | 4:32.4 | 4:35.7 | 3.4 s (uppskattad) | 3.7 s | Lilla visaren har gått hela varvet runt. |
+| `41-vilken-fin-dag` | 4:40.1 | 4:41.9 | 1.8 s (uppskattad) | 0.2 s | Åh, vilken fin dag! |
+| `42-ska-du-sova` | 4:44.5 | 4:47.4 | 3.0 s (uppskattad) | 0.5 s | Vad sa du, kaninen? Ska du sova nu? |
+| `43-ja-vad-skont` | 4:48.9 | 4:50.3 | 1.4 s (uppskattad) | 1.4 s | Ja, vad skönt! |
+| `44-da-sager-vi-god-natt` | 4:56.9 | 4:58.9 | 1.9 s (uppskattad) | 0.4 s | Då säger vi god natt. |
+| `45-god-natt-klockan` | 5:02.0 | 5:03.7 | 1.7 s (uppskattad) | 0.0 s | God natt, klockan! |
+| `46-god-natt-manen` | 5:05.3 | 5:06.8 | 1.6 s (uppskattad) | 0.0 s | God natt, månen! |
+| `47-god-natt-kaninen` | 5:09.8 | 5:11.5 | 1.7 s (uppskattad) | 1.7 s | God natt, kaninen. |
+| `48-en-gang-till` | 5:15.3 | 5:16.6 | 1.3 s (uppskattad) | 0.0 s | En gång till! |
+| `49-sju-vakna` | 5:17.4 | 5:19.2 | 1.8 s (uppskattad) | 0.0 s | Klockan sju. Vakna! |
+| `50-tio-leka` | 5:20.1 | 5:21.8 | 1.7 s (uppskattad) | 0.0 s | Klockan tio. Leka! |
+| `51-tolv-ata` | 5:22.7 | 5:24.4 | 1.7 s (uppskattad) | 0.0 s | Klockan tolv. Äta! |
+| `51b-tre-dricka` | 5:25.3 | 5:27.2 | 1.9 s (uppskattad) | 0.0 s | Klockan tre. Dricka! |
+| `51c-fem-bada` | 5:28.1 | 5:29.8 | 1.7 s (uppskattad) | 0.0 s | Klockan fem. Bada! |
+| `52-sex-borsta` | 5:30.7 | 5:33.2 | 2.5 s (uppskattad) | 0.0 s | Klockan sex. Borsta tänderna! |
+| `53-sju-sova` | 5:34.1 | 5:35.8 | 1.7 s (uppskattad) | 0.0 s | Klockan sju. Sova. |
+| `54-hej-da` | 5:38.6 | 5:40.7 | 2.1 s (uppskattad) | 0.0 s | Hej då, kaninen. Vi ses! |
 
-Rad 49 till 53 (dagsarket) har två meningar var. Bilden gissar när den andra meningens ord sägs ur andelen tecken, så lyssna där (se *Lyssna extra på*).
+Rad 49 till 53 (dagsarket, sju rader) har två meningar var. Bilden gissar när den andra meningens ord sägs ur andelen tecken, så lyssna där (se *Lyssna extra på*).
 
 ## Val, inte sett av Sanna
 
-1. **Fyra tagningar** i stället för en enda som i 109. En omtagning kostar då 204 till 477 tecken i stället för 1 452, och skarvarna ligger där ingen pratar. Risken är att tonen skiljer lite mellan tagningarna.
-2. **Taket 2 400 tecken** är mitt förslag. Sanna har inte godkänt någon kostnad för 114.
+1. **Fem tagningar** i stället för en enda som i 109. En omtagning kostar då 262 till 556 tecken i stället för 2 181, och skarvarna ligger där ingen pratar. Risken är att tonen skiljer lite mellan tagningarna.
+2. ~~Taket 3 300 tecken~~ Godkänt av Sanna 2026-12-25 (*"Approve 3,300"*), utöver de 45 000.
 3. **Ordningen den 28 december:** 114 efter omtagningarna i spår B, för den är kort. Översättningarnas listor är inte ändrade.
-4. **Enstaka omtagning bara för rad 18, 24 och 44.** Allt annat tas om som hel tagning.
+4. **Enstaka omtagning bara för rad 01, 05, 10, 15, 16, 18, 20b, 23, 24, 30, 31, 34, 41, 44, 63, 72 och 74.** Allt annat tas om som hel tagning.
 5. **Gränserna i steg 4** (4 dB, 1,4 och 0,55 gånger väntad längd, 0,2 s) är mina, provade på Malins filer i 109.
-6. **`rost.txt` är inte ändrad i den här genomgången.** Alla 48 rader har en tillåten tagg och samma ord som `film.rs` och `manus.md`. Tidigare i natt byttes taggen på rad 02, 47 och 54 från `[quietly]` till `[warm]` (står i `manus.md`).
-7. **Delningen är provad med datorns egen svenska röst**, inte med Malin: alla 48 filer fick rätt ord. Själva inspelningen är inte provkörd, den drar krediter.
-8. **Röstens väg in i filmen är provad** (2026-12-25) med två filer från datorns röst på rad 01 och 02: filmen mätte dem, flyttade raderna efter längderna, la rösten där repliken ska börja (ca 17 dB över musiken) och slog av textremsan. Provfilerna är borttagna. Styrkan 2,5 är inte lyssnad på med Malins röst.
+6. **`rost.txt` är inte ändrad i den här genomgången.** Alla 71 rader har en tagg av samma slag som förut (`warm`, `curious`, `happy`, `playful`, `surprised`). Raderna 02, 47 och 54 har `[warm]` i stället för `[quietly]` sedan natten till 25 december (står i `manus.md`).
+7. **Delningen är provad med datorns egen svenska röst**, inte med Malin, och bara för de gamla 48 raderna: alla 48 filer fick rätt ord. Den är **inte körd igen för de 71**. Själva inspelningen är inte provkörd, den drar krediter.
+8. **Röstens väg in i filmen är provad** (2026-12-25, före ombyggnaden) med två filer från datorns röst på rad 01 och 02: filmen mätte dem, flyttade raderna efter längderna, la rösten där repliken ska börja (ca 17 dB över musiken) och slog av textremsan. Provfilerna är borttagna. Styrkan 2,5 är inte lyssnad på med Malins röst.

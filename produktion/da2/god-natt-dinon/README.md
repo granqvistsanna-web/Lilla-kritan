@@ -148,6 +148,8 @@ Första försöket den här dagen lånade skogen ur avsnitt 3. Sanna tyckte att 
 
 ## Omgång 4: dalen (24/12)
 
+**Sedan 25/12 är grottan standard** (Sanna: *"Vid grottan"*): `&dal` behövs inte längre, `&utandal` ger den gamla platsen, och `rendera-snabb.sh` renderar grottan (`UTANDAL=1` före ger den gamla).
+
 Med `&dal` i adressen utspelar sig avsnittet vid **Klippan, framför grottan**, i den långa dalen (`../platser/README-dalen.md`). Utan `&dal` är platsen som förut. Repliker, tider, ljud, poser, säng och händelser är orörda. Kudden är ändrad efteråt, i båda (*Kudden* nedan). **Ingen kamera är flyttad.**
 
 **Utbytt med `&dal`:** palmgruppen, bladbusken och de lösa tuvorna är borta. **Kvar:** nysgräset, sängen, kudden, täcket, dinorna, trollsländan, kritan och himlens tre bilder.
@@ -195,10 +197,10 @@ FRAGA='&dal' node strip.mjs dal-prov "18.5,101,150" 3 640
 python3 bilder/mynning.py
 ```
 
-`&dal` finns bara i adressen. Förhandsvisningen på den nya platsen (960 × 540, till `god-natt-dinon-dalen.mp4`) görs så här från repots rot. Utan `DAL=1` renderas den gamla platsen som förut.
+`&dal` finns bara i adressen. Förhandsvisningen på den nya platsen (960 × 540, till `god-natt-dinon-dalen.mp4`) görs så här från repots rot. Med `UTANDAL=1` före renderas den gamla platsen.
 
 ```bash
-DAL=1 LK_KODA=1 bash produktion/da2/god-natt-dinon/rendera-snabb.sh
+LK_KODA=1 bash produktion/da2/god-natt-dinon/rendera-snabb.sh
 ```
 
 Bilder i 1920 × 1080:
@@ -242,19 +244,15 @@ Mynningen är gjord i Google Flow (Nano Banana 2.1, **0 krediter**), med klippan
 
 **Inte kontrollerat:** ingen har lyssnat på filmen i natt (ljudspåret är oförändrat). Filmen är inte renderad i 1920 × 1080, bara stillbilder. Skogsgläntan är bara stillbilder.
 
-### Kudden (24/12, kväll)
+### Kudden (25/12: ny vinkel ur Flow, godkänd av Sanna)
 
-Kudden låg längs med kroppen, framför magen, så att huvudena svävade bakom den. Nu ligger den snett in under huvudet, med snirkeln framåt till höger. Det gäller både med och utan `&dal`.
+Sanna 25/12: *"create new angle in flow"*, *"angle should be more from front slight snett trekvartsperspektiv"*. Den vridna rullen från 24/12 är borta. Kudden är nu en ny bild ur Google Flow: framifrån, lite snett, med en grop för huvudet.
 
-- **Formen:** samma bild, men lagd runt en rulle med snirkeln på änden (`KUD` i `saker.js`). Den gamla formen gick bara att se rakt framifrån.
-- **Ensam** (`KUDP`): vriden 1,1 rad (ca 63°), mitt under lilla dinons huvud.
-- **Båda sover** (`NATT`): vriden 0,75 rad (ca 43°), 12 % större och 4 cm högre, så att den räcker under båda huvudena.
-- **Lilla dinon sitter** (`KUDS`): kudden ligger en bit bort, så att den inte går in i dinon eller täcket.
-- **Fallet:** rullen lossnar vriden 0,85 rad, så att snirkeln syns som på kritans teckning, och vrids på plats medan den faller.
-- **Knuffen:** rosa dinon står 16 cm längre till höger, så att nosen når kuddens nya ände.
-- **Bild:** `st/kudde-fore-efter.jpg`, fyra lägen före och nu. De andra `dal-`arken visar också den nya kudden.
-
-**Kontrollerat:** alla scener med kudden i stillbild med `&dal`, tolv tider utan `&dal`, och täta bilder av fallet (6/s), knuffen (12/s) och täcket som faller (6/s). Rörelsen är sedan sedd i förhandsfilmen, se *Kontroll*.
+- **Bilden:** `bilder/kudde-snett.png` (Nano Banana 2.1, 0 krediter, prompten i `bilder/jobb.json`, originalet i `bilder/original/`). `frilagg.py` gör konturen kraftigare. `kudde-snett-kontur.json` är kritans linje.
+- **Formen** (`KUD` i `saker.js`): rak framsida och en ovansida som böjer sig bakåt, så att kroppen ligger bakom framkanten och huvudet i gropen. Kudden vrids aldrig, den ritas för kameran framifrån.
+- **Lägen** (`film.js`): `KUDP` ensam, `KUDS` medan lilla dinon sitter, `NATT` när båda sover (24 % bredare).
+- **Kritan** ritar konturen, gropen, bladkanten och snirkeln i samma vinkel, och kudden faller rakt ner.
+- **Bild:** `st/kudde-ny-vinkel.jpg`, fyra lägen före och nu.
 
 ### Oberoende granskning och rättningar (natten till 25/12), inte sett av Sanna än
 
@@ -328,4 +326,4 @@ Det gamla arket med bara gläntan (`st/dal-glantan-tre-ljus.jpg`, gjort tidigare
 
 ## Att putsa härnäst
 
-Sanna väljer plats: grottan (`&dal`, filmen `god-natt-dinon-dalen.mp4`), skogsgläntan (`&dal=glantan`) eller den gamla. Sedan slutrendering i 1920 × 1080.
+Platsen är avgjord: **grottan** (Sanna 2026-12-25: *"Vid grottan"*, filmen `god-natt-dinon-dalen.mp4`). Kudden är godkänd (Sanna 2026-12-25: *"Ja, kudden är bra"*). Kvar för Sanna: om miniatyren får visa slutet. Kvar att rätta: lilla dinons huvud skymtar genom täckets topp ca 2:02,5–2:03, och `tindra-1`/`tindra-2` ska bytas. Sedan slutrendering i 1920 × 1080.

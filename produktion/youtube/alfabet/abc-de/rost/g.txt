@@ -1,0 +1,33 @@
+g01  [happy] Das ist der Buchstabe G!
+g02  [happy] Hallo, G!
+g03  [happy] Eine Giraffe!
+g04  [happy] Giraffe fängt mit G an!
+g05  [warm] Hallo, kleine Giraffe!
+g06  [happy] Die Giraffe will hüpfen.
+g07  [warm] Zu zweit macht das mehr Spaß.
+g08  [playful] Lieber Malstift, malst du einen Freund?
+g09  [curious] Was sagst du, kleine Giraffe?
+g10  [curious] Es soll mit G anfangen?
+g11  [surprised] Oh! Eine Katze!
+g12  [playful] Die Katze will aber nicht hüpfen!
+g13  [playful] Katze fängt nicht mit G an.
+g14  [warm] Tschüss, liebe Katze!
+g15  [playful] Einen Freund mit G, bitte!
+g16  [happy] Ein Grashüpfer!
+g17  [happy] Grashüpfer fängt auch mit G an!
+g18  [warm] Hallo, kleiner Grashüpfer!
+g19  [happy] Der Grashüpfer hüpft, und die Giraffe hüpft mit!
+g20  [playful] Hopp, hopp, hopp!
+g21  [warm] Puh, ist das warm! Malst du was Kühles, lieber Malstift?
+g22  [happy] Eine Gurke!
+g23  [happy] Gurke fängt auch mit G an!
+g24  [playful] Knack! Die Giraffe beißt ab.
+g25  [happy] Und jetzt der Grashüpfer!
+g26  [happy] Mmm, schön frisch!
+g27  [curious] Wo ist die Giraffe?
+g28  [happy] Da ist sie!
+g29  [laughs] Haha! Der Malstift hat die Katze fallen lassen!
+g30  [curious] Was fängt nicht mit G an?
+g31  [warm] Giraffe, Grashüpfer, Gurke.
+g32  [happy] Alle drei fangen mit G an!
+g33  [happy] Tanz, kleine Giraffe, tanz!

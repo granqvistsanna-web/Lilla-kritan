@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinoland 7 – Dinon hittar ett bo (stillbildsprov: ägget i knät)</title>
+<!-- Stillbildsprov till granskning-a.md, scen 8–10: rosa dinon sitter med ägget i knät. film.js läses som den är, och kna-prov.js byter bara ut scenerna.
+     Från repots rot: bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/dinon-och-flygdinon 0 1 2 3 4 --sida kna-prov.html     → stills/kna-prov/ -->
+<script>
+Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json', 'kna-prov.js'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, prov]) => {
+  if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  const KROK = '  // ================= En bildruta ================='; if (!kod.includes(KROK)) throw new Error('kroken saknas i film.js');
+  for (const [fr, ti] of [["n_('agg', 0.27)", "n_('agg', 0.36)"], ["n_('bz', 0.5)", "n_('bz', 0.55)"]]) { if (!kod.includes(fr) && !kod.includes(ti)) throw new Error('hittar inte ' + fr); kod = kod.replaceAll(fr, ti); }   // större ägg (Sanna 25/12: "bigger eggs"): 72 cm i stället för 54
+  kod = kod.replace(KROK, () => prov + '\n' + KROK);
+  document.open(); document.write(html.replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+});
+</script>

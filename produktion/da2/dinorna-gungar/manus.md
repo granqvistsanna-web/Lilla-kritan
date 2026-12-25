@@ -69,11 +69,11 @@ Räkningen är invävd: varje sten räknas en gång, när den har landat, och de
 | 2:43 | Trollsländan kommer in, flyger längs stocken och hovrar. Hon guppar upp och ner i takt med gungan. Gunget lugnar sig till vågrätt medan dinorna tittar på henne | **"Trollsländan vill också gunga."** |
 | 2:49 | Stocken har legat helt stilla i en sekund. Trollsländan landar på lilla dinons huvud. En halv sekund är det stilla. Sedan åker lilla dinons ände ner med en duns, och rosa dinon åker upp. Närbild: rosa dinon med stora ögon | **"Oj! Rosa dinon åkte högst upp!"** |
 | 2:56 | Halvnära: trollsländan sitter på lilla dinons huvud och blinkar, som om ingenting har hänt | **"Det vägde precis lika. Då räcker det med en liten trollslända!"** |
-| 3:02 | Hon lyfter, stocken går tillbaka till vågrätt. Hon flyger över, hovrar en sekund så att barnet hinner se vart hon är på väg, och landar på rosa dinons nos. Stilla … duns: nu åker lilla dinon upp. Den här gången skrattar hon där uppe och vickar på tårna | **"Och nu sitter lilla dinon högst upp!"** |
+| 3:02 | Hon lyfter, stocken går tillbaka till vågrätt. Hon flyger över, hovrar en sekund så att barnet hinner se vart hon är på väg, och landar på rosa dinons huvud. Stilla … duns: nu åker lilla dinon upp. Den här gången skrattar hon där uppe och vickar på tårna | **"Och nu sitter lilla dinon högst upp!"** |
 | 3:10 | Trollsländan lyfter igen, stocken blir vågrät. Hon hovrar åt ena hållet, åt det andra, och sedan precis över mitten. 3 s paus där barnet hinner peka | **"Var ska trollsländan sitta?"** |
 | 3:17 | Hon landar mitt på stocken, rakt ovanför stenen. Alla tre håller andan. Stocken ligger still | **"Mitt på! Då tippar gungan inte."** |
 | 3:21 | Gunget är i gång igen, samma takt som förut, med trollsländan i mitten | **"Nu får alla tre gunga!"** |
-| 3:26 | Klipp: stocken ligger still. Trollsländan lyfter och svävar mot rosa dinons nos. Rosa dinon kniper ihop ögonen och väntar på dunsen … men trollsländan vänder i luften och sätter sig på lilla dinons huvud. Duns! Rosa dinon åker högst upp och öppnar ögonen, jätteförvånad. Alla skrattar | **"Haha! Trollsländan gjorde det igen!"** |
+| 3:26 | Klipp: stocken ligger still. Trollsländan lyfter och svävar mot rosa dinons huvud. Rosa dinon kniper ihop ögonen och väntar på dunsen … men trollsländan vänder i luften och sätter sig på lilla dinons huvud. Duns! Rosa dinon åker högst upp och öppnar ögonen, jätteförvånad. Alla skrattar | **"Haha! Trollsländan gjorde det igen!"** |
 | 3:34 | Klipp: stocken är vågrät igen, och trollsländan sitter i mitten. Dinorna vinkar med huvudet och svansen. Kritringen sluts om dem, och trollsländan i mitten blinkar sist av alla. Svart, kortet | **"Hej då, rosa dinon! Hej då, lilla dinon! Hej då, trollsländan!"** |
 
 ## Malins repliker (till `rost.txt` när de är godkända)
@@ -127,7 +127,7 @@ Räknat ur måtten i avsnitt 1 (rosa dinon 0,72 × 1,56 × 1,90 m). Lilla dinons
 | Trappsteget | en låg sten, 0,3 m, 1,3 m till **höger** om mitten, i gräset på vår sida, helt fri från stocken och den runda stenen |
 | Rosa dinon | 2,5 m till vänster om mitten, står på fyra ben i akt 1, sitter från 1:01 (ändrat 24/12, posen ur avsnitt 6), vänd mot mitten |
 | Lilla dinon | 2,6 m till höger, sitter, vänd mot mitten |
-| Trollsländan | på lilla dinons huvud, på rosa dinons nos, eller mitt på stocken |
+| Trollsländan | på lilla dinons huvud, på rosa dinons huvud, eller mitt på stocken |
 | Bilden | hela gungan från sidan i ögonhöjd, **ca 4,6 m hög bild** (8,2 m bred), så att hela stocken får plats. Rosa dinon blir ca en tredjedel av bildhöjden. Ansiktena blir små där, så varje känsla får en närmare bild |
 | Huvudena | vridna **14–38° mot kameran**, så att ansiktena syns. I ren profil syns de knappt |
 
@@ -170,7 +170,7 @@ Sannas ord 24/12: *"make sure they are engaging and fun yet clear and make sense
 
 1. **0:41, den flygande frukten.** Rosa dinon landar, frukten far i en hög båge över hela gungan och rakt in i hennes mun.
 2. **1:14, pluffet.** Lilla dinon blåser upp sig för att bli tung, håller andan … och all luft går ur.
-3. **3:26, trollsländan luras.** Rosa dinon kniper ihop ögonen och är beredd på att få henne på nosen. Men hon sätter sig på lilla dinons huvud, och rosa dinon åker upp i stället för ner.
+3. **3:26, trollsländan luras.** Rosa dinon kniper ihop ögonen och är beredd på att få henne på huvudet. Men hon sätter sig på lilla dinons huvud, och rosa dinon åker upp i stället för ner.
 
 Dessutom kittlar det i magen när de gungar (2:28). Pipet kommer på vägen ner varje gång, med två sekunder emellan, så att barnet hinner vänta på nästa.
 
@@ -229,7 +229,7 @@ Det längsta avståndet mellan två sådana ställen är 16 s (3:10–3:26). Bar
 - **Frukten** ligger i gräset från början, så den kommer inte från ingenstans, och den sänker sin ände en aning, för den väger ju lite.
 - **Lilla dinon kommer från höger**, från den tomma sidan. Då är hon vänd åt rätt håll hela vägen.
 - **1:18 är två detaljbilder** på stora fötter och små tår. Förut stod samma helbild i 16 s.
-- **Trollsländan landar på lilla dinons huvud och rosa dinons nos**, inte bakom svansen och på en ryggtagg. Där syns hon, och det syns vem som blir tyngre.
+- **Trollsländan landar på lilla dinons huvud och rosa dinons huvud**, inte bakom svansen och på en ryggtagg. Där syns hon, och det syns vem som blir tyngre.
 - **Sista skrattet har en ny vändning:** rosa dinon är beredd och blir lurad. Förut var det samma sak en tredje gång.
 - **Gunget är långsammare och större.** Med litet utslag i 1 Hz rörde sig belöningen mindre än dunsarna i akt 1.
 - **Slutbilden** har trollsländan i mitten, så att alla tre är kvar på gungan när ringen sluts.
@@ -293,7 +293,7 @@ Ja, med ändringarna i det här manuset. A = finns redan, B = litet nytt, C = st
 | 1:45 | B | Blomman lutas runt sin fot |
 | 2:22–2:43, 3:21 | var C, nu B | Gunget: stel vridning av hela gruppen, liten knäböj hos rosa dinon längst ner |
 | 2:43, 3:10 | B | Nya flygbanor för trollsländan |
-| 2:49, 3:02 | B | Landning på lilla dinons huvud och rosa dinons nos finns i avsnitt 2. Nytt: att följa med när det tippar |
+| 2:49, 3:02 | B | Landning på lilla dinons huvud och rosa dinons huvud finns i avsnitt 2. Nytt: att följa med när det tippar |
 | 3:17 | B | Landar på stilla stock |
 | 3:26 | B | En flygbana med en vändning, och knipande ögon hos rosa dinon |
 
@@ -301,7 +301,7 @@ Ja, med ändringarna i det här manuset. A = finns redan, B = litet nytt, C = st
 
 1. **Mät lilla dinons rigg.** Hennes gränser för hals, höft och knä är inte uppmätta. Det görs först.
 2. **Stillbild:** lilla dinon sittande på stocken, vågrätt och i båda ytterlägena. **Gjort 24/12** med 1,0 m bred stock och 4,6 m hög bild (`prov.html`, `gung-prov.js`, bilderna i `stills/prov/`). Sittposen är godkänd av Sanna 24/12.
-3. **Stillbild:** trollsländan på lilla dinons huvud och på rosa dinons nos i ytterlägena, i helbild. Syns hon?
+3. **Stillbild:** trollsländan på lilla dinons huvud och på rosa dinons huvud i ytterlägena, i helbild. Syns hon?
 4. **Stillbild:** detaljbilderna på fötterna (1:18).
 5. **Rörelseprov:** hoppet 0,63 m upp, med klippet på toppen.
 6. **Rörelseprov:** gunget i 0,5 Hz med ±6,5° och i 1 Hz med ±4°, 8 s av varje.
@@ -375,6 +375,6 @@ A single chunky block-shaped stone, slightly wider than it is high, with a flat 
 
 - **Gungets takt:** 0,5 Hz. I filmen når änden gräset i varje vändning (±7,4°). Proven gjordes med ±6,5°, och båda takterna är provade i rörelse (`prov/`). I 1 Hz ryms bara ±4°, och då syns gunget knappt i helbilden.
 - **Bilderna** är gjorda i ElevenLabs: rund sten, viktsten, blomma, bark och trä. Buskarna är avsnitt 3:s.
-- **Ny närbild:** trollsländan på rosa dinons nos, innan gungan tippar åt hennes håll.
+- **Ny närbild:** trollsländan på rosa dinons huvud, innan gungan tippar åt hennes håll.
 - **Stenarna** är 0,4 m höga och ligger 1,66, 1,14 och 0,62 m från mitten.
 - **Lilla dinons gränser** är mätta och står i README.

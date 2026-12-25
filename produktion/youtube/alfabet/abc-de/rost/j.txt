@@ -1,0 +1,33 @@
+j01  [happy] Das ist der Buchstabe J!
+j02  [happy] Hallo, J!
+j03  [happy] Ein Junge!
+j04  [happy] Junge fängt mit J an!
+j05  [warm] Hallo, kleiner Junge!
+j06  [surprised] Brrr! Dem Jungen ist kalt!
+j07  [warm] Er braucht was Warmes zum Anziehen.
+j08  [playful] Lieber Malstift, malst du was Warmes?
+j09  [curious] Was sagst du, kleiner Junge?
+j10  [curious] Es soll mit J anfangen?
+j11  [surprised] Oh! Ein Eis!
+j12  [playful] Eis ist doch kalt!
+j13  [playful] Eis fängt nicht mit J an.
+j14  [warm] Tschüss, Eis!
+j15  [playful] Was Warmes mit J, bitte!
+j16  [happy] Eine Jacke!
+j17  [happy] Jacke fängt auch mit J an!
+j18  [playful] Jacke an!
+j19  [warm] Ah, schön warm!
+j20  [playful] Hopp, hopp, hopp!
+j21  [warm] Jetzt hat der Junge Hunger. Malst du was Leckeres, lieber Malstift?
+j22  [happy] Ein Joghurt!
+j23  [happy] Joghurt fängt auch mit J an!
+j24  [happy] Mmm, lecker!
+j25  [playful] Noch ein Löffel!
+j26  [happy] Alles aufgegessen!
+j27  [curious] Wo ist der Junge?
+j28  [happy] Da ist er!
+j29  [laughs] Haha! Der Malstift hat das Eis fallen lassen!
+j30  [curious] Was fängt nicht mit J an?
+j31  [warm] Junge, Jacke, Joghurt.
+j32  [happy] Alle drei fangen mit J an!
+j33  [happy] Tanz, kleiner Junge, tanz!

@@ -1,0 +1,33 @@
+u01  [happy] Das ist der Buchstabe U!
+u02  [happy] Hallo, U!
+u03  [happy] Ein Uhu!
+u04  [happy] Uhu fängt mit U an!
+u05  [warm] Hallo, kleiner Uhu!
+u06  [happy] Der Uhu backt Brötchen.
+u07  [curious] Sind sie schon fertig?
+u08  [playful] Lieber Malstift, malst du was, das klingelt?
+u09  [curious] Was sagst du, kleiner Uhu?
+u10  [curious] Es soll mit U anfangen?
+u11  [surprised] Oh! Eine Sonne!
+u12  [playful] Die Sonne klingelt doch nicht!
+u13  [playful] Sonne fängt nicht mit U an.
+u14  [warm] Tschüss, Sonne!
+u15  [playful] Was mit U, das klingelt, bitte!
+u16  [happy] Eine Uhr!
+u17  [happy] Uhr fängt auch mit U an!
+u18  [playful] Tick, tack, tick, tack!
+u19  [happy] Kling! Die Brötchen sind fertig!
+u20  [warm] Mmm, wie das duftet!
+u21  [curious] Schau mal, da oben! Was kommt denn da?
+u22  [happy] Ein Ufo!
+u23  [happy] Ufo fängt auch mit U an!
+u24  [surprised] Das Ufo landet!
+u25  [warm] Bitte schön, ein Brötchen für das Ufo!
+u26  [happy] Mampf, mampf! Lecker!
+u27  [curious] Wo ist der Uhu?
+u28  [happy] Da ist er!
+u29  [laughs] Haha! Der Malstift hat die Sonne fallen lassen!
+u30  [curious] Was fängt nicht mit U an?
+u31  [warm] Uhu, Uhr, Ufo.
+u32  [happy] Alle drei fangen mit U an!
+u33  [happy] Tanz, kleiner Uhu, tanz!

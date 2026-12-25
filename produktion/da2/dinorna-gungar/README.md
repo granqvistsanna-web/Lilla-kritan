@@ -206,6 +206,20 @@ Från repots rot. `dinorna-gungar-snabb.mp4` är filmen med den gamla platsen.
 
 **Inte kontrollerat:** hela filmen är inte renderad eller sedd i 1920 × 1080, bara stillbilder. Ingen har sett den uppspelad med ljud efter rättningarna.
 
+## Sannas sex punkter 25/12
+
+| Tid | Sanna | Ändrat |
+|---|---|---|
+| Hela | "polish light and filter" | Varmt ljus uppifrån vänster och en svag sval skugga i kanten i stället för den bruna vinjetten. Tunt dis mellan klippan och gungan, gräsgröna skuggor och lite mer färg. `&ljus4=0` visar det gamla ljuset |
+| 0:35 | "make fruit red and look more like frut" | Röda bär med stjälk och blad (`bilder/frukt.png`, Flow, 0 krediter, `jobb-frukt.json` + `frukt.py`). Juicen är också röd |
+| 1:44, 2:11 | "raise mouth a bit" | Munnen flyttad mot nosen på båda dinorna, i hela filmen (`lyft()`: rosa 0,24, lilla 0,42) |
+| 2:36 | "sit on head instead of nose" | Trollsländan sitter på rosa dinons huvud (`RKRONA`, `PLATS.rosa`), i egen närbild |
+| 3:02 | "polish animations and look for improvements" | Trollsländan smyger närmare i två ryck, rosa dinon hukar sig och kniper med ögonen (> i stället för en båge), tittar efter den när den byter till lilla dinon. Den långa stilla väntan är borta och skrattet är lugnare |
+
+Det bortre ögat på rosa dinon syns nu helt eller inte alls när `smal` är på (förut en grå fläck vid 2:41 och 3:06).
+
+**Kontroll 25/12:** `dinorna-gungar-dalen.mp4` (06:39) är filmen med de sex punkterna, `-forra.mp4` är den Sanna kommenterade. Samma längd (206,1 s) och −14,4 LUFS. Ljudet är oförändrat utom vingarna 181–182,5 s, som följer den nya flygvägen. `qa-film.sh` flaggar bara svart runt prenumerera-kortet. Inga glidande fötter i bild, ingen står still i 3 s. Inte sedd i 1920 × 1080.
+
 ## Lilla dinons gränser (mätta 24/12)
 
 | Led | Går bra | Här slutar det |

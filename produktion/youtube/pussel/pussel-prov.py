@@ -102,13 +102,14 @@ FRAGOR_TAGNA.update({'pussel-zima-2': {'vad-blir-det-1'}})
 RESA = [f'pussel-resa-{n}' for n in range(1, 7)]
 OPPNA.update(zip(RESA, [[x] for x in ('ska-vi-lagga', 'jul-oppna-2', 'nytt-pussel-1', 'jul-oppna-4', 'jul-oppna-5', 'jul-oppna-8')]))
 FRAGOR_TAGNA.update({f: {f'vad-blir-det-{n}' for n in range(1, i + 1)} for i, f in enumerate(RESA)})
+SVARARE = ('pussel-svarare-prov', 'pussel-svarare-prov-12')       # prov 2026-12-25: ladan i 16 bitar med fina snitt och det raskare tempot (snabb), mix 9:s inställningar
 # tider (s)
 IN, VISA, LAGG, MELLAN = 0.8, 1.3, 0.8, 0.8      # lugnare: biten visas längre, längre paus mellan bitarna
 FRAGA = 4.0                             # tyst gissningspaus efter frågan
 TAKTER = {'dar': [0, 2, 4]}             # efter vilka bitar Malin säger "Där!"/"Den passar!"
 UTAN_DEN_PASSAR = {'pussel-vanliga', 'pussel-mix-5', 'pussel-mix-5b'}    # Sanna 2026-11-18: bara "Där!" efter bit 1, inget "Den passar!" efter bit 3
 TYST_FORSTA = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: filmens allra första bit får ingen kommentar
-TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75, 'pussel-abc-e-h': 0.75, 'pussel-mix-9': 0.75, 'pussel-mix-9b': 0.75, **{f: 0.75 for f in BAUERNHOF}, **{f: 0.75 for f in RESA}, 'pussel-zima-1': 0.75, 'pussel-zima-2': 0.75}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
+TEMPO = {'pussel-jul': 0.88, 'pussel-lucka-13': 0.88, 'pussel-lucka-10': 0.88, 'pussel-mix-6': 0.75, 'pussel-mix-6b': 0.75, 'pussel-abc-mix': 0.75, 'pussel-abc-e-h': 0.75, 'pussel-mix-9': 0.75, 'pussel-mix-9b': 0.75, **{f: 0.75 for f in BAUERNHOF}, **{f: 0.75 for f in RESA}, 'pussel-zima-1': 0.75, 'pussel-zima-2': 0.75, **{f: 0.75 for f in SVARARE}}           # Sanna 2026-11-18: julfilmen lite raskare (bitarnas rörelser och pauserna, inte gissningspausen)
 K = 1.0                                 # sätts i main
 TYSTA_BITAR = {'pussel-jul', 'pussel-lucka-13', 'pussel-lucka-10'}            # Sanna 2026-11-18: bit 1–2 tysta (svåra att se), bit 3–4 kommenteras när de ligger, bit 5 i närbild; inget "Där!"/"Den passar!"
 LIGG_KOMMENTAR = False                  # sätts i main
@@ -117,10 +118,10 @@ FORSTA_TYST = False                     # sätts i main
 BIT_PA_JA = {'pussel-lucka-13', 'pussel-lucka-10'}         # QA 26/11 (J05): första biten kommer in på "Ja!" i stället för efter repliken (ingen tom bricka)
 JA = {'jul-oppna-1': 1.83, 'jul-oppna-2': 1.22, 'jul-oppna-4': 1.21, 'jul-oppna-10': 1.27}   # s in i röstfilen där "Ja!" börjar (silencedetect −35 dB)
 ANDAS_FILMER = {'pussel-lucka-10', 'pussel-lucka-13'}      # QA 27/11 (J10), lucka 13 QA 9/12 (julmixen): hela bilden andas svagt (1,000–1,010 på 4 s), så att den aldrig står helt still i gissningspauserna
-UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
-UTAN_BOKSTAV = {'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA}             # mix 9 (bondgården): fåret och hönan utan ABC-mixens bokstavsmärke
-UTAN_HEJDA = {'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
-VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
+UTAN_DAR = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA, *SVARARE}            # Sanna 2026-12-02 (mix 7): för många ord, inget "Där!"/"Den passar!" i de nya pusslen; TEMPO 0,75 = lite raskare
+UTAN_BOKSTAV = {'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA, *SVARARE}             # mix 9 (bondgården): fåret och hönan utan ABC-mixens bokstavsmärke
+UTAN_HEJDA = {'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA, *SVARARE}                # ABC-mixen fortsätter med alfabetssången: inget hej då sist (2026-12-08)
+VAGGA_FILMER = {'pussel-mix-6', 'pussel-mix-6b', 'pussel-abc-mix', 'pussel-abc-e-h', 'pussel-mix-9', 'pussel-mix-9b', *BAUERNHOF, 'pussel-zima-1', 'pussel-zima-2', *RESA, *SVARARE}      # Sanna 1/12: brickan vaggar svagt (±0,5°, 3 s) i gissapausen, så att bilden aldrig står still
 NAMN = ''                               # sätts i main
 
 
@@ -176,18 +177,29 @@ def replik(rid):
 
 def rutnat(w, h, snitt):
     """Svåra pussel (Sanna 2026-12-13, mix 9): rutnät med fler bitar, 0 överst till vänster, radvis. snitt: x och y = de inre snitten.
-    agare: {(a, b): a eller b} = vem knoppen mellan bit a och b hör till, annars varannan."""
+    agare: {(a, b): a eller b} = vem knoppen mellan bit a och b hör till, annars varannan.
+    fin (ett frö, 2026-12-25, svårare pussel med 12–16 bitar): vågiga skarvar, och varje knopp får egen plats, storlek (efter bitens
+    minsta sida) och ägare. Knopparna flyttas runt som en vindsnurra (åt vartannat håll i varannan bit), så två knoppar aldrig möts
+    i samma hörn. Utan fin blir snitten exakt som förr."""
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    fin = snitt.get('fin'); rng = np.random.default_rng(fin)
+    if fin:
+        f1, f2 = rng.uniform(0, 6.28, 2)
+        xx, yy = xx + h * 0.012 * np.sin(yy / h * 8 + f1), yy + h * 0.012 * np.sin(xx / h * 8 + f2)
     X, Y = [0, *[v * w for v in snitt['x']], w], [0, *[v * h for v in snitt['y']], h]
     nx, ny = len(X) - 1, len(Y) - 1
     lab = sum((xx >= v).astype(int) for v in X[1:-1]) + nx * sum((yy >= v).astype(int) for v in Y[1:-1])
-    r = h * 0.058
     for j in range(ny):
         for i in range(nx):
-            a = j * nx + i
+            a = j * nx + i; cw, ch = X[i + 1] - X[i], Y[j + 1] - Y[j]; jamn = (i + j) % 2 == 0
             for b, cx, cy, dx, dy in ([(a + 1, X[i + 1], Y[j] + (Y[j + 1] - Y[j]) * (0.42 if i % 2 else 0.58), 1, 0)] if i < nx - 1 else []) + \
                                      ([(a + nx, (X[i] + X[i + 1]) / 2, Y[j + 1], 0, 1)] if j < ny - 1 else []):
-                ag = snitt.get('agare', {}).get((a, b), a if (i + j) % 2 == 0 else b)
+                r, vem = h * 0.058, jamn
+                if fin:
+                    d, stor, vem = rng.uniform(0.05, 0.12), rng.uniform(0.88, 1.08), rng.random() < 0.5
+                    if dx: cy, r = Y[j] + ch * (0.5 - d if jamn else 0.5 + d), 0.17 * stor * min(cw, ch, X[i + 2] - X[i + 1])
+                    else:  cx, r = X[i] + cw * (0.5 + d if jamn else 0.5 - d), 0.17 * stor * min(cw, ch, Y[j + 2] - Y[j + 1])
+                ag = snitt.get('agare', {}).get((a, b), a if vem else b)
                 if ag == b: dx, dy = -dx, -dy
                 hx, hy = cx + dx * r * 1.15, cy + dy * r * 1.15
                 u, v = ((xx - cx) * dx, yy - cy) if dx else ((yy - cy) * dy, xx - cx)
@@ -571,23 +583,30 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
     t = 0.4
     oppna = OPPNA_LISTA[k] if OPPNA_LISTA else ('ska-vi-lagga' if forsta else tagn.ta('nytt-pussel'))
     d0 = sag(oppna, t)
-    t += JA[oppna] if NAMN in BIT_PA_JA and oppna in JA else d0 + 0.9 * K
+    snabb = p.get('snabb')     # svårare pussel (2026-12-25): lite raskare från början, kort närbild i mitten, och efter frågan flyger de tysta bitarna rakt i, tätt efter varandra
+    t += JA[oppna] if NAMN in BIT_PA_JA and oppna in JA else d0 + (0.5 if snabb else 0.9 * K)
     plan = []
     SIST = len(p['ordning']) - 1; FRAGA_EFTER = 2 if SIST == 4 else SIST // 2      # svåra pussel (9 bitar): frågan efter den femte
+    if snabb: FRAGA_EFTER = (SIST + 1) * 9 // 16 - 1                                # 16 bitar: efter den nionde, 12: efter den sjätte
     for n, (i, rid) in enumerate(p['ordning']):
         sida = -1 if n % 2 == 0 else 1
-        fram = t + IN
+        in_, lagg_, mellan = IN, LAGG, MELLAN
+        if snabb:       # (in, närbild för en tyst bit, luft efter ledtråden, lägg, paus); rakt i = ingen närbild, nästa bit startar 0,55 s efter denna
+            in_, visa0, luft, lagg_, mellan = (0.6, 0, 0.6, 0.6, 0) if n == SIST else (0.55, 0.8, 0.5, 0.55, 0.5) if n < 4 else \
+                (0.5, 0.45, 0.4, 0.5, 0.35) if n <= FRAGA_EFTER or rid else (0.7, 0, 0, 0, 0.3 if n == SIST - 1 else -0.15)
+        fram = t + in_
         if forsta and n == 0 and FORSTA_TYST: rid = None
         ligg = None
         if LIGG_KOMMENTAR and n < 4:                    # tyst i närbild; bit 3–4 sägs när biten har landat (alla fyra i LIGG_ALLA)
             ligg, rid = (rid if n >= 2 or NAMN in LIGG_ALLA else None), None
         fil, d, _ = replik(rid) if rid else (None, 0, '')
         visa = max(VISA, 0.2 + d + (0.7 * K if NAMN in UTAN_DAR else 0.7))   # 2/12: nya pusslen kortare luft efter ledtråden
-        land = fram + visa + LAGG
-        plan.append(dict(i=i, t=t, sida=sida, visa=visa))
+        if snabb: visa = 0.2 + d + luft if rid else visa0
+        land = fram + visa + lagg_
+        plan.append({'i': i, 't': t, 'sida': sida, 'visa': visa, 'in': in_, 'lagg': lagg_})
         sag(rid, fram + 0.2)
-        ljud.append((E + f'swoosh/swoosh-{(k + n) % 4 + 1}.m4a', T0 + t, 0.2))
-        ljud.append((E + f'hopp-mjuk/hopp-mjuk-{n % 6 + 1}.m4a', T0 + fram + visa, 0.25))
+        ljud.append((E + f'swoosh/swoosh-{(k + n) % 4 + 1}.m4a', T0 + t, 0.2 if lagg_ else 0.12))
+        if lagg_: ljud.append((E + f'hopp-mjuk/hopp-mjuk-{n % 6 + 1}.m4a', T0 + fram + visa, 0.25))
         ljud.append((E + f'knack/knack-{n % 3 + 1}.m4a', T0 + land - 0.01, 0.55))
         if n == SIST:
             ljud.append((E + 'ding/ding-1.m4a', T0 + land + 0.05, 0.4))
@@ -598,10 +617,10 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
             d2 = sag(tagn.ta('dar', 'den-passar') if n == 0 else tagn.ta('den-passar', 'dar'), t + 0.45)
             t += 0.45 + d2 + 0.7
         else:
-            t += MELLAN
+            t += mellan
         if n == FRAGA_EFTER:
             vagga0 = land + 0.2
-            t += sag(tagn.ta('vad-blir-det'), t + 0.1) + 0.1 + FRAGA
+            t += sag(tagn.ta('vad-blir-det'), t + 0.1) + 0.1 + (3.5 if snabb else FRAGA)     # 3,5 s i de svårare: förslag, inte bestämt av Sanna
             vagga1 = t
     klar = t + 0.2
     ljud.append((E + f'glitter/glitter-{k % 4 + 1}.m4a', T0 + klar, 0.35))
@@ -644,35 +663,39 @@ def rendera(p, rd, f0, ljud, tagn, forsta, sista):
             ram.alpha_composite(m, (MARKE_XY[0] - m.width // 2, MARKE_XY[1] - m.height // 2))
         q = tt - klar
         if q < 0:
-            flyg = None
+            flyg = []
             for pl in plan:
                 b = bitar[pl['i']]
                 u = tt - pl['t']
                 if u <= 0: continue
                 malx = ox + b['pos'][0] + b['topp'].width / 2
                 maly = oy + b['pos'][1] + b['topp'].height / 2
-                if u >= IN + pl['visa'] + LAGG:
+                IN_, LAGG_ = pl['in'], pl['lagg']
+                if u >= IN_ + pl['visa'] + LAGG_:
                     spr, _ = b['sprite_ligg']
-                    v = u - (IN + pl['visa'] + LAGG)
+                    v = u - (IN_ + pl['visa'] + LAGG_)
                     s = 1 + 0.035 * math.sin(math.pi * v / 0.22) if v < 0.22 else 1
                     lagg(ram, skugga(spr, 0), malx + 2 * S, maly + 3 * S, s)
                     lagg(ram, spr, malx, maly, s)
                 else:
-                    flyg = (b, pl, u, malx, maly)
-            if flyg:
-                b, pl, u, malx, maly = flyg
+                    flyg.append((b, pl, u, malx, maly))
+            for b, pl, u, malx, maly in flyg:
+                IN_, LAGG_ = pl['in'], pl['lagg']
                 spr, _ = b['sprite_lyft']
                 visx, visy = W / 2, MITT[1] - 10 * S
                 fx = W / 2 + pl['sida'] * (W / 2 + 300 * S)
-                if u < IN:
-                    e = ease(u / IN); x = fx + (visx - fx) * e; y = visy - math.sin(math.pi * e) * 30 * S
+                if not LAGG_:                              # rakt i: från sidan i en båge ner i hålet
+                    e = easeio(u / IN_); x = fx + (malx - fx) * e; y = visy + (maly - visy) * e - math.sin(math.pi * e) * 60 * S
+                    s, lyft, vr = 1.35 - 0.35 * e, 1 - e, pl['sida'] * -10 * (1 - e)
+                elif u < IN_:
+                    e = ease(u / IN_); x = fx + (visx - fx) * e; y = visy - math.sin(math.pi * e) * 30 * S
                     s, lyft, vr = 1.35, 1, pl['sida'] * -10 * (1 - e)
-                elif u < IN + pl['visa']:
-                    v = (u - IN) / pl['visa']
+                elif u < IN_ + pl['visa']:
+                    v = (u - IN_) / pl['visa']
                     x, y = visx, visy + math.sin(v * math.pi * 2) * 4 * S
                     s, lyft, vr = 1.35, 1, math.sin(v * math.pi * 2) * 3
                 else:
-                    e = easeio((u - IN - pl['visa']) / LAGG)
+                    e = easeio((u - IN_ - pl['visa']) / LAGG_)
                     x = visx + (malx - visx) * e; y = visy + (maly - visy) * e - math.sin(math.pi * e) * 60 * S
                     s, lyft, vr = 1.35 - 0.35 * e, 1 - e, 0
                 lagg(ram, skugga(spr, lyft), x + S * (10 + 26 * lyft), y + S * (14 + 34 * lyft), s, vr)
@@ -758,7 +781,7 @@ def remsa(p):
 
 if __name__ == '__main__':
     import shutil
-    a = [x for x in sys.argv[1:] if x not in ('--hd', '--en', '--pl', '--de')]
+    a = [x for x in sys.argv[1:] if x not in ('--hd', '--en', '--pl', '--de', '--rust')]
     tider = '--tider' in a; a = [x for x in a if x != '--tider']     # --tider: räkna bara tiderna och kolla Malins repliker (verktyg/qa-scen.py)
     if '--rost' in a:
         skriv_rost(); sys.exit()
@@ -785,6 +808,8 @@ if __name__ == '__main__':
         fel = [f'{a[2]} ({a[0]:.1f}s) slutar {a[0] + a[1] - b[0]:.2f}s inne i {b[2]}' for a, b in zip(rost, rost[1:]) if a[0] + a[1] > b[0] + 0.02]
         fel += [f'{n} ({t:.1f}s) går förbi filmens slut' for t, d, n in rost if t + d > f0 / FPS + 0.02]
         print(f'{len(rost)} repliker, {f0 / FPS:.0f}s', '; '.join(fel)); sys.exit()
+    if '--rust' in sys.argv:                          # snabba motorn (2026-12-25): exportera.py spelar in rutorna, fframes/ renderar <namn>-rust.mp4
+        import exportera; exportera.rendera_i_rust(globals(), namn, val, namn + (SPR and '-' + SPR) + ('-hd' if S != 1 else '')); sys.exit()
     rd = os.path.join(UT, 'rutor-' + namn + (SPR and '-' + SPR)); os.makedirs(rd, exist_ok=True)
     for x in os.listdir(rd): os.remove(os.path.join(rd, x))
     ljud, f0, tagn = [], 0, Tagningar()

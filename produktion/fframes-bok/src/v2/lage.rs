@@ -88,6 +88,12 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     }
     const ARM: [&str; 2] = ["arm-l", "arm-r"];
     const ARM_KLAPP: [&str; 2] = ["arm-l-klapp", "arm-r-klapp"];
+    // gångens bakre arm framför kroppen: hela armen utan vit kant över manen (variant E, Sanna 2026-12-25, prov/gangarm/; JS-sidan har kvar
+    // den vita kanten). Saknar filmens media bilden ritas armen som förut.
+    let arm_fram = |i: usize| -> &'static str {
+        let (fil, namn) = [("arm-l-gang", "lage-arm-l-gang.png"), ("arm-r-gang", "lage-arm-r-gang.png")][i];
+        if p.gang > 0. && ctx.get_image(namn).is_some() { fil } else { ARM[i] }
+    };
 
     // benen: bakom kroppen eller framför (benFram)
     let ben_tr = [del(RIGG_BEN[0], p.ben[0], 0., sank + p.ben_y[0], [1., 1. + p.ben_s[0]]),
@@ -168,7 +174,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         </g>
         {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(true)}
-        {bild(ARM[0], arm_tr[0].clone(), arm_op[0][1])}{bild(ARM[1], arm_tr[1].clone(), arm_op[1][1])}
+        {bild(arm_fram(0), arm_tr[0].clone(), arm_op[0][1])}{bild(arm_fram(1), arm_tr[1].clone(), arm_op[1][1])}
         {bild(ARM_KLAPP[0], arm_tr[0].clone(), arm_op[0][2])}{bild(ARM_KLAPP[1], arm_tr[1].clone(), arm_op[1][2])}
         {gnistor(p.gnista, gx, gy, GNISTA)}
     </g>))

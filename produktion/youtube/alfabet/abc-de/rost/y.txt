@@ -1,0 +1,34 @@
+y01  [happy] Das ist der Buchstabe Y!
+y02  [happy] Hallo, Y!
+y03  [happy] Ein Leopard!
+y04  [warm] Hallo, kleiner Leopard!
+y05  [curious] Was macht der Leopard denn da?
+y06  [happy] Der Leopard macht Yoga!
+y07  [happy] Yoga fängt mit Y an!
+y08  [playful] Ganz hoch strecken!
+y09  [warm] Zu zweit macht Yoga mehr Spaß.
+y10  [playful] Lieber Malstift, malst du einen Freund?
+y11  [curious] Was sagst du, kleiner Leopard?
+y12  [curious] Es soll mit Y anfangen?
+y13  [surprised] Oh! Ein Eimer!
+y14  [playful] Ein Eimer macht doch kein Yoga!
+y15  [playful] Eimer fängt nicht mit Y an.
+y16  [warm] Tschüss, Eimer!
+y17  [playful] Einen Freund mit Y, bitte!
+y18  [happy] Ein Yak!
+y19  [happy] Yak fängt auch mit Y an!
+y20  [warm] Hallo, kleines Yak!
+y21  [happy] Das Yak streckt sich auch!
+y22  [playful] Lieber Malstift, malst du noch einen Freund mit Y?
+y23  [happy] Ein Yeti!
+y24  [happy] Yeti fängt auch mit Y an!
+y25  [warm] Hallo, kleiner Yeti!
+y26  [warm] Der Yeti ist ganz weich und weiß.
+y27  [happy] Jetzt machen alle drei Yoga!
+y28  [curious] Wo ist der Leopard?
+y29  [happy] Da ist er!
+y30  [laughs] Haha! Der Malstift hat den Eimer fallen lassen!
+y31  [curious] Was fängt nicht mit Y an?
+y32  [warm] Yoga, Yak, Yeti.
+y33  [happy] Alle drei fangen mit Y an!
+y34  [happy] Tanz, kleiner Leopard, tanz!

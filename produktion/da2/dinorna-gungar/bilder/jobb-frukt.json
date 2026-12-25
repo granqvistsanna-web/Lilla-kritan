@@ -1,0 +1,7 @@
+{
+ "not": "Google Flow (flow_generate, type image, model Nano Banana 2.1, 1:1, 0 krediter), 2026-12-25. Vald: v2. Friläggs av frukt.py.",
+ "frukt": {
+  "ref": ["produktion/da2/stenar-till-frukten/kritig/frukt/frukt-flow.jpg", "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg"],
+  "prompt": "One small bunch of fruit for a children's picture book, drawn in exactly the same wax crayon style as the two reference images: three big round ripe red berries like the red fruit in image 1, sitting close together, two at the bottom and one on top, each with one soft highlight and a slightly darker red crayon edge. From the middle, where they meet, one short thick curved brown stem goes up, and on the stem one big simple bright green leaf, in the same green as the leaves in image 2, leaning to the right. It must read at once as fresh fruit, even very small. Simple rounded shapes, strong warm red, soft crayon shading, thin crayon outline, very few details. The whole bunch in frame with space around it, on a plain pure white background. No ground, no cast shadow, no face, no animals, no text."
+ }
+}

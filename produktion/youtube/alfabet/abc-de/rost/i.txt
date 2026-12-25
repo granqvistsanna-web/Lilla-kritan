@@ -1,0 +1,32 @@
+i01  [happy] Das ist der Buchstabe I!
+i02  [happy] Hallo, I!
+i03  [happy] Ein Igel!
+i04  [happy] Igel fängt mit I an!
+i05  [warm] Hallo, kleiner Igel!
+i06  [warm] Der Igel will ein Häuschen bauen.
+i07  [curious] Aber wo denn?
+i08  [playful] Lieber Malstift, malst du einen Platz für das Häuschen?
+i09  [curious] Was sagst du, kleiner Igel?
+i10  [curious] Es soll mit I anfangen?
+i11  [surprised] Oh! Ein Töpfchen!
+i12  [playful] Auf dem Töpfchen kann man doch nicht bauen!
+i13  [playful] Töpfchen fängt nicht mit I an.
+i14  [warm] Tschüss, Töpfchen!
+i15  [playful] Einen Platz mit I, bitte!
+i16  [happy] Eine Insel!
+i17  [happy] Insel fängt auch mit I an!
+i18  [happy] Hopp! Der Igel springt auf die Insel.
+i19  [curious] Und das Häuschen? Malst du eins mit I, lieber Malstift?
+i20  [happy] Ein Iglu!
+i21  [happy] Iglu fängt auch mit I an!
+i22  [warm] Das ist ein Haus aus Schnee.
+i23  [playful] Schnell rein, kleiner Igel!
+i24  [curious] Wo ist der Igel denn?
+i25  [happy] Kuckuck! Da ist er!
+i26  [curious] Wo ist der Igel?
+i27  [happy] Da ist er!
+i28  [laughs] Haha! Der Malstift hat das Töpfchen fallen lassen!
+i29  [curious] Was fängt nicht mit I an?
+i30  [warm] Igel, Insel, Iglu.
+i31  [happy] Alle drei fangen mit I an!
+i32  [happy] Tanz, kleiner Igel, tanz!

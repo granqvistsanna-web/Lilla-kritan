@@ -48,9 +48,11 @@ fn sak_fri() -> [f64; 3] { [512., FOTTER, 0.] }
 
 /// Saken i handen (sakIn): 109:s äpple (tre tuggor) och spaden, 115:s ryggsäck, pensel och rullade pannkaka (tre tuggor)
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
-pub enum Sak { #[default] Ingen, Apple, Spade, Ryggsack, Pensel, Pannkaka }
+pub enum Sak { #[default] Ingen, Apple, Spade, Ryggsack, Pensel, Pannkaka,
+    /// en sak med egna tal, så att ett avsnitt kan ge älgen sina saker utan en ny variant här (Packa väskan)
+    Annan(&'static SakTal) }
 impl Sak {
-    fn tal(self) -> Option<&'static SakTal> { match self { Sak::Ingen => None, Sak::Apple => Some(&APPLE), Sak::Spade => Some(&SPADE), Sak::Ryggsack => Some(&RYGGSACK), Sak::Pensel => Some(&PENSEL), Sak::Pannkaka => Some(&PANNKAKA) } }
+    fn tal(self) -> Option<&'static SakTal> { match self { Sak::Ingen => None, Sak::Apple => Some(&APPLE), Sak::Spade => Some(&SPADE), Sak::Ryggsack => Some(&RYGGSACK), Sak::Pensel => Some(&PENSEL), Sak::Pannkaka => Some(&PANNKAKA), Sak::Annan(t) => Some(t) } }
 }
 /// Vad rita_del ritar: allt, figuren utan det som är framför kroppen, eller bara armarna och saken framför kroppen. Så kan scenen lägga
 /// något emellan (115: badkarets kant och filten).
@@ -107,9 +109,12 @@ const MUNRGB: [f64; 3] = [122., 42., 28.];
 const BORSTE: delar::Borste = delar::Borste { axel: 130., l: 125., lut: -20., langd: 1., bubb_dx: 0. };
 
 /// PROVSAKER i uttryck.html (folj 0 och v 0 för båda)
-struct SakTal { fil: &'static str, w: f64, h: f64, grepp: P2, grepp_fram: P2, fot: P2, skala: f64, kant: f64, mun: Option<P2>, bett: &'static [[f64; 3]],
+/// fil: bilden i media/ · grepp: där handen håller (grepp_fram: framför magen) · fot: punkten sak_fri pekar ut · skala: bildpx → riggpx
+/// kant: den inbakade vita kanten i bildpx · mun: punkten som går till munnen · bett: tuggorna [x, y, r]
+#[derive(Debug, PartialEq)]
+pub struct SakTal { pub fil: &'static str, pub w: f64, pub h: f64, pub grepp: P2, pub grepp_fram: P2, pub fot: P2, pub skala: f64, pub kant: f64, pub mun: Option<P2>, pub bett: &'static [[f64; 3]],
     /// så långt munnens punkt flyttas per tugga · handen ritas en gång till ovanpå saken när armen är bakom kroppen
-    mun_steg: P2, hand_over: bool }
+    pub mun_steg: P2, pub hand_over: bool }
 const APPLE: SakTal = SakTal { fil: "applet-rott-v3-tunn.png", w: 729., h: 836., grepp: (430., 330.), grepp_fram: (110., 600.), fot: (360., 805.), skala: 0.19,
     kant: 13., mun: Some((560., 330.)), bett: &[[690., 330., 165.], [660., 580., 165.], [364., 418., 700.]], mun_steg: (0., 0.), hand_over: false };   // tredje tuggan tar resten (alg.js)
 const SPADE: SakTal = SakTal { fil: "spade.png", w: 1024., h: 1371., grepp: (505., 200.), grepp_fram: (505., 200.), fot: (511., 1257.), skala: 0.36,
@@ -122,7 +127,7 @@ const PENSEL: SakTal = SakTal { fil: "pensel.png", w: 1244., h: 309., grepp: (60
 const PANNKAKA: SakTal = SakTal { fil: "pannkaka-rullad.png", w: 708., h: 246., grepp: (130., 140.), grepp_fram: (130., 140.), fot: (354., 235.), skala: 0.3,
     kant: 34., mun: Some((640., 120.)), bett: &[[740., 110., 150.], [590., 120., 165.], [300., 120., 460.]], mun_steg: (-130., 0.), hand_over: true };
 
-type P2 = (f64, f64);
+pub type P2 = (f64, f64);
 /// SVG:s matrix(a b c d e f). Sakens plats räknas genom armens, ansiktets och hela figurens transform, så allt är matriser.
 type M = [f64; 6];
 const EN: M = [1., 0., 0., 1., 0., 0.];

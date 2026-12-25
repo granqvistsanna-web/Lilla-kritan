@@ -152,6 +152,7 @@ Allt ligger i `produktion/youtube/pussel/`:
 | Fil | Vad |
 |---|---|
 | `pussel-prov.py` | motorn: ritar rutorna med Python (PIL) och lägger på ljudet med ffmpeg |
+| `exportera.py`, `fframes/` | snabba motorn i Rust, se nedan |
 | `pusseldata.py` | pusslen (snitt, ordning, repliker, svar, levande, ljud, extra) och vilka som går i vilken film (`FILMER`) |
 | `liv_extra.py` | ånga, granljus, blink och vink, ritat i kod |
 | `manus.md`, `rost.txt` | manus och inspelningslistan till ElevenLabs (`… pussel-prov.py --rost` skriver om `rost.txt`) |
@@ -162,6 +163,18 @@ Kommandon (från repots rot):
 - `… pussel-prov.py tomten`: **gör alltid ett prov på ett pussel först** (`pussel-test.mp4`, ca 4 min) innan hela filmerna renderas.
 - `… pussel-prov.py --remsa kon katten`: snabba remsor (`remsor/remsa-<namn>.png`) med snitten och de fem bitarna i ordning, utan film. Använd dem för att granska snitten.
 - Sluttiderna utan att rita: sätt `BARA_TID = True` och kör `rendera` för filmens pussel; `TIDER` får (namn, start, slut) för varje levande slut. Bra för att ta ut stillbilder ur filmen.
+
+### Snabba motorn (Rust, 2026-12-25)
+
+Lägg till `--rust`: samma film, renderad i fframes på grafikkortet. Den heter `<film>-rust.mp4` och skriver aldrig över Pythonfilmen.
+
+- `bash verktyg/rendera-plats.sh python3 produktion/youtube/pussel/pussel-prov.py pussel-svarare-prov --rust`. `--hd`, `--en`, `--de` och `--pl` fungerar som vanligt, och ett ensamt pusselnamn (`tomten`) blir `pussel-test-rust.mp4`.
+- **Tid:** ladan i 16 bitar (46,5 s film, 720p) tar 17 s i Rust mot 70 s i Python, på en upptagen dator (utan kötiden i `rendera-plats.sh`).
+- **Allt ändras i Python.** `exportera.py` kör motorn som vanligt men spelar in vad som ska ritas i varje bildruta. `fframes/src/main.rs` lägger bara ihop bilderna och mixar ljudet, så snitt, tider, rörelser och ljud finns på ett ställe. Nya rörelser i `levande` eller `liv_extra.py` kommer med av sig själva.
+- **Titta på enskilda rutor** efter en körning, från `produktion/youtube/pussel/fframes/`: `PUSSEL=export/pussel-svarare-prov ../../../../target-rust/release/pusslet frame 12s`. `export/` skrivs om vid varje körning och är inte i git.
+- **Skillnader mot Python:** det som rör sig ligger på delar av pixlar (upp till knappt 1 px från Python, som hoppar hela pixlar), och gnistorna har mjuka kanter. Ljudet är lika.
+
+`pussel-svarare-prov-12` är samma prov med ladan i 12 bitar.
 
 Musiken byggs per film som en exakt upprepad slinga (`musikbadd`), så takten glider aldrig.
 - **Short:** samma motor med 9:16-utsnitt, brickan högre upp och större.
@@ -178,6 +191,20 @@ Varje pussel i `pusseldata.py` (`NYA`; äpplet och bilen i `PUSSEL` i `pussel-pr
 - Valfritt: `extra` (`anga`, `lysa`, `vinka`, se *Levande*), `riktning=-1` för fordon som pekar åt vänster, `bredd` och `xfast` för breda bilder.
 
 Lägg snitten så här: titta på bilden med ett rutnät (10 %), dra skarvarna mellan ledtrådarna, och kontrollera sedan bitarna en och en i ordning (en rad med de fem bitarna) innan du renderar.
+
+## Svårare: 12 och 16 bitar (prov 2026-12-25)
+
+Sanna 2026-12-24: *"harder puzzles, more small pieces, more intricate but not too slow"*, och *"towards the end it can be faster, and start a bit faster"*. Provet är ladan igen, `ladugarden-12` (4×3) och `ladugarden-16` (4×4), och provfilmen `pussel-svarare-prov` (16 bitar, mix 9:s inställningar). Gamla pussel ritas exakt som förr.
+
+- **Fina snitt** (`fin=<frö>` i `snitt`, bara i rutnät med `x` och `y`): skarvarna är lite vågiga, och varje knopp får egen plats längs kanten, egen storlek (efter bitens minsta sida) och egen ägare. `agare` gäller som förut.
+- **Tätare beskuret** (`hojd=1.12`, `bredd=2`): saken fyller brickan, så få bitar är bara bakgrund.
+- **Det som avgör får ligga i flera bitar.** Ladans fönster ligger i två bitar och dörrarna i fyra. Repliken sägs på biten som gör saken hel (fönstrets andra halva, den allra sista dörrbiten).
+- **Raskare tempo** (`snabb=True`): bit 1–4 i närbild som förut men lite snabbare (2,4 s tyst, ca 3,5 s med ledtråd), sedan kort närbild (1,8 s tyst) fram till frågan, som kommer när drygt hälften ligger (efter bit 9 av 16, bit 6 av 12). Efter frågan flyger de tysta bitarna rakt i, en var 0,55 s, och den sista biten får hel närbild med ledtråden som avgör.
+- **Längd:** 16 bitar 46,5 s och 12 bitar 40,6 s, mot 46,9 s för ladan i 9 bitar.
+
+**16 bitar är högsta nivån** (Sanna 2026-12-25, efter provfilmen: *"Keep 16"*).
+
+Inte bestämt än: gissningspausen är 3,5 s här (4 s i de andra), och var de svårare pusslen ska ligga (egen film eller i mixarna).
 
 ## Att bestämma
 

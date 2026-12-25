@@ -1,0 +1,32 @@
+ue01  [happy] Das ist der Buchstabe Ü!
+ue02  [happy] Hallo, Ü!
+ue03  [happy] Ein Küken!
+ue04  [happy] Küken hat ein Ü!
+ue05  [warm] Hallo, kleines Küken!
+ue06  [curious] Schau mal, eine Kiste!
+ue07  [curious] Was ist da wohl drin?
+ue08  [surprised] Huch! Die Kiste ist zu!
+ue09  [playful] Lieber Malstift, malst du was zum Aufmachen?
+ue10  [curious] Was sagst du, kleines Küken?
+ue11  [curious] Da muss ein Ü drin sein?
+ue12  [surprised] Oh! Eine Banane!
+ue13  [playful] Mit einer Banane geht die Kiste nicht auf!
+ue14  [playful] Banane hat kein Ü.
+ue15  [warm] Tschüss, Banane!
+ue16  [playful] Was zum Aufmachen mit Ü, bitte!
+ue17  [happy] Ein Schlüssel!
+ue18  [happy] Schlüssel hat auch ein Ü!
+ue19  [playful] Klick! Die Kiste ist auf!
+ue20  [surprised] Oh! Eine Überraschung! Wer ist denn da drin?
+ue21  [happy] Ein Glühwürmchen!
+ue22  [happy] Glühwürmchen hat auch ein Ü!
+ue23  [warm] Hallo, kleines Glühwürmchen!
+ue24  [happy] Schau mal, es leuchtet!
+ue25  [playful] Und das Küken hüpft hinterher!
+ue26  [curious] Wo ist das Küken?
+ue27  [happy] Da ist es!
+ue28  [laughs] Haha! Der Malstift hat die Banane fallen lassen!
+ue29  [curious] Was hat kein Ü?
+ue30  [warm] Küken, Schlüssel, Glühwürmchen.
+ue31  [happy] Alle drei haben ein Ü!
+ue32  [happy] Tanz, kleines Küken, tanz!

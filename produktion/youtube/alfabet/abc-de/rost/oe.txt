@@ -1,0 +1,32 @@
+oe01  [happy] Das ist der Buchstabe Ö!
+oe02  [happy] Hallo, Ö!
+oe03  [happy] Ein Löwe!
+oe04  [happy] Löwe hat ein Ö!
+oe05  [warm] Hallo, kleiner Löwe!
+oe06  [warm] Der Löwe ist am Meer.
+oe07  [warm] Er hat Hunger.
+oe08  [playful] Lieber Malstift, malst du was Leckeres?
+oe09  [curious] Was sagst du, kleiner Löwe?
+oe10  [curious] Da muss ein Ö drin sein?
+oe11  [surprised] Oh! Ein Buch!
+oe12  [playful] Ein Buch kann man lesen, aber nicht essen!
+oe13  [playful] Buch hat kein Ö.
+oe14  [warm] Tschüss, Buch!
+oe15  [playful] Was Leckeres mit Ö, bitte!
+oe16  [happy] Ein Brötchen!
+oe17  [happy] Brötchen hat auch ein Ö!
+oe18  [warm] Bitte schön, kleiner Löwe!
+oe19  [happy] Mampf, mampf! Lecker!
+oe20  [curious] Flatter, flatter! Wer kommt denn da?
+oe21  [happy] Eine Möwe!
+oe22  [happy] Möwe hat auch ein Ö!
+oe23  [warm] Hallo, kleine Möwe! Hast du auch Hunger?
+oe24  [happy] Der Löwe teilt sein Brötchen.
+oe25  [happy] Jetzt sind beide satt!
+oe26  [curious] Wo ist der Löwe?
+oe27  [happy] Da ist er!
+oe28  [laughs] Haha! Der Malstift hat das Buch fallen lassen!
+oe29  [curious] Was hat kein Ö?
+oe30  [warm] Löwe, Brötchen, Möwe.
+oe31  [happy] Alle drei haben ein Ö!
+oe32  [happy] Tanz, kleiner Löwe, tanz!

@@ -6,26 +6,37 @@ Idé: Sanna 2026-12-24 (*"plan learning time clock recept"*, *"Write both"*). Sa
 
 Det som inte står här görs som i Kritans ord på papperet: papperet, marklinjen, vandringen, klistermärkena, rösten, ljuden, QA och YouTube.
 
+## Sannas riktning 2026-12-25
+
+Efter den första förhandsvisningen av 114: *"I like the transitions but i would like to have clock in top left corner sticky. light colored bg for diffrent times, keep white floor. try that. … add more times. be more clear learning clock. lilla pekaren stora pekaren"*. Det ändrar fyra saker i receptet, och de står på sina ställen nedan:
+
+1. **Klockan är alltid i bild.** Liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. Glidningen mellan dem är kvar.
+2. **En ljus färg per klockslag** ovanför golvlinjen. Golvet är vitt.
+3. **Fler klockslag:** sju i 114 i stället för fem.
+4. **Visarna lärs ut:** *lilla visaren* och *stora visaren* sägs och visas. Sanna skrev *pekaren*. Raderna säger *visaren*, som är ordet barn får höra på förskolan, och hon godkände dem så samma dag (*"Approve the lines"*).
+
 ## Vad barnet lär sig
 
-Barn på 1–4 år lär sig inte läsa av en klocka, och filmen försöker inte. Den lär tre saker som de kan ta in:
+Barn på 1–4 år lär sig inte läsa av en klocka på en film. Den lär fyra saker som de kan ta in:
 
 | Vad | Hur det syns hos oss |
 |---|---|
 | Dagen har en ordning | morgon, dag, kväll och natt kommer alltid i samma ordning, och solen går i en båge över klockan |
 | Klockan har siffror och en visare som pekar | den korta visaren glider till en siffra, och siffran lyser |
 | Varje klockslag hör ihop med något barnet känner igen | *"Klockan är sju. Dags att vakna!"* |
+| Klockan har två visare, en liten och en stor | Malin säger *lilla visaren* och *stora visaren*, och visaren hon nämner rör på sig. Lilla visaren pekar på siffran, stora visaren pekar rakt upp |
 
-Klockan är vävd i en berättelse, som räkningen ([rakna.md](rakna.md), *Berättelsen först*). Den blir aldrig en lektion: ingen förklarar visarna, ingen räknar slagen och ingen frågar barnet vad klockan är.
+Klockan är vävd i en berättelse, som räkningen ([rakna.md](rakna.md), *Berättelsen först*). Visarna får en mening var i klockbilden och sedan går berättelsen vidare: ingen räknar slagen, och frågan till barnet är *"Var pekar lilla visaren nu?"*, som går att svara på genom att titta.
 
 ## Bilden
 
 Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
 
-- **Papperet** är benvitt `#FAF8F2` och byter aldrig färg, inte heller på natten. Ingen himmel, inget rum, inget fönster.
+- **Väggen har en ljus färg per klockslag** (Sanna 2026-12-25), allt ovanför golvlinjen: natt ljuslila, morgon ljusgul och så vidare, samma ton som plattan bakom siffran men ljusare. Färgen tonar över medan visaren glider, styrd av samma tal som visaren. Inget rum, inget fönster.
+- **Golvet är vitt:** papperet `#FAF8F2` under golvlinjen, hela filmen.
 - **Marken** är en tunn, ljus kritlinje. Inne: inga grästuvor.
 - **Djuret är stort**, kroppen 55–60 % av bildens höjd. **En sak i bild åt gången**, v2-urklipp med vit kant och mjuk kritskugga.
-- **Klockan** är det enda som är nytt i bilden. Den finns uppe på papperet, ovanför marken, och är alltid ensam i sin bild.
+- **Klockan** är alltid i bild från att kritan har ritat den (Sanna 2026-12-25): liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. Klistermärken och djurets ansikte ligger aldrig under den.
 
 ## Formen
 
@@ -34,13 +45,13 @@ Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
 | Titeln | *Kaninens dag* står på papperet i 3 s. Inget långt intro | 3 s |
 | Djuret sover | sängen på papperet, djuret ligger på sidan och blundar | 8 s |
 | Klockan saknas | kameran glider upp till tomt papper. Kritan ritar klockan, gisspaus, *"En klocka!"*, *"Klockan säger tick, tack."* | 18 s |
-| Fem klockslag | klockslingan fem gånger (se nedan) | 5 × 25–40 s |
+| Fem till sju klockslag | klockslingan en gång per klockslag (se nedan). 114 har sju | 25–40 s var |
 | Hjälpen | vid **ett** klockslag saknas något, och kritan ritar en hjälpsak. *"Varsågod, …"* – *"Tack, kritan!"* | ingår |
 | God natt | sista klockslaget är samma siffra som det första, och djuret är tillbaka vid sängen | 25 s |
-| Dagsarket | fem klistermärken i rad med en liten klocka över varje. *"En gång till!"* | 20 s |
+| Dagsarket | ett klistermärke per klockslag i en rad, med en liten klocka över varje. *"En gång till!"* | 20–30 s |
 | Hej då | djuret sover. Prenumerera-kortet och outrot | 5 s |
 
-**Längden:** räkna med 3:30–4:00, och räkna den ur raderna innan något lovas.
+**Längden:** fem klockslag ger ca 4:00 och sju ca 5:30. Räkna den ur raderna innan något lovas. Musiken (4:12) börjar om med en övertoning när filmen är längre.
 
 **Varvet:** dagen börjar och slutar på samma siffra, så den korta visaren går exakt ett varv. Remsan gör samma sak: djuret går åt höger hela dagen och **åt vänster tillbaka till sängen** på kvällen.
 
@@ -51,8 +62,9 @@ Klockan är filmens huvudsak: den saknas först, och kritan ritar den. Den har i
 - **Formen:** rund väggklocka rakt framifrån, tjock ram i en stark färg, gräddvit urtavla. Köksklockan ([`rekvisita/klocka-rod.md`](../rekvisita/klocka-rod.md)) är utgångsläget för formen.
 - **Urtavlan är en bild, siffror och visare är kod.** Ramen och tavlan är ett urklipp med tom tavla, så att siffrorna kan lysa och visarna röra sig.
 - **Siffrorna 1–12** står alla på tavlan, lika stora, i mörk krita och rund stil (samma typsnitt som titlarna). Ingen sekundvisare och inga minutstreck.
-- **Den korta visaren** är tjock och röd med rund spets. Det är den barnet ska titta på, och bara den rör sig.
-- **Den långa visaren** är smal och gråbrun och pekar alltid rakt upp. Vi visar bara hela timmar. Klockan tolv ligger visarna på varandra, den korta överst.
+- **Lilla visaren** (den korta) är tjock och röd med rund spets. Det är den barnet ska titta på, och bara den går runt.
+- **Stora visaren** (den långa) är blå och tydlig, smalare än den lilla, och pekar alltid rakt upp. Vi visar bara hela timmar. Klockan tolv ligger visarna på varandra, den lilla överst.
+- **Visaren svarar när den nämns:** den blir lite tjockare och vickar två gånger (0,9 s) och står sedan precis som förut.
 - **Siffran lyser:** när visaren är framme får siffran en solgul rund platta bakom sig, som växer fram lugnt (0,3 s) med ett litet hopp. Plattan ligger kvar tills visaren går vidare.
 
 - **När kritan ritar klockan** pekar den korta visaren på fem, aldrig på sex eller tolv: då ligger visarna i en rak linje och ser ut som en enda. Kritan ritar konturen i ett drag, tavlans kant och de två visarna. Siffrorna kommer med fyllningen.
@@ -61,7 +73,7 @@ Klockan är filmens huvudsak: den saknas först, och kritan ritar den. Den har i
 
 ## Klockbilden och solbågen
 
-**Klockbilden** är samma bild varje gång: klockan mitt på det rena papperet, ca 60 % av bildens höjd, och ingenting annat än **solbågen**. Kameran glider upp dit från djuret (0,8 s) och ner igen, som till klistermärkesarket i 112.
+**Klockbilden** är samma bild varje gång: klockan mitt i bilden, ca 60 % av bildens höjd, på klockslagets ljusa färg, och ingenting annat än **solbågen**. Marken med djuret glider ner ur bild och klockan växer från sitt hörn till mitten. När klockslaget är sagt glider marken upp igen och klockan krymper tillbaka till hörnet uppe till vänster, med solen eller månen bredvid sig.
 
 **Solbågen** är dagens ordning utan himmel: en liten gul kritsol som går i en båge över klockan, från vänster till höger. Det finns ingen linje för bågen, bara solen. På kvällen går solen ner till höger och månen kommer upp med en stjärna.
 
@@ -88,14 +100,16 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 | Steg | Bild | Malin | Ljud |
 |---|---|---|---|
 | 1 | kameran glider upp till klockbilden. Visaren och solen glider | – | ett lågt tick för varje siffra visaren går förbi |
-| 2 | siffran lyser | *"Klockan är tio."* | ett mjukt ding, **ett** slag oavsett siffra |
+| 2 | siffran lyser. Lilla visaren vickar när den nämns | *"Lilla visaren pekar på tio. Klockan är tio."* | ett mjukt ding när siffran tänds, **ett** slag oavsett siffra |
 | 3 | kameran glider ner. Djuret har hört dinget (öronen upp), ser något utanför bild och går dit, 2–3 s. Saken glider in. Reaktionsslag | – | steg, djurets ljud |
 | 4 | **ledtråden:** djuret tar upp saken | *"Vad ska kaninen göra nu?"* | – |
 | 5 | **gisspaus 2,5 s**, ledtråden pågår | – | – |
 | 6 | djuret börjar. **Klistermärket slås upp** ovanför, sitter 1,5 s och flyger upp ur bild | *"Leka! Dags att leka."* | `pop` |
 | 7 | handlingen på riktigt, 10–15 s, med en närbild och ett reaktionsslag | en eller två repliker **efter** det som händer | handlingens ljud |
 
-- **Frågan vid två eller tre klockslag, inte alla.** Första klockslaget har ingen fråga (djuret sover) och sista är god natt. Tillsammans med kritans två teckningar blir det högst fyra gisspauser per film.
+- **Första klockslaget får alla tre meningarna:** *"Lilla visaren pekar på sju. Stora visaren pekar rakt upp. Då är klockan sju."* Sedan räcker lilla visaren. Klockan tolv: *"Nu pekar båda visarna rakt upp."*
+- **Två klockslag frågar i stället:** *"Var pekar lilla visaren nu?"*, gisspaus 2,5 s där visaren sväller lugnt två gånger och siffran inte lyser än, och sedan *"På tre!"* när siffran tänds. Först när barnet har sett tre klockslag.
+- **Frågan om vad djuret ska göra vid två eller tre klockslag, inte alla.** Första klockslaget har ingen fråga (djuret sover) och sista är god natt. Med kritans två teckningar och de två visarfrågorna blir det högst sex gisspauser i en film med sju klockslag, aldrig två i rad.
 - **Ledtråden gör frågan möjlig att svara på.** Barnet kan inte läsa klockan, men det ser tandborsten i tassen.
 - **Ett klockslag får ett problem** av en ny sort per film (något saknas, är tomt, sitter fast, är kallt), och kritan ritar hjälpsaken. Då faller frågan bort vid det klockslaget.
 - **Malin gissar inte** som i charaden. Här frågar hon, och barnet gissar på ledtråden.
@@ -113,6 +127,9 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 | När | Replik | Tagg |
 |---|---|---|
 | Klockan är ritad | *Klockan säger tick, tack.* | `[playful]` |
+| Visarna, första gången | *Klockan har två visare. Den lilla visaren. Och den stora visaren.* | `[curious]`, `[warm]` |
+| Lilla visaren | *Lilla visaren pekar på tio.* | `[warm]` |
+| Visarfrågan | *Var pekar lilla visaren nu?* … *På tre!* | `[curious]`, `[happy]` |
 | Klockslaget | *Klockan är tio.* | `[warm]` |
 | Frågan | *Vad ska kaninen göra nu?* | `[curious]` |
 | Svaret | *Leka! Dags att leka.* | `[happy]` |
@@ -136,11 +153,11 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 
 Djuret, sakerna på remsan, de fem klockslagen med sina handlingar, problemet och hjälpsaken. Klockan, klockbilden, solbågen, klockslingan, dinget, dagsarket och replikerna är samma.
 
-**Välj klockslagen så här:** högst fem. Första och sista är samma siffra. De tre i mitten är olika siffror, utspridda runt tavlan, och varje handling är något ett litet barn gör själv varje dag.
+**Välj klockslagen så här:** fem till sju. Första och sista är samma siffra. De i mitten är olika siffror, utspridda runt tavlan, och varje handling är något ett litet barn gör själv varje dag. Varje klockslag har sin egen färg (plattan stark, väggen ljus).
 
 | Film | Djur och remsa | Klockslagen | Status |
 |---|---|---|---|
-| 1 · Kaninens dag | kaninen: sängen, klossarna, bordet, handfatet och tillbaka till sängen | sju vakna · tio leka · tolv äta · sex borsta tänderna · sju sova | ✅ grind 1 godkänd 2026-12-24, [avsnitt 114](../avsnitt/114-kaninens-dag/manus.md) |
+| 1 · Kaninens dag | kaninen: sängen, klossarna, bordet, pallen med flaskan, badkaret, handfatet och tillbaka till sängen | sju vakna · tio leka · tolv äta · tre dricka · fem bada · sex borsta tänderna · sju sova | ✅ grind 1 godkänd 2026-12-24, [avsnitt 114](../avsnitt/114-kaninens-dag/manus.md) |
 | 2 | förslag: ett annat djur ute (lekplatsens saker) | – | idé |
 
 Senare, när formen är godkänd: halva timmar för de äldsta barnen, en mix med flera dagar i rad, och engelska versioner (*"It's seven o'clock. Time to wake up!"*) efter godkänd svensk film.
@@ -169,15 +186,17 @@ Förslag på titel: *Kaninens dag 🕖 Lär dig klockan | Första orden för sm�
 
 ## Checklista
 
-- [ ] Rent benvitt papper hela filmen, också på natten. En sak i bild åt gången.
-- [ ] Fem klockslag, bara hela timmar, första och sista samma siffra.
+- [ ] En ljus färg per klockslag ovanför golvlinjen, vitt golv. En sak i bild åt gången.
+- [ ] Klockan är alltid i bild: liten uppe till vänster eller stor i mitten. Inget märke och inget ansikte under den.
+- [ ] Fem till sju klockslag, bara hela timmar, första och sista samma siffra.
+- [ ] Lilla visaren och stora visaren sägs och visas. Visaren som nämns vickar.
 - [ ] Klockan saknas först och kritan ritar den.
-- [ ] Bara den korta visaren rör sig, alltid medurs. Den långa pekar upp.
+- [ ] Bara lilla visaren går runt, alltid medurs. Stora visaren pekar upp.
 - [ ] Visaren och solen glider samtidigt och lika länge. Solens plats stämmer med tabellen.
-- [ ] Siffran lyser och dinget kommer innan Malin säger klockslaget.
+- [ ] Siffran lyser och dinget kommer innan Malin säger klockslaget. Vid visarfrågan tänds siffran på svaret.
 - [ ] Djuret går till varje sak, kameran följer, och saken glider in. Tillbaka åt vänster till sängen sist.
 - [ ] Varje fråga har en ledtråd som syns innan frågan kommer.
-- [ ] Högst fyra gisspauser, 2,5 s var, och aldrig två i rad.
+- [ ] Högst sex gisspauser, 2,5 s var, och aldrig två i rad.
 - [ ] Ett klockslag har ett problem av en ny sort, och kritan ritar hjälpsaken.
 - [ ] Ett klistermärke per klockslag, och dagsarket med en klocka över varje.
 - [ ] Ticket högst 0,3 och bara när visaren går. Ett ding per klockslag.
@@ -190,5 +209,5 @@ Förslag på titel: *Kaninens dag 🕖 Lär dig klockan | Första orden för sm�
 1. **Namnet:** *Kritans klocka* är ett arbetsnamn. Egen serie, eller nästa del av Kritans ord?
 2. **Solbågen:** en liten sol som går över klockan (förslaget), eller bara klockan på papperet.
 3. **Varvet eller fem olika siffror.** Receptet låter dagen sluta på samma siffra som den började.
-4. **Den långa visaren:** smal och stilla (receptet), eller ingen alls.
+4. ~~Visarnas namn~~ Avgjort 2026-12-25: *lilla visaren* och *stora visaren* (Sanna godkände raderna i 114).
 5. **Frågan *"Vad är klockan?"*** före varje klockslag, som en ramsa. Receptet har den inte, eftersom barnet inte kan svara och det blir två frågor i rad.

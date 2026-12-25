@@ -1,0 +1,36 @@
+h01  [happy] Das ist der Buchstabe H!
+h02  [happy] Hallo, H!
+h03  [happy] Ein Hund!
+h04  [happy] Hund fängt mit H an!
+h05  [warm] Hallo, kleiner Hund!
+h06  [warm] Puh! Ist das heiß!
+h07  [warm] Der Hund braucht Schatten auf dem Kopf.
+h08  [playful] Lieber Malstift, malst du was, das Schatten macht?
+h09  [curious] Was sagst du, kleiner Hund?
+h10  [curious] Es soll mit H anfangen?
+h11  [surprised] Oh! Ein Schwein!
+h12  [playful] Das Schwein ist doch kein Hut!
+h13  [playful] Schwein fängt nicht mit H an.
+h14  [warm] Tschüss, kleines Schwein!
+h15  [playful] Was mit H für den Kopf, bitte!
+h16  [happy] Ein Hut!
+h17  [happy] Hut fängt auch mit H an!
+h18  [warm] Bitte schön, kleiner Hund!
+h19  [happy] Hut auf!
+h20  [warm] Ah, schön schattig!
+h21  [curious] Schau mal, am Hut ist eine Blume!
+h22  [playful] Lieber Malstift, malst du noch was mit H?
+h23  [happy] Eine Hummel!
+h24  [happy] Hummel fängt auch mit H an!
+h25  [warm] Hallo, kleine Hummel!
+h26  [playful] Summ, summ! Die Hummel fliegt zum Hut.
+h27  [happy] Da! Sie sitzt auf der Blume!
+h28  [playful] Huch! Der Hut wackelt!
+h29  [happy] Und der Hund kichert!
+h30  [curious] Wo ist der Hund?
+h31  [happy] Da ist er!
+h32  [laughs] Haha! Der Malstift hat das Schwein fallen lassen!
+h33  [curious] Was fängt nicht mit H an?
+h34  [warm] Hund, Hut, Hummel.
+h35  [happy] Alle drei fangen mit H an!
+h36  [happy] Tanz, kleiner Hund, tanz!

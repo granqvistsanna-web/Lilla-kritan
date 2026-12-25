@@ -1,0 +1,32 @@
+w01  [happy] Das ist der Buchstabe W!
+w02  [happy] Hallo, W!
+w03  [happy] Ein Wal!
+w04  [happy] Wal fängt mit W an!
+w05  [warm] Hallo, kleiner Wal!
+w06  [curious] Schau mal, eine kleine Pflanze!
+w07  [warm] Oje! Sie hat Durst.
+w08  [playful] Der Wal pustet. Pfff! Nur Luft!
+w09  [playful] Lieber Malstift, malst du was mit Wasser?
+w10  [curious] Was sagst du, kleiner Wal?
+w11  [curious] Es soll mit W anfangen?
+w12  [surprised] Oh! Eine Badeente!
+w13  [playful] Die Badeente will doch nur baden!
+w14  [playful] Badeente fängt nicht mit W an.
+w15  [warm] Tschüss, Badeente!
+w16  [playful] Was Nasses mit W, bitte!
+w17  [happy] Eine Wolke!
+w18  [happy] Wolke fängt auch mit W an!
+w19  [playful] Tropf, tropf, tropf!
+w20  [happy] Schau mal, die Pflanze wächst!
+w21  [surprised] Sie wächst und wächst! Was hängt denn da?
+w22  [happy] Eine Wassermelone!
+w23  [happy] Wassermelone fängt auch mit W an!
+w24  [surprised] Oh! Ist die groß!
+w25  [happy] Toll gemacht, kleiner Wal!
+w26  [curious] Wo ist der Wal?
+w27  [happy] Da ist er!
+w28  [laughs] Haha! Der Malstift hat die Badeente fallen lassen!
+w29  [curious] Was fängt nicht mit W an?
+w30  [warm] Wal, Wolke, Wassermelone.
+w31  [happy] Alle drei fangen mit W an!
+w32  [happy] Tanz, kleiner Wal, tanz!

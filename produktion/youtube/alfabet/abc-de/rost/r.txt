@@ -1,0 +1,31 @@
+r01  [happy] Das ist der Buchstabe R!
+r02  [happy] Hallo, R!
+r03  [happy] Ein Roboter!
+r04  [happy] Roboter fängt mit R an!
+r05  [warm] Hallo, lieber Roboter!
+r06  [happy] Der Roboter wackelt mit dem Bauch!
+r07  [warm] Er will was um den Bauch drehen.
+r08  [playful] Lieber Malstift, malst du was zum Drehen?
+r09  [curious] Was sagst du, lieber Roboter?
+r10  [curious] Es soll mit R anfangen?
+r11  [surprised] Oh! Ein Schal!
+r12  [playful] Der Schal dreht sich doch nicht!
+r13  [playful] Schal fängt nicht mit R an.
+r14  [warm] Tschüss, Schal!
+r15  [playful] Was zum Drehen mit R, bitte!
+r16  [happy] Ein Reifen!
+r17  [happy] Reifen fängt auch mit R an!
+r18  [playful] Und drehen! Rundherum, rundherum!
+r19  [surprised] Huch! Der Reifen rollt weg!
+r20  [curious] Wer hat den Reifen denn gefunden?
+r21  [happy] Ein Rentier!
+r22  [happy] Rentier fängt auch mit R an!
+r23  [warm] Hallo, kleines Rentier!
+r24  [happy] Das Rentier bringt den Reifen zurück!
+r25  [curious] Wo ist der Roboter?
+r26  [happy] Da ist er!
+r27  [laughs] Haha! Der Malstift hat den Schal fallen lassen!
+r28  [curious] Was fängt nicht mit R an?
+r29  [warm] Roboter, Reifen, Rentier.
+r30  [happy] Alle drei fangen mit R an!
+r31  [happy] Tanz, lieber Roboter, tanz!

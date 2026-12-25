@@ -10,37 +10,38 @@ REP = {r[0]: r[1:] for r in T['repliker']}
 SC = T['scener']
 rader = [re.match(r'(\S+)\s+\[(\w+)\]\s+(.+)', l).groups() for l in open(f'{MAPP}/rost.txt') if l.strip()]
 EFTER = {
-    'a01-bo': 'klippet till boet nära, ett ägg vickar och piper',
-    'a02-rullar-ivag': 'ägget har tippat över kanten och rullar i backen',
-    'a03-vill-hem': 'ägget ligger i gräset och har pipit två gånger; ett tredje pip kommer på "Ägget piper"',
-    'a04-inte-rakt': 'ägget har rullat i en båge och kommit tillbaka andra gången',
-    'a05-puff': 'rosa dinon har börjat putta med små puffar',
-    'a06-ner-igen': 'hon är nästan uppe och pustar ut; ägget börjar rulla ca 1,0 s in i repliken, strax före "Men så"',
-    'b01-svamp': 'kritan har kommit in och börjat rita',
-    'b02-tar-emot': 'ägget ligger mot svampens hatt och rosa dinon har släppt; närbilden kommer strax före repliken',
-    'b03-en-till': 'kritan ritar den andra svampen',
-    'b04-snart-hemma': 'ägget vilar mot den andra svampen',
-    'b05-hogst-upp': 'kritan ritar den tredje svampen',
-    'b06-hemma': 'ägget har lyfts över kanten och ligger i boet',
-    'b07-tack': 'kritan har kommit in igen uppe till höger och svajar, rosa dinon ser på den',
-    'c01-skugga': 'skuggan har glidit in över gräset och rosa dinon tittar upp',
-    'c02-mamma': 'klippet till himlen, flygödlan syns hel',
-    'c03-sa-stor': 'mamman har landat i boet och fällt vingarna. Efter repliken ler hon mot rosa dinon i 2 s',
-    'c04-raknar': 'mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan',
-    'c05-alla-tre': 'den tredje siffran har visats och mamman ler',
-    'c06-sin-mamma': 'mamman har lagt sig till rätta över boet',
-    'c07-hej-da-agget': 'närbilden: rosa dinon hänger med huvudet',
-    'c08-saga-hej-da': 'ägget har hoppat ut och ligger på svampen',
-    'c09-tack-hjalpen': 'näbben nuddar rosa dinons nos',
-    'c10-alla-vickar': 'närbilden på de tre äggen som vickar',
-    'c11-hej-da': 'helbilden, mamman har brett ut vingarna',
+    "a01-bo": "klippet till boet nära, ett ägg vickar och piper",
+    "a02-jatten": "marken har skakat två gånger och jättedinon syns bakom palmerna",
+    "a03-hoppade-ur": "ägget har studsat över kanten och rullar i backen",
+    "a04-vill-hem": "ägget ligger i gräset och har pipit två gånger; ett tredje pip kommer på \"Ägget piper\"",
+    "a05-svansen": "ägget har pipit bakom henne och hon har vänt sig om",
+    "a06-ner-igen": "ägget har börjat rulla ner",
+    "b01-rakt-ner": "ägget har stannat mot hennes bröst",
+    "b02-ligga-kvar": "hon har rest sig två gånger och satt sig igen, ägget är tyst",
+    "b03-ett-bo": "hon har böjt halsen över ägget",
+    "c01-skugga": "skuggan har glidit in över gräset",
+    "c02-mamma": "klippet till himlen, flygödlan syns hel",
+    "c03-raknar": "mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan",
+    "c04-saknas": "kritan har börjat rita konturen på den tomma platsen",
+    "c05-dar": "mamman har sett dem och bilden har klippt till ägget hos rosa dinon",
+    "c06-vingen": "vingen har stoppat ägget",
+    "c07-hemma": "ägget har landat i boet",
+    "c08-alla-tre": "mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan",
+    "c09-tack-hjalpen": "näbben nuddar rosa dinons nos",
+    "c10-plats": "mamman har lagt vingen om rosa dinon",
+    "c11-alla-hoppar": "närbilden, alla har hoppat till",
+    "c12-spricker": "ägget har knackat tre gånger och fått en spricka",
+    "c13-fotter": "två fötter har kommit ut och ägget står på bokanten",
+    "c14-unge": "toppen har lyft och ungen har öppnat ögonen",
+    "c15-tittar": "ungen tittar upp på mamman, sedan på rosa dinon",
+    "c16-hej-da": "helbilden, rosa dinon vickar på huvudet"
 }
 ms = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'.replace('.', ',')
 tecken = sum(len(f'[{g}] {t}') for _, g, t in rader)
 ordn = [r[0] for r in rader]
 L = []
 L.append('# Inspelningslista: Dinoland 7, Dinon hittar ett bo\n')
-L.append(f'Skriven natten 24–25/12 ur `rost.txt` och grovfilmen ({ms(T["langd"])}). **Inget är inspelat.** Inspelningen kostar krediter och väntar på Sanna, som också väljer röst. Listan är gjord för båda.\n')
+L.append(f'Skriven 25/12 ur `rost.txt` och grovfilmen ({ms(T["langd"])}). **Inget är inspelat.** Inspelningen kostar krediter och väntar på Sanna, som också väljer röst. Listan är gjord för båda.\n')
 L.append('## Rösten\n')
 L.append('| | Malin | Brage |\n|---|---|---|')
 L.append('| Röst-id | `zyfJspwEDo0sxPeFmtsn` | `nEJYXtiAMFuP7hh9yoi4` |')
@@ -61,19 +62,17 @@ for n, (fid, tagg, text) in enumerate(rader, 1):
     plats = min(scen_slut, nasta) - a - 0.3
     k = lambda x: f'{x:.1f}'.replace('.', ',')
     L.append(f'| {n} | `{fid}` | {tagg} | {text} | {ms(a)} | {k(b - a)} s | {k(plats)} s | {EFTER[fid]} |')
-a = REP['c04-raknar'][0]
-L.append('\n## Räkningen (replik 17)\n')
-L.append(f'Mammans näbb går till ett ägg i taget och siffran visas när ordet sägs. Orden ska därför ligga så här, räknat från replikens början ({ms(a)}):\n')
-L.append('| Ord | Från replikens början | I filmen | I bild |\n|---|---|---|---|')
-L.append(f'| *Mamman räknar.* | 0,0 s | {ms(a)} | mamman tittar ner på äggen |')
-for i, (o, d) in enumerate([('En.', 1.7), ('Två.', 2.9), ('Tre!', 4.1)]):
-    L.append(f'| *{o}* | ' + f'{d:.1f}'.replace('.', ',') + f' s | {ms(a + d)} | ' + ('näbben vid ägg' if i < 2 else 'näbben nickar ovanför ägg') + f' {i + 1}, siffran {i + 1} visas |')
-L.append('\nDet är 1,2 s mellan orden, längre än rösten gör av sig själv. Skriv därför orden som egna stycken i tagningen (*Mamman räknar.* / *En.* / *Två.* / *Tre!*), dela dem vid pauserna och lägg varje ord på sin tid. Blir orden tätare än 1,2 s i en tagning som ändå låter bra, flytta siffrorna i `film.js` (`ord` i scen 13) till de uppmätta tiderna i stället.\n')
+L.append('\n## De två räkningarna\n')
+L.append('Siffran visas när ordet sägs. Orden ska ligga så här, räknat från replikens början:\n')
+L.append('| Replik | Ord | Från början | I filmen |\n|---|---|---|---|')
+for fid, ord_ in (('c03-raknar', [('En.', 1.7), ('Två.', 2.75)]), ('c08-alla-tre', [('En.', 0.15), ('Två.', 1.0), ('Tre!', 1.85), ('Alla är hemma.', 2.6)])):
+    for o, d in ord_:
+        L.append(f'| `{fid}` | *{o}* | ' + f'{d:.2f}'.replace('.', ',') + f' s | {ms(REP[fid][0] + d)} |')
+L.append('\nSkriv orden som egna stycken i tagningen och lägg varje ord på sin tid. Låter en tagning bra med tätare ord, flytta siffrorna i `film.js` (`ord` i scen 14 och 17) i stället.\n')
 L.append('## Före inspelningen\n')
 L.append('- Läs alla repliker i följd utan bild: flyt, att de hänger ihop, och att samma ord inte kommer hela tiden (`format/dinoland.md`, Malins repliker).')
-L.append('- *Flygödlan* sägs två gånger (replik 15 och 24). Lyssna på uttalet i första tagningen: betoningen ska ligga på *flyg*.')
-L.append('- Ingen replik får ligga på ett tydligt läte: äggets pip, rosa dinons *oj* och suck, vingslagen. Undantaget är pipet på orden *"Ägget piper"* i replik 3, som ligger lågt med flit.')
-L.append('- Nio repliker ändrades natten 24–25/12 efter en ny läsning av texten. Den tidigare lydelsen står i `manus.md`.')
+L.append('- *Flygödlan* sägs två gånger (replik 11 och 21). Lyssna på uttalet i första tagningen: betoningen ska ligga på *flyg*.')
+L.append('- Ingen replik får ligga på ett tydligt läte: äggets pip, rosa dinons *oj* och suck, vingslagen. Undantaget är pipet på orden *"Ägget piper"* i replik 4, som ligger lågt med flit.')
 L.append('- Efter inspelningen: mät längderna, skriv in dem i `rost-langd.json`, kör `--tider` och kontrollera att ingen replik går in i nästa.\n')
 open(f'{MAPP}/inspelningslista.md', 'w').write('\n'.join(L) + '\n')
 print(len(rader), 'repliker,', tecken, 'tecken')

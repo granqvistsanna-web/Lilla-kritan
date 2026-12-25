@@ -1,0 +1,33 @@
+x01  [happy] Das ist der Buchstabe X!
+x02  [curious] Das X sieht aus wie ein Kreuz!
+x03  [happy] Hallo, X!
+x04  [happy] Ein Taxi!
+x05  [happy] Taxi hat ein X!
+x06  [warm] Hallo, liebes Taxi!
+x07  [happy] Das Taxi will Musik machen. Tut, tut!
+x08  [warm] Aber es kann nur tuten.
+x09  [playful] Lieber Malstift, malst du was zum Musikmachen?
+x10  [curious] Was sagst du, liebes Taxi?
+x11  [curious] Da muss ein X drin sein?
+x12  [surprised] Oh! Eine Trommel!
+x13  [playful] Bumm! Das ist eine Trommel!
+x14  [playful] Trommel hat kein X.
+x15  [warm] Tschüss, Trommel!
+x16  [playful] Was zum Musikmachen mit X, bitte!
+x17  [happy] Ein Xylofon!
+x18  [happy] Xylofon hat auch ein X!
+x19  [playful] Pling, plang, plong!
+x20  [happy] Wie schön das klingt!
+x21  [warm] Jetzt räumen wir auf. Malst du was zum Reintun, lieber Malstift?
+x22  [happy] Eine Box!
+x23  [happy] Box hat auch ein X!
+x24  [playful] Rein mit dem Xylofon!
+x25  [playful] Klapp! Deckel zu!
+x26  [happy] Alles aufgeräumt!
+x27  [curious] Wo ist das Taxi?
+x28  [happy] Da ist es!
+x29  [laughs] Haha! Der Malstift hat die Trommel fallen lassen!
+x30  [curious] Was hat kein X?
+x31  [warm] Taxi, Xylofon, Box.
+x32  [happy] Alle drei haben ein X!
+x33  [happy] Tanz, liebes Taxi, tanz!

@@ -1,0 +1,33 @@
+z01  [happy] Das ist der Buchstabe Z!
+z02  [happy] Hallo, Z!
+z03  [happy] Ein Zebra!
+z04  [happy] Zebra fängt mit Z an!
+z05  [warm] Hallo, kleines Zebra!
+z06  [surprised] Schau mal, da oben! Ein Paket!
+z07  [warm] Das Zebra will das Paket haben.
+z08  [warm] Aber es ist viel zu hoch.
+z09  [playful] Lieber Malstift, malst du was, das fliegt?
+z10  [curious] Was sagst du, kleines Zebra?
+z11  [curious] Es soll mit Z anfangen?
+z12  [surprised] Oh! Eine Seifenblase!
+z13  [playful] Eine Seifenblase kann doch kein Paket tragen!
+z14  [playful] Seifenblase fängt nicht mit Z an.
+z15  [warm] Tschüss, Seifenblase!
+z16  [playful] Was mit Z, das fliegt, bitte!
+z17  [happy] Ein Zeppelin!
+z18  [happy] Zeppelin fängt auch mit Z an!
+z19  [playful] Hoch zur Wolke!
+z20  [happy] Hopp! Das Paket ist an Bord!
+z21  [warm] Bitte schön, kleines Zebra!
+z22  [curious] Was ist denn in dem Paket?
+z23  [happy] Eine Zucchini!
+z24  [happy] Zucchini fängt auch mit Z an!
+z25  [happy] So eine schöne Zucchini!
+z26  [warm] Danke, lieber Zeppelin!
+z27  [curious] Wo ist das Zebra?
+z28  [happy] Da ist es!
+z29  [laughs] Haha! Der Malstift hat die Seifenblase fallen lassen!
+z30  [curious] Was fängt nicht mit Z an?
+z31  [warm] Zebra, Zeppelin, Zucchini.
+z32  [happy] Alle drei fangen mit Z an!
+z33  [happy] Tanz, kleines Zebra, tanz!

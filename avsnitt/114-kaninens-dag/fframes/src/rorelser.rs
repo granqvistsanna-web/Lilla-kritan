@@ -8,8 +8,10 @@ use std::f64::consts::PI;
 // ---- klockan ----
 /// när visaren börjar glida i klockbilden
 pub const T0: f64 = 0.8;
-/// klockbilderna: klockslaget före och efter på dygnet (18 = sex på kvällen, 19 = sju på kvällen)
-pub const GLID: [P2; 5] = [[5., 7.], [7., 10.], [10., 12.], [12., 18.], [18., 19.]];
+/// klockbilderna: klockslaget före och efter på dygnet (15 = tre på eftermiddagen, 19 = sju på kvällen)
+pub const GLID: [P2; 7] = [[5., 7.], [7., 10.], [10., 12.], [12., 15.], [15., 17.], [17., 18.], [18., 19.]];
+/// den sista klockbilden, där visaren har gått hela varvet
+pub const SIST: usize = GLID.len() - 1;
 /// glidningens tid: 0,5 s per timme, minst 1,2 s och högst 3 s
 pub fn glidtid([a, b]: P2) -> f64 { (0.5 * (b - a)).clamp(1.2, 3.) }
 /// klockslaget, det enda tal som styr visaren, solen och månen
@@ -28,15 +30,27 @@ pub fn solen(h: f64) -> P2 {
 }
 /// månens [vinkel, avstånd] och hur mycket stjärnan lyser
 pub fn manen(h: f64) -> (P2, f64) { let k = 1. - e(h, 5., 6.3) + e(h, 18.35, 19.); ([mix(40., 62., k), mix(BAKOM, BAGE, k)], kl(0., 1., (k - 0.85) / 0.15)) }
-/// när siffran får sin platta
+/// när visaren är framme
 pub fn framme(n: usize) -> f64 { T0 + glidtid(GLID[n]) + 0.05 }
+/// När siffran får sin platta (och dinget hörs): när visaren är framme, men vid tre och sex först i svaret. Där frågar Malin innan (rad 60 och
+/// 32b), och klippet står stilla medan barnet gissar
+pub fn lyser(n: usize) -> f64 { framme(n) + if FRAGA.contains(&n) { 0.3 } else { 0. } }
+pub const FRAGA: [usize; 2] = [3, 5];
 /// i sista klockbilden (rad 40): plattorna tänds en i taget med start här, 0,5 s mellan, och slocknar
 pub const VARV: f64 = 4.0;
-pub const VARVET: [usize; 4] = [7, 10, 12, 6];
-/// färgen för varje klockslag (Sanna 2026-12-24), i klockbildernas ordning: sju gul, tio grön, tolv orange, sex blå, sju på kvällen lila
-pub const FARG: [&str; 5] = ["#FFD84D", "#9AD47A", "#FFAC52", "#8CC9EE", "#C6B4F0"];
+pub const VARVET: [usize; 6] = [7, 10, 12, 3, 5, 6];
+/// färgen för varje klockslag (Sanna 2026-12-24), i klockbildernas ordning: sju gul, tio grön, tolv orange, tre turkos, fem rosa, sex blå, sju på kvällen lila
+pub const FARG: [&str; 7] = ["#FFD84D", "#9AD47A", "#FFAC52", "#6FCFC0", "#F59DB1", "#8CC9EE", "#C6B4F0"];
+/// väggens ljusa färg före klockbild 0 (natten) och efter klockbild n (n + 1): samma färg som plattan, ljus
+pub const VAGG: [[f64; 3]; 8] = [[231., 224., 248.], [255., 243., 196.], [223., 241., 211.], [255., 227., 199.], [213., 241., 236.], [252., 225., 230.], [216., 236., 249.], [231., 224., 248.]];
+/// väggens färg följer visaren: den tonar från förra klockslagets till nästas medan visaren glider
+pub fn vagg(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s); format!("rgb({r:.0},{g:.0},{b:.0})") }
+/// väggens färg gånger sig själv: samma färg, en ton mörkare (mönstret på väggen)
+pub fn vaggton(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s).map(|c| c * c / 255.); format!("rgb({r:.0},{g:.0},{b:.0})") }
+fn vaggfarg(n: usize, s: f64) -> [f64; 3] { let ([a, b], h) = (GLID[n], klockslag(n, s)); let k = (h - a) / (b - a);
+    std::array::from_fn(|i| mix(VAGG[n][i], VAGG[n + 1][i], k)) }
 /// plattans färg bakom siffran i klockbild n
-pub fn farg(n: usize, siffra: usize) -> &'static str { if n == 4 && siffra == 7 { FARG[4] } else { FARG[VARVET.iter().position(|v| *v == siffra).unwrap_or(0)] } }
+pub fn farg(n: usize, siffra: usize) -> &'static str { if n == SIST && siffra == 7 { FARG[SIST] } else { FARG[VARVET.iter().position(|v| *v == siffra).unwrap_or(0)] } }
 /// siffran n:s platta: storlek (0 = ingen) och siffrans hopp 0–1
 pub fn platta(n: usize, siffra: usize, s: f64) -> P2 {
     let tim = |h: f64| (h as usize + 11) % 12 + 1;
@@ -44,11 +58,11 @@ pub fn platta(n: usize, siffra: usize, s: f64) -> P2 {
     let [a, b] = GLID[n];
     let mut ut = [0.; 2];
     if n > 0 && tim(a) == siffra { ut[0] = 1. - e(s, T0, T0 + 0.25); }
-    if tim(b) == siffra { ut = tand(framme(n)); }
-    if n == 4 && let Some(i) = VARVET.iter().position(|v| *v == siffra) {
+    if tim(b) == siffra { ut = tand(lyser(n)); }
+    if n == SIST && let Some(i) = VARVET.iter().position(|v| *v == siffra) {
         let q = tand(VARV + 0.5 * i as f64);
-        ut = [ut[0].max(q[0]) * (1. - e(s, VARV + 2.9 + 0.2 * i as f64, VARV + 3.2 + 0.2 * i as f64)), ut[1] + q[1]];
-        if i == 0 && s >= VARV { ut[0] *= 1. + 0.14 * q[1]; }
+        // sjuan lyser redan: den pulserar, och är den enda som är tänd kvar
+        ut = if i == 0 { [ut[0] * (1. + 0.14 * q[1]), ut[1] + q[1]] } else { let slackt = VARV + 3.4 + 0.15 * i as f64; [q[0] * (1. - e(s, slackt, slackt + 0.3)), q[1]] };
     }
     ut
 }
@@ -150,7 +164,7 @@ pub(crate) fn slat_pals(q: &Fig, p: P2, r: f64, saker: &Saker) -> bool {
     i_kroppen(q, p, r) && ((mx - 512.) / 160.).hypot((my - 703.) / 158.) > 1.
 }
 /// Göms tassen (nästan) helt när armen ligger bakom kroppen?
-pub(crate) fn gomd_tass(q: &Fig, i: usize) -> bool { i_kroppen(q, q.tass(i).0, 12.) }
+pub(crate) fn gomd_tass(q: &Fig, i: usize) -> bool { i_kroppen(q, q.tass(i).0, -5.) }
 /// Var den främre armens rot tonas bort. Över kroppen (`ton` finns): [hel till, borta från], px från tassens mitt mot axeln, helt i slät päls.
 /// Annars ligger armen bakom kroppen, och den främre slutar vid kroppens kant (`agg`), över samma arm i lagret bakom.
 /// drag: armen sträcks så att den räcker. in_: så långt glider den in mot kroppen om roten ändå skulle sticka ut
@@ -170,7 +184,7 @@ pub fn rot(q: &Fig, i: usize, saker: &Saker) -> Rot {
     let haller = saker.iter().any(|([x0, y0, x1, y1], _)| tx > *x0 && tx < *x1 && ty > *y0 && ty < *y1);
     let sg = if i == 0 { 1. } else { -1. };
     // skulle tassen gömmas bakom kroppen kommer armen fram framför den i stället, så långt in (x) att toningen får plats
-    let langst = if gomd_tass(q, i) && !haller && std::env::var("GAMMAL").is_err() { 90 } else { 0 }; // TILLF
+    let langst = if gomd_tass(q, i) && !haller { 90 } else { 0 };
     if let Some((ton, x)) = (0..=langst).step_by(3).find_map(|x| { let x = sg * x as f64;
         if !i_kroppen(q, vid(0., 0., x), -45.) { return None; }
         sok(24, 45, &|d| pals(d, x)).or_else(|| if haller { sok(4, 20, &smal) } else { None }).map(|ton| (ton, x)) }) {
@@ -208,15 +222,15 @@ pub(crate) fn pa_kanten(fig: &Fig, u: f64) -> [Hand; 2] {
     std::array::from_fn(|i| tass(i, fig.nar(pa(tacke(u).0, [x, (y + [105., -82.][i] - pa(uppe, [x, 0.])[1]) / uppe[3]]))))
 }
 pub const VAKNA_HOPP: P2 = [11.2, 0.85];
-pub fn vaknar_tacke(s: f64) -> f64 { 1. - e(s, 3.9, 5.0) }
+pub fn vaknar_tacke(s: f64) -> f64 { 1. - e(s, 3.6, 4.3) }
 pub fn vaknar(s: f64) -> Fig {
     // ett öra far upp och svänger till, sedan det andra
     let ora = |t: f64| { let q = (s - t).max(0.); if q == 0. { 1. } else { (-6. * q).exp() * (2. * PI * 1.3 * q).cos() } };
     let gasp = stund(s, 5.95, 7.55, 0.5);
     let mut f = ansikten(s, &[(0., "sover"), (3.05, "glad"), (5.8, "gasp"), (7.5, "jatteglad"), (8.7, "glad"), (9.3, "jatteglad"), (10.4, "glad"), (11.3, "jatteglad"), (12.9, "glad")]);
     if s > 5.7 && s < 7.75 { f.mun = [mix(f.mun[0], 27., gasp), mix(f.mun[1], 30., gasp), mix(f.mun[2], 0.2, gasp), mix(f.mun[3], 470., gasp)]; }
-    let ligg = 1. - e(s, 4.1, 5.5);
-    let mut fig = i_sangen(f, s, ligg, [ora(2.35), ora(1.6)], -5. * stund(s, 4.0, 5.3, 0.5));
+    let ligg = 1. - e(s, 4.55, 5.7);
+    let mut fig = i_sangen(f, s, ligg, [ora(2.35), ora(1.6)], -5. * stund(s, 4.45, 5.5, 0.5));
     if s < VAKNA_HOPP[0] - 0.7 {
         let str_ = stund(s, 5.75, 7.75, 0.55);
         fig.p.strack += 0.055 * str_; fig.p.bred -= 0.02 * str_; fig.p.armar = [78. * str_; 2]; fig.p.upp = 0.35 * gasp; fig.p.oron = fig.p.oron.map(|o| o + 12. * gasp);
@@ -226,10 +240,9 @@ pub fn vaknar(s: f64) -> Fig {
         let q = hopp(s, VAKNA_HOPP[0], VAKNA_HOPP[1], SITT, FRAMFOR, 150., &mut fig.p);
         (fig.x, fig.y) = (q[0], q[1]);
     }
-    // tassarna släpper täckets kant, vilar på magen medan den sätter sig upp, och släpper
-    let (k, m) = (e(s, 3.6, 4.2), magen(0.));
-    let kant = pa_kanten(&fig, 1.);
-    fig.hand = std::array::from_fn(|i| fran_vila(&fig, i, svang(i, kant[i], m[i], k, 0.), 1. - e(s, 5.0, 5.55)));
+    // som när den somnar, baklänges: övre tassen släpper täckets kant, den nedre skjuter ner det, och båda vilar på magen medan den sätter sig upp
+    let (k, m, kant) = ([e(s, 4.25, 4.75), e(s, 3.55, 4.0)], magen(0.), pa_kanten(&fig, vaknar_tacke(s)));
+    fig.hand = std::array::from_fn(|i| fran_vila(&fig, i, svang(i, kant[i], m[i], k[i], 0.), 1. - e(s, 5.2, 5.7)));
     fig
 }
 pub const SOMNA_HOPP: P2 = [2.95, 0.85];
@@ -422,18 +435,40 @@ pub fn ater_med(s: f64, slapp: f64) -> Fig {
     fig
 }
 
+// ---- dricker och badar (112:s rörelser) ----
+/// 112:s kanin dricker med pallen till vänster. Här kommer den gående från vänster, så talen är speglade kring x 0: blicken, lutningen och
+/// tassarna byter sida. Bilderna vänds aldrig.
+pub fn dricker(s: f64) -> Fig {
+    let mut q = r112::dricker(s);
+    q.x = -q.x; q.f.titt[0] = -q.f.titt[0]; q.f.luta = -q.f.luta;
+    (q.p.rikt, q.p.luta, q.p.boj) = (-q.p.rikt, -q.p.luta, -q.p.boj);
+    q.hand.swap(0, 1); for h in &mut q.hand { h.mal[0] = 1024. - h.mal[0]; }
+    q
+}
+/// flaskan: bottnens mitt, lutning och hur tom den är. Den står på pallens höga steg (`PALL_D` = bildens hörn)
+pub fn flaska(s: f64) -> (P2, f64, f64) { let (q, v, _, tom) = r112::flaska(s); ([-q[0], q[1]], -v, tom) }
+pub const PALL_D: P2 = [39., r112::PALL.1[1]];
+/// här står kaninen när vandringen är slut: vid pallen, och bredvid badkaret
+pub const VID_PALL: f64 = -60.; pub const VID_KAR: f64 = -470.;
+
 // ---- provfilmen ----
 #[derive(Clone, Copy, PartialEq)]
-pub enum Klipp { Klocka(usize), Vaknar, Bygger, Ater, Borstar, Somnar }
+pub enum Klipp { Klocka(usize), Vaknar, Bygger, Ater, Dricker, Badar, Plaskar, Borstar, Somnar }
 use Klipp::*;
 /// klippen i manusordning: (skylten, längden, vad)
-pub const KLIPP: [(&str, f64, Klipp); 10] = [("klockan fem till sju", 4.0, Klocka(0)), ("vaknar", 13.6, Vaknar), ("klockan sju till tio", 4.3, Klocka(1)), ("bygger tornet", 19.6, Bygger), ("klockan tio till tolv", 4.0, Klocka(2)), ("äter moroten", 25.8, Ater),
-    ("klockan tolv till sex", 5.8, Klocka(3)), ("borstar tänderna (112)", 8.4, Borstar), ("klockan sex till sju", 8.4, Klocka(4)), ("somnar", 14.0, Somnar)];
+pub const KLIPP: [(&str, f64, Klipp); 15] = [("klockan fem till sju", 4.0, Klocka(0)), ("vaknar", 13.6, Vaknar), ("klockan sju till tio", 4.3, Klocka(1)), ("bygger tornet", 19.6, Bygger), ("klockan tio till tolv", 4.0, Klocka(2)), ("äter moroten", 25.8, Ater),
+    ("klockan tolv till tre", 4.3, Klocka(3)), ("dricker (112)", 8.8, Dricker), ("klockan tre till fem", 4.0, Klocka(4)), ("badar (112)", r112::NARA[0], Badar), ("plaskar (112)", 9.4, Plaskar),
+    ("klockan fem till sex", 4.0, Klocka(5)), ("borstar tänderna (112)", 8.4, Borstar), ("klockan sex till sju", 8.8, Klocka(6)), ("somnar", 14.0, Somnar)];
 /// (klippets nummer, tiden i klippet)
 pub fn klipp(t: f64) -> (usize, f64) { let mut a = 0.; for (i, k) in KLIPP.iter().enumerate() { if t < a + k.1 { return (i, t - a); } a += k.1; } (KLIPP.len() - 1, KLIPP[KLIPP.len() - 1].1 - 1e-3) }
 pub fn start(v: Klipp) -> f64 { KLIPP.iter().take_while(|k| k.2 != v).map(|k| k.1).sum() }
 /// kaninen i klippet (inte i klockbilden)
-pub fn fig(v: Klipp, s: f64) -> Fig { match v { Vaknar => vaknar(s), Bygger => bygger(s), Ater => ater(s), Somnar => somnar(s), _ => r112::borstar(s) } }
+/// 112:s bad. Armarna hålls högre när kaninen landar i vattnet och innan den hoppar upp, så att tassarna är ovanför kanten och inte sticker ut genom badkarets sida
+fn badet(v: Klipp, s: f64) -> Fig {
+    let (mut q, k) = if v == Badar { (r112::badar(s), e(s, 1.6, 2.15)) } else { (r112::plaskar(s), if s > r112::NARA[1] { 1. - e(s, 6.7, 7.2) } else { 0. }) };
+    q.p.armar = q.p.armar.map(|a| a + 42. * k); q
+}
+pub fn fig(v: Klipp, s: f64) -> Fig { match v { Vaknar => vaknar(s), Bygger => bygger(s), Ater => ater(s), Somnar => somnar(s), Dricker => dricker(s), Badar | Plaskar => badet(v, s), _ => r112::borstar(s) } }
 
 #[cfg(test)]
 mod test {
@@ -443,7 +478,7 @@ mod test {
     fn mjukt() {
         let mut fel = vec![];
         for (ord, d, v) in KLIPP { if matches!(v, Klocka(_)) { continue; }
-            let klippt: &[f64] = match v { Bygger => &BYGG, Ater => &AT, _ => &[] };
+            let klippt: &[f64] = match v { Bygger => &BYGG, Ater => &AT, Plaskar => &r112::NARA, _ => &[] };
             let tal = |s: f64| { let q = fig(v, s); let ([a, b], v0) = q.tass(0); let ([c, d], v1) = q.tass(1); let p = &q.p;
                 [("x", q.x, 26.), ("y", q.y + K * p.lyft, 46.), ("tass v x", a, 60.), ("tass v y", b, 60.), ("tass h x", c, 60.), ("tass h y", d, 60.), ("arm v", v0, 26.), ("arm h", v1, 26.),
                     ("luta", q.f.luta + p.luta, 3.), ("boj", p.boj, 4.6), ("strack", q.f.strack + p.strack, 0.04), ("rikt", p.rikt, 0.14), ("ligg", q.ligg, 0.05), ("öra v", q.vat[0] + p.oron[0], 26.), ("öra h", q.vat[1] + p.oron[1], 26.), ("sank", p.sank, 14.)] };
@@ -456,7 +491,7 @@ mod test {
     /// visaren och solen kommer ur samma klockslag, visaren går bara medurs, och glidningarna är så långa som receptet säger
     #[test]
     fn klockan() {
-        assert_eq!(GLID.map(glidtid), [1.2, 1.5, 1.2, 3., 1.2]);
+        assert_eq!(GLID.map(glidtid), [1.2, 1.5, 1.2, 1.5, 1.2, 1.2, 1.2]);
         for (n, g) in GLID.iter().enumerate() {
             let mut fore = g[0];
             for i in 0..=400 { let h = klockslag(n, i as f64 / 60.); assert!(h >= fore, "visaren backar"); fore = h;
@@ -471,7 +506,7 @@ mod test {
         for (h, v) in [(7., 163.), (10., 125.), (12., 90.), (18., 17.)] { assert!((solen(h)[0] - v).abs() < 1e-9); }
         // natt: solen är helt bakom klockan (strålarna 97 + kanten 9 px inom ramens 320), månen framme. Dag: tvärtom.
         for h in [5., 19.] { assert!(solen(h)[1] + 106. < 320. && manen(h).0[1] == BAGE); }
-        for h in [7., 10., 12., 18.] { assert!(manen(h).0[1] + 101. < 320.); }
+        for h in [7., 10., 12., 15., 17., 18.] { assert!(manen(h).0[1] + 101. < 320.); }
     }
     /// en arm som når utanför kroppen sitter fast i axeln (armen är 188 px lång, och roten får börja 60 px ut i pälsen)
     #[test]

@@ -1,0 +1,32 @@
+n01  [happy] Das ist der Buchstabe N!
+n02  [happy] Hallo, N!
+n03  [happy] Ein Nashorn!
+n04  [happy] Nashorn fängt mit N an!
+n05  [warm] Hallo, kleines Nashorn!
+n06  [happy] Das Nashorn will was rollen.
+n07  [warm] Aber hier ist gar nichts.
+n08  [playful] Lieber Malstift, malst du was Kleines?
+n09  [curious] Was sagst du, kleines Nashorn?
+n10  [curious] Es soll mit N anfangen?
+n11  [surprised] Oh! Ein Auto!
+n12  [playful] Das Auto ist doch viel zu groß!
+n13  [playful] Auto fängt nicht mit N an.
+n14  [warm] Tschüss, Auto!
+n15  [playful] Was Kleines mit N, bitte!
+n16  [happy] Eine Nuss!
+n17  [happy] Nuss fängt auch mit N an!
+n18  [playful] Ein Stups mit der Nase! Kuller, kuller!
+n19  [surprised] Huch! Die Nuss rollt ja weg!
+n20  [curious] Wo kann die Nuss denn liegen? Malst du es, lieber Malstift?
+n21  [happy] Ein Nest!
+n22  [happy] Nest fängt auch mit N an!
+n23  [playful] Noch ein Stups! Kuller, kuller, plopp!
+n24  [happy] Die Nuss liegt im Nest!
+n25  [happy] Toll gemacht, kleines Nashorn!
+n26  [curious] Wo ist das Nashorn?
+n27  [happy] Da ist es!
+n28  [laughs] Haha! Der Malstift hat das Auto fallen lassen!
+n29  [curious] Was fängt nicht mit N an?
+n30  [warm] Nashorn, Nuss, Nest.
+n31  [happy] Alle drei fangen mit N an!
+n32  [happy] Tanz, kleines Nashorn, tanz!

@@ -1,0 +1,36 @@
+l01  [happy] Das ist der Buchstabe L!
+l02  [happy] Hallo, L!
+l03  [happy] Ein Lamm!
+l04  [happy] Lamm fängt mit L an!
+l05  [warm] Hallo, kleines Lamm!
+l06  [happy] Das Lamm will Kuckuck spielen.
+l07  [curious] Aber wo passt es dahinter?
+l08  [playful] Lieber Malstift, malst du was Großes?
+l09  [curious] Was sagst du, kleines Lamm?
+l10  [curious] Es soll mit L anfangen?
+l11  [surprised] Oh! Eine Kuh!
+l12  [playful] Die Kuh läuft doch weg!
+l13  [playful] Kuh fängt nicht mit L an.
+l14  [warm] Tschüss, liebe Kuh!
+l15  [playful] Was Großes mit L, bitte!
+l16  [happy] Ein Lastwagen!
+l17  [happy] Lastwagen fängt auch mit L an!
+l18  [playful] Schnell dahinter, kleines Lamm!
+l19  [curious] Wo ist das Lamm denn?
+l20  [happy] Kuckuck! Da ist es!
+l21  [playful] Noch mal! Kuckuck!
+l22  [playful] Lieber Malstift, malst du noch was mit L?
+l23  [happy] Laub!
+l24  [happy] Laub fängt auch mit L an!
+l25  [happy] Ein großer Haufen Laub!
+l26  [playful] Hinein ins Laub!
+l27  [curious] Oh, ich sehe zwei Ohren!
+l28  [happy] Kuckuck!
+l29  [happy] Hui! Das Laub fliegt!
+l30  [curious] Wo ist das Lamm?
+l31  [happy] Da ist es!
+l32  [laughs] Haha! Der Malstift hat die Kuh fallen lassen!
+l33  [curious] Was fängt nicht mit L an?
+l34  [warm] Lamm, Lastwagen, Laub.
+l35  [happy] Alle drei fangen mit L an!
+l36  [happy] Tanz, kleines Lamm, tanz!

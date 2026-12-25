@@ -1,0 +1,33 @@
+p01  [happy] Das ist der Buchstabe P!
+p02  [happy] Hallo, P!
+p03  [happy] Ein Panda!
+p04  [happy] Panda fängt mit P an!
+p05  [warm] Hallo, kleiner Panda!
+p06  [curious] Schau mal, eine Wolke!
+p07  [surprised] Tropf, tropf! Es regnet!
+p08  [warm] Oje! Der Panda wird ganz nass.
+p09  [playful] Lieber Malstift, malst du was gegen den Regen?
+p10  [curious] Was sagst du, kleiner Panda?
+p11  [curious] Es soll mit P anfangen?
+p12  [surprised] Oh! Eine Ente!
+p13  [playful] Die Ente mag den Regen!
+p14  [playful] Ente fängt nicht mit P an.
+p15  [warm] Tschüss, kleine Ente!
+p16  [playful] Was gegen den Regen mit P, bitte!
+p17  [happy] Ein Palmblatt!
+p18  [happy] Palmblatt fängt auch mit P an!
+p19  [happy] Jetzt bleibt der Panda trocken!
+p20  [curious] Platsch, platsch! Wer kommt denn da?
+p21  [happy] Ein Pinguin!
+p22  [happy] Pinguin fängt auch mit P an!
+p23  [warm] Oje! Der Pinguin ist ganz nass.
+p24  [warm] Komm her! Hier ist Platz für zwei.
+p25  [happy] Schau mal, der Regen ist weg!
+p26  [playful] Platsch! Rein in die Pfütze!
+p27  [curious] Wo ist der Panda?
+p28  [happy] Da ist er!
+p29  [laughs] Haha! Der Malstift hat die Ente fallen lassen!
+p30  [curious] Was fängt nicht mit P an?
+p31  [warm] Panda, Palmblatt, Pinguin.
+p32  [happy] Alle drei fangen mit P an!
+p33  [happy] Tanz, kleiner Panda, tanz!

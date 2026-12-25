@@ -1,9 +1,9 @@
 #!/bin/bash
 # Förhandsvisning av hela filmen (960 × 540, 30 bilder/s) med röst, ljud och prenumerera-kortet sist.
-# Skriver god-natt-dinon-ny.mp4. Kontrollera den och byt sedan ut god-natt-dinon-snabb.mp4 för hand.
-#   bash produktion/da2/god-natt-dinon/rendera-snabb.sh          DAL=1 före: platsen i den långa dalen, skriver god-natt-dinon-dalen.mp4
+# Skriver god-natt-dinon-dalen.mp4 (vid grottan).
+#   bash produktion/da2/god-natt-dinon/rendera-snabb.sh          UTANDAL=1 före: den gamla platsen, skriver god-natt-dinon-ny.mp4
 set -euo pipefail
-cd "$(dirname "$0")/../../.."; SCEN=produktion/da2/god-natt-dinon; KORT=produktion/da2/outro/prenumerera-dinoland.mp4; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; FRAGA="rost${DAL:+&dal}"; [ -n "${DAL:-}" ] && UT=dalen || UT=ny
+cd "$(dirname "$0")/../../.."; SCEN=produktion/da2/god-natt-dinon; KORT=produktion/da2/outro/prenumerera-dinoland.mp4; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; FRAGA="rost${UTANDAL:+&utandal}"; [ -n "${UTANDAL:-}" ] && UT=ny || UT=dalen
 bash verktyg/rendera-plats.sh bash -c "LK_FPS=30 node produktion/three-rum/render.mjs $SCEN --snabb --fraga '$FRAGA' --ut '$T/bild.mp4' && node produktion/three-rum/render.mjs $SCEN --bara-ljud --fraga '$FRAGA'"
 ffmpeg -y -loglevel error -i "$T/bild.mp4" -i "$(ls -t $SCEN/*effekter*.wav | head -1)" -map 0:v -map 1:a -af "volume=9.1dB,alimiter=limit=0.79:attack=5:release=80:level=false" -c:v copy -c:a pcm_s16le -shortest "$T/film.mov"
 # kortet läggs på samma nivå som filmens sista minut (den är tyst, så inte de vanliga +10 dB)
