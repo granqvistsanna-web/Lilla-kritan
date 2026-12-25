@@ -28009,9 +28009,10 @@
   "sec": 1,
   "tags": [],
   "note": "generate elk with har to make it fit better",
-  "fixed": false,
+  "fixed": true,
   "at": 1798199884971,
-  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)"
+  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)",
+  "fixedAt": 1798202778912
  },
  "vugzopiekdmy2xt4io": {
   "ep": "ABC-b4",
