@@ -1,5 +1,5 @@
 {
- "at": 1798242257,
+ "at": 1798242259,
  "jobb": [
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v2.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "lager.mjs",
    "vad": "render",
-   "koad": 1798242182
+   "koad": 1798242182,
+   "start": 1798242258
   },
   {
    "text": "okänt jobb",
