@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 093 Dobranoc, farmo
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-093-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/miniatyr-strimma-pl.png`, miniatyrtext: "Dobranoc, / farmo!". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-093-pl.mp4` (3:31). Miniatyr: `thumbnail/miniatyr-strimma-pl.png`, miniatyrtext: "Dobranoc, / farmo!". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `pl/rost.txt`. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Samma ljud som i den svenska filmen.
 
@@ -22,14 +22,14 @@ Nad farmą zachodzi słoneczko i wszyscy idą spać. Kredka pomoże nam powiedzi
 Krótka rysowana bajka na dobranoc dla małych dzieci w wieku około 1–3 lat, do wspólnego oglądania przed snem. Do wspólnej zabawy: mówimy dobranoc zwierzątkom, jednemu po drugim, ziewamy z barankiem i liczymy gwiazdki.
 
 0:00 Słoneczko zachodzi nad farmą
-[rad 05] Traktor wraca do domu
-[rad 10] Dobranoc, krówko
-[rad 14] Dobranoc, świnko
-[rad 17] Dobranoc, baranku
-[rad 41] Dobranoc, kurko i kurczaczki
-[rad 21] Dobranoc, stodoło
-[rad 24] Osiem gwiazdek
-[rad 27] Cała farma już śpi
+0:18 Traktor wraca do domu
+0:45 Dobranoc, krówko
+1:13 Dobranoc, świnko
+1:37 Dobranoc, baranku
+2:06 Dobranoc, kurko i kurczaczki
+2:34 Dobranoc, stodoło
+2:46 Osiem gwiazdek
+3:03 Cała farma już śpi
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 
