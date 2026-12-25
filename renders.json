@@ -1,5 +1,5 @@
 {
- "at": 1798157790,
+ "at": 1798157850,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798155124,
    "start": 1798155921,
    "slut": 1798157117,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798155838,
-   "start": 1798156546,
-   "slut": 1798156588,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "render",
    "koad": 1798157121,
-   "start": 1798157708
+   "start": 1798157708,
+   "slut": 1798157850,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
