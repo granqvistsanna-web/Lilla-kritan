@@ -1,5 +1,5 @@
 {
- "at": 1798170310,
+ "at": 1798170317,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "kontrollsv.sh",
    "vad": "kontroll",
-   "koad": 1798170016
+   "koad": 1798170016,
+   "start": 1798170317
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
