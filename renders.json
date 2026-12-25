@@ -1,5 +1,5 @@
 {
- "at": 1798188167,
+ "at": 1798188184,
  "jobb": [
   {
    "text": "oppna.sh",
@@ -7,14 +7,6 @@
    "koad": 1798183685,
    "start": 1798183685,
    "slut": 1798183918,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/fordon-mix/intro/intro-v2.mp4",
-   "vad": "render",
-   "koad": 1798183687,
-   "start": 1798183702,
-   "slut": 1798183751,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188165,
-   "start": 1798188165
+   "start": 1798188165,
+   "slut": 1798188183,
+   "kod": 0
   }
  ]
 }
