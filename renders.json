@@ -1,14 +1,6 @@
 {
- "at": 1798217772,
+ "at": 1798217778,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "kort bit",
-   "koad": 1798217465,
-   "start": 1798217465,
-   "slut": 1798217483,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798217717,
-   "start": 1798217762
+   "start": 1798217762,
+   "slut": 1798217778,
+   "kod": 0
   }
  ]
 }
