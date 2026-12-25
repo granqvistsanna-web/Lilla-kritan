@@ -27783,5 +27783,65 @@
   "at": 1798141056189,
   "render": "2026-12-24 16:47 (riggprov: nio rörelser, utan röst)",
   "fixedAt": 1798143665577
+ },
+ "xqnnhoedogmy24rj5x": {
+  "ep": "dinoland-4-dal",
+  "time": "0:35",
+  "sec": 35,
+  "tags": [],
+  "note": "make fruit red and look more like frut",
+  "fixed": false,
+  "at": 1798151144901,
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+ },
+ "r9nhkiot46my24s19j": {
+  "ep": "dinoland-4-dal",
+  "time": "1:44",
+  "sec": 104,
+  "tags": [],
+  "note": "raise mouth a bit",
+  "fixed": false,
+  "at": 1798151168359,
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+ },
+ "ccari9jmojmy24sd5w": {
+  "ep": "dinoland-4-dal",
+  "time": "2:11",
+  "sec": 131,
+  "tags": [],
+  "note": "raise mouth a bit",
+  "fixed": false,
+  "at": 1798151183780,
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+ },
+ "a2jxrhfuymmy24suac": {
+  "ep": "dinoland-4-dal",
+  "time": "2:36",
+  "sec": 156,
+  "tags": [],
+  "note": "sit on head instead of nose",
+  "fixed": false,
+  "at": 1798151205972,
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+ },
+ "qvkthr18xmmy24t2lo": {
+  "ep": "dinoland-4-dal",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "polish light and filter",
+  "fixed": false,
+  "at": 1798151216747,
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+ },
+ "fkl1kynyunmy24tbzg": {
+  "ep": "dinoland-4-dal",
+  "time": "3:02",
+  "sec": 182,
+  "tags": [],
+  "note": "polish animations and look for improvements",
+  "fixed": false,
+  "at": 1798151228908,
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
  }
 }
