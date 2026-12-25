@@ -1,5 +1,5 @@
 {
- "at": 1798162098,
+ "at": 1798162153,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
@@ -8,14 +8,6 @@
    "start": 1798160521,
    "slut": 1798160753,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1798160401,
-   "start": 1798160672,
-   "slut": 1798160672,
-   "kod": 254
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798161630,
-   "start": 1798162066
+   "start": 1798162066,
+   "slut": 1798162152,
+   "kod": 0
   },
   {
    "text": "produktion/da2/",
