@@ -1,14 +1,6 @@
 {
- "at": 1798188799,
+ "at": 1798188909,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798188488,
-   "start": 1798188488,
-   "slut": 1798188490,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798188798,
-   "start": 1798188798
+   "start": 1798188798,
+   "slut": 1798188909,
+   "kod": 0
   }
  ]
 }
