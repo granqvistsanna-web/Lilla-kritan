@@ -28448,9 +28448,10 @@
   "sec": 239,
   "tags": [],
   "note": "polish arm and bulle",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205410165,
-  "render": "2026-12-25 14:23 (ny öppen väska där man ser ner i fodret, hela väskan i bild på picknicken, utan röst)"
+  "render": "2026-12-25 14:23 (ny öppen väska där man ser ner i fodret, hela väskan i bild på picknicken, utan röst)",
+  "fixedAt": 1798218150648
  },
  "od01282a1lmy313nrs": {
   "ep": "dinoland-3-dal",
