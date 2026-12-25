@@ -1,14 +1,6 @@
 {
- "at": 1798188220,
+ "at": 1798188221,
  "jobb": [
-  {
-   "text": "oppna.sh",
-   "vad": "render",
-   "koad": 1798183685,
-   "start": 1798183685,
-   "slut": 1798183918,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -124,7 +116,10 @@
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
-   "koad": 1798188219
+   "koad": 1798188219,
+   "start": 1798188220,
+   "slut": 1798188220,
+   "kod": 127
   }
  ]
 }
