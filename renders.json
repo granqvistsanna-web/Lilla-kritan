@@ -1,14 +1,6 @@
 {
- "at": 1798240841,
+ "at": 1798240859,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798239316,
-   "start": 1798239316,
-   "slut": 1798239340,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v2.mp4",
    "vad": "render",
    "koad": 1798240599,
-   "start": 1798240840
+   "start": 1798240840,
+   "slut": 1798240858,
+   "kod": 143
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
