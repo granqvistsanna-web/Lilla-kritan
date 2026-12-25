@@ -1,14 +1,6 @@
 {
- "at": 1798164430,
+ "at": 1798164467,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798162647,
-   "start": 1798162902,
-   "slut": 1798163016,
-   "kod": 1
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/115-algens-vecka/../../avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798163738,
-   "start": 1798164279
+   "start": 1798164279,
+   "slut": 1798164467,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
