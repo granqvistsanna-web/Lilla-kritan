@@ -1,5 +1,5 @@
 {
- "at": 1798218573,
+ "at": 1798218578,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -7,14 +7,6 @@
    "koad": 1798217866,
    "start": 1798217866,
    "slut": 1798218043,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798217885,
-   "start": 1798217885,
-   "slut": 1798217984,
    "kod": 0
   },
   {
@@ -77,7 +69,9 @@
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
    "vad": "render",
    "koad": 1798218329,
-   "start": 1798218390
+   "start": 1798218390,
+   "slut": 1798218578,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg7-bild.mp4",
