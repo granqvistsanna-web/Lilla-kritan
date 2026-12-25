@@ -1,5 +1,5 @@
 {
- "at": 1798168648,
+ "at": 1798168655,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798166187,
    "start": 1798167044,
    "slut": 1798167720,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798166540,
-   "start": 1798167532,
-   "slut": 1798167546,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
    "vad": "render",
    "koad": 1798167977,
-   "start": 1798168563
+   "start": 1798168563,
+   "slut": 1798168655,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
