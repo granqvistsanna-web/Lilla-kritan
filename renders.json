@@ -1,5 +1,5 @@
 {
- "at": 1798173546,
+ "at": 1798173603,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798171987,
    "start": 1798172197,
    "slut": 1798172427,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798172060,
-   "start": 1798172211,
-   "slut": 1798172253,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
    "koad": 1798173162,
-   "start": 1798173268
+   "start": 1798173268,
+   "slut": 1798173602,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
