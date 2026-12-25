@@ -1,5 +1,5 @@
 {
- "at": 1798203326,
+ "at": 1798203376,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798203220,
    "start": 1798203325
+  },
+  {
+   "text": "stillar.sh",
+   "vad": "render",
+   "koad": 1798203376
   }
  ]
 }
