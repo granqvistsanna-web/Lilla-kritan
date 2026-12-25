@@ -1,5 +1,5 @@
 {
- "at": 1798180111,
+ "at": 1798180112,
  "jobb": [
   {
    "text": "produktion/da2/outro",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/outro/rendera.sh",
    "vad": "render",
-   "koad": 1798180036
+   "koad": 1798180036,
+   "start": 1798180112
   },
   {
    "text": "ren.sh",
