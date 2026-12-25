@@ -1,5 +1,5 @@
 {
- "at": 1798167829,
+ "at": 1798167831,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -166,6 +166,11 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798167822
+  },
+  {
+   "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
+   "vad": "render",
+   "koad": 1798167829
   }
  ]
 }
