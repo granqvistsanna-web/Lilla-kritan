@@ -45,5 +45,5 @@ for m in re.finditer(r'(?m)^(\d+):(\d\d) (.+)$', s):
 if L - forra < 10: print('  FEL: sista kapitlet är kortare än 10 s')
 if '--skriv' in sys.argv and not fel:
     s = re.sub(r'\((?:inte färdig|ca |längd)[^)]*\)', f'({ms(round(L))})', s, count=1)
-    s = re.sub(r'(?m)^\*\*Kapitlen saknar tider:\*\*.*$', 'Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.', s)
+    s = re.sub(r'(?m)^(?:\*\*Kapitlen saknar tider:\*\*|Kapitlen är räknade ur filmens tidsdata).*$', 'Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.', s)
     open(md, 'w').write(s); print('skrivet:', md)

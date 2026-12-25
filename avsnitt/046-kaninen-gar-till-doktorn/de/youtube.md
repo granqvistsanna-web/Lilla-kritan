@@ -4,7 +4,7 @@ Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-046-de.mp4` (5:41
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-Kapitlen är räknade ur filmens tidsdata, avrundat nedåt, minst 10 s per kapitel. Filmen var inte färdig: jämför med slutfilmen före uppladdning.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 ## Titel
 
