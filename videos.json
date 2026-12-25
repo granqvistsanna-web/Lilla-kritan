@@ -24357,5 +24357,13 @@
   "file": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning-text.mp4",
   "status": "granska",
   "name": "120 Bussen till havet"
+ },
+ "JP-short-075-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-staende-1225-2205.mp4",
+  "duration": 23.5,
+  "rendered": "2026-12-25 22:05 (helskärm 1080×1920 ur boken, utan suddig ruta. Kritan går en aning utanför högerkanten när den ritar takfoten)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/01-en-rod-lada-staende.mp4",
+  "status": "granska",
+  "name": "Short 075-1 stående: En röd lada (31 dec)"
  }
 }
