@@ -1,5 +1,5 @@
 {
- "at": 1798214505,
+ "at": 1798214507,
  "jobb": [
   {
    "text": "riggtest.py",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4",
    "vad": "render",
-   "koad": 1798214505
+   "koad": 1798214505,
+   "start": 1798214505
   }
  ]
 }
