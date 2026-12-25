@@ -1,5 +1,5 @@
 {
- "at": 1798242183,
+ "at": 1798242195,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-en/boken --en",
@@ -8,14 +8,6 @@
    "start": 1798240621,
    "slut": 1798241130,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v2.mp4",
-   "vad": "render",
-   "koad": 1798240599,
-   "start": 1798240840,
-   "slut": 1798240858,
-   "kod": 143
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798242115,
-   "start": 1798242160
+   "start": 1798242160,
+   "slut": 1798242195,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
