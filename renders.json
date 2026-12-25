@@ -1,5 +1,5 @@
 {
- "at": 1798157970,
+ "at": 1798157983,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
-   "koad": 1798157246
+   "koad": 1798157246,
+   "start": 1798157982
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
