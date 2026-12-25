@@ -1,5 +1,5 @@
 {
- "at": 1798209176,
+ "at": 1798209190,
  "jobb": [
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
-   "koad": 1798207632
+   "koad": 1798207632,
+   "start": 1798209189
   },
   {
    "text": "okänt jobb",
