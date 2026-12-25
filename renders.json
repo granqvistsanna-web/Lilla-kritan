@@ -1,5 +1,5 @@
 {
- "at": 1798158388,
+ "at": 1798158395,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798156605,
    "start": 1798157132,
    "slut": 1798157647,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798156683,
-   "start": 1798157179,
-   "slut": 1798157213,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798158073,
-   "start": 1798158239
+   "start": 1798158239,
+   "slut": 1798158394,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
