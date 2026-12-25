@@ -1,5 +1,5 @@
 {
- "at": 1798241808,
+ "at": 1798241849,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1798240157,
    "slut": 1798240836,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v2.mp4",
-   "vad": "render",
-   "koad": 1798240300,
-   "start": 1798240315,
-   "slut": 1798240339,
-   "kod": 137
   },
   {
    "text": "okänt jobb",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/080-de/boken --de",
    "vad": "kort bit",
    "koad": 1798241272,
-   "start": 1798241364
+   "start": 1798241364,
+   "slut": 1798241848,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
