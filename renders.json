@@ -1,5 +1,5 @@
 {
- "at": 1798169483,
+ "at": 1798169488,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
-   "koad": 1798169202
+   "koad": 1798169202,
+   "start": 1798169488
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
