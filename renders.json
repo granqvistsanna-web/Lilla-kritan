@@ -1,14 +1,6 @@
 {
- "at": 1798223877,
+ "at": 1798224129,
  "jobb": [
-  {
-   "text": "produktion/da2/intro/rendera.mjs",
-   "vad": "render",
-   "koad": 1798221151,
-   "start": 1798221151,
-   "slut": 1798221172,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798223876,
-   "start": 1798223876
+   "start": 1798223876,
+   "slut": 1798224128,
+   "kod": 0
   }
  ]
 }
