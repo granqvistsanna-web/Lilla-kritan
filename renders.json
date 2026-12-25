@@ -1,5 +1,5 @@
 {
- "at": 1798161789,
+ "at": 1798161811,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -152,11 +152,6 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798161649
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/rost.txt",
-   "vad": "render",
-   "koad": 1798161782
   }
  ]
 }
