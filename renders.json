@@ -1,5 +1,5 @@
 {
- "at": 1798218656,
+ "at": 1798218672,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
    "vad": "render",
-   "koad": 1798218641
+   "koad": 1798218641,
+   "start": 1798218671
   },
   {
    "text": "okänt jobb",
