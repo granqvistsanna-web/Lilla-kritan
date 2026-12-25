@@ -68,18 +68,10 @@ Kapitlen slogs ihop för att YouTube kräver minst 10 sekunder per kapitel.
 
 **Att titta på:** miniatyren till 061 Tvättbjörnen bygger i sanden visar ett sandslott, men inget slott byggs i filmen. Bilden är samma på alla språk och är inte ändrad.
 
-**Kapitel att klistra in i 15 polska filmer på Mała Kredka.** De laddades upp utan kapitel eftersom tiderna saknades. Nu är de uppmätta och står i varje `pl/youtube.md`. Inget är ändrat på YouTube. Klistra in raderna i beskrivningen, helst före premiären:
+**Kapitlen i 15 polska filmer på Mała Kredka är inlagda på YouTube** den 25 december av huvudsessionen, som skriver att du sa ja till det där. Klistra inte in dem igen. Resten av beskrivningarna är oförändrade.
 
-| Premiär | Film |
-|---|---|
-| 24 dec (ute) | 072 |
-| 26 dec | 073 |
-| 28 dec | 066 |
-| 30 dec | 075 |
-| 1 jan | 076 |
-| 5 jan | 080 |
-| 7, 9, 11, 13, 15, 17 jan | 020, 021, 024, 026, 027, 028 |
-| 19, 21, 23 jan | 049, 058, 069 |
+- Redan offentliga: 020, 066, 072, 073, 075, 076 och 080
+- Schemalagda 9–23 januari: 021, 024, 026, 027, 028, 049, 058 och 069
 
 **Små förskjutningar i äldre tyska texter.** I flera uppladdade tyska filmer (bland annat 020, 049, 054, 060, 062, 064 och 065) ligger kapitlen någon eller några sekunder från repliken. Det stör knappast, så de är inte ändrade.
 
