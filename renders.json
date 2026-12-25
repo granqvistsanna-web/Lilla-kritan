@@ -1,14 +1,6 @@
 {
- "at": 1798158586,
+ "at": 1798158602,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798156605,
-   "start": 1798157132,
-   "slut": 1798157647,
-   "kod": 0
-  },
   {
    "text": "ljud-om.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798158179,
-   "start": 1798158586
+   "start": 1798158586,
+   "slut": 1798158602,
+   "kod": 0
   },
   {
    "text": "produktion/da2/",
