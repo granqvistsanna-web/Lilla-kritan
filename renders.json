@@ -1,14 +1,6 @@
 {
- "at": 1798183104,
+ "at": 1798183149,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-tandkram.mp4",
-   "vad": "render",
-   "koad": 1798182253,
-   "start": 1798182374,
-   "slut": 1798182501,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "kort bit",
    "koad": 1798183102,
-   "start": 1798183102
+   "start": 1798183102,
+   "slut": 1798183148,
+   "kod": 0
   }
  ]
 }
