@@ -1,14 +1,6 @@
 {
- "at": 1798241273,
+ "at": 1798241311,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798239404,
-   "start": 1798239404,
-   "slut": 1798239555,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v2.mp4",
    "vad": "render",
    "koad": 1798240874,
-   "start": 1798240964
+   "start": 1798240964,
+   "slut": 1798241310,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
