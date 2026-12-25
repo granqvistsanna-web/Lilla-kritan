@@ -1,5 +1,5 @@
 {
- "at": 1798225186,
+ "at": 1798232406,
  "jobb": [
   {
    "text": "prov.py",
@@ -120,6 +120,11 @@
    "start": 1798225060,
    "slut": 1798225186,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798232406
   }
  ]
 }
