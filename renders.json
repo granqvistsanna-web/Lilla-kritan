@@ -1,5 +1,5 @@
 {
- "at": 1798166936,
+ "at": 1798166977,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1798164904,
    "slut": 1798166187,
    "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798164800,
-   "start": 1798165432,
-   "slut": 1798165441,
-   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -69,7 +61,9 @@
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798165243,
-   "start": 1798165965
+   "start": 1798165965,
+   "slut": 1798166977,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
