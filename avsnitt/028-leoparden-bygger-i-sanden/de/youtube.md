@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 028 Der Leopard backt Sandkuchen
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-028-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Sandkuchen / backen!". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-028-de.mp4` (4:18). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Sandkuchen / backen!". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 ## Titel
 
@@ -20,17 +20,17 @@ Der Leopard ist am Strand und will im Sand bauen. Ups, der Sand rutscht runter! 
 Ein gezeichnetes Bilderbuch übers Spielen am Strand, für kleine Kinder von etwa 1 bis 3 Jahren, mit kurzen Sätzen, vielen Wiederholungen und Zeit zum Schauen. Zum Mitmachen: Wir klopfen mit, suchen die Schaufel, zählen drei Sandkuchen und hüpfen über die Wellen: hopp!
 
 0:00 Der Malstift malt. Was wird das wohl?
-[rad 03] Ein Leopard! Hallo, kleiner Leopard!
-[rad 06] Ups! Der Sand rutscht runter
-[rad 09] Der Malstift malt einen Eimer
-[rad 13] Ein Eimer auf dem Kopf!
-[rad 15] Klopf, klopf … ein Sandkuchen!
-[rad 18] Wo ist die Schaufel?
-[rad 20] Da! Hinter dem Eimer
-[rad 22] Drei Sandkuchen!
-[rad 23] Kleine Wellen. Hopp!
-[rad 31] Der Malstift malt einen Schwimmring. Platsch, platsch!
-[rad 26] Tschüss, kleiner Leopard!
+0:19 Ein Leopard! Hallo, kleiner Leopard!
+0:39 Ups! Der Sand rutscht runter
+0:55 Der Malstift malt einen Eimer
+1:27 Ein Eimer auf dem Kopf!
+1:42 Klopf, klopf … ein Sandkuchen!
+2:04 Wo ist die Schaufel?
+2:20 Da! Hinter dem Eimer
+2:34 Drei Sandkuchen!
+2:46 Kleine Wellen. Hopp!
+3:13 Der Malstift malt einen Schwimmring. Platsch, platsch!
+3:54 Tschüss, kleiner Leopard!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 
