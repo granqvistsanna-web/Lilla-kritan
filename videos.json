@@ -24200,11 +24200,11 @@
   "approved": 1798210131015
  },
  "121": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/121-1225-1841.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/121-1225-1849.mp4",
   "duration": 153.5,
-  "rendered": "2026-12-25 18:41 (ljusgul bakgrund FFF6CF i stället för vit; i övrigt samma film; ljudet orört till 28/12)",
-  "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-gul.mp4",
+  "rendered": "2026-12-25 18:50 (ljusblå bakgrund, ljusare sand, mörkgrå grävskopa; i övrigt samma film; ljudet orört till 28/12)",
+  "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-bla.mp4",
   "status": "granska",
-  "name": "121 Tittut med fordonen i sandlådan (nytt utseende C, ljusgul bakgrund)"
+  "name": "121 Tittut med fordonen i sandlådan (nytt utseende C, ljusblå)"
  }
 }
