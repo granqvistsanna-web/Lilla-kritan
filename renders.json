@@ -1,5 +1,5 @@
 {
- "at": 1798180453,
+ "at": 1798180459,
  "jobb": [
   {
    "text": "blink.sh",
@@ -142,6 +142,11 @@
    "text": "produktion/da2/outro/rendera.sh",
    "vad": "render",
    "koad": 1798180453
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "förhandsvisning",
+   "koad": 1798180458
   }
  ]
 }
