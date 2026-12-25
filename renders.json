@@ -1,14 +1,6 @@
 {
- "at": 1798238839,
+ "at": 1798239308,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798232408,
-   "start": 1798232408,
-   "slut": 1798232728,
-   "kod": 0
-  },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798238837,
-   "start": 1798238837
+   "start": 1798238837,
+   "slut": 1798239308,
+   "kod": 0
   }
  ]
 }
