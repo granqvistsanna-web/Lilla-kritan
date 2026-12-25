@@ -1,14 +1,6 @@
 {
- "at": 1798186581,
+ "at": 1798186770,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798183086,
-   "start": 1798183086,
-   "slut": 1798183087,
-   "kod": 127
-  },
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "pussel-prov.py",
    "vad": "render",
    "koad": 1798186404,
-   "start": 1798186404
+   "start": 1798186404,
+   "slut": 1798186770,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/mix-9/bygg-utkast-9.sh",
