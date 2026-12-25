@@ -1,14 +1,6 @@
 {
- "at": 1798163042,
+ "at": 1798163135,
  "jobb": [
-  {
-   "text": "produktion/da2/",
-   "vad": "render",
-   "koad": 1798160667,
-   "start": 1798160863,
-   "slut": 1798161649,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798162824,
-   "start": 1798162959
+   "start": 1798162959,
+   "slut": 1798163135,
+   "kod": 1
   },
   {
    "text": "produktion/da2/",
