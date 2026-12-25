@@ -1,5 +1,5 @@
 {
- "at": 1798181433,
+ "at": 1798181458,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -7,14 +7,6 @@
    "koad": 1798180458,
    "start": 1798180624,
    "slut": 1798180898,
-   "kod": 0
-  },
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798180558,
-   "start": 1798180709,
-   "slut": 1798180732,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798181399,
-   "start": 1798181414
+   "start": 1798181414,
+   "slut": 1798181458,
+   "kod": 0
   },
   {
    "text": "produktion/da2/unge-prov",
