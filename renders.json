@@ -1,5 +1,5 @@
 {
- "at": 1798205560,
+ "at": 1798205613,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798203547,
    "start": 1798203757,
    "slut": 1798204073,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel",
-   "vad": "render",
-   "koad": 1798203824,
-   "start": 1798203900,
-   "slut": 1798204040,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
    "koad": 1798204375,
-   "start": 1798204857
+   "start": 1798204857,
+   "slut": 1798205612,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
