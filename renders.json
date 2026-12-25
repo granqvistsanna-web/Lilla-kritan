@@ -1,5 +1,5 @@
 {
- "at": 1798211851,
+ "at": 1798211943,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -126,6 +126,16 @@
    "vad": "render",
    "koad": 1798211850,
    "start": 1798211850
+  },
+  {
+   "text": "riggtest.py",
+   "vad": "render",
+   "koad": 1798211943
+  },
+  {
+   "text": "riggtest.py",
+   "vad": "render",
+   "koad": 1798211943
   }
  ]
 }
