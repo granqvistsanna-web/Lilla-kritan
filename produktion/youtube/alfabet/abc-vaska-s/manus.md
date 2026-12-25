@@ -11,7 +11,7 @@ Orden är **spade, simring, sandaler, smörgås** och **sandslott**, alla med et
 | Roll | Vad | Finns |
 |---|---|---|
 | Älgen | riggen `kritan::ella`, i **simglasögon** uppskjutna i pannan | glasögonen **ny Flow-bild** på älgen, klipps ut som halmhatten |
-| Väskan | `rekvisita/resvaska` i havsblått (förslag `#2F7FC1`) | delarna finns, färgas om |
+| Väskan | `assets/rekvisita/resvaska/cut/havsbla/`, havsblå (förslag `#2F7FC1`): stängd, uppifrån och den **nya öppna väskan** i tre lager (lock, låda, framvägg), där man ser ner i fodret | ja, omfärgad 25/12 med `skript/farga.py` |
 | S:et | S-märket ur recept 3, smaragdgrönt (`#1E9E6A`), uppe till vänster. Det säger ljudet *sss*, aldrig namnet. Tonerna i `assets/ljud/roster/alfabet/abc-s-recept-3/` (`x-glad`, `x-ja`, `x-nej`, `x-hejda`) | ja |
 | Spaden | `assets/rekvisita/spade-rod/cut/spade-rod.png`, rött blad och gult skaft. Den andra (`spade`) har smalt blad och blir en otydlig siluett | ja |
 | Simringen | `assets/rekvisita/badring/cut/` (`badring`, `badring-bak`, `badring-fram`), röd och vit. Malin säger *simring* | ja |
@@ -21,6 +21,8 @@ Orden är **spade, simring, sandaler, smörgås** och **sandslott**, alla med et
 | Sandslottet, kritan ritar | `assets/rekvisita/sandslott/cut/sandslott.png` | ja, konturen görs |
 | Sanden | sandkorn, högen och tornet som rinner isär | i kod |
 | Stranden | ljus sand, en smal blå rand hav långt bort, slät himmel | i kod |
+
+**Väskan (25/12):** samma väska som i B efter ombygget. Det som kastas faller ner i öppningen och försvinner bakom framväggen, och framme kommer sakerna upp bakom den. Koden är `vaskan()` i `packa-b/fframes/src/video.rs`, måtten i `resvaska-oppen.json`. Byts färgen görs väskan om med ett kommando, se `rekvisita/resvaska.md`.
 
 **Färgen (förslag):** ljusblå vägg (`#D6E8F5`) med svaga ljusa prickar, ännu ljusare golv (`#EBF4FA`). Den röda spaden, den röda simringen och de gula sandalerna syns tydligt mot den. På stranden blir väggen himmel och golvet sand (`#F3E2BF`).
 

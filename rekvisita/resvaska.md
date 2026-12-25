@@ -19,6 +19,16 @@ Används i: *ABC väska* (Kritans ABC recept 4) (`format/abc-recept-4-packa-vask
 
 Lager bakifrån: `oppen-lock`, `oppen-lada`, saken som packas, `oppen-fram`. `resvaska-lock-in.png` och `resvaska-oppen.png` används inte längre i filmen.
 
+**Andra färger (ABC väska, en färg per bokstav, 2026-12-25):** `uv run --with pillow --with numpy assets/rekvisita/resvaska/skript/farga.py <namn> <hex>` färgar om alla sju delarna (stängd, bas, lock-ut, uppifrån och den öppna väskans tre lager) och lägger dem i `cut/<namn>/`. Bara det tealfärgade byter färg; fodret, spännet, hjulen, den vita kanten och kritstrecken är kvar. Måtten i de två json-filerna gäller alla färger.
+
+| Mapp | Färg | Film |
+|---|---|---|
+| `cut/` | teal `#2E8B7A` | B |
+| `cut/havsbla/` | `#2F7FC1` | S (förslag) |
+| `cut/rod/` | `#D6453D` | P (förslag) |
+| `cut/lila/` | `#8A63C0` | T (förslag) |
+
+
 ```prompt-oppen-bred
 Two reference images of the same teal child's suitcase standing OPEN, drawn in neat soft wax crayon and oil pastel with a clean white sticker border. Image 1 shows the exact SHAPE and PROPORTIONS to keep: a very WIDE and LOW suitcase seen from the side, the bottom box about four times as wide as it is tall, on two small dark grey wheels, with a wide lid flipped straight up behind it that is exactly as wide as the box. Image 2 shows HOW the open inside should be drawn: we look very slightly down into the box, so along the top of the box there is a long narrow opening where we see the pale cream lining inside, shaded a little darker towards the bottom, with a thick teal rim all the way around it; the lid stands up behind the opening with a pale cream lining, a thick teal rim, one simple slightly darker cream strap straight across the middle, and one small low rounded teal handle on its top edge.
 

@@ -11,7 +11,7 @@ Orden är **tulpan, tröja, tåg, tuta** och **tårta**, alla med ett hårt t (i
 | Roll | Vad | Finns |
 |---|---|---|
 | Älgen | riggen `kritan::ella`, i **kalashatt** | **ny Flow-bild** på älgen, klipps ut som halmhatten |
-| Väskan | `rekvisita/resvaska` i lila (förslag `#8A63C0`) | delarna finns, färgas om |
+| Väskan | `assets/rekvisita/resvaska/cut/lila/`, lila (förslag `#8A63C0`): stängd, uppifrån och den **nya öppna väskan** i tre lager (lock, låda, framvägg), där man ser ner i fodret | ja, omfärgad 25/12 med `skript/farga.py` |
 | T:et | T-märket ur recept 3, chokladbrunt (`#8A5A3C`), uppe till vänster. Tonerna i `assets/ljud/roster/alfabet/abc-t-recept-3/` (`x-glad`, `x-ja`, `x-nej`, `x-hejda`). På kalaset får det en egen liten hatt: älgens hatt i mindre storlek | ja |
 | Tulpanen | `assets/rekvisita/tulpan-gul/cut/tulpan-gul.png`. Gul, får `tonkant` | ja |
 | Tröjan | en stickad barntröja med långa ärmar | **ny Flow-bild** (pyjamasskjortan som finns har korta ärmar och ser ut som en t-shirt) |
@@ -20,6 +20,8 @@ Orden är **tulpan, tröja, tåg, tuta** och **tårta**, alla med ett hårt t (i
 | Tutan | en kalastuta som rullar ut sig: ihoprullad och utrullad | **två nya Flow-bilder** |
 | Tårtan, kritan ritar | en hög gräddtårta med jordgubbar, utan ljus, så att den inte liknar kakan i K | **ny Flow-bild**, konturen görs ur den |
 | Kalaset | `assets/rekvisita/bordet/cut/bordet.png` (rutig duk), en girland med vimplar i kod, lila vägg och golv | ja |
+
+**Väskan (25/12):** samma väska som i B efter ombygget. Det som kastas faller ner i öppningen och försvinner bakom framväggen, och framme kommer sakerna upp bakom den. Koden är `vaskan()` i `packa-b/fframes/src/video.rs`, måtten i `resvaska-oppen.json`. Byts färgen görs väskan om med ett kommando, se `rekvisita/resvaska.md`.
 
 **Färgen (förslag):** ljuslila vägg (`#E9DFF5`) med svaga ljusa prickar, ännu ljusare golv (`#F5F0FB`). Den gula tulpanen, den turkosa tröjan och det röda tåget syns tydligt mot den. Planen hade rosa, men den väggen blir nästan samma som P:s ljusa rosa.
 

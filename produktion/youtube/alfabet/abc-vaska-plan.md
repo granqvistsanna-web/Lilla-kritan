@@ -38,7 +38,7 @@ När fyra är klara (B, K, S och T eller P) räcker de till en första ABC väsk
 
 ## Bokstäverna
 
-Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är förslag: väskan i en kraftig ton, väggen i en ljus ton av den.
+Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är förslag: väskan i en kraftig ton, väggen i en ljus ton av den. Väskan färgas om ur B:s delar med `assets/rekvisita/resvaska/skript/farga.py <namn> <hex>`, också den nya öppna väskan (25/12). **S (havsblå), P (röd) och T (lila) är gjorda** och ligger i `assets/rekvisita/resvaska/cut/havsbla/`, `rod/` och `lila/`.
 
 ### S – Älgen ska till stranden
 

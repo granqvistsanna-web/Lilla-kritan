@@ -11,7 +11,7 @@ Orden är **päron, popcorn, potta, pepparkaka** och **pulka**, alla med ett ren
 | Roll | Vad | Finns |
 |---|---|---|
 | Älgen | riggen `kritan::ella`, i **stickat pannband** | **ny Flow-bild** på älgen. Det gröna i `rekvisita/pannband` är en båge gjord för kaninens huvud |
-| Väskan | `rekvisita/resvaska` i rött (förslag `#D6453D`) | delarna finns, färgas om |
+| Väskan | `assets/rekvisita/resvaska/cut/rod/`, röd (förslag `#D6453D`): stängd, uppifrån och den **nya öppna väskan** i tre lager (lock, låda, framvägg), där man ser ner i fodret | ja, omfärgad 25/12 med `skript/farga.py` |
 | P:et | P-märket ur recept 3, indigo (`#5B5FC7`), uppe till vänster. Tonerna i `assets/ljud/roster/alfabet/abc-p-recept-3/` (`x-glad`, `x-ja`, `x-nej`, `x-hejda`) | ja |
 | Päronet | `assets/rekvisita/paron/cut/paron.png`, ljusgrönt | ja |
 | Popcornen | en randig bägare full av popcorn, och tre lösa popcorn. Ljusa, får `tonkant` | **två nya Flow-bilder** |
@@ -20,6 +20,8 @@ Orden är **päron, popcorn, potta, pepparkaka** och **pulka**, alla med ett ren
 | Pepparkakan | `assets/rekvisita/pepparkaksgubbe/cut/pepparkaksgubbe.png`, utan ansikte, med armarna rakt ut | ja (planen räknade den som ny) |
 | Pulkan, kritan ritar | `assets/rekvisita/pulka/cut/pulka.png`, röd träpulka med medar, konturen finns | ja |
 | Snön | en vit backe som lutar neråt åt höger, vinterhimmel, några stora snöflingor | i kod |
+
+**Väskan (25/12):** samma väska som i B efter ombygget. Det som kastas faller ner i öppningen och försvinner bakom framväggen, och framme kommer sakerna upp bakom den. Koden är `vaskan()` i `packa-b/fframes/src/video.rs`, måtten i `resvaska-oppen.json`. Byts färgen görs väskan om med ett kommando, se `rekvisita/resvaska.md`.
 
 **Färgen (förslag):** ljust varmrosa vägg (`#F9DDD6`) med svaga ljusa prickar, ännu ljusare golv (`#FDF0EC`). Det gröna päronet, den bruna pepparkakan och det indigoblå P:et syns tydligt mot den. De röda sakerna har sin vita kant. I snön blir himlen ljusblå, och den röda väskan och pulkan lyser mot det vita.
 
