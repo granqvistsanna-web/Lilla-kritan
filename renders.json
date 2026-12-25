@@ -1,5 +1,5 @@
 {
- "at": 1798180823,
+ "at": 1798180899,
  "jobb": [
   {
    "text": "py.py",
@@ -7,14 +7,6 @@
    "koad": 1798179654,
    "start": 1798179970,
    "slut": 1798180037,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/outro",
-   "vad": "render",
-   "koad": 1798179654,
-   "start": 1798180000,
-   "slut": 1798180017,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798180458,
-   "start": 1798180624
+   "start": 1798180624,
+   "slut": 1798180898,
+   "kod": 0
   },
   {
    "text": "en.sh",
