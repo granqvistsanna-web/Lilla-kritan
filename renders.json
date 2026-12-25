@@ -1,5 +1,5 @@
 {
- "at": 1798183701,
+ "at": 1798183703,
  "jobb": [
   {
    "text": "en.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/fordon-mix/intro/intro-v2.mp4",
    "vad": "render",
-   "koad": 1798183687
+   "koad": 1798183687,
+   "start": 1798183702
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
