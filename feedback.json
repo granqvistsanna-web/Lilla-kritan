@@ -28367,9 +28367,10 @@
   "sec": 1,
   "tags": [],
   "note": "flying dino should be bigger, maybe pink dino finds its nest and then meets mama dino and rolls back egg to nest and help.",
-  "fixed": false,
+  "fixed": true,
   "at": 1798138829941,
-  "render": "2026-12-24 17:13 (rörelseprov 28 s: studsen, landningen, vingslagen)"
+  "render": "2026-12-24 17:13 (rörelseprov 28 s: studsen, landningen, vingslagen)",
+  "fixedAt": 1798218170634
  },
  "vtp25lne78my20ph5q": {
   "ep": "114-rorelser",
@@ -28388,9 +28389,10 @@
   "sec": 14,
   "tags": [],
   "note": "polsih ehre big dino abrupt goes away",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201080216,
-  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)"
+  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)",
+  "fixedAt": 1798218170634
  },
  "88bihq337tmy2yi8qy": {
   "ep": "dinoland-7",
@@ -28398,9 +28400,10 @@
   "sec": 24,
   "tags": [],
   "note": "pink dino more wories look on face",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201099978,
-  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)"
+  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)",
+  "fixedAt": 1798218170634
  },
  "k33b0fwhw7my2yjaap": {
   "ep": "dinoland-7",
@@ -28408,9 +28411,10 @@
   "sec": 81,
   "tags": [],
   "note": "make big flying dino mouth less happy and defalt and smaller eyes",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201148641,
-  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)"
+  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)",
+  "fixedAt": 1798218170634
  },
  "oabxy7ohsxmy2ykk8r": {
   "ep": "dinoland-7",
@@ -28418,9 +28422,10 @@
   "sec": 164,
   "tags": [],
   "note": "pink dino move down a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201208187,
-  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)"
+  "render": "2026-12-25 08:09 (Nytt slut: ägget kläcks (från 2:30). Grovfilm utan röst, replikerna står som text. Säg gärna vad du tycker om ungens utseende: näbben och kammen är längre än i provet, så att den liknar mamman.)",
+  "fixedAt": 1798218170634
  },
  "e1fdxqf7namy2ylmhy": {
   "ep": "dinoland-4-dal",
