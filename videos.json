@@ -21846,42 +21846,45 @@
  "dinoland-7": {
   "stills": [
    {
-    "label": "Bredvid Dinoland 1 (vänster)",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-1.jpg"
+    "label": "0:10 ägget rullar iväg",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-1.jpg"
    },
    {
-    "label": "1 Flygdinon bredvid rosa dinon",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-2.jpg"
+    "label": "0:59 första svampen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-2.jpg"
    },
    {
-    "label": "2 Helbilden",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-3.jpg"
+    "label": "1:37 nästan uppe",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-3.jpg"
    },
    {
-    "label": "3 Högst upp i studsen",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-4.jpg"
+    "label": "1:52 mamman i himlen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-4.jpg"
    },
    {
-    "label": "3 Nos mot näbb",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-5.jpg"
+    "label": "1:58 mamman landar",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-5.jpg"
    },
    {
-    "label": "4 Skuggan på gräset",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-6.jpg"
+    "label": "2:05 mamman räknar",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-6.jpg"
    },
    {
-    "label": "5 Flyger lågt",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-7.jpg"
+    "label": "2:19 hej då, lilla ägget",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-7.jpg"
    },
    {
-    "label": "Det kritan ritar (röda streck)",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1712-8.jpg"
+    "label": "2:37 tack för hjälpen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-8.jpg"
+   },
+   {
+    "label": "2:45 hej då",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1225-0133-9.jpg"
    }
   ],
-  "rendered": "2026-12-24 17:13 (rörelseprov 28 s: studsen, landningen, vingslagen)",
+  "rendered": "2026-12-25 01:33 (grovfilm till manus 2, inte sedd av Sanna)",
   "status": "granska",
   "name": "Dinoland 7: Dinon och flygdinon (rörelseprov och stillbilder)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-7-1224-1713.mp4",
   "duration": 27.9,
   "file": "produktion/da2/dinon-och-flygdinon/rorelseprov-snabb.mp4"
  },
