@@ -1,5 +1,5 @@
 {
- "at": 1798172427,
+ "at": 1798172434,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798172193
+   "koad": 1798172193,
+   "start": 1798172434
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
