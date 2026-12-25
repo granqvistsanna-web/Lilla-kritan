@@ -1,5 +1,5 @@
 {
- "at": 1798179926,
+ "at": 1798179946,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
@@ -8,22 +8,6 @@
    "start": 1798178746,
    "slut": 1798179126,
    "kod": 0
-  },
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798178764,
-   "start": 1798179066,
-   "slut": 1798179102,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798178772,
-   "start": 1798179103,
-   "slut": 1798179126,
-   "kod": 101
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -125,13 +109,17 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798179638,
-   "start": 1798179804
+   "start": 1798179804,
+   "slut": 1798179945,
+   "kod": 0
   },
   {
    "text": "en.sh",
    "vad": "render",
    "koad": 1798179647,
-   "start": 1798179917
+   "start": 1798179917,
+   "slut": 1798179945,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
