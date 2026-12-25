@@ -10,6 +10,8 @@ use std::sync::LazyLock;
 pub const OX: [f64; 6] = [0., 1245., 2145., 4600., 6000., 9000.];
 /// klippets station: 0 tvättar, 1 dricker, 2 badar, 3 plaskar, 4 torkar, 5 borstar, 6 kramar, 8 läser, 9 blundar
 pub fn station(n: usize) -> usize { match n { 0 | 5 => 0, 1 => 1, 2..=4 => 2, 6 => 3, 8 => 4, _ => 5 } }
+/// vinkningen i riggen lyfter armen 100 ± 14 grader: här lägre, så att axeln inte glider ut från kroppen
+const VINK: f64 = 0.76;
 const HEJ: f64 = -1130.;              // där kaninen stannar och vinkar i början
 const VID_FAT: f64 = r::VID_HF;
 const VID_PALL: f64 = OX[1] + r::DX;
@@ -77,7 +79,7 @@ fn del(i: usize, t: f64) -> Fig {
             let mut f = bl(&utt("glad"), &utt("jatteglad"), stund(tl, 0.1, 2.6, 0.15));
             f = bl(&f, &utt("nyfiken"), e(s2, 0., 0.15));
             let mut p = kritan::rigg::liv(&f, &KANIN.pose0(), t);
-            (f, p) = vink(&f, &p, tl - 0.25, 2.2, false);
+            let a0 = p.armar[0]; (f, p) = vink(&f, &p, tl - 0.25, 2.2, false); p.armar[0] = a0 + VINK * (p.armar[0] - a0);
             let ser = e(s2, slut - 0.9, slut - 0.5);
             f.titt = mix2(f.titt, [11., 2.], ser); p.rikt = 0.35 * ser; p.oron[1] += 7. * e(s2, 0.5, 0.8) * (1. - ser);
             Fig::ny(f, p, HEJ, MARK) }
@@ -91,11 +93,11 @@ fn del(i: usize, t: f64) -> Fig {
             let mut f = r::fig(n, s(n, t), t);
             f = match n {
                 1 => med(f, "forvanad", stund(t, T("10s") + 1.9, T("10s") + 2.6, 0.15)),
-                2 => med(f, "skeptisk", stund(t, T("12") + 0.1, T("13") + 0.05, 0.15)),
+                2 => med(f, "nyfiken", stund(t, T("12") + 0.1, T("13") + 0.05, 0.15)),
                 8 => { let g = t - T("43"); let gasp = stund(g, 0.15, 1.45, 0.25);   // gäspar innan den kliver ner, vinkar sedan
                     let mut f = med(f, "gapar", gasp); if gasp > 0. { f.f.lock = mix2(f.f.lock, [1., 1.], gasp); }
                     if g > 4.4 { let (_, q) = vink(&f.f, &kritan::rigg::Pose { armar: [0.; 2], luta: 0., ..f.p.clone() }, g - 4.7, 2.1, false);
-                        let k = e(g, 4.4, 4.75) * (1. - e(g, 6.75, 7.1)); f.hand[0].k *= 1. - k; f.p.armar[0] = q.armar[0]; f.p.luta += q.luta; }
+                        let k = e(g, 4.4, 4.75) * (1. - e(g, 6.75, 7.1)); f.hand[0].k *= 1. - k; f.p.armar[0] = VINK * q.armar[0]; f.p.luta += q.luta; }
                     f }
                 _ => f };
             let ox = OX[station(n)]; f.x += ox; if let Some((q, _)) = &mut f.nalle { q[0] += ox; }

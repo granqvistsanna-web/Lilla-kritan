@@ -14,8 +14,8 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 | 4 · Ljud | genomgången mot ljudbankens anteckningar 2026-12-24: **allt finns, inga nya ljud**. Bytt ur första förslaget: `klunk` (är mjölk som hälls) → `slurp-3`–`6` (`slurp-1` och `-2` är tysta), `noff-gullig` → bara `-2` och `-4`. Ingen har lyssnat för den här filmen, se *Ljuden* nedan | kolumnen *Ljud* under Rader |
 | Rörelserna (före 5) | ✅ **riggprovet godkänt av Sanna 2026-12-25** (*"Godkänn provet"*), med lila vägg och de sex punkterna från 24/12 rättade: alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
 | Väggen (före 5) | ✅ **lila** `#9A86BE`, vald av Sanna 2026-12-25 (*"Lila"*; kvällsblå och teal provades), med svagt mönster och kritstreck enligt receptet. Samtidigt: golvskuggor som i 117 och 118, och en jämn vit kant på täcket | [vaggfarger.jpg](rorelser/vaggfarger.jpg), `fframes/vaggen.py`, `vaggen()` och `skuggorna()` i `src/video.rs` |
-| 5 · Animatik | – (väntar på rösten) | – |
-| 6 · Scenen | craten `ord112` finns med rörelserna, men ingen film (remsan, gången mellan sakerna, märkena och titeln saknas) | [`fframes/`](fframes/) |
+| 5 · Animatik | hoppades över som eget steg: hela filmen byggdes direkt med uppskattade röstlängder (4:11), repliken står som text | `fframes/src/rader.json` |
+| 6 · Scenen | 🟡 **hela filmen utan röst byggd 2026-12-25**, ligger under *Att granska* (kortet `112`): alla 58 rader, nio ord med klistermärken, tre felgissningar, arket och hej då. **Väntar på Sannas granskning och på rösten 28/12.** Prenumerera-kortet och mastringen läggs på i slutfilmen | [`film/`](film/), [`fframes/`](fframes/), *Filmen* nedan |
 
 ## Kort
 
@@ -79,7 +79,26 @@ Rättat 2026-12-24 kväll efter Sannas granskning (förra filmen i `rorelser/ald
 - **Blundar:** kaninen ligger på sidan med huvudet på kudden, det övre örat faller ner, nallen följer med, och täcket ligger snett över kroppen med nederkanten på madrassen. Täckets övre hörn dras upp och in över ryggen, så att svansen ligger under täcket.
 - `--draft` ger ryckiga enstaka bildrutor (spöken av öron och fläckar) som inte finns i full kvalitet. Bedöm bara full kvalitet.
 
-Kör: `cargo test --release` (inga ryck, fötterna över badkarskanten), `ord112 render -o …`, `LAGE=marke` och `LAGE=val` för stillbilderna. Byggen och renderingar genom `verktyg/rendera-plats.sh`.
+Kör: `cargo test --release` (inga ryck, fötterna över badkarskanten), `ord112 render -o …`, `python3 marken.py` för klistermärkenas bilder (`LAGE=marke`). Byggen och renderingar genom `verktyg/rendera-plats.sh`.
+
+## Filmen
+
+Körs från `fframes/`. När Malins filer ligger i `assets/ljud/roster/vad-gor-kaninen/<NN-namn>.m4a` räknas alla tider om, ingen kod ändras:
+
+1. `node bygg-rader.mjs` (röstfilernas längder → `src/rader.json`; en rad utan fil behåller sin uppskattning och listas som tyst)
+2. `bash bygg.sh` (bygger och testar att inget hoppar)
+3. `ord112 render -o …` genom `verktyg/rendera-plats.sh`, och `python3 textad.py FILM UT.mp4` för en förhandsvisning med replikerna som text
+
+Ändras något i `media/`: `python3 marken.py`, sedan `python3 ../../../verktyg/egna-matt.py media --forst vagg-lila.png streck-lila.png` och bygg om. `prov.py` gör stillbilder på en rad (`43+5.2`).
+
+**Val som inte är sedda av Sanna än:**
+- Längden blev 4:11 (kortet ovan säger ca 3:50), med uppskattad röst.
+- Från golvkudden **klipper** filmen till sängen, där kaninen redan sitter. Ingen gång dit visas.
+- Kaninen bär nallen under armen till golvkudden och tar den i famnen där.
+- Muggen med tandborsten står på handfatet först när kaninen kommer tillbaka för att borsta.
+- Klistermärkena har pastellplattor (persika, ljusblå, gul, mint) och samlas på den lila väggen, inte på tomt papper. Titeln är gräddvit på väggen.
+- Handduken hänger på badkaret redan under badet.
+- `smasteg-1` och `lagga-sig-1` var tysta: stegen är tassljud per steg och läggningen `prassel-tyg-1`. Den tysta `pop-3` är bytt mot `pop-1` och `-2`.
 
 ## Rader
 

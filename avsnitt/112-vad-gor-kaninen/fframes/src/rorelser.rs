@@ -349,9 +349,9 @@ pub fn torkar(s: f64, u: f64) -> Fig {
     let vila = |sida: f64| [506. + sida * 64., 652. + 3. * sv(0.5, u + 0.3 * sida)];
     // höger tass hämtar handduken, vänster har den från magen till vänster öra, höger tar över mitt för ansiktet
     let (v, hg) = (1. - e(s, 6.85, 7.15), 1. - e(s, TO[1][0], TO[1][0] + 0.4) + e(s, 6.7, 7.0));
-    // armens riktning räknad från axeln: utåt (−160) → ner (−90) → inåt över magen (−19) → upp mot kinden (49) → rakt upp längs sidan (94)
-    let rv = mix(mix(mix(-19., 49., to(s, 1)), 94., to(s, 2)), -19., e(s, 6.85, 7.15));
-    let rh = mix(mix(mix(mix(-160., -19., to(s, 0)), 49., e(s, 6.75, 7.2)), 94., to(s, 4)), 200., to(s, 5));
+    // armens riktning räknad från axeln: utåt (−160) → ner (−90) → inåt över magen (−19) → upp mot kinden (80; flackare än så sticker roten ut utanför kroppen) → rakt upp längs sidan (94)
+    let rv = mix(mix(mix(-19., 80., to(s, 1)), 94., to(s, 2)), -19., e(s, 6.85, 7.15));
+    let rh = mix(mix(mix(mix(-160., -19., to(s, 0)), 80., e(s, 6.75, 7.2)), 94., to(s, 4)), 200., to(s, 5));
     // höger arm har gått ett helt varv när handduken hänger igen: 200 är samma riktning som −160, bytet syns inte
     let rh = if s >= TO[5][1] + 0.1 { rh - 360. } else { rh };
     let (kv, kh) = (e(s, 1.3, 1.8) * (1. - e(s, 9.5, 10.1)), e(s, 0.3, 0.95) * (1. - e(s, 10.5, 10.9)));
