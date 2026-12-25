@@ -1,14 +1,6 @@
 {
- "at": 1798240453,
+ "at": 1798240532,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798237800,
-   "start": 1798237800,
-   "slut": 1798238255,
-   "kod": 0
-  },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/077-de/boken --de",
    "vad": "kort bit",
    "koad": 1798240421,
-   "start": 1798240451
+   "start": 1798240451,
+   "slut": 1798240531,
+   "kod": 0
   }
  ]
 }
