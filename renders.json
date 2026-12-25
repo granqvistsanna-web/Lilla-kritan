@@ -1,5 +1,5 @@
 {
- "at": 1798181583,
+ "at": 1798181597,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798180736,
    "start": 1798180902,
    "slut": 1798181274,
-   "kod": 0
-  },
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798180961,
-   "start": 1798181036,
-   "slut": 1798181046,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798181581,
-   "start": 1798181581
+   "start": 1798181581,
+   "slut": 1798181597,
+   "kod": 0
   }
  ]
 }
