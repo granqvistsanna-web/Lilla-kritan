@@ -1,5 +1,5 @@
 {
- "at": 1798177626,
+ "at": 1798177633,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "en.sh",
    "vad": "render",
-   "koad": 1798177481
+   "koad": 1798177481,
+   "start": 1798177632
   },
   {
    "text": "produktion/da2/god-natt-dinon",
