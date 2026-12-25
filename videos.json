@@ -16388,7 +16388,7 @@
  },
  "066-de": {
   "name": "066 Kaninen och vanten i boken (tyska)",
-  "status": "plan",
+  "status": "pagar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -16751,7 +16751,11 @@
     "[warm] Tschüss, kleiner Hase! Bis bald!"
    ]
   ],
-  "manusAt": "2026-12-15 14:48"
+  "manusAt": "2026-12-15 14:48",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/066-de-1225-0307.mp4",
+  "duration": 314.2,
+  "rendered": "2026-12-25 03:08 (tyska, spår A 24/12, molnet)",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-de.mp4"
  },
  "072-de": {
   "name": "072 Kaninen och isen i boken (tyska)",
