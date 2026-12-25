@@ -1,5 +1,5 @@
 {
- "at": 1798206868,
+ "at": 1798206926,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798204758,
    "start": 1798206114,
    "slut": 1798206485,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "render",
-   "koad": 1798204768,
-   "start": 1798206122,
-   "slut": 1798206181,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798206178,
-   "start": 1798206720
+   "start": 1798206720,
+   "slut": 1798206926,
+   "kod": 0
   },
   {
    "text": "skarv.sh",
