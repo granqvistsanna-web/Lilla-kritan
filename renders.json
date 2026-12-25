@@ -1,14 +1,6 @@
 {
- "at": 1798176852,
+ "at": 1798177032,
  "jobb": [
-  {
-   "text": "kontrollsv.sh",
-   "vad": "kontroll",
-   "koad": 1798172450,
-   "start": 1798172525,
-   "slut": 1798173444,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798175410,
-   "start": 1798176809
+   "start": 1798176809,
+   "slut": 1798177032,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
