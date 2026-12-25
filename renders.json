@@ -1,5 +1,5 @@
 {
- "at": 1798211052,
+ "at": 1798211094,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1798207331,
    "start": 1798207482,
    "slut": 1798210756,
-   "kod": 0
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798209139,
-   "start": 1798209320,
-   "slut": 1798209552,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798210674,
-   "start": 1798210674
+   "start": 1798210674,
+   "slut": 1798211093,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
