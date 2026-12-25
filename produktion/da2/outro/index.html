@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinolands outro: prenumerera-kortet på ängen</title>
+<!-- Prenumerera-kortet i Dinolands värld (Sanna 2026-12-25: "add outro version that matches dinoland better"). three.js och inte fframes: rosa dinon, ängen, ljuset och
+     ansiktet finns färdiga i avsnitt 2:s frusna scen (bas.html), som läses på plats och aldrig ändras. film.js läggs in sist i dess modul. Kommandona står i README.md.
+     ?en | ?de | ?pl byter ordet på knappen. -->
+<script>
+Promise.all(['../dinon-sitter-fast/bas.html', 'film.js'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod]) => {
+  if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  document.open(); document.write(html.replace('/*FILM*/', () => kod)); document.close();
+});
+</script>
