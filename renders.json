@@ -1,5 +1,5 @@
 {
- "at": 1798178456,
+ "at": 1798178472,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798174039,
    "start": 1798174294,
    "slut": 1798178012,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798176848,
-   "start": 1798177381,
-   "slut": 1798177546,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798178334,
-   "start": 1798178455
+   "start": 1798178455,
+   "slut": 1798178471,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
