@@ -21344,9 +21344,11 @@
   "duration": 248.2,
   "rendered": "2026-12-24 13:14 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "059 Räven plockar blåbär (tyska)",
-  "approved": 1798160719697
+  "approved": 1798160719697,
+  "publish": "2027-01-31 09:00",
+  "youtube": "https://youtu.be/tkrbIk4IFMs"
  },
  "059-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/059-pl-1225-0119.mp4",
