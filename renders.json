@@ -1,5 +1,5 @@
 {
- "at": 1798158602,
+ "at": 1798158611,
  "jobb": [
   {
    "text": "ljud-om.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/",
    "vad": "render",
-   "koad": 1798158234
+   "koad": 1798158234,
+   "start": 1798158611
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
