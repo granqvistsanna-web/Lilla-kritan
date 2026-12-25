@@ -1,5 +1,5 @@
 {
- "at": 1798173484,
+ "at": 1798173496,
  "jobb": [
   {
    "text": "avsnitt/094-frukten-dansar/scener/frukten",
@@ -137,6 +137,11 @@
    "text": "kontrollsv.sh",
    "vad": "kontroll",
    "koad": 1798173445
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/fframes",
+   "vad": "render",
+   "koad": 1798173496
   }
  ]
 }
