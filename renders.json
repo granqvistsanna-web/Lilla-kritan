@@ -1,5 +1,5 @@
 {
- "at": 1798207450,
+ "at": 1798207457,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/ny",
@@ -7,14 +7,6 @@
    "koad": 1798205747,
    "start": 1798206500,
    "slut": 1798206601,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798205842,
-   "start": 1798206534,
-   "slut": 1798206561,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798206748,
-   "start": 1798207441
+   "start": 1798207441,
+   "slut": 1798207456,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
