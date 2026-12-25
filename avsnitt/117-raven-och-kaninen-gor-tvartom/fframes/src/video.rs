@@ -144,10 +144,8 @@ impl Video for Filmen {
         </svg>)
     }
 }
-/// Väggen (vaggen.py) och golvlisten: väggen slutar bakom figurernas fötter, golvet är det benvita papperet
+/// Väggen (vaggen.py): den slutar i ett kritstreck bakom figurernas fötter, golvet är det benvita papperet
 fn vaggen<'a>(ctx: C<'_, 'a, '_>) -> S<'a> {
-    svgr!(<g><g transform="translate(-340 -436)">{bild(ctx, "vagg-teal.png", 2600., 1300.)}</g>
-        <path d="M-340 856 C200 853 700 858 1200 855 S1900 857 2260 855 V880 C1700 882 1100 878 600 881 S0 879 -340 881Z" fill="#F1E8D8" />
-        <path d="M-340 881 C0 879 100 884 600 881 S1700 882 2260 880" fill="none" stroke="#D9CDB6" stroke-width="4" /></g>)
+    svgr!(<g><g transform="translate(-340 -436)">{bild(ctx, "vagg-teal.png", 2600., 1330.)}</g></g>)
 }
 fn bild_papper<'a>(ctx: C<'_, 'a, '_>) -> S<'a> { match ctx.get_image("papper-textur.png") { Some(im) => svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />), None => Svgr::empty() } }

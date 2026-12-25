@@ -28,8 +28,19 @@ Status: **utkast 2026-12-23**, inget är godkänt. Besluten står under *Öppet*
 - **Marken:** en tunn, ljus kritlinje som djuret och sakerna står på, med några få grästuvor i samma ljusa krita. Den behövs: utan något som glider förbi ser det ut som om djuret går på stället när kameran följer med.
 - **Djuret är stort:** kroppen ca 55–60 % av bildens höjd i grundbilden (halvnära i [bildutsnitt.md](bildutsnitt.md)). Närbild på det som rör sig, helbild bara när saken är hög (rutschkanan, gungan).
 - **Sakerna** är v2-urklipp med vit kant ([vita-kanter](../.claude/skills/vita-kanter/SKILL.md)) och en mjuk kritskugga på marken. En sak i bild åt gången.
-- **Färgen** kommer från djuret och saken. Papperet byter aldrig färg.
+- **Färgen** kommer från djuret och saken, och från väggen i de filmer som har en. Papperet (golvet) byter aldrig färg.
 - Line boil 2,5 px i bild som vanligt. Inget korn på saker ([[inget-korn-pa-saker]]).
+
+### Väggen och golvet (från avsnitt 117)
+
+Sanna 2026-12-25: *"add color wall bg with subtle pattern"*, *"instead of list edge at bottom wall can we do like crayon stroke? so we get some texture"*, *"more same color as wall"*, *"commit this wall and floorstyle and add in recept"*. Nya filmer görs så här; 109 och 112 har kvar det rena papperet. Så ser det ut: [117](../avsnitt/117-raven-och-kaninen-gor-tvartom/grepp/vagg-kritstreck.jpg).
+
+- **Väggen:** en jämn, kraftig färg per film med svagt kritkorn. 117 har teal `#3E9C97`. Välj en färg som djuren och alla saker syns mot, och visa Sanna tre färger på samma stillbilder.
+- **Mönstret:** små prickar och treklöver av blad i väggens egen ton, 17 % ljusare, varannan rad förskjuten, ca 150 px emellan. Det ska knappt synas, och visar också att kameran rör sig när djuret går.
+- **Nederkanten:** ett kritstreck, ca 34 px tjockt, i **nästan samma färg som väggen** (10 % mörkare) med vaxkorn och ojämn kant där golvet lyser igenom. Ingen golvlist.
+- **Golvet:** benvitt `#FAF8F2`. Väggen slutar på y 862 och figurerna står på 930, så fötterna och skuggorna är på golvet. Ingen marklinje och inga grästuvor.
+- **Titeln och klistermärkena** ligger på väggen.
+- **Koden:** [`vaggen.py`](../avsnitt/117-raven-och-kaninen-gor-tvartom/fframes/vaggen.py) ritar väggen som en bild och `vaggen()` i `src/video.rs` lägger in den. Byt färg i `FARGER`. Är filmen en lång remsa måste bilden räcka hela vägen utan synlig skarv.
 
 ## Vandringen
 

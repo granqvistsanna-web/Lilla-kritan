@@ -22,7 +22,7 @@ Idé: Sanna 2026-12-25 (*"plan more älgen gör saker videor showing motsatser a
 | **Titel** | Räven och kaninen gör tvärtom (avsnitt 117) |
 | **YouTube-titel (förslag)** | *Motsatser för små barn \| Räven och kaninen gör tvärtom \| Lilla Kritan* |
 | **Figurer (2)** | **räven** ([`raven-rut`](../../karaktarer/raven-rut.md)) börjar, **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) gör tvärtom |
-| **Plats (1)** | ett enkelt rum: tealfärgad vägg `#3E9C97` med svagt mönster, krämfärgad list, benvitt golv `#FAF8F2` |
+| **Plats (1)** | ett enkelt rum: tealfärgad vägg `#3E9C97` med svagt mönster och ett kritstreck nertill, benvitt golv `#FAF8F2` |
 | **Paren (6)** | går/stannar, öppnar/stänger, tar på/tar av, drar/stoppar, bygger/river, somnar/vaknar |
 | **Felgissningar (2)** | *Öppnar kaninen?* (stänger), *Bygger kaninen?* (river). Alltid rävens ord, som barnet just har lärt sig |
 | **Klistermärken (12)** | djuret i handlingen, ett par i taget |
@@ -46,7 +46,7 @@ Från vänster till höger på remsan.
 | Vagnen | `bokstavsvagn` (den röda vagnen från 074, utan bokstav, dragstången åt höger) | drar, stoppar |
 | Klossarna, i vagnen | `klossar` (två blå fyrkanter, en grön trekant överst) | bygger, river |
 | Golvkudden | `golvkudde` (från 109) | somnar, vaknar |
-| Väggen, listen, kistans mörka insida | kod | – |
+| Väggen med kritstrecket, kistans mörka insida | kod | – |
 
 ## Rader
 
@@ -142,7 +142,7 @@ Inget går genom något: mössan lyfts över kistans kant, klossarna över vagne
 
 - **Bygg:** `python3 fframes/bygg-media.py` (bilderna, var och en med ett eget mått), sedan i `fframes/`: `cargo test --release` och `bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/ord117 render -o ../rorelser/rorelseprov.mp4`.
 - `src/rorelser.rs` räknar var allt är, `src/video.rs` ritar. Testerna kollar att inget hoppar mellan två bildrutor och att klossarna inte går genom varandra eller golvet när tornet rasar.
-- **Väggen** (Sanna 2026-12-25: *"add color wall bg with subtle pattern"*): jämn färg med små prickar och blad ton i ton (`fframes/vaggen.py`), krämfärgad list och benvitt golv. Ersätter det rena papperet och marklinjen i 117, alltså ett medvetet undantag från receptet *Kritans ord på papperet*. Sanna valde **teal** `#3E9C97` 2026-12-25 (lila och gul provades: [`grepp/vaggfarger.jpg`](grepp/vaggfarger.jpg)).
+- **Väggen** (Sanna 2026-12-25: *"add color wall bg with subtle pattern"*): jämn färg med små prickar och blad ton i ton (`fframes/vaggen.py`) och benvitt golv. Nederkanten är ett **kritstreck** i nästan samma teal (10 % mörkare) med vaxkorn i stället för list (Sanna samma dag: *"instead of list edge at bottom wall can we do like crayon stroke? so we get some texture"*, [`grepp/vagg-kritstreck.jpg`](grepp/vagg-kritstreck.jpg), godkänt 2026-12-25: *"Godkänn strecket"*, sedan ljusare: *"more same color as wall"*). Rörelseprovet har kvar listen, strecket kommer med i animatiken. Ersätter det rena papperet och marklinjen, och står nu i receptet (*Väggen och golvet* i [`kritans-ord-pa-papperet.md`](../../format/kritans-ord-pa-papperet.md)). Sanna valde **teal** `#3E9C97` 2026-12-25 (lila och gul provades: [`grepp/vaggfarger.jpg`](grepp/vaggfarger.jpg)).
 - **Tydligt ledsen** (`mycket_ledsen` i `rorelser.rs`): figurens *ledsen* med rakt nedåtböjd mun, brantare bryn, halvslutna ögon som tittar ner, slokande öron och hängande armar. Bara i 117, figurens egen uttryckstabell är orörd.
 - **Locket** vrids kring gångjärnet där bak: framsidan blir lägre och åker upp, och insidan växer fram bakom kistan.
 - **Tar av mössan:** kaninen når inte upp från marken, så den hoppar bakåt med tassen i kanten och tar mössan med sig. Den tar i kanten, inte i pompongen.
@@ -156,7 +156,6 @@ Inget går genom något: mössan lyfts över kistans kant, klossarna över vagne
 
 ## Avvikelser från receptet
 
-- **Färgad vägg** i stället för rent papper (Sanna 2026-12-25), se *Väggen* ovan.
 - **Två djur bär filmen**, eftersom varje par behöver någon som gör tvärtom.
 - **Två felgissningar på tolv ord** i stället för vart tredje: de ligger där felet är roligast, och *"Tvärtom!"* kommer direkt efter samma par.
 - **Par 6 görs av räven ensam:** samma djur somnar och vaknar, vilket är tydligast för motsatsen.
