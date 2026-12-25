@@ -1,14 +1,6 @@
 {
- "at": 1798218424,
+ "at": 1798218437,
  "jobb": [
-  {
-   "text": "strip.mjs",
-   "vad": "render",
-   "koad": 1798217717,
-   "start": 1798217762,
-   "slut": 1798217778,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg7-bild.mp4",
    "vad": "render",
    "koad": 1798218366,
-   "start": 1798218412
+   "start": 1798218412,
+   "slut": 1798218437,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
