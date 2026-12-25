@@ -1,5 +1,5 @@
 {
- "at": 1798158437,
+ "at": 1798158525,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -147,11 +147,6 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798158234
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798158387
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
