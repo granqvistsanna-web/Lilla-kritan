@@ -1,5 +1,5 @@
 {
- "at": 1798166915,
+ "at": 1798166930,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798164423,
    "start": 1798164904,
    "slut": 1798166187,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1798164786,
-   "start": 1798165252,
-   "slut": 1798165423,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "kort bit",
    "koad": 1798165912,
-   "start": 1798166859
+   "start": 1798166859,
+   "slut": 1798166929,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
