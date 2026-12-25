@@ -1,5 +1,5 @@
 {
- "at": 1798204074,
+ "at": 1798204083,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798203932
+   "koad": 1798203932,
+   "start": 1798204082
   },
   {
    "text": "bash rendera-nalle-flod.sh strutsen && bash satt-ihop-flod.sh",
