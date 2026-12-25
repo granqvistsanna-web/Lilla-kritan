@@ -1,14 +1,6 @@
 {
- "at": 1798218369,
+ "at": 1798218383,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798217532,
-   "start": 1798217578,
-   "slut": 1798217747,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
    "koad": 1798218248,
-   "start": 1798218369
+   "start": 1798218369,
+   "slut": 1798218382,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast",
