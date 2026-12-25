@@ -1,5 +1,5 @@
 {
- "at": 1798242295,
+ "at": 1798242298,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798242206
+   "koad": 1798242206,
+   "start": 1798242298
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
