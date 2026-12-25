@@ -23524,36 +23524,15 @@
  "dinoland-6-dal": {
   "stills": [
    {
-    "label": "Kudden: förut överst, ny vinkel underst",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0654-kudde.jpg"
-   },
-   {
-    "label": "Miniatyr, utkast",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-2.png"
-   },
-   {
-    "label": "Tre ljus (före nattens rättningar)",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-3.jpg"
-   },
-   {
-    "label": "Akt 1 före och efter",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-5.jpg"
-   },
-   {
-    "label": "Akt 2 före och efter",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-6.jpg"
-   },
-   {
-    "label": "Akt 3 före och efter",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-7.jpg"
+    "label": "Miniatyr, samma klippa som filmen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-1508-1.png"
    }
   ],
-  "rendered": "2026-12-25 14:48 (Samma bakgrund hela filmen: klippan, dammen och palmen står på samma ställe i alla scener, bara ljuset ändras.)",
+  "rendered": "2026-12-25 15:08",
   "status": "granska",
   "name": "Dinoland 6: God natt, dinon vid grottan (film och stillbilder)",
   "duration": 203.6,
-  "file": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-1448.mp4"
+  "file": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4"
  },
  "113-miniatyr": {
   "stills": [
