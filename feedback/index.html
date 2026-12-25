@@ -308,6 +308,16 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .pick textarea:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
 .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s-6); margin-top: var(--s-6); }
 .stills img { width: 100%; display: block; border-radius: var(--r-inner); background: var(--wash); }
+.stills a, .picks a { cursor: zoom-in; }
+/* Klicka på en bild: stor över hela skärmen, klicka igen för full storlek */
+.big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.92); color: #fff; }
+.big[open] { display: flex; flex-direction: column; }
+.big .pic { flex: 1; min-height: 0; overflow: auto; display: flex; }
+.big img { margin: auto; max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; cursor: zoom-in; }
+.big.full img { max-width: none; max-height: none; flex: none; width: max(100%, var(--nw, 100%)); cursor: zoom-out; }
+.big .bar { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-6) calc(var(--s-4) + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
+.big .bar span { flex: 1; }
+.big .bar button { border: 0; border-radius: var(--r-pill); min-width: 44px; height: 44px; padding: 0 var(--s-6); background: rgba(255,255,255,.16); color: #fff; cursor: pointer; }
 .stills figure { margin: 0; } .stills figcaption { font-size: 13px; color: var(--ink-4); padding-top: var(--s-2); }
 
 .side { background: var(--surface); border-radius: var(--r-card); padding: var(--s-6); display: grid; gap: var(--s-6); }
@@ -471,6 +481,10 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
   </section>
 </main>
 
+<dialog class="big" id="big" aria-label="Stor bild">
+  <div class="pic"><img alt=""></div>
+  <div class="bar"><span id="bigLbl"></span><button type="button" id="bigPrev" aria-label="Förra bilden">←</button><button type="button" id="bigNext" aria-label="Nästa bild">→</button><button type="button" id="bigClose">Stäng</button></div>
+</dialog>
 <script>
 // Namn på de äldsta avsnitten, som saknar namn i videos.json. Allt annat (namn, status) kommer därifrån.
 const NAMES = { "003": "Bussen hälsar på", "004": "Vi ska bada!", "005": "Rosa bilen", "006": "Orangea sången", "007": "Bruna sången", "011": "Gula helikoptern", "013": "Röda sången", "019": "Rosa favoritfärg" };
@@ -533,6 +547,8 @@ const statusName = st => (STATUSES.find(s => s[0] === st) || [, st])[1];
 // "Schemalagd 1 dec 05:00": publish = "2026-12-01 05:00"
 const statusText = id => { const st = statusOf(id), p = st === "schemalagd" && rDate(V(id).publish); return statusName(st) + (p ? " " + p.toLocaleDateString("sv", { day: "numeric", month: "short" }).replace(".", "") + " " + p.toLocaleTimeString("sv", { hour: "2-digit", minute: "2-digit" }) : ""); };
 const hasMedia = id => !!(V(id).video || (V(id).stills || []).length);
+// Att granska visar bara filmer. Kort med bara bilder ligger i Alla videor (Sanna 2026-12-25)
+const toReview = id => statusOf(id) === "granska" && !!V(id).video;
 const isPick = id => id.endsWith("-bg");
 // Open = not fixed, and not a pure "Bra, behåll!" note (a note with no tags counts)
 const openItems = () => items.filter(i => !i.fixed && !((i.tags || []).length && i.tags.every(t => t === "bra")));
@@ -548,8 +564,8 @@ function isNew(id) {
 const byNewest = (a, b) => (rDate(V(b.id).rendered) || 0) - (rDate(V(a.id).rendered) || 0);
 const byType = (a, b) => ORDER.indexOf(typeOf(a.id)) - ORDER.indexOf(typeOf(b.id)) || a.id.localeCompare(b.id, "sv");
 const isBg = id => typeOf(id) === "bg" || isPick(id);
-const fresh = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && isNew(e.id)).sort(byNewest);
-const waiting = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id) && !isNew(e.id)).sort(byType);
+const fresh = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && toReview(e.id) && isNew(e.id)).sort(byNewest);
+const waiting = () => ALL.filter(e => !isBg(e.id) && !isShort(e.id) && toReview(e.id) && !isNew(e.id)).sort(byType);
 function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
 // Only touch the DOM when the markup changed, so the minute refresh doesn't reload thumbnails or reset scroll
 function put(el, html) { if (el._h !== html) { el._h = html; el.innerHTML = html; lazy(el); } }
@@ -614,8 +630,8 @@ function card(e, extra = "") {
     <div class="cmeta"><span class="name">${esc(shortName(e.id))}</span>
     <span class="when${nu ? " new" : ""}">${/^B-|-bg$/.test(e.id) ? "" : `<span class="num">${esc(e.id)}</span>`}<span>${statusOf(e.id) === "klar" && v.approved ? "godkänd " + esc(when(new Date(v.approved))) : d ? "renderad " + esc(when(d)) : ""}</span></span>${extra}</div></button>`;
 }
-// Allt som väntar på Sanna ligger här, även shorts på alla språk (Sanna 2026-12-13)
-const shortsToReview = () => ALL.filter(e => isShort(e.id) && statusOf(e.id) === "granska" && hasMedia(e.id)).sort(byNewest);
+// Alla filmer som väntar på Sanna ligger här, även shorts på alla språk (Sanna 2026-12-13)
+const shortsToReview = () => ALL.filter(e => isShort(e.id) && toReview(e.id)).sort(byNewest);
 function renderGranska() {
   const f = fresh(), w = waiting(), sh = shortsToReview(), nya = f.length + sh.filter(e => isNew(e.id)).length;
   $("#granskaLead").textContent = !loaded ? "Laddar…" : `${f.length + w.length} filmer och ${sh.length} shorts väntar på dig. ${nya ? `${nya} är nya sedan du tittade senast.` : "Allt nytt har du sett."}`;
@@ -978,6 +994,25 @@ function renderVideo() {
   $("#tagRow").querySelectorAll("[data-tag]").forEach(b => b.setAttribute("aria-pressed", selected.has(b.dataset.tag)));
   showTime(); renderMarks();
 }
+/* ---------- stor bild ---------- */
+const big = $("#big"), bigImg = big.querySelector("img");
+let bigList = [], bigAt = 0;
+function showBig(i) {
+  bigAt = (i + bigList.length) % bigList.length;
+  const s = bigList[bigAt];
+  big.classList.remove("full"); bigImg.src = s.src; bigImg.alt = s.label || "";
+  $("#bigLbl").textContent = [s.label, bigList.length > 1 ? `${bigAt + 1} av ${bigList.length}` : ""].filter(Boolean).join(" · ");
+  $("#bigPrev").hidden = $("#bigNext").hidden = bigList.length < 2;
+}
+$("#pics").addEventListener("click", e => { const a = e.target.closest("a"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); bigList = V(view).stills || []; showBig([...$("#pics").querySelectorAll("a")].indexOf(a)); big.showModal(); });
+big.addEventListener("click", e => {
+  if (e.target === bigImg) { bigImg.style.setProperty("--nw", bigImg.naturalWidth + "px"); big.classList.toggle("full"); }
+  else if (e.target.id === "bigPrev") showBig(bigAt - 1);
+  else if (e.target.id === "bigNext") showBig(bigAt + 1);
+  else if (e.target.id === "bigClose" || e.target.classList.contains("pic")) big.close(); });
+big.addEventListener("keydown", e => { e.stopPropagation(); const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && !big.classList.contains("full")) { e.preventDefault(); showBig(bigAt + d); } });
+window.addEventListener("hashchange", () => big.close());
 function renderMarks() {
   const vid = $("#vid"), dur = (vid && vid.duration) || V(view).duration;
   const mine = items.filter(i => i.ep === view && i.sec >= 0);
