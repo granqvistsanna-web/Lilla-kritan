@@ -1,5 +1,5 @@
 {
- "at": 1798157066,
+ "at": 1798157069,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
-   "koad": 1798156331
+   "koad": 1798156331,
+   "start": 1798157068
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
