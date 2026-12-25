@@ -1,14 +1,6 @@
 {
- "at": 1798221217,
+ "at": 1798221231,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798220237,
-   "start": 1798220252,
-   "slut": 1798220406,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798221215,
-   "start": 1798221215
+   "start": 1798221215,
+   "slut": 1798221230,
+   "kod": 0
   }
  ]
 }
