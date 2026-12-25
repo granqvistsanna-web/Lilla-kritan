@@ -1,5 +1,5 @@
 {
- "at": 1798161435,
+ "at": 1798161448,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798160907
+   "koad": 1798160907,
+   "start": 1798161448
   },
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
