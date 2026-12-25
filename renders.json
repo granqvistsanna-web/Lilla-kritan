@@ -1,5 +1,5 @@
 {
- "at": 1798160669,
+ "at": 1798160672,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken",
    "vad": "sätter ihop",
-   "koad": 1798160401
+   "koad": 1798160401,
+   "start": 1798160672
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
