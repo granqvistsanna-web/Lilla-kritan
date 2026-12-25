@@ -1,5 +1,5 @@
 {
- "at": 1798158768,
+ "at": 1798158783,
  "jobb": [
   {
    "text": "ljud-om.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
-   "koad": 1798158436
+   "koad": 1798158436,
+   "start": 1798158782
   },
   {
    "text": "okänt jobb",
