@@ -1,14 +1,6 @@
 {
- "at": 1798169611,
+ "at": 1798169678,
  "jobb": [
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1798167829,
-   "start": 1798168400,
-   "slut": 1798168581,
-   "kod": 1
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "hor.sh",
    "vad": "render",
    "koad": 1798169414,
-   "start": 1798169610
+   "start": 1798169610,
+   "slut": 1798169677,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
