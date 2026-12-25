@@ -23557,6 +23557,169 @@
   "rendered": "2026-12-25 01:59 (Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
   "status": "pagar",
-  "name": "093 Gute Nacht, Bauernhof (tyska)"
+  "name": "093 Gute Nacht, Bauernhof (tyska)",
+  "manus": [
+   [
+    "02-solen-gar-ner-pa-garden",
+    "Titta, solen går ner på bondgården.",
+    "[warm] Schau mal, auf dem Bauernhof geht die Sonne unter."
+   ],
+   [
+    "03-nu-ska-alla-sova",
+    "Nu ska alla på gården sova.",
+    "[warm] Jetzt wollen alle schlafen."
+   ],
+   [
+    "04-kritan-hjalper",
+    "Kritan hjälper till att säga god natt.",
+    "[warm] Der Malstift sagt mit uns Gute Nacht."
+   ],
+   [
+    "05-hor-du-brum",
+    "Hör du? Brum, brum …",
+    "[curious] Hörst du das? Brumm, brumm."
+   ],
+   [
+    "06-traktorn-kor-hem",
+    "Där är traktorn. Traktorn kör hem.",
+    "[warm] Da ist der Traktor. Er fährt nach Hause."
+   ],
+   [
+    "07-motorn-tyst",
+    "Traktorn stannar. Nu är motorn tyst.",
+    "[warm] Der Traktor hält an. Jetzt ist der Motor ganz still."
+   ],
+   [
+    "08-kritan-slacker",
+    "Kritan släcker lampan. Klick.",
+    "[warm] Der Malstift macht das Licht aus."
+   ],
+   [
+    "09-god-natt-traktorn",
+    "God natt, traktorn.",
+    "[warm] Gute Nacht, Traktor."
+   ],
+   [
+    "10-hej-kon",
+    "Där är kon. Hej, kon.",
+    "[warm] Da ist die Kuh. Hallo, liebe Kuh."
+   ],
+   [
+    "11-kon-gaspar",
+    "Oj, vad kon gäspar. Kon är trött.",
+    "[warm] Oh, wie die Kuh gähnt! Sie ist müde."
+   ],
+   [
+    "12-kon-lagger-sig",
+    "Kon lägger sig i halmen.",
+    "[warm] Die Kuh legt sich ins Stroh."
+   ],
+   [
+    "13-god-natt-kon",
+    "God natt, kon. Sov gott.",
+    "[warm] Gute Nacht, liebe Kuh. Schlaf schön."
+   ],
+   [
+    "14-hej-grisen",
+    "Och där är grisen. Hej, grisen.",
+    "[warm] Und da ist das Schwein. Hallo, kleines Schwein."
+   ],
+   [
+    "15-grisen-boll",
+    "Grisen rullar ihop sig i höet. Som en liten boll.",
+    "[playful] Das Schwein rollt sich zusammen. Wie ein kleiner Ball."
+   ],
+   [
+    "16-god-natt-grisen",
+    "God natt, grisen. Sov gott.",
+    "[warm] Gute Nacht, kleines Schwein. Schlaf schön."
+   ],
+   [
+    "17-hej-lammet",
+    "Och där är lammet. Hej, lammet.",
+    "[warm] Und da ist das Lamm. Hallo, kleines Lamm."
+   ],
+   [
+    "18-lammet-gaspar",
+    "Lammet gäspar. Ett litet gäsp.",
+    "[warm] Das Lamm gähnt auch. Aber nur ein bisschen."
+   ],
+   [
+    "19-bredvid-kon",
+    "Lammet vill sova bredvid kon. Så mysigt.",
+    "[warm] Das Lamm will bei der Kuh schlafen. Schön kuschelig."
+   ],
+   [
+    "20-god-natt-lammet",
+    "God natt, lammet. Sov gott.",
+    "[warm] Gute Nacht, kleines Lamm. Schlaf schön."
+   ],
+   [
+    "41-hej-honan",
+    "Och där är hönan. Hej, hönan.",
+    "[warm] Und da ist das Huhn. Hallo, liebes Huhn."
+   ],
+   [
+    "42-kycklingarna",
+    "Och där är kycklingarna. Pip, pip!",
+    "[happy] Und da sind die Küken. Piep, piep!"
+   ],
+   [
+    "43-under-vingen",
+    "Kycklingarna kryper in under hönans vinge. Så varmt.",
+    "[warm] Die Küken kuscheln sich unter Mamas Flügel. Schön warm."
+   ],
+   [
+    "44-god-natt-honan",
+    "God natt, hönan. God natt, kycklingarna.",
+    "[warm] Gute Nacht, liebes Huhn. Gute Nacht, ihr Küken."
+   ],
+   [
+    "21-bara-ladan",
+    "Nu är det bara ladan kvar.",
+    "[warm] Jetzt fehlt nur noch die Scheune."
+   ],
+   [
+    "23-god-natt-ladan",
+    "God natt, ladan.",
+    "[warm] Gute Nacht, Scheune."
+   ],
+   [
+    "24-stjarnorna-lyser",
+    "Titta, stjärnorna lyser.",
+    "[warm] Schau mal, die Sterne leuchten."
+   ],
+   [
+    "25-atta-stjarnor",
+    "En, två, tre, fyra, fem, sex, sju, åtta. Åtta stjärnor!",
+    "[warm] Eins… zwei… drei… vier… fünf… sechs… sieben… acht. Acht Sterne!"
+   ],
+   [
+    "26-var-och-en",
+    "En stjärna för var och en som sover.",
+    "[warm] Ein Stern für jeden, der schläft."
+   ],
+   [
+    "27-alla-sover",
+    "Nu sover alla på gården.",
+    "[warm] Jetzt schlafen alle auf dem Bauernhof."
+   ],
+   [
+    "28-manen-lyser",
+    "Och månen lyser hela natten.",
+    "[warm] Und der Mond leuchtet die ganze Nacht."
+   ],
+   [
+    "29-god-natt-garden",
+    "God natt, gården.",
+    "[warm] Gute Nacht, Bauernhof."
+   ],
+   [
+    "30-sov-gott",
+    "Sov gott.",
+    "[warm] Schlaf schön."
+   ]
+  ],
+  "manusAt": "2026-12-25 02:00"
  }
 }
