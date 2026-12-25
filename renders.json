@@ -1,14 +1,6 @@
 {
- "at": 1798219918,
+ "at": 1798219923,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798218687,
-   "start": 1798218732,
-   "slut": 1798218815,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok/prov/figur",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798219902,
-   "start": 1798219902
+   "start": 1798219902,
+   "slut": 1798219922,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
