@@ -1,14 +1,6 @@
 {
- "at": 1798173496,
+ "at": 1798173504,
  "jobb": [
-  {
-   "text": "avsnitt/094-frukten-dansar/scener/frukten",
-   "vad": "render",
-   "koad": 1798171960,
-   "start": 1798172126,
-   "slut": 1798172193,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798173303,
-   "start": 1798173483
+   "start": 1798173483,
+   "slut": 1798173503,
+   "kod": 0
   },
   {
    "text": "kontrollsv.sh",
