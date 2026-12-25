@@ -28065,9 +28065,10 @@
   "sec": 367,
   "tags": [],
   "note": "tog du bort den andra gissa teckningen och pussel? jag tänker att dt kan vara 2-3 mellan varje video",
-  "fixed": false,
+  "fixed": true,
   "at": 1798203708143,
-  "render": "2026-12-25 14:00 (utkast 3: sju Gissa ljudet tillagda mellan filmerna (bussen, cykeln, traktorn, båten, bilen, tåget, flygplanet), 31:49)"
+  "render": "2026-12-25 14:00 (utkast 3: sju Gissa ljudet tillagda mellan filmerna (bussen, cykeln, traktorn, båten, bilen, tåget, flygplanet), 31:49)",
+  "fixedAt": 1798211115977
  },
  "667x5ngp6nmy3061er": {
   "ep": "dinoland-6-dal",
