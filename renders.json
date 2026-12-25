@@ -1,5 +1,5 @@
 {
- "at": 1798166189,
+ "at": 1798166192,
  "jobb": [
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/de/rost.txt",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
    "vad": "render",
-   "koad": 1798165424
+   "koad": 1798165424,
+   "start": 1798166191
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
