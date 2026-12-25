@@ -1,5 +1,5 @@
 {
- "at": 1798214530,
+ "at": 1798214552,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -8,14 +8,6 @@
    "start": 1798212031,
    "slut": 1798212244,
    "kod": 1
-  },
-  {
-   "text": "riggtest.py",
-   "vad": "render",
-   "koad": 1798212040,
-   "start": 1798212040,
-   "slut": 1798212062,
-   "kod": 0
   },
   {
    "text": "riggtest.py",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
    "vad": "render",
    "koad": 1798214529,
-   "start": 1798214529
+   "start": 1798214529,
+   "slut": 1798214552,
+   "kod": 0
   }
  ]
 }
