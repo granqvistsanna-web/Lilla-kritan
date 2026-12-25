@@ -1,5 +1,5 @@
 {
- "at": 1798209320,
+ "at": 1798209553,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798206638,
    "start": 1798207059,
    "slut": 1798207415,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/sang-intro-v2/fframes",
-   "vad": "render",
-   "koad": 1798206665,
-   "start": 1798207328,
-   "slut": 1798207407,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798209139,
-   "start": 1798209320
+   "start": 1798209320,
+   "slut": 1798209552,
+   "kod": 0
   },
   {
    "text": "diag.mjs",
