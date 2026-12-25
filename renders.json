@@ -1,5 +1,5 @@
 {
- "at": 1798184085,
+ "at": 1798184105,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
@@ -120,6 +120,11 @@
    "start": 1798184010,
    "slut": 1798184052,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/scenmix.sh",
+   "vad": "render",
+   "koad": 1798184104
   }
  ]
 }
