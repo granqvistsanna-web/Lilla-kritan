@@ -24430,5 +24430,13 @@
   "file": "avsnitt/109-vad-gor-algen/shorts/03-god-natt-algen-staende.mp4",
   "status": "granska",
   "name": "Short 109-3 stående: God natt, älgen (kvällsshort)"
+ },
+ "JP-short-075-3-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-staende-1226-0011.mp4",
+  "duration": 21.5,
+  "rendered": "2026-12-26 00:11 (helskärm 1080×1920 ur boken, utan suddig ruta)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/03-vem-sager-noff-staende.mp4",
+  "status": "granska",
+  "name": "Short 075-3 stående: Vem säger nöff? (16 jan)"
  }
 }
