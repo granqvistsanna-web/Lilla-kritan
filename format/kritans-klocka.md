@@ -8,12 +8,17 @@ Det som inte står här görs som i Kritans ord på papperet: papperet, marklinj
 
 ## Sannas riktning 2026-12-25
 
-Efter den första förhandsvisningen av 114: *"I like the transitions but i would like to have clock in top left corner sticky. light colored bg for diffrent times, keep white floor. try that. … add more times. be more clear learning clock. lilla pekaren stora pekaren"*. Det ändrar fyra saker i receptet, och de står på sina ställen nedan:
+Efter den första förhandsvisningen av 114: *"I like the transitions but i would like to have clock in top left corner sticky. light colored bg for diffrent times, keep white floor. try that. … add more times. be more clear learning clock. lilla pekaren stora pekaren"*. Det ändrar receptet, och ändringarna står på sina ställen nedan:
 
 1. **Klockan är alltid i bild.** Liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. Glidningen mellan dem är kvar.
 2. **En ljus färg per klockslag** ovanför golvlinjen. Golvet är vitt.
 3. **Fler klockslag:** sju i 114 i stället för fem.
 4. **Visarna lärs ut:** *lilla visaren* och *stora visaren* sägs och visas. Sanna skrev *pekaren*. Raderna säger *visaren*, som är ordet barn får höra på förskolan, och hon godkände dem så samma dag (*"Approve the lines"*).
+
+Efter nästa förhandsvisning samma dag:
+
+5. **Väggen har ett svagt mönster** (*"add slight pattern to wall"*).
+6. **Dagsarket har ingen sol och måne** (*"sun and moon not needed"*).
 
 ## Vad barnet lär sig
 
@@ -33,10 +38,11 @@ Klockan är vävd i en berättelse, som räkningen ([rakna.md](rakna.md), *Berä
 Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
 
 - **Väggen har en ljus färg per klockslag** (Sanna 2026-12-25), allt ovanför golvlinjen: natt ljuslila, morgon ljusgul och så vidare, samma ton som plattan bakom siffran men ljusare. Färgen tonar över medan visaren glider, styrd av samma tal som visaren. Inget rum, inget fönster.
+- **Väggen har ett svagt mönster** (Sanna 2026-12-25): små blad i förskjutna rader, i väggens egen färg en ton mörkare. Utgångsläge ur 114 (bladen är Claudes förslag): 190 px mellan bladen och 120 px mellan raderna, färgen är väggens färg gånger sig själv på 50 %, så att den följer med när väggen byter färg. Mönstret sitter fast i väggen och följer kameran. Klockbilden och dagsarket är släta: mönstret tonar bort när kameran glider upp. Koden är `tapet` i 114:s `video.rs`.
 - **Golvet är vitt:** papperet `#FAF8F2` under golvlinjen, hela filmen.
 - **Marken** är en tunn, ljus kritlinje. Inne: inga grästuvor.
 - **Djuret är stort**, kroppen 55–60 % av bildens höjd. **En sak i bild åt gången**, v2-urklipp med vit kant och mjuk kritskugga.
-- **Klockan** är alltid i bild från att kritan har ritat den (Sanna 2026-12-25): liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. Klistermärken och djurets ansikte ligger aldrig under den.
+- **Klockan** är alltid i bild från att kritan har ritat den (Sanna 2026-12-25): liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. Bara på dagsarket glider den ut, för arket har egna små klockor. Klistermärken och djurets ansikte ligger aldrig under den.
 
 ## Formen
 
@@ -91,7 +97,7 @@ I klockbilden händer två saker samtidigt, och de hör ihop:
 | 5–6 på kvällen | solen lågt till höger |
 | 7 på kvällen och senare | månen över klockan, en stjärna bredvid |
 
-Solen, månen och stjärnan ritas i kod med kritfyllning och vit kant, som klistermärken. De finns bara i klockbilden.
+Solen, månen och stjärnan ritas i kod med kritfyllning och vit kant, som klistermärken. De följer den stora klockan: i klockbilden och bredvid den när den är liten i hörnet. På dagsarket finns de inte.
 
 ## Klockslingan
 
@@ -118,9 +124,9 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 ## Klistermärkena och dagsarket
 
 - **Ett märke per klockslag:** djuret i handlingen, en stillbild ur riggen, som i 109 och 112.
-- **Dagsarket** sist: djuret sover, kameran glider upp till tomt papper, och de fem märkena ligger i **en** rad från vänster till höger, i dagens ordning. Över varje märke sitter en liten klocka som visar sitt klockslag, och över den solen eller månen.
+- **Dagsarket** sist: djuret sover, kameran glider upp till den släta väggen, och märkena (ett per klockslag) ligger i **en** rad från vänster till höger, i dagens ordning. Över varje märke sitter en liten klocka som visar sitt klockslag. Ingen sol och måne (Sanna 2026-12-25), och raden med klockor och märken står mitt i bildens höjd.
 - Malin säger `[happy]` *"En gång till!"* och sedan klockslaget och ordet. Klockan tänds först, märket studsar på ordet, ca 2,5 s var: *"Klockan sju. Vakna!"* De två sista sägs lugnt.
-- Arket är också miniatyrens och Pinterest-bildens motiv: en dag i fem bilder.
+- Arket är också miniatyrens och Pinterest-bildens motiv: en dag i en rad bilder.
 
 ## Språket
 
@@ -186,7 +192,7 @@ Förslag på titel: *Kaninens dag 🕖 Lär dig klockan | Första orden för sm�
 
 ## Checklista
 
-- [ ] En ljus färg per klockslag ovanför golvlinjen, vitt golv. En sak i bild åt gången.
+- [ ] En ljus färg per klockslag ovanför golvlinjen, med ett svagt mönster, och vitt golv. Klockbilden och dagsarket är släta. En sak i bild åt gången.
 - [ ] Klockan är alltid i bild: liten uppe till vänster eller stor i mitten. Inget märke och inget ansikte under den.
 - [ ] Fem till sju klockslag, bara hela timmar, första och sista samma siffra.
 - [ ] Lilla visaren och stora visaren sägs och visas. Visaren som nämns vickar.
@@ -198,7 +204,7 @@ Förslag på titel: *Kaninens dag 🕖 Lär dig klockan | Första orden för sm�
 - [ ] Varje fråga har en ledtråd som syns innan frågan kommer.
 - [ ] Högst sex gisspauser, 2,5 s var, och aldrig två i rad.
 - [ ] Ett klockslag har ett problem av en ny sort, och kritan ritar hjälpsaken.
-- [ ] Ett klistermärke per klockslag, och dagsarket med en klocka över varje.
+- [ ] Ett klistermärke per klockslag, och dagsarket med en klocka över varje, utan sol och måne.
 - [ ] Ticket högst 0,3 och bara när visaren går. Ett ding per klockslag.
 - [ ] Ingen räkning, inga halvtimmar, inga djurnamn, inga stödrepliker.
 - [ ] Djuret sover liggande på sidan och blundar, tassarna syns.
