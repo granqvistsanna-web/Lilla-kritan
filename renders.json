@@ -1,14 +1,6 @@
 {
- "at": 1798232409,
+ "at": 1798232647,
  "jobb": [
-  {
-   "text": "prov.py",
-   "vad": "render",
-   "koad": 1798222818,
-   "start": 1798222818,
-   "slut": 1798222829,
-   "kod": 1
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798232406,
-   "start": 1798232406
+   "start": 1798232406,
+   "slut": 1798232646,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
