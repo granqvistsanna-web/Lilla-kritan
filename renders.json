@@ -1,14 +1,6 @@
 {
- "at": 1798222820,
+ "at": 1798222829,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798220449,
-   "start": 1798220465,
-   "slut": 1798220554,
-   "kod": 0
-  },
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "prov.py",
    "vad": "render",
    "koad": 1798222818,
-   "start": 1798222818
+   "start": 1798222818,
+   "slut": 1798222829,
+   "kod": 1
   }
  ]
 }
