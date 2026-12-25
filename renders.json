@@ -1,5 +1,5 @@
 {
- "at": 1798179955,
+ "at": 1798179971,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "py.py",
    "vad": "render",
-   "koad": 1798179654
+   "koad": 1798179654,
+   "start": 1798179970
   },
   {
    "text": "produktion/da2/outro",
