@@ -1,14 +1,6 @@
 {
- "at": 1798162835,
+ "at": 1798162853,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798160482,
-   "start": 1798160753,
-   "slut": 1798161275,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798161649,
-   "start": 1798162161
+   "start": 1798162161,
+   "slut": 1798162852,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
