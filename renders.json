@@ -1,5 +1,5 @@
 {
- "at": 1798218774,
+ "at": 1798218781,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
    "vad": "render",
-   "koad": 1798218720
+   "koad": 1798218720,
+   "start": 1798218781
   },
   {
    "text": "okänt jobb",
