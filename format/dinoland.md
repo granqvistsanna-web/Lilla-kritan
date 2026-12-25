@@ -63,6 +63,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 - **Rörelsen börjar med musiken.** Bilden rör sig från första tonen (*"looks odd when music start and there is no motion"*).
 - Det gamla introt (titeln i himlen från bild 1 och kameran rakt ner, 4,2 s) finns kvar i avsnitt 1:s scenkod men används inte i nya avsnitt.
 - **Slutet:** vink, kritringen, ca 0,6 s svart, prenumerera-kortet. Kortets ljud är mycket tystare än filmen: höj det 10 dB.
+- **Dinolands eget prenumerera-kort** (förslag 2026-12-25, inte godkänt än): samma 6,7 s på Dinolands äng, där rosa dinon puttar på knappen med nosen. Används inte i avsnitten förrän Sanna sagt ja. Se `produktion/da2/outro/README.md`.
 - **Kritringen siktar mitt emellan huvudenas ytterkanter**, mätt i bild, så att båda dinorna skärs samtidigt och syns så länge som möjligt (2026-12-23). Mitt emellan ögonen räcker inte: då försvann rosa dinon först.
 
 ## Kameran
@@ -123,9 +124,9 @@ Kartan visar platser och stämningar, inte mått. Den ritas av [`dinoland-karta.
 | **Stora ängen** | öppet och ljust, frisk grön, krittuvor. Fruktpalmen står mitt på | leka, springa, kritan ritar | kullarna | 1 |
 | **Skogsbrynet** | där ängen möter skogen: högt gräs, ormbunkar, en mossig sten | kurragömma, titta fram | skogsbrynet på ena sidan, öppet mot kullarna på den andra | 3 |
 | **Ormbunksskogen** | tätt och svalt, mörkare grönt: trädormbunkar, kottepalmer, fräken | gömma sig, utforska, hitta något | skog runt om, ljusfläckar | |
-| **Boet** | en glänta i skogsbrynet med stora blad | kväll, mysa, sova | skogen, kvällshimmel | 6 |
+| **Boet** | en glänta i skogsbrynet med stora blad | kväll, mysa, sova | skogen, kvällshimmel | (6 ligger vid grottan i Klippan sedan 25/12) |
 | **Jättarnas stig** | stora fotspår tvärs över ängen mot kullarna, en grop | ramla i, hjälpa upp, de stora dinorna går förbi långt bort | kullarna och Jättarnas land | 2 |
-| **Stenbacken** | stenar och stockar vid kullarnas fot | klättra, väga, balansera | kullarna nära | 4 |
+| **Stenbacken** | stenar och stockar vid kullarnas fot | klättra, väga, balansera | kullarna nära | (4 ligger vid klippans kant sedan 24/12) |
 | **Dammen och Fräkenkärret** | vatten, fräken längs kanten. Trollsländan bor här | bada, plaska, regn | fräken och vass, kullarna | 5 |
 | **Bäcken** | rinner från kullarna till dammen | hoppa över, följa något som flyter | | |
 | **Sandbacken** | ledig plats: varm sand | ägg, gräva? | | |
@@ -225,14 +226,16 @@ bash produktion/da2/stenar-till-frukten/rendera-hel.sh
 ```
 Ändra aldrig `index.html` medan en rendering går. Är bara en kort bit ändrad: rendera den delen och foga ihop igen.
 
-**Snabb rendering av Dinoland 2–6** (kodning i sidan, Sanna 2026-12-24: *"Use page encoding"*). Samma three.js-scen och samma bild, men filmen kodas i webbläsaren i stället för med en skärmbild per ruta. Hel film i 1080p på 2–3,5 minuter på en full dator (dagens metod drygt 6):
+**Snabb rendering av Dinoland 2–6** (kodning i sidan, Sanna 2026-12-24: *"Use page encoding"*). Samma three.js-scen och samma bild, men filmen kodas i webbläsaren i stället för med en skärmbild per ruta. Bilden till en hel film i 1080p tar 1,5–3 minuter (förut 6–8), hela kommandot med ljud, nytt intro och kort ungefär 5. Ett kommando gör hela filmen med röst, ljud och prenumerera-kort, och ställer sig själv i renderingskön:
 ```bash
-LK_KODA=1 bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/<film> --fraga rost --ut /hel/sökväg.mp4
+python3 produktion/da2/hel.py <film> --ut /hel/sökväg/ny.mp4
 ```
-- **En feedbackfix:** ändra i `film.js` och kör `LK_KODA=1 bash produktion/da2/<film>/rendera-snabb.sh`, som också lägger på ljudet och kortet. Ingen export och ingen Rust behövs.
-- Raden ovan ger bara bilden i 1080p. `--fran 60 --till 75` ger en bit, `--de`, `--en` och `--pl` språket (språken är inte provade med kodningen än). Ljudet ligger i `<film>-effekter.wav`, nivån står i `rendera-snabb.sh`.
-- **Den kontrollerar sig själv:** var 10:e sekund mot en riktig skärmbild, och antalet rutor till sist. Stannar den med ett fel: kör samma rad utan `LK_KODA=1`.
-- Mätningar och fallgropar: `produktion/da2/fframes-logg.md`.
+- **En feedbackfix:** ändra i `film.js` och rendera bara biten. `--fran 60 --till 75` ger biten med sitt ljud. Lägg till `--i <förra>-bild.mp4`, så läggs den in i den förra filmen och resten av bilden rörs inte. Filen `-bild.mp4` sparas bredvid varje film, behåll den till nästa fix. Ändras längden måste hela filmen renderas.
+- **`--intro`** ger Dinolands nya intro (Flygturen) med rätt avsnittsnummer i stället för filmens gamla. Längden och ljudet är desamma.
+- `--fraga dal` ger den nya platsen i Dinon vill bada, God natt dinon och Dinon gömmer sig. `--snabb` ger 960 × 540.
+- **Den kontrollerar sig själv:** var 10:e sekund mot en riktig skärmbild, och antalet rutor till sist. Stannar den med ett fel: rendera med filmens `rendera-snabb.sh` utan `LK_KODA=1`.
+- Ljudnivåerna är filmernas egna. Dinon sitter fast hade inget kort: där är kortets nivå tagen från Dinon vill bada (inte sedd av Sanna).
+- Mätningar, jämförelser och fallgropar: `produktion/da2/fframes-logg.md`.
 - Nya Dinolandfilmer byggs i fframes.
 
 **Kontroll före varje visning:**
