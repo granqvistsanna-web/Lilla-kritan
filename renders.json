@@ -1,14 +1,6 @@
 {
- "at": 1798201235,
+ "at": 1798201289,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9/mix-9-utkast-9.mp4",
-   "vad": "render",
-   "koad": 1798191561,
-   "start": 1798191561,
-   "slut": 1798193824,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798201224,
-   "start": 1798201224
+   "start": 1798201224,
+   "slut": 1798201288,
+   "kod": 1
   },
   {
    "text": "skarv.sh",
