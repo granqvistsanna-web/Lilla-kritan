@@ -1,5 +1,5 @@
 {
- "at": 1798164892,
+ "at": 1798164893,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798162852,
    "start": 1798163018,
    "slut": 1798163915,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798163297,
-   "start": 1798163432,
-   "slut": 1798163483,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "diff.mjs",
    "vad": "render",
    "koad": 1798164416,
-   "start": 1798164807
+   "start": 1798164807,
+   "slut": 1798164892,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
