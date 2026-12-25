@@ -1,5 +1,5 @@
 {
- "at": 1798177857,
+ "at": 1798177863,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
-   "koad": 1798177592
+   "koad": 1798177592,
+   "start": 1798177862
   }
  ]
 }
