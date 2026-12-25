@@ -1,5 +1,5 @@
 {
- "at": 1798168584,
+ "at": 1798168588,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798168046
+   "koad": 1798168046,
+   "start": 1798168587
   },
   {
    "text": "okänt jobb",
