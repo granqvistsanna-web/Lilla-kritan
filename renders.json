@@ -1,14 +1,6 @@
 {
- "at": 1798237766,
+ "at": 1798237799,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798224553,
-   "start": 1798224553,
-   "slut": 1798224783,
-   "kod": 0
-  },
   {
    "text": "rendera-hav.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/algen-rutschkana/render.mjs",
    "vad": "render",
    "koad": 1798237764,
-   "start": 1798237764
+   "start": 1798237764,
+   "slut": 1798237798,
+   "kod": 0
   }
  ]
 }
