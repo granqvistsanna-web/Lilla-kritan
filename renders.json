@@ -1,5 +1,5 @@
 {
- "at": 1798170284,
+ "at": 1798170307,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798168561,
    "start": 1798168726,
    "slut": 1798169414,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1798168582,
-   "start": 1798168747,
-   "slut": 1798169202,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
    "vad": "render",
    "koad": 1798169938,
-   "start": 1798170284
+   "start": 1798170284,
+   "slut": 1798170307,
+   "kod": 0
   },
   {
    "text": "kontrollsv.sh",
