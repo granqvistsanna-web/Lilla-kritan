@@ -1,5 +1,5 @@
 {
- "at": 1798220555,
+ "at": 1798220558,
  "jobb": [
   {
    "text": "produktion/da2/intro/rendera.mjs",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
-   "koad": 1798220498
+   "koad": 1798220498,
+   "start": 1798220558
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
