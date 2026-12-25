@@ -1,14 +1,6 @@
 {
- "at": 1798218943,
+ "at": 1798219123,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
-   "vad": "render",
-   "koad": 1798218329,
-   "start": 1798218390,
-   "slut": 1798218578,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/fframes-bok/prov/figur",
    "vad": "render",
    "koad": 1798218812,
-   "start": 1798218827
+   "start": 1798218827,
+   "slut": 1798219122,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
