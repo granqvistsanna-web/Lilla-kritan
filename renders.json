@@ -1,14 +1,6 @@
 {
- "at": 1798168727,
+ "at": 1798168741,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798167434,
-   "start": 1798167840,
-   "slut": 1798167976,
-   "kod": 1
-  },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798168482,
-   "start": 1798168692
+   "start": 1798168692,
+   "slut": 1798168740,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
