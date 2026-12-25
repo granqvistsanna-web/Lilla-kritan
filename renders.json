@@ -1,5 +1,5 @@
 {
- "at": 1798171971,
+ "at": 1798171986,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1798169202,
    "start": 1798169488,
    "slut": 1798170903,
-   "kod": 0
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798169555,
-   "start": 1798169736,
-   "slut": 1798169911,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
    "vad": "förhandsvideo",
    "koad": 1798171295,
-   "start": 1798171971
+   "start": 1798171971,
+   "slut": 1798171986,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
