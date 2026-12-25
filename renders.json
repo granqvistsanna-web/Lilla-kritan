@@ -1,14 +1,6 @@
 {
- "at": 1798168659,
+ "at": 1798168666,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798166187,
-   "start": 1798167044,
-   "slut": 1798167720,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798168253,
-   "start": 1798168658
+   "start": 1798168658,
+   "slut": 1798168665,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
