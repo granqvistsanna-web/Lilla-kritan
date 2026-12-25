@@ -29,8 +29,17 @@ Sanna 25/12, efter stillbilderna `stills/puts/fore-efter.jpg`: *"Build into the 
 - **Skugga i gropen** (`&grop=0` stänger av): 28 genomskinliga skikt i gropens form, tätast under kanten mot solen, och en varm ljusfläck på botten. Rosa dinons egen kropp skuggas inte.
 - **Jätten** (`&jatten=0` ger den gamla): 1,6 gånger större, ritas före horisontbandet så att hon går bakom kullarna, blekare av diset, benen klippta vid 3 m (`&jklipp=`), och hon går tvärs över stigens öppning från höger, 7 m/s, med huvudet fritt från palmerna (Sanna 25/12: "Make her walk across"; `&jz=`, `&jy=`, `&jf=`).
 - **Rättat på köpet:** den gula linjen runt fotspåret syntes aldrig sedan reaktionsslaget 24/12 (villkoret i `runtPa` jämförde med fel scenstart).
-- **Inte gjort:** titeln ligger över klippan i de första sekunderna (introt ska ändå bytas mot Flygturen), jättens öga ritas ovanpå palmbladen när huvudet går bakom dem, och `rorelsekoll.mjs` är inte körd om.
+- **Jättens ansikte** ritas i 3D-bilden i hennes eget lager (en helbildsyta med `renderOrder` −0,9705 som skriver djup där ansiktet är), så att palmblad och kullar framför henne täcker ögat också. Provat med `&jz=9&jy=-10.5`.
+- **Förhandsvisningen med intro och kort:** `bash intro-och-kort.sh dinon-sitter-fast-snabb-bild.mp4 ut.mp4` lägger Flygturen över de första 8 s och Dinolands prenumerera-kort sist (samma väg som `../hel.py --intro`, som bara tar 1080p). `dinon-sitter-fast-snabb-bild.mp4` är filmen utan intro och kort (3468 bildrutor): nästa fixbit läggs in där, sedan körs skriptet igen.
+- **`rorelsekoll.mjs` körd 25/12:** flaggar rosa dinons spring och fall (0:03–0:45) och lilla dinon vid 2:31 och 2:39, plus huvudryck över 10° vid 0:03, 0:40, 0:44, 1:26, 1:28 och 3:08,8. Alla tittade på bild för bild 25/12 (30 bilder/s i 1080p), inget fel: inbromsning med damm (0:09), fallet över kanten och landningen (0:16–0:17), krafs mot gropväggen (0:38, 0:40, 0:44), lilla dinon som knuffar jättestocken och fötterna slirar (2:31, 2:39); 0:03–0:04 ligger under Flygturen, och vid 0:21, 1:28 och 3:08,8 är figuren inte i bild (flyttas mellan scener).
 - Stillbilder ur filmen: `node puts-stills.mjs "<fråga>" namn t,t,t` → `stills/puts/`. Förra förhandsvisningen: `dinon-sitter-fast-snabb-forra.mp4`.
+
+## Sannas noter 25/12 kväll: räkningen och klippet
+
+- **1:49 "ta bort counting animatio here":** den första stocken (1:45–1:47) har ingen siffra och ingen gul kant längre (`RAKNAS` i `film.js`, 0 = av). Stocken ritas, faller och dunsar som förut, och Malins *"En stock!"* är orörd. **Kvar:** siffran 2 (2:09,5) och 3 (2:26,8), där Malin säger *"Stock nummer två!"* och *"Stock nummer tre"*. Sätt `RAKNAS` till `[0, 0, 0]` om de också ska bort.
+- **2:06 "abrupt cur please polish":** klippet låg vid 2:03,6, mellan två nästan lika helbilder (3,0 och 3,5 m breda, samma vinkel), och lilla dinon stod 0,9 m längre bort i den andra. Nu är det en enda tagning: hoppet upp på stock 1 filmas med samma kamera som när stock 2 ritas, lilla dinon står på samma plats, och huvuden, svansar och blickar glider över på 0,5 s (`en` i `film.js`). Hon öppnar ögonen när kritan kommer in.
+- **Samma sorts klipp finns vid 2:20,4** (hoppet upp på stock 2 → stock 3 ritas, 3,0 och 3,9 m). Inte ändrat, Sanna har inte nämnt det.
+- Tider, röst och ljud är orörda. Bara 1:44,0–1:48,0 och 1:57,0–2:06,0 renderades om och lades in i `dinon-sitter-fast-snabb-bild.mp4`. Filmen före: `dinon-sitter-fast-snabb-fore-tagning.mp4`.
 
 ## Sannas noter 25/12: röda druvor och höjd mun
 
