@@ -1,5 +1,5 @@
 {
- "at": 1798173170,
+ "at": 1798173213,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798171140,
    "start": 1798171471,
    "slut": 1798172188,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798171295,
-   "start": 1798171971,
-   "slut": 1798171986,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798172853,
-   "start": 1798173170
+   "start": 1798173170,
+   "slut": 1798173213,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
