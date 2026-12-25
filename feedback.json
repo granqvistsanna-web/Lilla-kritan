@@ -28232,8 +28232,9 @@
   "sec": 152,
   "tags": [],
   "note": "impove scooth animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798207060343,
-  "render": "2026-12-25 14:48 (Samma bakgrund hela filmen: klippan, dammen och palmen står på samma ställe i alla scener, bara ljuset ändras.)"
+  "render": "2026-12-25 14:48 (Samma bakgrund hela filmen: klippan, dammen och palmen står på samma ställe i alla scener, bara ljuset ändras.)",
+  "fixedAt": 1798209585293
  }
 }
