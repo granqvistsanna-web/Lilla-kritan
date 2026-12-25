@@ -1,14 +1,6 @@
 {
- "at": 1798216817,
+ "at": 1798216828,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798213365,
-   "start": 1798213365,
-   "slut": 1798213537,
-   "kod": 1
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/119-bussen-till-sydpolen/film/del-intro.mp4",
    "vad": "render",
    "koad": 1798216807,
-   "start": 1798216807
+   "start": 1798216807,
+   "slut": 1798216828,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
