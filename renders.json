@@ -1,5 +1,5 @@
 {
- "at": 1798178336,
+ "at": 1798178339,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "en.sh",
    "vad": "render",
-   "koad": 1798178263
+   "koad": 1798178263,
+   "start": 1798178339
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
