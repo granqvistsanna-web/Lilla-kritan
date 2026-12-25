@@ -1,5 +1,5 @@
 {
- "at": 1798203222,
+ "at": 1798203224,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "stillar.sh",
    "vad": "render",
-   "koad": 1798202997
+   "koad": 1798202997,
+   "start": 1798203222
   },
   {
    "text": "okänt jobb",
