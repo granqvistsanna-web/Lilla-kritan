@@ -1,5 +1,5 @@
 {
- "at": 1798218010,
+ "at": 1798218044,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798217532,
    "start": 1798217578,
    "slut": 1798217747,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "render",
-   "koad": 1798217573,
-   "start": 1798217603,
-   "slut": 1798217638,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798217866,
-   "start": 1798217866
+   "start": 1798217866,
+   "slut": 1798218043,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
