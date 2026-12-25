@@ -1,5 +1,5 @@
 {
- "at": 1798164802,
+ "at": 1798164808,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "diff.mjs",
    "vad": "render",
-   "koad": 1798164416
+   "koad": 1798164416,
+   "start": 1798164807
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
