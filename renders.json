@@ -1,14 +1,6 @@
 {
- "at": 1798172497,
+ "at": 1798172516,
  "jobb": [
-  {
-   "text": "kontrollsv.sh",
-   "vad": "kontroll",
-   "koad": 1798170016,
-   "start": 1798170317,
-   "slut": 1798171140,
-   "kod": 0
-  },
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
    "vad": "förhandsvideo",
    "koad": 1798172449,
-   "start": 1798172494
+   "start": 1798172494,
+   "slut": 1798172515,
+   "kod": 0
   },
   {
    "text": "kontrollsv.sh",
