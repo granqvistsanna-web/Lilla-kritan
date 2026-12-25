@@ -24414,5 +24414,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/02-kon-vill-ata-forst-staende.mp4",
   "status": "granska",
   "name": "Short 077-2 stående: Kon vill äta först (14 jan)"
+ },
+ "short-109-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-1-staende-1226-0009.mp4",
+  "duration": 20.4,
+  "rendered": "2026-12-26 00:09 (förhandsvisning i helskärm 1080×1920. Laddas upp när 109 är publikt)",
+  "file": "avsnitt/109-vad-gor-algen/shorts/01-gungar-staende.mp4",
+  "status": "granska",
+  "name": "Short 109-1 stående: Vad gör älgen? Gungar!"
  }
 }
