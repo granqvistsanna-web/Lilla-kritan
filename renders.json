@@ -1,5 +1,5 @@
 {
- "at": 1798220034,
+ "at": 1798220036,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur",
@@ -7,14 +7,6 @@
    "koad": 1798218812,
    "start": 1798218827,
    "slut": 1798219122,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798218816,
-   "start": 1798218831,
-   "slut": 1798218846,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798220033,
-   "start": 1798220033
+   "start": 1798220033,
+   "slut": 1798220035,
+   "kod": 0
   }
  ]
 }
