@@ -1,5 +1,5 @@
 {
- "at": 1798177347,
+ "at": 1798177358,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/067-",
    "vad": "förhandsvisning",
-   "koad": 1798176710
+   "koad": 1798176710,
+   "start": 1798177357
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
