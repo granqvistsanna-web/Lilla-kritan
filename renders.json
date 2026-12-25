@@ -1,5 +1,5 @@
 {
- "at": 1798174743,
+ "at": 1798175390,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798172450,
    "start": 1798172525,
    "slut": 1798173444,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798172528,
-   "start": 1798172828,
-   "slut": 1798172857,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798174261,
-   "start": 1798174652
+   "start": 1798174652,
+   "slut": 1798175390,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
