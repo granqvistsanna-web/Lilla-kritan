@@ -1,14 +1,6 @@
 {
- "at": 1798239374,
+ "at": 1798239399,
  "jobb": [
-  {
-   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798232693,
-   "start": 1798232693,
-   "slut": 1798233329,
-   "kod": 0
-  },
   {
    "text": "produktion/manager/hel089-gammal-ikvall.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798239372,
-   "start": 1798239373
+   "start": 1798239373,
+   "slut": 1798239399,
+   "kod": 0
   }
  ]
 }
