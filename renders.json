@@ -1,5 +1,5 @@
 {
- "at": 1798178684,
+ "at": 1798178734,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798174039,
    "start": 1798174294,
    "slut": 1798178012,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "kort bit",
-   "koad": 1798177592,
-   "start": 1798177862,
-   "slut": 1798177932,
    "kod": 0
   },
   {
@@ -37,7 +29,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
    "koad": 1798178012,
-   "start": 1798178043
+   "start": 1798178043,
+   "slut": 1798178733,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
