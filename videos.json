@@ -24206,5 +24206,13 @@
   "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-bla.mp4",
   "status": "granska",
   "name": "121 Tittut med fordonen i sandlådan (nytt utseende C, ljusblå)"
+ },
+ "dinoland-intro-g": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-g-1225-1854.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-25 18:54 (Först F som i dag (0:00), sedan nya G (0:07,5). Nytt i G: trollsländan flyger över palmen och ut till höger (0:07–0:10), glitter i dammen (0:07–0:09), svag vind i palmerna och vassen (0:07–0:11) och flygödlans ansikte ur Dinoland 7 (från 0:09). Titeln, längden och ljudet är som förut.)",
+  "file": "produktion/da2/intro/dinoland-intro-f-och-g.mp4",
+  "status": "granska",
+  "name": "Dinolands intro: Flygturen G (F med mer liv)"
  }
 }
