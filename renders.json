@@ -1,5 +1,5 @@
 {
- "at": 1798210281,
+ "at": 1798210385,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798210279,
    "start": 1798210279
+  },
+  {
+   "text": "produktion/da2/dinon-sitter-fast",
+   "vad": "kort bit",
+   "koad": 1798210385
   }
  ]
 }
