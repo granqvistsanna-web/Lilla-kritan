@@ -1,5 +1,5 @@
 {
- "at": 1798202495,
+ "at": 1798202520,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -8,14 +8,6 @@
    "start": 1798201558,
    "slut": 1798201782,
    "kod": 1
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798201591,
-   "start": 1798201591,
-   "slut": 1798201610,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-v5.mp4",
    "vad": "render",
    "koad": 1798202247,
-   "start": 1798202488
+   "start": 1798202488,
+   "slut": 1798202519,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
