@@ -1,5 +1,5 @@
 {
- "at": 1798242468,
+ "at": 1798242484,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -7,14 +7,6 @@
    "koad": 1798241686,
    "start": 1798241807,
    "slut": 1798242101,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798241770,
-   "start": 1798241863,
-   "slut": 1798241894,
    "kod": 0
   },
   {
@@ -37,7 +29,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/080-pl/boken",
    "vad": "kort bit",
    "koad": 1798241934,
-   "start": 1798241982
+   "start": 1798241982,
+   "slut": 1798242483,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
@@ -136,7 +130,8 @@
   {
    "text": "lager.mjs",
    "vad": "render",
-   "koad": 1798242301
+   "koad": 1798242301,
+   "start": 1798242483
   },
   {
    "text": "okänt jobb",
