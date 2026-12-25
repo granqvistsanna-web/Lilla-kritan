@@ -1,5 +1,5 @@
 {
- "at": 1798166986,
+ "at": 1798167032,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798164423,
    "start": 1798164904,
    "slut": 1798166187,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798164823,
-   "start": 1798165455,
-   "slut": 1798165480,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798165989,
-   "start": 1798166936
+   "start": 1798166936,
+   "slut": 1798167031,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
