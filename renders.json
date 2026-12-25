@@ -1,5 +1,5 @@
 {
- "at": 1798217778,
+ "at": 1798217781,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -120,6 +120,16 @@
    "start": 1798217762,
    "slut": 1798217778,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "förhandsvisning",
+   "koad": 1798217780
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "förhandsvisning",
+   "koad": 1798217780
   }
  ]
 }
