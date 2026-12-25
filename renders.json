@@ -1,5 +1,5 @@
 {
- "at": 1798204659,
+ "at": 1798204665,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798204137
+   "koad": 1798204137,
+   "start": 1798204664
   },
   {
    "text": "produktion/da2/god-natt-dinon",
