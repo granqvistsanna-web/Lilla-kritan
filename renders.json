@@ -1,5 +1,5 @@
 {
- "at": 1798168046,
+ "at": 1798168076,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798165243,
    "start": 1798165965,
    "slut": 1798166977,
-   "kod": 0
-  },
-  {
-   "text": "byt.py",
-   "vad": "render",
-   "koad": 1798165835,
-   "start": 1798166722,
-   "slut": 1798166856,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
    "vad": "render",
    "koad": 1798167437,
-   "start": 1798167904
+   "start": 1798167904,
+   "slut": 1798168076,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
