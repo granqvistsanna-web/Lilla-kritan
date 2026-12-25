@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 062 Lato w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-062-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Pory roku / Lato". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-062-pl.mp4` (4:51). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Pory roku / Lato". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud (`verktyg/youtube-kapitel.py`), avrundat nedåt. Kör om ifall filmen klipps om.
 
 Inga ljud kräver kredit (samma ljud som på tyska). Kontrollera om nya polska djurljud läggs till.
 
@@ -22,22 +22,22 @@ Zobacz, książeczka! W środku jest lato. Kredka rysuje słoneczko. Hura! Cześ
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Który kwiatek jest najładniejszy? Ile wież buduje żabka? Szukamy też czterech kolorów.
 
 0:00 Książeczka! W środku jest lato
-[rad 05] Kredka rysuje. Co to będzie?
-[rad 07] Cześć, żabko!
-[rad 67] Uff, ale gorąco!
-[rad 14] Kredka rysuje coś zimnego
-[rad 17] Próbujemy lodów. Mniam!
-[rad 20] Ojej! Lody na nosku
-[rad 23] Do wody: hop, chlup!
-[rad 47] Pływamy sobie w stawku
-[rad 28] Co jeszcze mamy latem? Kwiatki!
-[rad 41] Czerwony, żółty, fioletowy i różowy
-[rad 70] Który ci się najbardziej podoba?
-[rad 35] Piasek, wiaderko i łopatka
-[rad 53] Kopiemy, odwracamy… Wieża!
-[rad 56] Dwie wieże! Zamek z piasku
-[rad 76] Ale to był piękny letni dzień!
-[rad 79] Pa, pa, żabko!
+0:11 Kredka rysuje. Co to będzie?
+0:25 Cześć, żabko!
+0:45 Uff, ale gorąco!
+0:58 Kredka rysuje coś zimnego
+1:15 Próbujemy lodów. Mniam!
+1:28 Ojej! Lody na nosku
+1:49 Do wody: hop, chlup!
+2:08 Pływamy sobie w stawku
+2:24 Co jeszcze mamy latem? Kwiatki!
+2:38 Czerwony, żółty, fioletowy i różowy
+2:57 Który ci się najbardziej podoba?
+3:11 Piasek, wiaderko i łopatka
+3:29 Kopiemy, odwracamy… Wieża!
+3:46 Dwie wieże! Zamek z piasku
+4:05 Ale to był piękny letni dzień!
+4:18 Pa, pa, żabko!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 
