@@ -1,14 +1,6 @@
 {
- "at": 1798186770,
+ "at": 1798186927,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
-   "vad": "kort bit",
-   "koad": 1798183102,
-   "start": 1798183102,
-   "slut": 1798183148,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/mix-9",
    "vad": "render",
    "koad": 1798186579,
-   "start": 1798186579
+   "start": 1798186579,
+   "slut": 1798186926,
+   "kod": 0
   }
  ]
 }
