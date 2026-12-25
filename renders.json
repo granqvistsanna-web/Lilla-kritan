@@ -1,5 +1,5 @@
 {
- "at": 1798206684,
+ "at": 1798206714,
  "jobb": [
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798204507,
    "start": 1798205620,
    "slut": 1798206112,
-   "kod": 0
-  },
-  {
-   "text": "nasta.sh",
-   "vad": "render",
-   "koad": 1798204711,
-   "start": 1798206080,
-   "slut": 1798206106,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798206140,
-   "start": 1798206682
+   "start": 1798206682,
+   "slut": 1798206713,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
