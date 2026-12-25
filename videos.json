@@ -24025,7 +24025,8 @@
   "duration": 6.7,
   "rendered": "2026-12-25 07:30",
   "file": "produktion/da2/outro/prenumerera-dinoland.mp4",
-  "status": "granska",
-  "name": "Dinoland: eget prenumerera-kort (förslag)"
+  "status": "klar",
+  "name": "Dinoland: eget prenumerera-kort (förslag)",
+  "approved": 1798180463909
  }
 }
