@@ -1,5 +1,5 @@
 {
- "at": 1798171991,
+ "at": 1798172016,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1798169202,
    "start": 1798169488,
    "slut": 1798170903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
-   "vad": "render",
-   "koad": 1798169606,
-   "start": 1798169922,
-   "slut": 1798169935,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798171420,
-   "start": 1798171991
+   "start": 1798171991,
+   "slut": 1798172015,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
