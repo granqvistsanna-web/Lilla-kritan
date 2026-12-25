@@ -1,5 +1,5 @@
 {
- "at": 1798174253,
+ "at": 1798174261,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -137,6 +137,11 @@
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798174039
+  },
+  {
+   "text": "avsnitt/062-sommaren-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798174261
   }
  ]
 }
