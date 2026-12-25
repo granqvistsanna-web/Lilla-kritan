@@ -1,5 +1,5 @@
 {
- "at": 1798159483,
+ "at": 1798159495,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798158234,
    "start": 1798158611,
    "slut": 1798159268,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798158399,
-   "start": 1798158700,
-   "slut": 1798158767,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken",
    "vad": "render",
    "koad": 1798159195,
-   "start": 1798159451
+   "start": 1798159451,
+   "slut": 1798159495,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
