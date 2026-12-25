@@ -1,14 +1,6 @@
 {
- "at": 1798171038,
+ "at": 1798171141,
  "jobb": [
-  {
-   "text": "skarv.sh",
-   "vad": "render",
-   "koad": 1798169014,
-   "start": 1798169465,
-   "slut": 1798169512,
-   "kod": 0
-  },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "kontrollsv.sh",
    "vad": "kontroll",
    "koad": 1798170016,
-   "start": 1798170317
+   "start": 1798170317,
+   "slut": 1798171140,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
