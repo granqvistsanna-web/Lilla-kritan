@@ -1,5 +1,5 @@
 {
- "at": 1798218249,
+ "at": 1798218258,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "kort bit",
-   "koad": 1798218242
+   "koad": 1798218242,
+   "start": 1798218258
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
