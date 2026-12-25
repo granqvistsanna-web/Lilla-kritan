@@ -1,14 +1,6 @@
 {
- "at": 1798235221,
+ "at": 1798235236,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798223211,
-   "start": 1798223211,
-   "slut": 1798223221,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "produktion/manager/hel089-gammal-ikvall.sh",
    "vad": "render",
    "koad": 1798233024,
-   "start": 1798233024
+   "start": 1798233024,
+   "slut": 1798235235,
+   "kod": 0
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
