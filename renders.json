@@ -1,5 +1,5 @@
 {
- "at": 1798177032,
+ "at": 1798177042,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
-   "koad": 1798175553
+   "koad": 1798175553,
+   "start": 1798177042
   },
   {
    "text": "rorelsekoll.mjs",
