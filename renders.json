@@ -1,14 +1,6 @@
 {
- "at": 1798218709,
+ "at": 1798218711,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "kort bit",
-   "koad": 1798218248,
-   "start": 1798218324,
-   "slut": 1798218355,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
    "vad": "render",
    "koad": 1798218641,
-   "start": 1798218671
+   "start": 1798218671,
+   "slut": 1798218710,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
