@@ -1,5 +1,5 @@
 {
- "at": 1798176712,
+ "at": 1798176717,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798174742
+   "koad": 1798174742,
+   "start": 1798176716
   },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
