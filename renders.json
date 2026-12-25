@@ -1,5 +1,5 @@
 {
- "at": 1798242554,
+ "at": 1798242557,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -147,6 +147,11 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798242467
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
+   "vad": "kort bit",
+   "koad": 1798242557
   }
  ]
 }
