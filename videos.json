@@ -23819,5 +23819,13 @@
   "file": "avsnitt/063-hosten-i-boken/film/avsnitt-063-pl.mp4",
   "status": "pagar",
   "name": "063 Hösten i boken (polska)"
+ },
+ "093-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-pl-1225-0455.mp4",
+  "duration": 210.7,
+  "rendered": "2026-12-25 04:55 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
+  "status": "pagar",
+  "name": "093 Dobranoc, farmo (polska)"
  }
 }
