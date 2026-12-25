@@ -24160,5 +24160,16 @@
   "file": "produktion/youtube/mix/mix-9/mix-9-utkast-11.mp4",
   "status": "granska",
   "name": "Mix på bondgården, utkast 11"
+ },
+ "116-miniatyr": {
+  "stills": [
+   {
+    "label": "116 miniatyr",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-miniatyr-1225-1548-1.png"
+   }
+  ],
+  "rendered": "2026-12-25 15:48",
+  "status": "granska",
+  "name": "116 Borsta tänderna på bondgården: miniatyr"
  }
 }
