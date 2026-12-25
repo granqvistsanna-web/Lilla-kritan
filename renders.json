@@ -1,5 +1,5 @@
 {
- "at": 1798168693,
+ "at": 1798168701,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798166914,
    "start": 1798167727,
    "slut": 1798167899,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/boken",
-   "vad": "render",
-   "koad": 1798166977,
-   "start": 1798167744,
-   "slut": 1798167829,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798168441,
-   "start": 1798168682
+   "start": 1798168682,
+   "slut": 1798168700,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
