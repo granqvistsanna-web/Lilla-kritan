@@ -1,5 +1,5 @@
 {
- "at": 1798206926,
+ "at": 1798206936,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
    "vad": "render",
-   "koad": 1798206258
+   "koad": 1798206258,
+   "start": 1798206935
   },
   {
    "text": "okänt jobb",
