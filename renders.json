@@ -1,5 +1,5 @@
 {
- "at": 1798167061,
+ "at": 1798167152,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798164423,
    "start": 1798164904,
    "slut": 1798166187,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798164843,
-   "start": 1798165490,
-   "slut": 1798165566,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798166159,
-   "start": 1798166985
+   "start": 1798166985,
+   "slut": 1798167152,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
