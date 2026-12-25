@@ -1,5 +1,5 @@
 {
- "at": 1798168563,
+ "at": 1798168564,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
    "vad": "render",
-   "koad": 1798167977
+   "koad": 1798167977,
+   "start": 1798168563
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
