@@ -23494,34 +23494,37 @@
  "dinoland-6-dal": {
   "stills": [
    {
-    "label": "De tre kvällsljusen: guld, rosa, violett",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-1.jpg"
+    "label": "Grottan eller gläntan",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-1.jpg"
    },
    {
-    "label": "Bredvid Dinoland 1",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-2.jpg"
+    "label": "Miniatyr, utkast",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-2.png"
    },
    {
-    "label": "Akt 1, i dag till vänster och Klippan till höger",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-3.jpg"
+    "label": "Tre ljus (före nattens rättningar)",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-3.jpg"
    },
    {
-    "label": "Akt 2",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-4.jpg"
+    "label": "Kudden före och nu",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-4.jpg"
    },
    {
-    "label": "Akt 3",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-5.jpg"
+    "label": "Akt 1 före och efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-5.jpg"
    },
    {
-    "label": "Kudden före och efter",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1224-2318-6.jpg"
+    "label": "Akt 2 före och efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-6.jpg"
+   },
+   {
+    "label": "Akt 3 före och efter",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606-7.jpg"
    }
   ],
-  "rendered": "2026-12-25 06:06 (Version 25/12 kl. 04:21, efter oberoende granskning: 15 av 34 fynd rättade (platsen känns igen mellan akterna, sittande tassar, ögonlock, trollsländan). Samma ljud och tider. Platsen är Sannas val: grottan eller gläntan, se första bilden.)",
+  "rendered": "2026-12-25 06:06",
   "status": "granska",
   "name": "Dinoland 6: God natt, dinon vid grottan (film och stillbilder)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-6-dal-1225-0606.mp4",
   "duration": 217.0,
   "file": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen.mp4"
  },
