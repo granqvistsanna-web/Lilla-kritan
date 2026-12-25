@@ -1,5 +1,5 @@
 {
- "at": 1798164775,
+ "at": 1798164781,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798164073
+   "koad": 1798164073,
+   "start": 1798164781
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
