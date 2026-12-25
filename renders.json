@@ -1,14 +1,6 @@
 {
- "at": 1798207814,
+ "at": 1798207874,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798205912,
-   "start": 1798206589,
-   "slut": 1798206619,
-   "kod": 0
-  },
   {
    "text": "avsnitt/100-kulan-rullar-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798207415,
-   "start": 1798207595
+   "start": 1798207595,
+   "slut": 1798207874,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
