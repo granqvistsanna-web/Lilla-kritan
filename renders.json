@@ -1,14 +1,6 @@
 {
- "at": 1798165645,
+ "at": 1798165670,
  "jobb": [
-  {
-   "text": "produktion/youtube/bilderbok-intro/intro-",
-   "vad": "sätter ihop",
-   "koad": 1798163388,
-   "start": 1798163524,
-   "slut": 1798164422,
-   "kod": 0
-  },
   {
    "text": "avsnitt/115-algens-vecka/../../avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "förhandsvisning",
    "koad": 1798164884,
-   "start": 1798165576
+   "start": 1798165576,
+   "slut": 1798165670,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
