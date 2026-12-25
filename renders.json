@@ -1,5 +1,5 @@
 {
- "at": 1798221153,
+ "at": 1798221172,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -8,14 +8,6 @@
    "start": 1798220252,
    "slut": 1798220406,
    "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "kontroll",
-   "koad": 1798220257,
-   "start": 1798220272,
-   "slut": 1798220287,
-   "kod": 1
   },
   {
    "text": "produktion/da2/dinorna-gungar",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798221151,
-   "start": 1798221151
+   "start": 1798221151,
+   "slut": 1798221172,
+   "kod": 0
   }
  ]
 }
