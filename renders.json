@@ -1,5 +1,5 @@
 {
- "at": 1798170327,
+ "at": 1798170904,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -8,14 +8,6 @@
    "start": 1798168726,
    "slut": 1798169414,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798168656,
-   "start": 1798169212,
-   "slut": 1798169309,
-   "kod": 1
   },
   {
    "text": "okänt jobb",
@@ -45,7 +37,9 @@
    "text": "avsnitt/083-taget-gar/scener/spar",
    "vad": "render",
    "koad": 1798169202,
-   "start": 1798169488
+   "start": 1798169488,
+   "slut": 1798170903,
+   "kod": 0
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
