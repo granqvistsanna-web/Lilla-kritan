@@ -1,14 +1,6 @@
 {
- "at": 1798159180,
+ "at": 1798159195,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "kort bit",
-   "koad": 1798157850,
-   "start": 1798158136,
-   "slut": 1798158234,
-   "kod": 0
-  },
   {
    "text": "ljud-om.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-pl.mp4",
    "vad": "render",
    "koad": 1798158829,
-   "start": 1798159175
+   "start": 1798159175,
+   "slut": 1798159194,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
