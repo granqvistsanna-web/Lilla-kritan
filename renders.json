@@ -1,5 +1,5 @@
 {
- "at": 1798164697,
+ "at": 1798164710,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/de/rost.txt",
    "vad": "render",
-   "koad": 1798164031
+   "koad": 1798164031,
+   "start": 1798164709
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
