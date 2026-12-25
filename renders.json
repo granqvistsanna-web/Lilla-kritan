@@ -1,5 +1,5 @@
 {
- "at": 1798165913,
+ "at": 1798165953,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -7,14 +7,6 @@
    "koad": 1798163919,
    "start": 1798164475,
    "slut": 1798164773,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-",
-   "vad": "kort bit",
-   "koad": 1798163949,
-   "start": 1798164535,
-   "slut": 1798164697,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798164943,
-   "start": 1798165890
+   "start": 1798165890,
+   "slut": 1798165952,
+   "kod": 0
   },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
