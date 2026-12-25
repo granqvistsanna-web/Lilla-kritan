@@ -1,5 +1,5 @@
 {
- "at": 1798175853,
+ "at": 1798176334,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -152,11 +152,6 @@
    "text": "rorelsekoll.mjs",
    "vad": "render",
    "koad": 1798175557
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798175711
   },
   {
    "text": "en.sh",
