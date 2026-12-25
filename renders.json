@@ -1,14 +1,6 @@
 {
- "at": 1798172296,
+ "at": 1798172391,
  "jobb": [
-  {
-   "text": "avsnitt/083-taget-gar/scener/spar",
-   "vad": "render",
-   "koad": 1798169202,
-   "start": 1798169488,
-   "slut": 1798170903,
-   "kod": 0
-  },
   {
    "text": "kontrollsv.sh",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798172185,
-   "start": 1798172260
+   "start": 1798172260,
+   "slut": 1798172391,
+   "kod": 0
   },
   {
    "text": "hor.sh",
