@@ -1,14 +1,6 @@
 {
- "at": 1798182481,
+ "at": 1798182501,
  "jobb": [
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798181511,
-   "start": 1798181512,
-   "slut": 1798181521,
-   "kod": 0
-  },
   {
    "text": "en.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-tandkram.mp4",
    "vad": "render",
    "koad": 1798182253,
-   "start": 1798182374
+   "start": 1798182374,
+   "slut": 1798182501,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
