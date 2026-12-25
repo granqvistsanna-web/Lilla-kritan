@@ -23805,9 +23805,11 @@
   "duration": 269.9,
   "rendered": "2026-12-25 02:38 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "029 Leoparden plockar äpplen (tyska)",
-  "approved": 1798169871648
+  "approved": 1798169871648,
+  "publish": "2027-01-27 09:00",
+  "youtube": "https://youtu.be/gSiNJpqZPuU"
  },
  "115-miniatyr": {
   "stills": [
