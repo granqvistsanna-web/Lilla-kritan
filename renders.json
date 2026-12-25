@@ -1,5 +1,5 @@
 {
- "at": 1798162903,
+ "at": 1798162948,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798160667,
    "start": 1798160863,
    "slut": 1798161649,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798161005,
-   "start": 1798161501,
-   "slut": 1798161559,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798162266,
-   "start": 1798162867
+   "start": 1798162867,
+   "slut": 1798162948,
+   "kod": 0
   },
   {
    "text": "okänt jobb --de",
