@@ -24060,5 +24060,13 @@
   "file": "produktion/youtube/mix/fordon-mix/fordon-mix-utkast-2.mp4",
   "status": "granska",
   "name": "Fordon-mixen (28 min)"
+ },
+ "mix-resa": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/mix-resa-1225-0900.mp4",
+  "duration": 1593.5,
+  "rendered": "2026-12-25 09:01 (Mixen av 108, 104, 106 och 107, 26:33. Fem spel i varje mellanrum: två pussel, två Gissa ljudet, en Gissa teckningen.)",
+  "file": "produktion/youtube/mix/resa-mix/resa-mix.mp4",
+  "status": "granska",
+  "name": "Resa med bussen (mix)"
  }
 }
