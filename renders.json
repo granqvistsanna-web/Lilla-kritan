@@ -1,14 +1,6 @@
 {
- "at": 1798204816,
+ "at": 1798204825,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798203544,
-   "start": 1798203694,
-   "slut": 1798203857,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798204133,
-   "start": 1798204630
+   "start": 1798204630,
+   "slut": 1798204824,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
