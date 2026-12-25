@@ -1,14 +1,6 @@
 {
- "at": 1798183934,
+ "at": 1798183967,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798182650,
-   "start": 1798182651,
-   "slut": 1798182977,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/gissa/fordon/helikopter",
    "vad": "render",
    "koad": 1798183751,
-   "start": 1798183933
+   "start": 1798183933,
+   "slut": 1798183966,
+   "kod": 1
   }
  ]
 }
