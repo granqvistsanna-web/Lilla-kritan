@@ -1,5 +1,5 @@
 {
- "at": 1798169460,
+ "at": 1798169466,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "skarv.sh",
    "vad": "render",
-   "koad": 1798169014
+   "koad": 1798169014,
+   "start": 1798169465
   },
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
