@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 046 Der Hase geht zur Ärztin
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-046-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Bei der / Ärztin". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-046-de.mp4` (5:41). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Bei der / Ärztin". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
@@ -23,7 +23,7 @@ Ein gezeichnetes Bilderbuch über den Besuch bei der Ärztin, für kleine Kinder
 
 0:00 Der Malstift malt. Was wird das wohl?
 0:27 Hallo, kleiner Hase! Hallo, Frau Doktor!
-0:46 Ein bisschen schüchtern?
+0:47 Ein bisschen schüchtern?
 1:05 Der Malstift malt einen Leoparden
 1:37 Rauf auf die Liege!
 1:54 Horch, horch … bumm, bumm!
