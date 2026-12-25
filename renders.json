@@ -1,5 +1,5 @@
 {
- "at": 1798183751,
+ "at": 1798183753,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -131,6 +131,11 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798183700
+  },
+  {
+   "text": "produktion/youtube/shorts/gissa/fordon/helikopter",
+   "vad": "render",
+   "koad": 1798183751
   }
  ]
 }
