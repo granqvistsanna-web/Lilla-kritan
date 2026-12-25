@@ -28362,9 +28362,10 @@
   "sec": 0,
   "tags": [],
   "note": "i think intro video could be more with maybe dino runnig jumping and slight movement in trees and glittering in water and also the trollslända",
-  "fixed": false,
+  "fixed": true,
   "at": 1798138691664,
-  "render": "2026-12-24 17:30"
+  "render": "2026-12-24 17:30",
+  "fixedAt": 1798221261103
  },
  "pv9m5u9k9pmy1xfkvp": {
   "ep": "dinoland-7",
