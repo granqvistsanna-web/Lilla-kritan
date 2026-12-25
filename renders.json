@@ -1,5 +1,5 @@
 {
- "at": 1798178427,
+ "at": 1798178443,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798174039,
    "start": 1798174294,
    "slut": 1798178012,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/067-",
-   "vad": "förhandsvisning",
-   "koad": 1798176710,
-   "start": 1798177357,
-   "slut": 1798177370,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798178296,
-   "start": 1798178372
+   "start": 1798178372,
+   "slut": 1798178443,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
