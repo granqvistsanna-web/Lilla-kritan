@@ -1,5 +1,5 @@
 {
- "at": 1798160863,
+ "at": 1798160864,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/",
    "vad": "render",
-   "koad": 1798160667
+   "koad": 1798160667,
+   "start": 1798160863
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/de/rost.txt",
