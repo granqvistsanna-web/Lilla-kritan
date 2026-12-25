@@ -27995,9 +27995,10 @@
   "sec": 73,
   "tags": [],
   "note": "need to wipe off red dot",
-  "fixed": false,
+  "fixed": true,
   "at": 1798200995418,
-  "render": "2026-12-25 13:07 (Jämför med 115 (5:15). Utan röst, replikerna som text. Ramsan på arket är borta, dagens namn kommer tidigare och älgen har kortare väg till sakerna. Sången, gisspauserna och arkets två frågor är som förut)"
+  "render": "2026-12-25 13:07 (Jämför med 115 (5:15). Utan röst, replikerna som text. Ramsan på arket är borta, dagens namn kommer tidigare och älgen har kortare väg till sakerna. Sången, gisspauserna och arkets två frågor är som förut)",
+  "fixedAt": 1798205682151
  },
  "7nxgsnm0m6my2ygmle": {
   "ep": "115-kort",
@@ -28005,9 +28006,10 @@
   "sec": 244,
   "tags": [],
   "note": "this needs improvement boring that elk is sleeping whole song",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201024610,
-  "render": "2026-12-25 13:07 (Jämför med 115 (5:15). Utan röst, replikerna som text. Ramsan på arket är borta, dagens namn kommer tidigare och älgen har kortare väg till sakerna. Sången, gisspauserna och arkets två frågor är som förut)"
+  "render": "2026-12-25 13:07 (Jämför med 115 (5:15). Utan röst, replikerna som text. Ramsan på arket är borta, dagens namn kommer tidigare och älgen har kortare väg till sakerna. Sången, gisspauserna och arkets två frågor är som förut)",
+  "fixedAt": 1798205682151
  },
  "91m5gk3lujmy2xs78r": {
   "ep": "ABC-b4",
