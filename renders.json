@@ -1,14 +1,6 @@
 {
- "at": 1798200877,
+ "at": 1798200912,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9/bygg-utkast-9.sh",
-   "vad": "render",
-   "koad": 1798188990,
-   "start": 1798188990,
-   "slut": 1798189006,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "stillar.sh",
    "vad": "render",
    "koad": 1798200665,
-   "start": 1798200876
+   "start": 1798200876,
+   "slut": 1798200911,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
