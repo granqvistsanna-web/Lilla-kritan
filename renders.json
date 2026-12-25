@@ -1,5 +1,5 @@
 {
- "at": 1798241358,
+ "at": 1798241362,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
@@ -131,6 +131,11 @@
    "text": "produktion/youtube/shorts/sprak/scen/080-de/boken --de",
    "vad": "kort bit",
    "koad": 1798241272
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "förhandsvisning",
+   "koad": 1798241362
   }
  ]
 }
