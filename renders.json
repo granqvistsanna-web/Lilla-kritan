@@ -1,14 +1,6 @@
 {
- "at": 1798217240,
+ "at": 1798217257,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4",
-   "vad": "render",
-   "koad": 1798214505,
-   "start": 1798214505,
-   "slut": 1798214529,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
    "koad": 1798217225,
-   "start": 1798217240
+   "start": 1798217240,
+   "slut": 1798217256,
+   "kod": 0
   }
  ]
 }
