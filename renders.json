@@ -1,14 +1,6 @@
 {
- "at": 1798214578,
+ "at": 1798214601,
  "jobb": [
-  {
-   "text": "riggtest.py",
-   "vad": "render",
-   "koad": 1798212230,
-   "start": 1798212231,
-   "slut": 1798212251,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798214576,
-   "start": 1798214576
+   "start": 1798214576,
+   "slut": 1798214600,
+   "kod": 0
   }
  ]
 }
