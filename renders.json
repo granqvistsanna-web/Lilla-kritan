@@ -1,5 +1,5 @@
 {
- "at": 1798207479,
+ "at": 1798207483,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/ny",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
-   "koad": 1798207331
+   "koad": 1798207331,
+   "start": 1798207482
   },
   {
    "text": "okänt jobb",
