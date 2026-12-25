@@ -13,7 +13,7 @@ Sanna valde bondgården 2026-12-22 (*"The farm"*), som nästa resa efter isen. S
 | 3 · Röst | inspelad och delad, 72 repliker (tio fakta till 2026-12-24). Lyssna på *kon* i 06, 07 och 09: whisper hörde "korn" | `assets/ljud/roster/bussen-till-bondgarden/` |
 | 4 · Ljud | mixen byggs ur scenernas tider. Melodin är savannens, samma i alla resor (Sanna 2026-12-23), inlagd 2026-12-24 | `nalle-flow/ljud/bygg-gard.py` |
 | 5 · Stillbilder ur scenen | gjorda 2026-12-23, väntar på Sannas ok | [`stillbilder-prov.jpg`](stillbilder-prov.jpg) |
-| 6 · Förhandsvisning | klar 2026-12-24, 5:14, med de tio nya faktaraderna och resans melodi, QA utan anmärkning, väntar på Sannas ok. Byggs om med `nalle-flow/bygg-108.sh` | `film/avsnitt-108-forhandsvisning.mp4` |
+| 6 · Förhandsvisning | klar 2026-12-24, 5:14, med de tio nya faktaraderna och resans melodi, QA utan anmärkning, godkänd av Sanna 2026-12-25 (*"Ja, bygg mixen"*), YouTube 30 januari 2027 kl. 12:00. Byggs om med `nalle-flow/bygg-108.sh` | `film/avsnitt-108-forhandsvisning.mp4` |
 | 6b · Sannas feedback | 2026-12-24, väntar på Sanna: *"add more facts to these sections"* vid 2:22 (moroten i fikapausen). Tio nya rader: fem i fikapausen (23b, 26b, 26c, 28b, 30b) och fem vid djuren (06b, 12b, 34b, 36b, 42b). Melodin är inlagd (saknades förut), och de omrenderade delarna har gul kritkontur i stället för gnistor | `rost-6-fakta.txt` |
 
 ## Kort

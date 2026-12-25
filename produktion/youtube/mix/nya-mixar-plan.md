@@ -59,6 +59,8 @@ YouTube: `Alla färgsångerna! 🎨 Lär dig färgerna med sång och gissa teckn
 
 ## B. Fordon (ca 24 min, 27 med bussen)
 
+> **25/12: ny ordning av Sanna**, nyast först, med en Gissa teckningen i varje mellanrum. Den gäller i stället för tabellen nedan och står i [`fordon-mix/delar.sh`](fordon-mix/delar.sh): 098, tittut med fordonen, 089, 087, 083, 082, 071, 013, 012, 011. Släpps tidigast efter 20 januari 2027, när tittut med fordonen är ute, och 098 behöver också sin egen premiär.
+
 Kritans musik om fordon plus färgsångerna med fordon, med Gissa teckningen: fordon emellan (alla sju är live). Varje Gissa ligger före videon med samma sak, aldrig efter.
 
 | # | Del | Läge |

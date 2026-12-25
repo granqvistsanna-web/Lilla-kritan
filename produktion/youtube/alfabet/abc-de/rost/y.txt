@@ -10,7 +10,7 @@ y09  [warm] Zu zweit macht Yoga mehr Spaß.
 y10  [playful] Lieber Malstift, malst du einen Freund?
 y11  [curious] Was sagst du, kleiner Leopard?
 y12  [curious] Es soll mit Y anfangen?
-y13  [surprised] Oh! Ein Eimer!
+y13  [surprised] Ein Eimer!
 y14  [playful] Ein Eimer macht doch kein Yoga!
 y15  [playful] Eimer fängt nicht mit Y an.
 y16  [warm] Tschüss, Eimer!
@@ -25,8 +25,8 @@ y24  [happy] Yeti fängt auch mit Y an!
 y25  [warm] Hallo, kleiner Yeti!
 y26  [warm] Der Yeti ist ganz weich und weiß.
 y27  [happy] Jetzt machen alle drei Yoga!
-y28  [curious] Wo ist der Leopard?
-y29  [happy] Da ist er!
+y28  [curious] Wo siehst du Yoga?
+y29  [happy] Da! Yoga!
 y30  [laughs] Haha! Der Malstift hat den Eimer fallen lassen!
 y31  [curious] Was fängt nicht mit Y an?
 y32  [warm] Yoga, Yak, Yeti.

@@ -236,6 +236,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Palmbladet (ABC) | [palmblad-abc.md](palmblad-abc.md) | Kritans ABC: P (recept 3), engelska |
 | Gräshoppan (ABC) | [grashoppa-abc.md](grashoppa-abc.md) | Kritans ABC: G (recept 3), engelska |
 | Kazoon (ABC) | [kazoo-abc.md](kazoo-abc.md) | Kritans ABC: K (recept 3), engelska |
+| Jojon (ABC) | [jojo-abc.md](jojo-abc.md) | ABC Mix 3, I–L: Gissa teckningen |
+| Jordgloben (ABC) | [jordglob-abc.md](jordglob-abc.md) | ABC Mix 3, I–L: pusslet |
 | Leguanen (ABC) | [iguana-abc.md](iguana-abc.md) | Kritans ABC: I (recept 3), engelska |
 | Gelébönan (ABC) | [gelebona-abc.md](gelebona-abc.md) | Kritans ABC: J (recept 3), engelska |
 | Eldflugan (ABC) | [eldfluga-abc.md](eldfluga-abc.md) | Kritans ABC: F (recept 3), engelska |
@@ -402,5 +404,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Kritans karta (dino) | [karta-dino.md](karta-dino.md) | 101 |
 | Trollsländan | [trollslanda.md](trollslanda.md) | 101 |
 | Ladan med öppna dörrar | [ladan-oppen.md](ladan-oppen.md) | 105 |
-| Resväskan (öppen, stängd, uppifrån med fyra fack) | [resvaska.md](resvaska.md) | Kritans ABC recept 4, Packa väskan B |
-| Bänken | [bank.md](bank.md) | Kritans ABC recept 4, Packa väskan B |
+| Resväskan (öppen, stängd, uppifrån med fyra fack) | [resvaska.md](resvaska.md) | ABC väska B (Kritans ABC recept 4) |
+| Bänken | [bank.md](bank.md) | ABC väska B (Kritans ABC recept 4) |

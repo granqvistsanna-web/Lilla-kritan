@@ -1,0 +1,57 @@
+01-hej-algen  [happy] Hej, älgen!
+02-algen-ska-pa-picknick  [happy] Älgen ska på picknick!
+03-vaskan-ar-tom  [curious] Väskan är tom.
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-b  [happy] Bokstaven B!
+06-bara-saker-pa-b-far  [warm] Bara saker på B får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-en-banan  [happy] En banan!
+09-borjar-banan-pa-b  [curious] Börjar banan på B?
+10-ja-banan-borjar-pa-b  [happy] Ja! Banan börjar på B.
+11-bananen-ligger-i-vaskan  [warm] Bananen ligger i väskan.
+12-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+13-en-bulle  [happy] En bulle!
+14-vanta-algen  [surprised] Vänta, älgen!
+15-borjar-bulle-pa-b  [curious] Börjar bulle på B?
+16-ja-bulle-borjar-ocksa-pa  [happy] Ja! Bulle börjar också på B.
+17-bullen-ligger-i-vaskan  [warm] Bullen ligger i väskan.
+18-oj-vad-hande  [surprised] Oj! Vad hände?
+19-vem-ar-det-dar  [curious] Vem är det där?
+20-tittut-det-var-algen  [happy] Tittut! Det var älgen.
+21-en-filt  [happy] En filt!
+22-borjar-filt-pa-b  [curious] Börjar filt på B?
+23-nej-filt-borjar-pa-f  [thoughtful] Nej. Filt börjar på F.
+24-filten-far-stanna-hemma  [warm] Filten får stanna hemma.
+25-vad-fattas-har  [curious] Vad fattas här?
+26-oj-ett-blabar-rullar-ivag  [surprised] Oj! Ett blåbär rullar iväg.
+27-blabar  [happy] Blåbär!
+28-blabar-borjar-pa-b  [warm] Blåbär börjar på B.
+29-blabaren-ligger-i-vaskan  [warm] Blåbären ligger i väskan.
+30-och-vad-fattas-har  [curious] Och vad fattas här?
+31-var-ar-algen  [curious] Var är älgen?
+32-dar-algen-laser  [happy] Där! Älgen läser.
+33-en-bok  [happy] En bok!
+34-bok-borjar-pa-b  [warm] Bok börjar på B.
+35-boken-ligger-i-vaskan  [warm] Boken ligger i väskan.
+36-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+37-banan  [happy] Banan.
+38-bulle  [happy] Bulle.
+39-blabar  [happy] Blåbär.
+40-bok  [happy] Bok.
+41-bank  [happy] Bänk.
+42-alla-borjar-pa-b  [happy] Alla börjar på B!
+43-vaskan-ar-full  [warm] Väskan är full.
+44-nu-gar-algen-pa-picknick  [happy] Nu går älgen på picknick.
+45-framme  [happy] Framme!
+46-men-var-ska-algen-sitta  [curious] Men var ska älgen sitta?
+47-kritan-ritar-nagot-pa-b  [warm] Kritan ritar något på B.
+48-hmm  [thoughtful] Hmm.
+49-vad-blir-det  [curious] Vad blir det?
+50-en-bank  [happy] En bänk!
+51-bank-borjar-pa-b  [warm] Bänk börjar på B.
+52-tack-kritan  [happy] Tack, kritan!
+53-och-en-bulle  [happy] Och en bulle!
+54-mums  [happy] Mums!
+55-bokstaven-b  [warm] Bokstaven B.
+56-hej-da-algen  [warm] Hej då, älgen!
+57-hej-da-b  [happy] Hej då, B!

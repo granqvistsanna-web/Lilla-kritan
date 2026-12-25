@@ -8,7 +8,7 @@ q07  [warm] Das Quokka will weich sitzen.
 q08  [playful] Lieber Malstift, malst du was Weiches?
 q09  [curious] Was sagst du, kleines Quokka?
 q10  [curious] Es soll mit Q anfangen?
-q11  [surprised] Oh! Ein Kissen!
+q11  [surprised] Ein Kissen!
 q12  [playful] Das Kissen ist viel zu klein!
 q13  [playful] Kissen fängt nicht mit Q an.
 q14  [warm] Tschüss, Kissen!

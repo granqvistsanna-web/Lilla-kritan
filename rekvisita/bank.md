@@ -2,7 +2,7 @@
 
 En enkel träbänk sedd rakt framifrån: en bred sits, ett ryggstöd av två liggande brädor och två korta, stadiga ben, i varmt honungsgult trä `#E9B44C` med lite mörkare ben. Bred nog för att älgen ska kunna sitta på den med klövarna framför sitsen. Kritan ritar den framme på picknicken, när filten har fått stanna hemma (*"En bänk! Bänk börjar också på B."*).
 
-Används i: Kritans ABC recept 4, *Packa väskan* B (`produktion/youtube/alfabet/packa-b/manus.md`).
+Används i: *ABC väska* B (Kritans ABC recept 4) (`produktion/youtube/alfabet/packa-b/manus.md`).
 
 **Bilder (2026-12-24, Google Flow, Nano Banana 2.1, 0 krediter, stilreferenser `assets/rekvisita/banan/banan-v2.png` och `assets/rekvisita/kola/cut/kola-karamell-v2.png`):** tagningarna ligger i `assets/rekvisita/bank/original/`. **Vald (Sanna 2026-12-24): bänk 2** (`original/bank-2-2k.jpeg`), utklippt till `assets/rekvisita/bank/cut/bank.png` (2431 × 1292, vit kant ca 1 % av höjden, genomskinligt mellan ryggens plankor) med `verktyg/egen_kant.py` och `assets/rekvisita/resvaska/skript/kant.py 13`.
 

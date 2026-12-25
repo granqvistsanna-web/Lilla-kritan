@@ -1,83 +1,127 @@
-# Packa väskan K – Älgen ska på kalas
+# ABC väska K – Älgen ska sova i skogen
 
-Kritans ABC recept 4 (`format/abc-recept-4-packa-vaskan.md`), bokstav två efter B (`../packa-b/manus.md`). **Utkast natten till 2026-12-25, inte sett av Sanna.** Receptet och B-manuset är inte godkända än, så det här är bara manuset: ingen scen är byggd och inget är inspelat. Formen är densamma som B, rad för rad, så att det Sanna ändrar i B går att föra över.
+Manus 2, 2026-12-25, efter receptets nya riktning ([`format/abc-recept-4-packa-vaskan.md`](../../../../format/abc-recept-4-packa-vaskan.md)) och B ([`../packa-b/manus.md`](../packa-b/manus.md)). **Godkänt av Sanna 2026-12-25** (*"Approve K"*). Ingen scen är byggd, inga bilder är gjorda och inget är inspelat.
 
-**Meningen:** Älgen ska på kalas. I väskan får bara saker på K följa med: kakan och kolan. Paketet börjar inte på K och får stanna hemma. Två fack är tomma: klossarna och kudden. Framme har älgen inget att ge bort, och kritan ritar en krona, också på K.
+**Meningen:** Älgen ska sova i skogen och packar väskan. Bara saker på K får följa med. Kartan, korven, klockan och kudden får följa med. Tältet börjar på T och får stanna hemma. Framme finns inget att sova i, och kritan ritar en koja.
 
-Orden är **kaka, kola, klossar, kudde** och **krona**, alla med hårt k (som i *kaka*). Ord där k låter som tj (*kex*, *kyckling*, *kärra*) är inte med.
+Orden är **karta, korv, klocka, kudde** och **koja**, alla med hårt k. Ord där k låter som tj (*kex*, *kikare*, *köra*) är inte med, inte heller i Malins andra repliker.
+
+**Varför inte kalaset längre:** K:s recept 3-film *är* ett kalas, med kakan och kronan. Första utkastet hade samma utflykt och två av samma saker, och receptet säger att filmerna ska kunna stå bredvid varandra i en mix. Skogen ger också felet en tydlig följd: tältet stannar hemma, alltså saknas något att sova i.
 
 ## Figurer och bilder
 
-Inga nya bilder behövs.
-
-| Vad | Bild | Finns |
+| Roll | Vad | Finns |
 |---|---|---|
-| Älgen | `kritan::ella`, som i B | ja |
-| Väskan | `rekvisita/resvaska`, samma delar som B | ja |
-| Sak 1 | kakan `rekvisita/kaka-abc` | ja |
-| Sak 2 | kolan `rekvisita/kola` (karamellen, v2) | ja |
-| Fel sak | paketet `rekvisita/paket` (hör till kalaset, börjar på P). Inte fel sak i någon annan bokstav (ballongen är Ä:s, bollen, bilen och glassen är upptagna) | ja |
-| Sak 3 | klossarna `rekvisita/klossar` (tre i en liten hög) | ja |
-| Sak 4 | kudden `rekvisita/kudde` | ja |
-| Sak 5, kritan ritar | kronan `rekvisita/krona-abc`, konturen finns (`cut/krona-abc-kontur.json`) | ja |
-| Lappen | samma runda lapp, bokstaven K i K:s färg ur recept 3 | görs i `bygg-media.py` |
-| Lappens toner | K:s toner ur recept 3 (`assets/ljud/roster/alfabet/abc-k-recept-3/`), bara bokstaven | ja |
+| Älgen | riggen `kritan::ella`, i **pannlampa**: utflyktens plagg | pannlampan **ny Flow-bild** på älgen, klipps ut som halmhatten |
+| Väskan | `rekvisita/resvaska` i orange (förslag `#E58A3C`) | delarna finns, färgas om |
+| K:et | K-märket ur recept 3, plommon, uppe till vänster. Tonerna i `assets/ljud/roster/alfabet/abc-k-recept-3/` (`x-glad`, `x-ja`, `x-nej`, `x-hejda`) | ja |
+| Kartan | hopvikbar papperskarta, utvikt med tydliga veck, en väg och ett kryss. Mörkare linje runt om (`tonkant`) | **ny Flow-bild** |
+| Korven | en stor, böjd korv | **ny Flow-bild** |
+| Klockan | röd väckarklocka med två ringklockor och små ben (väggklockorna i `rekvisita/` går inte att känna igen på siluetten) | **ny Flow-bild** |
+| Kudden | `rekvisita/kudde` v2, ljusblå med fyra hörnspetsar | ja |
+| Fel sak | tältet: en liten rund påse, och samma tält uppslaget | **två nya Flow-bilder** |
+| Fjädern | en liten ljusblå dunfjäder ur kudden, med mörkare linje | **ny Flow-bild** |
+| Kojan, kritan ritar | `rekvisita/koja` (lövkojan ur 078), konturen finns | ja |
+| Skogen | en gran eller två, en stubbe (`stubbe` finns), mark och kvällshimmel. Samma enkla plats som picknicken | granen väljs ur `rekvisita/` |
 
-Gul kaka och gyllene krona är ljusa mot persikobotten: prova dem mot bakgrunden, och byt botten till en ljus blå om de försvinner (regeln om ljusa saker).
+**Färgen (förslag):** ljus persika som vägg (`#FBE3CF`) med svaga ljusa prickar, ännu ljusare golv (`#FDF1E5`). Den ljusblå kudden, den röda klockan och det plommonfärgade K:et syns tydligt mot den. I skogen blir persikan kvällshimmel, natten är mjukt lila och morgonen ljusgul.
+
+**Pannlampan gör något:** älgen tänder den när den springer iväg, *klick*. När älgen letar utanför bild **sveper ljuskäglan in över väggen**, så att letandet också syns. I skogen släcks den, och då blir det natt.
 
 ## Uppslagen
 
-Rörelsen först, Malin 0,4–0,8 s efter. *Sidan* = älgen och väskan från sidan, *uppifrån* = väskan uppifrån.
+Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in, d närbild på saken, e frågan, f ansiktet, g kastet, h väskan uppifrån, i glad) är desamma som i B. *Kå* och *Te* skrivs ut så att Malin säger bokstavens namn.
 
-| Del | Bild (en rörelse) | Malin | K-lappen |
-|---|---|---|---|
-| 1 Öppning | Sidan. Väskan står stängd. Älgen går in från vänster, stannar och vinkar | [happy] Hej hej! · [warm] Hej, älgen! | |
-| | Älgen puffar på väskan med nosen, locket fälls upp | [happy] Älgen ska på kalas! · [warm] Nu packar älgen väskan. | |
-| | Närbild på lappen. Kritan ritar K:et, det fylls i | [warm] Titta, kritan ritar en bokstav. · [happy] Bokstaven K! | `x-glad` |
-| | Sidan. Lappen vickar. Älgen nickar | [warm] Bara saker på K får följa med. | `x-halsar` |
-| | Uppifrån. Fyra fack med fyra siluetter | [curious] Titta, väskan är tom. | |
-| 2 Kakan | Sidan. Kakan glider in från höger och stannar med en liten studs | [happy] En kaka! | |
-| | Älgen tittar på lappen. Kakan vickar. Paus 3 s | [curious] Börjar kaka på K? | |
-| | Lappen hoppar två gånger. Älgen blir glad | [happy] Ja! Kaka börjar på K. | `x-ja` |
-| | Uppifrån. Kakan landar på sin siluett, *duns*. Ordet *kaka* | [warm] Kakan ligger i väskan. | |
-| | Sidan. Älgen gör ett glatt hopp | | |
-| 3 Kolan | Sidan. Kolan rullar in och stannar. Älgen sniffar | [happy] En kola! · [warm] Mmm, den är söt. | |
-| | Älgen tittar på lappen. Paus 2,5 s | [curious] Börjar kola på K? | |
-| | Lappen hoppar två gånger | [happy] Ja! Kola börjar också på K. | `x-ja` |
-| | Uppifrån. Kolan landar, *duns*. Ordet *kola* | [warm] Kolan ligger i väskan. | |
-| 4 Paketet | Sidan. Paketet glider in med sitt snöre. Älgen blir glad | [happy] Ett paket! | |
-| | Älgen tittar på lappen. Paus 3 s | [curious] Börjar paket på K? | |
-| | Lappen vickar sakta. Älgen skakar på huvudet | [thoughtful] Nej. Paket börjar på P. | `x-nej` |
-| | Uppifrån. Paketet svävar över väskan, är för stort för varje fack, lyfter igen | [curious] Paketet har inget fack. | `x-undrar` |
-| | Sidan. Paketet glider ut åt höger. Älgen tittar efter det | [warm] Paketet får stanna hemma. | |
-| 5 Vad fattas? | Uppifrån. Två fack är tomma | [curious] Två fack är tomma. | |
-| | Närbild på klossarnas siluett. Paus 3 s | [curious] Vad fattas här? | |
-| | Klossarna trillar in över kanten, en i taget, *duns, duns, duns*. Ordet *klossar* | [happy] Klossar! · [warm] Klossar börjar på K. | `x-ja` |
-| | Närbild på kuddens siluett. Paus 3 s | [curious] Och här? | |
-| | Kudden dimper ner, mjukt. Ordet *kudde* | [happy] En kudde! · [warm] Kudde börjar också på K. | `x-ja` |
-| | Sidan. Älgen gör sitt glada hopp | | |
-| 6 Full väska | Uppifrån. Varje sak poppar på sitt ord | [warm] Vad ligger i väskan? · [happy] Kaka. · Kola. · Klossar. · Kudde. | |
-| | Lappen studsar | [happy] Alla börjar på K! | `x-glad` |
-| | Sidan. Locket fälls ner, *klick*. Älgen går åt höger, väskan rullar bredvid | [happy] Nu går älgen på kalas! | |
-| 7 Framme | Älgen stannar. Locket fälls upp. Älgen tittar i väskan och runt sig | [curious] Men vad ska älgen ge bort? · [warm] Paketet är ju hemma. | |
-| | Kritan kommer fram, litet hopp | [warm] Kritan, kan du rita något att ge bort? · [happy] På K, tack! | |
-| | Kritan ritar kronan: bågen, spetsarna, pärlorna sist (frågan på pärlorna). Paus 2,5 s | [thoughtful] Hmm … · [curious] Vad blir det? | |
-| | Kronan fylls i. Lappen hoppar | [happy] En krona! · [warm] Krona börjar också på K. | `x-ja` |
-| | Kudden hoppar ur väskan och lägger sig på marken. Älgen sätter sig på den, klövarna sticker ut | [happy] Tack, kritan! | |
-| | Kakan, kolan och klossarna hoppar ur väskan och ställer sig bredvid, en i taget på sitt ord | [warm] Kaka, kola, klossar och kudde. | |
-| | Kronan svävar ner och landar på älgens huvud, mellan hornen. Älgen blir jätteglad | [happy] En krona till kalaset! | |
-| 8 Hej då | Älgen vinkar med armen bakom kroppen. Lappen vickar | [warm] Hej då, älgen! · [happy] Hej då! Vi ses! | `x-hejda` |
+| Del | Bild | Malin |
+|---|---|---|
+| **Öppning** `a1` | Väskan står stängd. Älgen springer in från höger i pannlampa, bromsar och vinkar | [happy] Hej, älgen! |
+| `a2` | Locket fälls upp, älgen tittar ner i väskan | [happy] Älgen ska sova i skogen! · [curious] Väskan är tom. |
+| `a3` | Ren persikobild. Kritan ritar ett stort K. Det fylls i, får ögon och säger sin ton. Märket flyger upp i hörnet | [warm] Kritan ritar en bokstav. · [happy] Bokstaven Kå! |
+| `a4` | Älgen tittar upp på K:et och nickar | [warm] Bara saker på Kå får följa med. |
+| **1 Kartan** `1a`–`1b` | *Klick*, lampan tänds. Älgen springer ut åt höger. Ljuskäglan sveper över väggen, papper prasslar, något välter | [curious] Vad letar älgen efter? |
+| `1c`–`1x` | Älgen kommer in med näsan i kartan, går **rakt förbi väskan** och ut på andra sidan. Tom bild. Hornen tittar fram i kanten. Älgen vänder kartan rätt och kommer tillbaka, lite generad | [surprised] Oj! Älgen går åt fel håll. |
+| `1d`–`1i` | Slingan: närbild, frågan, ja, kastet, väskan uppifrån, glatt hopp | [happy] En karta! · [curious] Börjar karta på Kå? · [happy] Ja! Karta börjar på Kå. · [warm] Kartan ligger i väskan. |
+| **2 Korven** `2a`–`2d` | Ut åt vänster. En låda dras ut, det klirrar. In med korven | [curious] Vad hämtar älgen nu? · [happy] En korv! |
+| `2x` | Halvnära. *Kurr!* Älgen stelnar till och tittar åt båda håll. *Kurr!* igen, magen skakar. Älgen tittar ner på magen och fnissar | [curious] Vad låter så? · [happy] Det är älgens mage! |
+| `2e`–`2i` | Slingan från frågan. Älgen är mallig efteråt | [curious] Börjar korv på Kå? · [happy] Ja! Korv börjar också på Kå. · [warm] Korven ligger i väskan. |
+| **3 Tältet** `3a`–`3c` | Ut åt höger. Det prasslar länge. In med en liten rund påse | [curious] Vad är det som prasslar? |
+| `3x` | Älgen ställer påsen på golvet och backar. Påsen vickar. Paus. **BOING**, tältet slår upp sig, nästan lika stort som älgen. Älgen skuttar till med stora ögon | [surprised] Oj! Vad stort det blev! |
+| `3d`–`3f` | Närbild på tältet med älgen i kanten. Frågan, K:et skakar på sig. Närbild: älgen är tveksam och skakar på huvudet | [happy] Ett tält! · [curious] Börjar tält på Kå? · [thoughtful] Nej. Tält börjar på Te. |
+| `3g` | Älgen tittar på tältet och på väskan, lite ledsen, och skjuter tältet framför sig ut åt höger. Älgen kommer tillbaka och rycker på sig | [warm] Tältet får stanna hemma. |
+| **4 Klockan** `4q`–`4r` | Uppifrån: två fack är tomma. Närbild på klockans siluett. Paus 3 s | [curious] Vad fattas här? |
+| `4a`–`4b` | Ut åt vänster. Det blir **tyst**. Sedan **RIIING!** K:et hoppar till, väskan skakar | [surprised] Oj! Vad var det? |
+| `4c`–`4x` | In med klockan. Den ringer så att hela älgen skakar. Älgen trycker den mot magen, och den tystnar. Älgen pustar ut | [warm] Nu är den tyst. |
+| `4d`–`4i` | Närbild, påståendet (K:et svarar ja), kastet, väskan uppifrån. När klockan landar säger den ett enda litet *pling* | [happy] En klocka! · [warm] Klocka börjar på Kå. · [warm] Klockan ligger i väskan. |
+| **5 Kudden** `5q` | Uppifrån, närbild på kuddens siluett. Paus 3 s | [curious] Och vad fattas här? |
+| `5a`–`5b` | Ut åt höger. *Puff, puff!* Fjädrar singlar in i den tomma bilden | [curious] Var kommer alla fjädrar ifrån? |
+| `5c`–`5x` | In med kudden. En fjäder singlar efter och landar **på nosen**. Älgen tittar i kors på den och blåser, *puff*. Fjädern seglar upp över hornen och ut | [surprised] En fjäder på nosen! |
+| `5d`–`5i` | Närbild, påståendet, kastet, väskan uppifrån, glatt hopp | [happy] En kudde! · [warm] Kudde börjar på Kå. · [warm] Kudden ligger i väskan. |
+| **Full väska** `f1` | Uppifrån. Varje sak poppar på sitt ord. K:et säger sin ton | [curious] Vad ligger i väskan? · [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Kudde. · [happy] Alla börjar på Kå! |
+| `f2` | Locket fälls ner, *klick*. Tyst. Då **ringer klockan inne i väskan**, och hela väskan skuttar. Älgen hoppar till och klappar på locket. Tyst igen | [warm] Väskan är full. |
+| `f3` | Älgen går ut åt höger, väskan rullar efter | [happy] Nu går älgen till skogen. |
+| **Skogen** `g1`–`g2` | Kväll, en gran, en stubbe. Älgen och väskan kommer in från vänster. Älgen ser sig om åt båda håll: inget att sova i | [happy] Framme! · [curious] Men var ska älgen sova? · [warm] Tältet är ju hemma. |
+| `g3`–`g4` | Kritan ritar kojan: bågen, öppningen, löven sist (frågan på löven). Kojan fylls i, K:et svarar ja | [warm] Kritan ritar något på Kå. · [thoughtful] Hmm. · [curious] Vad blir det? · [happy] En koja! · [warm] Koja börjar på Kå. · [happy] Tack, kritan! |
+| `g5`–`g6` | Locket fälls upp. Kartan, korven och klockan hoppar ur väskan och ställer sig vid stubben, en i taget. Kudden far i en båge och landar framför kojan, *poff* | [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Och en kudde! |
+| `g7` | Älgen hoppar upp på kudden, sätter sig, blundar och lägger sig på sidan. *Klick*, lampan släcks. Rakt klipp till natt: lila himmel, måne. Älgen andas, en liten snarkning, K:et blundar. Högst 4 s | [softly] God natt, älgen. |
+| `g8` | Rakt klipp till morgon. **RIIING!** Klockan skuttar på stubben. Älgen sätter sig upp med stora ögon och blir glad. *Kurr!* säger magen, älgen tittar på korven och fnissar | [happy] God morgon, älgen! |
+| **K:et i helbild** `h1` | Ren persikobild, K:et stort i mitten. De fem sakerna poppar fram runt det med ordet under | [warm] Bokstaven Kå. · [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Kudde. · [happy] Koja. · [happy] Alla börjar på Kå! |
+| **Hej då** `h2` | Morgon i skogen. Älgen sitter på kudden framför kojan och vinkar, K:et säger `x-hejda` | [warm] Hej då, älgen! · [happy] Hej då, Kå! |
 
-49 repliker, ungefär lika långt som B (3:24 utan intro och outro).
+69 repliker, varav 8 är samma ord igen: 61 att spela in, 1 677 tecken. Längden blir ungefär som B, 4:20–4:30.
 
-## Skillnader mot B, och varför
+**I en mix** klipps filmen efter *"God morgon, älgen!"* (slutet av `g8`).
 
-- **Slutet:** i B ritar kritan något att sitta på (bänken). Här sitter älgen på kudden ur väskan, och kritan ritar det som saknas i stället: något att ge bort. Ingen annan figur är med (receptet har bara älgen), så kronan landar på älgens huvud: älgen bär den till kalaset. Vill Sanna att älgen ger bort den i bild behövs en figur till.
-- **Ingen tugga:** kakan äts inte, för B slutar redan med bullen. Slutbilden är kronan.
-- **Klossarna** landar en i taget (tre dunsar), det enda stället med mer än en sak i ett fack, som blåbären i B.
+## Skämten hänger ihop
+
+- **Klockan** ringer tre gånger: när älgen hittar den, inne i väskan, och på morgonen när den gör det den är till för.
+- **Magen** kurrar vid korven och en gång till på morgonen.
+- **Lampan** tänds när älgen letar och släcks när den ska sova.
+- **Tältet** stannar hemma, och därför behövs kojan.
+
+Inget av skämten finns i B (tvärs över bilden med strumporna, nästan en tugga, klumpen under filten, bäret som rullar, boken rakt in i väskan).
+
+## Att lösa i bygget
+
+- **Tältet** ställs på golvet och skjuts ut, det hålls inte i handen som filten. Älgen går bakom det med handen mot duken, inte genom den.
+- **Ljuskäglan** är en svag ljus form på väggen, inte på väskan, och den blinkar aldrig.
+- **Ringningen:** kort (högst 1,5 s) och lägre än Malin, så att den överraskar utan att skrämma.
+- **Älgen vaknar:** rörelsen att lägga sig på kudden finns (`sover_pa_kudde` i `kritan::ella_ror`), att sätta sig upp igen ur liggande är ny.
+- **Lampan när älgen ligger:** den ska följa huvudet också när älgen ligger på sidan. Hornen, lampan och klövarna syns hela tiden.
+- **Kojan:** älgen ligger **framför** öppningen, så att hela älgen syns. Prova storleken i en stillbild först.
 
 ## Kvar att göra, i ordning
 
-1. Sanna godkänner receptet och B (formen), sedan det här manuset.
-2. Scenen: B:s `video.rs` görs om så att sakerna, orden, lappen och slutet läses ur en tabell per bokstav. Det görs först när B:s form är godkänd, annars byggs samma sak om två gånger.
-3. Malins tagningar (v4), ca 1 300 tecken.
+1. ✅ Manuset godkänt 25/12. Sanna godkänner B som film innan scenen byggs.
+2. Flow-bilderna: sju stycken, prompterna ligger i [`bilder.md`](bilder.md). Sanna väljer tagning.
+3. Scenen på en kopia av `packa-b/fframes/`, förhandsvisning utan röst, QA och granskning.
+4. Malins tagningar när Sanna godkänt tecknen.
+
+## Läget när arbetet pausades (2026-12-25 ca 09.25)
+
+Pausat för att Sanna byter Claude-konto. Här står allt som behövs för att fortsätta utan samtalet.
+
+**Bilderna i Flow.** Sanna sa ja till att göra dem (*"Make them"*, 25/12). Flow-projektet: `https://flow.google.com/project/96a7463e-c745-45cc-b007-68e8edd2d120`. Filerna sparas i `/Users/sannagranqvist/flow-mcp-out/packa-k/` och heter `packa-k-scene-0N-v1/v2` i Flow. Inställningar: Nano Banana 2.1, 0 krediter (`max_credits: 0`), två tagningar, `upscaled`. Stilreferenser för bild 2–7: `assets/rekvisita/kudde/kudde-v2.jpeg` och `assets/rekvisita/bank/original/bank-2-2k.jpeg`. **Inget är kopierat till `assets/`, och ingen bild är granskad eller vald.**
+
+| Bild (nr i `bilder.md`) | Läge | Fil |
+|---|---|---|
+| 1 Pannlampan | klar, 2 tagningar | `scene-01-v1.jpeg`, `-v2` |
+| 2 Kartan | klar, 2 tagningar | `scene-02-v1.jpeg`, `-v2` |
+| 3 Korven | klar, 2 tagningar | `scene-03-v1.jpeg`, `-v2` |
+| 4 Klockan | klar, 2 tagningar | `scene-04-v1.jpeg`, `-v2` |
+| 5 Tältet | avbruten innan den startade, **beställs om** | |
+| 6 Tältpåsen | inte beställd, får det valda tältet som tredje referens | |
+| 7 Fjädern | avbruten innan den startade, **beställs om** (var `scene-06` i kön) | |
+
+**Kvar för bilderna:** beställ 5 och 7, sedan 6. Granska varje tagning mot prompten (älgen oförändrad och utan ansikte i bild 1, inga siffror på klockan, ingen text på kartan). Visa allt sida vid sida för Sanna, som väljer. Sedan urklipp, `tonkant` på kartan och fjädern, och filer i `assets/`.
+
+**B-filmen (`ABC-b4`):** hela förhandsvisningen (4:20, utan röst, replikerna som textremsa) är uppladdad 25/12 kl. 08.21 under *Att granska*: https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#ABC-b4. Ingen feedback än, och filmen är inte godkänd. Den lokala filen är `../packa-b/film/packa-b-snabb.mp4`. Manuset är godkänt. Malins sex tagningar (1 489 tecken) ligger i `produktion/youtube/inspelning-2026-12-28/alla.py` med `ja=False`: **Sanna har inte svarat på frågan om högst 2 200 tecken.** Efter ett ja: `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor packa-b`, tidigast 28/12 ca 16.07. K-scenen byggs först när B-filmen är godkänd.
+
+**Inte committat:** väggmönstret i `packa-b/fframes/src/video.rs` (finns i den uppladdade filmen), `packa-b/manus.md`, `packa-b/inspelning.md`, `packa-b/rost.txt`, den här filen, `bilder.md`, `format/abc-recept-4-packa-vaskan.md`, `format/README.md` och `assets/karaktarer/algen-ella/klader/algen-utan-ansikte.png`.
+
+## Bilderna klara i två tagningar (2026-12-25 kl. 09.45)
+
+Alla sju är gjorda (0 krediter) och ligger bredvid varandra i [`tagningar-att-valja.jpg`](tagningar-att-valja.jpg). Originalen: bild 1–4 i `~/flow-mcp-out/packa-k/` (`scene-01`–`04`), tältet och fjädern i `packa-k-5-7/` (`scene-01`, `scene-02`), påsen i `packa-k-6/scene-01`. Påsen fick tältet v1 som färgreferens.
+
+**Claudes förslag, Sanna väljer:** pannlampan v1, kartan **v2** (en enda stig som slutar vid krysset, i v1 delar den sig), korven v1, klockan v1, tältet v1 (hela gula randen syns), påsen v1, fjädern v1. Ingen text eller siffror på någon bild, och älgen är utan ansikte.
+
+Inget är urklippt eller kopierat till `assets/`. K-scenen byggs först när B-filmen är godkänd.

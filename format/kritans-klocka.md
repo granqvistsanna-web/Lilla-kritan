@@ -20,6 +20,13 @@ Efter nästa förhandsvisning samma dag:
 5. **Väggen har ett svagt mönster** (*"add slight pattern to wall"*).
 6. **Dagsarket har ingen sol och måne** (*"sun and moon not needed"*).
 
+Efter förhandsvisningen 08:22 samma dag (rättat i 114 kl. 13, inte sett av Sanna än):
+
+7. **Den stora klockan står mitt i bilden** (*"can clock be more centered"*), också i höjdled.
+8. **Klockan i hörnet har ingen sol och ingen måne** (*"remove sun next to cloc here"*). De finns bara vid den stora klockan.
+9. **Sakerna är stora nog för djuret** (*"bigger bathtub"*): badkaret är ungefär två djur brett.
+10. **Dagsarket visar ett klockslag i taget** (*"make this more clear and improve learning"*). Lösningen är Claudes förslag.
+
 ## Vad barnet lär sig
 
 Barn på 1–4 år lär sig inte läsa av en klocka på en film. Den lär fyra saker som de kan ta in:
@@ -42,7 +49,7 @@ Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
 - **Golvet är vitt:** papperet `#FAF8F2` under golvlinjen, hela filmen.
 - **Marken** är en tunn, ljus kritlinje. Inne: inga grästuvor.
 - **Djuret är stort**, kroppen 55–60 % av bildens höjd. **En sak i bild åt gången**, v2-urklipp med vit kant och mjuk kritskugga.
-- **Klockan** är alltid i bild från att kritan har ritat den (Sanna 2026-12-25): liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. Bara på dagsarket glider den ut, för arket har egna små klockor. Klistermärken och djurets ansikte ligger aldrig under den.
+- **Klockan** är alltid i bild från att kritan har ritat den (Sanna 2026-12-25): liten uppe till vänster när djuret är i bild, stor i mitten i klockbilden. På dagsarket ställer den sig stor till vänster. Klistermärken och djurets ansikte ligger aldrig under den.
 
 ## Formen
 
@@ -54,7 +61,7 @@ Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
 | Fem till sju klockslag | klockslingan en gång per klockslag (se nedan). 114 har sju | 25–40 s var |
 | Hjälpen | vid **ett** klockslag saknas något, och kritan ritar en hjälpsak. *"Varsågod, …"* – *"Tack, kritan!"* | ingår |
 | God natt | sista klockslaget är samma siffra som det första, och djuret är tillbaka vid sängen | 25 s |
-| Dagsarket | ett klistermärke per klockslag i en rad, med en liten klocka över varje. *"En gång till!"* | 20–30 s |
+| Dagsarket | ett klockslag i taget: den stora klockan visar klockslaget, märket slås upp bredvid och läggs sedan i raden. *"En gång till!"* | 30–40 s |
 | Hej då | djuret sover. Prenumerera-kortet och outrot | 5 s |
 
 **Längden:** fem klockslag ger ca 4:00 och sju ca 5:30. Räkna den ur raderna innan något lovas. Musiken (4:12) börjar om med en övertoning när filmen är längre.
@@ -79,7 +86,7 @@ Klockan är filmens huvudsak: den saknas först, och kritan ritar den. Den har i
 
 ## Klockbilden och solbågen
 
-**Klockbilden** är samma bild varje gång: klockan mitt i bilden, ca 60 % av bildens höjd, på klockslagets ljusa färg, och ingenting annat än **solbågen**. Marken med djuret glider ner ur bild och klockan växer från sitt hörn till mitten. När klockslaget är sagt glider marken upp igen och klockan krymper tillbaka till hörnet uppe till vänster, med solen eller månen bredvid sig.
+**Klockbilden** är samma bild varje gång: klockan mitt i bilden (också i höjdled, Sanna 2026-12-25), ca 55 % av bildens höjd så att solen ryms rakt över den, på klockslagets ljusa färg, och ingenting annat än **solbågen**. Marken med djuret glider ner ur bild och klockan växer från sitt hörn till mitten. När klockslaget är sagt glider marken upp igen och klockan krymper tillbaka till hörnet uppe till vänster. Solen och månen tonas bort på vägen: klockan i hörnet är ensam (Sanna 2026-12-25).
 
 **Solbågen** är dagens ordning utan himmel: en liten gul kritsol som går i en båge över klockan, från vänster till höger. Det finns ingen linje för bågen, bara solen. På kvällen går solen ner till höger och månen kommer upp med en stjärna.
 
@@ -97,7 +104,7 @@ I klockbilden händer två saker samtidigt, och de hör ihop:
 | 5–6 på kvällen | solen lågt till höger |
 | 7 på kvällen och senare | månen över klockan, en stjärna bredvid |
 
-Solen, månen och stjärnan ritas i kod med kritfyllning och vit kant, som klistermärken. De följer den stora klockan: i klockbilden och bredvid den när den är liten i hörnet. På dagsarket finns de inte.
+Solen, månen och stjärnan ritas i kod med kritfyllning och vit kant, som klistermärken. De finns bara vid den stora klockan i klockbilden, inte vid den lilla i hörnet och inte på dagsarket (Sanna 2026-12-25).
 
 ## Klockslingan
 
@@ -124,7 +131,7 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 ## Klistermärkena och dagsarket
 
 - **Ett märke per klockslag:** djuret i handlingen, en stillbild ur riggen, som i 109 och 112.
-- **Dagsarket** sist: djuret sover, kameran glider upp till den släta väggen, och märkena (ett per klockslag) ligger i **en** rad från vänster till höger, i dagens ordning. Över varje märke sitter en liten klocka som visar sitt klockslag. Ingen sol och måne (Sanna 2026-12-25), och raden med klockor och märken står mitt i bildens höjd.
+- **Dagsarket** sist: djuret sover, kameran glider upp till den släta väggen, och dagen går en gång till, **ett klockslag i taget** (Sanna 2026-12-25: *"make this more clear and improve learning"*; sju små klockor på en gång gick inte att läsa). Den stora klockan står till vänster. Lilla visaren går till klockslaget, siffran tänds i sin färg och väggen får samma färg som i scenen. På ordet slås märket upp stort bredvid klockan, och efter repliken flyger det ner till sin plats i **en** rad längst ner, i dagens ordning, med klockslaget som siffra i klockans färg över sig. Ingen sol och måne. Raden tonas fram när kameran är framme och bort innan klockan åker tillbaka till hörnet, så att klockan aldrig glider över märkena. Så gjordes det i 114 (`arket` i `video.rs`, `ark_tider` i `film.rs`); layouten är Claudes förslag.
 - Malin säger `[happy]` *"En gång till!"* och sedan klockslaget och ordet. Klockan tänds först, märket studsar på ordet, ca 2,5 s var: *"Klockan sju. Vakna!"* De två sista sägs lugnt.
 - Arket är också miniatyrens och Pinterest-bildens motiv: en dag i en rad bilder.
 
@@ -204,7 +211,7 @@ Förslag på titel: *Kaninens dag 🕖 Lär dig klockan | Första orden för sm�
 - [ ] Varje fråga har en ledtråd som syns innan frågan kommer.
 - [ ] Högst sex gisspauser, 2,5 s var, och aldrig två i rad.
 - [ ] Ett klockslag har ett problem av en ny sort, och kritan ritar hjälpsaken.
-- [ ] Ett klistermärke per klockslag, och dagsarket med en klocka över varje, utan sol och måne.
+- [ ] Ett klistermärke per klockslag. Dagsarket visar ett klockslag i taget på den stora klockan, och märkena samlas i en rad med klockslaget som siffra. Ingen sol och måne där eller vid klockan i hörnet.
 - [ ] Ticket högst 0,3 och bara när visaren går. Ett ding per klockslag.
 - [ ] Ingen räkning, inga halvtimmar, inga djurnamn, inga stödrepliker.
 - [ ] Djuret sover liggande på sidan och blundar, tassarna syns.

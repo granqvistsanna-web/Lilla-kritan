@@ -1,0 +1,13 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-krabba  [happy] En krabba!
+07-gar-at-sidan  [playful] Den går åt sidan, inte framåt!
+08-krabban-klapprar  [warm] Krabban klapprar med klorna.
+09-nallen-klappar-med  [laughs] Nallen klappar med!
+10-hej-da-krabban  [happy] Hej då, krabban!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-ett-skal-vem-ar-det  [curious] Hm … ett skal! Vem är det där?
+13-en-skoldpadda  [happy] En sköldpadda!
+14-skoldpaddan-stracker  [warm] Sköldpaddan sträcker på halsen.
+15-nallen-stracker  [laughs] Nallen sträcker också på halsen!
+16-hej-da-skoldpaddan  [happy] Hej då, sköldpaddan!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

@@ -130,7 +130,7 @@ Sedan samma film med andra djur och andra saker, se *Serien* nedan.
 
 ## Serien – fler filmer (förslag 2026-12-24)
 
-Sanna 2026-12-24: *"plan more vad gör älgen episodes"*. Allt här är Claudes förslag, inget är godkänt. Inga avsnittsmappar och inga rader i `harriets-favoriter.md` förrän Sanna valt en film. Film A är vald och är avsnitt 112; nästa lediga nummer är 113.
+Sanna 2026-12-24: *"plan more vad gör älgen episodes"*. Allt här är Claudes förslag, inget är godkänt. Inga avsnittsmappar och inga rader i `harriets-favoriter.md` förrän Sanna valt en film. Film A är vald och är avsnitt 112. **Nyare förslag från 2026-12-25** (motsatser, pandan, elefanten och kycklingen) står under *Nästa omgång* nedan och ersätter B och E.
 
 **Fast i varje film:** papperet, marklinjen, slingan med gisspaus 2,5 s, Malin som gissar (*"Jag vet!"*, fel ungefär vart tredje ord), ett klistermärke per ord och arket sist, `gissa-glad-plockig` lågt under, nio ord, ca 3:50, fframes.
 
@@ -213,6 +213,84 @@ Grisen ([`grisen-greta`](../karaktarer/grisen-greta.md)) leker sig över pappere
 - **Slut:** grisen cyklar ur bild, och kommer in och vinkar efter arket.
 - **Tyngst av filmerna:** tassen ska nå bollen och bollen fara rätt utan att gå genom något, och grisen ska sitta och trampa på cykeln.
 - *Rullar*, *kastar* och *bygger* finns också i C. Görs båda byts de tre i den som görs sist.
+
+### Nästa omgång: motsatser och fler handlingsord (förslag 2026-12-25)
+
+Sanna 2026-12-25: *"plan more älgen gör saker videor showing motsatser and more action verbs, maybe use panda and elephant + chick"*. Filmerna, orden och raderna är Claudes förslag, inget är godkänt. F och B2 är valda (117 och 118). Inga mappar för G och H förrän Sanna valt; nästa lediga nummer är 119.
+
+| | Film | Figurer | Vad den lär ut | Arbete |
+|---|---|---|---|---|
+| **F** → 117 | **Räven och kaninen gör tvärtom** | räven, kaninen | 6 par handlingsord som är varandras motsats (12 ord) | medel |
+| **B2** → 118 | **Vad gör elefanten?** | elefanten, kycklingen | 9 nya handlingsord med kroppen | minst |
+| **G** | **Elefanten och kycklingen: högt och tyst** | elefanten, kycklingen | 5 nya motsatspar | medel |
+| **H** | **Vad gör pandan?** | pandan, älgen | 9 nya handlingsord, en liten berättelse om ett äpple | medel |
+
+Föreslagen ordning: F, B2, G, H. F visar både motsatser och handlingsord. B2 ersätter B (kycklingen i stället för musen). G ersätter E: elefanten och kycklingen har redan stor/liten, upp/ner, full/tom, våt/torr, varm/kall och snabbt/långsamt i 086, 096 och 097, så G har bara par som de filmerna inte övar.
+
+#### F · Räven och kaninen gör tvärtom → avsnitt 117
+
+Vald av Sanna 2026-12-25 (*"1 use fox and bunny"*, i stället för älgen och pandan). Manuset ligger i [`avsnitt/117-raven-och-kaninen-gor-tvartom/manus.md`](../avsnitt/117-raven-och-kaninen-gor-tvartom/manus.md) och grind 1 är godkänd 2026-12-25. Räven gör något, kaninen gör tvärtom: går/stannar, öppnar/stänger, tar på/tar av, drar/stoppar, bygger/river, somnar/vaknar.
+
+#### B2 · Vad gör elefanten? (med kycklingen) → avsnitt 118
+
+Vald av Sanna 2026-12-25 (*"do Vad gör elefanten? in subsession"*). Manuset skrivs i `avsnitt/118-vad-gor-elefanten/`.
+
+| # | Sak på papperet | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|
+| 1 | – | stampar | hårt | rätt |
+| 2 | ett pip utanför bild | lyssnar | med stora öron | rätt |
+| 3 | stubben, **kycklingen** bakom | gömmer sig | bakom stubben, sedan *"Elefanten gömmer sig också."* | fel: *"Stampar kycklingen?"* |
+| 4 | – | lyfter | kycklingen, upp på huvudet | rätt |
+| 5 | röd ballong | pekar | på ballongen | rätt |
+| 6 | ballongen stiger | sträcker sig | högt, kycklingen når snöret | fel: *"Lyssnar elefanten?"* |
+| 7 | blå hinken med vatten | sprutar | vatten | rätt |
+| 8 | en fjäder | nyser | högt, fjädern flyger iväg | fel: *"Sprutar elefanten?"* |
+| 9 | – | skrattar | tillsammans | rätt |
+
+- **Skämtet:** elefanten gömmer sig bakom den lilla stubben och syns överallt.
+- **Nytt:** snabelsprutet (finns i 096, inte i Rust), ett nysljud för elefanten (ElevenLabs Sound Effects) och en liten fjäder i kod.
+- *Gömmer sig* finns också i 103, i boken. De andra åtta är nya i serien.
+
+#### G · Elefanten och kycklingen: högt och tyst
+
+Varje par visas i receptets tre steg: ena halvan ensam, andra halvan ensam, båda i samma bild.
+
+| # | Par | Visas så |
+|---|---|---|
+| 1 | högt / tyst | elefanten tutar högt, kycklingen piper tyst |
+| 2 | långa / korta | elefantens steg är långa, kycklingens är korta: ett kliv mot fem tultande |
+| 3 | tung / lätt | gungbrädan: elefantens sida åker ner, kycklingen far upp |
+| 4 | framför / bakom | kycklingen går framför elefanten, sedan bakom |
+| 5 | nära / långt borta | kycklingen springer bort och blir liten, kommer tillbaka nära |
+
+- **Berättelsen:** kycklingen piper så tyst att elefanten inte hör. Efter alla lekar tutar elefanten tyst och kycklingen piper högt, och båda skrattar.
+- **Längd:** ca 3 min. **Saker:** bara `gungbrada`. **Ljud:** `elefant-trut`, `elefant-fniss`, `pip` finns. Trutet hålls mjukt, det får inte skrämma.
+- *Tung* och *lätt* sjungs på en rad i 086, men övas inte där.
+
+#### H · Vad gör pandan? (äpplet)
+
+| # | Sak på papperet | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|
+| 1 | blomman | luktar | på blomman | rätt |
+| 2 | vattenkannan | vattnar | blomman | rätt |
+| 3 | äppelträdet | plockar | ett äpple | rätt |
+| 4 | korgen | bär | korgen | fel: *"Vattnar pandan?"* |
+| 5 | – | tappar | äpplet, det rullar ur bild | rätt |
+| 6 | – | letar | bakom korgen | fel: *"Plockar pandan?"* |
+| 7 | **älgen** har äpplet | hittar | äpplet | rätt |
+| 8 | – | delar | med älgen | rätt |
+| 9 | – | smakar | *"Mums!"* | fel: *"Letar pandan?"* |
+
+- Alla nio orden är nya i serien. Orden följer på varandra som en berättelse, så barnet kan gissa vad som kommer.
+- **Saker:** äppelträdet finns (`assets/bakgrunder/lekplatsen-saker/appeltrad.png`), liksom `blomma-rod`, `vattenkanna`, `korg` och `applet-rott`. Ett delat äpple är en ny bild, som görs ihop med Sanna.
+
+#### Krockar att undvika
+
+*Drar* finns också i C och *bygger* i C och D. Görs F först byts de orden där.
+
+#### Öppet om omgången
+
+G eller H härnäst?
 
 ### Mixen
 

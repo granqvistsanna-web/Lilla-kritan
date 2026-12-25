@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 026 Das Zebra geht schlafen
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-026-de.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Ab ins / Bett!". Inte uppladdad.
+**Schemalagd på YouTube 21 jan 2027 kl. 09:00:** https://youtu.be/KAZlYEevC-8 (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-026-de.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Ab ins / Bett!".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

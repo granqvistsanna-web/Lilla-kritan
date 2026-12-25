@@ -8,7 +8,7 @@ b07  [warm] Aber er hat gar nichts zum Spielen.
 b08  [playful] Lieber Malstift, malst du was zum Spielen?
 b09  [curious] Was sagst du, kleiner Bär?
 b10  [curious] Es soll mit B anfangen?
-b11  [surprised] Oh! Eine Kuh!
+b11  [surprised] Eine Kuh!
 b12  [playful] Die Kuh ist doch kein Spielzeug!
 b13  [playful] Kuh fängt nicht mit B an.
 b14  [warm] Tschüss, liebe Kuh!

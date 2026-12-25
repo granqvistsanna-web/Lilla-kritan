@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 059 Der Fuchs pflückt Beeren
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-059-de.mp4` (4:08). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Beeren / pflücken!". Inte uppladdad.
+**Schemalagd på YouTube 31 jan 2027 kl. 09:00:** https://youtu.be/tkrbIk4IFMs (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-059-de.mp4` (4:08). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Beeren / pflücken!".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

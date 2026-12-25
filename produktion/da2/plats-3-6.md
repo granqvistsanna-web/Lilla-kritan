@@ -34,7 +34,7 @@ Stillbilderna av de fyra platserna, med dinorna där avsnittet utspelar sig, lig
 - **Buskarna ritas på den öppna sidan**, på rad ut från skogen: den lilla närmast palmen, jättebusken längst ut. Där är fonden ljus, så kritans mörka linje syns, och buskarna står fria mot äng och himmel i stället för grönt mot grönt.
 - **Den som blundar och räknar syns i halvbild** med skogen bakom (*"too close cramped"*).
 - **Slutbilden** vid jättebusken har öppen himmel bakom, så kritringen sluts mot ljust.
-- **Scenen håller sig mellan −7 och +1 m**, så att fruktpalmen på Stora ängen (7 m) aldrig kommer i bild.
+- **Scenen håller sig mellan −7 och +1 m**, så att fruktpalmen på Stora ängen (7 m) aldrig kommer i bild. Sedan 25/12 (omgång 6) står en andra, smalare gömpalm vid −4 m, där rosa dinon gömmer sig, och det höga gräset har flyttats till −7 m (det når till −9,4 m, åt skogshållet).
 - **Tas bort:** avsnittets egen dunge och den lösa palmen på ängen. **Behålls:** buskarna, löven, gräset och bladbakgrunden till närbilden 2:32.
 - **Ny bild (Flow):** gömpalmen, målad med skogsväggen som referens så att den hör till skogen. Buskarna är gjorda i ElevenLabs: läggs de bredvid skogsväggen och ser ut som en annan stil, görs de om i Flow.
 

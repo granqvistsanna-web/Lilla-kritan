@@ -119,7 +119,8 @@ const UTTRYCK = {
 // bada 0–1: båda armarna ut på riktningens sida (riktningsposerna, håller, når); utan den vänder rikt bara ansiktet, magen och öronen
 const POSE0 = { luta: 0, rikt: 0, upp: 0, bred: 0, strack: 0, sank: 0, armar: [0, 0], fram: [0, 0], oron: [0, 0],
   benFram: 0, ben: [0, 0], benY: [0, 0], benS: [0, 0], lyft: 0, svans: 0, x: 0, klapp: 0, gang: 0, sving: 0, armY: 0, hand: 0, gnista: 0, skak: [0, 0], nick: [0, 0], boj: 0, bada: 0,
-  ligg: 0, golv: [0, 0], hall: [0, 0], rack: [0, 0], sakV: 0, sakGrepp: 0, sakLager: 1, sakFri: [512, FOTTER, 0], sakMun: 0, sakBett: 0, sakPa: 0 };   // kroppsrörelserna (sätta sig, lägga sig, trappa, stege) i verktyg/rigg-motor.js
+  ligg: 0, golv: [0, 0], hall: [0, 0], rack: [0, 0], sakV: 0, sakGrepp: 0, sakLager: 1, sakFri: [512, FOTTER, 0], sakMun: 0, sakBett: 0, sakPa: 0,
+  borste: 0, borstV: 0, borstX: -1, borstY: 0, borstNer: 0, skum: 0 };   // kroppsrörelserna (sätta sig, lägga sig, trappa, stege) i verktyg/rigg-motor.js
 const POSER = {
   neutral:   { namn: 'neutral' },
   lutaV:     { namn: 'lutar vänster', luta: -1.5, boj: -4.5, oron: [-4, 4] },
@@ -137,6 +138,9 @@ const POSER = {
   sitter:    { namn: 'sitter', ben: [40, 40], benY: [-40, -40], sank: 48, bred: 0.03, armar: [6, 6] },
   strack:    { namn: 'sträcker på sig', strack: 0.04, sank: -6, benS: [0.06, 0.06], armar: [30, 30], oron: [-5, -5] },
   huka:      { namn: 'hukar (före hopp)', strack: -0.08, bred: 0.05, ben: [6, 6], armar: [-10, -10], oron: [6, 6] },
+  // 116 (som katten): borsten leds av munnen (borstX, borstY) och vänstra armen följer i ett stycke, rakt upp med hoven i borstens grepp.
+  // Armen är kort (88 px): bara handen syns (-klapp). Rörelsen: ROR.borsta (verktyg/rigg-motor.js).
+  borstar:   { namn: 'borstar tänderna', armar: [-233, 0], fram: [1, 0], hand: 1, borste: 1 },
   stampar:   { namn: 'stampar', ben: [0, 8], benY: [0, -16], luta: -2 },
   lyssnar:   { namn: 'lyssnar', luta: 2, boj: 5.5, oron: [-6, 14] },
   // stolt: bröstet ut och hakan upp (ansiktet och blicken lite uppåt), armarna lite ut
@@ -145,6 +149,9 @@ const POSER = {
 // ponytail: benen byter lager (bakom/framför kroppen) vid benFram 0,5, armarna först vid fram 0,85 (då byts också till -fram-bilden).
 
 // Blanda två uttryck eller två poser (namn eller parameterobjekt), k 0 = a, 1 = b.
+// Tandborsten (116): armens vilovinkel och längd (mätt i armbilden, som klapparm.py) och borstens lutning (grader, snett upp mot munnen).
+const BORSTE = '../../../rekvisita/tandborsten/cut/tandborsten.png', BORSTARM = { axel: 135, L: 88, lut: -20 };
+
 const blanda = blandare(NEUTRAL, UTTRYCK), blandaPose = blandare(POSE0, POSER), param = u => fyll(NEUTRAL, UTTRYCK, u);
 
 function figur(x, y, skala) {                 // en hund med fötterna i (x, y)
@@ -170,7 +177,7 @@ function figur(x, y, skala) {                 // en hund med fötterna i (x, y)
       <path class="bryn" d="M-16 3 Q0 -6 16 3" fill="none" stroke="${LINJE}" stroke-width="6" stroke-linecap="round"/>`).join('')}
     <g class="munnen"><path class="mun" fill="${MUNFARG}"/>${tandmun(id, '#a33b45')}
     <g fill="none" stroke="${MUNLINJE}" stroke-width="5" stroke-linecap="round"><path class="nos"/><path class="le"/></g></g>
-    </g></g>${['leg-l', 'leg-r'].map(n => del(n)).join('')}
+    </g></g>${borsteBild(BORSTE)}${['leg-l', 'leg-r'].map(n => del(n)).join('')}
     ${del('arm-l', 'arm-l-fram')}${del('arm-r', 'arm-r-fram')}${del('arm-l', 'arm-l-klapp')}${del('arm-r', 'arm-r-klapp')}
     <g class="gnista">${[0, 1, 2, 3].map(() => `<path fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path fill="none"
       stroke="#7a4a32" stroke-width="9" stroke-linecap="round"/>`).join('')}</g></g>`;
@@ -199,14 +206,18 @@ function rita(fig, f, p = POSE0) {
   // öronen lutar dit, och båda armarna kommer ut på den sidan: den närmre lite högre, kopian 85 px under.
   // Den bortre armen glider in bakom kroppen (vriden skulle dess rot sticka ut på andra sidan) och kopian glider ut
   // bakom kroppen på den närmre sidan: armarna åker in och ut, de tonar aldrig.
+  // Borsten leds av munnen: borsthuvudets plats (mal) och handens (grepp) i figurens ruta, med ansiktets glidning och kroppens sträckning.
+  const bm = borstMal(p, MUNX + f.leX * MUNS, [f.mun[0] * MUNS, f.mun[1] * MUNS, f.mun[2], f.mun[3] + MUNY]), mal = [512 + sx * (bm[0] + 36 * r - 512), FOTTER + sy * (bm[1] + 4 * a - 10 * u - FOTTER) + sank];
+  const grepp = borstGrepp(mal, BORSTARM.lut);
   const ora = [5, 2], oraY = [-6, 1];        // [närmre, bortre] örat, små utslag på hängöron
   const nara = n => (n === 'l') === (sida < 0), aa = armSida(fig, p, a);   // aa: så mycket armarna följer riktningen (verktyg/rigg-motor.js)
   const orat = (n, i) => { const rot = Math.max(-ORONMAX, Math.min(ORONMAX, (i ? 1 : -1) * ORONS * (f.oron[i] + p.oron[i]) + sida * a * (nara(n) ? ora[0] : ora[1])));
     // Hugos hängöron ligger framför huvudet: de vrids bara kring basen (högst ±12°).
     del('ear-' + n, rot, 0, a * (nara(n) ? oraY[0] : oraY[1]), [1, 1], true); };
   orat('l', 0); orat('r', 1);
-  ['l', 'r'].forEach((n, i) => { const s = i ? -1 : 1, vinkel = s * (f.armar[i] + p.armar[i]), y0 = lyft(RIGG['arm-' + n][1]) + 20 * p.fram[i] + (p.armY || 0);
-    const dx = s * (p.klapp || 40 * p.fram[i]);    // framför kroppen: händerna in på magen vid kanten (klapp: kort väg)
+  ['l', 'r'].forEach((n, i) => { const s = i ? -1 : 1, vinkel = s * (f.armar[i] + p.armar[i]); let y0 = lyft(RIGG['arm-' + n][1]) + 20 * p.fram[i] + (p.armY || 0);
+    let dx = s * (p.klapp || 40 * p.fram[i]);    // framför kroppen: händerna in på magen vid kanten (klapp: kort väg)
+    if (!i && p.borste) [dx, y0] = borstArm(p, grepp, BORSTARM, vinkel, RIGG['arm-l'], sx, dx, y0);   // borstarmen följer borsten
     if (p.gang > 0) {     // gången (som förebilden): bakre armen framför kroppen ut över kanten, främre armen tittar fram, de pendlar i otakt
       const sd = sida || 1, bak = (n === 'l') === (sd > 0), g = p.gang;
       const [tv, tdx, tdy] = bak ? [sd * (-18 + 14 * p.sving), sd * 32, 20] : [sd * (-10 - 14 * p.sving), -sd * 36, 10];
@@ -269,6 +280,7 @@ function rita(fig, f, p = POSE0) {
     C${cx + rx} ${my + h} ${cx - rx} ${my + h} ${cx - rx} ${my}Z`);  // Strecket från nosen når alltid munnen: leendets mitt (452), eller den öppna munnens överkant.
   q('.nos').setAttribute('d', '');   // Hulda har inget streck från nosen
   tandmunRita(fig, f, cx, [rx, ry, d, my]);   // tänderna (verktyg/rigg-motor.js), osynliga när tand är 0
+  borsteRita(fig, p, grepp, mal);   // borsten: handen i greppet, huvudet i målet (verktyg/rigg-motor.js)
   kansloRita(fig, f);   // tungan och tårarna (Känslor i verktyg/rigg-motor.js)
   kroppRita(fig, f, p);   // ligger på sidan (ligg) / står på trappan eller stegen (golv) (Kroppsrörelser i verktyg/rigg-motor.js)
   huvud(fig, p);   // skakar på huvudet / nickar: skak och nick i posen (verktyg/rigg-motor.js)
@@ -313,6 +325,7 @@ const ATA = { mugg: ['dricka', 12, -60], sked: ['sked', 80, 0], bulle: ['bit', 0
 const ROR = {
   ...kanslorRorelser(),
   ...rorelser(),
+  borsta,   // borstar tänderna (116)
   satta: t => sattaSlinga(t),     // sätter sig och reser sig (Kroppsrörelser i verktyg/rigg-motor.js)
   lagga: t => laggaSlinga(t),     // lägger sig på sidan och sover, vaknar och reser sig
   laggaVila: t => laggaSlinga(t, false),   // samma men vilar med öppna ögon
@@ -329,13 +342,14 @@ Object.assign(window, { UTTRYCK, NEUTRAL, POSER, POSE0, blanda, blandaPose, ansi
 // Arket med poser visar varje pose med ett uttryck som passar.
 const PAR = { neutral: 'neutral', lutaV: 'glad', lutaH: 'nyfiken', vanster: 'glad', hoger: 'nyfiken', haller: 'glad', nar: 'nyfiken', upp: 'forvanad', ner: 'ledsen',
   pekar: 'nyfiken', hurra: 'jatteglad', magen: 'glad', blyg: 'fnissig', sitter: 'glad', strack: 'somnig', huka: 'glad',
-  stampar: 'arg', lyssnar: 'nyfiken', stolt: 'stolt' };   // gaspar finns bara som uttryck
+  stampar: 'arg', lyssnar: 'nyfiken', stolt: 'stolt', borstar: 'gapar' };   // gaspar finns bara som uttryck
 
 const sok = new URLSearchParams(location.search), bara = sok.get('bara'), enPose = sok.get('pose');
 const etikett = (x, y, s, storlek) => document.getElementById('etiketter').insertAdjacentHTML('beforeend',
   `<text x="${x}" y="${y}" font-size="${storlek}">${s}</text>`);
 let render;
-if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
+if (sok.get('prov') === 'borsta') { if (sok.get('lut')) BORSTARM.lut = +sok.get('lut'); render = provBorsta(sok.get('zoom'), sok.get('rorelse')); }   // 116: provbilden i badrummet (verktyg/rigg-motor.js)
+else if ((bara && UTTRYCK[bara]) || (enPose && POSER[enPose])) {
   // ?bara=<uttryck> och/eller ?pose=<pose>: en stor hund som går neutral → uttryck/pose → neutral på 4 s.
   const fig = figur(960, 1000, 0.92), u = UTTRYCK[bara] ? bara : 'neutral', po = POSER[enPose] ? enPose : 'neutral';
   etikett(1500, 120, [POSER[po].namn, UTTRYCK[u].namn].filter(n => n !== 'neutral').join(' · ') || 'neutral', 56);

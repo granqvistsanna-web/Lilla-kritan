@@ -53,7 +53,7 @@ Mätta 2026-12-24 på den rena rösten (demucs): varje ords början i sekunder f
 
 ## Bilden
 
-Arket med de sju märkena står kvar. På varje dagnamn studsar den dagens märke ([[bilden-pa-orden]]). På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke och blir lite dovare, och på *"Måndag vaknar"* studsar måndagens märke. Älgen ligger kvar på kudden under arket och viftar med ett öra i takt.
+Arket med de sju märkena står kvar. På varje dagnamn studsar den dagens märke ([[bilden-pa-orden]]). På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke och blir lite dovare, och på *"Måndag vaknar"* studsar måndagens märke. Älgen vaknar av gitarren, reser sig och dansar framför kudden under arket: den pekar på märket som sjungs, gäspar på *"Söndag somnar"* och hoppar till på *"Måndag vaknar"* och *"det blir sju!"* (2026-12-25; förut låg den kvar och viftade med ett öra, Sanna: *"boring that elk is sleeping whole song"*).
 
 ## Utan ny musik
 

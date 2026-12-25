@@ -20,6 +20,18 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 - `&jatte=0` tar bort dunket och jättedinon. Då finns bara översikten över spåren kvar, utan replik (de två ersättningsreplikerna i manuset är inte med i `rost.txt`). `&jattehojd=24` är hennes höjd i meter, 110 m bort.
 - `&rost` lägger på Malin ur `rost/<replik>.m4a`. `&text` visar replikerna som text, bara för granskning utan röst.
 
+## Putsen 25/12: platsen, gropens ljus och jätten (väntar på Sannas ja)
+
+Sanna 25/12, efter stillbilderna `stills/puts/fore-efter.jpg`: *"Build into the film"*. Allt ligger i blocket *putsen 25/12* i `film.js`, före `window.seek`.
+
+- **Platsen är Jättarnas stig** i den långa dalen (`../platser/dal.js`, laddas av `index.html`). Dalens meter 74,5 ligger 4 m till höger om gropens mitt (`&dalz=`), så att den mörka slänten med palmerna står bakom gropen och sandstigen öppnar sig mot himlen bakom lilla dinon, där kritan ritar. `&utandal` ger den bara ängen.
+- **De tre andra spårgroparna göms** i dalen (de skulle hamna inne i slänterna), liksom dalens platta spår på ängen. Stigens målade spår visar vägen. **Därför tänds inte de andra spåren längre i översikten**, bara linjen runt gropen ritas.
+- **Skugga i gropen** (`&grop=0` stänger av): 28 genomskinliga skikt i gropens form, tätast under kanten mot solen, och en varm ljusfläck på botten. Rosa dinons egen kropp skuggas inte.
+- **Jätten** (`&jatten=0` ger den gamla): 1,6 gånger större, ritas före horisontbandet så att hon går bakom kullarna, blekare av diset, benen klippta vid 3 m (`&jklipp=`), och hon går genom stigens öppning (`&jz=`, `&jy=`, `&jf=`).
+- **Rättat på köpet:** den gula linjen runt fotspåret syntes aldrig sedan reaktionsslaget 24/12 (villkoret i `runtPa` jämförde med fel scenstart).
+- **Inte gjort:** titeln ligger över klippan i de första sekunderna (introt ska ändå bytas mot Flygturen), jättens öga ritas ovanpå palmbladen när huvudet går bakom dem, och `rorelsekoll.mjs` är inte körd om.
+- Stillbilder ur filmen: `node puts-stills.mjs "<fråga>" namn t,t,t` → `stills/puts/`. Förra förhandsvisningen: `dinon-sitter-fast-snabb-forra.mp4`.
+
 ## Kommandon
 
 ```bash

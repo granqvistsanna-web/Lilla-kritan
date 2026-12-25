@@ -20,7 +20,7 @@ from scipy import ndimage as nd
 # en mjuk kritton per sak, aldrig svart (Sanna: "black is a bit harsh"). Vita saker får en dämpad blå, annars syns de inte på papperet.
 FARG = dict(ko='6B7FA3', gris='D9808F', far='8E8377', hast='A8683E', hona='B5523B', anka='D9A02E', katt='D98A3D', hund='B98A5A', groda='5E9E4E',
             mus='7F8796', bi='C9932B', uggla='8A6242', traktor='4E9A52', bil='CC4B3E', buss='4A7FB8', tag='3F7A5C', bat='C4574A', flygplan='6F8FB5', cykel='C9564B',
-            orm='6E9E4A', flodhast='8F7396', valross='9C6248')
+            orm='6E9E4A', flodhast='8F7396', valross='9C6248', helikopter='D3A02F', brandbil='C7402F', raket='8690A3')
 SKUGGA = 0.16  # hur mycket detaljerna syns: svagt, så att det varken är för lätt eller för svårt att gissa (Sanna: "egen färg svag skuggning")
 
 def kritsiluett(al, rgb, farg, skugga=SKUGGA, fro=3):

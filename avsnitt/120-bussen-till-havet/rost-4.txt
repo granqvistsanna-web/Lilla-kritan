@@ -1,0 +1,15 @@
+18-en-arm-vem-ar-det  [curious] En arm! Och en till! Vem är det där?
+19-en-blackfisk  [happy] En bläckfisk!
+20-atta-armar  [warm] Den har åtta armar!
+21-blackfisken-vinkar  [amazed] Bläckfisken vinkar med alla armarna!
+22-nallen-vinkar-tillbaka  [laughs] Nallen vinkar tillbaka!
+23-hej-da-blackfisken  [happy] Hej då, bläckfisken!
+24-vi-aker-lite-till  [cheerful] Då åker vi lite till!
+41-vem-viftar-dar  [curious] Oj, vem viftar där?
+42-en-delfin  [happy] En delfin!
+43-den-simmar-ivag  [surprised] Oj, nu simmar den iväg!
+44-var-ar-delfinen  [curious] Nallen letar. Var är delfinen?
+45-dar-ar-den  [happy] Där är den!
+46-runt-hela-bussen  [laughs] Den simmade runt hela bussen!
+47-hej-da-delfinen  [happy] Hej då, delfinen!
+48-snart-framme  [cheerful] Snart är vi framme!

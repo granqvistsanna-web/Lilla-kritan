@@ -8,7 +8,7 @@ u07  [curious] Sind sie schon fertig?
 u08  [playful] Lieber Malstift, malst du was, das klingelt?
 u09  [curious] Was sagst du, kleiner Uhu?
 u10  [curious] Es soll mit U anfangen?
-u11  [surprised] Oh! Eine Sonne!
+u11  [surprised] Eine Sonne!
 u12  [playful] Die Sonne klingelt doch nicht!
 u13  [playful] Sonne fängt nicht mit U an.
 u14  [warm] Tschüss, Sonne!

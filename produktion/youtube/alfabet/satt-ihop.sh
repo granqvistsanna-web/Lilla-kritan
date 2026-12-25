@@ -3,9 +3,9 @@
 # mot scenens och lägger prenumerera-kortet sist. Kan köras om: allt efter klippet byts ut, kortet dubbleras aldrig.
 #   bash satt-ihop.sh abc-a-recept-3 [--fran 222]   eller   … --bara-ljud (bilden i en ihopsatt film rörs inte)
 # Samma upplösning som filmen som finns (förhandsvisning --snabb eller full). Den gamla filmen hamnar i aldre/.
-#   --en (var som helst): engelska versionen, <scen>-en.mp4 med prenumerera-en.mp4 (render.mjs --en, scenens ?en). 2026-12-05.
+#   --en (var som helst): engelska versionen, <scen>-en.mp4 med prenumerera-en.mp4 (render.mjs --en, scenens ?en). 2026-12-05. --de likadant för tyska (2026-12-25).
 set -euo pipefail
-EN=; A=(); for a in "$@"; do [ "$a" = --en ] && EN=--en || A+=("$a"); done; set -- "${A[@]}"; X=${EN:+-en}
+EN=; A=(); for a in "$@"; do case "$a" in --en|--de) EN=$a;; *) A+=("$a");; esac; done; set -- "${A[@]}"; X=${EN:+-${EN#--}}
 cd "$(dirname "$0")"; M=${1%/}; N=$(basename "$M"); FILM=$M/$N$X.mp4; WAV=$M/$N$X-effekter.wav; R=../../../avsnitt/020-grisen-badar/scener/render.mjs; KORT=../prenumerera/prenumerera$X.mp4
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 pr() { ffprobe -v error -select_streams v -show_entries "stream=$1" -of csv=p=0 "$2" | tr -d ','; }

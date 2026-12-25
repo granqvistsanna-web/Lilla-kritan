@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 027 Das Zebra räumt auf
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-027-de.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Spielsachen / aufräumen!". Inte uppladdad.
+**Schemalagd på YouTube 23 jan 2027 kl. 09:00:** https://youtu.be/Dco-sJiBN_w (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-027-de.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Spielsachen / aufräumen!".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

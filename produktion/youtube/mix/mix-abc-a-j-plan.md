@@ -112,5 +112,5 @@ Obs: i E, I och J tonas sången under Malins hej då; klippet vid hej då tar de
 Fyra bokstäver per mix (ca 4:30 per bokstav med gissa och klossbyte). `python3 mix-abc-a-j/satt-ihop.py <spann>` bygger `mix-abc-<spann>/`.
 - **Mix 1, A–D:** A–D, gissa A–D, pusslen (ambulansen, bananen, delfinen, alla på A–D) och prenumerera-kortet. Ca 20:05. Byggs 8/12.
 - **Mix 2, E–H:** gissa E–H finns; pusslen enhörningen (E), fåret (F) och hönan (H) i `pussel/pussel-abc-e-h.mp4` (9/12).
-- **Mix 3, I–L:** behöver gissa på J, K, L och pussel. K och L är klara filmer.
+- **Mix 3, I–L:** behöver gissa på J, K, L och pussel. K och L är klara filmer. Plan 25/12: [`mix-abc-i-l-plan.md`](mix-abc-i-l-plan.md).
 - **Varje mix slutar med 074 A till Ö** (hela sången, Malins hej då, det enda i mixen), sedan prenumerera-kortet (Sanna 9/12: *"incl it and remember this mix structure"*). Sätt `ut` i `SANG` när 074 är klar och bygg om alla mixar. Ca 2:50 längre.

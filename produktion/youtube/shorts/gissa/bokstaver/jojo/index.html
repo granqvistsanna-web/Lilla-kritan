@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gissa teckningen J – jojon</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script src="/verktyg/kritan-ritar.js"></script>
+<script src="/verktyg/klistermarke.js"></script>
+<script type="module">
+// Bokstäverna, J i ABC Mix 3 (I–L, Sanna 2026-12-25: "Yo-yo 4"). Ordningen är gissningen: en röd rund skiva (en boll? en tomat?),
+// en gul prick (ett hjul?), skivan bakom, och snöret med öglan sist medan frågan ställs. Ritad i bildens px (gissa.ruta).
+// Ingen markskugga: jojon hänger i snöret. Sist åker jojon upp och ner i snöret: bilden är delad i tre band, där öglan står still, snöret dras ihop och skivorna följer med.
+const { spiral, sick, ruta, FARG: F } = gissa;
+const FIL = 'assets/rekvisita/jojo-abc/cut/jojo-abc-1024.png';
+const R = ruta(1024, 1024, [299, 138, 725, 885], 720), [OX, OY] = [299, 138];
+const pa = d => R.pa(d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, u, v) => `${+u + OX} ${+v + OY}`));
+await gissa.kor({
+  rost: 1, svar: 'En jojo!', saga: 'Jojon åker upp och ner.', lat: 'hopp-mjuk', latText: 'Hopp', fragaFore: 'snore', mjuk: true, skugga: 0,
+  bokstav: { tecken: 'J', rad: 'Jojo börjar på J!', mix: true, ljud: 'assets/ljud/roster/alfabet/abc-j-recept-3/x-glad.m4a' },
+  bild: { fil: FIL, x: R.x, y: R.y, skala: R.skala },
+  liv: { typ: 'gunga', bana: [[1.3, 0, 'swoosh'], [1.3, 0, 'swoosh'], [1.3, 0, 'swoosh']] },
+  streck: [
+    ['skiva', pa('M173 376 C258 376 329 455 329 553 C329 652 262 731 180 731 C92 731 16 652 16 547 C16 450 86 376 173 376 Z'), F.svart, 14, 1.8],
+    ['rod', pa(sick(8, 335, 370, 738, 26)), '#E3503A', 44, 1.6, 'skiva'],
+    ['prick', pa('M145 499 C174 499 195 527 195 560 C195 595 174 620 147 620 C117 620 96 594 96 558 C96 526 117 499 145 499 Z'), F.svart, 12, 0.8],
+    ['gul', pa(sick(92, 200, 494, 626, 16)), '#F7C948', 32, 0.6, 'prick'],
+    ['bakom', pa('M200 374 C225 364 255 364 285 372 C360 388 409 462 409 548 C409 640 352 713 272 714 L262 713 C310 680 329 620 329 553 C329 480 290 420 240 392 Z'), F.svart, 14, 1.4],
+    ['rod2', pa(sick(200, 415, 362, 720, 24)), '#CF4532', 40, 1.0, 'bakom'],
+    ['snore', pa('M272 410 C300 385 308 345 300 320 C286 280 240 268 205 252 C160 230 152 185 168 160 C176 142 186 132 194 118 C180 60 215 18 250 22 C290 26 298 62 280 92 C262 116 225 122 196 118'), '#C9AE7E', 24, 2.4],
+  ],
+});
+// de tre banden: ögla (still), snöre (dras ihop), skivor (flyttas)
+const NS = 'http://www.w3.org/2000/svg', bild = document.querySelector('#ritning image'), G = bild.parentNode, Y0 = OY + 132, Y1 = OY + 346, UPP = 140;
+const band = [[0, Y0], [Y0, Y1], [Y1, 1024]].map(([a, b], i) => {
+  const g = document.createElementNS(NS, 'g'), c = document.createElementNS(NS, 'clipPath'), r = document.createElementNS(NS, 'rect');
+  c.id = 'band' + i; r.setAttribute('width', 1024); r.setAttribute('y', a - (i ? 0.6 : 0)); r.setAttribute('height', b - a + 1.2); c.append(r);
+  const inne = bild.cloneNode(); inne.setAttribute('clip-path', `url(#band${i})`); g.append(c, inne); G.append(g); return g;
+});
+bild.remove();
+const { T } = window.GISSA, fore = window.seek;
+window.seek = window.render = t => {
+  fore(t);
+  const u = t - T.liv[0], h = u > 0 && u < 3.9 ? UPP * Math.sin(Math.PI * u / 1.3) ** 2 : 0;
+  band[1].setAttribute('transform', `translate(0 ${Y0}) scale(1 ${1 - h / (Y1 - Y0)}) translate(0 ${-Y0})`);
+  band[2].setAttribute('transform', `translate(0 ${-h})`);
+};
+</script>

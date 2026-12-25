@@ -90,3 +90,11 @@ Detta ersätter tabellerna ovan. Kontrollerna per film står i `sprakkontroller-
 | 068 | kod och bilder klara, fyra rader spelas in 28/12 (*krecik* → *kret*) | fanns |
 
 Inspelningen den 28/12: texter, kommandon och teckenantal står i dagloggen under "Väntar på krediter (28/12)".
+
+## Den schemalagda nattkörningen startade ett dygn sent (25 dec kl. 09.33)
+
+Den gjorde ingenting nytt: allt i dess uppgift var redan gjort av spår A eller väntar på något. Den startade inte 067 pl, eftersom tyska och polska körs på natten (Sanna 24/12) och 067 ligger i managersessionens plan för kvällen den 25/12.
+
+Rättelser till tabellen ovan:
+- **022 pl är inte klar.** Kortet står på `pagar`, och rad 27 (*pełniutki*, 2:47) tas om 28/12.
+- **067 pl är färdigrenderad** i molnet och hämtad till arbetskopian. Klippning, QA och extrakontroll återstår (stegen sist i `daglogg-2026-12-24-a.md`).

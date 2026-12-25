@@ -4,22 +4,22 @@ a03-hoppade-ur [surprised] Oj! Ett ägg hoppade ur boet.
 a04-vill-hem [warm] Hör! Ägget piper. Det vill hem till boet.
 a05-svansen [giggly] Haha! Där är det, bakom svansen.
 a06-ner-igen [surprised] Nästan uppe! Men så rullade det ner igen.
-b01-rakt-ner [surprised] Hoppsan! Rakt ner till rosa dinon!
+b01-rakt-ner [surprised] Hoppsan! Rakt ner till Rosa!
 b02-ligga-kvar [giggly] Ägget vill ligga kvar!
-b03-ett-bo [warm] Då blir rosa dinon ett bo.
+b03-ett-bo [warm] Då blir Rosa ett bo.
 c01-skugga [curious] Titta, en skugga! En skugga med vingar.
 c02-mamma [happy] Där kommer äggens mamma! En flygödla.
 c03-raknar [curious] Mamman räknar. En. Två.
 c04-saknas [curious] Ett ägg saknas! Var är det?
-c05-dar [happy] Där! Hos rosa dinon.
+c05-dar [happy] Där! Hos Rosa.
 c06-vingen [happy] Mammans vinge stoppar ägget! Nu rullar det inte ner.
 c07-hemma [proud] Hemma i boet!
 c08-alla-tre [happy] En. Två. Tre! Alla är hemma.
-c09-tack-hjalpen [warm] Tack för hjälpen, rosa dinon!
+c09-tack-hjalpen [warm] Tack för hjälpen, Rosa!
 c10-plats [warm] Under vingen finns det plats för en till.
 c11-alla-hoppar [laughs] Haha! Alla hoppar, men ingen ramlar ur.
 c12-spricker [surprised] Knack, knack! Ägget spricker!
 c13-fotter [giggly] Två små fötter! Ägget kan gå!
 c14-unge [happy] En liten unge! Hej, lilla unge!
-c15-tittar [warm] Där är mamma. Och där är rosa dinon.
-c16-hej-da [warm] Hej då, rosa dinon! Hej då, lilla unge!
+c15-tittar [warm] Där är mamma. Och där är Rosa.
+c16-hej-da [warm] Hej då, Rosa! Hej då, lilla unge!

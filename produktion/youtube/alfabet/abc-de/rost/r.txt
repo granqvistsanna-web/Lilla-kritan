@@ -8,7 +8,7 @@ r07  [warm] Er will was um den Bauch drehen.
 r08  [playful] Lieber Malstift, malst du was zum Drehen?
 r09  [curious] Was sagst du, lieber Roboter?
 r10  [curious] Es soll mit R anfangen?
-r11  [surprised] Oh! Ein Schal!
+r11  [surprised] Ein Schal!
 r12  [playful] Der Schal dreht sich doch nicht!
 r13  [playful] Schal fängt nicht mit R an.
 r14  [warm] Tschüss, Schal!

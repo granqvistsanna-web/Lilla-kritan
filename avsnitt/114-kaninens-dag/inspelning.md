@@ -342,7 +342,7 @@ P
 
 - **svag:** mer än 4 dB svagare än mittvärdet. Lyssna, raden kan vara viskad.
 - **lång** eller **kort:** långt från den väntade längden. Lyssna efter utdragna ord och avklippta slut. I 109 blev Malins tal 80 s mot väntade 82 s, så gränserna passar henne.
-- **FLYTTA** (rad 49 till 53, sju rader: 49, 50, 51, 51b, 51c, 52 och 53): filmen räknar ut när *Vakna!*, *Leka!* och de andra orden sägs, och märket studsar då. Skiljer det mer än 0,2 s: lyssna först, för mätningen kan ta fel paus. Stämmer den: spela in tagning 5 igen, eller be den som har koden att sätta ordtiden i `ark_ord` i `film.rs`.
+- **FLYTTA** (rad 49 till 53, sju rader: 49, 50, 51, 51b, 51c, 52 och 53): filmen räknar ut när *Vakna!*, *Leka!* och de andra orden sägs, och märket slås upp stort bredvid klockan då. Skiljer det mer än 0,2 s: lyssna först, för mätningen kan ta fel paus. Stämmer den: spela in tagning 5 igen, eller be den som har koden att sätta ordtiden i `ark_tider` i `film.rs`.
 
 ### 5. Lyssna
 
@@ -449,7 +449,7 @@ Lägg sedan in kapitlen från steg 7 i `youtube.md` och uppdatera grind 3, 5 och
 
 ## Tider ur filmen
 
-Mätt 2026-12-25 ur den ombyggda filmen **utan röst**, med varje replik uppskattad till 0,35 s + 0,075 s per tecken. Filmen är 342,7 s (5:43). Musiken: `musiken är 252.6 s: börjar om vid 4:10.6 med 2 s övertoning`.
+Mätt 2026-12-25 ur den ombyggda filmen **utan röst**, med varje replik uppskattad till 0,35 s + 0,075 s per tecken. Filmen är 348,5 s (5:49); raderna 48–54 är mätta om efter det nya dagsarket (feedbacken 2026-12-25 kl. 13), övriga tider är oförändrade. Musiken: `musiken är 252.6 s: börjar om vid 4:10.6 med 2 s övertoning`.
 
 - **Malin börjar / slutar:** när repliken ligger i filmen. Tiderna flyttar sig när de riktiga filerna är inne, för varje rad väntar in sin replik.
 - **Ryms utan väntan:** så lång får repliken vara innan raden blir längre och allt efter den flyttas. Är Malins fil längre än så växer filmen med skillnaden. Står det 0,0 s styr repliken radens längd helt.
@@ -519,15 +519,15 @@ Mätt 2026-12-25 ur den ombyggda filmen **utan röst**, med varje replik uppskat
 | `45-god-natt-klockan` | 5:02.0 | 5:03.7 | 1.7 s (uppskattad) | 0.0 s | God natt, klockan! |
 | `46-god-natt-manen` | 5:05.3 | 5:06.8 | 1.6 s (uppskattad) | 0.0 s | God natt, månen! |
 | `47-god-natt-kaninen` | 5:09.8 | 5:11.5 | 1.7 s (uppskattad) | 1.7 s | God natt, kaninen. |
-| `48-en-gang-till` | 5:15.3 | 5:16.6 | 1.3 s (uppskattad) | 0.0 s | En gång till! |
-| `49-sju-vakna` | 5:17.4 | 5:19.2 | 1.8 s (uppskattad) | 0.0 s | Klockan sju. Vakna! |
-| `50-tio-leka` | 5:20.1 | 5:21.8 | 1.7 s (uppskattad) | 0.0 s | Klockan tio. Leka! |
-| `51-tolv-ata` | 5:22.7 | 5:24.4 | 1.7 s (uppskattad) | 0.0 s | Klockan tolv. Äta! |
-| `51b-tre-dricka` | 5:25.3 | 5:27.2 | 1.9 s (uppskattad) | 0.0 s | Klockan tre. Dricka! |
-| `51c-fem-bada` | 5:28.1 | 5:29.8 | 1.7 s (uppskattad) | 0.0 s | Klockan fem. Bada! |
-| `52-sex-borsta` | 5:30.7 | 5:33.2 | 2.5 s (uppskattad) | 0.0 s | Klockan sex. Borsta tänderna! |
-| `53-sju-sova` | 5:34.1 | 5:35.8 | 1.7 s (uppskattad) | 0.0 s | Klockan sju. Sova. |
-| `54-hej-da` | 5:38.6 | 5:40.7 | 2.1 s (uppskattad) | 0.0 s | Hej då, kaninen. Vi ses! |
+| `48-en-gang-till` | 5:13.9 | 5:15.2 | 1.3 s (uppskattad) | 0.0 s | En gång till! |
+| `49-sju-vakna` | 5:16.6 | 5:18.4 | 1.8 s (uppskattad) | 0.0 s | Klockan sju. Vakna! |
+| `50-tio-leka` | 5:20.3 | 5:22.0 | 1.7 s (uppskattad) | 0.0 s | Klockan tio. Leka! |
+| `51-tolv-ata` | 5:23.9 | 5:25.6 | 1.7 s (uppskattad) | 0.0 s | Klockan tolv. Äta! |
+| `51b-tre-dricka` | 5:27.5 | 5:29.4 | 1.9 s (uppskattad) | 0.0 s | Klockan tre. Dricka! |
+| `51c-fem-bada` | 5:31.3 | 5:33.0 | 1.7 s (uppskattad) | 0.0 s | Klockan fem. Bada! |
+| `52-sex-borsta` | 5:34.9 | 5:37.4 | 2.5 s (uppskattad) | 0.0 s | Klockan sex. Borsta tänderna! |
+| `53-sju-sova` | 5:39.3 | 5:41.0 | 1.7 s (uppskattad) | 0.0 s | Klockan sju. Sova. |
+| `54-hej-da` | 5:44.4 | 5:46.5 | 2.1 s (uppskattad) | 0.0 s | Hej då, kaninen. Vi ses! |
 
 Rad 49 till 53 (dagsarket, sju rader) har två meningar var. Bilden gissar när den andra meningens ord sägs ur andelen tecken, så lyssna där (se *Lyssna extra på*).
 

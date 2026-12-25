@@ -9,7 +9,7 @@ x08  [warm] Aber es kann nur tuten.
 x09  [playful] Lieber Malstift, malst du was zum Musikmachen?
 x10  [curious] Was sagst du, liebes Taxi?
 x11  [curious] Da muss ein X drin sein?
-x12  [surprised] Oh! Eine Trommel!
+x12  [surprised] Eine Trommel!
 x13  [playful] Bumm! Das ist eine Trommel!
 x14  [playful] Trommel hat kein X.
 x15  [warm] Tschüss, Trommel!
@@ -18,7 +18,7 @@ x17  [happy] Ein Xylofon!
 x18  [happy] Xylofon hat auch ein X!
 x19  [playful] Pling, plang, plong!
 x20  [happy] Wie schön das klingt!
-x21  [warm] Jetzt räumen wir auf. Malst du was zum Reintun, lieber Malstift?
+x21  [warm] Jetzt räumen wir auf. Wo kommt das Xylofon rein? Malst du uns das, lieber Malstift?
 x22  [happy] Eine Box!
 x23  [happy] Box hat auch ein X!
 x24  [playful] Rein mit dem Xylofon!

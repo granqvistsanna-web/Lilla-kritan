@@ -19,10 +19,18 @@ def slutet():
       klipp=[(0,titta('buss-3',0,2.6,3.7),'klipp'),(a,titta('buss-1',a,3.0,4.0,a+.82,6.6),'klipp'),(a+2.22,lugn(a+2.22),'mjuk'),(h,lugn(h),'klipp'),(c,L.vinka(c+.35),'klipp')],
       glad=[(.4,2.6),(o[0]-.2,o[0]+1.4),(o[3]-.2,o[3]+1.4),(T['tut'],a-.1),(T['brum']-.2,T['brum']+1.4),(h+.3,h+2.),(c+1.25,99)],blink=[3.1,8.9,14.,a+1.1,T['da']+.8,c+.35])
 SKARVAR={'vagen-in-floden':vagen_in,'fika-floden':fikan,'slut-floden':slutet}
+def kapa_med_plattan(n):
+    """kameran ur tabellen, men kapningarna i samma ruta som i plattan: en tid mitt på rutgränsen (19,40 s) blir en ruta senare där, och då bytte nallen läge en ruta för tidigt (0:44, 25/12)"""
+    k=np.loadtxt(f'plattor/kamera-{DJUR[n]}.txt'); c=cv2.VideoCapture(f'plattor/flod-{n}-utan-nalle.mp4'); z=k[:,3]
+    def ruta(j): c.set(cv2.CAP_PROP_POS_FRAMES,j); return cv2.resize(c.read()[1],(320,180),interpolation=cv2.INTER_AREA).astype(int)
+    for j in [j for j in range(1,len(z)-1) if not .8<z[j]/z[j-1]<1.25]:
+        x,y,w=(ruta(i) for i in (j-1,j,j+1))
+        if abs(y-x).mean()<.3*abs(w-y).mean(): k[j]=k[j-1]; print(n,'kapningen flyttad från ruta',j,'till',j+1,file=sys.stderr)
+    return lambda t:L.rad(k,t)
 def delen(n):
     if n in SKARVAR: return SKARVAR[n]()
     T=tid(n); a,b,h,v,f=T['k2'],T['k3'],T['handl'],vand(T),tid(FORE[n]) if n in FORE else None; u=v-1.3
-    d=dict(film='flod-'+n,kam=DJUR[n],undan=780,
+    d=dict(film='flod-'+n,kam=kapa_med_plattan(n),undan=780,
       klipp=[(0,bortat(vand(f)-f['slut'] if f else -2.3),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,u-1.45,4.9),'klipp'),(u,lugn(u),'mjuk'),(v,bortat(v),'mjuk')],
       nara=(a,b),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[7.4,9.4,h+.2,b-.9,u+.3])
     if n=='strutsen':        # skakar också: Flow-klippet gungar i dubbel takt och hela nallen dallrar lite

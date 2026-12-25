@@ -32,7 +32,13 @@ const GOLVKANT: f64 = 800.;
 const ES: f64 = 0.85;                     // älgen: riggpx → bild
 const VS: f64 = 0.74;                     // väskan från sidan
 const V_FOT: f64 = 712.;                  // hjulens underkant i väskans bild
-const SKARV: f64 = 473.;                  // skarven mellan lock och låda
+const SKARV: f64 = 473.;                  // skarven mellan lock och låda (den stängda väskan)
+// den öppna väskan, sedd lite uppifrån (bygg-media.py vaska_oppen): [x, y, b, h] i väskans bild
+const O_LOCK: [f64; 4] = [62.85, 44.31, 875.32, 397.22];
+const O_LADA: [f64; 4] = [0., 427.61, 1000., 294.18];
+const O_FRAM: [f64; 4] = [0., 536.32, 1000., 185.47];
+const GANGJARN: f64 = 429.;               // där locket sitter fast i lådans bakkant
+const LAPP: f64 = 541.;                   // öppningens framkant: det som ligger i väskan ritas bakom framväggen nedanför den
 const VX: f64 = 520.;                     // väskans mitt, hemma
 const V_MARK: f64 = MARK - 14.;           // väskan står lite längre in än älgen, som springer framför den
 const US: f64 = 0.95;                     // väskan uppifrån
@@ -42,8 +48,8 @@ const HEMMA: f64 = 1250.;                 // där älgen står
 const UTE_H: f64 = 2330.;                 // utanför bild till höger och vänster
 const UTE_V: f64 = -400.;
 // picknicken: bilden är lite vidare (0,9), så att älgen får plats sittande på bänken
-const UTE_KAM: [f64; 3] = [960., 480., 0.9];
-const VASKA_BORTA: f64 = 210.;
+const UTE_KAM: [f64; 3] = [900., 480., 0.9];      // lite åt vänster: hela den öppna väskan ryms i bild
+const VASKA_BORTA: f64 = 240.;
 const ALG_BORTA: f64 = 780.;
 const BANK: [f64; 2] = [1200., 625.];     // bänkens bild
 const BS: f64 = 0.75;
@@ -52,6 +58,16 @@ const SITS: f64 = 345.;                   // sitsens ovankant i bänkens bild
 const ALG_BANK: f64 = 1660.;              // där älgen sitter
 const PA_BANK: [f64; 3] = [1050., 1195., 1340.];   // bananen, blåbären och boken på bänken
 const BULL_HAND: [f64; 2] = [1590., 556.];         // bullens mitt i den sittande älgens hand (mätt, mat-hand.py)
+// eken är stor (Sanna 2026-12-25: "bigger tree"): kronan går ur bild upptill och älgen kommer fram under den. Stammen står i luckan
+// mellan väskan och bänken, så att den syns när älgen har satt sig. Bänken ritas i det öppna till höger, med bara himmel bakom
+const EK: [f64; 2] = [1400., 1529.];               // ekens bild
+const EK_X: f64 = 550.;
+const EK_B: f64 = 1000.;
+const SKUGGFARG: &str = "#1F5F54";                  // skuggornas färg: väskans teal, mörk
+// arket: bokstavskortet är ett ark papper som dras ner över bilden och upp igen (Sanna 2026-12-25: "improve transition")
+const ARK_NER: f64 = 0.55;                         // s före kortets slag då arket börjar komma
+const ARK_UPP: f64 = 0.75;                         // s in i nästa slag då det är borta
+const ARK_NERE: f64 = 1140.;                       // arkets underkant när det täcker bilden (utanför bild, så att kanten bara syns i rörelsen)
 
 /// det älgen hämtar: bilden, dess mått, ordet, i handen (SakTal), vinkeln i handen, sidan älgen springer ut åt,
 /// och sakens mitt i bild när den hålls upp (armen 52°) och när handen släpper den i kastet. De två sista är mätta med mat-hand.py
@@ -89,8 +105,8 @@ const fn slag(id: &'static str, vy: Vy, d: f64, text: &'static [(f64, &'static s
 const SLAG: &[Slag] = &[
     // öppningen
     slag("a1", Sidan, 5.2, &[(3.0, "Hej älgen!")]),
-    slag("a2", Sidan, 5.0, &[(0.4, "Älgen ska på picknick!"), (3.0, "Väskan är tom.")]),
-    slag("a3", Kort, 9.4, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven B!")]),
+    slag("a2", Sidan, 5.4, &[(0.4, "Älgen ska på picknick!"), (3.0, "Väskan är tom.")]),
+    slag("a3", Kort, 8.6, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven B!")]),
     slag("a4", Sidan, 5.4, &[(0.5, "Bara saker på B får följa med.")]),
     // 1 bananen: älgen letar på båda sidor och springer tvärs över bilden
     slag("1a", Sidan, 2.3, &[]),
@@ -158,7 +174,7 @@ const SLAG: &[Slag] = &[
     slag("g7", Sidan, 2.0, &[(0.2, "Och en bulle!")]),
     slag("g8", Sidan, 5.0, &[(3.3, "Mums!")]),     // här klipps filmen i en mix (efter Mums)
     // B:et i helbild och hej då
-    slag("h1", Kort, 11.6, &[(0.5, "Bokstaven B."), (2.2, "Banan."), (3.4, "Bulle."), (4.6, "Blåbär."), (5.8, "Bok."), (7.0, "Bänk."), (8.6, "Alla börjar på B!")]),
+    slag("h1", Kort, 11.0, &[(0.5, "Bokstaven B."), (2.2, "Banan."), (3.4, "Bulle."), (4.6, "Blåbär."), (5.8, "Bok."), (7.0, "Bänk."), (8.6, "Alla börjar på B!")]),
     slag("h2", Sidan, 6.2, &[(0.5, "Hej då, älgen!"), (2.8, "Hej då, B!")]),
 ];
 static START: LazyLock<Vec<f64>> = LazyLock::new(|| SLAG.iter().scan(0., |t, s| { let a = *t; *t += s.d; Some(a) }).collect());
@@ -221,7 +237,8 @@ fn kamera(t: f64) -> [f64; 3] {
             _ => [960., 540., 1.],
         };
     }
-    match sl.id { "g8" => [ALG_BANK - 40., 330., 1.6], _ if sl.vy == Sidan && ute(t) => UTE_KAM, _ => [960., 540., 1.] }
+    match sl.id { "g8" => [ALG_BANK + 5., 330., 1.6],      // ekens krona slutar strax utanför bildens vänsterkant
+         _ if sl.vy == Sidan && ute(t) => UTE_KAM, _ => [960., 540., 1.] }
 }
 fn kam_m(t: f64) -> [f64; 6] { let [x, y, z] = kamera(t); [z, 0., 0., z, 960. - z * x, 540. - z * y] }
 
@@ -379,11 +396,12 @@ fn algen(t: f64) -> Option<Alg> {
     let p = Pose { bas: liv(&f, &p.bas, t), ..p };
     Some((x, (f, p), sak))
 }
-/// halmhatten: älgens plagg för picknicken. I riggens ruta, följer huvudet (måtten ur stratthatt.json)
+/// halmhatten: älgens plagg för picknicken, klippt ur en Flow-bild av älgen i hatten (bygg-hatt.py), så att den sitter runt huvudet
+/// med hornen genom brättet och en skugga i pannan. I riggens ruta, följer huvudet (rutan är "hatt" i data/matt.json)
 fn rita_algen<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Option<Svgr<'a>> {
     algen(t).map(|(x, (f, p), sak)| {
         let sak = sak.map_or(Sak::Ingen, Sak::Annan);
-        let hatt = ctx.get_image("hatt.png").map(|im| svgr!(<image href={im.href()} x="347.7" y="163.8" width="335" height="175" />)).unwrap_or_else(Svgr::empty);
+        let hatt = ctx.get_image("hatt.png").map(|im| svgr!(<image href={im.href()} x="191.5" y="116.5" width="640" height="291" />)).unwrap_or_else(Svgr::empty);
         svgr!(<g transform={format!("translate({x:.2} {MARK}) translate(-960 -1000)")} filter="url(#boil-a)">
             <g transform={format!("translate(960 1000) scale({ES}) translate(-512 {})", -ella::FOTTER)}>{ella::rita_del(ctx, &f, &p, sak, ella::Del::Allt, hatt)}</g></g>)
     })
@@ -416,16 +434,20 @@ fn b_ror(t: f64) -> [f64; 7] {
     let a3 = t0("a3");
     [svar, hopp, vick, bx, 0.45 * bx.abs(), e(t, a3 + 5.3, a3 + 5.6), mun]
 }
-/// var märket är: [x, y, skala]. None innan kritan har ritat det
+/// arkets underkant i bild (y), eller None när inget ark syns. Kommer uppifrån före kortets slag och dras upp i början av nästa
+fn ark(t: f64) -> Option<f64> {
+    [("a3", "a4"), ("h1", "h2")].into_iter().find_map(|(inn, ut)| { let (a, b) = (t0(inn), t0(ut));
+        (t >= a - ARK_NER && t < b + ARK_UPP).then(|| mix(-60., ARK_NERE, e(t, a - ARK_NER, a) * (1. - e(t, b, b + ARK_UPP)))) })
+}
+/// var märket är: [x, y, skala]. None innan kritan har ritat det. Stort mitt på arket (a3, h1), annars i hörnet;
+/// det flyger i en båge över klippet, medan arket dras upp eller ner bakom det
 fn b_plats(t: f64, svar: f64) -> Option<[f64; 3]> {
-    let (sl, s) = slag_vid(t);
-    match sl.id {
-        "a1" | "a2" => None,
-        "a3" => (s >= 4.5).then(|| { let (k, pop) = (e(s, 7.7, 8.7), e(s, 4.5, 4.75) * (1. + 0.12 * puls(s, 4.6, 5.0)));
-            [mix(KORT_B[0], B_HORN[0], k), mix(KORT_B[1], B_HORN[1], k) - 110. * (PI * k).sin(), mix(KORT_S, 1., k) * pop] }),
-        "h1" => Some([KORT_B[0], KORT_B[1], KORT_S]),
-        _ => Some([B_HORN[0] + 45. * svar, B_HORN[1] + 40. * svar, 1. + 0.45 * svar]),
-    }
+    let (a3, a4, h1, h2) = (t0("a3"), t0("a4"), t0("h1"), t0("h2"));
+    if t < a3 + 4.5 { return None; }
+    let horn = [B_HORN[0] + 45. * svar, B_HORN[1] + 40. * svar, 1. + 0.45 * svar];
+    let k = if t < h1 - 1. { 1. - e(t, a4 - 0.35, a4 + 0.6) } else { e(t, h1 - 0.3, h1 + 0.55) * (1. - e(t, h2 - 0.3, h2 + 0.6)) };
+    let pop = e(t, a3 + 4.5, a3 + 4.75) * (1. + 0.12 * puls(t, a3 + 4.6, a3 + 5.0));
+    Some([mix(horn[0], KORT_B[0], k), mix(horn[1], KORT_B[1], k) - 110. * (PI * k).sin(), mix(horn[2], KORT_S, k) * pop])
 }
 fn b_market<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
     let [svar, hopp, vick, bx, by, ans, mun] = b_ror(t);
@@ -465,7 +487,11 @@ fn ljudlista() -> Vec<serde_json::Value> {
         n += 1; t += 0.2; }
     let at = |id: &str, s: f64| t0(id) + s;
     // öppningen: locket, kritan ritar B:et, märket flyger till hörnet
-    l.extend([fx("lampa-klick-1", at("a2", 2.1), 0.8), fx("ding-1", at("a3", 4.6), 0.6), fx("pop-1", at("a3", 4.55), 0.5), fx("swoosh-1", at("a3", 7.7), 0.4)]);
+    l.extend([fx("lampa-klick-1", at("a2", 2.1), 0.8), fx("ding-1", at("a3", 4.6), 0.6), fx("pop-1", at("a3", 4.55), 0.5), fx("swoosh-1", at("a4", -0.3), 0.4)]);
+    // arket: ner före bokstavskortet, upp efter det
+    l.extend([fx("swoosh-4", at("a3", -ARK_NER), 0.3), fx("swoosh-4", at("h1", -ARK_NER), 0.3), fx("swoosh-1", at("h2", -0.25), 0.35)]);
+    // ute: fågelkvitter från att älgen kommer fram
+    l.push(json!({ "fil": "assets/ljud/effekter/fagelkvitter/fagelkvitter-2.m4a", "t": at("g1", 0.), "vol": 0.16, "langd": *LANGD - t0("g1"), "loop": true, "fadeIn": 1.5, "fade": 2.0 }));
     l.push(json!({ "fil": "assets/ljud/effekter/krita-ritar/krita-ritar-1.m4a", "t": at("a3", 0.9), "vol": 0.7, "langd": 2.9 }));
     for &(tt, n, _) in TONER.iter() { l.push(json!({ "fil": format!("assets/ljud/roster/alfabet/abc-b-recept-3/b-ljud-{n}.m4a"), "t": tt, "vol": 1.6 })); }
     // letandet utanför bild
@@ -529,7 +555,7 @@ fn bild<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, [w, h]: [f64; 2], x: f64, 
     svgr!(<g transform={format!("translate({x:.2} {y:.2}) rotate({v:.2}) scale({:.4} {:.4}) translate({:.2} {:.2})", k * sx, k * sy, -w / 2., -h / 2.)} opacity={op}><image href={im.href()} width={w} height={h} /></g>)
 }
 fn sakbild<'a>(ctx: &FFramesContext<'a, '_>, tg: &Ting, x: f64, y: f64, b: f64, v: f64, sk: [f64; 2]) -> Svgr<'a> { bild(ctx, &format!("{}.png", tg.bild), tg.wh, x, y, b, v, sk, 1.) }
-fn skugga<'a>(x: f64, y: f64, rx: f64, ry: f64, op: f64) -> Svgr<'a> { svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#1F5F54" opacity={op} />) }
+fn skugga<'a>(x: f64, y: f64, rx: f64, ry: f64, op: f64) -> Svgr<'a> { svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={SKUGGFARG} opacity={op} />) }
 /// ordet under saken: första bokstaven i B:ets färg
 fn ordet<'a>(ord: &'static str, x: f64, y: f64, k: f64) -> Svgr<'a> {
     if k <= 0. { return Svgr::empty(); }
@@ -539,19 +565,27 @@ fn ordet<'a>(ord: &'static str, x: f64, y: f64, k: f64) -> Svgr<'a> {
         <text x={x} y={y} text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="60" fill={BRUN}><tspan fill={BLA}>{forsta}</tspan>{resten}</text>
     </g>)
 }
-/// väskan från sidan, i delar: (bakom det som ligger i den, framför). Locket fälls kring skarven
+/// väskan från sidan, i delar: (bakom det som ligger i den, framför). Stängd är den två bilder (lådan och locket utifrån).
+/// Öppen är den tre: locket med fodret, lådan där man ser ner i öppningen, och framväggen som det som läggs i hamnar bakom.
+/// Locket trycks ihop mot gångjärnet och fälls upp på andra sidan; lådan byts mjukt medan locket är som smalast
 fn vaskan<'a>(ctx: &FFramesContext<'a, '_>, x: f64, skak: f64, lyft: f64, k: f64, glip: f64) -> (Svgr<'a>, Svgr<'a>) {
     let tr = format!("translate({:.2} {:.2}) rotate({skak:.2} 500 {V_FOT}) scale({VS})", x - 500. * VS, V_MARK - V_FOT * VS - lyft);
-    let del = |namn: &str, sy: f64| ctx.get_image(namn).map(|im| svgr!(<g transform={format!("translate(0 {SKARV}) scale(1 {sy:.4}) translate(0 {})", -SKARV)}><image href={im.href()} width="1000" height="722" /></g>));
-    let lock_in = (k > 0.5).then(|| del("vaska-lock-in.png", mjuk((k - 0.5) * 2.).max(0.12))).flatten();
+    let kring = |y: f64, sy: f64, b: Svgr<'a>| svgr!(<g transform={format!("translate(0 {y}) scale(1 {sy:.4}) translate(0 {})", -y)}>{b}</g>);
+    let stangd = |namn: &str| ctx.get_image(namn).map(|im| svgr!(<image href={im.href()} width="1000" height="722" />));
+    let oppen = |namn: &str, r: [f64; 4]| ctx.get_image(namn).map(|im| svgr!(<image href={im.href()} x={r[0]} y={r[1]} width={r[2]} height={r[3]} />));
+    let ny = e(k, 0.25, 0.5);                 // hur mycket av den öppna lådan som syns
+    let lock_in = (k > 0.5).then(|| oppen("vaska-oppen-lock.png", O_LOCK)).flatten().map(|l| kring(GANGJARN, mjuk((k - 0.5) * 2.).max(0.12), l));
     // glipan: locket vrids upp kring bakkanten, i glipan syns fodret och bananen
     let v = 5.5 * glip;
-    let lock_ut = (k <= 0.5).then(|| del("vaska-lock-ut.png", (1. - mjuk(k * 2.)).max(0.12))).flatten().map(|l| svgr!(<g transform={format!("rotate({:.2} 70 {SKARV})", -v)}>{l}</g>));
+    let lock_ut = (k <= 0.5).then(|| stangd("vaska-lock-ut.png")).flatten().map(|l| svgr!(<g transform={format!("translate(0 {:.1}) rotate({:.2} 70 {SKARV})", (GANGJARN - SKARV) * ny, -v)}>{kring(SKARV, (1. - mjuk(k * 2.)).max(0.12), l)}</g>));
     let i_glipan = (glip > 0.).then(|| svgr!(<g>
         <path d={format!("M70 {SKARV} L935 {} L935 {:.1}Z", SKARV + 6., SKARV - 865. * v.to_radians().tan())} fill="#E2CDA2" />
         <clipPath id="glipa"><path d={format!("M70 {SKARV} L1200 {} L1200 {:.1}Z", SKARV + 8., SKARV - 1130. * v.to_radians().tan())} /></clipPath>
         <g clip-path="url(#glipa)">{bild(ctx, "banan.png", [420., 389.], 850., SKARV - 20. - 40. * glip, 300., -24., [1., 1.], 1.)}</g></g>));
-    (svgr!(<g>{skugga(x + 10., V_MARK + 4., 500. * VS * 0.9, 12., 0.13)}<g transform={tr.clone()}>{lock_in}{i_glipan}</g></g>), svgr!(<g transform={tr}>{del("vaska-bas.png", 1.)}{lock_ut}</g>))
+    let lada = (ny > 0.).then(|| oppen("vaska-oppen-lada.png", O_LADA)).flatten();
+    let (bak, fram) = if ny < 1. { (None, svgr!(<g>{stangd("vaska-bas.png")}<g opacity={ny}>{lada}</g></g>)) }
+        else { (lada, svgr!(<g>{oppen("vaska-oppen-fram.png", O_FRAM)}</g>)) };
+    (svgr!(<g>{skugga(x + 10., V_MARK + 4., 500. * VS * 0.9, 12., 0.13)}<g transform={tr.clone()}>{lock_in}{i_glipan}{bak}</g></g>), svgr!(<g transform={tr}>{fram}{lock_ut}</g>))
 }
 /// blåbäret som rullar iväg i slinga 4: [x, y, vinkel]. Det ploppar loss när älgen bromsar, far i en hög båge över hornen,
 /// studsar och rullar åt höger, och hoppar sedan tillbaka över hornen till de andra
@@ -611,7 +645,7 @@ fn hemma<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
             (b'g', 3) => { let u = (s - SLAPP3 + 1e-6) / 1.1;
                 if (0. ..1.).contains(&u) { fram.push(sakbild(ctx, tg, mix(tg.slapp[0], 2500., u), mix(tg.slapp[1], 600., u) - 4. * 820. * u * (1. - u), b, tg.v + 220. * u, [1., 1.])); } }      // högt över hornen
             (b'g', _) => { let u = (s - SLAPP + 1e-6) / FLYG;
-                if (0. ..1.).contains(&u) { let sak = sakbild(ctx, tg, mix(tg.slapp[0], VX + 30., u), mix(tg.slapp[1], V_MARK - (V_FOT - SKARV) * VS + 45., u) - 4. * 210. * u * (1. - u), b, tg.v - 170. * u, [1., 1.]);
+                if (0. ..1.).contains(&u) { let sak = sakbild(ctx, tg, mix(tg.slapp[0], VX + 30., u), mix(tg.slapp[1], V_MARK - (V_FOT - LAPP) * VS + 45., u) - 4. * 210. * u * (1. - u), b, tg.v - 170. * u, [1., 1.]);
                     if u < 0.5 { fram.push(sak); } else { i_vaskan = sak; } } }
             // det som flyger förbi på smällarna: en blå strumpa från höger (1), en rosa som hoppar upp till vänster (1), en rosa från höger (3)
             (b'b', 1) | (b'b', 3) => {
@@ -638,7 +672,8 @@ fn hemma<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
     if let Some([x, y, v]) = baret(t) { fram.push(skugga(x, MARK + 2., 40., 8., 0.12 * kl(0., 1., 1. - (MARK - 50. - y) / 300.))); fram.push(bild(ctx, "bar.png", [222., 222.], x, y, 104., v, [1., 1.], 1.)); }
     svgr!(<g>
         {vaska_bak}
-        {i_vaskan}
+        <clipPath id="ivaskan"><rect x="-3000" y="-3000" width="9000" height={3000. + V_MARK - (V_FOT - 668.) * VS} /></clipPath>
+        <g clip-path="url(#ivaskan)">{i_vaskan}</g>
         {vaska_fram}
         {klump}
         {rita_algen(ctx, t)}
@@ -646,9 +681,28 @@ fn hemma<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
     </g>)
 }
 
-/// picknicken, från sidan: eken, tuvorna och blommorna, bänken när kritan har ritat den, väskan, sakerna som hoppar upp på bänken, älgen
+/// picknickens bakgrund, fast i världen: himlen (lite blåare uppåt), kullar långt bort till vänster och höger (inte bakom bänken,
+/// där kritan ritar) och två moln som glider sakta åt höger, utanför hornen
+fn ute_bak<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
+    let dt = t - t0("g1");
+    let moln = |namn: &str, wh: [f64; 2], x: f64, y: f64| bild(ctx, namn, wh, x, y, wh[0], 0., [1., 1.], 0.95);
+    svgr!(<g>
+        <rect x="-2000" y="-2000" width="6000" height="1800" fill="#BEE3EE" />
+        <rect x="-2000" y="-201" width="6000" height={GOLVKANT + 201.} fill="url(#himmel)" />
+        {(slag_vid(t).0.id != "g8").then(|| svgr!(<g>
+            {moln("moln-liten.png", [300., 174.], 1240. + dt, 110. + 5. * (0.4 * t).sin())}
+            {moln("moln-mellan.png", [420., 239.], 1960. + 1.5 * dt, -45. + 4. * (0.33 * t + 2.).sin())}</g>))}      // i luckan mellan kronan och hornen, och uppe i hörnet. Inte i närbilden: där hamnar de bakom B:et och i bildkanten
+        <path d={format!("M-400 {g} V742 C-150 688 150 664 420 678 C700 692 860 760 1050 {g}Z M1830 {g} C1940 752 2090 716 2400 704 V{g}Z", g = GOLVKANT)} fill="#C6E6D3" />
+        <rect x="-2000" y={GOLVKANT} width="6000" height="3000" fill={GRAS} />
+        <path d={format!("M-2000 {GOLVKANT} H4000")} stroke={GRASKANT} stroke-width="7" stroke-linecap="round" />
+    </g>)
+}
+/// picknicken, från sidan: eken, blommorna, bänken när kritan har ritat den, väskan, sakerna som hoppar upp på bänken, älgen,
+/// och tuvor närmast oss i bildens nederkant
 fn picknick<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
     let pa = |namn: &str, wh: [f64; 2], x: f64, fot: f64, b: f64| bild(ctx, namn, wh, x, fot - b * wh[1] / wh[0] / 2., b, 0., [1., 1.], 1.);
+    // det som växer vajar lite kring foten: v grader, f Hz
+    let vajar = |b: Svgr<'a>, x: f64, fot: f64, v: f64, f: f64, fas: f64| svgr!(<g transform={format!("rotate({:.3} {x} {fot})", v * (2. * PI * f * t + fas).sin())}>{b}</g>);
     let g1 = t - t0("g1");
     let rull = 3. * (2. * PI * 2.4 * t).sin().abs() * stund(g1, -1., 3.0, 0.3);
     let (vx, k) = (vaska_x(t), lock(t));
@@ -660,7 +714,7 @@ fn picknick<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
         let a = t - pa_bank(n); if a < 0. { continue; }
         let u = kl(0., 1., a / 0.9); let b = 165.; let h = b * tg.wh[1] / tg.wh[0];
         let mal = [PA_BANK[n], sits_y - h / 2. + 8.];
-        let (x, y) = (mix(vx, mal[0], u), mix(MARK - 170., mal[1], u) - 4. * 330. * u * (1. - u));      // rakt upp ur väskan, högt över lockets kant
+        let (x, y) = (mix(vx, mal[0], u), mix(MARK - 105., mal[1], u) - 4. * 330. * u * (1. - u));      // rakt upp ur väskan, högt över lockets kant
         let duns = puls(a, 0.9, 1.2);
         let sak = sakbild(ctx, tg, x, y, b, 0., [(0.85 + 0.15 * u) * (1. + 0.08 * duns), (0.85 + 0.15 * u) * (1. - 0.1 * duns)]);
         if u < 0.3 { i_vaskan.push(sak); } else { saker.push(sak); }
@@ -668,20 +722,25 @@ fn picknick<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
     // bullen: ur väskan i en båge till älgens hand
     let a = (t - t0("g7") - 0.3) / 0.9;
     if (0. ..1.).contains(&a) { let b = BULLE.w * BULLE.skala * ES;
-        let sak = sakbild(ctx, &TING[1], mix(vx, BULL_HAND[0], a), mix(MARK - 170., BULL_HAND[1], a) - 4. * 330. * a * (1. - a), b, 0., [0.9 + 0.1 * a; 2]);
+        let sak = sakbild(ctx, &TING[1], mix(vx, BULL_HAND[0], a), mix(MARK - 105., BULL_HAND[1], a) - 4. * 330. * a * (1. - a), b, 0., [0.9 + 0.1 * a; 2]);
         if a < 0.2 { i_vaskan.push(sak); } else { fram.push(sak); } }
     let bank = (t >= t0("g4") + 0.8).then(|| svgr!(<g>{skugga(BX, MARK + 5., BANK[0] * BS * 0.46, 11., 0.12)}{pa("bank.png", BANK, BX, MARK, BANK[0] * BS)}</g>));
     svgr!(<g>
-        {pa("ek.png", [700., 761.], 640., GOLVKANT + 30., 640.)}
-        {pa("blom-bla.png", [290., 325.], 860., GOLVKANT + 22., 150.)}
-        {pa("blom-rosa.png", [420., 229.], 1960., GOLVKANT + 26., 250.)}
+        {skugga(EK_X + 20., GOLVKANT + 36., EK_B * 0.43, 30., 0.10)}
+        {vajar(pa("ek.png", EK, EK_X, GOLVKANT + 30., EK_B), EK_X, GOLVKANT + 30., 0.45, 0.11, 0.)}
+        {vajar(pa("blom-bla.png", [290., 325.], 900., GOLVKANT + 22., 150.), 900., GOLVKANT + 22., 1.3, 0.21, 1.)}
+        {vajar(pa("blom-rosa.png", [420., 229.], 1965., GOLVKANT + 26., 250.), 1965., GOLVKANT + 26., 1.1, 0.19, 2.)}
         {bank}
         {vaska_bak}
-        {i_vaskan}
+        <clipPath id="ivaskan"><rect x="-3000" y="-3000" width="9000" height={3000. + V_MARK - (V_FOT - 668.) * VS} /></clipPath>
+        <g clip-path="url(#ivaskan)">{i_vaskan}</g>
         {vaska_fram}
         {saker}
         {rita_algen(ctx, t)}
         {fram}
+        {vajar(pa("tuva-bred.png", [460., 270.], 130., 1112., 460.), 130., 1112., 1.0, 0.17, 3.)}
+        {vajar(pa("blom-gul.png", [330., 295.], 2010., 1104., 230.), 2010., 1104., 1.2, 0.2, 4.)}
+        {vajar(pa("tuva-klover.png", [300., 302.], 1900., 1110., 250.), 1900., 1110., 0.9, 0.15, 5.)}
     </g>)
 }
 
@@ -700,6 +759,37 @@ fn kortet<'a>(ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
         lager.push(ordet(ord, x, y + dy, e(a, 0.3, 0.6)));
     }
     svgr!(<g>{lager}</g>)
+}
+
+/// krit-gnistor, i skärmens mått: när saken visas i närbild, när B:et säger ja och när saken landar i sitt fack
+fn gnistor<'a>(t: f64) -> Svgr<'a> {
+    let (sl, s) = slag_vid(t);
+    let Some((i, steg)) = slinga(sl.id) else { return Svgr::empty() };
+    match steg {
+        b'd' => { let [x, y, z] = kamera(t); let h = TING[i - 1].hand;
+            kritan_ritar::gnistor(900. + z * (h[0] - x), 540. + z * (h[1] - y) - 30., 310., s - 0.35, 3, 40.) }
+        b'e' if i != 3 => kritan_ritar::gnistor(B_HORN[0] + 45., B_HORN[1] + 40., 190., s - ja_s(i) - 0.05, 3, 30.),
+        b'h' => { let k = PACKAS.iter().position(|&p| p == i).unwrap();
+            kritan_ritar::gnistor(U0[0] + FACK[k][0] * US, U0[1] + FACK[k][1] * US - 34., 185., t - landar(i) - 0.05, 3, 30.) }
+        _ => Svgr::empty(),
+    }
+}
+
+/// väggens tapet: svaga ljusa prickar i förband (Sanna 2026-12-25: "slight pattern bg to scene"). Fast i världen, så att den ligger still
+/// i närbilderna. m är kamerans matris; bara prickarna som syns ritas, i en enda path, och bara på väggen (ovanför golvlinjen)
+fn tapet<'a>(m: [f64; 6]) -> Svgr<'a> {
+    const DX: f64 = 132.; const DY: f64 = 88.; const R: f64 = 9.; const Y0: f64 = GOLVKANT - 64.;
+    let z = m[0];
+    let (x0, x1, y0, y1) = (-m[4] / z, (1920. - m[4]) / z, -m[5] / z, (1080. - m[5]) / z);
+    let j0 = (((Y0 - y1 - R) / DY).ceil() as i64).max(0);
+    let mut d = String::new();
+    for j in j0..=((Y0 - y0 + R) / DY).floor() as i64 {
+        let (y, dx) = (Y0 - j as f64 * DY, if j.rem_euclid(2) == 1 { DX / 2. } else { 0. });
+        for i in ((x0 - R - dx) / DX).ceil() as i64..=((x1 + R - dx) / DX).floor() as i64 {
+            d += &format!("M{:.1} {y:.1}a{R} {R} 0 1 0 {} 0a{R} {R} 0 1 0 {} 0", i as f64 * DX + dx - R, 2. * R, -2. * R);
+        }
+    }
+    svgr!(<path d={d} fill="#FFFFFF" opacity="0.42" />)
 }
 
 /// textremsan: Malins replik, tills rösten är inspelad
@@ -728,25 +818,40 @@ impl Video for Filmen {
         let (sl, _) = slag_vid(t);
         let m = kam_m(t);
         let kam = format!("matrix({} 0 0 {} {:.2} {:.2})", m[0], m[3], m[4], m[5]);
-        let varlden = match sl.vy { Uppifran => uppifran(ctx, t), Kort => kortet(ctx, t), Sidan if ute(t) => picknick(ctx, t), Sidan => hemma(ctx, t) };
-        // botten: rummet (vägg och ljusare golv) eller picknicken (himmel och gräs), fast i världen. Uppifrån bara golvet, i helbilden bara väggen
-        let (ovan, under, kant) = if ute(t) { (VAGG, GRAS, GRASKANT) } else { (VAGG, GOLV, LIST) };
+        // bokstavskortet (a3, h1) ligger på arket, som också syns över slagen före och efter medan det dras ner och upp
+        let varlden = match sl.vy { Uppifran => uppifran(ctx, t), Kort => Svgr::empty(), Sidan if ute(t) => picknick(ctx, t), Sidan => hemma(ctx, t) };
+        // botten: rummet (vägg och ljusare golv) eller picknicken (himmel, kullar och gräs), fast i världen. Uppifrån bara golvet
         let botten = match sl.vy { Uppifran => svgr!(<rect width="1920" height="1080" fill={GOLV} />), Kort => svgr!(<rect width="1920" height="1080" fill={VAGG} />),
+            Sidan if ute(t) => svgr!(<g transform={kam.clone()}>{ute_bak(ctx, t)}</g>),
             Sidan => svgr!(<g transform={kam.clone()}>
-                <rect x="-2000" y="-2000" width="6000" height={2000. + GOLVKANT} fill={ovan} /><rect x="-2000" y={GOLVKANT} width="6000" height="3000" fill={under} />
-                <path d={format!("M-2000 {GOLVKANT} H4000")} stroke={kant} stroke-width="7" stroke-linecap="round" /></g>) };
+                <rect x="-2000" y="-2000" width="6000" height={2000. + GOLVKANT} fill={VAGG} />{tapet(m)}<rect x="-2000" y={GOLVKANT} width="6000" height="3000" fill={GOLV} />
+                <path d={format!("M-2000 {GOLVKANT} H4000")} stroke={LIST} stroke-width="7" stroke-linecap="round" /></g>) };
+        let textur = |y: f64| ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} y={y} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />));
+        // arket i tre lager: skuggan under kanten och papperet, dess textur (ytterst i bilden, som bottnens, så att den blandas likadant),
+        // och den vita kanten med det som ligger på kortet
+        let ark_y = ark(t);
+        let vag = |y: f64| format!("M-20 {y:.2} q245 -10 490 0 t490 0 t490 0 t490 0");      // underkanten: lätt vågig, som klippt för hand
+        let ark_bak = ark_y.map(|y| svgr!(<g><rect y={y} width="1920" height="54" fill="url(#arkskugga)" /><rect y="-200" width="1920" height={y + 200.} fill={VAGG} /></g>));
+        let ark_textur = ark_y.and_then(|y| textur(y - 1920.));
+        let ark_fram = ark_y.map(|y| svgr!(<g><path d={vag(y - 3.)} fill="none" stroke={VAGG} stroke-width="16" /><path d={vag(y + 1.)} fill="none" stroke="#FFFFFF" stroke-width="10" /><g transform={format!("translate(0 {:.2})", y - ARK_NERE)}>{kortet(ctx, t)}</g></g>));
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
             <defs>
                 <filter id="boil-a" filterUnits="userSpaceOnUse" x="-600" y="-300" width="3200" height="1700">
                     <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={(t * 6.).floor() % 50. + 1.} />
                     <feDisplacementMap in="SourceGraphic" scale={2.5 / m[0]} />
                 </filter>
+                <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BEE3EE" /><stop offset="100%" stop-color="#E4F5EE" /></linearGradient>
+                <linearGradient id="arkskugga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color={SKUGGFARG} stop-opacity="0.24" /><stop offset="100%" stop-color={SKUGGFARG} stop-opacity="0" /></linearGradient>
+                <radialGradient id="vinjett" cx="50%" cy="45%" r="70.7%"><stop offset="55%" stop-color={SKUGGFARG} stop-opacity="0" /><stop offset="100%" stop-color={SKUGGFARG} stop-opacity="0.12" /></radialGradient>
             </defs>
             {botten}
-            {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
+            {textur(0.)}
             <g transform={kam}>{varlden}</g>
+            {ark_bak}{ark_textur}{ark_fram}
             {b_market(ctx, t)}
             {self.kritan.rita(ctx, t)}
+            {gnistor(t)}
+            <rect width="1920" height="1080" fill="url(#vinjett)" />
             {remsa(t)}
         </svg>)
     }

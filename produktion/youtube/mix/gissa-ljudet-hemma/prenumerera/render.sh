@@ -26,7 +26,7 @@ byt('src/kort.rs',
      '<clipPath id="papperet"><path d={format!("M-50 -50H1970V1130H-50Z {ring}")} clip-rule="evenodd" /></clipPath><image href={papper} x="0" y="0" width="1920" height="1080" clip-path="url(#papperet)" />', 1),
     ('stroke="#fff8e0" stroke-width={f1((r / 4.).min(14.))} stroke-linejoin="round" filter="url(#boil-svep)"', 'stroke={FARG} stroke-width={f1((r / 4.).min(18.))} stroke-linejoin="round" filter="url(#krita)"', 1))
 PY
-cd "$K"; export PATH="$HOME/.cargo/bin:$PATH" CARGO_TARGET_DIR="$ROT/target-rust"
+cd "$K"; export PATH="$HOME/.cargo/bin:$PATH" CARGO_TARGET_DIR="$ROT/target-rust" KNAPPKANT=bred   # den ljusa kanten runt knappen, som kortet hade när mixen gjordes
 if [ -n "$PROV" ]; then KORT=sv cargo run --release --offline -- frame 0s,0.25s,0.5s,3.5s,4.8s,5.6s,6s,6.5s -o "$PROV"; exit; fi
 for S in sv en; do X=; [ $S = sv ] || X=-$S
   KORT=$S bash "$ROT/verktyg/rendera-plats.sh" cargo run --release --offline -- render -o "$HAR/prenumerera$X.mp4"

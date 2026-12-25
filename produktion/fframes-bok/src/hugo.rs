@@ -5,7 +5,7 @@
 //! armen ligger framför kroppen) och gången (gang, sving) med bakre armen framför kroppen.
 //! Det som aldrig syns i bokavsnitten är utelämnat: skuggan (figurKort döljer den), tandmunnen (tand, tunga, glimt, munkant:
 //! uttrycken gapar och flinar), tungan och tårarna (kansloRita), ligga/golv (kroppRita), sakerna (sakRita) och kläderna i motorn.
-//! `rita_med` ritar däremot delarna ur v2/delar.rs (tandmunnen, tungan och tårarna, ligga/golv, saker i handen).
+//! `rita_med` ritar däremot delarna ur v2/delar.rs (tandmunnen, tandborsten, tungan och tårarna, ligga/golv, saker i handen).
 //! Avsnittets egna saker läggs in genom `Tillagg`: Plats::SistIKropp är JS:s G.querySelector('.kropp').insertAdjacentHTML('beforeend', …)
 //! (091:s bygghjälm), Ben och Arm som i disa.rs.
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
@@ -42,6 +42,8 @@ const KIND: &str = "#ec8f96";
 
 // RORELSE.lagga.kropp, HAND och MUNFARG som tal (rita_med)
 const KROPP: [f64; 4] = [510., 520., 288., 314.];
+// BORSTARM (116): kort arm som kattens
+const BORSTE: delar::Borste = delar::Borste { axel: 135., l: 88., lut: -20., langd: 1., bubb_dx: 0. };
 const HAND: delar::Hand = delar::Hand { l: [165., 622.], r: [853., 618.], mun: [512., 458.], kant: 10. };
 const MUNRGB: [f64; 3] = [122., 42., 28.];
 
@@ -106,6 +108,10 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
     // armarna: uttryckets och posens vinkel läggs ihop. 0 bakom kroppen, 1 framför (-fram), 2 bara handen (-klapp).
     // I gången ligger bakre armen framför kroppen och den främre tittar fram, de pendlar i otakt (sving).
     let aa = a * p.bada;   // armSida: riktning() används inte i böckerna
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, 512. + f.le_x * MUNS, [f.mun[0] * MUNS, f.mun[1] * MUNS, f.mun[2], f.mun[3] + MUNY]);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
     let mut arm_tr = [String::new(), String::new()];
     let mut arm2_tr = [String::new(), String::new()];
     let (mut arm_op, mut arm2_op) = ([[0.; 3]; 2], [0.; 2]);
@@ -114,6 +120,8 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
         let vinkel = sg * (f.armar[i] + p.armar[i]);
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y;
         let dx = sg * (if p.klapp != 0. { p.klapp } else { 40. * p.fram[i] });
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if pa && i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {
             let sd = if sida != 0. { sida } else { 1. };
             let bak = (i == 0) == (sd > 0.);
@@ -261,6 +269,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
                 </g>
                 {tillagg(Plats::SistIKropp)}
             </g>
+            {if pa { delar::borste(ctx, &BORSTE, p, grepp, mal) } else { Svgr::empty() }}
             {ben(0, true)}{ben(1, true)}
             {hand_fram}
             {arm(0, "arm-l-fram", &arm_tr[0], arm_op[0][1])}{arm(1, "arm-r-fram", &arm_tr[1], arm_op[1][1])}

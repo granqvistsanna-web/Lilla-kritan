@@ -1,0 +1,19 @@
+jojo-svar            [happy] En jojo!
+jojo-saga            [warm] Jojon åker upp och ner.
+jojo-rad             [warm] Jojo börjar på J!
+katt-rad             [warm] Katt börjar på K!
+lok-rad              [warm] Lök börjar på L!
+jordgloben-blatt     [curious] Något blått.
+jordgloben-gront     [curious] Något grönt.
+en-jordglob          [happy] En jordglob!
+jordglob-j           [warm] Jordglob börjar på J!
+krokodilen-gront     [curious] Något grönt.
+krokodilen-ben       [curious] Korta ben.
+krokodilen-nos       [happy] En lång nos!
+en-krokodil          [happy] En krokodil!
+krokodil-k           [warm] Krokodil börjar på K!
+lejonet-gult         [curious] Något gult.
+lejonet-svans        [curious] En svans.
+lejonet-man          [happy] Så mycket hår!
+ett-lejon            [happy] Ett lejon!
+lejon-l              [warm] Lejon börjar på L!

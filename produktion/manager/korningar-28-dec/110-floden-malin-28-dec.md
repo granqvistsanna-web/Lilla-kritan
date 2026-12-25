@@ -1,0 +1,28 @@
+---
+name: 110-floden-malin-28-dec
+description: One-time run on 28/12: record Malin for 110 Bussen till floden after the ElevenLabs refill, re-time, re-render and put the new preview under Att granska.
+---
+
+Work in /Users/sannagranqvist/Documents/Lilla-kritan (the Lilla Kritan repo; its CLAUDE.md and memory apply). Reply to Sanna in English; files in the repo are in Swedish.
+
+## Task
+Replace the computer placeholder voice in episode 110 **Bussen till floden** (Kritans resa) with Malin's real voice, rebuild the preview and put it under Att granska.
+
+## Background
+The preview `avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4` (4:58, built 2026-12-24) has a placeholder voice (macOS "Alva", `avsnitt/110-bussen-till-floden/skissrost.py`) and estimated line lengths, because the ElevenLabs credits were used up until 2026-12-28 16:07. On 2026-12-24 Sanna approved the credits for this recording ("Record Malin") and chose to wait for the refill ("Wait until 28/12", then "Schedule it"). That yes covers Malin's takes for 110 only: about 64 lines in `rost-1.txt`, `rost-2.txt`, `rost-3-fika.txt`, `rost-4.txt`, `rost-5.txt`. It covers no other credits (no sound effects, no images, no music, no other episode such as 111 skogen).
+
+## Steps
+1. **Check the credits first.** If ElevenLabs still refuses for lack of credits, record nothing, do not top up or use any other paid voice, and stop with a short report saying so.
+2. **Record Malin through the shared queue** (Sanna, 25 Dec: "Yes, use the queue"): run `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor 110` from the repo root, nothing else. It records the five `rost-N` files as whole takes to `produktion/ljud-original/roster/bussen-till-floden/tagning-1.mp3` … `tagning-5.mp3` and skips takes that already exist, so never record 110 with another command first. If it says "kön körs redan i ett annat fönster", wait two minutes and run it again. If a line has been rejected (see Rules), take it out of the `rost-N.txt` file before recording. Then split and check as follows. Settings, for reference and for any retake: ElevenLabs v4 (`eleven_v4`), Malin's voice as in the other Kritans resa episodes (find the voice id and the recording script used for 106/108; key in `~/.zshrc` as `ELEVENLABS_API_KEY`), stability 0.5, one whole take per `rost-N.txt` file with the emotion tags as written, split at the pauses into one file per line named as in the rost files, saved to `assets/ljud/roster/bussen-till-floden/`. Check each line with whisper and listen-by-measurement for clipped starts and ends. The script says to check especially *vass* (must not sound like *vas*), *ö* and *ön*. Re-record a take only if a line is wrong, and keep count of the takes.
+3. **Re-time**: follow the docstring in `avsnitt/110-bussen-till-floden/langder.py`: run it (it writes `produktion/kritans-resa/stopp/src/flod_rader.rs`), rebuild, set `FIKA` in `produktion/kritans-resa/stopp/src/flod.rs` to what the fika scene prints, then render with `produktion/kritans-resa/nalle-flow/rendera-flod.sh` and the ending, build the sound (`AVSNITT=floden python3 ljud/bygg-gard.py ljud/flod-mix.wav ../../../assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9`, with the stops' lines in `ljud/bygg-flod.py`) and assemble with `satt-ihop-flod.sh`. Read `format/kritans-resa.md` for the build path and the rules. Every render and assembly goes through `bash verktyg/rendera-plats.sh <command>`; preview quality only.
+4. **Check**: `bash verktyg/qa-film.sh` on the film; no placeholder voice left anywhere; Malin 0.4–0.8 s after the action; the animal stands still 0.4 s before its name; landscape and bear match across the cuts between the stops (last frame next to first frame); picture and sound the same length; loudness towards −14 LUFS; the three fixes from 24/12 still hold (nothing behind the bear's head after the glide at about 0:20, no animal cut by the frame edge at the arrival, hippo in the water and crocodile on the bank in the group picture).
+5. **Show it**: upload with `python3 verktyg/feedback.py video 110 <film> --not "…"` so the new version is the one under Att granska, and update the status table in `avsnitt/110-bussen-till-floden/manus.md` (gate 4 voice, gate 6 preview with the new length).
+
+## Rules
+- Other sessions may be working in the same checkout: touch only 110's files and the floden files (`stopp/src/flod*.rs`, `slut_floden.rs`, `nalle-flow/*flod*`), make only small additive edits in shared files, and never revert, stash or commit anything. Do not commit or push at all.
+- Never an animal name in anything said; never the bear sound "ja"; the melody is always the savannah one.
+- The two fact lines 06b (*"Strutsen har långa ben. Den springer fort!"*) and 12b (*"Den har två horn, ett stort och ett litet."*) were added by Claude on 24/12 and Sanna had not yet said yes or no to them. Check the status table and the feedback page (`python3 verktyg/feedback.py lista 110`) for her answer and for any other notes on 110 before recording. If she has rejected a line, leave it out. If there is no answer, record them (they are a few seconds) and say in the report that they can be cut.
+- Apply any feedback notes on 110 that are quick picture or sound fixes in the same rebuild; list the ones you leave.
+
+## Report
+End with: the film path and new length, the link https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#110, how many takes were recorded, any line that needed a retake, what you could not verify (you can measure sound but not hear it, so say which lines and animal sounds Sanna should listen to), and that nothing is committed.

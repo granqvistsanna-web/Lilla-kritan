@@ -1,4 +1,10 @@
 {
+"A": {
+"ipa": [
+"aː"
+],
+"ljud": ""
+},
 "Ab": {
 "ipa": [
 "ap"
@@ -152,6 +158,12 @@
 "ˈaʊ̯to"
 ],
 "ljud": "De-Auto.ogg"
+},
+"B": {
+"ipa": [
+"beː"
+],
+"ljud": ""
 },
 "Backe": {
 "ipa": [
@@ -506,6 +518,18 @@
 ],
 "ljud": "De-bürsten.ogg"
 },
+"C": {
+"ipa": [
+"t͡seː"
+],
+"ljud": ""
+},
+"D": {
+"ipa": [
+"deː"
+],
+"ljud": ""
+},
 "Da": {
 "ipa": [
 "daː"
@@ -658,6 +682,12 @@
 ],
 "ljud": "De-dürfen.ogg"
 },
+"E": {
+"ipa": [
+"eː"
+],
+"ljud": ""
+},
 "Eckiges": {
 "ipa": [
 "ˈɛkɪɡəs"
@@ -800,11 +830,23 @@
 ],
 "ljud": "De-Esel.ogg"
 },
+"Eszett": {
+"ipa": [
+"ɛsˈt͡sɛt"
+],
+"ljud": ""
+},
 "Eule": {
 "ipa": [
 "ˈɔɪ̯lə"
 ],
 "ljud": "De-Eule.ogg"
+},
+"F": {
+"ipa": [
+"ɛf"
+],
+"ljud": ""
 },
 "Fahrrad": {
 "ipa": [
@@ -988,6 +1030,12 @@
 "ˈfyːsə"
 ],
 "ljud": "De-Füße.ogg"
+},
+"G": {
+"ipa": [
+"ɡeː"
+],
+"ljud": ""
 },
 "Gabeln": {
 "ipa": [
@@ -1182,6 +1230,12 @@
 },
 "Gäähn": {
 "ipa": [],
+"ljud": ""
+},
+"H": {
+"ipa": [
+"haː"
+],
 "ljud": ""
 },
 "Haha": {
@@ -1493,8 +1547,7 @@
 },
 "I": {
 "ipa": [
-"iː",
-"iːs"
+"iː"
 ],
 "ljud": "De-i.ogg"
 },
@@ -1546,6 +1599,12 @@
 ],
 "ljud": "De-ist.ogg"
 },
+"J": {
+"ipa": [
+"jɔt"
+],
+"ljud": ""
+},
 "Ja": {
 "ipa": [
 "jaː"
@@ -1575,6 +1634,12 @@
 "juˈhuː"
 ],
 "ljud": "De-juhu.ogg"
+},
+"K": {
+"ipa": [
+"kaː"
+],
+"ljud": ""
 },
 "Kacka": {
 "ipa": [],
@@ -1865,6 +1930,12 @@
 ],
 "ljud": "De-Küken.ogg"
 },
+"L": {
+"ipa": [
+"ɛl"
+],
+"ljud": ""
+},
 "Lamm": {
 "ipa": [
 "lam"
@@ -1991,6 +2062,12 @@
 "ˈlœçɐn"
 ],
 "ljud": "De-löchern.ogg"
+},
+"M": {
+"ipa": [
+"ɛm"
+],
+"ljud": ""
 },
 "Machst": {
 "ipa": [
@@ -2189,6 +2266,12 @@
 ],
 "ljud": "De-Mütze.ogg"
 },
+"N": {
+"ipa": [
+"ɛn"
+],
+"ljud": ""
+},
 "Na": {
 "ipa": [
 "na",
@@ -2273,6 +2356,12 @@
 ],
 "ljud": "De-nur fcm.ogg"
 },
+"O": {
+"ipa": [
+"oː"
+],
+"ljud": ""
+},
 "Oben": {
 "ipa": [
 "ˈoːbn̩",
@@ -2304,6 +2393,12 @@
 "oˈjeː"
 ],
 "ljud": "De-oje.ogg"
+},
+"P": {
+"ipa": [
+"peː"
+],
+"ljud": ""
 },
 "Passt": {
 "ipa": [
@@ -2494,6 +2589,18 @@
 ],
 "ljud": "De-Puzzle.ogg"
 },
+"Q": {
+"ipa": [
+"kuː"
+],
+"ljud": ""
+},
+"R": {
+"ipa": [
+"ɛʁ"
+],
+"ljud": ""
+},
 "Rad": {
 "ipa": [
 "ʁaːt"
@@ -2666,6 +2773,12 @@
 "ˈʁʏsl̩"
 ],
 "ljud": "De-Rüssel.ogg"
+},
+"S": {
+"ipa": [
+"ɛs"
+],
+"ljud": ""
 },
 "Sachen": {
 "ipa": [
@@ -3229,6 +3342,12 @@
 ],
 "ljud": "De-super.oga"
 },
+"T": {
+"ipa": [
+"teː"
+],
+"ljud": ""
+},
 "Tada": {
 "ipa": [],
 "ljud": ""
@@ -3392,6 +3511,12 @@
 ],
 "ljud": "De-Tüte.ogg"
 },
+"U": {
+"ipa": [
+"uː"
+],
+"ljud": ""
+},
 "Uff": {
 "ipa": [
 "ʊf"
@@ -3421,6 +3546,12 @@
 "ʊps"
 ],
 "ljud": "De-ups.ogg"
+},
+"V": {
+"ipa": [
+"faʊ̯"
+],
+"ljud": ""
 },
 "Verstecken": {
 "ipa": [
@@ -3510,6 +3641,12 @@
 "ˈføːɡl̩"
 ],
 "ljud": "De-vögel.ogg"
+},
+"W": {
+"ipa": [
+"veː"
+],
+"ljud": ""
 },
 "Wald": {
 "ipa": [
@@ -3791,6 +3928,24 @@
 "vʏnʃ"
 ],
 "ljud": "De-wünsch.ogg"
+},
+"X": {
+"ipa": [
+"ɪks"
+],
+"ljud": ""
+},
+"Y": {
+"ipa": [
+"ˈʏpsilɔn"
+],
+"ljud": ""
+},
+"Z": {
+"ipa": [
+"t͡sɛt"
+],
+"ljud": ""
 },
 "Zahn": {
 "ipa": [
@@ -7585,6 +7740,12 @@
 ],
 "ljud": "De-zählen.OGG‎"
 },
+"Ä": {
+"ipa": [
+"ɛː"
+],
+"ljud": ""
+},
 "Äpfel": {
 "ipa": [
 "ˈɛp͡fəl",
@@ -7605,6 +7766,18 @@
 "ˈɛːstə"
 ],
 "ljud": "De-äste.ogg"
+},
+"Ö": {
+"ipa": [
+"øː"
+],
+"ljud": ""
+},
+"Ü": {
+"ipa": [
+"yː"
+],
+"ljud": ""
 },
 "Überall": {
 "ipa": [

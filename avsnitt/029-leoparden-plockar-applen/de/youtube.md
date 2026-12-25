@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 029 Der Leopard pflückt Äpfel
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-029-de.mp4` (4:30). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Äpfel / pflücken!". Inte uppladdad.
+**Schemalagd på YouTube 27 jan 2027 kl. 09:00:** https://youtu.be/gSiNJpqZPuU (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-029-de.mp4` (4:30). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Äpfel / pflücken!".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

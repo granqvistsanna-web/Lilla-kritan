@@ -1,0 +1,42 @@
+# Avsnitt 116 – Borsta tänderna på bondgården
+
+**Status:** att granska 2026-12-25: första förhandsvisningen ([film/116-forhandsvisning-hel.mp4](film/116-forhandsvisning-hel.mp4), kortet `116` på feedbacksidan) med Sannas tagning och prenumerera-kortet.
+
+113 Borsta tänderna i två minuter med bondgårdens djur (Sanna 2026-12-25: *"make this video with farm animals"*). Den ska ligga sist i Mix på bondgården. Samma badrum, bilder, form och klipp som 113, utan fönsterljus på väggen.
+
+| | |
+|---|---|
+| **Titel** | Borsta tänderna på bondgården (arbetsnamn) |
+| **Figurer (3)** | åsnan (`asnan-ake`, borstar uppe, turkos borste) · hunden (`hunden-hugo`, nere, korall) · hästen (`hasten-hulda`, framme, "en lång, lång rad", gul). Alla ur `premium/` |
+| **Platser (1)** | Badrummet, samma som i 113 |
+| **Saker** | samma som i 113, inget nytt |
+| **Barnet övar på** | borsta uppe, nere, framme och runt · gapa stort · visa tänderna |
+| **Sången** | [sang.md](sang.md), [suno.md](suno.md), [rader.txt](rader.txt): 113:s text med tre nya versrader |
+
+Formen, bilden på orden och utsnitten står i 113:s [README](../113-borsta-tanderna-i-tva-minuter/README.md).
+
+## Scenen
+
+En och samma kod för båda filmerna, i `avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/`. `src/video.rs` har rollerna och tiderna, `src/djuren.rs` 113:s djur och `src/djuren_bondgard.rs` den här filmens (mått, armar, kamera, sångens sökväg). Bilderna ligger i `media-bondgard/`.
+
+```bash
+cd avsnitt/113-borsta-tanderna-i-tva-minuter/fframes
+bash tunn-kant.sh bondgard && python3 bygg-media.py media-bondgard   # bara när bilderna ändrats
+bash ../../../verktyg/rendera-plats.sh cargo run --release --features bondgard --bin borsta116 -- frame 20s,86s -o <mapp>
+```
+
+- **Tiderna:** alla tider i `video.rs` är 113:s sångtider. `KARTA` i `djuren_bondgard.rs` lägger dem på den här sången, bit för bit, så att 113 är orörd.
+- **Introt** är kortare: titeln fyra slag och närbilden på tuben tre (tuben är redan på väg ner).
+- **Slutet** är eget, för mellanspelet efter "Var är tänderna?" är 18,5 s utan sång: en i taget tar bort tassarna (2:23–2:30), bubbelstudsen (2:30–2:34), sedan ett tittut till där alla tre visar tänderna på första "Där är dom!" (2:38) och gör ett litet hopp på det andra (`SIST` i `video.rs`). Alla vinkar på "Hej då!".
+- **Borstarmen** får inte rycka: `cargo test --release --features bondgard armen -- --nocapture` går igenom hela filmen ruta för ruta.
+- **Borsten i handen** är ny på hunden och hästen (posen `borstar`, `BORSTARM` axel 135, L 88), i `premium/uttryck.html` och i Rust. Utseendet är orört.
+- **Hästens långa rad** finns bara i filmen: munnen är drygt dubbelt så bred som i riggen och har åtta tänder per rad.
+- **Åsnans öron** ryms i ansiktsbilderna, så de är vidare än de andras (2,25 i stället för 2,8). I munbilderna är öronen kapade.
+- **De tre i rad** står glesare än i 113 (352 px i stället för 330), hundens öron låg annars över åsnans kind.
+- **Hunden vinkar lägre**, annars försvinner den korta armen bakom örat.
+
+## Kvar
+
+1. Sannas genomtittning av förhandsvisningen.
+2. På Sannas ord: sist i Mix på bondgården (`produktion/youtube/mix/mix-9/`). Utkast 9 har 113 i mitten och 031 kort sist.
+3. Slutrendering, YouTube-texter och miniatyr.

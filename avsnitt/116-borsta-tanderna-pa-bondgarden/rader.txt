@@ -1,0 +1,59 @@
+# Sångens rader med tider (sang-original.mp3, 2:44,8, Sannas tagning "Borsta.mp3", 2026-12-25)
+
+Tiderna är ur Whisper large-v3-turbo (ord för ord, ca ±0,2 s), slutet ur den separerade sången. Första siffran är radens första ord, andra ekot.
+Takten: 97,5 slag/min (ett slag 0,6156 s, 113 har 96), första slaget 0:00,2. Introt är två takter (113 har tre), sedan en rad med eko var 4,92 s.
+Tempot vandrar lite, högst 0,15 s mot ett jämnt rutnät. Scenen följer det (KARTA i 113:s fframes/src/djuren_bondgard.rs).
+
+0:00,0   (intro, 2 takter, ingen sång)
+
+# Öppning
+~0:05,0  Nu ska vi borsta tänderna!      (Borsta tänderna! 0:08,4)
+~0:09,9  Nu ska vi borsta tänderna!      (Borsta tänderna! 0:13,3)
+
+# Runda 1, åsnan, uppe
+0:15,1   Åsnan gapar stort och brett!    (Stort och brett! 0:17,9)
+0:19,7   Borstar uppe, det går lätt!     (Det går lätt! 0:22,8)
+0:24,9   Borsta, borsta, hit och dit!    (Hit och dit! 0:27,8)
+0:29,5   Tand för tand blir ren och vit! (Ren och vit! 0:32,8)
+0:34,7   Borsta, borsta, lite mer!       (Lite mer! 0:37,8)
+0:39,5   Titta, hela munnen ler!         (Munnen ler! 0:43,2)
+
+# Runda 2, hunden, nere
+0:44,4   Hunden borstar nere sen!        (Nere sen! 0:47,7)
+0:49,2   Varje liten tand blir ren!      (Tand blir ren! 0:53,1)
+0:54,3   Borsta, borsta, hit och dit!    (Hit och dit! 0:57,6)
+0:59,4   Tand för tand blir ren och vit! (Ren och vit! 1:02,3)
+1:04,2   Borsta, borsta, lite mer!       (Lite mer! 1:07,2)
+1:09,1   Titta, hela munnen ler!         (Munnen ler! 1:12,7)
+
+# Runda 3, hästen, framme
+1:14,1   Hästen har en lång, lång rad!   (Lång, lång rad! 1:17,1)
+1:18,8   Borstar fram och blir så glad!  (Blir så glad! 1:22,5)   [Whisper hör "Borsta fram och bli", som i 113]
+1:23,8   Borsta, borsta, hit och dit!    (Hit och dit! 1:26,8)
+1:29,0   Tand för tand blir ren och vit! (Ren och vit! 1:32,0)
+1:33,8   Borsta, borsta, lite mer!       (Lite mer! 1:37,0)
+1:38,7   Titta, hela munnen ler!         (Munnen ler! 1:42,5)
+
+# Runda 4, alla tre, runt och runt
+1:43,6   Nu är alla tre igång!           (Tre igång! 1:46,9)
+1:48,4   Runt och runt till samma sång!  (Samma sång! 1:51,7)   [Whisper hör "i samma sång"]
+1:53,5   Borsta, borsta, hit och dit!    (Hit och dit! 1:56,7)
+~1:58,4  Tand för tand blir ren och vit! (Ren och vit! 2:01,4)
+2:03,3   Borsta, borsta, lite mer!       (Lite mer! 2:06,3)
+2:08,2   Titta, hela munnen ler!         (Munnen ler! 2:11,8)
+2:13,2   (musik, 4,5 s)
+
+# Slut
+2:17,7   Var är tänderna?  (till 2:19,0)
+2:19,0   (18,5 s utan sång: musiken fortsätter och blir starkare 2:23,0)
+2:37,5   Där är dom!  ("dom" 2:38,4)
+2:39,1   Där är dom!  ("dom" 2:39,5)
+2:40,2   Hej då!
+2:41,5   Hej då!  (till 2:42,3)
+2:42,3   (slutslaget, tyst 2:44,0)
+
+## Skiljer sig från 113
+- Introt är en takt kortare (rad 1 börjar 0:05,0 i stället för 0:07,5).
+- Efter "Var är tänderna?" kommer 18,5 s musik. 113 har 5,6 s.
+- "Där är dom!" sjungs två gånger, tätt. I 113 är det sex gånger med 2,5 s emellan.
+- "Hej då!" sjungs två gånger.

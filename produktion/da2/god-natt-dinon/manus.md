@@ -10,7 +10,9 @@ Ett stillbildsprov av kvällsljuset ska godkännas innan något annat byggs, se 
 
 ## I korthet
 
-Det blir kväll på ängen. Lilla dinon är trött, men marken är för hård att sova på. Rosa dinon bäddar med gräs, men gräset kittlar i nosen och hon nyser bort hela sängen. Lilla dinon får låna svansen som kudde, men rosa dinon blir så glad att den viftar. Då ritar kritan tre stora blad: en säng, en kudde och ett täcke. Efter varje blad blundar lilla dinon, och de två första gångerna far ögonen upp igen. Tredje gången somnar hon. Nu är rosa dinon trött, och lilla dinon lyfter på täcket, som räcker till två. Trollsländan landar på rosa dinons nos, det kittlar igen, och den här gången håller hon emot. Alla tre somnar.
+Det blir kväll på ängen. Lilla dinon är trött, men marken är för hård att sova på. Rosa dinon bäddar med gräs, men gräset kittlar i nosen och hon nyser bort hela sängen. Solen går ner och himlen blir rosa. Då ritar kritan tre stora blad: en säng, en kudde och ett täcke. Efter varje blad blundar lilla dinon, och de två första gångerna far ögonen upp igen. Tredje gången somnar hon. Nu är rosa dinon trött, och lilla dinon lyfter på täcket, som räcker till två. Trollsländan landar på rosa dinons nos, det kittlar igen, och den här gången håller hon emot. Trollsländan flyttar upp på rosa dinons huvud, och alla tre somnar.
+
+**Ändrat efter Sannas granskning 25/12:** svansen som kudde är struken (*"skip this scene looks odd"*), så replikerna a08 och a09 används inte. Akt 1 slutar i stället med att solen går ner i samma bild, och kritan kommer in innan kameran byter håll. Tiderna i akt 1 nedan är filmens nya; akt 2 och 3 ligger ca 20 s tidigare i filmen än tabellerna säger.
 
 | | |
 |---|---|
@@ -26,24 +28,20 @@ Det blir kväll på ängen. Lilla dinon är trött, men marken är för hård at
 
 ## Handlingen
 
-### Akt 1: En säng som inte vill (0:00–1:20, guld)
+### Akt 1: En säng som inte vill (0:00–0:56, guld, sist skymningen)
 
 | Tid | I bild | Malin |
 |---|---|---|
 | 0:00 | Titeln, kameran går ner från kvällshimlen. En svag kvällsvind rör palmens krona. Rosa dinon och lilla dinon kommer gående i lugn takt. Lilla dinon är sist, med hängande huvud | **"Nu blir det kväll i Dinoland."** |
-| 0:08 | Halvnära: lilla dinon gäspar stort med huvudet bakåt och blundar helt medan hon gäspar | **"En jättegäspning! Vill du sova, lilla dinon?"** · hon piper trött och nickar |
+| 0:08 | Halvnära: lilla dinon vänder ansiktet mot kameran och gäspar stort, blundar helt medan hon gäspar | **"En jättegäspning! Vill du sova, lilla dinon?"** · hon piper trött och nickar |
 | 0:16 | Helbild: lilla dinon sätter sig med en duns på rumpan och studsar till. Ögonen blir stora. Hon trycker på marken med framfoten: den ger inte efter | **"Dunk! Marken är för hård att sova på."** |
-| 0:25 | Halvnära: rosa dinon tittar på lilla dinon, sedan på gräset. Huvudet upp. Eget försök 1: hon krafsar två tag med framfoten, gräs yr | **"Rosa dinon vill hjälpa till."** |
-| 0:33 | Klipp: högen är klar, bredvid lilla dinon. Rosa dinon trycker på den med nosen: den ger efter och fjädrar | **"En säng av gräs! Den är mjuk."** |
-| 0:39 | Närbild: ett grässtrå sitter kvar på rosa dinons nos och rör sig när hon andas. Ögonen blir stora, kinderna runda, huvudet går bakåt. En liten väntan | **"Gräset kittlar rosa dinon i nosen …"** |
-| 0:46 | Helbild, kameran still: hon nyser. Hela högen flyger upp och singlar ner. En tuss landar på lilla dinons huvud | **"Oj, vilket atjo! Där flög hela sängen."** |
-| 0:51 | De ser på varandra. Lilla dinon skakar av sig tussen, rosa dinon fnissar till | |
-| 0:55 | Eget försök 2, helbild: rosa dinon sitter med svansen längs marken. Lilla dinon står vid svansspetsen och tittar på den, sedan på rosa dinon | **"Rosa dinon lånar ut svansen som kudde."** |
-| 1:00 | Tät närbild, bara svansen och lilla dinons huvud: huvudet ligger på svansen, hon blundar helt. Tyst i 2 s | |
-| 1:03 | Halvnära: rosa dinon tittar bakåt och ler stort | |
-| 1:05 | Samma täta närbild: svansen guppar upp och ner, och huvudet följer med. Ögonen far upp | **"Rosa dinon blir så glad att svansen viftar!"** |
-| 1:10 | Halvnära: rosa dinon ser vad som händer och hoppar till med huvudet. Svansen stannar | |
-| 1:12 | Närbild: lilla dinon hänger med huvudet, blanka ögon, ett litet pip. Ingen gråt. Rosa dinon böjer ner huvudet bredvid, utan att nudda | **"Stackars lilla dinon. Så trött, och ingen säng."** |
+| 0:22 | Halvnära: rosa dinon tittar på lilla dinon, sedan på gräset. Huvudet upp. Eget försök: hon krafsar två tag med framfoten, gräs yr | **"Rosa dinon vill hjälpa till."** |
+| 0:29 | Klipp: högen är klar, bredvid lilla dinon. Rosa dinon trycker på den med nosen: den ger efter och fjädrar | **"En säng av gräs! Den är mjuk."** |
+| 0:33 | Närbild: en grästuss sitter kvar på rosa dinons nos, svajar och dras in mot nosen när hon andas. Ögonen blir stora, kinderna runda, huvudet går bakåt. En liten väntan | **"Gräset kittlar rosa dinon i nosen …"** |
+| 0:37 | Helbild, kameran still: hon nyser. Hela högen flyger upp, tussarna snurrar och singlar ner. En tuss landar på lilla dinons huvud | **"Oj, vilket atjo! Där flög hela sängen."** |
+| 0:43 | De ser på varandra. Lilla dinon skakar på huvudet, tussen lyfter och singlar ner framför nosen som ett löv. Hon följer den med blicken. Rosa dinon fnissar, och slutar när tussen ligger still | |
+| 0:46 | Närbild: lilla dinon hänger med huvudet, blanka ögon, ett litet pip. Ingen gråt | **"Stackars lilla dinon. …"** |
+| 0:49 | Samma helbild som förut, stilla: solen går ner bakom kullarna och ljuset går från guld över persika till rosa. Lilla dinon gäspar en liten gäspning. Kritan kommer in uppifrån, båda tittar upp och lilla dinon reser sig. Först när kritan börjar rita byter kameran håll, till grottan | **"… Så trött, och ingen säng."** · **"Där kommer kritan! Kritan vill också hjälpa till."** |
 
 ### Akt 2: Kritan bäddar (1:20–2:28, rosa)
 
@@ -77,7 +75,7 @@ Bladen räknas invävt: varje blad får sitt tal när det landar och lyser, en g
 | 3:07 | Trollsländan kommer sakta och letar en plats. Den landar på täcket, som häver sig när de andas, och lyfter igen. Sedan landar den på rosa dinons nos och fäller ner vingarna | **"Trollsländan vill också sova."** |
 | 3:14 | Närbild, samma utsnitt som 0:39: rosa dinons ögon blir stora, kinderna runda. Hon drar in luft … och håller emot | **"Det kittlar rosa dinon i nosen igen …"** |
 | 3:20 | Hon blåser ut långsamt. Trollsländans vingar darrar i luften. Den sitter kvar. Lilla dinon fnissar tyst | **"Puh! Inget atjo. Sängen ligger kvar."** |
-| 3:26 | Trollsländan blundar | **"God natt, trollsländan."** |
+| 3:26 | Trollsländan lyfter från nosen och sätter sig uppe på rosa dinons huvud, så att hela ansiktet syns. Den fäller ner vingarna och blundar | **"God natt, trollsländan."** |
 | 3:30 | Lilla dinon blundar helt och suckar | **"God natt, lilla dinon."** |
 | 3:34 | Rosa dinon tittar på de två andra och blundar sist | **"God natt, rosa dinon."** |
 | 3:38 | Samma färdiga bild som 3:00, tyst. Den rosa svansspetsen viftar en gång. Den gula svarar. Täcket går upp och ner. Från 3:40 sluts kritringen långsamt runt de tre huvudena (ca 4 s), svart, kortet. Ingen vink | |
@@ -94,8 +92,8 @@ a04-hjalpa        [warm] Rosa dinon vill hjälpa till.
 a05-grassang      [happy] En säng av gräs! Den är mjuk.
 a06-kittlar       [curious] Gräset kittlar rosa dinon i nosen …
 a07-flog          [giggly] Oj, vilket atjo! Där flög hela sängen.
-a08-svansen       [warm] Rosa dinon lånar ut svansen som kudde.
-a09-viftar        [giggly] Rosa dinon blir så glad att svansen viftar!
+a08-svansen       [warm] Rosa dinon lånar ut svansen som kudde.            (används inte sedan 25/12)
+a09-viftar        [giggly] Rosa dinon blir så glad att svansen viftar!   (används inte sedan 25/12)
 a10-stackars      [sad] Stackars lilla dinon. Så trött, och ingen säng.
 b01-kritan        [warm] Där kommer kritan! Kritan vill också hjälpa till.
 b02-ett           [happy] Ett blad! Det blir en säng.
@@ -124,7 +122,7 @@ c12-natt-rosa     [quietly] God natt, rosa dinon.
 ## Mot checklistan
 
 - **Önskan inom 15 s:** gäspningen kommer 0:08 och *"Vill du sova, lilla dinon?"* ca 0:11.
-- **Två egna försök före kritan:** gräshögen och svansen. Båda går sönder på grund av rosa dinon själv, först nysningen och sedan glädjen, och ingen gör något dumt.
+- **Egna försök före kritan:** marken (för hård) och gräshögen, som går sönder på grund av rosa dinon själv (nysningen). Svansen som andra försök ströks 25/12. Ingen gör något dumt.
 - **Orsak till varje händelse:** se tabellen *Varför det händer*.
 - **Det som kommer tillbaka:** ögonen som far upp, dunket på rumpan, jättegäspningen, svansen som viftar och nosen som kittlar. Varje gång är en sak annorlunda.
 - **Vem:** alltid *rosa dinon* eller *lilla dinon*, aldrig bara *dinon*. Inga *hon* i det som sägs.

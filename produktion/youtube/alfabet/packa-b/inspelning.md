@@ -1,6 +1,12 @@
-# Inspelning av Packa väskan B (Kritans ABC recept 4)
+# Inspelning av ABC väska B (Kritans ABC recept 4)
 
-Manus 2, 2026-12-25 (`manus.md`). **Spelas in först när Sanna har godkänt manuset** (manus före röst) och sagt ja till tecknen: de står inte i budgeten i `produktion/youtube/inspelning-2026-12-28/README.md`.
+Manus 2, 2026-12-25 (`manus.md`). **Manuset är godkänt** (Sanna 2026-12-25, *"Script approved"*). **Tecknen är inte godkända än:** 1 489, högst 2 200 med omtagningar, utöver budgeten i `produktion/youtube/inspelning-2026-12-28/README.md`. Tagningarna ligger sist i köns `alla.py`, under *Väntar på Sannas ja*, och tas bara när de namnges:
+
+```bash
+python3 produktion/youtube/inspelning-2026-12-28/alla.py kor packa-b
+```
+
+Replikerna med filnamn ligger i `rost.txt`.
 
 ElevenLabs har inga krediter förrän 28 december ca 16.07.
 

@@ -9,11 +9,11 @@ p08  [warm] Oje! Der Panda wird ganz nass.
 p09  [playful] Lieber Malstift, malst du was gegen den Regen?
 p10  [curious] Was sagst du, kleiner Panda?
 p11  [curious] Es soll mit P anfangen?
-p12  [surprised] Oh! Eine Ente!
+p12  [surprised] Eine Ente!
 p13  [playful] Die Ente mag den Regen!
 p14  [playful] Ente fängt nicht mit P an.
 p15  [warm] Tschüss, kleine Ente!
-p16  [playful] Was gegen den Regen mit P, bitte!
+p16  [playful] Was mit P gegen den Regen, bitte!
 p17  [happy] Ein Palmblatt!
 p18  [happy] Palmblatt fängt auch mit P an!
 p19  [happy] Jetzt bleibt der Panda trocken!

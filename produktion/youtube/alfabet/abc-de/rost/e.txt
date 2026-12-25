@@ -8,7 +8,7 @@ e07  [warm] Aber er ist ganz allein.
 e08  [playful] Lieber Malstift, malst du einen Freund?
 e09  [curious] Was sagst du, kleiner Elefant?
 e10  [curious] Es soll mit E anfangen?
-e11  [surprised] Oh! Eine Katze!
+e11  [surprised] Eine Katze!
 e12  [playful] Die Katze will lieber allein spielen!
 e13  [playful] Katze fängt nicht mit E an.
 e14  [warm] Tschüss, liebe Katze!

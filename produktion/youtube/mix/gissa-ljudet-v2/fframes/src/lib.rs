@@ -67,10 +67,12 @@ enum Liv {
     Flyga { sek: f32, ljud: Option<&'static str> },
     /// guppar (vågorna, surret) och glider efter bana [(sekunder, dx)] som kor (gissa.js flyta)
     Flyta { bana: Vec<(f32, f32)>, ljud: &'static str },
+    /// lyfter rakt upp: helikoptern svävar och flyger ut snett uppåt, raketen (skak) skakar först och åker rakt upp ur bild
+    Lyfta { sek: f32, skak: bool, ljud: &'static str },
 }
 
 /// om saker frågar rösten "vad", om djuren "vem" (Sanna 2026-12-23)
-const FORDON: [&str; 7] = ["traktor", "bil", "buss", "tag", "bat", "flygplan", "cykel"];
+const FORDON: [&str; 10] = ["traktor", "bil", "buss", "tag", "bat", "flygplan", "cykel", "helikopter", "brandbil", "raket"];
 /// engelskan när kritan fyller (hmm-4 "Mmm. I wonder." lät konstigt, Sanna 2026-12-23): inspelningarna roster/en/undrar-<n>
 const UNDRAR: [&str; 3] = ["Hmm, what could it be?", "Can you guess?", "What do you think it is?"];
 fn undrar(sak: &str) -> Option<usize> {
@@ -102,6 +104,10 @@ fn sak_info(sak: &str) -> (&'static str, u32, &'static str, Liv) {
         "tag" => ("fordon/tag", 3, "tag-tjoff", Kor { bana: vec![(4.0, 1150.)].into_iter().map(|(a, b)| (a, b, None, false)).collect(), ljud: Some("tuff-tuff") }),
         "bat" => ("fordon/bat", 4, "bat-tut", Flyta { bana: vec![(1.8, 0.), (3.0, 1100.)], ljud: "vagor" }),
         "cykel" => ("fordon/cykel", 1, "cykelklocka", Kor { bana: vec![(3.4, 1100., None, false)], ljud: None }),
+        // fordon-mixen (../fordon-mix/spel.sh, 2026-12-25): samma läten och repliker som teckningarna i shorts/gissa/fordon
+        "helikopter" => ("fordon/helikopter", 3, "helikopter-start", Lyfta { sek: 4.4, skak: false, ljud: "helikopter-surr" }),
+        "brandbil" => ("fordon/brandbil", 2, "siren", Kor { bana: vec![(0.8, 0., Some("siren"), false), (3.0, 1100., None, false)], ljud: Some("brum") }),
+        "raket" => ("fordon/raket", 3, "raket-start", Lyfta { sek: 3.4, skak: true, ljud: "raket-start" }),
         // resa-mixen (../resa-mix/plan.md)
         "orm" => ("savannen/orm", 3, "gissa-orm", ga(1.6, 3., 1.5, 4.5, 0, "glid")),
         "flodhast" => ("savannen/flodhast", 2, "gissa-flodhast", ga(1.9, 10., 3., 5., 0, "steg-stor")),
@@ -272,7 +278,7 @@ impl GissaLjud {
         let svar_t = fyll.1 + 0.8 + PAUS;   // pausen räknas från att kritan har glidit undan
         let saga_t = svar_t + (d_svar + 0.5 + pe).max(1.);
         let lat_t = saga_t + d_saga + 0.5;
-        let liv_sek = match &liv { Liv::Ga { sek, .. } | Liv::Skutta { sek, .. } | Liv::Flyga { sek, .. } => *sek, Liv::Kor { bana, .. } => bana.iter().map(|b| b.0).sum(), Liv::Flyta { bana, .. } => bana.iter().map(|b| b.0).sum() };
+        let liv_sek = match &liv { Liv::Ga { sek, .. } | Liv::Skutta { sek, .. } | Liv::Flyga { sek, .. } | Liv::Lyfta { sek, .. } => *sek, Liv::Kor { bana, .. } => bana.iter().map(|b| b.0).sum(), Liv::Flyta { bana, .. } => bana.iter().map(|b| b.0).sum() };
         let liv_t = (lat_t + 0.5, lat_t + 0.5 + liv_sek);
         let hejda_t = liv_t.1 - 0.8;
         
@@ -322,7 +328,7 @@ impl GissaLjud {
                 let mut t0 = liv_t.0;
                 for (sek, _, lj, hopp) in bana { if let Some(lj) = lj { lagg(&pa_vag(lj), if *hopp { t0 + sek / 2. } else { t0 }, 1.5, None, false); } t0 += sek; }
             }
-            Liv::Flyga { ljud: Some(l), .. } | Liv::Flyta { ljud: l, .. } => lagg(&if *l == lat { latfil.clone() } else { effekt(l) }, liv_t.0, 1.5, Some(liv_sek), true),
+            Liv::Flyga { ljud: Some(l), .. } | Liv::Flyta { ljud: l, .. } | Liv::Lyfta { ljud: l, .. } => lagg(&if *l == lat { latfil.clone() } else { effekt(l) }, liv_t.0, 1.5, Some(liv_sek), true),
             Liv::Skutta { .. } | Liv::Flyga { .. } => {}
         }
         let mut roster: Vec<(f32, f32)> = ljud.iter().filter(|l| l.fil.contains("/roster/") || l.fil.ends_with("/svar.m4a") || l.fil.ends_with("/saga.m4a") || egen_saga.is_some_and(|x| l.fil == x.1))
@@ -439,6 +445,14 @@ impl GissaLjud {
                     t0 += sek; dx0 = dx;
                 }
                 (x, 22. * (tt * 3.4).sin() * s, 2.5 * (tt * 3.4 - 1.).sin() * s, 0., 0.)
+            }
+            Liv::Lyfta { skak: true, .. } => {   // raketen: skakar på stället, sedan rakt upp, fortare och fortare
+                let u = clamp((k - 0.3) / 0.7);
+                (5. * (tt * 38.).sin() * (1. - u), -1500. * u * u, 0., 0., 0.)
+            }
+            Liv::Lyfta { .. } => {   // helikoptern: lyfter rakt upp och svävar, sedan ut snett uppåt med nosen lite ner
+                let (upp, bort) = (in_ut(clamp(k / 0.4)), clamp((k - 0.45) / 0.55));
+                (r * ut * bort * bort, -230. * upp + 8. * (tt * 3.4).sin() * upp - 420. * bort * bort, 7. * r * in_ut(clamp(bort / 0.3)), 0., 0.)
             }
             Liv::Flyga { .. } => {
                 let dx = 3200. * k * k; let upp = (dx - 530.).max(0.);

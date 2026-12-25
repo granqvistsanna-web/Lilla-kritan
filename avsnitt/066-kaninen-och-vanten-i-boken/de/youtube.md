@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 066 Der Hase sucht den Fäustling
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-066-de.mp4` (5:14). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Wintergeschichte / Wo ist der Fäustling?". Inte uppladdad.
+**Schemalagd på YouTube 2 feb 2027 kl. 09:00:** https://youtu.be/TPkYAYEsR1w (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-066-de.mp4` (5:14). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Wintergeschichte / Wo ist der Fäustling?".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

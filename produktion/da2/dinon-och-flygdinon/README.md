@@ -2,7 +2,7 @@
 
 Rosa dinon hittar ett bo med tre ägg. Ett hoppar ur när en jättedino går förbi, och rosa dinon blir själv ett bo åt det tills äggens mamma, en stor flygödla, kommer hem. Till sist kläcks ägget. Handlingen, replikerna och Sannas ord står i [`manus.md`](manus.md).
 
-**Läget 25/12:** grovfilm till manus 5, 24 scener, 3:01, utan röst (replikerna som text i bild). Inget är godkänt eller inspelat. Mappen heter fortfarande `dinon-och-flygdinon`; i det som sägs heter figuren flygödlan.
+**Läget 25/12:** grovfilm till manus 5, 24 scener, 3:01, utan röst (replikerna som text i bild). Ungens utseende, handlingen och replikerna är godkända (25/12). Malin spelas in 28/12 (högst 2 000 tecken), inget är inspelat än. Mappen heter fortfarande `dinon-och-flygdinon`; i det som sägs heter figuren flygödlan.
 
 ```
 node produktion/three-rum/render.mjs produktion/da2/dinon-och-flygdinon 5 55 73 101 117 145 --fraga text
@@ -24,7 +24,7 @@ Saker i koden som inte syns på bilden men som behövs:
 - **Ägget framför rosa dinon** måste ritas efter henne (`over: 1`, ordning 12, hon har 11), annars hamnar det bakom benen.
 - **Mammans vinge** i backen och om rosa dinon ställs med `vingV` (bara vingen till vänster i bild).
 - **Rosa dinons ansikte ligger i ett eget lager överst**, så inget kan täcka det. Håll därför skalhatten och ägget fria från hennes mun, annars syns munnen ovanpå dem.
-- **Ungen** läses ur `../../meshy-prov/da2-flygodleunge/` (filerna där ändras inte). `likMamma` förlänger näbben (`nabbl`) och kammen (`kaml`) när modellen laddas, så att den inte liknar en känd figur. `stallU` ställer den efter posen.
+- **Ungen** läses ur `../../meshy-prov/da2-flygodleunge/` (filerna där ändras inte). `likMamma` förlänger näbben (`nabbl`) och kammen (`kaml`) när modellen laddas, ovanpå den förlängning som redan finns i `flygodleunge-rigg.glb` (`KAM` 0,6, `NABB` 0,15 i `bygg-rigg.py`). Summan är den unge Sanna godkände i filmen, så ändra inte det ena utan det andra. I fframes måste båda med. `stallU` ställer den efter posen.
 - **Skalet** (`SK`) är äggets egen bild delad i sicksack: spricka, topp, botten och två ritade fötter.
 - **Konturen** ritas av kritan i overlayen och fortsätter som kort (`bilder/agg-kontur.png`), så att boets kant kan ligga framför.
 

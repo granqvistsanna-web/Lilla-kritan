@@ -1,6 +1,8 @@
-# Dinoland 7: Dinon hittar ett bo (manus 5, utkast 2026-12-25)
+# Dinoland 7: Dinon hittar ett bo (manus 5, godkänt 2026-12-25)
 
-**Inget är godkänt**: varken handlingen, replikerna, ungens utseende, namnet flygödlan eller platsen. Inget är inspelat. Följer [format/dinoland.md](../../../format/dinoland.md).
+**Namn (Sanna 2026-12-25):** från det här avsnittet säger Malin **Rosa** om rosa dinon, ett beskrivande namn (*"kalla dom rosa och lilla istället"*, *"vi kör på deskriptiva namn"*; först föreslogs Rosie). Sex repliker är ändrade från *rosa dinon* till *Rosa*: b01, b03, c05, c09, c15, c16. Inget annat i manus 5 är ändrat. I bildbeskrivningarna står *rosa dinon* kvar.
+
+**Godkänt av Sanna 25/12, efter grovfilmen:** ungens utseende (*"Ja, behåll ungen"*), handlingen och replikerna (*"Ja, godkända"*). Malin berättar och spelas in 28/12, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*). Platsen Sandbacken har hon inte sagt något särskilt om. Inget är inspelat. Följer [format/dinoland.md](../../../format/dinoland.md).
 
 Sannas ord som manuset bygger på:
 
@@ -10,7 +12,7 @@ Sannas ord som manuset bygger på:
 
 Tidigare manus: [skuggan](aldre/manus-1-skuggan.md), [svamparna](aldre/manus-2-svamparna.md), [tuvorna](aldre/manus-3-tuvorna.md). Manus 5 är manus 4 med ett nytt slut. Granskningarna det bygger på: [granskning-a.md](granskning-a.md) (vald: *Rosa dinon blir ett bo*) och [granskning-b.md](granskning-b.md) (*Ägget får fötter*).
 
-**Ungen** är modellen ur `produktion/meshy-prov/da2-flygodleunge/` (Flow och Meshy). Den liknade en känd figur framifrån, så näbben och kammen är förlängda och färgen dragen mot mammans i `film.js`. Utseendet är inte godkänt.
+**Ungen** är modellen ur `produktion/meshy-prov/da2-flygodleunge/` (Flow och Meshy). Den liknade en känd figur framifrån, så näbben och kammen är förlängda, först i modellen och sedan lite till i `film.js`, där färgen också är dragen mot mammans. Filmens unge är den godkända, se `stills/unge-film-och-prov.jpg` (filmens överst, provmodellen underst).
 
 ## I korthet
 
@@ -37,26 +39,26 @@ Rosa dinon hittar ett bo i sanden med tre ägg. En jättedino går förbi långt
 | 0:20 | Ägget piper i gräset. Rosa dinon tittar på det, sedan upp mot boet | **"Hör! Ägget piper. Det vill hem till boet."** |
 | 0:25 | Hon puttar. Ägget rullar i en båge förbi henne och stannar bakom svansen. Hon letar framåt och ner. PIP! Hon vänder sig om | **"Haha! Där är det, bakom svansen."** |
 | 0:35 | Hon puttar ägget uppför backen, pustar ut nästan uppe, och ägget rullar ner igen | **"Nästan uppe! Men så rullade det ner igen."** |
-| 0:47 | En gång till, men ägget trycker henne bakåt. Hon sätter sig, och ägget stannar mot hennes bröst | **"Hoppsan! Rakt ner till rosa dinon!"** |
+| 0:47 | En gång till, men ägget trycker henne bakåt. Hon sätter sig, och ägget stannar mot hennes bröst | **"Hoppsan! Rakt ner till Rosa!"** |
 | 0:57 | Hon reser sig: PIP! Hon sätter sig: tyst. En gång till | **"Ägget vill ligga kvar!"** |
-| 1:08 | Hon böjer halsen över ägget och blundar. Filmens stillaste bild | **"Då blir rosa dinon ett bo."** |
+| 1:08 | Hon böjer halsen över ägget och blundar. Filmens stillaste bild | **"Då blir Rosa ett bo."** |
 | 1:15 | En skugga med vingar glider över gräset | **"Titta, en skugga! En skugga med vingar."** |
 | 1:20 | Flygödlan mot himlen | **"Där kommer äggens mamma! En flygödla."** |
 | 1:25 | Hon landar i boet. Rosa dinon sitter kvar med ägget | |
 | 1:30 | Hon räknar två ägg, näbben stannar över den tomma platsen. Kritan ritar det saknade äggets kontur | **"Mamman räknar. En. Två."** · **"Ett ägg saknas! Var är det?"** |
 | 1:40 | Helbild, tyst: mamman letar åt fel håll, ägget syns hos rosa dinon. Barnet pekar | |
-| 1:43 | PIP! Mamman ser dem | **"Där! Hos rosa dinon."** |
+| 1:43 | PIP! Mamman ser dem | **"Där! Hos Rosa."** |
 | 1:48 | Samma backe. Rosa dinon puttar, pustar, ägget börjar rulla, och mammans vinge tar emot. Sedan över kanten, ner i den ritade konturen | **"Mammans vinge stoppar ägget! Nu rullar det inte ner."** · **"Hemma i boet!"** |
 | 2:06 | Mamman räknar från början | **"En. Två. Tre! Alla är hemma."** |
-| 2:11 | Näbb mot nos | **"Tack för hjälpen, rosa dinon!"** |
+| 2:11 | Näbb mot nos | **"Tack för hjälpen, Rosa!"** |
 | 2:16 | Mamman lägger vingen om rosa dinon. Jättedinon går hem. Alla hoppar, ingen ramlar ur | **"Under vingen finns det plats för en till."** · **"Haha! Alla hoppar, men ingen ramlar ur."** |
 | 2:30 | Ägget som rosa dinon tog hand om knackar tre gånger, och sprickan växer för varje knack | **"Knack, knack! Ägget spricker!"** |
 | 2:35 | Två fötter kommer ut. Ägget hoppar upp på bokanten och vaggar fram till rosa dinon | **"Två små fötter! Ägget kan gå!"** |
 | 2:40 | Toppen lyfter. Ungen blinkar till, med skalet som hatt | **"En liten unge! Hej, lilla unge!"** |
-| 2:46 | Ungen flaxar mot mamman, tittar på rosa dinon och skuttar till | **"Där är mamma. Och där är rosa dinon."** |
-| 2:53 | De vinkar. Kritringen | **"Hej då, rosa dinon! Hej då, lilla unge!"** |
+| 2:46 | Ungen flaxar mot mamman, tittar på rosa dinon och skuttar till | **"Där är mamma. Och där är Rosa."** |
+| 2:53 | De vinkar. Kritringen | **"Hej då, Rosa! Hej då, lilla unge!"** |
 
-## Malins repliker (utkast)
+## Berättarens repliker (godkända 25/12)
 
 25 repliker, en tagning, v4, en känslotagg per replik. Samma text som `rost.txt`.
 
@@ -67,25 +69,25 @@ a03-hoppade-ur [surprised] Oj! Ett ägg hoppade ur boet.
 a04-vill-hem [warm] Hör! Ägget piper. Det vill hem till boet.
 a05-svansen [giggly] Haha! Där är det, bakom svansen.
 a06-ner-igen [surprised] Nästan uppe! Men så rullade det ner igen.
-b01-rakt-ner [surprised] Hoppsan! Rakt ner till rosa dinon!
+b01-rakt-ner [surprised] Hoppsan! Rakt ner till Rosa!
 b02-ligga-kvar [giggly] Ägget vill ligga kvar!
-b03-ett-bo [warm] Då blir rosa dinon ett bo.
+b03-ett-bo [warm] Då blir Rosa ett bo.
 c01-skugga [curious] Titta, en skugga! En skugga med vingar.
 c02-mamma [happy] Där kommer äggens mamma! En flygödla.
 c03-raknar [curious] Mamman räknar. En. Två.
 c04-saknas [curious] Ett ägg saknas! Var är det?
-c05-dar [happy] Där! Hos rosa dinon.
+c05-dar [happy] Där! Hos Rosa.
 c06-vingen [happy] Mammans vinge stoppar ägget! Nu rullar det inte ner.
 c07-hemma [proud] Hemma i boet!
 c08-alla-tre [happy] En. Två. Tre! Alla är hemma.
-c09-tack-hjalpen [warm] Tack för hjälpen, rosa dinon!
+c09-tack-hjalpen [warm] Tack för hjälpen, Rosa!
 c10-plats [warm] Under vingen finns det plats för en till.
 c11-alla-hoppar [laughs] Haha! Alla hoppar, men ingen ramlar ur.
 c12-spricker [surprised] Knack, knack! Ägget spricker!
 c13-fotter [giggly] Två små fötter! Ägget kan gå!
 c14-unge [happy] En liten unge! Hej, lilla unge!
-c15-tittar [warm] Där är mamma. Och där är rosa dinon.
-c16-hej-da [warm] Hej då, rosa dinon! Hej då, lilla unge!
+c15-tittar [warm] Där är mamma. Och där är Rosa.
+c16-hej-da [warm] Hej då, Rosa! Hej då, lilla unge!
 ```
 
 ## Platsen: Sandbacken

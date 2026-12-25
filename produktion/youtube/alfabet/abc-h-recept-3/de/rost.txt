@@ -1,0 +1,36 @@
+p-bokstaven-h  [happy] Das ist der Buchstabe H!
+n-hej-h  [happy] Hallo, H!
+p-hund  [happy] Ein Hund!
+p-hund-h  [happy] Hund fängt mit H an!
+n-hej-hunden  [warm] Hallo, kleiner Hund!
+n-varmt  [warm] Puh! Ist das heiß!
+n-vill-skugga  [warm] Der Hund braucht Schatten.
+n-rita-skugga  [playful] Lieber Malstift, malst du was, das Schatten macht?
+n-vad-sa-du  [curious] Was sagst du, kleiner Hund?
+n-maste-h  [curious] Es soll mit H anfangen?
+p-gris  [surprised] Ein Schwein!
+n-ingen-hatt  [playful] Ein Schwein gehört doch nicht auf den Kopf!
+p-gris-inte  [playful] Schwein fängt nicht mit H an.
+p-hej-da-grisen  [warm] Tschüss, kleines Schwein!
+n-nagot-pa-h  [playful] Was mit H für den Kopf, bitte!
+p-hatt  [happy] Ein Hut!
+p-ocksa-hatt  [happy] Hut fängt auch mit H an!
+n-varsagod  [warm] Bitte schön, kleiner Hund!
+n-hatten-pa  [happy] Hut auf!
+n-skugga  [warm] Ah, schön schattig!
+n-blomma  [curious] Schau mal, am Hut ist eine Blume!
+n-rita-mer-h  [playful] Lieber Malstift, malst du noch was mit H?
+p-humla  [happy] Eine Hummel!
+p-ocksa-humla  [happy] Hummel fängt auch mit H an!
+n-hej-humlan  [warm] Hallo, kleine Hummel!
+n-humlan-flyger  [playful] Summ, summ! Die Hummel fliegt zum Hut.
+n-humlan-landar  [happy] Da! Sie sitzt auf der Blume!
+n-hatten-vickar  [playful] Huch! Der Hut wackelt!
+n-hunden-fnissar  [happy] Und der Hund kichert!
+n-var-ar-hunden  [curious] Wo ist der Hund?
+n-dar-ar-den  [happy] Da ist er!
+n-kritan-grisen  [laughs] Haha! Der Malstift hat das Schwein fallen lassen!
+p-inte-h  [curious] Was fängt nicht mit H an?
+n-tre-pa-h  [warm] Hund, Hut, Hummel.
+p-alla-h  [happy] Alle drei fangen mit H an!
+n-hunden-dansar  [happy] Tanz, kleiner Hund, tanz!

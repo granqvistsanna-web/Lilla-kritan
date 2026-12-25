@@ -8,7 +8,7 @@ a07  [warm] Der Affe hat Hunger!
 a08  [playful] Lieber Malstift, malst du was Leckeres?
 a09  [curious] Was sagst du, kleiner Affe?
 a10  [curious] Es soll mit A anfangen?
-a11  [surprised] Oh! Eine Socke!
+a11  [surprised] Eine Socke!
 a12  [playful] Eine Socke kann man doch nicht essen!
 a13  [playful] Socke fängt nicht mit A an.
 a14  [warm] Tschüss, Socke!

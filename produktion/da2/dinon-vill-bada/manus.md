@@ -38,12 +38,14 @@ Det är en varm dag. Rosa dinon tar sats och hoppar ner i dammen för att bada, 
 | | |
 |---|---|
 | Längd | ca 3:41 + prenumerera-kortet |
-| Figurer | rosa dinon, lilla dinon, trollsländan (tre) |
+| Figurer | rosa dinon och lilla dinon (två) |
 | Plats | ängen med palmen, och en damm med sluttande stränder (två, varav dammen är ny) |
 | Kritan ritar | tre regnmoln: ett litet, ett större, ett jättemoln |
 | Nytt mot avsnitt 1 och 2 | vädret är med, det kritan ritar tar slut och försvinner, och rosa dinon hjälper med sin egen kropp |
 
 **Badet är tryggt hela tiden.** Stranden sluttar mjukt runt hela dammen, så det går att gå upp överallt. Rosa dinon når botten och har huvudet högt över ytan. Lilla dinon kommer aldrig ut på djupt vatten: hon känner efter med en framfot, backar själv, och Malin berömmer henne för det. Rosa dinon ligger still tills lilla dinon är tillbaka på grunt vatten. Regnet är milt, molnen är ljusa, och det finns varken åska eller blåst.
+
+> **Ändrat 25/12 efter Sannas feedback:** trollsländan är borta ur hela filmen. Tabellerna och replikerna här är rättade. Längre ner (checklistan, orsakskedjan, bilderna) står trollsländan kvar som historik. Tiderna från 0:41 och framåt är de gamla.
 
 ## Handlingen
 
@@ -55,13 +57,13 @@ Det är en varm dag. Rosa dinon tar sats och hoppar ner i dammen för att bada, 
 | 0:07 | Hon får syn på något, huvudet och svansen åker upp. Klipp i ögonhöjd: strandkanten framför henne. Härifrån syns inte botten. En tankebubbla ploppar upp bredvid huvudet: blått vatten och stora stänk. Hon ler | **"Titta, en damm! Där vill rosa dinon bada."** |
 | 0:15 | Klipp, snett uppifrån. Hon blundar av lycka på strandkanten vid viken. Dammen, stor med vikar och uddar, är brun och tom, och barnet ser det före henne. Sats, stort badhopp. Duns! Ett litet jordmoln | *(tyst, bara dunsen)* |
 | 0:19 | Närbild: hon står på alla fyra på torr jord, öppnar ögonen och tittar ner, åt ena hållet och åt det andra | **"Men … var är plasket?"** |
-| 0:24 | Hon känner på botten med ena framfoten. Jorden är ljus och sprucken. Trollsländan landar på en sten vid stranden och tittar på | **"Dammen är alldeles torr."** |
+| 0:24 | Hon känner på botten med ena framfoten. Jorden är ljus och sprucken. | **"Dammen är alldeles torr."** |
 | 0:28 | Eget försök 1: hon gräver med framfötterna. Jorden sprutar bakåt | **"Rosa dinon gräver efter vatten …"** |
-| 0:34 | Jord på nosen. Hon drar efter andan, håller emot, drar efter andan igen … och nyser så att hon sätter sig på rumpan. Trollsländan blåser upp i luften och flyger glatt vidare | **"Bara jord! Prosit, rosa dinon!"** |
-| 0:41 | Hon tittar efter trollsländan. Klipp till palmen, där hon redan står: trollsländan landar på ett blad och bladet gungar till. Efter frågan 2,5 s paus, sedan glänser en droppe vid spetsen | **"Ser du vattendroppen på bladet?"** |
+| 0:34 | Jord på nosen. Hon drar efter andan, håller emot, drar efter andan igen … och nyser så att hon sätter sig på rumpan. Sedan plingar det till: hon tittar upp, något glimrar | **"Bara jord! Prosit, rosa dinon!"** |
+| 0:41 | Klipp till det hon såg: droppen som glimrar på palmbladet. Hon kommer fram till palmen och tittar upp. Efter frågan 2,5 s paus, sedan glänser en droppe vid spetsen | **"Ser du vattendroppen på bladet?"** |
 | 0:49 | Eget försök 2: hon puttar på stammen med huvudet. Droppen släpper och faller. *Plipp*, mitt på nosen. Hon blinkar, gapar uppåt och väntar på en till. Inget mer kommer. Hon suckar | *(tyst under droppen)* · **"En enda droppe. Det räcker inte till ett bad."** |
 
-Droppen gör tre saker: den är skämtet, den visar att vatten kan komma uppifrån (därför går molnen att förstå), och den kommer tillbaka som sista skratt.
+Droppen gör två saker: den är skämtet, och den visar att vatten kan komma uppifrån (därför går molnen att förstå).
 
 ### Akt 2: Kritan ritar regnmoln (1:00–2:09)
 
@@ -82,7 +84,7 @@ Droppen gör tre saker: den är skämtet, den visar att vatten kan komma uppifr�
 | 1:58 | Samma kamera och samma hopp som 0:15. Hon blundar, tar sats … en sekund av tystnad. Klipp på nedslaget: **JÄTTEPLASK!** Droppar och vitblå puffar åt alla håll. Klipp: huvudet är uppe, vått och glatt | **"Där kom plasket!"** |
 | 2:04 | Hon doppar munnen, tittar upp och sprutar en liten båge vatten | **"Haha! Rosa dinon är en fontän!"** |
 
-Räkningen är invävd: varje moln får sitt tal en gång, när det är färdigritat och lyser, innan det regnar. Molnen försvinner, men siffrorna 1, 2 och 3 lyser kvar i hörnet tills det tredje molnet har regnat klart. Ingen säger *"tre moln"* eller räknar om, eftersom bara ett moln syns åt gången.
+Räkningen är invävd: varje moln får sitt tal en gång, när det är färdigritat och lyser, innan det regnar. Siffrorna syns bara när kritan ritar molnen, inte när det regnar (Sanna 25/12). Ingen säger *"tre moln"* eller räknar om, eftersom bara ett moln syns åt gången.
 
 ### Akt 3: Ryggen blir en ö (2:09–3:41)
 
@@ -94,18 +96,17 @@ Räkningen är invävd: varje moln får sitt tal en gång, när det är färdigr
 | 2:29 | Två steg till, vattnet når magen. Hon känner framåt med ena framfoten, och den sjunker mycket djupare än de andra. Stora ögon. Hon drar upp foten och backar själv upp på stranden | **"Det blev för djupt. Klokt att backa, lilla dinon!"** |
 | 2:38 | Närbild: lilla dinon står på torr strand med hängande huvud och blanka ögon och ser på ringarna i vattnet. Ingen gråt | **"Åh. Lilla dinon ville så gärna plaska."** |
 | 2:46 | Närbild på rosa dinon i vattnet: hon får syn på lilla dinon, slutar vifta och le och lägger huvudet på sned. Sedan vadar hon fram, nos mot nos. Hon tittar på sin egen rygg, som sticker upp ovanför ytan, på lilla dinon, på ryggen. Efter frågan 3 s paus | **"Hm … vad tänker rosa dinon på?"** |
-| 2:54 | Nära stranden sjunker hon långsamt ner, tills bara ryggen med taggarna, halsen och huvudet syns. Ringar i vattnet | **"Oj! Ryggen blev en ö!"** |
+| 2:54 | Hon simmar en halvcirkel ut från stranden, nosen förbi kameran, och sjunker långsamt ner, tills bara ryggen med taggarna, halsen och huvudet syns. Ringar i vattnet | **"Oj! Ryggen blev en ö!"** |
 | 3:00 | Lilla dinon tar sats i strandkanten. Hela hoppet syns från sidan i vattenhöjd: hon hukar, hoppar och landar med alla fyra fötterna på ryggen, som gungar till. Rosa dinon ligger still | **"Nu badar lilla dinon med!"** |
 | 3:06 | Lilla dinon slår med svansen. Plask! Rosa dinon får vatten i ansiktet och blinkar. Hon doppar munnen … paus … och sprutar fontänen rakt upp. Det regnar ner över båda, och de fnissar | **"Vilken plasksvans!"** *(före fontänen, sedan tyst)* |
-| 3:14 | Trollsländan flyger undan stänket och landar på lilla dinons huvud: ett torn av tre | **"Trollsländan sitter högst upp. Där är det torrt!"** |
-| 3:20 | Lilla dinon hoppar ner i strandkanten. Klipp: båda står i gräset, droppande och nöjda. Ingen flämtar längre. Trollsländan sitter kvar på lilla dinons huvud | **"Färdigbadat för idag!"** |
-| 3:25 | Rosa dinon skakar på huvudet, svansen följer efter, fötterna utanför bild. Droppar i en båge. Klipp: lilla dinon och trollsländan är dyngsura och blinkar | **"Haha! Till och med trollsländan blev blöt."** |
-| 3:32 | En sista droppe faller från trollsländan. *Plipp*, mitt på rosa dinons nos, precis som vid palmen. Alla fnissar | *(tyst, bara droppen och fnisset)* |
+| | Rosa dinon simmar runt med lilla dinon på ryggen och vadar mot stranden. Lilla dinon skuttar av med ett plask och går i land | *(tyst)* |
+| | Klipp mitt i steget: rosa dinon går upp på gräset, lilla dinon vänder sig om med ett skutt. Båda droppar | **"Färdigbadat för idag!"** |
+| 3:25 | Rosa dinon skakar på huvudet, svansen följer efter, fötterna utanför bild. Droppar i en båge. Klipp: lilla dinon är dyngsur igen och blinkar | **"Haha!"** |
 | 3:35 | De vinkar med huvudet och svansen. Kritringen, svart, kortet | **"Hej då, rosa dinon! Hej då, lilla dinon!"** |
 
 ## Malins repliker (godkända, ligger i [rost.txt](rost.txt))
 
-33 repliker. En tagning, v4, en känslotagg per replik.
+32 repliker. En tagning, v4, en känslotagg per replik.
 
 ```
 a01-varmt         [warm] Vad varmt det är idag!
@@ -137,9 +138,8 @@ c07-tanker        [curious] Hm … vad tänker rosa dinon på?
 c08-en-o          [surprised] Oj! Ryggen blev en ö!
 c09-badar-med     [happy] Nu badar lilla dinon med!
 c10-plasksvans    [giggly] Vilken plasksvans!
-c11-hogst-upp     [playful] Trollsländan sitter högst upp. Där är det torrt!
 c12-fardigbadat   [warm] Färdigbadat för idag!
-c13-blot          [laughs] Haha! Till och med trollsländan blev blöt.
+c13-haha          [laughs] Haha!
 c14-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!
 ```
 

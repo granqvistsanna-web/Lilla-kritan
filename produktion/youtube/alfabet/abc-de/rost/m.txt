@@ -8,7 +8,7 @@ m07  [warm] Aber es ist so dunkel hier.
 m08  [playful] Lieber Malstift, malst du was, das leuchtet?
 m09  [curious] Was sagst du, kleine Maus?
 m10  [curious] Es soll mit M anfangen?
-m11  [surprised] Oh! Eine Katze!
+m11  [surprised] Eine Katze!
 m12  [playful] Die Katze will doch spielen, nicht schlafen!
 m13  [playful] Katze fängt nicht mit M an.
 m14  [warm] Tschüss, liebe Katze!

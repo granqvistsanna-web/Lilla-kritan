@@ -8,7 +8,7 @@ oe07  [warm] Er hat Hunger.
 oe08  [playful] Lieber Malstift, malst du was Leckeres?
 oe09  [curious] Was sagst du, kleiner Löwe?
 oe10  [curious] Da muss ein Ö drin sein?
-oe11  [surprised] Oh! Ein Buch!
+oe11  [surprised] Ein Buch!
 oe12  [playful] Ein Buch kann man lesen, aber nicht essen!
 oe13  [playful] Buch hat kein Ö.
 oe14  [warm] Tschüss, Buch!

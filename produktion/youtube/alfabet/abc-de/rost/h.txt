@@ -4,12 +4,12 @@ h03  [happy] Ein Hund!
 h04  [happy] Hund fängt mit H an!
 h05  [warm] Hallo, kleiner Hund!
 h06  [warm] Puh! Ist das heiß!
-h07  [warm] Der Hund braucht Schatten auf dem Kopf.
+h07  [warm] Der Hund braucht Schatten.
 h08  [playful] Lieber Malstift, malst du was, das Schatten macht?
 h09  [curious] Was sagst du, kleiner Hund?
 h10  [curious] Es soll mit H anfangen?
-h11  [surprised] Oh! Ein Schwein!
-h12  [playful] Das Schwein ist doch kein Hut!
+h11  [surprised] Ein Schwein!
+h12  [playful] Ein Schwein gehört doch nicht auf den Kopf!
 h13  [playful] Schwein fängt nicht mit H an.
 h14  [warm] Tschüss, kleines Schwein!
 h15  [playful] Was mit H für den Kopf, bitte!

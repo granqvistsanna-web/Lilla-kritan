@@ -9,7 +9,7 @@ ue08  [surprised] Huch! Die Kiste ist zu!
 ue09  [playful] Lieber Malstift, malst du was zum Aufmachen?
 ue10  [curious] Was sagst du, kleines Küken?
 ue11  [curious] Da muss ein Ü drin sein?
-ue12  [surprised] Oh! Eine Banane!
+ue12  [surprised] Eine Banane!
 ue13  [playful] Mit einer Banane geht die Kiste nicht auf!
 ue14  [playful] Banane hat kein Ü.
 ue15  [warm] Tschüss, Banane!

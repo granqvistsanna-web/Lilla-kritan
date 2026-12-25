@@ -1,0 +1,17 @@
+p-hej-hej  [warm] Hallo!
+p-kritan-ritar  [warm] Schau mal! Der Malstift malt einen Buchstaben.
+n-ska-vi-leka  [curious] Wollen wir zusammen spielen?
+n-ja-vad-kul  [happy] Au ja! Los geht's!
+n-vad-ritar-nu  [curious] Was malt der Malstift denn jetzt?
+p-hmm  [curious] Hm?
+p-vem  [curious] Wer ist das wohl?
+n-kan-du-kritan  [playful] Kannst du das, lieber Malstift?
+p-vad-blir  [curious] Was wird das wohl?
+n-busiga  [laughs] Haha! So ein frecher Malstift!
+p-engang  [happy] Wir versuchen es noch mal!
+n-tack  [happy] Danke, lieber Malstift!
+p-nuleker  [happy] Jetzt spielen wir mit den Klötzen!
+n-titta-noga-1  [curious] Schau genau hin!
+n-vad-gor-kritan  [surprised] Huch! Was macht der Malstift denn da?
+p-nu-dansar  [happy] Jetzt wird getanzt!
+p-hej-da-slut  [warm] Tschüss! Bis bald!

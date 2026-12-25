@@ -1,0 +1,14 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-albatross  [happy] En albatross!
+07-langst-vingar  [warm] Den har längst vingar av alla fåglar!
+08-albatrossen-faller-ut  [amazed] Oj! Albatrossen fäller ut vingarna.
+09-nallen-breder-ut  [laughs] Nallen breder ut armarna!
+10-hej-da-albatrossen  [happy] Hej då, albatrossen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-stor-nos-vem-ar-det  [curious] Hm … en stor nos! Vem är det där?
+13-en-sjoelefant  [happy] En sjöelefant!
+14-jattestor-sal  [chuckles] Det är en jättestor säl. Och nosen dinglar!
+15-sjoelefanten-brolar  [playful] Sjöelefanten brölar!
+16-nallen-brummar  [laughs] Nallen brummar tillbaka!
+17-hej-da-sjoelefanten  [happy] Hej då, sjöelefanten!
+18-bussen-rullar-igen  [cheerful] Bussen rullar igen!

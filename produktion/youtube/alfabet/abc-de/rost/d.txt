@@ -8,8 +8,8 @@ d07  [curious] Aber wo kann er denn klopfen?
 d08  [playful] Lieber Malstift, malst du was zum Anklopfen?
 d09  [curious] Was sagst du, kleiner Dino?
 d10  [curious] Es soll mit D anfangen?
-d11  [surprised] Oh! Ein Schwein!
-d12  [playful] Beim Schwein klopft man doch nicht an!
+d11  [surprised] Ein Schwein!
+d12  [playful] Ein Schwein ist doch keine Tür!
 d13  [playful] Schwein fängt nicht mit D an.
 d14  [warm] Tschüss, kleines Schwein!
 d15  [playful] Was zum Anklopfen mit D, bitte!
@@ -18,10 +18,10 @@ d17  [happy] Dose fängt auch mit D an!
 d18  [playful] Klopf, klopf, klopf!
 d19  [curious] Ist da jemand drin?
 d20  [playful] Noch mal! Klopf, klopf!
-d21  [curious] Wer wohnt denn in der Dose? Malst du es, lieber Malstift?
+d21  [curious] Wer wohnt denn in der Dose? Malst du uns das, lieber Malstift?
 d22  [happy] Ein Drache!
 d23  [happy] Drache fängt auch mit D an!
-d24  [surprised] Schau mal! Der Drache guckt raus!
+d24  [surprised] Schau mal! Der Drache schaut raus!
 d25  [warm] Hallo, kleiner Drache!
 d26  [happy] Jetzt hat der Dino einen Freund!
 d27  [curious] Wo ist der Dino?

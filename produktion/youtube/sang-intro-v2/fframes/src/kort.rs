@@ -1,7 +1,7 @@
 //! Prenumerera-kortet (produktion/youtube/prenumerera) i sångintro v2:s värld, 6,7 s, ingen röst och ingen musik.
-//! Kritirisen öppnar sig ur svart, kritan klottrar en röd knapp som blir ett klistermärke med djup (som introts titel),
+//! Kritirisen öppnar sig ur svart, kritan klottrar en röd knapp med djup (klottret utan ljus kant, som introts titel),
 //! ordet poppar tecken för tecken, klockan poppar, Fia landar så att knappen trycks ner och klockan ringer,
-//! blommorna poppar och kritirisen sluter sig runt Fias ansikte; sedan 0,4 s svart. In: KORT=sv|en|de|pl.
+//! blommorna poppar (eller temats enda sak) och kritirisen sluter sig runt Fias ansikte; sedan 0,4 s svart. In: KORT=sv|en|de|pl, LJUS och TEMA som introt.
 use super::*;
 use kritan::kritan_ritar::Under;
 
@@ -13,7 +13,9 @@ const KY: f64 = 560.;
 const PX: f64 = 124.;
 const HOJD: f64 = 58.;   // klottrets halva höjd
 const LIN: f64 = 50.;    // kritstreckets bredd
-const KANT: f64 = 34.;   // så mycket bredare blir klistermärkets kant
+/// den ljusa kanten runt knappen när klottret är klart (så mycket bredare än strecket): ingen på dagen, bara klottret som introts titel
+/// (Sanna 2026-12-25), en tunn på kvällen som resten av världen. Kritans resa har kvar den breda, och KNAPPKANT=bred ger den (Gissa ljudet hemma)
+fn ljuskant(v: &Varld) -> f64 { if resa().is_some() || std::env::var("KNAPPKANT").as_deref() == Ok("bred") { 34. } else if v.ljus.kvall { KVALLSKANT } else { 0. } }
 const FIA_S: f64 = 0.4;
 const T_OPPNA: P = [0., 0.7];
 const T_KRITA: P = [0.55, 0.95];
@@ -27,7 +29,7 @@ const T_IRIS: [f64; 4] = [4.3, 5.4, 5.75, 6.25];   // irisen runt Fias ansikte: 
 const KLOCKA: &str = "M-50 98 Q-52 20 -40 -2 Q-24 -28 0 -30 Q24 -28 40 -2 Q52 20 50 98 Q66 104 66 116 L-66 116 Q-66 104 -50 98Z";
 
 pub struct Kort {
-    varld: Varld, tecken: Vec<Tecken>, flack_d: String,
+    varld: Varld, kant: f64, tecken: Vec<Tecken>, flack_d: String,
     drag: Vec<Drag>, ruta: [f64; 4], under: Under,
     mork: String, ljus: String, kritmatris: String,
     landa: P, klocka: P, vanta: P,
@@ -60,8 +62,9 @@ impl Kort {
             let o = Tecken { ch, x: -tw / 2. + (fore + till) / 2., t0: T_RITA[1] + j as f64 * 0.035 };
             fore = till; o
         }).collect();
-        let topp = KY - HOJD - LIN / 2. - KANT / 2.;   // klistermärkets överkant
-        Ok(Kort { varld: Varld::ny(), tecken, flack_d, drag, ruta, under: Under { farg: FARG.into(), k: 0.9, op: 0.82, blur: 0.03 },
+        let varld = Varld::ny(); let kant = ljuskant(&varld);
+        let topp = KY - HOJD - LIN / 2. - kant / 2.;   // knappens överkant, där Fia landar
+        Ok(Kort { varld, kant, tecken, flack_d, drag, ruta, under: Under { farg: FARG.into(), k: 0.9, op: 0.82, blur: 0.03 },
             mork: blanda(FARG, "#0a2238", 0.42), ljus: blanda(FARG, "#ffffff", 0.35), kritmatris: kritmatris(FARG),
             landa: [CX - w * 0.17, topp - 58. * FIA_S / 0.34 + 8.], klocka: [CX + w / 2. + 178., KY - 64.], vanta: [CX + w / 2. + 250., KY + 240.] })
     }
@@ -79,20 +82,22 @@ impl Kort {
         svgr!(<g filter="url(#boil)"><g transform={format!("translate({CX} {KY}) rotate(-1.5)")}>{v}</g></g>)
     }
 
-    /// knappen: klottret, och när det är klart skugga, djup och ljus kant under. `tryck` trycker ytan ner mot djupet
+    /// knappen: klottret, och när det är klart skugga och djup under (och ljus kant, se ljuskant). `tryck` trycker ytan ner mot djupet
     fn knapp<'a>(&'a self, t: f64, rit: Option<Svgr<'a>>, tryck: f64) -> Svgr<'a> {
         let tu = back((t - T_RITA[1]) / 0.32, 1.4);
-        let bred = f1(lerp(LIN, LIN + KANT, tu));
-        let streck = |farg: &'a str| svgr!(<path d={self.flack_d.as_str()} fill="none" stroke={farg} stroke-width={bred.clone()} stroke-linecap="round" stroke-linejoin="round" />);
+        let bred = f1(lerp(LIN, LIN + self.kant, tu));
+        let streck_b = |farg: &'a str, bred: String| svgr!(<path d={self.flack_d.as_str()} fill="none" stroke={farg} stroke-width={bred} stroke-linecap="round" stroke-linejoin="round" />);
+        let streck = |farg: &'a str| streck_b(farg, bred.clone());
         let klar = t > T_RITA[1];
+        let tunn = self.kant == KVALLSKANT;   // kvällen: den tunna kanten går också runt djupet, som på bokstäverna i introt
         let under = klar.then(|| svgr!(<g>
             <g filter="url(#sk-mjuk)" opacity="0.32" transform="translate(10 22)">{streck("#0b2a55")}</g>
-            <g transform={format!("translate({} {})", f2(4. * kl(tu)), f2(13. * kl(tu)))}>{streck(&self.mork)}</g>
+            <g transform={format!("translate({} {})", f2(4. * kl(tu)), f2(13. * kl(tu)))}>{Svgr::from(tunn.then(|| streck(&self.ljus)))}{streck_b(&self.mork, if tunn { f1(LIN) } else { bred.clone() })}</g>
         </g>));
         let yta = format!("translate({CX} {KY}) translate({} {}) scale({} {}) translate({} {})", f2(3. * tryck), f2(9. * tryck), f4(1. + 0.02 * tryck), f4(1. - 0.05 * tryck), -CX, -KY);
         svgr!(<g>
             {Svgr::from(under)}
-            <g transform={yta}>{Svgr::from(klar.then(|| streck(&self.ljus)))}{Svgr::from(rit)}{self.ord(t)}</g>
+            <g transform={yta}>{Svgr::from((klar && self.kant > 0.).then(|| streck(&self.ljus)))}{Svgr::from(rit)}{self.ord(t)}</g>
         </g>)
     }
 
@@ -152,7 +157,7 @@ impl Video for Kort {
             ljud("ringklocka-1.m4a", T_TRYCK, T_TRYCK + 1.2, 0.55, 0.4),
             ljud("glitter-1.m4a", T_TRYCK + 0.05, 0., 0.45, 0.),
         ];
-        v.extend(T_BLOMMOR.iter().enumerate().map(|(i, t)| ljud("plopp-1.m4a", t + 0.05, 0., 0.5 - i as f64 * 0.08, 0.)));
+        v.extend(T_BLOMMOR.iter().take(if tema().is_some() { 1 } else { 3 }).enumerate().map(|(i, t)| ljud("plopp-1.m4a", t + 0.05, 0., 0.5 - i as f64 * 0.08, 0.)));
         AudioMap::from(v)
     }
 

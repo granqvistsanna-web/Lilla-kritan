@@ -775,7 +775,13 @@
   ],
   "sakMun": 0,
   "sakBett": 0,
-  "sakPa": 0
+  "sakPa": 0,
+  "borste": 0,
+  "borstV": 0,
+  "borstX": -1,
+  "borstY": 0,
+  "borstNer": 0,
+  "skum": 0
  },
  "POSER": {
   "neutral": {
@@ -951,6 +957,19 @@
     6,
     6
    ]
+  },
+  "borstar": {
+   "namn": "borstar tänderna",
+   "armar": [
+    -233,
+    0
+   ],
+   "fram": [
+    1,
+    0
+   ],
+   "hand": 1,
+   "borste": 1
   },
   "stampar": {
    "namn": "stampar",

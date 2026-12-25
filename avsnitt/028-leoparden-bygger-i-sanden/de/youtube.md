@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 028 Der Leopard backt Sandkuchen
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-028-de.mp4` (4:18). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Sandkuchen / backen!". Inte uppladdad.
+**Schemalagd på YouTube 25 jan 2027 kl. 09:00:** https://youtu.be/6Ci8hYiEUqE (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-028-de.mp4` (4:18). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Sandkuchen / backen!".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

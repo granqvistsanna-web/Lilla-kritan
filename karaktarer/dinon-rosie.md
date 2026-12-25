@@ -2,7 +2,7 @@
 
 **Art:** dinosaurie (långhalsad unge, på fyra ben, 3D) · **Favoritsak:** dinosaurie 🦕 · **Status:** ⏳ 3D-modell och rigg från DA-1 (2026-12-19/20); DA-2-provet i `produktion/da2/enkel-scen/` (dino5, IK-gång, hundgång och hundspring) väntar på Sannas val
 
-**Internt namn:** Rosie (Sanna 2026-12-20). Bara i filer och anteckningar, sägs aldrig i film, sång eller YouTube-text. I det som sägs heter hon **dinon**.
+**Namn i det som sägs: Rosa** (Sanna 2026-12-25: *"kalla dom rosa och lilla istället"*, *"vi kör på deskriptiva namn"*). Från Dinoland 7 säger Malin *Rosa*; i avsnitt 1–6 heter hon *rosa dinon* (*dinon* när hon är ensam). **Rosie** (Sanna 2026-12-20) är bara filnamnet och sägs aldrig; det föreslogs som sagt namn 25/12 och byttes samma dag. Se [`format/dinoland.md`](../format/dinoland.md).
 
 > Den rosa 3D-dinon, hjälten i DA-1-proven (`mat-i-tradet.mp4`, `da1-dino-gang.mp4`) och nu huvudfiguren i **DA-2**, som börjar med ett riggprov av henne (Sanna 2026-12-20). Hon är inte [`dinon-tuta`](dinon-tuta.md) (det rosa ägget på två ben) och inte 2D-pappersdockan i `assets/karaktarer/dinon-tuta/premium/original/fyra-ben/lager2/`, även om hon är gjord efter den.
 >

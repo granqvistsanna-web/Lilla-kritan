@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 022 Der Hase frühstückt
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-022-de.mp4` (3:22). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Der Hase / frühstückt". Inte uppladdad.
+**Schemalagd på YouTube 19 jan 2027 kl. 09:00:** https://youtu.be/Cay9aLmCUmQ (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-022-de.mp4` (3:22). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Der Hase / frühstückt".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

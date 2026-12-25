@@ -8,20 +8,20 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 |---|---|---|
 | 🦋 Fjäril | Fjärilen Fia | 001 (B), 003 (B), 004 (B), 005 (B), 006 (S, plan), 007 (B, plan), 008 (S, plan), 011 (B, plan), 014 (S) |
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
-| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan) |
+| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan), 119 (träbussen, plan), 120 (träbussen, plan) |
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |
-| 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014, 103 (plan) |
+| 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014, 103 (plan), 118 (plan) |
 | 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan), 094 (plan), 095 (plan) |
 | 🚗 Bil | Bilen Brum, Rosa bilen (sak) | 005 (Rosa bilen), 019 (Rosa bilen, plan), 027 (röda bilen, plan), 037 (röda bilen) |
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
-| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan), 103 (plan) |
+| 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan), 103 (plan), 117 (manus) |
 | 🦕 Dinosaurie | Dinon Disa, Dinon Tuta | 005 (S), 006 (plan), 012 (S, plan), 033 (plan), 099 (plan), 101 (plan) |
 | 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014, 095 (plan), 107 (klistermärke i fönstret, plan) |
 | 🐯 Tiger | (ingen figur än) | |
 | 🦝 Tvättbjörn | (ingen figur än) | |
-| 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan) |
+| 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan), 116 (plan) |
 | 🐱 Katt | Katten Kaj | 009 (S, plan), 012 (plan), 025 (plan), 030 (plan), 038 (plan) |
 | 🦓 Zebra | Zebran Zebbe | 026 (plan), 027 (plan), 104 (klistermärke i fönstret, plan), 113 (plan) |
 | 🧸 Gosedjur | Gosekaninen, nallen (rekvisita) | 007, 008 (plan), 010 (plan), 013 (plan), 016 (B, plan), 026 (plan), 027 (plan), 037 |
@@ -158,3 +158,8 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **87. Borsta tänderna i två minuter** → 113 (sången vald 2026-12-24, plan), se `avsnitt/113-borsta-tanderna-i-tva-minuter/README.md`. Tandborstsång att borsta till: lejonet (uppe), zebran (nere) och alligatorn (den långa tandraden) borstar utan uppehåll i två minuter, sedan alla tre. "Var är tänderna?" – "Där är dom!". Ny sång, inte borstasångens melodi. |
 | **88. Kaninens dag** → 114 (✅ grind 1 godkänd 2026-12-24, på papperet), se `avsnitt/114-kaninens-dag/manus.md`. Första filmen i Kritans klocka (`format/kritans-klocka.md`), på det rena papperet som 109 och 112: kritan ritar en klocka, den korta visaren glider till fem klockslag och solen går i en båge över klockan. Kaninen går från sängen till klossarna, bordet och handfatet och tillbaka: sju vakna, tio leka (ett torn), tolv äta (tallriken är tom, kritan ritar en morot), sex borsta tänderna, sju sova. Fem klistermärken och dagsarket sist. | Kanel | Papperet | – |
 | **89. Älgens vecka** → 115 (✅ manuset godkänt 2026-12-24; 🟡 första förhandsvisningen i fframes 2026-12-24 utan röst, med veckosången sist, väntar på Sanna; rösten spelas in tidigast 28/12), se `avsnitt/115-algens-vecka/manus.md`. Piloten för Veckodagarna (`format/veckodagar.md`): älgen går längs sju väggar, en färg per dag, och gör det som hör dagen till (går till förskolan, målar, gräver med kaninen, äter pannkakor, myser, badar, vilar). *"På måndag går älgen till förskolan."*, ett märke per dag och arket i veckans ordning. | Ella, Kanel | Sju väggar (remsan) | – |
+| **90. Borsta tänderna på bondgården** → 116 (provbilder 2026-12-25, plan), se `avsnitt/116-borsta-tanderna-pa-bondgarden/README.md`. 113 med åsnan (uppe), hunden (nere) och hästen (den långa tandraden), samma badrum och samma sång med tre nya versrader. Ska ligga sist i Mix på bondgården. | Åke, Hugo, Hulda | Badrummet | – |
+| **91. Räven och kaninen gör tvärtom** → 117 (✅ grind 1 godkänd 2026-12-25), se `avsnitt/117-raven-och-kaninen-gor-tvartom/manus.md`. Kritans ord på papperet (`format/kritans-ord-pa-papperet.md`), den första med motsatser: räven gör något och kaninen gör tvärtom. Går/stannar, öppnar/stänger, tar på/tar av, drar/stoppar, bygger/river, somnar/vaknar. | Rut, Kanel | Papperet | – |
+| **92. Vad gör elefanten?** → 118 (manusutkast 2026-12-25, väntar på Sanna), se `avsnitt/118-vad-gor-elefanten/manus.md`. Charad i Kritans ord på papperet med nio handlingsord, kycklingen är gäst. | Elsa, Pip | Papperet | – |
+| **93. Bussen till Sydpolen** → 119 (✅ grind 1 godkänd 2026-12-25), se `avsnitt/119-bussen-till-sydpolen/manus.md`. Kritans resa: nallen åker bussen på isen i söder, fyra stopp (albatrossen, sjöelefanten, späckhuggaren, pingvinerna som skuttar upp ur vattnet), fikapaus, framme vid den blå isgrottan. | nallen | bussen, Sydpolen | istappen, isgrottan, vågen |
+| **94. Bussen till havet** → 120 (✅ grind 1 godkänd 2026-12-25), se `avsnitt/120-bussen-till-havet/manus.md`. Kritans resa: nallen åker bussen på havets botten, fyra stopp (krabban, sköldpaddan, bläckfisken, delfinen som simmar runt bussen), fikapaus, framme vid den stora korallen. | nallen | bussen, havet | snäckan, sjögräset, korallen |

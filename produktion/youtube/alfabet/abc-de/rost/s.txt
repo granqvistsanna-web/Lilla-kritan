@@ -7,7 +7,7 @@ s06  [warm] Dem Seehund ist kalt.
 s07  [playful] Lieber Malstift, malst du was Warmes, das leuchtet?
 s08  [curious] Was sagst du, kleiner Seehund?
 s09  [curious] Es soll mit S anfangen?
-s10  [surprised] Oh! Ein Mond!
+s10  [surprised] Ein Mond!
 s11  [surprised] Huch! Jetzt ist es ja Nacht!
 s12  [playful] Mond fängt nicht mit S an.
 s13  [warm] Tschüss, Mond!

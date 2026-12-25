@@ -9,8 +9,8 @@ o08  [surprised] Huch! Der Teller ist leer!
 o09  [playful] Lieber Malstift, malst du was Leckeres?
 o10  [curious] Was sagst du, kleiner Otter?
 o11  [curious] Es soll mit O anfangen?
-o12  [surprised] Oh! Eine Katze!
-o13  [playful] Die Katze will auch was Leckeres!
+o12  [surprised] Eine Katze!
+o13  [playful] Die Katze wollte nur mal schauen!
 o14  [playful] Katze fängt nicht mit O an.
 o15  [warm] Tschüss, liebe Katze!
 o16  [playful] Was Leckeres mit O, bitte!

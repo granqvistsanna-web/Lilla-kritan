@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Alla tyska ABC-manus ur ett ställe. python3 abc-de/manus.py  ->  abc-de/manus.md (tyska + svensk betydelse) och abc-de/rost/<b>.txt (att spela in).
+"""Alla tyska ABC-manus ur ett ställe. python3 abc-de/manus.py  ->  abc-de/manus.md (tyska + svensk betydelse) och abc-de/rost/<b>.txt (att spela in), ../abc-de-fast/rost.txt (raderna som är lika i alla bokstäver) och ../abc-h-recept-3/de/rost.txt.
 Raderna som är lika i alla bokstäver står i GEMENSAMT och spelas in en gång. Ändra här, inte i de skapade filerna."""
 import os
 H = os.path.dirname(os.path.abspath(__file__))
 TAG = dict(h='happy', w='warm', c='curious', p='playful', s='surprised', l='laughs')
 ART = dict(m=('Ein', 'der', 'den', 'er', 'kleiner'), f=('Eine', 'die', 'die', 'sie', 'kleine'), n=('Ein', 'das', 'das', 'es', 'kleines'), p=('', 'die', 'die', 'sie', ''), x=('', 'das', 'das', 'es', ''))
-GEMENSAMT = '''hallo|w|Hallo!|Hej!
-malt-buchstaben|w|Schau mal! Der Malstift malt einen Buchstaben.|Titta! Kritan ritar en bokstav.
-spielen|c|Wollen wir zusammen spielen?|Ska vi leka tillsammans?
-los|h|Au ja! Los geht's!|Åh ja! Nu börjar vi!
-was-malt|c|Was malt der Malstift denn jetzt?|Vad ritar kritan nu?
-hm|c|Hm… wer ist das wohl?|Hm … vem är det, månne?
-kannst-du|p|Kannst du das, lieber Malstift?|Kan du det, kära kritan?
-was-wird|c|Was wird das wohl?|Vad blir det?
-frech|l|Haha! So ein frecher Malstift!|Ha ha! Vilken busig krita!
-noch-mal|h|Wir versuchen es noch mal!|Vi försöker en gång till!
-danke|h|Danke, lieber Malstift!|Tack, kära kritan!
-kloetze|h|Jetzt spielen wir mit den Klötzen!|Nu leker vi med klossarna!
-schau-genau|c|Schau genau hin!|Titta noga!
-was-macht|s|Huch! Was macht der Malstift denn da?|Oj! Vad gör kritan där?
-tanzen|h|Jetzt wird getanzt!|Nu blir det dans!
-tschuess|w|Tschüss! Bis bald!|Hej då! Vi ses snart!'''
+GEMENSAMT = '''p-hej-hej|w|Hallo!|Hej!
+p-kritan-ritar|w|Schau mal! Der Malstift malt einen Buchstaben.|Titta! Kritan ritar en bokstav.
+n-ska-vi-leka|c|Wollen wir zusammen spielen?|Ska vi leka tillsammans?
+n-ja-vad-kul|h|Au ja! Los geht's!|Åh ja! Nu börjar vi!
+n-vad-ritar-nu|c|Was malt der Malstift denn jetzt?|Vad ritar kritan nu?
+p-hmm|c|Hm?|Hm?
+p-vem|c|Wer ist das wohl?|Vem är det, månne?
+n-kan-du-kritan|p|Kannst du das, lieber Malstift?|Kan du det, kära kritan?
+p-vad-blir|c|Was wird das wohl?|Vad blir det?
+n-busiga|l|Haha! So ein frecher Malstift!|Ha ha! Vilken busig krita!
+p-engang|h|Wir versuchen es noch mal!|Vi försöker en gång till!
+n-tack|h|Danke, lieber Malstift!|Tack, kära kritan!
+p-nuleker|h|Jetzt spielen wir mit den Klötzen!|Nu leker vi med klossarna!
+n-titta-noga-1|c|Schau genau hin!|Titta noga!
+n-vad-gor-kritan|s|Huch! Was macht der Malstift denn da?|Oj! Vad gör kritan där?
+p-nu-dansar|h|Jetzt wird getanzt!|Nu blir det dans!
+p-hej-da-slut|w|Tschüss! Bis bald!|Hej då! Vi ses snart!'''
 M = 'lieber Malstift'
 # bokstav, scen att utgå från, ord 1 / fel sak / ord 2 / ord 3 (tyska, genus, svenska), sedan berättelsen: behov, fel, önskan, efter ord 2, före ord 3, efter ord 3.
 # '+': bokstaven finns inne i ordet i stället för först. '=': den gemensamma "Danke, lieber Malstift!".
@@ -45,10 +46,10 @@ B = [
  ['p Der Cookie rollt zum Cabrio.|Kakan rullar till cabrioleten.','h Jetzt ist der Cookie ein Rad!|Nu är kakan ett hjul!','h Brumm, brumm! Gute Fahrt!|Brum, brum! Trevlig resa!']),
 ('D','D',('Dino','m','dino'),('Schwein','n','gris'),('Dose','f','burk'),('Drache','m','drake'),
  ['w Der Dino will jemanden besuchen.|Dinon vill hälsa på någon.','c Aber wo kann er denn klopfen?|Men var kan den knacka?',f'p {M}, malst du was zum Anklopfen?|Kära kritan, ritar du något att knacka på?'],
- 'p Beim Schwein klopft man doch nicht an!|På en gris knackar man ju inte!','p Was zum Anklopfen mit D, bitte!|Något att knacka på på D, tack!',
+ 'p Ein Schwein ist doch keine Tür!|En gris är ju ingen dörr!','p Was zum Anklopfen mit D, bitte!|Något att knacka på på D, tack!',
  ['p Klopf, klopf, klopf!|Knack, knack, knack!','c Ist da jemand drin?|Är det någon där inne?','p Noch mal! Klopf, klopf!|En gång till! Knack, knack!'],
- f'c Wer wohnt denn in der Dose? Malst du es, {M}?|Vem bor i burken? Ritar du det, kära kritan?',
- ['s Schau mal! Der Drache guckt raus!|Titta! Draken tittar ut!','w Hallo, kleiner Drache!|Hej, lilla draken!','h Jetzt hat der Dino einen Freund!|Nu har dinon en vän!']),
+ f'c Wer wohnt denn in der Dose? Malst du uns das, {M}?|Vem bor i burken? Ritar du det, kära kritan?',
+ ['s Schau mal! Der Drache schaut raus!|Titta! Draken tittar ut!','w Hallo, kleiner Drache!|Hej, lilla draken!','h Jetzt hat der Dino einen Freund!|Nu har dinon en vän!']),
 ('E','E',('Elefant','m','elefant'),('Katze','f','katt'),('Esel','m','åsna'),('Erdbeere','f','jordgubbe'),
  ['w Der Elefant will spielen.|Elefanten vill leka.','w Aber er ist ganz allein.|Men den är alldeles ensam.',f'p {M}, malst du einen Freund?|Kära kritan, ritar du en vän?'],
  'p Die Katze will lieber allein spielen!|Katten vill hellre leka själv!','p Einen Freund mit E, bitte!|En vän på E, tack!',
@@ -59,7 +60,7 @@ B = [
  ['h Das Flugzeug will um die Wette fliegen.|Flygplanet vill flyga ikapp.','w Aber es ist ganz allein.|Men det är alldeles ensamt.',f'p {M}, malst du einen Freund für das Flugzeug?|Kära kritan, ritar du en vän till flygplanet?'],
  'p Die Kuh kann doch nicht fliegen!|Kon kan ju inte flyga!','p Einen Freund mit F, bitte!|En vän på F, tack!',
  ['w Hallo, kleine Fledermaus!|Hej, lilla fladdermusen!','c Fliegst du mit?|Flyger du med?','p Flatter, flatter, flatter!|Fladder, fladder, fladder!'],
- f'c Aber wohin denn? Malst du es, {M}?|Men vart då? Ritar du det, kära kritan?',
+ f'c Aber wohin denn? Malst du uns das, {M}?|Men vart då? Ritar du det, kära kritan?',
  ['h Eins… zwei… drei… los!|Ett … två … tre … kör!','h Geschafft! Beide sind da!|Klart! Båda är framme!']),
 ('G','G',('Giraffe','f','giraff'),('Katze','f','katt'),('Grashüpfer','m','gräshoppa'),('Gurke','f','gurka'),
  ['h Die Giraffe will hüpfen.|Giraffen vill hoppa.','w Zu zweit macht das mehr Spaß.|På tu man hand är det roligare.',f'p {M}, malst du einen Freund?|Kära kritan, ritar du en vän?'],
@@ -68,16 +69,16 @@ B = [
  f'w Puh, ist das warm! Malst du was Kühles, {M}?|Puh, vad varmt! Ritar du något svalt, kära kritan?',
  ['p Knack! Die Giraffe beißt ab.|Knak! Giraffen tar en tugga.','h Und jetzt der Grashüpfer!|Och nu gräshoppan!','h Mmm, schön frisch!|Mmm, vad fräscht!']),
 ('H','H',('Hund','m','hund'),('Schwein','n','gris'),('Hut','m','hatt'),('Hummel','f','humla'),
- ['w Puh! Ist das heiß!|Puh! Vad hett det är!','w Der Hund braucht Schatten auf dem Kopf.|Hunden behöver skugga på huvudet.',f'p {M}, malst du was, das Schatten macht?|Kära kritan, ritar du något som ger skugga?'],
- 'p Das Schwein ist doch kein Hut!|Grisen är ju ingen hatt!','p Was mit H für den Kopf, bitte!|Något på H till huvudet, tack!',
+ ['w Puh! Ist das heiß!|Puh! Vad hett det är!','w Der Hund braucht Schatten.|Hunden behöver skugga.',f'p {M}, malst du was, das Schatten macht?|Kära kritan, ritar du något som ger skugga?'],
+ 'p Ein Schwein gehört doch nicht auf den Kopf!|En gris hör ju inte hemma på huvudet!','p Was mit H für den Kopf, bitte!|Något på H till huvudet, tack!',
  ['w Bitte schön, kleiner Hund!|Varsågod, lilla hunden!','h Hut auf!|På med hatten!','w Ah, schön schattig!|Åh, skön skugga!','=','c Schau mal, am Hut ist eine Blume!|Titta, det sitter en blomma på hatten!'],
  f'p {M}, malst du noch was mit H?|Kära kritan, ritar du något mer på H?',
  ['w Hallo, kleine Hummel!|Hej, lilla humlan!','p Summ, summ! Die Hummel fliegt zum Hut.|Surr, surr! Humlan flyger till hatten.','h Da! Sie sitzt auf der Blume!|Där! Den sitter på blomman!','p Huch! Der Hut wackelt!|Oj! Hatten vickar!','h Und der Hund kichert!|Och hunden fnissar!']),
 ('I','I',('Igel','m','igelkott'),('Töpfchen','n','potta'),('Insel','f','ö'),('Iglu','n','igloo'),
- ['w Der Igel will ein Häuschen bauen.|Igelkotten vill bygga ett litet hus.','c Aber wo denn?|Men var då?',f'p {M}, malst du einen Platz für das Häuschen?|Kära kritan, ritar du en plats för huset?'],
+ ['w Der Igel will ein Haus bauen.|Igelkotten vill bygga ett litet hus.','c Aber wo denn?|Men var då?',f'p {M}, malst du einen Platz für das Haus?|Kära kritan, ritar du en plats för huset?'],
  'p Auf dem Töpfchen kann man doch nicht bauen!|På pottan kan man ju inte bygga!','p Einen Platz mit I, bitte!|En plats på I, tack!',
  ['h Hopp! Der Igel springt auf die Insel.|Hopp! Igelkotten hoppar upp på ön.','='],
- f'c Und das Häuschen? Malst du eins mit I, {M}?|Och huset? Ritar du ett på I, kära kritan?',
+ f'c Und das Haus? Malst du eins mit I, {M}?|Och huset? Ritar du ett på I, kära kritan?',
  ['w Das ist ein Haus aus Schnee.|Det är ett hus av snö.','p Schnell rein, kleiner Igel!|Snabbt in, lilla igelkotten!','c Wo ist der Igel denn?|Var är igelkotten?','h Kuckuck! Da ist er!|Tittut! Där är den!']),
 ('J','J',('Junge','m','pojke'),('Eis','n','glass'),('Jacke','f','jacka'),('Joghurt','m','yoghurt'),
  ['s Brrr! Dem Jungen ist kalt!|Brr! Pojken fryser!','w Er braucht was Warmes zum Anziehen.|Han behöver något varmt att ta på sig.',f'p {M}, malst du was Warmes?|Kära kritan, ritar du något varmt?'],
@@ -87,16 +88,16 @@ B = [
  ['h Mmm, lecker!|Mmm, gott!','p Noch ein Löffel!|En sked till!','h Alles aufgegessen!|Allt är uppätet!']),
 ('K','K',('Kaninchen','n','kanin'),('Schwein','n','gris'),('Kuchen','m','tårta'),('Krone','f','krona'),
  ['h Das Kaninchen hat Geburtstag!|Kaninen fyller år!',f'p {M}, malst du was Leckeres?|Kära kritan, ritar du något gott?'],
- 'p Das Schwein will wohl mitfeiern!|Grisen vill nog vara med och fira!','p Was Leckeres mit K, bitte!|Något gott på K, tack!',
+ 'p Das Schwein wollte nur mal schauen!|Grisen ville bara titta!','p Was Leckeres mit K, bitte!|Något gott på K, tack!',
  ['w Bitte schön, kleines Kaninchen!|Varsågod, lilla kaninen!','c Schau mal, da brennt eine Kerze!|Titta, där brinner ett ljus!','p Pusten!|Blås!','h Die Kerze ist aus!|Ljuset är släckt!','='],
  f'p {M}, malst du noch was Schönes mit K?|Kära kritan, ritar du något fint till på K?',
  ['p Krone auf!|På med kronan!','h So ein schönes Kaninchen!|Vilken fin kanin!','h Alles Gute zum Geburtstag!|Grattis på födelsedagen!']),
 ('L','L',('Lamm','n','lamm'),('Kuh','f','ko'),('Lastwagen','m','lastbil'),('Laub','x','löv'),
- ['h Das Lamm will Kuckuck spielen.|Lammet vill leka tittut.','c Aber wo passt es dahinter?|Men vad får det plats bakom?',f'p {M}, malst du was Großes?|Kära kritan, ritar du något stort?'],
+ ['h Das Lamm will Kuckuck spielen.|Lammet vill leka tittut.','c Aber hinter was denn?|Men bakom vad då?',f'p {M}, malst du was Großes?|Kära kritan, ritar du något stort?'],
  'p Die Kuh läuft doch weg!|Kon går ju i väg!','p Was Großes mit L, bitte!|Något stort på L, tack!',
  ['p Schnell dahinter, kleines Lamm!|Snabbt bakom, lilla lammet!','c Wo ist das Lamm denn?|Var är lammet?','h Kuckuck! Da ist es!|Tittut! Där är det!','p Noch mal! Kuckuck!|En gång till! Tittut!','='],
  f'p {M}, malst du noch was mit L?|Kära kritan, ritar du något mer på L?',
- ['h Ein großer Haufen Laub!|En stor hög löv!','p Hinein ins Laub!|In i löven!','c Oh, ich sehe zwei Ohren!|Åh, jag ser två öron!','h Kuckuck!|Tittut!','h Hui! Das Laub fliegt!|Hui! Löven flyger!']),
+ ['h So ein großer Laubhaufen!|En stor hög löv!','p Rein ins Laub!|In i löven!','c Oh, ich sehe zwei Ohren!|Åh, jag ser två öron!','h Kuckuck!|Tittut!','h Hui! Das Laub fliegt!|Hui! Löven flyger!']),
 ('M','M',('Maus','f','mus'),('Katze','f','katt'),('Mond','m','måne'),('Mütze','f','mössa'),
  ['w Die Maus gähnt. Sie ist müde.|Musen gäspar. Den är trött.','w Aber es ist so dunkel hier.|Men det är så mörkt här.',f'p {M}, malst du was, das leuchtet?|Kära kritan, ritar du något som lyser?'],
  'p Die Katze will doch spielen, nicht schlafen!|Katten vill ju leka, inte sova!','p Was mit M, das leuchtet, bitte!|Något på M som lyser, tack!',
@@ -104,19 +105,19 @@ B = [
  f's Brrr! Die Maus hat kalte Ohren. Malst du was Warmes, {M}?|Brr! Musen har kalla öron. Ritar du något varmt, kära kritan?',
  ['p Mütze auf! Über beide Ohren!|På med mössan! Över båda öronen!','w Ah, schön kuschelig!|Åh, mysigt!','w Gute Nacht, kleine Maus! Schlaf schön!|God natt, lilla musen! Sov gott!','h Guten Morgen, kleine Maus!|God morgon, lilla musen!']),
 ('N','ny (rullandet ur A)',('Nashorn','n','noshörning'),('Auto','n','bil'),('Nuss','f','nöt'),('Nest','n','bo'),
- ['h Das Nashorn will was rollen.|Noshörningen vill rulla något.','w Aber hier ist gar nichts.|Men här finns ingenting.',f'p {M}, malst du was Kleines?|Kära kritan, ritar du något litet?'],
+ ['h Das Nashorn will was anstupsen.|Noshörningen vill knuffa på något.','w Aber hier ist gar nichts.|Men här finns ingenting.',f'p {M}, malst du was Kleines?|Kära kritan, ritar du något litet?'],
  'p Das Auto ist doch viel zu groß!|Bilen är ju alldeles för stor!','p Was Kleines mit N, bitte!|Något litet på N, tack!',
  ['p Ein Stups mit der Nase! Kuller, kuller!|En knuff med nosen! Rull, rull!','s Huch! Die Nuss rollt ja weg!|Oj! Nöten rullar ju i väg!'],
- f'c Wo kann die Nuss denn liegen? Malst du es, {M}?|Var kan nöten ligga? Ritar du det, kära kritan?',
+ f'c Wo kommt die Nuss denn hin? Malst du uns das, {M}?|Var kan nöten ligga? Ritar du det, kära kritan?',
  ['p Noch ein Stups! Kuller, kuller, plopp!|En knuff till! Rull, rull, plopp!','h Die Nuss liegt im Nest!|Nöten ligger i boet!','h Toll gemacht, kleines Nashorn!|Bra gjort, lilla noshörningen!']),
 ('O','O (engelska)',('Otter','m','utter'),('Katze','f','katt'),('Orange','f','apelsin'),('Ochse','m','oxe'),
  ['c Schau mal, ein Teller!|Titta, en tallrik!','w Der Otter bekommt Besuch.|Uttern ska få besök.','s Huch! Der Teller ist leer!|Oj! Tallriken är tom!',f'p {M}, malst du was Leckeres?|Kära kritan, ritar du något gott?'],
- 'p Die Katze will auch was Leckeres!|Katten vill också ha något gott!','p Was Leckeres mit O, bitte!|Något gott på O, tack!',
+ 'p Die Katze wollte nur mal schauen!|Katten ville bara titta!','p Was Leckeres mit O, bitte!|Något gott på O, tack!',
  ['p Hopp, auf den Teller!|Hopp, upp på tallriken!','='],'c Oh! Wer kommt denn da?|Åh! Vem kommer där?',
  ['w Hallo, lieber Ochse! Komm rein!|Hej, kära oxen! Kom in!','h Der Otter und der Ochse essen zusammen.|Uttern och oxen äter tillsammans.','h Mampf, mampf! Lecker!|Mums, mums! Gott!']),
 ('P','P (engelska)',('Panda','m','panda'),('Ente','f','anka'),('Palmblatt','n','palmblad'),('Pinguin','m','pingvin'),
  ['c Schau mal, eine Wolke!|Titta, ett moln!','s Tropf, tropf! Es regnet!|Dropp, dropp! Det regnar!','w Oje! Der Panda wird ganz nass.|Oj då! Pandan blir alldeles blöt.',f'p {M}, malst du was gegen den Regen?|Kära kritan, ritar du något mot regnet?'],
- 'p Die Ente mag den Regen!|Ankan gillar regnet!','p Was gegen den Regen mit P, bitte!|Något mot regnet på P, tack!',
+ 'p Die Ente mag den Regen!|Ankan gillar regnet!','p Was mit P gegen den Regen, bitte!|Något mot regnet på P, tack!',
  ['h Jetzt bleibt der Panda trocken!|Nu håller sig pandan torr!','='],'c Platsch, platsch! Wer kommt denn da?|Plask, plask! Vem kommer där?',
  ['w Oje! Der Pinguin ist ganz nass.|Oj då! Pingvinen är alldeles blöt.','w Komm her! Hier ist Platz für zwei.|Kom hit! Här finns plats för två.','h Schau mal, der Regen ist weg!|Titta, regnet är borta!','p Platsch! Rein in die Pfütze!|Plask! Ner i vattenpölen!']),
 ('Q','Q (quokkan)',('Quokka','n','quokka'),('Kissen','n','kudde'),('Quilt','m','lapptäcke'),('Quietscheente','f','badanka som piper'),
@@ -136,7 +137,7 @@ B = [
  ['w Hallo, kleiner Seestern!|Hej, lilla sjöstjärnan!','c Willst du auch in die Sonne?|Vill du också sola?','h Jetzt liegen beide in der Sonne.|Nu ligger båda i solen.']),
 ('T','T',('Teddy','m','nalle'),('Frosch','m','groda'),('Trommel','f','trumma'),('Triceratops','m','triceratops'),
  ['h Der Teddy klatscht!|Nallen klappar!','w Er will Musik machen.|Den vill spela musik.',f'p {M}, malst du was zum Musikmachen?|Kära kritan, ritar du något att spela på?'],
- 'p Der Frosch will auch Musik machen!|Grodan vill också spela!','p Was zum Musikmachen mit T, bitte!|Något att spela på på T, tack!',
+ 'p Der Frosch macht doch nur quak, quak!|Grodan säger ju bara kvack, kvack!','p Was zum Musikmachen mit T, bitte!|Något att spela på på T, tack!',
  ['p Bumm, bumm, bumm!|Bom, bom, bom!','h Der Teddy trommelt!|Nallen trummar!','='],'c Oh! Wer hat die Trommel denn gehört?|Åh! Vem har hört trumman?',
  ['w Hallo, kleiner Triceratops!|Hej, lilla triceratopsen!','p Stampf, stampf! Er macht mit!|Stamp, stamp! Den är med!','h Der Teddy trommelt, und der Triceratops stampft.|Nallen trummar, och triceratopsen stampar.']),
 ('U','U',('Uhu','m','uv'),('Sonne','f','sol'),('Uhr','f','klocka'),('Ufo','n','ufo'),
@@ -149,7 +150,7 @@ B = [
  'p Der Stiefel ist doch nichts für eine Blume!|Stöveln är ju inget för en blomma!','p Was mit V für die Blume, bitte!|Något på V till blomman, tack!',
  ['p Wasser rein! Gluck, gluck!|I med vattnet! Gluck, gluck!','p Und jetzt die Blume!|Och nu blomman!','h Schau mal, wie sie sich freut!|Titta så glad den blir!','='],
  f'p {M}, malst du noch eine Blume mit V?|Kära kritan, ritar du en blomma till på V?',
- ['w Das Veilchen ist ganz lila.|Violen är alldeles lila.','p Rein in die Vase!|Ner i vasen!','h Wie schön!|Vad fint!']),
+ ['w Das Veilchen duftet so schön.|Violen doftar så gott.','p Rein in die Vase!|Ner i vasen!','h Wie schön!|Vad fint!']),
 ('W','V (svenska)',('Wal','m','val'),('Badeente','f','badanka'),('Wolke','f','moln'),('Wassermelone','f','vattenmelon'),
  ['c Schau mal, eine kleine Pflanze!|Titta, en liten planta!','w Oje! Sie hat Durst.|Oj då! Den är törstig.','p Der Wal pustet. Pfff! Nur Luft!|Valen blåser. Pfff! Bara luft!',f'p {M}, malst du was mit Wasser?|Kära kritan, ritar du något med vatten?'],
  'p Die Badeente will doch nur baden!|Badankan vill ju bara bada!','p Was Nasses mit W, bitte!|Något blött på W, tack!',
@@ -159,7 +160,7 @@ B = [
  ['h Das Taxi will Musik machen. Tut, tut!|Taxin vill spela musik. Tut, tut!','w Aber es kann nur tuten.|Men den kan bara tuta.',f'p {M}, malst du was zum Musikmachen?|Kära kritan, ritar du något att spela på?'],
  'p Bumm! Das ist eine Trommel!|Bom! Det är en trumma!','p Was zum Musikmachen mit X, bitte!|Något att spela på med X, tack!',
  ['p Pling, plang, plong!|Pling, plang, plong!','h Wie schön das klingt!|Så fint det låter!','='],
- f'w Jetzt räumen wir auf. Malst du was zum Reintun, {M}?|Nu städar vi. Ritar du något att lägga den i, kära kritan?',
+ f'w Jetzt räumen wir auf. Wo kommt das Xylofon rein? Malst du uns das, {M}?|Nu städar vi. Vad ska xylofonen ligga i? Ritar du det, kära kritan?',
  ['p Rein mit dem Xylofon!|I med xylofonen!','p Klapp! Deckel zu!|Klapp! På med locket!','h Alles aufgeräumt!|Allt är undanplockat!']),
 ('Y','Y',('Leopard','m','leopard'),('Eimer','m','hink'),('Yak','n','jak'),('Yeti','m','yeti'),
  ['c Was macht der Leopard denn da?|Vad gör leoparden där?','h Der Leopard macht Yoga!|Leoparden gör yoga!','h Yoga fängt mit Y an!|Yoga börjar på Y!','p Ganz hoch strecken!|Sträck dig högt upp!','w Zu zweit macht Yoga mehr Spaß.|På tu man hand är yoga roligare.',f'p {M}, malst du einen Freund?|Kära kritan, ritar du en vän?'],
@@ -174,9 +175,9 @@ B = [
  ['h So eine schöne Zucchini!|Vilken fin zucchini!','w Danke, lieber Zeppelin!|Tack, kära zeppelinaren!']),
 ('Ä','Ä',('Äffchen','n','liten apa'),('Ballon','m','ballong'),('Äpfel','p','äpplen'),('Äste','p','grenar'),
  ['h Schau mal, eine Rutsche!|Titta, en rutschkana!','w Das Äffchen will nicht allein rutschen.|Den lilla apan vill inte åka ensam.',f'p {M}, malst du was zum Mitrutschen?|Kära kritan, ritar du något som kan åka med?'],
- 'p Der Ballon rutscht nicht, der fliegt weg!|Ballongen åker inte, den flyger i väg!','p Was zum Rutschen mit Ä, bitte!|Något som kan åka på Ä, tack!',
+ 'p Der Ballon rutscht nicht, der fliegt weg!|Ballongen åker inte, den flyger i väg!','p Was zum Mitrutschen mit Ä, bitte!|Något som kan åka på Ä, tack!',
  ['p Hui! Die Äpfel rutschen!|Hui! Äpplena åker!','p Und das Äffchen hinterher! Hui!|Och den lilla apan efter! Hui!','='],
- f'c Wo kommen die Äpfel denn her? Malst du es, {M}?|Var kommer äpplena ifrån? Ritar du det, kära kritan?',
+ f'c Wo kommen die Äpfel denn her? Malst du uns das, {M}?|Var kommer äpplena ifrån? Ritar du det, kära kritan?',
  ['h Da hängen noch mehr Äpfel!|Där hänger det fler äpplen!','p Pflücken! Und noch mal rutschen!|Plocka! Och åka en gång till!','p Hui!|Hui!']),
 ('Ö+','Ö (havet)',('Löwe','m','lejon'),('Buch','n','bok'),('Brötchen','n','bulle'),('Möwe','f','fiskmås'),
  ['w Der Löwe ist am Meer.|Lejonet är vid havet.','w Er hat Hunger.|Det är hungrigt.',f'p {M}, malst du was Leckeres?|Kära kritan, ritar du något gott?'],
@@ -200,7 +201,8 @@ gross = lambda s: s[0].upper() + s[1:]
 def rader(b):
     L, _, h, f, o2, o3, behov, fel, vill, efter2, fore3, efter3 = b
     inne = L.endswith('+'); L = L.rstrip('+'); N = 'Eszett' if L == 'ß' else L
-    mit = (lambda w, auch='': f'{w} hat {"auch " if auch else ""}ein {N}!') if inne else (lambda w, auch='': f'{w} fängt {"auch " if auch else ""}mit {N} an!')
+    fa = lambda w: 'fangen' if w in ('Äpfel', 'Äste') else 'fängt'
+    mit = (lambda w, auch='': f'{w} hat {"auch " if auch else ""}ein {N}!') if inne else (lambda w, auch='': f'{w} {fa(w)} {"auch " if auch else ""}mit {N} an!')
     svm = (lambda w, o='': f'{w} har {o}ett {N}!') if inne else (lambda w, o='': f'{w} börjar {o}på {N}!')
     ein = lambda o: f'{ART[o[1]][0]} {o[0]}'.strip()
     lieb = {'Clown': 'lieber Clown', 'Taxi': 'liebes Taxi', 'Strauß': 'lieber Strauß', 'Roboter': 'lieber Roboter', 'Flugzeug': 'liebes Flugzeug', 'Affe': 'kleiner Affe', 'Äffchen': 'liebes Äffchen'}.get(h[0], f'{ART[h[1]][4]} {h[0]}')
@@ -209,37 +211,44 @@ def rader(b):
     g = lambda n: r.append(('g', *next(x.split('|') for x in GEMENSAMT.splitlines() if x.startswith(n + '|'))[1:]))
     def e(tag, de, sv): r.append(('e', tag, de, sv))
     def s(x):
-        if x == '=': return g('danke')
+        if x == '=': return g('n-tack')
         a, sv = x.split('|'); e(a[0], gross(a[2:]), sv)
     svh = h[2]
-    g('hallo'); g('malt-buchstaben'); e('h', f'Das ist der Buchstabe {N}!', f'Det här är bokstaven {N}!')
+    g('p-hej-hej'); g('p-kritan-ritar'); e('h', f'Das ist der Buchstabe {N}!', f'Det här är bokstaven {N}!')
     if L == 'X': e('c', 'Das X sieht aus wie ein Kreuz!', 'X ser ut som ett kryss!')
-    e('h', f'Hallo, {N}!', f'Hej, {N}!'); g('spielen'); g('los'); g('was-malt'); g('hm')
+    e('h', f'Hallo, {N}!', f'Hej, {N}!'); g('n-ska-vi-leka'); g('n-ja-vad-kul'); g('n-vad-ritar-nu'); g('p-hmm'); g('p-vem')
     e('h', ein(h) + '!', gross(svh) + '!')
     if L != 'Y': e('h', mit(h[0]), svm(gross(svh)))
     e('w', f'Hallo, {lieb}!', f'Hej! (till: {svh})')
     for x in behov: s(x)
     e('c', f'Was sagst du, {lieb}?', f'Vad säger du? (till: {svh})')
     e('c', f'Da muss ein {N} drin sein?' if inne else f'Es soll mit {N} anfangen?', f'Måste det ha ett {N}?' if inne else f'Ska det börja på {N}?')
-    g('kannst-du'); g('was-wird'); e('s', f'Oh! {ein(f)}!', f'Åh! {gross(f[2])}!'); g('frech'); s(fel)
+    g('n-kan-du-kritan'); g('p-vad-blir'); e('s', f'{ein(f)}!', f'{gross(f[2])}!'); g('n-busiga'); s(fel)
     e('p', f'{f[0]} hat kein {N}.' if inne else f'{f[0]} fängt nicht mit {N} an.', f'{gross(f[2])} har inget {N}.' if inne else f'{gross(f[2])} börjar inte på {N}.')
-    e('w', f'Tschüss, {fl}!', f'Hej då! (till: {f[2]})'); g('noch-mal'); s(vill); g('was-wird')
+    e('w', f'Tschüss, {fl}!', f'Hej då! (till: {f[2]})'); g('p-engang'); s(vill); g('p-vad-blir')
     e('h', ein(o2) + '!', gross(o2[2]) + '!'); e('h', mit(o2[0], 1), svm(gross(o2[2]), 'också ' if not inne else 'också '))
     for x in efter2: s(x)
     s(fore3); e('h', ein(o3) + '!', gross(o3[2]) + '!'); e('h', mit(o3[0], 1), svm(gross(o3[2]), 'också '))
     for x in efter3: s(x)
-    g('kloetze'); g('schau-genau'); e('c', f'Wo ist {ART[h[1]][1]} {h[0]}?', f'Var är … ? ({svh})'); e('h', f'Da ist {er}!', 'Där!')
-    g('was-macht'); e('l', f'Haha! Der Malstift hat {ART[f[1]][2]} {f[0]} fallen lassen!', f'Ha ha! Kritan tappade … ! ({f[2]})')
+    g('p-nuleker'); g('n-titta-noga-1'); (e('c', 'Wo siehst du Yoga?', 'Var ser du yoga? (klossen visar leoparden på yogamattan)'), e('h', 'Da! Yoga!', 'Där! Yoga!')) if L == 'Y' else (e('c', f'Wo ist {ART[h[1]][1]} {h[0]}?', f'Var är … ? ({svh})'), e('h', f'Da ist {er}!', 'Där!'))
+    g('n-vad-gor-kritan'); e('l', f'Haha! Der Malstift hat {ART[f[1]][2]} {f[0]} fallen lassen!', f'Ha ha! Kritan tappade … ! ({f[2]})')
     e('c', f'Was hat kein {N}?' if inne else f'Was fängt nicht mit {N} an?', f'Vad har inget {N}?' if inne else f'Vad börjar inte på {N}?')
     w1 = 'Yoga' if L == 'Y' else h[0]
     e('w', f'{w1}, {o2[0]}, {o3[0]}.', f'{gross("yoga" if L == "Y" else svh)}, {o2[2]}, {o3[2]}.')
     e('h', f'Alle drei haben ein {N}!' if inne else f'Alle drei fangen mit {N} an!', f'Alla tre har ett {N}!' if inne else f'Alla tre börjar på {N}!')
-    g('tanzen'); e('h', f'Tanz, {lieb}, tanz!', f'Dansa, dansa! (till: {svh})'); g('tschuess')
+    g('p-nu-dansar'); e('h', f'Tanz, {lieb}, tanz!', f'Dansa, dansa! (till: {svh})'); g('p-hej-da-slut')
     return L, r
+# H-scenens egna replik-namn, i manusets ordning (de skrivs till abc-h-recept-3/de/rost.txt)
+SCEN_H = '''p-bokstaven-h n-hej-h p-hund p-hund-h n-hej-hunden n-varmt n-vill-skugga n-rita-skugga n-vad-sa-du n-maste-h p-gris n-ingen-hatt p-gris-inte p-hej-da-grisen
+n-nagot-pa-h p-hatt p-ocksa-hatt n-varsagod n-hatten-pa n-skugga n-blomma n-rita-mer-h p-humla p-ocksa-humla n-hej-humlan n-humlan-flyger n-humlan-landar n-hatten-vickar
+n-hunden-fnissar n-var-ar-hunden n-dar-ar-den n-kritan-grisen p-inte-h n-tre-pa-h p-alla-h n-hunden-dansar'''.split()
 if __name__ == '__main__':
     os.makedirs(H + '/rost', exist_ok=True)
     fil = lambda L: {'Ä': 'ae', 'Ö': 'oe', 'Ü': 'ue', 'ß': 'eszett'}.get(L, L.lower())
-    with open(H + '/rost/gemensamt.txt', 'w') as f:
+    os.makedirs(H + '/../abc-h-recept-3/de', exist_ok=True)
+    egna = [x for x in rader(next(b for b in B if b[0] == 'H'))[1] if x[0] == 'e']; assert len(egna) == len(SCEN_H)
+    open(H + '/../abc-h-recept-3/de/rost.txt', 'w').write(''.join(f'{n}  [{TAG[t]}] {de}\n' for n, (_, t, de, _) in zip(SCEN_H, egna)))
+    with open(H + '/../abc-de-fast/rost.txt', 'w') as f:
         for x in GEMENSAMT.splitlines(): n, t, de, _ = x.split('|'); f.write(f'{n}  [{TAG[t]}] {de}\n')
     ut = ['# Tyska ABC – alla manus', '', 'Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och bokstavsljud: `../abc-de-plan.md`.', '',
           'Å utgår. Ä, Ö, Ü och ß tillkommer jämfört med det engelska alfabetet: 30 filmer. **Ü, Ö, ß och X** har bokstaven *inne i* orden (som svenska X-filmen), för det finns för få bildord som börjar på dem.', '',
@@ -248,6 +257,9 @@ if __name__ == '__main__':
         L = b[0].rstrip('+'); o = lambda x: f'{x[0]} ({x[2]})'
         ut.append(f'| **{L}** | {"Yoga (yoga), med leoparden" if L == "Y" else o(b[2])} | {o(b[4])} | {o(b[5])} | {o(b[3])} | {b[1]} | {NYTT.get(L, "–")} |')
     ut += ['', '## Rader som är lika i alla bokstäver', '', '| Tyska | Betyder |', '|---|---|'] + [f'| {x.split("|")[2]} | {x.split("|")[3]} |' for x in GEMENSAMT.splitlines()]
+    ut += ['', '## Att lyssna extra på när bokstaven spelas in', '', '- G: *Giraffe* med hårt G. I: *Schnee* sist i meningen. R: *Rentier* som *Ren-tier*, aldrig som franska. V: *Vase* låter som W, *Vogel* och *Veilchen* som F.',
+           '- J heter *Jot* och Q heter *Ku* i Tyskland (*Je* och *Kwe* i Österrike). ß kallas också *scharfes S* och används inte i Schweiz; båda namnen i videobeskrivningen.',
+           '- Bilderna: rockringen får inte se ut som ett däck, inga bokstäver på zeppelinaren, ingen gul och svart uv (lim-märke).']
     tot = 0
     for b in B:
         L, r = rader(b); ut += ['', f'## {L}', '', '*Kursiv = gemensam rad.*', '', '| Tyska | Betyder |', '|---|---|']

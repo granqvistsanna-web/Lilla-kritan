@@ -1,6 +1,6 @@
-# Packa väskan B – Älgen ska på picknick
+# ABC väska B – Älgen ska på picknick
 
-Manus 2, 2026-12-25, efter Sannas granskning av första förhandsvisningen (riktningen står i [`format/abc-recept-4-packa-vaskan.md`](../../../../format/abc-recept-4-packa-vaskan.md)). Provet med bananen (`prov/slinga-banan.mp4`) är godkänt, och Sanna sa *"Yes, build it"* om resten. **Manuset och filmen som helhet är inte godkända än.**
+Manus 2, 2026-12-25, efter Sannas granskning av första förhandsvisningen (riktningen står i [`format/abc-recept-4-packa-vaskan.md`](../../../../format/abc-recept-4-packa-vaskan.md)). Provet med bananen (`prov/slinga-banan.mp4`) är godkänt, och Sanna sa *"Yes, build it"* om resten. **Manuset är godkänt** (Sanna 2026-12-25, *"Script approved"*). Filmen som helhet väntar på granskning.
 
 **Meningen:** Älgen ska på picknick och packar väskan. Bara saker på B får följa med. Älgen springer och hämtar en sak i taget, håller upp den och visar den för B:et. Bananen, bullen, blåbären och boken får följa med. Filten börjar på F och får stanna hemma. Framme finns inget att sitta på, och kritan ritar en bänk.
 
@@ -16,9 +16,9 @@ Orden är **banan, bulle, blåbär, bok** och **bänk**, alla med ett rent b. In
 | Sakerna | `banan`, `kanelbulle` (sägs *bulle*), `picknickfilt`, `blabar-klunga`, `bilderbok` (boken på snedden, ny Flow-bild 25/12). Ljusa saker har en mörkare linje i sin egen färg runt om (`tonkant` i `fframes/bygg-media.py`) |
 | Filtklumpen | `picknickfilt-over-algen`: filten över hela älgen, bara hornen och klövarna sticker ut (Flow-bild 25/12) |
 | Bänken | `rekvisita/bank`, kritan ritar den |
-| Picknicken | eken, en tuva och två blommor ur `rekvisita/`, ljust gräs, samma himmel som väggen hemma |
+| Picknicken | den stora eken (kronan går ur bild, `ek/cut/ek-stor.png`), två blommor, tuvor närmast oss och två moln ur `rekvisita/`, ljust gräs, en himmel som är lite blåare uppåt, en låg kulle långt bort på var sida, fågelkvitter |
 
-**Färgen:** ljus teal vägg (`#D3ECE5`, en ljus ton av väskan), ännu ljusare golv. Bilden uppifrån har golvets färg, helbilden på B:et väggens.
+**Färgen:** ljus teal vägg (`#D3ECE5`, en ljus ton av väskan) med svaga ljusa prickar som tapet, ännu ljusare golv. Bilden uppifrån har golvets färg, helbilden på B:et väggens.
 
 ## Slingan: älgen hämtar en sak
 
@@ -46,7 +46,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Slagens
 |---|---|---|
 | **Öppning** `a1` | Väskan står stängd. Älgen springer in från höger i halmhatt, bromsar och vinkar | [happy] Hej, älgen! |
 | `a2` | Älgen blir jätteglad. Locket fälls upp, älgen tittar ner i väskan | [happy] Älgen ska på picknick! · [curious] Väskan är tom. |
-| `a3` | Ren teal bild. Kritan ritar ett stort B. Det fylls i, brickan poppar fram, B:et får ögon och säger sin ton. Märket flyger upp i hörnet | [warm] Kritan ritar en bokstav. · [happy] Bokstaven B! |
+| `a3` | Ett teal pappersark dras ner över rummet. Kritan ritar ett stort B. Det fylls i, brickan poppar fram, B:et får ögon och säger sin ton. Märket flyger upp i hörnet medan arket dras upp och rummet kommer fram | [warm] Kritan ritar en bokstav. · [happy] Bokstaven B! |
 | `a4` | Älgen tittar upp på B:et och nickar två gånger | [warm] Bara saker på B får följa med. |
 | **1 Bananen** `1a`–`1b` | Älgen springer ut åt höger. Skrammel, en smäll, en blå strumpa flyger genom bilden. Älgen springer **tvärs över bilden** åt vänster. Nytt skrammel, en rosa strumpa hoppar upp, ett gummipip | [curious] Vad letar älgen efter? |
 | `1c`–`1i` | Slingan: in från vänster med bananen | [happy] En banan! · [curious] Börjar banan på B? · [happy] Ja! Banan börjar på B. · [warm] Bananen ligger i väskan. |
@@ -72,10 +72,10 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Slagens
 | `g3`–`g4` | Kritan ritar bänken (frågan på benen). Bänken fylls i, B:et svarar ja | [warm] Kritan ritar något på B. · [thoughtful] Hmm. · [curious] Vad blir det? · [happy] En bänk! · [warm] Bänk börjar på B. · [happy] Tack, kritan! |
 | `g5`–`g6` | Älgen går till bänken och hoppar upp, klövarna sticker ut. Locket fälls upp. Bananen, blåbären och boken hoppar upp ur väskan och ställer sig på bänken, en i taget | [happy] Banan. · Blåbär. · Bok. |
 | `g7`–`g8` | Bullen hoppar ur väskan i en båge och landar i älgens hand. Närbild: en tugga, älgen tuggar och blundar | [happy] Och en bulle! · [happy] Mums! |
-| **B:et i helbild** `h1` | Ren teal bild, B:et stort i mitten. De fem sakerna poppar fram runt det med ordet under, B:et gör ett litet skutt för varje | [warm] Bokstaven B. · [happy] Banan. · Bulle. · Blåbär. · Bok. · Bänk. · [happy] Alla börjar på B! |
-| **Hej då** `h2` | Picknicken. Älgen vinkar från bänken med bullen i handen, B:et säger sin ton | [warm] Hej då, älgen! · [happy] Hej då, B! |
+| **B:et i helbild** `h1` | Arket dras ner över picknicken och B:et flyger från hörnet till mitten. De fem sakerna poppar fram runt det med ordet under, B:et gör ett litet skutt för varje | [warm] Bokstaven B. · [happy] Banan. · Bulle. · Blåbär. · Bok. · Bänk. · [happy] Alla börjar på B! |
+| **Hej då** `h2` | Arket dras upp med sakerna på, B:et flyger tillbaka till hörnet. Picknicken. Älgen vinkar från bänken med bullen i handen, B:et säger sin ton | [warm] Hej då, älgen! · [happy] Hej då, B! |
 
-4:22 före prenumerera-kortet och outrot. 65 repliker, varav 8 är samma ord igen (sakernas namn och *"Alla börjar på B!"*): 57 att spela in, se [`inspelning.md`](inspelning.md).
+4:20 före prenumerera-kortet och outrot. 65 repliker, varav 8 är samma ord igen (sakernas namn och *"Alla börjar på B!"*): 57 att spela in, se [`inspelning.md`](inspelning.md).
 
 ## Reglerna i bygget
 
@@ -92,6 +92,6 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Slagens
 ## Status
 
 1. Förhandsvisning 3 (25/12): `film/packa-b-snabb.mp4`, hela filmen utan röst (replikerna som textremsa), på feedbacksidan som `ABC-b4`.
-2. **Väntar på Sanna:** filmen, manuset, halmhatten.
-3. Malins tagningar när manuset är godkänt (ElevenLabs har krediter igen 28/12 ca 16.07). Sedan mäts tiderna i `SLAG` om mot rösten och textremsan tas bort.
+2. **Väntar på Sanna:** filmen, halmhatten och tecknen till inspelningen.
+3. Malins tagningar när tecknen är godkända (ElevenLabs har krediter igen 28/12 ca 16.07). Sedan mäts tiderna i `SLAG` om mot rösten och textremsan tas bort.
 4. Kvar att välja: en riktig bild av den **öppna väskan** från sidan (nu byggd av den stängda bildens delar, locket blir en slät gräddvit yta). Filten sedd uppifrån och skämtet *"filten får inte plats"* är struket.

@@ -8,7 +8,7 @@ eszett07  [surprised] Huch! Der Strauß steht im Wasser!
 eszett08  [playful] Lieber Malstift, malst du was zum Draufstehen?
 eszett09  [curious] Was sagst du, lieber Strauß?
 eszett10  [curious] Da muss ein Eszett drin sein?
-eszett11  [surprised] Oh! Ein Badeball!
+eszett11  [surprised] Ein Badeball!
 eszett12  [playful] Der Badeball wackelt viel zu sehr!
 eszett13  [playful] Badeball hat kein Eszett.
 eszett14  [warm] Tschüss, Badeball!

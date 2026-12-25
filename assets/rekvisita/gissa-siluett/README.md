@@ -1,4 +1,4 @@
-# Gissa ljudet: 22 djur och fordon med tydlig siluett
+# Gissa ljudet: 25 djur och fordon med tydlig siluett
 
 Bilderna till *Gissa ljudet: djur och fordon* (v2, 2026-12-22). Barnet ser först sakens **kritsiluett** (egen färg, svag skuggning) och gissar på formen och ljudet. Sedan tonar färgbilden fram på samma plats. Utseendet är låst i `verktyg/kritsiluett.py`, och skillen `kritsiluett` beskriver hela vägen.
 
@@ -198,4 +198,28 @@ Format 4:3, referens `anka-v2.jpeg` (2026-12-23, till resa-mixen).
 
 ```prompt
 Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky rounded simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE cute simplified cartoon walrus in PURE SIDE PROFILE facing right, few details, not realistic. Its black silhouette alone must be instantly recognisable to a two year old: a round head held high with a bulging whiskery muzzle, two long thick cream tusks with soft rounded tips hanging straight down from the muzzle, clearly in front of the chest with a wide gap of background between the tusks and the chest, a big heavy body sloping down to the left, propped up on one front flipper with a gap of background under the chest, and a split tail flipper turned up at the far left. Warm reddish brown walrus with a lighter tan muzzle. The face is BLANK: no eyes, no mouth line, no cheeks. Whole animal in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also in every gap. No white border, no shadow, no ground, no text, no other objects.
+```
+
+### helikopter
+
+Format 4:3, referens `tag-v2.jpeg` (2026-12-25, till fordon-mixen; variant 2 av 2). Ett lager, rotorn sitter i bilden och snurrar inte.
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE simple toy helicopter in PURE SIDE VIEW facing right. Its black silhouette alone must be instantly recognisable to a two year old: a big round bubble cabin at the front right, a long thin straight tail boom reaching far back to the left with a small upright tail fin and a small round tail rotor at its end, one short mast on top of the cabin carrying ONE long flat main rotor, two straight blades seen exactly from the side as one long thin horizontal bar much wider than the cabin, and two landing skids under the cabin on two short struts with a clear gap of background between the cabin and the skid. One big side window of flat light blue glass. Bright yellow helicopter, grey rotor blades, grey skids, a thin white stripe along the tail boom. No pilot, no face. Whole helicopter in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also in every gap. No white border, no shadow, no ground, no clouds, no text, no other objects.
+```
+
+### brandbil
+
+Format 4:3, referens `tag-v2.jpeg` (2026-12-25, till fordon-mixen; variant 2 av 2). Hjulen är egna lager (`hjul` i `matt.json`).
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE simple toy fire engine in PURE SIDE VIEW facing right. Its black silhouette alone must be instantly recognisable to a two year old and clearly not a car or a bus: a long boxy body, a short tall driver's cab at the front right with a flat front and one side window, one round emergency lamp standing up on the cab roof, a long ladder lying on top of the body, tilted so that it rises towards the back and sticks out well above and behind the body, with clear rungs and open background between the rungs, a rolled-up hose reel on the side of the body, and two big round wheels that stick out well below the body with a wide gap of background between them. Wheels are perfect circles seen exactly from the side. Bright red fire engine, light grey ladder, flat light blue window glass, blue lamp, one yellow stripe along the side, dark grey tyres, light grey hubs. No people, no face, no water. Whole vehicle in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also between the ladder rungs. No white border, no shadow, no ground, no text, no other objects.
+```
+
+### raket
+
+Format 3:4, referens `tag-v2.jpeg` (2026-12-25, till fordon-mixen; variant 1 av 2). Silver, eftersom repliken är *"Raketen är silver."* Ett lager.
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE simple toy space rocket standing upright on its fins, pointing straight up, seen exactly from the side. Its black silhouette alone must be instantly recognisable to a two year old: a tall smooth rounded body, a sharply pointed nose cone at the top, two big swept-back fins sticking far out to the left and to the right at the bottom, one narrow fin in the middle, and a short nozzle under the body between the fins. One round porthole window of flat light blue glass with a grey ring in the upper half of the body. Shiny silver-grey body, red nose cone, red fins, dark grey nozzle. No flames, no smoke, no stars, no people, no face. Whole rocket in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF). No white border, no shadow, no ground, no text, no other objects.
 ```

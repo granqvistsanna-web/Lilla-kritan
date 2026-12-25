@@ -71,6 +71,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
 
     // öronen: vrids kring leden, följer ansiktet 18 px åt sidan och lutar lite åt riktningen
     let ora = |i: usize| -> Svgr<'a> {
+        if tal(&p.ovrigt, "utanOron") > 0.5 { return Svgr::empty(); }   // 117: scenen ritar öronen ur mössans hål
         let rot = (if i == 1 { 1. } else { -1. }) * (f.oron[i] + p.oron[i]) + sida * a * (if nara(i) { 10. } else { 6. });
         let tr = format!("{huvud_ora}{}", del(sx, RIGG_ORA[i], rot, 18. * r, lyft(RIGG_ORA[i].1) + 4. * a - 6. * u, [1., 1.]));
         im(if i == 1 { "ear-r" } else { "ear-l" }, tr, 1.)
@@ -232,7 +233,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
 
     ram("rut", vb, s, t, fframes::svgr!(<g transform={figuren}>
         {ora(0)}{ora(1)}
-        {im("tail", del(sx, RIGG_SVANS, p.svans, 0., lyft(RIGG_SVANS.1), [1., 1.]), 1.)}
+        {if tal(&p.ovrigt, "utanSvans") > 0.5 { Svgr::empty() } else { im("tail", del(sx, RIGG_SVANS, p.svans, 0., lyft(RIGG_SVANS.1), [1., 1.]), 1.) }}
         {ben(0, false)}{ben(1, false)}
         {arm(0, "arm-l", &tr2, op2[0])}{arm(1, "arm-r", &tr2, op2[1])}
         {arm(0, al[0], &tr, op[0][0])}{arm(1, al[1], &tr, op[1][0])}

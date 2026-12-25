@@ -104,6 +104,14 @@ pub fn tand_matt([_, ry, d, my]: [f64; 4]) -> (f64, f64, f64) {
 /// gapets färg: varmt rosaröd när tänderna syns (f.tand); bas = figurens MUNFARG
 pub fn mun_farg(f: &Ansikte, bas: [f64; 3]) -> String { rgb(bas, MUN, kl(0., 1., tal(&f.ovrigt, "tand"))) }
 
+/// Tandraden som en båge in i munnen (f.tandBage, bara 116:s häst): tand j av n i raden, mitten och bredden i delar av rx och hur
+/// långt bak den sitter (0 framme … 1 längst bak). j = −1 och n är en extra kindtand på var sida, längst in.
+pub fn tand_bage(n: usize, j: f64) -> (f64, f64, f64) {
+    let kant = |k: f64| 0.94 * ((2. * k / n as f64 - 1.) * 62f64.to_radians()).sin() / 77.5f64.to_radians().sin();
+    let (a, b, v) = (kant(j), kant(j + 1.), ((2. * (j + 0.5) / n as f64 - 1.) * 62f64).to_radians());
+    ((a + b) / 2., b - a, (1. - v.cos()) / 0.65)
+}
+
 /// Lagren efter den öppna munnen i .munnen: tungan och tänderna klippta av munnen, munkanten och glansstjärnan. Munnen själv,
 /// framtänderna och linjerna ritar figuren (leendets linje tonas med 1 − kl((rx − 4) / 10)). cx munnens mitt, mun = [rx, ry, d, my]
 /// med my i figurens ruta, mun_d = gapets path, kant = tandmun(id, kant), form = övre radens tänder: N (TANDMUN.antal) är
@@ -113,17 +121,29 @@ pub fn tandmun<'a, const N: usize>(namn: &str, f: &Ansikte, cx: f64, mun: [f64; 
     let (tand, tunga, glimt) = (tal(&f.ovrigt, "tand"), tal(&f.ovrigt, "tunga"), tal(&f.ovrigt, "glimt"));
     let tand_nere = f.ovrigt.get("tandNere").and_then(Value::as_f64).unwrap_or(1.);
     let ((ovre, nedre, th), tw) = (tand_matt(mun), 1.7 * rx / N as f64);
+    // f.tandGlans > 0 (113, utelämnad i andra filmer): glansen är ett mjukt streck längs tandens kant i stället för en rund prick
+    let glansbage = tal(&f.ovrigt, "tandGlans") > 0.;
     // tänderna och tungan tonar in först när munnen är så öppen att de går att läsa
     let las = kl(0., 1., (rx - 40.) / 10.) * kl(0., 1., (nedre - ovre - 18.) / 8.);
-    let tander: Vec<Svgr<'a>> = if tand * las > 0. { (0..2 * N).map(|j| {
+    // f.tandBage (116:s häst, utelämnad i andra filmer): raden går i en båge in i munnen, med en extra kindtand på var sida längst in.
+    // Tänderna bak är mindre, sitter längre in från läppen och är lite skuggade, och tandköttet syns ovanför dem.
+    let bage = tal(&f.ovrigt, "tandBage") > 0.;
+    let (tw0, th0) = (tw, th);
+    let ordning: Vec<(usize, f64)> = if bage { let mut o: Vec<_> = (0..2).flat_map(|r| (-1..=N as i32).map(move |k| (r * N + k.clamp(0, N as i32 - 1) as usize, k as f64))).collect();
+        o.sort_by(|a, b| tand_bage(N, b.1).2.total_cmp(&tand_bage(N, a.1).2)); o } else { (0..2 * N).map(|j| (j, (j % N) as f64)).collect() };
+    let tander: Vec<Svgr<'a>> = if tand * las > 0. { ordning.into_iter().map(|(j, k)| {
         let rad = j >= N;
-        let tx = cx - 0.85 * rx + ((j % N) as f64 + 0.5) * tw;
+        let (bx, bw, bak) = if bage { tand_bage(N, k) } else { (0., 0., 0.) };
+        let (tw, th) = if bage { (bw * rx + 1.5, th0 * (1.12 - 0.55 * bak)) } else { (tw0, th0) };
+        let tx = if bage { cx + bx * rx } else { cx - 0.85 * rx + (k + 0.5) * tw };
         let kurva = (1. - ((tx - cx) / if rx != 0. { rx } else { 1. }).powi(2)).max(0.).sqrt();
         let ty = if rad { my + ry * kurva - th } else { ovre + if ovre < my { (my - ovre) * (1. - kurva) } else { 0. } - 4. };
+        let ty = ty + 0.3 * th0 * bak * if rad { -1. } else { 1. };
         let bl = f.ovrigt.get("tander").and_then(|v| v.get(j)).and_then(Value::as_f64).unwrap_or(0.);
         let form = if rad { Tand::Rund } else { form[j] };
         let r = match form { Tand::Spets => 0.2, Tand::Mjuk => 0.28, _ => 0.34 } * tw;
-        let (x0, x1, y0) = (tx - tw / 2. + 2.5 + r, tx + tw / 2. - 2.5 - r, ty + r);
+        let luft = if bage { 0.07 * tw } else { 2.5 };
+        let (x0, x1, y0) = (tx - tw / 2. + luft + r, tx + tw / 2. - luft - r, ty + r);
         let y1 = ty + th + 4. - r + if form == Tand::Lang { 0.8 * th } else { 0. };
         let spets = |a: f64, b: f64| format!("M{} {} L{} {} L{} {} L{} {} L{} {}Z", f1(x0), f1(y0), f1(x1), f1(y0), f1(x1), f1(ty + a * th), f1(tx), f1(ty + b * th), f1(x0), f1(ty + a * th));
         let d = match form {
@@ -131,13 +151,22 @@ pub fn tandmun<'a, const N: usize>(namn: &str, f: &Ansikte, cx: f64, mun: [f64; 
             Tand::Mjuk => spets(0.7, 1.2),
             _ => format!("M{} {} L{} {} L{} {} L{} {}Z", f1(x0), f1(y0), f1(x1), f1(y0), f1(x1), f1(y1), f1(x0), f1(y1)),
         };
-        let farg = rgb(MATT, BLANK, bl);
+        let farg = { let k = 1. - 0.13 * bak; rgb(MATT.map(|v| v * k), BLANK.map(|v| v * k), bl) };
         let (gx, gy, gr) = (tx - tw * 0.18, ty + th * if rad { 0.45 } else { 0.55 }, 3.2f64.max(0.15 * tw));
         let op = tand * las * if rad { tand_nere } else { 1. };
-        fframes::svgr!(<g opacity={op}>
+        let kott: Svgr<'a> = if bage { let y = if rad { ty + 0.75 * th } else { ty - 0.9 * th0 };
+            fframes::svgr!(<rect x={tx - tw / 2. + 0.75} y={y} width={tw - 1.5} height={1.15 * th0} fill="#e8848f" />) } else { Svgr::empty() };
+        let bild = fframes::svgr!(<g opacity={op}>{kott}
             <path d={d} fill={farg.clone()} stroke={farg} stroke-width={2. * r} stroke-linejoin="round" />
-            <circle cx={gx} cy={gy} r={gr} fill="#cfeeff" opacity={if bl > 0.5 { 1. } else { 0. }} />
-        </g>)
+            {if glansbage { let (a, b, h) = (tx - 0.29 * tw, ty + th * if rad { 0.1 } else { 0.42 }, 0.36 * th);
+                fframes::svgr!(<path d={format!("M{} {} Q{} {} {} {}", f1(a), f1(b), f1(a - 0.01 * tw), f1(b + h), f1(a + 0.13 * tw), f1(b + 1.25 * h))} fill="none" stroke="#c9ebfb" stroke-width={0.1 * tw} stroke-linecap="round" opacity={kl(0., 1., 2. * bl - 1.)} />) }
+            else { fframes::svgr!(<circle cx={gx} cy={gy} r={gr} fill="#cfeeff" opacity={if bl > 0.5 { 1. } else { 0. }} />) }}
+        </g>);
+        // f.tandPop (113, utelämnad i andra filmer): tanden sväller kring sin mitt, 0 = vanlig storlek, ett tal per tand som f.tander
+        match f.ovrigt.get("tandPop").and_then(|v| v.get(j)).and_then(Value::as_f64) {
+            Some(q) if q != 0. => { let (mx, my) = (tx, ty + th / 2.); fframes::svgr!(<g transform={format!("translate({} {}) scale({}) translate({} {})", f1(mx), f1(my), f1(1. + q), f1(-mx), f1(-my))}>{bild}</g>) }
+            _ => bild,
+        }
     }).collect() } else { vec![] };
     let tunga: Svgr<'a> = if tunga * las > 0. {
         fframes::svgr!(<ellipse cx={cx} cy={nedre - 2.} rx={0.62 * rx} ry={0.5 * ry} fill="#f6a6b0" opacity={tunga * las} />)

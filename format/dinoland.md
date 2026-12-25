@@ -2,14 +2,14 @@
 
 Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, godkänd av Sanna 2026-12-22 i 3:29; fler stenar tillagda samma dag, 3:49). Det här är receptet för **nästa avsnitt**: berättelsen, rösten, rörelsen, kameran, ljudet, arbetssättet och det som ska med till YouTube. Tekniken (modell, rigg, ansikte, kritlook, kommandon) står i [3d-dinor.md](3d-dinor.md), och varje beslut med datum och citat i [scenens README](../produktion/da2/stenar-till-frukten/README.md).
 
-"DA-2" och figurernas namn är interna. I bild, tal och text heter de **rosa dinon** och **lilla dinon**.
+"DA-2" är ett internt namn. **Dinorna har beskrivande namn** (Sanna 2026-12-25): den rosa heter **Rosa** och den gula lilla heter **Lilla**. Först föreslog hon Rosie och Bove och att Malin säger namnen från avsnitt 7 (*"Ja, från avsnitt 7"*), sedan samma dag: *"kalla dom rosa och lilla istället"*, *"vi kör på deskriptiva namn"*. Från avsnitt 7 säger Malin *Rosa* och *Lilla* som namn i repliker och YouTube-texter, utan *dinon* efter. Namnen säger vad figuren är, så det går ihop med regeln om inga djurnamn: inga påhittade namn, och alla andra figurer (flygödlan, ungen, jättedinon, trollsländan) kallas vad de är. Avsnitt 1–6 är gjorda med *rosa dinon* och *lilla dinon* och ändras inte. *Rosie* är bara filnamnet (`karaktarer/dinon-rosie.md`) och sägs aldrig; *Bove* används inte.
 
 ## Serien i korthet
 
 | | |
 |---|---|
 | Längd | ca 3:20–3:45 + prenumerera-kortet (6,7 s) |
-| Figurer | rosa dinon, från mitten lilla dinon, en liten gäst (trollsländan). Högst tre |
+| Figurer | Rosa (rosa dinon), från mitten Lilla (lilla dinon), en liten gäst (trollsländan). Högst tre |
 | Plats | en per avsnitt, vald på [världskartan](#platsen-och-kartan). Alltid den friska gröna ängen, mörkgröna kullar och rosa–persika himmel utan moln |
 | Berättare | Malin. Dinorna svarar med läten, aldrig med ord |
 | Hjälpen | kritan ritar en sak som behövs, tre gånger |
@@ -44,7 +44,7 @@ Ett enkelt önskemål, ett hinder, tre steg upp, och sedan en kompis som vill sa
 
 Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. Läs alla repliker i följd utan bild innan inspelning och kolla:
 
-- **Vem?** Från det att det finns två dinor sägs alltid *rosa dinon* eller *lilla dinon*, aldrig bara *dinon*.
+- **Vem?** Från avsnitt 7 säger Malin **Rosa** och **Lilla** (avsnitt 1–6: *rosa dinon* och *lilla dinon*). Från det att det finns två dinor sägs alltid namnet, aldrig bara *dinon*. Första gången i ett avsnitt får namnet gärna stå med vem det är (*"Där är Rosa!"* när hon kommer in i bild), eftersom barnet kan se avsnitten i vilken ordning som helst. Se upp med *lilla* som vanligt ord i samma replik som namnet (*"Lilla hälsar på lilla ungen"*): skriv om så att det inte krockar.
 - **Inte samma ord hela tiden.** *"Högt upp"* fanns i fem repliker. Räkna de vanligaste uttrycken och byt ut dem.
 - **En replik säger mer än bilden.** *"Lilla dinon når inte."* blev *"Lilla dinon vill också smaka."*
 - **Lite lek:** *jätteskutt*, *jättestor*, *"Hopp … hopp … högst upp!"*, *"Haha! Rakt in i munnen!"*
@@ -171,6 +171,7 @@ Om den tredje, med låga kullar i grupper: *"now it just looks like bumps in lan
 
 - **Varje plats är längre än en bild** (Sanna 24/12: *"they need so be a bit longer than shown here so scene can move arond"*). Skogen, klippan och den ljusa slänten har en **fortsättning** (`skog-vagg-2`, `klippa-2`, `slanter-2`) och stenbacken en rad stenar till (`stenar-2`), så att scenen kan flytta sig 10–14 m inom platsen utan att landformen tar slut. Fortsättningen är en egen Flow-bild med originalet som referens (*"the part that continues to the LEFT/RIGHT of image 1"*, går ut genom ena bildkanten och trappar ner i den andra). Den står 0,3 m bakom originalet med sin avskurna kant gömd bakom originalets täta del. Slänten tonar ut i sin fortsättning (`SLUT` i `kullar.py`) och fortsättningens färg dras mot originalets (`FARG`), annars syns skarven som en spetsig kulle.
 - **Varje plats provas ur åtta kameralägen innan den används** (Sanna 24/12: *"try them from diffrent camera angles"*): helbild, helbild 7 m åt vänster och höger, sned vinkel, halvbild, sned halvbild, närbild och låg kamera. `python3 produktion/da2/platser/vinklar.py` gör ett ark per plats i `stills/vinklar/`. Ett läge skrivs som `vy` i `dal.json` (`hojd` = bildens höjd i meter vid dinorna, `y` = kamerans höjd, `hor` = var horisonten hamnar, `vrid` = grader åt sidan, `dz` = målet i sidled). Utan `vy` gäller helbilden. Tuvorna närmast kameran göms i nära utsnitt.
+- **En och samma bakgrund hela avsnittet** (Sanna 25/12 om avsnitt 6: *"there are two diffrent bg in video? why? it gets confusng"*): byter kameran håll eller kommer kvällen står samma landform, samma vatten och samma palm kvar på samma ställe i bild. Bara ljuset ändras. Ingen särskild närbildsversion av platsen.
 - **Grottans sand tonar ut i gräset** (Sanna 24/12: *"for cave face the sand in entrance more with grass"*): foten är mjuk och ojämn just i mynningen (`MJUK` i `kullar.py`) och krittuvor växer in över sanden. Stenen bredvid har kvar sin tydliga kant.
 - **Putsen** (Sanna 24/12: *"polish all and make them more visually stunning. look for details light and color grading and maybe additional crayon details or rustle of leaves, glimmer water"*, införd på hennes *"För in putsen"*). Allt ligger i `dal.js` och varje del kan stängas av för jämförelse med `&utan=` (`vaxt`, `skugga`, `ljus`, `vatten`, `vaja`, `lov`, `ton`, `bilder` eller `allt`):
   - *Gräsfrans vid foten:* remsor av ljust kritgräs med ormbunkar framför landformernas raka fot (`puts-frans-*`), med glapp vid gläntan, grottan och sandstigen, plus några få växtgrupper (`puts-vaxt-*`: ormbunke, vass, småsten).
@@ -249,7 +250,7 @@ python3 produktion/da2/hel.py <film> --ut /hel/sökväg/ny.mp4
 
 - **Namnet säger vem som gör eller vill vad**, med ett barns ord: *Dinon vill ha frukt*. *Stenar till frukten* var för stelt. Högst två rader om ca 11 tecken. Avslöja inte slutet.
 - **Miniatyren** har en egen mall, *ryggtaggarna*: skillen `miniatyrer`, `verktyg/miniatyr-dinoland.html`. Filmens färger och bokstäver, bara två titlar, mycket luft. Hjälten görs i Flow med två bilder ur filmen som referens, i filmens mjuka färger (skriv inte *saturated*). Kolla att sakerna har filmens färger.
-- **YouTube-texten** (`youtube.md` i scenmappen): `Namnet 🦕 | Dinoland N | Tecknat för barn på svenska | Lilla Kritan`. Kapitel på minst 10 s, det första på 0:00.
+- **YouTube-texten** (`youtube.md` i scenmappen): `Namnet 🦕 | Dinoland N | Tecknat för barn på svenska | Lilla Kritan`. Från avsnitt 7 står *Rosa* och *Lilla* i beskrivningen (första gången går det bra med *rosa dinon* och *lilla dinon*, så att den som söker förstår vem det är). Avsnittets namn har kvar *Dinon* (Sanna 2026-12-25 om avsnitt 7: *"Behåll Dinon"*, alltså *Dinon hittar ett bo*, inte *Rosie hittar ett bo*). Kapitel på minst 10 s, det första på 0:00.
 - **Ljudkrediter:** ta listan ur filmens ljudplan, inte ur koden, och slå upp varje mapp i `assets/ljud/effekter/README.md`. Dinoland 1 måste kreditera `sten-gras` (CC BY 4.0).
 
 ## Nästa avsnitt: byt och behåll

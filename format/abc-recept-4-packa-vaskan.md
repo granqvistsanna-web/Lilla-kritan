@@ -1,4 +1,6 @@
-# Kritans ABC – recept 4: Packa väskan (utkast)
+# ABC väska (Kritans ABC, recept 4, utkast)
+
+Serien heter **ABC väska** sedan 2026-12-25 (Sanna). Före det hette den *Packa väskan*; filen och mapparna `packa-b` och `packa-k` har kvar det gamla namnet.
 
 **Älgen ska iväg och packar en väska. Bara saker som börjar på filmens bokstav får följa med.** En bokstav per film, ca 4:20, 16:9. Älgen **springer och hämtar** en sak i taget, håller upp den och visar den för bokstaven, och kastar den i väskan. När saken landar klipper vi till väskan uppifrån, där varje sak har sitt eget fack. Bokstaven sitter uppe i hörnet som i recept 3 och svarar med sin ton.
 
@@ -6,7 +8,7 @@ Idé: Sanna 2026-12-24 (*"a animal packs things in a bag on a certain letter. vi
 
 **Riktningen, Sanna 2026-12-25** efter första förhandsvisningen av B (där sakerna gled in av sig själva och älgen mest stod still): älgen ska hämta sakerna, hålla upp dem och lägga dem i väskan *"in a fun way like you hear messing around and looking for things when elk is out of view"*, springa hit och dit, någon sak får vara fel, mer rörelse från älgen och fler utsnitt (*"closeup on face, things"*). Älgen får ett plagg som hör till utflykten i varje film, gjort som bild på figuren i Google Flow. Botten är en ljus ton av väskans färg. Bokstaven sitter i hörnet som i ABC-filmerna och får helbild mot slutet. Sakerna ska vara större. Ljusa saker (bananen) får en mörkare linje i sin egen färg, och saken får en närbild. Målet: *"fun, engaging, clear, visually stunning"*.
 
-Status: provet med bananen är godkänt 25/12 (*"Yes, build it"*). Hela B-filmen väntar på granskning; manuset i [`packa-b/manus.md`](../produktion/youtube/alfabet/packa-b/manus.md). Besluten som väntar står under *Öppet* sist.
+**Status (25/12):** provet med bananen är godkänt (*"Yes, build it"*) och manuset för B är godkänt (*"Script approved"*). Filmen B väntar på granskning (`ABC-b4` på feedbacksidan) och på Malins röst, så receptet är ett utkast tills filmen är godkänd. Manuset, slag för slag, står i [`packa-b/manus.md`](../produktion/youtube/alfabet/packa-b/manus.md). Besluten som väntar står under *Öppet* sist.
 
 ## Varför ett recept till
 
@@ -23,7 +25,7 @@ För B: Älgen ska på picknick. Banan och bulle. Filten börjar på F och stann
 
 ## Bilderna
 
-Raka klipp mellan dem, inga zoomar eller glidningar.
+Raka klipp mellan dem, inga zoomar eller glidningar. **Undantaget är bokstavskortet** (bokstaven i helbild, i början och i slutet): det är ett ark papper i väggens färg som dras ner över bilden och upp igen (0,55 s ner, 0,75 s upp, lätt vågig vit kant och en mjuk skugga under), medan nästa bild redan spelar under det. Märket flyger i en båge mellan hörnet och arkets mitt över klippet. Ett rakt klipp till en tom yta där allt plötsligt står på plats såg hårt ut (Sanna 2026-12-25: *"improve transition"*). I koden: `ark()` och `b_plats()` i `packa-b/fframes/src/video.rs`.
 
 | | Vad syns | När |
 |---|---|---|
@@ -34,13 +36,15 @@ Raka klipp mellan dem, inga zoomar eller glidningar.
 | **Helbild på bokstaven** | ren botten, bokstaven stor i mitten | kritan ritar den i början; orden runt den mot slutet |
 | **Utflykten** | en enkel plats: mark, ett träd, ett par blommor | framme |
 
-**Botten:** en ljus ton av väskans färg som vägg och en ännu ljusare som golv (B: teal väska, vägg `#D3ECE5`, golv `#EAF6F2`), utan förgrund. Framme är väggen himmel och golvet mark. Älgen och sakerna har vit kant ([vita-kanter](../.claude/skills/vita-kanter/SKILL.md)) och en mjuk skugga under sig. **Ljusa saker får en mörkare linje i sin egen färg** innanför den vita kanten (`tonkant` i `packa-b/fframes/bygg-media.py`), så att de syns mot den ljusa botten. Inget korn på saker, line boil 2,5 px delat med zoomen.
+**Botten:** en ljus ton av väskans färg som vägg och en ännu ljusare som golv (B: teal väska, vägg `#D3ECE5`, golv `#EAF6F2`), utan förgrund. **Väggen har ett svagt mönster**: ljusa prickar i förband, fast i rummet (Sanna 2026-12-25: *"slight pattern bg to scene"*, *"to the wall"*). Golvet, bilden uppifrån och helbilden på bokstaven är släta. Framme är väggen himmel (slät) och golvet mark. Älgen och sakerna har vit kant ([vita-kanter](../.claude/skills/vita-kanter/SKILL.md)) och en mjuk skugga under sig. **Ljusa saker får en mörkare linje i sin egen färg** innanför den vita kanten (`tonkant` i `packa-b/fframes/bygg-media.py`), så att de syns mot den ljusa botten. Inget korn på saker, line boil 2,5 px delat med zoomen.
 
 **Storlek:** saken i älgens hand är ungefär lika bred som älgens huvud (ca 220 px i helbilden). Uppifrån fyller den sitt fack (ca 250 px).
 
 ## Älgens plagg
 
-Älgen har **ett plagg som hör till utflykten**, olika i varje film: halmhatt till picknicken, simglasögon till simhallen, kalashatt till kalaset. Plagget görs som en bild av älgen i plagget i Google Flow (med älgens referensark som referens), klipps ut och läggs i riggens huvud, så att det följer med när älgen tittar och nickar. Bilderna ligger i `assets/karaktarer/algen-ella/klader/<plagg>/`.
+Älgen har **ett plagg som hör till utflykten**, olika i varje film: halmhatt till picknicken, pannlampa till skogen, simglasögon till simhallen. Plagget görs som en bild av älgen i plagget i Google Flow (med älgens referensark som referens), klipps ut och läggs i riggens huvud, så att det följer med när älgen tittar och nickar. Bilderna ligger i `assets/karaktarer/algen-ella/klader/<plagg>/`.
+
+**Plagget ska sitta, inte ligga på** (Sanna 2026-12-25: *"generate elk with hat to make it fit better"*). En hatt som ritats för sig och skalats in blir en lapp framför hornen. Gör så här (`packa-b/fframes/bygg-hatt.py`): be Flow rita om älgen **utan ansikte, i samma pose och storlek, med plagget på**, med hornen genom brättet och en skugga i pannan. Klipp ut plagget på färgen, flytta det så att brättet går fritt från ögonen, fyll gliporna mot kroppen, lägg den vita kanten bara där plagget sticker ut utanför älgen, och lägg en mjuk brun skugga på pannan. Bilden hålls i dubbla riggens upplösning (närbilderna).
 
 ## Väskan med fack
 
@@ -49,6 +53,10 @@ Raka klipp mellan dem, inga zoomar eller glidningar.
 - När saken landar täcker den sin siluett, och **ordet skrivs under** med första bokstaven i bokstavens färg.
 - Den felaktiga saken har ingen siluett och kommer aldrig i väskan.
 - Sakerna kastas **över kanten** och ner, aldrig genom sidan. Inget går genom något.
+
+- **Siluetten ska gå att känna igen på formen.** Banan, bulle och blåbärsklunga går bra. Boken i B blev bara en gul fyrkant: välj en sak med tydligare form, eller vrid den så att det som är typiskt syns.
+- Saken kommer in **uppifrån höger**, där älgen står, och tonas aldrig in.
+- I närbilden på ett tomt fack syns **bara det facket**, inga halva ord från grannarna.
 
 Siluetterna syns från början. De avslöjar inte frågan, eftersom frågan är *"Börjar banan på B?"* och inte vad saken är. De används i stället till en egen gissning för sak 3 och 4 (se *Vad fattas?*).
 
@@ -83,7 +91,11 @@ Rörelsen kommer först och Malin 0,4–0,8 s efter ([[malin-efter-handlingen]])
 
 **Varje slinga har sitt eget skämt**, så att den inte ser likadan ut fem gånger. I B: älgen letar på båda sidor och springer tvärs över bilden (bananen), luktar på bullen och är nära att ta en tugga (*"Vänta, älgen!"*), kommer in som en rutig klump under filten (*"Vem är det där?"*), tappar ett blåbär som rullar iväg och hoppar tillbaka, och kommer läsande rakt in i väskan (boken). Letandet låter olika varje gång, och en gång är det tyst.
 
-**Älgen bär saken** högt i handen på bokstavens sida, armen över ca 38° (lägre ligger armen bakom den runda kroppen och saken hamnar över ansiktet). Sakens plats i handen mäts i bild (`packa-b/fframes/mat-hand.py`), så att saken i luften börjar precis där handen släpper den.
+**Älgen bär saken** högt i handen på bokstavens sida, armen över ca 38° (lägre ligger armen bakom den runda kroppen och saken hamnar över ansiktet). Sakens plats i handen mäts i bild (`packa-b/fframes/mat-hand.py`), så att saken i luften börjar precis där handen släpper den. Mät om varje gång ett grepp ändras.
+
+**Munnen syns alltid** när älgen håller något framför sig: en sak som vilar i handen ligger vid magen, och i ett skämt med munnen (gapa, sniffa) stannar saken strax under den. En biten sak är biten resten av filmen.
+
+**Det som far genom luften** går högt över hornen, aldrig framför ansiktet, och syns landa.
 
 ## Den som får stanna hemma
 
@@ -100,30 +112,37 @@ Efter den felaktiga saken klipper vi upp över väskan. Två fack är tomma.
 
 *"Vad fattas här?"*, närbild på siluetten, gisspaus 3 s, och älgen springer och hämtar. Här frågar Malin inte om bokstaven igen, hon konstaterar: *"Blåbär börjar på B."* (bokstaven svarar ja direkt). Det ger sak 3 och 4 en annan rytm än sak 1 och 2.
 
+**Finputsen (25/12):** krit-gnistor (`kritan_ritar::gnistor`, tre åt gången) när saken visas i närbild, när bokstaven säger ja och när saken landar i sitt fack. En svag vinjett i skuggornas färg (0,12) över hela bilden. Ingen varm gradering: den ljusa tealen är vald.
+
 ## Framme
 
 1. *"Vad ligger i väskan?"* uppifrån: varje sak poppar på sitt ord. *"Alla börjar på B!"*
 2. Locket fälls ner (och glipar upp en gång till, väskan är full). Älgen går ut ur bild och väskan rullar efter.
-3. Utflykten: älgen och väskan kommer in. Det som den felaktiga saken skulle ha gjort saknas. Kritan ritar något, på bokstaven, enligt [kritan-ritar](../.claude/skills/kritan-ritar/SKILL.md): konturen, frågan sent i teckningen, bilden fylls i. *"Tack, kritan!"* direkt, utan tack-fråga.
+3. Utflykten: älgen och väskan kommer in. **Platsen har djup och är tydligt ute:** himlen lite blåare uppåt, en låg kulle långt bort på var sida, två moln som glider sakta, ett stort träd vars krona går ur bild (Sanna 2026-12-25: *"bigger tree"*; stammen i luckan mellan väskan och det kritan ritar), tuvor närmast oss i bildens nederkant, och fågelkvitter. Träd och blommor vajar en aning. Där kritan ritar är det bara himmel bakom. Det som den felaktiga saken skulle ha gjort saknas. Kritan ritar något, på bokstaven, enligt [kritan-ritar](../.claude/skills/kritan-ritar/SKILL.md): konturen, frågan sent i teckningen, bilden fylls i. *"Tack, kritan!"* direkt, utan tack-fråga.
 4. Sakerna hoppar upp ur väskan en i taget på sina ord, och älgen använder en av dem (äter bullen, närbild). **Här klipps filmen i en mix.**
 5. Bokstaven i helbild med de fem sakerna.
 6. Kort hej då till älgen och bokstaven.
 
-## Formen (B, förhandsvisningen 25/12)
+## Formen (B, 25/12, innan rösten är inspelad)
 
 | Del | Tid | Längd |
 |---|---|---|
 | Öppning: älgen, väskan, kritan ritar bokstaven, regeln | 0:00–0:25 | 25 s |
-| Sak 1 och 2 | 0:25–1:28 | 63 s |
-| Den som får stanna hemma | 1:28–2:00 | 32 s |
-| Vad fattas? Sak 3 och 4 | 2:00–3:05 | 65 s |
-| Väskan är full, vägen dit | 3:05–3:24 | 19 s |
-| Framme: kritan ritar sak 5, uppackningen | 3:24–4:04 | 40 s |
-| Bokstaven i helbild, hej då | 4:04–4:22 | 18 s |
+| Sak 1 | 0:25–0:54 | 29 s |
+| Sak 2 | 0:54–1:26 | 32 s |
+| Den som får stanna hemma | 1:26–1:58 | 32 s |
+| Vad fattas? Sak 3 | 1:58–2:32 | 34 s |
+| Vad fattas? Sak 4 | 2:32–3:02 | 30 s |
+| Väskan är full, vägen dit | 3:02–3:22 | 19 s |
+| Framme: kritan ritar sak 5, uppackningen, en tugga | 3:22–4:03 | 41 s |
+| *Här klipps filmen i en mix* | 4:03 | |
+| Bokstaven i helbild, hej då | 4:03–4:20 | 18 s |
+
+Tiderna mäts om mot Malins röst. En tom bild står högst ca 3 s utan att något händer: då tittar bokstaven sig om eller något hörs.
 
 Före och efter: en kort titelbild i stället för hela introt (hela introt bara på långa mixar), prenumerera-kortet och outrot som vanligt.
 
-**Musiken:** ett enda spår lågt under hela filmen, `gissa-ljudet/glad/gissa-glad-plockig.m4a`, som i de nya ABC-filmerna. Ingen ny musik, ingen dans.
+**Musiken:** ett enda spår lågt under hela filmen, `gissa-ljudet/glad/gissa-glad-plockig.m4a`, som i de nya ABC-filmerna. Ingen ny musik, ingen dans. Utan röst låg B:s första förhandsvisning på −34 LUFS, så ljuden är dubblade tills vidare. De vägs om när rösten finns.
 
 ## Regler som gäller här
 
@@ -132,7 +151,7 @@ Före och efter: en kort titelbild i stället för hela introt (hela introt bara
 - Varje replik får en v4-tagg, och hela filmen läses in i hela tagningar som delas vid pauserna.
 - Varje händelse får ett reaktionsslag. Malins tempo ändras aldrig, pauserna gör lugnet.
 - Älgens fötter syns alltid, också när den sitter.
-- Sakerna i en film får inte vara samma som i bokstavens recept 3-film (B: inte björnen, bollen eller ballongen), så att filmerna kan stå bredvid varandra i en mix.
+- Sakerna i en film får inte vara samma som i bokstavens recept 3-film (B: inte björnen, bollen eller ballongen), och utflykten inte samma som den filmens berättelse, så att filmerna kan stå bredvid varandra i en mix.
 
 ## Vad en bokstav behöver
 
@@ -149,24 +168,34 @@ Före och efter: en kort titelbild i stället för hela introt (hela introt bara
 | Bokstav | Utflykt | I väskan | Stannar hemma | Kritan ritar |
 |---|---|---|---|---|
 | **B** | picknick | banan, bulle, blåbär, bok | filt | bänk |
-| K | kalas | kaka, kort, klubba, krona | ballong | kudde att sitta på |
-| S | simhallen | simring, snorkel, sandaler, saft | handduk | sol att torka i |
-| M | mellis hos mormor | macka, mjölk, morot, mugg | äpple | – |
-| T | tågresa | tröja, tandborste, tofflor, tidning | mössa | – |
-| V | pulkabacken | vantar, väst, våffla, vattenflaska | halsduk | – |
+| **K** | en natt i skogen | karta, korv, klocka, kudde | tält | koja |
 
-Bara B är genomtänkt; ett streck betyder att lösningen inte är påhittad än. Q, X, Z, Y och Å har för få saker som går att packa. Börja med åtta till tio lätta bokstäver som en egen serie, och lova inte A–Ö.
+B är byggd. K har ett manus efter riktningen 25/12 ([`packa-k/manus.md`](../produktion/youtube/alfabet/packa-k/manus.md)), godkänt samma dag. **S, P, T, M, R, L, V och G** har förslag med saker, skämt, lucka och färg i [`abc-vaska-plan.md`](../produktion/youtube/alfabet/abc-vaska-plan.md) (inte godkända än).
+
+**Kolla alltid bokstavens recept 3-film först:** K:s är ett kalas med kaka och krona, så K fick både en ny utflykt och nya saker. Q, W, X, Y, Z och Å har för få saker som går att packa. Lova inte A–Ö.
 
 ## Bygget
 
 - Byggs i fframes ([fframes.md](fframes.md)). B ligger i `produktion/youtube/alfabet/packa-b/fframes/` och är mallen: slagen i `SLAG`, sakerna i `TING`, slingan i `algen()`.
 - Älgen: riggen `kritan::ella` (`produktion/fframes-bok/`). Saker som älgen håller läggs in som `Sak::Annan(&SakTal)`; plagget ritas sist i huvudets grupp (`rita_del(…, pa_huvudet)`).
 - Bilderna byggs av `bygg-media.py` (storlek, tonkant, siluetter, konturer, ett eget mått per bild).
-- QA: `qa-film.sh`, och täta bilder runt varje kast och landning.
+- **Uttryck byts snabbt** (`min()` i `video.rs`, ca 0,15 s): i en långsam blandning syns två munnar samtidigt. Någon enstaka bildruta med dubbel mun finns kvar i B.
+- **Framme** får tre saker plats bredvid varandra: väskan till vänster, älgen, och det kritan ritar till höger. Lämna tomt där kritan ritar, inga blommor eller tuvor bakom teckningen.
+- QA: `qa-film.sh`, och täta bilder (6 per sekund) runt varje kast, landning och byte av uttryck.
+
+## Stegen för nästa bokstav
+
+1. **Orden och skämten:** listan under *Vad en bokstav behöver*. Sanna godkänner manuset.
+2. **Bilderna i Flow:** plagget på älgen, saker som saknas, och bilden till skämtet (B: filtklumpen). Mörkare linje på ljusa saker. Sanna godkänner plagget.
+3. **Bygg** på en kopia av `packa-b/fframes/`: byt `TING`, `SLAG`, färgerna och skämten, kör `bygg-media.py` och `mat-hand.py`.
+4. **Förhandsvisning utan röst,** med replikerna som textremsa. QA och en oberoende granskning av hela filmen, sedan feedbacksidan.
+5. **Rösten:** `rost.txt` i hela tagningar (B: 57 repliker, 1 489 tecken i sex tagningar). Sanna godkänner tecknen. Dela, mät om tiderna i `SLAG`, ta bort textremsan och väg ljudet.
+6. Ny förhandsvisning, titelbild, prenumerera-kort, outro, miniatyr.
 
 ## Öppet
 
 1. Är älgen med i alla filmer, eller byts djuret per bokstav? Förslaget är älgen i alla: väskan och älgen är serien.
-2. Seriens namn och titel. Förslag: *"Packa väskan: Bokstaven B | Älgen ska på picknick 🧺 Lär dig alfabetet | Lilla Kritan"*.
-3. Vilka bokstäver först: A–D, så att de kan stå i en ny mix bredvid recept 3, eller de lättaste (B, K, S, M, T, V)?
-4. Den öppna väskan från sidan är byggd av den stängda bildens delar. En riktig bild av en öppen väska (Flow) skulle se bättre ut.
+2. Titeln på YouTube. Namnet är **ABC väska** (Sanna 2026-12-25). Titeln är ett förslag: *"ABC väska: Bokstaven B | Älgen ska på picknick 🧺 Lär dig alfabetet | Lilla Kritan"*.
+3. Vilka bokstäver först? Förslaget efter B och K är S, P och T (se [`abc-vaska-plan.md`](../produktion/youtube/alfabet/abc-vaska-plan.md)).
+4. ~~Den öppna väskan från sidan.~~ **Löst 2026-12-25 (Sanna: *"Rebuild the suitcase"*):** den öppna väskan är en egen Flow-bild, sedd lite uppifrån så att man ser ner i fodret, klippt i tre lager: locket, lådan med öppningen och framväggen. Det som kastas i väskan faller ner i öppningen och försvinner bakom framväggen, och det som hoppar upp kommer upp bakom den. Stängd är väskan som förut. När locket fälls byts lådan mjukt medan locket är som smalast. Lagren och måtten görs av `vaska_oppen()` i `bygg-media.py`; se `rekvisita/resvaska.md`. Flow gör väskan nästan kvadratisk om den inte får **två referenser**: filmens breda väska för formen och en öppen väska för hur insidan ritas.
+5. Bänken i B är svår att gissa medan kritan ritar den. Nästa bokstav bör få en sak med tydligare kontur (K: kojan, prova konturen tidigt).

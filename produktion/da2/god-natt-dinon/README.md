@@ -158,7 +158,7 @@ Med `&dal` i adressen utspelar sig avsnittet vid **Klippan, framför grottan**, 
 
 - **Akt 1** ser dalen från sidan, vid 46,3 m. Klippan står bakom och till höger. Till vänster är det öppet mot dammen, fräkenväggen och den låga solen.
 - **Akt 2 och 3** tittar åt ett annat håll. Därför vrids hela dalen ett kvarts varv runt sängen (`dalen()` sist i `plats.js`), så att grottan står bakom sängen. Kameran, sängen och poserna står stilla.
-- **Mynningen** är en egen närbild i akt 2 och 3 (`bilder/mynning.png`), eftersom klippans grotta blev suddig nära kameran. Valvet är breddat i `mynning.py`, så att båda huvudena ligger inne i det och ingen stenkant går rakt bakom ett ansikte.
+- **Mynningen** (bortvald 25/12, se *En och samma bakgrund*) var en egen närbild i akt 2 och 3 (`bilder/mynning.png`), eftersom klippans grotta blev suddig nära kameran. Valvet är breddat i `mynning.py`, så att båda huvudena ligger inne i det och ingen stenkant går rakt bakom ett ansikte.
 
 ### Tonerna
 
@@ -314,7 +314,7 @@ Det gamla arket med bara gläntan (`st/dal-glantan-tre-ljus.jpg`, gjort tidigare
 - `node thumbnail/rendera.mjs` gör om den med texten, utan att ändra den delade mallen. Raden till `DINO` i `verktyg/miniatyr-dinoland.html`, när den ska in: `{ id: '6', ut: '/produktion/da2/god-natt-dinon/thumbnail/', bild: '/produktion/da2/god-natt-dinon/thumbnail/miniatyr-utan-text.png', titel: ['God natt,', 'dinon'], farg: '#C8364A', ljus: '#F6BCD3', tagg: '#C83B65', kontur: '#6E2245' }`
 - Miniatyren visar slutet, att båda får plats i sängen. Vill Sanna inte avslöja det är `scene-01-v2` alternativet: lilla dinon i sängen och rosa dinon bredvid.
 - `youtube.md`: titel, beskrivning, kapitel, taggar och ljudkrediter. `puff` kräver en kreditrad (CC BY).
-- **Ljud att byta före slutfilmen:** `tindra-1` och `-2` (1:14 och 1:37) är märkta "platshållare, använd inte" i ljudens README. `tindra-3`/`-4` är de riktiga.
+- **Ljud:** `tindra-1` och `-2` är bytta mot `tindra-3` och `-4` (25/12).
 
 ### Kontroll av den rättade filmen (25/12 kl. 04)
 
@@ -324,6 +324,38 @@ Det gamla arket med bara gläntan (`st/dal-glantan-tre-ljus.jpg`, gjort tidigare
 - Hela filmen är sedd i 6 bilder/s, och de tre insatta bitarna en gång till.
 - **Inte kontrollerat:** ingen har lyssnat, filmen är inte renderad i 1920×1080, och gläntan finns bara som stillbilder.
 
+### Täcket och plingen (25/12 kl. 10), inte sett av Sanna än
+
+- **Huvudet genom täcket (2:02,5–2:04):** felet låg inte i `bara()`. Täckets topp svajar i sidled när lilla dinon letar efter kanten (`livs`), men huvudet under stod stilla, så själva 3D-huvudet stack ut på sidan: vid 2:02,6–2:02,8, 2:03,3 och 2:03,8–2:03,9. Nu är halsen 25 % kortare så länge hon är helt gömd (`neck_01` i scenen med `dold`), så att huvudet ligger kvar under täcket. Täckets form och svaj är orörda.
+- **Mätt:** strålar från kameran mot huvudets punkter i alla 191 bildrutor i scenen: ingen punkt syns. Med den gamla koden syntes upp till 179 av 1 590.
+- **Plingen:** `tindra-1` och `-2` är bytta mot `tindra-3` (1:14, 0,26) och `tindra-4` (1:37, 0,27), samma nivå som förut mätt på de starkaste 50 ms. De nya klingar ut fylligare. Det tredje plinget (1:55) var redan `tindra-3` och är orört. Inget ligger på en replik. Källan (ElevenLabs SFX 2026-11-11) står i ljudens README.
+- **Filmen:** bara 2:01,5–2:07,9 är omrenderat och insatt i `god-natt-dinon-dalen.mp4`, 216,93 s och 6 508 bildrutor som förut. Bilden utanför är densamma, bara omkodad, och ljudet skiljer bara vid de två plingen. Förra filmen ligger kvar som `god-natt-dinon-dalen-fore-tacke.mp4`.
+- **Kontroll:** `qa-film.sh` tom utom svart 3:29,8–3:30,4 och 3:36,2–3:36,9 som förut, −16,2 LUFS, topp −1,7 dBFS. `ljudkoll.mjs`: samma tre korta överlapp som förut. `glidkoll.py`: inget glid. `huvudkoll.py`: klippen och de snabba rörelserna. Sett i bild: 2:00–2:08 i 12 bilder/s, 1:33–2:01 och 2:36–3:10 i 6 bilder/s.
+- **Inte kontrollerat:** ingen har lyssnat på de nya plingen, och filmen är inte renderad i 1920 × 1080.
+
+### Omklippt efter Sannas granskning (25/12 kl. 13:40), inte sett av Sanna än
+
+Sex punkter på filmen från 09:52, och *"aim for visually stunning, clear and engaging and smooth animations"*. Filmen är 196,9 s + kortet (3:24, förut 3:37). Ingen ny röst, inget nytt ljud, 0 krediter.
+
+| Sannas punkt | Nu |
+|---|---|
+| 0:09 *turn face to camera and yawn* | Lilla dinon vänder ansiktet mot kameran (`vand` −78, negativt är mot kameran i sidvyn) och gäspar med båda ögonen i bild, lite närmare (`ogon(-0.4, 2.05, 0.8)`). Nickarna efteråt görs också mot kameran |
+| 0:36 *polish grass on nose* | Strecket i SVG är borta. En riktig grästuss (`nostuss`, samma bild som högen) sitter på nostippen, svajar och dras in mot nosen vid de två inandningarna |
+| 0:44 *better grass animation* | Tussarna i nysningen är olika stora, poppar in, snurrar i luften och lägger sig ner. Tussen på lilla dinons huvud följer skakningen, lyfter och singlar ner framför nosen som ett löv (`hattFall`), och hon följer den med blicken |
+| 0:53 *skip this scene looks odd* | Svansen som kudde är struken (a08 och a09 används inte, filerna ligger kvar). Efter *"Där flög hela sängen"* kommer en närbild på ledsna lilla dinon med *"Stackars lilla dinon."* |
+| 1:10 *abrupt cut and bg did change?* | Bytet från guld och sidvy till rosa och grottan var ett enda klipp. Nu går solen ner i **samma** helbild (`till: ROSA, mix`, `blanda()` i `saker.js`, persikoton mitt i så att det inte blir vitt), kritan flyger in i den bilden och kameran byter håll först när kritan börjar rita. Grottan syns bakom rosa dinon redan i akt 1 (`dz` −2,6), så platsen känns igen |
+| 3:14 *trollsländan can sit on head* | Kittlandet på nosen och *"Puh! Inget atjo"* är kvar. Sedan lyfter trollsländan och sätter sig uppe på rosa dinons huvud (`RKRONA`, `hj`), så att hela ansiktet syns när de somnar och i slutbilden |
+
+- **Hittat på vägen:** en ormbunke i bakgrunden satt precis på lilla dinons huvud i akt 1 och såg ut som en andra tuss. Klippan är flyttad 1 m (`dz` i `plats.js`, scen 4 `dz: -3.5`).
+- **Ljud:** kvällsljudet (`dino-natur`) tonar över till syrsorna under solnedgången. Två nya överlapp rättade (gnället före *"Stackars"*, *"hm?"* före *"Där kommer kritan"*).
+- **Kontroll:** `qa-film.sh` tom utom svart i kortets början och slut som förut, −16,1 LUFS, topp −1,6 dBFS. `ljudkoll.mjs`: de två korta överlappen från förut (c01, c09), inga nya. `huvudkoll.py`: klippen och de snabba rörelserna. `glidkoll.py` flaggar 2:18,1–2:18,3, rosa dinons hopp när hon rycker till (fötterna är 5 cm upp, koden orörd, förut precis under gränsen). Sett i filmen i 6 bilder/s: 0:08–0:17, 0:33–0:47, 0:46–0:58 och 2:55–3:02 (`st/omklipp-*.jpg`).
+- **Inte kontrollerat:** ingen har lyssnat på filmen. Akt 2 och mitten av akt 3 är bara sedda på kontaktarket (koden orörd, 14 s tidigare). Inte renderad i 1920 × 1080.
+- **Filer:** `god-natt-dinon-dalen.mp4` är den nya, `-dalen-bild.mp4` bilden för nästa fix (`--i`). Förra filmen: `god-natt-dinon-dalen-fore-omklipp.mp4`. De äldre (`-fore-tacke`, `-forra`, `-gammalt-kort`, `-snabb`) är borttagna 25/12 på Sannas ord.
+
+### En och samma bakgrund (25/12 kl. 14), inte sett av Sanna än
+
+Sanna 1:02: *"there are two diffrent bg in video? why? it gets confusng"*. Akt 1 visade klippan med avsatser och en liten grotta, akt 2 och 3 en annan målad bild: grottans mynning i närbild (`bilder/mynning.png`). Nu står **samma klippa på samma ställe i alla tre akter** (`VY.fram` i `plats.js` har samma meter och avstånd som `VY.sida`), med samma damm till vänster och palmen till höger. Bara ljuset ändras: guld, rosa, violett. Mynningen och vassen framifrån används inte, `&mynning` ger dem tillbaka. Kameror, poser, repliker, tider och ljud är orörda.
+
 ## Att putsa härnäst
 
-Platsen är avgjord: **grottan** (Sanna 2026-12-25: *"Vid grottan"*, filmen `god-natt-dinon-dalen.mp4`). Kudden är godkänd (Sanna 2026-12-25: *"Ja, kudden är bra"*). Kvar för Sanna: om miniatyren får visa slutet. Kvar att rätta: lilla dinons huvud skymtar genom täckets topp ca 2:02,5–2:03, och `tindra-1`/`tindra-2` ska bytas. Sedan slutrendering i 1920 × 1080.
+Platsen är avgjord: **grottan** (Sanna 2026-12-25: *"Vid grottan"*, filmen `god-natt-dinon-dalen.mp4`). Kudden är godkänd (Sanna 2026-12-25: *"Ja, kudden är bra"*). Kvar för Sanna: om miniatyren får visa slutet. Sedan slutrendering i 1920 × 1080.

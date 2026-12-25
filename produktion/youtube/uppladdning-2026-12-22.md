@@ -45,6 +45,8 @@ Upptaget i dag: Lilla Kritan har avsnitt kl. 12 till och med 5 jan och Gissa 16:
 | 26 jan | 098 Traktorn drar loss vagnen | slutrendering i 1080p (nu 960×540, 15 bilder/s), kortet, text, miniatyr |
 | efter 096 | 097 Motsatser i boken 2 | prenumerera-kortet, text, miniatyr. 096, första motsatsfilmen, är bara en animatik. Vänta på den, eller ta bort "2" ur titeln |
 
+**25/12:** 22 och 26 januari är nu tagna av 106 och 107 (`mix/resa-mix/plan.md`), så 091 och 098 behöver nya datum. 30 januari och 3 februari är också tagna (108 och mixen).
+
 102 Tittut i skogen är **inte** redo: det Sanna godkände är animatiken. Filmen är byggd i fframes (`fframes/film/prov-steg6.mp4`), men QA (steg 7) och Sannas granskning är kvar.
 
 ## 3. Godkända shorts (22)

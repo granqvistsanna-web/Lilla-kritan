@@ -7,8 +7,8 @@ k06  [happy] Das Kaninchen hat Geburtstag!
 k07  [playful] Lieber Malstift, malst du was Leckeres?
 k08  [curious] Was sagst du, kleines Kaninchen?
 k09  [curious] Es soll mit K anfangen?
-k10  [surprised] Oh! Ein Schwein!
-k11  [playful] Das Schwein will wohl mitfeiern!
+k10  [surprised] Ein Schwein!
+k11  [playful] Das Schwein wollte nur mal schauen!
 k12  [playful] Schwein fängt nicht mit K an.
 k13  [warm] Tschüss, kleines Schwein!
 k14  [playful] Was Leckeres mit K, bitte!

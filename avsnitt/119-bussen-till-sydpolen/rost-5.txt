@@ -1,0 +1,14 @@
+50-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+51-albatrossen  [warm] Albatrossen.
+52-sjoelefanten  [warm] Sjöelefanten.
+53-spackhuggaren  [warm] Späckhuggaren.
+54-pingvinerna  [warm] Pingvinerna.
+55-istappen  [warm] Istappen.
+56-isgrottan  [warm] Isgrottan.
+57-och-vagen  [happy] Och vågen.
+58-framme-vid-isgrottan  [happy] Nu är bussen framme, vid den blå isgrottan!
+59-tack-bussen  [cheerful] Tack, bussen!
+60-fin-resa  [warm] Åh, vilken fin resa!
+61-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+62-hej-da-sydpolen  [happy] Hej då, Sydpolen!
+63-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

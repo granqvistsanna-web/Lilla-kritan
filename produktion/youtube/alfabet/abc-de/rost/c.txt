@@ -8,7 +8,7 @@ c07  [curious] Aber womit denn?
 c08  [playful] Lieber Malstift, malst du was zum Fahren?
 c09  [curious] Was sagst du, lieber Clown?
 c10  [curious] Es soll mit C anfangen?
-c11  [surprised] Oh! Ein Ball!
+c11  [surprised] Ein Ball!
 c12  [playful] Mit einem Ball kann man doch nicht fahren!
 c13  [playful] Ball fängt nicht mit C an.
 c14  [warm] Tschüss, Ball!

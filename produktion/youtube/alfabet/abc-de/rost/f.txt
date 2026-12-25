@@ -8,7 +8,7 @@ f07  [warm] Aber es ist ganz allein.
 f08  [playful] Lieber Malstift, malst du einen Freund für das Flugzeug?
 f09  [curious] Was sagst du, liebes Flugzeug?
 f10  [curious] Es soll mit F anfangen?
-f11  [surprised] Oh! Eine Kuh!
+f11  [surprised] Eine Kuh!
 f12  [playful] Die Kuh kann doch nicht fliegen!
 f13  [playful] Kuh fängt nicht mit F an.
 f14  [warm] Tschüss, liebe Kuh!
@@ -18,7 +18,7 @@ f17  [happy] Fledermaus fängt auch mit F an!
 f18  [warm] Hallo, kleine Fledermaus!
 f19  [curious] Fliegst du mit?
 f20  [playful] Flatter, flatter, flatter!
-f21  [curious] Aber wohin denn? Malst du es, lieber Malstift?
+f21  [curious] Aber wohin denn? Malst du uns das, lieber Malstift?
 f22  [happy] Eine Flagge!
 f23  [happy] Flagge fängt auch mit F an!
 f24  [happy] Eins… zwei… drei… los!

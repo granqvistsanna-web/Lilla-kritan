@@ -450,6 +450,19 @@ pub fn flaska(s: f64) -> (P2, f64, f64) { let (q, v, _, tom) = r112::flaska(s); 
 pub const PALL_D: P2 = [39., r112::PALL.1[1]];
 /// här står kaninen när vandringen är slut: vid pallen, och bredvid badkaret
 pub const VID_PALL: f64 = -60.; pub const VID_KAR: f64 = -470.;
+/// Badkaret är 1,3 gånger 112:s (Sanna 2026-12-25, *"bigger bathtub"*): mitten, skalan och kantens överkant. Vänstra änden står kvar, så att
+/// det inte når kaninen som står bredvid
+pub const KST: f64 = 1.3; pub const KARS: f64 = r112::TS * KST;
+pub const TX: f64 = r112::TX + 502. * r112::TS * (KST - 1.); pub const KANT: f64 = MARK - (660. - 240.) * KARS;
+/// så långt flyttas kaninen (och ankan) i badet från 112:s plats: lika långt in från änden, och lika mycket av den över kanten och det
+/// större skummet (12 px)
+pub const I_BADET: P2 = [TX + KST * (90. - r112::TX) - 90., KANT - r112::KANT - 12.];
+/// hoppet är så här mycket högre där fötterna går över badkarets ände (en tredjedel in), för kanten är högre
+const HOGRE: f64 = 55.;
+/// helbilden i badet: [mitten x, y, zoom], med luft över öronen i hoppet
+pub const BAD_VY: [f64; 3] = [-60., 372., 0.94];
+/// 112:s anka, på samma plats mot kaninen och kanten
+pub fn ankan(s: f64) -> (P2, f64, f64, bool) { let (q, v, b, pa_huvudet) = r112::ankan(s); ([q[0] + I_BADET[0], q[1] + I_BADET[1]], v, b, pa_huvudet) }
 
 // ---- provfilmen ----
 #[derive(Clone, Copy, PartialEq)]
@@ -466,7 +479,11 @@ pub fn start(v: Klipp) -> f64 { KLIPP.iter().take_while(|k| k.2 != v).map(|k| k.
 /// 112:s bad. Armarna hålls högre när kaninen landar i vattnet och innan den hoppar upp, så att tassarna är ovanför kanten och inte sticker ut genom badkarets sida
 fn badet(v: Klipp, s: f64) -> Fig {
     let (mut q, k) = if v == Badar { (r112::badar(s), e(s, 1.6, 2.15)) } else { (r112::plaskar(s), if s > r112::NARA[1] { 1. - e(s, 6.7, 7.2) } else { 0. }) };
-    q.p.armar = q.p.armar.map(|a| a + 42. * k); q
+    q.p.armar = q.p.armar.map(|a| a + 42. * k);
+    // i: 0 bredvid badkaret, 1 i det (112:s hopp går från x −470 till 90)
+    let i = kl(0., 1., (q.x + 470.) / 560.);
+    q.x += I_BADET[0] * i; q.y += I_BADET[1] * mjuk(i) - HOGRE * (PI * i.powf(0.63)).sin().powi(2);
+    q
 }
 pub fn fig(v: Klipp, s: f64) -> Fig { match v { Vaknar => vaknar(s), Bygger => bygger(s), Ater => ater(s), Somnar => somnar(s), Dricker => dricker(s), Badar | Plaskar => badet(v, s), _ => r112::borstar(s) } }
 
@@ -526,6 +543,14 @@ mod test {
         for n in 0..(19.6 * 30.) as usize { let s = n as f64 / 30.; for i in 1..4 { for j in 0..i { let (a, b) = (ruta(i, s), ruta(j, s));
             let (dx, dy) = (a[2].min(b[2]) - a[0].max(b[0]), a[3].min(b[3]) - a[1].max(b[1]));
             assert!(dx < 4. || dy < 4., "kloss {i} i kloss {j} vid {s:.2}: {dx:.0} × {dy:.0}"); } } }
+    }
+    /// kaninens fötter går över badkarets ände, inte genom den, både i och ur
+    #[test]
+    fn badkaret() {
+        let ande = TX - 502. * KARS;
+        for (v, d) in [(Badar, r112::NARA[0]), (Plaskar, 9.4)] { for n in 0..(d * 30.) as usize { let q = fig(v, n as f64 / 30.);
+            if q.x - 95. < ande && q.x + 95. > ande { assert!(q.y < KANT, "fötterna genom badkarets ände vid {:.2}: x {:.0} y {:.0}, kanten {KANT:.0}", n as f64 / 30., q.x, q.y); } } }
+        assert!((fig(Plaskar, 1.).y - r112::plaskar(1.).y - I_BADET[1]).abs() < 1e-9);
     }
     /// hoppen: fötterna är över pallens låga steg, och över sängkanten när de landar på madrassen
     #[test]

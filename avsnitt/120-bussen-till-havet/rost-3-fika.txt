@@ -1,0 +1,16 @@
+25-bussen-tar-paus  [warm] Nu tar bussen en paus.
+26-vill-du-fika  [curious] Vill du fika och lära dig mer om havet, nallen?
+27-ja-vad-kul  [happy] Ja, vad kul!
+28-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
+29-kritan-ritar  [warm] Kritan ritar …
+30-vad-blir-det  [curious] Hm … vad blir det?
+31-en-snacka  [happy] En snäcka!
+32-snackan-ar-hard  [warm] Snäckan är hård och slät.
+33-vad-blir-det-nu  [curious] Vad blir det nu?
+34-sjogras  [happy] Sjögräs!
+35-sjograset-vajar  [warm] Sjögräset vajar i vattnet.
+36-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+37-en-korall  [happy] En korall!
+38-har-bor-fiskarna  [warm] Här bor de små fiskarna.
+39-tack-kritan  [warm] Tack, kritan!
+40-nu-aker-vi-2  [cheerful] Nu åker vi!

@@ -4,7 +4,7 @@
     any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static"),
 ))]
 use fframes_dylib as _;
-use borsta113::video::{Bilder, Filmen, HEIGHT, WIDTH};
+use borsta113::{djuren::Bilder, video::{Filmen, HEIGHT, WIDTH}};
 use fframes::{CombinedMediaProvider, EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, cli};
 use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, metal::SkiaMetalCtx};
 use std::process::ExitCode;

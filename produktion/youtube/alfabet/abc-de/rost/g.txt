@@ -8,7 +8,7 @@ g07  [warm] Zu zweit macht das mehr Spaß.
 g08  [playful] Lieber Malstift, malst du einen Freund?
 g09  [curious] Was sagst du, kleine Giraffe?
 g10  [curious] Es soll mit G anfangen?
-g11  [surprised] Oh! Eine Katze!
+g11  [surprised] Eine Katze!
 g12  [playful] Die Katze will aber nicht hüpfen!
 g13  [playful] Katze fängt nicht mit G an.
 g14  [warm] Tschüss, liebe Katze!

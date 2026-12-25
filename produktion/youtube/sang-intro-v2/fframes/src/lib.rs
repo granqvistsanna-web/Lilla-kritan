@@ -160,13 +160,35 @@ struct Ljus {
     kanter: [&'static str; 3],      // kritlinjerna: bakre kullen, främre kullen, linjen i gräset
     stran: [&'static str; 2],
     moln: &'static str, blomma: &'static str,   // filtren
+    pop: [&'static str; 3],         // det som poppar på slagen efter titeln: blommor, löv eller snöflingor
+    pop_y: Option<[f64; 3]>,        // None: tittar upp bakom främre kullen. Some: fast höjd i himlen (snöflingorna)
 }
 const DAG: Ljus = Ljus { kvall: false, himmel: ["#2f8fe4", "#63b8f0", "#b4e1f8"], vinjett: "#10305a", kulle_bak: ["#9adba0", "#7fcd8a"], kulle_fram: ["#63c064", "#3f9f4b"], kulle_skugga: "#145a3a",
-    kanter: ["#b4e6b4", "#82d27c", "#8bd884"], stran: ["#2a8a44", "#36994f"], moln: "url(#sk-moln)", blomma: "url(#sk-moln)" };
+    kanter: ["#b4e6b4", "#82d27c", "#8bd884"], stran: ["#2a8a44", "#36994f"], moln: "url(#sk-moln)", blomma: "url(#sk-moln)", pop: BLOMMOR, pop_y: None };
+const BLOMMOR: [&str; 3] = ["blomma-gul-1.png", "blomma-gul-3.png", "blomma-gul-2.png"];
+const FLINGOR: [&str; 3] = ["snoflinga.png"; 3];
+/// årstiderna (Sanna 2026-12-25, LJUS=var|host|vinter|vinterkvall): samma värld i andra färger, sommaren är DAG. En sorts blomma, löv eller flinga per årstid
+const VAR: Ljus = Ljus { himmel: ["#3d9be9", "#7cc4f3", "#c9eafa"], kulle_bak: ["#c3e89c", "#acdd86"], kulle_fram: ["#93d662", "#66ba48"], kulle_skugga: "#2a6a2a",
+    kanter: ["#d9f2ba", "#ade27e", "#b6e68a"], stran: ["#3f9a40", "#55ad4a"], pop: ["tulpan-lila.png"; 3], ..DAG };
+const HOST: Ljus = Ljus { himmel: ["#3a8fd8", "#84c0e4", "#f6e7c6"], kulle_bak: ["#f2c267", "#eab050"], kulle_fram: ["#e59440", "#cf7430"], kulle_skugga: "#7a3a12",
+    kanter: ["#f9dc9a", "#f2b36c", "#f0a862"], stran: ["#b85a28", "#c96d32"], pop: ["lov-orange.png"; 3], ..DAG };
+const VINTER: Ljus = Ljus { himmel: ["#2f7fd6", "#72b0ea", "#d4e9f8"], kulle_bak: ["#e6eff8", "#d3e1f0"], kulle_fram: ["#ffffff", "#e4edf7"], kulle_skugga: "#2f5a94",
+    kanter: ["#ffffff", "#c7d8ec", "#c7d8ec"], stran: ["#a9c2de", "#bdd1e8"], pop: FLINGOR, pop_y: Some([665., 625., 715.]), ..DAG };
+const VINTERKVALL: Ljus = Ljus { kulle_bak: ["#7f95bd", "#6c83ad"], kulle_fram: ["#a3b6d8", "#8399c2"], kanter: ["#c3d1ea", "#6f86b0", "#6f86b0"], stran: ["#44598a", "#52689a"],
+    pop: FLINGOR, pop_y: Some([665., 625., 715.]), ..KVALL };
+/// teman (Sanna 2026-12-25, TEMA=fordon|djur|berattelser): EN sak poppar på krönet i stället för årstidens blommor
+/// (flera saker blir rörigt, en räcker). Bild, mitt-x, bredd, höjd, lutning
+type Tema = (&'static str, f64, f64, f64, f64);
+const FORDON: Tema = ("tema-tag.png", 390., 253., 165., -2.);
+const DJUR: Tema = ("tema-ko.png", 390., 217., 175., -2.);
+const BERATTELSER: Tema = ("tema-bok.png", 390., 176., 160., -4.);
+fn tema() -> Option<&'static Tema> { match std::env::var("TEMA").as_deref() { Ok("fordon") => Some(&FORDON), Ok("djur") => Some(&DJUR), Ok("berattelser") => Some(&BERATTELSER), _ => None } }
+/// UTAN_SVEP=1: inget eget kritsvep. Introt fogas då ihop med nästa klipp med verktyg/kritovergang/skarv.sh, så att svepet har samma textur hela vägen
+fn utan_svep() -> bool { std::env::var("UTAN_SVEP").is_ok() }
 /// himlen är nattens sista steg i 105 Blunda, blunda (HIMMEL i dess video.rs), kullarna ligger mellan 105:s och slutet av 093
 const KVALL: Ljus = Ljus { kvall: true, himmel: ["#213472", "#354785", "#525c92"], vinjett: "#0d1738", kulle_bak: ["#45687a", "#3a5a6a"], kulle_fram: ["#365f55", "#27463f"], kulle_skugga: "#10203a",
-    kanter: ["#7d9fae", "#5f8f80", "#5f8f80"], stran: ["#17332f", "#1d3d37"], moln: "url(#sk-moln-kvall)", blomma: "url(#sk-blomma-kvall)" };
-fn ljus() -> &'static Ljus { if std::env::var("LJUS").as_deref() == Ok("kvall") { &KVALL } else { &DAG } }
+    kanter: ["#7d9fae", "#5f8f80", "#5f8f80"], stran: ["#17332f", "#1d3d37"], moln: "url(#sk-moln-kvall)", blomma: "url(#sk-blomma-kvall)", pop: BLOMMOR, pop_y: None };
+fn ljus() -> &'static Ljus { match std::env::var("LJUS").as_deref() { Ok("kvall") => &KVALL, Ok("var") => &VAR, Ok("host") => &HOST, Ok("vinter") => &VINTER, Ok("vinterkvall") => &VINTERKVALL, _ => &DAG } }
 /// kvällens stilla stjärnor: x, y, radie. Över och bredvid namnet, aldrig bakom det
 const STJARNOR: [[f64; 3]; 9] = [[420., 92., 4.], [596., 176., 3.], [778., 70., 3.5], [1010., 150., 4.5], [1236., 62., 3.], [1420., 138., 3.5], [1850., 70., 4.], [96., 420., 3.5], [1846., 520., 3.]];
 
@@ -424,17 +446,12 @@ impl Intro {
         svgr!(<g transform={format!("translate(960 {TY}) rotate(-1.5)")}>{v}</g>)
     }
 
-    /// lagren under fläcken (skugga, djup, ljus kant), när fläcken är klar
+    /// skuggan under fläcken, när fläcken är klar. Bara klottret och en mjuk skugga i klottrets egen bredd: ingen ljus kant och inget djup (Sanna 2026-12-25)
     fn titel_under<'a>(&'a self, t: f64) -> Svgr<'a> {
         if t <= self.tid.kom() { return Svgr::empty(); }
         let tu = back((t - self.tid.kom()) / 0.32, 1.4);
-        let bred = f1(lerp(self.linje, self.linje + 27., tu));
-        let streck = |farg: &'a str| svgr!(<path d={self.flack_d.as_str()} fill="none" stroke={farg} stroke-width={bred.clone()} stroke-linecap="round" stroke-linejoin="round" />);
-        svgr!(<g>
-            <g filter="url(#sk-mjuk)" opacity="0.32" transform="translate(8 18)">{streck("#0b2a55")}</g>
-            <g transform={format!("translate({} {})", f2(3. * kl(tu)), f2(9. * kl(tu)))}>{streck(&self.mork)}</g>
-            {streck(&self.ljus)}
-        </g>)
+        svgr!(<g filter="url(#sk-mjuk)" opacity={f2(0.3 * kl(tu))} transform="translate(6 14)">
+            <path d={self.flack_d.as_str()} fill="none" stroke="#0b2a55" stroke-width={f1(self.linje)} stroke-linecap="round" stroke-linejoin="round" /></g>)
     }
 
     /// tre gnistor vid titeln
@@ -538,7 +555,7 @@ impl Video for Intro {
             ljud("tindra-1.m4a", flack[1], 0., 0.4 * 0.6, 0.02, 0.),
         ];
         if krita < flack[1] { v.push(ljud("krita-ritar-1.m4a", krita, flack[1], 0.4 * 0.8, 0., 0.4)); }
-        v.extend(self.tid.blommor.iter().enumerate().map(|(i, t)| ljud("plopp-1.m4a", t + 0.05, 0., 0.4 * (0.6 - i as f64 * 0.08), 0.02, 0.)));
+        v.extend(self.tid.blommor.iter().take(if tema().is_some() { 1 } else { 3 }).enumerate().map(|(i, t)| ljud("plopp-1.m4a", t + 0.05, 0., 0.4 * (0.6 - i as f64 * 0.08), 0.02, 0.)));
         AudioMap::from(v)
     }
 
@@ -564,7 +581,7 @@ impl Video for Intro {
             {under}
             {over}
         </g>);
-        self.varld.bild(ctx, t, langd, seed, &self.kritmatris, self.tid.blommor, mitt, self.svep(ctx, 0.5 + (t - langd) / 1.6))
+        self.varld.bild(ctx, t, langd, seed, &self.kritmatris, self.tid.blommor, mitt, if utan_svep() { Svgr::empty() } else { self.svep(ctx, 0.5 + (t - langd) / 1.6) })
     }
 }
 
@@ -611,20 +628,29 @@ impl Varld {
             <g transform={format!("translate({} 0)", f2(fart * t))}><image href={im.href()} x={x} y={y} width={w * sk} height={h * sk} opacity={op} filter={lj.moln} /></g>));
         let sol = if lj.kvall { Some(self.manen(ctx)) } else { bild("sol-gul-fyll.png").map(|im| svgr!(<image href={im.href()} x="-140" y="-150" width="440" height="441" filter="url(#sk-moln)" />)) };
         // blommor som tittar upp bakom den främre kullen, en i taget på slutet
-        let blommor: Vec<Svgr<'a>> = [("blomma-gul-1.png", 340., 0.15, -5), ("blomma-gul-3.png", 462., 0.12, 4), ("blomma-gul-2.png", 248., 0.1, -9)].into_iter().enumerate().filter_map(|(i, (namn, x, sk, rot))| {
+        // årstidens tre till vänster, eller temats enda sak på krönet. Bild, mitt-x, bredd, höjd, lutning, fotens y
+        let poppar: Vec<(&str, f64, f64, f64, f64, f64)> = match tema() {
+            Some(&(n, x, w, h, rot)) => vec![(n, x, w, h, rot, fram(x) + 12.)],
+            None => [(340., 0.15, -5.), (462., 0.12, 4.), (248., 0.1, -9.)].into_iter().enumerate().map(|(i, (x, sk, rot))| { let (w, h) = (800. * sk, 1060. * sk);
+                (lj.pop[i], x + w / 2., w, h, rot, lj.pop_y.map_or(fram(x + 60.) + h * 0.28, |y| y[i])) }).collect() };
+        let blommor: Vec<Svgr<'a>> = poppar.into_iter().enumerate().filter_map(|(i, (namn, x, w, h, rot, y))| {
             let s = pop((t - blomtider[i]) / 0.45);
             if s <= 0. { return None; }
-            let (w, h, im) = (800. * sk, 1060. * sk, bild(namn)?);
-            let tr = format!("translate({} {}) rotate({rot}) scale({})", x + w / 2., fram(x + 60.) + h * 0.28, f4(s));
-            Some(svgr!(<g transform={tr}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} filter={lj.blomma} /></g>))
+            let im = bild(namn)?;
+            Some(svgr!(<g transform={format!("translate({x} {y}) rotate({rot}) scale({})", f4(s))}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} filter={lj.blomma} /></g>))
         }).collect();
         let stran: Vec<Svgr<'a>> = self.stran.iter().map(|(d, farg)| svgr!(<path d={d.as_str()} fill={*farg} />)).collect();
+        // kritväggens korn och några få svaga streck (ljusheten ur en riktig kritplatta) över himlen och kullarna, aldrig över figurer och bokstäver.
+        // Varje lager har sin egen bild (eget korn, egen riktning på strecken), så att det inte ser ut som ett filter över hela bilden
+        let struktur = |namn: &str, y: f64, h: f64, op: f64| bild(namn).map(|im| svgr!(
+            <image href={im.href()} x="-100" y={y} width="2120" height={h} preserveAspectRatio="none" opacity={op} style="mix-blend-mode:overlay" />));
 
         // Kritans resas kort (RESA=svart|vitt): bara knappen, klockan och kritan på en slät botten, planeten läggs bakom (kritans-resa/nalle-flow/kort/)
         let varld = if let Some(botten) = resa() { svgr!(<g><rect width="1920" height="1080" fill={botten} /><g transform={kam(0.03)}>{mitt}</g></g>) } else { svgr!(<g>
             <g transform={kam(0.012)}>
                 <rect x="-100" y="-100" width="2120" height="1280" fill="url(#himmelton)" />
                 {dag(svgr!(<rect x="-100" y="-100" width="2120" height="1280" fill="url(#solsken)" style="mix-blend-mode:screen" />))}
+                {Svgr::from(struktur("struktur-himmel.png", -100., 1280., 0.6))}
                 {Svgr::from(sol)}
                 // långt bort: små, lite disiga; mitten
                 {dag(svgr!(<g filter="url(#dis)">{moln("moln-liten.png", 404., 234., 980., 64., 0.32, 3., 0.92)}</g>))}
@@ -633,14 +659,14 @@ impl Varld {
                 {moln("moln-lang.png", 677., 260., 1690., 610., 0.52, 5., 1.)}
             </g>
             <g transform={kam(0.02)}>
-                <g filter="url(#sk-kulle)"><path d={self.kulle_bak.as_str()} fill="url(#kulle-bak)" filter="url(#klippt)" /></g>
+                <g filter="url(#sk-kulle)"><g filter="url(#klippt)"><path d={self.kulle_bak.as_str()} fill="url(#kulle-bak)" /><g clip-path="url(#klipp-bak)">{Svgr::from(struktur("struktur-bak.png", 680., 520., 0.6))}</g></g></g>
                 <path d={self.kant_bak.as_str()} fill="none" stroke={lj.kanter[0]} stroke-width="9" stroke-linecap="round" opacity="0.55" filter="url(#krita)" />
             </g>
             // nära moln: stora, går ut ur bild
             <g transform={kam(0.022)}>{dag(Svgr::from(moln("moln-stor.png", 641., 366., 330., -20., 0.6, 8., 1.)))}{moln("moln-mellan.png", 514., 292., -170., 520., 0.74, 8., 1.)}</g>
             <g transform={kam(0.04)}>
                 <g>{blommor}</g>
-                <g filter="url(#sk-kulle)"><path d={self.kulle_fram.as_str()} fill="url(#kulle-fram)" filter="url(#klippt)" /></g>
+                <g filter="url(#sk-kulle)"><g filter="url(#klippt)"><path d={self.kulle_fram.as_str()} fill="url(#kulle-fram)" /><g clip-path="url(#klipp-fram)">{Svgr::from(struktur("struktur-fram.png", 780., 440., 0.9))}</g></g></g>
                 <path d={self.kant_fram.as_str()} fill="none" stroke={lj.kanter[1]} stroke-width="10" stroke-linecap="round" opacity="0.8" filter="url(#krita)" />
                 <path d="M-40 1010 Q420 950 900 1004 T1960 985" fill="none" stroke={lj.kanter[2]} stroke-width="10" stroke-linecap="round" opacity="0.4" filter="url(#krita)" />
             </g>
@@ -653,6 +679,7 @@ impl Varld {
         </g>) };
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             <defs>
+                <clipPath id="klipp-bak"><path d={self.kulle_bak.as_str()} /></clipPath><clipPath id="klipp-fram"><path d={self.kulle_fram.as_str()} /></clipPath>
                 <linearGradient id="himmelton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={lj.himmel[0]} /><stop offset="0.5" stop-color={lj.himmel[1]} /><stop offset="0.8" stop-color={lj.himmel[2]} /></linearGradient>
                 <radialGradient id="solsken" cx="0.07" cy="0.08" r="0.75"><stop offset="0" stop-color="#ffe7a0" stop-opacity="0.6" /><stop offset="0.35" stop-color="#ffe9b0" stop-opacity="0.2" /><stop offset="1" stop-color="#ffe9b0" stop-opacity="0" /></radialGradient>
                 <radialGradient id="vinjett" cx="0.5" cy="0.46" r="0.78"><stop offset="0.62" stop-color={lj.vinjett} stop-opacity="0" /><stop offset="1" stop-color={lj.vinjett} stop-opacity="0.26" /></radialGradient>

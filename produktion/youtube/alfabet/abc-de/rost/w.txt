@@ -9,7 +9,7 @@ w08  [playful] Der Wal pustet. Pfff! Nur Luft!
 w09  [playful] Lieber Malstift, malst du was mit Wasser?
 w10  [curious] Was sagst du, kleiner Wal?
 w11  [curious] Es soll mit W anfangen?
-w12  [surprised] Oh! Eine Badeente!
+w12  [surprised] Eine Badeente!
 w13  [playful] Die Badeente will doch nur baden!
 w14  [playful] Badeente fängt nicht mit W an.
 w15  [warm] Tschüss, Badeente!

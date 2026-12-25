@@ -212,6 +212,24 @@ Nio bitar (0:14–0:20, 0:32–0:37, 0:47–1:03, 1:30–2:08, 2:08–2:20, 2:39
 
 Utkast, inte sett av Sanna än, inget är uppladdat: [youtube.md](youtube.md) och [thumbnail/miniatyr-dinoland.png](thumbnail/miniatyr-dinoland.png) (i mobilstorlek bredvid Dinoland 1: [thumbnail/prov-mobil.png](thumbnail/prov-mobil.png)). `node thumbnail/render.mjs` gör miniatyren med den delade mallen utan att ändra den. Raden `RAD` i filen ska in i `verktyg/miniatyr-dinoland.html` när Sanna har sagt ja. Bilden är gjord i Google Flow för 0 krediter, källorna ligger i `thumbnail/flow/`.
 
+## Omgång 6: en egen palm att gömma sig bakom (25/12)
+
+Sannas rad på feedbacksidan: *"0:34 have pink hide behidn another tree"*, och i chatten *"polish and make more better story"*, *"better animation"*, *"visually beautiful"*. Vid 0:34 stod båda vid samma palm: rosa dinon gömde sig bakom stammen som lilla dinon blundade mot, så det fanns inget att leta efter.
+
+1. **En andra palm** (`PALM2`, samma bild spegelvänd i 80 %) står 4 m till vänster om den stora (`ZP2 = -4.0`). Lilla dinon blundar kvar vid den stora, så de tio blundar-scenerna är orörda. Det höga gräset är flyttat från −4,4 till −7,0 m (`GZ`), så att palmen inte står framför det.
+2. **Berättelsen i första rundan:** rosa dinon ser sig om och får syn på den andra palmen, smyger dit med fyra små skutt bakom lilla dinons rygg (samma bild som scenen före, så ingen skarv syns; hon vänder sig i luften, inte på stället) och drar in huvudet bakom stammen. Nosen och svansen får var sin bild som förut. Sedan **letar** lilla dinon: hon kommer nosande längs marken, svansen bakom palmen stelnar när hon kommer nära och slappnar av när hon gått förbi, och så är de nos mot nos. *"Hittad!"* kommer nu 0:38 (förut 0:34).
+3. **Svansen på ordet:** *"Trollsländan landar på svansen."* hörs nu över närbilden på svansen, och klippet till ansiktet kommer på *"Det kittlar!"* (punkt 1 i omgång 5).
+4. **Ljuset** (`PUTS`, stängs av med `&utanputs` för jämförelse): sex svaga solstrimmor snett in från skogssidan med var sin ljus fläck på marken, 34 pollenkorn som driver i två lager, och en svag varm vinjett. Allt står stilla i bilden mellan klippen, inget blinkar.
+5. **Introt:** dinorna skuttar in framför palmerna (x −0,6 och −0,45), så att de inte går genom den nya stammen.
+6. **Inga nya repliker.** Allt bygger på de 34 inspelade tagningarna, så det kostade inga ElevenLabs-krediter. Filmen är 4 s längre (3:56 med kortet).
+
+### Kontroller
+
+- **Glidkollen** jämförd med filmen före: de tre nya gångbitarna flaggades först (introts spring, smygandet, letandet). Introt springer nu samma sträcka som förut (6,1 m) och smygandet är skutt, så de två är borta. I letandet står fötterna still i gångriktningen (0 mm); det som flaggas är samma ±7 mm sidsvaj i djupled som i den godkända gången vid busken (0:52).
+- **Ljudkollen:** 34 repliker och 49 läten utan krockar. **Ansiktskollen:** tom (två scener fick en extra blinkning).
+- **Filmen:** `dinon-gommer-sig-omg6.mp4` (960 × 540, 3:58 med kortet; `-omg6-bild.mp4` är bilden utan ljud för nästa fix). `qa-film.sh`: −15,1 LUFS, inget fryst, inget tyst, ingen boil, ingen röst tvärt vid klipp; svart bara vid toningen till kortet och i slutet. De ändrade delarna (0:14–0:39) sedda i 6 bilder per sekund. Whisper mot manus kördes inte, replikerna är samma tagningar som förut. Den förra filmen (`dinon-gommer-sig-dalen.mp4`) ligger kvar tills den nya är godkänd.
+- Inte gjort: sidbytena runt buske 1 (punkt 5 och 6 i omgång 5), de två lika utsnitten (27) och Flygturen som intro (kräver `--intro` på en 1080-rendering).
+
 ## Att putsa härnäst
 
 1. **Ljud i hukningen:** hoppen och puffarna har fått tydligare rörelser, och några av dem kan få ett eget litet ljud i hukningen.

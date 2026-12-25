@@ -1,5 +1,7 @@
 # DA-1 gula syskonet i 3D (Meshy, 2026-12-20)
 
+**Namn i det som sägs: Lilla** (Sanna 2026-12-25: *"kalla dom rosa och lilla istället"*, *"vi kör på deskriptiva namn"*; Bove föreslogs först och används inte). Lilla dinon i Dinoland, bredvid Rosa. Från Dinoland 7 säger Malin *Lilla*; i avsnitt 1–6 heter figuren *lilla dinon*. Se [`format/dinoland.md`](../../../format/dinoland.md).
+
 Hjältens gula syskon i Kritans dinoäventyr, gjort som mamman (`../da1-mamma/`): en ansiktslös leksaksbild i Flow → Meshy → ommeshad → riggad som fyrbent → benriggen lagad. Ansiktet ritas i 2D ovanpå.
 
 - **Utseende:** Sannas bild 20/12 (`sanna-syskon.jpg`, de tre syskonen; det gula till höger, utklippt i `sanna-referens.jpg`), inte det knubbiga `syskon-1` med ränder: litet, runt huvud med kort nos, en låg orange kam på huvudet, några orange prickar på ryggen, gräddvit mage, kort svans som böjer upp.

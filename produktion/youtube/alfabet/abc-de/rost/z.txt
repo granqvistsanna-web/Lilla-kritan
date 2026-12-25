@@ -9,7 +9,7 @@ z08  [warm] Aber es ist viel zu hoch.
 z09  [playful] Lieber Malstift, malst du was, das fliegt?
 z10  [curious] Was sagst du, kleines Zebra?
 z11  [curious] Es soll mit Z anfangen?
-z12  [surprised] Oh! Eine Seifenblase!
+z12  [surprised] Eine Seifenblase!
 z13  [playful] Eine Seifenblase kann doch kein Paket tragen!
 z14  [playful] Seifenblase fängt nicht mit Z an.
 z15  [warm] Tschüss, Seifenblase!

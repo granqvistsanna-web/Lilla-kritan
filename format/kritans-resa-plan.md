@@ -1,19 +1,21 @@
 # Kritans resa: planen för nästa resor
 
-Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning. Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
+Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa. Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
 
-## Läget 2026-12-23
+## Läget 2026-12-25
 
 | Resa | Läge |
 |---|---|
 | [104 savannen](../avsnitt/104-bussen-till-savannen/manus.md) | godkänd, föreslagen till YouTube 6 januari |
 | [106 Nordpolen](../avsnitt/106-bussen-till-isen/manus.md) | godkänd 23/12, småändringar efteråt väntar på Sanna |
-| [108 bondgården](../avsnitt/108-bussen-till-bondgarden/manus.md) | förhandsvisning klar, väntar på Sanna |
-| [107 djungeln](../avsnitt/107-bussen-till-djungeln/manus.md) | förhandsvisning klar (4:41), väntar på Sanna |
+| [108 bondgården](../avsnitt/108-bussen-till-bondgarden/manus.md) | godkänd 25/12 |
+| [107 djungeln](../avsnitt/107-bussen-till-djungeln/manus.md) | godkänd 25/12 (4:41) |
 | [110 floden](../avsnitt/110-bussen-till-floden/manus.md) | manus godkänt 23/12, byggd 24/12, väntar på Malins röst (krediter 28/12) |
 | [111 skogen](../avsnitt/111-bussen-till-skogen/manus.md) | manus godkänt 24/12, djuren görs först |
+| [119 Sydpolen](../avsnitt/119-bussen-till-sydpolen/manus.md) | manus godkänt 25/12, djurens förlagor görs |
+| [120 havet](../avsnitt/120-bussen-till-havet/manus.md) | manus godkänt 25/12, djurens förlagor görs |
 
-De fyra första blir mixen [Resa med bussen](../produktion/youtube/mix/resa-mix/plan.md). Resorna nedan blir **resemix 2**.
+De fyra första är mixen [Resa med bussen](../produktion/youtube/mix/resa-mix/plan.md), byggd och godkänd 25/12 (26:33). Schemalagda på YouTube kl. 12: 104 den 6 januari, 106 den 22, 107 den 26, 108 den 30 och mixen den 3 februari. Resorna nedan blir **resemix 2**.
 
 ## Ordningen (förslag)
 
@@ -102,6 +104,8 @@ Ekorren och kotten nämns inte i pausen, för de är hemliga till stopp 4. Mossa
 ---
 
 ## 3 · Bussen till havet
+
+Manuset är [120](../avsnitt/120-bussen-till-havet/manus.md) och gäller före tabellerna här. Ändrat: snäckan i stället för bubblorna i fikapausen, och krabban och bläckfisken har fått varsin sann sak.
 
 Hela filmen utspelar sig **på havets botten**: bussen rullar in över sanden, vattnet är klart och ljust, solstrimmor uppifrån. En värld och samma upplägg som de andra, i stället för först strand och sedan hav. Ljust turkost, aldrig mörkt djup.
 
@@ -192,6 +196,141 @@ Bara natur och djur. Inga kända heliga platser, alltså inte den stora röda kl
 
 ---
 
+## Fyra resor till: resemix 3 (förslag 2026-12-25)
+
+Inte godkända. Samma regler som ovan: inget djur kommer tillbaka från en tidigare resa, och det stora ögonblicket är en ny sorts händelse. De byggs tidigast efter skogen, när vi har sett siffrorna för 104.
+
+| # | Resa | Stora ögonblicket | Djurdockor att göra | Varför |
+|---|---|---|---|---|
+| 6 | **Bussen till Sydpolen** | pingvinerna skjuter upp ur vattnet, en efter en | 3 (albatrossen, sjöelefanten, späckhuggaren). Pingvinen finns, vänd åt vänster | pingviner lockar, och en del av isens lager från 106 kan användas igen |
+| 7 | **Bussen till bambuskogen** | pandan nyser så att hela bambun skakar | 4 (pandan vi har är en tvåbent figur) | pandan bär miniatyren, och nysningen är enkel att förstå |
+| 8 | **Bussen till Indien** | påfågeln fäller ut fjädrarna över hela rutan | 4 (den turkosa påfågeln är vänd åt höger och görs om, `pafagel` finns som ljud) | seriens starkaste färgbild |
+| 9 | **Bussen till fjällen** | renarna går över vägen och bussen väntar | 4, plus renkalven | svenskt, och ett lugnt slut på mixen |
+
+**Förslag:** ta Sydpolen före havet när bygget kommer igång igen. Den behöver en docka mindre och ingen buss under vatten.
+
+### 6 · Bussen till Sydpolen
+
+Manuset är [119](../avsnitt/119-bussen-till-sydpolen/manus.md) och gäller före tabellerna här. Ändrat: isgrottan är ikon i stället för istappen, vågen hör till albatrossen och inte till späckhuggaren (så att pingvinerna inte ser jagade ut), och pingvinen görs som docka.
+
+Ljus sommardag i Antarktis: blå is, mörkblått hav, blekt rosa himmel. 106 är vit och turkos, så Sydpolen får sin egen färg. Aldrig isbjörn, vit räv eller valross, de bor i norr.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Sydpolen \| Albatross, sjöelefant, späckhuggare och pingviner \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | en istapp (ny). Snurran i isrosa |
+| **Miniatyr** | pingvinen stor, *Sydpolen* i märket |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **albatrossen** | en lång vingspets bakom ett isblock | fäller ut sina jättelånga vingar | breder ut armarna (`gungar`) | *Albatrossen har jättelånga vingar.* / *Nallen breder ut armarna!* |
+| 2 **sjöelefanten** | den stora nosen över en snökant | lyfter huvudet och brölar, mjukt och djupt | brummar tillbaka (nallens ljudkarta) | *Sjöelefanten brölar!* / *Nallen brummar tillbaka!* |
+| 3 **späckhuggaren** | en svart fena i vattnet | sticker upp huvudet rakt ur vattnet och tittar | sträcker på sig för att se (`stracker`) | *Späckhuggaren tittar upp.* / *Nallen sträcker på sig!* |
+| 4 **pingvinerna** ★ | **tomt, stilla vatten.** Bubblor. Paus | plupp! En pingvin hoppar upp på isen. Plupp, en till! Paus. En liten näbb tittar upp, och plupp, där kom den minsta | hoppar till, fnissar | *Oj! Vad är det i vattnet?* / *En pingvin!* / *Och en till!* / *Där kom den minsta!* |
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| en istapp | *En istapp! Istappen är kall och blank.* | en droppe faller, nallen huttrar |
+| en isgrotta | *En isgrotta! Isen är blå inuti.* | ljuset glittrar till, nallen tittar in |
+| en våg | *En våg! Här simmar späckhuggaren.* | den lilla fenan glider förbi |
+
+**Att göra:** tre dockor, pingvinen som tre storlekar av samma bild, isens lager i nya färger, istappen och isgrottan, ljud för albatrossen, sjöelefanten (inte skrämmande), späckhuggaren och pingvinen. `plupp`, `plopp` och `blubb` finns.
+
+**Att bestämma:** djuren bor vid Antarktis kust och inte på själva polen. Förslag: *Sydpolen* ändå, eftersom 106 heter Nordpolen och det är ordet barn känner till.
+
+### 7 · Bussen till bambuskogen
+
+Bergen i Kina: höga gröna stammar, mjuk dimma, runda berg. Ljust bambugrönt mot persika. Bara natur: inga tempel, lyktor eller hattar.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till bambuskogen \| Trana, fasan, röd panda och panda \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | tre bambustammar (ny). Snurran i bambugrönt |
+| **Miniatyr** | pandan stor med en bambukvist, *bambuskogen* i märket (långt ord, prova bredden) |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **tranan** | den långa halsen över gräset | dansar med små lugna hopp | gungar med (`gungar`) | *Tranan dansar.* / *Nallen dansar med!* |
+| 2 **fasanen** | en jättelång svans som sticker ut | burrar upp guldkragen och nickar | nickar (som i 108) | *Fasanen nickar.* / *Nallen nickar också!* |
+| 3 **den röda pandan** | en randig, yvig svans runt en stam | ställer sig på bakbenen med armarna rakt upp | armarna rakt upp (**nytt klipp**) | *Den röda pandan sträcker upp armarna!* / *Nallen sträcker också upp armarna!* |
+| 4 **pandan** ★ | två svarta öron bakom bambun. Tugg, tugg | äter bambu. Stannar upp. Nosen rycker … atjo! Bambun skakar och löven dalar | hoppar till, paus, fnissar med ett löv på huvudet | *Pandan äter bambu.* / *Atjo! Pandan nyser!* / *Nallen fick ett löv på huvudet!* |
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| ett berg | *Ett berg! Berget är högt och dimmigt.* | dimman glider förbi, nallen tittar upp |
+| en bambu | *En bambu! Bambun växer jättefort.* | växer uppåt, nallen tittar upp |
+| ett träd med hål | *Ett träd! I hålet sover den röda pandan.* | den lilla röda pandan kryper in och blundar |
+
+**Att göra:** fyra dockor i profil, bambulagren (stammarna är raka och enkla), en gullig nysning och tugg. Löven faller bakom nallens ansikte, aldrig över det.
+
+### 8 · Bussen till Indien
+
+Högt guldgult gräs, stora gröna träd, en damm med näckrosor och varm orange himmel. Glesare än 107, inga lianer. Bara natur och djur: inga palats, inga kläder, inga elefanter med smycken.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Indien \| Hjort, mungo, tiger och påfågel \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | en mango (ny). Snurran i varmt rosa |
+| **Miniatyr** | påfågeln med hela solfjädern, *Indien* i märket |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **hjorten** | en prickig rygg i gräset | vrider på öronen och stampar lätt | klappar i takt med hovarna (`klappar`) | *Hjorten stampar med hoven.* / *Nallen klappar med!* |
+| 2 **mungon** | en spetsig nos bakom en sten | reser sig på bakbenen och spanar | sträcker på sig och spanar (`stracker`) | *Mungon spanar.* / *Nallen spanar också!* |
+| 3 **tigern** | en randig svans över dammens kant | går ner i vattnet och badar | tittar på, kvar i helbild | *Tigern gillar att bada!* (ingen närbild på nallen) |
+| 4 **påfågeln** ★ | en liten topp med prickar bakom en buske | går fram med svansen släpande. Paus. Fjädrarna fälls ut tills de fyller rutan | lutar sig bakåt, stannar, *wow* | *En påfågel!* / *Titta på svansen …* / *Åh! Så många fjädrar!* |
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| ett stort träd | *Ett stort träd! I skuggan är det svalt.* | kronan vajar, nallen blundar och har det skönt |
+| en mango | *En mango! Mangon är söt.* | mangon vickar, nallen slickar sig om munnen |
+| en näckros | *En näckros! Här badar tigern.* | den lilla tigern simmar förbi |
+
+**Att göra:** fyra dockor. Påfågelns solfjäder byggs som lösa fjädrar som vrids ut en i taget, och det provas först av allt eftersom hela resan hänger på det. Ljud för hjorten, mungon och tigern (mjukt, aldrig rytande).
+
+### 9 · Bussen till fjällen
+
+Tidig höst: rött och gult på marken, blågrå fjäll med lite snö på topparna, klar luft. Inga granar, så att den inte liknar skogen.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till fjällen \| Lämmel, ripa, myskoxe och ren \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | ett fjäll med snötopp (ny). Snurran i höstrött |
+| **Miniatyr** | renen stor, *fjällen* i märket |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **lämmeln** | en liten nos i ett hål i mossan | tittar upp, försvinner, tittar upp igen | letar, blir glad (kod) | *Lämmeln försvann!* / *Där är lämmeln!* |
+| 2 **ripan** | ett öga och en näbb bland röda blad | burrar upp fjädrarna | tittar på, kvar i helbild | *Ripan är brun nu. På vintern blir den vit!* / *Ripan burrar upp sig.* |
+| 3 **myskoxen** | en lång, raggig päls bakom en sten | puffar ut luft genom nosen | puffar med kinderna (blåser, som i 106) | *Myskoxen puffar med nosen.* / *Nallen puffar också!* |
+| 4 **renen** ★ | bussen stannar. En ren står mitt på vägen (bild utifrån) | går lugnt över. En till kommer. Paus. Sist kommer en liten kalv, som stannar och tittar på nallen | väntar, vinkar till kalven (`arm`) | *Oj! Bussen måste vänta.* / *En ren!* / *Renarna går över vägen.* / *Och sist kommer den lilla kalven!* |
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| en bäck | *En bäck! Vattnet är iskallt.* | porlar, nallen huttrar |
+| hjortron | *Hjortron! Bären växer på myren.* | ett bär vickar, nallen slickar sig om munnen |
+| en tuva | *En tuva! Under tuvan bor lämmeln.* | den lilla lämmeln kryper in |
+
+**Att göra:** fyra dockor och kalven, fjällager. Renen har smala, böjda horn, så att den inte förväxlas med älgen i 111. Ljud för alla fyra. `porl`, `huttra` och `puff` finns.
+
+## Specialresa: Bussen åker hem i natten (idé)
+
+Kvällen efter alla resor. Bussen åker förbi savannen, isen, bondgården och djungeln en gång till, i månsken. Vid varje stopp sover djuret och Malin talar lugnt, utan att viska: *"Giraffen sover. God natt, giraffen!"* Nallen gäspar mer och mer (`gaspar`) och somnar själv vid sista stoppet. Ingen gissning och inget stort ögonblick; det är vilan som är slutet.
+
+- **För:** godnattsaga med djur och platser som redan är godkända, och den kan avsluta resemix 2.
+- **Emot:** sovande djur ligger ner och blundar, så fyra djur behöver en ny liggande bild. Nattfärger på fyra platser.
+- **Avsteg:** djuren kommer tillbaka och fikapausen utgår. Det behöver Sannas ja före manus.
+
+---
+
 ## Gången för varje resa
 
 1. Sanna godkänner tabellen här. Då skrivs hela manuset med `rost-1` … `rost-5`.
@@ -206,6 +345,6 @@ Bara natur och djur. Inga kända heliga platser, alltså inte den stora röda kl
 
 ## Reserv
 
-- **Fjällen:** ren, lämmel, ripa. Renen togs bort ur 106 för att den hör till tundran, och här är den hemma. Behöver ett fjärde djur och ett stort ögonblick.
+- **Sjön:** svan, bäver, utter, and. Svenskt och sommar, men saknar ett stort ögonblick som inte redan finns.
 - **Dinosaurierna:** lockar många barn, men bryter mot seriens regel om riktiga platser och krockar med Dinoland. Bara om Sanna vill.
 - **Frankrike:** har få vilda djur att gissa på och passar inte stopprytmen lika bra. Vänta tills djurresorna är klara.

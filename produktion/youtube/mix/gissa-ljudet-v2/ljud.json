@@ -90,5 +90,19 @@
   "valross": {
     "fil": "assets/ljud/effekter/gissa-valross/gissa-valross-1.m4a",
     "langd": 1.85
+  },
+  "helikopter": {
+    "fil": "assets/ljud/effekter/helikopter-start/helikopter-start-1.m4a",
+    "langd": 2.5,
+    "fade": 0.4
+  },
+  "brandbil": {
+    "fil": "assets/ljud/effekter/siren/siren-1.m4a",
+    "langd": 2.0
+  },
+  "raket": {
+    "fil": "assets/ljud/effekter/raket-start/raket-start-1.m4a",
+    "langd": 2.5,
+    "fade": 0.5
   }
 }

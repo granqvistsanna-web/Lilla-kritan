@@ -1,0 +1,58 @@
+01-hej-raven-och-kaninen  [happy] Titta! En räv och en kanin. Hej, räven! Hej, kaninen!
+02-vad-gor-de-i-dag  [curious] Vad gör de i dag?
+03-vad-gor-raven-1  [curious] Vad gör räven?
+04-gar  [happy] Jag vet! Går!
+05-raven-gar  [warm] Räven går.
+06-och-vad-gor-kaninen-1  [curious] Och vad gör kaninen?
+07-stannar  [happy] Stannar!
+08-kaninen-stannar  [warm] Kaninen stannar.
+09-gar-och-stannar  [playful] Går … och stannar.
+10-vad-gor-raven-2  [curious] Vad gör räven?
+11-oppnar  [happy] Jag vet! Öppnar!
+12-raven-oppnar-kistan  [warm] Räven öppnar kistan.
+13-och-vad-gor-kaninen-2  [curious] Och vad gör kaninen?
+14-oppnar-kaninen  [curious] Öppnar kaninen?
+15-nej-1  [playful] Nej!
+16-stanger  [happy] Stänger!
+17-kaninen-stanger-kistan  [warm] Kaninen stänger kistan.
+18-tvartom-1  [playful] Tvärtom!
+19-oppnar-och-stanger  [playful] Öppnar … och stänger.
+20-vad-gor-raven-3  [curious] Vad gör räven?
+21-tar-pa  [happy] Jag vet! Tar på!
+22-raven-tar-pa-mossan  [warm] Räven tar på mössan.
+23-och-vad-gor-kaninen-3  [curious] Och vad gör kaninen?
+24-tar-av  [happy] Tar av!
+25-kaninen-tar-av-mossan  [warm] Kaninen tar av mössan.
+26-tar-pa-och-tar-av  [playful] Tar på … och tar av.
+27-vad-gor-raven-4  [curious] Vad gör räven?
+28-drar  [happy] Jag vet! Drar!
+29-raven-drar-vagnen  [warm] Räven drar vagnen.
+30-och-vad-gor-kaninen-4  [curious] Och vad gör kaninen?
+31-stoppar  [happy] Stoppar!
+32-kaninen-stoppar-vagnen  [warm] Kaninen stoppar vagnen.
+33-drar-och-stoppar  [playful] Drar … och stoppar.
+34-vad-gor-raven-5  [curious] Vad gör räven?
+35-bygger  [happy] Jag vet! Bygger!
+36-raven-bygger-ett-torn  [warm] Räven bygger ett torn.
+37-och-vad-gor-kaninen-5  [curious] Och vad gör kaninen?
+38-bygger-kaninen  [curious] Bygger kaninen?
+39-nej-2  [playful] Nej!
+40-river  [happy] River!
+41-kaninen-river-tornet  [warm] Kaninen river tornet.
+42-tvartom-2  [playful] Tvärtom!
+43-bygger-och-river  [playful] Bygger … och river.
+44-vad-gor-raven-6  [curious] Vad gör räven?
+45-somnar  [warm] Jag vet. Somnar.
+46-raven-somnar  [warm] Räven somnar.
+47-och-nu  [curious] Och nu? Vad gör räven?
+48-vaknar  [happy] Vaknar!
+49-raven-vaknar  [warm] Räven vaknar.
+50-somnar-och-vaknar  [playful] Somnar … och vaknar.
+51-en-gang-till  [happy] En gång till!
+52-m-gar-stannar  [happy] Går … stannar!
+53-m-oppnar-stanger  [happy] Öppnar … stänger!
+54-m-tar-pa-tar-av  [happy] Tar på … tar av!
+55-m-drar-stoppar  [happy] Drar … stoppar!
+56-m-bygger-river  [happy] Bygger … river!
+57-m-somnar-vaknar  [happy] Somnar … vaknar!
+58-hej-da  [warm] Hej då, räven! Hej då, kaninen! Vi ses!

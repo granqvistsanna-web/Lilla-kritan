@@ -23,7 +23,10 @@ DELAR = [
  ('G', film('g'), 267.30, 3.4, 253.90, '#E9B021', {'YTA': '896,553', 'gissa': gissa('gurka')}),
  ('H', film('h'), 286.80, 2.1, 273.65, '#D8719C', {'gissa': gissa('helikopter'), 'krit': 272.75}),   # sista slaget 272,8, bokstäverna krymper från 273,3 (QA mix-abc-e-h 18:21, 2026-12-10)
  ('I', film('i'), 264.57, 2.1, 251.43, '#DE8878', {'gissa': gissa('isbjorn')}),
- ('J', film('j'), 295.60, 2.1, 282.26, '#86B52C', {}),
+ ('J', film('j'), 295.60, 2.1, 282.26, '#86B52C', {'gissa': gissa('jojo')}),
+ # K och L (ABC Mix 3, 2026-12-25): sångens slut mätt ur LJUD. krit saknas: lyssna på sista slaget (K 258,76, L 269,00) när mixen är byggd
+ ('K', film('k'), 272.43, 2.1, 259.39, '#8B4A7E', {'gissa': gissa('katt')}),
+ ('L', film('l'), 282.83, 2.1, 269.63, '#4FB3E6', {'gissa': gissa('lok')}),
 ]
 SPANN = (sys.argv[1] if len(sys.argv) > 1 else 'a-j').lower()
 DELAR = [d for d in DELAR if SPANN[0] <= d[0].lower() <= SPANN[-1]]

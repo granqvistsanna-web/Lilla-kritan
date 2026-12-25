@@ -40,7 +40,7 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 #klockan #förstaorden #lillakritan
 ```
 
-`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. **Preliminära tider** ur filmen utan röst (2026-12-25 efter ombygget, 5:43), de flyttar sig några sekunder med rösten:
+`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. **Preliminära tider** ur filmen utan röst (2026-12-25 efter feedbacken kl. 13, 5:49), de flyttar sig några sekunder med rösten:
 
 ```
 0:00 Titta! En kanin

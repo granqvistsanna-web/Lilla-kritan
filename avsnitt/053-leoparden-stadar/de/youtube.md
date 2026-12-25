@@ -1,6 +1,8 @@
 # YouTube (tyska) – Avsnitt 053 Der Leopard räumt die Bauklötze auf
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-053-de.mp4` (4:09). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Bauklötze / aufräumen!". Inte uppladdad.
+**Schemalagd på YouTube 29 jan 2027 kl. 09:00:** https://youtu.be/qv0gRda0koA (uppladdad 2026-12-25).
+
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-053-de.mp4` (4:09). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Bauklötze / aufräumen!".
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

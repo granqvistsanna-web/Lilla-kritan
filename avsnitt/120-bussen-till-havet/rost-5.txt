@@ -1,0 +1,14 @@
+49-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+50-krabban  [warm] Krabban.
+51-skoldpaddan  [warm] Sköldpaddan.
+52-blackfisken  [warm] Bläckfisken.
+53-delfinen  [warm] Delfinen.
+54-snackan  [warm] Snäckan.
+55-sjograset  [warm] Sjögräset.
+56-och-korallen  [happy] Och korallen.
+57-framme-vid-korallen  [happy] Nu är bussen framme, vid den stora korallen!
+58-tack-bussen  [cheerful] Tack, bussen!
+59-fin-resa  [warm] Åh, vilken fin resa!
+60-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+61-hej-da-havet  [happy] Hej då, havet!
+62-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

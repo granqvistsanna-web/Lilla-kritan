@@ -1,7 +1,7 @@
 //! Hästen Hulda, rad för rad efter figur() och rita() i assets/karaktarer/hasten-hulda/premium/uttryck.html, byggd som hugo.rs.
 //! Skillnader mot Hugo: ståöronen ligger bakom kroppsbilden (före hulda-body.png), nosfläcken är bakad i kroppen (ingen nos i kod),
 //! munnen är en båge under näsborrarna och ansiktet glider bara lite i riktningen. Tungan (mums) kommer ur kansloRita.
-//! Tandmunnen, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
+//! Tandmunnen, tandborsten, saker i handen, tårarna och ligga/golv kommer ur delar.rs.
 //! Utelämnat: skuggan och kläderna.
 use super::delar::{self, Tand, Tillagg};
 use crate::rigg::{Ansikte, Pose, kl, mix, mix2};
@@ -33,6 +33,8 @@ const LINJE: &str = "#2a1d1a";
 const MUNLINJE: &str = "#3a2a22";
 // RORELSE.lagga.kropp och HAND
 const KROPP: [f64; 4] = [510., 520., 288., 314.];
+// BORSTARM (116): kort arm som kattens
+const BORSTE: delar::Borste = delar::Borste { axel: 135., l: 88., lut: -20., langd: 1., bubb_dx: 0. };
 const HAND: delar::Hand = delar::Hand { l: [159., 601.], r: [851., 601.], mun: [514., 548.], kant: 10. };
 const MUNRGB: [f64; 3] = [122., 42., 28.]; // MUNFARG #7a2a1c
 const KIND: &str = "#ec8f96";
@@ -74,6 +76,10 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
 
     // armarna: 0 bakom kroppen, 1 framför (-fram), 2 bara handen (-klapp). arm2: kopiorna för riktningsposen.
     let aa = a * p.bada;
+    // borsten leds av munnen: huvudets plats (mal) och handens (grepp) i figurens ruta
+    let bm = delar::borst_mal(p, MUNX + f.le_x * MUNS, [f.mun[0] * MUNS, f.mun[1] * MUNS, f.mun[2], f.mun[3] + MUNY]);
+    let mal = [512. + sx * (bm[0] + 36. * r - 512.), FOTTER + sy * (bm[1] + 4. * a - 10. * u - FOTTER) + sank];
+    let grepp = delar::borst_grepp(&BORSTE, mal);
     let mut arm_tr = [String::new(), String::new()];
     let mut arm2_tr = [String::new(), String::new()];
     let (mut arm_op, mut arm2_op) = ([[0.; 3]; 2], [0.; 2]);
@@ -82,6 +88,8 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
         let vinkel = sg * (f.armar[i] + p.armar[i]);
         let y0 = lyft(RIGG_ARM[i].1) + 20. * p.fram[i] + p.arm_y;
         let dx = sg * (if p.klapp != 0. { p.klapp } else { 40. * p.fram[i] });
+        // borstarmen (vänster) följer borsten
+        let (dx, y0) = if i == 0 { delar::borst_arm(&BORSTE, p, grepp, vinkel, RIGG_ARM[0], sx, dx, y0) } else { (dx, y0) };
         if p.gang > 0. {
             let sd = if sida != 0. { sida } else { 1. };
             let bak = (i == 0) == (sd > 0.);
@@ -184,7 +192,9 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
     // klappgnistan
     let (gx, gy) = ((RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + p.arm_y - SPETS);
 
-    let tandmun = delar::tandmun("hulda", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]);
+    // fyra tänder per rad; åtta när filmen ger 16 värden i f.tander (116: hästens långa tandrad, som alligatorns)
+    let tandmun = if f.ovrigt.get("tander").and_then(|v| v.as_array()).is_some_and(|v| v.len() == 16) { delar::tandmun("hulda", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 8]) }
+        else { delar::tandmun("hulda", f, cx, [rx, ry, d, my], &mun_d, Some("#a33b45"), [Tand::Rund; 4]) };
     let kanslor = delar::kanslor(f, OGON, KINDER, 25., tunga);
     // saken i handen: kan flytta armen och byta dess kopia, så den räknas före armarna ritas
     let [sak_bak, sak_fram, sak_over] = delar::sak(ctx, "hulda", till.sak, p, &HAND, FOTTER, &figuren, &kropp_tr, &drag_tr, &mut arm_tr, &mut arm_op);
@@ -207,6 +217,7 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
                 {kanslor}
             </g>
         </g>
+        {delar::borste(ctx, &BORSTE, p, grepp, mal)}
         {ben(true)}
         {sak_fram}
         {bild(ARM_FRAM[0], arm_tr[0].clone(), arm_op[0][1])}{bild(ARM_FRAM[1], arm_tr[1].clone(), arm_op[1][1])}

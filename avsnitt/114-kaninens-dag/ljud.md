@@ -17,7 +17,7 @@
 | `snark-pip` | 54 | `assets/ljud/effekter/snark-pip/snark-pip-1.m4a` | 0,45 | 4,00 | riggprovet. Samma 0,38 s tystnad först |
 | `krita-ritar` | 04 | `assets/ljud/effekter/krita-ritar/krita-ritar-1.m4a` | 0,5 | 4,00 | förslag (ingen förlaga). Klipp till ritandets längd, tona ut |
 | `krita-ritar` | 26 | `assets/ljud/effekter/krita-ritar/krita-ritar-2.m4a` | 0,5 | 4,00 | förslag |
-| `pop` | 05, 10, 16, 24, 27, 35, 44, 48 | `assets/ljud/effekter/pop/pop-1.m4a` | 0,5 | 0,49 | riggprovet. På dagsarket (48) 0,4 per märke |
+| `pop` | 05, 10, 16, 24, 27, 35, 44, 48 | `assets/ljud/effekter/pop/pop-1.m4a` | 0,5 | 0,49 | riggprovet. På dagsarket (49–53) 0,3 när märket slås upp på ordet, och klockans ding 0,3 när siffran tänds (sedan 25/12 kl. 13) |
 | pop (rad 40, plattorna; står inte i manus ljudkolumn) | 40 | `assets/ljud/effekter/pop/pop-1.m4a` | 0,25 | 0,49 | riggprovet |
 | `tick` | 06, 07, 13, 20, 32, 38 | `assets/ljud/effekter/tick/tick-1.m4a` | 0,3 | 0,09 | valt. Ett per siffra, aldrig högre |
 | `tick` (vicket) | 45 | `assets/ljud/effekter/tick/tick-1.m4a` | 0,25 | 0,09 | förslag |

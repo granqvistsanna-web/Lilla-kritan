@@ -216,6 +216,30 @@ NYA = [
                   (1, 'honan-kam', '[happy] En röd kam!')],
          svar=('en-hona', '[happy] En höna!'), levande='gunga', ljud='kluck',
          bokstav=('H', 'assets/ljud/roster/alfabet/abc-h-recept-3/x-ja.m4a', 'hona-h', '[warm] Höna börjar på H!')),
+    # ---------- ABC Mix 3, I–L (2026-12-25): jordgloben, krokodilen, lejonet; I hoppas över som C och G. Bilderna: bilder_abc_i_l.py ----------
+    dict(namn='jordgloben', bild=R + 'jordglob-abc/cut/jordglob-abc.png', bg=(246, 228, 170), hojd=0.98, yfast=0.5,
+         snitt=dict(y=0.50, topp=0.50, botten=(0.36, 0.62)),
+         # 0: havet (blått)  2: kanten (tyst)  1: landet (grönt)  4: bågen (tyst)  3: foten (tyst, avgör)
+         ordning=[(0, 'jordgloben-blatt', '[curious] Något blått.'), (2, None, None),
+                  (1, 'jordgloben-gront', '[curious] Något grönt.'), (4, None, None), (3, None, None)],
+         svar=('en-jordglob', '[happy] En jordglob!'), levande='gunga', ljud='tindra',
+         bokstav=('J', 'assets/ljud/roster/alfabet/abc-j-recept-3/x-ja.m4a', 'jordglob-j', '[warm] Jordglob börjar på J!')),
+    dict(namn='krokodilen', bild=B + 'krokodil.png', bg=(200, 226, 238), hojd=1.0, yfast=0.55, bredd=1.14, xfast=0.0,   # större, svansspetsen beskuren (som strutsens fötter)
+         snitt=dict(y=0.58, topp=0.46, botten=(0.38, 0.66)),
+         # 1: ryggen (grönt)  4: svansen (tyst)  3: benen  2: (tyst)  0: huvudet med nosen (avgör)
+         ordning=[(1, 'krokodilen-gront', '[curious] Något grönt.'), (4, None, None),
+                  (3, 'krokodilen-ben', '[curious] Korta ben.'), (2, None, None),
+                  (0, 'krokodilen-nos', '[happy] En lång nos!')],
+         svar=('en-krokodil', '[happy] En krokodil!'), levande='gunga', ljud='krokodil-brum',
+         bokstav=('K', 'assets/ljud/roster/alfabet/abc-k-recept-3/x-ja.m4a', 'krokodil-k', '[warm] Krokodil börjar på K!')),
+    dict(namn='lejonet', bild=B + 'lejon.png', bg=(204, 230, 200), hojd=1.0, yfast=0.5,
+         snitt=dict(y=0.66, topp=0.52, botten=(0.34, 0.68), agare=dict(h2=1)),   # h2: hela svansen i bit 1
+         # 3: benen (gult)  2: tassarna (tyst)  1: ryggen och svansen  4: baktassen (tyst)  0: huvudet med manen (avgör)
+         ordning=[(3, 'lejonet-gult', '[curious] Något gult.'), (2, None, None),
+                  (1, 'lejonet-svans', '[curious] En svans.'), (4, None, None),
+                  (0, 'lejonet-man', '[happy] Så mycket hår!')],
+         svar=('ett-lejon', '[happy] Ett lejon!'), levande='skutta', ljud='lejon-muller',
+         bokstav=('L', 'assets/ljud/roster/alfabet/abc-l-recept-3/x-ja.m4a', 'lejon-l', '[warm] Lejon börjar på L!')),
     # ---------- Mix 9, bondgården (2026-12-13): bilder som redan finns, hopsatta med bilder_mix9.py. Fåordigt som ABC-pusslen ----------
     dict(namn='kycklingen', bild=B + 'kyckling.png', bg=(200, 226, 238), hojd=1.0, yfast=0.5,
          snitt=dict(y=0.50, topp=0.53, botten=(0.38, 0.62)),
@@ -288,6 +312,14 @@ NYA = [
          svar=('en-struts', '[happy] En struts!'), levande='skutta', ljud='vingflax', riktning=-1),
 ]
 
+# Fordon-mixen (2026-12-25): ett pussel i taget, så "Rött igen!" och "rött, här också" (skrivna för den långa filmen) byts mot repliker som står för sig själva
+def _byt_forsta(namn, rid, text):
+    p = next(p for p in NYA if p['namn'] == namn)
+    return dict(p, namn=namn + '-mix', ordning=[(p['ordning'][0][0], rid, text), *p['ordning'][1:]])
+
+
+NYA += [_byt_forsta('flygplanet', 'julklappen-rott', '[curious] Här är något rött.'), _byt_forsta('baten', 'vanten-rott', '[curious] Något rött.')]
+
 FILMER = {
     'pussel-vanliga': ['applet', 'bilen', 'kaninen', 'kon', 'grisen', 'katten', 'hunden', 'traktorn', 'flygplanet', 'brandbilen', 'baten'],
     'pussel-jul': ['pepparkakan', 'julgranen', 'tomten', 'tomteluvan', 'snoflingan', 'snogubben', 'julklappen', 'groten', 'julskinkan', 'kalken'],
@@ -298,6 +330,7 @@ FILMER = {
     'pussel-lucka-13': ['pepparkakan', 'tomten', 'kalken'],
     'pussel-abc-mix': ['ambulansen', 'bananen', 'delfinen'],
     'pussel-abc-e-h': ['enhorningen', 'faret', 'honan'],   # ABC Mix 2, E–H (2026-12-09)   # ABC-mixen A–J, efter J (2026-12-08); druvorna bort, man säger vindruvor (Sanna 8/12)
+    'pussel-abc-i-l': ['jordgloben', 'krokodilen', 'lejonet'],   # ABC Mix 3, I–L (2026-12-25)
     'pussel-mix-9': ['faret', 'honan-bok', 'kycklingen'],   # Mix 9, bondgården (2026-12-13), utan bokstavsmärken
     'pussel-mix-9b': ['fagelskramman', 'ladugarden', 'traktorn-svar'],   # Mix 9, svåra bondgårdspussel, 7–9 bitar (2026-12-13)
     'pussel-bauernhof-1': ['faret', 'honan-bok'],   # tyska mixen Auf dem Bauernhof (2026-12-16): mix 9:s sex pussel, två per skarv
@@ -305,6 +338,7 @@ FILMER = {
     'pussel-bauernhof-3': ['fagelskramman', 'ladugarden'],
     'pussel-zima-1': ['snoflingan'],   # polska vintermixen Zima w książeczce (2026-12-16), före 072
     'pussel-zima-2': ['vanten'],   # samma mix, före 066 (vanten)
+    **{f'pussel-fordon-{i + 1}': [n] for i, n in enumerate(['brandbilen', 'ambulansen', 'bilen', 'flygplanet-mix', 'traktorn', 'baten-mix'])},   # fordon-mixen (2026-12-25), som resa-mixen
     **{f'pussel-resa-{i + 1}': [n] for i, n in enumerate(['hunden', 'katten', 'noshorningen', 'strutsen', 'kalken', 'vanten'])},   # resa-mixen (2026-12-23): ett pussel per film, varvas med Gissa ljudet
     'pussel-svarare-prov': ['ladugarden-16'],   # prov på de svårare pusslen (2026-12-25)
     'pussel-svarare-prov-12': ['ladugarden-12'],   # samma prov med 12 bitar (2026-12-25)

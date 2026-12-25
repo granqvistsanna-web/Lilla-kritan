@@ -1,12 +1,14 @@
 # YouTube – Avsnitt 106 Bussen till Nordpolen
 
-Fil: `film/avsnitt-106-forhandsvisning.mp4` (4:46), byt till slutfilmen och kontrollera längden. Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`. Inte uppladdad.
+**Schemalagd på YouTube 22 jan 2027 kl. 12:00:** https://youtu.be/SwUgzA8AdDE (uppladdad 2026-12-25).
 
-Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur manuset. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
+Fil: `film/avsnitt-106-forhandsvisning.mp4` (4:46), byt till slutfilmen och kontrollera längden. Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
+
+Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur manuset. Uppladdad på Sannas ord 2026-12-25 (*"Ladda upp alla fyra"*). Ingen sång, så texten kallar den aldrig en sång.
 
 Kapitlen är uppmätta i förhandsvisningen (replikens röstfil sökt i filmens ljud), avrundat nedåt. **Mät om i slutfilmen om den är omklippt.**
 
-Inga ljud med krediträtt hittades i ljudlistan. Kontrollera mot slutfilmen.
+**Ljudkrediterna måste stå kvar i beskrivningen** (`blubb-1`, `-2` och `puff-1`, `-3` i `nalle-flow/ljud/bygg-is.py`, hittade 2026-12-25).
 
 ## Titel
 
@@ -38,6 +40,8 @@ En liten resa för små barn, med djur att lära sig och saker att gissa.
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 
+Ljud: Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0.
+
 Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #djurförbarn #tecknatförbarn #barnprogram
@@ -53,5 +57,4 @@ nordpolen för barn, djur för barn, lär dig djuren, polardjur, säl, vit räv,
 
 - Målgrupp: Ja, det är gjort för barn
 - Språk: svenska
-- Synlighet: Sanna bestämmer datum
 - Spellistor: **lilla kritan – alla avsnitt**

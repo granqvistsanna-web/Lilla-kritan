@@ -45,10 +45,10 @@ Rosa dinon och lilla dinon leker kurragömma, men rosa dinon är för stor för 
 |---|---|---|
 | 0:00 | Titeln, kameran går ner från himlen. Rosa dinon och lilla dinon skuttar in tillsammans mot palmen | **"Rosa dinon och lilla dinon leker kurragömma!"** (0:07) |
 | 0:10 | Närbild: lilla dinon trycker nosen mot stammen och kniper ihop ögonen. Svansen viftar av iver | **"Lilla dinon blundar."** |
-| 0:12 | Helbild: på ängen finns bara palmen och en bit högt gräs. Rosa dinon tittar på palmen, på gräset och på palmen igen, och svansen börjar vifta | **"Rosa dinon vill gömma sig. Men var?"** |
-| 0:17 | Klipp, helbild. Eget försök 1: rosa dinon står bakom palmen, på andra sidan av stammen där lilla dinon blundar. Nosen och en uppblåst kind sticker ut på ena sidan och svansen på den andra. Hon håller andan. 2 s utan ord | **"Bakom palmen! Oj, så smal stammen är."** (0:20) |
+| 0:15 | Helbild med två palmer: den stora, där lilla dinon blundar, och en smalare till vänster. Rosa dinon tittar sig omkring, får syn på den smala palmen och svansen börjar vifta | **"Rosa dinon vill gömma sig. Men var?"** |
+| 0:20 | Samma bild, utan ord: rosa dinon smyger med fyra små tysta skutt bort till den andra palmen, bakom lilla dinons rygg, och drar in huvudet bakom stammen. Klipp närmare. Eget försök 1: hon står bakom den smala palmen. Nosen sticker ut på ena sidan och svansen på den andra | **"Bakom palmen! Oj, så smal stammen är."** (0:20) |
 | 0:24 | Samma bild: nosen rycker till, sedan viftar svansspetsen | **"Där är nosen … och där är svansen!"** på varsin rörelse |
-| 0:28 | Klipp, närmare: lilla dinon har öppnat ögonen och är nos mot nos med rosa dinon vid stammen. En häpen sekund, sedan fnissar båda | **"Hittad!"** |
+| 0:33 | Lilla dinon letar: hon kommer nosande längs marken från sin palm. Svansen som sticker fram bakom den smala palmen viftar, stelnar när hon kommer nära och slappnar av när hon gått förbi. Klipp, närmare: hon lyfter huvudet och är nos mot nos med rosa dinon. En häpen sekund, sedan fnissar båda | **"Hittad!"** |
 | 0:35 | Lilla dinon står redan med nosen mot stammen igen | **"En gång till! Lilla dinon blundar igen."** |
 | 0:40 | Klipp, låg kamera. Eget försök 2: högt gräs, och ovanför det en rad små rosa kullar. Kullarna går lite upp och ner, för de andas | **"Titta, små kullar i gräset. Rosa kullar!"** (0:42) |
 | 0:46 | Lilla dinon kommer nosande genom gräset, nosar på en kulle, och kullarna börjar skaka. Ett fniss hörs inifrån gräset. Klipp: rosa dinons huvud är uppe, med en grästuss på hjässan | **"Det är ju rosa dinons rygg!"** (0:52) |
@@ -175,7 +175,7 @@ Längst utan något att göra är början (17 s, med titeln, skuttet och valet a
 
 | Vändning | Varför |
 |---|---|
-| hon gömmer sig bakom palmen, sedan i gräset | det är det enda som finns på ängen, och båda syns 0:12 |
+| hon gömmer sig bakom den andra palmen, sedan i gräset | det är det enda som finns i skogsbrynet, och palmen syns när hon ser sig om 0:15 |
 | hittad bakom palmen | stammen är smalare än hon är lång |
 | hittad i gräset | ryggen är högre än gräset, och hon fnissar när lilla dinon nosar på den |
 | kritan ritar en buske | hon försöker göra sig liten, och det går inte |
@@ -211,7 +211,7 @@ Längst utan något att göra är början (17 s, med titeln, skuttet och valet a
 
 ## Det som ändrats mot planen
 
-1. **Palmen: nosen och svansen i stället för magen och svansen.** Rosa dinon är 1,9 m lång och stammen ungefär hälften så bred (uppskattat i en stillbild). När hon står på tvären bakom den är det huvudet och svansen som sticker ut. Lilla dinon blundar mot samma stam, så hon hittar henne så fort hon öppnar ögonen.
+1. **Palmen: nosen och svansen i stället för magen och svansen.** Rosa dinon är 1,9 m lång och stammen ungefär hälften så bred (uppskattat i en stillbild). När hon står på tvären bakom den är det huvudet och svansen som sticker ut. Sedan omgång 6 (25/12) gömmer hon sig bakom en egen, smalare palm 4 m till vänster om den lilla dinon blundar vid (Sanna: *"have pink hide behind another tree"*), och lilla dinon letar sig dit med nosen mot marken.
 2. **Den större busken: halsen och huvudet i stället för taggarna.** Taggarna är redan skämtet i gräset. Halsen når dessutom högst på henne, och när hon duckar är ögonen fortfarande kvar ovanför bladen.
 3. **Lilla dinon ber kritan om hjälp** efter den ledsna stunden. Då har den andra busken en orsak, och lilla dinon är en kompis och inte bara den som hittar.
 4. **Trollsländan får busken att fnissa.** Den landar på busken 2:11 och lilla dinon puffar själv upp den när hon letar, så den dyker inte upp av en slump. Det är ljudet som avslöjar rosa dinon, och hon skrattar när hon blir hittad.

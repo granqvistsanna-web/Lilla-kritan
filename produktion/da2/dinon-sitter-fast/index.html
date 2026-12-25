@@ -5,7 +5,8 @@
      modeller läses på plats (base href), dess fil läses eller ändras aldrig. film.js är hela avsnitt 2 och läggs in sist i basens modul, så att basens namn
      (hel, LILLA, sikta, UT …) gäller där. Kommandona står i README.md. Stillbildsprovet av gropen: prov.html + grop-prov.js. -->
 <script>
-Promise.all(['bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost]) => {
+const DAL = !new URLSearchParams(location.search).has('utandal');   // platsen är Jättarnas stig i den långa dalen (../platser/README-dalen.md). &utandal: den bara ängen, för jämförelse
+Promise.all(['bas.html', 'film.js', 'rost-langd.json', ...(DAL ? ['../platser/dal.js'] : [])].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, dal = '']) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
   // Munnen rakt framifrån (Sanna 24/12, 1:36: "polish mouth position"): den öppna munnen satt i leendets botten, på hakans kant. Framifrån öppnas den nu
   // mitt på läpplinjen (kurvan före leendets häng), från sidan som förut.
@@ -14,6 +15,6 @@ Promise.all(['bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r 
     ['const op = Math.max(UT.oppen, UT.forv > 0.5', 'const fr_ = 1 - mjukk((Math.abs(c) - 0.25) / 0.3), i_ = Math.floor(j.length * (0.62 - 0.12 * fr_)), mA = [j[i_][0] + (j0[i_][0] - j[i_][0]) * fr_, j[i_][1] + (j0[i_][1] - j[i_][1]) * fr_]; window.MUN_PX = [mA[0] * 1920 / W, mA[1] * 1920 / W];   /* munnens plats i bild, för saften */ const op = Math.max(UT.oppen, UT.forv > 0.5'],
     ['const m = j[Math.floor(j.length * 0.62)], r0 =', 'const m = mA, r0 =']];
   for (const [fran, till] of BYT) { if (html.split(fran).length !== 2) throw new Error('bas.html: hittar inte ' + fran); html = html.replace(fran, () => till); }
-  document.open(); document.write(html.replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+  document.open(); document.write(html.replace('/*FILM*/', () => `${dal}\nconst ROST_L = ${rost};\n${kod}`)); document.close();
 });
 </script>

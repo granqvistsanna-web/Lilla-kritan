@@ -1,0 +1,58 @@
+01-hej-elefanten  [happy] Titta! En elefant. Hej, elefanten!
+02-vad-gor-elefanten-i-dag  [curious] Vad gör elefanten i dag?
+03-vad-gor-elefanten-1  [curious] Vad gör elefanten?
+04-stampar  [happy] Jag vet! Stampar!
+05-elefanten-stampar  [warm] Elefanten stampar.
+06-stampar-hart  [playful] Elefanten stampar hårt!
+07-vad-gor-elefanten-2  [curious] Vad gör elefanten?
+08-lyssnar  [happy] Jag vet! Lyssnar!
+09-elefanten-lyssnar  [warm] Elefanten lyssnar.
+10-lyssnar-med-stora-oron  [happy] Elefanten lyssnar med stora öron!
+11-titta-kycklingen  [happy] Titta, kycklingen! Hej, kycklingen!
+12-vad-gor-kycklingen  [curious] Vad gör kycklingen?
+13-stampar-kycklingen  [curious] Stampar kycklingen?
+14-nej-1  [playful] Nej!
+15-gommer-sig  [happy] Gömmer sig!
+16-kycklingen-gommer-sig  [warm] Kycklingen gömmer sig.
+17-elefanten-gommer-sig-ocksa  [playful] Elefanten gömmer sig också!
+18-gommer-sig-bakom-stubben  [warm] De gömmer sig bakom stubben.
+19-vad-gor-elefanten-3  [curious] Och nu? Vad gör elefanten?
+20-lyfter  [happy] Jag vet! Lyfter!
+21-elefanten-lyfter  [warm] Elefanten lyfter.
+22-lyfter-kycklingen  [happy] Elefanten lyfter kycklingen!
+23-vad-gor-elefanten-4  [curious] Vad gör elefanten?
+24-pekar  [happy] Jag vet! Pekar!
+25-elefanten-pekar  [warm] Elefanten pekar.
+26-pekar-pa-ballongen  [happy] Elefanten pekar på ballongen!
+27-vad-gor-elefanten-5  [curious] Vad gör elefanten?
+28-lyssnar-elefanten  [curious] Lyssnar elefanten?
+29-nej-2  [playful] Nej!
+30-stracker-sig  [happy] Sträcker sig!
+31-elefanten-stracker-sig  [warm] Elefanten sträcker sig.
+32-stracker-sig-hogt-upp  [happy] Elefanten sträcker sig högt upp!
+33-vad-gor-elefanten-6  [curious] Vad gör elefanten?
+34-sprutar  [happy] Jag vet! Sprutar!
+35-elefanten-sprutar  [warm] Elefanten sprutar.
+36-sprutar-vatten  [playful] Elefanten sprutar vatten!
+37-vad-gor-elefanten-7  [curious] Vad gör elefanten?
+38-sprutar-elefanten  [curious] Sprutar elefanten?
+39-nej-3  [playful] Nej!
+40-nyser  [happy] Nyser!
+41-elefanten-nyser  [warm] Elefanten nyser.
+42-nyser-sa-att-fjadern-flyger  [playful] Elefanten nyser så att fjädern flyger!
+43-prosit  [warm] Prosit, elefanten!
+44-vad-gor-elefanten-8  [curious] Vad gör elefanten?
+45-skrattar  [happy] Jag vet! Skrattar!
+46-elefanten-skrattar  [warm] Elefanten skrattar.
+47-skrattar-tillsammans  [happy] Elefanten och kycklingen skrattar tillsammans!
+48-en-gang-till  [happy] En gång till!
+49-m-stampar  [happy] Stampar!
+50-m-lyssnar  [happy] Lyssnar!
+51-m-gommer-sig  [happy] Gömmer sig!
+52-m-lyfter  [happy] Lyfter!
+53-m-pekar  [happy] Pekar!
+54-m-stracker-sig  [happy] Sträcker sig!
+55-m-sprutar  [happy] Sprutar!
+56-m-nyser  [happy] Nyser!
+57-m-skrattar  [happy] Skrattar!
+58-hej-da  [warm] Hej då, elefanten! Hej då, kycklingen! Vi ses!

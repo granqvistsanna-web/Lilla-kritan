@@ -82,7 +82,7 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 09 | Älgen ser papperet på väggen och penseln på golvet, tar penseln och målar ett drag, ett till. Gisspaus, ett rött hjärta börjar synas | Vad gör älgen på tisdag? | `steg`, penseln |
 | 10 | Halvnära. Märket *tisdag* | Jag vet! Målar! | `pop` |
 | 11 | Närbild penseln: sista draget, hjärtat är klart. Älgen tar ett steg bakåt och tittar | På tisdag målar älgen ett hjärta. | penseln |
-| | Svar: älgen fnissar, den har en röd prick på mulen | | `brum-fniss-2` |
+| | Svar: älgen fnissar, den har en röd prick på mulen. Sedan torkar den bort pricken med den fria klöven, två tag, och ler (Sanna 2026-12-25: *"need to wipe off red dot"*; raden är 1,4 s längre) | | `brum-fniss-2`, `prassel-tyg` lågt |
 | 12 | Älgen lägger ner penseln och går åt höger. Skarven: korall ut, grönt in | Hej då, tisdag! | `steg` |
 | **Onsdag · gräver** | | | |
 | 13 | Älgen stannar framför den gröna väggen. *Onsdag* skrivs på väggen | Onsdag! | `krita-ritar` |
@@ -132,9 +132,9 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 54 | Alla märkena stilla igen. **Gisspaus 2,5 s** | Vilken dag badar älgen? | – |
 | 55 | Lördagens märke studsar till och glimtar | På lördag! | `pop`, `plask` lågt |
 | 56 | Alla sju märkena gungar till en gång tillsammans | En hel vecka! | `glimt` |
-| – **ny** | **Sången** (tillagd 2026-12-24, inte en del av den godkända version 2; replikerna är orörda). Märkena lägger sig i en rad högst upp och kameran åker ner, så att älgen på kudden syns under dem. Varje märke studsar och växer på sitt dagnamn och krymper när nästa sjungs. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke, på *"Måndag vaknar"* studsar måndagens. Älgen vilar och viftar med ett öra i takt | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
+| – **ny** | **Sången** (tillagd 2026-12-24, inte en del av den godkända version 2; replikerna är orörda). Märkena lägger sig i en rad högst upp och kameran åker ner, så att älgen på kudden syns under dem. Varje märke studsar och växer på sitt dagnamn och krymper när nästa sjungs. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke, på *"Måndag vaknar"* studsar måndagens. **Älgen dansar** (Sanna 2026-12-25: *"boring that elk is sleeping whole song"*): gitarren väcker den, örat rycker till, den slår upp ögonen och reser sig från kudden. Vers 1: den gungar i takt framför kudden, tittar upp på märket som sjungs och pekar på det med armen på den sidan, armarna upp och ett litet hopp på *"det blir sju!"*. Vers 2: den ser längs raden, gäspar på *"Söndag somnar"* och vaknar till med ett hopp på *"Måndag vaknar"*. Vers 3: båda armarna uppe, de gungar med, och ett sista hopp på *"sju!"* | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
 | **Hej då** | | | |
-| 57 | Kameran glider ner till älgen som vilar på kudden | Hej då, älgen. Vi ses! | – |
+| 57 | Kameran glider ner till älgen, som står framför kudden och vinkar | Hej då, älgen. Vi ses! | `brum-glad-2` |
 | – | Prenumerera-kortet, outrot | – | – |
 
 ## Rösten
@@ -176,7 +176,7 @@ Första uppskattningen, före scenen och sången, var ca 3:40 (220 s): början 1
 - **Badet:** älgen tar två små skutt, upp på kanten och ner i vattnet, i stället för ett stort hopp. Samma väg ut.
 - **Fredagen:** bara klövarna syns över filtens kant. Armarna framför filten såg ut att växa ur mulen.
 
-**Val i natten till 2026-12-25, inte sedda av Sanna än:** badet i två skutt, klövarna över filten, detaljbilden på onsdagen utan ansikte (spaden och benen), pricken på mulen som sitter kvar till klippet i sandlådan, örat som rycker varannan takt i sången, dagens namn som är borta innan älgen går vidare, kaninens närbild i början och slutet av onsdagen (så att älgen kan kliva i och ur lådan utom bild), söndagens älg som ligger åt höger, och tisdagen och söndagen 0,5 respektive 0,8 s längre.
+**Val i natten till 2026-12-25, inte sedda av Sanna än:** badet i två skutt, klövarna över filten, detaljbilden på onsdagen utan ansikte (spaden och benen), ~~pricken på mulen som sitter kvar till klippet i sandlådan, örat som rycker varannan takt i sången~~ (ändrade 25/12 efter Sannas feedback: pricken torkas bort i närbilden, älgen dansar i sången), dagens namn som är borta innan älgen går vidare, kaninens närbild i början och slutet av onsdagen (så att älgen kan kliva i och ur lådan utom bild), söndagens älg som ligger åt höger, och tisdagen och söndagen 0,5 respektive 0,8 s längre.
 
 ## Öppet
 

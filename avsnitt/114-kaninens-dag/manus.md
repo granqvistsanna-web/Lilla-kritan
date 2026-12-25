@@ -10,7 +10,7 @@ Sanna om förhandsvisningen utan röst: *"I like the transitions but i would lik
 
 | Hon sa | Gjort |
 |---|---|
-| klockan fast uppe till vänster | Klockan lämnar aldrig bilden efter att kritan har ritat den: liten uppe till vänster med solen eller månen bredvid när kaninen är i bild, stor i mitten i klockbilden. Glidningen mellan dem är kvar |
+| klockan fast uppe till vänster | Klockan lämnar aldrig bilden efter att kritan har ritat den: liten uppe till vänster när kaninen är i bild (utan sol och måne sedan 25/12 kl. 13, se *Feedback 25/12 kl. 13*), stor i mitten i klockbilden. Glidningen mellan dem är kvar |
 | ljus färg per tid, vitt golv | Väggen (allt ovanför golvlinjen) har klockslagets färg i en ljus ton och tonar över medan visaren glider. Golvet är papperets vita |
 | fler klockslag | Två nya: **tre, dricka** (pallen med vällingflaskan) och **fem, bada** (badkaret och ankan). Rörelserna och sakerna är 112:s. Sju klockslag, sju märken på dagsarket |
 | tydligare klocklära, lilla och stora visaren | Visarna presenteras när klockan är ritad, den stora visaren är blå och tydlig, visaren som nämns vickar, *"Lilla visaren pekar på …"* vid varje klockslag och frågan *"Var pekar lilla visaren nu?"* vid tre och sex |
@@ -42,7 +42,7 @@ Sanna om förhandsvisningen utan röst: *"I like the transitions but i would lik
 | **Plats (1)** | papperet: en ljus färg per klockslag ovanför golvlinjen, vitt golv `#FAF8F2` under den. Inga grästuvor, det är inne |
 | **Klockslagen (7)** | sju vakna · tio leka · tolv äta · tre dricka · fem bada · sex borsta tänderna · sju sova |
 | **Kritans teckningar** | **klockan** (den saknas på papperet) och **moroten** (tallriken är tom) |
-| **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, dricker, badar, borstar tänderna, sover. På dagsarket med en liten klocka över varje |
+| **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, dricker, badar, borstar tänderna, sover. På dagsarket ett i taget stort bredvid klockan, sedan i en rad med klockslaget som siffra över varje |
 | **Kärna** | Klockan visar ett klockslag, kaninen går till nästa sak och gör det som hör dit, och solen går i en båge över klockan. När visaren har gått hela varvet är kaninen tillbaka vid sängen |
 | **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109 och 112, halverad från sista klockslaget. Spåret är 4:12 och börjar om med en övertoning |
 | **Längd** | ca 5:30 före prenumerera-kortet med sju klockslag |
@@ -181,14 +181,14 @@ Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken 
 | 46 | Månen och stjärnan blinkar till | God natt, månen! | – |
 | 47 | Kameran glider ner. Kaninen lägger sig på sidan och blundar | God natt, kaninen. | `lagga-sig` |
 | **Dagsarket** | | | |
-| 48 | Marken glider ner och klockan i hörnet glider ut. Sju märken faller in i en rad, med en liten klocka över varje | En gång till! | `glimt`, `pop` |
-| 49 | Klockan över första märket tänds, märket studsar på ordet | Klockan sju. Vakna! | `gaspning` lågt |
-| 50 | Andra märket | Klockan tio. Leka! | `plopp` lågt |
-| 51 | Tredje märket | Klockan tolv. Äta! | `knaper-morot` lågt |
-| 51b **ny** | Fjärde märket | Klockan tre. Dricka! | `slurp` lågt |
-| 51c **ny** | Femte märket | Klockan fem. Bada! | plask lågt |
-| 52 | Sjätte märket, lugnt | Klockan sex. Borsta tänderna! | `borsta` lågt |
-| 53 | Sjunde märket, lugnt | Klockan sju. Sova. | – |
+| 48 | Marken glider ner. Klockan växer från hörnet och ställer sig stor till vänster. Bredvid den en tom rund plats, och längst ner sju tomma platser i en rad | En gång till! | `glimt` |
+| 49 | Sjuan på klockan blir gul och väggen gul, lilla visaren vickar. På ordet slås märket *vaknar* upp stort bredvid klockan. Efter repliken flyger det ner till första platsen i raden och får en gul sjua över sig | Klockan sju. Vakna! | ding, `pop`, `gaspning` lågt |
+| 50 | Lilla visaren går till tio, tian tänds grön, väggen grön. Märket *leker*, sedan ner i raden | Klockan tio. Leka! | ding, `pop`, `plopp` lågt |
+| 51 | Tolv, orange. Märket *äter* | Klockan tolv. Äta! | ding, `pop`, `knaper-morot` lågt |
+| 51b **ny** | Tre, turkos. Märket *dricker* | Klockan tre. Dricka! | ding, `pop`, `slurp` lågt |
+| 51c **ny** | Fem, rosa. Märket *badar* | Klockan fem. Bada! | ding, `pop`, plask lågt |
+| 52 | Sex, blå. Märket *borstar* | Klockan sex. Borsta tänderna! | ding, `pop`, `borsta` lågt |
+| 53 | Sju igen, lila. Märket *sover*. Hela raden är full: sju, tio, tolv, tre, fem, sex, sju | Klockan sju. Sova. | ding, `pop` |
 | **Hej då** | | | |
 | 54 | Marken glider upp till kaninen som sover, klockan är tillbaka i hörnet | Hej då, kaninen. Vi ses! | `snark-pip` |
 | – | Prenumerera-kortet, outrot | – | – |
@@ -232,7 +232,7 @@ Kör: `cargo test --release`, `klocka114 render -o …`, `LAGE=marke` för märk
 
 Hela filmen är byggd i fframes, alla 54 rader, med effekter och musik men **utan Malins röst**. Replikerna står som en liten text längst ner medan de skulle sägas.
 
-- **Film:** `film/114-forhandsvisning-utan-rost.mp4` (5:43, 342,7 s, sedan ombygget 2026-12-25; 4:05 före), kontaktark `film/114-forhandsvisning-utan-rost-ark.png`. Den förra versionen ligger i `film/aldre/`.
+- **Film:** `film/114-forhandsvisning-utan-rost.mp4` (5:49, 348,5 s, sedan feedbacken 2026-12-25 kl. 13; 5:43 före), kontaktark `film/114-forhandsvisning-utan-rost-ark.png`. Den förra versionen ligger i `film/aldre/`.
 - **Kod:** `fframes/src/film.rs` (raderna, tiderna, kameran, kaninen mellan klippen), `video.rs` (bilden, kritan, märkena, ljudet), `rorelser.rs` (rörelserna från riggprovet).
 - **Rendera:** i `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../film/114-forhandsvisning-utan-rost.mp4`. Rendera med `OnePipeline` (står i `main.rs`), annars blir enstaka rutor fel. `TEXT=0` tar bort textremsan. `LAGE=prov` ger riggprovet, `LAGE=marke` de fem bilderna till märkena (`frame 0,1,2,3,4`, beskurna till 1080 × 1080 i `fframes/media/marke-*.png`).
 - **När rösten är inspelad:** lägg Malins filer i `assets/ljud/roster/kaninens-dag/<id>.m4a` (id som i `rost.txt`). Filmen mäter dem själv när den startar: raderna, bilden, ljuden och märkena räknas om, rösten läggs på och textremsan slås av. Ingen kod ändras. Hela dagen står steg för steg i [`inspelning.md`](inspelning.md), och sista steget är `satt-ihop.sh` (scenen + prenumerera-kortet, ett kommando).
@@ -243,17 +243,22 @@ Hela filmen är byggd i fframes, alla 54 rader, med effekter och musik men **uta
 
 Byggt av en Opus-subagent efter huvudsessionens beställning, granskat i stillbilder och kontaktark av huvudsessionen. Alla 11 tester går igenom och `qa-film.sh` har inga rader. **Ingen har lyssnat på ljudet**, det är bara mätt (−32,8 LUFS utan röst).
 
-- **Klockan i hörnet:** mitten (200, 206), skala 0,36 av klockbildens (ramen ca 230 px). Solen och månen går i en mindre båge (400 i stället för 480) så att de ryms i bild. Klockan glider med samma kurva som marken. På dagsarket glider den ut åt vänster och är tillbaka i rad 54. Testet `marken_och_klockan` (i stället för `aldrig_samtidigt`) faller om ett märke hamnar på klockan, solen eller månen.
+- **Klockan i hörnet:** mitten (200, 206), skala 0,36 av klockbildens (ramen ca 230 px). **Utan sol och måne** (se *Feedback 25/12 kl. 13*): de tonas bort medan klockan krymper till hörnet. Klockan glider med samma kurva som marken. På dagsarket ställer den sig stor till vänster och är tillbaka i hörnet i rad 54. Testet `marken_och_klockan` (i stället för `aldrig_samtidigt`) faller om ett märke hamnar på klockan.
 - **Märkena** sitter nu alla uppe till höger: rad 10 [1490, 270, 340], 16 [1610, 250, 320], 24 [1560, 260, 320], 63 och 72 [1560, 260, 330], 35 [1560, 270, 340], 44 [1500, 270, 320].
 - **Färgerna (plattan, väggen):** natt och sju på kvällen `#C6B4F0` `#E7E0F8`, sju `#FFD84D` `#FFF3C4`, tio `#9AD47A` `#DFF1D3`, tolv `#FFAC52` `#FFE3C7`, tre `#6FCFC0` `#D5F1EC`, fem `#F59DB1` `#FCE1E6`, sex `#8CC9EE` `#D8ECF9`. Märkenas plattor för de nya: dricker `#A6E0D6`, badar `#F9C3CF`. Golvet `#FAF8F2`, golvlinjen syns också under titeln. Färgerna är Claudes förslag.
 - **Visarna:** stora visaren `#3E6FA8`, bredd 0,06 och längd 0,61 av tavlans radie (0,66 gick in i tolvan), under den lilla. Visaren som nämns blir ca 25 % tjockare och vickar ±5° två gånger på 0,9 s. I rad 60 och 32b tänds siffran först på svaret (61, 32c), med dinget.
 - **Nya scener:** *dricker* (rad 63–65) och *badar* (72–74) med 112:s rörelser. Drickposen är speglad i talen, inte i bilden, så att pallen står till höger. Badet använder 112:s klipp fram till hoppet i (2,35 s) och sedan *plaskar* med ankan och hoppet ur. *Torkar* är inte med.
-- **Dagsarket:** sju kolumner med 260 px mellan, märkena 240 px. **Utan sol och måne** sedan Sannas feedback samma dag (*"sun and moon not needed"*, 5:21); klockorna (y 376) och märkena (y 652) är flyttade 50 px upp så att raden står mitt i bild.
+- **Dagsarket** är omgjort, se *Feedback 25/12 kl. 13*. (Före: sju kolumner med en liten klocka över varje märke, utan sol och måne sedan Sannas *"sun and moon not needed"*, 5:21.)
+- **Feedback 25/12 kl. 13** (Sanna, fyra punkter på förhandsvisningen från 08:22):
+  - *"can clock be more centered"* (0:32): den stora klockan står mitt i bilden, mitten (960, 545) i stället för (960, 620), i 0,9 av storleken så att solen ryms rakt över den klockan tolv (`STOR` i `film.rs`).
+  - *"remove sun next to cloc here"* (1:20): klockan i hörnet har ingen sol och ingen måne. Solen och månen finns bara vid den stora klockan (Claudes tolkning: månen i hörnet på kvällen är borta av samma skäl).
+  - *"bigger bathtub"* (3:33): badkaret är 1,3 gånger 112:s (`KST` i `rorelser.rs`), ca 860 px brett mot kaninens 430 px höjd. Vänstra änden står kvar. Kaninen sitter lika långt in och lika högt över kanten som förut, hoppet i och ur är högre (testet `badkaret`: fötterna går över änden, inte genom den). Helbilden är lite vidare (`BAD_VY`) och närbilden visar hela badkaret (zoom 1,35 i stället för 1,6). Märket *badar* är gjort om med det större badkaret.
+  - *"make this more clear and improve learning"* (5:15, dagsarket): **ett klockslag i taget** i stället för sju små klockor på en gång. Den stora klockan står till vänster och lilla visaren går dagen en gång till. Vid varje klockslag tänds siffran i sin färg, väggen får samma färg som i scenen och lilla visaren vickar. På ordet slås märket upp stort bredvid klockan, och efter repliken flyger det ner till sin plats i raden med klockslaget som siffra över sig. Raderna 49–53 är ca 1,1 s längre var (visaren går före repliken, märket flyger efter), rad 48 är 1,3 s kortare. Replikerna är desamma. Kod: `ark_tider`, `ark_nu` i `film.rs`, `arket` och `klocka` i `video.rs`. Layouten och färgbytet är Claudes förslag. Raden och den tomma platsen tonas fram först när kameran är framme och bort innan klockan åker tillbaka till hörnet (`uppe` i `video.rs`), så att klockan aldrig glider över märkena.
 - **Väggens mönster** (Sanna samma dag, 1:26: *"add slight pattern to wall"*): små blad i förskjutna rader, i väggens egen färg en ton mörkare (`tapet` i `video.rs`). Det sitter fast i väggen och följer kameran. Klockbilden och dagsarket är släta, mönstret tonar bort när kameran glider upp. Bladen är Claudes förslag, inte sett av Sanna.
 - **Rättat i granskningen:** täcket glider inte av själv längre, tassen trycker ner det med ett tygljud (0:54). Närbilden på tornet är flyttad så att hörnklockan inte täcker ögat (1:35). Tassarna stack ut utanför badkarets sida (3:29, 3:38) och vattendropparna frös i luften (3:31, 3:41). Kaninen gick under klockan på väg till sängen, nu klipper bilden medan den går (4:50, rad 43 slutar 2,3 s tidigare i klippet). Solen och månen hade 7,5 px line boil, också i den gamla filmen, nu 2,5 px i alla storlekar.
 - **Lämnat:** fötterna nästan gömda bakom handfatet och pallen (4:07–4:20, känt sedan förut). Höger tass snuddar vid badkarets kant när kaninen står bredvid (3:27, 3:41). Klockan tolv täcker den röda visaren nästan hela den blå, bara spetsen syns (1:57). Textremsan ligger över saker i närbilderna och försvinner med rösten. Renderingen varnar för `kanel-arm-l-klapp.png` och `-r-klapp.png` som saknas i `media/`; ingen arm saknas i bild.
 - **Att tänka på vid inspelningen:** rad 06b–06d är tre korta rader i följd medan tavlan står stilla (ca 9,5 s). Frågan vid sex (3:44–4:01) har samma mönster som vid tre och behöver läsas med variation.
-- **Kapitel (utan röst):** 0:00 Titta! En kanin · 0:15 Kritan ritar en klocka · 0:38 sju · 1:09 tio · 1:50 tolv · 2:43 tre · 3:14 fem · 3:44 sex · 4:23 sju igen · 5:12 En gång till. `youtube.md` har samma tider som preliminära kapitel.
+- **Kapitel (utan röst):** 0:00 Titta! En kanin · 0:15 Kritan ritar en klocka · 0:38 sju · 1:09 tio · 1:50 tolv · 2:43 tre · 3:14 fem · 3:44 sex · 4:23 sju igen · 5:12 En gång till (oförändrade efter feedbacken kl. 13, filmen slutar 5:49). `youtube.md` har samma tider som preliminära kapitel.
 
 **Val som är gjorda, inte sett av Sanna:**
 

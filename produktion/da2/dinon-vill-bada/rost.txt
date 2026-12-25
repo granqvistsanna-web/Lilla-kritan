@@ -27,7 +27,6 @@ c07-tanker        [curious] Hm … vad tänker rosa dinon på?
 c08-en-o          [surprised] Oj! Ryggen blev en ö!
 c09-badar-med     [happy] Nu badar lilla dinon med!
 c10-plasksvans    [giggly] Vilken plasksvans!
-c11-hogst-upp     [playful] Trollsländan sitter högst upp. Där är det torrt!
 c12-fardigbadat   [warm] Färdigbadat för idag!
-c13-blot          [laughs] Haha! Till och med trollsländan blev blöt.
+c13-haha          [laughs] Haha!
 c14-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!

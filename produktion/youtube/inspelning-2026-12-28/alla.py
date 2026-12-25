@@ -41,6 +41,7 @@ for k, r in enumerate(((1, 16), (17, 34), (35, 52), (53, 62), (63, 71)), 1): tag
 tag('dinoland-7', 'sv', 'produktion/da2/dinon-och-flygdinon/rost.txt', 'dinon-hittar-ett-bo/malin-tagning-1.mp3', 'dinon-hittar-ett-bo')   # Sanna 25/12: "Yes, record it"
 tag('ABC Mix 3 I–L', 'sv', 'assets/ljud/roster/abc-mix-i-l/rost.txt', 'abc-mix-i-l/tagning-1.mp3', 'abc-mix-i-l')   # Sanna 25/12: "Yes, record"; kontot hade 0 krediter, ca 520 tecken
 tag('115 Älgens vecka', 'sv', 'avsnitt/115-algens-vecka/rost.txt', 'algens-vecka/tagning-1.mp3', 'algens-vecka')   # Sanna 25/12: "Yes, record 115"; en tagning
+tag('118 Vad gör elefanten', 'sv', 'avsnitt/118-vad-gor-elefanten/rost.txt', 'vad-gor-elefanten/tagning-1.mp3', 'vad-gor-elefanten')   # Sanna 25/12: "Ja, spela in"; en tagning, 1 696 tecken
 # 3. Spår C: Kritans resa och Dinoland 1
 for n, l, m, s in (('106', 'en', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'), ('106', 'de', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'), ('106', 'pl', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'),
                    ('104', 'de', 'avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'), ('104', 'pl', 'avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'),

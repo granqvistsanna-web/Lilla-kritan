@@ -1,0 +1,120 @@
+plats 2: bash -c cd /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel; for n in 1 2 3 4 5 6; do python3 pussel-prov.py pussel-fordon-$n --hd --rust || exit 1; done
+   Compiling ffmpeg-sys-fframes v9.0.0
+   Compiling pusslet v0.1.0 (/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes)
+   Compiling fframes-media v1.5.0
+   Compiling fframes-media-dir-macro v1.5.0
+   Compiling fframes_three_d v1.5.0 (/Users/sannagranqvist/Documents/Lilla-kritan/produktion/fframes-bok/vendor/fframes_three_d)
+   Compiling fframes v1.5.0
+   Compiling fframes_skia_renderer v1.5.0
+   Compiling fframes_native_player v1.5.0
+   Compiling fframes-dylib v1.5.0
+warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/QTKit.tbd': tapi error: missing required architecture arm64 in file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/Versions/A/QTKit.tbd
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `pusslet` (bin "pusslet") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 39.34s
+warning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+WARN  fframes::renderer::media_directory: skipped media file /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-1-hd/film.json: JSON is not recognized as subtitles; animations require the lottie feature
+rendering 1108 frames
+frames 111/1108 (10%) 0.3s
+frames 222/1108 (20%) 0.6s
+frames 333/1108 (30%) 0.9s
+frames 444/1108 (40%) 2.0s
+frames 554/1108 (50%) 2.7s
+frames 665/1108 (60%) 3.4s
+frames 776/1108 (70%) 4.9s
+frames 887/1108 (80%) 5.8s
+frames 998/1108 (90%) 7.3s
+frames 1108/1108 (100%) 11.8s
+encoding audio
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-1-hd-rust.mp4 in 16.2s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-1-hd-rust.mp4 frames 0..1108 (0.00s..36.93s) 1920x1080 in 16.2s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-1-hd: 1108 rutor, 36.9 s, 143 bilder, 31 ljud
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-1-hd-rust.mp4
+WARN  fframes::renderer::media_directory: skipped media file /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-2-hd/film.json: JSON is not recognized as subtitles; animations require the lottie feature
+rendering 1085 frames
+frames 109/1085 (10%) 0.3s
+frames 217/1085 (20%) 0.5s
+frames 326/1085 (30%) 0.8s
+frames 434/1085 (40%) 1.1s
+frames 543/1085 (50%) 1.5s
+frames 651/1085 (60%) 2.3s
+frames 760/1085 (70%) 3.5s
+frames 868/1085 (80%) 4.3s
+frames 977/1085 (90%) 5.2s
+frames 1085/1085 (100%) 5.9s
+encoding audio
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-2-hd-rust.mp4 in 11.3s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-2-hd-rust.mp4 frames 0..1085 (0.00s..36.17s) 1920x1080 in 11.3s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-2-hd: 1085 rutor, 36.2 s, 142 bilder, 29 ljud
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-2-hd-rust.mp4
+WARN  fframes::renderer::media_directory: skipped media file /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-3-hd/film.json: JSON is not recognized as subtitles; animations require the lottie feature
+rendering 1131 frames
+frames 114/1131 (10%) 0.3s
+frames 227/1131 (20%) 0.7s
+frames 340/1131 (30%) 1.0s
+frames 453/1131 (40%) 2.0s
+frames 566/1131 (50%) 3.0s
+frames 679/1131 (60%) 3.6s
+frames 792/1131 (70%) 4.1s
+frames 905/1131 (80%) 4.5s
+frames 1018/1131 (90%) 4.9s
+frames 1131/1131 (100%) 6.1s
+encoding audio
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-3-hd-rust.mp4 in 7.9s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-3-hd-rust.mp4 frames 0..1131 (0.00s..37.70s) 1920x1080 in 7.9s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-3-hd: 1131 rutor, 37.7 s, 142 bilder, 32 ljud
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-3-hd-rust.mp4
+WARN  fframes::renderer::media_directory: skipped media file /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-4-hd/film.json: JSON is not recognized as subtitles; animations require the lottie feature
+rendering 1235 frames
+frames 124/1235 (10%) 0.3s
+frames 247/1235 (20%) 0.6s
+frames 371/1235 (30%) 1.0s
+frames 494/1235 (40%) 1.8s
+frames 618/1235 (50%) 2.2s
+frames 741/1235 (60%) 3.6s
+frames 865/1235 (70%) 4.0s
+frames 988/1235 (80%) 4.3s
+frames 1112/1235 (90%) 5.2s
+frames 1235/1235 (100%) 5.8s
+encoding audio
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-4-hd-rust.mp4 in 8.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-4-hd-rust.mp4 frames 0..1235 (0.00s..41.17s) 1920x1080 in 8.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-4-hd: 1235 rutor, 41.2 s, 142 bilder, 30 ljud
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-4-hd-rust.mp4
+WARN  fframes::renderer::media_directory: skipped media file /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-5-hd/film.json: JSON is not recognized as subtitles; animations require the lottie feature
+rendering 1182 frames
+frames 119/1182 (10%) 0.3s
+frames 237/1182 (20%) 0.4s
+frames 355/1182 (30%) 0.6s
+frames 473/1182 (40%) 1.2s
+frames 591/1182 (50%) 1.5s
+frames 710/1182 (60%) 1.8s
+frames 828/1182 (70%) 2.7s
+frames 946/1182 (80%) 3.0s
+frames 1064/1182 (90%) 3.3s
+frames 1182/1182 (100%) 3.9s
+encoding audio
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-5-hd-rust.mp4 in 5.3s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-5-hd-rust.mp4 frames 0..1182 (0.00s..39.40s) 1920x1080 in 5.3s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-5-hd: 1182 rutor, 39.4 s, 142 bilder, 31 ljud
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-5-hd-rust.mp4
+WARN  fframes::renderer::media_directory: skipped media file /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-6-hd/film.json: JSON is not recognized as subtitles; animations require the lottie feature
+rendering 1141 frames
+frames 115/1141 (10%) 0.2s
+frames 229/1141 (20%) 0.4s
+frames 343/1141 (30%) 0.6s
+frames 457/1141 (40%) 1.0s
+frames 571/1141 (50%) 1.5s
+frames 685/1141 (60%) 1.9s
+frames 799/1141 (70%) 2.8s
+frames 913/1141 (80%) 3.0s
+frames 1027/1141 (90%) 3.2s
+frames 1141/1141 (100%) 4.0s
+encoding audio
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-6-hd-rust.mp4 in 5.4s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-6-hd-rust.mp4 frames 0..1141 (0.00s..38.03s) 1920x1080 in 5.4s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/fframes/export/pussel-fordon-6-hd: 1141 rutor, 38.0 s, 143 bilder, 31 ljud
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/pussel/pussel-fordon-6-hd-rust.mp4

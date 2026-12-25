@@ -48,7 +48,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Wollen wir zusammen spielen? | Ska vi leka tillsammans? |
 | Au ja! Los geht's! | Åh ja! Nu börjar vi! |
 | Was malt der Malstift denn jetzt? | Vad ritar kritan nu? |
-| Hm… wer ist das wohl? | Hm … vem är det, månne? |
+| Hm? | Hm? |
+| Wer ist das wohl? | Vem är det, månne? |
 | Kannst du das, lieber Malstift? | Kan du det, kära kritan? |
 | Was wird das wohl? | Vad blir det? |
 | Haha! So ein frecher Malstift! | Ha ha! Vilken busig krita! |
@@ -59,6 +60,12 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Huch! Was macht der Malstift denn da? | Oj! Vad gör kritan där? |
 | Jetzt wird getanzt! | Nu blir det dans! |
 | Tschüss! Bis bald! | Hej då! Vi ses snart! |
+
+## Att lyssna extra på när bokstaven spelas in
+
+- G: *Giraffe* med hårt G. I: *Schnee* sist i meningen. R: *Rentier* som *Ren-tier*, aldrig som franska. V: *Vase* låter som W, *Vogel* och *Veilchen* som F.
+- J heter *Jot* och Q heter *Ku* i Tyskland (*Je* och *Kwe* i Österrike). ß kallas också *scharfes S* och används inte i Schweiz; båda namnen i videobeskrivningen.
+- Bilderna: rockringen får inte se ut som ett däck, inga bokstäver på zeppelinaren, ingen gul och svart uv (lim-märke).
 
 ## A
 
@@ -73,7 +80,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Affe! | Apa! |
 | Affe fängt mit A an! | Apa börjar på A! |
 | Hallo, kleiner Affe! | Hej! (till: apa) |
@@ -84,7 +92,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit A anfangen? | Ska det börja på A? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Socke! | Åh! Strumpa! |
+| Eine Socke! | Strumpa! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Eine Socke kann man doch nicht essen! | En strumpa kan man ju inte äta! |
 | Socke fängt nicht mit A an. | Strumpa börjar inte på A. |
@@ -130,7 +138,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Bär! | Björn! |
 | Bär fängt mit B an! | Björn börjar på B! |
 | Hallo, kleiner Bär! | Hej! (till: björn) |
@@ -141,7 +150,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit B anfangen? | Ska det börja på B? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Kuh! | Åh! Ko! |
+| Eine Kuh! | Ko! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Kuh ist doch kein Spielzeug! | Kon är ju ingen leksak! |
 | Kuh fängt nicht mit B an. | Ko börjar inte på B. |
@@ -186,7 +195,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Clown! | Clown! |
 | Clown fängt mit C an! | Clown börjar på C! |
 | Hallo, lieber Clown! | Hej! (till: clown) |
@@ -197,7 +207,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit C anfangen? | Ska det börja på C? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Ball! | Åh! Boll! |
+| Ein Ball! | Boll! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Mit einem Ball kann man doch nicht fahren! | Man kan ju inte åka i en boll! |
 | Ball fängt nicht mit C an. | Boll börjar inte på C. |
@@ -240,7 +250,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Dino! | Dino! |
 | Dino fängt mit D an! | Dino börjar på D! |
 | Hallo, kleiner Dino! | Hej! (till: dino) |
@@ -251,9 +262,9 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit D anfangen? | Ska det börja på D? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Schwein! | Åh! Gris! |
+| Ein Schwein! | Gris! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
-| Beim Schwein klopft man doch nicht an! | På en gris knackar man ju inte! |
+| Ein Schwein ist doch keine Tür! | En gris är ju ingen dörr! |
 | Schwein fängt nicht mit D an. | Gris börjar inte på D. |
 | Tschüss, kleines Schwein! | Hej då! (till: gris) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
@@ -264,10 +275,10 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Klopf, klopf, klopf! | Knack, knack, knack! |
 | Ist da jemand drin? | Är det någon där inne? |
 | Noch mal! Klopf, klopf! | En gång till! Knack, knack! |
-| Wer wohnt denn in der Dose? Malst du es, lieber Malstift? | Vem bor i burken? Ritar du det, kära kritan? |
+| Wer wohnt denn in der Dose? Malst du uns das, lieber Malstift? | Vem bor i burken? Ritar du det, kära kritan? |
 | Ein Drache! | Drake! |
 | Drache fängt auch mit D an! | Drake börjar också på D! |
-| Schau mal! Der Drache guckt raus! | Titta! Draken tittar ut! |
+| Schau mal! Der Drache schaut raus! | Titta! Draken tittar ut! |
 | Hallo, kleiner Drache! | Hej, lilla draken! |
 | Jetzt hat der Dino einen Freund! | Nu har dinon en vän! |
 | *Jetzt spielen wir mit den Klötzen!* | Nu leker vi med klossarna! |
@@ -296,7 +307,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Elefant! | Elefant! |
 | Elefant fängt mit E an! | Elefant börjar på E! |
 | Hallo, kleiner Elefant! | Hej! (till: elefant) |
@@ -307,7 +319,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit E anfangen? | Ska det börja på E? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Katze! | Åh! Katt! |
+| Eine Katze! | Katt! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Katze will lieber allein spielen! | Katten vill hellre leka själv! |
 | Katze fängt nicht mit E an. | Katt börjar inte på E. |
@@ -352,7 +364,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Flugzeug! | Flygplan! |
 | Flugzeug fängt mit F an! | Flygplan börjar på F! |
 | Hallo, liebes Flugzeug! | Hej! (till: flygplan) |
@@ -363,7 +376,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit F anfangen? | Ska det börja på F? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Kuh! | Åh! Ko! |
+| Eine Kuh! | Ko! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Kuh kann doch nicht fliegen! | Kon kan ju inte flyga! |
 | Kuh fängt nicht mit F an. | Ko börjar inte på F. |
@@ -376,7 +389,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Hallo, kleine Fledermaus! | Hej, lilla fladdermusen! |
 | Fliegst du mit? | Flyger du med? |
 | Flatter, flatter, flatter! | Fladder, fladder, fladder! |
-| Aber wohin denn? Malst du es, lieber Malstift? | Men vart då? Ritar du det, kära kritan? |
+| Aber wohin denn? Malst du uns das, lieber Malstift? | Men vart då? Ritar du det, kära kritan? |
 | Eine Flagge! | Flagga! |
 | Flagge fängt auch mit F an! | Flagga börjar också på F! |
 | Eins… zwei… drei… los! | Ett … två … tre … kör! |
@@ -407,7 +420,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Eine Giraffe! | Giraff! |
 | Giraffe fängt mit G an! | Giraff börjar på G! |
 | Hallo, kleine Giraffe! | Hej! (till: giraff) |
@@ -418,7 +432,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit G anfangen? | Ska det börja på G? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Katze! | Åh! Katt! |
+| Eine Katze! | Katt! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Katze will aber nicht hüpfen! | Men katten vill inte hoppa! |
 | Katze fängt nicht mit G an. | Katt börjar inte på G. |
@@ -463,20 +477,21 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Hund! | Hund! |
 | Hund fängt mit H an! | Hund börjar på H! |
 | Hallo, kleiner Hund! | Hej! (till: hund) |
 | Puh! Ist das heiß! | Puh! Vad hett det är! |
-| Der Hund braucht Schatten auf dem Kopf. | Hunden behöver skugga på huvudet. |
+| Der Hund braucht Schatten. | Hunden behöver skugga. |
 | Lieber Malstift, malst du was, das Schatten macht? | Kära kritan, ritar du något som ger skugga? |
 | Was sagst du, kleiner Hund? | Vad säger du? (till: hund) |
 | Es soll mit H anfangen? | Ska det börja på H? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Schwein! | Åh! Gris! |
+| Ein Schwein! | Gris! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
-| Das Schwein ist doch kein Hut! | Grisen är ju ingen hatt! |
+| Ein Schwein gehört doch nicht auf den Kopf! | En gris hör ju inte hemma på huvudet! |
 | Schwein fängt nicht mit H an. | Gris börjar inte på H. |
 | Tschüss, kleines Schwein! | Hej då! (till: gris) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
@@ -523,18 +538,19 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Igel! | Igelkott! |
 | Igel fängt mit I an! | Igelkott börjar på I! |
 | Hallo, kleiner Igel! | Hej! (till: igelkott) |
-| Der Igel will ein Häuschen bauen. | Igelkotten vill bygga ett litet hus. |
+| Der Igel will ein Haus bauen. | Igelkotten vill bygga ett litet hus. |
 | Aber wo denn? | Men var då? |
-| Lieber Malstift, malst du einen Platz für das Häuschen? | Kära kritan, ritar du en plats för huset? |
+| Lieber Malstift, malst du einen Platz für das Haus? | Kära kritan, ritar du en plats för huset? |
 | Was sagst du, kleiner Igel? | Vad säger du? (till: igelkott) |
 | Es soll mit I anfangen? | Ska det börja på I? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Töpfchen! | Åh! Potta! |
+| Ein Töpfchen! | Potta! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Auf dem Töpfchen kann man doch nicht bauen! | På pottan kan man ju inte bygga! |
 | Töpfchen fängt nicht mit I an. | Potta börjar inte på I. |
@@ -546,7 +562,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Insel fängt auch mit I an! | Ö börjar också på I! |
 | Hopp! Der Igel springt auf die Insel. | Hopp! Igelkotten hoppar upp på ön. |
 | *Danke, lieber Malstift!* | Tack, kära kritan! |
-| Und das Häuschen? Malst du eins mit I, lieber Malstift? | Och huset? Ritar du ett på I, kära kritan? |
+| Und das Haus? Malst du eins mit I, lieber Malstift? | Och huset? Ritar du ett på I, kära kritan? |
 | Ein Iglu! | Igloo! |
 | Iglu fängt auch mit I an! | Igloo börjar också på I! |
 | Das ist ein Haus aus Schnee. | Det är ett hus av snö. |
@@ -579,7 +595,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Junge! | Pojke! |
 | Junge fängt mit J an! | Pojke börjar på J! |
 | Hallo, kleiner Junge! | Hej! (till: pojke) |
@@ -590,7 +607,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit J anfangen? | Ska det börja på J? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Eis! | Åh! Glass! |
+| Ein Eis! | Glass! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Eis ist doch kalt! | Glass är ju kallt! |
 | Eis fängt nicht mit J an. | Glass börjar inte på J. |
@@ -636,7 +653,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Kaninchen! | Kanin! |
 | Kaninchen fängt mit K an! | Kanin börjar på K! |
 | Hallo, kleines Kaninchen! | Hej! (till: kanin) |
@@ -646,9 +664,9 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit K anfangen? | Ska det börja på K? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Schwein! | Åh! Gris! |
+| Ein Schwein! | Gris! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
-| Das Schwein will wohl mitfeiern! | Grisen vill nog vara med och fira! |
+| Das Schwein wollte nur mal schauen! | Grisen ville bara titta! |
 | Schwein fängt nicht mit K an. | Gris börjar inte på K. |
 | Tschüss, kleines Schwein! | Hej då! (till: gris) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
@@ -693,18 +711,19 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Lamm! | Lamm! |
 | Lamm fängt mit L an! | Lamm börjar på L! |
 | Hallo, kleines Lamm! | Hej! (till: lamm) |
 | Das Lamm will Kuckuck spielen. | Lammet vill leka tittut. |
-| Aber wo passt es dahinter? | Men vad får det plats bakom? |
+| Aber hinter was denn? | Men bakom vad då? |
 | Lieber Malstift, malst du was Großes? | Kära kritan, ritar du något stort? |
 | Was sagst du, kleines Lamm? | Vad säger du? (till: lamm) |
 | Es soll mit L anfangen? | Ska det börja på L? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Kuh! | Åh! Ko! |
+| Eine Kuh! | Ko! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Kuh läuft doch weg! | Kon går ju i väg! |
 | Kuh fängt nicht mit L an. | Ko börjar inte på L. |
@@ -722,8 +741,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Lieber Malstift, malst du noch was mit L? | Kära kritan, ritar du något mer på L? |
 | Laub! | Löv! |
 | Laub fängt auch mit L an! | Löv börjar också på L! |
-| Ein großer Haufen Laub! | En stor hög löv! |
-| Hinein ins Laub! | In i löven! |
+| So ein großer Laubhaufen! | En stor hög löv! |
+| Rein ins Laub! | In i löven! |
 | Oh, ich sehe zwei Ohren! | Åh, jag ser två öron! |
 | Kuckuck! | Tittut! |
 | Hui! Das Laub fliegt! | Hui! Löven flyger! |
@@ -753,7 +772,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Eine Maus! | Mus! |
 | Maus fängt mit M an! | Mus börjar på M! |
 | Hallo, kleine Maus! | Hej! (till: mus) |
@@ -764,7 +784,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit M anfangen? | Ska det börja på M? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Katze! | Åh! Katt! |
+| Eine Katze! | Katt! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Katze will doch spielen, nicht schlafen! | Katten vill ju leka, inte sova! |
 | Katze fängt nicht mit M an. | Katt börjar inte på M. |
@@ -809,18 +829,19 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Nashorn! | Noshörning! |
 | Nashorn fängt mit N an! | Noshörning börjar på N! |
 | Hallo, kleines Nashorn! | Hej! (till: noshörning) |
-| Das Nashorn will was rollen. | Noshörningen vill rulla något. |
+| Das Nashorn will was anstupsen. | Noshörningen vill knuffa på något. |
 | Aber hier ist gar nichts. | Men här finns ingenting. |
 | Lieber Malstift, malst du was Kleines? | Kära kritan, ritar du något litet? |
 | Was sagst du, kleines Nashorn? | Vad säger du? (till: noshörning) |
 | Es soll mit N anfangen? | Ska det börja på N? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Auto! | Åh! Bil! |
+| Ein Auto! | Bil! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Das Auto ist doch viel zu groß! | Bilen är ju alldeles för stor! |
 | Auto fängt nicht mit N an. | Bil börjar inte på N. |
@@ -832,7 +853,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Nuss fängt auch mit N an! | Nöt börjar också på N! |
 | Ein Stups mit der Nase! Kuller, kuller! | En knuff med nosen! Rull, rull! |
 | Huch! Die Nuss rollt ja weg! | Oj! Nöten rullar ju i väg! |
-| Wo kann die Nuss denn liegen? Malst du es, lieber Malstift? | Var kan nöten ligga? Ritar du det, kära kritan? |
+| Wo kommt die Nuss denn hin? Malst du uns das, lieber Malstift? | Var kan nöten ligga? Ritar du det, kära kritan? |
 | Ein Nest! | Bo! |
 | Nest fängt auch mit N an! | Bo börjar också på N! |
 | Noch ein Stups! Kuller, kuller, plopp! | En knuff till! Rull, rull, plopp! |
@@ -864,7 +885,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Otter! | Utter! |
 | Otter fängt mit O an! | Utter börjar på O! |
 | Hallo, kleiner Otter! | Hej! (till: utter) |
@@ -876,9 +898,9 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit O anfangen? | Ska det börja på O? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Katze! | Åh! Katt! |
+| Eine Katze! | Katt! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
-| Die Katze will auch was Leckeres! | Katten vill också ha något gott! |
+| Die Katze wollte nur mal schauen! | Katten ville bara titta! |
 | Katze fängt nicht mit O an. | Katt börjar inte på O. |
 | Tschüss, liebe Katze! | Hej då! (till: katt) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
@@ -920,7 +942,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Panda! | Panda! |
 | Panda fängt mit P an! | Panda börjar på P! |
 | Hallo, kleiner Panda! | Hej! (till: panda) |
@@ -932,13 +955,13 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit P anfangen? | Ska det börja på P? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Ente! | Åh! Anka! |
+| Eine Ente! | Anka! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Ente mag den Regen! | Ankan gillar regnet! |
 | Ente fängt nicht mit P an. | Anka börjar inte på P. |
 | Tschüss, kleine Ente! | Hej då! (till: anka) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
-| Was gegen den Regen mit P, bitte! | Något mot regnet på P, tack! |
+| Was mit P gegen den Regen, bitte! | Något mot regnet på P, tack! |
 | *Was wird das wohl?* | Vad blir det? |
 | Ein Palmblatt! | Palmblad! |
 | Palmblatt fängt auch mit P an! | Palmblad börjar också på P! |
@@ -977,7 +1000,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Quokka! | Quokka! |
 | Quokka fängt mit Q an! | Quokka börjar på Q! |
 | Hallo, kleines Quokka! | Hej! (till: quokka) |
@@ -988,7 +1012,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit Q anfangen? | Ska det börja på Q? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Kissen! | Åh! Kudde! |
+| Ein Kissen! | Kudde! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Das Kissen ist viel zu klein! | Kudden är alldeles för liten! |
 | Kissen fängt nicht mit Q an. | Kudde börjar inte på Q. |
@@ -1034,7 +1058,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Roboter! | Robot! |
 | Roboter fängt mit R an! | Robot börjar på R! |
 | Hallo, lieber Roboter! | Hej! (till: robot) |
@@ -1045,7 +1070,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit R anfangen? | Ska det börja på R? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Schal! | Åh! Halsduk! |
+| Ein Schal! | Halsduk! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Der Schal dreht sich doch nicht! | Halsduken snurrar ju inte! |
 | Schal fängt nicht mit R an. | Halsduk börjar inte på R. |
@@ -1089,7 +1114,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Seehund! | Säl! |
 | Seehund fängt mit S an! | Säl börjar på S! |
 | Hallo, kleiner Seehund! | Hej! (till: säl) |
@@ -1099,7 +1125,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit S anfangen? | Ska det börja på S? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Mond! | Åh! Måne! |
+| Ein Mond! | Måne! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Huch! Jetzt ist es ja Nacht! | Oj! Nu blev det ju natt! |
 | Mond fängt nicht mit S an. | Måne börjar inte på S. |
@@ -1143,7 +1169,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Teddy! | Nalle! |
 | Teddy fängt mit T an! | Nalle börjar på T! |
 | Hallo, kleiner Teddy! | Hej! (till: nalle) |
@@ -1154,9 +1181,9 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit T anfangen? | Ska det börja på T? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Frosch! | Åh! Groda! |
+| Ein Frosch! | Groda! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
-| Der Frosch will auch Musik machen! | Grodan vill också spela! |
+| Der Frosch macht doch nur quak, quak! | Grodan säger ju bara kvack, kvack! |
 | Frosch fängt nicht mit T an. | Groda börjar inte på T. |
 | Tschüss, kleiner Frosch! | Hej då! (till: groda) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
@@ -1199,7 +1226,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Uhu! | Uv! |
 | Uhu fängt mit U an! | Uv börjar på U! |
 | Hallo, kleiner Uhu! | Hej! (till: uv) |
@@ -1210,7 +1238,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit U anfangen? | Ska det börja på U? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Sonne! | Åh! Sol! |
+| Eine Sonne! | Sol! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Sonne klingelt doch nicht! | Solen ringer ju inte! |
 | Sonne fängt nicht mit U an. | Sol börjar inte på U. |
@@ -1256,7 +1284,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Vogel! | Fågel! |
 | Vogel fängt mit V an! | Fågel börjar på V! |
 | Hallo, kleiner Vogel! | Hej! (till: fågel) |
@@ -1267,7 +1296,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit V anfangen? | Ska det börja på V? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Stiefel! | Åh! Stövel! |
+| Ein Stiefel! | Stövel! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Der Stiefel ist doch nichts für eine Blume! | Stöveln är ju inget för en blomma! |
 | Stiefel fängt nicht mit V an. | Stövel börjar inte på V. |
@@ -1284,7 +1313,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Lieber Malstift, malst du noch eine Blume mit V? | Kära kritan, ritar du en blomma till på V? |
 | Ein Veilchen! | Viol! |
 | Veilchen fängt auch mit V an! | Viol börjar också på V! |
-| Das Veilchen ist ganz lila. | Violen är alldeles lila. |
+| Das Veilchen duftet so schön. | Violen doftar så gott. |
 | Rein in die Vase! | Ner i vasen! |
 | Wie schön! | Vad fint! |
 | *Jetzt spielen wir mit den Klötzen!* | Nu leker vi med klossarna! |
@@ -1313,7 +1342,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Wal! | Val! |
 | Wal fängt mit W an! | Val börjar på W! |
 | Hallo, kleiner Wal! | Hej! (till: val) |
@@ -1325,7 +1355,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit W anfangen? | Ska det börja på W? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Badeente! | Åh! Badanka! |
+| Eine Badeente! | Badanka! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Die Badeente will doch nur baden! | Badankan vill ju bara bada! |
 | Badeente fängt nicht mit W an. | Badanka börjar inte på W. |
@@ -1370,7 +1400,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Taxi! | Taxi! |
 | Taxi hat ein X! | Taxi har ett X! |
 | Hallo, liebes Taxi! | Hej! (till: taxi) |
@@ -1381,7 +1412,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Da muss ein X drin sein? | Måste det ha ett X? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Trommel! | Åh! Trumma! |
+| Eine Trommel! | Trumma! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Bumm! Das ist eine Trommel! | Bom! Det är en trumma! |
 | Trommel hat kein X. | Trumma har inget X. |
@@ -1394,7 +1425,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Pling, plang, plong! | Pling, plang, plong! |
 | Wie schön das klingt! | Så fint det låter! |
 | *Danke, lieber Malstift!* | Tack, kära kritan! |
-| Jetzt räumen wir auf. Malst du was zum Reintun, lieber Malstift? | Nu städar vi. Ritar du något att lägga den i, kära kritan? |
+| Jetzt räumen wir auf. Wo kommt das Xylofon rein? Malst du uns das, lieber Malstift? | Nu städar vi. Vad ska xylofonen ligga i? Ritar du det, kära kritan? |
 | Eine Box! | Låda! |
 | Box hat auch ein X! | Låda har också ett X! |
 | Rein mit dem Xylofon! | I med xylofonen! |
@@ -1426,7 +1457,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Leopard! | Leopard! |
 | Hallo, kleiner Leopard! | Hej! (till: leopard) |
 | Was macht der Leopard denn da? | Vad gör leoparden där? |
@@ -1439,7 +1471,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit Y anfangen? | Ska det börja på Y? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Eimer! | Åh! Hink! |
+| Ein Eimer! | Hink! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Ein Eimer macht doch kein Yoga! | En hink gör ju inte yoga! |
 | Eimer fängt nicht mit Y an. | Hink börjar inte på Y. |
@@ -1460,8 +1492,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Jetzt machen alle drei Yoga! | Nu gör alla tre yoga! |
 | *Jetzt spielen wir mit den Klötzen!* | Nu leker vi med klossarna! |
 | *Schau genau hin!* | Titta noga! |
-| Wo ist der Leopard? | Var är … ? (leopard) |
-| Da ist er! | Där! |
+| Wo siehst du Yoga? | Var ser du yoga? (klossen visar leoparden på yogamattan) |
+| Da! Yoga! | Där! Yoga! |
 | *Huch! Was macht der Malstift denn da?* | Oj! Vad gör kritan där? |
 | Haha! Der Malstift hat den Eimer fallen lassen! | Ha ha! Kritan tappade … ! (hink) |
 | Was fängt nicht mit Y an? | Vad börjar inte på Y? |
@@ -1484,7 +1516,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Zebra! | Zebra! |
 | Zebra fängt mit Z an! | Zebra börjar på Z! |
 | Hallo, kleines Zebra! | Hej! (till: zebra) |
@@ -1496,7 +1529,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit Z anfangen? | Ska det börja på Z? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Seifenblase! | Åh! Såpbubbla! |
+| Eine Seifenblase! | Såpbubbla! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Eine Seifenblase kann doch kein Paket tragen! | En såpbubbla kan ju inte bära ett paket! |
 | Seifenblase fängt nicht mit Z an. | Såpbubbla börjar inte på Z. |
@@ -1541,7 +1574,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Äffchen! | Liten apa! |
 | Äffchen fängt mit Ä an! | Liten apa börjar på Ä! |
 | Hallo, liebes Äffchen! | Hej! (till: liten apa) |
@@ -1552,22 +1586,22 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Es soll mit Ä anfangen? | Ska det börja på Ä? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Ballon! | Åh! Ballong! |
+| Ein Ballon! | Ballong! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Der Ballon rutscht nicht, der fliegt weg! | Ballongen åker inte, den flyger i väg! |
 | Ballon fängt nicht mit Ä an. | Ballong börjar inte på Ä. |
 | Tschüss, Ballon! | Hej då! (till: ballong) |
 | *Wir versuchen es noch mal!* | Vi försöker en gång till! |
-| Was zum Rutschen mit Ä, bitte! | Något som kan åka på Ä, tack! |
+| Was zum Mitrutschen mit Ä, bitte! | Något som kan åka på Ä, tack! |
 | *Was wird das wohl?* | Vad blir det? |
 | Äpfel! | Äpplen! |
-| Äpfel fängt auch mit Ä an! | Äpplen börjar också på Ä! |
+| Äpfel fangen auch mit Ä an! | Äpplen börjar också på Ä! |
 | Hui! Die Äpfel rutschen! | Hui! Äpplena åker! |
 | Und das Äffchen hinterher! Hui! | Och den lilla apan efter! Hui! |
 | *Danke, lieber Malstift!* | Tack, kära kritan! |
-| Wo kommen die Äpfel denn her? Malst du es, lieber Malstift? | Var kommer äpplena ifrån? Ritar du det, kära kritan? |
+| Wo kommen die Äpfel denn her? Malst du uns das, lieber Malstift? | Var kommer äpplena ifrån? Ritar du det, kära kritan? |
 | Äste! | Grenar! |
-| Äste fängt auch mit Ä an! | Grenar börjar också på Ä! |
+| Äste fangen auch mit Ä an! | Grenar börjar också på Ä! |
 | Da hängen noch mehr Äpfel! | Där hänger det fler äpplen! |
 | Pflücken! Und noch mal rutschen! | Plocka! Och åka en gång till! |
 | Hui! | Hui! |
@@ -1597,7 +1631,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Löwe! | Lejon! |
 | Löwe hat ein Ö! | Lejon har ett Ö! |
 | Hallo, kleiner Löwe! | Hej! (till: lejon) |
@@ -1608,7 +1643,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Da muss ein Ö drin sein? | Måste det ha ett Ö? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Buch! | Åh! Bok! |
+| Ein Buch! | Bok! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Ein Buch kann man lesen, aber nicht essen! | En bok kan man läsa, men inte äta! |
 | Buch hat kein Ö. | Bok har inget Ö. |
@@ -1653,7 +1688,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Küken! | Kyckling! |
 | Küken hat ein Ü! | Kyckling har ett Ü! |
 | Hallo, kleines Küken! | Hej! (till: kyckling) |
@@ -1665,7 +1701,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Da muss ein Ü drin sein? | Måste det ha ett Ü? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Eine Banane! | Åh! Banan! |
+| Eine Banane! | Banan! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Mit einer Banane geht die Kiste nicht auf! | Med en banan går kistan inte upp! |
 | Banane hat kein Ü. | Banan har inget Ü. |
@@ -1709,7 +1745,8 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | *Wollen wir zusammen spielen?* | Ska vi leka tillsammans? |
 | *Au ja! Los geht's!* | Åh ja! Nu börjar vi! |
 | *Was malt der Malstift denn jetzt?* | Vad ritar kritan nu? |
-| *Hm… wer ist das wohl?* | Hm … vem är det, månne? |
+| *Hm?* | Hm? |
+| *Wer ist das wohl?* | Vem är det, månne? |
 | Ein Strauß! | Struts! |
 | Strauß hat ein Eszett! | Struts har ett Eszett! |
 | Hallo, lieber Strauß! | Hej! (till: struts) |
@@ -1720,7 +1757,7 @@ Skapad av `abc-de/manus.py`, ändra där. Utkast, inget är inspelat. Regler och
 | Da muss ein Eszett drin sein? | Måste det ha ett Eszett? |
 | *Kannst du das, lieber Malstift?* | Kan du det, kära kritan? |
 | *Was wird das wohl?* | Vad blir det? |
-| Oh! Ein Badeball! | Åh! Badboll! |
+| Ein Badeball! | Badboll! |
 | *Haha! So ein frecher Malstift!* | Ha ha! Vilken busig krita! |
 | Der Badeball wackelt viel zu sehr! | Badbollen vickar alldeles för mycket! |
 | Badeball hat kein Eszett. | Badboll har inget Eszett. |

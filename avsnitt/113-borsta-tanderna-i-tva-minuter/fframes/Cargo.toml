@@ -3,6 +3,18 @@ name = "borsta113"
 version = "0.1.0"
 edition = "2024"
 publish = false
+default-run = "borsta113"
+
+# Två filmer ur samma kod: 113 och 116 på bondgården (src/djuren_bondgard.rs). Egna namn, så att ingen skriver över den andras program.
+#   cargo run --release --features bondgard --bin borsta116 -- frame 20s -o <mapp>
+[[bin]]
+name = "borsta113"
+path = "src/main.rs"
+
+[[bin]]
+name = "borsta116"
+path = "src/main.rs"
+required-features = ["bondgard"]
 
 [dependencies]
 fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "cli", "3d", "wgpu"] }
@@ -20,6 +32,7 @@ fframes-dylib = { version = "=1.5.0", optional = true }
 [features]
 default = ["dynamic-linking"]
 dynamic-linking = ["dep:fframes-dylib"]
+bondgard = ["kritan/ake", "kritan/hulda"]
 
 
 [patch.crates-io]

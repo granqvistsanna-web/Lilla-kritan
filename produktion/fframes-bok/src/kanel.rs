@@ -326,6 +326,7 @@ fn delar<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, tl: &Tillagg<'
     };
     // svansen: mjuk i nya stilen, böjs från roten strax innanför kroppens kant (bojFn, start 0)
     let svans = || -> Svgr<'a> {
+        if v2::tal(&p.ovrigt, "utanSvans") > 0.5 { return Svgr::empty(); }
         let tr = del(RIGG_SVANS, p.svans, 0., lyft(741.), [1., 1.]);
         let Some(b) = ny.map(|n| n.boj_svans).filter(|b| b.abs() > 0.05) else { return bild("tail", tr, 1.) };
         let (pp, ss) = (NY_SVANS[0], NY_SVANS[1]);

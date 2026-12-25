@@ -264,7 +264,7 @@ Figuren vänds aldrig runt i bild som ett urklipp: vridningarna är Flow-klipp. 
 
 ## Per land: 4 djur och 3 saker
 
-**Nästa resor** (floden, skogen, havet, öknen, Australien) står stopp för stopp i [`kritans-resa-plan.md`](kritans-resa-plan.md), förslag 23/12.
+**Nästa resor** (floden, skogen, havet, öknen, Australien, Sydpolen, bambuskogen, Indien, fjällen) står stopp för stopp i [`kritans-resa-plan.md`](kritans-resa-plan.md), förslag 23/12 och 25/12.
 
 Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är alltid **hur det känns, vad som växer och var djuren är** (se Fikapausen). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
 

@@ -113,14 +113,15 @@ pub static RADER: LazyLock<Vec<Rad>> = LazyLock::new(|| { use Klipp::*; vec![
     rad("45-god-natt-klockan", "God natt, klockan!", kl(6), [9.; 2], 2.1, [9., 0.], 0.7),
     rad("46-god-natt-manen", "God natt, månen!", kl(6), [9.; 2], 0.9, [9., 0.], 0.8),
     rad("47-god-natt-kaninen", "God natt, kaninen.", Klp(Somnar), [7.6, 12.2], 2.2, [12.2, 0.], 0.7),
-    rad("48-en-gang-till", "En gång till!", Ark, [0., 3.0], 3.1, [0., 0.], 0.4),
-    rad("49-sju-vakna", "Klockan sju. Vakna!", Ark, [0.; 2], 0.4, [0., 0.], 0.5),
-    rad("50-tio-leka", "Klockan tio. Leka!", Ark, [0.; 2], 0.4, [0., 0.], 0.5),
-    rad("51-tolv-ata", "Klockan tolv. Äta!", Ark, [0.; 2], 0.4, [0., 0.], 0.5),
-    rad("51b-tre-dricka", "Klockan tre. Dricka!", Ark, [0.; 2], 0.4, [0., 0.], 0.5),
-    rad("51c-fem-bada", "Klockan fem. Bada!", Ark, [0.; 2], 0.4, [0., 0.], 0.5),
-    rad("52-sex-borsta", "Klockan sex. Borsta tänderna!", Ark, [0.; 2], 0.4, [0., 0.], 0.5),
-    rad("53-sju-sova", "Klockan sju. Sova.", Ark, [0.; 2], 0.4, [0., 0.], 1.0),
+    // dagsarket: klockan är framme efter 1,4 s. I varje rad går visaren (0,05–0,55), sedan Malin, och efter repliken flyger märket ner (`ark_tider`)
+    rad("48-en-gang-till", "En gång till!", Ark, [0., 1.7], 1.7, [0., 0.], 0.5),
+    rad("49-sju-vakna", "Klockan sju. Vakna!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("50-tio-leka", "Klockan tio. Leka!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("51-tolv-ata", "Klockan tolv. Äta!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("51b-tre-dricka", "Klockan tre. Dricka!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("51c-fem-bada", "Klockan fem. Bada!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("52-sex-borsta", "Klockan sex. Borsta tänderna!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("53-sju-sova", "Klockan sju. Sova.", Ark, [0.; 2], 0.9, [0., 0.], 1.6),
     rad("54-hej-da", "Hej då, kaninen. Vi ses!", Sover, [0., 1.], 1.8, [0., 0.], 2.0),
 ] });
 impl Rad {
@@ -172,19 +173,19 @@ pub fn lager(t: f64) -> (Option<Nu>, Option<Nu>, f64) {
 
 // ---- klockan, alltid i bild ----
 /// klockans [mitten x, y, skala]: stor mitt i bild däruppe, liten i hörnet på marken. Däremellan följer den kamerans u.
-pub const STOR: [f64; 3] = [960., 620., 1.]; pub const HORN: [f64; 3] = [200., 206., 0.36];
-/// i hörnet går solen och månen närmare klockan, så att de ryms i bilden
+/// Den stora står mitt i bilden (Sanna 2026-12-25, *"can clock be more centered"*): 0,9 av klockbildens storlek, så att solen ryms rakt över den
+pub const STOR: [f64; 3] = [960., 545., 0.9]; pub const HORN: [f64; 3] = [200., 206., 0.36];
+/// på väg till hörnet går solen och månen närmare klockan och tonas bort: i hörnet har klockan ingen sol och ingen måne (Sanna 2026-12-25)
 pub const BAGE_HORN: f64 = 400. / BAGE;
 /// Klockan vid t: (klockbilden och dess sekund, u 0 hörnet – 1 stor, [x, y, skala]). None innan kritan har ritat den.
-/// På marken visar den det senaste klockslaget. När dagsarket kommer åker den ut åt vänster, för arket har egna klockor.
+/// På marken visar den det senaste klockslaget. På dagsarket står den till vänster (`ARK_KLOCKA`) och visar arkets klockslag, med u 0.
 pub fn klockan(t: f64) -> Option<(usize, f64, f64, [f64; 3])> {
     if t < start("05") + 0.1 { return None; }
     let (_, upp, u) = lager(t);
     let ark = upp.is_some_and(|n| RADER[n.i].vy == Ark);
     let (n, s) = klockslaget(t);
-    let u1 = if ark { 0. } else { u };
-    let ut = if ark { 460. * e(u, 0., 0.4) } else { 0. };
-    Some((n, s, u1, [mix(HORN[0], STOR[0], u1) - ut, mix(HORN[1], STOR[1], u1), mix(HORN[2], STOR[2], u1)]))
+    let mal = if ark { ARK_KLOCKA } else { STOR };
+    Some((n, s, if ark { 0. } else { u }, std::array::from_fn(|j| mix(HORN[j], mal[j], u))))
 }
 /// (klockbilden, dess sekund) i den senaste raden med klockan. Före rad 07 pekar visaren på fem
 pub fn klockslaget(t: f64) -> (usize, f64) {
@@ -215,7 +216,7 @@ pub fn kam(n: &Nu) -> [f64; 3] {
         Klp(Klipp::Borstar) if q.nr() == "36" => [HX, 545., 2.1],
         GarBygg => [mix(GX + 130., -110., e(n.s, G0[0], vandrat(false))), 545., 1.15],
         GarDrick => [mix(VID_PALL + GX + 60., 60., e(n.s, G0[0], vandrat(false))), 560., 1.3],
-        GarBad => [mix(VID_KAR + GX + 60., -60., e(n.s, G0[0], vandrat(false))), 402., 0.98],
+        GarBad => [mix(VID_KAR + GX + 60., BAD_VY[0], e(n.s, G0[0], vandrat(false))), BAD_VY[1], BAD_VY[2]],
         GarHf => [mix(GX + 60., HX, e(n.s, G0[1], vandrat(true))), 560., 1.3],
         Kvall => [-60., 520., 1.1],
         Klp(v) => crate::video::kam(v, n.s),
@@ -358,15 +359,27 @@ pub fn gangar() -> [P2; 7] {
     let g = |id: &str, a: f64, b: f64| [vid(id, a) + 0.25, vid(id, b)];
     [g("15g", G0[0], G0[0] + gangtid(-GX)), g("24", 5.2, 7.1), g("62g", G0[0], G0[0] + gangtid(-GX)), g("71g", G0[0], G0[0] + gangtid(-GX)), g("34g", G0[1], G0[1] + gangtid(-GX)), g("43", 8.95, 11.6), g("44", 0.6, 2.1)]
 }
-/// dagsarket: när märke i dyker upp, och var det och klockan över det ligger
-pub fn ark_t0(i: usize) -> f64 { start("48") + 1.35 + 0.22 * i as f64 }
-pub fn ark_x(i: usize) -> f64 { 960. + 260. * (i as f64 - 3.) }
-/// rad 49–53 (sju rader): sekunden då klockan tänds, och då ordet sägs (sista meningen i repliken)
-pub fn ark_ord(i: usize) -> P2 {
+
+// ---- dagsarket ----
+// En sak i taget (Sanna 2026-12-25, *"make this more clear and improve learning"*): klockan står stor till vänster och lilla visaren går dagen
+// en gång till. Vid varje klockslag tänds siffran och väggen får klockslagets färg, märket slås upp stort bredvid klockan på ordet och flyger
+// sedan ner till sin plats i raden, med klockslaget som siffra över sig.
+pub const ARK_TIM: [f64; 7] = [7., 10., 12., 15., 17., 18., 19.];
+/// klockans [mitten x, y, skala] på arket, och märkets [x, y, storlek]: stort bredvid klockan, litet i raden
+pub const ARK_KLOCKA: [f64; 3] = [610., 425., 0.8]; pub const ARK_STORT: [f64; 3] = [1290., 425., 460.];
+pub fn ark_plats(i: usize) -> [f64; 3] { [960. + 215. * (i as f64 - 3.), 905., 150.] }
+/// rad 49–53 (sju rader): [visaren börjar gå, siffran tänds, ordet sägs (sista meningen i repliken), märket flyger ner, är framme i raden]
+pub fn ark_tider(i: usize) -> [f64; 5] {
     let q = &RADER[nr("49") + i];
     let forst = q.text.find(". ").map_or(0, |b| q.text[..b + 2].chars().count());
-    [start(q.id) + 0.1, malin(q.id)[0] + langd(q) * forst as f64 / q.text.chars().count() as f64]
+    let (a, [m0, m1]) = (start(q.id), malin(q.id));
+    [a + 0.05, a + 0.55, m0 + langd(q) * forst as f64 / q.text.chars().count() as f64, m1 + 0.5, m1 + 1.0]
 }
+/// (klockslaget som är på tur, hur långt visaren har gått dit 0–1). Före rad 49 och efter rad 53 står den på sju
+pub fn ark_nu(t: f64) -> (usize, f64) { let i = (0..7).rev().find(|i| t >= ark_tider(*i)[0]).unwrap_or(0); let [a, b, ..] = ark_tider(i); (i, e(t, a, b)) }
+pub fn ark_klockslag(t: f64) -> f64 { let (i, k) = ark_nu(t); if i == 0 { 7. } else { mix(ARK_TIM[i - 1], ARK_TIM[i], k) } }
+/// väggens färg på arket: klockslagets, som i scenen
+pub fn ark_vagg(t: f64) -> String { let (i, k) = ark_nu(t); let [r, g, b]: [f64; 3] = std::array::from_fn(|j| mix(VAGG[i][j], VAGG[i + 1][j], k)); format!("rgb({r:.0},{g:.0},{b:.0})") }
 
 #[cfg(test)]
 mod test {
