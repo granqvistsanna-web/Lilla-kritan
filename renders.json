@@ -1,5 +1,5 @@
 {
- "at": 1798167161,
+ "at": 1798167434,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798164423,
    "start": 1798164904,
    "slut": 1798166187,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "förhandsvisning",
-   "koad": 1798164884,
-   "start": 1798165576,
-   "slut": 1798165670,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
    "vad": "render",
    "koad": 1798166364,
-   "start": 1798167161
+   "start": 1798167161,
+   "slut": 1798167433,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
