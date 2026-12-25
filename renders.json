@@ -1,5 +1,5 @@
 {
- "at": 1798158136,
+ "at": 1798158138,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
-   "koad": 1798157850
+   "koad": 1798157850,
+   "start": 1798158136
   },
   {
    "text": "ljud-om.sh",
