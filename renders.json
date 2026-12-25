@@ -1,5 +1,5 @@
 {
- "at": 1798242052,
+ "at": 1798242086,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1798241934,
    "start": 1798241982
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798242086
   }
  ]
 }
