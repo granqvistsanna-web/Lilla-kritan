@@ -27790,9 +27790,10 @@
   "sec": 35,
   "tags": [],
   "note": "make fruit red and look more like frut",
-  "fixed": false,
+  "fixed": true,
   "at": 1798151144901,
-  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)",
+  "fixedAt": 1798177456290
  },
  "r9nhkiot46my24s19j": {
   "ep": "dinoland-4-dal",
@@ -27800,9 +27801,10 @@
   "sec": 104,
   "tags": [],
   "note": "raise mouth a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798151168359,
-  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)",
+  "fixedAt": 1798177456290
  },
  "ccari9jmojmy24sd5w": {
   "ep": "dinoland-4-dal",
@@ -27810,9 +27812,10 @@
   "sec": 131,
   "tags": [],
   "note": "raise mouth a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798151183780,
-  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)",
+  "fixedAt": 1798177456290
  },
  "a2jxrhfuymmy24suac": {
   "ep": "dinoland-4-dal",
@@ -27820,9 +27823,10 @@
   "sec": 156,
   "tags": [],
   "note": "sit on head instead of nose",
-  "fixed": false,
+  "fixed": true,
   "at": 1798151205972,
-  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)",
+  "fixedAt": 1798177456290
  },
  "qvkthr18xmmy24t2lo": {
   "ep": "dinoland-4-dal",
@@ -27830,9 +27834,10 @@
   "sec": -1,
   "tags": [],
   "note": "polish light and filter",
-  "fixed": false,
+  "fixed": true,
   "at": 1798151216747,
-  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)",
+  "fixedAt": 1798177456289
  },
  "fkl1kynyunmy24tbzg": {
   "ep": "dinoland-4-dal",
@@ -27840,8 +27845,9 @@
   "sec": 182,
   "tags": [],
   "note": "polish animations and look for improvements",
-  "fixed": false,
+  "fixed": true,
   "at": 1798151228908,
-  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)"
+  "render": "2026-12-24 23:18 (ny plats i dalen: klippans kant, dammen och vassen bakom rosa dinon. Samma ljud och tider. Liten förhandsvisning)",
+  "fixedAt": 1798177456290
  }
 }
