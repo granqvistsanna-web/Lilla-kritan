@@ -1,14 +1,6 @@
 {
- "at": 1798182573,
+ "at": 1798182631,
  "jobb": [
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798181612,
-   "start": 1798181612,
-   "slut": 1798181620,
-   "kod": 0
-  },
   {
    "text": "en.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798182480,
-   "start": 1798182541
+   "start": 1798182541,
+   "slut": 1798182631,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-tandkram.mp4",
