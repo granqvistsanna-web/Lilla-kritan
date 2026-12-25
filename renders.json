@@ -1,5 +1,5 @@
 {
- "at": 1798183018,
+ "at": 1798183047,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
@@ -120,6 +120,11 @@
    "start": 1798183016,
    "slut": 1798183016,
    "kod": 1
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798183047
   }
  ]
 }
