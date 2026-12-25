@@ -1,5 +1,5 @@
 {
- "at": 1798158687,
+ "at": 1798158688,
  "jobb": [
   {
    "text": "ljud-om.sh",
@@ -156,6 +156,11 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798158624
+  },
+  {
+   "text": "hor.sh",
+   "vad": "render",
+   "koad": 1798158686
   }
  ]
 }
