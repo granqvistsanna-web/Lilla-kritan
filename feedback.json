@@ -27856,9 +27856,10 @@
   "sec": 321,
   "tags": [],
   "note": "sun and moon not needed",
-  "fixed": false,
+  "fixed": true,
   "at": 1798182321387,
-  "render": "2026-12-25 07:51 (utan röst, ombyggd efter Sannas feedback 25/12: klockan fast uppe till vänster, ljus färg per klockslag med vitt golv, sju klockslag (nya: tre dricka, fem bada), lilla och stora visaren. 23 nya repliker väntar på ja. Ingen har lyssnat på ljudet)"
+  "render": "2026-12-25 07:51 (utan röst, ombyggd efter Sannas feedback 25/12: klockan fast uppe till vänster, ljus färg per klockslag med vitt golv, sju klockslag (nya: tre dricka, fem bada), lilla och stora visaren. 23 nya repliker väntar på ja. Ingen har lyssnat på ljudet)",
+  "fixedAt": 1798183367388
  },
  "74fxlinshxmy2ncge2": {
   "ep": "114",
@@ -27866,8 +27867,9 @@
   "sec": 86,
   "tags": [],
   "note": "add slight pattern to wall",
-  "fixed": false,
+  "fixed": true,
   "at": 1798182354170,
-  "render": "2026-12-25 07:51 (utan röst, ombyggd efter Sannas feedback 25/12: klockan fast uppe till vänster, ljus färg per klockslag med vitt golv, sju klockslag (nya: tre dricka, fem bada), lilla och stora visaren. 23 nya repliker väntar på ja. Ingen har lyssnat på ljudet)"
+  "render": "2026-12-25 07:51 (utan röst, ombyggd efter Sannas feedback 25/12: klockan fast uppe till vänster, ljus färg per klockslag med vitt golv, sju klockslag (nya: tre dricka, fem bada), lilla och stora visaren. 23 nya repliker väntar på ja. Ingen har lyssnat på ljudet)",
+  "fixedAt": 1798183367388
  }
 }
