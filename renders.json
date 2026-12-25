@@ -1,5 +1,5 @@
 {
- "at": 1798242394,
+ "at": 1798242400,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
-   "koad": 1798242248
+   "koad": 1798242248,
+   "start": 1798242399
   },
   {
    "text": "okänt jobb",
