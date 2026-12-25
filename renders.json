@@ -1,5 +1,5 @@
 {
- "at": 1798165441,
+ "at": 1798165456,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798164823
+   "koad": 1798164823,
+   "start": 1798165455
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
