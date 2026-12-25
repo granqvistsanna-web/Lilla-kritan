@@ -1,5 +1,5 @@
 {
- "at": 1798206936,
+ "at": 1798206984,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798204758,
    "start": 1798206114,
    "slut": 1798206485,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798204850,
-   "start": 1798206188,
-   "slut": 1798206199,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "skarv.sh",
    "vad": "render",
    "koad": 1798206219,
-   "start": 1798206867
+   "start": 1798206867,
+   "slut": 1798206983,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
