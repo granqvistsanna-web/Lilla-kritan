@@ -1,14 +1,6 @@
 {
- "at": 1798170252,
+ "at": 1798170278,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798168482,
-   "start": 1798168692,
-   "slut": 1798168740,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798169770,
-   "start": 1798170251
+   "start": 1798170251,
+   "slut": 1798170278,
+   "kod": 0
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
