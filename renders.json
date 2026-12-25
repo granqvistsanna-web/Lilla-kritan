@@ -1,14 +1,6 @@
 {
- "at": 1798177195,
+ "at": 1798177347,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "render",
-   "koad": 1798173162,
-   "start": 1798173268,
-   "slut": 1798173602,
-   "kod": 0
-  },
   {
    "text": "kontrollsv.sh",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798175852,
-   "start": 1798177176
+   "start": 1798177176,
+   "slut": 1798177346,
+   "kod": 0
   },
   {
    "text": "avsnitt/067-",
