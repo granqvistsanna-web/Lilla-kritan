@@ -28048,9 +28048,10 @@
   "sec": 34,
   "tags": [],
   "note": "have pink hide behidn another tree",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201334292,
-  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)"
+  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)",
+  "fixedAt": 1798204119576
  },
  "d044kfckhdmy302580": {
   "ep": "fordon-mix",
