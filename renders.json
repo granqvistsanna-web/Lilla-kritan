@@ -1,5 +1,5 @@
 {
- "at": 1798204138,
+ "at": 1798204140,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "bash rendera-nalle-flod.sh strutsen && bash satt-ihop-flod.sh",
    "vad": "sätter ihop",
-   "koad": 1798203974
+   "koad": 1798203974,
+   "start": 1798204140
   },
   {
    "text": "okänt jobb",
