@@ -1,5 +1,5 @@
 {
- "at": 1798172449,
+ "at": 1798172450,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798170016,
    "start": 1798170317,
    "slut": 1798171140,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798170310,
-   "start": 1798170926,
-   "slut": 1798170947,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "hor.sh",
    "vad": "render",
    "koad": 1798172188,
-   "start": 1798172398
+   "start": 1798172398,
+   "slut": 1798172450,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
@@ -142,6 +136,11 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
    "vad": "förhandsvideo",
    "koad": 1798172449
+  },
+  {
+   "text": "kontrollsv.sh",
+   "vad": "kontroll",
+   "koad": 1798172450
   }
  ]
 }
