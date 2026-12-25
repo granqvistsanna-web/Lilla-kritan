@@ -23474,26 +23474,29 @@
  "dinoland-5-dal": {
   "stills": [
    {
-    "label": "Bredvid Dinoland 1 (överst till vänster): torr damm och torr bäck, sedan full",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-1.jpg"
+    "label": "Miniatyr, utkast",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1225-0607-1.png"
    },
    {
-    "label": "Kamerorna del 1, i dag till vänster och Dammen till höger",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-2.jpg"
+    "label": "Bredvid Dinoland 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1225-0607-2.jpg"
    },
    {
-    "label": "Kamerorna del 2",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-3.jpg"
+    "label": "Före och efter 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1225-0607-3.jpg"
    },
    {
-    "label": "Kamerorna del 3",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1224-2317-4.jpg"
+    "label": "Före och efter 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1225-0607-4.jpg"
+   },
+   {
+    "label": "Före och efter 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1225-0607-5.jpg"
    }
   ],
-  "rendered": "2026-12-25 06:06 (Version 25/12 kl. 04:32, efter oberoende granskning: 25 av 49 fynd rättade (vattnet rinner in före repliken, palmer bakom huvuden, droppar, regn, fontänen). Samma ljud och tider. Inte sett av Sanna än.)",
+  "rendered": "2026-12-25 06:07",
   "status": "granska",
   "name": "Dinoland 5: Dinon vill bada vid Dammen (film och stillbilder)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-dal-1225-0606.mp4",
   "duration": 230.1,
   "file": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4"
  },
