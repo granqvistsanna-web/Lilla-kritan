@@ -1,5 +1,5 @@
 {
- "at": 1798204934,
+ "at": 1798204958,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
@@ -182,11 +182,6 @@
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
    "vad": "render",
    "koad": 1798204932
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798204933
   }
  ]
 }
