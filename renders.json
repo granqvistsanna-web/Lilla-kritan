@@ -1,5 +1,5 @@
 {
- "at": 1798165458,
+ "at": 1798165481,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798163388,
    "start": 1798163524,
    "slut": 1798164422,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
-   "vad": "render",
-   "koad": 1798163483,
-   "start": 1798164055,
-   "slut": 1798164233,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798164823,
-   "start": 1798165455
+   "start": 1798165455,
+   "slut": 1798165480,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
