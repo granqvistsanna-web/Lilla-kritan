@@ -24101,5 +24101,60 @@
   "file": "avsnitt/115-algens-vecka/film/algens-vecka-kort-snabb-text.mp4",
   "status": "granska",
   "name": "Älgens vecka: kortare version (4:39)"
+ },
+ "116-provbilder": {
+  "stills": [
+   {
+    "label": "1 Hästen åker på tandkrämen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-1.jpg"
+   },
+   {
+    "label": "2 Åsnan gapar stort och brett",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-2.jpg"
+   },
+   {
+    "label": "3 Åsnans övre tänder",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-3.jpg"
+   },
+   {
+    "label": "4 Åsnan ler",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-4.jpg"
+   },
+   {
+    "label": "5 Hunden borstar nere",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-5.jpg"
+   },
+   {
+    "label": "6 Hundens nedre tänder",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-6.jpg"
+   },
+   {
+    "label": "7 Hästens långa, långa rad",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-7.jpg"
+   },
+   {
+    "label": "8 Hästens tänder nära",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-8.jpg"
+   },
+   {
+    "label": "9 Alla tre borstar",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-9.jpg"
+   },
+   {
+    "label": "10 Hästen med skum",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-10.jpg"
+   },
+   {
+    "label": "11 Var är tänderna?",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-11.jpg"
+   },
+   {
+    "label": "12 Där är dom!",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-provbilder-1225-1316-12.jpg"
+   }
+  ],
+  "rendered": "2026-12-25 13:17",
+  "status": "granska",
+  "name": "116 Borsta tänderna på bondgården, provbilder"
  }
 }
