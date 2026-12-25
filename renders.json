@@ -1,5 +1,5 @@
 {
- "at": 1798172516,
+ "at": 1798172526,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -130,7 +130,8 @@
   {
    "text": "kontrollsv.sh",
    "vad": "kontroll",
-   "koad": 1798172450
+   "koad": 1798172450,
+   "start": 1798172525
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
