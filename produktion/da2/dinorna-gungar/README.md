@@ -270,3 +270,13 @@ Räknat ur tecken och bilder. Nyckeln får inte läsa saldot.
 
 1. Lyssna på mixen, särskilt om de tysta dunsarna i gungturen (2:00–2:16) känns lagom.
 2. Se filmen i 1920 × 1080 före slutrenderingen, särskilt viktstenarnas kontur i närbild.
+
+## Räkneanimationen borta (25/12 kväll)
+
+Sanna 25/12: *"Ta bort den"* om siffran 3 vid 1:56, som i Dinoland 2, 3 och 5.
+
+- **Siffrorna 1, 2 och 3** (klistermärkena uppe till vänster vid 1:30, 1:41 och 1:53) är borta: raden med `klistermarke(…)` i overlayen är struken.
+- **Den gula kanten runt stenarna** som tändes på varje räkneord och lyste till 2:00 är släckt (`l = 0` i stenarnas uppdatering; `lysV(i, t)` tänder den igen). Det var samma räkneanimation, och Dinoland 2 fick sin gula kant borttagen samtidigt som siffran.
+- **Kvar:** stenen växer till lite på sitt räkneord (10 %), och Malin räknar som förut.
+
+**Så är det gjort:** bara 1:30–2:00,5 är renderat om (`--fran 90 --till 120.5`, 915 rutor) och insatt i filmen från 18:19. **Kontrollerat:** samma längd (206,13 s, 6 184 rutor) och exakt samma ljud (samma MD5). Bildark vid varje sten och vid skarven 2:00,5: inga siffror, inga gula kanter, ingen skillnad över skarven. Inte sedd i rörelse.
