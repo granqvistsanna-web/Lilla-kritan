@@ -4,7 +4,9 @@ Två manus för Shanny på Tiny Crayon TV. **106 har du sagt ja till** (24/12, *
 
 **Ditt ja behövs till:** repliken i kolumnen *Repliken*, och namnen nedan.
 
-## Namn att välja (förslag, inget beslutat)
+## Namn (beslutat 25/12: kolumn 1)
+
+**Sanna 25/12:** *"raise the books cap to 20,700 and use the first title proposals"*. Kolumn 1 gäller. Kolumn 2 och 3 valdes bort.
 
 | | 1 (min rekommendation) | 2 | 3 |
 |---|---|---|---|

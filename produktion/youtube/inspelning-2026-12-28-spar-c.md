@@ -1,6 +1,6 @@
 # Inspelning 28 december, spår C: 106, 104 och Dinoland 1
 
-ElevenLabs-krediterna är slut och kommer tillbaka **28 december ca 16.07**. Sanna vill vänta till dess (24/12: *"Wait until the 28th"*). Manusen är godkända (24/12: *"Yes, record them"*). Serienamn, avsnittstitlar och YouTube-texter är **inte** beslutade.
+ElevenLabs-krediterna är slut och kommer tillbaka **28 december ca 16.07**. Sanna vill vänta till dess (24/12: *"Wait until the 28th"*). Manusen är godkända (24/12: *"Yes, record them"*). **Serienamn och titlar är beslutade** (Sanna 25/12: *"raise the books cap to 20,700 and use the first title proposals"*): förslag 1 i `manus-granskning-2026-12-24-en.md`, `-de.md` och `-pl.md`. YouTube-texterna är inte godkända.
 
 **Snabbare rendering av 104 och 106 (24/12): sätt `NALLE=fframes` först i steg 4.**
 

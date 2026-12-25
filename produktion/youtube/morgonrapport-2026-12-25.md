@@ -19,9 +19,9 @@ Klar betyder att filmen klarat sessionens egna kontroller och extrakontrollen ut
 |---|---|---|---|---|---|
 | `022-pl` | 2:47 | *Mmm… pełniutki brzuszek* | Mmm… så mätt och go i magen | p låter som t (*tełniutki*, inget ord). Var klar i natt, togs tillbaka 06.34 efter den extra ljudkollen | raden behöver spelas in på nytt |
 | `099-pl` | 1:22 | *Hmm. Troszkę za blisko* | Hmm. Lite för nära | kan höras som "du står för nära" vattnet | blir *To jeszcze za mało* (Det räcker inte än) den 28 december |
-| `046-de` | 1:48 | *die Ärztin* | doktorn | svagt och knarrigt, trycket kan ligga fel | **lyssna**, omtagning om du vill (182 tecken) |
-| `059-pl` | 0:37 | *Pyk, pyk, pyk* | plupp, plupp, plupp | kan höras som *tyk* (tick) | **lyssna**, omtagning om du vill (134 tecken) |
-| `063-pl` | 3:05 | *Grzybek!* | en svamp! | kan höras som *grzydek* | **lyssna**, omtagning om du vill |
+| `046-de` | 1:48 | *die Ärztin* | doktorn | svagt och knarrigt, trycket kan ligga fel | görs om den 28 december (du sa *"redo all three lines on the 28th"*) |
+| `059-pl` | 0:37 | *Pyk, pyk, pyk* | plupp, plupp, plupp | kan höras som *tyk* (tick) | görs om den 28 december (du sa *"redo all three lines on the 28th"*) |
+| `063-pl` | 3:05 | *Grzybek!* | en svamp! | kan höras som *grzydek* | görs om den 28 december (du sa *"redo all three lines on the 28th"*) |
 
 **Inte färdiga:**
 - **067 på polska** renderas i molnet. Klippningen väntar till nästa natt. Den extra träffen i 3D-kontrollen vid 3:25,8 är tittad på i stillbilder, och inget går igenom något.
@@ -30,11 +30,11 @@ Klar betyder att filmen klarat sessionens egna kontroller och extrakontrollen ut
 
 ## Väntar på dig
 
-1. **Lyssna på de tre ställena** i tabellen ovan och säg vilka rader som ska göras om.
+1. ~~De tre raderna i tabellen ovan.~~ **Bestämt:** alla tre görs om den 28 december.
 2. ~~Kapitel till 15 polska filmer på YouTube.~~ **Klart** (du sa *"Yes, paste them"*). Alla 15 beskrivningar är sparade och kontrollerade efter omladdning. Sju filmer är redan offentliga sedan den 19 december eller tidigare (020, 066, 072, 073, 075, 076, 080), inte schemalagda som det stod här förut. Åtta är schemalagda 9–23 januari (021, 024, 026, 027, 028, 049, 058, 069).
-3. **Taket för böckerna den 28 december:** 19 900 tecken räcker till allt utom 098 på polska. Med 20 700 kommer den med. Taket står kvar tills du säger annat.
+3. ~~Taket för böckerna den 28 december.~~ **Bestämt:** 20 700 tecken (du sa *"raise the books cap to 20,700 and use the first title proposals"*). 098 på polska spelas in, sist av böckerna.
 4. **Åtta engelska titlar,** förslag från spår B: 078 The Fox and the Umbrella, 080 The Leopard Grows Carrots, 090 The Leopard Cleans the Stable, 091 The Puppy Builds a Playground, 093 Good Night, Farm, 098 Tractor Pulls the Stuck Wagon, 099 The Dino and the Egg, 103 What Are the Animals Doing?
-5. **Titlar och serienamn** på tre språk för Kritans resa, Dinoland och 092. I körningen den 28 december sätts en tysk eller polsk film inte till klar om titeln i bild bara är ett förslag. Ska första förslaget räknas som beslutat?
+5. ~~Titlar och serienamn för Kritans resa, Dinoland och 092.~~ **Bestämt:** första förslaget gäller på alla tre språken.
 6. **Engelska filmer under Att granska:** 078, 080, 090, 091, 093, 098, 099, 103, 104, Dinoland 1 och två Gissa ljudet-mixar. På 104: ska den nya renderingen utan trasiga rutor ersätta den gamla?
 7. **Hjältebild till 092 och 098,** som saknar miniatyr på alla språk.
 8. **Miniatyren till 061** visar ett sandslott, men i filmen byggs en sjö. Ska den göras om?

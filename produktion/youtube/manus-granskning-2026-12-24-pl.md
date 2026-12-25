@@ -4,7 +4,9 @@ Nio manus för Julia på Mała Kredka. **106, 104 och Dinoland 1 har du sagt ja 
 
 **Ditt ja behövs till:** namnen nedan.
 
-## Namn att välja (förslag, inget beslutat)
+## Namn (beslutat 25/12: kolumn 1)
+
+**Sanna 25/12:** *"raise the books cap to 20,700 and use the first title proposals"*. Kolumn 1 gäller. Kolumn 2 och 3 valdes bort.
 
 | | 1 (min rekommendation) | 2 | 3 |
 |---|---|---|---|

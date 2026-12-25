@@ -18,26 +18,26 @@ Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räk
 | 7 | 092 en | 75 | 2 822 | Shanny |
 | 8 | 092 de | 75 | 2 941 | Mama |
 | 9 | 092 pl | 75 | 2 620 | Julia |
-| | **Summa som ryms** | | **19 658** | |
-| – | 098 pl, **ryms inte** | 28 | 1 004 | Julia |
+| 10 | 098 pl | 28 | 1 004 | Julia |
+| | **Summa** | | **20 662** | |
 
-- **Taket är 19 900.** Allt på listan blir 20 662, alltså 762 för mycket. Omtagningarna går först, för de gör tre nästan färdiga filmer klara (099 de, 103 de och 099 pl). **098 pl står över**: den är minst och påverkar ingen annan film. `spela-in.sh` hoppar över den av sig själv.
-- **Kvar att göra om nya rader i:** 242 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
-- **Fråga till Sanna:** får taket för böckerna höjas till 20 700, så att 098 pl kommer med? De godkända 45 000 räcker: 10 011 använda + 12 727 (spår C) + 20 662 = 43 400. Vid ja: `MED_098PL=1 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh`.
+- **Taket är 20 700** (höjt från 19 900 av Sanna 25/12: *"raise the books cap to 20,700 and use the first title proposals"*). Allt på listan är 20 662, så **098 pl spelas in**, sist av böckerna. Omtagningarna går först, för de gör tre nästan färdiga filmer klara (099 de, 103 de och 099 pl).
+- **Kvar att göra om nya rader i:** 38 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
+- **De godkända 45 000 gäller fortfarande för allt tillsammans:** 10 011 använda + 12 727 (spår C) + 20 662 (böckerna) = 43 400. Alltså ca 1 600 kvar till alla omtagningar, även de i äldre filmer (703 tecken om första tagningen blir bra) och `022-pl`.
 - Kontrollera kontots kvot före första raden. Spår B hade använt 10 011 före 24/12.
 
 ## 1. Spela in och dela
 
-Omtagningarna först (kommandot står i avsnitt 3), sedan de åtta filmerna.
+Omtagningarna först (kommandot står i avsnitt 3), sedan de nio filmerna.
 
-`spela-in.sh` hoppar över tagningar som redan finns, så den tar bara de åtta, 092 sist (`namn.sh` har ordningen och rösterna). `dela.sh` delar vid pauserna och lägger varje replik på −3 dBFS.
+`spela-in.sh` hoppar över tagningar som redan finns, så den tar bara de nio, 092 och sedan 098 pl sist (`namn.sh` har ordningen och rösterna). `dela.sh` delar vid pauserna och lägger varje replik på −3 dBFS.
 
 ```bash
 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh
 ```
 
 ```bash
-bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "058 de" "092 en" "092 de" "092 pl"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
+bash verktyg/rendera-plats.sh bash -c 'for x in "091 pl" "078 de" "078 pl" "098 de" "058 de" "092 en" "092 de" "092 pl" "098 pl"; do bash produktion/youtube/inspelning-2026-12-28/dela.sh $x; done'
 ```
 
 Delningen jämför varje fil med sin manusrad och säger till när ett ord ligger i fel fil. Kör jämförelsen en gång till på varje färdig mapp, även efter omtagningar, och rätta innan något renderas (session A hittade felet i tre av fyra polska böcker 24/12, och `qa-uttal.py` visade det inte tydligt):
@@ -70,7 +70,7 @@ Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper or
 2. `ORD` i `storyboard/rader.mjs` (nu `null`): `tal` (41: tre räkneord), `farg` (49: fyra färger), `kojan` (34: *Blätterhütte*, *domek*).
 3. Stillbilder, push, `molnrender.sh …/scener/boken --bitar 10 --de`, `satt-ihop.sh --de`.
 
-**098 de och pl** (three.js, molnet). Växeln, titelförslagen (*Der Traktor hilft dem Pferd*, *Traktor pomaga konikowi*) och `satt-ihop.sh` är klara.
+**098 de och pl** (three.js, molnet). Växeln, titlarna (*Der Traktor hilft dem Pferd*, *Traktor pomaga konikowi*) och `satt-ihop.sh` är klara.
 1. `node verktyg/en-tid.mjs avsnitt/098-…/de/langder.json assets/ljud/roster/traktorn-drar-loss-vagnen-i-boken-de assets/ljud/roster/traktorn-drar-loss-vagnen-i-boken` (och `pl`).
 2. `ORD` för rad 17 i `scener/hagen/hagen.js` (nu `null`): *raus*, *udało się*.
 3. Stillbilder (första gången titeln syns på tyska och polska), push, molnet, `satt-ihop.sh --de`.
@@ -139,3 +139,5 @@ Kollat och lämnat i 099 de: 05 *Dino* (tonen toppar på DI), 27 *Schlafenszeit*
 Efter omtagningen av 103 de: `node verktyg/rostdata.mjs avsnitt/103-vad-gor-djuren-i-boken --sprak de` och `node produktion/fframes-bok/exportera.mjs avsnitt/103-vad-gor-djuren-i-boken --sprak de` (kommer orden på andra tider: rätta ordtiderna i `storyboard/rader.mjs`), sedan rendering, `film/satt-ihop.sh --de` och QA. Filmen är inte renderad än.
 
 103 pl och 091 de: inga omtagningar. 091 de rad 08 *Hörst du das?* lät som *Hast* och är bytt mot samma replik ur 077 (samma röst). 103 pl: *cz* och *dż* larmar genomgående, samma falsklarm som i 090 och 093. Rad 30 *zjeżdża na zjeżdżalni* är osäkrast.
+
+**Tillagt 25/12 efter extra ljudkoll, utanför spår B:s skript och budget:** `022-pl` rad 27 "[happy sigh] Mmm… pełniutki brzuszek." görs om (p låter som t), tre tagningar. Se `produktion/youtube/ljudkoll-extra-2026-12-25.md`.
