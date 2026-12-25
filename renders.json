@@ -1,5 +1,5 @@
 {
- "at": 1798242233,
+ "at": 1798242242,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-en/boken --en",
@@ -130,7 +130,8 @@
   {
    "text": "lager.mjs",
    "vad": "render",
-   "koad": 1798242182
+   "koad": 1798242182,
+   "start": 1798242242
   },
   {
    "text": "lager.mjs",
