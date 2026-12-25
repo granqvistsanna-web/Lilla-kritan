@@ -1,5 +1,5 @@
 {
- "at": 1798160907,
+ "at": 1798161005,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -147,6 +147,11 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798160907
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798161005
   }
  ]
 }
