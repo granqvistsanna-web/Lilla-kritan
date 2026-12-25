@@ -1,5 +1,5 @@
 {
- "at": 1798217604,
+ "at": 1798217627,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -142,6 +142,11 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798217601
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798217627
   }
  ]
 }
