@@ -1,5 +1,5 @@
 {
- "at": 1798188412,
+ "at": 1798188413,
  "jobb": [
   {
    "text": "kor_stum.py",
@@ -8,14 +8,6 @@
    "start": 1798187729,
    "slut": 1798187886,
    "kod": 137
-  },
-  {
-   "text": "genom.mjs",
-   "vad": "render",
-   "koad": 1798187758,
-   "start": 1798187758,
-   "slut": 1798187774,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -125,12 +117,19 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188410,
-   "start": 1798188410
+   "start": 1798188410,
+   "slut": 1798188412,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188410
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798188412
   }
  ]
 }
