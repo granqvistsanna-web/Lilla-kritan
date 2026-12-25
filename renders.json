@@ -1,14 +1,6 @@
 {
- "at": 1798180207,
+ "at": 1798180235,
  "jobb": [
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798179167,
-   "start": 1798179543,
-   "slut": 1798179582,
-   "kod": 0
-  },
   {
    "text": "pussel-prov.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "ren.sh",
    "vad": "render",
    "koad": 1798180059,
-   "start": 1798180120
+   "start": 1798180120,
+   "slut": 1798180234,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
