@@ -1,5 +1,5 @@
 {
- "at": 1798161985,
+ "at": 1798161990,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
    "vad": "render",
-   "koad": 1798161433
+   "koad": 1798161433,
+   "start": 1798161989
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
