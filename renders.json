@@ -1,14 +1,6 @@
 {
- "at": 1798182348,
+ "at": 1798182367,
  "jobb": [
-  {
-   "text": "produktion/da2/unge-prov",
-   "vad": "kort bit",
-   "koad": 1798181431,
-   "start": 1798181431,
-   "slut": 1798181473,
-   "kod": 0
-  },
   {
    "text": "en.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
    "vad": "render",
    "koad": 1798182237,
-   "start": 1798182238
+   "start": 1798182238,
+   "slut": 1798182366,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
