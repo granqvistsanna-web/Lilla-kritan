@@ -1,5 +1,5 @@
 {
- "at": 1798166723,
+ "at": 1798166857,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798164423,
    "start": 1798164904,
    "slut": 1798166187,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798164773,
-   "start": 1798165119,
-   "slut": 1798165243,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "byt.py",
    "vad": "render",
    "koad": 1798165835,
-   "start": 1798166722
+   "start": 1798166722,
+   "slut": 1798166856,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
