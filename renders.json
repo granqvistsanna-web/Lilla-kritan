@@ -1,14 +1,6 @@
 {
- "at": 1798202473,
+ "at": 1798202484,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798201288,
-   "start": 1798201288,
-   "slut": 1798201558,
-   "kod": 1
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798202052,
-   "start": 1798202338
+   "start": 1798202338,
+   "slut": 1798202483,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
