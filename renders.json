@@ -1,5 +1,5 @@
 {
- "at": 1798169679,
+ "at": 1798169688,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
-   "koad": 1798169507
+   "koad": 1798169507,
+   "start": 1798169688
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
