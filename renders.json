@@ -1,14 +1,6 @@
 {
- "at": 1798207420,
+ "at": 1798207441,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "förhandsvisning",
-   "koad": 1798205427,
-   "start": 1798206271,
-   "slut": 1798206496,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/ny",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
    "koad": 1798206680,
-   "start": 1798207418
+   "start": 1798207418,
+   "slut": 1798207440,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
