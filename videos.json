@@ -23438,30 +23438,33 @@
  "dinoland-3-dal": {
   "stills": [
    {
-    "label": "Bredvid Dinoland 1 (överst till vänster)",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-1.jpg"
+    "label": "Miniatyr, utkast",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0606-1.png"
    },
    {
-    "label": "Kritan ritar de tre buskarna",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-2.jpg"
+    "label": "Bredvid Dinoland 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0606-2.jpg"
    },
    {
-    "label": "Kamerorna del 1, i dag till vänster och Skogsbrynet till höger",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-3.jpg"
+    "label": "Före och efter 1",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0606-3.jpg"
    },
    {
-    "label": "Kamerorna del 2",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-4.jpg"
+    "label": "Före och efter 2",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0606-4.jpg"
    },
    {
-    "label": "Kamerorna del 3",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1224-2317-5.jpg"
+    "label": "Före och efter 3",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0606-5.jpg"
+   },
+   {
+    "label": "Kritan ritar buskarna",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0606-6.jpg"
    }
   ],
-  "rendered": "2026-12-25 06:05 (Version 25/12 kl. 03:48, efter oberoende granskning: 15 av 29 fynd rättade (ögonen över busken, nosarna, stammar bakom huvuden, trollsländans ögon). Samma ljud och tider. Inte sett av Sanna än.)",
+  "rendered": "2026-12-25 06:07",
   "status": "granska",
   "name": "Dinoland 3: Dinon gömmer sig i Skogsbrynet (film och stillbilder)",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-3-dal-1225-0605.mp4",
   "duration": 234.3,
   "file": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-dalen.mp4"
  },
