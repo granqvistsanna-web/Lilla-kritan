@@ -1,5 +1,5 @@
 {
- "at": 1798163016,
+ "at": 1798163017,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -141,6 +141,11 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798162900
+  },
+  {
+   "text": "stillark.sh",
+   "vad": "render",
+   "koad": 1798163016
   }
  ]
 }
