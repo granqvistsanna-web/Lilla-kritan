@@ -24446,5 +24446,13 @@
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/en/01-vattna-vattna-staende-en.mp4",
   "status": "granska",
   "name": "Short 080-1 stående: Sprinkle, sprinkle! 💧🥕 (engelska)"
+ },
+ "JP-short-080-1-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-1-de-1226-0044.mp4",
+  "duration": 43.8,
+  "rendered": "2026-12-26 00:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/01-vattna-vattna-staende-de.mp4",
+  "status": "pagar",
+  "name": "Short 080-1 stående: Plitsch, platsch! 💧🥕 (tyska)"
  }
 }
