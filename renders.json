@@ -1,5 +1,5 @@
 {
- "at": 1798158619,
+ "at": 1798158625,
  "jobb": [
   {
    "text": "ljud-om.sh",
@@ -157,6 +157,11 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798158618
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798158624
   }
  ]
 }
