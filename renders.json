@@ -1,5 +1,5 @@
 {
- "at": 1798164537,
+ "at": 1798164697,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798162852,
    "start": 1798163018,
    "slut": 1798163915,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798162897,
-   "start": 1798163138,
-   "slut": 1798163281,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/god-natt-",
    "vad": "kort bit",
    "koad": 1798163949,
-   "start": 1798164535
+   "start": 1798164535,
+   "slut": 1798164697,
+   "kod": 0
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/de/rost.txt",
