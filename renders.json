@@ -1,5 +1,5 @@
 {
- "at": 1798158548,
+ "at": 1798158580,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798156605,
    "start": 1798157132,
    "slut": 1798157647,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken",
-   "vad": "render",
-   "koad": 1798157064,
-   "start": 1798157395,
-   "slut": 1798157486,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798158157,
-   "start": 1798158548
+   "start": 1798158548,
+   "slut": 1798158579,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
