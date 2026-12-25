@@ -1,5 +1,5 @@
 {
- "at": 1798238255,
+ "at": 1798238265,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1798237800,
    "slut": 1798238255,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798238265
   }
  ]
 }
