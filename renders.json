@@ -1,5 +1,5 @@
 {
- "at": 1798200916,
+ "at": 1798200946,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798200720,
    "start": 1798200916
+  },
+  {
+   "text": "stillar.sh",
+   "vad": "render",
+   "koad": 1798200945
   }
  ]
 }
