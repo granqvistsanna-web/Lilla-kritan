@@ -1,5 +1,13 @@
 # Inspelning den 28 december (spår B)
 
+**Hela kön på ett ställe (alla spår, tillagt 25/12):** `alla.py` i den här mappen listar allt som ska spelas in den 28:e. Utan argument visar den bara kön, med `kor` spelar den in det godkända i ordning. Den använder samma filnamn som skripten nedan och hoppar över det som finns, så **kör listan utan argument innan något spelas in med andra kommandon**.
+
+```bash
+python3 produktion/youtube/inspelning-2026-12-28/alla.py kor
+```
+
+**Budgeten är snävare än tabellerna säger:** spår C är 13 501 tecken med radbrytningarna, inte 12 727. Med alla omtagningar i kön (en tagning av 068, 046, 059 och 063, tre av de enstaka raderna) blir det 10 011 + 34 977 = 44 988 av de 45 000 (110 och 114 ligger utanför). Fler omtagningar kräver ett nytt ja från Sanna.
+
 ElevenLabs-kontot är tomt till **28 dec ca 16.07**. Sanna 24/12: *"Wait until the 28th"*. Nio manus är godkända men inte inspelade: sex ur *"Record the 11"* och 092 på tre språk (*"approve the 092 scripts"*, 24/12).
 Titlarna är godkända av Sanna 24/12 (listan i `sprakkontroller-2026-12-24-b.md`). Ingen modersmålstalare har granskat språket.
 
@@ -25,6 +33,9 @@ Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räk
 - **Kvar att göra om nya rader i:** 38 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
 - **De godkända 45 000 gäller fortfarande för allt tillsammans:** 10 011 använda + 12 727 (spår C) + 20 662 (böckerna) = 43 400. Alltså ca 1 600 kvar till alla omtagningar, även de i äldre filmer (703 tecken om första tagningen blir bra) och `022-pl`.
 - **114 Kaninens dag (svenska, Malin) ligger utanför de 45 000:** Sanna godkände högst 3 300 tecken till den 25/12 (*"Approve 3,300"*): 2 173 för de 71 replikerna i fem tagningar och resten till omtagningar. Dagens tak är alltså 48 300. Planen står i `avsnitt/114-kaninens-dag/inspelning.md`, och 114 spelas in efter omtagningarna.
+- **Dinoland 7 (svenska, Malin) ligger också utanför de 45 000:** Sanna godkände högst 2 000 tecken den 25/12 (*"Ja, med Malin"*, *"den 28e"*). En tagning är 1071. Dagens tak är alltså 50 300. **Schemalagd kl. 18.00** (`dinoland-7-malin-28-dec`, Sanna: *"Ja, schemalägg"*): jobbet spelar in om tagningen saknas, delar och bygger grovfilmen. Tagningen heter `produktion/ljud-original/roster/dinon-hittar-ett-bo/malin-tagning-1.mp3`: finns den, spela inte in igen. Stegen efteråt står i `produktion/da2/dinon-och-flygdinon/efter-inspelningen.md`.
+- **Tyska ABC H (Mama) ligger också utanför:** Sanna godkände högst 3 000 tecken till den 25/12 (*"Yes, record H"*). Dagens tak är alltså 53 300. **Schemalagd kl. 20.30** (`tyska-abc-h-mama-28-dec`), efter allt annat i kön. Ligger inte i `alla.py`, för den spelas in rad för rad. Kommandon och kontroller: `produktion/youtube/alfabet/abc-de/inspelning.md`.
+- **115 Älgens vecka (svenska, Malin) ligger också utanför:** Sanna godkände inspelningen den 25/12 (*"Yes, record 115"*): en tagning på 1 539 tecken. Omtagningar kräver ett nytt ja. Ligger i `alla.py` efter ABC Mix 3; delning och film görs efteråt, inte i kl. 16.30-körningen.
 - Kontrollera kontots kvot före första raden. Spår B hade använt 10 011 före 24/12.
 
 ## 1. Spela in och dela

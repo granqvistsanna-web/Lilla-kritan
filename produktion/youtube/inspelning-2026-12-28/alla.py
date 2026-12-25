@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Hela inspelningskön för 28 december 2026 på ett ställe.
+
+  python3 produktion/youtube/inspelning-2026-12-28/alla.py            visar kön, kostar inget
+  python3 produktion/youtube/inspelning-2026-12-28/alla.py kor        spelar in allt som är godkänt, i ordning
+  python3 produktion/youtube/inspelning-2026-12-28/alla.py kor 114    bara de poster som börjar så (även sådant som väntar på Sannas ja: namnge det först när hon sagt ja)
+
+Går att köra om: det som redan är inspelat hoppas över. Stannar vid första felet (t.ex. slut på krediter).
+Bara inspelning, en tagning per manus. Delning, kontroll och rendering per film står i README.md, ../inspelning-2026-12-28-spar-c.md,
+../daglogg-2026-12-24-a.md ("Väntar på krediter") och avsnitt/114-kaninens-dag/inspelning.md. Tecknen loggas i logg.tsv.
+"""
+import fcntl, glob, os, re, subprocess, sys, time
+HAR = os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.join(HAR, '../../..'))
+ROST = dict(sv='zyfJspwEDo0sxPeFmtsn', en='qlnUbSLa6XkXV9pK52QP', de='HSG0fTfxbcVZzohDGXwb', pl='3U1eLgixPqHuRDH10Wyb')   # Malin, Shanny, Mama, Julia
+O, U = 'produktion/ljud-original/roster', 'assets/ljud/roster'
+KO = []   # (namn, språk, manus, (från, till) eller None, ut, färdig röstmapp eller None, rad-id eller None, godkänd)
+
+
+def tag(namn, spr, manus, ut, klar=None, rader=None, ja=True): KO.append((namn, spr, manus, rader, f'{O}/{ut}', klar and f'{U}/{klar}', None, ja))
+
+
+def rad(namn, spr, manus, mapp, id_, ja=True):   # en enstaka rad med grannraderna som sammanhang, tre tagningar
+    for k in (1, 2, 3): KO.append((f'{namn} rad {id_} ({k})', spr, manus, None, f'{O}/{mapp}/omtag-{k}', None, id_, ja))
+
+
+bok = lambda n, l: glob.glob(f'avsnitt/{n}-*/{l}/rost.txt')[0]
+om = lambda n, l: glob.glob(f'avsnitt/{n}-*/{l}/omtag-2026-12-28.txt')[0]
+# 1. Omtagningar
+for i in ('03', '32'): rad('099-de', 'de', bok('099', 'de'), 'dinon-och-agget-i-boken-de', i)
+for i in ('22a', '22b', '38'): rad('103-de', 'de', bok('103', 'de'), 'vad-gor-djuren-de', i)
+rad('099-pl', 'pl', f'{os.path.relpath(HAR)}/099-pl-omtag.txt', 'dinon-och-agget-i-boken-pl', '10d')
+tag('068-pl omtag', 'pl', om('068', 'pl'), 'musen-och-moroten-i-boken-pl/julia-omtag-kret-1.mp3')
+tag('046-de omtag', 'de', om('046', 'de'), 'kaninen-gar-till-doktorn-de/omtag-1228-1.mp3')
+tag('059-pl omtag', 'pl', om('059', 'pl'), 'raven-plockar-blabar-pl/omtag-1228-1.mp3')
+tag('063-pl omtag', 'pl', om('063', 'pl'), 'hosten-i-boken-pl/omtag-1228-1.mp3')
+rad('022-pl', 'pl', bok('022', 'pl'), 'kaninen-ater-frukost-pl', '27')
+# 2. Svenska, Malin
+FLOD, SKOG = 'avsnitt/110-bussen-till-floden', 'avsnitt/111-bussen-till-skogen'
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'110 floden {k}/5', 'sv', f'{FLOD}/rost-{f}.txt', f'bussen-till-floden/tagning-{k}.mp3', 'bussen-till-floden')
+for k, r in enumerate(((1, 16), (17, 34), (35, 52), (53, 62), (63, 71)), 1): tag(f'114 Kaninens dag {k}/5', 'sv', 'avsnitt/114-kaninens-dag/rost.txt', f'kaninens-dag/tagning-{k}.mp3', 'kaninens-dag', r)
+tag('dinoland-7', 'sv', 'produktion/da2/dinon-och-flygdinon/rost.txt', 'dinon-hittar-ett-bo/malin-tagning-1.mp3', 'dinon-hittar-ett-bo')   # Sanna 25/12: "Yes, record it"
+tag('ABC Mix 3 I–L', 'sv', 'assets/ljud/roster/abc-mix-i-l/rost.txt', 'abc-mix-i-l/tagning-1.mp3', 'abc-mix-i-l')   # Sanna 25/12: "Yes, record"; kontot hade 0 krediter, ca 520 tecken
+tag('115 Älgens vecka', 'sv', 'avsnitt/115-algens-vecka/rost.txt', 'algens-vecka/tagning-1.mp3', 'algens-vecka')   # Sanna 25/12: "Yes, record 115"; en tagning
+# 3. Spår C: Kritans resa och Dinoland 1
+for n, l, m, s in (('106', 'en', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'), ('106', 'de', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'), ('106', 'pl', 'avsnitt/106-bussen-till-isen', 'bussen-till-isen'),
+                   ('104', 'de', 'avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'), ('104', 'pl', 'avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'),
+                   ('dinoland-1', 'de', 'produktion/da2/stenar-till-frukten', 'stenar-till-frukten'), ('dinoland-1', 'pl', 'produktion/da2/stenar-till-frukten', 'stenar-till-frukten')):
+    tag(f'{n}-{l}', l, f'{m}/{l}/rost.txt', f'{s}-{l}.mp3', f'{s}-{l}')
+# 4. Böckerna, 098 på polska sist
+for n, l, s in (('091', 'pl', 'hunden-bygger-en-lekplats'), ('078', 'de', 'raven-och-paraplyet-i-boken'), ('078', 'pl', 'raven-och-paraplyet-i-boken'), ('098', 'de', 'traktorn-drar-loss-vagnen-i-boken'),
+                ('058', 'de', 'pandan-leker-ute'), ('092', 'en', 'kritan-overraskar-med-farger'), ('092', 'de', 'kritan-overraskar-med-farger'), ('092', 'pl', 'kritan-overraskar-med-farger'), ('098', 'pl', 'traktorn-drar-loss-vagnen-i-boken')):
+    tag(f'{n}-{l}', l, bok(n, l), f'{s}-{l}/{dict(pl="julia", en="shanny", de="mama")[l]}-tagning-1.mp3', f'{s}-{l}')
+# Väntar på Sannas ja till tecknen (manusen är godkända)
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'111 skogen {k}/5', 'sv', f'{SKOG}/rost-{f}.txt', f'bussen-till-skogen/tagning-{k}.mp3', 'bussen-till-skogen', ja=False)
+tag('112 Vad gör kaninen', 'sv', 'avsnitt/112-vad-gor-kaninen/rost.txt', 'vad-gor-kaninen/tagning-1.mp3', 'vad-gor-kaninen', ja=False)
+for k, r in enumerate(((1, 11), (12, 17), (18, 24), (25, 35), (36, 44), (45, 57)), 1): tag(f'packa-b {k}/6', 'sv', 'produktion/youtube/alfabet/packa-b/rost.txt', f'alfabet/packa-b/tagning-{k}.mp3', 'alfabet/packa-b', r, ja=False)
+
+
+def las(p):
+    namn, spr, manus, rader, ut, klar, id_, ja = p
+    L = [l.strip() for l in open(manus) if l.strip()]
+    if rader: L = L[rader[0] - 1:rader[1]]
+    if id_: L = [l for l in L if id_ in (l[:2], l.split('-')[0])]
+    assert L, f'{namn}: inga rader i {manus}'
+    ids = [l.split()[0] for l in L]; fil = f'{ut}/{ids[0]}.m4a' if id_ else ut
+    finns = os.path.exists(fil) and os.path.getsize(fil) > 0 or bool(klar) and all(os.path.exists(f'{klar}/{i}.m4a') for i in ids)
+    return L, len('\n\n'.join(re.match(r'\S+\s+(.+)', l)[1].strip() for l in L)), fil, finns
+
+
+def spela(p, L, fil):
+    namn, spr, manus, rader, ut, klar, id_, ja = p
+    os.makedirs(os.path.dirname(fil), exist_ok=True)
+    if id_: return subprocess.run(['python3', 'verktyg/eleven-repliker.py', manus, ut, '--sprak', spr, '--rost', ROST[spr], '--bara', id_]).returncode == 0
+    if rader: manus = fil[:-4] + '.txt'; open(manus, 'w').write('\n'.join(L) + '\n')
+    tmp = fil + '.del'   # eleven-tagning.py lämnar en tom fil när anropet misslyckas
+    ok = subprocess.run(['python3', 'verktyg/eleven-tagning.py', manus, tmp, '--sprak', spr, '--rost', ROST[spr]]).returncode == 0 and os.path.getsize(tmp) > 0
+    if ok: os.replace(tmp, fil)
+    elif os.path.exists(tmp): os.remove(tmp)
+    return ok
+
+
+kor, val = sys.argv[1:2] == ['kor'], sys.argv[2:]
+if sys.argv[1:] and not kor: sys.exit(__doc__)
+valda = [p for p in KO if (any(p[0].startswith(v) for v in val) if val else p[7])] if kor else KO
+if not valda: sys.exit(f'inget i kön börjar på {" ".join(val)}')
+if kor:
+    las_fil = open(__file__)
+    try: fcntl.flock(las_fil, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: sys.exit('kön körs redan i ett annat fönster')
+summa, klara = {True: 0, False: 0}, 0
+for ja in (True, False):
+    grupp = [p for p in valda if p[7] == ja]
+    if grupp: print(f'\n{"GODKÄNT" if ja else "VÄNTAR PÅ SANNAS JA"}', flush=True)
+    for p in grupp:
+        L, tecken, fil, finns = las(p)
+        print(f'{"finns" if finns else "":6}{p[0]:26}{p[1]:4}{len(L):3} rader{tecken:6} tecken', flush=True)
+        if finns: continue
+        if kor:
+            if not spela(p, L, fil): sys.exit(f'\nSTOPP vid {p[0]}: felet står ovanför. {klara} inspelade, {summa[True] + summa[False]} tecken. Kör samma kommando igen, det klara hoppas över.')
+            open(f'{HAR}/logg.tsv', 'a').write(f'{time.strftime("%Y-%m-%d %H:%M")}\t{p[0]}\t{tecken}\t{fil}\n'); klara += 1
+        summa[ja] += tecken
+if kor: print(f'\nKLART: {klara} inspelade, {summa[True] + summa[False]} tecken. Nu: dela, kontrollera och rendera enligt README.md.')
+else: print(f'\nKvar att spela in: {summa[True]} tecken godkända, {summa[False]} väntar på ja. Inget är inspelat av det här kommandot.')
