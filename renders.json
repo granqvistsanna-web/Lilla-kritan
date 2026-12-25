@@ -1,5 +1,5 @@
 {
- "at": 1798181458,
+ "at": 1798181475,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -7,14 +7,6 @@
    "koad": 1798180458,
    "start": 1798180624,
    "slut": 1798180898,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798180590,
-   "start": 1798180741,
-   "slut": 1798180758,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/unge-prov",
    "vad": "kort bit",
    "koad": 1798181431,
-   "start": 1798181431
+   "start": 1798181431,
+   "slut": 1798181473,
+   "kod": 0
   }
  ]
 }
