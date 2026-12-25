@@ -29,7 +29,7 @@ Rysowana książeczka dla małych dzieci w wieku około 1–3 lat: krótkie zdan
 1:15 Koszyk! Dziękujemy, kredko!
 1:28 Spróbujesz jagódki?
 1:41 Ha, ha! Niebieski języczek!
-2:03 Jak wysoko rosną te jagody!
+2:02 Jak wysoko rosną te jagody!
 2:17 Kredka znowu rysuje
 2:32 Wchodzimy na górę: raz, dwa!
 2:55 Widzisz jeszcze jakieś jagody?

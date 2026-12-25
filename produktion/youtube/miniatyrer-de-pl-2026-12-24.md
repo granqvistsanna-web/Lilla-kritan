@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 00.59 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 01.16 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -32,6 +32,7 @@ Längd och kapiteltider är uppmätta i den färdiga filmen.
 | Film | Längd | Miniatyren |
 |---|---|---|
 | 093-de | 3:33 | oförändrad |
+| 059-pl | 3:56 | oförändrad |
 
 
 ### Flaggor
