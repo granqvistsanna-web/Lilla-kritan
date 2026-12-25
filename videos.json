@@ -24398,5 +24398,13 @@
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/02-ett-lov-som-gar-staende.mp4",
   "status": "granska",
   "name": "Short 078-2 stående: Ett löv som går (9 jan)"
+ },
+ "short-algen-rutschkana-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-algen-rutschkana-staende-1225-2332.mp4",
+  "duration": 28.5,
+  "rendered": "2026-12-25 23:32 (slutrendering 1080×1920 av den godkända förhandsvisningen. Laddas upp när 109 är publikt)",
+  "file": "produktion/youtube/shorts/algen-rutschkana/algen-rutschkana.mp4",
+  "status": "granska",
+  "name": "Short: Älgen och rutschkanan (slutrendering)"
  }
 }
