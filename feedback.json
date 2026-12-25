@@ -28188,9 +28188,10 @@
   "sec": 112,
   "tags": [],
   "note": "can horse mouth be smaller but more teeth seen back in mouth",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204337721,
-  "render": "2026-12-25 14:05"
+  "render": "2026-12-25 14:05",
+  "fixedAt": 1798207472051
  },
  "2vsbqzwacjmy319s2b": {
   "ep": "dinoland-2",
