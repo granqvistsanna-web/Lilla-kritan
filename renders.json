@@ -1,5 +1,5 @@
 {
- "at": 1798179804,
+ "at": 1798179909,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798178640,
    "start": 1798178746,
    "slut": 1798179126,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1798178733,
-   "start": 1798178883,
-   "slut": 1798179057,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "blink.sh",
    "vad": "render",
    "koad": 1798179377,
-   "start": 1798179603
+   "start": 1798179603,
+   "slut": 1798179908,
+   "kod": 0
   },
   {
    "text": "produktion/da2/outro",
