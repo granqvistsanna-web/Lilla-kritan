@@ -1,5 +1,5 @@
 {
- "at": 1798200868,
+ "at": 1798200877,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/bygg-utkast-9.sh",
@@ -130,7 +130,8 @@
   {
    "text": "stillar.sh",
    "vad": "render",
-   "koad": 1798200665
+   "koad": 1798200665,
+   "start": 1798200876
   },
   {
    "text": "okänt jobb",
