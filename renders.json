@@ -1,14 +1,6 @@
 {
- "at": 1798181688,
+ "at": 1798181699,
  "jobb": [
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798181061,
-   "start": 1798181287,
-   "slut": 1798181299,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798181687,
-   "start": 1798181687
+   "start": 1798181687,
+   "slut": 1798181699,
+   "kod": 0
   }
  ]
 }
