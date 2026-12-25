@@ -24152,5 +24152,13 @@
   "file": "produktion/youtube/mix/mix-9/mix-9-utkast-10.mp4",
   "status": "granska",
   "name": "Mix på bondgården, utkast 10"
+ },
+ "MIX-9-utkast-11": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-11-1225-1539.mp4",
+  "duration": 3171.4,
+  "rendered": "2026-12-25 15:41 (116 slutrenderad, sist i mixen)",
+  "file": "produktion/youtube/mix/mix-9/mix-9-utkast-11.mp4",
+  "status": "granska",
+  "name": "Mix på bondgården, utkast 11"
  }
 }
