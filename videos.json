@@ -23756,5 +23756,13 @@
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-de.mp4",
   "status": "pagar",
   "name": "028 Leoparden bygger i sanden (tyska)"
+ },
+ "029-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/029-de-1225-0237.mp4",
+  "duration": 269.9,
+  "rendered": "2026-12-25 02:38 (tyska, spår A 24/12, molnet)",
+  "file": "avsnitt/029-leoparden-plockar-applen/film/avsnitt-029-de.mp4",
+  "status": "pagar",
+  "name": "029 Leoparden plockar äpplen (tyska)"
  }
 }
