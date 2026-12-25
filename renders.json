@@ -1,14 +1,6 @@
 {
- "at": 1798181488,
+ "at": 1798181498,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798180458,
-   "start": 1798180624,
-   "slut": 1798180898,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798181486,
-   "start": 1798181486
+   "start": 1798181486,
+   "slut": 1798181498,
+   "kod": 0
   }
  ]
 }
