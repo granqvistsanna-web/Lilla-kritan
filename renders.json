@@ -1,5 +1,5 @@
 {
- "at": 1798239406,
+ "at": 1798239556,
  "jobb": [
   {
    "text": "produktion/manager/hel089-gammal-ikvall.sh",
@@ -7,14 +7,6 @@
    "koad": 1798233024,
    "start": 1798233024,
    "slut": 1798235235,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798233344,
-   "start": 1798233344,
-   "slut": 1798233904,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798239404,
-   "start": 1798239404
+   "start": 1798239404,
+   "slut": 1798239555,
+   "kod": 0
   }
  ]
 }
