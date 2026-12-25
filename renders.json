@@ -1,14 +1,6 @@
 {
- "at": 1798223213,
+ "at": 1798223222,
  "jobb": [
-  {
-   "text": "produktion/da2/intro/lager.mjs",
-   "vad": "render",
-   "koad": 1798221060,
-   "start": 1798221060,
-   "slut": 1798221077,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/intro/lager.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798223211,
-   "start": 1798223211
+   "start": 1798223211,
+   "slut": 1798223221,
+   "kod": 0
   }
  ]
 }
