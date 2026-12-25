@@ -1,14 +1,6 @@
 {
- "at": 1798180104,
+ "at": 1798180111,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798179126,
-   "start": 1798179518,
-   "slut": 1798179528,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/outro",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798179997,
-   "start": 1798180072
+   "start": 1798180072,
+   "slut": 1798180110,
+   "kod": 0
   },
   {
    "text": "produktion/da2/outro/rendera.sh",
