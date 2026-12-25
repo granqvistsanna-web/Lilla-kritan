@@ -250,7 +250,7 @@ Tiderna i vänster kolumn är i `omg6`, i höger i `dinon-gommer-sig-omg7.mp4` (
 | 2:55 fram ur busken | En tagning: busken skakar, huvudet far fram med löv, lilla dinon hoppar till, två skutt ut och ett glädjeskutt (3:18) |
 | 3:51 hej då trollsländan | Ny replik, trollsländan dyker ned och dinorna tittar upp (4:19) |
 
-**Inte inspelat:** 17 korta rader (398 tecken), som står som text i bilden. De ligger i inspelningskön som `dinoland-3 nya rader` och väntar på Sannas ja. Den gamla `rost/b13-kittlar.m4a` är kvar men används inte.
+**Inte inspelat:** 17 korta rader (398 tecken), som står som text i bilden. De ligger i inspelningskön som `dinoland-3 nya rader`, godkända av Sanna 25/12 (*"Ja, spela in"*), och spelas in 28/12. Den gamla `rost/b13-kittlar.m4a` är kvar men används inte.
 
 **Kontroller:** glidkollen flaggar bara landningar, sidsvaj i gången och dinor som är gömda. Ljudkollen: 33 inspelade repliker och 61 läten utan krockar (de nya raderna ingår inte). Ansiktskollen tom. `qa-film.sh`: −15,8 LUFS, svart bara vid toningen till kortet och i slutet, resten tomt. De ändrade rörelserna sedda i täta bilder. Filmen är inte uppspelad med ljud.
 

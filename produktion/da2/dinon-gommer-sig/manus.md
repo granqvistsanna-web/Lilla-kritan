@@ -4,7 +4,7 @@
 
 **Leken sägs högt i varje runda:** någon blundar, Malin säger *"Nu kommer jag!"* och letandet börjar. I runda 1, 2 och 6 räknar Malin också *"Ett … Två … Tre!"* medan dinon gömmer sig (ett skutt per ord i runda 1 och 6). I runda 3–5 ritar kritan busken under tiden, så där räknas bara buskarna. Tiderna i tabellerna längre ned är från manus 2 och har flyttats; filmens egna tider ges av `node strip.mjs --js 'TIDER'`.
 
-**17 nya rader, inte inspelade än** (`rost-2026-12-28.txt`, 398 tecken, väntar på Sannas ja). De står som text i bilden tills de finns.
+**17 nya rader, inte inspelade än** (`rost-2026-12-28.txt`, 398 tecken, inspelningen godkänd av Sanna 25/12, spelas in 28/12). De står som text i bilden tills de finns.
 
 | Rad | Malin | När |
 |---|---|---|
