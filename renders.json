@@ -1,14 +1,6 @@
 {
- "at": 1798237800,
+ "at": 1798238255,
  "jobb": [
-  {
-   "text": "rendera-hav.sh",
-   "vad": "render",
-   "koad": 1798225060,
-   "start": 1798225060,
-   "slut": 1798225186,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798237800,
-   "start": 1798237800
+   "start": 1798237800,
+   "slut": 1798238255,
+   "kod": 0
   }
  ]
 }
