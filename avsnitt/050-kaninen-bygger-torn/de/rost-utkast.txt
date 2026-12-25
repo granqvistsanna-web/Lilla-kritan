@@ -30,7 +30,7 @@
 30-som-en-julgran  [warm] Oh… das sieht ja aus wie ein Weihnachtsbaum!
 31-kritan-ritar-igen  [happy] Schau mal! Der Malstift malt noch was.
 32-titta-noga  [curious] Schau genau hin. Was wird das wohl?
-33-ett-ljus  [happy] Eine Kerze! Schau mal, sie leuchtet!
+33-ett-ljus  [happy] Eine Kerze! Und sie leuchtet!
 34-en-snolykta  [warm] Eine Schneelaterne!
 35-tack-kritan-2  [happy] Danke, lieber Malstift!
 36-rakna-tornen  [cheerful] Zählen wir die Türme? Eins… zwei… drei!

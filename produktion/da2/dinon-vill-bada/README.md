@@ -12,7 +12,11 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen, tankebubblan och plasket ur ElevenLabs, friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
-| `bilder/dal.py`, `back-torr.webp`, `sten-flat.webp`, `ormbunke.webp` | bilderna till `&dal`: den torra bäcken, trollsländans flata sten och trädormbunken (`original/ormbunke.jpg` ur Flow, prompten i `bilder/flow-prompter.md`) |
+| `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter granskningen (25/12): 960 × 540, 30 bilder/s, 3:50. Inte sett av Sanna än |
+| `dinon-vill-bada-dalen-forra.mp4` | versionen före granskningen, sparas tills den nya är sedd |
+| `youtube.md`, `thumbnail/` | utkast till YouTube-text och miniatyr |
+| `stills/omgang-4/` | tolv stillbilder ur dalen i 1920 × 1080 |
+| `bilder/dal.py`, `back-torr.webp`, `back-full.webp`, `sten-flat.webp`, `ormbunke.webp` | bilderna till `&dal`: bäcken torr och med vatten, trollsländans flata sten och trädormbunken (`original/ormbunke.jpg` ur Flow, prompten i `bilder/flow-prompter.md`) |
 | `st/dal-*.jpg` | stillbilderna från omgång 4: `dal-fore-efter-1` till `-3`, `dal-bredvid-dinoland-1`, `dal-a`, `dal-b` |
 | `stills/omgang-3/` | stillbilder före och efter omgång 3, en per kamera |
 | `rendera-snabb.sh` | förhandsvisningen (960 × 540, 15 bilder/s) med röst, ljud och prenumerera-kortet. `LK_FPS=30` före ger 30 bilder/s, så är filmen från 24/12 gjord |
@@ -121,6 +125,10 @@ Stillbilder: `st/dal-fore-efter-1.jpg` till `-3.jpg` (vänster i dag, höger med
 ```bash
 FRAGA='&dal' bash verktyg/rendera-plats.sh node strip.mjs namn "16.4,45.6,122.5" 3 640   # körs i den här mappen, med hela sökvägen till rendera-plats.sh
 uv run --with numpy --with pillow --with scipy python bilder/dal.py                       # bilderna till &dal
+# hela filmen, körs från repots rot
+LK_KODA=1 LK_FPS=30 LK_FRAGA=dal LK_UT=$PWD/produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4 bash produktion/da2/dinon-vill-bada/rendera-snabb.sh
+# stillbilder i 1920 × 1080, från repots rot
+bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da2/dinon-vill-bada 45.6 122.5 --fraga 'rost&dal'
 ```
 
 **Krocken: två dammar och en vägg långt bort.** Dalens egen damm och fräkenvägg är gjorda för en tom mitt, avsnittets damm är 9 × 13 m och ligger där dinorna är.
@@ -133,35 +141,159 @@ uv run --with numpy --with pillow --with scipy python bilder/dal.py             
 | Fräkenväggen, avstånd bakom dinorna | 18,5 m | 6,0 m (`VAGG_P`), ca 1,5 m bakom bortre stranden, foten i gräs och tuvor |
 | Bäcken | rinner förbi | flyttad så att mynningen möter dammens bortre vänstra hörn (`BACK_P`) |
 
-**Väggen flyttas mellan klipp:** 3,4 m åt vänster när moln 2 och 3 ritas (himlen ska vara tom) och 1,6 m åt höger från scen 23, när kameran står till höger om dammen (`vaggen`).
+**Väggen flyttas mellan klipp (`vaggen`)**, så att ingen fräkenstjälk står bakom ett huvud. Den rör sig aldrig inne i en scen.
 
-**Bäcken** är en torr sandfåra fram till klippet 1:57, det första efter *Hela dammen är full!* Sedan rinner den ut i dammen (`backen`, `BACK_T`, `MYNN`). Ingen replik nämner det.
+| Scen | Väggen mot grundläget | Lösa växter bakom dammen (`LOSA`) |
+|---|---|---|
+| 6 och 23 | 1,6 m åt höger | gömda i 6 |
+| 12 | grundläget | gömda |
+| 13 (moln 2) | 8 m längre bort och 4,4 m åt höger, låg till höger om huvudet och under molnet | den vänstra gruppen gömd |
+| 15 | 1,6 m åt höger | gömda |
+| 16 (moln 3) | 8 m längre bort och 5,4 m åt höger | den vänstra gruppen gömd |
+| 17 | 3 m åt höger | kvar |
+| 24–28 och från 30 | 1,4 m åt vänster, till vänster om den rosa dinon eller utanför bild | gömda |
+| 29 | 4,4 m åt höger | kvar |
+| övriga | grundläget | kvar |
+
+**Bäcken** är en torr sandfåra tills det tredje molnet regnar. Vattnet rinner in från längst bort 1:52,2–1:54,8, före *Hela dammen är full!* (1:55,1), och går då över i dammen (`backen`, `BACK_T`, `FULL`, `MYNN`). Ingen replik nämner det.
+
+**Horisontbandet** (bergen med palmerna) är skjutet i sidled i scenerna 23, 25, 26, 28–31, 33, 34 och 37 (`BANDZ`), så att ingen palm växer ur ett huvud eller en nos.
 
 **Utbytt:** palmen mot en trädormbunke, dungen och raden mot dalens växter, lösa tuvor mot dalens tuvor, den mörka strandkanten mot ljus sand som gräset växer in över, trollsländans sten mot en flat sten ur dalens damm. **Kvar som de var:** dammen, vattnet, speglingen, ringarna, glittret, den spruckna jorden, molnen, regnet, tankebubblan, dinorna, trollsländan och kritan.
 
-**Trädormbunken** ligger på palmkortets mått. Droppen hänger i samma punkt (`SPETS`), så puttandet, gungningen och droppens fall är desamma. Trollsländan sitter på bladets båge (`BLAD` 540, 232). Flows bild hade för kort stam (spetsen hängde en tredjedel upp), så `dal.py` lägger stammen två varv och behåller kronan. Vid foten står en ormbunke, vass och en ormbunke till.
+**Trädormbunken** ligger på palmkortets mått. Droppen hänger i samma punkt (`SPETS`), så puttandet, gungningen och droppens fall är desamma. Trollsländan sitter på bladets båge (`BLAD` 518, 242). Flows bild hade för kort stam (spetsen hängde en tredjedel upp), så `dal.py` lägger stammen två varv och behåller kronan. Vid foten står en ormbunke, vass och en ormbunke till.
 
-**Flyttad kamera:** en, närbilden på droppen (scen 8.2, 0:45–0:46): 0,45 m längre bort och 0,25 m högre, så att både trollsländan på bågen och droppen får plats. Alla andra kameror står där de stod. I scen 29 (2:48) är bara horisontbandet flyttat (`bandZ` 20 i stället för 48), annars tog bergen slut i bild.
+**Flyttad kamera:** en, närbilden på droppen (scen 8.2, 0:45–0:46): 0,45 m längre bort och 0,25 m högre, så att både trollsländan på bågen och droppen får plats. Kameran i scen 17 (1:45,5–1:47,8) är också flyttad, så att den inte är densamma som i nästa scen. Alla andra kameror står där de stod.
 
 **Val som gjordes utan att fråga:**
 
 - Dalens fallande löv är gömda, de såg ut som smuts bredvid molnen och dropparna.
 - Bärklasen är borta med palmen.
-- Dinornas huvuden får stå mot väggen när den är en jämn, mörk massa, men inga ensamma strån står bakom ett ansikte.
+- Ingen fräkenstjälk står bakom ett huvud (inte sett av Sanna än). Vid 1:23–1:31 når ryggkammens översta taggar upp till växterna vid väggens fot.
 - Rutorna runt dammen där dinorna går (1,9 m framför till 0,9 m bakom) har inga tuvor.
 - Skuggan i dammen är en kopia av ängens skugga, och `dal.js` lägger den i kön för ogenomskinligt. Kopior måste få `transparent: true` igen, annars döljer de sanden och den blöta jorden.
 
-**Kontrollerat:** alla 48 stillbilder på slutkoden, de känsligaste i 960 × 540. Utan `&dal`: nio bilder med gammal och ny kod i samma ordning. Sju är identiska och två skiljer sig i högst 200 bildpunkter, lika lite som gammal kod mot sig själv.
+**Kontrollerat 24/12 (stillbilder):** alla 48 stillbilder, de känsligaste i 960 × 540. Utan `&dal`: nio bilder med gammal och ny kod i samma ordning. Sju är identiska och två skiljer sig i högst 200 bildpunkter, lika lite som gammal kod mot sig själv.
 
-**Inte kontrollerat:**
+### Hela filmen, första versionen (natten till 25/12, inte sett av Sanna än)
 
-- Ingen film är renderad och ingen rörelse är sedd: droppens fall mot nosen, växternas vind, bäckens glimtar och molnens väg är bara stillbilder. Puttandet är sett i fem bilder.
-- Klippen där väggen flyttas (före och efter moln 2 och 3, och scen 23) är inte sedda i följd.
-- Inte sett i 1080p. Bäckens kant nära kameran och trädormbunkens stam (uppskalad ca 1,4 gånger) kan bli mjuka.
-- Den närmaste strandkanten är en tunn kant utan tuvor. Tuvor där skulle fylla bilden i närbilderna.
-- Ljudet är inte lyssnat på, inga ljudrader är ändrade.
+Den här versionen ligger kvar som `dinon-vill-bada-dalen-forra.mp4`. Kontrollerna i det här stycket gäller den.
 
-**Om Dammen ska se likadan ut från andra platser** måste dalens egna delar göras om (inget av det är gjort):
+Rättat efter stillbilder i 1920 × 1080:
+
+| Fel | Rättat | Var |
+|---|---|---|
+| Himmel mellan stammen och kronan på trädormbunken | stammen går hel in bakom bladen | `bilder/dal.py` |
+| Bäckens grå kant såg ut som en trottoarkant nära kameran | dammens ljusa sand, fuktig närmast vattnet (`back-full.webp`) | `bilder/dal.py` |
+| Skarv i mynningen och kantigt hörn till höger | bäcken går över i dammens blå och vidgas de sista 2,2 m, och högra stranden är en enda båge ut i dammen | `bilder/dal.py`, `MYNN` |
+| Fräkenväggen bakom den rosa dinons huvud i molnscenerna (1:19, 1:39), och även i scen 6, 24, 27 och 29–32 | väggen står på en annan plats i de scenerna | `vaggen`, `LOSA` |
+| Växterna var platt avskurna nedtill | tre små tuvor framför varje fot | `vaxt` |
+| Hack i nederkanten på trollsländans sten | nederkanten är hel | `bilder/dal.py` |
+| Skuggan i dammen ritades även på undersidan | bara ovansidan | `BackSide` |
+
+**Val åt Sanna (inte sett av Sanna än):**
+
+- Trädormbunkens stam är inte gjord om i Google Flow. I närbilden (0:45) är den lika skarp som bladen, felet satt i toppen.
+- Bäcken har dammens sandstränder här. Den grå kanten är kvar i `dal.js` och på de andra platserna.
+- De gråbruna strecken i den torra jorden är kvar, de finns i dagens film också.
+
+**Kontrollerat:** filmen är renderad sex gånger under natten. Den sista är den som nu heter `-forra`.
+
+- **Den sista renderingen:** scen 6 i 6 bilder/s. Mot den femte, två bilder i sekunden, skiljer sig bara scen 6 (0:27–0:30) i mer än 0,4 % av bilden.
+- **Den femte:** alla klipp, tre bildrutor före till åtta efter, och 2:19–2:34 i 4 bilder/s.
+- **Den fjärde:** 0:16–0:39, 1:03–1:12, 1:15–1:58 och 2:34–3:24 i 2–4 bilder/s. Samma ark ur den femte är lika.
+- **Den första:** 0:03–3:43 i 6 bilder/s, 0:47–0:49 i 12. Inget går genom något. Rörelserna är oförändrade sedan dess, bara väggen, lösa växter, stränder och mynning har ändrats.
+- Mynningen är granskad i 1920 × 1080 vid 2:02.
+- Ljudet är bit för bit samma som i `dinon-vill-bada-snabb.mp4`, och längden är densamma (6 903 bildrutor, 230,1 s). Den gamla filmen är orörd.
+- `verktyg/qa-film.sh` på den sista renderingen: −14,9 LUFS, topp −1,7 dBFS. Svart 3:42,6–3:43,5 (irisen) och 3:49,4 (slutet), övriga rader tomma.
+- Utan `&dal`: nio bilder mot den gamla koden. Fem är identiska, resten skiljer sig i högst 299 bildpunkter. Gammal kod mot sig själv skiljer sig i upp till 200.
+
+**Inte kontrollerat, och kända fel:**
+
+- Filmen är sedd som bildrutor, inte uppspelad. Tempot i vinden och vattnet är inte bedömt.
+- Hela filmen är inte renderad i 1920 × 1080.
+- Ljudet är jämfört, inte lyssnat på.
+- En tunn brun strimma syns i den närmaste strandkanten i scenen vid 2:22. Den finns i dagens film också och är inte rättad.
+
+### Oberoende granskning och rättningar (25/12, inte sett av Sanna än)
+
+En ny Claude-subagent (Opus), som inte varit med i arbetet, såg den första versionen som bildrutor med replikerna bredvid. Den hittade 49 saker: 38 säkra, 10 osäkra och en där den inte skrev vilket. **25 är rättade, 2 delvis och 22 inte.** Rättningarna ligger i `film.js` bakom `D5`. Repliker, tider, ljud och handling är desamma. Scennumren är kamerascenerna i `film.js`.
+
+| Nr | Tid | Fynd | Rättat? |
+|---|---|---|---|
+| 1 | 1:57,1 | Bäcken är torr och sedan full mitt i ett klipp | **Rättat.** Vattnet rinner in 1:52,2–1:54,8, före *Hela dammen är full!* |
+| 2 | 3:35,8–3:37,1 | Trollsländan är över den rosa dinon och i nästa klipp på den lilla | **Rättat.** Den flyger tillbaka mot den lilla före klippet |
+| 3 | 1:03,4 | Rosa dinon står på gräset, i nästa klipp i dammen | Inte rättat. Att visa steget är ny handling |
+| 4 | 1:03,4, 1:23,0, 1:47,8 | Molnet byter plats i bild vid klippen | Inte rättat. Molnet står för sig i varje kamera, och en flytt ändrar räkningen och regnet |
+| 5 | 1:47,8 | Samma kamera före och efter klippet, dinon byter håll | **Rättat.** Egen kamera i scen 17 |
+| 6 | 3:16,1 | Trollsländan dyker upp mitt i bild | **Rättat.** Den börjar utanför bild |
+| 7 | 2:14,9 | Kritan finns plötsligt i bild | **Rättat.** Den flyger in ovanifrån före klippet |
+| 8 | 3:28,7–3:33,7 | Trollsländans stjärt och vinge går in i den lillas panna | **Rättat.** Den sitter 5 cm högre (`LYFT`) |
+| 9 | 3:33,9–3:34,2 | Trollsländan sjunker framför ögat när den lyfter | **Rättat.** Den lyfter uppåt |
+| 10 | 3:16,3–3:18,2 | Den andra fontänen börjar bredvid munnen och är kvar när munnen är stängd | **Rättat.** Strålen följer munnen och tonar ut när den stängs |
+| 11 | 0:33,5–0:38,9 | Sittande: framtassarna i luften, bakbenen syns inte | Inte rättat. Posen är riggens sittställning. En ny pose behöver Sannas öga |
+| 12 | 3:05,1–3:24,3 | Ryggtaggarna försvinner in i den lillas mage, bakfoten sitter på sidan | Inte rättat. Det är ritten själv, en ny sits är ny handling |
+| 13 | 3:05,1–3:05,6 | Dropparna vid landningen kommer mitt på kroppen | **Rättat.** De börjar vid vattenlinjen |
+| 14 | 1:33,2, 2:05,8, 2:29,3, 2:36,0, 2:59,2 | Samma sak med dropparna vid stegen och plasket | **Rättat.** Samma ändring |
+| 15 | 1:05,0, 1:24,3, 1:49,5 | Regnet syns framför molnet | **Rättat.** Det börjar under molnet |
+| 16 | 2:10,7 | Den första fontänen kommer ur en stängd mun | **Rättat.** Munnen är öppen när strålen kommer |
+| 17 | 0:45,0–0:46,2 | Trollsländans stjärt är bakom stammen och vingen framför | **Rättat.** Den sitter längre ut på bladet (`BLAD` 518, 242) |
+| 18 | 2:05,3 | *Där kom plasket!* sägs efter plasket | Inte rättat. Repliker och tider är låsta |
+| 19 | 2:11,6 | *… är en fontän!* sägs efter strålen | Inte rättat. Samma skäl |
+| 20 | 3:12,3 | *Vilken plasksvans!* sägs strax efter | Inte rättat. Samma skäl |
+| 21 | 0:10,5–0:14,5 | *Titta, en damm!* men bara tankebubblan syns | Inte rättat. Den riktiga dammen kommer i nästa klipp, och tiderna är låsta |
+| 22 | 0:27,0–0:30,6 | Inget hål där dinon gräver, tassarna rör sig lite | Inte rättat. Ett hål är ny handling |
+| 23 | 3:29,5–3:32,9 | Trollsländan sägs vara blöt, men det droppar från den lillas haka (osäkert) | Inte rättat. Båda blev blöta i skakningen |
+| 24 | 2:15,3–2:19,7 | En palm växer ur den rosa dinons huvud | **Rättat.** Horisontbandet flyttat (`BANDZ`) |
+| 25 | 2:41,9–2:47,3 | En palmstam under den lillas haka | **Rättat.** Samma |
+| 26 | 3:24,3–3:26,9 | En palm bakom den lillas huvud | **Rättat.** Samma |
+| 27 | 1:36,9–1:45,6 | Väggens kant och ett blad tätt mot halsen och munnen | **Rättat.** Väggen längre till höger |
+| 28 | 1:16,2–1:23,0 | Väggen börjar i halsens kontur | **Rättat.** Samma |
+| 29 | 2:23,7–2:27,8 | Palmblad som morrhår vid den lillas nos | **Rättat.** Horisontbandet flyttat |
+| 30 | 2:58,4–3:04,5 | Dungen bakom den lillas nos | **Rättat.** Samma |
+| 31 | 1:12,3–1:14,0, 1:34,0–1:36,8 | Tuvor och vass bakom ryggkammen | **Rättat.** De är gömda i scen 12 och 15 |
+| 32 | 3:37,1–3:42,0 | Bäcken bakom den lillas hals, horisonten bakom huvudena | **Delvis.** Palmerna är flyttade, bäcken och horisonten går bakom dem som förut |
+| 33 | 1:05,0–1:16,0, 1:23,0–1:25,5 | Pölen har en mörk, suddig skugga och en taggig kant | **Rättat.** Den mörka kanten är hälften så stark |
+| 34 | 1:07,7, 1:28,2, 1:54,8 | Molntussarna är platta vita cirklar utan krita | **Delvis.** De har fått ljusblå skugga men inget kritkorn |
+| 35 | 1:20–1:22, 1:41–1:44 | Skenet runt molnet bleker väggen och bergen | **Rättat.** Det är mindre och sitter högre |
+| 36 | 0:17,0, 0:33,7 | Dammolnen är tunna ringar | Inte rättat. De tonar bort på en halv sekund |
+| 37 | 0:30,7–0:32,8, 1:33,0–1:36,8 | Det bortre ögat är ett smalt streck | Inte rättat. Det är figurens ansikte i halvprofil, och det ligger i `bas.html` som är frusen |
+| 38 | 2:47,9 | Samma öga ser grått och utsmetat ut (osäkert) | Inte rättat. Samma skäl |
+| 39 | 2:42,2–2:42,8 | Ett litet plask utan orsak | **Rättat.** Borttaget i bild, ljudet är orört |
+| 40 | 0:30,6–0:32,9 | Trollsländan skärs av bildkanten | **Rättat.** Den är 0,2 m längre in |
+| 41 | 2:19,7–2:23,0 | Ljusblå fläckar i fräkenväggen | Inte rättat. Det är bäcken som syns mellan stjälkarna |
+| 42 | 0:55,9–1:03,4 | Moln 1 räknas i helbild, inte halvbild (osäkert) | Inte rättat. Kritan, molnet och dinon ska få plats samtidigt |
+| 43 | hela | Skuggorna faller åt vänster fast ljuset är uppe till vänster (osäkert) | Inte rättat. Det är dalens ljus på alla platser |
+| 44 | 2:05,0–2:07,0 | En vit droppe vid munnen ser ut som dregel (osäkert) | Inte rättat. Den hör till plasket |
+| 45 | 2:58–3:06 | En mörkbrun strimma nederst där vattnet möter gräset (osäkert) | Inte rättat. Känt sedan förut, den finns i filmen utan dalen också |
+| 46 | 1:57,2–2:19,0 | Bäcken möter dammen i ett kantigt hörn (osäkert) | Inte rättat. Det är ingen skarv, formen är en smaksak |
+| 47 | 3:10,0–3:12,0 | Plasket från svansen går över sanden (osäkert) | Inte rättat. Det är dinon som plaskar |
+| 48 | 0:38,9–0:45,0, 0:51,3–0:55,8, 2:42,0–2:47,0 | Nästan stilla partier (osäkert) | Inte rättat. Tiderna är låsta |
+| 49 | introt | Titeln står i himlen, Flygturen läggs till senare (osäkert) | Inte rättat. Introt ska inte röras nu |
+
+**Sett av mig under rättningen:** vid 3:19,7–3:20,1 går trollsländan delvis utanför bildens överkant innan den landar. Så var det förut också. Inte rättat.
+
+**Att fråga Sanna om:** den sittande posen (11), ritten (12) och hålet där dinon gräver (22).
+
+**Så är filmen gjord:** 0:30–3:43 är renderat om (0:30–1:03, 1:03–2:23, 2:27–2:35 och resten var för sig) och insatt i filmen. Introt fram till 0:30 och prenumerera-kortet är de gamla bildrutorna, omkodade en gång.
+
+**Kontrollerat på den här versionen:**
+
+- 6 903 bildrutor, 230,1 s. Ljudet är kopierat och bit för bit samma som förut. `dinon-vill-bada-snabb.mp4` är orörd.
+- 0:30–3:43 sett i 6 bilder/s ur de nya bitarna. Inget nytt går genom något.
+- Skarvarna vid 0:30, 1:03, 2:23, 2:27, 2:35 och 3:43 jämförda ruta för ruta i siffror, de fyra första även i bild: rörelsen fortsätter och färgen är densamma.
+- 0:00–0:30 och kortet: ingen synlig skillnad mot den förra versionen (jämfört i halv storlek).
+- `verktyg/qa-film.sh`: −14,9 LUFS, topp −1,7 dBFS. Svart 3:42,6–3:43,5 (irisen) och 3:49,4 (slutet), övriga rader tomma.
+- Utan `&dal`: 15 bilder med gammal och ny kod. 14 är identiska, en (2:25) skiljer sig i 928 bildpunkter längs konturen. Gammal kod mot sig själv skiljer sig i 86 bildpunkter i en annan bild.
+- Tolv stillbilder i 1920 × 1080 ur den här koden ligger i `stills/omgang-4/`.
+
+**Inte kontrollerat:** filmen är sedd som bildrutor, inte uppspelad, och ljudet är inte lyssnat på. Rättningarna är inte sedda av granskaren.
+
+**Utkast till publiceringen (inte sett av Sanna än):** texten i [youtube.md](youtube.md) och miniatyren `thumbnail/miniatyr-dinoland.png` (hjälten ur Google Flow, 0 krediter, originalet i `thumbnail/flow/`). Miniatyrens rad ligger i `verktyg/miniatyr-dinoland.html`, `id: '5'`.
+
+### Om Dammen ska se likadan ut från andra platser
+
+Då måste dalens egna delar göras om (inget av det är gjort):
 
 - **Dammen:** samma form som här (två bukter, ca 9 m djup och 13 m bred), sandstrand med gräs som växer in i stället för kontur, och mitten vid dalmeter 23.
 - **Fräkenväggen:** ca 2,1 m hög och 6 m bakom gånglinjen, i stället för 5 m hög och 18,5 m bort. Från långt håll ser den då mindre ut, så Stora ängen och Stenbacken behöver nya stillbilder.

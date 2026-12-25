@@ -17,8 +17,8 @@ def lyft(n, gammal, k=0.6):   # där den nya bilden är mörkare än den gamla (
     n[..., :3] += (g[..., :3] - n[..., :3]) * w[..., None]; return n.clip(0, 255).astype(np.uint8)
 def tona(n, stam=0.0):   # ljusgrå prickar i kanten (rester av den vita bakgrunden) och, med stam, stammens svarta linje går mot en mörkare ton av färgen intill
     n = n.astype(np.float32); f = n[..., :3]; L = f @ np.float32([.114, .587, .299]); farg = f.max(2) - f.min(2); d = cv2.distanceTransform((n[..., 3] > 60).astype(np.uint8), cv2.DIST_L2, 5)
-    bra = ((farg > 45) & (L > 85) & (n[..., 3] > 200)).astype(np.float32); G = lambda a: cv2.GaussianBlur(a, (0, 0), 14); q = G(bra); mal = 0.6 * G(f * bra[..., None]) / np.maximum(q, .02)[..., None]
-    w = np.clip((18 - d) / 5, 0, 1) * np.clip((45 - farg) / 15, 0, 1) * np.clip((L - 60) / 30, 0, 1)
+    bra = ((farg > 32) & (L > 65) & (n[..., 3] > 200)).astype(np.float32); G = lambda a: cv2.GaussianBlur(a, (0, 0), 14); q = G(bra); mal = 0.6 * G(f * bra[..., None]) / np.maximum(q, .02)[..., None]
+    w = np.clip((18 - d) / 5, 0, 1) * np.clip((38 - farg) / 12, 0, 1) * np.clip((L - 60) / 30, 0, 1)
     if stam: w = np.maximum(w, stam * np.clip((120 - L) / 50, 0, 1) * (mal[..., 2] > 1.15 * mal[..., 1]))
     n[..., :3] += (mal - f) * (w * (q > .04))[..., None]; return n.clip(0, 255).astype(np.uint8)
 p = passa(fri('dunge', 'palm-dal.jpg', 1), '../../stenar-till-frukten/kritig/palm-utan-klase-utan-gras.png', 1.4)   # 'dunge' = vita gluggar mellan bladen bort

@@ -5,15 +5,17 @@
   python3 produktion/da2/hel.py dinon-vill-bada --ut bit.mp4 --fran 60 --till 75   bara biten, med sitt ljud, utan kort
   python3 produktion/da2/hel.py dinon-vill-bada --ut ny.mp4 --fran 60 --till 75 --i forra-bild.mp4
                                                                                    biten renderas och läggs in i den förra filmens bild; ljudet blandas om helt
+  --intro   Dinolands nya intro (Flygturen) i stället för filmens gamla; bara hela filmer i 1080p, ljudet och längden är desamma
   --snabb (960 × 540)   --fraga dal (sidans val, som i render.mjs)   --en | --de | --pl
 
-Bredvid ut.mp4 läggs ut-bild.mp4, filmens bild utan ljud och kort: spara den, det är den nästa fix läggs in i med --i.
+Bredvid ut.mp4 läggs ut-bild.mp4, filmens bild utan ljud, kort och nytt intro: spara den, det är den nästa fix läggs in i med --i.
 Ställer sig själv i renderingskön. Skriver aldrig över en film som finns."""
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROT = Path(os.path.abspath(__file__)).parents[2]
 KORT = ROT / 'produktion/youtube/prenumerera/prenumerera.mp4'
+AVSNITT = {'dinon-sitter-fast': 2, 'dinon-gommer-sig': 3, 'dinorna-gungar': 4, 'dinon-vill-bada': 5, 'god-natt-dinon': 6}; INTRO = 8   # introt är borta vid 6,8 s: bara de första 8 s går genom intro/rendera.mjs
 GOP = 2   # koda-i-sidan.js lägger en nyckelruta var 2:e sekund: bitar klipps in där
 # filmens höjning och tak, kortets höjning och tak (dB, limit), avskrivna ur filmernas rendera-snabb.sh. 'matcha': kortet på samma nivå som filmens sista minut (den är tyst)
 NIVA = {'dinon-sitter-fast': (9.1, 0.88, 10, 0.88),   # dess rendera-snabb.sh har inget kort: kortets nivå är dinon-vill-badas
@@ -22,17 +24,18 @@ NIVA = {'dinon-sitter-fast': (9.1, 0.88, 10, 0.88),   # dess rendera-snabb.sh ha
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument('film', choices=NIVA); p.add_argument('--ut', type=Path, required=True); p.add_argument('--fran', type=float); p.add_argument('--till', type=float)
-p.add_argument('--i', type=Path); p.add_argument('--snabb', action='store_true'); p.add_argument('--fraga', default='')
+p.add_argument('--i', type=Path); p.add_argument('--snabb', action='store_true'); p.add_argument('--intro', action='store_true'); p.add_argument('--fraga', default='')
 for s in ('en', 'de', 'pl'): p.add_argument('--' + s, dest='sprak', action='store_const', const=s, default='')
 a = p.parse_args()
 UT = a.ut.resolve(); BILD = UT.with_name(UT.stem + '-bild.mp4')
 if (a.fran is None) != (a.till is None) or (a.i and a.fran is None): p.error('--fran och --till hör ihop, och --i behöver dem')
+if a.intro and (a.snabb or a.sprak or (a.fran is not None and not a.i)): p.error('--intro gäller hela svenska filmer i 1080p')
 for f in (UT, BILD):
     if f.exists(): p.error(f'{f} finns redan')
 if 'LK_HAR_PLATS' not in os.environ:   # hela jobbet är ett tungt jobb i kön
     os.execvp('bash', ['bash', str(ROT / 'verktyg/rendera-plats.sh'), 'env', 'LK_HAR_PLATS=1', sys.executable, os.path.abspath(__file__), *sys.argv[1:]])
 
-SCEN = ROT / 'produktion/da2' / a.film; FPS = 30
+SCEN = ROT / 'produktion/da2' / a.film; FPS = 30; START = time.time()
 SIDA = ['--fraga', '&'.join(filter(None, ['rost', a.fraga]))] + ([f'--{a.sprak}'] if a.sprak else []) + (['--snabb'] if a.snabb else [])
 
 
@@ -68,9 +71,14 @@ with tempfile.TemporaryDirectory() as T:
     else:
         if kdb == 'matcha': kdb = round(lufs('-ss', L - 60, '-i', T / 'film.wav') - lufs('-i', KORT), 1)
         W, H, bv = (960, 540, '6M') if a.snabb else (1920, 1080, '16M')
-        ff('-i', T / 'bild.mp4', '-i', T / 'film.wav', '-i', KORT, '-filter_complex',
-           f'[0:v]setsar=1,format=yuv420p[a];[2:v]scale={W}:{H}:out_range=tv,fps={FPS},setsar=1,format=yuv420p[b];[2:a]{form},volume={kdb}dB,alimiter=limit={ktak}:level=false[k];[a][1:a][b][k]concat=n=2:v=1:a=1[v][l]',
+        inled, forst = f'[0:v]setsar=1,format=yuv420p[a];', []
+        if a.intro:
+            ff('-t', INTRO, '-i', T / 'bild.mp4', '-t', INTRO, '-i', T / 'film.wav', '-c:v', 'copy', '-c:a', 'aac', T / 'i0.mp4');   # rendera.mjs vill ha ett ljudspår; det används inte
+            kor('node', ROT / 'produktion/da2/intro/rendera.mjs', T / 'i0.mp4', '--har-intro', '--avsnitt', f'Avsnitt {AVSNITT[a.film]}', '-o', T / 'i1.mp4')
+            inled = f'[3:v]trim=end_frame={INTRO * FPS},setsar=1,format=yuv420p[i];[0:v]trim=start_frame={INTRO * FPS},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[r];[i][r]concat=n=2:v=1:a=0[a];'; forst = ['-i', T / 'i1.mp4']
+        ff('-i', T / 'bild.mp4', '-i', T / 'film.wav', '-i', KORT, *forst, '-filter_complex',
+           inled + f'[2:v]scale={W}:{H}:out_range=tv,fps={FPS},setsar=1,format=yuv420p[b];[2:a]{form},volume={kdb}dB,alimiter=limit={ktak}:level=false[k];[a][1:a][b][k]concat=n=2:v=1:a=1[v][l]',
            '-map', '[v]', '-map', '[l]', '-c:v', 'h264_videotoolbox', '-b:v', bv, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', T / 'ut.mp4')
         if abs(rutor(T / 'ut.mp4') - N - rutor(KORT)) > 1: sys.exit('filmen med kort har fel antal rutor')
     kor('mv', '-n', T / 'bild.mp4', BILD); kor('mv', '-n', T / 'ut.mp4', UT)
-print(f'klar: {UT} ({till - fran:.1f} s{"" if fran or till < L else " + kortet"}), bilden för nästa fix: {BILD}')
+print(f'klar: {UT} ({till - fran:.1f} s{"" if fran or till < L else " + kortet"}) på {time.time() - START:.0f} s utan kö, bilden för nästa fix: {BILD}')

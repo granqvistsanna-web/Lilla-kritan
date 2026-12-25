@@ -16,7 +16,7 @@
 16-tack-kritan  [happy] Dziękujemy, kredko!
 17-kaninen-tackar  [warm] Króliczek też dziękuje.
 18-nu-bygger-vi  [cheerful] Budujemy wieżę!
-19-fyll-klappa-vand-1  [happy] Sypiemy… klep, klep… i hop!
+19-fyll-klappa-vand-1  [happy] Sypiemy… klep, klep… odwracamy… hop!
 20-ett-torn-1  [happy] Jest wieża!
 21-och-igen  [cheerful] I jeszcze raz!
 22-fyll-klappa  [happy] Sypiemy… klep, klep.

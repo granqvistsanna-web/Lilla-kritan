@@ -28,7 +28,7 @@ fn main() -> ExitCode {
         ..Default::default()
     })
     .args(flaggor)
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run();
     let _ = std::fs::remove_dir_all(mapp);

@@ -23,6 +23,8 @@ fn bild<'a>(ctx: C<'_, 'a, '_>, namn: &str, [x, y, w, h]: [f64; 4]) -> S<'a> {
 }
 /// bilden (w × h) i skalan s med punkten (px, py) i världens (x, y)
 fn sak<'a>(ctx: C<'_, 'a, '_>, namn: &str, [w, h]: [f64; 2], [px, py]: [f64; 2], [x, y]: [f64; 2], s: f64) -> S<'a> { bild(ctx, namn, [x - px * s, y - py * s, w * s, h * s]) }
+/// sakens skugga på golvet, som älgens
+fn skugga<'a>(x: f64, y: f64, rx: f64, ry: f64) -> S<'a> { svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#000" opacity="0.1" />) }
 fn korn<'a>(l: &[[f64; 4]]) -> Vec<S<'a>> { l.iter().map(|&[x, y, r, o]| svgr!(<circle cx={x} cy={y} r={r} fill={SAND} stroke="#FFFDF6" stroke-width="2" opacity={o} />)).collect() }
 /// line boil: 2,5 px i bild (delat med zoomen), ny brusbild 6 gånger/s
 fn boil<'a>(id: &'static str, z: f64, t: f64) -> S<'a> {
@@ -84,7 +86,7 @@ fn filten<'a>(ctx: C<'_, 'a, '_>, x: f64, k: f64, z: f64) -> S<'a> {
         x + b0 + 40., ty + 50., x + b1, by - 90., x + b1, by + 22., x - b1, x - b1, by - 90., x - b0 - 40., ty + 50., x - b0, ty + 10.);
     let frans: String = (0..=26).map(|i| { let q = i as f64 / 13. - 1.; let (fx, fy) = (x + (b1 - 10.) * q, by + 11. * (1. - q * q) - 6.); format!("M{fx:.1} {fy:.1}l{:.1} 26", 2. * (i as f64 * 1.9).sin()) }).collect();
     let ran: Vec<S<'a>> = [-1., 1.].iter().map(|s| svgr!(<path d={format!("M{} {} L{} {} L{} {by1} L{} {by1}Z", x + s * 78., ty - 30., x + s * 122., ty - 30., x + s * 200., x + s * 128.)} fill="#A9CDEF" />)).collect();   // två ljusa ränder
-    let kr = 3. / z + 0.01 * (by - ty);
+    let kr = 3. / z + 4.5;
     svgr!(<g>
         <path d={frans.clone()} stroke="#fff" stroke-width={13. + 2. * kr} stroke-linecap="round" fill="none" /><path d={d.clone()} fill="#fff" stroke="#fff" stroke-width={2. * kr} stroke-linejoin="round" />
         <path d={frans} stroke="#7FB0E3" stroke-width="13" stroke-linecap="round" fill="none" />
@@ -130,8 +132,8 @@ impl Video for Filmen {
         let nar = |x: f64, br: f64, s: &dyn Fn() -> S<'a>| if syn(x, br) { s() } else { Svgr::empty() };
         let vaggar: Vec<S<'a>> = (0..7).map(|i| vagg(ctx, i, [k.x - b - 60., k.x + b + 60.])).collect();
         // golvet under väggarna (papperet före första väggen har inget golv)
-        let namn = v::namnet(t).map(|(i, skrivet, op)| { let x = w.vagg[i] + 100.; svgr!(<g opacity={op}><clipPath id="skrivs"><rect x={x - 40.} y="-60" width={60. + 720. * skrivet} height="330" /></clipPath>
-            <g clip-path="url(#skrivs)"><text x={x} y="190" font-family="Fredoka" font-weight="600" font-size="150" fill={PAPPER} filter="url(#krita)">{DAGAR[i].0}</text></g></g>) });
+        let namn = v::namnet(t).map(|(i, skrivet, op)| { let x = w.vagg[i] + 100.; svgr!(<g opacity={op}><clipPath id="skrivs"><rect x={x - 40.} y="-20" width={60. + 720. * skrivet} height="340" /></clipPath>
+            <g clip-path="url(#skrivs)"><text x={x} y="235" font-family="Fredoka" font-weight="600" font-size="150" fill={PAPPER} filter="url(#krita)">{DAGAR[i].0}</text></g></g>) });
 
         let l = v::algen(t);
         let speglad = |x: f64, s: S<'a>| svgr!(<g transform={v::plats(x, MARK, true)}>{s}</g>);
@@ -139,7 +141,7 @@ impl Video for Filmen {
         let haller = |s: Sak| l.as_ref().is_some_and(|l| l.sak == s);
 
         // sakerna bakom älgen, dag för dag
-        let mandag = nar(w.sack + 280., 400., &|| if t < T("04") + 3.9 && !haller(Sak::Ryggsack) { ens("sack-golv", w.sack, Sak::Ryggsack, SACK_GOLV) } else { Svgr::empty() });
+        let mandag = nar(w.sack + 280., 400., &|| if t < T("04") + 3.9 && !haller(Sak::Ryggsack) { svgr!(<g>{skugga(w.sack + 295., 898., 92., 13.)}{ens("sack-golv", w.sack, Sak::Ryggsack, SACK_GOLV)}</g>) } else { Svgr::empty() });
         let kroken = nar(w.krok + 460., 600., &|| { let (x, y) = (w.krok + KNOPP[0], KNOPP[1]);
             svgr!(<g>{sak(ctx, "kladhangare.png", [986., 282.], [160., 123.], [x, y], 0.56)}{if v::hanger(t) { let r = [512. - KNOPP[0] / PLATTA, ella::FOTTER + (KNOPP[1] - MARK) / PLATTA, 0.]; ens("sack-krok", w.krok, Sak::Ryggsack, r) } else { Svgr::empty() }}</g>) });
         let tisdag = nar(w.mala + 400., 400., &|| { let (x, y) = (w.mala + HJARTA[0], HJARTA[1]); let [a, c, f] = v::malat(t);
@@ -151,22 +153,22 @@ impl Video for Filmen {
                 <rect x={x - 40.} y={y - 200.} width="84" height="34" rx="4" transform={format!("rotate(-4 {x} {})", y - 180.)} fill="#F6DC94" opacity="0.92" />
                 <g transform={format!("translate({x} {y})")}><g filter="url(#penselstreck)">
                     <clipPath id="hjartform"><path d={linje(&konturen) + "Z"} /></clipPath>
-                    <g clip-path="url(#hjartform)">{if f.is_empty() { Svgr::empty() } else { svgr!(<path d={linje(&f)} fill="none" stroke="#E04A37" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />) }}</g>{halv(&a)}{halv(&c)}</g></g></g>) });
+                    <g clip-path="url(#hjartform)">{if f.is_empty() { Svgr::empty() } else { svgr!(<path d={linje(&f)} fill="none" stroke="#E04A37" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />) }}</g>{halv(&a)}{halv(&c)}</g></g></g>) });
         let pensel = nar(w.mala + 300., 400., &|| if haller(Sak::Pensel) { Svgr::empty() } else { ens("pensel-golv", w.mala, Sak::Pensel, PENSEL_GOLV) });
         let torsdag = nar(w.pall + 400., 500., &|| { const P: f64 = 0.5; let (x, y) = (w.pall + 180., 862.);   // pallen speglad: det höga steget mot älgen
             let topp = |hx: f64, hy: f64| [x + (760. - hx) * P, y - (529. - hy) * P];
             let (hog, lag_) = (topp(565., 48.), topp(190., 262.));
             let at = t > T("25") + 4.0;   // efter närbilden ligger det en pannkaka mindre i traven
             let trave = sak(ctx, "pannkakor-trave.png", [727., 342.], [363., 330.], [lag_[0], lag_[1] - 4. + if at { 13. } else { 0. }], 0.2);
-            svgr!(<g><g transform={format!("translate({} {y}) scale(-{P} {P}) translate(-20 -529)", x + 740. * P)}>{bild(ctx, "pall-tunn.png", [0., 0., 781., 551.])}</g>
+            svgr!(<g>{skugga(x + 185., y + 6., 215., 17.)}<g transform={format!("translate({} {y}) scale(-{P} {P}) translate(-20 -529)", x + 740. * P)}>{bild(ctx, "pall-tunn.png", [0., 0., 781., 551.])}</g>
                 {sak(ctx, "tallrik.png", [992., 557.], [496., 270.], hog, 0.18)}{sak(ctx, "tallrik.png", [992., 557.], [496., 270.], lag_, 0.18)}
                 <clipPath id="traven"><rect x={lag_[0] - 120.} y={lag_[1] - 120.} width="240" height="122" /></clipPath><g clip-path="url(#traven)">{trave}</g>
                 {if t < T("23") + 2.5 { ens("pannkaka-tallrik", w.pall, Sak::Pannkaka, PANNKAKA) } else { Svgr::empty() }}</g>) });
-        let fredag = nar(w.filt + 330., 200., &|| if (T("28") + FILT_UPP..T("31")).contains(&t) { Svgr::empty() } else { sak(ctx, "yllefilt.png", [1024., 1024.], [512., 800.], [w.filt + 350., 862.], 0.36) });
+        let fredag = nar(w.filt + 330., 200., &|| if (T("28") + FILT_UPP..T("31")).contains(&t) { Svgr::empty() } else { svgr!(<g>{skugga(w.filt + 350., 866., 190., 15.)}{sak(ctx, "yllefilt.png", [1024., 1024.], [512., 800.], [w.filt + 350., 862.], 0.36)}</g>) });
         let sandladan = nar(w.sand, 900., &|| bild(ctx, "sandlada-lag.png", [w.sand + LADX - 820., 912. - 640. * 1640. / 1858., 1640., 658. * 1640. / 1858.]));
         let hog = |x: f64, br: f64| bild(ctx, "sandhog.png", [x - br / 2., SANDY + 43. - br * 0.24, br, br * 0.24]);
         let spade = nar(w.sand, 900., &|| if haller(Sak::Spade) { Svgr::empty() } else { svgr!(<g transform={v::plats(w.sand - 425., SANDY - 24., false)}>{ella::sak_ensam(ctx, "spade-hog", Sak::Spade, [600., 985., 7.])}</g>) });
-        let kudden = nar(w.kudde, 500., &|| bild(ctx, "golvkudde.png", [w.kudde - 470., MARK + 6. - 900. * 681. / 1763., 900., 900. * 681. / 1763.]));
+        let kudden = nar(w.kudde, 500., &|| svgr!(<g>{skugga(w.kudde - 20., MARK + 2., 440., 20.)}{bild(ctx, "golvkudde.png", [w.kudde - 470., MARK + 6. - 900. * 681. / 1763., 900., 900. * 681. / 1763.])}</g>));
         let bada = syn(w.bad, 1200.);
         let karet = || sak(ctx, "badkar-bla-kran-tunn.png", [1044., 687.], [522., 660.], [w.bad, MARK - 6.], TS);
         let anka = || { let [x, y, vr] = v::ankan(t); svgr!(<g><clipPath id="ankvatten"><rect x={x - 200.} y="0" width="400" height={KANT + 8.} /></clipPath><g clip-path="url(#ankvatten)"><g transform={format!("translate({x} {y}) rotate({vr})")}>{sak(ctx, "badanka.png", [716., 661.], [370., 640.], [0., 0.], 0.2)}</g></g></g>) };
@@ -182,7 +184,7 @@ impl Video for Filmen {
             _ if bada => svgr!(<g>{if t > T("33") + HOPPIN[0] + 1. && t < T("38") + 9. { anka() } else { Svgr::empty() }}{karet()}{kantskum(t, true)}</g>),
             _ => Svgr::empty() };
         let kaninen = nar(w.sand, 900., &|| match v::kaninen(t) { Some(q) => svgr!(<g><g transform={format!("translate({} {SANDY}) scale(0.7) translate(-512 -947)", w.sand + 180.)} filter="url(#boil-k)">{kanel_grav::rita(ctx, &q.f, &q.p, Some(&q.spade))}</g>{hog(w.sand + 210., 520.)}{korn(&q.korn)}</g>), None => Svgr::empty() });
-        let hog2 = nar(w.sand, 900., &|| hog(w.sand - 385., 620.));
+        let hog2 = nar(w.sand, 900., &|| svgr!(<g>{hog(w.sand - 318., 330.)}{hog(w.sand - 463., 230.)}</g>));
         let kornen = l.as_ref().map(|l| korn(&v::korn(l))).unwrap_or_default();
         let marken: Vec<S<'a>> = v::marken(t).iter().map(|m| klistermarke::skiva_bild(t, m.x, m.y, m.d, m.t0, m.t1, DAGAR[m.i].1, m.tilt, m.gnistor, ctx.get_image(format!("marke-{}.png", m.i)).map(|im| (im, 1.)))).collect();
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
@@ -205,7 +207,7 @@ impl Video for Filmen {
                 {vaggar}{namn}
                 {kroken}{tisdag}{torsdag}{fredag}{mandag}{pensel}
                 {sandladan}{kudden}{spade}
-                {if bada { svgr!(<g>{kantskum(t, false)}</g>) } else { Svgr::empty() }}
+                {if bada { svgr!(<g>{skugga(w.bad, MARK + 4., 330., 20.)}{kantskum(t, false)}</g>) } else { Svgr::empty() }}
                 {alg1}{emellan}{alg2}
                 {kornen}{kaninen}{hog2}
                 {if bada { svgr!(<g>{droppar(t)}</g>) } else { Svgr::empty() }}

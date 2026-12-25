@@ -17,6 +17,7 @@ fn main() -> ExitCode {
     let media = CombinedMediaProvider::from([&bilder as &dyn MediaProvider, &ljud]);
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
 
+    // OnePipeline: med flera GPU-kontexter (MaxPerformance) blir enstaka rutor fel i en hel rendering (113, 2026-12-25)
     cli::new(&video, RenderOptions {
         media: Some(&media),
         video_encoder_options: EncoderOptions {
@@ -26,7 +27,7 @@ fn main() -> ExitCode {
         },
         ..Default::default()
     })
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()
 }

@@ -19,7 +19,7 @@
 19-en-tva-tre-faglar  [cheerful] Ein Vogel… zwei Vögel… drei Vögel!
 20-lilla-fageln-ocksa  [warm] Jetzt bekommt der kleine Vogel auch was. Lecker!
 21-faglarnas-mat  [playful] Nein, nein, kleines Schwein! Das ist doch für die Vögel.
-22-pratar-med-varandra  [chuckles] Na, unterhaltet ihr euch?
+22-pratar-med-varandra  [chuckles] Na, erzählt ihr euch was?
 23-saga-pip  [curious] Kannst du piep sagen, kleines Schwein?
 24-blev-ett-noff  [laughs] Haha! Das war ja ein Grunzer!
 25-fagel-pa-huvudet  [surprised] Huch! Ein Vogel auf deinem Kopf!

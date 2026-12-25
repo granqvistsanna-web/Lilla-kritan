@@ -97,3 +97,25 @@ for d in det: det2 += [s if s.startswith("M") else "M" + s for s in d.split(" M"
 j = json.load(open(D / "bank-kontur.json")); j["detaljer"] = det2[:6]; json.dump(j, open(D / "bank-kontur.json", "w"))
 json.dump(matt, open(D / "matt.json", "w"), indent=1)
 print(json.dumps(matt, indent=1))
+
+
+# ---- egen storlek per bild ----
+# fframes 1.5.0 håller isär bilder i sin cache på minnesadress + bredd + höjd. Två bilder med samma mått kan då
+# byta plats i enstaka bildrutor (väskans lock ritades stängt, älgens horn hamnade fel: 64 rutor av 6108 i första provet).
+# Varje bild får därför ett eget mått, med 0–3 genomskinliga rader/kolumner till höger och nedtill (högst 0,3 %).
+def egna_matt():
+    sedda = set()
+    for f in sorted((Path(__file__).parent / "media").glob("*.png")):
+        im = Image.open(f).convert("RGBA")
+        w, h = im.size
+        n = 0
+        while (w + n % 4, h + n // 4) in sedda:
+            n += 1
+        sedda.add((w + n % 4, h + n // 4))
+        if n:
+            ny = Image.new("RGBA", (w + n % 4, h + n // 4), (0, 0, 0, 0))
+            ny.paste(im, (0, 0))
+            ny.save(f)
+
+
+egna_matt()

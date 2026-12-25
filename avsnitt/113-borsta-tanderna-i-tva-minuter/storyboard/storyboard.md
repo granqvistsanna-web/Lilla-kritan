@@ -132,3 +132,49 @@ Förhandsvisningen `film/113-forhandsvisning.mp4` (fframes, `fframes/src/video.r
 | 10–15, 42 | I lejonets närbilder ritas hela borstarmen framför kroppen (posens `hand` 0 i filmen), i helbild bara handen som i riggen | Lejonets pose "borstar" visar bara handen med tonad rot, som i närbild ser ut som en lös tass mot manen. Hela armens nedre ände är gömd bakom handfatet eller under bildkanten i närbilderna, men inte i helbild |
 | Alla | Blinkningarna är rena (ögonen öppna eller slutna, `rena_ogon`), och glada bågar och kawaii-ögon blinkar inte | Halvt sänkta ögonlock såg stränga ut i enstaka rutor |
 | Ljud | Borstljudet är `skrubb-1` i slinga, glanssvepet `tindra-4`, glansstjärnan `tindra-3`, `plopp-1`, `plupp-1`, muggklinket `mugg-klink-2..4` (ett per borste). Allt 8–20 dB under sången | Bara ljud som finns. Sången ligger orörd från t = 0 |
+
+## Putsrundan (2026-12-24, kväll)
+
+Sanna: *"polish video and make it more visually stunning and engaging"*, *"characters could be a bit larger, and a bit more saturated video"*, *"scenes where they go down toothpaste slide, jump on bubbles, toothbrushes dance. better toothpaste tube"*. Borstningen 0:17,5–2:17,2 är orörd: det roliga ligger före och efter den, eller bakom djuren. Det här ersätter raderna ovan där de säger något annat.
+
+| Bild | Byggt så här | Varför |
+|---|---|---|
+| Alla helbilder | **Kameran 15 % närmare** (`HEL`, zoom 1,15, golvet kvar i nederkant). Alligatorn står på x 1440 (var 1500), skåpet, tavlan och handduken är flyttade inåt | Större figurer |
+| Alla | **Mättnad 1,22, kontrast 1,04** över hela bilden (`#matt`) | Mer färg |
+| Helbilderna | **Fönsterljus** på den tomma väggen (fyra sneda, svaga rutor) | Djup i rummet utan fler saker |
+| 00 | **Titeln** "Borsta tänderna" som två klistermärkesord, ett per slag, ut uppåt 2,6–3,2 s. Därefter tuben: plopp 2,71, plupp 5,21 (var 1,5 och 4,0) | Titeln och tuben ska inte ligga på varandra |
+| 00 | **Ny tub** (`tandkramen-v2`, se `rekvisita/tandkramen.md`): hög, turkos, vitt band med tand, räfflad kork | Den gamla lästes som en mugg |
+| 00, 46– | **Borstarna dansar i muggen**: zebrans och alligatorns borstar står i muggen från början och lutar i takt, mest i introt. Var och en tas ur muggen när rundan börjar, och dansar igen när de landat i bild 46 | "toothbrushes dance", och det finns tre borstar från första bilden |
+| 01–02 | **Tandkrämsrutschkanan** i stället för att gå in från kanterna: en randig sträng tandkräm kommer uppifrån över den tomma väggen. Lejonet åker 0:07,7, zebran 0:11,0, alligatorn 0:13,7 (1,3 s var, sittande med armarna upp), hoppar av framåt och går till sin plats. Alla vinkar 0:15,6, kanan dras upp 0:15,7–0:16,9 | "toothpaste slide". Kanan slutar bakom alligatorns plats och djuren går framför den: ingen går igenom den |
+| 15, 25, 35, 45 | **Stjärnan flyger till tandraden**: på "munnen ler" lämnar en gul klistermärkesstjärna leendet och landar på rundans tand uppe i bild, som blir vit då | Barnet ser varför tanden blir vit |
+| Närbilderna | **Ljusstrålar** bakom huvudet när munnen ler (svaga, 4°/s), en **liten gnista på varje tand** 0,3 s efter att borsten gått förbi, och **bubblor** som stiger på sidorna | "Tand för tand blir ren och vit" syns |
+| 20– | **Bubblor i rummet** bakom djuren från runda 2, fler för varje runda (9, 13, 17) | Något har förändrats i varje refräng |
+| 51e–51f | **Bubbelstudsen** i stället för kawaii-bilden och hoppet: helbild från 2:38,5. En stor bubbla växer upp under var och en, de studsar två mjuka hopp (landar 2:40,4 och 2:41,0), bubblorna spricker i stjärnor 2:41,75 (plopp, tindra) och de landar på golvet på "dom" 2:42,0 | "jump on bubbles". Kawaii-ögonen (51e) är borta ur filmen |
+| Alla | Stjärnor och gnistor är **klistermärken** (vit kant, kritkorn), inte platta former | Samma handlag som figurerna |
+
+**Bryter mot:** rutschkanan och studsbubblorna är nya saker i rummet som ritas i kod, inte rekvisita gjord med Sanna.
+
+## Avvikelser i bygget: nattpasset (2026-12-25), inte sett av Sanna än
+
+Natten till juldagen gick filmen igenom tätt (6 bilder/s) mot husets regler och mot en oberoende granskning i tolv punkter. Allt här är **val som Sanna inte har sett än**. Förra versionen ligger kvar som `film/aldre/113-forhandsvisning-putsrundan-0019.mp4` (putsrundans, 25/12 00:19). Raderna ersätter de här raderna i tabellen "Avvikelser i bygget" ovan: *11, 13, 14 … Zoom 3,5* (zoomen är kvar, utsnittet är nytt), *32*, *46*, *50, 51d–e* och *10–15, 42* (lejonets `hand` 0).
+
+| Bild | Byggt så här | Varför |
+|---|---|---|
+| Alla | **Borstarmen sitter fast i kroppens sida i varje utsnitt** (egen arm i filmen: fäste snett under axeln, tassen om skaftets ände). När ingen borstar hålls borsten snett ner framför magen | Riggens pose "borstar" flyttar hela armen med borsten, så att den i närbild blev en lös stump på magen (alligatorn) och i helbild en suddig strimma över golvet (lejonet, zebran) |
+| Närbilder | **Närbilderna är samma rum med kameran nära**, inte en egen bild av djuret på tom vägg. Muggen, tuben, kranen och handduken står där de står: till höger om lejonet, till vänster om zebran, handduken bredvid alligatorn. Muggen visar de borstar som väntar, och alla tre i 51a–c | Förut försvann muggen och tuben i varje närbild, och i 51a–c saknades muggen med de tre borstarna |
+| 10–15 … 44 | **Ansiktsbilderna är kvar på zoom 2,8, munbilderna på 3,5**, men nu med olika innehåll: ansiktsbilden visar djuret till midjan med handfatet eller handduken bredvid, munbilden hela huvudet stort med muggen hel i kanten (lejonet) eller ren vägg (zebran) | 2,4 skar fötterna illa och 2,1 var nästan en helbild. Skillnaden mellan de två utsnitten ligger nu i vad som syns runt djuret, inte bara i storleken |
+| 20–44 | Zebrans och alligatorns borstar **står i muggen tills det är deras tur** (putsrundans val); var och en har sin borste i tassen från sin runda och till kastet | "Borstar från ingenstans": förut höll alla tre en borste fast bara en hade tagit sin |
+| 14, 24, 34 | **Varje drag slutar på yttersta tanden** och småborstar där, i stället för att stanna bredvid munnen | Borsten vilade på nosen eller kinden i slutet av raden |
+| 32 | **Tre lugna drag** (ca 1,5 s var) i stället för sex snabba, och borsten går strax utanför bild på "hit" och "dit". Det sista draget stannar på yttersta tanden vid klippet | Borsten korsade bilden på 0,3 s flera gånger: filmens enda hetsiga stund |
+| 35 | Borsten sänks framför magen i handen i stället för ner bakom handfatet | Borsthuvudet stack upp som en ljusblå klump vid kranen under alligatorns stora leende |
+| 46 | **Kastet:** armen svänger ut och upp på djurets vänstra sida och släpper borsten i svingens topp. Borsten går i en båge över huvudet och ner i muggen. Den tomma armen går bakom kroppen och ner till vilan direkt | Förut flög borsten själv medan tassen bytte till hängande arm, de tomma armarna hängde som ett tredje ben och hoppade tillbaka i klippet 2:22,2, och zebrans och alligatorns borstar gick över kinden |
+| 50, 51d | **De tre står tätt:** 330 px isär kring bildens mitt, zebran främst så att de överlappar lite som i provbild 40, zoom 1,65 (djuren två tredjedelar av bildens höjd). Alla tre helt i bild, ca 3 % luft i kanterna | 1,33 med 425 px isär såg ut som en helbild. Nu känns det nära och varmt |
+| 50 | **Blicken i väntan (2:25,3–2:27,9):** lejonet och alligatorn vänder huvudet och tittar in mot zebran, zebran tittar först åt vänster och sedan åt höger. Alla tittar fram igen före "Där är dom!" | Blicken syntes knappt |
+| 51c | Kameran står 45 px längre åt vänster än i alligatorns övriga ansiktsbilder | Alligatorn slår ut armarna och vänstra tassen skars av bildkanten. Tandraden är borta då, så handduken kan stå där den stod |
+| 12, 15, 45 | Glada ögon byts i en bildruta (inte blandade) | En genomskinlig ögonbild låg över bågen i en ruta vid 0:27,7, 0:43,0 och 2:16,7 |
+| Lejonet | Svansen 20° lägre i filmens pose | Tofsen låg mot tassen i närbilderna. Riggen och bilderna är orörda |
+| Rendering | `main.rs` renderar med **en GPU-kontext** (`OnePipeline`) i stället för tre | Med tre kontexter ritades enstaka rutor fel, olika varje gång (lejonets fot eller svans på zebran, en arm eller ett öra borta): 4–15 rutor per rendering i tre provrenderingar, noll med en kontext och tre renderingar lika ruta för ruta. Hela utkastet tar ca 2 min i stället för 50 s. `fframes/kolla-rutor.py film.mp4` letar rutor som sticker ut och ska köras på slutrenderingen |
+
+**Inte åtgärdat (låsta bilder):** zebrans och alligatorns framarmsbilder (`*-arm-l-fram.png`) har en tonad rot utan kant, som i närbild syns som en svag prickig ring mot kroppen. Mörka prickar i kanten vid zebrans öronfästen och lejonets ben och svansrot. Båda kräver nya bilder av figurerna.
+
+**Öppet till slutrenderingen:** husets hopsättning mastrar ljudet till −14 LUFS, men sången får inte ändras i nivå. `film/113-forhandsvisning-hel.mp4` är därför hopsatt utan mastring: utkastet med sången orörd och sedan prenumerera-kortet, utan logotyp-outro, som sångfilmerna sedan 080 (`verktyg/satt-ihop-musik.sh`).

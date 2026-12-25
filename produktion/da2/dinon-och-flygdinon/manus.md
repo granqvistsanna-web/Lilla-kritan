@@ -36,9 +36,9 @@ Malin talar 0,6–1,5 s efter att handlingen har börjat. Rosa dinon reagerar f�
 |---|---|---|
 | 0:00 | Introt Flygturen: flygödlan flyger över titeln, som i alla avsnitt. Kameran går ner. Rosa dinon springer in | |
 | 0:07 | Hon stannar vid en låg sandkulle. Högst upp ligger ett bo av kvistar med tre prickiga ägg. Ett av dem vickar redan. Hon står ett steg ifrån, sträcker fram halsen och nosar | **"Titta, ett bo! Med tre ägg."** |
-| 0:12 | Helbild, kameran står still. Ägget vickar en gång till, tippar över kanten, rullar nerför backen och ut i gräset i en båge. Det stannar mot en tuva. Rosa dinons huvud följer det hela vägen | **"Oj! Ett ägg rullar iväg!"** |
-| 0:20 | Ägget, litet och ensamt i det stora gräset. Ett tunt pip inifrån, och det vickar. Närbild på rosa dinon: först orolig, sedan bestämd | **"Hör, så det piper. Ägget vill hem till boet."** |
-| 0:29 | Eget försök 1, det roliga. Hon puttar med nosen. Ägget rullar i en båge runt henne och stannar bakom svansen. Hon vänder huvudet längs ryggen: där? En putt till, och det rullar i en båge tillbaka. Snurriga ögon | **"Haha! Ägg rullar inte rakt."** |
+| 0:12 | Helbild, kameran står still. Ägget vickar en gång till, tippar över kanten, rullar nerför backen och ut i gräset i en båge. Det stannar mot en tuva. Rosa dinons huvud följer det hela vägen | **"Oj! Ett ägg vickar och rullar iväg!"** |
+| 0:20 | Ägget, litet och ensamt i det stora gräset. Ett tunt pip inifrån, och det vickar. Närbild på rosa dinon: först orolig, sedan bestämd | **"Hör! Ägget piper. Det vill hem till boet."** |
+| 0:29 | Eget försök 1, det roliga. Hon puttar med nosen. Ägget rullar i en båge runt henne och stannar bakom svansen. Hon vänder huvudet längs ryggen: där? En putt till, och det rullar i en båge tillbaka. Snurriga ögon | **"Haha! Ägget rullar inte rakt."** |
 | 0:42 | Hon provar försiktigt: en liten puff på ena sidan, en liten puff på den andra. Ägget vaggar rakt fram. Klipp: de är framme vid kullens fot | **"En liten puff i taget. Då går det!"** |
 | 0:50 | Eget försök 2. Hon puttar ägget uppför backen, nästan ända upp, stannar och pustar. Då rullar ägget hela vägen ner igen, mellan hennes ben och ut bakom henne. Hon tittar under magen, häpen | **"Nästan uppe! Men så rullar det ner igen."** |
 | 0:59 | Hon sitter vid kullens fot och tittar upp mot boet. Ett pip från ägget. Kritan kommer in uppe till höger | *(tyst)* |
@@ -52,9 +52,9 @@ Kameran står still i helbild från sidan: gräset nederst, backen snett upp, bo
 | Tid | I bild | Malin |
 |---|---|---|
 | 1:03 | Kritan ritar nere i backen, bredvid ägget. En svamp faller på plats med en mjuk duns, och hatten gungar till | **"Kritan ritar … en svamp!"** |
-| 1:11 | Hon puttar ägget förbi svampen, stannar och pustar. Ägget rullar bakåt och stannar mjukt mot svampen. Boing. Hatten gungar. Ägget ligger still. Hon blinkar, förvånad, och blir glad | **"Svampen tar emot! Nu kan rosa dinon vila."** |
+| 1:11 | Hon puttar ägget förbi svampen, stannar och pustar. Ägget rullar bakåt och stannar mjukt mot svampen. Boing. Hatten gungar. Ägget ligger still. Hon blinkar, förvånad, och blir glad | **"Svampen stoppar ägget! Nu kan rosa dinon vila."** |
 | 1:22 | Kritan ritar en svamp mitt i backen | **"En svamp till!"** |
-| 1:28 | Putt, pust, boing. Närbild: ägget piper, och hon svarar med sitt eget lilla läte, nosen nära skalet. 2 s vila | **"Halvvägs. Snart hemma, lilla ägget."** |
+| 1:28 | Putt, pust, boing. Närbild: ägget piper, och hon svarar med sitt eget lilla läte, nosen nära skalet. 2 s vila | **"Mitt i backen. Snart hemma, lilla ägget."** |
 | 1:39 | Kritan ritar en svamp precis under boets kant | **"Och en till, högst upp!"** |
 | 1:45 | Putt, boing, och sista biten: över kanten. Ägget rullar ner i sin grop mellan de andra två. Ett mjukt klick, alla tre vaggar till och ligger stilla | **"Hemma! Hemma i boet."** |
 | 1:54 | Närbild: rosa dinon är jätteglad, svansen viftar. Kritan vickar till och flyger ut | **"Tack, kritan!"** |
@@ -65,11 +65,11 @@ Samma sak tre gånger, närmare boet varje gång. Tredje gången går fort: nu k
 
 | Tid | I bild | Malin |
 |---|---|---|
-| 2:00 | Klipp: rosa dinon ligger vid kullens fot och vaktar. Ägget piper, hon piper tillbaka. Lugnt i 3 s. Sedan glider en skugga in över gräset: stor, med vingar och en kam. Den glider över henne. Hon tittar upp | **"Titta, en skugga! En stor skugga med vingar."** Sedan 2 s paus: barnet gissar |
-| 2:12 | Klipp, grodperspektiv mot himlen: en stor flygödla glider mot den rosa himlen. Vingarna lyser i solen. Glada ögon, ett mjukt rop | **"En stor flygödla! Det är äggens mamma."** |
+| 2:00 | Klipp: rosa dinon ligger vid kullens fot och vaktar. Ägget piper, hon piper tillbaka. Lugnt i 3 s. Sedan glider en skugga in över gräset: stor, med vingar och en kam. Den glider över henne. Hon tittar upp | **"Titta, en skugga! En skugga med vingar."** Sedan 2 s paus: barnet gissar |
+| 2:12 | Klipp, grodperspektiv mot himlen: en stor flygödla glider mot den rosa himlen. Vingarna lyser i solen. Glada ögon, ett mjukt rop | **"Där kommer äggens mamma! En flygödla."** |
 | 2:20 | Helbild: hon bromsar med två långsamma vingslag. Grästuvorna bugar och lite sand virvlar. Hon landar högst upp på kullen, bredvid boet, och fäller ihop vingarna. Klipp: rosa dinon står nedanför med stora ögon | **"Oj, så stor mamman är!"** |
 | 2:30 | Mamman böjer sig över boet och rör vid äggen med näbben, ett i taget. Varje ägg lyser på sitt ord och får sin siffra. Ett glatt rop | **"Mamman räknar. En. Två. Tre!"** paus **"Alla tre!"** |
-| 2:41 | Mamman lägger sig över boet och breder en vinge om äggen. Rosa dinon står kvar nedanför och tittar upp. Svansen stannar | **"Nu har ägget sin mamma."** |
+| 2:41 | Mamman lägger sig över boet och breder en vinge om äggen. Rosa dinon står kvar nedanför och tittar upp. Svansen stannar | **"Nu är ägget hos sin mamma."** |
 | 2:47 | Den ledsna stunden, ca 8 s. Närbild: huvudet sjunker, ögonen blir blanka. Hon vänder bort huvudet och tar ett steg | **"Hej då, lilla ägget."** |
 | 2:55 | PIP! Högt, från boet. Ägget vickar sig ut under vingen, över kanten, och rullar. Boing: den översta svampen tar emot. Mamman lyfter huvudet, häpen. Rosa dinon tittar tillbaka | **"Oj! Ägget vill också säga hej då."** |
 | 3:03 | Klipp: rosa dinon är tillbaka i backen. En enda putt, och ägget är över kanten. Nos mot skal, ett pip. Sedan sänker mamman sitt stora huvud: näbb mot nos | **"Tack för hjälpen, rosa dinon!"** |
@@ -78,31 +78,70 @@ Samma sak tre gånger, närmare boet varje gång. Tredje gången går fort: nu k
 
 Räkningen är invävd: det är mamman som räknar, och det tredje ägget är det som hela filmen har handlat om.
 
+### Grovfilmen mot tabellerna (natten 24–25/12, inte sedd av Sanna)
+
+Grovfilmen (`film.js`, se README) är 2:54, tabellerna ovan 3:33. Tiderna i tabellerna är planen, inte filmen. Det här skiljer i bild:
+
+- **Öppningen** är kortare: ägget rullar ut vid 0:09 och önskan sägs vid 0:14.
+- **Akt 2:** ägget rullar tillbaka så fort nosen släpper. Rosa dinon lyfter huvudet när ägget går över svampens hatt, så att ägget alltid syns framför nosen.
+- **Akt 3 börjar stående**, inte liggande: rosa dinon står i backen när skuggan kommer. Det finns ingen liggande pose för henne än.
+- **Mamman landar i boet**, inte bredvid: boet är kullens topp och hon står bakom äggen.
+- **Den ledsna stunden** är 6,8 s och utan steg: huvudet sjunker och ögonen blir blanka, hon står kvar vid foten.
+- **Ägget hoppar ut:** mamman vänder huvudet efter det och gapar. Ägget vickar och piper två gånger på svampen medan repliken sägs.
+- **Skrattet** börjar i närbild på de tre äggen som vickar, sedan helbild när vingarna breds ut. Rosa dinon lägger inte svansen för luckan: hon står med nosen vid kanten.
+- **Räkningen:** näbben rör ägg 1 och 2 och nickar ovanför ägg 3 (det ligger intill hennes fötter). Varje siffra står kvar 1,2 s. Repliken *"Mamman räknar. En. Två. Tre!"* behöver därför ca 4,8 s med pauser mellan orden.
+- **Mamman flyger in från höger** i alla tre bilderna (skuggan, himlen, landningen).
+- **Efter andra försöket** (0:46) klipps det från backen till plan mark: rosa dinons väg ner visas inte.
+- **Första svampen** får en närbild direkt efter fångsten, där rosa dinon pustar ut. Efter varje närbild klipps det rakt till nästa runda.
+- **Kritan kommer tillbaka** vid *"Tack, kritan!"*, svajar och flyger ut.
+- **När mamman visas mot himlen** vickar och piper de tre äggen, före repliken. Rosa dinon har då gått ner till backens fot.
+- **Efter landningen** och *"Oj, så stor mamman är!"* ser mamman ner på rosa dinon och ler i 2 s, och rosa dinon ler tillbaka.
+- **Mamman följer ägget med blicken** när det hoppar ut och när rosa dinon puttar hem det, och blir glad när det landar.
+- **Hej då:** rosa dinon hoppar två gånger och mamman vinkar med vingen.
+
 ## Malins repliker (utkast)
+
+### Ändrade repliker natten 24–25/12 (inte sedda av Sanna)
+
+En ny läsare (Opus-subagent, utan att ha sett filmen) läste berättelsen som text mot `format/dinoland.md`. 15 repliker är orörda, åtta har ny text och en har ny tagg. Den tidigare lydelsen står kvar här:
+
+| Replik | Tidigare | Nu | Varför |
+|---|---|---|---|
+| `a02-rullar-ivag` | [surprised] Oj! Ett ägg rullar iväg! | [surprised] Oj! Ett ägg vickar och rullar iväg! | säger varför ägget hamnar utanför boet, och "vickar" hörs före skrattet i slutet |
+| `a03-vill-hem` | [warm] Hör, så det piper. Ägget vill hem till boet. | [warm] Hör! Ägget piper. Det vill hem till boet. | ägget nämns före "det" |
+| `a04-inte-rakt` | [giggly] Haha! Ägg rullar inte rakt. | [giggly] Haha! Ägget rullar inte rakt. | det här ägget, inte ett faktum om ägg |
+| `b02-tar-emot` | [happy] Svampen tar emot! Nu kan rosa dinon vila. | [happy] Svampen stoppar ägget! Nu kan rosa dinon vila. | säger handlingen och saken; hela akt 2 bygger på det |
+| `b04-snart-hemma` | [warm] Halvvägs. Snart hemma, lilla ägget. | [warm] Mitt i backen. Snart hemma, lilla ägget. | "halvvägs" är ett mått, "mitt i backen" syns |
+| `c01-skugga` | [curious] Titta, en skugga! En stor skugga med vingar. | [curious] Titta, en skugga! En skugga med vingar. | "stor" kom i tre repliker i rad och byggde upp storlek före värme |
+| `c02-mamma` | [happy] En stor flygödla! Det är äggens mamma. | [happy] Där kommer äggens mamma! En flygödla. | det trygga ordet först |
+| `c06-sin-mamma` | [warm] Nu har ägget sin mamma. | [warm] Nu är ägget hos sin mamma. | naturligare, och det är det som syns |
+| `c07-hej-da-agget` | [sad] Hej då, lilla ägget. | [warm] Hej då, lilla ägget. | bara taggen: rösten är varm, ansiktet visar att hon är ledsen |
+
+Inte tagna ur samma läsning: ett steg bort i den ledsna stunden (rosa dinon går bara åt höger) och ett mjukt rop från mamman när hon landar (det finns inget läte för henne än, ett nytt kostar krediter).
 
 24 repliker. En tagning, v4, en känslotagg per replik.
 
 ```
 a01-bo            [happy] Titta, ett bo! Med tre ägg.
-a02-rullar-ivag   [surprised] Oj! Ett ägg rullar iväg!
-a03-vill-hem      [warm] Hör, så det piper. Ägget vill hem till boet.
-a04-inte-rakt     [giggly] Haha! Ägg rullar inte rakt.
+a02-rullar-ivag   [surprised] Oj! Ett ägg vickar och rullar iväg!
+a03-vill-hem      [warm] Hör! Ägget piper. Det vill hem till boet.
+a04-inte-rakt     [giggly] Haha! Ägget rullar inte rakt.
 a05-puff          [happy] En liten puff i taget. Då går det!
 a06-ner-igen      [surprised] Nästan uppe! Men så rullar det ner igen.
 b01-svamp         [curious] Kritan ritar … en svamp!
-b02-tar-emot      [happy] Svampen tar emot! Nu kan rosa dinon vila.
+b02-tar-emot      [happy] Svampen stoppar ägget! Nu kan rosa dinon vila.
 b03-en-till       [happy] En svamp till!
-b04-snart-hemma   [warm] Halvvägs. Snart hemma, lilla ägget.
+b04-snart-hemma   [warm] Mitt i backen. Snart hemma, lilla ägget.
 b05-hogst-upp     [playful] Och en till, högst upp!
 b06-hemma         [proud] Hemma! Hemma i boet.
 b07-tack          [warm] Tack, kritan!
-c01-skugga        [curious] Titta, en skugga! En stor skugga med vingar.
-c02-mamma         [happy] En stor flygödla! Det är äggens mamma.
+c01-skugga        [curious] Titta, en skugga! En skugga med vingar.
+c02-mamma         [happy] Där kommer äggens mamma! En flygödla.
 c03-sa-stor       [surprised] Oj, så stor mamman är!
 c04-raknar        [curious] Mamman räknar. En. Två. Tre!
 c05-alla-tre      [happy] Alla tre!
-c06-sin-mamma     [warm] Nu har ägget sin mamma.
-c07-hej-da-agget  [sad] Hej då, lilla ägget.
+c06-sin-mamma     [warm] Nu är ägget hos sin mamma.
+c07-hej-da-agget  [warm] Hej då, lilla ägget.
 c08-saga-hej-da   [surprised] Oj! Ägget vill också säga hej då.
 c09-tack-hjalpen  [warm] Tack för hjälpen, rosa dinon!
 c10-alla-vickar   [laughs] Haha! Nu vickar alla tre!
@@ -202,8 +241,8 @@ Stilreferens: `stenar-till-frukten/kritig/palm-flow.jpg` och `bakgrund-flow.jpg`
 - [x] Replikerna lästa i följd: vem, upprepade ord, charm
 - [x] Den ledsna stunden är en, ca 8 s
 - [x] Ett skratt före hej då
-- [ ] **Önskan inom 15 s:** den sägs vid 0:22 (*"Ägget vill hem till boet"*). Ägget rullar iväg vid 0:12, så barnet har något att följa innan dess, men regeln hålls inte.
-- [ ] Rörelse, klipp och repliker i varandra: går inte att kontrollera förrän det finns en film.
+- [x] **Önskan inom 15 s:** repliken börjar 0:14 i grovfilmen och orden *"Ägget vill hem till boet"* sägs vid ca 0:15–0:16, alltså precis på gränsen. Ägget rullar iväg vid 0:09, så barnet har något att följa innan dess. Öppningen stramades natten 24–25/12 (var 0:22).
+- [ ] Rörelse, klipp och repliker i varandra: grovfilmen (`film.js`, utan röst) är genomgången i täta bilder natten 24–25/12, se README. Replikernas längder är uppskattade (`rost-langd.json`) och måste mätas om när rösten är inspelad.
 
 ## Öppet
 
@@ -211,6 +250,6 @@ Stilreferens: `stenar-till-frukten/kritig/palm-flow.jpg` och `bakgrund-flow.jpg`
 2. **Platsen:** Sandbacken som ny plats, eller kullen längst ut på Stenbacken.
 3. **Vad heter hon i tal?** Sanna 24/12 ca 23.20 (vidarebefordrat av manager-sessionen): *"the word \"flygdinon\" - no must have another name, maybe correct name or short nickname of correct name"*. Ordet *flygdinon* används inte längre i något som sägs eller syns. **Arbetsnamn: *flygödlan*** (det riktiga svenska ordet, och det figurbladet redan säger), och *mamman* när hon har kommit hem. Inte valt av Sanna. Andra vägar: artnamnet *pteranodon*, som är svårt att säga för en tvååring, eller en kortform av det, som krockar med regeln att djur inte har namn i tal.
 4. **Namnet:** *Dinon hittar ett bo*.
-5. **Mammans storlek:** ca 2,1 m, se `stills/stor/ark-stor.jpg`. Större, mindre eller lagom?
+5. **Mammans storlek:** ca 2,1 m i stillbilderna (`stills/stor/ark-stor.jpg`). I grovfilmen (natten 24–25/12, inte sedd av Sanna) är hon ca 2,6 m (`&fs=2.3`), för att skillnaden mot rosa dinon ska synas i helbilden. Större, mindre eller lagom?
 6. **Svampar** som det kritan ritar. De är nya i serien, och bilderna finns.
 7. **Lilla dinon är inte med.** Med henne blir det tre figurer och mindre tid åt mamman.

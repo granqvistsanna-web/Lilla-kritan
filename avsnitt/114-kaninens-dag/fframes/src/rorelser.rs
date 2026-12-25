@@ -59,14 +59,14 @@ pub fn tickar(n: usize) -> Vec<f64> {
 }
 
 // ---- kaninen: samma småhjälpare som i 112 (privata där) ----
-fn u(n: &str) -> Ansikte {
+pub(crate) fn u(n: &str) -> Ansikte {
     let mut f = if n == "gasp" { let mut f = KANIN.uttryck("sover"); f.streck = 0.; f.kind = 1.; f.strack = 1.; f.bryn = 1.; f.bryn_y = [-10.; 2]; f } else { kritan::kanel::ny_uttryck(&KANIN, n) };
     f.armar = [8.; 2]; f
 }
-fn bl(a: &Ansikte, b: &Ansikte, k: f64) -> Ansikte { if k <= 0. { a.clone() } else if k >= 1. { b.clone() } else { KANIN.blanda(a, b, k) } }
+pub(crate) fn bl(a: &Ansikte, b: &Ansikte, k: f64) -> Ansikte { if k <= 0. { a.clone() } else if k >= 1. { b.clone() } else { KANIN.blanda(a, b, k) } }
 /// ansiktet genom en lista [(från s, uttryck)]: varje byte tar 0,15 s, så att inget blir stående halvvägs
-fn ansikten(s: f64, l: &[(f64, &str)]) -> Ansikte { l.iter().skip(1).fold(u(l[0].1), |f, (a, n)| bl(&f, &u(n), e(s, *a, a + 0.15))) }
-fn p0() -> Pose { KANIN.pose0() }
+pub(crate) fn ansikten(s: f64, l: &[(f64, &str)]) -> Ansikte { l.iter().skip(1).fold(u(l[0].1), |f, (a, n)| bl(&f, &u(n), e(s, *a, a + 0.15))) }
+pub(crate) fn p0() -> Pose { KANIN.pose0() }
 fn sitt() -> Pose { let mut p = KANIN.pose("sitter"); p.armar = [0.; 2]; p }
 fn huk(p: &mut Pose, k: f64) { p.strack -= 0.08 * k; p.bred += 0.05 * k; }
 /// ett lugnt hopp från a till b (d s, h px upp): laddar först (huk, öronen bakåt), sträcks i luften och tar emot i knäna
@@ -81,7 +81,7 @@ fn hopp(s: f64, t0: f64, d: f64, a: P2, b: P2, h: f64, p: &mut Pose) -> P2 {
     [mix(a[0], b[0], mix(q, mjuk(q), 0.4)), mix(a[1], b[1], q) - 4. * h * q * (1. - q)]
 }
 /// Gången från x0 till x1 med mjuk start och stopp: (hur mycket den går, ansikte, pose, x)
-fn gar(s: f64, t0: f64, d: f64, x0: f64, x1: f64) -> (f64, Ansikte, Pose, f64) {
+pub(crate) fn gar(s: f64, t0: f64, d: f64, x0: f64, x1: f64) -> (f64, Ansikte, Pose, f64) {
     const R: f64 = 0.45;
     let t = kl(0., d, s - t0);
     let vag = if t < R { t * t / (2. * R) } else if t < d - R { t - R / 2. } else { d - R - (d - t).powi(2) / (2. * R) } * (x1 - x0) / (d - R);
@@ -106,7 +106,7 @@ fn tass(i: usize, q: P2) -> Hand { let [v, r] = pol(i, q); ur_pol(i, [v, r.max(1
 /// tassen svänger från a till b i en båge kring axeln. in_: hur mycket den dras in på vägen
 fn svang(i: usize, a: Hand, b: Hand, k: f64, in_: f64) -> Hand { let mut q = mix2(pol(i, a.mal), pol(i, b.mal), k); q[1] *= 1. - in_ * (PI * k).sin(); ur_pol(i, q) }
 /// från riggens egen vilande arm (k 0) till h (k 1)
-fn fran_vila(fig: &Fig, i: usize, h: Hand, k: f64) -> Hand {
+pub(crate) fn fran_vila(fig: &Fig, i: usize, h: Hand, k: f64) -> Hand {
     if k <= 0. { return Hand { k: 0., ..h }; }
     let mut f = fig.clone(); f.hand[i].k = 0.;
     let mut q = svang(i, tass(i, f.nar(f.varld(f.tass(i).0))), h, k, 0.);
@@ -114,16 +114,78 @@ fn fran_vila(fig: &Fig, i: usize, h: Hand, k: f64) -> Hand {
     q
 }
 /// tassarna på magen, klapp: px upp och ner
-fn magen(klapp: f64) -> [Hand; 2] { [tass(0, [402., 650. + klapp]), tass(1, [620., 650. - klapp])] }
+pub(crate) fn magen(klapp: f64) -> [Hand; 2] { [tass(0, [402., 650. + klapp]), tass(1, [620., 650. - klapp])] }
 
-/// hur mycket armen syns framför kroppen (0–1): pekar den utåt ligger den bara bakom, så att roten aldrig syns avklippt vid kanten
-pub fn fram(fig: &Fig) -> P2 { std::array::from_fn(|i| if fig.hand[i].k > 0. { 1. - e(-pol(i, fig.hand[i].mal)[0], 88., 118.) } else { 0. }) }
+// ---- armens rot ----
+/// muggen i 114 står 14 px till höger om 112:s, så att det finns päls mellan den och kroppens kant där armen kan tona bort
+pub const MUGG: P2 = [r112::MUGG[0] + 14., r112::MUGG[1]];
+/// punkten d px från tassens mitt mot axeln och w px åt sidan, i figurens grupp (armens bilder pekar åt (0,76, −0,65))
+pub(crate) fn pa_armen(q: &Fig, i: usize, d: f64, w: f64) -> P2 {
+    let (sg, (m, v)) = (if i == 0 { 1. } else { -1. }, q.tass(i));
+    pa(mul(fl(m[0], m[1]), vr(v)), [sg * (0.76 * d - 0.65 * w), -0.65 * d - 0.76 * w])
+}
+/// Är punkten i figurens grupp minst r px innanför kroppens kant? Kroppen är ett ägg: två halva ellipser, mätta i kanel-body-tom.png
+pub(crate) fn i_kroppen(q: &Fig, p: P2, r: f64) -> bool {
+    let [x, y] = otryckt(q, p);
+    ((x - 506.5) / (272. - r)).hypot((y - 575.) / (if y < 575. { 379. } else { 252. } - r)) < 1.
+}
+/// äggets kontur, 4 px utanför kanten (dit når kroppens vita kant), och kroppens tryck och sträckning som matris
+pub const AGG: &str = "M230.5 575 A276 383 0 0 1 782.5 575 A276 256 0 0 1 230.5 575Z";
+pub fn tryck(q: &Fig) -> M { let (sx, sy) = (1. + q.p.bred, q.f.strack + q.p.strack); [sx, 0., 0., sy, 512. * (1. - sx), q.fot() * (1. - sy) + q.p.sank] }
+/// punkten utan trycket
+fn otryckt(q: &Fig, [x, y]: P2) -> P2 { let m = tryck(q); [(x - m[4]) / m[0], (y - m[5]) / m[3]] }
+/// sakerna i klippet v som ligger vid vänster arm: rutan i världen [x0, y0, x1, y1], och om den ligger framför armen (tvättstället) eller bakom
+pub type Saker = Vec<([f64; 4], bool)>;
+pub fn vid_armen(v: Klipp, s: f64) -> Saker {
+    match v {
+        Borstar => vec![([MUGG[0] - 50., r112::LAPP + 2., 1e4, 1e4], true), ([MUGG[0] - 41., MUGG[1] - 80., MUGG[0] + 41., MUGG[1]], false)],
+        Bygger => (0..4).map(|i| { let ([x, y], [b, h]) = (kloss(i, s).0, KLOSS[i].2); ([x - b - 4., y - h - 4., x + b + 4., y + h + 4.], false) }).collect(),
+        _ => vec![],
+    }
+}
+/// slät päls r px innanför kroppens kant: inte magen, och ingen sak. Det som ligger bakom tvättstället syns inte
+pub(crate) fn slat_pals(q: &Fig, p: P2, r: f64, saker: &Saker) -> bool {
+    let ([x, y], [mx, my]) = (q.varld(p), otryckt(q, p));
+    if let Some((_, framfor)) = saker.iter().find(|([x0, y0, x1, y1], _)| x > *x0 && x < *x1 && y > *y0 && y < *y1) { return *framfor; }
+    i_kroppen(q, p, r) && ((mx - 512.) / 160.).hypot((my - 703.) / 158.) > 1.
+}
+/// Göms tassen (nästan) helt när armen ligger bakom kroppen?
+pub(crate) fn gomd_tass(q: &Fig, i: usize) -> bool { i_kroppen(q, q.tass(i).0, 12.) }
+/// Var den främre armens rot tonas bort. Över kroppen (`ton` finns): [hel till, borta från], px från tassens mitt mot axeln, helt i slät päls.
+/// Annars ligger armen bakom kroppen, och den främre slutar vid kroppens kant (`agg`), över samma arm i lagret bakom.
+/// drag: armen sträcks så att den räcker. in_: så långt glider den in mot kroppen om roten ändå skulle sticka ut
+pub struct Rot { pub ton: Option<P2>, pub drag: f64, pub in_: f64 }
+pub fn rot(q: &Fig, i: usize, saker: &Saker) -> Rot {
+    let (tom, borst) = (vec![], matches!(saker.first(), Some((_, true))));
+    let saker = if i == 0 { saker } else { &tom };
+    // toningens mitt är slät päls, och armens sidor når inte ut till kroppens kant (när den ligger går armen längs kanten, under täcket)
+    let vid = |d: f64, w: f64, x: f64| { let p = pa_armen(q, i, d, w); [p[0] + x, p[1]] };
+    let pals = |d: f64, x: f64| [-20., -10., 0., 10., 20.].iter().all(|w| slat_pals(q, vid(d, *w, x), 14., saker))
+        && (q.ligg > 0.5 || [-38., 38.].iter().all(|w| i_kroppen(q, vid(d, *w, x), 4.) || slat_pals(q, vid(d, *w, x), 4., saker)));
+    // klossen täcker nästan hela pälsen mellan tassen och kroppens kant medan den lyfts till magen (0,2 s): då räcker en kort, smal remsa
+    let smal = |d: f64| [-8., 0., 8.].iter().all(|w| slat_pals(q, pa_armen(q, i, d, *w), 8.5, saker));
+    let sok = |bredd: usize, max: usize, ok: &dyn Fn(f64) -> bool| (60..=if borst { 185 } else { 160 }).rev().map(f64::from).find(|b| (0..=bredd / 4).all(|n| ok(b - 4. * n as f64)))
+        .map(|b| [(bredd..=max).map(|n| b - n as f64).take_while(|a| ok(*a)).last().unwrap_or(b - bredd as f64), b]);
+    let [tx, ty] = q.varld(q.tass(i).0);
+    let haller = saker.iter().any(|([x0, y0, x1, y1], _)| tx > *x0 && tx < *x1 && ty > *y0 && ty < *y1);
+    let sg = if i == 0 { 1. } else { -1. };
+    // skulle tassen gömmas bakom kroppen kommer armen fram framför den i stället, så långt in (x) att toningen får plats
+    let langst = if gomd_tass(q, i) && !haller && std::env::var("GAMMAL").is_err() { 90 } else { 0 }; // TILLF
+    if let Some((ton, x)) = (0..=langst).step_by(3).find_map(|x| { let x = sg * x as f64;
+        if !i_kroppen(q, vid(0., 0., x), -45.) { return None; }
+        sok(24, 45, &|d| pals(d, x)).or_else(|| if haller { sok(4, 20, &smal) } else { None }).map(|ton| (ton, x)) }) {
+        return Rot { ton: Some(ton), drag: (ton[1] / 160.).max(1.), in_: x };
+    }
+    let gomd = |d: f64, x: f64| [(15., -30.), (0., 0.), (15., 30.)].iter().all(|(b, w)| { let p = pa_armen(q, i, d - b, *w); i_kroppen(q, [p[0] + x, p[1]], 4.) });
+    if let Some(d) = (188..=270).map(f64::from).find(|d| gomd(*d, 0.)) { return Rot { ton: None, drag: d / 188., in_: 0. }; }
+    Rot { ton: None, drag: 1., in_: sg * (0..90).map(f64::from).find(|x| gomd(188., sg * x)).unwrap_or(90.) }
+}
 
 // ---- sängen: vaknar och somnar ----
 /// där kaninen sitter på sängen, och där den står framför den
 const SITT: P2 = [-40., MADRASS + 46.]; const FRAMFOR: P2 = [-110., MARK];
 /// Kaninen på sängen: ligg 0 sitter, 1 ligger på sidan med huvudet på kudden (112:s blundar, utan nallen). hang: hur mycket [undre, övre] örat hänger
-fn i_sangen(f: Ansikte, s: f64, ligg: f64, hang: P2, luta: f64) -> Fig {
+pub(crate) fn i_sangen(f: Ansikte, s: f64, ligg: f64, hang: P2, luta: f64) -> Fig {
     let mut f = f; f.oron = mix2(f.oron, [0.; 2], ligg);
     let mut p = sitt();
     let a = (1. - (2. * PI * s / 3.8).cos()) / 2.;
@@ -140,10 +202,10 @@ pub fn tacke(u: f64) -> (M, f64) {
     let (sx, sy, ner) = (mix(0.2, 0.267, u), mix(0.3, 0.713, e(u, 0., 0.7)), (5. * u).to_radians().tan());
     (mul(mul(mul(fl(436., MADRASS + mix(46., 55., u)), [1., ner, 0., 1., 0., 0.]), sk(sx, sy)), fl(-1310., -470.)), (sx * sy).sqrt())
 }
-/// tassarna över täckets kant, när kaninen ligger
-fn pa_kanten(fig: &Fig) -> [Hand; 2] {
-    let y = fig.varld([512., 512.])[1];
-    std::array::from_fn(|i| tass(i, fig.nar([pa(tacke(1.).0, [60., 250.])[0] + 14., y + [105., -82.][i]])))
+/// tassarna över täckets kant när kaninen ligger: samma två punkter på täcket hur långt upp det än är draget (u)
+pub(crate) fn pa_kanten(fig: &Fig, u: f64) -> [Hand; 2] {
+    let (y, uppe, x) = (fig.varld([512., 512.])[1], tacke(1.).0, 112.);
+    std::array::from_fn(|i| tass(i, fig.nar(pa(tacke(u).0, [x, (y + [105., -82.][i] - pa(uppe, [x, 0.])[1]) / uppe[3]]))))
 }
 pub const VAKNA_HOPP: P2 = [11.2, 0.85];
 pub fn vaknar_tacke(s: f64) -> f64 { 1. - e(s, 3.9, 5.0) }
@@ -166,12 +228,12 @@ pub fn vaknar(s: f64) -> Fig {
     }
     // tassarna släpper täckets kant, vilar på magen medan den sätter sig upp, och släpper
     let (k, m) = (e(s, 3.6, 4.2), magen(0.));
-    let kant = pa_kanten(&fig);
+    let kant = pa_kanten(&fig, 1.);
     fig.hand = std::array::from_fn(|i| fran_vila(&fig, i, svang(i, kant[i], m[i], k, 0.), 1. - e(s, 5.0, 5.55)));
     fig
 }
 pub const SOMNA_HOPP: P2 = [2.95, 0.85];
-pub fn somnar_tacke(s: f64) -> f64 { e(s, 6.3, 7.5) }
+pub fn somnar_tacke(s: f64) -> f64 { e(s, 6.55, 7.6) }
 pub fn somnar(s: f64) -> Fig {
     if s < SOMNA_HOPP[0] + SOMNA_HOPP[1] + 0.5 {
         let (amp, gf, gp, x) = gar(s, -0.6, 2.7, 520., FRAMFOR[0]);
@@ -183,9 +245,10 @@ pub fn somnar(s: f64) -> Fig {
     }
     let f = ansikten(s, &[(0., "glad"), (8.9, "sover")]);
     let mut fig = i_sangen(f, s, e(s, 4.9, 6.4), [e(s, 5.6, 6.4), e(s, 9.3, 10.2)], -5. * stund(s, 4.5, 5.8, 0.5));
-    let (k, m, kant) = (e(s, 7.1, 7.8), magen(0.), pa_kanten(&fig));
+    // nedre tassen tar kanten först och drar upp täcket, den övre tar i när kanten når den
+    let (k, m, kant) = ([e(s, 6.0, 6.55), e(s, 6.85, 7.3)], magen(0.), pa_kanten(&fig, somnar_tacke(s)));
     fig.f.titt = mix2(fig.f.titt, [-8., 2.], stund(s, 4.2, 5.4, 0.3));
-    fig.hand = std::array::from_fn(|i| fran_vila(&fig, i, svang(i, m[i], kant[i], k, 0.), e(s, 4.4, 5.0)));
+    fig.hand = std::array::from_fn(|i| fran_vila(&fig, i, svang(i, m[i], kant[i], k[i], 0.), e(s, 4.4, 5.0)));
     fig
 }
 
@@ -218,14 +281,16 @@ pub fn kloss(i: usize, s: f64) -> (P2, f64) {
     let vand = -6. * (PI * a).sin() + if i == 0 { 20. * stund(s, 2.7, 4.9, 0.4) * sv(0.45, s - 2.7) } else { 0. };
     if i == 0 { let (bx, by) = (e(s, 4.95, 5.9), e(s, 4.9, STALL[0])); return ([mix(q[0], plats[0], bx), mix(q[1] - 60. * (PI * a).sin(), plats[1], by)], vand); }
     let t = s - STALL[i];
+    // trekanten går längre till vänster och högre upp: den och tassen ska gå fria från översta klossen
+    let (vx, hojd) = if i == 3 { (219., 45.) } else { (234., 30.) };
     let (ut, upp, over, ner) = (e(t, -1.4, -0.8), e(t, -1.1, -0.5), e(t, -0.75, -0.28), e(t, -0.34, 0.));
-    ([mix(mix(q[0], 234., ut), plats[0], over), mix(q[1] - 30. * (PI * a).sin(), plats[1] - 30., upp) + 30. * ner], vand - 5. * stund(t, -1.3, -0.1, 0.4))
+    ([mix(mix(q[0], vx, ut), plats[0], over), mix(q[1] - 30. * (PI * a).sin(), plats[1] - hojd, upp) + hojd * ner], vand - 5. * stund(t, -1.3, -0.1, 0.4))
 }
 fn bygger_kropp(s: f64) -> Fig {
     let mut f = ansikten(s, &[(0., "glad"), (0.3, "jatteglad"), (1.0, "glad"), (2.5, "glad"), (4.6, "jatteglad"), (5.0, "glad"), (6.2, "jatteglad"), (6.8, "glad"), (STALL[3] + 0.25, "overraskad"), (STALL[3] + 2.65, "jatteglad")]);
     let mut p = liv(&f, &p0(), s);
     let (tar, ner) = (stund(s, 0.9, 2.3, 0.5), stund(s, 5.0, 6.7, 0.5));
-    huk(&mut p, 1.3 * tar + 1.7 * ner); p.luta += 12. * ner - 9. * tar; p.boj += 3. * (ner - tar);
+    huk(&mut p, 1.3 * tar + 1.7 * ner); p.luta += 2.5 * ner - 2. * tar; p.boj += 10. * ner - 8. * tar;   // mest boj och lite lutning: då står fötterna kvar på golvet
     let titta = stund(s, 2.5, 4.6, 0.25);
     f.titt = mix2(mix2(f.titt, [-11., 5.], stund(s, -1., 1.0, 0.3) + stund(s, 1.0, 2.4, 0.2)), [2., 11.], titta);
     p.rikt = -0.35 * stund(s, -1., 2.3, 0.4) + 0.35 * ner; p.nick = [0.35 * titta, 0.25 * titta];
@@ -253,7 +318,7 @@ pub fn bygger(s: f64) -> Fig {
     let vanster = |n: usize, slapp: f64| { let a = hamtad(n, s); svang(0, vid(0, n, [mix(45., -43., a), mix(-22., 47., a)]), vila[0], slapp, 0.) };
     fig.hand = if s < BYGG[0] {
         let b = e(s, 5.35, 5.95);
-        let h = vid(1, 0, [mix(43., -46., b), mix(47., -30., b) + 18. * (PI * b).sin()]);
+        let h = vid(1, 0, [mix(43., -46., b), mix(47., -30., b) + 44. * (PI * b).sin()]);
         [fran_vila(&fig, 0, vanster(0, e(s, 4.95, 5.4)), e(s, 0.9, 1.5)), fran_vila(&fig, 1, svang(1, h, vila[1], e(s, 6.1, 6.7), 0.), e(s, 2.0, 2.55))]
     } else {
         let i = if s >= BYGG[1] { 3 } else if s < STALL[1] + 0.8 { 1 } else { 2 };
@@ -339,7 +404,9 @@ fn ater_kropp(s: f64) -> Fig {
     let q = hopp(s, AT_HOPP[0], AT_HOPP[1], [x, MARK], PALLEN, 175., &mut p);
     Fig::ny(f, p, q[0], q[1])
 }
-pub fn ater(s: f64) -> Fig {
+pub fn ater(s: f64) -> Fig { ater_med(s, 0.) }
+/// slapp 0–1: vänster tass har släppt moroten (rad 29: den vinkar med den armen)
+pub fn ater_med(s: f64, slapp: f64) -> Fig {
     let mut fig = ater_kropp(s);
     if s < 8.5 { let (m, k) = (magen(6. * sv(0.8, s) * stund(s, 3.5, 4.5, 0.3)), e(s, 2.9, 3.4) * (1. - e(s, 4.6, 5.0))); fig.hand = std::array::from_fn(|i| fran_vila(&fig, i, m[i], k)); return fig; }
     let (q, v, at, _) = morot(s);
@@ -351,7 +418,7 @@ pub fn ater(s: f64) -> Fig {
     let (m, slut) = (magen(klapp), e(s, 21.6, 22.3));
     let vl = pa_morot(0, kort(mix(-190., -210., b)), mix(130., -120., b));
     let hl = if b > 0. { pa_morot(1, kort(mix(190., -190., b)), mix(130., 120., b)) } else { morot_tass(&fig, a) };
-    fig.hand = [fran_vila(&fig, 0, svang(0, vl, m[0], slut, 0.), e(s, 14.0, 14.6)), fran_vila(&fig, 1, svang(1, hl, m[1], slut, 0.), e(s, 12.9, 13.6))];
+    fig.hand = [fran_vila(&fig, 0, svang(0, vl, m[0], slut, 0.), e(s, 14.0, 14.6) * (1. - slapp)), fran_vila(&fig, 1, svang(1, hl, m[1], slut, 0.), e(s, 12.9, 13.6))];
     fig
 }
 

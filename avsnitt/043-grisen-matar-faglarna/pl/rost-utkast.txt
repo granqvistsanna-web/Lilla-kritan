@@ -27,12 +27,12 @@
 27-det-snoar  [surprised] Oj! Pada śnieg.
 28-inga-korn  [curious] Hmm… nie widać ziarenek.
 29-skaka-bort-snon  [cheerful] Otrzepiesz snopek ze śniegu, świnko?
-30-skaka-pick-1  [happy] Otrzepujemy, otrzepujemy… dziób!
-31-skaka-pick-2  [happy] Otrzepujemy, otrzepujemy… dziób!
+30-skaka-pick-1  [happy] Otrzepujemy śnieg… dziób, dziób!
+31-skaka-pick-2  [happy] Otrzepujemy śnieg… dziób, dziób!
 32-kommer-inte  [curious] Ojej, nie ma małego ptaszka. Gdzie się schował?
 33-kan-du-hjalpa  [warm] Pomożesz śwince? Widzisz małego ptaszka?
 34-i-fagelholken  [happy] Jest! Mały niebieski ptaszek! [warm] W ptasim domku. Tam mieszkają ptaszki.
-35-skaka-pick-3  [happy] Otrzepujemy, otrzepujemy… dziób!
+35-skaka-pick-3  [happy] Otrzepujemy śnieg… dziób, dziób!
 36-alla-ater  [warm] Teraz jedzą wszystkie ptaszki. Mniam!
 37-mer-sno  [surprised] Ojej, znowu śnieg!
 38-kritan-ritar-igen  [curious] O, kredka znowu rysuje!

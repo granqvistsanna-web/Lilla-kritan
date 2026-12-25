@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | 3 · Röst | – (kan spelas in tidigast 2026-12-28, som 112) | [`rost.txt`](rost.txt) |
 | 4 · Ljud | 🟡 alla ljud ligger i förhandsvisningen. Penseln mot papperet kommer från Freesound (`assets/ljud/effekter/pensel/`, **CC BY 4.0**, ska stå i YouTube-texten: *Brush Strokes on a Canvas by ChamoneSteyn (freesound.org), CC BY 4.0*). Ingen har lyssnat för den här filmen | *Rader* nedan, `ljud()` i `fframes/src/veckan.rs` |
 | 5 · Animatik | 🟡 replikernas tider är uppskattade ur textlängden tills rösten finns. `node fframes/bygg-rader.mjs` tar de riktiga längderna när filerna ligger i `assets/ljud/roster/algens-vecka/` och `veckodagar/` | [`fframes/src/rader.json`](fframes/src/rader.json) |
-| 6 · Scenen | 🟡 **första förhandsvisningen 2026-12-24, väntar på Sanna**, utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115, kontaktarket som 115-stillbild. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
+| 6 · Scenen | 🟡 **andra förhandsvisningen 2026-12-25, väntar på Sanna**, rättad efter en oberoende granskning i natt (*Avsteg i scenen*), utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115, kontaktarket som 115-stillbild. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
 
 ## Kort
 
@@ -28,7 +28,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | **Felgissningar (2)** | *Målar älgen?* (gräver), *Äter älgen?* (badar). Båda felorden har filmen redan haft |
 | **Klistermärken (7)** | älgen i dagens handling framför dagens vägg, en rund stillbild per dag |
 | **Musik** | `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen, tyst under sången. **Ny:** veckosången `det-blir-sju` (38 s, Sanna gjorde den i Suno 2026-12-24) sist på arket |
-| **Längd** | 5:14 i förhandsvisningen, varav sången 38 s, före prenumerera-kortet och outrot (57 repliker mot 109:s 59). Räknas om ur röstfilerna |
+| **Längd** | 5:15 i förhandsvisningen, varav sången 38 s, före prenumerera-kortet och outrot (57 repliker mot 109:s 59). Räknas om ur röstfilerna |
 
 ## Varför de här sysslorna
 
@@ -155,7 +155,7 @@ Malin, Eleven v4, en tagg per replik: `[happy]`, `[curious]`, `[warm]`, `[playfu
 
 ## Längden
 
-**Förhandsvisningen är 5:14**, varav sången 38 s. Den blev längre än uppskattningen därför att gången mellan sakerna, gisspauserna och älgens svar har fått sin tid. Kortas i så fall i gången, inte i pauserna.
+**Förhandsvisningen är 5:15**, varav sången 38 s. Den blev längre än uppskattningen därför att gången mellan sakerna, gisspauserna och älgens svar har fått sin tid. Kortas i så fall i gången, inte i pauserna.
 
 Första uppskattningen, före scenen och sången, var ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30 s, torsdag 21 s, fredag 22 s, lördag 25 s, söndag 20 s, arket 36 s, hej då 6 s. Räknas om ur röstfilerna och igen när rörelserna har fått sin tid (109 växte 12 s där).
 
@@ -166,13 +166,17 @@ Första uppskattningen, före scenen och sången, var ca 3:40 (220 s): början 1
 - **Minnas (två gånger, 2,5 s):** på arket frågar Malin vilken dag älgen åt pannkakor och badade, och märket svarar.
 - **Lära:** sju dagar, var och en fem gånger (namnet, frågan, meningen, hej då eller ordningsfrågan, arket; söndagen fyra), torsdag och lördag en gång till i arkets frågor. Varje dag har en syssla som barnet kan känna igen från sin egen vecka.
 - **Visa, vänta, säg:** handlingen först, Malin efter.
-- **Lugnt:** inget går genom något (älgen gräver bakom en sandhög, kliver i och ur badet över kanten, pannkakan och penseln går framför kroppen), ingen figur vänds runt, klövarna syns alltid (också under filten och i badet, över kanten), inga stödrepliker, ingen rörelsefråga till barnet, söndagen slutar stilla.
+- **Lugnt:** inget går genom något (älgen gräver bredvid en liten sandhög, kliver i och ur badet via kanten, pannkakan och penseln går framför kroppen), ingen figur vänds runt, klövarna syns alltid (också under filten och i badet, över kanten), inga stödrepliker, ingen rörelsefråga till barnet, söndagen slutar stilla.
 
 ## Avsteg i scenen
 
 - **Rad 11:** älgen kliver inte bakåt för att titta på hjärtat, den lutar sig och ler. En figur som backar ser ut att glida.
 - **Fredagen:** filten byts i två raka klipp, från hopvikt på golvet till över knäna och tillbaka. Den utbredda filten är ritad i kod med yllefiltens färger, så att den kan dras upp.
 - **Klistermärkena** är beskurna ur filmens egna bildrutor (`fframes/marken.py`).
+- **Badet:** älgen tar två små skutt, upp på kanten och ner i vattnet, i stället för ett stort hopp. Samma väg ut.
+- **Fredagen:** bara klövarna syns över filtens kant. Armarna framför filten såg ut att växa ur mulen.
+
+**Val i natten till 2026-12-25, inte sedda av Sanna än:** badet i två skutt, klövarna över filten, detaljbilden på onsdagen utan ansikte (spaden och benen), pricken på mulen som sitter kvar till klippet i sandlådan, örat som rycker varannan takt i sången, dagens namn som är borta innan älgen går vidare, kaninens närbild i början och slutet av onsdagen (så att älgen kan kliva i och ur lådan utom bild), söndagens älg som ligger åt höger, och tisdagen och söndagen 0,5 respektive 0,8 s längre.
 
 ## Öppet
 

@@ -46,7 +46,7 @@
 44-pling  [happy] Dzyń!
 45-bussen-stannar-titta-vems  [curious] Autobus staje. Patrz! Czyj to dom?
 46-farmors-hus  [happy] Dom babci!
-47-pschhh-och-ner-nu  [playful] Pszszsz… i na dół! Idziemy do drzwi.
+47-pschhh-och-ner-nu  [playful] Pszsz… i wysiadamy! Idziemy do drzwi.
 48-knacka-pa-knack-knack  [cheerful] Pukamy do drzwi! Puk, puk.
 49-kan-du-ocksa-knacka  [playful] Ty też zapukasz?
 50-dar-ar-farmor-hej  [happy] Jest babcia! Cześć, babciu!

@@ -7,7 +7,7 @@ from scipy import ndimage as nd
 os.chdir(os.path.dirname(os.path.abspath(__file__))); D = '../../platser/langa-dalen/v3-lager/'
 def blanda(a, f, v): return a * (1 - v[..., None]) + np.array(f, float) * v[..., None]
 # bäcken: strandens sand överallt, ingen kant mellan bädd och strand (den såg ut som en väg), fuktigare och mörkare in mot mitten. De målade strecken skymtar igenom
-b = np.asarray(Image.open(D + 'back.png').convert('RGBA'), float); rgb, al = b[..., :3], b[..., 3] / 255; H, W = al.shape
+b = np.asarray(Image.open(D + 'back.png').convert('RGBA'), float); b = np.pad(b, ((0, 0), (150, 150), (0, 0))); rgb, al = b[..., :3], b[..., 3] / 255; H, W = al.shape   # 1,5 m luft på varje sida, så att mynningen kan vidgas (film.js skalar planet lika mycket)
 bl = nd.gaussian_filter(np.clip((rgb[..., 2] - rgb[..., 0] + 4) / 18, 0, 1) * al, 2); lum = rgb.mean(-1); d = nd.distance_transform_edt(np.pad(al > .5, 1, mode='edge'))[1:-1, 1:-1]
 r = np.random.default_rng(3); brus = nd.gaussian_filter(r.standard_normal((H, W)), (9, 26)); brus /= brus.std(); fot = np.clip((H - np.arange(H)) / 110, 0, 1)[:, None]
 t = blanda(np.zeros((H, W, 3)), (234, 216, 184), np.ones((H, W))); t = blanda(t, (221, 194, 150), np.clip((d + 7 * brus - 30) / 26, 0, 1) * .9); t = blanda(t, (190, 150, 103), np.clip((d + 11 * brus - 66) / 34, 0, 1) * .75 * fot)
@@ -20,7 +20,10 @@ Image.fromarray(np.dstack([np.clip(t, 0, 255), al * 255]).astype(np.uint8)).save
 vm = nd.binary_fill_holes(nd.binary_closing(np.pad(bl, ((0, 40), (0, 0)), mode='edge') > .5, iterations=5))[:H]; vm = nd.binary_erosion(vm, iterations=2, border_value=1); va = nd.gaussian_filter(vm.astype(float), 1.1); ut = nd.distance_transform_edt(~vm)
 f = blanda(np.zeros((H, W, 3)), (234, 216, 184), np.ones((H, W))); f = blanda(f, (217, 189, 142), np.clip((13 + 3 * brus - ut) / 8, 0, 1)); f *= 1 + .35 * ((lum - nd.gaussian_filter(lum, 14)) / 255 * (ut > 14))[..., None]
 i = nd.distance_transform_edt(~vm, return_distances=False, return_indices=True); vatt = rgb[i[0], i[1]]; ner = np.clip((np.arange(H) - (H - 92)) / 84, 0, 1)[:, None] ** 1.3; vatt = vatt * (1 - .75 * ner[..., None]) + np.median(vatt[-90:][vm[-90:]], axis=0) * .75 * ner[..., None]; vatt = vatt * (1 + ner[..., None] * (np.array([.854, 1.02, 1.086]) - 1))
-f = f * (1 - va[..., None]) + vatt * va[..., None]; Image.fromarray(np.dstack([np.clip(f, 0, 255), al * 255]).astype(np.uint8)).save('back-full.webp', quality=93)
+f = f * (1 - va[..., None]) + vatt * va[..., None]; f = np.dstack([np.clip(f, 0, 255), al * 255])
+# de sista 2,2 m vidgas bäcken åt höger, upp till 0,3 m, så att stranden går i en båge ut i dammens (film.js, MYNN, fortsätter bågen)
+xc = np.array([np.flatnonzero(r)[[0, -1]].mean() if r.any() else W / 2 for r in vm]); hb = vm.sum(1) / 2; vid = 30 * np.clip((np.arange(H) - (H - 78)) / 78, 0, 1) ** 2.4; s_ = np.clip((xx - xc[:, None]) / np.maximum(hb, 1)[:, None], 0, 1)
+f = np.dstack([nd.map_coordinates(f[..., c], [yy, xx - vid[:, None] * s_ * s_ * (3 - 2 * s_)], order=1, mode='nearest') for c in range(4)]); Image.fromarray(f.astype(np.uint8)).save('back-full.webp', quality=93)
 # stenen: den fria av de två flata stenarna framför dalens damm
 s = Image.open(D + 'puts-damm-bred.png').convert('RGBA').crop((1560, 296, 1860, 400)); a = np.array(s); n, _ = nd.label(a[..., 3] > 60); n0 = nd.sum(a[..., 3] > 60, n, range(1, n.max() + 1)); a[..., 3] = np.where(n == 1 + int(np.argmax(n0)), a[..., 3], 0); s = Image.fromarray(a); s = s.crop(s.getbbox())
 a = np.array(s); h, w = a.shape[:2]; yy, xx = np.mgrid[:h, :w]; sp = a[:, ::-1]; m = (yy > np.interp(xx / w, [.62, .66, .93, 1], [2 * h, .74 * h, .56 * h, .47 * h])); a = np.where(m[..., None], sp, a); s = Image.fromarray(a)   # nederkanten till höger är vänsterkanten speglad: originalets gräs mot foten lämnade hack

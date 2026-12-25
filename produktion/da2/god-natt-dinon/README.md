@@ -175,6 +175,7 @@ Dalen färgas av `DALEN.farga` med ängens färg. Stenen har en egen ton (`sten`
 - **De rosa blommorna** är gömda, och inga tuvor står mellan kameran och sängen.
 - **Fyra av stjärnorna** i akt 3 är flyttade till den himmel som syns till vänster om klippan. De tänds på samma tider.
 - **Ett av introts fyra moln** är borttaget, eftersom det låg framför klippan.
+- **Ormbunken på klippan** satt som en tofs på lilla dinons huvud vid 0:09–0:16 och i svansnärbilderna 0:50–1:01. Dalen är skjuten 1,6 m i sidled i de tre scenerna (`dz`).
 - **Kritan ritar** mot sten i stället för himmel. Den gröna linjen syns tydligt, men valvets mjuka linjer går bakom teckningarna.
 
 ### Det som saknades i `DALEN`
@@ -194,12 +195,34 @@ FRAGA='&dal' node strip.mjs dal-prov "18.5,101,150" 3 640
 python3 bilder/mynning.py
 ```
 
-`&dal` finns bara i adressen. `rendera-snabb.sh` renderar fortfarande den gamla platsen.
+`&dal` finns bara i adressen. Förhandsvisningen på den nya platsen (960 × 540, till `god-natt-dinon-dalen.mp4`) görs så här från repots rot. Utan `DAL=1` renderas den gamla platsen som förut.
+
+```bash
+DAL=1 LK_KODA=1 bash produktion/da2/god-natt-dinon/rendera-snabb.sh
+```
+
+Bilder i 1920 × 1080:
+
+```bash
+node produktion/three-rum/render.mjs produktion/da2/god-natt-dinon 78 107 164.5 --fraga 'rost&dal'
+```
+
+### Natten till 25/12, inte sett av Sanna än
+
+Valen är gjorda under natten och ändras lätt tillbaka.
+
+- **Valvet är större i akt 3** (12 % bredare, 16 % högre, 0,3 m åt höger), så att rosa dinon ryms under det när hon sitter. Vid 1:09–1:19 är det flyttat 1 m åt höger, så att kanten inte går bakom lilla dinons nos. `myn` i `plats.js`, per akt eller per scen.
+- **Mynningens kanter:** i full storlek syntes en violett rand innanför valvet och orange strimmor i sandens fot. Insidans mask följer nu valvets kritlinje, och foten har en kort, mjuk kant (`mynning.py`).
+- **Täcket lägger sig över kuddens ände** när det faller (1:57). Med den vridna kudden gick det rakt igenom. Gäller både med och utan `&dal` (`kudY` i `film.js`).
+- **Bladet** svepte genom lilla dinons hals när det landade (1:15). Lilla dinon står nu 0,5 m längre åt vänster i den scenen. Felet fanns även i den gamla filmen, och rättningen gäller båda platserna.
+- **Platsen:** avsnitt 4 ligger vid klippans kant, tre meter härifrån. Rekommendationen är att 6 stannar vid grottan, och filmen är byggd på den.
+- **Alternativet skogsgläntan** ligger bakom `&dal=glantan`: en 4 m bred öppning mellan de två skogsväggarna, vid −9 m, med skog på båda sidor. Bara stillbilder, se *Grottan eller gläntan*.
 
 ### Bilder
 
 - `st/dal-fore-efter-1.jpg`, `-2`, `-3`: en akt per ark, alla kameror, i dag till vänster och dalen till höger.
 - `st/dal-tre-ljus.jpg`: en helbild och en närbild per akt.
+- `st/dal-grottan-eller-glantan.jpg`: grottan och gläntan bredvid varandra, sex tider.
 - `st/dal-bredvid-dinoland-1.jpg`: två rutor ur Dinoland 1 bredvid två härifrån.
 
 Mynningen är gjord i Google Flow (Nano Banana 2.1, **0 krediter**), med klippans källbild som referens. Prompten ligger i `bilder/jobb-plats.json` under `mynning`.
@@ -209,11 +232,15 @@ Mynningen är gjord i Google Flow (Nano Banana 2.1, **0 krediter**), med klippan
 - **Alla 37 scener** är sedda med `&dal`, minst en stillbild var (44 bilder).
 - **Utan `&dal`** (före kuddändringen)**:** åtta tider jämförda med koden före omgången, plus tre i introt. Sex av de åtta är exakt lika minst en körning av den gamla koden. 2:30 och 3:25 skiljer 108–283 av 518 400 bildpunkter i sista körningen, men var exakt lika i körningen före. Den gamla koden skiljer lika mycket från sig själv mellan två körningar.
 
-**Inte kontrollerat:**
+**Filmen före granskningen, nu `god-natt-dinon-dalen-forra.mp4` (natten till 25/12):**
 
-- Ingen film är renderad med `&dal`. Vinden i dalen, klippen mellan akterna och kritans rörelse mot stenen är inte sedda i rörelse.
-- Inget är sett i 1920 × 1080.
-- Vid 1:18 går valvets kant bakom lilla dinons nos, och vid 2:42–2:48 snuddar rosa dinons ryggtaggar vid den.
+- **Samma längd och ljud:** 6 508 bildrutor, 216,97 s, som `god-natt-dinon-snabb.mp4`. Ljudspåret är exakt lika (md5 `29cc731f…` i båda). Den gamla filmen är orörd.
+- **Rörelsen:** hela berättelsen (0:05–3:30) är sedd i 6 bilder per sekund i den slutliga filmen. Alla 36 klipp är sedda för sig i nattens första rendering, före de sista rättningarna.
+- **Utan `&dal`:** de rättade ställena är sedda i åtta stillbilder.
+- **Full storlek:** 1920 × 1080 vid 1:18, 1:47, 2:44 och 3:12. Mynningen och klippan är skarpa.
+- **`qa-film.sh`:** alla rader tomma utom svart 3:29,8–3:30,4 (irisen före prenumerera-kortet) och 3:36,3–3:36,9 (slutet), precis som i den gamla filmen. −16,1 LUFS, topp −1,7 dBFS.
+
+**Inte kontrollerat:** ingen har lyssnat på filmen i natt (ljudspåret är oförändrat). Filmen är inte renderad i 1920 × 1080, bara stillbilder. Skogsgläntan är bara stillbilder.
 
 ### Kudden (24/12, kväll)
 
@@ -227,8 +254,78 @@ Kudden låg längs med kroppen, framför magen, så att huvudena svävade bakom 
 - **Knuffen:** rosa dinon står 16 cm längre till höger, så att nosen når kuddens nya ände.
 - **Bild:** `st/kudde-fore-efter.jpg`, fyra lägen före och nu. De andra `dal-`arken visar också den nya kudden.
 
-**Kontrollerat:** alla scener med kudden i stillbild med `&dal`, tolv tider utan `&dal`, och täta bilder av fallet (6/s), knuffen (12/s) och täcket som faller (6/s). **Inte kontrollerat:** rörelsen i en renderad film.
+**Kontrollerat:** alla scener med kudden i stillbild med `&dal`, tolv tider utan `&dal`, och täta bilder av fallet (6/s), knuffen (12/s) och täcket som faller (6/s). Rörelsen är sedan sedd i förhandsfilmen, se *Kontroll*.
+
+### Oberoende granskning och rättningar (natten till 25/12), inte sett av Sanna än
+
+En ny granskare såg hela filmen i 6 bilder per sekund utan att veta hur den var tänkt, och skrev upp 34 fynd. Repliker, tider, ljud, handling och intro är orörda. Tiderna gäller filmen `god-natt-dinon-dalen.mp4`. Filmen före rättningarna ligger kvar som `god-natt-dinon-dalen-forra.mp4` tills den nya är sedd.
+
+| Nr | Tid | Fynd | Läge |
+|---|---|---|---|
+| 1 | 1:09,3–slut | Platsen känns inte igen efter klippet till kvällen | **Rättat.** Grottan syns nu i fler bilder i akt 1, och vassen vid dammen syns till vänster om klippan i akt 2 och 3 |
+| 2 | 0:50,4–1:03,3 | Lilla dinon ser nedsjunken ut vid svansen | **Rättat.** Hon ligger i gräset från sängen, tuvorna täcker kanten mot marken |
+| 3 | 0:38,2–0:38,7 | Gräset flyger före själva nysningen, en ruta är tom | **Rättat.** Huvudet slår ner först, sedan flyger gräset, ingen tom ruta |
+| 4 | 2:34,3–2:50,2 | Rosa dinon svävar när hon sitter | **Rättat.** Hon lutar mindre bakåt, så alla tassar når marken, och har en mjuk skugga under sig |
+| 5 | 0:57,7–1:01,1 | Rosa dinons ansikte är utanför bild när hon är så glad | **Rättat.** Bredare bild, både det glada ansiktet och svansen syns |
+| 6 | 1:57,1–2:07,9 | Lilla dinon är helt täckt i 11 s | **Delvis.** Täcket rör sig mer medan hon letar efter kanten. Tiden är låst |
+| 7 | 1:56,7–1:57,3 | Täcket faller som en hatt | Inte rättat. Formen följer dinon som sitter under, en ny form är ett större jobb |
+| 8 | 1:46,3–1:49,8 | Ingen vind och inget huttrande under "Brr!" | **Rättat.** Tre strån blåser förbi under repliken, och hon ruskar på sig två gånger tydligt |
+| 9 | 2:07,9 | Hoppklipp från täckt till liggande | Inte rättat. Kräver en ny rörelse och mer tid |
+| 10 | 0:29,0 | Gräshögen finns plötsligt | Inte rättat. Tidshoppet är berättat i klippet |
+| 11 | 2:19,5 | Ljuset hoppar mellan akt 2 och 3 | Inte rättat. Det är aktbytet, kvällen blir natt |
+| 12 | 0:40,8–1:09,3 | Tuvorna ser planterade ut framför fötterna | **Rättat.** De lägger sig ner när de landat |
+| 13 | hela | Bollhuvud och klubbor när lilla dinon ligger på sidan | Inte rättat. Det är figurens form |
+| 14 | 2:50,2– | Rosa dinons kropp syns inte under täcket | Inte rättat. Täckets form skulle behöva göras om för två |
+| 15 | flera | Linjer rakt ut ur huvudena (klippans kant, grottans inre bågar) | **Delvis.** Bågarna inne i grottan är svaga, och klippan ligger lika i akt 1 efter första scenen. Kvar: avsatsens kant bakom lilla dinons huvud vid 0:09–0:16, och klippans kant bakom rosa dinons huvud vid svansen (0:46–1:03) |
+| 16 | 0:51,7, 1:26,8 | Blundar på mage, somnar sittande | Inte rättat. Det är handlingen |
+| 17 | sju ställen | Ögonlocken fastnar halvvägs när de somnar | **Rättat.** En hel blinkning, sedan sluts ögonen på 0,15 s |
+| 18 | 2:58,3 | Trollsländan vänder på en enda bildruta | **Rättat.** Den svänger mjukt på väg ner mot nosen |
+| 19 | 2:55,3 | Repliken börjar innan trollsländan syns | **Rättat.** Den kommer in 0,6 s tidigare |
+| 20 | 2:44,7–2:45,8 | Gruppen hoppar stelt åt sidan (osäkert) | Inte rättat. Hör ihop med att rosa dinon kryper in |
+| 21 | 3:10–3:18 m.fl. | Nästan lika bilder efter varandra | **Rättat.** Sju utsnitt skiljer sig tydligare |
+| 22 | 0:17,9–0:46,2, 1:03,3–1:09,3 | Lilla dinon sitter med framtassarna i luften | **Rättat.** Tassarna står på marken |
+| 23 | 0:50,4–1:03,3 | Ljusa flisor vid rosa dinons framben | Inte rättat. Det är modellens egen färg i benvecket, inget fel i scenen |
+| 24 | 0:47,0–0:49,7 | Lilla dinon står när repliken säger kudde | Inte rättat. Tid och handling är låsta |
+| 25 | hela | Täcket är plattare än sängbladet | Inte rättat. Val av utseende |
+| 26 | 1:52,3–1:57 | Tredje bladet faller framför ansiktet (osäkert) | Inte rättat. Det är så täcket hamnar över henne |
+| 27 | 1:51–1:52 | Kritan är delvis utanför överkanten | Inte rättat. Den är på väg in i bilden |
+| 28 | 2:47–2:50 | Ljusgrön flik bakom kudden (osäkert) | Inte rättat. Det är täckets hörn, som ligger under kudden |
+| 29 | 1:02,1–1:02,6 | Rosa dinon gapar för stort (osäkert) | **Rättat.** En liten rund mun |
+| 30 | 2:59–3:27 | Trollsländan täcker ena ögat, inga ögonstreck när den blundar | Inte rättat. Den sitter på nosen enligt handlingen, och ögonstrecken finns inte i den delade figuren |
+| 31 | 0:38,4–0:40,7 | Tuvor över rosa dinons kind | Inte rättat. Gräset flyger, syns bara ruta för ruta |
+| 32 | 2:39,6 | Repliken börjar 0,3 s före klippet | Inte rättat. Tiden är låst |
+| 33 | 1:15,5–1:15,7 | Bladets spets snuddar lilla dinon (osäkert) | **Rättat.** Hon står 12 cm längre åt vänster |
+| 34 | 0:00–0:04,3 | Det gamla introt | Inte rättat. Introt rörs inte i natt |
+
+**17 rättade eller delvis rättade** (15 helt, 2 delvis), **17 kvar**.
+
+- Nästan alla scener ändrades (klippans läge, vassen, bågarna i grottan), så hela bilden renderades om i ett svep, inte bara korta bitar. Tre bitar renderades sedan en gång till och sattes in: 0:09–1:09, 2:19–2:28 och 3:00–3:10. De första 8,6 sekunderna (introt och första scenen) är tagna direkt ur `-forra`, eftersom klippans nya läge annars ändrade introt.
+- Hittat och rättat på vägen: grästuvorna stack upp som horn bakom lilla dinons huvud (2:19–2:28), och rosa dinon gapade stort på en bildruta vid "Puh!" (3:05).
+- **Skenet runt första bladet (1:16–1:18,5)** flimrade eller syntes nästan inte alls: det låg 6 mm över marken och avrundningen avgjorde vilken som ritades. Hittat av sessionen som renderar Dinoland i fframes. Nu 2 cm över marken (`glod(B0, …, 0.02, …)` i `film.js`), och skenet är jämnt hela vägen. Biten 1:14–1:22 är omrenderad och insatt, längd och ljud är som förut.
+- Rättningarna i figurer, ögon, gräs och kameror gäller också utan `&dal`. `god-natt-dinon-snabb.mp4` är inte omrenderad.
+
+### Grottan eller gläntan, inte sett av Sanna än
+
+`st/dal-grottan-eller-glantan.jpg`: sex tider (0:18, 0:51, 1:40, 1:48, 3:25, 3:19), en helbild och en närbild per akt, grottan till vänster och gläntan till höger. Gläntans två fel är lagade: stjärnorna syns nu över öppningen, och ränderna vid horisonten är borta (himmelsbilden tog slut). Skogen längst bort är lägre. Grottan är fortfarande standard för `&dal`.
+
+Det gamla arket med bara gläntan (`st/dal-glantan-tre-ljus.jpg`, gjort tidigare i natt, visade de två felen) raderades när det nya var klart. `st/dal-fore-efter-*.jpg`, `st/dal-tre-ljus.jpg` och `st/dal-bredvid-dinoland-1.jpg` är tagna före rättningarna i tabellen ovan.
+
+### Miniatyr och YouTube-text, utkast, inte sett av Sanna än
+
+- `thumbnail/miniatyr-dinoland.png` (och `miniatyr-utan-text.png`): båda under täcket med huvudena på kudden. Google Flow, Nano Banana 2.1, 0 krediter, två rutor ur filmen som referens. Fyra förslag ligger i `thumbnail/flow/`, det valda är `scene-02-v2`. Beskuren till 90 % och färgen dämpad 10 %.
+- `node thumbnail/rendera.mjs` gör om den med texten, utan att ändra den delade mallen. Raden till `DINO` i `verktyg/miniatyr-dinoland.html`, när den ska in: `{ id: '6', ut: '/produktion/da2/god-natt-dinon/thumbnail/', bild: '/produktion/da2/god-natt-dinon/thumbnail/miniatyr-utan-text.png', titel: ['God natt,', 'dinon'], farg: '#C8364A', ljus: '#F6BCD3', tagg: '#C83B65', kontur: '#6E2245' }`
+- Miniatyren visar slutet, att båda får plats i sängen. Vill Sanna inte avslöja det är `scene-01-v2` alternativet: lilla dinon i sängen och rosa dinon bredvid.
+- `youtube.md`: titel, beskrivning, kapitel, taggar och ljudkrediter. `puff` kräver en kreditrad (CC BY).
+- **Ljud att byta före slutfilmen:** `tindra-1` och `-2` (1:14 och 1:37) är märkta "platshållare, använd inte" i ljudens README. `tindra-3`/`-4` är de riktiga.
+
+### Kontroll av den rättade filmen (25/12 kl. 04)
+
+- Samma längd som förut: 216,967 s, 6 508 bildrutor, 960×540. Ljudspåret är bit för bit detsamma som i `-forra`.
+- Introt (0:00–0:04,3) är samma bilder som i `-forra`, bara omkodade. Nio stillbilder ur koden stämmer med filmen på samma tider.
+- `qa-film.sh`: inga anmärkningar utom svart 3:29,8–3:30,4 och 3:36,3–3:36,9, som förut (tonningarna före och efter prenumerera-kortet).
+- Hela filmen är sedd i 6 bilder/s, och de tre insatta bitarna en gång till.
+- **Inte kontrollerat:** ingen har lyssnat, filmen är inte renderad i 1920×1080, och gläntan finns bara som stillbilder.
 
 ## Att putsa härnäst
 
-Bestäm om avsnittet ska ligga i dalen (`&dal`). Sedan en förhandsvisning i rörelse, och slutrendering i 1920 × 1080.
+Sanna väljer plats: grottan (`&dal`, filmen `god-natt-dinon-dalen.mp4`), skogsgläntan (`&dal=glantan`) eller den gamla. Sedan slutrendering i 1920 × 1080.

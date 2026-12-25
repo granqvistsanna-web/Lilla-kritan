@@ -387,7 +387,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
         }
         let hand = pkt(arm_m[i], HAND[i]);
         let m = kedja(&[flytt(mix(fri.0, hand.0, k), mix(fri.1, hand.1, k)), vrid(v), skala(t.skala, t.skala), flytt(-grepp.0, -grepp.1)]);
-        let fram = if k > 0.5 { arm_op[i][0] == 0. } else { p.sak_lager > 0.5 };
+        let fram = if k > 0.5 { arm_op[i][0] == 0. || p.sak_lager > 1.5 } else { p.sak_lager > 0.5 };   // sak_lager 2: framför också när armen är bakom kroppen (115:s pannkaka)
         let mut op = if fram { (0., 1.) } else { (1., 0.) };
         // bytet bakom → framför: handkopian och saken i den tonar in ovanpå
         if b.hand > 0.5 && b.fram[i] > 0. && b.fram[i] < 1. {

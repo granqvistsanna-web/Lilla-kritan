@@ -26,6 +26,9 @@ fn main() -> ExitCode {
         },
         ..Default::default()
     })
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    // En GPU-kontext (OnePipeline), inte MaxPerformance: med flera kontexter på en gång ritar renderaren enstaka rutor fel (en del
+    // från en annan bild, en del som saknas; zebran med lejonets fot 2026-12-24). Tre hela renderingar med tre kontexter gav 4–15
+    // felritade rutor var, med en kontext blev alla tre exakt lika. Det kostar tid (utkastet 85 s i stället för 50 s). Se kolla-rutor.py.
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, ..Default::default() }).expect("skia renderer"))
     .run()
 }

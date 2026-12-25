@@ -43,7 +43,8 @@ annat står. En rörelse figuren saknar hoppas över; runt 300 fall per figur.
 | Fall | Vad | Längd |
 |---|---|---|
 | `t-ga` | `ROR.ga` | 8 s |
-| `t-vinka` | `ARMROR.vinka` med `inUt`, glad | 3 s |
+| `t-vinka` | `ARMROR.vinka` med `inUt`, glad (figurer med `HAND`) | 3 s |
+| `t-vinka-film` | `filmHjalp().vinka` med sidans `vinkArm` (figurer utan `HAND`) | 2,6 s |
 | `t-satta` · `t-sattsig` · `t-resa` | `ROR.satta` · `STUNDER.satta` · `STUNDER.resa` | 7 s · 1,6 s · 1,6 s |
 | `t-blink-neutral` · `-glad` | sidans blinkning, första efter t = 0, ± 0,2 s, **30 bilder/s** | 0,65 s |
 | `t-stilla` | `vila` + `liv` | 4 s |

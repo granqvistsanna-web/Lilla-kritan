@@ -37,7 +37,8 @@ fn main() -> ExitCode {
         ..Default::default()
     })
     .args(flaggor)
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() }).expect("skia renderer"))
+    // en GPU-rörledning: MaxPerformance (flera) gav enstaka bildrutor med fel eller saknad del (113, 2026-12-25)
+    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()
 }

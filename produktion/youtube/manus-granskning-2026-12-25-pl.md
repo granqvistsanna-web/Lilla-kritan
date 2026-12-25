@@ -184,12 +184,12 @@ Fil: [`avsnitt/041-kaninen-badar-varmt/pl/rost-utkast.txt`](../../avsnitt/041-ka
 | 13-ett-skutt | Ett skutt … två skutt … plask! | Hop… i hop… chlup! | Hopp … och hopp … plask! |
 | 14-varmt-och-skont | Mmm … varmt och skönt. | Mmm… ciepło i przyjemnie. | Mmm … varmt och skönt. |
 | 15-snon-smalter | Titta, snön smälter! | Zobacz, śnieg się topi! | Titta, snön smälter! |
-| 16-forst-oronen | Först öronen. Smälter, smälter … borta! | Najpierw uszka. Topi się, topi… i nie ma! | Först öronen. Den smälter, smälter … och borta! |
-| 17-och-nosen | Och nosen. Smälter, smälter … borta! | Teraz nosek. Topi się, topi… i nie ma! | Nu nosen. Den smälter, smälter … och borta! |
+| 16-forst-oronen | Först öronen. Smälter, smälter … borta! | Najpierw uszka. Śnieg się topi, topi… i po śniegu! | Först öronen. Den smälter, smälter … och borta! |
+| 17-och-nosen | Och nosen. Smälter, smälter … borta! | Teraz nosek. Śnieg się topi, topi… i po śniegu! | Nu nosen. Den smälter, smälter … och borta! |
 | 18-sno-kvar | Oj, lite snö är kvar. Kaninen vet inte var. | Oj, zostało jeszcze trochę śniegu. Tylko gdzie? | Oj, det är lite snö kvar. Men var? |
 | 19-kan-du-hjalpa | Kan du hjälpa kaninen? Kan du se var snön är? | Pomożesz króliczkowi? Widzisz śnieg? | Hjälper du kaninen? Ser du snön? |
 | 20-ja-dar | Ja, där! Ja, på huvudet! | Jest! Na główce! | Där är den! På huvudet! |
-| 21-smalter-borta | Smälter, smälter … borta! | Topi się, topi… i nie ma! | Den smälter, smälter … och borta! |
+| 21-smalter-borta | Smälter, smälter … borta! | Śnieg się topi, topi… i po śniegu! | Den smälter, smälter … och borta! |
 | 22-nu-ar-du-varm | Nu är du varm! | Już ci cieplutko! | Nu är du varm och go! |
 | 23-vad-ska-vi-leka | Hm … vad ska vi leka? | Hmm… w co się pobawimy? | Hm … vad ska vi leka? |
 | 24-kritan-ritar-nagot | Titta! Kritan ritar något. | Patrz, kredka coś rysuje! | Titta, kritan ritar något! |
@@ -278,8 +278,8 @@ Fil: [`avsnitt/042-hunden-gar-pa-pottan/pl/rost-utkast.txt`](../../avsnitt/042-h
 | 40-vet-du-vad | Vet du vad vi gör nu? | A wiesz, co teraz robimy? | Och vet du vad vi gör nu? |
 | 41-tvatta-handerna | Vi tvättar händerna! | Myjemy łapki! | Vi tvättar tassarna! |
 | 42-upp-pa-pallen | Upp på pallen. Vatten på! | Wchodzimy na schodki. Odkręcamy wodę! | Vi kliver upp på pallen (trappstegen). Vi sätter på vattnet! |
-| 43-gnugga-1 | Gnugga, gnugga … ren! | Myju, myju… czysta! | Tvätta, tvätta … ren! (tassen) |
-| 44-gnugga-2 | Gnugga, gnugga … ren! | Myju, myju… czysta! | Tvätta, tvätta … ren! (andra tassen) |
+| 43-gnugga-1 | Gnugga, gnugga … ren! | Myju, myju… czysta łapka! | Tvätta, tvätta … ren! (tassen) |
+| 44-gnugga-2 | Gnugga, gnugga … ren! | Myju, myju… czysta łapka! | Tvätta, tvätta … ren! (andra tassen) |
 | 45-skum-pa-nosen | Oj! Skum på nosen! Gnugga, gnugga … ren! | Ha, ha! Piana na nosku! Myju, myju… czysty! | Ha ha! Skum på nosen! Tvätta, tvätta … ren! |
 | 46-torka-handduken | Och torka på handduken. | Teraz ręcznik. Szur, szur! | Nu handduken. Torka, torka! |
 | 47-klappa-handerna | Bra, hunden! Ska vi klappa händerna? | Brawo, piesku! Zaklaszczemy w łapki? | Bravo, hunden! Ska vi klappa tassarna? |
@@ -344,12 +344,12 @@ Fil: [`avsnitt/043-grisen-matar-faglarna/pl/rost-utkast.txt`](../../avsnitt/043-
 | 27-det-snoar | Oj! Det snöar. | Oj! Pada śnieg. | Oj! Det snöar. |
 | 28-inga-korn | Nu syns inga korn. | Hmm… nie widać ziarenek. | Hm … kornen syns inte. |
 | 29-skaka-bort-snon | Kan du skaka bort snön, grisen? | Otrzepiesz snopek ze śniegu, świnko? | Skakar du av snön från kärven, grisen? |
-| 30-skaka-pick-1 | Skaka, skaka … pick! | Otrzepujemy, otrzepujemy… dziób! | Vi skakar av, vi skakar av … pick! |
-| 31-skaka-pick-2 | Skaka, skaka … pick! | Otrzepujemy, otrzepujemy… dziób! | Vi skakar av, vi skakar av … pick! |
+| 30-skaka-pick-1 | Skaka, skaka … pick! | Otrzepujemy śnieg… dziób, dziób! | Vi skakar av, vi skakar av … pick! |
+| 31-skaka-pick-2 | Skaka, skaka … pick! | Otrzepujemy śnieg… dziób, dziób! | Vi skakar av, vi skakar av … pick! |
 | 32-kommer-inte | Oj, den lilla fågeln kommer inte. Grisen vet inte var den är. | Ojej, nie ma małego ptaszka. Gdzie się schował? | Oj, den lilla fågeln är inte här. Var har den gömt sig? |
 | 33-kan-du-hjalpa | Kan du hjälpa grisen? Kan du se var den lilla fågeln är? | Pomożesz śwince? Widzisz małego ptaszka? | Hjälper du grisen? Ser du den lilla fågeln? |
 | 34-i-fagelholken | Ja! Där är den lilla blå fågeln! I fågelholken. Där bor fåglarna. | Jest! Mały niebieski ptaszek! W ptasim domku. Tam mieszkają ptaszki. | Där är den! Den lilla blå fågeln! I fågelhuset (holken). Där bor fåglarna. |
-| 35-skaka-pick-3 | Skaka, skaka … pick! | Otrzepujemy, otrzepujemy… dziób! | Vi skakar av, vi skakar av … pick! |
+| 35-skaka-pick-3 | Skaka, skaka … pick! | Otrzepujemy śnieg… dziób, dziób! | Vi skakar av, vi skakar av … pick! |
 | 36-alla-ater | Nu äter alla fåglarna. Mums! | Teraz jedzą wszystkie ptaszki. Mniam! | Nu äter alla fåglarna. Mums! |
 | 37-mer-sno | Oj, mer snö! | Ojej, znowu śnieg! | Oj, snö igen! |
 | 38-kritan-ritar-igen | Kritan ritar igen. | O, kredka znowu rysuje! | Åh, kritan ritar igen! |
@@ -499,7 +499,7 @@ Fil: [`avsnitt/047-katten-aker-buss/pl/rost-utkast.txt`](../../avsnitt/047-katte
 | 44-pling | Pling! | Dzyń! | Pling! |
 | 45-bussen-stannar-titta-vems | Bussen stannar. Titta! Vems hus är det? | Autobus staje. Patrz! Czyj to dom? | Bussen stannar. Titta! Vems hus är det? |
 | 46-farmors-hus | Farmors hus! | Dom babci! | Farmors hus! |
-| 47-pschhh-och-ner-nu | Pschhh … och ner! Nu går vi till dörren. | Pszszsz… i na dół! Idziemy do drzwi. | Pschhh … och ner! Vi går till dörren. |
+| 47-pschhh-och-ner-nu | Pschhh … och ner! Nu går vi till dörren. | Pszsz… i wysiadamy! Idziemy do drzwi. | Pschhh … och ner! Vi går till dörren. |
 | 48-knacka-pa-knack-knack | Knacka på! Knack, knack. | Pukamy do drzwi! Puk, puk. | Vi knackar på dörren! Knack, knack. |
 | 49-kan-du-ocksa-knacka | Kan du också knacka? | Ty też zapukasz? | Knackar du också? |
 | 50-dar-ar-farmor-hej | Där är farmor! Hej, farmor! | Jest babcia! Cześć, babciu! | Där är farmor! Hej, farmor! |
@@ -549,7 +549,7 @@ Fil: [`avsnitt/050-kaninen-bygger-torn/pl/rost-utkast.txt`](../../avsnitt/050-ka
 | 16-tack-kritan | Tack, kritan! | Dziękujemy, kredko! | Tack, kritan! |
 | 17-kaninen-tackar | Kaninen säger också tack. | Króliczek też dziękuje. | Kaninen tackar också. |
 | 18-nu-bygger-vi | Nu bygger vi ett torn! | Budujemy wieżę! | Vi bygger ett torn! |
-| 19-fyll-klappa-vand-1 | Fyll … klappa … vänd! | Sypiemy… klep, klep… i hop! | Vi häller i … klapp, klapp … och hopp! (hinken vänds) |
+| 19-fyll-klappa-vand-1 | Fyll … klappa … vänd! | Sypiemy… klep, klep… odwracamy… hop! | Vi häller i … klapp, klapp … och hopp! (hinken vänds) |
 | 20-ett-torn-1 | Ett torn! | Jest wieża! | Där är ett torn! |
 | 21-och-igen | Och igen! | I jeszcze raz! | Och en gång till! |
 | 22-fyll-klappa | Fyll … klappa … | Sypiemy… klep, klep. | Vi häller i … klapp, klapp. |
@@ -629,3 +629,17 @@ Radnamnen är inte räknade. Omtagningar tillkommer.
 - **050, rad 23, *Powiesz hop?*:** kan höras som en uppmaning att hoppa. Med *odwracamy* försvinner den risken.
 - **Titlarna 041 och 042** börjar som redan använda titlar (*Bajka o kąpieli*, *Bajka o nocniku*). Djuret och andra halvan skiljer dem åt.
 - **Bildtiderna** är inte kontrollerade mot de polska raderna. Orden som bilden väntar på står på samma plats som i svenskan så långt det går. Undantagen är 041 rad 13 (två hopp i stället för räknade skutt) och 044 rad 25.
+
+## Ändrat efter den fristående kontrollen (huvudsessionen, natten mot 25/12)
+
+En ny Claude-granskare som inte sett utkasten läste alla 380 rader mot svenskan: 0 fel, 7 bör ändras, 6 smaksaker. Hela rapporten: `textkontroll-utkast-pl-2026-12-25.md`. De sju under "bör ändras" är införda i `rost-utkast.txt` och i tabellerna ovan (kolumnen med svensk betydelse kan där stå kvar från den gamla lydelsen; den här tabellen gäller). Teckenantalen ovan är från före ändringen och skiljer sig med några tecken. Smaksakerna är inte införda, bland dem att korta 040/35 till "Nie chcesz gasić świeczek?" (Vill du inte släcka ljusen?) eftersom "świątecznych świeczek" är svårt att säga. Ingen polsktalande har läst raderna.
+
+| Rad | Förut | Nu | Nu betyder | Varför |
+|---|---|---|---|---|
+| 041/16 | Najpierw uszka. Topi się, topi… i nie ma! | Najpierw uszka. Śnieg się topi, topi… i po śniegu! | Först öronen. Snön smälter, smälter … och snön är borta! | utan "snön" kunde det låta som att öronen smälter |
+| 041/17 | Teraz nosek. Topi się, topi… i nie ma! | Teraz nosek. Śnieg się topi, topi… i po śniegu! | Nu nosen. Snön smälter, smälter … och snön är borta! | raden sa ordagrant att nosen smälter och försvinner |
+| 041/21 | Topi się, topi… i nie ma! | Śnieg się topi, topi… i po śniegu! | Snön smälter, smälter … och snön är borta! | samma lydelse som rad 16 och 17 |
+| 042/43, 44 | Myju, myju… czysta! | Myju, myju… czysta łapka! | Tvätta, tvätta … ren tass! | "ren" saknade ett ord att syfta på (två rader, 43 och 44) |
+| 043/30, 31, 35 | Otrzepujemy, otrzepujemy… dziób! | Otrzepujemy śnieg… dziób, dziób! | Vi skakar av snön … pick, pick! | för långt, och ett ensamt "dziób" hörs som "näbb!" (tre rader, 30, 31, 35) |
+| 047/47 | Pszszsz… i na dół! Idziemy do drzwi. | Pszsz… i wysiadamy! Idziemy do drzwi. | Pschh … och vi går av! Vi går till dörren. | "na dół" är nedför en trappa, inte av en buss |
+| 050/19 | Sypiemy… klep, klep… i hop! | Sypiemy… klep, klep… odwracamy… hop! | Vi häller … klapp, klapp … vi vänder … hopp! | vändningen nämndes aldrig |

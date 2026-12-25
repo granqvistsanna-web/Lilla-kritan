@@ -105,6 +105,8 @@ Gömpalmen är kvar som gömställe: replikerna säger *”Bakom palmen!”*, s�
 
 ## Omgång 4: dalen (24/12)
 
+**Förhandsvisningen är [dinon-gommer-sig-dalen.mp4](dinon-gommer-sig-dalen.mp4)** (natten till 25/12, 960 × 540, 3:54). Bilden är ny, ljudet är kopierat rakt av från `dinon-gommer-sig-snabb.mp4`, som ligger kvar orörd. Alla val nedan är Claudes, inte sett av Sanna än.
+
 Med `&dal` i adressen står avsnittet i **Skogsbrynet** i den långa dalen (`../platser/README-dalen.md`). Utan `&dal` är filmen som förut. Palmens fot står vid −2,5 m, precis där skogsväggen tar slut: palmen och det höga gräset har skogen bakom sig, kritans tre buskar står på den öppna ängen.
 
 **Utbytt:** dungen, de lösa grupperna, tuvorna, himlen och horisonten är dalens. Gömpalmen, de tre buskarna och de sex lösa löven är omritade i skogens stil.
@@ -114,8 +116,10 @@ Med `&dal` i adressen står avsnittet i **Skogsbrynet** i den långa dalen (`../
 
 - **Gömpalmen** var tegelröd mot skogens ljusa stammar. Den nya har samma form: stammens kanter ligger 1–3 px från den gamlas i en bild som är 1 452 px hög, så gömposerna stämmer. Inga frukter, eftersom klasarna klipptes av bildens överkant. Stammen är något mörkad, mot skogen och den gula dinon.
 - **Buskarna och löven** såg blanka och mjuka ut mot skogens tunna, mörka linje. De nya täcker de gamla till 99,6–99,9 %, så `kontur1–3.json` och bladens nerver används som de är.
-- **Skogen flyttas i sidled mellan klippen** (`SKOG_DZ`), så att ingen stam står rakt bakom ett huvud. Den står still inom varje bild. Grundläget är −0,9 m. Undantagen: 1.1 −1,8, 4.1 −1,5, 5.1 −0,4, 5.2 −1,3, 5.3 +0,1, 6.1 +1,1, 8.1 −0,4, 9.1 −1, 9.2 +0,4, 10.1 +0,4, 11.1 −1, 13.2 −1,3, 14.1 −1,3, 24.1 −0,7 och 28.1 −0,7.
-- **Horisontens palmer** ligger 7 m längre åt vänster (`bandZ` 41), så att de går fria från rosa dinons huvud bakom buskarna.
+- **Ljusare skuggor och tunnare linje** (natten till 25/12, inte sett av Sanna än): i närbilderna 23.1 och 24.4 var busken mörkare än i helbilderna. `lyft` i `frilagg-dal.py` blandar in 60 % av den gamla bilden där den nya är mörkare, och `tona` tar bort den svarta linjen på palmens stam och ljusgrå prickar i kanterna. Bilderna före det ligger i `bilder/original/forra/`.
+- **Skogen flyttas i sidled mellan klippen** (`SKOG_DZ`), så att ingen stam står rakt bakom ett huvud. Den står still inom varje bild. Grundläget är −0,9 m. Undantagen: 1.1 −1,8, 4.1 −1,5, 5.1 −0,4, 5.2 −0,6, 5.3 +0,1, 6.1 −0,2, 8.1 −0,4, 9.1 −2,6, 9.2 −2,4, 10.1 +0,25, 11.1 −1, 13.2 −1,3, 14.1 −1,3, 24.1 −0,7 och 28.1 −2 (de fem 6.1, 9.1, 9.2, 10.1 och 28.1 ändrade i omgång 5).
+- **Horisontens palmer** ligger 7 m längre åt vänster (`bandZ` 41), så att de går fria från rosa dinons huvud bakom buskarna. I 15.1 (1:30) och 33.1 (3:25) flyttas de 6 m till (`BAND_DZ`), annars stack en palm upp ur huvudet som en tofs (inte sett av Sanna än).
+- **Lövet på nosen** (14.1, 1:24) täcker nu ögat och näsborren bakom det. De ritades ovanpå lövet, och gör det fortfarande utan `&dal` (inte sett av Sanna än).
 - **Gömt:** fruktpalmen, dalens seglande löv (de såg ut som buskarnas), en rosa blomma vid rosa dinons fötter, och tuvor och blommor vid höga gräset och framför jättebusken.
 - **Titeln** har två moln i stället för fyra. De två nedre hamnade framför trädkronorna.
 - **Buskarnas tuvor** växer nu upp när busken landar. Utan `&dal` står de som en rad i gräset redan innan busken är ritad (syns i 22.1, 2:12).
@@ -126,19 +130,87 @@ Google Flow, Nano Banana 2.1, 0 krediter, två varianter av varje (löven en), i
 
 ### Kommandon
 
+Från repots rot:
+
 ```bash
-python3 bilder/frilagg-dal.py
-FRAGA='&dal' bash ../../../verktyg/rendera-plats.sh node strip.mjs dal-prov 6.83,45,95.65,150,217.36
+S=produktion/da2/dinon-gommer-sig
+python3 $S/bilder/frilagg-dal.py
+LK_KODA=1 LK_FPS=30 bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs $S --snabb --fraga 'rost&dal' --ut "$PWD/$S/bild-dal.mp4"
+bash verktyg/rendera-plats.sh ffmpeg -y -i $S/bild-dal.mp4 -i $S/dinon-gommer-sig-snabb.mp4 -i produktion/youtube/prenumerera/prenumerera.mp4 -filter_complex "[0:v]fps=30,format=yuv420p,setsar=1[v0];[2:v]scale=960:540,fps=30,format=yuv420p,setsar=1[v1];[v0][v1]concat=n=2:v=1:a=0[v]" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 20 -c:a copy -movflags +faststart $S/dinon-gommer-sig-dalen.mp4
+node produktion/three-rum/render.mjs $S 28.9 143.2 158.5 207.3 --fraga 'rost&dal'
 ```
 
-Från avsnittets mapp. Det första friläggar bilderna och passar in dem i de gamlas mått, det andra tar stillbilder till `st/`.
+Det första friläggar bilderna och passar in dem i de gamlas mått. Det andra renderar bilden utan ljud (ca 2 min när en plats är ledig), det tredje lägger på det gamla ljudet och prenumerera-kortet. Det sista tar stillbilder i 1920 × 1080 till `stills/`; de granskade ligger i `st/dal-1080/`. `rendera-snabb.sh` gör fortfarande filmen utan `&dal`.
 
 ### Kontroller
 
-- **Utan `&dal`:** fem bilder med gammal och ny kod (0:06.8, 0:45, 1:35.7, 2:30, 3:37.4) är lika. I en av körningarna skilde inga pixlar. Annars rör sig tuvornas vind lite olika från körning till körning, även med den gamla koden mot sig själv.
-- **Med `&dal`:** alla 49 kameror bredvid dagens film (`st/dal-fore-efter-1.jpg` till `-3.jpg`), fem bilder bredvid Dinoland 1 (`st/dal-bredvid-dinoland-1.jpg`), kritan ritar de tre buskarna (`st/dal-ritar.jpg`) och hela filmen i en bild varannan sekund.
+- **Längd och ljud:** 7 030 bildrutor i båda filmerna, och ljudspåren är bit för bit lika.
+- **`qa-film.sh`:** alla rader tomma, −14,8 LUFS. Svart bara vid toningen till prenumerera-kortet och i slutet, som förut.
+- **Rörelsen:** hela filmen i 6 bilder per sekund, och sista och första rutan vid varje klipp. Inget går genom stammen, gräset eller buskarna, skogen står still inom varje bild, och kritans konturer stämmer med de nya buskarna. Genomgången gjordes på den första renderingen. Den slutliga jämfördes sedan med den två gånger per sekund och skiljer sig bara i de utsnitt som ändrades, och de är sedda igen.
+- **1920 × 1080:** sju bilder i `st/dal-1080/`. Skogen är skarp i närbilderna och linjen på buskarna lagom.
+- **Utan `&dal`:** sju bilder skiljer lika lite från dagens film överallt (2–3 av 255, komprimeringen), även där koden ändrats.
+- **Alla 49 kameror** bredvid dagens film (`st/dal-fore-efter-1.jpg` till `-3.jpg`), fem bilder bredvid Dinoland 1 (`st/dal-bredvid-dinoland-1.jpg`) och kritan ritar de tre buskarna (`st/dal-ritar.jpg`). De två sista är från före den ljusare busken.
 
-**Inte kontrollerat:** ingen film är renderad, så inget är sett i rörelse. Bilderna är 960 × 540, inte 1920 × 1080. I de närmaste bilderna på buskarna (23.1, 24.4, 33.1) blir den mörka linjen tjock.
+**Inte kontrollerat:** filmen är sedd som täta stillbilder, inte uppspelad med ljud. Hela filmen är inte renderad i 1920 × 1080.
+
+**Hör till de delade bilderna i `../platser/`, inte ändrat här:** små vita prickar mellan ormbunksbladen under den lilla lutande palmen (2:25, 0:47) och en brun jordfläck längst till vänster i skogen.
+
+## Omgång 5: oberoende granskning (natten till 25/12)
+
+En ny Opus-agent som inte hade byggt filmen granskade `dinon-gommer-sig-dalen.mp4` mot manuset och Dinoland-reglerna och hittade 29 saker. **15 är rättade, 2 delvis rättade, 10 inte rättade och 2 är inga fel.** Inga repliker, tider, ljud eller händelser är ändrade, ingen kamera är flyttad och introt är orört. Alla val är Claudes, **inte sett av Sanna än**. Filmen före rättningarna ligger kvar som `dinon-gommer-sig-dalen-forra.mp4` tills den nya är sedd.
+
+| # | Tid | Fynd | Rättat? |
+|---|---|---|---|
+| 1 | 2:39 | ”svansen” sägs över en närbild av ansiktet, reaktionen kommer sent och huvudet ser konstigt ut | **Delvis.** Hon vickar på en gång, ser in i bilden i stället för uppåt och ler från början. Att svansen inte syns när den nämns kräver ett flyttat klipp, alltså nya tider |
+| 2 | 1:59 | ”Ögonen sticker upp”, men hela huvudet syns | **Rättat.** Bara ögonen och pannan är ovanför bladen |
+| 3 | 2:51 | Nosarna går in i varandra | **Rättat.** Större avstånd och en lugnare nick |
+| 4 | 2:15, 3:29 | De tre buskarna står tätare när de räknas än i de andra bilderna | **Inte.** Med flit (`TATT`): annars får alla tre inte plats i bilden |
+| 5 | 1:24, 1:30 | Rosa dinons huvud är bakom busken, fritt i närbilden och bakom busken igen. Lilla dinon har bytt sida utan att man sett det | **Inte.** Kräver nya poser och en gång i bild, alltså ny tid |
+| 6 | 1:11 | Rosa dinon står till höger om busken och i nästa bild till vänster | **Inte.** Samma skäl |
+| 7 | 0:34 | Lilla dinons mun försvinner när nosarna möts | **Rättat.** Hon står lite längre bort, och munnen syns hela tiden |
+| 8 | 3:26 | Trollsländans slutna ögon är bara blå bulor | **Rättat.** En mörk båge på varje ögonlock (`FRANS`) |
+| 9 | 1:37, 2:05 | Huvudena tippar upp mot kritan, och munnen ser ut som ett extra öga | **Rättat.** Mindre nick, och munnarna är stängda i 2:05. I 1:37 är munnen mindre |
+| 10 | 0:32, 0:49, 0:51, 0:55, 2:58 | En stam rakt bakom ett huvud | **Rättat.** Skogen är flyttad i de fem utsnitten. I 0:55–1:02 och 0:51 skymtar en stam nära huvudet när det rör sig |
+| 11 | 1:41–2:15 | Horisonten och vattnet går som streck genom huvudena | **Delvis.** Vattnet är flyttat ur bild i 1:41 och 2:09, och i 3:15 där det också syntes (`VATTEN_DZ`). Horisonten går inte att rätta utan att flytta kameran |
+| 12 | 3:16 | Lilla dinons svans är borta efter klippet | **Rättat.** Hon drar in den före klippet |
+| 13 | 3:20, 3:41 | Lövet på lilla dinons huvud ramlar av men sitter där igen i slutbilden | **Rättat.** Hon har ett löv på huvudet redan när hon tittar fram bakom stora busken (3:37) |
+| 14 | 1:51 | ”Men halsen är lång!” men nästan ingen hals syns | **Rättat.** Hon är 10 cm högre, resten av kroppen är fortfarande gömd |
+| 15 | 3:29 | Man ser aldrig dinorna gömma sig (osäkert) | **Inte.** Det är skämtet: trollsländan blundar och man hör stegen |
+| 16 | 0:16 | Rosa dinons huvud rycker när blicken byter sida | **Rättat.** Blicken går i en båge framför henne |
+| 17 | 2:18 | Trollsländan sjunker in i busken när den landar | **Rättat.** Den följer med när busken sviktar |
+| 18 | 1:46 | ”Två buskar!” men den första är avklippt | **Rättat.** Den står 0,85 m längre in, bara i den bilden |
+| 19 | 0:47 | Grästuvor framför lilla dinons fötter | **Rättat.** De är gömda i den scenen |
+| 20 | 2:17 | Skenet på buske 1 och 2 slocknar medan 3 är kvar | **Rättat.** Alla tre lyser lika länge och slocknar ihop |
+| 21 | närbilderna | Dinornas kontur är prickig och mörk, bladens är mjuk | **Inte.** Figurernas kontur är delad med de andra avsnitten |
+| 22 | 2:58 | Strecket på rosa dinons slutna öga är blekt (osäkert) | **Inte.** Delad figurkod |
+| 23 | 1:31 | Lilla dinons nos mot rosa dinons panna (osäkert) | **Inte.** Den tröstande knuffen: de nuddar, inget går igenom |
+| 24 | 3:23 | Trollsländan flyger över lilla dinons ansikte (osäkert) | **Inget fel.** Den flyger drygt en meter framför |
+| 25 | 0:49 | Lilla dinons nos ligger på svansspetsen (osäkert) | **Rättat.** Hon lutar sig mindre än hälften så långt och nuddar den bara |
+| 26 | 0:43 | ”Små kullar i gräset”, men knölarna sticker upp ur en stor buske (osäkert) | **Inget fel.** Det är det höga gräset |
+| 27 | 1:59, 2:04 | Två snarlika utsnitt efter varandra (osäkert) | **Inte.** Kräver en ny kamera |
+| 28 | flera | Buskarnas underkant är rak (osäkert) | **Inte.** Tuvorna täcker det mesta, resten kräver nya bilder |
+| 29 | 0:00 | Introt är inte ”Flygturen”: titeln ligger i himlen från start, bokstäver går in i palmbladen och det finns moln | **Inte.** Introt skulle inte röras i natt |
+
+**Rättningarna ligger i `film.js` utan villkor**, så filmen utan `&dal` får också de flesta av dem om den renderas om. `dinon-gommer-sig-snabb.mp4` är inte ändrad.
+
+**Förslag som väntar på Sanna:** flytta klippet vid 2:39 en dryg sekund, så att svansen syns när Malin säger det.
+
+### Så sattes den ihop
+
+Nio bitar (0:14–0:20, 0:32–0:37, 0:47–1:03, 1:30–2:08, 2:08–2:20, 2:39–2:44, 2:48–3:03, 3:07–3:20 och 3:25–3:42) renderades om med `--fran`/`--till` och sattes in i `bild-dal.mp4` på samma bildrutor. Kommandona i omgång 4 gör samma film i ett svep.
+
+### Kontroller efter rättningarna
+
+- **Längd och ljud:** 7 030 bildrutor som förut, och ljudspåret är bit för bit lika.
+- **Utanför bitarna:** alla 3 352 rutor jämförda med den förra filmen, bara komprimeringen skiljer (lägst 43 dB PSNR).
+- **De ändrade bitarna** är sedda i 6 bilder per sekund. Inget nytt går genom något.
+- **`qa-film.sh`:** alla rader tomma, −14,8 LUFS. Svart bara vid toningen till prenumerera-kortet och i slutet.
+
+**Inte kontrollerat:** filmen är inte uppspelad med ljud, och den är inte renderad i 1920 × 1080.
+
+### YouTube-text och miniatyr
+
+Utkast, inte sett av Sanna än, inget är uppladdat: [youtube.md](youtube.md) och [thumbnail/miniatyr-dinoland.png](thumbnail/miniatyr-dinoland.png) (i mobilstorlek bredvid Dinoland 1: [thumbnail/prov-mobil.png](thumbnail/prov-mobil.png)). `node thumbnail/render.mjs` gör miniatyren med den delade mallen utan att ändra den. Raden `RAD` i filen ska in i `verktyg/miniatyr-dinoland.html` när Sanna har sagt ja. Bilden är gjord i Google Flow för 0 krediter, källorna ligger i `thumbnail/flow/`.
 
 ## Att putsa härnäst
 

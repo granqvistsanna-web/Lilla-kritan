@@ -10,11 +10,11 @@ Idé: Sanna 2026-12-24 (*"plan learning time clock recept"*, *"Write both"*). Ra
 |---|---|---|
 | 1 · Manus | första versionen (i pop-up-boken) ✅ godkänd av Sanna 2026-12-24 (*"Approve the script"*). Samma dag: *"lets use the same style as älgen gör saker, plain bg"*. **Omskrivet för papperet 2026-12-24 och ✅ godkänt av Sanna samma dag (*"Approve the script"*).** Förslagen under *Öppet* gäller tills Sanna säger annat. Klockslagen, handlingarna och nästan alla repliker är desamma, se *Ändrat från bokversionen* | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | alla saker på remsan har urklipp. **Klockan: Sanna valde A, röda köksklockan, 2026-12-24** (*"A, the red one"*), av tre skisser (B blå med tunn ram och C väckarklocka med ben valdes bort). Urklippet med tom tavla är gjort ur 022:s klocka (prickarna bortmålade) och konturen åt kritan är spårad. Siffrorna, plattan bakom siffran och visarna är kod. Klockan ritas med visaren på **fem**, så att de två visarna syns som två. Inget korn på klockan. Urklippet, teckningen och de fem klockbilderna väntar på Sanna under *Att granska* (`114-klocka`). Klockbilderna gjordes om 2026-12-24 kl. 23 med en färg per klockslag och den mindre plattan, som i `fframes/` | `assets/rekvisita/klocka-rod/cut/klocka-rod-tom.png` och `-kontur.json`, [`grind2/klocka-ritning.png`](grind2/klocka-ritning.png), [`grind2/klockbilden-A.png`](grind2/klockbilden-A.png), `grind2/klockbild-*.png`, `grind2/klockor.html` (`?ark=timmar&v=A`, `?ark=ritning`, `?ark=en&v=A&h=10`), `grind2/klocka-ritning.js` |
-| 3 · Röst | 48 repliker, Malin, Eleven v4, hela tagningar. **Kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24 om 112: *"we cant record until 28 dec"*) | [`rost.txt`](rost.txt) |
-| 4 · Ljud | förslag i kolumnen *Ljud*, allt ur banken. Dinget väljs bland `ding`, `pling` och `godnatt-pling`. Ingen har lyssnat för den här filmen | – |
+| 3 · Röst | 48 repliker, Malin, Eleven v4, hela tagningar. **Kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24 om 112: *"we cant record until 28 dec"*). Natten 2026-12-25, inte sett av Sanna: raderna `02-kaninen-sover`, `47-god-natt-kaninen` och `54-hej-da` har taggen `[warm]` i stället för `[quietly]` (viskande taggar används inte, och hej då-raden ska vara varm). Vill Sanna ha tillbaka den gamla taggen är det de tre raderna | [`rost.txt`](rost.txt) |
+| 4 · Ljud | förslag i kolumnen *Ljud*, allt ur banken. Dinget väljs bland `ding`, `pling` och `godnatt-pling`. Ingen har lyssnat för den här filmen. Natten 2026-12-25: alla ljud är mätta (inte avlyssnade) och fyra tysta filer är utbytta, se `ljud.md`. Bara `borsta` kräver en rad i beskrivningen (CC BY 4.0) | [`ljud.md`](ljud.md) |
 | Rörelserna (före 5) | **riggprov klart 2026-12-24, väntar på Sanna** under *Att granska* (`114-rorelser`): klockbilden med alla fem glidningarna, vaknar, bygger tornet, äter moroten, borstar (112) och somnar, med ljudeffekter, utan röst. **En färg per klockslag** (Sanna 2026-12-24: *"lets add a color to each time"*) | *Rörelserna (riggprov)* nedan |
 | 5 · Animatik | – (väntar på rösten) | – |
-| 6 · Scenen | i fframes. Craten `klocka114` finns med rörelserna och klockbilden; kritan, vandringarna, märkena och dagsarket återstår | `fframes/` |
+| 6 · Scenen | i fframes. Hela filmen som förhandsvisning utan röst, väntar på Sanna. Rösten återstår (se *Scenen* nedan) | `fframes/` |
 
 ## Kort
 
@@ -176,6 +176,70 @@ Valt under bygget:
 - **Ljuden:** dinget är `ding-4`, tickandet `tick-1` på 0,3, ett tick per siffra. `godnatt-pling-1` är trasigt i banken (ett klick och sedan tystnad), och det är också `lagga-sig-1`, `smasteg-1`, `smasteg-2` och `gaspning-1`. De används inte i provet.
 
 Kör: `cargo test --release`, `klocka114 render -o …`, `LAGE=marke` för märkena (ruta 0–4). Byggen och renderingar genom `verktyg/rendera-plats.sh`.
+
+## Scenen (grind 6, förhandsvisning utan röst)
+
+Hela filmen är byggd i fframes, alla 54 rader, med effekter och musik men **utan Malins röst**. Replikerna står som en liten text längst ner medan de skulle sägas.
+
+- **Film:** `film/114-forhandsvisning-utan-rost.mp4` (4:05, 245,5 s), kontaktark `film/114-forhandsvisning-utan-rost-ark.png`.
+- **Kod:** `fframes/src/film.rs` (raderna, tiderna, kameran, kaninen mellan klippen), `video.rs` (bilden, kritan, märkena, ljudet), `rorelser.rs` (rörelserna från riggprovet).
+- **Rendera:** i `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../film/114-forhandsvisning-utan-rost.mp4`. Rendera med `OnePipeline` (står i `main.rs`), annars blir enstaka rutor fel. `TEXT=0` tar bort textremsan. `LAGE=prov` ger riggprovet, `LAGE=marke` de fem bilderna till märkena (`frame 0,1,2,3,4`, beskurna till 1080 × 1080 i `fframes/media/marke-*.png`).
+- **När rösten är inspelad:** lägg Malins filer i `assets/ljud/roster/kaninens-dag/<id>.m4a` (id som i `rost.txt`). Filmen mäter dem själv när den startar: raderna, bilden, ljuden och märkena räknas om, rösten läggs på och textremsan slås av. Ingen kod ändras. Hela dagen står steg för steg i [`inspelning.md`](inspelning.md), och sista steget är `satt-ihop.sh` (scenen + prenumerera-kortet, ett kommando).
+- **Tiderna:** `cargo test --release -- --nocapture tider` (i `fframes/`, genom `rendera-plats.sh`) skriver när varje replik börjar och slutar, filmens längd, om musiken räcker och kapitlen till YouTube.
+- **Längden:** raderna med repliker är uppskattade (0,35 s + 0,075 s per tecken). Filmen blev längre än manusets 3:30, för rörelserna ur riggprovet går i sin egen fart. Musiken räcker till 4:12.
+
+**Val som är gjorda, inte sett av Sanna:**
+
+1. Alla fem punkterna under *Öppet*: förslaget är taget (solen och månen, sju igen, borsta tänderna, rad 40 är kvar, kaninen).
+2. När kameran är uppe vid klockan byts platsen på papperet: kaninen är ensam när kameran kommer ner. Bordet och handfatet glider in från höger medan den går åt höger. Klossarna glider in från vänster, bakom kaninen, så att den aldrig går genom dem.
+3. Märkena sitter bredvid öronen i ett övre hörn, det finns inte plats rakt ovanför. Plattorna har klockans färger, ljusare. Märket för *äter* har bara pallen, inte bordet.
+4. Kritan stannar i bild tills kaninen har vinkat och tackat (rad 29). Den vinkar med vänster tass, moroten ligger kvar på höger. Medan kritan ritar moroten hänger höger arm ner, så att den inte ligger under teckningen (i riggprovet låg den där).
+5. Rad 34 börjar med en liten gäspning. Rad 41 är en ny rörelse: kaninen sträcker på sig och gäspar, ensam på papperet.
+6. Ljud: `ding-4` svagare (0,3) i stället för `godnatt-pling`, `prassel-tyg-1` för `lagga-sig`, `tass-1` till `-6` för stegen. Resten som i `ljud.md`. Ingen har lyssnat.
+7. Ett ljud till efter *"En morot!"* (kaninen blir glad), som i riggprovet.
+8. Gissningspausen vid handfatet (rad 34) står stilla när tassen har tagit tandborsten i muggen (klippets sekund 0,95). Först stod den vid 1,35, och då låg tassen och borsten över kaninens öga i nästan fem sekunder. Ändrat efter granskningen 2026-12-25.
+9. Utkast till YouTube-texten ligger i [`youtube.md`](youtube.md). Kapitlen sätts ur den färdiga filmen med röst.
+
+**Granskat 2026-12-25 (Claude, hela filmen i 2 bilder per sekund och rörelserna i 6):** inget går genom något, klossarna, moroten, tandborsten och täcket ligger på tassarna, och hoppen upp på pallen och sängen går över kanten. Lämnat som det är: i närbilden av tornet har kaninen redan den röda klossen i famnen när bilden klipper in, bakom handfatet syns bara kanten av en fot (som i 112), och textremsan ligger över fötterna i närbilderna (den försvinner med rösten).
+
+**Oberoende granskning 2026-12-25 (ny Opus-subagent, 6 bilder per sekund runt varje rörelse):** 14 fynd. Tolv är rättade i koden och filmen är renderad om, ett är lämnat och ett behövde ingen ändring.
+
+| Rad | Fynd | Nu |
+|---|---|---|
+| 15 | Tassen var halvt genomskinlig över den blå klossen | Rättat: främre armen byter inte lager längre, roten tonas in över pälsen |
+| 10, 15, 16, 23, 24, 28, 44 | Fyrkantigt avskurna armrötter och dubbla armar när armen bytte lager | Rättat med samma ändring. En tunn ljus strimma syns i 1–2 bildrutor när en arm passerar kroppskanten |
+| 44 | Täcket gick upp av sig självt | Rättat: nedre tassen tar kanten först och drar, den övre följer. Prasslet flyttat 0,3 s senare |
+| 35–37 | Tassen såg ut som ett handtag på muggen | Rättat: muggen ligger framför bara medan borsten står i den |
+| 25–27 | Höger arm hängde lös | Rättat: tassen vilar på magen |
+| 15–16 | Främre foten under golvlinjen när kaninen lutar sig | Rättat: mer böj, mindre lutning |
+| 37 | Kranen rann efter att skummet var borta | Rättat: vattnet rinner från strax innan skummet försvinner tills munnen är ren, kranljudet börjar 0,4 s före raden och är 1,6 s |
+| 18, 19, 37 | Dubbla blinkningar när uttrycket byts | Rättat: ingen blinkning inom 0,55 s från bytet |
+| 23 | Ansiktet stämde inte med *"Oj! Det kurrar i magen."* | Rättat: förvånad tills 1 s in i raden |
+| 18 | Den gröna trekanten snuddade vid tornet | Rättat: 15 px längre ut och 15 px högre |
+| 16 | Klossen svävade fem bildrutor utan tass | Rättat: höger tass går lägre under klossen |
+| 30 | Tassen hoppade vid klippet | Rättat: höger tass alltid bakom moroten, vänster framför |
+| 34–37 | Fötterna nästan gömda bakom handfatet | **Lämnat.** Det kräver att kaninen flyttas ca 77 px, och då ändras hela handfatsscenen. Vänster tår syns bredvid pallen |
+| 40 | Plattorna mot replikens början | Ingen ändring: plattan vid sju pulserar 0,4 s före texten |
+
+Inte rört: när kaninen går (rad 24 och 43) ligger riggens egen svängande arm på kroppen med hel vit kant. Ingen har lyssnat på de tre ändrade ljudtiderna.
+
+**Andra granskningen samma natt (ny Opus-subagent, den omrenderade filmen):** den första rättningen av armroten höll inte. Roten tonades där den råkade hamna, så muggen syntes genom armen under hela tandborstningen, och kroppens vita kant lyste igenom i 3–4 bildrutor på ett tiotal ställen. Tre dubbla blinkningar fanns kvar (2:00, 2:15, 3:09). Rättat i en andra omgång:
+
+- **Armroten** väljs nu ur måtten i varje bildruta (kroppen, magen, klossarna, muggen, handfatet): toningen ligger bara över slät päls, och finns ingen sådan päls går armen bakom kroppen. Testet `rotterna` går igenom varje bildruta i filmen och faller om toningen hamnar fel. Muggen står 14 px längre åt höger (bara i 114) och armen ligger alltid framför muggen och borsten.
+- **Blinkningarna:** en blinkning stryks om uttrycket byts inom 0,55 s eller om en annan blinkning kom inom 0,6 s. Det glada ansiktet hålls kvar efter gäspningen (3:09).
+- De fem märkena (`fframes/media/marke-*.png`) är gjorda om ur den nya koden.
+
+Granskaren gick igenom sina 14 fynd en gång till i den nya filmen: inget måste rättas längre. Kvar som småsaker: armarna syns inte i en enda bildruta på fem ställen när de går från sidan till framför kroppen (0:39, 1:25, 1:38, 1:41, 3:23), täcket glider av själv när kaninen vaknar (0:38), armen byter lager i en bildruta när kaninen börjar och slutar gå (ligger i den delade riggen `produktion/fframes-bok`, inte rörd), och ögonen är halvt genomskinliga i 2–3 bildrutor när gäspningen börjar (2:27).
+
+**Val i natt, inte sett av Sanna:**
+
+10. Rösten läses ur filerna, ingen kod ändras på inspelningsdagen. Röstens styrka är 2,5 (som 109, för filer med topp på −3 dBFS).
+11. Slutet är bara prenumerera-kortet (Sanna 22/12: outrot är kortet), inget långt intro. Scenens sista halva sekund tonas till svart före kortet. Det är `satt-ihop.sh`, provkört på förhandsvisningen utan röst.
+12. Inspelningen är fyra hela tagningar, 1 446 tecken, se [`inspelning.md`](inspelning.md). **Krediterna för 114 står inte i budgeten för 28 december** och behöver Sannas ja.
+13. Två miniatyrförslag i `miniatyr/` (A *Kaninens dag* med klockan på sju, B *Klockan tio* med tornet), under *Att granska* som `114-miniatyr`. Bakgrunderna är ljust gula och gröna i stället för pappersvitt, och A visar kaninen och klockan ihop, vilket de aldrig är i filmen.
+14. Rörelseändringarna i tabellen ovan.
+
+**Inte med i förhandsvisningen:** Malins röst och prenumerera-kortet. De läggs på när rösten är inspelad.
 
 ## Att tänka på i bygget
 

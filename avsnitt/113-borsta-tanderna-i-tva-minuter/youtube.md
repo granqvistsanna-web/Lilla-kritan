@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 113 Borsta tänderna i två minuter
 
-**Utkast 2026-12-24, inte sett av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: slutfilmen finns inte än (förhandsvisning: `film/113-forhandsvisning.mp4`, halv upplösning, utan prenumerera-kort och outro). Miniatyr: `thumbnail/miniatyr-strimma.png` (utkast, två alternativ).
+**Utkast 2026-12-24, inte sett av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: slutfilmen finns inte än (förhandsvisning: `film/113-forhandsvisning-hel.mp4`, halv upplösning, 2:53 med prenumerera-kortet). Miniatyr: `thumbnail/miniatyr-strimma.png` (utkast, två alternativ).
 
 En sång att borsta till, med Sannas egen sång (`sang.m4a`), utan berättare. Djuren borstar utan uppehåll i två minuter, 0:17,5–2:17,2.
 

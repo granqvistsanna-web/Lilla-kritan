@@ -2,7 +2,7 @@
 //! ljudlistan. Tiderna kommer ur rader.json, och väggarnas platser räknas ur hur långt älgen hinner gå, så att nästa färg alltid tittar
 //! fram i ordningsfrågans paus och älgen alltid står framför namnet när raden kräver det: byts rösten räknas allt om.
 //!
-//! Älgen är speglad (SPEG) utom i sandlådan och på söndagens kudde, så att hennes sakhand (hand 0) är på högersidan, dit hon går.
+//! Älgen är speglad (SPEG) utom i sandlådan, så att hennes sakhand (hand 0) är på högersidan, dit hon går.
 //! Bytet sker i ett klipp inne i dagen. Rörelserna räknas i riggens ruta, där åt höger i världen då är minus x.
 use crate::rader::{self, RADER, T, rad, rad_vid};
 use kritan::ella::{self, Del, Pose, Sak};
@@ -17,6 +17,7 @@ pub const VTOPP: f64 = -330.;          // väggens överkant (syns först när k
 pub const PLATTA: f64 = 0.75;          // älgens skala i världen
 const FART: f64 = 400.;                // px/s, ett steg är 160 px
 const STEG: f64 = 160.;
+const LAGG: f64 = 4.3;                 // s in i rad 40: klippet, hon kliver upp på kudden
 const ANK: f64 = 4.5;                  // s in i dagens namnrad: älgen stannar framför namnet
 /// dagens (namn, väggfärg, namnrad)
 pub const DAGAR: [(&str, &str, &str); 7] = [("Måndag", "#F2B53A", "03"), ("Tisdag", "#F07A5F", "08"), ("Onsdag", "#5DB85C", "13"), ("Torsdag", "#2A8C7A", "22"), ("Fredag", "#3F6EA6", "27"), ("Lördag", "#8A6BBE", "32"), ("Söndag", "#D9534A", "39")];
@@ -40,19 +41,19 @@ pub static V: LazyLock<Varld> = LazyLock::new(|| {
     inne(&mut x, T("04") + 0.2, T("04") + 1.6, 330.); let sack = x;
     let (a, b) = (T("04") + 3.9, T("06") + 1.5); inne(&mut x, a, b, 330. * (b - a - 0.5)); let krok = x;
     till(&mut x, 1, T("07") + 0.3, FART);
-    inne(&mut x, T("09") + 0.3, T("09") + 2.5, 640.); let mala = x;
+    inne(&mut x, T("09") + 0.3, T("09") + 2.5, 840.); let mala = x;
     till(&mut x, 2, T("12") + 2.2, FART);
     inne(&mut x, T("14") + 0.4, T("14") + 3.2, 920.); let sand = x + 1040.;
     x = sand + 1040.;                                   // klipp i rad 20: älgen står på andra sidan lådan
     till(&mut x, 3, T("21") + 0.2, FART);
-    inne(&mut x, T("23") + 0.3, T("23") + 2.5, 640.); let pall = x;
+    inne(&mut x, T("23") + 0.3, T("23") + 2.5, 740.); let pall = x;
     till(&mut x, 4, T("26") + 0.2, FART);
-    inne(&mut x, T("28") + 0.3, T("28") + 2.5, 640.); let filt = x;
+    inne(&mut x, T("28") + 0.3, T("28") + 2.5, 740.); let filt = x;
     till(&mut x, 5, T("31") + 1.9, FART);
-    inne(&mut x, T("33") + 0.3, T("33") + 2.3, 620.); let bad = x + 640.;
+    inne(&mut x, T("33") + 0.3, T("33") + 2.3, 670.); let bad = x + 640.;
     x = bad + 640.;
     till(&mut x, 6, T("38") + 0.2, 350.);
-    inne(&mut x, T("40") + 0.3, T("40") + 3.4, 1040.); let kudde = x;
+    inne(&mut x, T("40") + 0.3, T("40") + LAGG - 0.1, 1370.); let kudde = x;
     ben.extend(ga2); ben.sort_by(|a, b| a.t0.total_cmp(&b.t0));
     Varld { vagg, ben, sack, krok, mala, pall, filt, sand, bad, kudde }
 });
@@ -66,8 +67,8 @@ pub fn plats(x: f64, y: f64, speg: bool) -> String { format!("translate({x:.2} {
 pub const SACK_GOLV: [f64; 3] = [118., 683., 0.];        // ryggsäckens handtag när den står på golvet, lite bakom älgen
 pub const KNOPP: [f64; 2] = [300., 575.];                // knoppen, världens px från älgen (x) och i höjd (y)
 pub const PENSEL_GOLV: [f64; 3] = [-3., 838., -180.];   // penselns spets när den ligger
-pub const PANNKAKA: [f64; 3] = [146., 502., 0.];          // den rullade pannkakan på tallriken
-pub const HJARTA: [f64; 2] = [405., 470.];               // hjärtats mitt, från älgen
+pub const PANNKAKA: [f64; 3] = [146., 520., 0.];          // den rullade pannkakan på tallriken
+pub const HJARTA: [f64; 2] = [360., 470.];               // hjärtats mitt, från älgen
 pub const LADX: f64 = -10.; pub const SANDY: f64 = 736.; // sandlådan som i 109
 pub const TS: f64 = 0.74; pub const KANT: f64 = MARK - (660. - 240.) * TS;   // badkaret: skalan och kantens höjd
 const IKAR: f64 = MARK - 62.;                            // älgens klövar i karet
@@ -128,17 +129,27 @@ fn hander(l: &mut Lage, mal: [[f64; 2]; 2], k: [f64; 2]) {
     let i = if l.speg { [0, 1] } else { [1, 0] };
     for j in 0..2 { l.fp.1.mal[i[j]] = rig(mal[j], l.x, l.y, l.speg); l.fp.1.rack[i[j]] = k[j]; }
 }
-/// hoppet över badkarets kant: hukar, lugn båge, landar mjukt. q = hur långt (0–1)
-fn hopp(s: f64, t0: f64, d: f64, a: [f64; 2], b: [f64; 2], h: f64, p: &mut Pose) -> [f64; 2] {
-    let q = kl(0., 1., (s - t0) / d);
-    let huk = stund(s, t0 - 0.35, t0 + 0.08, 0.2) + 0.9 * stund(s, t0 + d - 0.04, t0 + d + 0.36, 0.17);
-    let (luft, r) = ((PI * q).sin(), &mut p.bas);
-    r.strack += 0.03 * luft - 0.085 * huk; r.bred += 0.05 * huk; r.ben_y = r.ben_y.map(|v| v - 24. * luft); r.armar = r.armar.map(|v| v + 40. * luft); r.oron = r.oron.map(|o| o - 7. * (1. - 2. * q) * luft);
-    r.lyft -= 4. * h * q * (1. - q) / PLATTA;
-    [mix(a[0], b[0], mix(q, mjuk(q), 0.4)), mix(a[1], b[1], q)]
+/// i badkaret i två små skutt: upp på kanten, stannar där, ner i vattnet. u 0 = på golvet, 1 = i karet; sida −1 från vänster, 1 till höger
+/// (upp ur karet är samma väg baklänges). Ger platsen och hur mycket hon är i luften (0–1)
+const SKUTT: [f64; 2] = [0.42, 0.6];   // på kanten mellan de här
+fn kliv(u: f64, sida: f64, vatten: f64) -> ([f64; 2], f64) {
+    let (b, kant) = (V.bad, KANT - 8.);
+    if u < SKUTT[0] { let q = u / SKUTT[0]; return ([b + sida * mix(640., 290., q.powf(1.6)), mix(MARK, kant, q) - 600. * q * (1. - q)], (PI * q).sin()); }
+    let q = kl(0., 1., (u - SKUTT[1]) / (1. - SKUTT[1]));
+    ([b + sida * mix(290., 0., q), mix(kant, vatten, q * q) - 130. * q * (1. - q)], (PI * q).sin() * 0.7)
+}
+/// klivet som pose: hukar före, på kanten och när hon landar; armarna ut från sidorna. s från början, d = hela klivet, ut = baklänges
+fn kliver(s: f64, d: f64, ut: bool, vatten: f64, p: &mut Pose) -> [f64; 2] {
+    let u = kl(0., 1., s / d); let (xy, luft) = kliv(if ut { 1. - u } else { u }, if ut { 1. } else { -1. }, vatten);
+    let [a, b] = if ut { [1. - SKUTT[1], 1. - SKUTT[0]] } else { SKUTT };
+    let huk = stund(s, -0.35, 0.08, 0.2) + 0.8 * stund(s, a * d - 0.03, b * d + 0.05, 0.13) + 0.9 * stund(s, d - 0.04, d + 0.36, 0.17);
+    let r = &mut p.bas;
+    r.strack += 0.03 * luft - 0.085 * huk; r.bred += 0.05 * huk; r.boj += 4. * luft * -1.; r.ben_y = r.ben_y.map(|v| v - 22. * luft); r.oron = r.oron.map(|o| o + 6. * luft);
+    r.armar = r.armar.map(|v| v - 6. * luft);   // under 26 grader: längre ut göms armen bakom kroppen (GOM)
+    xy
 }
 pub const PLASK: [(&str, f64, usize); 7] = [("33", 4.7, 0), ("33", 5.3, 1), ("33", 7.4, 0), ("33", 8.0, 1), ("36", 0.5, 0), ("36", 1.0, 1), ("36", 1.5, 2)];   // slagen i vattnet: (rad, s, hand; 2 = båda)
-pub const HOPPIN: [f64; 2] = [2.65, 1.2]; pub const HOPPUR: [f64; 2] = [0.5, 1.2];
+pub const HOPPIN: [f64; 2] = [2.65, 1.5]; pub const HOPPUR: [f64; 2] = [0.5, 1.5];
 /// älgen i badet: händerna på kanten, plaskandet, ankan
 fn badar(t: f64) -> Lage {
     let (b, s33) = (V.bad, t - T("33"));
@@ -153,25 +164,31 @@ fn badar(t: f64) -> Lage {
         "37" => { let k = stund(s, 0.2, 4.2, 0.4); let x = st("jatteglad", "neutral", -0.45, [-12., 7.]); fp = bl(fp, (blinka(x.0, t), x.1), k); }
         _ => {}
     }
-    let mut p = [b, IKAR + 4. * (2. * PI * 0.4 * t).sin()];
-    if s33 < HOPPIN[0] + HOPPIN[1] + 0.4 { let q = hopp(s33, HOPPIN[0], HOPPIN[1], [b - 640., MARK], p, 360., &mut fp.1); p = q; }
+    let vatten = IKAR + 4. * (2. * PI * 0.4 * t).sin(); let mut p = [b, vatten];
+    let land = HOPPIN[0] + HOPPIN[1];
+    if s33 < land + 0.4 { p = kliver(s33 - HOPPIN[0], HOPPIN[1], false, vatten, &mut fp.1); }
     let ur = t - T("37s");
-    if ur > 0. { fp.0 = byt(fp.0, "glad", e(ur, 0., 0.3)); p = hopp(ur, HOPPUR[0], HOPPUR[1], p, [b + 640., MARK], 360., &mut fp.1);
+    if ur > 0. { fp.0 = byt(fp.0, "glad", e(ur, 0., 0.3)); p = kliver(ur - HOPPUR[0], HOPPUR[1], true, vatten, &mut fp.1);
         let k = stund(ur, 2.2, 3.4, 0.22);   // ruskar av sig vattnet: kroppen vickar från klövarna, öronen släpar efter
         let sv = |s: f64| (2. * PI * 3.2 * s).sin();
         let q = &mut fp.1.bas;
         q.boj += 4.5 * k * sv(ur); q.skak = [0.5 * k * sv(ur - 0.03), 0.6 * k * sv(ur - 0.07)]; let v = 13. * k * sv(ur - 0.07); q.oron = [q.oron[0] + v, q.oron[1] - v]; }
-    let mut l = Lage { y: p[1], ..lag(p[0], fp) };
-    let i_karet = e(s33, HOPPIN[0] + HOPPIN[1], HOPPIN[0] + HOPPIN[1] + 0.35) * (1. - e(ur, 0.1, 0.4));
-    if s33 > HOPPIN[0] + 0.45 && ur < HOPPUR[0] + 0.75 { l.klipp = Some(KANT + 26.); }
+    // på väg i och ur ligger skuggan kvar på golvet; i vattnet klipps allt under kanten bort
+    let blot = s33 >= land && ur < HOPPUR[0];
+    if !blot { fp.1.bas.lyft += (p[1] - MARK) / PLATTA; }
+    let mut l = Lage { y: if blot { p[1] } else { MARK }, ..lag(p[0], fp) };
+    if blot { l.klipp = Some(KANT + 26.); }
+    // händerna: lyfts bakom kanten, byter lager där uppe, och läggs på den; samma väg tillbaka
+    let i_karet = e(s33, land - 0.1, land + 0.15) * (1. - e(ur, 0.25, 0.5)); let over = (1. - e(s33, land + 0.25, land + 0.45)).max(e(ur, 0., 0.2));
+    let framme = s33 > land + 0.2 && ur < 0.22;
     if i_karet > 0. {
         let hand = |j: usize| { let sg = if j == 0 { 1. } else { -1. };   // 0 = höger i bild
             let (mut h, mut n) = (0., 0.);
             for (r, a, i) in PLASK { if i == j || i == 2 { let s = t - T(r); h += e(s, a - 0.36, a - 0.14) * (1. - e(s, a - 0.13, a)); n += stund(s, a - 0.05, a + 0.3, 0.12); } }
-            let mut m = [b + sg * 196., KANT - 6. - 66. * h + 10. * n];
+            let mut m = [b + sg * 196., KANT - 6. - 66. * (h + over).min(1.) + 10. * n];
             if j == 1 && r.id == "37" { let k = stund(s, 0.5, 2.3, 0.35); m = mix2(m, [ankan(t)[0] + 66., KANT - 40.], k); }   // petar på ankan
             m };
-        hander(&mut l, [hand(0), hand(1)], [i_karet; 2]); l.fram = true; l.fp.1.bas.fram = [1.; 2]; }
+        hander(&mut l, [hand(0), hand(1)], [i_karet; 2]); if framme { l.fram = true; l.fp.1.bas.fram = [1.; 2]; } }
     l.skum = e(t, T("33") + 8.05, T("33") + 8.3) * (1. - e(ur, 2.3, 2.9));
     l
 }
@@ -188,7 +205,8 @@ fn blinka_fp((f, p): Fp, t: f64) -> Fp { (blinka(f, t), p) }
 pub fn algen(t: f64) -> Option<Lage> {
     let (mut l, r) = (algen_rad(t)?, rad_vid(t)); let s = t - r.t;
     if s < 0.35 && r.t > 0. && !KAMERA.iter().any(|k| k.d == 0. && (k.t - r.t).abs() < 0.02) {
-        if let Some(f) = algen_rad(r.t - 0.001).filter(|f| f.steg.is_none() && f.sak == l.sak && f.speg == l.speg && f.filt == l.filt) { l.fp = bl(f.fp, l.fp, e(s, 0., 0.35)); } }
+        if let Some(f) = algen_rad(r.t - 0.001).filter(|f| f.steg.is_none() && f.sak == l.sak && f.speg == l.speg && f.filt == l.filt) { let kast = l.fp.1.kast; l.fp = bl(f.fp, l.fp, e(s, 0., 0.35)); l.fp.1.kast = kast; } }
+    l.prick = (T("11") + 3.5..T("15")).contains(&t);   // hon fick färg på mulen utanför bild; den sitter kvar till klippet i sandlådan
     Some(l)
 }
 fn algen_rad(t: f64) -> Option<Lage> {
@@ -199,6 +217,7 @@ fn algen_rad(t: f64) -> Option<Lage> {
     if let Some(b) = v.ben.iter().find(|b| t >= b.t0 && t < b.t1) {
         let mut l = gar(b, t);
         if (T("04") + 1.6..T("06") + 1.5).contains(&t) { bar(&mut l, t); }
+        if id == "40" { l.fp.0 = byt(l.fp.0, "somnig", 0.8); }
         return Some(l);
     }
     let x = v.ben.iter().rev().find(|b| t >= b.t1).map_or(v.ben[0].x0, |b| b.x1);
@@ -229,13 +248,15 @@ fn algen_rad(t: f64) -> Option<Lage> {
         "28" | "29" | "30" | "30s" | "31" => myser(x, t),
         // lördag
         "33" | "34" | "35" | "36" | "37" | "37s" | "38" => { if s < HOPPIN[0] - 0.35 && id == "33" { lag(x, lugn(t)) } else if id == "38" { lag(v.bad + 640., lugn(t)) } else { badar(t) } }
-        // söndag: från kudden är hon ospeglad
-        _ if !fore("40") => { let a = t - (T("40") + 3.5);
-            if a < 0. && s < 3.4 { return Some(lag(x, (somn(0.8), p0()))); }
+        // söndag: hon lägger sig åt det håll hon gick (speglad som förut, så att svansen inte byter sida i klippet)
+        _ if !fore("40") => { let a = t - (T("40") + LAGG);
+            if a < 0. { return Some(lag(x, (somn(0.8), p0()))); }
             let (f, mut p) = bl((blinka(somn(1.), t), p0()), sover_pa_kudde(a), e(a, 0., 0.4));
+            let k = mjuk(a - 1.4); if a > 1.4 { p.bas.fram[1] = 1.; p.bas.klapp = p.bas.klapp.max(0.01); p.hand2[1] -= 20. * (1. - k); }   // armen läggs framför kroppen redan vid sidan, inte mitt på magen
+            let upp = puls(a, 0.05, 0.85); p.bas.strack -= 0.07 * puls(a, -0.15, 0.3) + 0.05 * puls(a, 0.7, 1.1); p.bas.ben_y = p.bas.ben_y.map(|v| v - 22. * upp);
             let ryck = puls(t - T("43"), 1.6, 2.0) + if id == "56s" { SANG_ORA.iter().map(|a| puls(s - SANG_IN, a - 0.1, a + 0.35)).sum::<f64>() } else { 0. };
-            p.bas.oron[0] += 14. * ryck; p.bas.oron[1] -= 4. * ryck;
-            Lage { y: MARK - upp_pa_kudde(a), speg: false, ..lag(v.kudde, (f, p)) } }
+            p.bas.oron[0] += 26. * ryck; p.bas.oron[1] -= 10. * ryck; if id == "56s" { p.bas.strack += 0.014 * (2. * PI * s / 4.35).sin(); }
+            Lage { y: MARK - upp_pa_kudde(a), speg: true, ..lag(v.kudde, (f, p)) } }
         _ => lag(x, lugn(t)),
     })
 }
@@ -265,14 +286,18 @@ fn malar(x: f64, t: f64) -> Lage {
     let (a, b, c) = (t - T("09") - 2.4, t - T("11") - 2.9, t - T("12"));
     if a < 0. { return lag(x, lugn(t)); }
     const V0: f64 = -132.;   // penseln i handen: spetsen snett uppåt
-    let mut l = lag(x, lugn(t)); l.sak = Sak::Pensel; l.prick = t > T("11") && c < 0.;
+    let mut l = lag(x, lugn(t)); l.sak = Sak::Pensel; 
     if a < 2.2 { l.fp = plocka_sak(a, [205., 850.], PENSEL_GOLV, mix(-180., V0, e(a, 1.1, 1.9))); return l; }
     if c > 0. { let tl = 2.2 - 1.1 * c; l.fp = plocka_sak(tl, [205., 850.], PENSEL_GOLV, mix(-180., V0, e(tl, 1.1, 1.9))); if tl < 0.6 { l.sak = Sak::Ingen; l.fp.1.rack = [0.; 2]; } return l; }
     // målar: spetsen följer strecket, handen håller penseln riktad från en punkt vid axeln, och hon flyttar tyngden med
     let k = e(a, 2.25, 2.6) * (1. - e(b, 0., 0.5)); let q = spets(t);
-    l.x += 0.4 * q[0] * k;
+    l.x += 0.95 * q[0] * k;
     let (tip, ank) = (rig([x + HJARTA[0] + q[0], HJARTA[1] + q[1]], l.x, MARK, true), rig([l.x + 262., 585.], l.x, MARK, true));
     let v = (ank[1] - tip[1]).atan2(ank[0] - tip[0]).to_degrees() - ella::pensel_skaft().1;
+    // hon står så att handen alltid är 62 px (riggens) utanför kroppens kant på den höjden: armens fäste syns aldrig
+    let (sk, sv) = ella::pensel_skaft(); let g = (v + sv).to_radians(); let hand = [tip[0] + sk * g.cos(), tip[1] + sk * g.sin()];
+    let dx = 512. - 268. * (1. - ((hand[1] - 525.) / 300.).powi(2)).max(0.).sqrt() - 62. - hand[0];
+    l.x += dx * PLATTA * k; let tip = [tip[0] + dx * k, tip[1]];
     let titt = [kl(-13., 13., (tip[0] - 512.) / 40.), kl(-9., 9., (tip[1] - 430.) / 30.)];
     let (f, p) = &mut l.fp;
     *f = blanda(f, "nyfiken", 0.6 * k); f.titt = mix2(f.titt, titt, k); p.bas.rikt = -0.35 * k;
@@ -297,12 +322,18 @@ fn graver(id: &str, s: f64, t: f64) -> Lage {
 #[allow(non_snake_case)] fn Ansikte2(f: &rigg::Ansikte, u: &str) -> rigg::Ansikte { rigg::Ansikte { titt: [0., 0.], ..byt(f.clone(), u, 1.) } }
 /// torsdagen: tar den rullade pannkakan från tallriken (sak_slinga), tre tuggor
 fn ater(x: f64, t: f64) -> Lage {
-    let a = t - T("23") - 2.4; let sista = T("25") + 1.3;
+    let (r23, sista) = (T("23") + 2.4, T("25") + 1.3); let a = t - r23;
     let mut l = lag(x, lugn(t)); if a < 0. { return l; }
     l.sak = Sak::Pannkaka;
     let m = t - T("25s");
-    l.fp = if t < sista { let s = if a < 7.8 { a } else { 7.8 + (a - 7.8).min(4.6) }; ror(|u| { let (f, mut p) = sak_slinga(u, [PANNKAKA[0], PANNKAKA[1]]); p.sak_fri = PANNKAKA; p.bas.armar[0] += 50. * p.rack[0]; p.bas.luta -= 5. * p.rack[0]; (f, p) }, s) } else { ror(|u| ata_del(u, 2.), (t - sista).min(4.6)) };
-    if m > -0.4 { let mut mage = st("jatteglad", "magen", 0., [0., 0.]); mage.1.bas.klapp += 34. + 16. * (2. * PI * 1.6 * m).sin() * e(m, 0.1, 0.4); l.fp = bl(l.fp, blinka_fp(mage, t), e(m, -0.4, 0.1)); if m > -0.45 { l.sak = Sak::Ingen; l.fp.1.sak_mun = 0.; } fniss(&mut l.fp.1, m, 0.4); }
+    // tuggan i filmens sekund t; mellan två tuggor blandas ansiktet på 0,2 s
+    let bit = |t: f64| if t < sista { let a = t - r23; let s = if a < 7.8 { a } else { 7.8 + (a - 7.8).min(4.6) }; ror(|u| { let (f, mut p) = sak_slinga(u, [PANNKAKA[0], PANNKAKA[1]]); if u < 2.3 { p.sak_lager = 2.; } p.sak_fri = PANNKAKA; p.bas.armar[0] += 50. * p.rack[0]; p.bas.luta -= 5. * p.rack[0]; (f, p) }, s) } else { ror(|u| ata_del(u, 2.), (t - sista).min(4.6)) };
+    l.fp = bit(t);
+    for b in [r23 + 7.8, sista] { if (b..b + 0.2).contains(&t) { l.fp = bl(bit(b - 0.001), l.fp, e(t, b, b + 0.2)); } }
+    // klipp: händerna på magen, och ut till sidorna igen innan hon går
+    if m >= 0. { let mut mage = st("jatteglad", "magen", 0., [0., 0.]); let q = &mut mage.1.bas; q.klapp += 34. + 16. * (2. * PI * 1.6 * m).sin() * e(m, 0.1, 0.4);
+        let ut = e(m, rad("25s").d - 0.5, rad("25s").d - 0.05); q.armar = q.armar.map(|v| v * (1. - ut)); q.klapp = mix(q.klapp, 0.01, ut); q.arm_y -= 20. * ut;
+        l.fp = blinka_fp(mage, t); l.fp.0 = byt(l.fp.0, "glad", ut); l.sak = Sak::Ingen; fniss(&mut l.fp.1, m, 0.4 * (1. - ut)); }
     if !matches!(rad_vid(t).id.as_str(), "23" | "24" | "25" | "25s") { l.fp = lugn(t); l.sak = Sak::Ingen; }
     l
 }
@@ -314,11 +345,13 @@ fn myser(x: f64, t: f64) -> Lage {
     let (mut f, mut p) = satta_sig(&glad_, &P0, s - 2.5, 1.6, false);
     if s < FILT_UPP { return lag(x, (blinka(f, t), p)); }
     let k = e(s, FILT_UPP + 0.1, FILT_UPP + 1.3);
-    f = R.blanda(&f, &rigg::Ansikte { glad: [1.; 2], kind: 1., ..param("glad") }, e(s, FILT_UPP + 0.9, FILT_UPP + 1.6));
+    if t >= T("30") { f = rigg::Ansikte { glad: [1.; 2], kind: 1., ..param("glad") }; }   // blundar från närbilden
     let mys = (2. * PI * 0.33 * t).sin() * k; p.bas.boj += 1.6 * mys; p.bas.strack += 0.008 * (2. * PI * 0.25 * t).sin();
     let kryp = stund(t, T("30s") + 0.2, T("31") + 9., 0.5); p.bas.strack -= 0.03 * kryp; f = blanda(&f, "jatteglad", 0.7 * kryp);
-    let mut l = lag(x, (blinka(f, t), p)); l.filt = Some(k); l.fram = true; l.fp.1.bas.fram = [1.; 2];
-    let y = filt_topp(k); hander(&mut l, [[x + 120., y + 6.], [x - 120., y + 6.]], [1.; 2]);
+    let mut l = lag(x, (blinka(f, t), p)); l.filt = Some(k);
+    // armarna pekar uppåt bakom filten, bara klövarna syns över kanten
+    let q = &mut l.fp.1.bas; q.fram = [1.; 2]; q.armar = [-232.; 2];
+    let y = filt_topp(k); hander(&mut l, [[x + 126., y - 12.], [x - 126., y - 12.]], [1.; 2]);
     l
 }
 pub const FILT_UPP: f64 = 4.25;   // klippet i rad 28: filten är i händerna
@@ -326,7 +359,7 @@ pub fn filt_topp(k: f64) -> f64 { mix(800., 668., k) }
 
 /// sångens slag i älgens öra (två takter emellan), s från sångens början
 pub const SANG_IN: f64 = 0.2;
-const SANG_ORA: [f64; 8] = [4.35, 7.25, 10.15, 13.05, 17.4, 24.65, 30.45, 36.25];
+const SANG_ORA: [f64; 13] = [1.45, 4.35, 7.25, 10.15, 13.05, 15.95, 18.85, 21.75, 24.65, 27.55, 30.45, 33.35, 36.25];
 
 // ---- kaninen ----
 pub struct Kanin { pub f: rigg::Ansikte, pub p: rigg::Pose, pub spade: String, pub korn: Vec<[f64; 4]> }
@@ -367,23 +400,23 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     let mut n = |rad: &str, s: f64, d: f64, x: X, y: f64, z: f64| k.push(Nyckel { t: T(rad) + s, d, x, y, z });
     let g1 = fot(1., 930.);
     n("00", 0., 0., Vid(960.), g1, 1.); n("02", 0., 0., Vid(790.), 545., 1.35); n("02s", 0., 1.6, Folj(60.), g1, 1.);
-    for (_, _, r) in DAGAR { n(r, 3.2, 1.3, Folj(100.), g1, 1.); }
+    for (_, _, r) in DAGAR { n(r, 3.2, 1.3, Folj(20.), fot(1.1, 940.), 1.1); }
     // måndag
     n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(220.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(150.), 590., 1.4); n("07", 0., 1.4, Folj(0.), g1, 1.);
     // tisdag
-    n("09", 0.5, 2.0, Folj(200.), fot(0.95, 940.), 0.95); n("10", 0., 0., Vid(v.mala + 60.), 545., 1.3); n("11", 0., 0., Vid(v.mala + HJARTA[0] - 60.), HJARTA[1] + 40., 2.3); n("11", 3.5, 0., Vid(v.mala + 220.), fot(0.85, 940.), 0.85); n("11s", 0., 0., Vid(v.mala + 60.), 560., 1.55); n("12", 0., 0., Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("12", 2.0, 1.8, Folj(0.), g1, 1.);
+    n("09", 0.5, 2.0, Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("10", 0., 0., Vid(v.mala + 60.), 545., 1.3); n("11", 0., 0., Vid(v.mala + HJARTA[0] + 140.), HJARTA[1] + 6., 3.2); n("11", 3.5, 0., Vid(v.mala + 220.), fot(0.85, 940.), 0.85); n("11s", 0., 0., Vid(v.mala + 60.), 560., 1.55); n("12", 0., 0., Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("12", 2.0, 1.8, Folj(0.), g1, 1.);
     // onsdag
-    n("14", 0.5, 2.6, Vid(v.sand - 430.), fot(0.8, 960.), 0.8); n("15", 0., 0., Vid(v.sand - 250.), fot(0.8, 960.), 0.8); n("16", 0., 0., Vid(v.sand - 190.), SANDY - 230., 1.15); n("17", 0., 0., Vid(v.sand - 120.), fot(0.95, 990.), 0.95); n("18", 0., 0., Vid(v.sand - 250.), fot(0.8, 960.), 0.8);
-    n("19", 0., 0., Vid(v.sand - 330.), SANDY - 70., 2.); n("19", 2.5, 0., Vid(v.sand - 120.), fot(0.95, 990.), 0.95); n("20", 0., 0., Vid(v.sand + 580.), fot(0.8, 960.), 0.8); n("21", 0., 1.8, Folj(0.), g1, 1.);
+    n("14", 0.5, 2.6, Vid(v.sand - 430.), fot(0.8, 960.), 0.8); n("14", 5.5, 0., Vid(v.sand + 230.), SANDY - 370., 1.9); n("15", 0., 0., Vid(v.sand - 250.), fot(0.8, 960.), 0.8); n("16", 0., 0., Vid(v.sand - 190.), SANDY - 230., 1.15); n("17", 0., 0., Vid(v.sand - 120.), fot(0.95, 990.), 0.95); n("18", 0., 0., Vid(v.sand - 250.), fot(0.8, 960.), 0.8);
+    n("19", 0., 0., Vid(v.sand - 490.), SANDY - 60., 2.6); n("19", 2.5, 0., Vid(v.sand - 120.), fot(0.95, 990.), 0.95); n("20", 0., 0., Vid(v.sand + 230.), SANDY - 370., 1.9); n("20", 1.6, 0., Vid(v.sand + 580.), fot(0.8, 960.), 0.8); n("21", 0., 1.8, Folj(0.), g1, 1.);
     // torsdag
-    n("23", 0.5, 2.0, Folj(180.), fot(0.95, 940.), 0.95); n("24", 0., 0., Vid(v.pall + 120.), 560., 1.4); n("25", 0., 0., Vid(v.pall + 40.), 560., 2.); n("25", 4.0, 0., Vid(v.pall + 200.), fot(0.85, 940.), 0.85); n("25s", 0., 0., Vid(v.pall + 90.), 580., 1.35); n("26", 0., 1.6, Folj(0.), g1, 1.);
+    n("23", 0.5, 2.0, Folj(180.), fot(0.95, 940.), 0.95); n("24", 0., 0., Vid(v.pall + 120.), 560., 1.4); n("25", 0., 0., Vid(v.pall + 135.), 575., 1.85); n("25", 4.0, 0., Vid(v.pall + 200.), fot(0.85, 940.), 0.85); n("25s", 0., 0., Vid(v.pall + 90.), 580., 1.35); n("26", 0., 1.6, Folj(0.), g1, 1.);
     // fredag
-    n("28", 0.5, 2.0, Folj(140.), fot(0.95, 940.), 0.95); n("28", FILT_UPP, 0., Vid(v.filt), 640., 1.3); n("29", 0., 0., Vid(v.filt + 120.), 620., 1.3); n("30", 0., 0., Vid(v.filt), 580., 2.); n("30s", 0., 0., Vid(v.filt), fot(0.95, 940.), 0.95); n("31", 0., 0., Vid(v.filt + 150.), fot(0.9, 940.), 0.9); n("31", 1.9, 1.8, Folj(0.), g1, 1.);
+    n("28", 0.5, 2.0, Folj(140.), fot(0.95, 940.), 0.95); n("28", FILT_UPP, 0., Vid(v.filt + 120.), 620., 1.3); n("30", 0., 0., Vid(v.filt), 580., 2.); n("30s", 0., 0., Vid(v.filt), 620., 1.3); n("31", 0., 0., Vid(v.filt + 150.), fot(0.9, 940.), 0.9); n("31", 1.9, 1.8, Folj(0.), g1, 1.);
     // lördag
     n("33", 0.5, 2.0, Vid(v.bad - 160.), fot(HEL, 950.), HEL); n("34", 0., 0., Vid(v.bad), 520., 1.35); n("36", 0., 0., Vid(v.bad + 60.), fot(0.85, 950.), 0.85); n("37", 0., 0., Vid(v.bad - 90.), 520., 1.6); n("37s", 0., 0., Vid(v.bad + 330.), fot(HEL, 950.), HEL); n("38", 0., 1.6, Folj(0.), g1, 1.);
     // söndag
-    let sov = [v.kudde - 22., 591.];
-    n("40", 0.5, 2.6, Folj(60.), g1, 1.); n("40", 3.5, 0., Vid(v.kudde), fot(0.95, 930.), 0.95); n("41", 0., 0., Vid(sov[0] + 60.), sov[1] - 40., 1.2); n("42", 0., 0., Vid(sov[0] - 130.), sov[1], 1.8); n("43", 0., 0., Vid(v.kudde), fot(HEL, 930.), HEL);
+    let sov = [v.kudde + 22., 591.];
+    n("40", 0.5, 2.6, Folj(60.), g1, 1.); n("40", LAGG, 0., Vid(v.kudde), fot(HEL, 930.), HEL); n("41", 0., 0., Vid(sov[0] + 90.), sov[1] - 40., 1.2); n("42", 0., 0., Vid(sov[0] + 130.), sov[1], 1.8); n("43", 0., 0., Vid(v.kudde), fot(HEL, 930.), HEL);
     // arket: upp över väggens överkant till tomt papper · sången: längre ut, så att väggen och älgen syns under raden · ner igen
     n("44", 0.1, 2.2, Vid(v.kudde), -1080., HEL); n("56s", 0., 2.4, Vid(v.kudde + 60.), 985. - 540. / 0.62, 0.62); n("57", 0., 1.8, Vid(v.kudde), fot(HEL, 930.), HEL);
     k.sort_by(|a, b| a.t.total_cmp(&b.t)); k });
@@ -402,7 +435,7 @@ pub fn kamera(t: f64) -> Kam {
 pub fn titel(t: f64) -> f64 { e(t, 0.3, 0.7) * (1. - e(t, 2.6, 3.0)) }
 /// namnet på väggen: (dag, skrivet 0–1, täckning)
 pub fn namnet(t: f64) -> Option<(usize, f64, f64)> {
-    (0..7).find_map(|i| { let a = T(DAGAR[i].2) + rad(DAGAR[i].2).malin.unwrap(); let b = a - 1. + ANK - 1.4 + 1. + 1.5 + if i == 6 { 1.6 } else { 0. }; let slut = b.max(T(DAGAR[i].2) + rad(DAGAR[i].2).d + 0.3);
+    (0..7).find_map(|i| { let a = T(DAGAR[i].2) + rad(DAGAR[i].2).malin.unwrap(); let slut = T(DAGAR[i].2) + rad(DAGAR[i].2).d - 0.35;
         (t >= a && t < slut + 0.6).then(|| (i, e(t, a, a + 0.9), 1. - e(t, slut, slut + 0.6))) })
 }
 #[derive(Clone, Copy)] pub struct Marke { pub i: usize, pub t0: f64, pub t1: f64, pub x: f64, pub y: f64, pub d: f64, pub tilt: f64, pub gnistor: bool }
@@ -452,8 +485,8 @@ const EFFEKTER: &[(&str, f64, &str, f64)] = &[("00", 0.3, "glimt/glimt-1", 0.2),
     ("17", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("17", 1.9, "kanin-gullig/kanin-gullig-3b", 0.25), ("18", 0.5, "sand/sand-3", 0.2), ("18", 2.45, "grav/grav-1", 0.22), ("19", 2.0, "sand/sand-2", 0.25), ("19s", 0.4, "brum-gullig/brum-gullig-2b", 0.3), ("20", 2.2, "kanin-gullig/kanin-gullig-2", 0.26),
     ("23", 6.8, "mums/mums-6", 0.3), ("24", 1.8, "mums/mums-5", 0.24), ("25", 2.6, "mums/mums-5", 0.3), ("25s", 0.4, "brum-gullig/brum-gullig-4", 0.3),
     ("28", 3.9, "landa-mjuk/landa-mjuk-1", 0.25), ("28", 4.3, "prassel-tyg/prassel-tyg-1", 0.28), ("30", 0.3, "brum-gullig/brum-gullig-2b", 0.26), ("30s", 0.3, "prassel-tyg/prassel-tyg-1", 0.14), ("30s", 0.7, "brum-gullig/brum-gullig-4", 0.28), ("31", 0.1, "prassel-tyg/prassel-tyg-1", 0.22),
-    ("33", 2.65, "hopp-mjuk/hopp-mjuk-1", 0.2), ("33", 3.8, "plask/plask-1", 0.3), ("33", 5.9, "badanka-pip/badanka-pip-1", 0.2), ("35", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("37", 1.05, "badanka-pip/badanka-pip-2", 0.25), ("37", 2.6, "plask/plask-3", 0.12), ("37s", 0.5, "hopp-mjuk/hopp-mjuk-1", 0.2), ("37s", 1.7, "landa-mjuk/landa-mjuk-4", 0.25), ("37s", 2.2, "skaka-vatten/skaka-vatten-1", 0.28), ("37s", 3.3, "brum-glad/brum-glad-2", 0.26),
-    ("39", 4.6, "gaspning/gaspning-2", 0.3), ("40", 3.7, "hopp-mjuk/hopp-mjuk-1", 0.14), ("40", 4.4, "lagga-sig/lagga-sig-1", 0.25), ("42", 0.3, "brum-gullig/brum-gullig-4b", 0.22),
+    ("33", 2.65, "hopp-mjuk/hopp-mjuk-1", 0.2), ("33", 3.3, "landa-mjuk/landa-mjuk-4", 0.15), ("33", 4.1, "plask/plask-1", 0.3), ("33", 5.9, "badanka-pip/badanka-pip-1", 0.2), ("35", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("37", 1.05, "badanka-pip/badanka-pip-2", 0.25), ("37", 2.6, "plask/plask-3", 0.12), ("37s", 0.5, "hopp-mjuk/hopp-mjuk-1", 0.2), ("37s", 1.05, "landa-mjuk/landa-mjuk-4", 0.15), ("37s", 1.98, "landa-mjuk/landa-mjuk-4", 0.25), ("37s", 2.2, "skaka-vatten/skaka-vatten-1", 0.28), ("37s", 3.3, "brum-glad/brum-glad-2", 0.26),
+    ("39", 4.6, "gaspning/gaspning-2", 0.3), ("40", LAGG + 0.2, "hopp-mjuk/hopp-mjuk-1", 0.14), ("40", LAGG + 0.9, "lagga-sig/lagga-sig-1", 0.25), ("42", 0.3, "brum-gullig/brum-gullig-4b", 0.22),
     ("44", 0.3, "glimt/glimt-1", 0.2), ("46", 0.7, "pensel/pensel-1", 0.1), ("47", 0.7, "sand/sand-1", 0.1), ("48", 0.7, "mums/mums-5", 0.1), ("50", 0.7, "plask/plask-1", 0.08), ("53", 0.6, "mums/mums-5", 0.14), ("55", 0.6, "plask/plask-1", 0.12), ("56", 0.5, "glimt/glimt-2", 0.22)];
 /// hela ljudlistan: rösten, sången, musiken, effekterna, stegen (när en klöv sätts ner), kritan, penseln, märkena och plasket
 pub fn ljud() -> Vec<serde_json::Value> {

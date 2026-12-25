@@ -7,6 +7,10 @@
 const DAL = !new URLSearchParams(location.search).has('utandal');   // platsen är Stenbacken i den långa dalen (../platser/README-dalen.md). &utandal: den gamla platsen, för jämförelse
 Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json', ...(DAL ? ['../platser/dal.js'] : [])].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, dal = '']) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  // rättat efter granskningen 25/12: basens ansikten är frusna och ändras här när sidan laddas
+  const byt = (a, b, n) => { if (html.split(a).length - 1 !== n) throw new Error('bas.html: ' + a); html = html.replaceAll(a, b); };
+  byt('mjukk((smal - 0.1) / 0.15)', 'mjukk((smal - (window.SMAL ? 0.27 : 0.1)) / (window.SMAL ? 0.1 : 0.15))', 2);   // SMAL (scenens smal(t) i film.js): det bortre ögat göms när det bara är ett smalt streck
+  byt("if (AV.ko && h > 0.45) {", "if (window.KNIP_R) { const rv = Math.hypot(...y.v), ru = Math.hypot(...y.u) * 1.15; ctx.strokeStyle = AV.farg; ctx.lineWidth = Math.max(2, rv * 0.32); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(y.c[0] - ru, y.c[1] - rv * 0.12); ctx.quadraticCurveTo(y.c[0], y.c[1] + rv * 0.85, y.c[0] + ru, y.c[1] - rv * 0.12); ctx.stroke(); ctx.globalAlpha = 1; continue; }\n    if (AV.ko && h > 0.45) {", 1);   // rosa dinons hopknipna ögon: samma båge som lilla dinons
   document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `${dal}\nconst ROST_L = ${rost};\n${kod}`)); document.close();
 });
 </script>

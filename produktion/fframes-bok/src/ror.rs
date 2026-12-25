@@ -661,7 +661,9 @@ impl<'a> Ror<'a> {
                 let gl = k01((tl - glans) / 0.7);
                 let mut flin = self.param("flinar");
                 satt_x(&mut flin.ovrigt, "tander", json!(vec![1.; 2 * n]));
-                let mut f = self.r.blanda(&gap(vec![1.; 2 * n], [-3.4, 3.], 1.), &flin, le);
+                // blanda() i JS behåller bara NEUTRAL:s nycklar: en figur utan tander i NEUTRAL tappar dem
+                let fran = self.r.blanda(&self.param("neutral"), &gap(vec![1.; 2 * n], [-3.4, 3.], 1.), 1.);
+                let mut f = self.r.blanda(&fran, &flin, le);
                 satt_x(&mut f.ovrigt, "glimt", json!(gl));
                 (f, b(mix(-0.85, at, mjuk(bort)), 1., 0., &[("borstNer", json!(ner * bort * bort)), ("skum", json!(0.6 * (1. - mjuk(bort)))), ("bubblor", bubb(1. - mjuk(tl / 0.8)))]))
             }
@@ -912,7 +914,8 @@ impl<'a> Ror<'a> {
         let u = if j > 0 { mjuk((tl - tid(j) + 0.35) / 0.35) } else { 1. };
         let m = mix2(mal[j.saturating_sub(1)], mal[j], u);
         let slag = halv_sin((tl - tid(j)) / 0.4) * if tl >= tid(j) { 1. } else { 0. };
-        let i = hand.unwrap_or(if mal[0][0] < 512. { 0 } else { 1 });
+        // JS skickar hela punkten till vilkenHand (mal[0] < 512 blir alltid falskt): höger hand om inget annat sägs
+        let i = hand.unwrap_or(1);
         let (f2, mut q) = self.peka(f, p, m, k, Some(i));
         q.armar[i] -= 6. * slag * k;
         q.nick = [p.nick[0] + 0.6 * slag * k, p.nick[1] + 0.6 * slag * k];
@@ -1101,7 +1104,8 @@ impl<'a> Ror<'a> {
         let kant = tl.min(d - tl);
         let rs = if x1 > x0 { 1. } else if x1 < x0 { -1. } else { 0. };
         let k2 = kant - 0.2;
-        let (mut f, mut p) = self.steg(0.5 * tl + 0.5 * d * mjuk(tl / d), mjuk(k2 / 0.3), rs * mjuk(k2 / 0.5), (tl * 5.).sin());
+        let c = 0.5 * tl + 0.5 * d * mjuk(tl / d);
+        let (mut f, mut p) = self.steg(c, mjuk(k2 / 0.3), rs * mjuk(k2 / 0.5), (c * 5.).sin());
         let sv = match self.o.svans_gang { None => self.svans_t(tl), Some(g) => g * (tl * 2.4 * PI).sin() * mjuk(kant / 0.3) };
         self.svansen(&mut p, sv);
         f.titt = [5. * rs * mjuk(kant / 0.2), 0.];

@@ -394,7 +394,7 @@ impl Boken {
         let px = |p: Vec3, e: f64| { let d = (p - pos).dot((mal - pos).normalize()).max(0.1); HEIGHT as f64 / 2. / (d as f64 * (c.fov.to_radians() / 2.).tan()) * e };
 
         // raden som gäller: under stängningen står djuren kvar som på sista raden
-        let i = self.rader.rad.iter().rposition(|r| r.s <= t).unwrap_or(0);
+        let i = self.rader.rad.iter().rposition(|r| r.s <= t + 1e-4).unwrap_or(0);   // t är f32: utan marginalen byter djuren en ruta efter kameran när raden börjar exakt på en ruta (en 5067)
         let i = if self.rader.rad[i].id == "55" { i - 1 } else { i };
         let rad = &self.rader.rad[i];
         let mut ov: Vec<Svgr<'a>> = vec![];

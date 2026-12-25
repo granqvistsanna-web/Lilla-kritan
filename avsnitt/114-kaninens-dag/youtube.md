@@ -4,6 +4,8 @@
 
 Den första filmen i Kritans klocka. Malin berättar, ingen sång.
 
+**Krediten för `borsta` (CC BY 4.0) måste stå i beskrivningen** så länge borstljudet är med (rad 36 och 52). De övriga ljuden i `ljud.md` har ingen CC BY-not i effektlistan (`assets/ljud/effekter/README.md`, kontrollerat per ljud 2026-12-25).
+
 ## Titel
 
 ```
@@ -31,22 +33,24 @@ KAPITEL
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 
+Ljud: Toothbrush av DjDust (freesound.org), CC BY 4.0.
+
 Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
 #klockan #förstaorden #lillakritan
 ```
 
-`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). Raderna blir:
+`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. **Preliminära tider** ur filmen utan röst (2026-12-25, 4:05), de flyttar sig några sekunder med rösten:
 
 ```
 0:00 Titta! En kanin
-0:00 Kritan ritar en klocka
-0:00 Klockan är sju: vakna
-0:00 Klockan är tio: leka
-0:00 Klockan är tolv: äta
-0:00 Klockan är sex: borsta tänderna
-0:00 Klockan är sju igen: sova
-0:00 En gång till! Hela dagen i fem bilder
+0:15 Kritan ritar en klocka
+0:29 Klockan är sju: vakna
+0:52 Klockan är tio: leka
+1:30 Klockan är tolv: äta
+2:20 Klockan är sex: borsta tänderna
+2:53 Klockan är sju igen: sova
+3:41 En gång till! Hela dagen i fem bilder
 ```
 
 ## Taggar

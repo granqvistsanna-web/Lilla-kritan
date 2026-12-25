@@ -66,7 +66,7 @@ const tackXZ = (T, u, s) => { const [x0, x1, z0, zM] = T.ruta, x = x0 + (x1 - x0
 const tackForm = (T, { dx = 0, dy = 0, and = 0, lyft = 0, gx = 0 } = {}) => (u, s) => { let [x, z] = tackXZ(T, u, s), y = T.D(x, z) * (1 + 0.075 * and); if (lyft && x > gx) { const l = x - gx, a = lyft * mjukk(l / 0.25); y += Math.sin(a) * l; x = gx + l * Math.cos(a); } return [x + dx, y + dy, Z0 + z]; };
 
 // ---- lilla dinon sitter ---- e: sekunder sedan rumpan tog i (före 0: står, huk, faller bakåt). o: { x, z, rot, h (höjden hon sitter på), upp (0–1 reser sig), tryckT }
-function sittL(t, e, o, E = {}) { const L = LILLA; L.grp.visible = L.skugga.visible = true; for (const n in L.B) L.B[n].quaternion.copy(L.V[n]); const { x = 0, z = 0, rot = 0, h = 0 } = o, UPP = o.upp ?? 0, P_ = +(q.get('sp') ?? 0.5);
+function sittL(t, e, o, E = {}) { const L = LILLA; L.grp.visible = L.skugga.visible = true; for (const n in L.B) L.B[n].quaternion.copy(L.V[n]); const { x = 0, z = 0, rot = 0, h = 0 } = o, UPP = o.upp ?? 0, P_ = +(q.get('sp') ?? 0.35);
   let p, y, luft = 0, tr = 0; if (e < -0.24) { const c = R(e, -0.62, -0.3); p = 0.06 * c; y = -0.07 * c; } else if (e < 0) { const u = (e + 0.24) / 0.24; p = 0.06 + (P_ + 0.4) * mjukk(u); y = -0.07 + 0.13 * 4 * u * (1 - u) * 0.5 + 0.04 * u; luft = 0.5 * Math.sin(PI * u); }
   else { p = P_ + 0.46 * Math.exp(-3.8 * e) * Math.cos(6.5 * e); y = -0.2 * mjukk(e / 0.35); luft = 0.5 * Math.exp(-6 * e); tr = e < 0.3 ? 0.13 * Math.sin(PI * e / 0.3) : 0; const g = o.studs ?? 0; if (g && e < 0.34) y += g * Math.sin(PI * Math.min(1, e / 0.34)); }
   p *= 1 - UPP; y *= 1 - UPP; p += E.tip ?? 0; const huk = E.huk ?? 0; tr += 0.03 * huk; L.grp.rotation.order = 'YXZ'; L.grp.rotation.set(-p, rot, E.vagg ?? 0); L.grp.scale.set(1 + 0.45 * tr, 1 - tr, 1 + 0.45 * tr).multiplyScalar(LS); L.grp.position.set(x, h + y - 0.03 * huk, Z0 + z); L.grp.updateMatrixWorld(true);
@@ -77,7 +77,7 @@ function sittL(t, e, o, E = {}) { const L = LILLA; L.grp.visible = L.skugga.visi
   L.skugga.position.set(x, h + 0.004, Z0 + z); L.skugga.rotation.z = rot; L.skugga.visible = h < 0.02; }
 // ---- rosa dinon sitter ---- rumpan på marken, framtassarna mellan bakbenen, svansen längs marken (samma idé som lilla dinon, Meshys sittklipp gav bruten nacke). e: sekunder sedan dunsen
 // E: nick, vand, sned, sv (svansen lyft, rad per led), svk (svansens vågor)
-const RP = JSON.parse(q.get('rp') ?? '[0.5,0.5,-1.5,0.9,0.13]');   // lutning, framben bakåt, bakben fram, bakfot, svansens lyft
+const RP = JSON.parse(q.get('rp') ?? '[0.3,0.3,-1.5,0.9,0.13]');   // lutning, framben bakåt, bakben fram, bakfot, svansens lyft
 function sittR(t, e, o, E = {}) { vila(); hel.rotation.order = 'YXZ'; const k = R(e, -0.28, 0.0), d = e > 0 ? Math.exp(-4.5 * e) * Math.sin(2 * PI * 1.9 * e) : 0, tr = e > 0 && e < 0.3 ? 0.07 * Math.sin(PI * e / 0.3) : 0, p = RP[0] * k + 0.12 * d;
   for (const n of ['frontLeg.L_01', 'frontLeg.R_01']) vrid(n, RP[1] * k, 0, 0); for (const n of ['rearLeg.L_01', 'rearLwr.R']) vrid(n, RP[2] * k, 0, 0); for (const n of ['rearHorselink.L', 'rearHorselink.R']) vrid(n, RP[3] * k, 0, 0);
   DEL(p / RG * 0.9 + 14 * d + (E.nick ?? 0), 38 - (E.vand ?? 12), E.sned ?? 0); vrid('chest', 1.6 * RG * Math.sin(2 * PI * t / 3.1), 0, 0); SVR.forEach((n, i) => vrid(n, (RP[4] + (E.sv ?? 0)) * k, 5 * RG * Math.sin(2 * PI * t / 2.3 - 0.6 * i), 0));
@@ -111,7 +111,7 @@ function sovR(t, { x = 0, z = 0, dy = 0, lyft = 0, sv = 0, bak = 0 } = {}) { vil
 // ---- sovande ögon ---- en lugn båge neråt. SOVR, SOVL: 1 = helt stängda (ögonen är öppna eller stängda, aldrig halva)
 let SOVR = 0, SOVL = 0; const AVM = [AV.b, AV.h], bage = (y, up, f, lw) => { const rv = Math.hypot(...y.v), ru = Math.hypot(...y.u); if (ru / rv < 0.15) return; const s = y.v[1] < 0 ? 1 : -1, P = a => [y.c[0] + y.u[0] * Math.cos(a) - s * y.v[0] * Math.sin(a) * up, y.c[1] + y.u[1] * Math.cos(a) - s * y.v[1] * Math.sin(a) * up]; ctx.strokeStyle = f; ctx.lineWidth = Math.max(2, rv * lw); ctx.lineCap = 'round'; ctx.beginPath(); for (let a = 0.05; a <= 0.951; a += 0.05) ctx.lineTo(...P(a * PI)); ctx.stroke(); };
 // ögonlock som sjunker i två steg (ner till hälften, upp lite, igen vid sl). LOCKR, LOCKL 0–1. Ritas som ett riktigt lock: ögat ovanför kanten suddas, kanten är samma båge som det stängda ögat
-let LOCKR = 0, LOCKL = 0; const lock = (t, sl) => 0.52 * R(t, sl - 1.7, sl - 1.1) - 0.24 * R(t, sl - 0.8, sl - 0.55) + 0.72 * R(t, sl - 0.4, sl);
+let LOCKR = 0, LOCKL = 0; const lock = (t, sl) => pl(t, sl - 1.5, sl - 0.95, 0.14) + R(t, sl - 0.15, sl);
 const ogonYtor = (ogon, rx, ry) => { const yt = ogon.map(k => { const [p, n] = varld(k); return [yta(p, n, rx, ry), n.clone().normalize().dot(kam.position.clone().sub(p).normalize())]; }), c = yt.map(([y]) => y.c.slice());   // samma lägen som ansikte() och ansikteLilla()
   return yt.map(([y, v], i) => { const k = Math.min(0.22, Math.max(0, (0.4 - v) * 0.45)), o = c[1 - i]; y.c = [y.c[0] + (o[0] - y.c[0]) * k, y.c[1] + (o[1] - y.c[1]) * k]; return y; }).filter(y => y.synlig && Math.hypot(...y.u) / Math.hypot(...y.v) > 0.15); };
 const suddaOga = f => { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; f(); ctx.fill(); ctx.restore(); };

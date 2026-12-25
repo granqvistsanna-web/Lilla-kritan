@@ -12,12 +12,12 @@
 13-ett-skutt  [cheerful] Hop… i hop… chlup!
 14-varmt-och-skont  [happy sigh] Mmm… ciepło i przyjemnie.
 15-snon-smalter  [surprised] Zobacz, śnieg się topi!
-16-forst-oronen  [happy] Najpierw uszka. Topi się, topi… i nie ma!
-17-och-nosen  [happy] Teraz nosek. Topi się, topi… i nie ma!
+16-forst-oronen  [happy] Najpierw uszka. Śnieg się topi, topi… i po śniegu!
+17-och-nosen  [happy] Teraz nosek. Śnieg się topi, topi… i po śniegu!
 18-sno-kvar  [curious] Oj, zostało jeszcze trochę śniegu. Tylko gdzie?
 19-kan-du-hjalpa  [warm] Pomożesz króliczkowi? Widzisz śnieg?
 20-ja-dar  [happy] Jest! Na główce!
-21-smalter-borta  [happy] Topi się, topi… i nie ma!
+21-smalter-borta  [happy] Śnieg się topi, topi… i po śniegu!
 22-nu-ar-du-varm  [happy] Już ci cieplutko!
 23-vad-ska-vi-leka  [curious] Hmm… w co się pobawimy?
 24-kritan-ritar-nagot  [happy] Patrz, kredka coś rysuje!

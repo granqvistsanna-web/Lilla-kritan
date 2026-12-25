@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinoland 7 – Dinon hittar ett bo (grovfilm)</title>
+<!-- Dinoland 7, manus 2. GROVFILM före godkännande (inte sedd av Sanna): three.js här bara för att avsnitt 2:s frusna scen bas.html redan har rosa dinon,
+     flygödlan och kritlooken. Den färdiga filmen byggs i fframes. bas.html ändras inte: film.js läggs in sist i dess modul. Kommandona står i README.md.
+     rost-langd.json är uppskattade längder (ingen röst är inspelad). &text visar replikerna som text, &fs=1.9 mammans storlek, &k=2.4 kullens storlek. -->
+<script>
+Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost]) => {
+  if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
+  document.open(); document.write(html.replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod}`)); document.close();
+});
+</script>

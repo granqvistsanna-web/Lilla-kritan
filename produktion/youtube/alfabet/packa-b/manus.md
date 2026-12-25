@@ -87,6 +87,53 @@ Ca 40 repliker, ca 4:15 före prenumerera-kortet och outrot.
 
 1. Sanna läser manuset och svarar på *Öppet* i receptet.
 2. ~~Väskan och bänken görs tillsammans med Sanna (Flow-bilder, sedan urklipp).~~ Klart 24/12: låg stängd väska, väskan uppifrån och bänk 2 är valda och urklippta, se `bilder-vaskan-delar.jpg`.
-3. Siluetterna och konturerna (bokstaven, bänken).
-4. Malins tagningar (v4) och B:s toner ur recept 3.
-5. Scenen i fframes, förhandsvisning med `--snabb`.
+3. ~~Siluetterna och konturerna (bokstaven, bänken).~~ Klart 25/12 (`fframes/bygg-media.py`).
+4. Malins tagningar (v4). **Väntar på Sanna** (kostar krediter). B:s toner ur recept 3 ligger i förhandsvisningen.
+5. ~~Scenen i fframes, förhandsvisning.~~ Första förhandsvisningen 25/12: `film/packa-b-snabb.mp4` (3:23, halv storlek; förhandsvisning 2 efter granskningen, den första ligger i `film/aldre/`), på feedbacksidan som `ABC-b4`.
+
+## Förhandsvisningen 25/12: val som Sanna inte har sett än
+
+Byggd natten 24–25/12 utan att Sanna har svarat på *Öppet* i receptet eller godkänt manuset. Allt här är förslag och kan ändras.
+
+- **Malins repliker är text i bild.** Rösten är inte inspelad, så varje replik står som en textremsa nere i bild, med uppskattad längd. Bara fyra repliker som redan fanns ordagrant för B (recept 3) hörs: "Hej hej!", "Bokstaven B!", "Hmm …" och "Vad blir det?". Tiderna i `SLAG` i `fframes/src/video.rs` ska mätas om mot tagningarna.
+- **Den öppna väskan är byggd i kod** av den stängda bilden (lådan, lockets utsida, lockets insida). Sanna har sett bilderna men inte svarat på om det duger.
+- **Filten åker ut åt höger** (dit den kom ifrån), inte åt vänster, så att den inte går genom älgen och väskan.
+- **Sakerna kommer in från höger, en i taget**, och hoppar inte själva ner i väskan i sidobilden: klippet till bilden uppifrån visar när de landar i facket.
+- **Bilden uppifrån:** bananen uppe till vänster, bullen uppe till höger, blåbären nere till vänster, boken nere till höger. Siluett i sakens egen färg tills saken landar, ordet under med första bokstaven i lappens färg.
+- **Lappen** är en rund gräddvit bricka med grön kant i ett snöre från väskan. Kritan ritar B:et på den i närbild. Lappen hoppar vid ja, vickar vid nej.
+- **Framme:** älgen sitter till vänster på bänken och sakerna ställer sig till höger om den. Älgen tar två tuggor av bullen.
+- **Botten** är ljus persika med en ljus marklinje och tuvor som glider förbi när älgen går. Väskan rullar bredvid älgen (ingen bär den).
+- **Musik:** gissa-glad-plockig lågt, hela filmen (ingen ny musik).
+- **Längd:** 3:24. Intro, prenumerera-kort och outro är inte med.
+- **fframes-fälla:** bilder med samma mått kan byta plats i enstaka bildrutor (fframes 1.5.0 håller isär dem på minnesadress och mått). `bygg-media.py` ger därför varje bild ett eget mått. Se `format/fframes.md`, *Fallgropar*.
+
+## Oberoende granskning natten 25/12 (inte sedd av Sanna)
+
+En ny Opus-agent som inte sett bygget tittade på hela förhandsvisningen i 6 bilder per sekund mot projektets regler och ABC-reglerna. 20 anmärkningar, 8 klara fel. Texten, tiderna för replikerna, landningarna i facken, B:et som kritan ritar, klövarna när älgen sitter och den vinkande armen var utan anmärkning.
+
+**Rättat i förhandsvisning 2:**
+
+| Nr | Vad | Ändrat |
+|---|---|---|
+| 1 | Sakerna dök upp ovanpå locket i stället för ur väskan | de börjar nere i lådan, bakom framkanten, och stiger över kanten |
+| 2 | Sakerna flög över lappen och täckte B:et | lappen har flyttat (se 9), bananen kommer uppifrån i bilden uppifrån |
+| 3, 4, 7 | Trångt framme: bänken ritades över älgen, hornen täckte lappen, boken hängde utanför bänken | mindre bänk längre till vänster, älgen står fri från både bänk och väska, sakerna är mindre och ryms på sitsen, kritan väntar över bänken |
+| 5 | Dubbel mun när älgen blev förvånad (halvt inblandat uttryck) | uttrycken blandas in helt på 0,15 s; *ledsen* helt |
+| 6 | Filten åkte ut två gånger | i bilden uppifrån lyfter den bara, och åker ut en gång, i sidobilden. Älgen är tveksam hela vägen dit |
+| 8 | Bullen åts vid kinden och lämnade en lös kil | bullen stannar vid munnen, andra tuggan tar hela biten |
+| 9 | Lappen såg ut som en ballong (och *ballong* börjar på B) | lappen hänger nu som en bagagelapp i ett kort snöre vid väskans vänstra sida, med hål |
+| 10, 12 | Stilla bilder uppifrån; "tomma" fack med starka siluetter | siluetterna är halvgenomskinliga, andas svagt, och den som frågan gäller vickar; *Två fack är tomma* är 0,8 s kortare |
+| 13 | Bänkens teckning såg ut som ett ben | kritan ritar raka streck: sitsen, ryggens två brädor, stolparna, benen sist |
+| 14 | Locket trycktes ihop till ingenting | bilden byts vid 12 % höjd och rörelsen tar 0,9 s |
+| 16 | *"Banan, bulle, blåbär och bok"* gick före bilden | fyra ord, vart och ett när saken landar, 1,2 s emellan |
+| 17 | Ingen närbild på älgen i hela filmen | tre raka klipp till närbild: när älgen sniffar på bullen, vid nejet till filten och vid *Mums!* |
+| 18 | Väskan och bänken utan skugga | mjuk skugga under båda |
+| 19 | Orden låg snett under sakerna | centrerade |
+
+**Kvar, behöver Sanna eller en ny bild:**
+
+- **11 Bokens siluett** är en senapsgul fyrkant och svår att gissa. Behöver en bok med tydlig rygg, lite på snedden (ny bild eller ny siluett).
+- **14 Älgen puffar inte på väskan** när locket öppnas: lappen hänger nu mellan älgen och väskan. Locket öppnas av sig självt medan älgen lutar sig fram.
+- **15 Filten uppifrån** är sidobildens filt utdragen på höjden. En rak filt sedd uppifrån är en ny bild.
+- **18 Älgens skugga** ligger kvar på marken när den sitter på bänken (skuggan ritas av den delade älgkoden).
+- **20 B:et** i Fredoka har ett sammanhängande hål i stället för två. Smak: jämför med B-märket i recept 3.

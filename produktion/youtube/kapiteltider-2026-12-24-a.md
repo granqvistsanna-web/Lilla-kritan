@@ -1,0 +1,439 @@
+# Uppmätta replikstarter i filmerna (spår A), underlag för kapitlen
+
+Tiden då varje replik börjar i den färdiga filmen, mätt ur ljudet.
+
+## 061-pl
+
+- 01 · 0:08 · O, jest kredka!
+- 02 · 0:11 · Hmm… co to będzie?
+- 03 · 0:18 · O! Łopatka!
+- 04 · 0:24 · Cześć, szopiku!
+- 05 · 0:28 · Podoba ci się na plaży?
+- 06 · 0:31 · O tak, tu jest super!
+- 07 · 0:36 · Patrz! Łopatka w piasku!
+- 08 · 0:41 · Pokopiemy łopatką?
+- 09 · 0:45 · Hura! Do dzieła!
+- 46 · 0:50 · Kopiemy, kopiemy, kopiemy! O rety, jaki głęboki dołek!
+- 11 · 0:57 · O! W dołku jest woda!
+- 12 · 1:02 · Mała kałuża!
+- 47 · 1:06 · Myjemy łapki! Myju, myju!
+- 14 · 1:11 · No tak, prawdziwy z ciebie szop pracz!
+- 15 · 1:16 · Dolejemy wody?
+- 16 · 1:20 · Zobacz, tam jest dużo wody.
+- 48 · 1:25 · Nabieramy wody w łapki… i szybko do kałuży!
+- 49 · 1:30 · Ojej! Woda uciekła!
+- 19 · 1:36 · Jeszcze raz! Ups! Znowu uciekła!
+- 20 · 1:42 · Oj, woda nie chce zostać w łapkach.
+- 21 · 1:48 · To nie takie łatwe, co?
+- 22 · 1:51 · Hmm… jak zanieść wodę do dołka?
+- 23 · 1:57 · Patrz, kredka coś rysuje na piasku!
+- 24 · 2:04 · Wiaderko! Proszę, szopiku.
+- 25 · 2:09 · Ooo, jakie ładne żółte wiaderko!
+- 26 · 2:14 · Dziękujemy, kredko!
+- 27 · 2:18 · Nabierzemy wody do wiaderka?
+- 28 · 2:22 · No pewnie!
+- 50 · 2:25 · Idzie fala… i wiaderko pełne!
+- 30 · 2:30 · Wlewamy wodę do dołka… chlup!
+- 31 · 2:35 · O, ile wody!
+- 32 · 2:40 · I jeszcze raz! Wlewamy wodę do dołka… chlup!
+- 51 · 2:46 · Ojej, łopatka cała w piasku! Myju, myju!
+- 34 · 2:54 · Hmm… a gdzie jest wiaderko?
+- 35 · 3:00 · Pomożesz szopikowi? Widzisz wiaderko?
+- 36 · 3:08 · Tam jest! Na falach!
+- 37 · 3:12 · Fala oddaje nam wiaderko. Hura!
+- 38 · 3:18 · Wlewamy wodę do dołka… chlup!
+- 39 · 3:23 · Dołek pełen wody! I mamy jeziorko!
+- 40 · 3:30 · Pięknie wyszło!
+- 52 · 3:34 · Chlup, chlup! Oj, chlapie aż tutaj!
+- 42 · 3:40 · Fajna zabawa, szopiku?
+- 53 · 3:45 · Ha, ha! Ale chlapanie!
+- 44 · 3:50 · Pa, pa, szopiku! Pa, pa, wiaderko!
+- 45 · 3:55 · Do zobaczenia!
+
+## 028-de
+
+- 01 · 0:06 · Da kommt der Malstift!
+- 02 · 0:11 · Hm… was wird das wohl?
+- 03 · 0:19 · Oh! Ein Leopard!
+- 04 · 0:24 · Hallo, kleiner Leopard!
+- 05 · 0:30 · Na, willst du im Sand bauen?
+- 06 · 0:39 · Ups! Der Sand rutscht runter!
+- 07 · 0:45 · Och. Der Sand hält einfach nicht.
+- 08 · 0:48 · Hm… was machen wir denn da?
+- 09 · 0:55 · Schau mal, der Malstift malt was!
+- 10 · 1:07 · Ein Eimer! Bitte schön, kleiner Leopard.
+- 11 · 1:13 · Danke, lieber Malstift!
+- 12 · 1:15 · Juhu!
+- 13 · 1:27 · Huch! Ein Eimer auf dem Kopf!
+- 14 · 1:33 · Der Eimer ist ein Hut!
+- 15 · 1:42 · Na, wollen wir jetzt bauen?
+- 16 · 1:49 · Erst ein Sandkuchen. Klopf, klopf… tada!
+- 17 · 1:57 · Und noch einer. Klopf, klopf… tada!
+- 18 · 2:04 · Huch! Und die Schaufel? Wo ist sie denn?
+- 19 · 2:11 · Hilfst du dem Leoparden? Siehst du die Schaufel?
+- 20 · 2:20 · Da ist sie! Hinter dem Eimer!
+- 21 · 2:28 · Klopf, klopf… tada!
+- 22 · 2:34 · Wow! Drei Sandkuchen!
+- 23 · 2:46 · Schau mal, kleine Wellen! Hopp!
+- 24 · 2:53 · Oh, da kommt die nächste Welle! Hüpfst du noch mal?
+- 25 · 2:58 · Hopp!
+- 29 · 3:04 · Oh! Ist das viel Wasser!
+- 30 · 3:07 · Och. Traust du dich noch nicht?
+- 31 · 3:13 · Schau mal, der Malstift malt noch was!
+- 32 · 3:25 · Ein Schwimmring! Bitte schön, kleiner Leopard.
+- 33 · 3:31 · Danke, lieber Malstift!
+- 34 · 3:42 · Hui, du schwimmst ja!
+- 28 · 3:45 · Platsch, platsch! Jetzt wird gebadet!
+- 26 · 3:54 · Tschüss, kleiner Leopard! Tschüss, Eimer!
+- 27 · 4:02 · Viel Spaß noch am Strand! Bis bald!
+
+## 029-de
+
+- 01 · 0:06 · Da kommt der Malstift!
+- 02 · 0:11 · Hm… was wird das wohl?
+- 03 · 0:19 · Oh! Ein Leopard!
+- 04 · 0:25 · Hallo, kleiner Leopard!
+- 05 · 0:31 · Schau mal, so viele Äpfel!
+- 06 · 0:41 · Huch! Der Apfel rollt ja weg!
+- 07 · 0:48 · Oje! Und noch einer!
+- 08 · 0:51 · Hm… was machen wir denn da?
+- 09 · 0:57 · Schau mal, der Malstift malt was!
+- 10 · 1:09 · Ein Korb! Bitte schön, kleiner Leopard.
+- 11 · 1:15 · Danke, lieber Malstift!
+- 12 · 1:18 · Juhu!
+- 13 · 1:25 · Ups! Ein Apfel auf dem Kopf!
+- 14 · 1:33 · Und rein in den Korb! Haha!
+- 15 · 1:40 · Wollen wir jetzt Äpfel pflücken?
+- 30 · 1:46 · Oh! Die Äpfel hängen ja ganz weit oben.
+- 31 · 1:50 · Och. Kommst du nicht ran?
+- 32 · 1:56 · Schau mal! Der Malstift malt noch was!
+- 33 · 2:08 · Ein Hocker! Bitte schön, kleiner Leopard.
+- 34 · 2:14 · Danke, lieber Malstift!
+- 35 · 2:20 · Rauf auf den Hocker! Hopp, hopp!
+- 16 · 2:27 · Erst mal ein Apfel. Rein in den Korb… plopp!
+- 17 · 2:39 · Und noch einer. Rein in den Korb… plopp!
+- 18 · 2:48 · Huch! Ein Apfel fehlt noch. Wo ist er denn hin?
+- 19 · 2:56 · Hilfst du dem Leoparden? Siehst du den Apfel?
+- 20 · 3:06 · Da ist er ja! Hinter dem Baum!
+- 21 · 3:20 · Rein in den Korb… plopp!
+- 22 · 3:26 · Geschafft! Der Korb ist voll!
+- 23 · 3:35 · Hui! Rauf auf den Baum!
+- 24 · 3:41 · Wo ist denn der Leopard?
+- 25 · 3:50 · Kuckuck!
+- 26 · 3:55 · Wo ist denn der Leopard?
+- 27 · 3:59 · Kuckuck! Da bist du ja!
+- 28 · 4:06 · Tschüss, kleiner Leopard! Tschüss, Korb!
+- 29 · 4:13 · Lass dir die Äpfel schmecken! Bis bald!
+
+## 066-de
+
+- 01 · 0:00 · Schau mal! Ein Buch!
+- 02 · 0:03 · Was ist da wohl drin?
+- 03 · 0:05 · Das Buch geht auf!
+- 04 · 0:09 · Im Buch ist Winter! Alles ist weiß.
+- 05 · 0:13 · Da kommt der Hase! Hallo, kleiner Hase!
+- 06 · 0:20 · Was möchtest du heute im Schnee machen?
+- 07 · 0:24 · Ach so, du willst Schlitten fahren!
+- 08 · 0:28 · Aber du hast ja gar keinen Schlitten.
+- 09 · 0:32 · Da kommt der Malstift!
+- 10 · 0:35 · Hm… was wird das wohl?
+- 11 · 0:43 · Ein Schlitten! Ein roter Schlitten!
+- 12 · 0:48 · Bitte schön, kleiner Hase.
+- 13 · 0:51 · Danke, lieber Malstift!
+- 14 · 0:56 · Na, sitzt du gut?
+- 15 · 1:00 · Und jetzt den Berg runter!
+- 16 · 1:04 · Auf die Plätze, fertig… los! Hui!
+- 17 · 1:08 · Juhu, kleiner Hase!
+- 18 · 1:11 · Huch! Da fliegt ein Fäustling weg!
+- 19 · 1:16 · Wo ist der Fäustling denn hin?
+- 20 · 1:20 · Oje. Er ist weg.
+- 21 · 1:24 · Hast du eine kalte Pfote?
+- 22 · 1:29 · Komm, wir suchen den Fäustling zusammen.
+- 23 · 1:32 · Wer piept denn da?
+- 24 · 1:38 · Ein gelber Vogel! Er sitzt im Baum.
+- 25 · 1:42 · Hallo, kleiner Vogel!
+- 26 · 1:45 · Siehst du den rosa Fäustling?
+- 27 · 1:51 · Da! Oben auf dem Ast!
+- 28 · 1:55 · Er hängt an einem kleinen Zweig fest.
+- 29 · 1:59 · Ganz hoch strecken!
+- 30 · 2:02 · Kommst du ran?
+- 31 · 2:06 · Fast! Aber nicht ganz.
+- 32 · 2:11 · Hm… was machen wir denn jetzt?
+- 33 · 2:14 · Der Malstift hat eine Idee!
+- 34 · 2:18 · Schau mal, der Malstift malt was!
+- 35 · 2:25 · Ein Hocker!
+- 36 · 2:29 · Bitte schön, kleiner Hase.
+- 37 · 2:32 · Danke, lieber Malstift!
+- 38 · 2:35 · Eine Stufe.
+- 39 · 2:38 · Zwei Stufen.
+- 40 · 2:41 · Jetzt kommst du ran!
+- 41 · 2:44 · Schön vorsichtig, kleiner Hase.
+- 42 · 2:47 · Huch! Da kommt ja Schnee runter!
+- 43 · 2:51 · Genau auf die Nase!
+- 44 · 2:55 · Schüttel, schüttel! Schnee weg!
+- 45 · 2:59 · Geschafft! Da ist dein Fäustling!
+- 46 · 3:03 · Und wieder anziehen. Toll gemacht, kleiner Hase!
+- 47 · 3:08 · Ein Fäustling… zwei Fäustlinge!
+- 49 · 3:14 · Na, kleiner Hase? Brauchst du eine Pause?
+- 50 · 3:18 · Au ja! Zeit für ein Picknick!
+- 52 · 3:26 · Oh, der Malstift malt wieder was!
+- 53 · 3:29 · Hm… was wird das wohl?
+- 54 · 3:37 · Ein Becher!
+- 55 · 3:42 · Schau mal, wie der dampft!
+- 56 · 3:45 · Da ist warmer Kakao drin!
+- 57 · 3:49 · Bitte schön, kleiner Hase.
+- 58 · 3:51 · Danke, lieber Malstift!
+- 59 · 3:54 · Mit beiden Pfoten festhalten.
+- 60 · 3:58 · Erst mal pusten.
+- 61 · 4:01 · Und jetzt ein kleiner Schluck.
+- 62 · 4:07 · Mmm, lecker! Warmer Kakao!
+- 64 · 4:15 · Hör mal! Der Vogel piept wieder.
+- 66 · 4:20 · Oh! Der Malstift malt Vogelfutter!
+- 67 · 4:25 · Zu zweit schmeckt es am besten.
+- 68 · 4:31 · War das ein schöner Wintertag!
+- 69 · 4:34 · Na, fährst du jetzt mit dem Schlitten nach Hause?
+- 70 · 4:40 · Ja, mach das!
+- 71 · 4:42 · Jetzt sagen wir Tschüss.
+- 72 · 4:45 · Tschüss, kleiner Vogel!
+- 73 · 4:48 · Tschüss, Baum!
+- 74 · 4:51 · Tschüss, lieber Malstift! Danke für deine Hilfe!
+- 75 · 4:56 · Tschüss, Schlitten!
+- 76 · 4:59 · Tschüss, kleiner Hase! Bis bald!
+
+## 062-pl
+
+- 01 · 0:00 · Zobacz! Książeczka!
+- 02 · 0:02 · Och! W książeczce jest lato!
+- 03 · 0:06 · Jakie niebieskie niebo! A gdzie słoneczko?
+- 04 · 0:09 · O, jest kredka!
+- 05 · 0:11 · Hmm… co to będzie?
+- 06 · 0:18 · Hura! Słoneczko!
+- 07 · 0:25 · Cześć, żabko!
+- 08 · 0:29 · Lubisz lato?
+- 09 · 0:31 · Ja też lubię lato!
+- 65 · 0:36 · Ale świeci słoneczko!
+- 66 · 0:39 · Jak cieplutko!
+- 67 · 0:44 · Uff! Ale się spociłaś!
+- 68 · 0:50 · Za gorąco na słoneczku?
+- 69 · 0:53 · Hmm… przydałoby się coś zimnego.
+- 14 · 0:58 · Patrz, kredka coś rysuje!
+- 15 · 1:05 · Lody! Proszę, żabko.
+- 16 · 1:10 · Dziękujemy, kredko!
+- 17 · 1:15 · No to próbujemy! Mniam!
+- 18 · 1:19 · I co, zimne?
+- 19 · 1:22 · Mmm… zimne i pyszne!
+- 20 · 1:28 · Ojej! Lody na nosku!
+- 21 · 1:33 · Ha, ha! Ale śmiesznie!
+- 22 · 1:41 · Lody zjedzone! Uff, nadal gorąco.
+- 23 · 1:49 · A może do wody, żabko?
+- 24 · 1:52 · Tak! Świetny pomysł!
+- 25 · 1:59 · Hop… chlup!
+- 26 · 2:03 · Ach, jak przyjemnie!
+- 47 · 2:07 · Pływamy sobie w stawku!
+- 48 · 2:12 · Chłodna ta woda?
+- 49 · 2:15 · Chlup, chlup, chlup!
+- 27 · 2:19 · I od razu chłodniej!
+- 28 · 2:24 · A co jeszcze mamy latem?
+- 40 · 2:28 · Widzisz kwiatki?
+- 32 · 2:34 · Tak, tu są!
+- 41 · 2:38 · Czerwony kwiatek!
+- 42 · 2:40 · Żółty kwiatek!
+- 43 · 2:41 · I fioletowy… i różowy!
+- 33 · 2:46 · Jakie ładne!
+- 34 · 2:51 · Mmm… jak ślicznie pachną!
+- 70 · 2:57 · Który ci się najbardziej podoba?
+- 71 · 3:00 · Żółty? Tak, jest śliczny.
+- 72 · 3:03 · A mnie się podobają wszystkie!
+- 35 · 3:10 · O, piasek!
+- 50 · 3:12 · Wiaderko i łopatka!
+- 51 · 3:21 · Budujemy zamek z piasku?
+- 52 · 3:24 · Tak! Zaczynamy!
+- 53 · 3:29 · Kopiemy, kopiemy… i do wiaderka!
+- 54 · 3:35 · Odwracamy… i w górę!
+- 55 · 3:39 · Wieża!
+- 56 · 3:46 · Jeszcze raz… i w górę!
+- 57 · 3:51 · Jedna… dwie! Dwie wieże!
+- 36 · 3:59 · Tadam! Zamek z piasku!
+- 76 · 4:05 · Ale to był piękny letni dzień!
+- 77 · 4:10 · Co mówisz, żabko? Jeszcze raz do wody?
+- 78 · 4:14 · Tak, będzie pluskanie!
+- 79 · 4:18 · No to robimy pa, pa!
+- 80 · 4:22 · Pa, pa, słoneczko!
+- 81 · 4:26 · Pa, pa, kwiatki!
+- 82 · 4:29 · Pa, pa, zamku!
+- 83 · 4:32 · Pa, pa, stawku!
+- 84 · 4:36 · Pa, pa, żabko! Do zobaczenia!
+
+## 063-pl
+
+- 01 · 0:00 · Zobacz! Książeczka!
+- 02 · 0:02 · Och! W książeczce jest jesień!
+- 03 · 0:06 · Jakie duże drzewo!
+- 04 · 0:09 · O, jest kredka!
+- 05 · 0:11 · Hmm… co to będzie?
+- 06 · 0:18 · Och! Listek!
+- 07 · 0:23 · Ale dużo listków!
+- 08 · 0:25 · Jesienią listki robią się czerwone i żółte.
+- 09 · 0:31 · A potem spadają… powoli, powolutku.
+- 10 · 0:39 · Cześć, lisku!
+- 11 · 0:44 · Lubisz jesień?
+- 12 · 0:48 · Oj! Ale wieje!
+- 13 · 0:53 · Brrr! Jak zimno!
+- 14 · 0:59 · Hmm… i co teraz?
+- 15 · 1:03 · Patrz, kredka rysuje coś ciepłego!
+- 16 · 1:06 · Wiesz już, co to będzie?
+- 17 · 1:13 · Szalik! Proszę, lisku.
+- 18 · 1:18 · Dziękujemy, kredko!
+- 19 · 1:23 · Zakładamy szalik… i już!
+- 20 · 1:28 · Miękki i ciepły?
+- 21 · 1:31 · Mmm… jak milutko!
+- 22 · 1:36 · O, jaka wielka góra listków!
+- 23 · 1:42 · Wskakujemy w listki?
+- 24 · 1:45 · Tak! Świetny pomysł!
+- 25 · 1:51 · Hop!
+- 26 · 1:55 · I jeszcze raz… hop!
+- 27 · 2:00 · Ha, ha! Listki na głowie!
+- 28 · 2:05 · A co jeszcze mamy jesienią?
+- 29 · 2:10 · Widzisz listki na ziemi?
+- 30 · 2:16 · Czerwony listek.
+- 31 · 2:18 · Żółty listek.
+- 32 · 2:20 · I brązowy listek.
+- 33 · 2:24 · A gdzie są żołędzie?
+- 34 · 2:31 · O, tu są! Jeden… dwa… trzy!
+- 36 · 2:42 · Mmm… pachną lasem.
+- 37 · 2:48 · Kto lubi żołędzie?
+- 38 · 2:53 · Patrz, wiewiórka! Cześć, wiewiórko!
+- 39 · 2:59 · A co tam rośnie?
+- 40 · 3:05 · Grzybek! Czerwony w białe kropki.
+- 41 · 3:10 · To muchomor. Jest trujący, nie jemy go.
+- 42 · 3:14 · Tylko sobie patrzymy!
+- 50 · 3:19 · Och! Kropelka na nosku!
+- 51 · 3:24 · Pada deszczyk! Kap, kap, kap.
+- 52 · 3:30 · Lubisz deszczyk?
+- 53 · 3:36 · Ojej! Mokre łapki!
+- 54 · 3:41 · Patrz, kredka rysuje coś żółtego!
+- 55 · 3:51 · Żółte kaloszki! Proszę, lisku.
+- 56 · 4:01 · Jeden kaloszek… i drugi. Pasują!
+- 57 · 4:08 · O, kałuża!
+- 58 · 4:12 · Wskakujemy do kałuży?
+- 63 · 4:20 · Hop… chlup!
+- 59 · 4:24 · I jeszcze raz… hop… chlup!
+- 60 · 4:29 · Ha, ha! Ale chlapie!
+- 61 · 4:35 · Przestaje padać. Patrz, słoneczko!
+- 64 · 4:45 · Ale to był fajny jesienny dzień!
+- 65 · 4:50 · Co mówisz, lisku? Chce ci się spać?
+- 66 · 4:57 · To hop w listki!
+- 67 · 5:03 · No to robimy pa, pa!
+- 68 · 5:06 · Pa, pa, wiewiórko!
+- 69 · 5:09 · Pa, pa, listki!
+- 70 · 5:12 · Pa, pa, grzybku!
+- 71 · 5:15 · Pa, pa, kałużo!
+- 72 · 5:18 · Pa, pa, lisku! Do zobaczenia!
+
+## 046-pl
+
+- 01 · 0:05 · O, jest kredka!
+- 02 · 0:13 · Hmm… co to będzie?
+- 49 · 0:20 · Stetoskop! Do słuchania!
+- 04 · 0:27 · Cześć, króliczku!
+- 05 · 0:32 · Zobacz, to pani doktor! Dzień dobry, pani doktor!
+- 06 · 0:38 · Dziś wizyta u pani doktor?
+- 07 · 0:45 · Oj, oj. Trochę się wstydzisz?
+- 08 · 0:52 · Pani doktor tylko sprawdzi, jak ładnie rośniesz.
+- 09 · 0:58 · Hmm… i co teraz?
+- 10 · 1:03 · Patrz, kredka coś rysuje!
+- 50 · 1:09 · Pluszowy lamparcik! Proszę, króliczku.
+- 12 · 1:15 · Dziękujemy, kredko!
+- 13 · 1:20 · Och, jaki wielki przytulas!
+- 51 · 1:26 · Lamparcik jest z tobą. Od razu lepiej!
+- 15 · 1:33 · Wskakujemy na leżankę! Hop… i hop!
+- 16 · 1:41 · Zobacz, stetoskop! Pani doktor słucha nim brzuszka.
+- 52 · 1:50 · Najpierw lamparcik. Słuchamy, słuchamy… bum, bum!
+- 18 · 1:57 · Teraz króliczek. Słuchamy, słuchamy… bum, bum!
+- 61 · 2:04 · Och! Zimny ten stetoskop?
+- 62 · 2:07 · I łaskocze! Ha, ha!
+- 19 · 2:14 · Super! Pani doktor posłuchała brzuszka.
+- 63 · 2:17 · Świetnie ci idzie, króliczku!
+- 20 · 2:23 · A gdzie jest twój brzuszek?
+- 21 · 2:29 · Tu jest!
+- 27 · 2:32 · A gdzie są twoje uszka?
+- 28 · 2:38 · Tu są!
+- 22 · 2:42 · A to jest lampka. Zaglądamy do uszek!
+- 53 · 2:48 · Najpierw lamparcik. Patrzymy, patrzymy… super!
+- 24 · 2:55 · Teraz króliczek. Jakie długie uszka! Patrzymy, patrzymy… super!
+- 25 · 3:06 · Ojej! Uszko opadło!
+- 26 · 3:12 · Ha, ha! I znowu w górę!
+- 29 · 3:20 · A teraz zajrzymy do buzi!
+- 54 · 3:24 · Najpierw lamparcik. Buzia szeroko… och! Lamparcik nie otwiera buzi!
+- 31 · 3:35 · Teraz króliczek. Buzia szeroko… aaa!
+- 32 · 3:41 · Brawo! A ty też otworzysz buzię?
+- 33 · 3:47 · Aaa!
+- 55 · 3:55 · Ojej! Gdzie jest lamparcik?
+- 56 · 4:01 · Hmm… gdzie on się schował?
+- 57 · 4:07 · Pomożesz króliczkowi? Widzisz lamparcika?
+- 37 · 4:16 · Jest! Za schodkami!
+- 58 · 4:22 · Tu jesteś, lamparciku!
+- 39 · 4:28 · Patrz! Kredka znowu rysuje.
+- 40 · 4:34 · Gwiazdka! Naklejka!
+- 41 · 4:39 · Jedna dla króliczka.
+- 59 · 4:46 · I jedna dla lamparcika!
+- 43 · 4:52 · Brawo, króliczku! Już po wszystkim!
+- 44 · 4:59 · Dziękujemy, pani doktor!
+- 45 · 5:03 · Pani doktor też kiwa głową!
+- 46 · 5:08 · Do widzenia, pani doktor!
+- 60 · 5:12 · Pa, pa, króliczku! Pa, pa, lamparciku!
+- 48 · 5:19 · Do zobaczenia! 
+
+## 046-de
+
+- 01 · 0:05 · Da kommt der Malstift!
+- 02 · 0:13 · Hm… was wird das wohl?
+- 49 · 0:20 · Ein Stethoskop! Zum Horchen!
+- 04 · 0:27 · Hallo, kleiner Hase!
+- 05 · 0:33 · Schau mal, da ist die Ärztin! Hallo, Frau Doktor!
+- 06 · 0:39 · Heute bist du bei der Ärztin, stimmt's?
+- 07 · 0:46 · Och. Ein bisschen schüchtern?
+- 08 · 0:53 · Die Ärztin schaut nur mal, wie groß und stark du schon bist.
+- 09 · 1:00 · Hm… was machen wir denn da?
+- 10 · 1:05 · Schau mal, der Malstift malt was!
+- 50 · 1:12 · Ein Leopard zum Kuscheln! Bitte schön, kleiner Hase.
+- 12 · 1:18 · Danke, lieber Malstift!
+- 13 · 1:23 · Ooh, ganz fest drücken!
+- 51 · 1:29 · Der Leopard ist mit dabei. Gleich viel besser!
+- 15 · 1:37 · Rauf auf die Liege! Hopp… und hopp!
+- 16 · 1:45 · Schau mal, das Stethoskop! Damit horcht die Ärztin an deinem Bauch.
+- 52 · 1:54 · Erst mal der Leopard. Horch, horch… bumm, bumm!
+- 18 · 2:01 · Jetzt der Hase. Horch, horch… bumm, bumm!
+- 61 · 2:08 · Ooh! Ein bisschen kalt?
+- 62 · 2:11 · Und das kitzelt! Haha!
+- 19 · 2:18 · Prima! Die Ärztin hat deinen Bauch abgehört.
+- 63 · 2:21 · Das machst du ganz toll, kleiner Hase!
+- 20 · 2:28 · Wo ist denn dein Bauch?
+- 21 · 2:33 · Da ist er ja!
+- 27 · 2:37 · Und wo sind deine Ohren?
+- 28 · 2:43 · Da sind sie ja!
+- 22 · 2:47 · Und hier ist eine kleine Lampe. Damit schauen wir in die Ohren.
+- 53 · 2:54 · Erst mal der Leopard. Schauen, schauen… alles prima!
+- 24 · 3:02 · Jetzt der Hase. So lange Ohren! Schauen, schauen… alles prima!
+- 25 · 3:12 · Huch! Da klappt das Ohr runter!
+- 26 · 3:19 · Haha! Und wieder hoch!
+- 29 · 3:26 · Jetzt schauen wir in den Mund!
+- 54 · 3:31 · Erst mal der Leopard. Mund auf… oh! Der geht ja gar nicht auf!
+- 31 · 3:41 · Jetzt der Hase. Mund auf… aaah!
+- 32 · 3:47 · Super! Machst du auch mal den Mund auf?
+- 33 · 3:54 · Aaah!
+- 55 · 4:01 · Oje! Wo ist denn der Leopard?
+- 56 · 4:08 · Hm… wo ist er nur hin?
+- 57 · 4:14 · Hilfst du dem Hasen? Siehst du den Leoparden?
+- 37 · 4:22 · Da ist er ja! Hinter dem Hocker!
+- 58 · 4:29 · Da bist du ja, kleiner Leopard!
+- 39 · 4:35 · Schau mal! Der Malstift malt noch was.
+- 40 · 4:42 · Ein Stern! Ein Aufkleber!
+- 41 · 4:48 · Einer für den Hasen.
+- 59 · 4:55 · Und einer für den Leoparden!
+- 43 · 5:01 · Toll gemacht, kleiner Hase! Fertig!
+- 44 · 5:08 · Danke, Frau Doktor!
+- 45 · 5:12 · Nick, nick!
+- 46 · 5:16 · Tschüss, Frau Doktor!
+- 60 · 5:20 · Tschüss, kleiner Hase! Tschüss, Leopard!
+- 48 · 5:27 · Bis bald! 

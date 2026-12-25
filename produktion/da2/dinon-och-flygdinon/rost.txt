@@ -1,0 +1,24 @@
+a01-bo [happy] Titta, ett bo! Med tre ägg.
+a02-rullar-ivag [surprised] Oj! Ett ägg vickar och rullar iväg!
+a03-vill-hem [warm] Hör! Ägget piper. Det vill hem till boet.
+a04-inte-rakt [giggly] Haha! Ägget rullar inte rakt.
+a05-puff [happy] En liten puff i taget. Då går det!
+a06-ner-igen [surprised] Nästan uppe! Men så rullar det ner igen.
+b01-svamp [curious] Kritan ritar … en svamp!
+b02-tar-emot [happy] Svampen stoppar ägget! Nu kan rosa dinon vila.
+b03-en-till [happy] En svamp till!
+b04-snart-hemma [warm] Mitt i backen. Snart hemma, lilla ägget.
+b05-hogst-upp [playful] Och en till, högst upp!
+b06-hemma [proud] Hemma! Hemma i boet.
+b07-tack [warm] Tack, kritan!
+c01-skugga [curious] Titta, en skugga! En skugga med vingar.
+c02-mamma [happy] Där kommer äggens mamma! En flygödla.
+c03-sa-stor [surprised] Oj, så stor mamman är!
+c04-raknar [curious] Mamman räknar. En. Två. Tre!
+c05-alla-tre [happy] Alla tre!
+c06-sin-mamma [warm] Nu är ägget hos sin mamma.
+c07-hej-da-agget [warm] Hej då, lilla ägget.
+c08-saga-hej-da [surprised] Oj! Ägget vill också säga hej då.
+c09-tack-hjalpen [warm] Tack för hjälpen, rosa dinon!
+c10-alla-vickar [laughs] Haha! Nu vickar alla tre!
+c11-hej-da [warm] Hej då, rosa dinon! Hej då, flygödlan!

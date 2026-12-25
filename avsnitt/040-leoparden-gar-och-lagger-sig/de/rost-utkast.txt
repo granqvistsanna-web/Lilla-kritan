@@ -4,7 +4,7 @@
 04-hej-leoparden  [happy] Hallo, kleiner Leopard!
 05-sager-hej  [happy] Der Leopard sagt Hallo!
 06-kvall-jul  [warm] Es ist schon Abend. Und bald ist Weihnachten!
-07-kul-det-ska-bli  [happy] Ooh, da freuen wir uns schon!
+07-kul-det-ska-bli  [happy] Ooh, darauf freuen wir uns schon!
 08-gor-i-ordning  [cheerful] Jetzt machen wir uns bettfertig.
 09-tvattar-tassarna  [cheerful] Erst mal Pfoten waschen. Plitsch, platsch!
 10-rena-tassar  [happy] Alles sauber!
@@ -43,6 +43,6 @@
 43-blasa-ut-ljusen  [playful] Und jetzt die Kerzen auspusten. Fff!
 44-god-natt  [warm] Gute Nacht, Teddy. Gute Nacht, Schnee.
 45-stjarnan-lyser  [warm] Und der Stern leuchtet so schön.
-46-sa-trott  [warm] So müde, kleiner Leopard.
+46-sa-trott  [warm] Du bist ja ganz müde, kleiner Leopard.
 47-god-natt-leoparden  [warm] Gute Nacht, kleiner Leopard! Gute Nacht, Teddy!
 48-hej-da-vi-ses  [warm] Schlaf schön! Bis bald!

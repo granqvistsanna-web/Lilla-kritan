@@ -30,3 +30,21 @@ three.js `normalMatrix`). En kontur (`linje`) får papperets tänder i rutor om 
 Jämfört med filmen ligger strecken på samma ställen (20 s, 21/12).
 
 Används med `[patch.crates-io]` i avsnittens Cargo.toml.
+
+## Inte lappat: flera GPU-rörledningar i `fframes_skia_renderer` (läst 2026-12-25)
+
+`SkiaPipelineConcurrencyPolicy::MaxPerformance` ger enstaka bildrutor där en figur får en annan figurs del eller saknar en
+egen (113: 4–15 av 5 000, olika varje rendering; `OnePipeline` gav tre identiska renderingar utan fel). Filmerna kör därför
+`OnePipeline` (se Fallgropar i `format/fframes.md`). Källkoden lästes utan att något byggdes:
+
+- Rust-lagret skickar aldrig ett Skia-objekt mellan rörledningarna: varje tråd har sin egen `DirectContext` och sina egna
+  sparade bilder (`skia_pipeline.rs:469`, `render/mod.rs:139-171`), och delbilderna är lata rasterbilder över mediats egna
+  bildpunkter (`render/image.rs:21-45`). Felet ligger alltså under Rust, i Skia (Ganesh/Metal) eller Metal. Orsaken är okänd.
+- Det rörledningarna delar är en enda `MTLCommandQueue` utan lås (`backends/metal.rs:33/45, 134-137`, `backends/mod.rs:104-112`).
+- En rotlagning skulle börja i `SkiaMetalCtx::create_context` (`backends/metal.rs:132-138`): en egen kommandokö per
+  rörledning (`device.new_command_queue()` i en ny `mtl::BackendContext`). Inte provat. Hjälper inte det: ett gemensamt
+  kölås, `MIPMAP_SCALE = 0.0` (`render/mod.rs:1284`) eller `reduce_ops_task_splitting = No` (`backends/metal.rs:127`),
+  och körning med `MTL_DEBUG_LAYER=1 MTL_SHADER_VALIDATION=1`.
+- Att lappa: kopiera craten (716 kB, version 1.5.0 kvar, `tests/` och `examples/` med eller strukna ur dess Cargo.toml) hit
+  och lägg en rad i `[patch.crates-io]` som för `fframes_three_d`. `skia-safe` 0.153.3 är oförändrad, så Skia byggs inte om.
+- Prov att mäta med: `produktion/fframes-bok/prov/tre/` (tre figurer i en bildruta, jämför flera rörledningar mot en).

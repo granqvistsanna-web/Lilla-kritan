@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><title>115 miniatyrer</title>
+<!-- Avsnitt 115, två förslag i färgstrimman (skill `miniatyrer`). ?v=a | b. Strimman, titeln, cirkeln och etiketten ritas av verktyg/miniatyr.js,
+     väggfärgerna är filmens (DAGAR i ../fframes/src/veckan.rs). Render: node render.mjs -->
+<style>
+  @font-face { font-family: Fredoka; font-weight: 600; src: url(../fframes/media/fredoka-600.ttf); }
+  html, body { margin: 0; } svg { display: block; width: 1280px; height: 720px; }
+</style>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"><defs>
+  <filter id="skugga" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#5b4630" flood-opacity=".26"/></filter>
+</defs><g id="bild"></g><g id="topp"></g></svg>
+<script src="../../../verktyg/miniatyr.js"></script>
+<script>
+const VAGG = ['#F2B53A', '#F07A5F', '#5DB85C', '#2A8C7A', '#3F6EA6', '#8A6BBE', '#D9534A'], PAPPER = '#FAF8F2', REK = '../../../assets/rekvisita/';
+const V = { a: { farg: VAGG[0], titel: ['Älgens', 'vecka'], lar: 'Lär dig dagarna' }, b: { farg: VAGG[1], titel: ['Älgens', 'vecka'], lar: 'Lär dig dagarna' } };
+const bild = (href, x, y, w, h, extra = '') => `<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+const prickar = (x0, y1) => { let s = ''; for (let r = 0, y = 60; y < y1; y += 130, r++) for (let x = x0 + (r % 2) * 80; x < 1300; x += 160) s += `<circle cx="${x}" cy="${y}" r="9"/>`; return `<g fill="#fff" opacity=".13">${s}</g>`; };
+const SCEN = {
+  // A: strimman är måndagens vägg och de sex andra dagarna följer efter den, i veckans ordning. Älgen vinkar
+  a: () => VAGG.slice(1).map((f, i) => { const x = 540 + 138 * i; return `<path d="M${x} -10 h140 l-128 740 h-140Z" fill="${f}"/>${i ? `<path d="M${x} -10 l-128 740" stroke="${PAPPER}" stroke-width="9"/>` : ''}`; }).join('')
+    + `<path d="M1368 -10 l-128 740 h200 v-740Z" fill="${VAGG[6]}"/>`,
+  // B: torsdagens vägg, älgen vid pannkakorna
+  b: () => `<rect width="1280" height="720" fill="${VAGG[3]}"/>${prickar(420, 540)}<rect y="600" width="1280" height="120" fill="${PAPPER}"/>`,
+};
+const FIGUR = { a: ['algen-vinkar.png', 935, 92, 0.72], b: ['algen-glad.png', 968, 92, 0.72] };   // fil, mitten x, hornens topp y, skala
+(async () => {
+  const v = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a', m = V[v], [fil, x, y, s] = FIGUR[v];
+  const im = new Image(); im.src = fil; await im.decode();
+  let extra = '';
+  if (v === 'b') extra = bild(REK + 'tallrik/cut/tallrik.png', 474, 476, 992 * .4, 557 * .4, 'filter="url(#skugga)"') + bild(REK + 'pannkakor/cut/pannkakor-trave.png', 526, 452, 727 * .4, 342 * .4);
+  document.getElementById('bild').innerHTML = SCEN[v]() + bild(fil, x - im.width * s / 2, y, im.width * s, im.height * s, 'filter="url(#skugga)"') + extra;
+  await miniatyr.strimma(document.getElementById('topp'), { farg: m.farg, titel: m.titel, cirkel: ['5', 'min'], lar: m.lar });
+  document.body.dataset.klar = '1';
+})();
+</script></html>

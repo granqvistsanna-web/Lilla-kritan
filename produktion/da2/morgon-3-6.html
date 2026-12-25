@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dinoland 3–6, morgonen 25/12</title>
+<!-- Öppnas lokalt (dubbelklick). Filmerna och bilderna läses ur mapparna bredvid. Pumice-färgerna hämtas från nätet, med reserv nedan. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://granqvistsanna-web.github.io/pumice/tokens.css">
+<style>
+:root { --m-ink: var(--ink, #17181a); --m-ink2: var(--ink-2, #3c3b37); --m-ink4: var(--ink-4, #6f6e68);
+  --m-bg: var(--bg, #fff); --m-wash: var(--wash, rgba(23,24,26,.06)); --m-wash2: var(--wash-2, rgba(23,24,26,.10));
+  --m-ok: var(--ok, #15803d); --m-ember: var(--ember, #b8431c); --m-warn: #8a6100; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--m-bg); color: var(--m-ink2); font: 400 15px/1.5 var(--font-ui, "Inter", "Helvetica Neue", Arial, sans-serif); -webkit-font-smoothing: antialiased; }
+main { max-width: 1720px; margin: 0 auto; padding: 40px clamp(16px, 2vw, 32px) 96px; }
+h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; font-weight: 500; color: var(--m-ink); margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em; font-weight: 500; color: var(--m-ink); margin: 72px 0 8px; }
+h3 { font-size: 17px; line-height: 1.25; letter-spacing: -.02em; font-weight: 500; color: var(--m-ink); margin: 0; }
+p.lead { font-size: 16px; line-height: 1.55; color: var(--m-ink4); max-width: 760px; margin: 0 0 24px; }
+a { color: inherit; }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--m-wash); font-size: 11px; letter-spacing: .01em; font-weight: 500; color: var(--m-ink2); white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--m-ink); color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
+.pill.soft { background: var(--m-wash); color: var(--m-ink); }
+.pill:hover { opacity: .88; } .pill.soft:hover { background: var(--m-wash2); opacity: 1; }
+:focus-visible { outline: 2px solid var(--signal, #2231dd); outline-offset: 2px; }
+
+/* Bestäm: det enda som väntar på Sanna */
+.bestam { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bestam li { background: var(--m-wash); border-radius: 28px; padding: 20px 24px; }
+.bestam b { display: block; font-weight: 500; color: var(--m-ink); font-size: 17px; letter-spacing: -.02em; margin: 8px 0 4px; }
+.bestam span.t { font-size: 14px; color: var(--m-ink2); }
+
+/* Fyra avsnitt bredvid varandra, raderna i linje (subgrid) */
+.fyra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; row-gap: 0; }
+@media (max-width: 1180px) { .fyra { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px)  { .fyra { grid-template-columns: minmax(0, 1fr); } }
+.avsnitt { display: grid; grid-template-rows: subgrid; grid-row: span 8; background: var(--surface, #f7f7f6); border-radius: 28px; padding: 20px; margin-bottom: 16px; row-gap: 20px; min-width: 0; }
+.avsnitt header { display: flex; flex-direction: column; gap: 8px; }
+.avsnitt header .rad { display: flex; gap: 6px; flex-wrap: wrap; }
+.avsnitt video, .avsnitt img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--m-wash); }
+.avsnitt video { aspect-ratio: 16 / 9; }
+.knappar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.del h4 { font-size: 12px; line-height: 1.6; font-weight: 500; color: var(--m-ink4); margin: 0 0 6px; }
+.del ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.del li { font-size: 14px; line-height: 1.45; padding-left: 16px; position: relative; overflow-wrap: anywhere; }
+.del li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--m-ink4); }
+.del.val li::before { background: var(--m-warn); }
+.del.bestam-del li::before { background: var(--m-ember); }
+.del.fynd li.ok::before { background: var(--m-ok); }
+.del.fynd li.kvar::before { background: var(--m-ember); }
+.del p { margin: 0; font-size: 14px; color: var(--m-ink4); }
+.del .yt { font-size: 13px; color: var(--m-ink2); background: var(--m-wash); border-radius: 12px; padding: 10px 12px; margin-top: 8px; overflow-wrap: anywhere; }
+figure { margin: 0; } figcaption { font-size: 12px; line-height: 1.6; color: var(--m-ink4); margin-top: 6px; }
+.bred { background: var(--surface, #f7f7f6); border-radius: 28px; padding: 20px; }
+.bred img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.tva { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.hallet { columns: 2 320px; column-gap: 32px; margin: 0; padding: 0; list-style: none; max-width: 1100px; }
+.hallet li { break-inside: avoid; padding: 0 0 12px 16px; position: relative; font-size: 15px; }
+.hallet li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--m-ink4); }
+.hallet b { font-weight: 500; color: var(--m-ink); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Natten 24–25 december</span>
+  <h1>Dinoland 3–6 i den långa dalen</h1>
+  <p class="lead" id="ingress"></p>
+
+  <h2 style="margin-top:40px">Det här väntar på dig</h2>
+  <p class="lead">Allt annat nedan är redan gjort. Valen jag tog åt dig står under varje avsnitt och ändras lätt tillbaka.</p>
+  <ul class="bestam" id="bestam"></ul>
+
+  <h2>De fyra avsnitten</h2>
+  <p class="lead">Filmerna är förhandsvisningar i liten storlek (960 × 540) med samma ljud, repliker och tider som förut. Bara platsen är ny.</p>
+  <div class="fyra" id="fyra"></div>
+
+  <h2>Avsnitt 6: grottan eller gläntan</h2>
+  <p class="lead" id="plats6-text"></p>
+  <div class="tva" id="plats6"></div>
+
+  <h2>Hållet tills du säger till</h2>
+  <ul class="hallet" id="hallet"></ul>
+</main>
+
+<script>
+// Allt innehåll står här. Sökvägarna är relativa till produktion/da2/.
+const SIDA = "https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#";
+
+const INGRESS = "Alla fyra avsnitten står nu på var sin plats i dalen och finns som hela filmer. Inget är committat, inget är uppladdat till YouTube och inget har kostat krediter. Introt är orört.";
+
+const BESTAM = [
+  { ep: "Avsnitt 6", rubrik: "Grottan eller gläntan?", text: "Avsnitt 4 gungar vid klippans kant, tre meter från grottan där 6 somnar. Filmen är byggd vid grottan. Gläntan i skogen finns som stillbilder längre ner." },
+  { ep: "Avsnitt 6", rubrik: "Den nya kudden", text: "Kudden ligger nu snett in under huvudena i stället för framför magen. Det gäller även den gamla platsen. Säg till om den ska tillbaka." },
+  { ep: "Avsnitt 5", rubrik: "Ska Dammen se likadan ut överallt?", text: "Avsnittets egen damm gäller i filmen. Dalens damm, som syns från de andra platserna, har en annan form och en högre fräkenvägg." },
+  { ep: "Alla fyra", rubrik: "Godkänn platserna", text: "Efter ditt ja: commit, och slutrendering i 1920 × 1080 i molnet." },
+];
+
+const AVSNITT = [
+  { n: 3, mapp: "dinon-gommer-sig", namn: "Dinon gömmer sig", plats: "Skogsbrynet", langd: "3:54", kort: "dinoland-3-dal",
+    andrat: [
+      "Hela filmen på nya platsen. Skogsväggen står bakom palmen, buskarna på den öppna ängen.",
+      "Busken är ljusare och linjen tunnare i närbilderna 2:23 och 2:38.",
+      "Palmerna vid horisonten är flyttade i 1:30 och 3:25. En stack upp ur huvudet som en tofs.",
+      "Lövet på nosen (1:24) täcker nu ögat bakom det.",
+      "Buskarnas tuvor växer upp när busken landar.",
+    ],
+    val: [
+      "Gömpalmen är omritad i skogens färger, utan frukter.",
+      "Skogen flyttas i sidled mellan klippen, så att ingen stam står bakom ett huvud. Den står still inom varje bild.",
+      "Titeln har två moln i stället för fyra.",
+    ],
+    bestam: ["Godkänn platsen."],
+    fynd: null,
+    inte: ["Uppspelad med ljud.", "Hela filmen i 1920 × 1080 (sju stillbilder är sedda)."],
+    yt: null },
+  { n: 4, mapp: "dinorna-gungar", namn: "Dinorna gungar", plats: "Klippans kant (ditt val)", langd: "3:26", kort: "dinoland-4-dal",
+    andrat: [
+      "Vassen är flyttad längre åt vänster. Enstaka strån stack upp ur huvudet i åtta bilder.",
+      "Palmerna vid horisonten står nu fritt mellan rosa dinon och klippan.",
+      "Två stenar i dammen och en vasstuva vid stranden är borta.",
+      "Sanden i grottans mynning har en mjuk kant.",
+      "Bäcken är gömd. Den syntes som blå streck i ängen.",
+    ],
+    val: [
+      "Introt börjar 5° högre upp i himlen, annars stack klippan upp bakom titeln.",
+      "En ormbunke på klippans avsats är suddad. Den såg ut att sväva.",
+      "Stocken är lite mörkare och rödare.",
+    ],
+    bestam: ["Godkänn platsen."],
+    fynd: null,
+    inte: ["Uppspelad med ljud efter nattens rättningar.", "Hela filmen i 1920 × 1080 (16 stillbilder är sedda)."],
+    yt: null },
+  { n: 5, mapp: "dinon-vill-bada", namn: "Dinon vill bada", plats: "Dammen", langd: "3:50", kort: "dinoland-5-dal",
+    andrat: [
+      "Hela filmen på nya platsen. Bäcken är en torr sandfåra tills vattnet kommer 1:57.",
+      "Bäcken har dammens sandstränder i stället för en grå kant.",
+      "Mynningen är rundad och utan skarv där bäcken möter dammen.",
+      "Trädormbunkens stam går hel upp i kronan.",
+      "Små tuvor framför växternas fötter, som var platt avskurna.",
+    ],
+    val: [
+      "Avsnittets egen damm gäller. Dalens damm är gömd.",
+      "Fräkenväggen är 2,1 m hög och flyttas i klippen till molnbilderna.",
+      "Trädormbunken är inte gjord om i Flow. Felet satt i toppen och är lagat.",
+    ],
+    bestam: ["Godkänn platsen.", "Ska dalens damm göras om efter den här?"],
+    fynd: null,
+    inte: ["Uppspelad med ljud.", "Tempot i vinden och vattnet.", "Hela filmen i 1920 × 1080."],
+    yt: null },
+  { n: 6, mapp: "god-natt-dinon", namn: "God natt, dinon", plats: "Klippan, framför grottan", langd: "3:37", kort: "dinoland-6-dal",
+    andrat: [
+      "Hela filmen vid grottan, i de tre kvällsljusen.",
+      "Valvet är större i akt 3, så att rosa dinon ryms under det.",
+      "Täcket lägger sig över kuddens ände (1:57). Det gick rakt igenom.",
+      "Bladet svepte genom lilla dinons hals (1:15). Rättat på båda platserna.",
+      "Violett rand och orange strimmor i mynningens kanter är borta.",
+    ],
+    val: [
+      "Avsnittet stannar vid grottan. Gläntan finns som stillbilder.",
+      "Dalen vrids ett kvarts varv mellan akt 1 och 2, så att grottan står bakom sängen.",
+      "Kudden ligger snett under huvudena, även på den gamla platsen.",
+    ],
+    bestam: ["Grottan eller gläntan?", "Är kudden bra så?"],
+    fynd: null,
+    inte: ["Uppspelad med ljud.", "Hela filmen i 1920 × 1080 (fyra stillbilder är sedda)."],
+    yt: null },
+];
+
+const PLATS6_TEXT = "Samma tre ljus och samma kameror. Grottan är byggd som film. Gläntan är bara stillbilder än så länge.";
+const PLATS6 = [
+  { bild: "god-natt-dinon/st/dal-tre-ljus.jpg", text: "Grottan (filmen är byggd här)" },
+  { bild: "god-natt-dinon/st/dal-glantan-tre-ljus.jpg", text: "Gläntan i skogen (bara stillbilder)" },
+];
+
+const HALLET = [
+  ["Commit och push.", "Allt ligger bara i arbetsmappen. I gits senaste version är kudden i avsnitt 6 helt svart, så committa före en molnrendering."],
+  ["Slutrendering i 1920 × 1080.", "Görs i molnet när platserna är godkända."],
+  ["YouTube.", "Inget är uppladdat. Texterna och miniatyrerna är utkast."],
+  ["Introt.", "Filmerna har titeln i himlen som förut. Flygturen läggs på när du har bestämt vilket intro som gäller."],
+  ["Engelska, tyska och polska.", "Väntar tills svenskan är godkänd."],
+  ["Krediter.", "Inga är använda i natt. Nya bilder är gjorda i Google Flow för 0 krediter."],
+];
+
+// ---------- bygg sidan ----------
+const el = (t, klass, text) => { const e = document.createElement(t); if (klass) e.className = klass; if (text != null) e.textContent = text; return e; };
+const lista = (rader, klassAv) => { const ul = el("ul"); for (const r of rader) { const li = el("li", klassAv ? klassAv(r) : "", typeof r === "string" ? r : r.text); ul.append(li); } return ul; };
+const del = (rubrik, klass, barn) => { const d = el("div", "del " + klass); d.append(el("h4", "", rubrik), barn); return d; };
+
+document.getElementById("ingress").textContent = INGRESS;
+for (const b of BESTAM) { const li = el("li"); li.append(el("span", "tag", b.ep), el("b", "", b.rubrik), el("span", "t", b.text)); document.getElementById("bestam").append(li); }
+
+for (const a of AVSNITT) {
+  const k = el("article", "avsnitt");
+  const h = el("header"); const rad = el("div", "rad");
+  rad.append(el("span", "tag", "Dinoland " + a.n), el("span", "tag", a.plats), el("span", "tag", a.langd));
+  h.append(rad, el("h3", "", a.namn));
+
+  const film = el("div");
+  const v = el("video"); v.controls = true; v.preload = "none"; v.poster = "morgon/" + a.n + ".jpg"; v.src = a.mapp + "/" + a.mapp + "-dalen.mp4";
+  const kn = el("div", "knappar");
+  const l1 = el("a", "pill", "Ge feedback"); l1.href = SIDA + a.kort;
+  const l2 = el("a", "pill soft", "Före och efter"); l2.href = a.mapp + "/st/dal-fore-efter-2.jpg";
+  kn.append(l1, l2); film.append(v, kn);
+
+  const mini = el("div", "del");
+  mini.append(el("h4", "", "Miniatyr och YouTube-titel (utkast)"));
+  const fig = el("figure"); const bild = el("img"); bild.alt = "Utkast till miniatyr för " + a.namn; bild.loading = "lazy";
+  bild.src = a.mapp + "/thumbnail/miniatyr-dinoland.png";
+  bild.onerror = () => { fig.replaceWith(el("p", "", "Miniatyren är inte klar än.")); };
+  fig.append(bild); mini.append(fig);
+  if (a.yt) mini.append(el("div", "yt", a.yt));
+
+  const fynd = a.fynd
+    ? del("Oberoende granskning: " + a.fynd.rubrik, "fynd", lista(a.fynd.rader, r => r.ok ? "ok" : "kvar"))
+    : del("Oberoende granskning", "fynd", el("p", "", "Pågår."));
+
+  k.append(h, film, mini,
+    del("Ändrat i natt", "", lista(a.andrat)),
+    del("Val jag tog åt dig", "val", lista(a.val)),
+    del("Du bestämmer", "bestam-del", lista(a.bestam)),
+    fynd,
+    del("Inte kontrollerat", "", lista(a.inte)));
+  document.getElementById("fyra").append(k);
+}
+
+document.getElementById("plats6-text").textContent = PLATS6_TEXT;
+for (const p of PLATS6) { const b = el("div", "bred"); const f = el("figure"); const a = el("a"); a.href = p.bild; const i = el("img"); i.src = p.bild; i.alt = p.text; i.loading = "lazy"; a.append(i); f.append(a, el("figcaption", "", p.text)); b.append(f); document.getElementById("plats6").append(b); }
+
+for (const [b, t] of HALLET) { const li = el("li"); li.append(el("b", "", b + " "), document.createTextNode(t)); document.getElementById("hallet").append(li); }
+</script>
+</body>
+</html>

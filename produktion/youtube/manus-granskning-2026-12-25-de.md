@@ -87,7 +87,7 @@ Fil: [`avsnitt/040-leoparden-gar-och-lagger-sig/de/rost-utkast.txt`](../../avsni
 
 - **03:** Oj! En adventsstjärna! → *Oh! Ein Adventsstern!*
 - **06:** Det är kväll nu. Och snart är det jul! → *Es ist schon Abend. Und bald ist Weihnachten!*
-- **07:** Åh, vad kul det ska bli! → *Ooh, da freuen wir uns schon!*
+- **07:** Åh, vad kul det ska bli! → *Ooh, darauf freuen wir uns schon!*
 - **30:** Titta, nallen! Nallen har en tomteluva. Vad fint! → *Schau mal, der Teddy! Der hat ja eine Weihnachtsmütze auf! Wie süß!*
 - **35:** Oj då. Leoparden vill inte släcka julljusen. → *Och. Die Weihnachtskerzen sollen anbleiben?*
 - **36:** Julljusen är så fina. → *Die Kerzen sind aber auch schön!*
@@ -110,7 +110,7 @@ Betyder: Leoparden går och lägger sig | Godnattsaga för små barn: en stjärn
 | 04-hej-leoparden | Hej, leoparden! Hej, hej! | Hallo, kleiner Leopard! | Hej, lilla leoparden! |
 | 05-sager-hej | Leoparden säger hej! | Der Leopard sagt Hallo! | Leoparden säger hej! |
 | 06-kvall-jul | Det är kväll nu. Och snart är det jul! | Es ist schon Abend. Und bald ist Weihnachten! | Det är redan kväll. Och snart är det jul! |
-| 07-kul-det-ska-bli | Åh, vad kul det ska bli! | Ooh, da freuen wir uns schon! | Åh, det ser vi fram emot! |
+| 07-kul-det-ska-bli | Åh, vad kul det ska bli! | Ooh, darauf freuen wir uns schon! | Åh, det ser vi fram emot! |
 | 08-gor-i-ordning | Nu gör vi oss i ordning för att sova. | Jetzt machen wir uns bettfertig. | Nu gör vi oss i ordning för sängen. |
 | 09-tvattar-tassarna | Först tvättar vi tassarna. Plask, plask! | Erst mal Pfoten waschen. Plitsch, platsch! | Först tvättar vi tassarna. Plask, plask! |
 | 10-rena-tassar | Rena tassar! | Alles sauber! | Alldeles rent! |
@@ -149,7 +149,7 @@ Betyder: Leoparden går och lägger sig | Godnattsaga för små barn: en stjärn
 | 43-blasa-ut-ljusen | Nu kan leoparden blåsa ut ljusen. Fff … | Und jetzt die Kerzen auspusten. Fff! | Och nu blåser vi ut ljusen. Fff! |
 | 44-god-natt | God natt, lampan. God natt, nallen. God natt, snön. | Gute Nacht, Teddy. Gute Nacht, Schnee. | God natt, nallen. God natt, snön. |
 | 45-stjarnan-lyser | Stjärnan lyser så fint. | Und der Stern leuchtet so schön. | Och stjärnan lyser så fint. |
-| 46-sa-trott | Leoparden är så trött. | So müde, kleiner Leopard. | Så trött, lilla leoparden. |
+| 46-sa-trott | Leoparden är så trött. | Du bist ja ganz müde, kleiner Leopard. | Så trött, lilla leoparden. |
 | 47-god-natt-leoparden | God natt, leoparden. God natt, nallen. | Gute Nacht, kleiner Leopard! Gute Nacht, Teddy! | God natt, lilla leoparden! God natt, nallen! |
 | 48-hej-da-vi-ses | Hej då! Vi ses snart! | Schlaf schön! Bis bald! | Sov gott! Vi ses snart! |
 
@@ -344,7 +344,7 @@ Betyder: Grisen matar fåglarna | Bilderbok för små barn: fåglar på vintern
 | 19-en-tva-tre-faglar | En fågel … två fåglar … tre fåglar! | Ein Vogel… zwei Vögel… drei Vögel! | En fågel … två fåglar … tre fåglar! |
 | 20-lilla-fageln-ocksa | Nu får den lilla fågeln också. Mums! | Jetzt bekommt der kleine Vogel auch was. Lecker! | Nu får den lilla fågeln också något. Gott! |
 | 21-faglarnas-mat | Nej, nej, grisen. Det är fåglarnas mat. | Nein, nein, kleines Schwein! Das ist doch für die Vögel. | Nej, nej, lilla grisen! Det är ju till fåglarna. |
-| 22-pratar-med-varandra | Ni pratar visst med varandra. | Na, unterhaltet ihr euch? | Nå, sitter ni och pratar med varandra? |
+| 22-pratar-med-varandra | Ni pratar visst med varandra. | Na, erzählt ihr euch was? | Nå, sitter ni och pratar med varandra? |
 | 23-saga-pip | Kan du säga pip, grisen? | Kannst du piep sagen, kleines Schwein? | Kan du säga pip, lilla grisen? |
 | 24-blev-ett-noff | Det blev ett noff! | Haha! Das war ja ein Grunzer! | Ha ha! Det var ju ett noff! |
 | 25-fagel-pa-huvudet | Oj! En fågel på huvudet! | Huch! Ein Vogel auf deinem Kopf! | Oj! En fågel på ditt huvud! |
@@ -483,7 +483,7 @@ Betyder: Katten åker buss | Bilderbok för små barn: med bussen till farmor/mo
 | 17-nu-aker-bussen-brum | Nu åker bussen. Brum, brum! | Jetzt fährt der Bus los. Brumm, brumm! | Nu kör bussen iväg. Brum, brum! |
 | 18-vi-tittar-ut-genom | Vi tittar ut genom fönstret. Snö … och granar … | Wir schauen aus dem Fenster. Schnee… und Tannen. | Vi tittar ut genom fönstret. Snö … och granar. |
 | 19-roda-hus-med-ljus | Röda hus. Med ljus i fönstren. | Rote Häuser. Mit Lichtern in den Fenstern. | Röda hus. Med ljus i fönstren. |
-| 20-och-en-sjo-med | Och en sjö med is. Blank, blank! | Und ein See mit Eis. Glitzer, glitzer! | Och en sjö med is. Glitter, glitter! |
+| 20-och-en-sjo-med | Och en sjö med is. Blank, blank! | Und ein zugefrorener See. Glitzer, glitzer! | Och en sjö med is. Glitter, glitter! |
 | 21-titta-dar-aker-nagon | Titta! Där åker någon pulka. Det är kaninen! | Oh! Da fährt jemand Schlitten. Das ist ja der Hase! | Åh! Där åker någon pulka. Det är ju kaninen! |
 | 22-vinka-till-kaninen | Vinka till kaninen! | Wink mal dem Hasen! | Vinka till kaninen! |
 | 23-hej-kaninen | Hej, kaninen! | Hallo, kleiner Hase! | Hej, lilla kaninen! |
@@ -576,7 +576,7 @@ Betyder: Kaninen bygger ett torn av snö | Bilderbok för små barn: en snölykt
 | 30-som-en-julgran | Oj … det ser ut som en julgran! | Oh… das sieht ja aus wie ein Weihnachtsbaum! | Åh … det ser ju ut som en julgran! |
 | 31-kritan-ritar-igen | Titta! Kritan ritar igen. | Schau mal! Der Malstift malt noch was. | Titta! Kritan ritar något mer. |
 | 32-titta-noga | Titta noga. Vad blir det? | Schau genau hin. Was wird das wohl? | Titta noga. Vad blir det, månne? |
-| 33-ett-ljus | Ett ljus! Titta, det lyser! | Eine Kerze! Schau mal, sie leuchtet! | Ett ljus! Titta, det lyser! |
+| 33-ett-ljus | Ett ljus! Titta, det lyser! | Eine Kerze! Und sie leuchtet! | Ett ljus! Titta, det lyser! |
 | 34-en-snolykta | En snölykta! | Eine Schneelaterne! | En snölykta! |
 | 35-tack-kritan-2 | Tack, kritan! | Danke, lieber Malstift! | Tack, kära kritan! |
 | 36-rakna-tornen | Ska vi räkna tornen? Ett … två … tre! | Zählen wir die Türme? Eins… zwei… drei! | Ska vi räkna tornen? Ett … två … tre! |
@@ -620,7 +620,7 @@ Utan omtagningar. ElevenLabs räknar även taggarna.
 | 042 rad 27 | *Juhu! Pipi im Töpfchen!* | *Prima, du gehst aufs Töpfchen!* | Samma glada rad som i 060 |
 | 042 rad 41 | *Pfoten waschen!* (tassarna) | *Hände waschen!* | Ordlistan: inte *Hände* på djur. Titeln säger *Händewaschen*, för det söker föräldrar på |
 | 043 rad 15 | *Weihnachtsfutter für die Vögel!* (julmat till fåglarna) | *Eine Korngarbe!* (en kärve) | Julkärven är inte känd i Tyskland. Engelskan gjorde likadant |
-| 043 rad 22 | *Na, unterhaltet ihr euch?* (pratar ni med varandra?) | *Grunz… piep! Grunz… piep!* | Nära svenskan. Engelskan härmar lätena |
+| 043 rad 22 | *Na, erzählt ihr euch was?* (pratar ni med varandra?) | *Grunz… piep! Grunz… piep!* | Nära svenskan. Engelskan härmar lätena |
 | 044 rad 22 | *Karotte* | *Möhre* | Ordlistan och snögubben i 064. Andra inspelade avsnitt säger *Möhre* |
 | 044 rad 23 | *Danke, lieber Malstift!* | *Danke für die Karotte, lieber Malstift!* | Den låsta tackraden, som engelskan |
 | 047 rad 01 | *Da kommt der Malstift!* | *Schau mal, der Malstift malt was!* | Så börjar de tyska bilderböckerna |
@@ -644,3 +644,15 @@ Utan omtagningar. ElevenLabs räknar även taggarna.
 - **Lyssna extra vid inspelning:** *Fäustlinge*, *Schneeanzug*, *Adventsstern*, *Ventilator*, *Vogelhäuschen*, *Schneepflug*, *Schneelaterne*, *Heiligabend*. Mama säger ibland fel på *Schnee* sist i ett utrop (039 rad 39, 040 rad 31, 043 rad 37, 050 rad 09).
 - **Tiderna** för orden bilden väntar på måste mätas om på den tyska rösten.
 - **Julen:** filmerna visar julsaker (tomteluvor, julgran, ljus). De passar bäst att lägga ut i december.
+
+## Ändrat efter den fristående kontrollen (huvudsessionen, natten mot 25/12)
+
+En ny Claude-granskare som inte sett utkasten läste alla 380 rader mot svenskan: 0 fel, 5 bör ändras, 5 smaksaker. Hela rapporten: `textkontroll-utkast-de-2026-12-25.md`. De fem under "bör ändras" är införda i `rost-utkast.txt` och i tabellerna ovan (kolumnen med svensk betydelse kan där stå kvar från den gamla lydelsen; den här tabellen gäller). Teckenantalen ovan är från före ändringen och skiljer sig med några tecken. Smaksakerna är inte införda. Ingen tysktalande har läst raderna.
+
+| Rad | Förut | Nu | Nu betyder | Varför |
+|---|---|---|---|---|
+| 040/07-kul-det-ska-bli | Ooh, da freuen wir uns schon! | Ooh, darauf freuen wir uns schon! | Åh, det ser vi redan fram emot! | "sich freuen" kräver "auf", annars låter raden avklippt |
+| 040/46-sa-trott | So müde, kleiner Leopard. | Du bist ja ganz müde, kleiner Leopard. | Du är ju alldeles trött, lilla leoparden. | ord för ord från engelskan |
+| 043/22-pratar-med-varandra | Na, unterhaltet ihr euch? | Na, erzählt ihr euch was? | Nå, berättar ni något för varandra? | "sich unterhalten" är ett vuxenord |
+| 047/20-och-en-sjo-med | Und ein See mit Eis. Glitzer, glitzer! | Und ein zugefrorener See. Glitzer, glitzer! | Och en frusen sjö. Glitter, glitter! | "Eis" är också barnens ord för glass |
+| 050/33-ett-ljus | Eine Kerze! Schau mal, sie leuchtet! | Eine Kerze! Und sie leuchtet! | Ett ljus! Och det lyser! | tredje "Schau" på tre rader |

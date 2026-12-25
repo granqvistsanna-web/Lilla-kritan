@@ -116,27 +116,95 @@ Dalen är standard. `&utandal` i adressen visar den gamla platsen, för jämför
 
 ### Val (i `film.js`, blocket `if (window.DALEN)`)
 
-- **Vassen** är flyttad 6 m åt vänster, så att den slutar bakom rosa dinons rygg och inte står bakom ansiktet. Dammen ligger kvar.
+- **Vassen** är flyttad 7,5 m åt vänster, så att den slutar bakom rosa dinons rygg och inte sticker upp vid ansiktet. Dammen ligger kvar.
 - **Gömt:** slänterna och Stenbacken (de syns bara bakifrån i 1.4, på kant, som spetsiga toppar) och de rosa blommorna vid trappstegsstenen.
 - **En ormbunke på klippans avsats** är suddad ur bilden när scenen laddas, eftersom den såg ut att sväva. Den delade bilden är orörd.
 - **Introt börjar 5° högre upp** i himlen (`PMAX` 31° i stället för 26°). Annars stack klippan upp bakom titeln, och ett moln gled framför den.
 - **Stocken** är lite mörkare och rödare än förut, eftersom solens sken inte längre läggs över den.
 
+#### Rättat natten till 25/12 (inte sett av Sanna än)
+
+Felen syntes först i 1920 × 1080 och i täta bilder. Ingen kamera är flyttad, och de delade bilderna i `platser/` är orörda: ändringarna görs när scenen laddas.
+
+- **Vassen** flyttades från 6 till 7,5 m. Vid 6 m stack enstaka strån upp ur huvudet och bakom nosen (1.2, 4.1, 5.1, 7.2, 8.4, 14.4, 15.5, 17.2). Inte sett av Sanna än.
+- **Palmerna vid horisonten** är flyttade 8 m åt höger (`bandZ` 56), så att de står fritt mellan rosa dinon och klippan och inte vid nosen. Inte sett av Sanna än.
+- **Vasstuvan vid dammens högra strand** är gömd. Den stod precis vid rosa dinons nos i vidbilderna. Inte sett av Sanna än.
+- **Två stenar i dammens bild** är borttagna. Platt på marken såg de ut som utsmetade skivor (1.2). Stranden bakom den ena är lagad. Inte sett av Sanna än.
+- **Sanden i grottans mynning** har en jämn, mjuk nederkant. Förut slutade den i gröna fläckar (6.1, 6.2, 7.4, 8.2). Inte sett av Sanna än.
+- **Bäcken** är gömd. När vassen flyttades syntes den som blåa streck i ängen (10.1, 12.1). Inte sett av Sanna än.
+
+Den förra filmen är sparad som `dinorna-gungar-dalen-forra.mp4` tills den nya är sedd.
+
+#### Oberoende granskning 25/12 (inte sett av Sanna än)
+
+En ny granskare (Opus, utan min genomgång) hittade 25 saker i filmen från 00:25. Repliker, tider, ljud och handling är orörda, och ingen kamera är flyttad. Tiderna är filmens.
+
+| Nr | Tid | Fynd | Rättat? | Varför / hur |
+|---|---|---|---|---|
+| 1 | 3:01–3:06 | Rosa dinons ögon är platta streck i 4 s | **Rättat** | Hon kniper glatt i stället (mjuk båge och ett litet leende), tills trollsländan har satt sig hos lilla dinon |
+| 2 | 2:36–2:38 | Näsborrarna ritas ovanpå trollsländan | **Rättat** | Ansiktet får ett hål i trollsländans form när hon sitter framför det |
+| 3 | 2:38–2:39 | Trollsländan täcker halva ansiktet i helbilden | **Rättat** | Hon är 1,25 gånger så stor i stället för 1,8 när hon sitter på nosen, och har samma hål. Hon är fortfarande lite större än i närbilden, annars syns hon inte |
+| 4 | 1:25–1:29, 1:38, 1:49 | Lilla dinons bortre öga är en repa över nosen | **Rättat** | Ögat göms när det bara är ett smalt streck, i just de klippen |
+| 5 | 1:44–1:46 | Munnen ligger på hakans kant | **Rättat** | Hon håller huvudet högre |
+| 6 | 0:41–0:45 | Gröna fruktsmulor mellan näsborrarna och munnen | **Rättat** | De kommer från mungipan och faller nedåt |
+| 7 | 1:10–1:11 | Sucken syns långt från munnen | **Rättat** | Ett litet moln precis framför munnen, som glider bort och tonas ut |
+| 8 | 1:18 | Klipp mellan två nästan lika bilder av lilla dinon | Inte rättat | Kräver en ny kamera, och de är låsta. Förslag: gå klart närmare i det andra klippet |
+| 9 | 1:30, 1:42, 1:54 | Räkningen sker i helbild | Inte rättat | Det är Malin som räknar, och helbilden visar att gungan svarar |
+| 10 | 0:57 | Plankan ligger bakom lilla dinons huvud | Inte rättat | Plankans läge är handlingen, och kameran är låst |
+| 11 | 0:16–0:19, 1:02–1:06 | Nästan stillastående | **Rättat** | Rosa dinon vickar på huvudet och svansen, lilla dinon nickar till. Tiderna är desamma |
+| 12 | 1:52 | Tredje stenen hänger kvar i 1 s | Inte rättat | Pausen är menad (de två första faller direkt), och tiderna är låsta |
+| 13 | flera | Vassens kant och horisonten bakom rosa dinons huvud i närbild | Inte rättat | Vassen flyttades redan i natt. Flyttas den mer försvinner den ur helbilderna. Granskaren var osäker |
+| 14 | 2:24 | "åkte högst upp" sägs i närbild | Inte rättat | Hoppet upp syns i klippet före. Kräver ny tid eller kamera |
+| 15 | 0:45, 2:24 | Rosa dinons bortre öga är halvt genomskinligt | **Rättat** | Som nr 4 |
+| 16 | 0:34 | Frukten ligger redan på plankan efter klippet | Inte rättat | Handling |
+| 17 | 2:00 | Gungan börjar av sig själv | **Delvis** | Rosa dinon hukar tydligare precis innan, så att det syns att hon trycker till. Starten är densamma |
+| 18 | 0:26 | Plankan tippar 0,7 s efter landningen | Inte rättat | Tid. Den stilla stunden är skämtet |
+| 19 | 1:33, 2:23 | Repliken kommer ca 1 s efter rörelsen | Inte rättat | Tid och repliker är låsta |
+| 20 | 1:32–1:37 | Himlen är rosare i den låga kameran | Inte rättat | Kameran ser högre upp i samma himmel |
+| 21 | 0:15 | Dammens kant möter rosa dinons mun | Inte rättat | 0,3 s. Dammen syns i 20 klipp, och en flytt ändrar alla |
+| 22 | 1:25 | Kritan skärs av bildkanten | Inte rättat | Så kommer den in i alla filmer |
+| 23 | 2:20 | Trollsländan vänder nästan på stället | Inte rättat | Så flyger en trollslända. Den gemensamma flygkoden är inte min |
+| 24 | 2:23, 3:03, 3:05 | Tre klipp under 0,8 s | Inte rättat | Tid |
+| 25 | – | Moln i introt men inte sedan | Inte rättat | Introt är låst |
+
+**Räknat:** 9 rättade, 1 delvis, 15 kvar.
+
+**Så är det gjort:** bara klippen med ändringar är omrenderade och insatta. Resten av filmen är kopierad utan omkodning. Basens ansikten (`dinon-sitter-fast/bas.html`) är frusna, så ögonen ändras i `index.html` när sidan laddas. Scenens `smal(t)` i `film.js` säger var det bortre ögat får gömmas.
+
+**Kontrollerat efteråt:** samma längd (206,13 s, 6 184 bildrutor) och exakt samma ljud (samma MD5). Alla bildrutor utanför de insatta klippen är identiska med den förra filmen. De ändrade ställena är sedda i 6 bilder per sekund (`st/gk-a.jpg` till `gk-l.jpg`).
+
+`qa-film.sh`: −14,4 LUFS, topp −1,5 dBFS, inget fryst eller tyst. Den flaggar den svarta bilden kring prenumerera-kortet (ska vara där) och `boil film` 185–186 s, samma ställe som i omgång 2: stocken tippar fort precis före ett klipp.
+
+**Kvar att veta om ljudet:** filmen använder `tindra-1` och `tindra-2`, som `assets/ljud/effekter/README.md` kallar platshållare (använd `tindra-3` eller `-4`). De är inte bytta, eftersom ljudet var låst.
+
+#### Miniatyren (utkast, inte sett av Sanna än)
+
+`thumbnail/miniatyr-dinoland.png` och utan text `thumbnail/miniatyr-utan-text.png`. Bilden är gjord i Google Flow (0 krediter) med två bilder ur filmen som förlaga. Alla varianter ligger i `thumbnail/flow/`, vald är `scene-03-v1`, förminskad till 89 % så att hela svansen syns bredvid panelen. Taggarna är gula, som lilla dinon (avsnitt 1 har mörkrosa).
+
+```bash
+node thumbnail/rendera.mjs
+```
+
+Den delade mallen `verktyg/miniatyr-dinoland.html` är inte ändrad. Raden för avsnitt 4 står i `rendera.mjs` och kan flyttas dit när bilden är godkänd.
+
 ### Kommandon
 
 ```bash
-LK_FPS=30 UT=produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4 bash produktion/da2/dinorna-gungar/rendera-snabb.sh
+LK_KODA=1 LK_FPS=30 UT=produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4 bash produktion/da2/dinorna-gungar/rendera-snabb.sh
 ```
 
 Från repots rot. `dinorna-gungar-snabb.mp4` är filmen med den gamla platsen.
 
 ### Kontroller
 
-- **Med `&utandal`:** sex jämförda bilder är exakt lika filmen före omgången.
+- **Med `&utandal`:** sex jämförda bilder är exakt lika filmen före omgången. Nattens ändringar ligger bara i dalens block, så de jämfördes inte igen. Rättningarna efter granskningen (tabellen ovan) gäller även `&utandal`.
 - **`dinorna-gungar-dalen.mp4`:** samma längd (3:26) och exakt samma ljud som `dinorna-gungar-snabb.mp4`. `qa-film.sh` flaggar bara den svarta bilden före prenumerera-kortet och kortets slut, som ska vara där.
-- **Bilden:** alla 61 kameror bredvid den gamla platsen (`st/dal-fore-efter-1.jpg` till `-3.jpg`). Täta bilder på introt, 1.4, lilla dinons entré och slutet.
+- **Bilden:** alla 61 kameror bredvid den gamla platsen (`st/dal-fore-efter-1.jpg` till `-3.jpg`). Introt, slutet och alla klipp i täta bilder, 6 per sekund, genom hela filmen (före den sista ändringen, bäcken): inget går genom klippan, plankan eller marken.
+- **Klippen** ligger på samma bildrutor som i den förra filmen, och figurernas rörelser är desamma.
+- **Vinden och vattnet:** 150 bildrutor i följd (14,5–19,5 s) mätta i vassen och dammen. Rörelsen är jämn, utan hopp.
+- **Full storlek:** 13 stillbilder i 1920 × 1080 före rättningarna och tre efter (1.2, 1.3 och 6.1). Klippan är skarp, och stället där ormbunken är suddad syns inte.
 
-**Inte kontrollerat:** vinden och vattnet är inte sedda uppspelade, och filmen är inte sedd i 1920 × 1080.
+**Inte kontrollerat:** hela filmen är inte renderad eller sedd i 1920 × 1080, bara stillbilder. Ingen har sett den uppspelad med ljud efter rättningarna.
 
 ## Lilla dinons gränser (mätta 24/12)
 

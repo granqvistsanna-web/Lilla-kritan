@@ -109,7 +109,7 @@ const RADER = [
   rad('26h', 3.2 + L('26h') + GLES + 0.4, 3.2, [], 'ansikte'),
   // 26i: de små skuttar mot henne, hon sträcker halsen upp i palmen, plockar ett blad och sänker det
   rad('26i', 2.4 + L('26i') + GLES + 0.9, 2.4, [[FX('hopp-mjuk'), 0.45, 0.3], [FX('hopp-mjuk', 2), 0.65, 0.3], [FX('prassel-buske'), 1.95, 0.35]], 'mammahel'),
-  rad('26j', 2.0 + L('26j') + GLES + 0.6, 2.0, [0.8, 1.6, 2.4, 3.2].map((t, i) => [FX('mums', 5 + i), t, 0.35]), 'rader'),
+  rad('26j', 2.0 + L('26j') + GLES + 0.6, 2.0, [0.8, 1.6, 2.4, 3.2].map((t, i) => [FX('mums', 5 + i), t, SPRAK === 'pl' && t > 2 ? (t > 3 ? 0 : 0.14) : 0.35]), 'rader'),   // pl: det fjärde ligger över "listki" (whisper hörde "mistki"), tyst; det tredje lägre
   // 26k: mamma böjer sig ner och puffar lila dinon med nosen; lila dinon skuttar till, glatt rar
   rad('26k', 1.9 + L('26k') + GLES, 1.9, [[FX('rar-glad'), 1.3, 0.55]], 'puff'),
   // 27: de små gäspar först; i pausen nickar mamma

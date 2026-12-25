@@ -41,7 +41,7 @@ fn main() -> ExitCode {
         SkiaFFramesRenderer::new_metal(
             &gpu,
             SkiaPipelineConfig {
-                concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance,
+                concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, /* MaxPerformance ger enstaka fel bildrutor, se format/fframes.md */
                 ..Default::default()
             },
         )

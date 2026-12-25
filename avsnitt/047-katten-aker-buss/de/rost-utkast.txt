@@ -18,7 +18,7 @@
 17-nu-aker-bussen-brum  [cheerful] Jetzt fährt der Bus los. Brumm, brumm!
 18-vi-tittar-ut-genom  [warm] Wir schauen aus dem Fenster. Schnee… und Tannen.
 19-roda-hus-med-ljus  [cheerful] Rote Häuser. Mit Lichtern in den Fenstern.
-20-och-en-sjo-med  [happy] Und ein See mit Eis. Glitzer, glitzer!
+20-och-en-sjo-med  [happy] Und ein zugefrorener See. Glitzer, glitzer!
 21-titta-dar-aker-nagon  [surprised] Oh! Da fährt jemand Schlitten. Das ist ja der Hase!
 22-vinka-till-kaninen  [happy] Wink mal dem Hasen!
 23-hej-kaninen  [happy] Hallo, kleiner Hase!

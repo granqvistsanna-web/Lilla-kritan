@@ -40,8 +40,8 @@
 40-vet-du-vad  [warm] A wiesz, co teraz robimy?
 41-tvatta-handerna  [happy] Myjemy łapki!
 42-upp-pa-pallen  [cheerful] Wchodzimy na schodki. Odkręcamy wodę!
-43-gnugga-1  [happy] Myju, myju… czysta!
-44-gnugga-2  [happy] Myju, myju… czysta!
+43-gnugga-1  [happy] Myju, myju… czysta łapka!
+44-gnugga-2  [happy] Myju, myju… czysta łapka!
 45-skum-pa-nosen  [laughs] Ha, ha! Piana na nosku! Myju, myju… czysty!
 46-torka-handduken  [warm] Teraz ręcznik. Szur, szur!
 47-klappa-handerna  [happy] Brawo, piesku! Zaklaszczemy w łapki?

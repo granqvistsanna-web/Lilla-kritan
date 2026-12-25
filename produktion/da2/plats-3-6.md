@@ -106,16 +106,16 @@ Stillbilderna av de fyra platserna, med dinorna där avsnittet utspelar sig, lig
 - Lilla dinons storlek. Dalen krymper henne till 0,84, avsnitten har sina egna mått.
 - Inga tuvor mellan 0,9 m bakom och 1,9 m framför dinorna.
 
-## Läget (24/12, sent)
+## Läget (25/12, kl. 03)
 
 Dalen är en delad plats (`window.DALEN`, se [`platser/README-dalen.md`](platser/README-dalen.md)). Varje avsnitts val och kontroller står i avsnittets README under *Omgång 4: dalen*.
 
 | # | Plats | Byggt | På feedbacksidan | Slås på med |
 |---|---|---|---|---|
-| 3 | Skogsbrynet, −2,5 m | alla 49 kameror i stillbild | `dinoland-3-dal` | `&dal` |
-| 4 | Klippans kant, 43,5 m | alla 61 kameror och hela filmen i liten storlek (`dinorna-gungar-dalen.mp4`) | `dinoland-4-dal` | standard, `&utandal` ger gamla platsen |
-| 5 | Dammen, 32 m | 48 stillbilder | `dinoland-5-dal` | `&dal` |
-| 6 | Klippan framför grottan, 46,3 m | alla 37 scener i stillbild, tre kvällsljus, ny kudde | `dinoland-6-dal` | `&dal` (kudden gäller även utan) |
+| 3 | Skogsbrynet, −2,5 m | alla 49 kameror och hela filmen i liten storlek (`dinon-gommer-sig-dalen.mp4`, 3:54) | `dinoland-3-dal` | `&dal` |
+| 4 | Klippans kant, 43,5 m | alla 61 kameror och hela filmen i liten storlek (`dinorna-gungar-dalen.mp4`, 3:26, ny version 25/12 kl. 00:25) | `dinoland-4-dal` | standard, `&utandal` ger gamla platsen |
+| 5 | Dammen, 32 m | 48 stillbilder och hela filmen i liten storlek (`dinon-vill-bada-dalen.mp4`, 3:50) | `dinoland-5-dal` | `&dal` |
+| 6 | Klippan framför grottan, 46,3 m | alla 37 scener, tre kvällsljus, ny kudde och hela filmen i liten storlek (`god-natt-dinon-dalen.mp4`, 3:37) | `dinoland-6-dal` | `&dal` (kudden gäller även utan) |
 
 **Svaren på frågorna i byggena:**
 - **Dammen (5):** avsnittets damm gäller och dalens är gömd. Bäcken är en torr sandfåra fram till 1:57.
@@ -123,13 +123,21 @@ Dalen är en delad plats (`window.DALEN`, se [`platser/README-dalen.md`](platser
 
 **Kvar att bestämma (Sanna):**
 1. **4 och 6 står på samma plats.** Antingen flyttar 6 till skogsgläntan, eller så får de dela Klippan (olika håll och olika ljus).
-2. **Hela filmer** för 3, 5 och 6 när stillbilderna är godkända.
+2. **Dammen (5):** ska dalens egen damm, fräkenvägg och bäck göras om efter avsnittets? Se *Om Dammen ska se likadan ut* i avsnittets README.
+3. **Kudden (6):** ligger snett under huvudena, även på den gamla platsen.
+4. **Godkänn platserna**, sedan commit och slutrendering i 1920 × 1080 i molnet.
 
 **Natten 24–25/12 (inte sett av Sanna än):** Sanna sover och har bett att arbetet går vidare utan godkännanden (via manager-sessionen). Valen jag tog åt henne:
 - **6 stannar vid grottan** och får sin förhandsvisning där. Skogsgläntan görs som ett ark stillbilder i de tre ljusen (`god-natt-dinon/st/dal-glantan-tre-ljus.jpg`), så att hon kan välja med bilder.
 - **3, 5 och 6 går vidare till hela filmer** i liten storlek (`<mapp>-dalen.mp4`, den gamla `-snabb.mp4` ligger kvar), med rörelsekontroll i 6 bilder per sekund och 5–6 bilder i 1920 × 1080. Avsnitt 4 får samma kontroller på sin film.
 - Inget committas, laddas upp till YouTube eller kostar krediter i natt. Introt ändras inte.
 
-**Inte kontrollerat i något avsnitt:** rörelsen (vind, vatten, klipp där fonden flyttas) utom i 4:s lilla film, och bilden i 1920 × 1080.
+**Kontrollerat i natt:** varje session har sett sin film i 6 bilder per sekund och 4–16 stillbilder i 1920 × 1080, och rättat det som syntes (står i varje README). Samordnaren har sett alla fyra filmerna i en bild var sjunde sekund. Längd och ljud är samma som i de gamla filmerna. Filmerna ligger på feedbacksidan under *Att granska* (`dinoland-3-dal` till `dinoland-6-dal`).
+
+**Inte kontrollerat i något avsnitt:** ingen film är uppspelad med ljud, och ingen är renderad i 1920 × 1080.
+
+**Morgonsidan:** [`morgon-3-6.html`](morgon-3-6.html) visar alla fyra bredvid varandra: filmen, nattens ändringar, valen som togs åt Sanna och det hon behöver bestämma. Öppnas lokalt i webbläsaren.
+
+**Nattlista 2 (pågår kl. 03):** en oberoende granskare per film (ny Opus-subagent, 6 bilder per sekund mot `format/dinoland.md`), miniatyr i Dinolands mall och `youtube.md` som utkast i varje avsnittsmapp, och gläntan som riktigt alternativ i stillbilder för 6 (`god-natt-dinon/st/dal-grottan-eller-glantan.jpg`).
 
 **Git:** commit `13ee73154c` (kl. 23:05, en annan session) tog med halvfärdiga filer. I den versionen är kudden i 6 helt svart. Rättningen och de färdiga filerna ligger bara i arbetsmappen. Committa dem före en molnrendering.

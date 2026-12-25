@@ -9,7 +9,7 @@ Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räk
 
 | Ordning | Film | Repliker | Tecken | Röst |
 |---|---|---|---|---|
-| 1 | **omtagningar** 099 de (2 rader) och 103 de (3 rader), tre tagningar | 5 × 3 | 714 | Mama |
+| 1 | **omtagningar** 099 de (2 rader), 103 de (3 rader) och 099 pl (1 rad), tre tagningar | 6 × 3 | 807 | Mama, Julia |
 | 2 | 091 pl | 37 | 1 493 | Julia |
 | 3 | 078 de | 63 | 2 858 | Mama |
 | 4 | 078 pl | 63 | 2 411 | Julia |
@@ -18,12 +18,12 @@ Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räk
 | 7 | 092 en | 75 | 2 822 | Shanny |
 | 8 | 092 de | 75 | 2 941 | Mama |
 | 9 | 092 pl | 75 | 2 620 | Julia |
-| | **Summa som ryms** | | **19 565** | |
+| | **Summa som ryms** | | **19 658** | |
 | – | 098 pl, **ryms inte** | 28 | 1 004 | Julia |
 
-- **Taket är 19 900.** Allt på listan blir 20 569, alltså 669 för mycket. Omtagningarna går först, för de gör två nästan färdiga filmer klara (099 de och 103 de). **098 pl står över**: den är minst och påverkar ingen annan film. `spela-in.sh` hoppar över den av sig själv.
-- **Kvar att göra om nya rader i:** 335 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
-- **Fråga till Sanna:** får taket för böckerna höjas till 20 600, så att 098 pl kommer med? De godkända 45 000 räcker: 10 011 använda + 12 727 (spår C) + 20 569 = 43 307. Vid ja: `MED_098PL=1 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh`.
+- **Taket är 19 900.** Allt på listan blir 20 662, alltså 762 för mycket. Omtagningarna går först, för de gör tre nästan färdiga filmer klara (099 de, 103 de och 099 pl). **098 pl står över**: den är minst och påverkar ingen annan film. `spela-in.sh` hoppar över den av sig själv.
+- **Kvar att göra om nya rader i:** 242 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
+- **Fråga till Sanna:** får taket för böckerna höjas till 20 700, så att 098 pl kommer med? De godkända 45 000 räcker: 10 011 använda + 12 727 (spår C) + 20 662 = 43 400. Vid ja: `MED_098PL=1 bash produktion/youtube/inspelning-2026-12-28/spela-in.sh`.
 - Kontrollera kontots kvot före första raden. Spår B hade använt 10 011 före 24/12.
 
 ## 1. Spela in och dela
@@ -49,6 +49,14 @@ SPRAK=pl python3 verktyg/dela-tagning.py --kolla <rost.txt> <röstmapp>
 Sedan `qa-uttal.py` på varje röstmapp (tyska: skillen `tysk-ljudkoll`). Lyssna extra på: *Psst* och *Ciii* (078: 44a), *pyr, pyr, pyr* (098 pl: 09), *Orange!* (092 de: 30, ska låta som färgen).
 
 ## 2. Kvar per film när rösten finns
+
+**fframes-filmerna (091 pl, 092 en/de/pl, och 099 de och 103 de efter omtagningen): två extra steg.** Med flera GPU-kontexter (`MaxPerformance`) ritar fframes enstaka rutor fel, 4–15 per film och olika varje gång (mätt av 113, 24/12).
+1. **Före renderingen:** `grep ConcurrencyPolicy:: <avsnitt>/fframes/src/main.rs` ska säga `OnePipeline`. Ändrat i 091, 092, 099 och 103 natten till 25/12, inte committat. Renderingen tar ca 1,7 gånger så lång tid, så räkna med det för fem–sex filmer efter varandra (börja med 099 de och 103 de).
+2. **Efter monteringen, före uppladdning och `klar`:** rutkontrollen. Titta på varje bild i mappen (rutan före, rutan, rutan efter). Snabba streck och blinkningar är i sin ordning. En del som saknas, byts ut eller har fel storlek: rendera om den biten.
+
+```bash
+bash verktyg/rendera-plats.sh python3 avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py <film.mp4> --grans 25 --ut <mapp>
+```
 
 Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper ord för ord som kontroll).
 
@@ -113,6 +121,7 @@ De nya filerna hamnar i `produktion/ljud-original/roster/<mapp>/omtag-1`, `-2` o
 | 103 de | 22a-ritar-nagot | 153 |
 | 103 de | 22b-en-radio | 117 |
 | 103 de | 38-gommer-sig-bakom | 159 |
+| 099 pl | 10d-inte-langt | 93 |
 
 | Film | Rad | Text | Varför |
 |---|---|---|---|
@@ -121,10 +130,11 @@ De nya filerna hamnar i `produktion/ljud-original/roster/<mapp>/omtag-1`, `-2` o
 | 103 de | 22b-en-radio | Ein Radio! Jetzt gibt es Musik! | *Musik* har tyngden på *Mu* (81 mot 71 dB, −11,6, tyska röster −4,2 till −0,2). Ska vara mu-SIK. Hjälper inte tagningarna: prova *Jetzt machen wir Musik an!* (027: *Wollen wir Musik hören?* mäter −2,9) |
 | 103 de | 22a-ritar-nagot | Der Malstift malt was. Was wird das wohl? | *Malstift* svagt på MAL (−6,2). Raden före 22b, ta den i samma tagning |
 | 103 de | 38-gommer-sig-bakom | Das Lamm versteckt sich hinter der Rutsche! | *versteckt* lite för starkt på *ver* (−4,0, tyska röster −0,7 till 0,6). Osäkert, ta den i samma omgång |
+| 099 pl | 10d-inte-langt | Hmm. **To jeszcze za mało.** ("Hmm. Det räcker inte än.") | Nu sägs *Troszkę za blisko* ("lite för nära") om det korta skuttet. Två granskare: inte fel, men vid vattnet kan det höras som "du står för nära". Den nya texten ligger i `099-pl-omtag.txt`, **inte sedd av Sanna**. Vid byte: samma rad i `avsnitt/099-…/pl/rost.txt`, filen i röstmappen, `rader-v2.mjs --sprak pl`. Blir repliken lika lång räcker ett nytt ljud (bilden kopieras) |
 
 Efter omtagningen av 099 de: `node avsnitt/099-dinon-och-agget-i-boken/fframes/rader-v2.mjs --sprak de` (längderna mäts om), sedan rendering, `film/satt-ihop.sh --de` och QA. Filmen är inte renderad än.
 
-Kollat och lämnat i 099 de: 05 *Dino* (tonen toppar på DI), 27 *Schlafenszeit* (vanlig frågemelodi), 25c (slutet på *Freund* återställt ur tagningen 24/12). 099 pl: inga omtagningar, osäkrast är *robimy* i rad 29.
+Kollat och lämnat i 099 de: 05 *Dino* (tonen toppar på DI), 27 *Schlafenszeit* (vanlig frågemelodi), 25c (slutet på *Freund* återställt ur tagningen 24/12). 099 pl: bara 10d ovan, osäkrast därefter är *robimy* i rad 29.
 
 Efter omtagningen av 103 de: `node verktyg/rostdata.mjs avsnitt/103-vad-gor-djuren-i-boken --sprak de` och `node produktion/fframes-bok/exportera.mjs avsnitt/103-vad-gor-djuren-i-boken --sprak de` (kommer orden på andra tider: rätta ordtiderna i `storyboard/rader.mjs`), sedan rendering, `film/satt-ihop.sh --de` och QA. Filmen är inte renderad än.
 
