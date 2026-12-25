@@ -1,5 +1,5 @@
 {
- "at": 1798176717,
+ "at": 1798176807,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798172450,
    "start": 1798172525,
    "slut": 1798173444,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798172918,
-   "start": 1798173219,
-   "slut": 1798173253,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798174742,
-   "start": 1798176716
+   "start": 1798176716,
+   "slut": 1798176806,
+   "kod": 0
   },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
