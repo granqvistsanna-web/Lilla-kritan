@@ -1,5 +1,5 @@
 {
- "at": 1798168564,
+ "at": 1798168582,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798166187,
    "start": 1798167044,
    "slut": 1798167720,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "kort bit",
-   "koad": 1798166457,
-   "start": 1798167434,
-   "slut": 1798167492,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
    "vad": "render",
    "koad": 1798167829,
-   "start": 1798168400
+   "start": 1798168400,
+   "slut": 1798168581,
+   "kod": 1
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
