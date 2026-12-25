@@ -1,14 +1,6 @@
 {
- "at": 1798233026,
+ "at": 1798233329,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798223074,
-   "start": 1798223074,
-   "slut": 1798223074,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798232693,
-   "start": 1798232693
+   "start": 1798232693,
+   "slut": 1798233329,
+   "kod": 0
   },
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-pl.mp4",
