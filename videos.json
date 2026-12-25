@@ -24365,5 +24365,13 @@
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/01-en-rod-lada-staende.mp4",
   "status": "granska",
   "name": "Short 075-1 stående: En röd lada (31 dec)"
+ },
+ "067-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/067-pl-1225-2208.mp4",
+  "duration": 276.8,
+  "rendered": "2026-12-25 22:09 (polska, spår A 24/12, molnet)",
+  "file": "avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-pl.mp4",
+  "status": "pagar",
+  "name": "067 Grodan och badbollen i boken (polska)"
  }
 }
