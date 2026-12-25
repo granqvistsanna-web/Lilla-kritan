@@ -1,5 +1,5 @@
 {
- "at": 1798177382,
+ "at": 1798177482,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -142,6 +142,11 @@
    "text": "avsnitt/089-baten-guppar/scener/havet",
    "vad": "render",
    "koad": 1798177194
+  },
+  {
+   "text": "en.sh",
+   "vad": "render",
+   "koad": 1798177481
   }
  ]
 }
