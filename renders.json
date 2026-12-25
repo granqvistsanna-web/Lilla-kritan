@@ -1,5 +1,5 @@
 {
- "at": 1798201104,
+ "at": 1798201111,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/mix-9-utkast-9.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "stillar.sh",
    "vad": "render",
-   "koad": 1798200945
+   "koad": 1798200945,
+   "start": 1798201111
   }
  ]
 }
