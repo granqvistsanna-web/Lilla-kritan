@@ -1,5 +1,5 @@
 {
- "at": 1798242310,
+ "at": 1798242324,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
-   "koad": 1798242218
+   "koad": 1798242218,
+   "start": 1798242324
   },
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
