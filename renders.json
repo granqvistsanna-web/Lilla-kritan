@@ -1,5 +1,5 @@
 {
- "at": 1798165953,
+ "at": 1798165966,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1798165243
+   "koad": 1798165243,
+   "start": 1798165965
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
