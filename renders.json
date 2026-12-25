@@ -1,14 +1,6 @@
 {
- "at": 1798182022,
+ "at": 1798182061,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
-   "vad": "render",
-   "koad": 1798181265,
-   "start": 1798181296,
-   "slut": 1798181409,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/unge-prov",
    "vad": "kort bit",
    "koad": 1798182019,
-   "start": 1798182020
+   "start": 1798182020,
+   "slut": 1798182061,
+   "kod": 0
   }
  ]
 }
