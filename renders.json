@@ -1,5 +1,5 @@
 {
- "at": 1798165876,
+ "at": 1798165891,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798164943
+   "koad": 1798164943,
+   "start": 1798165890
   },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
