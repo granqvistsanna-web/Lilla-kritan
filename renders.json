@@ -1,5 +1,5 @@
 {
- "at": 1798184053,
+ "at": 1798184085,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
@@ -7,14 +7,6 @@
    "koad": 1798182795,
    "start": 1798182977,
    "slut": 1798183012,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
-   "vad": "render",
-   "koad": 1798182795,
-   "start": 1798182992,
-   "slut": 1798182998,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798183700,
-   "start": 1798183760
+   "start": 1798183760,
+   "slut": 1798184085,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/helikopter",
