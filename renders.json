@@ -1,5 +1,5 @@
 {
- "at": 1798177633,
+ "at": 1798177857,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798173445,
    "start": 1798173505,
    "slut": 1798174645,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798173735,
-   "start": 1798173735,
-   "slut": 1798173759,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798177481,
-   "start": 1798177632
+   "start": 1798177632,
+   "slut": 1798177856,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
