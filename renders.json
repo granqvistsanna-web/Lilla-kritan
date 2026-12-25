@@ -1,14 +1,6 @@
 {
- "at": 1798162463,
+ "at": 1798162647,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "kort bit",
-   "koad": 1798160446,
-   "start": 1798160672,
-   "slut": 1798160824,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798161983,
-   "start": 1798162164
+   "start": 1798162164,
+   "slut": 1798162647,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
