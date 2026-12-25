@@ -1,5 +1,5 @@
 {
- "at": 1798167755,
+ "at": 1798167766,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -134,11 +134,6 @@
    "start": 1798167744
   },
   {
-   "text": "remsor.py",
-   "vad": "render",
-   "koad": 1798167060
-  },
-  {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798167434
@@ -162,6 +157,11 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798167754
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/fframes",
+   "vad": "render",
+   "koad": 1798167766
   }
  ]
 }
