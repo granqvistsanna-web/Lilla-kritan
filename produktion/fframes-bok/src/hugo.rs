@@ -187,7 +187,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
         let glad_tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if stora { 1.25 } else { 1. });
         let sg = if i == 1 { 1. } else { -1. };   // inre änden upp: vänster bryn moturs, höger medurs
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("hugo-lock-{i}");
         let url = format!("url(#hugo-lock-{i})");
         fframes::svgr!(<g>
@@ -263,7 +263,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
                     {tandmun}
                     <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                         <path d={nos_d} />
-                        <path d={le_d} opacity={le_op} />
+                        <path d={crate::rigg::sned(&le_d, f.sned)} opacity={le_op} />
                     </g>
                     {kanslor}
                 </g>

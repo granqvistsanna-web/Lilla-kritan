@@ -153,7 +153,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w - 3.), f1(ly), f1(ly + 7.), f1(w + 3.), f1(ly));
         let sg = if i == 1 { 1. } else { -1. };
         let glad_tr = format!("translate({} {})", f1(x), f1(y + dy));
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.5 * f.titt[0]), f1(y - 60. + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.5 * f.titt[0]), f1(y - 60. + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("farmor-lock-{i}");
         let url = format!("url(#farmor-lock-{i})");
         fframes::svgr!(<g>
@@ -259,7 +259,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                     {tandmun}
                     <g fill="none" stroke={GRADDE} stroke-width="5" stroke-linecap="round">
                         <path d={nos_d} />
-                        <path d={le_d} opacity={le_op} />
+                        <path d={crate::rigg::sned(&le_d, f.sned)} opacity={le_op} />
                     </g>
                 </g>
                 <path d="M493 424 Q509 420 525 424 Q520 438 509 442 Q498 438 493 424 Z" fill={KIND} />

@@ -13,5 +13,12 @@ const EGNA = ['GOM', 'UT', 'VINK', 'LE', 'OGONR', 'KINDR', 'MY', 'CX', 'MUNY', '
 const FASTA = ['RIGG', 'OGON', 'KINDER', 'FOTTER', 'KAWAII', 'LINJE', 'MUNLINJE', 'MUNFARG', 'KIND', 'NEUTRAL', 'UTTRYCK', 'POSE0', 'POSER', 'HAND', 'KLAPP', 'KLAPPNY'], tal = n => `${n}: typeof ${n} === 'undefined' ? undefined : ${n}`;
 const ut = new Function('location', 'kanslorRorelser', `${kod}\nreturn { ${FASTA.map(tal).join(', ')}, blick: typeof RORELSE === 'undefined' ? undefined : RORELSE.blick, ${egna} };`)
   ({ search: '' }, () => ({}));
+// Nya stilens sex uttryck (NYA i verktyg/rigg-nystil.js: klurig, skeptisk, overraskad, mallig, uttrakad, busig) med figurens egna tal ur nystil.json.
+// Ett uttryck som figuren redan har vinner, som i JS (älgens alla, björnens busig).
+const U = ut.UTTRYCK, nya = readFileSync('verktyg/rigg-nystil.js', 'utf8').match(/const NYA = (\{[\s\S]*?\});\n/)[1];
+const NY = JSON.parse(readFileSync('assets/karaktarer/nystil.json', 'utf8'))[mapp], egnaU = { ...NY?.uttryck, ...NY?.egna?.uttryck };
+const NYA = new Function('oj', 'fn', 'stor', `return ${nya}`)(U.forvanad.mun, U.fnissig.mun, (m, k) => [m[0] * k, m[1] * k, m[2], m[3]].map(x => +x.toFixed(3)));
+for (const n in NYA) U[n] ??= { ...NYA[n], ...egnaU[n] };
+ut.NEUTRAL.brynV2 ??= [0, 0]; ut.NEUTRAL.sned ??= 0;
 writeFileSync(`produktion/fframes-bok/figurer/${mapp}.json`, JSON.stringify(ut, null, 1));
 console.log(Object.keys(ut.UTTRYCK ?? {}).length, 'uttryck,', Object.keys(ut.POSER ?? {}).length, 'poser');

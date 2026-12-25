@@ -143,7 +143,7 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
         let glad_tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if stora { 1.25 } else { 1. });
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("hulda-lock-{i}");
         let url = format!("url(#hulda-lock-{i})");
         fframes::svgr!(<g>
@@ -213,7 +213,7 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
                 {ogon}
                 <path d={mun_d} fill={delar::mun_farg(f, MUNRGB)} />
                 {tandmun}
-                <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={le_op} />
+                <path d={crate::rigg::sned(&le_d, f.sned)} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={le_op} />
                 {kanslor}
             </g>
         </g>

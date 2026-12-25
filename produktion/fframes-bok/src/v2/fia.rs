@@ -55,7 +55,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let klipp = format!("M-36 {} H{} Q0 {} {} {} H36 V50 H-36Z", f1(ly), f1(-w), f1(ly + 7.), f1(w), f1(ly));
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 7.), f1(w), f1(ly));
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - 42. + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - 42. + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("fia-lock-{i}");
         let url = format!("url(#fia-lock-{i})");
         let tr = format!("translate({} {})", f1(x), f1(y + dy));
@@ -93,7 +93,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {ogon}
                 <g>
                     <path d={mun_d} fill={MUNFARG} />
-                    <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={f.streck} />
+                    <path d={crate::rigg::sned(&le_d, f.sned)} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={f.streck} />
                 </g>
             </g>
         </g>

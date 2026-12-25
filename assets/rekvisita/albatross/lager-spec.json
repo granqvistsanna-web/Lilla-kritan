@@ -1,0 +1,161 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "body": [
+   0.222,
+   0.266
+  ],
+  "huvud": [
+   0.518,
+   0.239
+  ],
+  "vinge": [
+   0.789,
+   0.278
+  ],
+  "vinge-ut": [
+   0.493,
+   0.481
+  ],
+  "vinge-ut-bort": [
+   0.49,
+   0.673
+  ],
+  "ben-1": [
+   0.405,
+   0.882
+  ],
+  "ben-2": [
+   0.585,
+   0.89
+  ]
+ },
+ "lager": [
+  "vinge-ut-bort",
+  "ben-1",
+  "ben-2",
+  "body",
+  "vinge",
+  "vinge-ut",
+  "huvud"
+ ],
+ "dolda": [
+  "vinge-ut",
+  "vinge-ut-bort"
+ ],
+ "delar": {
+  "vinge-ut-bort": {
+   "hojd": 158,
+   "fast": [
+    0.04,
+    0.3
+   ],
+   "plats": [
+    570,
+    960
+   ],
+   "mork": 0.93
+  },
+  "ben-1": {
+   "hojd": 170,
+   "fast": [
+    0.8,
+    0.06
+   ],
+   "plats": [
+    488,
+    1212
+   ],
+   "mork": 0.88
+  },
+  "ben-2": {
+   "hojd": 182,
+   "fast": [
+    0.8,
+    0.06
+   ],
+   "plats": [
+    570,
+    1216
+   ]
+  },
+  "body": {
+   "hojd": 318,
+   "fast": [
+    0.5,
+    0.5
+   ],
+   "plats": [
+    570,
+    1090
+   ]
+  },
+  "vinge": {
+   "hojd": 172,
+   "fast": [
+    0.1,
+    0.35
+   ],
+   "plats": [
+    490,
+    1032
+   ]
+  },
+  "vinge-ut": {
+   "hojd": 166,
+   "fast": [
+    0.05,
+    0.35
+   ],
+   "plats": [
+    550,
+    1025
+   ]
+  },
+  "huvud": {
+   "hojd": 270,
+   "fast": [
+    0.68,
+    0.86
+   ],
+   "plats": [
+    425,
+    960
+   ]
+  }
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.585,
+   0.42,
+   0.042
+  ],
+  "kind": [
+   0.69,
+   0.66,
+   0.055
+  ],
+  "kind_farg": "#F6B7B4"
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 8,
+   "vinge": -6
+  },
+  {
+   "huvud": -6,
+   "dolj": [
+    "vinge"
+   ],
+   "visa": [
+    "vinge-ut",
+    "vinge-ut-bort"
+   ],
+   "vinge-ut": 38,
+   "vinge-ut-bort": 56
+  }
+ ],
+ "N": 1536
+}

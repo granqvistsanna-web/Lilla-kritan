@@ -157,7 +157,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         // brynen följer ögat: hela blicken i sidled, halva i höjdled, och lyfts när ögat är större
         let sg = if i == 1 { 1. } else { -1. };
         let oy = f.ogon_s[1] * os[1];
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 44. - 30. * (oy - 1.) + 0.6 * f.bryn_y[i]), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 44. - 30. * (oy - 1.) + 0.6 * f.bryn_y[i]), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("tilda-lock-{i}");
         let url = format!("url(#tilda-lock-{i})");
         fframes::svgr!(<g>
@@ -215,7 +215,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             {tandmun}
             <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
                 <path d={nos_d} />
-                <path d={le_d} opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} />
+                <path d={crate::rigg::sned(&le_d, f.sned)} opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} />
             </g>
         </g>
         <path d="M511 442 C529 442 536 446 536 453 C536 461 521 468 511 468 C501 468 486 461 486 453 C486 446 493 442 511 442 Z" fill="#231816" />

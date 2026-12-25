@@ -85,7 +85,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
         let sg = if i == 1 { 1. } else { -1. };
         let oy = f.ogon_s[1] * os1;
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 52. - 30. * (oy - 1.) + f.bryn_y[i]), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 52. - 30. * (oy - 1.) + f.bryn_y[i]), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("orm-lock-{i}");
         let url = format!("url(#orm-lock-{i})");
         let sov_tr = format!("translate({} {}) scale({} {})", f1(x), f1(y + dy), f1(1. + 0.3 * kw), f1(1. + 0.15 * kw));
@@ -109,7 +109,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     // ormens mun: flinet från nosens framkant; den öppna munnen på flinet, ett öppet flin när d >= 0,5
     let cx = 438. + f.le_x;
     let (k, bb) = (f.le, f.le_bred);
-    let (ax, ay, bx, by) = (350. + f.le_x, 350., 512. + f.le_x + 40. * (bb - 1.), 364.);
+    let (ax, ay, bx, by) = (350. + f.le_x, 350. + f.sned, 512. + f.le_x + 40. * (bb - 1.), 364. - f.sned);
     let sg = if k < 0. { -1. } else { 1. };
     let le_d = format!("M{} {} C{} {} {} {} {} {} q6 {} {} {}", f1(ax), f1(ay), f1(ax + 50.), f1(ay + 34. * k), f1(bx - 36.), f1(by + 18. * k),
         f1(bx), f1(by), f1(-4. * k), f1(8. * sg), f1(-12. * k));

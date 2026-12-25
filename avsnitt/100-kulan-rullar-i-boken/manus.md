@@ -17,6 +17,8 @@ Idé: research 2026-12-17. Sanna valde variant A (*"Vi kör variant A, Kulan rul
 | 5 · Animatik | ⏳ 2026-12-17: 43 stillbilder i three.js-boken, 1:57 utan intro och outro, med rösten och manusets ljud. **Väntar på Sannas granskning:** Sanna bad att scenen (grind 6) påbörjas innan animatiken är formellt godkänd. Ett avsteg: den blå brickan vilar mot gungbrädan medan vi räknar och trycker ner den på rad 20 | [`storyboard/storyboard.md`](storyboard/storyboard.md), [kontaktark](storyboard/kontaktark.jpg), `storyboard/animatik.mp4`, feedbacksidan #100 |
 | 6 · Scenen | ⏳ omgång 2, 2026-12-17 kväll, efter Sannas feedback (se *Feedback 2026-12-17* nedan): **ingen bok**, en hel scen som i Kritans musik (`scener/boken/landet.js`, samma värld som kedjeprovet), titeln i himlen, ny 3D-hink och ett nytt avslut med knapp och stor klocka (Sculta), kritringen runt kulan sist. Raderna i `scener/boken/rader.mjs`. `--kontroll`: inga fel. `--snabb` på feedbacksidan #100. Väntar på Sanna | `scener/boken/` (`boken.js`, `landet.js`, `rader.mjs`, `bana.mjs`), `produktion/sculta/hink/`, `produktion/sculta/klockstolpe/`, `film/satt-ihop.sh` |
 
+**Läge 2026-12-25:** ny version med slät benvit bakgrund (`neutral`), tunnare vita kanter och målat trä, ihopsatt som förhandsvisning i `film/avsnitt-100-neutral.mp4` (scenen `--snabb`, 960×540). **Parkerad av Sanna 2026-12-25** (*"lets park this video in archive for now"*), i arkivet på feedbacksidan #100. `film/avsnitt-100.mp4` är den gamla gröna versionen och ska inte laddas upp. Om den tas upp igen: Sannas granskning, sedan slutrendering av scenen.
+
 ## Feedback 2026-12-17 (scenen, grind 6)
 
 | Tid | Sanna | Gjort |

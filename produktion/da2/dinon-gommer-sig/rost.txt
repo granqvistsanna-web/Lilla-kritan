@@ -1,30 +1,45 @@
 a01-kurragomma    [happy] Rosa dinon och lilla dinon leker kurragömma!
 a02-blundar       [warm] Lilla dinon blundar.
 a03-men-var       [curious] Rosa dinon vill gömma sig. Men var?
+r1-ett            [playful] Ett …
+r1-tva            [playful] Två …
+r1-tre            [excited] Tre!
 a04-palmen        [playful] Bakom palmen! Oj, så smal stammen är.
 a05-nosen         [giggly] Där är nosen … och där är svansen!
+r1-nu             [cheerful] Nu kommer jag!
 a06-hittad        [happy] Hittad!
 a07-en-gang-till  [cheerful] En gång till! Lilla dinon blundar igen.
+r2-ett            [playful] Ett …
+r2-tva            [playful] Två …
+r2-tre            [excited] Tre!
 a08-kullar        [curious] Titta, små kullar i gräset. Rosa kullar!
+r2-nu             [playful] Nu kommer jag!
 a09-ryggen        [giggly] Det är ju rosa dinons rygg!
 a10-stor          [warm] Det är svårt att gömma sig när man är stor.
 b01-kritan        [curious] Där kommer kritan! Den ritar något grönt …
 b02-en-buske      [happy] En buske!
 b03-resten        [playful] Huvudet är gömt. Men resten då?
+r3-nu             [cheerful] Nu kommer jag!
 b04-direkt        [giggly] Hittad direkt!
 b05-varje-gang    [sad] Åh. Rosa dinon blir hittad varje gång.
 b06-hjalp         [warm] Lilla dinon ber kritan om hjälp.
 b07-tva           [happy] Två buskar! Den nya är större.
 b08-halsen        [playful] Hela kroppen får plats. Men halsen är lång!
+r4-nu             [playful] Nu kommer jag!
 b09-ogonen        [laughs] Haha! Ögonen sticker upp!
 b10-tre           [surprised] Tre buskar! En riktig jättebuske!
 b11-eller         [curious] Nu syns inte rosa dinon. Eller …?
+r5-nu             [cheerful] Nu kommer jag!
 b12-var-ar        [curious] Var är rosa dinon?
-b13-kittlar       [playful] Trollsländan landar på svansen. Det kittlar!
+b13-flyger-forbi  [playful] Trollsländan flyger förbi svansen. Det kittlar!
 b14-fnissar       [curious] Hör! Busken fnissar.
 b15-gomstalle     [proud] Där är rosa dinon! Vilket bra gömställe!
 b16-tack-kritan   [warm] Tack, kritan!
 c01-byter         [cheerful] Nu blundar rosa dinon. Lilla dinon får gömma sig.
+r6-ett            [playful] Ett …
+r6-tva            [playful] Två …
+r6-tre            [excited] Tre!
+r6-nu             [happy] Nu kommer jag!
 c02-tomt          [curious] Bakom jättebusken? Nej, där är det tomt.
 c03-var           [playful] Var gömmer sig lilla dinon?
 c04-tittut        [happy] Tittut!
@@ -32,3 +47,4 @@ c05-lagom         [proud] Den lilla busken är precis lagom för lilla dinon.
 c06-trollslandan  [curious] Nu letar trollsländan. Var är alla?
 c07-dubbelt       [laughs] Haha! Dubbelt tittut!
 c08-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!
+c09-trollslandan  [warm] Och hej då, trollsländan!

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Klistermärkenas sju bilder: runda utskärningar ur filmens egna bildrutor → media/marke-0..6.png. Kör efter cargo build --release, bygg sedan om.
+"""Klistermärkenas sju bilder: runda utskärningar ur filmens egna bildrutor → media/marke-0..6.png. Kör efter cargo build --release, sedan python3 ../../../verktyg/egna-matt.py media --forst vaggkorn.png (filmen läser media-matt/) och bygg om.
    python3 marken.py    (rad+s, mitt x, mitt y, radie i 1920 × 1080)"""
 import json, os, re, subprocess, tempfile
 from PIL import Image, ImageDraw

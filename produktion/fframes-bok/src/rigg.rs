@@ -22,11 +22,29 @@ pub struct Ansikte {
     pub mun: [f64; 4], pub oron: [f64; 2], pub armar: [f64; 2], pub luta: f64, pub strack: f64, #[serde(default, deserialize_with = "tal_eller_par")] pub sov: f64,
     /// kawaii saknas hos Pip; glans (större glans i ögonen) och tungan [k, x, vinkel] bara hos Pip (kansloRita: tungan, inte tårarna)
     #[serde(default)] pub kawaii: f64, #[serde(default)] pub glans: f64, #[serde(default)] pub tungan: [f64; 3],
-    /// nya stilen (rigg-nystil.js): brynen lutar var för sig (grader) och munnen dras på sned (px, + = höger mungipa upp). Bara kanel.rs ritar dem än.
+    /// nya stilen (rigg-nystil.js): brynen lutar var för sig (grader) och munnen dras på sned (px, + = höger mungipa upp).
     #[serde(default)] pub bryn_v2: [f64; 2], #[serde(default)] pub sned: f64,
     /// figurens övriga nycklar (tand, tar, morr, vingar …): följer med genom blandningarna, läses av figurens modul med v2::tal/v2::par
     #[serde(flatten)] pub ovrigt: serde_json::Map<String, Value>,
 }
+
+/// sned: leendets bana d dragen på sned, px (+ = höger mungipa upp, 0 på mitten), som i verktyg/rigg-nystil.js. Banan får bara ha absoluta koordinatpar.
+pub fn sned(d: &str, px: f64) -> String {
+    if px == 0. { return d.to_string(); }
+    let mellan = d.chars().flat_map(|c| if c.is_ascii_alphabetic() { vec![' ', c, ' '] } else { vec![if c == ',' { ' ' } else { c }] }).collect::<String>();
+    let ord: Vec<&str> = mellan.split_whitespace().collect();
+    let xs: Vec<f64> = ord.iter().filter_map(|o| o.parse().ok()).step_by(2).collect();
+    let (a, b) = xs.iter().fold((f64::MAX, f64::MIN), |(a, b), &x| (a.min(x), b.max(x)));
+    if b <= a { return d.to_string(); }
+    let (mut x, mut y_nu) = (0., false);
+    ord.iter().map(|o| match o.parse::<f64>() {
+        Err(_) => o.to_string(),
+        Ok(v) if !y_nu => { x = v; y_nu = true; o.to_string() }
+        Ok(v) => { y_nu = false; format!("{:.3}", v - px * (2. * (x - a) / (b - a) - 1.)) }
+    }).collect::<Vec<_>>().join(" ")
+}
+#[test]
+fn sned_lyfter_hoger_mungipa() { assert_eq!(sned("M0 10 Q50 20 100 10", 4.), "M 0 14.000 Q 50 20.000 100 6.000"); assert_eq!(sned("M0 1", 0.), "M0 1"); }
 
 /// Posen (POSE0). Saker i handen, borsten, kläderna, ligga och golv finns inte här (används inte i bokavsnitten).
 /// gom finns bara i Kanels POSE0 och vink/vinkUt bara i Disas; det som saknas i figurens JSON blir 0.

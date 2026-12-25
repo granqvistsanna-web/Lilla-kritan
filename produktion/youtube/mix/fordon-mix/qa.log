@@ -1,9 +1,9 @@
-fordon-mix-utkast-3 längd 1909.433333   I: -14.2 LUFS  Peak: -1.4 dBFS 
- svart: black_start:1908.733333 black_end:1909.4;
- fryst >3s: 
+fordon-mix-utkast-4 längd 2254.533333   I: -14.2 LUFS  Peak: -1.3 dBFS 
+ svart: black_start:2253.833333 black_end:2254.5;
+ fryst >3s: freeze_start: 604.633333 freeze_duration: 3.066667 freeze_start: 1227.1 freeze_duration: 3 freeze_start: 1258.733333 freeze_duration: 3.433333 freeze_start: 1715.266667 freeze_duration: 3.066667 freeze_start: 1960.5 freeze_duration: 3.533333 
  tyst >3s: 
  färgomfång: 
- boil film (median 0.0 px/s, gräns 4.0): 1441-1444s(6)
+ boil film (median 0.0 px/s, gräns 4.0): 
  röst tvärt vid klipp (89 klipp): 
- kontaktark: produktion/youtube/mix/fordon-mix/fordon-mix-utkast-3-qa.jpg
+ kontaktark: produktion/youtube/mix/fordon-mix/fordon-mix-utkast-4-qa.jpg
  titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

@@ -119,7 +119,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let klipp = format!("M-40 {} H{} Q0 {} {} {} H40 V60 H-40Z", f1(ly), f1(-w), f1(ly + 8.), f1(w), f1(ly));
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("lage-lock-{i}");
         let url = format!("url(#lage-lock-{i})");
         let tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if kw > 0.5 { 1.25 } else { 1. });
@@ -168,7 +168,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round">
                     <path d={nos_d} />
-                    <path d={le_d} opacity={le_op} />
+                    <path d={crate::rigg::sned(&le_d, f.sned)} opacity={le_op} />
                 </g>
             </g>
         </g>

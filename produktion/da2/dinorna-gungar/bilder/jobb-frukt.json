@@ -1,7 +1,17 @@
 {
- "not": "Google Flow (flow_generate, type image, model Nano Banana 2.1, 1:1, 0 krediter), 2026-12-25. Vald: v2. Friläggs av frukt.py.",
+ "not": "Google Flow (flow_generate, type image, Nano Banana 2.1, 0 krediter). Friläggs av frukt.py. frukt = druvklasen som används (4:3, vald v3, 2026-12-25). frukt-bar = de tre bären som byttes ut samma dag (1:1, original/frukt-bar.jpg)",
  "frukt": {
-  "ref": ["produktion/da2/stenar-till-frukten/kritig/frukt/frukt-flow.jpg", "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg"],
+  "ref": [
+   "produktion/da2/stenar-till-frukten/kritig/frukt/klase.png",
+   "produktion/da2/dinorna-gungar/bilder/original/frukt-bar.jpg"
+  ],
+  "prompt": "One bunch of red grapes for a children's picture book, the same bunch as in image 1 but lying down on its side, resting on flat ground, seen straight from the side. About eleven big round plump red grapes packed close together: a wide full end on the left and a narrower end on the right, the lowest grapes all resting on one straight invisible ground line. A short thick brown stem sticks up and out at the upper left, with one big simple bright green grape leaf with three soft rounded lobes, in the same green as the leaf in image 2, lying over the top of the bunch. It must read at once as a bunch of grapes, even very small. Exactly the same wax crayon style as image 1: warm strong red, one soft pink highlight on each grape, darker red crayon outline, soft crayon shading, simple rounded shapes, very few details. The whole bunch in frame with space around it, on a plain pure white background. No ground, no cast shadow, no face, no animals, no text."
+ },
+ "frukt-bar": {
+  "ref": [
+   "produktion/da2/stenar-till-frukten/kritig/frukt/frukt-flow.jpg",
+   "produktion/da2/stenar-till-frukten/kritig/palm-flow.jpg"
+  ],
   "prompt": "One small bunch of fruit for a children's picture book, drawn in exactly the same wax crayon style as the two reference images: three big round ripe red berries like the red fruit in image 1, sitting close together, two at the bottom and one on top, each with one soft highlight and a slightly darker red crayon edge. From the middle, where they meet, one short thick curved brown stem goes up, and on the stem one big simple bright green leaf, in the same green as the leaves in image 2, leaning to the right. It must read at once as fresh fruit, even very small. Simple rounded shapes, strong warm red, soft crayon shading, thin crayon outline, very few details. The whole bunch in frame with space around it, on a plain pure white background. No ground, no cast shadow, no face, no animals, no text."
  }
 }

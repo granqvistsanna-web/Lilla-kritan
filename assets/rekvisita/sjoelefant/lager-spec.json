@@ -1,0 +1,142 @@
+{
+ "ark": "dockark.jpeg",
+ "bitar": {
+  "body": [
+   0.293,
+   0.4
+  ],
+  "fena-1": [
+   0.585,
+   0.8
+  ],
+  "fena-2": [
+   0.35,
+   0.807
+  ],
+  "bakfena": [
+   0.801,
+   0.685
+  ]
+ },
+ "egna": {
+  "huvud": "huvud.jpeg"
+ },
+ "lager": [
+  "bakfena",
+  "fena-bort",
+  "body",
+  "fena",
+  "huvud"
+ ],
+ "delar": {
+  "bakfena": {
+   "hojd": 112,
+   "fast": [
+    0.12,
+    0.3
+   ],
+   "plats": [
+    822,
+    846
+   ],
+   "vrid": 6
+  },
+  "fena-bort": {
+   "bit": "fena-1",
+   "hojd": 170,
+   "fast": [
+    0.7,
+    0.12
+   ],
+   "plats": [
+    285,
+    770
+   ],
+   "spegla": true,
+   "vrid": 4,
+   "mork": 0.86
+  },
+  "body": {
+   "hojd": 388,
+   "fast": [
+    0.5,
+    1
+   ],
+   "plats": [
+    557,
+    925
+   ]
+  },
+  "fena": {
+   "bit": "fena-2",
+   "hojd": 212,
+   "fast": [
+    0.3,
+    0.12
+   ],
+   "plats": [
+    470,
+    760
+   ]
+  },
+  "huvud": {
+   "hojd": 350,
+   "fast": [
+    0.62,
+    0.72
+   ],
+   "plats": [
+    362,
+    668
+   ]
+  }
+ },
+ "tona_hals": {
+  "huvud": [
+   330,
+   690,
+   64,
+   42
+  ]
+ },
+ "nos": [
+  108,
+  480,
+  222,
+  690
+ ],
+ "gap": {
+  "plats": [
+   258,
+   655,
+   17
+  ],
+  "hud": "#AE947E"
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.53,
+   0.47,
+   0.034
+  ],
+  "kind": [
+   0.62,
+   0.66,
+   0.055
+  ],
+  "kind_farg": "#E2968C"
+ },
+ "poser": [
+  {},
+  {
+   "huvud": -9,
+   "gap": 1
+  },
+  {
+   "huvud": 7,
+   "bl": 0,
+   "nos": 9
+  }
+ ]
+}

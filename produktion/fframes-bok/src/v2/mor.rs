@@ -126,7 +126,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let glad_op = if byt && f.glad[i] > f.sov { 1. } else { 0. };
         let sg = if i == 1 { 1. } else { -1. };
         let oy = f.ogon_s[1] * os[1];
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 52. - 30. * (oy - 1.) + f.bryn_y[i]), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 52. - 30. * (oy - 1.) + f.bryn_y[i]), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         // fransen: en liten båge ut och upp vid ögats yttre övre kant, följer locket ner
         let (fy0, sg_o) = (ly.max(-19.), if i == 1 { 1. } else { -1. });
         let fx0 = sg_o * 19. * (1. - (fy0 / 26.).powi(2)).max(0.).sqrt();
@@ -202,7 +202,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 {ogon}
                 <path d={mun_d} fill={MUNFARG} />
                 <g fill="none" stroke={MUNLINJE} stroke-width="5.5" stroke-linecap="round">
-                    <path d={le_d} opacity={f.streck} />
+                    <path d={crate::rigg::sned(&le_d, f.sned)} opacity={f.streck} />
                 </g>
                 {kanslor}
             </g>

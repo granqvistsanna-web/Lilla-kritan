@@ -16,6 +16,7 @@ pub const HAVET: Plats = Plats { namn: "Havet", ikon: include_bytes!("../media/v
 - `ikon`: en png med vit kant i `media/` (Flow, klippt med `verktyg/egen_kant.py`), `ikon_hb` = höjd / bredd. Klara: `akacia`, `vag`, `gran`, `isberg`, `kaktus`, `palm`.
 - `karta`: platsens punkt i `media/varldskarta.jpg`, u (0–1 från vänster) och v (0–1 uppifrån). Ikonen står på punkten. Minst ca 1,2 rad (70°) från `HEMMA`, annars säger `new()` ifrån.
 - **`isen`** (106, 22/12): rakt norrut från `HEMMA` är vägen för kort, så punkten ligger på andra sidan Nordpolen (u 0,035, v 0,165, ca 1,24 rad) och bussen kör över polen. Isberget har tunn, slät vit kant (6 px av 640) och en mjuk skugga bakom (Sanna 22/12: *"polish white rim of iceberg a bit more polished and thin and shadow behind"*). Skuggan är ett eget kort, `Plats::skugga`, eftersom ikonens kort kastar alfa under 0,5.
+- **`sydpolen`** (119, 25/12): isgrottan med tunn vit kant och skugga, söder om Afrika. Platser med v över 0,85 får `varldskarta-syd.jpg`, en kopia av kartan med vit is längst ner. Bilderna byggs av `avsnitt/119-bussen-till-sydpolen/intro/bygg.py`.
 
 ## Rendera
 

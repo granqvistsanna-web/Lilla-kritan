@@ -9,10 +9,10 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-25 (*"Godkänn manuset"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager och djur | inte börjat. Fyra dockor (albatrossen, sjöelefanten, späckhuggaren och pingvinen som docka) | [`bildlista.md`](bildlista.md) |
+| 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-25 ([`djur-prov-ogon.jpg`](djur-prov-ogon.jpg)), ✅ Sanna valde A, A, A och B (*"A, A, A och B"*). Dockorna godkända, putsade och riggade ([`rorelseprov/alla-fyra.mp4`](rorelseprov/alla-fyra.mp4)), ✅ djuren och rörelserna godkända 2026-12-25 (*"Godkänn djuren"*). Bakgrund B vald (*"B"*). Lagren gjorda ([`lager-prov.jpg`](lager-prov.jpg)), ✅ godkända av Sanna 2026-12-25 (*"Godkänn landskapet"*). Introt ([`film/del-intro.mp4`](film/del-intro.mp4)) och fikapausens tre teckningar ([`fika-prov.jpg`](fika-prov.jpg)) ✅ godkända av Sanna 2026-12-25 (*"Godkänn båda"*). Fyra dockor (albatrossen, sjöelefanten, späckhuggaren och pingvinen som docka) | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | behövs inte, nallens klipp finns | [`bildlista.md`](bildlista.md) |
-| 4 · Röst | inte inspelad, 63 repliker, fem tagningar | `rost-*.txt` |
-| 5 · Ljud | inte börjat | listan under **Ljud** |
+| 4 · Röst | ✅ inspelningen godkänd av Sanna 2026-12-25 (*"Ja, spela in"*), 1 966 tecken, en tagning per del. Ligger sist i kön den 28 december (`produktion/youtube/inspelning-2026-12-28/alla.py`), inte inspelad än. 63 repliker, fem tagningar | `rost-*.txt` |
+| 5 · Ljud | ✅ djurlätena valda av Sanna 2026-12-25 (*"A, A och A"*): `albatross-klapper-1`, `sjoelefant-moo-1` och `pingvin-trut-1`, i ljudbanken med källor. Ljudspåret görs med scenerna | [`ljud/lyssna.mp4`](ljud/lyssna.mp4), `ljud/djurljud.py`, listan under **Ljud** |
 | 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
 
 ## Kort
@@ -234,7 +234,7 @@ Lyssna särskilt på *albatross* (betoningen först, **al**batross), *sjöelefan
 ## Ljud
 
 - **Finns:** `plupp-1` till `-3`, `blubb-3` och `-4` (CC0), `landa-mjuk`, `fjader-prassel`, `sno-duns`, `nos-2`, `vagor-1`, `plask-1`, `porl`, `droppar-1`, `slurp-5`, `glimt` och alla nalleljud. Nallens röst A byts in av `bygg-gard.py`. Använd inte `blubb-1` och `-2`, de kräver ljudkredit.
-- **Saknas (3):** albatrossen (ett kort, mjukt klapper med näbben, inget skrik), sjöelefanten (ett långt, lågt, runt *mööö*, aldrig ett rytande) och pingvinen (ett litet runt trut, aldrig gällt). Openverse först, fråga före krediter.
+- **Nya (3), valda av Sanna:** `albatross-klapper-1` (sju lugna klapp med näbben), `sjoelefant-moo-1` (ett långt, runt *mööö*) och `pingvin-trut-1` (ett litet trut).
 - **Prova för sjöelefanten:** `isbjorn-brum-1` eller `nalle-brum-2` sänkt, så som isbjörnens brum gjordes i 106. Den får inte låta som nallen, som svarar strax efter.
 - **Inga platsljud:** ingen vind. Vågorna hörs bara när havet är i bild.
 

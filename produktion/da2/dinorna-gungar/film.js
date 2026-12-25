@@ -121,6 +121,7 @@ const VIKT = VZ.map((z, i) => { const m = kort4(VSI[i].T3, VH4 * VS.w / VS.h * V
 // Vassen (med gräset vid foten) flyttas 7,5 m åt vänster, så att den slutar bakom rosa dinons rygg och inte står bakom ansiktet. Dammen ligger kvar och syns öppen bakom henne. Slänterna och Stenbacken göms: de syns bara bakifrån (1.4), på kant, som spetsiga toppar.
 // De rosa blommorna vid trappstegsstenen göms, och en ormbunke på klippans avsats, som ser ut att sväva
 if (window.DALEN) { const D = DALEN, M = 43.5; D.flytta(M, Z0);
+  D.vind(+(q.get('vind4') ?? 2.2));   // vinden i vassen, palmerna, ormbunkarna och tuvorna (Sanna 25/12: "subtle rustle of bg elements such as wave in wind"). 1 = dalens egen, som inte syntes. &vind4= provar en annan styrka
   D.flyttaForm('fraken-vagg', -7.5); D.bandZ = 56; D.vatten.back.visible = false;   // bäcken långt bort syns annars som blåa streck i ängen när vassen står längre åt vänster
   for (const o of D.vaxter) if (Math.abs(o.position.z - 40.4) < 0.1) o.visible = false;   // palmerna vid horisonten står fritt mellan rosa och klippan, och vasstuvan vid dammens högra strand (precis vid nosen) göms
   for (const n of ['slanter-0', 'slanter', 'slanter-2', 'stenar', 'stenar-2']) D.former[n].visible = false; for (const o of [...D.tuvor, ...D.vaxter, ...D.fransar, ...D.blommor, ...D.fotspar, ...D.skuggor]) if (o.position.z > 66) o.visible = false;
@@ -148,13 +149,14 @@ for (const [f, x, z, b] of window.DALEN ? [] : [['stengrupp-v', 5.6, -7.0, 5.2],
   m.position.copy(V3(x, 0, z)); m.rotation.y = -PI / 2; m.renderOrder = 0.6; m.userData.p0 = m.position.clone(); scen.add(m); BACKAR.push(m); }
 // krittuvor (ängens egna) där något möter marken: backens fot, stenarna, blomman, frukten och stockens ände
 const TUV = window.DALEN ? DALEN.tuvor.slice(0, 6).map(m => m.material.map) : await Promise.all([1, 2, 3, 4, 5, 6].map(i => tl4.loadAsync(`kritig/gras-${i}.png`))); TUV.forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
-const tuva = (x, z, h, i, o, op = 1) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TUV[i % 6], transparent: true, depthWrite: false, opacity: op })); s.scale.set(h * (window.DALEN ? TUV[i % 6].image.width / TUV[i % 6].image.height : 1.45), h, 1); s.center.set(0.5, 0.06); s.position.copy(V3(x, 0, z)); s.renderOrder = o; scen.add(s); return s; };
+const tuva = (x, z, h, i, o, op = 1) => { const mat = new THREE.SpriteMaterial({ map: TUV[i % 6], transparent: true, depthWrite: false, opacity: op }), s = new THREE.Sprite(window.DALEN ? DALEN.vaja(mat, z, h) : mat); s.scale.set(h * (window.DALEN ? TUV[i % 6].image.width / TUV[i % 6].image.height : 1.45), h, 1); s.center.set(0.5, 0.06); s.position.copy(V3(x, 0, z)); s.renderOrder = o; scen.add(s); return s; };
 if (!window.DALEN) [[5.4, -8.6, 0.42], [5.3, -7.3, 0.28], [5.4, -5.6, 0.36], [5.3, -4.55, 0.44], [5.4, 5.25, 0.42], [5.3, 6.4, 0.28], [5.4, 8.1, 0.36], [5.3, 9.3, 0.44]].forEach(([x, z, h], j) => tuva(x, z, h, j, 0.8));
 TRAPPA.renderOrder = 5.15; const FOTTUV = []; [[-0.78, 0.2], [-0.6, 0.15], [-0.36, 0.12], [-0.12, 0.09], [0.17, 0.1], [0.4, 0.13], [0.62, 0.17], [0.8, 0.21]].forEach(([z, h], j) => FOTTUV.push(tuva(-0.3, z, h, j, 5.1))); [[-0.47, 0.17], [-0.3, 0.12], [-0.13, 0.08], [0.02, 0.1], [0.19, 0.08], [0.34, 0.13], [0.5, 0.19]].forEach(([z, h], j) => FOTTUV.push(tuva(STEG_X - 0.06, STEG_Z + z, h, j + 2, 5.2)));
 if (!window.DALEN) [[-0.72, -3.27, 0.2], [-0.72, -2.98, 0.16], [-1.12, -1.26, 0.15], [-1.22, -2.2, 0.17], [-0.7, 3.4, 0.17], [-0.62, 3.66, 0.23], [-0.5, 3.9, 0.16], [-2.4, -3.35, 0.3], [-2.2, -3.0, 0.2], [-2.5, 3.2, 0.28], [-2.3, 2.85, 0.18]].forEach(([x, z, h], j) => tuva(x, z, h, j, 7.1));
 const BLOM = new THREE.Sprite(new THREE.SpriteMaterial({ map: await bildT('blomma.png'), transparent: true, depthWrite: false, fog: false })); BLOM.scale.set(0.64 * SAK.blomma.w / SAK.blomma.h, 0.64, 1); BLOM.center.set(0.42, 0.0); BLOM.position.copy(V3(-0.68, 0, -3.12)); BLOM.renderOrder = 7; scen.add(BLOM); pol4(0.34, 0.2, -0.68, -3.12);
-// frukten är röd som i avsnitt 1, med stjälk och blad så att den läses som frukt på håll (Sanna 25/12: "make fruit red and look more like frut"). Flow, bilder/jobb-frukt.json + frukt.py
-const FH = 0.5, fruktT = await bildT('frukt.png'), FRUKT4 = [[-1.05, -1.5], [-1.15, -1.98]].map(([x, z], i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: fruktT, transparent: true, depthWrite: false, fog: false })); m.scale.set(FH * fruktT.image.width / fruktT.image.height, FH, 1); m.userData = { g: V3(x, FH / 2 - 0.01, z), sk: pol4(0.34, 0.2, x, z), rot: [0.1, -0.12][i] }; m.renderOrder = 11.8; scen.add(m); return m; });
+// frukten är en klase röda vindruvor som ligger ner, samma sorts druvor som i avsnitt 1 och 2 (Sanna 25/12: "create new red fruit graphics, maybe more like a grape klase"). Flow, bilder/jobb-frukt.json + frukt.py. Den andra klasen är spegelvänd
+const FH = 0.42, fruktT = await bildT('frukt.png'), fruktS = fruktT.clone(); fruktS.wrapS = THREE.RepeatWrapping; fruktS.repeat.x = -1;
+const FRUKT4 = [[-1.05, -1.42], [-1.15, -2.1]].map(([x, z], i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: i ? fruktS : fruktT, transparent: true, depthWrite: false, fog: false })); m.scale.set(FH * fruktT.image.width / fruktT.image.height, FH, 1); m.userData = { g: V3(x, FH / 2 - 0.01, z), sk: pol4(0.34, 0.2, x, z), rot: [0, 0.03][i] }; m.renderOrder = 11.8; scen.add(m); return m; });
 const KONT = [0.95, 0.75].map(l => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), KORT_SKUGGOR[0].material.clone()); m.rotation.x = -PI / 2; m.scale.set(0.72, l, 1); m.position.set(0, TJ + 0.004, 0); m.renderOrder = 6; m.material.depthTest = true; gunga.add(m); return m; });   // kontaktskuggor på stocken
 
 // ================= Gungan =================
@@ -231,12 +233,12 @@ let KRITA2 = null;
 
 // ---- blomman: böjs av änden, reser sig när den lyfter, nickar med i gunget. BRES: i den låga närbilden reser den sig först när vi ser den ----
 let BRES = null; const gap = v => STEN - LANGD / 2 * Math.sin(v), blomR = v => 1.25 * (1 - mjukk(gap(v) / 0.42));
-function blomma4(t) { let a = blomR(V(t - 0.1)); if (BRES && t > BRES[0] - 3 && t < BRES[1]) { const u = t - BRES[1] + BRES[2], f = blomR(MAXV); a = u < 0 ? f : a + (f - a) * Math.exp(-3.2 * u) * Math.cos(2 * PI * 0.9 * u); } BLOM.material.rotation = a + 0.04 * Math.sin(2 * PI * 0.33 * t); }
+function blomma4(t) { let a = blomR(V(t - 0.1)); if (BRES && t > BRES[0] - 3 && t < BRES[1]) { const u = t - BRES[1] + BRES[2], f = blomR(MAXV); a = u < 0 ? f : a + (f - a) * Math.exp(-3.2 * u) * Math.cos(2 * PI * 0.9 * u); } BLOM.material.rotation = a + 0.04 * Math.sin(2 * PI * 0.33 * t) + 0.02 * Math.sin(1.15 * t + 1.6); }
 
 // ---- frukterna ----
 const FX = { lagd: 1e9, kast: 1e9, fang: 1e9, mun: null };
-function frukt0(t) { if (t < FX.lagd) return { p: FRUKT4[0].userData.g.clone(), rot: 0.15, g: 1 }; if (t < FX.kast) return { p: paStock(t, -0.12, TOPP + FH / 2 - 0.015, 3.12), rot: 0.1, g: 0 }; if (t >= FX.fang) return null;
-  const u = (t - FX.kast) / (FX.fang - FX.kast), a = FX.p0, b = FX.mun, p = a.clone().lerp(b, u), top = 3.15, A = top - a.y, B = top - b.y, um = Math.sqrt(A) / (Math.sqrt(A) + Math.sqrt(B)); p.y = top - (u < um ? A * (1 - u / um) ** 2 : B * ((u - um) / (1 - um)) ** 2); return { p, rot: 0.1 - 9 * u * (1 - 0.15 * u), g: 0 }; }
+function frukt0(t) { if (t < FX.lagd) return { p: FRUKT4[0].userData.g.clone(), rot: 0, g: 1 }; if (t < FX.kast) return { p: paStock(t, -0.12, TOPP + FH / 2 - 0.015, 3.12), rot: 0, g: 0 }; if (t >= FX.fang) return null;
+  const u = (t - FX.kast) / (FX.fang - FX.kast), a = FX.p0, b = FX.mun, p = a.clone().lerp(b, u), top = 3.15, A = top - a.y, B = top - b.y, um = Math.sqrt(A) / (Math.sqrt(A) + Math.sqrt(B)); p.y = top - (u < um ? A * (1 - u / um) ** 2 : B * ((u - um) / (1 - um)) ** 2); return { p, rot: -9 * u * (1 - 0.15 * u), g: 0 }; }
 function frukter(t) { const f = frukt0(t); FRUKT4.forEach((m, i) => { const x = i ? { p: m.userData.g, rot: m.userData.rot, g: 1 } : f; m.visible = !!x; m.userData.sk.visible = !!x?.g; if (x) { m.position.copy(x.p); m.material.rotation = x.rot; } }); }
 
 // ---- trollsländan: en flygbana, och platser där hon landar och följer med: SIT = [{ a, b, c, p(), rikt }] (på väg ner a → b, sitter till c) ----

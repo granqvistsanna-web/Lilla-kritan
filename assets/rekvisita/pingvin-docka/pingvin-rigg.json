@@ -1,0 +1,88 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "vinge-bort",
+  "fot-bort",
+  "fot",
+  "body",
+  "vinge",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/pingvin-svans.png",
+   "vridpunkt": [
+    706,
+    838
+   ]
+  },
+  "vinge-bort": {
+   "fil": "cut/pingvin-vinge-bort.png",
+   "vridpunkt": [
+    388,
+    612
+   ]
+  },
+  "fot-bort": {
+   "fil": "cut/pingvin-fot-bort.png",
+   "vridpunkt": [
+    468,
+    880
+   ]
+  },
+  "fot": {
+   "fil": "cut/pingvin-fot.png",
+   "vridpunkt": [
+    620,
+    886
+   ]
+  },
+  "body": {
+   "fil": "cut/pingvin-body.png",
+   "vridpunkt": [
+    545,
+    920
+   ]
+  },
+  "vinge": {
+   "fil": "cut/pingvin-vinge.png",
+   "vridpunkt": [
+    640,
+    622
+   ]
+  },
+  "huvud": {
+   "fil": "cut/pingvin-huvud.png",
+   "vridpunkt": [
+    545,
+    540
+   ]
+  }
+ },
+ "oga": [
+  [
+   416,
+   387,
+   18
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   458,
+   473,
+   24
+  ]
+ ],
+ "kind_farg": "#F4B3A8",
+ "dolda": []
+}

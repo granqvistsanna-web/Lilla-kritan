@@ -152,7 +152,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         // brynen följer ögat: hela blicken i sidled, halva i höjdled, och lyfts när ögat är större
         let sg = if i == 1 { 1. } else { -1. };
         let oy = f.ogon_s[1] * os[1];
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 52. - 30. * (oy - 1.) + f.bryn_y[i]), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + f.titt[0]), f1(y + dy + 0.5 * f.titt[1] - 52. - 30. * (oy - 1.) + f.bryn_y[i]), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("ulla-lock-{i}");
         let url = format!("url(#ulla-lock-{i})");
         fframes::svgr!(<g>
@@ -206,7 +206,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
             <path d={NABB_NER} fill={NABB} transform={ner_tr} />
             <path d={NABB_UPP} fill={NABB} />
             <ellipse cx="522" cy="424" rx="3.5" ry="7" fill="#fff" stroke="none" opacity="0.55" transform="rotate(-12 522 424)" />
-            <path d={le_d} fill="none" stroke-width="3.5" stroke-linecap="round" opacity={le_op} />
+            <path d={crate::rigg::sned(&le_d, f.sned)} fill="none" stroke-width="3.5" stroke-linecap="round" opacity={le_op} />
         </g>
         {kanslor}
     </g>);

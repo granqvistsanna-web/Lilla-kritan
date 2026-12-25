@@ -236,7 +236,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
     let w = 18. * (1. - (ly / 25.5).powi(2)).max(0.).sqrt();
     let klipp = format!("M-40 {} H{} Q0 {} {} {} H40 V60 H-40Z", f1(ly), f1(-w), f1(ly + 8.), f1(w), f1(ly));
     let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
-    let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 4. + 0.5 * tx), f1(y + dy - 46. - 26. * (f.ogon_s[1] * os[1] - 1.) + f.bryn_y[0]), f1(-f.bryn_v));
+    let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 4. + 0.5 * tx), f1(y + dy - 46. - 26. * (f.ogon_s[1] * os[1] - 1.) + f.bryn_y[0]), f1(-(f.bryn_v + f.bryn_v2[0])));
 
     // munnen från sidan: linjen går från under nosen bakåt längs mulen; öppen: underkäken släpper, med tunga
     let ((mx, my), b, le) = (MUN, f.le_bred, f.le);
@@ -266,7 +266,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <clipPath id="odlan-mun"><path d={mun_klipp} /></clipPath>
                 <path d={mun_d} fill={MUNFARG} opacity={if ry > 1. { 1. } else { 0. }} />
                 <ellipse cx={cx - 2.} cy={cy + ry * 0.95} rx={rx * 0.62} ry={ry * 0.42} opacity={if ry > 8. { d } else { 0. }} fill="#f08c92" clip-path="url(#odlan-mun)" />
-                <path d={le_d} opacity={f.streck} fill="none" stroke={MUNLINJE} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d={crate::rigg::sned(&le_d, f.sned)} opacity={f.streck} fill="none" stroke={MUNLINJE} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
             </g>
         </g>
     </g>);

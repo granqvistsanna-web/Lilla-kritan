@@ -1,0 +1,31 @@
+# Sjöelefanten (i profil, på magen)
+
+En rund, varmt gråbrun sjöelefant från sidan, vänd åt vänster, med en stor mjuk nos som växer ut ur pannan. Ögat och kinden ritas i kod.
+
+**Status:** förlagan och dockan godkända av Sanna 2026-12-25 (*"A, A, A och B"*, *"Godkänn dockorna"*). Putsad och riggad efter det, ✅ godkänd med rörelserna samma dag (*"Godkänn djuren"*, [`prov.jpg`](../assets/rekvisita/sjoelefant/prov.jpg), [`sjoelefant.mp4`](../avsnitt/119-bussen-till-sydpolen/rorelseprov/sjoelefant.mp4)).
+
+**I Kritans resa:** stopp 2 i [119 Bussen till Sydpolen](../avsnitt/119-bussen-till-sydpolen/manus.md).
+
+**Riggen (`assets/rekvisita/sjoelefant/`):** `python3 avsnitt/119-bussen-till-sydpolen/rigg.py sjoelefant` läser `lager-spec.json` och skriver `cut/`, `sjoelefant-rigg.json` och `prov.jpg`. Skriptet bygger på `verktyg/djur_lager.py` men har svagare vita kanter: 4 px utåt i stället för 7, och 22 % styrka där delarna ligger på varandra (Sanna 2026-12-25: *"make white lines less noticleble"*). Kör inte `djur_lager.py` direkt på mappen, då kommer de tjocka kanterna tillbaka. Rörelserna står i [`riggtest.py`](../avsnitt/119-bussen-till-sydpolen/riggtest.py).
+
+Huvudet är en egen bild (`huvud.jpeg`), eftersom Sanna ville ha ansiktet putsat (*"polish face sjöelefant"*). Hon skickade en bild som visade formen; den användes bara som beskrivning och ligger inte i repot. Halsen tonas in i kroppen (`tona_hals`), så huvudet bör inte vridas mer än −8° till +7°. `nos` svänger nosen i sidled (px), och `gap` 0–1 är den runda munnen. Leendet är målat i bilden.
+
+**Bilder (2026-12-25, Google Flow, Nano Banana 2.1, 0 krediter):** förlagan.
+
+```prompt
+Redraw the elephant seal in the reference as a cuter, rounder toddler picture book elephant seal. Keep the drawing style, the warm brown-grey color, the soft wax crayon texture and the separate stickers with thin white sticker rims. Keep it exactly from the side, facing left, lying on its belly with the head lifted. Change the proportions: a bigger, softer round head in real side profile with a full round cheek; a chubby, smooth, very round body like a big soft drop, thick at the chest and narrow at the back, without wrinkles; short, simple, rounded mitten-shaped front flippers without claws or finger lines; one small simple fan-shaped hind flipper. The most important change is the nose: one big, plump, soft, rounded nose like a short fat pear, growing smoothly out of the front of the face and drooping down just a little over the place where the mouth would be, a little lighter than the head, smooth without rings or wrinkles, with one small dark nostril on the side near its tip. It is funny and friendly. It is not a long elephant trunk and does not reach below the chin. The nose is its own separate sticker. No ears, no tusks, no teeth, no whiskers. The face is blank: no eyes, no mouth line, no smile, no cheek blush. Flat colors, thin slightly darker crayon outline, very little shading, no skin folds. Plain solid light orange background, nothing else in the picture.
+```
+
+Dockarket.
+
+```delar
+Character parts sheet for the same cartoon elephant seal puppet as the reference, exactly the same crayon style, colors and line: soft wax crayon texture, flat warm brown-grey colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain solid light orange background, parts spaced well apart and not touching. Exactly six parts: 1) left, very large: the body alone, seen from the side, the same big soft drop shape as in the reference, thick and round at the chest on the left and narrow at the back on the right, complete and whole also where the head and the flippers cover it in the reference, smooth closed outline all the way around, the narrow back end is a simple rounded tip, no wrinkles, NO head, NO front flippers, NO hind flippers. 2) top right: the head alone in profile, the same big smooth perfectly round head, complete and closed all the way around, an empty plain round shape also where the nose covers it in the reference, NO nose, NO neck, NO ears, NO eyes, NO mouth, NO cheeks, NO whiskers. 3) next to it: the big soft drooping nose alone, the same rounded pear shape as in the reference, a little lighter, one small dark nostril near the tip, complete and closed all the way around. 4) and 5) bottom row: two front flippers seen from the side, both exactly the same shape and size, short, rounded, mitten-shaped, with a rounded top, no claws, the second one slightly darker. 6) bottom right: the hind flippers alone as one single piece, a small simple fan pointing right, with a long plain brown-grey stalk at the left end for attaching. No legs, no text, no numbers, no other objects. Same crayon style and colors as the reference.
+```
+
+Huvudet (variant 2 av 2), med förlagan som enda referens.
+
+```prompt
+Redraw only the head of the elephant seal in the reference, as one single sticker, large in the middle of the picture. Keep the drawing style, the warm brown-grey colors, the soft wax crayon texture, the thin darker crayon outline and the thin white sticker rim. Seen exactly from the side, facing left. Change the shape of the head: the head and the nose are ONE continuous shape with one unbroken outline. The rounded forehead slopes smoothly forward straight into one very big, plump, soft, bulbous nose that bulges out at the front of the face and hangs down in a round drop, like a soft heavy balloon. The nose is about as big as half of the head. There is no line and no white rim between the forehead and the nose, only one short soft crease under the nose where it meets the cheek, and a small rounded chin tucked in just behind and below the nose. The nose is only slightly lighter than the head, with two short soft curved crayon lines across the top of it and one small dark nostril low at the front. Behind the cheek the head widens into a thick, smooth, short neck that ends in a rounded lower edge. Cute, gentle, sleepy, friendly, chubby, for toddlers. The face is blank: no eyes, no mouth line, no smile, no cheek blush, no ears, no tusks, no teeth, no whiskers. Flat colors, very little shading. No body, no flippers. Plain solid light orange background, nothing else in the picture.
+```
+
+Används i: Kritans resa (119).

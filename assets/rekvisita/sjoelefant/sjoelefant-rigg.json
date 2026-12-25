@@ -1,0 +1,86 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "bakfena",
+  "fena-bort",
+  "body",
+  "fena",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "bakfena": {
+   "fil": "cut/sjoelefant-bakfena.png",
+   "vridpunkt": [
+    822,
+    846
+   ]
+  },
+  "fena-bort": {
+   "fil": "cut/sjoelefant-fena-bort.png",
+   "vridpunkt": [
+    285,
+    770
+   ]
+  },
+  "body": {
+   "fil": "cut/sjoelefant-body.png",
+   "vridpunkt": [
+    557,
+    925
+   ]
+  },
+  "fena": {
+   "fil": "cut/sjoelefant-fena.png",
+   "vridpunkt": [
+    470,
+    760
+   ]
+  },
+  "huvud": {
+   "fil": "cut/sjoelefant-huvud.png",
+   "vridpunkt": [
+    362,
+    668
+   ]
+  }
+ },
+ "oga": [
+  [
+   324,
+   580,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   361,
+   646,
+   23
+  ]
+ ],
+ "kind_farg": "#E2968C",
+ "dolda": [],
+ "nos": [
+  108,
+  480,
+  222,
+  690
+ ],
+ "gap": {
+  "plats": [
+   258,
+   655,
+   17
+  ],
+  "hud": "#AE947E"
+ }
+}

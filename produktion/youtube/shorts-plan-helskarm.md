@@ -2,6 +2,8 @@
 
 Sanna 2026-12-23: *"opt for full screen shot, not with blurred top and bottom"* och *"there are lots more shorts to make from the approved videos"*. Alla nya shorts ritas stående, 1080×1920, ur filmens egen scen. Ingen suddig ruta. Shorts som redan är publicerade får vara.
 
+**Nästa steg:** [`shorts-natt-2026-12-25.md`](shorts-natt-2026-12-25.md), 14 shorts för natten 25–26 dec. 100 Kulan rullar är struken (avsnittet laddas inte upp).
+
 ## 1. Först: nio som ska ut från 31 dec och ännu är suddiga
 
 Samma klipp, samma ljud och undertexter som i [`uppladdning-2026-12-22.md`](uppladdning-2026-12-22.md), bara bilden görs om: `python3 avsnitt/gor-shorts-ur-srt.py NNN [nr] --staende boken` (som 080). Utsnitten rättas bara i `?short` (`kort` i `kamera(…)`).

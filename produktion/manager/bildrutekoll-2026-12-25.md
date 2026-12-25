@@ -1,18 +1,35 @@
-# Bildrutekoll 25/12: delrapport
+# Bildrutekoll 25/12
 
-14 av 35 filmer är kontrollerade. Resten körs i natt efter 22.00, på chefssessionens signal. Ingen kod eller film är ändrad och inget är renderat.
+Alla 35 filmer är kontrollerade. Ingen kod eller film är ändrad och inget är renderat.
 
 ## Verkliga fel först
 
-**Inga utbytta, försvunna eller felfärgade delar hittades** i de rutor som granskades.
+**Gamla 104 engelska** (`produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4`, inte publicerad, status granska). Den nya `avsnitt-104-en-fframes.mp4` har inte felen.
 
-**Ett annat fel, i 110:** vid **0:44.00** (ruta 1320) står nallen redan i sitt nya läge medan bakgrunden bakom (strutsen) fortfarande är den gamla, i en enda ruta (1/30 s). Det är ett klipp som hamnar en ruta fel, inte renderfelet, så en ny rendering rättar det inte. Det syns knappt.
+| Tid | Fel | Längd |
+|---|---|---|
+| 0:32.9 | giraffen och träden försvinner | 1 ruta |
+| 0:35.4 | den gula ljuslinjen runt giraffen hoppar tillbaka (svagt) | 1 ruta |
+| 0:39.3 | giraffen och träden försvinner | 1 ruta |
+| 1:59.9 | nästan svart bild, bara nallen kvar | 1 ruta |
+| 2:10.3 | nästan svart bild, bara nallen kvar | 2 rutor |
+| 2:15.1 | det orange fältet försvinner mitt i svepet, landskapet blinkar fram | 2 rutor |
+| 2:20.7 | solteckningen försvinner | 1 ruta |
+| 2:46.3 | gula lodräta streck | 1 ruta |
+| 3:02.3 | gula lodräta streck (svagt) | 1 ruta |
+
+Resans mappar har många lika stora bilder (`stopp`: 420 av 487), så `verktyg/egna-matt.py` bör köras före nästa rendering av en bussfilm.
+
+**Inga andra utbytta, försvunna eller felfärgade delar hittades** i de rutor som granskades, inte heller i svenska 104 (publiceras 6/1), 106, 107 eller 108.
+
+**Ett annat fel, i 110:** vid **0:44.00** (ruta 1320) står nallen redan i sitt nya läge medan bakgrunden bakom (strutsen) fortfarande är den gamla, i en enda ruta (1/30 s). Det är ett klipp som hamnar en ruta fel, inte renderfelet, så en ny rendering rättar det inte. Det syns knappt. **Rättat 25/12 kl. 14**, tillsammans med samma fel vid 0:40,5 (`kapa_med_plattan` i `produktion/kritans-resa/nalle-flow/lagg-pa-flod.py`).
 
 ## Vad kontrollen inte ser
 
-- Båda verktygen jämför varje ruta med grannarna. **Ett utbyte som håller i sig ett helt klipp syns inte** (som när 113:s tandborste blev korallröd en hel körning). Filmer med många lika stora bilder behöver även tittas igenom.
-- Båda räknar i gråskala. Ett rent färgbyte med samma ljushet kan missas.
-- Högst 15 rutföljder per film är tittade på (de starkaste), plus alla träffar från `qa-blixt.py`. För 092 (195 följder) och 103-en (125) finns bilder bara för de första 80, så resten är inte sedda.
+- **”0 fel” betyder att inget hittades, inte att filmen är bevisat ren.** `qa-blixt.py` ser bara enstaka rutor, och `kolla-rutor.py` räknar följder på sju rutor eller fler som rörelse. **115 hade 43 felritade rutor** som den här kollen inte såg; de hittades genom att jämföra två renderingar. Ge bilderna egna mått, eller jämför två renderingar, före en slutrendering.
+- Utöver bussfilmerna missar `qa-blixt.py` en del: i gamla 104-en tog den 2 av 9 fel. Bara bussfilmerna (104, 104-en, 106, 107, 108) har fått den extra hacksökningen på 1–2 rutor.
+- Båda verktygen räknar i gråskala. Ett rent färgbyte med samma ljushet kan missas.
+- Högst 15 rutföljder per film är tittade på (de starkaste), plus alla träffar från `qa-blixt.py`.
 
 ## Kontrollerade filmer
 
@@ -22,7 +39,7 @@
 |---|---|---|---|---|---|
 | 109 | 0 | 0 / 30 | ja | 38 av 46 | nej |
 | 114 (utan röst) | 0 | 0 / 41 | ja | 19 av 38 | nej |
-| 115 (snabb) | 0 | 0 / 31 | ja | 37 av 51 | nej |
+| 115 (snabb) | 0 hittade här, men se ovan | 0 / 31 | ja | 37 av 51 | nej, redan rättad (egna mått) |
 | 104-en-fframes | 0 | 0 / 39 | ja (`EN_KONTEXT=1`) | resans mappar, se nedan | nej |
 | 110 | 1 klippfel, 0:44.00 | 1 / 65 | ja (`EN_KONTEXT=1`) | resans mappar | bara om klippet ska rättas |
 | 105 | 0 | 0 / 6 | ja | 22 av 29 | nej |
@@ -34,63 +51,30 @@
 | 113 (v3 hel, 960 × 540) | 0 | 0 / 38 | ja | **0 av 45** | nej |
 | 091 (v6, svenska) | 0 | 0 / 36 | ja | 40 av 45 | nej |
 | 092 (rummet) | 0 | 2 / 195 | ja | 15 av 24 | nej |
+| 094 | 0 | 0 / 117 | ja | inga bilder i `media/` | nej |
+| 097 | 0 | 0 / 49 | ja | 24 av 30 | nej |
+| 102 | 0 | 0 / 31 | ja | 12 av 14 | nej |
+| 103 (sv) | 0 | 0 / 123 | ja | 35 av 39 | nej |
+| 112-rörelser | 0 | 1 / 12 | ja | 26 av 42 | nej |
+| 114-rörelser | 0 | 0 / 7 | ja | 19 av 38 | nej |
+| 104 (sv, schemalagd) | 0 | 1 / 53 + hacksökning | se nedan | resans mappar | nej |
+| **104-en (gamla filen)** | **9** | 2 / 50 + hacksökning | se nedan | resans mappar | ja, ersatt av 104-en-fframes |
+| 106 | 0 | 1 / 46 + hacksökning | se nedan | resans mappar | nej |
+| 107 | 0 | 1 / 58 + hacksökning | se nedan | resans mappar | nej |
+| 108 | 0 | 0 / 69 + hacksökning | se nedan | resans mappar | nej |
+| 091-de | 0 | 0 / 50 | ja | 40 av 45 | nej |
+| 099 (sv) | 0 | 5 / 42 | ja | 15 av 18 | nej |
+| 099-pl | 0 | 3 / 43 | ja | 15 av 18 | nej |
+| 103-pl | 0 | 0 / 129 | ja | 35 av 39 | nej |
+| Dinoland stenar (en) | 0 | 0 / 77 | **nej** | 11 av 16 | nej |
+| Gissa ljudet hemma | 0 | 0 / 157 | ja | 236 av 253 | nej |
+| Gissa ljudet instrument | 0 | 3 / 162 | ja | 100 av 106 | nej |
+| Gissa ljudet v2 | 0 | 0 / 301 | ja | 87 av 95 | nej |
+| Gissa ljudet liggande | 0 | 0 / 478 | ja | 76 av 81 | nej |
+| Fordon (tittut) | 0 | 0 / 24 | ja | inte räknat | nej |
 
-**OnePipeline:** kolumnen gäller koden i dag. Ändringen kom 24–25/12, så filmer renderade före dess (bland annat 105, 091, 091-en, 099-en, 092) kan vara gjorda med flera GPU-kontexter.
+**OnePipeline:** kolumnen gäller koden i dag. Ändringen kom 24–25/12, så filmer renderade före dess kan vara gjorda med flera GPU-kontexter. Bussfilmerna: `stopp`, `utsidan` och fikan har en kontext bara med `EN_KONTEXT=1`. `savann-prov` och Dinoland `stenar-till-frukten` kör `MaxPerformance`.
 
-**Lika mått:** bara 113 och `packa-b` ger varje bild ett eget mått. Mest rör det sig om figurdelar på 1024 × 1024. Gör måtten unika innan något av de andra projekten renderas nästa gång (`format/fframes.md`).
+**Lika mått:** gör måtten unika innan något av projekten renderas nästa gång (`format/fframes.md`).
 
-## Lika mått och OnePipeline för de filmer som återstår
-
-| Projekt | Lika mått | OnePipeline |
-|---|---|---|
-| 094 | inga bilder i `media/` | ja |
-| 097 | 24 av 30 | ja |
-| 102 | 12 av 14 | ja |
-| 103 (sv, pl) | 35 av 39 | ja |
-| 099 (sv, pl) | 15 av 18 | ja |
-| 091-de | 40 av 45 | ja |
-| 112 | 26 av 42 | ja |
-| Kritans resa `stopp` | 420 av 487 | **bara med `EN_KONTEXT=1`** |
-| Kritans resa `gard` / `savann-prov` / `intro` / `utsidan` | 45 av 61 / 11 av 25 / 2 av 13 / 0 av 9 | ja / **nej** / ja / bara med `EN_KONTEXT=1` |
-| Dinoland `stenar-till-frukten` | 11 av 16 | **nej (`MaxPerformance`)** |
-| Gissa ljudet: hemma / instrument / v2 / liggande | 236 av 253 / 100 av 106 / 87 av 95 / 76 av 81 (ungefärligt, ur `delar/` och datafilerna) | ja |
-
-**Störst risk bland dem som återstår:** Dinoland-filmen (flera GPU-kontexter och lika mått) och Kritans resa 104, 106 och 108. Deras renderingsskript sätter inte `EN_KONTEXT=1`; det gör bara djungeln, floden och `NALLE=fframes`.
-
-## Filmer kvar (21)
-
-094, 097, 102, 103, 112-rörelser, 114-rörelser, 104, 104-en, 106, 107, 108, 091-de, 099, 099-pl, 103-pl, Dinoland stenar (en), Gissa ljudet hemma, instrument, v2 och liggande, fordon (tittut).
-
-Inte med i listan: ABC Q och W (nuvarande filmer är arkiverade och inte gjorda i fframes), 072, 101 (utkast), Gissa-shortsen och sångintrona.
-
-## Fortsätt i natt
-
-Kör från repots rot, i bakgrunden. De 14 första filmerna tog drygt en timme. Resultaten hamnar i `/tmp/bildrutekoll/`.
-
-```bash
-cd /Users/sannagranqvist/Documents/Lilla-kritan && mkdir -p /tmp/bildrutekoll && A=avsnitt Y=produktion/youtube R=produktion/kritans-resa/nalle-flow/film && while IFS='|' read -r k f; do bash verktyg/rendera-plats.sh bash -c 'python3 -B verktyg/qa-blixt.py "$1" >"/tmp/bildrutekoll/$2.blixt"; python3 -B avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py "$1" --ut "/tmp/bildrutekoll/$2" --grans 20 >"/tmp/bildrutekoll/$2.rutor"' _ "$f" "$k" </dev/null; echo "$k klar"; done <<EOF
-094|$A/094-frukten-dansar/scener/frukten/frukten.mp4
-097|$A/097-motsatser-i-boken-2/fframes/film/097-v7-musik.mp4
-102|$A/102-tittut-i-skogen/fframes/film/prov-steg6.mp4
-103|$A/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4
-112-rorelser|$A/112-vad-gor-kaninen/rorelser/rorelser-prov.mp4
-114-rorelser|$A/114-kaninens-dag/rorelser/rorelser-prov.mp4
-104|$R/avsnitt-104-flow-nalle.mp4
-104-en|$R/avsnitt-104-en.mp4
-106|$A/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4
-107|$A/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4
-108|$A/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4
-091-de|$A/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4
-099|$A/099-dinon-och-agget-i-boken/film/avsnitt-099.mp4
-099-pl|$A/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4
-103-pl|$A/103-vad-gor-djuren-i-boken/film/avsnitt-103-pl.mp4
-dinoland-stenar-en|produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en.mp4
-gissa-hemma|$Y/mix/gissa-ljudet-hemma/gissa-ljudet-hemma.mp4
-gissa-instrument|$Y/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument.mp4
-gissa-v2|$Y/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4
-gissa-liggande|$Y/mix/gissa-ljudet-liggande/gissa-ljudet-liggande.mp4
-fordon-tittut|$Y/tittut/bondgarden/fordon/fframes/film/fordon.mp4
-EOF
-```
-
-Träfflistan står i `<namn>.rutor` och bilderna (före, rutan, efter) i mappen `<namn>/`.
+Inte med i kollen: ABC Q och W (nuvarande filmer är arkiverade och inte gjorda i fframes), 072, 101 (utkast), Gissa-shortsen och sångintrona.

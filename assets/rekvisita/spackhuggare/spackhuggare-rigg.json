@@ -1,0 +1,67 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ryggfena",
+  "fena-1",
+  "body",
+  "fena-2",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ryggfena": {
+   "fil": "cut/spackhuggare-ryggfena.png",
+   "vridpunkt": [
+    668,
+    640
+   ]
+  },
+  "fena-1": {
+   "fil": "cut/spackhuggare-fena-1.png",
+   "vridpunkt": [
+    388,
+    600
+   ]
+  },
+  "body": {
+   "fil": "cut/spackhuggare-body.png",
+   "vridpunkt": [
+    540,
+    1000
+   ]
+  },
+  "fena-2": {
+   "fil": "cut/spackhuggare-fena-2.png",
+   "vridpunkt": [
+    545,
+    600
+   ]
+  },
+  "huvud": {
+   "fil": "cut/spackhuggare-huvud.png",
+   "vridpunkt": [
+    560,
+    475
+   ]
+  }
+ },
+ "oga": [
+  [
+   446,
+   334,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "ring": "#9a9da3"
+}

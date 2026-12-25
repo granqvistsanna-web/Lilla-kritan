@@ -164,7 +164,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
         let lock = format!("M{} {} Q0 {} {} {}", f1(-w), f1(ly), f1(ly + 8.), f1(w), f1(ly));
         let (gr, gcx) = (7. + 2.5 * f.glans, -7. - 1.5 * f.glans);
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - 58. + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - 58. + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("pip-lock-{i}");
         let url = format!("url(#pip-lock-{i})");
         let tr = format!("translate({} {})", f1(x), f1(y + dy));
@@ -232,7 +232,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64,
                         <ellipse cx="514" cy={mcy} rx={mrx_} ry={mry} fill={MUNFARG} opacity={mun_op} />
                         <path d={NABB_NER} transform={ner_tr} fill={NABB} />
                         <path d={NABB_UPP} fill={NABB} />
-                        <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={f.streck} />
+                        <path d={crate::rigg::sned(&le_d, f.sned)} fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round" opacity={f.streck} />
                     </g>
                     {tunga}
                 </g>

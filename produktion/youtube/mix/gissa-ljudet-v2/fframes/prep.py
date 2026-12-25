@@ -23,6 +23,8 @@ SAKER = {**gammal.SAKER,
     'bat': dict(delar=[{'fil': 'bat-rod/cut/bat-rod.png', 'roll': 'kropp'}], riktning=1)}
 nya = json.load(open(SIL)) if SIL.exists() else {}
 SAKER.update({k: v for k, v in nya.items() if isinstance(v, dict) and v.get('delar')})
+# den här filmens ansikten (Sanna 2026-12-25), ovanpå siluett.json
+for k, v in json.load(open(HAR / 'ansikten.json')).items(): SAKER[k] = {**SAKER[k], **v}
 
 def ellips(r): return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)
 

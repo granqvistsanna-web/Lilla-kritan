@@ -139,7 +139,7 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
         let sov_tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if stora { "1.3 1.15" } else { "1" });
         let glad_tr = format!("translate({} {}) scale({})", f1(x), f1(y + dy), if stora { 1.25 } else { 1. });
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({})", f1(x + 0.8 * f.titt[0]), f1(y - (52. + 14. * kw) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("alma-lock-{i}");
         let url = format!("url(#alma-lock-{i})");
         fframes::svgr!(<g>
@@ -209,7 +209,7 @@ pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64,
                 {tandmun}
                 <g fill="none" stroke={MUNLINJE} stroke-width="5" stroke-linecap="round">
                     <path d={nos_d} />
-                    <path d={le_d} opacity={le_op} />
+                    <path d={crate::rigg::sned(&le_d, f.sned)} opacity={le_op} />
                 </g>
                 <path d={NOS} fill="#6b4640" stroke="#4e2f2a" stroke-width="2" />
                 {kanslor}

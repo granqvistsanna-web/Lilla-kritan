@@ -1,4 +1,6 @@
-# Tittut med fordonen på bondgården (plan)
+# 121 – Tittut med fordonen i sandlådan (plan)
+
+**Avsnitt 121 sedan 2026-12-25** (Sanna: *"add a number id"*). Mappen ligger kvar här; `avsnitt/121-tittut-med-fordonen-i-sandladan/README.md` pekar hit.
 
 **Status:** idén godkänd av Sanna 2026-12-17 ("Alla tre", tillsammans med snön och frukten). Malins tagning inspelad 2026-12-17 (v4, delad i `assets/ljud/roster/tittut/fordon-gard/`, källan `tagning.mp3` där; snittet mellan `namn-2` och `namn-3` flyttat för hand till 1,09 s, det föll mitt i "Tippbilen"). Första versionen byggd 2026-12-17 (`index.html`, ca 1:58 med slutkortet). **2026-12-18: portad till fframes** (`fframes/`, Sanna: nästa video i fframes), samma film, renderad på 75 s, på feedbacksidan som `tittut-fordon`; väntar på Sanna. Obs: ängen arkiverades 2026-12-17 efter att filmen byggts. Ur `produktion/youtube/kanal-en/usa-research-2026-12-17.md`, idé 3 (formatet lånat från korta tittut-sånger, inget annat).
 
@@ -48,3 +50,25 @@ Recept v3 i [`format/tittut.md`](../../../../../format/tittut.md): bakom, under,
 ## Repliker
 [`rost.txt`](rost.txt). Engelsk titel (efter svenskt godkännande):
 `Peekaboo Trucks! 🚜 Tractor, Digger and Dump Truck Peekaboo for Toddlers | Tiny Crayon TV`
+
+## Att göra 28/12: ljudeffekterna
+
+Sanna 2026-12-25: *"i like the fordon and malin lines but at one point there is bird sound instead of tractor honk. overall sound effect need work, but we can do that 28 dec"*. Fordonen och Malins repliker behålls.
+
+- **Fågelljudet i stället för traktorns tuta:** hitta stället och byt. Tutorna går redan genom `leksakstut` (`b.tut`), inte `tuta-tut`. Misstänkta, i den ordningen: `pip` när traktorn backar i finalen (strax efter *"Så nära!"*, ca 2:07, `lib.rs` raden med `f[0].backa`), det svaga tutet i traktorns tredje kik (`b.tut(l2 + 0.4, 0, 0.5)`, ca 1:40) och `traktor-kik` (urverket). Fråga Sanna om tiden om det inte hörs direkt.
+- **Hela ljudbilden gås igenom:** motorer, kikljud, sand, duns/klonk/rull, nivåer mot Malin och musiken.
+
+## 2026-12-25: nytt utseende, fyra prov (väntar på Sannas val)
+
+Sanna: *"place the items closer and sand pile a bit closer to viewer for some dimension. no edhes left and right to sandlåda. white bg"* och *"try some diffrent compositions, light and such. aim for stunning visuals and clear game"*.
+
+Fyra stillbildsprov i `sandladan/prov-2026-12-25/` (`alla.jpg`, `a.jpg`–`d.jpg`: tomt till vänster, mitt i leken till höger), byggda med `sandladan/index.html?vy=hel|spel&var=a|b|c|d` (`PROV` överst i `sandladan.js`). Utan `var` är scenen som i filmen 23/12, så exporten och filmen är orörda.
+
+Gemensamt i proven: benvit bakgrund (`#FAF8F2`, ingen himmel, inga kullar), bara bakkanten kvar av sandlådan (tre plankor i rad ut ur bild), sakerna ca 1,1 m i bredd i stället för 1,55, vägen framför högen (z 0,6) med svaga hjulspår, en mjuk ljusfläck mitt i sanden och fotskuggor under sakerna.
+
+- **A** rak kamera lite uppifrån, mjukt ljus snett från vänster. Högen främst i mitten.
+- **B** samma uppställning, kameran snett från höger, låg varm sol från vänster med långa skuggor.
+- **C** kameran högre (ca 23° ner), som en spelplan; solen snett bakifrån så att skuggorna faller mot oss. Minst vitt i bild.
+- **D** sakerna på rad i djupled (tornet längst bak, hinken närmast), kameran snett från vänster, solen bakifrån höger. Här är hinken närmast, inte högen.
+
+**Sedan:** vald uppställning skrivs in fast i `sandladan.js`, exporteras om, och vägarna, kikarna och vyerna i `fframes/src/lib.rs` flyttas till de nya platserna (alla koordinater där gäller den gamla uppställningen). Kontroll att inget går genom något, sedan en `--snabb`-förhandsvisning.

@@ -116,7 +116,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
         let glad_tr = format!("translate({} {}) scale({})", f1(ex), f1(y + dy), f1(mix(OS, KAWAII_GLAD, kk)));
         let sov_tr = format!("translate({} {}) scale({})", f1(ex), f1(y + dy), f1(mix(OS, KAWAII_SOV, kk)));
         let sg = if i == 1 { 1. } else { -1. };
-        let bryn_tr = format!("translate({} {}) rotate({}) scale(1.15)", f1(ex + 0.8 * f.titt[0]), f1(y - mix(50., KAWAII_BRYN, kk) + f.bryn_y[i] + dy), f1(sg * f.bryn_v));
+        let bryn_tr = format!("translate({} {}) rotate({}) scale(1.15)", f1(ex + 0.8 * f.titt[0]), f1(y - mix(50., KAWAII_BRYN, kk) + f.bryn_y[i] + dy), f1(sg * (f.bryn_v + f.bryn_v2[i])));
         let id = format!("gurra-lock-{i}");
         let url = format!("url(#gurra-lock-{i})");
         fframes::svgr!(<g>
@@ -171,7 +171,7 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: 
                 <g>
                     <path d={mun_d} fill={MUNFARG} />
                     <g fill={LINJE} opacity="0.85"><ellipse cx={MUNX - 17.} cy="336" rx="6" ry="4.5" /><ellipse cx={MUNX + 17.} cy="336" rx="6" ry="4.5" /></g>
-                    <path d={le_d} opacity={f.streck} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" />
+                    <path d={crate::rigg::sned(&le_d, f.sned)} opacity={f.streck} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" />
                 </g>
                 {kanslor}
             </g>

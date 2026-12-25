@@ -1,0 +1,44 @@
+plats 2: bash -c UT=fordon-mix-utkast-4.mp4 bash produktion/youtube/mix/scenmix.sh fordon-mix && bash verktyg/qa-film.sh produktion/youtube/mix/fordon-mix/fordon-mix-utkast-4.mp4 > produktion/youtube/mix/fordon-mix/qa.log 2>&1
+klar 00 Intro 8.700000s
+klar 02 Gissa ljudet och teckningen: bussen, bilen och raketen 86.333333s
+klar 01 Traktorn drar loss vagnen 125.866667s
+klar 04 Gissa teckningen och pussel: traktorn, brandbilen och båten 83.300000s
+klar 03 Tittut med fordonen 152.600000s
+klar 05 Båten guppar 118.300000s
+klar 06 Gissa och pussel: cykeln, ambulansen och flygplanet 88.200000s
+klar 08 Gissa och pussel: brandbilen, bilen och tåget 90.333333s
+klar 07 Flygplanet 111.900000s
+klar 10 Gissa ljudet och teckningen: helikoptern, bussen och traktorn 87.266667s
+klar 09 Tåget går 110.700000s
+klar 11 Traktorn kör 132.300000s
+klar 14 Gissa ljudet och teckningen: bilen och brandbilen 56.600000s
+klar 12 Gissa och pussel: båten, flygplanet och raketen 95.433333s
+klar 13 Silverraketen 167.900000s
+klar 16 Gissa och pussel: cykeln, traktorn och tåget 89.366667s
+klar 15 Röda brandbilen 149.600000s
+klar 17 Blå tåget 177.100000s
+klar 20 Prenumerera 6.700000s
+klar 18 Gissa och pussel: flygplanet, båten och helikoptern 90.833333s
+klar 19 Gula helikoptern 225.200000s
+2254.533333
+0:00 Intro
+0:08 Traktorn drar loss vagnen
+2:14 Gissa ljudet och teckningen: bussen, bilen och raketen
+3:40 Tittut med fordonen
+6:13 Gissa teckningen och pussel: traktorn, brandbilen och båten
+7:36 Båten guppar
+9:35 Gissa och pussel: cykeln, ambulansen och flygplanet
+11:03 Flygplanet
+12:55 Gissa och pussel: brandbilen, bilen och tåget
+14:25 Tåget går
+16:16 Gissa ljudet och teckningen: helikoptern, bussen och traktorn
+17:43 Traktorn kör
+19:55 Gissa och pussel: båten, flygplanet och raketen
+21:31 Silverraketen
+24:19 Gissa ljudet och teckningen: bilen och brandbilen
+25:15 Röda brandbilen
+27:45 Gissa och pussel: cykeln, traktorn och tåget
+29:14 Blå tåget
+32:11 Gissa och pussel: flygplanet, båten och helikoptern
+33:42 Gula helikoptern
+37:27 Prenumerera

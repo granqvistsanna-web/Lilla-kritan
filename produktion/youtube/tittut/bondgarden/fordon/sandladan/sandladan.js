@@ -11,34 +11,47 @@ const RUM = false, KULLE = false, SAND = true, STARK = false, BRED = 9;
 const krit = (w, h, f, n = 0.7) => { const c = duk(w, h); kritYta(c.getContext('2d'), w, h, ...f, n); return c; };
 const del = (map, w, h, x, y, z, G = scen) => { const m = skugga(new THREE.Mesh(new THREE.PlaneGeometry(w, h), urklipp(map))); Object.assign(m.material, { emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.1, side: THREE.DoubleSide }); m.customDepthMaterial = djup(map); m.castShadow = m.receiveShadow = false; m.position.set(x, y, z); G.add(m); return m; };
 const V2 = (x, y) => new THREE.Vector2(x, y);
-const LADA = { x0: -1.55, x1: 1.5, z: -0.62 };
+// ---- prov 2026-12-25, ?var=a|b|c|d (Sanna: "place the items closer and sand pile a bit closer to viewer for some dimension", "no edges left and right to sandlåda",
+// "white bg", "try some different compositions, light and such. aim for stunning visuals and clear game"). Utan var är scenen som i filmen 23/12.
+// gom: gömställena, fran: solens plats, ljus: ljuset(), hel: kameran V(x, y, d, o), vag: vägens z (fordonen kör framför högen), spel: fordon i provbilden
+const NARA = { torn: { x: -0.5, z: -0.24 }, hog: { x: 0.06, z: 0.14 }, hink: { x: 0.6, z: -0.2 } };
+const PROV = {
+  a: { gom: NARA, fran: [-3.6, 3.0, 1.2], ljus: { himmel: ['#FFFDF7', '#E4CFB0', 1.6], sol: ['#FFF1DD', 2.5] }, hel: [0.05, 0.18, 2.1, { v: 0, dy: 0.42, fov: 28 }] },                    // rak och ren, mjukt ljus snett framifrån
+  b: { gom: NARA, fran: [-4.0, 1.9, 0.9], ljus: { himmel: ['#F2F6FF', '#E6C79E', 1.45], sol: ['#FFE0B4', 2.9] }, hel: [0.05, 0.2, 2.1, { v: 16, dy: 0.3, fov: 28 }] },                  // lågt varmt sidoljus, långa skuggor, kameran snett från höger
+  c: { gom: NARA, fran: [-2.4, 3.2, -1.8], ljus: { himmel: ['#FFFDF7', '#EBD3AE', 2.0], sol: ['#FFF0D8', 2.6] }, hel: [0.05, 0.12, 2.3, { v: -8, dy: 1.0, fov: 24 }] },                // uppifrån som en spelplan, solen snett bakifrån
+  d: { gom: { torn: { x: -0.62, z: -0.3 }, hog: { x: -0.04, z: -0.02 }, hink: { x: 0.6, z: 0.2 } }, fran: [3.0, 2.6, -0.8], ljus: { himmel: ['#FFFDF7', '#EBD3AE', 1.95], sol: ['#FFEBCB', 2.7] }, hel: [-0.1, 0.18, 2.3, { v: -24, dy: 0.45, fov: 28 }] },   // på rad i djupled, kameran snett från vänster, solen snett bakifrån höger
+}, VAR = PROV[new URLSearchParams(location.search).get('var')] ?? null, VZ = VAR ? 0.47 : 0, VIT = '#FAF8F2';   // benvitt som papperet i 109
+const LADA = VAR ? { x0: -4.7, x1: 4.7, z: -0.62 } : { x0: -1.55, x1: 1.5, z: -0.62 };
 function sanden() { const W = 4096, H = Math.round(W * 3.4 / BRED), c = krit(W, H, ['#F1C680', '#F9DBA2', '#E2B168'], 0.75), x = c.getContext('2d'), k = W / BRED; x.lineCap = 'round';
   for (let i = 0; i < 2600; i++) { const r = 2 + (i * 7) % 5, u = (i * 1597) % W, v = (i * 2741 + (i * i) % 977) % H;   // sandkorn: små ljusa och mörka prickar över hela ytan (Sanna 2026-12-18: "a bit more texture")
     x.fillStyle = i % 3 ? 'rgba(196,138,70,.32)' : 'rgba(255,240,210,.35)'; x.beginPath(); x.ellipse(u, v, r * 1.6, r, 0, 0, 2 * PI); x.fill(); }
   // inga ljusa vågstreck i sanden (Sanna 2026-12-18 0:21: "i dont like the white lines, remove them")
-  const P = new THREE.SplineCurve([[-4.6, -0.75], [-2.6, -0.55], [-1.6, -0.1], [-1.0, 0.12], [0.0, 0.14], [0.8, 0.12], [1.5, 0.35], [2.3, 1.0], [3.2, 2.4]].map(([a, b]) => V2((a + 4.5) * k, (b + 1.15) * k))).getSpacedPoints(300),
+  const P = new THREE.SplineCurve([[-4.6, -0.75], [-2.6, -0.55], [-1.6, -0.1], [-1.0, 0.12], [0.0, 0.14], [0.8, 0.12], [1.5, 0.35], [2.3, 1.0], [3.2, 2.4]].map(([a, b]) => V2((a + 4.5) * k, (b + VZ + 1.15) * k))).getSpacedPoints(300),
     nor = i => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = b.clone().sub(a).normalize(); return V2(-d.y, d.x); },
     sida = (e, d) => P.map((p, i) => p.clone().addScaledVector(nor(i), e * (0.2 * k + d * (6 * Math.sin(i * 0.9) + 4 * Math.sin(i * 2.7 + 1)))));   // ojämn kant
   const m = duk(W, H), q = m.getContext('2d'), linje = (e, b, f) => { q.strokeStyle = f; q.lineWidth = b; q.lineCap = 'butt'; q.setLineDash([0.011 * k, 0.009 * k]); q.beginPath(); sida(e, 0).forEach(p => q.lineTo(p.x, p.y)); q.stroke(); q.setLineDash([]); };
   q.filter = 'blur(5px)'; q.fillStyle = '#000'; q.beginPath(); [...sida(1, 1), ...sida(-1, 1).reverse()].forEach(p => q.lineTo(p.x, p.y)); q.fill(); q.filter = 'none';   // mjuk kant, ingen vit kant: vägen ligger platt
-  q.globalCompositeOperation = 'source-atop'; q.drawImage(krit(W, H, ['#DBA868', '#E6B87C', '#CC9656'], 0.8), 0, 0); q.lineCap = 'round';
-  for (const e of [-0.45, 0.45]) linje(e, 0.04 * k, 'rgba(158,100,48,.38)');   // lastbilens hjulspår, med däckmönster
+  q.globalCompositeOperation = 'source-atop'; q.drawImage(krit(W, H, VAR ? ['#E9BB78', '#F1C98B', '#DDAD68'] : ['#DBA868', '#E6B87C', '#CC9656'], 0.8), 0, 0); q.lineCap = 'round';
+  for (const e of [-0.45, 0.45]) linje(e, 0.04 * k, VAR ? 'rgba(158,100,48,.24)' : 'rgba(158,100,48,.38)');   // lastbilens hjulspår, med däckmönster
   for (let i = 0; i < 70; i++) { const p = P[(i * 37) % P.length], n = nor((i * 37) % P.length), r = 3 + (i % 3) * 2; q.fillStyle = i % 2 ? 'rgba(150,98,52,.55)' : 'rgba(246,222,182,.7)'; q.beginPath(); q.arc(p.x + n.x * ((i * 53) % 150 - 75), p.y + n.y * ((i * 53) % 150 - 75), r, 0, 7); q.fill(); }   // små stenar
   x.drawImage(m, 0, 0);
   const [a, o, v] = [(LADA.x0 + 4.5) * k, (LADA.x1 + 4.5) * k, (LADA.z + 1.15) * k];   // mjuk skugga i sanden innanför kanten, sedan gräset utanför
   x.save(); x.beginPath(); x.rect(a, v, o - a, H); x.clip(); x.filter = 'blur(14px)'; x.strokeStyle = 'rgba(120,70,24,.5)'; x.lineWidth = 0.09 * k; x.beginPath(); x.moveTo(a, H + 50); x.lineTo(a, v); x.lineTo(o, v); x.lineTo(o, H + 50); x.stroke(); x.restore();
+  if (VAR) { const cx = 4.55 * k, cy = 1.3 * k, g = x.createRadialGradient(cx, cy, 0.5 * k, cx, cy, 3.0 * k); g.addColorStop(0, 'rgba(176,104,40,0)'); g.addColorStop(1, 'rgba(176,104,40,.3)'); x.fillStyle = g; x.fillRect(0, 0, W, H);   // ljust mitt i leken, varmare och mörkare utåt
+    return c; }   // inget gräs: sanden går ut ur bild åt sidorna
   x.beginPath(); x.rect(0, 0, W, H); x.rect(a, v, o - a, H); x.clip('evenodd'); x.drawImage(krit(W, H, ['#86CB58', '#A0DA74', '#6FBA44'], 0.7), 0, 0); return c; }
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 3.4), new THREE.MeshLambertMaterial({ map: tex(sanden()) })); g.rotation.x = -PI / 2; g.position.set(0, SIDA, 0.55); g.receiveShadow = true; g.name = 'sanden'; scen.add(g); }
 const EN_KULLE = true;   // Sanna 2026-12-18: först "remove the green from bg", sedan "maybe add a green hill": en mjuk kulle bakom sandlådan
 // 0:39: "a bit more teal green and add another darker layer": tealgrön kulle längst bak och en lägre, mörkare framför med toppen åt vänster
-for (const [farg, z, hojd, rutaB, a, b, dx, en] of RUM ? [] : EN_KULLE ? [[['#8ED3A8', '#A2DDB9', '#7CC898'], -1.7, 0.74, 6.5, 0, 0, 0.5 - 0.5 * BRED / 6.5, true], [['#52B48A', '#64C09A', '#44A67C'], -1.35, 0.5, 5, 0, 0, -0.16, true]] : SAND ? [[['#A8DB92', '#B9E5A5', '#98CF80'], -1.75, 0.74, 3.4, 0.17, 0.05, 0.3], [['#8CCF6C', '#A0DB83', '#7BC15B'], -1.12, 0.6, 2.6, -0.1, 0.05, 0.1]] : KULLE ? [[['#79BE5C', '#8ECC72', '#68AE4C'], -1.1, 0.5, BRED, 0, 0, 0, true]] : [[['#93CB7E', '#A6D892', '#80BC6B'], -1.75, 0.95, 3.4, 0.17, 0.05, 0.3], [['#79BE5C', '#8ECC72', '#68AE4C'], -1.4, 0.72, 2.6, -0.12, 0.06, 0], [['#58AD3C', '#6FC052', '#479A2E'], -1.02, 0.42, 2.1, 0.07, -0.04, 0.6]]) {
+for (const [farg, z, hojd, rutaB, a, b, dx, en] of RUM || VAR ? [] : EN_KULLE ? [[['#8ED3A8', '#A2DDB9', '#7CC898'], -1.7, 0.74, 6.5, 0, 0, 0.5 - 0.5 * BRED / 6.5, true], [['#52B48A', '#64C09A', '#44A67C'], -1.35, 0.5, 5, 0, 0, -0.16, true]] : SAND ? [[['#A8DB92', '#B9E5A5', '#98CF80'], -1.75, 0.74, 3.4, 0.17, 0.05, 0.3], [['#8CCF6C', '#A0DB83', '#7BC15B'], -1.12, 0.6, 2.6, -0.1, 0.05, 0.1]] : KULLE ? [[['#79BE5C', '#8ECC72', '#68AE4C'], -1.1, 0.5, BRED, 0, 0, 0, true]] : [[['#93CB7E', '#A6D892', '#80BC6B'], -1.75, 0.95, 3.4, 0.17, 0.05, 0.3], [['#79BE5C', '#8ECC72', '#68AE4C'], -1.4, 0.72, 2.6, -0.12, 0.06, 0], [['#58AD3C', '#6FC052', '#479A2E'], -1.02, 0.42, 2.1, 0.07, -0.04, 0.6]]) {
   const W = 1536, H = Math.round(W * hojd / rutaB), q = duk(W, H), x = q.getContext('2d'), px = W / rutaB, y = en ? i => (0.03 + 0.3 * (1 - Math.sin(PI * i / W) ** 1.4)) * px : i => (0.02 + Math.abs(a) + Math.abs(b) + a * Math.cos(PI * i / W) + b * Math.cos(3 * PI * i / W)) * px;
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.016 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
   const rep = BRED / rutaB, BW = Math.min(16384, Math.round(W * rep)), bred = duk(BW, H), bx = bred.getContext('2d');   // speglad upprepning bakad i en bred bild (fframes har ingen MirroredRepeat)
   for (let X = 0; X < BW; X++) { const u = (X + 0.5) / BW * rep + dx, i = Math.floor(u), f = u - i, sx = Math.min(W - 1, Math.floor((i % 2 ? 1 - f : f) * W)); bx.drawImage(q, sx, 0, 1, H, X, 0, 1, H); }
   const t = tex(bred); const m = new THREE.Mesh(new THREE.PlaneGeometry(BRED, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.02, z); scen.add(m); }
-{ const c = krit(2048, 878, ['#45A6EE', '#5CB4F2', '#3398E6'], 0.5);   // mer mättad blå (Sanna 2026-12-22 0:22: "make the sky blue a bit more blue saturated"; 19/12 0:50 var den #74BDEB)
+if (VAR) { const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshBasicMaterial({ color: VIT })); h.position.set(0, 2.4, -0.72); h.name = 'papperet'; scen.add(h); scen.background = new THREE.Color(VIT); document.getElementById('vinjett')?.remove(); }   // vit bakgrund: ingen himmel, inga kullar
+else { const c = krit(2048, 878, ['#45A6EE', '#5CB4F2', '#3398E6'], 0.5);   // mer mättad blå (Sanna 2026-12-22 0:22: "make the sky blue a bit more blue saturated"; 19/12 0:50 var den #74BDEB)
   if (SAND) { const x = c.getContext('2d'), g = x.createLinearGradient(0, 878 * (5.4 - 2.3) / 6, 0, 878 * (5.4 - 0.3) / 6); g.addColorStop(0, 'rgba(190,232,255,0)'); g.addColorStop(1, 'rgba(200,236,255,.45)'); x.fillStyle = g; x.fillRect(0, 0, 2048, 878); }   // lite ljusare ner mot kullarna, djup blå högst upp
   const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ map: tex(c), emissive: '#8CCBF2', emissiveIntensity: 0.08 })); h.position.set(0, 2.4, -2.35); scen.add(h); }
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: [SAND ? '104,62,22' : '38,58,30', 0.34, 0.2], mjuk: true });
@@ -76,11 +89,12 @@ const sidan = n => { const c = krit(1024, 1024, SIDOR[n], 0.8); adra(c.getContex
 function klossen(geo, map, sort, G = scen) { const m = new THREE.Mesh(geo, [new THREE.MeshLambertMaterial({ map, emissive: new THREE.Color('#fff'), emissiveMap: map, emissiveIntensity: 0.1 }), sidan(sort)]); m.castShadow = true; G.add(m); return m; }
 const kloss = (sort, b, G = scen) => { const [W, H] = MATT[sort], h = b * H / W, m = klossen(klossgeo(kontur(sort, b), b, h), KARTA[sort], sort, G); m.name = sort; m.b = b; m.h = h; return m; };
 if (SAND) { const PH = 0.068, planka = (l, x, z, ry) => [0, 1].forEach(i => { const c = krit(2048, 64, SIDOR.planka, 0.8); adra(c.getContext('2d'), 2048, 64, 0.2); const h = PH - 0.003, g = klossgeo(rundad([V2(-l / 2, -h / 2), V2(l / 2, -h / 2), V2(l / 2, h / 2), V2(-l / 2, h / 2)], 0.016), l, h, 0.07, 0.01), m = klossen(g, tex(c), 'planka'); m.position.set(x, SIDA + PH * (i + 0.5), z); m.rotation.y = ry; m.name = 'sandlådan'; });
-  const { x0, x1, z } = LADA, L = 2.9; planka(x1 - x0 + 0.14, (x0 + x1) / 2, z, 0); planka(L, x0, z + L / 2, PI / 2); planka(L, x1, z + L / 2, -PI / 2);
+  const { x0, x1, z } = LADA, L = 2.9; if (VAR) [-3.18, 0, 3.18].forEach(x => planka(3.19, x, z, 0));   // bara bakkanten, tre plankor i rad ut ur bild
+  else { planka(x1 - x0 + 0.14, (x0 + x1) / 2, z, 0); planka(L, x0, z + L / 2, PI / 2); planka(L, x1, z + L / 2, -PI / 2); }
 }
 
 // ---- gömställena, från vänster: klosstornet (bakom), sandhögen (under), hinken (i). Inget mer: få saker (Sanna 2026-12-14: "less assets"). Fordonen kör på grusvägen framför ----
-const GOM = { torn: { x: -0.7, z: -0.06 }, hog: { x: 0.02, z: -0.02 }, hink: { x: 0.85, z: -0.06 } };   // luft mellan sakerna (Sanna 2026-12-18: "objects sit a bit tight together")
+const GOM = VAR?.gom ?? { torn: { x: -0.7, z: -0.06 }, hog: { x: 0.02, z: -0.02 }, hink: { x: 0.85, z: -0.06 } };   // luft mellan sakerna (Sanna 2026-12-18: "objects sit a bit tight together")
 // klosstornet: en stor blå fyrkant, en gul cirkel ovanpå och en röd trekant bredvid, som 085:s klossar. Fordonet ryms bakom fyrkanten (minst TJ bakom framsidan)
 const TORN = new THREE.Group(); TORN.name = 'tornet'; TORN.position.set(GOM.torn.x, SIDA, GOM.torn.z); scen.add(TORN);
 { const f = kloss('fyrkant', 0.36, TORN), c = kloss('cirkel', 0.2, TORN), t = kloss('trekant', 0.2, TORN);
@@ -102,7 +116,7 @@ const HOG = (() => { const N = 48, pr = [];   // bred nog att gömma grävskopan
   for (let i = 0; i < 40; i++) { const u = R() * W, v = H * (0.2 + 0.75 * R()); q.fillStyle = `rgba(140,90,42,${0.12 + 0.12 * R()})`; q.beginPath(); q.ellipse(u, v, 10 + 20 * R(), 3 + 5 * R(), 0, 0, 7); q.fill(); }   // små skuggor där sanden rasat
   const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(t) })); m.scale.set(0.33, 0.28, 0.24); m.position.set(GOM.hog.x, SIDA - 0.01, GOM.hog.z); m.rotation.y = PI;   /* sömmen bakåt */ m.castShadow = m.receiveShadow = true; m.name = 'sandhögen'; scen.add(m); return m; })();   // högre än grävskopan, som gömmer sig bakom (Sanna 2026-12-18)
 // småhögar utspridda i sanden (Sanna 2026-12-18: "piles scattered in sand"), utanför vägen och fordonens spår
-[[-1.05, 0.62, 0.1], [0.55, 0.6, 0.08], [1.2, 0.68, 0.065], [-0.22, -0.5, 0.075], [1.3, -0.54, 0.09]].forEach(([x, z, r], i) => {
+(VAR ? [[-1.3, 0.0, 0.09], [1.2, 0.1, 0.07], [1.0, 1.1, 0.08], [-0.85, 1.15, 0.065]] : [[-1.05, 0.62, 0.1], [0.55, 0.6, 0.08], [1.2, 0.68, 0.065], [-0.22, -0.5, 0.075], [1.3, -0.54, 0.09]]).forEach(([x, z, r], i) => {
   const m = HOG.clone(); m.name = `liten hög ${i}`; m.scale.set(r, r * 0.5, r * 0.8); m.position.set(x, SIDA - 0.004, z); m.rotation.y = i * 1.7; scen.add(m); });
 // hinken: en stor lila plasthink (Sanna 2026-12-18: "make the yellow bucket purple instead") som ligger på sidan med öppningen snett bort åt höger, så att man inte ser in. Tippbilen ryms i den
 const HINK = new THREE.Group(); HINK.name = 'hinken'; HINK.position.set(GOM.hink.x, SIDA, GOM.hink.z); HINK.rotation.y = 0.25; scen.add(HINK);
@@ -113,6 +127,11 @@ const HINK = new THREE.Group(); HINK.name = 'hinken'; HINK.position.set(GOM.hink
   const handtag = new THREE.Mesh(new THREE.TorusGeometry(R1 * 0.95, 0.006, 8, 48, PI), plast(['#F39486', '#F7A99C', '#EA8273'], THREE.FrontSide)); handtag.position.y = L * 0.38; handtag.rotation.y = 0.3;
   for (const m of [mo, mi, botten, kant, handtag]) { m.castShadow = true; m.receiveShadow = true; B.add(m); }
   B.rotation.z = -PI / 2; B.position.set(0, (R1 + R0) / 2 + 0.004, 0); B.rotation.x = Math.atan((R1 - R0) / L); HINK.add(B); }
+
+// mjuka fotskuggor under sakerna (proven): sakerna står i sanden, inte på den
+if (VAR) { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(128, 128, 20, 128, 128, 128); g.addColorStop(0, 'rgba(120,66,20,.5)'); g.addColorStop(1, 'rgba(120,66,20,0)'); q.fillStyle = g; q.fillRect(0, 0, 256, 256);
+  const M = new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false }), fot = (x, z, w, d, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M); m.rotation.x = -PI / 2; m.position.set(x, SIDA + 0.0005 + 0.0001 * i, z); m.name = `fotskugga ${i}`; scen.add(m); };
+  fot(GOM.torn.x, GOM.torn.z - 0.05, 0.56, 0.34, 0); fot(GOM.torn.x - 0.27, GOM.torn.z + 0.02, 0.32, 0.3, 1); fot(GOM.hog.x, GOM.hog.z, 0.86, 0.66, 2); fot(GOM.hink.x, GOM.hink.z, 0.5, 0.42, 3); }
 
 // ---- fordonen: trä-leksaker i 3D (Sculta, produktion/sculta/fordon-tra/, Sanna 2026-12-18: "make fordon in 3d too", "more simple") ----
 // Origo i gruppen = mitt under fordonet på marken, fronten mot +x. Delarna fframes rör efter namn: "<namn> hjul N" (däck + nav, vrids runt navet),
@@ -154,7 +173,7 @@ const stall = (n, x, z, o = {}) => { const { G, sk } = FORDON[n]; G.visible = sk
   for (const [d, v] of Object.entries(o.vrid || {})) scen.getObjectByName(`${n} ${d}`).rotation.z = v * PI / 180; };
 
 // ---- ljuset och kameran (085:s) ----
-const { ljus } = ljuset(scen, { himmel: ['#FFFDF7', '#CFC6B8', 1.73], sol: ['#FFF1DD', 2.27] }); scen.children.at(-1).visible = false; ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
+const { ljus } = ljuset(scen, VAR?.ljus ?? { himmel: ['#FFFDF7', '#CFC6B8', 1.73], sol: ['#FFF1DD', 2.27] }); { const m = scen.getObjectByName('molnskugga'); if (m) m.visible = false; } if (VAR) ljus.position.set(...VAR.fran); ljus.shadow.camera.far = 14; ljus.shadow.camera.updateProjectionMatrix();
 const V = (x, y, d, o = {}) => { const a = (o.v ?? 1.2) * PI / 180; return { pos: v3(x + d * Math.sin(a), y + (o.dy ?? 0.1), d * Math.cos(a)), mal: v3(x, y, 0), fov: o.fov ?? 30 }; };
 // Stillbilderna: vy + vilka fordon som står var. ?vy=export: alla fordon synliga utanför sandlådan (exportera-scen.mjs; fframes ställer dem)
 const VYER = {
@@ -168,6 +187,8 @@ const VYER = {
   under:  { vy: V(0.06, 0.17, 1.0, { v: -4 }), f: [['gravskopa', 0.02, 0.2, { y: SIDA - 0.1, flik: false }]] },              // grävskopan kommer upp ur sanden framför högen (sanden döljer det som är under)
   i:      { vy: V(0.42, 0.17, 1.05, { v: -6 }), f: [['lastbil', 0.77, -0.2, { flik: false, vand: true }]] },              // flaket sticker ut ur hinken
 };
+if (VAR) { const { torn, hog } = GOM, vy = V(...VAR.hel); VYER.hel = { vy };   // provbilderna: tomt, och mitt i leken (lastbilen på vägen, traktorn kikar fram bakom tornet, grävskopans arm över högen)
+  VYER.spel = { vy, f: [['lastbil', -0.5, 0.13 + VZ], ['traktor', torn.x + 0.3, torn.z - 0.14], ['gravskopa', hog.x + 0.2, hog.z - 0.36, { vrid: { arm: -32 } }]] }; }
 const VALD = new URLSearchParams(location.search).get('vy') || 'export';
 function visa(n) { const s = VYER[n] ?? VYER.hel; for (const { G, sk } of Object.values(FORDON)) G.visible = sk.visible = false; for (const [f, x, z, o] of s.f || []) stall(f, x, z, { skugga: !(o?.flik === false), ...o });
   cam.position.copy(s.vy.pos); cam.fov = s.vy.fov; cam.updateProjectionMatrix(); cam.lookAt(s.vy.mal); R.render(scen, cam); }

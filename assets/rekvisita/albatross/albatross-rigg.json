@@ -1,0 +1,91 @@
+{
+ "storlek": 1536,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "vinge-ut-bort",
+  "ben-1",
+  "ben-2",
+  "body",
+  "vinge",
+  "vinge-ut",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "vinge-ut-bort": {
+   "fil": "cut/albatross-vinge-ut-bort.png",
+   "vridpunkt": [
+    570,
+    960
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/albatross-ben-1.png",
+   "vridpunkt": [
+    488,
+    1212
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/albatross-ben-2.png",
+   "vridpunkt": [
+    570,
+    1216
+   ]
+  },
+  "body": {
+   "fil": "cut/albatross-body.png",
+   "vridpunkt": [
+    570,
+    1090
+   ]
+  },
+  "vinge": {
+   "fil": "cut/albatross-vinge.png",
+   "vridpunkt": [
+    490,
+    1032
+   ]
+  },
+  "vinge-ut": {
+   "fil": "cut/albatross-vinge-ut.png",
+   "vridpunkt": [
+    550,
+    1025
+   ]
+  },
+  "huvud": {
+   "fil": "cut/albatross-huvud.png",
+   "vridpunkt": [
+    425,
+    960
+   ]
+  }
+ },
+ "oga": [
+  [
+   384,
+   841,
+   18
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   428,
+   906,
+   23
+  ]
+ ],
+ "kind_farg": "#F6B7B4",
+ "dolda": [
+  "vinge-ut",
+  "vinge-ut-bort"
+ ]
+}

@@ -12,7 +12,8 @@ export PATH="$HOME/.cargo/bin:$PATH"
 node "$HAR/fframes/bygg-rader.mjs"
 TYSTA=$(python3 -c "import json,sys; print(' '.join(r['id'] for r in json.load(open(sys.argv[1]))['RADER'] if r['tyst']))" "$HAR/fframes/src/rader.json")
 [ -z "$TYSTA" ] || { echo "Rösten saknas på raderna: $TYSTA (assets/ljud/roster/algens-vecka/ och veckodagar/)" >&2; exit 1; }
-cd "$HAR/fframes"; $PLATS cargo build --release
+cd "$HAR/fframes"; python3 "$ROT/verktyg/egna-matt.py" media --forst vaggkorn.png   # media-matt/: ett eget mått per bild, annars felritade rutor (format/fframes.md)
+$PLATS cargo build --release
 SCEN=$HAR/film/115-scen.mp4; rm -f "$SCEN"
 $PLATS ../../../target-rust/release/veckan115 render -o "$SCEN"
 $PLATS bash "$IHOP" "$SCEN" "$HAR/film/115-algens-vecka.mp4"

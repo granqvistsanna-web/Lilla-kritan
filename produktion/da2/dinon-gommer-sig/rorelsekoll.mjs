@@ -7,7 +7,7 @@ const ROT = join(dirname(fileURLToPath(import.meta.url)), '../../..'), TYP = { '
 const s = createServer(async (q, r) => { try { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), d = await readFile(join(ROT, p)); r.writeHead(200, { 'Content-Type': TYP[extname(p)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
 const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu'] }), N = 4;
 const del = async i => { const p = await b.newPage(); p.setDefaultTimeout(180000); p.on('pageerror', e => console.error('SIDFEL', e.message));
-  await p.goto(`http://localhost:${s.address().port}/produktion/da2/dinon-gommer-sig/index.html?snabb`); await p.waitForFunction(() => window.FILM, null, { polling: 200 });
+  await p.goto(`http://localhost:${s.address().port}/produktion/da2/dinon-gommer-sig/index.html?snabb${process.env.FRAGA ?? ""}`); await p.waitForFunction(() => window.FILM, null, { polling: 200 });
   return p.evaluate(([i, N]) => window.DBG(`(() => { const i = ${i}, N = ${N}; const F = window.FILM, n = Math.floor(window.DURATION * 30), glid = [], huvud = [], q = new THREE.Quaternion(), W = o => { o.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); };
     const J = bs => bs.map(b => { const v = W(b), s = v.clone().project(kam); return [v.x, v.y, v.z, s.x, s.y]; }), px = v => { const s = v.project(kam); return [s.x * 960 + 960, 540 - s.y * 540]; };
     for (let j = Math.floor(n * i / N); j < Math.floor(n * (i + 1) / N); j++) { F.figurer(j / 30); hel.updateMatrixWorld(true); const o = [j / 30];

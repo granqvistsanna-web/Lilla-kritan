@@ -32,14 +32,14 @@
   const flack = (a, k = 1) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64 * k); gr.addColorStop(0, `rgba(58,66,24,${a})`); gr.addColorStop(0.5, `rgba(58,66,24,${a * 0.6})`); gr.addColorStop(1, 'rgba(58,66,24,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
   if (STILL) for (const m of [skuggaF, L.skugga]) { m.material.map = flack(0.36, 0.78); m.material.needsUpdate = true; m.renderOrder = 6; }
   // vinden (Sanna 24/12: "a bit animation in trees", "like slight wind rustle"): kronan gungar långsamt och bladen prasslar svagt; stammens fot står still. Pustarna drar från vänster till höger
-  const VIND = { value: 0 }, VATTEN = { value: 0 };
+  const VIND = { value: 0 }, VATTEN = { value: 0 }, VSTYRKA = { value: 1 };   // VSTYRKA: hur mycket växterna rör sig. 1 = som från början, ett avsnitt ändrar den med DALEN.vind(k)
   // PUTSEN (2026-12-24): varje del kan stängas av för jämförelse, t.ex. &utan=skugga,ljus,spegel
   const UTAN = new Set((q.get('utan') ?? '').split(',')), med = n => !UTAN.has(n) && !UTAN.has('allt');
-  const blas = (mat, { z0, bred, hojd, mask, fran = 0.35, styrka = 1 }) => { mat.customProgramCacheKey = () => `vind ${z0} ${bred} ${hojd}`;   /* annars delar alla träd den första bildens mått, och vinden försvinner */ mat.onBeforeCompile = sh => { sh.uniforms.uT = VIND; sh.uniforms.uM = { value: mask ?? null };
-    sh.fragmentShader = `uniform float uT; ${mask ? 'uniform sampler2D uM;' : ''}\n` + sh.fragmentShader.replace('#include <map_fragment>', `
+  const blas = (mat, { z0, bred, hojd, mask, fran = 0.35, styrka = 1 }) => { mat.customProgramCacheKey = () => `vind ${z0} ${bred} ${hojd}`;   /* annars delar alla träd den första bildens mått, och vinden försvinner */ mat.onBeforeCompile = sh => { sh.uniforms.uT = VIND; sh.uniforms.uK = VSTYRKA; sh.uniforms.uM = { value: mask ?? null };
+    sh.fragmentShader = `uniform float uT, uK; ${mask ? 'uniform sampler2D uM;' : ''}\n` + sh.fragmentShader.replace('#include <map_fragment>', `
       vec2 m = vec2(${z0.toFixed(3)} + vMapUv.x * ${bred.toFixed(3)}, vMapUv.y * ${hojd.toFixed(3)});   // läget i meter
       float s = ${styrka.toFixed(3)} * ${mask ? 'texture2D(uM, vMapUv).r' : `smoothstep(${fran.toFixed(2)}, 1., vMapUv.y)`}, pust = .6 + .4 * sin(uT * .55 - m.x * .35);
-      vec2 d = vec2((sin(uT * 1.15 - m.x * .5) * .06 + sin(uT * 3.6 - m.x * 5. + m.y * 7.) * .014) * pust, sin(uT * 3.1 + m.x * 6. + m.y * 5.) * .014 * pust) * s;
+      vec2 d = vec2((sin(uT * 1.15 - m.x * .5) * .06 + sin(uT * 3.6 - m.x * 5. + m.y * 7.) * .014) * pust, sin(uT * 3.1 + m.x * 6. + m.y * 5.) * .014 * pust) * s * uK;
       diffuseColor *= texture2D(map, vMapUv - d / vec2(${bred.toFixed(3)}, ${hojd.toFixed(3)}));`); }; };
   // vattnet: de målade ljusa strecken glider sakta och tonar in och ut, svagt ("the water will need to be animated subtle")
   const glittra = mat => { mat.onBeforeCompile = sh => { sh.uniforms.uT = VIND; sh.fragmentShader = 'uniform float uT;\nfloat vat(vec4 c) { return smoothstep(.02, .12, c.b - c.r) * c.a; }\n' + sh.fragmentShader.replace('#include <map_fragment>', `
@@ -105,8 +105,8 @@
   const TUV = await Promise.all([1, 2, 3, 4, 5, 6].map((i, n) => TL.loadAsync(med('vaxt') ? D3 + `puts-tuva-${[1, 2, 3, 5, 6, 3][n]}.png` : `kritig/gras-${i}.png`))); TUV.forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
   const BLOM = await Promise.all([1, 2, 3, 4].map(i => las(bild(`blomma-${i}`))));
   // tuvorna vajar: toppen skjuts i sidled, foten står still. Samma pustar som i kronorna
-  const vaja = (mat, z, h) => { if (!med('vaja')) return mat; mat.customProgramCacheKey = () => 'vaja'; mat.onBeforeCompile = sh => { sh.uniforms.uT = VIND; sh.uniforms.uZ = { value: z }; sh.uniforms.uH = { value: h };
-    sh.vertexShader = 'uniform float uT, uZ, uH;\n' + sh.vertexShader.replace('vec2 rotatedPosition;', 'alignedPosition.x += uv.y * uH * (.10 * sin(uT * 1.15 - uZ * .5) + .035 * sin(uT * 2.9 + uZ * 7.)) * (.6 + .4 * sin(uT * .55 - uZ * .35));\nvec2 rotatedPosition;'); }; return mat; };
+  const vaja = (mat, z, h) => { if (!med('vaja')) return mat; mat.customProgramCacheKey = () => 'vaja'; mat.onBeforeCompile = sh => { sh.uniforms.uT = VIND; sh.uniforms.uK = VSTYRKA; sh.uniforms.uZ = { value: z }; sh.uniforms.uH = { value: h };
+    sh.vertexShader = 'uniform float uT, uK, uZ, uH;\n' + sh.vertexShader.replace('vec2 rotatedPosition;', 'alignedPosition.x += uK * uv.y * uH * (.10 * sin(uT * 1.15 - uZ * .5) + .035 * sin(uT * 2.9 + uZ * 7.)) * (.6 + .4 * sin(uT * .55 - uZ * .35));\nvec2 rotatedPosition;'); }; return mat; };
   const tuva = (t, z, x, h) => { const m = new THREE.Sprite(vaja(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: x < 0, fog: false }), z, h)); m.scale.set(h * t.image.width / t.image.height, h, 1); m.center.set(0.5, 0.04); m.position.set(x, 0, z); m.renderOrder = x < 0 ? 12 - 0.1 * x : ordn(x) + 0.05; DAL.add(m); if (x < 0) FRAMFOR.push(m); return m; }, FRAMFOR = [], TUVOR = [], BLOMMOR = [], FRANSAR = [], VAXTER = [], SKUGGOR = [], SOLFLACKAR = [];
   { let fr = 29; const sl = () => (fr = (fr * 16807) % 2147483647) / 2147483647;
     for (let i = 0, n = 0; n < 270 && i < 2200; i++) { const x = -2.4 + 12.8 * sl(), z = -38 + 160 * sl(); if ((x > -1.9 && x < 0.9) || ((z - DAMM.z) / (DAMM.bred / 2)) ** 2 + ((x - DAMM.x) / (DAMM.djup / 2)) ** 2 < 1.15 ||   /* närmare än så når tuvan upp över dinornas fötter */ SAKER.some(([sz, sx, b]) => Math.abs(x - sx) < 1.2 && Math.abs(z - sz) < b / 2 + 0.2)) continue; TUVOR.push(tuva(TUV[n++ % 6], z, x, (0.32 + 0.22 * sl()) * 150 / 220)); }
@@ -150,7 +150,7 @@
     const forst = (o, ro) => { o.renderOrder = ro; const m = o.material; if (m.blending === THREE.NormalBlending) Object.assign(m, { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor }); m.transparent = false; m.needsUpdate = true; };
     forst(FOND.children.find(o => o.material.blending === THREE.AdditiveBlending), -0.99); mark.renderOrder = -0.98; forst(SKUGGYTA, -0.9); if (POL) forst(POL, -0.86);
     for (const o of DAL.children) if (o.renderOrder < 6) forst(o, -0.9 + 0.1 * o.renderOrder);
-    window.DALEN = { bandZ: 48, grupp: DAL, former: FORMER, vatten: VATTENYTOR, band: BAND, tuvor: TUVOR, blommor: BLOMMOR, fransar: FRANSAR, vaxter: VAXTER, skuggor: SKUGGOR, solflackar: SOLFLACKAR, fotspar: FOTSPAR, lov: LOV.map(l => l.m), stall,
+    window.DALEN = { bandZ: 48, grupp: DAL, former: FORMER, vatten: VATTENYTOR, band: BAND, tuvor: TUVOR, blommor: BLOMMOR, fransar: FRANSAR, vaxter: VAXTER, skuggor: SKUGGOR, solflackar: SOLFLACKAR, fotspar: FOTSPAR, lov: LOV.map(l => l.m), stall, vaja, vind: k => { VSTYRKA.value = k; },
       flytta: (meter, z = 0) => { DAL.position.z = z - meter; },
       flyttaForm: (namn, dz) => { const f = FORMER[namn], { x, z } = f.position, alla = [f, ...[...TUVOR, ...VAXTER, ...FRANSAR, ...SKUGGOR].filter(o => Math.abs(o.position.z - z) < f.userData.b / 2 + 0.2 && o.position.x > x - 2 && o.position.x < x + 0.3)]; for (const o of alla) o.position.z += dz; return alla; },   // med gräset, växterna och skuggan vid foten
       farga: ton => DAL.traverse(({ material: m }) => m?.color.copy(m.userData.f0 ??= m.color.clone()).multiply(ton)) }; }

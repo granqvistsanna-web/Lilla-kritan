@@ -5,7 +5,7 @@ use fframes::{AudioMap, AudioTimestamp::Second, AudioTrack, Color, Duration, FFr
 use kritan::{ella::{self, Del, Sak}, kanel_grav, klistermarke, ljud::{self, Ljud}, rigg::{kl, liv}};
 use std::f64::consts::PI;
 
-include_media_dir!(pub struct Bilder, "media");
+include_media_dir!(pub struct Bilder, "media-matt");   // media/ med ett eget mått per bild: python3 verktyg/egna-matt.py media --forst vaggkorn.png (format/fframes.md, Fallgropar)
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 pub const FPS: usize = 30;

@@ -356,6 +356,22 @@ Sex punkter på filmen från 09:52, och *"aim for visually stunning, clear and e
 
 Sanna 1:02: *"there are two diffrent bg in video? why? it gets confusng"*. Akt 1 visade klippan med avsatser och en liten grotta, akt 2 och 3 en annan målad bild: grottans mynning i närbild (`bilder/mynning.png`). Nu står **samma klippa på samma ställe i alla tre akter** (`VY.fram` i `plats.js` har samma meter och avstånd som `VY.sida`), med samma damm till vänster och palmen till höger. Bara ljuset ändras: guld, rosa, violett. Mynningen och vassen framifrån används inte, `&mynning` ger dem tillbaka. Kameror, poser, repliker, tider och ljud är orörda.
 
+Bara 0:56,4–3:16,9 är omrenderat. Samma 6 108 bildrutor, och ljudspåret är exakt detsamma. `qa-film.sh` tom utom svart i kortets början och slut som förut. Förra filmen: `god-natt-dinon-dalen-fore-bakgrund.mp4`. Inte renderad i 1920 × 1080.
+
+### Bladkanten, skutten och vinklarna (25/12 kl. 15), inte sett av Sanna än
+
+Sannas punkter: 1:40 *"flickery edge of leaf"*, 2:32 *"improve smooth animation"*, *"polish angles"*, *"polish video overall"*. Repliker, tider och längd är orörda.
+
+- **Bladkanten:** den osynliga skuggytan skrev djup och åt upp sängbladets bakre kant i vissa bildrutor (1:20–1:52). `skuggYta.material.depthWrite = false`, och bladets kant ligger 2,4 cm över marken i stället för 1,2 (`saker.js`). Samma skuggyta finns i de andra Dinoland-filmerna.
+- **Skutten åt sidan (2:30–2:32):** sats ner i bladet, rund båge på 0,5 s (förut 0,28), mjuk landning. Kroppen först, sedan täcket och sist kudden (`hoppK`), och huvudet släpar efter. Ljuden följer med.
+- **Täcket (2:33):** fliken lyfts högt bakom huvudet när Malin säger *"Kom in under täcket"* (`gx`, `lyft`). Förut syntes lyftet knappt.
+- **Vinklar:** sju scener har ny kamera, så att inga klipp längre går mellan nästan samma bild. Snett från höger (1:47, 2:13, 2:32) syns dammen och vassen från akt 1. 1:53 och 2:18 är närmare och lägre, 1:05 och 2:29 lite närmare, och slutbilden är vidare med stjärnhimlen.
+- **Smått:** trollsländans vingar rör sig långsamt när den sitter (förut 9 darrningar/s), och rosa dinon gapar inte längre stort vid 1:50 och 2:19.
+
+**Miniatyren** har samma klippa som filmen (Sanna 25/12: *"Ja, byt bakgrund"*): Google Flow, Nano Banana 2.1, 0 krediter, `scene-02-v2` med en ruta ur filmen (`thumbnail/flow/ref-klippa-natt.png`) som referens. Vald: `thumbnail/flow/klippa-v1.jpeg`, beskuren `crop=1210:681:89:74`, färgen dämpad 10 %. Den gamla med grottan ligger i `thumbnail/aldre/`.
+
+- **Kontroll:** 0:56,4–3:16,9 är omrenderat (960 × 540), längd 203,6 s som förut. `qa-film.sh` tom utom svart vid kortet, −16,3 LUFS, topp −1,7 dBFS. Blinkmätning av hela filmen: bladkanten och vingarna är borta. `ljudkoll.mjs`: samma två överlapp som förut (c01, c09). Ingen har lyssnat på filmen, och den är inte renderad i 1920 × 1080. Förra filmen: `god-natt-dinon-dalen-fore-vinklar.mp4`.
+
 ## Att putsa härnäst
 
 Platsen är avgjord: **grottan** (Sanna 2026-12-25: *"Vid grottan"*, filmen `god-natt-dinon-dalen.mp4`). Kudden är godkänd (Sanna 2026-12-25: *"Ja, kudden är bra"*). Kvar för Sanna: om miniatyren får visa slutet. Sedan slutrendering i 1920 × 1080.

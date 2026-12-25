@@ -1,4 +1,19 @@
-# Dinoland 3: Dinon gömmer sig (manus 2, utkast 2026-12-24)
+# Dinoland 3: Dinon gömmer sig (manus 3, 2026-12-25)
+
+## Manus 3: Sannas tolv noter 25/12
+
+**Leken sägs högt i varje runda:** någon blundar, Malin säger *"Nu kommer jag!"* och letandet börjar. I runda 1, 2 och 6 räknar Malin också *"Ett … Två … Tre!"* medan dinon gömmer sig (ett skutt per ord i runda 1 och 6). I runda 3–5 ritar kritan busken under tiden, så där räknas bara buskarna. Tiderna i tabellerna längre ned är från manus 2 och har flyttats; filmens egna tider ges av `node strip.mjs --js 'TIDER'`.
+
+**17 nya rader, inte inspelade än** (`rost-2026-12-28.txt`, 398 tecken, väntar på Sannas ja). De står som text i bilden tills de finns.
+
+| Rad | Malin | När |
+|---|---|---|
+| r1, r2, r6 | **"Ett … Två … Tre!"** | medan rosa dinon (r1, r2) eller lilla dinon (r6) gömmer sig |
+| r1–r6 | **"Nu kommer jag!"** | när den som blundat lyfter huvudet |
+| b13 | **"Trollsländan flyger förbi svansen. Det kittlar!"** | ersätter *"Trollsländan landar på svansen. Det kittlar!"* |
+| c09 | **"Och hej då, trollsländan!"** | sist, efter hej då till dinorna |
+
+**Ändrat i bild:** räkneanimationen (siffror, märken och sken) är borta. Trollsländan flyger bara förbi svansen. Rosa dinon kikar fram bakom palmen och fnissar innan hon blir hittad. Lilla dinon letar i tre egna bilder före gräset. Rosa dinon reser sig ur gräset i bild. Hon skuttar ut ur jättebusken i bild i stället för ett klipp. Hon står till vänster om buskarna genom hela akt 2, så att ingen byter sida i ett klipp.
 
 Följer [format/dinoland.md](../../../format/dinoland.md) och bygger på avsnitt 3 i [format/dinoland-plan.md](../../../format/dinoland-plan.md). **Manus 1 med alla 34 repliker och namnet *Dinon gömmer sig* godkändes av Sanna 24/12** (ligger i git, `9d015d0e2`). Manus 2 är samma berättelse, putsad efteråt. **De två ändrade replikerna godkändes av Sanna 24/12** (*"approve all the critics' line changes in scripts 3–6"*). Ändringarna i bild väntar på hennes ja, se *Ändrat efter godkännandet*. Inget är animerat eller inspelat.
 
@@ -59,15 +74,15 @@ Rosa dinon och lilla dinon leker kurragömma, men rosa dinon är för stor för 
 | Tid | I bild | Malin |
 |---|---|---|
 | 1:02 | Lilla dinon blundar vid palmen i bakgrunden. Kritan kommer in uppe till höger och ritar en rund, grön form bredvid rosa dinon | **"Där kommer kritan! Den ritar något grönt …"** (1:04) |
-| 1:11 | En liten buske landar i gräset med ett prassel och två löv som singlar. Den lyser, siffran 1 kommer. Rosa dinon studsar till av glädje | **"En buske!"** |
+| 1:11 | En liten buske landar i gräset med ett prassel och två löv som singlar. Rosa dinon studsar till av glädje | **"En buske!"** |
 | 1:15 | Klipp: rosa dinon har stoppat huvudet bakom busken. Hela den stora rumpan står kvar utanför, och svansen viftar nöjt. Hon tror att hon är gömd, för hon ser ingen själv | **"Huvudet är gömt. Men resten då?"** (1:17) |
 | 1:20 | Lilla dinon öppnar ögonen, ser busken och hajar till, ser den stora rosa rumpan och lägger huvudet på sned. Hon går fram och puffar på svansen med nosen | **"Hittad direkt!"** (1:24) |
 | 1:27 | Närbild: rosa dinon drar ut huvudet, ett löv på nosen. Leendet försvinner, huvudet hänger, svansen blir stilla. Ingen gråt | **"Åh. Rosa dinon blir hittad varje gång."** |
 | 1:33 | Tvåbild med den lilla busken emellan: lilla dinon lägger nosen mot hennes kind och piper sedan uppåt. Kritan kikar in i hörnet. Lilla dinon tittar på den lilla busken och sträcker halsen rakt upp, så lång hon kan: större! Kritan nickar med spetsen. Rosa dinon lyfter huvudet | **"Lilla dinon ber kritan om hjälp."** (1:36) |
-| 1:39 | Lilla dinon blundar vid palmen igen, kritan ritar. En större buske landar, prassel. Båda buskarna lyser, siffran 2 | **"Två buskar! Den nya är större."** (1:45) |
+| 1:39 | Lilla dinon blundar vid palmen igen, kritan ritar. En större buske landar, prassel. Båda buskarna syns | **"Två buskar! Den nya är större."** (1:45) |
 | 1:49 | Klipp: rosa dinon står bakom den större busken. Kroppen, benen och svansen är borta, men den långa halsen och huvudet sticker upp ovanför bladen | **"Hela kroppen får plats. Men halsen är lång!"** (1:52) |
 | 1:56 | Rosa dinon duckar, men ögonen är kvar ovanför bladen. De tittar åt ena hållet, sedan åt det andra. Klipp: lilla dinon står på andra sidan busken. Ögonen stannar. De ser rakt på varandra | **"Haha! Ögonen sticker upp!"** (2:01) |
-| 2:05 | Båda sträcker halsen uppåt mot kritan: ännu större! Kritan nickar. Klipp: lilla dinon blundar vid palmen och kritan ritar det största den har ritat. Jättebusken landar, löven yr. Alla tre buskarna i bild och tända, siffran 3. Trollsländan kommer flygande och sätter sig högst upp | **"Tre buskar! En riktig jättebuske!"** (2:11) |
+| 2:05 | Båda sträcker halsen uppåt mot kritan: ännu större! Kritan nickar. Klipp: lilla dinon blundar vid palmen och kritan ritar det största den har ritat. Jättebusken landar, löven yr. Alla tre buskarna i bild. Trollsländan kommer flygande och sätter sig högst upp | **"Tre buskar! En riktig jättebuske!"** (2:11) |
 | 2:15 | Klipp, närmare: nedre delen av jättebusken. Bara löv. Längst ut på högra kanten sticker en rosa svansspets fram, och den rör sig lite | **"Nu syns inte rosa dinon. Eller …?"** (2:17) |
 | 2:20 | Raka klipp: lilla dinon tittar bakom den lilla: tomt. Bakom den större: tomt. Klipp, helbild: hon står framför jättebusken och ser upp på alla löv, med ett undrande läte. Svansspetsen viftar på sidan där hon inte tittar. **Paus för barnet**, som vet svaret | **"Var är rosa dinon?"** (2:24) |
 | 2:29 | Lilla dinon puffar på löven med nosen. Busken gungar till, och trollsländan högst upp lyfter och sätter sig på ett lugnare ställe: svansspetsen | *(tyst)* |
@@ -76,7 +91,7 @@ Rosa dinon och lilla dinon leker kurragömma, men rosa dinon är för stor för 
 | 2:41 | Klipp: rosa dinon står bredvid busken och skrattar, ett löv på hjässan, nos mot nos med lilla dinon. Den här gången är hon glad att bli hittad | **"Där är rosa dinon! Vilket bra gömställe!"** (2:43) |
 | 2:47 | Båda ser upp, kritan vickar till uppe i hörnet | **"Tack, kritan!"** |
 
-Räkningen är invävd: varje buske får sitt tal när den landar, och de som redan står där lyser också, så att talet stämmer med bilden. Ingen annan räkning förekommer, inte heller när dinorna blundar.
+Räkningen är invävd: varje buske får sitt tal i repliken när den landar, och alla buskar syns då i bild. Inget animeras på talen (Sanna 25/12). Sedan manus 3 räknas det också till tre när någon blundar, se överst.
 
 ### Akt 3: Lilla dinons tur (2:51–3:44)
 
@@ -101,30 +116,45 @@ En tagning, v4, en känslotagg per replik.
 a01-kurragomma    [happy] Rosa dinon och lilla dinon leker kurragömma!
 a02-blundar       [warm] Lilla dinon blundar.
 a03-men-var       [curious] Rosa dinon vill gömma sig. Men var?
+r1-ett            [playful] Ett …
+r1-tva            [playful] Två …
+r1-tre            [excited] Tre!
 a04-palmen        [playful] Bakom palmen! Oj, så smal stammen är.
 a05-nosen         [giggly] Där är nosen … och där är svansen!
+r1-nu             [cheerful] Nu kommer jag!
 a06-hittad        [happy] Hittad!
 a07-en-gang-till  [cheerful] En gång till! Lilla dinon blundar igen.
+r2-ett            [playful] Ett …
+r2-tva            [playful] Två …
+r2-tre            [excited] Tre!
 a08-kullar        [curious] Titta, små kullar i gräset. Rosa kullar!
+r2-nu             [playful] Nu kommer jag!
 a09-ryggen        [giggly] Det är ju rosa dinons rygg!
 a10-stor          [warm] Det är svårt att gömma sig när man är stor.
 b01-kritan        [curious] Där kommer kritan! Den ritar något grönt …
 b02-en-buske      [happy] En buske!
 b03-resten        [playful] Huvudet är gömt. Men resten då?
+r3-nu             [cheerful] Nu kommer jag!
 b04-direkt        [giggly] Hittad direkt!
 b05-varje-gang    [sad] Åh. Rosa dinon blir hittad varje gång.
 b06-hjalp         [warm] Lilla dinon ber kritan om hjälp.
 b07-tva           [happy] Två buskar! Den nya är större.
 b08-halsen        [playful] Hela kroppen får plats. Men halsen är lång!
+r4-nu             [playful] Nu kommer jag!
 b09-ogonen        [laughs] Haha! Ögonen sticker upp!
 b10-tre           [surprised] Tre buskar! En riktig jättebuske!
 b11-eller         [curious] Nu syns inte rosa dinon. Eller …?
+r5-nu             [cheerful] Nu kommer jag!
 b12-var-ar        [curious] Var är rosa dinon?
-b13-kittlar       [playful] Trollsländan landar på svansen. Det kittlar!
+b13-flyger-forbi  [playful] Trollsländan flyger förbi svansen. Det kittlar!
 b14-fnissar       [curious] Hör! Busken fnissar.
 b15-gomstalle     [proud] Där är rosa dinon! Vilket bra gömställe!
 b16-tack-kritan   [warm] Tack, kritan!
 c01-byter         [cheerful] Nu blundar rosa dinon. Lilla dinon får gömma sig.
+r6-ett            [playful] Ett …
+r6-tva            [playful] Två …
+r6-tre            [excited] Tre!
+r6-nu             [happy] Nu kommer jag!
 c02-tomt          [curious] Bakom jättebusken? Nej, där är det tomt.
 c03-var           [playful] Var gömmer sig lilla dinon?
 c04-tittut        [happy] Tittut!
@@ -132,6 +162,7 @@ c05-lagom         [proud] Den lilla busken är precis lagom för lilla dinon.
 c06-trollslandan  [curious] Nu letar trollsländan. Var är alla?
 c07-dubbelt       [laughs] Haha! Dubbelt tittut!
 c08-hejda         [warm] Hej då, rosa dinon! Hej då, lilla dinon!
+c09-trollslandan  [warm] Och hej då, trollsländan!
 ```
 
 ## Roligt och tydligt
@@ -201,7 +232,7 @@ Längst utan något att göra är början (17 s, med titeln, skuttet och valet a
 - **Inga stödrepliker:** Malin är tyst medan dinorna letar, duckar och skakar busken.
 - **Inget "du" i berättandet.** Frågorna handlar om dinorna. Det finns inga uppmaningar.
 - **Inga repliker i varandra:** räknat med uppskattade längder (avsnitt 2:s inspelning som mall, ca 80 s tal i allt) är det minst 0,7 s mellan alla repliker (tätast i introt, 0:12), annars minst 1,3 s. De längsta tystnaderna är ca 7,5 s och ligger där kritan ritar buske två och tre. Tystnaderna 2:25–2:32 och 3:24–3:31 är pauser för barnet. Allt räknas om på de riktiga längderna.
-- **Räkningen:** tre buskar, ett tal var när de landar. Det som räknas lyser på ordet.
+- **Räkningen:** tre buskar, ett tal var när de landar. Ingen räkneanimation (manus 3).
 - **Ledsen stund:** ca 6 s (1:27–1:33), sedan tröst. Ingen gråt.
 - **Rörelse:** titeln och skuttet från första bilden. En gömd dino är aldrig helt stilla: hon andas, blinkar eller rör svansspetsen. Sats före varje hopp. Fast takt på svansviftet och mjuka skarvar kontrolleras i grovfilmen.
 - **Inget snurr och inga förflyttningar:** varje gömställe och varje blundning börjar med ett klipp till att hon redan står där. Bara lilla dinons och rosa dinons letande syns, för det är leken. De går då rakt fram, och vändningar sker i klippen.

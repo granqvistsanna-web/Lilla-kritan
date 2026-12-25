@@ -100,19 +100,8 @@ pub fn folj(lage: &dyn Fn(f64) -> (Ansikte, Pose, [f64; 2]), t: f64) -> Ny {
     Ny { boj_ora: [o[0] / vikt, o[1] / vikt], boj_svans: s / vikt + 8. * (2.1 * t - 0.8).sin() }
 }
 
-/// Nya stilens uttryck (NYA i rigg-nystil.js): klurig, skeptisk, overraskad och mallig; andra namn är riggens egna.
-/// ponytail: uttrakad och busig (tungan) är inte med.
-pub fn ny_uttryck(r: &crate::rigg::Rigg, namn: &str) -> Ansikte {
-    let mut f = r.neutral();
-    match namn {
-        "klurig" => { f.titt = [12., 1.]; f.lock = [0.34; 2]; f.bryn = 0.9; f.bryn_y = [3., -9.]; f.bryn_v2 = [-8., 6.]; f.kind = 1.; f.le = 0.85; f.le_bred = 0.78; f.le_x = 6.; f.sned = 8.; f.oron = [4., -6.]; }
-        "skeptisk" => { f.titt = [-7., 1.]; f.lock = [0.42, 0.06]; f.bryn = 1.; f.bryn_y = [12., -17.]; f.bryn_v2 = [-18., 6.]; f.le = -0.1; f.le_bred = 0.55; f.le_x = 5.; f.sned = -7.; f.oron = [12., -3.]; }
-        "overraskad" => { let oj = r.uttryck("forvanad").mun; f.ogon_s = [1.3, 1.26]; f.bryn = 1.; f.bryn_y = [-15.; 2]; f.kind = 0.7; f.streck = 0.; f.mun = [oj[0] * 1.5, oj[1] * 1.5, oj[2], oj[3]]; f.oron = [-13.; 2]; f.armar = [22.; 2]; f.strack = 1.02; }
-        "mallig" => { f.glad = [1.; 2]; f.bryn = 0.9; f.bryn_y = [-6.; 2]; f.bryn_v = 8.; f.kind = 1.; f.le = 1.05; f.le_bred = 1.12; f.sned = 4.; f.oron = [-7.; 2]; }
-        _ => return r.uttryck(namn),
-    }
-    f
-}
+/// Nya stilens uttryck ligger sedan 2026-12-25 i figurernas JSON (hamta.mjs), så rigg.uttryck(namn) räcker för alla figurer. Kvar för 092 och 112.
+pub fn ny_uttryck(r: &crate::rigg::Rigg, namn: &str) -> Ansikte { r.uttryck(namn) }
 
 /// Platserna där avsnittet lägger sina egna saker (boken.js: pannbandet och snötussen efter magen, skridskon i benets grupp,
 /// snötussen i örats grupp, vanten i armens grupp). i: 0 vänster, 1 höger. Arm: alla fyra armkopiorna får samma sak.

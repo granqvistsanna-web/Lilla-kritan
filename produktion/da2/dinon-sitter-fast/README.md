@@ -36,10 +36,10 @@ Sanna 25/12, efter stillbilderna `stills/puts/fore-efter.jpg`: *"Build into the 
 
 ## Sannas noter 25/12 kväll: räkningen och klippet
 
-- **1:49 "ta bort counting animatio here":** den första stocken (1:45–1:47) har ingen siffra och ingen gul kant längre (`RAKNAS` i `film.js`, 0 = av). Stocken ritas, faller och dunsar som förut, och Malins *"En stock!"* är orörd. **Kvar:** siffran 2 (2:09,5) och 3 (2:26,8), där Malin säger *"Stock nummer två!"* och *"Stock nummer tre"*. Sätt `RAKNAS` till `[0, 0, 0]` om de också ska bort.
-- **2:06 "abrupt cur please polish":** klippet låg vid 2:03,6, mellan två nästan lika helbilder (3,0 och 3,5 m breda, samma vinkel), och lilla dinon stod 0,9 m längre bort i den andra. Nu är det en enda tagning: hoppet upp på stock 1 filmas med samma kamera som när stock 2 ritas, lilla dinon står på samma plats, och huvuden, svansar och blickar glider över på 0,5 s (`en` i `film.js`). Hon öppnar ögonen när kritan kommer in.
-- **Samma sorts klipp finns vid 2:20,4** (hoppet upp på stock 2 → stock 3 ritas, 3,0 och 3,9 m). Inte ändrat, Sanna har inte nämnt det.
-- Tider, röst och ljud är orörda. Bara 1:44,0–1:48,0 och 1:57,0–2:06,0 renderades om och lades in i `dinon-sitter-fast-snabb-bild.mp4`. Filmen före: `dinon-sitter-fast-snabb-fore-tagning.mp4`.
+- **1:49 "ta bort counting animatio here":** siffran och den gula kanten är borta på alla tre stockarna (1:45, 2:09,5 och 2:26,8), och koden för dem är borttagen ur `film.js`. Sanna pekade på den första; de två andra togs bort samma kväll, eftersom räkningen annars började på 2 och hon har tagit bort samma sak i Dinoland 3 och 5. Stockarna ritas, faller och dunsar som förut, och Malins *"En stock!"*, *"Stock nummer två!"* och *"Stock nummer tre"* är orörda.
+- **2:06 "abrupt cur please polish":** klippet låg vid 2:03,6, mellan två nästan lika helbilder (3,0 och 3,5 m breda, samma vinkel), och lilla dinon stod 0,9 m längre bort i den andra. Nu är det en enda tagning: hoppet upp på stock 1 filmas med samma kamera som när stock 2 ritas (`RITKAM`), lilla dinon står på samma plats, och huvuden, svansar och blickar glider över på 0,5 s (`en`). Ögonen öppnas när kritan kommer in.
+- **2:20,4, samma sorts klipp** (hoppet upp på stock 2 → stock 3 ritas) är rättat på samma sätt.
+- Tider, röst och ljud är orörda. Bara de ändrade bitarna renderades om och lades in i `dinon-sitter-fast-snabb-bild.mp4`. Filmen före båda omgångarna: `dinon-sitter-fast-snabb-fore-tagning.mp4`.
 
 ## Sannas noter 25/12: röda druvor och höjd mun
 
