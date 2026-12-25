@@ -1,14 +1,6 @@
 {
- "at": 1798188393,
+ "at": 1798188396,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9",
-   "vad": "render",
-   "koad": 1798186579,
-   "start": 1798186579,
-   "slut": 1798186926,
-   "kod": 0
-  },
   {
    "text": "kor_stum.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188378,
-   "start": 1798188393
+   "start": 1798188393,
+   "slut": 1798188396,
+   "kod": 0
   }
  ]
 }
