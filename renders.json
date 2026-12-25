@@ -1,5 +1,5 @@
 {
- "at": 1798223164,
+ "at": 1798223189,
  "jobb": [
   {
    "text": "produktion/da2/intro/lager.mjs",
@@ -120,6 +120,11 @@
    "start": 1798223151,
    "slut": 1798223163,
    "kod": 0
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798223189
   }
  ]
 }
