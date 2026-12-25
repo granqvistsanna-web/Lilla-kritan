@@ -1,5 +1,5 @@
 {
- "at": 1798181747,
+ "at": 1798181760,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798181265,
    "start": 1798181296,
    "slut": 1798181409,
-   "kod": 0
-  },
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798181318,
-   "start": 1798181348,
-   "slut": 1798181371,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok",
    "vad": "render",
    "koad": 1798181745,
-   "start": 1798181745
+   "start": 1798181745,
+   "slut": 1798181760,
+   "kod": 0
   }
  ]
 }
