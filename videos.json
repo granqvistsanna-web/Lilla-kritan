@@ -23826,6 +23826,169 @@
   "rendered": "2026-12-25 04:55 (Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
   "status": "pagar",
-  "name": "093 Dobranoc, farmo (polska)"
+  "name": "093 Dobranoc, farmo (polska)",
+  "manus": [
+   [
+    "02-solen-gar-ner-pa-garden",
+    "Titta, solen går ner på bondgården.",
+    "[warm] Zobacz, słoneczko zachodzi nad farmą."
+   ],
+   [
+    "03-nu-ska-alla-sova",
+    "Nu ska alla på gården sova.",
+    "[warm] Teraz wszyscy idą spać."
+   ],
+   [
+    "04-kritan-hjalper",
+    "Kritan hjälper till att säga god natt.",
+    "[warm] Kredka pomoże nam powiedzieć dobranoc."
+   ],
+   [
+    "05-hor-du-brum",
+    "Hör du? Brum, brum …",
+    "[curious] Słyszysz? Brum, brum."
+   ],
+   [
+    "06-traktorn-kor-hem",
+    "Där är traktorn. Traktorn kör hem.",
+    "[warm] To traktor. Traktor wraca do domu."
+   ],
+   [
+    "07-motorn-tyst",
+    "Traktorn stannar. Nu är motorn tyst.",
+    "[warm] Traktor się zatrzymał. Silnik już ucichł."
+   ],
+   [
+    "08-kritan-slacker",
+    "Kritan släcker lampan. Klick.",
+    "[warm] Kredka gasi lampkę."
+   ],
+   [
+    "09-god-natt-traktorn",
+    "God natt, traktorn.",
+    "[warm] Dobranoc, traktorku."
+   ],
+   [
+    "10-hej-kon",
+    "Där är kon. Hej, kon.",
+    "[warm] A tu jest krówka. Cześć, krówko."
+   ],
+   [
+    "11-kon-gaspar",
+    "Oj, vad kon gäspar. Kon är trött.",
+    "[warm] Och, jak krówka ziewa! Chce jej się spać."
+   ],
+   [
+    "12-kon-lagger-sig",
+    "Kon lägger sig i halmen.",
+    "[warm] Krówka kładzie się na słomie."
+   ],
+   [
+    "13-god-natt-kon",
+    "God natt, kon. Sov gott.",
+    "[warm] Dobranoc, krówko. Słodkich snów."
+   ],
+   [
+    "14-hej-grisen",
+    "Och där är grisen. Hej, grisen.",
+    "[warm] A tu jest świnka. Cześć, świnko."
+   ],
+   [
+    "15-grisen-boll",
+    "Grisen rullar ihop sig i höet. Som en liten boll.",
+    "[playful] Świnka zwija się w kłębuszek. Jak mała piłeczka."
+   ],
+   [
+    "16-god-natt-grisen",
+    "God natt, grisen. Sov gott.",
+    "[warm] Dobranoc, świnko. Słodkich snów."
+   ],
+   [
+    "17-hej-lammet",
+    "Och där är lammet. Hej, lammet.",
+    "[warm] A tu jest baranek. Cześć, baranku."
+   ],
+   [
+    "18-lammet-gaspar",
+    "Lammet gäspar. Ett litet gäsp.",
+    "[warm] Baranek też ziewa. Tak cichutko."
+   ],
+   [
+    "19-bredvid-kon",
+    "Lammet vill sova bredvid kon. Så mysigt.",
+    "[warm] Baranek chce spać przy krówce. Jak miło."
+   ],
+   [
+    "20-god-natt-lammet",
+    "God natt, lammet. Sov gott.",
+    "[warm] Dobranoc, baranku. Słodkich snów."
+   ],
+   [
+    "41-hej-honan",
+    "Och där är hönan. Hej, hönan.",
+    "[warm] A tu jest kurka. Cześć, kurko."
+   ],
+   [
+    "42-kycklingarna",
+    "Och där är kycklingarna. Pip, pip!",
+    "[happy] A tu są kurczaczki. Pi, pi, pi!"
+   ],
+   [
+    "43-under-vingen",
+    "Kycklingarna kryper in under hönans vinge. Så varmt.",
+    "[warm] Kurczaczki chowają się mamie pod skrzydełko. Jak cieplutko."
+   ],
+   [
+    "44-god-natt-honan",
+    "God natt, hönan. God natt, kycklingarna.",
+    "[warm] Dobranoc, kurko. Dobranoc, kurczaczki."
+   ],
+   [
+    "21-bara-ladan",
+    "Nu är det bara ladan kvar.",
+    "[warm] Została już tylko stodoła."
+   ],
+   [
+    "23-god-natt-ladan",
+    "God natt, ladan.",
+    "[warm] Dobranoc, stodoło."
+   ],
+   [
+    "24-stjarnorna-lyser",
+    "Titta, stjärnorna lyser.",
+    "[warm] Zobacz, gwiazdki świecą."
+   ],
+   [
+    "25-atta-stjarnor",
+    "En, två, tre, fyra, fem, sex, sju, åtta. Åtta stjärnor!",
+    "[warm] Jedna, dwie, trzy, cztery, pięć, sześć, siedem, osiem. Osiem gwiazdek!"
+   ],
+   [
+    "26-var-och-en",
+    "En stjärna för var och en som sover.",
+    "[warm] Jedna gwiazdka dla każdego, kto śpi."
+   ],
+   [
+    "27-alla-sover",
+    "Nu sover alla på gården.",
+    "[warm] Cała farma już śpi."
+   ],
+   [
+    "28-manen-lyser",
+    "Och månen lyser hela natten.",
+    "[warm] A księżyc świeci całą noc."
+   ],
+   [
+    "29-god-natt-garden",
+    "God natt, gården.",
+    "[warm] Dobranoc, farmo."
+   ],
+   [
+    "30-sov-gott",
+    "Sov gott.",
+    "[warm] Słodkich snów."
+   ]
+  ],
+  "manusAt": "2026-12-25 04:55"
  }
 }
