@@ -1,14 +1,6 @@
 {
- "at": 1798158138,
+ "at": 1798158152,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "kort bit",
-   "koad": 1798156331,
-   "start": 1798157068,
-   "slut": 1798157121,
-   "kod": 0
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798157789,
-   "start": 1798158136
+   "start": 1798158136,
+   "slut": 1798158152,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
