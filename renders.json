@@ -1,14 +1,6 @@
 {
- "at": 1798208912,
+ "at": 1798209084,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
-   "vad": "render",
-   "koad": 1798206178,
-   "start": 1798206720,
-   "slut": 1798206926,
-   "kod": 0
-  },
   {
    "text": "skarv.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798207513,
-   "start": 1798208911
+   "start": 1798208911,
+   "slut": 1798209083,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
