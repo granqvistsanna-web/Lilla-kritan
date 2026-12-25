@@ -1,5 +1,5 @@
 {
- "at": 1798171295,
+ "at": 1798171302,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
-   "koad": 1798171031
+   "koad": 1798171031,
+   "start": 1798171302
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
