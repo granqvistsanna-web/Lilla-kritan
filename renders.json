@@ -1,5 +1,5 @@
 {
- "at": 1798206199,
+ "at": 1798206204,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798204925
+   "koad": 1798204925,
+   "start": 1798206204
   },
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
