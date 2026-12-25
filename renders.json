@@ -1,14 +1,6 @@
 {
- "at": 1798188520,
+ "at": 1798188523,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798188295,
-   "start": 1798188310,
-   "slut": 1798188312,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
    "koad": 1798188509,
-   "start": 1798188510
+   "start": 1798188510,
+   "slut": 1798188523,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
