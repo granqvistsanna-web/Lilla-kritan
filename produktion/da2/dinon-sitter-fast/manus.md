@@ -37,7 +37,7 @@ Rosa dinon springer efter trollsländan, tittar inte på marken och ramlar ner i
 | 1:08 | Lilla dinon böjer ner huvudet, rosa dinon sträcker sig upp. Nosarna möts. Båda fnissar till | **"Nos mot nos!"** |
 | 1:14 | De sträcker sig allt de kan. Det går inte | **"Längre når de inte."** |
 | 1:18 | Närbild: rosa dinon sjunker ihop, huvudet hänger, blanka ögon. Ingen gråt. Lilla dinon hänger också med huvudet | **"Åh. Nu blir rosa dinon ledsen."** |
-| 1:28 | Lilla dinon får en idé, går ut ur bild och kommer tillbaka med en grön frukt i munnen. Hon slänger ner den och rosa dinon fångar den i munnen (Sanna 23/12) | **"En frukt! Lilla dinon delar med sig."** |
+| 1:28 | Lilla dinon får en idé, går ut ur bild och kommer tillbaka med röda druvor i munnen. Hon slänger ner dem och rosa dinon fångar dem i munnen (Sanna 23/12 och 25/12) | **"En frukt! Lilla dinon delar med sig."** |
 | 1:36 | Rosa dinon tuggar, saft, glada ögon. Sedan tittar hon upp mot kanten igen | **"Mums! Mätt och glad … men kvar i gropen."** |
 
 Frukten gör två saker: den tröstar, och den visar att lilla dinon kan få ner saker i gropen. Det är därför stockarna sedan går att förstå.

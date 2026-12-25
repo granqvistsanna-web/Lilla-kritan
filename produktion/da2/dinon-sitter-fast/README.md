@@ -27,10 +27,16 @@ Sanna 25/12, efter stillbilderna `stills/puts/fore-efter.jpg`: *"Build into the 
 - **Platsen är Jättarnas stig** i den långa dalen (`../platser/dal.js`, laddas av `index.html`). Dalens meter 74,5 ligger 4 m till höger om gropens mitt (`&dalz=`), så att den mörka slänten med palmerna står bakom gropen och sandstigen öppnar sig mot himlen bakom lilla dinon, där kritan ritar. `&utandal` ger den bara ängen.
 - **De tre andra spårgroparna göms** i dalen (de skulle hamna inne i slänterna), liksom dalens platta spår på ängen. Stigens målade spår visar vägen. **Därför tänds inte de andra spåren längre i översikten**, bara linjen runt gropen ritas.
 - **Skugga i gropen** (`&grop=0` stänger av): 28 genomskinliga skikt i gropens form, tätast under kanten mot solen, och en varm ljusfläck på botten. Rosa dinons egen kropp skuggas inte.
-- **Jätten** (`&jatten=0` ger den gamla): 1,6 gånger större, ritas före horisontbandet så att hon går bakom kullarna, blekare av diset, benen klippta vid 3 m (`&jklipp=`), och hon går genom stigens öppning (`&jz=`, `&jy=`, `&jf=`).
+- **Jätten** (`&jatten=0` ger den gamla): 1,6 gånger större, ritas före horisontbandet så att hon går bakom kullarna, blekare av diset, benen klippta vid 3 m (`&jklipp=`), och hon går tvärs över stigens öppning från höger, 7 m/s, med huvudet fritt från palmerna (Sanna 25/12: "Make her walk across"; `&jz=`, `&jy=`, `&jf=`).
 - **Rättat på köpet:** den gula linjen runt fotspåret syntes aldrig sedan reaktionsslaget 24/12 (villkoret i `runtPa` jämförde med fel scenstart).
 - **Inte gjort:** titeln ligger över klippan i de första sekunderna (introt ska ändå bytas mot Flygturen), jättens öga ritas ovanpå palmbladen när huvudet går bakom dem, och `rorelsekoll.mjs` är inte körd om.
 - Stillbilder ur filmen: `node puts-stills.mjs "<fråga>" namn t,t,t` → `stills/puts/`. Förra förhandsvisningen: `dinon-sitter-fast-snabb-forra.mp4`.
+
+## Sannas noter 25/12: röda druvor och höjd mun
+
+- **1:29 "make fruit like red grapes":** frukten är Dinoland 1:s röda druvor utan omfärgning, även i kastet, munnen och saften. I närbilden 1:34 finns ingen saft längre: röda droppar i det rosa ansiktet såg ut som skrapsår.
+- Filmen före bytet: `dinon-sitter-fast-snabb-fore-druvor.mp4`.
+- **1:35 "raise mouth":** hela munnen sitter högre när rosa dinon syns framifrån, i alla bilder (`LYFT` i `index.html`, 0,28 av munnens bredd, `&lyft=0` ger den gamla). Från sidan och när hon är ledsen är den som förut.
 
 ## Kommandon
 
@@ -38,7 +44,7 @@ Sanna 25/12, efter stillbilderna `stills/puts/fore-efter.jpg`: *"Build into the 
 bash produktion/da2/dinon-sitter-fast/rendera-snabb.sh
 ```
 
-**Efter Sannas 13 punkter 23/12** (allt i `film.js`): låg kamera på hoppen, hela fallet syns, jord att skaka av sig, rosa dinon hakar fast framtassarna i kanten och har oroliga bryn, lilla dinon är 16 % mindre (`LS`) och går, grön frukt hämtas utanför bild, stockar med bark och årsringar som kritan ritar i samma form (`stockLinjer`), den bakre dinons ansikte döljs av den främre kroppen (`bara`), jättedinon är täckande och har ansikte.
+**Efter Sannas 13 punkter 23/12** (allt i `film.js`): låg kamera på hoppen, hela fallet syns, jord att skaka av sig, rosa dinon hakar fast framtassarna i kanten och har oroliga bryn, lilla dinon är 16 % mindre (`LS`) och går, frukten hämtas utanför bild (röda druvor sedan 25/12), stockar med bark och årsringar som kritan ritar i samma form (`stockLinjer`), den bakre dinons ansikte döljs av den främre kroppen (`bara`), jättedinon är täckande och har ansikte.
 
 **Efter genomgången 24/12** (allt i `film.js`, längd 3:53):
 - **Rättat:** nosarna möts i *"Nos mot nos igen"* (`NOS_G`), trollsländan sitter på nosen, hela fotspåret syns i översikten (`OVER`), lilla dinon är i bild när rosa dinon kommer upp och när hon puttar, båda ögonen syns i närbilderna (`vand` 40–44), och väntan innan lilla dinon kommer och innan frukten är kortare.
