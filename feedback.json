@@ -28166,9 +28166,10 @@
   "sec": 4,
   "tags": [],
   "note": "polish toothpaste",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204210867,
-  "render": "2026-12-25 14:05"
+  "render": "2026-12-25 14:05",
+  "fixedAt": 1798207462495
  },
  "820ii91faimy30d44f": {
   "ep": "116",
