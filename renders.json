@@ -1,14 +1,6 @@
 {
- "at": 1798214602,
+ "at": 1798214628,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798212244,
-   "start": 1798212244,
-   "slut": 1798212358,
-   "kod": 1
-  },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798214600,
-   "start": 1798214601
+   "start": 1798214601,
+   "slut": 1798214628,
+   "kod": 0
   }
  ]
 }
