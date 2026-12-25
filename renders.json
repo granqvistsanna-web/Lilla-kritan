@@ -1,5 +1,5 @@
 {
- "at": 1798183549,
+ "at": 1798183550,
  "jobb": [
   {
    "text": "en.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/resa-mix/spel.sh",
    "vad": "render",
-   "koad": 1798183548
+   "koad": 1798183548,
+   "start": 1798183548
   }
  ]
 }
