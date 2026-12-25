@@ -1,14 +1,6 @@
 {
- "at": 1798158127,
+ "at": 1798158129,
  "jobb": [
-  {
-   "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798155124,
-   "start": 1798155921,
-   "slut": 1798157117,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798157705,
-   "start": 1798158126
+   "start": 1798158126,
+   "slut": 1798158129,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
