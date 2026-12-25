@@ -1,5 +1,5 @@
 {
- "at": 1798159683,
+ "at": 1798160064,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798158234,
    "start": 1798158611,
    "slut": 1798159268,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798158539,
-   "start": 1798158795,
-   "slut": 1798158804,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798158962,
-   "start": 1798159278
+   "start": 1798159278,
+   "slut": 1798160064,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
