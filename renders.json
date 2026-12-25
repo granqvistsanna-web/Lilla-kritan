@@ -1,14 +1,6 @@
 {
- "at": 1798217315,
+ "at": 1798217318,
  "jobb": [
-  {
-   "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798214576,
-   "start": 1798214576,
-   "slut": 1798214600,
-   "kod": 0
-  },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798217297,
-   "start": 1798217297
+   "start": 1798217297,
+   "slut": 1798217318,
+   "kod": 0
   },
   {
    "text": "strip.mjs",
