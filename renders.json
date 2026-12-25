@@ -1,5 +1,5 @@
 {
- "at": 1798177592,
+ "at": 1798177626,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -7,14 +7,6 @@
    "koad": 1798173445,
    "start": 1798173505,
    "slut": 1798174645,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798173677,
-   "start": 1798173692,
-   "slut": 1798173732,
    "kod": 0
   },
   {
@@ -131,12 +123,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/lamm-prov",
    "vad": "render",
    "koad": 1798177180,
-   "start": 1798177556
-  },
-  {
-   "text": "avsnitt/089-baten-guppar/scener/havet",
-   "vad": "render",
-   "koad": 1798177194
+   "start": 1798177556,
+   "slut": 1798177626,
+   "kod": 0
   },
   {
    "text": "en.sh",
