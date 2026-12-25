@@ -1,5 +1,5 @@
 {
- "at": 1798221089,
+ "at": 1798221106,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -7,14 +7,6 @@
    "koad": 1798220196,
    "start": 1798220196,
    "slut": 1798220265,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/ryckkoll.mjs",
-   "vad": "render",
-   "koad": 1798220230,
-   "start": 1798220230,
-   "slut": 1798220249,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/intro/lager.mjs",
    "vad": "render",
    "koad": 1798221086,
-   "start": 1798221086
+   "start": 1798221086,
+   "slut": 1798221105,
+   "kod": 0
   }
  ]
 }
