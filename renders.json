@@ -1,5 +1,5 @@
 {
- "at": 1798160672,
+ "at": 1798160673,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798158234,
    "start": 1798158611,
    "slut": 1798159268,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798158922,
-   "start": 1798159208,
-   "slut": 1798159265,
    "kod": 0
   },
   {
@@ -131,12 +123,15 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken",
    "vad": "sätter ihop",
    "koad": 1798160401,
-   "start": 1798160672
+   "start": 1798160672,
+   "slut": 1798160672,
+   "kod": 254
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
-   "koad": 1798160446
+   "koad": 1798160446,
+   "start": 1798160672
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -152,6 +147,11 @@
    "text": "produktion/da2/",
    "vad": "render",
    "koad": 1798160667
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/de/rost.txt",
+   "vad": "render",
+   "koad": 1798160673
   }
  ]
 }
