@@ -24069,5 +24069,13 @@
   "status": "schemalagd",
   "name": "Resa med bussen (mix)",
   "approved": 1798186214001
+ },
+ "abc-i-l-pussel": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/abc-i-l-pussel-1225-0942.mp4",
+  "duration": 113.4,
+  "rendered": "2026-12-25 09:42 (utan Malins nya repliker (de står som text), rösten kommer 28 december)",
+  "file": "produktion/youtube/pussel/pussel-abc-i-l-hd-rust.mp4",
+  "status": "granska",
+  "name": "ABC Mix 3, I–L: tre pussel (jordgloben, krokodilen, lejonet)"
  }
 }
