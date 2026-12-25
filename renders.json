@@ -1,14 +1,6 @@
 {
- "at": 1798206570,
+ "at": 1798206584,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9/bygg.sh",
-   "vad": "render",
-   "koad": 1798204375,
-   "start": 1798204857,
-   "slut": 1798205612,
-   "kod": 0
-  },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798205892,
-   "start": 1798206569
+   "start": 1798206569,
+   "slut": 1798206583,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
