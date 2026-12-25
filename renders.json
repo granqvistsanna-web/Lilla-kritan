@@ -1,5 +1,5 @@
 {
- "at": 1798242350,
+ "at": 1798242353,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
    "vad": "render",
-   "koad": 1798242231
+   "koad": 1798242231,
+   "start": 1798242353
   },
   {
    "text": "produktion/da2/god-natt-dinon",
