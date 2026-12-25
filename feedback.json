@@ -28086,9 +28086,10 @@
   "sec": 143,
   "tags": [],
   "note": "improve water animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798099891645,
-  "render": "2026-12-24 02:36 (Grov hel film efter två putsomgångar, byggd natten 24/12 utan frågor. Förhandsvisning 960×540, 30 bilder/s. Dammen fylls i tre steg av kritans moln, som pustar upp sig och blir roligare för varje gång. Lilla dinon åker på rosa dinons rygg. Molnen, jorden, tankebubblan och plasket är bilder ur ElevenLabs. Lyssna först på 'Moln nummer tre' (ca 1:40) och på introts första två sekunder. Inte sedd i rörelse av någon, granskad på bildremsor, mätningar och whisper.)"
+  "render": "2026-12-24 02:36 (Grov hel film efter två putsomgångar, byggd natten 24/12 utan frågor. Förhandsvisning 960×540, 30 bilder/s. Dammen fylls i tre steg av kritans moln, som pustar upp sig och blir roligare för varje gång. Lilla dinon åker på rosa dinons rygg. Molnen, jorden, tankebubblan och plasket är bilder ur ElevenLabs. Lyssna först på 'Moln nummer tre' (ca 1:40) och på introts första två sekunder. Inte sedd i rörelse av någon, granskad på bildremsor, mätningar och whisper.)",
+  "fixedAt": 1798210502838
  },
  "079i5dl4y0my308ym6": {
   "ep": "dinoland-5",
@@ -28096,9 +28097,10 @@
   "sec": 86,
   "tags": [],
   "note": "remove counting stickers from this clip",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204026174,
-  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)"
+  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)",
+  "fixedAt": 1798210502838
  },
  "6gul1e6tzkmy309l0z": {
   "ep": "dinoland-5",
@@ -28106,9 +28108,10 @@
   "sec": 112,
   "tags": [],
   "note": "improve splashes",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204055219,
-  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)"
+  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)",
+  "fixedAt": 1798210502838
  },
  "w4afjsv4hymy30a3px": {
   "ep": "dinoland-5",
@@ -28116,9 +28119,10 @@
   "sec": 177,
   "tags": [],
   "note": "better transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204079445,
-  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)"
+  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)",
+  "fixedAt": 1798210502838
  },
  "8no1onzmbomy30ajgt": {
   "ep": "dinoland-5",
@@ -28126,9 +28130,10 @@
   "sec": 206,
   "tags": [],
   "note": "remove trollsländan from this video",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204099853,
-  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)"
+  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)",
+  "fixedAt": 1798210502838
  },
  "02r1mpfcstmy30b1hs": {
   "ep": "dinoland-5",
@@ -28136,9 +28141,10 @@
   "sec": 203,
   "tags": [],
   "note": "improve transition to them going up from bath or sitting by the water",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204123216,
-  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)"
+  "render": "2026-12-24 16:19 (Ny omgång: dammen har fått målade växter och krittuvor längs kanten, och nästan alla bilder är omkomponerade med himmel och kullar som i Dinoland 1.)",
+  "fixedAt": 1798210502838
  },
  "4uo5ip58dbmy30gmty": {
   "ep": "dinoland-5-dal",
@@ -28146,9 +28152,10 @@
   "sec": 23,
   "tags": [],
   "note": "edge of road blink a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204384150,
-  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)"
+  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)",
+  "fixedAt": 1798210502838
  },
  "0mg4sj1r8jmy30hp2u": {
   "ep": "dinoland-5-dal",
@@ -28156,9 +28163,10 @@
   "sec": 42,
   "tags": [],
   "note": "maybe need set up here like rosa ser något glimra på bladet",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204433718,
-  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)"
+  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)",
+  "fixedAt": 1798210502838
  },
  "7iwh66mpllmy30cx4j": {
   "ep": "116",
