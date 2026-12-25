@@ -22099,7 +22099,7 @@
   "duration": 205.5,
   "rendered": "2026-12-24 16:39 (Titeln är ett förslag. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-pl.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "103 Co robią zwierzątka? (polska)",
   "manus": [
    [
@@ -22393,7 +22393,8 @@
     "[warm] Pa, pa! Do zobaczenia!"
    ]
   ],
-  "manusAt": "2026-12-24 16:39"
+  "manusAt": "2026-12-24 16:39",
+  "approved": 1798169995297
  },
  "099-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-pl-1224-1639.mp4",
