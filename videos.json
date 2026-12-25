@@ -21237,8 +21237,9 @@
   "duration": 264.7,
   "rendered": "2026-12-24 06:30 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/057-katten-tvattar-handerna/film/avsnitt-057-pl.mp4",
-  "status": "pagar",
-  "name": "057 Katten tvättar händerna (polska)"
+  "status": "klar",
+  "name": "057 Katten tvättar händerna (polska)",
+  "approved": 1798170342720
  },
  "023-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/023-pl-1224-0637.mp4",
