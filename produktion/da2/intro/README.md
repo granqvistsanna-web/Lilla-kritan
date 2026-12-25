@@ -55,4 +55,23 @@ node rendera.mjs <film.mp4> --har-intro --flyg flyg/variant-b.mp4 -o ut.mp4
 - **Flow eller riggen:** Flow vinner för dinon på marken, för steg, skugga och kamera hör ihop i samma bild. Flygdinon läggs på med riggen, för där bestämmer vi exakt när hon kommer och att hon håller sig ovanför titeln.
 - **`flyg/flygtur-veo-stig.mp4`** (Veo 3.1 Lite, 10 krediter, startbild `flyg/start-stig.jpg`): bara bild 73–105 används, långsamt. Före dem har Flow hittat på suddigt gräs, efter dem åker kameran genom palmen. Lutningen upp mot himlen görs i `varianter.py`, med marken som eget lager.
 
+## Variant G: F med mer liv (25/12, väntar på Sanna)
+
+Sanna 24/12 om introt: *"could be more with … slight movement in trees and glittering in water and also the trollslända"*. Den springande dinon tog hon inte med. Komposition, titel, flygödlans bana, längd och ljud är som i F, vars filer ligger kvar.
+
+| Nytt | När | Hur (`liv.py`) |
+|---|---|---|
+| Vind i palmerna, vassen och gräset på grottan | 0–3,6 s | mjuk förskjutning av växternas områden i Flow-klippet, högst ca 7 px i topparna. Kameran följs i klippet, rötterna står still, rosa dinon är undantagen (`rosa()`) |
+| Glitter i dammen | 0–2,3 s | korta kritstreck och små fyruddiga blänk som följer med vattnet. Vart och ett tänds och släcks en gång på 1,0–1,4 s |
+| Trollsländan | 0–2,9 s | modulen ur `../trollslanda/`: svävar till vänster i himlen, flyger i en båge över fruktpalmen, svävar ovanför dammen och drar ut till höger innan titeln kommer. Banan står i `lager.js`. Inget eget ljud |
+| Flygödlans ansikte ur Dinoland 7 | 1,9–6 s | `ogonSkala: 0.72`, `mun({ le: 0.33, fran: 0.25 })` i `lager.js` (`flyg-g`). Jämförelse F, G och Dinoland 7: `ansikte-f-g-dinoland7.jpg` |
+
+```bash
+bash verktyg/rendera-plats.sh node produktion/da2/intro/lager.mjs g      # lager/flyg-g och lager/troll (20 s)
+bash verktyg/rendera-plats.sh uv run produktion/da2/intro/varianter.py flow flygdino liv -o produktion/da2/intro/flyg/flygturen-g.mp4      # 20 s
+bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs <film.mp4> --har-intro --avsnitt "Avsnitt 2" --flyg produktion/da2/intro/flyg/flygturen-g.mp4 -o ut.mp4
+```
+
+`dinoland-intro-g.mp4` är G på avsnitt 1 (15 s), `dinoland-intro-f-och-g.mp4` är F och sedan G (från 0:07,5), den som ligger på feedbacksidan. **När G är godkänd:** byt standardklippet i `rendera.mjs` (`flyg/flygturen.mp4`) till `flyg/flygturen-g.mp4`; då får `../hel.py --intro` och `../dinon-sitter-fast/intro-och-kort.sh` det också.
+
 `taggarna.html`, `dino.mjs` och `dino/` är förslag 1 (Taggarna), påbörjat och lagt åt sidan samma dag.

@@ -2,12 +2,13 @@
 # dependencies = ["opencv-python-headless", "numpy"]
 # ///
 """Varianter av flygklippet: dinor i dalen och i himlen, och mjukare rörelse. Skriver ett färdigt klipp (1920 × 1080, 30 bilder/s, 6,4 s) som rendera.mjs tar med --flyg.
-   uv run varianter.py [dino] [flygdino] [mjuk | stig | flow] -o flyg/variant-b.mp4 [--rutor mapp]     (bilderna av dinorna: node lager.mjs)
+   uv run varianter.py [dino] [flygdino] [mjuk | stig | flow] [liv] -o flyg/variant-b.mp4 [--rutor mapp]     (bilderna av dinorna: node lager.mjs)
    dino      rosa dinon går uppför kullen mot fruktpalmen. Marken följs i klippet, så att fötterna står still på den
    flygdino  flygdinon flyger över skogen och ovanför titeln
    mjuk      jämna steg (flödesinterpolerade bilder), rörelse från första bilden och ett mjukt stopp i himlen. Utan mjuk: exakt de bilder som rendera.mjs visar i dag
    stig      ett annat klipp (flyg/flygtur-veo-stig.mp4): flygturen följer stigen fram mot fruktpalmen. Bara klippets rena sekund (bild 73–105) används, långsamt; lutningen upp mot himlen görs här, med marken som eget lager
-   flow      ett klipp gjort i Google Flow med rosa dinon i startbilden (flyg/flygtur-veo-rosa.mp4): hon går mot fruktpalmen och kameran lyfter mot himlen, allt i klippet"""
+   flow      ett klipp gjort i Google Flow med rosa dinon i startbilden (flyg/flygtur-veo-rosa.mp4): hon går mot fruktpalmen och kameran lyfter mot himlen, allt i klippet
+   liv       variant G, ihop med flow flygdino: vind i växterna, glitter i dammen, trollsländan och flygödlans ansikte ur Dinoland 7 (liv.py; bilderna: node lager.mjs g)"""
 import subprocess, sys, json, os
 from concurrent.futures import ThreadPoolExecutor
 import cv2, numpy as np
@@ -16,8 +17,10 @@ HAR = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]
 def flagga(n, d=None):
     if n not in A: return d
     i = A.index(n); v = A[i + 1]; del A[i:i + 2]; return v
-UT, RUTOR = flagga('-o'), flagga('--rutor'); DINO, FLYG, MJUK, STIG, FLOW = (x in A for x in ('dino', 'flygdino', 'mjuk', 'stig', 'flow')); KLIPP = f'{HAR}/flyg/flygtur-veo{"-stig" if STIG else "-rosa" if FLOW else ""}.mp4'
+UT, RUTOR = flagga('-o'), flagga('--rutor'); DINO, FLYG, MJUK, STIG, FLOW, LIV = (x in A for x in ('dino', 'flygdino', 'mjuk', 'stig', 'flow', 'liv')); KLIPP = f'{HAR}/flyg/flygtur-veo{"-stig" if STIG else "-rosa" if FLOW else ""}.mp4'
 if (STIG or FLOW) and DINO: sys.exit('rosa dinons väg är mätt i det första klippet, inte i stig och flow (där går hon redan)')
+if LIV and not (FLOW and FLYG): sys.exit('liv är mätt i flow-klippet: uv run varianter.py flow flygdino liv')
+if LIV: import liv
 W, H, FPS, N = 1920, 1080, 30, 192
 kl = lambda x: min(1., max(0., x)); mjukk = lambda x: kl(x) ** 2 * (3 - 2 * kl(x))
 
@@ -92,9 +95,10 @@ def glatt(t, V):   # mjuk kurva genom punkterna
     n = int(.7 / (f[1] - f[0])) | 1; w = np.hanning(n + 2)[1:-1]; v = np.convolve(np.pad(v, n // 2, mode='reflect', reflect_type='odd'), w / w.sum(), 'valid'); return float(np.interp(t, f, v))
 def flygdino(b, k):
     t = k / FPS; x, y, s = (glatt(t, V) for V in (F_X, F_Y, F_S)); s /= D['flyg']['pxm']; ax, ay = D['flyg']['ankare']
-    return b if x < -200 else lagg(b, 'flyg', k, np.array([[s, 0, x - s * ax], [0, s, y - s * ay]]))
+    return b if x < -200 else lagg(b, 'flyg-g' if LIV else 'flyg', k, np.array([[s, 0, x - s * ax], [0, s, y - s * ay]]))
 
 SPAR = spara() if DINO else None
+LSPAR = liv.spara(K[66:184]) if LIV else None
 if STIG:   # himlen: klippets egen (utan marken) går över i det första klippets sluthimmel, som skarven i index.html är gjord för
     las = lambda f: cv2.imread(f'{HAR}/flyg/{f}').astype(np.float32); H0 = K[73].astype(np.float32).copy(); H1 = las('slut-himmel.jpg')
     rad = np.median(H0[:, 1000:1500], axis=1); rad[430:] = rad[425:430].mean(0); t0 = las('start-stig.jpg'); fri = 330; tex = t0[:fri] - cv2.GaussianBlur(t0[:fri], (0, 0), 25); H0 = np.repeat(cv2.GaussianBlur(rad[:, None], (1, 61), 0).reshape(H, 1, 3), W, 1)   # radernas ton, utan träd och kullar
@@ -121,6 +125,7 @@ def gor(k):
     if FLOW and k >= 90: b = tvatta(bild(KT[k]), k)
     if DINO and k / FPS < UT_DINO:
         i = min(KT[k], len(SPAR) - 1.001); j = int(i); b = rosa(b, k, SPAR[j] * (1 - i + j) + SPAR[j + 1] * (i - j))
+    if LIV and k <= 117: b = liv.trollslanda(liv.glitter(liv.vind(b, k, LSPAR), k, LSPAR), k, D, lagg)
     if FLYG: b = flygdino(b, k)
     return np.clip(b + .5, 0, 255).astype(np.uint8)
 if RUTOR:   # var femte bildruta som jpg, för granskning
