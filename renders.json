@@ -1,5 +1,5 @@
 {
- "at": 1798172211,
+ "at": 1798172254,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1798169202,
    "start": 1798169488,
    "slut": 1798170903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
-   "vad": "render",
-   "koad": 1798169938,
-   "start": 1798170284,
-   "slut": 1798170307,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798172060,
-   "start": 1798172211
+   "start": 1798172211,
+   "slut": 1798172253,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
