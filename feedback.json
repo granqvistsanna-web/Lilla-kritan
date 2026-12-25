@@ -28020,9 +28020,10 @@
   "sec": 19,
   "tags": [],
   "note": "improve transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798199928096,
-  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)"
+  "render": "2026-12-25 08:21 (ombyggd: älgen hämtar sakerna, utan röst)",
+  "fixedAt": 1798202782089
  },
  "4lfvc5foarmy2xugcb": {
   "ep": "ABC-b4",
