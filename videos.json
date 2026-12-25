@@ -23556,7 +23556,7 @@
   "duration": 212.7,
   "rendered": "2026-12-25 01:59 (Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "093 Gute Nacht, Bauernhof (tyska)",
   "manus": [
    [
@@ -23720,6 +23720,7 @@
     "[warm] Schlaf schön."
    ]
   ],
-  "manusAt": "2026-12-25 02:00"
+  "manusAt": "2026-12-25 02:00",
+  "approved": 1798160419162
  }
 }
