@@ -1,5 +1,5 @@
 {
- "at": 1798169202,
+ "at": 1798169204,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
@@ -146,6 +146,11 @@
    "text": "skarv.sh",
    "vad": "render",
    "koad": 1798169014
+  },
+  {
+   "text": "avsnitt/083-taget-gar/scener/spar",
+   "vad": "render",
+   "koad": 1798169202
   }
  ]
 }
