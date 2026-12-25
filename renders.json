@@ -1,5 +1,5 @@
 {
- "at": 1798157852,
+ "at": 1798157863,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
-   "koad": 1798157186
+   "koad": 1798157186,
+   "start": 1798157862
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
