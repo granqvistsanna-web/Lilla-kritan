@@ -1,5 +1,5 @@
 {
- "at": 1798156815,
+ "at": 1798156826,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
    "vad": "render",
-   "koad": 1798156134
+   "koad": 1798156134,
+   "start": 1798156826
   },
   {
    "text": "slysz.sh",
