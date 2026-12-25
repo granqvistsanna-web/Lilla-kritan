@@ -1,5 +1,5 @@
 {
- "at": 1798165105,
+ "at": 1798165120,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
-   "koad": 1798164773
+   "koad": 1798164773,
+   "start": 1798165119
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken",
