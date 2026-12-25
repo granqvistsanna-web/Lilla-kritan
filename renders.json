@@ -1,14 +1,6 @@
 {
- "at": 1798217343,
+ "at": 1798217349,
  "jobb": [
-  {
-   "text": "klunga.py",
-   "vad": "render",
-   "koad": 1798214641,
-   "start": 1798214641,
-   "slut": 1798214666,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798217334,
-   "start": 1798217334
+   "start": 1798217334,
+   "slut": 1798217348,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
