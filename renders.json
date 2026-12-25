@@ -1,5 +1,5 @@
 {
- "at": 1798160401,
+ "at": 1798160402,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -146,6 +146,11 @@
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
    "vad": "render",
    "koad": 1798160400
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken",
+   "vad": "sätter ihop",
+   "koad": 1798160401
   }
  ]
 }
