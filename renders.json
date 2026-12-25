@@ -1,5 +1,5 @@
 {
- "at": 1798165527,
+ "at": 1798165567,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798163388,
    "start": 1798163524,
    "slut": 1798164422,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
-   "vad": "render",
-   "koad": 1798163568,
-   "start": 1798164244,
-   "slut": 1798164271,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798164843,
-   "start": 1798165490
+   "start": 1798165490,
+   "slut": 1798165566,
+   "kod": 0
   },
   {
    "text": "produktion/da2/god-natt-dinon",
