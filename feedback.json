@@ -28252,9 +28252,10 @@
   "sec": 44,
   "tags": [],
   "note": "make fruits red",
-  "fixed": false,
+  "fixed": true,
   "at": 1798099937143,
-  "render": "2026-12-24 02:24 (Grov hel film efter två putsomgångar, byggd natten 24/12 utan frågor. Förhandsvisning 960×540, 30 bilder/s. Nytt: rosa dinon sitter på gungan, stenarna är bilder ur ElevenLabs med tre egna former, gungan studsar och dammar, alla vänder sig mot barnet i hej då. Inte sedd i rörelse av någon, granskad på bildremsor, mätningar och whisper.)"
+  "render": "2026-12-24 02:24 (Grov hel film efter två putsomgångar, byggd natten 24/12 utan frågor. Förhandsvisning 960×540, 30 bilder/s. Nytt: rosa dinon sitter på gungan, stenarna är bilder ur ElevenLabs med tre egna former, gungan studsar och dammar, alla vänder sig mot barnet i hej då. Inte sedd i rörelse av någon, granskad på bildremsor, mätningar och whisper.)",
+  "fixedAt": 1798219161784
  },
  "pwk421zrr7my1aamb0": {
   "ep": "dinoland-4",
@@ -28262,9 +28263,10 @@
   "sec": 116,
   "tags": [],
   "note": "i dont like the placed assets bushes, they look just placed",
-  "fixed": false,
+  "fixed": true,
   "at": 1798099967340,
-  "render": "2026-12-24 02:24 (Grov hel film efter två putsomgångar, byggd natten 24/12 utan frågor. Förhandsvisning 960×540, 30 bilder/s. Nytt: rosa dinon sitter på gungan, stenarna är bilder ur ElevenLabs med tre egna former, gungan studsar och dammar, alla vänder sig mot barnet i hej då. Inte sedd i rörelse av någon, granskad på bildremsor, mätningar och whisper.)"
+  "render": "2026-12-24 02:24 (Grov hel film efter två putsomgångar, byggd natten 24/12 utan frågor. Förhandsvisning 960×540, 30 bilder/s. Nytt: rosa dinon sitter på gungan, stenarna är bilder ur ElevenLabs med tre egna former, gungan studsar och dammar, alla vänder sig mot barnet i hej då. Inte sedd i rörelse av någon, granskad på bildremsor, mätningar och whisper.)",
+  "fixedAt": 1798219161784
  },
  "n0tnjbzh7bmy1atowk": {
   "ep": "MIX-gissa-ljudet-v2",
@@ -28433,9 +28435,10 @@
   "sec": 30,
   "tags": [],
   "note": "create new red fruit graphics, maybe more like a grape klase en klase vinduvor eller en melon",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201257766,
-  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)"
+  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)",
+  "fixedAt": 1798219161784
  },
  "w3zpg0z9jhmy2ym9t4": {
   "ep": "dinoland-4-dal",
@@ -28443,9 +28446,10 @@
   "sec": 93,
   "tags": [],
   "note": "can we add subtle rustle of bg elements such as wave in wind",
-  "fixed": false,
+  "fixed": true,
   "at": 1798201287976,
-  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)"
+  "render": "2026-12-25 07:46 (Dinolands nya prenumerera-kort i slutet, resten är som förut)",
+  "fixedAt": 1798219161784
  },
  "ub8hq45qewmy312mid": {
   "ep": "ABC-b4",
