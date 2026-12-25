@@ -1,5 +1,5 @@
 {
- "at": 1798158157,
+ "at": 1798158164,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -130,7 +130,8 @@
   {
    "text": "ljud-om.sh",
    "vad": "render",
-   "koad": 1798157968
+   "koad": 1798157968,
+   "start": 1798158164
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
