@@ -1,5 +1,5 @@
 {
- "at": 1798183151,
+ "at": 1798183200,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798182347,
    "start": 1798182393,
    "slut": 1798182543,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798182437,
-   "start": 1798182512,
-   "slut": 1798182532,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
    "vad": "kort bit",
    "koad": 1798183149,
-   "start": 1798183149
+   "start": 1798183149,
+   "slut": 1798183200,
+   "kod": 0
   }
  ]
 }
