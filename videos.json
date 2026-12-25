@@ -24374,5 +24374,13 @@
   "status": "klar",
   "name": "067 Grodan och badbollen i boken (polska)",
   "approved": 1798233164242
+ },
+ "JP-short-076-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-1-staende-1225-2250.mp4",
+  "duration": 35.0,
+  "rendered": "2026-12-25 22:50 (helskärm 1080×1920 ur boken, utan suddig ruta)",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/01-tre-kattungar-staende.mp4",
+  "status": "granska",
+  "name": "Short 076-1 stående: Tre kattungar (2 jan)"
  }
 }
