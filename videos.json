@@ -19326,21 +19326,16 @@
  },
  "MIX-gissa-ljudet-v2": {
   "duration": 594.6,
-  "rendered": "2026-12-24 01:54 (Alla tolv djurens ögon, nos och mun är genomgångna, bilden före/efter ligger på kortet. Före = filmen från 23/12 13:15.\nNytt sedan i natt: 4:04 hunden har fått en näsborre, 4:31 grodan har fått en mun.\n0:31 Kon: näsborre.\n1:03 Grisen: två näsborrar i trynet.\n1:32 Fåret: näsborre, två ögon.\n2:05 Hästen: näsborre, munnen ligger inne i mulen.\n2:33 Hönan: liten näsborre på näbben.\n3:03 Ankan: liten näsborre på näbben.\n3:34 Katten: nos, två ögon, munnen högre upp.\n4:04 Hunden: näsborre, munnen inne i nosen.\n4:31 Grodan: näsborre, mun.\n5:01 Musen: två ögon, mun.\n5:33 Biet: munnen flyttad in från kanten.\n6:02 Ugglan: inget fel.\nFordon, ljud och längd är som förut.)",
+  "rendered": "2026-12-25 18:26",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
   "status": "granska",
   "name": "Gissa ljudet v2: djur och fordon",
   "stills": [
    {
     "label": "Alla tolv djuren, före och efter",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0153-1.png"
-   },
-   {
-    "label": "Förslag, inte i filmen: två ögon på kon, hästen, hönan och ankan",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0153-2.png"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-gissa-ljudet-v2-1225-1826-1.png"
    }
-  ],
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-v2-1224-0153.mp4"
+  ]
  },
  "MIX-gissa-ljudet-hemma": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-hemma-1224-0125.mp4",
