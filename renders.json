@@ -1,14 +1,6 @@
 {
- "at": 1798201927,
+ "at": 1798201952,
  "jobb": [
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798200446,
-   "start": 1798200701,
-   "slut": 1798201224,
-   "kod": 1
-  },
   {
    "text": "produktion/youtube/sang-intro-v2/fframes/film/puts/intro-turkos-puts-utan-svep.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798201782,
-   "start": 1798201797
+   "start": 1798201797,
+   "slut": 1798201952,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
