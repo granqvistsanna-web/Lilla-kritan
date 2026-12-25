@@ -1,5 +1,5 @@
 {
- "at": 1798161534,
+ "at": 1798161559,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798159268,
    "start": 1798159645,
    "slut": 1798160667,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/film",
-   "vad": "render",
-   "koad": 1798159483,
-   "start": 1798160099,
-   "slut": 1798160357,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798161005,
-   "start": 1798161501
+   "start": 1798161501,
+   "slut": 1798161559,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
