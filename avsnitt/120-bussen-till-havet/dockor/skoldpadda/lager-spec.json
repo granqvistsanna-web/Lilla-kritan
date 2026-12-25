@@ -1,0 +1,189 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "fena-bort": [
+   0.21739130434782608,
+   0.7084627329192547
+  ],
+  "bakfena-bort": [
+   0.5246376811594203,
+   0.7763975155279503
+  ],
+  "svans": [
+   0.8478260869565216,
+   0.795807453416149
+  ],
+  "huvud": [
+   0.21739130434782608,
+   0.24262422360248448
+  ],
+  "skal": [
+   0.6884057971014492,
+   0.34937888198757766
+  ]
+ },
+ "delar": {
+  "fena-bort": {
+   "bit": "fena-bort",
+   "hojd": 235.5,
+   "fast": [
+    0.2669,
+    0.0711
+   ],
+   "plats": [
+    368.0,
+    544.0
+   ],
+   "vrid": -14,
+   "mork": 0.8
+  },
+  "bakfena-bort": {
+   "bit": "bakfena-bort",
+   "hojd": 125.1,
+   "fast": [
+    0.1546,
+    0.1223
+   ],
+   "plats": [
+    712.0,
+    587.2
+   ],
+   "vrid": -8,
+   "mork": 0.8
+  },
+  "svans": {
+   "bit": "svans",
+   "hojd": 47.6,
+   "fast": [
+    0.0003,
+    0.5602
+   ],
+   "plats": [
+    832.0,
+    532.8
+   ],
+   "vrid": 24
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 261.3,
+   "fast": [
+    0.9494,
+    0.8118
+   ],
+   "plats": [
+    424.0,
+    483.2
+   ]
+  },
+  "skal": {
+   "bit": "skal",
+   "hojd": 390.8,
+   "fast": [
+    0.5005,
+    0.5029
+   ],
+   "plats": [
+    624.0,
+    443.2
+   ]
+  },
+  "fena": {
+   "bit": "fena-bort",
+   "hojd": 278.0,
+   "fast": [
+    0.2996,
+    0.0711
+   ],
+   "plats": [
+    448.0,
+    555.2
+   ],
+   "vrid": 8
+  },
+  "bakfena": {
+   "bit": "bakfena-bort",
+   "hojd": 148.6,
+   "fast": [
+    0.1546,
+    0.1223
+   ],
+   "plats": [
+    784.0,
+    568.0
+   ],
+   "vrid": 4
+  }
+ },
+ "lager": [
+  "fena-bort",
+  "bakfena-bort",
+  "svans",
+  "huvud",
+  "skal",
+  "fena",
+  "bakfena"
+ ],
+ "sjalvkant": {
+  "huvud": [
+   "skal"
+  ],
+  "skal": [
+   "huvud",
+   "svans",
+   "fena-bort",
+   "bakfena-bort"
+  ],
+  "fena": [
+   "skal",
+   "fena-bort"
+  ],
+  "bakfena": [
+   "skal",
+   "bakfena-bort"
+  ],
+  "svans": [
+   "skal"
+  ],
+  "fena-bort": [
+   "skal"
+  ],
+  "bakfena-bort": [
+   "skal"
+  ]
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.27,
+   0.37,
+   0.05
+  ],
+  "kind": [
+   0.31,
+   0.63,
+   0.07
+  ],
+  "mun": [
+   0.14,
+   0.7,
+   0.13
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 8,
+   "fena": -28,
+   "fena-bort": -24,
+   "bakfena": -10
+  },
+  {
+   "huvud": -5,
+   "fena": 22,
+   "fena-bort": 18,
+   "bakfena": 12,
+   "bl": 0
+  }
+ ]
+}

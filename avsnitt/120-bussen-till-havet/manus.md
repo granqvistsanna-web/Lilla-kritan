@@ -9,9 +9,9 @@ Sanna valde havet 2026-12-25 ur [planen för nästa resor](../../format/kritans-
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-25 (*"Godkänn manuset"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager och djur | ⏳ allt som hör till havet görs nytt (Sanna 2026-12-25: *"create new assets and dont rely on the earlier ones"*), även fiskarna, snäckan och vågen | [`bildlista.md`](bildlista.md) |
+| 2 · Lager och djur | ⏳ allt som hör till havet görs nytt (Sanna 2026-12-25: *"create new assets and dont rely on the earlier ones"*), även fiskarna, snäckan och vågen. Djuren ✅: dockorna och rörelserna godkända 2026-12-25. Havet: ny riktning görs i en egen session | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | [`bildlista.md`](bildlista.md) |
-| 4 · Röst | inte inspelad, 63 repliker, fem tagningar | `rost-*.txt` |
+| 4 · Röst | ⏳ spelas in 2026-12-28 (Sanna: *"28 kör vi på det"*), sist bland de godkända i [inspelningskön](../../produktion/youtube/inspelning-2026-12-28/alla.py) (`alla.py kor 120`). 2026-12-25 ElevenLabs hade 0 krediter kvar (kvoten 622 707). Behovet är ca 900 krediter. 63 repliker, fem tagningar till `produktion/ljud-original/roster/bussen-till-havet/`, sedan `dela-tagning.py` till `assets/ljud/roster/bussen-till-havet/` | `rost-*.txt` |
 | 5 · Ljud | inte börjat, två nya ljud | listan under **Ljud** |
 | 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
 

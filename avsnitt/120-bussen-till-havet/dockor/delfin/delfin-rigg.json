@@ -1,0 +1,76 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0
+ ],
+ "lager": [
+  "fena-bort",
+  "stjart",
+  "kropp",
+  "fena"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "kropp",
+ "delar": {
+  "fena-bort": {
+   "fil": "cut/delfin-fena-bort.png",
+   "vridpunkt": [
+    325.1,
+    592.9
+   ]
+  },
+  "stjart": {
+   "fil": "cut/delfin-stjart.png",
+   "vridpunkt": [
+    755.4,
+    537.6
+   ]
+  },
+  "kropp": {
+   "fil": "cut/delfin-kropp.png",
+   "vridpunkt": [
+    403.2,
+    462.3
+   ]
+  },
+  "fena": {
+   "fil": "cut/delfin-fena.png",
+   "vridpunkt": [
+    421.7,
+    558.9
+   ]
+  }
+ },
+ "oga": [
+  [
+   157,
+   505,
+   18
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   194,
+   550,
+   23
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  82,
+  559,
+  60
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

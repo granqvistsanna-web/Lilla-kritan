@@ -52,6 +52,8 @@ for n, l, m, s in (('106', 'en', 'avsnitt/106-bussen-till-isen', 'bussen-till-is
 for n, l, s in (('091', 'pl', 'hunden-bygger-en-lekplats'), ('078', 'de', 'raven-och-paraplyet-i-boken'), ('078', 'pl', 'raven-och-paraplyet-i-boken'), ('098', 'de', 'traktorn-drar-loss-vagnen-i-boken'),
                 ('058', 'de', 'pandan-leker-ute'), ('092', 'en', 'kritan-overraskar-med-farger'), ('092', 'de', 'kritan-overraskar-med-farger'), ('092', 'pl', 'kritan-overraskar-med-farger'), ('098', 'pl', 'traktorn-drar-loss-vagnen-i-boken')):
     tag(f'{n}-{l}', l, bok(n, l), f'{s}-{l}/{dict(pl="julia", en="shanny", de="mama")[l]}-tagning-1.mp3', f'{s}-{l}')
+# 120 Bussen till havet, Sanna 25/12: "Ja, spela in", sedan "28 kör vi på det"; en tagning per del
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'120 havet {k}/5', 'sv', f'avsnitt/120-bussen-till-havet/rost-{f}.txt', f'bussen-till-havet/tagning-{k}.mp3', 'bussen-till-havet')
 # Väntar på Sannas ja till tecknen (manusen är godkända)
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'111 skogen {k}/5', 'sv', f'{SKOG}/rost-{f}.txt', f'bussen-till-skogen/tagning-{k}.mp3', 'bussen-till-skogen', ja=False)
 tag('112 Vad gör kaninen', 'sv', 'avsnitt/112-vad-gor-kaninen/rost.txt', 'vad-gor-kaninen/tagning-1.mp3', 'vad-gor-kaninen', ja=False)

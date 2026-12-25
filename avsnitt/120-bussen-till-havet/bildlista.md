@@ -6,25 +6,51 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
-| 1 | Bakgrund | ljust turkost vatten, låga sanddyner, solstrimmor | **ny**, prompt nedan | ☐ |
+| 1 | Bakgrund | ljust turkost vatten, låga sanddyner, solstrimmor | **ny**, prompt nedan | ✅ vald 2026-12-25 |
 | 2 | Kod | solstrimmor som rör sig, ljusnät på sanden, små bubblor, sandmoln vid hjulen | **ny** i fframes | ☐ |
 | 3 | Kod | glas i bussens fönster utifrån, en svag ljus ton över nallen | **ny** i `utsidan/`. Tonas bort före glidet in | ☐ |
 | 4 | Kod | bubblor bakom träramen i fönsterbilden | **ny** i `stopp/`, i lagret utanför rutan | ☐ |
-| 5 | Lager | stor rosa korall, hög och bred orange korall, rund gul, solfjäder i lila | **ny**, prompt nedan | ☐ |
-| 6 | Lager | sjögräs: tre lösa strån och ett litet knippe | **ny**, prompt nedan | ☐ |
-| 7 | Lager | rund sten (krabban), stor låg sten (bläckfisken) | **ny**, samma ark som 6 | ☐ |
-| 8 | Intro | ikonen vågen till planeten (`HAVET` i koden finns) | **ny**, prompt nedan. Ersätter introts gamla våg | ☐ |
-| 9 | Djur | **krabban**, framifrån | **ny**, prompt nedan | ☐ |
-| 10 | Djur | **sköldpaddan** i profil | **ny**, prompt nedan | ☐ |
-| 11 | Djur | **bläckfisken**, framifrån | **ny**, prompt nedan | ☐ |
-| 12 | Djur | **delfinen** i profil, vänd åt vänster | **ny**, prompt nedan | ☐ |
-| 13 | Djur | två små fiskar, en gul och en blå, vända åt vänster | **ny**, prompt nedan. Öga och mun i kod | ☐ |
-| 14 | Fikapausen | snäckan | **ny**, prompt nedan. Sedan kontur (`verktyg/kontur.py`) | ☐ |
+| 5 | Lager | stor rosa korall, hög och bred orange korall, rund gul, solfjäder i lila | **ny**, prompt nedan | ✅ vald 2026-12-25 |
+| 6 | Lager | sjögräs: tre lösa strån och ett litet knippe | **ny**, prompt nedan | ✅ vald 2026-12-25 |
+| 7 | Lager | rund sten (krabban), stor låg sten (bläckfisken) | **ny**, samma ark som 6 | ✅ vald 2026-12-25 |
+| 8 | Intro | ikonen vågen till planeten (`HAVET` i koden finns) | **ny**, prompt nedan. Ersätter introts gamla våg | ✅ vald 2026-12-25 |
+| 9 | Djur | **krabban**, framifrån | **ny**, prompt nedan | ✅ vald 2026-12-25 |
+| 10 | Djur | **sköldpaddan** i profil | **ny**, prompt nedan | ✅ vald 2026-12-25 |
+| 11 | Djur | **bläckfisken**, framifrån | **ny**, prompt nedan | ✅ vald 2026-12-25 |
+| 12 | Djur | **delfinen** i profil, vänd åt vänster | **ny**, prompt nedan | ✅ vald 2026-12-25 |
+| 13 | Djur | två små fiskar, en gul och en blå, vända åt vänster | **ny**, prompt nedan. Öga och mun i kod | ✅ vald 2026-12-25 |
+| 14 | Fikapausen | snäckan | **ny**, prompt nedan. Sedan kontur (`verktyg/kontur.py`) | ✅ vald 2026-12-25 |
 | 15 | Fikapausen | sjögräset | knippet i nr 6. Kontur | ☐ |
 | 16 | Fikapausen | korallen | den stora rosa i nr 5, så att barnet känner igen den i slutet. Kontur | ☐ |
 | 17 | Nallen | klappar, sträcker på halsen, vinkar, dricker, fnissar, gungar | seriens klipp: `klappar`, `stracker`, `arm`, `kakao`, `fnissar`, `gungar`. Inget nytt Flow-klipp | ☑ |
 | 18 | Nallen | letar med blicken, lutar örat mot snäckan | blicken och lutningen i kod, på `andas`. Prova i närbilden | ☐ |
 | 19 | Miniatyr | delfinen stor, nallen i bussfönstret | ny, när delfinen är godkänd | ☐ |
+
+**Gjort 2026-12-25 (0 krediter):** [`djur-prov.jpg`](djur-prov.jpg) (djuren, A och B), [`lager-prov.jpg`](lager-prov.jpg) (vattnet, lagren och sakerna, A och B) och [`havet-prov.jpg`](havet-prov.jpg) (allt i samma bild, byggt av `prov.py` med grova urklipp och provögon). Originalen ligger i `original/` och `lager/original/`.
+
+**Valt av Sanna 2026-12-25** (*"Ta dina förslag"*): **A** för djuren, korallerna, sjögräset, snäckan och vågen, **B** för vattnet (låga dyner i kanterna, så att skarven inte syns) och fiskarna (sidfenan utan vit kant). Till dockarken:
+
+- Krabban har tre ben på varje sida i båda varianterna. Den ska ha fyra, benen är lika och görs på arket.
+- Sköldpaddan A har en liten målad mun som ska bort.
+- Bläckfisken A har huvudet som egen bit, och alla åtta armar syns. I B sitter armarna ihop med huvudet.
+- Delfinen gjordes om en gång. Omgång 1 (`delfin-omgang-1-*.jpeg`) såg ut som en val. Stjärtfenan sitter ihop med kroppen och ska vara en egen bit.
+
+**Lagren** är klippta med `lager/klipp.py` till `lager/*.png` och `lager/havet.jpg`. Originalen är 1376 px breda. Behövs mer skärpa i närbilderna hämtas samma bilder i 2K ur Flow.
+
+**Bussen under vattnet (stillbild, `buss-prov.py`):** [`buss-prov.jpg`](buss-prov.jpg). Bussen är lyft ur filmen från savannen och nallen ur filmen från isen. Bussen står på sanden, havet syns genom rutorna och glaset är en svag ljus ton. Rörliga bubblor, ljusnät och sandmoln görs i filmen.
+
+**Svagare vita linjer** (Sanna 2026-12-25: *"make white lines less noticeable"*): djurens och fiskarnas vita kant 2,4 px i bild (förut ca 6) och lite genomskinlig, ingen vit kant mellan kroppsdelarna, och solstrimmorna i vattnet på 35 % (`STRIMMOR` i `lager/klipp.py`). Gäller även dockorna. Nallens kant är seriens och är orörd.
+
+**Dockorna ✅ godkända av Sanna 2026-12-25** (*"Godkänn dockorna"*)**:** [`dockor-prov.jpg`](dockor-prov.jpg), tre ställningar av varje. `python3 dockor/bygg.py [djur]` klipper Flows dockark (variant 1 av varje, 0 krediter, promptar som börjar "Character parts sheet for the same cartoon … puppet", referensen är den valda förlagan) och skriver `dockor/<djur>/cut/` och `<djur>-rigg.json`.
+
+- Krabban: 15 delar, fyra ben per sida (Flows fyra ben används två gånger var), klon och fingret för sig. Klon nyper när `finger-v`/`finger-h` vrids.
+- Sköldpaddan: 7 delar, den målade munnen borttagen, svansen ur variant 2.
+- Bläckfisken: 9 delar, åtta armar. Vinkar med `arm-h1` åt minus (plus går in bakom huvudet), högst 20 grader.
+- Delfinen: 4 delar, kroppens bakkant tonad över stjärtfenan och ingen skugga mellan delarna (den syntes som ett band). Stjärtfenan högst 9 grader upp och 11 ner.
+
+Rörelseprov ✅ godkänt av Sanna 2026-12-25 (*"Godkänn rörelserna"*): `riggtest.mp4` (25 s, `riggtest.py`): krabban nyper och går i sidled, sköldpaddan simmar och sträcker på halsen, bläckfisken vinkar, delfinen simmar förbi. Klon och fingret följer armen (`kopplad`).
+
+Kvar: kopian till `assets/rekvisita/` och `stopp/media/` när de är godkända.
 
 **Storlekar (förslag, provas i kontaktark):** delfinen är störst, ca 640 px bred i fönstret. Sköldpaddan ca 480 bred, bläckfisken ca 440 bred med armarna, krabban ca 320 bred och fiskarna ca 90. På gruppbilden är krabban tydligt liten.
 
@@ -56,6 +82,12 @@ Use the reference only for the drawing style, the thin white sticker rims and th
 
 ```prompt
 Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book dolphin, seen exactly from the side, facing left, swimming calmly in a level, almost straight pose, with the snout at the left and the tail at the right. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One plump, smooth body in clear medium blue with a cream white belly, a big rounded forehead and a short rounded snout, getting narrower towards the tail. One soft, low, rounded back fin leaning backwards, not pointed. One rounded near side flipper is a separate sticker on top of the body; the far flipper is a little darker and behind the body. The tail fluke is a separate sticker at the narrow back end: wide and soft, with two large rounded lobes that are both clearly visible. The face is blank: no eyes, no mouth line, no smile, no cheeks, no blowhole. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. No water, no splash, no bubbles. Plain light yellow background, nothing else in the picture.
+```
+
+Delfinen omgång 2 (den som visas), med `original/delfin-omgang-1-a.jpeg` som enda referens:
+
+```prompt
+Redraw the dolphin in the reference so that it clearly reads as a dolphin and not as a whale. Keep the drawing style, the clear medium blue, the cream white belly, the soft wax crayon texture, the plain light yellow background and the separate stickers with thin white sticker rims. Keep it exactly from the side, facing left, swimming level. Change the proportions: a slimmer, longer, smoothly streamlined body, about three times as long as it is tall, thickest just behind the head and narrowing gently to a slim tail stem; a smaller rounded forehead; and a clearly visible, longer, soft rounded beak-like snout, about one sixth of the body length, with a clear dip between forehead and snout. One soft curved back fin in the middle of the back, leaning backwards, with a rounded tip. One rounded near side flipper as a separate sticker on top of the body, the far flipper a little darker and behind the body. The tail fluke is a separate sticker with two wide soft rounded lobes, both clearly visible. Still cute, soft, rounded and friendly for a toddler. The face is blank: no eyes, no mouth line, no smile, no cheeks, no blowhole. Flat colors, thin slightly darker crayon outline, very little shading. Nothing else in the picture.
 ```
 
 **Kolla i förlagorna före dockarken:** bläckfisken har exakt åtta armar och alla går att klippa ut hela, krabban har fyra ben på varje sida, delfinen är vänd åt vänster med rund ryggfena, och inget ansikte är målat.

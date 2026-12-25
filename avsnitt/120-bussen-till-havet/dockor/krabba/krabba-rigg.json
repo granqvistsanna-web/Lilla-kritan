@@ -1,0 +1,179 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-v1",
+  "ben-h1",
+  "ben-v2",
+  "ben-h2",
+  "ben-v3",
+  "ben-h3",
+  "ben-v4",
+  "ben-h4",
+  "finger-v",
+  "finger-h",
+  "arm-v",
+  "arm-h",
+  "kropp",
+  "klo-v",
+  "klo-h"
+ ],
+ "kopplad": {
+  "klo-v": "arm-v",
+  "klo-h": "arm-h",
+  "finger-v": "arm-v",
+  "finger-h": "arm-h"
+ },
+ "ansikte_pa": "kropp",
+ "delar": {
+  "finger-v": {
+   "fil": "cut/krabba-finger-v.png",
+   "vridpunkt": [
+    252.8,
+    392.0
+   ]
+  },
+  "arm-v": {
+   "fil": "cut/krabba-arm-v.png",
+   "vridpunkt": [
+    272.0,
+    547.2
+   ]
+  },
+  "klo-v": {
+   "fil": "cut/krabba-klo-v.png",
+   "vridpunkt": [
+    184.0,
+    440.0
+   ]
+  },
+  "ben-v1": {
+   "fil": "cut/krabba-ben-v1.png",
+   "vridpunkt": [
+    288.0,
+    595.2
+   ]
+  },
+  "ben-v2": {
+   "fil": "cut/krabba-ben-v2.png",
+   "vridpunkt": [
+    288.0,
+    648.0
+   ]
+  },
+  "ben-v3": {
+   "fil": "cut/krabba-ben-v3.png",
+   "vridpunkt": [
+    312.0,
+    688.0
+   ]
+  },
+  "ben-v4": {
+   "fil": "cut/krabba-ben-v4.png",
+   "vridpunkt": [
+    355.2,
+    723.2
+   ]
+  },
+  "finger-h": {
+   "fil": "cut/krabba-finger-h.png",
+   "vridpunkt": [
+    771.2,
+    392.0
+   ]
+  },
+  "arm-h": {
+   "fil": "cut/krabba-arm-h.png",
+   "vridpunkt": [
+    752.0,
+    547.2
+   ]
+  },
+  "klo-h": {
+   "fil": "cut/krabba-klo-h.png",
+   "vridpunkt": [
+    840.0,
+    440.0
+   ]
+  },
+  "ben-h1": {
+   "fil": "cut/krabba-ben-h1.png",
+   "vridpunkt": [
+    736.0,
+    595.2
+   ]
+  },
+  "ben-h2": {
+   "fil": "cut/krabba-ben-h2.png",
+   "vridpunkt": [
+    736.0,
+    648.0
+   ]
+  },
+  "ben-h3": {
+   "fil": "cut/krabba-ben-h3.png",
+   "vridpunkt": [
+    712.0,
+    688.0
+   ]
+  },
+  "ben-h4": {
+   "fil": "cut/krabba-ben-h4.png",
+   "vridpunkt": [
+    668.8,
+    723.2
+   ]
+  },
+  "kropp": {
+   "fil": "cut/krabba-kropp.png",
+   "vridpunkt": [
+    512.0,
+    787.2
+   ]
+  }
+ },
+ "oga": [
+  [
+   401,
+   262,
+   24
+  ],
+  [
+   624,
+   262,
+   24
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   368,
+   542,
+   31
+  ],
+  [
+   657,
+   542,
+   31
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  512,
+  501,
+  77
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 0
+ }
+}
