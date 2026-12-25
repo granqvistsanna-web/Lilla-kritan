@@ -1,14 +1,6 @@
 {
- "at": 1798220091,
+ "at": 1798220104,
  "jobb": [
-  {
-   "text": "produktion/fframes-bok/prov/figur",
-   "vad": "render",
-   "koad": 1798218812,
-   "start": 1798218827,
-   "slut": 1798219122,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798220089,
-   "start": 1798220089
+   "start": 1798220089,
+   "slut": 1798220104,
+   "kod": 0
   }
  ]
 }
