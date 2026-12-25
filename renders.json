@@ -1,5 +1,5 @@
 {
- "at": 1798240370,
+ "at": 1798240384,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
@@ -132,6 +132,11 @@
    "vad": "kort bit",
    "koad": 1798240324,
    "start": 1798240370
+  },
+  {
+   "text": "produktion/da2/intro/rendera.mjs",
+   "vad": "render",
+   "koad": 1798240384
   }
  ]
 }
