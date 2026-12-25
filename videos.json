@@ -24019,5 +24019,13 @@
   "file": "../../../../private/tmp/claude-501/s/700487329791/scratchpad/bok-figur.mp4",
   "status": "granska",
   "name": "Kritans bok och musik: figuren ritad snabbare, jämförelse"
+ },
+ "dinoland-outro": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-outro-1225-0730.mp4",
+  "duration": 6.7,
+  "rendered": "2026-12-25 07:30",
+  "file": "produktion/da2/outro/prenumerera-dinoland.mp4",
+  "status": "granska",
+  "name": "Dinoland: eget prenumerera-kort (förslag)"
  }
 }
