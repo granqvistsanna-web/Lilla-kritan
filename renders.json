@@ -1,5 +1,5 @@
 {
- "at": 1798220059,
+ "at": 1798220089,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur",
@@ -120,6 +120,11 @@
    "start": 1798220056,
    "slut": 1798220058,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon",
+   "vad": "förhandsvisning",
+   "koad": 1798220089
   }
  ]
 }
