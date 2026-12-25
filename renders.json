@@ -1,5 +1,5 @@
 {
- "at": 1798160383,
+ "at": 1798160399,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798158234,
    "start": 1798158611,
    "slut": 1798159268,
-   "kod": 0
-  },
-  {
-   "text": "hor.sh",
-   "vad": "render",
-   "koad": 1798158686,
-   "start": 1798158882,
-   "slut": 1798158962,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
    "vad": "förhandsvideo",
    "koad": 1798159496,
-   "start": 1798160382
+   "start": 1798160382,
+   "slut": 1798160399,
+   "kod": 0
   },
   {
    "text": "strip.mjs",
