@@ -1,14 +1,6 @@
 {
- "at": 1798217481,
+ "at": 1798217483,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "kort bit",
-   "koad": 1798217225,
-   "start": 1798217225,
-   "slut": 1798217238,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-sitter-fast",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "kort bit",
    "koad": 1798217465,
-   "start": 1798217465
+   "start": 1798217465,
+   "slut": 1798217483,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
