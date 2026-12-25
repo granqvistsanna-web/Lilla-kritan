@@ -1,13 +1,14 @@
 # Dinoland 3: Dinon gömmer sig
 
-Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manuset ligger i [manus.md](manus.md) (manus 2). Byggd natten 24/12 efter [bygge-3-6.md](../bygge-3-6.md).
+Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manuset ligger i [manus.md](manus.md) (manus 3). Byggd natten 24/12 efter [bygge-3-6.md](../bygge-3-6.md).
 
 | Fil | Vad |
 |---|---|
-| `dinon-gommer-sig-snabb.mp4` | förhandsvisningen (960 × 540) med röst, ljud, intro, kritring och prenumerera-kort |
+| `dinon-gommer-sig-omg7.mp4` | den senaste förhandsvisningen (omgång 7, i Skogsbrynet) |
+| `dinon-gommer-sig-snabb.mp4` | den första förhandsvisningen (960 × 540) med röst, ljud, intro, kritring och prenumerera-kort |
 | `film.js` | hela filmen: platsen, buskarna, gräset, gömposerna, scenerna, kritan och ljuden |
 | `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med `film.js`. Basen läses bara, den ändras aldrig |
-| `rost/`, `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna |
+| `rost/`, `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna. Id:n i `EJ` i `film.js` är inte inspelade: längden är uppskattad och raden visas som text. `rost-2026-12-28.txt` är bara de raderna |
 | `bilder/` | buskarna, löven och bladbakgrunden ur ElevenLabs, dungen och gräset ur Google Flow (frilagda), `original/` källbilderna, `jobb.json` prompterna, `frilagg.py` friläggningen, `kontur1–3.json` konturerna som kritan ritar |
 | `rendera-snabb.sh` | förhandsvisningen. `rendera-snabb.sh ljud` lägger bara nytt ljud på `bild.mp4` |
 | `strip.mjs` | bildremsor direkt ur scenen till `st/`: `node strip.mjs namn "a:b:steg,t,t" [kolumner] [bredd] [--js uttryck]` |
@@ -30,7 +31,7 @@ bash produktion/da2/dinon-gommer-sig/rendera-snabb.sh
 Kontrollerna körs från mappen:
 
 ```bash
-node rorelsekoll.mjs /tmp/koll && uv run --with numpy python ../stenar-till-frukten/glidkoll.py /tmp/koll-glid.json
+FRAGA='&dal' node rorelsekoll.mjs /tmp/koll && uv run --with numpy python ../stenar-till-frukten/glidkoll.py /tmp/koll-glid.json
 ```
 
 ```bash
@@ -229,6 +230,29 @@ Sannas rad på feedbacksidan: *"0:34 have pink hide behidn another tree"*, och i
 - **Ljudkollen:** 34 repliker och 49 läten utan krockar. **Ansiktskollen:** tom (två scener fick en extra blinkning).
 - **Filmen:** `dinon-gommer-sig-omg6.mp4` (960 × 540, 3:58 med kortet; `-omg6-bild.mp4` är bilden utan ljud för nästa fix). `qa-film.sh`: −15,1 LUFS, inget fryst, inget tyst, ingen boil, ingen röst tvärt vid klipp; svart bara vid toningen till kortet och i slutet. De ändrade delarna (0:14–0:39) sedda i 6 bilder per sekund. Whisper mot manus kördes inte, replikerna är samma tagningar som förut. Den förra filmen (`dinon-gommer-sig-dalen.mp4`) ligger kvar tills den nya är godkänd.
 - Inte gjort: sidbytena runt buske 1 (punkt 5 och 6 i omgång 5), de två lika utsnitten (27) och Flygturen som intro (kräver `--intro` på en 1080-rendering).
+
+## Omgång 7: Sannas tolv noter (25/12)
+
+Tiderna i vänster kolumn är i `omg6`, i höger i `dinon-gommer-sig-omg7.mp4` (4:31 med kortet, förut 3:58).
+
+| Not | Gjort |
+|---|---|
+| 0:12 svansen över trädet, zooma ut, lägre steg | Rosa dinon står framför och till höger om palmen, som är flyttad 0,6 m åt vänster (`ZP2`). Utsnitten är vidare 0:00–0:20 |
+| 0:21 går genom trädet | Hon skuttar bakom stammen, ett skutt per räkneord (0:20) |
+| 0:35 räkna och *Nu kommer jag!* | *Ett … Två … Tre!* i runda 1, 2 och 6 och *Nu kommer jag!* i alla sex |
+| 0:35 lägre steg | Alla steg −5 dB (`STEG` 0,55), landningarna −3 dB (0,7), i hela filmen |
+| 0:38 bättre upptäckt | Lilla dinon går förbi, rosa dinon kikar fram och fnissar, lilla dinon stelnar, vänder i ett skutt, nos mot nos, *Hittad!* (0:41) |
+| 0:55 lilla dinon ser sig om | Tre bilder: vid palmen, bakom palmen och en närbild (1:02–1:12) |
+| 1:02 hopp i läge mellan klipp | Alla klipp genomgångna. Rosa dinon reser sig ur gräset i bild (1:15) och står till vänster om buskarna i hela akt 2, och lilla dinon kommer alltid från vänster |
+| 1:28 tydligare lek | Samma ordning i varje runda: blunda, gömma, *Nu kommer jag!*, leta, hittad |
+| 2:20 räkneanimationen | Siffrorna, märkena, skenet och deras ljud är borttagna |
+| 2:48 trollsländan | Flyger förbi svansspetsen och ut ur bild (3:07). Ny replik |
+| 2:55 fram ur busken | En tagning: busken skakar, huvudet far fram med löv, lilla dinon hoppar till, två skutt ut och ett glädjeskutt (3:18) |
+| 3:51 hej då trollsländan | Ny replik, trollsländan dyker ned och dinorna tittar upp (4:19) |
+
+**Inte inspelat:** 17 korta rader (398 tecken), som står som text i bilden. De ligger i inspelningskön som `dinoland-3 nya rader` och väntar på Sannas ja. Den gamla `rost/b13-kittlar.m4a` är kvar men används inte.
+
+**Kontroller:** glidkollen flaggar bara landningar, sidsvaj i gången och dinor som är gömda. Ljudkollen: 33 inspelade repliker och 61 läten utan krockar (de nya raderna ingår inte). Ansiktskollen tom. `qa-film.sh`: −15,8 LUFS, svart bara vid toningen till kortet och i slutet, resten tomt. De ändrade rörelserna sedda i täta bilder. Filmen är inte uppspelad med ljud.
 
 ## Att putsa härnäst
 
