@@ -1,5 +1,5 @@
 {
- "at": 1798207475,
+ "at": 1798207479,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/ny",
@@ -7,14 +7,6 @@
    "koad": 1798205747,
    "start": 1798206500,
    "slut": 1798206601,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798205892,
-   "start": 1798206569,
-   "slut": 1798206583,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen/hagen.mp4",
    "vad": "render",
    "koad": 1798207316,
-   "start": 1798207467
+   "start": 1798207467,
+   "slut": 1798207479,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
