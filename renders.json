@@ -1,14 +1,6 @@
 {
- "at": 1798181410,
+ "at": 1798181411,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798180136,
-   "start": 1798180182,
-   "slut": 1798180699,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798181341,
-   "start": 1798181371
+   "start": 1798181371,
+   "slut": 1798181410,
+   "kod": 0
   },
   {
    "text": "en.sh",
