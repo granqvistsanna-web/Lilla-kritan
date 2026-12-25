@@ -16,7 +16,7 @@
 #  - Källorna: bygg-utkast-9.sh. Bygg: UT=mix-9-utkast-9.mp4 bash ../scenmix.sh mix-9 (mix-9.mp4 är den uppladdade).
 # UTKAST 10 (2026-12-25, Sanna: "update farm mix with 116 and remove the other borsta video"): 116 Borsta tänderna på bondgården sist, hel. 113 och 031 kort är ute.
 #  - Gissa blomman och Gissa ljudet: hönan ligger nu direkt efter varandra, där 113 låg.
-#  - 116 är förhandsvisningen (960×540). När den är slutrenderad: byt sökvägen i raden och bygg om.
+#  - UTKAST 11 (25/12): 116 slutrenderad i 1080p (film/116-scen.mp4, utan prenumerera-kortet), med putsad tandkräm och hästens mindre mun.
 KA=kallor
 # 16/12 (Sanna: "update with less yellow videos"): räven (069) och leopardens morotsbok (080) ut; 031 Borsta bondgården, 067 Grodan och badbollen och 015 Bä, bä, vita lamm in.
 # Leoparden tre gånger, utspridd. 077 är nu sista leopardboken och behåller "Och hej då, leoparden!". kallor/015 och 031: ur färdiga avsnitten utan intro, irisen sist fryst bort.
@@ -49,6 +49,6 @@ DELAR=(
   "gissa|$G/bondgarden/ko/ko-liggande-mix.mp4|a-f3a1bb-h||||Gissa teckningen: kon"
   "bok|$KA/068-utan-kritan|b-4fae4a|286.3|286.3|0.4|Musen och moroten i boken"
   "ljud|$KA/ljud-tandborste.mp4|a-f28d3c-h||||Gissa ljudet: tandborsten"
-  "sang|$A/116-borsta-tanderna-pa-bondgarden/film/116-forhandsvisning.mp4|a-2fb5a8|163.9|163.9|0.1|Borsta tänderna på bondgården"   # slutslaget klingar ut 163,8, irisen är stängd 163,3
+  "sang|$A/116-borsta-tanderna-pa-bondgarden/film/116-scen.mp4|a-2fb5a8|163.9|163.9|0.1|Borsta tänderna på bondgården"   # slutslaget klingar ut 163,8, irisen är stängd 163,3
   "kort|$R/produktion/youtube/prenumerera/prenumerera.mp4|||||Prenumerera"
 )

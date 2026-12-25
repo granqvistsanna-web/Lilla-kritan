@@ -556,6 +556,8 @@ fn handfatet<'a>(ctx: C<'_, 'a, '_>, x: f64, y: f64, z: f64, t: f64) -> S<'a> {
 /// djuret med fötterna på (x, MARK), med sin skugga på väggen och golvet
 fn djur<'a>(ctx: C<'_, 'a, '_>, i: usize, x: f64, z: f64, f: &Ansikte, p: &Pose, t: f64) -> S<'a> {
     let (s, vb, k) = (skala(i), v2::VB, pop(i, t));
+    // högt uppe på kanan sticker öronen upp ur figurens ruta: högre ruta där, annars kapas de rakt av
+    let vb = if p.lyft < -20. { (vb.0, vb.1 - 900., vb.2, vb.3 + 900.) } else { vb };
     let inne = v2::rita_med(DJUR[i].mapp, ctx, f, p, s * z * k, t, vb, &v2::Tillagg::default()).expect("figurens feature");
     let upp = -p.lyft * s;   // i luften: skuggan på golvet krymper lite
     // ut ur tuben: hela djuret växer från platsen där det sitter
@@ -569,8 +571,8 @@ const KRAM_BANA: [[f64; 2]; 7] = [[30., 4.], [76., -20.], [108., 18.], [158., 2.
 fn borste_los<'a>(ctx: C<'_, 'a, '_>, id: &str, h: [f64; 2], v: f64, ligger: bool, ute: f64, z: f64, t: f64) -> S<'a> {
     // tandkrämen på borsten: samma randiga sträng som kanan i en mjuk våg; toppen dras upp när tuben lyfter (ute 1–2)
     let rand = if ute > 0. { let bana = kubisk(&KRAM_BANA);
-        let topp = kl(0., 1., ute - 1.);
-        kram(&bana, 74., 146. * ute.min(1.) + 62. * topp, topp, false) } else { Svgr::empty() };
+        let topp = kl(0., 1., ute - 1.);   // den första klicken fyller glipan under mynningen direkt
+        kram(&bana, 74., 146. * (6. * ute).min(mix(0.22, 1., ute.min(1.))) + 62. * topp, topp, false) } else { Svgr::empty() };
     // bildens huvud (115, 95), greppet (700, 150): riggen ritar den spegelvänd, så även här när den inte ligger
     let vrid = if ligger { String::new() } else { format!(" rotate({:.2}) scale(-1 1)", v + 5.37) };
     svgr!(<g transform={format!("translate({:.2} {:.2}){vrid} translate({} {})", h[0], h[1], -115. * BORST_S, -95. * BORST_S)}>{

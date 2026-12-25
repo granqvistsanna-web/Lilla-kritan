@@ -1,6 +1,6 @@
 # Avsnitt 116 – Borsta tänderna på bondgården
 
-**Status:** att granska 2026-12-25: första förhandsvisningen ([film/116-forhandsvisning-hel.mp4](film/116-forhandsvisning-hel.mp4), kortet `116` på feedbacksidan) med Sannas tagning och prenumerera-kortet.
+**Status:** slutrenderad 2026-12-25 (Sanna: *"116 approved, final render it"*, efter rättning av tandkrämen och hästens mun): [film/116-borsta-tanderna-pa-bondgarden.mp4](film/116-borsta-tanderna-pa-bondgarden.mp4), 2:51,5, 1080p, −14,1 LUFS, med prenumerera-kortet. `film/116-scen.mp4` är samma film utan kortet och används i mixen. Sanna godkände slutfilmen med rättningarna 2026-12-25.
 
 113 Borsta tänderna i två minuter med bondgårdens djur (Sanna 2026-12-25: *"make this video with farm animals"*). Den ska ligga sist i Mix på bondgården. Samma badrum, bilder, form och klipp som 113, utan fönsterljus på väggen.
 
@@ -30,13 +30,16 @@ bash ../../../verktyg/rendera-plats.sh cargo run --release --features bondgard -
 - **Slutet** är eget, för mellanspelet efter "Var är tänderna?" är 18,5 s utan sång: en i taget tar bort tassarna (2:23–2:30), bubbelstudsen (2:30–2:34), sedan ett tittut till där alla tre visar tänderna på första "Där är dom!" (2:38) och gör ett litet hopp på det andra (`SIST` i `video.rs`). Alla vinkar på "Hej då!".
 - **Borstarmen** får inte rycka: `cargo test --release --features bondgard armen -- --nocapture` går igenom hela filmen ruta för ruta.
 - **Borsten i handen** är ny på hunden och hästen (posen `borstar`, `BORSTARM` axel 135, L 88), i `premium/uttryck.html` och i Rust. Utseendet är orört.
-- **Hästens långa rad** finns bara i filmen: munnen är drygt dubbelt så bred som i riggen och har åtta tänder per rad.
+- **Hästens långa rad** finns bara i filmen (Sanna 25/12: *"can horse mouth be smaller but more teeth seen back in mouth"*): munnen är bara lite bredare än i riggen, och raden går i en båge in i munnen med åtta tänder och en extra kindtand på var sida, mindre och mörkare längst bak (`tandBage`, `delar::tand_bage`).
+- **Tandkrämen** (Sanna 25/12: *"polish toothpaste shape"*) är en enda form som smalnar av till en uppvikt topp, ränderna löper ihop i spetsen (`kram()` i `video.rs`, samma i 113).
 - **Åsnans öron** ryms i ansiktsbilderna, så de är vidare än de andras (2,25 i stället för 2,8). I munbilderna är öronen kapade.
 - **De tre i rad** står glesare än i 113 (352 px i stället för 330), hundens öron låg annars över åsnans kind.
 - **Hunden vinkar lägre**, annars försvinner den korta armen bakom örat.
 
 ## Kvar
 
-1. Sannas genomtittning av förhandsvisningen.
-2. På Sannas ord: sist i Mix på bondgården (`produktion/youtube/mix/mix-9/`). Utkast 9 har 113 i mitten och 031 kort sist.
-3. Slutrendering, YouTube-texter och miniatyr.
+1. Slutfilmen är godkänd av Sanna 25/12.
+2. Miniatyren är klar: `thumbnail/miniatyr-strimma.png` (A, Flow-hjälten, vald av Sanna 25/12).
+3. YouTube-texterna är klara ([youtube.md](youtube.md), godkända av Sanna 25/12). Uppladdningen återstår. Titeln nämner djuren, för 031 heter redan "Borsta tänderna på bondgården" på YouTube.
+
+Sist i Mix på bondgården sedan utkast 10, slutrenderingen sedan utkast 11 (25/12).
