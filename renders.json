@@ -1,14 +1,6 @@
 {
- "at": 1798200412,
+ "at": 1798200446,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798188773,
-   "start": 1798188773,
-   "slut": 1798188774,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798200170,
-   "start": 1798200170
+   "start": 1798200170,
+   "slut": 1798200446,
+   "kod": 1
   },
   {
    "text": "produktion/fframes-bok/prov/figur/prov.sh",
