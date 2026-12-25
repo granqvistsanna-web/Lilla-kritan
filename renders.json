@@ -1,5 +1,5 @@
 {
- "at": 1798191181,
+ "at": 1798191196,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -120,6 +120,11 @@
    "start": 1798189386,
    "slut": 1798191180,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/mix-9/bygg.sh",
+   "vad": "render",
+   "koad": 1798191196
   }
  ]
 }
