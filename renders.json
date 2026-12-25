@@ -1,5 +1,5 @@
 {
- "at": 1798221106,
+ "at": 1798221128,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -120,6 +120,11 @@
    "start": 1798221086,
    "slut": 1798221105,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/intro/varianter.py",
+   "vad": "render",
+   "koad": 1798221128
   }
  ]
 }
