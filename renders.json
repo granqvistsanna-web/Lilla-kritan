@@ -1,5 +1,5 @@
 {
- "at": 1798168171,
+ "at": 1798168173,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798167766
+   "koad": 1798167766,
+   "start": 1798168172
   },
   {
    "text": "produktion/da2/dinon-vill-bada",
