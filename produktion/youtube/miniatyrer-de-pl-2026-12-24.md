@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 02.41 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 02.58 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -38,6 +38,7 @@ Längd och kapiteltider är uppmätta i den färdiga filmen.
 | 061-pl | 4:09 | oförändrad |
 | 028-de | 4:18 | oförändrad |
 | 029-de | 4:30 | renderad om |
+| 066-de | 5:14 | oförändrad |
 
 046 på tyska (och 046 på polska) renderas om i natt: doktorns nick flyttas till orden. Ljudet är detsamma, så tiderna gäller.
 
@@ -150,7 +151,7 @@ Filmen var inte klar, så längden i cirkeln är uppskattad. Ändra `tid` i `ver
 
 Bokmallen och Dinoland har ingen längd i bilden.
 
-**Kapiteltider:** de färdiga filmerna har tider uppmätta i filmens ljud (varje röstfil sökt i filmen). `099-de` och `103-de` är räknade ur filmens tidsdata, jämför med slutfilmen. Resten har platshållare, `[rad NN]`, tills filmen är klar: `058-de`, `062-pl`, `063-pl`, `066-de`, `067-pl`, `068-pl`, `078-de`, `078-pl`, `091-pl`, `092-de`, `092-pl`, `093-pl`, `098-de`, `098-pl`, `104-de`, `104-pl`, `106-de`, `106-pl`, `dinoland-1-de`, `dinoland-1-pl`.
+**Kapiteltider:** de färdiga filmerna har tider uppmätta i filmens ljud (varje röstfil sökt i filmen). `099-de` och `103-de` är räknade ur filmens tidsdata, jämför med slutfilmen. Resten har platshållare, `[rad NN]`, tills filmen är klar: `058-de`, `062-pl`, `063-pl`, `067-pl`, `068-pl`, `078-de`, `078-pl`, `091-pl`, `092-de`, `092-pl`, `093-pl`, `098-de`, `098-pl`, `104-de`, `104-pl`, `106-de`, `106-pl`, `dinoland-1-de`, `dinoland-1-pl`.
 
 ## Alla filmer
 
