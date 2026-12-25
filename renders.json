@@ -1,5 +1,5 @@
 {
- "at": 1798201224,
+ "at": 1798201226,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/mix-9-utkast-9.mp4",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1798201173,
    "start": 1798201173
+  },
+  {
+   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
+   "vad": "render",
+   "koad": 1798201224,
+   "start": 1798201224
   }
  ]
 }
