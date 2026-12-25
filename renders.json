@@ -1,14 +1,6 @@
 {
- "at": 1798160673,
+ "at": 1798160753,
  "jobb": [
-  {
-   "text": "produktion/da2/",
-   "vad": "render",
-   "koad": 1798158234,
-   "start": 1798158611,
-   "slut": 1798159268,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
@@ -117,7 +109,9 @@
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
    "vad": "render",
    "koad": 1798160400,
-   "start": 1798160521
+   "start": 1798160521,
+   "slut": 1798160753,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken",
