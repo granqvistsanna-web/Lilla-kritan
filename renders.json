@@ -1,5 +1,5 @@
 {
- "at": 1798168666,
+ "at": 1798168669,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
-   "koad": 1798168413
+   "koad": 1798168413,
+   "start": 1798168669
   },
   {
    "text": "produktion/da2/god-natt-dinon",
