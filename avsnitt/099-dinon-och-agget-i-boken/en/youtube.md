@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-099-en.mp4` (5:36). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png`, miniatyrtext: "Learn to Count / Help the Egg". Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *The Dino and the Egg* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En berättelse utan sång (Little Animal Stories): Shanny berättar och lila dinon, de små och mamman svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Ingen bok syns i bild, så texten nämner ingen bok. *Baby dinosaurs* är figurerna, aldrig tittarna. Titeln är den som står i filmens början (*The Dino and the Egg*). `manus.md` har ett tidigare förslag på engelsk titel: *Little Dinosaurs Hatch in the Book 🦕🥚 | Count to 5 | Little Animal Stories for Toddlers | Tiny Crayon TV*.
 

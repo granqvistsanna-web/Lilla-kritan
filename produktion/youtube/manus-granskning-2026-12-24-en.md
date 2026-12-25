@@ -6,7 +6,7 @@ Två manus för Shanny på Tiny Crayon TV. **106 har du sagt ja till** (24/12, *
 
 ## Namn (beslutat 25/12: kolumn 1)
 
-**Sanna 25/12:** *"raise the books cap to 20,700 and use the first title proposals"*. Kolumn 1 gäller. Kolumn 2 och 3 valdes bort.
+**Sanna 25/12:** *"raise the books cap to 20,700 and use the first title proposals"*. Kolumn 1 gäller. Titeln på 092 är bytt samma dag (*"Yes, change it"*): *Learn Colors with Crayon Surprises* var nästan ordagrant en känd videos titel. Kolumn 2 och 3 valdes bort.
 
 | | 1 (min rekommendation) | 2 | 3 |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Två manus för Shanny på Tiny Crayon TV. **106 har du sagt ja till** (24/12, *
 | 104 Savannen | **The Bus to the Savanna** | A Bus Ride to the Savanna | Who Lives on the Savanna? (vem bor på savannen?) |
 | 106 Nordpolen | **The Bus to the North Pole** | A Bus Ride to the North Pole | Who Lives at the North Pole? (vem bor på Nordpolen?) |
 | Dinoland 1 | **The Dino Wants Some Fruit** (dinon vill ha frukt) | Yummy Fruit for the Dino (god frukt till dinon) | The Pink Dino and the Fruit (rosa dinon och frukten) |
-| 092 Kritan överraskar med färger | **Learn Colors with Crayon Surprises** (lär dig färger med kritöverraskningar, titeln som redan står i avsnittets plan) | The Bunny's Color Picnic (kaninens färgpicknick) | What Color Will It Be? (vilken färg blir det?) |
+| 092 Kritan överraskar med färger | **Learn Colors with the Crayon** (lär dig färger med kritan) | The Bunny's Color Picnic (kaninens färgpicknick) | What Color Will It Be? (vilken färg blir det?) |
 
 - *North Pole* får många att tänka på jultomten. Filmen har ingen tomte, så djuren bör stå i titeln: *The Bus to the North Pole 🚌🐻‍❄️ | Arctic Animals for Toddlers | Tiny Crayon TV*.
 - *Dinoland* kan heta så på alla språk. Jag har inte kollat om namnet är upptaget.

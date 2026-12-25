@@ -90,7 +90,7 @@ Rättningen är att slå ihop två kapitel i varje text och klistra in den nya b
 | 104, engelsk titel | *The Bus to the Savanna* | Bussen till savannen | huvudförslaget i manusgranskningen |
 | 106, engelsk titel | *The Bus to the North Pole … Arctic Animals for Toddlers* | Bussen till Nordpolen, arktiska djur | djuren står med så att ingen väntar sig tomten |
 | Dinoland 1, engelsk titel | *The Dino Wants Some Fruit* | Dinon vill ha lite frukt | på bilden kortare: *The Dino Wants Fruit* |
-| 092, engelsk titel på YouTube | *Learn Colors with the Crayon* | Lär dig färgerna med kritan | **introt säger *Learn Colors with Crayon Surprises*,** nästan ordagrant en känd videos titel. Jag föreslår att introts titel också byts före inspelningen |
+| 092, engelsk titel på YouTube | *Learn Colors with the Crayon* | Lär dig färgerna med kritan | **introt bytt till samma titel 25/12** (Sanna: *"Yes, change it"*), det hade *Learn Colors with Crayon Surprises*, nästan ordagrant en känd videos titel |
 | Svenska titlar | *Hunden bygger en lekplats*, *Lär dig färgerna*, *Traktorn drar loss vagnen*, *Bussen till Nordpolen* | | står i varje `youtube.md` |
 | 091, engelsk miniatyr | *Let's Build!* och *Learn Vehicles* | Nu bygger vi! Lär dig fordon | *Playground* blev för litet i mobilen |
 | 099, engelsk miniatyr | *Help the Egg* och *Learn to Count* | Hjälp ägget, lär dig räkna | samma som den svenska |

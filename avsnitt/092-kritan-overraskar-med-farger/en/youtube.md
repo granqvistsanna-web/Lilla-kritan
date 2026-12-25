@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-092-en.mp4` (inte färdig 2026-12-25, rösten spelas in 28 december, fyll i längden). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
 
-Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
+Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *Learn Colors with the Crayon* är beslutad av Sanna 2026-12-25** (*"Yes, change it"*), i introt och här. Den ersätter *Learn Colors with Crayon Surprises*, som nästan ordagrant är en känd videos titel. Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
 **Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`en/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 

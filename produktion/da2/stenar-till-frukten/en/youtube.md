@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en.mp4` (4:01). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Inte uppladdad.
 
-Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
+Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Dino Wants Some Fruit* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
 Kapitlen är uppmätta i den färdiga filmens ljud (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 

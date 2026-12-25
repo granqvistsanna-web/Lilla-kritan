@@ -24,7 +24,7 @@
 
 1. **099 polska:** den nya raden ovan (93 tecken för tre tagningar), och två tuggljud ändrade på polska: ett tyst, ett lägre.
 2. **Ordningen den 28 december:** omtagningarna först, sedan böckerna i planens ordning. 19 658 av 19 900 tecken. **098 polska ryms inte.** Se `inspelning-2026-12-28/README.md`.
-3. **Åtta engelska titlar** (förslag, de går att byta fritt):
+3. **Åtta engelska titlar** (godkända av Sanna 25/12: *"approve the eight English titles in the morning report"*):
    - 078 The Fox and the Umbrella
    - 080 The Leopard Grows Carrots
    - 090 The Leopard Cleans the Stable
@@ -46,7 +46,8 @@ En ruta vid 2:48,90 visade fel djur. Rutan är utbytt i filmen. Ljudet och alla 
 - Är de åtta engelska titlarna bra?
 - Är manusen till 096 och 097 godkända?
 - Uppladdning till YouTube, för alla filmer.
-- Nattens ändringar är inte committade: manusen, de engelska texterna, inspelningsplanen, listorna och koden i 091, 092, 099 och 103.
+
+Nattens filer är committade och pushade (i den samlade committen 9c83fb870 kl. 06.05 och tidigare 0d37266a4). Filmerna ligger lokalt och på feedbacksidan.
 
 ### Inte gjort
 

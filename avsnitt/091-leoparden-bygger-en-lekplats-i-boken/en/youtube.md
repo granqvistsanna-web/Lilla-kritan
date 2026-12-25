@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-091-en.mp4` (4:45). Miniatyr: `thumbnail/miniatyr-strimma-en.png`, miniatyrtext: "Learn Vehicles / Let's Build!". Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *The Puppy Builds a Playground* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En berättelse utan sång (Little Animal Stories, Kritans fordon): Shanny berättar, hunden svarar med små ljud och fordonen med sina. Titel och beskrivning kallar det därför aldrig en sång. Mappen heter efter leoparden, men i filmen är det hunden som bygger. Ingen bok syns i bild, så texten nämner ingen bok som fälls upp.
 

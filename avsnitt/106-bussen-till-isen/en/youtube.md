@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4` (inte färdig 2026-12-25, rösten spelas in 28 december, fyll i längden). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *North Pole*, etikett *Learn Words*, 5 min. Inte uppladdad.
 
-Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
+Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Bus to the North Pole* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
 **Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`en/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 

@@ -24,6 +24,7 @@ Tecken = det `eleven-tagning.py` faktiskt skickar (taggar och radbrytningar räk
 - **Taket är 20 700** (höjt från 19 900 av Sanna 25/12: *"raise the books cap to 20,700 and use the first title proposals"*). Allt på listan är 20 662, så **098 pl spelas in**, sist av böckerna. Omtagningarna går först, för de gör tre nästan färdiga filmer klara (099 de, 103 de och 099 pl).
 - **Kvar att göra om nya rader i:** 38 tecken. Räcker de inte: sluta och skriv upp raden, höj inget själv.
 - **De godkända 45 000 gäller fortfarande för allt tillsammans:** 10 011 använda + 12 727 (spår C) + 20 662 (böckerna) = 43 400. Alltså ca 1 600 kvar till alla omtagningar, även de i äldre filmer (703 tecken om första tagningen blir bra) och `022-pl`.
+- **114 Kaninens dag (svenska, Malin) ligger utanför de 45 000:** Sanna godkände högst 3 300 tecken till den 25/12 (*"Approve 3,300"*): 2 173 för de 71 replikerna i fem tagningar och resten till omtagningar. Dagens tak är alltså 48 300. Planen står i `avsnitt/114-kaninens-dag/inspelning.md`, och 114 spelas in efter omtagningarna.
 - Kontrollera kontots kvot före första raden. Spår B hade använt 10 011 före 24/12.
 
 ## 1. Spela in och dela
@@ -83,7 +84,7 @@ Ordtid = tystnadens slut före ordet (`silencedetect=n=-35dB:d=0.06`, whisper or
 5. Stillbilder, push, molnet, `satt-ihop.sh --de`.
 
 **092 en, de och pl** (2D i fframes, renderas lokalt; molnet kan inte rendera den). Växeln är skriven 24/12: `storyboard/rader.mjs`, `fframes/hamta.mjs --sprak`, `fframes/src` (`--sprak`) och `film/satt-ihop.sh --en/--de/--pl`. **Byggt och provat 24/12:** svenskans ljud är identiskt med det i filmen (md5), och provbilder med `--sprak de` och uppskattade tider ritar kulorna och ringarna rätt. Längder med uppskattade repliker: ca 404 s (en), 409 s (de) och 388 s (pl) mot svenska 383 s, inga krockar mellan repliker. Bilden har ingen text utom introts titel.
-Intronen per språk ligger i `intro/intro-v2-<l>.mp4` (8,7 s, instrumentala; i det korta på 5,5 s hinner titeln inte skrivas klart före svepet). Titlarna är: *Learn Colors with Crayon Surprises*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. Byts en titel: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" $PWD/avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --jingel c2`.
+Intronen per språk ligger i `intro/intro-v2-<l>.mp4` (8,7 s, instrumentala; i det korta på 5,5 s hinner titeln inte skrivas klart före svepet). Titlarna är: *Learn Colors with the Crayon*, *Farben lernen mit dem Malstift*, *Nauka kolorów z kredką*. Byts en titel: `bash produktion/youtube/sang-intro-v2/fframes/render.sh turkos "<titel>" $PWD/avsnitt/092-kritan-overraskar-med-farger/intro/intro-v2-<l>.mp4 --<l> --jingel c2`.
 När rösten finns, per språk (`<l>` = en, de, pl):
 1. `node verktyg/rostdata.mjs avsnitt/092-kritan-overraskar-med-farger --sprak <l> --mapp kritan-overraskar-med-farger`. Den listar `../hmm-1…7` som utan replik, det är rätt: de delade hmm i `roster/<l>/` används.
 2. `ORDTID` i `storyboard/rader.mjs` (nu `null`, hamta.mjs stoppar tills de finns), sekunder in i ljudfilen: `kula` = när första och andra kulan sägs i 38 (*scoop, scoop*; *Kugel, Kugel*; *kulkę, kulkę*), `ring` = två och tre i 43 (*Two, Three*; *Zwei, Drei*; *Dwa, Trzy*).

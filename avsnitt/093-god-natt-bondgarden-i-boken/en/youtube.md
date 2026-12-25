@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-093-en.mp4` (3:40). Miniatyr: `thumbnail/miniatyr-strimma-en.png`, miniatyrtext: "Good Night, Farm!". Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *Good Night, Farm* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En godnattsaga utan sång: Shanny säger god natt till djuren ett i taget. Titel och beskrivning kallar det därför aldrig en sång. Filmen utspelar sig på gården, ingen bok syns i bild, så texten nämner ingen bok. Filmen är verkligen lugn och långsam, därför står *low stimulation* i titeln.
 

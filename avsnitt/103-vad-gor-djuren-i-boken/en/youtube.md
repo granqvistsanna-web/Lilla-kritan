@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-103-en.mp4` (3:35). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png`, miniatyrtext: "Learn 10 Action Words / What Are They Doing?". Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *What Are the Animals Doing?* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 Första filmen i Kritans ord, i den uppfällbara boken: tio verb, ett i taget, och alla en gång till på slutet. Ingen sång, Shanny frågar och svarar. Serien har inget engelskt namn än, så texten nämner inget.
 

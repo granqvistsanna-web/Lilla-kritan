@@ -27,7 +27,7 @@
 # Version 1 (17/12)
 
 
-Nytt slags avsnitt: **en gissningslek med färger**. Kritan ritar konturen av en sak, barnet gissar först vad det blir och sedan vilken färg, och kritan fyller i. Idén kommer från USA-researchen 17/12 (`produktion/youtube/kanal-en/usa-research-2026-12-17.md`, del 2), där färger som avslöjas med en överraskning är nischens största tema. Vi lånar bara formatet. Kaninen tittar på med barnet och reagerar. Längre fram kommer en engelsk version för Tiny Crayon TV, "Learn Colors with Crayon Surprises for Toddlers".
+Nytt slags avsnitt: **en gissningslek med färger**. Kritan ritar konturen av en sak, barnet gissar först vad det blir och sedan vilken färg, och kritan fyller i. Idén kommer från USA-researchen 17/12 (`produktion/youtube/kanal-en/usa-research-2026-12-17.md`, del 2), där färger som avslöjas med en överraskning är nischens största tema. Vi lånar bara formatet. Kaninen tittar på med barnet och reagerar. Längre fram kommer en engelsk version för Tiny Crayon TV, "Learn Colors with the Crayon".
 
 Rösten, figurens ljud och klistermärkena görs som i bilderboken (`format/bilderbok.md`), kritan med `verktyg/kritan-ritar.js` och färgklickarna med `verktyg/klistermarke.js`.
 

@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-080-en.mp4` (4:57). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png` (Flow-bilden, samma som den svenska; en äldre ligger i `thumbnail/miniatyr-bok-en.png`), miniatyrtext: "Learn About the Farm / Grow Carrots". Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *The Leopard Grows Carrots* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och leoparden och fåglarna svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

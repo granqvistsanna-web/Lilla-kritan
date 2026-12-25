@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-098-en.mp4` (2:23). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *Tractor Pulls the Stuck Wagon* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En berättelse utan sång (Little Animal Stories, fordon med ett uppdrag): Shanny berättar, hästen och kaninen svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Ingen bok syns i bild, så texten nämner ingen bok. Titeln är den som står i himlen i filmens början (*Tractor Pulls the Stuck Wagon*). `manus.md` hade också *Slow Paced Story for Toddlers* i titeln; det är utelämnat, eftersom filmen inte är särskilt långsam.
 

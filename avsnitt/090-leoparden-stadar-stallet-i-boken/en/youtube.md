@@ -2,7 +2,7 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-090-en.mp4` (3:38). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png` (samma variant som den svenska; en äldre ligger i `thumbnail/miniatyr-bok-en.png`), miniatyrtext: "Learn About the Farm / Clean the Stable". Inte uppladdad.
 
-Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln är ett förslag, Sanna har inte godkänt den.**
+Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *The Leopard Cleans the Stable* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och hästen, åsnan och leoparden svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
