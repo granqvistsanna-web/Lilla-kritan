@@ -1,5 +1,5 @@
 {
- "at": 1798171144,
+ "at": 1798171292,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -7,14 +7,6 @@
    "koad": 1798169202,
    "start": 1798169488,
    "slut": 1798170903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
-   "vad": "render",
-   "koad": 1798169310,
-   "start": 1798169521,
-   "slut": 1798169606,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken",
    "vad": "sätter ihop",
    "koad": 1798170948,
-   "start": 1798171143
+   "start": 1798171143,
+   "slut": 1798171291,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
