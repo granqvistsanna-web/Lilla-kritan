@@ -1,5 +1,5 @@
 {
- "at": 1798222984,
+ "at": 1798223070,
  "jobb": [
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798220467,
    "start": 1798220497,
    "slut": 1798220774,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798220655,
-   "start": 1798220655,
-   "slut": 1798220720,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798222982,
-   "start": 1798222982
+   "start": 1798222982,
+   "slut": 1798223069,
+   "kod": 0
   }
  ]
 }
