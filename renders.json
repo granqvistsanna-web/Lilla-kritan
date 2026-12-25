@@ -1,5 +1,5 @@
 {
- "at": 1798160064,
+ "at": 1798160066,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -151,6 +151,11 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798159683
+  },
+  {
+   "text": "hor.sh",
+   "vad": "render",
+   "koad": 1798160064
   }
  ]
 }
