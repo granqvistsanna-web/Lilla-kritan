@@ -1,5 +1,5 @@
 {
- "at": 1798164245,
+ "at": 1798164272,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798162266,
    "start": 1798162867,
    "slut": 1798162948,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb --de",
-   "vad": "render",
-   "koad": 1798162462,
-   "start": 1798162883,
-   "slut": 1798162893,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798163568,
-   "start": 1798164244
+   "start": 1798164244,
+   "slut": 1798164271,
+   "kod": 0
   },
   {
    "text": "avsnitt/115-algens-vecka/../../avsnitt/114-kaninens-dag/satt-ihop.sh",
