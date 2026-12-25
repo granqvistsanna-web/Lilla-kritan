@@ -1,14 +1,6 @@
 {
- "at": 1798217318,
+ "at": 1798217326,
  "jobb": [
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798214600,
-   "start": 1798214601,
-   "slut": 1798214628,
-   "kod": 0
-  },
   {
    "text": "klunga.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "strip.mjs",
    "vad": "render",
    "koad": 1798217313,
-   "start": 1798217313
+   "start": 1798217313,
+   "slut": 1798217326,
+   "kod": 0
   }
  ]
 }
