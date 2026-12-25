@@ -1,5 +1,5 @@
 {
- "at": 1798186311,
+ "at": 1798186313,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/mix-9/intro/intro-v2.mp4",
    "vad": "render",
-   "koad": 1798186311
+   "koad": 1798186311,
+   "start": 1798186311
   }
  ]
 }
