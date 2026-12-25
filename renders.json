@@ -1,5 +1,5 @@
 {
- "at": 1798187758,
+ "at": 1798187760,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
@@ -130,7 +130,8 @@
   {
    "text": "genom.mjs",
    "vad": "render",
-   "koad": 1798187758
+   "koad": 1798187758,
+   "start": 1798187758
   }
  ]
 }
