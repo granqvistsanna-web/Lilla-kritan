@@ -1,5 +1,5 @@
 {
- "at": 1798204630,
+ "at": 1798204659,
  "jobb": [
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
@@ -8,14 +8,6 @@
    "start": 1798203325,
    "slut": 1798203662,
    "kod": 1
-  },
-  {
-   "text": "stillar.sh",
-   "vad": "render",
-   "koad": 1798203376,
-   "start": 1798203541,
-   "slut": 1798203577,
-   "kod": 0
   },
   {
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-forhandsvisning-hel.mp4",
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798204029,
-   "start": 1798204466
+   "start": 1798204466,
+   "slut": 1798204659,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
