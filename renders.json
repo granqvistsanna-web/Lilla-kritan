@@ -1,5 +1,5 @@
 {
- "at": 1798172528,
+ "at": 1798172670,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -7,14 +7,6 @@
    "koad": 1798170903,
    "start": 1798170993,
    "slut": 1798171960,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken",
-   "vad": "sätter ihop",
-   "koad": 1798170948,
-   "start": 1798171143,
-   "slut": 1798171291,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798172193,
-   "start": 1798172434
+   "start": 1798172434,
+   "slut": 1798172670,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
