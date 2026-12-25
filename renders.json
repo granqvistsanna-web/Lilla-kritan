@@ -1,5 +1,5 @@
 {
- "at": 1798168741,
+ "at": 1798168748,
  "jobb": [
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1798168582
+   "koad": 1798168582,
+   "start": 1798168747
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
