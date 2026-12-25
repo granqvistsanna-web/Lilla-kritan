@@ -410,3 +410,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Ladan med öppna dörrar | [ladan-oppen.md](ladan-oppen.md) | 105 |
 | Resväskan (öppen, stängd, uppifrån med fyra fack) | [resvaska.md](resvaska.md) | ABC väska B (Kritans ABC recept 4) |
 | Bänken | [bank.md](bank.md) | ABC väska B (Kritans ABC recept 4) |
+| Kartan (utvikt, med stig och kryss) | [karta.md](karta.md) | ABC väska K (Kritans ABC recept 4) |
+| Korven | [korv.md](korv.md) | ABC väska K (Kritans ABC recept 4) |
+| Väckarklockan | [vackarklocka.md](vackarklocka.md) | ABC väska K (Kritans ABC recept 4) |
+| Tältet (uppslaget och i sin påse) | [talt.md](talt.md) | ABC väska K (Kritans ABC recept 4) |
+| Dunfjädern | [dunfjader.md](dunfjader.md) | ABC väska K (Kritans ABC recept 4) |

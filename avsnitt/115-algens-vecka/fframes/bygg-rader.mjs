@@ -8,31 +8,43 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 const HAR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname, EFF = 'assets/ljud/effekter/';
 const MAPPAR = ['algens-vecka', 'veckodagar'].map(m => `assets/ljud/roster/${m}/`);
 const probe = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROT + f], { encoding: 'utf8' }).stdout;
-const ROST = Object.fromEntries(readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => { const [, n, s] = /^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/.exec(l);
+// rost-nya.txt: de sex replikerna när älgen ser saken (godkända 2026-12-25, ligger i rost.txt sedan dess)
+const ROST = Object.fromEntries(['rost.txt', 'rost-nya.txt'].filter(f => existsSync(HAR + '../' + f)).flatMap(f => readFileSync(HAR + '../' + f, 'utf8').trim().split('\n')).map(l => { const [, n, s] = /^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/.exec(l);
   const fil = MAPPAR.map(m => `${m}${n}.m4a`).find(f => existsSync(ROT + f));
-  return [n.slice(0, 2), { text: s, fil, l: fil ? probe(fil) : 0.726 + 0.0405 * s.length + 0.254 * (s.match(/[!.,?…]+ (?=\S)/g) || []).length }]; }));
+  return [n.split('-')[0], { text: s, fil, l: fil ? probe(fil) : 0.726 + 0.0405 * s.length + 0.254 * (s.match(/[!.,?…]+ (?=\S)/g) || []).length }]; }));
 const SANG = 'assets/ljud/musik/veckodagar/det-blir-sju.m4a', MUSIK = 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', MUSIKVOL = 0.2, SANGVOL = 0.5;   // sången −14 LUFS, Malin ca −21
 const FRAGA = 2.5, ORDNING = 2;   // pauserna
+// Dagens namn: [Malin börjar, radens längd]. Älgen står framför namnet ANK s in (veckan.rs), Malin säger det ANK − 1,7 s in (då är hon 280 px
+// in på den nya väggen) och raden är ANK + 0,8 (söndagen + 2,0: gäspningen). Måndagen är som förut (väggen får inte synas bakom titeln).
+const NAMN = { '03': [1.4, 5.2], '08': [1.0, 3.5], '13': [1.7, 4.2], '22': [0.3, 2.8], '27': [0.5, 3.0], '32': [0.3, 2.8], '39': [0.6, 4.3] };
+// När älgen ser saken: [rad, replik, s in i raden]. Ligger inne i raden före frågan och flyttar ingen tid (kollas nedan)
+const SER = [['04', '03t', 0.3], ['09', '08t', 0.8], ['23', '22t', 1.0], ['28', '27t', 1.1], ['33', '32t', 0.8], ['40', '39t', 1.6]];
 // [rad, Malin börjar (s in), paus efter repliken, radens minsta längd för rörelsen]. Rader utan replik slutar på en bokstav.
 const RADER = [
   ['00', null, 0, 3.2], ['01', 3.4, 1.4, 6.3], ['02', 0.4, 0.9, 0], ['02s', null, 0, 1.6],
-  ['03', 1.4, 0.8, 5.2], ['04', 2.7, FRAGA, 0], ['05', 0.2, 0.9, 0], ['06', 3.0, 0.7, 5.4], ['06s', null, 0, 2.7], ['07', 0.5, 0.9, 3.6],
-  ['08', 1.4, 0.8, 5.2], ['09', 5.2, FRAGA, 0], ['10', 0.2, 0.9, 0], ['11', 1.7, 0.7, 5.4], ['11s', null, 0, 4.0], ['12', 1.5, 1.0, 5.0],
-  ['13', 1.4, 0.8, 5.2], ['14', 3.4, 1.0, 6.6], ['15', 1.1, FRAGA, 0], ['16', 0.6, 0.7, 0], ['17', 0.9, 1.0, 2.9], ['18', 0.4, 1.1, 0], ['19', 0.7, 1.2, 4.6], ['19s', null, 0, 2.0], ['20', 0.7, 1.1, 3.0], ['21', 0.7, ORDNING, 0],
-  ['22', 1.4, 0.8, 5.4], ['23', 5.2, FRAGA, 0], ['24', 0.2, 0.9, 0], ['25', 1.6, 0.8, 5.6], ['25s', null, 0, 2.6], ['26', 0.7, ORDNING, 0],
-  ['27', 1.4, 0.8, 5.2], ['28', 5.0, FRAGA, 0], ['29', 0.2, 0.9, 0], ['30', 0.5, 0.9, 0], ['30s', null, 0, 2.2], ['31', 2.3, ORDNING, 0],
-  ['32', 1.4, 0.8, 5.2], ['33', 4.4, FRAGA, 0], ['34', 0.6, 0.7, 0], ['35', 0.9, 1.0, 2.9], ['36', 0.4, 1.1, 0], ['37', 1.5, 0.9, 5.0], ['37s', null, 0, 4.0], ['38', 0.7, ORDNING, 0],
-  ['39', 1.4, 0.8, 6.5], ['40', 7.2, FRAGA, 0], ['41', 0.3, 1.2, 0], ['42', 0.6, 1.2, 0], ['43', 0.8, 1.2, 0],
+  ['03', ...NAMN['03']], ['04', 2.7, FRAGA, 0], ['05', 0.2, 0.9, 0], ['06', 3.0, 0.7, 5.4], ['06s', null, 0, 2.7], ['07', 0.5, 0.9, 3.6],
+  ['08', ...NAMN['08']], ['09', 5.2, FRAGA, 0], ['10', 0.2, 0.9, 0], ['11', 1.7, 0.7, 5.4], ['11s', null, 0, 4.0], ['12', 1.5, 1.0, 5.0],
+  ['13', ...NAMN['13']], ['14', 3.4, 1.0, 6.6], ['15', 1.1, FRAGA, 0], ['16', 0.6, 0.7, 0], ['17', 0.9, 1.0, 2.9], ['18', 0.4, 1.1, 0], ['19', 0.7, 1.2, 4.6], ['19s', null, 0, 2.0], ['20', 0.7, 1.1, 3.0], ['21', 0.7, ORDNING, 0],
+  ['22', ...NAMN['22']], ['23', 5.2, FRAGA, 0], ['24', 0.2, 0.9, 0], ['25', 1.6, 0.8, 5.6], ['25s', null, 0, 2.6], ['26', 0.7, ORDNING, 0],
+  ['27', ...NAMN['27']], ['28', 5.0, FRAGA, 0], ['29', 0.2, 0.9, 0], ['30', 0.5, 0.9, 0], ['30s', null, 0, 2.2], ['31', 2.3, ORDNING, 0],
+  ['32', ...NAMN['32']], ['33', 4.4, FRAGA, 0], ['34', 0.6, 0.7, 0], ['35', 0.9, 1.0, 2.9], ['36', 0.4, 1.1, 0], ['37', 1.5, 0.9, 5.0], ['37s', null, 0, 4.0], ['38', 0.7, ORDNING, 0],
+  ['39', ...NAMN['39']], ['40', 7.2, FRAGA, 0], ['41', 0.3, 1.2, 0], ['42', 0.6, 1.2, 0], ['43', 0.8, 1.2, 0],
   ['44', 2.4, 0.5, 3.9], ...['45', '46', '47', '48', '49'].map(n => [n, 0.3, 0.4, 2.4]), ['50', 0.3, 0.5, 2.7], ['51', 0.3, 0.6, 2.9],
   ['52', 0.4, FRAGA, 0], ['53', 0.2, 1.0, 0], ['54', 0.4, FRAGA, 0], ['55', 0.2, 1.0, 0], ['56', 0.3, 0.8, 0],
   ['56s', null, 0, 38.4],   // sången, hela, en gång
   ['57', 1.3, 2.4, 0],
 ];
 const LJUD = [], ut = []; let t = 0;
-for (const [id, malin, efter, min] of RADER) {
+for (const [id, a, b, c] of RADER) {
+  const [malin, efter, min] = NAMN[id] ? [a, 0.8, b] : [a, b, c];
   const q = malin == null ? null : ROST[id], d = +Math.max(min, q ? malin + q.l + efter : 0).toFixed(3);
   if (q?.fil) LJUD.push({ fil: q.fil, t: +(t + malin).toFixed(3), vol: 2.5 });   // ljud::las lägger på 0,4
-  ut.push({ id, t: +t.toFixed(3), d, malin, l: q ? +q.l.toFixed(3) : 0, text: q ? q.text : '', tyst: !!q && !q.fil }); t += d; }
+  ut.push({ id, t: +t.toFixed(3), d, malin, l: q ? +q.l.toFixed(3) : 0, text: q ? q.text : '', tyst: !!q && !q.fil });
+  for (const [, n, s] of SER.filter(x => x[0] === id)) { const e = ROST[n]; if (!e) continue;
+    if (s + e.l + 0.5 > malin) throw new Error(`rad ${id}: "${e.text}" hinner inte före frågan`);
+    if (e.fil) LJUD.push({ fil: e.fil, t: +(t + s).toFixed(3), vol: 2.5 });
+    ut.at(-1).ser = { t: +(t + s).toFixed(3), l: +e.l.toFixed(3), text: e.text, tyst: !e.fil }; }
+  t += d; }
 const LANGD = +t.toFixed(3), tid = id => ut.find(r => r.id === id).t, slut = id => tid(id) + ut.find(r => r.id === id).d;
 LJUD.push({ fil: SANG, t: tid('56s'), vol: SANGVOL / 0.4 });
 // gissa-glad-plockig under allt utom sången, halverad på söndagen och efter sången; bitarna går 0,6 s i varandra. Filen är 252 s: arket börjar om från början

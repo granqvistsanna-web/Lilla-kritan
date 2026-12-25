@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { lad, $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
-  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut, markUt } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, MW, MD, DJUR, DJURPOS, DPOS, BAKUTAN, LEOPOS, KARRPOS, GOMD, LEO1, KARR1, LAD, ALLA, LEO6, KARR6, KYCK, VAND6, VAND_Z, vagen, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 const RM = await import('../../storyboard/rader.mjs');
@@ -1106,7 +1106,8 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
 // figurernas bilder och tittar ner på marken som en scen (062:s lyft), mindre himmel och mer gräs runt djuren
 const KLYFT = /^(nara|naraKo|grisNara|karra1|karraNara|karraLeo|leoKom|hej-|gom)/, KLYFT2 = /^(halv$|mata$|djur$)/;
 // shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
-const SIKTE = [[6.5,0.5,1.45], [22,0.5,1.45], [23,0.54,1.25], [30,0.55,1.2], [69.6,0.72,1.7], [80.2,0.75,1.75], [81.2,0.68,1.7], [81.9,0.52,1.6], [82.6,0.355,2.0], [83.8,0.355,2.0], [84.6,0.48,1.9], [85.6,0.625,2.2], [87.6,0.62,2.25], [88.6,0.6,2.35], [89.8,0.6,2.35], [90.6,0.7,2.0], [111.9,0.74,1.45], [122.9,0.78,1.5], [123.5,0.76,1.5], [124.1,0.71,1.6], [124.9,0.5,1.55], [127,0.5,1.55], [127.9,0.63,2.25], [129.9,0.62,2.35], [130.9,0.6,2.5], [132,0.61,2.45], [132.9,0.735,1.85]];
+markUt(scen, MW, MD, ['#7CCB4E', '#A2DE72', '#5DB040']);   // gräset över bokens kant, bara i ?short
+const SIKTE = [[6.5,0.5,1.45], [22,0.5,1.45], [23,0.54,1.25], [24.2,0.54,1.25], [26,0.55,1.22,0.05], [30,0.55,1.2,0.05], [69.6,0.745,1.85], [80.2,0.75,2], [81.2,0.68,1.8], [81.9,0.52,1.6], [82.6,0.34,2.05], [83.8,0.34,2.05], [84.6,0.44,1.95], [85.6,0.625,2.2], [85.8,0.76,1.25], [87.4,0.76,1.25], [89,0.36,1.65], [89.4,0.36,1.65], [90.6,0.615,2.05], [111.9,0.74,1.45], [122.9,0.78,1.5], [123.5,0.84,1.5], [124.1,0.79,1.55], [124.6,0.66,1.55], [125.2,0.52,1.55], [127,0.5,1.55], [127.9,0.63,2.25], [128.3,0.82,1.15], [129.4,0.82,1.15], [131,0.36,1.65], [132,0.37,1.65], [133.2,0.69,1.95]];
 const KAM = kamera(cam, U.VY, { fovGlid: true, sikte: SIKTE, lyft: n => KLYFT2.test(n) ? 0.11 : KLYFT.test(n) ? 0.06 : 0, blur: n => /nara|agg/.test(n) ? 0.008 : /halv|djur|mata|gom|leo6|hej|karra/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '11': [0, 0.9], '21': [0, 0.9], '26': [0, 0.9], '31': [0, 0.9], '23b': [0.1, 1.0], '23c': [0, 1.2], '03': [0, 1.6], '12': [0.1, 1.0], '21b': [0.1, 1.0], '26b': [0.1, 1.0], '31b': [0.1, 1.0], '33': [0, 0.8], '36': [0, 1.2], '39': [0, 1.0], '16': [0, 0.8] };
 let forra = '';

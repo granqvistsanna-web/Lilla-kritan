@@ -33,13 +33,13 @@ En film om veckodagarna för de minsta, ungefär 1–4 år. Till er vuxna: vilke
 0:14 Måndag: älgen går till förskolan
 0:41 Tisdag: älgen målar
 1:11 Onsdag: älgen gräver i sanden
-1:51 Torsdag: älgen äter pannkakor
-2:21 Fredag: älgen myser under filten
-2:49 Lördag: älgen badar
-3:24 Söndag: älgen vilar
-3:52 Alla dagarna en gång till
-4:31 Veckosången: Det blir sju
-5:09 Hej då, älgen!
+1:49 Torsdag: älgen äter pannkakor
+2:17 Fredag: älgen myser under filten
+2:43 Lördag: älgen badar
+3:16 Söndag: älgen vilar
+3:42 Alla dagarna en gång till
+4:20 Veckosången: Det blir sju
+4:58 Hej då, älgen!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

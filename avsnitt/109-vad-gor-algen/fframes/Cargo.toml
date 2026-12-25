@@ -3,6 +3,7 @@ name = "ord109"
 version = "0.1.0"
 edition = "2024"
 publish = false
+default-run = "ord109"
 
 [dependencies]
 fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "cli", "3d", "wgpu"] }

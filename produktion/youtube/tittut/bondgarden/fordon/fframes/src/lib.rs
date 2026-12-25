@@ -1,9 +1,11 @@
-//! Tittut med fordonen i sandlådan, i fframes (2026-12-18). Sandlådan är Kritans musik-uppställningen (085:s), byggd i three.js
-//! (../sandladan/sandladan.js) och exporterad till data/ med produktion/fframes-bok/exportera-scen.mjs; ängen används aldrig mer
-//! (Sanna 2026-12-18: "never use this bg. use the set up of kritans musik rather. maybe sand låda").
+//! 121 Tittut med fordonen i sandlådan, i fframes (2026-12-18). Sandlådan byggs i three.js (../sandladan/sandladan.js) och exporteras
+//! till data/ med produktion/fframes-bok/exportera-scen.mjs. Utseendet sedan 2026-12-25 (Sanna valde prov C: "place the items closer and
+//! sand pile a bit closer to viewer for some dimension", "no edges left and right", "white bg"): enfärgad ljus bakgrund (färgen står i sandladan.js VIT), sakerna tätt i en triangel
+//! i djupled (tornet bak till vänster, högen främst, hinken bak till höger), kameran uppifrån och solen snett bakifrån.
 //! Leken (Sanna 2026-12-18: "show one fordon and then it will hide. but we wont see where it drives so its more suprising"):
 //! ett fordon i taget kör in och tutar, kör ut ur bild ("Borta!"), sedan står alla tre gömställena i bild och barnet letar:
 //! traktorn bakom klosstornet, grävskopan bakom sandhögen (en kik i hinken först), lastbilen i hinken. Finalen "Så nära!", namnen, hej då.
+//! Kameran ser uppifrån: det som gömmer sig måste rymmas bakom saken även så (prova med sandladan/index.html?vy=hel&stall=…).
 //! Fordonen är riggar i 3D (varje del ett urklipp, hjulen vrids, armen och flaket har sina vridpunkter) som Rust flyttar efter namn.
 //! Repliker: ../rost.txt (assets/ljud/roster/tittut/fordon-sand). Inget går genom något: vägarna går runt klossarna, högen och hinken.
 use fframes::three_d::*;
@@ -24,10 +26,16 @@ const FPS: usize = 30;
 const RM: &str = "assets/ljud/roster/tittut/fordon-sand";
 /// sandlådans mark (bok-parm.js SIDA) och gömställena (sandladan.js GOM), vägen där fordonen kör (z)
 const Y0: f64 = 0.075;
-const HOG: [f64; 2] = [0.02, -0.02];
-/// grävskopans gömställe: bakom sandhögen (högen når z −0,26)
-const BAKOM: f64 = -0.36;
-const VAG: f64 = 0.3;
+const TORN: [f64; 2] = [-0.52, -0.3];
+const HOG: [f64; 2] = [0.06, 0.14];
+const HINK: [f64; 2] = [0.62, -0.26];
+/// bakom sandhögen (högen når z −0,15): grävskopans gömställe, och traktorns när den retas
+const BAKOM: f64 = -0.26;
+/// traktorns gömställe bakom tornet (fyrkantens baksida z −0,44) och lastbilens i hinken
+const TORN_Z: f64 = TORN[1] - 0.24;
+const I_HINK: f64 = HINK[0] + 0.02;
+/// vägen framför högen (högen når z 0,43)
+const VAG: f64 = 0.62;
 /// canvasens filter i index.html (saturate(1.14) contrast(1.06)) som en färgmatris
 const GRADERING: &str = "1.1768 -0.1061 -0.0107 0 -0.03  -0.0316 1.1023 -0.0107 0 -0.03  -0.0316 -0.1061 1.1977 0 -0.03  0 0 0 1 0";
 
@@ -127,9 +135,11 @@ impl Fordon {
             let ((x0, z0), (x1, z1)) = (self.pos(t - dt / 2.), self.pos(t + dt / 2.));
             let d = (x1 - x0).hypot(z1 - z0);
             if d / dt > 0.03 && d / dt < 4. && !self.las.iter().any(|&(a, b)| t >= a && t <= b) {
-                let back = self.backa.iter().any(|&(a, b)| t >= a && t <= b);
+                // en bildruta till godo i var ände: backningens sista ruta hamnade annars utanför spannet och vred fordonet 54° på stället (kontroll.py)
+                let back = self.backa.iter().any(|&(a, b)| t >= a - dt && t <= b + dt);
                 let m = (-(z1 - z0)).atan2(x1 - x0) + if back { PI } else { 0. };
-                h += varv(m - h) * (dt * 9.).min(1.);
+                // svänger med sträckan (som förr i full fart, 0,3 per bildruta), inte med tiden: annars vred sig fordonet på stället när det startade åt ett nytt håll
+                h += varv(m - h) * (d / 0.05).min(0.3);
                 s += if back { -d } else { d };
             }
             self.rikt.push(h); self.odo.push(s);
@@ -183,6 +193,8 @@ impl Bygg {
 }
 
 const ANDAS: f64 = 0.45;
+/// grävskopan gömd bakom sandhögen, vänd åt vänster: hytten bakom högens topp
+const GRAV_X: f64 = HOG[0] + 0.045;
 /// när "ut" börjar i tittut-tagningarna (energin, 2026-12-18)
 const UT: [f64; 4] = [0.2, 0.22, 0.22, 0.24];
 
@@ -209,8 +221,9 @@ pub struct Tittut {
 impl std::fmt::Debug for Tittut { fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("Tittut") } }
 
 /// en vy runt målet (x, y, z): avstånd d, vinkel v grader, kameran dy över målet (085:s V())
-fn vy(x: f64, y: f64, d: f64, v: f64, dy: f64, z: f64) -> impl Fn(Option<V3>) -> ([f64; 3], [f64; 3], f64) {
-    move |_| { let a = v.to_radians(); ([x + d * a.sin(), y + dy, z + d * a.cos()], [x, y, z], 30.) }
+fn vy(x: f64, y: f64, d: f64, v: f64, dy: f64, z: f64) -> impl Fn(Option<V3>) -> ([f64; 3], [f64; 3], f64) { vyf(x, y, d, v, dy, z, 30.) }
+fn vyf(x: f64, y: f64, d: f64, v: f64, dy: f64, z: f64, fov: f64) -> impl Fn(Option<V3>) -> ([f64; 3], [f64; 3], f64) {
+    move |_| { let a = v.to_radians(); ([x + d * a.sin(), y + dy, z + d * a.cos()], [x, y, z], fov) }
 }
 
 /// cirkelklossen (radie 0,1, tjocklek 0,14, i tornets koordinater; fyrkanten är ±0,18 bred och 0,36 hög): när den trillar
@@ -227,7 +240,7 @@ fn trilla(p0: Vec3, u: f64) -> (Vec3, f64, f64) {
     let phi0 = 0.2;
     let c = |x: f64, y: f64, z: f64| vec3(x as f32, y as f32, z as f32);
     // vägen på sanden: en båge från landningen fram mot kameran och tillbaka åt vänster, där den stannar med framsidan mot oss framför fyrkanten
-    // (världen x −0,40 → −0,60, z −0,15 → 0,13). Bakkanten håller sig framför fyrkantens framsida (z −0,06), framkanten bakom vägen (traktorn i finalen, z ≥ 0,245)
+    // (världen x −0,22 → −0,42, z −0,39 → −0,11). Bakkanten håller sig framför fyrkantens framsida (z −0,30), till vänster om sandhögen (som börjar vid x −0,35)
     let (p_0, p_1, p_2) = ((0.30, z0), (0.36, z0 + 0.31), (0.10, z0 + 0.28));
     let bez = |v: f64| { let w = 1. - v; (w * w * p_0.0 + 2. * v * w * p_1.0 + v * v * p_2.0, w * w * p_0.1 + 2. * v * w * p_1.1 + v * v * p_2.1) };
     let psi_e = |v: f64| { let w = 1. - v; let (dx, dz) = (2. * w * (p_1.0 - p_0.0) + 2. * v * (p_2.0 - p_1.0), 2. * w * (p_1.1 - p_0.1) + 2. * v * (p_2.1 - p_1.1)); (-dz).atan2(dx) + PI };   // baklänges: närmast vridningen den har
@@ -250,7 +263,7 @@ fn trilla(p0: Vec3, u: f64) -> (Vec3, f64, f64) {
 }
 
 /// sanden på skopan (Sanna 2026-12-22 0:36: "make sand fall a bit more natural"): en liten hög av korn som rinner nerför skopans framsida,
-/// faller från läppen i en stråle och blir en låg hög på marken. Högen ligger mellan hjulen (smalare än hjulens insidor ±0,03), så grävskopan kör över den utan att gå igenom
+/// faller från läppen i en stråle och blir en låg hög på marken. Högen ligger mellan hjulen (smalare än hjulens insidor ±0,03), så grävskopan kör rakt fram över den utan att gå igenom
 struct Korn { p: Vec3, r: f64, ordn: f64, mal: Vec3 }
 const KORN: usize = 2000;
 /// så länge korn släpper från högen (s), glider nerför skopan, och tyngdkraften (m/s², leksaksskala: långsammare än på riktigt så att barnet hinner se)
@@ -287,6 +300,8 @@ impl Tittut {
         // världen: sandlådan och riggarna
         let mut vl = Varld::las(&data);
         if let Some(bg) = vl.json["bakgrund"].as_str() { vl.scen.background = Background::Color(hex(bg)); }
+        // den vita väggen står mellan solen (snett bakifrån) och sandlådan: den får inte skugga allt
+        let vagg = vl.hitta("papperet"); if let Some(m) = vl.scen[vagg].mesh_mut() { m.cast_shadow = false; }
         let traktor = Fordon::new(&vl, "traktor", &[0.068, 0.068, 0.046, 0.046], 1.);   // trä-leksakerna (produktion/sculta/fordon-tra/rigg.json), radie i m
         let mut grav = Fordon::new(&vl, "gravskopa", &[0.05; 4], 1.);
         let tipp = Fordon::new(&vl, "lastbil", &[0.045; 6], 1.);
@@ -301,17 +316,17 @@ impl Tittut {
         let (hink_rot, cirkel_rot, hog_skala) = (vl.scen[hink].rotation, vl.scen[cirkel].rotation, vl.scen[hog].scale);
         let mut f = [traktor, grav, tipp];
 
-        // kameran: vyerna (meter), klipp och glid. Lite längre bort än förut, så att sakerna får luft runt sig (Sanna 2026-12-18 1:00: "zoom out a bit more")
+        // kameran: vyerna (meter, samma tal som sandladan.js KAM), klipp och glid. Uppifrån, som en spelplan; närbilderna lite lägre
         let mut k = Kamera::ny(|_| 0., |_, _| 0., false);
         k.lagg("himmel", vy(0.0, 1.22, 1.5, 0., 0., -0.55));   // titeln (sandladan.js TITEL)
-        k.lagg("hel", vy(0.05, 0.27, 2.55, -3., -0.02, 0.));
-        k.lagg("vag", vy(0.0, 0.17, 1.15, 4., 0.01, VAG));
-        k.lagg("torn", vy(-0.85, 0.2, 1.4, 6., 0., 0.));
-        k.lagg("hog", vy(0.28, 0.19, 1.35, -4., 0., 0.05));   // högen och luckan till höger där grävskopan kikar fram
-        k.lagg("hink", vy(0.85, 0.19, 1.35, -6., 0., 0.));
-        k.lagg("retas", vy(0.3, 0.2, 2.0, -3., -0.01, -0.1));   // sandhögen och hinken, där traktorn retas i början av runda 3
-        k.lagg("nara", vy(-0.1, 0.12, 0.82, 8., 0., VAG));
-        k.lagg("rad", vy(0.0, 0.2, 1.55, 3., 0., VAG));
+        k.lagg("hel", vyf(0.05, 0.14, 2.45, -8., 0.9, 0., 24.));
+        k.lagg("vag", vy(0.0, 0.14, 1.3, 6., 0.4, VAG));
+        k.lagg("torn", vy(TORN[0] - 0.12, 0.24, 1.6, 6., 0.42, TORN[1] + 0.1));
+        k.lagg("hog", vy(HOG[0] - 0.22, 0.17, 1.6, 5., 0.45, HOG[1] - 0.06));   // högen och luckan till vänster där grävskopan kommer fram
+        k.lagg("hink", vy(HINK[0] + 0.12, 0.19, 1.45, -6., 0.42, HINK[1] + 0.1));
+        k.lagg("retas", vy(0.3, 0.16, 2.0, 6., 0.28, -0.1));   // sandhögen och hinken, lågt och snett från höger: luckan mellan dem syns, och traktorn ryms bakom dem
+        k.lagg("nara", vy(-0.1, 0.12, 0.9, 8., 0.2, VAG));
+        k.lagg("rad", vy(0.0, 0.16, 1.6, 3., 0.45, VAG));
         let klipp = |k: &mut Kamera, t: f64, n: &str| k.vy(t, n, None, VyVal::default());
 
         // introt som i Kritans musik (Sanna 2026-12-18: tittut-kortet arkiverat): titeln i himlen bokstav för bokstav, sedan åker kameran ner i sandlådan
@@ -328,7 +343,7 @@ impl Tittut {
         let kik_ljud = ["traktor-kik", "gravskopa-arm", "lastbil-kik"];
         let plats = ["torn", "hog", "hink"];
         // gömställenas bildmitt (x) i närbilderna: rundan slutar när fordonet är ute ur den bilden
-        let mitt = [-0.85, 0.28, 0.85];
+        let mitt = [TORN[0] - 0.12, HOG[0] - 0.22, HINK[0] + 0.12];
         // när förra rundans fordon är borta (lastbilen kör ut genom helbilden)
         let mut fri = 0.;
         // ordningen (Sanna 2026-12-18: "first they are behind sandhög and then hink suddenly and then coming in by the edge"):
@@ -339,72 +354,79 @@ impl Tittut {
             let ls = ljud_sort[nr];
             // 1. fordonet kör in på vägen och stannar mitt i bild, tutar. "Där är traktorn!" Mellan rundorna glider kameran (ett klipp mellan två lika bilder blinkade, Sanna 0:33)
             let a = if nr == 0 {
-                // traktorn retas först (Sanna 2026-12-19 1:13: "more teasing hinting by one item then another then reveal"): i helbilden sticker nosen fram
-                // bakom sandhögen (högen buktar), sedan, när den smitit bakom hinken, vickar hinken och nosen sticker fram på andra sidan.
-                // Sist kör den fram runt hinken (innanför sandlådans kant) och ut på vägen. Malin säger inget förrän den syns, barnet gissar
+                // traktorn retas först (Sanna 2026-12-19 1:13: "more teasing hinting by one item then another then reveal"): gömd bakom sandhögen
+                // sticker den fram nosen i luckan mellan högen och hinken (högen buktar), sedan, när den smitit bakom hinken, vickar hinken och
+                // nosen sticker fram till höger. Sist kör den fram runt hinken och ut på vägen. Malin säger inget förrän den syns, barnet gissar
                 k.glid(t, 1.1, "retas", None);
                 let tb = (t + 1.7).max(fri + 0.4);
-                f[0].hopp(tb - 1.0, HOG[0] + 0.02, BAKOM, 0., true);   // nosen åt vänster
-                f[0].x.extend([(tb, HOG[0] + 0.02), (tb + 0.5, -0.3), (tb + 1.1, -0.3), (tb + 1.5, HOG[0] + 0.02)]); f[0].backa.push((tb + 1.1, tb + 1.5));
+                let (h0, h1) = (HOG[0] + 0.07, 0.29);   // hytten bakom högens topp; nosen når 0,415, hinkens botten börjar vid 0,42
+                f[0].hopp(tb - 1.0, h0, BAKOM, 0., false);
+                f[0].x.extend([(tb, h0), (tb + 0.5, h1), (tb + 1.1, h1), (tb + 1.5, h0)]); f[0].backa.push((tb + 1.1, tb + 1.5));
                 bukt.push(tb - 0.15); b.fx(tb - 0.1, "sand", 0.3, json!({})); b.fx(tb, kik_ljud[0], 0.5, json!({}));
                 let t2 = tb + 3.0;
-                f[0].hopp(t2 - 0.8, 0.85, BAKOM, 0., false);   // bakom hinken, nosen åt höger
-                f[0].x.extend([(t2, 0.85), (t2 + 0.45, 1.1), (t2 + 1.0, 1.1), (t2 + 1.4, 0.92)]); f[0].backa.push((t2 + 1.0, t2 + 1.4));
+                let (bz, b0, b1) = (HINK[1] - 0.31, HINK[0] + 0.02, HINK[0] + 0.27);   // bakom hinken (kanten vid öppningen når z −0,47), nosen åt höger
+                f[0].hopp(t2 - 0.8, b0, bz, 0., false);
+                f[0].x.extend([(t2, b0), (t2 + 0.45, b1), (t2 + 1.0, b1), (t2 + 1.4, b0 + 0.07)]); f[0].backa.push((t2 + 1.0, t2 + 1.4));
                 rulla.push(t2 - 0.15); b.fx(t2 - 0.1, "studs", 0.25, json!({})); b.fx(t2, kik_ljud[0], 0.5, json!({}));
                 let t3 = t2 + 2.4;
-                let a = f[0].kurva(t3, &[(1.18, -0.28), (1.24, 0.05), (0.98, 0.36), (0.45, VAG + 0.02), (0.15, VAG)], 0.6);
+                let a = f[0].kurva(t3, &[(HINK[0] + 0.38, bz + 0.02), (HINK[0] + 0.46, HINK[1] + 0.1), (HINK[0] + 0.36, VAG - 0.24), (0.5, VAG + 0.02), (0.15, VAG)], 0.6);
                 k.glid(a - 1.5, 1.3, "vag", None);
                 b.motor(t3, a, ls, 0.4); f[0].gung.push(a);
                 a
             } else {
                 if r == 0 { klipp(&mut k, t, "vag"); } else { k.glid(t, 1.1, "vag", None); }
-                f[nr].hopp(t - 0.05, -1.3, 0.22, 0., false);
-                let a = f[nr].kurva(t + 0.3, &[(-0.55, 0.45), (-0.15, VAG + 0.02), (0.0, VAG)], 0.5); b.motor(t + 0.3, a, ls, 0.4); f[nr].gung.push(a);
+                f[nr].hopp(t - 0.05, -1.4, VAG - 0.08, 0., false);
+                let a = f[nr].kurva(t + 0.3, &[(-0.6, VAG + 0.12), (-0.15, VAG + 0.02), (0.0, VAG)], 0.5); b.motor(t + 0.3, a, ls, 0.4); f[nr].gung.push(a);
                 a
             };
             f[nr].tut.push(a + 0.35); b.tut(a + 0.35, nr, 0.8);
             let e = b.sag(a + 1.0, &format!("dar-{n}")) + 0.35;
             // 2. den svänger och kör ut ur bild, kameran står kvar, vi ser inte vart. "Borta!" först när den är ute (runda 2: "Oj! Nu gömmer sig lastbilen!", sedan "Kan du se var lastbilen tog vägen?", Sanna 0:46)
-            let ut: &[(f64, f64)] = if nr == 1 { &[(0.3, 0.42), (0.38, 0.6), (0.1, 0.68), (-0.35, 0.52), (-1.5, 0.35)] } else { &[(0.45, 0.4), (1.0, 0.27), (1.6, 0.15)] };
+            let ut: &[(f64, f64)] = match nr {
+                0 => &[(-0.45, VAG + 0.1), (-1.0, VAG - 0.03), (-1.6, VAG - 0.15)],   // traktorn kom runt hinken med nosen åt vänster: den kör vidare åt vänster (ingen vändning på stället)
+                1 => &[(0.3, VAG + 0.12), (0.38, VAG + 0.3), (0.1, VAG + 0.38), (-0.35, VAG + 0.22), (-1.5, VAG + 0.05)],
+                _ => &[(0.45, VAG + 0.1), (1.0, VAG - 0.03), (1.6, VAG - 0.15)] };
             let d1 = f[nr].kurva(e, ut, 0.55); b.motor(e, d1 + 0.3, ls, 0.36);
             let be = b.sag(f[nr].nar_ut(e, d1, 0., 0.95) + 0.3, &format!("borta-{rn}"));
             let hel = be + 0.6;
             // 3. helbild: alla tre gömställena, fordonet står redan gömt. "Var är …?" och barnet får titta en stund
             klipp(&mut k, hel, "hel");
             match nr {
-                0 => f[0].hopp(hel - 0.02, -0.7, -0.3, 0., false),                 // bakom tornet
-                1 => f[1].hopp(hel - 0.02, HOG[0] + 0.02, BAKOM, 0., false),        // bakom sandhögen
-                _ => f[2].hopp(hel - 0.02, 0.87, -0.09, 0.03, true),               // i hinken, backat in
+                0 => f[0].hopp(hel - 0.02, TORN[0], TORN_Z, 0., false),            // bakom tornet
+                1 => f[1].hopp(hel - 0.02, GRAV_X, BAKOM, 0., true),                // bakom sandhögen, armen åt vänster
+                _ => f[2].hopp(hel - 0.02, I_HINK, HINK[1] - 0.03, 0.03, true),    // i hinken, backat in
             }
             let mut q = b.sag(hel + 0.8, &format!("var-{n}")) + 0.4;
             // retningen: en liten kik och fordonets eget ljud. Malin säger inget, barnet gissar (Sanna 0:26: "let child guess first")
             let retas = |f: &mut [Fordon; 3], b: &mut Bygg, vicka: &mut Vec<f64>, rulla: &mut Vec<f64>, kt: &mut (f64, f64), l0: f64, gang: u8| match nr {
-                // andra kiken: traktorn knuffar fyrkanten bakifrån (i sidled, gömd, sidan når fyrkantens baksida z −0,20), cirkeln vickar, trillar ner till höger och rullar iväg
-                0 if gang == 1 => { f[0].z.extend([(l0, -0.3), (l0 + 0.16, -0.256), (l0 + 0.5, -0.3)]); f[0].las.push((l0 - 0.05, l0 + 0.6));
+                // andra kiken: traktorn knuffar fyrkanten bakifrån (i sidled, gömd, sidan når fyrkantens baksida), cirkeln vickar, trillar ner till höger och rullar iväg
+                0 if gang == 1 => { f[0].z.extend([(l0, TORN_Z), (l0 + 0.16, TORN_Z + 0.026), (l0 + 0.5, TORN_Z)]); f[0].las.push((l0 - 0.05, l0 + 0.6));
                        *kt = (l0 + 0.16, l0 + 0.4); vicka.push(l0 + 0.17);
                        b.fx(l0 + 0.14, "duns", 0.55, json!({})); b.fx(l0 + 0.16, "knack", 0.35, json!({}));
                        b.fx(l0 + 0.4 + TRILL_LAND, "klonk", 0.55, json!({})); b.fx(l0 + 0.4 + TRILL_LAND + 0.15, "rull", 0.4, json!({})); }
                 // första kiken i helbilden (Sanna 2026-12-21 1:25: "more peeking and maybe first behind onething and then another and then from side"):
                 // nosen till höger om fyrkanten, sedan bakdelen till vänster bakom trekanten, sist en snabb kik från sidan med ett litet tut
-                0 if gang == 0 => {
+                0 if gang == 0 => { let x0 = TORN[0];
                        // nosen och hela fronten (framhjulet, motorhuven, hytten) till höger om fyrkanten
-                       f[0].x.extend([(l0, -0.7), (l0 + 0.45, -0.38), (l0 + 1.15, -0.38), (l0 + 1.6, -0.7)]); f[0].backa.push((l0 + 1.15, l0 + 1.6));
+                       f[0].x.extend([(l0, x0), (l0 + 0.45, x0 + 0.32), (l0 + 1.15, x0 + 0.32), (l0 + 1.6, x0)]); f[0].backa.push((l0 + 1.15, l0 + 1.6));
                        b.fx(l0, kik_ljud[0], 0.5, json!({}));
                        // vänder sig gömd och kikar fram åt vänster, fronten förbi trekanten
                        let l1 = l0 + 2.3;
-                       f[0].hopp(l1 - 0.3, -0.7, -0.3, 0., true);
-                       f[0].x.extend([(l1, -0.7), (l1 + 0.5, -1.13), (l1 + 1.2, -1.13), (l1 + 1.7, -0.7)]); f[0].backa.push((l1 + 1.2, l1 + 1.7)); vicka.push(l1 + 0.3);
+                       f[0].hopp(l1 - 0.3, x0, TORN_Z, 0., true);
+                       f[0].x.extend([(l1, x0), (l1 + 0.5, x0 - 0.43), (l1 + 1.2, x0 - 0.43), (l1 + 1.7, x0)]); f[0].backa.push((l1 + 1.2, l1 + 1.7)); vicka.push(l1 + 0.3);
                        b.fx(l1, kik_ljud[0], 0.5, json!({}));
                        // vänder tillbaka och kikar snabbt från sidan med ett litet tut
                        let l2 = l1 + 2.4;
-                       f[0].hopp(l2 - 0.3, -0.7, -0.3, 0., false);
-                       f[0].x.extend([(l2, -0.7), (l2 + 0.3, -0.36), (l2 + 0.95, -0.36), (l2 + 1.3, -0.7)]); f[0].backa.push((l2 + 0.95, l2 + 1.3));
+                       f[0].hopp(l2 - 0.3, x0, TORN_Z, 0., false);
+                       f[0].x.extend([(l2, x0), (l2 + 0.3, x0 + 0.34), (l2 + 0.95, x0 + 0.34), (l2 + 1.3, x0)]); f[0].backa.push((l2 + 0.95, l2 + 1.3));
                        f[0].tut.push(l2 + 0.4); b.tut(l2 + 0.4, 0, 0.5); }
-                0 => { let ut = if gang == 0 { -0.94 } else { -0.86 };
-                       f[0].x.extend([(l0, -0.7), (l0 + 0.45, ut), (l0 + 0.95, ut), (l0 + 1.35, -0.7)]); f[0].backa.push((l0, l0 + 0.45)); vicka.push(l0 + 0.3);
-                       b.fx(l0, kik_ljud[0], 0.5, json!({})); }
-                1 => { let v = if gang == 0 { 45. } else { 30. }; f[1].arm(l0, l0 + 0.4, v); f[1].arm(l0 + 0.9, l0 + 1.3, 0.); b.fx(l0, kik_ljud[1], 0.55, json!({})); if gang == 1 { b.fx(l0 + 0.9, "sand", 0.4, json!({})); } }
-                _ => { if gang == 0 { f[2].x.extend([(l0, 0.87), (l0 + 0.45, 1.0), (l0 + 0.95, 1.0), (l0 + 1.35, 0.87)]); f[2].backa.push((l0, l0 + 0.45)); }
+                0 => {}
+                // grävskopan: först glider den en bit åt vänster och lyfter armen, så att armen och skopan sticker fram bredvid högen; andra gången står den kvar
+                // och sträcker armen rakt upp över högens topp (högen är för hög för en liten armrörelse, kameran ser uppifrån)
+                1 if gang == 0 => { f[1].x.extend([(l0, GRAV_X), (l0 + 0.45, GRAV_X - 0.145), (l0 + 1.0, GRAV_X - 0.145), (l0 + 1.4, GRAV_X)]); f[1].backa.push((l0 + 1.0, l0 + 1.4));
+                       f[1].arm(l0, l0 + 0.45, 40.); f[1].arm(l0 + 1.0, l0 + 1.4, 0.); b.fx(l0, kik_ljud[1], 0.55, json!({})); }
+                1 => { f[1].arm(l0, l0 + 0.5, 80.); f[1].arm(l0 + 1.1, l0 + 1.6, 0.); b.fx(l0, kik_ljud[1], 0.55, json!({})); b.fx(l0 + 1.1, "sand", 0.4, json!({})); }
+                _ => { if gang == 0 { f[2].x.extend([(l0, I_HINK), (l0 + 0.45, I_HINK + 0.13), (l0 + 0.95, I_HINK + 0.13), (l0 + 1.35, I_HINK)]); f[2].backa.push((l0, l0 + 0.45)); }
                        rulla.push(l0 + 0.15); b.fx(l0 + 0.1, kik_ljud[2], 0.55, json!({})); }
             };
             let mut kt = (knuff, trill);
@@ -432,17 +454,19 @@ impl Tittut {
             let fram;
             let t_ut;
             match nr {
-                // traktorn backar fram bakom klossarna, till vänster om fyrkanten bakom trekanten (Sanna 2026-12-19 1:51: "make tractor be bakom klossarna nu kom den fram till vänster")
+                // traktorn kör fram bakom klossarna, till vänster om fyrkanten bakom trekanten (Sanna 2026-12-19 1:51: "make tractor be bakom klossarna nu kom den fram till vänster").
+                // Nosen först (den vänder sig gömd, som i andra kiken), så att den sedan kör vidare ut åt vänster utan att vända på stället
                 0 => { t_ut = fe + 1.1;
-                       f[0].x.extend([(t_ut - 0.3, -0.7), (t_ut + 0.35, -1.25)]); f[0].backa.push((t_ut - 0.3, t_ut + 0.35));
+                       f[0].hopp(t_ut - 0.7, TORN[0], TORN_Z, 0., true);
+                       f[0].x.extend([(t_ut - 0.3, TORN[0]), (t_ut + 0.35, TORN[0] - 0.55)]);
                        b.fx(t_ut - 0.3, kik_ljud[0], 0.6, json!({})); f[0].gung.push(t_ut + 0.35); fram = t_ut + 0.4; }
-                // backar fram bakom högen till höger (mellan högen och hinken) med armen uppe och sand på skopan
+                // kör fram bakom högen åt vänster och mot oss, genom luckan mellan tornet och högen, med armen uppe och sand på skopan; stannar framför tornet
                 1 => { t_ut = fe + 1.1;
-                       f[1].x.extend([(t_ut - 0.3, HOG[0] + 0.02), (t_ut + 0.35, 0.44)]); f[1].arm(t_ut - 0.3, t_ut + 0.1, 35.); klump_t = [t_ut - 0.3, f64::MAX];
-                       b.fx(t_ut - 0.25, "sand", 0.8, json!({})); b.fx(t_ut - 0.2, kik_ljud[1], 0.6, json!({})); f[1].gung.push(t_ut + 0.35); fram = t_ut + 0.4; }
+                       fram = f[1].kurva(t_ut - 0.4, &[(-0.2, -0.2), (-0.42, -0.02), (-0.55, 0.16)], 0.8); f[1].arm(t_ut - 0.4, t_ut, 35.); klump_t = [t_ut - 0.4, f64::MAX];
+                       b.fx(t_ut - 0.25, "sand", 0.8, json!({})); b.fx(t_ut - 0.2, kik_ljud[1], 0.6, json!({})); f[1].gung.push(fram); }
                 // plötsligt: skjuter ut ur hinken, flaket först, och klossarna på flaket skramlar
                 _ => { t_ut = fe + 0.7;
-                       f[2].x.extend([(t_ut - 0.15, 0.87), (t_ut + 0.25, 1.24)]); f[2].lyft(t_ut - 0.05, t_ut + 0.2, 0.); f[2].backa.push((t_ut - 0.15, t_ut + 0.25)); f[2].gung.push(t_ut + 0.25);
+                       f[2].x.extend([(t_ut - 0.15, I_HINK), (t_ut + 0.27, I_HINK + 0.45)]); f[2].lyft(t_ut - 0.05, t_ut + 0.2, 0.); f[2].backa.push((t_ut - 0.15, t_ut + 0.27)); f[2].gung.push(t_ut + 0.27);
                        b.fx(t_ut - 0.15, kik_ljud[2], 0.7, json!({})); b.fx(t_ut, "pop", 0.3, json!({})); rulla.push(t_ut - 0.1); fram = t_ut + 0.3; }
             }
             let f0 = t_ut - UT[r];
@@ -458,23 +482,23 @@ impl Tittut {
             }
             // 6. den kör ut ur bild, kameran står kvar; rundan slutar när den är ute (inte medan den syns)
             let ut1 = match nr {
-                0 => f[0].kurva(s, &[(-1.32, 0.1), (-1.05, 0.34), (-0.4, 0.42), (0.6, 0.4), (1.3, 0.3)], 0.65),   // runt trekanten (bakom den lilla högen vid z 0,54), framför klossarna och ut åt höger
-                1 => f[1].kor(s, 1.9, BAKOM, 0.6),   // bakom hinken ut till höger
-                _ => f[2].kurva(s, &[(1.2, 0.24), (0.8, 0.44), (0.0, 0.44), (-0.8, 0.34), (-1.9, 0.2)], 0.85),   // svänger av framför hinken (innanför kanten) och kör ut åt vänster
+                0 => f[0].kurva(s, &[(-1.3, -0.47), (-1.5, -0.22), (-1.75, 0.15), (-2.1, 0.3)], 0.65),   // rakt fram åt vänster, i en båge mot oss förbi den lilla högen (−1,6, −0,5), och ut
+                1 => f[1].kurva(s, &[(-0.8, 0.5), (-1.2, 0.62), (-1.9, 0.66)], 0.6),   // rakt fram över sin lilla sandhög (den ligger mellan hjulen) och ut åt vänster
+                _ => f[2].kurva(s, &[(I_HINK + 0.36, HINK[1] + 0.04), (I_HINK + 0.3, HINK[1] + 0.3), (I_HINK + 0.2, HINK[1] + 0.6), (0.4, VAG - 0.04), (0.0, VAG), (-0.8, VAG - 0.02), (-1.9, VAG - 0.08)], 0.85),   // rullar fram i en båge runt hinkens kant och kör ut åt vänster på vägen
             };
             b.motor(s, ut1, ls, 0.34);
             // rundan slutar när fordonet lämnat närbilden; lastbilen syns sedan i helbilden tills den kört ut även ur den
             t = f[nr].nar_ut(s + 0.8, ut1, mitt[nr], 0.8).max(s + 1.0) + 0.3;
-            fri = if nr == 2 { f[2].nar_ut(s + 0.8, ut1, 0.05, 1.3) + 0.05 } else { t };
+            fri = if nr == 2 { f[2].nar_ut(s + 0.8, ut1, 0.05, 1.05) + 0.05 } else { t };
             f[nr].bort(fri);
         }
 
         // finalen: på vägen kör traktorn ända fram till kameran ("Så nära!"), backar ut, och på "ut" tittar nosen in igen
         k.glid(t, 1.1, "nara", None);
         f[0].hopp(t - 0.05, -1.7, VAG, 0., false);
-        let a2 = f[0].kurva(t + 0.2, &[(-0.6, VAG), (-0.3, 0.4), (-0.1, 0.62)], 0.45); b.motor(t + 0.2, a2, "traktor-leksak", 0.4);   // svänger fram mot kameran
+        let a2 = f[0].kurva(t + 0.2, &[(-0.6, VAG), (-0.3, VAG + 0.1), (-0.1, VAG + 0.32)], 0.45); b.motor(t + 0.2, a2, "traktor-leksak", 0.4);   // svänger fram mot kameran
         let nf = b.sag(a2 + 0.3, "nara-1") + 0.2;
-        let bak = f[0].kurva(nf, &[(-0.3, 0.4), (-0.6, VAG), (-1.2, VAG)], 0.55); f[0].backa.push((nf, bak)); b.motor(nf, bak, "traktor-leksak", 0.35); b.fx(nf, "pip", 0.35, json!({}));
+        let bak = f[0].kurva(nf, &[(-0.3, VAG + 0.1), (-0.6, VAG), (-1.2, VAG)], 0.55); f[0].backa.push((nf, bak)); b.motor(nf, bak, "traktor-leksak", 0.35); b.fx(nf, "pip", 0.35, json!({}));
         let t_ut4 = bak + 1.0;
         b.sag(t_ut4 - UT[3], "tittut-4");
         f[0].x.extend([(t_ut4 - 0.3, -1.2), (t_ut4 + 0.25, -0.62)]); f[0].gung.push(t_ut4 + 0.25); b.fx(t_ut4 - 0.3, "traktor-kik", 0.5, json!({}));
@@ -483,7 +507,7 @@ impl Tittut {
 
         // tutet: alla tre kör in i en rad på vägen och tutar ett i taget medan Malin säger namnen
         k.glid(t, 1.0, "rad", None);
-        let rad = [-0.42, 0.0, 0.42];
+        let rad = [-0.46, 0.0, 0.47];   // skopan når 0,23 framför grävskopan, lastbilens flak 0,18 bakom den
         for (i, ff) in f.iter_mut().enumerate() { ff.hopp(t - 0.05, -1.4 - (2 - i) as f64 * 0.45, VAG, 0., false); ff.arm(t - 0.05, t - 0.04, -8.); }
         let framme = (0..3).map(|i| { let s0 = t + 0.2 + (2 - i) as f64 * 0.35; let x = f[i].kor(s0, rad[i], VAG, 0.75); b.motor(s0, x + 0.2, ljud_sort[i], 0.25); f[i].gung.push(x); x }).fold(0., f64::max);
         t = framme + 0.5;
@@ -503,6 +527,11 @@ impl Tittut {
         let n = (duration * FPS as f64) as usize;
         let kam: Vec<Kam> = (0..=n).map(|i| k.vid(i as f64 / FPS as f64)).collect();
         for ff in f.iter_mut() { ff.forbered(duration); }
+        // SPAR=fil: var fordonen står varje bildruta (x, z, y, riktning), till kontroll.py som räknar att inget går genom något
+        if let Some(fil) = std::env::var_os("SPAR") {
+            let spar_ut: Vec<Value> = f.iter().map(|ff| json!((0..=n).map(|i| { let t = i as f64 / FPS as f64; let (x, z) = ff.pos(t); [x, z, spar(&ff.y, t), ff.rikt[i]] }).collect::<Vec<_>>())).collect();
+            std::fs::write(fil, json!({ "fps": FPS, "trill": trill, "fordon": spar_ut }).to_string()).expect("SPAR");
+        }
         let ljud = ljud::las(&Value::Array(b.ljud).to_string(), &rot);
         Tittut {
             rot, ljud, duration, scen: vl.scen, renderer: bild::renderer(), kam, f, hog, hink, cirkel, klump, skopa, hink_rot, cirkel_rot, hog_skala,
@@ -563,11 +592,13 @@ impl Tittut {
         let nu = s.world_matrix(self.skopa);
         // skopans läge när ett korn lämnar läppen (grävskopan står still då)
         let f = &self.f[1];
+        let rikt = |t: f64| Quat::from_rotation_y(f.rikt[((t * FPS as f64).round() as usize).min(f.rikt.len() - 1)] as f32);
         let da = |t: f64| { let (x, z) = f.pos(t);
-            Mat4::from_translation(v3(x, Y0 + spar(&f.y, t) + 0.12, z)) * Mat4::from_rotation_z(spar(&f.armv, t).to_radians() as f32)
+            Mat4::from_translation(v3(x, Y0 + spar(&f.y, t) + 0.12, z)) * Mat4::from_quat(rikt(t)) * Mat4::from_rotation_z(spar(&f.armv, t).to_radians() as f32)
                 * Mat4::from_translation(vec3(0.175, 0., 0.)) * Mat4::from_rotation_z(self.skopvinkel(t) as f32) };
         // mitten på högen på marken: rakt under läppen när skopan är tippad
-        let mitt = { let l = da(a1 + 0.6).transform_point3(vec3(0.066, -0.056, 0.)); vec3(l.x + 0.03, Y0 as f32 + 0.002, l.z) };
+        let hall = rikt(a1 + 0.6);   // högen ligger längs grävskopan, lite framför läppen
+        let mitt = { let l = da(a1 + 0.6).transform_point3(vec3(0.066, -0.056, 0.)) + hall * vec3(0.03, 0., 0.); vec3(l.x, Y0 as f32 + 0.002, l.z) };
         let tr = self.korn.iter().map(|g| {
             let t1 = a1 + RINN * g.ordn;   // släpper
             let t2 = t1 + GLID;            // vid läppen
@@ -578,7 +609,7 @@ impl Tittut {
                 let (h, l) = (vec3(0.05, 0.014, start.z), vec3(0.066, -0.056, start.z));
                 nu.transform_point3(start * w * w + h * 2. * u * w + l * u * u)
             } else {
-                let l = da(t2).transform_point3(vec3(0.066, -0.056, start.z)); let m = mitt + g.mal;
+                let l = da(t2).transform_point3(vec3(0.066, -0.056, start.z)); let m = mitt + hall * g.mal;
                 let (v0, h) = (0.2, (l.y - m.y) as f64);
                 let tid = (-v0 + (v0 * v0 + 2. * TYNGD * h).sqrt()) / TYNGD; let u = t - t2;
                 if u < tid { let q = (u / tid) as f32; vec3(lerp(l.x as f64, m.x as f64, q as f64) as f32, l.y - (v0 * u + TYNGD * u * u / 2.) as f32, l.z + (m.z - l.z) * q) }
@@ -592,6 +623,8 @@ impl Tittut {
 
     fn kamera(&self, t: f64) -> Camera {
         let c = self.kam[((t * FPS as f64).round() as usize).min(self.kam.len() - 1)];
+        // OVAN=1: hela sandlådan rakt uppifrån, för att se att ingen väg går genom en sak (strip/onion, se README)
+        if std::env::var_os("OVAN").is_some() { return Camera::perspective(22.).position(vec3(0., 6., 0.4)).look_at(vec3(0., 0., 0.05)).clip(0.05, 60.); }
         Camera::perspective(c.fov as f32).position(v(c.pos)).look_at(v(c.mal)).clip(0.05, 60.)
     }
 
@@ -613,6 +646,11 @@ impl Video for Tittut {
         let b = self.bild3d(t);
         // kritringen sluter sig över vägens mitt när fordonen kört ut (Kritans musik-receptet: kritring till svart)
         let ov: Vec<Svgr<'a>> = bild::kritiris(t, self.iris, bild::skarm(&self.kamera(t), v3(0., Y0 + 0.08, VAG))).into_iter().collect();
-        bild::ram(&b, GRADERING, svgr!(<g>{ov}</g>))
+        // som bild::ram men utan vinjetten: den gjorde den vita bakgrunden grå i hörnen
+        svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
+            <defs><filter id="gradering" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={GRADERING} /></filter></defs>
+            <image href={b.href()} x="0" y="0" width="1920" height="1080" filter="url(#gradering)" />
+            {ov}
+        </svg>)
     }
 }

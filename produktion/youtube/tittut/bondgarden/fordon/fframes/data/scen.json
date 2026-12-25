@@ -1,20 +1,20 @@
 {
- "bakgrund": "#e9d9c2",
+ "bakgrund": "#cfe8f8",
  "ljus": [
   {
    "typ": "HemisphereLight",
    "farg": "#fffdf7",
-   "styrka": 1.73,
-   "mark": "#cfc6b8"
+   "styrka": 2,
+   "mark": "#ebd3ae"
   },
   {
    "typ": "DirectionalLight",
-   "farg": "#fff1dd",
-   "styrka": 2.27,
+   "farg": "#fff0d8",
+   "styrka": 2.6,
    "fran": [
-    -2.2,
-    3.4,
-    3
+    -2.4,
+    3.2,
+    -1.8
    ],
    "mal": [
     0,

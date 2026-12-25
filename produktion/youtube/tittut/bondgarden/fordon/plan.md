@@ -58,17 +58,29 @@ Sanna 2026-12-25: *"i like the fordon and malin lines but at one point there is 
 - **Fågelljudet i stället för traktorns tuta:** hitta stället och byt. Tutorna går redan genom `leksakstut` (`b.tut`), inte `tuta-tut`. Misstänkta, i den ordningen: `pip` när traktorn backar i finalen (strax efter *"Så nära!"*, ca 2:07, `lib.rs` raden med `f[0].backa`), det svaga tutet i traktorns tredje kik (`b.tut(l2 + 0.4, 0, 0.5)`, ca 1:40) och `traktor-kik` (urverket). Fråga Sanna om tiden om det inte hörs direkt.
 - **Hela ljudbilden gås igenom:** motorer, kikljud, sand, duns/klonk/rull, nivåer mot Malin och musiken.
 
-## 2026-12-25: nytt utseende, fyra prov (väntar på Sannas val)
+## 2026-12-25: nytt utseende (prov C, byggt, väntar på granskning)
 
-Sanna: *"place the items closer and sand pile a bit closer to viewer for some dimension. no edhes left and right to sandlåda. white bg"* och *"try some diffrent compositions, light and such. aim for stunning visuals and clear game"*.
+Sanna: *"place the items closer and sand pile a bit closer to viewer for some dimension. no edhes left and right to sandlåda. white bg"* och *"try some diffrent compositions, light and such. aim for stunning visuals and clear game"*. Fyra stillbildsprov A–D (`sandladan/prov-2026-12-25/alla.jpg`); Sanna valde **C** (*"Build C"*).
 
-Fyra stillbildsprov i `sandladan/prov-2026-12-25/` (`alla.jpg`, `a.jpg`–`d.jpg`: tomt till vänster, mitt i leken till höger), byggda med `sandladan/index.html?vy=hel|spel&var=a|b|c|d` (`PROV` överst i `sandladan.js`). Utan `var` är scenen som i filmen 23/12, så exporten och filmen är orörda.
+**C, som det är byggt** (`sandladan/sandladan.js`, fast, den gamla uppställningen finns bara i git):
 
-Gemensamt i proven: benvit bakgrund (`#FAF8F2`, ingen himmel, inga kullar), bara bakkanten kvar av sandlådan (tre plankor i rad ut ur bild), sakerna ca 1,1 m i bredd i stället för 1,55, vägen framför högen (z 0,6) med svaga hjulspår, en mjuk ljusfläck mitt i sanden och fotskuggor under sakerna.
+- Enfärgad ljus bakgrund (först benvit `#FAF8F2`, se Bakgrundsfärgen), ingen himmel, inga kullar, inget gräs. Bara bakkanten kvar av sandlådan (tre plankor i rad ut ur bild).
+- Sakerna tätt i en triangel i djupled: tornet bak till vänster (−0,52, −0,30), sandhögen främst i mitten (0,06, 0,14), hinken bak till höger (0,62, −0,26). Vägen framför högen (z 0,62).
+- Kameran uppifrån (ca 20° ner), som en spelplan, bildvinkel 24° i helbilden. Solen snett bakifrån vänster, skuggorna faller mot oss. Ingen vinjett (den gjorde det vita grått i hörnen).
+- Högen är högre och rundare (0,36 hög), annars syns grävskopan över den från den höga kameran. Starkare kontaktskugga under hjulen, så att fordonen står i sanden.
 
-- **A** rak kamera lite uppifrån, mjukt ljus snett från vänster. Högen främst i mitten.
-- **B** samma uppställning, kameran snett från höger, låg varm sol från vänster med långa skuggor.
-- **C** kameran högre (ca 23° ner), som en spelplan; solen snett bakifrån så att skuggorna faller mot oss. Minst vitt i bild.
-- **D** sakerna på rad i djupled (tornet längst bak, hinken närmast), kameran snett från vänster, solen bakifrån höger. Här är hinken närmast, inte högen.
+**Det som ändrats i leken** (`fframes/src/lib.rs`), för att uppställningen är en annan:
 
-**Sedan:** vald uppställning skrivs in fast i `sandladan.js`, exporteras om, och vägarna, kikarna och vyerna i `fframes/src/lib.rs` flyttas till de nya platserna (alla koordinater där gäller den gamla uppställningen). Kontroll att inget går genom något, sedan en `--snabb`-förhandsvisning.
+- Grävskopan står gömd med armen åt vänster. Första kiken: armen sticker fram till vänster om högen. Andra: armen rakt upp över toppen. Den kommer fram genom luckan mellan tornet och högen, mot oss, tömmer skopan framför tornet och kör ut åt vänster.
+- Traktorn retas bakom högen (nosen i luckan mot hinken) och bakom hinken, i en låg bild snett från höger (annars syns den över sakerna). Efter "Där!" kör den vidare ut åt vänster. Bakom tornet kikar den höger, vänster, höger som förut; den kommer fram med nosen först till vänster och kör ut åt vänster.
+- Den gula cirkeln rullar en kortare båge och stannar framför fyrkantens högra hörn.
+- Ingen vänder på stället längre: riktningen följer sträckan (inte tiden), och de tre starter som förr snurrade fordonet (traktorn efter "Där!", traktorn efter tittut, lastbilen vid hinken) har fått riktiga vägar.
+- Raden i slutet står lite glesare (skopan nuddade lastbilen).
+
+**Kontroll:** `fframes/kontroll.py` räknar varje bildruta att inget fordon går genom tornet, högen, hinken, plankan eller ett annat fordon, och att inget vänder på stället (se `fframes/README.md`). Tom 25/12. Gömställena och kikarna är tittade på i täta bilder.
+
+**Bakgrundsfärgen:** Sanna frågade *"what color should bg be?"*. Fyra toner i `sandladan/prov-2026-12-25/bakgrund.jpg` (benvit, ljusblå `#DDEFFB`, grädde, mint). Sanna först *"Keep white"*, sedan *"try another color"*, *"maybe light yellow"* och till sist *"ljusblå"*: sex färger i `bakgrund-2.jpg`, två ljusgula i `bakgrund-gul.jpg`. **Nu ljusblå `#CFE8F8`** (nr 1 i `bakgrund-2.jpg`). Väntar på Sannas ja. Filmerna i de tre färgerna ligger i `fframes/film/`: `fordon-c.mp4` (benvit), `fordon-c-gul.mp4` (ljusgul `#FFF6CF`), `fordon-c-bla.mp4` (ljusblå).
+
+**Ljusare sand och mörkgrå grävskopa (25/12):** Sanna: *"maybe a bit lighter sand"* och *"maybe another color for grävskopa, dark gray or dark brown"*. Marken och vägen är ljusare (högen har kvar sin ton, så att den syns mot marken). Grävskopans kropp är mörkgrå `#4E535C` i stället för gul, bara i den här scenen (`KROPP` i `sandladan.js`, GLB:n i `produktion/sculta/fordon-tra/` är orörd); armen är orange och skopan grå som förut. Mörkbrun `#6A4630` provades (`sandladan/prov-2026-12-25/gravskopa-farg.jpg`) och låg för nära högen och plankan. Väntar på Sannas ja. Miniatyren visar den gula grävskopan och blå himmel: görs om när utseendet är godkänt.
+
+**Förhandsvisningen** är `fframes/film/fordon-c-bla.mp4` (kort 121 på feedbacksidan). `fframes/film/fordon.mp4` är kvar som den uppladdade filmen (YouTube 20/1, mixarna läser den) tills C är godkänd; då renderas C dit, YouTube-filmen byts och kapitlen i `youtube.md` mäts om. Ljudet är orört (se 28/12 ovan).

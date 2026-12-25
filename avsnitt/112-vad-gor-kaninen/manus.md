@@ -10,9 +10,10 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-24 (*"Approve script"*). Förslagen under *Öppet* gäller tills Sanna säger annat: *tvättar sig* och *torkar sig*, *blundar* sist, *"God natt, grisen!"* | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ **alla fjorton sakerna har urklipp** i `assets/rekvisita/<sak>/cut/`, inga nya saker. Sanna valde 2026-12-24 **blått badkar med kran** (`badkar-bla-kran`) och **rutig handduk** (`handduk-rutig`), samma som i riggprovet | *Saker på papperet* nedan, [valbilden](rorelser/val-badkar-och-handduk.png) |
-| 3 · Röst | **kan spelas in tidigast 2026-12-28** (Sanna 2026-12-24: *"we cant record until 28 dec"*). Till dess görs det som inte behöver rösten: grind 2 och 4 | [`rost.txt`](rost.txt) |
+| 3 · Röst | ✅ **godkänd för inspelning 2026-12-28** (Sanna 2026-12-25: *"ja spela in sen 28"*), 58 rader, 1 502 tecken, ligger i kön efter 117. Till dess görs det som inte behöver rösten: grind 2 och 4 | [`rost.txt`](rost.txt) |
 | 4 · Ljud | genomgången mot ljudbankens anteckningar 2026-12-24: **allt finns, inga nya ljud**. Bytt ur första förslaget: `klunk` (är mjölk som hälls) → `slurp-3`–`6` (`slurp-1` och `-2` är tysta), `noff-gullig` → bara `-2` och `-4`. Ingen har lyssnat för den här filmen, se *Ljuden* nedan | kolumnen *Ljud* under Rader |
-| Rörelserna (före 5) | **riggprov klart 2026-12-24, rättat samma kväll efter Sannas sex punkter, väntar på Sanna** under *Att granska* (`112-rorelser`): alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
+| Rörelserna (före 5) | ✅ **riggprovet godkänt av Sanna 2026-12-25** (*"Godkänn provet"*), med lila vägg och de sex punkterna från 24/12 rättade: alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
+| Väggen (före 5) | ✅ **lila** `#9A86BE`, vald av Sanna 2026-12-25 (*"Lila"*; kvällsblå och teal provades), med svagt mönster och kritstreck enligt receptet. Samtidigt: golvskuggor som i 117 och 118, och en jämn vit kant på täcket | [vaggfarger.jpg](rorelser/vaggfarger.jpg), `fframes/vaggen.py`, `vaggen()` och `skuggorna()` i `src/video.rs` |
 | 5 · Animatik | – (väntar på rösten) | – |
 | 6 · Scenen | craten `ord112` finns med rörelserna, men ingen film (remsan, gången mellan sakerna, märkena och titeln saknas) | [`fframes/`](fframes/) |
 
@@ -23,7 +24,7 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 | **Titel** | Vad gör kaninen? (avsnitt 112) |
 | **YouTube-titel (förslag)** | *Vad gör kaninen? Badar, borstar tänderna, läser \| Första orden för små barn \| Lilla Kritan* |
 | **Figurer (2)** | **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) bär filmen, **grisen** ([`grisen-greta`](../../karaktarer/grisen-greta.md)) läser på golvkudden |
-| **Plats (1)** | papperet: benvitt `#FAF8F2`, en tunn ljus kritlinje som golv. Inga grästuvor, det är inne |
+| **Plats (1)** | väggen och golvet ur receptet ([*Väggen och golvet*](../../format/kritans-ord-pa-papperet.md)): färgad vägg med svagt mönster, kritstreck i nederkanten, benvitt golv `#FAF8F2` |
 | **Orden (9)** | tvättar sig, dricker, badar, plaskar, torkar sig, borstar, kramar, läser, blundar |
 | **Utbyggnaderna** | tassarna, välling, i badkaret, med ankan, öronen, tänderna, nallen, en bok |
 | **Felgissningar (3)** | *Dricker kaninen?* (badar), *Badar kaninen?* (borstar), *Plaskar grisen?* (läser). Varje felord har filmen redan lärt ut |
@@ -41,7 +42,7 @@ Från vänster till höger på remsan. Allt finns i `rekvisita/` och `assets/rek
 | Pallen med vällingflaskan | `pall`, `vallingflaska` | dricker |
 | Badkaret, badankan, handduken över kanten | `badkar-bla-kran`, `badanka`, `handduk-rutig` | badar, plaskar, torkar sig |
 | Nallen | `nalle` | kramar |
-| Golvkudden och bilderboken, grisen sitter där | `golvkudde` (från 109), `bilderbok` (stängd, sedd framifrån) | läser |
+| Golvkudden och bilderboken, grisen sitter där | `golvkudde` (från 109), bilderboken **öppen**, sedd utifrån (`fframes/boken.py` och `boken()`), gjord av `bilderbok` | läser |
 | Sängen med kudden och täcket | `sangen`, `kudde`, `tacket` | blundar |
 | Golvlinjen, skummet, vattnet ur kranen, dropparna | kod | – |
 
@@ -55,8 +56,8 @@ Byggt 2026-12-24 i `fframes/`: rörelserna är rena tal i `src/rorelser.rs` (en 
 
 | Fil | Vad |
 |---|---|
-| [`rorelser/rorelser-prov.mp4`](rorelser/rorelser-prov.mp4) | provfilmen, 91 s: tio klipp i manusordning (*läser* är två: grisen ensam, sedan båda) |
-| [`rorelser/kontaktark.jpg`](rorelser/kontaktark.jpg) | sex bilder per klipp |
+| [`rorelser/rorelser-prov.mp4`](rorelser/rorelser-prov.mp4) | provfilmen med lila vägg (2026-12-25), 91 s: tio klipp i manusordning (*läser* är två: grisen ensam, sedan båda) |
+| [`rorelser/kontaktark.jpg`](rorelser/kontaktark.jpg) | en bild var 1,9 sekund, med den lila väggen |
 | [`rorelser/marken/`](rorelser/marken/) | nio kandidater till klistermärkena, en per ord (hela bilden, inte frilagda) |
 | [`rorelser/val-badkar-och-handduk.png`](rorelser/val-badkar-och-handduk.png) | valet, avgjort: C (blått med kran) och 2 (rutig) |
 
@@ -65,7 +66,9 @@ Valt under bygget:
 - **Kranen** på handfatet är ritad i kod, högre än bildens, så att tassarna får plats under strålen. Muggen med tandborsten står på handfatets vänstra kant, bara i *borstar*.
 - **Badet** har två bilder med raka klipp: helbild när kaninen hoppar i och ur, halvnära när den sitter i.
 - **Kaninen läser** bredvid grisen med nallen i knät. Den ena tassen håller i boken.
-- **Bladet** som vänds syns bara ovanför pärmen, eftersom boken bara finns stängd.
+- **Boken är öppen och vi ser utsidan** (Sanna 2026-12-25: *"change to open book on open book reading scene"*, sedan *"book is backwards"*, *"you should see outside of book"*, godkänd samma dag: *"Godkänn boken"*): pärmarna med ryggen i mitten och moroten på framsidan är mot oss, sidorna mot grisen. Bara sidornas överkant syns, och bladet som vänds sticker upp där. En version med sidorna mot oss godkändes först och togs sedan bort.
+
+Ändrat 2026-12-25: lila vägg, golvskuggor (en figur eller nalle som lyfter tappar sin skugga, i badet ligger bara badkarets) och täckets vita kant ritad i kod, eftersom bilden sträcks olika mycket på bredden och höjden (`tacket-utan-kant.png`). Rörelserna är oförändrade.
 
 Rättat 2026-12-24 kväll efter Sannas granskning (förra filmen i `rorelser/aldre/`):
 
@@ -135,10 +138,10 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 | **8 · läser** | | | |
 | 35 | Golvkudden glider in. Grisen sitter på den med en bilderbok. Kaninen stannar bredvid | Titta, grisen! Hej, grisen! | `noff-gullig-2` |
 | 36 | Halvnära grisen, den tittar i boken och vänder blad. Gisspaus | Vad gör grisen? | `bokblad` |
-| 37 | Grisen tittar upp över bokens kant | Plaskar grisen? | – |
+| 37 | Grisen tittar upp från boken | Plaskar grisen? | – |
 | 38 | Grisen skakar på huvudet, kaninen fnissar | Nej! | `noff-fniss`, `kanin-ny-fniss` |
 | 39 | Grisen tittar i boken igen. Märket *läser* | Läser! | `pop`, `bokblad` |
-| 40 | Närbild grisen bakom boken, ögonen följer raden | Grisen läser. | – |
+| 40 | Närbild grisen bakom den öppna boken, ögonen följer raden | Grisen läser. | – |
 | 41 | Kaninen sätter sig bredvid på kudden med nallen i knät, tassarna sticker ut. Grisen håller boken mellan dem | Kaninen läser också! | `landa-mjuk` |
 | 42 | Helbild, båda tittar i boken, grisen vänder blad | De läser en bok. | `bokblad` |
 | 43 | Kaninen gäspar, reser sig och vinkar. Grisen vinkar och stannar kvar. Kaninen går vidare åt höger | God natt, grisen! | `gaspning-2`, `noff-gullig-4`, `smasteg` |
@@ -162,7 +165,7 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 - **Nallen följer med** från rad 31 till sängen: under armen när kaninen går, i knät när den sitter.
 - **Sitter:** tassarna sticker ut på golvkudden och på sängen ([[fotter-aldrig-gomda]]). **Sover:** liggande på sidan ([[sova-liggande]]).
 - **Blundar är inte sover:** kaninen sitter upp och kikar med ett öga i gisspausen, så att barnet ser att den är vaken. Först efter ordet lägger den sig.
-- **Boken** finns bara stängd och framifrån. Grisen håller den upprätt framför sig med pärmen mot oss och tittar över kanten, så syns det att den läser utan en ny bild.
+- **Boken** hålls öppen framför grisen med utsidan mot oss. Blicken följer raden nere i boken.
 
 ## Ljuden
 

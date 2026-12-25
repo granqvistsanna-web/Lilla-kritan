@@ -22,6 +22,10 @@ fn main() -> ExitCode {
     if let Some(i) = ["strutsen", "noshorningen", "krokodilen", "flodhasten"].iter().position(|n| *n == val) { return kor(&kresa_stopp::flod::Flod::new(i)); }
     if val == "slut-floden" { let f = kresa_stopp::slut_floden::SlutFloden::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
     if val == "vagen-in-floden" { return kor(&kresa_stopp::flod::VagenInFloden::new()); }
+    // 120, src/hav.rs
+    if let Some(i) = ["krabban", "skoldpaddan", "blackfisken", "delfinen"].iter().position(|n| *n == val) { return kor(&kresa_stopp::hav::Hav::new(i)); }
+    if val == "vagen-in-havet" { return kor(&kresa_stopp::hav::VagenInHavet::new()); }
+    if val == "slut-havet" { let f = kresa_stopp::slut_havet::SlutHavet::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
     if val == "vagen-in-djungeln" { return kor(&kresa_stopp::djungel::VagenInDjungeln::new()); }
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);
     let mut lejonet = StoppFilm::new(LEJONET, Some(&giraffen));

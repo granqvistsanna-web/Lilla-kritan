@@ -29,6 +29,8 @@ SHORTS = {
     '077': [(1, 'skalen-ar-tom', 23.95, 61.6), (2, 'kon-vill-ata-forst', 73.28, 110.3)],
     '078': [(1, 'dropp-dropp', 25.25, 63.3), (2, 'ett-lov-som-gar', 75.07, 108.8)],
     '080': [(1, 'vattna-vattna', 23.7, 62.3), (2, 'en-bla-och-en-rod-fagel', 64.3, 102.0)],
+    # 090 bara i helskärm (--staende boken), 2026-12-25; .sv.srt ur rader.json, korrelerad mot filmens ljud.
+    '090': [(1, 'asnan-ater-det-gamla-hoet', 70.1, 92.4)],
     # Kritans musik 081–089 (musikvideor), 2026-12-17: en short per sång, vers + refräng (klippt på radens början/slut). .sv.srt = sångtexten, tider ur takt.mjs.
     '081': [(1, 'refrangen', 10.2, 48.8)],
     '082': [(1, 'refrangen', 12.2, 38.9)],

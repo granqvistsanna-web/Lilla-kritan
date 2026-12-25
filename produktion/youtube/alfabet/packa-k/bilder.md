@@ -1,6 +1,6 @@
 # Bilderna till ABC väska K
 
-Sju nya bilder i Google Flow (Nano Banana, 0 krediter, `max_credits: 0`), två tagningar av varje. Manuset är godkänt (Sanna 2026-12-25). Sanna väljer tagning. **Läget per bild står sist i [`manus.md`](manus.md).**
+Sju nya bilder i Google Flow (Nano Banana, 0 krediter, `max_credits: 0`), två tagningar av varje. Manuset är godkänt (Sanna 2026-12-25). **Valda och urklippta 2026-12-25** (Sanna tog Claudes förslag: pannlampan 1, kartan 2, korven 1, klockan 1, tältet 1, påsen 1, fjädern 1). **Läget per bild står sist i [`manus.md`](manus.md).**
 
 - **Bild 1 (pannlampan)** har `assets/karaktarer/algen-ella/klader/algen-utan-ansikte.png` som enda referens, samma som halmhatten i B. Lampan klipps ut och läggs i riggens huvud.
 - **Bild 2–5 och 7** har `assets/rekvisita/kudde/kudde-v2.jpeg` och `assets/rekvisita/bank/original/bank-2-2k.jpeg` som stilreferenser. **Bild 6** får den valda bild 5 som tredje referens, så att påsen och tältet har samma färg.

@@ -4,8 +4,8 @@ const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/s
 const H = dirname(fileURLToPath(import.meta.url)), ROT = join(H, '../../..'), A = '/avsnitt/120-bussen-till-havet/';
 const S = [
   { n: '1-snackan', k: 'snacka', bild: A + 'fika/underlag/snacka.png', wh: [860, 676], s: 0.86, mitt: [1235, 500], botten: '#6CB8EE', platta: '#8CCBF5', plr: [560, 400], linje: 'hsl(355 45% 27%)', vanta: [420, -250] },
-  { n: '2-sjograset', k: 'sjogras', bild: A + 'lager/gras-knippe.png', wh: [361, 448], s: 1.44, mitt: [1235, 500], botten: '#EE6C5F', platta: '#F48B7E', plr: [540, 400], linje: 'hsl(125 45% 17%)', vanta: [390, -220] },
-  { n: '3-korallen', k: 'korall', bild: A + 'lager/korall-rosa.png', wh: [644, 861], s: 0.78, mitt: [1235, 498], botten: '#A78BD9', platta: '#BCA5E6', plr: [560, 400], linje: 'hsl(350 50% 26%)', vanta: [420, -240], fiskar: true },
+  { n: '2-sjograset', k: 'sjogras', bild: A + 'lager/sjogras-fika.png', wh: [430, 900], s: 0.8, mitt: [1235, 494], botten: '#EE6C5F', platta: '#F48B7E', plr: [540, 400], linje: 'hsl(125 45% 17%)', vanta: [360, -220] },
+  { n: '3-korallen', k: 'korall', bild: A + 'lager/korall-orange.png', wh: [749, 548], s: 0.98, mitt: [1235, 498], botten: '#A78BD9', platta: '#BCA5E6', plr: [560, 400], linje: 'hsl(16 65% 24%)', vanta: [420, -240], fiskar: true },
 ].map(s => ({ ...s, kontur: JSON.parse(readFileSync(join(H, s.k + '-kontur.json'))) }));
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 await p.route('http://lk/**', r => { const u = decodeURIComponent(new URL(r.request().url()).pathname);
@@ -20,7 +20,7 @@ for (const s of S) for (const [lage, k] of [['ritar', 0.45], ['fragan', 1], ['sv
     const krita = svar ? '' : lage === 'fragan' ? kritaBild(cx + s.vanta[0], cy + s.vanta[1], { v: KRITAN.VINKEL_VANTAR }) : kritaBild(x0 + s.s * m.spets[0], y0 + s.s * m.spets[1]);
     o.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="${s.botten}"/>
       <ellipse cx="${cx}" cy="${cy}" rx="${s.plr[0]}" ry="${s.plr[1]}" fill="${s.platta}"/>
-      ${svar && s.fiskar ? fisk('gul', cx - 330, cy - 40, 180, 0) + fisk('bla', cx + 95, cy + 95, 165, 0) : ''}
+      ${svar && s.fiskar ? fisk('gul', cx - 465, cy + 20, 180, 0) + fisk('bla', cx - 330, cy - 235, 165, 0) : ''}
       <g transform="translate(${x0} ${y0}) scale(${s.s})">${svar ? `<image href="${s.bild}" width="${w}" height="${h}"/>` : m.html}</g>
       <image href="${A}fika/underlag/nalle-${svar ? 'glad' : 'tittar'}.png" width="1920" height="1080"/>${krita}</svg>`;
     await Promise.all([...document.querySelectorAll('image')].map(i => { const g = new Image(); g.src = i.getAttribute('href'); return g.decode(); }));

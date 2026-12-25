@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Tittut med fordonen – sandlådan</title>
-<!-- Sandlådan i Kritans musik-uppställningen (085), stillbilder: ?vy=hel|hej|borta|ledtrad|tittut|under|i -->
+<!-- 121: sandlådan på benvitt papper. Stillbilder: ?vy=hel|vag|torn|hog|hink|retas|nara|rad (lib.rs vyer), <vy>-gomda (alla tre gömda), hej, bakomhog, bakomhink; ?bg=RRGGBB -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=block">
 <style>
   html, body { margin: 0; background: #111; overflow: hidden; }
   canvas#bild { display: block; width: 100vw; height: 100vh; filter: saturate(1.14) contrast(1.06); }
-  #vinjett { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 35, 20, 0.12) 100%); }
 </style>
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -16,7 +15,6 @@
 </head>
 <body>
 <canvas id="bild"></canvas>
-<div id="vinjett"></div>
 <svg id="ov" viewBox="0 0 1920 1080" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none"></svg>
 <script type="module" src="sandladan.js"></script>
 </body>

@@ -18,7 +18,9 @@ pub const PLATTA: f64 = 0.75;          // älgens skala i världen
 const FART: f64 = 400.;                // px/s, ett steg är 160 px
 const STEG: f64 = 160.;
 const LAGG: f64 = 4.3;                 // s in i rad 40: klippet, hon kliver upp på kudden
-const ANK: f64 = 4.5;                  // s in i dagens namnrad: älgen stannar framför namnet
+/// s in i dagens namnrad: älgen stannar framför namnet. Så kort som går utan att nästa vägg syns vid saken före (provet nasta_vagg_gomd);
+/// bygg-rader.mjs (NAMN) har samma tal
+const ANK: [f64; 7] = [4.5, 2.7, 3.4, 2.0, 2.2, 2.0, 2.3];
 /// dagens (namn, väggfärg, namnrad)
 pub const DAGAR: [(&str, &str, &str); 7] = [("Måndag", "#F2B53A", "03"), ("Tisdag", "#F07A5F", "08"), ("Onsdag", "#5DB85C", "13"), ("Torsdag", "#2A8C7A", "22"), ("Fredag", "#3F6EA6", "27"), ("Lördag", "#8A6BBE", "32"), ("Söndag", "#D9534A", "39")];
 
@@ -34,7 +36,7 @@ pub static V: LazyLock<Varld> = LazyLock::new(|| {
     ben.push(Ben { t0: T("01") + 0.1, t1: T("01") + 3.0, x0: -320., x1: x });
     let mut ga = |x: &mut f64, t0: f64, t1: f64, fart: f64| { let x1 = *x + fart * (t1 - t0 - 0.5); ben.push(Ben { t0, t1, x0: *x, x1 }); *x = x1; };
     // till dagens vägg: namnet står i väggens vänstra del och älgen stannar 860 px in
-    let mut till = |x: &mut f64, i: usize, t0: f64, fart: f64| { ga(x, t0, T(DAGAR[i].2) + ANK, fart); vagg[i] = *x - 860.; };
+    let mut till = |x: &mut f64, i: usize, t0: f64, fart: f64| { ga(x, t0, T(DAGAR[i].2) + ANK[i], fart); vagg[i] = *x - 860.; };
     till(&mut x, 0, T("02s") + 0.1, FART);
     let mut ga2 = vec![];   // gångerna inne i dagen läggs till efteråt (ga är lånad av till)
     let mut inne = |x: &mut f64, t0: f64, t1: f64, dx: f64| { ga2.push(Ben { t0, t1, x0: *x, x1: *x + dx }); *x += dx; };
@@ -212,6 +214,7 @@ pub fn algen(t: f64) -> Option<Lage> {
 fn algen_rad(t: f64) -> Option<Lage> {
     let v = &*V; let r = rad_vid(t); let (id, s) = (r.id.as_str(), t - r.t);
     if t < v.ben[0].t0 { return None; }
+    if t >= T("56s") { return remsan(t); }
     let n = RADER.iter().position(|q| q.id == r.id).unwrap(); let fore = |a: &str| n < RADER.iter().position(|q| q.id == a).unwrap();
     // går hon?
     if let Some(b) = v.ben.iter().find(|b| t >= b.t0 && t < b.t1) {
@@ -226,7 +229,7 @@ fn algen_rad(t: f64) -> Option<Lage> {
         "01" => { let k = in_ut(s - 3.1, 2.4, 0.4); let fp = lugn(t); lag(x, if k > 0. { vinka(fp, s - 3.1, k) } else { fp }) }
         "02" => lag(x, { let (f, p) = klurig(kl(0., 3.4, s * 1.1 + 0.25)); (f, p) }),
         // namnraderna: hon har stannat, ser sig om mot namnet och sedan framåt
-        _ if dag_nr.is_some() => { let i = dag_nr.unwrap(); let a = s - ANK;
+        _ if dag_nr.is_some() => { let i = dag_nr.unwrap(); let a = s - ANK[i];
             let mut fp = bl(lugn(t), blinka_fp(st(if i == 1 { "overraskad" } else { "glad" }, "neutral", -0.4, [-11., -7.]), t), e(a, 0., 0.2));
             if i == 3 { fp.0.titt[1] -= 3. * (2. * PI * 1.6 * a).sin().abs(); fp.1.bas.upp += 0.35 * e(a, 0.1, 0.4); }   // nosar i luften
             if i == 6 { fp = gasp_fp((blinka(somn(0.8 * e(a, 0., 0.4)), t), p0()), gasp(a, 0.15, 1.75)); }
@@ -243,7 +246,7 @@ fn algen_rad(t: f64) -> Option<Lage> {
         "20" => { let k = in_ut(s - 0.5, 2.2, 0.4); let fp = blinka_fp(st("glad", "neutral", -0.3, [-10., 0.]), t); lag(v.sand + 1040., if k > 0. { vinka(fp, s - 0.5, k) } else { fp }) }
         "21" => lag(v.sand + 1040., lugn(t)),
         // torsdag: pannkakan, tre tuggor och magen
-        "23" | "24" | "25" | "25s" | "26" if t >= v.ben.iter().find(|b| b.t0 > T("22") + 5. && b.t0 < T("24")).unwrap().t1 || !fore("24") => ater(x, t),
+        "23" | "24" | "25" | "25s" | "26" if t >= v.ben.iter().find(|b| b.t0 > T("23") && b.t0 < T("24")).unwrap().t1 || !fore("24") => ater(x, t),
         // fredag
         "28" | "29" | "30" | "30s" | "31" => myser(x, t),
         // lördag
@@ -357,46 +360,67 @@ fn myser(x: f64, t: f64) -> Lage {
 pub const FILT_UPP: f64 = 4.25;   // klippet i rad 28: filten är i händerna
 pub fn filt_topp(k: f64) -> f64 { mix(800., 668., k) }
 
-/// söndagen: hon lägger sig åt det håll hon gick (speglad som förut, så att svansen inte byter sida i klippet). Sången väcker henne:
-/// örat rycker till, hon slår upp ögonen, reser sig (lägger sig baklänges, på 2,4 s), dansar framför kudden och vinkar hej då
+/// söndagen: hon lägger sig åt det håll hon gick (speglad som förut, så att svansen inte byter sida i klippet) och sover där
 fn sondag(x: f64, t: f64) -> Lage {
-    let (a, u, s57) = (t - (T("40") + LAGG), t - T("56s") - SANG_IN, t - T("57"));
+    let a = t - (T("40") + LAGG);
     if a < 0. { return lag(x, (somn(0.8), p0())); }
-    let a = mix(a, 3.6, e(u, VAKNA, VAKNA + 0.3)) * (1. - e(u, VAKNA + 0.3, VAKNA + 2.7));
     let (f, mut p) = bl((blinka(somn(1.), t), p0()), sover_pa_kudde(a), e(a, 0., 0.4));
     let k = mjuk(a - 1.4); if a > 1.4 { p.bas.fram[1] = 1.; p.bas.klapp = p.bas.klapp.max(0.01); p.hand2[1] -= 20. * (1. - k); }   // armen läggs framför kroppen redan vid sidan, inte mitt på magen
     let upp = puls(a, 0.05, 0.85); p.bas.strack -= 0.07 * puls(a, -0.15, 0.3) + 0.05 * puls(a, 0.7, 1.1); p.bas.ben_y = p.bas.ben_y.map(|v| v - 22. * upp);
-    let ryck = puls(t - T("43"), 1.6, 2.0) + puls(u, VAKNA - 0.75, VAKNA - 0.3);
+    let ryck = puls(t - T("43"), 1.6, 2.0);
     p.bas.oron[0] += 26. * ryck; p.bas.oron[1] -= 10. * ryck;
-    let f = blinka(byt(f, "glad", e(u, VAKNA - 0.3, VAKNA + 0.1)), t);
-    let ((df, dp), dx) = dansar(u, t);
-    // hej då: står stilla och vinkar på repliken
-    let dans = if s57 > 0. { let v = in_ut(s57 - 1.1, 2.9, 0.4); let fp = bl((df, dp), blinka_fp(st("glad", "neutral", 0., [0., 0.]), t), e(s57, 0.2, 0.8)); if v > 0. { vinka(fp, s57 - 1.1, v) } else { fp } } else { (df, dp) };
-    let nere = 1. - e(a, 0., 0.45);
-    Lage { y: MARK - upp_pa_kudde(a), ..lag(V.kudde + dx * nere, bl((f, p), dans, nere)) }
+    Lage { y: MARK - upp_pa_kudde(a), ..lag(V.kudde, bl((f, p), blinka_fp(st("glad", "neutral", 0., [0., 0.]), t), 1. - e(a, 0., 0.45))) }
 }
-/// sången: SANG_IN = sångens början i raden · VAKNA = sångens sekund då hon börjar resa sig · SLAG = ett slag (orden ligger på vartannat, från 1,45)
+
+// ---- veckoremsan (sången) ----
+// Sången spelas på en egen plats på papperet högt över väggarna: sju smala väggar bredvid varandra, måndag till söndag, var och en med sitt
+// märke och sitt namn, och älgen hoppar från dag till dag på orden. Efter söndagen går hon ut till höger och kommer in från vänster till
+// måndagen: efter söndag kommer måndag. (Sanna 2026-12-25 om den förra bilden, en rad små märken över en tom röd vägg: "boring and not
+// very balanced composition".)
+/// RZ = sångens zoom · RCY = kamerans höjd · RBREDD = remsans bredd i bild · KOL = en dags bredd i världen · RTOPP, RGOLV = remsans över- och nederkant · RMARK = klövarna
+pub const RZ: f64 = 0.6; pub const RCY: f64 = -1500.; pub const RBREDD: f64 = 1800.; pub const KOL: f64 = RBREDD / 7. / RZ;   // 60 px papper på var sida, så att älgen får plats i måndagen och söndagen
+pub const RTOPP: f64 = RCY + (46. - 540.) / RZ; pub const RGOLV: f64 = RCY + (880. - 540.) / RZ; const RMARK: f64 = RGOLV + 150.;
+/// dagens mitt i världen (0 = måndag)
+pub fn kol(i: f64) -> f64 { V.kudde + (i - 3.) * KOL }
+/// SANG_IN = sångens början i raden · SLAG = ett slag (orden ligger på vartannat, från 1,45)
 pub const SANG_IN: f64 = 0.2;
-const VAKNA: f64 = 0.7; const SLAG: f64 = 0.725;
-/// hoppen: "sju!", "vaknar", "sju!"
-const HOPP: [f64; 3] = [13.2, 23.6, 37.0];
-/// Dansen framför kudden, u = sångens sekund ([[flytande-dans-i-takt]]): tyngden ner på slaget och över till andra sidan till nästa, foten som
-/// inte bär lyfts emellan, och öronen, hornen, armarna och svansen kommer efter. Hon tittar upp på märket som sjungs.
-/// Vers 1 pekar hon med armen på märkets sida · "det blir sju!" armarna upp och ett litet hopp · vers 2 ser längs raden, gäspar på "Söndag somnar", vaknar till på
-/// "Måndag vaknar" · vers 3 armarna uppe, de gungar med. Ger posen och sidsteget (världens px).
-fn dansar(u: f64, t: f64) -> (Fp, f64) {
+const SLAG: f64 = 0.725;
+/// hon landar i dagen på dess namn: (sångens sekund, dag). På versens första "Måndag" hoppar hon på stället
+const LAND: [(f64, f64); 14] = [(2.9, 0.), (4.3, 1.), (5.8, 2.), (8.4, 3.), (9.0, 4.), (11.2, 5.), (11.8, 6.), (26.3, 0.), (27.7, 1.), (29.2, 2.), (31.8, 3.), (32.4, 4.), (34.5, 5.), (35.2, 6.)];
+const LUFT: f64 = 0.42;   // så länge är hon i luften
+/// glada hopp på stället: "sju!", "sång!", "sju!"
+const HOPP: [f64; 3] = [13.2, 24.9, 37.0];
+/// gångerna (sångens sekunder): in till måndagen · ut till höger efter "Söndag somnar" · in från vänster på "Måndag vaknar"
+const FORST: [f64; 2] = [0.4, 2.2]; const UT: [f64; 2] = [20.8, 22.5]; const IN: [f64; 2] = [22.5, 24.2];
+/// natten över remsan, 0–1: "Söndag somnar, natten lång", ljust igen på "Måndag vaknar"
+pub fn natt(t: f64) -> f64 { let u = t - T("56s") - SANG_IN; e(u, 20.3, 21.3) * (1. - e(u, 22.4, 22.9)) }
+/// Älgen i sången ([[flytande-dans-i-takt]]): hon hoppar till dagen som sjungs och landar på ordet, tittar upp på märket och pekar på det, och
+/// gungar i takt däremellan (tyngden ner på slaget, foten som inte bär lyfts, öronen, hornen, armarna och svansen kommer efter).
+/// "det blir sju!" armarna upp och ett hopp · vers 2 ser hon längs raden, gäspar på "Söndag somnar" och går · vers 3 armarna uppe hela vägen.
+fn remsan(t: f64) -> Option<Lage> {
+    let (u, s57) = (t - T("56s") - SANG_IN, t - T("57"));
+    if u < FORST[0] || (u - UT[1]).abs() < 0.03 { return None; }   // utanför bild
+    let ga = |[a, b]: [f64; 2], k0: f64, k1: f64, mjuk_in: f64, mjuk_ut: f64| { let (x, n, _, fp) = gang(u - a, -kol(k0), -kol(k1), b - a, mjuk_in, mjuk_ut, STEG, 1.); Lage { steg: Some(n), y: RMARK, ..lag(-x, fp) } };
+    if u < FORST[1] { return Some(ga(FORST, -1.5, 0., 0., 0.5)); }
+    if (UT[0]..UT[1]).contains(&u) { let mut l = ga(UT, 6., 7.5, 0.5, 0.); l.fp.0 = byt(l.fp.0, "somnig", 0.8); l.fp = gasp_fp(l.fp, gasp(u, 20.2, 21.4)); return Some(l); }
+    if (IN[0]..IN[1]).contains(&u) { return Some(ga(IN, -1.5, 0., 0., 0.5)); }
+    // dagen hon står i, och hoppet dit: (dag, i luften 0–1, åt höger)
+    let (c, luft, flytt) = match LAND.iter().rposition(|l| u >= l.0 - LUFT) {
+        Some(k) if !(k == 6 && u >= IN[0]) => { let (a, till) = LAND[k]; let fran = if k % 7 == 0 { till } else { LAND[k - 1].1 }; let q = kl(0., 1., (u - a + LUFT) / LUFT); (mix(fran, till, q), 4. * q * (1. - q), if k % 7 == 0 { 0. } else { 1. }) }
+        _ => (0., 0., 0.) };
     let b = |d: f64| (u - d - 1.45) / SLAG;
     let sida = |d: f64| (PI * b(d)).cos();                   // 1 på jämna slag, −1 på udda
     let ner = |d: f64| (1. + (2. * PI * b(d)).cos()) / 2.;   // 1 på slaget
-    let jubel = (stund(u, 12.5, 14.4, 0.3) + stund(u, 23.4, 25.7, 0.3) + stund(u, 35.9, 38.9, 0.3)).min(1.);
-    let (trott, vers3, glad_) = (stund(u, 20.0, 23.4, 0.4), stund(u, 26.0, 38.9, 0.6), stund(u, 17.3, 20.1, 0.3));
-    let styrka = e(u, VAKNA + 2.5, VAKNA + 3.2) * (1. - 0.6 * jubel) * (1. - 0.6 * trott) * (1. + 0.25 * vers3) * (1. - e(u, 37.7, 38.3));
-    // blicken: mot märket som sjungs (märke 3 är rakt ovanför); i "Sju små märken på en rad" längs hela raden
-    let (mut vikt, mut hall) = (stund(u, 14.4, 17.5, 0.35), 0.); hall += vikt * mix(-1., 1., e(u, 14.7, 17.0));
-    let mut peka = [0f64; 2];   // armen på märkets sida pekar upp på det: [höger i bild, vänster]
-    for (i, d) in SANG.iter().enumerate() { for a in *d { let w = stund(u, a - 0.3, a + 0.8, 0.25); vikt += w; hall += w * (i as f64 - 3.) / 3.;
-        let j = if i < 3 { 1 } else { 0 }; peka[j] = peka[j].max(stund(u, a - 0.35, a + 1.3, 0.3)); } }
-    let (ser, hall) = (vikt.min(1.), hall / vikt.max(1.));
+    let jubel = (stund(u, 12.5, 14.4, 0.3) + stund(u, 24.4, 25.9, 0.3) + stund(u, 35.9, 38.9, 0.3)).min(1.);
+    let (trott, vers3, glad_) = (stund(u, 20.0, 21.6, 0.4), stund(u, 25.5, 38.9, 0.6), stund(u, 17.3, 20.1, 0.3));
+    let hoppar = LAND.iter().map(|l| stund(u, l.0 - LUFT - 0.2, l.0 + 0.2, 0.15)).fold(0., f64::max);
+    let gar = e(u, 20.3, 20.75) * (1. - e(u, IN[1], IN[1] + 0.5));   // stilla före och efter gången genom natten
+    let styrka = e(u, FORST[1], FORST[1] + 0.6) * (1. - 0.6 * jubel) * (1. - 0.6 * trott) * (1. + 0.25 * vers3) * (1. - e(u, 37.7, 38.3)) * (1. - gar) * (1. - 0.8 * hoppar);
+    // blicken: upp på märket som sjungs, hon står under det; i "Sju små märken på en rad" längs raden, från söndagen bort mot måndagen
+    let rad_ = stund(u, 14.4, 17.5, 0.35); let (mut ser, hall) = (rad_, -rad_ * mix(0.3, 1., e(u, 14.7, 17.0)));
+    let mut peka = [0f64; 2];   // en arm pekar upp på märket, varannan dag den andra
+    for (i, d) in SANG.iter().enumerate() { for a in *d { ser += stund(u, a - 0.3, a + 0.8, 0.25); peka[i % 2] = peka[i % 2].max(stund(u, a - 0.1, a + 1.0, 0.3)); } }
+    let ser = ser.min(1.);
     let (mut f, mut p) = st("glad", "neutral", 0.4 * hall, [12. * hall, -8. * ser]);
     f = byt(byt(f, "jatteglad", jubel.max(glad_)), "somnig", trott);
     let q = &mut p.bas;
@@ -406,12 +430,27 @@ fn dansar(u: f64, t: f64) -> (Fp, f64) {
     q.svans += 9. * styrka * sida(0.14);
     let lyft = (26. + 8. * vers3) * styrka; q.ben_y = [q.ben_y[0] - lyft * (PI * b(0.)).sin().max(0.), q.ben_y[1] - lyft * (-(PI * b(0.)).sin()).max(0.)];
     // armarna: nere gungar de lite (under 26 grader, annars göms de bakom kroppen), uppe gungar de åt samma håll
-    let g = sida(0.08) * styrka; let uppe = [0, 1].map(|j| (jubel + vers3 + peka[j]).min(1.));
+    let g = sida(0.08) * styrka; let uppe = [0, 1].map(|j| (jubel + vers3 + peka[j]).min(1.) * (1. - gar));
     q.armar = [mix(q.armar[0] + 4. * styrka + 6. * g, 98. + 13. * g, uppe[0]), mix(q.armar[1] + 4. * styrka - 6. * g, 98. - 13. * g, uppe[1])];
     for h in HOPP { q.lyft -= 80. * puls(u, h - 0.08, h + 0.4); q.strack -= 0.045 * puls(u, h - 0.32, h - 0.04) + 0.03 * puls(u, h + 0.36, h + 0.6); }
+    // hoppet till nästa dag: hon hukar, lyfter med benen uppdragna och landar mjukt på ordet
+    for (a, _) in LAND { q.strack -= 0.05 * puls(u, a - LUFT - 0.24, a - LUFT + 0.04) + 0.04 * puls(u, a - 0.03, a + 0.24); }
+    q.lyft -= 105. * luft; q.strack += 0.03 * luft; q.ben_y = q.ben_y.map(|v| v - 20. * luft); q.oron = q.oron.map(|o| o + 6. * luft); q.rikt -= 0.3 * luft * flytt;
     p.horn = [2.2 * styrka * sida(0.1); 2];
-    let fp = gasp_fp((blinka(f, t), p), gasp(u, 20.3, 22.0));
-    (fp, styrka * (16. * sida(0.) + 90. * (PI * b(0.) / 2.).sin()))   // två slag åt ena hållet, två tillbaka
+    let mut fp = gasp_fp((blinka(f, t), p), gasp(u, 20.2, 21.4));
+    // hej då: står stilla i söndagen och vinkar på repliken, med hela veckan kvar i bild
+    if s57 > 0. { let v = in_ut(s57 - 1.1, 2.9, 0.4); fp = bl(fp, blinka_fp(st("glad", "neutral", 0., [0., 0.]), t), e(s57, 0.2, 0.8)); if v > 0. { fp = vinka(fp, s57 - 1.1, v); } }
+    Some(Lage { y: RMARK, ..lag(kol(c), fp) })
+}
+/// remsan för ritningen: per dag [nedrullad 0–1, lyser 0–1 (dagen sjungs), namnet skrivet 0–1]
+pub fn remsa(t: f64) -> Option<[[f64; 3]; 7]> {
+    let s = t - T("56s"); if s < 0. { return None; } let u = s - SANG_IN;
+    Some(std::array::from_fn(|i| { let j = i as f64; [e(s, 0.3 + 0.13 * j, 1.2 + 0.13 * j), sjungs(i, u), e(u, SANG[i][0], SANG[i][0] + 0.7)] }))
+}
+/// dagen sjungs: 1 från ordet tills nästa dag sjungs (högst en knapp sekund)
+pub fn sjungs(i: usize, u: f64) -> f64 {
+    if u <= 1. { return 0.; }
+    SANG[i].iter().map(|a| { let nasta = SANG.iter().flat_map(|d| d.iter()).filter(|b| *b > a).fold(1e9, |m: f64, b| m.min(*b)); stund(u, a - 0.2, (a + 0.95).min(nasta + 0.02), 0.25) }).fold(0., f64::max)
 }
 
 // ---- kaninen ----
@@ -453,7 +492,7 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     let mut n = |rad: &str, s: f64, d: f64, x: X, y: f64, z: f64| k.push(Nyckel { t: T(rad) + s, d, x, y, z });
     let g1 = fot(1., 930.);
     n("00", 0., 0., Vid(960.), g1, 1.); n("02", 0., 0., Vid(790.), 545., 1.35); n("02s", 0., 1.6, Folj(60.), g1, 1.);
-    for (_, _, r) in DAGAR { n(r, 3.2, 1.3, Folj(20.), fot(1.1, 940.), 1.1); }
+    for (i, (_, _, r)) in DAGAR.iter().enumerate() { n(r, ANK[i] - 1.3, 1.3, Folj(20.), fot(1.1, 940.), 1.1); }
     // måndag
     n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(220.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(150.), 590., 1.4); n("07", 0., 1.4, Folj(0.), g1, 1.);
     // tisdag
@@ -470,8 +509,8 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     // söndag
     let sov = [v.kudde + 22., 591.];
     n("40", 0.5, 2.6, Folj(60.), g1, 1.); n("40", LAGG, 0., Vid(v.kudde), fot(HEL, 930.), HEL); n("41", 0., 0., Vid(sov[0] + 90.), sov[1] - 40., 1.2); n("42", 0., 0., Vid(sov[0] + 130.), sov[1], 1.8); n("43", 0., 0., Vid(v.kudde), fot(HEL, 930.), HEL);
-    // arket: upp över väggens överkant till tomt papper · sången: längre ut, så att väggen och älgen syns under raden · ner igen
-    n("44", 0.1, 2.2, Vid(v.kudde), -1080., HEL); n("56s", 0., 2.4, Vid(v.kudde + 60.), 985. - 540. / 0.62, 0.62); n("57", 0., 1.8, Vid(v.kudde), fot(HEL, 930.), HEL);
+    // arket: upp över väggens överkant till tomt papper · sången: veckoremsan (ett byte på tomt papper, syns inte) · hej då: samma bild, hela veckan står kvar
+    n("44", 0.1, 2.2, Vid(v.kudde), -1080., HEL); n("56s", 0., 0., Vid(v.kudde), RCY, RZ);
     k.sort_by(|a, b| a.t.total_cmp(&b.t)); k });
 pub fn kamera(t: f64) -> Kam {
     let ax = algen_rad(t).map_or(760., |l| l.x);
@@ -488,7 +527,7 @@ pub fn kamera(t: f64) -> Kam {
 pub fn titel(t: f64) -> f64 { e(t, 0.3, 0.7) * (1. - e(t, 2.6, 3.0)) }
 /// namnet på väggen: (dag, skrivet 0–1, täckning)
 pub fn namnet(t: f64) -> Option<(usize, f64, f64)> {
-    (0..7).find_map(|i| { let a = T(DAGAR[i].2) + rad(DAGAR[i].2).malin.unwrap(); let slut = T(DAGAR[i].2) + rad(DAGAR[i].2).d - 0.35;
+    (0..7).find_map(|i| { let a = T(DAGAR[i].2) + rad(DAGAR[i].2).malin.unwrap(); let slut = T(DAGAR[i].2) + rad(DAGAR[i].2).d + 0.4;   // står kvar tills hon går mot saken
         (t >= a && t < slut + 0.6).then(|| (i, e(t, a, a + 0.9), 1. - e(t, slut, slut + 0.6))) })
 }
 #[derive(Clone, Copy)] pub struct Marke { pub i: usize, pub t0: f64, pub t1: f64, pub x: f64, pub y: f64, pub d: f64, pub tilt: f64, pub gnistor: bool }
@@ -504,11 +543,10 @@ pub fn marken(t: f64) -> Vec<Marke> {
         return vec![Marke { i, t0: r.t + 0.2 + a - 0.2, t1: r.t + r.d, x, y, d: 340., tilt: TILT[i], gnistor: i != 6 }]; }
     let t44 = T("44"); if t < t44 { return vec![]; }
     let sang = T("56s"); let u = t - sang - SANG_IN;
-    let bort = e(t, T("57"), T("57") + 1.1);
     let mut ut: Vec<(f64, Marke)> = (0..7).map(|i| {
         let j = i as f64; let sen = if i < 4 { 0. } else { 0.7 }; let rada = e(t, sang + sen, sang + sen + 1.5);   // den övre raden först, så att märkena inte möts
         let ark = if i < 4 { [390. + 380. * j, 330.] } else { [580. + 380. * (j - 4.), 745.] };
-        let [_, mut y] = mix2(ark, [0., 132.], rada); let at = if i < 4 { rada } else { e(t, sang + 0.3, sang + 1.3) }; let x = mix(ark[0], 192. + 256. * j, at); let mut d = mix(330., 214., at);
+        let [_, mut y] = mix2(ark, [0., 360.], rada); let at = if i < 4 { rada } else { e(t, sang + 0.3, sang + 1.3) }; let x = mix(ark[0], 960. + (j - 3.) * RBREDD / 7., at); let mut d = mix(330., 228., at);   // i sången: mitt i sin dag på remsan
         // studsarna: ramsan, svaren och sången. Märket lyfter före ordet och landar på det
         let mut slag = vec![t44 + 2.0 + 0.16 * j, T(["45", "46", "47", "48", "49", "50", "51"][i]) + 0.45];
         if i == 3 { slag.push(T("53") + 0.35); } if i == 5 { slag.push(T("55") + 0.35); }
@@ -518,11 +556,11 @@ pub fn marken(t: f64) -> Vec<Marke> {
         let lyft = slag.get(n + 1).filter(|_| t >= slag[0] + 0.3).map_or(0., |b| mjuk((t - b + 0.32) / 0.3));
         y -= 0.13 * d * lyft; let t0 = slag[n];
         let gung = GUNG.iter().map(|[a, b]| stund(u, *a, *b, 0.4)).sum::<f64>() * (2. * PI * u / 1.45).sin() + stund(t, T("56") + 0.9, T("56") + 3., 0.4) * (2. * PI * (t - T("56")) / 1.1).sin();
-        let vila = if i == 6 { stund(u, 20.7, 26.0, 0.6) } else { 0. };   // "Söndag somnar": lutar sig och vilar
+        let vila = if i == 6 { stund(u, 20.4, 23.0, 0.5) } else { 0. };   // "Söndag somnar": lutar sig och vilar
         // den dag som sjungs växer (nedåt, så att överkanten ligger still) och krymper när nästa ord kommer
-        let sjungs = if u > 1. { SANG[i].iter().map(|a| { let nasta = SANG.iter().flat_map(|d| d.iter()).filter(|b| *b > a).fold(1e9, |m: f64, b| m.min(*b)); stund(u, a - 0.2, (a + 0.95).min(nasta + 0.02), 0.25) }).fold(0., f64::max) } else { 0. };
-        y += 0.17 * d * sjungs; d *= 1. + 0.34 * sjungs;
-        y += 10. * vila - 420. * bort;
+        let sjungs = sjungs(i, u);
+        y += 0.12 * d * sjungs; d *= 1. + 0.25 * sjungs;
+        y += 10. * vila;
         (if t - t0 < 0.6 || lyft > 0. || sjungs > 0. { 1. } else { 0. }, Marke { i, t0, t1: 1e9, x, y, d, tilt: TILT[i] * (1. - vila) + 7. * gung + 16. * vila, gnistor: n < 1 || i == 3 && t0 == T("53") + 0.35 || i == 5 && t0 == T("55") + 0.35 })
     }).collect();
     ut.sort_by(|a, b| a.0.total_cmp(&b.0));
@@ -539,7 +577,7 @@ const EFFEKTER: &[(&str, f64, &str, f64)] = &[("00", 0.3, "glimt/glimt-1", 0.2),
     ("23", 6.8, "mums/mums-6", 0.3), ("24", 1.8, "mums/mums-5", 0.24), ("25", 2.6, "mums/mums-5", 0.3), ("25s", 0.4, "brum-gullig/brum-gullig-4", 0.3),
     ("28", 3.9, "landa-mjuk/landa-mjuk-1", 0.25), ("28", 4.3, "prassel-tyg/prassel-tyg-1", 0.28), ("30", 0.3, "brum-gullig/brum-gullig-2b", 0.26), ("30s", 0.3, "prassel-tyg/prassel-tyg-1", 0.14), ("30s", 0.7, "brum-gullig/brum-gullig-4", 0.28), ("31", 0.1, "prassel-tyg/prassel-tyg-1", 0.22),
     ("33", 2.65, "hopp-mjuk/hopp-mjuk-1", 0.2), ("33", 3.3, "landa-mjuk/landa-mjuk-4", 0.15), ("33", 4.1, "plask/plask-1", 0.3), ("33", 5.9, "badanka-pip/badanka-pip-1", 0.2), ("35", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("37", 1.05, "badanka-pip/badanka-pip-2", 0.25), ("37", 2.6, "plask/plask-3", 0.12), ("37s", 0.5, "hopp-mjuk/hopp-mjuk-1", 0.2), ("37s", 1.05, "landa-mjuk/landa-mjuk-4", 0.15), ("37s", 1.98, "landa-mjuk/landa-mjuk-4", 0.25), ("37s", 2.2, "skaka-vatten/skaka-vatten-1", 0.28), ("37s", 3.3, "brum-glad/brum-glad-2", 0.26),
-    ("39", 4.6, "gaspning/gaspning-2", 0.3), ("40", LAGG + 0.2, "hopp-mjuk/hopp-mjuk-1", 0.14), ("40", LAGG + 0.9, "lagga-sig/lagga-sig-1", 0.25), ("42", 0.3, "brum-gullig/brum-gullig-4b", 0.22), ("57", 1.6, "brum-glad/brum-glad-2", 0.26),
+    ("39", ANK[6] + 0.1, "gaspning/gaspning-2", 0.3), ("40", LAGG + 0.2, "hopp-mjuk/hopp-mjuk-1", 0.14), ("40", LAGG + 0.9, "lagga-sig/lagga-sig-1", 0.25), ("42", 0.3, "brum-gullig/brum-gullig-4b", 0.22), ("57", 1.6, "brum-glad/brum-glad-2", 0.26),   // (sången har inga effekter)
     ("44", 0.3, "glimt/glimt-1", 0.2), ("46", 0.7, "pensel/pensel-1", 0.1), ("47", 0.7, "sand/sand-1", 0.1), ("48", 0.7, "mums/mums-5", 0.1), ("50", 0.7, "plask/plask-1", 0.08), ("53", 0.6, "mums/mums-5", 0.14), ("55", 0.6, "plask/plask-1", 0.12), ("56", 0.5, "glimt/glimt-2", 0.22)];
 /// hela ljudlistan: rösten, sången, musiken, effekterna, stegen (när en klöv sätts ner), kritan, penseln, märkena och plasket
 pub fn ljud() -> Vec<serde_json::Value> {
@@ -562,6 +600,14 @@ pub fn delar(l: &Lage) -> [Option<Del>; 2] { if l.fram { [Some(Del::UtanFram), S
 #[cfg(test)]
 mod prov {
     use super::*;
+    /// nästa dags vägg syns inte förrän älgen går dit: från dagens namn tills hon lämnar saken ligger nästa vägg utanför bilden
+    #[test]
+    fn nasta_vagg_gomd() {
+        for i in 1..7 {
+            let b = V.ben.iter().find(|b| (b.t1 - T(DAGAR[i].2) - ANK[i]).abs() < 1e-6).unwrap(); let mut t = T(DAGAR[i - 1].2) + ANK[i - 1];
+            while t < b.t0 { let k = kamera(t); assert!(k.x + 960. / k.z < V.vagg[i] - 10., "{} syns {:.0} px för tidigt, {:.1} s före gången", DAGAR[i].0, k.x + 960. / k.z - V.vagg[i] + 10., b.t0 - t); t += 0.1; }
+        }
+    }
     /// inget hoppar mellan två bildrutor utom vid ett klipp: älgens plats, höjd, armar och lutning, kaninens lutning och kameran
     #[test]
     fn inga_hopp() {

@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, PARM, SLUTET, fallning, figurKort, renaOgon, kritan,
-  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut, markUt } from '/produktion/three-rum/popupbok/uppslag.js';
 import { skal3d } from './skal3d.js';
 import { RQ, MW, MD, DJUR, LAD, SKAL_L, SKAL_S, HINK1, HINKH, SKALH, SKAL_LH, PALLH, VAND_Z, LAYOUT, LUCKAX, LUCKHAL, LUCKGANG, byggUppslaget } from '../../storyboard/uppslaget.js';
 
@@ -1041,7 +1041,8 @@ U.VY.nos = () => [v3(NOS41[0] - 0.03, 0.16, NOS41[1] + 0.45), v3(NOS41[0] - 0.03
 U.VY['hej-hink'] = () => [v3(B38[0], 0.22, B38[1] + 0.55), v3(B38[0], 0.09, B38[1]), 30];
 U.VY['hej-leo'] = () => [v3(P38[0], 0.3, P38[1] + 0.75), v3(P38[0], 0.22, P38[1]), 30];
 // shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
-const SIKTE = [[23.9,0.5,1.45], [28,0.5,1.45], [28.6,0.2,1.4], [34,0.2,1.4], [34.9,0.4,1.4], [35.9,0.58,1.5], [36.9,0.54,1.65], [41,0.54,1.65], [42,0.58,1.45], [45.2,0.58,1.45], [46,0.33,2.1], [57.8,0.33,2.1], [58.4,0.45,2.0], [60,0.4,2.15], [73.2,0.63,1.7], [76.1,0.63,1.7], [77,0.47,2.65], [81,0.47,2.65], [81.6,0.56,1.85], [82.3,0.6,1.85], [83.3,0.56,1.9], [84.3,0.48,1.9], [88.3,0.46,1.9], [89.2,0.62,2.0], [90.3,0.61,2.0], [92.3,0.52,1.9], [93.3,0.39,1.85], [96.3,0.36,1.85], [98.8,0.34,1.85], [99.3,0.68,1.75], [100.3,0.53,2.45], [104.3,0.55,2.45], [105,0.35,2.6]];
+markUt(scen, MW, MD, ['#7CCB4E', '#A2DE72', '#5DB040']);   // gräset över bokens kant, bara i ?short
+const SIKTE = [[23.9,0.5,1.45], [28,0.5,1.45], [28.6,0.2,1.4], [34.4,0.22,1.4], [35.2,0.32,1.4], [36.3,0.57,1.55,0.04], [36.9,0.545,1.65,0.04], [41.9,0.545,1.65,0.04], [42.8,0.58,1.45,0.04], [45.2,0.58,1.45,0.04], [46,0.335,2.3], [57.8,0.335,2.3], [58.4,0.47,2.2], [60,0.43,2.3], [73.2,0.63,1.8], [76.1,0.63,1.8], [76.5,0.515,3.15], [81,0.515,3.15], [81.3,0.53,2.5], [82.9,0.59,1.95], [84.3,0.5,2.1,0.03], [88.9,0.47,2.15,0.03], [89.4,0.62,2.05,0.03], [90.3,0.61,2.05,0.03], [92.3,0.525,1.95,0.03], [93.3,0.43,2,0.03], [96.3,0.375,2.1,0.03], [98.8,0.33,2.05,0.03], [99.3,0.55,2.7,0.04], [104.3,0.55,2.7,0.04], [105,0.4,3.1,0.03]];
 const KAM = kamera(cam, U.VY, { fovGlid: true, sikte: SIKTE, lyft: () => 0, blur: n => /nara|Nara|nos/.test(n) ? 0.008 : /halv|katt|ungar|hink|lucka|ko|skal|hej|dricka|mjolka/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '03': [0.2, 1.2], '07': [0.2, 1.6], '13': [1.0, 2.0], '28': [ING3 + 0.3, 1.6], '38a': [-0.8, 1.6], '43': [0, 1.0], '44': [0, 1.2] };   // 28: glid in mot luckan när hon gått in (fix 1)
 let forra = '';

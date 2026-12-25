@@ -6,7 +6,7 @@ fn main() {
     // watch a folder for a macro. Watching it here compiles the crate again when a file is
     // added to it. While the folder is missing, Cargo runs this script in each build, so
     // the folder is watched from the build after it is created.
-    println!("cargo::rerun-if-changed=media");
+    println!("cargo::rerun-if-changed=media-matt");
     if env::var_os("CARGO_FEATURE_DYNAMIC_LINKING").is_none() {
         return;
     }

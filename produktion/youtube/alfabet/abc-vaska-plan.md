@@ -38,7 +38,7 @@ När fyra är klara (B, K, S och T eller P) räcker de till en första ABC väsk
 
 ## Bokstäverna
 
-Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är förslag: väskan i en kraftig ton, väggen i en ljus ton av den. Väskan färgas om ur B:s delar med `assets/rekvisita/resvaska/skript/farga.py <namn> <hex>`, också den nya öppna väskan (25/12). **S (havsblå), P (röd) och T (lila) är gjorda** och ligger i `assets/rekvisita/resvaska/cut/havsbla/`, `rod/` och `lila/`.
+Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är förslag: väskan i en kraftig ton, väggen i en ljus ton av den. Väskan färgas om ur B:s delar med `assets/rekvisita/resvaska/skript/farga.py <namn> <hex>`, också den nya öppna väskan (25/12). **S (havsblå), P (röd) och T (lila) är gjorda** och ligger i `assets/rekvisita/resvaska/cut/havsbla/`, `rod/` och `lila/`. **K är gul** (`cut/gul/`, `#F2B632`, Sanna 2026-12-25: *"set in yellow"*), inte orange som i första förslaget.
 
 ### S – Älgen ska till stranden
 
@@ -145,7 +145,7 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 | Vindruvorna | Älgen kastar upp en druva och fångar den med munnen på tredje försöket |
 
 **Slutet:** äpplena hoppar upp i vagnen ett i taget, och älgen drar den hem.
-**Väskan:** senapsgul. **Finns:** vantar, vindruvor, korg. **Nya:** mössa på älgen, väst (den som finns är en flytväst), våffla, vagn.
+**Väskan:** orange (K tog gult 25/12). **Finns:** vantar, vindruvor, korg. **Nya:** mössa på älgen, väst (den som finns är en flytväst), våffla, vagn.
 
 ### G – Älgen ska till parken
 

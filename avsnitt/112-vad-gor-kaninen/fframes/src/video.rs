@@ -1,19 +1,19 @@
-//! Riggprovet ritat: papperet, golvlinjen, sakerna, figurerna, tassarna ovanpå sakerna, skum och vatten. Talen kommer ur rorelser.rs.
-//! LAGE=val ger valbilden (badkar och handduk), LAGE=marke de nio bilderna till klistermärkena (ruta 0–8), annars provfilmen.
-use crate::rorelser::{self as r, *};
-use fframes::{AudioMap, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
-use kritan::{kanel, ljud::{self, Ljud}, rigg::{kl, mix}, v2};
+//! Ritningen: väggen, golvet, sakerna på remsan, figurerna, tassarna ovanpå sakerna, skum och vatten, titeln och klistermärkena.
+//! Var allt är kommer ur film.rs och rorelser.rs. LAGE=marke ger de nio bilderna till klistermärkena (ruta 0–8, marken.py), annars filmen.
+use crate::{film::{self, Del, OX, SLAG, nar}, rader::{self, T}, rorelser::{self as r, *}};
+use fframes::{AudioMap, AudioTimestamp::Second, AudioTrack, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
+use kritan::{kanel, klistermarke, ljud::{self, Ljud}, rigg::{kl, mix}, v2};
 use std::f64::consts::PI;
 
-include_media_dir!(pub struct Bilder, "media");
+include_media_dir!(pub struct Bilder, "media-matt");   // media/ med ett eget mått per bild: python3 verktyg/egna-matt.py media --forst vagg-lila.png streck-lila.png (format/fframes.md, Fallgropar)
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 pub const FPS: usize = 30;
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
 const PAPPER: &str = "#FAF8F2";
-const LINJE: &str = "#D9CDB6";
 
 type S<'a> = Svgr<'a>;
+type P3 = (f64, f64, f64);   // skuggans x, bredd, styrka
 type C<'c, 'a, 'm> = &'c FFramesContext<'a, 'm>;
 /// tiden (brusbilden) och kamerans zoom, som kant och line boil räknas mot
 #[derive(Clone, Copy)] struct Tz { t: f64, z: f64 }
@@ -145,151 +145,169 @@ fn anka<'a>(ctx: C<'_, 'a, '_>, q: P2, v: f64, b: f64, k: Tz) -> S<'a> {
     sak(ctx, "badanka.png", mul(mul(mul(fl(q[0], q[1]), vr(v)), sk(s * (1. + b), s * (1. - b))), fl(-370., -650.)), s, k)
 }
 
-// ---- klippen ----
-/// kameran: mitten och zoomen (raka klipp, ingen åkning). Badet har två bilder: hela hoppet, och nära när kaninen är i.
-fn kam(n: usize, s: f64) -> [f64; 3] {
-    let (hopp, nara) = ([-60., 402., 0.98], [100., 470., 1.6]);
-    match n { 0 | 5 => [HX, 560., 1.3], 1 => [-60., 560., 1.3], 2 => if s < NARA[0] { hopp } else { nara }, 3 => if s < NARA[1] { nara } else { hopp }, 4 => [-130., 545., 1.2], 6 => [60., 545., 1.2], 7 => [190., 520., 1.25], 8 => [0., 520., 1.05], _ => [0., 455., 1.] }
-}
-fn klippet<'a>(ctx: C<'_, 'a, '_>, n: usize, s: f64, k: Tz) -> Vec<S<'a>> {
-    let q = r::fig(n, s);
-    // öronens och svansens mjuka spetsar följer efter figurens egen rörelse
-    let folj = if n == 7 { Default::default() } else { kanel::folj(&|u| { let g = r::fig(n, u); (g.f.clone(), g.p.clone(), [(g.x - q.x) / K, (g.y - q.y) / K]) }, s) };
-    let folj = kanel::Ny { boj_ora: folj.boj_ora.map(|b| b * (1. - q.ligg)), boj_svans: folj.boj_svans * (1. - q.ligg) };
+// ---- remsan ----
+/// Stationen st vid tiden t, i sina egna px (x 0 = OX[st]). q: kaninen när den gör något här (klipp n), annars står sakerna och väntar.
+fn stationen<'a>(ctx: C<'_, 'a, '_>, st: usize, t: f64, kan: Option<(usize, &Fig, kanel::Ny)>, k: Tz) -> Vec<S<'a>> {
     let utan = |_: usize| Svgr::empty();
     let mut l: Vec<S<'a>> = vec![];
-    match n {
+    match st {
         0 => {
-            l.push(figur(ctx, &q, folj, k, &utan));
+            let s = film::s(0, t);
+            if let Some((n, q, folj)) = kan { l.push(figur(ctx, q, folj, k, &utan));
+                if n == 5 { l.extend(munnen(q, film::s(5, t))); } }
             let vat = e(s, 0.35, 0.6) * (1. - e(s, 4.75, 4.95));
-            if vat > 0. { l.extend((0..4).map(|i| { let u = (s * 1.9 + i as f64 * 0.27).fract(); let sg = if i % 2 == 0 { -1. } else { 1. }; droppe(PIP[0] + sg * 30. * u, LAPP + 4. - 60. * u + 78. * u * u, 0.6, vat * (1. - u)) })); }
-            l.push(tassar(ctx, &q, k));
+            if vat > 0. { l.extend((0..4).map(|i| { let u = (t * 1.9 + i as f64 * 0.27).fract(); let sg = if i % 2 == 0 { -1. } else { 1. }; droppe(PIP[0] + sg * 30. * u, LAPP + 4. - 60. * u + 78. * u * u, 0.6, vat * (1. - u)) })); }
+            // muggen med borsten står på kanten när kaninen kommer tillbaka; den är framför både borsten och tassen
+            let mugg = t > T("11");
+            if mugg { let (g, v) = r::borste(film::s(5, t), t); l.push(sak(ctx, "tandborsten.png", mul(mul(mul(fl(g[0], g[1]), vr(v)), sk(-BS, BS)), fl(-GREPP, -150.)), BS, k)); }   // spegelvänd: borsthuvudet mot munnen
+            if let Some((_, q, _)) = kan { l.push(tassar(ctx, q, k)); }
+            if mugg { l.push(sak(ctx, "tandborstmuggen.png", vid([379., 760.], MUGG, 0., 0.1), 0.1, k)); }
             l.push(handfat(ctx, k));   // kaninen står bakom: tassarna är ovanför handfatet, armarna bakom kanten
-            l.push(strale(PIP, mix(LAPP + 8., LAPP - 52., e(s, 3.6, 3.95) * (1. - e(s, 4.9, 5.1))), vat, s));
+            l.push(strale(PIP, mix(LAPP + 8., LAPP - 52., e(s, 3.6, 3.95) * (1. - e(s, 4.9, 5.1))), vat, t));
             l.push(kran(k, "kran"));
-            let m = r::tvatt_skum(s);
-            let h = [0, 1].map(|i| q.varld(q.tass(i).0));
-            let mitt = [(h[0][0] + h[1][0]) / 2., (h[0][1] + h[1][1]) / 2. + 14.];
-            for (i, (dx, dy, r)) in [(-34., -6., 17.), (34., -8., 18.), (0., -20., 20.), (-14., 12., 15.), (18., 12., 16.)].into_iter().enumerate() { l.push(tuss(mitt[0] + dx, mitt[1] + dy + 1.5 * sv(1.7, s + 0.2 * i as f64), r * m)); }
-            l.push(tuss(HX - 110., LAPP + 2., 20. * e(s, 2.2, 3.4))); l.push(tuss(HX - 60., LAPP + 4., 14. * e(s, 2.6, 3.6)));
-            for (i, h) in h.iter().enumerate() { for j in 0..2 { let u = e(s, 5.6 + 0.12 * (i + 2 * j) as f64, 5.9 + 0.12 * (i + 2 * j) as f64) * (1. - e(s, 6.8, 7.1)); let sg = if i == 0 { -1. } else { 1. };
-                l.push(glimt(h[0] + sg * (46. - 60. * j as f64), h[1] - 34. - 24. * j as f64, (17. - 5. * j as f64) * u * (1. + 0.15 * sv(1.3, s + j as f64)), 12. * sv(0.4, s))); } }
+            if !mugg { l.push(tuss(HX - 110., LAPP + 2., 20. * e(s, 2.2, 3.4))); l.push(tuss(HX - 60., LAPP + 4., 14. * e(s, 2.6, 3.6))); }
+            if let Some((0, q, _)) = kan {
+                let m = r::tvatt_skum(s);
+                let h = [0, 1].map(|i| q.varld(q.tass(i).0));
+                let mitt = [(h[0][0] + h[1][0]) / 2., (h[0][1] + h[1][1]) / 2. + 14.];
+                for (i, (dx, dy, r)) in [(-40., 10., 13.), (40., 8., 14.), (0., -30., 14.), (-15., 14., 14.), (16., 14., 15.)].into_iter().enumerate() { l.push(tuss(mitt[0] + dx, mitt[1] + dy + 1.5 * sv(1.7, t + 0.2 * i as f64), r * m)); }
+                for (i, h) in h.iter().enumerate() { for j in 0..2 { let u = e(s, 5.6 + 0.12 * (i + 2 * j) as f64, 5.9 + 0.12 * (i + 2 * j) as f64) * (1. - e(s, 6.8, 7.1)); let sg = if i == 0 { -1. } else { 1. };
+                    l.push(glimt(h[0] + sg * (46. - 60. * j as f64), h[1] - 34. - 24. * j as f64, (17. - 5. * j as f64) * u * (1. + 0.15 * sv(1.3, t + j as f64)), 12. * sv(0.4, t))); } }
+            }
         }
         1 => {
             l.push(sak(ctx, "pall-tunn.png", mul(fl(PALL.1[0], PALL.1[1]), sk(PALL.0, PALL.0)), PALL.0, k));
-            l.push(figur(ctx, &q, folj, k, &utan));
-            let (b, v, _, tom) = r::flaska(s);
+            if let Some((_, q, folj)) = kan { l.push(figur(ctx, q, folj, k, &utan)); }
+            let (b, v, _, tom) = r::flaska(film::s(1, t), t);
             let yta = 405. + 405. * tom;
             let inne = svgr!(<g>{bild(ctx, "vallingflaska-v1.png")}
                 <clipPath id="glaset"><path d="M44 388 H452 V760 Q452 818 392 818 H104 Q44 818 44 760Z" /></clipPath>
                 {if tom > 0. { svgr!(<g clip-path="url(#glaset)"><path d={format!("M30 380 H470 V{} Q360 {} 248 {} Q130 {} 30 {}Z", f1(yta + 8.), f1(yta - 14.), f1(yta + 6.), f1(yta + 22.), f1(yta + 4.))} fill="#E0EEF1" /></g>) } else { Svgr::empty() }}</g>);
             l.push(ram("flaskan", vid([248., 855.], b, v, FS), FS, k, 496., 857., inne));
-            l.push(tassar(ctx, &q, k));
+            if let Some((_, q, _)) = kan { l.push(tassar(ctx, q, k)); }
         }
-        2 | 3 => {
-            let (m, huvud) = if n == 2 { r::bad_skum(s) } else { (1., 0.) };
-            let vag = if n == 2 { stund(s, 1.9, 3.2, 0.3) + 0.6 * stund(s, 5.1, 6.4, 0.3) } else { SLAG.iter().map(|(t, _)| stund(s, *t, t + 0.6, 0.2)).sum::<f64>().min(1.) + stund(s, 6.4, 7.4, 0.3) };
-            l.extend(kantskum(m * 0.9, s, vag, false));
-            let kan = figur(ctx, &q, folj, k, &|i| if huvud > 0. && i == 1 { svgr!(<g>{tuss(700., 78., 34. * huvud)}{tuss(664., 120., 22. * huvud)}</g>) } else { Svgr::empty() });
-            // över badkaret syns bara det som är ovanför kanten (fötterna är över den när de passerar änden)
-            l.push(if q.x > TX - 500. * TS { svgr!(<g><clipPath id="vattnet"><rect x="-1200" y="-900" width="2600" height={KANT + 30. + 900.} /></clipPath><g clip-path="url(#vattnet)">{kan}</g></g>) } else { kan });
-            let ank = if n == 3 { Some(r::ankan(s)) } else { None };
-            if huvud > 0. { let h = |x: f64, y: f64| q.varld([x, y + q.lyft(y)]); let (a, b, c) = (h(505., 214.), h(430., 236.), h(575., 240.)); l.push(tuss(b[0], b[1], 19. * huvud)); l.push(tuss(c[0], c[1], 17. * huvud)); l.push(tuss(a[0], a[1], 27. * huvud)); }
+        2 => {
+            let (s2, s3, s4) = (film::s(2, t), film::s(3, t), film::s(4, t));
+            let (m, huvud) = r::bad_skum(s2);
+            let (m, huvud) = (m * mix(1., 0.7, e(s3, 7., 9.)), huvud * (1. - e(t, T("17") + 0.1, T("17") + 0.8)));
+            let vag = stund(s2, 1.9, 3.2, 0.3) + 0.6 * stund(s2, 5.1, 6.4, 0.3) + SLAG.iter().map(|(a, _)| stund(t, *a, a + 0.6, 0.2)).sum::<f64>().min(1.) + stund(s3, 6.4, 7.4, 0.3);
+            let i_karet = matches!(kan, Some((2 | 3, ..)));
+            l.extend(kantskum(m * 0.9, t, vag, false));
+            if let (true, Some((_, q, folj))) = (i_karet, kan) {
+                let fig = figur(ctx, q, folj, k, &|i| if huvud > 0. && i == 1 { svgr!(<g>{tuss(700., 78., 34. * huvud)}{tuss(664., 120., 22. * huvud)}</g>) } else { Svgr::empty() });
+                // över badkaret syns bara det som är ovanför kanten (fötterna är över den när de passerar änden)
+                l.push(if q.x > TX - 500. * TS { svgr!(<g><clipPath id="vattnet"><rect x="-1200" y="-900" width="2600" height={KANT + 30. + 900.} /></clipPath><g clip-path="url(#vattnet)">{fig}</g></g>) } else { fig });
+                if huvud > 0. { let h = |x: f64, y: f64| q.varld([x, y + q.lyft(y)]); let (a, b, c) = (h(505., 214.), h(430., 236.), h(575., 240.)); l.push(tuss(b[0], b[1], 19. * huvud)); l.push(tuss(c[0], c[1], 17. * huvud)); l.push(tuss(a[0], a[1], 27. * huvud)); }
+            }
             l.push(kar(ctx, k));
-            l.extend(kantskum(m, s, vag, true));
-            l.push(tassar(ctx, &q, k));
-            match ank {
-                // Ankan guppar framför tassen och armen (armen går bakom ankan), nersänkt i skummet: det som är under kanten syns inte,
-                // och skummet närmast ankan ligger framför den.
-                Some((p, v, b, false)) => {
+            l.extend(kantskum(m, t, vag, true));
+            let duken = || duk(ctx, r::handduk(s4, t), k);
+            if !matches!(kan, Some((4, ..))) { l.push(duken()); }
+            if let (true, Some((_, q, _))) = (i_karet, kan) { l.push(tassar(ctx, q, k)); }
+            if t > T("17") { let (p, v, b, pa_huvudet) = r::ankan(s3, t);
+                if pa_huvudet { l.push(anka(ctx, p, v, b, k)); } else {
+                    // Ankan guppar framför tassen och armen (armen går bakom ankan), nersänkt i skummet: det som är under kanten syns inte,
+                    // och skummet närmast ankan ligger framför den.
                     l.push(svgr!(<g><clipPath id="ankvatten"><rect x="-1200" y="-900" width="2600" height={KANT + 6. + 900.} /></clipPath><g clip-path="url(#ankvatten)">{anka(ctx, p, v, b, k)}</g></g>));
-                    l.extend(kantskum(m, s, vag, true).into_iter().enumerate().filter(|(i, _)| (TX - 292. + 37. * *i as f64 - p[0]).abs() < 85.).map(|(_, t)| t));
-                }
-                Some((p, v, b, true)) => l.push(anka(ctx, p, v, b, k)),
-                None => {}
-            }
-            // dropparna: öronen (3), slagen i vattnet och skakningen (4), och plasket när kaninen landar i badet
-            let mut d = vec![];
-            if n == 2 {
-                for i in 0..9 { let sg = if i % 2 == 0 { -1. } else { 1. }; d.push((q_ora(3.62 + 0.09 * i as f64, i % 2, 2)[0], q_ora(3.62 + 0.09 * i as f64, i % 2, 2)[1], sg * (130. + 22. * (i % 4) as f64), -190. - 30. * (i % 3) as f64, 3.62 + 0.09 * i as f64)); }
-                for i in 0..9 { d.push((58. + 34. * (i as f64 - 4.), KANT - 14., 46. * (i as f64 - 4.), -330. + 22. * (i as f64 - 4.).abs(), 1.93 + 0.012 * i as f64)); }
-            } else {
-                for (t0, j) in SLAG { for i in 0..2 { if j == i || j == 2 { let h = r::plaskar(t0); let h = h.varld(h.tass(i).0); let ut = if i == 0 { -1. } else { 1. }; for a in 0..6 { let w = a as f64; d.push((h[0] + ut * 8. * w, KANT - 18., ut * (20. + 48. * w), -380. + 34. * w - if j == 2 { 90. } else { 0. }, t0 + 0.01 * w)); } } } }
-                for i in 0..12 { let t0 = 8.0 + 0.065 * i as f64; let sg = if i % 2 == 0 { -1. } else { 1. }; let h = r::plaskar(t0).varld([512. + sg * 250., 300. + 45. * (i % 5) as f64]); d.push((h[0], h[1], sg * (150. + 26. * (i % 4) as f64), -170. - 34. * (i % 3) as f64, t0)); }
-            }
-            l.extend(droppar(&d, s, MARK));
+                    l.extend(kantskum(m, t, vag, true).into_iter().enumerate().filter(|(i, _)| (TX - 292. + 37. * *i as f64 - p[0]).abs() < 85.).map(|(_, t)| t)); } }
+            if let Some((4, q, folj)) = kan {
+                let fl = r::fluff(s4);
+                l.push(figur(ctx, q, folj, k, &|i| fluffet(i, fl[i])));
+                l.push(duken()); l.push(tassar(ctx, q, k)); }
+            l.extend(droppar(&DROPPAR, t, MARK));
         }
+        3 => if t < T("31") + 4.1 && !matches!(kan, Some(_)) { l.push(nalle(ctx, vid([425., 430.], r::nallen(&r::fig(6, 0., t), 0.).0, 0., NS * K), NS * K, 0., k)); }
+             else if let Some((_, q, folj)) = kan { l.extend(gaende(ctx, q, folj, t, k)); },
         4 => {
-            l.push(anka(ctx, [252., KANT + 8. + 3. * sv(0.4, s)], 3. * sv(0.4, s + 0.4), 0., k));
-            l.push(kar(ctx, k)); l.extend(kantskum(0.7, s, 0., true));
-            let fl = r::fluff(s);
-            l.push(figur(ctx, &q, folj, k, &|i| fluffet(i, fl[i])));
-            l.push(duk(ctx, r::handduk(s), k));
-            l.push(tassar(ctx, &q, k));
-        }
-        5 => {
-            l.push(figur(ctx, &q, folj, k, &utan));
-            let a = mul(mul(q.plats(), q.grupp()), q.ansikte());
-            if q.tand > 0.6 { l.push(svgr!(<g transform={svg(a)}>{tander(&q)}</g>)); }
-            let m = r::borst_skum(s);
-            let fm: Vec<S<'a>> = [(-46., 14., 17.), (-24., 34., 20.), (8., 40., 22.), (36., 28., 18.), (50., 8., 13.)].iter().enumerate().map(|(i, (x, y, r))| tuss(512. + x, 462. + y, r * kl(0., 1., m * 1.6 - 0.12 * i as f64))).collect();
-            l.push(svgr!(<g transform={svg(a)}>{fm}</g>));
-            let (g, v) = r::borste(s);
-            let b = sak(ctx, "tandborsten.png", mul(mul(mul(fl(g[0], g[1]), vr(v)), sk(-BS, BS)), fl(-GREPP, -150.)), BS, k);   // spegelvänd: borsthuvudet mot munnen
-            let mugg = sak(ctx, "tandborstmuggen.png", vid([379., 760.], MUGG, 0., 0.1), 0.1, k);
-            let fat = svgr!(<g>{handfat(ctx, k)}{kran(k, "kran")}</g>);
-            // kaninen står bakom handfatet och muggen står på kanten: muggen är framför både borsten och tassen
-            l.push(b); l.push(tassar(ctx, &q, k)); l.push(mugg); l.push(fat);
-            let u = stund(s, 7.35, 8.2, 0.2); let h = pa(a, [548., 452.]);
-            l.push(glimt(h[0], h[1], 20. * u, 14. * sv(0.5, s)));
-        }
-        6 => {
-            let (p, v) = r::nallen(&q, s);
-            l.push(figur(ctx, &q, folj, k, &utan));
-            l.push(nalle(ctx, vid([425., 430.], p, v, NS * K), NS * K, stund(s, 2.6, 5.2, 0.2), k));
-            l.push(tassar(ctx, &q, k));
-        }
-        7 | 8 => {
             let ks = KUDDE / 1763.;
             l.push(sak(ctx, "golvkudde.png", vid([881., 672.], [0., MARK + 6.], 0., ks), ks, k));
-            let mut kanin = None;
-            let gris = if n == 7 { r::grisen_laser(s) } else {
-                let (kan, g) = r::de_laser(s);
-                l.push(figur(ctx, &kan, folj, k, &utan));
-                l.push(nalle(ctx, vid([425., 430.], kan.varld(r::famnen(s)), 0., NS * K), NS * K, 0., k));
-                kanin = Some(kan); g };
-            l.push(figur(ctx, &gris.gris, Default::default(), k, &utan));
-            let (b, v) = gris.bok;
-            let m = mul(gris.gris.plats(), vid([318., 367.], b, v, BOK));
-            if let Some(u) = gris.blad { // bladet vänds bakom pärmen: det som syns ovanför är sidans överkant på väg över
-                let (c, sn) = (PI * u).sin_cos(); let (x, y) = (318. + 285. * sn, 14. - 120. * c);
-                l.push(ram("bladet", m, BOK * K, k, 636., 735., svgr!(<path d={format!("M318 14 Q{} {} {} {} L{} {} L318 160Z", f1(318. + 120. * sn), f1(14. - 105. * c), f1(x), f1(y), f1(x), f1(y + 146.))} fill="#fdf6e3" stroke="#d8c9a4" stroke-width="6" stroke-linejoin="round" />)));
-            }
-            l.push(sak(ctx, "bilderbok.png", m, BOK * K, k));
-            l.push(tassar(ctx, &gris.gris, k));
-            if let Some(kan) = kanin { l.push(tassar(ctx, &kan, k)); }
+            if let Some((_, q, folj)) = kan { l.push(figur(ctx, q, folj, k, &utan)); if let Some((p, v)) = q.nalle { l.push(nalle(ctx, vid([425., 430.], p, v, NS * K), NS * K, 0., k)); } }
+            let g = film::grisen(t);
+            l.push(figur(ctx, &g.gris, Default::default(), k, &utan));
+            let (b, v) = g.bok;
+            l.push(boken(ctx, mul(g.gris.plats(), vid([550., 400.], b, v, BOK)), g.blad, k));
+            l.push(tassar(ctx, &g.gris, k));
+            if let Some((_, q, _)) = kan { l.push(tassar(ctx, q, k)); }
         }
         _ => {
+            let s = film::s(9, t);
             l.push(sak(ctx, "sangen.png", vid([636., 653.], [0., MARK], 0., SS), SS, k));
             l.push(sak(ctx, "kudde-v2-tunn.png", vid([414., 620.], [-292., MADRASS + 22.], -8., 0.29), 0.29, k));
-            l.push(figur(ctx, &q, folj, k, &utan));
-            let p = r::nalle_sang(s);
-            let m = mul(mul(q.plats(), q.grupp()), vid([425., 430.], p, 10. * q.ligg, NS));
-            l.push(nalle(ctx, m, NS * K, e(s, 6.2, 6.4), k));
-            l.push(tassar(ctx, &q, k));
+            if let Some((_, q, folj)) = kan {
+                l.push(figur(ctx, q, folj, k, &utan));
+                let m = mul(mul(q.plats(), q.grupp()), vid([425., 430.], r::nalle_sang(s), 10. * q.ligg, NS));
+                l.push(nalle(ctx, m, NS * K, e(s, 6.2, 6.4), k));
+                l.push(tassar(ctx, q, k));
+            }
             let u = r::tacket(s);
             // vikt vid fotändan, sedan uppdraget till hakan
             // uppdraget följer det kroppen: lite över ryggen vid nallens haka, sluttande ner mot fötterna
             // (vänstra nederkanten ligger kvar på madrassen, fotändan hänger lite längre ner över kanten)
             // övre vänstra hörnet dras upp och in över ryggen (lut), så att svansen hamnar under täcket
             let (sx, sy, ner, lut) = (mix(0.2, 0.285, u), mix(0.3, 0.94, e(u, 0., 0.7)), (3.5 * u).to_radians().tan(), 0.08 * u);
-            l.push(sak(ctx, "tacket.png", mul(mul(mul(fl(436., MADRASS + 46. + 1310. * sx * ner), [1., ner, lut, 1., 0., 0.]), sk(sx, sy)), fl(-1310., -470.)), (sx * sy).sqrt(), k));
+            // bilden sträcks olika mycket i sidled och höjdled: den vita kanten ritas därför här, i världens px (4 px + ramens 3), inte i bilden
+            let hem = [40., MADRASS - 480.];
+            let m = mul(fl(-hem[0], -hem[1]), mul(mul(mul(fl(436., MADRASS + 46. + 1310. * sx * ner), [1., ner, lut, 1., 0., 0.]), sk(sx, sy)), fl(-1310., -470.)));
+            l.push(ram("tacket", fl(hem[0], hem[1]), 1., k, 440., 600., svgr!(<g><filter id="tackkant" filterUnits="userSpaceOnUse" x="-160" y="-160" width="760" height="920" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d" /><feFlood flood-color="#fff" /><feComposite in2="d" operator="in" result="vit" /><feMerge><feMergeNode in="vit" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+                <g filter="url(#tackkant)"><g transform={svg(m)}>{bild(ctx, "tacket-utan-kant.png")}</g></g></g>)));
         }
     }
     l
 }
-/// örats spets i världen vid tiden s i klipp n
-fn q_ora(s: f64, i: usize, n: usize) -> P2 { let g = r::fig(n, s); g.varld([if i == 0 { 300. } else { 722. }, 80.]) }
+/// kaninen när den går eller står utan någon sak framför sig, med nallen om den har den
+fn gaende<'a>(ctx: C<'_, 'a, '_>, q: &Fig, folj: kanel::Ny, t: f64, k: Tz) -> Vec<S<'a>> {
+    // öronen är fluffiga när kaninen har torkat sig, och lägger sig medan den går
+    let fl = r::fluff(film::s(4, t)).map(|f| f * (1. - e(t, T("24s") + 3.4, T("24s") + 5.4)));
+    let mut l = vec![figur(ctx, q, folj, k, &|i| fluffet(i, fl[i]))];
+    if let Some((p, v)) = q.nalle { let b = film::s(6, t); l.push(nalle(ctx, vid([425., 430.], p, v, NS * K), NS * K, stund(b, 2.6, 5.35, 0.2), k)); }
+    l.push(tassar(ctx, q, k));
+    l
+}
+/// Hela remsan så långt kameran ser. bara: bara stationen där kaninen är (klistermärkenas bilder)
+fn remsan<'a>(ctx: C<'_, 'a, '_>, t: f64, [cx, _, z]: [f64; 3], bara: bool) -> Vec<S<'a>> {
+    let k = Tz { t, z };
+    let (q, i) = film::kanin(t);
+    let klippt = film::klippt(i);
+    // öronens och svansens mjuka spetsar följer efter figurens egen rörelse, från senaste bildklippet
+    let folj = kanel::folj(&|u| { let g = film::kanin(u.max(klippt)).0; (g.f, g.p, [(g.x - q.x) / K, (g.y - q.y) / K]) }, t);
+    let folj = kanel::Ny { boj_ora: folj.boj_ora.map(|b| b * (1. - q.ligg)), boj_svans: folj.boj_svans * (1. - q.ligg) };
+    let har = match film::DELAR[i].2 { Del::Klipp(n) => Some((film::station(n), n)), _ => None };
+    let mut l = vec![];
+    let gris = matches!(film::DELAR[i].2, Del::VidKudden);
+    // handfatet sist: kaninen går bakom det
+    for st in [1, 2, 3, 4, 5, 9, 0] {
+        if st == 9 { if har.is_none() && !bara { l.extend(gaende(ctx, &q, folj, t, k)); } continue; }
+        if (OX[st] - cx).abs() > 960. / z + 700. || (bara && har.map_or(!(gris && st == 4), |h| h.0 != st)) { continue; }
+        let mut lok = q.clone(); lok.x -= OX[st]; if let Some((p, _)) = &mut lok.nalle { p[0] -= OX[st]; }
+        let inne = stationen(ctx, st, t, har.filter(|h| h.0 == st).map(|h| (h.1, &lok, folj)), k);
+        l.push(svgr!(<g transform={format!("translate({} 0)", OX[st])}>{inne}</g>));
+    }
+    l
+}
+/// tänderna, skummet runt munnen och glimten på tänderna när kaninen borstar
+fn munnen<'a>(q: &Fig, s: f64) -> Vec<S<'a>> {
+    let a = mul(mul(q.plats(), q.grupp()), q.ansikte());
+    let mut l = vec![];
+    if q.tand > 0.6 { l.push(svgr!(<g transform={svg(a)}>{tander(q)}</g>)); }
+    let m = r::borst_skum(s);
+    let fm: Vec<S<'a>> = [(-46., 14., 17.), (-24., 34., 20.), (8., 40., 22.), (36., 28., 18.), (50., 8., 13.)].iter().enumerate().map(|(i, (x, y, r))| tuss(512. + x, 462. + y, r * kl(0., 1., m * 1.6 - 0.12 * i as f64))).collect();
+    l.push(svgr!(<g transform={svg(a)}>{fm}</g>));
+    let u = stund(s, 7.35, 8.2, 0.2); let h = pa(a, [548., 452.]);
+    l.push(glimt(h[0], h[1], 20. * u, 14. * sv(0.5, s)));
+    l
+}
+/// dropparna vid badkaret: (x, y, vx, vy, tid i filmen): plasket när kaninen landar, öronen (13), slagen i vattnet och skakningen
+static DROPPAR: std::sync::LazyLock<Vec<(f64, f64, f64, f64, f64)>> = std::sync::LazyLock::new(|| {
+    let mut d = vec![];
+    for i in 0..9 { let w = i as f64; d.push((58. + 34. * (w - 4.), KANT - 14., 46. * (w - 4.), -330. + 22. * (w - 4.).abs(), nar(2, 1.93 + 0.012 * w))); }
+    for i in 0..9 { let (w, s) = (i as f64, 3.62 + 0.09 * i as f64); let sg = if i % 2 == 0 { -1. } else { 1. }; let t = nar(2, s); let [x, y] = r::fig(2, s, t).varld([if i % 2 == 0 { 300. } else { 722. }, 80.]);
+        d.push((x, y, sg * (130. + 22. * (i % 4) as f64), -190. - 30. * (i % 3) as f64, t + 0. * w)); }
+    for &(t0, j) in SLAG.iter() { for i in 0..2 { if j == i || j == 2 { let h = r::plaskar(film::s(3, t0), t0); let h = h.varld(h.tass(i).0); let ut = if i == 0 { -1. } else { 1. };
+        for a in 0..6 { let w = a as f64; d.push((h[0] + ut * 8. * w, KANT - 18., ut * (20. + 48. * w), -380. + 34. * w - if j == 2 { 90. } else { 0. }, t0 + 0.01 * w)); } } } }
+    for i in 0..12 { let s = 8.0 + 0.065 * i as f64; let t0 = nar(3, s); let sg = if i % 2 == 0 { -1. } else { 1. }; let h = r::plaskar(s, t0).varld([512. + sg * 250., 300. + 45. * (i % 5) as f64]); d.push((h[0], h[1], sg * (150. + 26. * (i % 4) as f64), -170. - 34. * (i % 3) as f64, t0)); }
+    d
+});
 /// fluff på ett nytorkat öra: spetsen blir en mjuk, lockig tofs i örats färg
 fn fluffet<'a>(i: usize, k: f64) -> S<'a> {
     if k <= 0. { return Svgr::empty(); }
@@ -309,70 +327,98 @@ fn tander<'a>(q: &Fig) -> S<'a> {
         <path d={bana} fill="none" stroke="#5e1f14" stroke-width="3" /></g>)
 }
 
-/// effektljuden ur manus: (klipp, sekund i klippet, fil, volym, längd om filen klipps)
-const LJUD: &[(usize, f64, &str, f64, Option<f64>)] = &[
-    (0, 0.35, "kran/kran-1", 0.5, Some(4.5)), (0, 1.0, "skrubb/skrubb-1", 0.6, Some(2.4)), (0, 5.6, "glimt/glimt-1", 0.6, None), (0, 5.5, "kanin-gullig/kanin-gullig-2", 0.7, None),
-    (1, 2.2, "slurp/slurp-3", 0.6, None), (1, 3.0, "slurp/slurp-4", 0.6, None), (1, 3.8, "slurp/slurp-5", 0.6, None), (1, 7.5, "kanin-ny/kanin-ny-mmm-1", 0.8, None),
-    (2, 0.9, "hopp-mjuk/hopp-mjuk-1", 0.7, None), (2, 1.93, "plask-stor/plask-stor-1", 0.6, None), (2, 3.55, "skaka-vatten/skaka-vatten-1", 0.4, Some(1.1)), (2, 5.75, "pop/pop-1", 0.6, None), (2, 6.6, "kanin-ny/kanin-ny-mmm-2", 0.7, None),
-    (3, 0.4, "badanka-pip/badanka-pip-1", 0.5, None), (3, 0.75, "plask/plask-1", 0.6, None), (3, 1.2, "plask/plask-2", 0.6, None), (3, 1.65, "plask/plask-3", 0.6, None), (3, 2.1, "plask/plask-4", 0.6, None), (3, 2.55, "plask/plask-1", 0.6, None), (3, 3.35, "plask-stor/plask-stor-2", 0.6, None), (3, 4.17, "badanka-pip/badanka-pip-2", 0.6, None), (3, 4.55, "kanin-ny/kanin-ny-fniss-1", 0.8, None), (3, 6.5, "hopp-mjuk/hopp-mjuk-2", 0.7, None), (3, 7.65, "landa-mjuk/landa-mjuk-1", 0.6, None), (3, 7.95, "skaka-vatten/skaka-vatten-1", 0.5, Some(1.1)),
-    (4, 1.8, "handduk-gnugg/handduk-gnugg-1", 0.6, None), (4, 4.0, "handduk-gnugg/handduk-gnugg-2", 0.5, None), (4, 5.3, "handduk-gnugg/handduk-gnugg-3", 0.5, None), (4, 6.4, "pop/pop-2", 0.6, None), (4, 7.2, "handduk-gnugg/handduk-gnugg-4", 0.5, None), (4, 8.4, "handduk-gnugg/handduk-gnugg-1", 0.5, None), (4, 9.25, "pop/pop-3", 0.6, None), (4, 9.5, "kanin-ny/kanin-ny-fortjust-1", 0.8, None),
-    (5, 1.8, "borsta/borsta-1", 0.6, Some(1.5)), (5, 4.8, "borsta/borsta-2", 0.6, Some(1.4)), (5, 7.35, "glimt/glimt-2", 0.6, None),
-    (6, 0.35, "kanin-ny/kanin-ny-fortjust-2", 0.8, None), (6, 2.6, "kanin-ny/kanin-ny-mmm-1", 0.7, None), (6, 7.0, "smasteg/smasteg-1", 0.5, Some(2.3)),
-    (7, 1.55, "bokblad/bokblad-1", 0.7, None), (7, 4.2, "noff-gullig/noff-gullig-2", 0.7, None), (7, 6.7, "noff-gullig/noff-gullig-4", 0.7, None),
-    (8, 1.15, "hopp-mjuk/hopp-mjuk-3", 0.6, None), (8, 2.05, "landa-mjuk/landa-mjuk-2", 0.6, None), (8, 5.25, "bokblad/bokblad-1", 0.7, None), (8, 6.3, "kanin-ny/kanin-ny-fniss-2", 0.7, None),
-    (9, 2.2, "pop/pop-4", 0.4, None), (9, 5.6, "lagga-sig/lagga-sig-1", 0.6, None), (9, 9.4, "snark-pip/snark-pip-1", 0.5, None)];
-
-#[derive(PartialEq)] enum Lage { Film, Val, Marke }
-pub struct Filmen { ljud: Vec<Ljud>, lage: Lage }
+pub struct Filmen { ljud: Vec<Ljud>, musik: Vec<(Ljud, f32)>, marke: bool }
 impl Filmen {
+    #[allow(clippy::new_without_default)]
     pub fn new() -> Self {
-        let l: Vec<_> = LJUD.iter().map(|(n, s, f, v, d)| { let mut x = serde_json::json!({ "fil": format!("assets/ljud/effekter/{f}.m4a"), "t": r::start(*n) + s, "vol": v }); if let Some(d) = d { x["langd"] = (*d).into(); } x }).collect();
-        Filmen { ljud: ljud::las(&serde_json::Value::from(l).to_string(), ROT), lage: match std::env::var("LAGE").as_deref() { Ok("val") => Lage::Val, Ok("marke") => Lage::Marke, _ => Lage::Film } }
+        // musikens bitar börjar inne i filen (ss), resten spelas från början
+        let (m, l): (Vec<_>, Vec<_>) = film::ljud().into_iter().partition(|x| x.get("ss").is_some());
+        let musik: Vec<(Ljud, f32)> = ljud::las(&serde_json::to_string(&m).unwrap(), ROT).into_iter().zip(&m).map(|(l, x)| (l, x["ss"].as_f64().unwrap() as f32)).collect();
+        assert_eq!(musik.len(), m.len(), "musiken saknas");
+        Filmen { ljud: ljud::las(&serde_json::to_string(&l).unwrap(), ROT), musik, marke: std::env::var("LAGE").as_deref() == Ok("marke") }
     }
-    pub fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, "ord112") }
+    pub fn ljudmapp(&self) -> std::path::PathBuf {
+        let alla: Vec<Ljud> = self.ljud.iter().chain(self.musik.iter().map(|(l, _)| l)).map(|l| Ljud { namn: l.namn.clone(), fil: l.fil.clone(), ..*l }).collect();
+        ljud::ljudmapp(&alla, ROT, "ord112")
+    }
 }
-impl Default for Filmen { fn default() -> Self { Self::new() } }
 
-/// klippets tydligaste läge, till klistermärkena: (klipp, sekund, mitten x, y, zoom)
-pub const MARKEN: [(&str, usize, f64, f64, f64, f64); 9] = [("tvattar", 0, 2.5, 20., 565., 1.45), ("dricker", 1, 3.2, 60., 565., 1.5), ("badar", 2, 6.4, 100., 560., 1.4), ("plaskar", 3, 4.7, 100., 540., 1.4), ("torkar", 4, 2.6, -400., 565., 1.5), ("borstar", 5, 5.6, 20., 565., 1.45), ("kramar", 6, 4., -150., 565., 1.5), ("laser", 7, 0.8, 110., 540., 1.2), ("blundar", 9, 1.8, 0., 470., 1.1)];
-
-fn text<'a>(x: f64, y: f64, st: f64, ankare: &'static str, ord: String) -> S<'a> { svgr!(<text x={x} y={y} font-family="Fredoka" font-weight="600" font-size={st} text-anchor={ankare} fill="#8a7c66">{ord}</text>) }
+/// märkenas bilder: ordets tydligaste ögonblick (rad, s in, mitten x och y i stationens px, zoom), i samma ordning som film::ORD
+const MARKEN: [(&str, f64, f64, f64, f64); 9] = [("04", 1., 20., 565., 1.45), ("08", 1.3, 60., 565., 1.5), ("15", 0.6, 100., 560., 1.4), ("19", 0.9, 110., 540., 1.4), ("22", 0.6, -400., 565., 1.5), ("29", 0.7, 20., 565., 1.45), ("33", 0.8, -150., 565., 1.5), ("40", 0.6, 235., 540., 1.5), ("45", 1., 20., 450., 1.35)];
 
 impl Video for Filmen {
     const FPS: usize = FPS;
     const WIDTH: usize = WIDTH;
     const HEIGHT: usize = HEIGHT;
     const BACKGROUND_COLOR: Color = Color::WHITE;
-    fn duration(&self) -> Duration<'_> { Duration::Seconds((KLIPP.iter().map(|k| k.1).sum::<f64>() * FPS as f64).round() as f32 / FPS as f32) }
-    fn audio(&self) -> AudioMap<'_> { ljud::audio_map(&self.ljud) }
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(*rader::LANGD as f32) }
+    fn audio(&self) -> AudioMap<'_> {
+        fn spar(l: &Ljud, ss: f32) -> AudioTrack<'_> { let (t0, t1) = (l.t0 + ljud::LJUD_SENT, l.t1.map(|e| e + ljud::LJUD_SENT));
+            let r = match t1 { Some(e) => Second(t0)..Second(e), None => Second(t0)..fframes::AudioTimestamp::Eof };
+            AudioTrack::new(&l.namn, r).volume(l.vol).fade_in(l.fin).fade_out(l.fut).offset(ss) }
+        AudioMap::from(self.ljud.iter().map(|l| spar(l, 0.)).chain(self.musik.iter().map(|(l, ss)| spar(l, *ss))).collect::<Vec<_>>())
+    }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let i = (frame.seconds() as f64 * FPS as f64).round();
-        let papper = svgr!(<g><rect width="1920" height="1080" fill={PAPPER} />
-            {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}</g>);
-        let (cx, cy, z, inne, over) = match self.lage {
-            Lage::Val => (0., 540., 1., valbilden(ctx, Tz { t: 1., z: 1. }), Svgr::empty()),
-            Lage::Marke => { let (_, n, s, x, y, z) = MARKEN[(i as usize).min(8)]; (x, y, z, klippet(ctx, n, s, Tz { t: s, z }), Svgr::empty()) }
-            Lage::Film => { let t = (i + 0.01) / FPS as f64; let (n, s) = r::klipp(t); let [x, y, z] = kam(n, s); (x, y, z, klippet(ctx, n, s, Tz { t, z }), text(60., 96., 44., "start", KLIPP[n].0.to_string())) }
-        };
-        let kamera = format!("scale({z}) translate({:.2} {:.2})", 960. / z - cx, 540. / z - cy);
-        let golv = format!("M-1400 {MARK} C-900 {} -500 {} 0 {MARK} S900 {} 1400 {}", MARK - 5., MARK + 5., MARK - 4., MARK + 3.);
+        let kamera = |[cx, cy, z]: [f64; 3]| format!("scale({z}) translate({:.2} {:.2})", 960. / z - cx, 540. / z - cy);
+        if self.marke {
+            let nr = (i as usize).min(8); let (id, s, x, y, z) = MARKEN[nr]; let t = T(id) + s;
+            let st = match film::DELAR[film::del_vid(t)].2 { Del::Klipp(n) => film::station(n), _ => 4 };
+            let c = [OX[st] + x, y, z];
+            return svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill={film::ORD[nr].3} /><g transform={kamera(c)}>{remsan(ctx, t, c, true)}</g></svg>);
+        }
+        let t = (i + 0.01) / FPS as f64;
+        let c = film::kam(t);
+        let marken: Vec<S<'a>> = film::marken(t).into_iter().map(|m| { let (fil, _, _, farg, tilt, _) = film::ORD[m.nr]; let [x, y, d] = m.plats;
+            svgr!(<g transform={format!("translate(0 {:.1})", m.dy)}>{klistermarke::skiva_bild(m.tid, x, y, d, m.t0, m.t1, farg, tilt, m.gnistor, ctx.get_image(&format!("marke-{fil}.png")).map(|im| (im, 0.98)))}</g>) }).collect();
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
-            <defs><filter id="krita" x="-5%" y="-300%" width="110%" height="700%">
+            <defs><filter id="krita" x="-5%" y="-50%" width="110%" height="200%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="4" result="n" />
                 <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1" result="m" />
                 <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" /><feComposite in="d" in2="m" operator="in" /></filter></defs>
-            {papper}
-            <g transform={kamera}><g filter="url(#krita)"><path d={golv} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" /></g>{inne}</g>
-            {over}
+            <rect width="1920" height="1080" fill={PAPPER} />
+            {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
+            <g transform={kamera(c)}>{vaggen(ctx, c)}{skuggorna(t, c)}{remsan(ctx, t, c, false)}</g>
+            {if t < T("01") { svgr!(<text x="960" y="560" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="170" fill={PAPPER} filter="url(#krita)" opacity={film::titel(t)}>"Vad gör kaninen?"</text>) } else { Svgr::empty() }}
+            {marken}
         </svg>)
     }
 }
-/// valbilden: de tre badkaren och de två handdukarna bredvid varandra, med kaninen som storlek
-fn valbilden<'a>(ctx: C<'_, 'a, '_>, k: Tz) -> Vec<S<'a>> {
-    let mut l = vec![];
-    for (x, fil, w, fot, s, ord) in [(-690., "badkar.png", 454., 440., 0.56, "A rosa"), (-120., "badkar-bla-tunn.png", 530., 530., 0.5, "B blått"), (450., KAR, 522., 660., 0.54, "C blått med kran")] {
-        l.push(sak(ctx, fil, vid([w, fot], [x, 500.], 0., s), s, k)); l.push(text(x, 570., 40., "middle", ord.to_string())); }
-    for (x, fil, ord) in [(-300., "handduk-krok-tunn.png", "1 randig på krok"), (200., "handduk-rutig-tunn.png", "2 rutig")] {
-        l.push(sak(ctx, fil, vid([269., 1021.], [x, 950.], 0., 0.31), 0.31, k)); l.push(text(x, 1010., 40., "middle", ord.to_string())); }
-    l
+/// Väggen och kritstrecket (vaggen.py), lagda efter varandra så långt kameran ser. Väggen slutar 70 px ovanför MARK, golvet är papperet
+fn vaggen<'a>(c: C<'_, 'a, '_>, [cx, cy, z]: [f64; 3]) -> S<'a> {
+    const W: f64 = 2664.;
+    const H: f64 = 1888.;
+    let (im, st) = (c.get_image("vagg-lila.png").expect("väggen"), c.get_image("streck-lila.png").expect("strecket"));
+    let i = ((cx - 960. / z) / W).floor() as i32..=((cx + 960. / z) / W).floor() as i32;
+    let j = (((MARK - 70. - (cy - 540. / z)) / H).ceil() as i32).max(1);
+    let mut l: Vec<S<'a>> = vec![];
+    for i in i.clone() { for j in (1..=j).rev() { l.push(svgr!(<image href={im.href()} x={i as f64 * W} y={MARK - 70. - j as f64 * H} width={im.metadata.width as f64} height={im.metadata.height as f64} />)); } }
+    for i in i { l.push(svgr!(<image href={st.href()} x={i as f64 * W} y={MARK - 128.} width={st.metadata.width as f64} height={st.metadata.height as f64} />)); }
+    svgr!(<g>{l}</g>)
+}
+/// Skuggorna på golvet, samma som i 117 och 118. En figur eller nalle som lyfter tappar sin skugga, och i badet ligger bara badkarets
+fn skuggorna<'a>(t: f64, [cx, _, z]: [f64; 3]) -> S<'a> {
+    let (q, i) = film::kanin(t);
+    let nara = |fot: f64| (1. - (MARK - fot).max(0.) / 140.).clamp(0., 1.);
+    let mut l: Vec<P3> = vec![(OX[0] + HX, 185., 1.), (OX[1] - 314., 150., 1.), (OX[2] + TX, 275., 1.), (OX[4], 480., 1.), (OX[5], 455., 1.)];
+    if !matches!(film::DELAR[i].2, Del::Klipp(9)) { let a = nara(q.y) * (1. - e(q.x, OX[2] + TX - 420., OX[2] + TX - 330.) * (1. - e(q.x, OX[2] + 900., OX[2] + 901.))); l.push((q.x, 165. * (0.6 + 0.4 * a), a)); }
+    let p = q.nalle.map_or_else(|| { let (p, _) = r::nallen(&r::fig(6, 0., t), 0.); [OX[3] + p[0], p[1]] }, |n| n.0);
+    let a = nara(p[1] + 0.5 * 777. * NS * K); l.push((p[0], 95. * (0.6 + 0.4 * a), a));
+    svgr!(<g opacity="0.09">{l.into_iter().filter(|p| p.2 > 0. && (p.0 - cx).abs() < 960. / z + p.1).map(|(x, rx, a)| svgr!(<ellipse cx={f1(x)} cy={if x > OX[4] - 700. && x < OX[4] + 700. { MARK + 3. } else { MARK - 3. }} rx={f1(rx)} ry={f1((rx * 0.11).clamp(10., 26.))} fill="#000" opacity={format!("{a:.3}")} />)).collect::<Vec<_>>()}</g>)
+}
+/// Den öppna boken sedd utifrån, som när grisen läser (Sanna 2026-12-25: "you should see outside of book"): pärmarna mot oss (parmarna.png, boken.py)
+/// och sidorna mot grisen, så att bara deras överkant syns. 1100 × 760 px med ryggen på x 550, bokens mitt på y 400.
+/// vand 0–1: bladet vänds bakom pärmarna, från grisens högra sida till den vänstra (vänster till höger för oss)
+fn boken<'a>(ctx: C<'_, 'a, '_>, m: M, vand: f64, k: Tz) -> S<'a> {
+    const X: f64 = 550.; const Y0: f64 = 80.;
+    let im = ctx.get_image("parmarna.png").expect("pärmarna");
+    let (w, h) = (im.metadata.width as f64, im.metadata.height as f64);
+    // en sida: ytterkanten b från ryggen, u hur högt den står över pärmen vid ytterkanten
+    let sida = |b: f64, u: f64| { let y = Y0 + 40. * (b.abs() / 480.).min(1.); format!("M{X} {} Q{} {} {} {} V{} H{X}Z", Y0 - 16., f1(X + 0.5 * b), f1(Y0 - 34. - 0.6 * u), f1(X + b), f1(y - 24. - u), Y0 + 300.) };
+    let mut l: Vec<S<'a>> = vec![];
+    for (b, f) in [(484., "#EADFC8"), (474., "#FBF5E6")] { for sg in [-1., 1.] { l.push(svgr!(<path d={sida(sg * b, if b > 480. { 0. } else { -8. })} fill={f} stroke="#DCCDAA" stroke-width="3" stroke-linejoin="round" />)); } }
+    if vand > 0. && vand < 1. { let (c, sn) = ((PI * vand).cos(), (PI * vand).sin());
+        l.push(svgr!(<path d={sida(-474. * c, 78. * sn)} fill="#FFFAEE" stroke="#D8C9A4" stroke-width="5" stroke-linejoin="round" />)); }
+    l.push(svgr!(<image href={im.href()} x={X - w / 2.} y={Y0} width={w} height={h} />));
+    ram("boken", m, BOK * K, k, 1100., 760., svgr!(<g>{l}</g>))
 }

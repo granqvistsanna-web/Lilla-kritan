@@ -14,8 +14,8 @@ include_media_dir!(pub struct Bilder, "media");
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 pub const FPS: usize = 30;
-const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
-const PAPPER: &str = "#FAF8F2";
+pub(crate) const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
+pub(crate) const PAPPER: &str = "#FAF8F2";
 const LINJE: &str = "#D9CDB6";   // marklinjen och tuvorna: ljus krita
 const SAND: &str = "#E8C77E";
 
@@ -32,10 +32,10 @@ const SAND: &str = "#E8C77E";
 #[derive(Clone, Default, Deserialize, Serialize)] pub struct Kanin { pub syns: bool, pub f: Option<kanin::Ansikte>, pub p: Option<kanin::Pose>, pub plats: Option<String>, pub tr: Option<String>, pub spade: Option<String>, pub korn: Vec<[f64; 4]>, pub hog2: Option<String>, pub boil: [f64; 2] }
 /// ett klistermärke i bildrutan (index.html marken()): klistermarke(tid, { x, y, d, t0, t1, skiva, tilt, gnistor }) flyttat dy (arket sitter på papperet)
 #[derive(Clone, Default, Deserialize, Serialize)] pub struct Marke { pub tid: f64, pub dy: f64, pub x: f64, pub y: f64, pub d: f64, pub t0: f64, pub t1: f64, pub ord: String, pub skiva: String, pub tilt: f64, pub gnistor: bool }
-#[derive(Deserialize)] struct Ruta { alg: Alg, kanin: Kanin, titel: f64, marken: Vec<Marke> }
-#[derive(Deserialize)] struct Lagen { varld: Varld, rutor: Vec<Ruta> }
+#[derive(Deserialize)] pub(crate) struct Ruta { pub(crate) alg: Alg, pub(crate) kanin: Kanin, titel: f64, marken: Vec<Marke> }
+#[derive(Deserialize)] pub(crate) struct Lagen { varld: Varld, pub(crate) rutor: Vec<Ruta> }
 
-pub struct Filmen { d: Lagen, ljud: Vec<Ljud>, musik: Vec<(Ljud, f32)> }
+pub struct Filmen { pub(crate) d: Lagen, ljud: Vec<Ljud>, musik: Vec<(Ljud, f32)> }
 
 fn bild<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, [x, y, w, h]: [f64; 4]) -> Svgr<'a> {
     match ctx.get_image(namn) { Some(im) => svgr!(<image href={im.href()} x={x} y={y} width={w} height={h} />), None => Svgr::empty() }
@@ -43,8 +43,16 @@ fn bild<'a>(ctx: &FFramesContext<'a, '_>, namn: &str, [x, y, w, h]: [f64; 4]) ->
 fn korn<'a>(l: &[[f64; 4]]) -> Vec<Svgr<'a>> {
     l.iter().map(|&[x, y, r, o]| svgr!(<circle cx={x} cy={y} r={r} fill={SAND} stroke="#FFFDF6" stroke-width="2" opacity={o} />)).collect()
 }
+pub(crate) fn krita<'a>() -> Svgr<'a> {
+    svgr!(<filter id="krita" x="-5%" y="-50%" width="110%" height="200%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="4" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1" result="m" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" />
+        <feComposite in="d" in2="m" operator="in" />
+    </filter>)
+}
 /// line boil: 2,5 px i bild (skalan är redan delad med zoomen), ny brusbild 6 gånger/s
-fn boil<'a>(id: &'static str, [skala, fro]: [f64; 2]) -> Svgr<'a> {
+pub(crate) fn boil<'a>(id: &'static str, [skala, fro]: [f64; 2]) -> Svgr<'a> {
     svgr!(<filter id={id} filterUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1280">
         <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed={fro} />
         <feDisplacementMap in="SourceGraphic" scale={skala} />
@@ -98,6 +106,47 @@ impl Filmen {
             <g transform={self.d.varld.gpl.clone()}><g clip-path="url(#ram)">{stl()}</g>{fasten}{rorliga}</g>
         </g>)
     }
+    /// världen genom en kamera (mitt: bildens mitt i px). skuggor (bara de stående shortsen, staende.rs): skuggorna under sakerna, och pappersskuggan på saker och figurer
+    pub(crate) fn varlden<'a>(&'a self, ctx: &FFramesContext<'a, '_>, r: &'a Ruta, kam: &Kam, mitt: [f64; 2], skuggor: Option<Svgr<'a>>) -> Svgr<'a> {
+        let v = &self.d.varld;
+        let (a, k) = (&r.alg, &r.kanin);
+        let kast = |id: &str, s: Svgr<'a>| if skuggor.is_some() { svgr!(<g filter={format!("url(#{id})")}>{s}</g>) } else { s };
+        // kameran: världens px, kam.x/y mitt i bild, z zoom
+        let (z, b) = (kam.z, mitt[0] / kam.z);
+        let kamera = format!("scale({z}) translate({:.2} {:.2})", b - kam.x, mitt[1] / z - kam.y);
+        // marklinjen och tuvorna: bara bitarna nära kameran
+        let mark: Vec<Svgr<'a>> = v.mark.iter().filter(|m| m.x + 1920. > kam.x - b - 60. && m.x < kam.x + b + 60.).map(|m| {
+            let streck: Vec<Svgr<'a>> = m.d.iter().map(|d| svgr!(<path d={d.clone()} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />)).collect();
+            svgr!(<g filter="url(#krita)">{streck}</g>) }).collect();
+        let ranna = || self.halva(ctx, "rannan", 0., v.w);
+        let algen = match (&a.fig, &a.f, &a.p, &a.plats, &a.tr) {
+            (Some(fig), Some(f), Some(p), Some(plats), Some(tr)) => {
+                let sak = match fig.as_str() { "apple" => ella::Sak::Apple, "spade" => ella::Sak::Spade, _ => ella::Sak::Ingen };
+                svgr!(<g transform={plats.clone()} filter="url(#boil-a)"><g transform={tr.clone()}>{ella::rita(ctx, f, p, sak)}</g></g>) }
+            _ => Svgr::empty() };
+        let kaninen = match (k.syns, &k.f, &k.p, &k.plats, &k.tr) {
+            (true, Some(f), Some(p), Some(plats), Some(tr)) => svgr!(<g transform={plats.clone()} filter="url(#boil-k)"><g transform={tr.clone()}>{kanin::rita(ctx, f, p, k.spade.as_deref())}</g></g>),
+            _ => Svgr::empty() };
+        let hog2 = k.hog2.as_ref().map(|tr| svgr!(<g transform={tr.clone()}>{bild(ctx, "sandhog.png", v.hog2)}</g>));
+        let under = skuggor.clone();
+        svgr!(<g transform={kamera}>
+            {mark}
+            {under}
+            {a.apple.then(|| bild(ctx, "applet-rott-v3-tunn.png", v.apple))}
+            {self.halva(ctx, "stegen", v.w - 1., 1863.)}
+            {a.ranna_bak.then(ranna)}
+            {kast("kast", self.gunga(ctx, &a.gunga))}
+            {kast("kast", bild(ctx, "sandlada-lag.png", v.lada))}
+            {kast("kast", bild(ctx, "golvkudde.png", v.kudde))}
+            {kast("kastfig", algen)}
+            {(!a.ranna_bak).then(ranna)}
+            {korn(&a.korn)}
+            {kast("kastfig", kaninen)}
+            {bild(ctx, "sandhog.png", v.hog1)}
+            {hog2}
+            {korn(&k.korn)}
+        </g>)
+    }
 }
 
 impl Video for Filmen {
@@ -113,56 +162,18 @@ impl Video for Filmen {
         AudioMap::from(self.ljud.iter().map(|l| spar(l, 0.)).chain(self.musik.iter().map(|(l, ss)| spar(l, *ss))).collect::<Vec<_>>())
     }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let v = &self.d.varld;
         let r = &self.d.rutor[((frame.seconds() as f64 * FPS as f64).round() as usize).min(self.d.rutor.len() - 1)];
         let (a, k) = (&r.alg, &r.kanin);
-        // kameran: världens px, kam.x/y mitt i bild, z zoom
-        let (z, b) = (a.kam.z, 960. / a.kam.z);
-        let kamera = format!("scale({z}) translate({:.2} {:.2})", b - a.kam.x, 540. / z - a.kam.y);
-        // marklinjen och tuvorna: bara bitarna nära kameran
-        let mark: Vec<Svgr<'a>> = v.mark.iter().filter(|m| m.x + 1920. > a.kam.x - b - 60. && m.x < a.kam.x + b + 60.).map(|m| {
-            let streck: Vec<Svgr<'a>> = m.d.iter().map(|d| svgr!(<path d={d.clone()} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />)).collect();
-            svgr!(<g filter="url(#krita)">{streck}</g>) }).collect();
-        let ranna = || self.halva(ctx, "rannan", 0., v.w);
-        let algen = match (&a.fig, &a.f, &a.p, &a.plats, &a.tr) {
-            (Some(fig), Some(f), Some(p), Some(plats), Some(tr)) => {
-                let sak = match fig.as_str() { "apple" => ella::Sak::Apple, "spade" => ella::Sak::Spade, _ => ella::Sak::Ingen };
-                svgr!(<g transform={plats.clone()} filter="url(#boil-a)"><g transform={tr.clone()}>{ella::rita(ctx, f, p, sak)}</g></g>) }
-            _ => Svgr::empty() };
-        let kaninen = match (k.syns, &k.f, &k.p, &k.plats, &k.tr) {
-            (true, Some(f), Some(p), Some(plats), Some(tr)) => svgr!(<g transform={plats.clone()} filter="url(#boil-k)"><g transform={tr.clone()}>{kanin::rita(ctx, f, p, k.spade.as_deref())}</g></g>),
-            _ => Svgr::empty() };
-        let hog2 = k.hog2.as_ref().map(|tr| svgr!(<g transform={tr.clone()}>{bild(ctx, "sandhog.png", v.hog2)}</g>));
         let marken: Vec<Svgr<'a>> = r.marken.iter().map(|m| svgr!(<g transform={format!("translate(0 {:.1})", m.dy)}>
             {klistermarke::skiva_bild(m.tid, m.x, m.y, m.d, m.t0, m.t1, &m.skiva, m.tilt, m.gnistor, ctx.get_image(markesbild(&m.ord)).map(|im| (im, 0.98)))}</g>)).collect();
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
             <defs>
-                <filter id="krita" x="-5%" y="-50%" width="110%" height="200%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="4" result="n" />
-                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1" result="m" />
-                    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" />
-                    <feComposite in="d" in2="m" operator="in" />
-                </filter>
+                {krita()}
                 {boil("boil-a", a.boil)}{boil("boil-k", k.boil)}
             </defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
-            <g transform={kamera}>
-                {mark}
-                {a.apple.then(|| bild(ctx, "applet-rott-v3-tunn.png", v.apple))}
-                {self.halva(ctx, "stegen", v.w - 1., 1863.)}
-                {a.ranna_bak.then(ranna)}
-                {self.gunga(ctx, &a.gunga)}
-                {bild(ctx, "sandlada-lag.png", v.lada)}
-                {bild(ctx, "golvkudde.png", v.kudde)}
-                {algen}
-                {(!a.ranna_bak).then(ranna)}
-                {korn(&a.korn)}
-                {kaninen}
-                {bild(ctx, "sandhog.png", v.hog1)}
-                {hog2}
-                {korn(&k.korn)}
-            </g>
+            {self.varlden(ctx, r, &a.kam, [960., 540.], None)}
             <text x="960" y="580" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="170" fill="#8A5E3F" filter="url(#krita)" opacity={r.titel}>"Vad gör älgen?"</text>
             {marken}
         </svg>)

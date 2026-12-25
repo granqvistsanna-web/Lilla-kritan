@@ -35,3 +35,7 @@ Den korta förhandsvisningen är **4:39** i stället för de uppskattade 4:36, 3
 **Efter Sannas feedback 25/12 är den 4:40 (280,1 s):** tisdagens svar är 1,4 s längre, där älgen torkar bort den röda pricken från mulen. Den långa versionen är 5:17. I sången dansar älgen i stället för att sova, och den vinkar på *Hej då*; längden där är densamma.
 
 **Borttagen 2026-12-25:** koden (`KORT=1`), tidsfilen och filmerna är raderade på Sannas ord (*"5:15, ta bort korta"*). Tabellen ovan räcker för att göra om kortningen.
+
+## Kväll 25/12: gången kortad, 5:05
+
+Sanna samma kväll: *"maybe walking sequence is too long? or it will be filled with talk?"* Mätt på 5:17-versionen: 82 s gång, varav 18 s med röst. Gången till dagens namn är nu 12 s kortare (bara steg 2 ovan, den delen som gäller namnet; vägen till saken, ramsan och frågorna är orörda), och sex korta repliker är föreslagna för tystnaden på väg till saken. Se *Omarbetningen 2026-12-25* i `manus.md`.

@@ -12,9 +12,25 @@ bash produktion/da2/dinon-och-flygdinon/rendera-grov.sh
 
 Stillbilder i `stills/`, tider och mått, och hela grovfilmen med effekter och musik (`dinon-och-flygdinon-grov.mp4`, går själv genom kön).
 
+**Putsningen 25/12 sent** (Sanna: *"make sure all cuts are seamless and connected. Polish animations. maybe a forest to the right"*, *"remove counting animation"*). Samma längd, samma repliker och samma repliktider, så inspelningslistan gäller.
+
+- **Skogen till höger.** Sandbacken ligger nu i skogsbrynet: dalens skogsvägg (`platser/langa-dalen/v3-lager/skog-vagg-2.png`, används där den ligger) står 3,5 m bakom boet med vänsterkanten vid z −3,2 och går ut genom bildens överkant och högerkant. Helbilderna är skog i högra 40 %, ängen där ägget rullar är öppen. Skog och inte berg: persikofärgad flygödla försvinner mot varm sten, men står klart mot mörkgrönt. Mått: `sgx`, `sgy`, `sgz`, `sgh`, dis `sgdis`; `&utanskog` stänger av den.
+- **Ingen räkneanimation** (minnet *Dinoland: ingen räkneanimation*): klistermärkena, glorian runt äggen och plingen är borta. Mamman nuddar ägget med näbben, ägget vickar och piper. Räkningen hörs i Malins replik.
+- **Klippen.** Förr fanns sju klipp mellan nästan lika utsnitt (0:57, 1:07, 2:01, 2:04, 2:10, 2:30, 2:52), och de såg ut som hack. Nu är varje klipp ett tydligt byte (minst 1,45 gånger större eller mindre, eller en annan plats), och där bilden inte behövde bytas är det en tagning:
+  - 0:46–1:07 är en tagning (`KNA`), sedan närbilden.
+  - 1:42–2:10: helbild när vingen når ner, boet när ägget rullas hem, sedan **tätt på äggen** (`AGGK`, 1,9 m) för *"Hemma i boet!"* och hela andra räkningen. Rosa dinon kliver in från vänster och tittar på.
+  - 2:10–2:21 är en tagning i gruppbilden (`GRUPP`, 3,1 m): tacket näbb mot nos, mammans hopp runt och vingen om rosa dinon. Helbilden kommer först när stegen hörs (2:21), så att jättedinon syns komma, och sedan gruppbilden igen när alla hoppar.
+  - 2:30–2:40: halvnära (1,9 m) på ägget som spricker med de tvås ansikten i bild, gruppbilden när fötterna kommer, närbilden på ungen.
+  - 2:46 hej då-bilden är bredare (5,3 m), så att hela boet, skogen och ängen syns en sista gång.
+- **Scener som börjar i rörelse.** 0:35 och 0:46 började med en stillastående dino efter ett tidshopp. Nu är hon redan på väg i första bildrutan. Före klippet 0:25 tar hon sista klivet fram och lägger nosen mot ägget, så att bilden uppifrån fortsätter i samma pose. Vid 1:39 börjar helbilden i räknebildens pose och mamman lyfter huvudet i bild.
+- **Mamman vänder sig med ett litet hopp** (2:03 och 2:15), aldrig i ett klipp: förr stod hon i profil i en bild och rakt framifrån i nästa. Hon sätter sig i boet i bild (2:10) i stället för att sitta där efter klippet.
+- **Skuggan och himlen hänger ihop** (1:14–1:24): skuggan glider från vänster till höger över ängen mot boet, mamman flyger åt samma håll i himmelsbilden och landar från höger.
+- **Jättedinon.** Första gången går hon in från vänster, och medan vi är nära boet (0:13–0:15, där hon inte är i bild) har hon hunnit bakom skogen; i helbilden efteråt syns bara bakdel och svans försvinna in bland träden. Hon hoppar inte längre fram i något klipp där hon syns. Andra gången (2:15–2:34) är det en enda hel gång förbi (`JP2`), utan hopp.
+- **`ryckkoll.mjs`** mäter det här: `node produktion/da2/dinon-och-flygdinon/ryckkoll.mjs [från till] [gräns]` listar varje kameraklipp med hur mycket utsnittet ändras (*NÄSTAN LIKA UTSNITT* under 1,4 gånger på samma plats) och varje bildruta där rosa dinons eller mammans huvud, ägget eller ungen flyttar sig mer än 60 px utan klipp. Ska sluta med *inga ryck över 60 px*. Posehopp i själva klippen syns inte där: titta på bildrutan före och efter varje klipp. Klippet 0:25 flaggas (1,3 gånger) men är ett byte från ögonhöjd till bilden uppifrån.
+
 **Sannas anteckningar 25/12 kväll (åtgärdade i grovfilmen, samma längd och samma repliker):**
 
-- **0:07–0:20, jättedinon** (*"big dino abrupt goes away"*): hon släcktes mitt i bilden vid 0:15. Nu går hon hela vägen: in till vänster, förbi bakom boet när ägget hoppar ur, och ut till höger med svansen sist. Samma sak 2:24–2:38, där hon förut försvann i klippet till ägget som knackar. Vid varje klipp har hon kommit en bit längre (`JPASS`: referenstid, z, slut, början). Stegen är längre (`jd` 1,25), och farten mäts fortfarande på fötterna.
+- **0:07–0:20, jättedinon** (*"big dino abrupt goes away"*): hon släcktes mitt i bilden vid 0:15. Nu går hon hela vägen: in till vänster, förbi bakom boet när ägget hoppar ur, och ut till höger med svansen sist. Samma sak 2:24–2:38, där hon förut försvann i klippet till ägget som knackar. `JPASS`: referenstid, z, slut, början (hur hon går i klippen står under putsningen ovan). Stegen är längre (`jd` 1,25), och farten mäts fortfarande på fötterna.
 - **0:16–0:29, rosa dinon är orolig** (*"more worries look on face"*): oroliga bryn (`ORO_`, ritas av `brynR` som i avsnitt 2), sänkta ögonlock och vänd mun, från att ägget rullar tills hon hittar det bakom svansen.
 - **Flygödlans ansikte i hela filmen** (*"mouth less happy and default and smaller eyes"*, 1:21): kortare och rakare mun (`mf`, `m0`, `m1`) och ögonen 72 % (`oga`). Hon är fortfarande glad med blundande ögon där handlingen kräver det. `flygdino.js` har fått valfria `ogonSkala` och `fran`; utan dem ser hon ut som förut, så Dinolands intro är oförändrat.
 - **2:41–2:46, närbilden på ungen** (*"pink dino move down a bit"*): rosa dinons huvud kapades av överkanten. Hon lutar sig bakåt och böjer sig ner till ungen med tassarna kvar på bokanten, och utsnittet är 1,75 m i stället för 1,34. Tassarna får inte flyttas här: ett steg i den branta backen trycker tårna genom bröstet.
@@ -116,3 +132,9 @@ Rosa dinons hopp är avsnitt 1:s `hoppPose`. Flygödlans flykt och landning är 
 - Rörelsen är provad i förhandsvisning (960×540), inte i full storlek och inte i fframes. Ljuden i provet (boing, vingflax, landa-mjuk) är valda på namnet, inte avlyssnade.
 - Kritan som ritar svamparna är inte animerad. Strecken finns, ritscenen återstår.
 - Flygödlan kan inte gå och har ingen start från marken. Manuset kräver inget av det, men det är inte provat i scenen.
+
+**Kvar efter putsningen 25/12 (inte gjort):**
+
+- **0:46, tidshoppet.** Ägget rullar ner, rosa dinon står kvar i backen och tittar, och i nästa bild puttar hon igen vid backens fot. Det är filmens enda klipp som hoppar i tid utan att rörelsen leder dit. Hon kan inte vända sig om i `rosaP` (hon står alltid med nosen åt höger), så att låta henne börja gå ner före klippet kräver ny kod.
+- **Skogen står still.** Dalens vindmask (`puts-skog-vagg-2-vind.png`) är inte inkopplad här.
+- **`--kontroll` (qa-3d) går inte på den här scenen:** sidan saknar `window.QA3D`. Genomskärningar är kontrollerade för ögat i stillbilder och täta bildremsor, inte räknade.

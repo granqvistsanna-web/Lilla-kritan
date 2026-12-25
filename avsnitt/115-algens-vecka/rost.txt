@@ -1,11 +1,13 @@
 01-hej-algen  [happy] Hej, älgen!
 02-den-har-veckan  [curious] Vad gör älgen den här veckan?
 03-mandag  [happy] Måndag!
+03t-titta-en-ryggsack  [happy] Titta, en ryggsäck!
 04-vad-gor-algen-pa-mandag  [curious] Vad gör älgen på måndag?
 05-gar  [happy] Jag vet! Går!
 06-pa-mandag-gar  [warm] På måndag går älgen till förskolan.
 07-hej-da-mandag  [warm] Hej då, måndag!
 08-tisdag  [happy] Tisdag!
+08t-titta-en-pensel  [happy] Titta, en pensel!
 09-vad-gor-algen-pa-tisdag  [curious] Vad gör älgen på tisdag?
 10-malar  [happy] Jag vet! Målar!
 11-pa-tisdag-malar  [warm] På tisdag målar älgen ett hjärta.
@@ -20,16 +22,19 @@
 20-hej-da-kaninen  [warm] Hej då, kaninen!
 21-efter-onsdag  [curious] Efter onsdag kommer …
 22-torsdag  [happy] Torsdag!
+22t-mmm-pannkakor  [happy] Mmm, pannkakor!
 23-vad-gor-algen-pa-torsdag  [curious] Vad gör älgen på torsdag?
 24-ater  [happy] Jag vet! Äter!
 25-pa-torsdag-ater  [happy] På torsdag äter älgen pannkakor.
 26-efter-torsdag  [curious] Efter torsdag kommer …
 27-fredag  [happy] Fredag!
+27t-ah-en-filt  [warm] Åh, en filt!
 28-vad-gor-algen-pa-fredag  [curious] Vad gör älgen på fredag?
 29-myser  [warm] Jag vet! Myser!
 30-pa-fredag-myser  [warm] På fredag myser älgen under filten.
 31-efter-fredag  [curious] Efter fredag kommer …
 32-lordag  [happy] Lördag!
+32t-titta-ett-badkar  [happy] Titta, ett badkar!
 33-vad-gor-algen-pa-lordag  [curious] Vad gör älgen på lördag?
 34-ater-algen  [curious] Äter älgen?
 35-nej-2  [playful] Nej!
@@ -37,6 +42,7 @@
 37-pa-lordag-badar  [playful] På lördag badar älgen med ankan.
 38-efter-lordag  [curious] Efter lördag kommer …
 39-sondag  [warm] Söndag!
+39t-ah-en-kudde  [warm] Åh, en kudde.
 40-vad-gor-algen-pa-sondag  [curious] Vad gör älgen på söndag?
 41-vilar  [warm] Jag vet! Vilar.
 42-pa-sondag-vilar  [warm] På söndag vilar älgen.

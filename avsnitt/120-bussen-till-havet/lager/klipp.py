@@ -14,7 +14,8 @@ LAGER = {'fjarran': ('rev-fjarran-1.jpeg', 40, ['y', 'fjarran-1', 'fjarran-2'], 
          'koraller': ('rev-koraller-1.jpeg', 34, ['korall-rosa', 'korall-orange', 'svamp-gul', 'korall-kupol']),
          'gras': ('rev-sjogras-stenar-1.jpeg', 34, ['gras-hogt', 'gras-1', 'gras-2', 'gras-knippe', 'sten-rund', 'sten-lag']),
          'grupper': ('rev-grupper-1.jpeg', 34, ['grupp-stor', 'grupp-mellan', 'grupp-liten']),
-         'forgrund': ('rev-forgrund-2.jpeg', 34, ['fram-gras-teal', 'fram-ror-rosa', 'fram-gras-gron', 'fram-kupol'])}
+         'forgrund': ('rev-forgrund-2.jpeg', 34, ['fram-gras-teal', 'fram-ror-rosa', 'fram-gras-gron', 'fram-kupol']),
+         'fika': ('fika-sjogras-2.jpeg', 34, ['sjogras-fika'])}          # fikapausens sjögräs: tre höga vågiga band (Sanna 25/12: "korall och sjögris är lite för lika")
 MARKEN = [(M / 'fiskar-b.jpeg', 26, ['fisk-gul', 'fisk-bla']), (M / 'snacka-a.jpeg', 26, ['snacka']), (M / 'vag-a.jpeg', 26, ['vag'])]
 KONTUR = 9          # px i 2K-arket
 def lager(fil, tal, namn, hal=400, ihop=7, tat=False):

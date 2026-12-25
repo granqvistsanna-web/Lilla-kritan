@@ -96,12 +96,12 @@ Byggt i grovfilmen, inte godkänt. Sandbacken står redan på världskartan som 
 
 | | |
 |---|---|
-| Bilden | sandkullen med boet i högra tredjedelen, backen ner åt vänster, platt äng till vänster där ägget rullar ut. Öppen himmel bakom boet |
+| Bilden | sandkullen med boet i högra tredjedelen, backen ner åt vänster, platt äng till vänster där ägget rullar ut. Bakom boet och åt höger skogsbrynet (dalens skogsvägg, 25/12), öppen himmel över ängen |
 | Fond | en låg, bred sandrygg i varm sandfärg med kottepalmer och ormbunkar i ändarna, lägst i mitten, och den raka horisonten bakom |
 | Det dinorna rör vid | sandkullen med gropen, de tre äggen, rosa dinon själv |
 | Foten | ljus sand i rundade tungor ut i gräset, lösa sandfläckar, krittuvor, småsten och ormbunkar |
 
 - **Färgerna:** varm sand, gulgröna grästuvor, gräddvita ägg med persikofärgade prickar, grön äng, rosa himmel. Äggens prickar har flygödlans persika, så att barnet kan se vems de är.
-- **Mamman står högst upp**, så att hela hon syns mot himlen och inte mot sanden. Persika mot varm sten eller sand försvinner: därför inte klippans trappsteg, som `plats-3-6.md` föreslog för avsnitt 7.
+- **Mamman står högst upp**, så att hela hon syns mot himlen eller den mörkgröna skogen och inte mot sanden. Persika mot varm sten eller sand försvinner: därför inte klippans trappsteg, som `plats-3-6.md` föreslog för avsnitt 7.
 - **Backen är kort:** ca 0,8 m hög och 2 m lång.
 - **Billigare:** samma kulle längst ut på Stenbacken (112–117 m), med de runda stenarna som fond. Inga nya fonder, men platsen delas med avsnitt 4.

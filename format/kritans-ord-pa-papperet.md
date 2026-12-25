@@ -33,7 +33,7 @@ Status: **utkast 2026-12-23**, inget är godkänt. Besluten står under *Öppet*
 
 ### Väggen och golvet (från avsnitt 117)
 
-Sanna 2026-12-25: *"add color wall bg with subtle pattern"*, *"instead of list edge at bottom wall can we do like crayon stroke? so we get some texture"*, *"more same color as wall"*, *"commit this wall and floorstyle and add in recept"*. Nya filmer görs så här; 109 och 112 har kvar det rena papperet. Så ser det ut: [117](../avsnitt/117-raven-och-kaninen-gor-tvartom/grepp/vagg-kritstreck.jpg).
+Sanna 2026-12-25: *"add color wall bg with subtle pattern"*, *"instead of list edge at bottom wall can we do like crayon stroke? so we get some texture"*, *"more same color as wall"*, *"commit this wall and floorstyle and add in recept"*. Nya filmer görs så här, även 112; 109 har kvar det rena papperet. Så ser det ut: [117](../avsnitt/117-raven-och-kaninen-gor-tvartom/grepp/vagg-kritstreck.jpg).
 
 - **Väggen:** en jämn, kraftig färg per film med svagt kritkorn. 117 har teal `#3E9C97`. Välj en färg som djuren och alla saker syns mot, och visa Sanna tre färger på samma stillbilder.
 - **Mönstret:** små prickar och treklöver av blad i väggens egen ton, 17 % ljusare, varannan rad förskjuten, ca 150 px emellan. Det ska knappt synas, och visar också att kameran rör sig när djuret går.

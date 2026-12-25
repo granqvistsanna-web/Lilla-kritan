@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { SIDA, duk, tex, kritYta } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, v3, rader, scenen, bild, lad, ruta, kontur, vik, SLUTET, fallning, figurKort, renaOgon, kritan, ljuset, BONDGARD, djupskarpa,
-  kamera, starta, urklipp, djup, skugga, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+  kamera, starta, markUt, urklipp, djup, skugga, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
 import { P, RQ } from '../../storyboard/uppslaget.js';
 import { byggStallet } from '../../storyboard/stallet.js';
 import { hastRigg } from './hasten.js';
@@ -427,7 +427,10 @@ async function bildruta(t) {
 
 // ---- kameran: storyboardens vyer, glid mellan närliggande vyer, klipp när platsen byts ----
 U.satt(2); scen.updateMatrixWorld(true);
-const KAM = kamera(cam, ST.VY, { fovGlid: true, lyft: () => 0, blur: n => /nara|bajs|^hast|^asna|ho$/.test(n) ? 0.006 : /^lyft/.test(n) ? 0.0015 : /halv|slap|ater|hobal|ritar/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;   // lyft: åsnan i bakgrunden ska vara skarp (Sanna 2026-12-17, feedback 1:29)
+// shorten i helskärm (bara ?short, 70,1–92,4 s): marken över bokens kant och vad som står mitt i den stående bilden, se markUt och sikte i uppslag.js
+markUt(scen, 2.26 * 1.3, 1.5 * 1.3, ['#7CCB4E', '#A2DE72', '#5DB040']);
+const SIKTE = [[70,0.345,1.4,0.02], [77.8,0.345,1.4,0.02], [78,0.44,1.75], [79.4,0.44,1.75], [79.5,0.54,1.65,0.02], [83.1,0.54,1.65,0.02], [83.3,0.345,1.4,0.02], [92.4,0.36,1.45,0.02]];
+const KAM = kamera(cam, ST.VY, { fovGlid: true, sikte: SIKTE, lyft: () => 0, blur: n => /nara|bajs|^hast|^asna|ho$/.test(n) ? 0.006 : /^lyft/.test(n) ? 0.0015 : /halv|slap|ater|hobal|ritar/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;   // lyft: åsnan i bakgrunden ska vara skarp (Sanna 2026-12-17, feedback 1:29)
 const GLID = { '07': [0, 1.0], '21': [0.2, 1.6], '22': [1.4, 1.6], '33': [0, 1.4] };
 let forra = '';
 for (const r of RAD) {

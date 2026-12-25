@@ -1,3 +1,5 @@
-//! 112 Vad gör kaninen? i fframes. Än så länge riggprovet: kaninens nio rörelser och grisen som läser (rorelser.rs räknar, video.rs ritar).
+//! 112 Vad gör kaninen? i fframes: rader.rs (tiderna), film.rs (vad som händer när), rorelser.rs (rörelserna), video.rs (ritningen).
+pub mod film;
+pub mod rader;
 pub mod rorelser;
 pub mod video;

@@ -53,7 +53,9 @@ Mätta 2026-12-24 på den rena rösten (demucs): varje ords början i sekunder f
 
 ## Bilden
 
-Arket med de sju märkena står kvar. På varje dagnamn studsar den dagens märke ([[bilden-pa-orden]]). På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke och blir lite dovare, och på *"Måndag vaknar"* studsar måndagens märke. Älgen vaknar av gitarren, reser sig och dansar framför kudden under arket: den pekar på märket som sjungs, gäspar på *"Söndag somnar"* och hoppar till på *"Måndag vaknar"* och *"det blir sju!"* (2026-12-25; förut låg den kvar och viftade med ett öra, Sanna: *"boring that elk is sleeping whole song"*).
+**Veckoremsan** (omgjord 2026-12-25 kväll; Sanna om den förra bilden, en rad små märken över en tom röd vägg och en liten älg: *"the end song is boring and not very balanced composition"*). Sju pappersremsor bredvid varandra över hela bilden, en per dag i dagens färg, med dagens märke och namn. Älgen hoppar från dag till dag och landar på dagens namn ([[bilden-pa-orden]]): märket växer, remsan lyser och namnet skrivs. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar, natten lång"* gäspar hon, bilden blir lite mörkare och hon går ut till höger; på *"Måndag vaknar"* blir det ljust och hon kommer in från vänster till måndagen. Vers 3 hoppar hon genom veckan en gång till med armarna uppe. Koden: `remsan()`, `LAND` och `remsa()` i `fframes/src/veckan.rs`, ritningen i `video.rs`. Går i alla veckofilmer: byt märkenas bilder.
+
+Förut (25/12 dag) dansade älgen framför kudden under en rad märken, och före det låg hon kvar och viftade med ett öra (Sanna: *"boring that elk is sleeping whole song"*).
 
 ## Utan ny musik
 

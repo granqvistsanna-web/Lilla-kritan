@@ -56,6 +56,29 @@ fn vagg<'a>(ctx: C<'_, 'a, '_>, i: usize, [vx, hx]: [f64; 2]) -> S<'a> {
     svgr!(<g><path d={d.clone()} fill={farg} /><g fill={ljus(farg)} opacity="0.6">{prickar}</g><clipPath id={id.clone()}><path d={d} /></clipPath><g clip-path={format!("url(#{id})")} opacity="0.3">{kornen}</g></g>)
 }
 
+// ---- veckoremsan (sången) ----
+/// sju smala väggar bredvid varandra, måndag till söndag: de rullas ner en i taget, dagen som sjungs lyser och namnet skrivs på sitt ord
+fn remsan<'a>(ctx: C<'_, 'a, '_>, t: f64, [vx, hx]: [f64; 2]) -> S<'a> {
+    let Some(dagar) = v::remsa(t) else { return Svgr::empty() };
+    let delar: Vec<S<'a>> = (0..7).map(|i| { let [rull, lyser, skrivet] = dagar[i]; if rull <= 0. { return Svgr::empty(); }
+        let (m, farg) = (v::kol(i as f64), DAGAR[i].1);
+        let (a, b) = ((m - KOL / 2. + 12.).max(vx), (m + KOL / 2. - 12.).min(hx));
+        if a >= b { return Svgr::empty(); }
+        let (topp, ned) = (RTOPP, RTOPP + (RGOLV - RTOPP) * rull);
+        let n = ((b - a) / 40.).ceil() as usize; let x = |k: usize| a + (b - a) * k as f64 / n as f64;
+        let mut p: Vec<[f64; 2]> = (0..=n).map(|k| [x(k), kant(x(k) + 500., topp)]).collect(); p.extend((0..=n).rev().map(|k| [x(k), kant(x(k), ned)]));
+        let d = linje(&p) + "Z";
+        let mut prickar: Vec<S<'a>> = vec![]; let (mut y, mut rad) = (RGOLV - 150., 0);
+        while y > topp { for k in -1..=1 { let x = m + 240. * k as f64 + if rad % 2 == 1 { 0. } else { 120. }; if x > a + 30. && x < b - 30. && y < ned - 30. { prickar.push(svgr!(<circle cx={x} cy={y} r="13" />)); } } y -= 200.; rad += 1; }
+        let mut kornen: Vec<S<'a>> = vec![]; let mut kx = (a / 1024.).floor() * 1024.; while kx < b { let mut ky = (topp / 1024.).floor() * 1024.; while ky < ned { kornen.push(bild(ctx, "vaggkorn.png", [kx, ky, 1024., 1024.])); ky += 1024.; } kx += 1024.; }
+        let (id, idn) = (format!("remsa{i}"), format!("remsnamn{i}"));
+        svgr!(<g><path d={d.clone()} fill={farg} /><path d={d.clone()} fill="#fff" opacity={0.16 * lyser} /><g fill={ljus(farg)} opacity="0.6">{prickar}</g>
+            <clipPath id={id.clone()}><path d={d} /></clipPath><g clip-path={format!("url(#{id})")} opacity="0.3">{kornen}</g>
+            <clipPath id={idn.clone()}><rect x={m - KOL / 2.} y={RCY - 760.} width={KOL * skrivet} height="220" /></clipPath>
+            <g clip-path={format!("url(#{idn})")}><text x={m} y={RCY - 620.} text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="94" fill={PAPPER} filter="url(#krita)">{DAGAR[i].0}</text></g></g>) }).collect();
+    svgr!(<g>{delar}</g>)
+}
+
 // ---- badet (skummet, dropparna som i 112) ----
 fn tuss<'a>(x: f64, y: f64, r: f64) -> S<'a> {
     const C5: [(f64, f64, f64); 5] = [(0., 0., 1.), (-0.8, 0.25, 0.7), (0.8, 0.2, 0.75), (-0.35, -0.55, 0.65), (0.4, -0.5, 0.6)];
@@ -131,6 +154,7 @@ impl Video for Filmen {
         let syn = |x: f64, br: f64| (x - k.x).abs() < b + br;   // syns saken (mitt x, halva bredden br)?
         let nar = |x: f64, br: f64, s: &dyn Fn() -> S<'a>| if syn(x, br) { s() } else { Svgr::empty() };
         let vaggar: Vec<S<'a>> = (0..7).map(|i| vagg(ctx, i, [k.x - b - 60., k.x + b + 60.])).collect();
+        let remsa = remsan(ctx, t, [k.x - b - 60., k.x + b + 60.]);
         // golvet under väggarna (papperet före första väggen har inget golv)
         let namn = v::namnet(t).map(|(i, skrivet, op)| { let x = w.vagg[i] + 100.; svgr!(<g opacity={op}><clipPath id="skrivs"><rect x={x - 40.} y="-20" width={60. + 720. * skrivet} height="340" /></clipPath>
             <g clip-path="url(#skrivs)"><text x={x} y="235" font-family="Fredoka" font-weight="600" font-size="150" fill={PAPPER} filter="url(#krita)">{DAGAR[i].0}</text></g></g>) });
@@ -204,7 +228,7 @@ impl Video for Filmen {
             <rect width="1920" height="1080" fill={PAPPER} />
             {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
             <g transform={format!("scale({z}) translate({:.2} {:.2})", b - k.x, 540. / z - k.y)}>
-                {vaggar}{namn}
+                {vaggar}{namn}{remsa}
                 {kroken}{tisdag}{torsdag}{fredag}{mandag}{pensel}
                 {sandladan}{kudden}{spade}
                 {if bada { svgr!(<g>{skugga(w.bad, MARK + 4., 330., 20.)}{kantskum(t, false)}</g>) } else { Svgr::empty() }}
@@ -214,6 +238,7 @@ impl Video for Filmen {
             </g>
             <text x="960" y="580" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="170" fill="#8A5E3F" filter="url(#krita)" opacity={v::titel(t)}>"Älgens vecka"</text>
             {marken}
+            <rect width="1920" height="1080" fill="#1B2A5C" opacity={0.22 * v::natt(t)} />
         </svg>)
     }
 }

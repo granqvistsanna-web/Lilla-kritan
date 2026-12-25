@@ -86,6 +86,15 @@ export function mark(farg, ljus, mork, rita) {
   x.save(); form(30, 70); x.clip(); x.drawImage(g, 0, 0); rita?.(x, Wc, D); x.restore(); return c;
 }
 
+// bara ?short: marken fortsätter framför och bredvid sidan, över bokens kant och skrivbordet, så att de inte syns som ett band nederst i den
+// stående bilden (2026-12-25). Samma färger som mark(), B × D = sidans mått. Bakkanten tonas in över sidans vita kant.
+export function markUt(scen, B, D, farger) {
+  if (!SHORT) return;
+  const w = 3072, h = 1672, c = duk(w, h), x = c.getContext('2d'), z0 = D / 2 - 0.12, W = B * 1.5, L = W * h / w; kritYta(x, w, h, ...farger, 0.7);
+  const g = x.createLinearGradient(0, 0, 0, h * 0.08 / L); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, L), mat(tex(c), { transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(0, SIDA + 0.0007, z0 + L / 2); m.receiveShadow = true; m.name = 'marken-ut'; scen.add(m);
+}
+
 // ---- kortmotorn ----
 // kskugga: kontaktskuggans färg och täckning vid kortets fot, ['28,52,18', 0,42, 0,16] (mitten, 55 % ut).
 // paSkuggsida: true ger korten på pärmen (pa) samma material som de stående korten, så att de kastar skugga på himlen (062, 065);
@@ -407,13 +416,15 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kor
   }
   // sikte: [[filmtid, x, bak], …] bara i ?short (kräver fovGlid): det som ska stå mitt i den stående bilden, x = andel av 16:9-bildens bredd (0,5 = mitten,
   // läs av den i filmen), bak × längre från målet (den stående bilden visar 0,316 × bak av bredden). Mjukt mellan raderna, rakt byte där filmen klipper (075–078, 2026-12-23).
+  // Ett fjärde tal, upp: allt i bild flyttas uppåt, andel av bildens höjd (figurens ansikte ovanför mitten, 2026-12-25).
   function sikta(t) {
     if (!SHORT || !sikte.length) return;
     const i = sikte.findLastIndex(r => r[0] <= t), a = sikte[Math.max(0, i)], b = sikte[i + 1] ?? a;
     const klipp = VYER.findLast((w, j) => w.t > a[0] && w.t <= b[0] && w.rorelse !== 'glid' && VYER[j - 1]?.rorelse !== 'glid');
-    const e = b === a || i < 0 ? 0 : klipp ? +(t >= klipp.t) : mjuk((t - a[0]) / (b[0] - a[0])), x = lerp(a[1], b[1], e), bak = lerp(a[2], b[2], e);
+    const e = b === a || i < 0 ? 0 : klipp ? +(t >= klipp.t) : mjuk((t - a[0]) / (b[0] - a[0])), x = lerp(a[1], b[1], e), bak = lerp(a[2], b[2], e), upp = lerp(a[3] ?? 0, b[3] ?? 0, e);
     const v = VYER[Math.max(0, VYER.findLastIndex(w => w.t <= t))], dir = cam.getWorldDirection(v3()), d = v.mal.clone().sub(cam.position).dot(dir);
-    cam.position.addScaledVector(v3().setFromMatrixColumn(cam.matrixWorld, 0), (x - 0.5) * 2 * d * Math.tan(cam.fov * Math.PI / 360) * 16 / 9).addScaledVector(dir, d * (1 - bak));
+    cam.position.addScaledVector(v3().setFromMatrixColumn(cam.matrixWorld, 0), (x - 0.5) * 2 * d * Math.tan(cam.fov * Math.PI / 360) * 16 / 9).addScaledVector(dir, d * (1 - bak))
+      .addScaledVector(v3().setFromMatrixColumn(cam.matrixWorld, 1), -upp * 2 * d * bak * Math.tan(cam.fov * Math.PI / 360));
     cam.updateMatrixWorld();
   }
   return { VY, VYER, platser, vy, glid, P0,

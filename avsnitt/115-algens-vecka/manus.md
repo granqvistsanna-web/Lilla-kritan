@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | 3 · Röst | 🟡 godkänd att spelas in 2026-12-28 (Sanna 2026-12-25: *"Yes, record 115"*), en tagning, 1 539 tecken, i kön `produktion/youtube/inspelning-2026-12-28/alla.py` | [`rost.txt`](rost.txt) |
 | 4 · Ljud | 🟡 alla ljud ligger i förhandsvisningen. Penseln mot papperet kommer från Freesound (`assets/ljud/effekter/pensel/`, **CC BY 4.0**, ska stå i YouTube-texten: *Brush Strokes on a Canvas by ChamoneSteyn (freesound.org), CC BY 4.0*). Ingen har lyssnat för den här filmen | *Rader* nedan, `ljud()` i `fframes/src/veckan.rs` |
 | 5 · Animatik | 🟡 replikernas tider är uppskattade ur textlängden tills rösten finns. `node fframes/bygg-rader.mjs` tar de riktiga längderna när filerna ligger i `assets/ljud/roster/algens-vecka/` och `veckodagar/` | [`fframes/src/rader.json`](fframes/src/rader.json) |
-| 6 · Scenen | 🟡 **andra förhandsvisningen 2026-12-25, väntar på Sanna**, rättad efter en oberoende granskning i natt (*Avsteg i scenen*), utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115, kontaktarket som 115-stillbild. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
+| 6 · Scenen | 🟡 **tredje förhandsvisningen 2026-12-25 kväll, väntar på Sanna**: omarbetad efter *"polish this video and make it better. look at story and learning of weekdays. maybe walking sequence is too long? or it will be filled with talk?"* och *"the end song is boring and not very balanced composition"*, se *Omarbetningen 2026-12-25*. Utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
 
 ## Kort
 
@@ -28,7 +28,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | **Felgissningar (2)** | *Målar älgen?* (gräver), *Äter älgen?* (badar). Båda felorden har filmen redan haft |
 | **Klistermärken (7)** | älgen i dagens handling framför dagens vägg, en rund stillbild per dag |
 | **Musik** | `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen, tyst under sången. **Ny:** veckosången `det-blir-sju` (38 s, Sanna gjorde den i Suno 2026-12-24) sist på arket |
-| **Längd** | 5:15 i förhandsvisningen, varav sången 38 s, före prenumerera-kortet och outrot (57 repliker mot 109:s 59). Räknas om ur röstfilerna |
+| **Längd** | 5:05 i förhandsvisningen (förut 5:17), varav sången 38 s, före prenumerera-kortet och outrot. 63 godkända repliker (de sex upptäcktsreplikerna godkända 2026-12-25 kväll). Räknas om ur röstfilerna |
 
 ## Varför de här sysslorna
 
@@ -132,10 +132,28 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 54 | Alla märkena stilla igen. **Gisspaus 2,5 s** | Vilken dag badar älgen? | – |
 | 55 | Lördagens märke studsar till och glimtar | På lördag! | `pop`, `plask` lågt |
 | 56 | Alla sju märkena gungar till en gång tillsammans | En hel vecka! | `glimt` |
-| – **ny** | **Sången** (tillagd 2026-12-24, inte en del av den godkända version 2; replikerna är orörda). Märkena lägger sig i en rad högst upp och kameran åker ner, så att älgen på kudden syns under dem. Varje märke studsar och växer på sitt dagnamn och krymper när nästa sjungs. På *"det blir sju"* och *"Sju små märken på en rad"* gungar alla sju. På *"Söndag somnar"* lutar sig söndagens märke, på *"Måndag vaknar"* studsar måndagens. **Älgen dansar** (Sanna 2026-12-25: *"boring that elk is sleeping whole song"*): gitarren väcker den, örat rycker till, den slår upp ögonen och reser sig från kudden. Vers 1: den gungar i takt framför kudden, tittar upp på märket som sjungs och pekar på det med armen på den sidan, armarna upp och ett litet hopp på *"det blir sju!"*. Vers 2: den ser längs raden, gäspar på *"Söndag somnar"* och vaknar till med ett hopp på *"Måndag vaknar"*. Vers 3: båda armarna uppe, de gungar med, och ett sista hopp på *"sju!"* | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
+| – **ny** | **Sången på veckoremsan** (omgjord 2026-12-25 kväll, Sanna: *"the end song is boring and not very balanced composition"*; replikerna är orörda). Märkena lägger sig i en rad, och bakom dem rullas sju pappersremsor ner, en per dag i dagens färg, måndag till söndag, över hela bilden. Älgen går in från vänster och **hoppar från dag till dag**: hon landar i dagen på dess namn, märket växer, remsan lyser och namnet skrivs på remsan. Mellan hoppen gungar hon i takt, tittar upp på märket och pekar. *"det blir sju!"*: armarna upp och ett hopp, alla märken gungar. Vers 2: hon ser längs raden, gäspar på *"Söndag somnar"*, bilden blir lite mörkare (natten) och hon går ut till höger. På *"Måndag vaknar"* blir det ljust och hon kommer in från vänster till måndagen: **efter söndag kommer måndag**. Vers 3: en gång till genom veckan, armarna uppe | – (sången, tiderna i [`suno.md`](suno.md)) | `det-blir-sju` hel, en gång, bakgrundsmusiken tyst |
 | **Hej då** | | | |
-| 57 | Kameran glider ner till älgen, som står framför kudden och vinkar | Hej då, älgen. Vi ses! | `brum-glad-2` |
+| 57 | Samma bild: älgen står i söndagen och vinkar, hela veckan står kvar med märken och namn | Hej då, älgen. Vi ses! | `brum-glad-2` |
 | – | Prenumerera-kortet, outrot | – | – |
+
+## Omarbetningen 2026-12-25 (kväll)
+
+Sanna: *"polish this video and make it better. look at story and learning of weekdays. maybe walking sequence is too long? or it will be filled with talk?"* och *"the end song is boring and not very balanced composition"*.
+
+**Det genomgången visade** (den förra förhandsvisningen, 5:17): älgen går i 82 s, 30 % av filmen före sången, och Malin pratar bara under 18 av dem (22 %). Efter varje dags namn var det tyst i 7–8 s (11 s på söndagen) medan älgen gick till namnet, stannade, gick till saken och plockade upp den. Gången fylls alltså inte av röst.
+
+| Ändrat | Hur | Status |
+|---|---|---|
+| **Kortare väg till nästa dag** | älgen stannar framför dagens namn 2,0–3,4 s in i namnraden i stället för 4,5 (`ANK` i `veckan.rs`, `NAMN` i `bygg-rader.mjs`), så kort som går utan att nästa vägg syns i förväg (provet `nasta_vagg_gomd`). Nästa färg tittar fram redan medan Malin frågar *"Efter onsdag kommer …"*, och svaret kommer direkt efter pausen. Måndagen är orörd (väggen får inte synas bakom titeln). 12 s kortare, inga repliker rörda | byggt |
+| **Namnet står kvar** tills älgen går mot saken (förut tonades det bort medan hon stod kvar) | `namnet()` | byggt |
+| **En replik när älgen ser saken** | sex nya, korta rader i tystnaden på väg till saken, som onsdagens *"Titta, kaninen!"* redan gör: *Titta, en ryggsäck!* (rad 04), *Titta, en pensel!* (09), *Mmm, pannkakor!* (23), *Åh, en filt!* (28), *Titta, ett badkar!* (33), *Åh, en kudde.* (40). Saken får sitt ord, barnet får en ledtråd till gissningen och det längsta tysta stycket blir ca 3 s. De flyttar inga tider | **godkända av Sanna 2026-12-25 kväll** (*"Ja, spela in dem"*). De ligger i `rost.txt` (som `03t`, `08t`, `22t`, `27t`, `32t`, `39t`, efter dagens namn) och spelas in med resten 28/12 |
+| **Sången på veckoremsan** | se raden *Sången* ovan. Dagarnas ordning syns som sju remsor bredvid varandra, älgen går åt höger genom veckan som i filmen, och efter söndagen kommer måndagen | byggt, `remsan()` i `veckan.rs` och `video.rs` |
+| **Hej då med hela veckan i bild** | älgen vinkar från söndagen, märkena och namnen står kvar | byggt |
+
+**Berättelsen:** filmen är en gissningslek som 109, inte en saga, och det är rätt form för åldern. Bågen finns: veckan börjar med ryggsäcken, går över lek och mat till fredagsmys, bad och vila, och sången visar att veckan börjar om. Svagast är måndagen, där handlingen är *går* i en film där älgen går hela tiden (punkt 2 under *Öppet*); med *"Titta, en ryggsäck!"* blir det tydligare vad hon gör.
+
+**Inte ändrat:** ramsan på arket (Sanna valde 5:15 med ramsan samma dag), gisspauserna, de 57 godkända replikerna, sysslorna.
 
 ## Rösten
 
@@ -155,7 +173,7 @@ Malin, Eleven v4, en tagg per replik: `[happy]`, `[curious]`, `[warm]`, `[playfu
 
 ## Längden
 
-**Förhandsvisningen är 5:15**, varav sången 38 s. Den blev längre än uppskattningen därför att gången mellan sakerna, gisspauserna och älgens svar har fått sin tid. Kortas i så fall i gången, inte i pauserna.
+**Förhandsvisningen är 5:05** (förut 5:17), varav sången 38 s. Den blev längre än uppskattningen därför att gången mellan sakerna, gisspauserna och älgens svar har fått sin tid. Den 25/12 kortades gången till namnet med 12 s (*Omarbetningen 2026-12-25*).
 
 Första uppskattningen, före scenen och sången, var ca 3:40 (220 s): början 12 s, måndag 25 s, tisdag 23 s, onsdag 30 s, torsdag 21 s, fredag 22 s, lördag 25 s, söndag 20 s, arket 36 s, hej då 6 s. Räknas om ur röstfilerna och igen när rörelserna har fått sin tid (109 växte 12 s där).
 

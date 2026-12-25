@@ -12,19 +12,19 @@ Orden är **karta, korv, klocka, kudde** och **koja**, alla med hårt k. Ord dä
 
 | Roll | Vad | Finns |
 |---|---|---|
-| Älgen | riggen `kritan::ella`, i **pannlampa**: utflyktens plagg | pannlampan **ny Flow-bild** på älgen, klipps ut som halmhatten |
-| Väskan | `rekvisita/resvaska` i orange (förslag `#E58A3C`) | delarna finns, färgas om |
+| Älgen | riggen `kritan::ella`, i **pannlampa**: utflyktens plagg | urklippt: `assets/karaktarer/algen-ella/klader/pannlampa/cut/pannlampa-1.png` (ruta i riggen i `.json`) |
+| Väskan | `rekvisita/resvaska` i gult (`#F2B632`, Sanna 2026-12-25: *"set in yellow"*) | färgad, `assets/rekvisita/resvaska/cut/gul/` |
 | K:et | K-märket ur recept 3, plommon, uppe till vänster. Tonerna i `assets/ljud/roster/alfabet/abc-k-recept-3/` (`x-glad`, `x-ja`, `x-nej`, `x-hejda`) | ja |
-| Kartan | hopvikbar papperskarta, utvikt med tydliga veck, en väg och ett kryss. Mörkare linje runt om (`tonkant`) | **ny Flow-bild** |
-| Korven | en stor, böjd korv | **ny Flow-bild** |
-| Klockan | röd väckarklocka med två ringklockor och små ben (väggklockorna i `rekvisita/` går inte att känna igen på siluetten) | **ny Flow-bild** |
+| Kartan | hopvikbar papperskarta, utvikt med tydliga veck, en väg och ett kryss. Mörkare linje runt om (`tonkant`) | `rekvisita/karta`, urklippt |
+| Korven | en stor, böjd korv | `rekvisita/korv`, urklippt |
+| Klockan | röd väckarklocka med två ringklockor och små ben (väggklockorna i `rekvisita/` går inte att känna igen på siluetten) | `rekvisita/vackarklocka`, urklippt |
 | Kudden | `rekvisita/kudde` v2, ljusblå med fyra hörnspetsar | ja |
-| Fel sak | tältet: en liten rund påse, och samma tält uppslaget | **två nya Flow-bilder** |
-| Fjädern | en liten ljusblå dunfjäder ur kudden, med mörkare linje | **ny Flow-bild** |
+| Fel sak | tältet: en liten rund påse, och samma tält uppslaget | `rekvisita/talt` (`talt-pase.png`, `talt.png`), urklippta |
+| Fjädern | en liten ljusblå dunfjäder ur kudden, med mörkare linje | `rekvisita/dunfjader`, urklippt |
 | Kojan, kritan ritar | `rekvisita/koja` (lövkojan ur 078), konturen finns | ja |
 | Skogen | en gran eller två, en stubbe (`stubbe` finns), mark och kvällshimmel. Samma enkla plats som picknicken | granen väljs ur `rekvisita/` |
 
-**Färgen (förslag):** ljus persika som vägg (`#FBE3CF`) med svaga ljusa prickar, ännu ljusare golv (`#FDF1E5`). Den ljusblå kudden, den röda klockan och det plommonfärgade K:et syns tydligt mot den. I skogen blir persikan kvällshimmel, natten är mjukt lila och morgonen ljusgul.
+**Färgen: gult (Sanna 2026-12-25, *"set in yellow"*).** Gul väska och ljusgul vägg (förslag `#FCEFBF`) med svaga ljusa prickar, ännu ljusare golv (`#FEF8E2`). Tonerna är Claudes förslag och provas i första bilden ur scenen. Den ljusblå kudden, den röda klockan, den gröna tältpåsen och det plommonfärgade K:et syns tydligt mot gult. **Att hålla ögonen på:** den gräddfärgade kartan är nära väggens ton och behöver sin mörkare linje (`tonkant`), klockans gula ringklockor likaså, och pannlampans orange band (bilden är redan gjord) ligger nära väskans gula. I skogen är kvällshimlen persika (`#FBE3CF`), natten mjukt lila och morgonen ljusgul.
 
 **Pannlampan gör något:** älgen tänder den när den springer iväg, *klick*. När älgen letar utanför bild **sveper ljuskäglan in över väggen**, så att letandet också syns. I skogen släcks den, och då blir det natt.
 
@@ -36,7 +36,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 |---|---|---|
 | **Öppning** `a1` | Väskan står stängd. Älgen springer in från höger i pannlampa, bromsar och vinkar | [happy] Hej, älgen! |
 | `a2` | Locket fälls upp, älgen tittar ner i väskan | [happy] Älgen ska sova i skogen! · [curious] Väskan är tom. |
-| `a3` | Ren persikobild. Kritan ritar ett stort K. Det fylls i, får ögon och säger sin ton. Märket flyger upp i hörnet | [warm] Kritan ritar en bokstav. · [happy] Bokstaven Kå! |
+| `a3` | Ren ljusgul bild. Kritan ritar ett stort K. Det fylls i, får ögon och säger sin ton. Märket flyger upp i hörnet | [warm] Kritan ritar en bokstav. · [happy] Bokstaven Kå! |
 | `a4` | Älgen tittar upp på K:et och nickar | [warm] Bara saker på Kå får följa med. |
 | **1 Kartan** `1a`–`1b` | *Klick*, lampan tänds. Älgen springer ut åt höger. Ljuskäglan sveper över väggen, papper prasslar, något välter | [curious] Vad letar älgen efter? |
 | `1c`–`1x` | Älgen kommer in med näsan i kartan, går **rakt förbi väskan** och ut på andra sidan. Tom bild. Hornen tittar fram i kanten. Älgen vänder kartan rätt och kommer tillbaka, lite generad | [surprised] Oj! Älgen går åt fel håll. |
@@ -64,7 +64,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | `g5`–`g6` | Locket fälls upp. Kartan, korven och klockan hoppar ur väskan och ställer sig vid stubben, en i taget. Kudden far i en båge och landar framför kojan, *poff* | [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Och en kudde! |
 | `g7` | Älgen hoppar upp på kudden, sätter sig, blundar och lägger sig på sidan. *Klick*, lampan släcks. Rakt klipp till natt: lila himmel, måne. Älgen andas, en liten snarkning, K:et blundar. Högst 4 s | [softly] God natt, älgen. |
 | `g8` | Rakt klipp till morgon. **RIIING!** Klockan skuttar på stubben. Älgen sätter sig upp med stora ögon och blir glad. *Kurr!* säger magen, älgen tittar på korven och fnissar | [happy] God morgon, älgen! |
-| **K:et i helbild** `h1` | Ren persikobild, K:et stort i mitten. De fem sakerna poppar fram runt det med ordet under | [warm] Bokstaven Kå. · [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Kudde. · [happy] Koja. · [happy] Alla börjar på Kå! |
+| **K:et i helbild** `h1` | Ren ljusgul bild, K:et stort i mitten. De fem sakerna poppar fram runt det med ordet under | [warm] Bokstaven Kå. · [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Kudde. · [happy] Koja. · [happy] Alla börjar på Kå! |
 | **Hej då** `h2` | Morgon i skogen. Älgen sitter på kudden framför kojan och vinkar, K:et säger `x-hejda` | [warm] Hej då, älgen! · [happy] Hej då, Kå! |
 
 69 repliker, varav 8 är samma ord igen: 61 att spela in, 1 677 tecken. Längden blir ungefär som B, 4:20–4:30.
@@ -92,7 +92,7 @@ Inget av skämten finns i B (tvärs över bilden med strumporna, nästan en tugg
 ## Kvar att göra, i ordning
 
 1. ✅ Manuset godkänt 25/12. Sanna godkänner B som film innan scenen byggs.
-2. Flow-bilderna: sju stycken, prompterna ligger i [`bilder.md`](bilder.md). Sanna väljer tagning.
+2. ✅ Flow-bilderna: sju stycken, valda och urklippta 25/12 (se sist).
 3. Scenen på en kopia av `packa-b/fframes/`, förhandsvisning utan röst, QA och granskning.
 4. Malins tagningar när Sanna godkänt tecknen.
 
@@ -125,3 +125,12 @@ Alla sju är gjorda (0 krediter) och ligger bredvid varandra i [`tagningar-att-v
 **Claudes förslag, Sanna väljer:** pannlampan v1, kartan **v2** (en enda stig som slutar vid krysset, i v1 delar den sig), korven v1, klockan v1, tältet v1 (hela gula randen syns), påsen v1, fjädern v1. Ingen text eller siffror på någon bild, och älgen är utan ansikte.
 
 Inget är urklippt eller kopierat till `assets/`. K-scenen byggs först när B-filmen är godkänd.
+
+## Tagningarna valda och urklippta (2026-12-25 kväll)
+
+Sanna tog Claudes förslag (*"Ta dina förslag"*): pannlampan 1, kartan 2, korven 1, klockan 1, tältet 1, påsen 1, fjädern 1. Båda tagningarna av varje ligger i respektive `original/`.
+
+- **Sakerna:** `assets/rekvisita/karta/`, `korv/`, `vackarklocka/`, `talt/` (tält och påse) och `dunfjader/`, urklippta i `cut/` med `verktyg/egen_kant.py`. Flows vita kant var 2,2–4,5 % av höjden. Den är omräknad till 1,8 % av sakens största mått (`resvaska/skript/kant.py`), samma som bananen i B. Alla sex bredvid kudden på den gula väggen: [`urklipp-prov.jpg`](urklipp-prov.jpg). Sakerna står i `rekvisita/` och i `rekvisita/README.md`.
+- **Kudden** (`kudde-v2`) har 2,7 % kant och används i andra filmer. Räkna om kanten i K:s `bygg-media.py`, inte i `assets/`.
+- **Pannlampan:** `assets/karaktarer/algen-ella/klader/pannlampa/cut/pannlampa-1.png` med rutan i riggen i `pannlampa-1.json`, gjord av `klader/pannlampa/skript/klipp.py`. Flow ritade bandet mitt över ögonen (ögon y 360, ögonbryn y 308 i riggen). Därför är lampan lyft 55 px över ögonen och 14 px längst ut, så att bandet går i en båge över ögonbrynen och ner bredvid ögonen. Bandet är klippt mot kroppens färg, och lampan sticker upp lite över hjässan med vit kant. Provet med ögon på riggens mått: [`pannlampa-prov.jpg`](pannlampa-prov.jpg). **Godkänd av Sanna 2026-12-25** (*"Ja, bra så"*, på provbilden). Ansiktet ritas ovanpå lampan i scenen, annars täcker bandet höjda ögonbryn.
+- **Inte gjort:** `tonkant` på kartan och fjädern, siluetterna och konturerna görs när scenen byggs. K-scenen väntar fortfarande på att B-filmen godkänns.

@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { SIDA, duk, tex, trim } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, ruta, kontur, vik, PARM, SLUTET, fallning, figurKort, renaOgon, vink, kritan,
-  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut } from '/produktion/three-rum/popupbok/uppslag.js';
+  ljuset, BONDGARD, djupskarpa, kamera, starta, mark, mat, lage, fran3, paZ, skjut, markUt } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, MW, MD, DJUR, PINNDRAG, LEO1, LAD2, KOJA3, STALL1, STALL4, VAND_Z, LAYOUT, dorrX, LUCKAX, LUCKHAL, LUCKGANG, KOJHAL, DORRHAL, DORRHAL1, DORRMITT, byggUppslaget } from '../../storyboard/uppslaget.js';
 
 // ingen line boil, inget rörligt kritkorn: kritans linje och klistermärkena får sitt korn utan tid (kritan-ritar.js: "utan t står kornet still")
@@ -1144,7 +1144,8 @@ U.VY['hej-hund'] = () => [v3(-0.12, 0.17, 0.63), v3(-0.12, 0.15, 0.3), 30];   //
 U.VY.leo4 = () => [v3(0.62, 0.36, 1.55), v3(0.62, 0.25, 0.2), 30];   // leoparden vinkar mellan åsnan och hästen, alla tre hela (förut två halva huvuden)
 U.VY.hastKom = () => [v3(0.66, 0.38, 1.5), v3(0.66, 0.22, 0.0), 30];   // fix 9: hästen in från höger till höstacken, leoparden och korgen i bild, inte bokens kant
 // shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
-const SIKTE = [[91.6,0.6,1.2], [98,0.62,1.3], [101,0.62,1.3], [101.7,0.66,1.2], [102.7,0.66,1.2], [103.7,0.5,1.6], [106.7,0.5,1.6], [107.7,0.46,1.7], [111.7,0.46,1.8], [112.7,0.47,1.95], [113.7,0.49,2.0], [114.7,0.75,1.65], [121,0.75,1.65], [122,0.48,2.95], [167.1,0.67,1.6], [169.3,0.67,1.6], [170.1,0.54,1.7], [171.1,0.63,2.3], [174.1,0.63,2.3], [175.1,0.6,2.2], [179.3,0.6,2.2], [180.1,0.58,2.6], [181.1,0.57,2.6], [186.2,0.57,2.6], [187.1,0.41,1.7], [190.2,0.41,1.7], [191,0.56,2.75]];
+markUt(scen, MW, MD, ['#7CCB4E', '#A2DE72', '#5DB040']);   // gräset över bokens kant, bara i ?short
+const SIKTE = [[91.6,0.6,1.2], [98,0.62,1.3], [101,0.62,1.3], [101.7,0.66,1.2], [102.7,0.66,1.2], [103.7,0.5,1.6,0.05], [106.7,0.5,1.6,0.05], [107.7,0.465,1.8,0.05], [111.7,0.465,1.85,0.05], [112.7,0.475,1.95,0.05], [113.7,0.5,2,0.05], [114.7,0.77,1.8,0.08], [121,0.77,1.8,0.08], [122,0.48,3.1,0.05], [167.1,0.575,1.3,0.08], [169.3,0.575,1.3,0.08], [170.9,0.56,1.4,0.08], [171.1,0.655,2.5,0.04], [174.1,0.655,2.5,0.04], [175.1,0.605,2.25,0.04], [179.6,0.605,2.25,0.04], [181.2,0.73,1.75,0.05], [186.4,0.73,1.75,0.05], [187.9,0.425,1.7,0.04], [190.5,0.425,1.7,0.04], [190.7,0.52,2.95,0.04]];
 const KAM = kamera(cam, U.VY, { fovGlid: true, sikte: SIKTE, lyft: () => 0, blur: n => /nara|Nara/.test(n) ? 0.008 : /halv|hund|katt|lek|pinne|trag|asna|hast|leo4|ho|hej|lucka|koja|stall4|mata/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '03': [0, 1.6], '04': [0, 1.0], '07': [0.2, 1.2], '12': [0.1, 1.0], '13': [0.1, 1.0], '15e': [0, 1.2], '18a': [0, 0.8], '19': [0.05, 1.2], '33': [0.2, 1.0], '35': [0, 1.0], '36': [0, 1.0], '38': [0, 1.2], '39': [0, 1.4], '40': [0, 1.4], '41': [0, 1.4], '42': [0, 1.4] };   // fix 16 (QA 10/12): lugnare glid mellan hej då-bilderna (förut 0,9–1,0)
 let forra = '';

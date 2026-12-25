@@ -1,0 +1,17 @@
+// Ryckkoll: hur långt rosa dinons och mammans huvuden och ägget flyttar sig i bild mellan två bildrutor (30/s). Mer än GRANS px (1920 bred bild) utan kameraklipp listas som ryck;
+// vid klippen skrivs utsnittens storlek (nästan lika utsnitt efter varandra ser ut som ett hack).   node produktion/da2/dinon-och-flygdinon/ryckkoll.mjs [från till] [gräns]
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { join, extname, dirname } from 'node:path'; import { homedir } from 'node:os'; import { fileURLToPath } from 'node:url';
+const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
+const ROT = join(dirname(fileURLToPath(import.meta.url)), '../../..'), TYP = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const s = createServer(async (q, r) => { try { const d = await readFile(join(ROT, decodeURIComponent(new URL(q.url, 'http://x').pathname))); r.writeHead(200, { 'Content-Type': TYP[extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
+const [A = 0, E = 1e9, GRANS = 60] = process.argv.slice(2).map(Number), b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu'] }), p = await b.newPage(); p.setDefaultTimeout(180000); p.on('pageerror', e => console.error('sidfel', e.message));
+await p.goto(`http://localhost:${s.address().port}/produktion/da2/dinon-och-flygdinon/index.html?snabb&text`, { waitUntil: 'networkidle' }); await p.waitForFunction(() => window.ready); await p.evaluate(() => window.ready);
+const ut = await p.evaluate(([A, E]) => { const D = window.DBG, [BEN, F, FG, HJ, hel, kam, THREE, UY] = D('[BEN, F, FG, HJ, hel, kam, THREE, UY]'), v = new THREE.Vector3(), R = [];
+  const px = o => { o.updateWorldMatrix(true, false); v.setFromMatrixPosition(o.matrixWorld).project(kam); return Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1 ? null : [Math.round(960 + 960 * v.x), Math.round(540 - 540 * v.y)]; };   // utanför bilden räknas inte
+  for (let i = Math.round(A * 30); i <= Math.min(E, window.DURATION) * 30; i++) { const t = i / 30, [sc, k] = window.FILM.figurer(t); kam.updateMatrixWorld(true); kam.matrixWorldInverse.copy(kam.matrixWorld).invert();
+    R.push([t, window.FILM.SC.indexOf(sc) + 1, +k.p.distanceTo(k.m).toFixed(2), +k.m.z.toFixed(2), +k.m.y.toFixed(2), hel.visible ? px(BEN.head) : null, FG.visible ? px(F.BEN.huvud) : null, HJ.g.visible ? px(HJ.g) : null, UY.visible ? px(UY) : null]); } return R; }, [A, E]);
+const NAMN = ['rosa', 'mamma', 'ägg', 'unge']; let n = 0;
+for (let i = 1; i < ut.length; i++) { const [t, sc, d, z, y, ...P] = ut[i], [, sc0, d0, z0, y0, ...P0] = ut[i - 1], klipp = d !== d0 || z !== z0 || y !== y0;
+  if (klipp) { const kv = Math.max(d, d0) / Math.min(d, d0); console.log(`${t.toFixed(2)}  klipp scen ${sc0}→${sc}  utsnitt ×${kv.toFixed(2)}  flytt ${(z - z0).toFixed(1)} m${kv < 1.4 && Math.abs(z - z0) < 1.5 && Math.abs(y - y0) < 1 ? '   <-- NÄSTAN LIKA UTSNITT' : ''}`); continue; }
+  P.forEach((q, j) => { const q0 = P0[j]; if (!q || !q0) return; const l = Math.hypot(q[0] - q0[0], q[1] - q0[1]); if (l > GRANS) { n++; console.log(`${t.toFixed(2)}  RYCK scen ${sc}  ${NAMN[j]} ${Math.round(l)} px`); } }); }
+console.log(n ? `${n} ryck över ${GRANS} px` : `inga ryck över ${GRANS} px`); await b.close(); s.close();

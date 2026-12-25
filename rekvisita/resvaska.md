@@ -24,6 +24,7 @@ Lager bakifrån: `oppen-lock`, `oppen-lada`, saken som packas, `oppen-fram`. `re
 | Mapp | Färg | Film |
 |---|---|---|
 | `cut/` | teal `#2E8B7A` | B |
+| `cut/gul/` | `#F2B632` | K (Sanna 2026-12-25) |
 | `cut/havsbla/` | `#2F7FC1` | S (förslag) |
 | `cut/rod/` | `#D6453D` | P (förslag) |
 | `cut/lila/` | `#8A63C0` | T (förslag) |

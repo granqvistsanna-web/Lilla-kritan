@@ -34,6 +34,16 @@ Sanna 25/12, efter stillbilderna `stills/puts/fore-efter.jpg`: *"Build into the 
 - **`rorelsekoll.mjs` körd 25/12:** flaggar rosa dinons spring och fall (0:03–0:45) och lilla dinon vid 2:31 och 2:39, plus huvudryck över 10° vid 0:03, 0:40, 0:44, 1:26, 1:28 och 3:08,8. Alla tittade på bild för bild 25/12 (30 bilder/s i 1080p), inget fel: inbromsning med damm (0:09), fallet över kanten och landningen (0:16–0:17), krafs mot gropväggen (0:38, 0:40, 0:44), lilla dinon som knuffar jättestocken och fötterna slirar (2:31, 2:39); 0:03–0:04 ligger under Flygturen, och vid 0:21, 1:28 och 3:08,8 är figuren inte i bild (flyttas mellan scener).
 - Stillbilder ur filmen: `node puts-stills.mjs "<fråga>" namn t,t,t` → `stills/puts/`. Förra förhandsvisningen: `dinon-sitter-fast-snabb-forra.mp4`.
 
+## Sannas not 25/12 sent: halsen i början, och en genomgång
+
+Sanna: *"polish animation in beginning the neck looks a bit too cranked back"*, och sedan leta efter mer att putsa. Allt i `film.js`. Tider, röst och ljud är orörda. Filmen före: `dinon-sitter-fast-snabb-fore-hals.mp4`.
+
+- **Halsen i jakten (0:03–0:15):** huvudet låg 30–45° bakåt från vilan (mätt som linjen ögon → nos). Nu 19–28°: nicken är halverad (språnget −14 → −6, hoppen −20 → −8, helbilden −16 → −8, kanten −14 → −7), blicken mot trollsländan väger 0,4–0,45 i stället för 0,55–0,6, och trollsländan flyger 0,4 m längre fram och 0,12–0,15 m lägre, så att rosa dinon tittar framåt-uppåt i stället för rakt upp. Trollsländan låg förut mot bildens överkant i hoppen (0:09) och vid kanten (0:15); nu sitter den lägre i bild.
+- **Samma hals i sista jakten (3:34–3:38)** och lite mindre bakåtlutat huvud i *"Tack, kritan!"* (2:57).
+- **Hej då (3:44–3:51):** båda blundade med glada bågar i hela hejdået, 5 s, direkt efter 3 s blundande med trollsländan på nosen. Nu tittar de på oss med öppna ögon, rosa dinon öppnar munnen på sitt *hej*, var och en blundar glatt och nickar på sitt eget namn (Malins paus ligger 1,2–1,54 s in i `c06`), lilla dinon gapar till när trollsländan landar på huvudet, och båda blundar först när kritringen sluts. Med trollsländan på nosen fnissar rosa dinon i 1,5 s och tittar sedan på den igen.
+- **Munnen följer lätena** (`MUNLJ`, sist i `film.js`): 17 av dinornas läten hördes med stängd mun (glad, hej, pip, pust, fniss). Nu öppnas munnen lite varje gång, 0,3–0,5. Där scenen redan öppnar munnen mer gäller scenens. *Undrar* och *ledsen* låter med stängd mun som förut.
+- **Kollat utan fel:** `rorelsekoll.mjs` (samma ställen som 25/12, inget nytt), fallet och klätterförsöken bild för bild. `render.mjs --kontroll` går inte att köra här: sidan har ingen `window.QA3D` (den finns bara i boken).
+
 ## Sannas noter 25/12 kväll: räkningen och klippet
 
 - **1:49 "ta bort counting animatio here":** siffran och den gula kanten är borta på alla tre stockarna (1:45, 2:09,5 och 2:26,8), och koden för dem är borttagen ur `film.js`. Sanna pekade på den första; de två andra togs bort samma kväll, eftersom räkningen annars började på 2 och hon har tagit bort samma sak i Dinoland 3 och 5. Stockarna ritas, faller och dunsar som förut, och Malins *"En stock!"*, *"Stock nummer två!"* och *"Stock nummer tre"* är orörda.
