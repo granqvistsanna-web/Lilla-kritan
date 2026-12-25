@@ -1,5 +1,5 @@
 {
- "at": 1798170025,
+ "at": 1798170239,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada",
@@ -7,14 +7,6 @@
    "koad": 1798168482,
    "start": 1798168692,
    "slut": 1798168740,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada",
-   "vad": "render",
-   "koad": 1798168551,
-   "start": 1798168702,
-   "slut": 1798168716,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost-ny.mp4",
    "vad": "render",
    "koad": 1798169694,
-   "start": 1798170025
+   "start": 1798170025,
+   "slut": 1798170238,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
