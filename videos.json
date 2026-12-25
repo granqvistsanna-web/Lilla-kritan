@@ -23550,5 +23550,13 @@
   "file": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
   "status": "granska",
   "name": "114 Kaninens dag · förhandsvisning utan röst"
+ },
+ "093-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-de-1225-0159.mp4",
+  "duration": 212.7,
+  "rendered": "2026-12-25 01:59 (Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-de.mp4",
+  "status": "pagar",
+  "name": "093 Gute Nacht, Bauernhof (tyska)"
  }
 }
