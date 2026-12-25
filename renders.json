@@ -1,5 +1,5 @@
 {
- "at": 1798218736,
+ "at": 1798218774,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
@@ -7,14 +7,6 @@
    "koad": 1798218329,
    "start": 1798218390,
    "slut": 1798218578,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg7-bild.mp4",
-   "vad": "render",
-   "koad": 1798218366,
-   "start": 1798218412,
-   "slut": 1798218437,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur",
    "vad": "render",
    "koad": 1798218720,
-   "start": 1798218736
+   "start": 1798218736,
+   "slut": 1798218774,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
