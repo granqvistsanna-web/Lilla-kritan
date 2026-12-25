@@ -1,14 +1,6 @@
 {
- "at": 1798167586,
+ "at": 1798167720,
  "jobb": [
-  {
-   "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798164423,
-   "start": 1798164904,
-   "slut": 1798166187,
-   "kod": 0
-  },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/bilderbok-intro/intro-",
    "vad": "sätter ihop",
    "koad": 1798166187,
-   "start": 1798167044
+   "start": 1798167044,
+   "slut": 1798167720,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
