@@ -1,5 +1,5 @@
 {
- "at": 1798159196,
+ "at": 1798159206,
  "jobb": [
   {
    "text": "ljud-om.sh",
@@ -7,14 +7,6 @@
    "koad": 1798157968,
    "start": 1798158164,
    "slut": 1798158686,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
-   "vad": "render",
-   "koad": 1798158073,
-   "start": 1798158239,
-   "slut": 1798158394,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798158849,
-   "start": 1798159195
+   "start": 1798159195,
+   "slut": 1798159206,
+   "kod": 0
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
