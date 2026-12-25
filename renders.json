@@ -1,5 +1,5 @@
 {
- "at": 1798174295,
+ "at": 1798174328,
  "jobb": [
   {
    "text": "kontrollsv.sh",
@@ -137,6 +137,11 @@
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798174261
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798174327
   }
  ]
 }
