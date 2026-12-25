@@ -1,5 +1,5 @@
 {
- "at": 1798165670,
+ "at": 1798165683,
  "jobb": [
   {
    "text": "avsnitt/115-algens-vecka/../../avsnitt/114-kaninens-dag/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "kort bit",
-   "koad": 1798164900
+   "koad": 1798164900,
+   "start": 1798165682
   },
   {
    "text": "diff.mjs",
