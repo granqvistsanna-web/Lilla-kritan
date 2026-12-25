@@ -23729,8 +23729,12 @@
  "114-miniatyr": {
   "stills": [
    {
-    "label": "B: Klockan tio, tornet",
+    "label": "A: Kaninens dag, klockan sju",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-miniatyr-1225-0212-1.png"
+   },
+   {
+    "label": "B: Klockan tio, tornet",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/114-miniatyr-1225-0212-2.png"
    }
   ],
   "rendered": "2026-12-25 02:12",
