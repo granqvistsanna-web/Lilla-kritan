@@ -1,5 +1,5 @@
 {
- "at": 1798158112,
+ "at": 1798158114,
  "jobb": [
   {
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798155124,
    "start": 1798155921,
    "slut": 1798157117,
-   "kod": 0
-  },
-  {
-   "text": "slysz.sh",
-   "vad": "render",
-   "koad": 1798156329,
-   "start": 1798157021,
-   "slut": 1798157064,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798157281,
-   "start": 1798158063
+   "start": 1798158063,
+   "slut": 1798158113,
+   "kod": 0
   },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
