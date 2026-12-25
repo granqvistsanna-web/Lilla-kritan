@@ -1,5 +1,5 @@
 {
- "at": 1798180000,
+ "at": 1798180017,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798178933,
    "start": 1798179129,
    "slut": 1798179505,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/outro",
-   "vad": "render",
-   "koad": 1798179040,
-   "start": 1798179131,
-   "slut": 1798179141,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/outro",
    "vad": "render",
    "koad": 1798179654,
-   "start": 1798180000
+   "start": 1798180000,
+   "slut": 1798180017,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
