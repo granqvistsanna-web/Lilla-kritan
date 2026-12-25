@@ -17,7 +17,7 @@ Pierwsze słowa 🐰🐥 Co robią zwierzątka? | Spokojne bajki dla maluchów |
 ## Beskrivning
 
 ```
-Co dzisiaj robią zwierzątka? Króliczek skacze, kurczaczek macha, a baranek idzie powolutku. Potem króliczek biegnie, bardzo szybko! Kredka rysuje radio i baranek tańczy z króliczkiem. Kurczaczek zjeżdża na zjeżdżalni, króliczek kopie w piaskownicy, a baranek chowa się za zjeżdżalnią.
+Co dzisiaj robią zwierzątka? Króliczek skacze, kurczaczek macha, a baranek idzie powolutku. Potem króliczek biegnie bardzo szybko! Kredka rysuje radio i baranek tańczy z króliczkiem. Kurczaczek zjeżdża na zjeżdżalni, króliczek kopie w piaskownicy, a baranek chowa się za zjeżdżalnią.
 
 Rysowany film z pierwszymi słowami dla małych dzieci w wieku około 1–3 lat: jedno słowo naraz, najpierw pytanie, potem słowo i krótkie zdanie. Dziesięć słów o tym, co robią zwierzątka: skacze, macha, idzie, biegnie, klaszcze, tańczy, zjeżdża, kopie, chowa się i siedzi. Na koniec wszystkie słowa jeszcze raz, do powtarzania.
 

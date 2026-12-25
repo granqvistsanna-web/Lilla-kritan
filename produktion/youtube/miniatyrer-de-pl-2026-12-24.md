@@ -3,7 +3,7 @@
 <!-- nattrapport -->
 ## Nattrapport, natten till 25 december 2026
 
-**Läget kl. 01.44 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
+**Läget kl. 01.46 den 25 december.** Inget är uppladdat, inga bilder är genererade och inga krediter är använda. Ingen med engelska, tyska eller polska som modersmål har läst texterna.
 
 **Titlarna på de 33 nya tyska och polska filmerna är godkända av dig,** skrivet av dig i miniatyrsessionen den 24 december: *"Jag godkänner titlarna på de 33 nya tyska och polska filmerna. Ta bort "Titel inte beslutad" i youtube.md-filerna och miniatyrmallarna och uppdatera listan och kontrollistorna."* Bilden till 091 godkände du där samma kväll med *"Godkänn"*. De engelska och svenska titlarna nedan har du inte sett.
 
@@ -50,6 +50,7 @@ Extrakontrollen av de polska och tyska filmerna i språk A hittade detta, och ja
 | 059 de | *Wo kommen die Beeren denn alle rein?* | "Var ska alla bären få plats?", förut kunde det syfta på tassarna |
 | 059 pl | *Ta-dam*, stavat som i manuset | tadaa |
 | 091 de | tre kapiteltider: 3:33, 3:48 och 4:17 (stod på repliken efter) | flaggat av språk B |
+| 103 pl | beskrivningen: *króliczek biegnie bardzo szybko*, utan komma | "kaninen springer jättefort"; flaggat av språk B |
 | 099 pl | *Chrup, chrup! Pyszne listki* från 4:12 till 4:18 | "Knapr, knapr! Goda blad", när ljudet hörs; flaggat av språk B. Övriga nya filmer är jämförda replik för replik utan fler fel |
 
 Kapitlen slogs ihop för att YouTube kräver minst 10 sekunder per kapitel.
