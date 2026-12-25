@@ -1,5 +1,5 @@
 {
- "at": 1798205620,
+ "at": 1798205708,
  "jobb": [
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg6.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798203547,
    "start": 1798203757,
    "slut": 1798204073,
-   "kod": 0
-  },
-  {
-   "text": "skarv.sh",
-   "vad": "render",
-   "koad": 1798203879,
-   "start": 1798204044,
-   "slut": 1798204050,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
    "vad": "render",
    "koad": 1798204460,
-   "start": 1798204867
+   "start": 1798204867,
+   "slut": 1798205708,
+   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
