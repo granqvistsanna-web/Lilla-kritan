@@ -10,6 +10,7 @@
 //! Delarna som flera figurer delar (ligga/golv, tandmunnen, tandborsten, tårarna, saker i handen) ligger i delar.rs; en modul säger själv
 //! överst vad den utelämnar. Skuggan är utelämnad i alla; kläderna (delar.rs) ritas bara av kaninens rita_med.
 pub mod delar;
+pub mod sov;
 pub use delar::Tillagg;
 
 use crate::rigg::{Ansikte, Pose, Rigg};
@@ -92,6 +93,10 @@ pub fn ram<'a>(namn: &str, vb: Vb, s: f64, t: f64, innehall: Svgr<'a>) -> Svgr<'
 /// rita() med Tillagg (en sak i handen): de figurer som har rita_med, övriga ritas utan.
 #[allow(unused_variables, clippy::too_many_arguments)]
 pub fn rita_med<'a>(mapp: &str, ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, s: f64, t: f64, vb: Vb, till: &Tillagg<'_>) -> Option<Svgr<'a>> {
+    // sovbilden ersätter riggen; saknas bilden i media ligger riggen kvar (leoparden ritar sin egen i lova.rs)
+    if tal(&p.ovrigt, "sovbild") > 0.5 {
+        if let Some(r) = sov::rad(mapp).filter(|r| ctx.get_image(r.fil).is_some()) { return Some(ram(r.namn, vb, s, t, sov::bild(ctx, r, p))); }
+    }
     match mapp {
         "lammet-ludde" => Some(crate::ludde::rita_med(ctx, f, p, s, t, vb, till)),
         "hunden-hugo" => Some(crate::hugo::rita_med(ctx, f, p, s, t, vb, till)),

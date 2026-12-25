@@ -27,8 +27,8 @@ Godkänt: **varje fall under 0,5 av 255** i medelfel **och under 34 lokalt** (`j
 - `src/main.rs` ritar fall n som bildruta n med `kritan::v2::rita_med(mapp, …)` (fallets sak ur `saker` i `fall/<mapp>.json`) i `v2::VB` (−420 −560 1864 1860), s = 0,5, t = 0.
 - `jamfor.py` skriver medelfelet per fall och sparar `sida/<mapp>/NNN-namn.png` (JS | Rust | skillnad × 4) för varje fall som inte
   är godkänt och vart åttonde. **Titta på de bilderna** när ett fall skiljer: skillnaden visar vilken del som ligger fel.
-- Fall märkta `utanför: …` använder något som ingen Rust-modul har än (`sovbild`, `jord`, `kast`, `hog`: listan `UTANFOR` i
-  `figur.html`). De räknas inte, men får inte krascha. Fall med tandmun, tårar, borste, sak i handen, ligga och golv **räknas**:
+- Fall märkta `utanför: …` använder något som ingen Rust-modul har än (`jord`, `kast`, `hog`: listan `UTANFOR` i
+  `figur.html`, och `sovbild` för en figur utan sovbild). De räknas inte, men får inte krascha. Fall med tandmun, tårar, borste, sak i handen, ligga och golv **räknas**:
   de går inte igenom förrän modulen har kopplat in delarna (nedan). Kläderna (bara kaninen) räknas också.
 
 ## Tätt rörelseprov (--tat)
@@ -54,6 +54,13 @@ annat står. En rörelse figuren saknar hoppas över; runt 300 fall per figur.
 
 Filerna hamnar i `js/<mapp>-tat/`, `fall/<mapp>-tat.json`, `rust/<mapp>-tat/` och `sida/<mapp>-tat/`, och committas inte.
 Standardprovets filer rörs inte.
+
+## Sovbilden och zzz
+
+`src/v2/sov.rs`: posens `sovbild` > 0,5 byter riggen mot figurens `*-sover.png` i `v2::rita_med` (inte i `v2::rita` eller modulernas egna
+funktioner), med `sovS`, `zt` och `zut` ur `p.ovrigt`. Bilden måste ligga i filmens `media/`, annars ligger riggen kvar. Fallen heter
+`x-sov…` och räknas. Sidornas filmkod för sovbilden ligger utanför det `v2-rigg.js` läser in, så `figur.html` läser talen ur sidans text.
+Figurer utan sovbild har bara zzz: `ram("<namn>-zzz", vb, s, t, sov::zzz(rad, zt, zut, p.x, p.lyft))`, som avsnittet lägger över figuren (oprovat).
 
 ## Undantag från JS-sidan
 

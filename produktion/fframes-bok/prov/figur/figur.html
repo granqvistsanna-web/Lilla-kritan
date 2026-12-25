@@ -30,6 +30,40 @@ const L = await v2rigg(MAPP, UNDER), G = L.figur(512, L.FOTTER, 1, $('figurer'))
   doc.querySelectorAll('#dkant, #rock').forEach(e => { e.querySelectorAll('image').forEach(i => i.setAttribute('href', bas + i.getAttribute('href'))); $('defs').appendChild(document.importNode(e, true)); }); }
 G.querySelector('.skugga')?.setAttribute('display', 'none');
 await G.klar;   // ödlan och taxen ritar kroppen på en duk och laddar bilden själva: vänta in den
+// sovbilden och zzz: sidornas filmkod ligger utanför det v2-rigg.js läser in, så de läses ur sidans text
+const sovSidan = await (await fetch(`/assets/karaktarer/${MAPP}/${UNDER}/uttryck.html`)).text();
+const sovTal = sovSidan.match(/const SOVB? = (\{[^}]*\})/), SOV = sovTal && new Function('FOTTER', 'return ' + sovTal[1])(L.FOTTER);
+const sovHref = SOV && (SOV.fil || sovSidan.match(/<image href="(cut[\w-]*\/[\w-]+-sover\.png)"/)?.[1]);
+const sovBas = `/assets/karaktarer/${MAPP}/${UNDER}/`;
+// Lova ritar sin egen i rita(); saknas filen (Alma) eller bilden (fil: null) blir det inga sovfall
+const EGEN = MAPP === 'leoparden-lova', SOVBILD = !EGEN && !!sovHref && (await fetch(sovBas + sovHref, { method: 'HEAD' })).status === 200;
+let sovRita = () => {};
+if (SOVBILD) {
+  const egna = sovSidan.match(/translate\(\$\{(\d+) ([+-]) (\d+) \* u \+ (\d+) \* Math\.sin\(u \* 5\)\} \$\{(\d+) - (\d+) \* u\}\) scale\(\$\{([\d.]+) \+ ([\d.]+) \* u\}\)/);
+  const std = sovSidan.match(/filmZzz\(fig, [^,]+, \[(\d+), (\d+)\](?:, \[(\d+), (\d+)\])?\)/);
+  let z;   // [x, y, dx, dy, svaj, s0, s1]
+  if (egna) { const [, x, t, dx, sv, y, dy, s0, s1] = egna; z = [+x, +y, t === '-' ? -dx : +dx, +dy, +sv, +s0, +s1]; }
+  else if (std) z = [+std[1], +std[2], +(std[3] || 90), +(std[4] || 260), 25, 1, 0.9];
+  else z = [...SOV.z, 90, 260, 25, 1, 0.9];
+  const farg = sovSidan.match(/d="M-22 -22 H22 L-22 22 H22"(?: fill="none")? stroke="(#(?!fff)\w+)" stroke-width="9"/)[1];
+  const vit = sovSidan.match(/stroke="#fff" stroke-width="(19|21|27)"/)?.[1] || 21, grupp = sovSidan.includes('<g class="z"');
+  const stryk = (c, w) => `<path d="M-22 -22 H22 L-22 22 H22" stroke="${c}" stroke-width="${w}"/>`;
+  G.insertAdjacentHTML('beforeend', `<g class="sovbild" display="none"><image href="${sovBas + sovHref}" width="1024" height="1024" y="${L.FOTTER - SOV.botten}"/></g>
+    <g class="zzz" fill="none" stroke-linecap="round" stroke-linejoin="round">${[0, 1, 2].map(() => `<g class="z" opacity="0">${stryk('#fff', vit)}${stryk(farg, 9)}</g>`).join('')}</g>`);
+  sovRita = p => {
+    const sb = p.sovbild > 0.5, [sx, sy] = p.sovS || [1, 1], bild = G.querySelector('.sovbild');
+    G.querySelector(':scope > g').setAttribute('display', sb ? 'none' : 'inline');
+    bild.setAttribute('display', sb ? 'inline' : 'none');
+    bild.setAttribute('transform', `translate(${p.x || 0} ${p.lyft || 0}) translate(${SOV.cx} ${L.FOTTER}) scale(${SOV.skala * sx} ${SOV.skala * sy}) translate(${-SOV.cx} ${-L.FOTTER})`);
+    G.querySelectorAll('.zzz > .z').forEach((e, j) => {
+      const T = (p.zt ?? -1) - j * 0.7, u = (T % 2.1 + 2.1) % 2.1 / 2.1, o = T > 0 ? Math.sin(Math.PI * u) * (p.zut ?? 1) : 0;
+      const [x, y, dx, dy, sv, s0, s1] = z;
+      e.setAttribute('transform', `translate(${(p.x || 0) + x + dx * u + sv * Math.sin(u * 5)} ${(p.lyft || 0) + y - dy * u}) scale(${s0 + s1 * u})`);
+      e.setAttribute('opacity', grupp ? o : 1);
+      [...e.children].forEach(c => c.setAttribute('opacity', grupp ? 1 : o));
+    });
+  };
+}
 // bilderna figuren använder (facit.mjs länkar dem till media/<mapp>/), sedan inbakade så att SVG:n går att rita på en duk
 window.bilder = [...new Set([...$('kort').querySelectorAll('image')].map(im => new URL(im.getAttribute('href'), location.href).pathname))];
 // Sakerna i handen (figurens PROVSAKER: muggen, bullen, bollen, hatten) och kläderna (kaninens PROVKLADER, som står efter ROR i
@@ -61,7 +95,7 @@ const P = o => ({ ...L.POSE0, ...o }), pose = n => { const { namn, ...q } = L.PO
 const GLAD = L.UTTRYCK.glad ? U('glad') : { ...L.NEUTRAL };
 // det som Rust-modulerna utelämnar (v2/mod.rs): ett fall som använder något av det räknas för sig i jamfor.py
 // (tandmunnen, tårarna, tandborsten, sakerna i handen, kläderna och ligga/golv räknas sedan 2026-12-24: v2/delar.rs)
-const UTANFOR = ['sovbild', 'jord', 'kast', 'hog'];
+const UTANFOR = [...(SOVBILD || EGEN ? [] : ['sovbild']), 'jord', 'kast', 'hog'];
 const annat = (v, v0) => v !== undefined && JSON.stringify(v) !== JSON.stringify(v0);   // nyckeln har lämnat sitt vilovärde
 const FALL = [];
 for (const n of Object.keys(L.UTTRYCK)) FALL.push(['u-' + n, U(n), P()]);
@@ -88,6 +122,9 @@ if (SAKER.boll) ror('plocka', [0.7, 1.0, 1.4, 2.8, 4.4, 5.2], { sak: 'boll' });
 if (SAKER.hatt) ror('kla', [0.7, 1.4, 1.8, 2.4, 3.9], { sak: 'hatt' }, 'mossa');
 if (KLADER.troja) ror('kla', [0.9, 1.3, 1.9, 2.2, 3.9], { klad: 'troja' }, 'troja');
 if (KLADER.stovlar) ror('kla', [0.8, 1.2, 1.9, 2.6, 3.9], { klad: 'stovlar' }, 'stovlar');
+if (SOVBILD || EGEN) FALL.push(['x-sov', GLAD, P({ sovbild: 1, sovS: [1.012, 1.022], zt: 1.6 })],
+  ['x-sov-hopp', GLAD, P({ sovbild: 1, lyft: -30, sovS: [0.97, 1.03] })],
+  ['x-sov-zzz-0.3', GLAD, P({ sovbild: 1, zt: 0.3 })], ['x-sov-zzz-3.0', GLAD, P({ sovbild: 1, zt: 3.0 })]);
 // Tätt rörelseprov (&tat=1, prov.sh --tat): i stället för fallen ovan, varje rörelse i 6 bilder/s (blinkningen 30), t-<rörelse>-<t>.
 // En rörelse figuren saknar hoppas över. Ansikte och pose fylls i som i ror().
 if (TAT) {
@@ -125,7 +162,7 @@ window.rita = async (i, s) => {
   if (L.HAND && L.sakIn) L.sakIn(G, sak ? SAKER[sak]() : null);
   if (L.kladIn && L.HAND) L.kladIn(G, klad ? { [klad]: KLADER[klad] } : null);
   if (sak || klad) await bakaIn();
-  L.rita(G, f, p); gangArm(p);
+  L.rita(G, f, p); sovRita(p); gangArm(p);
   await 0;   // igelkottens kantkopior följer armen genom en MutationObserver, som körs först efter en mikrouppgift
   $('brus').setAttribute('seed', 1); $('boilStyrka').setAttribute('scale', (2.5 / s).toFixed(3));
   const ru = 3 / s;   // figurKorts kant 3
