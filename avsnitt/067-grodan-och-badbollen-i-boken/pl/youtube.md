@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 067 Piłka plażowa w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-067-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj lato / Piłka plażowa". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-067-pl.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj lato / Piłka plażowa". Inte uppladdad.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel.
+Kapitlen är uppmätta i den färdiga filmens ljud (2026-12-25), avrundat nedåt. Kör om ifall filmen klipps om.
 
 **Krediten för `puff` (CC BY 4.0) måste stå i beskrivningen.** Den är tagen ur den engelska versionen (`en/youtube.md`): `puff-1` hörs när bollen blir platt. Kontrollera om nya polska djurljud läggs till.
 
@@ -22,21 +22,21 @@ Zobacz, książeczka! W środku jest lato. Żabka chce się pobawić nad stawkie
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co rysuje kredka? Kto siedzi w trzcinach? Gdzie jest piłka? Liczymy też do trzech.
 
 0:00 Książeczka! W środku jest lato
-[rad 04] Cześć, żabko!
-[rad 08] Kredka rysuje. Co to będzie?
-[rad 10] Piłka plażowa!
-[rad 13] Nadmuchamy ją? Dmuch, dmuch… puf!
-[rad 18] Hop! Piłka odleciała!
-[rad 20] Potrzebna jest zatyczka
-[rad 23] A kto tam jest w trzcinach?
-[rad 25] Bawimy się razem: raz, dwa, trzy!
-[rad 30] Ale daleko! Gdzie jest piłka?
-[rad 33] Coś czerwonego! Poziomki
-[rad 36] Ojej! Wszystkie się poturlały. Co rysuje kredka?
-[rad 40] Jedna, dwie, trzy poziomki
-[rad 43] Dla kaczuszki, dla żabki i dla ciebie
-[rad 46] Ale to był piękny letni dzień!
-[rad 49] Pa, pa, żabko!
+0:12 Cześć, żabko!
+0:29 Kredka rysuje. Co to będzie?
+0:41 Piłka plażowa!
+0:54 Nadmuchamy ją? Dmuch, dmuch… puf!
+1:20 Hop! Piłka odleciała!
+1:32 Potrzebna jest zatyczka
+1:45 A kto tam jest w trzcinach?
+1:56 Bawimy się razem: raz, dwa, trzy!
+2:31 Ale daleko! Gdzie jest piłka?
+2:47 Coś czerwonego! Poziomki
+3:05 Ojej! Wszystkie się poturlały. Co rysuje kredka?
+3:26 Jedna, dwie, trzy poziomki
+3:39 Dla kaczuszki, dla żabki i dla ciebie
+3:54 Ale to był piękny letni dzień!
+4:06 Pa, pa, żabko!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

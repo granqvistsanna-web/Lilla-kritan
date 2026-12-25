@@ -1,0 +1,18 @@
+stoppet före: djurets högerkant i fönstret vid start -491 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -413 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1316 (ska vara < 0)
+rendering 1080 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 108/1080 (10%) 1.1s
+frames 216/1080 (20%) 1.7s
+frames 324/1080 (30%) 2.2s
+frames 432/1080 (40%) 2.8s
+frames 540/1080 (50%) 3.5s
+frames 648/1080 (60%) 4.2s
+frames 756/1080 (70%) 5.1s
+frames 864/1080 (80%) 6.4s
+frames 972/1080 (90%) 7.3s
+frames 1080/1080 (100%) 8.1s
+wrote film/hav-delfinen-snabb.mp4 in 8.5s
+film/hav-delfinen-snabb.mp4 frames 0..1080 (0.00s..36.00s) 960x540 in 8.5s

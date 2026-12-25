@@ -13,7 +13,7 @@ use Djur::*;
 pub const HAVET: Land = Land { bakgrund: "havet.jpg", nara: Some(("", 1.)),   // det nära gräset ställs av stoppen (hv_landskap), så att det aldrig står framför djurets fötter
     saker: &[("havet-sten-rund.png", 333. / 254., 0.001, 0.)], liv: Some((liv_bak, liv_sak)) };   // mellanlagrets saker görs osynligt små, stoppen ställer ut sina egna (som floden)
 /// bakgrundens skarv: 250 px eller mer från fönstrets mitt vid stoppen (testet räknar)
-pub const BG_FAS: f64 = 330.;
+pub const BG_FAS: f64 = 522.;
 
 /// en sak: fil och bredd/höjd
 pub type Bild = (&'static str, f64);
@@ -67,27 +67,32 @@ pub fn sandmoln<'a>(x: f64, y: f64, r: f64, u: f64) -> Svgr<'a> {
 /// över vattnet, i bildens px (1640 × 923), bx: hur långt bilden glidit. De bleka reven, sedan sanden framför dem, och ljuset som rör sig sakta över sanden:
 /// breda, mycket svaga fläckar, inga streck och inga solstrimmor (Sanna 25/12: "make white lines less noticeable")
 pub fn liv_bak<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    // där de speglade plattorna möts blir det en liten dal i sanden: en blek grupp står där
+    let grupp: Vec<Svgr<'a>> = (0..4).map(|k| stall(t, if k % 2 == 0 { MELLAN_LITEN } else { LITEN_LITEN }, k as f64 * 1640. - bx, 694., if k % 2 == 0 { 100. } else { 82. }, k == 2, 0., ctx)).collect();
+    fframes::svgr!(<g>{botten(t, bx, ctx)}{grupp}</g>)
+}
+/// samma utan grupperna: slutet, där djuren går längre bak
+pub fn botten<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let rev: Vec<Svgr<'a>> = [("havet-fjarran-1.png", 2373. / 388., 172., 668., 300.), ("havet-fjarran-2.png", 2369. / 311., 178., 684., 1150.)].iter().filter_map(|&(fil, bh, h, bas, start)| { let w = h * bh; let im = ctx.get_image(fil)?;
         let b: Vec<Svgr<'a>> = (0..2).flat_map(|k| { let x = (start + 1640. * k as f64 - bx).rem_euclid(3280.); [x, x - 3280.].map(|x| if (-w..2600. + w).contains(&x) { fframes::svgr!(<image transform={format!("translate({x:.1} {bas}) scale({} 1)", if k == 0 { 1 } else { -1 })} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />) } else { Svgr::empty() }) }).collect();
         Some(fframes::svgr!(<g>{b}</g>)) }).collect();
     let sand: Vec<Svgr<'a>> = ctx.get_image("havet-sand.png").map(|im| (0..3).map(|k| { let x0 = k as f64 * 1640. - bx;   // samma plattor som bakgrunden
         let (tr, w) = if k % 2 == 1 { (format!("translate({:.1} 0) scale(-1 1)", x0 + 1641.5), 1645.5) } else { (format!("translate({x0:.1} 0)"), 1644.) };
         fframes::svgr!(<image transform={tr} href={im.href()} width={w} height="922" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-    // där de speglade plattorna möts blir det en liten dal i sanden: en blek grupp står där
-    let grupp: Vec<Svgr<'a>> = (0..4).map(|k| { let (b, h) = if k % 2 == 0 { (MELLAN_LITEN, 104.) } else { (REV_LITEN, 150.) }; stall(t, b, k as f64 * 1640. - bx, 704., h, k == 2, 0., ctx) }).collect();
     let ljus: Vec<Svgr<'a>> = (0..9).map(|j| { let j = j as f64; let x = (j * 365. + 120. * sl(j) + 26. * (TAU * t / 9. + j).sin() - bx).rem_euclid(3280.) - 400.; let y = 730. + 100. * sl(j * 3. + 1.);
         fframes::svgr!(<ellipse cx={x} cy={y} rx={150. + 90. * sl(j * 5. + 2.) + 14. * (TAU * t / 7. + 2. * j).sin()} ry={17. + 12. * sl(j * 7.)} fill="url(#havsljus)" opacity={0.55 + 0.45 * (TAU * t / 6.5 + 1.7 * j).sin()} />) }).collect();
     fframes::svgr!(<g><radialGradient id="havsskugga"><stop offset="0.25" stop-color="#96692F" stop-opacity="0.36" /><stop offset="1" stop-color="#96692F" stop-opacity="0" /></radialGradient>
         <radialGradient id="havsljus"><stop offset="0" stop-color="#FFF9E2" stop-opacity="0.3" /><stop offset="1" stop-color="#FFF9E2" stop-opacity="0" /></radialGradient>
-        <radialGradient id="sandmoln"><stop offset="0.35" stop-color="#F4DCA6" /><stop offset="1" stop-color="#F4DCA6" stop-opacity="0" /></radialGradient>{rev}{sand}{grupp}{ljus}</g>)
+        <radialGradient id="sandmoln"><stop offset="0.35" stop-color="#F4DCA6" /><stop offset="1" stop-color="#F4DCA6" stop-opacity="0" /></radialGradient>{rev}{sand}{ljus}</g>)
 }
 /// (graderna i dyningen, markskuggans halva bredd i delar av bildens bredd)
 fn liv(fil: &str) -> (f64, f64) {
     if fil.contains("sjogras") || fil.contains("gras-hogt") || fil.contains("gras-1") || fil.contains("gras-2") { (1.6, 0.42) } else if fil.contains("fram-gras") { (1.1, 0.) } else if fil.contains("gras-knippe") { (2.6, 0.4) }
     else if fil.contains("fram-") { (0., 0.) } else if fil.contains("revvagg") { (0., 0.46) } else { (0., 0.5) }
 }
+/// Negativ bredd/höjd = spegelvänd (revet i vägen in).
 /// en sak med mitten nertill på (x, botten): kontaktskugga, lite nedsänkt i sanden, gräset vajar kring foten
-pub fn liv_sak<'a>(t: f64, bild: (&'static str, f64), [x, botten, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, bild, x, botten, h, false, 0., ctx) }
+pub fn liv_sak<'a>(t: f64, bild: (&'static str, f64), [x, botten, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, (bild.0, bild.1.abs()), x, botten, h, bild.1 < 0., 0., ctx) }
 pub fn stall<'a>(t: f64, (fil, bh): Bild, x: f64, botten: f64, h: f64, vand: bool, extra: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let w = h * bh; if !(-300. - w..1950. + w).contains(&x) { return Svgr::empty(); }
     if fil.is_empty() { return Svgr::empty(); }
@@ -168,7 +173,7 @@ fn platser(djur: Djur) -> [&'static [Plats]; 3] {
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Krabba => &[(REV_DIS, -2350., 712., 520.), (HOGT, -1560., 800., 430.), (ROSA, -1420., 808., 330.), (KUPOL, -1300., 830., 74.), (LITEN_LITEN, -1050., 660., 82.), (MELLAN, -830., 812., 210.), (GRAS2, -690., 806., 290.), (KNIPPE, 850., 838., 118.)],
+        Krabba => &[(HOGT, -1560., 800., 430.), (ROSA, -1420., 808., 330.), (KUPOL, -1300., 830., 74.), (LITEN_LITEN, -1050., 660., 82.), (MELLAN, -830., 812., 210.), (GRAS2, -690., 806., 290.), (KNIPPE, 850., 838., 118.)],
         Skoldpadda => &[(ORANGE, -1290., 806., 230.), (GRAS1, -1130., 802., 400.), (STEN_LITEN, -1010., 826., 62.), (LITEN_LITEN, -800., 660., 80.), (KUPOL, -640., 826., 74.), (KNIPPE, 830., 836., 118.)],
         // snäckan på sanden och den stora rosa korallen, utan replik
         Blackfisk => &[(ROSA, -1330., 806., 520.), (KUPOL, -1130., 832., 76.), (SNACKA, -930., 830., 92.), (LITEN_LITEN, -760., 660., 80.), (GRAS2, -600., 802., 280.), (LITEN, 760., 836., 120.), (HOGT, 1500., 800., 470.), ],
@@ -314,10 +319,11 @@ impl StoppFilm {
             Delfin => { let b: Vec<Svgr<'a>> = (0..8).map(|i| { let i = i as f64; bubblor(t, x0 + 170. - 95. * i, 400. - 40. * (0.4 * i).sin(), &[(e[0] + 0.55 + 0.13 * i, 0., 7. + 3. * sl(i)), (e[0] + 1.6 + 0.42 * i, 26., 6. + 3. * sl(i + 4.))]) }).collect(); fframes::svgr!(<g>{b}</g>) }
         };
         // få, små bubblor som stiger utanför rutan och går upp bakom träramen
-        let luft: Vec<Svgr<'a>> = (0..3).map(|i| { let i = i as f64; let u = ((t + 3.1 * i) / 9.).fract(); let (bx, r) = ([1480., 1130., 640.][i as usize] + dx, 6. + 3. * sl(i + 2.)); bubbla(bx + 10. * (TAU * 2. * u + i).sin(), 640. - 760. * u, r * mjuk(u / 0.08), 0.9) }).collect();
+        let luft: Vec<Svgr<'a>> = (0..3).map(|i| { let i = i as f64; let u = ((t + 3.1 * i) / 9.).fract(); let (bx, r) = ([1480., 1130., 640.][i as usize] + dx, 6. + 3. * sl(i + 2.)); bubbla(bx + 10. * (TAU * 2. * u + i).sin(), 640. - 760. * u, r * mjuk(u / 0.08), 0.9 * if djur == Krabba { mjuk(t - 0.5) } else { 1. }) }).collect();
         // delfinen simmar in framför korallerna och reven, alltid bakom träramen och nallen
         // gräset längst fram far förbi fortare; vid stoppet står det bakom nallen och till höger, aldrig framför djuret
-        let gras: Vec<Svgr<'a>> = (-3..=3).map(|k| stall(t, KNIPPE, 520. + 940. * k as f64 + 2.2 * dx, 866., 74. + 30. * sl(k as f64 + 7. * djur as i32 as f64), false, 0., ctx)).collect();
+        let forst = (self.lag_x - self.stopp.x - self.s(0.)) * 2.2;   // krabban: det som vägen in inte visade kommer in från höger
+        let gras: Vec<Svgr<'a>> = (-3..=3).filter(|&k| djur != Krabba || 520. + 940. * k as f64 + forst > 1720.).map(|k| stall(t, KNIPPE, 520. + 940. * k as f64 + 2.2 * dx, 866., 74. + 30. * sl(k as f64 + 7. * djur as i32 as f64), false, 0., ctx)).collect();
         // bläckfisken svävar över stenen och landar framför den
         let framfor = djur == Blackfisk && t > 0.5 * (tt.kliv[0] + tt.kliv[1]);
         let (kropp, kropp2) = if framfor { (Svgr::empty(), kropp) } else { (kropp, Svgr::empty()) };

@@ -5,7 +5,7 @@ use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_utsidan::{Lager, Sak, VagenIn};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [79.4333, 795.5];
+pub const FIKA: [f64; 2] = [79.0333, 795.5];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KRABBAN, None);
@@ -36,8 +36,10 @@ impl Video for Hav {
 /// vägen in utifrån (bussprovets bild, godkänd 25/12): revväggen till höger, korallerna och sjögräset till vänster. Bussen stannar mitt i bild som i de andra
 /// resorna, så revet står lite längre åt höger än i provet. Bakom rutan är det tomt, så att inget byter plats i glidet
 const UTE: Lager = Lager { bakgrund: "havet.jpg",
-    saker: &[Sak { fil: REV.0, bh: REV.1, x: 1985., y: 800., h: 720. }, Sak { fil: HOGT.0, bh: HOGT.1, x: 120., y: 800., h: 420. }, Sak { fil: ROSA.0, bh: ROSA.1, x: 300., y: 814., h: 335. },
-        Sak { fil: SVAMP.0, bh: SVAMP.1, x: 180., y: 832., h: 150. }, Sak { fil: KUPOL.0, bh: KUPOL.1, x: 420., y: 838., h: 72. }],
+    saker: &[Sak { fil: REV.0, bh: -REV.1, x: 1995., y: 800., h: 720. }, Sak { fil: HOGT.0, bh: HOGT.1, x: 120., y: 800., h: 420. }, Sak { fil: ROSA.0, bh: ROSA.1, x: 300., y: 814., h: 335. },
+        Sak { fil: SVAMP.0, bh: SVAMP.1, x: 180., y: 832., h: 150. }, Sak { fil: KUPOL.0, bh: KUPOL.1, x: 420., y: 838., h: 72. },
+        // gömda bakom bussen: gräset och korallen som syns genom rutan i glidet (samma som i krabbans väg, omräknade till det här lagret)
+        Sak { fil: HOGT.0, bh: HOGT.1, x: 992., y: 792., h: 286. }, Sak { fil: ROSA.0, bh: ROSA.1, x: 1085., y: 797., h: 220. }],
     tuvor: &[], tuvfarg: ["#7FA04C", "#7FA04C"] };
 /// bussens mitt i bild när den rullar in (som buss_x i ../../utsidan), och bakhjulen
 fn buss_px(t: f64) -> f64 { let u = (t / 1.8).clamp(0., 1.); 960. - 1629. * (1. - u) * (1. - u) }

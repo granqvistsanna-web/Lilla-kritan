@@ -7,9 +7,9 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
 | 1 | Bakgrund | **revväggen**: ljust aqua uppe, klar turkos längre ner, varm gyllene sand med svagt ljusnät. Inga solstrimmor. Speglas skarvfritt | **ny 25/12 kväll**, `lager/havet.jpg` + `lager/havet-sand.png`, prompt nedan | ✅ riktning B vald 2026-12-25 |
-| 2 | Kod | solstrimmor som rör sig, ljusnät på sanden, små bubblor, sandmoln vid hjulen | **ny** i fframes | ☐ |
-| 3 | Kod | glas i bussens fönster utifrån, en svag ljus ton över nallen | **ny** i `utsidan/`. Tonas bort före glidet in | ☐ |
-| 4 | Kod | bubblor bakom träramen i fönsterbilden | **ny** i `stopp/`, i lagret utanför rutan | ☐ |
+| 2 | Kod | ljusnät på sanden (mjuka ljusfläckar som glider), små bubblor, sandmoln vid hjulen. **Inga solstrimmor** (Sanna 25/12) | `stopp/src/havet.rs`, `stopp/src/hav.rs` | ☑ i kod 2026-12-25. Inte sett av Sanna än, stillbilderna ligger på kortet `120-stillbilder` |
+| 3 | Kod | glas i bussens fönster utifrån, en svag ljus ton över nallen | `glas` i `utsidan/src/lib.rs` (av i alla andra resor). Svag ton och två sneda reflexer, borta 0,1 s före glidet in | ☑ i kod 2026-12-25. Inte sett av Sanna än |
+| 4 | Kod | bubblor bakom träramen i fönsterbilden | `bubbla` och `bubblor` i `stopp/src/havet.rs`, alltid bakom ramen, djuret och nallen | ☑ i kod 2026-12-25. Inte sett av Sanna än |
 | 5 | Lager | stor rosa grenkorall (sju grenar), bred orange buske, fem gula rörsvampar, låg persikofärgad kupol | **ny 25/12 kväll**, prompt nedan | ✅ godkänd 2026-12-25 |
 | 6 | Lager | sjögräs: ett högt tätt knippe (sköldpaddan), två lösa strån och ett litet knippe | **ny 25/12 kväll**, prompt nedan | ✅ godkänd 2026-12-25 |
 | 7 | Lager | rund sten (krabban), stor låg sten (bläckfisken) | **ny 25/12 kväll**, samma ark som 6 | ✅ godkänd 2026-12-25 |
@@ -20,10 +20,10 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 | 12 | Djur | **delfinen** i profil, vänd åt vänster | **ny**, prompt nedan | ✅ vald 2026-12-25 |
 | 13 | Djur | två små fiskar, en gul och en blå, vända åt vänster | **ny**, prompt nedan. Öga och mun i kod | ✅ vald 2026-12-25 |
 | 14 | Fikapausen | snäckan | **ny**, prompt nedan. Sedan kontur (`verktyg/kontur.py`) | ✅ vald 2026-12-25 |
-| 15 | Fikapausen | sjögräset | knippet i nr 6. Kontur | ☐ |
-| 16 | Fikapausen | korallen | den stora rosa i nr 5, så att barnet känner igen den i slutet. Kontur | ☐ |
+| 15 | Fikapausen | sjögräset | eget: tre höga, vågiga band. Kontur i `fika/sjogras-kontur.json` | ☑ 2026-12-25. Inte sett av Sanna än |
+| 16 | Fikapausen | korallen | den breda orange i nr 5, samma som bussen stannar vid i slutet. Kontur i `fika/korall-kontur.json` | ☑ 2026-12-25. Inte sett av Sanna än |
 | 17 | Nallen | klappar, sträcker på halsen, vinkar, dricker, fnissar, gungar | seriens klipp: `klappar`, `stracker`, `arm`, `kakao`, `fnissar`, `gungar`. Inget nytt Flow-klipp | ☑ |
-| 18 | Nallen | letar med blicken, lutar örat mot snäckan | blicken och lutningen i kod, på `andas`. Prova i närbilden | ☐ |
+| 18 | Nallen | letar med blicken, lutar örat mot snäckan | `nalle-flow/lagg-pa-hav.py`: lutar 7° och blundar vid snäckan, gungar i sjögräsets takt. Letar: hela nallen lutar åt vänster (inget Flow-klipp tittar åt vänster), sedan mot oss och åt höger | ☑ 2026-12-25. Inte sett av Sanna än |
 | 19 | Miniatyr | delfinen stor, nallen i bussfönstret | ny, när delfinen är godkänd | ☐ |
 | 20 | Lager | **revväggen**: fyra mjuka terrasser av persikofärgad revsten med små korallträdgårdar, platsens egen form | **ny**, prompt nedan. Linjefri omritning | ✅ godkänd 2026-12-25 |
 | 21 | Lager | bleka revsiluetter långt bort, två rader i en enda ton | **ny**, prompt nedan. Läggs bakom sanden med dis | ✅ godkänd 2026-12-25 |
@@ -57,11 +57,11 @@ Bilderna görs i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Dju
 - **Stopp 3, bläckfisken:** stor låg sten, revväggen bakom till höger, inget lila bakom bläckfisken.
 - **Stopp 4, delfinen:** fritt turkost vatten, hög rosa och bred orange korall till höger, revväggen blek långt bort.
 - **Finputs i provet:** varm mjuk kontaktskugga under varje sak, svagt ljusnät på sanden, få små bubblor, dis på det som står långt bort. Rörliga bubblor, ljusnät och sandmoln görs i filmen.
-- **Fikapausen:** korallen är `korall-rosa` (sju tjocka grenar, lätt att rita i ett drag) och sjögräset `gras-knippe`.
+- **Fikapausen:** korallen är `korall-orange` och sjögräset tre egna band (ändrat 2026-12-25, se nedan).
 
 **Fikapausens skisser ✅ godkända av Sanna 2026-12-25** (*"Godkänn skisserna"*)**:** [`fika-prov.jpg`](fika-prov.jpg), byggd av `python3 fika/skiss.py`. Kritan ritar snäckan (ljusblå gardin), sjögräset (korallröd) och korallen (lila). Sjögräset ritas med bara konturen (mittnerverna gick ihop med den, borttagna efter godkännandet). Konturerna ligger i `fika/{snacka,sjogras,korall}-kontur.json`, samma format som i `nalle-flow/fika/data/`. Lägen, skalor och färger för filmen står i `fika/skiss.mjs`. `gras-knippe.png` förstoras 1,44 gånger i pausen, så hämta den större ur arket före filmen.
 
-**Ändring i fikapausen 2026-12-25, ☐ väntar på Sanna** (*"korall och sjögris är lite för lika"*): korallen blir den låga, breda `korall-orange`, sjögräset blir nytt med tre höga, smala, vågiga band (Flow, `~/flow-mcp-out/kritans-resa-havet-fika-sjogras/`, scene-01, 0 krediter). Kvar: klippa ut sjögräset, ny `sjogras-kontur.json`, byta bild, `wh` och `s` i `fika/skiss.mjs`.
+**Ändring i fikapausen 2026-12-25, ☐ väntar på Sanna** (*"korall och sjögris är lite för lika"*): korallen blir den låga, breda `korall-orange`, sjögräset blir nytt med tre höga, smala, vågiga band (Flow, `~/flow-mcp-out/kritans-resa-havet-fika-sjogras/`, scene-01, 0 krediter). Klart 2026-12-25: urklippt, ny kontur för båda, och inlagt i filmen (`nalle-flow/fika/src/havet.rs`).
 
 **Svagare vita linjer** (Sanna 2026-12-25: *"make white lines less noticeable"*): djurens och fiskarnas vita kant 2,4 px i bild (förut ca 6) och lite genomskinlig, ingen vit kant mellan kroppsdelarna, och inga solstrimmor alls i det nya vattnet (ljusnätet på sanden dämpat med `NAT` i `lager/klipp.py`). Gäller även dockorna. Nallens kant är seriens och är orörd.
 

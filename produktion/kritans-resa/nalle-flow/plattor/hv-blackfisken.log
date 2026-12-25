@@ -1,0 +1,18 @@
+stoppet före: djurets högerkant i fönstret vid start -491 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -413 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1316 (ska vara < 0)
+rendering 1038 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 104/1038 (10%) 1.3s
+frames 208/1038 (20%) 1.9s
+frames 312/1038 (30%) 2.6s
+frames 416/1038 (40%) 3.6s
+frames 519/1038 (50%) 4.5s
+frames 623/1038 (60%) 5.1s
+frames 727/1038 (70%) 5.7s
+frames 831/1038 (80%) 6.6s
+frames 935/1038 (90%) 7.5s
+frames 1038/1038 (100%) 8.2s
+wrote film/hav-blackfisken-snabb.mp4 in 8.6s
+film/hav-blackfisken-snabb.mp4 frames 0..1038 (0.00s..34.60s) 960x540 in 8.6s

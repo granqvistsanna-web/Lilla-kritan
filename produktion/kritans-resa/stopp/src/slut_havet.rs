@@ -1,7 +1,7 @@
 //! 120 Bussen till havet, slutet (STOPP=slut-havet): återblicken, framme vid den stora korallen (den kritan ritade) och hej då, utsidan. Samma kamera, buss
 //! och takt som slut_floden.rs, men bussen bromsar redan på "Och korallen": den stannar vid samma korall, i samma tagning. Alla djur tittar åt vänster eller mot oss.
 //! Tiderna skrivs av TIDER=<mapp> till slut-havet.json. Replikernas längder: hav_rader.rs.
-use crate::{blink, bump, gulkrita, hav_rader::*, havet::{bubblor, dyning, liv_bak, skugga, stall, vila, Bild, Djur, BG_FAS, BLACKFISKEN, DELFINEN, KRABBAN, SKOLDPADDAN}, havet, mjuk, sl, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, hav_rader::*, havet::{bubblor, botten, dyning, skugga, stall, vila, Bild, Djur, BG_FAS, BLACKFISKEN, DELFINEN, KRABBAN, SKOLDPADDAN}, havet, mjuk, sl, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -30,22 +30,22 @@ const T_IRIS: f64 = T_HEJDA + R62 + 1.6;
 const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 
 // ---- platserna (m), som slut_floden.rs ----
-const Z: f32 = -0.35;
-const Z_LANGT: f32 = -0.8;
+const Z: f32 = -0.22;
+const Z_LANGT: f32 = -0.6;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs. Korallen längre åt höger: där bromsar bussen
-const ORD_X: [f64; 7] = [1330., 1330., 1330., 1300., 1330., 1330., 1560.];
-const HEL_D: f32 = 2.1;
-const HEL_X: f64 = 850.;
+const ORD_X: [f64; 7] = [1330., 1330., 1330., 1300., 1330., 1330., 1610.];
+const HEL_D: f32 = 1.75;
+const HEL_X: f64 = 800.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
 const HOJD: [f64; 4] = [0.17, 0.22, 0.21, 0.3];
 /// hur högt över sanden de svävar i återblicken (m)
-const UPPE: [f64; 4] = [0., 0.21, 0., 0.32];
+const UPPE: [f64; 4] = [0., 0.245, 0., 0.32];
 /// hejdå-bilden: x från bussen (m), höjd över sanden (m)
-const VID: [[f64; 2]; 4] = [[0.86, -0.045], [-0.72, 0.31], [-0.45, -0.035], [0.62, 0.52]];
+const VID: [[f64; 2]; 4] = [[0.77, -0.035], [-0.575, 0.31], [-0.33, -0.03], [0.5, 0.5]];
 /// den stora korallen och de två fiskarna: höjd i m, fiskarnas plats från korallens fot (x, y, bredd)
 const KORALL_H: f64 = 0.33;
-const FISK: [(Bild, f64, f64, f64); 2] = [(("havet-fisk-gul-liten.png", 348. / 200.), -0.245, 0.13, 0.085), (("havet-fisk-bla-liten.png", 364. / 180.), -0.16, 0.34, 0.08)];
+const FISK: [(Bild, f64, f64, f64); 2] = [(("havet-fisk-gul-liten.png", 348. / 200.), -0.17, 0.285, 0.085), (("havet-fisk-bla-liten.png", 364. / 180.), -0.06, 0.4, 0.08)];
 const SJOGRAS: Bild = ("havet-sjogras-liten.png", 430. / 900.);
 /// långt bort: x, höjd (m)
 const LANGT: [(Bild, f64, f64); 5] = [(havet::MELLAN_LITEN, -0.4, 0.09), (havet::REV_LITEN, 1.15, 0.19), (havet::LITEN_LITEN, 2.5, 0.075), (havet::MELLAN_LITEN, 3.7, 0.09), (havet::REV_LITEN, 5.75, 0.19)];
@@ -82,11 +82,11 @@ impl SlutHavet {
     /// samma hav som i vägen in
     fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (d0, d) = (K0[2] + 14., k.z + 14.); let (s, dy) = ((d0 / d).max(1.) as f64, (self.ute.f * (k.y - K0[1]) / d) as f64);
-        let b = 1920.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b);
+        let b = 2160.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b);
         let plattor: Vec<Svgr<'a>> = ctx.get_image("havet.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
-            fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-20" href={im.href()} width={b + 5.} height="1110" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}<g transform="translate(0 -20) scale(1.170732 1.2026)">{liv_bak(t, bx * 1640. / b, ctx)}</g></g>)
+            fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
+        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}<g transform="translate(0 -132) scale(1.317073 1.318)">{botten(t, bx * 1640. / b, ctx)}</g></g>)
     }
     /// en sak på sanden, vajar i dyningen
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
@@ -129,7 +129,7 @@ impl SlutHavet {
         let p = |i: usize| self.plats(k, self.x[i], Z);
         let djur = |i: usize| { let (x, y, m) = p(i); fframes::svgr!(<g>{if UPPE[i] == 0. { skugga(x, y, 0.42 * HOJD[i] * m, 1.) } else { Svgr::empty() }}{self.djuret(i, t, x, y - UPPE[i] * m, m, ctx)}</g>) };
         let runt = |b: Bild, i: usize, dx: f64, h: f64, v: bool| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, v, ctx);
-        fframes::svgr!(<g>{runt(havet::STEN, 0, 0.17, 0.12, false)}{runt(havet::STOR, 0, 0.36, 0.17, false)}{runt(havet::HOGT, 1, 0.03, 0.25, false)}{runt(havet::GRAS2, 1, -0.09, 0.17, true)}{runt(havet::LAG, 2, 0.19, 0.08, false)}
+        fframes::svgr!(<g>{runt(havet::STEN, 0, 0.17, 0.12, false)}{runt(havet::STOR, 0, 0.36, 0.17, false)}{runt(havet::HOGT, 1, 0.03, 0.285, false)}{runt(havet::GRAS2, 1, -0.09, 0.17, true)}{runt(havet::LAG, 2, 0.19, 0.08, false)}
             {runt(havet::ROSA, 3, 0.13, 0.25, false)}{runt(havet::KUPOL, 3, 0.02, 0.04, false)}{runt(havet::SVAMP, 4, 0.2, 0.09, false)}{djur(0)}{djur(1)}{djur(2)}{djur(3)}
             {self.sak_ord(4, t, k, havet::SNACKA, 0.105, 0., 0.42, ctx)}{self.sak_ord(5, t, k, SJOGRAS, 0.33, 1.6, 0.3, ctx)}</g>)
     }
@@ -143,7 +143,7 @@ impl SlutHavet {
         let samlade = if (K_HEL..K_NALLE).contains(&t) {
             let xb = buss_x(SLUT); let gr = |b: Bild, dx: f64, h: f64, v: bool| self.sak(t, k, b, xb + dx, Z - 0.05, h, v, ctx);
             let d = |i: usize| { let (x, y, m) = self.plats(k, xb + VID[i][0], Z); fframes::svgr!(<g>{if VID[i][1] < 0. { skugga(x, y - VID[i][1] * m, 0.42 * HOJD[i] * m, 1.) } else { Svgr::empty() }}{self.djuret(i, t, x, y - VID[i][1] * m, m, ctx)}</g>) };
-            fframes::svgr!(<g>{gr(havet::HOGT, -0.82, 0.34, false)}{gr(havet::GRAS1, -0.68, 0.27, true)}{gr(havet::ROSA, 1.06, 0.34, true)}{d(1)}{d(3)}{d(0)}{d(2)}</g>)
+            fframes::svgr!(<g>{gr(havet::HOGT, -0.62, 0.32, false)}{gr(havet::GRAS1, -0.5, 0.22, true)}{gr(havet::ROSA, 0.93, 0.32, true)}{d(1)}{d(3)}{d(0)}{d(2)}</g>)
         } else { Svgr::empty() };
         fframes::svgr!(<g>{if (K_HEL..K_NALLE).contains(&t) { samlade } else { Svgr::empty() }}{fiskar}{self.sak_ord(6, t, k, havet::ORANGE, KORALL_H, 0., 0.46, ctx)}</g>)
     }
@@ -153,7 +153,19 @@ impl SlutHavet {
         let par = [("stopp", T_STOPP), ("broms", T_BROMS), ("framme", T_FRAMME), ("tack", T_TACK), ("tut", T_TUT), ("nara", K_NARA), ("fin", T_FIN), ("brum", T_BRUM), ("da", T_DA), ("hel", K_HEL), ("plats", T_PLATS), ("nick", T_NICK), ("nalle", K_NALLE), ("hejda", T_HEJDA), ("iris", T_IRIS), ("slut", SLUT), ("sett", 0.6), ("sett_l", R49), ("ord_l", R56)];
         let tid = par.iter().map(|(n, v)| format!("\"{n}\":{v:.3}")).collect::<Vec<_>>().join(",");
         std::fs::write(format!("{mapp}/slut-havet.json"), format!("{{{tid},\"ord\":{ORD:?}}}\n")).expect("slut-havet.json");
+        // nallens läge per bildruta (som NALLE_LAGE ger, men utan att rendera): tid, huvudets mitt, höjd och lutning
+        let f = self.ute.f as f64; let n = (SLUT * 30.).ceil() as usize + 2;
+        let rader: Vec<String> = (0..n).map(|j| { let t = j as f64 / 30.; let (k, xb, (hopp, nos)) = (self.kamera(t), buss_x(t), gung(t));
+            let d = k.z as f64 - 0.02; let q = self.ute.nalle_px(k, xb as f32);
+            let (lx, ly) = ((q[0] - 960.) * d / f + k.x as f64 - xb, (540. - q[1]) * d / f + k.y as f64);   // i bussens mått, vridet kring dess mitt på marken
+            let (x, y) = (xb + lx * nos.cos() - ly * nos.sin(), hopp + lx * nos.sin() + ly * nos.cos());
+            format!("{t:.4} {:.2} {:.2} {:.3} {:.3}", 960. + f * (x - k.x as f64) / d, 540. - f * (y - k.y as f64) / d, f / d * self.ute.nalle_h as f64, -nos.to_degrees()) }).collect();
+        std::fs::write(format!("{mapp}/lage-slut-havet.txt"), rader.join("\n") + "\n").expect("lage-slut-havet.txt");
     }
+}
+/// bussens hopp (m) och nosens lutning (rad)
+fn gung(t: f64) -> (f64, f64) {
+    (0.0022 * fart(t) * (PI * 2.2 * t).sin().powi(2) + 0.008 * bump(t, T_TUT, 0.36), -0.045 * bump(t, T_STOPP - 0.5, 0.6) + 0.02 * bump(t, T_STOPP + 0.05, 0.5) + 0.03 * bump(t, T_TUT, 0.36))
 }
 /// mjukt upp och ner under d s
 fn fonster3(t: f64, a: f64, d: f64) -> f64 { mjuk((t - a) / 0.2) - mjuk((t - a - d + 0.2) / 0.2) }
@@ -168,8 +180,7 @@ impl Video for SlutHavet {
         let t = frame.seconds() as f64;
         let k = self.kamera(t);
         let xb = buss_x(t);
-        let nos = -0.045 * bump(t, T_STOPP - 0.5, 0.6) + 0.02 * bump(t, T_STOPP + 0.05, 0.5) + 0.03 * bump(t, T_TUT, 0.36);
-        let hopp = 0.0022 * fart(t) * (PI * 2.2 * t).sin().powi(2) + 0.008 * bump(t, T_TUT, 0.36);
+        let (hopp, nos) = gung(t);
         let buss = self.ute.rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, self.nallen(t), ctx);
         let langt: Vec<Svgr<'a>> = LANGT.iter().map(|&(b, x, h)| self.sak(t, k, b, x, Z_LANGT, h, false, ctx)).collect();
         // gräsknippen och småstenar framför bussen, glest. Inga bubblor i närbilderna på nallen

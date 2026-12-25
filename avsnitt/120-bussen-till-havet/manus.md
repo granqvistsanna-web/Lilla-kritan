@@ -9,11 +9,11 @@ Sanna valde havet 2026-12-25 ur [planen för nästa resor](../../format/kritans-
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-25 (*"Godkänn manuset"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager och djur | ⏳ allt som hör till havet görs nytt (Sanna 2026-12-25: *"create new assets and dont rely on the earlier ones"*), även fiskarna, snäckan och vågen. Djuren ✅: dockorna och rörelserna godkända 2026-12-25. Havet: ny riktning görs i en egen session | [`bildlista.md`](bildlista.md) |
+| 2 · Lager och djur | ✅ allt i havet är nyritat. Djuren, dockorna, rörelserna och revväggen med alla lager godkända av Sanna 2026-12-25. Koden för havet, glaset, bubblorna, fikapausen och slutet är klar 2026-12-25, **inte sett av Sanna än**. Kvar: miniatyren | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | [`bildlista.md`](bildlista.md) |
 | 4 · Röst | ⏳ spelas in 2026-12-28 (Sanna: *"28 kör vi på det"*), sist bland de godkända i [inspelningskön](../../produktion/youtube/inspelning-2026-12-28/alla.py) (`alla.py kor 120`). 2026-12-25 ElevenLabs hade 0 krediter kvar (kvoten 622 707). Behovet är ca 900 krediter. 63 repliker, fem tagningar till `produktion/ljud-original/roster/bussen-till-havet/`, sedan `dela-tagning.py` till `assets/ljud/roster/bussen-till-havet/` | `rost-*.txt` |
-| 5 · Ljud | inte börjat, två nya ljud | listan under **Ljud** |
-| 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
+| 5 · Ljud | ⏳ de två nya ljuden hämtade 2026-12-25 (krabbans klapper, delfinens läte), CC0 eller fria, från Wikimedia Commons. **Ingen har lyssnat på dem än.** Till 28/12: ett gladare delfinläte, om inget av de tre duger. Mixen byggs när rösten finns | [`ljud/README.md`](ljud/README.md), listan under **Ljud** |
+| 6 · Stillbilder, sedan förhandsvisning | ⏳ 30 stillbilder ur filmen ligger under Att granska 2026-12-25, kortet `120-stillbilder`, och en grov förhandsvisning utan ljud med raderna som text (4 min 31 s, utan intro och outro) på kortet `120`. Tiderna är skattade tills rösten är inspelad (`langder.py`) | `produktion/kritans-resa/nalle-flow/rendera-hav.sh`, `ljud/text-hav.py`, `stopp/src/havet.rs`, `hav.rs`, `slut_havet.rs` |
 
 ## Kort
 

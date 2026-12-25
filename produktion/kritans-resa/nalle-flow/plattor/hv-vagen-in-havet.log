@@ -1,0 +1,15 @@
+rendering 504 frames
+frames 51/504 (10%) 0.7s
+frames 101/504 (20%) 0.9s
+frames 152/504 (30%) 1.2s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 202/504 (40%) 1.4s
+frames 252/504 (50%) 1.6s
+frames 303/504 (60%) 2.0s
+frames 353/504 (70%) 2.3s
+frames 404/504 (80%) 2.6s
+frames 454/504 (90%) 2.9s
+frames 504/504 (100%) 3.2s
+wrote film/hav-vagen-in-havet-snabb.mp4 in 3.7s
+film/hav-vagen-in-havet-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 3.7s

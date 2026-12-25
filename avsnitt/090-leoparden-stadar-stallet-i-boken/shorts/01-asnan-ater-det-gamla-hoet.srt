@@ -1,0 +1,16 @@
+1
+00:00:00,640 --> 00:00:03,050
+Lyft, lyft … i släpet!
+
+2
+00:00:09,650 --> 00:00:12,240
+Oj! Åsnan äter det gamla höet!
+
+3
+00:00:13,540 --> 00:00:16,260
+Nej, nej, åsnan! Det är gammalt hö.
+
+4
+00:00:18,260 --> 00:00:20,670
+Lyft, lyft … i släpet!
+

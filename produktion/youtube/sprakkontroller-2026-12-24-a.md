@@ -4,10 +4,10 @@
 
 **Ingen som har tyska eller polska som modersmål har hört filmerna.** De är kontrollerade av mätningar och av Claude, som läser vad en maskin hört men inte kan lyssna. Inget är uppladdat till YouTube och inga ElevenLabs-tecken är använda.
 
-**Godkända, 21 filmer** (alla rader hörs hela, texten betyder samma sak som svenskan, inget kvar att rätta):
+**Godkända, 22 filmer** (alla rader hörs hela, texten betyder samma sak som svenskan, inget kvar att rätta):
 
 - Tyska: `022-de`, `026-de`, `027-de`, `028-de`, `029-de`, `053-de`, `059-de`, `066-de`
-- Polska: `022-pl`*, `023-pl`, `029-pl`, `046-pl`, `052-pl`, `053-pl`, `054-pl`, `055-pl`, `056-pl`, `057-pl`, `060-pl`, `061-pl`, `062-pl`
+- Polska: `022-pl`*, `023-pl`, `029-pl`, `046-pl`, `052-pl`, `053-pl`, `054-pl`, `055-pl`, `056-pl`, `057-pl`, `060-pl`, `061-pl`, `062-pl`, `067-pl`
 
 *`022-pl` blev godkänd 24/12 kl. 23.51, men kortet ändrades till `pagar` 25/12 kl. 06.34 av någon annan än spår A. Orsaken är inte känd.
 
@@ -23,7 +23,7 @@
 
 **Inte klart:**
 
-- `067-pl` (Grodan och badbollen): renderas i molnet. Klippning och kontroller väntar på nästa nattklartecken.
+- `067-pl` (Grodan och badbollen): **klar** natten 25/12, extrakontrollen utan flaggor efter att kapiteltiderna fyllts i.
 - `068-pl` (Musen och moroten): väntar på krediterna den 28 december, då fyra rader byter *krecik* mot *kret* (mullvad). Allt annat är förberett.
 
 **Stoppat tills Sanna säger till:** uppladdning till YouTube och nya inspelningar.
@@ -102,7 +102,7 @@ Textkontrollen: en ny Claude-subagent per språk har läst miniatyrtext, titel, 
 | `062-pl` | 062 sommaren i boken | polska | finns | fanns, miniatyrrad ifyllda, `[rad NN]` kvar i kapitlen | klarad | fanns sedan förut |
 | `063-pl` | 063 hosten i boken | polska | finns | fanns, miniatyrrad ifyllda, `[rad NN]` kvar i kapitlen | klarad | fanns sedan förut |
 | `066-de` | 066 kaninen och vanten i boken | tyska | finns | skriven i kväll, `[rad NN]` kvar i kapitlen | klarad | ja, Sanna 24/12 |
-| `067-pl` | 067 grodan och badbollen i boken | polska | finns | fanns, miniatyrrad ifyllda, `[rad NN]` kvar i kapitlen | klarad | fanns sedan förut |
+| `067-pl` | 067 grodan och badbollen i boken | polska | finns | fanns, miniatyrrad och kapiteltider ifyllda | klarad | fanns sedan förut |
 | `068-pl` | 068 musen och moroten i boken | polska | finns | fanns, miniatyrrad ifyllda, `[rad NN]` kvar i kapitlen | klarad | fanns sedan förut |
 
 ## Extrakontrollen
@@ -139,6 +139,7 @@ Filmer som tas här: de elva i tabellen ovan, de nio som återstår i spåret oc
 | `046-pl` | OK, 51 av 51 rader, doktorns nick på orden (5:03). Kaninens jubel 4:18 är ett läte, inget ord | OK | OK | finns ingen för polska; ordkontroll per rad i stället | **klar** (05.25) |
 | `046-de` | OK, 51 av 51 rader. Rad 18 (2:01) hörs hel i två omprovningar, larmet är falskt | OK. Smak: "Och." (åh nej), "Damit horcht" (med det lyssnar) är lite ålderdomligt, "Nick, nick!" | OK | **FLAGGA, osäker:** rad 16 (1:48) "Damit horcht die Ärztin an deinem Bauch" (med det lyssnar doktorn på din mage). "Ärztin" (doktorn) är svagt och knarrigt sagt, och trycket mäts på slutet i stället för på början: ÄRZ-tin är rätt. Maskinen hör rätt ord | **pågår**, väntar på Sannas öron (05.25) |
 | `063-pl` | **FLAGGA, svag:** rad 40 (3:05) "Grzybek!" (en svamp!) hörs av maskinen som "Grzydek", med d i stället för b, i 6 av 7 försök. Svampen syns i bild, och samma ord hörs rätt i rad 70. Alla andra 62 rader OK | OK. Smak: rad 28 (vad mer finns på hösten?) kan sägas lite enklare | OK, alla kapitel är nu minst 10 s | finns ingen för polska; ordkontroll per rad i stället | **pågår**, väntar på Sannas öron (05.26) |
+| `067-pl` | OK, 52 av 52 rader (rad 03 sägs inte, inte heller på svenska). Lyssna gärna på "Chlup!" (plask) 2:09 och 2:21 och "pyk" (plopp) 3:31, låg misstanke. Grodans "hej" 0:14 och 1:55 är ett läte (samma ord på polska) | OK | OK efter rättelse: kapitlen saknade tider, ifyllda och kontrollerade igen | finns ingen för polska; loggens fynd genomgångna, betoningen obedömd | **klar** (25/12 22.12) |
 
 **3D-larmen mot den godkända svenska filmen** (vad som rör vad, inte tiden):
 
@@ -156,3 +157,4 @@ Filmer som tas här: de elva i tabellen ovan, de nio som återstår i spåret oc
 - **059 polska, rad 12 och 28:** längre paus efter "Oj, nie." ("Oj, nej."). Med kort paus kan raderna höras som "inte för många blåbär" och "inte för högt". Ingen ny inspelning.
 - **063 polska, rad 21c:** 1,4 s gisspaus efter "Kto lubi żołędzie?" ("Vem tycker om ekollon?"), samma som i den tyska filmen.
 - **Smakförslag från extrakontrollen räknas inte som flaggor.** De gäller rader som går att säga men där något annat vore lite bättre. De står i tabellen under Extrakontrollen med svensk betydelse, och filmen kan ändå bli `klar`.
+| 067 Grodan och badbollen i boken | polska | `067-pl` | `avsnitt/067-grodan-och-badbollen-i-boken/film/avsnitt-067-pl.mp4` | 276.8 s | -14.4 | 52 repliker hela (rad 03 sägs inte i filmen, larmet om den är falskt), qa-film utan flaggor. Larm av kända sorter: cz i Jeszcze och czerwonego, hack i p, avklippt slut i Chlup och pyk. Extrakontrollen lyssnar på Dmuch, Chlup och poziomki. Svenskan orörd. Kapiteltiderna stämmer. | "Dmuch" (blås), "Chlup" (plask), "Pa, pa, poziomki" (hej då, smultronen) |

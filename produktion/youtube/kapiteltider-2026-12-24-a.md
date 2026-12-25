@@ -437,3 +437,59 @@ Tiden då varje replik börjar i den färdiga filmen, mätt ur ljudet.
 - 46 · 5:16 · Tschüss, Frau Doktor!
 - 60 · 5:20 · Tschüss, kleiner Hase! Tschüss, Leopard!
 - 48 · 5:27 · Bis bald! 
+
+## 067-pl
+
+- 01 · 0:00 · Zobacz! Książeczka!
+- 02 · 0:03 · Och! W książeczce jest lato!
+- 04 · 0:12 · Cześć, żabko!
+- 05 · 0:16 · Co chcesz dziś robić, żabko?
+- 06 · 0:20 · O, chcesz się bawić nad stawkiem!
+- 07 · 0:25 · Ojej! Ale nie ma się czym bawić.
+- 08 · 0:29 · Patrz, kredka coś rysuje!
+- 09 · 0:34 · Hmm… co to będzie?
+- 10 · 0:41 · Piłka plażowa! Proszę, żabko.
+- 11 · 0:44 · Dziękujemy, kredko!
+- 12 · 0:49 · Ojej! Piłka jest całkiem płaska!
+- 13 · 0:54 · Nadmuchamy ją?
+- 15 · 1:02 · Mała piłka.
+- 14 · 1:06 · Dmuch, dmuch… puf!
+- 16 · 1:09 · Trochę większa.
+- 17 · 1:16 · A teraz jest duża!
+- 18 · 1:20 · Ups! Piłka odleciała!
+- 19 · 1:26 · Ha, ha! Płaska jak naleśnik… na główce!
+- 20 · 1:32 · Potrzebna jest zatyczka!
+- 21 · 1:36 · Jeszcze raz. Dmuch, dmuch… puf!
+- 22 · 1:41 · I wkładamy zatyczkę. Już!
+- 23 · 1:45 · A kto tam jest w trzcinach?
+- 24 · 1:52 · Mała żółta kaczuszka! Cześć, kaczuszko!
+- 25 · 1:56 · Też chcesz się pobawić piłką, kaczuszko?
+- 26 · 2:00 · Hura! Bawimy się razem!
+- 03 · 2:08 · Słoneczko świeci nad stawkiem.
+- 28 · 2:08 · Chlup!
+- 29 · 2:13 · Hop, dzióbkiem… i piłka wraca!
+- 27 · 2:17 · Raz, dwa, trzy… rzucamy!
+- 30 · 2:31 · Och! Ale daleko poleciała!
+- 31 · 2:35 · Gdzie jest piłka?
+- 32 · 2:40 · O, tu jest! W zielonych listkach.
+- 33 · 2:47 · Co znalazłaś? Coś czerwonego!
+- 34 · 2:51 · Poziomki! Małe, czerwone poziomki.
+- 35 · 2:56 · Zbieramy poziomki, żabko?
+- 36 · 3:05 · Ojej! Wszystkie się poturlały!
+- 37 · 3:12 · Tylko jedna kreska? Co to będzie?
+- 38 · 3:18 · Długa trawka! Proszę, żabko.
+- 39 · 3:22 · Dziękujemy, kredko!
+- 40 · 3:26 · Jedna poziomka… pyk!
+- 41 · 3:30 · Dwie poziomki… pyk!
+- 42 · 3:34 · Trzy poziomki… pyk!
+- 43 · 3:39 · Jedna dla kaczuszki.
+- 44 · 3:43 · I jedna dla żabki. Mniam!
+- 45 · 3:48 · A ostatnia… jest dla ciebie!
+- 46 · 3:54 · Ale to był piękny letni dzień!
+- 47 · 3:58 · Co mówisz, żabko? Czas na drzemkę?
+- 48 · 4:04 · Świetny pomysł!
+- 49 · 4:06 · No to robimy pa, pa!
+- 50 · 4:09 · Pa, pa, kaczuszko!
+- 51 · 4:12 · Pa, pa, piłko!
+- 52 · 4:15 · Pa, pa, poziomki!
+- 53 · 4:19 · Pa, pa, żabko! Do zobaczenia!

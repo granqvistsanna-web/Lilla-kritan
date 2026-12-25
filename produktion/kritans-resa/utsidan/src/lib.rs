@@ -239,7 +239,7 @@ impl VagenIn {
         let glas = |i: usize| { let g = self.glas.map_or(0., |f| f(t)); if g <= 0. { return Svgr::empty(); }
             let (cx, hw) = FONSTER[i]; let z = B / 2.; let p = |x: f32, y: f32| { let q = lok(vec3(cx + x * hw, FONSTER_Y + y * FONSTER_HH, z)); format!("{:.1} {:.1}", q[0], q[1]) };
             let sned = |a: f32, b: f32| format!("M{} L{} L{} L{} Z", p(a, 1.1), p(b, 1.1), p(b - 0.5, -1.1), p(a - 0.5, -1.1));
-            fframes::svgr!(<g opacity={g}><path d={format!("M{} L{} L{} L{} Z", p(-1.1, 1.1), p(1.1, 1.1), p(1.1, -1.1), p(-1.1, -1.1))} fill="#E1FAFF" opacity="0.14" /><path d={sned(0.52, 0.74)} fill="#FFFFFF" opacity="0.15" /><path d={sned(0.82, 0.88)} fill="#FFFFFF" opacity="0.12" /></g>) };
+            fframes::svgr!(<g opacity={g}><path d={format!("M{} L{} L{} L{} Z", p(-1.1, 1.1), p(1.1, 1.1), p(1.1, -1.1), p(-1.1, -1.1))} fill="#E1FAFF" opacity="0.07" /><path d={sned(0.52, 0.74)} fill="#FFFFFF" opacity="0.08" /><path d={sned(0.82, 0.88)} fill="#FFFFFF" opacity="0.06" /></g>) };
         // skuggan under bussen lade sig som en brun slöja över hela närbilden: med GLID tonas den ut under åkningen in
         let (ry, skugga) = if !glid() { (ry, 0.32) } else if k.z <= 0.21 { (1., 0.) } else { (ry, 0.32 * mjuk((k.z as f64 - 0.3) / 0.5)) };
         fframes::svgr!(<g>

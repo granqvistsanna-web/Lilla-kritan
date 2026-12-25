@@ -8,6 +8,7 @@ use fframes_dylib as _;
 mod isen;
 mod djungeln;
 mod floden;
+mod havet;
 mod farg;
 use fframes::{cli, Duration, EncoderOptions, FFramesContext, Frame, RenderOptions, Svgr, Video};
 use fframes_skia_renderer::{metal::SkiaMetalCtx, SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig};
@@ -22,7 +23,7 @@ fn bump(t: f64, t0: f64, d: f64) -> f64 { let x = (t - t0) / d; if (0. ..=1.).co
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Liv { Varm, Gungar, Dricker, Dalar, Vaxer, Vilar, Regnar, Lyfter, Sitter, Lera, Vass, Kryper }
+enum Liv { Varm, Gungar, Dricker, Dalar, Vaxer, Vilar, Regnar, Lyfter, Sitter, Lera, Vass, Kryper, Snacka, Sjogras, Fiskar }
 pub struct Sak { bild: &'static str, kontur: &'static str, wh: [f64; 2], s: f64, mitt: [f64; 2], botten: &'static str, platta: &'static str, plr: [f64; 2], linje: &'static str,
     rit: f64, vanta: [f64; 2], liv: Liv, fraga: f64, namn: f64, fakta: f64 }
 /// formlekens saker, till höger om nallen (huvudet slutar vid x ca 560). fraga, namn, fakta: replikernas längd
@@ -55,9 +56,9 @@ struct Fika { saker: &'static [Sak; 3], is: bool, groda: Option<kresa_stopp::Sto
 
 impl Fika {
     fn new(plats: &str) -> Self {
-        let djungel = plats == "djungeln"; let flod = plats == "floden"; let is = plats == "isen" || djungel || flod;
-        let saker: &'static [Sak; 3] = if flod { &floden::SAKER } else if djungel { &djungeln::SAKER } else if is { &isen::SAKER } else { &SAKER };
-        let l = if flod { floden::LANGD } else if djungel { djungeln::LANGD } else { [1.95, 2.75, 0.83] };   // paus, vill, nu åker vi
+        let djungel = plats == "djungeln"; let flod = plats == "floden"; let hav = plats == "havet"; let is = plats == "isen" || djungel || flod || hav;
+        let saker: &'static [Sak; 3] = if hav { &havet::SAKER } else if flod { &floden::SAKER } else if djungel { &djungeln::SAKER } else if is { &isen::SAKER } else { &SAKER };
+        let l = if hav { havet::LANGD } else if flod { floden::LANGD } else if djungel { djungeln::LANGD } else { [1.95, 2.75, 0.83] };   // paus, vill, nu åker vi
         let paus = 2.9; let vill = paus + l[0] + 0.35; let brum = vill + l[1] + 0.15; let kul = brum + 1.83 + 0.2;
         // 106: mjölken kommer direkt efter fikafrågan (Sanna 23/12: "nalle should take a zip earlier"), muggen är nere igen innan rullgardinen går ner
         let (mut klunk, mut dricker, mut tack) = (kul + 3.1, kul + 3.7, 0.);
@@ -72,10 +73,10 @@ impl Fika {
             let pop = fyll[1] + 0.4;
             let namn = pop + 0.25;
             let liv = namn + k.namn + 0.3;
-            let fakta = liv + match k.liv { Liv::Dricker => 2.3, Liv::Vilar => isen::VILAR + 0.2, Liv::Sitter => djungeln::SITTER + 0.35, Liv::Lyfter => 1.0, Liv::Vass => 0.8, Liv::Kryper => floden::LAGD + 0.3, _ => 0.6 };
+            let fakta = liv + match k.liv { Liv::Dricker => 2.3, Liv::Vilar => isen::VILAR + 0.2, Liv::Sitter => djungeln::SITTER + 0.35, Liv::Lyfter => 1.0, Liv::Vass => 0.8, Liv::Kryper => floden::LAGD + 0.3, Liv::Fiskar => havet::FRAMME, _ => 0.6 };
             let mut slut = fakta + k.fakta + 0.9;
             let ut = [f0, f0 + 0.8];                                    // kritan är borta när saken är ifylld
-            if i == 0 { slut += 0.6; }                                   // nallen njuter av värmen en stund till
+            if i == 0 { slut += if hav { 1.7 } else { 0.6 }; }                                   // nallen njuter av värmen en stund till
             if i == 2 && is { tack = fakta + k.fakta + 1.6; slut = 1e9; }
             else if i == 2 {                                                 // nallen dricker efter djuren; klunk = muggen vid munnen, dricker = Malins 26b
                 klunk = fakta + k.fakta + 1.4; dricker = klunk + 0.6; tack = dricker + 2.67 + 0.9; slut = 1e9;
@@ -89,13 +90,13 @@ impl Fika {
         }
         let upp = [tack + 1.4, tack + 2.7];
         let aker = upp[1] + 0.4; let tut = aker + l[2] + 0.15; let slut = ((tut + 2.1) * 30.).round() / 30.;
-        let grannar = is.then(|| { let [_, _, val, bjorn] = if flod { kresa_stopp::flod::stoppen() } else if djungel { kresa_stopp::djungel::stoppen() } else { kresa_stopp::isen::stoppen() }; [val, bjorn] });
+        let grannar = is.then(|| { let [_, _, val, bjorn] = if hav { kresa_stopp::hav::stoppen() } else if flod { kresa_stopp::flod::stoppen() } else if djungel { kresa_stopp::djungel::stoppen() } else { kresa_stopp::isen::stoppen() }; [val, bjorn] });
         let groda = if flod { Some(floden::krokodilen()) } else { djungel.then(djungeln::grodan) };
         let mut f = Fika { saker, is, groda, grannar, tid, kritan, prov: Prov::new(), paus, vill, brum, kul, ner, klunk, dricker, tack, upp, aker, tut, slut, vag: vec![0.] };
         f.prov.djur = false;
-        if is { if flod { f.prov.bg_fas = kresa_stopp::floden::BG_FAS; } f.prov.land = if flod { kresa_stopp::floden::FLODEN } else if djungel { kresa_stopp::djungeln::DJUNGELN } else { kresa_stopp::salen::ISEN }; }
+        if is { if flod { f.prov.bg_fas = kresa_stopp::floden::BG_FAS; } if hav { f.prov.bg_fas = kresa_stopp::havet::BG_FAS; } f.prov.land = if hav { kresa_stopp::havet::HAVET } else if flod { kresa_stopp::floden::FLODEN } else if djungel { kresa_stopp::djungeln::DJUNGELN } else { kresa_stopp::salen::ISEN }; }
         for i in 1..(slut * 120.) as usize + 2 { let v = f.vag[i - 1] + PX_PER * f.fart(i as f64 / 120.) / 120.; f.vag.push(v); }
-        if is { let (k, n) = (if flod { kresa_stopp::flod::FIKA } else if djungel { kresa_stopp::djungel::FIKA } else { kresa_stopp::isen::FIKA }, [f.slut, *f.vag.last().unwrap()]); assert!((k[0] - n[0]).abs() < 0.002 && (k[1] - n[1]).abs() < 1., "FIKA i ../../stopp/src/{plats}.rs (107: djungel.rs) ska vara {n:?}"); }
+        if is { let (k, n) = (if hav { kresa_stopp::hav::FIKA } else if flod { kresa_stopp::flod::FIKA } else if djungel { kresa_stopp::djungel::FIKA } else { kresa_stopp::isen::FIKA }, [f.slut, *f.vag.last().unwrap()]); assert!((k[0] - n[0]).abs() < 0.002 && (k[1] - n[1]).abs() < 1., "FIKA i ../../stopp/src/{plats}.rs (107: djungel.rs) ska vara {n:?}"); }
         f
     }
     fn fart(&self, t: f64) -> f64 { if t < BROMS[1] { 1. - mjuk((t - BROMS[0]) / (BROMS[1] - BROMS[0])) } else { mjuk((t - self.tut - 0.1) / 1.5) } }
@@ -123,10 +124,11 @@ impl Fika {
             Liv::Sitter => { skev = djungeln::vaj(u); dy = djungeln::dopp(u); }
             Liv::Lera => skev = floden::dallr(u),
             Liv::Vass => skev = floden::vaj(u),
-            Liv::Dricker | Liv::Regnar | Liv::Kryper => {}
+            Liv::Sjogras => skev = havet::vaj(u),
+            Liv::Dricker | Liv::Regnar | Liv::Kryper | Liv::Snacka | Liv::Fiskar => {}
         }
         let (w, h, m) = (k.wh[0], k.wh[1], k.mitt);
-        let fot = match k.liv { Liv::Gungar => 0.955 * h, Liv::Sitter | Liv::Lera | Liv::Vass => h - 10., Liv::Vaxer => h - 14., _ => h / 2. };
+        let fot = match k.liv { Liv::Gungar => 0.955 * h, Liv::Sitter | Liv::Lera | Liv::Vass | Liv::Sjogras => h - 10., Liv::Vaxer => h - 14., _ => h / 2. };
         let tr = format!("translate({:.1} {:.1}) skewX({:.3}) rotate({vrid:.2}) scale({s:.4}) translate({} {})", m[0], m[1] + dy + k.s * (fot - h / 2.), skev, -w / 2., -fot);
         let bild = || ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} width={w} height={h} />));
         let gul = if t > d.pop { gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h]) } else { Svgr::empty() };
@@ -182,7 +184,7 @@ impl Fika {
         </g>)
     }
     fn skriv(&self, m: &str) {
-        let n = (self.slut * 30.).round() as usize; let namn = if std::ptr::eq(self.saker, &floden::SAKER) { "fika-floden" } else if self.groda.is_some() { "fika-djungeln" } else if self.is { "fika-is" } else { "fika" };
+        let n = (self.slut * 30.).round() as usize; let namn = if std::ptr::eq(self.saker, &havet::SAKER) { "fika-havet" } else if std::ptr::eq(self.saker, &floden::SAKER) { "fika-floden" } else if self.groda.is_some() { "fika-djungeln" } else if self.is { "fika-is" } else { "fika" };
         let r: Vec<String> = (0..n).map(|i| { let t = i as f64 / 30.; format!("{t:.4} 960 540 1 {:.3}", 2.5 * (TAU * 1.7 * self.klocka(t)).sin() * self.fart(t)) }).collect();
         std::fs::write(format!("{m}/kamera-{namn}.txt"), r.join("\n")).expect("kamera");
         let mut ut = vec![("paus", self.paus), ("vill", self.vill), ("brum", self.brum), ("kul", self.kul), ("ner0", self.ner[0]), ("ner1", self.ner[1]), ("klunk", self.klunk), ("dricker", self.dricker), ("tack", self.tack), ("upp0", self.upp[0]), ("upp1", self.upp[1]), ("aker", self.aker), ("tut", self.tut), ("slut", self.slut)]
@@ -219,8 +221,8 @@ impl Video for Fika {
             // teckningen sitter på duken: den följer med upp när gardinen rullas upp. Listen i ljust trä är fönsterlistens färg
             let dy = -922. * (1. - g);
             let lagd = if !nere { Svgr::empty() } else {
-                let extra = match k.liv { Liv::Varm => self.varme(t), Liv::Regnar => djungeln::regn(t, self.tid[i].liv, self.tid[i].slut), Liv::Vass => floden::vatten(t, self.tid[i].liv, false), _ => Svgr::empty() };
-                let ovan = match k.liv { Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), Liv::Sitter => djungeln::hoppar(self.groda.as_ref(), t, self.tid[i].liv, k, ctx), Liv::Lera => floden::fotspar(t, self.tid[i].liv), Liv::Vass => floden::vatten(t, self.tid[i].liv, true), Liv::Kryper => floden::kryper(self.groda.as_ref(), t, self.tid[i].liv, ctx), _ => Svgr::empty() };
+                let extra = match k.liv { Liv::Varm => self.varme(t), Liv::Regnar => djungeln::regn(t, self.tid[i].liv, self.tid[i].slut), Liv::Vass => floden::vatten(t, self.tid[i].liv, false), Liv::Fiskar => havet::fiskar(t, self.tid[i].liv, ctx), _ => Svgr::empty() };
+                let ovan = match k.liv { Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), Liv::Sitter => djungeln::hoppar(self.groda.as_ref(), t, self.tid[i].liv, k, ctx), Liv::Lera => floden::fotspar(t, self.tid[i].liv), Liv::Snacka => havet::glans(t, self.tid[i].liv, ctx), Liv::Vass => floden::vatten(t, self.tid[i].liv, true), Liv::Kryper => floden::kryper(self.groda.as_ref(), t, self.tid[i].liv, ctx), _ => Svgr::empty() };
                 fframes::svgr!(<g opacity={kvar}>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
             };
             let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| { let (fx, fy) = (1848. / 1661., 940. / 827.); fframes::svgr!(<image href={im.href()} x={36. - 129. * fx} y={30. - 125. * fy} width={1920. * fx} height={1080. * fy} preserveAspectRatio="none" />) });
