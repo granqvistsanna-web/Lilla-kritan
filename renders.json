@@ -1,5 +1,5 @@
 {
- "at": 1798172672,
+ "at": 1798172678,
  "jobb": [
   {
    "text": "avsnitt/089-baten-guppar/scener/havet",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798172497
+   "koad": 1798172497,
+   "start": 1798172677
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
