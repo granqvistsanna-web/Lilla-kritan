@@ -1,5 +1,5 @@
 {
- "at": 1798181296,
+ "at": 1798181300,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798180136,
    "start": 1798180182,
    "slut": 1798180699,
-   "kod": 0
-  },
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798180385,
-   "start": 1798180386,
-   "slut": 1798180410,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798181061,
-   "start": 1798181287
+   "start": 1798181287,
+   "slut": 1798181299,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
