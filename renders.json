@@ -1,5 +1,5 @@
 {
- "at": 1798160755,
+ "at": 1798160825,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -7,14 +7,6 @@
    "koad": 1798158962,
    "start": 1798159278,
    "slut": 1798160064,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
-   "vad": "render",
-   "koad": 1798159012,
-   "start": 1798159283,
-   "slut": 1798159424,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "kort bit",
    "koad": 1798160446,
-   "start": 1798160672
+   "start": 1798160672,
+   "slut": 1798160824,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
