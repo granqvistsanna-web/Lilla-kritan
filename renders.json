@@ -1,14 +1,6 @@
 {
- "at": 1798182979,
+ "at": 1798182981,
  "jobb": [
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798181714,
-   "start": 1798181714,
-   "slut": 1798181726,
-   "kod": 0
-  },
   {
    "text": "produktion/fframes-bok",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/packa-b/film/packa-b-ny.mp4",
    "vad": "render",
    "koad": 1798182677,
-   "start": 1798182828
+   "start": 1798182828,
+   "slut": 1798182981,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-h-recept-3 --de",
