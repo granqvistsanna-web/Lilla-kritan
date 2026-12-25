@@ -36,7 +36,7 @@ Rysowana bajka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, du�
 3:14 Co jedzą małe dinozaury?
 3:30 Zielone listki, wysoko na drzewie
 3:52 Kto idzie?
-4:12 Chrup, chrup! Pyszne listki
+4:18 Chrup, chrup! Pyszne listki
 4:30 Maluchy ziewają
 4:42 Pa, pa, dinozaurku! Do zobaczenia!
 
