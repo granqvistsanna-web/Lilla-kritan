@@ -1,5 +1,5 @@
 {
- "at": 1798167790,
+ "at": 1798167822,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -167,6 +167,11 @@
    "text": "produktion/da2/dinon-vill-bada",
    "vad": "render",
    "koad": 1798167789
+  },
+  {
+   "text": "qa-film.sh",
+   "vad": "sätter ihop",
+   "koad": 1798167822
   }
  ]
 }
