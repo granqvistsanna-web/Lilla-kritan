@@ -28199,9 +28199,10 @@
   "sec": 89,
   "tags": [],
   "note": "make fruit like red grapes",
-  "fixed": false,
+  "fixed": true,
   "at": 1798205743955,
-  "render": "2026-12-25 07:45 (Dinolands nya prenumerera-kort sist (3:51), resten är som förut)"
+  "render": "2026-12-25 07:45 (Dinolands nya prenumerera-kort sist (3:51), resten är som förut)",
+  "fixedAt": 1798207838386
  },
  "f7ij4o5b3mmy3216lv": {
   "ep": "dinoland-2",
@@ -28209,9 +28210,10 @@
   "sec": 95,
   "tags": [],
   "note": "raise mouth",
-  "fixed": false,
+  "fixed": true,
   "at": 1798207022515,
-  "render": "2026-12-25 14:49 (Putsen 25/12: platsen är Jättarnas stig, skugga i gropen, jätten bakom kullarna. Utan prenumerera-kort)"
+  "render": "2026-12-25 14:49 (Putsen 25/12: platsen är Jättarnas stig, skugga i gropen, jätten bakom kullarna. Utan prenumerera-kort)",
+  "fixedAt": 1798207838386
  },
  "49ueherz09my321o2s": {
   "ep": "dinoland-6-dal",
