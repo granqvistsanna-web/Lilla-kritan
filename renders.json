@@ -1,14 +1,6 @@
 {
- "at": 1798183689,
+ "at": 1798183693,
  "jobb": [
-  {
-   "text": "en.sh",
-   "vad": "render",
-   "koad": 1798182480,
-   "start": 1798182541,
-   "slut": 1798182631,
-   "kod": 0
-  },
   {
    "text": "en.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/resa-mix/spel.sh",
    "vad": "render",
    "koad": 1798183548,
-   "start": 1798183548
+   "start": 1798183548,
+   "slut": 1798183693,
+   "kod": 0
   },
   {
    "text": "oppna.sh",
