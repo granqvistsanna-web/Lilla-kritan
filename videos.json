@@ -24422,5 +24422,13 @@
   "file": "avsnitt/109-vad-gor-algen/shorts/01-gungar-staende.mp4",
   "status": "granska",
   "name": "Short 109-1 stående: Vad gör älgen? Gungar!"
+ },
+ "short-109-3-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-3-staende-1226-0009.mp4",
+  "duration": 33.2,
+  "rendered": "2026-12-26 00:09 (förhandsvisning i helskärm 1080×1920. Laddas upp när 109 är publikt)",
+  "file": "avsnitt/109-vad-gor-algen/shorts/03-god-natt-algen-staende.mp4",
+  "status": "granska",
+  "name": "Short 109-3 stående: God natt, älgen (kvällsshort)"
  }
 }
