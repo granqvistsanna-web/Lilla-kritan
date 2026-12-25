@@ -1,5 +1,5 @@
 {
- "at": 1798162854,
+ "at": 1798162857,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -7,14 +7,6 @@
    "koad": 1798160667,
    "start": 1798160863,
    "slut": 1798161649,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/de/rost.txt",
-   "vad": "render",
-   "koad": 1798160673,
-   "start": 1798161289,
-   "slut": 1798161366,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798162098,
-   "start": 1798162835
+   "start": 1798162835,
+   "slut": 1798162856,
+   "kod": 0
   },
   {
    "text": "prov27.sh",
