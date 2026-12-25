@@ -1,5 +1,5 @@
 {
- "at": 1798164423,
+ "at": 1798164424,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -161,6 +161,11 @@
    "text": "diff.mjs",
    "vad": "render",
    "koad": 1798164416
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1798164423
   }
  ]
 }
