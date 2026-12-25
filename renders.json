@@ -1,5 +1,5 @@
 {
- "at": 1798171384,
+ "at": 1798171420,
  "jobb": [
   {
    "text": "avsnitt/083-taget-gar/scener/spar",
@@ -142,6 +142,11 @@
    "text": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
    "vad": "förhandsvideo",
    "koad": 1798171295
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798171420
   }
  ]
 }
