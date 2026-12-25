@@ -1,5 +1,5 @@
 {
- "at": 1798158701,
+ "at": 1798158768,
  "jobb": [
   {
    "text": "ljud-om.sh",
@@ -7,14 +7,6 @@
    "koad": 1798157118,
    "start": 1798157494,
    "slut": 1798157968,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "render",
-   "koad": 1798157121,
-   "start": 1798157708,
-   "slut": 1798157850,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798158399,
-   "start": 1798158700
+   "start": 1798158700,
+   "slut": 1798158767,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
