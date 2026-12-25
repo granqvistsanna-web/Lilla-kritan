@@ -23794,9 +23794,11 @@
   "duration": 257.9,
   "rendered": "2026-12-25 02:27 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/028-leoparden-bygger-i-sanden/film/avsnitt-028-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "028 Leoparden bygger i sanden (tyska)",
-  "approved": 1798169869075
+  "approved": 1798169869075,
+  "publish": "2027-01-25 09:00",
+  "youtube": "https://youtu.be/6Ci8hYiEUqE"
  },
  "029-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/029-de-1225-0237.mp4",
