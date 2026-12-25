@@ -1,14 +1,6 @@
 {
- "at": 1798200293,
+ "at": 1798200396,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798188635,
-   "start": 1798188635,
-   "slut": 1798188743,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/mix/fordon-mix/spel.sh",
    "vad": "render",
    "koad": 1798200291,
-   "start": 1798200291
+   "start": 1798200291,
+   "slut": 1798200395,
+   "kod": 0
   }
  ]
 }
