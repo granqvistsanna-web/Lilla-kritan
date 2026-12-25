@@ -1,5 +1,5 @@
 {
- "at": 1798160855,
+ "at": 1798160863,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -8,14 +8,6 @@
    "start": 1798159278,
    "slut": 1798160064,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
-   "vad": "render",
-   "koad": 1798159180,
-   "start": 1798159436,
-   "slut": 1798159443,
-   "kod": 1
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken",
@@ -131,7 +123,9 @@
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
    "vad": "render",
    "koad": 1798160562,
-   "start": 1798160833
+   "start": 1798160833,
+   "slut": 1798160862,
+   "kod": 0
   },
   {
    "text": "produktion/da2/",
