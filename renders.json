@@ -1,5 +1,5 @@
 {
- "at": 1798163919,
+ "at": 1798163922,
  "jobb": [
   {
    "text": "produktion/da2/",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798163425
+   "koad": 1798163425,
+   "start": 1798163922
   },
   {
    "text": "okänt jobb",
