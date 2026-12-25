@@ -16388,7 +16388,7 @@
  },
  "066-de": {
   "name": "066 Kaninen och vanten i boken (tyska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-titta-en-bok",
@@ -16756,7 +16756,9 @@
   "duration": 314.2,
   "rendered": "2026-12-25 03:08 (tyska, spår A 24/12, molnet)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-de.mp4",
-  "approved": 1798169874903
+  "approved": 1798169874903,
+  "publish": "2027-02-02 09:00",
+  "youtube": "https://youtu.be/TPkYAYEsR1w"
  },
  "072-de": {
   "name": "072 Kaninen och isen i boken (tyska)",
