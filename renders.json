@@ -1,14 +1,6 @@
 {
- "at": 1798166508,
+ "at": 1798166535,
  "jobb": [
-  {
-   "text": "diff.mjs",
-   "vad": "render",
-   "koad": 1798164416,
-   "start": 1798164807,
-   "slut": 1798164892,
-   "kod": 0
-  },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798165645,
-   "start": 1798166471
+   "start": 1798166471,
+   "slut": 1798166534,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
