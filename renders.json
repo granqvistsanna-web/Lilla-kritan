@@ -1,5 +1,5 @@
 {
- "at": 1798173505,
+ "at": 1798173546,
  "jobb": [
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
@@ -137,6 +137,11 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798173496
+  },
+  {
+   "text": "produktion/fframes-bok/prov/figur/facit.mjs",
+   "vad": "render",
+   "koad": 1798173545
   }
  ]
 }
