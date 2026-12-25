@@ -1,5 +1,5 @@
 {
- "at": 1798188376,
+ "at": 1798188378,
  "jobb": [
   {
    "text": "pussel-prov.py",
@@ -7,14 +7,6 @@
    "koad": 1798186404,
    "start": 1798186404,
    "slut": 1798186770,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/mix-9/bygg-utkast-9.sh",
-   "vad": "render",
-   "koad": 1798186406,
-   "start": 1798186406,
-   "slut": 1798186546,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188361,
-   "start": 1798188376
+   "start": 1798188376,
+   "slut": 1798188377,
+   "kod": 0
   }
  ]
 }
