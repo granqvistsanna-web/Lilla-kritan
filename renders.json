@@ -1,14 +1,6 @@
 {
- "at": 1798159436,
+ "at": 1798159443,
  "jobb": [
-  {
-   "text": "ljud-om.sh",
-   "vad": "render",
-   "koad": 1798157968,
-   "start": 1798158164,
-   "slut": 1798158686,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
    "vad": "render",
    "koad": 1798159180,
-   "start": 1798159436
+   "start": 1798159436,
+   "slut": 1798159443,
+   "kod": 1
   },
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken",
