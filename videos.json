@@ -16388,7 +16388,7 @@
  },
  "066-de": {
   "name": "066 Kaninen och vanten i boken (tyska)",
-  "status": "pagar",
+  "status": "klar",
   "manus": [
    [
     "01-titta-en-bok",
@@ -16755,7 +16755,8 @@
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/066-de-1225-0307.mp4",
   "duration": 314.2,
   "rendered": "2026-12-25 03:08 (tyska, spår A 24/12, molnet)",
-  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-de.mp4"
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/film/avsnitt-066-de.mp4",
+  "approved": 1798169874903
  },
  "072-de": {
   "name": "072 Kaninen och isen i boken (tyska)",
