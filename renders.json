@@ -1,5 +1,5 @@
 {
- "at": 1798166540,
+ "at": 1798166545,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798165702
+   "koad": 1798165702,
+   "start": 1798166544
   },
   {
    "text": "byt.py",
