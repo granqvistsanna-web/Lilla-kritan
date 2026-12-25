@@ -1,5 +1,5 @@
 {
- "at": 1798218730,
+ "at": 1798218733,
  "jobb": [
   {
    "text": "produktion/fframes-bok/prov/figur/uttryck.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/da2/dinorna-gungar",
    "vad": "kort bit",
-   "koad": 1798218687
+   "koad": 1798218687,
+   "start": 1798218732
   },
   {
    "text": "produktion/fframes-bok/prov/figur",
