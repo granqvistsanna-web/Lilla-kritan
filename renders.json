@@ -1,5 +1,5 @@
 {
- "at": 1798168391,
+ "at": 1798168400,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-intro/intro-",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/103-vad-gor-djuren-i-boken/scener/boken",
    "vad": "render",
-   "koad": 1798167829
+   "koad": 1798167829,
+   "start": 1798168400
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken",
