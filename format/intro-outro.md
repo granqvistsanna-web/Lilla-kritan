@@ -69,7 +69,7 @@ Glassbussen
 
 ## Prenumerera (standard i alla videor, från 2026-11-25)
 
-**I bild:** `produktion/youtube/prenumerera/prenumerera.mp4` (6,7 s, engelska `prenumerera-en.mp4`) läggs precis **före outrot**, efter avsnittets kritiris och svart i varje avsnitt och en gång på slutet av varje mix. Inte i Shorts. Sedan 2026-12-22 i sångintro v2:s värld, byggt i fframes (tyska `-de`, polska `-pl`). Kritirisen öppnar sig ur svart, kritan klottrar fram en röd knapp som blir ett klistermärke med djup, ordet poppar, Fia landar på knappen så att den trycks ner och klockan ringer, och kritirisen sluter sig runt Fias ansikte. Bara ordet "Prenumerera", ingen fråga och ingen röst. Se `produktion/youtube/prenumerera/README.md`.
+**I bild:** `produktion/youtube/prenumerera/prenumerera.mp4` (6,7 s, engelska `prenumerera-en.mp4`) läggs precis **före outrot**, efter avsnittets kritiris och svart i varje avsnitt och en gång på slutet av varje mix. Inte i Shorts. Dinoland har ett eget kort (`produktion/da2/outro/`). Sedan 2026-12-22 i sångintro v2:s värld, byggt i fframes (tyska `-de`, polska `-pl`). Kritirisen öppnar sig ur svart, kritan klottrar fram en röd knapp som blir ett klistermärke med djup, ordet poppar, Fia landar på knappen så att den trycks ner och klockan ringer, och kritirisen sluter sig runt Fias ansikte. Bara ordet "Prenumerera", ingen fråga och ingen röst. Se `produktion/youtube/prenumerera/README.md`.
 
 **I beskrivningen:** sista stycket före hashtaggarna i varje YouTube-beskrivning (avsnitt, mixar och Shorts):
 ```

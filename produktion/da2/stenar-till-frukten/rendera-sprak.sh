@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 L=$1; SCEN=produktion/da2/stenar-till-frukten; F='film=hel&lang&kritig'; T=$SCEN/kritig/delar-$L; UT=$SCEN/kritig/dinoland-stenar-till-frukten-$L.mp4; mkdir -p $T
-KORT=produktion/youtube/prenumerera/prenumerera-$L.mp4; [ -f $KORT ]
+KORT=produktion/da2/outro/prenumerera-dinoland-$L.mp4; [ -f $KORT ]
 R() { node produktion/three-rum/render.mjs $SCEN --$L --fraga "$F" "$@"; }
 # kortet börjar vid svenska 223,0 s (0,6 s svart efter kritringen)
 SLUT=$(R --tider | node -e 'const l=JSON.parse(require("fs").readFileSync(0)).en.langd; console.log((Math.floor((l[1]-(l[0]-223))*30)/30).toFixed(4))'); N=$(python3 -c "import math; print(math.ceil($SLUT/40))"); echo "slut $SLUT, $N delar"

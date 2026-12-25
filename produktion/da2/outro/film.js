@@ -1,5 +1,5 @@
 // Dinolands outro: prenumerera-kortet, 6,7 s, lika långt och lika starkt som ../../youtube/prenumerera/prenumerera.mp4, så att det kan bytas rakt av.
-// Kritringen öppnar sig, kritan klottrar knappen i himlen medan rosa dinon tittar på, hon skuttar och puttar på den med nosen, klockan ringer, kritringen sluts runt hennes ansikte.
+// Kritringen öppnar sig, kritan klottrar knappen i himlen medan rosa dinon tittar på, hon skuttar och puttar på den med huvudet, klockan ringer, kritringen sluts runt hennes ansikte.
 // Körs sist i ../dinon-sitter-fast/bas.html:s modul. Hon tittar åt +z (höger i bild), kameran står på −x. Sökvägar räknas från ../stenar-till-frukten/ (basens <base>).
 { const PI = Math.PI, sin = Math.sin, kl = x => Math.min(1, Math.max(0, x)), R = (t, a, b) => mjukk(kl((t - a) / (b - a))), lp = (a, b, k) => a + (b - a) * k;
   const ORD = q.has('en') ? 'Subscribe' : q.has('de') ? 'Abonnieren' : q.has('pl') ? 'Subskrybuj' : 'Prenumerera';
@@ -46,7 +46,7 @@
     const ku = (t - KLOCKA) / 0.4, sv = e > 0.03 ? 20 * Math.exp(-(e - 0.03) * 2.2) * sin((e - 0.03) * 15) : 0;   // klockan hänger i öglan och svänger
     const klo = ku > 0 ? `<g filter="url(#osk)"><image href="../outro/bilder/klocka.png" width="${KL.w}" height="${KL.h}" transform="translate(${KLP[0]} ${KLP[1]}) rotate(${sv.toFixed(2)}) scale(${(KLS * Math.max(0.01, over(ku))).toFixed(4)}) translate(${-KL.w / 2} 0)"/></g>` : '';
     return `<defs><filter id="osk" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#7a2a3a" flood-opacity=".28"/></filter></defs>${kn}${klo}`; }
-  // skuttet är så högt att nosen precis når knappens underkant: mätt i hennes pose på toppen
+  // skuttet är så högt att huvudet precis når knappens underkant: mätt i hennes pose på toppen
   let HOPP = 0; const luften = t => { const u = (t - SATS) / LUFT; return u > 0 && u < 1 ? HOPP * 4 * u * (1 - u) : 0; };
   { dino(PUTT, 0); const v = new THREE.Vector3(); let m = 0, z = 0; kropp.skeleton.update(); for (let i = 0; i < kropp.geometry.attributes.position.count; i++) { kropp.getVertexPosition(i, v); v.applyMatrix4(kropp.matrixWorld); if (v.y > m) { m = v.y; z = v.z; } }
     HOPP = varldFran([0, CY + HH + LIN / 2 + KANT_ / 2]).y - m; window.TIDER = { hopp: HOPP, huvudtopp: tillBild(new THREE.Vector3(0, m, z)), nos: tillBild(nosen()), knapp: [CX - BW / 2, CX + BW / 2] }; }

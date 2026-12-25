@@ -2,7 +2,7 @@
 # Förhandsvisning av hela filmen (960 × 540, 15 bilder/s) med röst och effekter, ljudnivån som avsnitt 2, och prenumerera-kortet sist.
 #   bash produktion/da2/dinorna-gungar/rendera-snabb.sh          LK_FPS=30 före ger 30 bilder/s, UT=<fil> skriver till en annan fil
 set -euo pipefail
-cd "$(dirname "$0")/../../.."; SCEN=produktion/da2/dinorna-gungar; KORT=produktion/youtube/prenumerera/prenumerera.mp4; F=${LK_FPS:-15}; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+cd "$(dirname "$0")/../../.."; SCEN=produktion/da2/dinorna-gungar; KORT=produktion/da2/outro/prenumerera-dinoland.mp4; F=${LK_FPS:-15}; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 L=$(node produktion/three-rum/render.mjs $SCEN --langd --fraga rost | grep -oE '[0-9]+\.?[0-9]*' | head -1); M=$(python3 -c "print(round($L / 2 * $F) / $F)")
 # två halvor samtidigt räknas som ett tungt jobb (en plats)
 bash verktyg/rendera-plats.sh bash -c "node produktion/three-rum/render.mjs $SCEN --snabb --fraga rost --fran 0 --till $M --ut '$T/a.mp4' & node produktion/three-rum/render.mjs $SCEN --snabb --fraga rost --fran $M --till $L --ut '$T/b.mp4' & wait; node produktion/three-rum/render.mjs $SCEN --bara-ljud --fraga rost"

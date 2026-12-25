@@ -3,7 +3,7 @@
 #   bash produktion/da2/dinon-vill-bada/rendera-snabb.sh          LK_FPS=30 före ger 30 bilder/s, LK_UT=/hel/sökväg.mp4 lägger filmen någon annanstans (för kontroll före byte)
 #   I dalen:  LK_KODA=1 LK_FPS=30 LK_FRAGA=dal LK_UT=$PWD/produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4 bash produktion/da2/dinon-vill-bada/rendera-snabb.sh
 set -euo pipefail
-cd "$(dirname "$0")/../../.."; SCEN=produktion/da2/dinon-vill-bada; KORT=produktion/youtube/prenumerera/prenumerera.mp4; F=${LK_FPS:-15}; Q="rost${LK_FRAGA:+&$LK_FRAGA}"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+cd "$(dirname "$0")/../../.."; SCEN=produktion/da2/dinon-vill-bada; KORT=produktion/da2/outro/prenumerera-dinoland.mp4; F=${LK_FPS:-15}; Q="rost${LK_FRAGA:+&$LK_FRAGA}"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 L=$(node produktion/three-rum/render.mjs $SCEN --langd --fraga "$Q" | grep -oE '[0-9]+\.?[0-9]*' | head -1); M=$(python3 -c "print(round($L / 2 * $F) / $F)")
 # två halvor samtidigt räknas som ett tungt jobb (en plats)
 bash verktyg/rendera-plats.sh bash -c "node produktion/three-rum/render.mjs $SCEN --snabb --fraga '$Q' --fran 0 --till $M --ut '$T/a.mp4' & node produktion/three-rum/render.mjs $SCEN --snabb --fraga '$Q' --fran $M --till $L --ut '$T/b.mp4' & wait; node produktion/three-rum/render.mjs $SCEN --bara-ljud --fraga '$Q'"

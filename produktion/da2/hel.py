@@ -14,7 +14,6 @@ import argparse, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROT = Path(os.path.abspath(__file__)).parents[2]
-KORT = ROT / 'produktion/youtube/prenumerera/prenumerera.mp4'
 AVSNITT = {'dinon-sitter-fast': 2, 'dinon-gommer-sig': 3, 'dinorna-gungar': 4, 'dinon-vill-bada': 5, 'god-natt-dinon': 6}; INTRO = 8   # introt är borta vid 6,8 s: bara de första 8 s går genom intro/rendera.mjs
 GOP = 2   # koda-i-sidan.js lägger en nyckelruta var 2:e sekund: bitar klipps in där
 # filmens höjning och tak, kortets höjning och tak (dB, limit), avskrivna ur filmernas rendera-snabb.sh. 'matcha': kortet på samma nivå som filmens sista minut (den är tyst)
@@ -27,6 +26,8 @@ p.add_argument('film', choices=NIVA); p.add_argument('--ut', type=Path, required
 p.add_argument('--i', type=Path); p.add_argument('--snabb', action='store_true'); p.add_argument('--intro', action='store_true'); p.add_argument('--fraga', default='')
 for s in ('en', 'de', 'pl'): p.add_argument('--' + s, dest='sprak', action='store_const', const=s, default='')
 a = p.parse_args()
+KORT = ROT / f'produktion/da2/outro/prenumerera-dinoland{"-" + a.sprak if a.sprak else ""}.mp4'
+if not KORT.exists(): p.error(f'{KORT} saknas: bash produktion/da2/outro/rendera.sh {a.sprak or "sv"}')
 UT = a.ut.resolve(); BILD = UT.with_name(UT.stem + '-bild.mp4')
 if (a.fran is None) != (a.till is None) or (a.i and a.fran is None): p.error('--fran och --till hör ihop, och --i behöver dem')
 if a.intro and (a.snabb or a.sprak or (a.fran is not None and not a.i)): p.error('--intro gäller hela svenska filmer i 1080p')

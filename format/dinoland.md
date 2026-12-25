@@ -63,7 +63,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 - **Rörelsen börjar med musiken.** Bilden rör sig från första tonen (*"looks odd when music start and there is no motion"*).
 - Det gamla introt (titeln i himlen från bild 1 och kameran rakt ner, 4,2 s) finns kvar i avsnitt 1:s scenkod men används inte i nya avsnitt.
 - **Slutet:** vink, kritringen, ca 0,6 s svart, prenumerera-kortet. Kortets ljud är mycket tystare än filmen: höj det 10 dB.
-- **Dinolands eget prenumerera-kort** (förslag 2026-12-25, inte godkänt än): samma 6,7 s på Dinolands äng, där rosa dinon puttar på knappen med nosen. Används inte i avsnitten förrän Sanna sagt ja. Se `produktion/da2/outro/README.md`.
+- **Dinolands eget prenumerera-kort** (godkänt av Sanna 2026-12-25): `produktion/da2/outro/prenumerera-dinoland.mp4` (`-en`, `-de`, `-pl`), samma 6,7 s på Dinolands äng, där rosa dinon puttar på knappen med huvudet. Används i alla Dinoland-filmer i stället för det vanliga kortet; avsnitt 1 på svenska var redan schemalagt och har kvar det gamla. Görs med `bash produktion/da2/outro/rendera.sh [en|de|pl]`, se `produktion/da2/outro/README.md`.
 - **Kritringen siktar mitt emellan huvudenas ytterkanter**, mätt i bild, så att båda dinorna skärs samtidigt och syns så länge som möjligt (2026-12-23). Mitt emellan ögonen räcker inte: då försvann rosa dinon först.
 
 ## Kameran
