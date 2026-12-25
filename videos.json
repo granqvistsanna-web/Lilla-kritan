@@ -23759,8 +23759,9 @@
   "duration": 248.6,
   "rendered": "2026-12-25 02:15 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/061-tvattbjornen-bygger-i-sanden/film/avsnitt-061-pl.mp4",
-  "status": "pagar",
-  "name": "061 Tvättbjörnen bygger i sanden (polska)"
+  "status": "klar",
+  "name": "061 Tvättbjörnen bygger i sanden (polska)",
+  "approved": 1798169821588
  },
  "028-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/028-de-1225-0226.mp4",
