@@ -1,14 +1,6 @@
 {
- "at": 1798220744,
+ "at": 1798220774,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798220089,
-   "start": 1798220089,
-   "slut": 1798220104,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
@@ -101,7 +93,9 @@
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb.mp4",
    "vad": "render",
    "koad": 1798220467,
-   "start": 1798220497
+   "start": 1798220497,
+   "slut": 1798220774,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar",
