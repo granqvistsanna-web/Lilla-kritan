@@ -1,5 +1,5 @@
 {
- "at": 1798203695,
+ "at": 1798203750,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/film/114-forhandsvisning-utan-rost.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798202329,
    "start": 1798202495,
    "slut": 1798202976,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798202373,
-   "start": 1798202569,
-   "slut": 1798202654,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-forhandsvisning-hel.mp4",
    "vad": "render",
    "koad": 1798203393,
-   "start": 1798203588
+   "start": 1798203588,
+   "slut": 1798203750,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
