@@ -18,7 +18,9 @@ const STUBBE: f64 = 608. * STS;
 const HINK: f64 = 190. / 881.;
 /// 0,33: hela stapeln (elefant, kyckling, ballong) ryms i helbilden
 const BALLONG: f64 = 0.33;
-const ANTAL: usize = 12;
+/// prov 0–11 och 12 (hela remsan, bara väggen). Bildruta n + 13·f är prov n på väggfärg f, 0 = det rena papperet
+const ANTAL: usize = 13;
+const VAGGAR: [&str; 3] = ["vagg-teal.png", "vagg-plommon.png", "vagg-gron.png"];
 
 /// en figur i ett läge: ansiktet, posen och fötternas plats
 struct Fig { f: Ansikte, p: Pose, x: f64, y: f64 }
@@ -80,6 +82,24 @@ fn fjader<'a>(x: f64, y: f64, v: f64) -> S<'a> {
         <path d={d} fill="#FBC52E" /><path d="M-46 15 Q-10 4 26 -8" stroke="#E09A1C" stroke-width="3.5" fill="none" /></g>)
 }
 
+/// väggen (vaggen.py) efter sig själv i hela bilden, golvlisten och de mjuka skuggorna på golvet (117:s). Nederkanten 70 px över marken.
+fn vaggen<'a>(c: C<'_, 'a, '_>, fil: &str, [cx, cy, z]: [f64; 3], n: usize) -> S<'a> {
+    const W: f64 = 2664.;
+    const H: f64 = 1888.;
+    let im = c.get_image(fil).expect("väggen");
+    let (w, h) = (im.metadata.width as f64, im.metadata.height as f64);
+    let (i0, i1) = (((cx - 960. / z) / W).floor() as i32, ((cx + 960. / z) / W).floor() as i32);
+    let j1 = ((-70. - (cy - 540. / z)) / H).ceil().max(1.) as i32;
+    let mut l: Vec<S<'a>> = vec![];
+    for i in i0..=i1 { for j in (1..=j1).rev() { l.push(svgr!(<image href={im.href()} x={i as f64 * W} y={-70. - j as f64 * H} width={w} height={h} />)); } }
+    for i in i0..=i1 { l.push(svgr!(<g transform={format!("translate({} 0)", i as f64 * W)}>
+        <path d="M0 -76 C400 -79 900 -73 1332 -76 S2264 -73 2666 -76 V-49 C2264 -46 1764 -52 1332 -49 S400 -52 0 -49Z" fill="#F1E8D8" />
+        <path d="M0 -49 C400 -52 900 -46 1332 -49 S2264 -46 2664 -49" fill="none" stroke="#D9CDB6" stroke-width="4" /></g>)); }
+    let sk: &[(f64, f64)] = match n { 0 | 1 => &[(0., 165.)], 2 => &[(0., 165.), (95., 190.)], 3 | 4 => &[(0., 165.), (45., 190.)], 5 => &[(60., 190.)], 6 | 7 => &[(0., 190.)], 8 | 9 => &[(-200., 190.), (240., 80.), (480., 70.)], 10 | 11 => &[(-60., 190.)], _ => &[] };
+    l.extend(sk.iter().map(|(x, rx)| svgr!(<ellipse cx={*x} cy="-3" rx={*rx} ry={(rx * 0.11).clamp(10., 26.)} fill="#000" opacity="0.09" />)));
+    svgr!(<g>{l}</g>)
+}
+
 struct Prov { e: Rigg, k: Rigg }
 impl Prov {
     /// prov n: kameran [mitten x, mitten y, zoom] och lagren bakifrån och fram
@@ -119,6 +139,7 @@ impl Prov {
                 if n == 8 { l.push(hink(c, 240., z, true)); l.push(strale(a, [238., -124.], 60.)); l.extend(droppar(&[[205., -160.], [270., -165.], [292., -140.]])); }
                 else { l.push(hink(c, 240., z, true)); l.push(strale(a, [420., -440.], 230.)); l.extend(droppar(&[[425., -390.], [470., -420.], [400., -340.], [520., -370.], [455., -330.], [560., -310.], [385., -270.], [590., -240.], [370., -190.]])); }
                 ([130., -480., z], l) }
+            12 => ([0., -900., 0.2], vec![]),   // remsan: nästan fyra väggbilder i bredd
             _ => { let z = 1.05;   // nysningen: det kittlar, och atjo
                 let mut e = if n == 10 { fig(re, "forvanad", "upp", -60., 0.) } else { fig(re, "skrattar", "ner", -60., 0.) };
                 if n == 10 { e.f.titt = [7., 12.]; e.p.luta = -4.; e.p.strack = 0.03; } else { e.f.armar = [-6., -6.]; e.f.luta = 5.; e.f.oron = [8., 8.]; e.p.oron = [0., 0.]; e.f.mun = [14., 14., 0., 464.]; e.p.strack = -0.05; }
@@ -134,10 +155,13 @@ impl Video for Prov {
     const WIDTH: usize = 1920;
     const HEIGHT: usize = 1080;
     const BACKGROUND_COLOR: Color = Color::WHITE;
-    fn duration(&self) -> Duration<'_> { Duration::Frames(ANTAL) }
+    fn duration(&self) -> Duration<'_> { Duration::Frames(ANTAL * (1 + VAGGAR.len())) }
     fn audio(&self) -> AudioMap<'_> { AudioMap::none() }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let ([cx, cy, z], l) = self.prov(ctx, frame.index);
+        let (n, farg) = (frame.index % ANTAL, frame.index / ANTAL);
+        let ([cx, cy, z], l) = self.prov(ctx, n);
+        let mark = if farg == 0 { svgr!(<g filter="url(#krita)"><path d="M-2000 0 C-1200 -5 -600 5 0 0 S1200 -4 2000 3" fill="none" stroke="#D9CDB6" stroke-width="7" stroke-linecap="round" /></g>) }
+            else { vaggen(ctx, VAGGAR[farg - 1], [cx, cy, z], n) };
         let textur = ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />));
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             <defs><filter id="krita" x="-5%" y="-300%" width="110%" height="700%">
@@ -146,7 +170,7 @@ impl Video for Prov {
                 <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" /><feComposite in="d" in2="m" operator="in" /></filter></defs>
             <rect width="1920" height="1080" fill="#FAF8F2" />{textur}
             <g transform={format!("translate(960 540) scale({z}) translate({} {})", -cx, -cy)}>
-                <g filter="url(#krita)"><path d="M-2000 0 C-1200 -5 -600 5 0 0 S1200 -4 2000 3" fill="none" stroke="#D9CDB6" stroke-width="7" stroke-linecap="round" /></g>{l}</g>
+                {mark}{l}</g>
         </svg>)
     }
 }

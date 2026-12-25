@@ -13,6 +13,7 @@ Idé: Sanna 2026-12-25 (*"plan more älgen gör saker videor showing motsatser a
 | 3 · Röst | – (58 repliker), ✅ får spelas in 2026-12-28 (Sanna 2026-12-25: *"Ja, spela in"*), en tagning, ligger i `alla.py` | [`rost.txt`](rost.txt) |
 | 4 · Ljud | genomgånget mot ljudbankens anteckningar, ingen har lyssnat. **Ett ljud saknas: elefantens nysning.** Sanna sa ja till att göra den 2026-12-25, och den görs den 28 december, när krediterna är tillbaka ([`gor-nysning.py`](gor-nysning.py)) | *Ljuden* |
 | Rörelserna (före 5) | ✅ stillbildsproven godkända av Sanna 2026-12-25 | [stillbildsprov.jpg](rorelser/stillbildsprov.jpg), `fframes/` (`bash fframes/prov.sh`) |
+| Väggen (före 5) | tre färger på sex stillbilder, väntar på Sannas val | [vaggfarger.jpg](rorelser/vaggfarger.jpg) |
 | 5 · Animatik | väntar på Malins röst och nysljudet 2026-12-28 (Sanna 2026-12-25: *"Vänta till 28/12"*) | – |
 | 6 · Scenen | – (fframes, som 109 och 112) | – |
 
@@ -23,7 +24,7 @@ Idé: Sanna 2026-12-25 (*"plan more älgen gör saker videor showing motsatser a
 | **Titel** | Vad gör elefanten? (avsnitt 118) |
 | **YouTube-titel (förslag)** | *Vad gör elefanten? Stampar, sprutar, nyser \| Första orden för små barn \| Lilla Kritan* |
 | **Figurer (2)** | **elefanten** ([`elefanten-elsa`](../../karaktarer/elefanten-elsa.md)) bär filmen, **kycklingen** ([`kycklingen-pip`](../../karaktarer/kycklingen-pip.md)) är gäst från ord 3. Elefanten är tre gånger så hög som kycklingen, som i 097 |
-| **Plats (1)** | papperet: benvitt `#FAF8F2`, en tunn ljus kritlinje som mark, några grästuvor |
+| **Plats (1)** | **undantag från receptets rena papper** (Sanna 2026-12-25): en färgad vägg med samma svaga mönster som i 117, krämfärgad golvlist och benvitt golv `#FAF8F2`. Väggen ersätter kritlinjen och grästuvorna och går runt skarvlöst längs hela remsan. **Färgen väntar på Sanna:** A teal `#3E9C97` (förslaget, som 117), B plommon `#8A76B4`, C grön `#7FAE62`, se [vaggfarger.jpg](rorelser/vaggfarger.jpg) |
 | **Orden (9)** | stampar, lyssnar, gömmer sig, lyfter, pekar, sträcker sig, sprutar, nyser, skrattar |
 | **Utbyggnaderna** | hårt, med stora öron, bakom stubben, kycklingen, på ballongen, högt upp, vatten, så att fjädern flyger, tillsammans |
 | **Felgissningar (3)** | *Stampar kycklingen?* (gömmer sig), *Lyssnar elefanten?* (sträcker sig), *Sprutar elefanten?* (nyser). Varje felord har filmen redan lärt ut |
@@ -47,7 +48,7 @@ Kontrollerade mot `rekvisita/` och `assets/rekvisita/` 2026-12-25.
 | Blå hinken | `hink-bla/cut/hink-bla.png`, tom | sprutar | ja |
 | Vattnet i hinken, strålen, dropparna | kod, som i 096:s animatik | sprutar | kod, ny i Rust |
 | **En liten gul fjäder** | finns inte. Ritas i kod i kycklingens gula, ca 40 px i bild, med vit kant | nyser, skrattar | ny, i kod |
-| Marklinjen, grästuvorna | kod, från 109 | – | ja |
+| Väggen, golvlisten | `fframes/vaggen.py` och `fn vaggen` (proven: `bash fframes/vaggprov.sh`) | – | färgen väntar på Sanna |
 
 Från vänster till höger på remsan: tomt papper (stampar, lyssnar), stubben, hinken. Ballongen svävar in från **vänster**, så elefanten går dit och sedan tillbaka förbi stubben till hinken.
 
