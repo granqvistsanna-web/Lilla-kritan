@@ -1,5 +1,5 @@
 {
- "at": 1798167900,
+ "at": 1798167904,
  "jobb": [
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
    "vad": "render",
-   "koad": 1798167437
+   "koad": 1798167437,
+   "start": 1798167904
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
