@@ -1,5 +1,5 @@
 {
- "at": 1798180505,
+ "at": 1798180526,
  "jobb": [
   {
    "text": "blink.sh",
@@ -7,14 +7,6 @@
    "koad": 1798179377,
    "start": 1798179603,
    "slut": 1798179908,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798179579,
-   "start": 1798179655,
-   "slut": 1798179796,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "en.sh",
    "vad": "render",
    "koad": 1798180444,
-   "start": 1798180505
+   "start": 1798180505,
+   "slut": 1798180525,
+   "kod": 0
   },
   {
    "text": "produktion/da2/outro/rendera.sh",
