@@ -21245,8 +21245,9 @@
   "duration": 210.4,
   "rendered": "2026-12-24 06:37 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/023-bjornen-tvattar-handerna/film/avsnitt-023-pl.mp4",
-  "status": "pagar",
-  "name": "023 Björnen tvättar händerna (polska)"
+  "status": "klar",
+  "name": "023 Björnen tvättar händerna (polska)",
+  "approved": 1798170331398
  },
  "022-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/022-pl-1224-0642.mp4",
