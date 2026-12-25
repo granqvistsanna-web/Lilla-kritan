@@ -1,5 +1,5 @@
 {
- "at": 1798212033,
+ "at": 1798212040,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -7,14 +7,6 @@
    "koad": 1798207331,
    "start": 1798207482,
    "slut": 1798210756,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast",
-   "vad": "kort bit",
-   "koad": 1798210385,
-   "start": 1798210460,
-   "slut": 1798210474,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "riggtest.py",
    "vad": "render",
    "koad": 1798211943,
-   "start": 1798211988
+   "start": 1798211988,
+   "slut": 1798212039,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
