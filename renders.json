@@ -1,14 +1,6 @@
 {
- "at": 1798180961,
+ "at": 1798181024,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798179981,
-   "start": 1798180042,
-   "slut": 1798180104,
-   "kod": 0
-  },
   {
    "text": "en.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798180823,
-   "start": 1798180959
+   "start": 1798180959,
+   "slut": 1798181024,
+   "kod": 0
   },
   {
    "text": "en.sh",
