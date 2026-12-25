@@ -1,5 +1,5 @@
 {
- "at": 1798188228,
+ "at": 1798188244,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -8,14 +8,6 @@
    "start": 1798183760,
    "slut": 1798184085,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/fordon/helikopter",
-   "vad": "render",
-   "koad": 1798183751,
-   "start": 1798183933,
-   "slut": 1798183966,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/shorts/gissa/fordon/helikopter",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798188226,
-   "start": 1798188226
+   "start": 1798188226,
+   "slut": 1798188244,
+   "kod": 0
   }
  ]
 }
