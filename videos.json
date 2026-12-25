@@ -22749,7 +22749,7 @@
   "duration": 210.1,
   "rendered": "2026-12-24 17:07 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "090 Der Leopard macht den Stall sauber (tyska)",
   "manus": [
    [
@@ -22909,7 +22909,9 @@
    ]
   ],
   "manusAt": "2026-12-24 17:07",
-  "approved": 1798155734243
+  "approved": 1798155734243,
+  "publish": "2027-02-04 09:00",
+  "youtube": "https://youtu.be/1HUkqpFT1L0"
  },
  "dinoland-dal-kullar": {
   "stills": [
