@@ -18458,11 +18458,11 @@
   "youtube": "https://youtu.be/PIEgwEQQ1eo"
  },
  "100": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/100-1221-0250.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/100-1225-1454.mp4",
   "duration": 120.3,
-  "rendered": "2026-12-21 02:50 (Slutrenderad i molnet, full kvalitet 1080p, samma version som den godkända förhandsvisningen 17/12. QA ren, −14,7 LUFS)",
-  "file": "avsnitt/100-kulan-rullar-i-boken/film/avsnitt-100.mp4",
-  "status": "arkiv",
+  "rendered": "2026-12-25 14:54 (ny version: slät benvit bakgrund, tunnare vita kanter, målat trä; förhandsvisning, scenen i låg upplösning)",
+  "file": "avsnitt/100-kulan-rullar-i-boken/film/avsnitt-100-neutral.mp4",
+  "status": "granska",
   "name": "100 Kulan rullar",
   "approved": null,
   "final": true
