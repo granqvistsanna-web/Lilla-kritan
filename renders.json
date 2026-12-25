@@ -1,5 +1,5 @@
 {
- "at": 1798167434,
+ "at": 1798167435,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/god-natt-dinon",
    "vad": "kort bit",
-   "koad": 1798166457
+   "koad": 1798166457,
+   "start": 1798167434
   },
   {
    "text": "produktion/fframes-bok/prov/figur/facit.mjs",
@@ -161,6 +162,11 @@
    "text": "remsor.py",
    "vad": "render",
    "koad": 1798167060
+  },
+  {
+   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/kolla-rutor.py",
+   "vad": "render",
+   "koad": 1798167434
   }
  ]
 }
