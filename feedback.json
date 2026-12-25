@@ -28177,9 +28177,10 @@
   "sec": 13,
   "tags": [],
   "note": "polish toothpaste shape",
-  "fixed": false,
+  "fixed": true,
   "at": 1798204219934,
-  "render": "2026-12-25 14:05"
+  "render": "2026-12-25 14:05",
+  "fixedAt": 1798207465631
  },
  "kmo6h7vkeimy30fn09": {
   "ep": "116",
