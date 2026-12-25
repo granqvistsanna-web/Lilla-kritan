@@ -1,5 +1,5 @@
 {
- "at": 1798210037,
+ "at": 1798210075,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -126,6 +126,11 @@
    "start": 1798210008,
    "slut": 1798210037,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada",
+   "vad": "kort bit",
+   "koad": 1798210074
   }
  ]
 }
