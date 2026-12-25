@@ -1,14 +1,6 @@
 {
- "at": 1798222792,
+ "at": 1798222810,
  "jobb": [
-  {
-   "text": "produktion/da2/dinorna-gungar",
-   "vad": "kort bit",
-   "koad": 1798220383,
-   "start": 1798220384,
-   "slut": 1798220454,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-gul.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798222790,
-   "start": 1798222790
+   "start": 1798222790,
+   "slut": 1798222809,
+   "kod": 0
   }
  ]
 }
