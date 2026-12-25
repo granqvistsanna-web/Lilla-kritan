@@ -23,16 +23,16 @@ En liten berättelse för små barn om vatten, att försöka igen och att hjälp
 
 0:00 Vad varmt det är idag!
 0:15 Dammen är torr
-0:39 En vattendroppe på bladet
-0:56 Kritan ritar ett litet moln
-1:16 Moln nummer två
-1:37 Moln nummer tre, ett jättemoln!
-1:57 Nu är dammen full!
-2:20 Hej, lilla dinon!
-2:34 Det blev för djupt
-2:50 Vad tänker rosa dinon på?
-3:07 Plask, plask!
-3:24 Färdigbadat för idag
+0:41 En vattendroppe på bladet
+0:59 Kritan ritar ett litet moln
+1:20 Moln nummer två
+1:40 Moln nummer tre, ett jättemoln!
+2:01 Nu är dammen full!
+2:23 Hej, lilla dinon!
+2:38 Det blev för djupt
+2:53 Vad tänker rosa dinon på?
+3:12 Plask, plask!
+3:30 Färdigbadat för idag
 
 Dinoland är en ny serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 
@@ -53,9 +53,9 @@ Kollat 2026-12-25 mot filmens ljudplan (`window.LJUD` med `&dal`) och `assets/lj
 
 | Ljud i filmen | Var | Kredit (CC BY 4.0) |
 |---|---|---|
-| `blubb-1`, `blubb-2` | 2:08, 2:59, 3:15 | Underwater Blub by Department64 |
-| `puff-1` till `-3` | 0:33, 1:08, 1:29, 1:55 | Cotton Thud by rainial.co |
+| `blubb-1`, `blubb-2` | 2:11, 3:04, 3:20 | Underwater Blub by Department64 |
+| `puff-1` till `-3` | 0:33, 1:11, 1:32, 1:58 | Cotton Thud by rainial.co |
 | `sten-mark-1` (byggd av `klonk`) | 0:23, 0:24 | Soft hit wooden block by jorickhoofd |
 
-- `dinon-pust` (0:51) och `slang-spruta` (2:09, 3:16) saknar rad i ljudens README, och flera äldre ljud (`duns`, `fagelkvitter`, `plask`, `pop`, `regn`, `swoosh`) har ingen källa angiven där. Inget av dem är märkt CC BY, men ursprunget är inte bekräftat.
-- `tindra-1` och `tindra-2` (0:45, 1:00, 1:20) är märkta "platshållare, använd inte" i samma README. De är kvar, eftersom ljudet inte får ändras i den här omgången.
+- `dinon-pust` (0:54) och `slang-spruta` (2:12, 3:21) saknar rad i ljudens README, och flera äldre ljud (`duns`, `fagelkvitter`, `plask`, `pop`, `regn`, `swoosh`) har ingen källa angiven där. Inget av dem är märkt CC BY, men ursprunget är inte bekräftat.
+- `tindra-1` och `tindra-2` (0:39, 0:41, 0:49, 1:03, 1:23) är märkta "platshållare, använd inte" i samma README. De är kvar, eftersom ljudet inte får ändras i den här omgången.

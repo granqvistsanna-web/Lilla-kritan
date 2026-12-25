@@ -12,8 +12,8 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen, tankebubblan och plasket ur ElevenLabs, friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
-| `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter granskningen (25/12): 960 × 540, 30 bilder/s, 3:50. Inte sett av Sanna än |
-| `dinon-vill-bada-dalen-forra.mp4` | versionen före granskningen, sparas tills den nya är sedd |
+| `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter Sannas feedback (25/12): 960 × 540, 30 bilder/s, 3:50. Versionen före ligger i `dinon-vill-bada-dalen-forra.mp4` |
+| `dinon-vill-bada-dalen-forra.mp4` | versionen före vattenrundan 25/12 på kvällen (renderad 15:54), sparas tills den nya är sedd |
 | `youtube.md`, `thumbnail/` | utkast till YouTube-text och miniatyr |
 | `stills/omgang-4/` | tolv stillbilder ur dalen i 1920 × 1080 |
 | `bilder/dal.py`, `back-torr.webp`, `back-full.webp`, `sten-flat.webp`, `ormbunke.webp` | bilderna till `&dal`: bäcken torr och med vatten, trollsländans flata sten och trädormbunken (`original/ormbunke.jpg` ur Flow, prompten i `bilder/flow-prompter.md`) |
@@ -33,8 +33,10 @@ bash produktion/da2/dinon-vill-bada/rendera-snabb.sh
 - **Dammen:** formen i `DP`, djupet i `djup(k)`, markens höjd överallt i `BOT(z, x)`. Fötter, skuggor och lutning räknas ur `BOT`.
 - **Vattnet:** nivåerna i `YN` (pölen, magen, full), tiderna i `REGN` (sätts av `regna`). Ringarna runt kropparna räknas ur kroppen, stänkens ringar ligger i `SLAG`.
 - **Regnet:** `regna(moln, start, slut, plats, bredd, droppar)`. Molnet krymper medan vattnet stiger (`molnK`).
-- **Plask:** `plask: [[tid, x, z, storlek, 1 = bakom dinorna]]` i scenen. Över 0,14 får det kronan ur `bilder/plask-krona.png`.
-- **Fontänen:** `font: [[start, slut, 1 = i en båge, 0 = rakt upp]]`.
+- **Plask:** `plask: [[tid, x, z, storlek, 1 = bakom dinorna, bredd (1 om inget anges)]]` i scenen. Över 0,14 får det kronan ur `bilder/plask-krona.png`.
+- **Fontänen:** `font: [[start, slut, x, z, höjd över munnen]]`, där x och z är punkten i ytan där strålen slår ner.
+- **Svallet:** `svallet` ritar vågorna efter den som simmar eller vadar, ur banan i `r`/`l`. Inget att ställa in per scen.
+- **Vattnet som rinner av:** `vat: [[start, slut, 'r' | 'l', sekunder mellan dropparna]]`.
 - **Rosa dinons gång:** `gaRosa`. Foten planteras i marken och benet räknas efter den, så att inget glider. `PER_R` är takten.
 - **Platsen:** `FONDER` (växtgrupperna), `RUGGAR` (krittuvornas ruggar längs strandkanten), trollsländans sten i `STENP`.
 - **Lilla dinons gång:** `torr: 1` i scenen ger avsnitt 3:s gång med viktöverföring (`gaFot`), annars gäller `gaVatten`.
@@ -118,7 +120,7 @@ Målet var att varje bild ska se ut att höra hemma i samma film som Dinoland 1:
 
 ## Omgång 4: dalen (24/12)
 
-Med `&dal` i adressen står avsnittet i **Dammen** i den långa dalen (`../platser/dal.js`, [README-dalen.md](../platser/README-dalen.md)). Utan `&dal` är filmen som förut. All ny kod i `film.js` ligger bakom `D5 = window.DALEN`. Repliker, tider, ljud och handling är oförändrade, och `dal.js` är inte rörd.
+Med `&dal` i adressen står avsnittet i **Dammen** i den långa dalen (`../platser/dal.js`, [README-dalen.md](../platser/README-dalen.md)). Utan `&dal` är filmen som förut, utom vattnet från kvällen 25/12 (se sist). Dalens kod i `film.js` ligger bakom `D5 = window.DALEN`. Repliker, tider, ljud och handling är oförändrade, och `dal.js` är inte rörd.
 
 Stillbilder: `st/dal-fore-efter-1.jpg` till `-3.jpg` (vänster i dag, höger med dalen, scen.kamera och tid) och `st/dal-bredvid-dinoland-1.jpg` (Dinoland 1 uppe till vänster).
 
@@ -177,7 +179,7 @@ bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da
 
 ### Hela filmen, första versionen (natten till 25/12, inte sett av Sanna än)
 
-Den här versionen ligger kvar som `dinon-vill-bada-dalen-forra.mp4`. Kontrollerna i det här stycket gäller den.
+Den här versionen finns inte kvar som film. Kontrollerna i det här stycket gäller den.
 
 Rättat efter stillbilder i 1920 × 1080:
 
@@ -307,3 +309,39 @@ Då måste dalens egna delar göras om (inget av det är gjort):
 - **Bilden:** en stillbild per kamera bredvid samma bild före omgången och bredvid Dinoland 1, hela filmen glest, och 6 bilder/s på hoppet i den torra dammen (0:14), upp på land och moln 3 (1:45), plasket (1:59), lilla dinons gång (2:19) och skakningen (3:24, 3 bilder/s).
 - **Inte kontrollerat:** ingen har lyssnat på *Moln nummer tre* (1:42). Whisper är inte kört om, eftersom rösten är oförändrad. Växtbilderna är 1 376 px breda, till slutrenderingen i 1080p kan de hämtas i 2K ur Flow.
 - **Förra versionen** (kl. 02:34) ligger kvar som `dinon-vill-bada-snabb-forra.mp4` tills den nya är godkänd.
+
+### Sannas feedback på filmen (25/12, senaste rundan)
+Tiderna i hennes kolumn gäller filmen före. **Trollsländan är borta ur filmen**, så allt om den längre upp gäller äldre versioner (den flata stenen vid vattnet är kvar).
+
+| Hon skrev | Ändrat |
+|---|---|
+| 0:23 "edge of road blink a bit" | ängens skuggyta skrev djup och täckte sanden i vissa bildrutor: `depthWrite = false` på den. Strandmasken har inga mipnivåer |
+| 0:42 "rosa ser något glimra på bladet" | hon hör ett pling, tittar upp, klipp till droppen som glimrar, hon går dit |
+| 1:26 "remove counting stickers" | siffrorna syns bara när molnet ritas, inte i regnbilderna |
+| 1:52 "improve splashes" | plasket är i tre lager, skum och kronor bara där det finns vatten |
+| 2:23 "improve water animation" | ny vattenshader |
+| 2:57 "better transition" | rosa dinon simmar en halvcirkel ut från stranden |
+| 3:23 "improve transition to them going up from bath" | ny scen 33: rosa dinon simmar in med lilla dinon på ryggen, lilla dinon hoppar av och båda går upp |
+| 3:26 "remove trollsländan" | borta överallt, med repliken `c11` |
+
+- `c13-blot` är ersatt av `c13-haha` (bara "Haha!", klippt ur den gamla tagningen): ElevenLabs-krediterna var slut.
+- `BANDZ` och `vaggen` räknar på scennummer: en ny eller borttagen scen flyttar dem.
+
+### Vattnet igen (25/12, kvällen)
+
+Sanna, 3:22: *"improve water animation"*. Vid 3:22 är det **fontänen** som syns. Dinorna går upp först 3:24–3:30. Båda är omgjorda. Röst, ljud och tider är orörda.
+
+| Tid | Fel | Nu |
+|---|---|---|
+| 3:21,5–3:24 (och 2:13–2:15) | tre raka rör som började bredvid munnen, droppar genom Rosas öga, ingenting hände i ytan | en stråle ur den ritade munnen (`munV3`) i en båge, i samma krita som plasken (`VMON`). Den delar sig på väg ner och slår ner i dammen med krona, skum och ringar. Den släpper från munnen när hon stänger den |
+| 3:21,5 | Rosa tittade mot kameran, så strålen gick över ansiktet | hon vänder nosen framåt medan hon sprutar, och Lilla följer strålen med blicken |
+| 3:24–3:27, 2:58–3:00, 2:50 | ringarna följde med den som simmade som en tallrik | ringarna tonar ut när kroppen rör sig, och ett svall stannar kvar i vattnet efter den (`svallet`, `uFart`) |
+| 3:28,6 | landningsplasket var större än Lilla och gick upp på gräset | 60 % så brett och lägre |
+| alla plask | skummet var halvgenomskinliga fläckar ovanpå bilden, även på gräset | skummet ligger i ytan (i vattenshadern), klipps vid stranden och löses upp |
+| 3:27–3:30 | inget vatten rann av dem | droppar från undersidan och hakan (`rinner`) |
+
+- Alla vågor räknas ur banan och tiden, aldrig ur bilden före, så filmen kan renderas i bitar.
+- Rosas droppar pausar när Lilla står framför henne: de ritas ovanpå 3D-bilden och skulle annars synas på Lilla.
+- Småplasken i simturen (3:25) ligger framför Rosa i stället för på ryggen. Det lilla plasket efter landningen är borta i bild.
+- Vattnet är detsamma med och utan `&dal`, så den gamla varianten utan dalen får också det nya vattnet om den renderas om.
+- **Kontroll:** ljudet är bit för bit detsamma som i förra versionen (avkodat och jämfört), 3:50. `qa-film.sh` utan anmärkning. Tätt granskat i stillbilder (6 per sekund) 2:12–2:17 och 3:20–3:31, glesare 1:05–3:20.
