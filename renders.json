@@ -1,5 +1,5 @@
 {
- "at": 1798262131,
+ "at": 1798262133,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-en/boken --en",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor-ny.py",
    "vad": "render",
-   "koad": 1798262102
+   "koad": 1798262102,
+   "start": 1798262132
   }
  ]
 }
