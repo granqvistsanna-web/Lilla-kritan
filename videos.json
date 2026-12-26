@@ -24845,5 +24845,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/01-skalen-ar-tom-staende-de.mp4",
   "status": "pagar",
   "name": "Short 077-1 stående: Oh! Der Napf ist leer 🥛 (tyska)"
+ },
+ "JP-short-077-2-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-de-1226-0730.mp4",
+  "duration": 38.9,
+  "rendered": "2026-12-26 07:30 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/02-kon-vill-ata-forst-staende-de.mp4",
+  "status": "pagar",
+  "name": "Short 077-2 stående: Die Kuh will erst mal fressen! 🐄 (tyska)"
  }
 }
