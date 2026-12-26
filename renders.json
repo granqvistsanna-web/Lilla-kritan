@@ -1,14 +1,6 @@
 {
- "at": 1798247574,
+ "at": 1798247669,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798245438,
-   "start": 1798245889,
-   "slut": 1798245985,
-   "kod": 0
-  },
   {
    "text": "rendera-mada.sh",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798247150,
-   "start": 1798247150
+   "start": 1798247150,
+   "slut": 1798247669,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
