@@ -23048,9 +23048,11 @@
   "duration": 256.5,
   "rendered": "2026-12-24 17:50 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/052-zebran-klar-pa-sig/film/avsnitt-052-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "052 Zebran klär på sig (polska)",
-  "approved": 1798138526261
+  "approved": 1798138526261,
+  "publish": "2027-02-02 17:00",
+  "youtube": "https://youtu.be/GfNv1zQjMZI"
  },
  "060-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/060-pl-1224-1801.mp4",
