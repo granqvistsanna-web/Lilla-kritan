@@ -33,7 +33,8 @@ vantar() {  # antal som väntar på en renderplats
   local h; h=" $(cat /tmp/lk-render-plats-*/pid 2>/dev/null | tr '\n' ' ')"
   ps -axo pid=,ppid=,command= | awk -v h="$h" '$3 ~ /bash$/ && $4 ~ /rendera-plats\.sh$/ && !index(h," "$1" ") && !index(h," "$2" "){n++}END{print n+0}'; }
 ledig_plats() { local k; for k in 1 2; do kill -0 "$(cat /tmp/lk-render-plats-$k/pid 2>/dev/null)" 2>/dev/null || return 0; done; return 1; }
-far_borja() { ledig_plats && [ "$(vantar)" = 0 ] && [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 40 ]; }
+natt() { local h=$((10#$(date +%H))); [ $h -ge 22 ] || [ $h -lt 7 ]; }   # arbetare 2 bara kl. 22–07: på dagen behöver Sannas andra sessioner platserna (MANAGER 2026-12-26)
+far_borja() { natt && ledig_plats && [ "$(vantar)" = 0 ] && [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 40 ]; }
 stopp() { grep -c 'STOPPAD av vakten' "$1.logg" 2>/dev/null; }
 boka() { B="$1.tagen/${2/ /-}"; mkdir -p "$1.tagen"; mkdir "$B" 2>/dev/null || { kill -0 "$(cat "$B/pid" 2>/dev/null)" 2>/dev/null && return 1; }; echo $$ > "$B/pid"; }
 ARB=${ARB:-1}; s0=$(stopp "$1"); trap '[ -z "$B" ] || [ "$(cat "$B/pid" 2>/dev/null)" != $$ ] || rm -rf "$B"' EXIT

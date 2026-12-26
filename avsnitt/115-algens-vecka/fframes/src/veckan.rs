@@ -71,7 +71,12 @@ pub const KNOPP: [f64; 2] = [300., 575.];                // knoppen, världens p
 pub const PENSEL_GOLV: [f64; 3] = [-3., 838., -180.];   // penselns spets när den ligger
 pub const PANNKAKA: [f64; 3] = [146., 520., 0.];          // den rullade pannkakan på tallriken
 pub const HJARTA: [f64; 2] = [360., 470.];               // hjärtats mitt, från älgen
-pub const LADX: f64 = -10.; pub const SANDY: f64 = 736.; // sandlådan som i 109
+pub const HINK: [f64; 2] = [575., 846.];                 // målarhinkens botten, från älgen: på golvet bakom hennes väg, till höger om papperet
+pub const LADX: f64 = -10.;
+/// Sandlådan ligger på golvet (Sanna 2026-12-26: "place sandbox better on floor, now it looks up on wall"): bilden är tecknad snett uppifrån och
+/// låg förut med hela sanden över golvets kant mot väggen. Nu är den hoptryckt på höjden (LADHOJD, bildens höjd i världen per bildpunkt; bredden
+/// är 1640/1858) med sandens bakre kant vid golvets kant, och de som gräver står i samma djup som golvet utanför. LADTOPP = bildens överkant
+pub const SANDY: f64 = 885.; pub const LADTOPP: f64 = 692.; pub const LADHOJD: f64 = 0.5;
 pub const TS: f64 = 0.74; pub const KANT: f64 = MARK - (660. - 240.) * TS;   // badkaret: skalan och kantens höjd
 const IKAR: f64 = MARK - 62.;                            // älgens klövar i karet
 
@@ -382,6 +387,9 @@ pub const RZ: f64 = 0.6; pub const RCY: f64 = -1500.; pub const RBREDD: f64 = 18
 pub const RTOPP: f64 = RCY + (46. - 540.) / RZ; pub const RGOLV: f64 = RCY + (880. - 540.) / RZ; const RMARK: f64 = RGOLV + 150.;
 /// dagens mitt i världen (0 = måndag)
 pub fn kol(i: f64) -> f64 { V.kudde + (i - 3.) * KOL }
+/// där älgen står i dagen: i måndagen och söndagen INAT av en dag innanför mitten, annars når armarna utanför bilden när hon pekar och vinkar
+const INAT: f64 = 0.22;
+fn star_i(c: f64) -> f64 { kol(c + INAT * (kl(0., 1., 1. - c) - kl(0., 1., c - 5.))) }
 /// SANG_IN = sångens början i raden · SLAG = ett slag (orden ligger på vartannat, från 1,45)
 pub const SANG_IN: f64 = 0.2;
 const SLAG: f64 = 0.725;
@@ -401,9 +409,9 @@ fn remsan(t: f64) -> Option<Lage> {
     let (u, s57) = (t - T("56s") - SANG_IN, t - T("57"));
     if u < FORST[0] || (u - UT[1]).abs() < 0.03 { return None; }   // utanför bild
     let ga = |[a, b]: [f64; 2], k0: f64, k1: f64, mjuk_in: f64, mjuk_ut: f64| { let (x, n, _, fp) = gang(u - a, -kol(k0), -kol(k1), b - a, mjuk_in, mjuk_ut, STEG, 1.); Lage { steg: Some(n), y: RMARK, ..lag(-x, fp) } };
-    if u < FORST[1] { return Some(ga(FORST, -1.5, 0., 0., 0.5)); }
-    if (UT[0]..UT[1]).contains(&u) { let mut l = ga(UT, 6., 7.5, 0.5, 0.); l.fp.0 = byt(l.fp.0, "somnig", 0.8); l.fp = gasp_fp(l.fp, gasp(u, 20.2, 21.4)); return Some(l); }
-    if (IN[0]..IN[1]).contains(&u) { return Some(ga(IN, -1.5, 0., 0., 0.5)); }
+    if u < FORST[1] { return Some(ga(FORST, -1.5, INAT, 0., 0.5)); }
+    if (UT[0]..UT[1]).contains(&u) { let mut l = ga(UT, 6. - INAT, 7.5, 0.5, 0.); l.fp.0 = byt(l.fp.0, "somnig", 0.8); l.fp = gasp_fp(l.fp, gasp(u, 20.2, 21.4)); return Some(l); }
+    if (IN[0]..IN[1]).contains(&u) { return Some(ga(IN, -1.5, INAT, 0., 0.5)); }
     // dagen hon står i, och hoppet dit: (dag, i luften 0–1, åt höger)
     let (c, luft, flytt) = match LAND.iter().rposition(|l| u >= l.0 - LUFT) {
         Some(k) if !(k == 6 && u >= IN[0]) => { let (a, till) = LAND[k]; let fran = if k % 7 == 0 { till } else { LAND[k - 1].1 }; let q = kl(0., 1., (u - a + LUFT) / LUFT); (mix(fran, till, q), 4. * q * (1. - q), if k % 7 == 0 { 0. } else { 1. }) }
@@ -440,7 +448,7 @@ fn remsan(t: f64) -> Option<Lage> {
     let mut fp = gasp_fp((blinka(f, t), p), gasp(u, 20.2, 21.4));
     // hej då: står stilla i söndagen och vinkar på repliken, med hela veckan kvar i bild
     if s57 > 0. { let v = in_ut(s57 - 1.1, 2.9, 0.4); fp = bl(fp, blinka_fp(st("glad", "neutral", 0., [0., 0.]), t), e(s57, 0.2, 0.8)); if v > 0. { fp = vinka(fp, s57 - 1.1, v); } }
-    Some(Lage { y: RMARK, ..lag(kol(c), fp) })
+    Some(Lage { y: RMARK, ..lag(star_i(c), fp) })
 }
 /// remsan för ritningen: per dag [nedrullad 0–1, lyser 0–1 (dagen sjungs), namnet skrivet 0–1]
 pub fn remsa(t: f64) -> Option<[[f64; 3]; 7]> {
@@ -498,8 +506,9 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     // tisdag
     n("09", 0.5, 2.0, Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("10", 0., 0., Vid(v.mala + 60.), 545., 1.3); n("11", 0., 0., Vid(v.mala + HJARTA[0] + 140.), HJARTA[1] + 6., 3.2); n("11", 3.5, 0., Vid(v.mala + 220.), fot(0.85, 940.), 0.85); n("11s", 0., 0., Vid(v.mala + 60.), 560., 1.55); n("12", 0., 0., Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("12", 2.0, 1.8, Folj(0.), g1, 1.);
     // onsdag
-    n("14", 0.5, 2.6, Vid(v.sand - 430.), fot(0.8, 960.), 0.8); n("14", 5.5, 0., Vid(v.sand + 230.), SANDY - 370., 1.9); n("15", 0., 0., Vid(v.sand - 250.), fot(0.8, 960.), 0.8); n("16", 0., 0., Vid(v.sand - 190.), SANDY - 230., 1.15); n("17", 0., 0., Vid(v.sand - 120.), fot(0.95, 990.), 0.95); n("18", 0., 0., Vid(v.sand - 250.), fot(0.8, 960.), 0.8);
-    n("19", 0., 0., Vid(v.sand - 490.), SANDY - 60., 2.6); n("19", 2.5, 0., Vid(v.sand - 120.), fot(0.95, 990.), 0.95); n("20", 0., 0., Vid(v.sand + 230.), SANDY - 370., 1.9); n("20", 1.6, 0., Vid(v.sand + 580.), fot(0.8, 960.), 0.8); n("21", 0., 1.8, Folj(0.), g1, 1.);
+    let (sh, sn) = (fot(0.8, 930.), fot(0.95, 925.));   // sandlådans helbild och halvbild: lådans framkant (1013) ryms under klövarna
+    n("14", 0.5, 2.6, Vid(v.sand - 430.), sh, 0.8); n("14", 5.5, 0., Vid(v.sand + 230.), SANDY - 370., 1.9); n("15", 0., 0., Vid(v.sand - 250.), sh, 0.8); n("16", 0., 0., Vid(v.sand - 190.), SANDY - 250., 1.15); n("17", 0., 0., Vid(v.sand - 120.), sn, 0.95); n("18", 0., 0., Vid(v.sand - 250.), sh, 0.8);
+    n("19", 0., 0., Vid(v.sand - 490.), SANDY - 60., 2.6); n("19", 2.5, 0., Vid(v.sand - 120.), sn, 0.95); n("20", 0., 0., Vid(v.sand + 230.), SANDY - 370., 1.9); n("20", 1.6, 0., Vid(v.sand + 580.), sh, 0.8); n("21", 0., 1.8, Folj(0.), g1, 1.);
     // torsdag
     n("23", 0.5, 2.0, Folj(180.), fot(0.95, 940.), 0.95); n("24", 0., 0., Vid(v.pall + 120.), 560., 1.4); n("25", 0., 0., Vid(v.pall + 135.), 575., 1.85); n("25", 4.0, 0., Vid(v.pall + 200.), fot(0.85, 940.), 0.85); n("25s", 0., 0., Vid(v.pall + 90.), 580., 1.35); n("26", 0., 1.6, Folj(0.), g1, 1.);
     // fredag

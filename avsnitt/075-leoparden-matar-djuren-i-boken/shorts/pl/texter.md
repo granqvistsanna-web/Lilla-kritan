@@ -20,3 +20,37 @@ Dźwięk: ricetrickle – julesibulesi (freesound.org), CC BY.
 
 #shorts #malakredka
 ```
+
+---
+
+## 02-vem-sager-mu-staende-pl (23 s, film 1:12,3–1:35,7)
+
+```
+Kto robi muu? 🐄 | Lamparcik karmi zwierzątka | Mała Kredka
+```
+```
+Słyszysz? Ktoś robi muu za stogiem siana. To krówka! Jest głodna, a lamparcik wiezie jedzonko.
+
+Cała bajka: https://youtu.be/LaLLPWEE_jE
+
+Dźwięk: ricetrickle – julesibulesi (freesound.org), CC BY.
+
+#shorts #malakredka
+```
+
+---
+
+## 03-vem-sager-noff-staende-pl (23 s, film 1:58,1–2:20,8)
+
+```
+Kto robi chrum, chrum? 🐷 | Lamparcik karmi zwierzątka | Mała Kredka
+```
+```
+Słyszysz? Ktoś robi chrum, chrum przy kałuży. To świnka! Ty też jesteś głodna, świnko?
+
+Cała bajka: https://youtu.be/LaLLPWEE_jE
+
+Dźwięk: ricetrickle – julesibulesi (freesound.org), CC BY.
+
+#shorts #malakredka
+```

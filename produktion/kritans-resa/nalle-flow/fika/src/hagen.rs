@@ -1,6 +1,7 @@
-//! Hagens saker (122, PLATS=hagen): grästuvan som vajar, äpplet som blir litet och hänger sig i trädet, och dammen där ankan simmar in.
+//! Hagens saker (122, PLATS=hagen): grästuvan som vajar, äppelträdet där äpplena poppar ett i taget, och dammen där ankan simmar in.
+//! Kritan ritar trädet, inte äpplet (Sanna 26/12: "draw not apple in guess scene"); äpplet är redan resans märke i introt.
 //! Repliker: avsnitt/122-bussen-till-hagen/rost-3-fika.txt. Längderna: ../../stopp/src/hagen_rader.rs.
-use crate::{fonster, mjuk, Liv, Sak};
+use crate::{bump, fonster, mjuk, Liv, Sak};
 use fframes::{FFramesContext, Svgr};
 use kresa_stopp::{hagen::*, hagen_rader::*, Stopp, StoppFilm};
 use std::f64::consts::TAU;
@@ -10,24 +11,23 @@ pub const LANGD: [f64; 3] = [R25, R26, R40];
 pub const SAKER: [Sak; 3] = [
     Sak { bild: GRAS_FIKA.0, kontur: include_str!("../data/form-gras-kontur.json"), wh: [589. * GRAS_FIKA.1, 589.], s: 0.92, mitt: [1235., 562.],
         botten: "#EE6C5F", platta: "#F48B7E", plr: [560., 400.], linje: "hsl(110 45% 18%)", rit: 5.4, vanta: [420., -230.], liv: Liv::Gras, fraga: R30, namn: R31, fakta: R32 },
-    Sak { bild: APPLE_FIKA.0, kontur: include_str!("../../../../../assets/rekvisita/applet-rott/cut/applet-rott-v3-kontur.json"), wh: [729., 836.], s: 0.62, mitt: [1235., 560.],
-        botten: "#6CB8EE", platta: "#8CCBF5", plr: [560., 410.], linje: "hsl(355 60% 24%)", rit: 4.2, vanta: [400., -230.], liv: Liv::Applet, fraga: R33, namn: R34, fakta: R35 },
+    Sak { bild: TRAD.0, kontur: include_str!("../data/form-appeltrad-kontur.json"), wh: TRAD_PX, s: 0.66, mitt: [1235., 585.],   // så lågt att hela kritan ryms i fönstret när den ritar kronan
+        botten: "#6CB8EE", platta: "#8CCBF5", plr: [560., 410.], linje: "hsl(18 45% 22%)", rit: 6.0, vanta: [400., -230.], liv: Liv::Appeltrad, fraga: R33, namn: R34, fakta: R35 },
     Sak { bild: DAMM_FIKA.0, kontur: include_str!("../data/form-damm-kontur.json"), wh: [660. * DAMM_FIKA.1, 660.], s: 0.74, mitt: [1225., 480.],
         botten: "#A88BD8", platta: "#C2ACE8", plr: [580., 400.], linje: "hsl(205 60% 24%)", rit: 5.4, vanta: [430., -240.], liv: Liv::Damm, fraga: R36, namn: R37, fakta: R38 },
 ];
 /// gräset vajar, nallen fnissar när det kittlar (../../lagg-pa-hagen.py)
 pub fn vaj(u: f64) -> f64 { 5. * mjuk(u / 0.7) * (TAU * u / 2.6).sin() }
 
-/// trädet: foten i bild och höjden; där äpplet hamnar
-const TRADET: [f64; 3] = [1235., 905., 800.];
-const HANGER: ([f64; 2], f64) = ([1050., 500.], 0.115);
-/// äpplet: [x, y, skala] så länge efter `liv`
-pub fn applet(u: f64) -> [f64; 3] { let k = &SAKER[1]; let g = mjuk((u - 0.25) / 1.0); let ([x, y], s) = HANGER; [k.mitt[0] + (x - k.mitt[0]) * g, k.mitt[1] + (y - k.mitt[1]) * g, k.s + (s - k.s) * g] }
-/// trädet växer upp från foten, bakom äpplet
-pub fn tradet<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let u = t - liv; if u <= 0. { return Svgr::empty(); }
-    let s = mjuk(u / 0.9) * (1. + 0.03 * fonster(u, 0.7, 0.9, 0.2)); if s < 0.02 { return Svgr::empty(); } let [x, y, h] = TRADET; let (w, v) = (h * TRAD.1, 0.8 * (TAU * u / 3.).sin());
-    ctx.get_image(TRAD.0).map(|im| fframes::svgr!(<image transform={format!("translate({x} {y}) skewX({v:.2}) scale({s:.4})")} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} />)).into()
+/// äpplena poppar ett i taget, från vänster: en rund bit av trädbilden kring äpplet växer till och går tillbaka. Så långt emellan (../../ljud/bygg-hagen.py)
+pub const POPPAR: f64 = 0.26;
+pub fn applen<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let k = &SAKER[1]; let [w, h] = k.wh;
+    let bitar: Vec<Svgr<'a>> = APPLEN.iter().enumerate().filter_map(|(i, &[x, y, r])| {
+        let b = bump(t, liv + 0.15 + POPPAR * i as f64, 0.5); if b <= 0. { return None; }
+        ctx.get_image(k.bild).map(|im| fframes::svgr!(<g transform={format!("translate({x} {y}) scale({:.4}) translate({} {})", 1. + 0.4 * b, -x, -y)}><clipPath id={format!("apple{i}")}><circle cx={x} cy={y - 4.} r={1.18 * r} /></clipPath>
+            <image clip-path={format!("url(#apple{i})")} href={im.href()} width={w} height={h} /></g>)) }).collect();
+    fframes::svgr!(<g transform={format!("translate({} {}) scale({}) translate({} {})", k.mitt[0], k.mitt[1], k.s, -w / 2., -h / 2.)}>{bitar}</g>)
 }
 
 /// ankan är framme så här långt efter `liv`

@@ -1,6 +1,6 @@
 # Inspelning av ABC väska K (Kritans ABC recept 4)
 
-Ur `rost.txt` (61 repliker, texten ur det godkända `manus.md`). **Inget är inspelat och tecknen är inte godkända av Sanna:** 1667 tecken i en omgång. Samma röst och inställningar som B (`../packa-b/inspelning.md`): Malin, Eleven v4, stability 0,5, similarity 0,75, orörd hastighet. *Kå* och *Te* skrivs ut så att Malin säger bokstavens namn. K:ets toner finns redan (`assets/ljud/roster/alfabet/abc-k-recept-3/`).
+Ur `rost.txt` (61 repliker, texten ur det godkända `manus.md`). 1667 tecken i en omgång, inget är inspelat än. **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja. Samma röst och inställningar som B (`../packa-b/inspelning.md`): Malin, Eleven v4, stability 0,5, similarity 0,75, orörd hastighet. *Kå* och *Te* skrivs ut så att Malin säger bokstavens namn. K:ets toner finns redan (`assets/ljud/roster/alfabet/abc-k-recept-3/`).
 
 En tom rad mellan replikerna är pausen som delningen klipper i.
 

@@ -7,8 +7,8 @@
 31-gras  [happy] Gräs!
 32-graset-kittlar  [playful] Gräset är mjukt och kittlar.
 33-vad-blir-det-nu  [curious] Vad blir det nu?
-34-ett-apple  [happy] Ett äpple!
-35-applena-vaxer  [warm] Äpplena växer på trädet.
+34-ett-appeltrad  [happy] Ett äppelträd!
+35-roda-applen  [warm] På trädet växer röda äpplen.
 36-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 37-en-damm  [happy] En damm!
 38-har-simmar-ankan  [warm] Här simmar ankan.

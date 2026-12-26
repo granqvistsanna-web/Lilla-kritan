@@ -1,0 +1,24 @@
+1
+00:00:00,290 --> 00:00:02,100
+Piesek! Cześć, piesku!
+
+2
+00:00:04,100 --> 00:00:05,620
+Chcesz się pobawić, piesku?
+
+3
+00:00:10,720 --> 00:00:12,620
+Hmm… czym się pobawimy?
+
+4
+00:00:15,220 --> 00:00:18,960
+Kredka rysuje coś długiego i cienkiego. Co to będzie?
+
+5
+00:00:23,160 --> 00:00:25,090
+Patyk! Proszę, lamparciku.
+
+6
+00:00:27,190 --> 00:00:28,490
+Dziękujemy, kredko!
+

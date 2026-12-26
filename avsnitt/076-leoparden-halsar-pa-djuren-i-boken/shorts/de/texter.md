@@ -20,3 +20,20 @@ Ton: Soft hit wooden block von jorickhoofd (freesound.org), CC BY 4.0.
 
 #shorts #kleinekreide
 ```
+
+---
+
+## 02-vad-ska-hunden-leka-med-staende-de (33 s, film 3:06,5–3:39,8)
+
+```
+Womit spielt der Hund? 🐶 | Der Leopard besucht die Tiere | Kleine Kreide
+```
+```
+Der Hund will spielen, aber womit? Der Malstift malt was Langes und Dünnes. Ein Stock! Danke, lieber Malstift!
+
+Die ganze Geschichte: https://youtu.be/fpB1FmayxaE
+
+Ton: Soft hit wooden block von jorickhoofd (freesound.org), CC BY 4.0.
+
+#shorts #kleinekreide
+```

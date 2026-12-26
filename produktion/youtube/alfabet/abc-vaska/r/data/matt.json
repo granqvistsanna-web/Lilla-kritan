@@ -1,0 +1,116 @@
+{
+ "stege-a.png": [
+  95,
+  326
+ ],
+ "stege-b.png": [
+  439,
+  326
+ ],
+ "stege-c.png": [
+  115,
+  326
+ ],
+ "rob-huvud.png": [
+  520,
+  572
+ ],
+ "rob-kropp.png": [
+  520,
+  572
+ ],
+ "rob-arm-l.png": [
+  520,
+  572
+ ],
+ "rob-arm-r.png": [
+  520,
+  572
+ ],
+ "rob-ben-l.png": [
+  520,
+  572
+ ],
+ "rob-ben-r.png": [
+  520,
+  572
+ ],
+ "glas.png": [
+  973,
+  820
+ ],
+ "manen.png": [
+  420,
+  420
+ ],
+ "tuva-bred.png": [
+  460,
+  270
+ ],
+ "tuva-klover.png": [
+  300,
+  302
+ ],
+ "plagg.png": [
+  973,
+  820
+ ],
+ "plagg": [
+  266.5,
+  194.5,
+  486.5,
+  410.0
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "radio.png": [
+  620,
+  518
+ ],
+ "robot.png": [
+  636,
+  700
+ ],
+ "stege.png": [
+  640,
+  322
+ ],
+ "ros.png": [
+  553,
+  760
+ ],
+ "ryggsack.png": [
+  543,
+  640
+ ],
+ "raket.png": [
+  608,
+  825
+ ],
+ "arm-mun.png": [
+  1024,
+  1024
+ ]
+}

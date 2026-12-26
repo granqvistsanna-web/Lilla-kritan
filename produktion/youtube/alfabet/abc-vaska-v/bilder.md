@@ -1,6 +1,6 @@
 # Bilderna till ABC väska V
 
-**Skrivet av Claude 26/12. Inget är beställt.** Tre nya bilder i Google Flow (Nano Banana, 0 krediter, `max_credits: 0`), två tagningar av varje. Vad de ska göra i filmen står i [`manus.md`](manus.md).
+**Skrivet av Claude 26/12. Inget är beställt.** Tre nya bilder i Google Flow (`model: "Nano Banana 2.1"`, 0 krediter, `max_credits: 0`), två tagningar av varje. Vad de ska göra i filmen står i [`manus.md`](manus.md).
 
 - **Bild 1 (plagget)** har `assets/karaktarer/algen-ella/klader/algen-utan-ansikte.png` som enda referens, samma som halmhatten i B.
 - **Bild 2–3** har `assets/rekvisita/kudde/kudde-v2.jpeg` och `assets/rekvisita/bank/original/bank-2-2k.jpeg` som stilreferenser.

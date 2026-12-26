@@ -92,7 +92,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 
 ## Rösten
 
-Replikerna med filnamn ligger i [`rost.txt`](rost.txt). Malin, Eleven v4, samma inställningar som [`../packa-b/inspelning.md`](../packa-b/inspelning.md). Inget är inspelat, och tecknen är inte godkända av Sanna.
+Replikerna med filnamn ligger i [`rost.txt`](rost.txt). Malin, Eleven v4, samma inställningar som [`../packa-b/inspelning.md`](../packa-b/inspelning.md). Inget är inspelat än. **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja.
 
 | Tagning | Rader | Repliker | Tecken |
 |---|---|---|---|

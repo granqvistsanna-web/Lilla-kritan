@@ -20,3 +20,20 @@ Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
 
 #shorts #kidsstory #tinycrayontv
 ```
+
+---
+
+## 02-vad-ska-hunden-leka-med-staende-en (33 s, film 3:13,5–3:46,9)
+
+```
+What can the dog play with? 🐶 | Visiting the Farm Animals | Tiny Crayon TV
+```
+```
+The dog wants to play, but with what? The crayon draws something long and skinny. It's a stick! Thank you, crayon!
+
+Full episode: https://youtu.be/tujPcbs72QM
+
+Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
+
+#shorts #kidsstory #tinycrayontv
+```

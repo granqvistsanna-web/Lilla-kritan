@@ -1,6 +1,6 @@
 # Läget för ABC väska S
 
-Uppdaterad 2026-12-26 kl. 02.15. **Förhandsvisningen är klar och ligger som `ABC-s4` under Att granska** (5:02, textremsa i stället för röst). Väntar på Sanna och på rösten (tidigast 28/12).
+Uppdaterad 2026-12-26 kl. 02.15. **Förhandsvisningen är klar och ligger som `ABC-s4` under Att granska** (5:02, textremsa i stället för röst). Väntar på Sannas synpunkter. Rösten: **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja.
 
 - [x] manuset med charmpasset, `rost.txt` (62 repliker, 1 833 tecken), `att-lasa.md`, `ljud.md`
 - [x] Flow-bilderna (0 krediter, inget kvar i kön)

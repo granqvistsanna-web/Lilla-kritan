@@ -25,7 +25,7 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på vägen genom hagen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | hästen, ankan, hunden, geten |
-| **Fikapausens saker (3)** | gräset (hur det känns), äpplet (vad som växer), dammen (var djuren är) |
+| **Fikapausens saker (3)** | gräset (hur det känns), äppelträdet (vad som växer), dammen (var djuren är) |
 | **Stora ögonblicket** | geten smakar på bussen, och får ett äpple i stället |
 | **Kärna** | I hagen gör alla något man kan göra själv: frusta, vicka, vinka. Och en buss är inte mat |
 | **Barnet övar på** | fyra djur, fyra nya ord (hagen, stjärt, horn, damm), att härma (frusta, vicka, vinka) och att säga nej på ett vänligt sätt |
@@ -124,16 +124,16 @@ Inga djur syns här.
 | kritan väntar helt i bild, gisspaus 3 s | 30 *Hm … vad blir det?* | |
 | gräset fylls i | 31 *Gräs!* | `pling`, `pop`, `nalle-ah-1` |
 | **gräset vajar mjukt.** Nallen fnissar | 32 *Gräset är mjukt och kittlar.* | `prassel-gras`, `nalle-fniss-1` |
-| mjukt färgbyte, kritan ritar äpplet, gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` |
-| äpplet fylls i | 34 *Ett äpple!* | `pling`, `pop`, `nalle-ah-2` |
-| **ett äppelträd växer upp, äpplet blir litet och hänger sig i kronan** | 35 *Äpplena växer på trädet.* | `nalle-mums-1` |
+| mjukt färgbyte, kritan ritar äppelträdet (kronan, stammen, två grenar och fyra äpplen), gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` |
+| trädet fylls i | 34 *Ett äppelträd!* | `pling`, `pop`, `nalle-ah-2` |
+| **de röda äpplena poppar ett i taget i kronan** | 35 *På trädet växer röda äpplen.* | `pop` lågt på vartannat äpple, `nalle-mums-1` |
 | mjukt färgbyte, kritan ritar dammen, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` |
 | dammen fylls i | 37 *En damm!* | `pling`, `pop`, `nalle-wow-2` |
 | **ankan, liten, simmar in i dammen** från höger och vickar på stjärten | 38 *Här simmar ankan.* | `kvack` (lågt), `nalle-aaa-3` |
 | | 39 *Tack, kritan!* | `nalle-tack-1` |
 | rullgardinen upp, bussen kör | 40 *Nu åker vi!* | `leksakstut-2` |
 
-Geten varken syns eller nämns i pausen, den är hemlig till stopp 4. Äpplet lär barnet vad som strax ska falla ner.
+Geten varken syns eller nämns i pausen, den är hemlig till stopp 4. Äppelträdet lär barnet var äpplet som strax faller kommer ifrån. Kritan ritar trädet och inte ett äpple (Sanna 2026-12-26).
 
 ### Stopp 4, geten, det stora ögonblicket, `rost-4`
 
@@ -167,7 +167,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | hunden | 52 *Hunden.* | `vov`, kort |
 | geten | 53 *Geten.* | geten, kort |
 | grästuvan | 54 *Gräset.* | `glimt` |
-| äpplet i gräset | 55 *Äpplet.* | `glimt` |
+| äppelträdet | 55 *Äppelträdet.* | `glimt` |
 | dammen | 56 *Och dammen.* | `glimt` |
 
 ### Framme och hej då ⚓, `rost-5`
@@ -193,10 +193,10 @@ Tiderna kommer ur koden 2026-12-26. Raderna som finns inspelade i 104, 106, 107,
 | Stopp 1, hästen | 28 s | 0:25–0:53 |
 | Stopp 2, ankan | 35 s | 0:53–1:27 |
 | Stopp 3, hunden | 34 s | 1:27–2:01 |
-| Fikapausen | 78 s | 2:01–3:19 |
-| Stopp 4, geten | 41 s | 3:19–3:59 |
-| Återblicken och hej då | 44 s | 3:59–4:43 |
-| Prenumerera-kortet | 7 s | 4:43–4:50 |
+| Fikapausen | 80 s | 2:01–3:21 |
+| Stopp 4, geten | 41 s | 3:21–4:01 |
+| Återblicken och hej då | 44 s | 4:01–4:45 |
+| Prenumerera-kortet | 7 s | 4:45–4:52 |
 
 Ska den kortas, ta 20 (pinnen) och 13 (dyker efter mat), i den ordningen.
 
@@ -223,5 +223,14 @@ Lyssna särskilt på *stjärt*, *frustar*, *äppelträdet* och *Nej, geten!* (va
 - Avfärden är olika vid varje stopp: 10, 17, 24, 48. ✅
 - En liten sann sak vid två stopp: änder tippar framåt och letar mat under vattnet med stjärten upp, och hundar viftar på svansen när de är glada. ✅
 - Varje djur nämns högst fyra gånger i stoppen och återblicken. Geten: 42, 44, 47, 53. Därför *"**Den** smakar på bussen!"*. ✅
-- Inget avslöjas före gissningen: gräset, äpplena och dammen syns utan namn. Geten nämns inte före stopp 4. ✅
+- Inget avslöjas före gissningen: gräset, äppelträdet och dammen syns utan namn. Geten nämns inte före stopp 4. ✅
 - Inget läskigt: ingen jagar någon, inget går sönder, ingen blir arg. ✅
+
+## Bildputs 2026-12-26
+
+Efter Sannas genomgång (*"review design and animation of animals"*, *"draw not apple in guess scene"*, *"a bit more contrast, very much same shade of green"*, *"make sure assets look integrated"*):
+
+- **Djuren har vit kant bara runt hela figuren.** Delarnas egna vita kanter skar genom kroppen (benen, vingen, örat, tydligast på den grå geten). Nu ritas en vit siluett av hela djuret underst och delarna utan kant ovanpå (`hagen-<djur>-<del>-utan.png`, `utan_kant` i `klipp-hagen.py`, `hg_docka` i `stopp/src/hagen.rs`). Kritlinjen i varje del skiljer delarna åt. Avviker från `format/djurdocka-profil.md` (egna klistermärken med vit kant) och gäller 122 tills Sanna sagt något om de andra resorna.
+- **De gröna tonerna är åtskilda.** Buske, gräs, tuvor och klöver hade samma gröna (kulör 82–84°, 30 % mättnad). `TON` i `klipp-hagen.py`: trädkronan djupt varmgrön, buskarna svalare och mörkare, gräset friskt gulgrönt, vassen lite mättad. Ängen bakom är orörd, ljus och blek.
+- **Kritan ritar äppelträdet, inte ett äpple.** Trädet är samma bild som vid getens stopp (ingen ny bild). Detaljstrecken är två grenar och fyra äpplen, osymmetriskt: två ringar och ett streck under kronan såg ut som ett ledset ansikte.
+- **Getens stopp:** gärdsgården bakom buskarna är sänkt, stolparna stack upp som två pelare.

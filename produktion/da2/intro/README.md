@@ -113,7 +113,7 @@ bash ../../../verktyg/rendera-plats.sh node rendera.mjs <film.mp4> --har-intro -
 
 - **Flow-klippen** (`flyg/rikare/veo-*.mp4`, Veo 3.1 Lite, 10 krediter styck, 40 totalt): startbild med de riktiga riggarna, slutbild `flyg/slut-himmel.jpg`. Dalbilderna `dal-*.jpeg` är gjorda i Flow för 0 krediter.
 - **Flow hittar på förgrund** när prompten ber om att saker ska glida förbi: en suddig ormbunke i H, en växande klippa i första tagningen av I (`veo-i-kasserad.mp4`, där rosa dinon också gick ut i bäcken). H börjar därför på bild 92, när ormbunken är borta, och I på bild 70, när gräset redan är på plats. Omtagningen av I bad om en nästan stilla kamera och höll.
-- **J:** i klippet sjunker dinorna ner i dammen när kameran lyfter. Därför används bara bild 40–103, och lyftet görs i `rikare.py` med marken som eget lager (som `stig` i `varianter.py`).
+- **J vald av Sanna 26/12, med två ändringar** (*"trollslända should not fly up just a bit abover water and to the right, and the vass in water should not move"*): trollsländan flyger lågt över dammen rakt åt höger (`lager/troll-j`, `node lager.mjs troll-j`) och följer med marken ur bild när kameran lyfts. Flow-klippet flyttade vassen, så dalen är nu stillbilden `dal-j.jpeg` och dinorna går i sina egna lager (`strand` i `rikare.py`). Bara himlen kommer ur klippet. Förra versionen: `dinoland-intro-j-forra.mp4`.
 - **När Sanna har valt:** byt standardklippet i `rendera.mjs` på samma sätt som står under variant G.
 
 `taggarna.html`, `dino.mjs` och `dino/` är förslag 1 (Taggarna), påbörjat och lagt åt sidan samma dag.

@@ -20,3 +20,20 @@ Dźwięk: Soft hit wooden block – jorickhoofd (freesound.org), CC BY 4.0.
 
 #shorts #malakredka
 ```
+
+---
+
+## 02-vad-ska-hunden-leka-med-staende-pl (30 s, film 3:01,6–3:32,0)
+
+```
+Czym pobawi się piesek? 🐶 | Lamparcik odwiedza zwierzątka | Mała Kredka
+```
+```
+Piesek chce się pobawić, ale czym? Kredka rysuje coś długiego i cienkiego. To patyk! Dziękujemy, kredko!
+
+Cała bajka: https://youtu.be/7pchcycbgXE
+
+Dźwięk: Soft hit wooden block – jorickhoofd (freesound.org), CC BY 4.0.
+
+#shorts #malakredka
+```

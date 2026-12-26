@@ -9,7 +9,7 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// hästen, ankan, hunden, geten, gräset, äpplet, dammen: 2,15 s emellan
+/// hästen, ankan, hunden, geten, gräset, äppelträdet, dammen: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
 const T_BROMS: f64 = ORD[6] + 2.35;
@@ -126,7 +126,7 @@ impl SlutHagen {
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let djur: Vec<Svgr<'a>> = (0..4).map(|i| self.djuret(i, t, self.plats(k, self.x[i], Z), ctx)).collect();
         fframes::svgr!(<g>{self.sak(t, k, STANGSEL, self.x[3] + 0.21, Z - 0.05, 0.14, false, ctx)}{self.sak(t, k, GRAS_BLOM, self.x[2] + 0.17, Z - 0.05, 0.13, false, ctx)}{self.sak(t, k, TUVA_BLOM, self.x[0] - 0.24, Z - 0.05, 0.07, false, ctx)}
-            {djur}{self.sak_ord(4, t, k, GRAS_FIKA, 0.27, 1.4, ctx)}{self.sak_ord(5, t, k, APPLE, 0.12, 0.8, ctx)}{self.sak_ord(6, t, k, DAMM_FIKA, 0.27, 0., ctx)}</g>)
+            {djur}{self.sak_ord(4, t, k, GRAS_FIKA, 0.27, 1.4, ctx)}{self.sak_ord(5, t, k, TRAD, 0.4, 0.5, ctx)}{self.sak_ord(6, t, k, DAMM_FIKA, 0.27, 0., ctx)}</g>)
     }
     /// det stora äppelträdet, och i hejdå-bilden alla djuren
     fn tradet<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

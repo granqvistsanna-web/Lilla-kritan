@@ -28,7 +28,7 @@ Status: **utkast 2026-12-24**. Stillbilden med de sju väggarna finns (`produkti
 | benvitt papper i hela bilden, *"Papperet byter aldrig färg"* | en kraftig vägg per dag, benvitt golv |
 | nio handlingsord, vart och ett fyra gånger | sju dagar, var och en fem gånger; handlingsordet sägs två gånger |
 | marklinje med grästuvor | golvkanten, och väggens mönster ton i ton som glider förbi |
-| märket: djuret i handlingen, pastellplatta | märket: djuret i handlingen, plattan i **dagens väggfärg** |
+| märket: djuret i handlingen, pastellplatta | märket: **dagens sak, stor och ensam**, plattan i **dagens väggfärg** (Sanna 2026-12-26 om 115: *"no elk in every sticker, focus on thing"*; djuret i handlingen var för smått för att saken skulle synas) |
 | djuret går åt vänster tillbaka en gång | djuret går bara åt höger, en dag går inte att gå tillbaka till |
 | gisspaus vid varje ord | gisspaus vid varje dag, felgissning två gånger |
 
@@ -113,7 +113,7 @@ Nytt per film är ca 35 repliker (35 i piloten): hej, sju frågor, sju handlings
 
 ## Klistermärkesarket
 
-Efter söndagen glider kameran upp över väggen till benvitt papper. Sju märken faller in, fyra över tre, i veckans ordning. Varje märke är djuret i dagens handling på en rund platta i dagens väggfärg.
+Efter söndagen glider kameran upp över väggen till benvitt papper. Sju märken faller in, fyra över tre, i veckans ordning. Varje märke är dagens sak, stor och ensam, på en rund platta i dagens väggfärg (inte djuret, Sanna 2026-12-26).
 
 `[happy]` *"En gång till!"* Sedan bara dagarna, ca 2,5 s var, och varje märke studsar till på sitt ord (tiderna ur whisper, aldrig för hand). De två sista lugnt.
 
@@ -197,7 +197,8 @@ fframes ([[fframes-framtida-videor]]). Börja från 109:s `fframes/`: `video.rs`
 - [ ] Meningen är densamma varje dag: *"På [dag] [gör] [djuret]."*
 - [ ] Gisspaus 2,5 s varje dag, två felgissningar på ord som filmen redan har haft.
 - [ ] Ordningsfrågan fyra gånger från onsdagen, med nästa färg i kanten under pausen. Två frågor på arket.
-- [ ] Märkets platta har dagens väggfärg, och arket ligger i veckans ordning.
+- [ ] Märket visar dagens sak utan djuret, plattan har dagens väggfärg, och arket ligger i veckans ordning.
+- [ ] Saker som ligger på golvet (en sandlåda, en matta) ligger under golvets kant mot väggen, inte uppe på väggen (Sanna 2026-12-26 om 115).
 - [ ] Söndagen slutar lugnt, djuret ligger på sidan.
 - [ ] Inga djurnamn, inga stödrepliker, inget *du*, inga utdragna ord.
 - [ ] Klövar och tassar syns alltid, inget går genom något, ingen figur vänds runt.

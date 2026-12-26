@@ -1,6 +1,6 @@
 # Inspelning av ABC väska T
 
-Repliker ur [`rost.txt`](rost.txt), manus 3 (2026-12-26, charmpasset). **Inte godkänt och inte lagt i inspelningskön.** 1726 tecken, räkna med högst 2600 med en omtagning av hälften. Huvudsessionen lägger in tagningarna när Sanna sagt ja till tecknen, tidigast 28 december ca 16.07.
+Repliker ur [`rost.txt`](rost.txt), manus 3 (2026-12-26, charmpasset). 1726 tecken. **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja.
 
 Röst och inställningar som i [`packa-b/inspelning.md`](../packa-b/inspelning.md): Malin, Eleven v4, svenska, stability 0,5, similarity 0,75, orörd hastighet. Filerna läggs i `assets/ljud/roster/alfabet/abc-vaska-t/` som `NN-kort-namn.m4a`.
 

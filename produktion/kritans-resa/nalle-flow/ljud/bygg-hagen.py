@@ -39,7 +39,8 @@ STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],
   malin=[m(F['paus'],'25'),m(F['vill'],'26'),m(F['kul'],'27'),m(F['dricker'],'28'),m(F['rit0_0']-.1,'29')]+[m(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[m(F['tack'],'39'),m(F['aker'],'40')],
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+2.75,'nalle-mums/nalle-mums-1',-13),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (svar(0,'30'),'nalle-ooo/nalle-ooo-1',-13),(l0+.1,'prassel-gras/prassel-gras-2',-12),(F['fakta_0']+L['32']-.2,'nalle-fniss/nalle-fniss-4',-12),
-       (svar(1,'33'),'nalle-hmm/nalle-hmm-1',-13),(l1+.05,'prassel-lov/prassel-lov-1',-12),(l1+1.15,'glimt/glimt-1',-12),(F['fakta_1']+L['35']+.1,'nalle-ah/nalle-ah-1',-13),
+       (svar(1,'33'),'nalle-hmm/nalle-hmm-1',-13),(l1+.05,'prassel-lov/prassel-lov-1',-12),*[(l1+.15+.26*i,'pop/pop-2',-15) for i in range(0,9,2)],          # vartannat äpple som poppar (POPPAR i fika/src/hagen.rs)
+       (F['fakta_1']+L['35']+.1,'nalle-ah/nalle-ah-1',-13),
        (svar(2,'36'),'nalle-ooo/nalle-ooo-2',-13),(l2+.1,'simma/simma-2',-15,2.),(l2+2.2,'kvack-glad/kvack-glad-2',-12),(F['tack']+1.15,'nalle-tack/nalle-tack-1',-12)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-hagen.json (../stopp/src/slut_hagen.rs)

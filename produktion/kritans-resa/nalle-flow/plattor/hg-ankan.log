@@ -2,15 +2,15 @@ stoppet före: djurets högerkant i fönstret vid start -226 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -354 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1335 (ska vara < 0)
 rendering 1041 frames
-frames 105/1041 (10%) 1.3s
-frames 209/1041 (20%) 1.9s
-frames 313/1041 (30%) 2.4s
-frames 417/1041 (40%) 3.2s
-frames 521/1041 (50%) 4.1s
-frames 625/1041 (60%) 4.8s
-frames 729/1041 (70%) 5.3s
-frames 833/1041 (80%) 6.1s
-frames 937/1041 (90%) 6.8s
-frames 1041/1041 (100%) 8.1s
-wrote film/hage-ankan-snabb.mp4 in 8.7s
-film/hage-ankan-snabb.mp4 frames 0..1041 (0.00s..34.70s) 960x540 in 8.7s
+frames 105/1041 (10%) 1.5s
+frames 209/1041 (20%) 2.0s
+frames 313/1041 (30%) 2.5s
+frames 417/1041 (40%) 3.1s
+frames 521/1041 (50%) 3.9s
+frames 625/1041 (60%) 4.7s
+frames 729/1041 (70%) 5.5s
+frames 833/1041 (80%) 6.5s
+frames 937/1041 (90%) 7.6s
+frames 1041/1041 (100%) 9.1s
+wrote film/hage-ankan-snabb.mp4 in 9.5s
+film/hage-ankan-snabb.mp4 frames 0..1041 (0.00s..34.70s) 960x540 in 9.5s

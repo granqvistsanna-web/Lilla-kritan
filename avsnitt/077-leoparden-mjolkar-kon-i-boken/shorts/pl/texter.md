@@ -20,3 +20,20 @@ Dźwięki: Soft hit wooden block – jorickhoofd (freesound.org), CC BY 4.0. WWS
 
 #shorts #malakredka
 ```
+
+---
+
+## 02-kon-vill-ata-forst-staende-pl (40 s, film 1:16,4–1:55,9)
+
+```
+Krówka chce najpierw coś zjeść! 🐄 | Doimy krówkę | Mała Kredka
+```
+```
+Krówko, dasz nam trochę mleka? Ale krówka odchodzi. Najpierw chce coś zjeść! Lamparcik daje jej sianko. Mniam, mniam!
+
+Cała bajka: https://youtu.be/DVmPaqTh9S0
+
+Dźwięki: Soft hit wooden block – jorickhoofd (freesound.org), CC BY 4.0. WWS Handmilking – Work With Sounds / Technical Museum of Slovenia (commons.wikimedia.org), CC BY 4.0.
+
+#shorts #malakredka
+```

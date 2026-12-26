@@ -6,6 +6,21 @@ Stående 1080×1920 i helskärm, renderade ur scenen på engelska med `produktio
 
 ---
 
+## 01-dropp-dropp-staende-en (45 s, film 0:27,4–1:11,9)
+
+```
+Drip, drop, drip! ☔ | The Fox and the Umbrella | Tiny Crayon TV
+```
+```
+Do you hear that? It's raining in the book, and the little fox has two soaking wet ears. The crayon draws something round, like a little roof. An umbrella!
+
+Full episode: LÄNK (avsnittet är inte uppladdat än)
+
+#shorts #kidsstory #tinycrayontv
+```
+
+---
+
 ## 02-ett-lov-som-gar-staende-en (37 s, film 1:24,7–2:01,4)
 
 ```

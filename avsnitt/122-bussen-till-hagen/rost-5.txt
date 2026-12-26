@@ -4,7 +4,7 @@
 52-hunden  [warm] Hunden.
 53-geten  [warm] Geten.
 54-graset  [warm] Gräset.
-55-applet  [warm] Äpplet.
+55-appeltradet  [warm] Äppelträdet.
 56-och-dammen  [happy] Och dammen.
 57-framme-vid-trad  [happy] Nu är bussen framme, vid det stora äppelträdet!
 58-tack-bussen  [cheerful] Tack, bussen!

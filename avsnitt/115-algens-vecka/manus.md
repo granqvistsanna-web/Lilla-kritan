@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | 3 · Röst | 🟡 godkänd att spelas in 2026-12-28 (Sanna 2026-12-25: *"Yes, record 115"*), en tagning, 1 539 tecken, i kön `produktion/youtube/inspelning-2026-12-28/alla.py` | [`rost.txt`](rost.txt) |
 | 4 · Ljud | 🟡 alla ljud ligger i förhandsvisningen. Penseln mot papperet kommer från Freesound (`assets/ljud/effekter/pensel/`, **CC BY 4.0**, ska stå i YouTube-texten: *Brush Strokes on a Canvas by ChamoneSteyn (freesound.org), CC BY 4.0*). Ingen har lyssnat för den här filmen | *Rader* nedan, `ljud()` i `fframes/src/veckan.rs` |
 | 5 · Animatik | 🟡 replikernas tider är uppskattade ur textlängden tills rösten finns. `node fframes/bygg-rader.mjs` tar de riktiga längderna när filerna ligger i `assets/ljud/roster/algens-vecka/` och `veckodagar/` | [`fframes/src/rader.json`](fframes/src/rader.json) |
-| 6 · Scenen | 🟡 **tredje förhandsvisningen 2026-12-25 kväll, väntar på Sanna**: omarbetad efter *"polish this video and make it better. look at story and learning of weekdays. maybe walking sequence is too long? or it will be filled with talk?"* och *"the end song is boring and not very balanced composition"*, se *Omarbetningen 2026-12-25*. Utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
+| 6 · Scenen | 🟡 **fjärde förhandsvisningen 2026-12-26, väntar på Sanna**: målarhinken, sandlådan på golvet och märkena med bara saken, se *Feedback 2026-12-26*. Före den, tredje förhandsvisningen 2026-12-25 kväll: omarbetad efter *"polish this video and make it better. look at story and learning of weekdays. maybe walking sequence is too long? or it will be filled with talk?"* och *"the end song is boring and not very balanced composition"*, se *Omarbetningen 2026-12-25*. Utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
 
 ## Kort
 
@@ -26,7 +26,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | **Dagarna (7)** | måndag går till förskolan, tisdag målar, onsdag gräver, torsdag äter pannkakor, fredag myser, lördag badar, söndag vilar |
 | **Meningen** | *"På [dag] [gör] älgen [saken]."*, samma form alla sju dagarna |
 | **Felgissningar (2)** | *Målar älgen?* (gräver), *Äter älgen?* (badar). Båda felorden har filmen redan haft |
-| **Klistermärken (7)** | älgen i dagens handling framför dagens vägg, en rund stillbild per dag |
+| **Klistermärken (7)** | **dagens sak, stor och ensam** på en rund platta i dagens väggfärg, utan älgen (Sanna 2026-12-26: *"no elk in every sticker, focus on thing"*): ryggsäcken, papperet med hjärtat och penseln, spaden i sandhögen, pannkakorna, filten, badkaret med ankan, kudden. Förut älgen i dagens handling |
 | **Musik** | `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen, tyst under sången. **Ny:** veckosången `det-blir-sju` (38 s, Sanna gjorde den i Suno 2026-12-24) sist på arket |
 | **Längd** | 5:05 i förhandsvisningen (förut 5:17), varav sången 38 s, före prenumerera-kortet och outrot. 63 godkända repliker (de sex upptäcktsreplikerna godkända 2026-12-25 kväll). Räknas om ur röstfilerna |
 
@@ -49,8 +49,8 @@ Lördagsgodis är valt bort: filmen är för barn på 1–4 år.
 | Dag | Vägg | Sak | Bild | Älgens rörelse |
 |---|---|---|---|---|
 | måndag | solgul `#F2B53A` | ryggsäcken på golvet, klädhängaren på väggen | `ryggsack` (grön) eller `ryggsack-brun`, väljs i grind 2; `kladhangare` | gången (109) med ryggsäcken i handen; **ny:** hänger upp den |
-| tisdag | korall `#F07A5F` | ett vitt papper på väggen, penseln | `pensel` (röd färg); papperet och hjärtat i kod | **ny:** målar (penseln i handen, tre drag) |
-| onsdag | grön `#5DB85C` | den låga sandlådan, spaden, kaninen | `sandlada-lag`, `spade` | `grava` (109) |
+| tisdag | korall `#F07A5F` | ett vitt papper på väggen, penseln, **målarhinken** med röd färg på golvet (Sanna 2026-12-26: *"add paintbucket"*) | `pensel` (röd färg); papperet, hjärtat och hinken i kod (`hinken()` i `video.rs`) | **ny:** målar (penseln i handen, tre drag) |
+| onsdag | grön `#5DB85C` | den låga sandlådan, spaden, kaninen. Lådan ligger på golvet: bilden är hoptryckt på höjden så att sandens bakre kant ligger vid golvets kant mot väggen (`LADTOPP`, `LADHOJD`) | `sandlada-lag`, `spade` | `grava` (109) |
 | torsdag | teal `#2A8C7A` | pallen med tallriken och pannkakorna | `pall`, `tallrik`; `pannkakor` (traven och den rullade i klöven, Sannas bilder 2026-12-24) | `apple` (109) med pannkakan i stället för äpplet |
 | fredag | blå `#3F6EA6` | yllefilten, hopvikt på golvet | `yllefilt` (hopvikt och utbredd) | `sitter` (finns); **ny:** drar upp filten |
 | lördag | lila `#8A6BBE` | badkaret med badankan | `badkar-bla-kran`, `badanka` (som 112) | `bada` och `skum` (finns i riggen); kliver i över kanten som i 112 |
@@ -155,6 +155,19 @@ Sanna: *"polish this video and make it better. look at story and learning of wee
 
 **Inte ändrat:** ramsan på arket (Sanna valde 5:15 med ramsan samma dag), gisspauserna, de 57 godkända replikerna, sysslorna.
 
+## Feedback 2026-12-26
+
+Sannas tre anteckningar på tredje förhandsvisningen, och *"polish and look for improvement areas"*.
+
+| Tid | Sanna | Ändrat |
+|---|---|---|
+| 0:57 | *"add paintbucket"* | en målarhink med röd färg står på golvet till höger om papperet, bakom älgens väg (`HINK` i `veckan.rs`, `hinken()` i `video.rs`). Ritad i kod som papperet och filten: Flow hade nått dagens gräns. **Sanna 2026-12-26: *"Behåll hinken"***, den byts inte mot en Flow-bild. Älgen doppar inte penseln |
+| 1:21 | *"place sandbox better on floor, now it looks up on wall"* | sandlådan låg med hela sanden över golvets kant. Bilden är hoptryckt till ca 57 % på höjden och flyttad ner, de som gräver står 149 px lägre (`SANDY` 885), och helbilderna ligger lite högre så att lådans framkant ryms. En svag skugga under lådan |
+| 4:42 | *"maybe item in same sticker will be easier to see"*, sedan *"no elk in every sticker, focus on thing"* | alla sju märkena visar bara dagens sak, i dagarna, på arket och i sången |
+| putsen | | i sången står älgen 0,22 dag innanför mitten i måndagen och söndagen (`INAT`), förut gick armarna utanför bilden när hon pekade och vinkade. Natten över remsan är blåare och mindre grå |
+
+**Sett i genomgången, inte ändrat** (förslag till Sanna): älgen lägger tillbaka penseln på golvet framför hinken och går förbi den, hon kunde ställa den i hinken; på arket fyller de sju märkena bara bildens mitt; fredagens filt, lördagens badkar och söndagens kudde är alla blå, så de tre sista märkena liknar varandra i färgen.
+
 ## Rösten
 
 Malin, Eleven v4, en tagg per replik: `[happy]`, `[curious]`, `[warm]`, `[playful]`. Hela manuset i en tagning, delat vid pauserna.
@@ -190,7 +203,7 @@ Första uppskattningen, före scenen och sången, var ca 3:40 (220 s): början 1
 
 - **Rad 11:** älgen kliver inte bakåt för att titta på hjärtat, den lutar sig och ler. En figur som backar ser ut att glida.
 - **Fredagen:** filten byts i två raka klipp, från hopvikt på golvet till över knäna och tillbaka. Den utbredda filten är ritad i kod med yllefiltens färger, så att den kan dras upp.
-- **Klistermärkena** är beskurna ur filmens egna bildrutor (`fframes/marken.py`).
+- **Klistermärkena** sätts ihop av sakernas egna bilder ur `assets/rekvisita/` (`fframes/marken.py`); papperet med hjärtat och badkarets skum ritas där. Före 2026-12-26 var de beskurna ur filmens bildrutor, med älgen.
 - **Badet:** älgen tar två små skutt, upp på kanten och ner i vattnet, i stället för ett stort hopp. Samma väg ut.
 - **Fredagen:** bara klövarna syns över filtens kant. Armarna framför filten såg ut att växa ur mulen.
 

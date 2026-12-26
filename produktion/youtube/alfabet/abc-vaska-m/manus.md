@@ -123,3 +123,14 @@ Sex hela tagningar med Malin (Eleven v4, som i [`../packa-b/inspelning.md`](../p
 | **Summa** | | **61** | **1 713** |
 
 **Inspelningen väntar på Sannas ja till tecknen.**
+
+## Ändrat i scenen (26/12, förhandsvisningen `ABC-m4`)
+
+Replikerna är desamma. Det här skiljer sig i bild från manuset ovan:
+
+- **Tandborsten:** tänderna syns bakom moroten och den går tydligt fram och tillbaka. Utan tänderna såg det ut som att älgen gnagde på den.
+- **Melonens DUNS:** motorn visar landningen uppifrån först, så skuttet kommer i nästa bild. Melonen hoppar upp ur väskan en gång till, landar, och då hoppar allt. Älgen torkar inte pannan.
+- **Knuffen:** älgen går ut ur bild och kommer in bakom väskan. Ute drar älgen väskan som i de andra filmerna, och väskan rullar in i älgen.
+- **Mopeden:** älgen står på fotplattan med höger klöv på styret, vänster arm är fri. Hjulen snurrar inte: landskapet, två gupp och lite damm visar farten. Ett rep åker ut och klickar fast i väskan innan de kör.
+- **Mustaschen:** älgen ler med öppen mun efter klunken. Det sneda, stolta leendet stack ut under mustaschen som två streck.
+- **Vid trädet** hoppar sakerna i en båge över älgens huvud.

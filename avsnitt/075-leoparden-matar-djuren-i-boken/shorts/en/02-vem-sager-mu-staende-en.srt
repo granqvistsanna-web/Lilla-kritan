@@ -1,0 +1,20 @@
+1
+00:00:00,180 --> 00:00:01,380
+Do you hear that?
+
+2
+00:00:07,280 --> 00:00:08,740
+Who says moo?
+
+3
+00:00:12,140 --> 00:00:14,300
+A cow! Hello, cow!
+
+4
+00:00:17,600 --> 00:00:19,830
+Oh, the cow is hungry.
+
+5
+00:00:20,530 --> 00:00:22,850
+Here comes the leopard with some food!
+

@@ -1,6 +1,6 @@
 # Läget för ABC väska L
 
-Uppdaterad 2026-12-26 kl. 05.44. Klartecken bara för bilderna: **ingen scen, inget bygge, ingen rendering, ingen röst.**
+Uppdaterad 2026-12-26 kl. 07.24. Klartecken bara för bilderna: **ingen scen, inget bygge, ingen rendering, ingen röst.**
 
 - [x] manus med charmpass, `rost.txt`, `bilder.md`, `ljud.md` (ingen har lyssnat på ljuden)
 - [x] väskan färgad: mörkblå (`cut/morkbla/`), vägg `#D8DFF1`
@@ -18,3 +18,9 @@ Uppdaterad 2026-12-26 kl. 05.44. Klartecken bara för bilderna: **ingen scen, in
 **Flow stannade 26/12 ca kl. 05.12** på användningsgränsen innan någon av L:s bilder gjordes. De ligger i kön igen sedan 05.44. Stannar de igen: `flow_retry`: mössan `0459be6a`, löken `2b35dbb3`, lejonet `e577b41f`, ballongen `bd12db52`. Finns de inte kvar: prompterna i `bilder.md`.
 
 **Provbilden:** `../abc-vaska-m/skript/provbild.py l`, med urklippen i `klader/flygarmossa/`, `rekvisita/lok/`, `gosedjur-lejon/` och `luftballong-korg/` (och `-kontur.json` till ballongen).
+
+**07.15: Flow ger fortfarande inga bilder.** Två nya försök (mössan `0459be6a`, löken `2b35dbb3`, lejonet `e577b41f`, luftballongen `bd12db52`) gick ut på tid efter 180 s, och till slut stängdes Flows fönster (*no project is open*).
+
+**07.18: projektet är öppet igen, men användningsgränsen är kvar.** Ett enda provjobb (R:s robot `5a4dd8a5`) gav: *"You've reached your usage limit. Please try again later, or upgrade for higher limits. Nothing was charged."* Resten beställdes inte om. Nästa försök ca 10.23, ett jobb först. Efter bilderna: scenen på motorn som M (`ABC-r4`, sedan `ABC-l4`), och sist bilderna till V, G, D och F.
+
+**07.21: Flow fungerar med `model: "Nano Banana 2.1"`** (Sannas val, 26/12: 2.1, inte 3). Roboten kom på första försöket, 0 krediter. Sätt alltid modellen uttryckligen i `flow_generate` och använd inte `flow_retry` på de gamla jobben, de beställdes utan modell. Alla fyra beställda om till `~/flow-mcp-out/abc-vaska-l/`.

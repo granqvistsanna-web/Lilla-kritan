@@ -1,0 +1,35 @@
+{
+  "far": {
+    "tecken": "F",
+    "drag": [
+      "M24 10 L24 130",
+      "M24 10 L84 10",
+      "M24 68 L70 68"
+    ],
+    "mitt": 54,
+    "ton": "assets/ljud/roster/alfabet/abc-f-recept-3/x-ja.m4a",
+    "rad": "Får börjar på F!"
+  },
+  "cykelklocka": {
+    "tecken": "C",
+    "drag": [
+      "M86 34 C76 10 52 6 38 12 C14 22 10 54 12 76 C14 112 34 132 56 132 C72 132 84 122 88 106"
+    ],
+    "mitt": 50,
+    "ton": "assets/ljud/roster/alfabet/abc-c-recept-3/x-ja.m4a",
+    "svar": "En cykelklocka!",
+    "saga": "Cykelklockan säger pling pling.",
+    "rad": "Cykelklocka börjar på C!"
+  },
+  "flygplan": {
+    "tecken": "J",
+    "drag": [
+      "M72 10 L72 96 C72 124 58 132 44 132 C30 132 20 122 16 108"
+    ],
+    "mitt": 45,
+    "ton": "assets/ljud/roster/alfabet/abc-j-recept-3/x-ja.m4a",
+    "svar": "Ett jetplan!",
+    "saga": "Jetplanet flyger högt upp.",
+    "rad": "Jetplan börjar på J!"
+  }
+}

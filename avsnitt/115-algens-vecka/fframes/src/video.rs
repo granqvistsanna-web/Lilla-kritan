@@ -121,6 +121,33 @@ fn filten<'a>(ctx: C<'_, 'a, '_>, x: f64, k: f64, z: f64) -> S<'a> {
     </g>)
 }
 
+// ---- målarhinken ----
+/// tisdagens målarhink med röd färg (Sanna 2026-12-26: "add paintbucket"), ritad i kod som papperet och filten: en plåthink med handtag, färgen
+/// syns i öppningen och en droppe har runnit över kanten. (x, y) = bottnens mitt på golvet
+fn hinken<'a>(ctx: C<'_, 'a, '_>, x: f64, y: f64, z: f64) -> S<'a> {
+    const KROPP: &str = "M-78 -118 L-65 -11 Q-63 0 -50 0 L50 0 Q63 0 65 -11 L78 -118 Z";
+    const HANDTAG: &str = "M-73 -122 C-80 -208 80 -208 73 -122";
+    const DROPPE: &str = "M-44 -112 C-45 -84 -40 -60 -30 -60 C-20 -60 -17 -84 -15 -108 Z";
+    let kr = 3. / z + 2.;   // den vita kanten: 3 px i bild + 1 % av höjden
+    svgr!(<g>{skugga(x, y + 2., 96., 11.)}<g transform={format!("translate({x} {y})")} filter="url(#boil-v)">
+        <g fill="#fff" stroke="#fff" stroke-width={2. * kr} stroke-linejoin="round"><path d={KROPP} /><ellipse cx="0" cy="-118" rx="80" ry="21" /></g>
+        <path d={HANDTAG} fill="none" stroke="#fff" stroke-width={9. + 2. * kr} stroke-linecap="round" />
+        <path d={HANDTAG} fill="none" stroke="#8C9DB0" stroke-width="9" stroke-linecap="round" />
+        <path d={KROPP} fill="#BCCAD9" />
+        <clipPath id="hinkform"><path d={KROPP} /></clipPath>
+        <g clip-path="url(#hinkform)">
+            <path d="M-52 -118 L-44 0 L-22 0 L-28 -118 Z" fill="#DDE5EE" opacity="0.75" />
+            <path d="M40 -118 L34 0 L66 0 L80 -118 Z" fill="#A3B4C6" opacity="0.6" />
+            <path d="M-70 -30 Q0 -18 70 -30" fill="none" stroke="#9EAFC2" stroke-width="5" stroke-linecap="round" />
+            <g opacity="0.3">{bild(ctx, "vaggkorn.png", [-512., -600., 1024., 1024.])}</g>
+        </g>
+        <ellipse cx="0" cy="-118" rx="80" ry="21" fill="#9EAFC2" />
+        <ellipse cx="0" cy="-117" rx="69" ry="14.5" fill="#E04A37" />
+        <path d="M-46 -121 Q-10 -129 30 -124" fill="none" stroke="#F0735F" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+        <path d={DROPPE} fill="#E04A37" />
+    </g></g>)
+}
+
 impl Filmen {
     #[allow(clippy::new_without_default)]
     pub fn new() -> Self {
@@ -178,6 +205,7 @@ impl Video for Filmen {
                 <g transform={format!("translate({x} {y})")}><g filter="url(#penselstreck)">
                     <clipPath id="hjartform"><path d={linje(&konturen) + "Z"} /></clipPath>
                     <g clip-path="url(#hjartform)">{if f.is_empty() { Svgr::empty() } else { svgr!(<path d={linje(&f)} fill="none" stroke="#E04A37" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />) }}</g>{halv(&a)}{halv(&c)}</g></g></g>) });
+        let hink = nar(w.mala + HINK[0], 300., &|| hinken(ctx, w.mala + HINK[0], HINK[1], z));
         let pensel = nar(w.mala + 300., 400., &|| if haller(Sak::Pensel) { Svgr::empty() } else { ens("pensel-golv", w.mala, Sak::Pensel, PENSEL_GOLV) });
         let torsdag = nar(w.pall + 400., 500., &|| { const P: f64 = 0.5; let (x, y) = (w.pall + 180., 862.);   // pallen speglad: det höga steget mot älgen
             let topp = |hx: f64, hy: f64| [x + (760. - hx) * P, y - (529. - hy) * P];
@@ -189,7 +217,7 @@ impl Video for Filmen {
                 <clipPath id="traven"><rect x={lag_[0] - 120.} y={lag_[1] - 120.} width="240" height="122" /></clipPath><g clip-path="url(#traven)">{trave}</g>
                 {if t < T("23") + 2.5 { ens("pannkaka-tallrik", w.pall, Sak::Pannkaka, PANNKAKA) } else { Svgr::empty() }}</g>) });
         let fredag = nar(w.filt + 330., 200., &|| if (T("28") + FILT_UPP..T("31")).contains(&t) { Svgr::empty() } else { svgr!(<g>{skugga(w.filt + 350., 866., 190., 15.)}{sak(ctx, "yllefilt.png", [1024., 1024.], [512., 800.], [w.filt + 350., 862.], 0.36)}</g>) });
-        let sandladan = nar(w.sand, 900., &|| bild(ctx, "sandlada-lag.png", [w.sand + LADX - 820., 912. - 640. * 1640. / 1858., 1640., 658. * 1640. / 1858.]));
+        let sandladan = nar(w.sand, 900., &|| svgr!(<g>{skugga(w.sand + LADX, LADTOPP + 646. * LADHOJD, 835., 15.)}<image href={ctx.get_image("sandlada-lag.png").expect("sandlådan").href()} x={w.sand + LADX - 820.} y={LADTOPP} width="1640" height={658. * LADHOJD} preserveAspectRatio="none" /></g>));
         let hog = |x: f64, br: f64| bild(ctx, "sandhog.png", [x - br / 2., SANDY + 43. - br * 0.24, br, br * 0.24]);
         let spade = nar(w.sand, 900., &|| if haller(Sak::Spade) { Svgr::empty() } else { svgr!(<g transform={v::plats(w.sand - 425., SANDY - 24., false)}>{ella::sak_ensam(ctx, "spade-hog", Sak::Spade, [600., 985., 7.])}</g>) });
         let kudden = nar(w.kudde, 500., &|| svgr!(<g>{skugga(w.kudde - 20., MARK + 2., 440., 20.)}{bild(ctx, "golvkudde.png", [w.kudde - 470., MARK + 6. - 900. * 681. / 1763., 900., 900. * 681. / 1763.])}</g>));
@@ -229,7 +257,7 @@ impl Video for Filmen {
             {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
             <g transform={format!("scale({z}) translate({:.2} {:.2})", b - k.x, 540. / z - k.y)}>
                 {vaggar}{namn}{remsa}
-                {kroken}{tisdag}{torsdag}{fredag}{mandag}{pensel}
+                {kroken}{tisdag}{torsdag}{fredag}{mandag}{hink}{pensel}
                 {sandladan}{kudden}{spade}
                 {if bada { svgr!(<g>{skugga(w.bad, MARK + 4., 330., 20.)}{kantskum(t, false)}</g>) } else { Svgr::empty() }}
                 {alg1}{emellan}{alg2}
@@ -238,7 +266,7 @@ impl Video for Filmen {
             </g>
             <text x="960" y="580" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="170" fill="#8A5E3F" filter="url(#krita)" opacity={v::titel(t)}>"Älgens vecka"</text>
             {marken}
-            <rect width="1920" height="1080" fill="#1B2A5C" opacity={0.22 * v::natt(t)} />
+            <rect width="1920" height="1080" fill="#22338C" opacity={0.26 * v::natt(t)} />
         </svg>)
     }
 }

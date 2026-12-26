@@ -1,4 +1,6 @@
 // Klistras in i Studios sida (javascript_tool) en gång per kanal. Byt CH till den aktiva kanalens namn.
+// 26/12: klarar också engelska, svenska, december och shorts (utan miniatyr, taggar, spellista). Bara syntaxen är testad: kör en film ensam först.
+// lk.b() tar spellistorna ur JSON-filen (pl); för de 15 från 25/12 skickas de med: lk.b(['Bajki w książeczce'])
 const CH='Mała Kredka';
 const B='http://127.0.0.1:8771/',W=ms=>new Promise(r=>setTimeout(r,ms)),n=s=>(s||'').replace(/\s+/g,' ').trim(),V=e=>!!e&&e.offsetParent!==null;
 const till=async(f,ms,m)=>{for(let t=0;t<ms;t+=300){const r=f();if(r)return r;await W(300)}throw new Error('timeout '+m)};
@@ -16,26 +18,26 @@ async a(K){
   if(b.size!==j.size)throw new Error('size');
   const dt=new DataTransfer();dt.items.add(new File([b],K+'.mp4',{type:'video/mp4'}));i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));
   await till(()=>D()?.querySelectorAll('#textbox').length>=2&&V(D().querySelector('#textbox')),20000,'form');lk.cur=K;lk.j=j;await W(2500);
-  if(/gräns|24 timmar/.test(D().innerText))throw new Error('DAILY LIMIT');return K+' started'},
+  if(/uppladdningsgräns|24 timmar/.test(D().innerText))throw new Error('DAILY LIMIT');return K+' started'},
 // b: text, miniatyr, barn, taggar, spellistor (P), språk; slutar med datumfältet markerat
-async b(P){
-  const d=D(),j=lk.j,K=lk.cur;await till(()=>n(d.querySelector('#textbox').innerText)===K.replace('-',' '),8000,'autotitle');await W(800);
+async b(P=lk.j.pl||[]){
+  const d=D(),j=lk.j,K=lk.cur,short=!j.thumbsize;await till(()=>n(d.querySelector('#textbox').innerText)===K.replace('-',' '),8000,'autotitle');await W(800);
   const [t,s]=d.querySelectorAll('#textbox');
   for(const [e,v] of [[t,j.title],[s,j.desc]]){e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,v);await W(500)}
-  const p=await fetch(B+K+'.png',{cache:'no-store'}).then(r=>r.blob());if(p.size!==j.thumbsize)throw new Error('thumb');
-  const dt=new DataTransfer();dt.items.add(new File([p],K+'.png',{type:'image/png'}));const f=d.querySelector('#file-loader');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}));
+  if(!short){const p=await fetch(B+K+'.png',{cache:'no-store'}).then(r=>r.blob());if(p.size!==j.thumbsize)throw new Error('thumb');
+  const dt=new DataTransfer();dt.items.add(new File([p],K+'.png',{type:'image/png'}));const f=d.querySelector('#file-loader');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}));}
   d.querySelector('[name=VIDEO_MADE_FOR_KIDS_MFK]').click();d.querySelector('#toggle-button').click();
-  const g=await till(()=>d.querySelector('input[aria-label=Taggar]'),6000,'tags');await W(500);g.focus();document.execCommand('insertText',false,j.tags+',');await W(800);
-  d.querySelector('ytcp-text-dropdown-trigger').click();
+  const g=await till(()=>d.querySelector('input[aria-label=Taggar]'),6000,'tags');await W(500);if(j.tags){g.focus();document.execCommand('insertText',false,j.tags+',');await W(800)}
+  let on=[];if(P.length){d.querySelector('ytcp-text-dropdown-trigger').click();
   const pd=await till(()=>{const x=document.querySelector('ytcp-playlist-dialog');return V(x?.querySelector('label'))&&x},8000,'pl');await W(2500);
   const all=[...pd.querySelectorAll('label')];
   for(const l of all){const c=l.querySelector('ytcp-checkbox-lit');if(P.includes(n(l.innerText))&&!c.checked){c.click();await W(300)}}
-  const on=all.filter(l=>l.querySelector('ytcp-checkbox-lit').checked).map(l=>n(l.innerText));
+  on=all.filter(l=>l.querySelector('ytcp-checkbox-lit').checked).map(l=>n(l.innerText));
   if(on.length!==P.length)throw new Error('playlists '+on+' / '+all.map(l=>n(l.innerText)));
-  [...pd.querySelectorAll('ytcp-button')].find(b=>n(b.innerText)==='Klart').click();await W(900);
+  [...pd.querySelectorAll('ytcp-button')].find(b=>n(b.innerText)==='Klart').click();await W(900)}
   const li=d.querySelector('#language-input');(li.querySelector('ytcp-dropdown-trigger')||li).click();const L=K.slice(-2);
-  (await till(()=>[...document.querySelectorAll('tp-yt-paper-item[test-id='+L+']')].find(V),6000,'lang')).click();await W(900);
-  const r={t:n(t.innerText)===n(j.title),s:n(s.innerText)===n(j.desc),tags:d.querySelectorAll('ytcp-chip').length===j.tags.split(',').length,kids:d.querySelector('[name=VIDEO_MADE_FOR_KIDS_MFK]').getAttribute('aria-checked')==='true',lang:(L==='de'?/Tyska/:/Polska/).test(li.innerText)};
+  const LN={de:/^Tyska$/,pl:/^Polska$/,sv:/^Svenska$/,en:/^Engelska \(USA\)$/}[L];(await till(()=>[...document.querySelectorAll('tp-yt-paper-item')].find(e=>V(e)&&LN.test(n(e.innerText))),6000,'lang')).click();await W(900);
+  const r={t:n(t.innerText)===n(j.title),s:n(s.innerText)===n(j.desc),tags:d.querySelectorAll('ytcp-chip').length===(j.tags?j.tags.split(',').length:0),kids:d.querySelector('[name=VIDEO_MADE_FOR_KIDS_MFK]').getAttribute('aria-checked')==='true',lang:{de:/Tyska/,pl:/Polska/,sv:/Svenska/,en:/Engelska \(USA\)/}[L].test(li.innerText)};
   if(Object.values(r).includes(false))throw new Error(JSON.stringify(r));
   d.querySelector('#step-badge-3').click();await till(()=>V(d.querySelector('#second-container-expand-button')),8000,'vis');await W(500);
   d.querySelector('#second-container-expand-button').click();await W(1000);d.querySelector('#datepicker-trigger').click();
@@ -43,7 +45,7 @@ async b(P){
 // t: markera tidsfältet
 async t(){const i=D().querySelector('ytcp-datetime-picker input');i.focus();i.click();i.select();return i.value},
 // c: kontrollera datum och tid mot JSON-filen, schemalägg, ge länken
-async c(){const d=D(),j=lk.j,m=['jan.','feb.'];const w=+j.date.slice(8)+' '+m[+j.date.slice(5,7)-1]+' 2027';
+async c(){const d=D(),j=lk.j,m={'01':'jan.','02':'feb.','12':'dec.'};const w=+j.date.slice(8)+' '+m[j.date.slice(5,7)]+' '+j.date.slice(0,4);
   const got=[n(d.querySelector('#datepicker-trigger').innerText),d.querySelector('ytcp-datetime-picker input').value];
   if(got[0]!==w||got[1]!==j.time)throw new Error('want '+w+' got '+got);
   const u=[...d.querySelectorAll('a')].map(a=>a.href).find(h=>/youtu\.be/.test(h));

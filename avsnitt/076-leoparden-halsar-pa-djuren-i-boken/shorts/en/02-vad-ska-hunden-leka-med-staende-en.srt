@@ -1,0 +1,24 @@
+1
+00:00:00,290 --> 00:00:02,690
+A dog! Hi, doggy!
+
+2
+00:00:04,690 --> 00:00:06,330
+Do you want to play, doggy?
+
+3
+00:00:11,430 --> 00:00:14,020
+Hmm… what can we play with?
+
+4
+00:00:16,620 --> 00:00:20,920
+The crayon is drawing something long and skinny. Can you guess?
+
+5
+00:00:25,120 --> 00:00:28,000
+A stick! Here you go, little leopard.
+
+6
+00:00:30,100 --> 00:00:31,380
+Thank you, crayon!
+

@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 104 The Bus to the Savanna
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-104-en.mp4` (4:44). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *savanna*, etikett *Learn Words*, 5 min. Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4` (4:45). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *savanna*, etikett *Learn Words*, 5 min. Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Bus to the Savanna* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
@@ -24,15 +24,15 @@ On the way, the bus stops for a little break. The teddy bear drinks warm milk an
 A little trip for toddlers, about 1–3 years old, with animals to learn and things to guess.
 
 0:00 The bus to the savanna
-0:30 Who's eating leaves? A giraffe!
+0:31 Who's eating leaves? A giraffe!
 1:02 Who's hiding over there? A lion!
 1:33 Stripes! Who's that? A zebra!
-2:02 Snack time with the teddy bear
-2:22 The crayon draws the sun
-2:39 The crayon draws a tree
-2:54 The crayon draws water
+2:03 Snack time with the teddy bear
+2:23 The crayon draws the sun
+2:40 The crayon draws a tree
+2:55 The crayon draws water
 3:21 Who's making that sound? An elephant!
-3:54 Everything we saw
+3:55 Everything we saw
 4:14 We're here! Thank you, bus!
 4:25 Bye-bye, savanna!
 

@@ -11,7 +11,7 @@ Uppdaterat 2026-12-26 ca 04.10. **Förhandsvisningen är klar och ligger under *
 
 ## Kvar
 
-1. Sannas synpunkter på `ABC-p4`, och hennes ja till rösten (tidigast 28/12).
+1. Sannas synpunkter på `ABC-p4`, om hon har några. Rösten: **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja.
 2. Ingen har lyssnat på ljudet, inte heller på de två nya: `popcorn-1` och `ugnslucka-1`.
 3. Pulkan är liten i helbilden (`h1`). Storleken sätts i motorn (`kortet` i `scen.rs`, högst 300 px bred), så den är inte ändrad här.
 4. `klonk` är CC BY (jorickhoofd): ska med i YouTube-texten.

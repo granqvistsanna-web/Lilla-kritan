@@ -1,13 +1,21 @@
 # Läget för ABC väska M
 
-Uppdaterad 2026-12-26 kl. 06.00. Planeringen har släppt scenen (förhandsvisning, `ABC-m4`). Ingen röst, commit eller push.
+Uppdaterad 2026-12-26 kl. 07.15. Ingen röst, commit eller push.
 
-**Scenen** (`../abc-vaska/m/`, följ `../abc-vaska/MOTORN-KLAR.md`)
+**Scenen** (`../abc-vaska/m/`): **klar för granskning som `ABC-m4`** (07.11, 4:28, 960x540, textremsa i stället för röst)
 - [x] mappen, `m/bilder.py`, media, mått, mopedljudet (`moped-leksak`, Freesound 448131, CC0)
-- [x] `m/src/film.rs` skriven i sin helhet, första utkastet
-- [ ] greppen i stillbild: mopeden, tandborsten, tornet, uttrycken med hakremmen
-- [ ] `mat-hand.py`, ljud och tider
-- [ ] förhandsvisning, `qa-film.sh`, granskning, `ABC-m4`
+- [x] `m/src/film.rs`, greppen provade i stillbild, `mat-hand.py`
+- [x] `qa-film.sh` tom efter kolon, `qa-blixt.py` 1 ruta (snabb blinkning vid klunken, inget fel)
+- [x] oberoende granskning, 15 fynd. Rättat: allt utom det nedan
+- [x] ändringarna mot manuset står sist i `manus.md`
+
+**Kvar från granskningen:** vänster arm sticker rakt ut under färden (riggens vila). Ute kommer älgen in före väskan, som i de andra filmerna (motorns `bonk`).
+
+**Inte kontrollerat:** ingen har lyssnat på ljudet, rörelsen är bedömd ur bildark, och filmen är bara renderad i 960x540.
+
+**Fällor för R och L:** motorns klippruta för sakerna i väskan slutar vid x 6000, så lägg inte utflyktens platser längre bort. Kör alltid `bygg-media.py` till slut: stannar `bilder.py` på ett fel får bilderna inte egna mått, och då byter armar plats i enstaka rutor. Tider mot `m.t0(…)` jämförs med `- 1e-4`, annars blir första rutan efter ett klipp tom.
+
+**Nästa:** Sannas svar, sedan rösten (`rost.txt`, tidigast 28/12) och tiderna efter tagningarna.
 
 **Bilderna** (klara)
 
@@ -48,3 +56,5 @@ Uppdaterad 2026-12-26 kl. 06.00. Planeringen har släppt scenen (förhandsvisnin
 **Använda skämt** (det tokiga, tråden, bokstavens skämt): se tabellen *Charmen* sist i planen.
 
 **Ändras ett manus:** ändra också `rost.txt`, tabellen *Tagningarna*, läsfilen och raden i planen.
+
+**Modellen i Flow:** M:s fem bilder beställdes utan `model`, så det är okänt om de gjordes med Nano Banana 2.1 eller 3. Nya bilder görs med `Nano Banana 2.1` (Sanna 26/12).

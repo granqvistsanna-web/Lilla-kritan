@@ -1,0 +1,20 @@
+1
+00:00:00,250 --> 00:00:01,110
+Hörst du das?
+
+2
+00:00:07,010 --> 00:00:08,350
+Wer macht denn da muh?
+
+3
+00:00:11,750 --> 00:00:14,220
+Eine Kuh! Hallo, liebe Kuh!
+
+4
+00:00:17,520 --> 00:00:19,410
+Oh, die Kuh hat Hunger.
+
+5
+00:00:20,110 --> 00:00:21,930
+Da kommt der Leopard mit dem Futter!
+

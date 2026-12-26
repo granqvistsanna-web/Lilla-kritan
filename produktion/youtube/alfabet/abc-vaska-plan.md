@@ -237,6 +237,10 @@ Lova alltså inte hela alfabetet i titlarna.
 1. *Förarbete* (behöver inte motorn): manuset i samma form som [`packa-k/manus.md`](packa-k/manus.md), kontrollerat mot reglerna; bilderna i Flow (0 krediter), valda av sessionen, urklippta med rätt kant, `tonkant` på ljusa saker; plagget på älgen med provbild; siluetter och konturer; väskan i bokstavens färg; ljuden till letandet och skämten; `rost.txt` med v4-taggar.
 2. *Scenen* (när motorn finns): bokstavens mapp på motorn, förhandsvisning utan röst med replikerna som textremsa (`--snabb`, genom `verktyg/rendera-plats.sh`), `qa-film.sh`, täta bilder runt kast och landningar, en oberoende granskning av hela filmen, och sedan feedbacksidan under *Att granska* som `ABC-<b>4`.
 
+**Rösten till K, S, P och T (6 940 tecken):** **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja. Rösten läggs i filmerna av det schemalagda jobbet `abc-vaska-malin-28-dec` samma dag kl. 17.20. B och M, R, L, V, G, D och F är inte godkända för inspelning.
+
+**Flow-modellen:** alla bilder görs med `model: "Nano Banana 2.1"`, utskrivet i varje scen, aldrig 3 (Sanna 26/12: *"use 2.1 model not 3"*).
+
 **Ramar för natten 26/12 (managersessionen):** högst **två byggande sessioner** åt gången (cargo och rendering), eftersom sju andra sessioner delar datorn och dess två renderplatser. En rendering per session genom `rendera-plats.sh`, och stopp under 15 GB ledigt. Därför gör S, P och T bara förarbetet (steg 1) och avslutar sin tur; huvudsessionen släpper fram scenbyggena ett i taget bredvid K. Ingen röst före 28/12 och inget nytt i inspelningskön som godkänt. Nya manus går till Sanna som text att läsa (`att-lasa.md` per bokstav, och `abc-vaska-m-r-l-v-g-d-f-att-lasa.md`). `packa-b` står på QA-sessionens lista: ändras B eller något delat som B beror på, säg till den. `packa-b` och `packa-k` döps inte om. Commit, push, YouTube, krediter och raderingar väntar på Sannas eget ord.
 
 **Vågorna.** Förarbete (manus, bilder, urklipp, ljud) får gå i fyra till fem sessioner åt gången. Scenbyggen: två åt gången, nästa startar när en blir klar.
@@ -250,6 +254,7 @@ Lova alltså inte hela alfabetet i titlarna.
 | S | att granska | 26/12: förhandsvisningen ligger som `ABC-s4` (5:02, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 1 833 tecken, tidigast 28/12). Se [`abc-vaska-s/LAGE.md`](abc-vaska-s/LAGE.md) |
 | P | manus, bilder och scenen | 26/12 kl. 04.10: förhandsvisningen uppladdad som `ABC-p4` under *Att granska* (4:37, textremsa, ingen röst), oberoende granskad och rättad. `rost.txt` klar (60 repliker, 1 714 tecken), väntar på Sannas ja. Se [`abc-vaska-p/LAGE.md`](abc-vaska-p/LAGE.md) |
 | T | att granska | 26/12: förhandsvisningen ligger som `ABC-t4` (4:40, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 64 repliker, 1 726 tecken, tidigast 28/12). Se [`abc-vaska-t/LAGE.md`](abc-vaska-t/LAGE.md) |
+| M | att granska | 26/12: förhandsvisningen ligger som `ABC-m4` (4:28, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 61 repliker, 1 713 tecken, tidigast 28/12). Se [`abc-vaska-m/LAGE.md`](abc-vaska-m/LAGE.md) |
 
 **Efter förhandsvisningarna:** Malins tagningar (ca 1 500–1 800 tecken per film, alltså runt 20 000 tecken för elva filmer) spelas in först när Sanna sagt ja till tecknen. Därefter mäts tiderna om, textremsan tas bort, och filmen får titelbild, prenumerera-kort, outro, miniatyr och YouTube-text.
 

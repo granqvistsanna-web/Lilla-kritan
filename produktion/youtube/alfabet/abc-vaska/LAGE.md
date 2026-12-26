@@ -10,7 +10,7 @@ Uppdateras efter varje delsteg. Senast 2026-12-26 ca kl. 02.30.
 
 ## Nästa
 1. Sannas feedback på `ABC-k4`.
-2. Malins inspelning efter Sannas ja (1 667 tecken, `../packa-k/inspelning.md`), tidigast 28/12.
+2. Malins inspelning (1 667 tecken, `../packa-k/inspelning.md`). **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja.
 3. Lyssna på ljudet, särskilt xylofontonerna. Ingen har hört det.
 
 ## Kommandon (från `k/`, `export PATH="$HOME/.cargo/bin:$PATH"`)

@@ -425,3 +425,5 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Mackan (rund, och påläggen lösa) | [macka.md](macka.md) | ABC väska M (Kritans ABC recept 4) |
 | Halva melonen | [melon-halv.md](melon-halv.md) | ABC väska M (Kritans ABC recept 4) |
 | Blå mopeden (ABC) | [moped-bla-abc.md](moped-bla-abc.md) | ABC väska M (Kritans ABC recept 4) |
+| Roboten | [robot.md](robot.md) | ABC väska R (Kritans ABC recept 4) |
+| Rosen | [ros.md](ros.md) | ABC väska R (Kritans ABC recept 4) |

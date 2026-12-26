@@ -58,6 +58,10 @@ for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'119 sydpolen {k}
 # 120 Bussen till havet, Sanna 25/12: "Ja, spela in", sedan "28 kör vi på det"; en tagning per del
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'120 havet {k}/5', 'sv', f'avsnitt/120-bussen-till-havet/rost-{f}.txt', f'bussen-till-havet/tagning-{k}.mp3', 'bussen-till-havet')
 tag('dinoland-3 nya rader', 'sv', 'produktion/da2/dinon-gommer-sig/rost-2026-12-28.txt', 'dinon-gommer-sig/tagning-nya-1.mp3')   # Sanna 25/12: "Ja, spela in"; bara de 17 nya raderna (räkningen, Nu kommer jag!, trollsländan); delas till produktion/da2/dinon-gommer-sig/rost/
+# ABC väska K, S, P, T: Sanna 26/12: "Ja, spela in" (6 940 tecken, en gång var); sex tagningar per film
+for b, m, delar in (('K', 'packa-k', ((1, 12), (13, 19), (20, 25), (26, 37), (38, 45), (46, 61))), ('S', 'abc-vaska-s', ((1, 12), (13, 19), (20, 25), (26, 38), (39, 46), (47, 62))),
+                    ('P', 'abc-vaska-p', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 60))), ('T', 'abc-vaska-t', ((1, 12), (13, 18), (19, 23), (24, 36), (37, 46), (47, 64)))):
+    for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/{m}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)
 # Väntar på Sannas ja till tecknen (manusen är godkända)
 # 122 Bussen till hagen: Sanna har inte sett manuset än, så den väntar på hennes ja
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'122 hagen {k}/5', 'sv', f'avsnitt/122-bussen-till-hagen/rost-{f}.txt', f'bussen-till-hagen/tagning-{k}.mp3', 'bussen-till-hagen', ja=False)

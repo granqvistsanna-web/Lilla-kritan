@@ -33,7 +33,7 @@ pub fn liv((fil, _): Bild) -> (f64, f64) {
     match fil {
         f if f == TRAD.0 || f == TRAD_LITEN.0 => (0.5, 0.3), f if f == BUSKE.0 || f == BUSKE_LITEN.0 => (0.6, 0.46),
         f if f == STANGSEL.0 || f == STANGSEL_KORT.0 || f == STANGSEL_LITEN.0 => (0., 0.46), f if f == DAMM.0 || f == DAMM_FIKA.0 || f == NACKROS.0 => (0., 0.),
-        f if f == VASS.0 => (1.4, 0.), f if f == APPLE.0 || f == APPLE_FIKA.0 => (0., 0.45), _ => (2.2, 0.42) }
+        f if f == VASS.0 => (1.4, 0.), f if f == APPLE.0 => (0., 0.45), _ => (2.2, 0.42) }
 }
 /// en sak med mitten nertill på (x, botten). extra: grader utöver vinden
 pub fn stall<'a>(t: f64, b: Bild, [x, botten, h]: [f64; 3], vand: bool, extra: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -129,7 +129,7 @@ fn platser(djur: Djur) -> [&'static [Plats]; 2] {
         Hast => [&[(GRAS, 330., 790., 180., false)], &[(BUSKE, 496., 540., 330., false), (BUSKE, 758., 804., 690., false), (TUVA_BLOM, 300., 812., 88., false)]],
         Anka => [&[(GRAS_BLOM, -560., 742., 170., true), (VASS, 330., 700., 270., false), (DAMM, 0., 834., 240., false), (NACKROS, 235., 806., 74., false)], &[]],
         Hund => [&[], &[(BUSKE, 550., 800., 250., true), (BUSKE, 110., 802., 250., true), (BUSKE, 335., 804., 312., false), (GRAS, 40., 807., 170., true), (GRAS_BLOM, 240., 808., 180., false), (GRAS, 470., 808., 200., false)]],
-        Get => [&[(TRAD, -140., 792., 690., false), (STANGSEL_KORT, 760., 790., 330., false)], &[(BUSKE, 640., 800., 290., true), (BUSKE, 210., 802., 236., true), (BUSKE, 475., 804., 318., false), (GRAS, 150., 807., 170., true), (GRAS_BLOM, 350., 808., 190., false), (GRAS, 580., 808., 210., false)]],
+        Get => [&[(TRAD, -140., 792., 690., false), (STANGSEL_KORT, 780., 790., 236., false)], &[(BUSKE, 640., 800., 290., true), (BUSKE, 210., 802., 236., true), (BUSKE, 475., 804., 318., false), (GRAS, 150., 807., 170., true), (GRAS_BLOM, 350., 808., 190., false), (GRAS, 580., 808., 210., false)]],
     }
 }
 
@@ -225,7 +225,8 @@ impl StoppFilm {
         ([v / 2., 560.], 1920. / v)
     }
 
-    /// dockan: delarna i ordning med sin vita kant, en mjuk skugga på delarna under, gul kritkontur på ordet
+    /// dockan: underst hela djurets vita kant (delarna med kant, i vitt), ovanpå delarna utan kant (-utan) i ordning, så att den vita kanten bara går runt djuret
+    /// och kritlinjen ensam skiljer benen från kroppen (Sanna 26/12). En mjuk skugga på delarna under, gul kritkontur på ordet
     fn hg_docka<'a>(&self, l: &Lage, p: &Pose, id: &str, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let vr = |d: &str, v: f64| format!("rotate({v:.2} {} {})", self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"]));
         let ner = self.rv(&["ligger", "0"]) * p.ligg; let [dx, dy, kr] = p.kropp;
@@ -239,13 +240,14 @@ impl StoppFilm {
         let namn = self.stopp.djur.trim_end_matches("liten");
         let lager: Vec<(&str, String)> = self.rigg["lager"].as_array().unwrap().iter().filter_map(|d| d.as_str()).filter(|d| !(p.vatten && (d.starts_with("ben") || p.dyk > 0.765 && *d == "huvud")))          // huvudet under ytan ritas inte: annars ligger dess vita kant kvar som ett streck på vattnet
             .map(|d| (d, tr(d))).collect();
-        let bild = |d: &str, tr: &str, filter: &str| ctx.get_image(&format!("hagen-{}-{d}.png", self.stopp.djur)).map(|im| { let r = |i: usize| RUTOR.with(|r| r[namn][d][i].as_f64().unwrap());
+        let rita = |d: &str, tr: &str, filter: &str, q: &str| ctx.get_image(&format!("hagen-{}-{d}{q}.png", self.stopp.djur)).map(|im| { let r = |i: usize| RUTOR.with(|r| r[namn][d][i].as_f64().unwrap());
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x={r(0)} y={r(1)} width={r(2)} height={r(3)} preserveAspectRatio="none" filter={filter.to_string()} />) });
-        let alla = |n: usize| lager[..n].iter().filter_map(|(d, tr)| bild(d, tr, "")).collect::<Vec<_>>();
-        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, alla(lager.len()), l.gul[0], l.gul[1], [512., 600.], [-60., -20., 1144., 1064.])];
+        let bild = |d: &str, tr: &str, filter: &str| rita(d, tr, filter, "-utan");
+        let alla = |n: usize, q: &str| lager[..n].iter().filter_map(|(d, tr)| rita(d, tr, "", q)).collect::<Vec<_>>();
+        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, alla(lager.len(), ""), l.gul[0], l.gul[1], [512., 600.], [-60., -20., 1144., 1064.]), fframes::svgr!(<g filter="url(#vitt)">{alla(lager.len(), "")}</g>)];
         for (i, (d, tr)) in lager.iter().enumerate() {
             if i > 0 { let mid = format!("{id}{i}");
-                ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-80" y="-80" width="1184" height="1184"><g filter="url(#vitt)">{alla(i)}</g></mask>
+                ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-80" y="-80" width="1184" height="1184"><g filter="url(#vitt)">{alla(i, "-utan")}</g></mask>
                     <g mask={format!("url(#{mid})")}>{bild(d, tr, "url(#lskugga)")}</g></g>)); }
             let kak = match self.stopp.djur { "hast" => Some(([124., 556.], [250., 520.])), "get" => Some(([126., 543.], [250., 520.])), _ => None }.filter(|_| *d == "huvud" && p.kak > 0.3);
             if let Some((c, led)) = kak {
