@@ -25197,5 +25197,13 @@
   "file": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
   "status": "pagar",
   "name": "125 Älgen dukar till fika (animatik)"
+ },
+ "093-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-ny-1226-1612.mp4",
+  "duration": 203.7,
+  "rendered": "2026-12-26 16:12 (Vägen blinkar inte längre (1:19, 2:02, 2:26). Kycklingarna har samma gula färg och lyktan bränner inte ut marken (2:00-2:17). Hönans Z syns i närbilden. Vid ladan (2:28) syns nu alla djuren och alla stjärnor, men ladan och fönstret är mindre. Ljudet är oförändrat. Går ut 16 januari.)",
+  "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-qa.mp4",
+  "status": "granska",
+  "name": "093 God natt, bondgården, rättad"
  }
 }
