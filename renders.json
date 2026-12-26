@@ -1,22 +1,6 @@
 {
- "at": 1798265017,
+ "at": 1798265018,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/",
-   "vad": "render",
-   "koad": 1798262892,
-   "start": 1798263042,
-   "slut": 1798263140,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798263074,
-   "start": 1798263074,
-   "slut": 1798263510,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
@@ -117,7 +101,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798264762,
-   "start": 1798264762
+   "start": 1798264762,
+   "slut": 1798265017,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-stopp",
    "vad": "render",
    "koad": 1798264896,
-   "start": 1798265016
+   "start": 1798265016,
+   "slut": 1798265016,
+   "kod": 134
   }
  ]
 }
