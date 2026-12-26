@@ -24606,5 +24606,13 @@
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/de/01-en-rod-pulka-staende-de.mp4",
   "status": "pagar",
   "name": "Short 066-1 stående: Ein roter Schlitten! 🛷🐰 (tyska)"
+ },
+ "JP-short-066-1-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-066-1-pl-1226-0333.mp4",
+  "duration": 31.6,
+  "rendered": "2026-12-26 03:33 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/pl/01-en-rod-pulka-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 066-1 stående: Czerwone sanki! 🛷🐰 (polska)"
  }
 }
