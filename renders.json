@@ -1,5 +1,5 @@
 {
- "at": 1798261866,
+ "at": 1798261870,
  "jobb": [
   {
    "text": "jamfor.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/prov/render-prov.mjs --en",
    "vad": "kort bit",
-   "koad": 1798261554
+   "koad": 1798261554,
+   "start": 1798261870
   },
   {
    "text": "okänt jobb",
