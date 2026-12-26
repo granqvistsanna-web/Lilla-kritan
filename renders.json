@@ -1,5 +1,5 @@
 {
- "at": 1798282064,
+ "at": 1798282882,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -126,6 +126,11 @@
    "start": 1798281114,
    "slut": 1798282011,
    "kod": 0
+  },
+  {
+   "text": "klart.sh",
+   "vad": "render",
+   "koad": 1798282882
   }
  ]
 }
