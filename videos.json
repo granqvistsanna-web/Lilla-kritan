@@ -25165,5 +25165,13 @@
   "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-qa.mp4",
   "status": "granska",
   "name": "116 Borsta tänderna på bondgården (rättad)"
+ },
+ "075-hona": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/075-hona-1226-1449.mp4",
+  "duration": 13.8,
+  "rendered": "2026-12-26 14:49 (Förslag, inte inlagt i filmen (4:24–4:31). Först som det är nu, sedan en kort paus, sedan förslaget: hönan böjer sig djupare så att näbben kommer närmare kornen. Välj nu eller förslaget.)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/hona-fore-efter.mp4",
+  "status": "granska",
+  "name": "075 Förslag: hönan når kornen"
  }
 }
