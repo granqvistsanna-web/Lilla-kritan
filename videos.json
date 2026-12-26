@@ -23244,9 +23244,11 @@
   "duration": 333.5,
   "rendered": "2026-12-25 04:31 (polska, spår A 24/12, molnet)",
   "file": "avsnitt/046-kaninen-gar-till-doktorn/film/avsnitt-046-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "046 Kaninen går till doktorn (polska)",
-  "approved": 1798172752658
+  "approved": 1798172752658,
+  "publish": "2027-01-31 17:00",
+  "youtube": "https://youtu.be/TIlKTyz1pN0"
  },
  "dinoland-dal-landskap": {
   "stills": [
