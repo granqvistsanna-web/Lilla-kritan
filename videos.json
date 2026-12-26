@@ -21393,7 +21393,7 @@
   "duration": 345.4,
   "rendered": "2026-12-24 13:49 (engelska, full kvalitet, Shanny)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "078 Räven och paraplyet i boken (engelska)",
   "manus": [
    [
@@ -21713,7 +21713,9 @@
    ]
   ],
   "manusAt": "2026-12-24 13:49",
-  "approved": 1798116647336
+  "approved": 1798116647336,
+  "publish": "2027-01-24 09:00",
+  "youtube": "https://youtu.be/KtP-VAucQPk"
  },
  "026-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/026-de-1224-1501.mp4",
