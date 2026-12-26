@@ -24582,5 +24582,13 @@
   "file": "avsnitt/064-vintern-i-boken/shorts/de/02-rulla-rulla-snoboll-staende-de.mp4",
   "status": "pagar",
   "name": "Short 064-2 stående: Bauen wir einen Schneemann? ⛄ (tyska)"
+ },
+ "JP-short-064-2-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-pl-1226-0332.mp4",
+  "duration": 33.5,
+  "rendered": "2026-12-26 03:32 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/064-vintern-i-boken/shorts/pl/02-rulla-rulla-snoboll-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 064-2 stående: Ulepimy bałwanka? ⛄ (polska)"
  }
 }
