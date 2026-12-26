@@ -1,14 +1,6 @@
 {
- "at": 1798267685,
+ "at": 1798267698,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798266642,
-   "start": 1798266643,
-   "slut": 1798266907,
-   "kod": 0
-  },
   {
    "text": "still.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/020-grisen-badar/scener/badet",
    "vad": "kort bit",
    "koad": 1798267557,
-   "start": 1798267603
+   "start": 1798267603,
+   "slut": 1798267698,
+   "kod": 0
   },
   {
    "text": "rendera.mjs",
