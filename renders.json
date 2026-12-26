@@ -1,14 +1,6 @@
 {
- "at": 1798274772,
+ "at": 1798274943,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798273141,
-   "start": 1798273186,
-   "slut": 1798273198,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
    "vad": "kort bit",
    "koad": 1798273973,
-   "start": 1798274759
+   "start": 1798274759,
+   "slut": 1798274942,
+   "kod": 0
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
