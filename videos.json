@@ -24884,5 +24884,13 @@
   "file": "produktion/da2/intro/dinoland-intro-j2.mp4",
   "status": "granska",
   "name": "Dinolands intro J2: ljus och kontrast (försiktig)"
+ },
+ "dinoland-intro-j3": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-j3-1226-0754.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-26 07:54 (Dalbilden omljussatt i Flow (samma komposition): låg kvällssol från höger, långa skuggor, rosa himmel speglad i dammen, persikofärgat dis längst bort. Fem små kritmoln runt titeln. Dinorna, trollsländan, titel, tider och jingel som i version 2. Före/efter: produktion/da2/intro/fore-efter-j-j2-j3.jpg)",
+  "file": "produktion/da2/intro/dinoland-intro-j3.mp4",
+  "status": "granska",
+  "name": "Dinolands intro J3: rikare (rekommenderas)"
  }
 }
