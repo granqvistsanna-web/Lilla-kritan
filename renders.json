@@ -1,5 +1,5 @@
 {
- "at": 1798261087,
+ "at": 1798261088,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/prov/render-prov.mjs --en",
    "vad": "kort bit",
-   "koad": 1798261086
+   "koad": 1798261086,
+   "start": 1798261086
   }
  ]
 }
