@@ -24909,5 +24909,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-snabb.mp4",
   "status": "granska",
   "name": "ABC väska L"
+ },
+ "ABC-r4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-r4-1226-0915.mp4",
+  "duration": 275.2,
+  "rendered": "2026-12-26 09:15",
+  "file": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb.mp4",
+  "status": "granska",
+  "name": "ABC väska R"
  }
 }
