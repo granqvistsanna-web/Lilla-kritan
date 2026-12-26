@@ -24933,5 +24933,13 @@
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/de/01-asnan-ater-det-gamla-hoet-staende-de.mp4",
   "status": "pagar",
   "name": "Short 090-1 stående: Der Esel frisst das alte Heu! 🐴 (tyska)"
+ },
+ "JP-short-090-1-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-090-1-pl-1226-1001.mp4",
+  "duration": 24.5,
+  "rendered": "2026-12-26 10:01 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/pl/01-asnan-ater-det-gamla-hoet-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 090-1 stående: Osiołek zjada stare sianko! 🐴 (polska)"
  }
 }
