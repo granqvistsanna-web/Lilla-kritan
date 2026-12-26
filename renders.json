@@ -1,5 +1,5 @@
 {
- "at": 1798268775,
+ "at": 1798268787,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
@@ -126,6 +126,11 @@
    "vad": "kort bit",
    "koad": 1798268771,
    "start": 1798268772
+  },
+  {
+   "text": "rikare.py",
+   "vad": "render",
+   "koad": 1798268786
   }
  ]
 }
