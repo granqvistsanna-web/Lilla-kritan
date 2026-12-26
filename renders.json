@@ -1,5 +1,5 @@
 {
- "at": 1798269382,
+ "at": 1798269384,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
-   "koad": 1798269382
+   "koad": 1798269382,
+   "start": 1798269382
   }
  ]
 }
