@@ -1,5 +1,5 @@
 {
- "at": 1798257386,
+ "at": 1798257394,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "rendera3.sh",
    "vad": "render",
-   "koad": 1798257288
+   "koad": 1798257288,
+   "start": 1798257393
   },
   {
    "text": "okänt jobb",
