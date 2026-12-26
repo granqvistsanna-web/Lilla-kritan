@@ -1,14 +1,6 @@
 {
- "at": 1798267518,
+ "at": 1798267545,
  "jobb": [
-  {
-   "text": "still.sh",
-   "vad": "render",
-   "koad": 1798266546,
-   "start": 1798266547,
-   "slut": 1798266558,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "rikare.py",
    "vad": "render",
    "koad": 1798267393,
-   "start": 1798267484
+   "start": 1798267484,
+   "slut": 1798267544,
+   "kod": 0
   },
   {
    "text": "rendera-hagen.sh",
