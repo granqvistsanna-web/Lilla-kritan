@@ -1,5 +1,5 @@
 {
- "at": 1798255263,
+ "at": 1798255999,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
@@ -8,14 +8,6 @@
    "start": 1798254036,
    "slut": 1798254499,
    "kod": 1
-  },
-  {
-   "text": "rendera.sh",
-   "vad": "render",
-   "koad": 1798254339,
-   "start": 1798254354,
-   "slut": 1798254435,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/076-pl/boken",
    "vad": "kort bit",
    "koad": 1798255233,
-   "start": 1798255233
+   "start": 1798255233,
+   "slut": 1798255998,
+   "kod": 1
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
