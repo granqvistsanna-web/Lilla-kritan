@@ -24558,5 +24558,13 @@
   "file": "produktion/da2/intro/dinoland-intro-f-och-j.mp4",
   "status": "granska",
   "name": "Dinolands intro J, från dammen"
+ },
+ "123": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/123-1226-0330.mp4",
+  "duration": 281.7,
+  "rendered": "2026-12-26 03:30 (Första förhandsvisningen, 4:42, utan röst (Malins rader som text, rösten 28/12). Titta på: kameleontens färgbyte (3:31), flamingon som äter upp och ner (1:13), geckon rakt upp på stammen (1:46), lemuren som solar (0:42) och sover på grenen (3:02). Lyssna på djurens läten.)",
+  "file": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning-text.mp4",
+  "status": "granska",
+  "name": "123 Bussen till Madagaskar"
  }
 }
