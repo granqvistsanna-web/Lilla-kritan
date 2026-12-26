@@ -1,5 +1,5 @@
 {
- "at": 1798268759,
+ "at": 1798268772,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
@@ -120,6 +120,11 @@
    "start": 1798268715,
    "slut": 1798268758,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
+   "vad": "kort bit",
+   "koad": 1798268771
   }
  ]
 }
