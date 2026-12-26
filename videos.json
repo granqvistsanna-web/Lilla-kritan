@@ -24542,5 +24542,13 @@
   "file": "produktion/da2/intro/dinoland-intro-f-och-h.mp4",
   "status": "granska",
   "name": "Dinolands intro H, dalen med mer djup"
+ },
+ "dinoland-intro-i": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-i-1226-0329.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-26 03:29 (Först dagens intro (F), sedan I från 0:07,5. Hela dalen uppifrån: flygödlan flyger förbi oss in över dammen, svänger upp i himlen och landar ovanför titeln. Dinorna går på ängen.)",
+  "file": "produktion/da2/intro/dinoland-intro-f-och-i.mp4",
+  "status": "granska",
+  "name": "Dinolands intro I, med flygödlan över dalen"
  }
 }
