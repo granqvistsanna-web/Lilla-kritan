@@ -1,5 +1,5 @@
 {
- "at": 1798267426,
+ "at": 1798267476,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -8,14 +8,6 @@
    "start": 1798266297,
    "slut": 1798266554,
    "kod": 0
-  },
-  {
-   "text": "still.sh",
-   "vad": "render",
-   "koad": 1798266541,
-   "start": 1798266541,
-   "slut": 1798266542,
-   "kod": 1
   },
   {
    "text": "still.sh",
@@ -131,7 +123,9 @@
    "text": "rikare.py",
    "vad": "render",
    "koad": 1798267393,
-   "start": 1798267409
+   "start": 1798267409,
+   "slut": 1798267476,
+   "kod": 0
   },
   {
    "text": "rikare.py",
