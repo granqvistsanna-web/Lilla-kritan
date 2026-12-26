@@ -19360,9 +19360,11 @@
   "duration": 350.2,
   "rendered": "2026-12-24 02:11 (Instrumenten spelar nu med sina egna delar, i takt med tonerna. Förut hoppade bara hela bilden några pixlar.\n0:34 trumman: pinnarna slår varannan gång, skinnet buktar in och en ring går ut.\n1:05 pianot: rätt tangent går ner och lyser på varje ton, noter stiger ur flygeln. Tangenterna är omritade, färre och bredare, så att det syns.\n1:41 gitarren: strängarna dras åt sidan, släpps på ackordet och darrar ut.\n2:16 trumpeten: rörde sig nästan inte alls förut. Nu höjs den, en ventil per ton går ner, klockstycket vidgas så länge tonen låter och tre noter far ut.\n2:46 flöjten: luft far genom röret till hålet som låter, ett hål högre upp för varje ton.\n3:18 fiolen: ett stråkdrag per ton och strängarna darrar.\n3:50 triangeln: pinnen slår till, triangeln gungar och klangen syns tills den tystnar.\n4:20 maracas: skakar på varje skak i ljudet.\n4:56 dragspelet: bälgen dras ut och trycks ihop, en knapp och en tangent per ton.\n5:31 xylofonen: klubborna slår en stav per ton uppför trappan, och staven sjunker till.\nRepliken vid 1:38–1:41: förut \"Gitarrens strängar klingar.\", nu \"Strängarna darrar och sjunger.\"\nMusiken ligger på samma nivå som förut.)",
   "file": "produktion/youtube/mix/gissa-ljudet-musikinstrument/gissa-ljudet-musikinstrument.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Gissa ljudet: musikinstrument",
-  "approved": 1798114324780
+  "approved": 1798114324780,
+  "publish": "2027-01-28 12:00",
+  "youtube": "https://youtu.be/3ILthv9tShM"
  },
  "MIX-gissa-ljudet-musikinstrument-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-musikinstrument-en-1224-0211.mp4",
