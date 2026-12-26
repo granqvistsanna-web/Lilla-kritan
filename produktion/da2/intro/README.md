@@ -153,3 +153,13 @@ node lager.mjs j5; uv run rikare.py j5 -o flyg/flygturen-j5.mp4
 ```
 
 **Standardklippet i `rendera.mjs` är J5** (Sanna 26/12: *"add intro to all videos dinoland"*). Titeln "Dinoland" och "Avsnitt N" är orörda. Ett annat klipp väljs med `--flyg` eller miljövariabeln `LK_FLYG` (går genom `hel.py` och `pa-forhandsvisning.sh`). Ploppljuden till det gamla introts bokstäver är borttagna ur koden i avsnitt 1–6.
+
+### Kvar att rendera (pausat 26/12, Sanna: *"render pause"*)
+
+Ett köjobb: `bash verktyg/rendera-plats.sh bash produktion/da2/intro/alla-intron.sh`. Det gör, i ordning:
+
+1. Dinoland 6, hela filmen → `god-natt-dinon/dalen-ny.mp4` (Sannas sju punkter, 3:28)
+2. J5 med titel på Dinoland 2, 3, 4 och 5 → `*-j5.mp4` bredvid filmerna
+3. J5 med titel på Dinoland 1 svenska och engelska → `stenar-till-frukten/kritig/*-j5-kort.mp4` och `*-en-j5.mp4`
+
+Sedan: kontrollera introt, titeln och ljudet i varje film, kör `qa-film.sh` på Dinoland 6, och lägg upp på feedbacksidan (`dinoland-1`, `-1-en`, `-2`, `-3-dal`, `-4-dal`, `-5-dal`, `-6-dal`). Sanna har sagt ja till att 6:an läggs upp; markera då dess sju punkter som fixade.
