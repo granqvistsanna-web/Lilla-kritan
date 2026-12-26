@@ -1,5 +1,5 @@
 {
- "at": 1798273511,
+ "at": 1798273513,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1798273511
+   "koad": 1798273511,
+   "start": 1798273511
   }
  ]
 }
