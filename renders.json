@@ -1,5 +1,5 @@
 {
- "at": 1798269871,
+ "at": 1798269876,
  "jobb": [
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
@@ -7,14 +7,6 @@
    "koad": 1798269280,
    "start": 1798269281,
    "slut": 1798269350,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798269319,
-   "start": 1798269319,
-   "slut": 1798269336,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
    "vad": "kort bit",
    "koad": 1798269830,
-   "start": 1798269831
+   "start": 1798269831,
+   "slut": 1798269876,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
