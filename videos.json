@@ -24518,5 +24518,13 @@
   "file": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
   "status": "granska",
   "name": "122 Bussen till hagen"
+ },
+ "ABC-k4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-k4-1226-0224.mp4",
+  "duration": 287.3,
+  "rendered": "2026-12-26 02:25",
+  "file": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb.mp4",
+  "status": "granska",
+  "name": "ABC väska K"
  }
 }
