@@ -1,5 +1,5 @@
 {
- "at": 1798268223,
+ "at": 1798268225,
  "jobb": [
   {
    "text": "rendera-hagen.sh",
@@ -7,14 +7,6 @@
    "koad": 1798267412,
    "start": 1798267518,
    "slut": 1798267786,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/020-grisen-badar/scener/badet",
-   "vad": "kort bit",
-   "koad": 1798267557,
-   "start": 1798267603,
-   "slut": 1798267698,
    "kod": 0
   },
   {
@@ -125,12 +117,15 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798268165,
-   "start": 1798268211
+   "start": 1798268211,
+   "slut": 1798268224,
+   "kod": 0
   },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
-   "koad": 1798268223
+   "koad": 1798268223,
+   "start": 1798268223
   }
  ]
 }
