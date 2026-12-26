@@ -24203,9 +24203,11 @@
   "duration": 171.5,
   "rendered": "2026-12-25 15:39 (slutrendering 1080p, ny tandkräm, hästens mun mindre med fler tänder bak)",
   "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-borsta-tanderna-pa-bondgarden.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "116 Borsta tänderna på bondgården",
-  "approved": 1798210258809
+  "approved": 1798210258809,
+  "publish": "2027-01-24 12:00",
+  "youtube": "https://youtu.be/Ll21x1C4jIk"
  },
  "MIX-9-utkast-10": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-10-1225-1439.mp4",
