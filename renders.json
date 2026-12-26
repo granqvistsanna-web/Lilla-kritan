@@ -1,14 +1,6 @@
 {
- "at": 1798272494,
+ "at": 1798272533,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
-   "vad": "kort bit",
-   "koad": 1798272009,
-   "start": 1798272009,
-   "slut": 1798272036,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
    "vad": "kort bit",
    "koad": 1798272492,
-   "start": 1798272492
+   "start": 1798272492,
+   "slut": 1798272532,
+   "kod": 0
   }
  ]
 }
