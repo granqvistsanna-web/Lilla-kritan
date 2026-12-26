@@ -1,5 +1,5 @@
 {
- "at": 1798267912,
+ "at": 1798267921,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798267876
+   "koad": 1798267876,
+   "start": 1798267921
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
