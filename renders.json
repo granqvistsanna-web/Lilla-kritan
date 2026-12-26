@@ -1,14 +1,6 @@
 {
- "at": 1798262455,
+ "at": 1798262460,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/078-02-en/boken --en",
-   "vad": "kort bit",
-   "koad": 1798260786,
-   "start": 1798260786,
-   "slut": 1798261280,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/prov/render-prov.mjs --en",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798262331,
-   "start": 1798262451
+   "start": 1798262451,
+   "slut": 1798262460,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
