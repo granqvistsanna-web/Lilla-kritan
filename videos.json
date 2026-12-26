@@ -25077,5 +25077,13 @@
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/de/03-vem-sager-noff-staende-de.mp4",
   "status": "pagar",
   "name": "Short 075-3 stående: Wer macht denn da grunz? 🐷 (tyska)"
+ },
+ "090-nyrigg-prov": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-nyrigg-prov-1226-1051.mp4",
+  "duration": 9.6,
+  "rendered": "2026-12-26 10:51 (Prov, filmen är inte ändrad. Gammal till vänster, ny till höger. Titta på knäna och armen när hon går, och på handlederna när hon skopar.)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/nyrigg-prov.mp4",
+  "status": "granska",
+  "name": "090 prov: leopardens nya rigg, gammal och ny"
  }
 }
