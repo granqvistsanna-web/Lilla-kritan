@@ -1,5 +1,5 @@
 {
- "at": 1798256364,
+ "at": 1798256458,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
@@ -8,14 +8,6 @@
    "start": 1798254524,
    "slut": 1798255208,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798254536,
-   "start": 1798254551,
-   "slut": 1798254678,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
@@ -125,7 +117,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798256249,
-   "start": 1798256249
+   "start": 1798256249,
+   "slut": 1798256458,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
