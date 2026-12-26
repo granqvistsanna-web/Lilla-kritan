@@ -1,5 +1,5 @@
 {
- "at": 1798269281,
+ "at": 1798269283,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
-   "koad": 1798269280
+   "koad": 1798269280,
+   "start": 1798269281
   }
  ]
 }
