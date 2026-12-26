@@ -1,5 +1,5 @@
 {
- "at": 1798262133,
+ "at": 1798262134,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-en/boken --en",
@@ -8,14 +8,6 @@
    "start": 1798259371,
    "slut": 1798259777,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/064-vintern-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798259497,
-   "start": 1798259497,
-   "slut": 1798259636,
-   "kod": 0
   },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/gor-ny.py",
    "vad": "render",
    "koad": 1798262102,
-   "start": 1798262132
+   "start": 1798262132,
+   "slut": 1798262133,
+   "kod": 1
   }
  ]
 }
