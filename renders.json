@@ -1,14 +1,6 @@
 {
- "at": 1798262171,
+ "at": 1798262178,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/077-01-en/boken --en",
-   "vad": "kort bit",
-   "koad": 1798259296,
-   "start": 1798259371,
-   "slut": 1798259777,
-   "kod": 1
-  },
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798262169,
-   "start": 1798262169
+   "start": 1798262169,
+   "slut": 1798262178,
+   "kod": 0
   }
  ]
 }
