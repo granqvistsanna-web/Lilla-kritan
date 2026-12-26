@@ -21296,9 +21296,11 @@
   "duration": 272.2,
   "rendered": "2026-12-24 07:46 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/054-lammet-badar/film/avsnitt-054-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "054 Lammet badar (polska)",
-  "approved": 1798099819741
+  "approved": 1798099819741,
+  "publish": "2027-02-06 17:00",
+  "youtube": "https://youtu.be/XgZ3AzhdVDA"
  },
  "029-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/029-pl-1224-0900.mp4",
