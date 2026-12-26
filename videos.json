@@ -25205,5 +25205,13 @@
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-qa.mp4",
   "status": "granska",
   "name": "093 God natt, bondgården, rättad"
+ },
+ "090-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-ny-1226-1659.mp4",
+  "duration": 197.2,
+  "rendered": "2026-12-26 16:59 (Leoparden sitter kvar i traktorn när boken stängs (3:02). Gaffeln täcker inte ögat längre och hela hatten syns (1:02, 1:43). Hästen syns i dörren direkt (1:36). Gaffeln och högen rör sig mjukt utan hopp (1:14, 1:27). Höet på gaffeln krymper inte när det flyger (2:25). Ljudet är oförändrat. Går ut 10 januari.)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-qa.mp4",
+  "status": "granska",
+  "name": "090 Leoparden städar stallet, rättad"
  }
 }
