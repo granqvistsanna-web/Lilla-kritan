@@ -1,14 +1,6 @@
 {
- "at": 1798259938,
+ "at": 1798260400,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798257291,
-   "start": 1798257442,
-   "slut": 1798257453,
-   "kod": 0
-  },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
    "vad": "kontroll",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/077-01-de/boken --de",
    "vad": "kort bit",
    "koad": 1798259778,
-   "start": 1798259778
+   "start": 1798259778,
+   "slut": 1798260399,
+   "kod": 1
   },
   {
    "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
