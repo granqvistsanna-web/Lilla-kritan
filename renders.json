@@ -1,5 +1,5 @@
 {
- "at": 1798291064,
+ "at": 1798291459,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -131,6 +131,11 @@
    "start": 1798290745,
    "slut": 1798291064,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/bit.sh",
+   "vad": "render",
+   "koad": 1798291459
   }
  ]
 }
