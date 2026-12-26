@@ -25141,5 +25141,13 @@
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-qa.mp4",
   "status": "granska",
   "name": "080 Leoparden odlar morötter (rättad)"
+ },
+ "077-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/077-ny-1226-1356.mp4",
+  "duration": 266.0,
+  "rendered": "2026-12-26 13:56 (Rättad 26/12 och ritad i fframes. Nya bilder: närbild på mjölkningen (2:00) och hela leoparden med hinken (4:00). Rättat: röda locket genom pärmen (0:00), röd blinkning (4:02), kon når höet (1:43), hela uttrycket när leoparden vinkar (4:15), bordet syns inte (0:35), kattungen hel (4:04), siffrorna ovanför katterna (3:30), katten hel (1:51), hatten hel i närbilderna. Nytt prenumerera-kort. Ljud och tider är som förut. Den gamla ligger schemalagd till 30/12 kl. 12.)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-qa.mp4",
+  "status": "granska",
+  "name": "077 Leoparden mjölkar kon (rättad, i Rust)"
  }
 }
