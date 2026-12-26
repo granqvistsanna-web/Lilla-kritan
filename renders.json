@@ -1,5 +1,5 @@
 {
- "at": 1798289496,
+ "at": 1798289771,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798274022,
    "start": 1798274999,
    "slut": 1798282959,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "kort bit",
-   "koad": 1798276686,
-   "start": 1798277708,
-   "slut": 1798277787,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh",
    "vad": "render",
    "koad": 1798287371,
-   "start": 1798287808
+   "start": 1798287808,
+   "slut": 1798289770,
+   "kod": 0
   },
   {
    "text": "produktion/qa/bondgarden/bitar/klar.sh",
