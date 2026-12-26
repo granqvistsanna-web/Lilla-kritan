@@ -1,5 +1,5 @@
 {
- "at": 1798261581,
+ "at": 1798261845,
  "jobb": [
   {
    "text": "jamfor.py",
@@ -7,14 +7,6 @@
    "koad": 1798257459,
    "start": 1798257609,
    "slut": 1798259363,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798257628,
-   "start": 1798258394,
-   "slut": 1798258538,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/080-02-en/boken --en",
    "vad": "kort bit",
    "koad": 1798261328,
-   "start": 1798261343
+   "start": 1798261343,
+   "slut": 1798261844,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
