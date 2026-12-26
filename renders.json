@@ -1,5 +1,5 @@
 {
- "at": 1798250498,
+ "at": 1798250506,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798250249
+   "koad": 1798250249,
+   "start": 1798250506
   },
   {
    "text": "rendera-mada.sh",
