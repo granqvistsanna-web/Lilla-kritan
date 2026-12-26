@@ -8,6 +8,7 @@ Sidan är offentlig: bara sökvägen i repot och flaggorna läggs upp, aldrig he
 import fcntl, json, os, re, subprocess, sys, time
 
 LAGE, SENAST = "/tmp/lk-renderlage.json", "/tmp/lk-renderlage-senast.json"
+PAUS = "/tmp/lk-render-paus"   # finns filen startar inget nytt jobb ur kön: touch pausar, rm släpper på
 # Turordning i kön, 0 går först, 1 är vanligt. Sanna 2026-12-26: "prio farm videos, last abc videos". Töm listan när det inte gäller längre.
 PRIO = ((r"avsnitt/(075|076|077|080|090)-", 0), (r"abc[-_]vaska|alfabet/", 2))
 
@@ -117,7 +118,7 @@ if __name__ == "__main__":
     elif vad == "publicera":
         publicera()
     elif vad == "forst":
-        sys.exit(3 if forst(andra(lambda d: None), int(a[1])) not in (a[0], None) else 0)
+        sys.exit(3 if os.path.exists(PAUS) or forst(andra(lambda d: None), int(a[1])) not in (a[0], None) else 0)
     else:
         if vad == "koar":
             platser = {"platser": int(os.environ["LK_PLATSER"])} if os.environ.get("LK_PLATSER") else {}

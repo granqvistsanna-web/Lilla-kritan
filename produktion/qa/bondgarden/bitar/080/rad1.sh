@@ -1,0 +1,1 @@
+LK_KODA=1 node /Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/080-leoparden-odlar-morotter-i-boken/scener/render.mjs /Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken --fran 53.56667 --till 80.13333 --ut /Users/sannagranqvist/Documents/Lilla-kritan/produktion/qa/bondgarden/bitar/080/bit/rad1.mp4; echo rad1-klar $?

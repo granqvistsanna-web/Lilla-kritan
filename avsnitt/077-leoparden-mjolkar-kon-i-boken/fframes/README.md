@@ -16,3 +16,10 @@ Lärt mot three.js:
 - Scenen minns förra bildrutan (figurens skådespel). Jämför med rutor i följd, en ensam ruta kan skilja några px (203 s).
 - Skia hoppar över en figur i en bildruta om dess shader tar över 1 s att kompilera (överlastad dator). Inget faller, bara loggen säger det. `film.sh`
   värmer först och underkänner filmen vid felet. Gäller troligen alla fframes-filmer på Metal.
+
+## Kvar att rendera (renderpaus 2026-12-26, vänta på Sannas klartecken)
+
+Ett enda köjobb, från repots rot: `bash verktyg/rendera-plats.sh bash avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh`
+(export och film med tider, stoppar vid shaderfel). Nytt i scenen: närbilden på mjölkningen (2:00–2:04) och hela leoparden vid "Hej då, hinken!" (4:00–4:02).
+Sedan utan kö: `verktyg/qa-film.sh` och `verktyg/qa-blixt.py` (röd ruta 4:02,8 i gamla filmen), täta bilder runt rörelserna, jämför tiden med three.js (50–60 min).
+Inte gjort: prenumerera-kortet och bokmusiken (`film/satt-ihop.sh`), de andra språken (samma scenfil, får båda bilderna vid nästa rendering).

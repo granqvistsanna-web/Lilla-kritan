@@ -6,10 +6,12 @@ Bara ett prov. `scener/boken/` och filmen är orörda. Klippet är `nyrigg-prov.
 
 ## Så är provet byggt
 - `boken.js`: `?gammal` ger gamla riggen, annars den nya. Allt nytt ligger bakom `NYR`.
-- `rigg-nystil-bok.js`: kopia av `verktyg/rigg-nystil.js`, ändringarna är märkta **BOK**.
+- Riggen är den delade `verktyg/rigg-nystil.js` med `{ bok: true }`. `rigg-nystil-bok.js` är den första kopian, som klippet gjordes med, och används inte längre.
 - `prov.mjs bilder` ger stillbilder, `prov.mjs film a-b` ger filmbitar (`BARA=ny` tar bara den nya), `ihop.py` lägger ihop klippet.
 
-## Det den delade riggen behöver för att fungera i boken
+## Det den delade riggen behövde för att fungera i boken
+**Infört i `verktyg/rigg-nystil.js` 2026-12-26 (Sanna).** I en bok: `await v2riggNy('leoparden-lova', { bok: true })`, och vänta på `figur.klar` innan första bilden. Punkt 1 och 2 gäller bara med `bok: true`, punkt 3 finns alltid. Utan `bok` ger alla 41 figurer exakt samma SVG som före ändringen.
+
 Boken gör om figuren till en bild varje ruta. Därför:
 1. Ledbanden delar en bild genom `<use>`. Annars bäddas varje bild in en gång per band, hundratals MB per ruta.
 2. Den mjuka svansen läggs ut som `<image>`. Annars försvinner den, för canvas följer inte med.
@@ -28,3 +30,10 @@ Riggens gång lägger ena armen framför magen, i ett byte på en ruta. Det synt
 ## Inte gjort
 - 3D-kontrollen (`--kontroll`) är inte körd på provet.
 - Den gamla sidan i klippet är renderad ur provkopian med `?gammal`, inte jämförd med den publicerade filmen.
+
+## Kvar att rendera (renderpaus 2026-12-26)
+Ett jobb, 22 stillbilder, ca 1 minut: provscenen med den delade riggen. Kör från repots rot när Sanna säger till:
+
+`BARA=ny bash verktyg/rendera-plats.sh node avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/prov.mjs bilder`
+
+Jämför `stills/ny-*.jpg` med de gamla i `stills/fore-delad/`. Riggen är redan incheckad och pushad i samlingscommiten 1fcd5a546 (inte av den här sessionen), före det här provet. Stämmer bilderna är inget kvar att göra, annars rättas riggen. Ruta 0–8 kan skilja lite vid armen, för armbytet i gången tonades efter att de gamla bilderna gjordes.

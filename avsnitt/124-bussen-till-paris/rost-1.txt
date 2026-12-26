@@ -1,0 +1,5 @@
+01-bussen-till-paris  [happy] Titta! Bussen har kommit till Paris.
+01b-en-stor-stad  [amazed] Paris är en stor stad i Frankrike!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-paris  [curious] Vad finns det i Paris?
+04-nu-aker-vi  [cheerful] Nu åker vi!

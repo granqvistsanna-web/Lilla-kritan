@@ -69,7 +69,7 @@ const SLAG: &[Slag] = &[
     // full väska: linan hänger utanför, och stöveln följer med
     slag("f1", Uppifran, 9.2, &[(0.3, "Vad ligger i väskan?"), (2.4, "Fiskespö."), (3.6, "Flytväst."), (4.8, "Ficklampa."), (6.0, "Flaska."), (7.3, "Alla börjar på F!")]),
     slag("f2", Sidan, 4.0, &[]),
-    slag("f3", Sidan, 7.8, &[(0.6, "Nu går älgen till sjön."), (5.0, "Titta! Stöveln följer med!")]),
+    slag("f3", Sidan, 7.8, &[(0.6, "Nu går älgen till sjön."), (4.6, "Titta! Stöveln följer med!")]),
     // sjön
     slag("g1", Sidan, 5.6, &[(4.0, "Framme!")]),
     slag("g2", Sidan, 6.2, &[(1.7, "Hur ska älgen komma ut på vattnet?"), (4.4, "Båten är ju hemma.")]),
@@ -126,7 +126,8 @@ const AV: [f64; 2] = [8.2, 8.8];
 const BATX: f64 = 1600.;                  // båten på golvet, bredden, foten, och älgen bredvid
 const BATB: f64 = 600.;
 const BATF: f64 = 922.;
-const VID: f64 = 1185.;
+const VID: f64 = 1140.;
+const FOLJER: [f64; 2] = [4.05, 3.2];      // s in i f3: linan sträcks och stöveln skuttar efter, sex små skutt
 const HOPPEN: [(f64, f64, f64); 7] = [(-0.6, 2440., 2170.), (0.5, 2170., 1990.), (1.6, 1990., 1820.), (2.7, 1820., 1705.), (3.6, 1705., 1640.), (7.0, 1640., 1600.), (99., 0., 0.)];      // s, från, till. 0,5 s i luften
 const UR: [f64; 2] = [8.5, 9.1];          // älgen kliver ur
 const KLICK: f64 = 9.0;                   // s in i 4x: lampan släcks
@@ -298,11 +299,11 @@ impl F {
     }
     /// stöveln med flottören i, från det att väskan drar i väg med den: (sulans mitt, är den fast i linan)
     fn foljer(&self, m: &M, t: f64) -> ([f64; 2], bool) { let (sl, s) = m.slag_vid(t); let hopp = |a: f64, d: f64, n: f64, x0: f64, x1: f64, y0: f64, y1: f64| { let u = kl(0., 1., (s - a) / d); [mix(x0, x1, u), mix(y0, y1, u) - 46. * (n * PI * u).sin().abs()] };
-        match sl.id { "f3" => (hopp(5.35, 1.9, 3., STOVEL[0], 2130., STOVEL[1], STOVEL[1] + 20.), self.vaskan_x(m, t) - LINA > STOVEL[0] - 30.), "g1" => (hopp(3.5, 1.3, 3., -520., STOVEL_UTE[0], 960., STOVEL_UTE[1]), true), _ => (STOVEL_UTE, true) } }
+        match sl.id { "f3" => { let u = kl(0., 1., (s - FOLJER[0]) / FOLJER[1]); ([mix(STOVEL[0], 2200., u.powf(1.4)), STOVEL[1] + 20. * u - 46. * (6. * PI * u).sin().abs()], s >= FOLJER[0] - 0.05) }, "g1" => (hopp(3.5, 1.3, 3., -520., STOVEL_UTE[0], 960., STOVEL_UTE[1]), true), _ => (STOVEL_UTE, true) } }
     /// linan ur skarven: hänger fritt, eller sitter i stöveln
     fn slapet<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> { let (sl, s) = m.slag_vid(t); let k = match sl.id { "f2" => e(s, 1.45, 1.75), "f3" | "g1" | "g2" | "g3" | "g4" => 1., "g5" => f64::from(s < UPP[2]), _ => 0. }; if k <= 0. { return Svgr::empty(); }
         let a = [self.vaskan_x(m, t) - LINA, SKARV_Y + 3.]; let ([bx, by], fast) = if m.ute(t) || sl.id == "f3" { self.foljer(m, t) } else { ([0.; 2], false) };
-        if fast { let q = skaft([bx, by], STOVEL[2]); let slak = if sl.id == "f3" { 90. * (1. - e(s, 4.8, 5.35)) } else { 60. }; svgr!(<g>{linan(a, [q[0], q[1] - 8.], slak)}{flottor(ctx, [q[0], q[1] - 30.], 58., 8.)}</g>) }
+        if fast { let q = skaft([bx, by], STOVEL[2]); let slak = if sl.id == "f3" { 90. * (1. - e(s, FOLJER[0] - 0.05, FOLJER[0] + 0.15)) } else { 60. }; svgr!(<g>{linan(a, [q[0], q[1] - 8.], slak)}{flottor(ctx, [q[0], q[1] - 30.], 58., 8.)}</g>) }
         else { let v = 7. * sv(t, 0.8) + 13. * guppar(s - 1.6) * f64::from(sl.id == "f2") + 18. * stund(s, 0.9, 9., 0.5) * f64::from(sl.id == "f3"); let l = 74. * k; let b = [a[0] - l * v.to_radians().sin(), a[1] + l * v.to_radians().cos()]; svgr!(<g>{linan(a, b, 0.)}{flottor(ctx, b, 58. * k.max(0.05), v)}</g>) } }
 }
 const LINA: f64 = 262.;                   // från väskans mitt till linan
@@ -310,8 +311,8 @@ const LINA: f64 = 262.;                   // från väskans mitt till linan
 impl Bokstav for F {
     fn film(&self) -> Film { FILM }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
-    fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> { match id { "3d" => Some([1480., 630., 1.35]), "3f" => Some([VID, 480., 1.8]), "g6" | "g7" | "h2" => Some([B0 + 960., 500., 0.9]), _ => None } }
-    fn vaskan_x(&self, m: &M, t: f64) -> f64 { let (sl, s) = m.slag_vid(t); match sl.id { "f3" => if s < 0.8 { VX } else { fard(s - 0.8, VX, 2700., 5.4, 0.4, 0.) }, "g6" | "g7" | "h2" => B0 - 3000., _ => m.vaskan_x(t) } }
+    fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> { match id { "3d" => Some([1480., 630., 1.35]), "1f" | "2f" => Some([1130., 490., 1.4]), "3f" => Some([VID, 480., 1.8]), "g6" | "g7" | "h2" => Some([B0 + 960., 560., 0.9]), _ => None } }
+    fn vaskan_x(&self, m: &M, t: f64) -> f64 { let (sl, s) = m.slag_vid(t); match sl.id { "f3" => if s < 0.8 { VX } else { fard(s - 0.8, VX, 2700., 4.8, 0.4, 0.) }, "g6" | "g7" | "h2" => B0 - 3000., _ => m.vaskan_x(t) } }
     fn lock(&self, m: &M, t: f64) -> f64 { let g = t - m.t0("g5"); if g > -1e-4 { e(g, 0.05, 0.45) } else if m.ute(t) { 0. } else { m.lock(t) } }
     fn small(&self, m: &M) -> Vec<f64> { STUDS.iter().map(|a| m.t0("2x") + a).collect() }
     fn toner(&self, m: &M) -> Vec<(f64, u8, bool)> { vec![(m.t0("4x") + 7.2, 1, false), (m.t0("5y") + TILL_F[1] + 0.05, 1, false)] }
@@ -323,7 +324,7 @@ impl Bokstav for F {
             "3b" => Min { blick: Some(0.9), hopp: 14. * [0.3, 1.1, 1.9].iter().map(|&a| puls(s, a, a + 0.3)).sum::<f64>(), ..Min::default() },
             "4b" | "4x" => { let blick = flacken(m, t).map(|q| ((q[0] - 195.) / 1200.).min(1.)); let pa = if id == "4x" { stund(s, 7.0, KLICK, 0.2) } else { 0. }; Min { blick: blick.map(|b| b * (1. - pa)), hopp: 26. * pa, vick: 5. * sv(s, 1.4) * pa, kisar: 0.5 * pa, ..Min::default() } }
             "5y" => { let k = stund(s, TILL_F[1], 9.5, 0.12); Min { blick: Some(if s < 3.4 { 0.8 } else { 0.7 * (1. - k) }), hopp: 24. * k * sv(s, 1.8).abs(), vick: 8. * sv(s, 1.8) * k, ..Min::default() } }
-            "f3" => Min { blick: Some(if s < 4.6 { 0.4 } else { 0.9 }), ..Min::default() },
+            "f3" => Min { blick: Some(if s < FOLJER[0] { 0.4 } else { 0.9 }), ..Min::default() },
             "g6" | "g7" => Min { blick: Some(0.8 * (1. - stund(if id == "g7" { s } else { 0. }, 4.9, 5.7, 0.1))), ..Min::default() },
             _ => Min::default(),
         }
@@ -365,7 +366,7 @@ impl Bokstav for F {
                     // vattnet rinner ur, ner på golvet
                     let q = skaft([a, b], sb); let mun = [q[0] + 38., q[1] + 24.]; let r = stund(s, 7.4, 8.4, 0.12); let pol = e(s, 7.6, 8.2) * (1. - e(s, 9.4, 10.2)); if pol > 0. { l.bak.push(svgr!(<ellipse cx={mun[0] + 34.} cy={sy + 8.} rx={92. * pol} ry={17. * pol} fill="#7CC9E4" stroke="#FFFFFF" stroke-width="5" opacity="0.9" />)); }
                     if r > 0. { let ner = mix(mun[1], sy + 4., e(s, 7.4, 7.65)); let ut_ = mix(mun[1], sy + 4., e(s, 8.25, 8.45)); l.fram.push(svgr!(<g><path d={format!("M{:.1} {ut_:.1} Q{:.1} {:.1} {:.1} {ner:.1}", mun[0], mun[0] + 34., mun[1] + 10., mun[0] + 34.)} fill="none" stroke="#FFFFFF" stroke-width={26. * r} stroke-linecap="round" /><path d={format!("M{:.1} {ut_:.1} Q{:.1} {:.1} {:.1} {ner:.1}", mun[0], mun[0] + 34., mun[1] + 10., mun[0] + 34.)} fill="none" stroke="#7CC9E4" stroke-width={17. * r} stroke-linecap="round" /></g>)); l.fram.push(stank([mun[0] + 34., sy], ((s - 7.6) / 0.35).fract(), 40.)); } } }
-            "2x" if (AV[0]..AV[1]).contains(&s) => { let u = e(s, AV[0], AV[1]); let tg = &m.f.ting[1]; let [x, y] = kurva([HEMMA, MARK + (655. - ella::FOTTER) * ES], tg.hand, u, -30.); l.fram.push(sakbild(ctx, tg, x, y, mix(596. * ES, 0.36 * ES * 749., u), tg.v * u, [1. + 0.1 * puls(u, 0., 0.5), mix(0.667, 1., u)])); }
+            "2x" if (AV[0]..AV[1]).contains(&s) => { let u = e(s, AV[0], AV[1]); let tg = &m.f.ting[1]; let [x, y] = kurva([HEMMA, MARK + (655. - ella::FOTTER) * ES], tg.hand, u, -110.); l.fram.push(sakbild(ctx, tg, x, y, mix(596. * ES, 0.36 * ES * 749., u), tg.v * u, [1. + 0.1 * puls(u, 0., 0.5), mix(0.667, 1., u)])); }
             "3x" => { let [bx, h] = baten(s); let ute = s >= (UR[0] + UR[1]) / 2.; self.rita_bat(m, ctx, &mut l, bx, h, !ute, s < UR[0] + 0.06); }
             "3d" | "3e" | "3f" => self.rita_bat(m, ctx, &mut l, BATX, 0., false, false),
             "3g" if s < 3.2 => { let bx = m.algen(t).map_or(BATX + 900., |q| (q.0 + 395.).max(BATX)); self.rita_bat(m, ctx, &mut l, bx, 0., false, false); }
@@ -428,7 +429,7 @@ impl Bokstav for F {
         l.extend([fx("lampa-klick-1", at("4b", 0.48), 0.8), fx("fniss-7", at("4x", 8.5), 0.5), fx("lampa-klick-2", at("4x", KLICK - 0.02), 0.8), fx("lampa-klick-3", at("4h", 0.75), 0.6)]);
         l.extend((0..4).map(|i| fx("fro-prassel-1", at("5y", 0.3 + 0.28 * i as f64), 0.35))); l.extend([fx("plopp-1", at("5y", POFF - 0.02), 0.9), bit("papperstuta-rulle/papperstuta-rulle-1", at("5y", 2.95), 0.5, 0.8, 0.2), fx("fniss-6", at("5y", 5.6), 0.5), fx("swoosh-1", at("5y", TILL_F[0]), 0.35), fx("plopp-1", at("5y", KORKEN_NER - 0.03), 0.7), fx("fniss-8", at("5y", 8.7), 0.45), fx("klunk-1", at("5h", 0.75), 0.35)]);
         // stöveln följer med
-        l.extend([fx("plupp-1", at("f2", 1.6), 0.4), fx("svansvift-2", at("f3", 5.3), 0.4)]); l.extend((1..4).map(|i| fx("landa-mjuk-2", at("f3", 5.35 + 0.633 * i as f64), 0.6))); l.extend((1..4).map(|i| fx("landa-mjuk-1", at("g1", 3.5 + 0.433 * i as f64), 0.5)));
+        l.extend([fx("plupp-1", at("f2", 1.6), 0.4), fx("svansvift-2", at("f3", FOLJER[0]), 0.4)]); l.extend((1..5).map(|i| fx("landa-mjuk-2", at("f3", FOLJER[0] + FOLJER[1] / 6. * i as f64), 0.6))); l.extend((1..4).map(|i| fx("landa-mjuk-1", at("g1", 3.5 + 0.433 * i as f64), 0.5)));
         // sjön
         l.push(matta("effekter/vagor/vagor-1.m4a", at("g1", 0.), at("h1", -0.3), 0.2, 1.5, 0.8)); l.push(matta("effekter/fagelkvitter/fagelkvitter-1-stark.m4a", at("g1", 0.), at("h1", -0.3), 0.1, 1.5, 0.8)); l.push(matta("effekter/vagor/vagor-1.m4a", at("h2", 0.), m.langd, 0.2, 0.6, 1.5));
         l.extend([fx("plupp-1", at("g2", 0.8), 0.7), fx("lampa-klick-3", at("g5", 0.1), 0.6), fx("boing-1", at("g5", UPP[0]), 0.3), fx("landa-mjuk-1", at("g5", UPP[0] + SVAV), 0.7), fx("boing-2", at("g5", UPP[1]), 0.3), fx("landa-mjuk-2", at("g5", UPP[1] + SVAV), 0.6), fx("swoosh-1", at("g5", UPP[2]), 0.4), fx("swoosh-2", at("g5", UPP[3]), 0.35), fx("boing-3", at("g5", UPP[3] + SVAV), 0.45), fx("hopp-mjuk-1", at("g5", UPP[4]), 0.5), fx("landa-mjuk-4", at("g5", UPP[4] + 0.95), 0.7)]);

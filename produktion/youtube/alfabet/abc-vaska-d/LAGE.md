@@ -1,6 +1,6 @@
 # Läget för ABC väska D
 
-Uppdaterad 2026-12-26 kl. 10.45. Scenen är byggd och väntar på rendering. **Inte uppladdad.** Ingen röst, inget committat.
+Uppdaterad 2026-12-26 kl. 12.15. Scenen är byggd. **Renderingspaus** (Sannas ord), inget jobb ligger i kön. **Inte uppladdad.** Ingen röst. Det mesta är med i managerns samlade commits från 26/12, de sista ändringarna tar manager-sessionen i sin nästa. Committa inte själv.
 
 - [x] manus, `rost.txt`, `bilder.md`
 - [x] `ljud.md` (ingen har lyssnat på ljuden)
@@ -12,6 +12,46 @@ Uppdaterad 2026-12-26 kl. 10.45. Scenen är byggd och väntar på rendering. **I
 - [ ] nytt helt utkast renderat, sett, `qa-film.sh`
 - [ ] uppladdad som `ABC-d4`
 
-**Renderingskön:** Sanna har lagt bondgårdsfilmerna först och ABC sist (26/12). Jobben ligger kvar i kön.
+## Rättat i koden men inte sett i bild
 
-**Kontroll efter varje rendering:** sök hela loggen efter `Compilation took longer`. Finns raden kan en figur saknas i enstaka bildrutor, och filmen renderas om.
+Titta särskilt på det här i utkastet (slag + s in i slaget):
+
+- `1f`, `2f`, `3f`: utzoomat, så att D-märket inte ligger på saken.
+- `2x`: dominoraden ligger bakom älgen. Klövarna ska synas, och raden ska se ut att luta mot väskan.
+- `3x` 0,9–4,0: blåspuffen går bakom huvudet mot snurran. Munnen går från blåsmun till överraskad utan leende emellan.
+- `4x`: halvnära. Hjärtana guppar mer. 8,2–8,85 tonas diademet över på väg till handen, det får inte hoppa eller synas dubbelt.
+- `4q`, `5q`: röda siluetter, dynans med knapp och veck.
+- `5x`: halvnära, ratten högre upp och större svängar. Den får inte täcka munnen, och halsdukens ände ska hänga åt sidan.
+- Halsduken utblåst (`a1`, `3x`, kullen): ingen vit spricka vid knuten.
+- `g1`–`h2`: rundad kulle, lutande träd. Älgen, väskan och trädet ska stå på marken.
+- `g5` 0–0,3: dukhörnet sitter kvar tills locket öppnas. Klippet `g5`→`g6`: draken står likadant.
+- `g7` 0,7–2,9: älgen lyfter 150 px. Snöret ska följa handen.
+- Handpositionerna är uppmätta och inlagda, men inte sedda.
+
+**Sett och bra** (stillbilder före granskningen): duken hel i `1x`, ansiktet fritt i `g5`, älgen sitter på dynan, snöret når handen, hela duken syns på kullen.
+
+**Granskning:** gjord på första utkastet av en ny subagent. Ingen ny krävs om punkterna ovan ser rätt ut. Första utkastet hade ren logg och tomma rader i `qa-film.sh`.
+
+## Att rendera när Sanna säger till
+
+**Ett jobb: hela utkastet av D.** Från `abc-vaska/`:
+
+```bash
+bash d/utkast.sh
+```
+
+Det går genom `rendera-plats.sh`, sparar hela loggen i `film/abc-vaska-d-snabb.log` och renderar om en gång om `Compilation took longer` finns där. Inga lösa stillbilder: allt kontrolleras i utkastet.
+
+**Efter renderingen:** titta på hela filmen i kontaktark och tätt runt kast, landningar och klipp, `bash verktyg/qa-film.sh`, ladda upp från repots rot: `python3 verktyg/feedback.py video ABC-d4 produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-snabb.mp4 --namn "…" --status granska` (namnet som för R och L). Uppdatera sedan den här filen och raden i `abc-vaska-plan.md`.
+
+## Verktyg
+
+Alla körs från `produktion/youtube/alfabet/`.
+
+- **Kontaktark ur en färdig film** (ingen renderingsplats): `uv run -q --with pillow --with numpy python abc-vaska-d/skript/film-ark.py <film> <ut-prefix> <bilder/s> <start s> <slut s> [kolumner] [rader] [bildbredd]`
+- **Enstaka bilder ur scenen** (tar en plats i kön, inte under pausen): `bash abc-vaska-d/skript/stillar.sh d <ut.jpg> 640 4 1x+2.5 g5+0.7 …`. Hela loggen hamnar i `<ut.jpg>.log`.
+- Kör aldrig två program för samma bokstav samtidigt, de kan krascha på den delade ljudmappen.
+
+## Frågor till Sanna
+
+Inga som stoppar arbetet. Röst, commit och YouTube väntar på hennes ord.

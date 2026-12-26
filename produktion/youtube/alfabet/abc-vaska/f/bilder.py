@@ -8,6 +8,7 @@ VASKA = "skogsgron"
 PLAGG = "sjomansmossa/cut/mossa.png"
 SAKER = {"fiskespo": "fiskespo/cut/fiskespo.png", "flytvast": "flytvast/cut/flytvast.png", "bat": "bat-trabat/cut/bat.png", "ficklampa": "ficklampa/cut/ficklampa.png", "flaska": "flaska-brev/cut/flaska-tom.png"}      # brevet har F:et fått när flaskan läggs i väskan
 BREDD = {"fiskespo": 700, "flytvast": 840, "bat": 844, "ficklampa": 640, "flaska": 700}
+SILUETT = {"ficklampa": "B07A22"}      # mörkare gult än bilden: ljusgult försvann mot det beiga facket
 UTAN_TON = set(SAKER)      # de har redan en mörkare linje i egen färg
 
 def flotten():

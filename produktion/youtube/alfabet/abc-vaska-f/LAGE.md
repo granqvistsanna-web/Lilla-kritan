@@ -1,6 +1,6 @@
 # Läget för ABC väska F
 
-Uppdaterad 2026-12-26 kl. 10.45. Scenen är byggd och väntar på rendering. **Inte uppladdad.** Ingen röst, inget committat.
+Uppdaterad 2026-12-26 kl. 12.15. Scenen är byggd. **Renderingspaus** (Sannas ord), inget jobb ligger i kön. **Inte uppladdad.** Ingen röst. Det mesta är med i managerns samlade commits från 26/12, de sista ändringarna tar manager-sessionen i sin nästa. Committa inte själv.
 
 - [x] manus, `rost.txt`, `bilder.md`
 - [x] `ljud.md` (ingen har lyssnat på ljuden)
@@ -8,9 +8,49 @@ Uppdaterad 2026-12-26 kl. 10.45. Scenen är byggd och väntar på rendering. **I
 - [x] kontaktark, val av tagning, original och urklipp i `assets/`, rekvisitatexter och rader i `rekvisita/README.md`
 - [x] provbild (`f-prov.jpg`), granskad
 - [x] scenen på motorn (`../abc-vaska/f/`), 4:38, bygger
+- [x] första stillbilderna sedda, felen rättade i koden (rättningarna inte sedda i bild än)
 - [ ] hela utkastet renderat, `qa-film.sh`, granskat av en ny subagent, rättat
 - [ ] uppladdad som `ABC-f4`
 
-**Renderingskön:** Sanna har lagt bondgårdsfilmerna först och ABC sist (26/12). Jobben ligger kvar i kön.
+## Rättat i koden men inte sett i bild
 
-**Kontroll efter varje rendering:** sök hela loggen efter `Compilation took longer`. Finns raden kan en figur saknas i enstaka bildrutor, och filmen renderas om.
+Titta särskilt på det här i utkastet (slag + s in i slaget):
+
+- `1f`, `2f`, `3d`: utzoomat, så att F-märket inte ligger på saken eller ansiktet.
+- `2x` 8,2–8,8: flytvästen går under munnen när den tas av.
+- `3x`–`3g`: båten är flyttad 50 px åt vänster och älgens hopp är lägre. Hela båten och hatten ska synas, och klövarna får inte gå genom relingen. Älgen står vid x 1140 (`VID`), se efter att den inte står i båten.
+- `4b`, `4x`: ljusfläcken är blekare. `4q`: mörkare siluett.
+- `f3`: väskan går snabbare (4,8 s), linan sträcks vid 4,05 s och stöveln gör sex små skutt. Den ska synas under repliken vid 4,6 s, och älgen och väskan får inte gå in i varandra.
+- `g1`–`g5`: gräset flyttat, så att stöveln längst till vänster syns.
+- `g5`: ficklampan och flaskan flyger bakom älgen, och västen täcker inte ansiktet.
+- `g6`, `g7`, `h2`: flotten är bredare, klövarna hänger över kanten, och lampan, flaskan och stövlarna står fria från västen. Textremsan ligger under flotten.
+
+**Aldrig sett i rörelse:** `h1` (flottens storlek i samlingen), `5y` 5,4–6,6 (tittut över bokstavens kant), hela `4x`, och `1h`, `2h`, `4h`, `5h`.
+
+**Granskning:** inte gjord. Den ska göras av en ny subagent på hela utkastet, som för D: hela filmen i 2 bilder/s, 6 bilder/s runt kast, landningar och klipp. Leta efter fyra armar, saker över ögon och mun, märket över ett ansikte, saker som hoppar i ett klipp, siluetter som inte går att känna igen, dolda fötter, replik före handlingen, dold vinkning, och skämt som inte går att förstå utan ljud.
+
+## Att rendera när Sanna säger till
+
+**Ett jobb: hela utkastet av F.** Från `abc-vaska/`:
+
+```bash
+bash f/utkast.sh
+```
+
+Det går genom `rendera-plats.sh`, sparar hela loggen i `film/abc-vaska-f-snabb.log` och renderar om en gång om `Compilation took longer` finns där. Inga lösa stillbilder: allt kontrolleras i utkastet.
+
+**Efter renderingen:** titta på hela filmen i kontaktark och tätt runt kast, landningar och klipp, `bash verktyg/qa-film.sh`, granskning av en ny subagent, rätta, ladda upp från repots rot: `python3 verktyg/feedback.py video ABC-f4 produktion/youtube/alfabet/abc-vaska/f/film/abc-vaska-f-snabb.mp4 --namn "…" --status granska` (namnet som för R och L). Uppdatera sedan den här filen och raden i `abc-vaska-plan.md`.
+
+**Sakernas plats i handen är gissad** (`Ting.hand` och `slapp` i `film.rs`). Mät mot utkastet, eller med `motor/mat-hand.py f` när kön är öppen.
+
+## Verktyg
+
+Alla körs från `produktion/youtube/alfabet/`.
+
+- **Kontaktark ur en färdig film** (ingen renderingsplats): `uv run -q --with pillow --with numpy python abc-vaska-d/skript/film-ark.py <film> <ut-prefix> <bilder/s> <start s> <slut s> [kolumner] [rader] [bildbredd]`
+- **Enstaka bilder ur scenen** (tar en plats i kön, inte under pausen): `bash abc-vaska-d/skript/stillar.sh f <ut.jpg> 640 4 1x+2.5 g5+0.7 …`. Hela loggen hamnar i `<ut.jpg>.log`.
+- Kör aldrig två program för samma bokstav samtidigt, de kan krascha på den delade ljudmappen.
+
+## Frågor till Sanna
+
+Inga som stoppar arbetet. Röst, commit och YouTube väntar på hennes ord.

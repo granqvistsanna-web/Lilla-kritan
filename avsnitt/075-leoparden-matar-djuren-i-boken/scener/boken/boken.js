@@ -1151,8 +1151,8 @@ for (const r of RAD) {
   // fix 7 ("reduce closeups stills here", 2:56): en närbild på grisen bara i 23c, sedan står kameran kvar på trädet till sidvändningen
   if (/^23[cde]$/.test(r.id)) { const a = AT[r.id];
     // fix 18: närbilden på grisen när äpplena har landat, så att märkena syns när Malin räknar (RM.RAKNAA)
-    if (r.id === '23c') { glid(r.s, 1.2, 'trad', G0); vy(r.s + RM.RAKNAA['23c'][1] - 0.15, 'grisNara', G0); forra = 'grisNara:3'; }
-    else if (r.id === '23d') { const [n, o] = RM.RAKNAA['23d']; vy(r.s, 'trad', G0); vy(r.s + o - 0.2, 'grisNara', G0); vy(r.s + Math.max(a.bett[0] - 0.45, o + L_(n) + 0.1), 'grisAt', G0); forra = 'grisAt:3'; }
+    if (r.id === '23c') { glid(r.s, 1.2, 'trad', G0); vy(r.s + RM.RAKNAA['23c'][1] - 0.15, 'grisAt', G0); forra = 'grisAt:3'; }   // QA 26/12: grisAt i 23c och 23d (förut grisNara, där leopardens hatt var kapad)
+    else if (r.id === '23d') { const [, o] = RM.RAKNAA['23d']; vy(r.s, 'trad', G0); vy(r.s + o - 0.2, 'grisAt', G0); forra = 'grisAt:3'; }
     else { vy(r.s, 'trad', G0); vy(r.s + a.bett[0] - 0.45, 'grisAt', G0); forra = 'grisAt:3'; }   // fix 16: in på grisen när den äter (förut 16 s i samma helbild)
     continue; }
   // fix 7 ("polish turning pages"): under vändningen glider kameran lite närmare och följer bladet åt vänster

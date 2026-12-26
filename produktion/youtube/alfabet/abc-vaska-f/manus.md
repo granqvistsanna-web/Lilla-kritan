@@ -102,6 +102,8 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **Fiskespöet** kastas från höger hand till vänster efter stöveln, så att det hamnar på samma plats som de andra sakerna i `1d`.
 - **`f1`–`f2`:** *"Väskan är full."* finns inte i det här manuset och sägs inte.
 - **`g6`–`h2`:** ute på sjön är en egen bild längre från stranden. Älgen vinkar med vänster hand, spöet är i den högra.
+- **`f3`:** stöveln skuttar efter väskan med sex små skutt, och *"Titta! Stöveln följer med!"* sägs medan den syns i bild.
+- **`4q`:** ficklampans siluett är mörkare gul, annars försvinner den mot det beiga facket.
 - Tiderna står i [`../abc-vaska/f/src/film.rs`](../abc-vaska/f/src/film.rs).
 
 ## Att lösa i bygget

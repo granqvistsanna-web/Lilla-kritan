@@ -245,3 +245,11 @@ Efter Sannas genomgång (*"some assets look a bit too intricate … mostly flowe
 - **Staketet** ställs två eller tre bitar i rad med gemensamma stolpar.
 - **Återblicken och hejdå-bilden:** friskare grönt i förgrunden, mjuka ljusa fläckar och blommor närmast oss, så att den nedre tredjedelen inte är tom.
 - **Näckrosen** ligger i öppet vatten till vänster, inte bakom grästuvan.
+
+### Kvar att rendera (renderpaus, Sanna 2026-12-26 kl. 11:45)
+
+Bildputs 2 är klar i kod och bilder men **inte renderad**. `film/avsnitt-122-forhandsvisning-text.mp4` och feedbacksidan visar fortfarande filmen från före putsen. Den sista ändringen (blomfria buskar vid hunden, `stopp/src/hagen.rs`) är inte byggd eller sedd i stillbild. Ett enda jobb, när Sanna säger till, från `produktion/kritans-resa/nalle-flow/`:
+
+`bash ../../../verktyg/rendera-plats.sh bash -c 'bash rendera-hagen.sh snabb && bash satt-ihop-hagen.sh'`
+
+Det bygger, renderar alla sju delar och sätter ihop förhandsvisningen. Sedan: `verktyg/qa-film.sh`, täta bilder (djuren ur buskarna, hunden som lägger sig, geten som äter, stängslets skarvar, växterna längst fram i slutet), och därefter upp på feedbacksidan (Sanna har sagt ja till uppladdningen).

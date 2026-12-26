@@ -1,0 +1,50 @@
+# 122 Bussen till hagen: läget 2026-12-26
+
+Skrivet inför byte av app och konto. Allt som behövs för att fortsätta står här. Mer bakgrund: `manus.md` ("Bildputs 2" och "Kvar att rendera") och `bildlista.md`.
+
+**Kort:** bildputsen är klar i kod och bilder, men den nya förhandsvisningen är **inte renderad, inte kontrollerad och inte uppladdad**. Rendering är pausad av Sanna sedan 11:45 (`/tmp/lk-render-paus`). Inget jobb ligger i kön.
+
+## Det Sanna bad om
+
+Saker, mest blommorna, var för detaljerade och kändes inte som Lilla Kritan: renare, enklare, en riktigt vacker film. Dessutom: hunden ska ha två ögon, putsa ögonens plats på alla djur, staketet som 2 eller 3 bitar i rad.
+
+## Det som är gjort
+
+- **Växter, damm och staket** målas nu i kod av `lager/rita.py` (få stora former, inga konturer, svagt kritkorn) i stället för i Flow. De gamla ligger i `lager/original/` och i git-historiken.
+- **Dammen:** oval, tre stenar, tre kaveldun, en enkel näckros i öppet vatten. Kritteckningen i fikat följer den nya dammen.
+- **Staketet:** tre korta bitar i rad med delade stolpar, vid hunden och geten (`stopp/src/hagen.rs`).
+- **Ögonen:** större och flyttade på alla fyra djuren, hunden har två (`dockor/djur.json`, sedan `python3 dockor/bygg.py`).
+- **Slutet:** friskare grönt, mjuka ljusfläckar och blommor längst fram (`stopp/src/slut_hagen.rs`).
+- **Äppelträdet är orört**, Sanna godkände det 26/12. Det är nu det mest detaljerade i bilden.
+
+Kedjan om något ska ändras: `lager/rita.py [namn]` → `produktion/kritans-resa/stopp/klipp-hagen.py` → bygg → rendera.
+
+## Inte sett i bild än
+
+- **Buskarna vid hunden** utan blommor (`BUSKE_REN` i `stopp/src/hagen.rs`): ändrat efter senaste bygget, alltså varken byggt eller sett i stillbild.
+- **All rörelse.** Allt annat är bara granskat i stillbilder. Åtta av dem finns i `bildputs-2.jpg`, som Sanna har fått; hon har inte kommenterat dem.
+- `film/avsnitt-122-forhandsvisning-text.mp4` och feedbacksidan visar **filmen från före putsen**. En kopia av den ligger i `film/aldre/` (mp4 följer inte med i git).
+
+## Rendera: ett jobb, när Sanna säger till
+
+Från `produktion/kritans-resa/nalle-flow/` (båda skripten ligger där, i repot):
+
+```bash
+bash ../../../verktyg/rendera-plats.sh bash -c 'bash rendera-hagen.sh snabb && bash satt-ihop-hagen.sh'
+```
+
+Det bygger, renderar sju delar och skriver över `film/avsnitt-122-forhandsvisning-text.mp4`. `rendera-hagen.sh` döljer byggfel: stannar det direkt utan text, kör `cargo build --release` i `produktion/kritans-resa/stopp` och i `nalle-flow/fika` och läs felet.
+
+## Kontroller efteråt
+
+1. `bash verktyg/qa-film.sh avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4` från repots rot. Raderna ska vara tomma efter kolon.
+2. Täta bilder (6 per sekund) där: djuren kommer ut ur buskarna, hunden lägger sig och blinkar med båda ögonen, geten äter, staketets skarvar när bussen kör, kritan ritar dammen, växterna längst fram i slutet.
+3. Rusttesterna i `stopp` och `python3 verktyg/prompt.py --lista` är inte körda efter putsen.
+4. Uppdatera rad 6 i tabellen i `manus.md`.
+5. Upp på feedbacksidan. **Sanna sa ja till det 26/12** ("Yes, upload it"), när kontrollerna är klara: `python3 verktyg/feedback.py video 122 avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4 --not "Enklare blommor, damm och staket, nya ögon"`
+
+## Frågor till Sanna
+
+- Ska äppelträdet förenklas så att det passar de nya växterna? Det ligger kvar som det är om hon inte säger något.
+- Är den nya stilen på blommorna, dammen och staketet rätt?
+- Manuset är inte läst av henne. Malins röst väntar på hennes ja (inspelningskön 2026-12-28, `alla.py kor 122`); förhandsvisningen har text i stället för röst.

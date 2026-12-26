@@ -1055,12 +1055,13 @@ U.VY.nara1 = () => [v3(-0.08, 0.3, 1.04), v3(-0.08, 0.238, 0.24), 28];
 U.VY.nara3 = () => [v3(0.05, 0.3, 1.0), v3(0.05, 0.236, 0.2), 28];
 U.VY.koNara = () => [v3(-0.46, 0.33, 0.95), v3(-0.46, 0.27, 0.05), 30];
 // QA 26/12, förslag att välja mellan: av från början, ?forslag=mjolk,hinken slår på dem
-const FORSLAG = (new URLSearchParams(location.search).get('forslag') || '').split(',');
-U.VY.spenar = () => [v3(JUVX - 0.02, 0.17, 0.62), v3(JUVX - 0.02, 0.115, 0.06), 21];
+// Sanna 2026-12-26 "Add both": närbilden på mjölkningen och hela leoparden vid "Hej då, hinken!" är med från början (?forslag= tom: av)
+const FORSLAG = (new URLSearchParams(location.search).get('forslag') ?? 'mjolk,hinken').split(',');
+U.VY.spenar = () => [v3(JUVX, 0.18, 0.6), v3(JUVX, 0.135, 0.06), 19];
 U.VY.nos = () => [v3(NOS41[0] - 0.03, 0.16, NOS41[1] + 0.45), v3(NOS41[0] - 0.03, 0.08, NOS41[1]), 28];
 U.VY['hej-hink'] = () => [v3(B38[0], 0.22, B38[1] + 0.55), v3(B38[0], 0.09, B38[1]), 30];
 U.VY['hej-leo'] = () => [v3(P38[0], 0.3, P38[1] + 0.75), v3(P38[0], 0.22, P38[1]), 30];
-if (FORSLAG.includes('hinken')) U.VY['hej-hink'] = () => { const x = (P38[0] + B38[0]) / 2; return [v3(x, 0.27, 1.12), v3(x, 0.18, 0.3), 30]; };
+if (FORSLAG.includes('hinken')) U.VY['hej-hink'] = () => { const x = P38[0] - 0.012; return [v3(x, 0.31, 1.2), v3(x, 0.235, 0.3), 23.6]; /* kon till vänster och den grå kattungen till höger utanför bild */ };
 // shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
 markUt(scen, MW, MD, ['#7CCB4E', '#A2DE72', '#5DB040']);   // gräset över bokens kant, bara i ?short
 const SIKTE = [[23.9,0.5,1.45], [28,0.5,1.45], [28.6,0.2,1.4], [34.4,0.22,1.4], [35.2,0.32,1.4], [36.3,0.57,1.55,0.04], [36.9,0.545,1.65,0.04], [41.9,0.545,1.65,0.04], [42.8,0.58,1.45,0.04], [45.2,0.58,1.45,0.04], [46,0.335,2.3], [57.8,0.335,2.3], [58.4,0.47,2.2], [60,0.43,2.3], [73.2,0.63,1.8], [76.1,0.63,1.8], [76.5,0.515,3.15], [81,0.515,3.15], [81.3,0.53,2.5], [82.9,0.59,1.95], [84.3,0.5,2.1,0.03], [88.9,0.47,2.15,0.03], [89.4,0.62,2.05,0.03], [90.3,0.61,2.05,0.03], [92.3,0.525,1.95,0.03], [93.3,0.43,2,0.03], [96.3,0.375,2.1,0.03], [98.8,0.33,2.05,0.03], [99.3,0.55,2.7,0.04], [104.3,0.55,2.7,0.04], [105,0.4,3.1,0.03]];

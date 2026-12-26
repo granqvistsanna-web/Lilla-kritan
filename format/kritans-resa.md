@@ -264,14 +264,14 @@ Figuren vänds aldrig runt i bild som ett urklipp: vridningarna är Flow-klipp. 
 
 ## Per land: 4 djur och 3 saker
 
-**Nästa resor** (floden, skogen, havet, öknen, Australien, Sydpolen, bambuskogen, Indien, fjällen, hagen, Madagaskar, trädgården, Sydamerika) står stopp för stopp i [`kritans-resa-plan.md`](kritans-resa-plan.md), förslag 23/12, 25/12 och 26/12.
+**Nästa resor** (floden, skogen, havet, öknen, Australien, Sydpolen, bambuskogen, Indien, fjällen, hagen, Madagaskar, trädgården, Sydamerika och stadsresorna Paris, Köpenhamn, Tokyo) står stopp för stopp i [`kritans-resa-plan.md`](kritans-resa-plan.md), förslag 23/12, 25/12 och 26/12.
 
 Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är alltid **hur det känns, vad som växer och var djuren är** (se Fikapausen). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
 
 | Resa | Saker (förslag) |
 |---|---|
 | Savannen | stoppen: giraff, lejon, zebra, elefant · fikapausen: solen, trädet med platt topp (akacian), vattenhålet |
-| Frankrike | lavendelfält, solros, häst, baguette i fönstret på ett bageri, det höga järntornet (bara formen) |
+| Paris (124, manus 26/12, första stadsresan) | stoppen: duva, katt, karusell, torn · fikapausen: croissanten, kastanjen, fönstret. Två av stoppen är saker, inga människor |
 | Isen (106, 4:35; introts bricka säger *Nordpolen*) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
 | Bondgården (108, manus godkänt 22/12) | stoppen: ko, gris, höna med kyckling, lamm som får åka med · fikapausen: höstacken, moroten, ladan |
 | Floden (110, manus godkänt 23/12) | stoppen: struts, noshörning, krokodil, flodhäst · fikapausen: leran, vassen, den lilla ön |

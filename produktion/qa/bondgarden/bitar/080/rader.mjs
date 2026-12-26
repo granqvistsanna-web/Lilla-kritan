@@ -1,0 +1,1 @@
+import {RADER} from '/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/080-leoparden-odlar-morotter-i-boken/storyboard/rader.mjs'; let t=0; for(const r of RADER){console.log(r.id.padEnd(5),t.toFixed(2).padStart(7),(Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')).padStart(7),r.d.toFixed(2),r.s?.vy||''); t+=r.d} console.log(t)

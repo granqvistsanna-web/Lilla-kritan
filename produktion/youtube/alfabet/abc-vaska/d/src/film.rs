@@ -346,7 +346,7 @@ impl Bokstav for D {
     fn film(&self) -> Film { FILM }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
-        match id { "1f" => Some([1120., 500., 1.35]), "2b" => Some([760., 560., 1.3]), "3f" => Some([1150., 480., 1.5]), "4x" | "5x" => Some([1200., 560., 1.3]), "f2" => Some([800., 590., 1.2]), "g5" => Some([B0 + 960., 545., 0.8]), "g6" | "g7" | "h2" => Some([B0 + 1440., 475., 0.74]), _ => None }
+        match id { "1f" => Some([1120., 500., 1.35]), "2f" => Some([1150., 480., 1.5]), "2b" => Some([760., 560., 1.3]), "3f" => Some([1150., 480., 1.5]), "4x" | "5x" => Some([1200., 560., 1.3]), "f2" => Some([800., 590., 1.2]), "g5" => Some([B0 + 960., 545., 0.8]), "g6" | "g7" | "h2" => Some([B0 + 1440., 475., 0.74]), _ => None }
     }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { if t >= m.t0("g5") - 1e-4 { B0 + 130. } else { m.vaskan_x(t) } }
     fn lock(&self, m: &M, t: f64) -> f64 { let g = t - m.t0("g5"); if g > -1e-4 { e(g, 0.1, 0.55) } else if m.ute(t) { 0. } else { m.lock(t) } }

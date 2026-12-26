@@ -1,5 +1,23 @@
 # Läget för ABC väska M
 
+## Börja här (26/12, kl. 11.55, inför byte av konto)
+
+**Läge:** klar för granskning som `ABC-m4` (4:28, textremsa i stället för röst). Koden och filmen är samma. **Rendera inte om, ändra inget** innan Sanna har svarat.
+
+**Rättat men inte sett i bild:** inget.
+
+**Frågor till Sanna:** är `ABC-m4` godkänd? Får rösten spelas in (61 repliker, 1 713 tecken)?
+
+**Saknade figurer:** ingen renderlogg finns. `qa-blixt.py` är körd utan fel, men den hittar inte en figur som saknas ett helt klipp.
+
+**Nästa:** Sannas svar, rösten, tiderna efter tagningarna, full rendering.
+
+**Gäller alla:** renderpaus sedan 26/12 kl. 11.45 (Sanna), filen `/tmp/lk-render-paus` låser kön: rendera inget förrän Sanna säger till, och alltid genom `verktyg/rendera-plats.sh`. Ingen ny röst och inget annat som kostar utan Sannas ja (Malins inspelningar tidigast 28/12). Motorn (`abc-vaska/motor/`) och andra bokstäver ändras inte. Kommandona körs från repots rot. Efter varje rendering: sök i hela `film/render.log` efter `Compilation took longer`. Finns raden kan en figur saknas i någon bild: rendera om. `qa-blixt.py` körs med `uv run -q --with pillow --with numpy --with scipy --with opencv-python-headless python verktyg/qa-blixt.py <film>`.
+
+**Hjälpskript:** [`still.sh`](../abc-vaska-m/skript/still.sh) (stillbilder genom kön), [`ark.sh`](../abc-vaska-m/skript/ark.sh) (täta bildark ur en färdig film, ingen rendering) och [`granskarens-brief.md`](../abc-vaska-m/granskarens-brief.md).
+
+---
+
 Uppdaterad 2026-12-26 kl. 07.15. Ingen röst, commit eller push.
 
 **Scenen** (`../abc-vaska/m/`): **klar för granskning som `ABC-m4`** (07.11, 4:28, 960x540, textremsa i stället för röst)

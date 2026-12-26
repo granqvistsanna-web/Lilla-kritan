@@ -1,0 +1,9 @@
+f längd 392.800000   I: -14.6 LUFS  Peak: -2.1 dBFS 
+ svart: black_start:385.833333 black_end:386.166341;black_start:392.033008 black_end:392.699674;
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.1 px/s, gräns 4.0): 
+ röst tvärt vid klipp (27 klipp): 
+ kontaktark: /private/tmp/claude-501/s/851576939999/scratchpad/qa/f-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

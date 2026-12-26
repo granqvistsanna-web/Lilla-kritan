@@ -448,6 +448,24 @@ Den stora våtmarken: högt gräs, grunda blanka vatten, palmer och jättenäckr
 
 **Att göra:** fyra dockor och de två små fåglarna. Stopp 4 liknar pingvinerna i 119 (en, en till), så de två bör inte ligga i samma mix.
 
+## Stadsresor (förslag 2026-12-26)
+
+Sanna 26/12: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*. Paris har ett manus, [124](../avsnitt/124-bussen-till-paris/manus.md), som väntar på Sanna. Köpenhamn och Tokyo är förslag och skrivs först när Paris har visat att formen håller.
+
+**Det som är nytt i en stadsresa** (står utförligt i 124): två djur och två saker vid stoppen, och vid en sak frågar Malin *"Vad är det där?"*. Inga människor och inga bilar, staden är en leksaksstad. Staden står i titeln och landet sägs i vägen in (*"Paris är en stor stad i Frankrike!"*). Kända byggen är bara formen, i dagsljus.
+
+| # | Resa | Stoppen | Stora ögonblicket | Fikapausen |
+|---|---|---|---|---|
+| 14 | **Bussen till Paris** (124) | duvan, katten, karusellen, tornet | tornet får inte plats i rutan: tre klipp uppåt, nallen dunsar ner i sätet | croissanten, kastanjen, fönstret |
+| 15 | **Bussen till Köpenhamn** | måsen, cykeln, svanen, bron | vägen lyfter sig: bron öppnas, en båt med hög mast glider igenom, bron fälls ner | wienerbrödet, boken (trädet), de färgade husen |
+| 16 | **Bussen till Tokyo** | karpen, tåget, sparven, körsbärsträden | en vindpust, och rosa blomblad dalar förbi hela rutan | risbollen, körsbärsblomman, papperslyktan |
+
+**Att bestämma för Köpenhamn:** bussen väntar vid bron, som vid renarna i fjällen. Känns det för likt kan svanen med ungarna på ryggen bli det stora ögonblicket i stället.
+
+**Att bestämma för Tokyo:** blombladen över rutan liknar vattnet på rutan i 104. Reserv: det långa vita tåget som susar förbi bussen.
+
+---
+
 ## Specialresa: Bussen åker hem i natten (idé)
 
 Kvällen efter alla resor. Bussen åker förbi savannen, isen, bondgården och djungeln en gång till, i månsken. Vid varje stopp sover djuret och Malin talar lugnt, utan att viska: *"Giraffen sover. God natt, giraffen!"* Nallen gäspar mer och mer (`gaspar`) och somnar själv vid sista stoppet. Ingen gissning och inget stort ögonblick; det är vilan som är slutet.
@@ -475,4 +493,4 @@ Kvällen efter alla resor. Bussen åker förbi savannen, isen, bondgården och d
 - **Bergen:** murmeldjur, stenbock, gems och örn. Stora ögonblicket är ekot: nallen brummar och berget svarar. Liknar fjällen i bild, så bara en av dem per mix.
 - **Sjön:** svan, bäver, utter, and. Svenskt och sommar, men saknar ett stort ögonblick som inte redan finns.
 - **Dinosaurierna:** lockar många barn, men bryter mot seriens regel om riktiga platser och krockar med Dinoland. Bara om Sanna vill.
-- **Frankrike:** har få vilda djur att gissa på och passar inte stopprytmen lika bra. Vänta tills djurresorna är klara.
+- **Frankrike:** blev stadsresan *Bussen till Paris* (124), se Stadsresor ovan.

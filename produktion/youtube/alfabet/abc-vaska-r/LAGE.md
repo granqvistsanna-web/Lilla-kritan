@@ -1,5 +1,29 @@
 # Läget för ABC väska R
 
+## Börja här (26/12, kl. 11.55, inför byte av konto)
+
+**Läge:** ligger under *Att granska* som `ABC-r4` (4:35, textremsa i stället för röst).
+
+**I koden men inte i filmen:** *"Väskan är full."* kommer när locket är stängt (`f2`), och raketen är 23 % större i samlingen (`h1`). Båda är sedda i stillbild. De följer med när rösten läggs in, så ingen rendering behövs för deras skull.
+
+**Frågor till Sanna:** är `ABC-r4` godkänd, även den nya astronauthjälmen? Får rösten spelas in (61 repliker, 1 730 tecken)?
+
+**Renderas först när rösten finns** (eller om Sanna vill se ändringarna innan dess):
+
+```bash
+mkdir -p produktion/youtube/alfabet/abc-vaska/r/film && cd produktion/youtube/alfabet/abc-vaska/r && CARGO_INCREMENTAL=0 bash ../../../../../verktyg/rendera-plats.sh cargo run --release -- render --draft -o film/abc-vaska-r-snabb.mp4 > film/render.log 2>&1
+```
+
+**Nästa:** Sannas svar, rösten, tiderna efter tagningarna.
+
+**Gammalt nedan:** allt om att Flow stannade är löst, alla bilder finns i `assets/`.
+
+**Gäller alla:** renderpaus sedan 26/12 kl. 11.45 (Sanna), filen `/tmp/lk-render-paus` låser kön: rendera inget förrän Sanna säger till, och alltid genom `verktyg/rendera-plats.sh`. Ingen ny röst och inget annat som kostar utan Sannas ja (Malins inspelningar tidigast 28/12). Motorn (`abc-vaska/motor/`) och andra bokstäver ändras inte. Kommandona körs från repots rot. Efter varje rendering: sök i hela `film/render.log` efter `Compilation took longer`. Finns raden kan en figur saknas i någon bild: rendera om. `qa-blixt.py` körs med `uv run -q --with pillow --with numpy --with scipy --with opencv-python-headless python verktyg/qa-blixt.py <film>`.
+
+**Hjälpskript:** [`still.sh`](../abc-vaska-m/skript/still.sh) (stillbilder genom kön), [`ark.sh`](../abc-vaska-m/skript/ark.sh) (täta bildark ur en färdig film, ingen rendering) och [`granskarens-brief.md`](../abc-vaska-m/granskarens-brief.md).
+
+---
+
 Uppdaterad 2026-12-26 kl. 09.15. Förhandsvisningen `ABC-r4` (4:35) ligger under *Att granska*. Ingen röst.
 
 - [x] manus med charmpass, `rost.txt`, `bilder.md`, `ljud.md` (ingen har lyssnat på ljuden)

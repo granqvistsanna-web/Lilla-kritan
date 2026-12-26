@@ -1162,7 +1162,7 @@ const SIKTE = [[91.6,0.6,1.2], [98,0.62,1.3], [101,0.62,1.3], [101.7,0.66,1.2], 
 // QA 26/12: förslagen till Sanna, bara med ?forslag=1,2 … (före/efter-klippen); de som väljs blir vanliga vyer
 const FORSLAG = new Set((new URLSearchParams(location.search).get('forslag') || '').split(','));
 if (FORSLAG.has('1')) U.VY.stall1 = () => [v3(STALL1[0], 0.52, 1.5), v3(STALL1[0], 0.37, STALL1[1]), 34];
-if (FORSLAG.has('2')) U.VY['hej-katter'] = () => [v3(-0.72, 0.25, 1.2), v3(-0.72, 0.185, 0.3), 28];
+if (FORSLAG.has('2')) U.VY['hej-katter'] = () => [v3(-0.72, 0.26, 1.3), v3(-0.72, 0.2, 0.3), 30];
 if (FORSLAG.has('5')) U.VY.alla = () => [v3(-0.03, 0.5, 2.2), v3(-0.03, 0.36, -0.05), 35];
 const KAM = kamera(cam, U.VY, { fovGlid: true, sikte: SIKTE, lyft: () => 0, blur: n => /nara|Nara/.test(n) ? 0.008 : /halv|hund|katt|lek|pinne|trag|asna|hast|leo4|ho|hej|lucka|koja|stall4|mata/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '03': [0, 1.6], '04': [0, 1.0], '07': [0.2, 1.2], '12': [0.1, 1.0], '13': [0.1, 1.0], '15e': [0, 1.2], '18a': [0, 0.8], '19': [0.05, 1.2], '33': [0.2, 1.0], '35': [0, 1.0], '36': [0, 1.0], '38': [0, 1.2], '39': [0, 1.4], '40': [0, 1.4], '41': [0, 1.4], '42': [0, 1.4] };   // fix 16 (QA 10/12): lugnare glid mellan hej då-bilderna (förut 0,9–1,0)

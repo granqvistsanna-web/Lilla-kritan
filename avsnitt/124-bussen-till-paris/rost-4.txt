@@ -1,0 +1,14 @@
+18-ett-randigt-tak  [curious] Ett randigt tak! Vad är det där?
+19-en-karusell  [happy] En karusell!
+20-runt-runt-runt  [playful] Karusellen snurrar. Runt, runt, runt!
+21-nallen-gungar  [laughs] Nallen gungar med!
+22-hej-da-karusellen  [happy] Hej då, karusellen!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-sa-stort  [amazed] Oj, så stort! Vad är det där?
+41-det-ar-hogt  [curious] Det är högt …
+42-jattehogt  [amazed] … jättehögt …
+43-ett-torn  [happy] Ett torn!
+44-hogre-an-husen  [amazed] Tornet är högre än alla husen.
+45-upp-upp-upp  [laughs] Nallen tittar upp, upp, upp!
+46-hej-da-tornet  [happy] Hej då, tornet!
+47-snart-framme  [cheerful] Snart är vi framme!

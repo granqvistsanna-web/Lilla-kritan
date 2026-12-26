@@ -1,0 +1,13 @@
+plats 1: bash /private/tmp/claude-501/s/851576939999/scratchpad/kontroll.sh 0 97
+0:48.6–0:59.2  genom: hjulet / sidan
+0:59.6       genom: hjulet / sidan
+1:01.2       genom: hjulet / sidan
+1:01.6       genom: hjulet / sidan
+1:03.4       genom: kullar-fram / kullar-bak
+1:03.4       genom: kullar-fram / utan-namn 2.79×0.41
+1:05.0       genom: hjulet / sidan
+1:05.0       genom: hjulet / map
+1:06.4–1:37.0  genom: hjulet / sidan
+1:06.4–1:37.0  genom: hjulet / map
+1:34.0–1:34.4  stilla sedan 1:32.0: leoparden
+kontroll 3d: 11 fel (0:00.0–1:37.0, var 0.2 s)

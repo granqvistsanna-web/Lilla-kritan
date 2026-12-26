@@ -4,7 +4,7 @@ import sys; sys.dont_write_bytecode = True
 import json, re, subprocess, base64
 import gor
 K, P = gor.las_klipp(), json.loads(gor.PLAN.read_text()); G = {'-'.join(x.split()[1:3]) for x in open(gor.HAR / 'ko1.txt.logg') if x.startswith('KLAR')}
-KO = [r.strip().replace(' ', '-') for r in open(gor.HAR / 'ko1.txt') if r.strip()]; KVAR = [x for x in KO if x not in G]
+KO = list(dict.fromkeys(r.strip().replace(' ', '-') for r in open(gor.HAR / 'ko1.txt') if r.strip())); KVAR = [x for x in KO if x not in G]
 sys.path.insert(0, 'verktyg'); import feedback; V = feedback.read('videos')[1]
 # (id, sorts-datum, sv-läge). Boken: samma ordning som de går ut
 BOK = {'064-2': '26 dec', '066-1': '28 dec', '073-3': '30 dec', '075-1': '31 dec', '080-1': '1 jan', '076-1': '2 jan', '078-1': '4 jan', '077-1': '5 jan', '075-2': '7 jan', '078-2': '9 jan', '080-2': '10 jan',
@@ -18,7 +18,7 @@ def cell(i, l):
     return f'saknas, plats {KVAR.index(n) + 1} i kön' if n in KVAR else 'saknas'
 namn = lambda i: re.sub(r'^\d\d-|-staende$', '', K[i]['namn'])
 ut = ['# Shorts på alla språk, 26 dec 2026', '', 'En rad per svensk short som är live, schemalagd, klar eller till granskning. Arkiverade är inte med. Skrivs av `produktion/youtube/shorts/sprak/tabell.py`.', '',
-      '**Kön:** `produktion/youtube/shorts/sprak/ko1.txt` (ordningen nedan: först det som går ut närmast på svenska, sedan engelska, tyska, polska). Starta om den med `bash produktion/youtube/shorts/sprak/ko.sh produktion/youtube/shorts/sprak/ko1.txt`; det som redan är klart hoppas över.', '',
+      (gor.HAR / 'overlamning.md').read_text(),
       '## Bokens shorts, stående i helskärm', '', '| Short | sv går ut | en | de | pl |', '|---|---|---|---|---|']
 ut += [f'| {i} {namn(i)} | {d} | ' + ' | '.join(cell(i, l) for l in ('en', 'de', 'pl')) + ' |' for i, d in BOK.items()]
 ut += ['', '## 2D-avsnitten (alla live på svenska)', '', '| Short | sv | en | de | pl |', '|---|---|---|---|---|']

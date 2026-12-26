@@ -1,5 +1,31 @@
 # Läget för ABC väska L
 
+## Börja här (26/12, kl. 11.55, inför byte av konto)
+
+**Läge:** ligger under *Att granska* som `ABC-l4` (4:31, textremsa i stället för röst).
+
+**I koden men inte i filmen:** luftballongen är drygt 50 % bredare i samlingen (`h1`). Sedd i stillbild. Den följer med när rösten läggs in, så ingen rendering behövs för dess skull.
+
+**Kan göras utan rendering:** flytta *"Väskan är full."* i `f2` till efter att locket stängts, som i R. Den sägs nu 0,4 s in, medan locket är på väg ner.
+
+**Frågor till Sanna:** är `ABC-l4` godkänd? Får rösten spelas in (62 repliker, 1 769 tecken)?
+
+**Renderas först när rösten finns:**
+
+```bash
+mkdir -p produktion/youtube/alfabet/abc-vaska/l/film && cd produktion/youtube/alfabet/abc-vaska/l && CARGO_INCREMENTAL=0 bash ../../../../../verktyg/rendera-plats.sh cargo run --release -- render --draft -o film/abc-vaska-l-snabb.mp4 > film/render.log 2>&1
+```
+
+**Nästa:** Sannas svar, rösten, tiderna efter tagningarna.
+
+**Gammalt nedan:** allt om att Flow stannade är löst, alla bilder finns i `assets/`.
+
+**Gäller alla:** renderpaus sedan 26/12 kl. 11.45 (Sanna), filen `/tmp/lk-render-paus` låser kön: rendera inget förrän Sanna säger till, och alltid genom `verktyg/rendera-plats.sh`. Ingen ny röst och inget annat som kostar utan Sannas ja (Malins inspelningar tidigast 28/12). Motorn (`abc-vaska/motor/`) och andra bokstäver ändras inte. Kommandona körs från repots rot. Efter varje rendering: sök i hela `film/render.log` efter `Compilation took longer`. Finns raden kan en figur saknas i någon bild: rendera om. `qa-blixt.py` körs med `uv run -q --with pillow --with numpy --with scipy --with opencv-python-headless python verktyg/qa-blixt.py <film>`.
+
+**Hjälpskript:** [`still.sh`](../abc-vaska-m/skript/still.sh) (stillbilder genom kön), [`ark.sh`](../abc-vaska-m/skript/ark.sh) (täta bildark ur en färdig film, ingen rendering) och [`granskarens-brief.md`](../abc-vaska-m/granskarens-brief.md).
+
+---
+
 Uppdaterad 2026-12-26 kl. 09.15. Förhandsvisningen `ABC-l4` (4:31) ligger under *Att granska*. Ingen röst.
 
 - [x] manus med charmpass, `rost.txt`, `bilder.md`, `ljud.md` (ingen har lyssnat på ljuden)
