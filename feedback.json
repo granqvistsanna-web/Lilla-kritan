@@ -28670,8 +28670,9 @@
   "sec": 97,
   "tags": [],
   "note": "make animations of yellow dino more smooth and seamless cuts",
-  "fixed": false,
+  "fixed": true,
   "at": 1798270594056,
-  "render": "2026-12-26 00:53 (Nytt 26/12: räknesiffrorna och den gula glöden runt bladen är borta (1:02, 1:25, 1:44), som i de andra avsnitten. Dinolands intro Flygturen i början (0:00–0:07), och prenumerera-kortet är lika tyst som i de andra (3:17). Repliker och tider är orörda.)"
+  "render": "2026-12-26 00:53 (Nytt 26/12: räknesiffrorna och den gula glöden runt bladen är borta (1:02, 1:25, 1:44), som i de andra avsnitten. Dinolands intro Flygturen i början (0:00–0:07), och prenumerera-kortet är lika tyst som i de andra (3:17). Repliker och tider är orörda.)",
+  "fixedAt": 1798271872200
  }
 }
