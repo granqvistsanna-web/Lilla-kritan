@@ -25061,5 +25061,13 @@
   "file": "produktion/youtube/shorts/hunden-leker/en/hunden-leker-3-kliv-kliv-hopp-en.mp4",
   "status": "granska",
   "name": "Short 021-3 stående: Up, up, up… and jump! 🐶🪜 (engelska)"
+ },
+ "JP-short-075-3-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-pl-1226-1006.mp4",
+  "duration": 22.7,
+  "rendered": "2026-12-26 10:06 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/pl/03-vem-sager-noff-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 075-3 stående: Kto robi chrum, chrum? 🐷 (polska)"
  }
 }
