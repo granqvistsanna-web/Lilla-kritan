@@ -23449,27 +23449,34 @@
   "stills": [
    {
     "label": "Miniatyr, utkast",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-1.png"
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0100-1.png"
    },
    {
-    "label": "Före och efter 1",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-2.jpg"
+    "label": "0:17 före och efter: närmare på rosa dinon",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0100-2.jpg"
    },
    {
-    "label": "Före och efter 2",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-3.jpg"
+    "label": "0:41 före och efter: frukten landar i munnen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0100-3.jpg"
    },
    {
-    "label": "Före och efter 3",
-    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1225-0607-4.jpg"
+    "label": "2:10 före och efter: sned bild i gungturen",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0100-4.jpg"
+   },
+   {
+    "label": "2:12 före och efter: tassarna på stocken",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0100-5.jpg"
+   },
+   {
+    "label": "3:02 före och efter: trollsländan närmare",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0100-6.jpg"
    }
   ],
-  "rendered": "2026-12-26 00:28 (Nytt 26/12: Dinolands intro Flygturen i början (0:00–0:07), som i avsnitt 2. Resten av bilden och allt ljud är orört. Från förra omgången: Räknesiffrorna 1, 2 och 3 är borta (1:30, 1:41, 1:53), och den gula kanten runt stenarna lyser inte längre (1:30–2:00). Från tidigare i kväll: röda vindruvor i hela filmen, lätt vind i växterna (syns bäst 1:02 och 1:33), ensamma grästuvor borta. Röst, ljud och tider är orörda.)",
+  "rendered": "2026-12-26 01:00",
   "status": "granska",
   "name": "Dinoland 4: Dinorna gungar vid klippans kant (film och stillbilder)",
   "duration": 206.1,
-  "file": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-4-dal-1226-0027.mp4"
+  "file": "produktion/da2/dinorna-gungar/dinorna-gungar-dalen.mp4"
  },
  "113": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/113-1225-0809.mp4",
