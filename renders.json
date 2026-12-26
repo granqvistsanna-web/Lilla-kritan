@@ -1,5 +1,5 @@
 {
- "at": 1798262178,
+ "at": 1798262185,
  "jobb": [
   {
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
@@ -126,6 +126,11 @@
    "start": 1798262169,
    "slut": 1798262178,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/gor-ny.py",
+   "vad": "render",
+   "koad": 1798262185
   }
  ]
 }
