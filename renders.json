@@ -1,14 +1,6 @@
 {
- "at": 1798291856,
+ "at": 1798292126,
  "jobb": [
-  {
-   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798274022,
-   "start": 1798274999,
-   "slut": 1798282959,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/intro/alla-intron.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/rendera.sh",
    "vad": "render",
    "koad": 1798291497,
-   "start": 1798291572
+   "start": 1798291572,
+   "slut": 1798292125,
+   "kod": 0
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/bit.sh",
