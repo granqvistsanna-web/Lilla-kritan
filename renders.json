@@ -1,14 +1,6 @@
 {
- "at": 1798293502,
+ "at": 1798294111,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798287051,
-   "start": 1798287051,
-   "slut": 1798287172,
-   "kod": 0
-  },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
    "koad": 1798292967,
-   "start": 1798292967
+   "start": 1798292967,
+   "slut": 1798294110,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
