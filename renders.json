@@ -1,14 +1,6 @@
 {
- "at": 1798257439,
+ "at": 1798257441,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/076-pl/boken",
-   "vad": "kort bit",
-   "koad": 1798255233,
-   "start": 1798255233,
-   "slut": 1798255998,
-   "kod": 1
-  },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
    "vad": "kontroll",
@@ -125,12 +117,24 @@
    "text": "rendera3.sh",
    "vad": "render",
    "koad": 1798257288,
-   "start": 1798257393
+   "start": 1798257393,
+   "slut": 1798257439,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798257291
+  },
+  {
+   "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
+   "vad": "kontroll",
+   "koad": 1798257439
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
+   "vad": "sätter ihop",
+   "koad": 1798257439
   }
  ]
 }
