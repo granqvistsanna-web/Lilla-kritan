@@ -1,5 +1,5 @@
 {
- "at": 1798254336,
+ "at": 1798254339,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/075-de/boken --de",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798254334,
    "start": 1798254334
+  },
+  {
+   "text": "rendera.sh",
+   "vad": "render",
+   "koad": 1798254339
   }
  ]
 }
