@@ -1,5 +1,5 @@
 {
- "at": 1798269488,
+ "at": 1798269503,
  "jobb": [
   {
    "text": "rikare.py",
@@ -7,14 +7,6 @@
    "koad": 1798268831,
    "start": 1798268831,
    "slut": 1798268986,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
-   "vad": "kort bit",
-   "koad": 1798268895,
-   "start": 1798268895,
-   "slut": 1798268971,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798269410,
-   "start": 1798269486
+   "start": 1798269486,
+   "slut": 1798269502,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
