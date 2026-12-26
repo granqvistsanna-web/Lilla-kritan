@@ -1,0 +1,15 @@
+18-en-svans-vem-ar-det  [curious] En svans! Vem är det där?
+19-en-hund  [happy] En hund!
+20-den-har-en-pinne  [warm] Den har hittat en pinne!
+21-hunden-viftar  [happy] Hunden viftar på svansen när den är glad.
+22-nallen-vinkar-tillbaka  [laughs] Nallen vinkar tillbaka!
+23-hej-da-hunden  [happy] Hej då, hunden!
+24-vi-aker-en-bit-till  [cheerful] Vi åker en bit till!
+41-tva-horn-vem-ar-det  [curious] Oj, två horn! Vem är det där?
+42-en-get  [happy] En get!
+43-den-smakar-pa-bussen  [surprised] Oj! Den smakar på bussen!
+44-nej-geten  [laughs] Nej, geten! Bussen är inte mat!
+45-titta-ett-apple  [happy] Titta, ett äpple!
+46-det-smakar-battre  [playful] Det smakar mycket bättre!
+47-hej-da-geten  [happy] Hej då, geten!
+48-snart-framme  [cheerful] Snart är vi framme!

@@ -1,0 +1,87 @@
+{
+ "storlek": 1024,
+ "skugga": 230,
+ "lager": [
+  "ben-1",
+  "ben-2",
+  "body",
+  "svans",
+  "vinge",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/anka-svans.png",
+   "vridpunkt": [
+    857.6,
+    522.5
+   ]
+  },
+  "body": {
+   "fil": "cut/anka-body.png",
+   "vridpunkt": [
+    567.3,
+    584.7
+   ]
+  },
+  "huvud": {
+   "fil": "cut/anka-huvud.png",
+   "vridpunkt": [
+    401.4,
+    418.8
+   ]
+  },
+  "vinge": {
+   "fil": "cut/anka-vinge.png",
+   "vridpunkt": [
+    470.5,
+    532.8
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/anka-ben-2.png",
+   "vridpunkt": [
+    636.4,
+    750.6
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/anka-ben-1.png",
+   "vridpunkt": [
+    480.2,
+    706.0
+   ]
+  }
+ },
+ "oga": [
+  [
+   292,
+   210,
+   20
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   342,
+   310,
+   34
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "grepp": [
+  69.6,
+  325.5
+ ],
+ "ligger": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

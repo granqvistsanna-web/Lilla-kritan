@@ -1,0 +1,20 @@
+1
+00:00:00,230 --> 00:00:01,610
+A gdzie jest stodoła?
+
+2
+00:00:03,910 --> 00:00:06,130
+Patrz, kredka rysuje coś dużego.
+
+3
+00:00:08,530 --> 00:00:09,500
+Co to będzie?
+
+4
+00:00:13,900 --> 00:00:15,380
+Czerwona stodoła!
+
+5
+00:00:19,480 --> 00:00:22,250
+O, jest lamparcik! Cześć, lamparciku!
+

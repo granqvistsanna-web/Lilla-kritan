@@ -1,0 +1,119 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "ora-bort",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/lemur-svans.png",
+   "vridpunkt": [
+    808.8,
+    537.6
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/lemur-ben-fram-bort.png",
+   "vridpunkt": [
+    333.1,
+    655.4
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/lemur-ben-bak-bort.png",
+   "vridpunkt": [
+    635.5,
+    638.4
+   ]
+  },
+  "kropp": {
+   "fil": "cut/lemur-kropp.png",
+   "vridpunkt": [
+    566.0,
+    598.6
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/lemur-ben-bak.png",
+   "vridpunkt": [
+    737.8,
+    672.5
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/lemur-ben-fram.png",
+   "vridpunkt": [
+    411.2,
+    689.5
+   ]
+  },
+  "ora-bort": {
+   "fil": "cut/lemur-ora-bort.png",
+   "vridpunkt": [
+    182.6,
+    402.7
+   ]
+  },
+  "huvud": {
+   "fil": "cut/lemur-huvud.png",
+   "vridpunkt": [
+    317.5,
+    558.9
+   ]
+  },
+  "ora": {
+   "fil": "cut/lemur-ora.png",
+   "vridpunkt": [
+    310.4,
+    449.5
+   ]
+  }
+ },
+ "oga": [
+  [
+   186,
+   506,
+   24
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   226,
+   596,
+   28
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  96,
+  591,
+  53
+ ],
+ "mun_stil": {
+  "farg": "#2B2422",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

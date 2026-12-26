@@ -1,6 +1,6 @@
 # Kritans resa: planen för nästa resor
 
-Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa. Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
+Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa, och 2026-12-26 med **hagen**, **Madagaskar**, **trädgården** och **Sydamerika** (resemix 4). Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
 
 ## Läget 2026-12-25
 
@@ -321,6 +321,133 @@ Tidig höst: rött och gult på marken, blågrå fjäll med lite snö på toppar
 
 **Att göra:** fyra dockor och kalven, fjällager. Renen har smala, böjda horn, så att den inte förväxlas med älgen i 111. Ljud för alla fyra. `porl`, `huttra` och `puff` finns.
 
+## Fyra resor till: resemix 4 (förslag 2026-12-26)
+
+Sanna 26/12: *"plan more kritans resa videos"*, och sedan *"start building 2 plans in subsessions - dont ask for approoval just go, dont stop"*. **Hagen (122) och Madagaskar (123) byggs nu** i var sin session, utan delgodkännanden. Trädgården och Sydamerika är förslag.
+
+Samma regler som förut: inget djur kommer tillbaka från en tidigare resa, och det stora ögonblicket är en ny sorts händelse (hittills: vatten på rutan, nos mot nos, ljud, en passagerare, bubbla, dunk på taket, tittut, bussen får hjälp, unge i pungen, upp ur vattnet en efter en, nysning, solfjäder, djur över vägen). Ingen av de fyra behöver ett nytt Flow-klipp till nallen.
+
+| # | Resa | Stora ögonblicket | Djurdockor att göra | Varför |
+|---|---|---|---|---|
+| 10 | **Bussen till hagen** (122) | geten smakar på bussen | 4 (häst, anka, hund, get i profil) | bondgården är kanalens starkaste tema, och djuren kan barnet redan |
+| 11 | **Bussen till Madagaskar** (123) | kameleonten byter färg: grön, gul och röd som bussen | 4 (lemur, flamingo, gecko, kameleont) | färgöverraskning är det som går bäst på barn-YouTube, och baobaben finns som bild |
+| 12 | **Bussen till trädgården** | busken full av blommor lyfter: det var fjärilar | 4 (snigel, nyckelpiga, humla, fjäril) | småkryp lockar, och allt är nära och stort |
+| 13 | **Bussen till Sydamerika** | fåglarna landar på kapybaran, en efter en | 4 (tukan, myrslok, tapir, kapybara) | kapybaran är omtyckt just nu, men ögonblicket är seriens lugnaste |
+
+### 10 · Bussen till hagen
+
+Sommarhagen bakom gården: gärdsgård, ett äppelträd, en liten damm, högt gräs med blommor, ljusblå himmel. 108 har ladan, fältet och höstfärger, så hagen ska vara grön och öppen. Inget djur från 108 (ko, gris, höna, kyckling, lamm).
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till hagen \| Häst, anka, hund och get \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | ett äpple. Snurran i äppelgrönt |
+| **Miniatyr** | geten stor, *hagen* i märket |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **hästen** | svansen som viftar bakom äppelträdet | skakar på manen och frustar | frustar med läpparna (blåser, kod, som i 106) | *Hästen frustar!* / *Nallen frustar också!* |
+| 2 **ankan** | en stjärt rakt upp ur dammen | kommer upp, ruskar av sig vattnet och vickar på stjärten | vickar i sidled (`gungar`) | sann sak: *Ankan dyker efter mat. Då pekar stjärten rakt upp!* / *Ankan vickar på stjärten.* / *Nallen vickar också!* |
+| 3 **hunden** | en svans som viftar över det höga gräset | lägger sig med en pinne och viftar på svansen | vinkar (`arm`) | sann sak: *Hunden viftar på svansen när den är glad.* / *Nallen vinkar tillbaka!* |
+| 4 **geten** ★ | två små horn och ett skägg bakom gärdsgården | går fram till bussen, luktar och smakar på fönsterlisten. Knaper! Paus. Ett äpple faller från trädet, duns, och geten äter det i stället | förvånad, paus, fnissar (`fnissar`) | *En get!* / *Oj! Geten smakar på bussen!* / *Nej, geten! Bussen är inte mat!* / *Där föll ett äpple. Det smakar bättre!* |
+
+Geten biter i listens utsida och aldrig genom rutan. Äppelträdet ska ha synts i lagren innan äpplet faller.
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| gräs | *Gräs! Gräset är mjukt och kittlar.* | ett strå kittlar nallens nos, nallen fnissar |
+| ett äpple | *Ett äpple! Äpplena växer på trädet.* | äpplet vickar, nallen slickar sig om munnen |
+| en damm | *En damm! Här simmar ankan.* | den lilla ankan simmar förbi |
+
+**Att göra:** fyra dockor i profil, vända åt vänster. Hagens lager (gärdsgård, äppelträd, damm, gräs och blommor). Ljud: `hast`, `anka` och `hund` finns troligen; geten och knapret kollas mot effektlistan först.
+
+### 11 · Bussen till Madagaskar
+
+Den stora ön utanför Afrika: tjocka baobabträd, röd jord, torrt ljusgrönt gräs och en grund lagun. Varm rosa och orange himmel, så att den inte liknar savannens gula. Bara natur och djur. Lemuren ritas som ett vanligt djur från sidan och gör inget som liknar en känd filmfigur (ingen dans, ingen krona).
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Madagaskar \| Lemur, flamingo, gecko och kameleont \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | baobaben (finns: `baobab.png`). Snurran i varmt lila |
+| **Miniatyr** | kameleonten stor, i tre färger, *Madagaskar* i märket (långt ord, prova bredden) |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **lemuren** | en randig svans rakt upp över gräset | sätter sig och solar magen med armarna ut | armarna ut (`gungar`) | sann sak: *Lemuren har en lång, randig svans.* / *Lemuren solar magen.* / *Nallen solar också magen!* |
+| 2 **flamingon** | ett långt rosa ben i vassen | stoppar ner huvudet i vattnet och äter upp och ner | lägger huvudet på sned (kod) | *Flamingon äter upp och ner!* / *Nallen vänder också på huvudet!* |
+| 3 **geckon** | en grön svans runt en stam | klättrar rakt upp på stammen | tittar upp, kvar i helbild | sann sak: *Geckon har klibbiga tår. Den kan gå rakt upp!* (ingen närbild på nallen) |
+| 4 **kameleonten** ★ | en svans rullad som en snäcka på en gren | går sakta och gungande fram och tittar på nallen med ett öga. Paus. Den blir gul. Paus. Den blir röd | förvånad, *wow*, klappar (`klappar`) | *En kameleont!* / *Kameleonten byter färg!* / *Gul!* / *Och röd! Som bussen!* |
+
+Kameleonten byter färg för att den ser något nytt, inte för att smälta in. Malin säger därför inte att den gömmer sig. Färgbytet går mjukt på ca 1,5 s, och djuret står still medan det byter.
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| en sten | *En sten! Stenen är varm av solen.* | nallen blundar och har det skönt |
+| ett träd (baobaben) | *Ett träd! Stammen är jättetjock.* | nallen tittar upp |
+| en gren | *En gren! Här sover lemuren.* | den lilla lemuren rullar svansen om sig och blundar |
+
+Kameleonten nämns inte i pausen, den är hemlig till stopp 4.
+
+**Att göra:** fyra dockor i profil, vända åt vänster. Kameleonten i tre färger ur samma delar (färgen byts i kod eller med tre uppsättningar bilder; prova det först, hela resan hänger på det). Lager: baobab i två storlekar, röd mark, torrt gräs, lagunen. Ljud för alla fyra, mjuka.
+
+### 12 · Bussen till trädgården
+
+Bussen är en träbuss och nallen en nalle, så här får de vara små: grässtrån som träd, en jordgubbe stor som bussen, daggdroppar. **Prova storleken i en stillbild först** (som bussen under vattnet i 120). Ser det konstigt ut bredvid de andra resorna stannar förslaget här.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till trädgården \| Snigel, nyckelpiga, humla och fjäril \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | en tusensköna (ny). Snurran i jordgubbsrött |
+| **Miniatyr** | nyckelpigan stor på ett blad, *trädgården* i märket |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **snigeln** | ett snäckhus bakom ett blad | sträcker ut sina spröt, ett i taget | sträcker på halsen (`stracker`) | sann sak: *Snigeln bär sitt hus på ryggen.* / *Snigeln sträcker ut sina spröt.* / *Nallen sträcker också på sig!* |
+| 2 **nyckelpigan** | en röd prickig kupa högst upp på ett strå | öppnar skalet, breder ut vingarna och flyger till nästa strå | breder ut armarna (`gungar`) | *Nyckelpigan breder ut vingarna.* / *Nallen breder ut armarna!* |
+| 3 **humlan** | **först bara ett surr.** En rund randig bak i en blomma | backar ut, gul av pollen på nosen | tittar på, kvar i helbild | *Humlan har gult på nosen!* (ingen närbild på nallen) |
+| 4 **fjärilarna** ★ | en buske full av blommor | bussen tutar. Paus. Alla blommorna lyfter på en gång: det var fjärilar. En landar på fönsterlisten | hoppar till, paus, *wow* | *Titta, så många blommor!* / *Oj! Blommorna flyger!* / *Det är fjärilar!* |
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| en daggdroppe | *En droppe! Daggen är kall och blank.* | droppen faller, nallen huttrar |
+| en jordgubbe | *En jordgubbe! Jordgubbarna växer i trädgården.* | nallen slickar sig om munnen |
+| ett blad | *Ett blad! Under bladet bor snigeln.* | den lilla snigeln kryper in |
+
+**Att göra:** fyra dockor från sidan (figurerna vi har av nyckelpigan, humlan och fjärilen är tvåbenta), 10–12 fjärilar ur två bilder, stora blommor och strån som lager.
+
+### 13 · Bussen till Sydamerika
+
+Den stora våtmarken: högt gräs, grunda blanka vatten, palmer och jättenäckrosor under en ljus himmel. Alla fyra djuren bor där. Öppnare och ljusare än 107, inga lianer.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Sydamerika \| Tukan, myrslok, tapir och kapybara \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | en jättenäckros (ny). Snurran i varmt gulgrönt, om inte floden har den |
+| **Miniatyr** | kapybaran stor med en liten fågel på huvudet, *Sydamerika* i märket (långt ord, prova bredden) |
+
+| Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
+|---|---|---|---|---|
+| 1 **tukanen** | en stor orange näbb ur bladen | kastar upp ett bär och fångar det i näbben | gapar (`gaspar`) | *Tukanen fångar bäret!* / *Nallen gapar också!* |
+| 2 **myrsloken** | en yvig svans som en borste | sticker in sin långa tunga i en stack | räcker ut tungan (kod, ny min) | *Myrsloken har en jättelång tunga!* / *Nallen räcker också ut tungan!* |
+| 3 **tapiren** | en liten nos som vickar bakom ett blad | vickar på nosen och luktar på en blomma | vickar på nosen (kod) | *Tapiren vickar på nosen.* / *Nallen vickar också på nosen!* |
+| 4 **kapybaran** ★ | en brun rygg i gräset | sitter helt still. En liten fågel landar på ryggen. En till på huvudet. Paus. Kapybaran gäspar, och fåglarna sitter kvar | fnissar (`fnissar`) | *En kapybara!* / *Oj! En fågel på ryggen.* / *Och en på huvudet!* / *Kapybaran är allas kompis.* |
+
+**Fikapausen:**
+
+| Sak | Malin | Rörelse |
+|---|---|---|
+| ett regnmoln | byts: regnmolnet är 107:s. Förslag: *Dimma! Dimman är mjuk och sval.* | dimman glider förbi nallen |
+| en näckros | *En näckros! Bladet är jättestort.* | en droppe rullar över bladet |
+| en vattenpöl | *En pöl! Här badar tapiren.* | den lilla tapiren kliver i |
+
+**Att göra:** fyra dockor och de två små fåglarna. Stopp 4 liknar pingvinerna i 119 (en, en till), så de två bör inte ligga i samma mix.
+
 ## Specialresa: Bussen åker hem i natten (idé)
 
 Kvällen efter alla resor. Bussen åker förbi savannen, isen, bondgården och djungeln en gång till, i månsken. Vid varje stopp sover djuret och Malin talar lugnt, utan att viska: *"Giraffen sover. God natt, giraffen!"* Nallen gäspar mer och mer (`gaspar`) och somnar själv vid sista stoppet. Ingen gissning och inget stort ögonblick; det är vilan som är slutet.
@@ -345,6 +472,7 @@ Kvällen efter alla resor. Bussen åker förbi savannen, isen, bondgården och d
 
 ## Reserv
 
+- **Bergen:** murmeldjur, stenbock, gems och örn. Stora ögonblicket är ekot: nallen brummar och berget svarar. Liknar fjällen i bild, så bara en av dem per mix.
 - **Sjön:** svan, bäver, utter, and. Svenskt och sommar, men saknar ett stort ögonblick som inte redan finns.
 - **Dinosaurierna:** lockar många barn, men bryter mot seriens regel om riktiga platser och krockar med Dinoland. Bara om Sanna vill.
 - **Frankrike:** har få vilda djur att gissa på och passar inte stopprytmen lika bra. Vänta tills djurresorna är klara.

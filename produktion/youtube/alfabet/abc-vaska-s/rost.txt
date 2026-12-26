@@ -1,0 +1,62 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-till-stranden  [happy] Älgen ska till stranden!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ess  [happy] Bokstaven Ess!
+06-bara-saker-pa-ess-far  [warm] Bara saker på Ess får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-namen-sa-mycket-sand  [surprised] Nämen! Så mycket sand!
+09-en-spade  [happy] En spade!
+10-borjar-spade-pa-ess  [curious] Börjar spade på Ess?
+11-ja-spade-borjar-pa-ess  [happy] Ja! Spade börjar på Ess.
+12-spaden-ligger-i-vaskan  [warm] Spaden ligger i väskan.
+13-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+14-titta-den-gungar-runt-magen  [happy] Titta! Den gungar runt magen.
+15-hoppsan-dar-ramlade-den  [surprised] Hoppsan! Där ramlade den.
+16-en-simring  [happy] En simring!
+17-borjar-simring-pa-ess  [curious] Börjar simring på Ess?
+18-ja-simring-borjar-ocksa-pa  [happy] Ja! Simring börjar också på Ess.
+19-simringen-ligger-i-vaskan  [warm] Simringen ligger i väskan.
+20-vad-ar-det-som-rinner  [curious] Vad är det som rinner?
+21-oj-algen-duschar  [surprised] Oj! Älgen duschar!
+22-en-vattenkanna  [happy] En vattenkanna!
+23-borjar-vattenkanna-pa-ess  [curious] Börjar vattenkanna på Ess?
+24-nej-vattenkanna-borjar-pa-ve  [thoughtful] Nej. Vattenkanna börjar på Ve.
+25-vattenkannan-far-stanna-hemma  [warm] Vattenkannan får stanna hemma.
+26-vad-fattas-har  [curious] Vad fattas här?
+27-vad-ar-det-som-klapprar  [curious] Vad är det som klapprar?
+28-sandaler-pa-handerna  [surprised] Sandaler på händerna?
+29-de-ska-ju-sitta-pa  [warm] De ska ju sitta på fötterna!
+30-sandaler-borjar-pa-ess  [warm] Sandaler börjar på Ess.
+31-sandalerna-ligger-i-vaskan  [warm] Sandalerna ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-vem-ar-det-som-smaskar  [curious] Vem är det som smaskar?
+34-har-algen-atit-nagot  [curious] Har älgen ätit något?
+35-en-tugga-ar-borta  [laughs] En tugga är borta!
+36-en-smorgas  [happy] En smörgås!
+37-smorgas-borjar-pa-ess  [warm] Smörgås börjar på Ess.
+38-smorgasen-ligger-i-vaskan  [warm] Smörgåsen ligger i väskan.
+39-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+40-spade  [happy] Spade.
+41-simring  [happy] Simring.
+42-sandaler  [happy] Sandaler.
+43-smorgas  [happy] Smörgås.
+44-alla-borjar-pa-ess  [happy] Alla börjar på Ess!
+45-vaskan-ar-full  [warm] Väskan är full.
+46-nu-gar-algen-till-stranden  [happy] Nu går älgen till stranden.
+47-framme  [happy] Framme!
+48-varfor-gar-tornet-sonder  [curious] Varför går tornet sönder?
+49-sanden-ar-for-torr  [warm] Sanden är för torr.
+50-vattenkannan-ar-ju-hemma  [warm] Vattenkannan är ju hemma.
+51-kritan-ritar-nagot-pa-ess  [warm] Kritan ritar något på Ess.
+52-hmm  [thoughtful] Hmm.
+53-vad-blir-det  [curious] Vad blir det?
+54-ett-sandslott  [happy] Ett sandslott!
+55-sandslott-borjar-pa-ess  [warm] Sandslott börjar på Ess.
+56-tack-kritan  [happy] Tack, kritan!
+57-och-en-smorgas  [happy] Och en smörgås!
+58-en-tugga-till  [happy] En tugga till!
+59-bokstaven-ess  [warm] Bokstaven Ess.
+60-sandslott  [happy] Sandslott.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-ess  [happy] Hej då, Ess!

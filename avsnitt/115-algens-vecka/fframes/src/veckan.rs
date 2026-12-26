@@ -492,7 +492,7 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     let mut n = |rad: &str, s: f64, d: f64, x: X, y: f64, z: f64| k.push(Nyckel { t: T(rad) + s, d, x, y, z });
     let g1 = fot(1., 930.);
     n("00", 0., 0., Vid(960.), g1, 1.); n("02", 0., 0., Vid(790.), 545., 1.35); n("02s", 0., 1.6, Folj(60.), g1, 1.);
-    for (i, (_, _, r)) in DAGAR.iter().enumerate() { n(r, ANK[i] - 1.3, 1.3, Folj(20.), fot(1.1, 940.), 1.1); }
+    for (i, (_, _, r)) in DAGAR.iter().enumerate() { n(r, ANK[i] - 1.3, 1.3, Folj(26.), fot(1.1, 940.), 1.1); }
     // måndag
     n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(220.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(150.), 590., 1.4); n("07", 0., 1.4, Folj(0.), g1, 1.);
     // tisdag

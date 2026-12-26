@@ -1,5 +1,5 @@
 // node produktion/youtube/tittut/bondgarden/fordon/sandladan/still.mjs <utmapp> namn?fråga [namn?fråga …]
-// Stillbilder ur sandladan/index.html, t.ex. "a?vy=rad" "b?vy=hel&bg=CFE8F8&gs=4E535C&stall=traktor,-0.52,-0.54,0" -> <utmapp>/a.png, b.png
+// Stillbilder ur sandladan/index.html, t.ex. "a?vy=rad" "b?vy=hel&f=himmel:CFE8F8,gravskopa:4E535C&stall=traktor,-0.52,-0.54,0" -> <utmapp>/a.png, b.png
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { join, extname } from 'node:path'; import { homedir } from 'node:os';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const ROT = '/Users/sannagranqvist/Documents/Lilla-kritan', [UT, ...BILDER] = process.argv.slice(2);

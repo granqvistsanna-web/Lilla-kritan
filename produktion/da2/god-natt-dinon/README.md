@@ -375,3 +375,9 @@ Sannas punkter: 1:40 *"flickery edge of leaf"*, 2:32 *"improve smooth animation"
 ## Att putsa härnäst
 
 Platsen är avgjord: **grottan** (Sanna 2026-12-25: *"Vid grottan"*, filmen `god-natt-dinon-dalen.mp4`). Kudden är godkänd (Sanna 2026-12-25: *"Ja, kudden är bra"*). Kvar för Sanna: om miniatyren får visa slutet. Sedan slutrendering i 1920 × 1080.
+
+## 26/12: likadant som de andra Dinoland-filmerna
+
+- **Räkneanimationen borta** (1:02, 1:25, 1:44): siffran i hörnet, den gula glöden runt bladet och poppet, som i avsnitt 2, 3 och 4. Malin räknar som förut. `&rakna6` visar den igen.
+- **Introt** är Flygturen (`../intro/pa-forhandsvisning.sh`), och **prenumerera-kortets ljud** är 5 dB lägre, samma nivå som i de andra filmerna.
+- Bara 1:02–1:06, 1:24–1:28 och 1:42–1:48 är renderade om. `god-natt-dinon-dalen-bild.mp4` (bilden utan intro och kort) har nu nyckelrutor var 2:e sekund, så `hel.py --i` kan klippa in bitar i den. Filmerna före heter `…-fore-siffror.mp4`.

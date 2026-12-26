@@ -1,0 +1,66 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-pa-tur-med-mellis  [happy] Älgen ska på tur med mellis!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-em  [happy] Bokstaven Em!
+06-bara-saker-pa-em-far-folja  [warm] Bara saker på Em får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-namen-det-flyger-brod  [surprised] Nämen! Det flyger bröd!
+09-osten-landade-pa-em  [laughs] Osten landade på Em!
+10-en-macka  [happy] En macka!
+11-borjar-macka-pa-em  [curious] Börjar macka på Em?
+12-ja-macka-borjar-pa-em  [happy] Ja! Macka börjar på Em.
+13-mackan-ligger-i-vaskan  [warm] Mackan ligger i väskan.
+
+14-vad-ar-det-grona  [curious] Vad är det gröna?
+15-borstar-algen-tanderna  [curious] Borstar älgen tänderna?
+16-det-ar-ju-en-morot  [happy] Det är ju en morot!
+17-borjar-morot-pa-em  [curious] Börjar morot på Em?
+18-ja-morot-borjar-ocksa-pa-em  [happy] Ja! Morot börjar också på Em.
+19-moroten-ligger-i-vaskan  [warm] Moroten ligger i väskan.
+
+20-vad-ar-det-som-plingar  [curious] Vad är det som plingar?
+21-en-cykel  [happy] En cykel!
+22-hoppsan-den-ar-for-stor-for  [surprised] Hoppsan! Den är för stor för väskan.
+23-borjar-cykel-pa-em  [curious] Börjar cykel på Em?
+24-nej-cykel-borjar-pa-se  [thoughtful] Nej. Cykel börjar på Se.
+25-cykeln-far-stanna-hemma  [warm] Cykeln får stanna hemma.
+
+26-vad-fattas-har  [curious] Vad fattas här?
+27-ar-den-tung-algen  [curious] Är den tung, älgen?
+28-en-melon  [happy] En melon!
+29-melon-borjar-pa-em  [warm] Melon börjar på Em.
+30-oj-allt-hoppade  [surprised] Oj! Allt hoppade!
+31-melonen-ligger-i-vaskan  [warm] Melonen ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-oj-sa-manga-muggar  [surprised] Oj! Så många muggar!
+34-en-mugg  [happy] En mugg!
+35-mugg-borjar-pa-em  [warm] Mugg börjar på Em.
+36-muggen-ligger-i-vaskan  [warm] Muggen ligger i väskan.
+
+37-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+38-macka  [happy] Macka.
+39-morot  [happy] Morot.
+40-melon  [happy] Melon.
+41-mugg  [happy] Mugg.
+42-moped  [happy] Moped.
+43-alla-borjar-pa-em  [happy] Alla börjar på Em!
+44-vaskan-ar-full  [warm] Väskan är full.
+45-nu-gar-algen-ut-pa-vagen  [happy] Nu går älgen ut på vägen.
+
+46-har-ar-vagen  [happy] Här är vägen!
+47-men-hur-ska-algen-aka  [curious] Men hur ska älgen åka?
+48-cykeln-ar-ju-hemma  [warm] Cykeln är ju hemma.
+49-kritan-ritar-nagot-pa-em  [warm] Kritan ritar något på Em.
+50-hmm  [thoughtful] Hmm.
+51-vad-blir-det  [curious] Vad blir det?
+52-en-moped  [happy] En moped!
+53-moped-borjar-pa-em  [warm] Moped börjar på Em.
+54-tack-kritan  [happy] Tack, kritan!
+55-nu-aker-algen-moped  [happy] Nu åker älgen moped!
+56-och-en-mugg  [happy] Och en mugg!
+57-algen-dricker-mjolk  [warm] Älgen dricker mjölk.
+58-titta-en-mjolkmustasch  [happy] Titta! En mjölkmustasch!
+59-bokstaven-em  [warm] Bokstaven Em.
+60-hej-da-algen  [warm] Hej då, älgen!
+61-hej-da-em  [happy] Hej då, Em!

@@ -1,0 +1,14 @@
+49-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+50-hasten  [warm] Hästen.
+51-ankan  [warm] Ankan.
+52-hunden  [warm] Hunden.
+53-geten  [warm] Geten.
+54-graset  [warm] Gräset.
+55-applet  [warm] Äpplet.
+56-och-dammen  [happy] Och dammen.
+57-framme-vid-trad  [happy] Nu är bussen framme, vid det stora äppelträdet!
+58-tack-bussen  [cheerful] Tack, bussen!
+59-fin-resa  [warm] Åh, vilken fin resa!
+60-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+61-hej-da-hagen  [happy] Hej då, hagen!
+62-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

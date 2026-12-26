@@ -218,7 +218,7 @@ Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky s
 
 ### raket
 
-Format 3:4, referens `tag-v2.jpeg` (2026-12-25, till fordon-mixen; variant 1 av 2). Silver, eftersom repliken är *"Raketen är silver."* Ett lager.
+Format 3:4, referens `tag-v2.jpeg` (2026-12-25, till fordon-mixen; variant 1 av 2). Ett lager. **Helt silver sedan 2026-12-26** (Sanna: *"en raket som är helt silver"*): nosen, fenorna och munstycket är omfärgade i `original/raket.jpeg` till tonerna i 071:s silverraket, fönstret är kvar i ljusblått. Flow-bilden med röd nos och röda fenor (prompten nedan) ligger i `original/raket-rod.jpeg`.
 
 ```prompt
 Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE simple toy space rocket standing upright on its fins, pointing straight up, seen exactly from the side. Its black silhouette alone must be instantly recognisable to a two year old: a tall smooth rounded body, a sharply pointed nose cone at the top, two big swept-back fins sticking far out to the left and to the right at the bottom, one narrow fin in the middle, and a short nozzle under the body between the fins. One round porthole window of flat light blue glass with a grey ring in the upper half of the body. Shiny silver-grey body, red nose cone, red fins, dark grey nozzle. No flames, no smoke, no stars, no people, no face. Whole rocket in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF). No white border, no shadow, no ground, no text, no other objects.

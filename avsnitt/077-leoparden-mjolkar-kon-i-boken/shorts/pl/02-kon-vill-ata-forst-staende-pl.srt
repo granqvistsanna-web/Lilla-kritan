@@ -1,0 +1,24 @@
+1
+00:00:00,080 --> 00:00:02,440
+O, jest krówka! Cześć, krówko!
+
+2
+00:00:04,040 --> 00:00:05,960
+Krówko, dasz nam trochę mleka?
+
+3
+00:00:13,760 --> 00:00:15,780
+Oj! Krówko, a dokąd to?
+
+4
+00:00:22,680 --> 00:00:25,450
+Aha! Krówka chce najpierw coś zjeść!
+
+5
+00:00:30,150 --> 00:00:32,260
+Proszę, krówko! Sianko dla ciebie!
+
+6
+00:00:35,460 --> 00:00:38,180
+Mniam, mniam. Pyszne sianko!
+

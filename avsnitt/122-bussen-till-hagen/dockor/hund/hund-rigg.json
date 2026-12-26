@@ -1,0 +1,116 @@
+{
+ "storlek": 1024,
+ "skugga": 330,
+ "lager": [
+  "svans",
+  "ben-3",
+  "ben-1",
+  "body",
+  "ben-4",
+  "ben-2",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/hund-svans.png",
+   "vridpunkt": [
+    847.8,
+    528.5
+   ]
+  },
+  "body": {
+   "fil": "cut/hund-body.png",
+   "vridpunkt": [
+    575.4,
+    633.1
+   ]
+  },
+  "huvud": {
+   "fil": "cut/hund-huvud.png",
+   "vridpunkt": [
+    359.9,
+    481.0
+   ]
+  },
+  "ora": {
+   "fil": "cut/hund-ora.png",
+   "vridpunkt": [
+    410.6,
+    309.9
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/hund-ben-2.png",
+   "vridpunkt": [
+    461.3,
+    728.1
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/hund-ben-4.png",
+   "vridpunkt": [
+    790.8,
+    671.1
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/hund-ben-1.png",
+   "vridpunkt": [
+    376.4,
+    697.7
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/hund-ben-3.png",
+   "vridpunkt": [
+    679.3,
+    642.6
+   ]
+  }
+ },
+ "oga": [
+  [
+   195,
+   385,
+   19
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   299,
+   486,
+   33
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  116,
+  572,
+  65
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ },
+ "grepp": [
+  74.8,
+  547.5
+ ],
+ "ligger": [
+  137.0,
+  75,
+  75,
+  80,
+  80
+ ]
+}

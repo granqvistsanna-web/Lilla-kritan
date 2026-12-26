@@ -2,7 +2,7 @@
 
 Kanal: **lilla kritan**. Fil: `fordon-mix-utkast-4.mp4` (37:34, 25/12). Miniatyr: `thumbnail/miniatyr-strimma.png` (25/12, röd strimma, hunden i flygplanet, kaninen i traktorn, räven i tåget och lejonet i helikoptern, "38 min"; bilden ✅ Sanna 2026-12-25, minuttalet bytt till 38 med utkast 4).
 
-Tio filmer om fordon, nyast först (Sannas ordning 25/12), och två eller tre inslag i varje mellanrum (Sanna 25/12: *"2-3 mellan varje video"*): tio Gissa ljudet, tio Gissa teckningen och sex pussel. Mellanrummen byggs med `spel.sh`. Avsnitt 012 har ett blått tåg, ingen moped, så kapitlet heter *Blå tåget*.
+Tio filmer om fordon, nyast först (Sannas ordning 25/12), och två eller tre inslag i varje mellanrum (Sanna 25/12: *"2-3 mellan varje video"*): tio Gissa ljudet, tio Gissa teckningen och sex pussel. Mellanrummen byggs med `spel.sh`. **Inför utkast 5 (Sanna 2026-12-26):** `kallor/spel-1.mp4` är ombyggt med nya ljud för bussen och raketen och en helt silver raket, samma längd (86,33 s), så kapitlen ändras inte. Hela mixen är inte ombyggd: det görs när repliken *"Raketen åker ut i rymden!"* är inspelad (se `../gissa-ljudet-v2/README.md`). Avsnitt 012 har ett blått tåg, ingen moped, så kapitlet heter *Blå tåget*.
 
 **Kapitlen** kommer ur `kapitel.txt`. Introt (8,7 s) ingår i första kapitlet och prenumerera-kortet i det sista.
 

@@ -1,0 +1,66 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-till-manen  [happy] Älgen ska till månen!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-arr  [happy] Bokstaven Ärr!
+06-bara-saker-pa-arr-far-folja  [warm] Bara saker på Ärr får följa med.
+07-var-kommer-musiken-ifran  [curious] Var kommer musiken ifrån?
+08-nu-star-alla-stilla  [happy] Nu står alla stilla!
+09-en-radio  [happy] En radio!
+10-borjar-radio-pa-arr  [curious] Börjar radio på Ärr?
+11-ja-radio-borjar-pa-arr  [happy] Ja! Radio börjar på Ärr.
+12-radion-ligger-i-vaskan  [warm] Radion ligger i väskan.
+
+13-vem-ar-det-som-sager-bip  [curious] Vem är det som säger bip?
+14-ar-det-algens-hast  [curious] Är det älgens häst?
+15-det-ar-ju-en-robot  [laughs] Det är ju en robot!
+16-borjar-robot-pa-arr  [curious] Börjar robot på Ärr?
+17-ja-robot-borjar-ocksa-pa  [happy] Ja! Robot börjar också på Ärr.
+18-roboten-ligger-i-vaskan  [warm] Roboten ligger i väskan.
+
+19-tar-den-aldrig-slut  [curious] Tar den aldrig slut?
+20-en-stege  [happy] En stege!
+21-borjar-stege-pa-arr  [curious] Börjar stege på Ärr?
+22-nej-stege-borjar-pa-ess  [thoughtful] Nej. Stege börjar på Ess.
+23-stegen-far-stanna-hemma  [warm] Stegen får stanna hemma.
+
+24-vad-fattas-har  [curious] Vad fattas här?
+25-en-ros  [happy] En ros!
+26-aj-da-hjalmen-ar-i-vagen  [surprised] Aj då. Hjälmen är i vägen.
+27-nu-luktar-algen-pa-rosen  [warm] Nu luktar älgen på rosen.
+28-ros-borjar-pa-arr  [warm] Ros börjar på Ärr.
+29-rosen-ligger-i-vaskan  [warm] Rosen ligger i väskan.
+30-och-vad-fattas-har  [curious] Och vad fattas här?
+31-hittar-algen-ryggsacken  [curious] Hittar älgen ryggsäcken?
+32-titta-pa-algens-rygg  [happy] Titta på älgens rygg!
+33-en-ryggsack  [happy] En ryggsäck!
+34-ryggsack-borjar-pa-arr  [warm] Ryggsäck börjar på Ärr.
+35-ryggsacken-ligger-i-vaskan  [warm] Ryggsäcken ligger i väskan.
+
+36-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+37-radio  [happy] Radio.
+38-robot  [happy] Robot.
+39-ros  [happy] Ros.
+40-ryggsack  [happy] Ryggsäck.
+41-raket  [happy] Raket.
+42-alla-borjar-pa-arr  [happy] Alla börjar på Ärr!
+43-vaskan-ar-full  [warm] Väskan är full.
+44-roboten-svarar  [happy] Roboten svarar!
+45-nu-gar-algen-ut-i-kvallen  [happy] Nu går älgen ut i kvällen.
+
+46-titta-manen  [happy] Titta, månen!
+47-men-hur-ska-algen-komma-dit  [curious] Men hur ska älgen komma dit upp?
+48-stegen-ar-ju-hemma  [warm] Stegen är ju hemma.
+49-kritan-ritar-nagot-pa-arr  [warm] Kritan ritar något på Ärr.
+50-hmm  [thoughtful] Hmm.
+51-vad-blir-det  [curious] Vad blir det?
+52-en-raket  [happy] En raket!
+53-raket-borjar-pa-arr  [warm] Raket börjar på Ärr.
+54-tack-kritan  [happy] Tack, kritan!
+55-tre-tva-ett  [happy] Tre, två, ett!
+56-nu-ar-algen-pa-manen  [happy] Nu är älgen på månen!
+57-och-en-ros  [happy] Och en ros!
+58-oj-algen-stannade-i-luften  [surprised] Oj! Älgen stannade i luften!
+59-bokstaven-arr  [warm] Bokstaven Ärr.
+60-hej-da-algen  [warm] Hej då, älgen!
+61-hej-da-arr  [happy] Hej då, Ärr!

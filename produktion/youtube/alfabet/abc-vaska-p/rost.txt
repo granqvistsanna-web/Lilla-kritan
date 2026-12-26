@@ -1,0 +1,60 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-leka-i-snon  [happy] Älgen ska leka i snön!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-pe-glad  [happy] Bokstaven Pe!
+06-bara-saker-pa-pe-far  [warm] Bara saker på Pe får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-hittade-algen-nagot  [curious] Hittade älgen något?
+09-namen-var-kom-det-ifran  [surprised] Nämen! Var kom det ifrån?
+10-ett-paron  [happy] Ett päron!
+11-borjar-paron-pa-pe  [curious] Börjar päron på Pe?
+12-ja-paron-borjar-pa-pe  [happy] Ja! Päron börjar på Pe.
+13-paronet-ligger-i-vaskan  [warm] Päronet ligger i väskan.
+14-vad-ar-det-som-poppar  [curious] Vad är det som poppar?
+15-titta-pa-pe  [laughs] Titta på Pe!
+16-popcorn-glad  [happy] Popcorn!
+17-borjar-popcorn-pa-pe  [curious] Börjar popcorn på Pe?
+18-ja-popcorn-borjar-ocksa-pa  [happy] Ja! Popcorn börjar också på Pe.
+19-popcornen-ligger-i-vaskan  [warm] Popcornen ligger i väskan.
+20-vad-ar-det-for-ljud  [curious] Vad är det för ljud?
+21-hoppsan-sa-halt-det-var  [surprised] Hoppsan! Så halt det var!
+22-skridskor  [happy] Skridskor!
+23-borjar-skridskor-pa-pe  [curious] Börjar skridskor på Pe?
+24-nej-skridskor-borjar-pa-ess  [thoughtful] Nej. Skridskor börjar på Ess.
+25-skridskorna-far-stanna-hemma  [warm] Skridskorna får stanna hemma.
+26-vad-fattas-har  [curious] Vad fattas här?
+27-har-algen-en-ny-hatt  [curious] Har älgen en ny hatt?
+28-det-ar-ju-en-potta  [happy] Det är ju en potta!
+29-potta-borjar-pa-pe  [warm] Potta börjar på Pe.
+30-pottan-ligger-i-vaskan  [warm] Pottan ligger i väskan.
+31-och-vad-fattas-har  [curious] Och vad fattas här?
+32-vad-ar-det-som-luktar  [curious] Vad är det som luktar så gott?
+33-en-pepparkaka  [happy] En pepparkaka!
+34-algen-gor-likadant  [happy] Älgen gör likadant!
+35-pepparkaka-borjar-pa-pe  [warm] Pepparkaka börjar på Pe.
+36-pepparkakan-ligger-i-vaskan  [warm] Pepparkakan ligger i väskan.
+37-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+38-paron  [happy] Päron.
+39-popcorn  [happy] Popcorn.
+40-potta  [happy] Potta.
+41-pepparkaka  [happy] Pepparkaka.
+42-pulka  [happy] Pulka.
+43-alla-borjar-pa-pe  [happy] Alla börjar på Pe!
+44-vaskan-ar-full  [warm] Väskan är full.
+45-nu-gar-algen-ut-i  [happy] Nu går älgen ut i snön.
+46-framme  [happy] Framme!
+47-men-vad-ska-algen-aka  [curious] Men vad ska älgen åka på?
+48-skridskorna-ar-ju-hemma  [warm] Skridskorna är ju hemma.
+49-kritan-ritar-nagot-pa-pe  [warm] Kritan ritar något på Pe.
+50-hmm  [thoughtful] Hmm.
+51-vad-blir-det  [curious] Vad blir det?
+52-en-pulka  [happy] En pulka!
+53-pulka-borjar-pa-pe  [warm] Pulka börjar på Pe.
+54-tack-kritan  [happy] Tack, kritan!
+55-och-en-potta  [happy] Och en potta!
+56-oj-algen-ar-alldeles-vit  [surprised] Oj! Älgen är alldeles vit!
+57-en-gang-till  [happy] En gång till!
+58-bokstaven-pe  [warm] Bokstaven Pe.
+59-hej-da-algen  [warm] Hej då, älgen!
+60-hej-da-pe  [happy] Hej då, Pe!

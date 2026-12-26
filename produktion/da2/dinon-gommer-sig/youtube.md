@@ -6,7 +6,7 @@
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Kapitlen är mätta på klippen i `dinon-gommer-sig-dalen.mp4`**, minst 10 s, det första på 0:00. Byts introt mot det nya (Flygturen) flyttas alla tider utom den första lika mycket som introt blir längre eller kortare.
+**Kapitlen är mätta på klippen i `dinon-gommer-sig-dalen.mp4`**, minst 10 s, det första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det. **Kapitlen är för gamla:** den senaste filmen är `dinon-gommer-sig-omg7.mp4` (4:31, fler rundor kurragömma), så tiderna mäts om när Malins nya rader är inspelade (28/12).
 
 ## Titel
 ```

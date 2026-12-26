@@ -1,16 +1,16 @@
 {
- "bakgrund": "#cfe8f8",
+ "bakgrund": "#c3e4f8",
  "ljus": [
   {
    "typ": "HemisphereLight",
-   "farg": "#fffdf7",
+   "farg": "#ffffff",
    "styrka": 2,
-   "mark": "#ebd3ae"
+   "mark": "#efe6d8"
   },
   {
    "typ": "DirectionalLight",
-   "farg": "#fff0d8",
-   "styrka": 2.6,
+   "farg": "#fff4e2",
+   "styrka": 2.3,
    "fran": [
     -2.4,
     3.2,
@@ -22,6 +22,22 @@
     0
    ],
    "skugga": true
+  },
+  {
+   "typ": "DirectionalLight",
+   "farg": "#ffffff",
+   "styrka": 0.9,
+   "fran": [
+    0.8,
+    1.4,
+    3
+   ],
+   "mal": [
+    0,
+    0,
+    0
+   ],
+   "skugga": false
   }
  ],
  "dolda": [

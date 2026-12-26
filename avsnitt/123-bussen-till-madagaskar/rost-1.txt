@@ -1,0 +1,5 @@
+01-bussen-till-madagaskar  [happy] Titta! Bussen har kommit till Madagaskar.
+01b-en-stor-varm-o  [amazed] Det är en stor, varm ö!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vem-bor-pa-madagaskar  [curious] Vem bor på Madagaskar?
+04-nu-aker-vi  [cheerful] Nu åker vi!

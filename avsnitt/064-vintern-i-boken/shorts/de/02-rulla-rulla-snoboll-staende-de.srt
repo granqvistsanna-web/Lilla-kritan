@@ -1,0 +1,24 @@
+1
+00:00:00,870 --> 00:00:02,240
+Bauen wir einen Schneemann?
+
+2
+00:00:06,540 --> 00:00:09,260
+Roll, roll, roll… eine Kugel!
+
+3
+00:00:12,060 --> 00:00:14,780
+Roll, roll, roll… eine Kugel!
+
+4
+00:00:17,780 --> 00:00:20,500
+Roll, roll, roll… eine Kugel!
+
+5
+00:00:23,500 --> 00:00:25,660
+Groß, mittel, klein!
+
+6
+00:00:28,260 --> 00:00:30,730
+Eins, zwei, drei Kugeln!
+

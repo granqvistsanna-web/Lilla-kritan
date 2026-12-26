@@ -7,6 +7,7 @@
 const DAL = new URLSearchParams(location.search).has('dal');   // &dal: platsen är Dammen i den långa dalen (../platser/README-dalen.md), utan: den gamla platsen
 Promise.all(['../dinon-sitter-fast/bas.html', 'film.js', 'rost-langd.json', 'rost-niva.json', ...(DAL ? ['../platser/dal.js'] : [])].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, kod, rost, niva, dal = '']) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `${dal}\nconst ROST_L = ${rost}, ROST_V = ${niva};\n${kod}`)); document.close();
+  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replaceAll('mjukk((smal - 0.1) / 0.15)', 'mjukk((smal - 0.22) / 0.06)')   // bortre ögat ritas först när det syns som ett öga, inte som ett streck på nosen (Sanna 26/12: "polish overall")
+    .replace('/*FILM*/', () => `${dal}\nconst ROST_L = ${rost}, ROST_V = ${niva};\n${kod}`)); document.close();
 });
 </script>

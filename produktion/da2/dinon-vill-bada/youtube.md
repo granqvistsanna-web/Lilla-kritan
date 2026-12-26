@@ -6,7 +6,7 @@
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Ljudkrediterna måste stå kvar i beskrivningen** (se sist i filen). Kapitlen är mätta på klippen i `dinon-vill-bada-dalen.mp4`, minst 10 s, första på 0:00. **Byts introt mot ett med annan längd måste alla tider utom 0:00 flyttas lika mycket.**
+**Ljudkrediterna måste stå kvar i beskrivningen** (se sist i filen). Kapitlen är mätta på klippen i `dinon-vill-bada-dalen.mp4`, minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
 
 ## Titel
 ```
@@ -15,9 +15,9 @@ Dinon vill bada 🦕💦 | Dinoland 5 | Tecknat för barn på svenska | Lilla Kr
 
 ## Beskrivning
 ```
-Vad varmt det är idag! Den rosa dinon springer till dammen för att bada, men dammen är alldeles torr. Dinon gräver efter vatten och hittar bara jord. Då ritar kritan ett litet moln på himlen, och det börjar regna!
+Vad varmt det är idag! Rosa dinon springer till dammen för att bada, men dammen är alldeles torr. Hon gräver efter vatten och hittar bara jord. Då ritar kritan ett litet moln på himlen, och det börjar regna!
 
-Räcker vattenpölen till tårna? Till magen? Till ett riktigt plask? Räkna molnen tillsammans: ett, två, tre! Sedan kommer den lilla gula dinon, som också är varm och vill bada.
+Räcker vattenpölen till tårna? Till magen? Till ett riktigt plask? Räkna molnen tillsammans: ett, två, tre! Sedan kommer lilla dinon, som också är varm och vill bada.
 
 En liten berättelse för små barn om vatten, att försöka igen och att hjälpa en kompis.
 
@@ -34,7 +34,7 @@ En liten berättelse för små barn om vatten, att försöka igen och att hjälp
 3:12 Plask, plask!
 3:30 Färdigbadat för idag
 
-Dinoland är en ny serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
+Dinoland är en serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 
 Ljud: Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0. Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
 

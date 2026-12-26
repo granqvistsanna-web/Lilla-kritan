@@ -26,6 +26,14 @@ fn main() -> ExitCode {
     if let Some(i) = ["krabban", "skoldpaddan", "blackfisken", "delfinen"].iter().position(|n| *n == val) { return kor(&kresa_stopp::hav::Hav::new(i)); }
     if val == "vagen-in-havet" { return kor(&kresa_stopp::hav::VagenInHavet::new()); }
     if val == "slut-havet" { let f = kresa_stopp::slut_havet::SlutHavet::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 122, src/hage.rs
+    if let Some(i) = ["hasten", "ankan", "hunden", "geten"].iter().position(|n| *n == val) { return kor(&kresa_stopp::hage::Hage::new(i)); }
+    if val == "vagen-in-hagen" { return kor(&kresa_stopp::hage::VagenInHagen::new()); }
+    if val == "slut-hagen" { let f = kresa_stopp::slut_hagen::SlutHagen::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 123, src/mada.rs
+    if let Some(i) = ["lemuren", "flamingon", "geckon", "kameleonten"].iter().position(|n| *n == val) { return kor(&kresa_stopp::mada::Mada::new(i)); }
+    if val == "vagen-in-madagaskar" { return kor(&kresa_stopp::mada::VagenInMadagaskar::new()); }
+    if val == "slut-madagaskar" { let f = kresa_stopp::slut_madagaskar::SlutMadagaskar::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
     if val == "vagen-in-djungeln" { return kor(&kresa_stopp::djungel::VagenInDjungeln::new()); }
     let mut giraffen = StoppFilm::new(GIRAFFEN, None);
     let mut lejonet = StoppFilm::new(LEJONET, Some(&giraffen));

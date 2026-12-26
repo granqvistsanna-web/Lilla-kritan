@@ -14,6 +14,6 @@ Efter varje ändring av en väg, ett gömställe eller en sak: inget går genom 
 
     SPAR=/tmp/spar.json target-rust/release/tittut_fordon timeline > /dev/null && python3 produktion/youtube/tittut/bondgarden/fordon/fframes/kontroll.py /tmp/spar.json
 
-`kontroll.py` har sakernas mått (samma som `GOM` i sandladan.js: flyttas en sak, flytta den där också). `OVAN=1` före `strip`/`frame` visar sandlådan rakt uppifrån. Ett gömställe eller en kik provas först som stillbild: `sandladan/index.html?vy=hel&stall=traktor,-0.52,-0.54,0` (namn, x, z, vänd 0/1, arm°; flera med `;`). Vyerna i `lib.rs` och `KAM` i sandladan.js ska ha samma tal.
+`kontroll.py` har sakernas mått (samma som `GOM` i sandladan.js: flyttas en sak, flytta den där också). `OVAN=1` före `strip`/`frame` visar sandlådan rakt uppifrån. Ett gömställe eller en kik provas först som stillbild: `sandladan/index.html?vy=hel&stall=traktor,-0.52,-0.54,0` (namn, x, z, vänd 0/1, arm°; flera med `;`). Färgerna och ljusen står på ett ställe, `F` och `L` i sandladan.js, och provas med `&f=gravskopa:4E535C,fyrkant:5BA3E8,_sol:2.6`; en ny färg behöver bara exporteras, inte byggas. Vyerna i `lib.rs` och `KAM` i sandladan.js ska ha samma tal.
 
 Fallgropar: exportera-scen bakar texturers `repeat` i hela geometrins uv (klossarnas sidor fick därför egen bild utan upprepning). Den vita väggen bakom sandlådan får inte kasta skugga (solen står bakom den, `lib.rs` stänger av det).

@@ -1,0 +1,15 @@
+18-en-gron-svans-vem-ar-det  [curious] En grön svans! Vem är det där?
+19-en-gecko  [happy] En gecko!
+20-klibbiga-tar  [warm] Geckon har klibbiga tår.
+21-rakt-upp  [amazed] Den kan gå rakt upp!
+22-nallen-tittar-upp  [playful] Nallen tittar högt upp!
+23-hej-da-geckon  [happy] Hej då, geckon!
+24-vi-aker-lite-till  [cheerful] Då åker vi lite till!
+41-rullad-svans-vem-ar-det  [curious] Oj, en rullad svans! Vem är det där?
+42-en-kameleont  [happy] En kameleont!
+43-byter-farg  [surprised] Oj, kameleonten byter färg!
+44-gul  [amazed] Gul!
+45-och-rod  [amazed] Och röd!
+46-rod-som-trojan  [laughs] Röd som nallens tröja!
+47-hej-da-kameleonten  [happy] Hej då, kameleonten!
+48-snart-framme  [cheerful] Snart är vi framme!

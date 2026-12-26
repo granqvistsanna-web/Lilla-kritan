@@ -1,0 +1,73 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "hals",
+  "ben-bort",
+  "ben",
+  "kropp",
+  "vinge"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "hals",
+ "delar": {
+  "hals": {
+   "fil": "cut/flamingo-hals.png",
+   "vridpunkt": [
+    404.7,
+    494.6
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/flamingo-ben-bort.png",
+   "vridpunkt": [
+    451.1,
+    570.0
+   ]
+  },
+  "ben": {
+   "fil": "cut/flamingo-ben.png",
+   "vridpunkt": [
+    580.1,
+    596.1
+   ]
+  },
+  "kropp": {
+   "fil": "cut/flamingo-kropp.png",
+   "vridpunkt": [
+    578.7,
+    461.2
+   ]
+  },
+  "vinge": {
+   "fil": "cut/flamingo-vinge.png",
+   "vridpunkt": [
+    509.1,
+    429.4
+   ]
+  }
+ },
+ "oga": [
+  [
+   363,
+   163,
+   16
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   409,
+   211,
+   20
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

@@ -60,6 +60,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
   - 5,15–6,25 s: kameran går ner till avsnittet, titeln försvinner uppåt. Avsnittet börjar när kameran börjar gå ner, så dinon rör sig redan när hon syns.
   - Tiderna ändras inte utan att Sanna ber om det. Samma intro i alla avsnitt och språk; bara raden under titeln byts.
 - **Så läggs det på:** avsnittet renderas utan egen titel och får introt med `bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs <avsnitt.mp4> --avsnitt "Avsnitt 2"`. En film som redan har det gamla introt (Dinoland 1) får det nya ovanpå, på samma tider, med `--har-intro`: ljud och längd rörs inte. Se `produktion/da2/intro/README.md`.
+- **Förhandsvisningar har samma intro som slutfilmen** (2026-12-26, när Sanna bad om likadant intro i alla filmer: avsnitt 3–6 visades med det gamla och bara avsnitt 2 med Flygturen). En färdig förhandsvisning får det med `bash produktion/da2/intro/pa-forhandsvisning.sh in.mp4 "Avsnitt 3" ut.mp4` (filmens egen storlek och takt, ljudet rörs inte), en ny med `python3 produktion/da2/hel.py <film> --ut ny.mp4 --snabb --intro`. Avsnittens `rendera-snabb.sh` ger fortfarande det gamla introt: kör `pa-forhandsvisning.sh` efteråt.
 - **Rörelsen börjar med musiken.** Bilden rör sig från första tonen (*"looks odd when music start and there is no motion"*).
 - Det gamla introt (titeln i himlen från bild 1 och kameran rakt ner, 4,2 s) finns kvar i avsnitt 1:s scenkod men används inte i nya avsnitt.
 - **Slutet:** vink, kritringen, ca 0,6 s svart, prenumerera-kortet. Kortets ljud är mycket tystare än filmen: höj det 10 dB.
@@ -100,7 +101,7 @@ Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. 
 
 - Räkna bara det som finns i bild och har hänt i berättelsen, en gång ordentligt.
 - **Börja vid första saken, hoppa inte in halvvägs.** Hoppar dinon på sex stenar räknas alla sex, från den hon står på (*"start counting here instead of 1 2"*). Ingen replik med "en" mitt i räkningen.
-- **Saken som räknas lyser på ordet:** gul kritkant bakom, ljusare sak, den växer lite, och siffran kommer som klistermärke i hörnet. Tända saker förblir tända tills räkningen är klar (*"highlight stones more"*).
+- **Ingen räkneanimation från avsnitt 2** (Sanna 2026-12-25, en anteckning per film i avsnitt 2, 3 och 5, och avsnitt 4 samma kväll: *"remove counting animation"*, *"remove counting stickers from this clip"*): inga siffror som klistermärken och ingen gul kritkant. Räkningen hörs i Malins röst och syns i handlingen. Avsnitt 1 är godkänt och schemalagt med gul kritkant, ljusare sak och siffran som klistermärke i hörnet (*"highlight stones more"*) och har kvar det.
 
 ## Ljuset och färgen
 
@@ -268,7 +269,7 @@ Checklista:
 - [ ] Sats före hopp, fast takt, inga ryck i skarvarna
 - [ ] Ingen snurrar på stället, inga glidande fötter, inga scener där de bara går till sina platser
 - [ ] Båda ögonen i närbilder rakt framifrån
-- [ ] Det som räknas lyser på ordet
+- [ ] Det som räknas syns hända, utan siffror och klistermärken
 - [ ] Prenumerera-kortet, namnet, miniatyren, ljudkrediterna
 
 ## Bildfel att mäta efter (Dinoland 1, 2026-12-22)

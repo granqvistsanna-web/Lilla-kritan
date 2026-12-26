@@ -280,3 +280,38 @@ Sanna 25/12: *"Ta bort den"* om siffran 3 vid 1:56, som i Dinoland 2, 3 och 5.
 - **Kvar:** stenen växer till lite på sitt räkneord (10 %), och Malin räknar som förut.
 
 **Så är det gjort:** bara 1:30–2:00,5 är renderat om (`--fran 90 --till 120.5`, 915 rutor) och insatt i filmen från 18:19. **Kontrollerat:** samma längd (206,13 s, 6 184 rutor) och exakt samma ljud (samma MD5). Bildark vid varje sten och vid skarven 2:00,5: inga siffror, inga gula kanter, ingen skillnad över skarven. Inte sedd i rörelse.
+
+## Putsning 26/12: bild och rörelse, och förslag att välja bland
+
+Sanna 26/12: *"fundera över hur denna video animation design och story kan förbättras"*. Genomgången gav en lista. Det som inte rör berättelsen, replikerna eller längden är gjort i en ny förhandsvisning. Resten står som förslag längst ner och väntar på Sannas val. Filmen före ligger kvar som `dinorna-gungar-dalen-fore-puts.mp4`.
+
+### Gjort (allt i `film.js`, inget i `platser/`)
+
+| Vad | Varför | Så är det gjort | Av med |
+|---|---|---|---|
+| **Klippan blekare** | Lilla dinon och de grå stenarna försvann mot klippan (fonden ska ligga bakom i valör, regel 5) | Klippans två bilder får en varm ljus ton över sig, 30 %. 45 % provades och blev urtvättat | `&klipp4=0` |
+| **Stocken är en stock** | Den såg ut som en sågad planka | Kluven stam: plan ovansida som förut, rundad bark under med två bulor och en kvist, ändarna lätt avsmalnande med ljust ändträ. Ovansidan och vridpunkten är desamma, så allt som står på den står som förut | `&stock4=0` |
+| **Tyngd i gunget** | Gungturen var stel: dinorna satt som fastlimmade | Den som är nere trycks ihop när änden tar i gräset (rosa 7 %, lilla 6 %) och sträcker sig när hon skjuter ifrån. Lilla dinon lättar 5 cm från stocken när den tvärstannar där uppe och landar mjukt med armarna ut. Huvudet kommer 0,07 s efter kroppen, svansarna släpar hälften mer. Rosa dinon lutar inte längre hela kroppen i gunget, för då lyfte framtassarna 3 cm till. Gungets takt och höjd är orörda (lugn rörelse, inte studsig) | `&tyngd4=0` |
+| **Sned bild i gungturen** (2:09–2:11) | Nästan halva filmen är samma helbild från sidan | Mitten av gungturen ses snett från rosa dinons håll, samma sida om stocken, båda i bild. Ett rakt klipp in och ett ut på samma tider som förut | `&sned4=0` |
+| **Halvnära på glada rosa dinon** (0:16–0:19) | 0:14–0:21 var 7,6 s helbild där nästan inget rörde sig | Under "Rosa dinon är tung." syns hon halvnära, sedan helbilden igen när hon försöker gunga | `&utsnitt4=0` |
+| **Frukten landar stort** (0:41) | Fångsten hände litet i helbild | Kastet i helbild, klipp vid bågens topp till halvnära: klasen faller in uppifrån, går framför nosen och krymper in i munnen (förut föll den bredvid och bakom kinden, det syntes inte i helbild) | `&utsnitt4=0` |
+| **Rosa dinon sitter på stocken** (0:59 och framåt) | Framtassarna hängde ca 15 cm över stocken i hela filmen (mätt i scenen), och det syntes i de nära bilderna | Sittposen lutar 0,32 i stället för 0,5, så att framtassarna når ner. Posen är avskriven ur avsnitt 6, som inte är ändrat | `&sitt4=0.5` |
+| **Luringen läses** (3:01–3:02) | Trollsländan hängde högt över rosa dinon, så det syntes inte vem hon tänkte landa på | Hon sjunker för varje ryck och hänger till sist strax över hjässan innan hon pilar iväg. Hon nuddar inte | `&lur4=0` |
+
+Inga tider är flyttade: samma repliker, samma effekter, samma längd.
+
+**Så är den renderad:** `LK_KODA=1 python3 produktion/da2/hel.py dinorna-gungar --ut <ny fil> --snabb --intro` (175 s). Bilden utan intro och kort ligger i `dinorna-gungar-dalen-bild.mp4`; en ändrad bit läggs in i den med `--i`.
+
+**Kontrollerat i den färdiga filmen:** 206,13 s och 6 184 rutor som förut, −14,5 LUFS, topp −1,5 dBFS. `qa-film.sh` flaggar bara svart runt prenumerera-kortet. Ljudet skiljer sig från förra bara med komprimeringsbrus (ca 40 dB under), utom kortet som är 1,5 dB starkare (den gemensamma nivån +10 dB i `hel.py`). Druvorna är sedda ruta för ruta, och 0:15–0:19, 0:39–0:43, 0:58–1:01, 2:00–2:17 och 3:00–3:04 i 6–8 bilder per sekund. Framtassarna är mätta i scenen.
+
+**Inte kontrollerat:** filmen är inte uppspelad i realtid, ingen har lyssnat, och den är inte sedd i 1920 × 1080. Framtassarna är ca 4 cm över stocken på de ställen som mättes med lutningen 0,34; vald lutning är 0,32.
+
+### Förslag som väntar på Sanna (berättelse, repliker, klipp)
+
+1. **Lilla dinon hoppas.** Efter varje sten gör hon en liten förväntansfull gungrörelse och tittar på rosa dinon. Nu väntar båda bara på kritan i akt 2.
+2. **Rosa dinon ropar på hjälp.** När lilla dinon blir ledsen kunde rosa dinon ropa, så att kritan kommer för att en kompis bad om det. Kräver en ny replik av Malin eller ett nytt läte.
+3. **Kortare väntan vid 0:14–0:21.** Med det nya utsnittet är den mindre stilla, men biten kan kortas 1–2 s om repliken flyttas.
+4. **Druvklasen i förgrunden** ligger kvar hela filmen. Rosa dinon kunde äta den i slutet, eller så tas den bort efter fruktscenen.
+5. **Gungturen är belöningen men är 19 s mot trollsländans 52 s.** Musiken lyfter inte heller där. Förslag: några sekunder till gunga och en ljusare musikslinga (ingen ny musik, något ur Dinolands tema).
+6. **"Rosa dinon lyfter en liten bit"** → "åker upp en liten bit", bara om repliken ändå spelas in om.
+7. **Flytta gungbrädan 2–3 m från klippan**, om den blekare klippan inte räcker. Det rör den delade dalen och går genom sessionen för enhetlig design.

@@ -1,0 +1,31 @@
+[package]
+name = "abc_vaska_s"
+version = "0.1.0"
+edition = "2024"
+publish = false
+build = "../motor/build-bokstav.rs"
+
+[dependencies]
+abc_vaska = { path = "../motor" }
+kritan = { path = "../../../../fframes-bok" }
+fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "cli", "3d", "wgpu", "h264", "libav-agree-gpl"] }
+
+[features]
+default = ["dynamic-linking"]
+dynamic-linking = []
+
+[patch.crates-io]
+# alfagräns för urklippta kort, se produktion/fframes-bok/vendor/README.md
+fframes_three_d = { path = "../../../../fframes-bok/vendor/fframes_three_d" }
+
+[workspace]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+incremental = true
+codegen-units = 16

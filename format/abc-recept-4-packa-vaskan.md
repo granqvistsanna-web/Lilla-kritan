@@ -144,6 +144,29 @@ Före och efter: en kort titelbild i stället för hela introt (hela introt bara
 
 **Musiken:** ett enda spår lågt under hela filmen, `gissa-ljudet/glad/gissa-glad-plockig.m4a`, som i de nya ABC-filmerna. Ingen ny musik, ingen dans. Utan röst låg B:s första förhandsvisning på −34 LUFS, så ljuden är dubblade tills vidare. De vägs om när rösten finns.
 
+## Humor och charm (26/12)
+
+Sanna 2026-12-26: *"consider what fun and charm can be added to scripts"*. Genomgång av manusen för B, K, S, P och T. Sakernas skämt är bra och olika. Det som är likadant och platt i alla fem är öppningen, kastet, landningen, bokstavens roll och Malins utrop. Punkterna nedan gäller alla bokstäver. **De ersätter, de lägger inte till:** samma längd, samma antal repliker (högst två fler), högst en ny sak per slinga, och pauserna står kvar. Recept 3 blev *"a bit hectic"*, och det ska inte hända här.
+
+**De fem viktigaste**
+
+1. **Ett tokigt per film.** En gång använder älgen en sak på fel sätt, stolt och helt säker på sin sak. Paus 2–3 s så att barnet hinner protestera, sedan rättar Malin varmt: *"Det är ju en potta!"* Små barn tycker att det roligaste som finns är att veta bättre än den som borde veta. Finns i P (pottan som hatt) och K (kartan åt fel håll). Det är också det Sanna menade med *"maybe some things are wrong?"*. Det tokiga är ett annat än saken som stannar hemma.
+2. **Öppningen visar vart älgen ska, innan Malin säger det.** Älgen kommer in och gör något med plagget (simtag i luften, lampan som tänds, hatten som studsar). Malin: *"Vart ska älgen?"*, paus 2 s, och sedan svaret. Barnet får gissa redan första tio sekunderna, i stället för sex repliker utan ett enda skämt. *"Väskan är tom."* kan strykas om replikerna blir för många.
+3. **Saken flyger och landar som sig själv.** Kastet är inte samma båge fyra gånger: tulpanen singlar, tröjan fladdrar, simringen trillar på högkant över kanten, sandalerna kommer en i taget. Varje landning i facket har sitt eget ljud och en liten rörelse efteråt (klockan säger *pling*, popcornen skuttar). Efter landningen gör älgen **samma lilla glada dans varje gång**, i alla filmer: det är seriens ritual, och barnet kan göra den med.
+4. **Bokstaven är med i leken, inte bara domare.** Minst ett skämt per film träffar bokstaven (popcornet som landar på P:et, T:et som fyller år, vatten som stänker på S:et). Före varje svar vickar den i en kort förväntanspaus, så att ja och nej blir en liten spänning. Den säger fortfarande bara sin ton.
+5. **Malin pratar med älgen, och älgen svarar.** Två till tre gånger per film ställer hon en fråga till älgen (*"Har älgen en ny hatt?"*), älgen svarar med en nick, en huvudskakning, öronen eller ett ljud, och hon reagerar. Variera hennes utrop: **högst två *"Oj!"* per film** (S, P och T hade fyra var). Använd *"Hoppsan!"*, *"Nämen!"*, *"Aj då."*, *"Titta!"* och ett skratt (`[laughs]`) en gång per film.
+
+**Fyra till, när de passar**
+
+6. **En tråd som kommer tillbaka tre gånger:** när saken hittas, i den stängda väskan, och framme, där den gör det den är till för (K:s klocka är mallen). Plagget ska vara med i minst två skämt.
+7. **En blick in i kameran**, en gång per film, precis före buset (älgen ser sig om, ser på oss, och tar popcornet).
+8. **Väskan är ett litet husdjur.** Den rullar efter älgen, och när älgen stannar framme dunsar den in i älgen bakifrån, *bonk*, och älgen tar ett skutt. Samma i alla filmer, utom där väskan har ett eget skämt (T: den åker iväg själv).
+9. **Tittut en gång per film:** något eller någon göms och kommer fram (hornen bakom sandhögen, klumpen under filten).
+
+**Prova, stryk om det skaver:** en ton per sak när den landar, fyra stigande toner i musikens tonart som blir en liten melodi vid *"Väskan är full."* Görs av ljud som finns, ingen ny musik.
+
+**Inte:** fler repliker, fler ljud på varandra, snabbare tempo, hopp som studsar, eller skämt som kräver att älgen snurrar eller böjer armen.
+
 ## Regler som gäller här
 
 - Inga djurnamn: *älgen*. Inte *du* i berättelsen. Aldrig *"Vad kan det vara?"*.
@@ -176,10 +199,11 @@ B är byggd. K har ett manus efter riktningen 25/12 ([`packa-k/manus.md`](../pro
 
 ## Bygget
 
-- Byggs i fframes ([fframes.md](fframes.md)). B ligger i `produktion/youtube/alfabet/packa-b/fframes/` och är mallen: slagen i `SLAG`, sakerna i `TING`, slingan i `algen()`.
-- Älgen: riggen `kritan::ella` (`produktion/fframes-bok/`). Saker som älgen håller läggs in som `Sak::Annan(&SakTal)`; plagget ritas sist i huvudets grupp (`rita_del(…, pa_huvudet)`).
-- Bilderna byggs av `bygg-media.py` (storlek, tonkant, siluetter, konturer, ett eget mått per bild).
-- **Uttryck byts snabbt** (`min()` i `video.rs`, ca 0,15 s): i en långsam blandning syns två munnar samtidigt. Någon enstaka bildruta med dubbel mun finns kvar i B.
+- **Alla bokstäver byggs på den delade motorn** i `produktion/youtube/alfabet/abc-vaska/` (26/12). Hur en ny bokstav läggs till, steg för steg med kommandon: **[`MOTORN-KLAR.md`](../produktion/youtube/alfabet/abc-vaska/MOTORN-KLAR.md)**. Motorn har öppningen, slingans steg, väskan uppifrån, bokstavskortet, hörnmärket, framme, helbilden, textremsan och ljudet till dem. Bokstavens egen mapp har sakerna, slagen, färgerna, skämten och platsen.
+- Motorn är lyft ur B, som ligger kvar i `produktion/youtube/alfabet/packa-b/fframes/` som facit ([fframes.md](fframes.md)). `abc-vaska/jamfor.py` kontrollerar att motorn ger samma B.
+- Älgen: riggen `kritan::ella` (`produktion/fframes-bok/`). Saker som älgen håller läggs in som `Sak::Annan(&SakTal)`; plagget ritas i huvudets grupp (`rita_plagg`), över ansiktet (en hatt) eller under (ett band i pannan).
+- Bilderna byggs av `abc-vaska/motor/bygg-media.py <bokstav>` (storlek, tonkant, siluetter, konturer, ett eget mått per bild).
+- **Uttryck byts snabbt** (`min()` i motorn, ca 0,15 s): i en långsam blandning syns två munnar samtidigt. Någon enstaka bildruta med dubbel mun finns kvar i B.
 - **Framme** får tre saker plats bredvid varandra: väskan till vänster, älgen, och det kritan ritar till höger. Lämna tomt där kritan ritar, inga blommor eller tuvor bakom teckningen.
 - QA: `qa-film.sh`, och täta bilder (6 per sekund) runt varje kast, landning och byte av uttryck.
 
@@ -187,7 +211,7 @@ B är byggd. K har ett manus efter riktningen 25/12 ([`packa-k/manus.md`](../pro
 
 1. **Orden och skämten:** listan under *Vad en bokstav behöver*. Sanna godkänner manuset.
 2. **Bilderna i Flow:** plagget på älgen, saker som saknas, och bilden till skämtet (B: filtklumpen). Mörkare linje på ljusa saker. Sanna godkänner plagget.
-3. **Bygg** på en kopia av `packa-b/fframes/`: byt `TING`, `SLAG`, färgerna och skämten, kör `bygg-media.py` och `mat-hand.py`.
+3. **Bygg** på motorn, efter [`MOTORN-KLAR.md`](../produktion/youtube/alfabet/abc-vaska/MOTORN-KLAR.md).
 4. **Förhandsvisning utan röst,** med replikerna som textremsa. QA och en oberoende granskning av hela filmen, sedan feedbacksidan.
 5. **Rösten:** `rost.txt` i hela tagningar (B: 57 repliker, 1 489 tecken i sex tagningar). Sanna godkänner tecknen. Dela, mät om tiderna i `SLAG`, ta bort textremsan och väg ljudet.
 6. Ny förhandsvisning, titelbild, prenumerera-kort, outro, miniatyr.

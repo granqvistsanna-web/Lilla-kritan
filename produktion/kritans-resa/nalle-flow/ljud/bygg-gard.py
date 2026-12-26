@@ -11,6 +11,11 @@ if os.environ.get('AVSNITT')=='djungeln':
     q={'__name__':'djungeln'}; exec(open('ljud/bygg-djungel.py').read(),q); ro=q['ro']; DELAR=['grodan','apan','sengangaren','fika','papegojan','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if os.environ.get('AVSNITT')=='floden':      # 110 ur bygg-flod.py
     q={'__name__':'floden'}; exec(open('ljud/bygg-flod.py').read(),q); ro=q['ro']; DELAR=['strutsen','noshorningen','krokodilen','fika','flodhasten','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='hagen':      # 122 ur bygg-hagen.py
+    q={'__name__':'hagen'}; exec(open('ljud/bygg-hagen.py').read(),q); ro=q['ro']; DELAR=['hasten','ankan','hunden','fika','geten','slut']; J={d:q['STOPP'][d] for d in DELAR}
+V=0.; MADA=os.environ.get('AVSNITT')=='madagaskar'      # 123 ur bygg-mada.py. V: rad 01b före åkningen in, allt efter den kommer V senare. Före inspelningen hoppas Malins filer över
+if MADA:
+    q={'__name__':'madagaskar'}; exec(open('ljud/bygg-mada.py').read(),q); ro=q['ro']; V=2.2; DELAR=['lemuren','flamingon','geckon','fika','kameleonten','slut']; J={d:q['STOPP'][d] for d in DELAR}
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
@@ -22,7 +27,7 @@ def las(f,a=0,d=None):
     return np.frombuffer(r,np.float32).reshape(-1,2).astype(float)
 langd=lambda f:float(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip(' ,\n'))
 # var varje del börjar i filmen
-VI=10.; t=VI+14.6; ST={}
+VI=10.; t=VI+14.6+V; ST={}
 for d in DELAR: ST[d]=t; t+=J[d]['slut']
 SLUT=t; TOT=fram(SLUT)+langd(KORT); n=int(TOT*SR); rost,ovr,mel=(np.zeros((n,2)) for _ in range(3))
 def lagg(ut,x,t,g=0.,fi=0.,fu=0.):
@@ -37,10 +42,12 @@ for rad in open('ljud/ljudlista.md').read().splitlines():
     if len(c)!=8 or not c[3].startswith('`') or c[2] in ('B','Malin') or 'savann' in c[3] or tid(c[0])>=VI+14.6: continue
     f=next(m+c[3].strip('`') for m in ('../utsidan/media/','../intro/media/','intro/media/','../stopp/media/') if os.path.exists(m+c[3].strip('`')))
     if 'brum-hej-1' in f: f,c[5]=HEJ if EN else (ef+'brum-hej/brum-hej-2.m4a','-5,4')
-    a=tid(c[0]); lagg(ovr,las(f,tal(c[4]),None if c[1]=='filens slut' else lang(a,min(tid(c[1]),VI+14.6)-a)),a,tal(c[5]),tal(c[6]),tal(c[7])); tidslista.append((a,'  '+os.path.basename(f)))
+    a=tid(c[0]); a+=V*(a>=VI+4.9); lagg(ovr,las(f,tal(c[4]),None if c[1]=='filens slut' else lang(a,min(tid(c[1]),VI+14.6)-a)),a,tal(c[5]),tal(c[6]),tal(c[7])); tidslista.append((a,'  '+os.path.basename(f)))
 import glob
-def malin(f,a,g=0.): lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
-for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04')): malin(glob.glob(ro+nr+'-*.m4a')[0],VI+a)
+def malin(f,a,g=0.):
+    if MADA and not os.path.exists(f): return
+    lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
+for a,f in q['malin']('vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
 for d in DELAR:
     for a,f,*g in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a,*g)
     for a,f,g,*l in J[d]['eff']: f,g=(OJ[f][0],g+OJ[f][1]) if f in OJ else (f,g); l=[lang(ST[d]+a,x) for x in l]; 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))
@@ -49,7 +56,7 @@ lagg(ovr,las(ef+'swoosh/swoosh-1.m4a'),VI+.08,-14.4)
 IR=ST['slut']+J['slut']['tid']['iris']; j=las(R+'/assets/ljud/musik/kritans-resa/resa-jingel-f.m4a'); jt=till(fram(SLUT)+4.46-7.52) if 'resa' in KORT else IR-1.; lagg(ovr,j if 'resa' in KORT else j[:int((SLUT-IR+1.)*SR)],jt,-9,.2,.5);   # resans kort: jingeln går hela vägen, sista slaget (7,52 s) på klockan (4,46 s in i kortet)
 lagg(ovr,las(KORT),SLUT)
 # bussen: fart och gas
-pf=[(0,0),(1.2,0),(2,.6),(6.9,.6),(7.5,0),(VI,.7),(VI+1.8,0)]; pg=[(0,.1),(1.2,.1),(1.6,.8),(6.5,.6),(7.2,.1),(VI,.4),(VI+.6,.1)]; TUT=[VI+12.9]; BR=[VI+1.8]
+pf=[(0,0),(1.2,0),(2,.6),(6.9,.6),(7.5,0),(VI,.7),(VI+1.8,0)]; pg=[(0,.1),(1.2,.1),(1.6,.8),(6.5,.6),(7.2,.1),(VI,.4),(VI+.6,.1)]; TUT=[VI+12.9+V]; BR=[VI+1.8]
 for d in DELAR:
     a=ST[d]; b0,b1=J[d]['broms']
     if b1>0: pf+=[(a+b0,1),(a+b1,0)]; pg+=[(a+b0-.1,.7),(a+b0+.2,.1)]; BR.append(a+b1)

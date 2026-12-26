@@ -37,7 +37,7 @@ const SCEN = {
   const v = V[new URLSearchParams(location.search).get('v')] ? new URLSearchParams(location.search).get('v') : 'a', m = V[v];
   await document.fonts.load('600 40px Fredoka', '0123456789');
   document.getElementById('bild').innerHTML = `<rect width="1280" height="720" fill="${m.botten}"/>` + SCEN[v]();
-  await miniatyr.strimma(document.getElementById('topp'), { farg: m.farg, titel: m.titel, cirkel: ['4', 'min'], lar: m.lar });
+  await miniatyr.strimma(document.getElementById('topp'), { farg: m.farg, titel: m.titel, cirkel: ['6', 'min'], lar: m.lar });
   document.body.dataset.klar = '1';
 })();
 </script>

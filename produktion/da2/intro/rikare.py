@@ -1,0 +1,104 @@
+# /// script
+# dependencies = ["opencv-python-headless", "numpy"]
+# ///
+"""De rikare varianterna av flygklippet: H (djup i dalen), I (med flygödlan över dalen) och J (från dammen). Färdigt klipp som varianter.py ger: 1920 × 1080, 30 bilder/s, 6,4 s, himmel från 3,9 s.
+   uv run rikare.py h|i|j -o flyg/flygturen-h.mp4 [--rutor mapp]     (startbilderna: rikare_start.py; Flow-klippen: flyg/rikare/veo-*.mp4; figurerna: node lager.mjs, lager.mjs g, lager.mjs flyg-i)"""
+import subprocess, sys, json, os
+from concurrent.futures import ThreadPoolExecutor
+import cv2, numpy as np
+cv2.setNumThreads(2)
+HAR = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]
+def flagga(n):
+    if n not in A: return None
+    i = A.index(n); v = A[i + 1]; del A[i:i + 2]; return v
+UT, RUTOR = flagga('-o'), flagga('--rutor'); V = A[0]
+W, H, FPS, N = 1920, 1080, 30, 192
+kl = lambda x: min(1., max(0., x)); mjukk = lambda x: kl(x) ** 2 * (3 - 2 * kl(x))
+D = json.load(open(f'{HAR}/lager/data.json'))
+F_FLYG = [[1.85, -190, 345, 190], [2.5, 215, 262, 225], [3.2, 610, 190, 240], [4.2, 1110, 172, 250], [5.2, 1500, 172, 250], [6.4, 1880, 150, 250]]   # som i F och G
+# klipp: från, sista bild med mark, bild i introt då himlen är ren. flyg: lager och bana (tid, x, y, bildpunkter per modellhöjd)
+VAR = {
+    'h': dict(klipp='veo-h.mp4', fran=92, till=166, flyg='flyg-g', bana=F_FLYG, troll=True),
+    'i': dict(klipp='veo-i.mp4', fran=70, till=177, flyg='flyg-i', troll=False,
+              bana=[[0, 1680, 1230, 460], [.6, 1590, 860, 380], [1.2, 1420, 560, 305], [1.8, 1240, 360, 255], [2.4, 1150, 250, 235], [3.2, 1190, 195, 240], [4.2, 1340, 172, 250], [5.2, 1530, 172, 250], [6.4, 1790, 150, 250]]),
+    'j': dict(klipp='veo-j.mp4', fran=40, till=103, flyg='flyg-g', bana=F_FLYG, troll=True, lyft=(1.25, 2.65)),   # kameran lyfts här, inte i klippet (där sjönk dinorna ner i dammen)
+}[V]
+FRAN, TILL, LYFT = VAR['fran'], VAR['till'], VAR.get('lyft')
+rå = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'{HAR}/flyg/rikare/{VAR["klipp"]}', '-vf', f'scale={W}:{H}:flags=lanczos,format=bgr24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, check=True).stdout
+K = np.frombuffer(rå, np.uint8).reshape(-1, H, W, 3)
+FART = (TILL - FRAN) / 117
+def kt(k):
+    if LYFT: return min(TILL, FRAN + .8 * k)
+    return FRAN + FART * k if k <= 117 else TILL + 8 * (1 - np.exp((117 - k) * FART / 8))
+def bild(q):   # klippets bild q, med flödesinterpolerade mellanbilder (som i varianter.py)
+    q = min(q, len(K) - 1.001); i, u = int(q), float(q - int(q))
+    if u < .02: return K[i]
+    if u > .98: return K[i + 1]
+    a, b = K[i], K[i + 1]; la, lb = (cv2.cvtColor(cv2.resize(x, (640, 360), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for x in (a, b))
+    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); f, g = (cv2.resize(cv2.GaussianBlur(d.calc(x, y, None), (0, 0), 1.5), (W, H)) * 3 for x, y in ((la, lb), (lb, la)))
+    X, Y = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    pa = cv2.remap(a, X - u * f[..., 0], Y - u * f[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); pb = cv2.remap(b, X - (1 - u) * g[..., 0], Y - (1 - u) * g[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    return cv2.addWeighted(pa, 1 - u, pb, u, 0)
+def lagg(b, vem, k, x, y, pxm):
+    l = cv2.imread(f'{HAR}/lager/{vem}/{k:03d}.png', cv2.IMREAD_UNCHANGED).astype(np.float32) / 255; l[..., :3] *= l[..., 3:]; s = pxm / D[vem]['pxm']; ax, ay = D[vem]['ankare']
+    if s < .8: l = cv2.GaussianBlur(l, (0, 0), max(.01, .45 / s - .35))
+    L = cv2.warpAffine(l, np.array([[s, 0, x - s * ax], [0, s, y - s * ay]]), (W, H)); return b * (1 - L[..., 3:]) + L[..., :3] * 255
+def kurva(P):   # mjuka kurvor genom punkterna: x, y och storlek per bild
+    P = np.array(P, float); T = P[:, 0]; f = np.linspace(T[0] - .6, T[-1] + .6, 2000); n = int(.7 / (f[1] - f[0])) | 1; w = np.hanning(n + 2)[1:-1]; ut = []
+    for V_ in P[:, 1:].T:
+        v = np.interp(f, T, V_); lo, hi = f < T[0], f > T[-1]; v[lo] = V_[0] + (f[lo] - T[0]) * (V_[1] - V_[0]) / (T[1] - T[0]); v[hi] = V_[-1] + (f[hi] - T[-1]) * (V_[-1] - V_[-2]) / (T[-1] - T[-2])
+        ut.append(np.interp(np.arange(N) / FPS, f, np.convolve(np.pad(v, n // 2, mode='reflect', reflect_type='odd'), w / w.sum(), 'valid')))
+    return np.array(ut).T
+FLYG = kurva(VAR['bana'])
+# trollsländans bana: som i G; i J lågt över dammen, sedan uppåt med kameran
+TROLL = np.array(D['troll']['vag'], float)
+if V == 'j': TROLL[:, 1] = [(900 + .12 * (y - 200)) * (1 - w) + 430 * w for k, y in enumerate(TROLL[:, 1]) for w in [mjukk((k - 48) / 44)]]
+
+if LYFT:   # himlen utan mark, som i `stig` i varianter.py: klippets egen himmel går över i sluthimlen, som skarven i index.html är gjord för
+    las = lambda f: cv2.imread(f'{HAR}/flyg/{f}').astype(np.float32); H1 = las('slut-himmel.jpg'); F0 = K[FRAN].astype(np.float32)
+    rad = np.median(F0[:, 1150:1200], axis=1); rad[430:] = rad[425:430].mean(0); fri = 200; tex = F0[8:fri + 8] - cv2.GaussianBlur(F0[8:fri + 8], (0, 0), 25)
+    H0 = np.repeat(cv2.GaussianBlur(rad[:, None], (1, 61), 0).reshape(H, 1, 3), W, 1)
+    for y in range(0, H, fri): n = min(fri, H - y); H0[y:y + n] += tex[:n] if (y // fri) % 2 == 0 else tex[::-1][:n]
+    skjut = lambda h, d: cv2.warpAffine(h, np.array([[1, 0, 0], [0, 1, d]], float), (W, H), borderMode=cv2.BORDER_REFLECT)
+def lyft(f, t):
+    t0, l = LYFT; u = mjukk((t - t0) / l); dy = 1010 * u; f = f.astype(np.float32)
+    if u <= 0: return f
+    g = cv2.GaussianBlur(np.clip(f, 0, 255).astype(np.uint8), (0, 0), 1); m = np.zeros((H + 2, W + 2), np.uint8); m[1:-1, 1:-1] = ~((g[..., 2] > 236) & (g[..., 1] > 160) & (g[..., 0] > 165)); m[0, 1:-1] = 0
+    cv2.floodFill(np.zeros((H, W), np.uint8), m, (5, 5), 255, flags=4 | (255 << 8)); mark = (m[1:-1, 1:-1] != 255).astype(np.uint8); a = np.clip(cv2.GaussianBlur(mark.astype(np.float32), (0, 0), .9) * 1.6 - .5, 0, 1)
+    w = mjukk((t - t0) / (.8 * l)); him = skjut(H0, .35 * dy) * (1 - w) + skjut(H1, -260 * (1 - mjukk((t - t0) / (l + 1.3)))) * w; hv = mjukk((t - t0) / .6)
+    if hv < 1: e = cv2.GaussianBlur(cv2.dilate(mark, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 2)[..., None]; him = him * hv + (f * (1 - e) + H0 * e) * (1 - hv)
+    M = np.array([[1, 0, 0], [0, 1, dy]], float); a = cv2.warpAffine(a, M, (W, H))[..., None]; return him * (1 - a) + cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE) * a
+
+if V == 'j':   # glitter på dammen: korta kritstreck och små blänk, var och en tänds och släcks en gång (samma sorts streck som i liv.py)
+    r = np.random.default_rng(5); GL = []
+    for i, t0 in enumerate(np.linspace(-.7, 2., 30)):
+        for _ in range(300):
+            x, y = r.uniform(520, 1840), r.uniform(905, 1050)
+            if all(np.hypot((x - q[2]) / 2, (y - q[3]) * 1.5) > 60 for q in GL[-9:]): break
+        GL.append((t0, r.uniform(1., 1.4), x, y, i % 4 == 1, r.uniform(20, 46)))
+def glitter(b, t):
+    a = np.zeros((H, W), np.float32)
+    for t0, l, x, y, stj, halv in GL:
+        u = (t - t0) / l
+        if not 0 < u < 1: continue
+        s = np.sin(np.pi * u) ** 2
+        if stj:
+            y0, x0 = int(y) - 30, int(x) - 30; yy, xx = np.mgrid[y0:min(H, y0 + 60), x0:min(W, x0 + 60)]; q = np.clip((1 - (np.abs(xx - x) / 28) ** .55 - (np.abs(yy - y) / 28) ** .55) * 7, 0, 1) * s; a[y0:y0 + 60, x0:x0 + 60] = np.maximum(a[y0:y0 + 60, x0:x0 + 60], q)
+        else:
+            for j in range(-9, 9): cv2.line(a, (int((x + j / 9 * halv) * 8), int((y + 3 * np.sin(j / 9 * 2.2 + x)) * 8)), (int((x + (j + 1) / 9 * halv) * 8), int((y + 3 * np.sin((j + 1) / 9 * 2.2 + x)) * 8)), float(s), int(round(3 + 4 * np.cos(j / 9 * 1.5))), cv2.LINE_AA, 3)
+    a = cv2.GaussianBlur(a, (0, 0), .8)[..., None] * .85; return b * (1 - a) + np.array([236, 253, 255], np.float32) * a
+
+def gor(k):
+    t = k / FPS; b = bild(kt(k)).astype(np.float32)
+    if V == 'j': b = lyft(glitter(b, t), t)
+    if VAR['troll'] and k < len(TROLL): b = lagg(b, 'troll', k, *TROLL[k], D['troll']['banpxm'])
+    x, y, s = FLYG[k]
+    if x > -200: b = lagg(b, VAR['flyg'], k, x, y, s)
+    return np.clip(b + .5, 0, 255).astype(np.uint8)
+if RUTOR: os.makedirs(RUTOR, exist_ok=True); list(ThreadPoolExecutor(3).map(lambda k: cv2.imwrite(f'{RUTOR}/{k:03d}.jpg', gor(k)), range(0, N, 5)))
+if UT:
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=smpte170m:out_range=tv,format=yuv420p', '-colorspace', 'smpte170m', '-color_range', 'tv', '-c:v', 'libx264', '-crf', '10', '-preset', 'veryfast', '-threads', '3', UT], stdin=subprocess.PIPE)
+    with ThreadPoolExecutor(3) as ex:
+        for i in range(0, N, 12):
+            for b in ex.map(gor, range(i, min(N, i + 12))): ff.stdin.write(b.tobytes())
+    ff.stdin.close(); assert ff.wait() == 0; print('klar', UT)

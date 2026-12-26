@@ -1,0 +1,27 @@
+// skriven av ../klipp-hagen.py
+pub const TRAD: Bild = ("hagen-trad.png", 1.323);
+pub const TRAD_LITEN: Bild = ("hagen-trad-liten.png", 1.324);
+pub const BUSKE: Bild = ("hagen-buske.png", 1.591);
+pub const BUSKE_LITEN: Bild = ("hagen-buske-liten.png", 1.591);
+pub const STANGSEL: Bild = ("hagen-stangsel.png", 6.689);
+pub const STANGSEL_KORT: Bild = ("hagen-stangsel-kort.png", 1.998);
+pub const STANGSEL_LITEN: Bild = ("hagen-stangsel-liten.png", 6.686);
+pub const DAMM: Bild = ("hagen-damm.png", 3.023);
+pub const VASS: Bild = ("hagen-vass.png", 0.6667);
+pub const NACKROS: Bild = ("hagen-nackros.png", 1.907);
+pub const GRAS: Bild = ("hagen-gras.png", 1.44);
+pub const GRAS_BLOM: Bild = ("hagen-gras-blom.png", 1.464);
+pub const KLOVER: Bild = ("hagen-klover.png", 1.118);
+pub const KLOVER_LITEN: Bild = ("hagen-klover-liten.png", 1.125);
+pub const TUVA_BLOM: Bild = ("hagen-tuva-blom.png", 1.956);
+pub const TUVA_LAG: Bild = ("hagen-tuva-lag.png", 1.878);
+pub const PINNE: Bild = ("hagen-pinne.png", 2.965);
+pub const GRAS_FIKA: Bild = ("hagen-gras-fika.png", 1.44);
+pub const DAMM_FIKA: Bild = ("hagen-damm-fika.png", 1.938);
+pub const APPLE: Bild = ("hagen-apple.png", 0.875);
+pub const APPLE_FIKA: Bild = ("hagen-apple-fika.png", 0.872);
+pub const APPLE_UTAN: Bild = ("hagen-apple-utan.png", 0.875);
+pub const MOLN1: Bild = ("hagen-moln-1.png", 2.346);
+pub const MOLN2: Bild = ("hagen-moln-2.png", 1.854);
+pub const MOLN3: Bild = ("hagen-moln-3.png", 2.146);
+pub const MOLN: [Bild; 3] = [MOLN1, MOLN2, MOLN3];

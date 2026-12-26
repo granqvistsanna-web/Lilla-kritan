@@ -1,0 +1,20 @@
+1
+00:00:00,240 --> 00:00:01,540
+Where's the barn?
+
+2
+00:00:03,840 --> 00:00:07,140
+Look, the crayon is drawing something big.
+
+3
+00:00:08,940 --> 00:00:10,570
+What's it going to be?
+
+4
+00:00:14,370 --> 00:00:15,810
+A red barn!
+
+5
+00:00:19,910 --> 00:00:23,170
+Look, there's the leopard! Hi there, leopard!
+

@@ -130,6 +130,7 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Prompt `bil` (2 s): A small car horn: two short, light, friendly toots in quick succession. No engine, no traffic. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.
 
 ### Bussen (`gissa-buss`)
+- **Tagning 3 (vald 2026-12-26, Sanna: *"bättre mer passande ljud för buss"*):** en riktig buss som kommer körande, saktar in, bromsar med ett luftpys och står på tomgång. Samma CC0-inspelningar som bussen i Kritans resa, ingen tuta. Byggs av `produktion/ljud-original/047-buss/gissa-buss-3.py`. 89 % av energin över 300 Hz. Tagning 1 finns kvar i den uppladdade engelska filmen och i `gissa-ljudet-v2.mp4`.
 - Tagning 1: buss-motor-1 + buss-tuta-2. Tagning 2: buss-motor-3 + buss-2.
 - Bearbetning: motorn varvar upp (tonhöjden stiger), djupt sänkt tuta ovanpå: 1 = kort + lång, 2 = en lång.
 - Prompt `buss-motor` (3 s): A big heavy city bus pulls away from the bus stop: strong diesel engine revs up from idle, deep growling and rising in pitch, then shifts gear. Loud and clear engine with rattling mid tones. No horn, no door, no brakes. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.

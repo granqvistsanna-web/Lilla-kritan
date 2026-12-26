@@ -1,0 +1,61 @@
+01-hej-algen  [happy] Hej, älgen!
+02-algen-ska-sova-i-skogen  [happy] Älgen ska sova i skogen!
+03-vaskan-ar-tom  [curious] Väskan är tom.
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ka  [happy] Bokstaven Kå!
+06-bara-saker-pa-ka-far-folja  [warm] Bara saker på Kå får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-oj-algen-gar-at-fel-hall  [surprised] Oj! Älgen går åt fel håll.
+09-en-karta  [happy] En karta!
+10-borjar-karta-pa-ka  [curious] Börjar karta på Kå?
+11-ja-karta-borjar-pa-ka  [happy] Ja! Karta börjar på Kå.
+12-kartan-ligger-i-vaskan  [warm] Kartan ligger i väskan.
+13-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+14-en-korv  [happy] En korv!
+15-vad-later-sa  [curious] Vad låter så?
+16-det-ar-algens-mage  [happy] Det är älgens mage!
+17-borjar-korv-pa-ka  [curious] Börjar korv på Kå?
+18-ja-korv-borjar-ocksa-pa-ka  [happy] Ja! Korv börjar också på Kå.
+19-korven-ligger-i-vaskan  [warm] Korven ligger i väskan.
+20-vad-ar-det-som-prasslar  [curious] Vad är det som prasslar?
+21-oj-vad-stort-det-blev  [surprised] Oj! Vad stort det blev!
+22-ett-talt  [happy] Ett tält!
+23-borjar-talt-pa-ka  [curious] Börjar tält på Kå?
+24-nej-talt-borjar-pa-te  [thoughtful] Nej. Tält börjar på Te.
+25-taltet-far-stanna-hemma  [warm] Tältet får stanna hemma.
+26-vad-fattas-har  [curious] Vad fattas här?
+27-oj-vad-var-det  [surprised] Oj! Vad var det?
+28-nu-ar-den-tyst  [warm] Nu är den tyst.
+29-en-klocka  [happy] En klocka!
+30-klocka-borjar-pa-ka  [warm] Klocka börjar på Kå.
+31-klockan-ligger-i-vaskan  [warm] Klockan ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-var-kommer-alla-fjadrar-ifran  [curious] Var kommer alla fjädrar ifrån?
+34-en-fjader-pa-nosen  [surprised] En fjäder på nosen!
+35-en-kudde  [happy] En kudde!
+36-kudde-borjar-pa-ka  [warm] Kudde börjar på Kå.
+37-kudden-ligger-i-vaskan  [warm] Kudden ligger i väskan.
+38-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+39-karta  [happy] Karta.
+40-korv  [happy] Korv.
+41-klocka  [happy] Klocka.
+42-kudde  [happy] Kudde.
+43-alla-borjar-pa-ka  [happy] Alla börjar på Kå!
+44-vaskan-ar-full  [warm] Väskan är full.
+45-nu-gar-algen-till-skogen  [happy] Nu går älgen till skogen.
+46-framme  [happy] Framme!
+47-men-var-ska-algen-sova  [curious] Men var ska älgen sova?
+48-taltet-ar-ju-hemma  [warm] Tältet är ju hemma.
+49-kritan-ritar-nagot-pa-ka  [warm] Kritan ritar något på Kå.
+50-hmm  [thoughtful] Hmm.
+51-vad-blir-det  [curious] Vad blir det?
+52-en-koja  [happy] En koja!
+53-koja-borjar-pa-ka  [warm] Koja börjar på Kå.
+54-tack-kritan  [happy] Tack, kritan!
+55-och-en-kudde  [happy] Och en kudde!
+56-god-natt-algen  [softly] God natt, älgen.
+57-god-morgon-algen  [happy] God morgon, älgen!
+58-bokstaven-ka  [warm] Bokstaven Kå.
+59-koja  [happy] Koja.
+60-hej-da-algen  [warm] Hej då, älgen!
+61-hej-da-ka  [happy] Hej då, Kå!

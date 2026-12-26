@@ -1,0 +1,14 @@
+02-rulla-rulla-snoboll-staende-de längd 33.680000   I: -13.9 LUFS  Peak: -1.9 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil kod (1 filer): 
+ krita kod: 
+ ljus kod: 
+ röst rader scener/boken/rader.json: 
+ röst filer scener/boken/rader.json: 
+ boil film (median 0.6 px/s, gräns 4.0): 
+ röst tvärt vid klipp (0 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/02-rulla-rulla-snoboll-staende-de-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

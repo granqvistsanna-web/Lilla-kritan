@@ -6,7 +6,7 @@
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Kapitlen är mätta på klippen i `god-natt-dinon-dalen.mp4`**, minst 10 s, det första på 0:00. Byts introt mot det nya (Flygturen) flyttas alla tider utom den första lika mycket som introt blir längre eller kortare.
+**Kapitlen är mätta på klippen i `god-natt-dinon-dalen.mp4`**, minst 10 s, det första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
 
 ## Titel
 ```

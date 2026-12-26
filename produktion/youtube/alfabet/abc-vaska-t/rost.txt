@@ -1,0 +1,64 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-pa-kalas  [happy] Älgen ska på kalas!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-te  [happy] Bokstaven Te!
+06-bara-saker-pa-te-far-folja  [warm] Bara saker på Te får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-en-tulpan  [happy] En tulpan!
+09-prosit-algen  [happy] Prosit, älgen!
+10-borjar-tulpan-pa-te  [curious] Börjar tulpan på Te?
+11-ja-tulpan-borjar-pa-te  [happy] Ja! Tulpan börjar på Te.
+12-tulpanen-ligger-i-vaskan  [warm] Tulpanen ligger i väskan.
+13-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+14-vem-ar-det-som-vinkar  [curious] Vem är det som vinkar?
+15-en-troja  [happy] En tröja!
+16-borjar-troja-pa-te  [curious] Börjar tröja på Te?
+17-ja-troja-borjar-ocksa-pa-te  [happy] Ja! Tröja börjar också på Te.
+18-trojan-ligger-i-vaskan  [warm] Tröjan ligger i väskan.
+19-vad-ar-det-som-rullar  [curious] Vad är det som rullar?
+20-en-kaka  [happy] En kaka!
+21-borjar-kaka-pa-te  [curious] Börjar kaka på Te?
+22-nej-kaka-borjar-pa-ka  [thoughtful] Nej. Kaka börjar på Kå.
+23-kakan-far-stanna-hemma  [warm] Kakan får stanna hemma.
+24-vad-fattas-har  [curious] Vad fattas här?
+25-vad-kommer-dar  [curious] Vad kommer där?
+26-namen-taget-foljer-efter-algen  [surprised] Nämen! Tåget följer efter älgen!
+27-ett-tag  [happy] Ett tåg!
+28-tag-borjar-pa-te  [warm] Tåg börjar på Te.
+29-taget-ligger-i-vaskan  [warm] Tåget ligger i väskan.
+30-och-vad-fattas-har  [curious] Och vad fattas här?
+31-vad-gor-algen-nu  [curious] Vad gör älgen nu?
+32-men-den-ar-ju-bakfram  [warm] Men den är ju bakfram!
+33-sa-hogt-det-lat  [laughs] Så högt det lät!
+34-en-tuta  [happy] En tuta!
+35-tuta-borjar-pa-te  [warm] Tuta börjar på Te.
+36-tutan-ligger-i-vaskan  [warm] Tutan ligger i väskan.
+37-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+38-tulpan  [happy] Tulpan.
+39-troja  [happy] Tröja.
+40-tag  [happy] Tåg.
+41-tuta  [happy] Tuta.
+42-tarta  [happy] Tårta.
+43-alla-borjar-pa-te  [happy] Alla börjar på Te!
+44-vaskan-ar-full  [warm] Väskan är full.
+45-oj-vaskan-aker-ivag  [surprised] Oj! Väskan åker iväg!
+46-nu-springer-algen-till-kalaset  [happy] Nu springer älgen till kalaset!
+47-framme  [happy] Framme!
+48-men-bordet-ar-tomt  [curious] Men bordet är tomt!
+49-kakan-ar-ju-hemma  [warm] Kakan är ju hemma.
+50-kritan-ritar-nagot-pa-te  [warm] Kritan ritar något på Te.
+51-hmm  [thoughtful] Hmm.
+52-vad-blir-det  [curious] Vad blir det?
+53-en-tarta  [happy] En tårta!
+54-tarta-borjar-pa-te  [warm] Tårta börjar på Te.
+55-tack-kritan  [happy] Tack, kritan!
+56-vem-ar-det-som-fyller-ar  [curious] Vem är det som fyller år?
+57-ar-det-algen  [curious] Är det älgen?
+58-det-ar-te  [happy] Det är Te!
+59-grattis-te  [happy] Grattis, Te!
+60-och-en-tuta  [happy] Och en tuta!
+61-nu-ar-det-kalas  [happy] Nu är det kalas!
+62-bokstaven-te  [warm] Bokstaven Te.
+63-hej-da-algen  [warm] Hej då, älgen!
+64-hej-da-te  [happy] Hej då, Te!

@@ -1,8 +1,8 @@
 //! Riggprovets rörelser: klockslaget, solen och månen, och var kaninen och sakerna är vid tiden s i varje klipp. Bara tal (video.rs ritar).
 //! Kaninen i världen (`Fig`, `Hand`), handfatet och `borstar` kommer ur 112. Världen: marken på y 900, 1 px = 1 px i bild vid zoom 1.
 use kritan::rigg::{Ansikte, Pose, StegTal, kl, liv, mix, mix2, mjuk};
-pub use ord112::rorelser::{Fig, Hand, K, KANIN, M, MADRASS, MARK, P2, SS, e, fl, hand, kring, mul, pa, sk, stund, sv, svg, vr};
-use ord112::rorelser as r112;
+pub use crate::r112::{Fig, Hand, K, KANIN, M, MADRASS, MARK, P2, SS, e, fl, hand, kring, mul, pa, sk, stund, sv, svg, vr};
+use crate::r112;
 use std::f64::consts::PI;
 
 // ---- klockan ----
@@ -290,7 +290,7 @@ pub fn kloss(i: usize, s: f64) -> (P2, f64) {
     if (i > 0 && s < BYGG[0]) || (i == 3 && s < BYGG[1]) { return (hem, 0.); }
     let mage = bygger_kropp(s).varld([508., 612.]);
     let a = hamtad(i, s);
-    let q = mix2(if i == 2 { [-300., 790.] } else { hem }, mage, a);
+    let q = mix2(if i == 2 { [-290., hem[1]] } else { hem }, mage, a);
     let vand = -6. * (PI * a).sin() + if i == 0 { 20. * stund(s, 2.7, 4.9, 0.4) * sv(0.45, s - 2.7) } else { 0. };
     if i == 0 { let (bx, by) = (e(s, 4.95, 5.9), e(s, 4.9, STALL[0])); return ([mix(q[0], plats[0], bx), mix(q[1] - 60. * (PI * a).sin(), plats[1], by)], vand); }
     let t = s - STALL[i];

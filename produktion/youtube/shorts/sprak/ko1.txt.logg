@@ -1,0 +1,40 @@
+KLAR 080-1 en 684 s: 080-1 en avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/en/01-vattna-vattna-staende-en.mp4 42.53 s
+KLAR 080-1 de 662 s: 080-1 de avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/01-vattna-vattna-staende-de.mp4 43.8 s
+KLAR 080-1 pl 623 s: 080-1 pl avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/pl/01-vattna-vattna-staende-pl.mp4 43.32 s
+VÄNTAR 01:05:35: 21 GB ledigt, behöver 25
+KLAR 064-2 en 1108 s: 064-2 en avsnitt/064-vintern-i-boken/shorts/en/02-rulla-rulla-snoboll-staende-en.mp4 37.99 s
+VÄNTAR 01:27:08: 15 GB ledigt, behöver 17
+FORTSÄTTER 01:28:09: 30 GB ledigt
+KLAR 064-2 de 1000 s: 064-2 de avsnitt/064-vintern-i-boken/shorts/de/02-rulla-rulla-snoboll-staende-de.mp4 33.68 s
+KLAR 064-2 pl 837 s: 064-2 pl avsnitt/064-vintern-i-boken/shorts/pl/02-rulla-rulla-snoboll-staende-pl.mp4 33.55 s
+KLAR 066-1 en 832 s: 066-1 en avsnitt/066-kaninen-och-vanten-i-boken/shorts/en/01-en-rod-pulka-staende-en.mp4 33.06 s
+KLAR 066-1 de 809 s: 066-1 de avsnitt/066-kaninen-och-vanten-i-boken/shorts/de/01-en-rod-pulka-staende-de.mp4 31.42 s
+KLAR 066-1 pl 808 s: 066-1 pl avsnitt/066-kaninen-och-vanten-i-boken/shorts/pl/01-en-rod-pulka-staende-pl.mp4 31.55 s
+KLAR 073-3 en 820 s: 073-3 en avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/en/03-vems-spar-ar-det-staende-en.mp4 52.63 s
+KLAR 073-3 de 791 s: 073-3 de avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/de/03-vems-spar-ar-det-staende-de.mp4 49.05 s
+KLAR 073-3 pl 909 s: 073-3 pl avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/pl/03-vems-spar-ar-det-staende-pl.mp4 46.28 s
+KLAR 075-1 en 414 s: 075-1 en avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/01-en-rod-lada-staende-en.mp4 25.66 s
+KLAR 075-1 de 318 s: 075-1 de avsnitt/075-leoparden-matar-djuren-i-boken/shorts/de/01-en-rod-lada-staende-de.mp4 24.67 s
+KLAR 075-1 pl 257 s: 075-1 pl avsnitt/075-leoparden-matar-djuren-i-boken/shorts/pl/01-en-rod-lada-staende-pl.mp4 24.79 s
+FEL 076-1 en (varv 1, 488 s): STOPPAD av vakten: ingen processortid på 302 s 076-1-en RENDERINGEN FÖLL: node:internal/modules/run_main:107     triggerUncaughtException(     ^  page.evaluate: Target page, context or browser has been closed     at /Users/sannagranqvist/Documents/Lilla-kritan/produktion/three-rum/render.mjs:132:27  Node.js v24.12.0  
+FEL 076-1 de (varv 1, 709 s): STOPPAD av vakten: ingen processortid på 302 s 076-1-de RENDERINGEN FÖLL: node:internal/modules/run_main:107     triggerUncaughtException(     ^  page.evaluate: Target page, context or browser has been closed     at /Users/sannagranqvist/Documents/Lilla-kritan/produktion/three-rum/render.mjs:132:27  Node.js v24.12.0  
+FEL 076-1 pl (varv 1, 790 s): STOPPAD av vakten: ingen processortid på 303 s 076-1-pl RENDERINGEN FÖLL: node:internal/modules/run_main:107     triggerUncaughtException(     ^  page.evaluate: Target page, context or browser has been closed     at /Users/sannagranqvist/Documents/Lilla-kritan/produktion/three-rum/render.mjs:132:27  Node.js v24.12.0  
+VÄNTAR 04:33:43: 15 GB ledigt, behöver 17
+FEL 076-1 pl (stoppad för hand 04:35): STOPPAD av vakten: ingen processortid
+VÄNTAR 04:34:32: 13 GB ledigt, behöver 17
+FORTSÄTTER 04:43:33: 18 GB ledigt
+KLAR 076-1 en 845 s: 076-1 en avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/en/01-tre-kattungar-staende-en.mp4 41.03 s (LK_KODA=0)
+KLAR 076-1 de 86 s: 076-1 de avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/de/01-tre-kattungar-staende-de.mp4 41.533333 s (LK_KODA=0)
+KLAR 076-1 pl 862 s: 076-1 pl avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/pl/01-tre-kattungar-staende-pl.mp4 38.64 s (LK_KODA=0)
+FEL 077-1 en (varv 1, 507 s): KRASCH, provas om: ingen processortid på 301 s oduktion/three-rum/render.mjs:132:27  Node.js v24.12.0 [in#0/h264 @ 0x9c6c1c000] Error during demuxing: Immediate exit requested [mp4 @ 0x9c7014780] dimensions not set [out#0/mp4 @ 0x9c7020540] Could not write header (incorrect codec parameters ?): Invalid argument [af#0:1 @ 0x9c6c34000] Error sending frames to consumers: Invalid argument [af#0:1 @ 0x9c6c34000] Task finished with error: Invalid argument [af#0:1 @ 0x9c6c34000] Terminating thread with error: Invalid argument [out#0/mp4 @ 0x9c7020540] Nothing was written into output file, because at least one of its streams received no packets.  
+FEL 077-1 de (varv 1, 648 s): KRASCH, provas om: ingen processortid på 301 s 077-1-de RENDERINGEN FÖLL: node:internal/modules/run_main:107     triggerUncaughtException(     ^  page.evaluate: Target page, context or browser has been closed     at /Users/sannagranqvist/Documents/Lilla-kritan/produktion/three-rum/render.mjs:132:27  Node.js v24.12.0  
+ARBETARE 2 SLUTAR 05:47:05: två stopp av vakten sedan start
+KLAR 077-1 pl 983 s: 077-1 pl avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/pl/01-skalen-ar-tom-staende-pl.mp4 40.04 s
+KLAR 078-2 en 543 s: 078-2 en avsnitt/078-raven-och-paraplyet-i-boken/shorts/en/02-ett-lov-som-gar-staende-en.mp4 36.74 s
+KLAR 080-2 en 562 s: 080-2 en avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/en/02-en-bla-och-en-rod-fagel-staende-en.mp4 40.55 s
+KLAR 080-2 de 622 s: 080-2 de avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/02-en-bla-och-en-rod-fagel-staende-de.mp4 41.08 s
+KLAR 080-2 pl 602 s: 080-2 pl avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/pl/02-en-bla-och-en-rod-fagel-staende-pl.mp4 39.9 s
+KLAR 077-1 en 502 s: 077-1 en avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/01-skalen-ar-tom-staende-en.mp4 40.94 s
+KLAR 077-2 en 603 s: 077-2 en avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/02-kon-vill-ata-forst-staende-en.mp4 39.79 s
+KLAR 077-1 de 542 s: 077-1 de avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/01-skalen-ar-tom-staende-de.mp4 41.7 s
+KLAR 077-2 de 563 s: 077-2 de avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/02-kon-vill-ata-forst-staende-de.mp4 38.86 s

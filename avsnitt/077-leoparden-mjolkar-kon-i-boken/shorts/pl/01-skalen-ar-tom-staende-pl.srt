@@ -1,0 +1,36 @@
+1
+00:00:01,110 --> 00:00:03,280
+Ojej! Miseczka jest pusta.
+
+2
+00:00:05,680 --> 00:00:08,060
+Jesteś głodny, kotku? Chcesz mleczka?
+
+3
+00:00:11,260 --> 00:00:13,390
+A kto daje mleko? Krówka!
+
+4
+00:00:15,790 --> 00:00:17,290
+Chodźmy wydoić krówkę!
+
+5
+00:00:18,290 --> 00:00:20,860
+Hmm… a do czego nalejemy mleko?
+
+6
+00:00:23,060 --> 00:00:24,870
+Patrz, kredka coś rysuje!
+
+7
+00:00:26,970 --> 00:00:27,940
+Co to będzie?
+
+8
+00:00:32,340 --> 00:00:34,530
+Wiaderko! Proszę, lamparciku.
+
+9
+00:00:37,130 --> 00:00:38,400
+Dziękujemy, kredko!
+

@@ -56,7 +56,7 @@
     "langd": 1.25
   },
   "buss": {
-    "fil": "assets/ljud/effekter/gissa-buss/gissa-buss-1.m4a",
+    "fil": "assets/ljud/effekter/gissa-buss/gissa-buss-3.m4a",
     "langd": 2.5
   },
   "tag": {
@@ -101,8 +101,9 @@
     "langd": 2.0
   },
   "raket": {
-    "fil": "assets/ljud/effekter/raket-start/raket-start-1.m4a",
+    "fil": "assets/ljud/effekter/raket-start/raket-start-2.m4a",
     "langd": 2.5,
-    "fade": 0.5
+    "ss": 0.2,
+    "fade": 0.6
   }
 }

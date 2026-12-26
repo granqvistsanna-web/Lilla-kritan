@@ -2,6 +2,8 @@
 
 **Läge (25/12 kl. 15:28):** byggd som `mix-9-utkast-11.mp4`, 52:51. Sanna: *"update farm mix with 116 and remove the other borsta video"*. 116 Borsta tänderna på bondgården ligger sist och är hel, slutrenderad i 1080p med putsad tandkräm och hästens mindre mun, 113 och 031 kort är borttagna. Ligger under Att granska som `MIX-9-utkast-11`. Längd, ljudnivå (−14,5 LUFS), svart, fryst och tyst är rena, skarvarna runt hönan och 116 och slutet är sedda i bilder. Ingen har lyssnat igenom den. `mix-9.mp4` är den gamla versionen, uppladdad på https://youtu.be/j0ZfNuyFULk och schemalagd 5 jan 2027 (`youtube.md`). Den är orörd. YouTube kan inte byta fil i en video, så utkast 11 kräver en ny uppladdning.
 
+**Rättat 26/12 (QA):** vid 40:14,5–40:14,7 skymtade resten av ett grönt kritsvep under det rosa. `kallor/015.mp4` börjar med 17 bildrutor av det. Biten 40:14,2–40:22,5 är omgjord med första rena rutan fryst, resten av bilden och allt ljud är oförändrat. Förra versionen: `mix-9-utkast-11-fore-skarv.mp4`. **Byggs mixen om:** klipp bort eller frys de 17 första rutorna i `kallor/015.mp4` först, annars kommer det tillbaka. Vid 39:32,8 var golvet rött i en enda bildruta (felritad i `kallor/077.mp4` vid 4:02,8, som `avsnitt-077.mp4`). Den är bytt mot rutan före. Rätta källan innan mixen byggs om.
+
 ## Bygga om
 
 Från repots rot, i bakgrunden (ca 7 min):

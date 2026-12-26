@@ -135,6 +135,6 @@ Rosa dinons hopp är avsnitt 1:s `hoppPose`. Flygödlans flykt och landning är 
 
 **Kvar efter putsningen 25/12 (inte gjort):**
 
-- **0:46, tidshoppet.** Ägget rullar ner, rosa dinon står kvar i backen och tittar, och i nästa bild puttar hon igen vid backens fot. Det är filmens enda klipp som hoppar i tid utan att rörelsen leder dit. Hon kan inte vända sig om i `rosaP` (hon står alltid med nosen åt höger), så att låta henne börja gå ner före klippet kräver ny kod.
+- **0:46, vändningen (provad 26/12, inte klar).** Koden låter nu rosa dinon hoppa runt mot ägget och börja gå ner före klippet (`vant` i `rosaP`, `tv`/`g0` i scen 7). Hoppet ser bra ut, framfötterna tar steg och `ryckkoll.mjs` hittar inga ryck över 60 px. Men från 0:45,8 till klippet 0:46,6 försvinner bakbenen in under magen, så hon ser ut att hasa ner. Mer lutning på kroppen (80 % av backen i stället för 40 %) och 6 cm högre kropp provades i stillbilder och räckte inte. Nästa försök: låt henne stå kvar vänd mot ägget utan att gå, eller lägg klippet direkt efter landningen (ca 0:45,6). Provet är `dinon-och-flygdinon-vandning-prov.mp4`, kortet har kvar filmen från 25/12 18:45 med tidshoppet.
 - **Skogen står still.** Dalens vindmask (`puts-skog-vagg-2-vind.png`) är inte inkopplad här.
 - **`--kontroll` (qa-3d) går inte på den här scenen:** sidan saknar `window.QA3D`. Genomskärningar är kontrollerade för ögat i stillbilder och täta bildremsor, inte räknade.

@@ -84,3 +84,55 @@ Sanna: *"place the items closer and sand pile a bit closer to viewer for some di
 **Ljusare sand och mörkgrå grävskopa (25/12):** Sanna: *"maybe a bit lighter sand"* och *"maybe another color for grävskopa, dark gray or dark brown"*. Marken och vägen är ljusare (högen har kvar sin ton, så att den syns mot marken). Grävskopans kropp är mörkgrå `#4E535C` i stället för gul, bara i den här scenen (`KROPP` i `sandladan.js`, GLB:n i `produktion/sculta/fordon-tra/` är orörd); armen är orange och skopan grå som förut. Mörkbrun `#6A4630` provades (`sandladan/prov-2026-12-25/gravskopa-farg.jpg`) och låg för nära högen och plankan. Väntar på Sannas ja. Miniatyren visar den gula grävskopan och blå himmel: görs om när utseendet är godkänt.
 
 **Förhandsvisningen** är `fframes/film/fordon-c-bla.mp4` (kort 121 på feedbacksidan). `fframes/film/fordon.mp4` är kvar som den uppladdade filmen (YouTube 20/1, mixarna läser den) tills C är godkänd; då renderas C dit, YouTube-filmen byts och kapitlen i `youtube.md` mäts om. Ljudet är orört (se 28/12 ovan).
+
+## 2026-12-26: färgerna och scenen (v2, väntar på granskning)
+
+Sanna 25/12: *"review in subsession and improve scene and colors of fordon"*. Före och efter i samma bilder: `sandladan/prov-2026-12-25/fore-efter-v2.jpg`. Vägarna, kameran, replikerna och ljudet är orörda (spåren är identiska bildruta för bildruta), GLB:erna är orörda.
+
+**Det som var svagt:** grävskopans kropp lästes som svart och gick ihop med däcken, skopan var grå mot den bruna högen. Himlen, fyrkanten och flaket var blå alla tre. Klossarnas framsidor stod i skugga (solen är bakom dem) och blev grumliga, den gula senapsgul. Högen och plankan var tunga och bruna, högen var veckad i toppen som tyg och såg inte ut att vara av samma sand som marken. Prickarna i sanden var stora som fläckar. Hinkens handtag stack ut genom plasten och gick rakt genom lastbilens flak när den körde ut (1:04).
+
+**Fordonen** (`F` i `sandladan.js`, alla färger på ett ställe):
+
+| Del | Före | Efter | Varför |
+|---|---|---|---|
+| Grävskopan, kroppen | `#4E535C` | `#17A398` | blågrön (Sanna 26/12, se nedan); `#5C626C` var ett mellansteg som aldrig visades |
+| Skopan | `#737378` | `#4A4F59` | tydlig mot himlen, högen och sanden den bär |
+| Armen | `#ED8C2E` | `#17A398` | samma färg som kroppen (Sanna 26/12, se nedan); orange `#F5862C` var ett mellansteg |
+| Traktorn | `#5CA84D` | `#52AC4B` | renare grön |
+| Lastbilen | `#E35442` | `#DE4B3E` | renare röd |
+| Flaket | `#619EE0` | `#5597DE` | lite djupare än himlen |
+| Nav och avgasrör | `#EDCC9E` | `#FBDFB8` | ljusa mot däcken, inte sandfärgade |
+| Däcken | `#2B2B2E` | `#2F2B30` | lite varmare |
+
+**Scenen:**
+
+| Sak | Före | Efter |
+|---|---|---|
+| Fyrkanten | blå `#86BCEA` | rosa `#F09FAF` |
+| Trekanten | laxrosa `#F39486` | blå `#62A6E4` |
+| Cirkeln | `#FFD666` | `#FBCB4C` |
+| Hinken | `#B48CE0` | `#A686DA` |
+| Handtaget | laxrosa `#F39486` | gult `#FBCB4C`, uppfällt över hinken |
+| Plankan | `#C08A55` | `#D3A06C` |
+| Sanden | `#F7DCA6` | `#ECD8B0` (blir ljusare och mindre gul i bild: ljushet 224 → 230 av 255) |
+| Vägen | `#F1D09A` | `#E0C594` |
+| Högen | `#D9B077` | `#E2B374`, len topp, mjukare fot, sand som rasat runt om |
+| Himlen | `#CFE8F8` slät | kraftigare blå i krita med varmt dis mot kanten (Sanna 26/12, se nedan) |
+| Himmelsljuset (marken) | `#FFFDF7` / `#EBD3AE` 2,0 | `#FFFFFF` / `#EFE6D8` 2,0 |
+| Solen | `#FFF0D8` 2,6 | `#FFF4E2` 2,3 |
+| Ljus framifrån | inget | `#FFFFFF` 0,9, utan skugga |
+
+**Rosa fyrkant:** grävskopan stannar framför fyrkanten när den kommer fram, och traktorn gömmer sig bakom den. Mörkgrått och grönt syns bäst mot rosa, och blått finns då bara i flaket och den lilla trekanten. Blå fyrkant i samma nya ljus finns bredvid i `sandladan/prov-2026-12-25/fyrkant-rosa-eller-bla.jpg`; det är två värden i `F` om Sanna hellre vill ha den.
+
+**Provat och bortvalt:** gräddvitt flak (för nära sanden), gul skopa (försvann mot sanden, och sanden på den syntes sämre), klarare och mer mättade färger överallt (blev skrikigt, inte lugnt), papperskorn i himlen (syntes som ränder), sand `#F9E2B4` i det nya ljuset (slog över i citrongult) och `#E2CBA0` (mörkare än Sannas ljusare sand).
+
+**Kontroll:** `kontroll.py` ger "inget går genom något". Täta bilder på båda kikarna bakom högen, hinken när lastbilen kör ut och traktorn bakom hinken: allt är helt gömt mellan kikarna, och varje kik syns. Kontrollen räknar inte hinkens handtag, det är tittat på i bild.
+
+**Förhandsvisningen** är `fframes/film/fordon-c-v2.mp4` (kort 121). `fordon.mp4` är orörd.
+
+**Blågrön grävskopa och bakgrund i krita (26/12, natt):** Sanna: *"how can bg be nicer and look better?"*, *"aim for visually stuning and engaging video"* och *"the very dark grävskopa looks odd and should be green or red or something"*.
+
+- **Grävskopan är blågrön `#17A398`, kroppen och armen** (Sanna: *"ska inte grävskopans arm vara samma färg som kroppen?"*; det är armen som kikar fram bakom högen, så den bär fordonets färg). Skopan är mörkgrå som förut. Traktorn är redan grön och lastbilen röd, och alla tre står i rad i slutet: blågrönt är grönt men går inte ihop med traktorn, och färgen finns inte någon annanstans i bilden. Röd (med orange lastbil), gul med röd arm och rosa finns i `sandladan/prov-2026-12-26/gravskopa-farg.jpg`; det är ett värde i `F`.
+- **Väggen är ritad i krita** som allt annat (`vaggen()` i `sandladan.js`), inte en slät färg: kraftigare blå (`#A6D6F7`) som djupnar uppåt, och ett varmt ljust dis mot bakkanten så att himlen och sanden hör ihop. Väggen är 9 × 3 m i 6144 px (förr 14 × 6 m). Fyra prov i `sandladan/prov-2026-12-26/bakgrund.jpg`: A ljusblå (`F.himmel`) med samma toning, B två mjuka kullar ton i ton, C kraftigare blå (**byggd**), D trädgård i oskärpa (grumlig, bortvald). Byt med `?bgv=1|2|3|4` i stillbilderna och `BGV` i koden.
+
+**Kvar för Sanna:** ja eller nej till utseendet, till rosa fyrkant, till blågrön grävskopa och till bakgrund C. Miniatyren visar fortfarande den gamla gula grävskopan och görs om efter ja.

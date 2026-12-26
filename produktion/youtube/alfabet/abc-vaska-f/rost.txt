@@ -1,0 +1,67 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-till-sjon  [happy] Älgen ska till sjön!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-eff  [happy] Bokstaven Eff!
+06-bara-saker-pa-eff-far-folja  [warm] Bara saker på Eff får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-oj-det-nappar  [surprised] Oj! Det nappar!
+09-ar-det-en-fisk  [curious] Är det en fisk?
+10-nej-en-stovel  [laughs] Nej, en stövel!
+11-ett-fiskespo  [happy] Ett fiskespö!
+12-borjar-fiskespo-pa-eff  [curious] Börjar fiskespö på Eff?
+13-ja-fiskespo-borjar-pa-eff  [happy] Ja! Fiskespö börjar på Eff.
+14-fiskespoet-ligger-i-vaskan  [warm] Fiskespöet ligger i väskan.
+
+15-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+16-hoppsan-algen-studsar  [surprised] Hoppsan! Älgen studsar!
+17-en-flytvast  [happy] En flytväst!
+18-borjar-flytvast-pa-eff  [curious] Börjar flytväst på Eff?
+19-ja-flytvast-borjar-ocksa-pa  [happy] Ja! Flytväst börjar också på Eff.
+20-flytvasten-ligger-i-vaskan  [warm] Flytvästen ligger i väskan.
+
+21-vad-ar-det-som-dunkar  [curious] Vad är det som dunkar?
+22-gar-det-fort-algen  [curious] Går det fort, älgen?
+23-en-bat  [happy] En båt!
+24-borjar-bat-pa-eff  [curious] Börjar båt på Eff?
+25-nej-bat-borjar-pa-be  [thoughtful] Nej. Båt börjar på Be.
+26-baten-far-stanna-hemma  [warm] Båten får stanna hemma.
+
+27-vad-fattas-har  [curious] Vad fattas här?
+28-var-kommer-ljuset-ifran  [curious] Var kommer ljuset ifrån?
+29-namen-ljuset-flyttar-pa-sig  [surprised] Nämen! Ljuset flyttar på sig!
+30-en-ficklampa  [happy] En ficklampa!
+31-ficklampa-borjar-pa-eff  [warm] Ficklampa börjar på Eff.
+32-ficklampan-ligger-i-vaskan  [warm] Ficklampan ligger i väskan.
+33-och-vad-fattas-har  [curious] Och vad fattas här?
+34-ar-det-en-kikare  [curious] Är det en kikare?
+35-det-ar-ju-en-flaska  [happy] Det är ju en flaska!
+36-ett-brev-till-eff  [happy] Ett brev till Eff!
+37-flaska-borjar-pa-eff  [warm] Flaska börjar på Eff.
+38-flaskan-ligger-i-vaskan  [warm] Flaskan ligger i väskan.
+
+39-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+40-fiskespo  [happy] Fiskespö.
+41-flytvast  [happy] Flytväst.
+42-ficklampa  [happy] Ficklampa.
+43-flaska  [happy] Flaska.
+44-flotte  [happy] Flotte.
+45-alla-borjar-pa-eff  [happy] Alla börjar på Eff!
+46-nu-gar-algen-till-sjon  [happy] Nu går älgen till sjön.
+47-titta-stoveln-foljer-med  [happy] Titta! Stöveln följer med!
+
+48-framme  [happy] Framme!
+49-hur-ska-algen-komma-ut-pa  [curious] Hur ska älgen komma ut på vattnet?
+50-baten-ar-ju-hemma  [warm] Båten är ju hemma.
+51-kritan-ritar-nagot-pa-eff  [warm] Kritan ritar något på Eff.
+52-hmm  [thoughtful] Hmm.
+53-vad-blir-det  [curious] Vad blir det?
+54-en-flotte  [happy] En flotte!
+55-flotte-borjar-pa-eff  [warm] Flotte börjar på Eff.
+56-tack-kritan  [happy] Tack, kritan!
+57-och-en-flytvast  [happy] Och en flytväst!
+58-dar-ar-den-andra-stoveln  [happy] Där är den andra stöveln!
+59-nu-har-algen-tva  [happy] Nu har älgen två!
+60-bokstaven-eff  [warm] Bokstaven Eff.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-eff  [happy] Hej då, Eff!

@@ -8,12 +8,12 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 |---|---|---|
 | 🦋 Fjäril | Fjärilen Fia | 001 (B), 003 (B), 004 (B), 005 (B), 006 (S, plan), 007 (B, plan), 008 (S, plan), 011 (B, plan), 014 (S) |
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
-| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan), 119 (träbussen, plan), 120 (träbussen, plan) |
+| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan), 119 (träbussen, plan), 120 (träbussen, plan), 122 (träbussen, plan), 123 (träbussen, plan) |
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |
 | 🐥 Kyckling | Kycklingen Pip | 001, 002, 010 (S, plan), 012 (plan), 014, 103 (plan), 118 (plan) |
-| 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan), 094 (plan), 095 (plan) |
+| 🍎 Äpple | rekvisita, Äppelträdet | 013 (plan), 094 (plan), 095 (plan), 122 (sak, plan) |
 | 🚗 Bil | Bilen Brum, Rosa bilen (sak) | 005 (Rosa bilen), 019 (Rosa bilen, plan), 027 (röda bilen, plan), 037 (röda bilen) |
 | 🍦 Glass | rekvisita | 001, 005, 019 (glassberget, plan) |
 | 🐰 Kanin | Kaninen Kanel | 003, 005 (S), 008 (S, plan), 012 (plan), 013 (S, plan), 018 (plan), 019 (plan), 022 (plan), 030 (plan), 037, 038 (plan), 039 (plan), 041, 066 (manusplan), 072 (plan), 073 (plan), 088 (parkerad), 095 (plan), 103 (plan), 117 (manus) |
@@ -21,7 +21,7 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🐸 Groda | Grodan Gurra | 004, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 011 (plan), 012 (S, plan), 014, 095 (plan), 107 (klistermärke i fönstret, plan) |
 | 🐯 Tiger | (ingen figur än) | |
 | 🦝 Tvättbjörn | (ingen figur än) | |
-| 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan), 116 (plan) |
+| 🐶 Hund | Hunden Hugo | 008 (plan), 013 (S, plan), 021 (plan), 087 (plan), 116 (plan), 122 (vanlig hund, inte Hugo, plan) |
 | 🐱 Katt | Katten Kaj | 009 (S, plan), 012 (plan), 025 (plan), 030 (plan), 038 (plan) |
 | 🦓 Zebra | Zebran Zebbe | 026 (plan), 027 (plan), 104 (klistermärke i fönstret, plan), 113 (plan) |
 | 🧸 Gosedjur | Gosekaninen, nallen (rekvisita) | 007, 008 (plan), 010 (plan), 013 (plan), 016 (B, plan), 026 (plan), 027 (plan), 037 |
@@ -164,3 +164,5 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **93. Bussen till Sydpolen** → 119 (✅ grind 1 godkänd 2026-12-25), se `avsnitt/119-bussen-till-sydpolen/manus.md`. Kritans resa: nallen åker bussen på isen i söder, fyra stopp (albatrossen, sjöelefanten, späckhuggaren, pingvinerna som skuttar upp ur vattnet), fikapaus, framme vid den blå isgrottan. | nallen | bussen, Sydpolen | istappen, isgrottan, vågen |
 | **94. Bussen till havet** → 120 (✅ grind 1 godkänd 2026-12-25), se `avsnitt/120-bussen-till-havet/manus.md`. Kritans resa: nallen åker bussen på havets botten, fyra stopp (krabban, sköldpaddan, bläckfisken, delfinen som simmar runt bussen), fikapaus, framme vid den stora korallen. | nallen | bussen, havet | snäckan, sjögräset, korallen |
 | **95. Tittut med fordonen i sandlådan** → 121 (numret satt 2026-12-25; filmen byggd 2026-12-18–23, görs om från 2026-12-25), se `avsnitt/121-tittut-med-fordonen-i-sandladan/README.md`; filmen ligger i `produktion/youtube/tittut/bondgarden/fordon/`. Tittut med träfordon i stället för djur: grävskopan, lastbilen och traktorn gömmer sig bakom sandhögen, i hinken och bakom klossarna. Malin berättar, ingen sång. | inga (fordonen är saker) | Sandlådan (085) | – |
+| **96. Bussen till hagen** → 122 (manus och bygge 2026-12-26, väntar på Sanna), se `avsnitt/122-bussen-till-hagen/manus.md`. Kritans resa: nallen åker bussen till hagen, fyra stopp (hästen, ankan, hunden, geten som smakar på bussen), fikapaus, framme vid det stora äppelträdet. | nallen | bussen, hagen | gräset, äpplet, dammen |
+| **97. Bussen till Madagaskar** → 123 (manus och bygge 2026-12-26, väntar på Sanna), se `avsnitt/123-bussen-till-madagaskar/manus.md`. Kritans resa: nallen åker bussen till ön Madagaskar, fyra stopp (lemuren, flamingon, geckon, kameleonten som byter färg), fikapaus, framme vid det stora baobabträdet. | nallen | bussen, Madagaskar | stenen, trädet, grenen |

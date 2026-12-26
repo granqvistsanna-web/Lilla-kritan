@@ -258,3 +258,9 @@ Tiderna i vänster kolumn är i `omg6`, i höger i `dinon-gommer-sig-omg7.mp4` (
 
 1. **Ljud i hukningen:** hoppen och puffarna har fått tydligare rörelser, och några av dem kan få ett eget litet ljud i hukningen.
 2. **Slutrendering** i 1920 × 1080 när filmen är godkänd.
+
+## Att ta med i renderingen efter inspelningen (28/12)
+
+- **1:21–1:27, nedre högra hörnet:** foten av den stora palmen sticker in några bildpunkter i bild. Flytta kameran en aning åt vänster eller göm palmen i den scenen (sett av QA 26/12, inte rättat).
+- **Introt:** `hel.py --intro` eller `../intro/pa-forhandsvisning.sh`, annars får filmen det gamla introt.
+- **Kapitlen** i `youtube.md` mäts om.

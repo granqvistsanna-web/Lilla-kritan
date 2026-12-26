@@ -78,6 +78,11 @@ const FLOD_LINJE: [f64; 2] = [503., 815.];
 const RESER: [f64; 2] = [0.1, 1.0];
 const GAR: [f64; 2] = [0.9, 3.5];
 const LIGGER: [f64; 2] = [3.5, 4.7];
+/// benen står så djupt i vattnet när den rest sig, och är ur vattnet (på sanden) så här långt efter handl
+const DJUP: f64 = 45.;
+const UR: f64 = 1.8;
+fn ur_vattnet(u: f64) -> f64 { mjuk((u - RESER[1]) / (UR - RESER[1])) }
+fn krok_gar(u: f64) -> f64 { mjuk((u - GAR[0]) / (GAR[1] - GAR[0])) }
 /// strutsens vass och noshörningens buske och träd (från slutplatsen)
 const VASS: [(f64, f64, bool); 8] = [(300., 545., false), (392., 590., true), (470., 560., false), (556., 600., true), (640., 555., false), (724., 590., true), (806., 540., false), (890., 575., true)];
 const BUSKE: [f64; 2] = [688., 470.];
@@ -205,7 +210,7 @@ impl StoppFilm {
                 let _ = e;
                 let gupp = 2.5 * (TAU * t / 3.4).sin() * (1. - upp);
                 let y0 = VATTEN + (self.stopp.fot[1] - KROK_LINJE[0] - (KROK_LINJE[1] - KROK_LINJE[0]) * mjuk(u)) * s;   // flyter
-                ([self.lag_x + self.stopp.kliv * (1. - g), (y0 + gupp) * (1. - upp) + (VATTEN + 6. + (MARK - VATTEN) * g) * upp], s, p)
+                ([self.lag_x + self.stopp.kliv * (1. - g), (y0 + gupp) * (1. - upp) + (VATTEN + 6. + (MARK - VATTEN) * g + DJUP * (1. - ur_vattnet(t - h))) * upp], s, p)
             }
             Flodhast => {
                 let linje = FLOD_LINJE[0] + (FLOD_LINJE[1] - FLOD_LINJE[0]) * mjuk(u) - 5. * (TAU * t / 3.4).sin();
@@ -304,15 +309,17 @@ impl StoppFilm {
         // djurets skugga på sanden (inte i vattnet); k: 0–1
         let mark = |i: usize, k: f64| skugga(x, q[1], SKUGGA[i] * rs * self.stopp.rigg_h * k);
         let docka = |id: &str, l: &Lage| if syns { fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4} {:.4}) translate({} {})", q[1], rs * l.skala, rs * l.skala * (1. + l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.fl_docka(djur, l, &p, id, ctx)}</g>) } else { Svgr::empty() };
+        // vattenytan där djuret står: krokodilens följer med den mot stranden och når under fötterna när den är uppe
+        let yta = if djur == Krokodil { let u = t - tt.handl; VATTEN + (MARK - VATTEN) * krok_gar(u) + 10. * ur_vattnet(u) } else { VATTEN };
         // i vattnet: klippt vid en vågig linje, ett ljust band där vattnet möter djuret, och ringar
-        let linje = |dy: f64| (0..=44).map(|i| { let xx = x - 880. + 40. * i as f64; format!("{}{xx:.1} {:.1}", if i == 0 { "M" } else { " L" }, VATTEN + dy + 2.6 * (xx / 58. + 1.6 * t).sin() + 1.5 * (xx / 25. - 1.1 * t).sin()) }).collect::<String>();
+        let linje = |dy: f64| (0..=44).map(|i| { let xx = x - 880. + 40. * i as f64; format!("{}{xx:.1} {:.1}", if i == 0 { "M" } else { " L" }, yta + dy + 2.6 * (xx / 58. + 1.6 * t).sin() + 1.5 * (xx / 25. - 1.1 * t).sin()) }).collect::<String>();
         let i_vatten = |l: &Lage, ringar: f64, rx: f64, cx: f64| {
             let (a, b) = (x - 880., x + 880.);
-            let r: Vec<Svgr<'a>> = (0..3).map(|k| { let u = (t / 3.4 + k as f64 / 3.).fract(); fframes::svgr!(<ellipse cx={x + cx} cy={VATTEN + 5.} rx={rx * (0.9 + 0.5 * u)} ry={rx * (0.9 + 0.5 * u) * 0.055} fill="none" stroke="#DDE8C6" stroke-width="3.5" opacity={0.6 * ringar * (PI * u).sin()} />) }).collect();
+            let r: Vec<Svgr<'a>> = (0..3).map(|k| { let u = (t / 3.4 + k as f64 / 3.).fract(); fframes::svgr!(<ellipse cx={x + cx} cy={yta + 5.} rx={rx * (0.9 + 0.5 * u)} ry={rx * (0.9 + 0.5 * u) * 0.055} fill="none" stroke="#DDE8C6" stroke-width="3.5" opacity={0.6 * ringar * (PI * u).sin()} />) }).collect();
             let l2 = Lage { gul: [-1., 12.], bl: l.bl, lock: l.lock, gl: l.gl, skala: l.skala, andas: l.andas, ..Default::default() };
             fframes::svgr!(<g>
                 <clipPath id={format!("{id}ytan")}><path d={format!("{} L{b:.1} -900 L{a:.1} -900 Z", linje(0.))} /></clipPath>
-                <clipPath id={format!("{id}band")}><path d={format!("{} L{b:.1} {:.1} L{a:.1} {:.1} Z", linje(-6.), VATTEN + 40., VATTEN + 40.)} /></clipPath>
+                <clipPath id={format!("{id}band")}><path d={format!("{} L{b:.1} {:.1} L{a:.1} {:.1} Z", linje(-6.), yta + 40., yta + 40.)} /></clipPath>
                 {r}<g clip-path={format!("url(#{id}ytan)")}>{docka(&id, l)}<g clip-path={format!("url(#{id}band)")} opacity="0.5"><g filter="url(#vitt)">{docka(&format!("{id}b"), &l2)}</g></g></g>
             </g>)
         };
@@ -349,13 +356,13 @@ impl StoppFilm {
                 let sov = 1. - fonster(t, e[0], e[3], 0.3) - fonster(t, tt.nick - 0.1, 1e6, 0.35);
                 l.bl = (1. - sov.max(0.)) * (1. - fonster(t, e[1], e[1] + 0.24, 0.1)) * (1. - fonster(t, tt.nick + 0.55, tt.nick + 0.79, 0.1)); if t > e[0] + 0.4 && t < e[3] { l.bl = l.bl.min(1. - blink(t, &[tt.kliv[1], tt.handl + 2.2])); }
                 l.lock = 1. - l.bl;
-                let h = tt.handl; let i_v = t < h + RESER[1];
+                let h = tt.handl; let i_v = t < h + UR;
                 // dropparna som rinner av när den reser sig
                 let dr: Vec<Svgr<'a>> = (0..16).filter_map(|i| { let i = i as f64; let u = (t - h - 0.45 - 0.9 * sl(i + 2.)) / 0.5; if !(0. ..1.).contains(&u) { return None; }
                     Some(vdroppe(x - 230. + 460. * sl(i + 9.), 596. + (VATTEN - 596.) * u * u, 6. + 4. * sl(i + 5.), 0.9)) }).collect();
-                let d = if i_v { i_vatten(&l, 1. - 0.7 * mjuk((t - h) / 1.), 250., 0.) } else { docka(&id, &l) };
-                let ring = if !i_v && t < h + 3.2 { let u = (t - h - RESER[1]) / 2.; let o = 0.6 * (1. - mjuk(u)); fframes::svgr!(<ellipse cx={x0 + self.stopp.kliv} cy={VATTEN - 2.} rx={260. + 90. * u} ry={12. + 4. * u} fill="none" stroke="#DDE8C6" stroke-width="3.5" opacity={o.max(0.)} />) } else { Svgr::empty() };
-                fframes::svgr!(<g>{ring}{if i_v { Svgr::empty() } else { mark(2, mjuk((t - h - RESER[1]) / 0.8)) }}{d}{dr}</g>)
+                let d = if i_v { i_vatten(&l, (1. - 0.7 * mjuk((t - h) / 1.)) * (1. - ur_vattnet(t - h)), 250., 0.) } else { docka(&id, &l) };
+                let ring = if !i_v && t < h + UR + 2. { let u = (t - h - UR) / 2.; let o = 0.6 * (1. - mjuk(u)); fframes::svgr!(<ellipse cx={x0 + self.stopp.kliv} cy={VATTEN - 2.} rx={260. + 90. * u} ry={12. + 4. * u} fill="none" stroke="#DDE8C6" stroke-width="3.5" opacity={o.max(0.)} />) } else { Svgr::empty() };
+                fframes::svgr!(<g>{ring}{if i_v { Svgr::empty() } else { mark(2, mjuk((t - h - UR) / 0.8)) }}{d}{dr}</g>)
             }
             Flodhast => {
                 l.bl = l.bl.min(1. - blink(t, &[tt.kliv[1] - 0.3, e[2] + 0.5]));

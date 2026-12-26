@@ -1,0 +1,28 @@
+1
+00:00:00,270 --> 00:00:03,450
+Da kommt ja ein blauer Vogel! Hallo, kleiner Vogel!
+
+2
+00:00:07,350 --> 00:00:09,990
+Huch! Der Vogel knabbert an den Möhren!
+
+3
+00:00:12,490 --> 00:00:14,580
+Nein, nein, kleiner Vogel! Husch, husch!
+
+4
+00:00:17,580 --> 00:00:19,880
+So! Der Vogel ist weggeflogen.
+
+5
+00:00:28,380 --> 00:00:31,110
+Oh nein! Jetzt sind es zwei Vögel!
+
+6
+00:00:32,610 --> 00:00:35,420
+Ein blauer Vogel… und ein roter Vogel!
+
+7
+00:00:37,620 --> 00:00:39,880
+Nein, nein, ihr Vögel! Husch, husch!
+

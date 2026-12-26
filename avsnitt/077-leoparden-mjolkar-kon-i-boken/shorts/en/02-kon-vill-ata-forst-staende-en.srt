@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:02,410
+A cow! Hello, cow!
+
+2
+00:00:04,010 --> 00:00:05,880
+Can we have some milk, cow?
+
+3
+00:00:13,680 --> 00:00:16,160
+Uh-oh! The cow walked away.
+
+4
+00:00:23,060 --> 00:00:26,540
+Oh, I see! The cow wants to eat first!
+
+5
+00:00:30,640 --> 00:00:32,390
+Here's some hay, cow.
+
+6
+00:00:35,590 --> 00:00:38,390
+Munch, munch. Yummy hay!
+

@@ -1,6 +1,7 @@
 // 121 Tittut med fordonen i sandlådan. Utseendet sedan 2026-12-25 (Sanna valde prov C av fyra: "place the items closer and sand pile a bit closer to viewer
 // for some dimension", "no edges left and right to sandlåda", "white bg", "aim for stunning visuals and clear game"): benvit bakgrund utan himmel och kullar,
 // sanden som ett färgfält ut ur bild åt sidorna, bara bakkanten kvar av sandlådan, kameran uppifrån som en spelplan och solen snett bakifrån.
+// Färgerna, ljuset och hinkens handtag är omgjorda 2026-12-26 (../plan.md): ljusblå himmel, rosa fyrkant, ljus framifrån, len hög.
 // Gömställena: bakom klosstornet (bak till vänster), bakom sandhögen (främst i mitten), i hinken (bak till höger). Klossarna är 085:s kod. Den blå himlen, kullarna
 // och sandlådans sidor (filmen 23/12) finns i git-historiken.
 // window.SCEN, window.ready och window.seek(t) för produktion/fframes-bok/exportera-scen.mjs; ?vy=namn för stillbilderna.
@@ -16,9 +17,9 @@ const V2 = (x, y) => new THREE.Vector2(x, y);
 const VZ = 0.49;   // vägens mitt z 0,62 (lib.rs VAG), framför högen
 // Alla färger på ett ställe. ?f=namn:RRGGBB,namn:RRGGBB provar andra. Fordonens delar heter som materialen i GLB:erna, som är delade med andra filmer och aldrig görs om:
 // färgen byts bara här.
-const F = { himmel: 'CFE8F8', sand: 'F7DCA6', vag: 'F1D09A', hog: 'D9B077', planka: 'C08A55', fyrkant: '86BCEA', trekant: 'F39486', cirkel: 'FFD666', hink: 'B48CE0', handtag: 'F39486',
-  traktor: '5CA84D', gravskopa: '4E535C', arm: 'ED8C2E', skopa: '737378', lastbil: 'E35442', flak: '619EE0', tra: 'EDCC9E', dack: '2B2B2E', himmelsljus: 'FFFDF7', markljus: 'EBD3AE', sol: 'FFF0D8', fyll: 'FFFFFF' };
-const L = { himmel: 2, sol: 2.6, fyll: 0, dis: 0 };
+const F = { himmel: 'C3E4F8', sand: 'ECD8B0', vag: 'E0C594', hog: 'E2B374', planka: 'D3A06C', fyrkant: 'F09FAF', trekant: '62A6E4', cirkel: 'FBCB4C', hink: 'A686DA', handtag: 'FBCB4C',
+  traktor: '52AC4B', gravskopa: '17A398', arm: '17A398', skopa: '4A4F59', lastbil: 'DE4B3E', flak: '5597DE', tra: 'FBDFB8', dack: '2F2B30', himmelsljus: 'FFFFFF', markljus: 'EFE6D8', sol: 'FFF4E2', fyll: 'FFFFFF' };
+const L = { himmel: 2.0, sol: 2.3, fyll: 0.9 };   // ljusens styrka (?f=_sol:2.6). fyll: ett svagt ljus framifrån utan skugga, annars står allas framsidor i skugga och färgerna blir grumliga
 for (const s of (new URLSearchParams(location.search).get('f') || '').split(',').filter(Boolean)) { const [n, v] = s.split(':'); if (n[0] === '_') L[n.slice(1)] = +v; else F[n] = v; }
 for (const n in F) F[n] = '#' + F[n];
 const tre = (n, u = 0.05) => [F[n], ton(F[n], u), ton(F[n], -u)];   // kritYta: färgen, ljusa och mörka streck
@@ -43,10 +44,22 @@ function sanden() { const W = 4096, H = Math.round(W * 3.4 / BRED), c = krit(W, 
   const cx = 4.55 * k, cy = 1.3 * k, g = x.createRadialGradient(cx, cy, 0.5 * k, cx, cy, 3.0 * k); g.addColorStop(0, 'rgba(176,104,40,0)'); g.addColorStop(1, 'rgba(176,104,40,.2)'); x.fillStyle = g; x.fillRect(0, 0, W, H);   // ljust mitt i leken, varmare och mörkare utåt
   return c; }   // inget gräs: sanden går ut ur bild åt sidorna
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(BRED, 3.4), new THREE.MeshLambertMaterial({ map: tex(sanden()) })); g.rotation.x = -PI / 2; g.position.set(0, SIDA, 0.55); g.receiveShadow = true; g.name = 'sanden'; scen.add(g); }
-// himlen: samma ljusblå, lite ljusare vid bakkanten så att djupet känns. Svagt brus, annars syns ränder i tonen
-function himlen() { const c = duk(1024, 1536), x = c.getContext('2d'), y = h => 1536 * (5.4 - h) / 6, g = x.createLinearGradient(0, y(1.5), 0, y(0.2)); g.addColorStop(0, F.himmel); g.addColorStop(1, ton(F.himmel, L.dis)); x.fillStyle = g; x.fillRect(0, 0, 1024, 1536);
-  const d = x.getImageData(0, 0, 1024, 1536), p = d.data; for (let i = 0; i < p.length; i += 4) { const n = ((i * 7919) % 1009) / 1009 * 2 - 1; for (let j = 0; j < 3; j++) p[i + j] += n; } x.putImageData(d, 0, 0); return c; }
-{ const h = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshBasicMaterial({ map: tex(himlen()) })); h.position.set(0, 2.4, LADA.z - 0.1); h.name = 'papperet'; scen.add(h); scen.background = new THREE.Color(F.himmel); }   // vit bakgrund: en olyst vägg strax bakom bakkanten
+// väggen strax bakom bakkanten, olyst, i krita som allt annat (Sanna 2026-12-26: "how can bg be nicer and look better?"): djupare blå uppåt och ett varmt dis mot kanten,
+// så att himlen och sanden hör ihop. ?bgv=1 ljusblå (F.himmel) med toning, 2 + två mjuka kullar ton i ton, 3 kraftigare blå (byggd), 4 trädgård i oskärpa: sandladan/prov-2026-12-26/bakgrund.jpg
+const BGV = +(new URLSearchParams(location.search).get('bgv') ?? 3), VAGG = { b: 9, h: 3, y: 1.3 };
+function vaggen() { const W = 6144, H = Math.round(W * VAGG.h / VAGG.b), k = W / VAGG.b, PX = a => (a + VAGG.b / 2) * k, PY = y => H - (y - VAGG.y + VAGG.h / 2) * k;
+  const bas = BGV === 3 ? '#A6D6F7' : F.himmel, kr = f => krit(W, H, [f, ton(f, 0.03), ton(f, -0.03)], 0.6), c = kr(bas), x = c.getContext('2d');
+  const tona = (y0, y1, f0, f1) => { const g = x.createLinearGradient(0, PY(y0), 0, PY(y1)); g.addColorStop(0, f0); g.addColorStop(1, f1); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+  tona(0.4, 1.5, 'rgba(84,164,236,0)', `rgba(84,164,236,${BGV === 3 ? 0.75 : 0.5})`);
+  const form = (rita, farg, sudd) => { const m = duk(W, H), q = m.getContext('2d'); q.filter = `blur(${sudd}px)`; q.fillStyle = '#000'; rita(q); q.filter = 'none'; q.globalCompositeOperation = 'source-in'; q.drawImage(kr(farg), 0, 0); x.drawImage(m, 0, 0); };
+  const kulle = (cx, rx, ry) => q => { q.beginPath(); q.ellipse(PX(cx), PY(0), rx * k, ry * k, 0, 0, 7); q.fill(); };
+  if (BGV === 2) { form(kulle(-1.5, 2.3, 0.58), '#BFE6DC', 4); form(kulle(1.75, 1.8, 0.4), '#A6DCCB', 4); }
+  if (BGV === 4) { let r0 = 5; const R = () => (r0 = (r0 * 9301 + 49297) % 233280) / 233280; x.filter = 'blur(60px)';
+    for (let i = 0; i < 46; i++) { x.fillStyle = ['#BFE6C6', '#A9DDB4', '#C9ECCB', '#9FD6B2'][i % 4]; x.beginPath(); x.arc(PX(-4.6 + 9.2 * R()), PY(0.02 + 0.2 * R()), (0.22 + 0.24 * R()) * k, 0, 7); x.fill(); }
+    x.filter = 'blur(7px)'; for (let i = 0; i < 70; i++) { x.fillStyle = `rgba(255,255,${225 + 30 * R() | 0},${0.1 + 0.2 * R()})`; x.beginPath(); x.arc(PX(-4.5 + 9 * R()), PY(0.12 + 1.5 * R() ** 1.5), (0.025 + 0.07 * R()) * k, 0, 7); x.fill(); } x.filter = 'none'; }
+  tona(0.05, 0.5, 'rgba(255,247,226,.8)', 'rgba(255,247,226,0)');
+  return c; }
+{ const h = new THREE.Mesh(new THREE.PlaneGeometry(VAGG.b, VAGG.h), new THREE.MeshBasicMaterial({ map: tex(vaggen()) })); h.position.set(0, VAGG.y, LADA.z - 0.1); h.name = 'papperet'; scen.add(h); scen.background = new THREE.Color(F.himmel); }
 const { kort, KSKUGGA } = kortmotor(scen, null, { kskugga: ['96,54,18', 0.62, 0.34], mjuk: true });
 const KRAM = '#FFFDF6', FARG = { fyrkant: tre('fyrkant'), trekant: tre('trekant'), cirkel: tre('cirkel') };   // träklossar i ljusa pastelltoner (Sanna 2026-12-15: "more wooden blocks in light pastel shades")
 const HORN = 34, VITT = 1;   // hörnens radie och den vita kanten, px. Ingen vit kant: färgen går ut till kanten som på en målad träkloss (Sanna 2026-12-15: "can the shapes be a bit more like klossar")
@@ -99,7 +112,7 @@ const HOG = (() => { const N = 48, pr = [];   // bred nog att gömma grävskopan
   const fot = q.createLinearGradient(0, H * 0.55, 0, H); fot.addColorStop(0, 'rgba(150,96,44,0)'); fot.addColorStop(1, 'rgba(150,96,44,.38)'); q.fillStyle = fot; q.fillRect(0, 0, W, H);   // bildens nederkant = foten
   let r0 = 11; const R = () => (r0 = (r0 * 9301 + 49297) % 233280) / 233280;
   for (let i = 0; i < 5200; i++) { const u = R() * W, v = R() * H, rr = 0.8 + 1.8 * R(); q.fillStyle = R() < 0.62 ? `rgba(150,98,48,${0.16 + 0.22 * R()})` : `rgba(255,240,208,${0.12 + 0.2 * R()})`; q.beginPath(); q.arc(u, v, rr, 0, 7); q.fill(); }   // sandkorn
-  for (let i = 0; i < 40; i++) { const u = R() * W, v = H * (0.2 + 0.75 * R()); q.fillStyle = `rgba(140,90,42,${0.12 + 0.12 * R()})`; q.beginPath(); q.ellipse(u, v, 10 + 20 * R(), 3 + 5 * R(), 0, 0, 7); q.fill(); }   // små skuggor där sanden rasat
+  for (let i = 0; i < 40; i++) { const u = R() * W, v = H * (0.2 + 0.75 * R()); q.fillStyle = `rgba(140,90,42,${0.06 + 0.07 * R()})`; q.beginPath(); q.ellipse(u, v, 10 + 20 * R(), 3 + 5 * R(), 0, 0, 7); q.fill(); }   // små skuggor där sanden rasat
   const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(t) })); m.scale.set(0.36, 0.36, 0.26);   /* hög nog att gömma grävskopan för kameran uppifrån */ m.position.set(GOM.hog.x, SIDA - 0.01, GOM.hog.z); m.rotation.y = PI;   /* sömmen bakåt */ m.castShadow = m.receiveShadow = true; m.name = 'sandhögen'; scen.add(m); return m; })();   // högre än grävskopan, som gömmer sig bakom (Sanna 2026-12-18)
 // småhögar utspridda i sanden (Sanna 2026-12-18: "piles scattered in sand"), utanför vägen och fordonens spår
 [[-1.6, -0.5, 0.09], [1.65, -0.2, 0.08]].forEach(([x, z, r], i) => {
@@ -110,7 +123,9 @@ const HINK = new THREE.Group(); HINK.name = 'hinken'; HINK.position.set(GOM.hink
     ut = plast(tre('hink'), THREE.FrontSide), inne = plast([ton(F.hink, -0.14), ton(F.hink, -0.1), ton(F.hink, -0.18)], THREE.BackSide), B = new THREE.Group();
   const g = new THREE.CylinderGeometry(R1, R0, L, 48, 1, true), mo = new THREE.Mesh(g, ut), mi = new THREE.Mesh(g, inne), botten = new THREE.Mesh(new THREE.CircleGeometry(R0, 48), plast([ton(F.hink, -0.04), F.hink, ton(F.hink, -0.08)], THREE.DoubleSide));
   botten.rotation.x = PI / 2; botten.position.y = -L / 2; const kant = new THREE.Mesh(new THREE.TorusGeometry(R1, 0.012, 12, 64), ut); kant.rotation.x = PI / 2; kant.position.y = L / 2;
-  const handtag = new THREE.Mesh(new THREE.TorusGeometry(R1 * 0.95, 0.006, 8, 48, PI), plast(tre('handtag'), THREE.FrontSide)); handtag.position.y = L * 0.38; handtag.rotation.y = 0.3;
+  // handtaget är uppfällt över hinken, fäst i kantens sidor: förut stod det rakt ut ur öppningen, mitt i lastbilens väg, och stack genom plasten
+  const handtag = new THREE.Mesh(new THREE.TorusGeometry(R1 + 0.01, 0.007, 10, 64, PI), plast(tre('handtag'), THREE.FrontSide)), lut = 25 * PI / 180, upp = v3(-Math.cos(lut), -Math.sin(lut), 0), sid = v3(0, 0, 1);
+  handtag.position.y = L / 2; handtag.scale.y = 1.35; handtag.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sid, upp, sid.clone().cross(upp)));
   for (const m of [mo, mi, botten, kant, handtag]) { m.castShadow = true; m.receiveShadow = true; B.add(m); }
   B.rotation.z = -PI / 2; B.position.set(0, (R1 + R0) / 2 + 0.004, 0); B.rotation.x = Math.atan((R1 - R0) / L); HINK.add(B); }
 

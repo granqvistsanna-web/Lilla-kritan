@@ -1,0 +1,66 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-ut-i-blasten  [happy] Älgen ska ut i blåsten!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-de  [happy] Bokstaven Dé!
+06-bara-saker-pa-de-far-folja  [warm] Bara saker på Dé får följa med.
+07-vad-ar-det-som-fladdrar  [curious] Vad är det som fladdrar?
+08-var-ar-de  [curious] Var är Dé?
+09-tittut-de  [laughs] Tittut, Dé!
+10-en-duk  [happy] En duk!
+11-borjar-duk-pa-de  [curious] Börjar duk på Dé?
+12-ja-duk-borjar-pa-de  [happy] Ja! Duk börjar på Dé.
+13-duken-ligger-i-vaskan  [warm] Duken ligger i väskan.
+
+14-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+15-titta-alla-brickor-ramlar  [happy] Titta, alla brickor ramlar!
+16-ett-domino  [happy] Ett domino!
+17-borjar-domino-pa-de  [curious] Börjar domino på Dé?
+18-ja-domino-borjar-ocksa-pa  [happy] Ja! Domino börjar också på Dé.
+19-dominot-ligger-i-vaskan  [warm] Dominot ligger i väskan.
+
+20-var-blaser-det-ifran  [curious] Var blåser det ifrån?
+21-en-vindsnurra  [happy] En vindsnurra!
+22-oj-nu-blaser-det-pa-algen  [surprised] Oj! Nu blåser det på älgen!
+23-borjar-vindsnurra-pa-de  [curious] Börjar vindsnurra på Dé?
+24-nej-vindsnurra-borjar-pa-ve  [thoughtful] Nej. Vindsnurra börjar på Ve.
+25-vindsnurran-far-stanna  [warm] Vindsnurran får stanna hemma.
+
+26-vad-fattas-har  [curious] Vad fattas här?
+27-ar-de-stilla-nu  [curious] Är de stilla nu?
+28-ett-diadem  [happy] Ett diadem!
+29-diadem-borjar-pa-de  [warm] Diadem börjar på Dé.
+30-diademet-ligger-i-vaskan  [warm] Diademet ligger i väskan.
+31-och-vad-fattas-har  [curious] Och vad fattas här?
+32-vad-ar-det-som-piper  [curious] Vad är det som piper?
+33-kor-algen-bil  [curious] Kör älgen bil?
+34-det-ar-ju-en-dyna  [happy] Det är ju en dyna!
+35-dyna-borjar-pa-de  [warm] Dyna börjar på Dé.
+36-dynan-ligger-i-vaskan  [warm] Dynan ligger i väskan.
+
+37-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+38-duk  [happy] Duk.
+39-domino  [happy] Domino.
+40-diadem  [happy] Diadem.
+41-dyna  [happy] Dyna.
+42-drake  [happy] Drake.
+43-alla-borjar-pa-de  [happy] Alla börjar på Dé!
+44-vaskan-ar-full  [warm] Väskan är full.
+45-nu-gar-algen-upp-pa-kullen  [happy] Nu går älgen upp på kullen.
+
+46-framme  [happy] Framme!
+47-har-blaser-det  [happy] Här blåser det!
+48-men-vad-ska-algen-leka-med  [curious] Men vad ska älgen leka med?
+49-vindsnurran-ar-ju-hemma  [warm] Vindsnurran är ju hemma.
+50-kritan-ritar-nagot-pa-de  [warm] Kritan ritar något på Dé.
+51-hmm  [thoughtful] Hmm.
+52-vad-blir-det  [curious] Vad blir det?
+53-en-drake  [happy] En drake!
+54-drake-borjar-pa-de  [warm] Drake börjar på Dé.
+55-tack-kritan  [happy] Tack, kritan!
+56-och-en-dyna  [happy] Och en dyna!
+57-sa-hogt-draken-flyger  [happy] Så högt draken flyger!
+58-oj-algen-flog-ocksa  [surprised] Oj! Älgen flög också!
+59-bokstaven-de  [warm] Bokstaven Dé.
+60-hej-da-algen  [warm] Hej då, älgen!
+61-hej-da-de  [happy] Hej då, Dé!

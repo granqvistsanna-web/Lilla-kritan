@@ -2,7 +2,11 @@
 
 Förslag 2026-12-25. Receptet är [`format/abc-recept-4-packa-vaskan.md`](../../../format/abc-recept-4-packa-vaskan.md). Serien hette tidigare *Packa väskan* och låg på feedbacksidan som *Kritans ABC B (recept 4)*. Sanna döpte om den till **ABC väska** 2026-12-25. Mapparna heter fortfarande `packa-b` och `packa-k`.
 
-**Läge:** B är byggd och väntar på granskning och röst. K har godkänt manus och bilderna görs. **S, P och T: utkast skrivet 25/12, ej godkänt** (läs dem i [`abc-vaska-s-p-t-att-lasa.md`](abc-vaska-s-p-t-att-lasa.md)). M, R, L, V och G nedan är förslag, inget är godkänt.
+**Beslut 2026-12-26 (Sanna: *"plan all abc väskan videos and start building in subsessions. dont ask me for approvasl just go"*):** hela serien planeras och byggs utan delgodkännanden. Manus, plagg och bilder granskas av sessionen själv och visas samlat som färdig förhandsvisning under *Att granska*. Kvar att fråga om: krediter (Malins inspelningar, betalda Flow-klipp, ny musik) och uppladdning till YouTube. Vågorna, färgerna och hur bygget är delat står under *Bygget i subsessioner* sist.
+
+**Humor och charm (Sanna 26/12: *"consider what fun and charm can be added to scripts"*):** nio punkter står i receptet under *Humor och charm (26/12)*. Alla manus får ett charmpass efter dem (ett tokigt per film, öppningen som visar vart älgen ska, saker som flyger och landar som sig själva, bokstaven med i leken, Malin som pratar med älgen, högst två *"Oj!"*). K och B är godkända: där ändras inga repliker, bara det som syns och hörs.
+
+**Läge 26/12:** B är byggd, all feedback är åtgärdad (0 öppna på `ABC-b4`) och filmen väntar på röst. K har godkänt manus och urklippta bilder. S, P och T har manusutkast från 25/12 ([`abc-vaska-s-p-t-att-lasa.md`](abc-vaska-s-p-t-att-lasa.md)) och färgade väskor. M, R, L, V och G har förslag nedan. **D och F är nya förslag 26/12.** Serien blir tolv bokstäver.
 
 ## Översikt
 
@@ -13,21 +17,33 @@ Förslag 2026-12-25. Receptet är [`format/abc-recept-4-packa-vaskan.md`](../../
 | **S** | till stranden | spade, simring, sandaler, smörgås | vattenkanna | sandslott | simglasögon | 2 |
 | **P** | leka i snön | päron, popcorn, potta, pepparkaka | skridskor | pulka | pannband | 3 |
 | **T** | på kalas | tulpan, tröja, tåg, tuta | kaka | tårta | kalashatt | 4 |
-| **M** | på tur med mellis | macka, morot, melon, mugg | cykel | moped | hjälm | 4 |
-| **R** | till månen | radio, robot, ros, ryggsäck | stege | raket | rymdhjälm | 4 |
-| **L** | ut och flyga | lykta, limpa, lejon, lastbil | flygplan | luftballong | flygarglasögon | 4 |
-| **V** | plocka äpplen | vantar, väst, våffla, vindruvor | korg | vagn | mössa med boll | 4 |
-| **G** | till parken | gurka, garn, glasögon, gaffel | hängmatta | gunga | keps | 6 |
+| **M** | på tur med mellis | macka, morot, melon, mugg | cykel | moped | hjälm | 5 |
+| **R** | till månen | radio, robot, ros, ryggsäck | stege | raket | rymdhjälm | 3 |
+| **L** | ut och flyga | lykta, lök, lejon, lastbil | flygplan | luftballong | flygarmössa | 4 |
+| **V** | plocka äpplen | vantar, väst, våffla, vindruvor | korg | vagn | mössa med boll | 3 |
+| **G** | till parken | gurka, gaffel, grävskopa, glasögon | hängmatta | gunga | keps | 5 |
+| **D** (ny 26/12) | ut i blåsten | duk, domino, diadem, dyna | vindsnurra | drake | lång halsduk | 6 |
+| **F** (ny 26/12) | till sjön | fiskespö, flytväst, ficklampa, flaska | båt | flotte | sjömansmössa | 7 |
 
-Tillsammans blir det tio bokstäver.
+Tillsammans blir det tolv bokstäver.
 
 ## Ordningen
 
-1. **S, P, T.** S har nästan alla bilder redan. P utspelar sig i snö och bör komma ut medan det är vinter. T är ett kalas, det tema Sanna själv nämnde.
-2. **M, R, L.** I alla tre ritar kritan något att åka med, så lägg dem inte intill varandra i en mix.
-3. **V, G.** G är svagast: flest nya bilder och svårast ord.
+1. **Våg 1: K, S, P, T.** K har allt utom scenen. S har nästan alla bilder redan. P utspelar sig i snö och bör komma ut medan det är vinter. T är ett kalas, det tema Sanna själv nämnde.
+2. **Våg 2: M, R, L.** I alla tre ritar kritan något att åka med, så lägg dem inte intill varandra i en mix.
+3. **Våg 3: V, G, D, F.** G är svagast: flest nya bilder och svårast ord. D och F är nyast och minst prövade.
 
 När fyra är klara (B, K, S och T eller P) räcker de till en första ABC väska-mix.
+
+## Väskans färg per bokstav (bestämt 26/12)
+
+En kraftig ton per film, väggen en ljus ton av den. Ingen färg används två gånger. T blev lila 25/12, så R kan inte också vara lila.
+
+| B | K | S | P | T | M | R | L | V | G | D | F |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| teal | gul | havsblå | röd | lila | gräsgrön | rosa | mörkblå | orange | chokladbrun | cerise | skogsgrön |
+
+Gjorda: teal, gul, havsblå, röd, lila, gräsgrön, rosa, mörkblå. De andra färgas med `assets/rekvisita/resvaska/skript/farga.py <namn> <hex>` när bokstaven byggs. Prova varje ny ton bredvid de närmaste (rosa mot cerise och röd, skogsgrön mot gräsgrön och teal, mörkblå mot havsblå) och flytta tonen om två filmer ser lika ut i en mix.
 
 ## Kontrollerat mot reglerna
 
@@ -47,12 +63,12 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 | Sak | Skämtet |
 |---|---|
 | Spaden | Sand far in i den tomma bilden i en båge, en hög växer vid kanten. Älgen tittar fram bakom den, stolt |
-| Simringen | Sitter fast runt magen. Älgen drar in magen och hoppar, *plopp*, ringen far upp och landar på hornen |
+| Simringen | Älgen har den runt magen och vaggar den som en rockring, tre lugna varv. *Flopp*, den ramlar ner runt klövarna (bytt 26/12: *sitter fast* finns i M och V, saker på hornen i T och V) |
 | Vattenkannan (fel) | Den skvalpar för varje steg, och till sist strilar älgen vatten på sig själv. Simglasögonen kommer till nytta |
-| Sandalerna | *Klipp, klapp, klipp, klapp.* Barnet hör vad det är innan älgen kommer in |
+| Sandalerna | *Klipp, klapp* utanför bild. Älgen har dem **på händerna**, mycket nöjd (det tokiga, 26/12). På stranden sitter de på fötterna |
 | Smörgåsen | Det knaprar utanför bild. Älgen kommer in med fulla kinder, och en tugga är borta |
 
-**Slutet:** älgen sitter i simringen bredvid slottet och äter resten av smörgåsen.
+**Slutet:** älgen sitter i simringen bredvid slottet, tar en tugga till av smörgåsen och drar ner simglasögonen.
 **Väskan:** havsblå. **Finns:** spade, badring (fram och bak), vattenkanna, smörgås, sandslott. **Nya:** simglasögon på älgen, sandaler. Smörgåsen med en tugga görs ur den bild som finns.
 
 ### P – Älgen ska leka i snön
@@ -85,7 +101,7 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 | Tutan | *Tuuut!* Den rullar ut sig, och älgen hoppar högt av sitt eget ljud |
 
 **Slutet:** tåget kör runt tårtan, T:et får tulpanen och älgen tutar.
-**Väskan:** rosa. **Finns:** gul tulpan, rött tåg, kaka. **Nya:** kalashatt på älgen, tröja, tuta, tårta. K:s recept 3-film är också ett kalas, så lägg inte de två intill varandra i en mix.
+**Väskan:** lila (gjord 25/12, `cut/lila/`). **Finns:** gul tulpan, rött tåg, kaka. **Nya:** kalashatt på älgen, tröja, tuta, tårta. K:s recept 3-film är också ett kalas, så lägg inte de två intill varandra i en mix.
 
 ### M – Älgen ska på tur med mellis
 
@@ -93,14 +109,14 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 
 | Sak | Skämtet |
 |---|---|
-| Mackan | Far upp i luften och landar på hjälmen. Älgen letar överallt utom där |
-| Moroten | Sitter fast. Älgen kommer in baklänges och drar och drar, *plopp*, och sätter sig på rumpan |
-| Cykeln (fel) | *Pling, pling!* Älgen cyklar förbi, tillbaka igen, och försöker ställa cykeln i väskan |
-| Melonen | Så tung att älgen pustar. När den landar i väskan skuttar älgen |
+| Mackan | Bröd, ost och sallad kommer flygande, och älgen fångar dem i en hög på handen. Osten landar på M:et (bytt 26/12: *letar överallt utom där* är R:s ryggsäck) |
+| Moroten | En grön blasttofs smyger längs bildens nederkant. Upp kommer älgen och borstar tänderna med moroten (bytt 26/12: baklänges kommer älgen redan med tåget i T) |
+| Cykeln (fel) | *Pling, pling!* Älgen drar in cykeln, men den är för stor för väskan |
+| Melonen | Halv, så att formen syns. Så tung att allt hoppar när den landar i väskan |
 | Muggen | Ett högt torn av muggar vinglar in. Allt klirrar, och en enda mugg är kvar |
 
-**Slutet:** älgen kör, landskapet rullar förbi, och sedan blir det mellis vid vägen.
-**Väskan:** gräsgrön. **Finns:** morot, mugg, cykel. **Nya:** hjälm på älgen, macka, melon, moped (prompt finns i `rekvisita/moped-bla.md`).
+**Slutet:** älgen kör moped, hjälmen får sin förklaring, och mellis under trädet slutar med en mjölkmustasch (B och S slutar med en tugga).
+**Väskan:** gräsgrön. **Finns:** morot, mugg, cykel. **Nya (5):** hjälm på älgen, macka, löst pålägg, halv melon, moped. **Manus klart 26/12:** [`abc-vaska-m/`](abc-vaska-m/manus.md).
 
 ### R – Älgen ska till månen
 
@@ -109,13 +125,13 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 | Sak | Skämtet |
 |---|---|
 | Radion | Musik utanför bild. Älgen dansar in, stänger av och står blick stilla |
-| Roboten | Går in själv med stela steg. Älgen går likadant bakom |
+| Roboten | Går in själv med stela steg, och på dess huvud rider älgen som på en häst (bytt 26/12: *gör likadant* är P:s pepparkaka) |
 | Stegen (fel) | Kommer in på tvären och tar aldrig slut. Älgen syns först efter halva stegen |
-| Rosen | Älgen vill lukta på den, men nosen slår i hjälmen: *dong* |
-| Ryggsäcken | Älgen letar efter den åt alla håll. Den sitter på ryggen |
+| Rosen | Älgen vill lukta på den, men rosen slår i hjälmens glas: *dong* |
+| Ryggsäcken | Älgen letar efter den åt alla håll. Den sitter på ryggen. Den enda i serien som letar efter det den har på sig |
 
-**Slutet:** långsamma, höga hopp på månen, och älgen planterar rosen där.
-**Väskan:** lila. **Finns:** radio, ryggsäck, stege. **Nya:** rymdhjälm på älgen (hornen sticker ut), robot, ros, raket.
+**Slutet:** älgen och roboten dansar med långsamma, höga hopp på månen. Musiken stannar, och älgen stannar mitt i luften. Rosen planteras där.
+**Väskan:** rosa (lila gick till T 25/12). **Finns:** radio, ryggsäck, stege och silverraketen med kontur. **Nya (3):** rymdhjälm på älgen (hornen sticker ut), robot, ros. **Manus klart 26/12:** [`abc-vaska-r/`](abc-vaska-r/manus.md).
 
 ### L – Älgen ska ut och flyga
 
@@ -123,14 +139,14 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 
 | Sak | Skämtet |
 |---|---|
-| Lyktan | Älgen blåser ut den, den tänds igen. Två gånger till |
-| Limpan | Nybakt och het. Älgen kastar den upp och ner och blåser på den |
-| Flygplanet (fel) | Surrar tre varv runt hornen, och älgen blir snurrig |
-| Lejonet | Ett rytande utanför bild. Det är älgen som leker med ett gosedjur |
-| Lastbilen | *Brum!* Den kör in med en strumpa på flaket och tippar av den |
+| Lyktan | Älgen blåser ut den, den tänds igen. L:et hjälper till, och den tänds ändå |
+| Löken | Älgen tror att det är ett äpple. Den luktar, tårarna rullar, men den ler (bytt 26/12 från limpan: siluetten var bara en oval, och barn säger *bröd*) |
+| Flygplanet (fel) | Flyger tvärs över bilden tre gånger, lägre för varje gång, och älgen hukar (bytt 26/12: runt hornen kräver att planet vänds och älgen snurrar) |
+| Lejonet | Ett litet rytande utanför bild. Det är älgen som leker med ett gosedjur |
+| Lastbilen | **BRUM!** Den låter jättestor. In rullar en pytteliten (bytt 26/12: strumporna är B:s) |
 
-**Slutet:** älgen flyger över molnen och vinkar ner.
-**Väskan:** mörkblå. **Finns:** lykta, lastbil, flygplan. **Nya:** flygarglasögon på älgen, limpa, gosedjurslejon, luftballong med korg (den rosa i `rekvisita/` saknar bild och korg). Rytandet ska låta som en lek, inte skrämma.
+**Slutet:** löken i korgen får ögonen att rinna igen, och älgen flyger över molnen och vinkar ner.
+**Väskan:** mörkblå. **Finns:** lykta, lastbil, flygplan. **Nya (4):** röd flygarmössa på älgen (S har redan glasögon), lök, gosedjurslejon, luftballong med låg, bred korg. Rytandet ska låta som en lek, inte skrämma. **Manus klart 26/12:** [`abc-vaska-l/`](abc-vaska-l/manus.md).
 
 ### V – Älgen ska plocka äpplen
 
@@ -138,46 +154,108 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 
 | Sak | Skämtet |
 |---|---|
-| Vantarna | Sitter på hornen, en på varje, och ser ut att vinka |
-| Västen | För liten. Älgen andas in, *poff*, och en knapp flyger i väg |
-| Korgen (fel) | Älgen satte sig i den och sitter fast. Korgen följer med när älgen reser sig, *plopp* |
-| Våfflan | *Pling!* Den skjuter upp som ur en brödrost, och älgen fångar den |
-| Vindruvorna | Älgen kastar upp en druva och fångar den med munnen på tredje försöket |
+| Vantarna | Flyger upp till V-märket och blir dess händer. V:et klappar (bytt 26/12: på hornen, vinkande, är T:s tröja) |
+| Västen | En gul reflexväst, för liten. Älgen håller andan, *plopp*, och knappen flyger i väg |
+| Korgen (fel) | *Knarr, tass.* Älgen har klivit i den med ena klöven och skakar loss den (bytt 26/12: på rumpan syns den inte framifrån) |
+| Våfflan | Älgen speglar sig i den och rättar till mössans boll |
+| Vindruvorna | Hänger för högt och guppar undan när älgen hoppar. Älgen står stilla, de sjunker, *knips* (bytt 26/12: hela druvor kastade i munnen är en kvävningsrisk) |
 
-**Slutet:** äpplena hoppar upp i vagnen ett i taget, och älgen drar den hem.
-**Väskan:** orange (K tog gult 25/12). **Finns:** vantar, vindruvor, korg. **Nya:** mössa på älgen, väst (den som finns är en flytväst), våffla, vagn.
+**Överraskningen:** en vante sticker upp ur den stängda väskan och pekar: *väskan* börjar också på V.
+**Slutet:** äpplena hoppar upp i vagnen ett i taget, V:et fångar det sista med vantarna, och älgen drar vagnen hem.
+**Väskan:** orange (K tog gult 25/12). **Finns:** vantar, vindruvor, korg och bokstavsvagnen. **Nya (3):** mössa på älgen, reflexväst, våffla. **Manus klart 26/12:** [`abc-vaska-v/`](abc-vaska-v/manus.md).
 
 ### G – Älgen ska till parken
 
-**Luckan:** hängmattan stannar hemma. *"Vad ska älgen gunga i?"* Kritan ritar en gunga.
+**Luckan:** hängmattan stannar hemma, och parken är tom. *"Men vad ska älgen göra här?"* Kritan ritar en gunga (bytt 26/12: *gunga i* sade svaret innan barnet fick gissa).
 
 | Sak | Skämtet |
 |---|---|
-| Gurkan | Älgen tittar i den som i en kikare |
-| Garnet | Nystanet rullar in, runt älgens ben och ut igen |
-| Hängmattan (fel) | Älgen försöker lägga sig, snurrar runt och blir en rulle |
+| Gurkan | En telefon. Älgen mumlar i den, och G:et svarar (bytt 26/12: en kikare täcker ansiktet) |
+| Gaffeln | *Krats, krats.* Älgen kliar sig på ryggen (bytt 26/12: ett ljudskämt till blir för många) |
+| Hängmattan (fel) | Knuten i väskans handtag. Väskan rullar, och älgen sjunker sakta ner på golvet (bytt 26/12: älgen snurrar aldrig) |
+| Grävskopan | Lyfter av älgens keps (bytt 26/12 från garnet: svårt ord, en boll som siluett, och grävskopan finns i rörliga delar) |
 | Glasögonen | Jättestora ögon. Älgen lutar sig fram och tittar rakt in i kameran |
-| Gaffeln | *Pling.* Älgen spelar en liten melodi på väskans kant |
 
-**Slutet:** älgen gungar, med klövarna synliga hela tiden.
-**Väskan:** chokladbrun. **Finns:** gungan. **Nya:** keps på älgen och de fem övriga sakerna.
+**Slutet:** älgen gungar mot oss med glasögonen på och klövarna synliga hela tiden, och G:et gungar med.
+**Väskan:** chokladbrun, tydligt mörkare än älgen. **Finns:** gungan, grävskopan. **Nya (5):** keps på älgen, gurka, gaffel, glasögon, hängmatta. I manus och `rost.txt` skrivs bokstaven *Ghé*, annars säger rösten *je*. **Manus klart 26/12:** [`abc-vaska-g/`](abc-vaska-g/manus.md).
+
+### D – Älgen ska ut i blåsten (ny 26/12)
+
+**Luckan:** vindsnurran stannar hemma. Framme på kullen blåser det: träden lutar och molnen går fort. *"Vad ska älgen leka med i blåsten? Vindsnurran är ju hemma."* Kritan ritar en drake (en pappersdrake med svans).
+
+| Sak | Skämtet |
+|---|---|
+| Duken | Älgen springer in med duken fladdrande efter sig som en mantel. Älgen stannar, men duken far vidare och lägger sig över D:et, tittut |
+| Dynan | Är ratten i älgens bil. *Brum … pip!* Älgen sätter sig på den först på kullen (bytt 26/12, charmpasset) |
+| Vindsnurran (fel) | Älgen blåser på den. Snurran surrar, och älgens öron fladdrar bakåt |
+| Dominot | *Klick, klick, klick* utanför bild. En rad brickor faller in i bilden, en efter en, och den sista välter mot väskan. Älgen kommer efter med en bricka i handen |
+| Diademet | Två hjärtan på fjädrar. Älgen stannar, men hjärtana guppar vidare (bytt 26/12: skrida in fint och hälsa på bokstaven är P:s potta) |
+
+**Ordningen i filmen (26/12):** duk, domino, vindsnurra, diadem, dyna. Dominots siluett är svagast, så den får inte gissas.
+**Slutet:** draken flyger högt, duken ligger på gräset, och älgen sitter på dynan (*pip!*) med klövarna synliga och håller i snöret. En pust lyfter älgen en liten bit. I manus och `rost.txt` skrivs bokstaven *Dé*, annars säger rösten *dom*. **Manus klart 26/12:** [`abc-vaska-d/`](abc-vaska-d/manus.md), sex nya bilder.
+**Väskan:** cerise. **Finns:** röda draken med kontur (`rekvisita/drake-rod`, `cut/drake-abc.png`; den används i K:s engelska recept 3-film, inte i D:s). **Nya:** lång randig halsduk på älgen, duk, dyna, vindsnurra, en rad dominobrickor, diadem.
+**Mot reglerna:** D:s recept 3-film har dinon, dörren och dockan, och ingen av dem är med. *Druvor* och *dricka* är struket (vindruvorna ligger i V). Inget skämt finns i en annan bokstav. Vindsnurran har inte varit fel förut. Alla ord har hårt d.
+
+### F – Älgen ska till sjön (ny 26/12)
+
+**Luckan:** båten stannar hemma. Framme ligger sjön blank. *"Hur ska älgen komma ut på vattnet? Båten är ju hemma."* Kritan ritar en flotte.
+
+| Sak | Skämtet |
+|---|---|
+| Fiskespöet | Det rycker i linan utanför bild. Älgen vevar och vevar, och upp kommer en gummistövel som det rinner vatten ur |
+| Flytvästen | Så pösig att älgen studsar mot väskan, *boing* (bytt 26/12: att studsa på magen kräver att älgen vrids runt) |
+| Båten (fel) | Älgen sitter i den lilla båten och tar sig fram över golvet med små skutt på rumpan. Det går mycket sakta |
+| Ficklampan | En ljus, rund fläck på väggen. Älgen går mot den, och fläcken går också: det är älgen som håller i lampan |
+| Flaskan | Är kaptenens kikare, och det ligger ett brev till F:et i den (bytt 26/12: tom flaska och *hick* är S:s smörgås en gång till) |
+
+**Slutet:** stöveln hakar i linan och följer med. Älgen sitter på flotten i flytvästen och fiskar, med klövarna synliga. Det nappar: den andra stöveln i paret.
+**Väskan:** skogsgrön. **Finns:** gula stövlar. **Nya (7):** sjömansmössa på älgen, fiskespö (med en rund flottör, ingen krok), flytväst (den som finns är i den gamla stilen), ficklampa, flaska, liten båt, flotte. **Manus klart 26/12:** [`abc-vaska-f/`](abc-vaska-f/manus.md).
+**Mot reglerna:** F:s recept 3-film har fjärilen, fågeln och flaggan, och ingen av dem är med. Filten är inte med, den är felet i B. Båten har inte varit fel förut. Alla ord har vanligt f.
 
 ## Bokstäver som väntar
 
-- **H:** hopprep, hallon, halsduk, hammare. Det finns gott om ord, men ingen lucka som kritan kan lösa än.
+Genomgånget igen 26/12. De här får ingen film förrän någon hittar fyra packbara saker som små barn kan, ett fel som hör till utflykten och en lucka som kritan kan lösa.
+
+- **H:** hopprep, hallon, halsduk, hammare, handduk, hink. Det finns gott om ord, men ingen lucka som kritan kan lösa än.
 - **Ä:** älgen börjar själv på Ä, så filmen kräver en egen idé.
+- **A:** apelsinen och ananasen är upptagna av recept 3. Kvar är anka, armband, avokado och armpuffar, som inte hör ihop med någon utflykt.
+- **J:** jul (julklapp, julkula, jojo, kritan ritar en julgran) fungerar, men hör hemma i december 2027.
+- **N:** napp, nattlampa, näsduk. Nallen vore den självklara femte saken, men den är med i N:s recept 3-film.
+- **C, E, I, O, U, Ö:** för få saker som går att packa och som små barn kan.
 - **Q, W, X, Y, Z, Å:** för få saker som går att packa.
 
 Lova alltså inte hela alfabetet i titlarna.
 
-## Nästa steg
+## Bygget i subsessioner (26/12)
 
-1. Sanna granskar B. Ändringar där gäller alla bokstäver, så inget nytt byggs före det.
-2. Sanna väljer vilka förslag som får gå vidare och ändrar ord och skämt.
-3. Manus för den första omgången, i samma form som [`packa-k/manus.md`](packa-k/manus.md).
-4. Bilder i Flow, scen, förhandsvisning och röst enligt stegen i receptet.
+**En delad motor.** Tolv filmer som var sin kopia av B:s 866 rader skulle betyda att varje ändring Sanna ber om görs tolv gånger. Sessionen som bygger K lyfter därför ut det som är lika i alla filmer (öppningen, slingans steg, väskan uppifrån, bokstavskortet, hörnmärket, tapeten, vägen dit, framme, helbilden, textremsan) till ett delat bibliotek, och varje bokstav blir en egen liten mapp med sina saker, slag, färger och skämt. `packa-b/` rörs inte: den är facit, och motorn ska ge samma B. Var motorn ligger och hur en ny bokstav läggs till skriver K-sessionen i `format/abc-recept-4-packa-vaskan.md` under *Bygget*.
+
+**En session per bokstav**, på Opus, i samma checkout. Varje session rör bara sin egen bokstavs mapp och sina egna nya mappar i `assets/` och `rekvisita/`. I delade filer (`rekvisita/README.md`, den här planen) läggs bara egna rader till. Ingen committar. Ingen rör `produktion/youtube/inspelning-2026-12-28/alla.py`: sessionen skriver `rost.txt` och antalet tecken, och huvudsessionen lägger in tagningarna samlat när Sanna sagt ja till tecknen.
+
+**Varje bokstav görs i två steg:**
+
+1. *Förarbete* (behöver inte motorn): manuset i samma form som [`packa-k/manus.md`](packa-k/manus.md), kontrollerat mot reglerna; bilderna i Flow (0 krediter), valda av sessionen, urklippta med rätt kant, `tonkant` på ljusa saker; plagget på älgen med provbild; siluetter och konturer; väskan i bokstavens färg; ljuden till letandet och skämten; `rost.txt` med v4-taggar.
+2. *Scenen* (när motorn finns): bokstavens mapp på motorn, förhandsvisning utan röst med replikerna som textremsa (`--snabb`, genom `verktyg/rendera-plats.sh`), `qa-film.sh`, täta bilder runt kast och landningar, en oberoende granskning av hela filmen, och sedan feedbacksidan under *Att granska* som `ABC-<b>4`.
+
+**Ramar för natten 26/12 (managersessionen):** högst **två byggande sessioner** åt gången (cargo och rendering), eftersom sju andra sessioner delar datorn och dess två renderplatser. En rendering per session genom `rendera-plats.sh`, och stopp under 15 GB ledigt. Därför gör S, P och T bara förarbetet (steg 1) och avslutar sin tur; huvudsessionen släpper fram scenbyggena ett i taget bredvid K. Ingen röst före 28/12 och inget nytt i inspelningskön som godkänt. Nya manus går till Sanna som text att läsa (`att-lasa.md` per bokstav, och `abc-vaska-m-r-l-v-g-d-f-att-lasa.md`). `packa-b` står på QA-sessionens lista: ändras B eller något delat som B beror på, säg till den. `packa-b` och `packa-k` döps inte om. Commit, push, YouTube, krediter och raderingar väntar på Sannas eget ord.
+
+**Vågorna.** Förarbete (manus, bilder, urklipp, ljud) får gå i fyra till fem sessioner åt gången. Scenbyggen: två åt gången, nästa startar när en blir klar.
+
+| Våg | Sessioner | Läge 26/12 |
+|---|---|---|
+| 1 | motorn och K · S · P · T · manus och bildlistor för M, R, L, V, G, D och F | startade 26/12 |
+| 2 | M · R · L (bilder och scen) | väntar på våg 1 |
+| 3 | V · G · D · F (bilder och scen) | väntar på våg 2 |
+| K | motorn och scenen | 26/12: motorn klar med charmkrokarna, B lika med facit (18 av 18), se [`abc-vaska/MOTORN-KLAR.md`](abc-vaska/MOTORN-KLAR.md). K:s förhandsvisning uppladdad som `ABC-k4` under *Att granska* (4:47, textremsa, ingen röst), oberoende granskad och rättad. `rost.txt` klar (61 repliker, 1 667 tecken), väntar på Sannas ja. Se [`abc-vaska/LAGE.md`](abc-vaska/LAGE.md) |
+| S | att granska | 26/12: förhandsvisningen ligger som `ABC-s4` (5:02, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 1 833 tecken, tidigast 28/12). Se [`abc-vaska-s/LAGE.md`](abc-vaska-s/LAGE.md) |
+| P | manus, bilder och scenen | 26/12 kl. 04.10: förhandsvisningen uppladdad som `ABC-p4` under *Att granska* (4:37, textremsa, ingen röst), oberoende granskad och rättad. `rost.txt` klar (60 repliker, 1 714 tecken), väntar på Sannas ja. Se [`abc-vaska-p/LAGE.md`](abc-vaska-p/LAGE.md) |
+| T | att granska | 26/12: förhandsvisningen ligger som `ABC-t4` (4:40, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 64 repliker, 1 726 tecken, tidigast 28/12). Se [`abc-vaska-t/LAGE.md`](abc-vaska-t/LAGE.md) |
+
+**Efter förhandsvisningarna:** Malins tagningar (ca 1 500–1 800 tecken per film, alltså runt 20 000 tecken för elva filmer) spelas in först när Sanna sagt ja till tecknen. Därefter mäts tiderna om, textremsan tas bort, och filmen får titelbild, prenumerera-kort, outro, miniatyr och YouTube-text.
 
 ## Överlämning (25/12, pausat: Sanna byter Claude-konto)
+
+*Historik. Läget 26/12 står överst.*
 
 **Klart:** förslagen för S, P, T, M, R, L, V och G ovan (sakerna, den som stannar hemma, vad kritan ritar, plagg, skämt, färg).
 
@@ -192,3 +270,33 @@ Lova alltså inte hela alfabetet i titlarna.
 - Mapparna `packa-b` och `packa-k`, receptets filnamn och kortets id `ABC-b4` är orörda. Ska `packa-b` döpas om måste raden i `produktion/youtube/inspelning-2026-12-28/alla.py` (inspelningskön 28/12) och länkarna ändras samtidigt, och ingen annan session får arbeta i mapparna då.
 
 **Inget av detta är committat.**
+
+## Manusen för M, R, L, V, G, D och F (26/12)
+
+Varje mapp har `manus.md`, `bilder.md` och `rost.txt`. Inget är beställt, byggt eller inspelat. Repliker är de som spelas in, och tecknen är räknade som i B (med taggar och tomma rader).
+
+| Bokstav | Repliker | Tecken | Nya bilder | Viktigaste ändringen |
+|---|---|---|---|---|
+| [M](abc-vaska-m/manus.md) | 61 | 1 713 | 5 | Mackan byggs av det som kommer flygande, och slutet är en mjölkmustasch |
+| [R](abc-vaska-r/manus.md) | 61 | 1 730 | 3 | Roboten bär älgen, och silverraketen återanvänds |
+| [L](abc-vaska-l/manus.md) | 62 | 1 769 | 4 | Limpan är bytt mot en lök |
+| [V](abc-vaska-v/manus.md) | 62 | 1 755 | 3 | Älgen lurar ner vindruvorna i stället för att kasta dem i munnen |
+| [G](abc-vaska-g/manus.md) | 61 | 1 774 | 5 | Garnet är bytt mot grävskopan |
+| [D](abc-vaska-d/manus.md) | 61 | 1 696 | 6 | Diademet har guppande hjärtan, och dominot är sak 2 |
+| [F](abc-vaska-f/manus.md) | 62 | 1 797 | 7 | Flaskan har ett brev till F:et |
+| **Summa** | **430** | **12 234** | **33** | |
+
+**Charmen (*Humor och charm*, 26/12).** Det tokiga, tråden och bokstavens skämt per film, så att upprepningar syns. Upptaget av de andra: K kartan åt fel håll, P pottan som hatt, S sandalerna på händerna, T tutan bakfram.
+
+| Bokstav | Det tokiga | Tråden (hittas, stängd väska, framme) | Bokstavens skämt |
+|---|---|---|---|
+| M | moroten är en tandborste | melonen: allt hoppar, väskan går inte att dra, allt hoppar igen | osten landar på M:et, som tittar ut genom hålet |
+| R | roboten är en häst | roboten: bär älgen, svarar *bip*, dansar på månen | R:et stelnar till när musiken stannar |
+| L | löken är ett äpple | lyktan: går aldrig att blåsa ut | L:et hjälper till att blåsa |
+| V | våfflan är en spegel | vantarna: blir händer, pekar på väskan, fångar äpplet | V:et klappar med vantarna |
+| G | gurkan är en telefon | grävskopan: lyfter kepsen, stänger väskan, tar kepsen | G:et svarar i telefonen |
+| D | dynan är en ratt | duken: mantel, hörnet som krånglar, golv på kullen | duken lägger sig över D:et, tittut |
+| F | flaskan är en kikare | stöveln: nappar, hakar i linan, får sin kompis | F:et får ett brev |
+
+**Siluetterna:** de svaga (gurka, gaffel, duk, domino, reflexväst) ligger som sak 1 eller 2, där barnet ser saken direkt. Limpan är borta. Diademet är det som är mest osäkert av dem som ska gissas.
+**Färgerna** stämmer med tabellen ovan. Lägg inte R, P och D intill varandra i en mix (alla har rosa vägg), och inte heller M, F och B (grönt och teal).

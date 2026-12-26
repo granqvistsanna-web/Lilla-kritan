@@ -1,5 +1,7 @@
 # ABC väska S, P och T – att läsa
 
+> **Inaktuell sedan 26/12.** Manusen har ändrats efter det här utkastet. Läs i stället [S](abc-vaska-s/att-lasa.md), [P](abc-vaska-p/att-lasa.md) och [T](abc-vaska-t/att-lasa.md).
+
 Tre utkast, 2026-12-25. **Inget är godkänt, beställt eller inspelat.** Malin säger bokstävernas namn, därför står det *Ess*, *Pe*, *Te*, *Ve* och *Kå*. Bokstaven själv säger bara sitt ljud eller sin ton.
 
 | | Repliker att spela in | Tecken | Längd (uppskattad) | Nya bilder |

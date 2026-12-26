@@ -1,0 +1,66 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-till-parken  [happy] Älgen ska till parken!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ghe  [happy] Bokstaven Ghé!
+06-bara-saker-pa-ghe-far-folja  [warm] Bara saker på Ghé får följa med.
+07-vem-pratar-algen-med  [curious] Vem pratar älgen med?
+08-ghe-svarar  [laughs] Ghé svarar!
+09-det-ar-ju-en-gurka  [happy] Det är ju en gurka!
+10-borjar-gurka-pa-ghe  [curious] Börjar gurka på Ghé?
+11-ja-gurka-borjar-pa-ghe  [happy] Ja! Gurka börjar på Ghé.
+12-gurkan-ligger-i-vaskan  [warm] Gurkan ligger i väskan.
+
+13-vad-ar-det-som-krafsar  [curious] Vad är det som krafsar?
+14-kliar-det-pa-ryggen  [curious] Kliar det på ryggen?
+15-en-gaffel  [happy] En gaffel!
+16-borjar-gaffel-pa-ghe  [curious] Börjar gaffel på Ghé?
+17-ja-gaffel-borjar-ocksa-pa  [happy] Ja! Gaffel börjar också på Ghé.
+18-gaffeln-ligger-i-vaskan  [warm] Gaffeln ligger i väskan.
+
+19-vad-ar-det-som-slapar  [curious] Vad är det som släpar?
+20-en-hangmatta  [happy] En hängmatta!
+21-ar-hangmattan-skon  [curious] Är hängmattan skön?
+22-hoppsan-anda-ner-pa-golvet  [surprised] Hoppsan! Ända ner på golvet!
+23-borjar-hangmatta-pa-ghe  [curious] Börjar hängmatta på Ghé?
+24-nej-hangmatta-borjar-pa-ha  [thoughtful] Nej. Hängmatta börjar på Hå.
+25-hangmattan-far-stanna-hemma  [warm] Hängmattan får stanna hemma.
+
+26-vad-fattas-har  [curious] Vad fattas här?
+27-vad-ar-det-som-brummar  [curious] Vad är det som brummar?
+28-en-gravskopa  [happy] En grävskopa!
+29-oj-gravskopan-tog-kepsen  [surprised] Oj! Grävskopan tog kepsen!
+30-gravskopa-borjar-pa-ghe  [warm] Grävskopa börjar på Ghé.
+31-gravskopan-ligger-i-vaskan  [warm] Grävskopan ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-vad-var-det-som-dunsade  [curious] Vad var det som dunsade?
+34-titta-vilka-stora-ogon  [happy] Titta, vilka stora ögon!
+35-glasogon  [happy] Glasögon!
+36-glasogon-borjar-pa-ghe  [warm] Glasögon börjar på Ghé.
+37-glasogonen-ligger-i-vaskan  [warm] Glasögonen ligger i väskan.
+
+38-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+39-gurka  [happy] Gurka.
+40-gaffel  [happy] Gaffel.
+41-gravskopa  [happy] Grävskopa.
+42-glasogon  [happy] Glasögon.
+43-gunga  [happy] Gunga.
+44-alla-borjar-pa-ghe  [happy] Alla börjar på Ghé!
+45-gravskopan-stanger-vaskan  [happy] Grävskopan stänger väskan!
+46-nu-gar-algen-till-parken  [happy] Nu går älgen till parken.
+
+47-framme  [happy] Framme!
+48-men-vad-ska-algen-gora-har  [curious] Men vad ska älgen göra här?
+49-hangmattan-ar-ju-hemma  [warm] Hängmattan är ju hemma.
+50-kritan-ritar-nagot-pa-ghe  [warm] Kritan ritar något på Ghé.
+51-hmm  [thoughtful] Hmm.
+52-vad-blir-det  [curious] Vad blir det?
+53-en-gunga  [happy] En gunga!
+54-gunga-borjar-pa-ghe  [warm] Gunga börjar på Ghé.
+55-tack-kritan  [happy] Tack, kritan!
+56-och-glasogon  [happy] Och glasögon!
+57-nu-gungar-algen  [happy] Nu gungar älgen!
+58-och-ghe-gungar-med  [happy] Och Ghé gungar med!
+59-bokstaven-ghe  [warm] Bokstaven Ghé.
+60-hej-da-algen  [warm] Hej då, älgen!
+61-hej-da-ghe  [happy] Hej då, Ghé!

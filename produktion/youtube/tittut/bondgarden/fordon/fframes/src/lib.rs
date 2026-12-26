@@ -1,6 +1,6 @@
 //! 121 Tittut med fordonen i sandlådan, i fframes (2026-12-18). Sandlådan byggs i three.js (../sandladan/sandladan.js) och exporteras
 //! till data/ med produktion/fframes-bok/exportera-scen.mjs. Utseendet sedan 2026-12-25 (Sanna valde prov C: "place the items closer and
-//! sand pile a bit closer to viewer for some dimension", "no edges left and right", "white bg"): enfärgad ljus bakgrund (färgen står i sandladan.js VIT), sakerna tätt i en triangel
+//! sand pile a bit closer to viewer for some dimension", "no edges left and right", "white bg"): enfärgad ljus bakgrund (färgerna står i sandladan.js F), sakerna tätt i en triangel
 //! i djupled (tornet bak till vänster, högen främst, hinken bak till höger), kameran uppifrån och solen snett bakifrån.
 //! Leken (Sanna 2026-12-18: "show one fordon and then it will hide. but we wont see where it drives so its more suprising"):
 //! ett fordon i taget kör in och tutar, kör ut ur bild ("Borta!"), sedan står alla tre gömställena i bild och barnet letar:

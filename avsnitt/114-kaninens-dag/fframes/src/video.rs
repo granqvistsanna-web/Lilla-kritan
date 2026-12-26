@@ -5,7 +5,7 @@
 use crate::{film::{self, Nu, Vy}, rorelser::{self as r, *}};
 use fframes::{AudioMap, AudioTimestamp::Second, AudioTrack, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
 use kritan::{kanel, klistermarke::skiva_bild, kritan_ritar::{Kritan, Ruta, Tider, kontur}, ljud::{self, Ljud}, rigg::{kl, mix, mjuk}, v2};
-use ord112::rorelser::{BS, FS, GREPP, HF, HX, LAPP, PALL, PIP, SLAG, bad_skum, borst_skum, borste, vid_hf};
+use crate::r112::{BS, FS, GREPP, HF, HX, LAPP, PALL, PIP, SLAG, bad_skum, borst_skum, borste, vid_hf};
 use std::f64::consts::PI;
 
 include_media_dir!(pub struct Bilder, "media");
@@ -230,12 +230,12 @@ pub fn kam(v: Klipp, s: f64) -> [f64; 3] {
     match v {
         Klipp::Klocka(_) => [960., 540., 1.],
         Klipp::Vaknar | Klipp::Somnar => [0., 440., 1.],
-        Klipp::Bygger => if s < BYGG[0] { [-110., 545., 1.15] } else if s < BYGG[1] { [262., 640., 1.9] } else { [110., 520., 1.1] },
+        Klipp::Bygger => if s < BYGG[0] { [-110., 545., 1.15] } else if s < BYGG[1] { [118., 640., 1.9] } else { [110., 520., 1.1] },
         Klipp::Ater => match AT.iter().filter(|t| s >= **t).count() { 0 => [-20., 462., 1.1], 1 => [150., 490., 1.42], 2 => [0., 475., 2.2], _ => [60., 510., 1.35] },
         Klipp::Dricker => [60., 560., 1.3],
         // badet har två bilder: hela hoppet, och halvnära när kaninen plaskar, med hela badkaret i bild
         Klipp::Badar => BAD_VY,
-        Klipp::Plaskar => if s < ord112::rorelser::NARA[1] { [TX, 520., 1.35] } else { BAD_VY },
+        Klipp::Plaskar => if s < crate::r112::NARA[1] { [TX, 520., 1.35] } else { BAD_VY },
         Klipp::Borstar => [HX, 560., 1.3],
     }
 }

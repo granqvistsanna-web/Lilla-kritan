@@ -1,0 +1,40 @@
+//! Måtten på Madagaskars bilder (123), skrivna av ../klipp-mada.py: ändra inte för hand.
+/// fil, bredd/höjd
+pub type Bild = (&'static str, f64);
+pub const GRAS1: Bild = ("mada-gras-1.png", 1.1550);
+pub const GRAS2: Bild = ("mada-gras-2.png", 1.8600);
+pub const VASS: Bild = ("mada-vass.png", 1.0016);
+pub const TUVA: Bild = ("mada-tuva.png", 1.9615);
+pub const STEN: Bild = ("mada-sten.png", 1.8000);
+pub const BUSKE: Bild = ("mada-buske.png", 2.5304);
+pub const BUSKE_LITEN: Bild = ("mada-buske-liten.png", 2.5273);
+pub const BAOBAB1: Bild = ("mada-baobab-1.png", 0.7548);
+pub const BAOBAB1_LITEN: Bild = ("mada-baobab-1-liten.png", 0.7548);
+pub const BAOBAB2: Bild = ("mada-baobab-2.png", 1.4152);
+pub const BAOBAB2_LITEN: Bild = ("mada-baobab-2-liten.png", 1.4152);
+pub const LAGUN: Bild = ("mada-lagun.png", 8.4368);
+pub const FJARRAN1: Bild = ("mada-fjarran-1.png", 1.9212);
+pub const FJARRAN2: Bild = ("mada-fjarran-2.png", 1.8719);
+pub const GREN: Bild = ("mada-gren.png", 2.0530);
+pub const GREN_FRAM: Bild = ("mada-gren-fram.png", 2.0509);
+pub const GREN_LITEN: Bild = ("mada-gren-liten.png", 2.0522);
+pub const GREN_FRAM_LITEN: Bild = ("mada-gren-fram-liten.png", 2.0477);
+pub const GREN_FIKA_LITEN: Bild = ("mada-gren-fika-liten.png", 2.4235);
+pub const STEN_WH: [f64; 2] = [660., 367.];
+pub const TRAD_WH: [f64; 2] = [934., 661.];
+pub const GREN_WH: [f64; 2] = [1200., 495.];
+pub const SOVER_WH: [f64; 2] = [862., 420.];
+pub const GREN_MATT: [f64; 3] = [0.395, 0.8, 0.867];
+pub const GREN_SITTER: f64 = 0.32;
+pub const HORISONT: f64 = 630.;
+pub const GREN_LIGG: [f64; 2] = [0.5, 0.7];
+pub const SOVER_MAGE: f64 = 0.93;
+/// stammens högra kant på baobab-1 och baobab-2, jämnt från 30 % till 97 % av höjden
+pub const STAM_KANTER: [[f64; 24]; 2] = [[0.0871, 0.0903, 0.0935, 0.0960, 0.0984, 0.1016, 0.1040, 0.1065, 0.1089, 0.1113, 0.1129, 0.1145, 0.1153, 0.1169, 0.1185, 0.1202, 0.1210, 0.1226, 0.1234, 0.1250, 0.1266, 0.1274, 0.1282, 0.1290], [0.0000, 0.0000, 0.1000, 0.2136, 0.1909, 0.1894, 0.2045, 0.2258, 0.2424, 0.2576, 0.2697, 0.2803, 0.2894, 0.2955, 0.3000, 0.3015, 0.3015, 0.3015, 0.2985, 0.2939, 0.2864, 0.2758, 0.2636, 0.2303]];
+pub const KAMELEONT_FOT: [f64; 2] = [561.2, 758.0];
+pub const LEMUR_FOT: [f64; 2] = [543.2, 922.4];
+pub const LEMUR_HOFT: [f64; 2] = [737.8, 672.5];
+pub const LEMUR_SVANS: [f64; 2] = [869.8, 306.1];
+pub const FLAMINGO_FOT: [f64; 2] = [501.9, 873.0];
+pub const FLAMINGO_HOFT: [f64; 2] = [580.1, 596.1];
+pub const GECKO_FOT: [f64; 2] = [546.8, 699.2];

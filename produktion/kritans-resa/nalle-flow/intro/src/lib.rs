@@ -1,4 +1,4 @@
-//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen|bondgarden|djungeln|floden|sydpolen).
+//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen|bondgarden|djungeln|floden|sydpolen|hagen|madagaskar).
 //! Lilla planeten (Sanna 21/12: "Only C"): ett klot med Flow-kartan rullar under träbussen (Sculta, produktion/sculta/resa-buss),
 //! kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme
 //! och kameran går in mot ikonen. De sista 0,9 s täcks av kritövergången (verktyg/kritovergang/skarv.sh) in i avsnittet.
@@ -30,7 +30,11 @@ pub const DJUNGELN: Plats = Plats { namn: "Djungeln", ikon: include_bytes!("../m
 pub const FLODEN: Plats = Plats { namn: "Floden", ikon: include_bytes!("../media/vass.png"), ikon_hb: 760. / 457., karta: [0.538, 0.745], skugga: None };
 /// Sydpolen (119): isgrottan på en vit iskant, rakt söderut över Afrika. Egen kopia av kartan (avsnitt/119-bussen-till-sydpolen/intro/bygg.py)
 pub const SYDPOLEN: Plats = Plats { namn: "Sydpolen", ikon: include_bytes!("../media/isgrotta.png"), ikon_hb: 791. / 1280., karta: [0.56, 0.905], skugga: Some(include_bytes!("../media/isgrotta-skugga.png")) };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, _ => SAVANNEN } }
+/// hagen (122): äpplet i östra Asien, så att bussen kör över ett helt land
+pub const HAGEN: Plats = Plats { namn: "Hagen", ikon: include_bytes!("../media/apple.png"), ikon_hb: 640. / 554., karta: [0.78, 0.40], skugga: None };
+/// Madagaskar (123): det tjocka baobabträdet på ön. Kartan saknade ön, så den är inlagd i en egen kopia (avsnitt/123-bussen-till-madagaskar/intro/bygg.py)
+pub const MADAGASKAR: Plats = Plats { namn: "Madagaskar", ikon: include_bytes!("../media/baobab.png"), ikon_hb: 458. / 640., karta: [0.628, 0.70], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -145,7 +149,7 @@ impl Intro {
         let (a, b) = (punkt(HEMMA), punkt(plats.karta));
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
-        let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");
+        let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");
         sc.add_to(klot, Node::mesh(klotet(), Material::standard(Rgb::WHITE).map(karta).roughness(1.).metalness(0.)).shadows(false, true));
         // den streckade kritvägen: ljusa streck som kritan ritar; biten under bussen finns från början
         let vitt = Material::standard(Rgb::hex(0xFFFBF0)).roughness(1.).metalness(0.);

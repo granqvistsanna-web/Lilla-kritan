@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -226 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -354 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1335 (ska vara < 0)
+rendering 1005 frames
+frames 101/1005 (10%) 1.4s
+frames 201/1005 (20%) 1.9s
+frames 302/1005 (30%) 2.7s
+frames 402/1005 (40%) 3.5s
+frames 503/1005 (50%) 4.4s
+frames 603/1005 (60%) 5.0s
+frames 704/1005 (70%) 5.7s
+frames 804/1005 (80%) 6.5s
+frames 905/1005 (90%) 7.5s
+frames 1005/1005 (100%) 8.4s
+wrote film/hage-hunden-snabb.mp4 in 9.0s
+film/hage-hunden-snabb.mp4 frames 0..1005 (0.00s..33.50s) 960x540 in 9.0s

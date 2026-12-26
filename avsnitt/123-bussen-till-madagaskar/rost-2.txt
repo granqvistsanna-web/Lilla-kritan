@@ -1,0 +1,13 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-lemur  [happy] En lemur!
+07-lang-randig-svans  [warm] Den har en lång, randig svans.
+08-lemuren-solar  [warm] Lemuren solar magen.
+09-nallen-solar  [laughs] Nallen solar också magen!
+10-hej-da-lemuren  [happy] Hej då, lemuren!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-ett-langt-ben-vem-ar-det  [curious] Hm … ett långt ben! Vem är det där?
+13-en-flamingo  [happy] En flamingo!
+14-ater-upp-och-ner  [playful] Flamingon äter upp och ner!
+15-nallen-huvudet-pa-sned  [laughs] Nallen lägger huvudet på sned!
+16-hej-da-flamingon  [happy] Hej då, flamingon!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

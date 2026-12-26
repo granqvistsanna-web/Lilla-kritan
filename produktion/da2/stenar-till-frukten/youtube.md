@@ -2,6 +2,8 @@
 
 **Schemalagd på YouTube 8 jan 2027 kl. 12:00:** https://youtu.be/5jTH6IC5STE (uppladdad 2026-12-24).
 
+**Beskrivningen är rättad här 2026-12-26 och YouTube har kvar den gamla:** dinorna heter nu *rosa dinon* och *lilla dinon* som i avsnitt 2–6 (förut *den rosa dinon*, *dinon* och *den lilla gula dinon* i första och andra stycket och i kapitlet 0:30). Klistra in den nya texten i YouTube Studio när Sanna sagt ja.
+
 **Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:49, med prenumerera-kortet)
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
@@ -15,14 +17,14 @@ Dinon vill ha frukt 🦕🍒 | Dinoland 1 | Tecknat för barn på svenska | Lill
 
 ## Beskrivning
 ```
-Den rosa dinon vill ha de röda frukterna, men de sitter jättehögt upp i trädet! Dinon hoppar och puttar på stammen, men ingen frukt ramlar ner. Då ritar kritan en sten. Och en till. Och en jättestor!
+Rosa dinon vill ha de röda frukterna, men de sitter jättehögt upp i trädet! Hon hoppar och puttar på stammen, men ingen frukt ramlar ner. Då ritar kritan en sten. Och en till. Och en jättestor!
 
-Räkna stenarna tillsammans: en, två, tre! Når dinon frukten nu? Och vad händer när den lilla gula dinon också vill smaka?
+Räkna stenarna tillsammans: en, två, tre! Når rosa dinon frukten nu? Och vad händer när lilla dinon också vill smaka?
 
 En liten berättelse för små barn om att försöka igen, hjälpas åt och dela med sig.
 
 0:00 Titta, röda frukter!
-0:30 Dinon hoppar och puttar på trädet
+0:30 Rosa dinon hoppar och puttar på trädet
 0:42 Oj, en trollslända!
 1:00 Kritan ritar en sten
 1:22 En större sten, och en jättestor

@@ -1,0 +1,23 @@
+# Läget: motorn och K
+
+Uppdateras efter varje delsteg. Senast 2026-12-26 ca kl. 02.30.
+
+## Klart
+- Motorn (`motor/`), B på motorn (`b/`) lika med facit (`jamfor.py`: 18 av 18 lika), `MOTORN-KLAR.md`, receptets *Bygget*.
+- K: `k/bilder.py` och `k/media/` (karta med mörkare linje, siluetter, kojans kontur), `k/src/film.rs` med alla slag, skämt och ljud. `../packa-k/rost.txt` (61 repliker) och `../packa-k/inspelning.md` (1 667 tecken, sex tagningar). Inget inspelat.
+
+- K: den oberoende granskningen gjord, fynden rättade, QA-raderna tomma, B fortfarande lika (18 av 18). Uppladdad som `ABC-k4` under *Att granska* (4:47, textremsa, ingen röst).
+
+## Nästa
+1. Sannas feedback på `ABC-k4`.
+2. Malins inspelning efter Sannas ja (1 667 tecken, `../packa-k/inspelning.md`), tidigast 28/12.
+3. Lyssna på ljudet, särskilt xylofontonerna. Ingen har hört det.
+
+## Kommandon (från `k/`, `export PATH="$HOME/.cargo/bin:$PATH"`)
+- Bygg: `cargo build --release`. Bilderna: `uv run --with pillow --with numpy --with scipy --with opencv-python-headless ../motor/bygg-media.py k` från `abc-vaska/`.
+- Tid för ett slag: `../../../../../target-rust/release/abc_vaska_k tid 3x+2.6`
+- Stillbilder: `bash ../../../../../verktyg/rendera-plats.sh ../../../../../target-rust/release/abc_vaska_k frame 33.5s,40s -o <mapp>`
+
+## Att säga i slutrapporten
+- `produktion/fframes-bok/src/ella.rs` fick ett tillägg (`rita_plagg`). De gamla funktionerna ger samma bild.
+- B:s film: fågelkvittret (`fagelkvitter-2`) och `fniss-2`/`fniss-3` är nästan ohörbara. Inte rättat i B.

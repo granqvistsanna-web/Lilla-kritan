@@ -209,8 +209,16 @@ pub fn rita<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak) -
 }
 /// Som rita, men bara en del av figuren. pa_huvudet: något som följer huvudet (115: färgpricken på mulen, skummet), i riggens ruta.
 pub fn rita_del<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, del: Del, pa_huvudet: Svgr<'a>) -> Svgr<'a> {
-    let (skugga, figur) = inre(ctx, f, p, sak, None, del, pa_huvudet);
+    let (skugga, figur) = inre(ctx, f, p, sak, None, del, Svgr::empty(), pa_huvudet);
     let skugga = if del == Del::BaraFram { Svgr::empty() } else { skugga };
+    fframes::svgr!(<g>
+        {skugga}
+        {figur}
+    </g>)
+}
+/// Som rita, med ett plagg på huvudet i riggens ruta: under ansiktet (ett band i pannan, som höjda ögonbryn ska synas ovanpå) eller över (en hatt). ABC väska
+pub fn rita_plagg<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, under: Svgr<'a>, over: Svgr<'a>) -> Svgr<'a> {
+    let (skugga, figur) = inre(ctx, f, p, sak, None, Del::Allt, under, over);
     fframes::svgr!(<g>
         {skugga}
         {figur}
@@ -227,12 +235,12 @@ pub fn pensel_skaft() -> (f64, f64) { let (x, y) = (PENSEL.grepp.0 - PENSEL.fot.
 /// Figuren med de delade delarna, i vb med v2:s vita kant, utan skugga. p: motorns pose (älgens egna nycklar ligger i ovrigt).
 pub fn rita_med<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &rigg::Pose, s: f64, t: f64, vb: v2::Vb, till: &v2::Tillagg<'_>) -> Svgr<'a> {
     let Some(egen) = serde_json::to_value(p).ok().and_then(|v| serde_json::from_value::<Pose>(v).ok()) else { return Svgr::empty() };
-    let (_, figur) = inre(ctx, f, &egen, Sak::Ingen, Some((p, till)), Del::Allt, Svgr::empty());
+    let (_, figur) = inre(ctx, f, &egen, Sak::Ingen, Some((p, till)), Del::Allt, Svgr::empty(), Svgr::empty());
     v2::ram("ella", vb, s, t, figur)
 }
 
 /// (skuggan, figuren). med: Some slår på delarna (rita_med), med motorns pose som delarna i v2/delar.rs läser; None ritar som förut.
-fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: Option<(&rigg::Pose, &v2::Tillagg<'_>)>, del_: Del, pa_huvudet: Svgr<'a>) -> (Svgr<'a>, Svgr<'a>) {
+fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: Option<(&rigg::Pose, &v2::Tillagg<'_>)>, del_: Del, under_ansiktet: Svgr<'a>, pa_huvudet: Svgr<'a>) -> (Svgr<'a>, Svgr<'a>) {
     let pa = med.is_some();
     let b = &p.bas;
     let r = b.rikt.clamp(-1., 1.);
@@ -496,7 +504,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
             <g transform={ms(kropp)}>
                 {bild(ctx, "body-tom", EN)}
                 <g transform={ms(drag)}>
-                    {bild(ctx, "nos", EN)}{kinder}{ogon}
+                    {under_ansiktet}{bild(ctx, "nos", EN)}{kinder}{ogon}
                     <path d={mun_d.clone()} fill={munfarg} />
                     {tandmun}
                     <path d={le_d} fill="none" stroke={MUNLINJE} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity={f.streck * (1. - kl(0., 1., (rx - 4.) / 10.))} />

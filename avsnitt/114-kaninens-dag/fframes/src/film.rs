@@ -237,7 +237,7 @@ pub fn glid(n: &Nu) -> f64 {
 }
 
 // ---- kaninen ----
-use ord112::rorelser::{HX, NARA};
+use crate::r112::{HX, NARA};
 /// hoppet i badet och plasket slutar där 112 klipper mellan helbilden och närbilden
 const BAD: f64 = NARA[0]; const PLASK: f64 = NARA[1];
 /// när kaninen börjar gå i vandringen: till klossarna, och till handfatet (den gäspar först)

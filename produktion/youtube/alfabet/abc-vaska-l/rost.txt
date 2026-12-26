@@ -1,0 +1,67 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-ut-och-flyga  [happy] Älgen ska ut och flyga!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ell  [happy] Bokstaven Ell!
+06-bara-saker-pa-ell-far-folja  [warm] Bara saker på Ell får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-en-lykta  [happy] En lykta!
+09-ar-den-slackt-nu  [curious] Är den släckt nu?
+10-nej-den-tands-igen  [happy] Nej! Den tänds igen!
+11-borjar-lykta-pa-ell  [curious] Börjar lykta på Ell?
+12-ja-lykta-borjar-pa-ell  [happy] Ja! Lykta börjar på Ell.
+13-lyktan-ligger-i-vaskan  [warm] Lyktan ligger i väskan.
+
+14-varfor-ar-det-sa-tyst  [curious] Varför är det så tyst?
+15-ar-det-ett-apple  [curious] Är det ett äpple?
+16-det-ar-ju-en-lok  [happy] Det är ju en lök!
+17-nu-rinner-ogonen  [laughs] Nu rinner ögonen!
+18-borjar-lok-pa-ell  [curious] Börjar lök på Ell?
+19-ja-lok-borjar-ocksa-pa-ell  [happy] Ja! Lök börjar också på Ell.
+20-loken-ligger-i-vaskan  [warm] Löken ligger i väskan.
+
+21-vad-ar-det-som-surrar  [curious] Vad är det som surrar?
+22-hoppsan-vad-lagt-det-flyger  [surprised] Hoppsan! Vad lågt det flyger!
+23-ett-flygplan  [happy] Ett flygplan!
+24-borjar-flygplan-pa-ell  [curious] Börjar flygplan på Ell?
+25-nej-flygplan-borjar-pa-eff  [thoughtful] Nej. Flygplan börjar på Eff.
+26-flygplanet-far-stanna-hemma  [warm] Flygplanet får stanna hemma.
+
+27-vad-fattas-har  [curious] Vad fattas här?
+28-vem-ar-det-som-ryter  [curious] Vem är det som ryter?
+29-det-ar-ju-algen  [happy] Det är ju älgen!
+30-ett-lejon  [happy] Ett lejon!
+31-lejon-borjar-pa-ell  [warm] Lejon börjar på Ell.
+32-lejonet-ligger-i-vaskan  [warm] Lejonet ligger i väskan.
+33-och-vad-fattas-har  [curious] Och vad fattas här?
+34-oj-vad-stort-det-later  [surprised] Oj! Vad stort det låter!
+35-en-liten-liten-lastbil  [happy] En liten, liten lastbil!
+36-en-lastbil  [happy] En lastbil!
+37-lastbil-borjar-pa-ell  [warm] Lastbil börjar på Ell.
+38-lastbilen-ligger-i-vaskan  [warm] Lastbilen ligger i väskan.
+
+39-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+40-lykta  [happy] Lykta.
+41-lok  [happy] Lök.
+42-lejon  [happy] Lejon.
+43-lastbil  [happy] Lastbil.
+44-luftballong  [happy] Luftballong.
+45-alla-borjar-pa-ell  [happy] Alla börjar på Ell!
+46-vaskan-ar-full  [warm] Väskan är full.
+47-nu-gar-algen-upp-pa-kullen  [happy] Nu går älgen upp på kullen.
+
+48-framme  [happy] Framme!
+49-men-hur-ska-algen-flyga  [curious] Men hur ska älgen flyga?
+50-flygplanet-ar-ju-hemma  [warm] Flygplanet är ju hemma.
+51-kritan-ritar-nagot-pa-ell  [warm] Kritan ritar något på Ell.
+52-hmm  [thoughtful] Hmm.
+53-vad-blir-det  [curious] Vad blir det?
+54-en-luftballong  [happy] En luftballong!
+55-luftballong-borjar-pa-ell  [warm] Luftballong börjar på Ell.
+56-tack-kritan  [happy] Tack, kritan!
+57-och-en-lok  [happy] Och en lök!
+58-nu-rinner-ogonen-igen  [happy] Nu rinner ögonen igen!
+59-nu-flyger-algen  [happy] Nu flyger älgen!
+60-bokstaven-ell  [warm] Bokstaven Ell.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-ell  [happy] Hej då, Ell!

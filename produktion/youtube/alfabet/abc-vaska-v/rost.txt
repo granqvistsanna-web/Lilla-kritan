@@ -1,0 +1,67 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-plocka-applen  [happy] Älgen ska plocka äpplen!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ve  [happy] Bokstaven Ve!
+06-bara-saker-pa-ve-far-folja  [warm] Bara saker på Ve får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-vantar  [happy] Vantar!
+09-nu-har-ve-hander  [laughs] Nu har Ve händer!
+10-borjar-vantar-pa-ve  [curious] Börjar vantar på Ve?
+11-ja-vantar-borjar-pa-ve  [happy] Ja! Vantar börjar på Ve.
+12-vantarna-ligger-i-vaskan  [warm] Vantarna ligger i väskan.
+
+13-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+14-ar-vasten-for-liten  [curious] Är västen för liten?
+15-hoppsan-dar-flog-knappen  [surprised] Hoppsan! Där flög knappen!
+16-en-vast  [happy] En väst!
+17-borjar-vast-pa-ve  [curious] Börjar väst på Ve?
+18-ja-vast-borjar-ocksa-pa-ve  [happy] Ja! Väst börjar också på Ve.
+19-vasten-ligger-i-vaskan  [warm] Västen ligger i väskan.
+
+20-vad-ar-det-som-knarrar  [curious] Vad är det som knarrar?
+21-algen-har-klivit-i-korgen  [happy] Älgen har klivit i korgen!
+22-en-korg  [happy] En korg!
+23-borjar-korg-pa-ve  [curious] Börjar korg på Ve?
+24-nej-korg-borjar-pa-ka  [thoughtful] Nej. Korg börjar på Kå.
+25-korgen-far-stanna-hemma  [warm] Korgen får stanna hemma.
+
+26-vad-fattas-har  [curious] Vad fattas här?
+27-vad-ar-det-som-fraser  [curious] Vad är det som fräser?
+28-speglar-sig-algen  [curious] Speglar sig älgen?
+29-det-ar-ju-en-vaffla  [happy] Det är ju en våffla!
+30-vaffla-borjar-pa-ve  [warm] Våffla börjar på Ve.
+31-vafflan-ligger-i-vaskan  [warm] Våfflan ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-vindruvorna-hanger-sa-hogt  [curious] Vindruvorna hänger så högt!
+34-nu-fick-algen-dem  [happy] Nu fick älgen dem!
+35-vindruvor  [happy] Vindruvor!
+36-vindruvor-borjar-pa-ve  [warm] Vindruvor börjar på Ve.
+37-vindruvorna-ligger-i-vaskan  [warm] Vindruvorna ligger i väskan.
+
+38-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+39-vantar  [happy] Vantar.
+40-vast  [happy] Väst.
+41-vaffla  [happy] Våffla.
+42-vindruvor  [happy] Vindruvor.
+43-vagn  [happy] Vagn.
+44-alla-borjar-pa-ve  [happy] Alla börjar på Ve!
+45-vad-pekar-vanten-pa  [curious] Vad pekar vanten på?
+46-vaska-borjar-ocksa-pa-ve  [happy] Väska börjar också på Ve!
+47-nu-gar-algen-till  [happy] Nu går älgen till äppelträdet.
+
+48-framme  [happy] Framme!
+49-men-var-ska-applena-ligga  [curious] Men var ska äpplena ligga?
+50-korgen-ar-ju-hemma  [warm] Korgen är ju hemma.
+51-kritan-ritar-nagot-pa-ve  [warm] Kritan ritar något på Ve.
+52-hmm  [thoughtful] Hmm.
+53-vad-blir-det  [curious] Vad blir det?
+54-en-vagn  [happy] En vagn!
+55-vagn-borjar-pa-ve  [warm] Vagn börjar på Ve.
+56-tack-kritan  [happy] Tack, kritan!
+57-och-vindruvor  [happy] Och vindruvor!
+58-sa-manga-applen  [happy] Så många äpplen!
+59-och-ett-apple-till-ve  [happy] Och ett äpple till Ve!
+60-bokstaven-ve  [warm] Bokstaven Ve.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-ve  [happy] Hej då, Ve!

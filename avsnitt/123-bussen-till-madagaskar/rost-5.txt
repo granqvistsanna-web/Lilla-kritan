@@ -1,0 +1,14 @@
+49-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+50-lemuren  [warm] Lemuren.
+51-flamingon  [warm] Flamingon.
+52-geckon  [warm] Geckon.
+53-kameleonten  [warm] Kameleonten.
+54-stenen  [warm] Stenen.
+55-tradet  [warm] Trädet.
+56-och-grenen  [happy] Och grenen.
+57-framme-vid-tradet  [happy] Nu är bussen framme, vid det stora trädet!
+58-tack-bussen  [cheerful] Tack, bussen!
+59-fin-resa  [warm] Åh, vilken fin resa!
+60-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+61-hej-da-madagaskar  [happy] Hej då, Madagaskar!
+62-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

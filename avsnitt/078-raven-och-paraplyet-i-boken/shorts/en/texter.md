@@ -1,0 +1,20 @@
+# The Fox and the Umbrella (078) – engelska Shorts (Tiny Crayon TV)
+
+Stående 1080×1920 i helskärm, renderade ur scenen på engelska med `produktion/youtube/shorts/sprak/gor.py` (2026-12-26). Ljudet är oförändrat ur `film/avsnitt-078-en.mp4`. En bilderbok utan sång: texterna kallar den aldrig sång. Inte uppladdade.
+
+**Samma för alla:** Gjort för barn: **Ja**. Språk: English (US). Spellista: **Short clips**. Undertexter → Ladda upp fil → Med tidskoder (`.srt` bredvid varje film). Relaterad video: The Fox and the Umbrella. Länken till hela avsnittet fungerar först när avsnittet är offentligt på kanalen: ligger det schemalagt senare än shorten, ta bort länkraden tills dess.
+
+---
+
+## 02-ett-lov-som-gar-staende-en (37 s, film 1:24,7–2:01,4)
+
+```
+A walking leaf! 🍂 | The Fox and the Umbrella | Tiny Crayon TV
+```
+```
+What's that? A walking leaf! Who's under it? A little mouse. Is there room under the umbrella? Come on in!
+
+Full episode: LÄNK (avsnittet är inte uppladdat än)
+
+#shorts #kidsstory #tinycrayontv
+```

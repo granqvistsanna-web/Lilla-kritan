@@ -1,0 +1,118 @@
+# Bildlista – Avsnitt 123 Bussen till Madagaskar
+
+Allt som hör till Madagaskar är nytt. Bilderna är gjorda i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje. Djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Sanna 2026-12-26: *"dont ask for approoval just go, dont stop"*, så inget är godkänt var för sig. **Val** fylls i när bilderna är sedda.
+
+| # | Typ | Vad | Flow | Val |
+|---|---|---|---|---|
+| 1–4 | Djur, förlagor | kameleonten, lemuren, flamingon, geckon i profil åt vänster | `kritans-resa-madagaskar-djur` 1–4 | v1 av alla fyra (`dockor/<djur>/original/forlaga-a.jpeg`, v2 är `forlaga-b`) |
+| 5–8 | Djur, dockark | samma fyra i delar | `kritans-resa-madagaskar-dockor` 6–9 | kameleont v2, lemur v2, flamingo v1, gecko v1 |
+| 9 | Fikapausen | lemuren som sover, till grenen | `kritans-resa-madagaskar-dockor` 10 | v1 |
+| 10 | Bakgrund | rosa och aprikos himmel, låga lila kullar, röd jord. Speglas skarvfritt | `kritans-resa-madagaskar-lager` 1 | v2, horisonten högre upp |
+| 11 | Lager | två baobabträd. Det höga är geckons stam, det tjocka är det stora trädet i slutet, ikonen i introt och fikapausens träd | `…-lager` 2 | v2, mörkare stam och en hel krona |
+| 12 | Lager | två gräs, vass, tuva, sten (också fikapausens) och buske | `…-lager` 3 | v2 |
+| 13 | Lager | trädet med den vågräta grenen (kameleonten) | `…-lager` 4 | v1, längre och rakare gren |
+| 14 | Lager | lagunen, och baobaberna långt bort | `…-lager` 5 | lagunen v2, träden v1 |
+| 15 | Fikapausen | grenen för sig | `kritans-resa-madagaskar-gren` 1 | v2 |
+| 16 | Kod | kameleontens tre färger: samma delar i tre uppsättningar, med samma krita och kant ([`farger.py`](dockor/farger.py)). Den nya färgen tonas in över den gamla på 1,5 s | `stopp/src/madagaskar.rs` | |
+| 17 | Kod | vinden i gräset, ringarna i lagunen, djurens ansikten, solskenet på stenen | `stopp/src/madagaskar.rs`, `fika/src/madagaskar.rs` | |
+| 17b | Intro | ön Madagaskar i en egen kopia av världskartan, i kartans egen kritfärg | [`intro/bygg.py`](intro/bygg.py) | |
+| 18 | Nallen | armarna ut (`gungar`), klappar (`klappar`), huvudet på sned (hela nallen lutar i kod) | seriens klipp, inget nytt | |
+| 19 | Miniatyr | kameleonten i tre färger, nallen i bussfönstret | ny, görs när Sanna har sett djuren | ☐ |
+
+Klippningen: `python3 lager/klipp.py`, `python3 dockor/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-mada.py` till filmens media.
+
+## Prompterna
+
+### Kameleonten, förlaga
+
+```prompt
+Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book chameleon, an ordinary chameleon, seen exactly from the side, facing left, standing level on four short legs. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One big, soft, rounded, arched body in clear fresh green with three wide, simple, slightly lighter green bands. A big round head in profile with a short soft rounded snout, a low soft rounded crest at the back of the head, and one large round smooth bulging eye dome in lighter green, a plain dome with nothing drawn on it. Four short thick legs, all the same shape, each with a simple mitten-shaped foot with two soft rounded toes; the two far legs are a little darker and sit behind the body. A thick tail at the back that hangs down and is rolled into one neat round spiral like a snail shell, the whole spiral clearly visible. The face is blank: no pupils, no mouth line, no smile, no cheeks. Everything in the animal is green, no other colours, no horns, no spikes, no spots. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small scales, no small details. Plain light blue background, no branch, nothing else in the picture.
+```
+
+### Lemuren, förlaga
+
+```prompt
+Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book ring-tailed lemur, an ordinary wild animal, seen exactly from the side, facing left, standing calmly on all four legs. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One soft, plump, rounded body in warm light grey with a cream white belly edge. A round head in profile with a short soft rounded snout with a small dark nose, a cream white face, one soft dark grey round patch where the eye would be, a grey crown, and one rounded cream ear with a grey inside. Four short simple legs in the same grey, all the same shape, with soft rounded darker feet; the two far legs are a little darker and sit behind the body. A very long, thick, fluffy tail that stands straight up behind the body and ends in a soft curve at the top, with even, wide, clear rings in black and cream white. The face is blank: no eyes, no pupils, no mouth line, no smile, no cheeks. No clothes, no crown, no accessories. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. Plain light blue background, nothing else in the picture.
+```
+
+### Flamingon, förlaga
+
+```prompt
+Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book flamingo, seen exactly from the side, facing left, standing calmly on two long legs. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One plump, soft, egg-shaped body in warm pink with one big simple rounded wing in slightly deeper pink on its side and a short soft rounded tail tip. A long, thick, smooth neck in a gentle S-curve rises from the front of the body, about as long as the legs. A small round head in profile with a big, soft, rounded, bent-down beak, cream near the face and dark grey at the tip. Two long, straight, simple legs in deeper pink with one round knee in the middle and a wide soft webbed foot; the far leg is a little darker and behind. The face is blank: no eyes, no mouth line, no smile, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no single feathers, no small details. No water, no ground. Plain light blue background, nothing else in the picture.
+```
+
+### Geckon, förlaga
+
+```prompt
+Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book day gecko, a small ordinary lizard, seen exactly from the side, facing left, walking level on four short legs. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One long, low, plump, smooth body in bright turquoise green with a cream belly edge and four or five large, simple, round coral red dots along the back. A big rounded head in profile with a short soft rounded snout, joined to the body. Four short thick legs, all the same shape, each with a big soft foot with four round toe pads like little balls; the two far legs are a little darker and sit behind the body. A long, thick, smooth tail that gets narrower and ends in a soft rounded upward curl. The face is blank: no eyes, no pupils, no mouth line, no smile, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small scales, no small details. Plain light pink background, nothing else in the picture.
+```
+
+### Bakgrunden
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel, smooth simple shapes with no outlines, two or three close tones per shape, subtle paper grain. Draw only an empty landscape background plate for a toddler picture book, seen straight from the side: the wide dry west of a big warm island in the late afternoon. The upper two thirds is sky: a smooth soft gradient from soft rose pink at the top, through warm peach, to light glowing apricot orange near the horizon, with nothing in it, no clouds, no sun, no birds. Low on the horizon one long, very low, soft row of far hills in pale dusty mauve pink. The lowest third is one open, calm, flat ground of warm brick red earth, a little lighter and more orange far away and a little deeper red near the bottom edge, with only a few long soft horizontal crayon strokes. The line where the ground meets the hills is soft and almost level, and perfectly level at the left edge and the right edge. Nothing distinctive near the left and right edges, so that the picture can be mirrored and repeated side by side. No yellow savanna grass, no trees, no plants, no stones, no water. Large simple shapes, no outlines, bright, clean, calm and friendly. No animals, no people, no text. Fills the whole picture edge to edge.
+```
+
+### Två baobabträd
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain white background. Draw a sheet with exactly two separate trees for layering in a toddler picture book, side by side, well apart, not touching, both completely inside the picture. Both are the famous giant baobab trees of Madagascar, seen straight from the side: a very tall, very thick, smooth, straight trunk like a big round column, much taller than it is wide, in warm pinkish brown with a softer lighter side, and only at the very top a small, flat, wide crown of a few short thick branches with small soft rounded clusters of fresh green leaves. Left: a tall one with a trunk that is a little wider at the bottom and five short branches. Right: a shorter and chubbier one, with a very fat round trunk like a bottle and four short branches. The trunks are flat and straight at the bottom, no roots. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no grass, no shadow, no animals, no faces, no text.
+```
+
+### Gräs, vass, tuva, sten och buske
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain white background. Draw a sheet with exactly six separate things for layering in a toddler picture book, in two rows of three, well apart, not touching, all completely inside the picture. Top row: 1) a tall, dense, wide clump of dry grass with long, soft, wide blades in pale light green and a little straw, thick at the foot; 2) another tall, dense clump of the same grass with a different outline, a little lower and wider; 3) a tall, dense, wide clump of green lagoon reeds, long straight wide leaves in fresh blue green with four soft brown cattail heads. Bottom row: 4) a small low tuft of the pale green dry grass; 5) one large, smooth, rounded stone in warm terracotta and rose brown with a lighter sunny top, flat at the bottom; 6) a low, wide, round bush in soft olive green. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no shadow, no animals, no faces, no text.
+```
+
+### Trädet med grenen (kameleonten)
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain white background. Draw one single object for layering in a toddler picture book: a small friendly tree seen straight from the side, standing at the far right of the picture, with a smooth curved trunk in warm grey brown, and ONE long, thick, strong, almost perfectly horizontal branch that grows out from the trunk to the left, across nearly the whole width of the picture, at a little above the middle height. The branch is smooth, thick and level, thinner towards its rounded left tip, with bare empty bark along the top so that an animal can walk on it. A few small pairs of big rounded green leaves hang under the branch near the left tip. At the right, where the branch meets the trunk, there is one big, dense, round cluster of large soft rounded leaves in fresh green that covers the joint, and more leaves on top of the trunk. The trunk is flat at the bottom. The whole tree is inside the picture. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no grass, no shadow, no animals, no faces, no flowers, no fruit, no text.
+```
+
+### Lagunen och baobaberna långt bort
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain white background. Draw a sheet with exactly two separate things for layering in a toddler picture book, one above the other, well apart, not touching, both completely inside the picture. Top: one long, low, shallow lagoon lying flat on the ground, seen from the side at a low angle, a very wide, thin, softly rounded pool shape about eight times as wide as it is tall, in calm light turquoise with a few long soft lighter horizontal strokes, a thin edge of pale wet peach sand around it. Bottom: one long row of six far-away giant baobab trees as simple pale silhouettes standing on one common straight ground line, tall thick column trunks with small flat crowns, of clearly different heights, unevenly spaced in two loose groups with an open gap between them, every tree ONE single flat dusty mauve pink colour like a cut paper silhouette. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no shadow, no animals, no plants in the water, no text.
+```
+
+### Fikapausens gren
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain white background. Draw one single object for a toddler picture book: one long, thick, friendly tree branch lying almost perfectly horizontal, seen straight from the side, in warm grey brown, thicker at the right end and thinner towards the left end, both ends soft and rounded, with a smooth, bare, level upper side in the middle so that a small animal can lie on it. One short side twig near each end, with three or four big, soft, rounded, fresh green leaves on each twig, the leaves pointing up and out at the two ends only, none in the middle. The whole branch is inside the picture with space all around it. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no trunk, no ground, no shadow, no animals, no faces, no flowers, no fruit, no text.
+```
+
+## Dockarken
+
+Referens: djurets valda bild. Varje del är hel, också där den skyms. Ögon och munnar ritas i kod.
+
+### Kameleonten
+
+```delar
+Character parts sheet for the same cartoon chameleon puppet as the reference, exactly the same crayon style, clear fresh green colors and line: soft wax crayon texture, flat colors, thin darker green crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light blue background, parts spaced well apart and not touching. Exactly five parts. 1) top right, very large: the body alone from the side, one big soft arched rounded shape with the lighter green bands, complete and closed all the way around also where the head and the legs cover it in the reference, NO head, NO legs, NO tail. 2) top left, large: the head alone in profile facing left, the same big round head with the short rounded snout, the low soft crest and the one round smooth lighter green eye dome, complete and rounded at the neck, NO pupil, NO mouth line, NO cheeks. 3) bottom left: one short thick front leg, straight and upright, with a big rounded top for attaching and the simple two-toed mitten foot. 4) bottom center: one short thick hind leg, straight and upright, with a big rounded top for attaching and the same foot. 5) bottom right: the thick tail alone, rolled into one neat round spiral like a snail shell, with a long plain thick rounded root pointing to the left for attaching. Everything is green, no other colors in any part. No text, no numbers, no other objects.
+```
+
+### Lemuren
+
+```delar
+Character parts sheet for the same cartoon ring-tailed lemur puppet as the reference, exactly the same crayon style, warm light grey, cream white and black colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light blue background, parts spaced well apart and not touching. Exactly six parts. 1) top center, large: the body alone from the side, one plump rounded egg shape in warm light grey with the wide cream white belly along the lower edge, complete and closed all the way around also where the head and the legs cover it in the reference, NO head, NO legs, NO tail. 2) top left, large: the head alone in profile facing left, the same round head with the cream face, the soft dark grey patch where the eye would be, the short snout and the small dark nose, complete and rounded at the neck, NO ear, NO eye, NO mouth line, NO cheeks. 3) small: one rounded cream ear with a grey inside, with a plain rounded base for attaching. 4) bottom left: one front leg, straight and upright, slim and soft, with a big rounded top for attaching and a soft rounded darker paw. 5) bottom center: one hind leg, straight and upright, with a big rounded thigh for attaching and a soft rounded darker paw. 6) right side, tall: the very long thick fluffy tail alone, standing straight up with a soft curve at the top, with even wide clear rings in black and cream white, and a plain rounded root at the bottom for attaching. No text, no numbers, no other objects.
+```
+
+### Flamingon
+
+```delar
+Character parts sheet for the same cartoon flamingo puppet as the reference, exactly the same crayon style, warm pink colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light blue background, parts spaced well apart and not touching. Exactly four parts. 1) top right, large: the body alone from the side, one plump egg shape in warm pink with the short soft rounded tail tip at the right, complete and closed all the way around also where the wing, the neck and the legs cover it in the reference, NO wing, NO neck, NO legs. 2) center: the one big simple rounded wing in slightly deeper pink, complete. 3) left, tall: the long thick smooth neck in a gentle S-curve together with the small round head in profile facing left and the big soft bent-down beak, cream near the face and dark grey at the tip, all as one single piece, the neck with a plain rounded lower end for attaching, NO eye, NO mouth line, NO cheeks. 4) bottom right, tall: one long straight leg in deeper pink with one round knee in the middle and a wide soft webbed foot pointing left, with a plain rounded top for attaching. Only one leg. No text, no numbers, no other objects.
+```
+
+### Geckon
+
+```delar
+Character parts sheet for the same cartoon day gecko puppet as the reference, exactly the same crayon style, bright turquoise green with coral red dots, colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light pink background, parts spaced well apart and not touching. Exactly five parts. 1) top right, very large: the body alone from the side, one long low plump rounded shape with the cream belly edge and the large round coral red dots along the back, complete and closed all the way around also where the head and the legs cover it in the reference, NO head, NO legs, NO tail. 2) top left, large: the head alone in profile facing left, the same big rounded head with the short soft snout, complete and rounded at the neck, NO eye, NO mouth line, NO cheeks. 3) bottom left: one short thick front leg, straight and upright, with a big rounded top for attaching and the big soft foot with four round toe pads. 4) bottom center: one short thick hind leg, straight and upright, with a big rounded top for attaching and the same foot with four round toe pads. 5) bottom right: the long thick smooth tail alone, getting narrower and ending in a soft rounded upward curl, with a plain thick rounded root pointing to the left for attaching. No text, no numbers, no other objects.
+```
+
+### Lemuren som sover (fikapausen)
+
+```delar
+The same cartoon ring-tailed lemur as the reference, exactly the same crayon style, colors and thin white sticker rim, now fast asleep: lying down flat on its belly, seen from the side, facing left, curled up into one low, soft, round, cosy shape, the head resting low on the front paws, all paws tucked in, and the long thick ringed tail with wide clear black and cream rings wrapped around the front of the body like a scarf. The face is blank: no eyes, no mouth line, no cheeks. The whole animal is one single sticker with one thin white rim around it and a smooth, almost level underside, so that it can lie on a branch. No branch, no ground, no shadow. Plain light blue background, nothing else in the picture.
+```

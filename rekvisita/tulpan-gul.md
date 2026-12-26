@@ -9,3 +9,5 @@ Används i: 065 Våren i boken (kritan ritar den gula tulpanen i rabatten, "Var 
 Samma tulpan som hängande och som knopp (ark B och C, gjorda med ark A2 som förlaga, foten på samma ställe) ligger i `produktion/three-rum/popupbok/bilder/tulpan-gul-hanger.png` och `tulpan-gul-knopp.png`, bredvid den röda och den lila.
 
 Google Flow, 1:1. Bild 1 = `produktion/three-rum/popupbok/bilder/glass.png`, bild 2 = `blommor.png` som stilreferens. Prompten är ark A i [`avsnitt/065-varen-i-boken/bildlista.md`](../avsnitt/065-varen-i-boken/bildlista.md).
+
+**Version 2 (2026-12-26, ABC väska T):** samma tulpan omritad i hög upplösning i Google Flow (Nano Banana 2.1, 0 krediter), eftersom v1 är 266 px bred och blir suddig i närbild. Tagning 1 vald av Claude, Sanna har inte sett den än. Original `original/tulpan-gul-v2-1.jpeg` och `-2.jpeg`, urklipp `cut/tulpan-gul-v2.png` (1025 × 1791). Prompten står i [`abc-vaska-t/bilder.md`](../produktion/youtube/alfabet/abc-vaska-t/bilder.md). v1 används som förut i de äldre filmerna.

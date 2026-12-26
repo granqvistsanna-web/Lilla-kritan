@@ -1,0 +1,28 @@
+1
+00:00:00,120 --> 00:00:01,000
+Hörst du das?
+
+2
+00:00:05,600 --> 00:00:07,260
+Und wer wohnt in der Scheune?
+
+3
+00:00:14,060 --> 00:00:16,460
+Eine Katze! Hallo, liebe Katze!
+
+4
+00:00:20,660 --> 00:00:22,720
+Oh! Ein Katzenbaby!
+
+5
+00:00:27,020 --> 00:00:30,690
+Eins, zwei, drei! Drei Katzenbabys!
+
+6
+00:00:32,690 --> 00:00:34,240
+Ach, wie süß!
+
+7
+00:00:36,240 --> 00:00:38,010
+Die Katzenbabys machen miau!
+

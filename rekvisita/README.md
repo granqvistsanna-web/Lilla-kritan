@@ -115,7 +115,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Gungställningen | [gungstallning.md](gungstallning.md) | 097 |
 | Staketet v2 | [staket-v2.md](staket-v2.md) | 097 |
 | Sandlådan | [sandlada.md](sandlada.md) | Shorts: gissa teckningen |
-| Röda spaden | [spade-rod.md](spade-rod.md) | Shorts: gissa teckningen, 050 Kaninen bygger torn |
+| Röda spaden | [spade-rod.md](spade-rod.md) | Shorts: gissa teckningen, 050 Kaninen bygger torn, ABC väska S |
 | Bruna hästen | [hast-brun.md](hast-brun.md) | Shorts: gissa teckningen |
 | Mjölkglaset | [mjolkglas.md](mjolkglas.md) | Godnattsagorna, 022 |
 | Kudden | [kudde.md](kudde.md) | Godnattsagorna, Gissa teckningen (v2) |
@@ -142,14 +142,14 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Täcket | [tacket.md](tacket.md) | 026 |
 | Radion | [radio.md](radio.md) | 027 |
 | Gardinerna | [gardiner.md](gardiner.md) | 026, 027 |
-| Sandslottet | [sandslott.md](sandslott.md) | 028 |
+| Sandslottet | [sandslott.md](sandslott.md) | 028, ABC väska S |
 | Snäckan | [snacka.md](snacka.md) | 028 |
 | Vita snäckan | [snacka-vit.md](snacka-vit.md) | 028 |
 | Turkosa snäckan | [snacka-turkos.md](snacka-turkos.md) | 070 |
 | Turkosa sjöhästen | [sjohast-turkos.md](sjohast-turkos.md) | 070 |
 | Turkosa krabban | [krabba-turkos.md](krabba-turkos.md) | 070 |
 | Turkosa påfågeln | [pafagel-turkos.md](pafagel-turkos.md) | Gissa, Mix 10 |
-| Badringen | [badring.md](badring.md) | 028 |
+| Badringen | [badring.md](badring.md) | 028, ABC väska S |
 | Tavlan i sovrummet | [tavla-sovrum.md](tavla-sovrum.md) | 026, 027 |
 | Köksklockan | [klocka-rod.md](klocka-rod.md) | 022, 114 |
 | Väggskåpet | [vaggskap.md](vaggskap.md) | 022, 030 |
@@ -176,7 +176,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Molnen | [moln.md](moln.md) | 013 |
 | Gula stövlarna | [stovlar-gula.md](stovlar-gula.md) | 011 |
 | Gula hinken | [hink-gul.md](hink-gul.md) | 011 |
-| Smörgåsen | [smorgas.md](smorgas.md) | 011 |
+| Smörgåsen | [smorgas.md](smorgas.md) | 011, ABC väska S |
 | Gula blommorna | [blommor-gula.md](blommor-gula.md) | 011 |
 | Kalendertavlan | [kalendertavla.md](kalendertavla.md) | Julkalendern 2026 |
 | Kalenderluckan | [kalenderlucka.md](kalenderlucka.md) | Julkalendern 2026 |
@@ -290,7 +290,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Rosa glassen | [glass-rosa.md](glass-rosa.md) | 062 |
 | Löven (orange, röd, gul, brun) | [lov.md](lov.md) | 063 |
 | Gula tulpanen | [tulpan-gul.md](tulpan-gul.md) | 065 |
-| Vattenkannan | [vattenkanna.md](vattenkanna.md) | 065 |
+| Vattenkannan | [vattenkanna.md](vattenkanna.md) | 065, ABC väska S |
 | Skottkärran | [skottkarra.md](skottkarra.md) | 069 |
 | Krattan | [kratta.md](kratta.md) | 069 |
 | Humlan (ABC) | [humla-abc.md](humla-abc.md) | ABC H |
@@ -412,6 +412,16 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Bänken | [bank.md](bank.md) | ABC väska B (Kritans ABC recept 4) |
 | Kartan (utvikt, med stig och kryss) | [karta.md](karta.md) | ABC väska K (Kritans ABC recept 4) |
 | Korven | [korv.md](korv.md) | ABC väska K (Kritans ABC recept 4) |
+| Sandalerna, gula | [sandaler-gula.md](sandaler-gula.md) | ABC väska S (Kritans ABC recept 4) |
 | Väckarklockan | [vackarklocka.md](vackarklocka.md) | ABC väska K (Kritans ABC recept 4) |
 | Tältet (uppslaget och i sin påse) | [talt.md](talt.md) | ABC väska K (Kritans ABC recept 4) |
 | Dunfjädern | [dunfjader.md](dunfjader.md) | ABC väska K (Kritans ABC recept 4) |
+| Popcornen (i bägare och lösa) | [popcorn.md](popcorn.md) | ABC väska P (Kritans ABC recept 4) |
+| Pepparkaksgubben | [pepparkaksgubbe.md](pepparkaksgubbe.md) | ABC väska P (Kritans ABC recept 4) |
+| Tröjan, turkos med gula ränder | [troja.md](troja.md) | ABC väska T (Kritans ABC recept 4) |
+| Kalastutan (ihoprullad och utrullad) | [tuta.md](tuta.md) | ABC väska T (Kritans ABC recept 4) |
+| Tårtan | [tarta.md](tarta.md) | ABC väska T (Kritans ABC recept 4) |
+| Röda tåget (ABC) | [tag-rott-abc.md](tag-rott-abc.md) | ABC väska T (Kritans ABC recept 4) |
+| Mackan (rund, och påläggen lösa) | [macka.md](macka.md) | ABC väska M (Kritans ABC recept 4) |
+| Halva melonen | [melon-halv.md](melon-halv.md) | ABC väska M (Kritans ABC recept 4) |
+| Blå mopeden (ABC) | [moped-bla-abc.md](moped-bla-abc.md) | ABC väska M (Kritans ABC recept 4) |

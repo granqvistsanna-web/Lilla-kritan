@@ -10,10 +10,11 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `index.html` | laddar avsnitt 2:s `bas.html` (dinorna, ansiktena, ängen, palmen, ljuset, ändras aldrig här) och lägger in `film.js` |
 | `rost/`, `rost-langd.json`, `rost-niva.json` | replikerna, deras längder (hela tidslinjen räknas ur dem) och lyftet per replik till samma ljudstyrka |
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
-| `bilder/` | de tre molnen, tankebubblan och plasket ur ElevenLabs, friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
+| `bilder/` | de tre molnen och plasket ur ElevenLabs (`bubbla.png`, tankebubblan, används inte sedan 26/12), friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
-| `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter Sannas feedback (25/12): 960 × 540, 30 bilder/s, 3:50. Versionen före ligger i `dinon-vill-bada-dalen-forra.mp4` |
-| `dinon-vill-bada-dalen-forra.mp4` | versionen före vattenrundan 25/12 på kvällen (renderad 15:54), sparas tills den nya är sedd |
+| `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter Sannas feedback 26/12: 960 × 540, 30 bilder/s, 3:50 |
+| `dinon-vill-bada-dalen-bild.mp4` | samma films bild utan ljud, kort och nytt intro. Nästa fix läggs in i den med `hel.py --i` |
+| `dinon-vill-bada-dalen-forra.mp4` | versionen före 26/12 (med tankebubblan och siffermärkena), sparas tills den nya är godkänd |
 | `youtube.md`, `thumbnail/` | utkast till YouTube-text och miniatyr |
 | `stills/omgang-4/` | tolv stillbilder ur dalen i 1920 × 1080 |
 | `bilder/dal.py`, `back-torr.webp`, `back-full.webp`, `sten-flat.webp`, `ormbunke.webp` | bilderna till `&dal`: bäcken torr och med vatten, trollsländans flata sten och trädormbunken (`original/ormbunke.jpg` ur Flow, prompten i `bilder/flow-prompter.md`) |
@@ -60,7 +61,7 @@ Saldot går inte att läsa med nyckeln, så siffrorna är räknade för hand. In
 ## Val som gjordes utan att fråga (24/12)
 
 - **Dammen ligger på en annan plats på ängen** och förklaras inte. Den tomma dammen visas först när rosa dinon hoppar i, så att skämtet håller.
-- **Molnen kommer ett i taget** och krymper medan det regnar. Siffran kommer som klistermärke på Malins ord och tänds då.
+- **Molnen kommer ett i taget** och krymper medan det regnar. Molnen räknas bara av Malin, utan siffror eller hopp på räkneordet (Sanna 26/12).
 - **Regnet faller bredvid rosa dinon**, aldrig rakt på ansiktet.
 - **Gången:** Meshys gång gled mot marken, så rosa dinons fötter planteras i stället med `gaRosa`.
 - **Droppen i palmen** fick en egen närbild, den syntes inte i helbilden.
@@ -112,7 +113,7 @@ Målet var att varje bild ska se ut att höra hemma i samma film som Dinoland 1:
 | Upp på land 1:47, tomma molnet 1:54, plasket 2:02–2:04, efter plasket 2:06 | lägre kamera, strandkanten leder in i bilden |
 | Lilla dinon kommer 2:18–2:22, tårna 2:32, för djupt 2:39, nos mot nos 2:55 | hela kroppar med luft över huvudet, raden bakom |
 | Slutet på land 3:26–3:36 | båda dinorna 0,13 m åt vänster, så att svansen går fri från stammen |
-| Oförändrade kameror | introt, tankebubblan 0:12, före nysningen 0:32, droppen 0:46, moln 1 1:01, fötterna 1:11, svansen 1:59, fontänen 2:12, 2:48, ryggen och trollsländan 3:03–3:22, hejdå 3:41 |
+| Oförändrade kameror | introt, 0:12, före nysningen 0:32, droppen 0:46, moln 1 1:01, fötterna 1:11, svansen 1:59, fontänen 2:12, 2:48, ryggen och trollsländan 3:03–3:22, hejdå 3:41 |
 
 **Gången:** lilla dinon går in på land med avsnitt 3:s gång med viktöverföring (`torr: 1`).
 
@@ -161,7 +162,7 @@ bash verktyg/rendera-plats.sh node produktion/three-rum/render.mjs produktion/da
 
 **Horisontbandet** (bergen med palmerna) är skjutet i sidled i scenerna 23, 25, 26, 28–31, 33, 34 och 37 (`BANDZ`), så att ingen palm växer ur ett huvud eller en nos.
 
-**Utbytt:** palmen mot en trädormbunke, dungen och raden mot dalens växter, lösa tuvor mot dalens tuvor, den mörka strandkanten mot ljus sand som gräset växer in över, trollsländans sten mot en flat sten ur dalens damm. **Kvar som de var:** dammen, vattnet, speglingen, ringarna, glittret, den spruckna jorden, molnen, regnet, tankebubblan, dinorna, trollsländan och kritan.
+**Utbytt:** palmen mot en trädormbunke, dungen och raden mot dalens växter, lösa tuvor mot dalens tuvor, den mörka strandkanten mot ljus sand som gräset växer in över, trollsländans sten mot en flat sten ur dalens damm. **Kvar som de var:** dammen, vattnet, speglingen, ringarna, glittret, den spruckna jorden, molnen, regnet, dinorna, trollsländan och kritan.
 
 **Trädormbunken** ligger på palmkortets mått. Droppen hänger i samma punkt (`SPETS`), så puttandet, gungningen och droppens fall är desamma. Trollsländan sitter på bladets båge (`BLAD` 518, 242). Flows bild hade för kort stam (spetsen hängde en tredjedel upp), så `dal.py` lägger stammen två varv och behåller kronan. Vid foten står en ormbunke, vass och en ormbunke till.
 
@@ -243,7 +244,7 @@ En ny Claude-subagent (Opus), som inte varit med i arbetet, såg den första ver
 | 18 | 2:05,3 | *Där kom plasket!* sägs efter plasket | Inte rättat. Repliker och tider är låsta |
 | 19 | 2:11,6 | *… är en fontän!* sägs efter strålen | Inte rättat. Samma skäl |
 | 20 | 3:12,3 | *Vilken plasksvans!* sägs strax efter | Inte rättat. Samma skäl |
-| 21 | 0:10,5–0:14,5 | *Titta, en damm!* men bara tankebubblan syns | Inte rättat. Den riktiga dammen kommer i nästa klipp, och tiderna är låsta |
+| 21 | 0:10,5–0:14,5 | *Titta, en damm!* men bara tankebubblan syns | Rättat 26/12: bubblan är borta, dinon får syn på dammen, och strandkanten syns framför henne |
 | 22 | 0:27,0–0:30,6 | Inget hål där dinon gräver, tassarna rör sig lite | Inte rättat. Ett hål är ny handling |
 | 23 | 3:29,5–3:32,9 | Trollsländan sägs vara blöt, men det droppar från den lillas haka (osäkert) | Inte rättat. Båda blev blöta i skakningen |
 | 24 | 2:15,3–2:19,7 | En palm växer ur den rosa dinons huvud | **Rättat.** Horisontbandet flyttat (`BANDZ`) |
@@ -317,7 +318,7 @@ Tiderna i hennes kolumn gäller filmen före. **Trollsländan är borta ur filme
 |---|---|
 | 0:23 "edge of road blink a bit" | ängens skuggyta skrev djup och täckte sanden i vissa bildrutor: `depthWrite = false` på den. Strandmasken har inga mipnivåer |
 | 0:42 "rosa ser något glimra på bladet" | hon hör ett pling, tittar upp, klipp till droppen som glimrar, hon går dit |
-| 1:26 "remove counting stickers" | siffrorna syns bara när molnet ritas, inte i regnbilderna |
+| 1:26 "remove counting stickers" | siffrorna syntes bara när molnet ritades, inte i regnbilderna (helt borta sedan 26/12) |
 | 1:52 "improve splashes" | plasket är i tre lager, skum och kronor bara där det finns vatten |
 | 2:23 "improve water animation" | ny vattenshader |
 | 2:57 "better transition" | rosa dinon simmar en halvcirkel ut från stranden |
@@ -345,3 +346,39 @@ Sanna, 3:22: *"improve water animation"*. Vid 3:22 är det **fontänen** som syn
 - Småplasken i simturen (3:25) ligger framför Rosa i stället för på ryggen. Det lilla plasket efter landningen är borta i bild.
 - Vattnet är detsamma med och utan `&dal`, så den gamla varianten utan dalen får också det nya vattnet om den renderas om.
 - **Kontroll:** ljudet är bit för bit detsamma som i förra versionen (avkodat och jämfört), 3:50. `qa-film.sh` utan anmärkning. Tätt granskat i stillbilder (6 per sekund) 2:12–2:17 och 3:20–3:31, glesare 1:05–3:20.
+
+### Sannas feedback 26/12
+
+Röst, repliktider och längd (3:50) är orörda, och inga krediter är använda. Introt till 0:07 och prenumerera-kortet är desamma.
+
+| Hon skrev | Ändrat |
+|---|---|
+| 0:14 "remove tankebubbla" | bubblan och dess två ljud är borta. Dinon får syn på dammen, trampar av iver, tittar på oss och tillbaka på dammen. Kameran visar strandkanten hon ser. Scenen är lika lång |
+| 1:06 "remove counting animation" | siffermärkena är borta på alla tre ställena (1:04, 1:23, 1:46), och koden med dem. Molnet hoppade och fick ett gult sken på räkneordet: också borta. Molnet svävar bara. Malin räknar som förut |
+| "polish overall", "make video look beautiful animation" | tabellen nedan |
+
+| Tid | Såg stelt eller ofärdigt ut | Nu |
+|---|---|---|
+| hela filmen | huvudet stod helt stilla mellan rörelserna | det söker svagt hela tiden (under 2,5°) |
+| hela filmen | det bortre ögat blev ett svart streck på nosen i halvprofil | det ritas först när det syns som ett öga (ersättningen i `index.html`), och huvudet är vridet lite mer mot oss 0:11, 0:31 och 2:51 |
+| 0:17, 0:34 | dammet när hon landar var platta cirklar | målade tussar i sandens färg (`dammet`) |
+| 0:23, 1:13 | foten som lyftes var den bortre, gömd bakom benet | den främre foten lyfts och sätts ner (`E.fot`), plasket ligger runt den |
+| 0:33–0:39 | hon satt med tassarna i luften | alla fyra fötterna står i marken (`sittR`) |
+| 0:50 | nosen nådde inte stammen när hon puttade | den når fram |
+| 0:55–0:59 | stod still och besviken | suckar, tittar upp igen, skakar på huvudet, svansen sjunker |
+| 1:00, 1:20, 1:41 | tittade rakt fram medan kritan ritade | blicken följer kritans spets, sedan molnet |
+| 1:11, 1:32, 1:58 | molnen poffade i platta cirklar | små målade moln som far ut och tunnas bort (`poffet`) |
+| 1:45 | munnen stod vidöppen i tre sekunder | hon gapar, ler, och blundar glatt på *jättemoln* |
+| 1:50 | nosen klipptes av bildkanten i hoppet upp på land | hela hon ryms |
+| 2:33 | *Det kittlar* utan att något hände | den lilla lyfter tassarna i taget i vattnet |
+| 2:27, 2:45 | skuggan på sanden var nästan svart | ljusare |
+| 2:45–2:50 | den lilla stod still och ledsen | tittar på vattnet, upp på rosa dinon, suckar, skakar på huvudet |
+| 2:57, 3:01 | rosa dinons huvud snärtade till på en bildruta | en halv sekund per vridning, och blicken går inte genom huvudet |
+| 3:02, 3:24 | hon vände runt på stället i vattnet | hon simmar en båge (`simRunt`, radie 0,8 m) |
+| 3:05 | hoppet kom utan ansats | den lilla laddar, rosa dinon gungar inbjudande |
+| 3:33 | dropparna kom bara från huvudet när hon skakade sig | från huvud, rygg och svans |
+
+
+**Kontroll 26/12:** `qa-film.sh` utan anmärkning (det svarta 3:42 är pausen före kortet). `rorelsekoll.mjs`: ingen fot glider på land (3:02 och 3:24 listas, där simmar de). Introt, kortet och rösten är jämförda med förra versionen: ljudet skiljer sig bara vid 0:09–0:10, där bubblans två ljud låg. Alla ändrade ställen är granskade i täta bildremsor. Ingen har lyssnat på filmen.
+
+**Kvar, inte ändrat:** *… är en fontän!* och *Vilken plasksvans!* sägs strax efter att det hänt (repliktiderna är låsta). Inget hål där dinon gräver 0:27 (det vore ny handling). Rosa dinon står ganska stilla 1:45–1:47 och 0:45–0:48, där hon tittar uppåt med avsikt.

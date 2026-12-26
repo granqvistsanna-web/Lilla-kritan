@@ -1,0 +1,6796 @@
+{
+ "077-1-en": {
+  "a": 25.35,
+  "b": 66.29,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.01,
+    3.47,
+    "Oh! The bowl is empty."
+   ],
+   [
+    5.87,
+    8.79,
+    "Are you hungry, kitty? Do you want some milk?"
+   ],
+   [
+    11.99,
+    13.74,
+    "Milk comes from the cow."
+   ],
+   [
+    16.14,
+    17.73,
+    "Let's go milk the cow!"
+   ],
+   [
+    18.73,
+    21.64,
+    "Hmm… what can we carry the milk in?"
+   ],
+   [
+    23.84,
+    26.62,
+    "Look, the crayon is drawing something."
+   ],
+   [
+    28.12,
+    29.43,
+    "What's it going to be?"
+   ],
+   [
+    33.23,
+    35.95,
+    "A bucket! Here you go, little leopard."
+   ],
+   [
+    37.95,
+    39.31,
+    "Thank you, crayon!"
+   ]
+  ],
+  "varn": []
+ },
+ "077-1-de": {
+  "a": 25.43,
+  "b": 67.13,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.98,
+    2.92,
+    "Oh! Der Napf ist leer."
+   ],
+   [
+    5.92,
+    8.44,
+    "Na, hast du Hunger? Möchtest du Milch?"
+   ],
+   [
+    11.64,
+    14.22,
+    "Wo kommt die Milch her? Von der Kuh!"
+   ],
+   [
+    16.62,
+    18.49,
+    "Los, wir melken die Kuh!"
+   ],
+   [
+    19.49,
+    22.34,
+    "Hm… aber wo kommt die Milch rein?"
+   ],
+   [
+    24.54,
+    27.04,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    28.54,
+    29.84,
+    "Was wird das wohl?"
+   ],
+   [
+    33.64,
+    36.53,
+    "Ein Eimer! Bitte schön, kleiner Leopard."
+   ],
+   [
+    38.53,
+    40.07,
+    "Danke, lieber Malstift!"
+   ]
+  ],
+  "varn": []
+ },
+ "077-1-pl": {
+  "a": 24.24,
+  "b": 64.28,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.11,
+    3.28,
+    "Ojej! Miseczka jest pusta."
+   ],
+   [
+    5.68,
+    8.06,
+    "Jesteś głodny, kotku? Chcesz mleczka?"
+   ],
+   [
+    11.26,
+    13.39,
+    "A kto daje mleko? Krówka!"
+   ],
+   [
+    15.79,
+    17.29,
+    "Chodźmy wydoić krówkę!"
+   ],
+   [
+    18.29,
+    20.86,
+    "Hmm… a do czego nalejemy mleko?"
+   ],
+   [
+    23.06,
+    24.87,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    26.97,
+    27.94,
+    "Co to będzie?"
+   ],
+   [
+    32.34,
+    34.53,
+    "Wiaderko! Proszę, lamparciku."
+   ],
+   [
+    37.13,
+    38.4,
+    "Dziękujemy, kredko!"
+   ]
+  ],
+  "varn": []
+ },
+ "077-2-en": {
+  "a": 79.72,
+  "b": 119.51,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.1,
+    2.41,
+    "A cow! Hello, cow!"
+   ],
+   [
+    4.01,
+    5.88,
+    "Can we have some milk, cow?"
+   ],
+   [
+    13.68,
+    16.16,
+    "Uh-oh! The cow walked away."
+   ],
+   [
+    23.06,
+    26.54,
+    "Oh, I see! The cow wants to eat first!"
+   ],
+   [
+    30.64,
+    32.39,
+    "Here's some hay, cow."
+   ],
+   [
+    35.59,
+    38.39,
+    "Munch, munch. Yummy hay!"
+   ]
+  ],
+  "varn": []
+ },
+ "077-2-de": {
+  "a": 79.49,
+  "b": 118.35,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.02,
+    2.57,
+    "Da ist ja die Kuh! Hallo, liebe Kuh!"
+   ],
+   [
+    4.17,
+    5.97,
+    "Dürfen wir ein bisschen Milch haben?"
+   ],
+   [
+    13.77,
+    15.79,
+    "Huch! Wo will die Kuh denn hin?"
+   ],
+   [
+    22.69,
+    25.66,
+    "Ach so! Die Kuh will erst mal fressen!"
+   ],
+   [
+    29.76,
+    31.8,
+    "Hier, liebe Kuh! Heu für dich!"
+   ],
+   [
+    35.0,
+    37.46,
+    "Mampf, mampf. Leckeres Heu!"
+   ]
+  ],
+  "varn": []
+ },
+ "077-2-pl": {
+  "a": 76.34,
+  "b": 115.92,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.08,
+    2.44,
+    "O, jest krówka! Cześć, krówko!"
+   ],
+   [
+    4.04,
+    5.96,
+    "Krówko, dasz nam trochę mleka?"
+   ],
+   [
+    13.76,
+    15.78,
+    "Oj! Krówko, a dokąd to?"
+   ],
+   [
+    22.68,
+    25.45,
+    "Aha! Krówka chce najpierw coś zjeść!"
+   ],
+   [
+    30.15,
+    32.26,
+    "Proszę, krówko! Sianko dla ciebie!"
+   ],
+   [
+    35.46,
+    38.18,
+    "Mniam, mniam. Pyszne sianko!"
+   ]
+  ],
+  "varn": []
+ },
+ "080-1-en": {
+  "a": 26.61,
+  "b": 69.2,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.32,
+    3.36,
+    "Look at the sign! What's growing here?"
+   ],
+   [
+    6.86,
+    9.53,
+    "Carrots! Carrots are growing here!"
+   ],
+   [
+    11.03,
+    13.65,
+    "Are you going to water the carrots, little leopard?"
+   ],
+   [
+    16.05,
+    18.99,
+    "Hmm… what do we need to water them?"
+   ],
+   [
+    24.89,
+    27.13,
+    "Yes! The watering can!"
+   ],
+   [
+    29.63,
+    31.07,
+    "Sprinkle, sprinkle!"
+   ],
+   [
+    39.41,
+    42.09,
+    "Look! The carrots are getting bigger!"
+   ]
+  ],
+  "varn": []
+ },
+ "080-1-de": {
+  "a": 28.55,
+  "b": 72.35,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.31,
+    3.28,
+    "Schau mal, das Schild! Was wächst denn hier?"
+   ],
+   [
+    7.38,
+    9.72,
+    "Möhren! Hier wachsen Möhren!"
+   ],
+   [
+    11.82,
+    14.24,
+    "Willst du die Möhren gießen, kleiner Leopard?"
+   ],
+   [
+    17.24,
+    19.51,
+    "Hm… womit gießen wir sie denn?"
+   ],
+   [
+    26.01,
+    27.79,
+    "Ja! Mit der Gießkanne!"
+   ],
+   [
+    30.89,
+    32.19,
+    "Plitsch, platsch!"
+   ],
+   [
+    40.39,
+    42.8,
+    "Oh! Die Möhren werden größer!"
+   ]
+  ],
+  "varn": []
+ },
+ "080-1-pl": {
+  "a": 27.09,
+  "b": 70.41,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.32,
+    2.76,
+    "Patrz, tabliczka! Co tu rośnie?"
+   ],
+   [
+    6.86,
+    9.19,
+    "Marchewki! Tu rosną marchewki!"
+   ],
+   [
+    11.29,
+    13.1,
+    "Podlejesz marchewki, lamparciku?"
+   ],
+   [
+    16.1,
+    18.26,
+    "Hmm… czym je podlejemy?"
+   ],
+   [
+    24.76,
+    26.56,
+    "Już wiem! Konewką!"
+   ],
+   [
+    29.66,
+    31.51,
+    "Podlewamy, podlewamy!"
+   ],
+   [
+    40.26,
+    42.28,
+    "Zobacz! Marchewki rosną!"
+   ]
+  ],
+  "varn": []
+ },
+ "080-2-en": {
+  "a": 71.32,
+  "b": 111.87,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.18,
+    3.79,
+    "Oh! Here comes a blue bird! Hi, little bird!"
+   ],
+   [
+    7.69,
+    10.81,
+    "Uh-oh! The bird is eating the carrots!"
+   ],
+   [
+    12.71,
+    15.55,
+    "No, no, little bird! Shoo, shoo!"
+   ],
+   [
+    17.95,
+    20.48,
+    "There. The bird flew away."
+   ],
+   [
+    28.38,
+    31.32,
+    "Oh no! Now there are two birds!"
+   ],
+   [
+    32.22,
+    34.8,
+    "A blue bird… and a red bird!"
+   ],
+   [
+    37.0,
+    39.96,
+    "No, no, little birds! Shoo, shoo!"
+   ]
+  ],
+  "varn": []
+ },
+ "080-2-de": {
+  "a": 74.48,
+  "b": 115.56,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.27,
+    3.45,
+    "Da kommt ja ein blauer Vogel! Hallo, kleiner Vogel!"
+   ],
+   [
+    7.35,
+    9.99,
+    "Huch! Der Vogel knabbert an den Möhren!"
+   ],
+   [
+    12.49,
+    14.58,
+    "Nein, nein, kleiner Vogel! Husch, husch!"
+   ],
+   [
+    17.58,
+    19.88,
+    "So! Der Vogel ist weggeflogen."
+   ],
+   [
+    28.38,
+    31.11,
+    "Oh nein! Jetzt sind es zwei Vögel!"
+   ],
+   [
+    32.61,
+    35.42,
+    "Ein blauer Vogel… und ein roter Vogel!"
+   ],
+   [
+    37.62,
+    39.88,
+    "Nein, nein, ihr Vögel! Husch, husch!"
+   ]
+  ],
+  "varn": []
+ },
+ "080-2-pl": {
+  "a": 72.51,
+  "b": 112.41,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.26,
+    3.47,
+    "Och! Leci niebieski ptaszek! Cześć, ptaszku!"
+   ],
+   [
+    7.37,
+    9.49,
+    "Ojej! Ptaszek je marchewki!"
+   ],
+   [
+    11.99,
+    14.5,
+    "Nie, nie, ptaszku! A sio, a sio!"
+   ],
+   [
+    17.5,
+    19.41,
+    "Uff. Ptaszek odleciał."
+   ],
+   [
+    27.91,
+    30.31,
+    "O nie! Teraz są dwa ptaszki!"
+   ],
+   [
+    31.81,
+    34.03,
+    "Niebieski ptaszek… i czerwony!"
+   ],
+   [
+    36.23,
+    38.72,
+    "Nie, nie, ptaszki! A sio, a sio!"
+   ]
+  ],
+  "varn": []
+ },
+ "090-1-en": {
+  "a": 77.75,
+  "b": 102.31,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.63,
+    3.33,
+    "Scoop, scoop… into the trailer!"
+   ],
+   [
+    9.93,
+    12.93,
+    "Oh! The donkey is eating the old hay!"
+   ],
+   [
+    14.23,
+    18.22,
+    "No, no, silly donkey! That hay is old."
+   ],
+   [
+    20.22,
+    22.92,
+    "Scoop, scoop… into the trailer!"
+   ]
+  ],
+  "varn": []
+ },
+ "090-1-de": {
+  "a": 75.64,
+  "b": 98.96,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.63,
+    3.19,
+    "Hau ruck… und rein in den Anhänger!"
+   ],
+   [
+    9.79,
+    12.58,
+    "Huch! Der Esel frisst ja das alte Heu!"
+   ],
+   [
+    13.88,
+    17.12,
+    "Nein, nein, kleiner Esel! Das Heu ist doch alt."
+   ],
+   [
+    19.12,
+    21.68,
+    "Hau ruck… und rein in den Anhänger!"
+   ]
+  ],
+  "varn": []
+ },
+ "090-1-pl": {
+  "a": 73.67,
+  "b": 98.19,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.63,
+    3.61,
+    "Podnosimy… i hop, na przyczepę!"
+   ],
+   [
+    10.21,
+    12.72,
+    "Oj! Osiołek zjada stare sianko!"
+   ],
+   [
+    14.62,
+    17.29,
+    "Nie, nie, osiołku! To stare sianko."
+   ],
+   [
+    19.89,
+    22.87,
+    "Podnosimy… i hop, na przyczepę!"
+   ]
+  ],
+  "varn": []
+ },
+ "064-2-en": {
+  "a": 121.75,
+  "b": 159.74,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.48,
+    2.08,
+    "Want to build a snowman?"
+   ],
+   [
+    3.68,
+    5.64,
+    "Yes, a big one!"
+   ],
+   [
+    8.84,
+    11.37,
+    "Roll, roll… snowball!"
+   ],
+   [
+    14.17,
+    16.7,
+    "Roll, roll… snowball!"
+   ],
+   [
+    19.7,
+    22.23,
+    "Roll, roll… snowball!"
+   ],
+   [
+    25.63,
+    29.27,
+    "A big one, a middle one, and a little one."
+   ],
+   [
+    31.87,
+    35.19,
+    "One, two, three snowballs!"
+   ]
+  ],
+  "varn": []
+ },
+ "064-2-de": {
+  "a": 111.39,
+  "b": 145.07,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.87,
+    2.24,
+    "Bauen wir einen Schneemann?"
+   ],
+   [
+    6.54,
+    9.26,
+    "Roll, roll, roll… eine Kugel!"
+   ],
+   [
+    12.06,
+    14.78,
+    "Roll, roll, roll… eine Kugel!"
+   ],
+   [
+    17.78,
+    20.5,
+    "Roll, roll, roll… eine Kugel!"
+   ],
+   [
+    23.5,
+    25.66,
+    "Groß, mittel, klein!"
+   ],
+   [
+    28.26,
+    30.73,
+    "Eins, zwei, drei Kugeln!"
+   ]
+  ],
+  "varn": [
+   "repliker skiljer: ['24-gora-snogubbe', '26-rulla-snoboll', '26-rulla-snoboll', '26-rulla-snoboll', '27-stor-mellan-liten', '28-en-tva-tre'] mot ['24-gora-snogubbe', '25-ja-en-stor', '26-rulla-snoboll', '26-rulla-snoboll', '26-rulla-snoboll', '27-stor-mellan-liten', '28-en-tva-tre']"
+  ]
+ },
+ "064-2-pl": {
+  "a": 106.63,
+  "b": 140.18,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.63,
+    1.85,
+    "Ulepimy bałwanka?"
+   ],
+   [
+    3.45,
+    4.72,
+    "Tak, dużego!"
+   ],
+   [
+    7.92,
+    10.2,
+    "Turlu, turlu… i jest kula!"
+   ],
+   [
+    13.0,
+    15.28,
+    "Turlu, turlu… i jest kula!"
+   ],
+   [
+    18.28,
+    20.56,
+    "Turlu, turlu… i jest kula!"
+   ],
+   [
+    23.56,
+    25.78,
+    "Duża, średnia i mała!"
+   ],
+   [
+    28.38,
+    30.55,
+    "Jedna, dwie, trzy kule!"
+   ]
+  ],
+  "varn": []
+ },
+ "066-1-en": {
+  "a": 26.22,
+  "b": 59.28,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.78,
+    3.28,
+    "Oh, you want to go sledding!"
+   ],
+   [
+    4.65,
+    6.89,
+    "Uh-oh. There's no sled."
+   ],
+   [
+    9.56,
+    12.06,
+    "Look, here comes the crayon."
+   ],
+   [
+    13.43,
+    15.84,
+    "Hmm. What's it going to be?"
+   ],
+   [
+    21.23,
+    23.66,
+    "A sled! A red sled!"
+   ],
+   [
+    26.44,
+    28.36,
+    "Here you go, little bunny."
+   ],
+   [
+    29.73,
+    31.01,
+    "Thank you, crayon!"
+   ]
+  ],
+  "varn": []
+ },
+ "066-1-de": {
+  "a": 23.96,
+  "b": 55.38,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.72,
+    3.05,
+    "Ach so, du willst Schlitten fahren!"
+   ],
+   [
+    4.42,
+    6.21,
+    "Aber du hast ja gar keinen Schlitten."
+   ],
+   [
+    8.88,
+    10.31,
+    "Da kommt der Malstift!"
+   ],
+   [
+    11.68,
+    13.62,
+    "Hm… was wird das wohl?"
+   ],
+   [
+    19.48,
+    22.04,
+    "Ein Schlitten! Ein roter Schlitten!"
+   ],
+   [
+    25.01,
+    26.38,
+    "Bitte schön, kleiner Hase."
+   ],
+   [
+    27.91,
+    29.34,
+    "Danke, lieber Malstift!"
+   ]
+  ],
+  "varn": []
+ },
+ "066-1-pl": {
+  "a": 25.22,
+  "b": 56.77,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.73,
+    3.35,
+    "Aha! Chcesz pojeździć na sankach!"
+   ],
+   [
+    4.72,
+    6.86,
+    "Ojej. Ale tu nie ma sanek."
+   ],
+   [
+    9.53,
+    10.91,
+    "O, jest kredka!"
+   ],
+   [
+    12.28,
+    14.18,
+    "Hmm… co to będzie?"
+   ],
+   [
+    20.08,
+    22.36,
+    "Sanki! Czerwone sanki!"
+   ],
+   [
+    25.33,
+    26.47,
+    "Proszę, króliczku."
+   ],
+   [
+    28.23,
+    29.51,
+    "Dziękujemy, kredko!"
+   ]
+  ],
+  "varn": []
+ },
+ "073-3-en": {
+  "a": 138.04,
+  "b": 190.67,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.41,
+    2.75,
+    "Look, down in the snow."
+   ],
+   [
+    5.05,
+    7.93,
+    "Footprints! Somebody walked here."
+   ],
+   [
+    9.93,
+    14.33,
+    "Tiny, tiny footprints. Whose footprints are these?"
+   ],
+   [
+    20.43,
+    23.43,
+    "A bird! They're the bird's footprints."
+   ],
+   [
+    25.43,
+    28.78,
+    "Hop, hop, hop. Whose footprints are these?"
+   ],
+   [
+    34.48,
+    37.06,
+    "A squirrel! Hello, little squirrel!"
+   ],
+   [
+    40.16,
+    42.95,
+    "And these go all the way to the stump."
+   ],
+   [
+    47.25,
+    50.98,
+    "Ha-ha! They're the bunny's very own footprints!"
+   ]
+  ],
+  "varn": []
+ },
+ "073-3-de": {
+  "a": 129.17,
+  "b": 178.22,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.52,
+    2.15,
+    "Schau mal, da im Schnee."
+   ],
+   [
+    4.45,
+    7.05,
+    "Spuren! Hier ist jemand gelaufen."
+   ],
+   [
+    9.05,
+    12.04,
+    "Ganz kleine Spuren. Von wem sind die denn?"
+   ],
+   [
+    18.14,
+    20.72,
+    "Ein Vogel! Das sind Vogelspuren!"
+   ],
+   [
+    22.72,
+    25.11,
+    "Hopp, hopp, hopp. Und von wem sind die?"
+   ],
+   [
+    30.81,
+    33.76,
+    "Ein Eichhörnchen! Hallo, kleines Eichhörnchen!"
+   ],
+   [
+    36.86,
+    39.54,
+    "Und die hier gehen bis zum Baumstumpf."
+   ],
+   [
+    43.84,
+    47.37,
+    "Haha! Das sind ja deine eigenen Spuren, kleiner Hase!"
+   ]
+  ],
+  "varn": []
+ },
+ "073-3-pl": {
+  "a": 126.31,
+  "b": 172.59,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.53,
+    2.09,
+    "Zobacz, tu na śniegu."
+   ],
+   [
+    4.39,
+    6.33,
+    "Ślady! Ktoś tu chodził."
+   ],
+   [
+    8.33,
+    11.59,
+    "Malutkie, malutkie ślady. Czyje to ślady?"
+   ],
+   [
+    17.69,
+    19.81,
+    "Ptaszek! To ślady ptaszka."
+   ],
+   [
+    21.81,
+    24.43,
+    "Hop, hop, hop. A czyje są te ślady?"
+   ],
+   [
+    30.13,
+    32.21,
+    "Wiewiórka! Cześć, wiewiórko!"
+   ],
+   [
+    35.31,
+    37.6,
+    "A te ślady prowadzą aż do pieńka."
+   ],
+   [
+    41.9,
+    44.45,
+    "Ha, ha! To twoje ślady, króliczku!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-1-en": {
+  "a": 7.24,
+  "b": 32.9,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.24,
+    1.54,
+    "Where's the barn?"
+   ],
+   [
+    3.84,
+    7.14,
+    "Look, the crayon is drawing something big."
+   ],
+   [
+    8.94,
+    10.57,
+    "What's it going to be?"
+   ],
+   [
+    14.37,
+    15.81,
+    "A red barn!"
+   ],
+   [
+    19.91,
+    23.17,
+    "Look, there's the leopard! Hi there, leopard!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-1-de": {
+  "a": 6.58,
+  "b": 31.25,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.23,
+    1.87,
+    "Aber wo ist die Scheune?"
+   ],
+   [
+    4.17,
+    7.16,
+    "Schau mal, der Malstift malt was Großes!"
+   ],
+   [
+    8.96,
+    10.13,
+    "Was wird das wohl?"
+   ],
+   [
+    13.93,
+    15.57,
+    "Eine rote Scheune!"
+   ],
+   [
+    19.07,
+    22.16,
+    "Da ist ja der Leopard! Hallo, kleiner Leopard!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-1-pl": {
+  "a": 6.79,
+  "b": 31.58,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.23,
+    1.61,
+    "A gdzie jest stodoła?"
+   ],
+   [
+    3.91,
+    6.13,
+    "Patrz, kredka rysuje coś dużego."
+   ],
+   [
+    8.53,
+    9.5,
+    "Co to będzie?"
+   ],
+   [
+    13.9,
+    15.38,
+    "Czerwona stodoła!"
+   ],
+   [
+    19.48,
+    22.25,
+    "O, jest lamparcik! Cześć, lamparciku!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-2-en": {
+  "a": 75.96,
+  "b": 99.31,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.18,
+    1.38,
+    "Do you hear that?"
+   ],
+   [
+    7.28,
+    8.74,
+    "Who says moo?"
+   ],
+   [
+    12.14,
+    14.3,
+    "A cow! Hello, cow!"
+   ],
+   [
+    17.6,
+    19.83,
+    "Oh, the cow is hungry."
+   ],
+   [
+    20.53,
+    22.85,
+    "Here comes the leopard with some food!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-2-de": {
+  "a": 73.54,
+  "b": 97.04,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.25,
+    1.11,
+    "Hörst du das?"
+   ],
+   [
+    7.01,
+    8.35,
+    "Wer macht denn da muh?"
+   ],
+   [
+    11.75,
+    14.22,
+    "Eine Kuh! Hallo, liebe Kuh!"
+   ],
+   [
+    17.52,
+    19.41,
+    "Oh, die Kuh hat Hunger."
+   ],
+   [
+    20.11,
+    21.93,
+    "Da kommt der Leopard mit dem Futter!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-2-pl": {
+  "a": 72.32,
+  "b": 95.67,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.26,
+    1.06,
+    "Słyszysz?"
+   ],
+   [
+    6.96,
+    8.15,
+    "Kto robi muu?"
+   ],
+   [
+    12.15,
+    14.04,
+    "Krówka! Cześć, krówko!"
+   ],
+   [
+    17.34,
+    19.19,
+    "Oj, krówka jest głodna."
+   ],
+   [
+    19.89,
+    21.54,
+    "Lamparcik wiezie jedzonko!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-3-en": {
+  "a": 121.31,
+  "b": 144.17,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.29,
+    1.49,
+    "Do you hear that?"
+   ],
+   [
+    7.39,
+    8.75,
+    "Who says oink?"
+   ],
+   [
+    12.75,
+    14.87,
+    "A pig! Hello, pig!"
+   ],
+   [
+    16.97,
+    18.74,
+    "Are you hungry too, pig?"
+   ],
+   [
+    20.04,
+    22.36,
+    "Here comes the leopard with some food!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-3-de": {
+  "a": 118.1,
+  "b": 141.52,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.29,
+    1.15,
+    "Hörst du das?"
+   ],
+   [
+    7.05,
+    9.09,
+    "Wer macht denn da grunz, grunz?"
+   ],
+   [
+    12.49,
+    14.91,
+    "Ein Schwein! Hallo, kleines Schwein!"
+   ],
+   [
+    17.01,
+    18.73,
+    "Hast du auch Hunger, kleines Schwein?"
+   ],
+   [
+    20.03,
+    21.85,
+    "Da kommt der Leopard mit dem Futter!"
+   ]
+  ],
+  "varn": []
+ },
+ "075-3-pl": {
+  "a": 118.05,
+  "b": 140.77,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.29,
+    1.09,
+    "Słyszysz?"
+   ],
+   [
+    6.99,
+    8.36,
+    "Kto robi chrum, chrum?"
+   ],
+   [
+    12.36,
+    14.29,
+    "Świnka! Cześć, świnko!"
+   ],
+   [
+    16.39,
+    18.03,
+    "Ty też jesteś głodna, świnko?"
+   ],
+   [
+    19.33,
+    20.98,
+    "Lamparcik wiezie jedzonko!"
+   ]
+  ],
+  "varn": []
+ },
+ "076-1-en": {
+  "a": 105.88,
+  "b": 146.91,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.0,
+    1.44,
+    "Do you hear that?"
+   ],
+   [
+    6.04,
+    7.53,
+    "Who lives in the barn?"
+   ],
+   [
+    14.33,
+    16.57,
+    "A cat! Hi, kitty!"
+   ],
+   [
+    20.77,
+    22.41,
+    "Oh! A kitten!"
+   ],
+   [
+    26.71,
+    29.38,
+    "One, two, three kittens!"
+   ],
+   [
+    31.38,
+    33.76,
+    "Aww, so cute!"
+   ],
+   [
+    35.76,
+    37.51,
+    "The kittens say meow!"
+   ]
+  ],
+  "varn": []
+ },
+ "076-1-de": {
+  "a": 100.74,
+  "b": 142.27,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.12,
+    1.0,
+    "Hörst du das?"
+   ],
+   [
+    5.6,
+    7.26,
+    "Und wer wohnt in der Scheune?"
+   ],
+   [
+    14.06,
+    16.46,
+    "Eine Katze! Hallo, liebe Katze!"
+   ],
+   [
+    20.66,
+    22.72,
+    "Oh! Ein Katzenbaby!"
+   ],
+   [
+    27.02,
+    30.69,
+    "Eins, zwei, drei! Drei Katzenbabys!"
+   ],
+   [
+    32.69,
+    34.24,
+    "Ach, wie süß!"
+   ],
+   [
+    36.24,
+    38.01,
+    "Die Katzenbabys machen miau!"
+   ]
+  ],
+  "varn": []
+ },
+ "076-1-pl": {
+  "a": 99.33,
+  "b": 137.97,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.14,
+    0.92,
+    "Słyszysz?"
+   ],
+   [
+    5.52,
+    6.83,
+    "Kto mieszka w stodole?"
+   ],
+   [
+    13.63,
+    15.31,
+    "Kotek! Cześć, kotku!"
+   ],
+   [
+    19.51,
+    21.02,
+    "Och! Kociątko!"
+   ],
+   [
+    25.32,
+    27.8,
+    "Jedno, dwa, trzy kociątka!"
+   ],
+   [
+    29.8,
+    31.58,
+    "Ach, jakie słodkie!"
+   ],
+   [
+    33.58,
+    35.07,
+    "Kociątka robią miau!"
+   ]
+  ],
+  "varn": []
+ },
+ "076-2-en": {
+  "a": 193.5,
+  "b": 226.87,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.29,
+    2.69,
+    "A dog! Hi, doggy!"
+   ],
+   [
+    4.69,
+    6.33,
+    "Do you want to play, doggy?"
+   ],
+   [
+    11.43,
+    14.02,
+    "Hmm… what can we play with?"
+   ],
+   [
+    16.62,
+    20.92,
+    "The crayon is drawing something long and skinny. Can you guess?"
+   ],
+   [
+    25.12,
+    28.0,
+    "A stick! Here you go, little leopard."
+   ],
+   [
+    30.1,
+    31.38,
+    "Thank you, crayon!"
+   ]
+  ],
+  "varn": []
+ },
+ "076-2-de": {
+  "a": 186.48,
+  "b": 219.83,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.29,
+    2.52,
+    "Ein Hund! Hallo, kleiner Hund!"
+   ],
+   [
+    4.52,
+    6.2,
+    "Willst du spielen, kleiner Hund?"
+   ],
+   [
+    11.3,
+    13.95,
+    "Hm… womit können wir denn spielen?"
+   ],
+   [
+    16.55,
+    20.99,
+    "Der Malstift malt was Langes und Dünnes. Was wird das wohl?"
+   ],
+   [
+    25.19,
+    27.83,
+    "Ein Stock! Bitte schön, kleiner Leopard."
+   ],
+   [
+    29.93,
+    31.36,
+    "Danke, lieber Malstift!"
+   ]
+  ],
+  "varn": []
+ },
+ "076-2-pl": {
+  "a": 181.55,
+  "b": 212.03,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.29,
+    2.1,
+    "Piesek! Cześć, piesku!"
+   ],
+   [
+    4.1,
+    5.62,
+    "Chcesz się pobawić, piesku?"
+   ],
+   [
+    10.72,
+    12.62,
+    "Hmm… czym się pobawimy?"
+   ],
+   [
+    15.22,
+    18.96,
+    "Kredka rysuje coś długiego i cienkiego. Co to będzie?"
+   ],
+   [
+    23.16,
+    25.09,
+    "Patyk! Proszę, lamparciku."
+   ],
+   [
+    27.19,
+    28.49,
+    "Dziękujemy, kredko!"
+   ]
+  ],
+  "varn": []
+ },
+ "078-1-en": {
+  "a": 27.43,
+  "b": 71.93,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    4.71,
+    "Do you hear that? Drip, drop, drip. What is it?"
+   ],
+   [
+    8.91,
+    10.67,
+    "Oh, it's raining!"
+   ],
+   [
+    13.87,
+    17.71,
+    "Uh-oh! What happened, little fox? Did you get wet?"
+   ],
+   [
+    20.51,
+    23.7,
+    "Aww, two soaking wet ears."
+   ],
+   [
+    26.5,
+    32.54,
+    "Look, the crayon is drawing something round, like a little roof. What's it going to be?"
+   ],
+   [
+    36.54,
+    39.5,
+    "An umbrella! Here you go, little fox."
+   ],
+   [
+    41.8,
+    43.15,
+    "Thank you, crayon!"
+   ]
+  ],
+  "varn": []
+ },
+ "078-1-de": {
+  "fel": "film saknas"
+ },
+ "078-1-pl": {
+  "fel": "film saknas"
+ },
+ "078-2-en": {
+  "a": 84.67,
+  "b": 121.41,
+  "off": 0.01,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.25,
+    1.94,
+    "Oh! What's that?"
+   ],
+   [
+    2.94,
+    4.54,
+    "A walking leaf!"
+   ],
+   [
+    6.34,
+    7.93,
+    "Who's under that leaf?"
+   ],
+   [
+    12.23,
+    15.17,
+    "A little mouse! Hello, little mouse!"
+   ],
+   [
+    17.97,
+    19.81,
+    "Are you chilly, little mouse?"
+   ],
+   [
+    22.41,
+    25.26,
+    "Can the mouse fit under the umbrella, little fox?"
+   ],
+   [
+    28.26,
+    31.14,
+    "Come on in, come on in… there!"
+   ],
+   [
+    33.04,
+    35.06,
+    "Ahh, that's better!"
+   ]
+  ],
+  "varn": []
+ },
+ "078-2-de": {
+  "fel": "film saknas"
+ },
+ "078-2-pl": {
+  "fel": "film saknas"
+ },
+ "026-1-en": {
+  "a": 42.15,
+  "b": 77.63,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.37,
+    4.01,
+    "Uh-oh. Not sleepy yet?"
+   ],
+   [
+    5.01,
+    7.49,
+    "Hmm… what can we do?"
+   ],
+   [
+    12.29,
+    15.08,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    22.69,
+    25.49,
+    "A pillow! Here you go, little zebra."
+   ],
+   [
+    29.09,
+    30.45,
+    "Thank you, crayon!"
+   ],
+   [
+    31.65,
+    32.75,
+    "Yay!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-1-de": {
+  "a": 41.57,
+  "b": 76.25,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.4,
+    3.78,
+    "Nanu? Noch gar nicht müde?"
+   ],
+   [
+    4.78,
+    6.77,
+    "Hm… was machen wir denn da?"
+   ],
+   [
+    11.57,
+    13.93,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    21.97,
+    24.68,
+    "Ein Kissen! Bitte schön, kleines Zebra."
+   ],
+   [
+    28.28,
+    29.81,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    31.01,
+    31.95,
+    "Juhu!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-1-pl": {
+  "a": 39.51,
+  "b": 73.53,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.22,
+    3.91,
+    "Oj, oj. Nie chce ci się jeszcze spać?"
+   ],
+   [
+    4.91,
+    6.82,
+    "Hmm… i co teraz?"
+   ],
+   [
+    11.62,
+    13.47,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    22.02,
+    24.37,
+    "Poduszka! Proszę, to dla ciebie."
+   ],
+   [
+    27.97,
+    29.22,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    30.42,
+    31.27,
+    "Hura!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-2-en": {
+  "a": 108.05,
+  "b": 134.74,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.0,
+    3.48,
+    "Uh-oh! Where did the zebra go?"
+   ],
+   [
+    9.28,
+    10.64,
+    "Peekaboo!"
+   ],
+   [
+    14.94,
+    16.17,
+    "Where's the zebra?"
+   ],
+   [
+    18.47,
+    20.71,
+    "Peekaboo! There you are!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-2-de": {
+  "a": 106.58,
+  "b": 132.18,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.0,
+    3.02,
+    "Huch! Wo ist denn das Zebra?"
+   ],
+   [
+    8.82,
+    9.93,
+    "Kuckuck!"
+   ],
+   [
+    14.23,
+    15.5,
+    "Wo ist das Zebra?"
+   ],
+   [
+    17.8,
+    19.62,
+    "Kuckuck! Da bist du ja!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-2-pl": {
+  "a": 102.92,
+  "b": 128.49,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.0,
+    2.77,
+    "Ojej! Gdzie jest zebra?"
+   ],
+   [
+    8.57,
+    10.17,
+    "A kuku!"
+   ],
+   [
+    14.47,
+    15.56,
+    "Gdzie jest zebra?"
+   ],
+   [
+    17.86,
+    19.59,
+    "A kuku! Jesteś!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-3-en": {
+  "a": 134.74,
+  "b": 162.91,
+  "off": 5.187,
+  "fast": "144.84-146.62:1600,148.72-151.03:1600",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.22,
+    4.94,
+    "Oh, a big yawn! Are you sleepy now?"
+   ],
+   [
+    9.14,
+    13.69,
+    "First, the lamp. Yawn… night-night, lamp!"
+   ],
+   [
+    19.19,
+    23.51,
+    "And now the moon. Yawn… night-night!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-3-de": {
+  "a": 132.18,
+  "b": 158.18,
+  "off": 5.21,
+  "fast": "141.74-143.33:1600,145.2-147.25:1600",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.22,
+    4.55,
+    "Oh, da gähnt aber jemand! Bist du jetzt müde?"
+   ],
+   [
+    8.75,
+    12.2,
+    "Erst die Lampe. Gähn… gute Nacht, Lampe!"
+   ],
+   [
+    17.7,
+    21.34,
+    "Und jetzt der Mond. Gähn… gute Nacht!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-3-pl": {
+  "a": 128.49,
+  "b": 153.77,
+  "off": -0.013,
+  "fast": "137.58-139.21:1600,141.13-143.23:1600",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.22,
+    4.05,
+    "Oho, ale ziewasz! Chce ci się spać?"
+   ],
+   [
+    8.25,
+    11.93,
+    "Najpierw lampka. Ziew… dobranoc, lampko!"
+   ],
+   [
+    17.43,
+    20.62,
+    "A teraz księżyc. Ziew… dobranoc!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-4-en": {
+  "a": 163.04,
+  "b": 205.12,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.51,
+    3.14,
+    "What are you looking for?"
+   ],
+   [
+    7.64,
+    9.77,
+    "Oh! Your teddy!"
+   ],
+   [
+    12.97,
+    16.49,
+    "Oh no, it's lost! Can you help?"
+   ],
+   [
+    17.09,
+    19.67,
+    "Where's the teddy? Can you see it?"
+   ],
+   [
+    27.47,
+    30.52,
+    "Yes! There it is! There's the teddy!"
+   ],
+   [
+    37.62,
+    41.46,
+    "Yawn… night-night, teddy!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-4-de": {
+  "a": 158.3,
+  "b": 197.76,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.52,
+    2.61,
+    "Was suchst du denn?"
+   ],
+   [
+    7.11,
+    9.32,
+    "Ach so! Deinen Teddy!"
+   ],
+   [
+    12.52,
+    15.53,
+    "Oje, er ist weg! Hilfst du dem Zebra?"
+   ],
+   [
+    16.13,
+    18.11,
+    "Wo ist der Teddy? Siehst du ihn?"
+   ],
+   [
+    25.91,
+    28.35,
+    "Ja, da ist er! Da ist der Teddy!"
+   ],
+   [
+    35.45,
+    38.53,
+    "Gähn… gute Nacht, Teddy!"
+   ]
+  ],
+  "varn": []
+ },
+ "026-4-pl": {
+  "a": 153.89,
+  "b": 190.71,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.52,
+    2.49,
+    "Czego szukasz?"
+   ],
+   [
+    6.99,
+    8.29,
+    "Aha! Misia!"
+   ],
+   [
+    11.49,
+    13.81,
+    "Ojej, zgubił się! Pomożesz?"
+   ],
+   [
+    14.41,
+    16.3,
+    "Gdzie jest miś? Widzisz go?"
+   ],
+   [
+    24.1,
+    25.81,
+    "Jest! Tam jest miś!"
+   ],
+   [
+    32.91,
+    35.82,
+    "Ziew… dobranoc, misiu!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-1-en": {
+  "a": 26.12,
+  "b": 61.77,
+  "off": 5.184,
+  "fast": "",
+  "motiv": "35.32-54.27:330",
+  "kam": "",
+  "srt": [
+   [
+    1.8,
+    4.28,
+    "Whoa! So many toys!"
+   ],
+   [
+    10.58,
+    13.76,
+    "Ooh, look! What's the crayon drawing?"
+   ],
+   [
+    21.28,
+    24.48,
+    "A basket! All for you, little zebra."
+   ],
+   [
+    28.38,
+    29.82,
+    "Thank you, crayon!"
+   ],
+   [
+    31.02,
+    32.28,
+    "Hooray!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-1-de": {
+  "a": 25.91,
+  "b": 60.69,
+  "off": 5.207,
+  "fast": "",
+  "motiv": "35.06-53.35:330",
+  "kam": "",
+  "srt": [
+   [
+    1.8,
+    4.23,
+    "Huch! So viele Spielsachen!"
+   ],
+   [
+    10.53,
+    13.64,
+    "Oh, schau mal! Was malt der Malstift denn da?"
+   ],
+   [
+    21.23,
+    23.77,
+    "Ein Korb! Bitte schön, kleines Zebra."
+   ],
+   [
+    27.67,
+    29.03,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    30.23,
+    31.41,
+    "Juhu!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-1-pl": {
+  "a": 25.14,
+  "b": 58.4,
+  "off": -0.016,
+  "fast": "",
+  "motiv": "33.66-51.53:330",
+  "kam": "",
+  "srt": [
+   [
+    1.8,
+    3.6,
+    "Ojej! Ile zabawek!"
+   ],
+   [
+    9.9,
+    11.71,
+    "Patrz! Co kredka rysuje?"
+   ],
+   [
+    20.6,
+    22.72,
+    "Koszyk! Proszę, to dla ciebie."
+   ],
+   [
+    26.62,
+    27.91,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    29.11,
+    29.89,
+    "Hura!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-2-en": {
+  "a": 61.8,
+  "b": 100.11,
+  "off": 5.184,
+  "fast": "",
+  "motiv": "78.52-94.51:1210",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.26,
+    "Cleanup time?"
+   ],
+   [
+    6.56,
+    10.0,
+    "Oh dear. No tidying up?"
+   ],
+   [
+    11.0,
+    13.01,
+    "Hmm… what now?"
+   ],
+   [
+    17.31,
+    19.42,
+    "Oh! The crayon is back!"
+   ],
+   [
+    26.41,
+    29.13,
+    "A radio! Let's listen to a song!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-2-de": {
+  "a": 60.72,
+  "b": 98.35,
+  "off": 5.207,
+  "fast": "",
+  "motiv": "77.17-92.75:1210",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.87,
+    "Na, wollen wir aufräumen?"
+   ],
+   [
+    7.17,
+    9.8,
+    "Nanu? Keine Lust zum Aufräumen?"
+   ],
+   [
+    10.8,
+    12.74,
+    "Hm… was machen wir denn da?"
+   ],
+   [
+    17.04,
+    19.12,
+    "Oh! Da ist der Malstift wieder!"
+   ],
+   [
+    26.14,
+    28.45,
+    "Ein Radio! Wollen wir Musik hören?"
+   ]
+  ],
+  "varn": []
+ },
+ "027-2-pl": {
+  "a": 58.43,
+  "b": 95.24,
+  "off": -0.016,
+  "fast": "",
+  "motiv": "74.34-89.64:1210",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.47,
+    "Czas na sprzątanie?"
+   ],
+   [
+    6.77,
+    9.38,
+    "Oj, oj. Nie chce ci się sprzątać?"
+   ],
+   [
+    10.38,
+    12.2,
+    "Hmm… i co teraz?"
+   ],
+   [
+    16.5,
+    18.09,
+    "O! Kredka wróciła!"
+   ],
+   [
+    25.6,
+    27.63,
+    "Radio! Posłuchajmy muzyki!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-3-en": {
+  "a": 118.0,
+  "b": 149.89,
+  "off": 5.184,
+  "fast": "",
+  "motiv": "131.98-136.36:440,140.54-146.96:440",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.76,
+    "Ready to tidy up now?"
+   ],
+   [
+    7.06,
+    9.18,
+    "First, the car and the duck."
+   ],
+   [
+    17.27,
+    17.94,
+    "One,"
+   ],
+   [
+    25.67,
+    27.71,
+    "two… in the basket!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-3-de": {
+  "a": 115.06,
+  "b": 146.58,
+  "off": 5.207,
+  "fast": "",
+  "motiv": "129.08-133.36:440,137.44-143.71:440",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.96,
+    "Na, räumen wir jetzt auf?"
+   ],
+   [
+    7.26,
+    8.9,
+    "Erst das Auto und die Ente."
+   ],
+   [
+    16.99,
+    17.66,
+    "Eins,"
+   ],
+   [
+    25.39,
+    27.34,
+    "zwei… rein in den Korb!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-3-pl": {
+  "a": 111.67,
+  "b": 142.67,
+  "off": -0.016,
+  "fast": "",
+  "motiv": "125.28-129.54:440,133.59-139.82:440",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.6,
+    "To co, sprzątamy?"
+   ],
+   [
+    6.9,
+    8.82,
+    "Najpierw autko i kaczuszka."
+   ],
+   [
+    16.91,
+    17.54,
+    "Raz,"
+   ],
+   [
+    25.31,
+    26.83,
+    "dwa… do koszyka!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-4-en": {
+  "a": 187.91,
+  "b": 226.91,
+  "off": 5.184,
+  "fast": "",
+  "motiv": "187.93-202.24:1150,207.34-226.92:1010",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.58,
+    "Can you help the zebra find the ball?"
+   ],
+   [
+    10.69,
+    13.57,
+    "Yes, there it is! Under the bed!"
+   ],
+   [
+    19.77,
+    23.77,
+    "Let's play a little! Roll, roll… to you!"
+   ],
+   [
+    27.67,
+    29.35,
+    "Can you roll it back?"
+   ],
+   [
+    33.35,
+    35.83,
+    "Roll, roll… to the zebra!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-4-de": {
+  "a": 183.48,
+  "b": 220.85,
+  "off": 5.207,
+  "fast": "",
+  "motiv": "183.5-197.58:1150,202.33-220.86:1010",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.63,
+    "Hilfst du dem Zebra? Siehst du den Ball?"
+   ],
+   [
+    10.73,
+    12.98,
+    "Ja, da ist er! Unter dem Bett!"
+   ],
+   [
+    19.19,
+    22.61,
+    "Komm, wir spielen! Rollen, rollen… zu dir!"
+   ],
+   [
+    26.52,
+    27.93,
+    "Rollst du den Ball zurück?"
+   ],
+   [
+    31.93,
+    34.2,
+    "Rollen, rollen… zum Zebra!"
+   ]
+  ],
+  "varn": []
+ },
+ "027-4-pl": {
+  "a": 179.98,
+  "b": 215.02,
+  "off": -0.016,
+  "fast": "",
+  "motiv": "180.0-193.21:1150,197.57-215.03:1010",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.05,
+    "Pomożesz zebrze znaleźć piłkę?"
+   ],
+   [
+    10.16,
+    11.73,
+    "Jest! Pod łóżkiem!"
+   ],
+   [
+    17.93,
+    20.7,
+    "Pobawimy się? Turlu, turlu… do ciebie!"
+   ],
+   [
+    24.6,
+    26.0,
+    "Poturlasz ją z powrotem?"
+   ],
+   [
+    30.0,
+    31.87,
+    "Turlu, turlu… do zebry!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-1-en": {
+  "a": 45.74,
+  "b": 77.77,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "45.02-79.21:0.92,925,540",
+  "srt": [
+   [
+    1.3,
+    4.1,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    13.7,
+    16.36,
+    "A hat! Here you go, little lamb."
+   ],
+   [
+    18.86,
+    20.22,
+    "Thank you, crayon!"
+   ],
+   [
+    22.42,
+    23.49,
+    "Do you like it?"
+   ],
+   [
+    27.09,
+    28.53,
+    "On goes the hat!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-1-de": {
+  "a": 44.84,
+  "b": 76.71,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "44.17-78.14:0.92,925,540",
+  "srt": [
+   [
+    1.3,
+    3.76,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    13.36,
+    15.84,
+    "Eine Mütze! Bitte schön, kleines Lamm."
+   ],
+   [
+    18.34,
+    19.81,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    22.01,
+    22.88,
+    "Gefällt sie dir?"
+   ],
+   [
+    26.48,
+    28.37,
+    "Und jetzt… Mütze auf!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-1-pl": {
+  "a": 43.29,
+  "b": 72.92,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "42.65-74.34:0.92,925,540",
+  "srt": [
+   [
+    1.3,
+    3.11,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    12.71,
+    14.53,
+    "Czapka! Proszę, baranku."
+   ],
+   [
+    17.03,
+    18.32,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    20.52,
+    21.37,
+    "Podoba ci się?"
+   ],
+   [
+    24.97,
+    26.13,
+    "Czapka na główkę!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-2-en": {
+  "a": 77.77,
+  "b": 99.43,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.7,
+    2.58,
+    "Oh! Where's the lamb?"
+   ],
+   [
+    8.18,
+    9.14,
+    "Peekaboo!"
+   ],
+   [
+    13.24,
+    14.39,
+    "Where's the lamb?"
+   ],
+   [
+    16.64,
+    18.16,
+    "Peekaboo!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-2-de": {
+  "a": 76.71,
+  "b": 97.85,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.7,
+    2.51,
+    "Huch! Wo ist denn das Lamm?"
+   ],
+   [
+    8.11,
+    8.58,
+    "Kuckuck!"
+   ],
+   [
+    12.68,
+    14.15,
+    "Wo ist das Lamm?"
+   ],
+   [
+    16.4,
+    17.64,
+    "Kuckuck!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-2-pl": {
+  "a": 72.92,
+  "b": 94.33,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.7,
+    2.43,
+    "Och! Gdzie jest baranek?"
+   ],
+   [
+    8.03,
+    8.94,
+    "A kuku!"
+   ],
+   [
+    13.04,
+    14.26,
+    "Gdzie jest baranek?"
+   ],
+   [
+    16.51,
+    17.91,
+    "A kuku!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-3-en": {
+  "a": 121.24,
+  "b": 151.71,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "128.86-144.65:1.3,1500,662",
+  "srt": [
+   [
+    0.3,
+    3.52,
+    "Uh-oh! And the boots? Where did they go?"
+   ],
+   [
+    7.92,
+    11.13,
+    "Can you help the lamb? Can you find the boots?"
+   ],
+   [
+    17.83,
+    20.31,
+    "There they are! Behind the stool!"
+   ],
+   [
+    24.41,
+    26.97,
+    "Pull, pull… and on!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-3-de": {
+  "a": 119.35,
+  "b": 147.63,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "126.46-140.83:1.3,1500,662",
+  "srt": [
+   [
+    0.3,
+    3.01,
+    "Oh! Und die Stiefel? Wo sind sie denn?"
+   ],
+   [
+    7.41,
+    9.68,
+    "Hilfst du dem Lamm? Siehst du die Stiefel?"
+   ],
+   [
+    16.38,
+    18.38,
+    "Da sind sie! Hinter dem Hocker!"
+   ],
+   [
+    22.48,
+    24.78,
+    "Ziehen, ziehen… und an!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-3-pl": {
+  "a": 116.66,
+  "b": 144.71,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "123.58-137.6:1.3,1500,662",
+  "srt": [
+   [
+    0.3,
+    2.82,
+    "Ojej! A kaloszki? Gdzie się podziały?"
+   ],
+   [
+    7.22,
+    9.47,
+    "Pomożesz barankowi? Widzisz kaloszki?"
+   ],
+   [
+    16.17,
+    17.84,
+    "Są! Za stołeczkiem!"
+   ],
+   [
+    21.94,
+    24.55,
+    "Wciągamy, wciągamy… i już!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-4-en": {
+  "a": 151.71,
+  "b": 178.53,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.6,
+    4.27,
+    "All dressed, little lamb! Ready to stomp in your boots?"
+   ],
+   [
+    8.27,
+    10.19,
+    "Stomp, stomp, stomp!"
+   ],
+   [
+    14.49,
+    17.61,
+    "Bye-bye, little lamb! Bye-bye, red hat!"
+   ],
+   [
+    21.21,
+    23.92,
+    "Have fun outside! See you soon!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-4-de": {
+  "a": 147.63,
+  "b": 173.31,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.6,
+    4.64,
+    "Fertig angezogen, kleines Lamm! Kannst du mit den Stiefeln stampfen?"
+   ],
+   [
+    8.64,
+    10.37,
+    "Stampf, stampf, stampf!"
+   ],
+   [
+    14.67,
+    17.11,
+    "Tschüss, kleines Lamm! Tschüss, rote Mütze!"
+   ],
+   [
+    20.71,
+    22.78,
+    "Viel Spaß draußen! Bis bald!"
+   ]
+  ],
+  "varn": []
+ },
+ "024-4-pl": {
+  "a": 144.71,
+  "b": 167.8,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.6,
+    3.26,
+    "Już ubrany! Potupiesz w kaloszkach, baranku?"
+   ],
+   [
+    7.26,
+    8.21,
+    "Tup, tup, tup!"
+   ],
+   [
+    12.51,
+    14.64,
+    "Pa, pa, baranku! Pa, pa, czapko!"
+   ],
+   [
+    18.24,
+    20.19,
+    "Miłej zabawy! Do zobaczenia!"
+   ]
+  ],
+  "varn": []
+ },
+ "046-1-en": {
+  "a": 109.79,
+  "b": 148.64,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    2.0,
+    6.41,
+    "First the leopard. Listen, listen… thump, thump!"
+   ],
+   [
+    9.41,
+    13.95,
+    "Now the bunny. Listen, listen… thump, thump!"
+   ],
+   [
+    16.95,
+    18.71,
+    "Ooh! A little cold?"
+   ],
+   [
+    19.36,
+    21.94,
+    "And it tickles! Ha-ha!"
+   ],
+   [
+    26.59,
+    29.37,
+    "There! The doctor heard your tummy."
+   ],
+   [
+    29.69,
+    32.17,
+    "You did so well, bunny!"
+   ],
+   [
+    36.35,
+    38.35,
+    "Can you show me your tummy?"
+   ]
+  ],
+  "varn": []
+ },
+ "046-1-de": {
+  "a": 107.11,
+  "b": 145.03,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    2.0,
+    6.42,
+    "Erst mal der Leopard. Horch, horch… bumm, bumm!"
+   ],
+   [
+    9.42,
+    13.57,
+    "Jetzt der Hase. Horch, horch… bumm, bumm!"
+   ],
+   [
+    16.57,
+    18.69,
+    "Ooh! Ein bisschen kalt?"
+   ],
+   [
+    18.99,
+    21.42,
+    "Und das kitzelt! Haha!"
+   ],
+   [
+    26.42,
+    29.28,
+    "Prima! Die Ärztin hat deinen Bauch abgehört."
+   ],
+   [
+    29.48,
+    31.84,
+    "Das machst du ganz toll, kleiner Hase!"
+   ],
+   [
+    36.14,
+    37.42,
+    "Wo ist denn dein Bauch?"
+   ]
+  ],
+  "varn": []
+ },
+ "046-1-pl": {
+  "a": 102.81,
+  "b": 140.35,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    2.0,
+    6.34,
+    "Najpierw lamparcik. Słuchamy, słuchamy… bum, bum!"
+   ],
+   [
+    9.34,
+    13.74,
+    "Teraz króliczek. Słuchamy, słuchamy… bum, bum!"
+   ],
+   [
+    16.74,
+    18.75,
+    "Och! Zimny ten stetoskop?"
+   ],
+   [
+    19.05,
+    21.3,
+    "I łaskocze! Ha, ha!"
+   ],
+   [
+    26.3,
+    29.1,
+    "Super! Pani doktor posłuchała brzuszka."
+   ],
+   [
+    29.3,
+    31.19,
+    "Świetnie ci idzie, króliczku!"
+   ],
+   [
+    35.49,
+    37.04,
+    "A gdzie jest twój brzuszek?"
+   ]
+  ],
+  "varn": []
+ },
+ "046-2-en": {
+  "a": 196.66,
+  "b": 242.15,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.8,
+    3.26,
+    "Ha-ha! Back up it goes."
+   ],
+   [
+    9.06,
+    11.31,
+    "Next, let's look in the mouth!"
+   ],
+   [
+    13.91,
+    20.58,
+    "First the leopard. Open wide… oh! The leopard can't open wide!"
+   ],
+   [
+    25.48,
+    29.02,
+    "Now the bunny. Open wide… aaah!"
+   ],
+   [
+    32.02,
+    34.8,
+    "Great! Can you open wide too?"
+   ],
+   [
+    38.8,
+    39.8,
+    "Aaah!"
+   ]
+  ],
+  "varn": []
+ },
+ "046-2-de": {
+  "a": 193.36,
+  "b": 235.4,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.8,
+    2.6,
+    "Haha! Und wieder hoch!"
+   ],
+   [
+    8.4,
+    10.02,
+    "Jetzt schauen wir in den Mund!"
+   ],
+   [
+    12.62,
+    17.82,
+    "Erst mal der Leopard. Mund auf… oh! Der geht ja gar nicht auf!"
+   ],
+   [
+    22.72,
+    25.93,
+    "Jetzt der Hase. Mund auf… aaah!"
+   ],
+   [
+    28.93,
+    31.47,
+    "Super! Machst du auch mal den Mund auf?"
+   ],
+   [
+    35.47,
+    36.33,
+    "Aaah!"
+   ]
+  ],
+  "varn": []
+ },
+ "046-2-pl": {
+  "a": 186.66,
+  "b": 228.92,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.8,
+    2.61,
+    "Ha, ha! I znowu w górę!"
+   ],
+   [
+    8.41,
+    10.26,
+    "A teraz zajrzymy do buzi!"
+   ],
+   [
+    12.86,
+    18.4,
+    "Najpierw lamparcik. Buzia szeroko… och! Lamparcik nie otwiera buzi!"
+   ],
+   [
+    23.3,
+    26.49,
+    "Teraz króliczek. Buzia szeroko… aaa!"
+   ],
+   [
+    29.49,
+    31.79,
+    "Brawo! A ty też otworzysz buzię?"
+   ],
+   [
+    35.79,
+    36.61,
+    "Aaa!"
+   ]
+  ],
+  "varn": []
+ },
+ "046-3-en": {
+  "a": 242.15,
+  "b": 282.17,
+  "off": 5.187,
+  "fast": "272.5-278.83:700,278.83-279.92:1000",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.41,
+    3.65,
+    "Uh-oh! Where's the leopard?"
+   ],
+   [
+    7.75,
+    10.61,
+    "Hmm… where did the leopard go?"
+   ],
+   [
+    14.71,
+    18.23,
+    "Can you help the bunny? Can you see the leopard?"
+   ],
+   [
+    24.13,
+    26.6,
+    "There it is! Behind the stool!"
+   ],
+   [
+    31.4,
+    33.0,
+    "There you are, leopard!"
+   ],
+   [
+    36.9,
+    39.52,
+    "Look! The crayon is drawing again."
+   ]
+  ],
+  "varn": []
+ },
+ "046-3-de": {
+  "a": 235.4,
+  "b": 273.58,
+  "off": 5.21,
+  "fast": "263.62-270.31:700,270.31-271.39:1000",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.39,
+    3.75,
+    "Oje! Wo ist denn der Leopard?"
+   ],
+   [
+    7.85,
+    9.78,
+    "Hm… wo ist er nur hin?"
+   ],
+   [
+    13.88,
+    16.48,
+    "Hilfst du dem Hasen? Siehst du den Leoparden?"
+   ],
+   [
+    22.38,
+    24.46,
+    "Da ist er ja! Hinter dem Hocker!"
+   ],
+   [
+    29.26,
+    31.23,
+    "Da bist du ja, kleiner Leopard!"
+   ],
+   [
+    35.13,
+    37.68,
+    "Schau mal! Der Malstift malt noch was."
+   ]
+  ],
+  "varn": []
+ },
+ "046-3-pl": {
+  "a": 228.92,
+  "b": 265.39,
+  "off": 5.21,
+  "fast": "256.42-262.76:700,262.76-263.73:1000",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.45,
+    3.4,
+    "Ojej! Gdzie jest lamparcik?"
+   ],
+   [
+    7.5,
+    9.41,
+    "Hmm… gdzie on się schował?"
+   ],
+   [
+    13.51,
+    16.1,
+    "Pomożesz króliczkowi? Widzisz lamparcika?"
+   ],
+   [
+    22.0,
+    23.75,
+    "Jest! Za schodkami!"
+   ],
+   [
+    28.55,
+    30.17,
+    "Tu jesteś, lamparciku!"
+   ],
+   [
+    34.07,
+    35.97,
+    "Patrz! Kredka znowu rysuje."
+   ]
+  ],
+  "varn": []
+ },
+ "028-1-en": {
+  "a": 33.07,
+  "b": 76.95,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.54,
+    3.29,
+    "Uh-oh! The sand is falling down!"
+   ],
+   [
+    7.59,
+    10.28,
+    "Aww. The sand won't stay up."
+   ],
+   [
+    11.28,
+    13.54,
+    "Hmm… what can we do?"
+   ],
+   [
+    17.74,
+    20.62,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    30.22,
+    33.02,
+    "A bucket! Here you go, little leopard."
+   ],
+   [
+    36.42,
+    37.78,
+    "Thank you, crayon!"
+   ],
+   [
+    38.78,
+    39.95,
+    "Yay!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-1-de": {
+  "a": 33.4,
+  "b": 75.43,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.71,
+    2.7,
+    "Ups! Der Sand rutscht runter!"
+   ],
+   [
+    7.0,
+    9.38,
+    "Och. Der Sand hält einfach nicht."
+   ],
+   [
+    10.38,
+    12.46,
+    "Hm… was machen wir denn da?"
+   ],
+   [
+    16.66,
+    18.98,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    28.58,
+    31.31,
+    "Ein Eimer! Bitte schön, kleiner Leopard."
+   ],
+   [
+    34.71,
+    36.17,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    37.17,
+    38.1,
+    "Juhu!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-1-pl": {
+  "a": 32.74,
+  "b": 73.59,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.71,
+    2.72,
+    "Ojej! Piasek się sypie!"
+   ],
+   [
+    7.02,
+    9.48,
+    "Oj. Piasek nie chce się trzymać."
+   ],
+   [
+    10.48,
+    12.32,
+    "Hmm… i co teraz?"
+   ],
+   [
+    16.52,
+    18.42,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    28.02,
+    30.28,
+    "Wiaderko! Proszę, lamparciku."
+   ],
+   [
+    33.68,
+    35.04,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    36.04,
+    36.92,
+    "Hura!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-2-en": {
+  "a": 81.6,
+  "b": 120.07,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.92,
+    4.44,
+    "Whoa! A bucket on your head!"
+   ],
+   [
+    8.54,
+    10.73,
+    "Ha-ha! A bucket hat!"
+   ],
+   [
+    17.53,
+    18.9,
+    "Ready to build now?"
+   ],
+   [
+    23.37,
+    27.51,
+    "First, a sandcastle. Pat, pat… ta-da!"
+   ],
+   [
+    32.26,
+    35.62,
+    "And another one. Pat, pat… ta-da!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-2-de": {
+  "a": 79.99,
+  "b": 118.33,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    2.01,
+    4.11,
+    "Huch! Ein Eimer auf dem Kopf!"
+   ],
+   [
+    8.21,
+    10.51,
+    "Der Eimer ist ein Hut!"
+   ],
+   [
+    17.31,
+    18.95,
+    "Na, wollen wir jetzt bauen?"
+   ],
+   [
+    24.15,
+    27.46,
+    "Erst ein Sandkuchen. Klopf, klopf… tada!"
+   ],
+   [
+    32.5,
+    35.48,
+    "Und noch einer. Klopf, klopf… tada!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-2-pl": {
+  "a": 78.12,
+  "b": 115.4,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    2.04,
+    4.0,
+    "Ups! Wiaderko na główce!"
+   ],
+   [
+    8.1,
+    10.14,
+    "Ha, ha! Czapka z wiaderka!"
+   ],
+   [
+    16.94,
+    18.24,
+    "To co, budujemy?"
+   ],
+   [
+    23.07,
+    26.55,
+    "Najpierw babka z piasku. Klep, klep… babka!"
+   ],
+   [
+    31.61,
+    34.41,
+    "I jeszcze jedna. Klep, klep… babka!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-3-en": {
+  "a": 120.07,
+  "b": 160.42,
+  "off": 5.187,
+  "fast": "153.94-156.44:660",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.85,
+    4.13,
+    "Uh-oh! Where's the shovel? Where did it go?"
+   ],
+   [
+    8.63,
+    11.78,
+    "Can you help the leopard? Can you see the shovel?"
+   ],
+   [
+    17.58,
+    19.94,
+    "There it is! Behind the bucket!"
+   ],
+   [
+    26.09,
+    28.25,
+    "Pat, pat… ta-da!"
+   ],
+   [
+    32.45,
+    35.46,
+    "Wow! Three sandcastles!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-3-de": {
+  "a": 118.33,
+  "b": 156.27,
+  "off": 5.21,
+  "fast": "150.27-152.59:660",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.84,
+    3.45,
+    "Huch! Und die Schaufel? Wo ist sie denn?"
+   ],
+   [
+    7.95,
+    10.69,
+    "Hilfst du dem Leoparden? Siehst du die Schaufel?"
+   ],
+   [
+    16.49,
+    18.45,
+    "Da ist sie! Hinter dem Eimer!"
+   ],
+   [
+    24.6,
+    26.49,
+    "Klopf, klopf… tada!"
+   ],
+   [
+    30.69,
+    33.0,
+    "Wow! Drei Sandkuchen!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-3-pl": {
+  "a": 115.4,
+  "b": 152.67,
+  "off": -0.013,
+  "fast": "146.93-149.15:660",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.83,
+    3.7,
+    "Ojej! A gdzie łopatka? Gdzie się podziała?"
+   ],
+   [
+    8.2,
+    10.74,
+    "Pomożesz lamparcikowi? Widzisz łopatkę?"
+   ],
+   [
+    16.54,
+    18.26,
+    "Jest! Za wiaderkiem!"
+   ],
+   [
+    24.41,
+    26.17,
+    "Klep, klep… babka!"
+   ],
+   [
+    30.37,
+    32.3,
+    "O rety! Trzy babki!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-4-en": {
+  "a": 193.04,
+  "b": 234.75,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.8,
+    3.41,
+    "Look! The crayon is drawing again!"
+   ],
+   [
+    13.01,
+    15.9,
+    "A floatie! Here you go, little leopard."
+   ],
+   [
+    19.5,
+    21.02,
+    "Thank you, crayon!"
+   ],
+   [
+    30.52,
+    32.5,
+    "Look at you float!"
+   ],
+   [
+    33.6,
+    37.2,
+    "Splash, splash! Swimming time!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-4-de": {
+  "a": 187.25,
+  "b": 228.11,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.78,
+    3.14,
+    "Schau mal, der Malstift malt noch was!"
+   ],
+   [
+    12.74,
+    15.67,
+    "Ein Schwimmring! Bitte schön, kleiner Leopard."
+   ],
+   [
+    19.27,
+    20.54,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    30.04,
+    31.98,
+    "Hui, du schwimmst ja!"
+   ],
+   [
+    33.08,
+    36.33,
+    "Platsch, platsch! Jetzt wird gebadet!"
+   ]
+  ],
+  "varn": []
+ },
+ "028-4-pl": {
+  "a": 182.71,
+  "b": 221.74,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.75,
+    2.82,
+    "Zobacz! Kredka znowu rysuje!"
+   ],
+   [
+    12.42,
+    14.92,
+    "Kółko do pływania! Proszę, lamparciku."
+   ],
+   [
+    18.52,
+    19.85,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    29.35,
+    30.97,
+    "Ale ładnie pływasz!"
+   ],
+   [
+    32.07,
+    34.42,
+    "Chlup, chlup! Kąpiemy się!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-1-en": {
+  "a": 36.06,
+  "b": 80.73,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.37,
+    3.09,
+    "Uh-oh! The apple is rolling away!"
+   ],
+   [
+    8.49,
+    11.51,
+    "Oh dear. There goes another one!"
+   ],
+   [
+    12.51,
+    14.75,
+    "Hmm… what can we do?"
+   ],
+   [
+    18.95,
+    21.68,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    31.28,
+    34.23,
+    "A basket! Here you go, little leopard."
+   ],
+   [
+    37.63,
+    38.99,
+    "Thank you, crayon!"
+   ],
+   [
+    39.99,
+    41.03,
+    "Hooray!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-1-de": {
+  "a": 35.34,
+  "b": 77.56,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.5,
+    2.43,
+    "Huch! Der Apfel rollt ja weg!"
+   ],
+   [
+    7.83,
+    9.84,
+    "Oje! Und noch einer!"
+   ],
+   [
+    10.84,
+    12.87,
+    "Hm… was machen wir denn da?"
+   ],
+   [
+    17.07,
+    19.52,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    29.12,
+    31.77,
+    "Ein Korb! Bitte schön, kleiner Leopard."
+   ],
+   [
+    35.17,
+    36.62,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    37.62,
+    38.59,
+    "Juhu!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-1-pl": {
+  "a": 34.33,
+  "b": 75.32,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.51,
+    2.42,
+    "Oj! Jabłko nam ucieka!"
+   ],
+   [
+    7.82,
+    10.09,
+    "Ojej! Drugie też ucieka!"
+   ],
+   [
+    11.09,
+    12.92,
+    "Hmm… i co teraz?"
+   ],
+   [
+    17.12,
+    19.12,
+    "Patrz! Kredka coś rysuje!"
+   ],
+   [
+    28.72,
+    30.75,
+    "Koszyk! Proszę, lamparciku."
+   ],
+   [
+    34.15,
+    35.48,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    36.48,
+    37.36,
+    "Hura!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-2-en": {
+  "a": 127.98,
+  "b": 167.98,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.97,
+    3.93,
+    "A step stool! Here you go, little leopard."
+   ],
+   [
+    7.33,
+    8.45,
+    "Thank you, crayon!"
+   ],
+   [
+    12.45,
+    15.33,
+    "Up the step stool we go! Hop, hop!"
+   ],
+   [
+    19.94,
+    23.77,
+    "First, one apple. Into the basket… plop!"
+   ],
+   [
+    32.27,
+    35.61,
+    "And one more. Into the basket… plop!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-2-de": {
+  "a": 122.52,
+  "b": 161.3,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.97,
+    3.57,
+    "Ein Hocker! Bitte schön, kleiner Leopard."
+   ],
+   [
+    6.97,
+    8.37,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    12.37,
+    14.38,
+    "Rauf auf den Hocker! Hopp, hopp!"
+   ],
+   [
+    19.52,
+    22.71,
+    "Erst mal ein Apfel. Rein in den Korb… plopp!"
+   ],
+   [
+    31.77,
+    34.46,
+    "Und noch einer. Rein in den Korb… plopp!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-2-pl": {
+  "a": 118.77,
+  "b": 157.18,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.95,
+    3.25,
+    "Schodki! Proszę, lamparciku."
+   ],
+   [
+    6.65,
+    7.99,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    11.99,
+    14.09,
+    "Wchodzimy na schodki! Hop, hop!"
+   ],
+   [
+    19.1,
+    22.42,
+    "Najpierw jedno jabłko. Do koszyka… pyk!"
+   ],
+   [
+    30.92,
+    33.61,
+    "I jeszcze jedno. Do koszyka… pyk!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-3-en": {
+  "a": 169.61,
+  "b": 216.79,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.49,
+    4.41,
+    "Uh-oh! One more apple. Where did it go?"
+   ],
+   [
+    8.91,
+    12.17,
+    "Can you help the leopard? Can you see the apple?"
+   ],
+   [
+    19.97,
+    22.39,
+    "There it is! Behind the tree!"
+   ],
+   [
+    34.39,
+    36.54,
+    "Into the basket… plop!"
+   ],
+   [
+    40.84,
+    43.32,
+    "Yay! The basket is full!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-3-de": {
+  "a": 162.82,
+  "b": 207.81,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.66,
+    3.85,
+    "Huch! Ein Apfel fehlt noch. Wo ist er denn hin?"
+   ],
+   [
+    8.35,
+    10.99,
+    "Hilfst du dem Leoparden? Siehst du den Apfel?"
+   ],
+   [
+    18.79,
+    20.92,
+    "Da ist er ja! Hinter dem Baum!"
+   ],
+   [
+    32.92,
+    34.62,
+    "Rein in den Korb… plopp!"
+   ],
+   [
+    38.92,
+    41.06,
+    "Geschafft! Der Korb ist voll!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-3-pl": {
+  "a": 158.57,
+  "b": 201.98,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.86,
+    3.16,
+    "Oj! A gdzie jest ostatnie jabłko?"
+   ],
+   [
+    7.66,
+    10.26,
+    "Pomożesz lamparcikowi? Widzisz jabłko?"
+   ],
+   [
+    18.06,
+    19.63,
+    "Jest! Za drzewem!"
+   ],
+   [
+    31.63,
+    33.14,
+    "Do koszyka… pyk!"
+   ],
+   [
+    37.44,
+    39.46,
+    "Hura! Koszyk jest pełny!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-4-en": {
+  "a": 218.24,
+  "b": 250.21,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.19,
+    3.51,
+    "Whoa! Up into the tree!"
+   ],
+   [
+    7.81,
+    9.13,
+    "Where's the leopard?"
+   ],
+   [
+    16.43,
+    18.17,
+    "Peekaboo!"
+   ],
+   [
+    21.87,
+    23.11,
+    "Where's the leopard?"
+   ],
+   [
+    25.41,
+    27.59,
+    "Peekaboo! There you are!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-4-de": {
+  "a": 209.21,
+  "b": 240.3,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.17,
+    3.12,
+    "Hui! Rauf auf den Baum!"
+   ],
+   [
+    7.42,
+    8.93,
+    "Wo ist denn der Leopard?"
+   ],
+   [
+    16.23,
+    17.49,
+    "Kuckuck!"
+   ],
+   [
+    21.19,
+    22.69,
+    "Wo ist denn der Leopard?"
+   ],
+   [
+    24.99,
+    26.8,
+    "Kuckuck! Da bist du ja!"
+   ]
+  ],
+  "varn": []
+ },
+ "029-4-pl": {
+  "a": 203.36,
+  "b": 234.89,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.17,
+    3.02,
+    "Och! I hop na drzewo!"
+   ],
+   [
+    7.32,
+    8.62,
+    "Gdzie jest lamparcik?"
+   ],
+   [
+    15.92,
+    17.79,
+    "A kuku!"
+   ],
+   [
+    21.49,
+    22.93,
+    "Gdzie jest lamparcik?"
+   ],
+   [
+    25.23,
+    27.22,
+    "A kuku! Tu jesteś!"
+   ]
+  ],
+  "varn": []
+ },
+ "055-1-en": {
+  "a": 82.66,
+  "b": 126.78,
+  "off": 5.187,
+  "fast": "99.78-105.49:990,105.49-107.94:830,107.94-109.86:920,109.86-110.66:1080,110.66-116.99:1240,116.99-117.87:1030,117.87-122.51:790,122.51-127.84:900",
+  "motiv": "",
+  "kam": "82.16-84.82:1.25,1108,432;84.82-86.12:1.25,1108,432>0.9,1585,432;86.12-93.76:0.9,1585,432;93.76-94.84:0.9,1585,432>1.25,1072,432;94.84-99.78:1.25,1072,432",
+  "srt": [
+   [
+    0.2,
+    3.05,
+    "Look! The crayon is drawing something."
+   ],
+   [
+    11.75,
+    14.52,
+    "Whoa! A giant toothbrush!"
+   ],
+   [
+    18.12,
+    21.88,
+    "Too big! It won't fit in your mouth!"
+   ],
+   [
+    25.58,
+    27.54,
+    "Here comes the crayon again…"
+   ],
+   [
+    33.64,
+    37.4,
+    "A just-right toothbrush! Here you go, little fox."
+   ],
+   [
+    40.1,
+    41.62,
+    "Thank you, crayon!"
+   ]
+  ],
+  "varn": []
+ },
+ "055-1-de": {
+  "a": 76.2,
+  "b": 117.55,
+  "off": 5.187,
+  "fast": "92.77-97.99:990,97.99-100.22:830,100.22-101.91:920,101.91-102.62:1080,102.62-108.24:1240,108.24-109.03:1030,109.03-113.2:790,113.2-118.46:900",
+  "motiv": "",
+  "kam": "75.77-78.29:1.25,1108,432;78.29-79.54:1.25,1108,432>0.9,1585,432;79.54-86.93:0.9,1585,432;86.93-87.98:0.9,1585,432>1.25,1072,432;87.98-92.77:1.25,1072,432",
+  "srt": [
+   [
+    0.2,
+    2.7,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    11.4,
+    13.97,
+    "Huch! Eine Riesenzahnbürste!"
+   ],
+   [
+    17.57,
+    20.62,
+    "Zu groß! Die passt ja gar nicht in den Mund!"
+   ],
+   [
+    24.32,
+    25.38,
+    "Und noch mal!"
+   ],
+   [
+    31.48,
+    34.55,
+    "Noch eine Zahnbürste! Bitte schön, kleiner Fuchs."
+   ],
+   [
+    37.25,
+    38.85,
+    "Danke, lieber Malstift!"
+   ]
+  ],
+  "varn": []
+ },
+ "055-1-pl": {
+  "a": 73.13,
+  "b": 112.67,
+  "off": 5.21,
+  "fast": "89.0-93.87:990,93.87-95.96:830,95.96-97.81:920,97.81-98.58:1080,98.58-104.44:1240,104.44-105.11:1030,105.11-108.66:790,108.66-113.56:900",
+  "motiv": "",
+  "kam": "72.73-75.08:1.25,1108,432;75.08-76.25:1.25,1108,432>0.9,1585,432;76.25-83.2:0.9,1585,432;83.2-84.24:0.9,1585,432>1.25,1072,432;84.24-89.0:1.25,1072,432",
+  "srt": [
+   [
+    0.21,
+    2.04,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    10.74,
+    13.27,
+    "O rety! Jaka wielka szczoteczka!"
+   ],
+   [
+    16.87,
+    19.43,
+    "Za duża! Nie mieści się w buzi!"
+   ],
+   [
+    23.13,
+    24.82,
+    "Kredka rysuje jeszcze jedną!"
+   ],
+   [
+    30.92,
+    33.09,
+    "Nowa szczoteczka! Proszę, lisku."
+   ],
+   [
+    35.79,
+    37.03,
+    "Dziękujemy, kredko!"
+   ]
+  ],
+  "varn": []
+ },
+ "055-2-en": {
+  "a": 188.6,
+  "b": 214.96,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.5,
+    4.95,
+    "Top teeth first. Brush, brush… one, two, three!"
+   ],
+   [
+    7.65,
+    11.99,
+    "Now the bottom teeth. Brush, brush… one, two, three!"
+   ],
+   [
+    14.69,
+    18.77,
+    "And the front teeth! Brush, brush… one, two, three!"
+   ],
+   [
+    21.37,
+    23.45,
+    "Look! Shiny teeth!"
+   ]
+  ],
+  "varn": []
+ },
+ "055-2-de": {
+  "a": 175.51,
+  "b": 202.53,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.5,
+    5.05,
+    "Erst oben. Putz, putz… Eins… zwei… drei!"
+   ],
+   [
+    7.75,
+    12.19,
+    "Jetzt unten. Putz, putz… Eins… zwei… drei!"
+   ],
+   [
+    14.89,
+    19.36,
+    "Und jetzt vorne. Putz, putz… Eins… zwei… drei!"
+   ],
+   [
+    21.96,
+    24.11,
+    "Schau mal, wie die Zähne glänzen!"
+   ]
+  ],
+  "varn": []
+ },
+ "055-2-pl": {
+  "a": 167.76,
+  "b": 194.21,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.5,
+    5.15,
+    "Najpierw górne ząbki. Szoru, szoru… Raz… dwa… trzy!"
+   ],
+   [
+    7.85,
+    12.2,
+    "Teraz dolne ząbki. Szoru, szoru… Raz… dwa… trzy!"
+   ],
+   [
+    14.9,
+    19.11,
+    "I ząbki z przodu. Szoru, szoru… Raz… dwa… trzy!"
+   ],
+   [
+    21.71,
+    23.54,
+    "Zobacz, jak ząbki błyszczą!"
+   ]
+  ],
+  "varn": []
+ },
+ "057-1-en": {
+  "a": 126.38,
+  "b": 171.71,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.79,
+    4.22,
+    "Soap! Whoa, so many bubbles!"
+   ],
+   [
+    7.67,
+    10.19,
+    "Ha-ha! A bubble beard!"
+   ],
+   [
+    13.94,
+    16.98,
+    "Oh! Is that funny, kitty?"
+   ],
+   [
+    20.63,
+    24.65,
+    "First, the red paw. Scrub, scrub… gone!"
+   ],
+   [
+    27.8,
+    32.04,
+    "And now the yellow paw. Scrub, scrub… gone!"
+   ],
+   [
+    35.09,
+    37.33,
+    "Squeaky-clean paws!"
+   ],
+   [
+    41.38,
+    43.46,
+    "Ooh, so pretty!"
+   ]
+  ],
+  "varn": []
+ },
+ "057-1-de": {
+  "a": 118.4,
+  "b": 159.48,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.79,
+    3.76,
+    "Seife drauf! Huch, so viel Schaum!"
+   ],
+   [
+    7.21,
+    9.45,
+    "Haha! Ein Bart aus Schaum!"
+   ],
+   [
+    13.2,
+    15.56,
+    "Na, gefällt dir dein Bart?"
+   ],
+   [
+    19.21,
+    22.49,
+    "Erst die rote Pfote. Rubbel, rubbel… sauber!"
+   ],
+   [
+    25.64,
+    28.97,
+    "Jetzt die gelbe Pfote. Rubbel, rubbel… sauber!"
+   ],
+   [
+    32.02,
+    33.47,
+    "Saubere Pfoten!"
+   ],
+   [
+    37.52,
+    39.2,
+    "Ooh, wie schön!"
+   ]
+  ],
+  "varn": []
+ },
+ "057-1-pl": {
+  "a": 115.62,
+  "b": 155.85,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.79,
+    3.69,
+    "Mydlimy łapki. Ojej, ile piany!"
+   ],
+   [
+    7.14,
+    9.1,
+    "Ha, ha! Broda z piany!"
+   ],
+   [
+    12.85,
+    14.56,
+    "Fajna broda, co?"
+   ],
+   [
+    18.21,
+    21.85,
+    "Najpierw czerwona łapka. Myju, myju… czysta!"
+   ],
+   [
+    25.0,
+    28.26,
+    "Teraz żółta łapka. Myju, myju… czysta!"
+   ],
+   [
+    31.31,
+    32.73,
+    "Czyściutkie łapki!"
+   ],
+   [
+    36.78,
+    38.35,
+    "Och, jakie ładne!"
+   ]
+  ],
+  "varn": []
+ },
+ "057-2-en": {
+  "a": 171.87,
+  "b": 213.62,
+  "off": 5.187,
+  "fast": "182.25-201.34:935",
+  "motiv": "",
+  "kam": "201.38-210.2:1.1,1275,480;210.2-211.91:1.1,1275,480>1.9,1120,420;211.91-213.69:1.9,1120,420",
+  "srt": [
+   [
+    0.52,
+    5.19,
+    "Hmm… there's still a little blue somewhere. Where is it, kitty?"
+   ],
+   [
+    8.74,
+    12.34,
+    "Can you help the kitty? Can you see the blue spot?"
+   ],
+   [
+    17.34,
+    19.56,
+    "There it is! On the ear!"
+   ],
+   [
+    23.01,
+    26.72,
+    "Now the ear. Scrub, scrub… gone!"
+   ],
+   [
+    30.27,
+    31.95,
+    "Ooh! Bubbles!"
+   ],
+   [
+    34.4,
+    38.96,
+    "A red one… a yellow one… and a blue one. Pop!"
+   ]
+  ],
+  "varn": []
+ },
+ "057-2-de": {
+  "a": 159.61,
+  "b": 196.86,
+  "off": 5.187,
+  "fast": "167.52-184.82:935",
+  "motiv": "",
+  "kam": "184.86-193.66:1.1,1275,480;193.66-195.27:1.1,1275,480>1.9,1120,420;195.27-196.93:1.9,1120,420",
+  "srt": [
+   [
+    0.54,
+    3.12,
+    "Hm… irgendwo ist noch blaue Farbe!"
+   ],
+   [
+    6.67,
+    9.35,
+    "Hilfst du der Katze? Siehst du die blaue Farbe?"
+   ],
+   [
+    14.35,
+    16.02,
+    "Da ist sie! Am Ohr!"
+   ],
+   [
+    19.47,
+    22.46,
+    "Jetzt das Ohr. Rubbel, rubbel… sauber!"
+   ],
+   [
+    26.01,
+    27.94,
+    "Oh! Seifenblasen!"
+   ],
+   [
+    30.39,
+    34.46,
+    "Eine rote… eine gelbe… und eine blaue. Plopp!"
+   ]
+  ],
+  "varn": []
+ },
+ "057-2-pl": {
+  "a": 155.99,
+  "b": 192.79,
+  "off": 5.21,
+  "fast": "164.66-181.75:935",
+  "motiv": "",
+  "kam": "181.79-189.91:1.1,1275,480;189.91-191.35:1.1,1275,480>1.9,1120,420;191.35-192.85:1.9,1120,420",
+  "srt": [
+   [
+    0.53,
+    4.05,
+    "Hmm… została niebieska plamka. Tylko gdzie?"
+   ],
+   [
+    7.6,
+    10.22,
+    "Pomożesz kotkowi? Widzisz niebieską plamkę?"
+   ],
+   [
+    15.22,
+    16.68,
+    "Jest! Na uszku!"
+   ],
+   [
+    20.13,
+    23.01,
+    "Teraz uszko. Myju, myju… czyste!"
+   ],
+   [
+    26.56,
+    28.21,
+    "O! Bańki mydlane!"
+   ],
+   [
+    30.66,
+    34.0,
+    "Czerwona… żółta… i niebieska. Pyk!"
+   ]
+  ],
+  "varn": []
+ },
+ "059-1-en": {
+  "a": 69.62,
+  "b": 112.18,
+  "off": 5.187,
+  "fast": "68.49-82.57:860,83.47-87.4:860,87.4-92.86:880,92.86-97.97:860",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.17,
+    3.15,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    8.15,
+    11.14,
+    "A basket! Here you go, little fox."
+   ],
+   [
+    14.04,
+    15.38,
+    "Thank you, crayon!"
+   ],
+   [
+    18.38,
+    21.21,
+    "Into the basket they go. Plop, plop!"
+   ],
+   [
+    23.51,
+    25.41,
+    "Want to taste a blueberry?"
+   ],
+   [
+    28.71,
+    29.75,
+    "Yum!"
+   ],
+   [
+    31.95,
+    35.0,
+    "Mmm… so sweet and juicy!"
+   ],
+   [
+    37.9,
+    40.34,
+    "Ha-ha! A blue tongue!"
+   ]
+  ],
+  "varn": []
+ },
+ "059-1-de": {
+  "a": 66.22,
+  "b": 106.55,
+  "off": 5.21,
+  "fast": "65.21-78.04:860,78.95-82.91:860,82.91-88.19:880,88.19-92.82:860",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.19,
+    2.6,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    7.6,
+    10.01,
+    "Ein Korb! Bitte schön, kleiner Fuchs."
+   ],
+   [
+    12.91,
+    14.29,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    17.29,
+    19.94,
+    "Und rein damit in den Korb. Plopp, plopp!"
+   ],
+   [
+    22.24,
+    23.65,
+    "Willst du eine Beere naschen?"
+   ],
+   [
+    26.95,
+    27.85,
+    "Mjam!"
+   ],
+   [
+    30.05,
+    32.88,
+    "Mmm… so süß und saftig!"
+   ],
+   [
+    35.78,
+    38.11,
+    "Haha! Eine blaue Zunge!"
+   ]
+  ],
+  "varn": []
+ },
+ "059-1-pl": {
+  "a": 62.8,
+  "b": 100.88,
+  "off": 5.21,
+  "fast": "61.84-73.47:860,74.37-78.29:860,78.29-83.11:880,83.11-87.66:860",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.2,
+    2.08,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    7.08,
+    8.86,
+    "Koszyk! Proszę, lisku."
+   ],
+   [
+    11.76,
+    13.09,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    16.09,
+    18.29,
+    "Jagódki do koszyka. Pyk, pyk!"
+   ],
+   [
+    20.59,
+    21.91,
+    "Spróbujesz jagódki?"
+   ],
+   [
+    25.21,
+    26.29,
+    "Mniam!"
+   ],
+   [
+    28.49,
+    30.75,
+    "Mmm… jaka słodziutka!"
+   ],
+   [
+    33.65,
+    35.86,
+    "Ha, ha! Niebieski języczek!"
+   ]
+  ],
+  "varn": []
+ },
+ "059-2-en": {
+  "a": 183.17,
+  "b": 230.78,
+  "off": 5.187,
+  "fast": "212.49-218.05:960",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.24,
+    4.95,
+    "Any more blueberries, little fox? Hmm… where could they be?"
+   ],
+   [
+    7.45,
+    11.11,
+    "Can you help the fox? Can you see more blueberries?"
+   ],
+   [
+    17.51,
+    19.59,
+    "There! Behind the stump!"
+   ],
+   [
+    23.49,
+    27.33,
+    "And one more bush! Pick, pick… into the basket!"
+   ],
+   [
+    29.63,
+    33.15,
+    "Ta-da! A basket full of blueberries!"
+   ],
+   [
+    36.25,
+    38.67,
+    "A little taste? Yum, yum!"
+   ],
+   [
+    41.57,
+    45.37,
+    "Ha-ha! A blue nose… and a blue tongue!"
+   ]
+  ],
+  "varn": []
+ },
+ "059-2-de": {
+  "a": 172.91,
+  "b": 217.64,
+  "off": 5.21,
+  "fast": "200.14-204.9:960",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.25,
+    4.24,
+    "Gibt es noch mehr Beeren, kleiner Fuchs? Hm… wo denn nur?"
+   ],
+   [
+    6.74,
+    9.4,
+    "Hilfst du dem Fuchs? Siehst du noch mehr Beeren?"
+   ],
+   [
+    15.8,
+    17.72,
+    "Da! Hinter dem Baumstumpf!"
+   ],
+   [
+    21.62,
+    25.24,
+    "Und noch ein Busch! Zupf, zupf… rein in den Korb!"
+   ],
+   [
+    27.54,
+    30.26,
+    "Tada! Ein Korb voller Beeren!"
+   ],
+   [
+    33.36,
+    35.64,
+    "Ein bisschen naschen? Mjam, mjam!"
+   ],
+   [
+    38.54,
+    42.5,
+    "Haha! Eine blaue Nase… und eine blaue Zunge!"
+   ]
+  ],
+  "varn": []
+ },
+ "059-2-pl": {
+  "a": 163.54,
+  "b": 206.01,
+  "off": 5.21,
+  "fast": "189.68-194.12:960",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.26,
+    3.93,
+    "Są jeszcze jakieś jagody, lisku? Hmm… tylko gdzie?"
+   ],
+   [
+    6.43,
+    9.05,
+    "Pomożesz liskowi? Widzisz gdzieś jagódki?"
+   ],
+   [
+    15.45,
+    17.06,
+    "Są! Za pieńkiem!"
+   ],
+   [
+    20.96,
+    24.15,
+    "I jeszcze jeden krzaczek! Pyk, pyk… do koszyka!"
+   ],
+   [
+    26.45,
+    28.85,
+    "Ta-dam! Cały koszyk jagód!"
+   ],
+   [
+    31.95,
+    34.3,
+    "Jeszcze troszeczkę? Mniam, mniam!"
+   ],
+   [
+    37.2,
+    40.23,
+    "Ha, ha! Niebieski nosek… i języczek!"
+   ]
+  ],
+  "varn": []
+ },
+ "060-1-en": {
+  "a": 127.53,
+  "b": 157.9,
+  "off": 5.804,
+  "fast": "126.64-132.55:1280",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.58,
+    4.3,
+    "Look! A little bunny on a potty!"
+   ],
+   [
+    7.08,
+    9.24,
+    "Just like you!"
+   ],
+   [
+    13.44,
+    15.56,
+    "Wait… wait…"
+   ],
+   [
+    20.56,
+    22.74,
+    "Yay! Pee in the potty!"
+   ],
+   [
+    26.54,
+    28.09,
+    "Great job, bunny!"
+   ]
+  ],
+  "varn": [
+   "rösten mot filmen: [5.804, 4.886, 6.17, 6.08, 5.603] säkerhet [0.14, 0.1, 0.1, 0.06, 0.19]"
+  ]
+ },
+ "060-1-de": {
+  "a": 123.65,
+  "b": 153.42,
+  "off": 5.187,
+  "fast": "122.76-128.67:1280",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.58,
+    4.23,
+    "Oh! Ein kleiner Hase auf dem Töpfchen!"
+   ],
+   [
+    7.08,
+    8.47,
+    "Genau wie du!"
+   ],
+   [
+    12.67,
+    14.94,
+    "Warten… und warten."
+   ],
+   [
+    19.94,
+    22.06,
+    "Juhu! Pipi im Töpfchen!"
+   ],
+   [
+    25.86,
+    27.49,
+    "Toll gemacht, kleiner Hase!"
+   ]
+  ],
+  "varn": []
+ },
+ "060-1-pl": {
+  "a": 118.15,
+  "b": 147.5,
+  "off": 5.21,
+  "fast": "117.26-123.17:1280",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.58,
+    3.78,
+    "Zobacz! Króliczek na nocniczku!"
+   ],
+   [
+    7.08,
+    8.5,
+    "Zupełnie jak ty!"
+   ],
+   [
+    12.7,
+    14.94,
+    "Czekamy… i czekamy."
+   ],
+   [
+    19.94,
+    21.94,
+    "Hura! Siusiu w nocniczku!"
+   ],
+   [
+    25.74,
+    27.04,
+    "Brawo, króliczku!"
+   ]
+  ],
+  "varn": []
+ },
+ "060-2-en": {
+  "a": 158.12,
+  "b": 194.4,
+  "off": 5.039,
+  "fast": "",
+  "motiv": "",
+  "kam": "186.8-194.85:1.25,990,640",
+  "srt": [
+   [
+    0.9,
+    5.3,
+    "Time for some toilet paper. Hmm… where did it go?"
+   ],
+   [
+    8.8,
+    11.99,
+    "Can you help the bunny? Where's the toilet paper?"
+   ],
+   [
+    17.39,
+    19.79,
+    "There it is! Behind the toilet!"
+   ],
+   [
+    23.79,
+    26.35,
+    "Let's get the toilet paper. Hop, hop!"
+   ],
+   [
+    28.75,
+    33.03,
+    "Time to wipe. Wipe, wipe, wipe… all done!"
+   ]
+  ],
+  "varn": [
+   "rösten mot filmen: [5.797, 4.132, 6.453, 5.039, 4.341] säkerhet [0.09, 0.08, 0.05, 0.05, 0.06]"
+  ]
+ },
+ "060-2-de": {
+  "a": 153.63,
+  "b": 187.45,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "180.36-187.8:1.25,990,640",
+  "srt": [
+   [
+    0.91,
+    4.63,
+    "Jetzt brauchen wir Klopapier. Hm… wo ist denn die Rolle?"
+   ],
+   [
+    8.13,
+    10.7,
+    "Hilfst du dem Hasen? Wo ist das Klopapier?"
+   ],
+   [
+    16.1,
+    18.27,
+    "Da ist die Rolle! Hinter der Toilette!"
+   ],
+   [
+    22.27,
+    24.44,
+    "Wir holen das Klopapier. Hopp, hopp!"
+   ],
+   [
+    26.84,
+    30.57,
+    "Jetzt abwischen. Wisch, wisch, wisch… fertig!"
+   ]
+  ],
+  "varn": []
+ },
+ "060-2-pl": {
+  "a": 147.7,
+  "b": 181.15,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "174.49-181.48:1.25,990,640",
+  "srt": [
+   [
+    0.89,
+    4.62,
+    "Teraz papier toaletowy. Hmm… a gdzie się schował?"
+   ],
+   [
+    8.12,
+    11.23,
+    "Pomożesz króliczkowi? Gdzie jest papier toaletowy?"
+   ],
+   [
+    16.63,
+    18.77,
+    "Jest! Tam, za toaletą!"
+   ],
+   [
+    22.77,
+    24.54,
+    "Idziemy po papier. Hop, hop!"
+   ],
+   [
+    26.94,
+    30.2,
+    "Wycieramy się, wycieramy… gotowe!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-1-en": {
+  "a": 116.29,
+  "b": 150.5,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.55,
+    4.71,
+    "Up the step stool we go… one step… two steps."
+   ],
+   [
+    7.55,
+    10.88,
+    "Whoa! Into the tub… splash!"
+   ],
+   [
+    16.95,
+    20.15,
+    "Ha-ha! Not so bad after all, huh?"
+   ],
+   [
+    28.65,
+    32.81,
+    "Oink… squeak! Oink… squeak!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-1-de": {
+  "a": 113.85,
+  "b": 146.91,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.55,
+    3.14,
+    "Rauf auf den Hocker… eins… zwei!"
+   ],
+   [
+    7.55,
+    10.15,
+    "Hui! Rein in die Wanne… platsch!"
+   ],
+   [
+    16.95,
+    19.34,
+    "Baden ist ja doch schön!"
+   ],
+   [
+    27.84,
+    31.66,
+    "Grunz… quietsch! Grunz… quietsch!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-1-pl": {
+  "a": 113.72,
+  "b": 146.22,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.55,
+    2.97,
+    "Wchodzimy na schodki. Raz… dwa!"
+   ],
+   [
+    7.55,
+    10.21,
+    "Hopsa! Prosto do wanny… chlup!"
+   ],
+   [
+    16.95,
+    19.85,
+    "Ha, ha! Jednak fajnie, co?"
+   ],
+   [
+    28.35,
+    30.63,
+    "Chrum… pi! Chrum… pi!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-2-en": {
+  "a": 195.44,
+  "b": 223.64,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.65,
+    5.01,
+    "Hmm… there's still a little mud. Where is it, piggy?"
+   ],
+   [
+    7.41,
+    10.45,
+    "Can you help the piggy? Can you see the mud?"
+   ],
+   [
+    18.85,
+    20.93,
+    "There it is! On the cheek!"
+   ],
+   [
+    22.73,
+    25.05,
+    "Scrub, scrub… gone!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-2-de": {
+  "a": 191.48,
+  "b": 216.98,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.65,
+    3.92,
+    "Hm… irgendwo ist noch Matsch. Aber wo?"
+   ],
+   [
+    6.32,
+    8.6,
+    "Hilfst du dem Schwein? Siehst du den Matsch?"
+   ],
+   [
+    17.0,
+    18.9,
+    "Da ist er! Auf der Backe!"
+   ],
+   [
+    20.7,
+    22.35,
+    "Rubbel, rubbel… weg!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-2-pl": {
+  "a": 191.94,
+  "b": 217.88,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.65,
+    4.22,
+    "Hmm… zostało trochę błotka. Gdzie jeszcze, świnko?"
+   ],
+   [
+    6.62,
+    8.79,
+    "Pomożesz śwince? Widzisz błotko?"
+   ],
+   [
+    17.19,
+    18.76,
+    "Jest! Na policzku!"
+   ],
+   [
+    20.56,
+    22.79,
+    "Myju, myju… i nie ma!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-2-en": {
+  "a": 106.26,
+  "b": 145.8,
+  "off": 5.192,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.9,
+    5.49,
+    "Uh-oh! The ball is gone! Where did it go?"
+   ],
+   [
+    9.49,
+    12.93,
+    "Can you help the puppy? Can you see the ball?"
+   ],
+   [
+    19.93,
+    22.73,
+    "There it is! Behind the slide!"
+   ],
+   [
+    27.03,
+    29.49,
+    "Roll, roll… there!"
+   ],
+   [
+    33.29,
+    35.84,
+    "Yay! You found your ball!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-2-de": {
+  "a": 103.23,
+  "b": 139.31,
+  "off": 5.192,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.9,
+    4.97,
+    "Oje! Der Ball ist weg! Wo ist er denn hin?"
+   ],
+   [
+    8.97,
+    11.19,
+    "Hilfst du dem Hund? Siehst du den Ball?"
+   ],
+   [
+    18.19,
+    20.15,
+    "Da ist er! Hinter der Rutsche!"
+   ],
+   [
+    24.45,
+    26.38,
+    "Rollen, rollen… da!"
+   ],
+   [
+    30.18,
+    32.38,
+    "Juhu! Dein Ball ist wieder da!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-2-pl": {
+  "a": 99.04,
+  "b": 134.43,
+  "off": -0.008,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.9,
+    4.54,
+    "Oj! Nie ma piłki! Gdzie się podziała?"
+   ],
+   [
+    8.54,
+    10.83,
+    "Pomożesz pieskowi? Widzisz piłkę?"
+   ],
+   [
+    17.83,
+    19.66,
+    "Jest! Za zjeżdżalnią!"
+   ],
+   [
+    23.96,
+    25.86,
+    "Turlu, turlu… jest!"
+   ],
+   [
+    29.66,
+    31.69,
+    "Hura! Masz swoją piłkę!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-1-en": {
+  "a": 165.8,
+  "b": 205.27,
+  "off": 5.192,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.0,
+    3.75,
+    "Look! The crayon is drawing again!"
+   ],
+   [
+    11.25,
+    14.13,
+    "A ladder! Here you go, little puppy."
+   ],
+   [
+    16.83,
+    18.17,
+    "Thank you, crayon!"
+   ],
+   [
+    21.57,
+    23.17,
+    "Up… up… up!"
+   ],
+   [
+    26.57,
+    29.77,
+    "There's the ball! Off the roof it goes!"
+   ],
+   [
+    34.57,
+    36.97,
+    "And down we go… jump!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-1-de": {
+  "a": 158.48,
+  "b": 196.47,
+  "off": 5.192,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.0,
+    3.53,
+    "Schau mal, der Malstift malt noch was!"
+   ],
+   [
+    11.03,
+    13.5,
+    "Eine Leiter! Bitte schön, kleiner Hund."
+   ],
+   [
+    16.2,
+    17.67,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    21.07,
+    23.26,
+    "Rauf… rauf… rauf!"
+   ],
+   [
+    26.66,
+    28.86,
+    "Da ist der Ball! Runter vom Dach!"
+   ],
+   [
+    33.66,
+    35.49,
+    "Und runter mit dir… hopp!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-1-pl": {
+  "a": 153.03,
+  "b": 189.42,
+  "off": -0.008,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.0,
+    3.08,
+    "Zobacz! Kredka znowu rysuje!"
+   ],
+   [
+    10.58,
+    12.44,
+    "Drabinka! Proszę, piesku."
+   ],
+   [
+    15.14,
+    16.46,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    19.86,
+    21.82,
+    "Krok… krok… krok!"
+   ],
+   [
+    25.22,
+    27.1,
+    "Jest piłka! Leci w dół!"
+   ],
+   [
+    32.12,
+    33.89,
+    "I schodzimy na dół… hop!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-1-en": {
+  "a": 48.13,
+  "b": 74.3,
+  "off": 5.187,
+  "fast": "48.13-62.26:900",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.9,
+    3.71,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    9.4,
+    12.09,
+    "A banana! Here you go, little bunny."
+   ],
+   [
+    14.69,
+    16.85,
+    "Ooh! Is that for you?"
+   ],
+   [
+    20.85,
+    23.17,
+    "Yay! Thank you, crayon!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-1-de": {
+  "a": 47.3,
+  "b": 73.06,
+  "off": 5.21,
+  "fast": "47.3-61.4:900",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.9,
+    3.53,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    9.4,
+    12.06,
+    "Eine Banane! Bitte schön, kleiner Hase."
+   ],
+   [
+    14.66,
+    16.29,
+    "Oh! Ist die für dich?"
+   ],
+   [
+    20.29,
+    22.76,
+    "Juhu! Danke, lieber Malstift!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-1-pl": {
+  "a": 46.2,
+  "b": 70.89,
+  "off": 5.21,
+  "fast": "46.2-59.73:900",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.9,
+    2.73,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    9.4,
+    11.48,
+    "Banan! Proszę, króliczku."
+   ],
+   [
+    14.08,
+    15.59,
+    "Och! To dla ciebie?"
+   ],
+   [
+    19.59,
+    21.69,
+    "Hura! Dziękujemy, kredko!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-4-en": {
+  "a": 156.18,
+  "b": 185.39,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    3.58,
+    "And now the milk. Gulp… yum!"
+   ],
+   [
+    7.78,
+    10.59,
+    "More milk? Glug, glug, glug."
+   ],
+   [
+    14.89,
+    17.69,
+    "Ha-ha! A milk mustache!"
+   ],
+   [
+    22.19,
+    25.31,
+    "Mmm… a nice, full tummy."
+   ]
+  ],
+  "varn": []
+ },
+ "022-4-de": {
+  "a": 151.62,
+  "b": 177.74,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.84,
+    "Und jetzt die Milch. Gluck… lecker!"
+   ],
+   [
+    7.04,
+    9.16,
+    "Noch mehr Milch? Gluck, gluck, gluck."
+   ],
+   [
+    13.46,
+    15.21,
+    "Oh, ein Milchbart!"
+   ],
+   [
+    19.71,
+    22.22,
+    "Mmm… der Bauch ist schön voll."
+   ]
+  ],
+  "varn": []
+ },
+ "022-4-pl": {
+  "a": 147.46,
+  "b": 174.2,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.92,
+    "A teraz mleko. Łyk… mniam!"
+   ],
+   [
+    7.12,
+    9.14,
+    "Jeszcze trochę? Łyk, łyk, łyk."
+   ],
+   [
+    13.44,
+    15.56,
+    "Ha, ha! Wąsy z mleka!"
+   ],
+   [
+    20.06,
+    22.84,
+    "Mmm… pełniutki brzuszek."
+   ]
+  ],
+  "varn": []
+ },
+ "023-1-en": {
+  "a": 55.51,
+  "b": 96.64,
+  "off": 5.187,
+  "fast": "58.37-67.77:620",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.5,
+    4.4,
+    "Look! The crayon is drawing something!"
+   ],
+   [
+    11.4,
+    14.51,
+    "A bar of soap! Here you go, little bear."
+   ],
+   [
+    16.86,
+    18.3,
+    "Thank you, crayon!"
+   ],
+   [
+    19.5,
+    20.7,
+    "Let's wash!"
+   ],
+   [
+    28.0,
+    30.29,
+    "Whoa! Slippery soap!"
+   ],
+   [
+    35.59,
+    37.83,
+    "Ha-ha! Again!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-1-de": {
+  "a": 53.28,
+  "b": 93.31,
+  "off": 5.187,
+  "fast": "56.05-65.01:620",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.5,
+    4.05,
+    "Schau mal, der Malstift malt was!"
+   ],
+   [
+    11.05,
+    13.44,
+    "Seife! Bitte schön, kleiner Bär."
+   ],
+   [
+    15.79,
+    17.33,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    18.53,
+    19.94,
+    "Und jetzt waschen!"
+   ],
+   [
+    27.24,
+    29.64,
+    "Hui! Die Seife ist ja rutschig!"
+   ],
+   [
+    34.94,
+    36.73,
+    "Haha! Und noch mal!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-1-pl": {
+  "a": 51.12,
+  "b": 89.73,
+  "off": 5.21,
+  "fast": "53.71-62.11:620",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.5,
+    3.38,
+    "Patrz, kredka coś rysuje!"
+   ],
+   [
+    10.38,
+    12.49,
+    "Mydełko! Proszę, misiu."
+   ],
+   [
+    14.84,
+    16.17,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    17.37,
+    18.5,
+    "No to myjemy!"
+   ],
+   [
+    25.8,
+    28.2,
+    "Ojej! Jakie śliskie mydełko!"
+   ],
+   [
+    33.5,
+    35.31,
+    "Ha, ha! Znowu uciekło!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-3-en": {
+  "a": 116.69,
+  "b": 154.53,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    5.74,
+    "Hmm… there's still a little honey somewhere. Where is it, little bear?"
+   ],
+   [
+    9.54,
+    12.53,
+    "Can you help the bear? Can you see the honey?"
+   ],
+   [
+    18.13,
+    20.45,
+    "There it is! On the nose!"
+   ],
+   [
+    24.45,
+    27.94,
+    "Now the nose. Scrub, scrub… gone!"
+   ],
+   [
+    32.54,
+    34.38,
+    "Ooh! Bubbles!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-3-de": {
+  "a": 112.22,
+  "b": 147.5,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    3.91,
+    "Hm… irgendwo klebt noch Honig. Aber wo?"
+   ],
+   [
+    7.71,
+    10.25,
+    "Hilfst du dem Bären? Siehst du den Honig?"
+   ],
+   [
+    15.85,
+    18.03,
+    "Da ist er! Auf der Nase!"
+   ],
+   [
+    22.03,
+    25.38,
+    "Jetzt die Nase. Rubbel, rubbel… sauber!"
+   ],
+   [
+    29.98,
+    31.97,
+    "Oh! Seifenblasen!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-3-pl": {
+  "a": 107.91,
+  "b": 142.11,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    3.88,
+    "Hmm… gdzieś jeszcze został miód. Ale gdzie?"
+   ],
+   [
+    7.68,
+    9.76,
+    "Pomożesz misiowi? Widzisz miód?"
+   ],
+   [
+    15.36,
+    16.95,
+    "Tu jest! Na nosku!"
+   ],
+   [
+    20.95,
+    24.3,
+    "A teraz nosek. Myju, myju… czysty!"
+   ],
+   [
+    28.9,
+    30.65,
+    "O! Bańki mydlane!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-2-en": {
+  "a": 74.3,
+  "b": 114.33,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "66.04-117.18:1,1010,540",
+  "srt": [
+   [
+    1.6,
+    3.67,
+    "And the crayon is drawing more."
+   ],
+   [
+    7.57,
+    8.85,
+    "A sandwich!"
+   ],
+   [
+    14.95,
+    16.55,
+    "And a glass of milk!"
+   ],
+   [
+    20.25,
+    23.37,
+    "Wow! So much yummy food!"
+   ],
+   [
+    27.47,
+    29.47,
+    "Uh-oh! Where's the bunny?"
+   ],
+   [
+    35.17,
+    36.13,
+    "Peekaboo!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-2-de": {
+  "a": 73.06,
+  "b": 111.98,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "64.86-114.97:1,1010,540",
+  "srt": [
+   [
+    1.6,
+    3.43,
+    "Und der Malstift malt noch mehr."
+   ],
+   [
+    7.33,
+    8.64,
+    "Ein Butterbrot!"
+   ],
+   [
+    14.74,
+    16.07,
+    "Und ein Glas Milch!"
+   ],
+   [
+    19.77,
+    22.59,
+    "Mmm! So viele leckere Sachen!"
+   ],
+   [
+    26.69,
+    28.58,
+    "Huch! Wo ist denn der Hase?"
+   ],
+   [
+    34.28,
+    35.02,
+    "Kuckuck!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-2-pl": {
+  "a": 70.89,
+  "b": 108.26,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "63.1-110.96:1,1010,540",
+  "srt": [
+   [
+    1.6,
+    3.07,
+    "A kredka rysuje dalej."
+   ],
+   [
+    6.97,
+    7.83,
+    "Kanapka!"
+   ],
+   [
+    13.93,
+    15.14,
+    "I szklanka mleka!"
+   ],
+   [
+    18.84,
+    20.87,
+    "Zobacz! Ile pyszności!"
+   ],
+   [
+    24.97,
+    26.91,
+    "Ojej! A gdzie jest króliczek?"
+   ],
+   [
+    32.61,
+    33.47,
+    "A kuku!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-3-en": {
+  "a": 133.99,
+  "b": 156.18,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "129.7-160.8:1,1010,540",
+  "srt": [
+   [
+    0.3,
+    3.89,
+    "And the milk? Hmm… where did the glass go?"
+   ],
+   [
+    7.59,
+    10.71,
+    "Can you help the bunny? Can you find the milk?"
+   ],
+   [
+    16.21,
+    18.29,
+    "There it is! Right there!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-3-de": {
+  "a": 130.48,
+  "b": 151.62,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "126.39-155.75:1,1010,540",
+  "srt": [
+   [
+    0.3,
+    3.44,
+    "Und die Milch? Hm… wo ist denn das Glas?"
+   ],
+   [
+    7.14,
+    9.51,
+    "Hilfst du dem Hasen? Siehst du die Milch?"
+   ],
+   [
+    15.01,
+    17.24,
+    "Ja, da! Da ist das Glas!"
+   ]
+  ],
+  "varn": []
+ },
+ "022-3-pl": {
+  "a": 126.57,
+  "b": 147.46,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "122.43-151.64:1,1010,540",
+  "srt": [
+   [
+    0.3,
+    3.32,
+    "A mleko? Hmm… gdzie się podziała szklanka?"
+   ],
+   [
+    7.02,
+    9.84,
+    "Pomożesz króliczkowi? Widzisz szklankę mleka?"
+   ],
+   [
+    15.34,
+    16.99,
+    "Jest! O, tutaj!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-2-en": {
+  "a": 96.64,
+  "b": 116.69,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.55,
+    "Let's wash off all that honey!"
+   ],
+   [
+    6.15,
+    10.15,
+    "First, one paw. Scrub, scrub… gone!"
+   ],
+   [
+    13.35,
+    17.25,
+    "And now the other paw. Scrub, scrub… gone!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-2-de": {
+  "a": 93.31,
+  "b": 112.22,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.12,
+    "Jetzt waschen wir den Honig ab!"
+   ],
+   [
+    5.72,
+    9.3,
+    "Erst die eine Pfote. Rubbel, rubbel… sauber!"
+   ],
+   [
+    12.5,
+    16.11,
+    "Und die andere Pfote. Rubbel, rubbel… sauber!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-2-pl": {
+  "a": 89.73,
+  "b": 107.91,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    1.71,
+    "Teraz zmywamy miód!"
+   ],
+   [
+    5.31,
+    8.96,
+    "Najpierw jedna łapka. Myju, myju… czysta!"
+   ],
+   [
+    12.16,
+    15.38,
+    "I druga łapka. Myju, myju… czysta!"
+   ]
+  ],
+  "varn": []
+ },
+ "023-4-en": {
+  "a": 154.53,
+  "b": 200.5,
+  "off": 5.187,
+  "fast": "180.22-189.99:1570!",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    3.18,
+    "All clean, little bear! Are you happy?"
+   ],
+   [
+    8.48,
+    10.08,
+    "Clap, clap, clap!"
+   ],
+   [
+    14.38,
+    17.83,
+    "Oh! Wet paws! Drip, drip."
+   ],
+   [
+    18.63,
+    20.92,
+    "Hmm… where's the towel?"
+   ],
+   [
+    25.22,
+    28.02,
+    "Look! The crayon is drawing again!"
+   ],
+   [
+    31.52,
+    34.32,
+    "A towel! Here you go, little bear."
+   ],
+   [
+    34.82,
+    36.35,
+    "Thank you, crayon!"
+   ],
+   [
+    40.05,
+    42.67,
+    "Mmm… nice and soft."
+   ]
+  ],
+  "varn": []
+ },
+ "023-4-de": {
+  "a": 147.5,
+  "b": 192.33,
+  "off": 5.187,
+  "fast": "172.73-182.4:1570!",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.88,
+    "Alles sauber, kleiner Bär! Freust du dich?"
+   ],
+   [
+    8.48,
+    10.21,
+    "Klatsch, klatsch, klatsch!"
+   ],
+   [
+    14.08,
+    17.49,
+    "Huch! Ganz nasse Pfoten! Tropf, tropf."
+   ],
+   [
+    18.29,
+    20.46,
+    "Hm… wo ist denn das Handtuch?"
+   ],
+   [
+    24.76,
+    27.37,
+    "Schau mal, der Malstift malt noch was!"
+   ],
+   [
+    31.06,
+    33.66,
+    "Ein Handtuch! Bitte schön, kleiner Bär."
+   ],
+   [
+    34.16,
+    35.7,
+    "Danke, lieber Malstift!"
+   ],
+   [
+    39.4,
+    41.53,
+    "Mmm… schön weich."
+   ]
+  ],
+  "varn": []
+ },
+ "023-4-pl": {
+  "a": 142.11,
+  "b": 185.54,
+  "off": 5.21,
+  "fast": "166.73-175.84:1570!",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    0.3,
+    2.97,
+    "Ale czyste łapki! Zadowolony, misiu?"
+   ],
+   [
+    8.57,
+    9.79,
+    "Klap, klap, klap!"
+   ],
+   [
+    14.17,
+    16.87,
+    "Ojej! Mokre łapki! Kap, kap."
+   ],
+   [
+    17.67,
+    19.85,
+    "Hmm… a gdzie jest ręcznik?"
+   ],
+   [
+    24.15,
+    26.12,
+    "Patrz, kredka znowu rysuje!"
+   ],
+   [
+    30.45,
+    32.19,
+    "Ręcznik! Proszę, misiu."
+   ],
+   [
+    32.69,
+    34.01,
+    "Dziękujemy, kredko!"
+   ],
+   [
+    37.71,
+    40.13,
+    "Mmm… mięciutki ręcznik."
+   ]
+  ],
+  "varn": []
+ },
+ "020-3-en": {
+  "a": 223.64,
+  "b": 263.03,
+  "off": 5.187,
+  "fast": "",
+  "motiv": "",
+  "kam": "217.86-269.95:1.08,1345,500",
+  "srt": [
+   [
+    0.65,
+    4.11,
+    "All clean! Can you blow a bubble, piggy?"
+   ],
+   [
+    11.48,
+    12.68,
+    "Fff… pop!"
+   ],
+   [
+    17.75,
+    20.87,
+    "Playtime in the tub! Splash, splash!"
+   ],
+   [
+    29.07,
+    32.06,
+    "Bye-bye, little piggy! Bye-bye, ducky!"
+   ],
+   [
+    33.66,
+    35.34,
+    "And goodbye, little boat!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-3-de": {
+  "a": 216.98,
+  "b": 255.38,
+  "off": 5.21,
+  "fast": "",
+  "motiv": "",
+  "kam": "211.71-262.3:1.08,1345,500",
+  "srt": [
+   [
+    0.65,
+    3.33,
+    "Alles sauber! Pustest du eine Seifenblase?"
+   ],
+   [
+    11.42,
+    12.64,
+    "Fff… plopp!"
+   ],
+   [
+    17.75,
+    20.92,
+    "Jetzt wird in der Wanne gespielt! Plitsch, platsch!"
+   ],
+   [
+    29.12,
+    31.55,
+    "Tschüss, kleines Schwein! Tschüss, kleine Ente!"
+   ],
+   [
+    33.15,
+    34.35,
+    "Tschüss, kleines Boot!"
+   ]
+  ],
+  "varn": []
+ },
+ "020-3-pl": {
+  "a": 217.88,
+  "b": 255.33,
+  "off": -0.013,
+  "fast": "",
+  "motiv": "",
+  "kam": "212.46-262.25:1.08,1345,500",
+  "srt": [
+   [
+    0.65,
+    3.86,
+    "Już czyściutka! Puścisz bańkę, świnko?"
+   ],
+   [
+    11.49,
+    12.72,
+    "Fff… pyk!"
+   ],
+   [
+    17.75,
+    20.12,
+    "Zabawa w wannie! Chlup, chlup!"
+   ],
+   [
+    28.32,
+    30.52,
+    "Pa, pa, świnko! Pa, pa, kaczuszko!"
+   ],
+   [
+    32.12,
+    33.4,
+    "I pa, pa, łódeczko!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-3-en": {
+  "a": 186.27,
+  "b": 227.8,
+  "off": 5.192,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.1,
+    2.7,
+    "Up… up… up!"
+   ],
+   [
+    6.1,
+    9.3,
+    "There's the ball! Off the roof it goes!"
+   ],
+   [
+    14.1,
+    16.5,
+    "And down we go… jump!"
+   ],
+   [
+    25.0,
+    27.32,
+    "Playtime! Jump, jump!"
+   ],
+   [
+    31.12,
+    34.08,
+    "Bye-bye, little puppy! Bye-bye, ball!"
+   ],
+   [
+    37.38,
+    38.63,
+    "See you soon!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-3-de": {
+  "a": 178.45,
+  "b": 217.17,
+  "off": 5.192,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.1,
+    3.29,
+    "Rauf… rauf… rauf!"
+   ],
+   [
+    6.69,
+    8.89,
+    "Da ist der Ball! Runter vom Dach!"
+   ],
+   [
+    13.69,
+    15.52,
+    "Und runter mit dir… hopp!"
+   ],
+   [
+    24.02,
+    25.9,
+    "Und jetzt spielen! Hopp, hopp!"
+   ],
+   [
+    29.7,
+    31.7,
+    "Tschüss, kleiner Hund! Tschüss, Ball!"
+   ],
+   [
+    35.0,
+    35.82,
+    "Bis bald!"
+   ]
+  ],
+  "varn": []
+ },
+ "021-3-pl": {
+  "a": 171.79,
+  "b": 210.06,
+  "off": -0.008,
+  "fast": "",
+  "motiv": "",
+  "kam": "",
+  "srt": [
+   [
+    1.1,
+    3.06,
+    "Krok… krok… krok!"
+   ],
+   [
+    6.46,
+    8.34,
+    "Jest piłka! Leci w dół!"
+   ],
+   [
+    13.36,
+    15.13,
+    "I schodzimy na dół… hop!"
+   ],
+   [
+    23.63,
+    25.25,
+    "Zabawa! Hop, hop!"
+   ],
+   [
+    29.05,
+    31.07,
+    "Pa, pa, piesku! Pa, pa, piłko!"
+   ],
+   [
+    34.37,
+    35.37,
+    "Do zobaczenia!"
+   ]
+  ],
+  "varn": []
+ }
+}

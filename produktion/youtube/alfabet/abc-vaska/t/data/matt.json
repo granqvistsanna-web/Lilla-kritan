@@ -1,0 +1,100 @@
+{
+ "hatt.png": [
+  301,
+  412
+ ],
+ "bord.png": [
+  998,
+  562
+ ],
+ "troja-kropp.png": [
+  900,
+  566
+ ],
+ "troja-arm-v.png": [
+  900,
+  566
+ ],
+ "troja-arm-h.png": [
+  900,
+  566
+ ],
+ "tuta-mun.png": [
+  1400,
+  255
+ ],
+ "tuta-remsa.png": [
+  1400,
+  255
+ ],
+ "tuta-spets.png": [
+  182,
+  255
+ ],
+ "plagg.png": [
+  301,
+  434
+ ],
+ "plagg": [
+  435.0,
+  70.5,
+  150.5,
+  217.0
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "tulpan.png": [
+  320,
+  560
+ ],
+ "troja.png": [
+  560,
+  352
+ ],
+ "kaka.png": [
+  560,
+  558
+ ],
+ "tag.png": [
+  560,
+  253
+ ],
+ "tuta.png": [
+  560,
+  320
+ ],
+ "tarta.png": [
+  800,
+  651
+ ],
+ "arm-tut.png": [
+  1024,
+  1024
+ ],
+ "tuta-bak.png": [
+  560,
+  320
+ ]
+}

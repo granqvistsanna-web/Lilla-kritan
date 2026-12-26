@@ -1,0 +1,104 @@
+{
+ "glas-nere.png": [
+  937,
+  263
+ ],
+ "sandal-v.png": [
+  360,
+  529
+ ],
+ "sandal-h.png": [
+  360,
+  528
+ ],
+ "sandal-v-fram.png": [
+  360,
+  529
+ ],
+ "sandal-h-fram.png": [
+  360,
+  528
+ ],
+ "moln-mellan.png": [
+  420,
+  239
+ ],
+ "moln-liten.png": [
+  300,
+  174
+ ],
+ "ring-bak.png": [
+  1000,
+  620
+ ],
+ "ring-fram.png": [
+  1000,
+  620
+ ],
+ "plagg.png": [
+  890,
+  373
+ ],
+ "plagg": [
+  290.0,
+  188.0,
+  445.0,
+  186.5
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "spade.png": [
+  282,
+  560
+ ],
+ "simring.png": [
+  600,
+  384
+ ],
+ "vattenkanna.png": [
+  388,
+  336
+ ],
+ "sandaler.png": [
+  520,
+  385
+ ],
+ "smorgas.png": [
+  448,
+  480
+ ],
+ "sandslott.png": [
+  852,
+  725
+ ],
+ "smorgas-2.png": [
+  448,
+  480
+ ],
+ "smorgas-lapp.png": [
+  448,
+  480
+ ]
+}

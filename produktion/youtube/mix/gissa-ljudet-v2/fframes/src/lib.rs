@@ -36,7 +36,8 @@ const KRITA: &str = "#3B3431"; // reserv: siluetten och kritan för en sak som �
 const PAPPER: &str = "#FBF7EE";
 
 /// (sak, fil, undertext, volym mot de andra rösterna)
-const EGEN_SAGA: [(&str, &str, &str, f32); 1] = [("tag", "produktion/youtube/mix/gissa-ljudet-v2/rost/tag-saga.m4a", "Tåget säger tuff tuff.", 0.87)];
+const EGEN_SAGA: [(&str, &str, &str); 2] = [("tag", "produktion/youtube/mix/gissa-ljudet-v2/rost/tag-saga.m4a", "Tåget säger tuff tuff."),
+    ("raket", "produktion/youtube/mix/gissa-ljudet-v2/rost/raket-saga.m4a", "Raketen åker ut i rymden!")];   // Sanna 2026-12-26; teckningen säger "Raketen är silver."
 
 fn clamp(x: f32) -> f32 { x.clamp(0., 1.) }
 fn lerp(a: f32, b: f32, k: f32) -> f32 { a + (b - a) * k }
@@ -259,9 +260,10 @@ impl GissaLjud {
         let egen = if en { format!("{GISSA}/{mapp}/en") } else { format!("{GISSA}/{mapp}") };
         let mut saga = format!("{egen}/saga.m4a");
         let svar = format!("{egen}/svar.m4a");
-        // filmens egen säga-rad (tåget på svenska) när Shortsen inte har någon; texten till undertexterna i EGEN_SAGA
-        let egen_saga = if !en && !finns(&saga) { EGEN_SAGA.iter().find(|x| x.0 == sak_namn) } else { None };
-        if let Some((_, fil, _, x)) = egen_saga { saga = fil.to_string(); niva[*fil] = serde_json::json!({ "x": x }); }
+        // filmens egen säga-rad på svenska (tåget, raketen) går före Shortsens; texten till undertexterna i EGEN_SAGA.
+        // Saknas inspelningen gäller Shortsens rad. Nivån: -19,2 LUFS i klippet, som tågets rad (x 0,87 vid -18,0).
+        let egen_saga = if en { None } else { EGEN_SAGA.iter().find(|x| x.0 == sak_namn && finns(x.1)) };
+        if let Some((_, fil, _)) = egen_saga { saga = fil.to_string(); niva[*fil] = serde_json::json!({ "x": 10f32.powf((-19.2 - lufs(fil)) / 20.) }); }
         let nv = &niva[&latfil];
         let latfil_spelas = nv["fil"].as_str().map(String::from).unwrap_or(latfil.clone());
         let d = |f: &str| probe(&format!("{ROT}/{f}"));

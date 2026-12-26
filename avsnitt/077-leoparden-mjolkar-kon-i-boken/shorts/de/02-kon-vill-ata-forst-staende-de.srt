@@ -1,0 +1,24 @@
+1
+00:00:00,020 --> 00:00:02,570
+Da ist ja die Kuh! Hallo, liebe Kuh!
+
+2
+00:00:04,170 --> 00:00:05,970
+Dürfen wir ein bisschen Milch haben?
+
+3
+00:00:13,770 --> 00:00:15,790
+Huch! Wo will die Kuh denn hin?
+
+4
+00:00:22,690 --> 00:00:25,660
+Ach so! Die Kuh will erst mal fressen!
+
+5
+00:00:29,760 --> 00:00:31,800
+Hier, liebe Kuh! Heu für dich!
+
+6
+00:00:35,000 --> 00:00:37,460
+Mampf, mampf. Leckeres Heu!
+

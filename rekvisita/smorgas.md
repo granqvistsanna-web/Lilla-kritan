@@ -19,3 +19,7 @@ Images 1 and 2 are the STYLE and COLOUR references: copy their premium toddler p
 ```prompt
 Image 1 is the design reference: the same slice of bread with a soft swirl of butter on top, same colours and crayon look. Image 2 is a STYLE reference only. Draw that ONE slice of buttered bread LYING FLAT, seen from the front and only slightly from above, so the slice looks like a wide flat low shape about three times as wide as it is tall: the golden-brown crust edge showing as a thin band along the front, the pale bread top with a soft yellow butter swirl seen in perspective, flat and low like a slice lying on a plate. Clean, smooth, even colour fill with only a very subtle fine crayon grain, soft premium toddler picture-book look, no dark outline. No plate, no knife, no crumbs, no text, no face, no shading, no 3D, no shine. A thick, clean, even white sticker border all around. Centered with space around, plain pure solid white background, no shadow, no table.
 ```
+
+## Smörgåsen med en och två tuggor (ABC väska S)
+
+`cut/smorgas-biten-1.png` (övre högra hörnet borta) och `cut/smorgas-biten-2.png` (en tugga till), klippta ur `cut/smorgas.png` av `assets/rekvisita/smorgas/skript/tugga.py` (2026-12-26). Tre bågar per tugga, som bullen i ABC väska B, och den vita kanten följer med in i tuggan. En biten smörgås är biten resten av filmen. Siluetten i väskan görs av den hela `smorgas.png`, så att den syns där tuggan fattas.

@@ -77,3 +77,26 @@ Inget laddas upp på YouTube.
 - **104 giraffen, lejonet, zebran, elefanten:** *"Vem är det där?"* är en bra krok, men bilden är byggd i lager för 16:9 och behöver ett eget stående upplägg.
 - **099 ägget kläcks** och **103 kaninen hoppar:** 103 är gjord i fframes, där bokens bildmått är fast 1920×1080. Ett stående läge i den delade craten `kritan` låser upp 103 och de nya bokfilmerna, men det är ett eget arbete.
 - **Busiga kritan** har bäst median. De nya ABC-filmerna har ett nytt fel per bokstav och kan bli helskärmsshorts när de är godkända.
+
+## Läget efter natten (26 december kl. 00:35)
+
+Nio av fjorton ligger under *Att granska*. Fem är lämnade: en figur är kapad i kanten. Kameran är rättad i koden och provad med stillbilder, men de är **inte renderade om**, för datorn var överbelastad (belastning 230–270 på 10 kärnor). Filerna i `shorts/` för de fem är alltså den felaktiga versionen. Ladda inte upp dem.
+
+| Short | Läge | Vad |
+|---|---|---|
+| 075-1 röd lada | klar | |
+| 075-2 vem säger mu | klar | omrenderad 26/12 01.05, svansen syns helt |
+| 075-3 vem säger nöff | rättad, klar | grisen och leoparden hela före klippet vid 16 s |
+| 076-1 kattungar | klar | |
+| 076-2 hunden | klar | omrenderad 26/12 01.43, leoparden hel; korgen ligger mot vänsterkanten 13–18 s |
+| 077-1 skålen är tom | klar | |
+| 077-2 kon vill äta först | klar | |
+| 078-1 dropp, dropp | klar | omrenderad 26/12, figurerna hela i bild |
+| 078-2 ett löv som går | klar | |
+| Älgen och rutschkanan | klar | slutrendering |
+| 090-1 åsnan äter det gamla höet | klar | omrenderad 26/12, figurerna hela i bild |
+| 109-1 gungar | klar | |
+| 109-2 gungar kaninen? Nej! | klar | omrenderad 26/12 00.50, tassen och älgen syns helt |
+| 109-3 god natt, älgen | klar | |
+
+**Kvar:** rendera om de fem när datorn är ledig, en i taget: ca 8–14 min var för de fyra ur boken, under en minut för 109-2. `python3 avsnitt/gor-shorts-ur-srt.py 075 2 --staende boken`, sedan `078 1`, `090 1` och `076 2`. 109-2 behöver också ljudnivån satt till −14 LUFS efter renderingen. Titta på sekunderna i tabellen och lägg sedan upp dem under *Att granska*.

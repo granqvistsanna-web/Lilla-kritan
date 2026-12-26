@@ -1,0 +1,106 @@
+{
+ "storlek": 1024,
+ "skugga": 320,
+ "lager": [
+  "svans",
+  "ben-3",
+  "ben-1",
+  "body",
+  "ben-4",
+  "ben-2",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/get-svans.png",
+   "vridpunkt": [
+    879.0,
+    493.0
+   ]
+  },
+  "body": {
+   "fil": "cut/get-body.png",
+   "vridpunkt": [
+    580.9,
+    607.3
+   ]
+  },
+  "huvud": {
+   "fil": "cut/get-huvud.png",
+   "vridpunkt": [
+    342.4,
+    448.3
+   ]
+  },
+  "ben-2": {
+   "fil": "cut/get-ben-2.png",
+   "vridpunkt": [
+    468.3,
+    706.6
+   ]
+  },
+  "ben-4": {
+   "fil": "cut/get-ben-4.png",
+   "vridpunkt": [
+    819.4,
+    647.0
+   ]
+  },
+  "ben-1": {
+   "fil": "cut/get-ben-1.png",
+   "vridpunkt": [
+    392.8,
+    680.8
+   ]
+  },
+  "ben-3": {
+   "fil": "cut/get-ben-3.png",
+   "vridpunkt": [
+    708.1,
+    619.2
+   ]
+  }
+ },
+ "oga": [
+  [
+   196,
+   380,
+   19
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   256,
+   488,
+   35
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  99,
+  545,
+  55
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ },
+ "grepp": [
+  57.6,
+  547.7
+ ],
+ "ligger": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

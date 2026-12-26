@@ -1,0 +1,11 @@
+# Röda tåget (ABC)
+
+Ett litet leksakståg i trä från sidan, vänt åt höger: rött lok med gult fönster och kort skorsten, blå öppen vagn och fem bruna hjul med gul prick. Inget ansikte. Tåget följer efter älgen som en valp (*"Ett tåg! Tåg börjar på Te."*). Det äldre röda tåget ([tag-rod.md](tag-rod.md)) är Gissa teckningens.
+
+Används i: *ABC väska* T (Kritans ABC recept 4) (`produktion/youtube/alfabet/abc-vaska-t/manus.md`).
+
+**Bilder (2026-12-26, Google Flow, Nano Banana 2.1, 0 krediter, stilreferenser `assets/rekvisita/kudde/kudde-v2.jpeg` och `assets/rekvisita/bank/original/bank-2-2k.jpeg`):** två tagningar i `assets/rekvisita/tag-rott-abc/original/`. **vald tagning 1** (`original/tag-rott-1.jpeg`, öppen vagn och alla hjul lika stora), urklipp `cut/tag-rott.png` (2038 × 924). Valt av Claude 2026-12-26, Sanna har inte sett bilden än. Klippt med `verktyg/egen_kant.py` och `assets/rekvisita/resvaska/skript/kant.py` (vit kant ca 1,8 % av sakens största mått).
+
+```prompt
+Images 1 and 2 are STYLE references only: copy their premium toddler picture-book look exactly (neat, controlled soft wax crayon with fine crayon hatching and a little soft depth, bold colours, NO dark outlines, and a clean, even, smooth white sticker border all around the whole silhouette like a die-cut vinyl sticker), not their subjects. Draw ONE little wooden toy train for a toddler picture book, seen exactly from the side and facing RIGHT: a chunky tomato red steam locomotive (#E0432F) at the right with a tall square cab with one plain sunny yellow window, a round boiler and one short wide chimney on top, and behind it at the left one simple open blue box wagon (#3E8FD0), joined closely by a short coupling. Under them five big plain round wheels in dark warm brown (#5A3A2A), each with one small yellow dot exactly in the middle: three under the locomotive and two under the wagon, all the same size, all complete perfect circles seen exactly from the side, not overlapping each other. Very simple, chunky shapes for 2-year-olds, few details. No spokes, no rods, no face, no driver, no smoke, no rails, no ground, no text, no numbers. Centered with space around, pure solid white background, no shadow.
+```

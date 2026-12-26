@@ -1,0 +1,13 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-hast  [happy] En häst!
+07-hasten-frustar  [amazed] Hästen frustar!
+08-nallen-frustar-ocksa  [laughs] Nallen frustar också!
+09-hej-da-hasten  [happy] Hej då, hästen!
+10-vi-aker-vidare  [cheerful] Vi åker vidare!
+11-en-stjart-vem-ar-det  [curious] Hm … en stjärt! Vem är det där?
+12-en-anka  [happy] En anka!
+13-den-dyker-efter-mat  [warm] Den dyker efter mat. Då pekar stjärten rakt upp!
+14-ankan-vickar  [playful] Ankan vickar på stjärten.
+15-nallen-vickar-ocksa  [laughs] Nallen vickar också!
+16-hej-da-ankan  [happy] Hej då, ankan!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

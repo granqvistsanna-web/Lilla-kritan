@@ -1,0 +1,100 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "huvud",
+  "ben-bak",
+  "ben-fram"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/kameleont-svans.png",
+   "vridpunkt": [
+    705.2,
+    542.0
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/kameleont-ben-fram-bort.png",
+   "vridpunkt": [
+    345.2,
+    530.0
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/kameleont-ben-bak-bort.png",
+   "vridpunkt": [
+    627.2,
+    504.8
+   ]
+  },
+  "kropp": {
+   "fil": "cut/kameleont-kropp.png",
+   "vridpunkt": [
+    555.2,
+    460.4
+   ]
+  },
+  "huvud": {
+   "fil": "cut/kameleont-huvud.png",
+   "vridpunkt": [
+    317.6,
+    465.2
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/kameleont-ben-bak.png",
+   "vridpunkt": [
+    717.2,
+    544.4
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/kameleont-ben-fram.png",
+   "vridpunkt": [
+    441.2,
+    568.4
+   ]
+  }
+ },
+ "oga": [
+  [
+   196,
+   431,
+   21
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   180,
+   525,
+   24
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  98,
+  515,
+  54
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

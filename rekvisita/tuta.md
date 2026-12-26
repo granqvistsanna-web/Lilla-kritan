@@ -1,0 +1,15 @@
+# Kalastutan
+
+En kalastuta av papper, sedd från sidan: ett kort gult munstycke och en randig remsa i korall och grädde. Den finns ihoprullad som ett snigelhus och helt utrullad. Älgen blåser i den så att den rullar ut sig (*"En tuta! Tuta börjar på Te."*). Ljudet är `kalastuta`, aldrig `tuta-tut`.
+
+Används i: *ABC väska* T (Kritans ABC recept 4) (`produktion/youtube/alfabet/abc-vaska-t/manus.md`).
+
+**Bilder (2026-12-26, Google Flow, Nano Banana 2.1, 0 krediter, stilreferenser `assets/rekvisita/kudde/kudde-v2.jpeg` och `assets/rekvisita/bank/original/bank-2-2k.jpeg`):** två tagningar i `assets/rekvisita/tuta/original/`. tutan, ihoprullad: **vald tagning 1** (`original/tuta-rullad-1.jpeg`, munstycket ligger vågrätt och rullen är tydlig), urklipp `cut/tuta-rullad.png` (1609 × 922); tutan, utrullad: **vald tagning 1** (`original/tuta-utrullad-1.jpeg`, remsan är rak och vågrät, så att den kan rullas ut i kod), urklipp `cut/tuta-utrullad.png` (2645 × 488). Valt av Claude 2026-12-26, Sanna har inte sett bilden än. Klippt med `verktyg/egen_kant.py` och `assets/rekvisita/resvaska/skript/kant.py` (vit kant ca 1,8 % av sakens största mått).
+
+```prompt
+Images 1 and 2 are STYLE references only: copy their premium toddler picture-book look exactly (neat, controlled soft wax crayon with fine crayon hatching and a little soft depth, bold colours, NO dark outlines, and a clean, even, smooth white sticker border all around the whole silhouette like a die-cut vinyl sticker), not their subjects. Draw ONE children's party blower for a toddler picture book, seen exactly from the side: a short, thick, round mouthpiece in sunny yellow (#F7C52E) at the right, and at the left a big paper strip rolled up into one clear, round spiral like a snail shell, striped in coral red (#EE6B4D) and cream (#FFF4E2). The spiral is large and easy to see. Very simple, chunky shapes for 2-year-olds, few details. No feather, no fringe, no text, no face, no hands, no sound lines. Centered with space around, pure solid white background, no shadow.
+```
+
+```prompt
+Images 1 and 2 are STYLE references only: copy their premium toddler picture-book look exactly (neat, controlled soft wax crayon with fine crayon hatching and a little soft depth, bold colours, NO dark outlines, and a clean, even, smooth white sticker border all around the whole silhouette like a die-cut vinyl sticker), not their subjects. Draw ONE children's party blower for a toddler picture book, fully rolled out, seen exactly from the side: a short, thick, round mouthpiece in sunny yellow (#F7C52E) at the right end, and one long, straight, exactly horizontal paper strip going out to the left, with even, wide vertical stripes in coral red (#EE6B4D) and cream (#FFF4E2) and the same height all the way, with only a tiny curl at the very tip. Very simple, chunky shapes for 2-year-olds. No feather, no fringe, no text, no face, no hands, no sound lines. Wide picture, centered with space around, pure solid white background, no shadow.
+```

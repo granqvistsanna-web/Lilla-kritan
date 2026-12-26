@@ -15,14 +15,26 @@
       vridX(o, a1); const k1 = VARLD(BEN[n]).clone(), t1 = VARLD(BEN[f]).clone(), a2 = -(vinkR(new THREE.Vector3(0, h.y + d.y / d.length() * dist, h.z + d.z / d.length() * dist).sub(k1)) - vinkR(t1.sub(k1))); vridX(n, a2); vridX(f, -(a1 + a2) + rull); }
     for (const k in UT) UT[k] = 0; UT.leende = 0.8; blink = t > 1.45 && t < 1.58 ? 1 : 0; }
 
+  // ---- lilla dinon går (variant H–J): gången ur ../dinon-vill-bada/film.js (gaFot), på plan mark. Lite kortare steg än rosa dinon, samma takt
+  const LFART = 0.25, LPER = 2 * SLAG * 0.75, zl = t => LFART * t; if (new URLSearchParams(location.search).get('vem') === 'lilla') { const LS = 0.84; LILLA.S *= LS; for (const n in LILLA.FOT0) LILLA.FOT0[n].multiplyScalar(LS); LILLA.LS = LS; }
+  function lilla(t) { const L = LILLA, LS = L.LS, D = 0.58, v0 = t / LPER, fas = 2 * PI * v0, sv = {}; for (const n in L.B) L.B[n].quaternion.copy(L.V[n]); L.grp.scale.setScalar(LS); L.grp.rotation.set(0.022 * Math.sin(2 * fas + 2.2), 0, 0); L.grp.position.set(0, 0, zl(t)); L.grp.updateMatrixWorld(true); vridL('hips', 0, 0, 0.012 * Math.sin(fas));
+    const mal = (f, p) => { const q2 = v0 + p, c = Math.floor(q2), del = q2 - c, F = L.FOT0[f], plant = c => zl((c - p + D / 2) * LPER); let z = plant(c), l = 0; sv[f] = 0;
+      if (del > D) { const u = (del - D) / (1 - D), z1 = plant(c + 1); z += (z1 - z) * mjukk(u); l = 0.085 * LS * Math.sin(PI * u) ** 0.8; sv[f] = Math.sin(PI * u) * Math.cos(PI * u); }
+      const m = new THREE.Vector3(F.x, F.y + l, z + F.z), [o, n] = L.BEN_L.find(b => b[2] === f), h = VARLD(L.B[o]), k = VARLD(L.B[n]), R2 = (0.985 * (h.distanceTo(k) + k.distanceTo(VARLD(L.B[f])))) ** 2, dz = m.z - h.z; if (dz * dz < R2) m.y = Math.max(m.y, h.y - Math.sqrt(R2 - dz * dz)); return m; }, rull = f => 0.9 * (sv[f] ?? 0) - L.grp.rotation.x;
+    for (let k = 0; k < 2; k++) { lillaIK(mal, rull); L.grp.position.y -= Math.min(...L.BEN_L.map(([, , , ta]) => VARLD(L.B[ta]).y - L.FOT0[ta].y)); } L.grp.position.y += (0.016 * (1 + Math.sin(2 * fas + 0.6)) - 0.03) * LS; L.grp.updateMatrixWorld(true); lillaIK(mal, rull); lillaSula(0);
+    vridL('neck1', 0.06 * Math.sin(2 * fas - 0.5), -0.35, 0); ['tail_01', 'tail2', 'tail3', 'tail4', 'tail_05'].forEach((n, i) => vridL(n, 0.03 * Math.sin(2 * fas - 1 - 0.5 * i), 0.13 * Math.sin(fas - 0.6 * i), 0)); L.grp.updateMatrixWorld(true);
+    for (const k in UTL) UTL[k] = 0; UTL.leende = 0.8; BLINK_L = t > 0.95 && t < 1.08 ? 1 : 0; BARL = 0; }
+
   // ---- flygdinon: riggen ur ../dinon-och-flygdinon/flygdino.js med materialen ur dess prov.js. Ett lugnt vingslag på två slag, vingen snabbare ner än upp
   const { skapaFlygdino } = await import('../dinon-och-flygdinon/flygdino.js'), { DecalGeometry } = await import('three/addons/geometries/DecalGeometry.js');
-  const VEMNU = new URLSearchParams(location.search).get('vem'), D7 = VEMNU === 'flyg-g';   // flyg-g (variant G): samma flykt med ansiktet ur Dinoland 7 (Sanna 25/12: "mouth less happy and default and smaller eyes")
+  const VEMNU = new URLSearchParams(location.search).get('vem'), D7 = VEMNU === 'flyg-g' || VEMNU === 'flyg-i';   // flyg-g (variant G): samma flykt med ansiktet ur Dinoland 7 (Sanna 25/12: "mouth less happy and default and smaller eyes")
   const F = await skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeometry, ogonSkala: D7 ? 0.72 : 1, kroppMat: (T, g) => kritKropp({ map: plattTextur(T.image) }, g), konturMat: () => konturMaterial(new THREE.Color('#8c3f24')) });
   const FG = new THREE.Group(); FG.add(F.hel); scen.add(FG); F.kropp.frustumCulled = false; F.kropp.children.forEach(o => { o.frustumCulled = false; });
   const FL = window.FLYGLAGE = { rot: -0.28, bank: -0.15, luta: 0.75, vinge: 0.14, ner: -0.1 };
+  // flyg-i (variant I): hon flyger först bort från oss, över dalen, och svänger sedan upp åt höger ovanför titeln
+  const IU = t => mjukk(Math.min(1, Math.max(0, (t - 1.5) / 1.7))), IROT = t => 0.4 - 0.68 * IU(t);
   function flyg(t) { const f = 2 * PI * t / (2 * SLAG), s = Math.sin(f + 0.35 * Math.sin(f)); F.flygpose({ luta: FL.luta + 0.03 * Math.cos(f), nick: -0.62 + 0.04 * Math.cos(f - 0.5), vinge: FL.vinge + 0.36 * s, hand: 0.05 + 0.2 * Math.sin(f - 0.8) });
-    FG.rotation.order = 'YXZ'; FG.rotation.set(0, PI * FL.rot, FL.bank); FG.position.set(0, -0.035 * Math.cos(f - 0.6), 0); F.mun(D7 ? { le: -0.3 + 0.7 * 0.9, fran: 0.25 } : { le: 1, oppen: 0 }); F.ogon(t > 2.6 && t < 2.73 ? 0 : 1, 0); }
+    FG.rotation.order = 'YXZ'; FG.rotation.set(0, PI * (VEMNU === 'flyg-i' ? IROT(t) : FL.rot), FL.bank); FG.position.set(0, -0.035 * Math.cos(f - 0.6), 0); F.mun(D7 ? { le: -0.3 + 0.7 * 0.9, fran: 0.25 } : { le: 1, oppen: 0 }); F.ogon(t > 2.6 && t < 2.73 ? 0 : 1, 0); }
 
   // ---- trollsländan (variant G): modulen ur ../trollslanda. Svävar i himlen från första bilden, flyger i en båge över fruktpalmen, svävar vid dammen och drar ut till höger innan titeln kommer.
   // Banan är i bildpunkter på introts 1920 × 1080 (TPX per meter) och skrivs till lager/data.json, så att liv.py lägger bilden på samma ställe
@@ -34,11 +46,11 @@
   // ---- kameran: långt bort med liten vinkel (nästan utan perspektiv), snett uppifrån som dalen
   const VEM = { rosa: { grupp: hel, stall: rosa, mitt: t => [0, 0.78, zf(t)], hojd: 2.3, ner: 0.1, ank: t => [0, 0, zf(t)] }, flyg: { grupp: FG, stall: flyg, mitt: () => [0, 0, 0], hojd: 2.3, get ner() { return FL.ner; }, ank: () => [0, 0, 0] },
     troll: { get grupp() { return TR.grupp; }, stall: t => { TR.stall(t, { ...trL(t), blink: [0.25, 1.85] }); TR.grupp.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -0.45);   /* nosen lite mot oss och kameran uppifrån, annars syns vingarna bara från kanten */ const p = TR.grupp.position; window.VAG = [p.z * TPX, -p.y * TPX]; }, mitt: t => { const p = trL(t).p; return [0, p.y, p.z]; }, hojd: 1.4, ner: 0.5, ank: t => { const p = trL(t).p; return [0, p.y, p.z]; } } };
-  VEM['flyg-g'] = VEM.flyg;
+  VEM['flyg-g'] = VEM.flyg; VEM['flyg-i'] = { grupp: FG, stall: flyg, mitt: () => [0, 0, 0], hojd: 2.3, nert: t => 0.42 - 0.52 * IU(t), ank: () => [0, 0, 0] }; VEM.lilla = { grupp: LILLA.grp, stall: lilla, mitt: t => [0, 0.66, zl(t)], hojd: 2.0, ner: 0.1, ank: t => [0, 0, zl(t)] };
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g2 = c.getContext('2d'); g2.filter = r.domElement.style.filter;   // samma färgfilter som filmen (&ljus)
   scen.background = null; scen.fog = null; r.setClearColor(0x000000, 0); scen.onBeforeRender = () => {}; r.shadowMap.enabled = false;
   window.LAGER_BILD = (vem, t) => { const V = VEM[vem], m = new THREE.Vector3(...V.mitt(t)), AV = 14; V.stall(t); kam.clearViewOffset(); kam.zoom = 1; kam.near = 1; kam.far = 40; kam.fov = 2 * Math.atan(V.hojd / 2 / AV) / RG; kam.updateProjectionMatrix();
-    kam.position.copy(m).add(new THREE.Vector3(-Math.cos(V.ner), Math.sin(V.ner), 0).multiplyScalar(AV)); kam.lookAt(m); kam.updateMatrixWorld(true); for (const o of scen.children) o.visible = o === V.grupp || !!o.isLight; if (V === VEM.flyg) F.syns(kam);
-    scen.updateMatrixWorld(true); r.render(scen, kam); ctx.clearRect(0, 0, W, H); if (vem === 'rosa') ansikte(); g2.clearRect(0, 0, W, H); g2.drawImage(r.domElement, 0, 0); if (vem === 'rosa') g2.drawImage(lager2d, 0, 0);
+    const ner = V.nert?.(t) ?? V.ner; kam.position.copy(m).add(new THREE.Vector3(-Math.cos(ner), Math.sin(ner), 0).multiplyScalar(AV)); kam.lookAt(m); kam.updateMatrixWorld(true); for (const o of scen.children) o.visible = o === V.grupp || !!o.isLight; if (V.grupp === FG) F.syns(kam);
+    scen.updateMatrixWorld(true); r.render(scen, kam); ctx.clearRect(0, 0, W, H); if (vem === 'rosa') ansikte(); if (vem === 'lilla') ansikteLilla(); g2.clearRect(0, 0, W, H); g2.drawImage(r.domElement, 0, 0); if (vem === 'rosa' || vem === 'lilla') g2.drawImage(lager2d, 0, 0);
     w.set(...V.ank(t)).project(kam); window.ANKARE = [(w.x + 1) / 2 * W, (1 - w.y) / 2 * H, H / V.hojd]; return c.toDataURL('image/png'); };
   window.KLAR = true; }

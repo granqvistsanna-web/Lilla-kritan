@@ -8,7 +8,7 @@
 
 **Ljudkrediten måste stå kvar i beskrivningen** (`puff-1`, när lilla dinon pustar ut, 1:10). Den är den enda i filmens ljudplan som kräver kredit. Dinoland 1:s kredit för `sten-gras` gäller inte här, det ljudet används inte.
 
-Kapitlen är mätta på `dinorna-gungar-dalen.mp4`, minst 10 s, första på 0:00. **Byts introt mot ett som är längre eller kortare flyttas alla tider lika mycket, utom 0:00.**
+Kapitlen är mätta på `dinorna-gungar-dalen.mp4`, minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
 
 ## Titel
 ```

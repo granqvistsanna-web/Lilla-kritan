@@ -1,6 +1,6 @@
 # YouTube (engelska) – Dinoland 1: The Dino Wants Some Fruit
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en.mp4` (4:01). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en.mp4` (4:01). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Inte uppladdad. Filmen har sedan 2026-12-26 Dinolands intro Flygturen (*Episode 1*) och Dinolands eget prenumerera-kort; längden och kapitlens tider är desamma.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Dino Wants Some Fruit* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
@@ -19,7 +19,7 @@ The Dino Wants Some Fruit 🦕🍒 | Dinoland 1 | Dinosaur Cartoon for Toddlers 
 ```
 The pink dino wants some red fruit, but it's way up high in the tree! The dino jumps and pushes with its head, but still no fruit. Then the crayon draws a rock. And a bigger rock. And a great big giant rock!
 
-Let's count the rocks together: one, two, three! Can the pink dino reach the fruit now? And what happens when the little yellow dino wants a taste too?
+Let's count the rocks together: one, two, three! Can the pink dino reach the fruit now? And what happens when the little dino wants a taste too?
 
 A little story for toddlers, about 1–3 years old, about trying again, helping each other, and sharing.
 

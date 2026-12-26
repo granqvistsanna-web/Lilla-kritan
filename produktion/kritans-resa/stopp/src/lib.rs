@@ -16,9 +16,18 @@ pub mod flod;
 pub mod floden;
 pub mod slut_floden;
 pub mod slut_havet;
+pub mod slut_hagen;
 pub mod flod_rader;
 pub mod hav;
 pub mod havet;
+pub mod hagen_rader;
+pub mod mada;
+pub mod mada_matt;
+pub mod mada_rader;
+pub mod madagaskar;
+pub mod slut_madagaskar;
+pub mod hagen;
+pub mod hage;
 pub mod hav_rader;
 pub mod formlek;
 pub mod is;
@@ -62,6 +71,10 @@ pub enum Handling {
     Floden(floden::Djur),
     /// 120: krabban, sköldpaddan, bläckfisken eller delfinen (src/havet.rs)
     Havet(havet::Djur),
+    /// 122: hästen, ankan, hunden eller geten (src/hagen.rs)
+    Hagen(hagen::Djur),
+    /// 123: lemuren, flamingon, geckon eller kameleonten (src/madagaskar.rs)
+    Madagaskar(madagaskar::Djur),
 }
 /// vad nallen gör i närbilden. Nya: Klappar, Ryggar
 pub enum Harmning { StrackerHals, Gaspar, Klappar, Fnissar, Gungar, Imma, Nos }
@@ -299,13 +312,15 @@ impl StoppFilm {
     /// som `new`, med en paus mellan stoppen (106: fikan): så lång tid och sträcka (fönstrets px)
     pub fn efter(stopp: Stopp, fore: Option<&StoppFilm>, paus: [f64; 2]) -> Self {
         let rull_v = if let Handling::Springer { fart } = stopp.handling { fart } else { 0. };
-        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else if let Handling::Floden(d) = stopp.handling { floden::tider(d, &stopp) } else if let Handling::Havet(d) = stopp.handling { havet::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar), matches!(stopp.handling, Handling::Glider), if let Handling::Dyker = stopp.handling { raven::FAKTA } else { 0. }) };
+        let t = if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else if let Handling::Floden(d) = stopp.handling { floden::tider(d, &stopp) } else if let Handling::Havet(d) = stopp.handling { havet::tider(d, &stopp) } else if let Handling::Hagen(d) = stopp.handling { hagen::tider(d, &stopp) } else if let Handling::Madagaskar(d) = stopp.handling { madagaskar::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar), matches!(stopp.handling, Handling::Glider), if let Handling::Dyker = stopp.handling { raven::FAKTA } else { 0. }) };
         let mut prov = Prov::new();
         prov.djur = false;
         if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = stopp.handling { prov.land = salen::ISEN; }
         if let Handling::Djungel(_) = stopp.handling { prov.land = djungeln::DJUNGELN; }
         if let Handling::Floden(_) = stopp.handling { prov.land = floden::FLODEN; prov.bg_fas = floden::BG_FAS; }
         if let Handling::Havet(_) = stopp.handling { prov.land = havet::HAVET; prov.bg_fas = havet::BG_FAS; }
+        if let Handling::Hagen(_) = stopp.handling { prov.land = hagen::HAGEN; prov.bg_fas = hagen::BG_FAS; }
+        if let Handling::Madagaskar(_) = stopp.handling { prov.land = madagaskar::MADAGASKAR; prov.bg_fas = madagaskar::BG_FAS; }
         let start = match fore {
             None => Start { t0: T_PROV, s0: prov.s_px(T_PROV), matta: 13.6, brum: 13.6, skrammel: 1.7, forst: true },
             Some(f) => { let (sl, g0) = (f.t.slut, f.t.gas[0]);
@@ -403,6 +418,8 @@ impl StoppFilm {
             Handling::Djungel(_) => {}   // delarna rör sig i src/djungeln.rs
             Handling::Floden(_) => {}   // src/floden.rs
             Handling::Havet(_) => {}   // src/havet.rs
+            Handling::Hagen(_) => {}   // src/hagen.rs
+            Handling::Madagaskar(_) => {}   // src/madagaskar.rs
             Handling::Sprutar => {
                 let h = tt.handl;
                 // vila: svänger lugnt; gömd och i gisspausen: spetsen uppe och vinkar
@@ -560,6 +577,8 @@ impl StoppFilm {
         if let Handling::Djungel(d) = self.stopp.handling { return self.dj_landskap(d, t, s, ctx); }
         if let Handling::Floden(d) = self.stopp.handling { return self.fl_landskap(d, t, s, ctx); }
         if let Handling::Havet(d) = self.stopp.handling { return self.hv_landskap(d, t, s, ctx); }
+        if let Handling::Hagen(d) = self.stopp.handling { return self.hg_landskap(d, t, s, ctx); }
+        if let Handling::Madagaskar(d) = self.stopp.handling { return self.md_landskap(d, t, s, ctx); }
         let sak = |k: &Sak| { let x = self.lag_x + k.dx - s; self.rita_sak(k, x, ctx) };
         let bak: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| !k.fram).filter_map(sak).collect();
         let mut fram: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| k.fram).filter_map(sak).collect();
@@ -585,6 +604,8 @@ impl StoppFilm {
         if let Handling::Djungel(d) = self.stopp.handling { return self.dj_px(d, t, p); }
         if let Handling::Floden(d) = self.stopp.handling { return self.fl_px(d, t, p); }
         if let Handling::Havet(d) = self.stopp.handling { return self.hv_px(d, t, p); }
+        if let Handling::Hagen(d) = self.stopp.handling { return self.hg_px(d, t, p); }
+        if let Handling::Madagaskar(d) = self.stopp.handling { return self.md_px(d, t, p); }
         let rs = self.rs();
         Prov::i_bild([self.djur_x(t) - self.s(t) + self.sx() * (p[0] - self.stopp.fot[0]) * rs, MARK + (p[1] - self.stopp.fot[1]) * rs])
     }
@@ -595,6 +616,8 @@ impl StoppFilm {
         let (c, z) = if let Handling::NosMotNos = self.stopp.handling { self.bjorn_kamera(t) }
             else if let Handling::Floden(d) = self.stopp.handling { self.fl_kamera(d, t) }
             else if let Handling::Havet(d) = self.stopp.handling { self.hv_kamera(d, t) }
+            else if let Handling::Hagen(d) = self.stopp.handling { self.hg_kamera(d, t) }
+            else if let Handling::Madagaskar(d) = self.stopp.handling { self.md_kamera(d, t) }
             else if (tt.fakta[0] - 0.2..tt.fakta[1] + 0.2).contains(&t) { (self.djur_px(t, [470., 700.]), 1.9) }
             else if t < tt.k1 || t >= tt.k3 { ([960., 540.], 1.) }
         else if t < tt.k2 {
@@ -751,7 +774,7 @@ impl Video for StoppFilm {
     const HEIGHT: usize = HEIGHT;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(self.t.slut as f32) }
     fn audio(&self) -> AudioMap<'_> {
-        if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos | Handling::Djungel(_) | Handling::Floden(_) | Handling::Havet(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos | Handling::Djungel(_) | Handling::Floden(_) | Handling::Havet(_) | Handling::Hagen(_) | Handling::Madagaskar(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         let tt = &self.t;
         let s = |t: f64| Second(t as f32);
         let r = &self.stopp.repliker;

@@ -6,7 +6,7 @@
 **Miniatyr:** finns inte än
 **Målgrupp:** Gjort för barn
 
-Kapitlen är räknade ur filmens egen tidslinje, där Malins inspelade röst ingår. **Byts introt mot det nya (Flygturen) flyttas alla tider utom 0:00** lika mycket som introt blir längre eller kortare.
+Kapitlen är räknade ur filmens egen tidslinje, där Malins inspelade röst ingår. Filmen har Dinolands intro Flygturen, lagt över det gamla introt på samma tider, så kapitlens tider gäller.
 
 Texten avslöjar inte vad gropen är, det är filmens överraskning.
 

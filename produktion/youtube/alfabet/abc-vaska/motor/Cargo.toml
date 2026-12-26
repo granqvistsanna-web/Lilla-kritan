@@ -1,0 +1,18 @@
+[package]
+name = "abc_vaska"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Det som är lika i alla ABC väska-filmer (format/abc-recept-4-packa-vaskan.md). Varje bokstav är en egen liten crate bredvid (../b, ../k …).
+# Så lägger du till en bokstav: ../MOTORN-KLAR.md
+[dependencies]
+fframes = { version = "=1.5.0", features = ["compile-time-svgtree", "cli", "3d", "wgpu", "h264", "libav-agree-gpl"] }
+serde_json = "1"
+kritan = { path = "../../../../fframes-bok" }
+fframes_skia_renderer = { version = "=1.5.0", features = ["metal"] }
+fframes_native_player = { version = "=1.5.0", default-features = false, features = ["metal", "audio"] }
+fframes-dylib = { version = "=1.5.0" }
+
+[lib]
+doctest = false

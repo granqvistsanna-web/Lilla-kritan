@@ -12,6 +12,7 @@ Sanna 2026-12-24: *"lests create unique intro for dinoland episodes"*, *"short v
 | `flyg/flygtur-veo.mp4` | det första flygklippet (skiss 4, utan dinor), Google Flow (Veo 3.1 Lite, 8 s, 1280 × 720, 10 krediter). Används inte längre; `uv run varianter.py -o x.mp4` ger det i introts takt |
 | `index.html` | titellagret på genomskinlig botten: titeln, raden under och skarven ner mot avsnittet (`?avsnitt=Avsnitt 2`, `?t=4.8`) |
 | `rendera.mjs` | lägger ihop flygklippet, titellagret, jingeln och avsnittet i ett ffmpeg |
+| `pa-forhandsvisning.sh` | Flygturen på en färdig film med det gamla introt, i filmens egen storlek och takt (förhandsvisningar i 960 × 540, språkversioner): `bash pa-forhandsvisning.sh in.mp4 "Avsnitt 3" ut.mp4`. Ljud och längd rörs inte |
 | `avsnitt-prov.jpg` | stillbild som står in för avsnittet i provet |
 
 ```bash
@@ -27,6 +28,22 @@ bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs
 - **Skarven:** flygklippets nederkant tonas in i en persikoton (`#fdd5c0`, himlens nederkant i klippets sista bild) som tonas ut över avsnittets himmel och försvinner 0,5 s efter att kameran landat. Flytten räknas i hela bildpunkter, lika i sidan och i ffmpeg; `rendera.mjs` stannar om de skiljer sig.
 - **Inte i fframes:** introt är ett färdigt videoklipp, en titel i SVG och en sammanläggning i ffmpeg. Det finns ingen scen att räkna.
 - **Det första klippet:** Flow lade till egna växter i klippets kanter (två palmer, lite vass) trots prompten, och klippet är mer en inåkning som lyfter än en flygtur. Ett nytt klipp behöver en bredare startbild.
+
+## Intro och kort per film (läget 2026-12-26)
+
+| Film | Intro | Prenumerera-kort | Kvar att göra |
+|---|---|---|---|
+| Dinoland 1 (`dinoland-stenar-till-frukten.mp4`) | det gamla | det vanliga, blå | schemalagd till 8 januari; byts bara på Sannas ord |
+| Dinoland 1 engelska (`…-en.mp4`) | F, *Episode 1* | Dinolands, `-en` | |
+| Dinoland 2 | F | Dinolands | |
+| Dinoland 3 (`-omg7`) | F | Dinolands | 17 korta rader spelas in tidigast 28/12 |
+| Dinoland 4 | F | Dinolands | egen session, ny förhandsvisning |
+| Dinoland 5 | F | Dinolands | egen session tar bort räknesiffrorna |
+| Dinoland 6 | F | Dinolands | |
+| Dinoland 7 (grovfilm) | saknas | saknas | rösten spelas in tidigast 28/12, sedan intro (*Avsnitt 7*) och kort |
+| Dinoland 1 tyska och polska | ej gjorda | färdiga kort finns | `rendera-sprak.sh` lägger på F (*Folge 1*, *Odcinek 1*) |
+
+G och de rikare varianterna (egen session 26/12) läggs inte på någon film förrän Sanna har valt.
 
 ## Varianter (24/12, Sanna valde F)
 
@@ -73,5 +90,30 @@ bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs <film.mp4> -
 ```
 
 `dinoland-intro-g.mp4` är G på avsnitt 1 (15 s), `dinoland-intro-f-och-g.mp4` är F och sedan G (från 0:07,5), den som ligger på feedbacksidan. **När G är godkänd:** byt standardklippet i `rendera.mjs` (`flyg/flygturen.mp4`) till `flyg/flygturen-g.mp4`; då får `../hel.py --intro` och `../dinon-sitter-fast/intro-och-kort.sh` det också.
+
+## Varianterna H, I och J: en rikare flygtur (26/12, väntar på Sanna)
+
+Sanna 26/12: *"help me improve the intro video using ref of dino characters and trollslända and dinodalen and create a flyover up in to the sky similar to what we have now more but more rich"*. Bara flygklippet är nytt. Titeln, tiderna, jingeln och övergången till avsnittet är som i F, och standardklippet är inte bytt.
+
+| Variant | Klipp | Vad som är nytt |
+|---|---|---|
+| **H, dalen med mer djup** | `flyg/flygturen-h.mp4` | F:s komposition med lilla dinon bakom rosa dinon, trollsländan (banan ur G), en bäck och en liten vulkan långt bort |
+| **I, med flygödlan över dalen** | `flyg/flygturen-i.mp4` | hela dalen uppifrån med skog, bäck, damm och grottberg. Flygödlan flyger förbi oss, sedd bakifrån, och svänger upp ovanför titeln (`lager/flyg-i`). Mörkt gräs i förgrunden, dinorna små på ängen. Ingen trollslända |
+| **J, från dammen** | `flyg/flygturen-j.mp4` | lågt över vattnet med glitter. Trollsländan flyger över dammen, dinorna går på stranden |
+
+På feedbacksidan ligger `dinoland-intro-f-och-h.mp4`, `-i` och `-j` (F först, varianten från 0:07,5) med nycklarna `dinoland-intro-h`, `-i` och `-j`. `dinoland-intro-h.mp4`, `-i` och `-j` är varianten ensam på avsnitt 1 (15 s).
+
+```bash
+cd produktion/da2/intro
+node lager.mjs lilla && node lager.mjs flyg-i                      # lilla dinons gång och flygödlan som svänger (prov: node lager.mjs prov lilla)
+uv run rikare_start.py                                             # dinorna in i Flows dalbilder -> flyg/rikare/start-h.jpg, -i, -j
+bash ../../../verktyg/rendera-plats.sh uv run rikare.py h -o flyg/flygturen-h.mp4      # h, i eller j. --rutor mapp ger var femte bildruta
+bash ../../../verktyg/rendera-plats.sh node rendera.mjs <film.mp4> --har-intro --flyg flyg/flygturen-h.mp4 -o ut.mp4
+```
+
+- **Flow-klippen** (`flyg/rikare/veo-*.mp4`, Veo 3.1 Lite, 10 krediter styck, 40 totalt): startbild med de riktiga riggarna, slutbild `flyg/slut-himmel.jpg`. Dalbilderna `dal-*.jpeg` är gjorda i Flow för 0 krediter.
+- **Flow hittar på förgrund** när prompten ber om att saker ska glida förbi: en suddig ormbunke i H, en växande klippa i första tagningen av I (`veo-i-kasserad.mp4`, där rosa dinon också gick ut i bäcken). H börjar därför på bild 92, när ormbunken är borta, och I på bild 70, när gräset redan är på plats. Omtagningen av I bad om en nästan stilla kamera och höll.
+- **J:** i klippet sjunker dinorna ner i dammen när kameran lyfter. Därför används bara bild 40–103, och lyftet görs i `rikare.py` med marken som eget lager (som `stig` i `varianter.py`).
+- **När Sanna har valt:** byt standardklippet i `rendera.mjs` på samma sätt som står under variant G.
 
 `taggarna.html`, `dino.mjs` och `dino/` är förslag 1 (Taggarna), påbörjat och lagt åt sidan samma dag.

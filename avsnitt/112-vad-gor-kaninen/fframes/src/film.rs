@@ -60,7 +60,7 @@ const GA_NALLE: f64 = 2.9;
     Klipp(usize) }
 /// (från, börjar med ett bildklipp, vad)
 pub static DELAR: LazyLock<Vec<(f64, bool, Del)>> = LazyLock::new(|| { use Del::*; let slut = |id: &str, a: f64| rad(id).d - a; vec![
-    (0., true, Ga(HEJ - 1200., HEJ, 3.2, false)), (T("01") + 3.2, false, Hej), (T("02s"), false, Ga(HEJ, VID_FAT, slut("02s", 0.), false)), (T("03"), false, Klipp(0)),
+    (0., true, Ga(HEJ - 1280., HEJ, 3.2, false)), (T("01") + 3.2, false, Hej), (T("02s"), false, Ga(HEJ, VID_FAT, slut("02s", 0.), false)), (T("03"), false, Klipp(0)),
     (T("06s") + 0.6, false, Ga(VID_FAT, VID_PALL, slut("06s", 0.6), false)), (T("07"), false, Klipp(1)),
     (T("10s") + 2.3, false, Ga(VID_PALL, VID_KAR, slut("10s", 2.3), false)), (T("11"), false, Klipp(2)), (T("17"), false, Klipp(3)), (T("21"), false, Klipp(4)),
     (T("24s") + 2.2, false, Ga(VID_KAR, VID_FAT, slut("24s", 2.2), false)), (T("25"), false, Klipp(5)),

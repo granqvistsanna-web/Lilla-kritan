@@ -1,0 +1,140 @@
+{
+ "brod.png": [
+  269,
+  266
+ ],
+ "ost-hal.png": [
+  253,
+  254
+ ],
+ "sallad.png": [
+  255,
+  279
+ ],
+ "brod-topp.png": [
+  281,
+  273
+ ],
+ "ek.png": [
+  1400,
+  1529
+ ],
+ "tuva-bred.png": [
+  460,
+  270
+ ],
+ "tuva-klover.png": [
+  300,
+  302
+ ],
+ "blom-gul.png": [
+  330,
+  295
+ ],
+ "blom-rosa.png": [
+  420,
+  229
+ ],
+ "blom-bla.png": [
+  290,
+  325
+ ],
+ "moln-mellan.png": [
+  420,
+  239
+ ],
+ "moln-liten.png": [
+  300,
+  174
+ ],
+ "cykel-ram.png": [
+  1024,
+  1024
+ ],
+ "cykel-hjul.png": [
+  1024,
+  1024
+ ],
+ "plagg.png": [
+  737,
+  799
+ ],
+ "plagg": [
+  324.0,
+  165.0,
+  368.5,
+  399.5
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "macka.png": [
+  560,
+  393
+ ],
+ "morot.png": [
+  620,
+  223
+ ],
+ "cykel.png": [
+  760,
+  709
+ ],
+ "melon.png": [
+  700,
+  415
+ ],
+ "mugg.png": [
+  520,
+  426
+ ],
+ "moped.png": [
+  833,
+  585
+ ],
+ "mugg-bla.png": [
+  520,
+  426
+ ],
+ "mugg-gul.png": [
+  520,
+  426
+ ],
+ "mugg-lila.png": [
+  520,
+  426
+ ],
+ "mugg-teal.png": [
+  520,
+  426
+ ],
+ "mugg-mjolk.png": [
+  520,
+  426
+ ],
+ "arm-mun.png": [
+  1024,
+  1024
+ ]
+}
