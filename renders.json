@@ -1,5 +1,5 @@
 {
- "at": 1798249127,
+ "at": 1798249176,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
@@ -120,6 +120,11 @@
    "start": 1798248686,
    "slut": 1798248834,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/scen/073-en/boken --en",
+   "vad": "kort bit",
+   "koad": 1798249175
   }
  ]
 }
