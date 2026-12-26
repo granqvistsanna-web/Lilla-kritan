@@ -1,5 +1,5 @@
 {
- "at": 1798266559,
+ "at": 1798266560,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -120,6 +120,12 @@
    "start": 1798266547,
    "slut": 1798266558,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/gor.py",
+   "vad": "render",
+   "koad": 1798266559,
+   "start": 1798266559
   }
  ]
 }
