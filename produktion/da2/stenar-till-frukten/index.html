@@ -2028,7 +2028,8 @@ const UTTR = q.get('film') === 'hel' && q.has('uttryck'), UTTR_0 = q.has('utanin
   [218.4, 220.0, 'lilla', { luta: -0.1 }]];                                                                                   // Fnissar: hej då
 function uttrFilm(t) { const T = t + UTTR_0, m1 = x => Math.min(1, Math.max(0, x)), H = { rosa: {}, lilla: {} };
   { const wg = m1(2.5 * UT.glad), wf = m1(2.5 * UT.forv), wl = m1(2.5 * UT.ledsen), W = wg + wf + wl;   // rosa dinon: kinder alltid, vilans svaga leende, bryn efter känsloläget
-    UT.kind = 1; UT.leende = Math.max(UT.leende, 0.2 * (1 - m1(3 * (UT.ledsen + UT.forv + UT.oppen + UT.full))));
+    const in0 = UTTR_0 ? mjukk(m1((T - 8) / 1.2)) : 1;   // introt Flygturen (8 s) visar Rosa med filmens gamla ansikte: tona in efter det, inget hopp i skarven
+    UT.kind = -0.7 * in0; UT.leende = Math.max(UT.leende, 0.2 * in0 * (1 - m1(3 * (UT.ledsen + UT.forv + UT.oppen + UT.full))));
     if (W > 0) { UT.bA = Math.max(wg, wf, wl); UT.bH = (-0.4 * wg - 1.0 * wf - 0.6 * wl) / W; UT.bV = (0.22 * wg + wl) / W; } }
   { const l = m1(2.5 * UTL.ledsen), wg = m1(2.5 * Math.max(UTL.glad, 0.8 * UTL.leende)) * (1 - l), wf = m1(2.5 * UTL.oppen) * (1 - l) * (1 - m1(3 * UTL.full)) * (1 - m1(3 * UTL.grat)), W = wg + wf;   // lilla dinon: ledsen får hennes egna bryn
     UTL.bryn = Math.max(UTL.bryn, UTL.ledsen); UTL.leende = Math.max(UTL.leende, 0.2 * (1 - m1(3 * (UTL.ledsen + UTL.oppen + UTL.full + UTL.grat))));

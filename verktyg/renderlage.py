@@ -10,7 +10,9 @@ import fcntl, json, os, re, subprocess, sys, time
 LAGE, SENAST = "/tmp/lk-renderlage.json", "/tmp/lk-renderlage-senast.json"
 PAUS = "/tmp/lk-render-paus"   # finns filen startar inget nytt jobb ur kön: touch pausar, rm släpper på. Står "utom bondgården" i den går rang 0 igenom
 # Turordning i kön, 0 går först, 1 är vanligt. Sanna 2026-12-26: "prio farm videos, last abc videos". Töm listan när det inte gäller längre.
-PRIO = ((r"avsnitt/(075|076|077|080|090|093|098|108|116)-|qa/bondgarden/|tittut/bondgarden/|mix/mix-9/", 0), (r"abc[-_]vaska|alfabet/", 2))
+PRIO = ((r"avsnitt/(075|076|077|080|090|093|098|108|116)-|qa/bondgarden/|tittut/bondgarden/|mix/mix-9/", 0),
+        (r"da2/stenar-till-frukten --fran ", 0),   # Dinoland 3:s korta bitar förbi pausen, Sanna 2026-12-26 kl. 17.15: "Ja, alla korta"
+        (r"abc[-_]vaska|alfabet/", 2))
 
 
 def beskriv(cmd):
@@ -122,6 +124,8 @@ def test():
         f.write("utom bondgården"), f.flush()
         assert (pausad(0, f.name), pausad(1, f.name), pausad(2, f.name)) == (False, True, True)
     assert (rang("bash avsnitt/077-x/fframes/film.sh"), rang("bash produktion/qa/bondgarden/bitar/080/rad1.sh"), rang("produktion/da2/x.sh")) == (0, 0, 1)
+    assert (rang("produktion/da2/stenar-till-frukten x/ node produktion/three-rum/render.mjs produktion/da2/stenar-till-frukten --fran 8.0 --till 29.5"),
+            rang("produktion/da2/stenar-till-frukten x/ node verktyg/render-delat.mjs produktion/da2/stenar-till-frukten")) == (0, 1)
     print("ok")
 
 

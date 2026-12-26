@@ -1,0 +1,20 @@
+rendering 504 frames
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 51/504 (10%) 3.7s
+frames 101/504 (20%) 3.9s
+frames 152/504 (30%) 4.1s
+frames 202/504 (40%) 4.2s
+frames 252/504 (50%) 4.4s
+frames 303/504 (60%) 4.7s
+frames 353/504 (70%) 5.0s
+frames 404/504 (80%) 5.3s
+frames 454/504 (90%) 5.6s
+frames 504/504 (100%) 5.9s
+wrote film/paris-vagen-in-paris-snabb.mp4 in 6.3s
+film/paris-vagen-in-paris-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 6.3s

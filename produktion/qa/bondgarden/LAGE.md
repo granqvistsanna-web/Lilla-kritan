@@ -14,7 +14,7 @@ Rapport per film: `075.md`, `076.md`, `077.md`, `080.md` här, med bilder i mapp
 | 077 | 30 dec 12:00 | Ja, se `077.md` | Hela filmen, i Rust | `avsnitt/077-…/fframes/LAGE.md` |
 | 075 | 31 dec 12:00 | 8 fel, 1 finputs (2 lämnade med flit) | 8 bitar (ca 80 s), 2 förslagsklipp, 3D-kontrollen | `avsnitt/075-…/film/qa-bitar/` |
 | 080 | 1 jan 12:00 | Se `080.md` | rad1 (26,6 s) | `bitar/080/` |
-| 090 | 10 jan 12:00 | Inget. Bara riggen är provad, ingen QA gjord | 22 stillbilder | `avsnitt/090-…/scener/boken-nyrigg-prov/ANTECKNINGAR.md` |
+| 090 | 10 jan 12:00 | Inget. Bara riggen är provad, ingen QA gjord | **Svenska klar 26/12 kl. 16.59, väntar på Sanna**: `film/avsnitt-090-qa.mp4`, kort `090-ny`. En, de, pl i molnet, shortsen inte omgjorda | `avsnitt/090-…/scener/boken-nyrigg-prov/ANTECKNINGAR.md` |
 
 - De klara bitarna har rätt antal bildrutor (räknade). Filmbitar är utanför git och finns bara på den här datorn.
 - Ändra inte `boken.js` i 075, 076 eller 080 innan bitarna är klara, annars passar gamla och nya bitar inte ihop.

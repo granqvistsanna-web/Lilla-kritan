@@ -1,0 +1,23 @@
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+rendering 855 frames
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'pvagg' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 86/855 (10%) 2.5s
+frames 171/855 (20%) 2.9s
+frames 257/855 (30%) 3.4s
+frames 342/855 (40%) 4.0s
+frames 428/855 (50%) 4.5s
+frames 513/855 (60%) 5.2s
+frames 599/855 (70%) 5.7s
+frames 684/855 (80%) 6.2s
+frames 770/855 (90%) 6.9s
+frames 855/855 (100%) 7.5s
+wrote film/paris-duvan-snabb.mp4 in 8.0s
+film/paris-duvan-snabb.mp4 frames 0..855 (0.00s..28.50s) 960x540 in 8.0s

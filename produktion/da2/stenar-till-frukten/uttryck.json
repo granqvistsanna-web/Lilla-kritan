@@ -1,21 +1,21 @@
 {
   "rosa": { "t": 72, "t2": 66, "uttryck": [
     {"namn": "Nu: vila"},
-    {"namn": "Ny vila", "leende": 0.2, "kind": 1},
-    {"namn": "Glad", "leende": 0.9, "kind": 1, "bA": 1, "bH": -0.45, "gnista": 0.5, "bV": 0.22},
-    {"namn": "Skrattar", "glad": 1, "skratt": 0.7, "kind": 1, "bA": 1, "bH": -0.3, "bV": 0.22},
-    {"namn": "Jätteglad", "skratt": 0.85, "kind": 1, "bA": 1, "bH": -0.35, "gnista": 1, "bV": 0.22},
+    {"namn": "Ny vila", "leende": 0.2, "kind": -0.7},
+    {"namn": "Glad", "leende": 0.9, "kind": -0.7, "bA": 1, "bH": -0.45, "gnista": 0.5, "bV": 0.22},
+    {"namn": "Skrattar", "glad": 1, "skratt": 0.7, "kind": -0.7, "bA": 1, "bH": -0.3, "bV": 0.22},
+    {"namn": "Jätteglad", "skratt": 0.85, "kind": -0.7, "bA": 1, "bH": -0.35, "gnista": 1, "bV": 0.22},
     {"namn": "Vill ha!", "leende": 0.5, "tunga": 0.65, "by": 0.5, "gnista": 1, "bA": 1, "bH": -0.3, "bV": 0.22, "mh": 0.14},
-    {"namn": "Mums", "glad": 1, "tunga": 0.7, "leende": 0.5, "kind": 1, "full": 0.4, "bA": 1, "bH": -0.4, "bV": 0.22, "mh": 0.14},
+    {"namn": "Mums", "glad": 1, "tunga": 0.7, "leende": 0.5, "kind": -0.7, "full": 0.4, "bA": 1, "bH": -0.4, "bV": 0.22, "mh": 0.14},
     {"namn": "Förvånad", "forv": 1, "bA": 1, "bH": -1.0},
     {"namn": "Nyfiken", "bA": 1, "bEn": 0.6, "bx": 0.6, "by": 0.3, "sned": 0.5, "leende": 0.2, "luta": 0.2, "bH": -0.6},
     {"namn": "Bestämd", "bA": 1, "bV": -0.15, "bH": -0.8, "leende": 0.5, "sned": 0.25},
-    {"namn": "Stolt", "lock": 0.2, "leende": 0.9, "kind": 1, "bA": 1, "bH": -0.3, "nick": -0.1, "bV": 0.22},
+    {"namn": "Stolt", "lock": 0.2, "leende": 0.9, "kind": -0.7, "bA": 1, "bH": -0.3, "nick": -0.1, "bV": 0.22},
     {"namn": "Ledsen", "ledsen": 0.3, "leende": -0.5, "bA": 1, "bV": 1, "bH": -0.6, "lock": 0.2, "lockV": 0.9, "by": -0.5, "nick": 0.1},
     {"namn": "Orolig", "leende": -0.3, "sned": 0.5, "bx": -0.7, "by": -0.2, "bA": 1, "bV": 0.8, "bH": -0.3},
-    {"namn": "Blinkar", "vink": 1, "leende": 0.7, "sned": 0.4, "kind": 1, "bA": 1, "bH": -0.45, "luta": -0.12, "bV": 0.22},
+    {"namn": "Blinkar", "vink": 1, "leende": 0.7, "sned": 0.4, "kind": -0.7, "bA": 1, "bH": -0.45, "luta": -0.12, "bV": 0.22},
     {"namn": "Tittar upp", "by": 1, "bx": 0.3, "forv": 0.7, "bA": 1, "bH": -0.9, "nick": -0.15},
-    {"namn": "Fnissar", "glad": 1, "leende": 0.9, "kind": 1, "full": 0.5, "bA": 1, "bH": -0.4, "luta": 0.1, "bV": 0.22}
+    {"namn": "Fnissar", "glad": 1, "leende": 0.9, "kind": -0.7, "full": 0.5, "bA": 1, "bH": -0.4, "luta": 0.1, "bV": 0.22}
   ] },
   "lilla": { "t": 142, "t2": 124, "uttryck": [
     {"namn": "Nu: vila"},

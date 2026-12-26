@@ -1,0 +1,23 @@
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+rendering 2392 frames
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+frames 240/2392 (10%) 7.6s
+frames 479/2392 (20%) 10.3s
+frames 718/2392 (30%) 12.6s
+frames 957/2392 (40%) 15.7s
+frames 1196/2392 (50%) 19.5s
+frames 1436/2392 (60%) 22.7s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 1675/2392 (70%) 25.8s
+frames 1914/2392 (80%) 28.6s
+frames 2153/2392 (90%) 31.2s
+frames 2392/2392 (100%) 33.5s
+wrote film/paris-fika-paris-snabb.mp4 in 34.1s
+film/paris-fika-paris-snabb.mp4 frames 0..2392 (0.00s..79.73s) 960x540 in 34.1s

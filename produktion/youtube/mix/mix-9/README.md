@@ -1,4 +1,8 @@
-# Mix 9, Mix på bondgården: utkast 11 (2026-12-25)
+# Mix 9, Mix på bondgården: utkast 12 (2026-12-26)
+
+**Läge (26/12 kl. 15:08):** byggd som `mix-9-utkast-12.mp4`, 52:51, med de rättade 075, 076, 077 (`avsnitt-NNN-qa.mp4`) och 116 (`116-scen.mp4`), 081, 082 och 084 i full upplösning och jämnare ljud i pusslen. Kontrollerat: −14,5 LUFS, topp −1,2 dB, alla 29 skarvar sedda i bild (0:08, 39:42 och 40:14 tätt), rätt filmer ligger i mixen. De två felen nedan under *Rättat 26/12* är borta i källorna. Blixtar och korta vyer: inga fel. Under Att granska som `MIX-9-utkast-12` sedan kl. 15:17, utkast 11 är arkiverat på sidan. Ingen har lyssnat igenom den. Ändrar Sanna något i 075, 076, 077 eller 116 byggs mixen om.
+
+## Utkast 11 (2026-12-25)
 
 **Läge (25/12 kl. 15:28):** byggd som `mix-9-utkast-11.mp4`, 52:51. Sanna: *"update farm mix with 116 and remove the other borsta video"*. 116 Borsta tänderna på bondgården ligger sist och är hel, slutrenderad i 1080p med putsad tandkräm och hästens mindre mun, 113 och 031 kort är borttagna. Ligger under Att granska som `MIX-9-utkast-11`. Längd, ljudnivå (−14,5 LUFS), svart, fryst och tyst är rena, skarvarna runt hönan och 116 och slutet är sedda i bilder. Ingen har lyssnat igenom den. `mix-9.mp4` är den gamla versionen, uppladdad på https://youtu.be/j0ZfNuyFULk och schemalagd 5 jan 2027 (`youtube.md`). Den är orörd. YouTube kan inte byta fil i en video, så utkast 11 kräver en ny uppladdning.
 

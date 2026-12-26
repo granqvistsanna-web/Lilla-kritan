@@ -1,0 +1,23 @@
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+rendering 988 frames
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'pvagg' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 99/988 (10%) 4.6s
+frames 198/988 (20%) 5.2s
+frames 297/988 (30%) 6.0s
+frames 396/988 (40%) 6.8s
+frames 494/988 (50%) 7.9s
+frames 593/988 (60%) 8.7s
+frames 692/988 (70%) 9.6s
+frames 791/988 (80%) 11.0s
+frames 890/988 (90%) 12.2s
+frames 988/988 (100%) 13.1s
+wrote film/paris-karusellen-snabb.mp4 in 13.7s
+film/paris-karusellen-snabb.mp4 frames 0..988 (0.00s..32.93s) 960x540 in 13.7s
