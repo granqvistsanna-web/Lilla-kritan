@@ -25133,5 +25133,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-qa.mp4",
   "status": "granska",
   "name": "076 Leoparden hälsar på djuren (rättad)"
+ },
+ "080-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/080-ny-1226-1340.mp4",
+  "duration": 272.2,
+  "rendered": "2026-12-26 13:40 (Rättad 26/12: leoparden är hel i bild (1:03, 1:38, 1:50, 2:25, 3:40), hatten kapas inte i närbilderna, moroten bärs snett (3:28), röda fågeln flyger framåt (2:48), alla fem plantor syns (0:59), solen sjunker hela tiden (2:59), ladan går inte genom leoparden när boken stängs (4:18). Nytt prenumerera-kort. Ljud och tider är som förut. Den gamla ligger schemalagd till 1/1 kl. 12.)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-qa.mp4",
+  "status": "granska",
+  "name": "080 Leoparden odlar morötter (rättad)"
  }
 }
