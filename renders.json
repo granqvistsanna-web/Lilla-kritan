@@ -1,5 +1,5 @@
 {
- "at": 1798245925,
+ "at": 1798245981,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798243529,
    "start": 1798243544,
    "slut": 1798244130,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798243588,
-   "start": 1798243588,
-   "slut": 1798243620,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
    "koad": 1798245150,
-   "start": 1798245796
+   "start": 1798245796,
+   "slut": 1798245980,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
