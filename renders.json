@@ -1,5 +1,5 @@
 {
- "at": 1798250709,
+ "at": 1798250717,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "rendera-mada.sh",
    "vad": "render",
-   "koad": 1798250445
+   "koad": 1798250445,
+   "start": 1798250716
   },
   {
    "text": "okänt jobb",
