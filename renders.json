@@ -1,14 +1,6 @@
 {
- "at": 1798268428,
+ "at": 1798268487,
  "jobb": [
-  {
-   "text": "rendera-hagen.sh",
-   "vad": "render",
-   "koad": 1798267412,
-   "start": 1798267518,
-   "slut": 1798267786,
-   "kod": 0
-  },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798268344,
-   "start": 1798268344
+   "start": 1798268344,
+   "slut": 1798268486,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
