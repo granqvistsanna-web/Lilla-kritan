@@ -19882,7 +19882,7 @@
  },
  "090-en": {
   "name": "090 Leoparden städar stallet i boken (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "01-en-bok",
@@ -20045,7 +20045,9 @@
   "duration": 218.0,
   "rendered": "2026-12-24 06:18 (engelska, nattkörning 24/12, molnet)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
-  "approved": 1798114804644
+  "approved": 1798114804644,
+  "publish": "2027-01-16 09:00",
+  "youtube": "https://youtu.be/af_0pvkrJK4"
  },
  "093-en": {
   "name": "093 God natt, bondgården (engelska)",
