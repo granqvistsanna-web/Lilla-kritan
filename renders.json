@@ -1,14 +1,6 @@
 {
- "at": 1798257394,
+ "at": 1798257439,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798255215,
-   "start": 1798255216,
-   "slut": 1798255226,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-pl/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798257279,
-   "start": 1798257294
+   "start": 1798257294,
+   "slut": 1798257439,
+   "kod": 0
   },
   {
    "text": "rendera3.sh",
