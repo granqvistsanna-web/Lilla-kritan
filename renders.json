@@ -1,5 +1,5 @@
 {
- "at": 1798308309,
+ "at": 1798308323,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798308307
+   "koad": 1798308307,
+   "start": 1798308322
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh --en",
