@@ -1,5 +1,5 @@
 {
- "at": 1798287457,
+ "at": 1798287666,
  "kanaler": {
   "sv": {
    "namn": "Lilla Kritan",
@@ -312,7 +312,7 @@
   {
    "id": "_f_CnfUOhc0",
    "t": "Gröna sången 🚜💚 | Färgsång för barn – leoparden kör grön traktor | Lilla Kritan",
-   "v": 182,
+   "v": 192,
    "s": 221,
    "typ": "Sånger",
    "k": "sv",
@@ -483,7 +483,7 @@
   {
    "id": "qC3B1XA3krw",
    "t": "Jul för barn 🎄 80 minuter tecknat barnprogram på svenska | Lilla Kritan",
-   "v": 720,
+   "v": 734,
    "s": 4791,
    "typ": "Långa mixar",
    "k": "sv",
@@ -753,7 +753,7 @@
   {
    "id": "jqqfrSXKnsA",
    "t": "Lammet badar 🐑🛁 | Badsaga för barn på svenska – hitta borsten | Lilla Kritan",
-   "v": 287,
+   "v": 288,
    "s": 261,
    "typ": "Sagor och bilderböcker",
    "k": "sv",
@@ -960,7 +960,7 @@
   {
    "id": "smbXBW6XljQ",
    "t": "Barnprogram på svenska 🎨 Över 45 minuter barnsånger, tittut och sagor | Lilla Kritan",
-   "v": 5600,
+   "v": 5700,
    "s": 2802,
    "typ": "Långa mixar",
    "k": "sv",
@@ -2805,7 +2805,7 @@
   {
    "id": "nVvQ1SD1Bck",
    "t": "Learn the Seasons in the Book 📖 Spring, Summer, Fall & Winter for Toddlers | Tiny Crayon TV",
-   "v": 546,
+   "v": 547,
    "s": 2995,
    "typ": "Långa mixar",
    "k": "en",
@@ -3534,7 +3534,7 @@
   {
    "id": "lO4t9GvLcbI",
    "t": "Winter im Buch ❄️ | Bilderbuch für Kleinkinder: Wir bauen einen Schneemann | Kleine Kreide",
-   "v": 119,
+   "v": 120,
    "s": 339,
    "typ": "Sagor och bilderböcker",
    "k": "de",
@@ -3804,5 +3804,11 @@
     }
    ]
   ]
+ },
+ "sok": {
+  "bing": {
+   "dagar": [],
+   "ord": []
+  }
  }
 }
