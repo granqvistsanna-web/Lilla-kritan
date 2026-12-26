@@ -22994,9 +22994,11 @@
   "duration": 285.1,
   "rendered": "2026-12-24 21:09 (0:19 nallens Hello! väntar tills Shanny pratat klart (filmen 0,8 s längre). 1:43 zebran travar med riktiga steg: benen lutar fram och bak i diagonala par, svansen lyfts)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "104 engelska, ny rendering utan trasiga rutor",
-  "approved": 1798144340638
+  "approved": 1798144340638,
+  "publish": "2027-01-14 09:00",
+  "youtube": "https://youtu.be/fy-cn-2JKvg"
  },
  "dinoland-intro-b": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-b-1224-1719.mp4",
