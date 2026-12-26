@@ -20769,7 +20769,7 @@
   "duration": 285.4,
   "rendered": "2026-12-24 04:13 (engelska, nattkörning 24/12, fframes)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "091 The Puppy Builds a Playground (EN)",
   "manus": [
    [
@@ -20959,7 +20959,9 @@
    ]
   ],
   "manusAt": "2026-12-24 04:13",
-  "approved": 1798113624256
+  "approved": 1798113624256,
+  "publish": "2027-01-22 09:00",
+  "youtube": "https://youtu.be/j79iZQR-2LQ"
  },
  "099-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/099-en-1224-0430.mp4",
