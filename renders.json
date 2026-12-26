@@ -1,14 +1,6 @@
 {
- "at": 1798259638,
+ "at": 1798259777,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
-   "vad": "kort bit",
-   "koad": 1798256614,
-   "start": 1798256644,
-   "slut": 1798257386,
-   "kod": 0
-  },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kontroll",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/077-01-en/boken --en",
    "vad": "kort bit",
    "koad": 1798259296,
-   "start": 1798259371
+   "start": 1798259371,
+   "slut": 1798259777,
+   "kod": 1
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
