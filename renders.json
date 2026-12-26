@@ -1,5 +1,5 @@
 {
- "at": 1798269067,
+ "at": 1798269090,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798268249,
    "start": 1798268250,
    "slut": 1798268508,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
-   "vad": "kort bit",
-   "koad": 1798268344,
-   "start": 1798268344,
-   "slut": 1798268486,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798268996,
-   "start": 1798268997
+   "start": 1798268997,
+   "slut": 1798269090,
+   "kod": 0
   },
   {
    "text": "rikare.py",
