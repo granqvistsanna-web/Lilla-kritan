@@ -184,7 +184,8 @@ def sok(idag):
             try:
                 ut[namn] = f(os.environ[miljo], idag)
             except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as e:
-                print(f"{namn} gick inte att läsa ({type(e).__name__} {getattr(e, 'code', '')}), behåller gårdagens siffror", file=sys.stderr)   # aldrig hela felet: det kan innehålla nyckeln
+                svar = re.sub(re.escape(os.environ[miljo]), "***", e.read().decode(errors="replace"))[:200] if hasattr(e, "read") else ""
+                print(f"{namn} gick inte att läsa ({type(e).__name__} {getattr(e, 'code', '')} {svar}), behåller gårdagens siffror", file=sys.stderr)   # aldrig hela felet: det kan innehålla nyckeln
     return ut
 
 
