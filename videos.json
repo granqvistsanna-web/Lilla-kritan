@@ -24510,5 +24510,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/02-vad-ska-hunden-leka-med-staende.mp4",
   "status": "granska",
   "name": "Short 076-2 stående: Vad ska hunden leka med?"
+ },
+ "122": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/122-1226-0212.mp4",
+  "duration": 290.1,
+  "rendered": "2026-12-26 02:13 (förhandsvisning med text, Malins röst spelas in efter 28/12)",
+  "file": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
+  "status": "granska",
+  "name": "122 Bussen till hagen"
  }
 }
