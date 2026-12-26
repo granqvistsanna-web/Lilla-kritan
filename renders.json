@@ -1,5 +1,5 @@
 {
- "at": 1798282012,
+ "at": 1798282064,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -126,11 +126,6 @@
    "start": 1798281114,
    "slut": 1798282011,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798279454
   }
  ]
 }
