@@ -72,6 +72,10 @@ for k, r in enumerate(((1, 11), (12, 17), (18, 24), (25, 35), (36, 44), (45, 57)
 for b, delar in (('M', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 61))), ('R', ((1, 12), (13, 18), (19, 23), (24, 35), (36, 45), (46, 61))),
                  ('L', ((1, 13), (14, 20), (21, 26), (27, 38), (39, 47), (48, 62)))):
     for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/abc-vaska-{b.lower()}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)
+# 125 Älgen dukar till fika (Kritans matte, piloten). Sanna 26/12: "Approve, queue the voice" efter animatiken; en tagning, 43 rader. Räkneorden tas ur röstbanken. Omtagningar kräver ett nytt ja
+tag('125 Älgen dukar till fika', 'sv', 'avsnitt/125-algen-dukar-till-fika/rost.txt', 'algen-dukar-till-fika/tagning-1.mp3', 'algen-dukar-till-fika')
+# 124 Bussen till Paris. Sanna 26/12: "Ja, lägg i kön" på frågan om rösten ska med i inspelningskön 28/12; en tagning per del. Omtagningar kräver ett nytt ja
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'124 paris {k}/5', 'sv', f'avsnitt/124-bussen-till-paris/rost-{f}.txt', f'bussen-till-paris/tagning-{k}.mp3', 'bussen-till-paris')
 
 
 def las(p):
