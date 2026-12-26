@@ -1,5 +1,5 @@
 {
- "at": 1798274477,
+ "at": 1798274555,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
@@ -182,6 +182,11 @@
    "text": "prov.mjs",
    "vad": "render",
    "koad": 1798274476
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/prov.mjs",
+   "vad": "render",
+   "koad": 1798274555
   }
  ]
 }
