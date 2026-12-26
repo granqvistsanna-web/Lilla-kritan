@@ -1,52 +1,12 @@
 {
- "at": 1798266541,
+ "at": 1798266542,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798265045,
-   "start": 1798265060,
-   "slut": 1798265312,
-   "kod": 0
-  },
-  {
-   "text": "still.sh",
-   "vad": "render",
-   "koad": 1798265129,
-   "start": 1798265159,
-   "slut": 1798265162,
-   "kod": 0
-  },
-  {
-   "text": "still.sh",
-   "vad": "render",
-   "koad": 1798265162,
-   "start": 1798265162,
-   "slut": 1798265165,
-   "kod": 0
-  },
-  {
-   "text": "still.sh",
-   "vad": "render",
-   "koad": 1798265165,
-   "start": 1798265165,
-   "slut": 1798265167,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798265184,
    "start": 1798265184,
    "slut": 1798265592,
-   "kod": 0
-  },
-  {
-   "text": "rikare.py",
-   "vad": "render",
-   "koad": 1798265287,
-   "start": 1798265317,
-   "slut": 1798265369,
    "kod": 0
   },
   {
@@ -131,7 +91,46 @@
    "text": "still.sh",
    "vad": "render",
    "koad": 1798266510,
-   "start": 1798266540
+   "start": 1798266540,
+   "slut": 1798266540,
+   "kod": 1
+  },
+  {
+   "text": "still.sh",
+   "vad": "render",
+   "koad": 1798266540,
+   "start": 1798266541,
+   "slut": 1798266541,
+   "kod": 1
+  },
+  {
+   "text": "still.sh",
+   "vad": "render",
+   "koad": 1798266541,
+   "start": 1798266541,
+   "slut": 1798266541,
+   "kod": 1
+  },
+  {
+   "text": "still.sh",
+   "vad": "render",
+   "koad": 1798266541,
+   "start": 1798266541,
+   "slut": 1798266541,
+   "kod": 1
+  },
+  {
+   "text": "still.sh",
+   "vad": "render",
+   "koad": 1798266541,
+   "start": 1798266541,
+   "slut": 1798266542,
+   "kod": 1
+  },
+  {
+   "text": "still.sh",
+   "vad": "render",
+   "koad": 1798266542
   }
  ]
 }
