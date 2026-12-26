@@ -1,5 +1,5 @@
 {
- "at": 1798281982,
+ "at": 1798281983,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -154,11 +154,6 @@
    "koad": 1798277577
   },
   {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
-   "vad": "kontroll",
-   "koad": 1798277666
-  },
-  {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798277706
@@ -179,24 +174,9 @@
    "koad": 1798279454
   },
   {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798279525
-  },
-  {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798279859
-  },
-  {
-   "text": "rendera-hagen.sh",
-   "vad": "render",
-   "koad": 1798280187
-  },
-  {
-   "text": "produktion/da2",
-   "vad": "render",
-   "koad": 1798280795
   }
  ]
 }
