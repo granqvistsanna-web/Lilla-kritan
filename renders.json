@@ -1,5 +1,5 @@
 {
- "at": 1798309908,
+ "at": 1798309940,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -7,14 +7,6 @@
    "koad": 1798303957,
    "start": 1798303957,
    "slut": 1798304031,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1798303966,
-   "start": 1798303966,
-   "slut": 1798304030,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v4.mp4",
    "vad": "render",
    "koad": 1798309842,
-   "start": 1798309842
+   "start": 1798309842,
+   "slut": 1798309940,
+   "kod": 0
   }
  ]
 }
