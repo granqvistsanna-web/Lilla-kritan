@@ -24702,5 +24702,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/de/01-tre-kattungar-staende-de.mp4",
   "status": "pagar",
   "name": "Short 076-1 stående: Wer wohnt in der Scheune? 🐱🐱🐱 (tyska)"
+ },
+ "JP-short-076-1-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-1-pl-1226-0646.mp4",
+  "duration": 38.6,
+  "rendered": "2026-12-26 06:46 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/pl/01-tre-kattungar-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 076-1 stående: Kto mieszka w stodole? 🐱🐱🐱 (polska)"
  }
 }
