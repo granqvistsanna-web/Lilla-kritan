@@ -1,5 +1,5 @@
 {
- "at": 1798244588,
+ "at": 1798244589,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798244168
+   "koad": 1798244168,
+   "start": 1798244589
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
