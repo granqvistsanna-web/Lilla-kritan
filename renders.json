@@ -1,14 +1,6 @@
 {
- "at": 1798257610,
+ "at": 1798257628,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798255251,
-   "start": 1798255251,
-   "slut": 1798256249,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kontroll",
@@ -117,7 +109,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798257439,
-   "start": 1798257454
+   "start": 1798257454,
+   "slut": 1798257628,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
