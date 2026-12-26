@@ -1,5 +1,5 @@
 {
- "at": 1798268094,
+ "at": 1798268122,
  "jobb": [
   {
    "text": "rendera-hagen.sh",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1798268092,
    "start": 1798268092
+  },
+  {
+   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
+   "vad": "kort bit",
+   "koad": 1798268122
   }
  ]
 }
