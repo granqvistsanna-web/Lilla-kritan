@@ -1,0 +1,188 @@
+OBS: ingen röst än, tysta repliker
+delar {'hasten': 24.6, 'ankan': 52.62, 'hunden': 87.32, 'fika': 120.82, 'geten': 200.62, 'slut': 241.22} slut 285.33 film 292.03
+0:00.40   resa-jingel-f.m4a
+0:00.46   leksakstut-2.m4a
+0:00.46   pop-2.m4a
+0:00.96   krita-ritar-1.m4a
+0:03.16   krita-ritar-1.m4a
+0:07.66   pop-2.m4a
+0:07.92   leksakstut-2.m4a
+0:08.27   swoosh-1.m4a
+0:11.90   leksakstut-2.m4a
+0:12.20 MALIN 01-bussen-till-hagen.m4a
+0:14.95   swoosh-1.m4a
+0:15.90 MALIN 02-hej-nallen.m4a
+0:18.45   brum-hej-2.m4a
+0:19.95   swoosh-1.m4a
+0:21.10 MALIN 03-vem-bor-i-hagen.m4a
+0:22.90   leksakstut-2.m4a
+0:23.20 MALIN 04-nu-aker-vi.m4a
+0:28.35   triceratops-tugg/triceratops-tugg-1
+0:28.75   nalle-ooo/nalle-ooo-3
+0:29.95 MALIN 05-vem-ar-det.m4a
+0:31.97   prassel-buske/prassel-buske-1
+0:32.47   trav/trav-1
+0:34.77   pop/pop-2
+0:34.82   glimt/glimt-1
+0:34.97   gissa-hast/gissa-hast-1
+0:35.47 MALIN 06-en-hast.m4a
+0:37.37   fnys/fnys-5
+0:37.42 MALIN 07-hasten-frustar.m4a
+0:39.87   fnys-sot/fnys-sot-2
+0:40.72   fnys-sot/fnys-sot-1
+0:41.27 MALIN 08-nallen-frustar-ocksa.m4a
+0:42.97   nalle-fniss/nalle-fniss-4
+0:43.92   gissa-hast/gissa-hast-2
+0:44.42 MALIN 09-hej-da-hasten.m4a
+0:46.07   leksakstut/leksakstut-2
+0:46.77 MALIN 10-vi-aker-vidare.m4a
+0:56.57   plask/plask-3
+0:57.97 MALIN 11-en-stjart-vem-ar-det.m4a
+1:01.62   plask/plask-1
+1:03.57   pop/pop-2
+1:03.62   glimt/glimt-1
+1:03.77   kvack-glad/kvack-glad-2
+1:04.27 MALIN 12-en-anka.m4a
+1:06.12   plask/plask-4
+1:06.17 MALIN 13-den-dyker-efter-mat.m4a
+1:10.67   plask/plask-3
+1:11.09   skaka-vatten/skaka-vatten-1
+1:11.67 MALIN 14-ankan-vickar.m4a
+1:11.77   fjader-prassel/fjader-prassel-2
+1:15.02   nalle-fniss/nalle-fniss-5
+1:16.02 MALIN 15-nallen-vickar-ocksa.m4a
+1:18.57   kvack-glad/kvack-glad-1
+1:19.07 MALIN 16-hej-da-ankan.m4a
+1:20.72   leksakstut/leksakstut-2
+1:21.42 MALIN 17-bussen-rullar-igen.m4a
+1:31.47   prassel-gras/prassel-gras-1
+1:32.67 MALIN 18-en-svans-vem-ar-det.m4a
+1:35.37   prassel-gras/prassel-gras-2
+1:35.87   smasteg/smasteg-1
+1:38.07   pop/pop-2
+1:38.12   glimt/glimt-1
+1:38.32   flamt-valp/flamt-valp-1
+1:38.77 MALIN 19-en-hund.m4a
+1:40.57   lagga-sig/lagga-sig-1
+1:40.62 MALIN 20-den-har-en-pinne.m4a
+1:43.52   svansvift/svansvift-2
+1:43.82 MALIN 21-hunden-viftar.m4a
+1:44.42   svansvift/svansvift-2
+1:45.32   svansvift/svansvift-2
+1:48.02   nalle-glad/nalle-glad-2
+1:49.22 MALIN 22-nallen-vinkar-tillbaka.m4a
+1:51.82   vov/vov-1
+1:52.32 MALIN 23-hej-da-hunden.m4a
+1:54.02   leksakstut/leksakstut-2
+1:54.72 MALIN 24-vi-aker-en-bit-till.m4a
+2:03.72 MALIN 25-bussen-tar-paus.m4a
+2:05.94 MALIN 26-vill-du-fika.m4a
+2:09.09   nalle-glad/nalle-glad-1
+2:11.12 MALIN 27-ja-vad-kul.m4a
+2:14.22   slurp/slurp-5
+2:14.82 MALIN 28-nallen-dricker-varm-mjolk.m4a
+2:17.57   nalle-mums/nalle-mums-1
+2:19.32   prassel-tyg/prassel-tyg-1
+2:21.42 MALIN 29-kritan-ritar.m4a
+2:21.52   krita-ritar/krita-ritar-1
+2:27.32 MALIN 30-vad-blir-det.m4a
+2:29.47   nalle-ooo/nalle-ooo-1
+2:32.02   pling/pling-1
+2:33.22   pop/pop-2
+2:33.47 MALIN 31-gras.m4a
+2:34.62   prassel-gras/prassel-gras-2
+2:35.12 MALIN 32-graset-kittlar.m4a
+2:37.02   nalle-fniss/nalle-fniss-4
+2:39.37   krita-ritar/krita-ritar-2
+2:45.77 MALIN 33-vad-blir-det-nu.m4a
+2:47.18   nalle-hmm/nalle-hmm-1
+2:49.73   pling/pling-1
+2:50.93   pop/pop-2
+2:51.18 MALIN 34-ett-appeltrad.m4a
+2:52.73   prassel-lov/prassel-lov-1
+2:52.83   pop/pop-2
+2:53.28 MALIN 35-roda-applen.m4a
+2:53.35   pop/pop-2
+2:53.87   pop/pop-2
+2:54.39   pop/pop-2
+2:54.91   pop/pop-2
+2:55.48   nalle-ah/nalle-ah-1
+2:56.93   krita-ritar/krita-ritar-3
+3:02.73 MALIN 36-och-vad-blir-det-nu.m4a
+3:04.30   nalle-ooo/nalle-ooo-2
+3:06.85   pling/pling-1
+3:08.05   pop/pop-2
+3:08.30 MALIN 37-en-damm.m4a
+3:09.55   simma/simma-2
+3:11.35 MALIN 38-har-simmar-ankan.m4a
+3:11.65   kvack-glad/kvack-glad-2
+3:14.40 MALIN 39-tack-kritan.m4a
+3:15.55   nalle-tack/nalle-tack-1
+3:15.80   prassel-tyg/prassel-tyg-1
+3:17.50 MALIN 40-nu-aker-vi-2.m4a
+3:18.51   leksakstut/leksakstut-2
+3:25.47   prassel-gras/prassel-gras-2
+3:25.97 MALIN 41-tva-horn-vem-ar-det.m4a
+3:28.67   trav/trav-1
+3:31.37   pop/pop-2
+3:31.42   glimt/glimt-1
+3:31.57   get-brak/get-brak-1
+3:32.07 MALIN 42-en-get.m4a
+3:33.57   smasteg/smasteg-1
+3:33.97 MALIN 43-den-smakar-pa-bussen.m4a
+3:35.52   knaper-morot/knaper-morot-1
+3:35.82   nalle-oj/nalle-oj-5
+3:35.87   knaper-morot/knaper-morot-2
+3:36.27   knaper-morot/knaper-morot-3
+3:41.02 MALIN 44-nej-geten.m4a
+3:44.97   prassel-lov/prassel-lov-1
+3:45.52   apple-studs/apple-studs-1
+3:45.86   apple-studs/apple-studs-2
+3:46.02 MALIN 45-titta-ett-apple.m4a
+3:47.37   smasteg/smasteg-2
+3:49.32   bett-saftigt/bett-saftigt-1
+3:49.37 MALIN 46-det-smakar-battre.m4a
+3:49.52   nalle-fniss/nalle-fniss-4
+3:49.97   bett-saftigt/bett-saftigt-2
+3:50.62   bett-saftigt/bett-saftigt-1
+3:52.22   get-brak/get-brak-3
+3:52.72 MALIN 47-hej-da-geten.m4a
+3:54.37   leksakstut/leksakstut-2
+3:55.07 MALIN 48-snart-framme.m4a
+4:01.82 MALIN 49-vad-mycket-vi-har-sett.m4a
+4:04.47   pop/pop-2
+4:04.72 MALIN 50-hasten.m4a
+4:05.47   fnys/fnys-5
+4:06.62   pop/pop-2
+4:06.87 MALIN 51-ankan.m4a
+4:07.62   kvack-glad/kvack-glad-1
+4:08.77   pop/pop-2
+4:09.02 MALIN 52-hunden.m4a
+4:09.77   flamt-valp/flamt-valp-1
+4:10.92   pop/pop-2
+4:11.17 MALIN 53-geten.m4a
+4:11.87   get-brak/get-brak-3
+4:13.07   pop/pop-2
+4:13.32 MALIN 54-graset.m4a
+4:14.07   prassel-gras/prassel-gras-1
+4:15.22   pop/pop-2
+4:15.47 MALIN 55-appeltradet.m4a
+4:16.52   apple-studs/apple-studs-1
+4:17.37   pop/pop-2
+4:17.62 MALIN 56-och-dammen.m4a
+4:17.72   plask/plask-3
+4:22.52   pschhh/pschhh-2
+4:22.97 MALIN 57-framme-vid-trad.m4a
+4:26.67 MALIN 58-tack-bussen.m4a
+4:28.06   leksakstut/leksakstut-2
+4:30.16 MALIN 59-fin-resa.m4a
+4:32.33   nalle-nojd/nalle-nojd-2
+4:34.23 MALIN 60-da-sager-vi-hej-da.m4a
+4:36.75 MALIN 61-hej-da-hagen.m4a
+4:38.05   gissa-hast/gissa-hast-2
+4:38.40   kvack-glad/kvack-glad-1
+4:38.70   vov/vov-1
+4:39.00   get-brak/get-brak-2
+4:40.25 MALIN 62-hej-da-nallen.m4a
+4:42.23   nalle-hejda/nalle-hejda-1
+4:42.78   ../musik/kritans-resa/resa-jingel-f
