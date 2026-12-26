@@ -1,14 +1,6 @@
 {
- "at": 1798256122,
+ "at": 1798256249,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798254470,
-   "start": 1798254470,
-   "slut": 1798254550,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798255251,
-   "start": 1798255251
+   "start": 1798255251,
+   "slut": 1798256249,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
