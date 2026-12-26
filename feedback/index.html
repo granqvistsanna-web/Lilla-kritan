@@ -178,7 +178,7 @@ a.rrow { cursor: pointer; } div.rrow:hover { background: none; }
 .kcard.stor { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-11); padding: var(--s-10); align-items: center; }
 .kside { display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
 .kcard h3, .kcols h3 { margin: 0; font: 500 15px/1.4 var(--font-ui); color: var(--ink); display: flex; align-items: center; }
-.kcard h3 a { color: inherit; text-decoration: none; } .kcard h3 a:hover { text-decoration: underline; }
+.kcard h3 a, .kcols h3 a, a.krow { color: inherit; text-decoration: none; } .kcard h3 a:hover, .kcols h3 a:hover, a.krow:hover span { text-decoration: underline; }
 .kwhen { font: 500 28px/1.1 var(--font-num); color: var(--ink); text-wrap: balance; }
 .kcard.stor .kwhen { font-size: clamp(38px, 4.6vw, 60px); line-height: 1; }
 .ktext { margin: calc(-1 * var(--s-2)) 0 0; font-size: 14px; color: var(--ink-2); }
@@ -424,6 +424,8 @@ kbd { font: 500 10px/16px var(--font-code); color: var(--ink-4); border-radius: 
     <div class="filters"><span class="filters" id="statK" style="margin:0"></span><span class="filters" id="statS" style="margin:0 0 0 auto"></span></div>
     <div class="kpall" id="statPall"></div>
     <div class="kcols"><div class="panel" id="statTyp"></div><div class="panel" id="statTop"></div></div>
+    <h2 class="sec">Pinterest</h2>
+    <div class="kcols" id="statPin" data-k="en"></div>
   </section>
 
   <section class="view" id="v-alla" hidden>
@@ -801,12 +803,12 @@ function kanalTal(k) {
   const tim = egna ?? vs.reduce((n, v) => n + v.v * v.s, 0) / 3600 * SEDD;
   return { c, visn, egna, tim, folj: s[1], foljDag: takt(c.dagar, 1, c.start), timDag: s[2] ? tim * takt(c.dagar, 2, c.start) / s[2] : 0 };
 }
-function kurva(dagar) {
-  if (dagar.length < 2) return `<div class="kline"><span>Här kommer en kurva över följarna i morgon.</span></div>`;
-  const xs = dagar.slice(-90), t = xs.map(d => +new Date(d[0])), v = xs.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), w = 300 / xs.length;
-  const X = i => (t[i] - t[0]) / (t[t.length - 1] - t[0]) * 300, Y = n => hi === lo ? 28 : 52 - (n - lo) / (hi - lo) * 48, pts = xs.map((d, i) => X(i).toFixed(1) + "," + Y(d[1]).toFixed(1)).join(" ");
-  return `<div class="kline"><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Följare från ${lo} till ${hi}"><polygon points="0,56 ${pts} 300,56"/><polyline points="${pts}"/>${
-    xs.map((d, i) => `<rect x="${(X(i) - w / 2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="56"><title>${esc(d[0])}: ${nr(d[1])} följare</title></rect>`).join("")}</svg><span>Följare sedan ${esc(when(new Date(xs[0][0]), true))}: ${nr(v[0])} → ${nr(v[v.length - 1])}</span></div>`;
+function kurva(dagar, i = 1, ord = "Följare") {
+  if (dagar.length < 2) return `<div class="kline"><span>Kurvan över ${ord.toLowerCase()} kommer i morgon.</span></div>`;
+  const xs = dagar.slice(-90), t = xs.map(d => +new Date(d[0])), v = xs.map(d => d[i]), lo = Math.min(...v), hi = Math.max(...v), w = 300 / xs.length;
+  const X = i => (t[i] - t[0]) / (t[t.length - 1] - t[0]) * 300, Y = n => hi === lo ? 28 : 52 - (n - lo) / (hi - lo) * 48, pts = xs.map((d, n) => X(n).toFixed(1) + "," + Y(d[i]).toFixed(1)).join(" ");
+  return `<div class="kline"><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="${ord} från ${lo} till ${hi}"><polygon points="0,56 ${pts} 300,56"/><polyline points="${pts}"/>${
+    xs.map((d, n) => `<rect x="${(X(n) - w / 2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="56"><title>${esc(d[0])}: ${nr(d[i])} ${ord.toLowerCase()}</title></rect>`).join("")}</svg><span>${ord} sedan ${esc(when(new Date(xs[0][0]), true))}: ${nr(v[0])} → ${nr(v[v.length - 1])}</span></div>`;
 }
 // Vägen till det krav som tar längst tid: heldraget är det som är gjort, streckat det som är kvar i dagens takt, prickat i dubbel takt
 function plan(x, p, q) {
@@ -862,6 +864,14 @@ function raknaUpp(el) {
   el.querySelectorAll("[data-tal]").forEach(b => { const n = +b.dataset.tal, t0 = performance.now();
     const steg = t => { const p = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = nr(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(steg); }; steg(t0); });
 }
+// Pinterest: det alla ser på Tiny Crayon TV:s profil. Visningar, sparade pins och klick ut står bara i Pinterest Analytics.
+function pinterest(p) {
+  if (!p) return `<div class="empty" style="grid-column:1/-1">Inga siffror från Pinterest än.</div>`;
+  const s = p.dagar[p.dagar.length - 1], max = Math.max(...p.tavlor.map(t => t.pins), 1), url = "https://www.pinterest.com", rad = (namn, n) => `<div class="krow"><span>${namn}</span><b>${nr(n)}</b></div>`;
+  return `<div class="panel"><h3><i class="kdot"></i><a href="${url}/${esc(p.konto)}/" target="_blank" rel="noopener">${esc(p.namn)}</a></h3><p class="hint">Det alla ser på profilen. Visningar, sparade pins och klick ut står bara i Pinterest Analytics.</p>
+    ${rad("Följare", s[1])}${rad("Pins ute", s[2])}${kurva(p.dagar, 2, "Pins ute")}</div>
+    <div class="panel"><h3>Pins per tavla</h3><p class="hint">${nr(p.tavlor.length)} ${plural(p.tavlor.length, "tavla", "tavlor")}. Schemalagda pins räknas först när de är ute.</p>${p.tavlor.map(t => `<a class="krow" href="${url}${esc(t.url)}" target="_blank" rel="noopener"><span>${esc(t.namn)}</span><b>${nr(t.pins)}</b><div class="kbar"><i style="--p:${(t.pins / max * 100).toFixed(1)}%"></i></div></a>`).join("")}</div>`;
+}
 const median = a => { a = [...a].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 function renderStat() {
   if (!stat.d) { $("#statLead").textContent = stat.err || "Laddar…"; return; }
@@ -872,6 +882,7 @@ function renderStat() {
   if ($("#statSum")._h !== sum) { put($("#statSum"), sum); raknaUpp($("#statSum")); }
   const forst = ks.filter(ritas).reduce((a, b) => !a || kanalTal(b).folj > kanalTal(a).folj ? b : a, "");   // den största kanalen med en väg att rita får det stora kortet
   if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), (forst ? kanalKort(forst, 0, true) : "") + `<div class="kgrid">${ks.filter(k => k !== forst).map((k, i) => kanalKort(k, i + 1)).join("")}</div>`);   // skriv inte över rutan medan hon fyller i den
+  put($("#statPin"), pinterest(stat.d.pinterest));
   $("#statKrav").textContent = "YouTube betalar först när en kanal har både 1\u00a0000 följare och tillräckligt mycket tittande. Datumet visar när båda är klara, om det fortsätter som nu.";
   $("#statNote").textContent = `Tittandet ska vara 4\u00a0000 timmar på ett år, men 8\u00a0000 från 1\u00a0februari 2027. Shorts räknas inte. Efter det granskar YouTube kanalen innan pengarna börjar komma. "Ca" betyder att timmarna är gissade: jag räknar med att ${SEDD * 100} % av varje film ses. Den riktiga siffran står i Studio under Intäkter. Fyller du i den sparas den bara i den här webbläsaren.`;
   const chip = (typ, v, txt, pa) => `<button class="chip" type="button" data-${typ}="${esc(v)}" aria-pressed="${pa}">${typ === "sk" && stat.d.kanaler[v] ? `<i class="kdot" data-k="${esc(v)}" style="margin:0"></i>` : ""}${esc(txt)}</button>`;
