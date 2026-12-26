@@ -1,5 +1,5 @@
 {
- "at": 1798276609,
+ "at": 1798276618,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
-   "koad": 1798274363
+   "koad": 1798274363,
+   "start": 1798276618
   },
   {
    "text": "okänt jobb",
