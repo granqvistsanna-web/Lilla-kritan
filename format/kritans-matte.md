@@ -6,7 +6,7 @@ Serien lånar av tre förlagor: hämtningen, bilden uppifrån och hörnmärket f
 
 Idé: Sanna 2026-12-26 (*"new type of video inspired by kritans väska abc, elk weekdays and älgen gör saker and it should be very simple math. like maybe one animal has 3 apples and eat one apple and how many apples do they have. or have 1 banan split it and can share 2 banana. concept ett till ett also"*). Samma dag, om skissen: *"they all look great"*, och om serien: *"might not be exactly 1 2 3 but some is more subtraction counting, candies, cookies and such. might mix in emotions and story too to keep it engaging. must include fun things such as fordon, foods, animals to keep small kids engaged"*.
 
-**Status: utkast 2026-12-26.** Skissen med sex recept är sedd och gillad som helhet. Piloten är *Älgen dukar till fika* ([avsnitt 125](../avsnitt/125-algen-dukar-till-fika/manus.md), manusutkast). Inget är provat i rörelse. Namnet *Kritans matte* är Claudes arbetsnamn. Allt som inte är ett citat är förslag, och besluten som väntar står under *Öppet* sist.
+**Status: utkast 2026-12-26.** Skissen med sex recept är sedd och gillad som helhet. Piloten är *Älgen dukar till fika* ([avsnitt 125](../avsnitt/125-algen-dukar-till-fika/manus.md): manus och stillbilder godkända 2026-12-26, animatiken godkänd samma dag, rösten i inspelningskön till 28/12). Namnet *Kritans matte* är Claudes arbetsnamn. Allt som inte är ett citat är förslag, och besluten som väntar står under *Öppet* sist.
 
 **Skissen:** [`produktion/kritans-matte/skiss/index.html`](../produktion/kritans-matte/skiss/index.html) (tangenterna 1, 2, 3 byter recept, 0 visar alla), och alla tolv bilderna i en: [`oversikt.jpg`](../produktion/kritans-matte/skiss/oversikt.jpg).
 

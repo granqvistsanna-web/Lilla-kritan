@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 from PIL import Image
 H = Path(__file__).parent; R = H / "../../.."; A = R / "assets"; ut = H / "media"; ut.mkdir(exist_ok=True)
-UTAN = ("-faceless.png", "-body.png", "-sover.png", "-utan-nasa.png")
+UTAN = ("-faceless.png", "-body.png", "-sover.png", "-utan-nasa.png", "-kropp-mask.png")   # masken gömmer rävens ansikte i fframes (117 har den inte heller)
 bilder = [(f.name, f) for m in ("algen-ella", "raven-rut", "grisen-greta") for f in sorted((A / f"karaktarer/{m}/premium/cut-krita").glob("*.png")) if not f.name.endswith(UTAN)]
 bilder += [(Path(f).name, A / "rekvisita" / f) for f in ("tallrik/cut/tallrik.png", "muggen/cut/muggen.png", "kanelbulle/cut/kanelbulle-v3.png",
     "smafaglar/cut/fagel-kropp-rod-kod.png", "krita-rod/cut/krita-rod-tunn.png")]

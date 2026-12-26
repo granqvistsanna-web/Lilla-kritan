@@ -11,9 +11,9 @@ Idé: Sanna 2026-12-26 (*"very simple math … concept ett till ett also"*, *"ne
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-26 (*"Approve, build stills"*). Förslagen under *Öppet* gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
-| 2 · Stillbilder | – (från sidan och uppifrån) | skissen |
-| 3 · Animatik | – (utan röst, replikerna som textremsa) | – |
-| 4 · Röst | – (43 rader att spela in, inget inspelat, ingen kredit använd) | [`rost.txt`](rost.txt) |
+| 2 · Stillbilder | ✅ godkända av Sanna 2026-12-26 (*"Approve, build animatic"*). Tolv bilder i fframes. I bilden sitter två muggar på hornen och en på huvudet. Fågeln har ingen ledsen min än, den lutar bara | [stillbilder.jpg](stillbilder.jpg), `fframes/` (`bash fframes/prov.sh`) |
+| 3 · Animatik | ✅ godkänd av Sanna 2026-12-26 (*"Approve, queue the voice"*): hela filmen i tid (4:04), utan röst, replikerna som textremsa, ljud ur ljudbanken och `gissa-glad-plockig` lågt. Slagets namn och tiden står uppe till höger. Se *Animatiken* nedan | [film/animatik.mp4](film/animatik.mp4), [animatik-slag.jpg](animatik-slag.jpg), `fframes/` (`bash fframes/animatik.sh`, stillbilder ur slagen `bash fframes/prov.sh`) |
+| 4 · Röst | i inspelningskön till 28/12 (Sanna 2026-12-26: *"Approve, queue the voice"*): en tagning, 43 rader, 1 308 tecken, sist i kön. Räkneorden tas ur röstbanken. Inget inspelat, ingen kredit använd. Omtagningar kräver ett nytt ja | [`rost.txt`](rost.txt), `produktion/youtube/inspelning-2026-12-28/alla.py` → `produktion/ljud-original/roster/algen-dukar-till-fika/tagning-1.mp3`, delas till `assets/ljud/roster/algen-dukar-till-fika/` |
 | 5 · Filmen | – (fframes) | – |
 
 ## Kort
@@ -49,7 +49,7 @@ Vändningen knyter ihop det: i första varvet fanns det ett djur utan sak, i sis
 |---|---|
 | Älgen | riggen `algen-ella` (fframes, `kritan::ella`). Bär saker högt i handen, armen bakom kroppen |
 | Räven, grisen | v2-riggarna `raven-rut` och `grisen-greta` (`produktion/fframes-bok/figurer/`). Samma kroppshöjd som älgen, mätt från fötterna till hjässan |
-| Fågeln | `rekvisita/fagel-liten`, liten, från sidan. Landar, hänger med huvudet, flyger ner, pickar |
+| Fågeln | den röda småfågeln (`kritan::fagel`, kroppen ur `rekvisita/smafaglar`), liten, från sidan. Landar, hänger med huvudet, flyger ner, pickar |
 | Sakerna | `tallrik`, `muggen`, `kanelbulle` (sägs *bulle*) ur `rekvisita/`. Bullarna kommer in på en fjärde tallrik som fat |
 | Underläggen | rundade rutor i kod, en färg per djur: räven grön `#9CCB8E`, grisen lila `#C9B6EC`, älgen blå `#8CB7E0`. Fågelns är litet och gult, och kritan ritar det |
 | Brickorna | djurets ansikte i en rund bricka ovanför sitt underlägg, bara i bilden uppifrån |
@@ -104,6 +104,26 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Räkneo
 
 Uppskattad längd ca 3:40 före prenumerera-kortet och outrot: öppning 25 s, varv 1 ca 55 s, varv 2 och 3 ca 35 s var, vändningen 40 s, arket 22 s, hej då 8 s. Tiderna räknas om ur rösten.
 
+## Animatiken
+
+Byggd 2026-12-26 i `fframes/src/main.rs`. Granskad i bilder ur filmen (var fjärde sekund och 6 bilder/s kring sex rörelser): 7 320 bildrutor, 244,0 s, ingen shadervarning i renderloggen. Ingen har lyssnat på ljudet; medelnivån är låg (−39,5 dB, topp −11,4 dB), så musiken kan vara för svag. `qa-film.sh` är inte körd på animatiken. Slagen och deras längder står i `SLAG`, replikernas tider i `TEXT` och ljuden i `LJUDEN`; `cargo run --release -- slag` skriver ut när varje slag börjar. Tiderna är uppskattade (0,6 s + 0,07 s per tecken per replik) och räknas om ur rösten.
+
+Det som skiljer sig från uppslagen ovan, eller som bestämdes först i bygget:
+
+- **Längden är 4:04**, inte 3:40: varv 1 blev 66 s, varv 2 45 s, varv 3 37 s och vändningen 47 s.
+- **`a2`: grisen kommer in före räven.** Båda kommer från vänster, och då går ingen genom den andra.
+- **`1e`, `1y`, `2e`: tallrikar och muggar sjunker ner på duken bredvid älgen och glider längs duken** till sin plats. De flyger aldrig framför någons kropp. Älgen delar alltså ut dem som kort, den går inte runt med dem.
+- **`2c`: älgen går in rakt framifrån** (inte vänd i färdriktningen), så att muggarna sitter still på hornen. Två muggar på hornen och en på huvudet, som i stillbilderna. I `2e` bugar älgen tydligt (trycker ihop sig 15 % och ser ner) och muggarna följer med hornen ner.
+- **`2e`: muggarna ställer sig på rad mitt fram på duken.** Uppifrån står de under var sitt underlägg.
+- **`3r`: bullen glider först till sin tallrik, sedan drar kritan strecket** från bullen till djurets bricka (som tallrikarna i varv 1). Muggarna i `2r` får strecket först och glider längs det.
+- **Fatet står på duken mellan grisen och älgen** från `v1` (i stillbilderna stod det till höger om älgen). Fågelns plats ligger till höger om älgens underlägg, så att ordningen från sidan är densamma som uppifrån.
+- **`v3`: fågeln lutar sig fram, kisar och får ett ledset ögonbryn** (ritat i filmens egen kod ovanpå `kritan::fagel`, som inte har några miner). Den är ledsen tills älgen ler mot den i `v4`.
+- **`v4`: bullen åker i en båge från fatet till fågeln** när älgen lutar sig mot den. Älgen håller den inte i handen.
+- **`v7`: bullen hoppar upp från tallriken och djuren håller den med båda klövarna framför magen** (riggens pose `magen`, klövarna på var sin sida om bullen), lyfter den till munnen för två bett och tuggar (`mumsa`). Bullen ligger framför klövarna, inte mellan klöven och kroppen som i ABC väska B.
+- **`s1`: arket glider ner över bilden** på 0,8 s i stället för att kameran glider upp.
+- **Ljuden** är förslagen ur tabellen *Ljuden*, lagda på sina slag men inte provlyssnade ett och ett. Älgen har ljuden ur ABC väska B (`ooh`, `gasp`, `fniss`, `bett-saftigt`, `mmm`) och alla som går har steg (`steg-1`–`4`). Musiken ligger på 0,2 och effekterna är höjda 1,6 gånger, mot nivåerna i ABC väska B.
+- **Rättat 2026-12-26 kväll** (Sanna: *"Fix the rough spots"*): bugningen, fågelns min, klövarna om bullen, älgens ljud och ljudnivån. Bilder: [animatik-rattat.jpg](animatik-rattat.jpg). Omrenderad samma kväll (7 320 bildrutor, 244,0 s, ingen shadervarning; medelnivå −32,7 dB, topp −5,6 dB) och uppladdad på feedbacksidan. Den förra ligger i `film/aldre/`. Ingen har lyssnat på ljudet.
+
 ## Räkningen i filmen
 
 | Var | Vad räknas | Ord | Varför här |
@@ -154,7 +174,7 @@ Förslag ur ljudbanken (`assets/ljud/effekter/`, alla finns där), inget är pro
 
 1. **Fågeln.** Den gör mer än en statist brukar: landar, blir ledsen, flyger ner och äter. Är det för mycket bredvid tre figurer? Annars kan grisen få den sista bullen, men då försvinner *"lika många"* i slutet.
 2. **Vem blir utan i första varvet?** Här är det älgen själv, och det blir ett skämt. Ska det i stället vara grisen, med en ledsen stund redan där?
-3. **Räkneorden:** de färdiga filerna (förslaget, som i `rakna.md`), eller nya i samma tagning som resten så att rösten låter likadan?
+3. **Räkneorden:** de färdiga filerna (förslaget, som i `rakna.md`), eller nya i samma tagning som resten så att rösten låter likadan? *Kön den 28/12 går på förslaget: räkneorden spelas inte in. Sanna har inte svarat på frågan.*
 4. **Två märken i hörnet** (de som fikar, sakerna). Räcker det med ett?
 5. **Längden.** Ca 3:40 med tre varv. Varv 1 är längst, eftersom älgen hämtar två gånger.
 6. **Lilla röda bilen** är inte gömd i filmen. Ska den stå bakom duken?
