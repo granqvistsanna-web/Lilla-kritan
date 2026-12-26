@@ -1,5 +1,7 @@
 # YouTube
 
+**Schemalagda 26 dec 2026:** svenska https://youtu.be/3ILthv9tShM (Lilla Kritan, 28 jan 2027 12:00, spellista *Lilla Kritan – alla avsnitt*), engelska https://youtu.be/fC5Ud_zhop4 (Tiny Crayon TV, 26 jan 2027 09:00, spellista *All episodes*).
+
 Tiderna fylls i ur `kapitel.txt` och `kapitel-en.txt` när filmen är hopsatt. Ljudkrediter läggs till om ett CC BY-ljud används.
 
 ## Svenska
@@ -10,7 +12,7 @@ Tiderna fylls i ur `kapitel.txt` och `kapitel-en.txt` när filmen är hopsatt. L
 
 Barnet hör ett instrument, ser kritan rita en siluett och får gissa vad det är. Sedan kommer färgbilden, och då kan man spela med i luften på trumman, pianot, fiolen och sju instrument till. För små barn 1–4 år.
 
-0:09 Trumman
+0:00 Trumman
 0:39 Pianot
 1:10 Gitarren
 1:50 Trumpeten
@@ -33,7 +35,7 @@ Prenumerera på lilla kritan för fler sånger och små berättelser för de min
 
 Your child hears an instrument, watches the crayon draw its silhouette, and guesses what it is. Then the colorful picture appears, and it's time to play along in the air with the drum, the piano, the violin, and seven more. Made for ages 1 to 4 years.
 
-0:08 Drum
+0:00 Drum
 0:40 Piano
 1:13 Guitar
 1:55 Trumpet

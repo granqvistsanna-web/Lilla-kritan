@@ -131,7 +131,7 @@ export const RADER = [
   // 27 (Sanna 2026-12-17, feedback 1:45 "remove the food tray" och 2:32 "leo can put hay on ground"): inget tråg. Leoparden kommer med gaffeln full av nytt hö
   // och lägger en hög på marken framför hästen på "hästen" och en framför åsnan på "åsnan" (boken.js HOGAR)
   { id: '27', d: 1.4 + L('27') + 1.2, plats: 'Framför stallet', malin: [M('27', 1.4)], ljud: HO27.map(o => ['prassel-gras/prassel-gras-2', 1.4 + o, 0.45]), ljudtext: 'prassel-gras × 2',
-    bild: 'Leoparden kommer med gaffeln full av nytt hö och lägger en hög på marken framför hästen på *"hästen"*, sedan en framför åsnan', s: { vy: 'dorrar', leo: leo('gaffel', -0.1), trag: 'full' } },
+    bild: 'Leoparden kommer med gaffeln full av nytt hö och lägger en hög på marken framför hästen på *"hästen"*, sedan en framför åsnan', s: { vy: 'dorrar', leo: leo('gaffel', -0.135), trag: 'full' } },
   { id: '28', d: 2.0 + L('28') + GLES, plats: 'Djuren äter, närbild', malin: [M('28', 2.0)], ljud: [['hast-ater/hast-ater-1', 0.1, 0.5], ['mums/mums-6', 0.9, 0.5]], ljudtext: 'hast-ater, mums-6',
     bild: 'Åsnan kliver också ut. Hästen och åsnan äter var sin hög på marken **först**', s: { vy: 'ater', leo: null, ater: 1, asna: 'ute' } },
   { id: '29', d: 2.4, plats: 'Stallet', ljud: [['gnagg/gnagg-4', 0.2, 0.6], ['i-a/i-a-glad-1', 0.8, 0.55], LEO('fniss', 1.3)], ljudtext: 'gnagg, i-a-glad-1, leo-fniss',

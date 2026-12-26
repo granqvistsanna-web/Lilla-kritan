@@ -34,11 +34,11 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 👅 Mun, tunga | handling (räcka ut tungan, smaka) | 008 (plan), 010 (plan), 011 (plan), 012 (plan), 013 (plan), 017 (plan), 020 (plan) |
 | ⚽ Boll (leksak) | Bollarna (rekvisita) | |
 | 🧱 Klossar | (ingen sak än) | |
-| 🥤 Mugg, sked, skål | rekvisita | |
+| 🥤 Mugg, sked, skål | rekvisita | 125 (muggen, plan) |
 | 👢 Stövlar, mössa | rekvisita | |
 | 🪣 Hink och spade, sandlåda | Hinkarna (rekvisita) | |
 | 🚗 Lilla bilen (gömd i varje avsnitt) | den röda bilen (`bil-rod`), se `format/berattelse.md` | |
-| 🍽️ Äta, dricka | handling | 008, 009, 010, 011, 012, 013 (alla plan), 014, 017 (plan), 022 (plan) |
+| 🍽️ Äta, dricka | handling | 008, 009, 010, 011, 012, 013 (alla plan), 014, 017 (plan), 022 (plan), 125 (plan) |
 | 🏁 Klara, färdiga, gå! | replik och lek | |
 | 🍇 Russin | (ingen sak än) | |
 | 🍏 Grön pinnglass | (ingen sak än) | |
@@ -175,3 +175,4 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **96. Bussen till hagen** → 122 (manus och bygge 2026-12-26, väntar på Sanna), se `avsnitt/122-bussen-till-hagen/manus.md`. Kritans resa: nallen åker bussen till hagen, fyra stopp (hästen, ankan, hunden, geten som smakar på bussen), fikapaus, framme vid det stora äppelträdet. | nallen | bussen, hagen | gräset, äpplet, dammen |
 | **97. Bussen till Madagaskar** → 123 (manus och bygge 2026-12-26, väntar på Sanna), se `avsnitt/123-bussen-till-madagaskar/manus.md`. Kritans resa: nallen åker bussen till ön Madagaskar, fyra stopp (lemuren, flamingon, geckon, kameleonten som byter färg), fikapaus, framme vid det stora baobabträdet. | nallen | bussen, Madagaskar | stenen, trädet, grenen |
 | **98. Bussen till Paris** → 124 (manus 2026-12-26, väntar på Sanna), se `avsnitt/124-bussen-till-paris/manus.md`. Kritans resa, första stadsresan: nallen åker bussen genom Paris, fyra stopp (duvan, katten, karusellen, tornet som är så högt att nallen dunsar ner i sätet), fikapaus, framme vid det höga tornet. | nallen | bussen, Paris | croissanten, kastanjen, fönstret |
+| **99. Älgen dukar till fika** → 125 (manusutkast 2026-12-26, väntar på Sanna), se `avsnitt/125-algen-dukar-till-fika/manus.md`. Piloten i Kritans matte (`format/kritans-matte.md`), frågan *"Räcker det?"*: älgen hämtar två tallrikar till tre djur (och har glömt sig själv), tre muggar på hornen och fyra bullar. Den sista bullen får en liten fågel, och kritan ritar en plats till den. | älgen, räven, grisen | ett rum, gul vägg | muggen, tallriken, bullen, fågeln |

@@ -47,3 +47,12 @@ produktion/youtube/mix/*/.ljud/
 
 # Rust-byggmappar (cargo build utan den gemensamma target-rust)
 target/
+
+# QA-omrenderingar: bitarnas klarmärken, provstillbilder, loggar och kopior av den gamla koden (finns i historiken)
+*.mp4.ok
+avsnitt/*/film/qa/
+avsnitt/*/.qa-fore/
+
+# Kritans resa: färdigmixat ljud, ca 80 MB styck (satt-ihop-*.sh gör om det)
+produktion/kritans-resa/nalle-flow/ljud/*-mix.wav
+produktion/kritans-resa/nalle-flow/film/**/ljud.wav

@@ -1,65 +1,18 @@
-# Försvunna figurer i fframes-filmerna (påbörjad 26/12, stoppad av renderpausen)
+# Försvunna figurer i fframes-filmerna (klar 26/12 kl. 12.33)
 
-Kör: `python3 verktyg/qa-borta.py FILM … --bilder /tmp/borta` och titta på bilderna (före, under, efter). Provat på fem inlagda fel, alla hittades. Mätningen läser bara filmer, inga renderingar, ca 10–15 min för alla med tre i taget.
+Sanna 26/12: *"kolla de färdiga fframes-filmerna efter försvunna figurer"*. Alla 64 filmer är mätta med `verktyg/qa-borta.py`. 1 223 misstankar, alla tittade på (före, under och efter). **Två riktiga fel**, båda en enda bildruta. Resten är vinkningar, blinkningar, hopp, textremsor och kritsvep som ska vara där.
 
-Träffarna nedan är misstankar, **inga är tittade på än**. Mätningen är inte klar för filmerna som inte står med. 099 (sv), 102, MIX-gissa-ljudet (sv och en) ligger i iCloud och hämtas först.
+| Film | Tid | Fel | Rättning |
+|---|---|---|---|
+| **123 Bussen till Madagaskar** (förhandsvisning) | 3:39.30, ruta 6579 | Nallen saknas i första rutan efter klippet till bussfönstret (`bilder/123-nallen-3-39.jpg`). Det är så ett tapp vid hög last ser ut, men ingen renderlogg finns kvar som visar det. | Filmen renderas om när Malins röst läggs in efter 28/12. Värm shadrarna, spara loggen och mät igen. |
+| **103 Vad gör djuren?** (svenska) | 2:49.40, ruta 5082 | Lammet står kvar vid gungan i första rutan efter klippet och är sedan gömt bakom rutschkanan (`bilder/103-lammet-2-49.jpg`). Inget tapp: figuren byter plats en ruta efter klippet. | Hör till koden, se `Gommer` i `103-…/fframes/src/djur.rs`. Kräver en kort omrendering. |
 
-## Mätt
-```
-avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1219-v6.mp4: 7808 rutor, 0 misstänkta
-avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-de.mp4: 8220 rutor, 1 misstänkta
-   4:27.97 ruta 8039, 1 rutor, 0.6 % av bilden, borta
-avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-en.mp4: 8562 rutor, 0 misstänkta
-avsnitt/094-frukten-dansar/scener/frukten/frukten.mp4: 5250 rutor, 6 misstänkta
-   0:04.27 ruta 128, 15 rutor, 0.6 % av bilden, borta
-   0:12.83 ruta 385, 3 rutor, 0.9 % av bilden, borta
-   0:13.57 ruta 407, 4 rutor, 0.5 % av bilden, borta
-   0:17.77 ruta 533, 7 rutor, 1.8 % av bilden, borta
-   2:33.73 ruta 4612, 16 rutor, 0.8 % av bilden, borta
-   2:34.13 ruta 4624, 4 rutor, 0.5 % av bilden, borta
-avsnitt/097-motsatser-i-boken-2/fframes/film/097-v7-musik.mp4: 7552 rutor, 21 misstänkta
-   2:30.07 ruta 4502, 1 rutor, 0.7 % av bilden, borta
-   2:48.70 ruta 5061, 4 rutor, 0.5 % av bilden, borta
-   2:48.73 ruta 5062, 2 rutor, 0.5 % av bilden, borta
-   2:48.87 ruta 5066, 4 rutor, 0.8 % av bilden, borta
-   2:48.90 ruta 5067, 2 rutor, 1.2 % av bilden, borta
-   2:49.03 ruta 5071, 4 rutor, 0.5 % av bilden, borta
-   2:49.07 ruta 5072, 2 rutor, 0.6 % av bilden, borta
-   2:49.20 ruta 5076, 4 rutor, 0.8 % av bilden, borta
-   2:49.23 ruta 5077, 2 rutor, 1.7 % av bilden, borta
-   2:49.37 ruta 5081, 4 rutor, 0.5 % av bilden, borta
-   2:49.40 ruta 5082, 2 rutor, 0.5 % av bilden, borta
-   2:49.53 ruta 5086, 4 rutor, 0.6 % av bilden, borta
-   2:49.57 ruta 5087, 2 rutor, 1.7 % av bilden, borta
-   2:49.70 ruta 5091, 4 rutor, 0.5 % av bilden, borta
-   2:49.73 ruta 5092, 2 rutor, 0.6 % av bilden, borta
-   2:49.90 ruta 5097, 2 rutor, 1.2 % av bilden, borta
-   2:50.07 ruta 5102, 2 rutor, 0.5 % av bilden, borta
-   2:50.23 ruta 5107, 2 rutor, 0.5 % av bilden, borta
-   2:54.90 ruta 5247, 2 rutor, 2.9 % av bilden, borta
-   2:55.07 ruta 5252, 2 rutor, 1.7 % av bilden, borta
-   2:55.23 ruta 5257, 2 rutor, 3.3 % av bilden, borta
-avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4: 10086 rutor, 6 misstänkta
-   0:23.50 ruta 705, 2 rutor, 0.8 % av bilden, borta
-   0:27.20 ruta 816, 45 rutor, 0.5 % av bilden, borta
-   0:27.30 ruta 819, 3 rutor, 0.5 % av bilden, borta
-   0:27.43 ruta 823, 3 rutor, 0.5 % av bilden, borta
-   0:27.70 ruta 831, 3 rutor, 0.7 % av bilden, borta
-   1:52.17 ruta 3365, 8 rutor, 0.7 % av bilden, borta
-avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4: 9323 rutor, 8 misstänkta
-   0:22.57 ruta 677, 1 rutor, 0.5 % av bilden, borta
-   0:22.70 ruta 681, 1 rutor, 0.5 % av bilden, borta
-   0:22.83 ruta 685, 1 rutor, 0.5 % av bilden, borta
-   0:26.27 ruta 788, 2 rutor, 0.8 % av bilden, borta
-   0:26.67 ruta 800, 2 rutor, 1.0 % av bilden, borta
-   3:56.10 ruta 7083, 1 rutor, 0.5 % av bilden, borta
-   3:59.40 ruta 7182, 1 rutor, 1.2 % av bilden, borta
-   5:04.73 ruta 9142, 1 rutor, 0.8 % av bilden, borta
-avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103.mp4: 5872 rutor, 3 misstänkta
-   1:55.60 ruta 3468, 12 rutor, 2.4 % av bilden, sent efter klipp
-   2:00.37 ruta 3611, 12 rutor, 1.9 % av bilden, sent efter klipp
-   2:49.43 ruta 5083, 1 rutor, 1.9 % av bilden, sent efter klipp
-```
+Engelska och polska 103 är kontrollerade i samma klipp och har inte felet.
+
+**Mätningen ser inte:** saker mindre än 0,4 % av bilden, något som är borta längre än 1,5 s, och en figur som saknas i en hel bild mellan två klipp. Filmer som renderas efter 26/12 behöver mätas på nytt.
+
+Kör: `python3 verktyg/qa-borta.py FILM … --bilder MAPP` (ca 25 min för alla 64 med tre i taget).
+
 ## Alla filmer att mäta
 ```
 091 avsnitt/091-leoparden-bygger-en-lekplats-i-boken/fframes/film/091-1219-v6.mp4

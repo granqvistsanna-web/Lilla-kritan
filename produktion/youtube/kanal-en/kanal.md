@@ -20,6 +20,8 @@ Systerkanal till lilla kritan, samma värld och stil, men på engelska.
 - **Fliken Hem** påslagen 7 nov. Under YouTubes standardrader (För dig, Videor, Shorts, Skapade spellistor, Inlägg, Samarbeten) ligger fyra rader "En spellista": All episodes, Kids songs, Color songs, Cars, buses and boats.
 - Inte gjort än: standardinställningar för uppladdning.
 
+**26 dec 2026:** webbsajten inlagd på YouTube (Sanna: *"update all channels description with website links"*). Raden `lillakritan.se/en` sist i beskrivningen, och länken *Website* → `https://lillakritan.se/en/` under *Länkar*. Resten av texten är oförändrad.
+
 ## Beskrivning (17 dec 2026, sökord ur `usa-research-2026-12-17.md`; inte inlagd på YouTube än)
 
 ```

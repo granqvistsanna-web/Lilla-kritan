@@ -1,7 +1,7 @@
 # Läge: QA av bondgårdsfilmerna, 2026-12-26 kl. 11:50
 
 Sanna bad om en QA av alla bondgårdsfilmer (fel, förbättringar, finputs), en session per film. Planen: `../bondgarden-plan-2026-12-26.md`.
-Omgång 1 (075, 076, 077, 080) är granskad och rättad i koden: 35 fel och 14 finputsar hittade. **Ingen rättad film är färdig.** Omgång 2–4 är inte påbörjade.
+Omgång 1 (075, 076, 077, 080) är granskad och rättad i koden: 35 fel och 14 finputsar hittade. **076 är färdig och väntar på Sanna, de andra tre är inte färdiga.** Omgång 2–4 är granskade och rättade i koden 26/12 (Sanna: "Rätta i koden"): 25 fel och 49 finputsar rättade. Inget är renderat eller sett i bild, se *Omgång 2–4* sist.
 Rapport per film: `075.md`, `076.md`, `077.md`, `080.md` här, med bilder i mapparna bredvid.
 
 **Renderpaus.** `/tmp/lk-render-paus` stoppar kön. Rendera inget och ta inte bort filen innan Sanna säger till.
@@ -10,7 +10,7 @@ Rapport per film: `075.md`, `076.md`, `077.md`, `080.md` här, med bilder i mapp
 
 | Film | Går ut | Rättat i koden | Kvar att rendera | Bitar och skript |
 |---|---|---|---|---|
-| 076 | 29 dec 12:00 | Alla 12 fel, 3 finputsar | Alla bitar klara (12.01). Bara hopfogning, ljud och QA | `bitar/076/` |
+| 076 | 29 dec 12:00 | Alla 12 fel, 3 finputsar | **Klar 12:59, väntar på Sanna**: `film/avsnitt-076-qa.mp4`, kort `076-ny`. Inte utbytt på YouTube | `bitar/076/` |
 | 077 | 30 dec 12:00 | Ja, se `077.md` | Hela filmen, i Rust | `avsnitt/077-…/fframes/LAGE.md` |
 | 075 | 31 dec 12:00 | 8 fel, 1 finputs (2 lämnade med flit) | 8 bitar (ca 80 s), 2 förslagsklipp, 3D-kontrollen | `avsnitt/075-…/film/qa-bitar/` |
 | 080 | 1 jan 12:00 | Se `080.md` | rad1 (26,6 s) | `bitar/080/` |
@@ -47,7 +47,7 @@ bash verktyg/rendera-plats.sh bash produktion/qa/bondgarden/bitar/076/foga.sh
 
 `klipp.py` bygger före/efter-klippen av förslagen (behöver f5b).
 
-### 080
+### 080 (klar 26/12, kortet 080-ny väntar på Sanna)
 
 53,56667–80,13333 s (0:53,6–1:20,1). Kraschade en gång:
 
@@ -65,7 +65,7 @@ bash verktyg/rendera-plats.sh python3 produktion/qa/bondgarden/bitar/080/foga.py
 
 `rakna.sh` ska säga OK på alla elva. Förslagsklippet är klart: `bitar/080/bit/kast.mp4`.
 
-### 075
+### 075 (klar 26/12, kortet 075-ny väntar på Sanna)
 
 Bildrutor som saknas: 4350–4820, 6706–6975, 7011–7107, 8305–8356, 9359–9400, 9930–11460. Alla steg står i `075.md` under "Ta vid här".
 
@@ -77,7 +77,7 @@ bash verktyg/rendera-plats.sh bash avsnitt/075-leoparden-matar-djuren-i-boken/fi
 bash verktyg/rendera-plats.sh bash avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh 2
 ```
 
-### 077
+### 077 (klar 26/12, kortet 077-ny väntar på Sanna)
 
 Görs nu om i Rust av sessionen "Farm videos fframes Rust render performance" (Sanna: "in another session im rebuilding in rust"). QA-rättningarna ingår.
 Enligt dess LAGE.md har Sanna valt båda förslagen ("Add both"). Rendera inte three.js-versionen.
@@ -109,8 +109,49 @@ Ladda inte upp och ändra inget schema utan Sannas ja. YouTube kan inte byta fil
 
 - **Delade fel, inte rättade:** `vinkHejda` med "jatteglad" 0,7 ger halva ögon (rättat i 076 och 077, troligen kvar i fler böcker). `popupbok/uppslag.js`: orange pärmkant i glipan, sol och moln sena efter sidvändning, ladan kan fällas genom figuren. `KR.teckning`: det ritade ligger kvar under toningen. Vita bitar vid leopardens byxfåll när hon sitter.
 - **Engelska, tyska och polska** delar scenkoden och har troligen samma fel. Inte omrenderade, görs bara på Sannas ja.
-- **Omgång 2–4:** Mix utkast 11, 090, 093, tittut-fordon/121, 116, 108, 098. 122 ska få checklistan i sin egen session (inte skickad).
+- **Omgång 2–4:** granskade, se nedan. 122 ska få checklistan i sin egen session (inte skickad).
 - Inget av det här är incheckat av QA-sessionen. Managern gör en samlad commit.
 
 ## Tillägg av managern 26/12 kl. 12.00
 076: C5, E0 och alla förslagsklipp (f1b, f2b, f5b) blev klara och ligger i `bitar/076/`, rutorna räknade. C1 blev klar 12.00. Alla 15 bitar finns, bara hopfogningen är kvar (`bitar/076/klart.sh` och `foga.sh`).
+
+## Omgång 2–4 (granskade och rättade i koden 26/12, inget renderat)
+
+Fynden: 31 fel, 64 finputsar och 25 förbättringar (ett fel i mixen visade sig inte vara något fel). Sanna sa ja till att rätta fel och finputsar. Förbättringarna är orörda. Rättningarna är räknade ur scenernas egen kod och kamera och lästa en gång till, men **ingen har sett dem i bild**. Varje rapport har ett avsnitt sist, *Rättat i koden 26/12*, med `fil:rad`, vad som lämnats, vad som ska renderas och vad man ska titta särskilt på. Repliker, längder och ljudens tider är oförändrade i alla sju.
+
+| Film | Går ut | Rättat (fel / finputs) | Kvar | Rendera om | Titta först på |
+|---|---|---|---|---|---|
+| [116](116.md) | 5 jan i mixen, 24 jan själv | 1 / 5 | Hundens hand, svarta flisor | 0:44,6–0:49,8 till mixen, hela scenen till 24 jan | 0:45–0:49, tittut 2:18 |
+| [Mix](mix-9.md) | 5 jan 12:00 (utkast 8 är schemalagt) | 2 / 3, utkast 12 | Fler inslag per mellanrum (förbättring) | `bygg.sh`, efter 075, 076, 077 och 116 | Skarvarna 0:08, 39:41 och 40:14 |
+| [090](090.md) | 10 jan 12:00 | 9 / 9 | Höet 2:23, åsnan 2:28 | Hela, sv, en, de, pl och shorten 090-1 | 3:02,7, hon fälls med traktorn |
+| [093](093.md) | 16 jan 12:00 | 5 / 10, och vägens blink troligen | Höet framför hönan | Hela, sv, en, de och pl. Godnattmixen byggs om | Vägen 1:19, 2:02, 2:26. Ladan 2:29 |
+| [121](121.md) | 20 jan 12:00 (gamla utseendet är schemalagt) | 1 / 7 | Ljudnivån och kortet: kommandot står i rapporten | Hela (2:33,5) | Cirkeln 1:50,6–1:52,5 |
+| [108](108.md) | 30 jan | 3 / 6 (två delvis) | Ångan 3:34, djuren bakom fönstren | Tabell i rapporten | Ladans dörr 3:22 |
+| [098](098.md) | 1 feb (förslag) | 4 / 9 | Repet i tassen 0:53, miniatyren | Hela, sv och en | En enda ruta ur molnet (0:57): gult rep |
+
+**Ordning när rendering släpps, efter omgång 1:** 116 (5 s), mixen, 090, 093, 121, 108, 098.
+
+### Före rendering
+- **098:** prova en enda ruta i molnet först. Repet saknade normaler, vilket blev svart i molnet men inte på datorn.
+- **108:** kör `gard/bygg.sh`. Programmet i `gard/ut/` är äldre än rättningarna, och utan det kommer inget med.
+- **116 till mixen:** lägg den nya biten i `film/116-scen.mp4` innan mixen byggs. Mixens skript kontrollerar inte det.
+- **Molnet** kräver att ändringarna är incheckade och pushade. Inget är det än.
+
+### Efter rendering
+- `qa-film.sh` och `qa-blixt.py` på varje film, och `--kontroll` på 090, 093 och 098.
+- Täta bilder på ställena under *Titta särskilt på* i rapporterna.
+
+### Gäller flera filmer
+- **Gammalt prenumerera-kort** i svenska 075, 076, 077, 080, 090 och 093 (sett i alla sex). `satt-ihop.sh` i 090 och 093 hämtar det nya av sig själv. `foga`-skripten i omgång 1 utgår från de gamla filmerna, så där följer det gamla med om det inte byts.
+- **Halva ögon i slutvinkningen** är rättat i 090 (076 och 077 var redan rättade).
+- **Fordon-mixen och Leka-mixen** läser `fordon.mp4` med en fast sluttid. Mät om den om 121 ersätter filmen.
+- **Delad kod som inte är rörd:** `delar.rs:185` och `:263` (skum och bubblor), byxfållen på den delade leoparden, kullen som speglas i Kritans resa.
+
+### Inte kontrollerat
+- Ljudet är mätt, inte avlyssnat.
+- Språkversionerna är räknade med sina tider i 090 och 093. 098:s engelska är bara läst.
+
+### Frågor till Sanna
+1. ~~Mixen 5 januari: ersätta den schemalagda?~~ **Ja, med utkast 12 (Sanna 26/12: "Ersätt den").** Stegen och texten står i `produktion/youtube/mix/mix-9/youtube.md`.
+2. Ska 121 ersätta det schemalagda tittutet 20 januari?
+3. Vilka av förbättringarna ska med? De står i varje rapport.

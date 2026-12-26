@@ -1861,7 +1861,7 @@ impl Gpu {
         if let Some(f) = focus {
             let blur = f.blur * height as f32 / 1080.0;
             let max_blur = f.max_blur.map_or((blur * 1.6).min(40.0), |m| m * height as f32 / 1080.0);   // Lilla Kritan
-            post.dof = [f.distance, blur, max_blur, DOF_TILE as f32];
+            post.dof = [if f.linear { -f.distance } else { f.distance }, blur, max_blur, DOF_TILE as f32];
         }
         self.queue
             .write_buffer(&cx.post_buffer, 0, bytemuck::bytes_of(&post));

@@ -58,16 +58,16 @@ Rosa dinon och lilla dinon leker kurragömma, men rosa dinon är för stor för 
 
 | Tid | I bild | Malin |
 |---|---|---|
-| 0:00 | Titeln, kameran går ner från himlen. Rosa dinon och lilla dinon skuttar in tillsammans mot palmen | **"Rosa dinon och lilla dinon leker kurragömma!"** (0:07) |
-| 0:10 | Närbild: lilla dinon trycker nosen mot stammen och kniper ihop ögonen. Svansen viftar av iver | **"Lilla dinon blundar."** |
-| 0:15 | Helbild med två palmer: den stora, där lilla dinon blundar, och en smalare till vänster. Rosa dinon tittar sig omkring, får syn på den smala palmen och svansen börjar vifta | **"Rosa dinon vill gömma sig. Men var?"** |
+| 0:00 | Titeln, kameran går ner från himlen. Lilla dinon står vid palmen, lägger nosen mot stammen, blundar och nickar som om hon räknar (Sanna 26/12) | **"Lilla dinon blundar."** (0:07) |
+| 0:10 | Helbild med två palmer: den stora, där lilla dinon blundar, och en smalare till vänster. Rosa dinon studsar av iver bakom henne | **"Rosa dinon och lilla dinon leker kurragömma!"** |
+| 0:14 | Närbild: rosa dinon ser sig om åt båda håll | **"Rosa dinon vill gömma sig. Men var?"** |
 | 0:20 | Samma bild, utan ord: rosa dinon smyger med fyra små tysta skutt bort till den andra palmen, bakom lilla dinons rygg, och drar in huvudet bakom stammen. Klipp närmare. Eget försök 1: hon står bakom den smala palmen. Nosen sticker ut på ena sidan och svansen på den andra | **"Bakom palmen! Oj, så smal stammen är."** (0:20) |
 | 0:24 | Samma bild: nosen rycker till, sedan viftar svansspetsen | **"Där är nosen … och där är svansen!"** på varsin rörelse |
 | 0:33 | Lilla dinon letar: hon kommer nosande längs marken från sin palm. Svansen som sticker fram bakom den smala palmen viftar, stelnar när hon kommer nära och slappnar av när hon gått förbi. Klipp, närmare: hon lyfter huvudet och är nos mot nos med rosa dinon. En häpen sekund, sedan fnissar båda | **"Hittad!"** |
 | 0:35 | Lilla dinon står redan med nosen mot stammen igen | **"En gång till! Lilla dinon blundar igen."** |
 | 0:40 | Klipp, låg kamera. Eget försök 2: högt gräs, och ovanför det en rad små rosa kullar. Kullarna går lite upp och ner, för de andas | **"Titta, små kullar i gräset. Rosa kullar!"** (0:42) |
-| 0:46 | Lilla dinon kommer nosande genom gräset, nosar på en kulle, och kullarna börjar skaka. Ett fniss hörs inifrån gräset. Klipp: rosa dinons huvud är uppe, med en grästuss på hjässan | **"Det är ju rosa dinons rygg!"** (0:52) |
-| 0:55 | Halvnära: rosa dinon hukar sig och drar in svansen, men svansen far ut igen. Hon pustar | **"Det är svårt att gömma sig när man är stor."** |
+| 0:46 | Lilla dinon kommer nosande genom gräset, nosar på en kulle, och kullarna börjar skaka. Ett fniss hörs inifrån gräset. Klipp: rosa dinons huvud är uppe | **"Det är ju rosa dinons rygg!"** (0:52) |
+| 0:55 | Rosa dinon duckar ner i gräset, klipp i duckningen. Närbild: ryggen syns, svansen far upp, hon tittar upp och suckar | **"Det är svårt att gömma sig när man är stor."** |
 
 ### Akt 2: Kritan ritar buskar (1:02–2:51)
 
@@ -77,7 +77,7 @@ Rosa dinon och lilla dinon leker kurragömma, men rosa dinon är för stor för 
 | 1:11 | En liten buske landar i gräset med ett prassel och två löv som singlar. Rosa dinon studsar till av glädje | **"En buske!"** |
 | 1:15 | Klipp: rosa dinon har stoppat huvudet bakom busken. Hela den stora rumpan står kvar utanför, och svansen viftar nöjt. Hon tror att hon är gömd, för hon ser ingen själv | **"Huvudet är gömt. Men resten då?"** (1:17) |
 | 1:20 | Lilla dinon öppnar ögonen, ser busken och hajar till, ser den stora rosa rumpan och lägger huvudet på sned. Hon går fram och puffar på svansen med nosen | **"Hittad direkt!"** (1:24) |
-| 1:27 | Närbild: rosa dinon drar ut huvudet, ett löv på nosen. Leendet försvinner, huvudet hänger, svansen blir stilla. Ingen gråt | **"Åh. Rosa dinon blir hittad varje gång."** |
+| 1:27 | Närbild: rosa dinon har dragit ut huvudet och ler. Leendet försvinner, huvudet hänger, svansen blir stilla. Ingen gråt | **"Åh. Rosa dinon blir hittad varje gång."** |
 | 1:33 | Tvåbild med den lilla busken emellan: lilla dinon lägger nosen mot hennes kind och piper sedan uppåt. Kritan kikar in i hörnet. Lilla dinon tittar på den lilla busken och sträcker halsen rakt upp, så lång hon kan: större! Kritan nickar med spetsen. Rosa dinon lyfter huvudet | **"Lilla dinon ber kritan om hjälp."** (1:36) |
 | 1:39 | Lilla dinon blundar vid palmen igen, kritan ritar. En större buske landar, prassel. Båda buskarna syns | **"Två buskar! Den nya är större."** (1:45) |
 | 1:49 | Klipp: rosa dinon står bakom den större busken. Kroppen, benen och svansen är borta, men den långa halsen och huvudet sticker upp ovanför bladen | **"Hela kroppen får plats. Men halsen är lång!"** (1:52) |
@@ -88,7 +88,7 @@ Rosa dinon och lilla dinon leker kurragömma, men rosa dinon är för stor för 
 | 2:29 | Lilla dinon puffar på löven med nosen. Busken gungar till, och trollsländan högst upp lyfter och sätter sig på ett lugnare ställe: svansspetsen | *(tyst)* |
 | 2:32 | Klipp, närbild inne bland löven: bara rosa dinons huvud mot en målad bakgrund av stora mjuka blad. Hon kniper ihop munnen, kinderna putar, ögonen blir runda | **"Trollsländan landar på svansen. Det kittlar!"** (2:32) |
 | 2:36 | Framifrån: hela busken skakar och fnissar, löven ramlar. Lilla dinon spetsar huvudet mot ljudet | **"Hör! Busken fnissar."** (2:38) |
-| 2:41 | Klipp: rosa dinon står bredvid busken och skrattar, ett löv på hjässan, nos mot nos med lilla dinon. Den här gången är hon glad att bli hittad | **"Där är rosa dinon! Vilket bra gömställe!"** (2:43) |
+| 2:41 | Klipp: rosa dinon står bredvid busken och skrattar, nos mot nos med lilla dinon. Den här gången är hon glad att bli hittad | **"Där är rosa dinon! Vilket bra gömställe!"** (2:43) |
 | 2:47 | Båda ser upp, kritan vickar till uppe i hörnet | **"Tack, kritan!"** |
 
 Räkningen är invävd: varje buske får sitt tal i repliken när den landar, och alla buskar syns då i bild. Inget animeras på talen (Sanna 25/12). Sedan manus 3 räknas det också till tre när någon blundar, se överst.
@@ -101,7 +101,7 @@ Räkningen är invävd: varje buske får sitt tal i repliken när den landar, oc
 | 2:58 | Klipp: rosa dinon är framme vid jättebusken, där hon själv skulle ha gömt sig, och tittar bakom | **"Bakom jättebusken? Nej, där är det tomt."** (3:00) |
 | 3:04 | Klipp, helbild med alla tre buskarna. Rosa dinon har huvudet bakom den större. Vid den lilla sticker en gul svansspets fram | **"Var gömmer sig lilla dinon?"** (3:05) |
 | 3:07 | **4 s paus för barnet.** Svansspetsen viftar, blir stilla, viftar igen. Ett litet kvävt fniss. Rosa dinon tittar upp, åt fel håll, och sedan ner mot den lilla busken | *(tyst)* |
-| 3:11 | Lilla dinon sträcker upp huvudet ovanför den lilla busken med ett löv på hjässan. Rosa dinon hoppar till och skrattar | **"Tittut!"** (3:12) |
+| 3:11 | Lilla dinon sträcker upp huvudet ovanför den lilla busken. Rosa dinon hoppar till och skrattar | **"Tittut!"** (3:12) |
 | 3:15 | Tvåbild, närmare: rosa dinon ser på den lilla busken och på lilla dinon. Lilla dinon sträcker stolt på sig. Trollsländan landar på den lilla busken, mitt emellan dem | **"Den lilla busken är precis lagom för lilla dinon."** |
 | 3:20 | Klipp, närbild: trollsländan sitter kvar på den lilla busken och blundar, som dinorna gjorde (2 s). Den öppnar ögonen. Klipp, helbild: inga dinor. Trollsländan flyger raka vägen till jättebusken och sätter sig högst upp | **"Nu letar trollsländan. Var är alla?"** (3:21) |
 | 3:25 | Klipp, jättebusken: en rosa svans sticker ut till höger och en gul till vänster. **4 s paus för barnet.** Den ena viftar, sedan den andra. Trollsländan tittar åt ena hållet och åt det andra, aldrig ner | *(tyst)* |
@@ -307,7 +307,7 @@ One long wide garden bush of the same kind as the reference image, a little more
 One very big tall round bush of the same kind as the reference image, about 1.5 times as wide as tall, with three large soft bumps at the top, friendly and cosy, dense leaves with no gaps to see through, a flat bottom edge, medium leaf green with a few lighter green leaves, seen straight from the side at eye level. Soft wax crayon texture, flat matte colours, few simple rounded shapes, no outlines, no text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no cast shadow.
 ```
 
-**4. Lösa löv.** Visar: sex löv, vart och ett för sig. Används: när buskarna landar (1:11, 1:45, 2:11), på nosen och hjässan (1:27, 2:41, 3:11) och när busken skakar (2:36).
+**4. Lösa löv.** Visar: sex löv, vart och ett för sig. Används: när buskarna landar (1:11, 1:45, 2:11) och när busken skakar (2:36). Inte på dinorna (Sanna 26/12).
 
 ```prompt
 Six separate single leaves spread out with wide space between them, simple rounded oval leaves in slightly different sizes and angles, medium and light leaf green, each with one soft lighter middle line. Soft wax crayon texture, flat matte colours, few simple rounded shapes, no outlines, no text, no characters, no animals. Isolated on a plain pure white background with empty space all around, nothing cropped, no ground, no cast shadow.

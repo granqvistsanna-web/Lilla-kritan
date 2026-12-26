@@ -1,12 +1,24 @@
 # Läget för ABC väska L
 
+## Sannas punkt 26/12 rättad i koden (kl. 13)
+
+*"polish poisiton lion"* (4:05). Lejonet svävade framför älgens mage, ovanför korgens kant. Nu åker det med **inne i korgen** till höger om magen, en tredjedel större, och tittar upp över kanten. Älgens klöv ligger på kanten bredvid. Det hoppar ur väskan som förut och sjunker ner bakom kanten på 0,25 s. Gäller `g5`–`g8` och `h2` (`LEJON_PL`, `LEJON_NER`, `ballongen`). Repliker, tider och ljud är oförändrade, och `f2`-ändringen från kl. 12.05 ligger kvar.
+
+**Bilder:** [`fore-efter-26-dec.jpg`](fore-efter-26-dec.jpg) (före ur filmen, efter ur koden) och [`tata-26-dec.jpg`](tata-26-dec.jpg) (6 per sekund runt rörelserna).
+
+**Filmen under *Att granska* är äldre än koden.** Bara stillbilder är gjorda, ingen film: rörelsen är inte sedd i farten. Rendera när Sanna har släppt pausen (`/tmp/lk-render-paus`), från repots rot:
+
+```bash
+mkdir -p produktion/youtube/alfabet/abc-vaska/l/film && cd produktion/youtube/alfabet/abc-vaska/l && CARGO_INCREMENTAL=0 bash ../../../../../verktyg/rendera-plats.sh cargo run --release -- render --draft -o film/abc-vaska-l-snabb.mp4 > film/render.log 2>&1
+```
+
 ## Börja här (26/12, kl. 11.55, inför byte av konto)
 
 **Läge:** ligger under *Att granska* som `ABC-l4` (4:31, textremsa i stället för röst).
 
 **I koden men inte i filmen:** luftballongen är drygt 50 % bredare i samlingen (`h1`). Sedd i stillbild. Den följer med när rösten läggs in, så ingen rendering behövs för dess skull.
 
-**Kan göras utan rendering:** flytta *"Väskan är full."* i `f2` till efter att locket stängts, som i R. Den sägs nu 0,4 s in, medan locket är på väg ner.
+**I koden men inte i filmen (26/12 kl. 12.05):** *"Väskan är full."* sägs nu 1,8 s in i `f2`, när locket är stängt, som i R. Skämtet efteråt (älgen går fram, blåser, mörkt, tänds igen, fnisset) börjar 1,2 s senare (`VANTA_F2`, `efter_locket`) och slaget är 7,6 s i stället för 6,4, så filmen blir 1,2 s längre. Bara byggkontrollerat (`cargo check`), inte sett i bild: titta på `f2` i täta bilder vid nästa rendering.
 
 **Sannas svar 26/12:** *"ja"*: filmen är godkänd och rösten får spelas in den 28/12 (i kön, `alla.py`). Omtagningar kräver ett nytt ja.
 
@@ -59,4 +71,4 @@ Uppdaterad 2026-12-26 kl. 09.15. Förhandsvisningen `ABC-l4` (4:31) ligger under
 
 **Efter uppladdningen, i koden men inte renderat (26/12): filmen under *Att granska* är äldre än koden.** Följer med när rösten läggs in, kontrollerat med stillbilder:
 - `h1`: luftballongen är drygt 50 % bredare i samlingen: en bild utan de förlängda linorna (`ballong-kort.png`) läggs ovanpå motorns i kroken `pa_market` (`storre`).
-- Samma sak som i R, inte ändrat: *"Väskan är full."* sägs vid 0,4 s i `f2`, medan locket är på väg ner.
+- ~~Samma sak som i R: *"Väskan är full."* sägs vid 0,4 s i `f2`, medan locket är på väg ner.~~ Flyttad till 1,8 s 26/12 kl. 12.05, se överst.

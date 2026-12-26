@@ -8,7 +8,7 @@ use crate::rader::{self, RADER, T, rad, rad_vid};
 use kritan::ella::{self, Del, Pose, Sak};
 use kritan::ella_ror::*;
 use kritan::kanel_grav;
-use kritan::rigg::{self, Rigg, in_ut, kl, liv, mix, mix2, mjuk, puls};
+use kritan::rigg::{self, Rigg, StegTal, in_ut, kl, liv, mix, mix2, mjuk, puls};
 use std::{f64::consts::PI, sync::LazyLock};
 
 pub const MARK: f64 = 900.;            // klövarna
@@ -284,35 +284,55 @@ fn krok(x: f64, t: f64) -> Lage {
 fn mallig_ut(t: f64) -> Fp { bl(halsar(mallig(0.3 + t - T("06s")), t), lugn(t), e(t - T("07"), 0., 0.3)) }
 /// måndagen efter kroken: älgen ser kompisarna (rad 06k) och vinkar till dem (06h)
 fn halsar(fp: Fp, t: f64) -> Fp {
-    let (a, h) = (t - T("06k"), t - T("06h") - 0.5); if a <= 0. { return fp; }
-    let ser = blinka_fp(st(if h > -0.5 { "jatteglad" } else { "glad" }, "neutral", 0.35, [12., -2.]), t);
+    let (a, h) = (t - T("06k") + 0.45, t - T("06h") - 0.5);   // hon hör dem och ser åt höger redan i närbilden
+     if a <= 0. { return fp; }
+    let ser = blinka_fp(st(if t > T("06k") + KOMPIS_IN[0][1] { "jatteglad" } else { "glad" }, "neutral", 0.35, [12., -2.]), t);
     let fp = bl(fp, ser, e(a, 0., 0.25)); let k = in_ut(h, 2.3, 0.4);
     if k > 0. { vinka(fp, h, k) } else { fp }
 }
 
 // ---- måndagens kompisar ----
-/// Kaninen och lammet står vid krokarna på måndagen (Sanna 2026-12-26: "add the rabbit on monday", "and add lamm"): älgen får träffa
-/// kompisarna. Fötterna, från älgen vid kroken (x) och på golvet (y): närmare väggen än älgens väg, så att hon går framför dem.
-pub const KOMPIS: [[f64; 2]; 2] = [[800., 858.], [1230., 862.]];
+/// Kaninen och lammet på måndagen (Sanna 2026-12-26: "add the rabbit on monday", "and add lamm", sedan "have friends run in and jump after
+/// hanging bag playful"): när ryggsäcken hänger på kroken springer de in från höger, bromsar och tar två lugna glädjehopp var.
+/// Platserna från älgen vid kroken (x) och på golvet (y): strax bakom älgens väg, så att hon går framför dem men står på samma golvlinje.
+pub const KOMPIS: [[f64; 2]; 2] = [[720., 882.], [1330., 884.]];
+/// Skalan [kaninen, lammet]: samma kroppshöjd som älgen, 521 px från klövarna till hjässan utan öron och horn (Sanna 2026-12-26: "animals same
+/// size"). I riggens ruta är älgen 695, kaninen 751 och lammet 746 hög. (Kaninen i sandlådan har 0.7 och mäter lika mycket som älgen där.)
+pub const KOMPIS_S: [f64; 2] = [0.694, 0.698];
 static LAMM: LazyLock<Rigg> = LazyLock::new(Rigg::ludde);
-pub struct Kompisar { pub kanin: (rigg::Ansikte, rigg::Pose), pub lamm: (rigg::Ansikte, rigg::Pose) }
-/// De ser på älgen hela tiden, vinkar när Malin hälsar (06h: kaninen först, lammet strax efter) och vinkar hej då när älgen går förbi (07)
-pub fn kompisar(t: f64) -> Option<Kompisar> {
-    if t < T("04") || t >= T("09") { return None; }
-    let alg = algen(t).map_or(V.krok, |l| l.x);
-    let en = |r: &Rigg, i: usize, hej: f64| {
-        let dx = alg - V.krok - KOMPIS[i][0];   // älgen till vänster: minus
-        let glad = t >= T("06k") + 0.3 && t < T("08");
-        let f = rigg::Ansikte { titt: [kl(-9., 9., dx / 45.), 0.], ..r.uttryck(if glad { "jatteglad" } else { "glad" }) };
-        let p = rigg::Pose { rikt: 0.32 * kl(-1., 1., dx / 350.), ..r.pose0() };
-        (r.blinka(&f, t + 1.3 * i as f64), p, [t - T("06h") - hej, t - T("07") - 1.0 - 0.5 * i as f64])
-    };
-    let (f, p, v) = en(&K, 0, 0.4);
-    let mut kanin = (f, p); // kaninens vinkning som i 112: riggens (armen 100° ± 14°) men lägre, så att axeln inte glider ut från kroppen
-    for (tl, d) in [(v[0], 2.2), (v[1], 2.4)] { let a0 = kanin.1.armar[0]; kanin = rigg::vink(&kanin.0, &kanin.1, tl, d, false); kanin.1.armar[0] = a0 + 0.76 * (kanin.1.armar[0] - a0); }
-    let (f, p, v) = en(&LAMM, 1, 1.3);
-    let mut lamm = (f, p); for (tl, d) in [(v[0], 2.0), (v[1], 2.4)] { lamm = rigg::vink(&lamm.0, &lamm.1, tl, d, false); }
-    Some(Kompisar { kanin: (kanin.0.clone(), liv(&kanin.0, &kanin.1, t)), lamm: (lamm.0.clone(), liv(&lamm.0, &lamm.1, t + 1.1)) })
+pub struct Kompis { pub x: f64, pub f: rigg::Ansikte, pub p: rigg::Pose }
+/// insprånget: [börjar, framme] s in i 06k, från INFRAN px till höger om platsen, ett steg är SPRANG px
+const KOMPIS_IN: [[f64; 2]; 2] = [[0., 2.1], [0.15, 2.3]];
+const INFRAN: f64 = 1220.; const SPRANG: f64 = 190.;
+/// glädjehoppen: [lyfter s efter framme, s i luften, höjd i världens px]; samma tyngdkraft i båda. Hukar före och tar emot efter
+const KHOPP: [[f64; 3]; 2] = [[0.3, 0.8, 98.], [1.4, 0.62, 59.]];
+/// kompis i (0 kaninen, 1 lammet) i filmens sekund t: springer in (06k), hoppar, ser på älgen, vinkar när Malin hälsar (06h: kaninen först)
+/// och vinkar hej då när älgen går förbi (07)
+pub fn kompis(i: usize, t: f64) -> Option<Kompis> {
+    let s = t - T("06k") - KOMPIS_IN[i][0]; if s < 0. || t >= T("09") { return None; }
+    let r: &Rigg = if i == 0 { &K } else { &LAMM };
+    let d = KOMPIS_IN[i][1] - KOMPIS_IN[i][0]; let x = V.krok + KOMPIS[i][0] + INFRAN - fard(s, 0., INFRAN, d, 0., 0.5);
+    let dx = algen(t).map_or(V.krok, |l| l.x) - x;   // älgen till vänster: minus
+    let h = s - d;                                   // s efter att den är framme
+    // språnget: båda fötterna i golvet på varje helt steg, däremellan i luften (så att de inte glider), kroppen lutar dit den springer
+    let amp = 1. - e(h, -0.35, 0.); let n = (V.krok + KOMPIS[i][0] + INFRAN - x) / SPRANG;
+    let (_, mut p) = r.steg(n * 0.4167, amp, -amp, 0., &StegTal { luta: 4., boj: false });
+    p.gang = 0.; p.lyft *= 3.2; p.boj = -5. * amp + 3. * puls(h, -0.3, 0.2); p.rikt = mix(0.32 * kl(-1., 1., dx / 350.), -0.8, amp);
+    p.armar = [16. * amp + 14. * p.sving, 16. * amp - 14. * p.sving]; p.svans += 8. * p.sving;
+    let mut huk = 0f64;   // det största av landningen och nästa ansats, inte summan
+    for [a, l, hojd] in KHOPP { let q = kl(0., 1., (h - a) / l); let luft = 4. * q * (1. - q); let i_luften = mjuk(q / 0.15) * mjuk((1. - q) / 0.15);
+        huk = huk.max(puls(h, a - 0.3, a + 0.04)).max(0.9 * puls(h, a + l - 0.03, a + l + 0.27));
+        let fart = (1. - 2. * q) * i_luften;           // 1 på väg upp, −1 på väg ner
+        p.lyft -= hojd / KOMPIS_S[i] * luft; p.strack += 0.05 * fart.abs(); p.bred -= 0.03 * fart.abs();
+        p.ben_y = p.ben_y.map(|v| v - 22. * i_luften); p.oron = p.oron.map(|o| o - 14. * fart); p.armar = p.armar.map(|v| v + 32. * i_luften); }
+    p.strack -= 0.075 * huk; p.bred += 0.055 * huk; p.armar = p.armar.map(|v| v - 8. * huk);
+    let glad = if h > 0. && t < T("08") { 1. } else { 0. };   // ögonen byter direkt, aldrig halvt om halvt
+    let f = rigg::Ansikte { titt: [kl(-9., 9., dx / 45.), 0.], ..r.blanda(&r.uttryck("glad"), &r.uttryck("jatteglad"), glad) };
+    let mut f = r.blinka(&f, t + 1.3 * i as f64);
+    let hej = [[t - T("06h") - 0.4, 2.2], [t - T("07") - 1.0, 2.4]]; let hej = if i == 0 { hej } else { [[t - T("06h") - 1.3, 2.0], [t - T("07") - 1.5, 2.4]] };
+    // kaninens vinkning som i 112: riggens (armen 100° ± 14°) men lägre, så att axeln inte glider ut från kroppen
+    for [tl, d] in hej { let a0 = p.armar[0]; (f, p) = rigg::vink(&f, &p, tl, d, false); if i == 0 { p.armar[0] = a0 + 0.76 * (p.armar[0] - a0); } }
+    Some(Kompis { x, p: liv(&f, &p, t + 1.1 * i as f64), f })
 }
 /// ryggsäcken hänger på kroken från och med nu
 pub fn hanger(t: f64) -> bool { t >= T("06") + 2.7 }
@@ -541,7 +561,7 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     n("00", 0., 0., Vid(960.), g1, 1.); n("02", 0., 0., Vid(790.), 545., 1.35); n("02s", 0., 1.6, Folj(60.), g1, 1.);
     for (i, (_, _, r)) in DAGAR.iter().enumerate() { n(r, ANK[i] - 1.3, 1.3, Folj(26.), fot(1.1, 940.), 1.1); }
     // måndag
-    n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(420.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(-125.), 590., 1.5); n("06k", 0., 0., Vid(v.krok + 610.), g1, 1.); n("07", 0., 1.4, Folj(0.), g1, 1.);
+    n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(420.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(-125.), 590., 1.5); n("06k", 0., 0., Vid(v.krok + 650.), fot(0.95, 935.), 0.95); n("07", 0., 1.4, Folj(0.), g1, 1.);
     // tisdag
     n("09", 0.5, 2.0, Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("10", 0., 0., Vid(v.mala + 60.), 545., 1.3); n("11", 0., 0., Vid(v.mala + HJARTA[0] + 140.), HJARTA[1] + 6., 3.2); n("11", 3.5, 0., Vid(v.mala + 220.), fot(0.85, 940.), 0.85); n("11s", 0., 0., Vid(v.mala + 60.), 560., 1.55); n("12", 0., 0., Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("12", 2.0, 1.8, Folj(0.), g1, 1.);
     // onsdag
@@ -618,7 +638,7 @@ pub fn marken(t: f64) -> Vec<Marke> {
 // ---- ljudet ----
 /// effekterna per rad: (rad, s in, fil, styrka)
 const EFFEKTER: &[(&str, f64, &str, f64)] = &[("00", 0.3, "glimt/glimt-1", 0.2), ("01", 4.6, "brum-glad/brum-glad-2", 0.3),
-    ("04", 2.6, "prassel-tyg/prassel-tyg-1", 0.2), ("06", 2.65, "landa-mjuk/landa-mjuk-2", 0.25), ("06s", 0.3, "brum-glad/brum-glad-4", 0.3), ("06h", 0.7, "kanin-gullig/kanin-gullig-2", 0.26), ("06h", 1.7, "ba-gullig/ba-gullig-1", 0.24), ("06h", 2.3, "brum-glad/brum-glad-2", 0.26),
+    ("04", 2.6, "prassel-tyg/prassel-tyg-1", 0.2), ("06", 2.65, "landa-mjuk/landa-mjuk-2", 0.25), ("06s", 0.3, "brum-glad/brum-glad-4", 0.3), ("06k", KOMPIS_IN[0][1] + KHOPP[0][0], "hopp-mjuk/hopp-mjuk-1", 0.12), ("06k", KOMPIS_IN[1][1] + KHOPP[0][0], "hopp-mjuk/hopp-mjuk-1", 0.1), ("06k", KOMPIS_IN[0][1] + KHOPP[0][0] + KHOPP[0][1], "landa-mjuk/landa-mjuk-4", 0.12), ("06k", KOMPIS_IN[1][1] + KHOPP[0][0] + KHOPP[0][1], "landa-mjuk/landa-mjuk-3", 0.1), ("06k", KOMPIS_IN[0][1] + KHOPP[1][0] + KHOPP[1][1], "landa-mjuk/landa-mjuk-4", 0.1), ("06k", KOMPIS_IN[1][1] + KHOPP[1][0] + KHOPP[1][1], "landa-mjuk/landa-mjuk-3", 0.08), ("06h", 0.7, "kanin-gullig/kanin-gullig-2", 0.26), ("06h", 1.7, "ba-gullig/ba-gullig-1", 0.24), ("06h", 2.3, "brum-glad/brum-glad-2", 0.26),
     ("09", 5.0, "pensel/pensel-2", 0.3), ("09", 6.95, "pensel/pensel-3", 0.3), ("10", 0.6, "pensel/pensel-1", 0.22), ("10", 1.6, "pensel/pensel-2", 0.2), ("11", 0.1, "pensel/pensel-3", 0.3), ("11", 1.2, "pensel/pensel-1", 0.3), ("11", 2.0, "pensel/pensel-2", 0.3), ("11s", 0.4, "brum-fniss/brum-fniss-2", 0.3), ("11s", TORKA + 0.45, "prassel-tyg/prassel-tyg-1", 0.12), ("12", 1.1, "landa-mjuk/landa-mjuk-3", 0.15),
     ("14", 0.9, "sand/sand-1", 0.25), ("14", 2.2, "sand/sand-3", 0.22), ("14", 6.1, "kanin-gullig/kanin-gullig-2", 0.28), ("15", 0.55, "grav/grav-1", 0.25), ("15", 2.75, "sand/sand-2", 0.25), ("15", 4.95, "grav/grav-1", 0.2),
     ("17", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("17", 1.9, "kanin-gullig/kanin-gullig-3b", 0.25), ("18", 0.5, "sand/sand-3", 0.2), ("18", 2.45, "grav/grav-1", 0.22), ("19", 2.0, "sand/sand-2", 0.25), ("19s", 0.4, "brum-gullig/brum-gullig-2b", 0.3), ("20", 2.2, "kanin-gullig/kanin-gullig-2", 0.26),
@@ -639,6 +659,9 @@ pub fn ljud() -> Vec<serde_json::Value> {
     let mut nr = 0;
     for b in &V.ben { let n = |t: f64| (fard(t - b.t0, b.x0, b.x1, b.t1 - b.t0, 0.5, 0.5) - b.x0) / STEG; let mut t = b.t0;
         while t < b.t1 { if n(t + 1. / 30.).floor() > n(t).floor() { nr += 1; l(t, &format!("steg/steg-{}", 1 + nr % 3), 0.2); } t += 1. / 30.; } }
+    // kompisarnas steg när de springer in: på varje helt steg
+    for i in 0..2 { let x = |t: f64| kompis(i, t).map(|q| ((q.x - V.krok - KOMPIS[i][0]) / SPRANG).ceil()); let mut t = T("06k") + KOMPIS_IN[i][0] + 0.02;
+        while t < T("06k") + KOMPIS_IN[i][1] { if x(t + 1. / 30.) < x(t) { nr += 1; l(t, &format!("steg/steg-{}", 1 + nr % 3), 0.1); } t += 1. / 30.; } }
     ut
 }
 
@@ -652,6 +675,16 @@ mod prov {
     /// måndagens kompisar står på måndagens vägg, med luft till skarven (väggens längd följer röstens tider)
     #[test]
     fn kompisarna_pa_mandagens_vagg() { assert!(V.krok + KOMPIS[1][0] + 260. < V.vagg[1], "lammet står {} px från skarven", V.vagg[1] - V.krok - KOMPIS[1][0]); }
+    /// de springer in utanför bilden, krockar aldrig, står på sina platser när hoppen är klara och rör sig utan ryck
+    #[test]
+    fn kompisarna_springer_in() {
+        let t0 = T("06k"); let k = kamera(t0 + 0.2); assert!(V.krok + KOMPIS[0][0] + INFRAN - 260. > k.x + 960. / k.z);
+        let mut t = t0; while t < T("07") { t += 1. / 30.;
+            let q = [kompis(0, t), kompis(1, t)]; let f = [kompis(0, t - 1. / 30.), kompis(1, t - 1. / 30.)];
+            if let [Some(a), Some(b)] = &q { assert!(b.x - a.x > 420., "{:.2}: {:.0} px emellan", t - t0, b.x - a.x); }
+            for (q, f) in q.iter().zip(&f) { if let (Some(q), Some(f)) = (q, f) { assert!((q.x - f.x).abs() < 26. && (q.p.lyft - f.p.lyft).abs() < 24. && (q.p.strack - f.p.strack).abs() < 0.05 && (q.p.armar[0] - f.p.armar[0]).abs() < 20., "ryck vid 06k+{:.2}", t - t0); assert!(q.p.lyft <= 0.01); } } }
+        for i in 0..2 { assert!((kompis(i, T("06h")).unwrap().x - V.krok - KOMPIS[i][0]).abs() < 0.01); }
+    }
     #[test]
     fn nasta_vagg_gomd() {
         for i in 1..7 {

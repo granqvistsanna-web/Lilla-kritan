@@ -1,6 +1,6 @@
 # splice.py UT start:fil … — byter ut rutorna från varje start (rutnummer) i boken.mp4 mot filens rutor. Skriver UT (x264 crf 12, som originalet: bt470bg, tv).
 import subprocess,sys
-O='/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken/boken.mp4'; TOT=10087
+import os; O=os.environ.get('O','/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken/boken.mp4'); TOT=int(os.environ.get('TOT',10087))   # O, TOT: annan film (klar.sh)
 nr=lambda f:int(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(','))
 ut=sys.argv[1]; par=sorted((int(a.split(':',1)[0]),a.split(':',1)[1]) for a in sys.argv[2:])
 ing=['-i',O]; f=[]; n=[]; pos=0; hal=[]

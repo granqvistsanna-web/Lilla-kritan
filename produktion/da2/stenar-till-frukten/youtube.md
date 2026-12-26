@@ -1,10 +1,10 @@
 # YouTube – Dinoland 1: Dinon vill ha frukt
 
-**Schemalagd på YouTube 8 jan 2027 kl. 12:00:** https://youtu.be/5jTH6IC5STE (uppladdad 2026-12-24).
+**Schemalagd på YouTube 8 jan 2027 kl. 12:00:** https://youtu.be/OVCs3nMFlUQ (uppladdad 2026-12-26 med nytt intro, Sanna: *"Replace it"*). Den förra, https://youtu.be/5jTH6IC5STE (uppladdad 2026-12-24), är satt till privat, inte raderad.
 
-**Beskrivningen är rättad här 2026-12-26 och YouTube har kvar den gamla:** dinorna heter nu *rosa dinon* och *lilla dinon* som i avsnitt 2–6 (förut *den rosa dinon*, *dinon* och *den lilla gula dinon* i första och andra stycket och i kapitlet 0:30). Klistra in den nya texten i YouTube Studio när Sanna sagt ja.
+**Beskrivningen nedan ligger på YouTube sedan 2026-12-26** (Sanna: *"Use the newer one"*): dinorna heter *rosa dinon* och *lilla dinon* som i avsnitt 2–6.
 
-**Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:49, med prenumerera-kortet) är den som ligger schemalagd på YouTube. **Ny fil sedan 2026-12-26:** `kritig/dinoland-stenar-till-frukten-j4-kort.mp4`, samma film med introt Flygturen J4 och Dinolands eget prenumerera-kort. Längden (3:49), ljudet fram till kortet och kapitlens tider är desamma. Sanna 26/12 om att byta den schemalagda filmen: *"Låt den vara"*, så YouTube är inte rört.
+**Film:** `kritig/dinoland-stenar-till-frukten-j5-kort.mp4` (3:49, introt Flygturen J5 utan ploppljud och Dinolands eget prenumerera-kort) är den som ligger schemalagd på YouTube sedan 2026-12-26. Kapitlens tider är desamma som i den förra filmen, `kritig/dinoland-stenar-till-frukten.mp4`.
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 

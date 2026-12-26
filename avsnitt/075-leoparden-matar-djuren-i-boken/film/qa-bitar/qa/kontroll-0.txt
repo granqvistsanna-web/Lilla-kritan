@@ -1,4 +1,3 @@
-plats 1: bash /private/tmp/claude-501/s/851576939999/scratchpad/kontroll.sh 0 97
 0:48.6–0:59.2  genom: hjulet / sidan
 0:59.6       genom: hjulet / sidan
 1:01.2       genom: hjulet / sidan
@@ -7,7 +6,16 @@ plats 1: bash /private/tmp/claude-501/s/851576939999/scratchpad/kontroll.sh 0 97
 1:03.4       genom: kullar-fram / utan-namn 2.79×0.41
 1:05.0       genom: hjulet / sidan
 1:05.0       genom: hjulet / map
-1:06.4–1:37.0  genom: hjulet / sidan
-1:06.4–1:37.0  genom: hjulet / map
+1:06.4–1:43.2  genom: hjulet / sidan
+1:06.4–1:43.2  genom: hjulet / map
 1:34.0–1:34.4  stilla sedan 1:32.0: leoparden
-kontroll 3d: 11 fel (0:00.0–1:37.0, var 0.2 s)
+1:43.6       genom: hjulet / sidan
+1:45.6       genom: hjulet / sidan
+1:47.4       genom: kullar-bak / kullar-fram
+1:47.4       genom: kullar-bak / utan-namn 2.53×0.31
+1:47.4       genom: kullar-fram / utan-namn 2.79×0.41
+1:49.0       genom: hjulet / sidan
+1:49.0       genom: hjulet / map
+1:50.2–2:10.0  genom: hjulet / sidan
+1:50.4–2:10.0  genom: hjulet / map
+kontroll 3d: 20 fel (0:00.0–2:10.0, var 0.2 s)

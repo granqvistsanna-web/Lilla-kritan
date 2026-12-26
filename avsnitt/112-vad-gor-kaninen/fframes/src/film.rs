@@ -132,7 +132,7 @@ pub fn kam(t: f64) -> [f64; 3] {
     let vid = |st: usize, x: f64, y: f64, z: f64| [OX[st] + x, y, z];
     let glid = |a: [f64; 3], b: [f64; 3], k: f64| std::array::from_fn(|i| mix(a[i], b[i], k));
     let (fat, pall, hopp, nara, duk) = (vid(0, HX, 560., 1.3), vid(1, -60., 560., 1.3), vid(2, -60., 402., 0.98), vid(2, 100., 470., 1.6), vid(2, -130., 545., 1.2));
-    let (kudde, gris, sang) = (vid(4, -170., 520., 1.05), vid(4, 262., 520., 1.35), vid(5, 0., 455., 1.));
+    let (kudde, gris, sang) = (vid(4, -170., 520., 1.05), vid(4, 262., 520., 1.35), vid(5, 0., 440., 1.1));
     let rd = rad_vid(t); let q = t - rd.t;
     // kameran följer med i samma fart som kaninen går: från a till b under radens sista del
     let ga = |a, b, fran: f64| { let (d, m) = (rd.d - fran, (0.4 * (rd.d - fran)).min(0.9)); glid(a, b, fard(q - fran, 0., 1., d, m, m)) };
@@ -146,7 +146,7 @@ pub fn kam(t: f64) -> [f64; 3] {
         "25" => fat, "26" | "27" => vid(0, 0., 510., 1.8), "28" => fat, "29" => vid(0, 5., 530., 1.7), "30" => vid(0, 0., 545., 2.3), "30s" => vid(0, 10., 530., 1.6),
         "31" => vid(3, 30., 545., 1.2), "32" => vid(3, -90., 545., 1.5), "33" => vid(3, -150., 560., 2.1), "34" => vid(3, -110., 545., 1.35), "34s" => ga(vid(3, 30., 545., 1.2), kudde, 1.6),
         "35" => kudde, "36" => gris, "37" => vid(4, 235., 470., 1.8), "38" => kudde, "39" => gris, "40" => vid(4, 235., 540., 2.1), "41" => kudde, "42" => vid(4, 5., 520., 1.35), "43" => kudde,
-        "44" => sang, "45" => vid(5, 40., 440., 1.6), "46" => vid(5, 30., 380., 2.2), "47" => sang,
+        "44" => sang, "45" => vid(5, 40., 380., 1.6), "46" => vid(5, 30., 320., 2.2), "47" => sang,
         "48" => glid(sang, [sang[0], sang[1] - ARK, 1.], fard(q, 0., 1., 1.9, 0.9, 0.9)), "58" => glid([sang[0], sang[1] - ARK, 1.], sang, fard(q, 0., 1., 2.1, 0.9, 0.9)),
         _ => [sang[0], sang[1] - ARK, 1.] }
 }

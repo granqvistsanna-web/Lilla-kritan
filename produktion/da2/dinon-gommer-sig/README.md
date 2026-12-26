@@ -45,7 +45,7 @@ node strip.mjs --js 'window.LJUD' > /tmp/l.json && node ljudkoll.mjs /tmp/l.json
 - **Förvåningen är en liten rund mun** (`UT.forv`), inte den stora munnen med tänder, som såg skrämd ut.
 - **Slutet är en ny bild** där båda tittar mot barnet framför jättebusken. Kritringen skulle annars ha slutit sig om bara en buske.
 - **De svagt inspelade replikerna lyfts i mixen** (`LYFT_R`). Tagningarna är orörda.
-- **Lövet på huvudet och lövet på nosen** är små skämt som inte står i manuset. Inga repliker är ändrade.
+- **Inga löv på dinorna:** först togs löven på huvudena bort, sedan även lövet på nosen (Sanna 26/12: *"Ja, ta bort det"*). Inga repliker är ändrade.
 
 ## ElevenLabs, 24/12
 
@@ -120,7 +120,7 @@ Med `&dal` i adressen står avsnittet i **Skogsbrynet** i den långa dalen (`../
 - **Ljusare skuggor och tunnare linje** (natten till 25/12, inte sett av Sanna än): i närbilderna 23.1 och 24.4 var busken mörkare än i helbilderna. `lyft` i `frilagg-dal.py` blandar in 60 % av den gamla bilden där den nya är mörkare, och `tona` tar bort den svarta linjen på palmens stam och ljusgrå prickar i kanterna. Bilderna före det ligger i `bilder/original/forra/`.
 - **Skogen flyttas i sidled mellan klippen** (`SKOG_DZ`), så att ingen stam står rakt bakom ett huvud. Den står still inom varje bild. Grundläget är −0,9 m. Undantagen: 1.1 −1,8, 4.1 −1,5, 5.1 −0,4, 5.2 −0,6, 5.3 +0,1, 6.1 −0,2, 8.1 −0,4, 9.1 −2,6, 9.2 −2,4, 10.1 +0,25, 11.1 −1, 13.2 −1,3, 14.1 −1,3, 24.1 −0,7 och 28.1 −2 (de fem 6.1, 9.1, 9.2, 10.1 och 28.1 ändrade i omgång 5).
 - **Horisontens palmer** ligger 7 m längre åt vänster (`bandZ` 41), så att de går fria från rosa dinons huvud bakom buskarna. I 15.1 (1:30) och 33.1 (3:25) flyttas de 6 m till (`BAND_DZ`), annars stack en palm upp ur huvudet som en tofs (inte sett av Sanna än).
-- **Lövet på nosen** (14.1, 1:24) täcker nu ögat och näsborren bakom det. De ritades ovanpå lövet, och gör det fortfarande utan `&dal` (inte sett av Sanna än).
+- **Lövet på nosen** (14.1, 1:24; borttaget 26/12) täcker nu ögat och näsborren bakom det. De ritades ovanpå lövet, och gör det fortfarande utan `&dal` (inte sett av Sanna än).
 - **Gömt:** fruktpalmen, dalens seglande löv (de såg ut som buskarnas), en rosa blomma vid rosa dinons fötter, och tuvor och blommor vid höga gräset och framför jättebusken.
 - **Titeln** har två moln i stället för fyra. De två nedre hamnade framför trädkronorna.
 - **Buskarnas tuvor** växer nu upp när busken landar. Utan `&dal` står de som en rad i gräset redan innan busken är ritad (syns i 22.1, 2:12).
@@ -261,6 +261,29 @@ Tiderna i vänster kolumn är i `omg6`, i höger i `dinon-gommer-sig-omg7.mp4` (
 
 ## Att ta med i renderingen efter inspelningen (28/12)
 
-- **1:21–1:27, nedre högra hörnet:** foten av den stora palmen sticker in några bildpunkter i bild. Flytta kameran en aning åt vänster eller göm palmen i den scenen (sett av QA 26/12, inte rättat).
+- **1:21–1:27, palmfoten i nedre högra hörnet:** rättad i koden 26/12, scenen har nya utsnitt (punkt 4 nedan).
+- **Hela filmen måste renderas om**, inte bara de ändrade bitarna: längden är ny (263,8 s före kortet, förut 264,4). Kommandot står i [LAGE.md](../LAGE.md).
 - **Introt:** `hel.py --intro` eller `../intro/pa-forhandsvisning.sh`, annars får filmen det gamla introt.
-- **Kapitlen** i `youtube.md` mäts om.
+- **Kapitlen** i `youtube.md` mäts om efter inspelningen, då flyttas tiderna igen.
+
+## Sannas sex punkter 26/12 (rättat i koden, inte renderat)
+
+Tiderna till vänster är i `dinon-gommer-sig-omg7-j4.mp4`. Alla är sedda i täta stillbilder ur scenen, ingen film är renderad.
+
+| Tid | Sanna | Ändrat | Före och efter |
+|---|---|---|---|
+| 0:09, 0:13 | "improve intro", "maybe intro should start with this scene lilla counting" | Skuttandet in till palmen är borta. Efter titeln öppnar filmen på lilla dinon vid stammen: hon lägger nosen mot den, blundar och nickar som om hon räknar. Sedan helbild där rosa dinon studsar av iver bakom henne, och en närbild där rosa dinon ser sig om åt båda håll. Därefter räkningen som förut | [bild](st/sanna-26-dec-1-2-oppningen.jpg) |
+| 1:17 | "remove leafs on head" | Grästussen på rosa dinons huvud är borta | [bild](st/sanna-26-dec-3-lov-graset.jpg) |
+| 1:24 | "change up this scene and scenes transition" | Hon står inte längre framför gräset efter ett hopp i klippet. Hon duckar ner i gräset i slutet av förra bilden, och klippet ligger i duckningen. Närbild: ryggen syns, svansen far upp, hon tittar upp och suckar. Helbild: kritan kommer, och lilla dinon springer i väg åt höger i bild. I nästa bild är hon framme vid palmen och rosa dinon springer in | [bild](st/sanna-26-dec-4-graset.jpg) |
+| 3:33 | "more close crops on face" | Två närbilder i räkningen: lilla dinon innan hon springer, och rosa dinon när hon räknar klart och tittar upp | [bild](st/sanna-26-dec-5-narbilder.jpg) |
+| 4:17 | "remove leaf on head" | Lövet på lilla dinon är borta i alla fyra scenerna (3:50 till slutet), och lövet på rosa dinon vid 3:18 också | [bild](st/sanna-26-dec-6-lov-slutet.jpg) |
+
+**Klippen som är ändrade**, läge och vridning 0,02 s före och efter: 0:09,9 0 cm, 0:14,0 0 cm, 1:18,9 1 cm, 1:24,9 0 cm, 3:28,6 0 cm, 3:30,4 0 cm, 3:32,2 0 cm, alla 0 grader. Klipp till en ny plats utanför de sex punkterna är som förut.
+
+**Kontroller:** ljudkollen 33 repliker, 61 läten, inga krockar. Glidkollen flaggar 12 rader för rosa och 11 för lilla dinon (förut 10 och 11). De nya raderna är kontrollerade i siffror (1:29, 3:20, 4:14 och 0:21): språng, landningar och ett klipp, inget glid. Ansiktskollen flaggar 0:00,7–0:06,3, där introt mest ligger över.
+
+**Frågor till Sanna:**
+
+1. Replikerna i öppningen kommer nu i ordningen *"Lilla dinon blundar."*, *"Rosa dinon och lilla dinon leker kurragömma!"*, *"Rosa dinon vill gömma sig. Men var?"*. Texten och id:na är oförändrade. Är ordningen bra?
+
+**Lövet på nosen vid 1:51 är borttaget** (Sanna 26/12: *"Ja, ta bort det"*). Inget annat byggde på det: ingen nysning, inget eget ljud, och repliken *"Åh. Rosa dinon blir hittad varje gång."* handlar om att bli hittad. Hon ler, blinkar, och leendet försvinner när huvudet sjunker, i samma tider som förut. Utan lövet syntes en smal strimma av det bortre ögat, så huvudet börjar nu 10 grader mer från sidan (`vand` 24, sedan 34). Koden för löv på dinorna (`PALOV`, `paNosen`, `pa`) är borttagen. Resten av filmen är sedd i stillbilder: inget löv ligger på någon av dinorna. Löv som skakar loss ur buskarna är kvar, och vid 4:10 faller några förbi lilla dinon. Före och efter: `st/sanna-26-dec-8-lov-nosen.jpg`.

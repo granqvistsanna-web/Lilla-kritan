@@ -156,7 +156,7 @@ En ny granskare (Opus, utan min genomgång) hittade 25 saker i filmen från 00:2
 | 13 | flera | Vassens kant och horisonten bakom rosa dinons huvud i närbild | Inte rättat | Vassen flyttades redan i natt. Flyttas den mer försvinner den ur helbilderna. Granskaren var osäker |
 | 14 | 2:24 | "åkte högst upp" sägs i närbild | Inte rättat | Hoppet upp syns i klippet före. Kräver ny tid eller kamera |
 | 15 | 0:45, 2:24 | Rosa dinons bortre öga är halvt genomskinligt | **Rättat** | Som nr 4 |
-| 16 | 0:34 | Frukten ligger redan på plankan efter klippet | Inte rättat | Handling |
+| 16 | 0:34 | Frukten ligger redan på plankan efter klippet | **Rättat 26/12**, se sist | Handling |
 | 17 | 2:00 | Gungan börjar av sig själv | **Delvis** | Rosa dinon hukar tydligare precis innan, så att det syns att hon trycker till. Starten är densamma |
 | 18 | 0:26 | Plankan tippar 0,7 s efter landningen | Inte rättat | Tid. Den stilla stunden är skämtet |
 | 19 | 1:33, 2:23 | Repliken kommer ca 1 s efter rörelsen | Inte rättat | Tid och repliker är låsta |
@@ -315,3 +315,20 @@ Inga tider är flyttade: samma repliker, samma effekter, samma längd.
 5. **Gungturen är belöningen men är 19 s mot trollsländans 52 s.** Musiken lyfter inte heller där. Förslag: några sekunder till gunga och en ljusare musikslinga (ingen ny musik, något ur Dinolands tema).
 6. **"Rosa dinon lyfter en liten bit"** → "åker upp en liten bit", bara om repliken ändå spelas in om.
 7. **Flytta gungbrädan 2–3 m från klippan**, om den blekare klippan inte räcker. Det rör den delade dalen och går genom sessionen för enhetlig design.
+
+## Sannas punkt 26/12 (rättat i koden, inte renderat)
+
+**0:34, "more seamless transition between scenes".** Förut klippte filmen från rosa dinon på stocken till rosa dinon i gräset, vänd åt andra hållet, med en frukt som redan låg på plats. Nu händer allt i bild:
+
+1. Efter "båda sidorna" kommer helbilden. Hon hoppar längs stocken och ner i gräset vid högra änden, och vänder sig i luften. Klippet till den närmare bilden ligger 60 % in i hoppet, med samma bana före och efter. Stocken svänger tillbaka mjukt när hon lämnat den.
+2. Den ena druvklasen ligger i gräset vid högra änden från filmens början. Hon böjer sig, tar den i munnen, tar ett litet skutt fram och lägger den på stocken medan Malin säger *"Kanske kan en frukt sitta på andra sidan?"*
+
+[Före och efter](st/sanna-26-dec-7-mjukt-klipp.jpg). Koden: `AV4`, `ner4`, `ZN`, `paAnden`, `iMun` och `FX.tag` i `film.js`.
+
+**Mätt i klippet vid 0:36:** läge 14 cm och vridning 11 grader mellan 0,02 s före och efter. Det är hoppets egen fart, inte ett hopp i klippet. Vändningen är lugnad: högst 290 grader/s mot förut 420, för hon vrider sig lite redan på stocken, är längre i luften (0,72 s) och rätar upp sig i skuttet fram. Sedd i 15 bilder per sekund. Frukten går inte genom stocken eller marken, och huvudet går fritt från stockänden.
+
+**Klippet efter, nu 0:41** (förut 0:38, då hon bytte sida i klippet): hon skuttar in bakom stocken och vidare åt vänster, och klippet ligger 60 % in i skuttet. I nästa bild kommer hon in från höger bakom stocken i samma riktning, tar ett skutt ut förbi änden och vänder sig mot stocken i ett sista skutt (högst 290 grader/s). Biten mitt på stocken hoppas över i klippet, så läget skiljer 4,3 m men riktning och rörelse går vidare. Blomman ritas framför henne medan hon är bakom den (`blomFram`). Koden: `XB`, `u1`, `u2`, `i3`.
+
+**Kontroller:** glidkollen flaggar 13 rader för rosa och 3 för lilla dinon (förut 10 och 8). En rad ligger i de ändrade scenerna: 0:38,8 (36 mm), när hon tar sats för skuttet. Resten är små rader (högst 78 mm) i gungscenerna, som inte är ändrade, bara flyttade i tid. Stillakollen har samma enda rad som förut. Ljudkollen: inga krockar i de ändrade scenerna; de nio som finns ligger i scener som inte är ändrade.
+
+**Längden är ny** (204,1 s före kortet, 4,7 s längre), så hela filmen måste renderas om. Kommandot står i [LAGE.md](../LAGE.md). Kapitlen i `youtube.md` gäller den gamla filmen. När den nya är renderad: 0:36 En flygande frukt!, och alla kapitel efter det flyttas 5 s. De tre första är som förut.

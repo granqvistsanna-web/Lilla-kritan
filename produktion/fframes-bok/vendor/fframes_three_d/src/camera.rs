@@ -49,6 +49,8 @@ pub struct Focus {
     /// Lilla Kritan: the largest blur radius in pixels at 1080 lines. `None`: `1.6 * blur`,
     /// at most 40.
     pub max_blur: Option<f32>,
+    /// Lilla Kritan: `blur` is pixels per meter from the focus, the same in front and behind.
+    pub linear: bool,
 }
 
 impl Default for Camera {
@@ -111,7 +113,7 @@ impl Camera {
     /// `blur` is the blur radius of the far background in pixels at 1080p. 6 is subtle, 16
     /// looks like a macro lens.
     pub fn focus(mut self, distance: f32, blur: f32) -> Self {
-        self.focus = Some(Focus { distance, blur, max_blur: None });
+        self.focus = Some(Focus { distance, blur, max_blur: None, linear: false });
         self
     }
 
@@ -121,7 +123,15 @@ impl Camera {
     /// lens formula of fframes gives the same blur; farther away it differs by `focus / depth`.
     pub fn bokeh(mut self, distance: f32, aperture: f32, max_blur: f32) -> Self {
         const PX: f32 = 0.4 * 1920.0;
-        self.focus = Some(Focus { distance, blur: PX * aperture * distance, max_blur: Some(PX * max_blur) });
+        self.focus = Some(Focus { distance, blur: PX * aperture * distance, max_blur: Some(PX * max_blur), linear: false });
+        self
+    }
+
+    /// Lilla Kritan: exactly the blur of BokehPass, `aperture * |depth - distance|`. With
+    /// [`Camera::bokeh`] things in front of the focus blur 2 to 3 times too much (077 3:50).
+    pub fn bokeh_linear(mut self, distance: f32, aperture: f32, max_blur: f32) -> Self {
+        const PX: f32 = 0.4 * 1920.0;
+        self.focus = Some(Focus { distance, blur: PX * aperture, max_blur: Some(PX * max_blur), linear: true });
         self
     }
 

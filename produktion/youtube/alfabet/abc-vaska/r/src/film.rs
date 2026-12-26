@@ -213,9 +213,11 @@ fn dans((f, mut p): Fp, b: f64, k: f64) -> Fp {
 fn spelar(s: f64) -> f64 { 1. - STILLA.iter().map(|w| stund(s, w[0], w[1], 0.06)).sum::<f64>() }
 
 // ---- ryggsäcken på ryggen ----
-fn pa_ryggen<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, gung: f64) -> (Svgr<'a>, Svgr<'a>) {
-    let tr = figuren(fp); let ut = -92. * fp.1.bas.rikt;
-    let bak = i_riggen(x, svgr!(<g transform={tr.clone()}>{bild(ctx, "ryggsack.png", [543., 640.], 512. + ut + 1.2 * gung, 570., 590., gung, [1., 1.], 1.)}</g>));
+/// sida: åt vilket håll den sticker ut bakom kroppen (−1 vänster, 1 höger). Liten och högt upp på ryggen, över benen
+/// (Sanna 2026-12-26: "carry it another way"; förr var den större än kroppen och hängde ner till golvet)
+fn pa_ryggen<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, sida: f64, gung: f64) -> (Svgr<'a>, Svgr<'a>) {
+    let tr = figuren(fp); let ut = 178. * sida;
+    let bak = i_riggen(x, svgr!(<g transform={tr.clone()}>{bild(ctx, "ryggsack.png", [543., 640.], 512. + ut + 1.2 * gung, 588., 430., 9. * sida + gung, [1., 1.], 1.)}</g>));
     let rem = |sida: f64| { let q = |x: f64| 512. + sida * x; format!("M{:.1} 570 C{:.1} 616 {:.1} 690 {:.1} 728", q(152.), q(184.), q(206.), q(290.)) };
     let fram = i_riggen(x, svgr!(<g transform={tr}><clipPath id="kroppen"><ellipse cx="511" cy="540" rx="256" ry="322" /></clipPath><g clip-path="url(#kroppen)">{[-1., 1.].map(|i| svgr!(<g><path d={rem(i)} fill="none" stroke="#2F6B3C" stroke-width="42" /><path d={rem(i)} fill="none" stroke="#4F9A57" stroke-width="30" /></g>)).to_vec()}</g></g>));
     (bak, fram)
@@ -325,7 +327,7 @@ impl R_ {
             "5c" => { let (x, fp) = if s < 1.8 { springer(s, UTE_H, HEMMA, 1.8, 0.45, None, t) } else { (HEMMA, star_fp(0., [0., 0.], t)) };
                 (x, bas(min(fp, "skeptisk", e(s, 1.6, 1.75)), |f, p| R.skaka_huvud(f, p, s - 2.6, 1.7, 2.)), None) }
             // tittar bakom väskan, åt höger, under en klöv. Backar rakt in i väskan
-            "5x" => { let g1 = e(s, 0.1, 0.8); let tillb = e(s, 2.0, 2.6); let back = kl(0., 1., (s - 6.3) / (DUNS - 6.3)); let x = HEMMA - 110. * g1 * (1. - tillb) - 128. * back * back + 40. * e(s, DUNS, DUNS + 0.35);
+            "5x" => { let g1 = e(s, 0.1, 0.8); let tillb = e(s, 2.0, 2.6); let back = kl(0., 1., (s - 6.3) / (DUNS - 6.3)); let x = HEMMA - 110. * g1 * (1. - tillb) + 80. * tillb - 130. * back * back + 40. * e(s, DUNS, DUNS + 0.35);
                 let blick = lin(s, &[(0., 0.), (0.3, -1.), (1.9, -1.), (2.3, 1.), (3.3, 1.), (3.6, 0.), (8.6, 0.)]); let klov = stund(s, 3.6, 4.8, 0.25); let d = puls(s, DUNS, DUNS + 0.45);
                 let fp = min(min(min(star_fp(0.95 * blick + 0.6 * stund(s, 6.0, DUNS + 0.1, 0.2), [0., 0.], t), "skeptisk", stund(s, -1., 6.2, 0.12)), "overraskad", stund(s, DUNS, DUNS + 0.65, 0.06)), "jatteglad", e(s, DUNS + 0.65, DUNS + 0.8));
                 let (f, mut p) = ser(fp, [mix(14. * blick, 9., klov), mix(5., 14., klov)], stund(s, 0.1, 4.9, 0.12)); p.bas.luta += -9. * stund(s, 0.3, 2.0, 0.3) + 7. * stund(s, 2.2, 3.4, 0.3) - 4. * klov + 5. * d;
@@ -443,7 +445,8 @@ impl Bokstav for R_ {
         } }
         if id == "5c" || id == "5x" { if let Some((x, fp, _)) = m.algen(t) {
             let gung = if id == "5c" { 5. * sv(s, 2.4) * (1. - e(s, 1.7, 2.4)) } else { 7. * (puls(s, 0.7, 1.3) - puls(s, 1.0, 1.7) + puls(s, 2.5, 3.1) - puls(s, 2.8, 3.5)) + 5. * sv(s - 4.8, 1.3) * stund(s, 4.8, 6.3, 0.2) + 9. * puls(s, DUNS, DUNS + 0.4) };
-            let (bak, fram) = pa_ryggen(ctx, x, &fp, gung); l.mellan.push(bak); l.fram.push(fram); } }
+            let sida = if id == "5c" { 1. } else { 1. - 2. * e(s, 1.95, 2.45) };      // på höger sida tills älgen vänder sig åt höger
+            let (bak, fram) = pa_ryggen(ctx, x, &fp, sida, gung); l.mellan.push(bak); l.fram.push(fram); } }
         l
     }
 

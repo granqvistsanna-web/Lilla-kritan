@@ -1,7 +1,7 @@
 # Läge: 077 i Rust (fframes), 2026-12-26
 
 Sanna bad om 077 som prov av snabbare rendering ("Port 077 as a test"). Hela tillvägagångssättet står i `README.md`.
-**Filmen är aldrig renderad i sin helhet.** Bara stillbilder är sedda. Ingen rendertid är mätt. Renderpaus: vänta på Sannas klartecken.
+Sanna släppte bondgården 26/12 kl. 13.15 ("Ja, bondgården först"). Hela filmen är renderad, se "Första hela renderingen".
 
 ## Klart
 
@@ -46,6 +46,16 @@ Filmen är bara bokscenen. Prenumerera-kortet och bokmusiken läggs på av avsni
 - Klartecken att rendera?
 - Ska Rust-versionen bli den riktiga filmen? 077 går ut 30 december kl. 12:00, och en ny fil kräver en ny uppladdning.
 - Går provet bra: ska 075, 076, 080 och 090 spelas upp på samma sätt? Bara 077 är provad.
+
+## Första hela renderingen 26/12 kl. 13.29
+
+Render 304 s, export 462 s, inga shaderfel. Underkänd: leoparden var suddig 3:46–3:53, hon är skarp i three.js. `Camera::bokeh` gör allt framför fokus för suddigt.
+077 använder nu `Camera::bokeh_linear` (samma formel som BokehPass) med `SUDD` 1,35, bäst av 1–1,6 mot 12 bilder i `prov6/`. Filmen renderas om med `film.sh --utan-export`
+(lägena i `data/` är oförändrade). Hopfogning med kort och ljud: `produktion/qa/bondgarden/bitar/klar.sh 077`.
+
+## Klar 13:56
+
+Omrenderad på 287 s, hopfogad till `film/avsnitt-077-qa.mp4` (7 978 rutor, 265,9 s), alla kontroller rena. Kortet `077-ny` väntar på Sanna. Ingen har lyssnat på filmen.
 
 ## Hittat som rör andra filmer (inte undersökt där)
 

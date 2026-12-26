@@ -26,16 +26,16 @@ En liten berättelse för små barn om tungt och lätt, att hjälpas åt och att
 0:00 En stock och en sten blir en gungbräda
 0:13 Duns! Rosa dinon är tung
 0:24 Kan rosa dinon sitta på båda sidorna?
-0:34 En flygande frukt!
-0:49 Hej, lilla dinon!
-1:12 Stor och tung, liten och lätt
-1:24 Kritan ritar en sten
-1:37 Två stenar
-1:48 Tre stenar
-1:59 Nu gungar vi!
-2:16 Trollsländan vill också gunga
-2:42 Var ska trollsländan sitta?
-3:09 Hej då, dinorna!
+0:36 En flygande frukt!
+0:51 Hej, lilla dinon!
+1:14 Stor och tung, liten och lätt
+1:26 Kritan ritar en sten
+1:39 Två stenar
+1:50 Tre stenar
+2:01 Nu gungar vi!
+2:18 Trollsländan vill också gunga
+2:44 Var ska trollsländan sitta?
+3:11 Hej då, dinorna!
 
 Dinoland är en serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 

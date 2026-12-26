@@ -1,6 +1,8 @@
 # Dinoland: läget 26/12 (för nästa session)
 
-Inget renderas. Sanna har pausat renderingen (`/tmp/lk-render-paus`): starta inget förrän Sanna säger till. Koden är committad (`68b73c15c`, `b2b8fc43c`, `9027bf45d`, `ec9bca891`), inte pushad av den här sessionen.
+**Uppdaterat 26/12 kl. 13.20: köjobbet är klart.** Dinoland 1 (sv, en), 2, 5 och 6 har J5, är kontrollerade och ligger under Att granska; 6:ans sju punkter är avbockade och filen heter `god-natt-dinon-dalen.mp4` (den förra: `…-fore-sju-punkter.mp4`). Dinoland 4 är omrenderad med punkten vid 0:34 (`dinorna-gungar/dinorna-gungar-sju-punkter.mp4`), kapitlen i dess `youtube.md` är flyttade 2 s. **Men den filmen (201,5 s) är från före rättningen av klippet vid 0:40.** Koden i `dinorna-gungar/film.js` ger 204,1 s, så 4:an måste renderas om en gång till, och kapitlen efter 0:36 flyttas då ca 2,6 s till. **Kvar: Dinoland 3** (hela filmen, efter Malins inspelning 28/12) och 7 (inspelning 28/12). `-j5.mp4` av 3 och 4 är inaktuella och inte upplagda. Resten av filen är läget före renderingen.
+
+Renderpausen gäller sedan 13.15 allt utom bondgården (`/tmp/lk-render-paus`): starta inget annat förrän Sanna säger till.
 
 ## Sannas önskemål
 
@@ -33,8 +35,8 @@ Kör från repots rot, i bakgrunden. Färdiga filer hoppas över, så det går a
 |---|---|---|
 | Dinoland 6, hela | `god-natt-dinon/dalen-ny.mp4` | `dinoland-6-dal` |
 | 2 | `dinon-sitter-fast/dinon-sitter-fast-snabb-j5.mp4` | `dinoland-2` |
-| 3 | `dinon-gommer-sig/dinon-gommer-sig-omg7-j5.mp4` | `dinoland-3-dal` |
-| 4 | `dinorna-gungar/dinorna-gungar-dalen-j5.mp4` | `dinoland-4-dal` |
+| 3 | Gäller inte längre, se *Dinoland 3 och 4* nedan. `dinon-gommer-sig/dinon-gommer-sig-omg7-j5.mp4` är den gamla filmen med J5 | `dinoland-3-dal` |
+| 4 | Gäller inte längre, se *Dinoland 3 och 4* nedan. `dinorna-gungar/dinorna-gungar-dalen-j5.mp4` är den gamla filmen med J5 | `dinoland-4-dal` |
 | 5 | `dinon-vill-bada/dinon-vill-bada-dalen-j5.mp4` | `dinoland-5-dal` |
 | 1 svenska | `stenar-till-frukten/kritig/dinoland-stenar-till-frukten-j5-kort.mp4` | `dinoland-1` |
 | 1 engelska | `stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en-j5.mp4` | `dinoland-1-en` |
@@ -43,14 +45,33 @@ Kör från repots rot, i bakgrunden. Färdiga filer hoppas över, så det går a
 
 Dinoland 7 är ett grovklipp utan intro och ska inte röras; det får J5 av sig självt när introt läggs på.
 
+## Dinoland 3 och 4: hela filmerna måste renderas om
+
+Sannas sju punkter 26/12 är rättade i koden och kollade i stillbilder, inte renderade. `alla-intron.sh` lägger bara J5 på de gamla filmerna av 3 och 4, så dess `-j5.mp4` har inte rättningarna. Båda `-j5`-filerna fanns redan 26/12 kl. 13. Längderna är nya (3: 263,8 s, 4: 204,1 s före kortet, även klippet vid 0:40 rättat), så `--i` med en ändrad bit går inte: allt från 0:00 till slutet renderas. Kör från repots rot, i bakgrunden, när Sanna har släppt pausen. `hel.py` ställer sig själv i kön och skriver aldrig över en film.
+
+Dinoland 4 (alla repliker är inspelade, kan renderas direkt):
+
+```bash
+LK_KODA=1 python3 produktion/da2/hel.py dinorna-gungar --ut produktion/da2/dinorna-gungar/dinorna-gungar-sju-punkter.mp4 --snabb --intro
+```
+
+Dinoland 3 (helst efter inspelningen 28/12, då nya längder ändå flyttar tidslinjen):
+
+```bash
+LK_KODA=1 python3 produktion/da2/hel.py dinon-gommer-sig --ut produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg8.mp4 --snabb --intro --fraga dal
+```
+
+Slutfilm i 1920 × 1080: samma kommandon utan `--snabb` och med ett nytt filnamn. Mät om kapitlen i båda `youtube.md` på de nya filmerna. Vad som ändrats per punkt, med före och efter, står sist i avsnittens README.
+
 ## Kontroll efteråt
 
-1. **Alla sju filmer:** stillbilder 0–8 s (titeln och rätt "Avsnitt N", "Episode 1" i engelska, ingen spökbild av den gamla titeln), inga plopp 0–1,5 s, ingen hörbar skarv vid 2 s, samma längd som förut i 1–5.
+1. **Alla sju filmer:** stillbilder 0–8 s (titeln och rätt "Avsnitt N", "Episode 1" i engelska, ingen spökbild av den gamla titeln), inga plopp 0–1,5 s, ingen hörbar skarv vid 2 s, samma längd som förut i 1, 2 och 5.
 2. **Dinoland 6:** `bash verktyg/qa-film.sh`, täta bilder (6/s) vid 0:22–0:43, 0:54–1:02, 2:10–2:15, 2:50–2:56. `rorelsekoll.mjs` och `ljudkoll.mjs` är redan körda på koden: inga nya fel, två överlapp (c01, c09) som fanns förut.
 3. **Dinoland 6, filnamn:** flytta gamla `god-natt-dinon-dalen.mp4` och `-bild.mp4` till `…-fore-sju-punkter….mp4`, sedan `dalen-ny*.mp4` till de vanliga namnen.
 4. **Upp på feedbacksidan:** `python3 verktyg/feedback.py video <nyckel> <fil> --not "…"`, och för 6:an `python3 verktyg/feedback.py fixad <de sju id:na>`. Alla sju är fortfarande öppna där.
 
 ## Frågor till Sanna
 
+- Dinoland 3: öppningens repliker sägs nu i ordningen "Lilla dinon blundar.", "Rosa dinon och lilla dinon leker kurragömma!", "Rosa dinon vill gömma sig. Men var?". Bra så?
 - När får renderingen starta?
-- Dinoland 1 på svenska är schemalagd på YouTube till 8/1 2027 med det gamla introt. Ska den laddas upp på nytt med J5? Gör inget på YouTube utan svar.
+- ~~Dinoland 1 på YouTube med J5?~~ **Bytt 26/12** (*"Replace it"*): https://youtu.be/OVCs3nMFlUQ är schemalagd 8/1 kl. 12:00, den gamla är privat. Den nyare beskrivningen (rosa dinon, lilla dinon) är inlagd.

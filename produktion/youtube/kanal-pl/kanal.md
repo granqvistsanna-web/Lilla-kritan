@@ -12,6 +12,8 @@ Systerkanal till lilla kritan, Tiny Crayon TV och Kleine Kreide, samma värld oc
 - Inte gjort än: standardinställningar för uppladdning. Ingen polsktalande har läst texterna.
 - `@MalaKredka` var upptaget. En liten ritkanal heter också Mała Kredka (`@malakredka-de1ot`, 3 prenumeranter, inget nytt på 3 år).
 
+**26 dec 2026:** webbsajten inlagd på YouTube (Sanna: *"update all channels description with website links"*). Raden `lillakritan.se/pl` sist i beskrivningen, och länken *Strona internetowa* → `https://lillakritan.se/pl/` under *Länkar*. Resten av texten är oförändrad.
+
 ## Beskrivning
 
 ```

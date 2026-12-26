@@ -1,0 +1,119 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "ora-bort",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/katt-svans.png",
+   "vridpunkt": [
+    808.4,
+    521.1
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/katt-ben-fram-bort.png",
+   "vridpunkt": [
+    362.5,
+    655.0
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/katt-ben-bak-bort.png",
+   "vridpunkt": [
+    631.6,
+    644.6
+   ]
+  },
+  "kropp": {
+   "fil": "cut/katt-kropp.png",
+   "vridpunkt": [
+    541.9,
+    597.8
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/katt-ben-bak.png",
+   "vridpunkt": [
+    726.5,
+    670.6
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/katt-ben-fram.png",
+   "vridpunkt": [
+    443.1,
+    683.6
+   ]
+  },
+  "ora-bort": {
+   "fil": "cut/katt-ora-bort.png",
+   "vridpunkt": [
+    200.0,
+    339.1
+   ]
+  },
+  "huvud": {
+   "fil": "cut/katt-huvud.png",
+   "vridpunkt": [
+    328.7,
+    514.6
+   ]
+  },
+  "ora": {
+   "fil": "cut/katt-ora.png",
+   "vridpunkt": [
+    320.9,
+    362.5
+   ]
+  }
+ },
+ "oga": [
+  [
+   189,
+   437,
+   22
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   232,
+   531,
+   28
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  104,
+  554,
+  53
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

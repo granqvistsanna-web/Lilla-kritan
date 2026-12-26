@@ -314,12 +314,37 @@ const AV = ({
 })[q.get('ansikte') || 'B'];   // B, DA-1-filmens ögon och mun, är valt (Sanna 20/12: "b")
 // uttryck (Sanna 20/12: "face expressions"), 0…1 vart: glad (stängda glada ögon, större leende), forv (förvånad: större ögon, O-mun),
 // ledsen (ögonlocken ned, munnen vänd), somn (sömnig, halvstängda ögon). Sätts i seek, nollas efter varje bild.
-const UT = { glad: 0, forv: 0, ledsen: 0, somn: 0, oppen: 0, full: 0, leende: 0 };   // oppen: munnen öppen (0…1, O-mun utan stora ögon), full: kinderna putar när hon tuggar
+// ---- Fler uttryck (uttrycksarket 26/12, Sanna: "a bit more charm to face expressions"). Bryn: bA täckning, bH höjd, bV lutning (1 ledsen, −1 bestämd), bEn extra höjd på ena.
+// Blick: bx, by (−1…1 i bild). Ögonlock som hållen form: lock 0…1, lockV lutning. vink 1|2: det ögat blinkar. gnista: större glans. skratt: öppen glad mun. tunga. sned: snett leende.
+// kind: Rosas kinder tydligare. Allt är 0 i filmen, så bilden är oförändrad. ?ark=rosa|lilla ritar uttrycken i uttryck.json (se README, Uttrycksarket).
+const NYA = { bA: 0, bH: 0, bV: 0, bEn: 0, bx: 0, by: 0, lock: 0, lockV: 0, vink: 0, gnista: 0, skratt: 0, tunga: 0, sned: 0, kind: 0, mh: 0 };
+const ogUpp = y => { const l = Math.hypot(...y.v) || 1, s = y.v[1] < 0 ? 1 : -1; return [s * y.v[0] / l, s * y.v[1] / l, l]; };   // uppåt i bild längs ögats axel, och ögats halva höjd i bildpunkter
+const huvUpp = yt => { const s = yt.map(e => ogUpp(e[0])).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]), l = Math.hypot(...s) || 1; return [s[0] / l, s[1] / l]; };   // huvudets uppåt i bild: ögonen sitter på huvudets sidor och lutar utåt, så med ögats egen axel lutade brynen inåt-nedåt och såg arga ut (Sanna 26/12: "some look a bit angry such as jätteglad")
+function brynRita(y, U, i, ns, farg, tona, [ux, uy]) { if (U.bA < 0.02) return; const rv = ogUpp(y)[2], bw = Math.max(Math.hypot(...y.u) * 1.4, rv * 0.75), h = 1.8 + 0.45 * (U.bH + (i ? 0 : U.bEn)), v = U.bV;
+  const P = (x, z) => [y.c[0] - uy * ns * x * bw + ux * z * rv, y.c[1] + ux * ns * x * bw + uy * z * rv];   // x mot nosen, z uppåt
+  ctx.globalAlpha = tona * U.bA * 0.8; ctx.strokeStyle = farg; ctx.lineWidth = Math.max(2, rv * 0.17); ctx.lineCap = 'round';   // korta, tunna, jämna bågar i en svag ton (Sanna 26/12: "tweak eyebrows", "softer eyebrows and kinder overall")
+  ctx.beginPath(); ctx.moveTo(...P(-0.6, h - 0.1 - 0.3 * v)); ctx.quadraticCurveTo(...P(0, h + 0.3 - 0.1 * Math.abs(v)), ...P(0.6, h - 0.1 + 0.3 * v)); ctx.stroke(); ctx.globalAlpha = tona; }
+function blickFlytt(y, U) { if (!U.bx && !U.by) return; const [ux, uy, rv] = ogUpp(y), r = rv * 0.45; y.c = [y.c[0] + r * (-uy * U.bx + ux * U.by), y.c[1] + r * (ux * U.bx + uy * U.by)]; }
+const lockLinje = (y, U, ns) => { const sx = ns * (y.u[0] < 0 ? -1 : 1), sz = y.v[1] < 0 ? 1 : -1, zl = 1 - 1.7 * U.lock; return [(x, z) => pt(y, x, sz * z), x => zl + 0.35 * U.lockV * x * sx, zl]; };
+function lockKlipp(y, U, ns) { const [q, Z] = lockLinje(y, U, ns); ctx.save(); ctx.beginPath(); ctx.moveTo(...q(-1.8, Z(-1.8))); ctx.lineTo(...q(1.8, Z(1.8))); ctx.lineTo(...q(1.8, -1.8)); ctx.lineTo(...q(-1.8, -1.8)); ctx.closePath(); ctx.clip(); return true; }
+function lockSlut(y, U, ns, farg) { const [q, Z, zl] = lockLinje(y, U, ns), X = Math.sqrt(1 - Math.min(0.9, Math.abs(zl)) ** 2) * 1.08; ctx.restore();
+  ctx.strokeStyle = farg; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.24); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...q(-X, Z(-X))); ctx.lineTo(...q(X, Z(X))); ctx.stroke(); }
+const snedMun = (j, s) => { const a = j[0], b = j.at(-1), l = Math.hypot(b[0] - a[0], b[1] - a[1]); return j.map(([x, y], i) => [x, y - 0.16 * l * s * (2 * i / (j.length - 1) - 1)]); };
+const munAndar = j => { let a = j[0], b = j.at(-1); if (a[0] > b[0]) [a, b] = [b, a]; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return { a, b, l, nx: -dy / l, ny: dx / l, v: Math.atan2(dy, dx) }; };   // vänster → höger i bild, normalen nedåt
+const munLyft = (j, h) => { const { l, nx, ny } = munAndar(j); return j.map(([x, y]) => [x - nx * l * h, y - ny * l * h]); };   // mh: munnen högre upp, i munlängder
+function skrattMun(j, s, mork, tf) { const A = munAndar(j), { nx, ny, v } = A, k = 0.66, l = A.l * k, d = 0.62 * l * s, m0 = [(A.a[0] + A.b[0]) / 2 - nx * 0.4 * d, (A.a[1] + A.b[1]) / 2 - ny * 0.4 * d];   // smal och rund, lyft 0,4 × djupet: en bred mun med spetsiga hörn och mörkt gap såg elak ut (Sanna 26/12)
+  const a = [m0[0] - Math.cos(v) * l / 2, m0[1] - Math.sin(v) * l / 2], b = [m0[0] + Math.cos(v) * l / 2, m0[1] + Math.sin(v) * l / 2], N = (p, h) => [p[0] + nx * d * h, p[1] + ny * d * h];
+  const form = () => { ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(...N(m0, 0.12), ...b); ctx.bezierCurveTo(...N(b, 1.33), ...N(a, 1.33), ...a); ctx.closePath(); };
+  ctx.lineJoin = 'round'; ctx.fillStyle = mork; form(); ctx.fill(); ctx.save(); form(); ctx.clip(); ctx.fillStyle = tf; ctx.beginPath(); ctx.ellipse(...N(m0, 0.98), l * 0.36, d * 0.5, v, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); form(); ctx.stroke(); }
+function tungaRita(j, s, tf) { const { l, v } = munAndar(j), c = j[Math.floor(j.length * 0.5)]; ctx.fillStyle = tf; ctx.lineWidth *= 0.7; ctx.beginPath(); ctx.ellipse(c[0], c[1], l * 0.2, l * 0.36 * s, v, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+function huvudQ(R = window.UTQ?.rosa, L = window.UTQ?.lilla) { for (const [e, b] of [[R, BEN.head], [L, LILLA?.B.neck1]]) if (e && b) { b.rotation.x += e.nick ?? 0; b.rotation.y += e.vrid ?? 0; b.rotation.z += e.luta ?? 0; } hel.updateMatrixWorld(true); LILLA?.grp.updateMatrixWorld(true); }
+const UT = { glad: 0, forv: 0, ledsen: 0, somn: 0, oppen: 0, full: 0, leende: 0, ...NYA };   // oppen: munnen öppen (0…1, O-mun utan stora ögon), full: kinderna putar när hon tuggar
 function ansikte() {
+  { const Q = window.UTQ?.rosa; if (Q) { for (const k in UT) UT[k] = Q[k] ?? 0; blink = 0; } }
   ctx.clearRect(0, 0, W, H);
   // kinder: mjuka, 0,42 täckning
   ctx.filter = `blur(${Math.max(1, W / 1920 * 3)}px)`;
-  for (const k of KINDER) { const [p, n] = varld(k), y = yta(p, n, 0.07 * S, 0.05 * S); if (!y.synlig) continue; ctx.fillStyle = `rgba(255,110,135,${Math.min(0.85, AV.kind + 0.4 * UT.full)})`; ellips(y, 0, 0, 1 + 0.7 * UT.full, 1 + 0.55 * UT.full); ctx.fill(); }
+  for (const k of KINDER) { const [p, n] = varld(k), y = yta(p, n, 0.07 * S, 0.05 * S); if (!y.synlig) continue; ctx.fillStyle = `rgba(${255 - 22 * UT.kind},${110 - 48 * UT.kind},${135 - 28 * UT.kind},${Math.min(0.85, AV.kind + 0.4 * UT.full + 0.3 * UT.kind)})`; ellips(y, 0, 0, 1 + 0.7 * UT.full, 1 + 0.55 * UT.full); ctx.fill(); }
   ctx.filter = 'none';
   for (const k of NOS) { const [p, n] = varld(k), y = yta(p, n, 0.017 * S, 0.011 * S); if (!y.synlig || n.clone().normalize().dot(kam.position.clone().sub(p).normalize()) < 0.05) continue; ctx.fillStyle = 'rgba(122,36,64,0.85)'; ellips(y, 0, 0, 1, 1); ctx.fill(); }
   // ögonen
@@ -331,9 +356,10 @@ function ansikte() {
     const tona = mjukk((f + 0.22) / 0.3) * mjukk((smal - 0.1) / 0.15);
     if (!y.synlig || tona < 0.02) continue;
     ctx.globalAlpha = tona;
+    const oi = yt.findIndex(e => e[0] === y), ns = Math.sign(proj(nosen())[0] - y.c[0]) || 1; brynRita(y, UT, oi, ns, '#c04a72', tona, huvUpp(yt)); blickFlytt(y, UT);
     const h = blink > 0.5 ? 0.06 : Math.min(1, 1 - 0.55 * UT.somn - 0.3 * UT.ledsen);
     // vitt runt ögat och mörkt djuprosa öga (Sanna 20/12: "add some white around eyes, make eyecolor deep dark pink")
-    if (AV.glad || UT.glad > 0.5) {   // stängt glatt öga: en båge uppåt
+    if (AV.glad || UT.glad > 0.5 || UT.vink === oi + 1) {   // stängt glatt öga: en båge uppåt
       const up = y.v[1] < 0 ? 1 : -1;   // bågen alltid uppåt i bild, även ovanifrån
       const P = a => [y.c[0] + y.u[0] * Math.cos(a) + up * y.v[0] * (Math.sin(a) * 0.7 - 0.25), y.c[1] + y.u[1] * Math.cos(a) + up * y.v[1] * (Math.sin(a) * 0.7 - 0.25)];
       ctx.strokeStyle = AV.farg; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.34); ctx.lineCap = 'round';
@@ -347,11 +373,14 @@ function ansikte() {
       ctx.fillStyle = '#fff'; ellips(y, 0.26, 0.34, 0.31, 0.27); ctx.fill(); ctx.globalAlpha = tona * 0.85; ellips(y, -0.3, -0.36, 0.12, 0.1); ctx.fill();
       ctx.globalAlpha = 1; continue;
     }
+    const lk = UT.lock > 0.02 && lockKlipp(y, UT, ns);
     if (h > 0.45 && AV.kant) { ctx.fillStyle = '#FFFFFF'; ellips(y, 0, 0, AV.kant, AV.kant * 0.955); ctx.fill(); }
     ctx.fillStyle = AV.farg; ellips(y, 0, -(1 - h), 1, h); ctx.fill();
     if (h > 0.45 && AV.pupill) { ctx.fillStyle = '#2A0614'; ellips(y, 0.05, -0.05, AV.pupill, AV.pupill * 1.05); ctx.fill(); }
     if (h > 0.45 && AV.glans) { const gy = v => -(1 - h) + v * h;   /* glansen följer ögat när det blir lägre (ledsen, sömnig): förut stack den upp ovanför det mörka (Sanna 21/12, 0:34) */
       ctx.fillStyle = '#fff'; ellips(y, 0.3, gy(0.38), AV.glans * (0.7 + 0.3 * h), AV.glans * 0.82 * (0.7 + 0.3 * h)); ctx.fill(); ctx.globalAlpha = tona * 0.8; ellips(y, -0.32, gy(-0.42), 0.13, 0.11); ctx.fill(); }
+    if (UT.gnista > 0.02 && h > 0.45) { const g = UT.gnista; ctx.globalAlpha = tona; ctx.fillStyle = '#fff'; ellips(y, 0.3, 0.38, AV.glans * (1 + 0.3 * g), AV.glans * 0.82 * (1 + 0.3 * g)); ctx.fill(); ellips(y, -0.3, -0.44, 0.2 * g, 0.17 * g); ctx.fill(); }
+    if (lk) lockSlut(y, UT, ns, AV.farg);
     ctx.globalAlpha = 1;
   }
   // munnen
@@ -368,9 +397,10 @@ function ansikte() {
     let j = omsampla(jamna(syn), 24);
     { const a = j[0], b = j.at(-1), dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, k = (1 + 0.7 * UT.glad) * (1 - 2 * UT.ledsen);
       j = j.map(p => { const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, q = [a[0] + dx * t, a[1] + dy * t]; return [q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k]; }); } ctx.strokeStyle = '#7A2440'; ctx.lineWidth = Math.max(3, AV.mun * S * pxPerM);   ctx.lineCap = ctx.lineJoin = 'round';   // tjockare mun (Sanna 20/12), DA-1 hade 0,012
-    if (UT.leende > 0.02) { const a = j[0], b = j.at(-1), l = Math.hypot(b[0] - a[0], b[1] - a[1]); j = j.map(([x, y], i) => [x, y + 0.2 * l * UT.leende * Math.sin(Math.PI * i / (j.length - 1))]); }   // tydligt leende framifrån, som lilla dinon
+    if (Math.abs(UT.leende) > 0.02) { const a = j[0], b = j.at(-1), l = Math.hypot(b[0] - a[0], b[1] - a[1]); j = j.map(([x, y], i) => [x, y + 0.2 * l * UT.leende * Math.sin(Math.PI * i / (j.length - 1))]); }   // tydligt leende framifrån, som lilla dinon
+    if (UT.sned) j = snedMun(j, UT.sned); if (UT.mh) j = munLyft(j, UT.mh);
     const op = Math.max(UT.oppen, UT.forv > 0.5 ? Math.min(1, (UT.forv - 0.5) * 4) : 0);
-    if (op > 0.08) {
+    if (UT.skratt > 0.05) skrattMun(j, UT.skratt, '#8a2b4a', '#f08aa0'); else if (op > 0.08) {
       const m = j[Math.floor(j.length * 0.62)], r0 = 0.048 * S * pxPerM * op * (UT.oppen > 0.05 ? 2.3 : 1);   // äter: större mun, så tänderna syns (1,7 → 2,3, Sanna 21/12: "improve eating animation, bigger mouth and more teeth")
       // öppen mun (Sanna 20/12: "show teeth in mouth on open mouth"): mörk inuti, rosa tunga nertill, två små vita tänder upptill, kant i munnens färg
       const cx = m[0], cy = m[1] - r0 * 0.3, rx = r0 * (UT.oppen > 0.05 ? 1.0 : 0.85), ry = r0, ova = () => { ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI); };
@@ -385,6 +415,7 @@ function ansikte() {
       ctx.restore();
       ctx.strokeStyle = '#7A2440'; ctx.lineWidth = Math.max(2, ctx.lineWidth * 0.7); ova(); ctx.stroke();
     } else { ctx.beginPath(); ctx.moveTo(...j[0]); for (let i = 1; i < j.length - 1; i++) { const n2 = i === j.length - 2 ? j[i + 1] : [(j[i][0] + j[i + 1][0]) / 2, (j[i][1] + j[i + 1][1]) / 2]; ctx.quadraticCurveTo(j[i][0], j[i][1], n2[0], n2[1]); } ctx.stroke(); }
+    if (UT.tunga > 0.05) tungaRita(j, UT.tunga, '#E0607F');
     ctx.globalAlpha = 1;
   }
   // tuggan (de tre druvorna ur klase-bit.png) i munnen tills hon stänger den; i akt 3 bär hon en hel klase (BAR_KLASE), den ritas i ritaBrak()
@@ -989,7 +1020,7 @@ function trollStall(t) { if (!TROLL) return; const L = trollLage(t);
 // konturskal), konturen #b5651d. Gången är syskonets IK-gång (da1-syskon-gul/index.html ?gang), räknad i gruppens eget rum så att den också
 // fungerar när hon är vänd; hoppen är samma IK med fötterna på ytan (huk) eller indragna (luften). Ansiktet ritas i 2D av ansikteLilla().
 let LILLA = null, A3 = null, BLINK_L = 0, BARL = 0;
-const UTL = { glad: 0, ledsen: 0, oppen: 0, full: 0, grat: 0, knip: 0, darr: 0, vata: 0, valla: 0, bryn: 0, leende: 0 };   // gråten: knip = hopknipna ögon, darr = läppen darrar, vata = blanka ögon, valla = tåren som väller upp, bryn = ledsna bryn
+const UTL = { glad: 0, ledsen: 0, oppen: 0, full: 0, grat: 0, knip: 0, darr: 0, vata: 0, valla: 0, bryn: 0, leende: 0, ...NYA };   // gråten: knip = hopknipna ögon, darr = läppen darrar, vata = blanka ögon, valla = tåren som väller upp, bryn = ledsna bryn
 if (LANG && q.get('film') === 'hel') {
   const LD = '../../meshy-prov/da1-syskon-gul/', g = (await new GLTFLoader().loadAsync(LD + 'syskon-gul3-rigg.glb')).scene, km = [];
   g.traverse(o => o.isSkinnedMesh && km.push(o));
@@ -1393,6 +1424,7 @@ function lillaBrak(t, sa, dir) {
 // 2D-ansiktet (enklare än Rosies): mörka ögon med glans, glad båge, blink, aprikosa kinder, näsborrar och mun i #5a2e1a; allt i benet neck1
 function ansikteLilla() {
   const L = LILLA; if (!L || !L.grp.visible) return; const S = L.S, P2 = Math.PI;
+  { const Q = window.UTQ?.lilla; if (Q) { for (const k in UTL) UTL[k] = Q[k] ?? 0; BLINK_L = 0; } }
   ctx.filter = `blur(${Math.max(1, W / 1920 * 3)}px)`;
   for (const k of L.KINDER) { const [p, n] = varld(k), y = yta(p, n, 0.07 * 0.8 * S, 0.05 * 0.8 * S); if (!y.synlig) continue; ctx.fillStyle = `rgba(245,120,80,${0.5 + 0.3 * UTL.full})`; ellips(y, 0, 0, 1 + 0.6 * UTL.full, 1 + 0.5 * UTL.full); ctx.fill(); }
   ctx.filter = 'none';
@@ -1404,7 +1436,8 @@ function ansikteLilla() {
   for (const [y, f] of yt) {
     const smal = Math.min(1, Math.hypot(...y.u) / Math.max(1e-6, Math.hypot(...y.v))), tona = mjukk((f + 0.22) / 0.3) * mjukk((smal - 0.1) / 0.15);
     if (!y.synlig || tona < 0.02) continue; ctx.globalAlpha = tona;
-    if (UTL.glad > 0.5) {   // stängt glatt öga: en båge uppåt
+    const oi = yt.findIndex(e => e[0] === y), ns = Math.sign(proj(lillaNos())[0] - y.c[0]) || 1; brynRita(y, UTL, oi, ns, '#b0741e', tona, huvUpp(yt)); blickFlytt(y, UTL);
+    if (UTL.glad > 0.5 || UTL.vink === oi + 1) {   // stängt glatt öga: en båge uppåt
       const up = y.v[1] < 0 ? 1 : -1, Pt = a => [y.c[0] + y.u[0] * Math.cos(a) + up * y.v[0] * (Math.sin(a) * 0.7 - 0.25), y.c[1] + y.u[1] * Math.cos(a) + up * y.v[1] * (Math.sin(a) * 0.7 - 0.25)];
       ctx.strokeStyle = '#1d1416'; ctx.lineWidth = Math.max(2, Math.hypot(...y.v) * 0.34); ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(...Pt(0.12 * Math.PI)); for (let a = 0.14; a <= 0.88; a += 0.04) ctx.lineTo(...Pt(a * Math.PI)); ctx.stroke(); ctx.globalAlpha = 1; continue; }
@@ -1417,11 +1450,14 @@ function ansikteLilla() {
       const ru = Math.hypot(...y.u) * 1.15; ctx.strokeStyle = '#1d1416'; ctx.lineWidth = Math.max(2, rv * 0.32); ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(y.c[0] - ru, y.c[1] - rv * 0.12); ctx.quadraticCurveTo(y.c[0], y.c[1] + rv * 0.85, y.c[0] + ru, y.c[1] - rv * 0.12); ctx.stroke();
     } else {
+    const lk = UTL.lock > 0.02 && lockKlipp(y, UTL, ns);
     ctx.fillStyle = '#1d1416'; ellips(y, 0, -(1 - h), 1, h); ctx.fill();
     if (h > 0.45) { ctx.fillStyle = '#fff'; ellips(y, 0.29, 0.35, 0.33, 0.26); ctx.fill(); ctx.globalAlpha = tona * 0.8; ellips(y, -0.3, -0.4, 0.12, 0.1); ctx.fill(); }
     if (UTL.vata > 0.02 && h > 0.45) {   // blanka ögon: en ljusblå rand längs undre kanten som darrar lite, och en större glans
       ctx.save(); ellips(y, 0, -(1 - h), 1, h); ctx.clip(); ctx.globalAlpha = tona * 0.7 * UTL.vata; ctx.fillStyle = '#bfe3f6'; const vy = y.c[1] + rv * (1.35 - 0.3 * UTL.vata + 0.04 * Math.sin(9 * (window.LILLA_T ?? 0)));
       ctx.beginPath(); ctx.ellipse(y.c[0], vy, rv * 1.1, rv * 0.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+    if (UTL.gnista > 0.02 && h > 0.45) { const g = UTL.gnista; ctx.globalAlpha = tona; ctx.fillStyle = '#fff'; ellips(y, 0.29, 0.35, 0.33 * (1 + 0.3 * g), 0.26 * (1 + 0.3 * g)); ctx.fill(); ellips(y, -0.3, -0.42, 0.2 * g, 0.17 * g); ctx.fill(); }
+    if (lk) lockSlut(y, UTL, ns, '#1d1416');
     }
     ctx.globalAlpha = 1;
     const droppe = (x, y0, r) => { ctx.fillStyle = '#9fd3f0'; ctx.strokeStyle = '#4f93bf'; ctx.lineWidth = Math.max(1.5, r * 0.12);
@@ -1444,10 +1480,11 @@ function ansikteLilla() {
     let j = omsampla(jamna(syn), 24);
     { const a = j[0], b = j.at(-1), dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, k = (1 + 0.7 * UTL.glad) * (1 - 2 * UTL.ledsen);
       j = j.map(p => { const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, q = [a[0] + dx * t, a[1] + dy * t]; return [q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k]; }); }
-    if (UTL.leende > 0.02) { const a = j[0], b = j.at(-1), l = Math.hypot(b[0] - a[0], b[1] - a[1]); j = j.map(([x, y], i) => [x, y + 0.24 * l * UTL.leende * Math.sin(P2 * i / (j.length - 1))]); }
+    if (Math.abs(UTL.leende) > 0.02) { const a = j[0], b = j.at(-1), l = Math.hypot(b[0] - a[0], b[1] - a[1]); j = j.map(([x, y], i) => [x, y + 0.24 * l * UTL.leende * Math.sin(P2 * i / (j.length - 1))]); }
+    if (UTL.sned) j = snedMun(j, UTL.sned); if (UTL.mh) j = munLyft(j, UTL.mh);
     if (UTL.darr > 0.02) { const a = 0.006 * S * pxPerM * UTL.darr, T = window.LILLA_T ?? 0; j = j.map(([x, y], i) => { const u = i / (j.length - 1), w = Math.sin(P2 * u); return [x + 0.4 * a * w * Math.sin(2 * P2 * 3.1 * T), y + a * w * Math.sin(2 * P2 * (1.1 * u - 4.5 * T))]; }); }   // läppen darrar
     ctx.strokeStyle = '#5a2e1a'; ctx.lineWidth = Math.max(2.5, 0.019 * S * pxPerM); ctx.lineCap = ctx.lineJoin = 'round';
-    if (UTL.oppen > 0.08) { const c = j[Math.floor(j.length / 2)], r0 = 0.068 * S * pxPerM * UTL.oppen, ova = () => { ctx.beginPath(); ctx.ellipse(c[0], c[1] - r0 * 0.2, r0 * (0.85 + 0.2 * UTL.knip), r0 * (1 - 0.08 * UTL.knip), 0, 0, 2 * Math.PI); };
+    if (UTL.skratt > 0.05) skrattMun(j, UTL.skratt, '#8a3d22', '#f39a86'); else if (UTL.oppen > 0.08) { const c = j[Math.floor(j.length / 2)], r0 = 0.068 * S * pxPerM * UTL.oppen, ova = () => { ctx.beginPath(); ctx.ellipse(c[0], c[1] - r0 * 0.2, r0 * (0.85 + 0.2 * UTL.knip), r0 * (1 - 0.08 * UTL.knip), 0, 0, 2 * Math.PI); };
       ctx.fillStyle = '#4a1e10'; ova(); ctx.fill(); ctx.save(); ova(); ctx.clip(); ctx.fillStyle = '#e07a6a'; ctx.beginPath(); ctx.ellipse(c[0], c[1] + r0 * 0.55, r0 * 0.66, r0 * 0.5, 0, 0, 2 * Math.PI); ctx.fill();
       /* tänder när hon tuggar (Sanna 21/12: "bigger mouth and more teeth"): två upptill, två små nertill */
       if (UTL.oppen > 0.35 && !UTL.knip) { const tb = r0 * 0.26, th = r0 * 0.3 * Math.min(1, (UTL.oppen - 0.35) / 0.3), cy0 = c[1] - r0 * 0.2; ctx.fillStyle = '#FFFDF8';
@@ -1456,6 +1493,7 @@ function ansikteLilla() {
       ctx.restore();
       ctx.lineWidth = Math.max(2, ctx.lineWidth * 0.7); ova(); ctx.stroke(); }
     else { ctx.beginPath(); ctx.moveTo(...j[0]); for (let i = 1; i < j.length - 1; i++) { const n2 = i === j.length - 2 ? j[i + 1] : [(j[i][0] + j[i + 1][0]) / 2, (j[i][1] + j[i + 1][1]) / 2]; ctx.quadraticCurveTo(j[i][0], j[i][1], n2[0], n2[1]); } ctx.stroke(); }
+    if (UTL.tunga > 0.05) tungaRita(j, UTL.tunga, '#e07a6a');
     ctx.globalAlpha = 1; }
   // druvorna i munnen (samma bild som Rosies tugga, lite mindre)
   if (BARL > 0 && window.BIT_IMG) {
@@ -1960,6 +1998,44 @@ function kamGlatt(t) {
     mal.addScaledVector(k.mal, w); dir.addScaledVector(k.dir, w); bred += k.bred * w; hk += k.h * w; W += w; }
   window.HOJD_K = hk / W; return { mal: mal.divideScalar(W), bred: bred / W, dir: dir.normalize() };
 }
+// &uttryck: de 16 uttrycken ur uttrycksarket i filmen (Sanna 26/12: "Use all 16", "Ja, lägg in dem"). Utan flaggan är filmen bildpunkt för bildpunkt den godkända.
+// Först följer bryn, kinder och vilans svaga leende filmens egna känslolägen (glad, förvånad, ledsen), sedan läggs de särskilda uttrycken på sina ställen: [från, till, vem, reglage] i filmens tid med introt.
+// glad och vink sätts tvärt (aldrig halva blundande ögon), huvudet (luta, nick) tonas 0,4 s, resten 0,25 s.
+const UTTR = q.get('film') === 'hel' && q.has('uttryck'), UTTR_0 = q.has('utanintro') ? 0 : 4.2, UTTR_T = [
+  [12.0, 14.4, 'rosa', { tunga: 0.65, leende: 0.5, mh: 0.14, gnista: 1, bA: 1, bH: -0.3, bV: 0.22 }],                          // Vill ha!: ser frukten
+  [35.0, 37.8, 'rosa', { bA: 1, bV: -0.15, bH: -0.8, leende: 0.3, sned: 0.25 }],                                              // Bestämd: puttar på palmen
+  [44.2, 47.4, 'rosa', { luta: 0.15, sned: 0.4, bEn: 0.6 }],                                                                  // Nyfiken: följer trollsländan
+  [48.6, 50.0, 'rosa', { leende: 1, luta: -0.1 }],                                                                            // Fnissar: trollsländan vid nosen
+  [59.5, 63.5, 'rosa', { by: 1, bx: 0.3, forv: 0.5, bA: 1, bH: -0.9, nick: -0.12 }],                                          // Tittar upp: kritan ritar
+  [64.7, 67.3, 'rosa', { luta: 0.15, sned: 0.4, leende: 0.3, bEn: 0.6, bA: 1, bH: -0.6 }],                                    // Nyfiken: den nya stenen
+  [71.8, 73.6, 'rosa', { leende: -0.3, sned: 0.5, bx: -0.7, by: -0.2, bA: 1, bV: 0.8, bH: -0.3 }],                            // Orolig: når inte än
+  [77.0, 81.0, 'rosa', { leende: 0.9, gnista: 0.5, bA: 1, bH: -0.45, bV: 0.22 }],                                             // Glad: kritan ritar en större sten
+  [105.2, 107.0, 'rosa', { tunga: 0.65, mh: 0.14, gnista: 1 }],                                                               // Vill ha!: sträcker sig mot frukten
+  [112.0, 113.4, 'rosa', { tunga: 0.7, leende: 0.5, mh: 0.14 }],                                                              // Mums
+  [114.2, 116.2, 'rosa', { skratt: 0.7 }],                                                                                    // Skrattar: tack, kritan
+  [116.6, 118.4, 'rosa', { glad: 0, leende: 0.9, gnista: 0.5, bA: 1, bH: -0.3, bV: 0.22, nick: -0.12 }],                    // Stolt: hakan upp, utan ögonlock (locket såg slugt ut från sidan)
+  [214.8, 216.6, 'rosa', { glad: 0, skratt: 0.85, gnista: 1, bA: 1, bH: -0.35, bV: 0.22 }],                                   // Jätteglad: efter sista klasen
+  [218.2, 219.4, 'rosa', { glad: 0, vink: 1, leende: 0.9, bA: 1, bH: -0.45, bV: 0.22 }],                                      // Blinkar: hej då
+  [125.8, 127.3, 'lilla', { tunga: 0.65, leende: 0.5, gnista: 1, bA: 1, bH: 0.8, bV: 0.22, by: 0.5 }],                        // Vill ha!
+  [141.3, 143.0, 'lilla', { tunga: 0.7 }],                                                                                    // Mums
+  [150.6, 151.9, 'lilla', { bA: 1, bV: -0.15, bH: -0.2, leende: 0.5, sned: 0.25 }],                                           // Bestämd: tar sats
+  [166.2, 168.2, 'lilla', { leende: -0.3, sned: 0.5, bx: -0.7, by: -0.2, bA: 1, bV: 0.8, bH: 0.6 }],                          // Orolig: efter andra fallet
+  [181.8, 187.2, 'lilla', { luta: 0.15, sned: 0.4, bEn: 0.6, bA: 1, bH: 0.4 }],                                               // Nyfiken: kritan ritar små stenar
+  [193.0, 194.2, 'lilla', { by: 1, bx: 0.3, bA: 1, bH: 0.9, nick: -0.12 }],                                                   // Tittar upp
+  [199.2, 200.8, 'lilla', { skratt: 0.7 }],                                                                                   // Skrattar
+  [209.6, 210.8, 'lilla', { lock: 0.16, leende: 0.9, bA: 1, bH: 0.6, bV: 0.22, nick: -0.1 }],                                 // Stolt: uppe på stenen
+  [216.6, 218.2, 'lilla', { glad: 0, skratt: 0.85, gnista: 1, bA: 1, bH: 0.7, bV: 0.22 }],                                    // Jätteglad
+  [218.4, 220.0, 'lilla', { luta: -0.1 }]];                                                                                   // Fnissar: hej då
+function uttrFilm(t) { const T = t + UTTR_0, m1 = x => Math.min(1, Math.max(0, x)), H = { rosa: {}, lilla: {} };
+  { const wg = m1(2.5 * UT.glad), wf = m1(2.5 * UT.forv), wl = m1(2.5 * UT.ledsen), W = wg + wf + wl;   // rosa dinon: kinder alltid, vilans svaga leende, bryn efter känsloläget
+    UT.kind = 1; UT.leende = Math.max(UT.leende, 0.2 * (1 - m1(3 * (UT.ledsen + UT.forv + UT.oppen + UT.full))));
+    if (W > 0) { UT.bA = Math.max(wg, wf, wl); UT.bH = (-0.4 * wg - 1.0 * wf - 0.6 * wl) / W; UT.bV = (0.22 * wg + wl) / W; } }
+  { const l = m1(2.5 * UTL.ledsen), wg = m1(2.5 * Math.max(UTL.glad, 0.8 * UTL.leende)) * (1 - l), wf = m1(2.5 * UTL.oppen) * (1 - l) * (1 - m1(3 * UTL.full)) * (1 - m1(3 * UTL.grat)), W = wg + wf;   // lilla dinon: ledsen får hennes egna bryn
+    UTL.bryn = Math.max(UTL.bryn, UTL.ledsen); UTL.leende = Math.max(UTL.leende, 0.2 * (1 - m1(3 * (UTL.ledsen + UTL.oppen + UTL.full + UTL.grat))));
+    if (W > 0) { UTL.bA = Math.max(wg, wf); UTL.bH = (0.5 * wg + 0.9 * wf) / W; UTL.bV = 0.22 * wg / W; } }
+  for (const [a, b, vem, P] of UTTR_T) { if (T < a || T > b) continue; const U = vem === 'rosa' ? UT : UTL, k = mjukk(m1(Math.min(T - a, b - T) / 0.25)), kh = mjukk(m1(Math.min(T - a, b - T) / 0.4));
+    for (const n in P) if (n === 'glad' || n === 'vink') U[n] = P[n]; else if (n === 'luta' || n === 'nick' || n === 'vrid') H[vem][n] = P[n] * kh; else U[n] = U[n] * (1 - k) + P[n] * k; }
+  huvudQ(H.rosa, H.lilla); }
 async function hoppFilm(t) {
   const { mal, bred, dir } = kamGlatt(t);
   hoppFilmPose(t);
@@ -1970,7 +2046,7 @@ async function hoppFilm(t) {
     window.KAMBLICK = [[SEG('titta')[0] + 6.4, SEG('titta')[0] + 8.0], [RUNDA[0].studs + 0.6, RUNDA[0].studs + 2.3], [q1, s1[1] + 0.2], [sk[0] + 19.6, sk[0] + 21.2], [p3 + 1.2, p3 + 2.6]]; }
   { const w = (window.KAMBLICK ?? []).reduce((m, [a, b]) => Math.max(m, mjukk((t - a) / 0.35) * (1 - mjukk((t - b + 0.35) / 0.35))), 0);
     if (w > 0.01) { sikta(nosen().addScaledVector(dir, 6).add(new THREE.Vector3(0, -1.6 - (window.NICK ?? []).reduce((m, n0) => m + (t > n0 && t < n0 + 0.42 ? 1.3 * Math.sin(Math.PI * (t - n0) / 0.42) : 0), 0), 0)), w); hel.updateMatrixWorld(true); } }
-  lillaPose(t, dir);
+  lillaPose(t, dir); if (window.UTQ) huvudQ(); else if (UTTR) uttrFilm(t);
   kam.position.copy(mal).addScaledVector(dir, bred / (2 * Math.tan(15 * Math.PI / 180))); kam.lookAt(mal); { const far = window.PITCH ? 600 : 200; if (kam.far !== far) { kam.far = far; kam.updateProjectionMatrix(); } }   /* högt upp i himlen låg himlen utanför kamerans räckvidd */ if (window.PITCH) kam.rotateX(window.PITCH); kam.clearViewOffset(); kam.updateMatrixWorld();
   skuggaF.position.set(0, (window.YTA ?? 0) + 0.003, hel.position.z);
   sol.position.copy(hel.position).add(SOL_OFF); sol.target.position.copy(hel.position); sol.target.updateMatrixWorld();
@@ -2284,6 +2360,9 @@ const SPRV = ['en', 'de', 'pl'].find(l => q.has(l));
 if (HEL_FILM && SPRV) { const { engelska } = await import('/verktyg/en-tid.mjs'), EN_L = await (await fetch(`${SPRV}/langder.json`)).json(), ORD = SPRV === 'en' ? { 'm15-raknar': [[1.18, 1.37], [1.99, 2.41], [2.80, 3.21]] } : {};
   engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; if (!n) return; if (!EN_L[n]) throw new Error('ingen engelsk replik: ' + n);
     return { sv: EN_L[n][0], en: EN_L[n][1], fil: `assets/ljud/roster/stenar-till-frukten-${SPRV}/${n}.m4a`, ord: ORD[n] ?? EN_L[n][2] }; }); }
+// ?ark=rosa|lilla: uttrycksarket. seek(1000 + i) ritar uttryck i ur uttryck.json i filmens närbild vid tiden t eller t2 (seek(2000 + i)); render.mjs … 1000 1001 …
+if (q.has('ark')) { const A = (await (await fetch('uttryck.json')).json())[q.get('ark')], s0 = window.seek;
+  window.seek = async n => { n = Math.round(n); window.UTQ = { [q.get('ark')]: A.uttryck[n % 1000] }; await s0(n < 2000 ? A.t : A.t2); }; }
 window.ready = Promise.resolve();
 if (q.has('bild')) { await bild(q.get('bild')); window.seek = async () => bild(q.get('bild')); window.DURATION = 1; }
 else if (q.has('t')) window.seek(+q.get('t'));

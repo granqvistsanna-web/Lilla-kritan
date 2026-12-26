@@ -40,6 +40,8 @@ fn vs_fullscreen(@builtin(vertex_index) index: u32) -> FullscreenOut {
 
 // The blur radius of a depth key (1 / distance, 0 for the background).
 fn coc_of(key: f32) -> f32 {
+    // Lilla Kritan: a negative focus is Camera::bokeh_linear, the blur per meter from the focus
+    if post.dof.x < 0.0 { return min(post.dof.y * abs(1.0 / max(key, 1e-4) + post.dof.x), post.dof.z); }
     return min(post.dof.y * abs(1.0 - post.dof.x * key), post.dof.z);
 }
 

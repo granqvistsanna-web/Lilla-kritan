@@ -52,6 +52,10 @@ Varje short går ut efter sitt avsnitt, så att länken fungerar. Ladda också u
 | 4 feb | 066-1 pulkan (avsnittet kommer 2 feb) | 12 jan | 080-1 vattna |
 | | | 14 jan | 080-2 fåglarna |
 
+**Väntar, Sanna 26/12 (*"Ja, vänta"*):** 080 på engelska (26 jan) och shorts ur 075, 076, 077 och 080 på tyska och polska (nio stycken, datumen 1–14 jan ovan) laddas inte upp förrän bondgårdsfilmerna är rättade och språkversionerna gjorda om. De får nya datum då.
+
+**Hålls tills Sanna svarat (managern 26/12):** 093 på tyska (8 feb) och polska (20 feb). Bondgårds-QA hittade fel i filmen, bland annat grusvägen som blinkar till, och samma fel finns i de båda (`produktion/qa/bondgarden/093.md`). Ladda upp de andra nio först.
+
 ## 3. Godkänt, men något saknas
 
 | Video | Saknas | Föreslagen tid |

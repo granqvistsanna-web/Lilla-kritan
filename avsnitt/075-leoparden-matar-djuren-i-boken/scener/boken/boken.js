@@ -1108,6 +1108,7 @@ U.satt(PARM[1]); scen.updateMatrixWorld(true);
   U.VY.grisAt = () => [v3(GR2[0] + 0.03, 0.3, GR2[1] + 0.8), v3(GR2[0] + 0.03, 0.215, GR2[1]), 28];   // grisen äter vid trädet. QA 26/12: grisen, äpplena och leoparden hela (förut skar kanten grisen, och hon gick förbi utan huvud)
   U.VY.leoKom = () => [v3(LEOPOS[0] - 0.29, 0.32, LEOPOS[1] + 1.05), v3(LEOPOS[0] - 0.29, 0.19, LEOPOS[1] + 0.03), 30];   // fix 21: leoparden och kärran när Malin säger att de går vidare (v2–v4)
   U.VY.naraLamm = () => { const [p, m, f] = U.VY.nara(), H = v3(0, 0.015, 0); return [p.clone().add(H).add(v3(0, 0, 0.06)), m.clone().add(H), f]; };   // QA 26/12: huvudet hela i glädjehoppet
+  U.VY.uppslag6 = () => { const [p, m, f] = U.VY.uppslag(); return [p.clone().add(v3(0, 0.02, 0)), m.clone().add(v3(0, 0.06, 0)), f]; };   // QA 26/12: samma sak i rad 36 och 39
   { const A = U.VY.alla, H = v3(0, 0.03, 0); U.VY.alla = () => { const [p, m, f] = A(); return [p.clone().add(H), m.clone().add(v3(0, 0.11, 0)), f]; }; }   // QA 26/12: bokens framkant syntes som en vit rand
   U.VY.kyckRakna = () => [v3(0.22, 0.22, 0.34 + 1.3), v3(0.22, 0.13, 0.34), 8.5]; }
 // fix 14 (Sanna 8/12 "förbättra kameravinklar och overall flow, ungefär som kritans bok sommar eller höst"): kameran lite högre i
@@ -1121,7 +1122,7 @@ const GLID = { '11': [0, 0.9], '21': [0, 0.9], '26': [0, 0.9], '31': [0, 0.9], '
 let forra = '';
 const G0 = v3(0, SIDA, 0);
 for (const r of RAD) {
-  const namn = r.st.vy, key = namn + ':' + r.st.upp;
+  const namn = r.id === '36' || r.id === '39' ? 'uppslag6' : r.st.vy, key = namn + ':' + r.st.upp;
   if (r.id === '01') { KAM.oppning(r.s, S('02') + 0.6, 'in'); forra = 'in:1'; continue; }
   if (r.id === '02') continue;
   if (r.id === '44') {   // 062 ?slut=ut: pärmen slår igen, kameran sänks till bordet framför boken, leoparden skuttar in och vinkar

@@ -30,6 +30,10 @@ fn main() -> ExitCode {
     if let Some(i) = ["hasten", "ankan", "hunden", "geten"].iter().position(|n| *n == val) { return kor(&kresa_stopp::hage::Hage::new(i)); }
     if val == "vagen-in-hagen" { return kor(&kresa_stopp::hage::VagenInHagen::new()); }
     if val == "slut-hagen" { let f = kresa_stopp::slut_hagen::SlutHagen::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 124, src/paris_vag.rs
+    if let Some(i) = ["duvan", "katten", "karusellen", "tornet"].iter().position(|n| *n == val) { return kor(&kresa_stopp::paris_vag::Paris::new(i)); }
+    if val == "vagen-in-paris" { return kor(&kresa_stopp::paris_vag::VagenInParis::new()); }
+    if val == "slut-paris" { let f = kresa_stopp::slut_paris::SlutParis::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
     // 123, src/mada.rs
     if let Some(i) = ["lemuren", "flamingon", "geckon", "kameleonten"].iter().position(|n| *n == val) { return kor(&kresa_stopp::mada::Mada::new(i)); }
     if val == "vagen-in-madagaskar" { return kor(&kresa_stopp::mada::VagenInMadagaskar::new()); }

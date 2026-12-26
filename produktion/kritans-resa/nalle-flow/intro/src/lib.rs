@@ -1,4 +1,4 @@
-//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen|bondgarden|djungeln|floden|sydpolen|hagen|madagaskar).
+//! Kritans resa: introt (format/kritans-resa.md), samma i varje avsnitt. Det enda ett avsnitt byter är `Plats` (PLATS=savannen|havet|isen|bondgarden|djungeln|floden|sydpolen|hagen|madagaskar|paris).
 //! Lilla planeten (Sanna 21/12: "Only C"): ett klot med Flow-kartan rullar under träbussen (Sculta, produktion/sculta/resa-buss),
 //! kritan ritar den streckade vägen framför bussen, platsens ikon poppar upp när bussen är framme
 //! och kameran går in mot ikonen. De sista 0,9 s täcks av kritövergången (verktyg/kritovergang/skarv.sh) in i avsnittet.
@@ -34,7 +34,11 @@ pub const SYDPOLEN: Plats = Plats { namn: "Sydpolen", ikon: include_bytes!("../m
 pub const HAGEN: Plats = Plats { namn: "Hagen", ikon: include_bytes!("../media/apple.png"), ikon_hb: 640. / 554., karta: [0.78, 0.40], skugga: None };
 /// Madagaskar (123): det tjocka baobabträdet på ön. Kartan saknade ön, så den är inlagd i en egen kopia (avsnitt/123-bussen-till-madagaskar/intro/bygg.py)
 pub const MADAGASKAR: Plats = Plats { namn: "Madagaskar", ikon: include_bytes!("../media/baobab.png"), ikon_hb: 458. / 640., karta: [0.628, 0.70], skugga: None };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, _ => SAVANNEN } }
+/// Paris (124): det höga tornet. Platsen ligger för nära HEMMA, så här börjar bussen i södra Afrika (HEMMA_SYD) och kör norrut (avsnitt/124-bussen-till-paris/intro/bygg.py)
+pub const PARIS: Plats = Plats { namn: "Paris", ikon: include_bytes!("../media/torn.png"), ikon_hb: TORN_HB, karta: [0.478, 0.355], skugga: None };
+const TORN_HB: f32 = 900. / 525.;
+const HEMMA_SYD: [f32; 2] = [0.545, 0.77];
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "paris" => PARIS, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -146,7 +150,7 @@ impl Intro {
         let mut sc = Scene::new();
         sc.add(Node::light(Light::hemisphere(Rgb::WHITE, Rgb::hex(0xF4EDE4), 2.3)));
         sc.add(Node::light(Light::sun(Rgb::hex(0xFFF6E6), 1.3, vec3(-2.5, 4.5, 3.5))));
-        let (a, b) = (punkt(HEMMA), punkt(plats.karta));
+        let (a, b) = (punkt(if plats.namn == "Paris" { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
         let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");

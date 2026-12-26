@@ -1,0 +1,1 @@
+const SZ={"mus": [507, 560], "igelkott": [538, 560], "apple": [349, 400], "apple-sil": [349, 400], "paron": [283, 400], "paron-sil": [283, 400], "tallrik": [400, 219], "korg": [367, 400], "bulle": [400, 395], "bulle-sil": [400, 395], "banan": [400, 370], "banan-sil": [400, 370], "krita": [400, 132]};

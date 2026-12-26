@@ -22,8 +22,8 @@ const syns = (k, v) => { k.m.visible = !!v; if (k.flik) k.flik.visible = !!v && 
 // ---- kritans teckningar: högaffeln bredvid leoparden (rad 11–12) och höbalen (rad 24–25) ----
 const GAFF = RQ + 'hogaffel/cut/hogaffel', GAFFELKORT = K(await lad(GAFF + '.png'), 0.26, -0.1, 0.14, { flik: false });
 { const ig = await bild(GAFF + '.png'), ib = await bild(P + 'halmbal.png'), s11 = S('11'), s12 = S('12'), s24 = S('24'), s25 = S('25');
-  KR.teckning('gaffel', GAFF + '.png', await kontur(GAFF + '-kontur.json'), ruta(ig), GAFFELKORT.m, { in: [s11 + 0.05, s11 + 0.45], rit: [s11 + 0.5, M('11') + L_('11') + 0.3], vanta: [M('11') + L_('11') + 0.4, s12 - 0.05], ut: [s12 + 0.8, s12 + 1.5] }, [s12, s12 + 0.7], [260, 80]);
-  KR.teckning('hobal', P + 'halmbal.png', await kontur(P + 'halmbal-kontur.json'), ruta(ib), ST.HOBAL.m, { in: [s24 + 0.05, s24 + 0.45], rit: [s24 + 0.5, M('24') + L_('24') + 0.3], vanta: [M('24') + L_('24') + 0.4, s25 - 0.05], ut: [s25 + 0.8, s25 + 1.5] }, [s25, s25 + 0.7], [-300, 60]); }
+  KR.teckning('gaffel', GAFF + '.png', await kontur(GAFF + '-kontur.json'), ruta(ig), GAFFELKORT.m, { in: [s11 + 0.05, s11 + 0.45], rit: [s11 + 0.5, M('11') + L_('11') + 0.3], vanta: [M('11') + L_('11') + 0.4, s12 - 0.05], ut: [s12 + 0.8, s12 + 1.5] }, [s12, s12 + 0.7], [90, 350]);   // väntar på gräset nedanför gaffeln, inte framför leopardens ansikte
+  KR.teckning('hobal', P + 'halmbal.png', await kontur(P + 'halmbal-kontur.json'), ruta(ib), ST.HOBAL.m, { in: [s24 + 0.05, s24 + 0.45], rit: [s24 + 0.5, M('24') + L_('24') + 0.3], vanta: [M('24') + L_('24') + 0.4, s25 - 0.05], ut: [s25 + 0.8, s25 + 1.5] }, [s25, s25 + 0.7], [240, 130]); }   // väntar till höger om balen, inte framför åsnans mule
 const GAFFEL_KLAR = S('12') + 0.7, GREPP = S('12') + 1.2, BAL_KLAR = S('25') + 0.7;
 
 // ---- boken: korten fälls upp när pärmen slås upp och ner när den stängs; allt som står på sidan följer med ----
@@ -59,13 +59,13 @@ const A = L.ARMROR, B = n => L.blanda('neutral', n, 1), POSE = () => ({ ...L.POS
 function ritaLeo(f, p) { L.rita(G, f, p); for (const n of ['l', 'r']) G.querySelector('.byxben-' + n).setAttribute('transform', G.querySelector('.leg-' + n).getAttribute('transform') || ''); }
 const INRE = G.querySelector(':scope > g'), GG = G.querySelector('.gaffel'), GIMG = GG.querySelector('image');
 // gaffelns läge (nedre greppet gx, gy i riggens px, pinnarnas riktning i grader, y upp) styr allt: vänster tass på nedre greppet, höger på övre
-function gaffelOchTassar(gx, gy, deg, tva = 1) {   // tva: 1 = båda tassarna på skaftet, 0 = bara höger på övre greppet, vänster arm hänger fritt (vila)
+function gaffelOchTassar(gx, gy, deg, tva = 1, tar = 1) {   // tva: 1 = båda tassarna på skaftet, 0 = bara höger på övre greppet, vänster arm hänger fritt (vila); tar: 0 → 1 när höger tass tar gaffeln
   const th = deg * GR, d = [Math.cos(th), -Math.sin(th)], a = Math.atan2(d[1], d[0]) * 180 / PI - 90, k = (GFY - GUPP) * GSK;
   GIMG.setAttribute('transform', `translate(${gx} ${gy}) rotate(${a}) scale(${GSK}) translate(${-GFX} ${-GFY})`);
   for (const [n, T] of [['l', [gx, gy]], ['r', [gx - k * d[0], gy - k * d[1]]]]) {
     const g = A.geo(n), H = L.HAND[n], v = (Math.atan2(T[1] - g.py, T[0] - g.px) - Math.atan2(H[1] - g.py, H[0] - g.px)) * 180 / PI;
     const c = Math.cos(v * GR), s_ = Math.sin(v * GR), hx = g.px + c * (H[0] - g.px) - s_ * (H[1] - g.py), hy = g.py + s_ * (H[0] - g.px) + c * (H[1] - g.py);
-    const w = n === 'l' ? tva : 1;
+    const w = n === 'l' ? tva : tar;
     INRE.querySelectorAll(':scope > .arm-' + n).forEach(e => e.setAttribute('transform', `translate(${w * (T[0] - hx)} ${w * (T[1] - hy)}) rotate(${w * v} ${g.px} ${g.py})`)); }
 }
 const gaffelV = (x, y) => { const q = new DOMPoint(x, y).matrixTransform($('figurer').getScreenCTM().inverse().multiply(GIMG.getScreenCTM())); return FIG.fig2varld([q.x, q.y], leo.position); };
@@ -87,8 +87,8 @@ const NYCKLAR = {   // gaffelprovet (Sanna har sett det 2026-12-17)
 };
 const aktuellt = t => LYFTEN.findLast(l => t >= l.a - 0.5);
 // hur mycket gaffeln vilar (1) eller lastas (0): i vila hålls den med en tass och vänster arm hänger fritt (Sanna 2026-12-17: "holding gaffel 1.00 arm left looks odd")
-function vilaK(t) { if (iRad27(t)) return mjuk((t - KAST[1] - 0.5) / 0.6); const l = aktuellt(t); if (!l) return 1; if (!l.n) return 0; const tl = t - l.a; return tl < 0 ? 1 - mjuk((tl + 0.5) / 0.5) : tl > 3.6 ? mjuk((tl - 3.6) / 0.6) : 0; }
-const VILA = { vinkel: -86, gx: 655, gy: 636, rikt: 0, tittX: 0, tittY: 2 };   // gy 760 → 636: pinnarna nådde 1040 px, under figurkortets kant (Sanna 2026-12-17: "dont clip bottom of gaffel")   // gaffeln upprätt bredvid kroppen när hon inte lastar (Sanna 2026-12-17: gaffeln pekade åt sidan)
+function vilaK(t) { if (iRad27(t)) return mjuk((t - KAST[1] - 0.5) / 0.6); const l = aktuellt(t); if (!l) return 1; const tl = t - l.a; return tl < 0 ? (l.n === 3 ? 0 : 1 - mjuk((tl + 0.5) / 0.5)) : l.n && tl > 3.6 ? mjuk((tl - 3.6) / 0.5) : 0; }   // rad 18 (n 3) tar vid där rad 15–17 slutar, utan vila emellan
+const VILA = { vinkel: -86, gx: 735, gy: 636, rikt: 0, tittX: 0, tittY: 2 };   // gy 760 → 636: pinnarna nådde 1040 px, under figurkortets kant (Sanna 2026-12-17: "dont clip bottom of gaffel")   // gaffeln upprätt bredvid kroppen när hon inte lastar (Sanna 2026-12-17: gaffeln pekade åt sidan)   // gx 655 → 735: tassen och skaftet låg över ögat
 // rad 27: hon bär gaffeln vågrätt med höet på pinnarna, och på "hästen" och "åsnan" (HO27) lyfter hon och kastar en hög åt vänster, ner på marken
 const KAST = HO27.map(o => S('27') + RR['27'].malin[0][1] + o), BARA = { vinkel: -172, gx: 430, gy: 650, rikt: -0.3, tittX: -9, tittY: 4 };
 const DOPP_ = { vinkel: -196, gx: 410, gy: 690, rikt: -0.4, tittX: -11, tittY: 7 }, KASTA = { vinkel: -138, gx: 388, gy: 596, rikt: -0.25, tittX: -10, tittY: -3 };
@@ -106,8 +106,8 @@ function spar0(n, t) {   // nyckelvärdet i det lyft som pågår; rad 15 stannar
   if (iRad27(t)) return ho27(n, t);
   const l = aktuellt(t), ks = NYCKLAR[n], vila = VILA[n] ?? ks[0][1]; if (!l) return vila;
   let tl = t - l.a;
-  if (l.n && tl < 0) return lerp(vila, ks[0][1], mjuk((tl + 0.5) / 0.5));
-  if (l.n && tl > 3.6) return lerp(ks.at(-1)[1], vila, mjuk((tl - 3.6) / 0.6)); if (!l.n) tl = t < S('17') ? Math.min(tl, 1.65) : lerp(1.65, 3.6, k01((t - S('17')) / 0.8));
+  if (tl < 0) return l.n === 3 ? ks[0][1] : lerp(vila, ks[0][1], mjuk((tl + 0.5) / 0.5));
+  if (l.n && tl > 3.6) return lerp(ks.at(-1)[1], vila, mjuk((tl - 3.6) / 0.5)); if (!l.n) tl = t < S('17') ? Math.min(tl, 1.65) : lerp(1.65, 3.6, k01((t - S('17')) / 0.8));
   if (tl <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (tl < ks[i][0]) { const [t0, v0] = ks[i - 1], [t1, v1] = ks[i]; return lerp(v0, v1, mjuk((tl - t0) / (t1 - t0))); }
   return ks.at(-1)[1];
 }
@@ -121,7 +121,7 @@ const KASTD = 0.45, nyttMesh = () => { const T_ = ST.NYTT, w = LASSH * T_.image.
   m.customDepthMaterial = djup(T_); m.visible = false; scen.add(m); return m; }, FLYGN = nyttMesh(), KLUMP = [nyttMesh(), nyttMesh()];
 const BAJSHEM = ST.BAJS.m.position.clone(), BAJSSLAP = v3(ST.SLAP.x + 0.03, ST.LASS[2].m.position.y + ST.LASS[2].h * 0.74, ST.SLAP.z - 0.0035), BAJSI = 0.06 / 0.075;   // bakom lassets framkant: höet täcker bajsets fot
 const landat = t => Math.max(0, ...LYFTEN.filter(l => l.n && l.n < 4 && t >= l.a + LANDA).map(l => l.n));
-const tagna = t => LYFTEN.filter(l => !l.bajs && t >= l.a + 0.6).length;
+const tagna = t => LYFTEN.reduce((s, l) => s + (l.bajs ? 0 : mjuk((t - l.a - 0.6) / 0.5)), 0);   // mjukt medan gaffeln lyfter
 
 // ---- leoparden per rad ----
 // vinkar: armen bakom kroppen men högt (080)
@@ -142,7 +142,7 @@ function leoparden(t, r) {
     const l = aktuellt(t); if (l) { const lyft = bump(l.a + LYFT1, l.a + LYFT1 + 0.3, t, 0.12) + bump(l.a + LYFT2, l.a + LYFT2 + 0.35, t, 0.12); p.strack = (p.strack || 0) + 0.04 * lyft;
       min('nyfiken', 0.5 * bump(l.a - 0.2, l.a + 1.0, t, 0.3)); if (l.n) min('jatteglad', bump(l.a + LANDA, l.a + LANDA + 0.9, t, 0.15)); } }
   switch (n) {
-    case 'hej': if (!gaffel) [f, p] = vinkar(f, p, tl - (r.malin ? r.malin[0][1] : 0.3), 2.6); break;
+    case 'hej': if (!gaffel && id !== '36') [f, p] = vinkar(f, p, tl - (r.malin ? r.malin[0][1] : 0.3), 2.6); break;
     case 'glad': min('jatteglad', bump(r.s + 0.2, slut(id), t, 0.2)); if (/^(13|26)$/.test(id)) [f, p] = nick(f, p, t - M(id, '13') - L_('13') - 0.1); break;
     case 'stolt': min('jatteglad', 0.5); p.luta -= 3; break;
     case 'star': if (/^(09|31)$/.test(id)) { const a = r.s + r.malin[0][1] + L_(id) + 0.1; min('jatteglad', bump(a, a + 1.4, t, 0.2)); [f, p] = nick(f, p, t - a); } break;   // "nick och spinn" i pausen (Sanna 2026-12-17: "add nodding")
@@ -179,12 +179,12 @@ const BREDVID = t => [ST.tXp(545) + traktorDx(t) - 0.1, 0.17];   // på marken f
 const VAG = [], NER = {};   // [start, slut, från, till, typ] (typ: 'ga' | 'ner' | 'upp'; från/till [x, z] eller 'sate'); NER: när hon kliver ur på raden (före dess sitter hon kvar)
 const HOPP = 0.9;
 { let fore = null; for (const r of RAD) { const l = r.st.leo; if (!l) continue;
-    if (l === 'tr') { if (Array.isArray(fore)) { const v = BREDVID(r.s + 0.6); VAG.push([r.s + 0.05, r.s + 0.6, [fore[1], fore[2]], v, 'ga'], [r.s + 0.6, r.s + 0.6 + HOPP, v, 'sate', 'upp']); } fore = l; continue; }
+    if (l === 'tr') { if (Array.isArray(fore)) { const v = BREDVID(r.s + 0.6); VAG.push([r.s, r.s + 0.6, [fore[1], fore[2]], v, 'ga'], [r.s + 0.6, r.s + 0.6 + HOPP, v, 'sate', 'upp']); } fore = l; continue; }
     const ner = r.id === '22' ? r.s + 3.0 : r.s + 0.3;
     if (fore === 'tr' || r.id === '22') { NER[r.id] = ner; const v = BREDVID(ner + HOPP); VAG.push([ner, ner + HOPP, 'sate', v, 'ner']); const d = Math.hypot(l[1] - v[0], l[2] - v[1]); VAG.push([ner + HOPP, ner + HOPP + Math.min(1.6, 0.4 + 2.2 * d), v, [l[1], l[2]], 'ga']); }   // utan glapp efter hoppet: i 0,05 s stod hon på slutplatsen (feedback 2:00 "leo flash")
     else if (fore && r.id !== '20d' && Math.hypot(l[1] - fore[1], l[2] - fore[2]) > 0.02) { const d = Math.hypot(l[1] - fore[1], l[2] - fore[2]); VAG.push([r.s, r.s + Math.min(1.4, 0.35 + 2.2 * d), [fore[1], fore[2]], [l[1], l[2]], 'ga']); }   // 20d: hon står redan vid bajset efter klippet; förut gick hon dit medan gaffeln sänktes (feedback 1:50 "polish transition")
     fore = l; } }
-const iSatet = (t, r) => r.st.leo === 'tr' || r.id === '21' || (NER[r.id] != null && t < NER[r.id]);   // rad 09: sitter kvar tills hon kliver ur (förut stod hon 0,3 s på sin plats först, feedback 0:39)
+const iSatet = (t, r) => r.st.leo === 'tr' || r.id === '21' || r.id === '36' || (NER[r.id] != null && t < NER[r.id]);   // rad 09: sitter kvar tills hon kliver ur (förut stod hon 0,3 s på sin plats först, feedback 0:39); rad 36: sitter kvar och fälls med traktorn
 function leoPlats(t, r) {   // [x, y, z, skala, gång { k, dir, fas } | null]
   for (const [a, b, f, g, typ] of VAG) { if (t < a || t > b) continue; const u = k01((t - a) / (b - a));
     if (typ === 'ga') { const e = 0.6 * u + 0.4 * mjuk(u), d = Math.hypot(g[0] - f[0], g[1] - f[1]);
@@ -205,13 +205,15 @@ function utPos(t) { const e = t - STANG, i = UT_T.hopp.findLastIndex(a => e >= a
 // ---- en bildruta ----
 FALL.ner([...BOKKORT, ...SAKER, FIG]);
 for (const k of [ST.HAST, ST.ASNA, ST.HASTD, ST.ASNAD, ...ST.LUCKOR]) k.ner = U.STALLOPPEN.ner;   // dörrkorten fälls med stallet, inte genom det (Bokkollen)
+for (const k of [ST.TBAK, ST.TTAK]) k.ner = ST.TFRAM.ner;   // traktorns delar fälls samtidigt, så att baksidan och taket inte går genom leoparden
 // lukten och flugorna över det gamla höet (k = 0–1 tonar in och ut); storleken räknas i världen, så att de är lika stora i närbild och helbild
 function LUKT(t, k) {
   const H = ST.HOG.m, top = v3(H.position.x, H.position.y + ST.HOG.h * H.scale.y * 0.85, H.position.z), [cx, cy] = skarm(top), pm = Math.abs(cy - skarm(top.clone().add(v3(0, 0.1, 0)))[1]) / 0.1;
+  const ner = t < S('09') ? 0 : 0.06;   // från rad 09 står djurens och leopardens ansikten bakom höet: lukten och flugorna hålls nere över själva högen
   let o = '';
-  for (const i of [0, 1, 2]) { const fas = (t * 0.5 + i / 3) % 1, x = cx + (i - 1) * 0.045 * pm + Math.sin(t * 1.3 + i * 2) * 0.006 * pm, y = cy - (0.012 + 0.05 * fas) * pm, w = 0.008 * pm * (1 + 0.4 * Math.sin(t * 3 + i)), h = 0.02 * pm, a = k * 0.8 * Math.sin(PI * fas);
+  for (const i of [0, 1, 2]) { const fas = (t * 0.5 + i / 3) % 1, x = cx + (i - 1) * 0.045 * pm + Math.sin(t * 1.3 + i * 2) * 0.006 * pm, y = cy - (0.012 - ner + 0.05 * fas) * pm, w = 0.008 * pm * (1 + 0.4 * Math.sin(t * 3 + i)), h = 0.02 * pm, a = k * 0.8 * Math.sin(PI * fas);
     o += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} q${w.toFixed(1)} ${(-h / 2).toFixed(1)} 0 ${(-h).toFixed(1)} q${(-w).toFixed(1)} ${(-h / 2).toFixed(1)} 0 ${(-h).toFixed(1)}" fill="none" stroke="#8E9670" stroke-width="${(0.003 * pm).toFixed(1)}" stroke-linecap="round" opacity="${a.toFixed(2)}"/>`; }
-  for (const i of [0, 1, 2]) { const ft = t * (1.1 + 0.27 * i) + i * 2.1, [x, y] = skarm(top.clone().add(v3(0.09 * Math.sin(ft) + 0.02 * Math.sin(ft * 3.7), 0.03 + 0.022 * Math.sin(ft * 1.7 + i) + 0.008 * Math.sin(ft * 5), 0.02))), r = 0.0035 * pm, vf = Math.abs(Math.sin(t * 47 + i));
+  for (const i of [0, 1, 2]) { const ft = t * (1.1 + 0.27 * i) + i * 2.1, [x, y] = skarm(top.clone().add(v3(0.09 * Math.sin(ft) + 0.02 * Math.sin(ft * 3.7), 0.03 - ner + 0.022 * Math.sin(ft * 1.7 + i) + 0.008 * Math.sin(ft * 5), 0.02))), r = 0.0035 * pm, vf = Math.abs(Math.sin(t * 47 + i));
     const vinge = dx => `<ellipse cx="${(x + dx * r * 0.7).toFixed(1)}" cy="${(y - r * 0.9).toFixed(1)}" rx="${(r * 0.85).toFixed(1)}" ry="${(r * (0.3 + 0.5 * vf)).toFixed(1)}" fill="rgba(255,255,255,.85)"/>`;
     o += `<g opacity="${k.toFixed(2)}">${vinge(-1)}${vinge(1)}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#2A2622"/></g>`; }
   return o; }
@@ -237,7 +239,7 @@ function djurPose(t, i, r, ater) {
     if (typ === 'skak') { const k = bump(a, a + 0.9, t, 0.2); p.hr += 0.045 * k * Math.sin(u * 2 * PI * 2.6); } }
   if (i === 1 && /^(15|16|16x|17)$/.test(r.id)) {   // åsnan tuggar på lasset och fortsätter tugga tills hon drar in huvudet (Sanna 2026-12-17, feedback 1:25 "polish donkey eating animation")
     const k = bump(S('15') + 1.25, S('17') + 2.4, t, 0.3), c = Math.sin(t * 2 * PI * 1.7), tugg = Math.max(0, c);
-    p.hy += 7 * k * tugg; p.hr += 0.022 * k * c + 0.012 * k * Math.sin(t * 2 * PI * 0.45); p.or += -0.1 * k * tugg; p.sv += 0.08 * k * Math.sin(t * 2 * PI * 0.9); }
+    p.hy += 7 * k * tugg + 30 * bump(S('15') + 1.25, S('16x') + 2.2, t, 0.3) * (1 - puls(t, 1.9, 0, 0.3, 0.6)); p.hr += 0.022 * k * c + 0.012 * k * Math.sin(t * 2 * PI * 0.45); p.or += -0.1 * k * tugg; p.sv += 0.08 * k * Math.sin(t * 2 * PI * 0.9); }   // mulen doppas ner i höet så länge det finns hö på gaffeln
   { const hu = HUNGER(t), ku = KURR(t, i); p.hy += 24 * hu + 3 * Math.abs(ku); p.hr += (i ? 0.035 : -0.03) * hu + 0.02 * ku; p.or += (i ? 0.28 : -0.2) * hu; }   // hungrig: huvudet och öronen hänger
   if (ater > 0) {   // doppar mulen i höet, lyfter den lite och tuggar, doppar igen
     const upp = puls(t, 2.7 + 0.5 * i, 0.9 * i, 0.35, 0.7), tugg = Math.max(0, Math.sin(t * 2 * PI * 1.6 + 2 * i));
@@ -255,7 +257,7 @@ function aterK(t) { const i = RAD.indexOf(rad(t)), r = RAD[i], f = RAD[i - 1], n
 const HAST = await hastRigg(scen, 0.4), HZ_ = -0.18, UT0 = S('20b');
 // Sanna 2026-12-17 (feedback 1:56 "place horse elsewhere and avoid too much overlapping things", 2:10 "avoid horse blocking donkey"): inte bakom släpet och inte framför
 // åsnans dörr. Efter bajset går den till vänster och står framför sin egen dörr (vanster), med mulen över sin hög (HOGAR)
-const HP = { dorr: [-0.97, -0.2], bajs: [-0.55, HZ_], vanster: [HVX, HZ_] };   // bajs −0,05 → −0,40 (feedback 1:40 "move horse more to the left … dont cover donkey"); på 20c går den till vänster bakom bajset   // dorr: bakom karmen, framför luckan (dess framkant z −0,211)
+const HP = { dorr: [-0.82, -0.2], bajs: [-0.55, HZ_], vanster: [HVX, HZ_] };   // bajs −0,05 → −0,40 (feedback 1:40 "move horse more to the left … dont cover donkey"); på 20c går den till vänster bakom bajset   // dorr: bakom karmen, framför luckan (dess framkant z −0,211); x −0,97 → −0,82: huvudet syns i dörren från första rutan
 const HVAG = [[UT0 + 0.1, UT0 + 2.4, HP.dorr, HP.bajs, 'ut'], [S('20c') + 0.5, S('20c') + 3.4, HP.bajs, HP.vanster, 'ga']];
 const jamn = u => u - Math.sin(2 * PI * u) / (2 * PI);   // mjuk start och stopp, farten 1 − cos
 const platå = u => { const a = 0.22, b = 0.3, v = 1 / (1 - a / 2 - b / 2); return u < a ? v * u * u / (2 * a) : u < 1 - b ? v * (a / 2 + u - a) : 1 - v * (1 - u) ** 2 / (2 * b); };   // jämn skritt med mjuk start och stopp
@@ -323,7 +325,7 @@ function asnaHuvud(t, r, b, gar, tr, ute) {
   const hu = HUNGER(t), gl = GLAD(t);
   const trav = { ...tr, dy: tr.dy - 15 * ater, lut: tr.lut - 2 * ater };   // böjer benen och sänker framdelen när hon äter, som hästen
   return { trav, hg, ned, hx: p.hx, svans: 6 * Math.sin(t * 2 * PI / 2.3 + 1) + 10 * puls(t, 6.1, 2, 0.3, 0.7),
-    mu: Math.max(ater * 0.5 * tugg * (1 - up), 0.45 * gt * Math.max(0, Math.sin(t * 2 * PI * 1.7)), 0.55 * gl), gl: lerp(1, -1.5, Math.max(hu, SUR(t))),
+    mu: Math.max(ater * 0.5 * tugg * (1 - up), 0.75 * gt * Math.max(0, Math.sin(t * 2 * PI * 1.7)), 0.55 * gl), gl: lerp(1, -1.5, Math.max(hu, SUR(t))),
     bl: b ? 0.08 : hu > 0.5 && puls(t, 2.4, 1.1, 0.25, 0.4) > 0.5 ? 0.3 : 1 }; }
 function asnaIDorr(t, r, b) { ASNAR.rita(asnaHuvud(t, r, b, 0, ASNAR.travet(0, 0, 0, false), false)); ASNAR.iDorr(ST.DUK.asna, ST.KD, 372, 118); ST.DTEX.asna.needsUpdate = true; }
 function asnaUte(t, r, iVag, e) {
@@ -357,7 +359,7 @@ async function bildruta(t) {
     const iVag = t >= A14 && t < A19; ute.m.visible = false;   // åsnan är riggen: i dörren (duken) eller ute (ASNAR.mesh)
     syns(dk, iDorr && !iVag); if (iDorr && !iVag) asnaIDorr(t, r, b);
     asnaUte(t, r, iVag, FALL.e(ST.ASNAUTE, t)); }
-  const hog = 1 - 0.25 * tagna(t); syns(ST.HOG, hog > 0.01); ST.HOG.m.scale.set(0.6 + 0.4 * hog, 0.5 + 0.5 * hog, 1);
+  const hog = 1 - 0.25 * tagna(t), sist = k01(hog * 4); syns(ST.HOG, hog > 0.01); ST.HOG.m.scale.set((0.6 + 0.4 * hog) * (0.5 + 0.5 * sist), (0.5 + 0.5 * hog) * sist, 1); ST.HOG.flik.scale.setScalar(sist + 0.001);   // sista lasset: resten och dess skugga sjunker ihop i stället för att försvinna
   syns(ST.TRAGET.tom, false); syns(ST.TRAGET.full, false);   // inget tråg (Sanna 2026-12-17: "remove the food tray")
   HOGAR.forEach((k, i) => { const a = KAST[i] + KASTD; syns(k, t >= a && t < STANG + 3); const q = Math.exp(-6 * (t - a)) * Math.sin(PI * k01((t - a) / 0.45)); k.m.scale.set(1 + 0.1 * q, 1 - 0.22 * q, 1); });
   // traktorn, släpet och lassen i släpet
@@ -376,14 +378,15 @@ async function bildruta(t) {
       m.position.set(q.x - 0.05 * mjuk(u) - 0.02 * u, q.y + 0.012 + 0.16 * (1 - (1 - u) ** 1.8), ST.TZ - 0.014 - 0.002 * j); m.scale.setScalar(stl + 0.001); m.rotation.z = 0.4 * u + j; } }
   // kritans teckningar
   syns(GAFFELKORT, t >= GAFFEL_KLAR - 0.2 && t < GREPP);
-  { const u = mjuk((t - GREPP + 0.7) / 0.65); GAFFELKORT.m.position.x = lerp(-0.1, 0.12 + 0.075, u); GAFFELKORT.m.position.y += 0.03 * Math.sin(PI * u); }   // glider fram till hennes tass, sedan tar hon den
+  { const u = mjuk((t - GREPP + 0.7) / 0.65); GAFFELKORT.m.position.x = lerp(-0.1, 0.12 + 0.09, u); GAFFELKORT.m.position.y += 0.03 * Math.sin(PI * u); }   // glider fram till hennes tass, sedan tar hon den
   syns(ST.HOBAL, t >= BAL_KLAR - 0.2 && t < STANG + 3);;
   // leoparden
   const utanfor = t >= STANG + UT_T.hopp[0] - 0.02;
   leo.scale.setScalar(1);
   if (utanfor) { const [x, y, z] = utPos(t); vik(FIG, 1); leo.position.set(x, 0.002 + y, z); leo.visible = true; }
   else { const lp = leoPlats(t, r); leo.visible = !!lp && (!iSatet(t, r) || s.traktor || korUt); GANG = null;
-    if (lp) { vik(FIG, 1); const [x, y, z, sk, g] = lp; leo.position.set(x, y, z); leo.scale.setScalar(sk); GANG = g; } }
+    if (lp) { vik(FIG, 1); const [x, y, z, sk, g] = lp; leo.position.set(x, y, z); leo.scale.setScalar(sk); GANG = g;
+      if (r.id === '36') { const F = ST.TFRAM.m, v = F.rotation.x, hy = y - ST.TFRAM.y, dz = z - F.position.z; leo.rotation.x = v; leo.position.y = F.position.y + hy * Math.cos(v) - dz * Math.sin(v); leo.position.z = F.position.z + hy * Math.sin(v) + dz * Math.cos(v); } } }   // fälls kring traktorns fot, som luckorna kring stallets
   FLYG.visible = FLYGB.visible = FLYGN.visible = false; for (const m of KLUMP) m.visible = false;
   // bajset på marken, i luften och i släpet
   const lb = LYFTEN.at(-1), bt = t - lb.a;
@@ -396,9 +399,9 @@ async function bildruta(t) {
     ST.BAJS.m.position.copy(iSlap ? BAJSSLAP.clone().add(v3(dx, tyS, 0)) : BAJSHEM); if (fall) ST.BAJS.m.position.y += 0.15 * (1 - w * w); }
   if (leo.visible) {
     let [f, p, gaffel] = utanfor ? [B('glad'), POSE(), false] : leoparden(t, r);
-    if (utanfor && t >= STANG + UT_T.vink) { const d = UT_T.vinkD, tl2 = t - STANG - UT_T.vink; f = L.blanda(f, 'jatteglad', bump(0, d, tl2, 0.3)); [f, p] = vinkar(f, p, tl2, d); }
+    if (utanfor && t >= STANG + UT_T.vink) { const d = UT_T.vinkD, tl2 = t - STANG - UT_T.vink, k = mjuk(bump(0, d, tl2, 0.3) * 2 - 0.5); f = { ...L.blanda(f, 'jatteglad', k), glad: [+(k > 0.5), +(k > 0.5)] }; [f, p] = vinkar(f, p, tl2, d); }
     GG.style.display = gaffel ? '' : 'none';
-    const rita = tt => { ritaLeo(f, p); if (gaffel) gaffelOchTassar(spar('gx', tt), spar('gy', tt), spar('vinkel', tt), 1 - vilaK(tt)); };
+    const rita = tt => { ritaLeo(f, p); if (gaffel) gaffelOchTassar(spar('gx', tt), spar('gy', tt), spar('vinkel', tt), 1 - vilaK(tt), mjuk((tt - GREPP) / 0.2)); };
     const l = gaffel && aktuellt(t), tl = l ? t - l.a : -9, paPinnar = () => gaffelV(317, 1480).add(v3(0, 0.015, 0)).setZ(leo.position.z + 0.012);
     let p0 = null; if (l && l.n && tl >= SLAPP && tl < LANDA) { rita(l.a + SLAPP - 1e-3); p0 = paPinnar(); }
     rita(t);
@@ -407,12 +410,12 @@ async function bildruta(t) {
       if (paGaffel) { M_.visible = true; M_.position.copy(paPinnar()); M_.rotation.z = lassRot(spar('vinkel', t)); M_.scale.setScalar(lerp(0.45, 1, mjuk((tl - 0.55) / 0.45)) * (l.n ? 1 : 1 - 0.75 * k01((t - S('16x') - 0.3) / 1.9) - 0.04 * Math.max(0, Math.sin((t - S('16x')) * 2 * PI * 1.5)))); }   // åsnan äter: lasset krymper tugga för tugga
       if (flyger) { M_.visible = true; const v0 = spar('vinkel', l.a + SLAPP - 1e-3), lv = l.bajs ? null : ST.LASS[l.n - 1], p1 = lv ? v3(lv.m.position.x, lv.m.position.y + lv.h * 0.45, lv.z) : BAJSSLAP.clone().add(v3(0, 0.03, 0.002));   // FLYGB är centrerat, bajskortet står på sin fot
         const w = k01((tl - SLAPP) / (LANDA - SLAPP)), e = w * (2 - w) * 0.35 + w * 0.65;
-        M_.position.lerpVectors(p0, p1, e); M_.position.y += 0.1 * Math.sin(PI * e); M_.position.z = lerp(p0.z, p1.z, mjuk(w)); M_.rotation.z = lerp(lassRot(v0), 0, mjuk(w)) - 0.25 * Math.sin(PI * w);
+        M_.position.lerpVectors(p0, p1, e); M_.position.y += 0.18 * Math.sin(PI * e); M_.position.z = lerp(p0.z, p1.z, mjuk(w)); M_.rotation.z = lerp(lassRot(v0), 0, mjuk(w)) - 0.25 * Math.sin(PI * w);
         if (lv) M_.scale.setScalar(lerp(1, lv.h / LASSH * 0.95, mjuk(w))); } }
     if (iRad27(t)) {   // rad 27: nytt hö på gaffeln, ett kast på varje ord (ho27), högen landar på marken (HOGAR)
-      const kvar = t < KAST[0] ? 1 : t < KAST[1] ? 0.6 : 0; if (kvar) { FLYGN.visible = true; FLYGN.position.copy(paPinnar()); FLYGN.rotation.z = (spar('vinkel', t) + 180) * 0.22 * GR; FLYGN.scale.setScalar(kvar); }
+      const kvar = t < KAST[0] ? 1 : t < KAST[1] ? 0.8 : 0; if (kvar) { FLYGN.visible = true; FLYGN.position.copy(paPinnar()); FLYGN.rotation.z = (spar('vinkel', t) + 180) * 0.22 * GR; FLYGN.scale.setScalar(kvar); }
       KAST.forEach((a, i) => { const w = (t - a) / KASTD; if (w < 0 || w >= 1) return; const m = KLUMP[i]; rita(a); const p0_ = paPinnar(); rita(t); const H = HOGAR[i], p1 = v3(H.x, SIDA + H.h * 0.45, H.z + 0.002);
-        m.visible = true; m.position.lerpVectors(p0_, p1, w); m.position.y += 0.09 * Math.sin(PI * w); m.rotation.z = -0.3 * Math.sin(PI * w); m.scale.setScalar(lerp(i ? 0.4 : 0.5, H.h / LASSH * 0.95, mjuk(w))); }); }
+        m.visible = true; m.position.lerpVectors(p0_, p1, w); m.position.y += 0.03 * Math.sin(PI * w); m.rotation.z = -0.3 * Math.sin(PI * w); m.scale.setScalar(lerp(i ? 0.8 : 1, H.h / LASSH * 0.95, mjuk(w))); }); }
     await FIG.textur(t);
   }
   scen.updateMatrixWorld(true);
@@ -429,9 +432,9 @@ async function bildruta(t) {
 U.satt(2); scen.updateMatrixWorld(true);
 // shorten i helskärm (bara ?short, 70,1–92,4 s): marken över bokens kant och vad som står mitt i den stående bilden, se markUt och sikte i uppslag.js
 markUt(scen, 2.26 * 1.3, 1.5 * 1.3, ['#7CCB4E', '#A2DE72', '#5DB040']);
-const SIKTE = [[70,0.345,1.4,0.02], [77.8,0.345,1.4,0.02], [78,0.425,2.35], [79.4,0.425,2.35], [79.5,0.54,1.65,0.02], [83.1,0.54,1.65,0.02], [83.3,0.345,1.4,0.02], [92.4,0.36,1.45,0.02]];
+const SIKTE = [[70,0.345,1.4,0.02], [77.8,0.345,1.4,0.02], [78,0.425,2.35,0.042], [79.4,0.425,2.35,0.042], [79.5,0.54,1.65,0.02], [83.1,0.54,1.65,0.02], [83.3,0.345,1.4,0.02], [92.4,0.36,1.45,0.02]];
 const KAM = kamera(cam, ST.VY, { fovGlid: true, sikte: SIKTE, lyft: () => 0, blur: n => /nara|bajs|^hast|^asna|ho$/.test(n) ? 0.006 : /^lyft/.test(n) ? 0.0015 : /halv|slap|ater|hobal|ritar/.test(n) ? 0.005 : 0.003 }), { vy, glid } = KAM;   // lyft: åsnan i bakgrunden ska vara skarp (Sanna 2026-12-17, feedback 1:29)
-const GLID = { '07': [0, 1.0], '21': [0.2, 1.6], '22': [1.4, 1.6], '33': [0, 1.4] };
+const GLID = { '07': [0, 1.0], '22': [1.4, 1.6], '33': [0, 1.4] };
 let forra = '';
 for (const r of RAD) {
   const namn = r.st.vy, g = r.st.leo === 'tr' ? ST.TX : r.st.leo?.[1] ?? 0, key = namn + (/halv|nara/.test(namn) ? g : '');

@@ -8,7 +8,7 @@ def stopp(namn,fore,mer):
     """fore: när nallen vände sig mot fönstret i stoppet före, räknat från det här stoppets början (så att vändningen fortsätter över klippet)"""
     q=J(namn); T=q['tid']; k2,k3=T['k2'],T['k3']
     return {**dict(film='gard-'+namn,kam='gard-'+namn,undan=780,nara=(k2,k3),
-      klipp=[(0,bortat(fore),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(k2,lugn(k2),'klipp'),(k3,titta('buss-3',k3,2.6,3.7,k3+2.7,4.9),'klipp'),(k3+4.15,lugn(k3+4.15),'mjuk'),(k3+5.45,bortat(k3+5.45),'mjuk')],
+      klipp=[(0,bortat(fore),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(k2,lugn(k2),'klipp'),(k3,titta('buss-3',k3,2.6,3.7,k3+2.45,5.15),'klipp'),(k3+4.15,lugn(k3+4.15),'mjuk'),(k3+5.45,bortat(k3+5.45),'mjuk')],
       glad=[(T['pop']+.1,T['pop']+1.6),(k3+.5,k3+2.4)],blink=[7.4,9.4,T['handl']+.6,k3-.9,k3+4.5]),**mer(T,k2,k3)}
 def delen(n):
     if n=='vagen-in': return {**L.DELAR['vagen_in'],'film':'lager/gard-vagen-in'}
@@ -21,10 +21,10 @@ def delen(n):
     if n=='honan':      # ingen närbild (k2 = k3): nallen är glad åt kycklingen och vinkar av hönan
         return stopp(n,nasta('grisen'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(T['kyck']+.8,b+2.4)],bryn=[(T['kyck']+.5,'glad'),(a,'av')]))
     if n=='fika':
-        q=J(n); F={**q['tid'],'sakslut_2':q['tid']['klunk']}; d=L.fikan(F,'gard-fika',round(-nasta('honan')*24)); V2,V3=F['liv_1']-.05,F['inn_2']-.1
-        d['klipp']=[(V2,tittafram(V2,V3),'mjuk') if abs(a-V2)<1e-6 else (a,g,m) for a,g,m in d['klipp']]
+        q=J(n); F={**q['tid'],'sakslut_2':q['tid']['klunk']}; d=L.fikan(F,'gard-fika',round(-nasta('honan')*24)); V0,V2,V3,K=F['fakta_0']+.1,F['liv_1']-.05,F['inn_2']-.1,F['ko_0']
+        d['klipp']=[(V2,tittafram(V2,V3),'mjuk') if abs(a-V2)<1e-6 else (V0,andas(V0,K),'mjuk') if abs(a-V0)<1e-6 else (a,g,m) for a,g,m in d['klipp']]      # andas: i exakt vila när kon kommer
         # nallen tittar på kon vid höstacken, och är glad en kort stund när ladan fylls i
-        K=F['ko_0']; d['klipp'].append((K,tittafram(K,F['inn_1']-.2),'mjuk')); d['klipp'].sort(key=lambda k:k[0]); d['blunda']=[(F['fakta_0'],K-.3)]
+        d['klipp'].append((K,tittafram(K,F['inn_1']-.2),'mjuk')); d['klipp'].sort(key=lambda k:k[0]); d['blunda']=[(F['fakta_0'],K-.3)]
         d['glad']=[(a,F['pop_2']+1.6) if abs(a-F['pop_2'])<1e-6 else (a,b) for a,b in d['glad']]+[(F['upp_1']+.8,F['sakslut_1']-.6),(F['mjolk']+1.,F['tack']-.3)]; return d
     if n=='lamm-a':     # bussen stannar: nallen vänder sig in från fönstret och blir häpen
         f=J('fika'); k0=round((f['slut']-f['tid']['upp0']-.2)*24)
@@ -33,7 +33,7 @@ def delen(n):
     if n=='lamm-ute': T=J(n)['tid']; return dict(film='lager/gard-lamm-ute',ute=1e9,klipp=[(0,titta('buss-3',T['hel']-1,2.4,3.7),'klipp')],glad=[(T['skutt'],T['slut'])],blink=[T['hel']+1.5,T['hel']+4])
     if n=='lamm-b':
         q=J(n); a,b=q['tid']['k2'],q['tid']['k3']
-        return dict(film='gard-lamm-b',kam='gard-lamm-b',undan=780,nara=(a,b),klipp=[(0,titta('buss-1',.4,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,b+2.3,4.9),'klipp'),(b+3.75,lugn(b+3.75),'mjuk'),(b+4.9,bortat(b+4.9),'mjuk')],glad=[(1.4,3.4),(a+.9,b),(b+.7,b+2.2)],blink=[.7,a+.4,b+4.1],bryn=[(a+.8,'glad'),(b-.5,'av')])
+        return dict(film='gard-lamm-b',kam='gard-lamm-b',undan=780,nara=(a,b),klipp=[(0,titta('buss-1',.4,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,b+2.05,5.15),'klipp'),(b+3.75,lugn(b+3.75),'mjuk'),(b+4.9,bortat(b+4.9),'mjuk')],glad=[(1.4,3.4),(a+.9,b),(b+.7,b+2.2)],blink=[.7,a+.4,b+4.1],bryn=[(a+.8,'glad'),(b-.5,'av')])
     if n=='slut':
         T=J(n)['tid']; a,h,c=T['nara'],T['hel'],T['nalle']
         return dict(film='lager/gard-slut',ute=1e9,iris=c,klipp=[(0,titta('buss-3',0,2.6,3.7),'klipp'),(a,titta('buss-1',a,3.0,4.0,a+.82,6.6),'klipp'),(a+2.22,lugn(a+2.22),'mjuk'),(h,lugn(h),'klipp'),(c,L.vinka(c+.35),'klipp')],

@@ -95,7 +95,7 @@ const VHJUL = SR.hjul.map(([cx, cy, r], i) => { const c = hjulC(SHB, r), m = del
     for (const [a, k, rr] of [[1.2, 0.86, 30], [1.75, 0.9, 36], [2.3, 0.84, 26], [0.75, 0.9, 20], [2.8, 0.9, 16], [1.5, 0.66, 14], [4.4, 0.88, 22], [5.3, 0.86, 18]]) { q.fillStyle = k < 0.85 ? LERA2 : LERA; q.beginPath(); q.arc(k * r * Math.cos(a), k * r * Math.sin(a), rr, 0, 7); q.fill(); }
     lerig = del(VIN, tex(d), c.width * SP, c.height * SP, sx(cx), sy(cy), 0.0065); }
   return { m, lerig, r: r * SP }; });
-const VALL = (() => { const w = 300, h = 120, c = duk(w, h), x = c.getContext('2d'), form = e => { x.beginPath(); x.moveTo(6 - e, h); x.bezierCurveTo(20, 50, 70, -4 + e, 110, 20 + e); x.bezierCurveTo(140, -2 + e, 210, 8 + e, 240, 40 + e); x.bezierCurveTo(268, 60, 290, 90, 294 + e, h); x.closePath(); };
+const VALL = (() => { const w = 300, h = 120, c = duk(w, h), x = c.getContext('2d'), form = e => { x.beginPath(); x.moveTo(6 - e, h - 18); x.bezierCurveTo(20, 50, 70, -4 + e, 110, 20 + e); x.bezierCurveTo(140, -2 + e, 210, 8 + e, 240, 40 + e); x.bezierCurveTo(268, 60, 290, 90, 294 + e, h - 18); x.bezierCurveTo(240, h - 1, 60, h - 1, 6 - e, h - 18); x.closePath(); };   // rundad underkant mot pölen
   x.fillStyle = '#FFFDF6'; form(-8); x.fill(); x.fillStyle = LERA; form(0); x.fill(); x.strokeStyle = '#B58C62'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(80, 44); x.quadraticCurveTo(110, 26, 140, 40); x.stroke();
   const m = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.04).translate(0, 0.02, 0), urklipp(tex(c))); m.name = 'lervallen'; scen.add(m); return m; })();
 const VSK = KSK(0.46);
@@ -107,7 +107,7 @@ const HAST = await hastRigg(scen, 0.32); HAST.mesh.scale.x = -1;
 // hästen backar dit, tar det med mulen nere i gräset (GRIP), går fram bakom vagnen och lägger ner det (SLAPP)
 const B19 = S('19b'), C19 = S('19c'), D19 = S('19d'), E19 = S('19e'), APP = RM.APP, TRILL0 = B19 + 0.3, LAND = B19 + 0.75, STOPP = B19 + 1.9, GRIP = E19 + 1.8, SLAPP = E19 + 4.5;
 const HG_MARK = -28, NED_MARK = 78, AT = HASTSIDA[0] + 0.3;   // mulen nere i gräset; AT = hästens plats bakom vagnen (rader.mjs)
-const MUNDX = HAST.punkt(HAST.HR.mun, { trav: { dy: 0, lut: 0 }, hg: HG_MARK, ned: NED_MARK }, true)[0] - HAST.mesh.position.x, GP = [APP[0] - MUNDX, 0.22];   // hästen stannar bakom hela blomgruppen (z 0,28–0,35), annars hoppar blommorna fram och bak om benen (Sanna 2026-12-18: "a bit flashy by horse and flower overlap")
+const MUNDX = HAST.punkt(HAST.HR.mun, { trav: { dy: 0, lut: 0 }, hg: HG_MARK, ned: NED_MARK }, true)[0] - HAST.mesh.position.x, GP = [APP[0] - MUNDX, 0.32];   // hästen stannar bakom hela blomgruppen (z 0,38–0,45), annars hoppar blommorna fram och bak om benen (Sanna 2026-12-18: "a bit flashy by horse and flower overlap")
 const fart = (f, t) => { const a = f(t - 0.01), b = f(t + 0.01), d = Math.hypot(b[0] - a[0], b[1] - a[1]); return d > 0.02 ? 0 : d / 0.02; };   // ett klipp (rad 12) är ingen fart
 // rad 12 (Sanna 2026-12-17: "better animation showing horse loose itself from cart"): hästen rycker i selen, draglinan lossnar (LOSS) och faller,
 // hästen backar ut (benen baklänges, figuren vänds aldrig), först in bakom vagnen och sedan till gräset, och pekar med mulen
@@ -125,9 +125,9 @@ const blink = (t, f = 0) => ((t + f) % 3.7) < 0.13 || ((t + f) % 9.1) > 8.97;
 // huvudets grundläge (riggens hg: + = mulen upp, ned px nedåt), blicken (riggens titt: + = bakåt), glad mun, stora ögon
 const D12 = S('12') + 1.6 + L('12');   // rad 20–21 (hästen tar ett äpple och äter) strukna (Sanna 2026-12-18: "skip this scene of horse eating")
 const HG_AT = 12, NED_AT = 34;   // så långt ner mulen går i vagnen
-const HK = {
-  hg: [[0, -4], [S('05') + 0.9, -2], [S('06') + 0.1, -2], [S('06') + 0.5, -14], [S('07'), -14], [S('07') + 0.4, 4], [S('08') + 0.2, 4], [S('08') + 0.6, 12], [R12, 8], [R12 + 0.3, 2], [LOSS + 0.1, 2], [LOSS + 0.4, 6], [BACK[1] - 0.2, 6], [BACK[1] + 0.25, -20], [D12 + 0.1, -20], [D12 + 0.6, 0], [C19 + 0.1, 0], [C19 + 0.5, 6], [D19, 6], [D19 + 0.3, -2], [E19 + 1.35, -2], [E19 + 1.75, HG_MARK], [GRIP + 0.1, HG_MARK], [GRIP + 0.5, -4], [SLAPP - 0.45, -4], [SLAPP - 0.05, -HG_AT], [SLAPP + 0.1, -HG_AT], [SLAPP + 0.5, -3], [S('22'), -3]],
-  ned: [[0, 0], [S('06') + 0.1, 0], [S('06') + 0.5, 30], [S('07'), 30], [S('07') + 0.4, 0], [BACK[1] - 0.2, 0], [BACK[1] + 0.25, 20], [D12 + 0.1, 20], [D12 + 0.6, 0], [E19 + 1.35, 0], [E19 + 1.75, NED_MARK], [GRIP + 0.1, NED_MARK], [GRIP + 0.5, 6], [SLAPP - 0.45, 6], [SLAPP - 0.05, NED_AT], [SLAPP + 0.1, NED_AT], [SLAPP + 0.5, 0], [S('22'), 0]],
+const HK = {   // rad 08–09: mulen upp och ner medan den lyssnar mot kullen; 19c: ner i gräset två gånger medan den letar efter äpplet
+  hg: [[0, -4], [S('05') + 0.9, -2], [S('06') + 0.1, -2], [S('06') + 0.5, -14], [S('07'), -14], [S('07') + 0.4, 4], [S('08') + 0.2, 4], [S('08') + 0.6, 12], [S('08') + 2.2, 12], [S('08') + 2.7, 3], [S('09') + 0.4, 3], [S('09') + 0.8, 13], [S('09') + 2.4, 13], [S('09') + 2.9, 3], [S('09') + 4.2, 3], [S('09') + 4.6, 12], [R12, 8], [R12 + 0.3, 2], [LOSS + 0.1, 2], [LOSS + 0.4, 6], [BACK[1] - 0.2, 6], [BACK[1] + 0.25, -20], [D12 + 0.1, -20], [D12 + 0.6, 0], [C19 + 0.1, 0], [C19 + 0.5, 6], [C19 + 1.2, 6], [C19 + 1.7, -8], [C19 + 2.6, -8], [C19 + 3.0, 6], [C19 + 3.6, 6], [C19 + 4.1, -8], [D19, -8], [D19 + 0.3, -2], [E19 + 1.35, -2], [E19 + 1.75, HG_MARK], [GRIP + 0.1, HG_MARK], [GRIP + 0.5, -4], [SLAPP - 0.45, -4], [SLAPP - 0.05, -HG_AT], [SLAPP + 0.1, -HG_AT], [SLAPP + 0.5, -3], [S('22'), -3]],
+  ned: [[0, 0], [S('06') + 0.1, 0], [S('06') + 0.5, 30], [S('07'), 30], [S('07') + 0.4, 0], [BACK[1] - 0.2, 0], [BACK[1] + 0.25, 20], [D12 + 0.1, 20], [D12 + 0.6, 0], [C19 + 1.2, 0], [C19 + 1.7, 16], [C19 + 2.6, 16], [C19 + 3.0, 0], [C19 + 3.6, 0], [C19 + 4.1, 16], [D19, 16], [D19 + 0.3, 0], [E19 + 1.35, 0], [E19 + 1.75, NED_MARK], [GRIP + 0.1, NED_MARK], [GRIP + 0.5, 6], [SLAPP - 0.45, 6], [SLAPP - 0.05, NED_AT], [SLAPP + 0.1, NED_AT], [SLAPP + 0.5, 0], [S('22'), 0]],
   titt: [[0, 0], [S('07'), 0], [S('07') + 0.35, 1], [S('08'), 1], [S('08') + 0.4, -1], [LOSS + 0.2, -1], [LOSS + 0.5, 1], [BACK[1] - 0.3, 1], [BACK[1], -1], [TRILL0, -1], [TRILL0 + 0.3, 0.6], [STOPP, 0.6], [C19, -1], [C19 + 1.2, -1], [C19 + 1.6, 0.6], [C19 + 2.6, 0.6], [C19 + 3.0, -1], [D19, -1], [D19 + 0.3, 1], [GRIP, 1], [GRIP + 0.4, 0], [SLAPP + 0.6, 0], [SLAPP + 0.9, -1], [S('22'), -1], [S('23'), 0]],
   gl: [[0, 1], [S('05') + 0.9, 1], [S('05') + 1.2, 0.2], [S('07'), 0.2], [S('07') + 0.3, -0.3], [S('08'), -0.3], [S('08') + 0.4, 0.5], [S('10') + 1.4, 1]],
 };
@@ -161,6 +161,9 @@ function band(rita, w, per) {
   const N = 24, g = new THREE.BufferGeometry(), pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
   for (let i = 0; i < N; i++) { const a = 2 * i; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   g.setIndex(idx); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  // en fast normal: utan den räknar shadern 0/0, som är svart i molnets renderare men inte på datorn. Tvärs mot solen och vågrät ger den samma färg
+  // som provbilderna från datorn (bara himmelsljuset), lika på remsans båda sidor
+  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array((N + 1) * 6).map((_, i) => [0.8064, 0, 0.5914][i % 3]), 3));
   const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide, emissive: new THREE.Color('#fff'), emissiveMap: t, emissiveIntensity: 0.15 })); m.frustumCulled = false; scen.add(m);
   m.satt = (A, B, sag, z) => {   // A, B = [x, y]; sag = hur långt mitten hänger ner
     let s = 0, f = null; for (let i = 0; i <= N; i++) { const u = i / N, p = [lerp(A[0], B[0], u), lerp(A[1], B[1], u) - sag * 4 * u * (1 - u)], q = [B[0] - A[0], B[1] - A[1] + sag * 4 * (2 * u - 1)], l = Math.hypot(...q), n = [-q[1] / l * w / 2, q[0] / l * w / 2];
@@ -185,12 +188,12 @@ const K = await v2rigg('kaninen-kanel'), FOT = K.FOTTER, G = K.figur(512, FOT, 1
 VB.h = 1500; const FIG = await figurKort(scen, cam, K, G, { fot: FOT, topp: 31, hojd: 565 * PX,   /* 1,12 × (Sanna 2026-12-18: "make bunny a bit larger") */ blink: 31, kontakt: false }), KAN = FIG.m, { BL } = FIG; KAN.name = 'kaninen';
 const KSKK = KSK(0.2);
 const ans = (n = 'glad', k = 0.6, titt) => { const f = K.blanda('neutral', K.UTTRYCK[n] ? n : 'glad', k); return titt ? { ...f, titt } : f; };
-const SITS = () => TRAKG.localToWorld(v3(tx(488), ty(740), 0.006));
+const SITS = () => TRAKG.localToWorld(v3(tx(488), ty(740), 0.0015));   // bakom takets kant (0,003): öronen går in under taket, inte framför det
 const G1 = [T - 0.19, TZ + 0.14], KN = [V + 0.25, VZ + 0.06], K13 = S('13'), K14 = S('14');   // landar framför kroken, knyter framför dragstången
 const SKUTT = [[K13 + 1.35, K13 + 2.3, G1, KN], [K13 + 3.15, K14, KN, G1]], KNYT = [K13 + 2.35, K13 + 3.1], TAG = K13 + 1.15;   // TAG: tar repet vid kroken
 const mark = ([x, z], y = 0) => v3(x, SIDA + 0.004 + y, z);
-function hopp(u, sits, m) { const topp = SIDA + 0.25, y = u < 0.42 ? lerp(sits.y, topp, Math.sin(u / 0.42 * PI / 2)) : lerp(topp, m.y, ((u - 0.42) / 0.58) ** 2);   // rakt upp ur sätet, ut framför, ner
-  return v3(lerp(sits.x, m.x, mjuk((u - 0.3) / 0.7)), y, lerp(sits.z, m.z, mjuk((u - 0.3) / 0.22))); }
+function hopp(u, sits, m) { const topp = sits.y + 0.1, y = u < 0.4 ? lerp(sits.y, topp, mjuk(u / 0.4)) : lerp(topp, m.y, ((u - 0.4) / 0.6) ** 2);   // lågt upp ur sätet under taket, ut framför traktorn (u 0,23, benen syns) innan öronen når över taket, ner
+  return v3(lerp(sits.x, m.x, mjuk((u - 0.2) / 0.8)), y, u < 0.23 ? sits.z : lerp(sits.z + 0.02, m.z, mjuk((u - 0.23) / 0.3))); }
 function kaninPlats(t) {   // [plats, i luften 0–1, 0 i sätet … 1 på marken, åt vilket håll den skuttar]
   const sits = SITS();
   if (t < K13 + 0.1 || t >= K14 + 0.85) return [sits, 0, 0, 0];
@@ -208,8 +211,10 @@ const VINK = [[S('11') + 0.15, S('12') - 0.15, false], [S('22') + 1.5, S('23') +
 const SKUTTSATE = [S('26') + 0.2, S('26') + 0.75];
 const drar = t => Math.max(bump(K14 + 1.4, S('15') + 0.25, t, 0.35), bump(S('16') + 0.45, S('17') - 0.1, t, 0.35), bump(S('17') + 0.45, TL + 0.15, t, 0.3));
 function kaninen(t) {
-  const [pos, luft, u, rikt] = kaninPlats(t), a = ANS.findLast(s => t >= s[0]), sats = u < 0.2;
+  const [pos, luft, u, rikt] = kaninPlats(t), a = ANS.findLast(s => t >= s[0]), sats = u < 0.23;
   let f = ans(a[1], a[2], a[3]), p = { ...K.POSE0, ...(K.POSER.neutral || {}), rikt: 0.3 };
+  { const b = ANS[ANS.indexOf(a) - 1], k = mjuk((t - a[0]) / 0.18); if (b && k < 1) { const g = ans(b[1], b[2]);   // huvudet, öronen och armarna glider till nästa uttryck på 0,18 s, ögonen och munnen byter direkt (inga halva ögon)
+    for (const n of ['luta', 'strack']) f[n] = lerp(g[n], f[n], k); for (const n of ['oron', 'armar']) f[n] = f[n].map((v, i) => lerp(g[n][i], v, k)); } }
   [f, p] = K.vila(f, p, t); f.titt = a[3];
   if (!sats) { p.rikt = rikt ? 0.4 * rikt : t < KNYT[1] + 0.05 && t > K13 + 0.9 ? -0.3 : 0.3; p.armar = [70 * luft, 70 * luft]; }
   if (t > TAG && t < KNYT[0]) p.armar = [40, 40 + 25 * luft];   // bär repet
@@ -228,7 +233,7 @@ const SKUTTY = t => 0.04 * Math.max(0, ...[0, 1].map(i => { const a = SKUTTSATE[
 // ---- lera: stänket när vagnen lossnar, klicken som flyger upp och landar på nosen ----
 const klump = (w, h, s = 1) => { const c = duk(w, h), x = c.getContext('2d'), form = e => { x.beginPath(); for (let i = 0; i <= 40; i++) { const v = i / 20 * PI, k = 1 + 0.08 * Math.sin(3 * v + 1) * s; x.lineTo(w / 2 + (w * 0.44 - e) * k * Math.cos(v), h / 2 + (h * 0.44 - e) * k * Math.sin(v)); } x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.fillStyle = LERA; form(w * 0.08); x.fill(); x.fillStyle = '#B58C62'; x.beginPath(); x.ellipse(w * 0.4, h * 0.36, w * 0.1, h * 0.07, -0.4, 0, 7); x.fill(); return tex(c); };
-const STANK = Array.from({ length: 8 }, (_, i) => ({ m: fri(klump(64, 48), 0.016 - 0.003 * (i % 3), 0.012), vx: -0.32 + 0.09 * i, vy: 0.5 + 0.18 * ((i * 0.618) % 1), z: 0.03 + 0.02 * (i % 2) }));
+const STANK = Array.from({ length: 6 }, (_, i) => ({ m: fri(klump(64, 48), 0.03 - 0.004 * (i % 3), 0.022 - 0.003 * (i % 3)), vx: -0.32 + 0.126 * i, vy: 0.5 + 0.18 * ((i * 0.618) % 1), z: 0.03 + 0.02 * (i % 2) }));
 const KLICK = fri(klump(96, 80, 1.6), 0.03, 0.025), KLICK0 = TL + 0.08, KLICK1 = S('18') + 0.3;
 const RUND = fri(APT, 190 * SP, 218 * SP), TAGET = 0, TRILL = fri(APT, 190 * SP, 218 * SP), TRILLN = 4, AR = 0.5 * 218 * SP, ASK = KSK(0.03);   // TRILL: äpplet som trillar av (APPLEN[4], främre raden längst bak)   // äpplet hästen tar ur vagnen (APPLEN[TAGET], bakre raden längst till vänster)
 // lera på traktorn (Sanna 2026-12-17: "add more splatter of mud to the tractor"): klickar flyger från vagnens hjul och fastnar på traktorns bakdel och sida
@@ -280,9 +285,9 @@ async function bildruta(t) {
   REM.visible = RING.visible = hl.pose.sele && !!vp;
   if (REM.visible) { const a = HAST.punkt(HAST.SELE, hl.pose), z = hl.z + 0.012; let b, sag = 0.002;
     if (t < LOSS) { const d = vagnPunkt(...DRAG); b = [d.x, d.y]; }
-    else {   // lossnar: ringen hoppar av kroken, linan faller till marken och släpar efter hästen, kortare och kortare
-      const d = vagnPunkt(...DRAG), u = k01((t - LOSS) / 0.4), k = mjuk(k01((t - BACK[0]) / (BACK[1] - BACK[0]))), mark = SIDA + 0.006, lx = lerp(Math.max(0.05, d.x - HAST.punkt(HAST.SELE, hastLage(LOSS).pose)[0]), 0.05, k);
-      b = [a[0] + lx, lerp(d.y + 0.012 * Math.sin(PI * Math.min(1, u * 2)), mark, u * u)]; sag = lerp(0.002, 0.012, u); }
+    else {   // lossnar: ringen hoppar av kroken, faller till marken vid vagnen och ligger kvar tills hästen har backat förbi, sedan släpar den efter
+      const d = vagnPunkt(...DRAG), u = k01((t - LOSS) / 0.4), mark = SIDA + 0.006;
+      b = [Math.min(d.x, a[0] + 0.05), lerp(d.y + 0.012 * Math.sin(PI * Math.min(1, u * 2)), mark, u * u)]; sag = lerp(0.002, 0.012, u); }
     REM.satt(a, b, sag, z); RING.position.set(b[0], b[1], z + 0.001); }
   // kaninen
   const kn = kaninen(t); KAN.visible = !!tp; K.rita(G, kn.f, kn.p);
@@ -297,11 +302,12 @@ async function bildruta(t) {
     // bärs i högra tassen (repet släpar bakåt mot traktorn), läggs runt dragstången från KNYT[0]; bakom kroppen syns det inte
     const d = vagnPunkt(...DRAG); let b = [d.x, d.y], sag;
     if (t < KNYT[0] + 0.5) { const e = G.querySelector('.arm-r'), q = new DOMPoint(...K.HAND.r).matrixTransform(G.getScreenCTM().inverse().multiply(e.getScreenCTM())), w = FIG.fig2varld([q.x, q.y]), k = mjuk((t - KNYT[0]) / 0.5); b = [lerp(w.x, d.x, k), lerp(w.y, d.y, k)]; sag = 0.03; }
-    else { const sp = Math.max(drar(t), t > TL ? 0.6 + 0.4 * bump(S('23'), S('24'), t, 0.5) : 0); sag = lerp(0.045, 0.002, sp); }
+    else { const sp = t < TL - 0.15 ? drar(t) : Math.max(1 - mjuk(k01((t - TL - 0.5) / 0.4)), 0.6 + 0.4 * bump(S('23'), S('24'), t, 0.5));   // spänt tills vagnen står (TL + 0,5)
+      sag = lerp(0.045, 0.002, sp); }
     REPET.satt([krok.x, krok.y], b, sag, rz); KNUTAR[0].position.set(krok.x, krok.y, rz + 0.001); KNUTAR[1].position.set(b[0], b[1], rz + 0.001); KNUTAR[1].visible = t > KNYT[0] + 0.5; }
   // stänket och klicken
   for (const { m, vx, vy, z } of STANK) { const u = t - TL - 0.02, y = 0.02 + vy * u - 1.6 * u * u; m.visible = vp && u > 0 && y > 0 && u < 1; if (m.visible) { const h = vagnPunkt(409.5, 795); m.position.set(h.x + vx * u, SIDA + y, vp[1] + z); m.rotation.z = u * 6 * vx; } }
-  KLICK.visible = t > KLICK0 && t < KLICK1; if (KLICK.visible) { const u = (t - KLICK0) / (KLICK1 - KLICK0), h = vagnPunkt(409.5, 795), n = FIG.fig2varld([512, 412]); KLICK.position.set(lerp(h.x, n.x, u), lerp(SIDA + 0.03, n.y, u) + 1.0 * 4 * u * (1 - u), lerp(vp[1] + 0.03, n.z + 0.004, u)); KLICK.rotation.z = 9 * u; }
+  KLICK.visible = t > KLICK0 && t < KLICK1; if (KLICK.visible) { const u = (t - KLICK0) / (KLICK1 - KLICK0), h = vagnPunkt(409.5, 795), n = FIG.fig2varld([512, 412]); KLICK.position.set(lerp(h.x, n.x, u), lerp(SIDA + 0.03, n.y, u) + 0.5 * 4 * u * (1 - u), lerp(vp[1] + 0.03, n.z + 0.004, u)); KLICK.rotation.z = 9 * u; KLICK.scale.setScalar(lerp(1.7, 1, u)); }   // stor i luften, lika stor som klicken på nosen när den landar
   for (const lk of TLERA) { const u = (t - lk.t0 + 0.42) / 0.42, mal = tp && TRAKG.localToWorld(v3(tx(lk.x), ty(lk.y), 0.03)), h = vp && vagnPunkt(409.5, 795);
     lk.f.visible = !!(tp && vp) && u > 0 && u < 1; if (lk.f.visible) { lk.f.position.set(lerp(h.x, mal.x, u), lerp(SIDA + 0.03, mal.y, u) + 0.22 * 4 * u * (1 - u), lerp(vp[1] + 0.03, mal.z, u)); lk.f.rotation.z = 8 * u; }
     const k = k01((t - lk.t0) / 0.12); lk.m.visible = !!tp && k > 0; lk.m.scale.set(1.25 - 0.25 * k, 0.7 + 0.3 * k, 1); }

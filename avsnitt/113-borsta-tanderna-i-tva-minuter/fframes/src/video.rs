@@ -17,6 +17,8 @@ use std::{f64::consts::PI, sync::LazyLock};
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
+/// 116 på bondgården (featuren `bondgard`): det som skiljer i rollernas logik, resten står i djuren-filerna. 113 är orörd.
+const GARD: bool = cfg!(feature = "bondgard");
 type S<'a> = Svgr<'a>;
 type C<'c, 'a, 'm> = &'c FFramesContext<'a, 'm>;
 
@@ -266,7 +268,8 @@ fn borstar(i: usize, [x, y, upp, gap, blund, le]: [f64; 6], ta: Vec<f64>, gl: f6
     f.ovrigt.insert("glimt".into(), json!(gl));
     f.ovrigt.insert("tandGlans".into(), json!(1.));
     // skumskägget på "lite mer" (radens slag 32–40, i den egna rundan och i runda 4): växer fram till ekot och är borta när munnen ler
-    f.ovrigt.insert("skagg".into(), json!(ny(&[(32.6, 0.), (37., 1.), (40.2, 1.), (41., 0.)], u)));
+    // (116: de första kloten kommer ihop på 0,3 s, annars är skägget först en lös prick under munnen)
+    f.ovrigt.insert("skagg".into(), json!(ny(if GARD { &[(32.6, 0.), (33.1, 0.35), (37., 1.), (40.2, 1.), (41., 0.)] } else { &[(32.6, 0.), (37., 1.), (40.2, 1.), (41., 0.)] }, u)));
     f.glad = [blund; 2];   // ögonen byter mellan öppna och glada bågar på 0,1 s (0,16 slag), aldrig i takt med munnens långsamma blandning
     let mut p = hall(i, &f, x + 0.04 * gn + if f.mun[0] > 1. { SKAK_MUN * sk * upp / mun(i, &f).1[0] } else { 0. }, y, upp, &[("borstV", json!(1.5 * gn * upp)), ("skum", json!(skum * upp)), ("bubblor", json!({ "k": upp * kl(0., 1., skum / 0.5), "t": t }))]);
     p.skak = [sk, 0.3 * v * (PI * (u - 0.3)).cos()];
@@ -501,7 +504,9 @@ fn lage(i: usize, t: f64) -> (Ansikte, Pose, f64) {
         let (f, p) = if t < RUNDA[i] {
                 let mut f = stangd(i, titta(if t < RUNDA[1] { 0 } else { 1 }));
                 // alligatorn klappar mjukt i takt när zebran börjar (händerna möts på slagen 49,56, 50,18 och 50,81)
-                let mut p = if i == 2 && (48.31..52.06).contains(&t) { let mut k = r.klappa((t - 48.31) * 0.5 / SLAG); k.gnista = 0.; k } else { r.pose0() };
+                // (hästens bruna armar syns inte mot kroppen, bara hovarna över mulen: den svajar som de andra, med glada ögon på ekot)
+                if GARD && i == 2 { f.glad = [glad; 2]; }
+                let mut p = if !GARD && i == 2 && (48.31..52.06).contains(&t) { let mut k = r.klappa((t - 48.31) * 0.5 / SLAG); k.gnista = 0.; k } else { r.pose0() };
                 p = vag(&mut f, p);
                 (f, p)
             }
@@ -519,8 +524,10 @@ fn lage(i: usize, t: f64) -> (Ansikte, Pose, f64) {
             else { slut(i, t) };
         (f, p, DJUR[i].x)
     };
-    // ögonen byter mellan öppna och glada bågar i en ruta: halvvägs i en blandning syns båda på en gång som en brun fläck
     let mut f = f;
+    // åsnans leende är bredare än tassarna: i tittut drar det ihop sig bakom dem
+    if GARD && i == 0 { let k = gomd(i, t); f.le = mix(f.le, 0.5, k); f.le_bred = mix(f.le_bred, 0.5, k); }
+    // ögonen byter mellan öppna och glada bågar i en ruta: halvvägs i en blandning syns båda på en gång som en brun fläck
     f.glad = f.glad.map(|g| if g > 0.5 { 1. } else { 0. });
     // blinkningen: rena ögon (öppna eller slutna, inga halva ögonlock, som ser stränga ut); glada bågar och kawaii-ögon blinkar inte
     let f = if f.glad[0] > 0.5 || f.kawaii > 0.5 { f } else { r.rena_ogon(&f, t) };
@@ -873,7 +880,8 @@ fn helbild<'a>(ctx: C<'_, 'a, '_>, l: &[(Ansikte, Pose, f64); 3], z: f64, t: f64
     vec![
         pa_vagg("vaggskap.png", 182., 166., 280., (945., 623.), 14., 0.),
         pa_vagg("tavlan.png", 536., 198., 160., (680., 679.), 20., -3.),
-        pa_vagg("handduk-krok.png", 1602., 292., 160., (538., 1033.), 50., 0.),
+        // hästens munbild: handduken ligger rakt bakom tandraden uppe till höger, och de gula tänderna syns dåligt mot den
+        if GARD && bara == Some(2) && z == MUN_Z[2] { Svgr::empty() } else { pa_vagg("handduk-krok.png", 1602., 292., 160., (538., 1033.), 50., 0.) },
         if bara.is_some() { Svgr::empty() } else { rumsbubblor(t) },
         if z == HEL[0] { speglingar(ctx, l, l.each_ref().map(|d| d.2), z, t) } else { Svgr::empty() },
         kanan,
@@ -966,8 +974,11 @@ impl Video for Filmen {
                 let (gs, gd) = if let Tand(_) = utsnitt { (0.75, 0.6) } else { (1.6, 0.) };
                 let pling: Vec<S<'a>> = { nar.iter().enumerate().map(|(j, uj)| { let (q, (c, hw)) = (((u - uj) * SLAG - 0.12) / 0.5, tand_plats(i, x, j)); let c = med(i, x, &l[i].0, &l[i].1, [c[0] + gd * hw, c[1] - gd * hw]);
                     if (0. ..1.).contains(&q) { stjarna(c[0], c[1], gs * hw * (PI * q).sin()) } else { Svgr::empty() } }).collect() };
-                (k, [x, 600., 600., 420.], std::iter::once(if SKEN[i] { svgr!(<ellipse cx={x + 20.} cy="600" rx="330" ry="330" fill="url(#sken)" clip-path="url(#vagg)" />) } else { Svgr::empty() }).chain(std::iter::once(stralar(x, m[1] - 50., ler, t))).chain(helbild(ctx, &l, k[0], t, Some(i))).chain(std::iter::once(svgr!(<g>{svep}{pling}</g>))).collect(),
-                    if t < MUGGEN { bubblor(t) } else { Svgr::empty() })
+                // bubblorna i de nära bilderna; i 116 bakom djuret (utom i närbilden på tänderna, där det fyller hela bilden)
+                let bubb = if t < MUGGEN { bubblor(t) } else { Svgr::empty() };
+                let (bakom, over) = if GARD && !matches!(utsnitt, Tand(_)) { (svgr!(<g transform={format!("translate({:.3} {:.3}) scale({:.5})", k[1] - 960. / k[0], k[2] - 540. / k[0], 1. / k[0])}>{bubb}</g>), Svgr::empty()) } else { (Svgr::empty(), bubb) };
+                (k, [x, 600., 600., 420.], std::iter::once(if SKEN[i] { svgr!(<ellipse cx={x + 20.} cy="600" rx="330" ry="330" fill="url(#sken)" clip-path="url(#vagg)" />) } else { Svgr::empty() }).chain(std::iter::once(stralar(x, m[1] - 50., ler, t))).chain(std::iter::once(bakom)).chain(helbild(ctx, &l, k[0], t, Some(i))).chain(std::iter::once(svgr!(<g>{svep}{pling}</g>))).collect(),
+                    over)
             }
             Tre | Runt => (if utsnitt == Tre { TRE } else { RUNT }, [960., 620., 820., 480.], [stralar(960., 560., mjuk((t - if t < SIST[0] { 156. } else { SIST[1] }) / 0.35), t), rumsbubblor(t), speglingar(ctx, &l, [0, 1, 2].map(|i| 960. + (i as f64 - 1.) * TRIO_D), TRE[0], t)].into_iter().chain([0, 2, 1].into_iter().map(|i| djur(ctx, i, 960. + (i as f64 - 1.) * TRIO_D, TRE[0], &l[i].0, &l[i].1, t))).collect(), Svgr::empty()),
         };

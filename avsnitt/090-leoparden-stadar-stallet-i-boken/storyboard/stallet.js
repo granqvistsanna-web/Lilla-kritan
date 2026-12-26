@@ -207,11 +207,11 @@ export async function byggStallet(scen) {
     stall: () => [v3(MITT, 0.46, 1.35), v3(MITT, 0.32, SZ), 31],
     hast: () => [v3(VDX + 0.04, 0.33, 0.95), v3(VDX + 0.04, 0.23, SZ), 30],
     asna: () => [v3(HDX + 0.03, 0.33, 0.95), v3(HDX + 0.03, 0.23, SZ), 30],
-    traktor: () => [v3(TX - 0.14, 0.4, 1.32), v3(TX - 0.14, 0.29, 0.05), 31],   // större traktor (feedback 0:25)
+    traktor: () => [v3(TX - 0.22, 0.4, 1.32), v3(TX - 0.22, 0.29, 0.05), 31],   // större traktor (feedback 0:25); −0,14 → −0,22: bokens kant och rummet syntes till höger
     ho: () => [v3(HX, 0.28, 0.72), v3(HX, 0.17, -0.12), 30],
     ho2: () => [v3(-0.42, 0.38, 1.1), v3(-0.42, 0.26, -0.15), 31],
     halv: x => [v3(x, 0.3, 0.95), v3(x, 0.22, 0.1), 30],
-    nara: x => [v3(x, 0.3, 0.68), v3(x, 0.27, 0.13), 28],
+    nara: x => [v3(x, 0.33, 0.68), v3(x, 0.3, 0.13), 28],   // 3 cm högre: hattens topp var kapad (format/bildutsnitt.md)
     ritar: () => [v3(0.04, 0.36, 1.1), v3(0.04, 0.25, -0.02), 31],
     lyft: () => [v3(0.07, 0.36, 1.1), v3(0.07, 0.24, -0.05), 31],   // närmare (Sanna 2026-12-17), högen, leoparden och släpet i bild
     lyft2: () => [v3(-0.12, 0.38, 1.35), v3(-0.12, 0.24, -0.1), 31],   // rad 20d: bajset till vänster och släpet till höger, båda i bild (feedback 1:50)
@@ -221,7 +221,7 @@ export async function byggStallet(scen) {
     dorrar: () => [v3(MITT, 0.38, 1.15), v3(MITT, 0.25, -0.15), 31],
     ater: () => [v3(TRX - 0.05, 0.32, 1.0), v3(TRX - 0.05, 0.2, UTEZ), 31],   // hästen står längre till vänster (feedback 1:40)
     bajs: () => [v3(-0.4, 0.36, 1.05), v3(-0.4, 0.21, UTEZ), 31],   // rad 20b: hästens dörr till vänster, bajset och hästen till höger (boken.js)
-    hobal: () => [v3(BX + 0.1, 0.34, 0.95), v3(BX + 0.1, 0.22, 0.0), 30],
+    hobal: () => [v3(BX + 0.24, 0.36, 1.1), v3(BX + 0.24, 0.22, 0.0), 30],   // balen till vänster och hela leoparden (0,38) till höger
   };
   return { U, K, flytta, HAGEN, STALLET, SX, SZ, sx, sy, VDX, HDX, MITT, HAST, ASNA, HASTT, ASNAT, HASTD, ASNAD, DORRP, ritaDorr, ritaUte, DUK, DTEX, KD, LUCKOR, luckor, HASTUTE, ASNAUTE, djuren, GAMMALT, NYTT, HX, HZ, HOG, TRAGET, TRX, TRZ, UTEZ, BAJSX, BAJSZ, BAJS, TIPPHO,
     TH, TX, TZ, TSANK, tY, tXp, TBAK, TTAK, TFRAM, HJUL, SLAP, LASS, FORDON, BX, BZ, HOBAL, VY };

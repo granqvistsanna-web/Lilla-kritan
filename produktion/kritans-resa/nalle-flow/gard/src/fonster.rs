@@ -49,6 +49,8 @@ const SAKER: [Sak; 3] = [
     Sak { bild: "form-morot.png", kontur: include_str!("../data/morot.json"), wh: [556., 937.], s: 0.8, mitt: [1215., 480.], botten: "#A9D46C", platta: "#C6E594", plr: [520., 430.], linje: "hsl(20 80% 27%)", rit: 4.4, vanta: [400., 60.], r: ["24", "25", "26"] },
     Sak { bild: "form-lada.png", kontur: include_str!("../data/lada.json"), wh: [890., 874.], s: 0.82, mitt: [1190., 498.], botten: "#4DB8B4", platta: "#7ACFC9", plr: [610., 430.], linje: "hsl(6 62% 27%)", rit: 4.8, vanta: [400., -200.], r: ["27", "28", "29"] },
 ];
+/// dörröppningen i form-lada.png, innanför den vita karmen (bildens px)
+const DORR: &str = "M259 461 L254 560 L253 650 L255 750 L259 833 L632 833 L637 740 L637 600 L633 480 L632 459 Z";
 struct Tid { t0: f64, inn: f64, rit: [f64; 2], fraga: f64, fyll: [f64; 2], pop: f64, namn: f64, liv: f64, fakta: f64, /* kon vid höstacken och ladan (kliver fram), nästa sanna sak, och moroten upp ur jorden */ ko: f64, mer: f64, upp: f64, mer2: f64, slut: f64 }
 struct FikaT { tid: Vec<Tid>, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, mjolk: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64 }
 fn fikan(kritan: &mut Kritan<'static>) -> FikaT {
@@ -137,7 +139,7 @@ impl FonsterFilm {
         let v = t - q.m_fakta; l.huvud += 4. * (TAU * 0.8 * v).sin() * fonster(v, 0.3, 1.5, 0.3); l.ora += 16. * (TAU * 1.3 * v).sin() * fonster(v, 1.8, 3.9, 0.25);      // hornen, sedan öronen
         l.tuss = fonster(u, 1.25, 1e3, 0.25) * (1. - mjuk((u - 2.6) / 2.8)); l.hdy += 5. * tugg * (2. * v).sin();
         let gomd = mjuk((t - q.kliv[0]) / 0.4);
-        let djur = if t >= q.kliv[0] + 0.3 { self.ko.rita(&l, x, y, s, ctx) } else { self.ko.del("svans", 9. * (TAU * t / 1.5).sin(), 1498. - 120. * gomd, MARK - 172., 0.78, ctx) };
+        let djur = if t >= q.kliv[0] + 0.3 { self.ko.rita(&l, x, y, s, ctx) } else { self.ko.del("svans", /* roten bakom busken, bara tofsen sticker ut */ -25. + 9. * (TAU * t / 1.5).sin(), 1395. - 120. * gomd, MARK - 236., 0.78, ctx) };
         // tuvan kon äter av: lägre när en tuss är borta
         let tuva = self.bild("gard-gras.png", 498. / 253., 805., MARK + 22., 96. - 26. * mjuk((u - 1.2) / 0.3), ctx);
         fframes::svgr!(<g>{djur}{self.bild("gard-buske-nara.png", 527. / 290., 1262., MARK + 14., 318., ctx)}{tuva}</g>)
@@ -175,7 +177,8 @@ impl FonsterFilm {
         let v = t - q.m_fakta; l.huvud += 7. * (TAU * 1.5 * v).sin() * fonster(v, 0.5, 2.4, 0.25);      // kammen gungar
         let mam = fonster(t, q.mamma - 0.3, q.k2 - 0.2, 0.3); l.huvud += 9. * mam; l.hdx += 14. * mam; l.glad = l.glad.max(mam);      // lutar huvudet mot kycklingen
         let p: f64 = PICK.iter().map(|&a| fonster(u, a - 0.24, a + 0.1, 0.22)).sum::<f64>().min(1.);
-        l.lut = 48. * p; l.ned += 78. * p; l.huvud += 26. * p; l.hdx = -100. * p; l.hdy += 48. * p; l.svans += 8. * p;
+        // kroppen lutar men sjunker inte: benen syns hela tiden, och huvudet når ner till gruset
+        l.lut = 38. * p; l.huvud += 26. * p; l.hdx = -140. * p; l.hdy += 200. * p; l.svans += 8. * p;
         let gomd = mjuk((t - q.kliv[0]) / 0.35);
         // bara kammen över kanten: huvudet guppar upp och ner bakom korgen
         let djur = if t >= q.kliv[0] + 0.3 { self.hona.rita(&l, x, MARK - 20. * (1. - k), s, ctx) }
@@ -228,15 +231,15 @@ impl FonsterFilm {
     }
 
     fn gardin(&self, t: f64) -> f64 { let f = &self.fika; mjuk((t - f.ner[0]) / (f.ner[1] - f.ner[0])) - mjuk((t - f.upp[0]) / (f.upp[1] - f.upp[0])) }
-    /// kon i fikapausen: går fram från höger till x, fötterna på y. Vid höstacken äter den, i ladans dörr tittar den ut
-    fn fika_ko<'a>(&self, i: usize, t: f64, x: f64, y: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    /// kon i fikapausen: går fram från höger (x0) till x, fötterna på y. Vid höstacken äter den, i ladans dörr tittar den ut
+    fn fika_ko<'a>(&self, i: usize, t: f64, [x0, x]: [f64; 2], y: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (f, d) = (&self.fika, &self.fika.tid[i]); if t < d.ko { return Svgr::empty(); }
         let gul = if i == 2 { f.mjolk + 1.2 } else { INGEN };      // "… kommer från kon!"
-        let q = T { kliv: [d.ko - 0.3, d.ko + if i == 0 { 1.4 } else { 2.5 }], pop: gul, k3: INGEN, tut: INGEN, ..self.t[3] };
+        let q = T { kliv: [d.ko - 0.3, d.ko + if i == 0 { 1.4 } else { 1.6 }], pop: gul, k3: INGEN, tut: INGEN, ..self.t[3] };
         let (k, ben, ned) = self.gang(&q, t, 1.9, 30.); let mut l = self.bas(&q, t, 0.4); l.ben = ben; l.ned = ned;
         if i == 0 { let u = t - d.mer; let ner = mjuk((u - 1.3) / 0.6); let tugg = ner * mjuk((u - 1.9) / 0.3); let v = TAU * 1.5 * t; l.hdy += 150. * ner + 5. * tugg * (2. * v).sin(); l.huvud -= 5. * ner; l.mdx = 8. * tugg * v.sin(); l.gap = 0.3 * tugg * (0.5 - 0.5 * (2. * v).cos()); }
-        else { l.hdy += 30. * bump(t, d.mer + 1.7, 0.6); l.glad = 1.; }
-        self.ko.rita(&l, 2150. + (x - 2150.) * k, y, s, ctx)
+        else { l.hdy += 30. * bump(t, d.mer + 1.7, 0.6); l.glad = 1.; l.bl *= 1. - fonster(t, d.fakta, d.fakta + crate::l(SAKER[2].r[2]), 0.15); }      // blundar på "Här sover djuren"
+        self.ko.rita(&l, x0 + (x - x0) * k, y, s, ctx)
     }
     /// saken när den är ifylld: höstacken ger efter mjukt, moroten sjunker ner i jorden, kycklingen lägger sig vid ladan
     fn sak<'a>(&self, i: usize, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -247,15 +250,20 @@ impl FonsterFilm {
         let bild = || fframes::svgr!(<g>{gulkrita::kontur("sak", bild().into_iter().collect(), t - d.pop, 17. / k.s, [w / 2., h / 2.], [0., 0., w, h])}{Svgr::from(bild())}</g>);
         match i {
             0 => { let e = mjuk(u / 0.4) * (0.5 - 0.5 * (TAU * u / 1.9).cos()) * 0.055;
-                fframes::svgr!(<g><g transform={format!("translate({} {fot:.1}) scale({:.4} {:.4}) translate({} {})", m[0], s * (1. + 0.7 * e), s * (1. - e), -w / 2., -h)}>{bild()}</g>{self.fika_ko(0, t, 1645., fot + 6., 0.5, ctx)}</g>) }
+                fframes::svgr!(<g><g transform={format!("translate({} {fot:.1}) scale({:.4} {:.4}) translate({} {})", m[0], s * (1. + 0.7 * e), s * (1. - e), -w / 2., -h)}>{bild()}</g>{self.fika_ko(0, t, [2150., 1645.], fot + 6., 0.5, ctx)}</g>) }
             1 => { // jorden kommer upp underifrån, sedan sjunker moroten: bara blasten syns. Allt under jordens överkant döljs av jorden
                 let dra = mjuk((t - d.upp) / 0.7); let jord = mjuk(u / 0.6) * (1. - 0.42 * dra); let ner = mjuk((u - 0.55) / 1.1) * (1. - dra); let vaj = 5. * (TAU * 0.9 * (t - d.mer)).sin() * fonster(t, d.mer, d.upp, 0.4); let (jw, jh) = (1120., 425.); let jy = 936. - jh * jord + 60.;
                 let y = m[1] + 322. * ner - 26. * bump(u, 0.35, 0.3);
                 fframes::svgr!(<g><clipPath id="over-listen"><rect x="0" y="-100" width="1920" height="1042" /></clipPath><g clip-path="url(#over-listen)"><g transform={format!("translate({} {y:.1}) rotate({:.2}) scale({s:.4}) translate({} {})", m[0], vaj + 2.5 * (TAU * 2.2 * u).sin() * bump(u, 0.55, 1.1) + 3. * (TAU * 2.4 * (t - d.upp)).sin() * bump(t, d.upp, 0.9), -w / 2., -h / 2.)}>{bild()}</g>
                     {Svgr::from(ctx.get_image("gard-jord.png").map(|im| fframes::svgr!(<image href={im.href()} x={m[0] - jw / 2.} y={jy} width={jw} height={jh} opacity={if u > 0. { 1. } else { 0. }} preserveAspectRatio="none" />)))}</g></g>) }
             _ => { let v = (u / 1.9).clamp(0., 1.); let ner = mjuk((u - 2.0) / 0.6); let x = 1870. + (1560. - 1870.) * mjuk(v); let gar = if v < 1. && v > 0. { 1. } else { 0. };
-                let y = fot + 22. - 12. * gar * (TAU * 2.4 * u).sin().abs() + 34. * ner; let bl = 1. - mjuk((u - 2.3) / 0.35);
-                fframes::svgr!(<g><g transform={format!("translate({} {}) scale({s:.4}) translate({} {})", m[0], m[1], -w / 2., -h / 2.)}>{bild()}</g>{self.fika_ko(2, t, 1207., fot + 4., 0.4, ctx)}
+                let y = fot + 22. - 12. * gar * (TAU * 2.4 * u).sin().abs() + 19. * ner; let bl = 1. - mjuk((u - 2.3) / 0.35);
+                // dörrarna är bildens egna: varje halva glider in bakom väggen, och det är mörkt innanför. Kon kommer inifrån, bakom den högra dörrkarmen
+                let upp = mjuk((t - d.ko) / 0.6); let karm = m[0] + (635. - w / 2.) * k.s;
+                let halva = |id: &str, x: f64, bredd: f64, dx: f64| fframes::svgr!(<g transform={format!("translate({:.1} 0)", dx * upp)}><clipPath id={id.to_string()}><rect x={x} y="450" width={bredd} height="390" /></clipPath><g clip-path={format!("url(#{id})")}>{Svgr::from(ctx.get_image(k.bild).map(|im| fframes::svgr!(<image href={im.href()} width={w} height={h} />)))}</g></g>);
+                let dorr = if upp > 0. { fframes::svgr!(<g><clipPath id="dorren"><path d={DORR} /></clipPath><g clip-path="url(#dorren)"><path d={DORR} fill="#4A332B" />{halva("dorr-v", 250., 195., -195.)}{halva("dorr-h", 445., 195., 195.)}</g></g>) } else { Svgr::empty() };
+                fframes::svgr!(<g><g transform={format!("translate({} {}) scale({s:.4}) translate({} {})", m[0], m[1], -w / 2., -h / 2.)}>{bild()}{dorr}</g>
+                    <clipPath id="karmen"><rect x="0" y="0" width={karm} height="1080" /></clipPath><g clip-path="url(#karmen)">{self.fika_ko(2, t, [1580., 1331.], fot - 10., 0.4, ctx)}</g>
                     <clipPath id="pa-marken"><rect x="0" y="0" width="1920" height={fot + 24.} /></clipPath>
                     {if u > 0. { fframes::svgr!(<g clip-path="url(#pa-marken)">{docka::kyckling(x, y, /* liten bredvid kon */ 130. * (1. + 0.02 * ner * (TAU * u / 2.6).sin()), 5. * gar * (TAU * 2.4 * u).sin() - 5. * ner, bl, ctx)}</g>) } else { Svgr::empty() }}</g>) }
         }

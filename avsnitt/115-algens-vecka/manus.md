@@ -76,7 +76,7 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 05 | Helbild, älgen går med ryggsäcken. Märket *måndag* | Jag vet! Går! | `pop`, `steg` |
 | 06 | Klädhängaren glider in. Älgen stannar, sträcker sig och hänger ryggsäcken på en knopp | På måndag går älgen till förskolan. | `landa-mjuk` |
 | | Svar: älgen klappar ryggsäcken och nickar, mallig | | `brum-glad-4` |
-| 06k **ny** | Helbild: kaninen och lammet står vid krokarna och ser på älgen, älgen ser dem och blir jätteglad | Helgen är slut. Nu får älgen träffa kompisarna! | – |
+| 06k **ny** | Helbild: älgen har hängt upp väskan. Kaninen och lammet springer in från höger, bromsar och tar två lugna glädjehopp var, älgen blir jätteglad (Sanna 2026-12-26: *"have friends run in and jump after hanging bag playful"*) | Helgen är slut. Nu får älgen träffa kompisarna! | – |
 | 06h **ny** | Kaninen vinkar, sedan lammet, och älgen vinkar tillbaka (armen bakom kroppen) | Hej, kaninen! Hej, lammet! | `kanin-gullig-2`, `ba-gullig-1`, `brum-glad-2` |
 | 07 | Älgen tittar åt höger och går förbi kompisarna, som vinkar hej då och står kvar. Skarven glider genom bilden, gult ut, korall in. Raden är 1 s längre, så att kompisarna ryms på måndagens vägg | Hej då, måndag! | `steg` |
 | **Tisdag · målar** | | | |
@@ -180,7 +180,7 @@ Gissningsleken, meningen och de fasta replikerna är orörda. Varje dag får **e
 
 | Rad | Bild (oförändrad) | Malin säger (ny) |
 |---|---|---|
-| 06k (ny rad) | kaninen och lammet står vid krokarna, älgen ser dem | Helgen är slut. Nu får älgen träffa kompisarna! |
+| 06k (ny rad) | kaninen och lammet springer in och hoppar, älgen ser dem | Helgen är slut. Nu får älgen träffa kompisarna! |
 | 06h (ny rad) | kaninen vinkar, lammet vinkar, älgen vinkar tillbaka | Hej, kaninen! Hej, lammet! |
 | 11s | älgen fnissar med en röd prick på mulen, sedan torkar den bort den | Oj! Färg på mulen! |
 | 19s | älgen och kaninen ser på varandra och ler | Det är roligt att leka med en kompis. |
@@ -191,7 +191,7 @@ Gissningsleken, meningen och de fasta replikerna är orörda. Varje dag får **e
 
 - **Godkända av Sanna 2026-12-26** (*"Godkänn replikerna"*). De ligger i [`rost.txt`](rost.txt) (06k, 06h, 11s, 19s, 25s, 30s, 37s och den längre 43) och spelas in med resten 28/12; `rost-nya.txt` är borttagen. Bilden är inte godkänd än (sjätte förhandsvisningen).
 - **Tiden:** meningen börjar efter älgens ljud (lördagen efter att vattnet är avskakat, tisdagen före torkningen). Fyra rader blev längre och måndagen fick två nya rader, filmen 5:21 (förut 5:05). Utom på måndagen är inga rörelser ändrade, älgen står kvar medan Malin talar.
-- **Kompisarna på måndagen** (Sanna 2026-12-26: *"add the rabbit on monday"*, *"and add lamm"*): **kaninen och lammet** står vid krokarna, till höger om klädhängaren och närmare väggen än älgens väg (`KOMPIS` och `kompisar()` i `veckan.rs`). De ser på älgen hela tiden, vinkar när Malin hälsar (kaninen med 112:s lägre vinkning, lammet med riggens) och vinkar hej då när älgen går förbi framför dem. Kaninen ritas som i sandlådan, lammet med `kritan::ludde` (bilderna ur `lammet-ludde/premium/cut-krita`, 62 % så att kroppen blir lika stor som kaninens). Älgen ser dem, blir jätteglad och vinkar (`halsar()`). Provet `kompisarna_pa_mandagens_vagg` håller dem på måndagens vägg när röstens tider byts. Tre figurer är formatets tak.
+- **Kompisarna på måndagen** (Sanna 2026-12-26: *"add the rabbit on monday"*, *"and add lamm"*): **kaninen och lammet** springer in till krokarna när väskan hänger (ändrat efter sjätte förhandsvisningen, se [`LAGE.md`](LAGE.md)) och står till höger om klädhängaren, strax bakom älgens väg (`KOMPIS` och `kompis()` i `veckan.rs`). De ser på älgen hela tiden, vinkar när Malin hälsar (kaninen med 112:s lägre vinkning, lammet med riggens) och vinkar hej då när älgen går förbi framför dem. Kaninen ritas som i sandlådan, lammet med `kritan::ludde` (bilderna ur `lammet-ludde/premium/cut-krita`, 62 % så att kroppen blir lika stor som kaninens). Älgen ser dem, blir jätteglad och vinkar (`halsar()`). Provet `kompisarna_pa_mandagens_vagg` håller dem på måndagens vägg när röstens tider byts. Tre figurer är formatets tak.
 - **Inte gjort:** kompisarnas ryggsäckar på de andra knopparna (det finns bara en ryggsäcksbild), och tisdagens hjärta *till kompisarna*.
 
 ## Rösten

@@ -46,7 +46,7 @@ fn sving(fig: &Fig, i: usize, mal: Hand, k: f64) -> Hand {
     let th = |r: f64| (if i == 0 { -r } else { 180. + r }).to_radians();
     let (l, (t0, t1)) = ((h[0] - a[0]).hypot(h[1] - a[1]), (th(v.rikt), th(rikt)));
     let runt = [v.mal[0] + l * (t1.cos() - t0.cos()), v.mal[1] + l * (t1.sin() - t0.sin())];
-    Hand { mal: mix2(runt, mal.mal, e(k, 0.35, 1.)), rikt, k: 1. }
+    Hand { mal: mix2(runt, mal.mal, e(k, 0.35, 1.)), rikt, k: (k / 0.15).min(1.) }   // in ur vilan, så att armen framför kroppen tonas in (armar i video.rs)
 }
 pub fn hmix(a: Hand, b: Hand, k: f64) -> Hand { Hand { mal: mix2(a.mal, b.mal, k), rikt: mix(a.rikt, b.rikt, k), k: mix(a.k, b.k, k) } }
 
@@ -104,6 +104,8 @@ impl Fig {
         let par = |v: &serde_json::Value| [v[0].as_f64().unwrap(), v[1].as_f64().unwrap()];
         (par(&d["RIGG"][format!("arm-{n}")]), if self.gris { GRIS_HAND[i] } else { par(&d["HAND"][n]) })
     }
+    /// riktningen (`Hand::rikt`) från axeln till målet: armens rot hamnar vid axeln
+    pub fn fran_axeln(&self, i: usize, mal: P2) -> f64 { let a = self.arm(i).0; let g = (mal[1] - a[1]).atan2(mal[0] - a[0]).to_degrees(); if i == 0 { -g } else { g - 180. } }
     /// armens vila som Hand med k 1: samma plats och vinkel som riggens egen arm
     pub fn vila(&self, i: usize) -> Hand {
         let mut q = self.clone(); q.hand[i] = Hand::default();
@@ -181,7 +183,8 @@ pub fn tvattar(s: f64, u: f64) -> Fig {
     let visa = [hand(388., 498. + 3. * sv(0.6, u), -278., 1.), hand(636., 498. + 3. * sv(0.6, u), -278., 1.)];
     let mut fig = Fig::ny(f, p, VID_HF + 16. * skolj * (1. - upp), MARK);
     let under = [(-46., -350.), (22., -288.)].map(|(dx, rikt)| { let q = fig.nar([PIP[0] + dx + 6. * g, LAPP - 34.]); hand(q[0], q[1], rikt, 1.) });
-    fig.hand = std::array::from_fn(|i| { let h = hmix(hmix(gnugga[i], under[i], skolj), visa[i], upp); Hand { k: inn, ..h } });
+    // tassarna är nere igen innan kaninen börjar gå: gångens armar ritas av riggen, och två par armar syns annars samtidigt
+    fig.hand = std::array::from_fn(|i| { let h = hmix(hmix(gnugga[i], under[i], skolj), visa[i], upp); if s < 6. { Hand { k: inn, ..h } } else { sving(&fig, i, h, 1. - e(s, 6.2, 6.95)) } });
     fig
 }
 /// skummet på tassarna 0–1
@@ -192,34 +195,51 @@ pub const DX: f64 = 60.;
 pub const FS: f64 = 0.19;   // flaskan 163 px hög
 pub const PALL: (f64, P2) = (0.362, [-455., MARK - 547. * 0.362]);   // skala, bildens hörn
 pub const PALLTOPP: f64 = MARK - 543. * 0.362;
-/// flaskan: bottnens mitt i världen, lutning, tassens läge i sidled på flaskan, hur tom den är
-pub fn flaska(s: f64, u: f64) -> (P2, f64, f64, f64) {
-    let (sta, mun, visa) = ([-247., PALLTOPP], [DX, 571. + 857. * FS], [-236., 649.]);
+/// kaninen håller i flaskan (annars står den på pallen, bakom armen)
+pub fn haller_flaskan(s: f64) -> bool { (1.0..7.2).contains(&s) }
+/// flaskan: bottnens mitt i världen, lutning, hur tom den är. När kaninen dricker sitter nappen i munnen och flaskan lutar, mer ju tommare den är
+pub fn flaska(s: f64, u: f64) -> (P2, f64, f64) {
+    let tom: f64 = KLUNK.iter().map(|t| e(u, *t, t + 0.5) / KLUNK.len() as f64).sum();
+    let klunk: f64 = KLUNK.iter().map(|t| stund(u, *t, t + 0.55, 0.25)).sum();
+    let v = (mix(42., 66., tom) + 3. * klunk) * e(s, 1.3, 1.95) * (1. - e(s, 4.35, 4.95));
+    let fig = dricker_kropp(s, u);
+    let m = pa(fig.plats(), pa(fig.grupp(), pa(fig.ansikte(), MUN_FLASKA)));
+    let d = pa(vr(v), [0., (855. - NAPP) * FS]);
+    let (sta, mun, visa) = ([-247., PALLTOPP], [m[0] + d[0], m[1] + d[1]], [-236., 649.]);
     let (a, b, c) = (e(s, 1.0, 1.85), e(s, 4.4, 5.2), e(s, 6.5, 7.2));
     let mut q = mix2(mix2(mix2(sta, mun, a), visa, b), sta, c);
     q[1] -= 46. * (PI * a).sin() + 34. * (PI * b).sin() + 16. * (PI * c).sin();
-    q[1] += 3. * stund(s, 2.0, 4.3, 0.2) * sv(1.25, u);
-    let tom = KLUNK.iter().map(|t| e(u, *t, t + 0.5) / KLUNK.len() as f64).sum();
-    (q, 5. * stund(s, 1.3, 4.8, 0.5) - 6. * stund(s, 4.7, 6.8, 0.5) * sv(0.5, u - 5.2).max(0.), mix(mix(mix(24., -44., a), 28., b), 24., c), tom)
+    (q, v - 6. * stund(s, 4.9, 6.8, 0.5) * sv(0.5, u - 5.2).max(0.), tom)
 }
-pub fn dricker(s: f64, u: f64) -> Fig {
+/// munnen runt nappen, och så långt ner på nappen (bildens y) som munnen når
+const MUN_FLASKA: P2 = [512., 468.]; const NAPP: f64 = 48.;
+fn dricker_kropp(s: f64, u: f64) -> Fig {
     let mut f = ansikten(s, &[(0., "glad"), (2.1, "mums"), (4.25, "glad"), (5.1, "jatteglad"), (6.4, "glad"), (7.5, "jatteglad")]);
     let mut p = liv(&f, &p0(), u);
     let ser = stund(s, -1., 1.4, 0.4);
     f.titt = mix2(f.titt, [-11., 3.], ser); p.rikt = -0.3 * ser - 0.25 * stund(s, 4.7, 7.2, 0.4);
-    p.upp = 0.25 * stund(s, 1.7, 4.4, 0.3);
+    // huvudet bakåt och munnen öppen runt nappen
+    let dr = stund(s, 1.6, 4.55, 0.35);
+    p.upp = 0.8 * dr; p.luta += 2.5 * dr;
+    f.mun = std::array::from_fn(|i| mix(f.mun[i], [21., 16., 0.95, 459.][i], dr)); f.streck *= 1. - dr;
     let klunk: f64 = KLUNK.iter().map(|t| stund(u, *t, t + 0.55, 0.25)).sum();
-    p.strack -= 0.016 * klunk; p.bred += 0.012 * klunk; p.oron = [3. * klunk; 2];
-    let (q, _, dx, _) = flaska(s, u);
-    let mut fig = Fig::ny(f, p, DX, MARK);
-    let grepp = |ox: f64, h: f64| fig.nar([q[0] + ox, q[1] - h * 857. * FS]);
+    p.strack -= 0.016 * klunk; p.bred += 0.012 * klunk; p.oron = [5. * klunk; 2]; p.nick = [0.18 * klunk * dr, 0.];
+    Fig::ny(f, p, DX, MARK)
+}
+pub fn dricker(s: f64, u: f64) -> Fig {
+    let mut fig = dricker_kropp(s, u);
+    let (q, lut, _) = flaska(s, u);
+    // en punkt på flaskan: ox från mitten, h upp från botten, i flaskans egen lutning
+    let grepp = |ox: f64, h: f64| { let d = pa(vr(lut), [ox, -h * 857. * FS]); fig.nar([q[0] + d[0], q[1] + d[1]]) };
     let (a, b) = (e(s, 1.0, 1.85), e(s, 4.4, 5.2));
-    let v = grepp(dx, 0.4);
+    let dk = a * (1. - b);
+    let v = grepp(mix(24., -4., dk), mix(0.4, 0.14, dk));   // vänster tass under bottnen när den dricker, på sidan annars
+    let ner = 1. - e(s, 8.05, 8.5);   // tassarna är nere innan kaninen går
     let mage = 13. * sv(1.5, u);
-    let k2 = e(s, 7.35, 7.8);
-    let vh = hmix(hand(v[0], v[1], mix(mix(mix(-178., -336., a), -224., b), -180., e(s, 6.5, 7.2)), 1.), hand(402., 650. + mage, 0., 1.), k2);
-    let h = grepp(44., 0.4);
-    fig.hand = [Hand { k: e(s, 0.35, 0.95), ..vh }, if s < 6. { hand(h[0], h[1], 24., e(s, 1.4, 1.95) * (1. - e(s, 4.3, 4.8))) } else { hand(620., 650. - mage, 0., k2) }];
+    let k2 = e(s, 7.45, 7.9);
+    let vh = hand(v[0], v[1], mix(mix(mix(-178., (fig.fran_axeln(0, v) + 180.).rem_euclid(360.) - 540., a), -224., b), -180., e(s, 6.5, 7.2)), 1.);
+    let h = grepp(40., 0.5);
+    fig.hand = [if s < 7.45 { Hand { k: e(s, 0.35, 0.95) * (1. - e(s, 7.2, 7.45)), ..vh } } else { sving(&fig, 0, hand(402., 650. + mage, 0., 1.), k2 * ner) }, if s < 6. { hand(h[0], h[1], -26., e(s, 1.4, 1.95) * (1. - e(s, 4.3, 4.8))) } else { sving(&fig, 1, hand(620., 650. - mage, 0., 1.), k2 * ner) }];
     fig
 }
 
@@ -253,6 +273,8 @@ pub fn badar(s: f64, u: f64) -> Fig {
 pub fn bad_skum(s: f64) -> (f64, f64) { (0.35 + 0.65 * e(s, 1.95, 3.2), e(s, 5.3, 5.45)) }
 
 pub const HOPP_UR: (f64, f64) = (6.5, 1.15);
+/// kaninen är i badkaret (bakom kanten): byter mitt i hoppet, när den är högt över kanten och inte rör den
+pub fn i_karet(n: usize, s: f64) -> bool { match n { 2 => s > HOPP_IN.0 + 0.5 * HOPP_IN.1, 3 => s < HOPP_UR.0 + 0.5 * HOPP_UR.1, _ => false } }
 pub fn plaskar(s: f64, u: f64) -> Fig {
     let mut f = ansikten(s, &[(0., "glad"), (0.6, "jatteglad"), (3.0, "glad"), (3.35, "jatteglad"), (3.75, "forvanad"), (4.5, "fnissig"), (5.6, "glad"), (7.75, "fnissig"), (8.6, "glad")]);
     let mut p = liv(&f, &p0(), u);
@@ -292,7 +314,7 @@ pub fn ankan(s: f64, u: f64) -> (P2, f64, f64, bool) {
     let q = mix2(mix2(ner, huvud, mjuk(a)), ner, mjuk(b));
     let luft = 4. * (a * (1. - a) + b * (1. - b));
     let land = stund(s, 4.13, 4.45, 0.12) + 0.6 * stund(s, 5.96, 6.26, 0.12);
-    ([q[0], q[1] - 120. * luft], 5. * sv(0.8, u + 0.3) * (1. - e(s, 3.4, 3.7) + e(s, 6., 6.2)) + 10. * vag * (1. - e(s, 3.3, 3.5)) * sv(1.1, u) - 14. * (a * (1. - a) - b * (1. - b)) * 4., 0.09 * land, a > 0. && b < 0.8)
+    ([q[0], q[1] - 120. * luft], 5. * sv(0.8, u + 0.3) * (1. - e(s, 3.4, 3.7) + e(s, 6., 6.2)) + 10. * vag * (1. - e(s, 3.3, 3.5)) * sv(1.1, u) - 14. * (a * (1. - a) - b * (1. - b)) * 4., 0.09 * land, a > 0.2 && b < 0.8)   // byter lager när den är ovanför skummet
 }
 
 // ---- 5 torkar sig ----
@@ -303,6 +325,8 @@ pub const HS: f64 = 0.24;   // handduken 230 px hög
 const TO: [P2; 6] = [[1.0, 1.7], [3.5, 4.0], [4.75, 5.25], [6.6, 7.2], [7.85, 8.35], [9.45, 10.3]];
 /// örat är torrt och ploppar upp
 pub const PLOPP: P2 = [6.4, 9.25];
+/// kaninen håller i handduken (annars hänger den på kanten, bakom armen)
+pub fn haller_duken(s: f64) -> bool { (TO[0][0]..TO[5][1]).contains(&s) }
 fn to(s: f64, i: usize) -> f64 { e(s, TO[i][0], TO[i][1]) }
 /// handduken: fästet uppe (bildens 269, 90) i världen, lutning, höjdens skala (hopkramad), släp i sidled (skevning)
 pub fn handduk(s: f64, u: f64) -> (P2, f64, f64, f64) {
@@ -341,7 +365,7 @@ pub fn torkar(s: f64, u: f64) -> Fig {
     let mut fig = torkar_kropp(s, u);
     let (q, _, h, _) = handduk(s, u);
     let pa_duk = |dx: f64, d: f64| fig.nar([q[0] + dx, q[1] + d * h]);
-    let hang = 1. - stund(s, TO[0][0], TO[5][1] + 0.3, 0.6);   // på badkarets kant når tassen handdukens topp
+    let hang = 1. - e(s, TO[0][0], TO[0][0] + 0.6) * (1. - to(s, 5));   // på badkarets kant når tassen handdukens topp
     let en = stund(s, TO[2][0], TO[3][0] + 0.2, 0.4) + stund(s, TO[4][0], TO[5][0] + 0.4, 0.4);   // en tass håller den om örat
     let ut = mix(mix(26., 50., stund(s, 1.1, 3.7, 0.5)), 4., en);
     let pa = [pa_duk(-ut, 96.), pa_duk(mix(ut, 0., hang), mix(96., 17., hang))];
@@ -349,10 +373,11 @@ pub fn torkar(s: f64, u: f64) -> Fig {
     let vila = |sida: f64| [506. + sida * 64., 652. + 3. * sv(0.5, u + 0.3 * sida)];
     // höger tass hämtar handduken, vänster har den från magen till vänster öra, höger tar över mitt för ansiktet
     let (v, hg) = (1. - e(s, 6.85, 7.15), 1. - e(s, TO[1][0], TO[1][0] + 0.4) + e(s, 6.7, 7.0));
-    // armens riktning räknad från axeln: utåt (−160) → ner (−90) → inåt över magen (−19) → upp mot kinden (80; flackare än så sticker roten ut utanför kroppen) → rakt upp längs sidan (94)
-    let rv = mix(mix(mix(-19., 80., to(s, 1)), 94., to(s, 2)), -19., e(s, 6.85, 7.15));
-    let rh = mix(mix(mix(mix(-160., -19., to(s, 0)), 80., e(s, 6.75, 7.2)), 94., to(s, 4)), 200., to(s, 5));
-    // höger arm har gått ett helt varv när handduken hänger igen: 200 är samma riktning som −160, bytet syns inte
+    // armens riktning räknad från axeln: utåt (−160) → ner (−90) → inåt över magen (−19) → upp mot kinden (80; flackare än så sticker roten ut utanför kroppen) → upp och lite utåt till örat (112, så att roten stannar i kroppen)
+    let rv = mix(mix(mix(-19., 80., to(s, 1)), 112., to(s, 2)), -19., e(s, 6.85, 7.15));
+    // på väg tillbaka till kanten pekar armen från axeln hela vägen
+    let rh = mix(mix(mix(mix(-160., -19., to(s, 0)), 80., e(s, 6.75, 7.2)), 112., to(s, 4)), fig.fran_axeln(1, pa[1]).rem_euclid(360.).max(112.), e(s, TO[5][0] - 0.25, TO[5][0]));
+    // höger arm har gått ett helt varv när handduken hänger igen, bytet syns inte
     let rh = if s >= TO[5][1] + 0.1 { rh - 360. } else { rh };
     let (kv, kh) = (e(s, 1.3, 1.8) * (1. - e(s, 9.5, 10.1)), e(s, 0.3, 0.95) * (1. - e(s, 10.5, 10.9)));
     fig.hand = [sving(&fig, 0, Hand { mal: mix2(vila(-1.), pa[0], v), rikt: rv, k: 1. }, kv), Hand { mal: mix2(vila(1.), pa[1], hg), rikt: rh, k: kh }];
@@ -456,7 +481,7 @@ pub const LX: f64 = -690.; const KAX: f64 = -225.;
 pub const BOK: f64 = 0.43;   // den öppna boken (ca 1000 px bred i egna px) i riggpx
 fn sitt(r: &Rigg) -> Pose { let mut p = r.pose("sitter"); p.armar = [0.; 2]; p }
 /// boken i grisens ruta: mitten och lutning. mellan: 0 framför grisen, 1 mellan dem
-fn boken(mellan: f64, sankt: f64, u: f64) -> (P2, f64) { ([mix(512., 256., mellan), 764. + 12. * sankt + 2. * sv(0.4, u)], mix(0., -5., mellan) + 1.2 * sv(0.3, u)) }
+fn boken(mellan: f64, sankt: f64, u: f64) -> (P2, f64) { ([mix(512., 418., mellan), 764. + 12. * sankt + 2. * sv(0.4, u)], mix(0., -5., mellan) + 1.2 * sv(0.3, u)) }
 /// bladet som vänds just nu: 0–1 på väg från vänster till höger (för oss), 0 när inget vänds
 fn blad(u: f64) -> f64 { BLAD.iter().find(|t| u >= **t && u < **t + 1.2).map_or(0., |t| e(u, *t, t + 1.2)) }
 pub struct Las { pub gris: Fig, pub bok: (P2, f64), pub blad: f64 }
@@ -521,9 +546,10 @@ pub fn de_laser(s: f64, u: f64, hej: f64) -> (Fig, Las) {
     // när boken flyttas mellan dem släpper grisen vänsterkanten och kaninen tar den
     let mut gris = las(u, gf, gp, boken(mellan, 0.3 * ser, u), blad(u), e(s, 2.5, 2.9));
     let ([bx, by], v) = gris.bok;
-    let d = pa(vr(v), [-1000. * BOK / 2. + 8., 10.]);
+    // tassen om bokens kant snett ut och ner från axeln, nästan som i vilan
+    let d = pa(vr(v), [-1000. * BOK / 2. + 12., -78.]);
     let kant = k.nar(pa(gris.gris.plats(), [bx + d[0], by + d[1]]));
-    k.hand[1] = hmix(k.hand[1], hand(kant[0], kant[1], -176., 1.), e(s, 3.5, 4.0));
+    k.hand[1] = hmix(k.hand[1], hand(kant[0], kant[1], k.fran_axeln(1, kant), 1.), e(s, 3.5, 4.0));
     grisen_vinkar(&mut gris, hej);
     (k, gris)
 }
@@ -534,7 +560,7 @@ fn om_nallen(fig: &Fig, n: P2) -> [Hand; 2] { let y = n[1] - 15. - fig.lyft(567.
 pub fn famnen(s: f64) -> P2 { [512., mix(690., 742., e(s, 2.25, 2.75))] }
 
 // ---- 9 blundar ----
-pub const SS: f64 = 0.74;   // sängen: 942 px bred, mitten på x 0; bildens madrass på y 270, fötterna 653
+pub const SS: f64 = 0.9;   // sängen: 1146 px bred, mitten på x 0; bildens madrass på y 270, fötterna 653
 pub const MADRASS: f64 = MARK - (653. - 262.) * SS;
 /// hur långt kaninen tippar när den ligger (1 = 90°)
 pub const LIGG: f64 = 0.91;
@@ -545,7 +571,7 @@ pub fn blundar(s: f64, u: f64) -> Fig {
     f.oron = [0.; 2];
     let kik = stund(s, 2.2, 3.5, 0.12);
     if kik > 0. {   // kikar med ett öga: vänster öga stängt som i en blinkning, höger öppnas helt
-        f = utt("glad"); f.lock = [1., 1. - kik]; f.ogon_s = [1., 1.]; f.titt = [3. * kik, 0.]; f.le = 1.4;
+        f = Ansikte { oron: f.oron, strack: f.strack, luta: f.luta, ..utt("glad") }; f.lock = [1., 1. - kik]; f.ogon_s = [1., 1.]; f.titt = [3. * kik, 0.]; f.le = 1.4;
     }
     let mut p = KANIN.blanda_rak(&sitt(&KANIN), &p0(), 0.);
     let a = (1. - (2. * PI * u / 3.8).cos()) / 2.;
@@ -555,7 +581,7 @@ pub fn blundar(s: f64, u: f64) -> Fig {
     // benen ihop och indragna, öronen faller mjukt ner mot kudden (det undre vilar på den, det övre viker sig över)
     p.bred -= 0.13 * ligg; p.sank *= 1. - 0.6 * ligg; p.ben = mix2(p.ben, [6., -30.], ligg); p.svans = 178. * ligg; p.ben_y = mix2(p.ben_y, [-44., -44.], ligg);
     p.oron = [p.oron[0] + 10. * ligg, p.oron[1] - 22. * ligg];
-    let mut fig = Fig::ny(f, p, mix(30., -55., ligg), mix(MADRASS + 46., MADRASS + 14., ligg));
+    let mut fig = Fig::ny(f, p, mix(30., -75., ligg), mix(MADRASS + 46., MADRASS + 104., ligg));
     // inte helt platt: huvudet ligger lite högre, på kudden (82°, som i riggsidornas lägg-sig)
     fig.ligg = LIGG * ligg; fig.vat = [mix(46. * sjunk, 36., ligg), -64. * ligg];
     let n = nalle_sang(s);

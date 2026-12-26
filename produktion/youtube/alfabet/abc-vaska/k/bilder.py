@@ -27,6 +27,7 @@ def vit_kant(im, px):
     a[..., :3] = a[..., :3] * al + 255 * (1 - al); a[..., 3] = np.maximum(a[..., 3], 255 * ut); return Image.fromarray(a.round().astype(np.uint8))
 
 krymp(R / "talt/cut/talt-pase.png", "pase.png", 420)
+krymp(R / "golvkudde/cut/golvkudde.png", "golvkudde.png", 1000)      # madrassen älgen sover på, samma som i 109 (Sanna 2026-12-26: "use the madrass bed kudde")
 krymp(R / "stubbe/cut/stubbe.png", "stubbe.png", 420)
 krymp(R / "manen/cut/manen.png", "mane.png", 300)
 for src, namn, b in [("grastuvor/cut/tuva-bred.png", "tuva-bred.png", 460), ("grastuvor/cut/tuva-klover.png", "tuva-klover.png", 300)]: krymp(R / src, namn, b)

@@ -1,0 +1,43 @@
+01-hej-algen  [happy] Hej, älgen!
+02-hej-raven-hej-grisen  [happy] Hej, räven! Hej, grisen!
+03-nu-blir-det-fika  [happy] Nu blir det fika!
+04-algen-ska-duka  [warm] Älgen ska duka.
+05-hur-manga-ska-fika  [curious] Hur många ska fika?
+06-tre-djur  [happy] Tre djur!
+07-vad-hamtar-algen  [curious] Vad hämtar älgen?
+08-tallrikar  [happy] Tallrikar!
+09-en-tallrik-till-raven-och-grisen  [warm] En tallrik till räven. En tallrik till grisen.
+10-racker-tallrikarna  [curious] Tre djur. Räcker tallrikarna?
+11-tva-tallrikar  [thoughtful] Två tallrikar.
+12-det-racker-inte  [playful] Nej! Det räcker inte.
+13-algen-har-ingen-tallrik  [surprised] Oj! Älgen har ingen tallrik.
+14-algen-glomde-sig-sjalv  [playful] Älgen glömde sig själv!
+15-en-tallrik-till  [happy] En tallrik till!
+16-tre-djur-tre-tallrikar  [happy] Tre djur. Tre tallrikar.
+17-lika-manga  [happy] Lika många!
+18-raven-grisen-och-algen  [playful] Räven, grisen … och älgen!
+19-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+20-muggar-pa-hornen  [surprised] Muggar! På hornen!
+21-racker-muggarna  [curious] Räcker muggarna?
+22-tre-muggar  [happy] Tre muggar!
+23-en-till-var-och-en  [happy] Ja! En till var och en!
+24-vad-luktar-sa-gott  [curious] Mmm. Vad luktar så gott?
+25-bullar  [happy] Bullar!
+26-racker-bullarna  [curious] Räcker bullarna?
+27-fyra-bullar  [happy] Fyra bullar!
+28-och-en-over  [surprised] Och en över!
+29-vem-ska-ha-den-sista-bullen  [playful] Vem ska ha den sista bullen?
+30-en-liten-fagel  [surprised] En liten fågel!
+31-fageln-har-ingen-bulle  [warm] Fågeln har ingen bulle.
+32-fageln-blir-lite-ledsen  [warm] Fågeln blir lite ledsen.
+33-algen-ger-bullen-till-fageln  [happy] Älgen ger bullen till fågeln.
+34-kritan-ritar-en-plats  [warm] Kritan ritar en plats till fågeln.
+35-tack-kritan  [happy] Tack, kritan!
+36-fyra-bullar-fyra-som-fikar  [happy] Fyra bullar. Fyra som fikar.
+37-mums  [happy] Mums!
+38-en-gang-till  [happy] En gång till!
+39-tre-tallrikar-tre-muggar-fyra-bullar  [warm] Tre tallrikar. Tre muggar. Fyra bullar.
+40-var-ar-det-fyra  [curious] Var är det fyra?
+41-dar-fyra-bullar  [happy] Där! Fyra bullar.
+42-hej-da-algen  [warm] Hej då, älgen!
+43-hej-da-raven-och-grisen  [happy] Hej då, räven och grisen!

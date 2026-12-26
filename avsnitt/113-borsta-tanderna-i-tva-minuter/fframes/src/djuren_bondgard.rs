@@ -67,7 +67,8 @@ pub const HAND: [f64; 3] = [1.; 3];
 pub const KAST_V: [f64; 3] = [210., 210., 205.];
 pub const KAST_BV: [f64; 3] = [-80., -80., -75.];
 
-pub const TASS: [[f64; 4]; 3] = [[38., 512., -72., 86.], [34., 458., -72., 64.], [36., 546., -72., 64.]];
+/// tittut: tassarna möts mitt på munnen och täcker den, under nosen (hundens) och näsborrarna
+pub const TASS: [[f64; 4]; 3] = [[34., 496., -72., 86.], [27., 455., -72., 64.], [27., 530., -72., 64.]];
 pub const ARMBILD: [[&str; 2]; 3] = [["ake-arm-l-fram.png", "ake-arm-r-fram.png"], ["hugo-arm-l-fram.png", "hugo-arm-r-fram.png"], ["hulda-arm-l-fram.png", "hulda-arm-r-fram.png"]];
 pub const LED_R: [[f64; 2]; 3] = [[758., 560.], [809., 574.], [807., 557.]];
 
@@ -76,9 +77,9 @@ pub const MUN_Z: [f64; 3] = [3.5, 3.5, 3.5];
 pub const MUN_X: [f64; 3] = [48., 10., 40.];
 pub const TAND_Z: [f64; 3] = [11., 12.5, 11.];
 pub const TAND_Y: [f64; 3] = [-6., 14., 0.];
-pub const ANS_Z: [f64; 3] = [2.25, 2.8, 2.8];
-/// åsnans öron ryms i bilden, därför vidare zoom och kameran högre upp
-pub const ORON: [f64; 3] = [72., 0., 12.];
+pub const ANS_Z: [f64; 3] = [2.17, 2.8, 2.8];
+/// åsnans öron ryms i bilden, därför vidare zoom och kameran högre upp (inte högre än så: tavlans underkant hänger på y 362)
+pub const ORON: [f64; 3] = [85., 0., 12.];
 pub const ANS_X: [f64; 3] = [57., -65., 137.];
 pub const SLUT_X: [f64; 3] = [0., 0., -70.];
 pub const SKEN: [bool; 3] = [false; 3];
@@ -87,7 +88,7 @@ pub const SVANS: [f64; 3] = [0.; 3];
 pub const SITS: [f64; 3] = [8., 42., 41.];
 /// hundens öron är breda och åsnans långa: glesare rad och lite vidare bild än i 113
 pub const TRIO_D: f64 = 352.;
-pub const TRE: [f64; 3] = [1.6, 982., 700.];
+pub const TRE: [f64; 3] = [1.6, 982., 686.];
 pub const RUNT: [f64; 3] = [1.6, 982., 690.];
 /// vinkningens höjd (1 = riggens): hundens korta arm lyfts lägre, annars försvinner den bakom örat
 pub const VINK: [f64; 3] = [1., 0.7, 1.];

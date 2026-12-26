@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="sv" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Kritans matte, enkel matte för små barn (skiss)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EFE6;--ink:#2B2620;--mute:#766D5F;--line:#DDD5C6;--panel:#FAF8F2;--accent:#D9482E}
+[data-theme=dark]{--bg:#1B1916;--ink:#F3EFE6;--mute:#A99F90;--line:#3A352E;--panel:#24211D;--accent:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Fredoka,system-ui,sans-serif;padding:78px 28px 70px}
+.bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);z-index:9;max-width:calc(100vw - 24px);overflow-x:auto}
+.bar button{font:500 14px Fredoka;color:var(--ink);background:none;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.bar button b{font:500 12px "DM Mono";color:var(--mute);margin-right:6px}
+.bar button.on{background:var(--ink);color:var(--bg)}
+.bar button.on b{color:var(--bg);opacity:.6}
+header,.wrap,.extra{max-width:1560px;margin-inline:auto}
+header{margin-bottom:28px}
+h1{font:600 clamp(28px,3.4vw,46px)/1.05 Fredoka;letter-spacing:-.02em;margin:0 0 10px}
+header p{margin:0 0 6px;color:var(--mute);max-width:78ch}
+header p b{color:var(--ink);font-weight:500}
+.wrap{display:grid;gap:30px}
+.variant h2,.extra h2{font:600 27px/1.1 Fredoka;letter-spacing:-.01em;margin:0 0 4px}
+.variant h2 span{font:500 13px "DM Mono";color:var(--accent);margin-right:10px;vertical-align:middle}
+.idea{color:var(--mute);margin:0 0 14px;max-width:64ch}
+.frames{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{padding:9px 4px 0;font-size:15.5px}
+figcaption i{font:500 12px "DM Mono";font-style:normal;color:var(--mute);margin-right:8px;text-transform:uppercase;letter-spacing:.04em}
+figcaption em{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:2px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.notes div{border:1px dashed var(--line);border-radius:14px;padding:13px 16px;font-size:14.5px;color:var(--mute)}
+.notes b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+.notes b::before{content:attr(data-k);font:500 11.5px "DM Mono";color:var(--accent);margin-right:8px;text-transform:uppercase;letter-spacing:.05em}
+body[data-view="0"] .wrap{grid-template-columns:repeat(3,1fr)}
+body[data-view="0"] .wrap .frames,body[data-view="0"] .notes{grid-template-columns:1fr}
+body[data-view="0"] .idea{min-height:4.5em}
+body[data-view="0"] figcaption em{min-height:3em}
+body:not([data-view="0"]) .variant{display:none}
+body[data-view="1"] #v1,body[data-view="2"] #v2,body[data-view="3"] #v3{display:block}
+.extra{margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
+.extra .frames{margin-top:14px}
+@media(max-width:900px){body[data-view="0"] .wrap,.frames,.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-view="0">
+<nav class="bar">
+  <button data-v="1"><b>1</b>Hur många är kvar?</button>
+  <button data-v="2"><b>2</b>Räcker det?</button>
+  <button data-v="3"><b>3</b>Dela lika</button>
+  <button data-v="0"><b>0</b>Alla</button>
+  <button id="dark"><b>d</b>Mörkt</button>
+</nav>
+<header>
+  <h1>Kritans matte: enkel matte för små barn</h1>
+  <p>Tre recept, tre bilder var: från sidan, det som händer, och uppifrån där barnet räknar. <b>Räkningen är tydlig och kort:</b> sakerna hoppar på sitt räkneord, och siffran i hörnet byts när antalet ändras, som bokstaven i ABC väska. <b>Skojet bär resten:</b> varje varv har sitt eget påhitt.</p>
+  <p>Talen håller sig till ett, två och tre. Älgen, räven och grisen är byggda av sina v2-riggar och har samma kroppshöjd i varje bild. Sakerna är seriens egna bilder. Väggar, underlägg och siffror är ritade här.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="11"/></filter>
+  <filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2b2620" flood-opacity=".2"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .18  0 0 0 0 .12  0 0 0 .55 -.2"/></filter>
+  <pattern id="dots" width="150" height="150" patternUnits="userSpaceOnUse"><circle cx="35" cy="40" r="7" fill="#fff" opacity=".2"/><circle cx="110" cy="115" r="7" fill="#fff" opacity=".2"/></pattern>
+  <pattern id="rand" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="46" height="140" fill="#fff" opacity=".3"/></pattern>
+</defs></svg>
+
+<main class="wrap" id="wrap"></main>
+<section class="extra"><h2>Tre till, en bild var</h2><p class="idea">Korgen är avsnittet med mest berättelse. Tittut-matten passar som Short och som inslag i en mix. Tornet lånar ABC-klossarna.</p><div class="frames" id="extra"></div></section>
+
+<script src="img/sizes.js"></script>
+<script>
+const CREAM='#FAF8F2', LJ='#4a2c20', KORALL='#E4573D';
+let uid=0;
+const img=(n,cx,cy,h,o={})=>{const [w0,h0]=SZ[n],w=h*w0/h0;return `<image href="img/${n}.png" x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"${o.rot?` transform="rotate(${o.rot} ${cx} ${cy})"`:''}${o.op?` opacity="${o.op}"`:''}/>`};
+const skugga=(cx,y,rx)=>`<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${rx*.14}" fill="#3a2a1a" opacity=".2" filter="url(#blur)"/>`;
+const pa=(n,cx,bot,h)=>skugga(cx,bot-6,h*SZ[n][0]/SZ[n][1]*.42)+img(n,cx,bot-h/2,h);   // står på golvet
+
+function ansikte(min,tx=0,ty=0){
+  const oga=(x,y)=>`<g transform="translate(${x+tx} ${y+ty})"><ellipse rx="18" ry="${min=='ooh'||min=='gap'?30:26}" fill="${LJ}"/><circle cx="-6" cy="-10" r="6" fill="#fff"/></g>`;
+  const s=`fill="none" stroke="${LJ}" stroke-width="7" stroke-linecap="round"`;
+  const mun={
+    glad:`<path d="M478 476 Q509 508 540 476" ${s}/>`,
+    ooh:`<ellipse cx="509" cy="488" rx="12" ry="15" fill="${LJ}"/>`,
+    gap:`<ellipse cx="509" cy="492" rx="34" ry="30" fill="${LJ}"/><ellipse cx="509" cy="508" rx="20" ry="11" fill="#F08A8A"/>`,
+    ledsen:`<path d="M486 496 Q509 476 532 496" ${s}/><path d="M380 318 l44 -12 M638 318 l-44 -12" ${s}/>`
+  }[min];
+  return `<g transform="translate(${tx*.6} ${ty*.6})"><ellipse cx="340" cy="450" rx="34" ry="22" fill="#E9846F" opacity=".5"/><ellipse cx="678" cy="450" rx="34" ry="22" fill="#E9846F" opacity=".5"/><ellipse cx="476" cy="436" rx="11" ry="13" fill="${LJ}"/><ellipse cx="542" cy="436" rx="11" ry="13" fill="${LJ}"/>${mun}</g>${oga(404,360)}${oga(614,360)}`;
+}
+// älgen ur riggens delar (rutan 1024, fötterna på y 919). armL/armR i grader uppåt, armarna bakom kroppen.
+function alg(cx,fot,s,o={}){
+  const P=n=>`<image href="img/ella-${n}.png" width="1024" height="1024"/>`, [tx,ty]=o.titt||[0,0];
+  return `${o.utan?'':skugga(cx,fot-6,240*s)}<g transform="translate(${cx-512*s} ${fot-919*s}) scale(${s}) rotate(${o.luta||0} 512 919)">${o.bak||''}${P('tail')}<g transform="rotate(${o.armL||0} 257 560)">${P('arm-l')}</g><g transform="rotate(${-(o.armR||0)} 758 560)">${P('arm-r')}</g>${P('leg-l')}${P('leg-r')}${P('horn-l')}${P('horn-r')}${P('ear-l')}${P('ear-r')}${P('body')}${P('nos')}${ansikte(o.min||'glad',tx,ty)}${o.i||''}</g>`;
+}
+// gästerna ur sina v2-riggar. kh = kroppshöjd (fötter till hjässa, utan öron och horn) i riggens ruta; älgens är 695.
+const DJUR={
+  rav:{kh:740,fot:925,og:[[419,403],[601,402]],ki:[[382,452],[639,453]],kind:'#f5a9ab',huvud:[780,400],
+    nos:`<path d="M510 444 C527 444 535 447 535 455 C535 464 520 474 510 474 C500 474 485 464 485 455 C485 447 493 444 510 444 Z" fill="#2f2120"/>`,le:'M486 489 Q498 506 510 491 Q522 506 534 489',gap:[510,500]},
+  gris:{kh:757,fot:937,og:[[419,402],[602,401]],ki:[[371,451],[647,450]],kind:'#f0909c',huvud:[720,395],
+    nos:`<ellipse cx="476" cy="465" rx="10.5" ry="15.5" fill="#ad5567"/><ellipse cx="541" cy="464" rx="10.5" ry="15.5" fill="#ad5567"/>`,le:'M487 535 Q511 555 535 535',gap:[511,546]}
+};
+function gast(vem,cx,fot,kropp,o={}){const D=DJUR[vem],s=kropp/D.kh,min=o.min||'glad';
+  const mun=min=='ooh'?`<ellipse cx="${D.gap[0]}" cy="${D.gap[1]}" rx="12" ry="14" fill="#7a2a1c"/>`:`<path d="${D.le}" fill="none" stroke="#3a2a22" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `${o.utan?'':skugga(cx,fot-6,250*s)}<g transform="translate(${cx-512*s} ${fot-D.fot*s}) scale(${s})"><image href="img/${vem}-v2.png" width="1024" height="1024"/><image href="img/${vem}-nos.png" width="1024" height="1024"/>${D.ki.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="31" ry="21" fill="${D.kind}" opacity=".8"/>`).join('')}${D.og.map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="18" ry="${min=='ooh'?29:26}" fill="#2a1d1a"/><circle cx="-6" cy="-10" r="6" fill="#fff"/></g>`).join('')}${D.nos}${mun}</g>`}
+function rum(farg,y=800){return `<rect width="1920" height="1080" fill="${CREAM}"/><rect width="1920" height="${y}" fill="${farg}"/><rect width="1920" height="${y}" fill="url(#dots)"/><path d="M-30 ${y} H1950" style="stroke:color-mix(in srgb,${farg} 86%,#000)" stroke-width="34" stroke-linecap="round" filter="url(#rough)"/>`}
+const ovan=farg=>`<rect width="1920" height="1080" fill="${farg}"/><rect width="1920" height="1080" fill="url(#rand)"/>`;
+function bricka(n,cx,cy,s=230,o={}){return `<g transform="translate(${cx} ${cy}) rotate(${o.rot??-5})"${o.op?` opacity="${o.op}"`:''}><rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.24}" fill="#fff" filter="url(#drop)"/><text y="${s*.3}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${s*.84}" fill="${o.farg||KORALL}">${n}</text></g>`}
+// ansiktet i en rund bricka
+function marke(vem,cx,cy,r,farg,min){
+  const id='k'+(uid++); let inne;
+  if(vem=='alg'){const k=r*2/600; inne=alg(cx,cy+(919-370)*k,k,{min,utan:1})}
+  else{const D=DJUR[vem],k=r*2/D.huvud[0]; inne=gast(vem,cx,cy+(D.fot-D.huvud[1])*k,k*D.kh,{min,utan:1})}
+  return `<circle cx="${cx}" cy="${cy}" r="${r+10}" fill="#fff" filter="url(#drop)"/><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#${id})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${farg}"/>${inne}</g>`;
+}
+const tallrik=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r+9}" fill="#fff" filter="url(#drop)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#8FBBD9"/><circle cx="${cx}" cy="${cy}" r="${r*.9}" fill="#FBF3E2"/><circle cx="${cx}" cy="${cy}" r="${r*.62}" fill="none" stroke="#EADCC0" stroke-width="5"/>`;
+const tallrikSil=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBF3E2" opacity=".42" filter="url(#rough)"/><circle cx="${cx}" cy="${cy}" r="${r*.94}" fill="none" stroke="#fff" stroke-width="7" opacity=".6" stroke-dasharray="3 20" stroke-linecap="round"/>`;
+const mugg=(cx,cy,r)=>`<rect x="${cx+r*.7}" y="${cy-r*.24}" width="${r*.8}" height="${r*.48}" rx="${r*.2}" fill="#EE6F57" stroke="#fff" stroke-width="9" paint-order="stroke"/><circle cx="${cx}" cy="${cy}" r="${r+8}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#EE6F57"/><circle cx="${cx}" cy="${cy}" r="${r*.76}" fill="#FFF8EC"/>`;
+const underlagg=(cx,cy,w,h,farg)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="48" fill="${farg}" filter="url(#rough)"/><rect x="${cx-w/2+24}" y="${cy-h/2+24}" width="${w-48}" height="${h-48}" rx="30" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="2 18" stroke-linecap="round"/>`;
+const streck=(d,w=11)=>`<path d="${d}" fill="none" stroke="#3A2A22" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)" opacity=".92"/>`;
+const krita=(x,y,h=74,v=125)=>{const w=h*SZ.krita[0]/SZ.krita[1];return `<image href="img/krita.png" x="${x-w}" y="${y-h/2}" width="${w}" height="${h}" transform="rotate(${v} ${x} ${y})" filter="url(#drop)"/>`};
+const vick=(cx,cy,r,farg='#fff')=>`<path d="M${cx-r} ${cy-r*.35} q-${r*.22} ${r*.35} 0 ${r*.7} M${cx-r*1.22} ${cy-r*.2} q-${r*.14} ${r*.2} 0 ${r*.4} M${cx+r} ${cy-r*.35} q${r*.22} ${r*.35} 0 ${r*.7} M${cx+r*1.22} ${cy-r*.2} q${r*.14} ${r*.2} 0 ${r*.4}" fill="none" stroke="${farg}" stroke-width="8" stroke-linecap="round" opacity=".9"/>`;
+const gnista=(x,y,r,farg='#FFE27A')=>`<path d="M${x} ${y-r} Q${x+r*.16} ${y-r*.16} ${x+r} ${y} Q${x+r*.16} ${y+r*.16} ${x} ${y+r} Q${x-r*.16} ${y+r*.16} ${x-r} ${y} Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z" fill="${farg}" stroke="#fff" stroke-width="4"/>`;
+function pall(cx,top,w,fot=948){return `${skugga(cx,fot-4,w*.5)}<g stroke="#fff" stroke-width="12" paint-order="stroke" stroke-linejoin="round"><rect x="${cx-w*.36}" y="${top+26}" width="28" height="${fot-top-28}" rx="10" fill="#C28E52"/><rect x="${cx+w*.36-28}" y="${top+26}" width="28" height="${fot-top-28}" rx="10" fill="#C28E52"/><rect x="${cx-w/2}" y="${top}" width="${w}" height="48" rx="22" fill="#DBA968"/></g>`}
+const blabar=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r+8}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#4C63B6"/><circle cx="${cx-r*.3}" cy="${cy-r*.32}" r="${r*.2}" fill="#9FB0EA" opacity=".8"/><path d="M${cx-r*.2} ${cy+r*.1} l${r*.2} -${r*.18} l${r*.2} ${r*.18} l-${r*.07} ${r*.24} h-${r*.26}Z" fill="#2F3F86"/>`;
+function halvbanan(sida,cx,cy,h){ // sida -1 vänster bit, 1 höger; snittet vid 58 % ger två lika långa bitar
+  const [w0,h0]=SZ.banan,w=h*w0/h0,c=.58,id='k'+(uid++),x=cx-w*(sida<0?c/2:(1+c)/2),y=cy-h/2,snitt=x+w*c;
+  return `<clipPath id="${id}"><rect x="${sida<0?x-20:snitt}" y="${y-20}" width="${(sida<0?w*c:w*(1-c))+20}" height="${h+40}"/></clipPath><image href="img/banan.png" x="${x}" y="${y}" width="${w}" height="${h}" clip-path="url(#${id})"/><ellipse cx="${snitt}" cy="${y+h*.74}" rx="${h*.04}" ry="${h*.19}" fill="#FFF4C8" stroke="#fff" stroke-width="6" transform="rotate(-14 ${snitt} ${y+h*.74})"/>`;
+}
+const kloss=(cx,cy,s,farg)=>`<rect x="${cx-s/2}" y="${cy-s/2}" width="${s}" height="${s}" rx="${s*.14}" fill="${farg}" stroke="#fff" stroke-width="11" paint-order="stroke"/><rect x="${cx-s/2}" y="${cy+s*.3}" width="${s}" height="${s*.2}" rx="${s*.1}" fill="#000" opacity=".12"/><rect x="${cx-s*.36}" y="${cy-s*.38}" width="${s*.3}" height="${s*.1}" rx="${s*.05}" fill="#fff" opacity=".35"/>`;
+const korgOvan=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r+9}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#D8B56A"/><circle cx="${cx}" cy="${cy}" r="${r*.8}" fill="#EBD193"/><circle cx="${cx}" cy="${cy}" r="${r*.8}" fill="none" stroke="#C9A257" stroke-width="5" stroke-dasharray="14 10"/>`;
+
+const TEAL='#3E9C97', GUL='#F2B53A', LILA='#8A6BBE';
+const M_RAV='#9CCB8E', M_GRIS='#C9B6EC', M_ALG='#8CB7E0';
+
+// ---------- 1 Hur många är kvar? ----------
+const kvar=[
+ {vy:'Från sidan', rep:'”Tre äpplen. Ett. Två. Tre.”', not:'Äpplena hoppar på sitt ord och siffran i hörnet räknar upp. Älgen följer med blicken.',
+  svg:rum(TEAL)+bricka(3,190,175)+pall(640,700,540)+img('tallrik',640,628,190)+img('apple',520,548,170)+img('apple',640,516,170)+vick(640,516,104)+img('apple',760,548,170)+alg(1270,950,.8,{titt:[-10,3]})},
+ {vy:'Närbild', rep:'”Älgen äter ett. Mums!”', not:'Skojet: älgen kastar upp äpplet och fångar det med munnen. Nästa äpple rullar iväg, det tredje tar en fågel.',
+  svg:rum(TEAL,1200)+alg(1010,1404,1.55,{min:'gap',titt:[0,-9],armL:128,utan:1})+`<path d="M690 760 Q700 180 930 170" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 30" opacity=".85"/>`+img('apple',1008,240,210,{rot:14})+gnista(1250,170,34)+gnista(760,330,24,'#fff')},
+ {vy:'Uppifrån', rep:'”Hur många är kvar?” … ”Ett. Två. Två kvar!”', not:'Gisspaus 3 s. Den tomma platsen syns som en svag kritsiluett, så barnet ser både de två och det som är borta. Trean blir en tvåa.',
+  svg:ovan('#D3ECE5')+bricka(3,345,118,150,{op:.6,rot:14})+bricka(2,200,200,250)+tallrik(1060,560,410)+img('apple',880,440,270)+vick(880,440,165,'#8FBBD9')+img('apple',1240,440,270)+img('apple-sil',1060,740,270)+`<circle cx="1000" cy="880" r="9" fill="#F3E3B0"/><circle cx="1130" cy="900" r="6" fill="#F3E3B0"/><circle cx="1090" cy="870" r="5" fill="#F3E3B0"/>`}
+];
+
+// ---------- 2 Räcker det? ----------
+const matX=[600,1080,1560], matF=[M_RAV,M_GRIS,M_ALG], vem=['rav','gris','alg'];
+const duk=`<clipPath id="dukk"><ellipse cx="650" cy="972" rx="570" ry="58"/></clipPath><ellipse cx="650" cy="972" rx="579" ry="67" fill="#fff"/><ellipse cx="650" cy="972" rx="570" ry="58" fill="#FFF3D6"/><g clip-path="url(#dukk)" stroke="${KORALL}" stroke-width="30" opacity=".4"><path d="M170 900 v150 M330 900 v150 M490 900 v150 M650 900 v150 M810 900 v150 M970 900 v150 M1130 900 v150"/></g>`;
+const racker=[
+ {vy:'Från sidan', rep:'”Ett. Två. Tre. Tre ska fika!” … ”Älgen hämtar tallrikar.”', not:'Skojet: det skramlar utanför bild, och älgen kommer in med tallrikarna på svaj. Varje sak hämtas på sitt eget sätt.',
+  svg:rum(GUL)+bricka(3,190,175)+duk+gast('rav',310,968,470)+gast('gris',840,968,470)+alg(1500,950,.676,{titt:[-10,2],armL:122,luta:-5,i:img('tallrik',150,412,150)+img('tallrik',162,372,150,{rot:-7})})+`<path d="M1700 700 h90 M1720 760 h110 M1700 820 h80" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7"/>`},
+ {vy:'Uppifrån', rep:'”Tre djur. Två tallrikar. Räcker det?” … ”Nej! Älgen fick ingen.”', not:'Kritan drar ett streck från varje tallrik till sitt djur. Den som blev utan vickar. Älgen räknade gästerna och glömde sig själv.',
+  svg:ovan('#FBEFC9')+bricka(3,190,200,215)+bricka(2,190,470,215,{rot:6})+matX.map((x,i)=>underlagg(x,690,420,500,matF[i])).join('')+tallrik(600,720,150)+tallrik(1080,720,150)+tallrikSil(1560,720,150)+streck('M600 562 q-14 -70 2 -150')+streck('M1080 562 q16 -60 0 -110')+matX.map((x,i)=>marke(vem[i],x,320,96,matF[i],i==2?'ledsen':'glad')).join('')+vick(1560,320,128,'#E08A2E')+krita(1082,452,74,163)},
+ {vy:'Uppifrån', rep:'”En till var och en! Tre djur, tre tallrikar. Lika många.” … ”Och en bulle blev över.”', not:'Samma fråga får tre olika svar: för få (tallrikarna), precis lagom (muggarna) och en över (bullarna). Den som blir över äter älgen upp.',
+  svg:ovan('#FBEFC9')+bricka(3,190,200,215)+bricka(3,190,470,215,{rot:6})+matX.map((x,i)=>underlagg(x,690,420,500,matF[i])+tallrik(x-30,760,140)+img('bulle',x-30,756,180)+mugg(x+96,560,58)).join('')+matX.map((x,i)=>marke(vem[i],x,320,96,matF[i],'glad')).join('')+img('bulle',190,850,200,{rot:-10})+vick(190,850,128,'#E08A2E')+gnista(1790,250,30)+gnista(880,210,22,'#fff')}
+];
+
+// ---------- 3 Dela lika ----------
+const delaMat=o=>underlagg(560,620,560,620,M_RAV)+underlagg(1360,620,560,620,M_ALG)+marke('rav',560,215,100,M_RAV,'glad')+marke('alg',1360,215,100,M_ALG,o||'glad');
+const dela=[
+ {vy:'Från sidan', rep:'”En banan. Ett.” … ”Två som vill ha.”', not:'Skojet: båda sträcker sig efter bananen på samma gång, stannar och ser på varandra. Ingen tar den.',
+  svg:rum(LILA)+bricka(1,190,175)+gast('rav',440,950,500,{min:'ooh'})+pall(960,742,380)+img('banan',960,672,180)+vick(960,672,150)+alg(1430,950,.72,{titt:[-11,4],min:'ooh',armL:38})},
+ {vy:'Uppifrån', rep:'”Kritan ritar ett streck.” … ”Knak!”', not:'Kritan delar bananen mitt itu, med samma krita och samma streck som i resten av serien. Frågan kommer sent i strecket.',
+  svg:ovan('#E6DDF5')+bricka(1,190,200,215)+delaMat('ooh')+img('banan',960,620,430)+streck('M972 560 q-20 60 -4 120 q8 30 -2 62',13)+krita(966,742,84)+gnista(820,520,26)},
+ {vy:'Uppifrån', rep:'”En halv till räven, en halv till älgen.” … ”Två blåbär var. Är det lika?” … ”Ja! Lika många.”', not:'Blåbären delas ut ett i taget, i takt: ett till räven, ett till älgen. Ett varv går fel: älgen tar tre bullar av fyra, och får skjuta över en.',
+  svg:ovan('#E6DDF5')+delaMat()+halvbanan(-1,560,470,400)+halvbanan(1,1360,575,400)+blabar(480,820,54)+blabar(640,820,54)+blabar(1280,820,54)+blabar(1440,820,54)+bricka(2,165,820,180)+bricka(2,1755,820,180,{rot:6})+gnista(960,330,34)+gnista(960,860,22,'#fff')}
+];
+
+// ---------- tre till ----------
+const KOR='#F07A5F', GRON='#5DB85C';
+const till=[
+ {vy:'Korgen på vägen', rep:'”Tre äpplen i korgen. Ett till grisen. Två kvar.”', not:'Veckoremsan med en vägg per möte. Korgen uppifrån sitter i hörnet med siffran, och visar alltid hur många älgen har.',
+  svg:`<rect width="1920" height="1080" fill="${CREAM}"/><rect width="1100" height="800" fill="${KOR}"/><rect x="1100" width="820" height="800" fill="${GRON}"/><rect width="1920" height="800" fill="url(#dots)"/><path d="M-30 800 H1094" style="stroke:color-mix(in srgb,${KOR} 86%,#000)" stroke-width="34" filter="url(#rough)"/><path d="M1106 800 H1950" style="stroke:color-mix(in srgb,${GRON} 84%,#000)" stroke-width="34" filter="url(#rough)"/><rect x="1088" y="0" width="24" height="812" fill="${CREAM}"/>`
+   +korgOvan(200,190,128)+img('apple',150,170,96)+img('apple',245,165,96)+img('apple-sil',200,255,96)+bricka(2,330,300,120,{rot:8})
+   +alg(640,950,.78,{titt:[11,2],armR:52,i:img('apple',850,560,120)+img('apple',925,570,120,{rot:12})+img('korg',890,650,250)})+gast('gris',1530,950,542)+vick(1530,740,310)},
+ {vy:'Tittut-matte', rep:'”Tre äpplen.” Arket går ner. ”Mums!” … ”Vad hände?”', not:'Bokstavskortets ark från ABC väska gömmer bilden, och siffran gömmer sig också. Två omgångar för ögat, en för örat.',
+  svg:rum('#3F6EA6')+pall(700,700,540)+alg(1270,950,.8)+`<path d="M-20 -20 H1940 V752 q-96 34 -194 0 t-194 0 t-194 0 t-194 0 t-194 0 t-194 0 t-194 0 t-194 0 t-194 0 t-194 0 V-20Z" fill="${CREAM}" filter="url(#drop)"/><text x="1010" y="470" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="190" fill="${KORALL}" transform="rotate(-6 1010 470)" filter="url(#rough)">mums</text><path d="M560 330 q-40 60 0 120 M1460 330 q40 60 0 120" fill="none" stroke="${KORALL}" stroke-width="12" stroke-linecap="round" opacity=".7"/>`+bricka('?',190,175)},
+ {vy:'Tornet', rep:'”Och en till!” … ”Vilket torn är högst?”', not:'Antalet syns som höjd. Älgen hämtar en kloss per varv, tornet rasar en gång, och filmen slutar med två lika höga torn.',
+  svg:rum('#2A8C7A')+gast('gris',340,950,500)+skugga(760,948,110)+kloss(760,872,150,'#E4573D')+kloss(760,718,150,'#F2B53A')+bricka(2,760,540,140)
+   +skugga(1090,948,110)+kloss(1090,872,150,'#3F7FD0')+kloss(1090,718,150,'#F2B53A')+kloss(1090,564,150,'#8A6BBE')+bricka(3,1090,386,140,{rot:5})
+   +alg(1610,950,.72,{titt:[-10,-3],armL:124,i:`<g transform="rotate(-10 150 380)">${kloss(150,380,190,'#E4573D')}</g>`})}
+];
+
+const fig=f=>`<figure><svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">${f.svg}<rect width="1920" height="1080" filter="url(#grain)" style="mix-blend-mode:multiply"/></svg><figcaption><i>${f.vy}</i>${f.rep}<em>${f.not}</em></figcaption></figure>`;
+const V=[
+ {t:'Hur många är kvar?', idea:'Tryggast. Ett djur, ett fat, tre äpplen som blir två, ett och inget. Ta bort en i taget, och räkna det som är kvar.', f:kvar,
+  n:[['Räknar','Tre gånger, ett tal mindre varje gång: tre, två, ett. Sist ”Inget kvar. Slut!”, och kritan ritar ett nytt: ”Och ett till!”'],['Skoj','Tre sätt att bli av med ett äpple: fånga det med munnen, tappa det så att det rullar ut ur bild, och fågeln som knycker ett.'],['Pris','Enklast att bygga. Minst berättelse, så skämten måste hålla.']]},
+ {t:'Räcker det?', idea:'Ett steg till. Älgen dukar till fika för tre och hämtar saker. Två mängder räknas och jämförs: en till var och en.', f:racker,
+  n:[['Räknar','Djuren räknas en gång, sakerna varje varv. Två siffror bredvid varandra: tre och två, sedan tre och tre.'],['Skoj','ABC väskans hämtning: skrammel utanför bild, tallrikar på svaj, och älgen som glömde sig själv.'],['Pris','Tre figurer i bild. Bilden uppifrån är som väskan med fack, så motorn går att låna.']]},
+ {t:'Dela lika', idea:'Går längst. Två djur och en banan som inte räcker. Kritan delar den, och resten delas ut ett i taget tills det är lika.', f:dela,
+  n:[['Räknar','Varje hög räknas för sig: två och två. Halv är ett nytt ord, och visas som en sak som blir två bitar.'],['Skoj','Känslan bär: någon blev utan. Älgen som tar för mycket och får skjuta över är varvet som går fel.'],['Pris','Svårast: hälften är ett stort ord för en tvååring. Kan behöva en egen film efter att ”lika” har satt sig.']]}
+];
+document.getElementById('wrap').innerHTML=V.map((v,i)=>`<section class="variant" id="v${i+1}"><h2><span>${i+1}</span>${v.t}</h2><p class="idea">${v.idea}</p><div class="frames">${v.f.map(fig).join('')}</div><div class="notes">${v.n.map(([k,x])=>`<div><b data-k="${k}"></b>${x}</div>`).join('')}</div></section>`).join('');
+document.getElementById('extra').innerHTML=till.map(fig).join('');
+
+const body=document.body, knappar=[...document.querySelectorAll('.bar [data-v]')];
+function vy(v){body.dataset.view=v;knappar.forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+knappar.forEach(b=>b.onclick=()=>vy(b.dataset.v));
+const mork=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme=='dark'?'light':'dark'};
+document.getElementById('dark').onclick=mork;
+addEventListener('keydown',e=>{if('0123'.includes(e.key))vy(e.key);if(e.key=='d')mork()});
+vy(0);
+</script>
+</body>
+</html>

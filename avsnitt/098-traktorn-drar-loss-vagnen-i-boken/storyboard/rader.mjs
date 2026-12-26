@@ -33,7 +33,7 @@ const FX = (n, i = 1) => `${n}/${n}-${i}`;
 const TUT = FX('leksakstut');   // traktorns tuta: leksakstut-1 (traktorns ton, som tittut med fordonen), inte tuta-tut som låter som en fågel (Sanna 2026-12-18)
 // platserna. Efter "loss!" (rad 17) har vagnen och traktorn rullat 0,1 fram. Hemvägen (rad 23–24): ekipaget HEM längre till höger
 const V = VAGN[0], VZ = VAGN[1], H = HAST[0], HZ = HAST[1] + 0.01, T = TRAK[0], TZ = TRAK[1], SX = HASTSIDA[0], SZ = HASTSIDA[1];
-export const APP = [-1.13, 0.31];   // äpplet som trillar av (rad 19b–19e) stannar bland blommorna vid vägkanten (varlden.js)
+export const APP = [-1.13, 0.41];   // äpplet som trillar av (rad 19b–19e) stannar bland blommorna på gräskanten framför vägen (varlden.js)
 const FRAM = 0.1, KX = V + 0.25, KZ = VZ + 0.06;
 const AT = SX + FRAM + 0.2;   // hästen går fram bakom vagnen och äter ur den, mulen över äpplena (Sanna 2026-12-18: "horse can maybe eat from the cart")
 const SATE = -0.0203;   // kaninen i sätet: (488 − 525) traktor-px från traktorns mitt (traktorn 1,15 × större, Sanna 2026-12-18: "make tractor a bit smaller")
@@ -66,7 +66,7 @@ export const RADER = [
   { id: '10', flytt: 1.6, still: 0.75, d: 2.0 + L('10') + GLES, plats: 'Vägen, alla tre', malin: [M('10', 2.0)], ljud: [MOTOR(0, 2.2, 0.4), [TUT, 1.4, 0.45]], ljudtext: 'traktor-nara-1, leksakstut-1',
     bild: 'Traktorn backar in längs vägen från höger och stannar mjukt framför hästen, tutar. Still 0,4 s **före** namnet.', s: { vy: 'alla', g: 0.04 + TRAKIN / 2, fran: { trak: [T + TRAKIN + 1.9, TZ] }, k: [...FAST, hast('h-lyssnar'), trak('tr-in', TRAKIN)] } },
   { id: '11', d: 0.4 + L('11') + GLES, plats: 'Kaninen i traktorn, halvbild', malin: [M('11', 0.4)], ljud: [['kanin-gullig/kanin-hej-4', 0.4 + 0.8, 0.45]], ljudtext: 'kanin-hej-4 (kaninens hej, inte "hello", Sanna 2026-12-18)',
-    bild: 'Kaninen vinkar från sätet', s: { vy: 'vagn', g: T + TRAKIN, k: [...FAST, hast('h-lyssnar'), trak('tr-hej', TRAKIN)] } },
+    bild: 'Kaninen vinkar från sätet', s: { vy: 'vagn', g: T + TRAKIN - 0.1, k: [...FAST, hast('h-lyssnar'), trak('tr-hej', TRAKIN)] } },
   { id: '12', glid: 1.0, d: 1.6 + L('12') + 1.6, plats: 'Alla tre', malin: [M('12', 1.6)], ljud: [[FX('hast-mhm'), 0.1, 0.45], [FX('plopp'), 0.5, 0.4], [FX('trav', 3), 0.8, 0.3, { langd: 2.3, fade: 0.6 }], MOTOR(3.0, 1.5, 0.3), [TUT, 1.6 + L('12') + 0.9, 0.4]], ljudtext: 'hast-mhm-1, plopp-1, trav-3, traktor-nara-1, leksakstut-1',
     bild: 'Hästen rycker i selen, draglinan lossnar från vagnen (*plopp*) och faller. Hästen backar ut och går bakom vagnen till gräset, tittar bakåt, och pekar med mulen på vagnen. Efter frågan backar traktorn närmare vagnen, kaninen nickar och traktorn tutar', s: { vy: 'alla', g: -0.06, fran: { hast: [SX, SZ] }, k: [...FAST, hast('h-pekar', SX, SZ), trak('tr-kanin')] } },
   { id: '13', d: 1.6 + L('13') + GLES, plats: 'Kaninen vid vagnen', malin: [M('13', 1.6)], ljud: [[FX('hopp-mjuk'), 0.1, 0.4], [FX('prassel-tyg'), 1.6 + L('13') + 0.1, 0.4]], ljudtext: 'hopp-mjuk-1, prassel-tyg-1',
@@ -91,9 +91,9 @@ export const RADER = [
   { id: '19d', d: 0.5 + L('04d') + 0.8, plats: 'Hästen och blommorna', malin: [M('04d', 0.5)], ljud: [[FX('glimt'), 0.1, 0.3]], ljudtext: 'glimt-1',
     bild: 'Äpplet gungar till bland blommorna **först**, hästen tittar dit', s: {} },
   { id: '19e', d: 4.2 + L('04e') + GLES, plats: 'Hästen, blommorna och vagnen', malin: [M('04e', 4.2)], ljud: [[FX('trav', 3), 0.1, 0.3, { langd: 1.3, fade: 0.4 }], [FX('plopp'), 1.8, 0.35], [FX('trav', 3), 2.3, 0.3, { langd: 1.8, fade: 0.4 }], [FX('plopp'), 4.5, 0.35], [FX('hast-mhm'), 5.0, 0.4]], ljudtext: 'trav-3, plopp-1, trav-3, plopp-1, hast-mhm-1',
-    bild: 'Hästen backar till blommorna, tar äpplet med mulen (*plopp*), går fram bakom vagnen och lägger ner det (*plopp*), nickar. Repliken när det landar', s: { vy: 'alla', g: -0.6, k: [vagn('vagn-rep-4', FRAM), hast('h-apple', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
+    bild: 'Hästen backar till blommorna, tar äpplet med mulen (*plopp*), går fram bakom vagnen och lägger ner det (*plopp*), nickar. Repliken när det landar', s: { vy: 'alla', g: -0.9, k: [vagn('vagn-rep-4', FRAM), hast('h-apple', AT, SZ), trak('tr-lera-fniss', FRAM)] } },
   // rad 20–21 (hästen tar ett äpple ur vagnen och äter) strukna (Sanna 2026-12-18: "skip this scene of horse eating"); hästen fick redan tillbaka sitt äpple i 19e
-  { id: '22', d: 0.6 + L('22') + GLES, plats: 'Alla tre', malin: [M('22', 0.6)], ljud: [[FX('hast-mhm'), 0.6 + 1.1, 0.4], [FX('kanin-gullig', 2), 0.6 + L('22') + 0.1, 0.4]], ljudtext: 'hast-mhm-1, kanin-gullig-2',
+  { id: '22', glid: 1.9, d: 0.6 + L('22') + GLES, plats: 'Alla tre', malin: [M('22', 0.6)], ljud: [[FX('hast-mhm'), 0.6 + 1.1, 0.4], [FX('kanin-gullig', 2), 0.6 + L('22') + 0.1, 0.4]], ljudtext: 'hast-mhm-1, kanin-gullig-2',
     bild: 'Hästen backar ett steg från vagnen och nickar mot traktorn, kaninen vinkar', s: { vy: 'alla', g: 0.0, k: [vagn('vagn-rep-4', FRAM), hast('h-nick', SX + FRAM, SZ), trak('tr-lera-hej', FRAM)] } },
   { id: '23', flytt: 5.2, glid: 4.6, d: 1.4 + L('23') + GLES + 0.6, plats: 'Vägen hem, kameran följer', malin: [M('23', 1.4)], ljud: [MOTOR(0, 5.4, 0.35), [FX('trav', 2), 0.4, 0.35, { langd: 4.6, fade: 0.8 }]], ljudtext: 'traktor-nara-1, trav-2',
     bild: 'Traktorn drar vagnen längs vägen, hästen travar bredvid. Stallet skymtar till höger', s: { vy: 'hem', g: HEM + 0.15, k: [vagn('vagn-rep-4', HEM), hast('h-trav', SX + HEM, SZ), trak('tr-hem', HEM)] } },

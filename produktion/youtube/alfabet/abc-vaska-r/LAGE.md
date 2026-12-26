@@ -1,5 +1,17 @@
 # Läget för ABC väska R
 
+## Sannas punkt 26/12 rättad i koden (kl. 13)
+
+*"this doesnt look great, maybe carry it another way"* (2:52). Ryggsäcken var större än älgens kropp och hängde ner till golvet. Nu är den ca en fjärdedel mindre, sitter högt på ryggen med benen fria, lutar lite utåt och sticker ut åt **en** sida: höger när älgen kommer in och tittar bakom väskan, vänster från 2,0 s in i `5x`, när älgen vänder sig. Den sitter kvar på ryggen, eftersom Malin säger *"Titta på älgens rygg!"*. Älgen tar ett steg längre åt höger och backar därifrån, så att ryggsäcken nuddar väskan vid dunsen utan att gå in i den. Gäller `5c` och `5x` (`pa_ryggen`, `sida`). Repliker, tider och ljud är oförändrade.
+
+**Bilder:** [`fore-efter-26-dec.jpg`](fore-efter-26-dec.jpg) (före ur filmen, efter ur koden) och [`tata-26-dec.jpg`](tata-26-dec.jpg) (6 per sekund runt rörelserna).
+
+**Filmen under *Att granska* är äldre än koden.** Bara stillbilder är gjorda, ingen film: rörelsen är inte sedd i farten. Rendera när Sanna har släppt pausen (`/tmp/lk-render-paus`), från repots rot:
+
+```bash
+mkdir -p produktion/youtube/alfabet/abc-vaska/r/film && cd produktion/youtube/alfabet/abc-vaska/r && CARGO_INCREMENTAL=0 bash ../../../../../verktyg/rendera-plats.sh cargo run --release -- render --draft -o film/abc-vaska-r-snabb.mp4 > film/render.log 2>&1
+```
+
 ## Börja här (26/12, kl. 11.55, inför byte av konto)
 
 **Läge:** ligger under *Att granska* som `ABC-r4` (4:35, textremsa i stället för röst).

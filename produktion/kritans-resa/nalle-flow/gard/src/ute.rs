@@ -54,7 +54,7 @@ impl Rit<'_> {
     }
     /// himlen, kullarna och ängen: glider lugnt, varannan spegelvänd. Zoomar inte ut under helbilden
     fn bakgrund<'a>(&self, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let (d0, d) = (K0[2] + 14., self.k.z + 14.); let s = (d0 / d).max(1.) as f64; let dy = (self.ute.f * (self.k.y - K0[1]) / d) as f64; let b = 1920.; let bx = (self.k.x as f64 * 300.).rem_euclid(2. * b);
+        let (d0, d) = (K0[2] + 14., self.k.z + 14.); let s = (d0 / d).max(1.) as f64; let dy = (self.ute.f * (self.k.y - K0[1]) / d) as f64; let b = 1920.; let bx = (self.k.x as f64 * 300. + /* skarven med de gröna kullarna i bild, inte den där åkern blir en fjäril */ b).rem_euclid(2. * b);
         let p: Vec<Svgr<'a>> = ctx.get_image(UTE.bakgrund).map(|im| (-1..3).map(|i| { let x0 = i as f64 * b - bx; let tr = if i % 2 != 0 { format!("translate({:.1} -20) scale(-1 1)", x0 + b + 1.5) } else { format!("translate({x0:.1} -20)") };
             fframes::svgr!(<image transform={tr} href={im.href()} width={b + 5.} height="1100" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{p}</g>)
@@ -130,7 +130,7 @@ impl Slut {
         let framme = T_STOPP + 0.6; let tack = framme + l("57") + 0.6; let tut = tack + l("58") + 0.2; let nara = tut + 1.2; let fin = nara + 0.5; let brum = fin + l("59") + 0.1; let da = brum + 1.7; let hel = da + l("60") + 0.6;
         let plats = hel + 0.7; let nick = plats + l("61") + 0.15; let nalle = nick + 1.7; let hejda = nalle + 0.5; let iris = hejda + l("62") + 1.6;
         let hx = buss_x(1e3) + (960. - HEL_X) * HEL_D as f64 / f;
-        Slut { x: std::array::from_fn(|i| vid(ord(i), 1330., if i == 6 { Z_LADA } else { Z_DJUR })), samlad: SAMLAD.map(|x| hx + (x - 960.) * (HEL_D - Z_DJUR) as f64 / f), tom: VagenIn::new(UTE), ute,
+        Slut { /* hönan längre fram: hon är inte bakom lammets fönster när Malin säger "Lammet" */ x: std::array::from_fn(|i| vid(ord(i), if i == 2 { 1620. } else { 1330. }, if i == 6 { Z_LADA } else { Z_DJUR })), samlad: SAMLAD.map(|x| hx + (x - 960.) * (HEL_D - Z_DJUR) as f64 / f), tom: VagenIn::new(UTE), ute,
             djur: [docka::kon(), docka::grisen(), docka::honan(), docka::lammet()], framme, tack, tut, nara, fin, brum, da, hel, plats, nick, nalle, hejda, iris, slut: ((iris + 1.55) * 30.).round() / 30. }
     }
     pub fn skriv(&self, mapp: &str) {
@@ -171,8 +171,8 @@ impl Video for Slut {
         let vid: Vec<Svgr<'a>> = if hel { vec![] } else { vec![r.sak(BUSKE, self.x[0] + 0.2, -0.36, 0.14, 1., ctx), r.sak(STAKET, self.x[1] + 0.3, -0.42, 0.1, 1., ctx), r.sak(("gard-lera.png", 9.), self.x[1], -0.28, 0.035, 1., ctx), r.sak(("gard-grus.png", 6.), self.x[2] - 0.08, -0.29, 0.035, 1., ctx)] };
         let lada = r.sak_ord(gul(6, t), LADA, self.x[6], Z_LADA, 0.5, pop(6), ctx);
         let ho = r.sak_ord(gul(4, t), HO, self.x[4], Z_DJUR, 0.24, pop(4), ctx);
-        // moroten tittar upp ur landet på sitt ord
-        let (mx, my, mm) = r.plats(self.x[5], Z_DJUR); let upp = 0.055 + 0.075 * mjuk((t - ord(5) + 0.25) / 0.3) + 0.012 * bump(t, ord(5), 0.4); let mh = 0.21 * mm;
+        // moroten tittar upp ur landet på sitt ord, och sjunker innan bussen är framför den (annars syns blasten i lammets fönster)
+        let (mx, my, mm) = r.plats(self.x[5], Z_DJUR); let upp = 0.055 + 0.075 * (mjuk((t - ord(5) + 0.25) / 0.3) - mjuk((t - ord(5) - 1.2) / 0.4)) + 0.012 * bump(t, ord(5), 0.4); let mh = 0.21 * mm;
         let (rw, ry) = (mh * 556. / 937., my - (0.045 + upp) * mm); let rot = || ctx.get_image("form-morot.png").map(|im| fframes::svgr!(<image href={im.href()} x={mx - rw / 2.} y={ry} width={rw} height={mh} />));
         let morot = if t < self.nara && (-600. ..2500.).contains(&mx) { fframes::svgr!(<g><clipPath id="i-landet"><rect x={mx - 500.} y={my - 900.} width="1000" height={900. - 0.02 * mm} /></clipPath><g clip-path="url(#i-landet)">{gulkrita::kontur("morot", rot().into_iter().collect(), gul(5, t), 12., [mx, ry + mh / 2.], [mx - rw / 2., ry, rw, mh])}{Svgr::from(rot())}</g>{r.sak(("gard-jord.png", 4.6), self.x[5], Z_DJUR + 0.02, 0.075, 1., ctx)}</g>) } else { Svgr::empty() };
         let djur: Vec<Svgr<'a>> = if hel { [0, 1, 3, 2].iter().map(|&i| r.djur(&self.djur[i], &self.lage(i, t), self.samlad[i], Z_DJUR, HOJD[i], ctx)).collect() } else { (0..3).map(|i| r.djur(&self.djur[i], &self.lage(i, t), self.x[i], Z_DJUR, HOJD[i], ctx)).collect() };

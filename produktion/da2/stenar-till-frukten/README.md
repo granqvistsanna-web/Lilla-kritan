@@ -305,3 +305,27 @@ Sanna 21/12: *"improve the story and make it longer, maybe the yellow and pink s
 - **Ljudet** är blandat om med samma kedja. Nytt är bara hoppets avstamp och landning.
 - **Infogningen:** filmen har en nyckelbild var 0,4 s och samma kodare som `render.mjs`, så bitar som börjar och slutar på jämna 0,4 s läggs in med `-c copy`. Resten av bilden är exakt den godkända. Förra filmen: `kritig/dinoland-stenar-till-frukten-forra.mp4`.
 - `glidkoll.mjs` + `glidkoll.py` listar glidande fötter och kroppar som vrids på marken (se `format/dinoland.md`).
+
+## Uttrycksarket (26/12, förslag, väntar på Sannas val)
+
+Sanna: *"how can animation be more beutiful and engaging? maybe a bit more charm to face expressions"*, och tre inspirationsbilder med ögonbryn, halva ögonlock, blinkning med ett öga och öppna skrattmunnar. Granskningen: rosa dinon hade i praktiken tre ansikten (rak mun, glada bågar, O-mun), inga bryn och ingen blick.
+
+- **Nya reglage i `ansikte()` och `ansikteLilla()`** (`NYA` i `index.html`): bryn (`bA`, `bH`, `bV`, `bEn`), blick (`bx`, `by`), ögonlock som hållen form (`lock`, `lockV`), blinkning med ett öga (`vink` 1|2), större glans (`gnista`), öppen glad mun (`skratt`), tunga, snett leende (`sned`), tydligare kinder på rosa dinon (`kind`). Negativt `leende` ger en ledsen mun framifrån. Allt är 0 i filmen: stillbilderna vid 72 s och 142 s är bildpunkt för bildpunkt desamma som före ändringen.
+- **Uttrycken står i `uttryck.json`**, 16 per dino, med huvudets lutning (`luta`, `nick`, `vrid`). `&ark=rosa|lilla` ritar uttryck i med `seek(1000 + i)` i filmens närbild (`t`) och `seek(2000 + i)` från sidan (`t2`).
+- **Arket:** `stills/uttryck/ark-rosa.jpg` och `ark-lilla.jpg`. Görs om så (via `.krit-stills`, så att `stills/` inte skrivs över; flytta bara `1000`–`1015.jpg` och `2001`, `2004`, `2008`, `2011.jpg`, mappen har andra sessioners bilder):
+
+```bash
+node produktion/three-rum/render.mjs produktion/da2/.krit-stills $(seq 1000 1015) 2001 2004 2008 2011 --fraga 'film=hel&lang&kritig&ark=rosa'
+python3 produktion/da2/stenar-till-frukten/uttrycksark.py <stillmapp> produktion/da2/stenar-till-frukten/uttryck.json rosa ark-rosa.jpg 850 500 600 1020 500 560
+```
+
+  Lilla dinon: `ark=lilla` och utsnitten `1300 430 600 1030 215 400`.
+- **Sannas svar på första arket (26/12):** *"some look a bit angry such as jätteglad"*, *"tweak eyebrows"*, *"make vila more neutral"*, *"visa innan du lägger in"*. Brynen följer nu huvudets uppåt (`huvUpp`, medel av ögonens axlar) i stället för varje ögas egen axel, som lutade dem inåt-nedåt, och är tunnare bågar. Glada uttryck har `bV` 0,12 (inre änden en aning upp). Ny vila är bara ett svagt leende, utan snedhet och lutning. Bestämd har inga lutande lock. Inget läggs in i filmen förrän Sanna sett arket och sagt ja.
+- **Andra omgången (26/12):** *"no jätteglad still look a bit evil"*, *"softer eyebrows and kinder overall"*, *"pink dino 6 mouth is too low"*, *"4 mouth is a bit too low"*. Skrattmunnen (`skrattMun`) är nu smal (0,66 av munlinjen), rund med runda hörn, ljusare inuti, med större tunga, och lyft 0,4 × djupet så att den öppnas kring munlinjen i stället för att hänga mot hakan: en bred mun med spetsiga hörn och mörkt gap såg elak ut. Brynen är korta, tunna, jämna bågar i en svag ton (80 %), glada uttryck har `bV` 0,22. Nytt reglage `mh` lyfter munnen (rosa dinons 6 och 7: 0,14). Sanna stoppade inläggningen i filmen ("stop"): fortfarande inget infört.
+- **I filmen bakom `&uttryck` (26/12, Sanna: *"Ja, lägg in dem"*):** `uttrFilm(t)` i `index.html`, anropad i `hoppFilm` efter `lillaPose`. Utan flaggan är filmen orörd (stillbilderna vid 72 s och 142 s är bildpunkt för bildpunkt desamma som före). Två lager:
+  1. *Känslolägen:* bryn, rosa dinons kinder och vilans svaga leende följer filmens egna reglage (glad, förvånad, ledsen). Lilla dinon får sina egna ledsna bryn (`bryn`) när hon är ledsen.
+  2. *Särskilda uttryck* i tabellen `UTTR_T`, `[från, till, vem, reglage]` i filmens tid med introt: rosa dinon Vill ha! 12,0 och 105,2, Bestämd 35,0, Nyfiken 44,2 och 64,7, Fnissar 48,6, Tittar upp 59,5, Orolig 71,8, Glad 77,0, Mums 112,0, Skrattar 114,2, Stolt 116,6, Jätteglad 214,8, Blinkar 218,2; lilla dinon Vill ha! 125,8, Mums 141,3, Bestämd 150,6, Orolig 166,2, Nyfiken 181,8, Tittar upp 193,0, Skrattar 199,2, Stolt 209,6, Jätteglad 216,6, Fnissar 218,4. `glad` och `vink` sätts tvärt, huvudet tonas 0,4 s, resten 0,25 s.
+  - Rosa dinons Stolt har inget ögonlock i filmen: från sidan såg locket slugt ut. Hakan upp bär uttrycket.
+  - Granskat i stillbilder (`stills/uttryck/film-1` till `film-4`), inte i rörelse. Ingen film är renderad: renderpausen gällde, och Dinoland 1 är schemalagd på YouTube 8/1.
+  - Stillbilder: `node produktion/three-rum/render.mjs produktion/da2/.krit-stills <tider> --fraga 'film=hel&lang&kritig&uttryck'`.
+- **Att tänka på:** rosa dinons ögon sitter högt, så hennes bryn har negativt `bH` (−0,3 till −1,0), annars hamnar de på eller utanför hjässans kant. Blicken syns svagt i helsvarta ögon: huvudets riktning bär den. Rosa dinons kinder sitter på huvudets sidor och syns mest i trekvart. Inget är infört i filmen, och uttrycken finns inte i fframes-craten.

@@ -11,8 +11,8 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, OnceLock};
 
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
-/// oskärpan mot three.js BokehPass (bäst av 1–2,4 i jamfor.py)
-const SUDD: f32 = 1.7;
+/// oskärpan mot three.js BokehPass (bäst av 1–1,6 i jamfor.py, 12 bilder i prov6/)
+const SUDD: f32 = 1.35;
 
 pub fn ljudmapp(l: &[Ljud]) -> std::path::PathBuf { ljud::ljudmapp(l, ROT, "bok077") }
 
@@ -134,7 +134,7 @@ impl Video for Boken {
             if y.map.is_some() { m.map = y.map.and_then(&mut tex); } if y.emap.is_some() { m.emissive_map = y.emap.and_then(&mut tex); }
             let mut nod = Node::mesh(d.geo[l.geo].clone(), m).shadows(l.kastar, l.tar); nod.position = l.pos; nod.rotation = l.rot; nod.scale = l.skala; s.add(nod); }
         let [x, y, z, dx, dy, dz, fov, fokus, bland, max] = *vid(&d.kam, f).expect("kameran"); let pos = vec3(x, y, z);
-        let kamera = Camera::perspective(fov).position(pos).look_at(pos + vec3(dx, dy, dz)).clip(0.05, 40.).bokeh(fokus, bland * SUDD, max * SUDD);
+        let kamera = Camera::perspective(fov).position(pos).look_at(pos + vec3(dx, dy, dz)).clip(0.05, 40.).bokeh_linear(fokus, bland * SUDD, max * SUDD);
         let b = self.renderer.render(&s, &kamera);
         let [ov, iris] = [&d.ov, &d.iris].map(|s| vid(s, f).filter(|t| !t.is_empty()).map_or_else(Svgr::empty, |t| tolka(t, &hamta)));
         // sidans #vinjett: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(18, 26, 58, 0.13) 100%), till hörnet längst bort

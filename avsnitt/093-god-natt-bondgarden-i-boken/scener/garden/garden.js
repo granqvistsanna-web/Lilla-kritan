@@ -70,11 +70,11 @@ const KULLAR = [[['#93CB7E', '#A6D892', '#80BC6B'], -3.1, 1.25, 5.2, 0.26, 0.05,
   const form = e => { x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 8) x.lineTo(i, y(i) + e); x.lineTo(W, H); x.closePath(); };
   x.fillStyle = '#FFFDF6'; form(0); x.fill(); x.save(); form(0.018 * px); x.clip(); x.drawImage(krit(W, H, farg), 0, 0); x.restore();
   const t = tex(q); t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = 22 / rutaB; t.offset.x = dx; const m = new THREE.Mesh(new THREE.PlaneGeometry(22, hojd), urklipp(t)); m.position.set(0, SIDA + hojd / 2 - 0.02, z); scen.add(m); return { m, dis }; });
-// grusvägen: förbi alla, från traktorn till grisen
+// grusvägen: förbi alla, från traktorn till grisen. Delad i rutor 2026-12-26: som en enda 14 m lång yta ritades den fel i enstaka bildrutor (sv 2:02,37 och 2:26,20, också de och pl), troligen när den klipptes vid kameran. Kolla med qa-blixt.py
 { const W = 4096, H = 700, k = W / 14, c = duk(W, H), q = c.getContext('2d'); q.lineCap = 'round'; q.lineWidth = 0.34 * k; const P = new THREE.SplineCurve([[-7.2, 0.75], [-4.6, 0.5], [-2.6, 0.72], [-0.6, 0.86], [1.1, 0.6], [3, 0.82], [5, 0.62], [7.2, 0.9]].map(([a, b]) => new THREE.Vector2((a + 7) * k, b * k + 60))).getSpacedPoints(400);
   q.filter = 'blur(4px)'; q.beginPath(); P.forEach(p => q.lineTo(p.x, p.y)); q.stroke(); q.filter = 'none'; q.globalCompositeOperation = 'source-in'; q.drawImage(krit(W, H, ['#E0B67E', '#EBCB9C', '#CFA066']), 0, 0);
   q.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 120; i++) { const p = P[(i * 37) % 400]; q.fillStyle = i % 2 ? 'rgba(160,112,66,.5)' : 'rgba(250,230,196,.7)'; q.beginPath(); q.arc(p.x, p.y + ((i * 53) % 80) - 40, 2 + i % 4, 0, 7); q.fill(); }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(14, H / k), mat(tex(c), { transparent: true, depthWrite: false })); m.rotation.x = -PI / 2; m.position.set(0, SIDA + 0.0006, 0.5); scen.add(m); }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(14, H / k, 56, 8), mat(tex(c), { transparent: true, depthWrite: false })); m.rotation.x = -PI / 2; m.position.set(0, SIDA + 0.0006, 0.5); scen.add(m); }
 const B = Object.fromEntries(await Promise.all(Object.entries({ t1: PB + 'trad-var-1.png', t2: PB + 'trad-var-2.png', t3: PB + 'trad-var-3.png', stack: PB + 'hostack.png', bal: PB + 'halmbal.png', staket: PB + 'staket.png', grind: PB + 'grind.png', trag: PB + 'trag-kant.png',
   solros: PB + 'solrosor.png', hons: PB + 'honshus.png', ho: RQ + 'hotuss/cut/hotuss.png', lada: RQ + 'ladugard/cut/ladugard.png', buske: RQ + 'blabarsbuske/cut/blabarsbuske.png', vit: RQ + 'blomgrupper/cut/lag-gul.png', rosa: RQ + 'blomgrupper/cut/hog-rosa.png', tuva: RQ + 'grastuvor/cut/tuva-bred.png' }).map(async ([n, f]) => [n, await lad(f)])));
 const LADH = 1.65, LADZ = -1.15, SAKER = [
@@ -93,21 +93,21 @@ for (const [x, z, b, bara] of [[X.ko + 0.02, 0, 0.62], [LAMMLIGG[0], LAMMLIGG[1]
 // ---- lyktorna, fönstret och traktorns lampor ----
 const LAMPBILD = await lad(G2 + 'kort/lampan.png');
 const markljus = r => { const m = sken(r, '255,170,80', 0.5); m.rotation.x = -PI / 2; m.scale.y = 0.5; m.liggande = true; return m; };
-function lampa(x, z, av) { const H = 0.34; kort(LAMPBILD, H, x, z); const w = bredd(LAMPBILD, H), gx = x + (655 / 854 - 0.5) * w, gy = SIDA + (1 - 760 / 1455) * H;
-  const mork = platta(null, 1, 1, gx, gy, z + 0.002, { color: '#33407A', transparent: true, alphaTest: 0, alphaToCoverage: false }); mork.geometry = new THREE.CircleGeometry(0.032, 32); mork.scale.y = 1.25; mork.customDepthMaterial = INGET;
-  const a = sken(0.3, '255,196,110', 0.75), b = markljus(0.55); a.position.set(gx, gy, z + 0.01); b.position.set(gx, SIDA + 0.003, z + 0.06);
+function lampa(x, z, av) { const H = 0.34; kort(LAMPBILD, H, x, z); const w = bredd(LAMPBILD, H), gx = x + (632 / 805 - 0.5) * w, gy = SIDA + (1 - 760 / 1455) * H;
+  const mork = platta(null, 1, 1, gx, gy, z + 0.002, { color: '#33407A', transparent: true, alphaTest: 0, alphaToCoverage: false }); mork.geometry = new THREE.CircleGeometry(0.034, 32); mork.scale.y = 1.18; mork.customDepthMaterial = INGET;
+  const a = sken(0.3, '255,196,110', 0.75), b = markljus(0.55); a.position.set(gx, gy, z + 0.01); b.position.set(gx, SIDA + 0.003, z + 0.06); a.liggande = true;   // rakt fram som månens: ett lutat sken skars av stolpen
   // hönans lampa lyser upp mer (Sanna 2026-12-18 vid 2:07: "this part is a bit dark, the light should light up more"): ett varmt punktljus på hönan, höet och kycklingarna,
   // större sken och ljuspöl. Tonas in först efter lammets god natt, så att resten av filmen ser ut som förut
-  const pl = new THREE.PointLight('#FFB872', 0, 1.9, 1.2); pl.position.set(gx - 0.12, gy + 0.05, z + 0.32); scen.add(pl);
-  const c = sken(0.62, '255,190,110', 0.42), g = markljus(1.05);
+  const pl = new THREE.PointLight('#FFB872', 0, 1.9, 1.2); pl.position.set(gx - 0.12, gy + 0.35, z + 0.64); scen.add(pl);   // framför och ovanför kycklingarna: i höjd med dem fick de var sin färg
+  const c = sken(0.62, '255,190,110', 0.42), g = markljus(1.05); c.liggande = true;
   c.position.set(gx, gy, z + 0.008); g.position.set(gx - 0.2, SIDA + 0.002, z + 0.12);
   return { gx, gy, z, av, satt(e, t, mer = 0) { const fl = 1 + 0.04 * Math.sin(t * 5.1 + x) + 0.03 * Math.sin(t * 8.3 + 2 * x); a.material.opacity = e * fl; b.material.opacity = 0.85 * e * fl; mork.material.opacity = 0.75 * (1 - Math.min(1, e * 3));
-    pl.intensity = 1.6 * mer * e * fl; c.material.opacity = mer * e * fl; g.material.opacity = 0.8 * mer * e * fl; c.visible = g.visible = pl.visible = mer * e > 0.001; } }; }
+    pl.intensity = 1.7 * mer * e * fl; c.material.opacity = mer * e * fl; g.material.opacity = 0.8 * mer * e * fl; c.visible = g.visible = pl.visible = mer * e > 0.001; } }; }
 const LAMPOR = { lamm: lampa(X.lamm - 0.46, -0.16, S('20b')), ko: lampa(X.ko + 0.4, -0.14, S('13b')), gris: lampa(X.gris + 0.42, -0.14, S('16b')), hona: lampa(X.hona + 0.5, -0.14, S('44b')) };
 const FONSTER = (() => { const lw = bredd(B.lada, LADH), x = X.lada + (443 / 890 - 0.5) * lw, y = SIDA + (1 - 283 / 874) * LADH - 0.012 * LADH, r = 0.068 * LADH, c = duk(128, 128), q = c.getContext('2d'), g = q.createRadialGradient(64, 64, 0, 64, 64, 62); g.addColorStop(0, '#FFF0B8'); g.addColorStop(0.8, '#FFD47A'); g.addColorStop(1, '#F2B95C'); q.fillStyle = g; q.fillRect(0, 0, 128, 128);
-  const m = platta(tex(c), 1, 1, x, y, LADZ + 0.004, { transparent: true, alphaTest: 0, alphaToCoverage: false }); m.geometry = new THREE.CircleGeometry(r, 40); const s = sken(0.42, '255,205,120', 0.6); s.position.set(x, y, LADZ + 0.01);
+  const m = platta(tex(c), 1, 1, x, y, LADZ + 0.004, { transparent: true, alphaTest: 0, alphaToCoverage: false }); m.geometry = new THREE.CircleGeometry(r, 40); const s = sken(0.42, '255,205,120', 0.6); s.position.set(x, y, LADZ + 0.01); s.liggande = true;
   return { gx: x, gy: y, z: LADZ, av: S('22b'), satt(e) { m.material.opacity = e; s.material.opacity = e; } }; })();
-const tand = (t, av) => 1 - mjuk((t - av) / 0.4);
+const tand = (t, av) => 1 - mjuk((t - av) / 0.4), hnatt = t => mjuk((t - LAMPOR.hona.av + 0.6) / 1);   // hnatt: hönans extra ljus tonas ut på 1 s medan kritan färgar lyktan blå (0,4 s blev ett hopp i hela bilden)
 
 // ---- traktorn: hjulen rullar, avgaserna puffar, kör in från vänster på rad 05–07 ----
 const TR = await (async () => { const J = await (await fetch(RQ + 'traktor-gron-v2/cut/../traktor-gron-v2-rigg.json')).json(), [bak, fram, hb, hf] = await Promise.all([J.filer.bak, J.filer.fram, J.filer.hjulBak, J.filer.hjulFram].map(f => bild(RQ + 'traktor-gron-v2/cut/' + f)));
@@ -166,7 +166,7 @@ const KYB = await bild(RQ + 'kyckling-tre/cut/kyckling-tre.png'), KYC = [false, 
   return c; }), KYT = KYC.map(c => tex(c)), KH = 0.1, KW = KH * KYB.width / KYB.height, KPX = KH / HONA.S;   // KPX: kycklingens höjd i hönans dukpixlar
 // INNE: var kycklingen sitter under vingen (kroppens koordinater, fötterna), SJUNK: hur långt den sjunker ner i höet när vingen läggs över (Sanna 2026-12-18: under vingen, inte framför), START: var den står och väntar bredvid hönan
 const INNE = [[495, 836], [620, 842], [745, 834]], SJUNK = 64, START = [[X.hona + 0.34, 0.16], [X.hona + 0.48, 0.1], [X.hona + 0.62, 0.18]], IN = [0.9, 1.25, 1.6].map(o => S('43') + o), INTID = 1.1;
-const KYCK = START.map(() => { const g = new THREE.PlaneGeometry(KW, KH); g.translate(0, KH / 2, 0); const m = new THREE.Mesh(g, urklipp(KYT[0])); m.customDepthMaterial = djup(KYT[0]); scen.add(m);
+const KYCK = START.map(() => { const g = new THREE.PlaneGeometry(KW, KH); g.translate(0, KH / 2 - 25 / KYB.height * KH, 0); const m = new THREE.Mesh(g, urklipp(KYT[0])); m.customDepthMaterial = djup(KYT[0]); scen.add(m);
   const sk = new THREE.Mesh(new THREE.PlaneGeometry(KW * 1.1, 0.04), KSKUGGA); sk.rotation.x = -PI / 2; sk.renderOrder = 1; scen.add(sk); return { m, sk }; });
 const PIPS = [S('42') + 0.2, S('42') + 1.5 + 2.9, S('42') + 1.5 + 3.25];   // pip-ljudet och "Pip, pip!" (rad 42)
 const KTITT = S('44v') + 0.9;   // vilan: den främsta kycklingen tittar ut under vingen och kryper in igen
@@ -176,8 +176,9 @@ function honan(t) {
   const lyft = bump(S('43') + 0.5, IN[2] + INTID + 0.3, t, 0.45), ner = mjuk((t - IN[2] - INTID - 0.2) / 0.8);
   const inne = IN.map(a => t >= a + INTID), sover = t > S('44') + 0.3;
   HONA.satt({ x: X.hona, z: 0, ...h, svans: h.svans * 0.5, oron: [0, 0], vinge: -24 * lyft + 6 * ner, vingeSkala: 1 + 0.3 * ner, under: q => INNE.forEach(([x, y], i) => { if (!inne[i]) return;
-    const titt = i === 0 ? bump(KTITT, KTITT + 1.6, t, 0.35) : 0, w = KPX * KYB.width / KYB.height, and = 1 + 0.015 * Math.sin(2 * PI * (t + i) / 3.4);
-    q.drawImage(KYC[(sover && titt < 0.3) || ((t + i) % 3.3) < 0.13 ? 1 : 0], x - w / 2 - 38 * titt, y + SJUNK * ner * (1 - titt) - KPX * and - 22 * titt, w, KPX * and); }) });
+    const titt = i === 0 ? bump(KTITT, KTITT + 1.6, t, 0.35) : 0, w = KPX * KYB.width / KYB.height, and = 1 + 0.015 * Math.sin(2 * PI * (t + i) / 3.4);   // titt: halvvägs upp och åt sidan, så att fötterna stannar i höet
+    q.drawImage(KYC[(sover && titt < 0.3) || ((t + i) % 3.3) < 0.13 ? 1 : 0], x - w / 2 - 52 * titt, y + SJUNK * ner * (1 - 0.5 * titt) - KPX * and, w, KPX * and); }) });
+  HONA.m.material.color.setScalar(1 + 0.25 * hnatt(t));   // lite ljusare på hönan när lyktan är släckt, annars smälter hon ihop med kvällen
   KYCK.forEach(({ m, sk }, i) => {
     const [sx, sz] = START[i], pip = PIPS.reduce((a, p) => a + Math.sin(PI * k01((t - p - 0.05 * i) / 0.32)), 0), e = k01((t - IN[i]) / INTID), mal = HONA.kpunkt(INNE[i]); mal.y = Math.max(SIDA, mal.y - 0.02);
     m.visible = sk.visible = !inne[i]; if (!m.visible) return;
@@ -186,17 +187,17 @@ function honan(t) {
     const b = ((t + i * 1.3) % 3.3) < 0.13 && pip < 0.2 ? 1 : 0; m.material.map = m.customDepthMaterial.map = KYT[b]; sk.position.set(x, SIDA + 0.0014, z + 0.004); sk.scale.setScalar(1 - 0.5 * (0.035 * pip + 0.03 * hopp) / 0.065); });
 }
 
-// ---- eldflugorna: kommer fram när lamporna släcks, två till per god natt. Nr 0 landar på kons nos i vilan ----
-const FLUGOR = Array.from({ length: 10 }, (_, i) => ({ m: sken(0.055, '240,255,150', 1, [[0, 1], [0.12, 0.9], [0.3, 0.3], [1, 0]]), x: [-0.75, -3.75, -2.75, -0.05, 2.4, 3.1, -1.5, 0.75, 1.6, -1.1][i], y: 0.42 + 0.13 * (i % 4), z: 0.12 + 0.07 * (i % 3), fran: STJTID[Math.max(0, Math.floor((i - 1) / 2.4))] ?? STJTID[3] }));
+// ---- eldflugorna: kommer fram när lamporna släcks, två till per god natt. Nr 0 landar på kons nos i vilan. Platserna går fria från djurens ansikten i alla språk ----
+const FLUGOR = Array.from({ length: 10 }, (_, i) => ({ m: sken(0.055, '240,255,150', 1, [[0, 1], [0.12, 0.9], [0.3, 0.3], [1, 0]]), x: [-0.85, -3.75, -2.75, -0.05, 2.12, 3.1, -1.5, 0.75, 1.6, -1.1][i], y: i ? 0.42 + 0.13 * (i % 4) : 0.5, z: 0.12 + 0.07 * (i % 3), fran: STJTID[Math.max(0, Math.floor((i - 1) / 2.4))] ?? STJTID[3] }));
 FLUGOR[0].fran = STJTID[1]; FLUGOR[3].fran = STJTID[1];
 function flugor(t) { FLUGOR.forEach(({ m, x, y, z, fran }, i) => { const p = v3(x + 0.16 * Math.sin(t * 0.55 + i * 2) + 0.05 * Math.sin(t * 1.3 + i), y + 0.07 * Math.sin(t * 0.8 + i * 1.3), z);
   if (i === 0) { const e = mjuk((t - NOSKO + 0.2) / 1.2) * (1 - mjuk((t - NOSKO - 2.35) / 0.9)); p.lerp(KO.punkt([292, 590]), e); }
   m.position.copy(p); const syn = mjuk((t - fran - 0.6) / 1.2); m.material.opacity = syn * (0.45 + 0.5 * Math.sin(t * 1.7 + i * 1.9) ** 2); }); }
 
-// ---- grisens snarkbubbla (rad 16v): växer med snarkningen och går sönder ----
+// ---- grisens snarkbubbla (rad 16v): växer med snarkningen och går sönder när den är som störst ----
 const BUBBLA = (() => { const c = duk(256, 256), q = c.getContext('2d'), g = q.createRadialGradient(100, 90, 10, 128, 128, 120); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(0.5, 'rgba(190,220,255,.28)'); g.addColorStop(1, 'rgba(210,230,255,.6)'); q.fillStyle = g; q.beginPath(); q.arc(128, 128, 116, 0, 7); q.fill(); q.strokeStyle = 'rgba(255,255,255,.95)'; q.lineWidth = 8; q.stroke(); q.fillStyle = 'rgba(255,255,255,.9)'; q.beginPath(); q.ellipse(86, 80, 22, 13, -0.7, 0, 7); q.fill();
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(-0.42, -0.3, 0), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false })); m.customDepthMaterial = INGET; m.renderOrder = 2; scen.add(m); return m; })();
-function bubblan(t) { const u = t - S('16v') - 0.3; BUBBLA.visible = u > 0 && u < 3.2; if (!BUBBLA.visible) return; const r = 0.03 + 0.065 * mjuk(u / 3.2) + 0.022 * Math.sin(2 * PI * u / 1.6 - PI / 2); BUBBLA.scale.setScalar(Math.max(0.01, r * mjuk(u / 0.5))); BUBBLA.position.copy(GRIS.punkt([345, 615])); }
+function bubblan(t) { const u = t - S('16v') - 0.3; BUBBLA.visible = u > 0 && u < 3.32; if (!BUBBLA.visible) return; const p = k01((u - 3.2) / 0.12), r = (0.03 + 0.065 * mjuk(u / 3.2) + 0.022 * Math.sin(2 * PI * Math.min(u, 3.2) / 1.28 - PI / 2)) * (1 + 0.15 * p); BUBBLA.material.opacity = 1 - p; BUBBLA.scale.setScalar(Math.max(0.01, r * mjuk(u / 0.5))); BUBBLA.position.copy(GRIS.punkt([345, 615])); }
 
 // ---- himlen vid t ----
 const studs = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;   // Kritans musiks inkomst (087)
@@ -235,13 +236,14 @@ const K04 = S('04') + 0.1, T04 = { in: [K04, K04 + 0.6], rit: [K04 + 0.6, K04 + 
 // ---- overlay: zzz i närbilderna, siffrorna vid stjärnorna ----
 const SOMNAT = { ko: S('13') + 0.6, gris: S('16') + 0.6, lamm: S('20') + 0.6, hona: S('44') + 0.6 };
 function zzz(t, D, n, p) { if (t < SOMNAT[n]) return ''; const w = D.punkt(p), [x, y] = skarm(w), sk = 1.6 / cam.position.distanceTo(w); if (sk < 0.45 || x < -100 || x > 2020) return ''; const r = D.m.scale.x < 0 ? 1 : -1; let h = '';
+  const tak = 25 + 53 * sk, y0 = Math.max(y, tak + 130 * sk), upp = Math.min(200 * sk, y0 - tak), x0 = x - r * 0.5 * (y0 - y);   // i närbilderna: z:na börjar bredvid huvudet och stannar under bildens överkant
   for (let j = 0; j < 3; j++) { const u = (((t - SOMNAT[n]) / 4.8 + j / 3) % 1 + 1) % 1; if (t - SOMNAT[n] < (1 - j / 3) * 4.8 && j && u > (t - SOMNAT[n]) / 4.8) continue; const op = Math.sin(PI * u) ** 0.7 * mjuk((sk - 0.45) / 0.2), s = (34 + 40 * u) * sk;
-    h += `<text x="${(x + r * -(30 + 70 * u + 10 * Math.sin(u * 8)) * sk).toFixed(1)}" y="${(y - (10 + 190 * u) * sk).toFixed(1)}" font-family="Fredoka, sans-serif" font-weight="700" font-size="${s.toFixed(1)}" fill="#7F8FE0" stroke="#fff" stroke-width="${(s * 0.16).toFixed(1)}" paint-order="stroke" opacity="${op.toFixed(2)}">z</text>`; } return h; }
+    h += `<text x="${(x0 + r * -(30 + 70 * u + 10 * Math.sin(u * 8)) * sk).toFixed(1)}" y="${(y0 - upp * (0.05 + 0.95 * u)).toFixed(1)}" font-family="Fredoka, sans-serif" font-weight="700" font-size="${s.toFixed(1)}" fill="#7F8FE0" stroke="#fff" stroke-width="${(s * 0.16).toFixed(1)}" paint-order="stroke" opacity="${op.toFixed(2)}">z</text>`; } return h; }
 function siffror(t) { if (t < S('25a') || t > S('26') + 1) return ''; return STJARNOR.map(({ m }, i) => { const [x, y] = skarm(m.position); return klistermarke(t, { x, y: y + 112, d: 96, t0: S('25a') + 0.3 + TAL[i], t1: S('26') + 0.5, siffra: String(i + 1), tilt: [-5, 4, -3, 5, -4, 3, -5, 4][i] }); }).join(''); }
 
 async function bildruta(t) {
   natten(t); TR.satt(t); djuren(t); flugor(t); bubblan(t);
-  const tat = 0.6 + 0.4 * k01((steg(t) - 1) / 3); for (const L of Object.values(LAMPOR)) L.satt(tat * tand(t, L.av), t, L === LAMPOR.hona ? mjuk((t - S('20v')) / 2.5) : 0); FONSTER.satt(k01((steg(t) - 1.1) / 1.2) * tand(t, FONSTER.av));   // ladans fönster släckt i solnedgången, tänds när det mörknar (Sanna 2026-12-17)   // lamporna är svaga i solnedgången och starkare när det mörknar
+  const tat = 0.6 + 0.4 * k01((steg(t) - 1) / 3); for (const L of Object.values(LAMPOR)) L.satt(tat * tand(t, L.av), t, L === LAMPOR.hona ? mjuk((t - S('20v')) / 2.5) * (1 - hnatt(t)) : 0); FONSTER.satt(k01((steg(t) - 1.1) / 1.2) * tand(t, FONSTER.av));   // ladans fönster släckt i solnedgången, tänds när det mörknar (Sanna 2026-12-17)   // lamporna är svaga i solnedgången och starkare när det mörknar
   SOVSKEN.forEach((m, i) => { m.material.opacity = bump(S('26') + 1.0 + 0.25 * i, S('26') + 2.0 + 0.25 * i, t, 0.3) * (i > 4 ? 0.6 : 1); m.visible = m.material.opacity > 0.01; });
   for (const m of SKEN) if (!m.liggande) m.quaternion.copy(cam.quaternion);
   scen.updateMatrixWorld(true);
@@ -252,14 +254,14 @@ async function bildruta(t) {
 
 // ---- kameran: lugna glidningar mellan platserna, och in till ansiktet när något händer ----
 const halv = (x, d = 1.75, y = 0.3) => () => [v3(x, y + 0.2, d), v3(x, y, 0), 32], nara = (x, y, d = 1.0) => () => [v3(x + 0.05, y + 0.07, d), v3(x, y, 0), 30];
-const VY = { titel: () => [v3(-0.2, 2.3, 2.4), v3(-0.2, 2.8, -3.9), 32], hel: () => [v3(-0.08, 1.2, 6.5), v3(-0.08, 1.32, -0.6), 34], himlen: () => [v3(0, 2.35, 2.2), v3(0, 3.02, -3.9), 32],
-  trakt: () => [v3(-2.95, 0.62, 2.1), v3(-2.95, 0.5, -0.3), 32], traktnara: () => [v3(-2.6, 0.5, 1.35), v3(-2.73, 0.42, -0.3), 32], ko: halv(X.ko, 1.75, 0.33), konara: nara(X.ko - 0.1, 0.4, 1.15), gris: halv(X.gris + 0.06, 1.65), grisnara: nara(X.gris - 0.02, 0.27, 1.1), lamm: halv(X.lamm - 0.06, 1.65), lammnara: nara(X.lamm + 0.06, 0.4, 1.05), hona: halv(X.hona + 0.12, 1.6, 0.26), honanara: nara(X.hona + 0.16, 0.24, 1.05), honasover: nara(X.hona - 0.02, 0.2, 0.95),
-  par: halv(-0.58, 1.75, 0.3), lyktan: halv(-1.2, 2.5, 0.42), parnara: () => [v3(-0.6, 0.42, 1.3), v3(-0.6, 0.27, 0), 32], lada: () => [v3(X.lada, 0.95, 2.6), v3(X.lada, 0.95, LADZ), 34] };
+const VY = { titel: () => [v3(-0.2, 2.3, 2.4), v3(-0.2, 2.8, -3.9), 32], hel: () => [v3(-0.08, 1.2, 6.5), v3(-0.08, 1.32, -0.6), 34], alla: () => [v3(0.4, 1.2, 7.6), v3(0.4, 1.32, -0.6), 34], himlen: () => [v3(0, 2.35, 2.2), v3(0, 3.02, -3.9), 32],
+  trakt: () => [v3(-2.95, 0.62, 2.1), v3(-2.95, 0.5, -0.3), 32], traktnara: () => [v3(-2.6, 0.5, 1.35), v3(-2.73, 0.42, -0.3), 32], ko: halv(X.ko, 1.75, 0.33), konara: nara(X.ko - 0.1, 0.4, 1.15), gris: halv(X.gris - 0.11, 1.65), grisnara: nara(X.gris - 0.02, 0.27, 1.1), lamm: halv(X.lamm + 0.06, 1.65), lammnara: nara(X.lamm + 0.06, 0.4, 1.05), hona: halv(X.hona + 0.12, 1.6, 0.26), honanara: nara(X.hona + 0.26, 0.24, 1.25), honasover: nara(X.hona - 0.02, 0.2, 0.95),
+  par: halv(-0.58, 1.75, 0.3), lyktan: halv(-1.09, 2.5, 0.42), parnara: () => [v3(-0.6, 0.42, 1.3), v3(-0.6, 0.27, 0), 32], lada: () => [v3(0.94, 1.1, 4.3), v3(0.94, 1.28, LADZ), 34] };   // alla: som hel, men med hönan och kycklingarna (stjärnorna 5–8 är deras). lada: kon, lammet och grisen hela, stjärnorna i bild
 const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara/.test(n) ? 0.006 : /ko|gris|lamm|par/.test(n) ? 0.005 : 0.0025 });
 KAM.vy(0, 'titel');
 for (const [id, o, d, n] of [['02', -0.3, 2.6, 'hel'], ['05', 0, 2.4, 'trakt'], ['07', 0.9, 1.4, 'traktnara'], ['09', 0.1, 1.4, 'trakt'], ['10', 0, 2.4, 'ko'], ['11', -0.5, 1.2, 'konara'], ['12', -0.4, 1.1, 'ko'], ['13v', -0.1, 1.2, 'konara'],
   ['14', 0, 2.5, 'gris'], ['15', 0.1, 1.2, 'grisnara'], ['16a', -0.9, 1.0, 'gris'], ['16v', -0.1, 1.1, 'grisnara'], ['17', 0, 2.8, 'lamm'], ['18', -0.4, 1.0, 'lammnara'], ['19', -0.3, 2.9, 'par'], ['20a', -1.0, 1.2, 'lyktan'], ['20', 1.2, 1.5, 'parnara'], ['41', 0, 2.6, 'hona'], ['42', 0.1, 1.1, 'honanara'], ['43', 0.2, 1.2, 'hona'], ['44v', -0.1, 1.2, 'honasover'],
-  ['21', 0, 2.4, 'lada'], ['24', 0, 2.2, 'himlen'], ['26', -0.4, 1.6, 'hel'], ['27', 0, 2.4, 'par'], ['28', -0.1, 1.5, 'himlen'], ['29', 0, 1.9, 'hel'], ['30', 0, 2.2, 'parnara']]) KAM.glid(S(id) + o, d, n);
+  ['21', 0, 2.4, 'lada'], ['24', 0, 2.2, 'himlen'], ['26', -0.4, 1.6, 'alla'], ['27', 0, 2.4, 'par'], ['28', -0.1, 1.5, 'himlen'], ['29', 0, 1.9, 'alla'], ['30', 0, 2.2, 'parnara']]) KAM.glid(S(id) + o, d, n);
 KAM.irisVid(S('31') + 0.2, v3(X.ko - 0.13, SIDA + 0.3, 0.05), 420, { iris: [0, 1.1, 1.45, 2.2], len: true });
 
 // ---- ljudet (som förra versionen) ----

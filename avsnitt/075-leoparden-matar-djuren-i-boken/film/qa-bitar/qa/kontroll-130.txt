@@ -1,0 +1,57 @@
+2:10.0–2:56.4  genom: hjulet / map
+2:10.0–2:56.8  genom: hjulet / sidan
+2:28.2       genom: applet-23c-1 / sidan
+2:28.4       genom: applet-23c-1 / lerpol
+2:30.8–2:59.8  genom: skrutt-1 / sidan
+2:30.8–2:59.8  genom: skrutt-1 / lerpol
+2:35.6       genom: applet-23d-1 / sidan
+2:35.6       genom: applet-23d-1 / map
+2:35.8       genom: applet-23d-2 / map
+2:35.8       genom: applet-23d-2 / sidan
+2:35.8       genom: applet-23d-2 / lerpol
+2:36.4       genom: applet-23d-1 / sidan
+2:36.4       genom: applet-23d-1 / lerpol
+2:39.0       genom: applet-23d-2 / sidan
+2:39.0       genom: applet-23d-2 / lerpol
+2:39.2–2:59.8  genom: skrutt-2 / sidan
+2:39.2–2:59.8  genom: skrutt-2 / lerpol
+2:40.4–2:59.8  genom: skrutt-3 / sidan
+2:40.4–2:59.8  genom: skrutt-3 / lerpol
+2:45.0       genom: applet-23e-1 / sidan
+2:45.0       genom: applet-23e-1 / lerpol
+2:45.6       genom: applet-23e-1 / lerpol
+2:45.6–2:45.8  genom: applet-23e-1 / sidan
+2:45.8       genom: applet-23e-3 / map
+2:45.8       genom: applet-23e-3 / sidan
+2:45.8       genom: applet-23e-3 / lerpol
+2:47.0       genom: applet-23e-2 / sidan
+2:47.0       genom: applet-23e-2 / lerpol
+2:47.8–2:59.8  genom: skrutt-5 / sidan
+2:47.8–2:59.8  genom: skrutt-5 / lerpol
+2:48.0       genom: applet-23e-4 / sidan
+2:48.0       genom: applet-23e-4 / lerpol
+2:48.2–2:59.8  genom: skrutt-6 / sidan
+2:48.2–2:59.8  genom: skrutt-6 / lerpol
+2:48.6       genom: applet-23e-5 / sidan
+2:48.8–2:59.8  genom: skrutt-7 / sidan
+2:48.8–2:59.8  genom: skrutt-7 / lerpol
+2:58.8       genom: hjulet / sidan
+3:00.6       genom: staket / kullar-fram
+3:00.6       genom: staket / utan-namn 2.53×0.31
+3:00.6       genom: grind / kullar-fram
+3:00.6       genom: grind / utan-namn 2.53×0.31
+3:00.6       genom: kratta / utan-namn 2.53×0.31
+3:03.2       genom: hjulet / sidan
+3:03.6–3:49.0  genom: hjulet / map
+3:03.6–3:49.2  genom: hjulet / sidan
+3:49.8       genom: hjulet / sidan
+3:50.8       genom: hjulet / sidan
+3:50.8       genom: hjulet / map
+3:53.2       genom: staket / kullar-fram
+3:53.2       genom: staket / utan-namn 2.53×0.31
+3:53.2       genom: solrosor / utan-namn 2.53×0.31
+3:53.2       genom: blabarsbuske / kullar-fram
+3:53.2       genom: blabarsbuske / utan-namn 2.53×0.31
+3:56.2–4:20.0  genom: hjulet / sidan
+3:56.2–4:20.0  genom: hjulet / map
+kontroll 3d: 56 fel (2:10.0–4:20.0, var 0.2 s)

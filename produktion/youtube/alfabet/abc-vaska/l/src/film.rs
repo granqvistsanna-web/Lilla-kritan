@@ -77,7 +77,7 @@ const SLAG: &[Slag] = &[
     slag("5i", Sidan, 2.6, &[]),
     // full väska: det lyser ur springan
     slag("f1", Uppifran, 9.4, &[(0.3, "Vad ligger i väskan?"), (2.4, "Lykta."), (3.6, "Lök."), (4.8, "Lejon."), (6.0, "Lastbil."), (7.3, "Alla börjar på L!")]),
-    slag("f2", Sidan, 6.4, &[(0.4, "Väskan är full.")]),
+    slag("f2", Sidan, 7.6, &[(1.8, "Väskan är full.")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen upp på kullen.")]),
     // kullen
     slag("g1", Sidan, 5.2, &[(3.8, "Framme!")]),
@@ -130,7 +130,10 @@ const HOPP_G2: [f64; 2] = [1.7, 2.9];     // s in i g2: älgen flaxar och hoppar
 const UPP: [f64; 4] = [0.5, 1.7, 2.9, 4.2];       // s in i g5: lyktan, lejonet, lastbilen, löken lämnar väskan
 const SVAV: f64 = 0.9;
 /// lyktan är släckt: slaget, från och till (s in i det)
-const MORKT: [(&str, f64, f64); 4] = [("1x", 1.55, 3.7), ("1x", 6.75, 8.5), ("f2", 3.1, 4.9), ("g8", 3.6, 5.3)];
+const MORKT: [(&str, f64, f64); 4] = [("1x", 1.55, 3.7), ("1x", 6.75, 8.5), ("f2", 3.1 + VANTA_F2, 4.9 + VANTA_F2), ("g8", 3.6, 5.3)];
+/// skämtet i f2 väntar tills Malin har sagt att väskan är full, och det gör hon när locket är stängt (som i R)
+const VANTA_F2: f64 = 1.2;
+fn efter_locket(s: f64) -> f64 { if s < 1.75 { s } else { (s - VANTA_F2).max(1.75) } }
 const TARA: f64 = 1.5;                    // en tår rinner på så många sekunder
 
 fn sv(t: f64, hz: f64) -> f64 { (2. * PI * hz * t).sin() }
@@ -207,15 +210,17 @@ const RIM: f64 = 900.;                    // korgens framkant i ballongens bild
 const AK: f64 = 0.5;                      // älgens rigg → ballongens bild
 const RIGG_RIM: f64 = 730.;               // så långt ner syns älgen
 fn i_korgen([x, y]: [f64; 2]) -> [f64; 2] { [333. + AK * (x - 512.), RIM + AK * (y - RIGG_RIM)] }
-/// platserna i korgen, i ballongens bild: [mitten x, y, bredden]. Lyktan och lastbilen hänger på utsidan, lejonet sitter mitt på kanten, mellan klövarna
+/// platserna i korgen, i ballongens bild: [mitten x, y, bredden]. Lyktan och lastbilen hänger på utsidan, lejonet åker med inne i korgen, bredvid älgens mage, och tittar upp över kanten
+/// (Sanna 2026-12-26: "polish position lion"; förr svävade det framför magen, ovanför kanten)
 const LYKT_PL: [f64; 3] = [68., 990., 104.];
-const LEJON_PL: [f64; 3] = [333., 853., 84.];
+const LEJON_PL: [f64; 3] = [384., 866., 112.];
+const LEJON_NER: f64 = 24.;                // så mycket sjunker det ner bakom kanten när det har landat
 const BIL_PL: [f64; 3] = [614., 1000., 128.];
 struct Resa { x: f64, fot: f64, k: f64, v: f64 }
 impl Resa { fn varld(&self, [x, y]: [f64; 2]) -> [f64; 2] { [self.x + (x - 330.) * self.k, self.fot + (y - 1106.) * self.k] } }
 /// saker: vilka som är på plats (lyktan, lejonet, lastbilen) och hur mycket de fjädrar. hogra: klöven på högra kanten syns
 #[allow(clippy::too_many_arguments)]
-fn ballongen<'a>(ctx: &FFramesContext<'a, '_>, r: &Resa, (f, p): Fp, sak: Option<&'static SakTal>, mossa: Svgr<'a>, saker: [Option<f64>; 3], lyser: f64, raah: bool, vanster: f64, t: f64) -> Svgr<'a> {
+fn ballongen<'a>(ctx: &FFramesContext<'a, '_>, r: &Resa, (f, p): Fp, sak: Option<&'static SakTal>, mossa: Svgr<'a>, saker: [Option<f64>; 3], ner: f64, lyser: f64, raah: bool, vanster: f64, t: f64) -> Svgr<'a> {
     let mut p = p; p.golv = vec![0., 0., 0.]; let vinkar = p.bas.armar[1].abs() > 20.;
     // klövarna som håller i kanten ritas framför korgen: figurens egna armar göms så länge
     if vanster > 0.5 { p.bas.armar[0] = 53. - f.armar[0]; p.bas.fram[0] = 0.; } if !vinkar { p.bas.armar[1] = 53. - f.armar[1]; p.bas.fram[1] = 0.; }
@@ -226,7 +231,7 @@ fn ballongen<'a>(ctx: &FFramesContext<'a, '_>, r: &Resa, (f, p): Fp, sak: Option
     let klov = |sida: f64| ctx.get_image("ella-arm-l-klapp.png").map(|im| svgr!(<g transform={format!("translate(333 0) scale({sida} 1) translate(-88 {:.1}) scale({AK}) rotate(-53) translate(-196 -606)", RIM + 18.)}><image href={im.href()} width="1024" height="1024" /></g>));
     let gung = 3. * sv(t, 0.45);
     svgr!(<g transform={format!("translate({:.2} {:.2}) scale({}) rotate({:.3} 330 300) translate(-330 -1106)", r.x, r.fot, r.k, r.v)} filter="url(#boil-a)">
-        {hel("ballong.png")}{alg}{hel("ballong-fram.png")}{saker[1].map(|d| pa(&LEJON[if raah { 3 } else { 0 }], LEJON_PL, d, 0.))}
+        {hel("ballong.png")}{alg}{saker[1].map(|d| pa(&LEJON[if raah { 3 } else { 0 }], [LEJON_PL[0], LEJON_PL[1] - LEJON_NER * (1. - ner), LEJON_PL[2]], d, 0.))}{hel("ballong-fram.png")}
         {(vanster > 0.).then(|| klov(1.)).flatten().map(|k| svgr!(<g opacity={vanster}>{k}</g>))}{(!vinkar).then(|| klov(-1.)).flatten()}
         {saker[0].map(|d| svgr!(<g transform={format!("rotate({gung:.2} 118 890)")}>{rep(118., 70., LYKT_PL[1] - 82.)}{pa(&LYKTA[(4. * lyser).round() as usize], LYKT_PL, d, 0.)}</g>))}
         {saker[2].map(|d| svgr!(<g transform={format!("rotate({:.2} 548 890)", -gung)}>{rep(548., 602., BIL_PL[1] - 42.)}{pa(&BIL[0], BIL_PL, d, 0.)}</g>))}
@@ -252,7 +257,7 @@ impl L {
     fn lappar(&self, m: &M, t: f64) -> [f64; 2] {
         let (sl, s) = m.slag_vid(t); let x = |t: f64| m.algen(t).filter(|_| m.slag_vid(t).0.id == sl.id).map(|a| a.0);
         let fart = match (x(t - 0.04), x(t + 0.04)) { (Some(a), Some(b)) => kl(0., 1., (b - a).abs() / 0.08 / 1100.), _ => 0. };
-        let (k, hz) = match sl.id { "3x" => (PASS.iter().zip([0.25, 0.6, 1.]).map(|(q, k)| k * stund(s, q[0] + 0.35, q[1] - 0.05, 0.2)).sum::<f64>(), 6.), "1x" => (0.8 * puls(s, 1.35, 2.0) + 1.0 * puls(s, 6.5, 7.3), 6.), "f2" => (0.7 * puls(s, 2.85, 3.5), 6.),
+        let (k, hz) = match sl.id { "3x" => (PASS.iter().zip([0.25, 0.6, 1.]).map(|(q, k)| k * stund(s, q[0] + 0.35, q[1] - 0.05, 0.2)).sum::<f64>(), 6.), "1x" => (0.8 * puls(s, 1.35, 2.0) + 1.0 * puls(s, 6.5, 7.3), 6.), "f2" => (0.7 * puls(efter_locket(s), 2.85, 3.5), 6.),
             "3g" => (0.7 * stund(s, SISTA[0] + 0.3, SISTA[1], 0.2), 6.), "g2" => (0.6 * stund(s, 0.9, 3.7, 0.2), 4.), "g5" | "g6" => (0.08, 0.8), "g7" => (0.3, 2.), "g8" | "h2" => (0.34, 1.7), _ => (0., 5.) };
         let k = k.max(fart); [k * (58. + 12. * sv(t, hz)), k * (58. + 12. * sv(t + 0.07, hz))]
     }
@@ -312,7 +317,7 @@ impl L {
             "5y" => { let ner = e(s, 0.0, 0.5); let hopp = puls(s, 0.35, 0.7); let fp = min(min(star_fp(-0.55, [0., 0.], t), "overraskad", 1. - e(s, 1.0, 1.15)), "jatteglad", e(s, 1.0, 1.15)); let (f, mut p) = ser(fp, [-13., 15.], 1.); p.bas.luta -= 8. * ner; p.bas.upp -= 0.5 * ner; p.bas.strack -= 0.05 * ner + 0.02 * hopp; fniss(&mut p, s, stund(s, 1.6, 2.8, 0.2)); (HEMMA, (f, p), None) }
             "5d" => (HEMMA, haller(min(star_fp(-0.15, [-9., -9.], t), "jatteglad", 1.), 50. + 2.5 * sv(s, 0.9), 1., v), Some(&BIL[self.hjul(5. * s.min(1.4) - 1.8 * s.min(1.4).powi(2))])),
             // ljuset lyser ur springan: blåser på den, nickar, och så lyser det igen
-            "f2" => { let gar = e(s, 1.8, 2.2); let x = mix(HEMMA, 1130., gar); let nara = stund(s, 2.2, 3.5, 0.25); let sats = stund(s, 2.3, 3.0, 0.2); let ut = stund(s, 2.92, 3.45, 0.08); let nojd = stund(s, 3.5, 4.85, 0.12); let oj = stund(s, 4.95, 5.6, 0.1);
+            "f2" => { let s = efter_locket(s); let gar = e(s, 1.8, 2.2); let x = mix(HEMMA, 1130., gar); let nara = stund(s, 2.2, 3.5, 0.25); let sats = stund(s, 2.3, 3.0, 0.2); let ut = stund(s, 2.92, 3.45, 0.08); let nojd = stund(s, 3.5, 4.85, 0.12); let oj = stund(s, 4.95, 5.6, 0.1);
                 let fp = min(min(min(min(m.pa_vaskan(1., t), "jatteglad", stund(s, 1.0, 1.75, 0.12)), "mallig", nojd), "overraskad", oj), "jatteglad", e(s, 5.6, 5.75)); let fp = blaser(ser(fp, [-13., 13.], nara.max(oj).max(stund(s, 1.7, 2.4, 0.12))), sats * (1. - ut), ut);
                 let (f, mut p) = bas(fp, |f, p| R.nicka(f, p, s - 3.7, 1.0, 2.)); p.bas.luta -= 9. * nara; p.bas.upp -= 0.5 * nara; for i in 0..2 { p.bas.ben[i] += [9., -9.][i] * sv(s - 1.8, 1.8) * stund(s, 1.8, 2.2, 0.1); } fniss(&mut p, s, stund(s, 5.7, 6.4, 0.15)); (x, (f, p), None) }
             // flaxar, tar sats, hoppar, och landar på samma ställe
@@ -404,7 +409,7 @@ impl Bokstav for L {
                 let u = (s - SISTA[0]) / (SISTA[1] - SISTA[0]); if (0. ..1.).contains(&u) { l.fram.push(planet(ctx, [mix(-420., 2340., u), 84. + 12. * sv(s, 1.1)], 3. * sv(s, 0.8), PLAN_B, 3.3 * s, 1.)); } }
             "5x" | "5y" => { let y = s + if id == "5y" { 5.2 } else { 0. }; let x = self.bilen(y - 1.4); let hopp = bage(s, 0.45, 0.68) * if id == "5y" { 1. } else { 0. } + bage(s, 0.7, 0.86) * if id == "5y" { 0.5 } else { 0. }; let gar = (1. - e(y, 4.6, 5.0)) * e(y, 1.4, 1.5); let fot = MARK + 34.; let b = 600. * 0.40 * ES;
                 if y > 1.4 { l.fram.push(m.skugga(x, fot - 2., b * 0.46, 8., 0.16)); l.fram.push(star_bild(ctx, BIL[self.hjul((x + 260.) / 150.)].fil, [600., 434.], x, fot - 22. * hopp - 3. * sv(y, 4.).abs() * gar, b)); } }
-            "f2" | "f3" => { l.mellan.push(self.springan(m, t)); let u = (s - 2.92) / 0.75; if id == "f2" && (0. ..1.).contains(&u) { l.fram.push(puffen([1040., 575.], [800., 700.], u, 1.)); } }
+            "f2" | "f3" => { l.mellan.push(self.springan(m, t)); let u = (efter_locket(s) - 2.92) / 0.75; if id == "f2" && (0. ..1.).contains(&u) { l.fram.push(puffen([1040., 575.], [800., 700.], u, 1.)); } }
             _ => {}
         }
         l
@@ -424,11 +429,11 @@ impl Bokstav for L {
         let (fp, sak) = self.i_ballongen(t, id, s); let g5 = t - m.t0("g5"); let pa = |i: usize| (g5 >= UPP[i] + SVAV).then(|| puls(g5, UPP[i] + SVAV, UPP[i] + SVAV + 0.35)); let raah = id == "g8" && (1.6..2.3).contains(&s);
         let plagg = { let [x, y, b, h] = FILM.plagg; ctx.get_image("plagg.png").map(|im| svgr!(<image href={im.href()} x={x} y={y} width={b} height={h} />)).unwrap_or_else(Svgr::empty) };
         if id != "g8" && id != "h2" { l.bak.push(m.skugga(r.x, MARK + 12., 330. * (1. - 0.6 * kl(0., 1., lyfter / 500.)), 12., 0.13 * (1. - kl(0., 1., lyfter / 700.)))); }
-        l.mellan.push(ballongen(ctx, &r, fp, sak, self.plagget(m, ctx, t, plagg), [pa(0), pa(1), pa(2)], self.lyser(m, t), raah, if id == "g5" { 1. - e(s, UPP[3] + 0.2, UPP[3] + 0.35) } else { 0. }, t));
+        l.mellan.push(ballongen(ctx, &r, fp, sak, self.plagget(m, ctx, t, plagg), [pa(0), pa(1), pa(2)], e(g5, UPP[1] + SVAV, UPP[1] + SVAV + 0.25), self.lyser(m, t), raah, if id == "g5" { 1. - e(s, UPP[3] + 0.2, UPP[3] + 0.35) } else { 0. }, t));
         if id == "g8" { let u = (s - 3.45) / 0.75; if (0. ..1.).contains(&u) { l.fram.push(puffen(r.varld([222., 806.]), r.varld([LYKT_PL[0] + 30., LYKT_PL[1] - 10.]), u, 0.8)); } }
         // ur väskan till korgen, och löken till handen
         if id == "g5" && s < 0.25 { l.mellan.push(svgr!(<g opacity={1. - e(s, 0.1, 0.25)}>{self.springan(m, t)}</g>)); }
-        if id == "g5" { for (i, pl, ting) in [(0, LYKT_PL, 0), (1, LEJON_PL, 3), (2, BIL_PL, 4)] { self.skutt(m, ctx, &mut l, s - UPP[i], r.varld([pl[0], pl[1]]), pl[2] * r.k, ting, 0.); }
+        if id == "g5" { for (i, pl, ting) in [(0, LYKT_PL, 0), (1, [LEJON_PL[0], LEJON_PL[1] - LEJON_NER, LEJON_PL[2]], 3), (2, BIL_PL, 4)] { self.skutt(m, ctx, &mut l, s - UPP[i], r.varld([pl[0], pl[1]]), pl[2] * r.k, ting, 0.); }
             let tg = &m.f.ting[1]; let hand = r.varld(i_korgen([512. + (tg.hand[0] - HEMMA) / ES, ella::FOTTER + (tg.hand[1] - MARK) / ES])); self.skutt(m, ctx, &mut l, s - UPP[3], hand, tg.wh[0] * tg.tal.skala * AK * r.k, 1, tg.v); }
         l
     }
@@ -451,7 +456,7 @@ impl Bokstav for L {
         l.extend([raah(at("4b", 0.45), 0.5), raah(at("4x", RAAH_4X[0]), 0.6), raah(at("4x", RAAH_4X[1]), 0.8), fx("fniss-8", at("4x", 6.0), 0.5), raah(at("4h", 1.05), 0.22), raah(at("g8", 1.6), 0.4)]);
         // lastbilen: BRUM, och så är den pytteliten
         l.extend([bit("fordon/lastbil-motor-1", at("5b", 0.25), 1.3, 2.2, 0.4), fx("skrammel-1", at("5b", 0.4), 0.7), fx("skrammel-2", at("5b", 1.3), 0.6), bit("traktor-leksak/traktor-leksak-1", at("5x", 1.4), 0.5, 3.3, 0.3), fx("hopp-mjuk-1", at("5y", 0.45), 0.4), bit("traktor-leksak/traktor-leksak-2", at("5y", 0.4), 0.45, 0.6, 0.2), fx("fniss-5", at("5y", 1.7), 0.5), bit("traktor-leksak/traktor-leksak-1", at("5h", 0.85), 0.35, 0.7, 0.2)]);
-        l.push(fx("fniss-6", at("f2", 5.7), 0.5));
+        l.push(fx("fniss-6", at("f2", 5.7 + VANTA_F2), 0.5));
         // kullen
         l.push(matta("effekter/fagelkvitter/fagelkvitter-1-stark.m4a", at("g1", 0.), at("g7", 2.6), 0.12, 1.5, 0.8)); l.push(bit("fladder/fladder-1", at("g2", 0.8), 1.6, 3.0, 0.3));
         for a in HOPP_G2 { l.extend([fx("hopp-mjuk-1", at("g2", a), 0.6), fx("landa-mjuk-5", at("g2", a + 0.65), 0.8)]); }

@@ -12,6 +12,8 @@ Systerkanal till lilla kritan och Tiny Crayon TV, samma värld och stil, på tys
 - Senare: en spellista för årstiderna när 062 och 063 är ute.
 - Inte gjort än: standardinställningar för uppladdning.
 
+**26 dec 2026:** webbsajten inlagd på YouTube (Sanna: *"update all channels description with website links"*). Raden `lillakritan.se/de` sist i beskrivningen, och länken *Website* → `https://lillakritan.se/de/` under *Länkar*. Resten av texten är oförändrad.
+
 ## Beskrivning
 
 ```

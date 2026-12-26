@@ -8,9 +8,9 @@ Sidan är offentlig: bara sökvägen i repot och flaggorna läggs upp, aldrig he
 import fcntl, json, os, re, subprocess, sys, time
 
 LAGE, SENAST = "/tmp/lk-renderlage.json", "/tmp/lk-renderlage-senast.json"
-PAUS = "/tmp/lk-render-paus"   # finns filen startar inget nytt jobb ur kön: touch pausar, rm släpper på
+PAUS = "/tmp/lk-render-paus"   # finns filen startar inget nytt jobb ur kön: touch pausar, rm släpper på. Står "utom bondgården" i den går rang 0 igenom
 # Turordning i kön, 0 går först, 1 är vanligt. Sanna 2026-12-26: "prio farm videos, last abc videos". Töm listan när det inte gäller längre.
-PRIO = ((r"avsnitt/(075|076|077|080|090)-", 0), (r"abc[-_]vaska|alfabet/", 2))
+PRIO = ((r"avsnitt/(075|076|077|080|090|093|098|108|116)-|qa/bondgarden/|tittut/bondgarden/|mix/mix-9/", 0), (r"abc[-_]vaska|alfabet/", 2))
 
 
 def beskriv(cmd):
@@ -76,6 +76,15 @@ def forst(d, plats):
     return min(vantar, key=lambda p: (d[p].get("rang", 1), d[p]["koad"]), default=None)
 
 
+def pausad(rang, fil=PAUS):
+    """Stoppar pausen jobbet? Sanna 2026-12-26: "pause all", sedan "Ja, bondgården först"."""
+    try:
+        text = open(fil, encoding="utf-8").read()
+    except FileNotFoundError:
+        return False
+    return rang != 0 or "utom bondgården" not in text
+
+
 def publicera():
     from feedback import mutate
     with open(SENAST, "a+") as f:   # en i taget; den som väntat och inte har något nytt gör ingenting
@@ -107,6 +116,12 @@ def test():
     assert (forst(d, 1), forst(d, 2), forst({}, 1)) == ("5", "3", None)
     d = {"1": {"koad": 1, "rang": 2}, "2": {"koad": 5}, "3": {"koad": 9, "rang": 0}}
     assert (forst(d, 1), forst({"1": d["1"], "2": d["2"]}, 1), forst({"1": d["1"]}, 1)) == ("3", "2", "1")
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", encoding="utf-8") as f:
+        assert (pausad(0, f.name), pausad(1, f.name), pausad(1, f.name + "-saknas")) == (True, True, False)
+        f.write("utom bondgården"), f.flush()
+        assert (pausad(0, f.name), pausad(1, f.name), pausad(2, f.name)) == (False, True, True)
+    assert (rang("bash avsnitt/077-x/fframes/film.sh"), rang("bash produktion/qa/bondgarden/bitar/080/rad1.sh"), rang("produktion/da2/x.sh")) == (0, 0, 1)
     print("ok")
 
 
@@ -118,7 +133,8 @@ if __name__ == "__main__":
     elif vad == "publicera":
         publicera()
     elif vad == "forst":
-        sys.exit(3 if os.path.exists(PAUS) or forst(andra(lambda d: None), int(a[1])) not in (a[0], None) else 0)
+        d = andra(lambda d: None)
+        sys.exit(3 if pausad(d.get(a[0], {}).get("rang", 1)) or forst(d, int(a[1])) not in (a[0], None) else 0)
     else:
         if vad == "koar":
             platser = {"platser": int(os.environ["LK_PLATSER"])} if os.environ.get("LK_PLATSER") else {}

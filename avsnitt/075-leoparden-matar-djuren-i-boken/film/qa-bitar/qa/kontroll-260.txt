@@ -1,0 +1,45 @@
+4:20.0–5:38.6  genom: hjulet / sidan
+4:20.0–5:38.6  genom: hjulet / map
+4:46.2       genom: utan-namn 0.08×0.10 / sidan
+5:11.4–5:11.8  stilla sedan 5:09.4: utan-namn 0.08×0.10
+5:15.4–5:33.4  stilla sedan 5:13.4: utan-namn 0.08×0.10
+5:16.2–5:33.4  stilla sedan 5:14.2: utan-namn 0.08×0.10
+5:20.4–5:33.4  stilla sedan 5:18.4: utan-namn 0.08×0.10
+5:25.8–5:41.8  genom: utan-namn 0.08×0.10 / sidan
+5:39.6       genom: hjulet / sidan
+5:40.6       genom: hjulet / sidan
+5:40.6–5:41.8  stilla sedan 5:38.6: utan-namn 0.08×0.10
+5:41.0       genom: hjulet / sidan
+5:42.8       genom: staket / utan-namn 3.02×0.58
+5:42.8       genom: traktor-gron-v2 / utan-namn 3.02×0.58
+5:42.8       genom: traktor-gron-v2 / trad-var-1
+5:42.8       genom: traktor-gron-v2 / utan-namn 0.52×0.78
+5:42.8       genom: halmbal / utan-namn 3.02×0.58
+5:42.8       genom: halmbal / trad-var-2
+5:42.8       genom: halmbal / utan-namn 0.46×0.72
+5:42.8       genom: blabarsbuske / utan-namn 3.02×0.58
+5:44.4–5:44.6  genom: hjulet / sidan
+5:44.6       genom: hjulet / map
+5:46.8–6:18.0  genom: hjulet / sidan
+5:57.2       genom: kyckling6-2 / sidan
+5:57.2       genom: kyckling6-2 / map
+5:58.8–5:59.0  genom: kyckling6-1 / sidan
+5:58.8–5:59.0  genom: kyckling6-1 / map
+6:00.4       genom: kyckling6-3 / sidan
+6:00.4       genom: kyckling6-3 / map
+6:02.2       genom: kyckling6-2 / sidan
+6:03.6       genom: kyckling6-1 / map
+6:03.6–6:03.8  genom: kyckling6-1 / sidan
+6:05.2–6:05.4  genom: kyckling6-3 / sidan
+6:05.2–6:05.4  genom: kyckling6-3 / map
+6:08.4–6:08.6  genom: kyckling6-1 / sidan
+6:08.6       genom: kyckling6-1 / map
+6:10.0       genom: kyckling6-3 / sidan
+6:10.0       genom: kyckling6-3 / map
+6:13.4       genom: kyckling6-1 / map
+6:13.4–6:13.6  genom: kyckling6-1 / sidan
+6:14.8–6:15.0  genom: kyckling6-3 / sidan
+6:15.0       genom: kyckling6-3 / map
+6:16.4–6:16.8  genom: kyckling6-2 / sidan
+6:18.0       genom: kyckling6-1 / sidan
+kontroll 3d: 44 fel (4:20.0–6:26.0, var 0.2 s)

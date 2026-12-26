@@ -109,7 +109,7 @@ const FILM: Film = Film {
     broms: &[2, 3, 4, 5],
     charm: true, bonk: true, ute_kam: [960., 470., 0.85], vaska_ute: 190., alg_ute: 720.,
     ritad: Ritad { bild: "koja.png", wh: [1200., 860.], skala: 0.66, x: KOJA_X, fot: MARK - 34., ord: "koja", kontur: include_str!("../data/koja-kontur.json"), vanta: [-40., -350.], farg: "#7A4522" },
-    hopp: &[Hopp { i: 1, slag: "g5", s: 0.8, mal: [1800., MARK + 82.], b: 240., hojd: 800. }, Hopp { i: 2, slag: "g5", s: 2.1, mal: [1966., STUBBE_Y], b: 200., hojd: 800. },
+    hopp: &[Hopp { i: 1, slag: "g5", s: 0.8, mal: [1850., MARK + 82.], b: 240., hojd: 800. }, Hopp { i: 2, slag: "g5", s: 2.1, mal: [1966., STUBBE_Y], b: 200., hojd: 800. },
             Hopp { i: 4, slag: "g5", s: 3.4, mal: [1798., STUBBE_Y], b: 165., hojd: 800. }],
 };
 
@@ -123,11 +123,14 @@ const SKJUT: [f64; 2] = [2.1, 4.3];       // s in i 3g då älgen skjuter ut det
 const KOJA_X: f64 = 1330.;
 const STUBBE_X: f64 = 1900.;
 const STUBBE_Y: f64 = 718.;               // det som står på stubben
-const KUDDE_B: f64 = 640.;                // kudden framför kojan: bredden, foten och hur mycket den plattas till
-const KUDDE_FOT: f64 = MARK + 44.;
-const KUDDE_PLATT: f64 = 0.42;
-const PA_KUDDEN: f64 = 128.;              // så högt älgen sitter
-const BREDVID_KUDDEN: f64 = 930.;          // där älgen hoppar från
+const KUDDE_B: f64 = 420.;                // kudden ur väskan när den landar: bredden, och hur mycket den plattas till. Sedan pöser den upp till golvkudden
+const KUDDE_PLATT: f64 = 0.5;
+const MADRASS: [f64; 2] = [1000., 386.];  // golvkudden, den tjocka madrassen från 109 (Sanna 2026-12-26: "use the madrass bed kudde")
+const MADRASS_B: f64 = 840.;
+const SANG_X: f64 = 1300.;                // dess mitt: lite till vänster om kojans, så att kartan får plats
+const KUDDE_FOT: f64 = MARK + 36.;
+const PA_KUDDEN: f64 = 104.;              // så högt älgen sitter och ligger: mitt på madrassens ovansida
+const BREDVID_KUDDEN: f64 = 800.;          // där älgen hoppar från
 const SLACK: f64 = 6.7;                   // s in i g7 då lampan släcks
 const PUST: f64 = 3.3;                    // s in i 5x då älgen blåser
 
@@ -142,6 +145,9 @@ fn skaka(t: f64, hz: f64) -> f64 { (2. * PI * hz * t).sin() }
 fn pa_kudden((f, mut p): Fp, lyft: f64) -> Fp { p.golv = vec![lyft / ES, PA_KUDDEN / ES, 0.45]; (f, p) }
 /// blicken, efter att uttrycket är satt: uttrycket har sin egen blick och skriver annars över den
 fn ser((mut f, p): Fp, [x, y]: [f64; 2], k: f64) -> Fp { f.titt = [mix(f.titt[0], x, k), mix(f.titt[1], y, k)]; (f, p) }
+/// sover på madrassen: helt på sidan, så att huvudet vilar mot den (motorns ligg stannar på 76 grader, och då hänger huvudet i luften)
+const LIGG: f64 = 1.24;
+fn sover(tl: f64) -> Fp { let (f, mut p) = sover_pa_kudde(tl); p.ligg *= LIGG; (f, p) }
 fn sitter(t: f64) -> Fp { let (f, p) = satta_sig(&param("glad"), &p0(), 9., 0.9, false); pa_kudden((blinka(f, t), p), PA_KUDDEN) }
 
 /// fjädrarna som singlar in i den tomma bilden (5b) och lägger sig på golvet: [x, y, grader, bredd]
@@ -320,22 +326,22 @@ impl Bokstav for K {
                 (m.f.alg_ute, ser(min(star_fp(0.45 * v, [0., 0.], t), "nyfiken", e(s, 0.4, 0.55)), [15. * v, 0.], 1.), None) }
             "g7" => if s < 1.2 { let g = gang(s, m.f.alg_ute, BREDVID_KUDDEN, 1.2, 0.3, 0.3, 100., 1.); (g.0, g.3, None) }
                     else { let tl = s - 2.9; let u = kl(0., 1., (s - 1.6) / 0.75);
-                        let (f, mut p) = bl(star_fp(0.4 * (1. - e(s, 2.1, 2.6)), [0., 3.], t), sover_pa_kudde(tl.max(0.)), e(tl, 0., 0.3));
+                        let (f, mut p) = bl(star_fp(0.4 * (1. - e(s, 2.1, 2.6)), [0., 3.], t), sover(tl.max(0.)), e(tl, 0., 0.3));
                         p.bas.strack -= 0.07 * puls(s, 1.25, 1.65) + 0.05 * puls(s, 2.3, 2.65);
                         let (f, mut p) = pa_kudden(min(min((f, p), "glad", 1.), "sover", e(tl, 1.9, 2.05)), PA_KUDDEN * u + 4. * 110. * u * (1. - u));
                         p.golv[1] *= e(u, 0.35, 0.7); p.golv[2] = mix(1., 0.45, u);
-                        (mix(BREDVID_KUDDEN, KOJA_X, u), (f, p), None) },
-            "n1" => (KOJA_X, pa_kudden(sover_pa_kudde(s + 4.1), PA_KUDDEN), None),
+                        (mix(BREDVID_KUDDEN, SANG_X, u), (f, p), None) },
+            "n1" => (SANG_X, pa_kudden(sover(s + 4.1), PA_KUDDEN), None),
             // klockan ringer: älgen sätter sig upp med stora ögon, blir glad, och magen kurrar
             "g8" => { let tl = mix(3.6, 1.62, e(s, 0.95, 1.75));
-                if s < 1.75 { let (f, p) = sover_pa_kudde(if s < 0.95 { s + 8.1 } else { tl }); (KOJA_X, pa_kudden(min((f, p), "overraskad", e(s, 0.9, 1.05)), PA_KUDDEN), None) }
+                if s < 1.75 { let (f, p) = sover(if s < 0.95 { s + 8.1 } else { tl }); (SANG_X, pa_kudden(min((f, p), "overraskad", e(s, 0.9, 1.05)), PA_KUDDEN), None) }
                 else { let mot = stund(s, 5.0, 7.4, 0.25); let ner = stund(s, 4.4, 5.1, 0.2);
                     let (f, p) = sitter(t); let (r, _) = star_fp(0., [0., 0.], t);
                     let (mut f, mut p) = min(min(({ let mut f = f; f.titt = r.titt; f }, p), "overraskad", 1. - e(s, 2.3, 2.5)), "jatteglad", stund(s, 2.4, 4.1, 0.15) + e(s, 6.1, 6.25));
                     f.titt = [15. * mot, 15. * ner * (1. - mot) + 6. * mot];
                     p.bas.rikt += 0.5 * mot; p.bas.strack += 0.05 * puls(s, 1.75, 2.2); let k = stund(s, 4.0, 5.2, 0.2); p.bas.bred += 0.05 * skaka(s, 4.) * k; p.bas.strack -= 0.035 * skaka(s, 4.) * k; p.bas.upp -= 0.4 * ner;
-                    fniss(&mut p, s, stund(s, 6.1, 7.2, 0.2)); (KOJA_X, (f, p), None) } }
-            "h2" => (KOJA_X, vinka(min(sitter(t), "jatteglad", stund(s, 0.3, 2.6, 0.3)), s - 0.5, stund(s, 0.5, 5.9, 0.4)), None),
+                    fniss(&mut p, s, stund(s, 6.1, 7.2, 0.2)); (SANG_X, (f, p), None) } }
+            "h2" => (SANG_X, vinka(min(sitter(t), "jatteglad", stund(s, 0.3, 2.6, 0.3)), s - 0.5, stund(s, 0.5, 5.9, 0.4)), None),
             _ => return None,
         };
         Some(Some((x, fp, sak)))
@@ -388,15 +394,17 @@ impl Bokstav for K {
         let vaxt = |namn: &str, wh: [f64; 2], x: f64, fot: f64, b: f64, fas: f64| vajar(star_bild(ctx, namn, wh, x, fot, b), t, x, fot, 0.9, 0.16, fas);
         let mut l = Lager { bak: vec![gran(340., GOLVKANT + 28., 430., 0.), gran(2010., GOLVKANT + 26., 400., 2.),
             m.skugga(STUBBE_X, MARK + 3., 170., 12., 0.13), star_bild(ctx, "stubbe.png", [420., 280.], STUBBE_X, MARK + 8., 340.)], ..Lager::default() };
-        // kudden: ur väskan i en hög båge över älgen, växer till en kudde att sova på, och landar platt framför kojan
+        // kudden: ur väskan i en hög båge över älgen, landar platt framför kojan, och pöser upp till en tjock madrass att sova på
         let a = (t - m.t0("g6") - 0.4) / 1.1;
-        if a >= 0. { let tg = &m.f.ting[4]; let u = a.min(1.); let platt = mix(1., KUDDE_PLATT, e(u, 0.7, 1.));
-            let h = KUDDE_B * tg.wh[1] / tg.wh[0]; let k = mix(0.4, 1., e(u, 0.2, 1.)); let duns = puls(a, 1., 1.35);
-            let tyngd = 0.16 * e(t, m.t0("g7") + 2.6, m.t0("g7") + 2.85) * if t < m.t0("h1") || t >= m.t0("h2") { 1. } else { 0. };      // sjunker ihop lite under älgen
-            let sy = platt * (1. - 0.2 * duns - tyngd);
-            let y = mix(MARK - 105., KUDDE_FOT, u) - 4. * 620. * u * (1. - u) - h * k * sy / 2.;
-            let b = sakbild(ctx, tg, mix(m.vaskan_x(t), KOJA_X, u), y, KUDDE_B, -20. * (PI * u).sin(), [k * (1. + 0.06 * duns), k * sy]);
-            if u < 0.14 { l.i_vaskan.push(b); } else { if u >= 1. { l.mellan.push(m.skugga(KOJA_X, KUDDE_FOT - 4., KUDDE_B * 0.5, 16., 0.14)); } l.mellan.push(b); } }
+        if a >= 0. && a < 1. { let tg = &m.f.ting[4]; let u = a; let platt = mix(1., KUDDE_PLATT, e(u, 0.8, 1.));
+            let h = KUDDE_B * tg.wh[1] / tg.wh[0]; let k = mix(0.6, 1., e(u, 0.2, 1.));
+            let y = mix(MARK - 105., KUDDE_FOT, u) - 4. * 620. * u * (1. - u) - h * k * platt / 2.;
+            let b = sakbild(ctx, tg, mix(m.vaskan_x(t), SANG_X, u), y, KUDDE_B, -20. * (PI * u).sin(), [k, k * platt]);
+            if u < 0.14 { l.i_vaskan.push(b); } else { l.mellan.push(b); } }
+        else if a >= 1. { let s = (a - 1.) * 1.1; let fj = 1. - 0.5 * (-6.5 * s).exp() * (2. * PI * 1.3 * s).cos();
+            let tyngd = 0.05 * e(t, m.t0("g7") + 2.3, m.t0("g7") + 2.6) * if t < m.t0("h1") || t >= m.t0("h2") { 1. } else { 0. };      // sjunker ihop lite under älgen
+            let sy = (1. + (fj - 1.) * 1.1) * (1. - tyngd); let h = MADRASS_B * MADRASS[1] / MADRASS[0];
+            l.mellan.push(m.skugga(SANG_X, KUDDE_FOT - 4., MADRASS_B * 0.48 * fj, 16., 0.14)); l.mellan.push(bild(ctx, "golvkudde.png", MADRASS, SANG_X, KUDDE_FOT - h * sy / 2., MADRASS_B, 0., [fj, sy], 1.)); }
         l.fram.extend([vaxt("tuva-bred.png", [460., 270.], 90., 1130., 440., 3.), vaxt("tuva-klover.png", [300., 302.], 2060., 1134., 230., 5.)]);
         l
     }

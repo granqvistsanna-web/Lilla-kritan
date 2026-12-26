@@ -203,10 +203,11 @@ impl Video for Filmen {
         let kroken = nar(w.krok + 460., 600., &|| { let (x, y) = (w.krok + KNOPP[0], KNOPP[1]);
             svgr!(<g>{sak(ctx, "kladhangare.png", [986., 282.], [160., 123.], [x, y], 0.56)}{if v::hanger(t) { let r = [512. - KNOPP[0] / PLATTA, ella::FOTTER + (KNOPP[1] - MARK) / PLATTA, 0.]; ens("sack-krok", w.krok, Sak::Ryggsack, r) } else { Svgr::empty() }}</g>) });
         // måndagens kompisar vid krokarna: kaninen (som i sandlådan) och lammet (ludde::rita har sin egen vita kant och line boil)
-        let kompisar = nar(w.krok + 1015., 520., &|| match v::kompisar(t) { Some(q) => { const LS: f64 = 0.62; let [k, m] = KOMPIS;
-            svgr!(<g><g transform={format!("translate({} {}) scale(0.7) translate(-512 -947)", w.krok + k[0], k[1])} filter="url(#boil-k)">{kanel_grav::rita(ctx, &q.kanin.0, &q.kanin.1, None)}</g>
-                {skugga(w.krok + m[0], m[1] - 14., 165., 20.)}
-                <g transform={format!("translate({} {}) scale({LS}) translate({} {})", w.krok + m[0], m[1], ludde::VB.0 - 512., ludde::VB.1 - ludde::FOTTER)}>{ludde::rita(ctx, &q.lamm.0, &q.lamm.1, LS * z, t, &ludde::Tillagg { sak: None })}</g></g>) }, None => Svgr::empty() });
+        let kompis = |i: usize| match v::kompis(i, t) { Some(q) if syn(q.x, 300.) => { let (y, s) = (KOMPIS[i][1], KOMPIS_S[i]);
+            if i == 0 { svgr!(<g transform={format!("translate({} {y}) scale({s}) translate(-512 -947)", q.x)} filter="url(#boil-k)">{kanel_grav::rita(ctx, &q.f, &q.p, None)}</g>) }
+            else { let hojd = (-q.p.lyft / 220.).min(1.); svgr!(<g>{skugga(q.x, y - 16., 186. * (1. - 0.4 * hojd), 22.)}
+                <g transform={format!("translate({} {y}) scale({s}) translate({} {})", q.x, ludde::VB.0 - 512., ludde::VB.1 - ludde::FOTTER)}>{ludde::rita(ctx, &q.f, &q.p, s * z, t, &ludde::Tillagg { sak: None })}</g></g>) } }, _ => Svgr::empty() };
+        let kompisar = svgr!(<g>{kompis(0)}{kompis(1)}</g>);
         let tisdag = nar(w.mala + 400., 400., &|| { let (x, y) = (w.mala + HJARTA[0], HJARTA[1]); let [a, c, f] = v::malat(t);
             // papperet: ett vitt ark med tejp, ett förslag ritat i kod
             let ark = format!("M{} {} L{} {} L{} {} L{} {}Z", x - 152., y - 178., x + 156., y - 173., x + 150., y + 172., x - 157., y + 176.);
