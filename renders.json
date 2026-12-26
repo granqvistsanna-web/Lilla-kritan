@@ -1,5 +1,5 @@
 {
- "at": 1798265797,
+ "at": 1798265819,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -8,14 +8,6 @@
    "start": 1798264762,
    "slut": 1798265017,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-stopp",
-   "vad": "render",
-   "koad": 1798264896,
-   "start": 1798265016,
-   "slut": 1798265016,
-   "kod": 134
   },
   {
    "text": "still.sh",
@@ -131,7 +123,9 @@
    "text": "rendera.mjs",
    "vad": "render",
    "koad": 1798265676,
-   "start": 1798265796
+   "start": 1798265796,
+   "slut": 1798265819,
+   "kod": 0
   }
  ]
 }
