@@ -24829,5 +24829,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/de/02-vad-ska-hunden-leka-med-staende-de.mp4",
   "status": "pagar",
   "name": "Short 076-2 stående: Womit spielt der Hund? 🐶 (tyska)"
+ },
+ "JP-short-076-2-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-2-pl-1226-0730.mp4",
+  "duration": 30.5,
+  "rendered": "2026-12-26 07:30 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/pl/02-vad-ska-hunden-leka-med-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 076-2 stående: Czym pobawi się piesek? 🐶 (polska)"
  }
 }
