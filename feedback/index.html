@@ -874,18 +874,23 @@ function pinterest(p) {
     ${rad("Följare", s[1])}${rad("Pins ute", s[2])}${kurva(p.dagar, 2, "Pins ute")}</div>
     <div class="panel"><h3>Pins per tavla</h3><p class="hint">${nr(p.tavlor.length)} ${plural(p.tavlor.length, "tavla", "tavlor")}. Schemalagda pins räknas först när de är ute.</p>${p.tavlor.map(t => `<a class="krow" href="${url}${esc(t.url)}" target="_blank" rel="noopener"><span>${esc(t.namn)}</span><b>${nr(t.pins)}</b><div class="kbar"><i style="--p:${(t.pins / max * 100).toFixed(1)}%"></i></div></a>`).join("")}</div>`;
 }
-// lillakritan.se: sidorna som Google och Bing får läsa. Klick och sökord är inte öppna siffror, så hit kommer bara länkarna
-function webben(w) {
+// lillakritan.se: sidorna som Google och Bing får läsa, och klick, visningar och sökord därifrån (Sanna valde att visa dem öppet 2026-12-26)
+function webben(w, sok = {}) {
   if (!w) return `<div class="empty" style="grid-column:1/-1">Inga siffror från sajten än.</div>`;
-  const [, alla, per] = w.dagar[w.dagar.length - 1], max = Math.max(...Object.values(per), 1), egen = encodeURIComponent("https://lillakritan.se/");
-  const ut = (href, namn, sub) => `<a class="krow" href="${href}" target="_blank" rel="noopener"><span>${namn} <span class="sub">${sub}</span></span><b>↗</b></a>`;
+  const [, alla, per] = w.dagar[w.dagar.length - 1], max = Math.max(...Object.values(per), 1), egen = encodeURIComponent("https://lillakritan.se/"), sedan = Date.now() - 28 * DAG;
+  const tal = (k, n) => `${nr(k)} klick, ${nr(n)} ${plural(n, "visning", "visningar")}`;
+  const rad = (href, namn, sub, varde) => `<a class="krow" href="${href}" target="_blank" rel="noopener"><span>${namn} <span class="sub">${sub}</span></span><b>${varde}</b></a>`;
+  const tjanst = (href, namn, d) => { const x = (d?.dagar || []).filter(r => +new Date(r[0]) >= sedan), sum = i => x.reduce((n, r) => n + r[i], 0); return rad(href, namn, x.length ? tal(sum(1), sum(2)) : "inga siffror än", "↗"); };
+  const google = `https://search.google.com/search-console/performance/search-analytics?resource_id=${egen}`, bing = "https://www.bing.com/webmasters/", ai = sok.google?.ai;
+  const ord = (namn, d) => d?.ord.length ? `<div class="panel"><h3>Sökord på ${namn}</h3><p class="hint">De senaste 28 dagarna. Talet till höger är klick.</p>${d.ord.map(([q, k, n]) => `<div class="krow"><span>${esc(q)} <span class="sub">${nr(n)} ${plural(n, "visning", "visningar")}</span></span><b>${nr(k)}</b></div>`).join("")}</div>` : "";
   return `<div class="panel"><h3><a href="https://lillakritan.se/" target="_blank" rel="noopener">lillakritan.se</a></h3><p class="hint">${nr(alla)} sidor som Google och Bing får läsa.</p>
     ${Object.entries(per).map(([k, n]) => `<a class="krow" data-k="${esc(k)}" href="https://lillakritan.se/${k === "sv" ? "" : esc(k) + "/"}" target="_blank" rel="noopener"><span><i class="kdot"></i>${esc(stat.d.kanaler[k]?.namn || k)}</span><b>${nr(n)}</b><div class="kbar"><i style="--p:${(n / max * 100).toFixed(1)}%"></i></div></a>`).join("")}${kurva(w.dagar, 1, "Sidor")}</div>
-    <div class="panel"><h3>Hur folk hittar hit</h3><p class="hint">Klick, visningar och sökord är privata och kräver din inloggning. De första siffrorna kommer några dagar efter 26 december 2026.</p>
-    ${ut(`https://search.google.com/search-console/performance/search-analytics?resource_id=${egen}`, "Google", "klick och sökord")}
-    ${ut(`https://search.google.com/search-console/index?resource_id=${egen}`, "Google", "sidor som är med i sökningen")}
-    ${ut(`https://www.bing.com/webmasters/searchperf?siteUrl=${egen}`, "Bing", "klick och sökord")}
-    ${ut(`https://www.bing.com/webmasters/aiperformance?siteUrl=${egen}`, "Bing", "hur ofta AI-svar använder sajten")}</div>`;
+    <div class="panel" data-k="en"><h3>Hur folk hittar hit</h3><p class="hint">De senaste 28 dagarna. En visning är när sajten syns i en sökning. Länkarna öppnar hela rapporten och kräver din inloggning.</p>
+    ${tjanst(google, "Google", sok.google)}
+    ${rad(google, "Googles AI-svar", ai ? tal(ai[0], ai[1]) : "inga siffror än", "↗")}
+    ${tjanst(`${bing}searchperf?siteUrl=${egen}`, "Bing", sok.bing)}
+    ${rad(`${bing}aiperformance?siteUrl=${egen}`, "Copilots AI-svar", "finns bara hos Bing", "↗")}
+    ${sok.google?.dagar.length > 1 ? kurva(sok.google.dagar, 2, "Visningar per dag på Google") : ""}</div>${ord("Google", sok.google)}${ord("Bing", sok.bing)}`;
 }
 const median = a => { a = [...a].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 function renderStat() {
@@ -898,7 +903,7 @@ function renderStat() {
   const forst = ks.filter(ritas).reduce((a, b) => !a || kanalTal(b).folj > kanalTal(a).folj ? b : a, "");   // den största kanalen med en väg att rita får det stora kortet
   if (!$("#statKan").contains(document.activeElement)) put($("#statKan"), (forst ? kanalKort(forst, 0, true) : "") + `<div class="kgrid">${ks.filter(k => k !== forst).map((k, i) => kanalKort(k, i + 1)).join("")}</div>`);   // skriv inte över rutan medan hon fyller i den
   put($("#statPin"), pinterest(stat.d.pinterest));
-  put($("#statWebb"), webben(stat.d.webb));
+  put($("#statWebb"), webben(stat.d.webb, stat.d.sok));
   $("#statKrav").textContent = "YouTube betalar först när en kanal har både 1\u00a0000 följare och tillräckligt mycket tittande. Datumet visar när båda är klara, om det fortsätter som nu.";
   $("#statNote").textContent = `Tittandet ska vara 4\u00a0000 timmar på ett år, men 8\u00a0000 från 1\u00a0februari 2027. Shorts räknas inte. Efter det granskar YouTube kanalen innan pengarna börjar komma. "Ca" betyder att timmarna är gissade: jag räknar med att ${SEDD * 100} % av varje film ses. Den riktiga siffran står i Studio under Intäkter. Fyller du i den sparas den bara i den här webbläsaren.`;
   const chip = (typ, v, txt, pa) => `<button class="chip" type="button" data-${typ}="${esc(v)}" aria-pressed="${pa}">${typ === "sk" && stat.d.kanaler[v] ? `<i class="kdot" data-k="${esc(v)}" style="margin:0"></i>` : ""}${esc(txt)}</button>`;

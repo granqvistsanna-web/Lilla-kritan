@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Öppen statistik för de fyra YouTube-kanalerna, Tiny Crayon TV på Pinterest och lillakritan.se till fliken Statistik på feedbacksidan (statistik.json på grenen `data`).
-Körs varje morgon av .github/workflows/statistik.yml. Läser bara det alla ser på youtube.com, pinterest.com och lillakritan.se, ingen nyckel eller inloggning.
+Körs varje morgon av .github/workflows/statistik.yml. Läser bara det alla ser på youtube.com, pinterest.com och lillakritan.se, utan inloggning.
+Undantag: klick och sökord för lillakritan.se ur Google Search Console och Bing, som Sanna valt att visa öppet (2026-12-26). De kräver nycklar i
+miljön, GSC_NYCKEL (tjänstkontots JSON) och BING_NYCKEL, och hoppas över utan dem.
 
   python3 verktyg/kanalstatistik.py              hämta och lägg upp
   python3 verktyg/kanalstatistik.py --till FIL   hämta till en lokal fil (för prov, rör inte GitHub)
   python3 verktyg/kanalstatistik.py --test       kontrollera tolkningen utan nät
 
 Visningstid syns bara i YouTube Studio och hämtas inte: sidan är offentlig. YouTube avrundar visningar över 1 000 per video."""
-import concurrent.futures, datetime, json, os, re, subprocess, sys, urllib.request
+import base64, collections, concurrent.futures, datetime, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
 KANALER = {"sv": ("Lilla Kritan", "UCF3--6fXWdcy4gETy3GiQjQ"), "en": ("Tiny Crayon TV", "UCCAv9FC6qpGIYhHSB6xFi6w"),
            "de": ("Kleine Kreide", "UCfMCEVQQx9KNGpcgjaOSPLw"), "pl": ("Mała Kredka", "UCn-yaEQjr-ELkY5qx-bT2Fw")}
@@ -118,12 +120,72 @@ def pinterest(konto):
 
 
 def webben():
-    """Antal sidor per språk i sajtkartorna, det som Google och Bing får läsa. Klick och sökord står bara i deras egna verktyg.
+    """Antal sidor per språk i sajtkartorna, det som Google och Bing får läsa. Klick och sökord: se sok().
     None om sajten inte svarar: då står gårdagens siffror kvar."""
     try:
         return {k: len(re.findall(r"<loc>", hamta(SAJT + ("" if k == "sv" else k + "/") + "sitemap.xml"))) for k in KANALER}
     except OSError as e:
         print(f"lillakritan.se gick inte att läsa ({e!r}), behåller gårdagens siffror", file=sys.stderr)
+
+
+def post(url, data, **huvud):
+    return json.loads(urllib.request.urlopen(urllib.request.Request(url, data, huvud), timeout=30).read())
+
+
+def google_token(nyckel):
+    """Tjänstkontots nyckel → en inloggning som gäller en timme och bara får läsa Search Console."""
+    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=")
+    nu, url = int(time.time()), "https://oauth2.googleapis.com/token"
+    krav = {"iss": nyckel["client_email"], "scope": "https://www.googleapis.com/auth/webmasters.readonly", "aud": url, "iat": nu, "exp": nu + 3600}
+    text = b".".join(b64(json.dumps(x).encode()) for x in ({"alg": "RS256", "typ": "JWT"}, krav))
+    with tempfile.NamedTemporaryFile() as f:   # bara läsbar för den egna användaren, borta efteråt
+        f.write(nyckel["private_key"].encode())
+        f.flush()
+        signatur = subprocess.run(["openssl", "dgst", "-sha256", "-sign", f.name], input=text, capture_output=True, check=True).stdout
+    kropp = urllib.parse.urlencode({"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": (text + b"." + b64(signatur)).decode()})
+    return post(url, kropp.encode())["access_token"]
+
+
+def google_sok(nyckel, idag):
+    token, adress = google_token(json.loads(nyckel)), f"https://www.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(SAJT, safe='')}/searchAnalytics/query"
+    def fraga(dagar, **mer):
+        d = {"startDate": str(idag - datetime.timedelta(dagar)), "endDate": str(idag), "dataState": "all", **mer}
+        svar = post(adress, json.dumps(d).encode(), **{"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        return [[*r.get("keys", []), int(r["clicks"]), int(r["impressions"])] for r in svar.get("rows", [])]
+    ut = {"dagar": fraga(90, dimensions=["date"]), "ord": fraga(28, dimensions=["query"], rowLimit=10)}
+    try:
+        ut["ai"] = next(iter(fraga(28, scope="generativeAi")), [0, 0])   # Googles AI-svar
+    except OSError as e:
+        print(f"Googles AI-siffror gick inte att läsa ({e!r})", file=sys.stderr)
+    return ut
+
+
+def bing_tolka(dagar, fragor, idag):
+    dag = lambda r: datetime.datetime.fromtimestamp(int(re.search(r"\((\d+)", r["Date"])[1]) / 1000, datetime.timezone.utc).date()
+    ord_ = collections.defaultdict(lambda: [0, 0])
+    for r in fragor:
+        if (idag - dag(r)).days <= 28:
+            ord_[r["Query"]][0] += r["Clicks"]
+            ord_[r["Query"]][1] += r["Impressions"]
+    return {"dagar": sorted([str(dag(r)), r["Clicks"], r["Impressions"]] for r in dagar if (idag - dag(r)).days <= 90),
+            "ord": sorted(([q, *n] for q, n in ord_.items()), key=lambda r: (-r[1], -r[2]))[:10]}
+
+
+def bing_sok(nyckel, idag):
+    las = lambda m: json.loads(hamta(f"https://ssl.bing.com/webmaster/api.svc/json/{m}?" + urllib.parse.urlencode({"siteUrl": SAJT, "apikey": nyckel})))["d"]
+    return bing_tolka(las("GetRankAndTrafficStats"), las("GetQueryStats"), idag)
+
+
+def sok(idag):
+    """Klick, visningar och sökord för lillakritan.se. En tjänst utan nyckel eller svar saknas i svaret: då står gårdagens siffror kvar."""
+    ut = {}
+    for namn, f, miljo in (("google", google_sok, "GSC_NYCKEL"), ("bing", bing_sok, "BING_NYCKEL")):
+        if os.environ.get(miljo):
+            try:
+                ut[namn] = f(os.environ[miljo], idag)
+            except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as e:
+                print(f"{namn} gick inte att läsa ({type(e).__name__} {getattr(e, 'code', '')}), behåller gårdagens siffror", file=sys.stderr)   # aldrig hela felet: det kan innehålla nyckeln
+    return ut
 
 
 def publicerad(vid):
@@ -136,7 +198,7 @@ def publicerad(vid):
         return datetime.date.today().isoformat()
 
 
-def uppdatera(gammal, hamtat, idag, datum=publicerad, pin=None, webb=None):
+def uppdatera(gammal, hamtat, idag, datum=publicerad, pin=None, webb=None, sokt=None):
     kand = {v["id"]: v["d"] for v in gammal.get("videor", [])}
     nya = [v["id"] for _, _, vs in hamtat.values() for v in vs if v["id"] not in kand]
     with concurrent.futures.ThreadPoolExecutor(6) as p:
@@ -160,6 +222,9 @@ def uppdatera(gammal, hamtat, idag, datum=publicerad, pin=None, webb=None):
         w = {"dagar": [d for d in (w or {}).get("dagar", []) if d[0] != idag] + [[idag, sum(webb.values()), webb]]}
     if w:
         ut["webb"] = w
+    s = {**gammal.get("sok", {}), **(sokt or {})}
+    if s:
+        ut["sok"] = s
     return ut
 
 
@@ -179,6 +244,12 @@ def test():
     tre = uppdatera(tva, {"sv": (8, 95, [v])}, "2026-12-03", pin=(0, 16, []), webb={"sv": 3, "en": 2})
     assert uppdatera(tre, {"sv": (8, 95, [v])}, "2026-12-04")["pinterest"]["dagar"] == [["2026-12-03", 0, 16]]   # Pinterest svarar inte: gårdagens står kvar
     assert uppdatera(tre, {"sv": (8, 95, [v])}, "2026-12-04")["webb"]["dagar"] == [["2026-12-03", 5, {"sv": 3, "en": 2}]]
+    fyra = uppdatera(tre, {"sv": (8, 95, [v])}, "2026-12-04", sokt={"google": 1, "bing": 1})
+    assert uppdatera(fyra, {"sv": (8, 95, [v])}, "2026-12-05", sokt={"bing": 2})["sok"] == {"google": 1, "bing": 2}
+    rad = lambda ms, k, n, q="kanin": {"Date": f"/Date({ms}-0700)/", "Clicks": k, "Impressions": n, "Query": q}
+    ny, gml = 1798243200000, 1790000000000   # 2026-12-26 och september
+    assert bing_tolka([rad(ny, 1, 5), rad(gml, 9, 9)], [rad(ny, 1, 5), rad(ny, 2, 3), rad(gml, 9, 9), rad(ny, 0, 1, "ko")], datetime.date(2026, 12, 27)) == \
+        {"dagar": [["2026-12-26", 1, 5]], "ord": [["kanin", 3, 8], ["ko", 0, 1]]}
     try:
         uppdatera(tva, {"sv": (8, 95, [])}, "2026-12-03")
     except SystemExit:
@@ -192,22 +263,25 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(4) as p:
         hamtat = dict(zip(KANALER, p.map(lambda k: kanal(k[1]), KANALER.values())))
     idag, pin, webb = datetime.date.today().isoformat(), pinterest(PINTEREST[1]), webben()
+    sokt = sok(datetime.date.today())
     for k, (f, v, vs) in hamtat.items():
         print(f"{KANALER[k][0]:<15} {f:>5} följare {v:>7} visningar {len(vs):>4} videor")
     if pin:
         print(f"{'Pinterest':<15} {pin[0]:>5} följare {pin[1]:>7} pins ute {len(pin[2]):>4} tavlor")
     if webb:
         print(f"lillakritan.se  {webb} sidor")
+    for n, d in sokt.items():
+        print(f"{n:<15} {sum(r[1] for r in d['dagar']):>5} klick på 90 dagar")
     if "--till" in sys.argv:
         fil = sys.argv[sys.argv.index("--till") + 1]
         gammal = json.load(open(fil)) if os.path.exists(fil) else {}
-        return json.dump(uppdatera(gammal, hamtat, idag, pin=pin, webb=webb), open(fil, "w"), ensure_ascii=False)
+        return json.dump(uppdatera(gammal, hamtat, idag, pin=pin, webb=webb, sokt=sokt), open(fil, "w"), ensure_ascii=False)
     from feedback import REPO, mutate
     if subprocess.run(["gh", "api", f"repos/{REPO}/contents/statistik.json?ref=data"], capture_output=True).returncode:   # första gången
         subprocess.run(["gh", "api", "-X", "PUT", f"repos/{REPO}/contents/statistik.json", "-f", "message=statistik.json", "-f", "branch=data", "-f", "content=e30K"], check=True, capture_output=True)
 
     def skriv(d):
-        ny = uppdatera(d, hamtat, idag, pin=pin, webb=webb)
+        ny = uppdatera(d, hamtat, idag, pin=pin, webb=webb, sokt=sokt)
         d.clear()
         d.update(ny)
     mutate("statistik", skriv, f"statistik {idag}")

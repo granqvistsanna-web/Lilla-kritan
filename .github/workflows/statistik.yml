@@ -10,7 +10,7 @@ jobs:
   statistik:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    env: { GH_TOKEN: '${{ github.token }}' }
+    env: { GH_TOKEN: '${{ github.token }}', GSC_NYCKEL: '${{ secrets.GSC_NYCKEL }}', BING_NYCKEL: '${{ secrets.BING_NYCKEL }}' }   # nycklarna: klick och sökord för lillakritan.se
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout: "/verktyg/kanalstatistik.py\n/verktyg/feedback.py", sparse-checkout-cone-mode: false }
