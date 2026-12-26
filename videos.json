@@ -20051,7 +20051,7 @@
  },
  "093-en": {
   "name": "093 God natt, bondgården (engelska)",
-  "status": "klar",
+  "status": "schemalagd",
   "manus": [
    [
     "02-solen-gar-ner-pa-garden",
@@ -20219,7 +20219,9 @@
   "duration": 220.2,
   "rendered": "2026-12-24 06:05 (engelska, nattkörning 24/12, molnet)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4",
-  "approved": 1798114809010
+  "approved": 1798114809010,
+  "publish": "2027-01-30 09:00",
+  "youtube": "https://youtu.be/j0jygKdn-G8"
  },
  "100-en": {
   "name": "100 Kulan rullar (engelska)",
