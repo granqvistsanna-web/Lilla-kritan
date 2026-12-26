@@ -1,5 +1,5 @@
 {
- "at": 1798245872,
+ "at": 1798245883,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
@@ -132,11 +132,6 @@
    "vad": "render",
    "koad": 1798245164,
    "start": 1798245871
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen.mp4",
-   "vad": "render",
-   "koad": 1798245258
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
