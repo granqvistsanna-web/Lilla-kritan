@@ -1,5 +1,5 @@
 {
- "at": 1798267761,
+ "at": 1798267775,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
-   "koad": 1798267759
+   "koad": 1798267759,
+   "start": 1798267774
   }
  ]
 }
