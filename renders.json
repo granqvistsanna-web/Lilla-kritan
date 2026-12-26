@@ -1,5 +1,5 @@
 {
- "at": 1798259363,
+ "at": 1798259371,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-en/boken --en",
    "vad": "kort bit",
-   "koad": 1798259296
+   "koad": 1798259296,
+   "start": 1798259371
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
