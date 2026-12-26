@@ -1,14 +1,6 @@
 {
- "at": 1798270012,
+ "at": 1798270035,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798269410,
-   "start": 1798269486,
-   "slut": 1798269502,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
    "vad": "kort bit",
    "koad": 1798269957,
-   "start": 1798269988
+   "start": 1798269988,
+   "slut": 1798270034,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
