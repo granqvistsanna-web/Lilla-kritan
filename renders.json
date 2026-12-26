@@ -1,14 +1,6 @@
 {
- "at": 1798254848,
+ "at": 1798254894,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
-   "vad": "kort bit",
-   "koad": 1798252684,
-   "start": 1798252684,
-   "slut": 1798253898,
-   "kod": 1
-  },
   {
    "text": "rendera.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798254711,
-   "start": 1798254847
+   "start": 1798254847,
+   "slut": 1798254893,
+   "kod": 0
   }
  ]
 }
