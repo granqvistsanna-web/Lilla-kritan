@@ -1,14 +1,6 @@
 {
- "at": 1798303968,
+ "at": 1798304031,
  "jobb": [
-  {
-   "text": "produktion/qa/bondgarden/bitar/klar.sh",
-   "vad": "render",
-   "koad": 1798291468,
-   "start": 1798291468,
-   "slut": 1798291846,
-   "kod": 0
-  },
   {
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/rendera.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1798303966,
-   "start": 1798303966
+   "start": 1798303966,
+   "slut": 1798304030,
+   "kod": 0
   }
  ]
 }
