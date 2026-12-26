@@ -1,14 +1,6 @@
 {
- "at": 1798268972,
+ "at": 1798268987,
  "jobb": [
-  {
-   "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
-   "vad": "kort bit",
-   "koad": 1798268223,
-   "start": 1798268223,
-   "slut": 1798268288,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "rikare.py",
    "vad": "render",
    "koad": 1798268831,
-   "start": 1798268831
+   "start": 1798268831,
+   "slut": 1798268986,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
