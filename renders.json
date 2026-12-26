@@ -1,5 +1,5 @@
 {
- "at": 1798275481,
+ "at": 1798275482,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -202,6 +202,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798275480
+  },
+  {
+   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
+   "vad": "kontroll",
+   "koad": 1798275481
   }
  ]
 }
