@@ -24534,5 +24534,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/s/film/abc-vaska-s-snabb.mp4",
   "status": "granska",
   "name": "ABC väska S"
+ },
+ "dinoland-intro-h": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-h-1226-0329.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-26 03:29 (Först dagens intro (F), sedan H från 0:07,5. Samma komposition, med lilla dinon bakom rosa dinon, trollsländan, en bäck och en liten vulkan långt bort.)",
+  "file": "produktion/da2/intro/dinoland-intro-f-och-h.mp4",
+  "status": "granska",
+  "name": "Dinolands intro H, dalen med mer djup"
  }
 }
