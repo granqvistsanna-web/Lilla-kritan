@@ -1,14 +1,6 @@
 {
- "at": 1798269228,
+ "at": 1798269237,
  "jobb": [
-  {
-   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
-   "vad": "kort bit",
-   "koad": 1798268567,
-   "start": 1798268567,
-   "slut": 1798268644,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798269159,
-   "start": 1798269159
+   "start": 1798269159,
+   "slut": 1798269236,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
