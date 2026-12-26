@@ -1,5 +1,5 @@
 {
- "at": 1798245981,
+ "at": 1798245986,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798243529,
    "start": 1798243544,
    "slut": 1798244130,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798243609,
-   "start": 1798243624,
-   "slut": 1798243637,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798245438,
-   "start": 1798245889
+   "start": 1798245889,
+   "slut": 1798245985,
+   "kod": 0
   },
   {
    "text": "rendera-mada.sh",
