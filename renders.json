@@ -1,14 +1,6 @@
 {
- "at": 1798303786,
+ "at": 1798303828,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh",
-   "vad": "render",
-   "koad": 1798287371,
-   "start": 1798287808,
-   "slut": 1798289770,
-   "kod": 0
-  },
   {
    "text": "produktion/qa/bondgarden/bitar/klar.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1798299324,
-   "start": 1798303771
+   "start": 1798303771,
+   "slut": 1798303828,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
