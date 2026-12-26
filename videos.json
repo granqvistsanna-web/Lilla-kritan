@@ -24470,5 +24470,13 @@
   "file": "avsnitt/109-vad-gor-algen/shorts/02-gungar-kaninen-nej-staende.mp4",
   "status": "granska",
   "name": "Short 109-2 stående: Gungar kaninen? Nej!"
+ },
+ "JP-short-080-1-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-1-pl-1226-0105.mp4",
+  "duration": 43.3,
+  "rendered": "2026-12-26 01:06 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/pl/01-vattna-vattna-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 080-1 stående: Podlewamy, podlewamy! 💧🥕 (polska)"
  }
 }
