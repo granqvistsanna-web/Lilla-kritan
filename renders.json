@@ -1,5 +1,5 @@
 {
- "at": 1798278342,
+ "at": 1798278347,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798276964
+   "koad": 1798276964,
+   "start": 1798278347
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/prov.mjs",
