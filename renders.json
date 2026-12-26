@@ -1,5 +1,5 @@
 {
- "at": 1798267817,
+ "at": 1798267862,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -7,14 +7,6 @@
    "koad": 1798266949,
    "start": 1798266949,
    "slut": 1798267196,
-   "kod": 0
-  },
-  {
-   "text": "still.sh",
-   "vad": "render",
-   "koad": 1798266988,
-   "start": 1798266988,
-   "slut": 1798266992,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
    "koad": 1798267759,
-   "start": 1798267774
+   "start": 1798267774,
+   "slut": 1798267861,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
