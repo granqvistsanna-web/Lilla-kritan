@@ -1,5 +1,5 @@
 {
- "at": 1798268251,
+ "at": 1798268289,
  "jobb": [
   {
    "text": "rendera-hagen.sh",
@@ -7,14 +7,6 @@
    "koad": 1798267412,
    "start": 1798267518,
    "slut": 1798267786,
-   "kod": 0
-  },
-  {
-   "text": "rendera.mjs",
-   "vad": "render",
-   "koad": 1798267588,
-   "start": 1798267709,
-   "slut": 1798267732,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798268223,
-   "start": 1798268223
+   "start": 1798268223,
+   "slut": 1798268288,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
