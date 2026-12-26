@@ -24638,5 +24638,13 @@
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/pl/03-vems-spar-ar-det-staende-pl.mp4",
   "status": "pagar",
   "name": "Short 073-3 stående: Czyje to ślady? 🐾 (polska)"
+ },
+ "JP-short-075-1-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-en-1226-0334.mp4",
+  "duration": 25.7,
+  "rendered": "2026-12-26 03:34 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/01-en-rod-lada-staende-en.mp4",
+  "status": "granska",
+  "name": "Short 075-1 stående: Where's the barn? 🏠❤️ (engelska)"
  }
 }
