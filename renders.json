@@ -1,5 +1,5 @@
 {
- "at": 1798276832,
+ "at": 1798276835,
  "jobb": [
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/prov.mjs",
    "vad": "render",
-   "koad": 1798274761
+   "koad": 1798274761,
+   "start": 1798276834
   },
   {
    "text": "okänt jobb",
