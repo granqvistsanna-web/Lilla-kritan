@@ -24647,9 +24647,11 @@
   "duration": 46.3,
   "rendered": "2026-12-26 09:44 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/pl/03-vems-spar-ar-det-staende-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 073-3 stående: Czyje to ślady? 🐾 (polska)",
-  "approved": 1798253374471
+  "approved": 1798253374471,
+  "publish": "2027-01-04 17:00",
+  "youtube": "https://youtube.com/shorts/cHPW9jvU4A0"
  },
  "JP-short-075-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-en-1226-0334.mp4",
