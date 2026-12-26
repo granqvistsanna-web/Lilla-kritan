@@ -1,5 +1,5 @@
 {
- "at": 1798268166,
+ "at": 1798268203,
  "jobb": [
   {
    "text": "rendera-hagen.sh",
@@ -7,14 +7,6 @@
    "koad": 1798267412,
    "start": 1798267518,
    "slut": 1798267786,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798267425,
-   "start": 1798267546,
-   "slut": 1798267559,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
    "koad": 1798268122,
-   "start": 1798268122
+   "start": 1798268122,
+   "slut": 1798268203,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
