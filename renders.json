@@ -1,5 +1,5 @@
 {
- "at": 1798245132,
+ "at": 1798245142,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798242925,
    "start": 1798243015,
    "slut": 1798243495,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798243015,
-   "start": 1798243468,
-   "slut": 1798243484,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798244398,
-   "start": 1798244744
+   "start": 1798244744,
+   "slut": 1798245142,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-ny.mp4",
