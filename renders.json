@@ -1,14 +1,6 @@
 {
- "at": 1798269503,
+ "at": 1798269511,
  "jobb": [
-  {
-   "text": "rikare.py",
-   "vad": "render",
-   "koad": 1798268831,
-   "start": 1798268831,
-   "slut": 1798268986,
-   "kod": 0
-  },
   {
    "text": "rendera.mjs",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798269410,
-   "start": 1798269486
+   "start": 1798269486,
+   "slut": 1798269511,
+   "kod": 0
   }
  ]
 }
