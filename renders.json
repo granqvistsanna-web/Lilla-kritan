@@ -1,5 +1,5 @@
 {
- "at": 1798272166,
+ "at": 1798272168,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -124,7 +124,13 @@
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
    "vad": "kort bit",
-   "koad": 1798272166
+   "koad": 1798272166,
+   "start": 1798272166
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798272168
   }
  ]
 }
