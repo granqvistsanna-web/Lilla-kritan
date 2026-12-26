@@ -1,5 +1,5 @@
 {
- "at": 1798252221,
+ "at": 1798252349,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/073-de/boken --de",
@@ -8,14 +8,6 @@
    "start": 1798249996,
    "slut": 1798250709,
    "kod": 0
-  },
-  {
-   "text": "rikare.py",
-   "vad": "render",
-   "koad": 1798250210,
-   "start": 1798250481,
-   "slut": 1798250491,
-   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798251428,
-   "start": 1798251774
+   "start": 1798251774,
+   "slut": 1798252349,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/075-en/boken --en",
