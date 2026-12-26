@@ -1,5 +1,5 @@
 {
- "at": 1798270178,
+ "at": 1798270188,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -120,6 +120,11 @@
    "start": 1798270141,
    "slut": 1798270159,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/intro/rendera.mjs",
+   "vad": "render",
+   "koad": 1798270188
   }
  ]
 }
