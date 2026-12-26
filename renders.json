@@ -1,5 +1,5 @@
 {
- "at": 1798310375,
+ "at": 1798310397,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,6 +126,11 @@
    "start": 1798310264,
    "slut": 1798310374,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
+   "vad": "render",
+   "koad": 1798310397
   }
  ]
 }
