@@ -1,5 +1,5 @@
 {
- "at": 1798273069,
+ "at": 1798273105,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,11 @@
    "start": 1798273024,
    "slut": 1798273068,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
+   "vad": "kort bit",
+   "koad": 1798273104
   }
  ]
 }
