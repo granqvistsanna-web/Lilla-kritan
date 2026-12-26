@@ -24619,9 +24619,11 @@
   "duration": 31.5,
   "rendered": "2026-12-26 09:43 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/pl/01-en-rod-pulka-staende-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 066-1 stående: Czerwone sanki! 🛷🐰 (polska)",
-  "approved": 1798253374471
+  "approved": 1798253374471,
+  "publish": "2027-01-01 17:00",
+  "youtube": "https://youtube.com/shorts/asECHfbmYm8"
  },
  "JP-short-073-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-073-3-en-1226-0943.mp4",
