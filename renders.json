@@ -1,5 +1,5 @@
 {
- "at": 1798267549,
+ "at": 1798267558,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -137,6 +137,11 @@
    "text": "rendera.mjs",
    "vad": "render",
    "koad": 1798267548
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/badet",
+   "vad": "kort bit",
+   "koad": 1798267557
   }
  ]
 }
