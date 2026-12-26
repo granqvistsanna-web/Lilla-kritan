@@ -24901,19 +24901,5 @@
   "file": "produktion/da2/intro/dinoland-intro-j4.mp4",
   "status": "granska",
   "name": "Dinolands intro J4 (J3 putsad en gång till)"
- },
- "al": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/al-1226-0835.mp4",
-  "duration": 271.2,
-  "rendered": "2026-12-26 08:35 (nytt intro J4, resten av filmen är oförändrad)",
-  "file": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg7-j4.mp4",
-  "status": "granska"
- },
- "l": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/l-1226-0836.mp4",
-  "duration": 203.6,
-  "rendered": "2026-12-26 08:36 (nytt intro J4, resten av filmen är oförändrad)",
-  "file": "produktion/da2/god-natt-dinon/god-natt-dinon-dalen-j4.mp4",
-  "status": "granska"
  }
 }
