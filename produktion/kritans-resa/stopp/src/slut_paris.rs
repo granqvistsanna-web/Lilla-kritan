@@ -1,6 +1,6 @@
 //! 124 Bussen till Paris, slutet (STOPP=slut-paris): återblicken, framme vid tornet och hej då, utsidan. Samma kamera, buss och takt som slut_madagaskar.rs.
 //! Tornet står långt bort hela vägen och kommer närmare. Tiderna skrivs av TIDER=<mapp> till slut-paris.json. Replikernas längder: paris_rader.rs.
-use crate::{blink, bump, gulkrita, mjuk, paris::{defs, karusell, sitter, skugga, stall, tornet, varv, vila, Djur, BG_FAS, DUVAN, KATTEN, SITT}, paris_matt::*, paris_rader::*, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, mjuk, paris::{defs, dis, karusell, sitter, skugga, slag, stall, tornet, varv, vila, Djur, BG_FAS, DUVAN, KATTEN, SITT}, paris_matt::*, paris_rader::*, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -37,7 +37,7 @@ const ORD_X: [f64; 7] = [1330., 1330., 1330., 1330., 1130., 1130., 1130.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
-const HOJD: [f64; 2] = [0.17, 0.21];
+const HOJD: [f64; 2] = [0.115, 0.21];
 /// hejdå-bilden: x från bussen (m): duvan, katten på muren, karusellen
 const VID: [f64; 3] = [0.33, -0.4, 0.86];
 const MUR_H: f64 = 0.1;
@@ -87,20 +87,22 @@ impl SlutParis {
         let langt: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let (h, w) = (150., 150. * GATA_LANGT.1); let x = (300. + 1080. * i as f64 - bx).rem_euclid(4320.) - 500.;
             ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" />)) }).collect();
         let [tx, ty, th] = Self::torn_px(t); let g = gul(3, t, 1.); let pop = 1. + 0.05 * bump(t, ORD[3] - 0.25, 0.45);
+        // långt bort ligger det i dis, som husen vid horisonten, och klarnar när bussen kommer närmare
+        let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.);
         let kontur = if g[0] > 0. && t < T_TUT { gulkrita::kontur("paris-ord3", vec![tornet(tx, ty, th, true, ctx)], g[0], 12., [tx, ty - th / 2.], [tx - 0.4 * th - 30., ty - th - 30., 0.8 * th + 60., th + 60.]) } else { Svgr::empty() };
-        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{langt}<g transform={format!("translate({tx:.1} {ty:.1}) scale({pop:.4}) translate({:.1} {:.1})", -tx, -ty)}>{kontur}{tornet(tx, ty, th, true, ctx)}</g></g>)
+        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{dis("tdis", 0.42 * (1. - u) + 0.06)}{plattor}{langt}{slag(tx, ty - 2., [0.2, 0.06], tornet(0., 0., th, true, ctx))}{skugga(tx, ty, 0.3 * th, 0.8)}<g transform={format!("translate({tx:.1} {ty:.1}) scale({pop:.4}) translate({:.1} {:.1})", -tx, -ty)}>{kontur}<g filter="url(#tdis)">{tornet(tx, ty, th, true, ctx)}</g></g></g>)
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
-    /// saken med gul kritkontur på sitt ord. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
+    /// saken med gul kritkontur på sitt ord, `lyft` m över marken. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
     #[allow(clippy::too_many_arguments)]
-    fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, bh: f64, sk: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
-        let (sx, sy, m) = self.plats(k, self.x[i], Z); let (hp, w) = (h * m, h * m * bh);
+    fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, bh: f64, sk: f64, lyft: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
+        let (sx, mark, m) = self.plats(k, self.x[i], Z); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
         if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
         let s = 1. + 0.05 * bump(t, ORD[i] - 0.25, 0.45); let b = || fframes::svgr!(<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4})")}>{bild(hp)}</g>);
         let [g, r] = gul(i, t, 1.);
         let kontur = if g > 0. && t < T_TUT { gulkrita::kontur(&format!("paris-ord{i}"), vec![b()], g, r, [sx, sy - hp / 2.], [sx - w / 2. - 30., sy - hp - 30., w + 60., hp + 60.]) } else { Svgr::empty() };
-        fframes::svgr!(<g>{if sk > 0. { skugga(sx, sy, sk * w, 1.) } else { Svgr::empty() }}{kontur}{b()}</g>)
+        fframes::svgr!(<g>{if sk > 0. { fframes::svgr!(<g>{slag(sx, sy - 2., [0.4, 0.13], bild(hp))}{skugga(sx, sy, sk * w, 1.)}</g>) } else { Svgr::empty() }}{kontur}{b()}</g>)
     }
     /// djuret med fotpunkten på (x, y) i bild
     fn djuret<'a>(&self, i: usize, t: f64, x: f64, y: f64, m: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -111,30 +113,32 @@ impl SlutParis {
         let v = (if hel { fonster3(t, T_NICK + 0.15 * i as f64, 1.3) } else { fonster3(t, ORD[i] + 0.05, 1.3) }) * (TAU * t / 1.1).sin();
         let mut p = vila(djur, t + f); let mut dy = 0.;
         // svaret på ordet och på "Hej då, Paris!": båda nickar
-        p.v.push(("huvud", if i == 0 { 9. } else { 6. } * v)); if djur == Djur::Katt { sitter(&mut p, 1.); dy = SITT[4] * s; }
+        p.v.push(("huvud", if i == 0 { 9. } else { 6. } * v)); if djur == Djur::Katt { sitter(&mut p, 1.); dy = SITT[4] * s; } else { p.glid.push(("huvud", [-24. * v.abs(), 14. * v.abs()])); }
         let skala = 1. + if hel { 0. } else { 0.06 * bump(t, ORD[i] - 0.25, 0.45) };
         let blinkar = [2.6 + f, 7.3 + f, 12.9 + f, K_HEL + 0.6 + 0.3 * f, K_HEL + 3. + 0.2 * f];
         let g = if hel { [-1., 12.] } else { gul(i, t, s) };
         fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4}) translate({} {})", y + dy, s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].pa_fri(1. - blink(t, &blinkar), g, &p, ctx)}</g>)
     }
-    fn duvan<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{skugga(sx, sy, 0.3 * HOJD[0] * m, 1.)}{self.djuret(0, t, sx, sy, m, ctx)}</g>) }
+    fn duvan<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{skugga(sx + 0.05 * HOJD[0] * m, sy, 0.32 * HOJD[0] * m, 1.)}{self.djuret(0, t, sx, sy, m, ctx)}</g>) }
     /// katten sitter på en låg mur
     fn katten<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, Z); fframes::svgr!(<g>{self.sak(t, k, MUR, x, Z, MUR_H, false, ctx)}{self.djuret(1, t, sx, sy - 0.97 * MUR_H * m, m, ctx)}</g>) }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
-        fframes::svgr!(<g>{runt(LYKTA, 0, -0.3, 0.42)}{runt(LYKTA, 1, 0.3, 0.42)}{runt(PARKTRAD, 2, 0.45, 0.42)}{runt(HACK, 3, -0.1, 0.07)}{runt(LYKTA, 4, 0.2, 0.42)}
+        fframes::svgr!(<g>{runt(LYKTA, 0, -0.3, 0.42)}{runt(LYKTA, 1, 0.3, 0.42)}{runt(PARKTRAD, 2, 0.45, 0.42)}{runt(HACK, 3, -0.1, 0.07)}
             {self.duvan(t, k, self.x[0], Z, ctx)}{self.katten(t, k, self.x[1], ctx)}
-            {self.sak_ord(2, t, k, KAR_H, 0.95, 0.42, |hp| karusell(0., 0., hp, varv(t, ORD[2] - 2.6, ORD[2] + 5.), true, ctx))}
-            {self.sak_ord(4, t, k, 0.13, CROISSANT_LITEN.1, 0.42, |hp| bild(CROISSANT_LITEN, hp))}{self.sak_ord(5, t, k, 0.14, KASTANJ_LITEN.1, 0.4, |hp| bild(KASTANJ_LITEN, hp))}{self.sak_ord(6, t, k, 0.24, FIKAFONSTER_LITEN.1, 0.4, |hp| bild(FIKAFONSTER_LITEN, hp))}</g>)
+            {self.sak_ord(2, t, k, KAR_H, 0.95, 0.46, 0., |hp| karusell(0., 0., hp, varv(t, ORD[2] - 2.6, ORD[2] + 5.), true, ctx))}
+            {runt(STOL2, 4, -0.115, 0.2)}{runt(BORD, 4, 0., 0.22)}{self.sak_ord(4, t, k, 0.092, CROISSANT_LITEN.1, 0., 0.163, |hp| bild(CROISSANT_LITEN, hp))}
+            {runt(KASTANJETRAD, 5, 0.13, 0.42)}{self.sak_ord(5, t, k, 0.1, KASTANJ_LITEN.1, 0.36, 0., |hp| bild(KASTANJ_LITEN, hp))}
+            {runt(HUS, 6, 0., 0.46)}{self.sak_ord(6, t, k, 0.2, FIKAFONSTER_LITEN.1, 0., 0.05, |hp| bild(FIKAFONSTER_LITEN, hp))}</g>)
     }
     /// framme: lyktor och träd vid tornet, och i hejdå-bilden djuren och karusellen
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, h: f64| self.sak(t, k, b, xb + dx, Z - 0.05, h, false, ctx);
         if !(K_HEL..K_NALLE).contains(&t) { return fframes::svgr!(<g>{s(PARKTRAD, 0.7, 0.4)}{s(LYKTA, 0.27, 0.42)}</g>); }
         let (x, y, m) = self.plats(k, xb + VID[2], Z - 0.05);
-        fframes::svgr!(<g>{s(LYKTA, -0.72, 0.42)}{s(PARKTRAD, -0.62, 0.4)}{s(HACK, 0.48, 0.07)}{skugga(x, y, 0.42 * KAR_H * m, 1.)}{karusell(x, y, KAR_H * m, varv(t, K_HEL - 1.2, T_NICK + 1.4), true, ctx)}{self.katten(t, k, xb + VID[1], ctx)}{self.duvan(t, k, xb + VID[0], Z + 0.1, ctx)}</g>)
+        fframes::svgr!(<g>{s(LYKTA, -0.72, 0.42)}{s(PARKTRAD, -0.62, 0.4)}{s(HACK, 0.48, 0.07)}{slag(x, y - 2., [0.4, 0.13], karusell(0., 0., KAR_H * m, varv(t, K_HEL - 1.2, T_NICK + 1.4), true, ctx))}{skugga(x, y, 0.46 * KAR_H * m, 1.)}{karusell(x, y, KAR_H * m, varv(t, K_HEL - 1.2, T_NICK + 1.4), true, ctx)}{self.katten(t, k, xb + VID[1], ctx)}{self.duvan(t, k, xb + VID[0], Z + 0.2, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-paris.py) och ljudet
@@ -166,7 +170,7 @@ impl Video for SlutParis {
     fn duration(&self) -> Duration<'_> { Duration::Seconds(SLUT as f32) }
     fn audio(&self) -> AudioMap<'_> { AudioMap(None) }
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let t = frame.seconds() as f64;
+        let t = frame.seconds() as f64 + 1e-4;   // avrundas annars nedåt på klippen
         let k = self.kamera(t);
         let xb = buss_x(t);
         let (hopp, nos) = gung(t);

@@ -4,52 +4,89 @@ Första **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../form
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och sedan *"Write Paris script"*. Köpenhamn och Tokyo står som förslag i [planen](../../format/kritans-resa-plan.md).
 
-## LÄGE 2026-12-26 (för en ny session)
+## LÄGE 2026-12-26, eftermiddag (för en ny session)
 
-**Bestämt av Sanna:** stadsresor ska prövas i Kritans resa (*"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*), och Paris skulle få ett manus (*"Write Paris script"*). Inget mer.
+**Bestämt av Sanna:** stadsresor ska prövas i Kritans resa (*"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*), manuset är godkänt (*"ja"*), och filmen ska byggas (*"build paris kritans resa"*, *"i dont want to approve each just go"*). Köpenhamn och Tokyo är bara förslag.
 
-**Manuset är godkänt av Sanna 2026-12-26 (*"ja"*). Skrivet av Claude, förslagen gäller tills hon säger annat (Köpenhamn och Tokyo är fortfarande bara förslag):** hela manuset här och `rost-1.txt` … `rost-5.txt`, de fyra stoppen, fikapausens saker, tornet som ikon i introt, staden utan människor och bilar, och Köpenhamn och Tokyo (rad 15 och 16 under *Stadsresor* i [`format/kritans-resa-plan.md`](../../format/kritans-resa-plan.md)).
+**Filmen är byggd i fframes.** Allt är granskat på stillbilder och täta bilder, 6 per sekund runt rörelserna. **Förhandsvisning 3 utan röst** (4:45, Malins rader som text) ligger som kortet `124` under Att granska: `film/avsnitt-124-forhandsvisning-text.mp4`.
 
-**Gjort i repot, inte committat av den här sessionen:** den här mappen, raden *98. Bussen till Paris* och bussraden i `harriets-favoriter.md`, avsnittet *Stadsresor* i planen och Paris-raden i `format/kritans-resa.md`. Inget är byggt, ritat eller inspelat, och rösten ligger inte i någon inspelningskö.
+**Sannas feedback på första versionen (26/12):** *"make the assets looka bit more integrated and not just placed down. bird should be smaller"*. Gjort:
+- **Duvan** är 260 px hög i fönstret (var 420) och 0,115 m i återblicken (var 0,17). Steg, nick och närbild följer den nya storleken.
+- **Markkontakt:** varje sak har en tät skugga vid foten och en slagskugga i sin egen form, alla åt höger (`skugga`, `slag`, `stall` i `paris.rs`). Träden står i jordplättar.
+- **Gatan:** husen har trottoar med kantsten och ligger i ett svagt dis. I bilden utifrån står de längre bak, så att bussen kör på gatan.
+- **Kattens vägg:** stuprör i hörnet, och luckorna, brädan och blomlådan kastar skugga på putsen. Lådan hänger tätt under brädan.
+- **Återblicken:** croissanten ligger på kafébordet, kastanjen under sitt träd, fönstret sitter på ett hus (`HUS`, byggt av befintliga lager i `klipp-paris.py`), och tornet är disigt tills bussen kommer nära.
 
-**Nästa steg:** Sanna läser manuset. Efter ett ja följs listan under **Att göra** längst ner, i den ordningen: dockorna (duvan, katten), karusellen och tornet som bilder, stadens lager, fikapausens teckningar, ljud, röst. Köpenhamn och Tokyo skrivs inte förrän Paris har visat att formen håller.
+**Sannas feedback på version 2 (26/12, kvällen)**, ordagrant: *"remove the parts similar to nallen smaskar med, it dont add value. improve the bird neck animation"*, *"imporve cat tail sticking out of flower bed"*, *"instead of nallen sträcker på sig, can script mention some fact or something about paris"*, *"or the animal"* och *"say name of tower too"*. Gjort:
+- **Härmningarna är borta** ur alla fyra stoppen: 09, 15, 21 och tornets 45 *Nallen tittar upp, upp, upp!* med dunsen, som var samma sorts närbild. Nallen sitter kvar i helbilden, tittar och ler. Nummer 09 är tomt.
+- **Sanna saker i stället**, i närbild på det de handlar om: 15 *Katter sover nästan hela dagen.* (katten blundar, och sover sedan i fikapausen), 21 *I Paris finns det många karuseller.* (trähästarna), 45 *Det är högre än alla husen i Paris!*. Duvan har redan 07.
+- **Eiffeltornet får sitt namn:** 44, 46, 52 och 56, med ett eget klipp på toppen när Malin säger det.
+- **Duvans hals** är inte längre stel: den ligger i 14 remsor och böjs mjukt mellan kroppen och huvudet (`hals` i `paris.rs`). När den går skjuts huvudet fram och står sedan stilla i luften medan kroppen går ikapp, och när den plockar når näbben marken.
+- **Kattens svans** hänger bakom blommorna och bladen och framför lådans brädor (`paris-blommor.png`), kastar skugga på lådan och rör sig som en våg ut i spetsen (`svansvag`).
+
+**Sannas ja till renderingen:** *"Ja, rendera 124"* (26/12), på frågan om förhandsvisningen får renderas trots renderpausen. Jaet gäller bara förhandsvisningen, inte röst, krediter eller commit. Den kördes direkt och inte genom kön, som 076, och `/tmp/lk-render-paus` är orörd.
+
+**Rendera om**, från `produktion/kritans-resa/nalle-flow/`, i den här ordningen (så länge pausen gäller krävs Sannas ja för varje ny rendering):
+
+```bash
+(cd intro && PLATS=paris bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o ../film/intro-paris.mp4)
+```
+```bash
+bash ../../../verktyg/rendera-plats.sh bash rendera-paris.sh snabb
+```
+```bash
+bash ../../../verktyg/rendera-plats.sh bash satt-ihop-paris.sh text
+```
+```bash
+bash ../../../verktyg/qa-film.sh ../../../avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning-text.mp4
+```
+
+Är koden oförändrad: sätt `BYGGT=1` före `rendera-paris.sh`, då byggs inget. Varje bygge tar 3–7 GB disk, och `CARGO_INCREMENTAL=0` ger ett extra bygge av samma kod. **Till slutrenderingen renderas introt om utan `--scale 0.5`.**
+
+Sök sedan `plattor/pa-*.log` efter `Compilation took longer` och titta på täta bilder i filmen. En enda del renderas om med delens namn sist (`rendera-paris.sh snabb katten`).
+
+**Efter inspelningen av rösten:** `python3 langder.py`, bygg om, sätt `FIKA` i `stopp/src/paris_vag.rs` till talet som fikan skriver ut, `bash rendera-paris.sh tider`, och rendera om utan `snabb` och `text`.
+
+**Var allt ligger:** scenerna i `produktion/kritans-resa/stopp/src/paris.rs`, `paris_vag.rs` (vägen in, tornet utifrån) och `slut_paris.rs`, fikapausen i `nalle-flow/fika/src/paris.rs`, nallen i `nalle-flow/lagg-pa-paris.py`, ljudet i `nalle-flow/ljud/bygg-paris.py`, texten i `nalle-flow/ljud/text-paris.py`. Bilderna klipps av `lager/klipp.py`, `lager/rita.py`, `dockor/bygg.py` och `stopp/klipp-paris.py`.
+
+**Mina val på vägen (Sanna har inte sagt något om dem):** katten är orange (kanalens andra katter är svarta och grå), duvan är ungefär hälften så hög som katten i gruppbilden, och tornet hålls helt utanför bilden före stopp 4 utom som ikon i introt.
 
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 26/12.
-2. Får tornet vara ikon i introt, fast det är hemligt till stopp 4?
-3. Är en stad utan människor och bilar rätt?
-4. Går det bra att katten nämns fem gånger, en mer än receptets fyra?
-5. Ska Paris byggas nu, eller vänta på siffrorna för 104 (ute 6 januari) som planen säger om nya resor?
+2. Får tornet vara ikon i introt, fast det är hemligt till stopp 4? (Byggt så.)
+3. Är en stad utan människor och bilar rätt? (Byggt så.)
+4. Går det bra att katten nämns fem gånger, en mer än receptets fyra? (Byggt så.)
+5. ~~Får rösten spelas in?~~ Ja, 26/12 (*"Ja, lägg i kön"*): fem tagningar i inspelningskön 28/12, 1 843 tecken med taggar och radbrytningar (ca 1 350 utan taggarna).
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-26 (*"ja"*). Förslagen i frågorna gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte påbörjat. Två dockor (duvan, katten), karusellen, tornet, stadens lager | se **Att göra** |
-| 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns (`tuggar`, `stracker`, `gungar`, `fnissar`) | |
-| 4 · Röst | inte inspelad. Fem tagningar, ca 1 340 tecken. **Fråga före krediter** | `rost-*.txt` |
-| 5 · Ljud | inte påbörjat. Nytt: duvans kutter | se **Att göra** |
-| 6 · Förhandsvisning | inte påbörjad | |
+| 2 · Lager, djur och saker | ✅ klart 2026-12-26, **inte sett av Sanna**. Två dockor (duvan, katten), den sovande katten, karusellen, tornet, stadens lager, fikapausens tre saker. Kvar: miniatyren | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
+| 3 · Flow-klipp på nallen | behövs inte, härmningarna är borttagna | |
+| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 26/12: *"Ja, lägg i kön"*): fem tagningar, 1 843 tecken med taggarna, sist i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
+| 5 · Ljud | ✅ mixen utan röst är byggd 2026-12-26: savannens melodi, bussen, tutan, duvans kutter (CC0), nallens ljud. **Ingen har lyssnat än** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-paris.py` |
+| 6 · Förhandsvisning | ⏳ version 3 renderad 2026-12-26 efter Sannas feedback, kortet `124` under Att granska. **Väntar på Sanna** | kommandona i LÄGE |
 
 ## Kort
 
 | | |
 |---|---|
 | **Titel** | Bussen till Paris (avsnitt 124) |
-| **YouTube-titel (förslag)** | *Bussen till Paris \| Duva, katt, karusell och torn \| Lugn film för små barn \| Lilla Kritan* |
+| **YouTube-titel (förslag)** | *Bussen till Paris \| Duva, katt, karusell och Eiffeltornet \| Lugn film för små barn \| Lilla Kritan* |
 | **Miniatyr** | katten stor i fönstret, tornet som en enkel form bakom, nallen i bussfönstret, *Paris* i märket |
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | duvan, katten, karusellen, tornet |
 | **Fikapausens saker (3)** | croissanten (hur det känns), kastanjen (vad som växer), fönstret (var djuren är) |
-| **Stora ögonblicket** | tornet är så högt att det inte får plats i rutan: tre klipp uppåt, och nallen lutar sig bakåt tills den dunsar ner i sätet |
+| **Stora ögonblicket** | tornet är så högt att det inte får plats i rutan: tre klipp uppåt, tills hela Eiffeltornet syns |
 | **Kärna** | I en stad finns små saker nära och en jättestor sak högt upp |
-| **Barnet övar på** | fyra nya ord, liten och stor, högt, runt runt, att härma (smaska, sträcka på sig, gunga, titta upp) |
+| **Barnet övar på** | fyra nya ord, liten och stor, högt, runt runt, och vad tornet heter |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
-| **Längd** | ca 4:40 med prenumerera-kortet. Skattad efter 123, som har lika många rader. Räknas med `langder.py` när raderna är godkända |
+| **Längd** | ca 4:45 med prenumerera-kortet, räknad ur scenernas tider. Rösten är skattad (`langder.py`) tills den är inspelad |
 
 **Det som skiljer den från de andra:** det är en stad, och två av stoppen är saker. Och det stora ögonblicket är en storlek, inte något ett djur gör. Färgerna är gräddvita hus, gråblå tak och luckor, grå gatsten och röda blommor i fönstren, under en ljusblå himmel på sensommaren. Ingen annan resa har hus.
 
@@ -59,13 +96,13 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 - **Vid en sak frågar Malin *"Vad är det där?"*** i stället för *"Vem är det där?"*. Aldrig *"Vad kan det vara?"*.
 - **Vägen in frågar *"Vad finns det i Paris?"*** i stället för *"Vem bor på …?"*.
 - **En sak kan inte nicka hej då.** Karusellen plingar med klockan och tornet får en solglimt i toppen.
-- **Tornet är bara formen**, i dagsljus: fyra ben, ett kryssmönster i en ton, en spets. Inget namn på det, Malin säger bara *tornet*. Ingen kvällsbild med ljus.
+- **Tornet är en enkel form**, i dagsljus: fyra ben, ett kryssmönster i en ton, en spets. Malin säger namnet, *Eiffeltornet* (Sanna 26/12: *"say name of tower too"*). Ingen kvällsbild med ljus.
 
 ## Ändrat mot förslaget i chatten
 
 - **Kastanjen i stället för lavendeln.** Lavendel växer i södra Frankrike, inte i Paris. Kastanjeträden står längs gatorna och i parkerna där, och en kastanj i sitt taggiga skal är lätt att känna igen som teckning.
 - **Fönstret i stället för taket.** Bussrutan är i gatans höjd, så ett tak syns aldrig från nallens plats. Katten ligger i ett öppet fönster med blomlåda, i samma höjd som rutan.
-- **Duvan smaskar, den nickar inte med nallen.** Nallen har ett färdigt klipp för att tugga men inget för att nicka. Nickandet är i stället duvans sanna sak.
+- **Ingen härmar.** Receptets närbild där nallen gör som djuret är borttagen i den här resan (Sanna 26/12), och ersatt av en sann sak om katten, karusellen och tornet.
 
 ## Avsteg från `format/regler.md` och receptet
 
@@ -73,19 +110,19 @@ Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya sa
 
 ## Delarna i filmen
 
-Skattade efter 123. Stopp 4 är längre här för de tre klippen uppåt.
+Ur de byggda scenerna 2026-12-26, med skattad röst. Introt och kortet är avrundade.
 
 | Del | Börjar | Längd |
 |---|---|---|
 | Intro | 0:00 | 10 s |
 | Vägen in | 0:10 | 17 s |
-| Stopp 1, duvan | 0:27 | 32 s |
-| Stopp 2, katten | 0:59 | 29 s |
-| Stopp 3, karusellen | 1:28 | 30 s |
-| Fikapausen | 1:58 | 76 s |
-| Stopp 4, tornet | 3:14 | 38 s |
-| Återblick och hej då | 3:52 | 42 s |
-| Prenumerera-kortet | 4:34 | 7 s |
+| Stopp 1, duvan | 0:26 | 29 s |
+| Stopp 2, katten | 0:55 | 32 s |
+| Stopp 3, karusellen | 1:27 | 33 s |
+| Fikapausen | 2:00 | 80 s |
+| Stopp 4, tornet | 3:20 | 35 s |
+| Återblick och hej då | 3:55 | 43 s |
+| Prenumerera-kortet | 4:38 | 7 s |
 
 ## Raderna
 
@@ -118,10 +155,9 @@ Inga djur syns här, och inte tornet.
 | klipp: detalj på huvudet, som nickar fram och tillbaka | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: duvan går ut åt vänster på trottoaren och nickar för varje steg | – | små steg (`tass`, mycket lågt) |
 | duvan poppar | 06 *En duva!* | `pop`, duvans kutter (nytt) |
-| klipp: närbild på duvan, som går tre steg med huvudet fram och tillbaka. Klipp tillbaka | 07 *Duvan nickar när den går.* | |
-| **duvan plockar smulor från marken**, pick, pick, pick | 0,6 s in: 08 *Den plockar smulor.* | tre små pick (lågt) |
-| klipp: närbild på nallen, som tuggar (`tuggar`) | 09 *Nallen smaskar med!* | `nalle-mums-1` (−12,7) |
-| klipp: helbild. Duvan nickar | 10 *Hej då, duvan!* | `nalle-hejda-1` (−6,3) |
+| klipp: närbild på duvan, som går tre steg med huvudet fram och tillbaka | 07 *Duvan nickar när den går.* | |
+| samma närbild: **duvan plockar smulor från marken**, pick, pick, pick | 0,6 s in: 08 *Den plockar smulor.* | tre små pick (lågt) |
+| klipp: helbild. Duvan nickar, nallen ler | 10 *Hej då, duvan!* | `nalle-hejda-1` (−6,3) |
 | tut, gatan glider | 11 *Vi åker vidare!* | `leksakstut-2` |
 
 Croissanten ligger på bordet hela stoppet men nämns inte, den är fikapausens första sak. Duvan flyger inte: receptet har inga fåglar över himlen.
@@ -135,8 +171,8 @@ Croissanten ligger på bordet hela stoppet men nämns inte, den är fikapausens 
 | gisspaus 3 s: katten reser sig bakom blommorna och kliver fram på fönsterbrädan, vänd åt vänster | – | `spinn` (lågt) |
 | katten poppar | 13 *En katt!* | `pop`, `mjau` |
 | **katten skjuter rumpan i vädret och sträcker fram tassarna**, långt och länge | 0,6 s in: 14 *Katten sträcker på sig.* | `mjau-gullig-4` (mysig suck) |
-| klipp: närbild på nallen, som sträcker på sig (`stracker`) | 15 *Nallen sträcker också på sig!* | `nalle-nojd-1` (−14,0) |
-| klipp: helbild. Katten sätter sig och blinkar långsamt | 16 *Hej då, katten!* | `nalle-hejda-2` (−5,2) |
+| samma bild: katten sätter sig. Klipp: närbild på katten, som blundar mer och mer | 15 *Katter sover nästan hela dagen.* | `mjau-spinn-1` (−14,0) |
+| klipp: helbild. Katten tittar upp och blinkar långsamt | 16 *Hej då, katten!* | `nalle-hejda-2` (−5,2) |
 | tut, gatan glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
 
 Katten är en vanlig katt från sidan, inte kanalens kattfigur, och får en annan färg än den. `mjau-gullig-1` och `-8` och `mjau-glad-1`–`3` säger "hej" och används inte här.
@@ -151,8 +187,8 @@ Före stoppet glider ett par kastanjeträd förbi, med taggiga gröna bollar i k
 | klipp: detalj på taket | 18 *Ett randigt tak! Vad är det där?* | |
 | gisspaus 3 s: bussen rullar sakta några meter till, träden glider undan och hela karusellen syns, stilla | – | bussen, lågt |
 | karusellen poppar | 19 *En karusell!* | `pop`, `ding` |
-| **karusellen börjar snurra sakta.** Trähästarna glider förbi och går upp och ner | 0,6 s in: 20 *Karusellen snurrar. Runt, runt, runt!* | ett mjukt knarr, `ding` en gång per varv |
-| klipp: närbild på nallen, som gungar i sidled (`gungar`) | 21 *Nallen gungar med!* | `nalle-fniss-4` (−2,7) |
+| **karusellen börjar snurra sakta.** Trähästarna glider förbi och går upp och ner | 0,6 s in: 20 *Karusellen snurrar. Runt, runt, runt!* | ett mjukt knarr, `ding` en gång per varv, nallen skrattar till efter raden: `nalle-fniss-4` (−2,7) |
+| klipp: närbild på trähästarna, som glider förbi | 21 *I Paris finns det många karuseller.* | |
 | klipp: helbild. Karusellen saktar in och stannar, klockan plingar | 22 *Hej då, karusellen!* | `ding`, `nalle-hejda-3` (−8,4) |
 | tut, parken glider | 23 *Då åker vi lite till!* | `leksakstut-2` |
 
@@ -191,24 +227,24 @@ Tornet varken syns eller nämns i pausen. Ingen gul rullgardin, så croissanten 
 | klipp till utsidan: benen och bågen mellan dem, bussen liten nedanför | 41 *Det är högt …* | |
 | klipp: mitten av tornet, som smalnar av | 42 *… jättehögt …* | `glimt` (lågt) |
 | klipp: helbild. Hela tornet mot himlen, ett litet moln vid spetsen, bussen pytteliten vid foten. Tornet poppar | 43 *Ett torn!* | `pop`, `nalle-wow-1` |
-| samma bild: husens tak långt där nere | 44 *Tornet är högre än alla husen.* | |
-| klipp: närbild på nallen, som lutar huvudet bakåt, mer och mer, **dunsar ner i sätet** och fnissar (`fnissar`) | 45 *Nallen tittar upp, upp, upp!* | efter Malin: `duns` (lågt), `nalle-fniss-4` (−2,7) |
-| klipp: utsidan, helbild. Solen blänker till i spetsen | 46 *Hej då, tornet!* | `glimt`, `nalle-hejda-1` (−6,3) |
+| klipp: tornets topp och molnet | 44 *Det heter Eiffeltornet.* | |
+| klipp: helbild igen, med husens tak långt där nere | 45 *Det är högre än alla husen i Paris!* | |
+| samma bild. Solen blänker till i spetsen | 46 *Hej då, Eiffeltornet!* | `glimt`, `nalle-hejda-1` (−6,3) |
 | klipp: bussen, tut, gatan glider | 47 *Snart är vi framme!* | `leksakstut-2` |
 
-De tre klippen uppåt är raka klipp mellan stillbilder, ingen åkning. Molnet står still vid spetsen, och tornet är alltid i dagsljus.
+Alla klipp på tornet är raka klipp mellan stillbilder, ingen åkning. Molnet står still vid spetsen, och tornet är alltid i dagsljus.
 
 ### Återblick ⚓, `rost-5`
 
 Utsidan: bussen åker förbi allt en gång till. Tornet står långt bort i bakgrunden hela vägen och kommer närmare. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Duvan.* · 50 *Katten.* · 51 *Karusellen.* · 52 *Tornet.* · 53 *Croissanten.* · 54 *Kastanjen.* · 55 *Och fönstret.*
+48 *Oj, vad mycket vi har sett!* · 49 *Duvan.* · 50 *Katten.* · 51 *Karusellen.* · 52 *Eiffeltornet.* · 53 *Croissanten.* · 54 *Kastanjen.* · 55 *Och fönstret.*
 
 ### Framme och hej då ⚓, `rost-5`
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| bussen stannar vid **tornets fot**, samma torn som i introt | 56 *Nu är bussen framme, vid det höga tornet!* | `pschhh` |
+| bussen stannar vid **tornets fot**, samma torn som i introt | 56 *Nu är bussen framme, vid Eiffeltornet!* | `pschhh` |
 | bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
 | | 59 *Då säger vi hej då.* | |
@@ -220,28 +256,28 @@ Utsidan: bussen åker förbi allt en gång till. Tornet står långt bort i bakg
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-paris/`.
 
-Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroasangen*; skriv så i tagningen om rösten läser bokstav för bokstav), *Paris* (betoning på *ris*), *karusell* (på *sell*) och *kastanj* (på *tanj*).
+Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroasangen*; skriv så i tagningen om rösten läser bokstav för bokstav), *Paris* (betoning på *ris*), *karusell* (på *sell*), *kastanj* (på *tanj*) och *Eiffeltornet* (ska låta *ajfeltornet*).
 
 ## Att göra
 
-1. **Sanna säger ja till manuset** (eller ändrar).
-2. **Två dockor i profil åt vänster:** duvan och katten, med receptet [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Katten behöver också en liggande, sovande bild till fikapausen.
-3. **Två saker som bilder:** karusellen (tak, mittpelare, golv och tre trähästar som egna bitar) och tornet (en hel bild plus de tre utsnitten).
-4. **Stadens lager:** himmel, husrad långt bort, husrad nära med fönster och luckor, träd, gatlyktor, trottoar och gatsten. Utan konturer, stora släta former, svagt kritkorn. Tornet finns inte i något lager före stopp 4.
-5. **Fikapausens tre teckningar:** croissanten, kastanjen i skalet, fönstret. Flow-bilden först och teckningen efter den.
-6. **Ljud:** duvans kutter söks på Openverse först. Katten, klockan, dunsen och glimten finns.
-7. **Röst:** fem tagningar, fråga före krediter.
+1. **Sannas svar på förhandsvisning 3** (kortet `124`).
+2. **Röst:** fem tagningar i inspelningskön 28/12. Sedan nya tider och slutrendering.
+3. **Miniatyren:** katten stor i fönstret.
+4. **YouTube-texterna.**
 
 ## Regelkoll
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
-- Varje närbild på nallen har en replik (09, 15, 21, 45). ✅
+- Inga närbilder där nallen härmar. Varje närbild visar det raden handlar om (07, 15, 21, 44). ✅
 - Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
-- En liten sann sak vid två stopp: duvor nickar när de går, och tornet är högre än husen omkring. ✅
+- En liten sann sak vid varje stopp: duvor nickar när de går, katter sover ungefär 12–16 timmar per dygn, Paris har många karuseller, och Eiffeltornet är högst i stan. ✅
 - Tornet avslöjas inte före stopp 4 (bara som ikon i introt). Katten i fikapausen har vi redan träffat. ✅
 - Duvan och katten har inte varit med i någon tidigare resa. Karusellens hästar är saker (hästen är djur i 122). ✅
 - Fikapausens tre saker har glidit förbi utan namn: croissanten på kafébordet, kastanjerna i träden, fönstret hos katten. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. ✅
-- **Inte kollat än:** kattens färg mot kanalens kattfigur, och att `tuggar` ser ut som smaskande utan mat i tassen.
-- **Kolla i täta bilder när det byggs:** duvans näbb mot marken och stolsbenet, kattens svans mot blomlådan och tassarna mot fönsterbrädan, trähästarna mot karusellens kant, nallens rygg mot sätet i dunsen.
+- Kattens färg mot kanalens katter: orange är ledigt, de andra är svarta och grå. ✅
+- **Täta bilder, 6 per sekund, 2026-12-26:** duvans näbb når marken och går fritt från stolsbenet, kattens svans ligger över blomlådan och dras upp bakom blommorna, tassarna står på fönsterbrädan, och hästarna håller sig innanför karusellens kant. ✅
+- Skarvarna mellan delarna: sista bilden i varje del bredvid första i nästa, landskapet och nallen stämmer. ✅
+- **Filmen, 2026-12-26:** `qa-film.sh` utan anmärkning (svart bara i kritirisen och sista halvsekunden), `qa-blixt.py` 0 rutor, ingen `Compilation took longer`. I version 3 mäter verktyget 12,2 s mellan klippen (version 2: 7,0) när härmningsnärbilderna är borta, men 3,2 s mellan bildutsnitten som förut, med kameraåkningarna räknade. `cargo test` 2 av 2. ✅
+- **Inte kollat än:** hur ljudet låter (ingen har lyssnat), och att Malins riktiga röst passar tiderna.

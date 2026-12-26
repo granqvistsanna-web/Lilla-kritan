@@ -21,8 +21,8 @@ pub fn stoppen() -> [StoppFilm; 4] {
 const TORN_Z: f32 = -0.5;
 const TORN_M: f64 = 3.3;
 const TORN_X: f64 = 0.12;
-/// kameran per klipp: benen med bågen och bussen, mitten som smalnar av, hela tornet med bussen pytteliten
-const KAM: [[f32; 3]; 3] = [[0.12, 0.44, 1.9], [0.12, 1.75, 1.9], [0.12, 1.62, 7.6]];
+/// kameran per klipp: benen med bågen och bussen, mitten som smalnar av, hela tornet med bussen pytteliten, toppen med molnet
+const KAM: [[f32; 3]; 4] = [[0.12, 0.44, 1.9], [0.12, 1.75, 1.9], [0.12, 1.62, 7.6], [0.2, 2.72, 2.9]];
 /// himlen, trädranden och gatan ur stadens bakgrund, med horisonten på y (bildens px)
 pub fn himmel_gata<'a>(y: f64, dx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let h = y / (HORISONT / 923.); let b = 2160.; let bx = dx.rem_euclid(2. * b);
@@ -50,7 +50,7 @@ impl Paris {
         let rader: Vec<String> = (0..(tt.slut * 30.) as usize + 2).map(|j| { let t = j as f64 / 30.; let Some(n) = utifran(tt, t) else { return format!("{t:.4} -9000 -9000 10 0") };
             let k = Vec3::from_array(KAM[n]); let q = u.nalle_px(k, 0.); format!("{t:.4} {:.2} {:.2} {:.3} 0", q[0], q[1], f / (k.z as f64 - 0.02) * u.nalle_h as f64) }).collect();
         std::fs::write(format!("{fil}-torn-lage.txt"), rader.join("\n") + "\n").expect("tornets läge");
-        let e = ute(tt); std::fs::write(format!("{fil}-torn-ute.txt"), format!("u1 {:.3}\nu2 {:.3}\nu3 {:.3}\nu4 {:.3}\nduns {:.3}\n", e[0], e[1], e[2], e[3], e[4])).expect("tornets tider");
+        let e = ute(tt); std::fs::write(format!("{fil}-torn-ute.txt"), format!("u1 {:.3}\nu2 {:.3}\nu3 {:.3}\nu4 {:.3}\n", e[0], e[1], e[2], e[3])).expect("tornets tider");
     }
     fn utsidan<'a>(&'a self, n: usize, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (u, tt) = (self.ute.as_ref().unwrap(), &self.f[3].t); let k = Vec3::from_array(KAM[n]); let f = u.f as f64;
@@ -60,18 +60,18 @@ impl Paris {
         // i helbilden: husens tak långt där nere, och träd vid foten
         let runt = if n == 2 { fframes::svgr!(<g>{gata(-1.55, 0.62, -1.6)}{gata(1.8, 0.62, -1.6)}{stall(t, PARKTRAD, px(-1.35, 0., -0.7)[0], q[1] + 2., 0.42 * q[2], false, 0., ctx)}{stall(t, KASTANJETRAD, px(1.55, 0., -0.7)[0], q[1] + 2., 0.46 * q[2], false, 0., ctx)}</g>) } else { Svgr::empty() };
         let pop = 1. + if n == 2 { 0.03 * bump(t, tt.pop, 0.45) } else { 0. };
-        let gul = if n == 2 && t >= tt.pop && t < tt.k2 { gulkrita::kontur("torn-ut", vec![tornet(q[0], q[1], h, false, ctx)], t - tt.pop, 15., [q[0], q[1] - h / 2.], [q[0] - 0.4 * h, topp - 40., 0.8 * h, h + 80.]) } else { Svgr::empty() };
-        let moln = if n == 2 { let (mh, w) = (74., 74. * MOLN.1); ctx.get_image(MOLN.0).map(|im| fframes::svgr!(<image href={im.href()} x={q[0] + 36.} y={topp + 34.} width={w} height={mh} />)) } else { None };
+        let gul = if n == 2 && t >= tt.pop && t < tt.handl { gulkrita::kontur("torn-ut", vec![tornet(q[0], q[1], h, false, ctx)], t - tt.pop, 15., [q[0], q[1] - h / 2.], [q[0] - 0.4 * h, topp - 40., 0.8 * h, h + 80.]) } else { Svgr::empty() };
+        let moln = if n >= 2 { let k = q[2] / (f / (KAM[2][2] - TORN_Z) as f64); let (mh, w) = (74. * k, 74. * k * MOLN.1); ctx.get_image(MOLN.0).map(|im| fframes::svgr!(<image href={im.href()} x={q[0] + 36. * k} y={topp + 34. * k} width={w} height={mh} />)) } else { None };
         let sken = if n == 2 && t >= tt.k3 { glimt(q[0], topp + 10., 120., t - tt.k3 - 0.35) } else { Svgr::empty() };
-        let buss = if n == 1 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: 0., hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
+        let buss = if n == 1 || n == 3 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: 0., hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {u.defs(t)}
             <defs>{tona_in()}{defs()}
                 <filter id="boil-ut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" /><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" /></filter>
             </defs>
-            {himmel_gata(if n == 1 { 2300. } else { hus[1].min(q[1] - 12.) }, 700., ctx)}
-            <g filter="url(#boil-ut)">{runt}{skugga(q[0], q[1], 0.36 * h, 0.9)}<g transform={format!("translate({:.1} {:.1}) scale({pop:.4}) translate({:.1} {:.1})", q[0], q[1], -q[0], -q[1])}>{gul}{tornet(q[0], q[1], h, false, ctx)}</g>{moln}</g>
+            {himmel_gata(if n == 1 || n == 3 { 2300. } else { hus[1].min(q[1] - 12.) }, 700., ctx)}
+            <g filter="url(#boil-ut)">{runt}{if n == 1 || n == 3 { Svgr::empty() } else { slag(q[0], q[1] - 3., [0.16, 0.05], tornet(0., 0., h, false, ctx)) }}{skugga(q[0], q[1], 0.36 * h, 0.9)}<g transform={format!("translate({:.1} {:.1}) scale({pop:.4}) translate({:.1} {:.1})", q[0], q[1], -q[0], -q[1])}>{gul}{tornet(q[0], q[1], h, false, ctx)}</g>{moln}</g>
             {buss}{sken}
         </svg>)
     }
@@ -99,10 +99,12 @@ const UTE: Lager = Lager { bakgrund: "paris.jpg",
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;
 pub struct VagenInParis(VagenIn);
+/// i helbilden utifrån står husen längre bak, så att bussen kör på gatan och inte intill väggarna; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
+fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { gata(t, bx, 716. - 50. * (1. - crate::mjuk((t - 11.45) / 1.5)), ctx) }
 impl VagenInParis {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);
-        v.prov.land = PARIS; v.prov.bg_fas = BG_FAS;
+        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, liv_sak)), ..PARIS }; v.prov.bg_fas = BG_FAS;
         v.prov.extra = StoppFilm::new(DUVAN, None).pa_vag(Djur::Duva);   // samma lyktor och träd före och efter klippet till duvans stopp
         v.vila = VILA;
         VagenInParis(v)

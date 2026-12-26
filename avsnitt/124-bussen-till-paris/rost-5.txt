@@ -2,11 +2,11 @@
 49-duvan  [warm] Duvan.
 50-katten  [warm] Katten.
 51-karusellen  [warm] Karusellen.
-52-tornet  [warm] Tornet.
+52-eiffeltornet  [warm] Eiffeltornet.
 53-croissanten  [warm] Croissanten.
 54-kastanjen  [warm] Kastanjen.
 55-och-fonstret  [warm] Och fönstret.
-56-bussen-ar-framme  [happy] Nu är bussen framme, vid det höga tornet!
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Eiffeltornet!
 57-tack-bussen  [warm] Tack, bussen!
 58-vilken-fin-resa  [warm] Åh, vilken fin resa!
 59-da-sager-vi-hej-da  [warm] Då säger vi hej då.

@@ -36,7 +36,7 @@ pub fn kastanj<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let h = 520.; let w = h * SKAL.1; let nh = 215.; let nw = nh * NOT.1; let r = mjuk((u - 0.25) / 1.15);
     let (x0, x1) = (k.mitt[0] + 60., k.mitt[0] - 235.); let x = x0 + (x1 - x0) * r; let y = botten - nh / 2. + 14. - 120. * (1. - mjuk((u - 0.25) / 0.45)); let v = (x - x1) / (nh / 2.) * 180. / PI;
     let skal = ctx.get_image(SKAL.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({:.1} {botten:.1}) scale({pop:.4})", k.mitt[0] + 60.)} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />));
-    let not = if u < 0.12 { None } else { ctx.get_image(NOT.0).map(|im| fframes::svgr!(<g><ellipse cx={x} cy={botten + 12.} rx={0.42 * nw} ry="13" fill="#4A3A6E" opacity={0.22 * mjuk((u - 0.5) / 0.4)} /><image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({v:.1})")} x={-nw / 2.} y={-nh / 2.} width={nw} height={nh} preserveAspectRatio="none" /></g>)) };
+    let not = ctx.get_image(NOT.0).map(|im| fframes::svgr!(<g><ellipse cx={x} cy={botten + 12.} rx={0.42 * nw} ry="13" fill="#4A3A6E" opacity={0.22 * mjuk((u - 0.5) / 0.4)} /><image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({v:.1})")} x={-nw / 2.} y={-nh / 2.} width={nw} height={nh} preserveAspectRatio="none" /></g>));
     fframes::svgr!(<g>{skal}{not}</g>)
 }
 /// katten ligger i fönstret så här långt efter `liv`, sedan säger Malin 37

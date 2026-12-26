@@ -37,15 +37,15 @@ def delen(n):
     T=tid(n); a,b,h,v,f=T['k2'],T['k3'],T['handl'],vand(T),tid(FORE[n]) if n in FORE else None; u=v-1.3; k=np.loadtxt(f'plattor/kamera-{DJUR[n]}.txt')
     d=dict(film='paris-'+n,kam=lambda t:L.rad(k,t),undan=780,
       klipp=[(0,bortat(vand(f)-f['slut'] if f else -2.3),'klipp'),(T['vem']+1.15,titta('buss-1',T['pop']-2.6,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,u-1.45,4.9),'klipp'),(u,lugn(u),'mjuk'),(v,bortat(v),'mjuk')],
-      nara=(a,b),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,u+.3])
-    if n=='duvan': d['klipp'][2]=(a,L.fram('tuggar',a,14/24),'klipp'); d['tugg']=(a+.25,b-.35,.62)      # smaskar med, utan mat i tassen
-    if n=='katten': d['klipp'][2]=(a,L.tidkarta('stracker',(a+.1,10),(a+1.4,45),(b-1.3,41),(b,24)),'klipp'); d['glad']+=[(b-1.4,b)]
-    if n=='karusellen': d['klipp'][2]=(a,lambda t:('gungar',min(4+max(t-a-.25,0)*24*1.4,140)/24),'klipp'); LUT[:]=[(a+.3,b+.4,2.6,2.6)]; d['glad']+=[(a+.4,b)]
+      nara=(1e9,1e9),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,u+.3])
+    # ingen närbild på nallen (Sanna 26/12: "remove the parts similar to nallen smaskar med"): den sitter kvar och tittar, och ler
+    d['klipp']=[x for x in d['klipp'] if x[0]!=a or x[0]==b]
+    if a==b: d['klipp'].pop(2)
+    if n=='duvan': d['glad']+=[(h+1.4,h+3.2)]
+    if n=='katten': d['glad']+=[(h+1.6,h+3.4)]
+    if n=='karusellen': d['glad']+=[(h+1.2,a)]
     if n=='tornet':
-        U=tid('torn-ute'); e=U['duns']; l=np.loadtxt('plattor/kamera-torn-lage.txt'); d['ute']=Ute((U['u1'],a),(b,U['u4'])); d['lage']=lambda t:L.rad(l,t)
-        # tittar upp och lutar sig bakåt mer och mer, dunsar ner i sätet och fnissar
+        U=tid('torn-ute'); l=np.loadtxt('plattor/kamera-torn-lage.txt'); d['ute']=Ute((U['u1'],U['u4'])); d['lage']=lambda t:L.rad(l,t)
         d['klipp'][1]=(T['vem']+1.15,titta('buss-1',T['vem']+1.15,.9,4.2),'klipp')
-        d['klipp'][2]=(a,L.tidkarta('stracker',(a,8),(a+1.,30),(e-.1,45),(e+.12,12),(e+.4,2)),'klipp'); d['klipp'].insert(3,(e+.45,L.tidkarta('fnissar',(e+.45,12),(e+.95,28),(e+1.45,50),(e+1.8,66),(e+2.05,74),(b,96)),'mjuk'))
-        LUT[:]=[(a+.2,(a+e)/2,-3,None),((a+e)/2-.2,e-.55,-7,None)]
-        d.update(hopp=lambda t:-16*np.sin(np.pi*np.clip((t-e+.2)/.2,0,1))+30*np.exp(-5*max(t-e,0))*np.sin(np.pi*min(max(t-e,0)/.3,3)),glad=[(T['pop']+.1,T['k2']),(e+.4,b),(T['nick'],T['hejda']+1.4)],bryn=[(T['vem']+.3,'hapen'),(T['pop']+.2,'glad'),(a,'hapen'),(e+.3,'glad'),(b,'av')],blink=[T['vem']+2.2,h+.2,e+.05,u+.3])
+        d.update(glad=[(T['pop']+.1,b),(T['nick'],T['hejda']+1.4)],bryn=[(T['vem']+.3,'hapen'),(T['pop']+.2,'glad'),(b,'av')],blink=[T['vem']+2.2,u+.3])
     return d

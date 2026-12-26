@@ -21,7 +21,7 @@ Allt som hör till Paris är nytt. Bilderna är gjorda i Flow, Nano Banana 2.1, 
 | 15 | Kod | väggen runt kattens fönster, den låga muren i slutet och molnet vid tornets spets | [`lager/rita.py`](lager/rita.py) |  |
 | 16 | Kod | karusellen som snurrar: bara den främre hästraden, hästarna smalnar av vid kanten och kommer tillbaka från höger, ingen vänds | `stopp/src/paris.rs` |  |
 | 17 | Kod | ångan ur croissanten, skalet som öppnas, solblänket i tornets spets | `fika/src/paris.rs`, `stopp/src/paris_vag.rs` |  |
-| 18 | Nallen | smaskar (`tuggar`), sträcker på sig (`stracker`), gungar (`gungar`), tittar upp och dunsar ner (`stracker`, `fnissar`) | seriens klipp, inget nytt |  |
+| 18 | Nallen | tittar, ler och vinkar (härmningarna togs bort 26/12) | seriens klipp, inget nytt |  |
 | 19 | Miniatyr | ett djur stort, nallen i bussfönstret | ny, görs när Sanna har sett filmen | ☐ |
 
 Klippningen: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, `python3 intro/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-paris.py` till filmens media.

@@ -2,12 +2,11 @@
 06-en-duva  [happy] En duva!
 07-duvan-nickar  [warm] Duvan nickar när den går.
 08-plockar-smulor  [playful] Den plockar smulor.
-09-nallen-smaskar  [laughs] Nallen smaskar med!
 10-hej-da-duvan  [happy] Hej då, duvan!
 11-vi-aker-vidare  [cheerful] Vi åker vidare!
 12-en-svans-vem-ar-det  [curious] Hm … en svans! Vem är det där?
 13-en-katt  [happy] En katt!
 14-katten-stracker  [warm] Katten sträcker på sig.
-15-nallen-stracker  [laughs] Nallen sträcker också på sig!
+15-katter-sover  [warm] Katter sover nästan hela dagen.
 16-hej-da-katten  [happy] Hej då, katten!
 17-bussen-rullar-igen  [cheerful] Bussen rullar igen!
