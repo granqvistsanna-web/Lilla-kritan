@@ -1,5 +1,5 @@
 {
- "at": 1798274671,
+ "at": 1798274686,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -130,7 +130,8 @@
   {
    "text": "bilder.mjs",
    "vad": "render",
-   "koad": 1798273903
+   "koad": 1798273903,
+   "start": 1798274685
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov",
