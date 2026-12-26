@@ -1,5 +1,5 @@
 {
- "at": 1798310037,
+ "at": 1798310044,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten/kritig",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
    "vad": "render",
-   "koad": 1798310028
+   "koad": 1798310028,
+   "start": 1798310043
   },
   {
    "text": "produktion/da2/stenar-till-frukten --en",
