@@ -1,5 +1,5 @@
 {
- "at": 1798269709,
+ "at": 1798269797,
  "jobb": [
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
@@ -7,14 +7,6 @@
    "koad": 1798269280,
    "start": 1798269281,
    "slut": 1798269350,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798269299,
-   "start": 1798269299,
-   "slut": 1798269319,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798269707,
-   "start": 1798269707
+   "start": 1798269707,
+   "slut": 1798269797,
+   "kod": 0
   }
  ]
 }
