@@ -1,5 +1,5 @@
 {
- "at": 1798261950,
+ "at": 1798261952,
  "jobb": [
   {
    "text": "jamfor.py",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-02-de/boken --de",
    "vad": "kort bit",
-   "koad": 1798261890
+   "koad": 1798261890,
+   "start": 1798261950
   },
   {
    "text": "okänt jobb",
