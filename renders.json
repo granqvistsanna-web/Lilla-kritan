@@ -1,5 +1,5 @@
 {
- "at": 1798262441,
+ "at": 1798262444,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-pl/boken",
@@ -136,6 +136,11 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798262378
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/gor-ny.py",
+   "vad": "render",
+   "koad": 1798262444
   }
  ]
 }
