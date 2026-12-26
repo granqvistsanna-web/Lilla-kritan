@@ -1,5 +1,5 @@
 {
- "at": 1798250983,
+ "at": 1798250984,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/scen/073-pl/boken",
    "vad": "kort bit",
-   "koad": 1798250787
+   "koad": 1798250787,
+   "start": 1798250984
   },
   {
    "text": "okänt jobb",
