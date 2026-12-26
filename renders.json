@@ -1,5 +1,5 @@
 {
- "at": 1798257442,
+ "at": 1798257453,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798255251,
    "start": 1798255251,
    "slut": 1798256249,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798255263,
-   "start": 1798255999,
-   "slut": 1798256012,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798257291,
-   "start": 1798257442
+   "start": 1798257442,
+   "slut": 1798257453,
+   "kod": 0
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
