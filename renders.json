@@ -1,5 +1,5 @@
 {
- "at": 1798252110,
+ "at": 1798252156,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/073-de/boken --de",
@@ -7,14 +7,6 @@
    "koad": 1798249996,
    "start": 1798249996,
    "slut": 1798250709,
-   "kod": 0
-  },
-  {
-   "text": "rendera-mada.sh",
-   "vad": "render",
-   "koad": 1798250128,
-   "start": 1798250128,
-   "slut": 1798250445,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "j.sh",
    "vad": "render",
    "koad": 1798251772,
-   "start": 1798252058
+   "start": 1798252058,
+   "slut": 1798252156,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
