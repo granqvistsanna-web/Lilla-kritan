@@ -1,5 +1,5 @@
 {
- "at": 1798294111,
+ "at": 1798294835,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
@@ -116,7 +116,8 @@
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
-   "koad": 1798292861
+   "koad": 1798292861,
+   "start": 1798294835
   },
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
