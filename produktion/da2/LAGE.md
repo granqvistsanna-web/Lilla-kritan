@@ -74,4 +74,4 @@ Slutfilm i 1920 × 1080: samma kommandon utan `--snabb` och med ett nytt filnamn
 
 - Dinoland 3: öppningens repliker sägs nu i ordningen "Lilla dinon blundar.", "Rosa dinon och lilla dinon leker kurragömma!", "Rosa dinon vill gömma sig. Men var?". Bra så?
 - När får renderingen starta?
-- ~~Dinoland 1 på YouTube med J5?~~ **Bytt 26/12** (*"Replace it"*): https://youtu.be/OVCs3nMFlUQ är schemalagd 8/1 kl. 12:00, den gamla är privat. Den nyare beskrivningen (rosa dinon, lilla dinon) är inlagd.
+- ~~Dinoland 1 på YouTube med J5?~~ **Bytt 26/12** (*"Replace it"*): https://youtu.be/OVCs3nMFlUQ är schemalagd 8/1 kl. 12:00, den gamla är privat. Den nyare beskrivningen (rosa dinon, lilla dinon) är inlagd. **Bytt igen 26/12 kl. 18.50** (*"Ja, byt ut"*): filmen med de nya ansiktsuttrycken, https://youtu.be/2kR4SfnXRjk, är schemalagd samma tid; OVCs3nMFlUQ är privat. De övriga språken och avsnitt 2–6 har inte uttrycken.
