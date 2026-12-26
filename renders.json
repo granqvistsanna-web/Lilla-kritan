@@ -1,5 +1,5 @@
 {
- "at": 1798277386,
+ "at": 1798277391,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
    "vad": "kontroll",
-   "koad": 1798275481
+   "koad": 1798275481,
+   "start": 1798277390
   },
   {
    "text": "okänt jobb",
