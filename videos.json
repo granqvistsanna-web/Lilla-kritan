@@ -24941,5 +24941,13 @@
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/pl/01-asnan-ater-det-gamla-hoet-staende-pl.mp4",
   "status": "pagar",
   "name": "Short 090-1 stående: Osiołek zjada stare sianko! 🐴 (polska)"
+ },
+ "JP-short-026-2-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-2-en-1226-1001.mp4",
+  "duration": 26.7,
+  "rendered": "2026-12-26 10:01 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "produktion/youtube/shorts/zebran/en/zebran-2-tittut-en.mp4",
+  "status": "granska",
+  "name": "Short 026-2 stående: Peekaboo! Where's the zebra? 🦓 (engelska)"
  }
 }
