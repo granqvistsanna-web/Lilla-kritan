@@ -28659,8 +28659,9 @@
   "sec": 282,
   "tags": [],
   "note": "maybe item in sme sticker will be easier to see",
-  "fixed": false,
+  "fixed": true,
   "at": 1798264867700,
-  "render": "2026-12-26 04:20 (Tredje förhandsvisningen, 5:05, rösten som text. Rättat 26/12: den vita linjen i vänsterkanten när kameran stannar på dagens namn. Allt annat är som 25/12 kväll: kortare gång till varje dag, sex föreslagna upptäcktsrepliker (Titta, en ryggsäck! m.fl., inte godkända än), sången på veckoremsan och hej då med hela veckan i bild.)"
+  "render": "2026-12-26 04:20 (Tredje förhandsvisningen, 5:05, rösten som text. Rättat 26/12: den vita linjen i vänsterkanten när kameran stannar på dagens namn. Allt annat är som 25/12 kväll: kortare gång till varje dag, sex föreslagna upptäcktsrepliker (Titta, en ryggsäck! m.fl., inte godkända än), sången på veckoremsan och hej då med hela veckan i bild.)",
+  "fixedAt": 1798267215341
  }
 }
