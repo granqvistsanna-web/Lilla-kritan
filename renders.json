@@ -1,5 +1,5 @@
 {
- "at": 1798255251,
+ "at": 1798255253,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1798255251
+   "koad": 1798255251,
+   "start": 1798255251
   }
  ]
 }
