@@ -7,6 +7,6 @@
 const DAL = !new URLSearchParams(location.search).has('utandal');   // platsen är Klippan, framför grottan (Sanna 2026-12-25: "Vid grottan"), i den långa dalen (../platser/README-dalen.md). &utandal: den gamla platsen
 Promise.all(['../dinon-sitter-fast/bas.html', 'rost-langd.json', 'rorelse.js', 'saker.js', ...(DAL ? ['../platser/dal.js'] : []), 'plats.js', 'film.js'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); }))).then(([html, rost, ...kod]) => {
   if (!html.includes('/*FILM*/')) throw new Error('kroken saknas i bas.html');
-  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod.join('\n')}`)); document.close();
+  document.open(); document.write(html.replace('antialias: true,', 'antialias: true, alpha: true,').replace('if (op > 0.08) {', 'if (op > 0.08 && window.MUN6) window.MUN6(j, op, pxPerM); else if (op > 0.08) {').replace('/*FILM*/', () => `const ROST_L = ${rost};\n${kod.join('\n')}`)); document.close();
 });
 </script>

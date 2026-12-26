@@ -27,28 +27,36 @@
 
   // ---- flygdinon: riggen ur ../dinon-och-flygdinon/flygdino.js med materialen ur dess prov.js. Ett lugnt vingslag på två slag, vingen snabbare ner än upp
   const { skapaFlygdino } = await import('../dinon-och-flygdinon/flygdino.js'), { DecalGeometry } = await import('three/addons/geometries/DecalGeometry.js');
-  const VEMNU = new URLSearchParams(location.search).get('vem'), D7 = VEMNU === 'flyg-g' || VEMNU === 'flyg-i';   // flyg-g (variant G): samma flykt med ansiktet ur Dinoland 7 (Sanna 25/12: "mouth less happy and default and smaller eyes")
+  const VEMNU = new URLSearchParams(location.search).get('vem'), D7 = ['flyg-g', 'flyg-i', 'flyg-5'].includes(VEMNU);   // flyg-g (variant G): samma flykt med ansiktet ur Dinoland 7 (Sanna 25/12: "mouth less happy and default and smaller eyes")
   const F = await skapaFlygdino(THREE, { GLTFLoader, mergeVertices, DecalGeometry, ogonSkala: D7 ? 0.72 : 1, kroppMat: (T, g) => kritKropp({ map: plattTextur(T.image) }, g), konturMat: () => konturMaterial(new THREE.Color('#8c3f24')) });
   const FG = new THREE.Group(); FG.add(F.hel); scen.add(FG); F.kropp.frustumCulled = false; F.kropp.children.forEach(o => { o.frustumCulled = false; });
   const FL = window.FLYGLAGE = { rot: -0.28, bank: -0.15, luta: 0.75, vinge: 0.14, ner: -0.1 };
   // flyg-i (variant I): hon flyger först bort från oss, över dalen, och svänger sedan upp åt höger ovanför titeln
+  // flyg-5 (J5, Sanna 26/12: "add slight head look down on word of flying dino"): hon tittar ner på ordet medan bokstäverna kommer, och upp igen när hon flyger vidare
+  const NED = t => 0.42 * mjukk(Math.min(1, Math.max(0, (t - 3.25) / 0.55))) * (1 - mjukk(Math.min(1, Math.max(0, (t - 4.75) / 0.6))));
   const IU = t => mjukk(Math.min(1, Math.max(0, (t - 1.5) / 1.7))), IROT = t => 0.4 - 0.68 * IU(t);
-  function flyg(t) { const f = 2 * PI * t / (2 * SLAG), s = Math.sin(f + 0.35 * Math.sin(f)); F.flygpose({ luta: FL.luta + 0.03 * Math.cos(f), nick: -0.62 + 0.04 * Math.cos(f - 0.5), vinge: FL.vinge + 0.36 * s, hand: 0.05 + 0.2 * Math.sin(f - 0.8) });
+  function flyg(t) { const f = 2 * PI * t / (2 * SLAG), s = Math.sin(f + 0.35 * Math.sin(f)); F.flygpose({ luta: FL.luta + 0.03 * Math.cos(f), nick: -0.62 + 0.04 * Math.cos(f - 0.5) + (VEMNU === 'flyg-5' ? NED(t) : 0), vinge: FL.vinge + 0.36 * s, hand: 0.05 + 0.2 * Math.sin(f - 0.8) });
     FG.rotation.order = 'YXZ'; FG.rotation.set(0, PI * (VEMNU === 'flyg-i' ? IROT(t) : FL.rot), FL.bank); FG.position.set(0, -0.035 * Math.cos(f - 0.6), 0); F.mun(D7 ? { le: -0.3 + 0.7 * 0.9, fran: 0.25 } : { le: 1, oppen: 0 }); F.ogon(t > 2.6 && t < 2.73 ? 0 : 1, 0); }
 
   // ---- trollsländan (variant G): modulen ur ../trollslanda. Svävar i himlen från första bilden, flyger i en båge över fruktpalmen, svävar vid dammen och drar ut till höger innan titeln kommer.
   // Banan är i bildpunkter på introts 1920 × 1080 (TPX per meter) och skrivs till lager/data.json, så att liv.py lägger bilden på samma ställe
   let TR = null, trFlyg = null; const TPX = 300, TS = (x, y) => new THREE.Vector3(0, -y / TPX, x / TPX);
-  if (VEMNU === 'troll' || VEMNU === 'troll-j') { TR = await skapaTrollslanda(THREE, GLTFLoader, { kritig: true, mergeVertices }); scen.add(TR.grupp); const mot = new THREE.Vector3(-0.75, 0, 1);
+  if (/^troll/.test(VEMNU)) { TR = await skapaTrollslanda(THREE, GLTFLoader, { kritig: true, mergeVertices }); scen.add(TR.grupp); const mot = new THREE.Vector3(-0.75, 0, 1);
     trFlyg = bana([TS(215, 215), TS(260, 200), TS(1440, 500), TS(2120, 210)], [[-1, -0.4], [0.35, 1.65], [2.1, 3.1]], { blick: [mot, mot, mot], via: [null, TS(930, -90)], avfard: { upp: 0.25 } }); }
   // troll-j (variant J, Sanna 26/12: "should not fly up just a bit above water and to the right"): lågt över dammen, rakt åt höger, med en liten gungning. Höjden är mot marken, rikare.py lägger den på dammen
   const trJ = t => { const u = Math.min(1, t / 0.7), s = u < 1 ? 0.7 * (u ** 3 - u ** 4 / 2) : t - 0.35; return { p: TS(330 + 820 * s, 905 + 7 * Math.sin(2 * PI * t / 1.3)), rikt: new THREE.Vector3(0, 0, 1), fart: 0.5 + 1.2 * mjukk(u), lut: 0, nick: 0.08 * mjukk(u), svav: 0 }; };
-  const trL = t => VEMNU === 'troll-j' ? trJ(t) : trFlyg(Math.min(t, 3.099));
+  // troll-5 (J5, Sanna 26/12: "start flying outside frame, so it moves in frame and also fly a bit more natural"): kommer in från vänster utanför bild, bromsar in och svävar en stund över dammen, tittar mot oss och pilar vidare åt höger.
+  // Farten är en kurva (bildpunkter/s vid tiden t), läget är summan av den. Nosen upp när den bromsar, ner när den gasar. Fortfarande lågt över vattnet
+  const FART5 = [[0, 1500], [0.25, 1450], [0.75, 330], [1.05, 60], [1.3, 90], [1.65, 900], [2.0, 1700], [3.2, 1900]], v5 = t => { const i = Math.max(0, FART5.findLastIndex(k => t >= k[0])), a = FART5[i], b = FART5[i + 1] ?? a; return a[1] + (b[1] - a[1]) * mjukk(Math.min(1, (t - a[0]) / Math.max(1e-6, b[0] - a[0]))); };
+  const tr5 = t => { let x = -170; const n = Math.round(t * 240); for (let i = 0; i < n; i++) x += v5((i + 0.5) / 240) / 240; const svav = 1 - mjukk(Math.min(1, v5(t) / 700)), acc = (v5(t + 0.04) - v5(Math.max(0, t - 0.04))) / 0.08;
+    const y = 880 + 34 * mjukk(Math.min(1, t / 0.8)) + 7 * Math.sin(2 * PI * 0.8 * t) + 4 * Math.sin(2 * PI * 1.9 * t + 1) - 16 * mjukk(Math.min(1, Math.max(0, (t - 1.35) / 0.6)));
+    return { p: TS(x, y), rikt: new THREE.Vector3(-0.55 * svav, 0, 1), fart: Math.min(1.7, v5(t) / 1000), lut: 0.1 * svav * Math.sin(2 * PI * 0.8 * t), nick: Math.max(-0.2, Math.min(0.2, acc / 16000)), svav }; };
+  const trL = t => VEMNU === 'troll-5' ? tr5(t) : VEMNU === 'troll-j' ? trJ(t) : trFlyg(Math.min(t, 3.099));
 
   // ---- kameran: långt bort med liten vinkel (nästan utan perspektiv), snett uppifrån som dalen
   const VEM = { rosa: { grupp: hel, stall: rosa, mitt: t => [0, 0.78, zf(t)], hojd: 2.3, ner: 0.1, ank: t => [0, 0, zf(t)] }, flyg: { grupp: FG, stall: flyg, mitt: () => [0, 0, 0], hojd: 2.3, get ner() { return FL.ner; }, ank: () => [0, 0, 0] },
     troll: { get grupp() { return TR.grupp; }, stall: t => { TR.stall(t, { ...trL(t), blink: [0.25, 1.85] }); TR.grupp.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -0.45);   /* nosen lite mot oss och kameran uppifrån, annars syns vingarna bara från kanten */ const p = TR.grupp.position; window.VAG = [p.z * TPX, -p.y * TPX]; }, mitt: t => { const p = trL(t).p; return [0, p.y, p.z]; }, hojd: 1.4, ner: 0.5, ank: t => { const p = trL(t).p; return [0, p.y, p.z]; } } };
-  VEM['troll-j'] = VEM.troll; VEM['flyg-g'] = VEM.flyg; VEM['flyg-i'] = { grupp: FG, stall: flyg, mitt: () => [0, 0, 0], hojd: 2.3, nert: t => 0.42 - 0.52 * IU(t), ank: () => [0, 0, 0] }; VEM.lilla = { grupp: LILLA.grp, stall: lilla, mitt: t => [0, 0.66, zl(t)], hojd: 2.0, ner: 0.1, ank: t => [0, 0, zl(t)] };
+  VEM['troll-j'] = VEM['troll-5'] = VEM.troll; VEM['flyg-g'] = VEM['flyg-5'] = VEM.flyg; VEM['flyg-i'] = { grupp: FG, stall: flyg, mitt: () => [0, 0, 0], hojd: 2.3, nert: t => 0.42 - 0.52 * IU(t), ank: () => [0, 0, 0] }; VEM.lilla = { grupp: LILLA.grp, stall: lilla, mitt: t => [0, 0.66, zl(t)], hojd: 2.0, ner: 0.1, ank: t => [0, 0, zl(t)] };
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g2 = c.getContext('2d'); g2.filter = r.domElement.style.filter;   // samma färgfilter som filmen (&ljus)
   scen.background = null; scen.fog = null; r.setClearColor(0x000000, 0); scen.onBeforeRender = () => {}; r.shadowMap.enabled = false;
   window.LAGER_BILD = (vem, t) => { const V = VEM[vem], m = new THREE.Vector3(...V.mitt(t)), AV = 14; V.stall(t); kam.clearViewOffset(); kam.zoom = 1; kam.near = 1; kam.far = 40; kam.fov = 2 * Math.atan(V.hojd / 2 / AV) / RG; kam.updateProjectionMatrix();

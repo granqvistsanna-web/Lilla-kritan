@@ -11,7 +11,7 @@ HAR = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]
 def flagga(n):
     if n not in A: return None
     i = A.index(n); v = A[i + 1]; del A[i:i + 2]; return v
-UT, RUTOR = flagga('-o'), flagga('--rutor'); V, PUTS = A[0][:1], A[0][1:]; P4 = PUTS == '4'; P3 = PUTS == '3' or P4   # j2, j3, j4: J med finputsen i puts.py (2 = ljus och kontrast, 3 = dalbilden omljussatt i Flow och kritmoln, 4 = j3 putsad en gång till)
+UT, RUTOR = flagga('-o'), flagga('--rutor'); V, PUTS = A[0][:1], A[0][1:]; P5 = PUTS == '5'; P4 = PUTS == '4' or P5; P3 = PUTS == '3' or P4   # j2, j3, j4: J med finputsen i puts.py (2 = ljus och kontrast, 3 = dalbilden omljussatt i Flow och kritmoln, 4 = j3 putsad en gång till)
 W, H, FPS, N = 1920, 1080, 30, 192
 kl = lambda x: min(1., max(0., x)); mjukk = lambda x: kl(x) ** 2 * (3 - 2 * kl(x))
 D = json.load(open(f'{HAR}/lager/data.json'))
@@ -23,6 +23,8 @@ VAR = {
               bana=[[0, 1680, 1230, 460], [.6, 1590, 860, 380], [1.2, 1420, 560, 305], [1.8, 1240, 360, 255], [2.4, 1150, 250, 235], [3.2, 1190, 195, 240], [4.2, 1340, 172, 250], [5.2, 1530, 172, 250], [6.4, 1790, 150, 250]]),
     'j': dict(klipp='veo-j.mp4', fran=40, till=103, flyg='flyg-g', bana=F_FLYG, troll=False, lyft=(1.25, 2.65)),   # bara himlen ur klippet. Dalen är stillbilden dal-j.jpeg och dinorna går i sina egna lager, så att vassen står still (Sanna 26/12)
 }[V]
+if P5: VAR['flyg'] = 'flyg-5'   # J5 (Sanna 26/12): J4 med en trollslända som kommer in utifrån (troll-5) och en flygödla som tittar ner på ordet (flyg-5)
+TROLLN = 'troll-5' if P5 else 'troll-j'
 FRAN, TILL, LYFT = VAR['fran'], VAR['till'], VAR.get('lyft')
 rå = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'{HAR}/flyg/rikare/{VAR["klipp"]}', '-vf', f'scale={W}:{H}:flags=lanczos,format=bgr24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, check=True).stdout
 K = np.frombuffer(rå, np.uint8).reshape(-1, H, W, 3)
@@ -52,7 +54,7 @@ def kurva(P):   # mjuka kurvor genom punkterna: x, y och storlek per bild
 FLYG = kurva(VAR['bana'])
 TROLL = np.array(D['troll']['vag'], float)   # trollsländans bana: som i G
 if V == 'j':
-    DAL = cv2.resize(cv2.imread(f'{HAR}/flyg/rikare/dal-j{"3" if P3 else ""}.jpeg'), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); TROLLJ = np.array(D['troll-j']['vag'], float)
+    DAL = cv2.resize(cv2.imread(f'{HAR}/flyg/rikare/dal-j{"3" if P3 else ""}.jpeg'), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); TROLLJ = np.array(D[TROLLN]['vag'], float)
     # vulkanens rökmoln är nästan himmelsfärgat och måste följa med marken när kameran lyfts
     ROK = np.zeros((H, W), np.uint8); q = DAL[385:480, 1310:1440]; e = cv2.GaussianBlur(np.abs(q - np.median(DAL[385:480, 1180:1300], axis=1, keepdims=True)).max(2), (0, 0), 1.5) > 9
     e = cv2.morphologyEx(e.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); c, _ = cv2.findContours(e, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); cv2.drawContours(e, [k for k in c if cv2.contourArea(k) > 60], -1, 1, -1); ROK[385:480, 1310:1440] = e
@@ -86,7 +88,7 @@ def strand2(k):   # som strand, med ett ljus: skuggorna först, sedan dinorna, s
     b = puts.spegla(b, SPEGEL, SPEGELSTYRKA)
     if P4: b = puts.spegla_figurer(b, F, SPEGEL)
     b = glitter(b, t); k = min(k, len(TROLLJ) - 1); x, y = TROLLJ[k]
-    return pa(skugga(b, x - 25, 985, 62, 8, .42, (.62, .60, .55)), figur('troll-j', k, x, y, D['troll-j']['banpxm']))
+    return pa(skugga(b, x - 25, 985, 62, 8, .42, (.62, .60, .55)), figur(TROLLN, k, x, y, D[TROLLN]['banpxm']))
 def strand(k):   # dalen med dinorna som går och trollsländan lågt över vattnet, allt fast i marken
     if PUTS: return strand2(k)
     t = k / FPS; b = DAL.copy()

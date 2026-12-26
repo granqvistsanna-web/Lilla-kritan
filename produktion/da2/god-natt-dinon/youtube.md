@@ -2,7 +2,7 @@
 
 **UTKAST, inte sett av Sanna än. Inget är uppladdat.**
 
-**Film:** `god-natt-dinon-dalen.mp4` (förhandsvisning i 960 × 540, 3:23 med prenumerera-kortet, omklippt 25/12 efter Sannas granskning). Slutfilmen i 1920 × 1080 är inte renderad än.
+**Film:** `god-natt-dinon-dalen.mp4` (förhandsvisning i 960 × 540, 3:28 med prenumerera-kortet, omklippt 26/12 efter Sannas granskning). Slutfilmen i 1920 × 1080 är inte renderad än.
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
@@ -24,15 +24,15 @@ Räkna bladen tillsammans, ett, två, tre! En liten godnattsaga för små barn o
 0:00 Kväll i Dinoland
 0:17 Marken är för hård
 0:29 En säng av gräs
-0:47 Solen går ner
-0:57 Där kommer kritan!
-1:19 Två blad blir en kudde
-1:36 Tre blad!
-1:54 Tack, kritan!
-2:05 Nu är rosa dinon trött
-2:24 Får rosa dinon plats?
-2:40 Trollsländan vill också sova
-2:56 God natt
+0:51 Solen går ner
+1:01 Där kommer kritan!
+1:23 Två blad blir en kudde
+1:40 Tre blad!
+1:58 Tack, kritan!
+2:10 Nu är rosa dinon trött
+2:28 Får rosa dinon plats?
+2:45 Trollsländan vill också sova
+3:00 God natt
 
 Dinoland är en serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 

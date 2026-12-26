@@ -412,3 +412,17 @@ Sanna svarade "Ja, båda" på frågan om de två hoppen som var kvar. Repliker, 
 - **Blicken:** lilla dinon släpper bladet med blicken före andra skuttet. Hon hoppar över punkten hon tittade på, och då slog huvudet runt 66° på en bildruta (`huvudkoll.py` hittade det).
 - **Ljud:** `hopp-mjuk-1/2` vid avstampen, `puff-2` när lilla dinon landar, `landa-mjuk-2` och `puff-1` när rosa dinon landar. `lagga-sig-1` är flyttat från klippet till landningen (2:36,3).
 - **Kontroll:** 1:02–1:08 och 2:32–2:38 är omrenderade (960 × 540), längd 203,6 s som förut. Hoppen i klippen: lilla dinon 7 cm och 3° vid 1:05,2, rosa dinon 18 cm och 7° vid 2:36,1 (hon är i luften, det är rörelsen). Rosa dinon går aldrig djupare i kudden eller närmare lilla dinon än i den godkända sovposen. `qa-film.sh` tom utom svart vid kortet, −16,2 LUFS, topp −1,6 dBFS. `ljudkoll.mjs`: samma två överlapp (c01, c09). `huvudkoll.py`: högst 8,7° per bildruta vid avstamp och landning. Sett i filmen i 6 bilder/s: `st/kliver-upp-film.jpg` och `st/hoppar-i-sang-film.jpg`. Ingen har lyssnat på filmen, och den är inte renderad i 1920 × 1080. Förra filmen: `god-natt-dinon-dalen-fore-kliver-upp.mp4`; `-fore-lagger-sig.mp4` och `-j4.mp4` är äldre och kan tas bort.
+
+## 26/12: gräset, ansiktet, tänderna och kvällsklippet (Sannas sju punkter)
+
+Filmen är 4,35 s längre (gräset). Alla tider från 0:29 är flyttade, kapitlen i `youtube.md` är uppdaterade. Nya tider i tabellen.
+
+| Sanna | Nu |
+|---|---|
+| intro: *"i dont like the plopp sounds"* | `pop-1`/`pop-4` borta. De hörde till det gamla introts bokstäver. Flygklippet är **J5** (se `../intro/README.md`) |
+| 0:28 *"add more moving around to collect grass"* | ny bild 0:29–0:32: rosa dinon går längre bort och knuffar ihop tuss efter tuss (`knuff`, `gaR` med `rot` PI). Hon kommer in i helbilden med gräset framför sig och högen växer (`hog` är nu en storlek 0–1) |
+| 0:37 *"move face to camera"* | 0:38: hon vänder ansiktet mot oss när gräset kittlar (`MOTK`, `vand` −78) och tillbaka i nysningen. Tussen viks ner så att ögat syns (`motOss`) och sitter kvar tills hon nyser |
+| 0:56 *"more seamless transition between scenes and positions"* | 0:54–1:01: gräset tonar bort, dinorna skuttar isär och ger kritan plats, och klippet 1:00,8 ligger mitt i skuttet. `PLR`/`PLL` är skutten sedda från sidan, `framRikt` samma skutt i nästa bilds riktningar. Kameran har samma höjd på båda sidor. Kroppen vrids ca 1° i klippet |
+| 2:08, 2:49 tänderna | 2:12 och 2:54: egen mun, `MUN6` i `saker.js` (ersätter munnen i `bas.html` från `index.html`): vrids med huvudet, tänderna följer läppens båge. Det bortre slutna ögat ritas inte när det vetter bort (var en fläck vid nosen) |
+
+Görs om: `python3 ../hel.py god-natt-dinon --ut ny.mp4 --snabb --intro`
