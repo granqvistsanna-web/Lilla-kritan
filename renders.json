@@ -1,5 +1,5 @@
 {
- "at": 1798267512,
+ "at": 1798267518,
  "jobb": [
   {
    "text": "still.sh",
@@ -130,7 +130,8 @@
   {
    "text": "rendera-hagen.sh",
    "vad": "render",
-   "koad": 1798267412
+   "koad": 1798267412,
+   "start": 1798267518
   },
   {
    "text": "okänt jobb",
