@@ -1,5 +1,5 @@
 {
- "at": 1798257608,
+ "at": 1798257610,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
@@ -130,7 +130,8 @@
   {
    "text": "jamfor.py",
    "vad": "render",
-   "koad": 1798257459
+   "koad": 1798257459,
+   "start": 1798257609
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
