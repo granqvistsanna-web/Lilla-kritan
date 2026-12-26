@@ -1,14 +1,6 @@
 {
- "at": 1798292126,
+ "at": 1798292153,
  "jobb": [
-  {
-   "text": "produktion/da2/intro/alla-intron.sh",
-   "vad": "render",
-   "koad": 1798286047,
-   "start": 1798286047,
-   "slut": 1798286727,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
@@ -125,7 +117,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/bit.sh",
    "vad": "render",
    "koad": 1798291509,
-   "start": 1798291855
+   "start": 1798291855,
+   "slut": 1798292152,
+   "kod": 0
   }
  ]
 }
