@@ -24795,16 +24795,18 @@
   "duration": 23.5,
   "rendered": "2026-12-26 07:29 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/de/02-vem-sager-mu-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 075-2 stående: Wer macht denn da muh? 🐄 (tyska)"
+  "status": "klar",
+  "name": "Short 075-2 stående: Wer macht denn da muh? 🐄 (tyska)",
+  "approved": 1798267533092
  },
  "JP-short-075-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-2-pl-1226-0745.mp4",
   "duration": 23.4,
   "rendered": "2026-12-26 07:45 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/pl/02-vem-sager-mu-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 075-2 stående: Kto robi muu? 🐄 (polska)"
+  "status": "klar",
+  "name": "Short 075-2 stående: Kto robi muu? 🐄 (polska)",
+  "approved": 1798267533092
  },
  "JP-short-075-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-en-1226-0729.mp4",
@@ -24827,40 +24829,45 @@
   "duration": 33.4,
   "rendered": "2026-12-26 07:30 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/de/02-vad-ska-hunden-leka-med-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 076-2 stående: Womit spielt der Hund? 🐶 (tyska)"
+  "status": "klar",
+  "name": "Short 076-2 stående: Womit spielt der Hund? 🐶 (tyska)",
+  "approved": 1798267533092
  },
  "JP-short-076-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-2-pl-1226-0730.mp4",
   "duration": 30.5,
   "rendered": "2026-12-26 07:30 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/pl/02-vad-ska-hunden-leka-med-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 076-2 stående: Czym pobawi się piesek? 🐶 (polska)"
+  "status": "klar",
+  "name": "Short 076-2 stående: Czym pobawi się piesek? 🐶 (polska)",
+  "approved": 1798267533092
  },
  "JP-short-077-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-1-de-1226-0730.mp4",
   "duration": 41.7,
   "rendered": "2026-12-26 07:30 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/01-skalen-ar-tom-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 077-1 stående: Oh! Der Napf ist leer 🥛 (tyska)"
+  "status": "klar",
+  "name": "Short 077-1 stående: Oh! Der Napf ist leer 🥛 (tyska)",
+  "approved": 1798267533092
  },
  "JP-short-077-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-de-1226-0730.mp4",
   "duration": 38.9,
   "rendered": "2026-12-26 07:30 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/02-kon-vill-ata-forst-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 077-2 stående: Die Kuh will erst mal fressen! 🐄 (tyska)"
+  "status": "klar",
+  "name": "Short 077-2 stående: Die Kuh will erst mal fressen! 🐄 (tyska)",
+  "approved": 1798267533092
  },
  "JP-short-077-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-pl-1226-0730.mp4",
   "duration": 39.6,
   "rendered": "2026-12-26 07:31 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/pl/02-kon-vill-ata-forst-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 077-2 stående: Krówka chce najpierw coś zjeść! 🐄 (polska)"
+  "status": "klar",
+  "name": "Short 077-2 stående: Krówka chce najpierw coś zjeść! 🐄 (polska)",
+  "approved": 1798267533092
  },
  "JP-short-078-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-078-1-en-1226-0731.mp4",
