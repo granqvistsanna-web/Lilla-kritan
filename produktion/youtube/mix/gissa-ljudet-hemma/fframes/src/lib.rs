@@ -33,6 +33,23 @@ const UT: (f32, f32) = (1760., -40.); // strax utanför bild uppe till höger: h
 const KRITA: &str = "#3B3431"; // reserv: siluetten och kritan för en sak som ännu saknar färdig kritsiluett
 const PAPPER: &str = "#FBF7EE";
 
+// ---------- Gissa ljudet: bokstäver (format/gissa-ljudet-bokstaver.md), BOKSTAVER=1 ----------
+/// mappen med bokstaver.json (per sak: bokstavens drag, tonen, Malins rad) och rost/<sak>-rad.m4a (svar och saga är alltid hemmas egna)
+const BOK: &str = "produktion/youtube/mix/gissa-ljudet-bokstaver";
+/// märket: mitt x, y och diameter i px, lutning i grader. Uppe till vänster: sakerna lämnar bilden åt höger och får inte gå genom det.
+/// Storleken som Gissa teckningens bokstavsmärke i liggande (gissa.js), utseendet ur verktyg/klistermarke.js
+const MARKE: (f32, f32, f32, f32) = (210., 210., 230., -5.);
+const TILL: f32 = 0.9; // kritan flyger från sin väntplats till märket, i en hög båge över saken
+const MARKE_K: f32 = 160. * 0.64 / 140.; // bokstavens ruta (100 × 140) → märkets enheter (diameter 160)
+const LINJE: &str = "#6B3F1D"; // bokstavens kritlinje, och kritan medan den ritar den
+const RITB: f32 = 1.2; // kritan ritar bokstaven
+const FONT: &str = "avsnitt/109-vad-gor-algen/fframes/media/fredoka-600.ttf"; // textremsan, tills rösten är inspelad
+
+#[derive(Deserialize)]
+struct BokData { drag: Vec<String>, mitt: f32, ton: String, rad: String }
+/// t0: märket landar, rit: kritan ritar bokstaven, hopp: märket hoppar på Malins sista ord, ut: borta med saken
+struct Bok { linje: Linje, mitt: f32, t0: f32, rit: (f32, f32), hopp: f32, ut: f32, rad: String }
+
 fn clamp(x: f32) -> f32 { x.clamp(0., 1.) }
 fn lerp(a: f32, b: f32, k: f32) -> f32 { a + (b - a) * k }
 fn del((a, b): (f32, f32), t: f32) -> f32 { if b <= a { if t >= a { 1. } else { 0. } } else { clamp((t - a) / (b - a)) } }
@@ -167,6 +184,9 @@ pub struct GissaLjud {
     tyst: Vec<(f32, f32)>,
     /// när lätet hörs medan saken syns: dit hör rörelserna
     slag: Vec<f32>,
+    bok: Option<Bok>,
+    /// textremsan för en rad som inte är inspelad än: (start, längd, text)
+    remsa: Option<(f32, f32, String)>,
 }
 
 impl std::fmt::Debug for GissaLjud {
@@ -229,6 +249,12 @@ impl GissaLjud {
         let (hmm, hejda, hor, vem) = (format!("{r}/{hmm}.m4a"), format!("{r}/{hejda}.m4a"), format!("{r}/hor-du-{v}.m4a"), format!("{r}/vad-later-sa-1.m4a"));
         let egen = format!("assets/ljud/roster/gissa-ljudet-hemma{}/{sak_namn}", if en { "-en" } else { "" });
         let (svar, saga) = (format!("{egen}-svar.m4a"), format!("{egen}-saga.m4a"));
+        // bokstäverna: bara på svenska. En rad som inte är inspelad än får en textremsa och en uppskattad längd
+        let bokdata: Option<BokData> = std::env::var("BOKSTAVER").ok().filter(|v| !en && !v.is_empty() && v != "0").map(|_| {
+            let alla: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{ROT}/{BOK}/bokstaver.json")).expect("bokstaver.json")).expect("bokstaver.json");
+            serde_json::from_value(alla[sak_namn].clone()).unwrap_or_else(|e| panic!("{sak_namn} i bokstaver.json: {e}"))
+        });
+        let rad = format!("{BOK}/rost/{sak_namn}-rad.m4a");
         let nv = &niva[&latfil];
         let latfil_spelas = nv["fil"].as_str().map(String::from).unwrap_or(latfil.clone());
         let d = |f: &str| probe(&format!("{ROT}/{f}"));
@@ -248,7 +274,15 @@ impl GissaLjud {
         let liv_sek = match &liv { Liv::Ga { sek, .. } => *sek, Liv::Vag { steg, .. } => steg.iter().map(|s| s.0).sum() };
         // saken får låta klart (och röra sig) innan den ger sig av; tvättmaskinen snurrar redan sedan Malins replik
         let latet = match sak_namn { "tvattmaskin" => 0.5, "dorr" => d_lat + 1.35, "klocka" => 2. * d_lat + 0.1, "kran" => d_lat + 0.35, "sang" => d_lat + 0.4, "telefon" => d_lat - 0.1, _ => d_lat + 0.15 };
-        let liv_t = (lat_t + latet, lat_t + latet + liv_sek);
+        // bokstaven efter lätet: märket landar, kritan ritar bokstaven, den säger sin bokstav, 0,6 s, Malins rad, och sedan livet
+        let bd = bokdata.as_ref();
+        let bok_t = lat_t + d_lat + 0.4;
+        let bok_rit = (bok_t + TILL, bok_t + TILL + RITB);
+        let ton_t = bok_rit.1 + 0.15;
+        let rad_t = ton_t + bd.map_or(0., |b| d(&b.ton)) + 0.6;
+        let d_rad = if finns(&rad) { d(&rad) } else { bd.map_or(0., |b| 0.5 + 0.065 * b.rad.chars().count() as f32) };
+        let liv_t = if bd.is_some() { (rad_t + d_rad + 0.5, rad_t + d_rad + 0.5 + liv_sek) } else { (lat_t + latet, lat_t + latet + liv_sek) };
+        let remsa = bd.filter(|_| !finns(&rad)).map(|b| (rad_t, d_rad, b.rad.clone()));
         let mut slag = vec![lat_t];
         if sak_namn == "klocka" { slag.push(lat_t + d_lat); }   // tick tack tick tack
         if matches!(&liv, Liv::Vag { ljud: Some((l, false)), .. } if *l == EGET) { slag.push(liv_t.0); }
@@ -287,16 +321,23 @@ impl GissaLjud {
         lagg(&saga, saga_t, 2.5, None, false);
         lagg(&latfil, lat_t, 1.5, None, false);
         if sak_namn == "klocka" { lagg(&latfil, lat_t + d_lat, 1.5, None, false); }
+        if let Some(b) = bd {
+            lagg(&effekt("pop"), bok_t, 0.6, None, false);
+            lagg(&effekt("skrrrrt-lang"), bok_rit.0, 3., Some(RITB), true);
+            lagg(&b.ton, ton_t, 2.5, None, false);
+            if finns(&rad) { lagg(&rad, rad_t, 2.5, None, false); }
+        }
         if sist { lagg(&hejda, hejda_t, 2.5, None, false); }
         match &liv {
             Liv::Ga { ljud: l, .. } => lagg(&effekt(l), liv_t.0, 1.5, Some(liv_sek), true),
             Liv::Vag { ljud: Some((l, hela)), .. } => lagg(&if *l == EGET { latfil.clone() } else { effekt(l) }, liv_t.0, if *l == EGET { 1.2 } else { 0.7 }, hela.then_some(liv_sek), *hela),
             Liv::Vag { .. } => {}
         }
-        let mut roster: Vec<(f32, f32)> = ljud.iter().filter(|l| l.fil.contains("/roster/") || l.fil.ends_with("/svar.m4a") || l.fil.ends_with("/saga.m4a"))
+        let mut roster: Vec<(f32, f32)> = ljud.iter().filter(|l| l.fil.contains("/roster/") || l.fil.ends_with("/svar.m4a") || l.fil.ends_with("/saga.m4a") || l.fil.starts_with(&format!("{BOK}/rost/")))
+            .filter(|l| !bd.is_some_and(|b| l.fil == b.ton))   // bokstavens ton är ingen replik
             .map(|l| (l.t0, l.t0 + probe(&format!("{ROT}/{}", l.fil)))).collect();
         roster.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let tyst = [LAT1, lat2, lat_t].iter().map(|&a| (a, a + d_lat)).chain(roster.iter().copied()).collect();
+        let tyst = [LAT1, lat2, lat_t].iter().map(|&a| (a, a + d_lat)).chain(roster.iter().copied()).chain(bd.map(|b| (ton_t, ton_t + d(&b.ton)))).collect();
         let srt = format!("{ROT}/{HEMMA}/rost{}.txt", if en { "-en" } else { "" });
         let mut filer: Vec<(String, String)> = ljud.iter().map(|l| (lank(&l.fil), l.fil.clone())).collect();
         for l in &mut ljud { l.fil = lank(&l.fil); }
@@ -306,12 +347,18 @@ impl GissaLjud {
         if let Ok(m) = std::fs::read_dir(format!("{ROT}/{HEMMA}/delar/{sak_namn}")) {
             for f in m.flatten() { let n = f.file_name().to_string_lossy().to_string(); if n.ends_with(".png") { filer.push((format!("del_{n}"), format!("{HEMMA}/delar/{sak_namn}/{n}"))); } }
         } else if sak_namn != "tvattmaskin" { panic!("kör python3 ../delar/bygg.py {sak_namn}"); }
+        if remsa.is_some() { filer.push(("fredoka-600.ttf".into(), FONT.into())); }
         filer.sort(); filer.dedup();
+        let bok = bokdata.map(|b| Bok { linje: Linje::las(&b.drag.join(" ")), mitt: b.mitt, t0: bok_t, rit: bok_rit, hopp: rad_t + d_rad - 0.45, ut: f32::MAX, rad: b.rad });
 
         let mut v = Self { kontur: Linje::las(&sak.kontur), fyll: Linje::las(&sak.fyll), s, ox, oy, fot, liv, ljud, filer, roster, srt, tyst, slag, namn: format!("gissaljud-hemma-{sak_namn}{}", if en { "-en" } else { "" }),
-            t: Tider { rit, fyll, svar: svar_t, saga: saga_t, lat: lat_t, liv: liv_t, slut: 0. }, sak };
+            t: Tider { rit, fyll, svar: svar_t, saga: saga_t, lat: lat_t, liv: liv_t, slut: 0. }, sak, bok, remsa };
         // klippet slutar TOMT efter att saken har lämnat bilden; livets ljud tonas ut med den
         let borta = v.borta();
+        // märket tonar bort första gången saken är ute: bilen kommer tillbaka från vänster, under märkets plats
+        let (a, n) = (liv_t.0, ((borta - liv_t.0) * 30.) as i32);
+        let ute = (0..=n).map(|i| a + i as f32 / 30.).find(|&t| !v.syns(t)).unwrap_or(borta);
+        if let Some(b) = &mut v.bok { b.ut = ute; }
         v.t.slut = (borta + TOMT).max(if sist { hejda_t + d_hejda + 0.4 } else { 0. });
         v.ljud.retain(|l| l.t0 < borta || l.t0 < hejda_t + 0.01);
         for l in &mut v.ljud { if l.t0 >= liv_t.0 && l.t1.is_some_and(|b| b > borta + 0.2) { l.t1 = Some(borta + 0.2); l.fut = 0.6; } }
@@ -320,14 +367,16 @@ impl GissaLjud {
 
     /// när saken senast syns i bild (bilen kommer tillbaka en gång)
     fn borta(&self) -> f32 {
-        let [x0, y0, x1, y1] = self.sak.bbox;
         let (a, b) = self.t.liv;
-        let (vx, hx, uy, ny) = (self.ox + self.s * x0, self.ox + self.s * x1, self.oy + self.s * y0, self.oy + self.s * y1);
         let n = ((b - a) * 30.) as i32;
-        (0..=n).rev().map(|i| a + i as f32 / 30.).find(|&t| {
-            let (dx, dy, ..) = self.levande(t);
-            vx + dx < 1930. && hx + dx > -10. && ny + dy > -10. && uy + dy < 1090.
-        }).map_or(b, |t| (t + 1. / 30.).min(b))
+        (0..=n).rev().map(|i| a + i as f32 / 30.).find(|&t| self.syns(t)).map_or(b, |t| (t + 1. / 30.).min(b))
+    }
+    /// syns något av saken i bild vid t
+    fn syns(&self, t: f32) -> bool {
+        let [x0, y0, x1, y1] = self.sak.bbox;
+        let (vx, hx, uy, ny) = (self.ox + self.s * x0, self.ox + self.s * x1, self.oy + self.s * y0, self.oy + self.s * y1);
+        let (dx, dy, ..) = self.levande(t);
+        vx + dx < 1930. && hx + dx > -10. && ny + dy > -10. && uy + dy < 1090.
     }
 
     /// undertexterna (<ut>.srt: raderna ur den gamla filmens srt, i tidsordning, med de här tiderna) och
@@ -341,7 +390,8 @@ impl GissaLjud {
         let (hor, hmm) = if en { [("Do you hear that?", "Ooh! Look!"), ("Do you hear that?", "Mmm. I wonder."), ("Do you hear that?", "Hmm."), ("Do you hear that?", "Mmm. I wonder."), ("Do you hear that?", "Hmm. Drawing, drawing.")] } else { [("Hör du?", "Oj! Titta…"), ("Hör du?", "Mmm… jag undrar…"), ("Hör du?", "Hmm…"), ("Hör du?", "Mmm… jag undrar…"), ("Hör du?", "Oj! Titta…")] }[sak_info(sak).0 as usize - 1];
         let hmm = if en { undrar(sak).map(|n| UNDRAR[n - 1]) } else { None }.unwrap_or(hmm);
         // i tidsordning: hör du, frågan, hmm, svaret, sagan
-        let texter = [hor.to_string(), rad("vad-later-sa-1".into()), hmm.to_string(), rad(format!("{sak}-svar")), rad(format!("{sak}-saga"))];
+        let mut texter = vec![hor.to_string(), rad("vad-later-sa-1".into()), hmm.to_string(), rad(format!("{sak}-svar")), rad(format!("{sak}-saga"))];
+        if let Some(b) = &self.bok { if texter.len() < self.roster.len() { texter.push(b.rad.clone()); } }   // bokstavsfilmen: "Ko börjar på K!" sist när den är inspelad
         assert_eq!(texter.len(), self.roster.len(), "{sak}: röster");
         let tid = |s: f32| { let ms = (s * 1000.).round() as u64; format!("{:02}:{:02}:{:02},{:03}", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000) };
         let rader: Vec<String> = self.roster.iter().zip(&texter).enumerate().map(|(i, ((a, e), t))| format!("{}\n{} --> {}\n{t}\n", i + 1, tid(*a), tid(*e))).collect();
@@ -385,6 +435,52 @@ impl GissaLjud {
         }
     }
 
+    /// märkets rörelse (klistermarke.js markeSlag och gung): (dy, vrid, sx, sy); och ett litet hopp på Malins sista ord
+    fn marke_lage(&self, b: &Bok, t: f32) -> (f32, f32, f32, f32) {
+        let q = t - b.t0;
+        if q < 0. { let k = clamp(1. + q / 0.18); return (-46. * (1. - k * k), 10. * (1. - k), 1.15 - 0.15 * k, 1.15 - 0.15 * k); }
+        let (s, g) = ((-q * 9.).exp() * (q * 28.).cos(), (1.9 * t + MARKE.0 * 0.01).sin());
+        (3. * g - 14. * (PI * del((b.hopp, b.hopp + 0.4), t)).sin(), 5. * (-q * 6.).exp() * (q * 26.).sin() + 1.2 * g, 1. + 0.12 * s, 1. - 0.14 * s)
+    }
+    /// bokstavslinjens ände i bildens px när andelen k är ritad (hoptryckningen när märket landar är över då)
+    fn marke_spets(&self, b: &Bok, k: f32, t: f32) -> (f32, f32) {
+        let (dy, rot, ..) = self.marke_lage(b, t);
+        let (p, s, v) = (b.linje.punkt(k), MARKE.2 / 160., (MARKE.3 + rot).to_radians());
+        let (x, y) = (s * MARKE_K * (p.0 - b.mitt), s * MARKE_K * (p.1 - 70.));
+        (MARKE.0 + x * v.cos() - y * v.sin(), MARKE.1 + dy * s + x * v.sin() + y * v.cos())
+    }
+    /// bokstavsmärket: vit kant, ljust gyllene platta, mjuk skugga, bokstaven i krita och tre gnistor när det landar (klistermarke.js)
+    fn marke<'a>(&self, b: &Bok, t: f32) -> Svgr<'a> {
+        let q = t - b.t0;
+        if q < -0.18 || t > b.ut { return Svgr::empty(); }
+        let (dy, rot, sx, sy) = self.marke_lage(b, t);
+        let (x, y, d, tilt) = MARKE;
+        let (s, op) = (d / 160., clamp((b.ut - t) / 0.3));
+        let kant = (3. + 0.01 * d) / s;
+        let ritat = in_ut(del(b.rit, t));
+        let bokstav = if ritat > 0. { fframes::svgr!(<g transform={format!("scale({MARKE_K:.4}) translate({} -70)", -b.mitt)}>
+            <path d={b.linje.fram_till(ritat)} fill="none" stroke={LINJE} stroke-width={10. / MARKE_K} stroke-linecap="round" stroke-linejoin="round" /></g>) } else { Svgr::empty() };
+        let stj = |x: f32, y: f32, r: f32| { let c = r * 0.16; format!("M{x} {}Q{} {} {} {y}Q{} {} {x} {}Q{} {} {} {y}Q{} {} {x} {}Z", y - r, x + c, y - c, x + r, x + c, y + c, y + r, x - c, y + c, x - r, x - c, y - c, y - r) };
+        let p = if q < 0. || q > 0.5 { 0. } else if q < 0.08 { 1.15 * q / 0.08 } else if q < 0.16 { 1.15 - 0.15 * (q - 0.08) / 0.08 } else { let k = clamp((q - 0.38) / 0.12); 1. - k * k * (3. - 2. * k) };
+        let gnistor: Vec<Svgr<'a>> = [(-1., -1.), (1., -0.6), (0.8, 1.)].iter().enumerate().filter(|_| 16. * s * p > 0.5).map(|(j, &(a, c))| {
+            let (gx, gy, r) = (x + a * (d / 2. + 22. * s), y + c * (d / 2. + 10. * s), 16. * s * p);
+            fframes::svgr!(<g transform={format!("rotate({} {gx:.1} {gy:.1})", j * 20)}><path d={stj(gx, gy, r)} fill="#F2C94C" stroke="#fff" stroke-width={3. + 0.16 * r} stroke-linejoin="round" paint-order="stroke" /><path d={stj(gx, gy, r * 0.5)} fill="#FFF7D6" /></g>)
+        }).collect();
+        let tr = format!("translate({x:.2} {:.2}) rotate({:.2}) scale({s:.4}) translate(0 80) scale({sx:.4} {sy:.4}) translate(0 -80)", y + dy * s, tilt + rot);
+        fframes::svgr!(<g opacity={op}><g transform={tr}>
+            <circle cx="3.4" cy="5.7" r="80" fill="rgba(70,45,20,0.22)" filter="url(#mk-skugga)" />
+            <circle r="80" fill="#fff" filter="url(#mk-kant)" /><circle r={80. - kant} fill="#F6DC94" />{bokstav}</g>{gnistor}</g>)
+    }
+    /// textremsan: en replik som inte är inspelad än (som ABC väska)
+    fn remsa<'a>(&self, t: f32) -> Svgr<'a> {
+        let Some((a, l, text)) = self.remsa.as_ref().filter(|r| t >= r.0 && t < r.0 + r.1 + 0.5) else { return Svgr::empty() };
+        let (k, b) = (del((*a, a + 0.15), t) * (1. - del((a + l + 0.3, a + l + 0.5), t)), 80. + 23.5 * text.chars().count() as f32);
+        fframes::svgr!(<g opacity={k}>
+            <rect x={960. - b / 2.} y="984" width={b} height="72" rx="36" fill="#FFFFFF" opacity="0.9" />
+            <text x="960" y="1035" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="42" fill={LINJE}>{text.clone()}</text>
+        </g>)
+    }
+
     /// kritan: spetsen i bildens px (skärmen), eller None när den är utanför bild
     fn kritan(&self, t: f32) -> Option<(f32, f32)> {
         let tt = &self.t;
@@ -402,9 +498,17 @@ impl GissaLjud {
         if t < tt.fyll.0 { return Some(glid(skarm(self.kontur.punkt(1.)), skarm(self.fyll.punkt(0.)), in_ut(del((tt.rit.1, tt.fyll.0), t)), 0.)); }
         if t < tt.fyll.1 { return Some(skarm(self.fyll.punkt(jamn(del(tt.fyll, t))))); }
         let k = in_ut(del((tt.fyll.1, tt.fyll.1 + 0.8), t));
-        let u = in_ut(del((tt.saga + 0.3, tt.lat), t)).powf(1.6);
         let mut p = glid(skarm(self.fyll.punkt(1.)), VANTA, k, 40.);
         p.1 += (t * 3.).sin() * 7. * del((tt.fyll.1 + 0.8, tt.fyll.1 + 1.6), t);
+        if let Some(b) = &self.bok {   // bokstaven: kritan väntar kvar, flyger i en båge till märket, ritar bokstaven och lyfter sedan ut
+            let (a, e) = b.rit;
+            if t < b.t0 { return Some(p); }
+            if t < a { return Some(glid(p, self.marke_spets(b, 0., t), in_ut(del((b.t0, a), t)), 230.)); }
+            if t < e { return Some(self.marke_spets(b, in_ut(del(b.rit, t)), t)); }
+            let u = in_ut(del((e + 0.15, e + 0.85), t));
+            return (u < 1.).then(|| glid(self.marke_spets(b, 1., t), UT, u, 0.));
+        }
+        let u = in_ut(del((tt.saga + 0.3, tt.lat), t)).powf(1.6);
         (u < 1.).then(|| glid(p, UT, u, 0.))
     }
 
@@ -672,12 +776,14 @@ impl Video for GissaLjud {
         let bild = if b > 0. { fframes::svgr!(<g opacity={b}>{self.bild(ctx, t, ben, rull)}</g>) } else { Svgr::empty() };
         let synlig = if t >= tt.liv.1 { 0. } else { 1. };
 
+        let kritfarg = if self.bok.as_ref().is_some_and(|b| t >= b.t0) { LINJE.to_string() } else { kfarg.clone() };
+        let marke = self.bok.as_ref().map_or(Svgr::empty(), |b| self.marke(b, t));
         let krita = if let Some((kx, ky)) = self.kritan(t) { fframes::svgr!(
             <g transform={format!("translate({kx:.1} {ky:.1}) rotate(38) scale(0.91)")}>
                 <path d="M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z"
                     fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" />
                 <g filter="url(#vax)">
-                    <path d="M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z" fill={kfarg.clone()} />
+                    <path d="M-9 -2 Q0 4 9 -2 L19 -46 L19 -262 Q19 -270 11 -270 L-11 -270 Q-19 -270 -19 -262 L-19 -46 Z" fill={kritfarg} />
                     <path d="M-19 -78 Q0 -84 19 -78 L19 -232 Q0 -238 -19 -232 Z" fill="#fff" opacity="0.35" />
                 </g>
             </g>
@@ -731,6 +837,8 @@ impl Video for GissaLjud {
                         <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2" />
                         <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.47  0 0 0 0 0.36  1.1 0 0 0 -0.47" />
                     </filter>
+                    <filter id="mk-kant" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="2" /></filter>
+                    <filter id="mk-skugga" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" /></filter>
                     <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
                         <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed={seed} />
                         <feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
@@ -744,7 +852,9 @@ impl Video for GissaLjud {
                     {bild}
                 </g></g></g>
                 <g filter="url(#boil)">{ring}</g>
+                {marke}
                 <g filter="url(#boil)">{krita}</g>
+                {self.remsa(t)}
             </svg>
         )
     }

@@ -1,0 +1,9 @@
+zebran-1-en-kudde-en längd 35.480000   I: -13.8 LUFS  Peak: -1.3 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (7 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/zebran-1-en-kudde-en-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

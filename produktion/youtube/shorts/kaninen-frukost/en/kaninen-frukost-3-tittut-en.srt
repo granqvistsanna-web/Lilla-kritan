@@ -1,0 +1,24 @@
+1
+00:00:01,600 --> 00:00:03,670
+And the crayon is drawing more.
+
+2
+00:00:07,570 --> 00:00:08,850
+A sandwich!
+
+3
+00:00:14,950 --> 00:00:16,550
+And a glass of milk!
+
+4
+00:00:20,250 --> 00:00:23,370
+Wow! So much yummy food!
+
+5
+00:00:27,470 --> 00:00:29,470
+Uh-oh! Where's the bunny?
+
+6
+00:00:35,170 --> 00:00:36,130
+Peekaboo!
+

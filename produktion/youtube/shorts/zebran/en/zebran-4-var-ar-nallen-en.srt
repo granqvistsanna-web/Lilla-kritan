@@ -1,0 +1,24 @@
+1
+00:00:01,510 --> 00:00:03,140
+What are you looking for?
+
+2
+00:00:07,640 --> 00:00:09,770
+Oh! Your teddy!
+
+3
+00:00:12,970 --> 00:00:16,490
+Oh no, it's lost! Can you help?
+
+4
+00:00:17,090 --> 00:00:19,670
+Where's the teddy? Can you see it?
+
+5
+00:00:27,470 --> 00:00:30,520
+Yes! There it is! There's the teddy!
+
+6
+00:00:37,620 --> 00:00:41,460
+Yawn… night-night, teddy!
+

@@ -18,7 +18,7 @@ HAR = Path(__file__).resolve().parent
 sys.path.insert(0, str(HAR.parents[2] / 'verktyg')); sys.dont_write_bytecode = True
 from kritsiluett import kritsiluett, farg_for   # utseendet är låst där (skill: kritsiluett)
 KANT = 0.016   # vit kant, andel av sakens storlek (medel av bredd och höjd)
-ORDNING = 'ko gris far hast hona anka katt hund groda mus bi uggla traktor bil buss tag bat flygplan cykel orm flodhast valross helikopter brandbil raket'.split()
+ORDNING = 'ko gris far hast hona anka katt hund groda mus bi uggla traktor bil buss tag bat flygplan cykel orm flodhast valross helikopter brandbil raket grashoppa'.split()
 
 def klipp(f, rand=3.5):
     """violett botten -> (rgb, alfa). Kantens färg tas rand px in, så inget violett blir kvar."""

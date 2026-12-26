@@ -1,4 +1,4 @@
-02-rulla-rulla-snoboll-staende-de längd 33.680000   I: -13.9 LUFS  Peak: -1.9 dBFS 
+02-rulla-rulla-snoboll-staende-de längd 33.666667   I: -13.9 LUFS  Peak: -1.9 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 

@@ -23,7 +23,7 @@ F = {
               extra=["macka/cut/brod", "macka/cut/ost-hal", "macka/cut/sallad", "macka/cut/brod-topp"]),
     "r": dict(vagg="F6CBDD", golv="FCE9F1", vaska="rosa", plagg="rymdhjalm/cut/rymdhjalm", ritad="silverraketen/cut/raket",
               saker=[("radio/cut/radio", 1), ("robot/cut/robot", 0), ("../bakgrunder/lekplatsen-saker/stege", 0), ("ros/cut/ros", 0), ("ryggsack/cut/ryggsack", 0)], extra=[]),
-    "l": dict(vagg="D8DFF1", golv="ECF0F9", vaska="morkbla", plagg="flygarmossa/cut/flygarmossa", ritad="luftballong-korg/cut/luftballong-korg",
+    "l": dict(vagg="D8DFF1", golv="ECF0F9", vaska="morkbla", plagg="flygarmossa/cut/flygarmossa-hel", ritad="luftballong-korg/cut/luftballong-korg",
               saker=[("lykta/cut/lykta", 0), ("lok/cut/lok", 0), ("flygplan-rod/cut/flygplan-rod-v2", 0), ("gosedjur-lejon/cut/gosedjur-lejon", 0), ("lastbil-brun/cut/lastbil-brun-v5", 0)], extra=[]),
 }
 b = sys.argv[1]; f = F[b]; h = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))

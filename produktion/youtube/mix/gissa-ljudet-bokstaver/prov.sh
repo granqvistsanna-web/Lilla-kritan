@@ -2,16 +2,20 @@
 # Prov för Gissa ljudet: bokstäver (format/gissa-ljudet-bokstaver.md): renderar omgångarna med bokstavssteget (v2:s kod,
 # BOKSTAVER=1, sakerna i bokstaver.json) och sätter ihop dem med filmens musik på jämn låg nivå. Repliker som inte är
 # inspelade visas som textremsa. Från repots rot:
-#   bash produktion/youtube/mix/gissa-ljudet-bokstaver/prov.sh far cykelklocka
+#   bash produktion/youtube/mix/gissa-ljudet-bokstaver/prov.sh anka bil dammsugare far grashoppa hast flygplan
 set -e -o pipefail
 cd "$(dirname "$0")"
-R=$(cd ../../../.. && pwd); V=../gissa-ljudet-v2; B=$R/target-rust/release/gissaljud-v2
+R=$(cd ../../../.. && pwd); V=../gissa-ljudet-v2
 export PATH=$HOME/.cargo/bin:$PATH
 SAKER=${@:-far}
+HEMMA=" dammsugare "   # de här sakerna ligger i hemma-filmens kod (egna rörelser), resten i v2
 mkdir -p prov; T=$(mktemp -d); trap 'rm -rf $T' EXIT
-(cd $V/fframes && python3 prep.py $SAKER && cargo build --release 2>&1 | grep -E '^error' -A8 && exit 1 || true)
+for s in $SAKER; do [[ $HEMMA == *" $s "* ]] || NYA="$NYA $s"; done
+(cd $V/fframes && python3 prep.py $NYA && cargo build --release 2>&1 | grep -E '^error' -A8 && exit 1 || true)
+(cd ../gissa-ljudet-hemma/fframes && cargo build --release 2>&1 | grep -E '^error' -A8 && exit 1 || true)
 : > $T/lista.txt
 for s in $SAKER; do
+  [[ $HEMMA == *" $s "* ]] && B=$R/target-rust/release/gissaljud-hemma || B=$R/target-rust/release/gissaljud-v2
   BOKSTAVER=1 SAK=$s SPRAK=sv SIST= bash $R/verktyg/rendera-plats.sh $B render -o prov/$s.mp4 > $T/$s.log 2>&1 || { tail -20 $T/$s.log; exit 1; }
   grep -hE 'gamla ljudet|ljudet saknas' $T/$s.log || true
   echo "file '$PWD/prov/$s.mp4'" >> $T/lista.txt

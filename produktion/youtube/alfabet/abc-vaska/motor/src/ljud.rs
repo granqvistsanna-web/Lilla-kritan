@@ -9,6 +9,11 @@ pub fn matta(fil: &str, t0: f64, t1: f64, vol: f64, inn: f64, ut: f64) -> Value 
 impl M {
     pub(crate) fn ljudlista(&self) -> Vec<Value> {
         let mut l = vec![json!({ "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a", "t": 0., "vol": 0.24, "langd": self.langd, "loop": true, "fade": 2.0 })];
+        for [fran, till] in self.b.tyst(self) {
+            let sista = l.last_mut().unwrap(); sista["langd"] = json!(fran - sista["t"].as_f64().unwrap()); sista["fade"] = json!(0.15);
+            let nasta = json!({ "fil": sista["fil"], "t": till, "vol": 0.24, "langd": self.langd - till, "loop": true, "fadeIn": 0.4, "fade": 2.0 });
+            l.push(nasta);
+        }
         // stegen: snabba när älgen springer, vartannat när den går
         let (mut t, mut n) = (0.1, 0);
         while t < self.langd { if let (Some(a), Some(b)) = (self.algen(t - 0.05), self.algen(t + 0.05)) { let v = (b.0 - a.0).abs() / 0.1;

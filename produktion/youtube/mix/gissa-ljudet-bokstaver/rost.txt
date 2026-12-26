@@ -1,0 +1,11 @@
+anka-rad  [warm] Anka börjar på A!
+bil-rad  [warm] Bil börjar på B!
+dammsugare-rad  [warm] Dammsugare börjar på D!
+far-rad  [warm] Får börjar på F!
+grashoppa-svar  [excited] En gräshoppa!
+grashoppa-saga  [playful] Gräshoppan spelar.
+grashoppa-rad  [warm] Gräshoppa börjar på G!
+hast-rad  [warm] Häst börjar på H!
+flygplan-svar  [excited] Ett jetplan!
+flygplan-saga  [warm] Jetplanet flyger högt upp.
+flygplan-rad  [warm] Jetplan börjar på Ji!

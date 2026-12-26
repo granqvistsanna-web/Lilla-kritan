@@ -105,5 +105,13 @@
     "langd": 2.5,
     "ss": 0.2,
     "fade": 0.6
+  },
+  "grashoppa": {
+    "fil": "assets/ljud/effekter/gissa-grashoppa/gissa-grashoppa-1.m4a",
+    "langd": 2.03
+  },
+  "cykelklocka": {
+    "fil": "assets/ljud/effekter/gissa-cykel/gissa-cykel-1.m4a",
+    "langd": 1.6
   }
 }

@@ -8,7 +8,8 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 const HAR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname, EFF = 'assets/ljud/effekter/';
 const MAPPAR = ['algens-vecka', 'veckodagar'].map(m => `assets/ljud/roster/${m}/`);
 const probe = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROT + f], { encoding: 'utf8' }).stdout;
-// rost-nya.txt: de sex replikerna när älgen ser saken (godkända 2026-12-25, ligger i rost.txt sedan dess)
+// rost-nya.txt: förslag som inte är godkända än och inte ligger i inspelningskön; samma nummer som i rost.txt ersätter den raden här.
+// 2026-12-26: berättelsen, en mening i älgens svar varje dag (raderna NNs) och söndagens slut (43)
 const ROST = Object.fromEntries(['rost.txt', 'rost-nya.txt'].filter(f => existsSync(HAR + '../' + f)).flatMap(f => readFileSync(HAR + '../' + f, 'utf8').trim().split('\n')).map(l => { const [, n, s] = /^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/.exec(l);
   const fil = MAPPAR.map(m => `${m}${n}.m4a`).find(f => existsSync(ROT + f));
   return [n.split('-')[0], { text: s, fil, l: fil ? probe(fil) : 0.726 + 0.0405 * s.length + 0.254 * (s.match(/[!.,?…]+ (?=\S)/g) || []).length }]; }));
@@ -19,15 +20,16 @@ const FRAGA = 2.5, ORDNING = 2;   // pauserna
 const NAMN = { '03': [1.4, 5.2], '08': [1.0, 3.5], '13': [1.7, 4.2], '22': [0.3, 2.8], '27': [0.5, 3.0], '32': [0.3, 2.8], '39': [0.6, 4.3] };
 // När älgen ser saken: [rad, replik, s in i raden]. Ligger inne i raden före frågan och flyttar ingen tid (kollas nedan)
 const SER = [['04', '03t', 0.3], ['09', '08t', 0.8], ['23', '22t', 1.0], ['28', '27t', 1.1], ['33', '32t', 0.8], ['40', '39t', 1.6]];
-// [rad, Malin börjar (s in), paus efter repliken, radens minsta längd för rörelsen]. Rader utan replik slutar på en bokstav.
+// [rad, Malin börjar (s in), paus efter repliken, radens minsta längd för rörelsen]. Rader utan replik slutar på en bokstav. Svarsraderna (NNs) har
+// berättelsens mening: den börjar efter älgens ljud (lördagen efter att hon skakat av sig vattnet, tisdagen före torkningen).
 const RADER = [
   ['00', null, 0, 3.2], ['01', 3.4, 1.4, 6.3], ['02', 0.4, 0.9, 0], ['02s', null, 0, 1.6],
-  ['03', ...NAMN['03']], ['04', 2.7, FRAGA, 0], ['05', 0.2, 0.9, 0], ['06', 3.0, 0.7, 5.4], ['06s', null, 0, 2.7], ['07', 0.5, 0.9, 3.6],
-  ['08', ...NAMN['08']], ['09', 5.2, FRAGA, 0], ['10', 0.2, 0.9, 0], ['11', 1.7, 0.7, 5.4], ['11s', null, 0, 4.0], ['12', 1.5, 1.0, 5.0],
-  ['13', ...NAMN['13']], ['14', 3.4, 1.0, 6.6], ['15', 1.1, FRAGA, 0], ['16', 0.6, 0.7, 0], ['17', 0.9, 1.0, 2.9], ['18', 0.4, 1.1, 0], ['19', 0.7, 1.2, 4.6], ['19s', null, 0, 2.0], ['20', 0.7, 1.1, 3.0], ['21', 0.7, ORDNING, 0],
-  ['22', ...NAMN['22']], ['23', 5.2, FRAGA, 0], ['24', 0.2, 0.9, 0], ['25', 1.6, 0.8, 5.6], ['25s', null, 0, 2.6], ['26', 0.7, ORDNING, 0],
-  ['27', ...NAMN['27']], ['28', 5.0, FRAGA, 0], ['29', 0.2, 0.9, 0], ['30', 0.5, 0.9, 0], ['30s', null, 0, 2.2], ['31', 2.3, ORDNING, 0],
-  ['32', ...NAMN['32']], ['33', 4.4, FRAGA, 0], ['34', 0.6, 0.7, 0], ['35', 0.9, 1.0, 2.9], ['36', 0.4, 1.1, 0], ['37', 1.5, 0.9, 5.0], ['37s', null, 0, 4.0], ['38', 0.7, ORDNING, 0],
+  ['03', ...NAMN['03']], ['04', 2.7, FRAGA, 0], ['05', 0.2, 0.9, 0], ['06', 3.0, 0.7, 5.4], ['06s', 0.9, 0.6, 2.7], ['07', 0.5, 0.9, 3.6],
+  ['08', ...NAMN['08']], ['09', 5.2, FRAGA, 0], ['10', 0.2, 0.9, 0], ['11', 1.7, 0.7, 5.4], ['11s', 0.15, 0.3, 4.0], ['12', 1.5, 1.0, 5.0],
+  ['13', ...NAMN['13']], ['14', 3.4, 1.0, 6.6], ['15', 1.1, FRAGA, 0], ['16', 0.6, 0.7, 0], ['17', 0.9, 1.0, 2.9], ['18', 0.4, 1.1, 0], ['19', 0.7, 1.2, 4.6], ['19s', 0.8, 0.6, 2.0], ['20', 0.7, 1.1, 3.0], ['21', 0.7, ORDNING, 0],
+  ['22', ...NAMN['22']], ['23', 5.2, FRAGA, 0], ['24', 0.2, 0.9, 0], ['25', 1.6, 0.8, 5.6], ['25s', 0.8, 0.6, 2.6], ['26', 0.7, ORDNING, 0],
+  ['27', ...NAMN['27']], ['28', 5.0, FRAGA, 0], ['29', 0.2, 0.9, 0], ['30', 0.5, 0.9, 0], ['30s', 1.1, 0.6, 2.2], ['31', 2.3, ORDNING, 0],
+  ['32', ...NAMN['32']], ['33', 4.4, FRAGA, 0], ['34', 0.6, 0.7, 0], ['35', 0.9, 1.0, 2.9], ['36', 0.4, 1.1, 0], ['37', 1.5, 0.9, 5.0], ['37s', 3.0, 0.6, 4.0], ['38', 0.7, ORDNING, 0],
   ['39', ...NAMN['39']], ['40', 7.2, FRAGA, 0], ['41', 0.3, 1.2, 0], ['42', 0.6, 1.2, 0], ['43', 0.8, 1.2, 0],
   ['44', 2.4, 0.5, 3.9], ...['45', '46', '47', '48', '49'].map(n => [n, 0.3, 0.4, 2.4]), ['50', 0.3, 0.5, 2.7], ['51', 0.3, 0.6, 2.9],
   ['52', 0.4, FRAGA, 0], ['53', 0.2, 1.0, 0], ['54', 0.4, FRAGA, 0], ['55', 0.2, 1.0, 0], ['56', 0.3, 0.8, 0],

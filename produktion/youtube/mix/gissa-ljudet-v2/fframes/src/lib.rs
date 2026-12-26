@@ -54,7 +54,7 @@ const FONT: &str = "avsnitt/109-vad-gor-algen/fframes/media/fredoka-600.ttf"; //
 #[derive(Deserialize)]
 struct BokData { drag: Vec<String>, mitt: f32, ton: String, rad: String, svar: Option<String>, saga: Option<String> }
 /// t0: märket landar, rit: kritan ritar bokstaven, hopp: märket hoppar på Malins sista ord, ut: borta med saken
-struct Bok { linje: Linje, mitt: f32, t0: f32, rit: (f32, f32), hopp: f32, ut: f32 }
+struct Bok { linje: Linje, mitt: f32, t0: f32, rit: (f32, f32), hopp: f32, ut: f32, svar: Option<String>, saga: Option<String>, rad: String }
 
 fn clamp(x: f32) -> f32 { x.clamp(0., 1.) }
 fn lerp(a: f32, b: f32, k: f32) -> f32 { a + (b - a) * k }
@@ -131,6 +131,7 @@ fn sak_info(sak: &str) -> (&'static str, u32, &'static str, Liv) {
         "flodhast" => ("savannen/flodhast", 2, "gissa-flodhast", ga(1.9, 10., 3., 5., 0, "steg-stor")),
         "valross" => ("savannen/valross", 5, "gissa-valross", ga(1.7, 16., 3., 5., 0, "steg-stor")),
         // bokstäverna: nya saker har ingen Shorts-mapp, rösterna ligger i BOK/rost
+        "grashoppa" => ("bokstaver/grashoppa", 1, "grashoppa", Skutta { hopp: 4., sek: 3.5 }),
         "cykelklocka" => ("bokstaver/cykelklocka", 1, "cykelklocka", Flyta { bana: vec![(1.0, 0.), (2.6, 1100.)], ljud: "cykelklocka" }),
         _ => panic!("okänd sak {sak}"),
     }
@@ -382,10 +383,11 @@ impl GissaLjud {
             Liv::Flyga { ljud: Some(l), .. } | Liv::Flyta { ljud: l, .. } | Liv::Lyfta { ljud: l, .. } => lagg(&if *l == lat { latfil.clone() } else { effekt(l) }, liv_t.0, 1.5, Some(liv_sek), true),
             Liv::Skutta { .. } | Liv::Flyga { .. } => {}
         }
-        let mut roster: Vec<(f32, f32)> = ljud.iter().filter(|l| l.fil.contains("/roster/") || l.fil.ends_with("/svar.m4a") || l.fil.ends_with("/saga.m4a") || egen_saga.is_some_and(|x| l.fil == x.1))
+        let mut roster: Vec<(f32, f32)> = ljud.iter().filter(|l| l.fil.contains("/roster/") || l.fil.ends_with("/svar.m4a") || l.fil.ends_with("/saga.m4a") || egen_saga.is_some_and(|x| l.fil == x.1) || l.fil.starts_with(&format!("{BOK}/rost/")))
+            .filter(|l| !bd.is_some_and(|b| l.fil == b.ton))   // bokstavens ton är ingen replik
             .map(|l| (l.t0, l.t0 + probe(&format!("{ROT}/{}", l.fil)))).collect();
         roster.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let tyst = [LAT1, lat2, lat_t].iter().map(|&a| (a, a + d_lat)).chain(roster.iter().copied()).collect();
+        let tyst = [LAT1, lat2, lat_t].iter().map(|&a| (a, a + d_lat)).chain(roster.iter().copied()).chain(bd.map(|b| (ton_t, ton_t + d(&b.ton)))).collect();
         let srt = format!("produktion/youtube/shorts/undertexter/mix/gissa-{sak_namn}-ljud{}{}.srt", if sist { "-sist" } else { "" }, if en { "-en" } else { "" });
         let mut filer: Vec<(String, String)> = ljud.iter().map(|l| (lank(&l.fil), l.fil.clone())).collect();
         for l in &mut ljud { l.fil = lank(&l.fil); }
@@ -393,13 +395,16 @@ impl GissaLjud {
         if let Some(f) = &sak.siluett { filer.push((lank(f), f.clone())); }
         if !remsor.is_empty() { filer.push(("fredoka-600.ttf".into(), FONT.into())); }
         filer.sort(); filer.dedup();
-        let bok = bokdata.map(|b| Bok { linje: Linje::las(&b.drag.join(" ")), mitt: b.mitt, t0: bok_t, rit: bok_rit, hopp: rad_t + d_rad - 0.45, ut: f32::MAX });
+        let bok = bokdata.map(|b| Bok { linje: Linje::las(&b.drag.join(" ")), mitt: b.mitt, t0: bok_t, rit: bok_rit, hopp: rad_t + d_rad - 0.45, ut: f32::MAX, svar: b.svar, saga: b.saga, rad: b.rad });
 
         let mut v = Self { kontur: Linje::las(&sak.kontur), fyll: Linje::las(&sak.fyll), s, ox, oy, fot, liv, ljud, filer, roster, srt, tyst, egen_text: egen_saga.map(|x| x.2), namn: format!("gissaljud-v2-{sak_namn}{}", if en { "-en" } else { "" }),
             t: Tider { rit, fyll, svar: svar_t, saga: saga_t, lat: lat_t, liv: liv_t, slut: 0. }, sak, bok, remsor };
         // klippet slutar TOMT efter att saken har lämnat bilden; livets ljud tonas ut med den
         let borta = v.borta();
-        if let Some(b) = &mut v.bok { b.ut = borta; }
+        // märket tonar bort första gången saken är ute: bilen kommer tillbaka från vänster, under märkets plats
+        let (a, n) = (liv_t.0, ((borta - liv_t.0) * 30.) as i32);
+        let ute = (0..=n).map(|i| a + i as f32 / 30.).find(|&t| !v.syns(t)).unwrap_or(borta);
+        if let Some(b) = &mut v.bok { b.ut = ute; }
         v.t.slut = (borta + TOMT).max(if sist { hejda_t + d_hejda + 0.4 } else { 0. });
         v.ljud.retain(|l| l.t0 < borta || l.t0 < hejda_t + 0.01);
         for l in &mut v.ljud { if l.t0 >= liv_t.0 && l.t1.is_some_and(|b| b > borta + 0.2) { l.t1 = Some(borta + 0.2); l.fut = 0.6; } }
@@ -408,20 +413,25 @@ impl GissaLjud {
 
     /// när saken senast syns i bild (bilen kommer tillbaka en gång)
     fn borta(&self) -> f32 {
-        let [x0, y0, x1, y1] = self.sak.bbox;
         let (a, b) = self.t.liv;
-        let (vx, hx, uy, ny) = (self.ox + self.s * x0, self.ox + self.s * x1, self.oy + self.s * y0, self.oy + self.s * y1);
         let n = ((b - a) * 30.) as i32;
-        (0..=n).rev().map(|i| a + i as f32 / 30.).find(|&t| {
-            let (dx, dy, ..) = self.levande(t);
-            vx + dx < 1930. && hx + dx > -10. && ny + dy > -10. && uy + dy < 1090.
-        }).map_or(b, |t| (t + 1. / 30.).min(b))
+        (0..=n).rev().map(|i| a + i as f32 / 30.).find(|&t| self.syns(t)).map_or(b, |t| (t + 1. / 30.).min(b))
+    }
+    /// syns något av saken i bild vid t
+    fn syns(&self, t: f32) -> bool {
+        let [x0, y0, x1, y1] = self.sak.bbox;
+        let (vx, hx, uy, ny) = (self.ox + self.s * x0, self.ox + self.s * x1, self.oy + self.s * y0, self.oy + self.s * y1);
+        let (dx, dy, ..) = self.levande(t);
+        vx + dx < 1930. && hx + dx > -10. && ny + dy > -10. && uy + dy < 1090.
     }
 
     /// undertexterna (<ut>.srt: raderna ur den gamla filmens srt, i tidsordning, med de här tiderna) och
     /// var musiken ska sänkas (<ut>.tyst: start slut per rad)
     pub fn skriv_srt(&self, ut: &str) {
-        let gammal = std::fs::read_to_string(format!("{ROT}/{}", self.srt)).expect("undertexterna (srt.mjs --mix --ljudforst) saknas");
+        // en ny sak i bokstavsfilmen har ingen gammal film: frågorna är ankans (röst 1), svaret och sagoraden står i bokstaver.json
+        let ny = self.bok.as_ref().is_some_and(|b| b.svar.is_some()) && !std::path::Path::new(&format!("{ROT}/{}", self.srt)).exists();
+        let srt = if ny { "produktion/youtube/shorts/undertexter/mix/gissa-anka-ljud.srt" } else { self.srt.as_str() };
+        let gammal = std::fs::read_to_string(format!("{ROT}/{srt}")).expect("undertexterna (srt.mjs --mix --ljudforst) saknas");
         let mut texter: Vec<&str> = gammal.split("\n\n").filter_map(|b| { let r: Vec<&str> = b.trim().lines().collect(); (r.len() >= 3).then(|| r[2]) }).collect();
         if let Some(t) = self.egen_text { texter.insert(4, t); }   // efter svaret
         // det som är nytt mot den gamla filmens undertexter: "vad" om fordonen, och engelskans fraser
@@ -437,7 +447,12 @@ impl GissaLjud {
             _ => {}
         }
         if let (true, Some(n)) = (en, undrar(sak)) { texter[2] = UNDRAR[n - 1]; }
-        assert_eq!(texter.len(), self.roster.len(), "{}: {} rader i srt, {} röster", self.srt, texter.len(), self.roster.len());
+        if let Some(b) = &self.bok {   // bokstavsfilmen: nya svar och sagorader, och "Ko börjar på K!" sist när den är inspelad
+            if let Some(t) = &b.svar { texter[3] = t; }
+            if let Some(t) = &b.saga { texter[4] = t; }
+            if texter.len() < self.roster.len() { texter.push(&b.rad); }
+        }
+        assert_eq!(texter.len(), self.roster.len(), "{}: {} rader i srt, {} röster (bokstavsfilmen: är alla rader i rost/ inspelade?)", self.srt, texter.len(), self.roster.len());
         let tid = |s: f32| { let ms = (s * 1000.).round() as u64; format!("{:02}:{:02}:{:02},{:03}", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000) };
         let rader: Vec<String> = self.roster.iter().zip(&texter).enumerate().map(|(i, ((a, e), t))| format!("{}\n{} --> {}\n{t}\n", i + 1, tid(*a), tid(*e))).collect();
         std::fs::write(format!("{ut}.srt"), rader.join("\n")).expect("srt");

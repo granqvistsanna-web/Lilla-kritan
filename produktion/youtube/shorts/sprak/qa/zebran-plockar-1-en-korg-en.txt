@@ -1,0 +1,9 @@
+zebran-plockar-1-en-korg-en längd 35.650000   I: -14.2 LUFS  Peak: -2.3 dBFS 
+ svart: 
+ fryst >3s: freeze_start: 24.833333 freeze_duration: 3.333333 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (9 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/zebran-plockar-1-en-korg-en-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

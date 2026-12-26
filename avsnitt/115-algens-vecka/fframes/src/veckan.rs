@@ -68,10 +68,14 @@ pub fn plats(x: f64, y: f64, speg: bool) -> String { format!("translate({x:.2} {
 // sakernas platser i älgens ruta när hon står vid dem (speglad)
 pub const SACK_GOLV: [f64; 3] = [118., 683., 0.];        // ryggsäckens handtag när den står på golvet, lite bakom älgen
 pub const KNOPP: [f64; 2] = [300., 575.];                // knoppen, världens px från älgen (x) och i höjd (y)
-pub const PENSEL_GOLV: [f64; 3] = [-3., 838., -180.];   // penselns spets när den ligger
 pub const PANNKAKA: [f64; 3] = [146., 520., 0.];          // den rullade pannkakan på tallriken
 pub const HJARTA: [f64; 2] = [360., 470.];               // hjärtats mitt, från älgen
-pub const HINK: [f64; 2] = [575., 846.];                 // målarhinkens botten, från älgen: på golvet bakom hennes väg, till höger om papperet
+/// Färgburkens botten, från älgen: på golvet under papperet, inom räckhåll (Sanna 2026-12-26: "put the brush in the bucket")
+pub const BURK: [f64; 2] = [330., 884.];
+pub const BURK_H: f64 = 104.;                            // mynningens mitt över bottnen
+/// Penseln står i burken: spetsen nere i färgen (46 px under mynningens mitt), skaftet lutar 24° mot älgen. I älgens ruta (speglad).
+pub const PENSEL_BURK: [f64; 3] = [512. - (BURK[0] + 10.) / PLATTA, ella::FOTTER + (BURK[1] - BURK_H + 46. - MARK) / PLATTA, -246.];
+const PENSEL_GREPP: [f64; 2] = [PENSEL_BURK[0] + 71., PENSEL_BURK[1] - 196.];   // där handen tar i skaftet
 pub const LADX: f64 = -10.;
 /// Sandlådan ligger på golvet (Sanna 2026-12-26: "place sandbox better on floor, now it looks up on wall"): bilden är tecknad snett uppifrån och
 /// låg förut med hela sanden över golvets kant mot väggen. Nu är den hoptryckt på höjden (LADHOJD, bildens höjd i världen per bildpunkt; bredden
@@ -281,14 +285,17 @@ fn mallig_ut(t: f64) -> Fp { bl(mallig(0.3 + t - T("06s")), lugn(t), e(t - T("07
 /// ryggsäcken hänger på kroken från och med nu
 pub fn hanger(t: f64) -> bool { t >= T("06") + 2.7 }
 
-/// tisdagen: tar penseln från golvet, målar hjärtat, tittar, lägger tillbaka penseln
+/// penseln lyfts ur burken eller ställs tillbaka: burkens framsida ritas då också över älgen, så att borsten aldrig syns utanpå burken
+pub fn burk_over(t: f64) -> bool { let (a, c) = (t - T("09") - 2.4, t - T("12")); (0.0..2.2).contains(&a) || (c > 0. && 2.2 - 1.1 * c >= 0.6) }
+/// tisdagen: tar penseln ur färgburken, målar hjärtat, tittar, ställer tillbaka penseln i burken
 fn malar(x: f64, t: f64) -> Lage {
     let (a, b, c) = (t - T("09") - 2.4, t - T("11") - 2.9, t - T("12"));
     if a < 0. { return lag(x, lugn(t)); }
     const V0: f64 = -132.;   // penseln i handen: spetsen snett uppåt
+    const LYFT: [f64; 2] = [1.45, 2.05];   // penseln vrids först när spetsen är uppe ur burken
     let mut l = lag(x, lugn(t)); l.sak = Sak::Pensel; 
-    if a < 2.2 { l.fp = plocka_sak(a, [205., 850.], PENSEL_GOLV, mix(-180., V0, e(a, 1.1, 1.9))); return l; }
-    if c > 0. { let tl = 2.2 - 1.1 * c; l.fp = plocka_sak(tl, [205., 850.], PENSEL_GOLV, mix(-180., V0, e(tl, 1.1, 1.9))); if tl < 0.6 { l.sak = Sak::Ingen; l.fp.1.rack = [0.; 2]; } return l; }
+    if a < 2.2 { l.fp = plocka_sak(a, PENSEL_GREPP, PENSEL_BURK, mix(PENSEL_BURK[2], V0, e(a, LYFT[0], LYFT[1]))); return l; }
+    if c > 0. { let tl = 2.2 - 1.1 * c; l.fp = plocka_sak(tl, PENSEL_GREPP, PENSEL_BURK, mix(PENSEL_BURK[2], V0, e(tl, LYFT[0], LYFT[1]))); if tl < 0.6 { l.sak = Sak::Ingen; l.fp.1.rack = [0.; 2]; } return l; }
     // målar: spetsen följer strecket, handen håller penseln riktad från en punkt vid axeln, och hon flyttar tyngden med
     let k = e(a, 2.25, 2.6) * (1. - e(b, 0., 0.5)); let q = spets(t);
     l.x += 0.95 * q[0] * k;

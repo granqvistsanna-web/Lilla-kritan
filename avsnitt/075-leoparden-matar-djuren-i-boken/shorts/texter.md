@@ -27,7 +27,7 @@ Hela avsnittet: https://youtu.be/jLd0bZnkwHk
 Vem säger mu? 🐄 | Leoparden matar djuren i boken | lilla kritan
 ```
 ```
-Hör du? Något säger mu i gräset. Det är kon! Hon är hungrig, och leoparden kommer med maten.
+Hör du? Något säger mu bakom höstacken. Det är kon! Hon är hungrig, och leoparden kommer med maten.
 
 Hela avsnittet: https://youtu.be/jLd0bZnkwHk
 

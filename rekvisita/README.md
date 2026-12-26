@@ -427,3 +427,6 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Blå mopeden (ABC) | [moped-bla-abc.md](moped-bla-abc.md) | ABC väska M (Kritans ABC recept 4) |
 | Roboten | [robot.md](robot.md) | ABC väska R (Kritans ABC recept 4) |
 | Rosen | [ros.md](ros.md) | ABC väska R (Kritans ABC recept 4) |
+| Löken | [lok.md](lok.md) | ABC väska L (Kritans ABC recept 4) |
+| Gosedjurslejonet | [gosedjur-lejon.md](gosedjur-lejon.md) | ABC väska L (Kritans ABC recept 4) |
+| Luftballongen med bred korg | [luftballong-korg.md](luftballong-korg.md) | ABC väska L (Kritans ABC recept 4) |

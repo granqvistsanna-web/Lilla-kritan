@@ -414,27 +414,27 @@ export function kamera(cam, vyerna, { blur, lyft = () => 0, fovGlid = false, kor
     cam.position.addScaledVector(dir, d * (1 - Math.tan(v.fov * Math.PI / 360) / Math.tan(ny * Math.PI / 360)));
     cam.fov = ny; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
+  // skärpan vid t (till djupskarpa().fokus): vyns mål och oskärpa, i en glidning tonade från förra vyns (annars ett skärpehopp i första rutan)
+  function aktiv(t) {
+    const i = Math.max(0, VYER.findLastIndex(w => w.t <= t)), v = VYER[i], fv = VYER[i - 1], ap = w => w.blur > 0.003 ? 0.012 : 0.002;
+    if (v.rorelse !== 'glid' || !fv) return v;
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * k01((t - v.t) / ((VYER[i + 1]?.t ?? LANGD) - v.t)));
+    return { mal: fv.mal.clone().lerp(v.mal, e), blur: lerp(fv.blur, v.blur, e), ap: lerp(ap(fv), ap(v), e) };
+  }
   // sikte: [[filmtid, x, bak], …] bara i ?short (kräver fovGlid): det som ska stå mitt i den stående bilden, x = andel av 16:9-bildens bredd (0,5 = mitten,
-  // läs av den i filmen), bak × längre från målet (den stående bilden visar 0,316 × bak av bredden). Mjukt mellan raderna, rakt byte där filmen klipper (075–078, 2026-12-23).
+  // läs av den i filmen), bak × längre från målet (den stående bilden visar 0,316 × bak av bredden). Mjukt mellan raderna, rakt byte där filmen klipper (075–078, 2026-12-23) och mellan två rader tätare än 0,02 s.
   // Ett fjärde tal, upp: allt i bild flyttas uppåt, andel av bildens höjd (figurens ansikte ovanför mitten, 2026-12-25).
   function sikta(t) {
     if (!SHORT || !sikte.length) return;
     const i = sikte.findLastIndex(r => r[0] <= t), a = sikte[Math.max(0, i)], b = sikte[i + 1] ?? a;
     const klipp = VYER.findLast((w, j) => w.t > a[0] && w.t <= b[0] && w.rorelse !== 'glid' && VYER[j - 1]?.rorelse !== 'glid');
-    const e = b === a || i < 0 ? 0 : klipp ? +(t >= klipp.t) : mjuk((t - a[0]) / (b[0] - a[0])), x = lerp(a[1], b[1], e), bak = lerp(a[2], b[2], e), upp = lerp(a[3] ?? 0, b[3] ?? 0, e);
-    const v = VYER[Math.max(0, VYER.findLastIndex(w => w.t <= t))], dir = cam.getWorldDirection(v3()), d = v.mal.clone().sub(cam.position).dot(dir);
+    const e = b === a || i < 0 || b[0] - a[0] < 0.02 ? 0 : klipp ? +(t >= klipp.t) : mjuk((t - a[0]) / (b[0] - a[0])), x = lerp(a[1], b[1], e), bak = lerp(a[2], b[2], e), upp = lerp(a[3] ?? 0, b[3] ?? 0, e);
+    const dir = cam.getWorldDirection(v3()), d = aktiv(t).mal.clone().sub(cam.position).dot(dir);   // målet tonas över glidningen (aktiv), annars hoppade bilden till på glidningens första ruta (075–077, 2026-12-26)
     cam.position.addScaledVector(v3().setFromMatrixColumn(cam.matrixWorld, 0), (x - 0.5) * 2 * d * Math.tan(cam.fov * Math.PI / 360) * 16 / 9).addScaledVector(dir, d * (1 - bak))
       .addScaledVector(v3().setFromMatrixColumn(cam.matrixWorld, 1), -upp * 2 * d * bak * Math.tan(cam.fov * Math.PI / 360));
     cam.updateMatrixWorld();
   }
-  return { VY, VYER, platser, vy, glid, P0,
-    // skärpan vid t (till djupskarpa().fokus): vyns mål och oskärpa, i en glidning tonade från förra vyns (annars ett skärpehopp i första rutan)
-    aktiv(t) {
-      const i = Math.max(0, VYER.findLastIndex(w => w.t <= t)), v = VYER[i], fv = VYER[i - 1], ap = w => w.blur > 0.003 ? 0.012 : 0.002;
-      if (v.rorelse !== 'glid' || !fv) return v;
-      const e = 0.5 - 0.5 * Math.cos(Math.PI * k01((t - v.t) / ((VYER[i + 1]?.t ?? LANGD) - v.t)));
-      return { mal: fv.mal.clone().lerp(v.mal, e), blur: lerp(fv.blur, v.blur, e), ap: lerp(ap(fv), ap(v), e) };
-    },
+  return { VY, VYER, platser, vy, glid, aktiv, P0,
     // öppningen: kameran driver lugnt mot den stängda boken från t0 och glider in i boken (vyn namn) från t1; ger vyns läge
     oppning(t0, t1, namn) {
       const fov = VY.bord()[2], [pos, mal] = iFov(VY[namn](), fov), inL = lage(pos, mal, P0);   // samma fov som bordet (iFov): inget zoomhopp när glidningen börjar

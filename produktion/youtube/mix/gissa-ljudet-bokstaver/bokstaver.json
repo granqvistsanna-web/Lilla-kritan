@@ -1,14 +1,23 @@
 {
-  "far": {
-    "tecken": "F",
+  "anka": {
+    "tecken": "A",
+    "drag": [
+      "M14 132 L50 10 L86 132",
+      "M30 84 L70 84"
+    ],
+    "mitt": 50,
+    "ton": "assets/ljud/roster/alfabet/abc-a-recept-3/a-ja.m4a",
+    "rad": "Anka börjar på A!"
+  },
+  "bil": {
+    "tecken": "B",
     "drag": [
       "M24 10 L24 130",
-      "M24 10 L84 10",
-      "M24 68 L70 68"
+      "M24 10 C70 6 86 22 84 40 C82 62 60 70 26 70 C74 68 92 82 90 102 C88 126 64 132 24 130"
     ],
-    "mitt": 54,
-    "ton": "assets/ljud/roster/alfabet/abc-f-recept-3/x-ja.m4a",
-    "rad": "Får börjar på F!"
+    "mitt": 55,
+    "ton": "assets/ljud/roster/alfabet/abc-b-recept-3/x-ja.m4a",
+    "rad": "Bil börjar på B!"
   },
   "cykelklocka": {
     "tecken": "C",
@@ -20,6 +29,49 @@
     "svar": "En cykelklocka!",
     "saga": "Cykelklockan säger pling pling.",
     "rad": "Cykelklocka börjar på C!"
+  },
+  "dammsugare": {
+    "tecken": "D",
+    "drag": [
+      "M22 10 L22 130",
+      "M22 10 C70 8 90 40 90 70 C90 104 68 130 22 130"
+    ],
+    "mitt": 56,
+    "ton": "assets/ljud/roster/alfabet/abc-d-recept-3/x-ja.m4a",
+    "rad": "Dammsugare börjar på D!"
+  },
+  "far": {
+    "tecken": "F",
+    "drag": [
+      "M24 10 L24 130",
+      "M24 10 L84 10",
+      "M24 68 L70 68"
+    ],
+    "mitt": 54,
+    "ton": "assets/ljud/roster/alfabet/abc-f-recept-3/x-ja.m4a",
+    "rad": "Får börjar på F!"
+  },
+  "grashoppa": {
+    "tecken": "G",
+    "drag": [
+      "M86 34 C76 10 52 6 38 12 C14 22 10 54 12 76 C14 112 34 132 56 132 C76 132 88 116 88 92 L88 80 L60 80"
+    ],
+    "mitt": 50,
+    "ton": "assets/ljud/roster/alfabet/abc-g-recept-3/x-ja.m4a",
+    "svar": "En gräshoppa!",
+    "saga": "Gräshoppan spelar.",
+    "rad": "Gräshoppa börjar på G!"
+  },
+  "hast": {
+    "tecken": "H",
+    "drag": [
+      "M20 10 L20 130",
+      "M80 10 L80 130",
+      "M20 70 L80 70"
+    ],
+    "mitt": 50,
+    "ton": "assets/ljud/roster/alfabet/abc-h-recept-3/x-ja.m4a",
+    "rad": "Häst börjar på H!"
   },
   "flygplan": {
     "tecken": "J",

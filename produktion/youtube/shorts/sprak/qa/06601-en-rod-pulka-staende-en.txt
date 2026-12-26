@@ -1,4 +1,4 @@
-01-en-rod-pulka-staende-en längd 33.060000   I: -13.9 LUFS  Peak: -1.8 dBFS 
+01-en-rod-pulka-staende-en längd 33.033333   I: -13.9 LUFS  Peak: -1.8 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 

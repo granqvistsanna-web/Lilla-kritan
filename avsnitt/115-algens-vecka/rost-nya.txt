@@ -1,0 +1,7 @@
+06s-helgen-ar-slut  [happy] Helgen är slut. Nu börjar en ny vecka på förskolan!
+11s-farg-pa-mulen  [playful] Oj! Färg på mulen!
+19s-leka-med-en-kompis  [warm] Det är roligt att leka med en kompis.
+25s-matt-i-magen  [warm] Nu är älgen mätt i magen.
+30s-veckan-ar-slut  [happy] Veckan på förskolan är slut. Nu är det helg!
+37s-ingen-forskola  [happy] Det är helg. Ingen förskola i dag!
+43-vila-skont  [warm] Vila skönt, älgen. I morgon är det måndag igen.

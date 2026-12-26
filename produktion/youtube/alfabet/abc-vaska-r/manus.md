@@ -121,3 +121,12 @@ Sex hela tagningar med Malin (Eleven v4, som i [`../packa-b/inspelning.md`](../p
 | **Summa** | | **61** | **1 730** |
 
 **Inspelningen väntar på Sannas ja till tecknen.**
+
+## Ändrat i scenen (26/12, förhandsvisningen `ABC-r4`)
+
+Replikerna är desamma. Det här skiljer sig i bild från manuset ovan:
+
+- **Älgen på roboten:** älgen står på robotens huvud i stället för att sitta med klövarna på sidorna, så att båda ansiktena syns.
+- **Raketen på månen** står till höger om älgen, så att sakerna får plats i en rad framför väskan.
+- **Musiken ur radion:** filmens egen musik är helt tyst så länge radion spelar, i början och på månen. Det krävde ett litet tillägg i motorn (`tyst`), och de andra filmerna är oförändrade.
+- **Längd:** 4:35.

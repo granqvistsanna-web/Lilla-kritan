@@ -7,7 +7,7 @@ const RADIO: SakTal = sak("radio.png", 620., 518., (310., 494.), (310., 494.), 0
 const ROBOT: SakTal = sak("robot.png", 636., 700., (318., 640.), (318., 640.), 0.50, None, &[]);
 const STEGE: SakTal = sak("stege.png", 640., 322., (320., 290.), (320., 290.), 0.50, None, &[]);
 const ROS: SakTal = sak("ros.png", 553., 760., (278., 640.), (278., 640.), 0.46, None, &[]);
-const RYGG: SakTal = sak("ryggsack.png", 543., 640., (272., 600.), (272., 600.), 0.52, None, &[]);
+const RYGG: SakTal = sak("ryggsack.png", 543., 640., (272., 600.), (272., 600.), 0.60, None, &[]);
 
 const SLAG: &[Slag] = &[
     // öppningen: svävar in i rymdhjälm och pekar rakt upp
@@ -75,7 +75,7 @@ const SLAG: &[Slag] = &[
     slag("g2", Sidan, 5.8, &[(0.4, "Men hur ska älgen komma dit upp?"), (3.9, "Stegen är ju hemma.")]),
     slag("g3", Sidan, 7.6, &[(0.6, "Kritan ritar något på R."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
     slag("g4", Sidan, 5.4, &[(0.5, "En raket!"), (2.1, "Raket börjar på R."), (3.9, "Tack, kritan!")]),
-    slag("g5", Sidan, 5.8, &[(1.7, "Tre, två, ett!")]),
+    slag("g5", Sidan, 5.5, &[(1.7, "Tre, två, ett!")]),
     // månen
     slag("g6", Sidan, 5.0, &[(0.8, "Nu är älgen på månen!")]),
     slag("g7", Sidan, 8.2, &[(1.7, "Radio."), (2.9, "Robot."), (4.1, "Ryggsäck."), (5.7, "Och en ros!")]),
@@ -92,11 +92,11 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [266.5, 194.5, 486.5, 410.], plagg_under: false,
     ting: [
-        Ting { bild: "radio", wh: [620., 518.], ord: "radio", tal: &RADIO, v: -6., ut: 1., hand: [950., 465.], slapp: [931., 455.] },
-        Ting { bild: "robot", wh: [636., 700.], ord: "robot", tal: &ROBOT, v: -4., ut: -1., hand: [950., 465.], slapp: [931., 455.] },
-        Ting { bild: "stege", wh: [640., 322.], ord: "stege", tal: &STEGE, v: 0., ut: 1., hand: [HEMMA - 80., 660.], slapp: [950., 465.] },
-        Ting { bild: "ros", wh: [553., 760.], ord: "ros", tal: &ROS, v: -8., ut: -1., hand: [950., 465.], slapp: [931., 455.] },
-        Ting { bild: "ryggsack", wh: [543., 640.], ord: "ryggsäck", tal: &RYGG, v: -4., ut: 1., hand: [950., 465.], slapp: [931., 455.] },
+        Ting { bild: "radio", wh: [620., 518.], ord: "radio", tal: &RADIO, v: -6., ut: 1., hand: [949., 443.], slapp: [926., 429.] },
+        Ting { bild: "robot", wh: [636., 700.], ord: "robot", tal: &ROBOT, v: -4., ut: -1., hand: [950., 420.], slapp: [926., 406.] },
+        Ting { bild: "stege", wh: [640., 322.], ord: "stege", tal: &STEGE, v: 0., ut: 1., hand: [HEMMA - 330., 740.], slapp: [950., 465.] },
+        Ting { bild: "ros", wh: [553., 760.], ord: "ros", tal: &ROS, v: -8., ut: -1., hand: [942., 440.], slapp: [916., 428.] },
+        Ting { bild: "ryggsack", wh: [543., 640.], ord: "ryggsäck", tal: &RYGG, v: -4., ut: 1., hand: [948., 400.], slapp: [924., 389.] },
     ],
     slag: SLAG,
     ja_s: [5.0, 4.0, 5.0, 2.2, 2.2],
@@ -130,7 +130,8 @@ const BIP_F2: [f64; 2] = [2.3, 4.5];      // s in i f2: roboten svarar inifrån
 const KNACK: [f64; 2] = [3.5, 3.85];
 const LYFTER: f64 = 3.3;                  // s in i g5
 const HOPP_G2: [f64; 2] = [1.5, 2.6];     // s in i g2: älgen hoppar mot månen
-const MANHOPP: [[f64; 4]; 2] = [[0.2, 2.0, 1520., 1130.], [2.3, 4.1, 1130., AX]];      // g6: [från s, till s, från x, till x]
+const MANHOPP: [[f64; 4]; 2] = [[0.2, 2.0, 1520., 1130.], [2.3, 4.1, 1130., AM]];      // g6: [från s, till s, från x, till x]
+const AM: f64 = 830.;                     // älgen på månen
 const UPP: [f64; 4] = [0.6, 1.8, 3.0, 4.4];       // s in i g7: hoppar ur väskan, framme 1,3 s senare
 const SVAV: f64 = 1.3;
 const PLATS: [[f64; 3]; 3] = [[1440., 985., 250.], [1190., 1000., 240.], [1790., 1000., 215.]];      // radion, roboten, ryggsäcken på månen: [x, foten, bredden]
@@ -163,7 +164,7 @@ fn vid_nosen<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, inre: Svgr<'a>, 
 }
 /// båda klövarna på det som ligger tvärs över magen (stegen), i riggens höjd y
 fn klovar_pa<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, y: f64) -> Svgr<'a> {
-    let en = |tr: &str| svgr!(<g transform={tr.to_string()}><g transform={format!("translate(-46 {:.2}) rotate(12 268 652)", y - 600.)}>{armbild(ctx)}</g></g>);
+    let en = |tr: &str| svgr!(<g transform={tr.to_string()}><g transform={format!("translate(24 {:.2}) rotate(12 268 652)", y - 600.)}>{armbild(ctx)}</g></g>);
     i_riggen(x, svgr!(<g transform={figuren(fp)}>{en("")}{en("translate(1023 0) scale(-1 1)")}</g>))
 }
 /// figurens egen arm göms bakom kroppen när en annan ritas
@@ -185,7 +186,7 @@ fn roboten<'a>(m: &M, ctx: &FFramesContext<'a, '_>, x: f64, fot: f64, b: f64, r:
 /// robotens steg i 2x: stela ryck. Ger x, vilket ben som är uppe och hur mycket
 fn rob_gang(s: f64) -> (f64, usize, f64) {
     const N: f64 = 8.; let u = kl(0., N, s / (RIDER / N)); let n = u.floor().min(N - 1.); let fr = u - n;
-    (mix(-420., ROB_X, (n + e(fr, 0.1, 0.65)) / N), n as usize % 2, if s < RIDER { puls(fr, 0.05, 0.75) } else { 0. })
+    (mix(-700., ROB_X, (n + e(fr, 0.1, 0.65)) / N), n as usize % 2, if s < RIDER { puls(fr, 0.05, 0.75) } else { 0. })
 }
 
 // ---- stegen ----
@@ -213,9 +214,9 @@ fn spelar(s: f64) -> f64 { 1. - STILLA.iter().map(|w| stund(s, w[0], w[1], 0.06)
 // ---- ryggsäcken på ryggen ----
 fn pa_ryggen<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, gung: f64) -> (Svgr<'a>, Svgr<'a>) {
     let tr = figuren(fp); let ut = -92. * fp.1.bas.rikt;
-    let bak = i_riggen(x, svgr!(<g transform={tr.clone()}>{bild(ctx, "ryggsack.png", [543., 640.], 512. + ut + 1.2 * gung, 566., 640., gung, [1., 1.], 1.)}</g>));
-    let rem = |sida: f64| { let q = |x: f64| 512. + sida * x; format!("M{:.1} 588 C{:.1} 640 {:.1} 700 {:.1} 716", q(150.), q(176.), q(196.), q(262.)) };
-    let fram = i_riggen(x, svgr!(<g transform={tr}>{[-1., 1.].map(|i| svgr!(<g><path d={rem(i)} fill="none" stroke="#2F6B3C" stroke-width="42" stroke-linecap="round" /><path d={rem(i)} fill="none" stroke="#4F9A57" stroke-width="30" stroke-linecap="round" /></g>)).to_vec()}</g>));
+    let bak = i_riggen(x, svgr!(<g transform={tr.clone()}>{bild(ctx, "ryggsack.png", [543., 640.], 512. + ut + 1.2 * gung, 570., 590., gung, [1., 1.], 1.)}</g>));
+    let rem = |sida: f64| { let q = |x: f64| 512. + sida * x; format!("M{:.1} 570 C{:.1} 616 {:.1} 690 {:.1} 728", q(152.), q(184.), q(206.), q(290.)) };
+    let fram = i_riggen(x, svgr!(<g transform={tr}><clipPath id="kroppen"><ellipse cx="511" cy="540" rx="256" ry="322" /></clipPath><g clip-path="url(#kroppen)">{[-1., 1.].map(|i| svgr!(<g><path d={rem(i)} fill="none" stroke="#2F6B3C" stroke-width="42" /><path d={rem(i)} fill="none" stroke="#4F9A57" stroke-width="30" /></g>)).to_vec()}</g></g>));
     (bak, fram)
 }
 
@@ -233,7 +234,7 @@ fn kullen<'a>(ctx: &FFramesContext<'a, '_>, t: f64, x0: f64) -> Svgr<'a> {
         {stjarnor(t, 0., -240., 640.)}
         <circle cx={MANE[0]} cy={MANE[1]} r={176. * and} fill="#FFF0BE" opacity="0.16" /><circle cx={MANE[0]} cy={MANE[1]} r={146. * and} fill="#FFF0BE" opacity="0.2" />
         {bild(ctx, "manen.png", [420., 420.], MANE[0], MANE[1], 236., 0., [1., 1.], 1.)}
-        <path d="M-900 800 C-500 640 100 610 700 690 C1200 750 1700 640 2300 660 C2800 670 3100 740 3300 800Z" fill="#8FA5B8" />
+        <path d="M-900 800 C-500 640 100 610 700 690 C1200 750 1700 640 2300 660 C2800 670 3100 740 3300 800 V900 H-900Z" fill="#8FA5B8" />
         <path d={format!("M-900 1700 V840 C-200 {y} 600 {y} 1200 {y} C1900 {y} 2700 {y} 3300 850 V1700Z", y = GOLVKANT)} fill="#8DB59A" /><path d={format!("M-900 840 C-200 {y} 600 {y} 1200 {y} C1900 {y} 2700 {y} 3300 850", y = GOLVKANT)} fill="none" stroke="#74A085" stroke-width="7" />
     </g>)
 }
@@ -247,7 +248,7 @@ fn manen<'a>(t: f64) -> Svgr<'a> {
         <linearGradient id="rymden" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#655DA6" /><stop offset="100%" stop-color="#9A90CE" /></linearGradient>
         <rect x="-900" y="-1000" width="4200" height="760" fill="#655DA6" /><rect x="-900" y="-241" width="4200" height="1100" fill="url(#rymden)" />
         {stjarnor(t, 0., -240., 900.)}
-        <g transform="translate(1130 -20)"><circle r="92" fill="#FFFFFF" /><circle r="84" fill="#6FB6DD" /><path d="M-62 -34 C-40 -70 6 -66 8 -40 C10 -20 -22 -22 -26 2 C-30 24 -62 14 -62 -34Z M14 18 C34 -4 70 4 66 30 C60 58 24 64 14 48 C6 38 6 28 14 18Z M-30 44 C-14 36 0 50 -8 66 C-18 72 -34 60 -30 44Z" fill="#86BF7C" /></g>
+        <g transform="translate(1960 0)"><circle r="92" fill="#FFFFFF" /><circle r="84" fill="#6FB6DD" /><path d="M-62 -34 C-40 -70 6 -66 8 -40 C10 -20 -22 -22 -26 2 C-30 24 -62 14 -62 -34Z M14 18 C34 -4 70 4 66 30 C60 58 24 64 14 48 C6 38 6 28 14 18Z M-30 44 C-14 36 0 50 -8 66 C-18 72 -34 60 -30 44Z" fill="#86BF7C" /></g>
         <path d="M-900 1700 V880 C-100 772 700 752 1200 760 C1900 770 2700 810 3300 890 V1700Z" fill="#F6DD92" /><path d="M-900 880 C-100 772 700 752 1200 760 C1900 770 2700 810 3300 890" fill="none" stroke="#E0BC62" stroke-width="7" />
         {krater(1180., 822., 96.)}{krater(-60., 862., 80.)}{krater(1990., 1080., 150.)}{krater(KRATER[0], KRATER[1], 104.)}
     </g>)
@@ -339,13 +340,13 @@ impl R_ {
             // sakerna svävar upp, rosen landar i handen och sjunker ner i kratern
             "g7" => { let landar = UPP[3] + SVAV; let i_handen = (landar..SJUNKER).contains(&s); let k = (0..3).map(|i| stund(s, UPP[i] + 0.4, UPP[i] + SVAV + 0.2, 0.2)).sum::<f64>().min(1.); let sista = stund(s, UPP[3], landar + 0.2, 0.2); let plant = stund(s, SJUNKER, 7.7, 0.2);
                 let fp = min(star_fp(mix(-0.3, 0.4, k) * (1. - plant), [0., 0.], t), "jatteglad", 1.); let fp = ser(fp, [mix(12. * k, -11., sista.max(plant)), mix(-6. * k, 12., plant) - 8. * sista], k.max(sista).max(plant));
-                let (f, mut p) = haller(fp, 50. - 7. * puls(s, landar, landar + 0.3), e(s, 4.6, 5.1) * (1. - e(s, 6.9, 7.3)), v_ros()); if !i_handen { p.bas.hall[0] = 0.; } (C0 + AX, (f, p), i_handen.then_some(&ROS)) }
+                let (f, mut p) = haller(fp, 50. - 7. * puls(s, landar, landar + 0.3), e(s, 4.6, 5.1) * (1. - e(s, 6.9, 7.3)), v_ros()); if !i_handen { p.bas.hall[0] = 0.; } (C0 + AM, (f, p), i_handen.then_some(&ROS)) }
             // dansar till radion. Klick: älgen stannar mitt i luften
             "g8" => { let h = alg_luft(s); let stilla = stund(s, KLICK[0], KLICK[1], 0.06); let tramp = stund(s, 4.0, 4.8, 0.15); let u = kl(0., 1., 4. * h);
                 let fp = min(min(star_fp(0., [0., 0.], t), "jatteglad", 1. - stilla), "overraskad", stilla); let ogon = lin(s, &[(2.4, 0.), (2.9, 0.), (3.1, 1.), (3.9, 1.), (4.1, 0.), (7.4, 0.)]);
                 let (f, p) = bas(bas(ser(fp, [0., 14. * ogon], stilla), |f, p| R.satt(f, p, 0, 60., u.max(stilla))), |f, p| R.satt(f, p, 1, 60., u.max(stilla))); let mut p = p; p.bas.lyft -= 250. * h; p.bas.ben = [18. * u; 2]; p.bas.luta += 6. * sv(tid_g8(s), 0.4375);
-                for i in 0..2 { p.bas.ben_y[i] -= 26. * tramp * (0.5 + 0.5 * sv(s + 0.125 * i as f64, 4.)); } p.bas.strack -= 0.05 * (puls(s, 1.15, 1.45) + puls(s, LAND_G8 - 0.05, LAND_G8 + 0.35)); (C0 + AX, (f, p), None) }
-            "h2" => (C0 + AX, vinka(min(star_fp(0., [0., 0.], t), "jatteglad", 1. - e(s, 2.6, 2.8)), s - 0.5, stund(s, 0.5, 5.8, 0.4)), None),
+                for i in 0..2 { p.bas.ben_y[i] -= 26. * tramp * (0.5 + 0.5 * sv(s + 0.125 * i as f64, 4.)); } p.bas.strack -= 0.05 * (puls(s, 1.15, 1.45) + puls(s, LAND_G8 - 0.05, LAND_G8 + 0.35)); (C0 + AM, (f, p), None) }
+            "h2" => (C0 + AM, vinka(min(star_fp(0., [0., 0.], t), "jatteglad", 1. - e(s, 2.6, 2.8)), s - 0.5, stund(s, 0.5, 5.8, 0.4)), None),
             _ => return None,
         };
         Some(Some((x, fp, sak)))
@@ -363,7 +364,7 @@ impl Bokstav for R_ {
     fn film(&self) -> Film { FILM }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
-        match id { "2x" => Some([960., 420., 0.76]), "3d" => Some([HEMMA - 40., 650., 1.45]), "4x" => Some([HEMMA - 20., 545., 1.4]),
+        match id { "2x" => Some([960., 340., 0.74]), "3d" => Some([HEMMA - 40., 650., 1.45]), "4x" => Some([HEMMA - 20., 545., 1.4]),
             "g5" => Some([B0 + 1330., 450., 0.9]), "g6" | "g7" | "g8" | "h2" => Some([C0 + 900., 470., 0.8]), _ => None }
     }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { if t >= m.t0("g6") - 1e-4 { C0 + m.f.vaska_ute } else if t >= m.t0("g5") - 1e-4 { B0 - 2500. } else { m.vaskan_x(t) } }
@@ -394,6 +395,8 @@ impl Bokstav for R_ {
         let ut = |hz: f64, tid: f64| sv(s, hz) * (1. - kl(0., 1., s / tid));
         match i { 1 => [0., -10. * ut(1.9, 1.0).abs(), 6. * ut(1.9, 1.2)], 2 => [0., -16. * puls(s, 0.45, 0.75), 0.], 4 => [0., 0., 7. * ut(0.8, 1.6)], _ => [0., 6. * e(s, 0.1, 0.5), 3. * ut(1.4, 0.8)] }
     }
+    /// radion spelar själv: filmens musik är tyst från bruset till närbilden, och under hela dansen på månen
+    fn tyst(&self, m: &M) -> Vec<[f64; 2]> { vec![[m.t0("1b") + 0.45, m.t0("1d")], [m.t0("g8") + 0.05, m.t0("h1") - 0.2]] }
     fn landljud(&self, _m: &M, i: usize) -> Option<(&'static str, f64)> { match i { 1 => Some(("lampa-klick-2", 0.6)), _ => None } }
 
     fn plagget<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, plagg: Svgr<'a>) -> Svgr<'a> {
@@ -438,7 +441,7 @@ impl Bokstav for R_ {
         if t < m.t0("g5") - 1e-4 { l.fram.extend(tuvor(ctx, t, 0.)); return l; }
         if id == "g5" {
             // hornen dyker upp i fönstret, sedan ansiktet. Raketen skakar och lyfter i ett moln
-            let upp = e(s, 0.5, 0.85) * 0.42 + e(s, 1.15, 1.45) * 0.58; let a = (s - LYFTER).max(0.); let y = 240. * a * a; let skak = 1.1 * sv(s, 8.) * stund(s, 2.2, LYFTER + 1.0, 0.4);
+            let upp = e(s, 0.35, 0.65) * 0.56 + e(s, 1.15, 1.45) * 0.44; let a = (s - LYFTER).max(0.); let y = 240. * a * a; let skak = 1.1 * sv(s, 8.) * stund(s, 2.2, LYFTER + 1.0, 0.4);
             let (f, mut p) = min(min(star_fp(0., [0., 0.], t), "jatteglad", 1. - stund(s, LYFTER - 0.1, LYFTER + 0.6, 0.1)), "overraskad", stund(s, LYFTER - 0.1, LYFTER + 0.6, 0.1)); p.golv = vec![0., 0., 0.]; p.bas.luta += 2. * sv(s, 0.6);
             let [px, py, pb, ph] = FILM.plagg; let glas = |namn: &str| ctx.get_image(namn).map(|im| svgr!(<image href={im.href()} x={px} y={py} width={pb} height={ph} />)); const K: f64 = 0.50;
             let alg = svgr!(<g transform={format!("translate({} {:.2}) scale({K}) translate(-510 -392)", FONSTER[0], FONSTER[1] + 6. + 330. * (1. - upp))}>{ella::rita_plagg(ctx, &f, &p, ella::Sak::Ingen, Svgr::empty(), svgr!(<g>{glas("glas.png")}{glas("plagg.png")}</g>))}</g>);
@@ -446,7 +449,7 @@ impl Bokstav for R_ {
                 Some(svgr!(<circle cx={B0 + RAKET_X + sida * (40. + (150. + 34. * (i % 5.)) * q)} cy={MARK - if bak { 10. } else { -34. } - 70. * q * (0.4 + 0.3 * (i % 3.))} r={26. + (52. + 9. * (i % 4.)) * q} fill={if bak { "#EFE6F4" } else { "#FFFBF2" }} stroke="#D9CBE3" stroke-width="4" opacity={1. - e(u, 0.55, 1.)} />)) }).collect() };
             l.bak.push(m.skugga(B0 + RAKET_X, MARK + 12., 300. * (1. - e(a, 0., 1.)), 11., 0.12)); l.bak.push(svgr!(<g>{rok(10, 2.3, true)}</g>));
             l.mellan.push(raketen(ctx, B0 + RAKET_X + 3. * skak, MARK + 8. - y, RK, skak, alg));
-            l.fram.push(svgr!(<g>{rok(16, 2.5, false)}</g>)); l.fram.extend(tuvor(ctx, t, B0)); return l;
+            l.fram.push(svgr!(<g>{rok(16, 2.5, false)}</g>)); return l;
         }
         // ---- månen ----
         l.bak.push(m.skugga(C0 + 1660., 862., 170., 11., 0.12)); l.bak.push(raketen(ctx, C0 + 1660., 866., 0.70, 0., Svgr::empty()));
@@ -460,13 +463,13 @@ impl Bokstav for R_ {
                 l.mellan.push(roboten(m, ctx, C0 + px, fot, b, Rob { lyft: 46. * g.abs() * dansar, luta: 7. * g * dansar, arm: [70. * dansar * g.abs() + vink * (118. + 18. * sv(h2, 1.5)), 60. * dansar * g.abs() + tr * (104. - 14. * ner)], titt: [0.9 * tr - 0.7 * tittar, -0.6 * tittar], huvud: 6. * g * dansar - 5. * tittar, tryck: d + 0.6 * ner, ..Rob::default() }));
                 continue;
             }
-            let [x, y] = kurva([C0 + 130., MARK - 60.], [C0 + px, fot - h / 2.], u, [560., 620., 640.][i]);
+            let [x, y] = kurva([C0 + 130., MARK - 60.], [C0 + px, fot - h / 2.], u, [900., 900., 900.][i]);
             let spel = if i == 0 { let k = stund(g8, 0.1, KLICK[0], 0.05) + stund(g8, KLICK[1], 7.4, 0.05); 0.04 * k * (2. * PI * (tid_g8(g8) - 0.1) / TAKT).sin() } else { 0. }; let tryck = if i == 0 { puls(g8, KLICK[0] - 0.05, KLICK[0] + 0.25) + puls(g8, KLICK[1] - 0.05, KLICK[1] + 0.25) } else { 0. };
             let sak = sakbild(ctx, tg, x, y + 0.5 * h * (0.1 * d + 0.06 * tryck - spel), b, [14., -12., 10.][i] * (PI * u).sin(), [sk * (1. + 0.06 * d), sk * (1. - 0.1 * d - 0.06 * tryck + spel)]);
             if u < 0.1 { l.i_vaskan.push(sak); } else if u < 1. { l.fram.push(sak); } else { l.mellan.push(m.skugga(C0 + px, fot - 2., b * 0.42, 9., 0.15)); l.mellan.push(sak); }
         }
         // rosen: upp ur väskan till handen, och sakta ner i kratern
-        let tg = &m.f.ting[3]; let hand = [tg.hand[0] - HEMMA + C0 + AX, tg.hand[1]]; let b_hand = tg.wh[0] * tg.tal.skala * ES; let a = (g7 - UPP[3]) / SVAV; let ner = (g7 - SJUNKER) / 1.0;
+        let tg = &m.f.ting[3]; let hand = [tg.hand[0] - HEMMA + C0 + AM, tg.hand[1]]; let b_hand = tg.wh[0] * tg.tal.skala * ES; let a = (g7 - UPP[3]) / SVAV; let ner = (g7 - SJUNKER) / 1.0;
         if (0. ..1.).contains(&a) { let [x, y] = kurva([C0 + 130., MARK - 105.], hand, a, 170.); let sak = sakbild(ctx, tg, x, y, b_hand, tg.v * a - 14. * (PI * a).sin(), [0.8 + 0.2 * a; 2]); if a < 0.18 { l.i_vaskan.push(sak); } else { l.fram.push(sak); } }
         if ner >= 0. { let u = e(ner, 0., 1.); let h = b_hand * tg.wh[1] / tg.wh[0]; let x = mix(hand[0], C0 + KRATER[0], u) + 16. * sv(u, 1.) * (1. - u); let y = mix(hand[1], KRATER[1] + 26. - h / 2., u); let v = mix(tg.v, 0., u) + 1.6 * sv(t, 0.2) * u;
             let vajar = svgr!(<g><clipPath id="kratern"><rect x={C0 - 900.} y="-1000" width="4200" height={1000. + KRATER[1] + 8.} /></clipPath><g clip-path="url(#kratern)">{sakbild(ctx, tg, x, y, b_hand, v, [1., 1.])}</g></g>);
@@ -481,7 +484,7 @@ impl Bokstav for R_ {
         let mut l = vec![];
         for i in 0..3 { l.extend([fx("hopp-mjuk-1", at("a1", i as f64 + 0.05), 0.5), fx("landa-mjuk-1", at("a1", i as f64 + 1.0), 0.6)]); }
         // radion: klick, brus, musiken som stannar och börjar igen (ljud/radion-1.m4a, klippt efter STILLA)
-        l.extend([fx("lampa-klick-3", at("1b", 0.3), 0.7), egen("brus.m4a", at("1b", 0.4), 0.25), egen("radion-1.m4a", at("1b", BORJAR), 0.5)]);
+        l.extend([fx("lampa-klick-3", at("1b", 0.3), 0.7), egen("brus.m4a", at("1b", 0.4), 0.25), egen("radion-1.m4a", at("1b", BORJAR), 0.2)]);
         for w in STILLA { l.push(fx("lampa-klick-2", at("1x", w[0]), 0.9)); } l.extend([fx("lampa-klick-3", at("1x", STILLA[0][1] - 0.03), 0.7), fx("fniss-5", at("1x", 6.0), 0.5)]);
         // roboten: tunga små steg och bip
         l.extend(bip(at("2b", 0.3), 0.6)); l.extend(bip(at("2b", 1.9), 0.9));
@@ -496,13 +499,13 @@ impl Bokstav for R_ {
         // inifrån väskan
         l.extend(bip(at("f2", BIP_F2[0]), 0.7)); l.extend(bip(at("f2", BIP_F2[1]), 0.7)); for (i, k) in KNACK.iter().enumerate() { l.push(fx(&format!("knack-{}", i + 1), at("f2", *k), 0.8)); } l.push(fx("fniss-8", at("f2", 5.4), 0.5));
         // kullen och starten
-        l.push(matta("effekter/syrsor/syrsor-1.m4a", at("g1", 0.), at("g5", 5.8), 0.07, 1.5, 0.8));
+        l.push(matta("effekter/syrsor/syrsor-1.m4a", at("g1", 0.), at("g5", 5.5), 0.07, 1.5, 0.8));
         for a in HOPP_G2 { l.extend([fx("hopp-mjuk-1", at("g2", a), 0.6), fx("landa-mjuk-1", at("g2", a + 0.75), 0.7)]); }
         l.extend([fx("pop-2", at("g5", 0.6), 0.6), fx("pop-3", at("g5", 1.2), 0.5), json!({ "fil": "assets/ljud/effekter/raket-start/raket-start-2.m4a", "t": at("g5", 2.5), "vol": 0.35, "langd": 3.3, "fade": 0.5 })]);
         // månen
         for h in MANHOPP { l.extend([fx("hopp-mjuk-1", at("g6", h[0]), 0.7), fx("landa-mjuk-1", at("g6", h[1]), 0.8)]); }
         l.push(fx("lampa-klick-3", at("g7", 0.2), 0.7)); for i in 0..4 { l.extend([fx(&format!("boing-{}", i + 1), at("g7", UPP[i]), 0.35), fx("landa-mjuk-1", at("g7", UPP[i] + SVAV), 0.7)]); } l.push(fx("xylofon-c", at("g7", UPP[1] + SVAV + 0.2), 0.2)); l.push(fx("puff-2", at("g7", SJUNKER + 0.95), 0.5));
-        l.extend([egen("radion-2.m4a", at("g8", 0.1), 0.5), fx("lampa-klick-2", at("g8", KLICK[0]), 0.9), fx("lampa-klick-3", at("g8", KLICK[1] - 0.03), 0.8), fx("landa-mjuk-1", at("g8", LAND_G8), 0.8), fx("fniss-4", at("g8", 6.3), 0.5)]);
+        l.extend([egen("radion-2.m4a", at("g8", 0.1), 0.2), fx("lampa-klick-2", at("g8", KLICK[0]), 0.9), fx("lampa-klick-3", at("g8", KLICK[1] - 0.03), 0.8), fx("landa-mjuk-1", at("g8", LAND_G8), 0.8), fx("fniss-4", at("g8", 6.3), 0.5)]);
         l.extend(bip(at("h2", 1.9), 0.6));
         l
     }

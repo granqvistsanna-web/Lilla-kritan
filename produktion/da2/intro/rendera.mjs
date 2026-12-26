@@ -3,8 +3,9 @@
 //   bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs <film.mp4> --har-intro [-o ut.mp4]   en film som redan har det gamla introt (Dinoland 1):
 //       det nya läggs över på samma tider, filmens ljud (med jingeln från 0:00) och längd rörs inte
 //   bash verktyg/rendera-plats.sh node produktion/da2/intro/rendera.mjs                      prov: introt över en stillbild (dinoland-intro-prov.mp4)
-//   … --flyg flyg/variant-b.mp4   ett annat färdigt flygklipp ur varianter.py (1920 × 1080, 30 bilder/s, redan i introts takt) i stället för flyg/flygturen.mp4
-// Flygklippet är variant F (Sanna 24/12: "Use F, with the flying dino over the title"): rosa dinon går mot fruktpalmen, flygdinon ovanför titeln. Görs om med: uv run varianter.py flow flygdino -o flyg/flygturen.mp4
+//   … --flyg flyg/variant-b.mp4   ett annat färdigt flygklipp ur varianter.py (1920 × 1080, 30 bilder/s, redan i introts takt) i stället för flyg/flygturen-j4.mp4
+// Flygklippet är J4 (Sanna 26/12: "Använd J4"; J3 putsad en gång till): från dammen i kvällssol, båda dinorna på stranden, trollsländan lågt över vattnet, flygödlan och tre kritmoln vid titeln.
+// Görs om med: uv run rikare.py j4 -o flyg/flygturen-j4.mp4. J3 ligger kvar som flyg/flygturen-j3.mp4 och variant F som flyg/flygturen.mp4 (--flyg flyg/flygturen.mp4)lygdino -o flyg/flygturen.mp4
 // Avsnittet ska vara renderat utan egen titel (Dinoland 1: &utanintro) och ha sitt färdiga ljud. Raden under titeln: --avsnitt "Episode 2", "Folge 2", "Odcinek 2".
 import { createServer } from 'node:http'; import { readFile, mkdtemp, rm } from 'node:fs/promises'; import { existsSync } from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { join, extname, dirname, resolve } from 'node:path'; import { homedir, tmpdir } from 'node:os'; import { fileURLToPath } from 'node:url';
@@ -13,7 +14,7 @@ const HAR = dirname(fileURLToPath(import.meta.url)), ROT = join(HAR, '../../..')
 const A = process.argv.slice(2), flagga = n => { const i = A.indexOf(n); return i >= 0 ? A.splice(i, 2)[1] : null; };
 const HAR_INTRO = A.includes('--har-intro') && !!A.splice(A.indexOf('--har-intro'), 1), UT_ARG = flagga('-o'), UNDER = flagga('--avsnitt') ?? 'Avsnitt 1', FLYG_ARG = flagga('--flyg'), AVSNITT = A[0] ? resolve(A[0]) : null;
 const UT = UT_ARG ? resolve(UT_ARG) : AVSNITT ? AVSNITT.replace(/\.mp4$/, '-med-intro.mp4') : join(HAR, 'dinoland-intro-prov.mp4');
-const FLYG = resolve(FLYG_ARG ?? join(HAR, 'flyg/flygturen.mp4')), JINGEL = join(ROT, 'assets/ljud/musik/dino/dino-jingel-b.m4a'), PROVBILD = join(HAR, 'avsnitt-prov.jpg');
+const FLYG = resolve(FLYG_ARG ?? join(HAR, 'flyg/flygturen-j4.mp4')), JINGEL = join(ROT, 'assets/ljud/musik/dino/dino-jingel-b.m4a'), PROVBILD = join(HAR, 'avsnitt-prov.jpg');
 for (const f of [FLYG, JINGEL, AVSNITT ?? PROVBILD]) if (!existsSync(f)) { console.error('saknas:', f); process.exit(1); }
 if (HAR_INTRO && !AVSNITT) { console.error('--har-intro behöver en film'); process.exit(1); }
 if (AVSNITT === UT) { console.error('ut-filen är samma som avsnittet'); process.exit(1); }

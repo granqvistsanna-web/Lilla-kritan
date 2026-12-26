@@ -159,6 +159,8 @@ pub trait Bokstav: Send + Sync {
     fn kast(&self, _m: &M, _i: usize, _u: f64) -> [f64; 3] { [0.; 3] }
     /// saken uppifrån, utöver motorns (s från landningen, negativt i fallet, som börjar vid −0,7): [x, y, grader]. En liten rörelse efteråt
     fn i_facket(&self, _m: &M, _i: usize, _s: f64) -> [f64; 3] { [0.; 3] }
+    /// bakgrundsmusiken tystnar [från, till] (s i filmen), t.ex. när något i bilden spelar egen musik (R: radion). Tonas på 0,25 s och börjar om från början efteråt
+    fn tyst(&self, _m: &M) -> Vec<[f64; 2]> { vec![] }
     /// sakens eget ljud när den har landat, i stället för motorns pling: (namn, styrka)
     fn landljud(&self, _m: &M, _i: usize) -> Option<(&'static str, f64)> { None }
     /// bokstavens egna toner utöver motorns: (tid, 1 glad / 2 ja / 3 nej / 4 hejda, växer den)

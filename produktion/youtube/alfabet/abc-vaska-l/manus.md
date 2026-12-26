@@ -123,3 +123,14 @@ Sex hela tagningar med Malin (Eleven v4, som i [`../packa-b/inspelning.md`](../p
 | **Summa** | | **62** | **1 769** |
 
 **Inspelningen väntar på Sannas ja till tecknen.**
+
+## Ändrat i scenen (26/12, förhandsvisningen `ABC-l4`)
+
+Replikerna är desamma. Det här skiljer sig i bild från manuset ovan:
+
+- **När lyktan slocknar** blir hela rummet svagt mörkblått, aldrig svart. Älgen, L:et och lyktan syns hela tiden.
+- **Löken** kommer in i handen, och gnuggandet mot magen är en egen närbild.
+- **Flygplanet** far upp bakom älgens horn och ut åt höger, så att det aldrig går framför ansiktet.
+- **Lastbilen** kör förbi framför väskan. *"En liten, liten lastbil!"* har en egen närbild vid golvet.
+- **Luftballongen:** linorna är förlängda så att älgen får plats med hornen. Kritan ritar hela konturen först och mellanrummen mellan linorna sist.
+- **Lejonet och lastbilen** hoppar bakom älgen till korgens andra sida. Lastbilen hänger i ett rep på utsidan, som lyktan.

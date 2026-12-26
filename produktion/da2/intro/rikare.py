@@ -11,7 +11,7 @@ HAR = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]
 def flagga(n):
     if n not in A: return None
     i = A.index(n); v = A[i + 1]; del A[i:i + 2]; return v
-UT, RUTOR = flagga('-o'), flagga('--rutor'); V, PUTS = A[0][:1], A[0][1:]   # j2, j3: J med finputsen i puts.py (2 = ljus och kontrast, 3 = dalbilden omljussatt i Flow och kritmoln)
+UT, RUTOR = flagga('-o'), flagga('--rutor'); V, PUTS = A[0][:1], A[0][1:]; P4 = PUTS == '4'; P3 = PUTS == '3' or P4   # j2, j3, j4: J med finputsen i puts.py (2 = ljus och kontrast, 3 = dalbilden omljussatt i Flow och kritmoln, 4 = j3 putsad en gång till)
 W, H, FPS, N = 1920, 1080, 30, 192
 kl = lambda x: min(1., max(0., x)); mjukk = lambda x: kl(x) ** 2 * (3 - 2 * kl(x))
 D = json.load(open(f'{HAR}/lager/data.json'))
@@ -52,19 +52,21 @@ def kurva(P):   # mjuka kurvor genom punkterna: x, y och storlek per bild
 FLYG = kurva(VAR['bana'])
 TROLL = np.array(D['troll']['vag'], float)   # trollsländans bana: som i G
 if V == 'j':
-    DAL = cv2.resize(cv2.imread(f'{HAR}/flyg/rikare/dal-j{"3" if PUTS == "3" else ""}.jpeg'), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); TROLLJ = np.array(D['troll-j']['vag'], float)
+    DAL = cv2.resize(cv2.imread(f'{HAR}/flyg/rikare/dal-j{"3" if P3 else ""}.jpeg'), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); TROLLJ = np.array(D['troll-j']['vag'], float)
     # vulkanens rökmoln är nästan himmelsfärgat och måste följa med marken när kameran lyfts
     ROK = np.zeros((H, W), np.uint8); q = DAL[385:480, 1310:1440]; e = cv2.GaussianBlur(np.abs(q - np.median(DAL[385:480, 1180:1300], axis=1, keepdims=True)).max(2), (0, 0), 1.5) > 9
     e = cv2.morphologyEx(e.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); c, _ = cv2.findContours(e, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); cv2.drawContours(e, [k for k in c if cv2.contourArea(k) > 60], -1, 1, -1); ROK[385:480, 1310:1440] = e
     if PUTS:
         import puts
-        if PUTS == '3':   # masken mäts mot den första dalbilden; mörka fläckar i dammens nederkant (palmkronans spegling, avskuren av bildkanten) målas över
+        if P3:   # masken mäts mot den första dalbilden; mörka fläckar i dammens nederkant (palmkronans spegling, avskuren av bildkanten) målas över
             DAL0 = cv2.resize(cv2.imread(f'{HAR}/flyg/rikare/dal-j.jpeg'), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); q = DAL[1000:, 600:1250]
             fl = cv2.dilate((cv2.GaussianBlur(q, (0, 0), 2).sum(2) < np.median(q.sum(2), axis=1, keepdims=True) - 40).astype(np.uint8), np.ones((15, 15), np.uint8)); fl[:25] = 0
             DAL[1000:, 600:1250] = cv2.inpaint(q.astype(np.uint8), fl, 9, cv2.INPAINT_TELEA)
-        MSK = puts.masker(DAL0, ROK, DAL) if PUTS == '3' else puts.masker(DAL, ROK); MARK = 1 - MSK['himmel']; SPEGEL = puts.spegelkartor(MSK)
+            if P4: DAL = puts.dammkant(DAL)
+        MSK = puts.masker(DAL0, ROK, DAL) if P3 else puts.masker(DAL, ROK); MARK = 1 - MSK['himmel']; SPEGEL = puts.spegelkartor(MSK)
         DALG, SPEGELSTYRKA, SOL = (puts.gradera(DAL, MSK), 1., puts.solsken(MSK)) if PUTS == '2' else (DAL, .5, puts.solsken(MSK, .4))
-        if PUTS == '3': k = MSK['mark'][..., None]; lj = 255 * (DAL / 255) ** .88; lj += (lj - lj.mean(2, keepdims=True)) * .06; DALG = DAL + (lj - DAL) * k   # Flows mark är lite mörk för en film för små barn: ljusare, en aning mer färg
+        if P3: k = MSK['mark'][..., None]; lj = 255 * (DAL / 255) ** .88; lj += (lj - lj.mean(2, keepdims=True)) * .06; DALG = DAL + (lj - DAL) * k   # Flows mark är lite mörk för en film för små barn: ljusare, en aning mer färg
+        if P4: DALG = puts.gradera4(DALG, MSK, DAL); LJUS = puts.markljus(DALG)
 def skugga(b, x, y, rx, ry, mork, farg):
     m = np.zeros((H, W), np.float32); cv2.ellipse(m, (int(x * 8), int(y * 8)), (int(rx * 8), int(ry * 8)), 0, 0, 360, 1, -1, cv2.LINE_AA, 3); m = cv2.GaussianBlur(m, (0, 0), max(3, ry * .45))[..., None] * mork
     return b * (1 - m) + b * m * np.array(farg, np.float32)
@@ -76,10 +78,14 @@ pa = lambda b, L: b * (1 - L[..., 3:]) + L[..., :3] * 255
 def strand2(k):   # som strand, med ett ljus: skuggorna först, sedan dinorna, speglingen i dammen, glittret och trollsländan
     t = k / FPS; b = DALG.copy(); F = []
     for vem, x, y, pxm, fart in (('lilla', 590, 836, 150, .25), ('rosa', 880, 827, 156, .27)):
-        x += fart * pxm * t; r = pxm / 175; L = figur(vem, min(k, 95), x, y, pxm); F.append(L)
+        x += fart * pxm * t; r = pxm / 175; L = figur(vem, min(k, 95), x, y, pxm)
+        if P4: L = puts.i_markens_ljus(L, LJUS, x, y, pxm)
+        F.append(L)
         b = puts.slagskugga(skugga(b, x - 14 * r, y + 1, 84 * r, 11 * r, .5, (.55, .72, .62)), L[..., 3], y, MSK)
     for L in F: b = pa(b, L)
-    b = glitter(puts.spegla(b, SPEGEL, SPEGELSTYRKA), t); k = min(k, len(TROLLJ) - 1); x, y = TROLLJ[k]
+    b = puts.spegla(b, SPEGEL, SPEGELSTYRKA)
+    if P4: b = puts.spegla_figurer(b, F, SPEGEL)
+    b = glitter(b, t); k = min(k, len(TROLLJ) - 1); x, y = TROLLJ[k]
     return pa(skugga(b, x - 25, 985, 62, 8, .42, (.62, .60, .55)), figur('troll-j', k, x, y, D['troll-j']['banpxm']))
 def strand(k):   # dalen med dinorna som går och trollsländan lågt över vattnet, allt fast i marken
     if PUTS: return strand2(k)
@@ -93,7 +99,7 @@ if LYFT:   # himlen utan mark, som i `stig` i varianter.py: klippets egen himmel
     rad = np.median(F0[:, 1150:1200], axis=1); rad[430:] = rad[425:430].mean(0); fri = 200; tex = F0[8:fri + 8] - cv2.GaussianBlur(F0[8:fri + 8], (0, 0), 25)
     H0 = np.repeat(cv2.GaussianBlur(rad[:, None], (1, 61), 0).reshape(H, 1, 3), W, 1)
     for y in range(0, H, fri): n = min(fri, H - y); H0[y:y + n] += tex[:n] if (y // fri) % 2 == 0 else tex[::-1][:n]
-    if PUTS == '3': H0 = puts.himmel_utan_mark(DAL, MSK); MOLN = puts.moln_ur(f'{HAR}/flyg/rikare/himmel-moln-j3.jpeg')   # j3: dalbildens egen himmel, och kritmoln i sluthimlen
+    if P3: H0 = puts.himmel_utan_mark(DAL, MSK); MOLN = puts.moln_ur(f'{HAR}/flyg/rikare/himmel-moln-j3.jpeg'); MOLN = puts.tre_moln(MOLN) if P4 else MOLN   # j3: dalbildens egen himmel, och kritmoln i sluthimlen
     skjut = lambda h, d: cv2.warpAffine(h, np.array([[1, 0, 0], [0, 1, d]], float), (W, H), borderMode=cv2.BORDER_REFLECT)
 def lyft(f, t):
     t0, l = LYFT; u = mjukk((t - t0) / l); dy = 1010 * u; f = f.astype(np.float32)
@@ -106,7 +112,7 @@ def lyft(f, t):
     if hv < 1: e = cv2.GaussianBlur(cv2.dilate(mark, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 2)[..., None]; him = him * hv + (f * (1 - e) + H0 * e) * (1 - hv)
     M = np.array([[1, 0, 0], [0, 1, dy]], float); a = cv2.warpAffine(a, M, (W, H))[..., None]
     if PUTS: him = him + cv2.warpAffine(SOL, M, (W, H))
-    if PUTS == '3':   # molnen kommer med sluthimlen, sjunker lite långsammare än den och driver sakta åt höger
+    if P3:   # molnen kommer med sluthimlen, sjunker lite långsammare än den och driver sakta åt höger
         ml = cv2.warpAffine(MOLN, np.array([[1, 0, 7 * (t - 4.5)], [0, 1, -330 * (1 - mjukk((t - t0) / (l + 1.3)))]]), (W, H)) * w; him = him * (1 - ml[..., 3:]) + ml[..., :3] * 255
     return him * (1 - a) + cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE) * a
 

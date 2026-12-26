@@ -121,31 +121,38 @@ fn filten<'a>(ctx: C<'_, 'a, '_>, x: f64, k: f64, z: f64) -> S<'a> {
     </g>)
 }
 
-// ---- målarhinken ----
-/// tisdagens målarhink med röd färg (Sanna 2026-12-26: "add paintbucket"), ritad i kod som papperet och filten: en plåthink med handtag, färgen
-/// syns i öppningen och en droppe har runnit över kanten. (x, y) = bottnens mitt på golvet
-fn hinken<'a>(ctx: C<'_, 'a, '_>, x: f64, y: f64, z: f64) -> S<'a> {
-    const KROPP: &str = "M-78 -118 L-65 -11 Q-63 0 -50 0 L50 0 Q63 0 65 -11 L78 -118 Z";
-    const HANDTAG: &str = "M-73 -122 C-80 -208 80 -208 73 -122";
-    const DROPPE: &str = "M-44 -112 C-45 -84 -40 -60 -30 -60 C-20 -60 -17 -84 -15 -108 Z";
+// ---- färgburken ----
+/// tisdagens färgburk med röd färg (Sanna 2026-12-26: "add paintbucket", sedan "more like colouring tub for preschool paint"): en låg, bred
+/// plastburk med tjock kant, som förskolans färgburkar, ritad i kod som papperet och filten. (x, y) = bottnens mitt på golvet.
+/// del 0 = hela burken med skugga; 1 och 2 = bara det som är framför penseln (allt nedanför mynningens mitt), ritat efter penseln och,
+/// när älgen håller i penseln, efter älgen: borsten står nere i färgen och syns aldrig utanpå burken.
+fn burken<'a>(ctx: C<'_, 'a, '_>, x: f64, y: f64, z: f64, del: usize) -> S<'a> {
+    const KROPP: &str = "M-75 -100 L-62 -12 Q-60 0 -47 0 L47 0 Q60 0 62 -12 L75 -100 Z";
+    const KANT: &str = "M-80 -104 L-80 -90 A80 20 0 0 0 80 -90 L80 -104 Z";   // den tjocka kanten runt mynningen
+    const DROPPE: &str = "M-47 -97 C-48 -72 -44 -46 -34 -46 C-24 -46 -21 -72 -20 -97 Z";
     let kr = 3. / z + 2.;   // den vita kanten: 3 px i bild + 1 % av höjden
-    svgr!(<g>{skugga(x, y + 2., 96., 11.)}<g transform={format!("translate({x} {y})")} filter="url(#boil-v)">
-        <g fill="#fff" stroke="#fff" stroke-width={2. * kr} stroke-linejoin="round"><path d={KROPP} /><ellipse cx="0" cy="-118" rx="80" ry="21" /></g>
-        <path d={HANDTAG} fill="none" stroke="#fff" stroke-width={9. + 2. * kr} stroke-linecap="round" />
-        <path d={HANDTAG} fill="none" stroke="#8C9DB0" stroke-width="9" stroke-linecap="round" />
-        <path d={KROPP} fill="#BCCAD9" />
-        <clipPath id="hinkform"><path d={KROPP} /></clipPath>
-        <g clip-path="url(#hinkform)">
-            <path d="M-52 -118 L-44 0 L-22 0 L-28 -118 Z" fill="#DDE5EE" opacity="0.75" />
-            <path d="M40 -118 L34 0 L66 0 L80 -118 Z" fill="#A3B4C6" opacity="0.6" />
-            <path d="M-70 -30 Q0 -18 70 -30" fill="none" stroke="#9EAFC2" stroke-width="5" stroke-linecap="round" />
+    let (form, fram) = (format!("burkform{del}"), format!("burkfram{del}"));
+    let burk = svgr!(<g filter="url(#boil-v)">
+        <g fill="#fff" stroke="#fff" stroke-width={2. * kr} stroke-linejoin="round"><path d={KROPP} /><path d={KANT} /><ellipse cx="0" cy="-104" rx="80" ry="20" /></g>
+        <path d={KROPP} fill="#45B3AC" />
+        <clipPath id={form.clone()}><path d={KROPP} /></clipPath>
+        <g clip-path={format!("url(#{form})")}>
+            <path d="M-54 -104 L-45 0 L-24 0 L-30 -104 Z" fill="#8FDCD4" opacity="0.7" />
+            <path d="M38 -104 L33 0 L66 0 L80 -104 Z" fill="#2F938D" opacity="0.6" />
+            <path d="M-80 -82 A80 20 0 0 0 80 -82" fill="none" stroke="#2F938D" stroke-width="7" opacity="0.55" />
             <g opacity="0.3">{bild(ctx, "vaggkorn.png", [-512., -600., 1024., 1024.])}</g>
         </g>
-        <ellipse cx="0" cy="-118" rx="80" ry="21" fill="#9EAFC2" />
-        <ellipse cx="0" cy="-117" rx="69" ry="14.5" fill="#E04A37" />
-        <path d="M-46 -121 Q-10 -129 30 -124" fill="none" stroke="#F0735F" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+        <path d={KANT} fill="#6CCBC3" />
+        <ellipse cx="0" cy="-104" rx="80" ry="20" fill="#9DE3DC" />
+        <ellipse cx="0" cy="-103.5" rx="68" ry="14.5" fill="#2A827D" />
+        <ellipse cx="0" cy="-102" rx="64" ry="12.5" fill="#E04A37" />
+        <path d="M-44 -107 Q-10 -114 28 -110" fill="none" stroke="#F0735F" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
         <path d={DROPPE} fill="#E04A37" />
-    </g></g>)
+        <path d="M-41 -88 Q-42 -70 -38 -58" fill="none" stroke="#F0735F" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+    </g>);
+    if del == 0 { return svgr!(<g>{skugga(x, y + 2., 98., 11.)}<g transform={format!("translate({x} {y})")}>{burk}</g></g>); }
+    svgr!(<g transform={format!("translate({x} {y})")}><clipPath id={fram.clone()}><rect x="-130" y={-BURK_H + 2.} width="260" height="160" /></clipPath>
+        <g clip-path={format!("url(#{fram})")}>{burk}</g></g>)
 }
 
 impl Filmen {
@@ -205,8 +212,9 @@ impl Video for Filmen {
                 <g transform={format!("translate({x} {y})")}><g filter="url(#penselstreck)">
                     <clipPath id="hjartform"><path d={linje(&konturen) + "Z"} /></clipPath>
                     <g clip-path="url(#hjartform)">{if f.is_empty() { Svgr::empty() } else { svgr!(<path d={linje(&f)} fill="none" stroke="#E04A37" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />) }}</g>{halv(&a)}{halv(&c)}</g></g></g>) });
-        let hink = nar(w.mala + HINK[0], 300., &|| hinken(ctx, w.mala + HINK[0], HINK[1], z));
-        let pensel = nar(w.mala + 300., 400., &|| if haller(Sak::Pensel) { Svgr::empty() } else { ens("pensel-golv", w.mala, Sak::Pensel, PENSEL_GOLV) });
+        let burk = |del: usize| nar(w.mala + BURK[0], 300., &|| burken(ctx, w.mala + BURK[0], BURK[1], z, del));
+        let (hink, burk_fram, burk_over) = (burk(0), burk(1), if v::burk_over(t) { burk(2) } else { Svgr::empty() });
+        let pensel = nar(w.mala + 300., 400., &|| if haller(Sak::Pensel) { Svgr::empty() } else { ens("pensel-burk", w.mala, Sak::Pensel, PENSEL_BURK) });
         let torsdag = nar(w.pall + 400., 500., &|| { const P: f64 = 0.5; let (x, y) = (w.pall + 180., 862.);   // pallen speglad: det höga steget mot älgen
             let topp = |hx: f64, hy: f64| [x + (760. - hx) * P, y - (529. - hy) * P];
             let (hog, lag_) = (topp(565., 48.), topp(190., 262.));
@@ -257,10 +265,10 @@ impl Video for Filmen {
             {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
             <g transform={format!("scale({z}) translate({:.2} {:.2})", b - k.x, 540. / z - k.y)}>
                 {vaggar}{namn}{remsa}
-                {kroken}{tisdag}{torsdag}{fredag}{mandag}{hink}{pensel}
+                {kroken}{tisdag}{torsdag}{fredag}{mandag}{hink}{pensel}{burk_fram}
                 {sandladan}{kudden}{spade}
                 {if bada { svgr!(<g>{skugga(w.bad, MARK + 4., 330., 20.)}{kantskum(t, false)}</g>) } else { Svgr::empty() }}
-                {alg1}{emellan}{alg2}
+                {alg1}{emellan}{alg2}{burk_over}
                 {kornen}{kaninen}{hog2}
                 {if bada { svgr!(<g>{droppar(t)}</g>) } else { Svgr::empty() }}
             </g>

@@ -120,6 +120,7 @@ Funktioner i `impl Bokstav`. Bara `film` och `ute_bak` måste skrivas. `t` är s
 | `pa_market` | något som har landat på bokstavens märke (popcorn, stänk), i märkets egna mått: mitten 0, 0, radien 105 |
 | `kast` | sakens egen bana i luften, utöver motorns båge: `[x, y, grader]` för u 0–1. Låt den vara 0 vid 0 och 1 |
 | `i_facket` | en liten rörelse när saken har landat i facket (s från landningen): `[x, y, grader]` |
+| `tyst` | filmens bakgrundsmusik är tyst mellan tiderna, `vec![[från, till]]` i sekunder i filmen (radion i R spelar sin egen musik). Tonas ut 0,15 s och in 0,4 s, och låten börjar om från början, på en taktstart. Tom lista som standard: då är ljudet oförändrat |
 | `landljud` | sakens eget ljud efter landningen i stället för motorns ton: `Some(("ding-1", 0.5))` |
 | `ljud` | egna ljud: `fx("boing-1", tid, styrka)` och `matta("effekter/…/….m4a", från, till, styrka, tona in, tona ut)` |
 

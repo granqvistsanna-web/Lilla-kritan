@@ -1,0 +1,148 @@
+{
+ "tuva-bred.png": [
+  460,
+  270
+ ],
+ "tuva-klover.png": [
+  300,
+  302
+ ],
+ "moln-mellan.png": [
+  514,
+  292
+ ],
+ "moln-liten.png": [
+  404,
+  234
+ ],
+ "moln-stor.png": [
+  641,
+  366
+ ],
+ "plagg.png": [
+  1066,
+  808
+ ],
+ "plagg": [
+  241.0,
+  139.0,
+  533.0,
+  404.0
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "lykta.png": [
+  422,
+  700
+ ],
+ "lok.png": [
+  553,
+  700
+ ],
+ "flygplan.png": [
+  800,
+  503
+ ],
+ "lejon.png": [
+  565,
+  700
+ ],
+ "lastbil.png": [
+  600,
+  434
+ ],
+ "ballong.png": [
+  660,
+  1106
+ ],
+ "lykta-0.png": [
+  422,
+  700
+ ],
+ "lykta-1.png": [
+  422,
+  700
+ ],
+ "lykta-2.png": [
+  422,
+  700
+ ],
+ "lykta-3.png": [
+  422,
+  700
+ ],
+ "flygplan-0.png": [
+  800,
+  503
+ ],
+ "flygplan-1.png": [
+  800,
+  503
+ ],
+ "flygplan-2.png": [
+  800,
+  503
+ ],
+ "lejon-v.png": [
+  565,
+  700
+ ],
+ "lejon-h.png": [
+  565,
+  700
+ ],
+ "lejon-raah.png": [
+  565,
+  700
+ ],
+ "lastbil-0.png": [
+  600,
+  434
+ ],
+ "lastbil-1.png": [
+  600,
+  434
+ ],
+ "lastbil-2.png": [
+  600,
+  434
+ ],
+ "ballong-fram.png": [
+  660,
+  1106
+ ],
+ "lapp-l.png": [
+  1066,
+  808
+ ],
+ "lapp-r.png": [
+  1066,
+  808
+ ],
+ "arm-mun.png": [
+  1024,
+  1024
+ ]
+}

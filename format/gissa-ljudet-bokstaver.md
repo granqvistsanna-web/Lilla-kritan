@@ -1,6 +1,6 @@
 # Gissa ljudet: bokstäver – recept och plan (utkast)
 
-**Status:** utkast 2026-12-26. Inget är byggt, inga ord är godkända. Receptet bygger på `format/gissa-ljudet.md` (omgången, siluetten, ljudet, musiken) och på hur bokstäverna redan görs i Gissa teckningen och ABC-pusslen (märket efter svaret, *"X börjar på X!"*). Frågorna till Sanna står sist.
+**Status:** utkast 2026-12-26. Inga ord är godkända. **Bokstavssteget är godkänt** på provet med fåret och jetplanet (Sanna 2026-12-26: *"Ja, gå vidare"*, se *Provet* nedan). Receptet bygger på `format/gissa-ljudet.md` (omgången, siluetten, ljudet, musiken) och på hur bokstäverna redan görs i Gissa teckningen och ABC-pusslen (märket efter svaret, *"X börjar på X!"*). Frågorna till Sanna står sist.
 
 ## Idén
 
@@ -27,17 +27,18 @@ Steg 1–6 är exakt som i `format/gissa-ljudet.md`. Bara steg 7 är nytt.
 | 4. Gissa | Siluetten står still, **minst 4 s** | Bara musiken |
 | 5. Svar | Färgbilden tonar fram i samma kontur | *"En ko!"* |
 | 6. Ljudet igen | Ett litet hopp | *"Kon säger muu."*, sedan ljudet |
-| **7. Bokstaven** | Bokstavsmärket slås på uppe till vänster i bokstavens ABC-färg. Saken tittar upp mot det. Märket hoppar en gång på Malins sista ord | Märket säger sin bokstav (`x-ja`), 0,6 s paus, *"Ko börjar på K!"* |
-| 8. Ut | Saken går, kör eller flyger ut. Märket tonar bort när saken är ute | Steg, motor eller vingar |
+| **7. Bokstaven** | Ett tomt klistermärke slås på uppe till vänster. Kritan, som har väntat kvar, flyger dit i en båge och ritar bokstaven (1,2 s) och lyfter sedan ut. Märket hoppar en gång på Malins sista ord | *Pop*, kritljud, märket säger sin bokstav (`x-ja`), 0,6 s paus, *"Ko börjar på K!"* |
+| 8. Ut | Saken går, kör eller flyger ut. Märket tonar bort första gången saken lämnar bilden (bilen kommer tillbaka en gång från vänster, och då är märket borta) | Steg, motor eller vingar |
 
-Sedan 0,6 s tomt papper, och nästa bokstav börjar på samma papper.
+Sedan 0,6 s tomt papper, och nästa bokstav börjar på samma papper. I provet blev omgången ca 38 s.
 
 ## Regler för bokstaven
 
 - **Märket kommer efter svaret, aldrig före.** Samma val som i Gissa teckningen (bokstavsserien) och pusslen.
 - **Märket säger bara sin bokstav**, med bokstavens egen ton `x-ja.m4a` ur `assets/ljud/roster/alfabet/abc-<bokstav>-recept-3/`. Inga ord, inget *"K, k, ko!"*, inget utdraget.
 - **Malin säger en enda rad:** *"Ko börjar på K!"*, taggad `[warm]`. Ordet utan artikel, som i pusslen.
-- **Märket ser ut som i ABC:** samma klistermärke och samma färg per bokstav som i bokstavens film (A röd, B blå, C lila …, se `produktion/youtube/alfabet/plan-recept-3.md`). Uppe till vänster, aldrig nere till höger.
+- **Märket är det vanliga klistermärket** (`verktyg/klistermarke.js`: vit kant, ljust gyllene platta, bokstaven i brun krita, tre gnistor), samma som i Gissa teckningens bokstavsserie, och kritan ritar bokstaven på det. Inte bokstavens ABC-färg: gult på gyllene går inte att läsa.
+- **Uppe till vänster.** Sakerna lämnar bilden åt höger. Med märket till höger gick fåret genom det.
 - **Bokstavens vanliga ljud:** K bara med hårt k, C bara med s-ljud, G bara med hårt g, O som i *orm*. Samma regel som i ABC-filmerna.
 - **Inget ur bokstavens egen film:** saken får inte vara ett av filmens tre ord eller det kritan ritar fel där. Saker ur andra filmer går bra.
 - **Alfabetets ordning är låst.** Två saker som låter lika kan därför inte flyttas isär: byt den ena.
@@ -57,7 +58,7 @@ Sedan 0,6 s tomt papper, och nästa bokstav börjar på samma papper.
 | D | dammsugaren | brum som startar | finns (hemma) | duvan | |
 | E | elden | sprakar | ny bild, ljudet `brasa` finns | – | En mysig lägereld, inte farlig. Tunn bokstav: elefanten är filmens ord |
 | F | fåret | bää | finns (v2) | flöjten, fiolen | |
-| G | gräshoppan | spelar | bilden finns (`grashoppa-abc`), nytt ljud | gorillan | Inte gåsen: låter som ankan. Inte geten, göken eller gitarren: låter j |
+| G | gräshoppan | spelar | bilden finns (`grashoppa-abc`, vänd åt höger), ljudet gjort av två drag ur `syrsa-kort` | gorillan | Inte gåsen: låter som ankan. Inte geten, göken eller gitarren: låter j |
 | H | hästen | gnägg | finns (v2) | hönan | |
 | I | – | – | hoppas över | isbjörnen | Inget I-ord har ett ljud som går att gissa. I hoppas också över i pusslen |
 | J | jetplanet | swoosh | finns (v2:s flygplan är ett jetplan), ny svarsrad | jeepen | Frågan är om *"Ett jetplan!"* är ett ord små barn har |
@@ -101,14 +102,35 @@ Sedan 0,6 s tomt papper, och nästa bokstav börjar på samma papper.
 - **Röst:** Malin i en tagning per film (v4, en tagg per rad), delad vid pauserna. A–J behöver 9 *"börjar på"*-rader, svar och sagorad för de tre nya sakerna och jetplanets nya svar, ca 17 korta rader.
 - **Kontroll:** uppdrag B:s lista i `format/gissa-ljudet.md`, plus: märket syns aldrig före svaret, tonen och Malins rad går aldrig in i varandra, och rätt bokstav sitter på rätt sak.
 
+## Provet (2026-12-26)
+
+`bash produktion/youtube/mix/gissa-ljudet-bokstaver/prov.sh anka bil dammsugare far grashoppa hast flygplan` ger `prov/prov.mp4` (4:29): sju av A–J:s nio omgångar med bokstavssteget och filmens musik. Repliker som inte är inspelade visas som textremsa. Det första provet (fåret och jetplanet) godkände bokstavssteget.
+
+- **Koden:** steget ligger i `gissa-ljudet-v2/fframes/src/lib.rs` och, för dammsugaren, i `gissa-ljudet-hemma/fframes/src/lib.rs` (samma steg, portat; `prov.sh` väljer rätt program). Det slås på med `BOKSTAVER=1`. Sakerna står i `gissa-ljudet-bokstaver/bokstaver.json` (bokstavens drag ur `MARKE_BOKSTAVER`, tonen, Malins rad, och svar och sagorad när de är nya). Nya röster läggs i `gissa-ljudet-bokstaver/rost/<sak>-<svar|saga|rad>.m4a`. Utan `BOKSTAVER` är klippen oförändrade (fåret och dammsugaren jämförda bild för bild och ljudet).
+- **Gräshoppan** är ABC G:s engelska bild, vänd åt höger och utan klistermärkeskant (`gissa-siluett/original/grashoppa.jpeg`), med ansikte i kod och skutt ut som grodan. Ljudet `gissa-grashoppa-1.m4a` är två drag ur `syrsa-kort`. Sanna har inte hört eller sett den än.
+- **Cykelklockan och elden saknas.** Flow gav ingen bild på sex försök 26/12 (användningsgräns och timeout i den delade kön, senast användningsgränsen igen). Prompterna står sist i det här stycket (4:3, 2 varianter, stilreferens `assets/rekvisita/tag-v2/original/tag-v2.jpeg`). Cykelklockan är förberedd i `sak_info`, `ljud.json` och `bokstaver.json`; elden är inte inlagd.
+- **Musikinstrument** (pianot, xylofonen) och mobilen har bokstavssteget först när de byggs: mobilen ligger i hemma-koden, instrumenten i sin egen.
+- **Tyst när saken går ut.** Stegen hörs nästan inte (redan i v2), och i v2 ligger lätet över början av gången. Här går saken ut i ca 4 s med bara musiken.
+- **Dammsugarens munstycke** fortsätter gå fram och tillbaka under bokstavssteget, utan motorljud.
+- **Undertexterna** (`SRT=`) klarar bokstavsläget i båda kodbaserna (lagat 26/12): bokstavens ton räknas inte som replik, raderna i `rost/` gör det, *"Ko börjar på K!"* läggs sist när den är inspelad, och en ny sak utan gammal film lånar ankans frågor. Alla rader i `rost/` måste vara inspelade, annars stannar den och säger det. Musiken sänks under de nya raderna och under bokstavens ton.
+- **Malins tagning är inte inspelad.** Sanna sa ja 26/12, men ElevenLabs hade 0 krediter kvar (kvoten 622 707 slut). Manuset ligger i `gissa-ljudet-bokstaver/rost.txt` (elva rader, J skrivs *Ji*). När det finns krediter: `python3 verktyg/eleven-tagning.py produktion/youtube/mix/gissa-ljudet-bokstaver/rost.txt produktion/youtube/mix/gissa-ljudet-bokstaver/rost/tagning-1.mp3`, sedan `python3 verktyg/dela-tagning.py …/rost/tagning-1.mp3 …/rost.txt …/rost` och `prov.sh` igen.
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE classic bicycle bell mounted on a short piece of handlebar, seen exactly from the side. Its black silhouette alone must be instantly recognisable to a two year old: a big round shiny dome bell like half a ball sitting on top, a small flat thumb lever sticking clearly out to the right of the dome with open background under it, a short clamp under the dome, and below it a short thick horizontal handlebar tube that ends on the right in one chunky rounded rubber grip. Sunny golden yellow bell dome, silver-grey lever and clamp, silver-grey tube, red grip. The bell is the biggest part, about half of the picture height. No bicycle, no wheels, no hand, no face, no sound lines, no sparkles. Whole object in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also in every gap. No white border, no shadow, no ground, no text, no other objects.
+```
+
+```prompt
+Image 1 is a STYLE reference only: same flat toddler picture-book look, chunky simplified shapes, flat colour fields with soft wax-crayon grain, a thin soft outline in a darker tone of each colour. Do not copy its subject or its white border. Draw ONE small cosy campfire, friendly and calm, seen from the side. Its black silhouette alone must be instantly recognisable to a two year old: three chunky brown logs laid in a clear criss-cross star at the bottom with their round ends sticking far out to the left and to the right, and above them one big soft flame shape made of three rounded pointed tongues, the middle tongue tallest, the two side tongues shorter and leaning outwards with gaps of background between the tips. Warm orange outer flame, sunny yellow inner flame, brown logs with lighter cut ends. No sparks, no smoke, no stones, no ground, no face, no people. Whole campfire in frame with generous margin. Background: one perfectly flat solid violet colour (#8B4DFF), also in every gap. No white border, no shadow, no ground, no text, no other objects.
+```
+
 ## Planen
 
 | # | Steg | Vem | Klart när |
 |---|---|---|---|
 | 1 | Välja orden och svara på frågorna nedan | Sanna | Tabellen A–J är godkänd |
-| 2 | **Prov med två omgångar:** en som finns (fåret) och en ny (cykelklockan), med bokstavssteget, `--snabb`, textremsa i stället för röst | Claude | Sanna har sett steg 7 och sagt ja |
-| 3 | Bilder och ljud för de nya sakerna i A–J (cykelklockan, elden, gräshoppans ljud) | Claude, Sanna väljer | Alla klarar siluett- och ljudprovet |
-| 4 | Malins tagning för A–J | Claude, efter ja om krediterna | Sanna har lyssnat |
+| 2 | **Prov med två omgångar:** en som finns (fåret) och en ny (cykelklockan), med bokstavssteget, `--snabb`, textremsa i stället för röst | Claude | ✅ 2026-12-26 (jetplanet i stället för cykelklockan) |
+| 3 | Bilder och ljud för de nya sakerna i A–J (cykelklockan, elden, gräshoppans ljud) | Claude, Sanna väljer | Gräshoppan gjord 26/12, inte sedd av Sanna. Cykelklockan och elden väntar på Flow |
+| 4 | Malins tagning för A–J | Claude, efter ja om krediterna | Ja 26/12 för de sju orden, väntar på ElevenLabs-krediter |
 | 5 | Filmen A–J byggs, miniatyr och YouTube-texter | Claude | Den ligger under *Att granska* |
 | 6 | K–T på samma sätt | | |
 | 7 | U–Ö och samlingsfilmen *A till Ö* | | |

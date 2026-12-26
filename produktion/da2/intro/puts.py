@@ -87,3 +87,56 @@ def spegelkartor(M):
 def spegla(b, kartor, styrka=1.):
     sx, sy, a = kartor; r = cv2.GaussianBlur(cv2.remap(b, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), (0, 0), sigmaX=5, sigmaY=13)
     return b + (r - b) * a * styrka
+
+# ---- j4 (26/12): j3 putsad en gång till. Samma dalbild, samma komposition ----
+LUM = np.array([.114, .587, .299], np.float32)
+
+def dammkant(dal):
+    """palmkronans spegling i dammens nederkant, avskuren av bildkanten: j3 målade över det mesta, här tas resten (mätt mot vattnet på båda sidor, inte mot radens median, som själv är mörk där)"""
+    q = dal[1015:, 640:1240]; s = cv2.GaussianBlur(q, (0, 0), 2).sum(2); ref = np.minimum(np.median(s[:, :50], axis=1), np.median(s[:, -50:], axis=1))[:, None]
+    fl = cv2.dilate((s < ref - 22).astype(np.uint8), np.ones((21, 21), np.uint8)); fl[:12] = 0; fl[:, :30] = 0; fl[:, -30:] = 0
+    dal = dal.copy(); dal[1015:, 640:1240] = cv2.inpaint(q.astype(np.uint8), fl, 11, cv2.INPAINT_TELEA); return dal
+
+def gradera4(b, M, dal):
+    """varmare, ljusare sand vid grottan, klarare damm till höger (bergets spegling var mörk och grå) och lite mer kritkorn i hela marken på en gång: himlens eget korn, inte lagt per sak"""
+    hsv = cv2.cvtColor(cv2.GaussianBlur(dal, (0, 0), 2).astype(np.uint8), cv2.COLOR_BGR2HSV); h, s, v = (hsv[..., i].astype(int) for i in range(3))
+    land = M['mark'] * (1 - M['vatten'])
+    sand = (mjuk((h > 6) & (h < 26) & (s > 45) & (v > 95), 4) * land * steg((X - 1330) / 120) * steg((Y - 690) / 40))[..., None]
+    b = b * (1 + sand * np.array([.10, .17, .21], np.float32))
+    ho = (M['vatten'] * steg((X - 1380) / 260) * steg((Y - 880) / 50))[..., None]                 # dammen till höger: ljusare och med lite av himlens rosa
+    b = np.clip(b, 0, 255); b = b + (255 * (b / 255) ** .74 - b) * ho; b = b + (np.array([188, 172, 196], np.float32) - b) * ho * .22
+    tex = dal[8:208] - cv2.GaussianBlur(dal[8:208], (0, 0), 25); k = np.zeros_like(b)
+    for y in range(0, H, 200): n = min(200, H - y); k[y:y + n] = tex[:n] if (y // 200) % 2 == 0 else tex[::-1][:n]
+    return b * (1 + (k[:, ::-1] @ LUM)[..., None] / 150 * 1.5 * M['mark'][..., None])   # bara ljusheten, annars blir det rosa strimmor i gräset
+
+def markljus(b):
+    """markens ljushet i stort (figurerna läser av den där de står) och ljusheten i solbelyst gräs på stranden"""
+    g = cv2.GaussianBlur(b @ LUM, (0, 0), 9); return g, float(np.percentile(g[790:860, 520:1300], 80))
+
+def i_markens_ljus(L, ljus, x, y, pxm):
+    """figuren (förmultiplicerat lager i bild) tar lite av markens skugga där den står, och en svag skugga nedtill från gräset, så att den sitter i bilden. Fortfarande klart ljusare än marken."""
+    g, sol = ljus; r = int(55 * pxm / 175); x0 = int(np.clip(x, r, W - r)); y0 = int(np.clip(y, 0, H - 16))
+    s = float(np.clip((1 - g[y0 + 2:y0 + 14, x0 - r:x0 + r].mean() / sol) / .2, 0, 1))                # 0 i sol, 1 i palmens skugga
+    ner = steg((Y - (y - .42 * pxm)) / (.42 * pxm))[..., None]                                          # nedersta delen: buk och ben
+    ton = 1 - (s + .55 * ner * (1 - .5 * s)) * (1 - np.array([.84, .875, .90], np.float32))   # varm, mild skugga: gult blir inte olivgrönt
+    return np.dstack([L[..., :3] * ton, L[..., 3]])
+
+def spegla_figurer(b, lager, kartor, styrka=.9):
+    """dinornas egen spegling i dammen, tydligare än strandens (samma fasta kartor)"""
+    sx, sy, a = kartor; f = np.zeros((H, W, 4), np.float32)
+    for L in lager: f = f * (1 - L[..., 3:]) + L
+    r = cv2.GaussianBlur(cv2.remap(f, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT), (0, 0), sigmaX=4, sigmaY=9)
+    return b + (r[..., :3] * 255 - b * r[..., 3:]) * a * styrka
+
+def tre_moln(m):
+    """tre moln i stället för fem, alla hela: det stora till vänster om titeln, ett litet uppe till vänster och ett nere till höger. Övre högra hörnet är flygödlans, och inget moln ligger bakom titeln eller i de nedersta 200 bildpunkterna."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((m[..., 3] > .08).astype(np.uint8)); ut = np.zeros_like(m)
+    def ta(cx, cy, till, skala=1., vand=False):   # molnet vars mitt ligger närmast (cx, cy), flyttat så att mitten hamnar i `till`
+        i = 1 + int(np.argmin([np.hypot(x + w / 2 - cx, y + h / 2 - cy) if a > 2500 else 1e9 for x, y, w, h, a in st[1:]])); x, y, w, h, _ = st[i]
+        bit = m[y:y + h, x:x + w] * cv2.dilate((lab[y:y + h, x:x + w] == i).astype(np.float32), np.ones((9, 9), np.uint8))[..., None]
+        if vand: bit = bit[:, ::-1]
+        bit = cv2.resize(bit, None, fx=skala, fy=skala, interpolation=cv2.INTER_AREA if skala < 1 else cv2.INTER_CUBIC); hh, ww = bit.shape[:2]; x0, y0 = int(till[0] - ww / 2), int(till[1] - hh / 2)
+        assert x0 >= 0 and y0 >= 0 and x0 + ww <= W and y0 + hh <= 880, (x0, y0, ww, hh)
+        ut[y0:y0 + hh, x0:x0 + ww] = np.maximum(ut[y0:y0 + hh, x0:x0 + ww], bit)
+    ta(1640, 215, (265, 665), vand=True); ta(340, 210, (335, 205)); ta(1640, 800, (1625, 790), 1.2)
+    return ut
