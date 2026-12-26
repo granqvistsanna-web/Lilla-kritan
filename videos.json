@@ -24676,16 +24676,18 @@
   "duration": 24.7,
   "rendered": "2026-12-26 06:45 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/de/01-en-rod-lada-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 075-1 stående: Wo ist die Scheune? 🏠❤️ (tyska)"
+  "status": "klar",
+  "name": "Short 075-1 stående: Wo ist die Scheune? 🏠❤️ (tyska)",
+  "approved": 1798264229557
  },
  "JP-short-075-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-pl-1226-0645.mp4",
   "duration": 24.8,
   "rendered": "2026-12-26 06:46 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/pl/01-en-rod-lada-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 075-1 stående: Gdzie jest stodoła? 🏠❤️ (polska)"
+  "status": "klar",
+  "name": "Short 075-1 stående: Gdzie jest stodoła? 🏠❤️ (polska)",
+  "approved": 1798264229557
  },
  "JP-short-076-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-1-en-1226-0646.mp4",
@@ -24700,16 +24702,18 @@
   "duration": 41.5,
   "rendered": "2026-12-26 06:46 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/de/01-tre-kattungar-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 076-1 stående: Wer wohnt in der Scheune? 🐱🐱🐱 (tyska)"
+  "status": "klar",
+  "name": "Short 076-1 stående: Wer wohnt in der Scheune? 🐱🐱🐱 (tyska)",
+  "approved": 1798264229557
  },
  "JP-short-076-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-1-pl-1226-0646.mp4",
   "duration": 38.6,
   "rendered": "2026-12-26 06:46 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/pl/01-tre-kattungar-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 076-1 stående: Kto mieszka w stodole? 🐱🐱🐱 (polska)"
+  "status": "klar",
+  "name": "Short 076-1 stående: Kto mieszka w stodole? 🐱🐱🐱 (polska)",
+  "approved": 1798264229557
  },
  "JP-short-077-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-1-en-1226-0646.mp4",
@@ -24724,8 +24728,9 @@
   "duration": 40.0,
   "rendered": "2026-12-26 06:46 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/pl/01-skalen-ar-tom-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 077-1 stående: Ojej! Miseczka jest pusta 🥛 (polska)"
+  "status": "klar",
+  "name": "Short 077-1 stående: Ojej! Miseczka jest pusta 🥛 (polska)",
+  "approved": 1798264229557
  },
  "JP-short-077-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-en-1226-0646.mp4",
@@ -24756,15 +24761,17 @@
   "duration": 41.1,
   "rendered": "2026-12-26 06:47 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/02-en-bla-och-en-rod-fagel-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 080-2 stående: Ein blauer und ein roter Vogel 🐦 (tyska)"
+  "status": "klar",
+  "name": "Short 080-2 stående: Ein blauer und ein roter Vogel 🐦 (tyska)",
+  "approved": 1798264229557
  },
  "JP-short-080-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-2-pl-1226-0647.mp4",
   "duration": 39.9,
   "rendered": "2026-12-26 06:47 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/pl/02-en-bla-och-en-rod-fagel-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 080-2 stående: Niebieski i czerwony ptaszek 🐦 (polska)"
+  "status": "klar",
+  "name": "Short 080-2 stående: Niebieski i czerwony ptaszek 🐦 (polska)",
+  "approved": 1798264229557
  }
 }
