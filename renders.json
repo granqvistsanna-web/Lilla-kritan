@@ -1,5 +1,5 @@
 {
- "at": 1798264245,
+ "at": 1798264281,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798264243,
    "start": 1798264243
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/gor.py",
+   "vad": "render",
+   "koad": 1798264280
   }
  ]
 }
