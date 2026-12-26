@@ -24566,5 +24566,13 @@
   "file": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning-text.mp4",
   "status": "granska",
   "name": "123 Bussen till Madagaskar"
+ },
+ "JP-short-064-2-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-en-1226-0332.mp4",
+  "duration": 38.0,
+  "rendered": "2026-12-26 03:32 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "avsnitt/064-vintern-i-boken/shorts/en/02-rulla-rulla-snoboll-staende-en.mp4",
+  "status": "granska",
+  "name": "Short 064-2 stående: Roll, roll… snowball! ⛄ (engelska)"
  }
 }
