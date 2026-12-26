@@ -1,14 +1,6 @@
 {
- "at": 1798267558,
+ "at": 1798267560,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798266559,
-   "start": 1798266559,
-   "slut": 1798266808,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798267425,
-   "start": 1798267546
+   "start": 1798267546,
+   "slut": 1798267559,
+   "kod": 0
   },
   {
    "text": "rendera.mjs",
