@@ -1,14 +1,6 @@
 {
- "at": 1798294844,
+ "at": 1798294874,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
-   "vad": "render",
-   "koad": 1798287364,
-   "start": 1798287364,
-   "slut": 1798288143,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1798292861,
-   "start": 1798294835
+   "start": 1798294835,
+   "slut": 1798294873,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
