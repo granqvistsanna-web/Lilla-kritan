@@ -1,5 +1,5 @@
 {
- "at": 1798250478,
+ "at": 1798250481,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
@@ -130,7 +130,8 @@
   {
    "text": "rikare.py",
    "vad": "render",
-   "koad": 1798250210
+   "koad": 1798250210,
+   "start": 1798250481
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
