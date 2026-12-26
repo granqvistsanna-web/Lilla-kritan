@@ -24460,8 +24460,9 @@
   "duration": 43.8,
   "rendered": "2026-12-26 00:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/01-vattna-vattna-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 080-1 stående: Plitsch, platsch! 💧🥕 (tyska)"
+  "status": "klar",
+  "name": "Short 080-1 stående: Plitsch, platsch! 💧🥕 (tyska)",
+  "approved": 1798253374471
  },
  "short-109-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-2-staende-1226-0052.mp4",
@@ -24476,8 +24477,9 @@
   "duration": 43.3,
   "rendered": "2026-12-26 01:06 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/pl/01-vattna-vattna-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 080-1 stående: Podlewamy, podlewamy! 💧🥕 (polska)"
+  "status": "klar",
+  "name": "Short 080-1 stående: Podlewamy, podlewamy! 💧🥕 (polska)",
+  "approved": 1798253374471
  },
  "short-075-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-075-2-staende-1226-0108.mp4",
@@ -24580,16 +24582,18 @@
   "duration": 33.7,
   "rendered": "2026-12-26 03:32 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/064-vintern-i-boken/shorts/de/02-rulla-rulla-snoboll-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 064-2 stående: Bauen wir einen Schneemann? ⛄ (tyska)"
+  "status": "klar",
+  "name": "Short 064-2 stående: Bauen wir einen Schneemann? ⛄ (tyska)",
+  "approved": 1798253374471
  },
  "JP-short-064-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-pl-1226-0332.mp4",
   "duration": 33.5,
   "rendered": "2026-12-26 03:32 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/064-vintern-i-boken/shorts/pl/02-rulla-rulla-snoboll-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 064-2 stående: Ulepimy bałwanka? ⛄ (polska)"
+  "status": "klar",
+  "name": "Short 064-2 stående: Ulepimy bałwanka? ⛄ (polska)",
+  "approved": 1798253374471
  },
  "JP-short-066-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-066-1-en-1226-0333.mp4",
@@ -24604,16 +24608,18 @@
   "duration": 31.4,
   "rendered": "2026-12-26 03:33 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/de/01-en-rod-pulka-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 066-1 stående: Ein roter Schlitten! 🛷🐰 (tyska)"
+  "status": "klar",
+  "name": "Short 066-1 stående: Ein roter Schlitten! 🛷🐰 (tyska)",
+  "approved": 1798253374471
  },
  "JP-short-066-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-066-1-pl-1226-0333.mp4",
   "duration": 31.6,
   "rendered": "2026-12-26 03:33 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/pl/01-en-rod-pulka-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 066-1 stående: Czerwone sanki! 🛷🐰 (polska)"
+  "status": "klar",
+  "name": "Short 066-1 stående: Czerwone sanki! 🛷🐰 (polska)",
+  "approved": 1798253374471
  },
  "JP-short-073-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-073-3-en-1226-0348.mp4",
@@ -24628,16 +24634,18 @@
   "duration": 49.1,
   "rendered": "2026-12-26 03:49 (helskärm, en ljus remsa i nederkanten bortbeskuren)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/de/03-vems-spar-ar-det-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 073-3 stående: Von wem sind die Spuren? 🐾 (tyska)"
+  "status": "klar",
+  "name": "Short 073-3 stående: Von wem sind die Spuren? 🐾 (tyska)",
+  "approved": 1798253374471
  },
  "JP-short-073-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-073-3-pl-1226-0349.mp4",
   "duration": 46.3,
   "rendered": "2026-12-26 03:49 (helskärm, en ljus remsa i nederkanten bortbeskuren)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/pl/03-vems-spar-ar-det-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 073-3 stående: Czyje to ślady? 🐾 (polska)"
+  "status": "klar",
+  "name": "Short 073-3 stående: Czyje to ślady? 🐾 (polska)",
+  "approved": 1798253374471
  },
  "JP-short-075-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-en-1226-0334.mp4",
