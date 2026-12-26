@@ -1,5 +1,5 @@
 {
- "at": 1798253992,
+ "at": 1798253998,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798251428,
    "start": 1798251774,
    "slut": 1798252349,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/075-en/boken --en",
-   "vad": "kort bit",
-   "koad": 1798251695,
-   "start": 1798251831,
-   "slut": 1798252051,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798253974,
-   "start": 1798253989
+   "start": 1798253989,
+   "slut": 1798253998,
+   "kod": 0
   }
  ]
 }
