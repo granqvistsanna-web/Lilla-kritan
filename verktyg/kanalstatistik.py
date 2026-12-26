@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Öppen statistik för de fyra YouTube-kanalerna och Tiny Crayon TV på Pinterest till fliken Statistik på feedbacksidan (statistik.json på grenen `data`).
-Körs varje morgon av .github/workflows/statistik.yml. Läser bara det alla ser på youtube.com och pinterest.com, ingen nyckel eller inloggning.
+"""Öppen statistik för de fyra YouTube-kanalerna, Tiny Crayon TV på Pinterest och lillakritan.se till fliken Statistik på feedbacksidan (statistik.json på grenen `data`).
+Körs varje morgon av .github/workflows/statistik.yml. Läser bara det alla ser på youtube.com, pinterest.com och lillakritan.se, ingen nyckel eller inloggning.
 
   python3 verktyg/kanalstatistik.py              hämta och lägg upp
   python3 verktyg/kanalstatistik.py --till FIL   hämta till en lokal fil (för prov, rör inte GitHub)
@@ -11,6 +11,7 @@ import concurrent.futures, datetime, json, os, re, subprocess, sys, urllib.reque
 
 KANALER = {"sv": ("Lilla Kritan", "UCF3--6fXWdcy4gETy3GiQjQ"), "en": ("Tiny Crayon TV", "UCCAv9FC6qpGIYhHSB6xFi6w"),
            "de": ("Kleine Kreide", "UCfMCEVQQx9KNGpcgjaOSPLw"), "pl": ("Mała Kredka", "UCn-yaEQjr-ELkY5qx-bT2Fw")}
+SAJT = "https://lillakritan.se/"   # svenska i roten, de andra språken i en/, de/ och pl/
 PINTEREST = ("Tiny Crayon TV", "tinycrayontv")
 FLIKAR = {"video": "EgZ2aWRlb3PyBgQKAjoA", "short": "EgZzaG9ydHPyBgUKA5oBAA%3D%3D"}
 HUVUD = {"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en", "Cookie": "SOCS=CAI"}
@@ -116,6 +117,15 @@ def pinterest(konto):
         print(f"Pinterest gick inte att läsa ({e!r}), behåller gårdagens siffror", file=sys.stderr)
 
 
+def webben():
+    """Antal sidor per språk i sajtkartorna, det som Google och Bing får läsa. Klick och sökord står bara i deras egna verktyg.
+    None om sajten inte svarar: då står gårdagens siffror kvar."""
+    try:
+        return {k: len(re.findall(r"<loc>", hamta(SAJT + ("" if k == "sv" else k + "/") + "sitemap.xml"))) for k in KANALER}
+    except OSError as e:
+        print(f"lillakritan.se gick inte att läsa ({e!r}), behåller gårdagens siffror", file=sys.stderr)
+
+
 def publicerad(vid):
     """Exakt publiceringsdag. GitHubs maskiner får inte svaret av YouTube (2026-12-24); då blir det dagens datum, högst en dag fel
     för en ny film. Skapas statistik.json om från början måste den därför köras från datorn, annars får alla videor samma dag."""
@@ -126,7 +136,7 @@ def publicerad(vid):
         return datetime.date.today().isoformat()
 
 
-def uppdatera(gammal, hamtat, idag, datum=publicerad, pin=None):
+def uppdatera(gammal, hamtat, idag, datum=publicerad, pin=None, webb=None):
     kand = {v["id"]: v["d"] for v in gammal.get("videor", [])}
     nya = [v["id"] for _, _, vs in hamtat.values() for v in vs if v["id"] not in kand]
     with concurrent.futures.ThreadPoolExecutor(6) as p:
@@ -145,6 +155,11 @@ def uppdatera(gammal, hamtat, idag, datum=publicerad, pin=None):
         p = {"namn": PINTEREST[0], "konto": PINTEREST[1], "dagar": dagar, "tavlor": pin[2]}
     if p:
         ut["pinterest"] = p
+    w = gammal.get("webb")
+    if webb:
+        w = {"dagar": [d for d in (w or {}).get("dagar", []) if d[0] != idag] + [[idag, sum(webb.values()), webb]]}
+    if w:
+        ut["webb"] = w
     return ut
 
 
@@ -161,8 +176,9 @@ def test():
     tva = uppdatera(ett, {"sv": (7, 90, [v])}, "2026-12-02", lambda _: 1 / 0)
     assert tva["kanaler"]["sv"]["dagar"] == [["2026-12-01", 5, 50], ["2026-12-02", 7, 90]] and tva["videor"][0]["d"] == "2026-11-09"
     assert len(uppdatera(tva, {"sv": (8, 95, [v])}, "2026-12-02")["kanaler"]["sv"]["dagar"]) == 2   # två körningar samma dag = en punkt
-    tre = uppdatera(tva, {"sv": (8, 95, [v])}, "2026-12-03", pin=(0, 16, []))
+    tre = uppdatera(tva, {"sv": (8, 95, [v])}, "2026-12-03", pin=(0, 16, []), webb={"sv": 3, "en": 2})
     assert uppdatera(tre, {"sv": (8, 95, [v])}, "2026-12-04")["pinterest"]["dagar"] == [["2026-12-03", 0, 16]]   # Pinterest svarar inte: gårdagens står kvar
+    assert uppdatera(tre, {"sv": (8, 95, [v])}, "2026-12-04")["webb"]["dagar"] == [["2026-12-03", 5, {"sv": 3, "en": 2}]]
     try:
         uppdatera(tva, {"sv": (8, 95, [])}, "2026-12-03")
     except SystemExit:
@@ -175,21 +191,23 @@ def main():
         return test()
     with concurrent.futures.ThreadPoolExecutor(4) as p:
         hamtat = dict(zip(KANALER, p.map(lambda k: kanal(k[1]), KANALER.values())))
-    idag, pin = datetime.date.today().isoformat(), pinterest(PINTEREST[1])
+    idag, pin, webb = datetime.date.today().isoformat(), pinterest(PINTEREST[1]), webben()
     for k, (f, v, vs) in hamtat.items():
         print(f"{KANALER[k][0]:<15} {f:>5} följare {v:>7} visningar {len(vs):>4} videor")
     if pin:
         print(f"{'Pinterest':<15} {pin[0]:>5} följare {pin[1]:>7} pins ute {len(pin[2]):>4} tavlor")
+    if webb:
+        print(f"lillakritan.se  {webb} sidor")
     if "--till" in sys.argv:
         fil = sys.argv[sys.argv.index("--till") + 1]
         gammal = json.load(open(fil)) if os.path.exists(fil) else {}
-        return json.dump(uppdatera(gammal, hamtat, idag, pin=pin), open(fil, "w"), ensure_ascii=False)
+        return json.dump(uppdatera(gammal, hamtat, idag, pin=pin, webb=webb), open(fil, "w"), ensure_ascii=False)
     from feedback import REPO, mutate
     if subprocess.run(["gh", "api", f"repos/{REPO}/contents/statistik.json?ref=data"], capture_output=True).returncode:   # första gången
         subprocess.run(["gh", "api", "-X", "PUT", f"repos/{REPO}/contents/statistik.json", "-f", "message=statistik.json", "-f", "branch=data", "-f", "content=e30K"], check=True, capture_output=True)
 
     def skriv(d):
-        ny = uppdatera(d, hamtat, idag, pin=pin)
+        ny = uppdatera(d, hamtat, idag, pin=pin, webb=webb)
         d.clear()
         d.update(ny)
     mutate("statistik", skriv, f"statistik {idag}")
