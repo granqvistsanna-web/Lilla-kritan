@@ -24502,5 +24502,13 @@
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/01-asnan-ater-det-gamla-hoet-staende.mp4",
   "status": "granska",
   "name": "Short 090-1 stående: Åsnan äter det gamla höet"
+ },
+ "short-076-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-076-2-staende-1226-0143.mp4",
+  "duration": 26.3,
+  "rendered": "2026-12-26 01:44 (förhandsvisning i helskärm 1080×1920, omrenderad. Korgen ligger mot vänsterkanten ca 13–18 s)",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/02-vad-ska-hunden-leka-med-staende.mp4",
+  "status": "granska",
+  "name": "Short 076-2 stående: Vad ska hunden leka med?"
  }
 }
