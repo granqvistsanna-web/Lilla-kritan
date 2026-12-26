@@ -1,5 +1,5 @@
 {
- "at": 1798270090,
+ "at": 1798270092,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798270077
+   "koad": 1798270077,
+   "start": 1798270092
   },
   {
    "text": "okänt jobb",
