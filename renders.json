@@ -1,5 +1,5 @@
 {
- "at": 1798278634,
+ "at": 1798278737,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -177,6 +177,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798278256
+  },
+  {
+   "text": "produktion/fframes-bok/exportera-lagen.mjs",
+   "vad": "render",
+   "koad": 1798278737
   }
  ]
 }
