@@ -1,14 +1,6 @@
 {
- "at": 1798269533,
+ "at": 1798269552,
  "jobb": [
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798268996,
-   "start": 1798268997,
-   "slut": 1798269090,
-   "kod": 0
-  },
   {
    "text": "rikare.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798269531,
-   "start": 1798269531
+   "start": 1798269531,
+   "slut": 1798269552,
+   "kod": 0
   }
  ]
 }
