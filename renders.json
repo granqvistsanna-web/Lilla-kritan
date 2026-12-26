@@ -1,14 +1,6 @@
 {
- "at": 1798251000,
+ "at": 1798251220,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
-   "vad": "kort bit",
-   "koad": 1798247558,
-   "start": 1798247573,
-   "slut": 1798248318,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-pl/boken",
    "vad": "kort bit",
@@ -93,7 +85,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798250249,
-   "start": 1798250506
+   "start": 1798250506,
+   "slut": 1798251220,
+   "kod": 0
   },
   {
    "text": "rendera-mada.sh",
