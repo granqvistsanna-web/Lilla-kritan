@@ -1,5 +1,5 @@
 {
- "at": 1798245581,
+ "at": 1798245794,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798243132,
    "start": 1798243494,
    "slut": 1798243538,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
-   "vad": "render",
-   "koad": 1798243489,
-   "start": 1798243504,
-   "slut": 1798243536,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798245144,
-   "start": 1798245160
+   "start": 1798245160,
+   "slut": 1798245793,
+   "kod": 0
   },
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
