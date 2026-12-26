@@ -24901,5 +24901,13 @@
   "file": "produktion/da2/intro/dinoland-intro-j4.mp4",
   "status": "granska",
   "name": "Dinolands intro J4 (J3 putsad en gång till)"
+ },
+ "ABC-l4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-l4-1226-0859.mp4",
+  "duration": 270.7,
+  "rendered": "2026-12-26 09:00",
+  "file": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-snabb.mp4",
+  "status": "granska",
+  "name": "ABC väska L"
  }
 }
