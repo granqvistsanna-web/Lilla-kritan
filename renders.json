@@ -1,5 +1,5 @@
 {
- "at": 1798292967,
+ "at": 1798292969,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -129,7 +129,8 @@
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
-   "koad": 1798292967
+   "koad": 1798292967,
+   "start": 1798292967
   }
  ]
 }
