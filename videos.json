@@ -25121,5 +25121,13 @@
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/nyrigg-prov.mp4",
   "status": "arkiv",
   "name": "090 prov: leopardens nya rigg, gammal och ny"
+ },
+ "076-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/076-ny-1226-1258.mp4",
+  "duration": 343.0,
+  "rendered": "2026-12-26 12:59 (12 fel rättade, nytt prenumerera-kort)",
+  "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/film/avsnitt-076-qa.mp4",
+  "status": "granska",
+  "name": "076 Leoparden hälsar på djuren (rättad)"
  }
 }
