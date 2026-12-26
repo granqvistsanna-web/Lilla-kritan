@@ -1,5 +1,5 @@
 {
- "at": 1798254927,
+ "at": 1798254928,
  "jobb": [
   {
    "text": "rendera.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798254926
+   "koad": 1798254926,
+   "start": 1798254926
   }
  ]
 }
