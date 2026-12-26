@@ -1,5 +1,5 @@
 {
- "at": 1798268833,
+ "at": 1798268841,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798268092,
    "start": 1798268092,
    "slut": 1798268220,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
-   "vad": "kort bit",
-   "koad": 1798268122,
-   "start": 1798268122,
-   "slut": 1798268203,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
    "koad": 1798268771,
-   "start": 1798268772
+   "start": 1798268772,
+   "slut": 1798268841,
+   "kod": 0
   },
   {
    "text": "rikare.py",
