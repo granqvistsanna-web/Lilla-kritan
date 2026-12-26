@@ -1,14 +1,6 @@
 {
- "at": 1798270902,
+ "at": 1798270914,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798270419,
-   "start": 1798270419,
-   "slut": 1798270547,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten.mp4",
    "vad": "render",
    "koad": 1798270806,
-   "start": 1798270821
+   "start": 1798270821,
+   "slut": 1798270913,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
