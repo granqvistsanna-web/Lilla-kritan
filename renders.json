@@ -1,5 +1,5 @@
 {
- "at": 1798294874,
+ "at": 1798294875,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh",
@@ -120,6 +120,11 @@
    "start": 1798294841,
    "slut": 1798294843,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1798294874
   }
  ]
 }
