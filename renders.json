@@ -1,5 +1,5 @@
 {
- "at": 1798297583,
+ "at": 1798297669,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh",
@@ -7,14 +7,6 @@
    "koad": 1798287371,
    "start": 1798287808,
    "slut": 1798289770,
-   "kod": 0
-  },
-  {
-   "text": "produktion/qa/bondgarden/bitar/klar.sh",
-   "vad": "render",
-   "koad": 1798287833,
-   "start": 1798288149,
-   "slut": 1798288420,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798297581,
-   "start": 1798297581
+   "start": 1798297581,
+   "slut": 1798297669,
+   "kod": 0
   }
  ]
 }
