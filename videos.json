@@ -20465,7 +20465,7 @@
   "duration": 215.0,
   "rendered": "2026-12-25 05:13",
   "file": "avsnitt/103-vad-gor-djuren-i-boken/film/avsnitt-103-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "103 What Are the Animals Doing? (EN)",
   "manus": [
    [
@@ -20760,7 +20760,9 @@
    ]
   ],
   "manusAt": "2026-12-24 03:51",
-  "approved": 1798178468687
+  "approved": 1798178468687,
+  "publish": "2027-01-20 09:00",
+  "youtube": "https://youtu.be/H1-UverkVvU"
  },
  "091-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-en-1224-0413.mp4",
