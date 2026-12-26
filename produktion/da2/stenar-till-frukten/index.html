@@ -2271,11 +2271,10 @@ if (HEL_FILM && !q.has('utanintro')) {
   };
   window.DURATION += INTRO;
   const L = window.LJUD.map(c => ({ ...c, t: c.t + INTRO })), EF = 'assets/ljud/effekter/';
-  BOK.forEach((b, i) => { if (i % 2 === 0) L.push({ t: Math.max(0, POP0 + i * POPD + 0.05), fil: EF + `pop/pop-${i % 4 ? 4 : 1}.m4a`, vol: i % 4 ? 0.9 : 0.45 }); });
+  /* ploppen till det gamla introts bokstäver är borta (Sanna 26/12) */
   L.push({ t: NER[0] + 0.1, fil: EF + 'swoosh/swoosh-1.m4a', vol: 0.7 });
   L.push({ t: 0.2, fil: EF + 'fagelkvitter/fagelkvitter-1-stark.m4a', vol: 0.5, langd: INTRO + 1.5, fadeIn: 0.8, fade: 1.2 });
   L.push({ t: 0, fil: EF + 'dino-natur/dino-natur-1.m4a', vol: 0.1,   /* uteljudet halverat (Sanna 22/12: "lower outside noise soundtrack"), förut 0,2 */ langd: INTRO + 0.5, fadeIn: 1.0, fade: 0.5 });
-  L.push({ t: POP_U + 0.05, fil: EF + 'pop/pop-1.m4a', vol: 0.4 });
   { const j = L.find(c => c.fil.endsWith('dino-jingel-b.m4a')); if (j) j.t = 0; }   // introts musik från början (Sanna 21/12: "start intro music from start")
   window.LJUD = L.sort((a, b) => a.t - b.t);
   if (window.TIDER?.malin) window.TIDER.malin = window.TIDER.malin.map(([f, t]) => [f, +(t + INTRO).toFixed(2)]);

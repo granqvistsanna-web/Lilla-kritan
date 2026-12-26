@@ -152,4 +152,4 @@ Sanna om J4 i Dinoland 6: *"can the trollslända start flying outside frame, so 
 node lager.mjs j5; uv run rikare.py j5 -o flyg/flygturen-j5.mp4
 ```
 
-**Standardklippet i `rendera.mjs` är J5** (Sanna 26/12: *"add intro to all videos dinoland"*). Titeln "Dinoland" och "Avsnitt N" är orörda. Ett annat klipp väljs med `--flyg` eller miljövariabeln `LK_FLYG` (går genom `hel.py` och `pa-forhandsvisning.sh`). Ploppljuden till det gamla introts bokstäver är borttagna ur `film.js` i avsnitt 2–6.
+**Standardklippet i `rendera.mjs` är J5** (Sanna 26/12: *"add intro to all videos dinoland"*). Titeln "Dinoland" och "Avsnitt N" är orörda. Ett annat klipp väljs med `--flyg` eller miljövariabeln `LK_FLYG` (går genom `hel.py` och `pa-forhandsvisning.sh`). Ploppljuden till det gamla introts bokstäver är borttagna ur koden i avsnitt 1–6.
