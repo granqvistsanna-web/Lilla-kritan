@@ -20968,7 +20968,7 @@
   "duration": 336.2,
   "rendered": "2026-12-24 04:30 (engelska, nattkörning 24/12, fframes)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "099 The Dino and the Egg (EN)",
   "manus": [
    [
@@ -21248,7 +21248,9 @@
    ]
   ],
   "manusAt": "2026-12-24 04:30",
-  "approved": 1798114811511
+  "approved": 1798114811511,
+  "publish": "2027-01-28 09:00",
+  "youtube": "https://youtu.be/uxhEQmkj9j0"
  },
  "057-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/057-pl-1224-0629.mp4",
