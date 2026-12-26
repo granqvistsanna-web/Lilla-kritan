@@ -1,5 +1,5 @@
 {
- "at": 1798267813,
+ "at": 1798267817,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
-   "koad": 1798267786
+   "koad": 1798267786,
+   "start": 1798267817
   },
   {
    "text": "rikare.py",
