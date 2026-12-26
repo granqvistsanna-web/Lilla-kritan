@@ -1,5 +1,5 @@
 {
- "at": 1798292153,
+ "at": 1798292861,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -120,6 +120,11 @@
    "start": 1798291855,
    "slut": 1798292152,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1798292861
   }
  ]
 }
