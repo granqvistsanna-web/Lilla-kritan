@@ -1,14 +1,6 @@
 {
- "at": 1798258433,
+ "at": 1798258539,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798256361,
-   "start": 1798256361,
-   "slut": 1798256464,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kontroll",
@@ -131,7 +123,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798257628,
-   "start": 1798258394
+   "start": 1798258394,
+   "slut": 1798258538,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
