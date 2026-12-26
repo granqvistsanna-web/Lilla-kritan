@@ -1,5 +1,5 @@
 {
- "at": 1798262122,
+ "at": 1798262131,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-en/boken --en",
@@ -8,14 +8,6 @@
    "start": 1798259371,
    "slut": 1798259777,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798259349,
-   "start": 1798259379,
-   "slut": 1798259497,
-   "kod": 0
   },
   {
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798261940,
-   "start": 1798262121
+   "start": 1798262121,
+   "slut": 1798262130,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor-ny.py",
