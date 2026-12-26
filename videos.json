@@ -25157,5 +25157,13 @@
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-qa.mp4",
   "status": "granska",
   "name": "075 Leoparden matar djuren (rättad)"
+ },
+ "116-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-ny-1226-1443.mp4",
+  "duration": 171.5,
+  "rendered": "2026-12-26 14:44 (Rättad 26/12. Hästen svajar med glada ögon i stället för att klappa med lösa hovar (0:46). Tassarna täcker munnen i tittuten (2:18, 2:35). Skummet börjar mjukare vid munnen (0:35, 1:04, 1:34, 2:03). Stora bubblor går bakom djuren. Handduken ligger inte bakom tandraden i hästens närbild (1:24). Åsnans öron får plats. Ljudet är samma som i den godkända filmen. Används sist i Mix på bondgården 5/1.)",
+  "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-qa.mp4",
+  "status": "granska",
+  "name": "116 Borsta tänderna på bondgården (rättad)"
  }
 }
