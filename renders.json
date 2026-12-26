@@ -1,14 +1,6 @@
 {
- "at": 1798263115,
+ "at": 1798263140,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/prov/render-prov.mjs --en",
-   "vad": "kort bit",
-   "koad": 1798261554,
-   "start": 1798261870,
-   "slut": 1798262102,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-02-de/boken --de",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
    "koad": 1798262892,
-   "start": 1798263042
+   "start": 1798263042,
+   "slut": 1798263140,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
