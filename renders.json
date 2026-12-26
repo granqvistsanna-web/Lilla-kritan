@@ -1,14 +1,6 @@
 {
- "at": 1798270190,
+ "at": 1798270208,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798269707,
-   "start": 1798269707,
-   "slut": 1798269797,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798270188,
-   "start": 1798270188
+   "start": 1798270188,
+   "slut": 1798270207,
+   "kod": 0
   }
  ]
 }
