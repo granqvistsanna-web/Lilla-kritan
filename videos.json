@@ -24989,5 +24989,13 @@
   "file": "produktion/youtube/shorts/kaninen-frukost/en/kaninen-frukost-3-tittut-en.mp4",
   "status": "granska",
   "name": "Short 022-2 stående: Uh-oh! Where's the bunny? 🐰🥪 (engelska)"
+ },
+ "JP-short-022-3-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-3-en-1226-1002.mp4",
+  "duration": 22.2,
+  "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "produktion/youtube/shorts/kaninen-frukost/en/kaninen-frukost-4-var-ar-glaset-en.mp4",
+  "status": "granska",
+  "name": "Short 022-3 stående: Where's the glass of milk? 🥛🐰 (engelska)"
  }
 }
