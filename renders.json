@@ -1,5 +1,5 @@
 {
- "at": 1798247542,
+ "at": 1798247553,
  "jobb": [
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798245150,
    "start": 1798245796,
    "slut": 1798245980,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798245164,
-   "start": 1798245871,
-   "slut": 1798245885,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798247526,
-   "start": 1798247541
+   "start": 1798247541,
+   "slut": 1798247552,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
