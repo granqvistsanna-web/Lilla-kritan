@@ -1,14 +1,6 @@
 {
- "at": 1798275465,
+ "at": 1798275471,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
-   "vad": "kort bit",
-   "koad": 1798273199,
-   "start": 1798273199,
-   "slut": 1798273244,
-   "kod": 0
-  },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
@@ -93,7 +85,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798273852,
-   "start": 1798274288
+   "start": 1798274288,
+   "slut": 1798275470,
+   "kod": 1
   },
   {
    "text": "bilder.mjs",
