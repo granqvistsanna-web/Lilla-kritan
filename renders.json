@@ -1,5 +1,5 @@
 {
- "at": 1798277220,
+ "at": 1798277225,
  "jobb": [
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798273632,
    "start": 1798273632,
    "slut": 1798274670,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798273819,
-   "start": 1798274167,
-   "slut": 1798274287,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
    "vad": "render",
    "koad": 1798275027,
-   "start": 1798277193
+   "start": 1798277193,
+   "slut": 1798277225,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
