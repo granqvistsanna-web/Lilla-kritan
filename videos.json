@@ -24917,5 +24917,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb.mp4",
   "status": "granska",
   "name": "ABC väska R"
+ },
+ "JP-short-090-1-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-090-1-en-1226-1001.mp4",
+  "duration": 24.6,
+  "rendered": "2026-12-26 10:01 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/en/01-asnan-ater-det-gamla-hoet-staende-en.mp4",
+  "status": "granska",
+  "name": "Short 090-1 stående: The donkey is eating the old hay! 🐴 (engelska)"
  }
 }
