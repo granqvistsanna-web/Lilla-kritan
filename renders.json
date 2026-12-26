@@ -1,5 +1,5 @@
 {
- "at": 1798310178,
+ "at": 1798310253,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798305872,
    "start": 1798309335,
    "slut": 1798309903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798308307,
-   "start": 1798308322,
-   "slut": 1798308447,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/stenar-till-frukten --en",
    "vad": "kort bit",
    "koad": 1798310087,
-   "start": 1798310177
+   "start": 1798310177,
+   "slut": 1798310252,
+   "kod": 0
   }
  ]
 }
