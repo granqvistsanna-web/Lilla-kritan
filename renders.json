@@ -1,14 +1,6 @@
 {
- "at": 1798262451,
+ "at": 1798262455,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/077-01-pl/boken",
-   "vad": "kort bit",
-   "koad": 1798259802,
-   "start": 1798259938,
-   "slut": 1798260739,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/078-02-en/boken --en",
    "vad": "kort bit",
@@ -69,7 +61,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/080-02-de/boken --de",
    "vad": "kort bit",
    "koad": 1798261890,
-   "start": 1798261950
+   "start": 1798261950,
+   "slut": 1798262455,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
