@@ -24893,5 +24893,13 @@
   "status": "klar",
   "name": "Dinolands intro J3: rikare (rekommenderas)",
   "approved": 1798268481481
+ },
+ "dinoland-intro-j4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-j4-1226-0814.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-26 08:14 (Samma komposition, titel, tider och jingel som J3. Nytt: lilla dinon tar lite av palmens skugga så dinorna sitter i bilden, tre hela moln i stället för fem (inget där flygödlan slutar), varmare sand och klarare damm till höger, tydligare spegling av dinorna, grå klumpar i dammens nederkant borta. J4 börjar direkt (0:00–0:07). Före och efter: produktion/da2/intro/fore-efter-j3-j4.jpg)",
+  "file": "produktion/da2/intro/dinoland-intro-j4.mp4",
+  "status": "granska",
+  "name": "Dinolands intro J4 (J3 putsad en gång till)"
  }
 }
