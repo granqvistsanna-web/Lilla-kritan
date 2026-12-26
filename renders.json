@@ -1,5 +1,5 @@
 {
- "at": 1798269554,
+ "at": 1798269565,
  "jobb": [
   {
    "text": "rikare.py",
@@ -126,6 +126,11 @@
    "vad": "render",
    "koad": 1798269552,
    "start": 1798269552
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
+   "vad": "kort bit",
+   "koad": 1798269564
   }
  ]
 }
