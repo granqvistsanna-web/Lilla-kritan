@@ -1,5 +1,5 @@
 {
- "at": 1798259777,
+ "at": 1798259779,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -126,6 +126,12 @@
    "vad": "kontroll",
    "koad": 1798259637,
    "start": 1798259637
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/scen/077-01-de/boken --de",
+   "vad": "kort bit",
+   "koad": 1798259778,
+   "start": 1798259778
   }
  ]
 }
