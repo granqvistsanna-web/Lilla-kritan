@@ -1,5 +1,5 @@
 {
- "at": 1798264742,
+ "at": 1798264744,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-02-pl/boken",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
-   "koad": 1798264742
+   "koad": 1798264742,
+   "start": 1798264742
   }
  ]
 }
