@@ -1,14 +1,6 @@
 {
- "at": 1798243530,
+ "at": 1798243537,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/080-pl/boken",
-   "vad": "kort bit",
-   "koad": 1798241934,
-   "start": 1798241982,
-   "slut": 1798242483,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
    "vad": "render",
    "koad": 1798243489,
-   "start": 1798243504
+   "start": 1798243504,
+   "slut": 1798243536,
+   "kod": 0
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
