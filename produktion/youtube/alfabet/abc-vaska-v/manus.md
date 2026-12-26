@@ -97,6 +97,21 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **Västen** är en reflexväst och är sak 2, så att barnet aldrig behöver gissa den på siluetten.
 - **Vagnen** är bokstavsvagnen ur 074, så V får tre nya bilder i stället för fyra.
 
+## Ändrat i scenen (26/12, förhandsvisningen `ABC-v4`)
+
+Replikerna är desamma. Det här skiljer sig i bild från manuset ovan:
+
+- **Öppningen:** älgen hoppar efter två osynliga äpplen med armen uppe. En rak arm som bara sträcktes såg ut som en vinkning.
+- **Våfflan som spegel:** armen når inte bollen. Älgen vänder sig mot våfflan, skakar till bollen och lutar huvudet.
+- **Klöven i korgen:** älgen står lite högre, så att benet syns ner i öppningen.
+- **Äpplet i `g2`** sparkas upp i klöven i stället för att plockas upp. Armen når inte marken utan att lossna från kroppen.
+- **Den öppna väskan** visar toppen av det som är packat, även från sidan.
+- **Vagnen ritas** med lådans kant och hjulen som egna streck, hjulen sist.
+- **Vantarna** har ett eget steg (`1y`) när de flyger tillbaka från V:et till handen, före kastet.
+- **Vanten i `f2`** pekar på väskan, och ordet *väska* kommer upp med ett rött V.
+- **Vagnen (`g7`, `h2`)** står på en egen plats på samma äng, så att älgen kan dra den med lyft handtag.
+- **Längd:** 4:31.
+
 ## Att lösa i bygget
 
 - **Vantarna på V-märket** ligger i skärmen och inte i rummet, precis som märket. Bågen dit byter lager på vägen.

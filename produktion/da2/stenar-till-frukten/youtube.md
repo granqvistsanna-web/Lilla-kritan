@@ -4,7 +4,7 @@
 
 **Beskrivningen är rättad här 2026-12-26 och YouTube har kvar den gamla:** dinorna heter nu *rosa dinon* och *lilla dinon* som i avsnitt 2–6 (förut *den rosa dinon*, *dinon* och *den lilla gula dinon* i första och andra stycket och i kapitlet 0:30). Klistra in den nya texten i YouTube Studio när Sanna sagt ja.
 
-**Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:49, med prenumerera-kortet)
+**Film:** `kritig/dinoland-stenar-till-frukten.mp4` (3:49, med prenumerera-kortet) är den som ligger schemalagd på YouTube. **Ny fil sedan 2026-12-26:** `kritig/dinoland-stenar-till-frukten-j4-kort.mp4`, samma film med introt Flygturen J4 och Dinolands eget prenumerera-kort. Längden (3:49), ljudet fram till kortet och kapitlens tider är desamma. Sanna 26/12 om att byta den schemalagda filmen: *"Låt den vara"*, så YouTube är inte rört.
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 

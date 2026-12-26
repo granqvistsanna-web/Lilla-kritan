@@ -48,6 +48,7 @@ const url = `http://localhost:${server.address().port}/${relative(ROT, dir)}/${S
 const b = await chromium.launch({ channel: process.env.KRITA_KANAL || undefined, args: [`--use-angle=${process.env.KRITA_GL || 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist'] });   // KRITA_KANAL=chromium: hela Chromium (GPU i Linux) i stället för headless shell
 const p = await b.newPage({ viewport: VY });
 p.setDefaultTimeout(180000);   // molnet utan GPU laddar tunga scener långsamt (073 föll på 30 s)
+p.on('crash', () => { console.error('SIDAN KRASCHADE: rendera biten igen, en påbörjad film är för kort'); process.exit(9); });   // Chromium 1148 kraschar ibland; utan raden väntar renderingen för evigt och håller sin plats i kön (Sanna 2026-12-26)
 p.on('pageerror', e => console.error('sidfel:', e.message));
 p.on('console', m => { if (m.type() === 'error') console.error('konsol:', m.text()); });
 await p.goto(url, { waitUntil: 'networkidle' });

@@ -90,6 +90,7 @@ def efter():
     som(lejon(-13), "lejon", "lejon-v"); som(lejon(13), "lejon", "lejon-h"); som(lejon(0, True), "lejon", "lejon-raah")
     for i, v in enumerate((67.5, 0, 22.5)): som(lastbil(v), "lastbil", f"lastbil-{i}")
     spara(dra("luftballong-korg-fram"), "ballong-fram.png")
+    spara(Image.open(R / "luftballong-korg/cut/luftballong-korg.png").convert("RGBA"), "ballong-kort.png")      # utan de längre linorna: större i samlingen
     for n in ("l", "r"): spara(Image.open(ROT / f"assets/karaktarer/algen-ella/klader/flygarmossa/cut/lapp-{n}.png").convert("RGBA"), f"lapp-{n}.png")
     # armen som ligger på korgens kant (som i M, R och T)
     a = np.asarray(Image.open(M / "ella-arm-l.png").convert("RGBA")).astype(float); y, x = np.mgrid[:a.shape[0], :a.shape[1]]

@@ -87,9 +87,14 @@ impl SlutHagen {
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<g transform={format!("translate({x:.1} 0) scale({sx} 1)")}><image transform="translate(0 2033) scale(1 -1)" href={im.href()} width={b + 5.} height="1100" preserveAspectRatio="none" />
                 <image y="-165" href={im.href()} width={b + 5.} height="1100" preserveAspectRatio="none" /></g>) }).collect()).unwrap_or_default();
+        // ljusa mjuka fläckar i gräset närmast oss, så att den nedre tredjedelen inte är ett tomt fält (26/12)
+        let flackar: Vec<Svgr<'a>> = [(200., 1010., 620., 60., 0), (1130., 960., 520., 46., 1), (1700., 1080., 700., 70., 0), (2500., 990., 600., 54., 1), (3330., 1060., 680., 64., 0)].iter().map(|&(x, y, rx, ry, m)| { let x = (x - bx + 900.).rem_euclid(3840.) - 900.;
+            fframes::svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill={if m == 0 { "url(#ljusflack)" } else { "url(#morkflack)" }} />) }).collect();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}
-            <defs><linearGradient id="mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94b56d" stop-opacity="0" /><stop offset="1" stop-color="#94b56d" /></linearGradient></defs>
-            <rect x="-400" y="800" width="2720" height="125" fill="url(#mark)" /><rect x="-400" y="924.5" width="2720" height="1200" fill="#94b56d" />
+            <defs><linearGradient id="mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBE58" stop-opacity="0" /><stop offset="1" stop-color="#8FBE58" /></linearGradient>
+                <radialGradient id="ljusflack"><stop offset="0" stop-color="#B4DA7C" stop-opacity="0.75" /><stop offset="1" stop-color="#B4DA7C" stop-opacity="0" /></radialGradient>
+                <radialGradient id="morkflack"><stop offset="0" stop-color="#74A746" stop-opacity="0.4" /><stop offset="1" stop-color="#74A746" stop-opacity="0" /></radialGradient></defs>
+            <rect x="-400" y="800" width="2720" height="125" fill="url(#mark)" /><rect x="-400" y="924.5" width="2720" height="1200" fill="#8FBE58" />{flackar}
             <g transform="translate(0 -165) scale(1.170732 1.191766)">{liv_bak(t, bx * 1640. / b, ctx)}</g></g>)
     }
     #[allow(clippy::too_many_arguments)]
@@ -163,10 +168,12 @@ impl Video for SlutHagen {
         let (hopp, nos) = gung(t);
         let buss = self.ute.rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, self.nallen(t), ctx);
         let langt: Vec<Svgr<'a>> = LANGT.iter().map(|&(b, x, h)| self.sak(t, k, b, x, Z_LANGT, h, false, ctx)).collect();
-        // låga tuvor framför bussen, glest
-        let steg = 0.74; let halv = 1200. * (k.z - 0.2) as f64 / self.ute.f as f64;
-        let nara: Vec<Svgr<'a>> = (((k.x as f64 - halv) / steg).floor() as i64..=((k.x as f64 + halv) / steg).ceil() as i64).map(|j| { let j = j as f64; let x = (j + 0.5 * sl(j * 3. + 1.)) * steg;
-            self.sak(t, k, if j.rem_euclid(2.) == 0. { TUVA_LAG } else { KLOVER_LITEN }, x, 0.2, 0.03 + 0.01 * sl(j * 5. + 2.), false, ctx) }).collect();
+        // framför bussen: låga tuvor strax intill, och närmast oss några stora blommor som åker förbi snabbare (djup). Aldrig framför bussens fönster
+        let rad = |z: f32, steg: f64, h0: f64, bilder: [Bild; 3], fro: f64| -> Vec<Svgr<'a>> { let halv = 1200. * (k.z - z) as f64 / self.ute.f as f64;
+            (((k.x as f64 - halv) / steg).floor() as i64..=((k.x as f64 + halv) / steg).ceil() as i64).map(|j| { let j = j as f64; let x = (j + 0.5 * sl(j * 3. + fro)) * steg;
+                self.sak(t, k, bilder[j.rem_euclid(3.) as usize], x, z, h0 * (1. + 0.3 * sl(j * 5. + fro + 1.)), false, ctx) }).collect() };
+        let nara = rad(0.2, 0.62, 0.036, [TUVA_LAG, KLOVER, TUVA_BLOM], 1.);
+        let fram = if t < K_NARA || (K_HEL..K_NALLE).contains(&t) { rad(0.42, 0.55, 0.05, [TUVA_BLOM, TUVA_LAG, KLOVER], 4.) } else { vec![] };
         let c = self.ute.nalle_px(k, xb as f32);
         let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);
         let fro = (t * 6.).floor() as i64 % 97 + 1;
@@ -182,7 +189,7 @@ impl Video for SlutHagen {
             {self.bakgrund(t, k, ctx)}
             <g filter="url(#boil-slut)">{langt}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.tradet(t, k, ctx)}</g>
             {buss}
-            <g filter="url(#boil-slut)">{nara}</g>
+            <g filter="url(#boil-slut)">{nara}{fram}</g>
             {iris}
         </svg>)
     }

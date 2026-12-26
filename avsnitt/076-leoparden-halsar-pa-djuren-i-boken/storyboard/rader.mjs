@@ -212,7 +212,7 @@ export const GOMMA = { klapp: [0.2, 2.6], ga: [0.3, 3.0], fraga: 3.0 }; GOMMA.go
 GOMMA.hitta = 1.3; GOMMA.giss = [GOMMA.hitta + L('64'), GOMMA.hitta + L('64') + GISS];
 // fix 12 (QA 9/12): tittut: kattungen hoppar fram bakom balen (ut), "Tittut!", kameran glider ut (glid: s in i raden) och syskonen
 // och leoparden skuttar och fnissar (reak)
-export const TITTUT = { ut: [0.3, 0.62, 1.0], pip: 0.65, malin: 1.05 }; TITTUT.glid = TITTUT.malin + L('65') - 0.2; TITTUT.reak = TITTUT.glid + 1.0;
+export const TITTUT = { ut: [0.1, 0.62, 1.0], pip: 0.65, malin: 1.05 }; TITTUT.glid = TITTUT.malin + L('65') - 0.2; TITTUT.reak = TITTUT.glid + 1.0;
 // fix 7: räkna djuren (Sanna 9/12 "lets count animals more"): ett djur i taget hoppar på sitt tal, med en siffra som klistermärke.
 // ORD: talens början i 54-en-till-sju (silencedetect)
 // PL: "Jeden. Dwa. Trzy. Cztery. Pięć. Sześć. Siedem!" (whisper + silencedetect + energikurva, 2026-12-15)

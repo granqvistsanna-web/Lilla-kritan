@@ -112,13 +112,14 @@ fn steg(fas: f64) -> (f64, f64) { let f = fas.rem_euclid(1.); if f < 0.5 { (1. -
 #[derive(Default, Clone)]
 pub struct Pose { pub kropp: [f64; 3], pub huvud: f64, pub ora: f64, pub svans: f64, pub man: f64, pub vinge: f64, pub ben: [(f64, f64); 4], pub ligg: f64, pub dyk: f64, pub vatten: bool, pub pinne: bool, /* underkäken öppen, grader */ pub kak: f64 }
 
+/// gärdsgården ställs två eller tre i rad (Sanna 26/12), 0,901 × bredden isär, så att stolparna ligger på varandra
 type Vagsak = (Bild, f64, f64, f64);
 /// längs vägen före och efter stoppen: bild, x från djurets slutplats, botten, höjd. Bakom nallens huvud är det fritt när delen börjar
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         Hast => &[(STANGSEL, -1290., 792., 190.), (GRAS_BLOM, -900., 800., 200.), (KLOVER, -640., 806., 70.), (TUVA_BLOM, -330., 806., 84.), (KLOVER, 60., 812., 62.)],
         Anka => &[(TUVA_BLOM, -1560., 806., 92.), (TRAD, -1230., 796., 600.), (KLOVER, -880., 808., 70.), (GRAS_BLOM, 720., 800., 210.), (KLOVER, 930., 810., 66.)],
-        Hund => &[(BUSKE, -1480., 798., 270.), (TUVA_BLOM, -1120., 806., 90.), (STANGSEL_KORT, -800., 792., 180.), (KLOVER, -420., 810., 68.), (KLOVER, 1330., 808., 70.)],
+        Hund => &[(BUSKE, -1480., 798., 270.), (TUVA_BLOM, -1120., 806., 90.), (STANGSEL_KORT, -1146., 792., 180.), (STANGSEL_KORT, -800., 792., 180.), (STANGSEL_KORT, -454., 792., 180.), (KLOVER, -420., 810., 68.), (KLOVER, 1330., 808., 70.)],
         Get => &[(TUVA_BLOM, -1350., 806., 90.), (GRAS_BLOM, -1050., 800., 190.), (KLOVER, -640., 810., 66.), (KLOVER, 1330., 808., 70.), (BUSKE, 1720., 798., 270.), (TUVA_BLOM, 2150., 806., 90.)],
     }
 }
@@ -129,7 +130,7 @@ fn platser(djur: Djur) -> [&'static [Plats]; 2] {
         Hast => [&[(GRAS, 330., 790., 180., false)], &[(BUSKE, 496., 540., 330., false), (BUSKE, 758., 804., 690., false), (TUVA_BLOM, 300., 812., 88., false)]],
         Anka => [&[(GRAS_BLOM, -560., 742., 170., true), (VASS, 330., 700., 270., false), (DAMM, 0., 834., 240., false), (NACKROS, 235., 806., 74., false)], &[]],
         Hund => [&[], &[(BUSKE, 550., 800., 250., true), (BUSKE, 110., 802., 250., true), (BUSKE, 335., 804., 312., false), (GRAS, 40., 807., 170., true), (GRAS_BLOM, 240., 808., 180., false), (GRAS, 470., 808., 200., false)]],
-        Get => [&[(TRAD, -140., 792., 690., false), (STANGSEL_KORT, 780., 790., 236., false)], &[(BUSKE, 640., 800., 290., true), (BUSKE, 210., 802., 236., true), (BUSKE, 475., 804., 318., false), (GRAS, 150., 807., 170., true), (GRAS_BLOM, 350., 808., 190., false), (GRAS, 580., 808., 210., false)]],
+        Get => [&[(TRAD, -140., 792., 690., false), (STANGSEL_KORT, 780., 790., 236., false), (STANGSEL_KORT, 1233., 790., 236., false), (STANGSEL_KORT, 1686., 790., 236., false)], &[(BUSKE, 640., 800., 290., true), (BUSKE, 210., 802., 236., true), (BUSKE, 475., 804., 318., false), (GRAS, 150., 807., 170., true), (GRAS_BLOM, 350., 808., 190., false), (GRAS, 580., 808., 210., false)]],
     }
 }
 

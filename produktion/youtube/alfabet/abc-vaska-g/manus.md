@@ -98,6 +98,17 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **Gaffeln** kliar ryggen i stället för att spela på väskan. Skämt om att något låter har K (klockan) och T (tutan) redan, och D har dynan som piper. Den är sak 2, så att barnet inte behöver gissa den på siluetten.
 - **Hängmattan:** *"snurrar runt och blir en rulle"* går inte, älgen roterar aldrig. Nu sjunker den i stället, för att väskan rullar.
 
+## Ändrat i scenen (26/12, förhandsvisningen `ABC-g4`)
+
+Replikerna är desamma. Det här skiljer sig i bild från manuset ovan:
+
+- **Väskan** är mörkt chokladbrun (`#543324`). Den ljusare `#6E4430` hade nästan samma ton som älgen.
+- **Gaffeln:** närbilden kommer efter kliandet, så att barnet först ser bara spetsarna bakom axeln.
+- **Glasögonen (`5x`–`5z`):** tre raka klipp, närmare och närmare, i stället för att älgen växer mot oss.
+- **Den öppna väskan** visar toppen av det som är packat, även från sidan.
+- **Gungandet (`g6`, `g7`, `h2`)** är på en egen plats i samma park, utan väskan i bild.
+- **Längd:** 4:38.
+
 ## Att lösa i bygget
 
 - **Gurkan vid örat:** armen rakt upp vid sidan, gurkan snett från handen till örat. Den går inte framför ögonen eller munnen. Prova greppet i en stillbild.

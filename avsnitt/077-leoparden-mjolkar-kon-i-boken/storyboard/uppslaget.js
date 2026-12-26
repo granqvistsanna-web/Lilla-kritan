@@ -143,10 +143,10 @@ export async function byggUppslaget(scen) {
   platt(tex(mark('#7CCB4E', '#A2DE72', '#5DB040')), MW, 0, 0, MD, SIDA + 0.0004);
 
   const K = (m, h, x, z, o = {}) => kort(m, h, x, z, { y: SIDA - (o.sank ?? fotSank(m.image)) * h, ...o });
-  const fram = () => [[-0.86, 0.42, 0.045, 1], [0.64, 0.4, 0.04, 2], [0.95, 0.6, 0.05, 3]].map(([x, z, h, f]) => K(GRAS[f - 1], h, x, z, { flik: false, sank: 0 }));
+  const fram = n => [[-0.86, 0.42, 0.045, 1], [+n === 3 ? -0.34 : 0.64, +n === 3 ? 0.44 : 0.4, 0.04, 2], [0.95, 0.6, 0.05, 3]].map(([x, z, h, f]) => K(GRAS[f - 1], h, x, z, { flik: false, sank: 0 }));
   const BILD = { staket: STAKET, grind: GRIND, hostack: HOSTACK, halmbal: HALMBAL, solrosor: SOLROSOR, trad1: TV1, trad2: TV2, trad3: TV3 };
   const UPP = Object.fromEntries(Object.entries(LAYOUT.uppslag).map(([n, lista]) =>
-    [n, [...lista.map(it => K(BILD[it.b], it.h, it.x, it.z, { ...(it.sank != null && { sank: it.sank }) })), ...fram()]]));
+    [n, [...lista.map(it => K(BILD[it.b], it.h, it.x, it.z, { ...(it.sank != null && { sank: it.sank }) })), ...fram(n)]]));
   // ladan med kattluckan och kattens lilla skål på uppslag 1 och 3 (samma plats)
   const LADOR = {}; for (const n of [1, 3]) UPP[n].push(LADOR[n] = K(LADL_B, LAD[2], LAD[0], LAD[1]));
   const LH = LAD[2] * (LUCKA.b * LUCKA.bild[1] / LUCKA.bild[0]) / LUCKA.H, LY = UPP[1].at(-1).m.position.y + (LUCKA.H - LUCKA.y - LUCKA.b * LUCKA.bild[1] / LUCKA.bild[0]) / LUCKA.H * LAD[2];

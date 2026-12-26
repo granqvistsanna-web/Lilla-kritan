@@ -9,7 +9,7 @@ const LYKTA: [SakTal; 5] = [lykta("lykta-0.png"), lykta("lykta-1.png"), lykta("l
 const LOK: SakTal = sak("lok.png", 553., 700., (276., 640.), (276., 640.), 0.46, None, &[]);
 /// löken framför magen, när den gnuggas
 const LOK_MAGE: SakTal = sak("lok.png", 553., 700., (276., 640.), (120., 380.), 0.40, None, &[]);
-const fn flyg(fil: &'static str) -> SakTal { sak(fil, 800., 503., (540., 440.), (540., 440.), 0.48, None, &[]) }
+const fn flyg(fil: &'static str) -> SakTal { sak(fil, 800., 503., (600., 440.), (600., 440.), 0.48, None, &[]) }
 /// flygplanet med propellern i fyra lägen: hela bladen, kortare, ännu kortare, från kanten
 const FLYG: [SakTal; 4] = [flyg("flygplan.png"), flyg("flygplan-0.png"), flyg("flygplan-1.png"), flyg("flygplan-2.png")];
 const fn lejon(fil: &'static str) -> SakTal { sak(fil, 565., 700., (282., 640.), (282., 640.), 0.48, None, &[]) }
@@ -103,7 +103,7 @@ const FILM: Film = Film {
     ting: [
         Ting { bild: "lykta", wh: [422., 700.], ord: "lykta", tal: &LYKTA[4], v: -4., ut: -1., hand: [948., 408.], slapp: [925., 401.] },
         Ting { bild: "lok", wh: [553., 700.], ord: "lök", tal: &LOK, v: -4., ut: 1., hand: [950., 429.], slapp: [928., 415.] },
-        Ting { bild: "flygplan", wh: [800., 503.], ord: "flygplan", tal: &FLYG[0], v: -6., ut: -1., hand: [894., 473.], slapp: [870., 461.] },
+        Ting { bild: "flygplan", wh: [800., 503.], ord: "flygplan", tal: &FLYG[0], v: -6., ut: -1., hand: [869.5, 473.], slapp: [845.5, 461.] },
         Ting { bild: "lejon", wh: [565., 700.], ord: "lejon", tal: &LEJON[0], v: -4., ut: 1., hand: [951., 424.], slapp: [925., 414.] },
         Ting { bild: "lastbil", wh: [600., 434.], ord: "lastbil", tal: &BIL[0], v: -4., ut: -1., hand: [953., 470.], slapp: [932., 458.] },
     ],
@@ -207,16 +207,18 @@ const RIM: f64 = 900.;                    // korgens framkant i ballongens bild
 const AK: f64 = 0.5;                      // älgens rigg → ballongens bild
 const RIGG_RIM: f64 = 730.;               // så långt ner syns älgen
 fn i_korgen([x, y]: [f64; 2]) -> [f64; 2] { [333. + AK * (x - 512.), RIM + AK * (y - RIGG_RIM)] }
-/// platserna i korgen, i ballongens bild: [mitten x, y, bredden]. Lyktan och lastbilen hänger på utsidan, lejonet sitter på kanten
+/// platserna i korgen, i ballongens bild: [mitten x, y, bredden]. Lyktan och lastbilen hänger på utsidan, lejonet sitter mitt på kanten, mellan klövarna
 const LYKT_PL: [f64; 3] = [68., 990., 104.];
-const LEJON_PL: [f64; 3] = [504., 842., 98.];
+const LEJON_PL: [f64; 3] = [333., 853., 84.];
 const BIL_PL: [f64; 3] = [614., 1000., 128.];
 struct Resa { x: f64, fot: f64, k: f64, v: f64 }
 impl Resa { fn varld(&self, [x, y]: [f64; 2]) -> [f64; 2] { [self.x + (x - 330.) * self.k, self.fot + (y - 1106.) * self.k] } }
 /// saker: vilka som är på plats (lyktan, lejonet, lastbilen) och hur mycket de fjädrar. hogra: klöven på högra kanten syns
 #[allow(clippy::too_many_arguments)]
-fn ballongen<'a>(ctx: &FFramesContext<'a, '_>, r: &Resa, (f, p): Fp, sak: Option<&'static SakTal>, mossa: Svgr<'a>, saker: [Option<f64>; 3], lyser: f64, raah: bool, t: f64) -> Svgr<'a> {
+fn ballongen<'a>(ctx: &FFramesContext<'a, '_>, r: &Resa, (f, p): Fp, sak: Option<&'static SakTal>, mossa: Svgr<'a>, saker: [Option<f64>; 3], lyser: f64, raah: bool, vanster: f64, t: f64) -> Svgr<'a> {
     let mut p = p; p.golv = vec![0., 0., 0.]; let vinkar = p.bas.armar[1].abs() > 20.;
+    // klövarna som håller i kanten ritas framför korgen: figurens egna armar göms så länge
+    if vanster > 0.5 { p.bas.armar[0] = 53. - f.armar[0]; p.bas.fram[0] = 0.; } if !vinkar { p.bas.armar[1] = 53. - f.armar[1]; p.bas.fram[1] = 0.; }
     let hel = |namn: &str| ctx.get_image(namn).map(|im| svgr!(<image href={im.href()} width="660" height="1106" />));
     let alg = svgr!(<g transform={format!("translate(333 {RIM}) scale({AK}) translate(-512 {})", -RIGG_RIM)}>{ella::rita_plagg(ctx, &f, &p, sak.map_or(ella::Sak::Ingen, ella::Sak::Annan), Svgr::empty(), mossa)}</g>);
     let pa = |tal: &SakTal, [x, y, b]: [f64; 3], d: f64, v: f64| bild(ctx, tal.fil, [tal.w, tal.h], x, y + 5. * d, b, v, [1. + 0.06 * d, 1. - 0.08 * d], 1.);
@@ -224,11 +226,21 @@ fn ballongen<'a>(ctx: &FFramesContext<'a, '_>, r: &Resa, (f, p): Fp, sak: Option
     let klov = |sida: f64| ctx.get_image("ella-arm-l-klapp.png").map(|im| svgr!(<g transform={format!("translate(333 0) scale({sida} 1) translate(-88 {:.1}) scale({AK}) rotate(-53) translate(-196 -606)", RIM + 18.)}><image href={im.href()} width="1024" height="1024" /></g>));
     let gung = 3. * sv(t, 0.45);
     svgr!(<g transform={format!("translate({:.2} {:.2}) scale({}) rotate({:.3} 330 300) translate(-330 -1106)", r.x, r.fot, r.k, r.v)} filter="url(#boil-a)">
-        {hel("ballong.png")}{alg}{saker[1].map(|d| pa(&LEJON[if raah { 3 } else { 0 }], LEJON_PL, d, 0.))}{hel("ballong-fram.png")}
-        {sak.is_none().then(|| klov(1.)).flatten()}{(!vinkar).then(|| klov(-1.)).flatten()}
+        {hel("ballong.png")}{alg}{hel("ballong-fram.png")}{saker[1].map(|d| pa(&LEJON[if raah { 3 } else { 0 }], LEJON_PL, d, 0.))}
+        {(vanster > 0.).then(|| klov(1.)).flatten().map(|k| svgr!(<g opacity={vanster}>{k}</g>))}{(!vinkar).then(|| klov(-1.)).flatten()}
         {saker[0].map(|d| svgr!(<g transform={format!("rotate({gung:.2} 118 890)")}>{rep(118., 70., LYKT_PL[1] - 82.)}{pa(&LYKTA[(4. * lyser).round() as usize], LYKT_PL, d, 0.)}</g>))}
         {saker[2].map(|d| svgr!(<g transform={format!("rotate({:.2} 548 890)", -gung)}>{rep(548., 602., BIL_PL[1] - 42.)}{pa(&BIL[0], BIL_PL, d, 0.)}</g>))}
     </g>)
+}
+
+/// det kritan ritade, större i samlingen (h1): motorn ritar det 165 px högt, här läggs en större bild rakt ovanpå. Märkets egen rörelse räknas
+/// bort (samma tal som motorns market_ror), och strax före hej då krymper bilden till motorns mått och försvinner
+fn storre<'a>(m: &M, ctx: &FFramesContext<'a, '_>, t: f64, bild: &str, wh: [f64; 2], h: f64, y: f64) -> Svgr<'a> {
+    let s = t - m.t0("h1"); let a = s - 7.0; let slut = m.t0("h2") - m.t0("h1"); if a < 0. || s >= slut { return Svgr::empty(); }
+    let ton = |c: f64| 34. * (puls(s, c, c + 0.4) + 0.6 * puls(s, c + 0.45, c + 0.8)); let hopp = ton(0.9) + ton(8.9) + (0..5).map(|k| 16. * puls(s - 2.2 - 1.2 * k as f64, 0., 0.35)).sum::<f64>();
+    let ut = e(s, slut - 0.7, slut - 0.35); let sk = e(a, 0., 0.22) * (1. + 0.16 * puls(a, 0.12, 0.5)); let h = mix(h, 165., ut) * sk; let b = h * wh[0] / wh[1]; let y = mix(y, 118., ut) + 3. * (2. * PI * 0.4 * t + 4.).sin();
+    ctx.get_image(bild).map(|im| svgr!(<g transform={format!("scale({:.6}) rotate({:.4}) translate(-960 {:.3})", 1. / 2.3, -2. * (1.3 * t).sin(), -(570. - 1.6 * hopp))} opacity={1. - e(s, slut - 0.45, slut - 0.32)}>
+        <image href={im.href()} x={960. - b / 2.} y={y - h / 2.} width={b} height={h} preserveAspectRatio="none" /></g>)).unwrap_or_else(Svgr::empty)
 }
 
 pub struct L;
@@ -319,7 +331,7 @@ impl L {
     fn i_ballongen(&self, t: f64, id: &str, s: f64) -> (Fp, Option<&'static SakTal>) {
         let lok = |fp: Fp, d: f64| haller(fp, 50. - 7. * d, 1., -4.);
         match id {
-            "g5" => { let tar = UPP[3] + SVAV; let k = (0..3).map(|i| [-1., 1., 1.][i] * stund(s, UPP[i] + 0.2, UPP[i] + SVAV + 0.25, 0.15)).sum::<f64>() - stund(s, UPP[3], 6.4, 0.15); let i_handen = s >= tar;
+            "g5" => { let tar = UPP[3] + SVAV; let k = (0..3).map(|i| [-1., 0., 1.][i] * stund(s, UPP[i] + 0.2, UPP[i] + SVAV + 0.25, 0.15)).sum::<f64>() - stund(s, UPP[3], 6.4, 0.15); let i_handen = s >= tar;
                 let fp = min(star_fp(0.3 * k, [0., 0.], t), "jatteglad", stund(s, -1., 5.6, 0.12)); let fp = min(fp, "overraskad", stund(s, 5.6, 6.6, 0.1)); let fp = ser(fp, [12. * k, 7. * k.abs() * (1. - e(s, UPP[3], UPP[3] + 0.3)) - 4.], k.abs());
                 let (f, mut p) = lok(fp, puls(s, tar, tar + 0.3)); let k = e(s, UPP[3] + 0.3, tar - 0.1); if k < 1. { let (f2, p2) = haller((f.clone(), star_fp(0.3, [0., 0.], t).1), 50., k, -4.); let mut p2 = p2; p2.bas.hall[0] = 0.; return ((f2, p2), None); } if !i_handen { p.bas.hall[0] = 0.; } ((f, p), i_handen.then_some(&LOK)) }
             "g6" => { let (f, mut p) = lok(min(star_fp(0., [0., 0.], t), "jatteglad", 1.), 0.); fniss(&mut p, s, 1.); ((f, p), Some(&LOK)) }
@@ -337,11 +349,12 @@ impl Bokstav for L {
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
         match id { "2x" => Some([HEMMA - 20., 560., 1.35]), "2d" => Some([HEMMA - 110., 470., 1.5]), "3x" | "3g" => Some([960., 455., 0.87]), "5y" => Some([1050., 700., 1.55]),
-            "g5" => Some([B0 + 900., 440., 0.85]), "g6" => Some([B0 + BX - 40., 385., 1.8]), "g7" => Some([B0 + BX - 60., 330., 0.72]), "g8" | "h2" => Some([C0 + 960., 440., 0.9]), _ => None }
+            "g5" => Some([B0 + 900., 440., 0.85]), "g6" => Some([B0 + BX - 40., 385., 1.8]), "g7" => Some([B0 + BX - 60., 330., 0.72]), "g8" => Some([C0 + 960., 440., 0.9]), "h2" => Some([C0 + 1000., 600., 1.3]), _ => None }
     }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { if t >= m.t0("g8") - 1e-4 { C0 - 4000. } else if t >= m.t0("g5") - 1e-4 { B0 + 330. } else { m.vaskan_x(t) } }
-    fn vaskan(&self, m: &M, t: f64) -> [f64; 2] { let s = t - m.t0("5b"); let k = stund(s, 0.3, 2.2, 0.15); [1.3 * sv(s, 9.) * k, 5. * (1. + sv(s, 7.)) * k] }
+    fn vaskan(&self, m: &M, t: f64) -> [f64; 2] { let s = t - m.t0("5b"); let k = stund(s, 0.3, 2.2, 0.15); [1.2 * sv(s, 5.) * k, 4. * (1. + sv(s, 4.)) * k] }
     fn lock(&self, m: &M, t: f64) -> f64 { let g = t - m.t0("g5"); if g > 0. { e(g, 0.1, 0.5) } else if m.ute(t) { 0. } else { m.lock(t) } }
+    fn pa_market<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> { storre(m, ctx, t, "ballong-kort.png", [660., 924.], 212., 112.) }
     fn market(&self, m: &M, t: f64, id: &str, s: f64) -> Min {
         let _ = (m, t);
         match id {
@@ -376,7 +389,7 @@ impl Bokstav for L {
     /// skenet från lyktan på väggen: från vänsterkanten innan älgen kommer in, sedan runt den i handen
     fn pa_vaggen<'a>(&self, m: &M, _ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
         let (sl, s) = m.slag_vid(t); let hand = [m.f.ting[0].hand[0] - HEMMA, m.f.ting[0].hand[1]];
-        let (x, y, r, k) = match sl.id { "1b" => (-60., 470., 640., e(s, 1.35, 1.7)), "1c" | "1d" | "1x" | "1e" | "1f" => (m.algen(t).map_or(-900., |a| a.0) + hand[0], hand[1] + 30., 430., self.lyser(m, t)), "1g" => (HEMMA + hand[0], hand[1] + 30., 430., 1. - e(s, SLAPP - 0.1, SLAPP + 0.3)), _ => return Svgr::empty() };
+        let (x, y, r, k) = match sl.id { "1b" => (-60., 470., 640., e(s, 1.35, 1.7)), "1c" if s < 0.75 => (-60. + 700. * e(s, 0.2, 0.75), 470., mix(640., 430., e(s, 0.2, 0.75)), 1.), "1c" | "1d" | "1x" | "1e" | "1f" => (m.algen(t).map_or(-900., |a| a.0) + hand[0], hand[1] + 30., 430., self.lyser(m, t)), "1g" => (HEMMA + hand[0], hand[1] + 30., 430., 1. - e(s, SLAPP - 0.1, SLAPP + 0.3)), _ => return Svgr::empty() };
         svgr!(<g><radialGradient id="sken"><stop offset="0%" stop-color="#FFE38C" stop-opacity="0.85" /><stop offset="45%" stop-color="#FFEBB0" stop-opacity="0.5" /><stop offset="100%" stop-color="#FFF3CF" stop-opacity="0" /></radialGradient><circle cx={x} cy={y} r={r + 8. * sv(t, 0.4)} fill="url(#sken)" opacity={k} /></g>)
     }
 
@@ -411,9 +424,10 @@ impl Bokstav for L {
         let (fp, sak) = self.i_ballongen(t, id, s); let g5 = t - m.t0("g5"); let pa = |i: usize| (g5 >= UPP[i] + SVAV).then(|| puls(g5, UPP[i] + SVAV, UPP[i] + SVAV + 0.35)); let raah = id == "g8" && (1.6..2.3).contains(&s);
         let plagg = { let [x, y, b, h] = FILM.plagg; ctx.get_image("plagg.png").map(|im| svgr!(<image href={im.href()} x={x} y={y} width={b} height={h} />)).unwrap_or_else(Svgr::empty) };
         if id != "g8" && id != "h2" { l.bak.push(m.skugga(r.x, MARK + 12., 330. * (1. - 0.6 * kl(0., 1., lyfter / 500.)), 12., 0.13 * (1. - kl(0., 1., lyfter / 700.)))); }
-        l.mellan.push(ballongen(ctx, &r, fp, sak, self.plagget(m, ctx, t, plagg), [pa(0), pa(1), pa(2)], self.lyser(m, t), raah, t));
+        l.mellan.push(ballongen(ctx, &r, fp, sak, self.plagget(m, ctx, t, plagg), [pa(0), pa(1), pa(2)], self.lyser(m, t), raah, if id == "g5" { 1. - e(s, UPP[3] + 0.2, UPP[3] + 0.35) } else { 0. }, t));
         if id == "g8" { let u = (s - 3.45) / 0.75; if (0. ..1.).contains(&u) { l.fram.push(puffen(r.varld([222., 806.]), r.varld([LYKT_PL[0] + 30., LYKT_PL[1] - 10.]), u, 0.8)); } }
         // ur väskan till korgen, och löken till handen
+        if id == "g5" && s < 0.25 { l.mellan.push(svgr!(<g opacity={1. - e(s, 0.1, 0.25)}>{self.springan(m, t)}</g>)); }
         if id == "g5" { for (i, pl, ting) in [(0, LYKT_PL, 0), (1, LEJON_PL, 3), (2, BIL_PL, 4)] { self.skutt(m, ctx, &mut l, s - UPP[i], r.varld([pl[0], pl[1]]), pl[2] * r.k, ting, 0.); }
             let tg = &m.f.ting[1]; let hand = r.varld(i_korgen([512. + (tg.hand[0] - HEMMA) / ES, ella::FOTTER + (tg.hand[1] - MARK) / ES])); self.skutt(m, ctx, &mut l, s - UPP[3], hand, tg.wh[0] * tg.tal.skala * AK * r.k, 1, tg.v); }
         l
@@ -458,8 +472,8 @@ impl L {
     #[allow(clippy::too_many_arguments)]
     fn skutt<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, l: &mut Lager<'a>, a: f64, mal: [f64; 2], b: f64, i: usize, v: f64) {
         let u = a / SVAV; if !(0. ..1.).contains(&u) { return; }
-        let [x, y] = kurva([B0 + 340., MARK - 100.], mal, u, if i == 3 || i == 1 { 230. } else { 420. }); let sk = 0.8 + 0.2 * u; let sak = sakbild(ctx, &m.f.ting[i], x, y, b, v * u - 14. * (PI * u).sin(), [sk, sk]);
-        // lejonet och lastbilen ska till andra sidan: de flyger bakom älgen, aldrig över ansiktet
-        if u < 0.2 { l.i_vaskan.push(sak); } else if i > 2 && u < 0.93 { l.mellan.insert(0, sak); } else { l.fram.push(sak); }
+        let [x, y] = kurva([B0 + 340., MARK - 100.], mal, u, [420., 230., 0., 90., 420.][i]); let sk = 0.8 + 0.2 * u; let sak = sakbild(ctx, &m.f.ting[i], x, y, b, v * u - 14. * (PI * u).sin(), [sk, sk]);
+        // lastbilen ska till andra sidan: den flyger bakom älgen, aldrig över ansiktet
+        if u < 0.2 { l.i_vaskan.push(sak); } else if i == 4 && u < 0.93 { l.mellan.insert(0, sak); } else { l.fram.push(sak); }
     }
 }

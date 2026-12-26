@@ -2,7 +2,7 @@
 //! klistermärkena (kritan::klistermarke) och ljudet. Allt som rör sig räknas i veckan.rs.
 use crate::{rader::{self, T}, veckan::{self as v, *}};
 use fframes::{AudioMap, AudioTimestamp::Second, AudioTrack, Color, Duration, FFramesContext, Frame, Svgr, Video, include_media_dir, svgr};
-use kritan::{ella::{self, Del, Sak}, kanel_grav, klistermarke, ljud::{self, Ljud}, rigg::{kl, liv}};
+use kritan::{ella::{self, Del, Sak}, kanel_grav, klistermarke, ludde, ljud::{self, Ljud}, rigg::{kl, liv}};
 use std::f64::consts::PI;
 
 include_media_dir!(pub struct Bilder, "media-matt");   // media/ med ett eget mått per bild: python3 verktyg/egna-matt.py media --forst vaggkorn.png (format/fframes.md, Fallgropar)
@@ -202,6 +202,11 @@ impl Video for Filmen {
         let mandag = nar(w.sack + 280., 400., &|| if t < T("04") + 3.9 && !haller(Sak::Ryggsack) { svgr!(<g>{skugga(w.sack + 295., 898., 92., 13.)}{ens("sack-golv", w.sack, Sak::Ryggsack, SACK_GOLV)}</g>) } else { Svgr::empty() });
         let kroken = nar(w.krok + 460., 600., &|| { let (x, y) = (w.krok + KNOPP[0], KNOPP[1]);
             svgr!(<g>{sak(ctx, "kladhangare.png", [986., 282.], [160., 123.], [x, y], 0.56)}{if v::hanger(t) { let r = [512. - KNOPP[0] / PLATTA, ella::FOTTER + (KNOPP[1] - MARK) / PLATTA, 0.]; ens("sack-krok", w.krok, Sak::Ryggsack, r) } else { Svgr::empty() }}</g>) });
+        // måndagens kompisar vid krokarna: kaninen (som i sandlådan) och lammet (ludde::rita har sin egen vita kant och line boil)
+        let kompisar = nar(w.krok + 1015., 520., &|| match v::kompisar(t) { Some(q) => { const LS: f64 = 0.62; let [k, m] = KOMPIS;
+            svgr!(<g><g transform={format!("translate({} {}) scale(0.7) translate(-512 -947)", w.krok + k[0], k[1])} filter="url(#boil-k)">{kanel_grav::rita(ctx, &q.kanin.0, &q.kanin.1, None)}</g>
+                {skugga(w.krok + m[0], m[1] - 14., 165., 20.)}
+                <g transform={format!("translate({} {}) scale({LS}) translate({} {})", w.krok + m[0], m[1], ludde::VB.0 - 512., ludde::VB.1 - ludde::FOTTER)}>{ludde::rita(ctx, &q.lamm.0, &q.lamm.1, LS * z, t, &ludde::Tillagg { sak: None })}</g></g>) }, None => Svgr::empty() });
         let tisdag = nar(w.mala + 400., 400., &|| { let (x, y) = (w.mala + HJARTA[0], HJARTA[1]); let [a, c, f] = v::malat(t);
             // papperet: ett vitt ark med tejp, ett förslag ritat i kod
             let ark = format!("M{} {} L{} {} L{} {} L{} {}Z", x - 152., y - 178., x + 156., y - 173., x + 150., y + 172., x - 157., y + 176.);
@@ -265,7 +270,7 @@ impl Video for Filmen {
             {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
             <g transform={format!("scale({z}) translate({:.2} {:.2})", b - k.x, 540. / z - k.y)}>
                 {vaggar}{namn}{remsa}
-                {kroken}{tisdag}{torsdag}{fredag}{mandag}{hink}{pensel}{burk_fram}
+                {kroken}{kompisar}{tisdag}{torsdag}{fredag}{mandag}{hink}{pensel}{burk_fram}
                 {sandladan}{kudden}{spade}
                 {if bada { svgr!(<g>{skugga(w.bad, MARK + 4., 330., 20.)}{kantskum(t, false)}</g>) } else { Svgr::empty() }}
                 {alg1}{emellan}{alg2}{burk_over}

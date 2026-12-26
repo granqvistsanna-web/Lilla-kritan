@@ -133,4 +133,5 @@ Replikerna är desamma. Det här skiljer sig i bild från manuset ovan:
 - **Flygplanet** far upp bakom älgens horn och ut åt höger, så att det aldrig går framför ansiktet.
 - **Lastbilen** kör förbi framför väskan. *"En liten, liten lastbil!"* har en egen närbild vid golvet.
 - **Luftballongen:** linorna är förlängda så att älgen får plats med hornen. Kritan ritar hela konturen först och mellanrummen mellan linorna sist.
-- **Lejonet och lastbilen** hoppar bakom älgen till korgens andra sida. Lastbilen hänger i ett rep på utsidan, som lyktan.
+- **Lejonet** sitter mitt på korgens kant, mellan älgens klövar, så att det aldrig skymmer vinkningen.
+- **Lastbilen** hoppar bakom älgen till korgens andra sida och hänger i ett rep på utsidan, som lyktan.

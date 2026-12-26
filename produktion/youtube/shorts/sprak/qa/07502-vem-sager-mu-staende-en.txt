@@ -1,4 +1,4 @@
-02-vem-sager-mu-staende-en längd 23.350000   I: -13.8 LUFS  Peak: -1.9 dBFS 
+02-vem-sager-mu-staende-en längd 23.333333   I: -13.8 LUFS  Peak: -1.9 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 

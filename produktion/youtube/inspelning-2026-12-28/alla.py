@@ -40,7 +40,7 @@ for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'110 floden {k}/5
 for k, r in enumerate(((1, 16), (17, 34), (35, 52), (53, 62), (63, 71)), 1): tag(f'114 Kaninens dag {k}/5', 'sv', 'avsnitt/114-kaninens-dag/rost.txt', f'kaninens-dag/tagning-{k}.mp3', 'kaninens-dag', r)
 tag('dinoland-7', 'sv', 'produktion/da2/dinon-och-flygdinon/rost.txt', 'dinon-hittar-ett-bo/malin-tagning-1.mp3', 'dinon-hittar-ett-bo')   # Sanna 25/12: "Yes, record it"
 tag('ABC Mix 3 I–L', 'sv', 'assets/ljud/roster/abc-mix-i-l/rost.txt', 'abc-mix-i-l/tagning-1.mp3', 'abc-mix-i-l')   # Sanna 25/12: "Yes, record"; kontot hade 0 krediter, ca 520 tecken
-tag('115 Älgens vecka', 'sv', 'avsnitt/115-algens-vecka/rost.txt', 'algens-vecka/tagning-1.mp3', 'algens-vecka')   # Sanna 25/12: "Yes, record 115"; en tagning
+tag('115 Älgens vecka', 'sv', 'avsnitt/115-algens-vecka/rost.txt', 'algens-vecka/tagning-1.mp3', 'algens-vecka')   # Sanna 25/12: "Yes, record 115"; en tagning. 26/12: berättelsens åtta repliker godkända, 70 rader, 2 021 tecken
 tag('118 Vad gör elefanten', 'sv', 'avsnitt/118-vad-gor-elefanten/rost.txt', 'vad-gor-elefanten/tagning-1.mp3', 'vad-gor-elefanten')   # Sanna 25/12: "Ja, spela in"; en tagning, 1 696 tecken
 tag('117 Gör tvärtom', 'sv', 'avsnitt/117-raven-och-kaninen-gor-tvartom/rost.txt', 'tvartom/tagning-1.mp3', 'tvartom')   # Sanna 25/12: "Ja, spela in"; en tagning, 1 562 tecken
 tag('112 Vad gör kaninen', 'sv', 'avsnitt/112-vad-gor-kaninen/rost.txt', 'vad-gor-kaninen/tagning-1.mp3', 'vad-gor-kaninen')   # Sanna 25/12: "ja spela in sen 28"

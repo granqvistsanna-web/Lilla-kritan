@@ -46,7 +46,7 @@ Dźwięk: ricetrickle – julesibulesi (freesound.org), CC BY.
 Kto robi chrum, chrum? 🐷 | Lamparcik karmi zwierzątka | Mała Kredka
 ```
 ```
-Słyszysz? Ktoś robi chrum, chrum przy kałuży. To świnka! Ty też jesteś głodna, świnko?
+Słyszysz? Ktoś robi chrum, chrum za drzewem. To świnka! Ty też jesteś głodna, świnko?
 
 Cała bajka: https://youtu.be/LaLLPWEE_jE
 

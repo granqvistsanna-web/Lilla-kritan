@@ -8,14 +8,15 @@ import numpy as np
 from PIL import Image
 R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/122-bussen-till-hagen'; L = A / 'lager'; M = Path(__file__).parent / 'media'; S = Path(__file__).parent / 'src'
 # konstant: (fil, höjd i media, dis mot himlens ton)
-LAGER = {'TRAD': ('trad', 900, 0), 'TRAD_LITEN': ('trad', 330, .3), 'BUSKE': ('buske', 640, 0), 'BUSKE_LITEN': ('buske', 110, .3),
-         'STANGSEL': ('stangsel', 360, 0), 'STANGSEL_KORT': ('stangsel-kort', 420, 0), 'STANGSEL_LITEN': ('stangsel', 105, .3),
-         'DAMM': ('damm', 260, 0), 'VASS': ('vass', 330, 0), 'NACKROS': ('nackros', 150, 0), 'GRAS': ('gras', 420, 0), 'GRAS_BLOM': ('gras-blom', 420, 0),
-         'KLOVER': ('klover', 110, 0), 'KLOVER_LITEN': ('klover', 48, 0), 'TUVA_BLOM': ('tuva-blom', 160, 0), 'TUVA_LAG': ('tuva-lag', 90, 0), 'PINNE': ('pinne', 200, 0),
+LAGER = {'TRAD': ('trad', 900, 0), 'TRAD_LITEN': ('trad', 330, .3), 'BUSKE': ('buske', 880, 0), 'BUSKE_LITEN': ('buske', 110, .3),
+         'STANGSEL': ('stangsel', 360, 0), 'STANGSEL_KORT': ('stangsel-kort', 320, 0), 'STANGSEL_LITEN': ('stangsel', 105, .3),
+         'DAMM': ('damm', 520, 0), 'VASS': ('vass', 640, 0), 'NACKROS': ('nackros', 150, 0), 'GRAS': ('gras', 540, 0), 'GRAS_BLOM': ('gras-blom', 600, 0),
+         'KLOVER': ('klover', 110, 0), 'KLOVER_LITEN': ('klover', 48, 0), 'TUVA_BLOM': ('tuva-blom', 260, 0), 'TUVA_LAG': ('tuva-lag', 90, 0), 'PINNE': ('pinne', 200, 0),
          'GRAS_FIKA': ('gras-fika', 640, 0), 'DAMM_FIKA': ('damm-fika', 660, 0), 'APPLE': (R / 'assets/rekvisita/applet-rott/cut/applet-rott-v3-tunn.png', 160, 0)}
 # de gröna tonerna (Sanna 26/12: "a bit more contrast, very much same shade of green"): ängen, buskarna, gräset och kronan låg alla på nyans 80–84 och ljushet ca 50.
 # Kronan djupast och varm, buskarna kallare och mörka, gräset och tuvorna friskt gulgröna. (nyans i grader, mättnad ×, ljushet ×)
-TON = {'trad': (12, 1.22, .84), 'buske': (34, 1.05, .86), 'vass': (6, 1.15, .9), **{n: (2, 1.35, 1.03) for n in ('gras', 'gras-blom', 'gras-fika', 'tuva-blom', 'tuva-lag', 'klover')}}
+# Sedan rita.py (26/12) har allt utom trädet sina slutliga färger redan i lager/.
+TON = {'trad': (12, 1.22, .84)}
 def ton(im, dh, ks, kl):
     """bara det gröna: blommor, stam, äpplen och vass-kolvar rörs inte"""
     hsv = np.asarray(im.convert('RGB').convert('HSV')).astype(float); h = hsv[..., 0] * 360 / 255
@@ -76,9 +77,9 @@ def kolv(x, y, a, b, v):
     c, s = math.cos(math.radians(v)), math.sin(math.radians(v)); r = lambda dx, dy: (x + dx * c - dy * s, y + dx * s + dy * c)
     return streck(r(0, b), r(-1.35 * a, b), r(-1.35 * a, -b), r(0, -b), r(1.35 * a, -b), r(1.35 * a, b), r(0, b))
 d = json.load(open(F / 'form-damm-kontur.json'))
-d['detaljer'] = [kolv(577, 95, 13, 39, -12), streck((585, 134), (592, 155), (597, 175), (600, 192)), kolv(655, 60, 13, 41, 8), streck((648, 101), (644, 130), (641, 160), (639, 188)), kolv(700, 110, 13, 37, 14), streck((691, 146), (687, 160), (684, 175), (682, 190)),
-    streck((206, 322), (165, 318), (128, 326), (126, 348), (128, 366), (155, 368), (184, 356)), streck((164, 376), (200, 388), (262, 384), (282, 360), (292, 342), (282, 336), (273, 330)),
-    streck((212, 338), (200, 315), (225, 318), (240, 300), (255, 318), (282, 318), (266, 340), (252, 354), (228, 354), (212, 338))]
+d['detaljer'] = [kolv(577, 68, 13, 33, -10), streck((582, 101), (588, 130), (595, 160), (601, 188)), kolv(651, 37, 13, 37, 0), streck((651, 74), (651, 110), (651, 145), (650, 180)), kolv(716, 88, 13, 31, 9), streck((711, 119), (707, 140), (702, 160), (698, 180)),
+    streck((258, 334), (282, 336), (290, 342), (289, 350), (286, 366), (250, 378), (207, 378), (160, 378), (126, 364), (126, 350), (150, 349), (180, 348), (205, 346), (180, 343), (155, 340), (131, 336), (140, 326), (170, 318), (198, 318)),
+    streck((218, 344), (204, 340), (199, 330), (201, 320), (206, 320), (210, 322), (214, 325), (214, 312), (222, 303), (233, 300), (244, 303), (252, 312), (252, 325), (256, 322), (260, 320), (265, 320), (267, 330), (262, 340), (248, 344), (240, 347), (226, 347), (218, 344))]
 json.dump(d, open(F / 'form-damm-kontur.json', 'w'))
 # äppelträdet (Sanna 26/12: kritan ritar inte äpplet i gissningen): kronan och stammen i ett drag, sedan kronans undersida och tre äpplen (px i hagen-trad.png)
 k = 1; d = json.load(open(F / 'form-appeltrad-kontur.json'))

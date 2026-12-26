@@ -1,4 +1,4 @@
-01-skalen-ar-tom-staende-pl längd 40.040000   I: -14.0 LUFS  Peak: -2.2 dBFS 
+01-skalen-ar-tom-staende-pl längd 40.033333   I: -14.0 LUFS  Peak: -2.2 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 
@@ -8,7 +8,7 @@
  ljus kod: 
  röst rader scener/boken/rader.json: 
  röst filer scener/boken/rader.json: 
- boil film (median 0.9 px/s, gräns 4.0): 
+ boil film (median 0.8 px/s, gräns 4.0): 
  röst tvärt vid klipp (1 klipp): 
  kontaktark: produktion/youtube/shorts/sprak/qa/01-skalen-ar-tom-staende-pl-qa.jpg
  titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

@@ -255,6 +255,12 @@ Lova alltså inte hela alfabetet i titlarna.
 | P | manus, bilder och scenen | 26/12 kl. 04.10: förhandsvisningen uppladdad som `ABC-p4` under *Att granska* (4:37, textremsa, ingen röst), oberoende granskad och rättad. `rost.txt` klar (60 repliker, 1 714 tecken), väntar på Sannas ja. Se [`abc-vaska-p/LAGE.md`](abc-vaska-p/LAGE.md) |
 | T | att granska | 26/12: förhandsvisningen ligger som `ABC-t4` (4:40, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 64 repliker, 1 726 tecken, tidigast 28/12). Se [`abc-vaska-t/LAGE.md`](abc-vaska-t/LAGE.md) |
 | M | att granska | 26/12: förhandsvisningen ligger som `ABC-m4` (4:28, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 61 repliker, 1 713 tecken, tidigast 28/12). Se [`abc-vaska-m/LAGE.md`](abc-vaska-m/LAGE.md) |
+| R | att granska | 26/12: förhandsvisningen ligger som `ABC-r4` (4:35, textremsa i stället för röst). Granskad oberoende och rättad. Rymdhjälmen omgjord efter Sannas kommentar. Väntar på Sanna och på rösten (`rost.txt` 61 repliker, 1 730 tecken, tidigast 28/12). Se [`abc-vaska-r/LAGE.md`](abc-vaska-r/LAGE.md) |
+| L | att granska | 26/12: förhandsvisningen ligger som `ABC-l4` (4:31, textremsa i stället för röst). Granskad oberoende och rättad. Väntar på Sanna och på rösten (`rost.txt` 62 repliker, 1 769 tecken, tidigast 28/12). Se [`abc-vaska-l/LAGE.md`](abc-vaska-l/LAGE.md) |
+| V | bilderna klara | 26/12: Flow-bilderna gjorda med Nano Banana 2.1, 0 krediter. Ingen `ljud.md`, ingen scen. Se [`abc-vaska-v/LAGE.md`](abc-vaska-v/LAGE.md) |
+| G | bilderna klara | 26/12: Flow-bilderna gjorda med Nano Banana 2.1, 0 krediter. Ingen `ljud.md`, ingen scen. Se [`abc-vaska-g/LAGE.md`](abc-vaska-g/LAGE.md) |
+| D | bilderna klara | 26/12: Flow-bilderna gjorda med Nano Banana 2.1, 0 krediter. Ingen `ljud.md`, ingen scen. Se [`abc-vaska-d/LAGE.md`](abc-vaska-d/LAGE.md) |
+| F | bilderna klara | 26/12: Flow-bilderna gjorda med Nano Banana 2.1, 0 krediter. Ingen `ljud.md`, ingen scen. Se [`abc-vaska-f/LAGE.md`](abc-vaska-f/LAGE.md) |
 
 **Efter förhandsvisningarna:** Malins tagningar (ca 1 500–1 800 tecken per film, alltså runt 20 000 tecken för elva filmer) spelas in först när Sanna sagt ja till tecknen. Därefter mäts tiderna om, textremsan tas bort, och filmen får titelbild, prenumerera-kort, outro, miniatyr och YouTube-text.
 

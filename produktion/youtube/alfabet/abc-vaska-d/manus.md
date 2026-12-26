@@ -97,6 +97,13 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **Dynan** är rund, så att den inte ser ut som K:s kudde, och därför kan den vara en ratt. Älgen sätter sig på den först på kullen.
 - **Slutet:** älgen lyfter en liten bit med draken.
 
+## Ändrat i bygget (26/12)
+
+- **`f2`:** hörnen kommer i ordningen höger, mitten, vänster. *"Väskan är full."* sägs när locket är stängt.
+- **`5d`:** *"Det är ju en dyna!"* sägs i närbilden, inte före den.
+- **`g6`:** älgen skuttar upp på dynan i stället för att sätta sig ner på den bakifrån.
+- Repliker och ordning är annars som ovan. Tiderna står i [`../abc-vaska/d/src/film.rs`](../abc-vaska/d/src/film.rs).
+
 ## Att lösa i bygget
 
 - **Duken som mantel:** fäst vid axlarna och ritad bakom kroppen, i lodräta remsor som vågar sig i kod. Det är filmens svåraste rörelse. Reserv: duken högt i handen efter älgen, som en flagga.

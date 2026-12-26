@@ -1,6 +1,6 @@
 # Läget för ABC väska R
 
-Uppdaterad 2026-12-26 kl. 07.45. Bilderna klara, scenen byggs (`ABC-r4`). Ingen röst.
+Uppdaterad 2026-12-26 kl. 09.15. Förhandsvisningen `ABC-r4` (4:35) ligger under *Att granska*. Ingen röst.
 
 - [x] manus med charmpass, `rost.txt`, `bilder.md`, `ljud.md` (ingen har lyssnat på ljuden)
 - [x] väskan färgad: rosa (`cut/rosa/`), vägg `#F6CBDD` och golv `#FCE9F1`. Den tidigare tonen låg för nära P:s `#F9DDD6`
@@ -26,3 +26,15 @@ Uppdaterad 2026-12-26 kl. 07.45. Bilderna klara, scenen byggs (`ABC-r4`). Ingen 
 **07.21: Flow fungerar med `model: "Nano Banana 2.1"`** (Sannas val, 26/12: 2.1, inte 3). Roboten kom på första försöket, 0 krediter. Sätt alltid modellen uttryckligen i `flow_generate` och använd inte `flow_retry` på de gamla jobben, de beställdes utan modell. Rosen beställd om till `~/flow-mcp-out/abc-vaska-r-ros/`, roboten ligger i `abc-vaska-r-robot/` (vald: tagning 2). Rymdhjälmen beställdes utan modell, så dess modell är okänd.
 
 **07.45:** roboten (tagning 2, i delar) och rosen (tagning 1) klippta, båda gjorda med Nano Banana 2.1. Provbilden: `r-prov.jpg`. Nästa: `../abc-vaska/r/` på motorn.
+
+**09.15: scenen klar på motorn (`../abc-vaska/r/`) och uppladdad som `ABC-r4`.** Granskad av en ny subagent och rättad.
+
+**Rymdhjälmen är ny** (Sanna 26/12: *"the helmet dont look like a space helmet"*): `klader/astronauthjalm/` i stället för `klader/rymdhjalm/` (som ligger kvar men inte används). Nano Banana 2.1, 0 krediter, tagning 2. Öronen ligger under skalet, därför gör `r/bilder.py` tomma öronbilder i R:s egen `media/`.
+
+**Tystnaden när radion spelar är med flit** (motorns krok `tyst`): filmens egen musik slutar medan radions musik hörs, i början och på månen. `qa-film.sh` flaggar *röst tvärt 39,95 s*: det är radions musik som stannar, ingen röst. `qa-blixt.py` flaggar 113,6–114,5 s (stegens pinnar som åker förbi) och 235 s (raketen startar): inga blinkningar.
+
+**Lämnat:** *"Väskan är full."* sägs när väskan ser tom ut från sidan (f2, motorns bild), raketen är liten i samlingen, ryggsäcken är större på ryggen än i handen, älgen blundar glatt vid *"Titta, månen!"*. Ingen har lyssnat på ljuden. **Nästa:** Sanna tittar, sedan rösten.
+
+**Efter uppladdningen, i koden men inte renderat (26/12): filmen under *Att granska* är äldre än koden.** Följer med när rösten läggs in, kontrollerat med stillbilder:
+- `f2`: *"Väskan är full."* kommer först när locket är stängt (1,8 s in), och robotens svar väntar 1,2 s. Slaget är 8,0 s, filmen blir 4:36.
+- `h1`: raketen är 23 % större i samlingen. Motorn ritar den högst 165 px hög, så den större bilden läggs ovanpå i kroken `pa_market` (`storre`). Större än så får inte plats mellan bildens kant och ordet.

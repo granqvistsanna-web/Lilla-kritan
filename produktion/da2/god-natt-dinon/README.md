@@ -25,7 +25,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 - **Ljuset** byts vid klippen: `GULD` (akt 1), `ROSA` (akt 2), `VIOL` (akt 3). Himlen är en målad bild per akt, ängen färgas i koden så att gräset inte byter mönster.
 - **Kameran** står från sidan i akt 1 (`ogon`) och framifrån i akt 2 och 3 (`framifran`, `NARH`, `BADA`), så att båda ansiktena syns när dinorna ligger. Skogen (`plats.js`) har en halva för varje riktning, bara den ena syns åt gången. Den gamla fruktpalmen används inte längre.
 - **Bladen** ritas mindre i luften och växer medan de faller, annars täcker kritans teckning ansiktena.
-- **Sovposerna** (`sovL`, `sovR`) ligger på sidan med huvudet på kudden. Andningen går alltid. Man klipper rakt till dem, ingen lägger sig i bild.
+- **Sovposerna** (`sovL`, `sovR`) ligger på sidan med huvudet på kudden. Andningen går alltid. Lilla dinon lägger sig och sätter sig upp i bild sedan 26/12 (`mellanL`), och rosa dinon hoppar i säng i bild (`INR`, 2:36).
 - **Ansiktena** ritas ovanpå 3D-bilden och suddas där blad, täcke eller den andra dinon står framför. Därför ritas varje bild två gånger (`bara()`).
 - **Nivån** på rösten sänks akt för akt (sist i `film.js`). Kortet läggs på samma nivå som filmens sista minut.
 
@@ -381,3 +381,34 @@ Platsen är avgjord: **grottan** (Sanna 2026-12-25: *"Vid grottan"*, filmen `god
 - **Räkneanimationen borta** (1:02, 1:25, 1:44): siffran i hörnet, den gula glöden runt bladet och poppet, som i avsnitt 2, 3 och 4. Malin räknar som förut. `&rakna6` visar den igen.
 - **Introt** är Flygturen (`../intro/pa-forhandsvisning.sh`), och **prenumerera-kortets ljud** är 5 dB lägre, samma nivå som i de andra filmerna.
 - Bara 1:02–1:06, 1:24–1:28 och 1:42–1:48 är renderade om. `god-natt-dinon-dalen-bild.mp4` (bilden utan intro och kort) har nu nyckelrutor var 2:e sekund, så `hel.py --i` kan klippa in bitar i den. Filmerna före heter `…-fore-siffror.mp4`.
+
+## 26/12: lilla dinon byter ställning i bild
+
+Sanna 1:37: *"make animations of yellow dino more smooth and seamless cuts"*. Lilla dinon satt i en bild och låg i nästa i tre klipp. Nu gör hon rörelsen i bild och klippet ligger mitt i den. Repliker, tider och längd är orörda.
+
+| Klipp | Förut | Nu |
+|---|---|---|
+| 1:28,2 helbild → närbild | satt, sedan låg hon | hon tippar ner på kudden från 1:27,0, blundar när huvudet når fram och landar 0,35 s in i närbilden |
+| 1:36,0 närbild → helbild | låg, sedan satt hon | hon lyfter huvudet från 1:35,5 när hon fryser och sitter upp 1:37,0 |
+| 1:53,7 tältet → under täcket | tältet stod, sedan låg täcket platt | tältet sjunker ihop mot kudden från 1:53,1, huvudet är ute efter klippet och täcket lägger sig till 1:54,3 |
+
+- **`mellanL(A, B, k)`** (`film.js`) blandar två poser: läget, vridningen och varje led. Huvudet släpar efter (läggs sist, lyfts först) och kroppens lägsta punkt följer sängen. **`sjunk`** låter duken falla om över posen bild för bild (`duk`, 25 ms), så att ingenting sticker igenom täcket.
+- **Ljud:** tre svaga läten till rörelserna (`landa-mjuk-4` 1:28,3, `prassel-lov-1` 1:35,6, `prassel-tyg-1` 1:53,2).
+- **Mät hoppen i klippen:** läget och vridningen 0,02 s före och efter varje klipp (`LILLA.grp` och `hel`, med `node strip.mjs --js`, regeln står i `format/dinoland.md`). De tre klippen: 2–4 cm och 3–5° (förut en hel ställning).
+- **De två hoppen som var kvar** (1:05,2 och 2:36,1) är byggda samma dag, se nästa avsnitt.
+- **Kontroll:** 1:26–1:56 är omrenderat (960 × 540), längd 203,6 s som förut. `qa-film.sh` tom utom svart vid kortet, −16,2 LUFS, topp −1,6 dBFS. `ljudkoll.mjs`: samma två överlapp som förut (c01, c09). `glidkoll.py` flaggar de tre rörelserna (fötterna lämnar sängen när hon lägger sig, det är inte glid). `huvudkoll.py` hittade ett ryck 1:26,8 som blicken gav, rättat och mätt (under 6° per bild). Sett i filmen i 6 bilder/s: `st/lagger-sig-film.jpg`. Ingen har lyssnat på filmen, och den är inte renderad i 1920 × 1080. Förra filmen: `god-natt-dinon-dalen-fore-lagger-sig.mp4` (och `-j4.mp4`, samma film med J4-introt).
+
+## 26/12: dinorna kommer till sängen i bild
+
+Sanna svarade "Ja, båda" på frågan om de två hoppen som var kvar. Repliker, tider och längd är orörda.
+
+| Klipp | Förut | Nu |
+|---|---|---|
+| 1:05,2 helbild → halvbild | lilla dinon stod bredvid bladet, sedan stod hon på det (2,1 m) | hon skuttar upp i två små skutt: det första 1:03,9 till bladets kant, det andra lyfter 1:04,9 och landar 0,2 s in i nästa bild, där hon sedan provar bladet med foten |
+| 2:36,1 sängen snett → båda i sängen | rosa dinon satt 0,85 m från sängen, sedan låg hon under täcket | hon reser sig 2:33,8 (under *"Kom in under täcket"*), skuttar fram till sängkanten 2:34,4, hoppar i säng 2:35,7 och landar på sidan 0,3 s in i nästa bild. Fliken läggs över henne till 2:37,1 |
+
+- **`mellan(G, A, B, k)`** är `mellanL` för båda riggarna (`RIGL`, `RIGR`). **`KLIV`** håller lilla dinons skutt (`lage`-banan i `staL`), **`INR`** rosa dinons väg: `r` är hela rörelsen och används i båda scenerna, så att klippet hamnar mitt i luften.
+- **Täcket** (`inForm`): fliken står lyft tills hon landat och läggs sedan över. Duken lyfts hela tiden upp på båda kropparna (`duk` över rosa och lilla, 12 varv), annars stack lilla dinons mage igenom när fliken lades över. Kudden blir bred nog för två under hoppet (`INR.kud`).
+- **Blicken:** lilla dinon släpper bladet med blicken före andra skuttet. Hon hoppar över punkten hon tittade på, och då slog huvudet runt 66° på en bildruta (`huvudkoll.py` hittade det).
+- **Ljud:** `hopp-mjuk-1/2` vid avstampen, `puff-2` när lilla dinon landar, `landa-mjuk-2` och `puff-1` när rosa dinon landar. `lagga-sig-1` är flyttat från klippet till landningen (2:36,3).
+- **Kontroll:** 1:02–1:08 och 2:32–2:38 är omrenderade (960 × 540), längd 203,6 s som förut. Hoppen i klippen: lilla dinon 7 cm och 3° vid 1:05,2, rosa dinon 18 cm och 7° vid 2:36,1 (hon är i luften, det är rörelsen). Rosa dinon går aldrig djupare i kudden eller närmare lilla dinon än i den godkända sovposen. `qa-film.sh` tom utom svart vid kortet, −16,2 LUFS, topp −1,6 dBFS. `ljudkoll.mjs`: samma två överlapp (c01, c09). `huvudkoll.py`: högst 8,7° per bildruta vid avstamp och landning. Sett i filmen i 6 bilder/s: `st/kliver-upp-film.jpg` och `st/hoppar-i-sang-film.jpg`. Ingen har lyssnat på filmen, och den är inte renderad i 1920 × 1080. Förra filmen: `god-natt-dinon-dalen-fore-kliver-upp.mp4`; `-fore-lagger-sig.mp4` och `-j4.mp4` är äldre och kan tas bort.

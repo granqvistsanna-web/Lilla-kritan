@@ -94,6 +94,16 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **Flaskan:** en tom flaska och *hick* är samma skämt som S:s smörgås (uppätet utanför bild), på samma plats i filmen. Nu är den en kikare, och det ligger ett brev till F:et i den.
 - **Slutet:** det nappar inte samma stövel igen, utan den andra i paret.
 
+## Ändrat i bygget (26/12)
+
+- **Ficklampan** hämtas åt höger, inte åt vänster, så att den lyser framåt när älgen går mot sin plats. Ljusfläcken ligger alltid lika långt framför älgen.
+- **`5d`:** *"Det är ju en flaska!"* sägs i närbilden, och brevet kommer efter den (`5y`).
+- **Flaskan i väskan är tom:** F:et har fått brevet.
+- **Fiskespöet** kastas från höger hand till vänster efter stöveln, så att det hamnar på samma plats som de andra sakerna i `1d`.
+- **`f1`–`f2`:** *"Väskan är full."* finns inte i det här manuset och sägs inte.
+- **`g6`–`h2`:** ute på sjön är en egen bild längre från stranden. Älgen vinkar med vänster hand, spöet är i den högra.
+- Tiderna står i [`../abc-vaska/f/src/film.rs`](../abc-vaska/f/src/film.rs).
+
 ## Att lösa i bygget
 
 - **Spöet** böjs i kod (bilden i tre bitar eller en mjuk böjning av toppen). Linan är en kurva från spöets topp. Älgen backar in i sidled, den vänds inte.

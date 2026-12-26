@@ -458,7 +458,7 @@ const K1 = await inst('katt1', 'katt', 1, [LMID + 0.2, LYFT_L, Z_LAD], { syns: t
   vag(K1, S05 + 0.45, S05 + 1.45, [KATT_UT, KATT_SKAL]);
   hall(K1, S12, -1); vag(K1, S12 + 1.6, S12 + V0('12') - 0.05, [KATT_SKAL, [KATT_SKAL[0] + 0.1, 0.2], [2.2, 0.24]], 'trav'); }
 // uppslag 2: katten in efter leoparden (vänd åt höger), åt sidan när leoparden går till höet, under kons hals vid tredje strålen
-const KATT2 = [-0.72, 0.26], KATT18 = [-1.0, 0.3], KATT20 = [-0.7, 0.24], KATT23 = [JUVX - 0.24, 0.15];
+const KATT2 = [-0.72, 0.26], KATT18 = [-1.0, 0.3], KATT20 = [-0.56, 0.24], KATT23 = [JUVX - 0.24, 0.15];
 const K2 = await inst('katt2', 'katt', 2, [IN_X - 0.3, KATT2[1]], { flip: -1 });
 vag(K2, IN('12') + 0.6, IN('12') + 0.6 + gangTid([IN_X - 0.3, 0], [KATT2[0], 0]), [[IN_X - 0.3, KATT2[1]], KATT2]);
 hall(K2, S18, 1); vag(K2, S18 + 0.1, S18 + 1.0, [KATT2, KATT18]);
@@ -573,6 +573,7 @@ const HOSTACK = U.UPP[2].find(k => k.h === 0.42);
 const HO = { ta: [S18 + 1.5, S18 + 2.3], over: [S18 + 2.3, S18 + 2.8], fram: [S18 + 2.6, S19 + 3.2], bett: [0.3, 0.9, 1.5].map(o => S19 + o) };
 const KO_ATER = [S18 + 2.7, S19 + 2.6];   // kon sänker huvudet till tassen
 
+const KOBET = [120, 90];   // QA 26/12: kons huvud ner och fram till tassen (riggens px)
 // ---- djurens ställning vid t ----
 function titta(I, t) {   // vart djuret tittar (världens x), eller null = barnet
   const r = rad(t), id = r.id, nm = I.namn;
@@ -607,7 +608,7 @@ function djurNu(I, t) {
     nicka(st, t, lj('15', /^mu/) - 0.2);
     const nosa = bump(S17 + 4.5, S18 + 0.6, t, 0.3); st.ned += 22 * nosa; st.hg -= 5 * nosa;   // nosar mot höstacken
     // äter hö ur tassen (rörelseprovet del 7): huvudet ner till tassen, tuggar efter varje bett, svansen viftar
-    const ner = bump(KO_ATER[0], KO_ATER[1], t, 0.4); st.ned += 40 * ner; st.hg -= 6 * ner;
+    const ner = bump(KO_ATER[0], KO_ATER[1], t, 0.4); st.ned += KOBET[0] * ner; st.fram += KOBET[1] * ner; st.hg -= 6 * ner;   // QA 26/12: mulen når fram till tassen
     for (const b of HO.bett) st.mu = Math.max(st.mu, 0.5 * bump(b, b + 0.5, t, 0.05) * Math.abs(Math.sin((t - b) * 2 * PI * 2.6)));
     st.svans += 14 * bump(S19, S20, t, 0.3) * Math.sin(t * 5);
     // mjölkningen: spenarna följer tassen, öronen lyssnar när det börjar
@@ -724,7 +725,7 @@ const motV = t => MOT[rad(t).id] ?? 0;
 function vinkHejda(f, p, tl, d) {   // 076 fix 8
   if (tl < 0 || tl > d) return [f, p];
   const upp = mjuk(Math.min(tl / 0.6, (d - tl) / 0.6)), s = Math.sin(2 * PI * 1.4 * Math.max(0, tl - 0.3));
-  return [L.blanda(f, 'jatteglad', 0.7 * upp), { ...p, armar: [p.armar[0] + upp * (62 + ARMVILA + 16 * s), p.armar[1]], fram: [0, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (2 + 2.2 * s) }];
+  return [L.blanda(f, 'jatteglad', mjuk(Math.min(tl, d - tl) / 0.15)), { ...p, armar: [p.armar[0] + upp * (62 + ARMVILA + 16 * s), p.armar[1]], fram: [0, p.fram?.[1] || 0], luta: (p.luta || 0) + upp * (2 + 2.2 * s) }];
 }
 const vinka = (f, p, tl, d) => tl < 0 || tl > d ? [f, p] : A.vinka(f, p, tl, A.inUt(tl, d), { hand: 0 });
 const tillRigg = (w, pos) => [512 + (w.x - pos.x) / FIG.ENHET, FOT - (w.y - pos.y) / FIG.ENHET];
@@ -766,7 +767,7 @@ function leoparden(t, pos, g) {
       [f, p] = nick(f, p, t - NICK16[i]); f = L.blanda(f, 'forvanad', Math.max(0.6 * ch, stor));
       p = { ...p, luta: (p.luta || 0) + 4 * stor, strack: (p.strack || 0) + 0.07 * stor, oron: [(p.oron?.[0] || 0) - 14 * stor, (p.oron?.[1] || 0) - 14 * stor] }; break; }
     case '18': case '19': blick(10, 2); f = L.blanda(f, 'jatteglad', bump(S19 + 1.6, slut('19'), t, 0.15)); break;
-    case '24': blick(-6, 8); f = L.blanda(f, 'jatteglad', 0.8 * mjuk(tl / 0.2)); break;
+    case '24': blick(-6, 8); f = L.blanda(f, 'jatteglad', mjuk(tl / 0.15)); break;
     case '25': [f, p] = nick(f, p, t - lj('25', /^mu/) - 0.1); break;
     case '28': case '29': if (t > S28 + 0.1 + ING3 + 0.6) lyssna(1, '28');
       { const ch = Math.max(bump(PIP28[0], PIP28[0] + 0.9, t, 0.12), bump(PIP28[1], PIP28[1] + 3.2, t, 0.15)); f = L.blanda(f, 'forvanad', ch); p = { ...p, strack: (p.strack || 0) + 0.05 * ch, oron: p.oron.map(v => v - 8 * ch) }; } break;
@@ -793,7 +794,7 @@ function leoparden(t, pos, g) {
     const ho = v3(HOSTACK.x + 0.12, SIDA + 0.2, HOSTACK.z + 0.05), kl = bump(HO.ta[0] - 0.4, HO.over[1], t, 0.35);
     if (kl > 0.001) [f, p] = A.peka(f, p, tillRigg(ho, pos), kl, { hand: 0 });
     const kr = bump(HO.over[0], HO.fram[1], t, 0.4);
-    if (kr > 0.001) { const l = djurNu(KO2_, t), mun = KD.varld([KD.MUN[0] - 40, KD.MUN[1] + 30], l.x, KD.k.y + l.y, l.flip), mal = v3(pos.x + 0.12, SIDA + 0.16, pos.z).lerp(mun, mjuk((t - HO.over[1]) / 0.6));
+    if (kr > 0.001) { const l = djurNu(KO2_, t), mun = KD.varld(KD.mun(l.st, 10), l.x, KD.k.y + l.y, l.flip), mal = v3(pos.x + 0.12, SIDA + 0.16, pos.z).lerp(mun, mjuk((t - HO.over[1]) / 0.6));
       [f, p] = A.peka(f, p, tillRigg(mal, pos), kr, { hand: 1 }); blick(9, 3, kr); }
     HOTASS = t < HO.over[0] ? (t > HO.ta[1] - 0.3 ? 'l' : null) : t < HO.over[1] ? 'over' : 'r';
   }
@@ -892,7 +893,7 @@ function siffror(t) {
   const t1 = slut('38') - 0.2;
   RAKNA.forEach((n, i) => { const t0 = ORD[i]; if (t < t0 - 0.4 || t > t1 + 0.05) return;
     const I = n === 'katt' ? K3 : DJ[n + '_3'], l = djurNu(I, t), D = I.D, hv = D.varld([D.HV[0] - (l.st.fram || 0), D.HV[1] - 150], l.x, D.k.y + l.y, l.flip);
-    const pv = v3(hv.x, hv.y + 0.035, l.z + 0.02); let [x, y] = skarm(pv); const y2 = skarm(pv.clone().add(v3(0, 0.035, 0)))[1], d = Math.min(150, Math.max(90, 1.5 * Math.abs(y - y2)));
+    const pv = v3(hv.x, hv.y + 0.06, l.z + 0.02); let [x, y] = skarm(pv); const y2 = skarm(pv.clone().add(v3(0, 0.035, 0)))[1], d = Math.min(150, Math.max(90, 1.5 * Math.abs(y - y2)));
     for (const [x0, y0] of lagda) if (Math.hypot(x - x0, y - y0) < 1.1 * d) y = Math.min(y, y0 - 1.1 * d);   // aldrig på varandra
     lagda.push([x, y]); h += klistermarke(t, { x, y, d, t0, t1, siffra: String(i + 1), tilt: [-5, 4, -3, 5][i] }); });
   return h;
@@ -937,6 +938,15 @@ function fokusera(t) {
   BOKEH.focus.value = lerp(BOKEH.focus.value, d, k); BOKEH.aperture.value = lerp(BOKEH.aperture.value, 0.007, k);
 }
 
+// QA 26/12: ramen och locket följer ladans vinkel när den reser sig och fälls (förut stod locket kvar i luften och stack upp genom pärmen)
+function paLadan(k, sida, e) {
+  const o = sida === 3 ? (k === RAM3 ? RAM : LOCK) : k;
+  if (F.fas || Math.abs(e - 1) < 1e-4) return placera(k, sida, o.x, o.y, o.z, true, 1);
+  if (sida !== F.visad) return gom(k);
+  const v = PI / 2 * (1 - e), h = o.y - LADFOT, d = o.z - LAD[1];
+  sta(k, o.x, LADFOT + h * Math.cos(v) - d * Math.sin(v), LAD[1] + h * Math.sin(v) + d * Math.cos(v), e);
+}
+
 // ---- en bildruta ----
 const hinkKort = n => U.HINKAR[n];
 async function bildruta(t) {
@@ -958,8 +968,8 @@ async function bildruta(t) {
     if (!F.fas) for (const k of ks) if (k.svaj) k.m.rotation.z = k.svaj[0] * (Math.sin(t * 2 * PI * k.svaj[1] + k.svaj[2]) + 0.3 * Math.sin(t * 2 * PI * 0.53 + 2 * k.svaj[2]));
   }
   // kattluckan och kattens lilla skål (uppslag 1 och 3), pallen (uppslag 2), den stora skålen (uppslag 3)
-  placera(RAM, 1, RAM.x, RAM.y, RAM.z, true, eS(RAM, 1)); placera(LOCK, 1, LOCK.x, LOCK.y, LOCK.z, true, eS(LOCK, 1)); if (!F.fas && LOCK.m.visible) LOCK.m.rotation.x = -luckan(t, LUCKTID1, VICK1);
-  placera(RAM3, 3, RAM.x, RAM.y, RAM.z, true, eS(RAM3, 3)); placera(LOCK3, 3, LOCK.x, LOCK.y, LOCK.z, true, eS(LOCK3, 3)); if (!F.fas && LOCK3.m.visible) LOCK3.m.rotation.x = -luckan(t, LUCKTID3, VICK3);
+  paLadan(RAM, 1, eS(U.LADOR[1], 1)); paLadan(LOCK, 1, eS(U.LADOR[1], 1)); if (eS(U.LADOR[1], 1) === 1 && !F.fas && LOCK.m.visible) LOCK.m.rotation.x = -luckan(t, LUCKTID1, VICK1);
+  paLadan(RAM3, 3, eS(U.LADOR[3], 3)); paLadan(LOCK3, 3, eS(U.LADOR[3], 3)); if (eS(U.LADOR[3], 3) === 1 && !F.fas && LOCK3.m.visible) LOCK3.m.rotation.x = -luckan(t, LUCKTID3, VICK3);
   placera(SL1, 1, SL1.x, SL1.y, SL1.z, true, eS(SL1, 1)); placera(SL3, 3, SL3.x, SL3.y, SL3.z, true, eS(SL3, 3));
   SL3.mjolk(0.9 * mjuk((t - S37 - 3) / 1.5), ringar(SL3, ['katt', 'ku1'], t));   // fylls medan leoparden står framför den (fix 5)
   placera(U.PALL, 2, PALLP[0], U.PALL.y, PALLP[1], true);
@@ -1009,8 +1019,8 @@ async function bildruta(t) {
   else gom(HK);
   // hötussen
   if (HOTASS && (LT || RT)) { const w = HOTASS === 'l' ? LT : HOTASS === 'r' ? RT : LT && RT ? LT.clone().lerp(RT, mjuk((t - HO.over[0]) / (HO.over[1] - HO.over[0]))) : null;
-    const kvar = 1 - 0.25 * HO.bett.filter(b => t > b).length;
-    if (w) { U.HOTUSS.m.scale.setScalar(kvar); placera(U.HOTUSS, 2, w.x, w.y - 0.02, leo.position.z + 0.014, true); } else gom(U.HOTUSS); }
+    const kvar = k01((t - HO.ta[1] + 0.3) / 0.2) * (1 - HO.bett.reduce((s, b) => s + mjuk((t - b - 0.1) / 0.2), 0) / HO.bett.length);   // växer fram i höstacken, slut efter sista bettet
+    if (w && kvar > 0.02) { U.HOTUSS.m.scale.setScalar(kvar); placera(U.HOTUSS, 2, w.x, w.y - 0.02, leo.position.z + 0.014, true); } else gom(U.HOTUSS); }
   else gom(U.HOTUSS);
 
   if (vfas === 'vand') tryckBladet();
@@ -1037,9 +1047,20 @@ U.VY.ungar3 = () => [v3(0.63, 0.28, 1.06), v3(0.63, 0.16, 0.0), 30];
 U.VY.katter = () => [v3(0.4, 0.32, 1.12), v3(0.4, 0.17, 0.1), 30];
 U.VY.skal1b = () => [v3(0.56, 0.26, 0.84), v3(0.56, 0.11, -0.03), 30];
 U.VY.lada3 = () => [v3(0.08, 0.5, 1.95), v3(0.08, 0.27, -0.12), 32];
+// QA 26/12: bordet och bokens kant ur bild (0:36, 4:02), alla fyra katterna hela (4:04), hatten i bild (0:58, 3:17), kons ögon i bild (1:45)
+U.VY.utsikt = () => [v3(0.02, 0.36, 1.12), v3(-0.16, 0.26, 0.0), 30];
+U.VY['hej-kon'] = () => [v3(-0.47, 0.38, 0.93), v3(-0.6, 0.27, -0.4), 30];
+U.VY['hej-katter'] = () => [v3(0.6, 0.29, 1.02), v3(0.6, 0.13, 0.05), 30];
+U.VY.nara1 = () => [v3(-0.08, 0.3, 1.04), v3(-0.08, 0.238, 0.24), 28];
+U.VY.nara3 = () => [v3(0.05, 0.3, 1.0), v3(0.05, 0.236, 0.2), 28];
+U.VY.koNara = () => [v3(-0.46, 0.33, 0.95), v3(-0.46, 0.27, 0.05), 30];
+// QA 26/12, förslag att välja mellan: av från början, ?forslag=mjolk,hinken slår på dem
+const FORSLAG = (new URLSearchParams(location.search).get('forslag') || '').split(',');
+U.VY.spenar = () => [v3(JUVX - 0.02, 0.17, 0.62), v3(JUVX - 0.02, 0.115, 0.06), 21];
 U.VY.nos = () => [v3(NOS41[0] - 0.03, 0.16, NOS41[1] + 0.45), v3(NOS41[0] - 0.03, 0.08, NOS41[1]), 28];
 U.VY['hej-hink'] = () => [v3(B38[0], 0.22, B38[1] + 0.55), v3(B38[0], 0.09, B38[1]), 30];
 U.VY['hej-leo'] = () => [v3(P38[0], 0.3, P38[1] + 0.75), v3(P38[0], 0.22, P38[1]), 30];
+if (FORSLAG.includes('hinken')) U.VY['hej-hink'] = () => { const x = (P38[0] + B38[0]) / 2; return [v3(x, 0.27, 1.12), v3(x, 0.18, 0.3), 30]; };
 // shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
 markUt(scen, MW, MD, ['#7CCB4E', '#A2DE72', '#5DB040']);   // gräset över bokens kant, bara i ?short
 const SIKTE = [[23.9,0.5,1.45], [28,0.5,1.45], [28.6,0.2,1.4], [34.4,0.22,1.4], [35.2,0.32,1.4], [36.3,0.57,1.55,0.04], [36.9,0.545,1.65,0.04], [41.9,0.545,1.65,0.04], [42.8,0.58,1.45,0.04], [45.2,0.58,1.45,0.04], [46,0.335,2.3], [57.8,0.335,2.3], [58.4,0.47,2.2], [60,0.43,2.3], [73.2,0.63,1.8], [76.1,0.63,1.8], [76.5,0.515,3.15], [81,0.515,3.15], [81.3,0.53,2.5], [82.9,0.59,1.95], [84.3,0.5,2.1,0.03], [88.9,0.47,2.15,0.03], [89.4,0.62,2.05,0.03], [90.3,0.61,2.05,0.03], [92.3,0.525,1.95,0.03], [93.3,0.43,2,0.03], [96.3,0.375,2.1,0.03], [98.8,0.33,2.05,0.03], [99.3,0.55,2.7,0.04], [104.3,0.55,2.7,0.04], [105,0.4,3.1,0.03]];
@@ -1059,6 +1080,8 @@ for (const r of RAD) {
     KAM.irisVid(r.s + UT_T.iris, mal); continue; }
   if (namn === 'vand') { const v = r.s + r.v0;
     glid(r.s, 1.5, 'vand', G0); glid(v - 0.3, 0.7, 'vandUt', G0); glid(v + VT.ner + VT.vand + 0.05, 0.8, 'vand', G0); forra = key; continue; }
+  if (FORSLAG.includes('mjolk') && r.id === '21') vy(r.s + 0.9, 'spenar', G0);
+  if (FORSLAG.includes('mjolk') && r.id === '22') vy(r.s + 0.9, 'mjolka', G0);
   if (key === forra) continue; forra = key;
   if (GLID[r.id]) glid(r.s + GLID[r.id][0], GLID[r.id][1], namn, G0); else vy(r.s, namn, G0);
 }

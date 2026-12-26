@@ -42,7 +42,7 @@ Hela avsnittet: https://youtu.be/jLd0bZnkwHk
 Vem säger nöff? 🐷 | Leoparden matar djuren i boken | lilla kritan
 ```
 ```
-Hör du? Något säger nöff vid lerpölen. Det är grisen! Är du också hungrig, grisen?
+Hör du? Något säger nöff bakom trädet. Det är grisen! Är du också hungrig, grisen?
 
 Hela avsnittet: https://youtu.be/jLd0bZnkwHk
 

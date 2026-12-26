@@ -1,4 +1,4 @@
-02-vad-ska-hunden-leka-med-staende-en längd 33.370000   I: -14.1 LUFS  Peak: -1.8 dBFS 
+02-vad-ska-hunden-leka-med-staende-en längd 33.366667   I: -14.1 LUFS  Peak: -1.8 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 

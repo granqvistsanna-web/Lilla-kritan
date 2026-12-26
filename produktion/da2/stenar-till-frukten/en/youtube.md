@@ -1,6 +1,6 @@
 # YouTube (engelska) – Dinoland 1: The Dino Wants Some Fruit
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en.mp4` (4:01). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Inte uppladdad. Filmen har sedan 2026-12-26 Dinolands intro Flygturen (*Episode 1*) och Dinolands eget prenumerera-kort; längden och kapitlens tider är desamma.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en-j4.mp4` (4:01; sedan 2026-12-26 med flygklippet J4, förra filen `…-en.mp4` har variant F). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Inte uppladdad. Filmen har sedan 2026-12-26 Dinolands intro Flygturen (*Episode 1*) och Dinolands eget prenumerera-kort; längden och kapitlens tider är desamma.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Dino Wants Some Fruit* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 

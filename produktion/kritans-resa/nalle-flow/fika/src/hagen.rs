@@ -9,7 +9,7 @@ use std::f64::consts::TAU;
 /// 25 paus, 26 vill du fika, 40 nu åker vi
 pub const LANGD: [f64; 3] = [R25, R26, R40];
 pub const SAKER: [Sak; 3] = [
-    Sak { bild: GRAS_FIKA.0, kontur: include_str!("../data/form-gras-kontur.json"), wh: [589. * GRAS_FIKA.1, 589.], s: 0.92, mitt: [1235., 562.],
+    Sak { bild: GRAS_FIKA.0, kontur: include_str!("../data/form-gras-kontur.json"), wh: [561. * GRAS_FIKA.1, 561.], s: 0.96, mitt: [1235., 562.],
         botten: "#EE6C5F", platta: "#F48B7E", plr: [560., 400.], linje: "hsl(110 45% 18%)", rit: 5.4, vanta: [420., -230.], liv: Liv::Gras, fraga: R30, namn: R31, fakta: R32 },
     Sak { bild: TRAD.0, kontur: include_str!("../data/form-appeltrad-kontur.json"), wh: TRAD_PX, s: 0.66, mitt: [1235., 585.],   // så lågt att hela kritan ryms i fönstret när den ritar kronan
         botten: "#6CB8EE", platta: "#8CCBF5", plr: [560., 410.], linje: "hsl(18 45% 22%)", rit: 6.0, vanta: [400., -230.], liv: Liv::Appeltrad, fraga: R33, namn: R34, fakta: R35 },

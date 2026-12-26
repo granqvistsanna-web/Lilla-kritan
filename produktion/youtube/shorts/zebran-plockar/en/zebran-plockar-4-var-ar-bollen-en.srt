@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:02,580
+Can you help the zebra find the ball?
+
+2
+00:00:10,690 --> 00:00:13,570
+Yes, there it is! Under the bed!
+
+3
+00:00:19,770 --> 00:00:23,770
+Let's play a little! Roll, roll… to you!
+
+4
+00:00:27,670 --> 00:00:29,350
+Can you roll it back?
+
+5
+00:00:33,350 --> 00:00:35,830
+Roll, roll… to the zebra!
+

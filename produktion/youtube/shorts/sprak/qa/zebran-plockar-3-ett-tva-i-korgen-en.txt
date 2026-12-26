@@ -1,0 +1,9 @@
+zebran-plockar-3-ett-tva-i-korgen-en längd 31.900000   I: -15.5 LUFS  Peak: -2.5 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (4 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/zebran-plockar-3-ett-tva-i-korgen-en-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

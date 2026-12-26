@@ -1,0 +1,108 @@
+{
+ "tuva-bred.png": [
+  460,
+  270
+ ],
+ "tuva-klover.png": [
+  300,
+  302
+ ],
+ "moln-mellan.png": [
+  514,
+  292
+ ],
+ "moln-liten.png": [
+  404,
+  234
+ ],
+ "apple.png": [
+  300,
+  344
+ ],
+ "vante-1.png": [
+  333,
+  508
+ ],
+ "vante-2.png": [
+  333,
+  508
+ ],
+ "knapp.png": [
+  160,
+  160
+ ],
+ "plagg.png": [
+  1040,
+  699
+ ],
+ "plagg": [
+  297.8,
+  51.4,
+  416.0,
+  279.6
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "vantar.png": [
+  700,
+  508
+ ],
+ "vast.png": [
+  616,
+  640
+ ],
+ "korg.png": [
+  599,
+  640
+ ],
+ "vaffla.png": [
+  640,
+  625
+ ],
+ "druvor.png": [
+  585,
+  700
+ ],
+ "vagn.png": [
+  1000,
+  413
+ ],
+ "trad.png": [
+  784,
+  1020
+ ],
+ "korg-fram.png": [
+  599,
+  640
+ ],
+ "boll.png": [
+  1040,
+  699
+ ],
+ "vast-pa.png": [
+  1200,
+  556
+ ]
+}

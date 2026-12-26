@@ -430,3 +430,20 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Löken | [lok.md](lok.md) | ABC väska L (Kritans ABC recept 4) |
 | Gosedjurslejonet | [gosedjur-lejon.md](gosedjur-lejon.md) | ABC väska L (Kritans ABC recept 4) |
 | Luftballongen med bred korg | [luftballong-korg.md](luftballong-korg.md) | ABC väska L (Kritans ABC recept 4) |
+| Reflexvästen | [reflexvast.md](reflexvast.md) | ABC väska V (Kritans ABC recept 4) |
+| Våfflan | [vaffla.md](vaffla.md) | ABC väska V (Kritans ABC recept 4) |
+| Gurkan | [gurka.md](gurka.md) | ABC väska G (Kritans ABC recept 4) |
+| Gaffeln | [gaffel.md](gaffel.md) | ABC väska G (Kritans ABC recept 4) |
+| Glasögonen | [glasogon.md](glasogon.md) | ABC väska G (Kritans ABC recept 4) |
+| Hängmattan | [hangmatta.md](hangmatta.md) | ABC väska G (Kritans ABC recept 4) |
+| Blårutiga duken | [duk-rutig.md](duk-rutig.md) | ABC väska D (Kritans ABC recept 4) |
+| Dominobrickorna | [dominobrickor.md](dominobrickor.md) | ABC väska D (Kritans ABC recept 4) |
+| Vindsnurran | [vindsnurra.md](vindsnurra.md) | ABC väska D (Kritans ABC recept 4) |
+| Diademet med hjärtan | [diadem-hjartan.md](diadem-hjartan.md) | ABC väska D (Kritans ABC recept 4) |
+| Runda dynan | [dyna-rund.md](dyna-rund.md) | ABC väska D (Kritans ABC recept 4) |
+| Fiskespöet | [fiskespo.md](fiskespo.md) | ABC väska F (Kritans ABC recept 4) |
+| Flytvästen | [flytvast.md](flytvast.md) | ABC väska F (Kritans ABC recept 4) |
+| Träbåten | [bat-trabat.md](bat-trabat.md) | ABC väska F (Kritans ABC recept 4) |
+| Ficklampan | [ficklampa.md](ficklampa.md) | ABC väska F (Kritans ABC recept 4) |
+| Flaskan med brevet | [flaska-brev.md](flaska-brev.md) | ABC väska F (Kritans ABC recept 4) |
+| Flotten | [flotte.md](flotte.md) | ABC väska F (Kritans ABC recept 4) |

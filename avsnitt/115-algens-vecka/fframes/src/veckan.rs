@@ -245,7 +245,7 @@ fn algen_rad(t: f64) -> Option<Lage> {
             lag(x, fp) }
         // måndag: ryggsäcken, kroken
         "04" if s < 3.9 => { let mut l = lag(x, lugn(t)); if s > 1.6 { bar(&mut l, t); } l }
-        "06" | "06s" => krok(x, t),
+        "06" | "06s" | "06k" | "06h" => krok(x, t),
         "07" => lag(x, mallig_ut(t)),
         // tisdag: penseln
         "09" | "10" | "11" | "11s" | "12" => malar(x, t),
@@ -278,10 +278,42 @@ fn krok(x: f64, t: f64) -> Lage {
     p.bas.armar[0] = mix(14., 40., e(s, 0.2, 0.9)) * (1. - e(s, 1.4, 1.9)); p.sak_fri = [k[0], k[1], 0.]; p.sak_lager = 0.;
     let upp = e(s, 0.2, 1.0) * (1. - e(s, 1.35, 1.8)); p.rack[0] = upp;
     if s < 1.2 { p.bas.hall = [1., 0.]; l.sak = Sak::Ryggsack; } else { p.mal[0] = k; }
-    let a = t - T("06s"); if a > 0. { l.fp = bl(l.fp, mallig(0.3 + a), e(a, 0., 0.2)); }
+    let a = t - T("06s"); if a > 0. { l.fp = halsar(bl(l.fp, mallig(0.3 + a), e(a, 0., 0.2)), t); }
     l
 }
-fn mallig_ut(t: f64) -> Fp { bl(mallig(0.3 + t - T("06s")), lugn(t), e(t - T("07"), 0., 0.3)) }
+fn mallig_ut(t: f64) -> Fp { bl(halsar(mallig(0.3 + t - T("06s")), t), lugn(t), e(t - T("07"), 0., 0.3)) }
+/// måndagen efter kroken: älgen ser kompisarna (rad 06k) och vinkar till dem (06h)
+fn halsar(fp: Fp, t: f64) -> Fp {
+    let (a, h) = (t - T("06k"), t - T("06h") - 0.5); if a <= 0. { return fp; }
+    let ser = blinka_fp(st(if h > -0.5 { "jatteglad" } else { "glad" }, "neutral", 0.35, [12., -2.]), t);
+    let fp = bl(fp, ser, e(a, 0., 0.25)); let k = in_ut(h, 2.3, 0.4);
+    if k > 0. { vinka(fp, h, k) } else { fp }
+}
+
+// ---- måndagens kompisar ----
+/// Kaninen och lammet står vid krokarna på måndagen (Sanna 2026-12-26: "add the rabbit on monday", "and add lamm"): älgen får träffa
+/// kompisarna. Fötterna, från älgen vid kroken (x) och på golvet (y): närmare väggen än älgens väg, så att hon går framför dem.
+pub const KOMPIS: [[f64; 2]; 2] = [[800., 858.], [1230., 862.]];
+static LAMM: LazyLock<Rigg> = LazyLock::new(Rigg::ludde);
+pub struct Kompisar { pub kanin: (rigg::Ansikte, rigg::Pose), pub lamm: (rigg::Ansikte, rigg::Pose) }
+/// De ser på älgen hela tiden, vinkar när Malin hälsar (06h: kaninen först, lammet strax efter) och vinkar hej då när älgen går förbi (07)
+pub fn kompisar(t: f64) -> Option<Kompisar> {
+    if t < T("04") || t >= T("09") { return None; }
+    let alg = algen(t).map_or(V.krok, |l| l.x);
+    let en = |r: &Rigg, i: usize, hej: f64| {
+        let dx = alg - V.krok - KOMPIS[i][0];   // älgen till vänster: minus
+        let glad = t >= T("06k") + 0.3 && t < T("08");
+        let f = rigg::Ansikte { titt: [kl(-9., 9., dx / 45.), 0.], ..r.uttryck(if glad { "jatteglad" } else { "glad" }) };
+        let p = rigg::Pose { rikt: 0.32 * kl(-1., 1., dx / 350.), ..r.pose0() };
+        (r.blinka(&f, t + 1.3 * i as f64), p, [t - T("06h") - hej, t - T("07") - 1.0 - 0.5 * i as f64])
+    };
+    let (f, p, v) = en(&K, 0, 0.4);
+    let mut kanin = (f, p); // kaninens vinkning som i 112: riggens (armen 100° ± 14°) men lägre, så att axeln inte glider ut från kroppen
+    for (tl, d) in [(v[0], 2.2), (v[1], 2.4)] { let a0 = kanin.1.armar[0]; kanin = rigg::vink(&kanin.0, &kanin.1, tl, d, false); kanin.1.armar[0] = a0 + 0.76 * (kanin.1.armar[0] - a0); }
+    let (f, p, v) = en(&LAMM, 1, 1.3);
+    let mut lamm = (f, p); for (tl, d) in [(v[0], 2.0), (v[1], 2.4)] { lamm = rigg::vink(&lamm.0, &lamm.1, tl, d, false); }
+    Some(Kompisar { kanin: (kanin.0.clone(), liv(&kanin.0, &kanin.1, t)), lamm: (lamm.0.clone(), liv(&lamm.0, &lamm.1, t + 1.1)) })
+}
 /// ryggsäcken hänger på kroken från och med nu
 pub fn hanger(t: f64) -> bool { t >= T("06") + 2.7 }
 
@@ -509,7 +541,7 @@ static KAMERA: LazyLock<Vec<Nyckel>> = LazyLock::new(|| { use X::*;
     n("00", 0., 0., Vid(960.), g1, 1.); n("02", 0., 0., Vid(790.), 545., 1.35); n("02s", 0., 1.6, Folj(60.), g1, 1.);
     for (i, (_, _, r)) in DAGAR.iter().enumerate() { n(r, ANK[i] - 1.3, 1.3, Folj(26.), fot(1.1, 940.), 1.1); }
     // måndag
-    n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(220.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(150.), 590., 1.4); n("07", 0., 1.4, Folj(0.), g1, 1.);
+    n("04", 0.3, 1.4, Folj(140.), g1, 1.); n("04", 4.2, 1.5, Folj(60.), g1, 1.); n("05", 0., 0., Folj(60.), fot(HEL, 930.), HEL); n("06", 0.3, 1.5, Folj(420.), fot(0.9, 935.), 0.9); n("06s", 0., 0., Folj(-125.), 590., 1.5); n("06k", 0., 0., Vid(v.krok + 610.), g1, 1.); n("07", 0., 1.4, Folj(0.), g1, 1.);
     // tisdag
     n("09", 0.5, 2.0, Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("10", 0., 0., Vid(v.mala + 60.), 545., 1.3); n("11", 0., 0., Vid(v.mala + HJARTA[0] + 140.), HJARTA[1] + 6., 3.2); n("11", 3.5, 0., Vid(v.mala + 220.), fot(0.85, 940.), 0.85); n("11s", 0., 0., Vid(v.mala + 60.), 560., 1.55); n("12", 0., 0., Vid(v.mala + 200.), fot(0.95, 940.), 0.95); n("12", 2.0, 1.8, Folj(0.), g1, 1.);
     // onsdag
@@ -586,7 +618,7 @@ pub fn marken(t: f64) -> Vec<Marke> {
 // ---- ljudet ----
 /// effekterna per rad: (rad, s in, fil, styrka)
 const EFFEKTER: &[(&str, f64, &str, f64)] = &[("00", 0.3, "glimt/glimt-1", 0.2), ("01", 4.6, "brum-glad/brum-glad-2", 0.3),
-    ("04", 2.6, "prassel-tyg/prassel-tyg-1", 0.2), ("06", 2.65, "landa-mjuk/landa-mjuk-2", 0.25), ("06s", 0.3, "brum-glad/brum-glad-4", 0.3),
+    ("04", 2.6, "prassel-tyg/prassel-tyg-1", 0.2), ("06", 2.65, "landa-mjuk/landa-mjuk-2", 0.25), ("06s", 0.3, "brum-glad/brum-glad-4", 0.3), ("06h", 0.7, "kanin-gullig/kanin-gullig-2", 0.26), ("06h", 1.7, "ba-gullig/ba-gullig-1", 0.24), ("06h", 2.3, "brum-glad/brum-glad-2", 0.26),
     ("09", 5.0, "pensel/pensel-2", 0.3), ("09", 6.95, "pensel/pensel-3", 0.3), ("10", 0.6, "pensel/pensel-1", 0.22), ("10", 1.6, "pensel/pensel-2", 0.2), ("11", 0.1, "pensel/pensel-3", 0.3), ("11", 1.2, "pensel/pensel-1", 0.3), ("11", 2.0, "pensel/pensel-2", 0.3), ("11s", 0.4, "brum-fniss/brum-fniss-2", 0.3), ("11s", TORKA + 0.45, "prassel-tyg/prassel-tyg-1", 0.12), ("12", 1.1, "landa-mjuk/landa-mjuk-3", 0.15),
     ("14", 0.9, "sand/sand-1", 0.25), ("14", 2.2, "sand/sand-3", 0.22), ("14", 6.1, "kanin-gullig/kanin-gullig-2", 0.28), ("15", 0.55, "grav/grav-1", 0.25), ("15", 2.75, "sand/sand-2", 0.25), ("15", 4.95, "grav/grav-1", 0.2),
     ("17", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("17", 1.9, "kanin-gullig/kanin-gullig-3b", 0.25), ("18", 0.5, "sand/sand-3", 0.2), ("18", 2.45, "grav/grav-1", 0.22), ("19", 2.0, "sand/sand-2", 0.25), ("19s", 0.4, "brum-gullig/brum-gullig-2b", 0.3), ("20", 2.2, "kanin-gullig/kanin-gullig-2", 0.26),
@@ -617,6 +649,9 @@ pub fn delar(l: &Lage) -> [Option<Del>; 2] { if l.fram { [Some(Del::UtanFram), S
 mod prov {
     use super::*;
     /// nästa dags vägg syns inte förrän älgen går dit: från dagens namn tills hon lämnar saken ligger nästa vägg utanför bilden
+    /// måndagens kompisar står på måndagens vägg, med luft till skarven (väggens längd följer röstens tider)
+    #[test]
+    fn kompisarna_pa_mandagens_vagg() { assert!(V.krok + KOMPIS[1][0] + 260. < V.vagg[1], "lammet står {} px från skarven", V.vagg[1] - V.krok - KOMPIS[1][0]); }
     #[test]
     fn nasta_vagg_gomd() {
         for i in 1..7 {

@@ -1,9 +1,11 @@
 # Läget för ABC väska G
 
-Uppdaterad 2026-12-26 kl. 08.36. Texten och Flow-bilderna klara, ingen scen byggd, ingen röst.
+Uppdaterad 2026-12-26 kl. 10.30. 77 stillbilder granskade och rättade (gurkan, gaffeln, klövarna i hängmattan, grävskopan, ögonen, parken). Förhandsvisningen står i renderkön, efter V.
 
-- [x] manus, `rost.txt`, `bilder.md`
-- [ ] `ljud.md` (vilka effekter i ljudbanken varje slag ska ha)
-- [x] Flow-bilderna: alla fem beställda och klara, två tagningar av varje, **`Nano Banana 2.1`**, 0 krediter. Ligger i `~/flow-mcp-out/abc-vaska-g/scene-NN-v{1,2}.jpeg` (NN = numret i `bilder.md`)
-- [ ] kontaktark, val av tagning, original och urklipp i `assets/`
-- [ ] provbild, sedan scenen på motorn (`../abc-vaska/MOTORN-KLAR.md`)
+- [x] manus, `rost.txt`, `bilder.md`, [`ljud.md`](ljud.md)
+- [x] Flow-bilderna: fem bilder, två tagningar av varje, `Nano Banana 2.1`, 0 krediter. Valda, urklippta och inlagda i `assets/` (kepsen, gurkan, gaffeln, glasögonen, hängmattan). Väskan mörkt chokladbrun (`#543324`, `#6E4430` flöt ihop med älgen)
+- [x] scenen: `../abc-vaska/g/src/film.rs`
+- [x] provbild: [`g-prov.jpg`](g-prov.jpg)
+- [x] stillbilder, `mat-hand.py`
+- [ ] förhandsvisning
+- [ ] `qa-film.sh`, granskning, rättningar, `ABC-g4` på feedbacksidan
