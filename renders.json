@@ -1,5 +1,5 @@
 {
- "at": 1798262316,
+ "at": 1798262323,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-de/boken --de",
@@ -8,14 +8,6 @@
    "start": 1798259778,
    "slut": 1798260399,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/073-kaninen-och-stjarnorna-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798259781,
-   "start": 1798259781,
-   "slut": 1798259936,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-pl/boken",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798262209,
-   "start": 1798262314
+   "start": 1798262314,
+   "slut": 1798262323,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor-ny.py",
