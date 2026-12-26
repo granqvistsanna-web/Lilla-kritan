@@ -1,14 +1,6 @@
 {
- "at": 1798269202,
+ "at": 1798269228,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798268541,
-   "start": 1798268542,
-   "slut": 1798268563,
-   "kod": 0
-  },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-bokstaver/prov/dammsugare.mp4",
    "vad": "render",
    "koad": 1798269199,
-   "start": 1798269200
+   "start": 1798269200,
+   "slut": 1798269227,
+   "kod": 0
   }
  ]
 }
