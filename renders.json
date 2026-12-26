@@ -1,5 +1,5 @@
 {
- "at": 1798259499,
+ "at": 1798259637,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
@@ -7,14 +7,6 @@
    "koad": 1798256614,
    "start": 1798256644,
    "slut": 1798257386,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798257268,
-   "start": 1798257283,
-   "slut": 1798257291,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/064-vintern-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798259497,
-   "start": 1798259497
+   "start": 1798259497,
+   "slut": 1798259636,
+   "kod": 0
   }
  ]
 }
