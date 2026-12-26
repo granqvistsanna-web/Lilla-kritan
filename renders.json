@@ -1,5 +1,5 @@
 {
- "at": 1798269485,
+ "at": 1798269486,
  "jobb": [
   {
    "text": "rikare.py",
@@ -124,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798269410
+   "koad": 1798269410,
+   "start": 1798269486
   },
   {
    "text": "okänt jobb",
