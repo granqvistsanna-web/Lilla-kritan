@@ -1,5 +1,5 @@
 {
- "at": 1798309903,
+ "at": 1798309908,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -116,7 +116,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/gard",
    "vad": "render",
-   "koad": 1798309652
+   "koad": 1798309652,
+   "start": 1798309907
   },
   {
    "text": "produktion/da2/stenar-till-frukten --en",
