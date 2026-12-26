@@ -1,5 +1,5 @@
 {
- "at": 1798271307,
+ "at": 1798271308,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1798271285,
    "start": 1798271285
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
+   "vad": "kort bit",
+   "koad": 1798271306,
+   "start": 1798271307
   }
  ]
 }
