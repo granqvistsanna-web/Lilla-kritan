@@ -1,14 +1,6 @@
 {
- "at": 1798264706,
+ "at": 1798264710,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/gor-ny.py",
-   "vad": "render",
-   "koad": 1798262444,
-   "start": 1798262474,
-   "slut": 1798262945,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-02-pl/boken",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798264219,
-   "start": 1798264219
+   "start": 1798264219,
+   "slut": 1798264709,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
