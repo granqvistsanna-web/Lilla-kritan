@@ -1,5 +1,5 @@
 {
- "at": 1798303966,
+ "at": 1798303968,
  "jobb": [
   {
    "text": "produktion/qa/bondgarden/bitar/klar.sh",
@@ -126,6 +126,12 @@
    "vad": "kort bit",
    "koad": 1798303957,
    "start": 1798303957
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1798303966,
+   "start": 1798303966
   }
  ]
 }
