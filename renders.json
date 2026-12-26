@@ -1,5 +1,5 @@
 {
- "at": 1798263304,
+ "at": 1798263510,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-02-de/boken --de",
@@ -7,14 +7,6 @@
    "koad": 1798261890,
    "start": 1798261950,
    "slut": 1798262455,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798261912,
-   "start": 1798262108,
-   "slut": 1798262117,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798263074,
-   "start": 1798263074
+   "start": 1798263074,
+   "slut": 1798263510,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
