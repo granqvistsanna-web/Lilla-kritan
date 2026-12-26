@@ -1,14 +1,6 @@
 {
- "at": 1798309940,
+ "at": 1798309947,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "kort bit",
-   "koad": 1798303957,
-   "start": 1798303957,
-   "slut": 1798304031,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/nalle-flow/gard",
    "vad": "render",
    "koad": 1798309652,
-   "start": 1798309907
+   "start": 1798309907,
+   "slut": 1798309947,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten --en",
