@@ -1,5 +1,5 @@
 {
- "at": 1798254679,
+ "at": 1798254705,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
@@ -126,6 +126,11 @@
    "start": 1798254551,
    "slut": 1798254678,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
+   "vad": "sätter ihop",
+   "koad": 1798254705
   }
  ]
 }
