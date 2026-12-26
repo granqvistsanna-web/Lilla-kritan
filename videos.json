@@ -24853,5 +24853,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/de/02-kon-vill-ata-forst-staende-de.mp4",
   "status": "pagar",
   "name": "Short 077-2 stående: Die Kuh will erst mal fressen! 🐄 (tyska)"
+ },
+ "JP-short-077-2-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-pl-1226-0730.mp4",
+  "duration": 39.6,
+  "rendered": "2026-12-26 07:31 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/pl/02-kon-vill-ata-forst-staende-pl.mp4",
+  "status": "pagar",
+  "name": "Short 077-2 stående: Krówka chce najpierw coś zjeść! 🐄 (polska)"
  }
 }
