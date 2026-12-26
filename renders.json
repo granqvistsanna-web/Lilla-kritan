@@ -1,5 +1,5 @@
 {
- "at": 1798272099,
+ "at": 1798272125,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -7,14 +7,6 @@
    "koad": 1798271533,
    "start": 1798271548,
    "slut": 1798271634,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798271582,
-   "start": 1798271582,
-   "slut": 1798271593,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
    "vad": "kort bit",
    "koad": 1798272098,
-   "start": 1798272098
+   "start": 1798272098,
+   "slut": 1798272125,
+   "kod": 0
   }
  ]
 }
