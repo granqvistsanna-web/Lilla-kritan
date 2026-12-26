@@ -1,19 +1,11 @@
 {
- "at": 1798277798,
+ "at": 1798277901,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798274022,
    "start": 1798274999
-  },
-  {
-   "text": "prov.mjs",
-   "vad": "render",
-   "koad": 1798274476,
-   "start": 1798276700,
-   "slut": 1798276753,
-   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/prov.mjs",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798276699,
-   "start": 1798277797
+   "start": 1798277797,
+   "slut": 1798277900,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener",
