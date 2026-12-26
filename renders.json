@@ -1,5 +1,5 @@
 {
- "at": 1798275672,
+ "at": 1798275884,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -169,11 +169,6 @@
    "koad": 1798274772
   },
   {
-   "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
-   "vad": "kort bit",
-   "koad": 1798274970
-  },
-  {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
    "vad": "render",
    "koad": 1798275027
@@ -202,11 +197,6 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener",
    "vad": "kontroll",
    "koad": 1798275481
-  },
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798275672
   }
  ]
 }
