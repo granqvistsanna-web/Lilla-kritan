@@ -1,14 +1,6 @@
 {
- "at": 1798269336,
+ "at": 1798269351,
  "jobb": [
-  {
-   "text": "rikare.py",
-   "vad": "render",
-   "koad": 1798268715,
-   "start": 1798268715,
-   "slut": 1798268758,
-   "kod": 0
-  },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798269280,
-   "start": 1798269281
+   "start": 1798269281,
+   "slut": 1798269350,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
