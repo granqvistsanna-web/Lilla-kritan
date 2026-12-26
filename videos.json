@@ -24710,5 +24710,13 @@
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/pl/01-tre-kattungar-staende-pl.mp4",
   "status": "pagar",
   "name": "Short 076-1 stående: Kto mieszka w stodole? 🐱🐱🐱 (polska)"
+ },
+ "JP-short-077-1-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-1-en-1226-0646.mp4",
+  "duration": 41.0,
+  "rendered": "2026-12-26 06:46 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/01-skalen-ar-tom-staende-en.mp4",
+  "status": "granska",
+  "name": "Short 077-1 stående: Oh! The bowl is empty 🥛 (engelska)"
  }
 }
