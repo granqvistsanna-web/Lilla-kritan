@@ -1,5 +1,5 @@
 {
- "at": 1798256645,
+ "at": 1798256978,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
@@ -8,14 +8,6 @@
    "start": 1798254524,
    "slut": 1798255208,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798254965,
-   "start": 1798254965,
-   "slut": 1798254979,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798256580,
-   "start": 1798256580
+   "start": 1798256580,
+   "slut": 1798256978,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
