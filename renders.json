@@ -1,14 +1,6 @@
 {
- "at": 1798272190,
+ "at": 1798272191,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "kort bit",
-   "koad": 1798271533,
-   "start": 1798271548,
-   "slut": 1798271634,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
    "vad": "kort bit",
    "koad": 1798272166,
-   "start": 1798272166
+   "start": 1798272166,
+   "slut": 1798272189,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -132,6 +126,12 @@
    "vad": "render",
    "koad": 1798272187,
    "start": 1798272187
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
+   "vad": "kort bit",
+   "koad": 1798272190,
+   "start": 1798272190
   }
  ]
 }
