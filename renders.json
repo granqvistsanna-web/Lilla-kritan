@@ -1,5 +1,5 @@
 {
- "at": 1798270989,
+ "at": 1798270991,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,12 @@
    "start": 1798270958,
    "slut": 1798270988,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
+   "vad": "kort bit",
+   "koad": 1798270988,
+   "start": 1798270989
   }
  ]
 }
