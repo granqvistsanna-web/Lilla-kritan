@@ -1,5 +1,5 @@
 {
- "at": 1798257268,
+ "at": 1798257279,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
@@ -8,14 +8,6 @@
    "start": 1798254524,
    "slut": 1798255208,
    "kod": 1
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798255040,
-   "start": 1798255040,
-   "slut": 1798255059,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798257107,
-   "start": 1798257122
+   "start": 1798257122,
+   "slut": 1798257279,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
