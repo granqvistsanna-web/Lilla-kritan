@@ -1,14 +1,6 @@
 {
- "at": 1798268028,
+ "at": 1798268078,
  "jobb": [
-  {
-   "text": "rikare.py",
-   "vad": "render",
-   "koad": 1798267393,
-   "start": 1798267484,
-   "slut": 1798267544,
-   "kod": 0
-  },
   {
    "text": "rendera-hagen.sh",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
    "koad": 1798267900,
-   "start": 1798267946
+   "start": 1798267946,
+   "slut": 1798268077,
+   "kod": 0
   },
   {
    "text": "rendera.mjs",
