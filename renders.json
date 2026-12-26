@@ -1,5 +1,5 @@
 {
- "at": 1798259245,
+ "at": 1798259260,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kontroll",
-   "koad": 1798258538
+   "koad": 1798258538,
+   "start": 1798259259
   },
   {
    "text": "okänt jobb",
