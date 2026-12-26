@@ -1,5 +1,5 @@
 {
- "at": 1798287808,
+ "at": 1798287833,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798287371,
    "start": 1798287808
+  },
+  {
+   "text": "produktion/qa/bondgarden/bitar/klar.sh",
+   "vad": "render",
+   "koad": 1798287833
   }
  ]
 }
