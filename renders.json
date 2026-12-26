@@ -1,19 +1,11 @@
 {
- "at": 1798274686,
+ "at": 1798274736,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798273104,
    "start": 1798273105,
-   "slut": 1798273179,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
-   "vad": "kort bit",
-   "koad": 1798273133,
-   "start": 1798273133,
    "slut": 1798273179,
    "kod": 0
   },
@@ -131,7 +123,9 @@
    "text": "bilder.mjs",
    "vad": "render",
    "koad": 1798273903,
-   "start": 1798274685
+   "start": 1798274685,
+   "slut": 1798274736,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov",
