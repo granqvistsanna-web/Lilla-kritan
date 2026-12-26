@@ -24670,5 +24670,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/t/film/abc-vaska-t-snabb.mp4",
   "status": "granska",
   "name": "ABC väska T"
+ },
+ "JP-short-075-1-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-de-1226-0645.mp4",
+  "duration": 24.7,
+  "rendered": "2026-12-26 06:45 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/de/01-en-rod-lada-staende-de.mp4",
+  "status": "pagar",
+  "name": "Short 075-1 stående: Wo ist die Scheune? 🏠❤️ (tyska)"
  }
 }
