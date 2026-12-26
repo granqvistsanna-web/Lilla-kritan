@@ -1,5 +1,5 @@
 {
- "at": 1798243920,
+ "at": 1798243933,
  "jobb": [
   {
    "text": "produktion/da2/god-natt-dinon",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
    "vad": "kort bit",
-   "koad": 1798243721
+   "koad": 1798243721,
+   "start": 1798243932
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-ny.mp4",
