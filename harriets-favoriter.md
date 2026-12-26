@@ -39,6 +39,14 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🪣 Hink och spade, sandlåda | Hinkarna (rekvisita) | |
 | 🚗 Lilla bilen (gömd i varje avsnitt) | den röda bilen (`bil-rod`), se `format/berattelse.md` | |
 | 🍽️ Äta, dricka | handling | 008, 009, 010, 011, 012, 013 (alla plan), 014, 017 (plan), 022 (plan) |
+| 🏁 Klara, färdiga, gå! | replik och lek | |
+| 🍇 Russin | (ingen sak än) | |
+| 🍏 Grön pinnglass | (ingen sak än) | |
+| 🍊 Clementin | (ingen sak än) | |
+| 🥰 Gosa, mysa | handling | |
+| 💩 Bajsa | handling, Bajshögen och Pottan (rekvisita) | 090 (hästen) |
+| 🚙 Köra bilen | handling, den röda bilen (`bil-rod`) | |
+| 🎨 Måla | handling, Penseln (rekvisita) | |
 
 Fler favoriter? Lägg till en rad här och skapa en figur i `karaktarer/`.
 
