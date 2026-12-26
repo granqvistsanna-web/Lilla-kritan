@@ -28637,9 +28637,10 @@
   "sec": 81,
   "tags": [],
   "note": "place sanbox bette on floor, no it looks up on wall",
-  "fixed": false,
+  "fixed": true,
   "at": 1798224435183,
-  "render": "2026-12-25 18:51 (Tredje förhandsvisningen 25/12 kväll, 5:05 (förr 5:17), rösten som text. Gången till varje dag kortad, dagens namn står kvar tills älgen går till saken, sex föreslagna upptäcktsrepliker (Titta, en ryggsäck! m.fl., inte godkända än), sången på veckoremsan där älgen hoppar dag för dag, hej då med hela veckan i bild.)"
+  "render": "2026-12-25 18:51 (Tredje förhandsvisningen 25/12 kväll, 5:05 (förr 5:17), rösten som text. Gången till varje dag kortad, dagens namn står kvar tills älgen går till saken, sex föreslagna upptäcktsrepliker (Titta, en ryggsäck! m.fl., inte godkända än), sången på veckoremsan där älgen hoppar dag för dag, hej då med hela veckan i bild.)",
+  "fixedAt": 1798267212301
  },
  "o5rgfh7r8xmy40g30c": {
   "ep": "115",
