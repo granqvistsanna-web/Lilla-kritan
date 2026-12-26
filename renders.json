@@ -1,5 +1,5 @@
 {
- "at": 1798244989,
+ "at": 1798245092,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
@@ -7,14 +7,6 @@
    "koad": 1798242557,
    "start": 1798242648,
    "slut": 1798243460,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798242831,
-   "start": 1798242997,
-   "slut": 1798243006,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798244168,
-   "start": 1798244589
+   "start": 1798244589,
+   "slut": 1798245091,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
