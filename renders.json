@@ -1,14 +1,6 @@
 {
- "at": 1798304031,
+ "at": 1798304033,
  "jobb": [
-  {
-   "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/rendera.sh",
-   "vad": "render",
-   "koad": 1798291497,
-   "start": 1798291572,
-   "slut": 1798292125,
-   "kod": 0
-  },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/bit.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/da2/stenar-till-frukten",
    "vad": "kort bit",
    "koad": 1798303957,
-   "start": 1798303957
+   "start": 1798303957,
+   "slut": 1798304031,
+   "kod": 0
   },
   {
    "text": "produktion/da2/stenar-till-frukten",
@@ -126,6 +120,18 @@
    "start": 1798303966,
    "slut": 1798304030,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1798304031,
+   "start": 1798304031
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "kort bit",
+   "koad": 1798304031,
+   "start": 1798304032
   }
  ]
 }
