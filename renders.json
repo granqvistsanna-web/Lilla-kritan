@@ -1,5 +1,5 @@
 {
- "at": 1798245092,
+ "at": 1798245104,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-ny.mp4",
    "vad": "render",
-   "koad": 1798244441
+   "koad": 1798244441,
+   "start": 1798245103
   },
   {
    "text": "okänt jobb",
