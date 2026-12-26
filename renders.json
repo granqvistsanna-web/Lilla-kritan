@@ -1,14 +1,6 @@
 {
- "at": 1798274022,
+ "at": 1798274157,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/render-bok.mjs --en",
-   "vad": "kort bit",
-   "koad": 1798272863,
-   "start": 1798272863,
-   "slut": 1798272908,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798273511,
-   "start": 1798273511
+   "start": 1798273511,
+   "slut": 1798274156,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/scener/boken",
@@ -152,11 +146,6 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov",
    "vad": "render",
    "koad": 1798273910
-  },
-  {
-   "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/render.mjs",
-   "vad": "kontroll",
-   "koad": 1798273929
   },
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs",
