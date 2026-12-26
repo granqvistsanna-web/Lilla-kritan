@@ -25149,5 +25149,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-qa.mp4",
   "status": "granska",
   "name": "077 Leoparden mjölkar kon (rättad, i Rust)"
+ },
+ "075-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/075-ny-1226-1438.mp4",
+  "duration": 392.8,
+  "rendered": "2026-12-26 14:38 (Rättad 26/12. Tassen håller i kärran när hon skjuter den, och handtaget flimrar inte (0:58, 1:43, 2:56, 3:49, 5:38). Grisen, äpplena och leoparden är hela när grisen äter (2:28–2:50). Hatten är hel i närbilderna och i hoppet (4:36, 5:12, 5:33). Ingen tom bild 5:38. Lammets huvud är helt i glädjehoppet (3:46). Bokens vita kant syns inte längst ner (5:47–6:02). Tassen som vinkar hej då är hel (6:11). Ingen vit fläck när boken stängs (6:19). Nytt prenumerera-kort. Ljud och tider är som förut. Den gamla ligger schemalagd till 31/12.)",
+  "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-qa.mp4",
+  "status": "granska",
+  "name": "075 Leoparden matar djuren (rättad)"
  }
 }
