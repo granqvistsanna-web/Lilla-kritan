@@ -1,5 +1,5 @@
 {
- "at": 1798257288,
+ "at": 1798257292,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
@@ -8,14 +8,6 @@
    "start": 1798254524,
    "slut": 1798255208,
    "kod": 1
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798255159,
-   "start": 1798255159,
-   "slut": 1798255170,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798257268,
-   "start": 1798257283
+   "start": 1798257283,
+   "slut": 1798257291,
+   "kod": 0
   },
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
