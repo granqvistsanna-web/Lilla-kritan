@@ -1,5 +1,5 @@
 {
- "at": 1798268345,
+ "at": 1798268346,
  "jobb": [
   {
    "text": "rendera-hagen.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
-   "koad": 1798268344
+   "koad": 1798268344,
+   "start": 1798268344
   }
  ]
 }
