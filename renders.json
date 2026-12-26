@@ -1,19 +1,11 @@
 {
- "at": 1798259779,
+ "at": 1798259781,
  "jobb": [
   {
    "text": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798257279,
    "start": 1798257294,
-   "slut": 1798257439,
-   "kod": 0
-  },
-  {
-   "text": "rendera3.sh",
-   "vad": "render",
-   "koad": 1798257288,
-   "start": 1798257393,
    "slut": 1798257439,
    "kod": 0
   },
@@ -125,7 +117,9 @@
    "text": "avsnitt/066-kaninen-och-vanten-i-boken/scener/boken",
    "vad": "kontroll",
    "koad": 1798259637,
-   "start": 1798259637
+   "start": 1798259637,
+   "slut": 1798259781,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/077-01-de/boken --de",
