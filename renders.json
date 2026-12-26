@@ -1,5 +1,5 @@
 {
- "at": 1798247571,
+ "at": 1798247574,
  "jobb": [
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/scen/066-de/boken --de",
    "vad": "kort bit",
-   "koad": 1798247558
+   "koad": 1798247558,
+   "start": 1798247573
   },
   {
    "text": "okänt jobb",
