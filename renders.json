@@ -1,14 +1,6 @@
 {
- "at": 1798243722,
+ "at": 1798243908,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798242386,
-   "start": 1798242583,
-   "slut": 1798242631,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798243627,
-   "start": 1798243642
+   "start": 1798243642,
+   "slut": 1798243907,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
