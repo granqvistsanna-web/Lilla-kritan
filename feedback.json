@@ -28681,9 +28681,10 @@
   "sec": -1,
   "tags": [],
   "note": "i dont like the plopp soudns in intro at this spot. also can the trollslända start flying outside frame, so it moves in frame and also fly a bit more natural",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277438391,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  },
  "jma0w40pbsmy47ywlo": {
   "ep": "dinoland-6-dal",
@@ -28691,9 +28692,10 @@
   "sec": 4,
   "tags": [],
   "note": "add slight head look down on word of flying dino",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277460108,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  },
  "88ga7o66xomy47zqqm": {
   "ep": "dinoland-6-dal",
@@ -28701,9 +28703,10 @@
   "sec": 37,
   "tags": [],
   "note": "move face to camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277499166,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  },
  "57gncx5jdjmy480mch": {
   "ep": "dinoland-6-dal",
@@ -28711,9 +28714,10 @@
   "sec": 28,
   "tags": [],
   "note": "add more moving around to collect grass",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277540129,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  },
  "jwwi2qra5vmy4818re": {
   "ep": "dinoland-6-dal",
@@ -28721,9 +28725,10 @@
   "sec": 56,
   "tags": [],
   "note": "more semaless transition between scenes and positions",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277569178,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  },
  "l9rpmkyu81my482wrq": {
   "ep": "dinoland-6-dal",
@@ -28731,9 +28736,10 @@
   "sec": 128,
   "tags": [],
   "note": "polish dino tooth on big yawn",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277646950,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  },
  "bz2euazac7my483zya": {
   "ep": "dinoland-6-dal",
@@ -28741,8 +28747,9 @@
   "sec": 169,
   "tags": [],
   "note": "polish teeth positions pink dino on this angle",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277697730,
-  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)"
+  "render": "2026-12-26 08:57 (Nytt 26/12 em: lilla dinon lägger sig på kudden (1:27), sätter sig upp när hon fryser (1:36) och lägger sig under täcket (1:53) i bild. Förut bytte hon ställning i klippen. Repliker och tider är orörda.)",
+  "fixedAt": 1798286979266
  }
 }
