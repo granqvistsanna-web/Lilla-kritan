@@ -1,5 +1,5 @@
 {
- "at": 1798256534,
+ "at": 1798256581,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-de/boken --de",
@@ -126,6 +126,11 @@
    "vad": "kontroll",
    "koad": 1798256532,
    "start": 1798256532
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "sätter ihop",
+   "koad": 1798256580
   }
  ]
 }
