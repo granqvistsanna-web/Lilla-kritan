@@ -1,5 +1,5 @@
 {
- "at": 1798245996,
+ "at": 1798246128,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798243529,
    "start": 1798243544,
    "slut": 1798244130,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798243627,
-   "start": 1798243642,
-   "slut": 1798243907,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "rendera-mada.sh",
    "vad": "render",
    "koad": 1798245580,
-   "start": 1798245986
+   "start": 1798245986,
+   "slut": 1798246127,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/scen/064-pl/boken",
