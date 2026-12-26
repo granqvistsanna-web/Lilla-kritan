@@ -1,14 +1,6 @@
 {
- "at": 1798258569,
+ "at": 1798259245,
  "jobb": [
-  {
-   "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
-   "vad": "kontroll",
-   "koad": 1798256532,
-   "start": 1798256532,
-   "slut": 1798256642,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/076-01-pl/boken",
    "vad": "kort bit",
    "koad": 1798258433,
-   "start": 1798258568
+   "start": 1798258568,
+   "slut": 1798259245,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken",
