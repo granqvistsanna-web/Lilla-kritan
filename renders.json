@@ -1,5 +1,5 @@
 {
- "at": 1798269565,
+ "at": 1798269566,
  "jobb": [
   {
    "text": "rikare.py",
@@ -7,14 +7,6 @@
    "koad": 1798269022,
    "start": 1798269022,
    "slut": 1798269133,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798269066,
-   "start": 1798269097,
-   "slut": 1798269121,
    "kod": 0
   },
   {
@@ -125,12 +117,21 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798269552,
-   "start": 1798269552
+   "start": 1798269552,
+   "slut": 1798269565,
+   "kod": 0
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
-   "koad": 1798269564
+   "koad": 1798269564,
+   "start": 1798269565
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798269565,
+   "start": 1798269565
   }
  ]
 }
