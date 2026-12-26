@@ -1,0 +1,1 @@
+cd /private/tmp/claude-501/s/620313914006/scratchpad; python3 splice.py /private/tmp/claude-501/s/620313914006/scratchpad/boken-qa.mp4 1638:r/A.mp4 2208:r/B.mp4 5856:r/F1.mp4 6180:r/F2.mp4 3372:r/C1.mp4 3600:r/C2.mp4 3840:r/C3.mp4 4080:r/C4.mp4 4320:r/C5.mp4 4530:r/C6.mp4 5388:r/E0.mp4 5520:r/E.mp4 7848:r/H.mp4 9732:r/I1.mp4 9954:r/I2.mp4 && bash ihop.sh film/avsnitt-076-qa.mp4

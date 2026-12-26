@@ -11,7 +11,7 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 | 1 · Manus | ⏳ skrivet 2026-12-26, byggt utan stopp på Sannas ord. **Inte läst av Sanna än** | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager och djur | ⏳ klart 2026-12-26, **inte sett av Sanna än** | [`bildlista.md`](bildlista.md), storlekarna i [`dockor/kontaktark.jpg`](dockor/kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | – |
-| 4 · Röst | ⏳ i [inspelningskön](../../produktion/youtube/inspelning-2026-12-28/alla.py) för 2026-12-28 och väntar på Sannas ja till manuset (`alla.py kor 122`), krediterna är slut till dess | `rost-*.txt` |
+| 4 · Röst | ⏳ i [inspelningskön](../../produktion/youtube/inspelning-2026-12-28/alla.py) för 2026-12-28 och är godkänd för inspelning av Sanna 26/12 (*"ja"*), krediterna är slut till dess | `rost-*.txt` |
 | 5 · Ljud | ⏳ klart utom Malins röst, **inte hört av Sanna än** | under **Ljud** |
 | 6 · Förhandsvisning | ⏳ med text i stället för röst, 4:50, QA utan anmärkning 2026-12-26 kl. 04:46. Bilden granskad och godkänd av planeringssessionen (gömställen, getens bett, hästens frustning), **inte sedd av Sanna än**. Ljudet väntar på rösten | `film/avsnitt-122-forhandsvisning-text.mp4`, [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#122) |
 

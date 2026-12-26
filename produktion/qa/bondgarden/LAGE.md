@@ -10,7 +10,7 @@ Rapport per film: `075.md`, `076.md`, `077.md`, `080.md` här, med bilder i mapp
 
 | Film | Går ut | Rättat i koden | Kvar att rendera | Bitar och skript |
 |---|---|---|---|---|
-| 076 | 29 dec 12:00 | Alla 12 fel, 3 finputsar | **Bara C1** (112,4–120 s, kraschade 11.51), sedan hopfogning | `bitar/076/` |
+| 076 | 29 dec 12:00 | Alla 12 fel, 3 finputsar | Alla bitar klara (12.01). Bara hopfogning, ljud och QA | `bitar/076/` |
 | 077 | 30 dec 12:00 | Ja, se `077.md` | Hela filmen, i Rust | `avsnitt/077-…/fframes/LAGE.md` |
 | 075 | 31 dec 12:00 | 8 fel, 1 finputs (2 lämnade med flit) | 8 bitar (ca 80 s), 2 förslagsklipp, 3D-kontrollen | `avsnitt/075-…/film/qa-bitar/` |
 | 080 | 1 jan 12:00 | Se `080.md` | rad1 (26,6 s) | `bitar/080/` |
@@ -113,4 +113,4 @@ Ladda inte upp och ändra inget schema utan Sannas ja. YouTube kan inte byta fil
 - Inget av det här är incheckat av QA-sessionen. Managern gör en samlad commit.
 
 ## Tillägg av managern 26/12 kl. 12.00
-076: C5, E0 och alla förslagsklipp (f1b, f2b, f5b) blev klara och ligger i `bitar/076/`, rutorna räknade. Bara C1 fattas. Kör `bitar/076/slut.sh` igen: den tar bara det som saknas.
+076: C5, E0 och alla förslagsklipp (f1b, f2b, f5b) blev klara och ligger i `bitar/076/`, rutorna räknade. C1 blev klar 12.00. Alla 15 bitar finns, bara hopfogningen är kvar (`bitar/076/klart.sh` och `foga.sh`).

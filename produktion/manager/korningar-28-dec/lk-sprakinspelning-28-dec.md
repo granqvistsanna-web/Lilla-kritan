@@ -24,6 +24,7 @@ Read first, in this order:
 - The queue also records Dinoland 7 (Swedish, Malin, 1 071 characters, outside the 45 000; Sanna, 25 Dec: "Yes, record it"). Only the recording: the run `dinoland-7-malin-28-dec` at 18:00 splits the take and builds the film, so leave the rest to it.
 - The queue also records 115 Älgens vecka (Swedish, Malin, one take of 1 539 characters, outside the 45 000; Sanna, 25 Dec: "Yes, record 115"). Only the recording: no retakes, no splitting and no new film in this run. Say in the report that the take is there.
 - The queue also records the retakes listed in the README and in "Väntar på krediter (28/12)" (099 de and pl, 103 de, 068 pl, 046 de, 059 pl, 063 pl) and `022-pl` line 27 (`produktion/youtube/ljudkoll-extra-2026-12-25.md`). Finish those films as described there.
+- The queue also records, last of all, 122, 123, 111 and ABC väska B, M, R and L (Swedish, Malin, 12 408 characters in all, outside the 45 000; Sanna, 26 Dec: "ja" to recording them on 28 Dec). Only the recording: no retakes, no splitting and no new films in this run. Say in the report which takes are there.
 - Counted with line breaks the queue uses 44 988 of the approved 45 000 (110, 114 and Dinoland 7 are outside). So there is no room for further retakes in the language versions, even where a cap below seems to have some: list the lines that need one for Sanna instead.
 
 Before recording anything:

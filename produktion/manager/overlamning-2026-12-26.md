@@ -41,7 +41,7 @@ Utan rendering kan man göra: **försvunna figurer i fframes-filmerna**, `produk
 ## Väntar på Sanna
 - **077 på YouTube:** *"avvakta med byte"*. Inget rörs utan hennes ord (går ut 30/12 kl. 12).
 - **Dinoland 1** med nytt intro och kort måste laddas upp på nytt före 8/1 kl. 12 om den ska ersätta den schemalagda.
-- **Ja till inspelning 28/12:** 122, 123, 111 och ABC väska B väntar (`python3 produktion/youtube/inspelning-2026-12-28/alla.py` listar allt; M, R, L, V, G, D, F är inte inlagda).
+- **Inspelning 28/12: ja, 26/12** för 122, 123, 111 och ABC väska B, M, R, L. De ligger i kön. V, G, D och F är inte inlagda. Paris (124): manuset godkänt 26/12.
 - Godkänn 113, därefter slutrendering och Bondgårdsmixen (utkast 11).
 - 075-3 på svenska: beskrivningen är ändrad i filen; bytt på YouTube bara om hon säger till. Ladda inte upp stående shorts från 075–077 förrän bondgården är klar.
 - 080-shorten (svenska) saknar `Ljud: Soft hit wooden block av jorickhoofd (freesound.org), CC BY 4.0.`

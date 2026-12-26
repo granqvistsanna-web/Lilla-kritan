@@ -8,7 +8,7 @@
 
 **Kan göras utan rendering:** flytta *"Väskan är full."* i `f2` till efter att locket stängts, som i R. Den sägs nu 0,4 s in, medan locket är på väg ner.
 
-**Frågor till Sanna:** är `ABC-l4` godkänd? Får rösten spelas in (62 repliker, 1 769 tecken)?
+**Sannas svar 26/12:** *"ja"*: filmen är godkänd och rösten får spelas in den 28/12 (i kön, `alla.py`). Omtagningar kräver ett nytt ja.
 
 **Renderas först när rösten finns:**
 

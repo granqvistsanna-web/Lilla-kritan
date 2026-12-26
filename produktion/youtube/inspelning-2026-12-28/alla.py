@@ -62,13 +62,16 @@ tag('dinoland-3 nya rader', 'sv', 'produktion/da2/dinon-gommer-sig/rost-2026-12-
 for b, m, delar in (('K', 'packa-k', ((1, 12), (13, 19), (20, 25), (26, 37), (38, 45), (46, 61))), ('S', 'abc-vaska-s', ((1, 12), (13, 19), (20, 25), (26, 38), (39, 46), (47, 62))),
                     ('P', 'abc-vaska-p', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 60))), ('T', 'abc-vaska-t', ((1, 12), (13, 18), (19, 23), (24, 36), (37, 46), (47, 64)))):
     for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/{m}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)
-# Väntar på Sannas ja till tecknen (manusen är godkända)
-# 122 Bussen till hagen: Sanna har inte sett manuset än, så den väntar på hennes ja
-for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'122 hagen {k}/5', 'sv', f'avsnitt/122-bussen-till-hagen/rost-{f}.txt', f'bussen-till-hagen/tagning-{k}.mp3', 'bussen-till-hagen', ja=False)
-# 123 Bussen till Madagaskar: Sanna har inte sett manuset än, så den väntar på hennes ja
-for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'123 madagaskar {k}/5', 'sv', f'avsnitt/123-bussen-till-madagaskar/rost-{f}.txt', f'bussen-till-madagaskar/tagning-{k}.mp3', 'bussen-till-madagaskar', ja=False)
-for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'111 skogen {k}/5', 'sv', f'{SKOG}/rost-{f}.txt', f'bussen-till-skogen/tagning-{k}.mp3', 'bussen-till-skogen', ja=False)
-for k, r in enumerate(((1, 11), (12, 17), (18, 24), (25, 35), (36, 44), (45, 57)), 1): tag(f'packa-b {k}/6', 'sv', 'produktion/youtube/alfabet/packa-b/rost.txt', f'alfabet/packa-b/tagning-{k}.mp3', 'alfabet/packa-b', r, ja=False)
+# Sist: 122, 123, 111, ABC väska B, M, R och L. Sanna 26/12: "ja" på frågan om de får spelas in den 28/12, en gång var; omtagningar kräver ett nytt ja
+# 122 Bussen till hagen
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'122 hagen {k}/5', 'sv', f'avsnitt/122-bussen-till-hagen/rost-{f}.txt', f'bussen-till-hagen/tagning-{k}.mp3', 'bussen-till-hagen')
+# 123 Bussen till Madagaskar
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'123 madagaskar {k}/5', 'sv', f'avsnitt/123-bussen-till-madagaskar/rost-{f}.txt', f'bussen-till-madagaskar/tagning-{k}.mp3', 'bussen-till-madagaskar')
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'111 skogen {k}/5', 'sv', f'{SKOG}/rost-{f}.txt', f'bussen-till-skogen/tagning-{k}.mp3', 'bussen-till-skogen')
+for k, r in enumerate(((1, 11), (12, 17), (18, 24), (25, 35), (36, 44), (45, 57)), 1): tag(f'packa-b {k}/6', 'sv', 'produktion/youtube/alfabet/packa-b/rost.txt', f'alfabet/packa-b/tagning-{k}.mp3', 'alfabet/packa-b', r)
+for b, delar in (('M', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 61))), ('R', ((1, 12), (13, 18), (19, 23), (24, 35), (36, 45), (46, 61))),
+                 ('L', ((1, 13), (14, 20), (21, 26), (27, 38), (39, 47), (48, 62)))):
+    for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/abc-vaska-{b.lower()}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)
 
 
 def las(p):

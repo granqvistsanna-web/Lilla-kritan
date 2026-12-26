@@ -11,7 +11,7 @@ Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2
 | 1 · Manus | ✍️ skrivet av Claude 2026-12-26, inte sett av Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager och djur | ✅ klart 2026-12-26, **inte sett av Sanna**. Fyra dockor (kameleonten i tre färger), den sovande lemuren och alla lager. Kvar: miniatyren | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | |
-| 4 · Röst | ⏳ inte inspelad. Fem tagningar (ca 1 880 tecken) ligger i [kön till 2026-12-28](../../produktion/youtube/inspelning-2026-12-28/alla.py) och väntar på Sannas ja till manuset | `rost-*.txt` |
+| 4 · Röst | ⏳ inte inspelad. Fem tagningar (ca 1 880 tecken) ligger i [kön till 2026-12-28](../../produktion/youtube/inspelning-2026-12-28/alla.py) och är godkända för inspelning av Sanna 26/12 (*"ja"*) | `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är byggd 2026-12-26: savannens melodi, bussen, tutan, djurens läten, nallens ljud. **Ingen har lyssnat på den än** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-mada.py` |
 | 6 · Förhandsvisning | ✅ version 3, 2026-12-26 kl. 05.00, 4 min 43 s, halv upplösning, Malins rader som text, QA ren. Ny i version 2: raderna 07 och 15, lemurens ljusa mage och svans, flamingons ben, kameleonten i närmare bild, himlen skiftar. Ny i version 3: hela lemuren och geckons hela huvud i närbilderna, och trädet i fikapausen lägre så att hela kritan syns. Ligger under Att granska, kortet `123`. Tiderna är skattade tills rösten är inspelad (`langder.py`) | `film/avsnitt-123-forhandsvisning-text.mp4` |
 

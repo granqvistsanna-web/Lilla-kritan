@@ -6,7 +6,7 @@
 
 **Rättat men inte sett i bild:** inget.
 
-**Frågor till Sanna:** är `ABC-m4` godkänd? Får rösten spelas in (61 repliker, 1 713 tecken)?
+**Sannas svar 26/12:** *"ja"*: filmen är godkänd och rösten får spelas in den 28/12 (i kön, `alla.py`). Omtagningar kräver ett nytt ja.
 
 **Saknade figurer:** ingen renderlogg finns. `qa-blixt.py` är körd utan fel, men den hittar inte en figur som saknas ett helt klipp.
 

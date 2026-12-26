@@ -8,14 +8,14 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 **Bestämt av Sanna:** stadsresor ska prövas i Kritans resa (*"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*), och Paris skulle få ett manus (*"Write Paris script"*). Inget mer.
 
-**Bara förslag från Claude, inte sett av Sanna:** hela manuset här och `rost-1.txt` … `rost-5.txt`, de fyra stoppen, fikapausens saker, tornet som ikon i introt, staden utan människor och bilar, och Köpenhamn och Tokyo (rad 15 och 16 under *Stadsresor* i [`format/kritans-resa-plan.md`](../../format/kritans-resa-plan.md)).
+**Manuset är godkänt av Sanna 2026-12-26 (*"ja"*). Skrivet av Claude, förslagen gäller tills hon säger annat (Köpenhamn och Tokyo är fortfarande bara förslag):** hela manuset här och `rost-1.txt` … `rost-5.txt`, de fyra stoppen, fikapausens saker, tornet som ikon i introt, staden utan människor och bilar, och Köpenhamn och Tokyo (rad 15 och 16 under *Stadsresor* i [`format/kritans-resa-plan.md`](../../format/kritans-resa-plan.md)).
 
 **Gjort i repot, inte committat av den här sessionen:** den här mappen, raden *98. Bussen till Paris* och bussraden i `harriets-favoriter.md`, avsnittet *Stadsresor* i planen och Paris-raden i `format/kritans-resa.md`. Inget är byggt, ritat eller inspelat, och rösten ligger inte i någon inspelningskö.
 
 **Nästa steg:** Sanna läser manuset. Efter ett ja följs listan under **Att göra** längst ner, i den ordningen: dockorna (duvan, katten), karusellen och tornet som bilder, stadens lager, fikapausens teckningar, ljud, röst. Köpenhamn och Tokyo skrivs inte förrän Paris har visat att formen håller.
 
 **Frågor till Sanna:**
-1. Är manuset godkänt, eller ska något ändras?
+1. ~~Är manuset godkänt?~~ Ja, 26/12.
 2. Får tornet vara ikon i introt, fast det är hemligt till stopp 4?
 3. Är en stad utan människor och bilar rätt?
 4. Går det bra att katten nämns fem gånger, en mer än receptets fyra?
@@ -25,7 +25,7 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ✍️ skrivet av Claude 2026-12-26, inte sett av Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-26 (*"ja"*). Förslagen i frågorna gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | inte påbörjat. Två dockor (duvan, katten), karusellen, tornet, stadens lager | se **Att göra** |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns (`tuggar`, `stracker`, `gungar`, `fnissar`) | |
 | 4 · Röst | inte inspelad. Fem tagningar, ca 1 340 tecken. **Fråga före krediter** | `rost-*.txt` |

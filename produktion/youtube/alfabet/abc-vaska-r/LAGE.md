@@ -6,7 +6,7 @@
 
 **I koden men inte i filmen:** *"Väskan är full."* kommer när locket är stängt (`f2`), och raketen är 23 % större i samlingen (`h1`). Båda är sedda i stillbild. De följer med när rösten läggs in, så ingen rendering behövs för deras skull.
 
-**Frågor till Sanna:** är `ABC-r4` godkänd, även den nya astronauthjälmen? Får rösten spelas in (61 repliker, 1 730 tecken)?
+**Sannas svar 26/12:** *"ja"*: filmen är godkänd och rösten får spelas in den 28/12 (i kön, `alla.py`). Omtagningar kräver ett nytt ja.
 
 **Renderas först när rösten finns** (eller om Sanna vill se ändringarna innan dess):
 

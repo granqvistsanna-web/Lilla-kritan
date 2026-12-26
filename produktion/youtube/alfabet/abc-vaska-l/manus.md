@@ -122,7 +122,7 @@ Sex hela tagningar med Malin (Eleven v4, som i [`../packa-b/inspelning.md`](../p
 | 6 · Utflykten och hej då | 48 till 62 | 15 | 392 |
 | **Summa** | | **62** | **1 769** |
 
-**Inspelningen väntar på Sannas ja till tecknen.**
+**Inspelningen är godkänd av Sanna 26/12 (*"ja"*), en gång, i kön till 28/12.**
 
 ## Ändrat i scenen (26/12, förhandsvisningen `ABC-l4`)
 
