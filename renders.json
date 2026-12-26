@@ -1,5 +1,5 @@
 {
- "at": 1798243489,
+ "at": 1798243494,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-pl/boken",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798243132
+   "koad": 1798243132,
+   "start": 1798243494
   },
   {
    "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
