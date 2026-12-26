@@ -1,5 +1,5 @@
 {
- "at": 1798243494,
+ "at": 1798243496,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/080-pl/boken",
@@ -8,14 +8,6 @@
    "start": 1798241982,
    "slut": 1798242483,
    "kod": 0
-  },
-  {
-   "text": "produktion/da2/god-natt-dinon",
-   "vad": "kort bit",
-   "koad": 1798242248,
-   "start": 1798242399,
-   "slut": 1798242430,
-   "kod": 1
   },
   {
    "text": "okänt jobb",
@@ -117,7 +109,9 @@
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798242925,
-   "start": 1798243015
+   "start": 1798243015,
+   "slut": 1798243495,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
