@@ -1,5 +1,5 @@
 {
- "at": 1798274159,
+ "at": 1798274168,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/render-bok.mjs --de",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
-   "koad": 1798273819
+   "koad": 1798273819,
+   "start": 1798274167
   },
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/scener/boken",
