@@ -24876,5 +24876,13 @@
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/en/01-dropp-dropp-staende-en.mp4",
   "status": "granska",
   "name": "Short 078-1 stående: Drip, drop, drip! ☔ (engelska)"
+ },
+ "dinoland-intro-j2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-j2-1226-0754.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-26 07:54 (Samma dalbild som version 2. Ett ljus från höger: varmt sken i himlen, kantljus och långa mjuka skuggor på dinorna, dammen speglar strand och himmel, dis på de bortre kullarna, djupare grönt närmast. Titel, tider och jingel orörda.)",
+  "file": "produktion/da2/intro/dinoland-intro-j2.mp4",
+  "status": "granska",
+  "name": "Dinolands intro J2: ljus och kontrast (försiktig)"
  }
 }
