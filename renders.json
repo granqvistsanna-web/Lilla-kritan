@@ -1,5 +1,5 @@
 {
- "at": 1798297582,
+ "at": 1798297583,
  "jobb": [
   {
    "text": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh",
@@ -129,7 +129,8 @@
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798297581
+   "koad": 1798297581,
+   "start": 1798297581
   }
  ]
 }
