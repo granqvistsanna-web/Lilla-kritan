@@ -1,5 +1,5 @@
 {
- "at": 1798243588,
+ "at": 1798243590,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,6 +126,12 @@
    "start": 1798243575,
    "slut": 1798243588,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
+   "vad": "render",
+   "koad": 1798243588,
+   "start": 1798243588
   }
  ]
 }
