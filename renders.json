@@ -1,5 +1,5 @@
 {
- "at": 1798243537,
+ "at": 1798243539,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798242287,
    "start": 1798242439,
    "slut": 1798242623,
-   "kod": 0
-  },
-  {
-   "text": "lager.mjs",
-   "vad": "render",
-   "koad": 1798242301,
-   "start": 1798242483,
-   "slut": 1798242519,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798243132,
-   "start": 1798243494
+   "start": 1798243494,
+   "slut": 1798243538,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/rorelsekoll.mjs",
