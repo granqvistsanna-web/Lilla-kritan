@@ -24726,5 +24726,13 @@
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/pl/01-skalen-ar-tom-staende-pl.mp4",
   "status": "pagar",
   "name": "Short 077-1 stående: Ojej! Miseczka jest pusta 🥛 (polska)"
+ },
+ "JP-short-077-2-en": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-en-1226-0646.mp4",
+  "duration": 39.8,
+  "rendered": "2026-12-26 06:47 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/02-kon-vill-ata-forst-staende-en.mp4",
+  "status": "granska",
+  "name": "Short 077-2 stående: The cow wants to eat first! 🐄 (engelska)"
  }
 }
