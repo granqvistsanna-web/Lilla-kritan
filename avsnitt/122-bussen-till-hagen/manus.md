@@ -234,3 +234,14 @@ Efter Sannas genomgång (*"review design and animation of animals"*, *"draw not 
 - **De gröna tonerna är åtskilda.** Buske, gräs, tuvor och klöver hade samma gröna (kulör 82–84°, 30 % mättnad). `TON` i `klipp-hagen.py`: trädkronan djupt varmgrön, buskarna svalare och mörkare, gräset friskt gulgrönt, vassen lite mättad. Ängen bakom är orörd, ljus och blek.
 - **Kritan ritar äppelträdet, inte ett äpple** (trädet godkänt av Sanna 2026-12-26: *"Behåll trädet"*). Trädet är samma bild som vid getens stopp (ingen ny bild). Detaljstrecken är två grenar och fyra äpplen, osymmetriskt: två ringar och ett streck under kronan såg ut som ett ledset ansikte.
 - **Getens stopp:** gärdsgården bakom buskarna är sänkt, stolparna stack upp som två pelare.
+
+## Bildputs 2, 2026-12-26
+
+Efter Sannas genomgång (*"some assets look a bit too intricate … mostly flower assets, could be a bit more clean and simple"*, *"dog needs 2 eyes"*, *"polish eye placement of animals overall"*, *"staket place x2 or 3 assets"*):
+
+- **Växterna, dammen och staketet är nya**, målade i kod med kritkant och kritkorn: `lager/rita.py`. Flow var slut för dagen. Få stora former, inga konturer, en enda sorts blomma (fem runda blad, gul mitt) och runda rosa klöverbollar. Blåklockorna, bladnerverna, vedstrecken och de små grästofsarna är borta. Äppelträdet är orört.
+- **Blommor aldrig på blommor:** bakom det blommande gräset står busken utan blommor (`buske-ren`).
+- **Ögonen:** större och närmare nosen på alla fyra, hästens fria från luggen. **Hunden har två ögon**, det bortre lite mindre. Måtten ligger i `dockor/djur.json`.
+- **Staketet** ställs två eller tre bitar i rad med gemensamma stolpar.
+- **Återblicken och hejdå-bilden:** friskare grönt i förgrunden, mjuka ljusa fläckar och blommor närmast oss, så att den nedre tredjedelen inte är tom.
+- **Näckrosen** ligger i öppet vatten till vänster, inte bakom grästuvan.

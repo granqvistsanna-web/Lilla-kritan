@@ -1,5 +1,7 @@
 # Prov: leopardens nya rigg i boken (090), 2026-12-26
 
+**Beslut (Sanna 2026-12-26): 090 behåller den gamla riggen.** Inget byte och ingen ny uppladdning.
+
 Bara ett prov. `scener/boken/` och filmen är orörda. Klippet är `nyrigg-prov.mp4` (gammal till vänster, ny till höger): hon kliver av traktorn och går (39,3–44,3 s), och skopar med grepen (65,5–70,1 s).
 
 ## Så är provet byggt

@@ -172,8 +172,9 @@ impl Video for SlutHagen {
         let rad = |z: f32, steg: f64, h0: f64, bilder: [Bild; 3], fro: f64| -> Vec<Svgr<'a>> { let halv = 1200. * (k.z - z) as f64 / self.ute.f as f64;
             (((k.x as f64 - halv) / steg).floor() as i64..=((k.x as f64 + halv) / steg).ceil() as i64).map(|j| { let j = j as f64; let x = (j + 0.5 * sl(j * 3. + fro)) * steg;
                 self.sak(t, k, bilder[j.rem_euclid(3.) as usize], x, z, h0 * (1. + 0.3 * sl(j * 5. + fro + 1.)), false, ctx) }).collect() };
-        let nara = rad(0.2, 0.62, 0.036, [TUVA_LAG, KLOVER, TUVA_BLOM], 1.);
+        let nara = rad(0.2, 0.62, 0.036, [TUVA_LAG, KLOVER, TUVA_LAG], 1.);
         let fram = if t < K_NARA || (K_HEL..K_NALLE).contains(&t) { rad(0.42, 0.55, 0.05, [TUVA_BLOM, TUVA_LAG, KLOVER], 4.) } else { vec![] };
+        let nast = if (K_HEL..K_NALLE).contains(&t) { rad(1.12, 0.3, 0.055, [TUVA_BLOM, KLOVER, GRAS_BLOM], 2.) } else { vec![] };   // hejdå-bilden: blommor längst fram
         let c = self.ute.nalle_px(k, xb as f32);
         let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);
         let fro = (t * 6.).floor() as i64 % 97 + 1;
@@ -189,7 +190,7 @@ impl Video for SlutHagen {
             {self.bakgrund(t, k, ctx)}
             <g filter="url(#boil-slut)">{langt}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.tradet(t, k, ctx)}</g>
             {buss}
-            <g filter="url(#boil-slut)">{nara}{fram}</g>
+            <g filter="url(#boil-slut)">{nara}{fram}{nast}</g>
             {iris}
         </svg>)
     }

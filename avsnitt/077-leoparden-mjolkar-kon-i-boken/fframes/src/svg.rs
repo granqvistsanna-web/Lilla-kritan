@@ -8,7 +8,7 @@ pub struct Bild { pub data: ImageData<'static>, pub matt: [f64; 2] }
 pub fn tolka<'a>(text: &str, bild: &dyn Fn(&str) -> Option<&'a Bild>) -> Svgr<'static> {
     let hel = format!("<g xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">{text}</g>");
     let doc = match roxmltree::Document::parse(&hel) { Ok(d) => d, Err(e) => { eprintln!("svg: {e}: {}", text.chars().take(200).collect::<String>()); return Svgr::empty(); } };
-    Svgr { svg_tree: NestedSvgDocument::from_nodes(vec![nod(doc.root_element(), bild)]) }
+    Svgr { svg_tree: NestedSvgDocument::from_nodes(doc.root_element().children().map(|c| nod(c, bild)).filter(Option::is_some).collect()) }
 }
 
 fn nod<'a>(n: roxmltree::Node, bild: &dyn Fn(&str) -> Option<&'a Bild>) -> Option<NestedNodeData<'static>> {

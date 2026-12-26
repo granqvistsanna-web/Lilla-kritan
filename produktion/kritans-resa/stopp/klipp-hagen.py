@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/122-bussen-till-hagen'; L = A / 'lager'; M = Path(__file__).parent / 'media'; S = Path(__file__).parent / 'src'
 # konstant: (fil, höjd i media, dis mot himlens ton)
-LAGER = {'TRAD': ('trad', 900, 0), 'TRAD_LITEN': ('trad', 330, .3), 'BUSKE': ('buske', 880, 0), 'BUSKE_LITEN': ('buske', 110, .3),
+LAGER = {'TRAD': ('trad', 900, 0), 'TRAD_LITEN': ('trad', 330, .3), 'BUSKE': ('buske', 880, 0), 'BUSKE_REN': ('buske-ren', 700, 0), 'BUSKE_LITEN': ('buske', 110, .3),
          'STANGSEL': ('stangsel', 360, 0), 'STANGSEL_KORT': ('stangsel-kort', 320, 0), 'STANGSEL_LITEN': ('stangsel', 105, .3),
          'DAMM': ('damm', 520, 0), 'VASS': ('vass', 640, 0), 'NACKROS': ('nackros', 150, 0), 'GRAS': ('gras', 540, 0), 'GRAS_BLOM': ('gras-blom', 600, 0),
          'KLOVER': ('klover', 110, 0), 'KLOVER_LITEN': ('klover', 48, 0), 'TUVA_BLOM': ('tuva-blom', 260, 0), 'TUVA_LAG': ('tuva-lag', 90, 0), 'PINNE': ('pinne', 200, 0),

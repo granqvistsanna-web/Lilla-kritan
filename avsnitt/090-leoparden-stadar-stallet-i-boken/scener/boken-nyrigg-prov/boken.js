@@ -44,7 +44,7 @@ for (const k of [ST.HAST, ST.ASNA, ST.HASTD, ST.ASNAD, ...ST.LUCKOR]) k.upp = U.
 
 // ---- leoparden: v2-riggen i bondgårdskläderna (080), högaffeln i riggen mellan kroppen och framarmarna (gaffelprovet) ----
 // PROV: ?gammal = riggen som i filmen, annars nya stilen. Allt nytt ligger bakom NYR, så att gammal och ny är samma scen
-const NYR = !new URLSearchParams(location.search).has('gammal'), L = NYR ? await v2riggNy('leoparden-lova') : await v2rigg('leoparden-lova'), FOT = L.FOTTER || 922, G = L.figur(512, FOT, 1, $('figurer'));
+const NYR = !new URLSearchParams(location.search).has('gammal'), L = NYR ? await v2riggNy('leoparden-lova', { bok: true }) : await v2rigg('leoparden-lova'), FOT = L.FOTTER || 922, G = L.figur(512, FOT, 1, $('figurer'));
 { const KL = '/assets/karaktarer/leoparden-lova/klader/lova-klader-lager.png', RO = { l: [380, 486], r: [555, 656] }, BX = 834;
   const hal = NYR ? 'M372 799 L380 809 L390 813 L400 816 L420 822 L440 826 L460 829 L478 831 L490 837 V1024 H372 Z M668 789 L660 795 L650 800 L640 805 L630 809 L620 814 L600 820 L580 825 L560 829 L548 837 V1024 H668 Z'   // nya riggen: byxorna på magen slutar vid kroppens underkant, och hela byxbenet hör till benet
     : ['l', 'r'].map(n => `M${RO[n][0]} ${BX} H${RO[n][1]} V1024 H${RO[n][0]} Z`).join(' ');

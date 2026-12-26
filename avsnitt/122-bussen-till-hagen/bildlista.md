@@ -7,9 +7,9 @@ Bilderna görs i Google Flow (Nano Banana 2.1, 0 krediter, två varianter av var
 | 1 | Bakgrund | hagen: klar himmel, låga ljusa kullar, slät äng. Speglas skarvfritt | **ny**, `lager/hagen.jpg` (variant 1) | ☑ inte sedd av Sanna |
 | 2 | Kod | molnen driver, svag vind i gräs och krona, mjuka skuggor, ringar i dammen | `stopp/src/hagen.rs` | ☑ inte sedd av Sanna |
 | 3 | Lager | äppelträdet med röda äpplen | **ny**, `lager/trad.png` (variant 1) | ☑ inte sedd av Sanna |
-| 4 | Lager | gärdsgården, en lång och en kort bit | **ny**, `lager/stangsel.png`, `stangsel-kort.png` | ☑ inte sedd av Sanna |
-| 5 | Lager | högt gräs med och utan blommor, klöver, låga tuvor, buske | **ny**, `lager/gras*.png` med flera | ☑ inte sedd av Sanna |
-| 6 | Lager | dammen, vassen och näckrosen | **ny**, `lager/damm.png`, `vass.png`, `nackros.png` (variant 2) | ☑ inte sedd av Sanna |
+| 4 | Lager | gärdsgården, en lång och en kort bit | målad i kod 26/12, `lager/rita.py` → `stangsel.png`, `stangsel-kort.png` | ☑ inte sedd av Sanna |
+| 5 | Lager | högt gräs med och utan blommor, klöver, låga tuvor, buske | målade i kod 26/12, `lager/rita.py` | ☑ inte sedd av Sanna |
+| 6 | Lager | dammen, vassen och näckrosen | målade i kod 26/12, `lager/rita.py` | ☑ inte sedd av Sanna |
 | 7 | Lager | tre moln, hundens pinne | **ny**, `lager/moln-1.png` … `moln-3.png`, `pinne.png` (variant 2) | ☑ inte sedd av Sanna |
 | 8 | Djur | **hästen** i profil | **ny**, `dockor/hast/` (förlaga 2) | ☑ inte sedd av Sanna |
 | 9 | Djur | **ankan** i profil | **ny**, `dockor/anka/` (förlaga 1) | ☑ inte sedd av Sanna |

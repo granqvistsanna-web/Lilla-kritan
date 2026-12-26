@@ -179,8 +179,9 @@ fn duken<'a>(ctx: &FFramesContext<'a, '_>, [x, y]: [f64; 2], k: f64, th: f64, va
 fn anden<'a>(ctx: &FFramesContext<'a, '_>, th: f64, vag: f64, t: f64) -> Svgr<'a> {
     const X: f64 = 695.75; const Y: f64 = 505.; const STEG: f64 = 17.; const B: f64 = 595.5;
     let (mut px, mut py) = (0., 0.);
-    let mut v: Vec<Svgr<'a>> = (1..25).filter_map(|i| { let q = i as f64; let g = th * e(q, 0., 5.) + vag * e(q, 0., 6.) * sv(t - 0.018 * q, 2.4);
-        let b = ctx.get_image(&format!("ande-{i:02}.png")).map(|im| svgr!(<g transform={format!("translate({:.2} {:.2}) rotate({:.2})", X + px, Y + py, -g)}><image href={im.href()} x={B - X} y="-6" width="188" height={if i == 24 { 17. } else { 29. }} /></g>));
+    let mut v: Vec<Svgr<'a>> = (1..25).filter_map(|i| { let q = i as f64; let vinkel = |q: f64| th * kl(0., 1., q / 8.) + vag * e(q, 0., 8.) * sv(t - 0.018 * q, 2.4); let g = vinkel(q);
+        let en = |g: f64| ctx.get_image(&format!("ande-{i:02}.png")).map(|im| svgr!(<g transform={format!("translate({:.2} {:.2}) rotate({:.2})", X + px, Y + py, -g)}><image href={im.href()} x={B - X} y="-6" width="188" height={if i == 24 { 17. } else { 29. }} /></g>)).unwrap_or_else(Svgr::empty);
+        let b = Some(svgr!(<g>{en((g + vinkel(q + 1.)) / 2.)}{en(g)}</g>));      // remsan en gång till halvvägs mot nästa: ingen kil i böjen
         px += STEG * g.to_radians().sin(); py += STEG * g.to_radians().cos(); b }).collect();
     v.reverse(); let veck = ctx.get_image("ande-00.png").map(|im| svgr!(<image href={im.href()} x={B} y="433.5" width="188" height="77.5" />));
     svgr!(<g>{v}{veck}</g>)
@@ -206,8 +207,8 @@ fn kullen<'a>(ctx: &FFramesContext<'a, '_>, t: f64, x0: f64) -> Svgr<'a> {
         <rect x="-900" y="-1000" width="4200" height="760" fill="#A9DAF2" /><rect x="-900" y="-241" width="4200" height={GOLVKANT + 241.} fill="url(#dag)" />
         {glider(70., 700., -90., 330., 2)}{glider(70., 2500., 250., 380., 1)}{glider(110., 1500., 60., 520., 0)}{glider(110., 3400., -190., 420., 1)}
         <path d="M-900 800 C-500 640 100 610 700 690 C1200 750 1700 640 2300 660 C2800 670 3100 740 3300 800 V900 H-900Z" fill="#C2E3BC" />
-        {vajar(star_bild(ctx, "ek.png", [731., 795.], 2010., GOLVKANT + 34., 470.), 0., 2010., GOLVKANT + 34., 0., 0., 0.)}
-        <path d={format!("M-900 1700 V840 C-200 {y} 600 {y} 1200 {y} C1900 {y} 2700 {y} 3300 850 V1700Z", y = GOLVKANT)} fill="#AAD88F" /><path d={format!("M-900 840 C-200 {y} 600 {y} 1200 {y} C1900 {y} 2700 {y} 3300 850", y = GOLVKANT)} fill="none" stroke="#8FC274" stroke-width="7" />
+        <g transform={format!("rotate({:.2} 2010 850)", 5. + 1.2 * sv(t, 0.45))}>{star_bild(ctx, "ek.png", [731., 795.], 2010., GOLVKANT + 56., 470.)}</g>
+        <path d={"M-900 1700 V1040 C-100 800 500 770 1000 770 C1500 770 2200 800 3300 1060 V1700Z"} fill="#AAD88F" /><path d={"M-900 1040 C-100 800 500 770 1000 770 C1500 770 2200 800 3300 1060"} fill="none" stroke="#8FC274" stroke-width="7" />
     </g>)
 }
 fn tuvor<'a>(ctx: &FFramesContext<'a, '_>, t: f64, x0: f64) -> Vec<Svgr<'a>> {
@@ -241,7 +242,7 @@ fn raden(s: f64) -> [f64; N] {
     } v
 }
 const DX: f64 = 96.;
-fn brickans_plats(i: usize) -> [f64; 2] { let u = (N - 1 - i) as f64; [905. + DX * u, 922. + 5.4 * u] }
+fn brickans_plats(i: usize) -> [f64; 2] { let u = (N - 1 - i) as f64; [905. + DX * u, 902. - 4.5 * u] }
 
 pub struct D;
 impl D {
@@ -254,6 +255,7 @@ impl D {
             "a1" => { let k = 1. - e(s, 3.15, 3.5); (88. * k + 13. * guppar(s - 3.4, 0.), 9. * k) }
             "3x" => { let k = stund(s, 3.7, 6.5, 0.25); (88. * k + 13. * guppar(s - 6.4, 0.), 10. * k) }
             "g1" | "g2" | "g3" | "g4" | "g5" | "g6" | "g7" | "h2" => (72. + 9. * sv(t, 0.31), 11.),
+            "5x" => (34. + 34. * stund(s, 0.2, 3.9, 0.4), 4.),      // änden hänger åt sidan, så att ratten syns
             "1i" | "2i" | "4i" | "5i" => (13. * sv(s - 0.4, 0.77) * stund(s, 0.2, 2.2, 0.3), 2.),
             _ => (0., 0.),
         };
@@ -268,10 +270,10 @@ impl D {
     /// diademets hjärtan guppar: ett tag för varje steg och för varje nick
     fn hjartan(&self, s: f64) -> [f64; 2] {
         let steg = (0..6).map(|i| 0.3 + 0.5 * i as f64).filter(|&a| a < IN_4X); let nick = [NICK + 0.2, NICK + 0.75, TAR_AV[0]].into_iter();
-        let (mut a, mut b) = (0., 0.); for c in steg.chain(nick) { a += 15. * guppar(s - c, 0.); b += 15. * guppar(s - c, 0.9); } [kl(-17., 13., a), kl(-13., 17., b)]
+        let (mut a, mut b) = (0., 0.); for c in steg.chain(nick) { let k = if c > NICK { 30. } else { 22. }; a += k * guppar(s - c, 0.); b += k * guppar(s - c, 0.9); } [kl(-30., 14., a), kl(-14., 30., b)]
     }
     /// dukens hörn: hur mycket som syns av de tre, 0–1
-    fn hornen(&self, m: &M, t: f64) -> [f64; 3] { let s = t - m.t0("f2"); std::array::from_fn(|i| if s < 0. || t >= m.t0("g5") { 0. } else { let u = s - HORN_UT[i]; e(u, 0., 0.16) * (1. + 0.25 * puls(u, 0.08, 0.4)) * HORN_IN.get(i).map_or(1., |&a| 1. - e(s, a, a + 0.12)) }) }
+    fn hornen(&self, m: &M, t: f64) -> [f64; 3] { let s = t - m.t0("f2"); std::array::from_fn(|i| if s < 0. || t >= m.t0("g5") + 0.3 { 0. } else { let u = s - HORN_UT[i]; e(u, 0., 0.16) * (1. + 0.25 * puls(u, 0.08, 0.4)) * HORN_IN.get(i).map_or(1., |&a| 1. - e(s, a, a + 0.12)) }) }
 
     fn skamt(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {
         let v = slinga(id).map_or(0., |(i, _)| m.f.ting[i - 1].v);
@@ -290,7 +292,7 @@ impl D {
             "2x" => { let u = s - 3.1; if u < 0. { return Some(None); } let fp = min(star_fp(-0.3 * (1. - e(u, 2.0, 2.3)), [0., 0.], t), "mallig", 1.); let (x, fp) = tassar(u, UTE_H, HEMMA, 2.3, 88., fp); let (f, mut p) = haller(ser(fp, [-7., 6.], stund(u, 0.4, 2.2, 0.2)), 50. + 2. * sv(s, 0.8), 1., v); p.bas.strack += 0.035; (x, nickar((f, p), u - 2.6, 1.0, 2.), Some(&DOMINO)) }
             // blåser lite, blåser mycket, och så blåser den tillbaka
             "3x" => { let sats = stund(s, 0.3, 1.0, 0.2) + stund(s, 2.2, 3.35, 0.4); let ut = stund(s, 0.9, 1.4, 0.08) + stund(s, 3.25, 4.0, 0.1); let mot = stund(s, 0.2, 1.5, 0.2) + stund(s, 2.1, 4.2, 0.2); let k = stund(s, 3.8, 6.4, 0.2); let slut = e(s, 6.5, 6.65);
-                let fp = min(min(star_fp(-0.55 * mot.min(1.), [0., 0.], t), "overraskad", stund(s, 4.05, 6.5, 0.12)), "jatteglad", slut); let (f, mut p) = haller(blaser(ser(fp, [-13., -5.], (1. - slut) * e(s, 0., 0.2)), sats.min(1.) * (1. - ut), ut), 50. + 1.6 * sv(s, 9.) * k, 1., v + 1.5 * sv(s, 8.) * k);
+                let fp = min(min(star_fp(-0.55 * mot.min(1.), [0., 0.], t), "overraskad", stund(s, 3.7, 6.5, 0.12)), "jatteglad", slut); let (f, mut p) = haller(blaser(ser(fp, [-13., -5.], (1. - slut) * e(s, 0., 0.2)), sats.min(1.) * (1. - ut), ut), 50. + 1.6 * sv(s, 9.) * k, 1., v + 1.5 * sv(s, 8.) * k);
                 let mut f = f; f.lock = mix2(f.lock, [0.62; 2], k); p.bas.oron = [p.bas.oron[0] + 24. * k + 3. * sv(s, 5.) * k, p.bas.oron[1] + 24. * k + 3. * sv(s + 0.1, 5.) * k]; p.bas.luta += 4. * sats.min(1.) - 6. * ut + 9. * k; fniss(&mut p, s, stund(s, 6.9, 8.1, 0.2)); (HEMMA, (f, p), Some(self.snurran(s))) }
             // ser på den, bär ut den, kommer tillbaka
             "3g" => { let led = 1. - e(s, 3.9, 4.05); if s < 0.8 { (HEMMA, haller(ser(min(star_fp(-0.2, [0., 0.], t), "ledsen", 1.), [-11., -4.], 1.), 50., 1., v), Some(&VIND[0])) }
@@ -301,10 +303,10 @@ impl D {
                 let fp = nickar(ser(min(min(fp, "overraskad", oj), "jatteglad", glad), [6. * sv(s, 0.35), -13.], vantar.max(oj)), s - NICK, 1.1, 2.); let upp = stund(s, 7.75, TAR_AV[1] + 0.02, 0.4); let k = e(s, 7.75, 8.15); let har = s >= TAR_AV[1];
                 if k > 0. { let (f, mut p) = haller(fp, 50. + 34. * upp, k, v); if !har { p.bas.hall[0] = 0.; } (x, (f, p), har.then_some(&DIADEM)) } else { (x, fp, None) } }
             // kör in med dynan som ratt: svänger, tutar mot magen, nickar. Och var är resten av bilen?
-            "5x" => { let g = 24. * (stund(s, 0.4, 1.7, 0.4) - stund(s, 2.7, 3.7, 0.35)) + 3. * sv(s, 7.) * stund(s, 0., 3.9, 0.3); let tryck = stund(s, PIP_5X - 0.12, PIP_5X + 0.4, 0.12); let letar = stund(s, 7.0, 8.7, 0.15); let glad = e(s, 8.7, 8.85);
+            "5x" => { let g = 32. * (stund(s, 0.4, 1.7, 0.4) - stund(s, 2.7, 3.7, 0.35)) + 3. * sv(s, 7.) * stund(s, 0., 3.9, 0.3); let tryck = stund(s, PIP_5X - 0.12, PIP_5X + 0.4, 0.12); let letar = stund(s, 7.0, 8.7, 0.15); let glad = e(s, 8.7, 8.85);
                 let (x, fp) = tassar(s, UTE_V, HEMMA, 2.6, 84., star_fp(0.3 * (1. - e(s, 2.3, 2.6)), [0., 0.], t)); let fp = min(min(min(fp, "jatteglad", 1. - e(s, 5.5, 5.6)), "mallig", stund(s, 5.6, 7.0, 0.1)), "overraskad", letar); let fp = min(fp, "jatteglad", glad); let blick = lin(s, &[(7.0, 0.), (7.2, -1.), (7.7, -1.), (7.9, 1.), (8.4, 1.), (8.7, 0.)]);
-                let fp = nickar(ser(ser(fp, [13. * blick, 13.], letar), [0.55 * g.clamp(-14., 14.), 0.], stund(s, 0.4, 3.8, 0.2)), s - 5.8, 1.0, 2.); let vand = 180. * 0.; let sn = g.to_radians().sin(); let (f, mut p) = fram_haller(fp, [PA_MAGEN - RATT_R * sn, 0.], 0., true); p.hand2 = [-2. * RATT_R * (1. - g.to_radians().cos()), 2. * RATT_R * sn]; p.sak_v = g + vand;
-                p.bas.luta += 0.16 * g; p.bas.rikt += 0.25 * blick * letar; p.bas.arm_y += 14. * tryck; p.bas.strack -= 0.035 * tryck; p.bas.bred += 0.03 * tryck; fniss(&mut p, s, stund(s, 8.8, 9.6, 0.15)); (x, (f, p), Some(&DYNA)) }
+                let fp = nickar(ser(ser(fp, [13. * blick, 13.], letar), [0.4 * g.clamp(-32., 32.), 0.], stund(s, 0.4, 3.8, 0.2)), s - 5.8, 1.0, 2.); let sn = g.to_radians().sin(); let (f, mut p) = fram_haller(fp, [PA_MAGEN - RATT_R * sn, 0.], 0., true); p.hand2 = [-2. * RATT_R * (1. - g.to_radians().cos()), 2. * RATT_R * sn]; p.sak_v = g;
+                p.bas.luta += 0.3 * g + 6. * blick * letar; p.bas.rikt += 0.5 * blick * letar; p.bas.arm_y += 14. * tryck; p.bas.strack -= 0.035 * tryck; p.bas.bred += 0.03 * tryck; fniss(&mut p, s, stund(s, 8.8, 9.6, 0.15)); (x, (f, p), Some(&DYNA)) }
             // hörnen: petar in det första, petar in det andra, och låter det tredje vara
             "f2" => { let x = lin(s, &[(0., HEMMA), (2.55, HEMMA), (2.95, 1130.), (3.85, 1130.), (4.3, 950.), (7.3, 950.)]); let oj = stund(s, 2.45, 2.95, 0.1) + stund(s, 3.75, 4.3, 0.1) + stund(s, 5.2, 6.0, 0.1); let slut = e(s, 6.0, 6.15); let petar = stund(s, 2.95, 3.6, 0.22) + stund(s, 4.35, 5.0, 0.22);
                 let fp = min(min(min(m.pa_vaskan(1., t), "jatteglad", stund(s, 1.7, 2.45, 0.12)), "overraskad", oj), "jatteglad", slut); let (f, mut p) = ser(fp, [-13., mix(13., 10., e(s, 5.1, 5.3))], e(s, 2.4, 2.5) * (1. - stund(s, 6.5, 7.3, 0.15)));
@@ -322,8 +324,8 @@ impl D {
                 match id { "g6" => { let stel = stund(s, SITTER, 1.75, 0.08); let ser_ = e(s, STIGER[0] + 0.2, STIGER[0] + 0.5); fp = min(min(fp, "overraskad", stel), "jatteglad", e(s, 1.75, 1.9)); fp = ser(fp, [13., mix(4., -14., e(s, STIGER[0] + 0.2, STIGER[1]))], ser_); fp.1.bas.rikt += 0.2 * ser_; }
                     "g7" => { let oj = stund(s, 0.55, 3.3, 0.1); let titt = stund(s, 3.7, 7.1, 0.12); fp = min(min(fp, "jatteglad", 1. - oj), "overraskad", oj); if titt > 0. { fp = min(fp, "klurig", stund(s, 3.7, EN_TILL[0] + 0.1, 0.12)); } fp = ser(ser(fp, [12., -13.], stund(s, 0., 2.0, 0.1)), [0., 0.], titt); fniss(&mut fp.1, s, stund(s, 5.5, 6.9, 0.2)); }
                     _ => { fp = min(fp, "jatteglad", 1.); fp = bas(fp, |f, p| R.vinka(f, p, s - 0.5, stund(s, 0.5, 5.9, 0.4), 0)); } }
-                let haller_ = if id == "g6" { e(s, 1.6, 2.0) } else { 1. }; let (f, mut p) = arm(fp, 1, SNORE_H + 3. * sv(t, 0.6) + 14. * luft.min(1.), haller_); p.golv = vec![(SITT * u + 230. * 4. * u * (1. - u) * if id == "g6" { 1. } else { 0. } + 62. * luft) / ES, (SITT * u) / ES, 0.35];
-                for i in 0..2 { p.bas.ben[i] += [1., -1.][i] * 15. * sv(s, 3.2) * luft.min(1.) * if id == "g7" && s < 4. { 1. } else { 0. }; } p.bas.strack -= 0.07 * duns - 0.02 * luft; p.bas.bred += 0.05 * duns; (B0 + mix(AX + 40., DUKX, if id == "g6" { u } else { 1. }), (f, p), None) }
+                let haller_ = if id == "g6" { e(s, 1.6, 2.0) } else { 1. }; let (f, mut p) = arm(fp, 1, SNORE_H + 3. * sv(t, 0.6) + 14. * luft.min(1.), haller_); p.golv = vec![(SITT * u + 230. * 4. * u * (1. - u) * if id == "g6" { 1. } else { 0. } + 150. * luft) / ES, (SITT * u) / ES, 0.35];
+                for i in 0..2 { p.bas.ben[i] += [1., -1.][i] * 24. * sv(s, 2.8) * luft.min(1.) * if id == "g7" && s < 4. { 1. } else { 0. }; } p.bas.strack -= 0.07 * duns - 0.02 * luft; p.bas.bred += 0.05 * duns; (B0 + mix(AX + 40., DUKX, if id == "g6" { u } else { 1. }), (f, p), None) }
             _ => return None,
         };
         Some(Some((x, fp, sak)))
@@ -332,11 +334,11 @@ impl D {
     fn luften(&self, id: &str, s: f64) -> f64 { if id != "g7" { return 0.; } let u = kl(0., 1., (s - LYFT[0]) / (LYFT[1] - LYFT[0])); let hang = e(u, 0., 0.35) * (1. - kl(0., 1., (u - 0.72) / 0.28).powi(2)); hang * (1. + 0.12 * sv(s, 1.6)) + 0.5 * bage(s, EN_TILL[0], EN_TILL[1]) }
     /// var draken är (korset), från B0
     fn drakens_plats(&self, t: f64, id: &str, s: f64) -> ([f64; 2], f64) {
-        let uppe = [2020. + 26. * sv(t, 0.21), -40. + 20. * sv(t, 0.33)]; let nere = [KX + 130., 560.];
-        match id { "g5" => (nere, 0.), "g6" => { let u = e(s, STIGER[0], STIGER[1]); (kurva(nere, uppe, u, -40.), 0.1 + u) } "g7" => { let k = stund(s, 0.45, LYFT[1], 0.4); ([uppe[0] + 60. * k, uppe[1] - 60. * k], 1.) } _ => (uppe, 1.) }
+        let uppe = [2020. + 26. * sv(t, 0.21), -40. + 20. * sv(t, 0.33)]; let nere = [KX, MARK + 8. - 723. * 0.78];
+        match id { "g5" => (nere, 0.), "g6" => { let u = e(s, STIGER[0], STIGER[1]); (kurva(nere, uppe, u, -40.), 0.02 + u) } "g7" => { let k = stund(s, 0.45, LYFT[1], 0.4); ([uppe[0] + 60. * k, uppe[1] - 60. * k], 1.) } _ => (uppe, 1.) }
     }
 }
-const PA_MAGEN: f64 = 96.;                // rattens höjd framför magen
+const PA_MAGEN: f64 = 50.;                // rattens höjd framför magen
 const SNORE_H: f64 = 60.;                 // handen med snöret
 const SKARV_Y: f64 = V_MARK - (V_FOT - SKARV) * VS;
 
@@ -344,7 +346,7 @@ impl Bokstav for D {
     fn film(&self) -> Film { FILM }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
-        match id { "2b" => Some([760., 560., 1.3]), "f2" => Some([800., 590., 1.2]), "g5" => Some([B0 + 960., 545., 0.8]), "g6" | "g7" | "h2" => Some([B0 + 1440., 475., 0.74]), _ => None }
+        match id { "1f" => Some([1120., 500., 1.35]), "2b" => Some([760., 560., 1.3]), "3f" => Some([1150., 480., 1.5]), "4x" | "5x" => Some([1200., 560., 1.3]), "f2" => Some([800., 590., 1.2]), "g5" => Some([B0 + 960., 545., 0.8]), "g6" | "g7" | "h2" => Some([B0 + 1440., 475., 0.74]), _ => None }
     }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { if t >= m.t0("g5") - 1e-4 { B0 + 130. } else { m.vaskan_x(t) } }
     fn lock(&self, m: &M, t: f64) -> f64 { let g = t - m.t0("g5"); if g > -1e-4 { e(g, 0.1, 0.55) } else if m.ute(t) { 0. } else { m.lock(t) } }
@@ -358,7 +360,7 @@ impl Bokstav for D {
             "3b" => Min { blick: Some(-0.8), vick: 3. * sv(s, 1.2), ..Min::default() },
             "3x" => Min { kisar: 0.5 * stund(s, 4., 6.4, 0.2), ..Min::default() },
             "4b" => Min { blick: Some(1.0), hopp: 24. * e(s, 0.3, 0.8), ..Min::default() },
-            "4x" => { let [a, b] = self.hjartan(s); Min { hopp: 24. * (1. - e(s, 0.2, 0.6)) + 1.3 * (a + b).abs() * if s < TAR_AV[0] { 1. } else { 0. }, vick: 0.5 * a, ..Min::default() } }
+            "4x" => { let [a, b] = self.hjartan(s); Min { hopp: 24. * (1. - e(s, 0.2, 0.6)) + 0.8 * (a + b).abs() * if s < TAR_AV[0] { 1. } else { 0. }, vick: 0.5 * a, ..Min::default() } }
             "5b" => Min { blick: Some(-0.8), hopp: 26. * (puls(s, 1.5, 1.75) + puls(s, 1.95, 2.2)), ..Min::default() },
             "g6" | "g7" | "h2" => Min { blick: Some(0.8), ..Min::default() },
             _ => Min::default(),
@@ -405,11 +407,14 @@ impl Bokstav for D {
             "a1" => { for i in 0..5 { let a = 0.35 + 0.55 * i as f64; let u = (s - a) / 0.75; if (0. ..1.).contains(&u) { let x = m.algen(t).map_or(HEMMA, |q| q.0); l.fram.push(puffen([x - 95., 555.], [x - 330., 585.], u, 0.85)); } } }
             "1x" => { if let Some((x, _, _)) = m.algen(t) { if s < 1.4 { l.mellan.push(duken(ctx, [x + 30., 610.], 0.98, -82., 15., t)); } else if s < LOSS { l.mellan.push(duken(ctx, [x - 30., 610.], 0.98, 82., 15., t)); } }
                 if (LOSS..LOSS + 0.28).contains(&s) { let u = (s - LOSS) / (PA_D - LOSS); let k = mix(0.98, 0.5, u); let [x, y] = self.flyger(u); l.mellan.push(duken(ctx, [x - 237. * k, y - 40. * k], k, mix(82., 0., e(u, 0.2, 1.)), 16., t)); } }
-            "2x" => { let v = raden(s); for i in (0..N).rev() { let [x, y] = brickans_plats(i); let [b, h] = BRICKA; let sin = v[i].to_radians().sin(); l.fram.push(m.skugga(x + b / 2. - h * sin * 0.5, y - 1., b * 0.6 + h * sin * 0.5, 7., 0.13));
-                l.fram.push(ctx.get_image("bricka-sned.png").map(|im| svgr!(<image href={im.href()} x={x} y={y - h} width={b} height={h} transform={format!("rotate({:.2} {x:.2} {y:.2})", -v[i])} />)).unwrap_or_else(Svgr::empty)); } }
-            "3x" => { let mun = [HEMMA - 175., 560.]; for (a, b) in [(0.9, 0.7), (3.25, 1.0), (3.6, 1.0)] { let u = (s - a) / 0.75; if (0. ..1.).contains(&u) { l.fram.push(puffen(mun, [hand[0] + 60., hand[1] + 10.], u, b)); } }
+            "2x" => { let v = raden(s); for i in (0..N).rev() { let [x, y] = brickans_plats(i); let [b, h] = BRICKA; let sin = v[i].to_radians().sin(); l.mellan.push(m.skugga(x + b / 2. - h * sin * 0.5, y - 1., b * 0.6 + h * sin * 0.5, 7., 0.13));
+                l.mellan.push(ctx.get_image("bricka-sned.png").map(|im| svgr!(<image href={im.href()} x={x} y={y - h} width={b} height={h} transform={format!("rotate({:.2} {x:.2} {y:.2})", -v[i])} />)).unwrap_or_else(Svgr::empty)); } }
+            "3x" => { let mun = [HEMMA - 215., 545.]; for (a, b) in [(0.9, 0.7), (3.25, 1.0), (3.6, 1.0)] { let u = (s - a) / 0.75; if (0. ..1.).contains(&u) { l.mellan.push(puffen(mun, [hand[0] + 5., hand[1] - 100.], u, b)); } }
                 for i in 0..6 { let u = (s - 4.0 - 0.38 * i as f64) / 0.85; let y = [-150., 120., -60., 170., -110., 60.][i]; if (0. ..1.).contains(&u) { l.mellan.push(puffen([hand[0] + 60., hand[1] + 0.3 * y], [HEMMA + 420., 470. + y], u, 1.1)); } } }
-            "4x" if s >= TAR_AV[0] && s < TAR_AV[1] => { let u = e(s, TAR_AV[0], TAR_AV[1]); let tg = &m.f.ting[3]; let [x, y] = kurva([HEMMA - 2., MARK + (183. - ella::FOTTER) * ES], tg.hand, u, 60.); l.fram.push(sakbild(ctx, tg, x, y, mix(0.36, 0.42, u) * 660. * ES, tg.v * u, [1., mix(0.7, 1., e(u, 0., 0.4))])); }
+            // från hjässan till handen: riggens diadem tonas över i sakens bild på vägen, inget byte i ett klipp
+            "4x" if s >= TAR_AV[0] && s < TAR_AV[1] => { let u = e(s, TAR_AV[0], TAR_AV[1]); let tg = &m.f.ting[3]; let [x, y] = kurva([HEMMA - 2., MARK + (190. - ella::FOTTER) * ES], tg.hand, u, 60.); let o = e(u, 0.25, 0.6); let v = tg.v * u;
+                l.fram.push(svgr!(<g opacity={1. - e(u, 0.45, 0.7)} transform={format!("translate({x:.2} {y:.2}) rotate({v:.2}) scale({ES}) translate(-510 -190)")}>{diademet(ctx, self.hjartan(s), 0.)}</g>));
+                l.fram.push(svgr!(<g opacity={o}>{sakbild(ctx, tg, x, y, mix(0.37, 0.42, u) * 660. * ES, v, [1., mix(0.8, 1., u)])}</g>)); }
             "f2" | "f3" => l.mellan.push(self.hornen_ut(m, ctx, t)),
             _ => {}
         }
@@ -420,13 +425,14 @@ impl Bokstav for D {
     fn ute<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {
         let mut l = Lager::default(); let ny = t >= m.t0("g5") - 1e-4;
         if !ny { l.mellan.push(self.hornen_ut(m, ctx, t)); l.fram.extend(tuvor(ctx, t, 0.)); return l; }
+        if t < m.t0("g5") + 0.3 { l.mellan.push(self.hornen_ut(m, ctx, t)); }
         let g5 = t - m.t0("g5"); let (d, uppe) = self.drakens_plats(t, id, s); let i_luften = uppe > 0.;
         // draken: ståendes i gräset, och sedan i sitt snöre
         if !i_luften { let b = 489. * 0.78; l.bak.push(m.skugga(B0 + KX, MARK + 13., b * 0.46, 11., 0.12)); l.bak.push(star_bild(ctx, "drake.png", [489., 985.], B0 + KX, MARK + 8., b)); }
         else { let [dx, dy] = [B0 + d[0], d[1]]; let k = mix(0.78, 0.6, e(uppe, 0.1, 1.));
             if let Some((x, (_, p), _)) = m.algen(t) { let hand = [x + SNORET[0], MARK + SNORET[1] - p.golv.first().unwrap_or(&0.) * ES]; let k_ = e(uppe, 0.1, 0.3).max(if id == "g6" { 0. } else { 1. }); let sp = if id == "g7" { stund(s, 0.4, LYFT[1], 0.15) } else { 0. };
                 l.bak.push(svgr!(<path d={format!("M{:.1} {:.1} Q{:.1} {:.1} {dx:.1} {dy:.1}", hand[0], hand[1], (hand[0] + dx) / 2. + 20., (hand[1] + dy) / 2. + 90. * (1. - sp))} fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity={k_} />)); }
-            l.bak.push(draken(ctx, [dx, dy], k, 14. + 6. * sv(t, 0.4) + 3. * sv(t, 1.1))); }
+            l.bak.push(draken(ctx, [dx, dy], k, (14. + 6. * sv(t, 0.4) + 3. * sv(t, 1.1)) * e(uppe, 0.02, 0.4))); }
         // duken breder ut sig i luften och lägger sig på gräset
         let a = g5 - UPP[0]; const DB: f64 = 960.; const DY: f64 = 1026.; let dh = DB * 300. / 1240.;
         if a > 0. { let u = kl(0., 1., a / 1.3); let [x, y] = kurva([B0 + 130., MARK - 150.], [B0 + DUKX, DY], u, 520.);
@@ -473,7 +479,7 @@ impl D {
     }
     fn flyger(&self, u: f64) -> [f64; 2] { kurva([HEMMA + 170., 590.], [195., 180.], u, 250.) }
     /// dynan plattas till under älgen
-    fn platt(&self, id: &str, s: f64) -> f64 { match id { "g5" => 1., "g6" => mix(1., 0.62, e(s, SITTER - 0.05, SITTER + 0.08)) - 0.08 * puls(s, SITTER, SITTER + 0.4), "g7" => mix(0.62, 1., self.luften(id, s).min(0.4) / 0.4) - 0.1 * (puls(s, LYFT[1], LYFT[1] + 0.45) + puls(s, EN_TILL[1], EN_TILL[1] + 0.4)), _ => 0.62 } }
+    fn platt(&self, id: &str, s: f64) -> f64 { match id { "g5" => 1., "g6" => mix(1., 0.62, e(s, SITTER - 0.05, SITTER + 0.08)) - 0.08 * puls(s, SITTER, SITTER + 0.4), "g7" => mix(0.62, 0.8, self.luften(id, s).min(0.4) / 0.4) - 0.1 * (puls(s, LYFT[1], LYFT[1] + 0.45) + puls(s, EN_TILL[1], EN_TILL[1] + 0.4)), _ => 0.62 } }
     /// hörnen av duken i väskans skarv: de glider ut under locket och fladdrar lite
     fn hornen_ut<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
         let k = self.hornen(m, t); let x0 = self.vaskan_x(m, t); let ute = m.ute(t) || t > m.t0("f3");

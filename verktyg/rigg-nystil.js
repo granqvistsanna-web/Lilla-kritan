@@ -5,8 +5,10 @@
 //   K.ROR.gladhopp | klurig | skeptisk | overraskad | mallig | fnissar | suckar | busig (t) → [f, p], och uttrycken i K.UTTRYCK
 // Mjuka öron och svansar (Sanna 2026-12-23, nät som taxens): figurer med mjuk i nystil.json böjs i öronen och svansen, spetsen efter roten. Alla K.ROR har det redan.
 //   En egen rörelse lage(t) → [f, p] i en scen: K.rita(g, ...K.mjukt(lage)(t)). Utan det är de stela som förut.
+// I Kritans bok och andra scener som gör om figuren till en bild (popupbok, figurKort): await v2riggNy(mapp, { bok: true }), se BOK nedan. Utan det är allt som förut.
+//   K.ledVrid(fig, 'arm-l', { hand: grader }) efter K.rita böjer en led för hand (handleden mot ett skaft), K.ledPunkt('arm-l', { hand: grader }, [x, y]) ger var tassen hamnar
 // Talen per figur (knä, ankel, handled, skuggans styrka): assets/karaktarer/nystil.json, görs med verktyg/nystil-bygg.py.
-async function v2riggNy(mapp) {
+async function v2riggNy(mapp, { bok = false } = {}) {
   const K = await v2rigg(mapp), NY = (await (await fetch('/assets/karaktarer/nystil.json')).json())[mapp];
   if (!NY) throw new Error(`${mapp} finns inte i nystil.json (kör verktyg/nystil-bygg.py ${mapp})`);
   for (const [k, v] of Object.entries(NY.egna || {})) NY[k] = v && typeof v === 'object' && !Array.isArray(v) ? { ...NY[k], ...v } : v;   // figurens handinställda tal vinner över de uppmätta
@@ -35,7 +37,9 @@ async function v2riggNy(mapp) {
       return `<clipPath id="${id}-${n}-${i}"><rect x="-1500" y="${a}" width="3000" height="${b - a}"/></clipPath>`; }).join(''));
     fig.querySelectorAll(`image.${n}, image.${n}2`).forEach(im => { const g = document.createElementNS(SVG, 'g');
       for (const a of [...im.attributes]) if (!['href', 'width', 'height'].includes(a.name)) g.setAttribute(a.name, a.value);
-      const bild = `<image href="${im.getAttribute('href')}" width="1024" height="1024" transform="rotate(${-L.v}) translate(${-L.p[0]} ${-L.p[1]})"/>`;
+      const mitt = `transform="rotate(${-L.v}) translate(${-L.p[0]} ${-L.p[1]})"`; let bild = `<image href="${im.getAttribute('href')}" width="1024" height="1024" ${mitt}/>`;
+      // BOK: boken bakar in varje bild som data i SVG:n. En egen bild per band blir hundratals MB per bildruta, så banden pekar på en bild i defs
+      if (bok) { const bid = `${id}-${n}-b${v2riggNy.bild = (v2riggNy.bild || 0) + 1}`; fig.querySelector('defs.nystil').insertAdjacentHTML('beforeend', `<image id="${bid}" href="${im.getAttribute('href')}" width="1024" height="1024"/>`); bild = `<use href="#${bid}" ${mitt}/>`; }
       g.innerHTML = `<g transform="translate(${L.p[0]} ${L.p[1]}) rotate(${L.v})"><g>${bild}</g><g class="led-${n}" display="none">${[...L.s, 0].map((_, i) => `<g><g clip-path="url(#${id}-${n}-${i})">${bild}</g></g>`).join('')}</g></g>`;
       im.replaceWith(g); }); };
   const ledVrid = (fig, n, v) => { const L = LED[n]; if (!L) return; const rak = Object.values(v).every(g => Math.abs(g) < 0.05), M = [];
@@ -44,13 +48,23 @@ async function v2riggNy(mapp) {
       L.s.forEach((s, i) => { const a = vid(i < L.s.length - 1 ? s + 0.5 : s), c = Math.cos(a), d = Math.sin(a); M.push(`matrix(${[c, d, -d, c, x + d * s, y - c * s].map(q => q.toFixed(5)).join(' ')})`); x -= d; y += c; }); }
     fig.querySelectorAll('.led-' + n).forEach(g => { g.setAttribute('display', rak ? 'none' : 'inline'); g.previousElementSibling.setAttribute('display', rak ? 'inline' : 'none'); M.forEach((m, i) => g.children[i].setAttribute('transform', m)); }); };
 
+  // Var en punkt i delens 1024-ruta hamnar när leden är böjd (samma band som ledVrid), före delens egen transform
+  const ledPunkt = (n, v, [px, py]) => { const L = LED[n], r = L.v * Math.PI / 180, c0 = Math.cos(r), s0 = Math.sin(r), dx = px - L.p[0], dy = py - L.p[1], lx = c0 * dx + s0 * dy, ly = -s0 * dx + c0 * dy;
+    let x = 0, y = L.s[0], a = 0; if (ly <= y) return [px, py];
+    for (const s of L.s) { a = 0; for (const [k, [f, t]] of Object.entries(L.zon)) { const u = kl(0, 1, (s + 0.5 - f) / (t - f)); a += (v[k] || 0) * Math.PI / 180 * (0.7 * u + 0.3 * mjuk(u)); } if (s + 1 > ly) break; x -= Math.sin(a); y += Math.cos(a); }
+    const q = Math.max(0, ly - Math.min(Math.floor(ly), L.s.at(-1) + 1)), X = x + Math.cos(a) * lx - Math.sin(a) * q, Y = y + Math.sin(a) * lx + Math.cos(a) * q; return [L.p[0] + c0 * X - s0 * Y, L.p[1] + s0 * X + c0 * Y]; };
+
   // ---- Mjuka öron och svansar ---- delen ritas om i ett nät (verktyg/rigg-mesh.js) och böjs i en båge från roten till spetsen. mjuk: { ora: styrka, svans: styrka,
   // sida: 1 öron rakt upp (standard), 0 öron åt sidan, −1 hängande öron, delar: { tail: { rot, spets } } }. rigg-mesh.js läses in i en egen funktion, så att dess namn aldrig krockar med scenens
   const MJ = NY.mjuk, NAT = MJ && new Function('kl', 'mjuk', 'FOTTER', 'RIGG', `${await (v2riggNy.nat ??= fetch('/verktyg/rigg-mesh.js').then(r => r.text()))}\nreturn { meshIn, meshRita };`)(kl, mjuk, K.FOTTER, K.RIGG);
   K.POSE0.bojOra ??= [0, 0]; K.POSE0.bojSvans ??= 0;   // grader: öronen utåt (+) / inåt (−), svansen upp (+) / ner (−)
   const natIn = g => { const nat = { querySelectorAll: s => g.querySelectorAll(s), mesh: [] }, d = {};
     if (MJ.ora) for (const n of ['ear-l', 'ear-r']) if (K.RIGG[n]) d[n] = { typ: 'ora', ...MJ.delar?.[n] }; if (MJ.svans) d.tail = { typ: 'svans', ...MJ.delar?.tail };
-    g.klar = NAT.meshIn(nat, d).then(() => { g.nat = nat; if (g.senast) rita(g, ...g.senast); }); };
+    g.klar = NAT.meshIn(nat, d).then(() => { g.nat = nat;
+      // BOK: canvasen (öron, svans) försvinner när SVG:n blir en bild. Den ligger kvar i minnet och visas som <image>
+      if (bok) g.querySelectorAll('foreignObject').forEach(fo => { const cv = fo.querySelector('canvas'), im = document.createElementNS(SVG, 'image'); for (const a of fo.attributes) im.setAttribute(a.name, a.value);
+        im.setAttribute('href', cv.toDataURL()); fo.replaceWith(im); nat.mesh.find(e => e.ctx.canvas === cv).im = im; });
+      if (g.senast) rita(g, ...g.senast); }); };
 
   const figur = (x, y, skala, parent) => { const g = K.figur(x, y, skala, parent), id = 'ny' + (v2riggNy.nr = (v2riggNy.nr || 0) + 1);
     g.querySelectorAll('image').forEach(e => { const h = e.getAttribute('href') || ''; if (h.includes(`/${NY.mapp}/${NY.namn}-`)) e.setAttribute('href', h.replace(`/${NY.mapp}/`, '/cut-krita/')); });
@@ -79,6 +93,7 @@ async function v2riggNy(mapp) {
       armar: p.armar.map((v, i) => p.fram[i] || p.hall?.[i] || p.rack?.[i] || p.borste ? v : v + (1 - (p.vink || 0)) * broms(f.armar[i] + v, i ? 'r' : 'l', p)) };
     fig.senast = [f, p]; K.rita(fig, f, p); if (kropp) kropp(fig, f, p);
     if (fig.nat) NAT.meshRita(fig.nat, { oraBoj: (p.bojOra || [0, 0]).map(v => [v, 0.25]), svansBoj: p.bojSvans || 0 });
+    if (fig.nat && bok) fig.nat.mesh.forEach(e => { if (e.im && e.ritad !== e.nyckel) { e.ritad = e.nyckel; e.im.setAttribute('href', e.ctx.canvas.toDataURL()); } });
     const q = s => fig.querySelector(s), r = kl(-1, 1, p.rikt + (fig.riktning || 0)), ligg = p.ligg || 0, benY = p.benY || [0, 0], L = mjuk(kl(0, 1, (Math.abs(ligg) / 90 - 0.45) / 0.55));
     const vinkel = (e, sist) => { const m = [...(e?.getAttribute('transform') || '').matchAll(/rotate\(\s*(-?[\d.e-]+)/g)]; return m.length ? +m[sist ? m.length - 1 : 0][1] : 0; };
     const lutning = vinkel(q('.figuren'), true), sitter = mjuk(kl(0, 1, (p.sank - 8) / 30)), klad = fig.klad ? 0 : 1;   // byxor och stövlar ritas ovanpå raka ben
@@ -191,5 +206,5 @@ async function v2riggNy(mapp) {
     return [f, { ...p, bojOra: o.map(e => (MJ.ora || 0) * still * e / W), bojSvans: (MJ.svans || 0) * still * (s / W + 8 * Math.sin(2.1 * t - 0.8)) }]; };
   if (MJ) for (const n in ALLA) ALLA[n] = mjukt(ALLA[n]);
   const vila = (f, p, t) => { const [g, q] = K.vila(f, p, t); return [g, MJ?.svans ? { ...q, bojSvans: (q.bojSvans || 0) + 8 * MJ.svans * (1 - f.sov) * Math.sin(2.1 * t - 0.8) } : q]; };
-  return { ...K, figur, rita, vila, ROR: ALLA, PERSON, NY, lev: fn => mjukt(S || O ? lev(fn) : fn), mjukt };
+  return { ...K, figur, rita, vila, ledVrid, ledPunkt, ROR: ALLA, PERSON, NY, lev: fn => mjukt(S || O ? lev(fn) : fn), mjukt };
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Klipper hagens lager (122) ur Flows vita botten: python3 klipp.py [ark …] -> <namn>.png och hagen.jpg här. Samma klippning som 120:s lager/klipp.py (ingen kontur).
+Växterna, dammen och staketet målas sedan 26/12 av rita.py; vaxter, damm och stangsel här ger de gamla Flow-lagren och körs inte längre.
 Kopiorna till stopp/media/ görs av produktion/kritans-resa/stopp/klipp-hagen.py."""
 import sys, importlib.util
 from pathlib import Path
@@ -50,7 +51,7 @@ def fika():
 def damm(): K.KONTUR = 3; K.lager('damm-2.jpeg', 20, ['damm', 'nackros', 'vass'], 2500, 7); rot('vass'); fika()
 def moln(): K.KONTUR = 3; K.lager('moln-2.jpeg', 26, ['moln-1', 'pinne', 'moln-2', 'moln-3'], 900, 5); p = Image.open(H / 'pinne.png'); p.transpose(Image.FLIP_LEFT_RIGHT).save(H / 'pinne.png')          # på blå botten: tre moln och hundens pinne, med kvisten framåt
 if __name__ == '__main__':
-    for v in sys.argv[1:] or [*LAGER, 'vaxter', 'damm', 'moln', 'bakgrund']:
+    for v in sys.argv[1:] or ['trad', 'moln', 'bakgrund']:
         if v in LAGER: K.KONTUR = KONTUR.get(v, 9); K.lager(*LAGER[v])
         if v == 'stangsel':          # små vita springor mellan stolparna
             for n in ('stangsel', 'stangsel-kort'):

@@ -96,7 +96,7 @@
       "runtimeExecutable": "sh",
       "runtimeArgs": [
         "-c",
-        "cd /private/tmp/claude-501/s/867708848667/scratchpad/site && exec python3 -m http.server 4633 --bind 127.0.0.1"
+        "cd /private/tmp/claude-501/s/259935348526/scratchpad/site && exec python3 -m http.server 4633 --bind 127.0.0.1"
       ],
       "port": 4633
     }

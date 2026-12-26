@@ -8,6 +8,8 @@ Sidan är offentlig: bara sökvägen i repot och flaggorna läggs upp, aldrig he
 import fcntl, json, os, re, subprocess, sys, time
 
 LAGE, SENAST = "/tmp/lk-renderlage.json", "/tmp/lk-renderlage-senast.json"
+# Turordning i kön, 0 går först, 1 är vanligt. Sanna 2026-12-26: "prio farm videos, last abc videos". Töm listan när det inte gäller längre.
+PRIO = ((r"avsnitt/(075|076|077|080|090)-", 0), (r"abc[-_]vaska|alfabet/", 2))
 
 
 def beskriv(cmd):
@@ -26,6 +28,10 @@ def beskriv(cmd):
                                (r"--fran\b", "kort bit"), (r"--snabb\b", "förhandsvisning")) if re.search(r, s)), "render")
     namn = m or next((os.path.basename(a) for a in cmd if re.search(r"\.(sh|mjs|py)$", a)), "okänt jobb")
     return {"text": namn + (f" --{sprak.group(1)}" if sprak else ""), "vad": vad}
+
+
+def rang(s):
+    return next((n for r, n in PRIO if re.search(r, s)), 1)
 
 
 def lever(pid):
@@ -64,9 +70,9 @@ def andra(fn):
 
 
 def forst(d, plats):
-    """Jobbet (pid) som väntat längst på platsen. Ett jobb med LK_PLATSER=1 kan bara ta plats 1 och håller inte plats 2 tom."""
+    """Jobbet (pid) som väntat längst på platsen, lägst rang (PRIO) först. Ett jobb med LK_PLATSER=1 kan bara ta plats 1 och håller inte plats 2 tom."""
     vantar = [p for p, j in d.items() if "start" not in j and "slut" not in j and j.get("platser", 2) >= plats]
-    return min(vantar, key=lambda p: d[p]["koad"], default=None)
+    return min(vantar, key=lambda p: (d[p].get("rang", 1), d[p]["koad"]), default=None)
 
 
 def publicera():
@@ -81,7 +87,7 @@ def publicera():
 
         def skriv(r):
             r.clear()
-            r.update(at=int(time.time()), jobb=[{k: v for k, v in j.items() if k != "platser"} for j in d.values()])
+            r.update(at=int(time.time()), jobb=[{k: v for k, v in j.items() if k not in ("platser", "rang")} for j in d.values()])
         mutate("renders", skriv, "renderingskön på datorn")
         f.seek(0), f.truncate()
         f.write(ny)
@@ -98,6 +104,8 @@ def test():
                                                 "4": {"koad": 1, "start": 2, "slut": 5, "kod": 0}}
     d = {"1": {"koad": 1, "start": 2}, "2": {"koad": 9}, "3": {"koad": 5}, "4": {"koad": 5}, "5": {"koad": 4, "platser": 1}}
     assert (forst(d, 1), forst(d, 2), forst({}, 1)) == ("5", "3", None)
+    d = {"1": {"koad": 1, "rang": 2}, "2": {"koad": 5}, "3": {"koad": 9, "rang": 0}}
+    assert (forst(d, 1), forst({"1": d["1"], "2": d["2"]}, 1), forst({"1": d["1"]}, 1)) == ("3", "2", "1")
     print("ok")
 
 
@@ -113,7 +121,8 @@ if __name__ == "__main__":
     else:
         if vad == "koar":
             platser = {"platser": int(os.environ["LK_PLATSER"])} if os.environ.get("LK_PLATSER") else {}
-            andra(lambda d: d.update({a[0]: {**beskriv(a[1:]), "koad": nu, **platser}}))
+            b = beskriv(a[1:])
+            andra(lambda d: d.update({a[0]: {**b, "koad": nu, "rang": rang(" ".join([b["text"], os.getcwd() + "/", *a[1:]])), **platser}}))
         elif vad == "startar":
             andra(lambda d: d.get(a[0], {}).update(start=nu))
         elif vad == "klar":

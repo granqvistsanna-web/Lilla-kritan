@@ -84,21 +84,22 @@ def klover():
         stjalk(d, 310 + (x - 310) * .45, B + 6, x, y + 22, 14)
     d.spara('klover', .06)
 def kupol(x, y, rx, ry, bot, v=0): t = np.linspace(np.pi, 2 * np.pi, 50); return np.r_[np.c_[x + rx * np.cos(t), y + ry * np.sin(t)], [[x + rx * 1.0, bot - 40], [x + rx * .9, bot], [x - rx * .9, bot], [x - rx * 1.0, bot - 40]]]
-def buske():
+def buske(blommor=True):
     """tre stora kupoler och fyra lägre framför, blank yta, fem blommor långt ifrån varandra"""
     b, h = 1440, 905; d = Duk(b, h, 8); BAK, FRAM = ('#4A9758', '#3E8450', '#62AB67'), ('#4F9E5C', '#3B804D', '#74B971')
     for x, y, rx, ry in ((325, 560, 285, 290), (1115, 550, 285, 285), (720, 460, 420, 445)): d.form(oval(x, y, rx, ry), BAK[0], BAK[1], BAK[2], 25, 1.6)
     d.form([[120, 600], [1320, 600], [1330, h], [110, h]], BAK[1], None, None, 25, 1.)
     for x, y, rx, ry in ((210, 760, 200, 190), (1240, 765, 192, 182), (830, 800, 330, 215), (510, 790, 300, 235), (1050, 820, 250, 170)): d.form(oval(x, y, rx, ry), *FRAM, 25, 1.6)
     for p in (((450, 215), (540, 95), (690, 68)), ((505, 285), (575, 190), (685, 160)), ((105, 505), (150, 370), (270, 318))): d.form(band(*p, 20, 16, .6), '#93CD86', ruff=1.4, tack=.6, torr=.55)          # få breda kritdrag
-    for x, y, r, v in ((870, 245, 76, 8), (330, 470, 70, -12), (1160, 440, 72, 20), (545, 700, 70, 0), (985, 745, 66, 30)): blomma(d, x, y, r, v)
-    d.spara('buske', .05)
+    for x, y, r, v in ((870, 245, 76, 8), (330, 470, 70, -12), (1160, 440, 72, 20), (545, 700, 70, 0), (985, 745, 66, 30)) if blommor else (): blomma(d, x, y, r, v)
+    d.spara('buske' if blommor else 'buske-ren', .05)
+    if blommor: buske(False)          # utan blommor: bakom det blommande gräset, så att blommor inte hamnar på blommor
 def damm():
     b, h = 1780, 590; d = Duk(b, h, 9); t = np.linspace(0, 2 * np.pi, 160, endpoint=False); sup = lambda v, p=.86: np.sign(v) * np.abs(v) ** p
     d.form(np.c_[890 + 884 * sup(np.cos(t)), 305 + np.where(np.sin(t) < 0, 262, 200) * sup(np.sin(t))], '#86B94E', None, '#9CCB5C', 0, 1.4)
     d.form(np.c_[890 + 872 * sup(np.cos(t)), 335 + 243 * sup(np.sin(t))], '#97D0EC', '#83C3E6', '#B2DFF3', 0, 1.2)
     for p in (((330, 245), (560, 200), (800, 222)), ((1010, 440), (1240, 455), (1450, 395))): d.form(band(*p, 13, 9, .5), '#DDF3FB', ruff=1.2, tack=.75, torr=.4)
-    for x, y, rx, ry in ((300, 112, 92, 58), (452, 84, 128, 80), (1390, 96, 118, 74)): d.form(oval(x, y, rx, ry)[:, :], '#DCCDB6', '#C3B199', '#EADFCB', 10, 1.2)
+    for x, y, rx, ry in ((300, 112, 92, 58), (452, 84, 128, 80), (1390, 96, 118, 74)): d.form(oval(x, y, rx, ry)[:, :], '#DDCFB9', '#B3A189', '#F3EBDB', 10, .9)
     d.spara('damm')
 def vass():
     d = Duk(490, 740, 10); B = 740

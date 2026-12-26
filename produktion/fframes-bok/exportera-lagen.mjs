@@ -8,6 +8,7 @@
 //   (var del i sin mapp del-N/; standard fyra webbläsare samtidigt, --delar 1 för en)
 //   bilder/<hash>.png  alla bilder, delade mellan delarna
 //   ljud.json     window.LJUD
+// --rutor 1.5,20,…  bara de tiderna, i en webbläsare, och three.js egna bilder av dem i facit/<ruta>.png (att jämföra med, jamfor.py)
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
@@ -18,7 +19,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MJS ?? join(homedir(), 
 import { spawn } from 'node:child_process';
 const ROT = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), [SCEN, UT] = process.argv.slice(2).map(a => a.replace(/\/$/, ''));
 const arg = (n, d) => process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d, FPS = 30;
-const DELAR = +arg('--delar', 4), DEL = arg('--del');
+const RUTOR = arg('--rutor')?.split(',').map(t => Math.round(+t * 30)).sort((a, b) => a - b), DELAR = RUTOR ? 1 : +arg('--delar', 4), DEL = arg('--del');
 if (DEL == null) {   // föräldern: en process per del
   const ut = resolve(ROT, UT), t0 = Date.now(); await rm(join(ut, 'bilder'), { recursive: true, force: true }); await mkdir(join(ut, 'bilder'), { recursive: true });
   for (let i = 0; i < 16; i++) await rm(join(ut, `del-${i}`), { recursive: true, force: true });
@@ -81,6 +82,8 @@ await p.addInitScript(() => {
 await p.goto(`http://localhost:${server.address().port}/${SCEN}/index.html?${arg('--fraga', '')}`, { waitUntil: 'networkidle' });
 await p.waitForFunction(() => window.ready);
 await p.evaluate(() => window.ready);
+if (RUTOR) { const fd = join(resolve(ROT, UT), 'facit'); await mkdir(fd, { recursive: true });
+  for (const f of RUTOR) { await p.evaluate(t => window.seek(t), f / FPS); await p.screenshot({ path: join(fd, `${f}.png`) }); } }
 const fast = await p.evaluate(async FPS => {
   const THREE = await import('three'), { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
   const { scen, cam } = window.QA3D, r = v => +v.toFixed(5);
@@ -119,10 +122,10 @@ const fast = await p.evaluate(async FPS => {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${im.width}" height="${im.height}">` + l.ut.map((s, i) => typeof s !== 'string' ? bildTag(s) : l.bild?.has(i) && s.includes(l.bild.get(i)[0]) ? s.replace(l.bild.get(i)[0], bildTag(l.bild.get(i)[1])) : s).join('') + '</svg>'; };
   let RUTA = null, BK = null;
   EffectComposer.prototype.render = function () { BK ??= this.passes.find(q => q.uniforms?.focus).uniforms; RUTA = true; };   // inget ritas
-  window.LAGE = async t => {
+  window.LAGE = async (f, FPS) => { const t = f / FPS;
     RUTA = null; await window.seek(t); if (!RUTA) throw new Error('scenen ritade inte ' + t);
     scen.updateMatrixWorld(true); scen.onBeforeRender(); cam.updateMatrixWorld();
-    const u = { c: [...cam.position.toArray().map(r), ...cam.getWorldDirection(P3).toArray().map(r), +cam.fov.toFixed(4)], b: ['focus', 'aperture', 'maxblur'].map(k => r(BK[k].value)), n: [], x: [] };
+    const u = { f, c: [...cam.position.toArray().map(r), ...cam.getWorldDirection(P3).toArray().map(r), +cam.fov.toFixed(4)], b: ['focus', 'aperture', 'maxblur'].map(k => r(BK[k].value)), n: [], x: [] };
     // en mesh med flera material (pärmen, sidorna) blir en del per grupp
     const delar = o => DELAR.get(o) ?? (DELAR.set(o, Array.isArray(o.material) ? o.geometry.groups.map(gr => ({ o, gr })) : [{ o }]), DELAR.get(o));
     const syns = new Set(), aktiva = new Set();
@@ -146,15 +149,15 @@ const fast = await p.evaluate(async FPS => {
 }, FPS);
 const bas = resolve(ROT, UT), ut = join(bas, `del-${DEL}`); await mkdir(ut, { recursive: true });
 const { LJUD, ...resten } = fast; if (DEL === '0') await writeFile(join(bas, 'ljud.json'), JSON.stringify(LJUD, null, 1));
-const A = Math.round(+arg('--fran', 0) * FPS), B = Math.min(Math.round(fast.DURATION * FPS), arg('--till') ? Math.round(+arg('--till') * FPS) : 1e9), gr = i => A + Math.round((B - A) * i / DELAR), n0 = gr(+DEL), n1 = gr(+DEL + 1), t0 = Date.now();
+const A = Math.round(+arg('--fran', 0) * FPS), B = Math.min(Math.round(fast.DURATION * FPS), arg('--till') ? Math.round(+arg('--till') * FPS) : 1e9), gr = i => A + Math.round((B - A) * i / DELAR), n0 = RUTOR?.[0] ?? gr(+DEL), n1 = RUTOR ? RUTOR.at(-1) + 1 : gr(+DEL + 1), alla = RUTOR ?? Array.from({ length: n1 - n0 }, (_, i) => n0 + i), t0 = Date.now();
 const rader = createWriteStream(join(ut, 'lagen.jsonl')), geoUt = createWriteStream(join(ut, 'geo.bin')); let nb = 0, byte = 0;
-for (let a = n0; a < n1; a += 60) {
-  const s = await p.evaluate(async ({ a, e, FPS }) => { const ut = []; for (let f = a; f < e; f++) ut.push(await window.LAGE(f / FPS)); return ut.join('\n') + '\n'; }, { a, e: Math.min(n1, a + 60), FPS });
+for (let a = 0; a < alla.length; a += 60) {
+  const s = await p.evaluate(async ({ fs, FPS }) => { const ut = []; for (const f of fs) ut.push(await window.LAGE(f, FPS)); return ut.join('\n') + '\n'; }, { fs: alla.slice(a, a + 60), FPS });
   rader.write(s); byte += s.length; const h = await p.evaluate(() => window.HAMTA()); geoUt.write(Buffer.from(h.geo, 'base64'));
   for (const [n, u] of h.bilder) { nb++; await writeFile(join(bas, 'bilder', `${n}.png`), Buffer.from(u.split(',')[1], 'base64')); }
-  if ((a - n0) % 900 === 0) console.error(`ruta ${a}/${n1}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  if (a % 900 === 0) console.error(`del ${DEL}: ruta ${a}/${alla.length}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 await Promise.all([rader, geoUt].map(s => new Promise(r => s.end(r))));
 const slut = await p.evaluate(() => window.SLUT()); await writeFile(join(ut, 'fast.json'), JSON.stringify({ ...resten, n0, n1, ...slut }));
-console.log(`del ${DEL}: ${n1 - n0} rutor på ${((Date.now() - t0) / 1000).toFixed(0)} s, ${(byte / 1e6).toFixed(0)} MB lägen, ${slut.NOD.length} noder, ${slut.GEO.length} geometrier, ${slut.MAT.length} material, ${slut.TEX} texturer, ${nb} bilder, skevhet ${slut.skev.toFixed(5)}`);
+console.log(`del ${DEL}: ${alla.length} rutor på ${((Date.now() - t0) / 1000).toFixed(0)} s, ${(byte / 1e6).toFixed(0)} MB lägen, ${slut.NOD.length} noder, ${slut.GEO.length} geometrier, ${slut.MAT.length} material, ${slut.TEX} texturer, ${nb} bilder, skevhet ${slut.skev.toFixed(5)}`);
 await b.close(); server.close();

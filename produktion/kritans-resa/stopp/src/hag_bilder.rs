@@ -2,6 +2,7 @@
 pub const TRAD: Bild = ("hagen-trad.png", 1.323);
 pub const TRAD_LITEN: Bild = ("hagen-trad-liten.png", 1.324);
 pub const BUSKE: Bild = ("hagen-buske.png", 1.609);
+pub const BUSKE_REN: Bild = ("hagen-buske-ren.png", 1.61);
 pub const BUSKE_LITEN: Bild = ("hagen-buske-liten.png", 1.609);
 pub const STANGSEL: Bild = ("hagen-stangsel.png", 7.889);
 pub const STANGSEL_KORT: Bild = ("hagen-stangsel-kort.png", 2.131);

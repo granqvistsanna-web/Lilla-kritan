@@ -1,5 +1,5 @@
 # Bilderna till D (Älgen ska ut i blåsten). Körs av ../motor/bygg-media.py d. Källorna ligger i assets/ och ändras inte.
-import json as js, tempfile
+import json as js, subprocess, sys, tempfile
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw
@@ -25,6 +25,7 @@ VASKA = "cerise"
 PLAGG = "halsduk-lang/cut/halsduk.png"
 SAKER = {"duk": "duk-rutig/cut/duk-rutig.png", "domino": "dominobrickor/cut/dominobrickor.png", "vindsnurra": "vindsnurra/cut/vindsnurra.png", "diadem": tmp(diadem(), "diadem"), "dyna": "dyna-rund/cut/dyna-rund.png"}
 BREDD = {"duk": 640, "domino": 640, "vindsnurra": 760, "diadem": 660, "dyna": 700}
+SILUETT = {"diadem": "CC4B3E", "dyna": "B8432F"}      # hjärtanas röda mot det beiga facket
 UTAN_TON = {"duk", "domino", "vindsnurra", "diadem", "dyna"}      # de har redan en mörkare linje i egen färg
 RITAD = ("drake", "drake-rod/cut/drake-abc.png", 489)
 DETALJER = {"drake": ["M240 42 L243 596", "M40 268 L454 265", "M180 636 L180 706 L232 670 L286 712 L288 640 L232 666 Z", "M222 838 L230 898 L274 858 L324 878 L318 812 L272 848 Z"]}
@@ -56,8 +57,16 @@ def hornet():
     """ett hörn av duken som sticker ut ur den stängda väskan: hörnet pekar rakt ner, överkanten är rak"""
     k = Image.open(M / "duk.png").convert("RGBA"); H = k.height; b = k.crop((0, H - 300, 300, H)).rotate(45, expand=True, resample=Image.BICUBIC)
     b = b.crop((0, b.height // 2, b.width, b.height)); spara(b.crop(b.getbbox()), "duk-horn.png")
+def dynans_siluett():
+    """knappen och vecken som papperslinjer i siluetten, annars blir dynan en slät oval. Kritsiluettens egna mått är orörda"""
+    a = np.asarray(Image.open(M / "dyna.png").convert("RGBA")).copy(); h, w = a.shape[:2]; f = a[..., :3].astype(int); L = cv2.GaussianBlur(f.mean(-1).astype(np.float32), (0, 0), 1.5)
+    yy, xx = np.mgrid[:h, :w]; mitt = np.hypot((xx - w / 2) / 95, (yy - h * 0.4) / 80) < 1; gul = (mitt & (f[..., 1] > 120) & (f[..., 0] > 180)).astype(np.uint8); gul = cv2.morphologyEx(gul, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); ring = cv2.dilate(gul, k(19)) - cv2.dilate(gul, k(5))
+    inne = np.hypot((xx - w / 2) / (w * 0.36), (yy - h * 0.45) / (h * 0.36)) < 1; veck = ((L - cv2.GaussianBlur(L, (0, 0), 14) < -9) & inne & (yy < h * 0.68) & (cv2.dilate(gul, k(19)) == 0)).astype(np.uint8)
+    n, m, st, _ = cv2.connectedComponentsWithStats(veck); veck = np.isin(m, [i for i in range(1, n) if st[i, 4] > 120]).astype(np.uint8); a[(ring | cv2.dilate(veck, k(5))) > 0, 3] = 0
+    fil = tmp(Image.fromarray(a), "dyna-linjer"); subprocess.run([sys.executable, str(ROT / "verktyg/kritsiluett.py"), str(fil), str(M / "dyna-siluett.png"), "--kant", "0", "--farg", SILUETT["dyna"]], check=True)
 def efter():
-    marken(); hornet()
+    marken(); hornet(); dynans_siluett()
     spara(Image.open(M / "drake.png").convert("RGBA").crop((0, 0, 489, 752)), "drake-kort.png")      # större i samlingen: svansen till första rosetten
     print("dukens höjd", duk_rader()); klump()
     # vindsnurran i 24 lägen, 15 grader emellan, i samma mått som saken

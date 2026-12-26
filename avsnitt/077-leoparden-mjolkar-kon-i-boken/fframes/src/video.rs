@@ -11,8 +11,8 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, OnceLock};
 
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../..");
-/// BONDGARD-ljuset mot three.js (samma bildrutor, se jamfor.py)
-const GRADERING: &str = "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0";
+/// oskärpan mot three.js BokehPass (bäst av 1–2,4 i jamfor.py)
+const SUDD: f32 = 1.7;
 
 pub fn ljudmapp(l: &[Ljud]) -> std::path::PathBuf { ljud::ljudmapp(l, ROT, "bok077") }
 
@@ -21,11 +21,11 @@ type Spar<T> = Vec<(u32, T)>;
 fn vid<T>(s: &Spar<T>, f: u32) -> Option<&T> { let i = s.partition_point(|x| x.0 <= f); (i > 0).then(|| &s[i - 1].1) }
 
 struct Lage { geo: usize, mat: usize, opacitet: f32, kastar: bool, tar: bool, pos: Vec3, rot: Quat, skala: Vec3 }
-struct Yta { mat: Material, map: Option<usize>, emap: Option<usize> }
+struct Yta { mat: Material, map: Option<usize>, emap: Option<usize>, tonas: bool }
 enum Tex { Bild(String), Svg { text: String, w: u32, h: u32 } }
 
 /// en del av filmen (exporten går i flera webbläsare samtidigt), med egna nummer på noder, ytor och texturer
-struct Del { n0: u32, n1: u32, noder: Vec<Spar<Option<Lage>>>, geo: Vec<Arc<Geometry>>, ytor: Vec<Yta>, tex: Vec<Spar<Tex>>, ov: Spar<String>, iris: Spar<String>, kam: Vec<[f32; 10]> }
+struct Del { n0: u32, n1: u32, noder: Vec<Spar<Option<Lage>>>, geo: Vec<Arc<Geometry>>, ytor: Vec<Yta>, tex: Vec<Spar<Tex>>, ov: Spar<String>, iris: Spar<String>, kam: Spar<[f32; 10]> }
 
 struct Fil { rgba: image::RgbaImage, storlek: [u32; 2], bild: OnceLock<Bild>, tex: OnceLock<Arc<Texture>> }
 
@@ -33,6 +33,9 @@ pub struct Boken { pub ljud: Vec<Ljud>, langd: f32, bas: Scene, delar: Vec<Del>,
 
 fn tal(v: &Value) -> f32 { v.as_f64().unwrap_or(0.) as f32 }
 fn farg(v: &Value) -> Rgb { Rgb::linear(tal(&v[0]), tal(&v[1]), tal(&v[2])) }
+
+/// three.js Lambert är helt matt, fframes Standard har alltid en svag glans som lägger ett ljust dis: dra bort det som negativ glöd
+fn dis(c: Rgb) -> Rgb { let d = 0.008; Rgb::linear(c.r() - d, c.g() - d, c.b() - d) }
 
 impl Del {
     fn las(mapp: &str) -> (Self, Value) {
@@ -45,20 +48,29 @@ impl Del {
             let o = g["ix"].as_u64().unwrap() as usize; let ix = bin[o..o + 4 * i].chunks_exact(4).map(|c| u32::from_le_bytes(c.try_into().unwrap())).collect();
             Arc::new(Geometry::new(v3(&g["p"]), v3(&g["nm"]), f32s(&g["uv"], 2 * n).chunks_exact(2).map(|c| Vec2::new(c[0], c[1])).collect(), ix)) }).collect();
         let ytor = fast["MAT"].as_array().unwrap().iter().map(|m| {
-            let mut y = if m["typ"] == "MeshBasicMaterial" { Material::unlit(farg(&m["farg"])) } else { Material::standard(farg(&m["farg"])).roughness(1.).metalness(0.).emissive(farg(&m["emissive"]), 1.) };
+            let mut y = if m["typ"] == "MeshBasicMaterial" { Material::unlit(farg(&m["farg"])) } else { Material::standard(farg(&m["farg"])).roughness(1.).metalness(0.).emissive(dis(farg(&m["emissive"])), 1.) };
             y.side = match m["sida"].as_u64() { Some(1) => Side::Back, Some(2) => Side::Double, _ => Side::Front };
             let urklipp = tal(&m["alfa"]) > 0.;   // alphaTest: blandat som skriver djup (vendor/README.md, lapp 1)
             y.transparent = urklipp || m["genom"] == true; y.depth_write = m["djup"] == true;
             let nr = |k: &str| m[k].as_i64().filter(|&n| n >= 0).map(|n| n as usize);
-            Yta { mat: y, map: nr("map"), emap: nr("emap") } }).collect();
+            Yta { mat: y, map: nr("map"), emap: nr("emap"), tonas: !urklipp && m["genom"] == true } }).collect();
         let (n0, n1) = (fast["n0"].as_u64().unwrap() as u32, fast["n1"].as_u64().unwrap() as u32);
+        // renderOrder 1 (kontaktskuggor, molnskugga) ritas sist i three.js. fframes sorterar blandade ytor på avståndet till lådans mitt,
+        // så de får en lös punkt långt mot kameran (uppåt och framåt), som inte hör till någon triangel
+        let ordn: Vec<bool> = fast["NOD"].as_array().unwrap().iter().map(|n| tal(&n["ordn"]) > 0.).collect();
+        let mut fram: HashMap<(usize, usize), usize> = HashMap::new();
         let mut d = Del { n0, n1, geo, ytor, noder: (0..fast["NOD"].as_array().unwrap().len()).map(|_| vec![]).collect(), tex: (0..fast["TEX"].as_u64().unwrap()).map(|_| vec![]).collect(), ov: vec![], iris: vec![], kam: vec![] };
-        for (i, rad) in std::str::from_utf8(&las("lagen.jsonl")).unwrap().lines().enumerate() {
-            let f = n0 + i as u32; let u: Value = serde_json::from_str(rad).unwrap();
-            let mut k = [0f32; 10]; for (j, v) in u["c"].as_array().unwrap().iter().chain(u["b"].as_array().unwrap()).enumerate() { k[j] = tal(v); } d.kam.push(k);
+        for rad in std::str::from_utf8(&las("lagen.jsonl")).unwrap().lines() {
+            let u: Value = serde_json::from_str(rad).unwrap(); let f = u["f"].as_u64().unwrap() as u32;
+            let mut k = [0f32; 10]; for (j, v) in u["c"].as_array().unwrap().iter().chain(u["b"].as_array().unwrap()).enumerate() { k[j] = tal(v); } d.kam.push((f, k));
             for l in u["n"].as_array().unwrap() { let g = |j: usize| tal(&l[j]);
                 let ny = (l.as_array().unwrap().len() > 1).then(|| Lage { geo: g(1) as usize, mat: g(2) as usize, opacitet: g(3), kastar: g(4) > 0., tar: g(5) > 0., pos: vec3(g(6), g(7), g(8)), rot: Quat::from_xyzw(g(9), g(10), g(11), g(12)).normalize(), skala: vec3(g(13), g(14), g(15)) });
-                d.noder[g(0) as usize].push((f, ny)); }
+                let nr = g(0) as usize;
+                let ny = ny.map(|mut l| { if ordn[nr] { l.geo = *fram.entry((nr, l.geo)).or_insert_with(|| {
+                    let g = &d.geo[l.geo]; let lok = l.rot.inverse() * vec3(0., 40., 40.) / l.skala.abs().max(Vec3::splat(0.05));
+                    let (mut p, mut n, mut u) = (g.positions.clone(), g.normals.clone(), g.uvs.clone()); p.push(lok); n.push(Vec3::Z); u.push(Vec2::ZERO);
+                    d.geo.push(Arc::new(Geometry::new(p, n, u, g.indices.clone()))); d.geo.len() - 1 }); } l });
+                d.noder[nr].push((f, ny)); }
             for x in u["x"].as_array().unwrap() { let s = x[1].as_str().unwrap();
                 d.tex[tal(&x[0]) as usize].push((f, match s.strip_prefix("bild:") { Some(b) => Tex::Bild(b.into()), None => Tex::Svg { text: s.into(), w: tal(&x[2]) as u32, h: tal(&x[3]) as u32 } })); }
             if let Some(s) = u["ov"].as_str() { d.ov.push((f, s.into())); }
@@ -70,7 +82,7 @@ impl Del {
 
 impl Boken {
     pub fn new() -> Self {
-        let data = concat!(env!("CARGO_MANIFEST_DIR"), "/data");
+        let data = std::env::var("LK_DATA").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/data").into()); let data = data.as_str();   // LK_DATA: prov/ med några rutor (--rutor)
         let n = (0..).take_while(|i| std::path::Path::new(&format!("{data}/del-{i}")).exists()).count();
         assert!(n > 0, "{data} är tom: kör produktion/fframes-bok/exportera-lagen.mjs");
         let mut alla: Vec<(Del, Value)> = std::thread::scope(|s| { let h: Vec<_> = (0..n).map(|i| s.spawn(move || Del::las(&format!("{data}/del-{i}")))).collect(); h.into_iter().map(|h| h.join().unwrap()).collect() });
@@ -85,8 +97,8 @@ impl Boken {
         let mut bas = Scene::new(); bas.background = Background::Color(hex(fast["bakgrund"].as_str().unwrap()));
         for l in fast["ljus"].as_array().unwrap() { let (f, styrka) = (hex(l["farg"].as_str().unwrap()), tal(&l["styrka"]));
             if l["typ"] == "HemisphereLight" { bas.add(Node::light(Light::hemisphere(f, hex(l["mark"].as_str().unwrap()), styrka))); }
-            if l["typ"] == "DirectionalLight" { let mut s = Light::directional(f, styrka, vec3(tal(&l["fran"][0]), tal(&l["fran"][1]), tal(&l["fran"][2])));   // skuggan som kritan::varld
-                if l["skugga"] == true { s = s.with_shadow(Shadow { map_size: 4096, softness: 8.0, bias: 1.5, bounds: Some(Aabb::from_points([vec3(-2.6, -0.1, -2.6), vec3(2.6, 2.0, 2.6)])), ..Default::default() }); }
+            if l["typ"] == "DirectionalLight" { let mut s = Light::directional(f, styrka, vec3(tal(&l["fran"][0]), tal(&l["fran"][1]), tal(&l["fran"][2])));   // bias 1,5 (som kritan::varld) lät ytorna skugga sig själva: 20 % av solen borta och fläckar på pärmen
+                if l["skugga"] == true { s = s.with_shadow(Shadow { map_size: 4096, softness: 4.0, bias: 12.0, bounds: Some(Aabb::from_points([vec3(-2.6, -0.1, -2.6), vec3(2.6, 2.0, 2.6)])), ..Default::default() }); }
                 bas.add(Node::light(s)); } }
         let ljud = ljud::las(&std::fs::read_to_string(format!("{data}/ljud.json")).expect("ljud.json"), ROT);
         Self { ljud, langd: tal(&fast["DURATION"]), bas, delar, filer, renderer: bild::renderer() }
@@ -118,20 +130,19 @@ impl Video for Boken {
             Tex::Bild(b) => self.textur(b),
             Tex::Svg { text, w, h } => ctx.render_svgr(tolka(text, &hamta), *w, *h).map(|im| Arc::new(Texture::from_image(&im))) }).clone();
         for n in &d.noder { let Some(Some(l)) = vid(n, f) else { continue }; let y = &d.ytor[l.mat];
-            let mut m = y.mat.clone(); m.opacity = l.opacitet; if y.map.is_some() { m.map = y.map.and_then(&mut tex); } if y.emap.is_some() { m.emissive_map = y.emap.and_then(&mut tex); }
+            let mut m = y.mat.clone(); m.opacity = l.opacitet; if y.tonas && l.opacitet < 0.999 { m.depth_write = false; }   // bladet som tonas bort är blandat, inte ett urklipp med gräns 0,5
+            if y.map.is_some() { m.map = y.map.and_then(&mut tex); } if y.emap.is_some() { m.emissive_map = y.emap.and_then(&mut tex); }
             let mut nod = Node::mesh(d.geo[l.geo].clone(), m).shadows(l.kastar, l.tar); nod.position = l.pos; nod.rotation = l.rot; nod.scale = l.skala; s.add(nod); }
-        let [x, y, z, dx, dy, dz, fov, fokus, bland, max] = d.kam[(f - d.n0) as usize]; let pos = vec3(x, y, z);
-        let kamera = Camera::perspective(fov).position(pos).look_at(pos + vec3(dx, dy, dz)).clip(0.05, 40.).bokeh(fokus, bland, max);
+        let [x, y, z, dx, dy, dz, fov, fokus, bland, max] = *vid(&d.kam, f).expect("kameran"); let pos = vec3(x, y, z);
+        let kamera = Camera::perspective(fov).position(pos).look_at(pos + vec3(dx, dy, dz)).clip(0.05, 40.).bokeh(fokus, bland * SUDD, max * SUDD);
         let b = self.renderer.render(&s, &kamera);
         let [ov, iris] = [&d.ov, &d.iris].map(|s| vid(s, f).filter(|t| !t.is_empty()).map_or_else(Svgr::empty, |t| tolka(t, &hamta)));
-        let grad = std::env::var("GRADERING").unwrap_or_else(|_| GRADERING.into());
         // sidans #vinjett: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(18, 26, 58, 0.13) 100%), till hörnet längst bort
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
             <defs>
                 <radialGradient id="vinjett" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(960 486) scale(1357.65 840.04)"><stop offset="55%" stop-color="#121A3A" stop-opacity="0" /><stop offset="100%" stop-color="#121A3A" stop-opacity="0.13" /></radialGradient>
-                <filter id="gradering" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={grad} /></filter>
             </defs>
-            <image href={b.href()} x="0" y="0" width="1920" height="1080" filter="url(#gradering)" />
+            <image href={b.href()} x="0" y="0" width="1920" height="1080" />
             <rect width="1920" height="1080" fill="url(#vinjett)" />
             {ov}
             {iris}

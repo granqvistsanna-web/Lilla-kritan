@@ -89,7 +89,9 @@ Det blir 11 sessioner, högst fyra samtidigt. Mixen tas efter omgång 1, efterso
 - Inga nya krediter (Flow, ElevenLabs, Suno) utan Sannas ja. Nya repliker av Malin samlas till inspelningen 28/12.
 - Sessionerna körs på Opus. Rendering och mätning kan de lämna till Sonnet.
 
-## Uppdaterade riggar (förslag 26/12, väntar på Sannas ja)
+## Uppdaterade riggar (avgjort 26/12)
+
+**Beslut (Sanna 26/12): 090 behåller den gamla riggen.** Provet är gjort och arkiverat, se `avsnitt/090-leoparden-stadar-stallet-i-boken/scener/boken-nyrigg-prov/ANTECKNINGAR.md`. Texten nedan är förslaget som det såg ut före provet.
 
 Sanna: *"maybe updated rigs to characters in farm videos too"*.
 

@@ -31,8 +31,8 @@ pub fn liv_bak<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 /// grader i vinden, skuggans halva bredd (delar av bildens bredd)
 pub fn liv((fil, _): Bild) -> (f64, f64) {
     match fil {
-        f if f == TRAD.0 || f == TRAD_LITEN.0 => (0.5, 0.3), f if f == BUSKE.0 || f == BUSKE_LITEN.0 => (0.6, 0.46),
-        f if f == STANGSEL.0 || f == STANGSEL_KORT.0 || f == STANGSEL_LITEN.0 => (0., 0.46), f if f == DAMM.0 || f == DAMM_FIKA.0 || f == NACKROS.0 => (0., 0.),
+        f if f == TRAD.0 || f == TRAD_LITEN.0 => (0.5, 0.3), f if f == BUSKE.0 || f == BUSKE_REN.0 || f == BUSKE_LITEN.0 => (0.6, 0.46),
+        f if f == STANGSEL.0 || f == STANGSEL_LITEN.0 => (0., 0.46), f if f == STANGSEL_KORT.0 => (0., 0.), f if f == DAMM.0 || f == DAMM_FIKA.0 || f == NACKROS.0 => (0., 0.),
         f if f == VASS.0 => (1.4, 0.), f if f == APPLE.0 => (0., 0.45), _ => (2.2, 0.42) }
 }
 /// en sak med mitten nertill på (x, botten). extra: grader utöver vinden
@@ -128,9 +128,9 @@ type Plats = (Bild, f64, f64, f64, bool);
 fn platser(djur: Djur) -> [&'static [Plats]; 2] {
     match djur {
         Hast => [&[(GRAS, 330., 790., 180., false)], &[(BUSKE, 496., 540., 330., false), (BUSKE, 758., 804., 690., false), (TUVA_BLOM, 300., 812., 88., false)]],
-        Anka => [&[(GRAS_BLOM, -560., 742., 170., true), (VASS, 330., 700., 270., false), (DAMM, 0., 834., 240., false), (NACKROS, 235., 806., 74., false)], &[]],
-        Hund => [&[], &[(BUSKE, 550., 800., 250., true), (BUSKE, 110., 802., 250., true), (BUSKE, 335., 804., 312., false), (GRAS, 40., 807., 170., true), (GRAS_BLOM, 240., 808., 180., false), (GRAS, 470., 808., 200., false)]],
-        Get => [&[(TRAD, -140., 792., 690., false), (STANGSEL_KORT, 780., 790., 236., false), (STANGSEL_KORT, 1233., 790., 236., false), (STANGSEL_KORT, 1686., 790., 236., false)], &[(BUSKE, 640., 800., 290., true), (BUSKE, 210., 802., 236., true), (BUSKE, 475., 804., 318., false), (GRAS, 150., 807., 170., true), (GRAS_BLOM, 350., 808., 190., false), (GRAS, 580., 808., 210., false)]],
+        Anka => [&[(GRAS_BLOM, -560., 742., 170., true), (VASS, 330., 700., 270., false), (DAMM, 0., 834., 240., false), (NACKROS, -240., 790., 74., true)], &[]],
+        Hund => [&[], &[(BUSKE_REN, 110., 802., 250., true), (BUSKE_REN, 335., 804., 312., false), (BUSKE_REN, 580., 805., 236., true), (GRAS, 40., 807., 170., true), (GRAS_BLOM, 240., 808., 180., false), (GRAS, 470., 808., 200., false)]],
+        Get => [&[(TRAD, -140., 792., 690., false), (STANGSEL_KORT, 780., 790., 236., false), (STANGSEL_KORT, 1233., 790., 236., false), (STANGSEL_KORT, 1686., 790., 236., false)], &[(BUSKE_REN, 210., 802., 236., true), (BUSKE_REN, 475., 804., 318., false), (BUSKE, 730., 805., 250., true), (GRAS, 150., 807., 170., true), (GRAS_BLOM, 350., 808., 190., false), (GRAS, 580., 808., 210., false)]],
     }
 }
 

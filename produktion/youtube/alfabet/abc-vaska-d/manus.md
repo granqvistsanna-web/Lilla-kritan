@@ -102,6 +102,10 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **`f2`:** hörnen kommer i ordningen höger, mitten, vänster. *"Väskan är full."* sägs när locket är stängt.
 - **`5d`:** *"Det är ju en dyna!"* sägs i närbilden, inte före den.
 - **`g6`:** älgen skuttar upp på dynan i stället för att sätta sig ner på den bakifrån.
+- **`g7`:** älgen lyfter 150 px, inte högst 60. I den vida bilden på kullen syntes 60 px inte.
+- **`2x`:** dominoraden ligger bakom älgen, så att klövarna syns.
+- **`4x`, `5x`:** halvnära hela slaget, så att hjärtanas gupp och ratten syns.
+- **`4q`, `5q`:** siluetterna är röda, och dynans har knappen och vecken som papperslinjer.
 - Repliker och ordning är annars som ovan. Tiderna står i [`../abc-vaska/d/src/film.rs`](../abc-vaska/d/src/film.rs).
 
 ## Att lösa i bygget
