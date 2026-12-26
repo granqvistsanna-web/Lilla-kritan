@@ -1,5 +1,5 @@
 {
- "at": 1798260400,
+ "at": 1798260739,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798257439,
    "start": 1798257454,
    "slut": 1798257628,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
-   "vad": "sätter ihop",
-   "koad": 1798257439,
-   "start": 1798257455,
-   "slut": 1798257607,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/077-01-pl/boken",
    "vad": "kort bit",
    "koad": 1798259802,
-   "start": 1798259938
+   "start": 1798259938,
+   "slut": 1798260739,
+   "kod": 0
   }
  ]
 }
