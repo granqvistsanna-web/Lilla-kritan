@@ -1,14 +1,6 @@
 {
- "at": 1798268624,
+ "at": 1798268645,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798267876,
-   "start": 1798267921,
-   "slut": 1798267948,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
    "koad": 1798268567,
-   "start": 1798268567
+   "start": 1798268567,
+   "slut": 1798268644,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
