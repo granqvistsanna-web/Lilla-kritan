@@ -1,14 +1,6 @@
 {
- "at": 1798270083,
+ "at": 1798270088,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798269531,
-   "start": 1798269531,
-   "slut": 1798269552,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -93,7 +85,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798269955,
-   "start": 1798269956
+   "start": 1798269956,
+   "slut": 1798270088,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
