@@ -1,5 +1,5 @@
 {
- "at": 1798244589,
+ "at": 1798244733,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
@@ -7,14 +7,6 @@
    "koad": 1798242557,
    "start": 1798242648,
    "slut": 1798243460,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798242718,
-   "start": 1798242974,
-   "slut": 1798242989,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/064-en/boken --en",
    "vad": "kort bit",
    "koad": 1798243721,
-   "start": 1798243932
+   "start": 1798243932,
+   "slut": 1798244733,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-ny.mp4",
