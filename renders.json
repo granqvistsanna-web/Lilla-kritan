@@ -1,14 +1,6 @@
 {
- "at": 1798254471,
+ "at": 1798254499,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/scen/075-pl/boken",
-   "vad": "kort bit",
-   "koad": 1798252427,
-   "start": 1798252427,
-   "slut": 1798252638,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
    "vad": "kort bit",
@@ -93,7 +85,9 @@
    "text": "produktion/youtube/shorts/sprak/scen/076-en/boken --en",
    "vad": "kort bit",
    "koad": 1798254036,
-   "start": 1798254036
+   "start": 1798254036,
+   "slut": 1798254499,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
