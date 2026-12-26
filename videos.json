@@ -24550,5 +24550,13 @@
   "file": "produktion/da2/intro/dinoland-intro-f-och-i.mp4",
   "status": "granska",
   "name": "Dinolands intro I, med flygödlan över dalen"
+ },
+ "dinoland-intro-j": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-j-1226-0329.mp4",
+  "duration": 15.0,
+  "rendered": "2026-12-26 03:29 (Först dagens intro (F), sedan J från 0:07,5. Lågt över dammen med glitter: trollsländan flyger över vattnet, dinorna går på stranden, sedan upp i himlen.)",
+  "file": "produktion/da2/intro/dinoland-intro-f-och-j.mp4",
+  "status": "granska",
+  "name": "Dinolands intro J, från dammen"
  }
 }
