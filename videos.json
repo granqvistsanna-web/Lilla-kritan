@@ -21334,9 +21334,11 @@
   "duration": 241.4,
   "rendered": "2026-12-26 19:41 (Nya ansiktsuttryck på båda dinorna, rosa dinons kinder mycket svaga. Intro, kort och ljud som förut. Inte uppladdad på YouTube)",
   "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en-uttryck.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "Dinoland 1 engelska (Dinon vill ha frukt)",
-  "approved": 1798113606344
+  "approved": 1798113606344,
+  "publish": "2027-01-18 09:00",
+  "youtube": "https://youtu.be/YWsLYdUQo54"
  },
  "022-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/022-de-1224-0935.mp4",
