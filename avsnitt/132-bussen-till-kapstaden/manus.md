@@ -6,7 +6,7 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är skrivet och väntar på Sanna.** Inget är byggt, inga bilder är gjorda och rösten är inte inspelad. Fråga före krediter.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Bygget pågår: bilder, dockor, ljud och kod görs fram till en förhandsvisning med Malins rader som text. Rösten är beställd: Sanna skrev 27/12 *"Spela in rösten för 130–132 också 28 dec"*, och de fem `rost-*.txt` ligger i inspelningskön (`produktion/youtube/inspelning-2026-12-28/alla.py`, 28/12 kl. 16.30, 1 995 tecken, en gång var). **`rost-*.txt` får inte ändras.** Omtagningar kräver ett nytt ja. När `produktion/ljud-original/roster/bussen-till-kapstaden/tagning-1…5.mp3` finns: dela dem vid pauserna med `verktyg/dela-tagning.py` och kör `langder.py`.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Klippgrävling** är ordet Malin säger. Djuret heter också klipphyrax. Klippgrävling låter som ett djur för ett barn och går att säga, men det är ingen grävling.
@@ -17,23 +17,22 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 - **Bussen är framme vid Taffelberget**, samma berg som vid stopp 4 och i introts ikon, som planen säger. Molnduken ligger kvar.
 - **Blomman har inget namn.** Det är Sydafrikas stora rosa blomma (protean), men ordet säger inte ett barn något.
 
+**Inget flyter på vattnet** (Sanna 27/12 om 127): husen, buskarna, fyren, stenarna och berget står på sand med strandkant och skugga, aldrig framför havet så att de ser ut att stå i det. **Mat som står framme ligger på ett fat**, också skorpan i återblicken.
+
 **Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`).
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Frågor till Sanna:**
-1. Är manuset godkänt?
-2. Klippgrävling eller klipphyrax?
-3. Får rösten spelas in? Fem tagningar, tecknen står under Rösten.
+**Frågor till Sanna:** inga just nu. Rösten är besvarad 27/12, se överst.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | skrivet 2026-12-27, väntar på Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Lager, djur och saker | pågår: pärlhönan klar, resten står i Flows kö | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
 | 5 · Ljud | inte börjat. Pärlhönans läte och vågor söks på Openverse (CC0/BY). Klippgrävlingen får ett litet mjukt pip | |
 | 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
 
@@ -233,10 +232,10 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 
 ## Att göra
 
-1. **Sannas svar** på manuset och på ordet klippgrävling.
-2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
+1. ✅ Sannas svar på manuset (27/12). Klippgrävling står.
+2. **Bilder:** listan och prompterna i [`bildlista.md`](bildlista.md).
 3. **Bygget:** en ny `kapstaden.rs` efter `paris.rs`. Molnet över kanten provas först som en kort bit, för hela resan hänger på det.
-4. **Röst**, efter ett ja om krediter.
+4. **Röst:** i inspelningskön 28/12 kl. 16.30. Sedan delas tagningarna, `langder.py` mäter de riktiga längderna och filmen renderas om med dem.
 
 ## Regelkoll
 

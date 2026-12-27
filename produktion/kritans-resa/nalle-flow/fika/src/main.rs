@@ -30,7 +30,7 @@ fn bump(t: f64, t0: f64, d: f64) -> f64 { let x = (t - t0) / d; if (0. ..=1.).co
 fn fonster(t: f64, a: f64, b: f64, d: f64) -> f64 { mjuk((t - a) / d) - mjuk((t - b) / d) }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Liv { Sylt, Vander, Sparvar, Varm, Gungar, Dricker, Dalar, Vaxer, Vilar, Regnar, Lyfter, Sitter, Lera, Vass, Kryper, Snacka, Sjogras, Fiskar, Gras, Appeltrad, Damm, Sten, Sover, Anga, Kastanj, Fonster, Vickar, Tussar, Under, Smulor, Krage, Svanbo, Bulle, Smultron, Hydda }
+enum Liv { Sylt, Vander, Sparvar, Varm, Gungar, Dricker, Dalar, Vaxer, Vilar, Regnar, Lyfter, Sitter, Lera, Vass, Kryper, Snacka, Sjogras, Fiskar, Gras, Appeltrad, Damm, Sten, Sover, Anga, Kastanj, Fonster, Vickar, Tussar, Under, Smulor, Krage, Svanbo, Bulle, Smultron, Tag }
 pub struct Sak { bild: &'static str, kontur: &'static str, wh: [f64; 2], s: f64, mitt: [f64; 2], botten: &'static str, platta: &'static str, plr: [f64; 2], linje: &'static str,
     rit: f64, vanta: [f64; 2], liv: Liv, fraga: f64, namn: f64, fakta: f64 }
 /// formlekens saker, till höger om nallen (huvudet slutar vid x ca 560). fraga, namn, fakta: replikernas längd
@@ -80,7 +80,7 @@ impl Fika {
             let pop = fyll[1] + 0.4;
             let namn = pop + 0.25;
             let liv = namn + k.namn + 0.3;
-            let fakta = liv + match k.liv { Liv::Vander => berlin::VANT, Liv::Sparvar => berlin::INNE, Liv::Dricker => 2.3, Liv::Vilar => isen::VILAR + 0.2, Liv::Sitter => djungeln::SITTER + 0.35, Liv::Lyfter => 1.0, Liv::Vass => 0.8, Liv::Kryper => floden::LAGD + 0.3, Liv::Fiskar => havet::FRAMME, Liv::Damm => hagen::FRAMME, Liv::Sover => madagaskar::FRAMME, Liv::Kastanj => paris::RULLAT, Liv::Fonster => paris::FRAMME, Liv::Hydda => stockholm::FRAMME, Liv::Tussar => 0.4, Liv::Under => tokyo::FRAMME, Liv::Smulor => 1.4, Liv::Krage => kopenhamn::UPPE, Liv::Svanbo => kopenhamn::FRAMME, _ => 0.6 };
+            let fakta = liv + match k.liv { Liv::Vander => berlin::VANT, Liv::Sparvar => berlin::INNE, Liv::Dricker => 2.3, Liv::Vilar => isen::VILAR + 0.2, Liv::Sitter => djungeln::SITTER + 0.35, Liv::Lyfter => 1.0, Liv::Vass => 0.8, Liv::Kryper => floden::LAGD + 0.3, Liv::Fiskar => havet::FRAMME, Liv::Damm => hagen::FRAMME, Liv::Sover => madagaskar::FRAMME, Liv::Kastanj => paris::RULLAT, Liv::Fonster => paris::FRAMME, Liv::Tag => stockholm::FRAMME, Liv::Tussar => 0.4, Liv::Under => tokyo::FRAMME, Liv::Smulor => 1.4, Liv::Krage => kopenhamn::UPPE, Liv::Svanbo => kopenhamn::FRAMME, _ => 0.6 };
             let mut slut = fakta + k.fakta + 0.9;
             let ut = [f0, f0 + 0.8];                                    // kritan är borta när saken är ifylld
             if i == 0 { slut += if tokyo || hav || mada || paris || kph || sth || be { 1.7 } else { 0.6 }; }                                   // nallen njuter av värmen en stund till
@@ -137,7 +137,8 @@ impl Fika {
             Liv::Vickar => vrid = tokyo::vick(u),
             Liv::Tussar | Liv::Under => {}
             Liv::Smultron => skev = stockholm::vaj(u),
-            Liv::Bulle | Liv::Hydda => {}
+            Liv::Bulle => {}
+            Liv::Tag => if u > 0. { return Svgr::empty(); },                            // stockholm::tag ritar det när det rullar
             Liv::Krage => skev = kopenhamn::vaj(u),
             Liv::Vander => vrid = berlin::vander(u),
             Liv::Sylt | Liv::Sparvar => {}
@@ -238,14 +239,15 @@ impl Video for Fika {
             // teckningen sitter på duken: den följer med upp när gardinen rullas upp. Listen i ljust trä är fönsterlistens färg
             let dy = -922. * (1. - g);
             let lagd = if !nere { Svgr::empty() } else {
-                let extra = match k.liv { Liv::Sparvar => berlin::sparvar(t, self.tid[i].liv, ctx), Liv::Varm => self.varme(t), Liv::Under => tokyo::under(self.groda.as_ref(), t, self.tid[i].liv, ctx), Liv::Regnar => djungeln::regn(t, self.tid[i].liv, self.tid[i].slut), Liv::Vass => floden::vatten(t, self.tid[i].liv, false), Liv::Fiskar => havet::fiskar(t, self.tid[i].liv, ctx), Liv::Hydda => stockholm::vatten(t, self.tid[i].liv), Liv::Krage => kopenhamn::kompis(t, self.tid[i].liv, ctx), _ => Svgr::empty() };
-                let ovan = match k.liv { Liv::Sylt => berlin::sylt(t, self.tid[i].liv), Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Tussar => tokyo::tussar(t, self.tid[i].liv, ctx), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), Liv::Sitter => djungeln::hoppar(self.groda.as_ref(), t, self.tid[i].liv, k, ctx), Liv::Lera => floden::fotspar(t, self.tid[i].liv), Liv::Snacka => havet::glans(t, self.tid[i].liv, ctx), Liv::Sten => madagaskar::solsken(t, self.tid[i].liv, ctx), Liv::Sover => madagaskar::sover(t, self.tid[i].liv, ctx), Liv::Anga => paris::anga(t, self.tid[i].liv), Liv::Kastanj => paris::kastanj(t, self.tid[i].liv, ctx), Liv::Fonster => paris::sover(t, self.tid[i].liv, ctx), Liv::Hydda => stockholm::baver(t, self.tid[i].liv, ctx), Liv::Smulor => kopenhamn::smulor(t, self.tid[i].liv, ctx), Liv::Krage => kopenhamn::gras(t, self.tid[i].liv, ctx), Liv::Svanbo => kopenhamn::svanbo(t, self.tid[i].liv, ctx), Liv::Damm => hagen::simmar(self.groda.as_ref(), t, self.tid[i].liv, ctx), Liv::Appeltrad => hagen::applen(t, self.tid[i].liv, ctx), Liv::Vass => floden::vatten(t, self.tid[i].liv, true), Liv::Kryper => floden::kryper(self.groda.as_ref(), t, self.tid[i].liv, ctx), _ => Svgr::empty() };
+                let extra = match k.liv { Liv::Sparvar => berlin::sparvar(t, self.tid[i].liv, ctx), Liv::Varm => self.varme(t), Liv::Under => tokyo::under(self.groda.as_ref(), t, self.tid[i].liv, ctx), Liv::Regnar => djungeln::regn(t, self.tid[i].liv, self.tid[i].slut), Liv::Vass => floden::vatten(t, self.tid[i].liv, false), Liv::Fiskar => havet::fiskar(t, self.tid[i].liv, ctx), Liv::Krage => kopenhamn::kompis(t, self.tid[i].liv, ctx), _ => Svgr::empty() };
+                let ovan = match k.liv { Liv::Sylt => berlin::sylt(t, self.tid[i].liv), Liv::Dricker => fframes::svgr!(<g>{self.ringar(t, NABB)}{self.fagel(t, ctx)}</g>), Liv::Tussar => tokyo::tussar(t, self.tid[i].liv, ctx), Liv::Dalar => isen::flingor(t, self.tid[i].liv - 0.3, ctx), Liv::Vilar => isen::salen(t, self.tid[i].liv, ctx), Liv::Sitter => djungeln::hoppar(self.groda.as_ref(), t, self.tid[i].liv, k, ctx), Liv::Lera => floden::fotspar(t, self.tid[i].liv), Liv::Snacka => havet::glans(t, self.tid[i].liv, ctx), Liv::Sten => madagaskar::solsken(t, self.tid[i].liv, ctx), Liv::Sover => madagaskar::sover(t, self.tid[i].liv, ctx), Liv::Anga => paris::anga(t, self.tid[i].liv), Liv::Kastanj => paris::kastanj(t, self.tid[i].liv, ctx), Liv::Fonster => paris::sover(t, self.tid[i].liv, ctx), Liv::Tag => stockholm::tag(t, self.tid[i].liv, ctx), Liv::Smulor => kopenhamn::smulor(t, self.tid[i].liv, ctx), Liv::Krage => kopenhamn::gras(t, self.tid[i].liv, ctx), Liv::Svanbo => kopenhamn::svanbo(t, self.tid[i].liv, ctx), Liv::Damm => hagen::simmar(self.groda.as_ref(), t, self.tid[i].liv, ctx), Liv::Appeltrad => hagen::applen(t, self.tid[i].liv, ctx), Liv::Vass => floden::vatten(t, self.tid[i].liv, true), Liv::Kryper => floden::kryper(self.groda.as_ref(), t, self.tid[i].liv, ctx), _ => Svgr::empty() };
                 fframes::svgr!(<g opacity={kvar}>{extra}{self.sak(i, t, ctx)}{ovan}</g>)
             };
             let fonster = ctx.get_image("buss-fonster-ny.png").map(|im| { let (fx, fy) = (1848. / 1661., 940. / 827.); fframes::svgr!(<image href={im.href()} x={36. - 129. * fx} y={30. - 125. * fy} width={1920. * fx} height={1080. * fy} preserveAspectRatio="none" />) });
             let krita = if nere { fframes::svgr!(<g>{self.kritan.rita(ctx, t)}</g>) } else { Svgr::empty() };
+            // masken slutar i listens underkant, y 966 (27/12: med höjden 940 syntes teckningens ljusa oval som en strimma under listen)
             fframes::svgr!(<g>
-                <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="940" rx="60" /></clipPath>
+                <clipPath id="gardinen"><rect x="36" y="30" width="1848" height="936" rx="60" /></clipPath>
                 <g clip-path="url(#gardinen)"><g transform={format!("translate(0 {dy:.1})")}>
                     <rect x="36" y="966" width="1848" height="12" fill="#5A3A22" opacity="0.16" />
                     <rect x="36" y="-900" width="1848" height="1840" fill={botten} />

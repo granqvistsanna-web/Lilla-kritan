@@ -14,7 +14,7 @@ Oj, skålen är tom! 🥛 | Leoparden mjölkar kon i boken | lilla kritan
 ```
 Katten är hungrig, men skålen är tom. Mjölk får vi av kon! Men vad ska mjölken vara i? Kritan ritar en hink. Tack, kritan!
 
-Hela avsnittet: https://youtu.be/-7fapYvxIuA
+Hela avsnittet: https://youtu.be/8Awb6lAfNYs
 
 #shorts #lillakritan
 ```
@@ -29,7 +29,7 @@ Kon vill äta först! 🐄 | Leoparden mjölkar kon i boken | lilla kritan
 ```
 Kan vi få lite mjölk, kon? Men kon går iväg. Hon vill äta lite först! Leoparden ger henne hö, och mmm, kon äter.
 
-Hela avsnittet: https://youtu.be/-7fapYvxIuA
+Hela avsnittet: https://youtu.be/8Awb6lAfNYs
 
 #shorts #lillakritan
 ```

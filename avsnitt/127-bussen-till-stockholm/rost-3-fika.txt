@@ -10,7 +10,7 @@
 33-smultron  [happy] Smultron!
 34-vaxer-bland-stenarna  [warm] Smultronen växer bland stenarna.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-36-en-hydda  [happy] En hydda!
-37-har-bor-bavern  [warm] Här bor bävern.
+36-ett-tag  [happy] Ett tåg!
+37-taget-under-marken  [warm] Tåget kör under marken.
 38-tack-kritan  [happy] Tack, kritan!
 39-nu-aker-vi  [cheerful] Nu åker vi!

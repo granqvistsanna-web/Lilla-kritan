@@ -209,7 +209,7 @@ function poseR(t, k, E) {
   if (E.grav > 0) { const g = Math.sin(2 * PI * 2.4 * t); BENLYFT('frontLeg.L_01', 'frontLwr.L', 0.95 * E.grav * Math.max(0, g)); BENLYFT('frontLeg.R_01', 'frontLwr.R', 0.95 * E.grav * Math.max(0, -g)); }   // framfötterna gräver varannan gång
   if (E.spark) { const w = E.spark; BENLYFT('rearLeg.L_01', 'rearHorselink.L', w * (0.5 + 0.5 * Math.sin(2 * PI * 2.6 * t))); BENLYFT('rearLwr.R', 'rearHorselink.R', w * (0.5 - 0.5 * Math.sin(2 * PI * 2.6 * t))); }   // bakbenen sparkar mot väggen
   DEL(12 * huk - 10 * k.luft + 40 * k.hal + (E.nick ?? 0), 38 - (E.vand ?? 12), E.sned ?? 0); vrid('chest', 5 * RG * huk + 1.6 * RG * Math.sin(2 * PI * t / 3.1), 0, 0);
-  SVR.forEach((n, i) => vrid(n, -k.sva * 0.7 + (E.svUpp ?? 0) + (E.spring !== undefined ? SVX_[i] : 0), 6 * RG * Math.sin(2 * PI * t / 2.3 - 0.6 * i) + (E.vift ?? 0) * 17 * RG * Math.sin(2 * PI * 1.15 * t - 0.7 * i), 0));
+  SVR.forEach((n, i) => vrid(n, -k.sva * 0.7 + (E.svUpp ?? 0) + (E.flakt ?? 0) * (0.36 + 0.3 * Math.sin(2 * PI * FLF(t) - 0.5 * i)) + (E.spring !== undefined ? SVX_[i] : 0), 6 * RG * Math.sin(2 * PI * t / 2.3 - 0.6 * i) + (E.vift ?? 0) * 17 * RG * Math.sin(2 * PI * 1.15 * t - 0.7 * i) + (E.flakt ?? 0) * 6 * RG * Math.sin(2 * PI * FLF(t) - 0.55 * i), 0));
   const tip = (E.tip ?? 0) - k.lut; hel.rotation.y = k.rot; hel.rotation.x = tip;
   if (k.mark !== null) stallPa(Z0 + k.z, k.mark); else hel.position.set(0, STA_Y + k.y, Z0 + k.z);
   if (E.spring !== undefined) hel.position.y += 0.075 * E.sv * Math.abs(Math.sin(2 * PI * E.spring + 0.4)) ** 1.5;   // svävet i varje språng
@@ -272,23 +272,32 @@ const RB = -6.4, RD = -3.3;   // rosa dinons plats på strandkanten vid viken, o
 const KHOPP = [V3(-6.3, 1.85, -3.25), V3(0, 0.76, -4.5)], KDAMM = [V3(-3.6, 0.78, -1.35), V3(0, 0.2, -2.9)];
 let DROPPE, FNYS = 1e9, PUTT = 1e9;
 
-// 1. Rosa dinon kommer gående och flämtar
-{ const a = 0, G1_ = gaR([[2.4, 7.0, -11.1, -8.75]]), ser = 7.15, b = 7.75;
-  scenen({ a, b, kam: [[a, ogon(-8.55, 2.7, 0.95)]], r: t => lage(std(G1_.z(t)), t), er: t => ({ ...G1_.E(t), nick: 13 * (1 - R(t, ser, ser + 0.2)) - 10 * R(t, ser, ser + 0.2) + 3 * flamt(t) * (1 - R(t, ser - 0.2, ser)), vand: 26, svUpp: -0.35 * R(t, ser, ser + 0.25), vift: 0.7 * R(t, ser + 0.1, ser + 0.4) }),
-    br: [[-9, P(-0.6, 0.35, -5), 0.25], [ser, P(-0.2, 0.7, -4), 0.6]], ur: t => { const f = 1 - R(t, ser - 0.15, ser); UT.oppen = f * (0.32 + 0.3 * flamt(t)); UT.somn = 0.35 * f; UT.forv = 0.6 * R(t, ser, ser + 0.15); UT.full = 0.25 * f; }, blinkR: [5.35, 6.6], stegR: [2.4, 7.0, G1_] });
-  sag(5.0, 'a01'); lj(7.2, 'dinon-oj-1', 0.6); T = b; }
+// 1. Ny öppning (Sanna 27/12: "i just dont like the dino walk and the cut to another walk"; beats godkända "Ja, bygg den"): hon sitter och är varm, fläktar sig med svansen, orkar inte mer, får syn på något
+const ZS = -7.9, FL0 = 7.65, FL1 = 10.05, OJ = 11.75, FLF = t => { const u = Math.max(0, Math.min(t, FL1) - FL0); return 1.1 * u + 0.19 * u * u; };   // svansens fas: 1,1 varv/s som ökar till 2,0
+const flakt = t => R(t, FL0 - 0.1, FL0 + 0.35) * (1 - R(t, FL1 - 0.12, FL1 + 0.12)), SITT5 = (t, o = {}) => { const { w = 1, nick = 0, tip = 0, ...x } = o; return { sitt: w, ner: SIT.ner * w, tip: SIT.tip * w + tip, nick, ...x }; };
+let BADH;   // skuttet fram till strandkanten: börjar i bild 2, landar i bild 3
+{ const a = 0, kl = FL1 + 1.2, b = OJ + 0.95, dn = FL1 + 0.12, fm = t => (1 - R(t, FL0 - 0.35, FL0 - 0.1)) + R(t, dn + 0.75, dn + 1.0) * (1 - R(t, OJ - 0.18, OJ)), gl = t => 3 * Math.sin(2 * PI * 0.7 * t);
+  scenen({ a, b, kam: [[a, ogon(ZS - 0.1, 3.1, 0.92)], [kl, ogon(ZS + 0.42, 1.75, 1.15, 0.05)]], r: t => lage(std(ZS), t),
+    er: t => SITT5(t, { nick: 15 * (1 - R(t, FL0 - 0.4, FL0 - 0.05)) + 17 * R(t, dn + 0.05, dn + 0.6) * (1 - R(t, OJ - 0.05, OJ + 0.16)) - 12 * R(t, OJ - 0.05, OJ + 0.16) + 3 * flamt(t) * fm(t) - 6 * flakt(t), vand: 28 + 24 * flakt(t) + gl(t) * flakt(t), sned: 5 * flakt(t) * Math.sin(2 * PI * 0.55 * (t - FL0)), flakt: flakt(t), tryck: puls(t, dn, 0.45), svUpp: 0.22 * R(t, OJ - 0.02, OJ + 0.2) }),
+    br: [[-9, P(-0.6, 0.35, -5), 0.25], [FL0 - 0.3, KAMMAL, 0.3], [FL1, P(-0.6, 0.35, -5), 0.25], [OJ - 0.05, P(-0.2, 0.8, -3), 0.6]],
+    ur: t => { const f = fm(t); UT.oppen = f * (0.32 + 0.3 * flamt(t)) + 0.5 * pl(t, dn + 0.15, dn + 0.8, 0.12) + 0.22 * pl(t, OJ - 0.02, OJ + 0.6, 0.1); UT.somn = 0.35 * f; UT.leende = flakt(t); UT.glad = 0.45 * flakt(t); UT.full = 0.8 * f + 0.5 * pl(t, dn - 0.05, dn + 0.25, 0.1); UT.forv = 0.5 * pl(t, FL0 - 0.35, FL0 + 0.1, 0.12) + 0.5 * R(t, OJ - 0.03, OJ + 0.1); }, blinkR: [6.5, FL0 - 0.4, FL0 + 1.2, dn + 0.9, OJ - 0.16], tuva: dn, damm: [[dn, ZS - 1.0, 0, 0.45, 7]] });
+  sag(5.75, 'a01'); lj(5.2, 'flamt-2', 0.35);
+  for (let n = 1, t = FL0 + 0.1; t < FL1; t += 1 / 240) if (Math.floor(FLF(t) + 0.25) >= n) { lj(t - 0.08, `swoosh-${n % 3 + 1}`, 0.2 + 0.03 * n, { langd: 0.4, fade: 0.15 }); n++; }
+  lj(dn - 0.02, 'duns-2', 0.45); lj(dn + 0.15, 'dinon-pust-1', 0.6, { langd: 1.0, fade: 0.3 }); lj(OJ, 'dinon-oj-1', 0.6, { fran: 0.2, fadeIn: 0.04, langd: 0.47, fade: 0.1 }); T = b; }
 
-// 2. I ögonhöjd vid stranden: hon travar fram, får syn på dammen och trampar av iver (Sanna 26/12: "remove tankebubbla")
-{ const a = T, st = a + 0.95, z0 = -8.9, z1 = -7.6, sp = t => z0 + (z1 - z0) * _ramp((t - a + 0.25) / (st - a + 0.25), 0.3), bu = st + 0.45, m = sag(bu + 1.3, 'a02'), b = m + 0.55, tr = t => pl(t, bu + 0.55, bu + 1.65, 0.3) + pl(t, m - 1.5, b + 1, 0.35);
-  scenen({ a, b, kam: [[a, [V3(-4.1, 0.5, -5.55), V3(0, 1.0, -7.05)]]], r: t => lage(std(sp(t)), t), er: t => ({ spring: (sp(t) - z0) / 0.54, sv: Math.min(1, Math.abs(sp(t + 0.02) - sp(t - 0.02)) / 0.04 / 0.35), nick: -4 - 8 * pl(t, bu, bu + 0.6, 0.2) + 5 * tr(t) * Math.sin(2 * PI * 1.5 * t), vand: 20 + 12 * R(t, bu + 0.3, bu + 0.8), vift: 0.35 * R(t, st, st + 0.3) + 0.75 * R(t, bu + 0.4, bu + 0.8), tramp: t > st + 0.1 ? tr(t) : 0, sned: 4 * Math.sin(2 * PI * 0.5 * (t - bu)) * R(t, bu + 0.3, bu + 0.8) }),
-    br: [[-9, P(-0.2, 0.55, -3), 0.5], [bu - 0.1, P(-0.3, 0.1, -3.4), 0.6], [bu + 1.35, KAMMAL, 0.45], [m - 1.75, P(-0.3, 0.1, -3.4), 0.6]], ur: t => { UT.leende = 1 - 0.8 * pl(t, bu, bu + 0.55, 0.15); UT.forv = 0.75 * pl(t, bu - 0.05, bu + 0.6, 0.15); UT.oppen = 0.4 * pl(t, bu, bu + 0.6, 0.15) + 0.3 * pl(t, m - 1.5, m - 0.5, 0.2); UT.glad = t > m - 0.75 ? 1 : 0.45; }, blinkR: [bu - 0.12, bu + 1.4, m - 1.7], stomm: [a, st, t => (sp(t) - z0) / 0.54] });
-  lj(bu + 0.3, 'dinon-glad-1', 0.6); T = b; }
+// 2. Det hon såg: dammen, från marken så att det inte syns att den är torr. Sedan hon: där vill hon bada. Hon reser sig och skuttar fram, och klippet ligger mitt i skuttet
+{ const a = T, PAUS = 1.74, m0 = a + 0.4, c = m0 + PAUS + 0.35, m1 = c + 0.3, m = m1 + ROST_L['a02-dammen'] - PAUS, up = m - 0.35, h0 = up + 0.72; BADH = hopp(h0, 0.5, RB, { bage: 0.26, sats: 0.3, vikt: 0.7 }); const H = [pa(ZS), BADH], b = h0 + 0.3, w = t => 1 - R(t, up, up + 0.42);
+  MALIN.push([m0, 'a02-dammen', PAUS, 0], [m1, 'a02-dammen', ROST_L['a02-dammen'] - PAUS, PAUS]);
+  scenen({ a, b, kam: [[a, [V3(-8.3, 0.13, -5.3), V3(0, 1.0, -5.3)]], [c, ogon(ZS + 0.35, 2.75, 0.98, 0.1)]], r: t => lage(H, t),
+    er: t => SITT5(t, { w: w(t), nick: -8 + 7 * puls(t, m1 + 0.25, 0.5), vand: 22 + 14 * pl(t, m1 - 0.1, m - 0.4, 0.3), vift: 1.1 * R(t, c - 0.2, c + 0.2), sned: 4 * Math.sin(2 * PI * 0.5 * (t - c)) }),
+    br: [[-9, P(-0.3, 0.3, -3.4), 0.5], [m1, KAMMAL, 0.4], [m - 0.6, P(-0.3, 0.3, -3.4), 0.5]], ur: t => { UT.leende = 1; UT.glad = (t > m1 + 0.5 && t < up) || t > h0 - 0.2 ? 1 : 0.45; UT.forv = 0.5 * (1 - R(t, m1 + 0.2, m1 + 0.5)); UT.oppen = 0.35 * pl(t, m1 + 0.1, m1 + 0.7, 0.12); }, blinkR: [m1 + 0.4] });
+  lj(c + 0.05, 'dinon-glad-1', 0.5); lj(h0, 'dino-hopp-2', 0.5); lj(h0 + 0.5, 'dino-landa-1', 0.55); T = b; }
 
 // 3. Snett uppifrån: dammen är tom. Hon blundar av lycka och hoppar
 const gupp = (e, a, f, d) => e > 0 ? a * Math.sin(2 * PI * f * e) * Math.exp(-d * e) : 0;   // kroppen guppar i vattnet efter ett plask
 let HOPPA;   // samma hopp igen i akt 2
 const BAD = h => [pa(RB), hopp(h, 0.72, RD, { bage: 0.62, sats: 1.0 })];
-{ const a = T, h = a + 1.75, l = h + 0.72, H = BAD(h), b = l + 1.0; HOPPA = t => ({ vift: 1.2 * R(t, 0.1, 0.4) * (1 - R(t, 1.55, 1.75)), svUpp: -0.3 * pl(t, 1.7, 2.5, 0.2), vand: 26 });
+{ const a = T, h = a + 1.95, l = h + 0.72, H = [pa(ZS), BADH, hopp(h, 0.72, RD, { bage: 0.62, sats: 1.0 })], b = l + 1.0; HOPPA = t => ({ vift: 1.2 * R(t, 0.1, 0.4) * (1 - R(t, 1.55, 1.75)), svUpp: -0.3 * pl(t, 1.7, 2.5, 0.2), vand: 26 });
   scenen({ a, b, kam: [[a, KHOPP]], r: H, er: t => ({ ...HOPPA(t - a), huk: 0.25 * puls(t, l + 0.05, 0.5) }), br: [[-9, P(-0.3, 0.3, -2), 0.3]], ur: t => { UT.glad = t < l - 0.05 ? 1 : 0; UT.leende = 1 - R(t, l, l + 0.15); UT.forv = 0.8 * R(t, l + 0.1, l + 0.2); UT.oppen = 0.6 * pl(t, h, l, 0.12); }, blinkR: [l + 0.62], damm: [[l - 0.02, RD, BOT(RD), 1.15, 18], [l + 0.12, RD + 0.4, BOT(RD), 0.7, 9]], tuva: l });
   lj(a + 0.35, 'dinon-glad-2', 0.6); lj(h, 'dino-hopp-1', 0.9); lj(h + 0.05, 'swoosh-1', 0.4); lj(l - 0.03, 'duns-1', 1.3); lj(l, 'stam-duns-1', 0.5); T = b; }
 
@@ -638,7 +647,7 @@ function dropparna(t, s) { let h = ''; if (s.droppe) { const D = DROPPE, [x, y] 
   if (s.drypp && t > s.drypp[0] && t < s.drypp[1]) { const K_ = [[() => MUNR.clone().add(new THREE.Vector3(0, -0.09, 0)), 0.85, 0], [() => OG.r.clone().add(new THREE.Vector3(-0.05, -0.2, -0.22)), 1.15, 0.4]]; if (s.dryppL) K_.push([() => lillaMun().add(new THREE.Vector3(0, -0.07, 0)), 0.9 / s.dryppL, 0.2], [() => OG.l.clone().add(new THREE.Vector3(-0.08, -0.12, 0.14)), 1.2 / s.dryppL, 0.6]); for (const [f, T_, o] of K_) { const u = ((t + o) % T_ + T_) % T_, p = f(), [x, y] = tillBild(p), m = m1080(p), hang = Math.min(0.35, T_ * 0.45); if (u < hang) h += droppe(x, y, 0.017 * m * u / hang); else { const e = u - hang; if (e < 0.42) h += droppe(x, y + 3.2 * e * e * m, 0.017 * m, 0, 1 - R(e, 0.32, 0.42)); } } }   // droppar från hakan
   return h; }
 
-const lyftT = t => { let d = 9; for (const s of SC) if (s.tuva !== undefined && t >= s.tuva) d = t - s.tuva; TUVOR.forEach((m, i) => { m.material.rotation = 0.045 * Math.sin(2 * PI * 0.28 * t + 0.6 * m.position.z) + 0.02 * Math.sin(2 * PI * 0.61 * t + i) + 0.12 * Math.sin(2 * PI * 4.5 * d + i) * Math.exp(-5 * d) * (d < 1.2 ? 1 : 0); }); };
+const lyftT = t => { let d = 9; for (const s of SC) if (s.tuva !== undefined && t >= s.tuva) d = t - s.tuva; TUVOR.forEach((m, i) => { m.material.rotation = 0.045 * Math.sin(2 * PI * 0.28 * t + 0.6 * m.position.z) + 0.02 * Math.sin(2 * PI * 0.61 * t + i) + 0.12 * Math.sin(2 * PI * 4.5 * d + i) * Math.exp(-5 * d) * (d < 1.2 ? 1 : 0) + 0.09 * flakt(t) * Math.sin(2 * PI * FLF(t) - 0.9 * i); }); };
 
 const MASK = lager(), ANS = lager();
 function bara(objs, till) { const bg = scen.background, dolda = scen.children.filter(o => o.visible && !o.isLight && !objs.includes(o)); dolda.forEach(o => o.visible = false); scen.background = null; r.shadowMap.autoUpdate = false; r.setClearColor(0, 0); r.render(scen, kam);
@@ -682,10 +691,9 @@ function titel(t) { const [cx, cy0] = tillBild(TP), cy = cy0 - 20 - 260 * mjukk(
 window.DURATION = T;
 for (const s of SC) { if (s.stomm) { const [a, b, x] = s.stomm; let n = 0; for (let t = a; t < b; t += 1 / 240) if ((x(t + 1 / 240) - x(t)) * 240 > 0.8 && [0.25, 0.67].some(f => Math.floor(x(t + 1 / 240) - f) > Math.floor(x(t) - f))) { lj(t, `dino-steg-${n % 4 + 1}`, 0.42 * (n % 2 ? 0.8 : 1)); n++; } }
   if (s.stegR) { const [a, b, g] = s.stegR; let n = 0; for (let t = a + PER_R / 4; t < b - 0.2; t += PER_R / 2) lj(t, `dino-steg-${n++ % 4 + 1}`, n % 2 ? 0.36 : 0.28); } }
-{ const MU = 'assets/ljud/musik/dino/', add = o => L_.push(o); add({ t: 0, fil: MU + 'dino-jingel-b.m4a', vol: 0.38 }); add({ t: INTRO + 2.4, fil: MU + 'dino-badd.m4a', vol: 0.2, langd: HEJ - INTRO - 1.9, loop: true, fadeIn: 2, fade: 1.5 }); add({ t: HEJ, fil: MU + 'dino-slut.m4a', vol: 0.45, langd: T - HEJ, fadeIn: 0.8, fade: 1.5 });
+{ const MU = 'assets/ljud/musik/dino/', add = o => L_.push(o); add({ t: 0, fil: MU + 'dino-jingel-b.m4a', vol: 0.38 }); { const t = INTRO + 1.2; add({ t, fil: MU + 'dino-badd.m4a', vol: 0.2, langd: HEJ + 0.5 - t, loop: true, fadeIn: 1.4, fade: 1.5 }); }   /* bädden börjar under jingelns slut, annars blir det tyst 6,3–7,3 s */ add({ t: HEJ, fil: MU + 'dino-slut.m4a', vol: 0.45, langd: T - HEJ, fadeIn: 0.8, fade: 1.5 });
   add({ t: 0, fil: EFF + 'dino-natur/dino-natur-1.m4a', vol: 0.1, langd: RING_T + 1.5, loop: true, fadeIn: 1, fade: 1.5 }); lj(0.2, 'fagelkvitter-1-stark', 0.5, { langd: INTRO + 1.5, fadeIn: 0.8, fade: 1.2 }); lj(NER[0] + 0.1, 'swoosh-1', 0.7); /* ploppen till det gamla introts bokstäver är borta (Sanna 26/12) */
-  for (const t of [3.6, 4.5, 6.1]) lj(t, 'flamt-2', 0.35);
-  if (q.has('rost')) for (const [t, id] of MALIN) add({ t, fil: `produktion/da2/dinon-vill-bada/rost/${id}.m4a`, vol: 2.5 * (ROST_V[id] ?? 1) }); }   // ROST_V: replikernas nivå, uträknad i index.html:s rost-niva.json
+  if (q.has('rost')) for (const [t, id, l, fran] of MALIN) add({ t, fil: `produktion/da2/dinon-vill-bada/rost/${id}.m4a`, vol: 2.5 * (ROST_V[id] ?? 1), ...(fran === undefined ? {} : { fran, langd: l, fade: 0.03 }) });   /* fran: repliken är delad i sin paus */ }   // ROST_V: replikernas nivå, uträknad i index.html:s rost-niva.json
 window.LJUD = L_.filter(c => c.t < T && c.vol > 0.001).sort((a, b) => a.t - b.t);
 window.TIDER = { langd: +T.toFixed(2), malin: MALIN.map(([t, k, l]) => [k, +t.toFixed(2), +(t + l).toFixed(2)]), scener: SC.map((s, i) => [i + 1, +s.a.toFixed(2), +s.b.toFixed(2), s.kam.map(k => +k[0].toFixed(2))]), moln: MOLN.map(M => M.ord), regn: REGN };
 for (const s of SC) for (const F of s.font ?? []) { const M = []; for (let f = F[0]; f < F[1] + 2 * FAKT; f += FAKT) { figurer(Math.min(f, F[1])); const p = munV3(); p.z -= Z0; M.push(p); } FMUN.set(F, M); const G0 = kula(F, F[0] + 0.4), G1 = kula(F, F[1]); for (let f = F[0] + G0.T; f < F[1] + G1.T - 0.1; f += 0.42) SLAG.push([f, F[2], F[3], 0.5]); }

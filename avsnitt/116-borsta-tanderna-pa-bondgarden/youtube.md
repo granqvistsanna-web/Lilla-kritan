@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 116 Borsta tänderna på bondgården
 
-**Texterna godkända av Sanna 2026-12-25.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: `film/116-borsta-tanderna-pa-bondgarden.mp4` (slutfilmen med prenumerera-kortet, 2:51). Miniatyr: `thumbnail/miniatyr-strimma.png` (Flow-hjälten, vald av Sanna 25/12).
+**Texterna godkända av Sanna 2026-12-25.** **Schemalagd på YouTube 24 jan 2027 kl. 12:00:** https://youtu.be/TL7UkpvFvLM (den rättade filmen, bytt 2026-12-27; den gamla, Ll21x1C4jIk, är privat, inte raderad). Kanal: **lilla kritan**. Fil: `film/qa/116-qa.mp4` (slutfilmen med prenumerera-kortet, 2:51). Miniatyr: `thumbnail/miniatyr-strimma.png` (Flow-hjälten, vald av Sanna 25/12).
 
 En sång att borsta till, utan berättare. Borstrundorna går 0:15–2:13, alltså knappt två minuter (1:58), och mellan dem visar djuren tänderna. Därför står det "ungefär två minuter" i texten och inte "i två minuter" i titeln, som är 113:s.
 

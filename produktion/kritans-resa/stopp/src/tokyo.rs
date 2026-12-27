@@ -27,10 +27,10 @@ fn staden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(
 /// allt bakom djuren, i bildens px (1640 × 923), bx: hur långt bakgrunden glidit. Husraden har foten på hus_y
 pub fn stad<'a>(_t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let w = HUS_H * HUSRAD.1;
-    // före dammen, och mellan muren och träden
-    let (slut, igen, slut2) = (rad_x(l[0] - KARPEN.x + 250., 250.), rad_x(l[2] - FAGELN.x + 1700., 1500.), rad_x(l[3] - TRADEN.x - 1500., 700.)); let n2 = ((slut2 - igen) / w).floor().max(0.) as usize;
-    let rad: Vec<f64> = (0..8).map(|i| slut - w * (i as f64 + 1.)).chain((0..n2).map(|i| igen + w * i as f64)).map(|x| x - s * HUS_P).filter(|x| (-w - 20. ..1660.).contains(x)).collect();
-    let trott: Vec<Svgr<'a>> = [(-9000., slut + 26.), (igen - 26., igen + w * n2 as f64 + 26.)].iter().filter_map(|&(a, b)| { let (a, b) = ((a - s * HUS_P).max(-900.), (b - s * HUS_P).min(2600.)); if b - a < 60. { return None; } Some(fframes::svgr!(<g><rect x={a} y={hus_y - 3.} width={b - a} height="27" rx="5" fill="#D9D6CF" /><rect x={a} y={hus_y + 19.} width={b - a} height="7" rx="3" fill="#B0B2B8" /><rect x={a} y={hus_y - 2.} width={b - a} height="20" fill="url(#pner)" /><rect x={a} y={hus_y + 26.} width={b - a} height="14" fill="url(#pner)" opacity="0.7" /></g>)) }).collect();
+    // före dammen, och mellan muren och träden. Raden slutar till vänster om dammens strand, så att inga hus står bakom vattnet (Sanna 27/12 om 127)
+    let (slut, igen, slut2) = (rad_x(l[0] - KARPEN.x - 470., -470.), rad_x(l[2] - FAGELN.x + 1700., 1500.), rad_x(l[3] - TRADEN.x - 1500., 700.)); let n2 = ((slut2 - igen) / w).floor().max(0.) as usize;
+    let rad: Vec<f64> = (0..8).map(|i| slut - w * (i as f64 + 1.)).chain((0..n2).map(|i| igen + w * i as f64)).map(|x| x - s * HUS_P).filter(|x| (-w - 20. ..2800.).contains(x)).collect();
+    let trott: Vec<Svgr<'a>> = [(-9000., slut + 26.), (igen - 26., igen + w * n2 as f64 + 26.)].iter().filter_map(|&(a, b)| { let (a, b) = ((a - s * HUS_P).max(-900.), (b - s * HUS_P).min(2800.)); if b - a < 60. { return None; } Some(fframes::svgr!(<g><rect x={a} y={hus_y - 3.} width={b - a} height="27" rx="5" fill="#D9D6CF" /><rect x={a} y={hus_y + 19.} width={b - a} height="7" rx="3" fill="#B0B2B8" /><rect x={a} y={hus_y - 2.} width={b - a} height="20" fill="url(#pner)" /><rect x={a} y={hus_y + 26.} width={b - a} height="14" fill="url(#pner)" opacity="0.7" /></g>)) }).collect();
     let hus: Vec<Svgr<'a>> = rad.iter().map(|&x| ctx.get_image(HUSRAD.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hus_y - HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#pdis)" />)).into()).collect();
     fframes::svgr!(<g>{defs()}{hus}{trott}</g>)
 }
@@ -38,7 +38,7 @@ pub fn stad<'a>(_t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> S
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Tokyo(Karp), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };
 /// karpen: x är munnen, simmar fram under näckrosbladen. fot = munspetsen
-pub const KARPEN: Stopp = Stopp { djur: "karp", rigg: include_str!("../../../../avsnitt/129-bussen-till-tokyo/dockor/karp/karp-rigg.json"), hojd: 430., fot: KARP_MUN, nos_x: 60., x: 800.,
+pub const KARPEN: Stopp = Stopp { djur: "karp", rigg: include_str!("../../../../avsnitt/129-bussen-till-tokyo/dockor/karp/karp-rigg.json"), hojd: 360., fot: KARP_MUN, nos_x: 60., x: 800.,
     kliv: 360., kliv_d: 2.6, repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R10), ("", R11)], ..GRUND };
 /// tåget: x är nosens spets, bussen rullar `kryp` px i gisspausen
 pub const TAGET: Stopp = Stopp { djur: "tag", x: 560., kliv_d: 2.5, kryp: 230., handling: Handling::Tokyo(Tag), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
@@ -83,16 +83,18 @@ pub fn vila(djur: Djur, t: f64) -> Pose {
 
 // ---- 1: dammen ----
 /// vattenytan där karpens mun bryter igenom, dammens över- och underkant
-const YTA: f64 = 742.;
-const DAMM: [f64; 4] = [-1180., 900., 668., 824.];
+const YTA: f64 = 740.;
+const DAMM: [f64; 4] = [-1180., 900., 650., 930.];   // den främre kanten är nedanför fönstret, så att hela karpen ryms i vattnet
 /// bron och tallen: x från karpens plats, botten, höjd
-const BRON_X: f64 = 210.; const BRON_H: f64 = 250.;
+const BRON_X: f64 = 270.; const BRON_H: f64 = 230.;
 const TALLEN_X: f64 = 690.; const TALLEN_H: f64 = 520.;
 /// en rundad form mellan x a–b och y o–n (superellips), överkanten mjukt ojämn. ut: så många px större
 fn damm(x0: f64, ut: f64) -> String {
     let [a, b, o, n] = DAMM; let (cx, cy, rx, ry) = (x0 + (a + b) / 2., (o + n) / 2., (b - a) / 2. + ut * 2., (n - o) / 2. + ut);
     (0..72).map(|i| { let v = TAU * i as f64 / 72.; let (c, q) = (v.cos(), v.sin()); let p = |u: f64, e: f64| u.signum() * u.abs().powf(e); let vag = 1. + 0.02 * (5. * v).sin() + 0.015 * (9. * v + 1.).sin(); format!("{}{:.1} {:.1}", if i == 0 { "M" } else { "L" }, cx + rx * p(c, 0.42) * vag, cy + ry * p(q, 0.75) * vag) }).collect::<String>() + "Z"
 }
+/// en liten grästunga ut i dammen, som brons fot står på
+fn strand<'a>(x: f64) -> Svgr<'a> { fframes::svgr!(<g><ellipse cx={x} cy="632" rx="122" ry="31" fill="#A9A79F" /><ellipse cx={x} cy="632" rx="116" ry="27" fill="#CBC9C0" /><ellipse cx={x} cy="628" rx="112" ry="27" fill={GRAS} /></g>) }
 /// ett näckrosblad som ligger på ytan och guppar
 fn blad<'a>(t: f64, b: Bild, x: f64, y: f64, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let q = y + 1.6 * (TAU * t / 3.7 + 0.01 * x).sin(); fframes::svgr!(<g><ellipse cx={x} cy={q - 0.32 * h} rx={0.47 * h * b.1} ry={0.42 * h} fill="#3F6F86" opacity="0.28" />{bild(b, x, q, h, vand, ctx)}</g>) }
 /// karpens mun ritad i kod, i riggens px: ett leende streck stängd, ett runt o när den gapar (0–1)
@@ -120,6 +122,10 @@ pub fn taget<'a>(x: f64, y: f64, h: f64, liten: bool, ctx: &FFramesContext<'a, '
     let xs = [x + wn / 2., x + wn - g + wv / 2., x + wn + wv - 2. * g + wv / 2., x + wn + 2. * wv - 3. * g + wn / 2.];
     fframes::svgr!(<g>{bild(vagn, xs[1], y, h, false, ctx)}{bild(vagn, xs[2], y, h, false, ctx)}{bild(nos, xs[3], y, h, true, ctx)}{bild(nos, xs[0], y, h, false, ctx)}</g>)
 }
+/// perrongen med mitten på x, lika lång som taket ovanför
+pub fn perrongen<'a>(x: f64, y: f64, h: f64, b: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { ctx.get_image(PERRONG.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - b / 2.} y={y - h} width={b} height={h} preserveAspectRatio="none" />)).into() }
+/// gräsremsan träden står på, med en ljus kant mot gatan: a–b i x, o–n i y
+pub fn grasremsa<'a>(a: f64, b: f64, o: f64, n: f64) -> Svgr<'a> { let h = n - o; let lut = 1.6 * h; fframes::svgr!(<g><path d={format!("M{a:.1} {n:.1} Q{:.1} {:.1} {:.1} {o:.1} L{b:.1} {o:.1} L{b:.1} {n:.1} Z", a + 0.3 * lut, o + 0.1 * h, a + lut)} fill={GRAS} /><rect x={a} y={n - 1.} width={b - a} height={0.03 * h + 4.} rx="3" fill="#D9D6CF" /></g>) }
 /// banvallen från x a till b: gräset, gruset överst och rälsen
 pub fn vall<'a>(a: f64, b: f64, rals: f64, fot: f64) -> Svgr<'a> {
     let (a, b) = (a.max(-900.), b.min(2700.)); if b <= a { return Svgr::empty(); } let k = (fot - rals) / 152.;
@@ -145,7 +151,7 @@ pub fn regn<'a>(u: f64, slutar: f64, dx: f64, n: usize, b: f64, hh: f64, k: f64,
         let v = 0.05 + u / fall - 0.48 * (i as f64 + 0.6 * h(q)) / n as f64; if v < 0. { return None; } let varv = v.floor(); let p = v - varv; if u - p * fall > slutar { return None; }
         let j = q * 37 + varv as i64 * 101; let w = (48. + 28. * h(j + 1)) * k; let fas = TAU * h(j + 2); let gung = TAU * u / (3.1 + 1.1 * h(j + 3)) + fas;
         let ett = b * (i as f64 + 0.5 + 0.7 * (h(j + 4) - 0.5)) / n as f64; let x = (ett * 11. % b + 46. * k * gung.sin() - 70. * k * p - dx).rem_euclid(b + 2. * w) - w; let y = -w + (hh + 2. * w) * p + 7. * k * (2. * gung).cos();
-        Some(kronblad((j % 3) as usize, x, y, w, 26. * gung.cos() + 70. * (h(j + 5) - 0.5), 0.8 + 0.2 * (gung * 0.9).sin(), 1., ctx)) }).collect();
+        Some(kronblad((j % 2) as usize, x, y, w, 26. * gung.cos() + 70. * (h(j + 5) - 0.5), 0.8 + 0.2 * (gung * 0.9).sin(), 1., ctx)) }).collect();
     fframes::svgr!(<g>{r}</g>)
 }
 /// kronbladet som landar på fönsterbrädan och ligger kvar (fönstrets px, följer bussen)
@@ -159,7 +165,7 @@ fn landar<'a>(t: f64, l: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Karp => &[(RISHUS, -1760., 794., 470.), (LYKTA, -2330., 800., 500.), (BUSKE, -1330., 802., 130.), (LYKTA, 1230., 800., 500.), (BUSKAR, 1560., 804., 150.)],
+        Karp => &[(BUSKAR, -1960., 804., 150.), (LYKTA, -2330., 800., 500.), (LYKTA, -1560., 800., 500.), (BUSKE, -1330., 802., 130.), (LYKTA, 1230., 800., 500.), (BUSKAR, 1560., 804., 150.)],
         Tag => &[(LYKTA, -1010., 802., 500.)],
         Fagel => &[(LYKTA, -1180., 802., 500.)],
         Trad => &[(LYKTA, -1250., 802., 500.), (BUSKE, -980., 804., 130.)],
@@ -177,14 +183,14 @@ impl StoppFilm {
             Karp => {
                 // glider långsamt under bladen, simmar fram och upp, och sjunker när vi sagt hej då
                 let sim = mjuk(u); let ned = mjuk((t - tt.hejda - 1.3) / 1.8); let upp = mjuk((t - tt.handl + 0.5) / 0.8) * (1. - ned); let fart = fonster(t, tt.kliv[0], tt.kliv[1], 0.4);
-                p.v.push(("stjart", 9. * fart * (TAU * t / 0.8).sin())); p.hel = 5. + 13. * upp + 5. * fart; p.kring = self.stopp.fot;
+                p.v.push(("stjart", 9. * fart * (TAU * t / 0.8).sin())); p.hel = 5. + 11. * upp + 4. * fart; p.kring = self.stopp.fot;
                 let x = self.lag_x + self.stopp.kliv * (1. - sim) - 26. * mjuk((t - tt.k1) / 3.) * (1. - sim) + 26. * (1. - mjuk((t - tt.k1) / 3.)) - 60. * ned;
                 ([x, YTA + 34. * (1. - sim) + 11. * (1. - upp) - 13. * upp + 62. * ned + 2.5 * (TAU * t / 3.3).sin()], rs, p)
             }
             Fagel => {
                 // två små hopp längs grenen, ett halvt varv: vänder sig i luften i det andra. Dricker med näbben i blomman, och nickar
                 let ([x, y], _) = self.hopp(t); let dr = fonster(t, tt.m_harm + 0.3, tt.k3 - 0.35, 0.45); let sug = 1.4 * (TAU * 1.5 * (t - tt.m_harm)).sin() * fonster(t, tt.m_harm + 0.8, tt.k3 - 0.7, 0.2);
-                p.hel = DRICK[0] * dr - 7. * bump(t, tt.nick, 0.8) + 5. * bump(t, tt.hejda + 0.5, 0.7); p.kring = self.stopp.fot; p.v.push(("huvud", DRICK[1] * dr + sug - 9. * bump(t, tt.nick, 0.8))); p.v.push(("ben", -p.hel)); p.glid.push(("huvud", [DRICK[2] * dr, DRICK[3] * dr]));
+                p.hel = DRICK[0] * dr - 7. * bump(t, tt.nick, 0.8) + 5. * bump(t, tt.hejda + 0.5, 0.7); p.kring = self.stopp.fot; p.v.push(("huvud", DRICK[1] * dr + sug - 9. * bump(t, tt.nick, 0.8))); p.v.push(("ben", -p.hel)); p.v.push(("ben-bort", -p.hel)); p.glid.push(("huvud", [DRICK[2] * dr, DRICK[3] * dr]));
                 ([x, y], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
@@ -251,16 +257,16 @@ impl StoppFilm {
                 let g = t - tt.k2 - 0.1; let andra = if (0. ..8.).contains(&g) { let k = fonster(g, 0., 7., 0.9); fframes::svgr!(<g>{under(t, KARP_VIT, x0 + 900. - 190. * g, 706., 270., 0.85 * k, ctx)}{under(t + 0.7, KARP_GUL, x0 + 1130. - 205. * g, 792., 250., 0.85 * k, ctx)}</g>) } else { Svgr::empty() };
                 let ned = mjuk((t - tt.hejda - 1.4) / 1.9); let upp = mjuk((t - tt.handl + 0.3) / 0.5) * (1. - mjuk((t - tt.hejda - 1.3) / 0.6)); let linje = YTA + 3.;
                 let karp = if !syns { Svgr::empty() } else { fframes::svgr!(<g><g opacity={(0.94 - 0.94 * ned).max(0.)} filter="url(#to-vatten)">{docka("karp-ned", &l)}</g>
-                    {if upp > 0.02 { fframes::svgr!(<g>{ringar(t, x + 26., linje, 62., upp)}<clipPath id="to-yta"><rect x={x - 90.} y="0" width="170" height={linje} /></clipPath><g clip-path="url(#to-yta)" opacity={upp}>{docka("karp-upp", &Lage { gul: [-1., 1.], bl: l.bl, lock: l.lock, gl: l.gl, gap: l.gap, skala: l.skala, andas: l.andas, ..Default::default() })}</g></g>) } else { Svgr::empty() }}
+                    {if upp > 0.02 { fframes::svgr!(<g>{ringar(t, x + 8., linje, 48., upp)}<radialGradient id="to-ytg"><stop offset="0.5" stop-color="#FFFFFF" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient><mask id="to-yta" maskUnits="userSpaceOnUse" x={x - 80.} y={linje - 90.} width="200" height="160"><circle cx={x + 10.} cy={YTA - 9.} r="48" fill="url(#to-ytg)" /></mask><g mask="url(#to-yta)" opacity={upp}>{docka("karp-upp", &Lage { gul: [-1., 1.], bl: l.bl, lock: l.lock, gl: l.gl, gap: l.gap, skala: l.skala, andas: l.andas, ..Default::default() })}</g></g>) } else { Svgr::empty() }}
                     {bubblor(t, tt.handl + 0.45, x, linje)}{bubblor(t, tt.hejda + 0.7, x, linje)}</g>) };
                 // spegelbilden av bron
-                let spegel = ctx.get_image(BRO.0).map(|im| { let w = BRON_H * BRO.1; fframes::svgr!(<image transform={format!("translate({bx:.1} 694) scale(1 -0.34)")} href={im.href()} x={-w / 2.} y={-BRON_H} width={w} height={BRON_H} preserveAspectRatio="none" opacity="0.28" />) });
+                let spegel = ctx.get_image(BRO.0).map(|im| { let w = BRON_H * BRO.1; fframes::svgr!(<image transform={format!("translate({bx:.1} 660) scale(1 -0.34)")} href={im.href()} x={-w / 2.} y={-BRON_H} width={w} height={BRON_H} preserveAspectRatio="none" opacity="0.28" />) });
                 fframes::svgr!(<g><path d={damm(x0, 34.)} fill={GRAS} /><ellipse cx={x0 + BRON_X + 160.} cy="672" rx="760" ry="34" fill={GRAS} />
+                    {i(TALL, TALLEN_X, 652., TALLEN_H, 0.35 * vind(t, 1.))}{i(BUSKAR, -640., 646., 110., 0.)}
                     <path d={damm(x0, 9.)} fill="#A9A79F" /><path d={damm(x0, 3.)} fill="#CBC9C0" /><path d={damm(x0, 0.)} fill="url(#to-damm)" />
                     <clipPath id="to-dammen"><path d={damm(x0, 0.)} /></clipPath>
-                    {i(TALL, TALLEN_X, 690., TALLEN_H, 0.35 * vind(t, 1.))}{i(BUSKAR, -640., 678., 110., 0.)}
                     <g clip-path="url(#to-dammen)">{Svgr::from(spegel)}{krus(t, s, 684., 830., 1640., 0.8)}{andra}{karp}</g>
-                    {platt(BRO, BRON_X, 704., BRON_H)}{skugga(bx - 0.44 * BRON_H * BRO.1, 702., 46., 0.6)}{skugga(bx + 0.44 * BRON_H * BRO.1, 702., 46., 0.6)}
+                    {strand(bx - 0.43 * BRON_H * BRO.1)}{strand(bx + 0.43 * BRON_H * BRO.1)}{platt(BRO, BRON_X, 654., BRON_H)}{skugga(bx - 0.44 * BRON_H * BRO.1, 652., 46., 0.6)}{skugga(bx + 0.44 * BRON_H * BRO.1, 652., 46., 0.6)}
                     {blad(t, BLAD3, x0 + 420., 806., 84., false, ctx)}{blad(t, BLAD, x0 + 610., 742., 44., true, ctx)}{blad(t, BLAD, x0 - 250., 726., 36., false, ctx)}{blad(t, BLAD3, x0 - 620., 800., 70., true, ctx)}
                     {i(STENAR, -880., 822., 62., 0.)}{i(STENAR, 700., 830., 66., 0.)}</g>)
             }
@@ -272,17 +278,17 @@ impl StoppFilm {
                 let g = t - tt.pop; let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur("tag", vec![form()], g, 15., mitt, [x0 - 60., RALS - TAG_H - 60., lang.min(1900.) + 120., TAG_H + 120.]) } else { Svgr::empty() };
                 let tag = if u > 1.6 || !(-400. ..2300.).contains(&x0) { Svgr::empty() } else { fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({k:.4}) translate({:.1} {:.1})", mitt[0], RALS, -mitt[0], -RALS)}>{gul}{form()}</g>) };
                 let ph = PERRONG_H; let px = 330. + 0.5 * TAK_H * PERRONGTAK.1;
-                fframes::svgr!(<g>{vall(x0 - 1500., x0 + 2300., RALS, VALL_FOT)}{tag}{platt(PERRONG, px, RALS + 0.62 * ph, ph)}{platt(PERRONGTAK, px, RALS + 0.2 * ph, TAK_H)}
-                    {i(BUSKE, -560., 742., 118., pust(0.5))}{i(BUSKAR, -120., 748., 122., pust(0.35))}{i(BUSKE, 330., 744., 112., pust(0.2))}{i(BUSKAR, 900., 750., 126., pust(0.1))}{i(BUSKE, 1420., 744., 116., pust(0.))}</g>)
+                fframes::svgr!(<g>{vall(x0 - 1500., x0 + 2300., RALS, VALL_FOT)}{tag}{perrongen(x0 + px, RALS + 0.62 * ph, ph, TAK_H * PERRONGTAK.1 + 30., ctx)}{platt(PERRONGTAK, px, RALS + 0.2 * ph, TAK_H)}
+                    {i(BUSKAR, -1545., 738., 215., 0.)}{i(BUSKE, -1370., 746., 140., 0.)}{i(BUSKE, -560., 742., 118., pust(0.5))}{i(BUSKAR, -120., 748., 122., pust(0.35))}{i(BUSKE, 330., 744., 112., pust(0.2))}{i(BUSKAR, 900., 750., 126., pust(0.1))}{i(BUSKE, 1420., 744., 116., pust(0.))}</g>)
             }
             Fagel => {
                 // den låga muren längs gatan, och en ensam gren med några få blommor som sticker ut över den
-                let bw = MUR_H * MUR.1 - 6.; let mur: Vec<Svgr<'a>> = (-2..3).map(|n| bild(MUR, x0 + 60. + bw * n as f64, 800., MUR_H, n % 2 != 0, ctx)).collect();
+                let bw = MUR_H * MUR.1 - 48.; let mur: Vec<Svgr<'a>> = (-3..1).map(|n| bild(MUR, x0 + 200. + bw * n as f64, 800., MUR_H, n % 2 != 0, ctx)).collect();
                 let (kx, ky) = (x0 + GREN_X, GREN_YB); let landa = { let h1 = tt.kliv[0] + 0.49; 0.7 * (bump(t, h1, 0.5) + bump(t, h1 + 0.95, 0.5)) + 0.6 * bump(t, tt.nick + 0.2, 1.1) }; let v = 0.45 * vind(t, 0.8) - landa; let (rx, ry) = (kx + 0.5 * GREN_B, ky - 0.4 * GREN_B / GREN.1);
                 let (_, rygg) = self.hopp(t); let fagel = if !syns { Svgr::empty() } else if rygg { let h = FAGELRYGG_H; let vik = 3. * (TAU * 0.6 * (t - tt.vem)).sin(); let g = t - tt.pop; let _ = g; fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) rotate({vik:.2})", q[1])}>{bild(FAGEL_RYGG, 0., FAGELRYGG_NED, h, false, ctx)}</g>) } else { docka("fagel", &l) };
                 let form = ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image href={im.href()} x={kx - GREN_B / 2.} y={ky - GREN_B / GREN.1} width={GREN_B} height={GREN_B / GREN.1} preserveAspectRatio="none" />));
-                fframes::svgr!(<g>{i(BUSKAR, -260., 640., 170., 0.)}{i(BUSKE, 760., 640., 150., 0.)}<rect x={x0 + 60. - 2.5 * bw} y="792" width={5. * bw} height="22" fill="url(#pner)" />{mur}<g transform={format!("rotate({v:.3} {rx:.1} {ry:.1})")}>{Svgr::from(form)}{fagel}</g>
-                    <clipPath id="to-hus"><rect x={x0 + 300.} y="0" width="2600" height="598" /></clipPath><g clip-path="url(#to-hus)">{bild(HUSRAD, x0 + 1440., 800., 620., false, ctx)}</g></g>)
+                fframes::svgr!(<g>{i(BUSKAR, -260., 640., 170., 0.)}{i(BUSKE, 760., 640., 150., 0.)}<rect x={x0 + 690.} y="793" width="1900" height="24" fill="url(#pner)" /><rect x={x0 + 200. - 3.5 * bw} y="792" width={4. * bw} height="22" fill="url(#pner)" />{mur}<g transform={format!("rotate({v:.3} {rx:.1} {ry:.1})")}>{Svgr::from(form)}{fagel}</g>
+                    {bild(HUSRAD, x0 + 1829., 800., 620., false, ctx)}{bild(RISHUS, x0 + 868., 800., 600., false, ctx)}</g>)
             }
             Trad => {
                 let b = blom(tt.namn); let u = t - b.regn; let pust = 1.6 * bump(t, b.regn, 2.2) + 0.7 * bump(t, b.regn + 2.4, 2.6); let rosa = mjuk((t - b.regn - 1.) / 6.);
@@ -295,7 +301,7 @@ impl StoppFilm {
                 // kvisten i detaljbilden hänger framför, och glider ur bild när bussen rullar
                 let kv = ctx.get_image(KVIST.0).map(|im| { let (w, x) = (KVIST_B, x0 + KVIST_X); let hh = w / KVIST.1; fframes::svgr!(<image href={im.href()} transform={format!("rotate({:.2} {:.1} -60) translate({x:.1} 205) rotate(-14)", 0.4 * vind(t, 2.), x + 0.5 * w)} x={-w / 2.} y={-hh / 2.} width={w} height={hh} preserveAspectRatio="none" />) });   // den avskurna änden är ovanför fönstret
                 let mitt = (-1200. ..2600.).contains(&x0) || t > 0.; let faller = if mitt && t >= b.in1 { regn(u, (tt.aker - b.regn) + 1.5, (s - self.s(b.in1.min(tt.slut))) * 1.15, 24, 1640., 860., 1., ctx) } else { Svgr::empty() };
-                fframes::svgr!(<g>{bort}{matta}{nara}{Svgr::from(kv)}{faller}{if t >= b.in1 { landar(t, b.landar, ctx) } else { Svgr::empty() }}</g>)
+                fframes::svgr!(<g>{grasremsa((x0 - 1200.).max(-900.), 2700., 626., 806.)}{bort}{matta}{nara}{Svgr::from(kv)}{faller}{if t >= b.in1 { landar(t, b.landar, ctx) } else { Svgr::empty() }}</g>)
             }
         };
         fframes::svgr!(<g><filter id="to-vatten" x="-0.05" y="-0.05" width="1.1" height="1.1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.72 0 0 0 0.155  0 0.72 0 0 0.205  0 0 0.72 0 0.225  0 0 0 1 0" /></filter><linearGradient id="to-damm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDE0" /><stop offset="0.5" stop-color="#8FC0CB" /><stop offset="1" stop-color="#6CA6B8" /></linearGradient>{vag}{scen}</g>)

@@ -64,3 +64,23 @@ Omrenderad på 287 s, hopfogad till `film/avsnitt-077-qa.mp4` (7 978 rutor, 265,
 - `kritan::varld` har skuggans `bias` 1,5. I 077 tog den ca 20 % av solljuset. Andra fframes-böcker kan vara lite för mörka.
 
 Inget är incheckat av den här sessionen. `data/`, `prov*/` och `film/` är genererade och ignoreras av git. Inget i scratchpad behövs.
+
+## Sannas kommentar rättad 27/12 kl. 13.49
+
+Sanna 27/12 om `077-ny`, 2:08: *"milk looks misplaced in bucket. we cant see inside the bucket. remove malin lines sssh mjölk ssh mjölk"*.
+
+- **Hinken** är ritad rakt från sidan, så mjölkovalen på den är borta i hela filmen (`storyboard/uppslaget.js`, `HINKAR`). Strålen är smalare och slutar vid
+  hinkens överkant, inget stänk (`scener/boken/boken.js`, `straleIn`). Strålen till katten, hällningen och mjölken i skålarna är som förut.
+- **"Sch, sch … mjölk!"** är borta två gånger i svenskan (`storyboard/rader.mjs`). Mjölkljudet är lite starkare där. Tiderna är desamma, så
+  1:58–2:10 är utan berättare.
+- **Film:** `film/avsnitt-077-qa2.mp4` (7 978 rutor, 266,0 s), undertexter `film/avsnitt-077-qa2.sv.srt`. Bokscenen före: `fframes/film/boken-fframes-fore-2.mp4`.
+- **Ljud:** `fframes/film/boken-effekter-qa2.wav` är den gamla effektfilen där bara 119,7–126,5 s är utbytt. Hopfogning:
+  `BOK=<abs>/fframes/film/boken-fframes.mp4 EFF=<abs>/fframes/film/boken-effekter-qa2.wav bash film/satt-ihop.sh film/avsnitt-077-qa2.mp4`
+  (`satt-ihop.sh` tar nu `EFF`, så att länken till iCloud inte rörs).
+- **Kontroller:** export 469 s, render 494 s, inga shaderfel. `qa-film.sh` rena rader, −14,7 LUFS, topp −1,7 dBFS. `qa-blixt.py` 0. `qa-borta.py` samma
+  träffar som i förra filmen. Jämförd med förra filmen 5 bilder/s: bara hinken och strålen skiljer. Whisper hör inget "sch" och alla andra repliker där.
+  Ingen har lyssnat på filmen.
+- **YouTube:** bytt 27/12 kl. 13.58 till `film/avsnitt-077-qa2.mp4`: https://youtu.be/8Awb6lAfNYs, 30/12 kl. 12, med nya undertexter och ny beskrivning. Den förra är privat.
+- **Engelska, tyska och polska** har samma mjölkoval på hinken i sina färdiga filmer, och repliken finns kvar där. De är inte rörda. Bilden blir rätt
+  när de renderas nästa gång, repliken måste tas bort för sig (`SCH` i `rader.mjs`). Engelska går ut 7 januari, tyska är ute, polska var schemalagd till 22/12.
+- **Kan bli bättre:** "Titta, hinken är full!" (2:13) visar en hink där mjölken inte syns, bara glitter.

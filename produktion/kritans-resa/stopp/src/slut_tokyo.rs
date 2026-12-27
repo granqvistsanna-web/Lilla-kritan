@@ -1,6 +1,6 @@
 //! 129 Bussen till Tokyo, slutet (STOPP=slut-tokyo): återblicken, framme vid de röda lyktorna och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
 //! De röda lyktorna syns först när bussen är nästan framme. Kronbladet från blomregnet ligger kvar på fönsterbrädan. Tiderna skrivs av TIDER=<mapp> till slut-tokyo.json. Replikernas längder: tokyo_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::{krus, ringar}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tokyo::{kronblad, taget, vall, vila, Djur, BG_FAS, FAGELN, KARPEN}, tokyo_matt::*, tokyo_rader::*, tokyo_vag::LANDAT, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{krus, ringar}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tokyo::{kronblad, perrongen, taget, vall, vila, Djur, BG_FAS, FAGELN, KARPEN}, tokyo_matt::*, tokyo_rader::*, tokyo_vag::LANDAT, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -33,7 +33,7 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 const Z: f32 = -0.22;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs (tåget: nosens spets)
-const ORD_X: [f64; 7] = [1330., 1010., 1330., 1330., 1130., 1130., 1130.];
+const ORD_X: [f64; 7] = [1330., 1010., 1330., 1330., 1130., 1130., 1010.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): karpen, fågeln. Bussen är 0,22 m hög
@@ -43,7 +43,7 @@ const TAG_Z: f32 = -0.7;
 const TAG: [f64; 2] = [0.10, 0.13];
 /// muren och grenen fågeln sitter på: murens höjd, grenens överkant och bredd (m)
 const MUR_M: f64 = 0.12;
-const GREN_M: [f64; 2] = [0.21, 0.42];
+const GREN_M: [f64; 2] = [0.21, 0.5];
 /// lyktornas rep: höjden, x från bussen där det börjar och slutar, antal (m)
 const REP: [f64; 3] = [0.40, -1.0, 1.55];
 const LYKTOR: usize = 9;
@@ -120,7 +120,7 @@ impl SlutTokyo {
         let (sx, sy, m) = self.plats(k, x, z); if !(-900. ..2800.).contains(&sx) { return Svgr::empty(); } let (px, py) = (sx - 0.075 * m, sy - 0.006 * m + 1.5 * (TAU * t / 3.3).sin()); let id = format!("skarp{:.0}", x.abs() * 100.);
         let d = || self.djuret(0, t, px, py - 0.004 * m, m, gap, 17., ctx); let l = py + 0.004 * m;
         fframes::svgr!(<g>{self.dammen(t, k, x, z, b)}<clipPath id={format!("{id}n")}><rect x="-900" y={l} width="3800" height={0.075 * m} /></clipPath><clipPath id={format!("{id}u")}><rect x="-900" y="-200" width="3800" height={l + 200.} /></clipPath>
-            <g clip-path={format!("url(#{id}n)")} opacity="0.55">{d()}</g>{ringar(t, px + 0.02 * m, l, 0.034 * m, 1.)}<g clip-path={format!("url(#{id}u)")}>{d()}</g>
+            <g clip-path={format!("url(#{id}n)")} opacity="0.55"><g clip-path={format!("url(#sdamm{:.0})", x.abs() * 100.)}>{d()}</g></g>{ringar(t, px + 0.02 * m, l, 0.034 * m, 1.)}<g clip-path={format!("url(#{id}u)")}>{d()}</g>
             {self.sak(t, k, BLAD, x + 0.36 * b, z + 0.03, 0.02, false, ctx)}</g>)
     }
     /// fågeln på sin gren över muren. x: där fågeln sitter
@@ -135,7 +135,7 @@ impl SlutTokyo {
         let (sx, sy, m) = self.plats(k, x, TAG_Z); if !(-3000. ..3200.).contains(&sx) { return Svgr::empty(); } let (r, h) = (sy - TAG[0] * m, TAG[1] * m); let tak = 0.27 * m;
         let g = gul(1, t, 1.); let kontur = if ord && g[0] > 0. && t < T_TUT { gulkrita::kontur("tokyo-ord1", vec![taget(sx, r, h, true, ctx)], g[0], 12., [sx + h, r - h / 2.], [sx - 40., r - h - 40., 1900., h + 80.]) } else { Svgr::empty() };
         let q = 1. + if ord { 0.04 * bump(t, ORD[1] - 0.25, 0.45) } else { 0. }; let px = sx + 1.7 * h + 0.5 * tak * PERRONGTAK.1; let ph = 0.05 * m; let p = |b: Bild, y: f64, h: f64| crate::kopenhamn::bild(b, px, y, h, false, ctx);
-        fframes::svgr!(<g>{vall(sx - 1.2 * m, sx + 2.6 * m, r, sy)}<g transform={format!("translate({:.1} {r:.1}) scale({q:.4}) translate({:.1} {:.1})", sx + h, -sx - h, -r)}>{kontur}{taget(sx, r, h, true, ctx)}</g>{p(PERRONG, r + 0.6 * ph, ph)}{p(PERRONGTAK, r + 0.2 * ph, tak)}{self.sak(t, k, BUSKAR, x - 0.14, TAG_Z + 0.14, 0.07, false, ctx)}{self.sak(t, k, BUSKE, x + 0.5, TAG_Z + 0.14, 0.065, false, ctx)}</g>)
+        fframes::svgr!(<g>{vall(sx - 3.4 * m, if ord { self.plats(k, buss_x(SLUT) - 0.3, TAG_Z).0 } else { sx + 2.6 * m }, r, sy)}<g transform={format!("translate({:.1} {r:.1}) scale({q:.4}) translate({:.1} {:.1})", sx + h, -sx - h, -r)}>{kontur}{taget(sx, r, h, true, ctx)}</g>{perrongen(px, r + 0.6 * ph, ph, tak * PERRONGTAK.1, ctx)}{p(PERRONGTAK, r + 0.2 * ph, tak)}{self.sak(t, k, BUSKAR, x - 0.14, TAG_Z + 0.14, 0.07, false, ctx)}{self.sak(t, k, BUSKE, x + 0.5, TAG_Z + 0.14, 0.065, false, ctx)}</g>)
     }
     /// raden av röda lyktor på ett rep mellan stolpar, sakta gungande. x: från bussens slutplats
     fn lyktorna<'a>(&self, t: f64, k: Vec3, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -152,17 +152,17 @@ impl SlutTokyo {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
         let gap = fonster3(t, ORD[0] + 0.5, 0.8).max(fonster3(t, ORD[0] - 1.4, 0.8));
-        fframes::svgr!(<g>{self.taget(t, k, self.x[1], true, ctx)}{runt(LYKTA, 0, -0.36, 0.42)}{runt(LYKTA, 2, 0.42, 0.42)}
+        fframes::svgr!(<g>{self.taget(t, k, self.x[1], true, ctx)}{runt(LYKTA, 0, -0.36, 0.42)}
             {self.karpen(t, k, self.x[0], Z, 0.44, gap, ctx)}{self.fageln(t, k, self.x[2], ctx)}
             {self.sak(t, k, TRAD_LITEN, self.x[3] + 0.38, Z - 0.3, 0.44, false, ctx)}{self.sak_ord(3, t, k, 0.56, TRAD_STOR_LITEN.1, 0.2, 0., |hp| bild(TRAD_STOR_LITEN, hp))}{self.sak(t, k, MATTA, self.x[3] + 0.02, Z + 0.03, 0.035, false, ctx)}
             {self.sak(t, k, MUR, self.x[4], Z - 0.02, MUR_M, false, ctx)}{self.sak_ord(4, t, k, 0.1, RISBOLL_LITEN.1, 0., 0.97 * MUR_M, |hp| bild(RISBOLL_LITEN, hp))}
             {self.sak_ord(5, t, k, 0.4, TALLEN_LITEN.1, 0.24, 0., |hp| bild(TALLEN_LITEN, hp))}
-            {self.dammen(t, k, self.x[6], Z + 0.01, 0.42)}{self.sak_ord(6, t, k, 0.17, BRON_LITEN.1, 0., -0.008, |hp| bild(BRON_LITEN, hp))}</g>)
+            {self.dammen(t, k, self.x[6], Z - 0.02, 0.15)}{[-0.125, 0.125].iter().map(|d| { let (a, b, m) = self.plats(k, self.x[6] + d, Z); skugga(a, b, 0.04 * m, 0.8) }).collect::<Vec<Svgr<'a>>>()}{self.sak_ord(6, t, k, 0.17, BRON_LITEN.1, 0., 0., |hp| bild(BRON_LITEN, hp))}</g>)
     }
     /// framme: husen och de röda lyktorna, och i hejdå-bilden djuren, tåget och ett träd
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, z: f32, h: f64| self.sak(t, k, b, xb + dx, z, h, false, ctx);
-        if !(K_HEL..K_NALLE).contains(&t) { let hus = |i: f64| { let (sx, sy, m) = self.plats(k, xb - 0.7 + i * 0.46 * HUSRAD.1, -0.62); crate::kopenhamn::bild(HUSRAD, sx, sy, 0.46 * m, false, ctx) }; return fframes::svgr!(<g>{hus(0.5)}{hus(1.5)}{self.lyktorna(t, k, Z - 0.1, ctx)}</g>); }
+        if !(K_HEL..K_NALLE).contains(&t) { let hus = |i: f64| { let (sx, sy, m) = self.plats(k, xb - 0.53 + i * 0.46 * HUSRAD.1, -0.62); fframes::svgr!(<g><rect x={sx - 0.23 * HUSRAD.1 * m} y={sy - 4.} width={0.46 * HUSRAD.1 * m} height="22" fill="url(#pner)" />{crate::kopenhamn::bild(HUSRAD, sx, sy, 0.46 * m, false, ctx)}</g>) }; return fframes::svgr!(<g>{hus(0.5)}{hus(1.5)}{self.lyktorna(t, k, Z - 0.1, ctx)}</g>); }
         let gap = fonster3(t, T_PLATS + 0.3, 0.8).max(fonster3(t, T_NICK + 0.2, 0.8)); let (kx, ky, km) = self.plats(k, xb + VID[2], Z + 0.1); let u = (t - K_HEL) / 5.2;
         fframes::svgr!(<g>{self.taget(t, k, xb + VID[3], false, ctx)}{self.lyktorna(t, k, Z - 0.12, ctx)}{s(TRAD_STOR_LITEN, VID[2], Z - 0.02, 0.56)}{s(MATTA, VID[2] + 0.02, Z + 0.02, 0.035)}{self.fageln(t, k, xb + VID[1], ctx)}{self.karpen(t, k, xb + VID[0], Z + 0.42, 0.4, gap, ctx)}
             {kronblad(0, kx + (0.24 + 0.03 * (TAU * u * 1.6).sin()) * km, ky - (0.42 - 0.42 * u.min(1.)) * km, 0.026 * km, 30. * (TAU * u * 1.6).cos(), 0.85, 1., ctx)}</g>)

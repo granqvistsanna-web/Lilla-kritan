@@ -1,8 +1,19 @@
 //! Måtten på Köpenhamns bilder (126), skrivna av ../klipp-kopenhamn.py: ändra inte för hand.
 use crate::paris_matt::Bild;
 pub const HUS: Bild = ("kopenhamn-tegelhus.png", 2.2389);
-pub const BAGERI: Bild = ("kopenhamn-bageri.png", 1.3330);
-pub const BAGERI_LITEN: Bild = ("kopenhamn-bageri-liten.png", 1.3326);
+pub const HUS2: Bild = ("kopenhamn-blandhus.png", 2.2278);
+pub const FATET: Bild = ("kopenhamn-fat-wiener.png", 1.8846);
+pub const FATET_LITEN: Bild = ("kopenhamn-fat-wiener-liten.png", 1.8833);
+pub const KVINNA: Bild = ("kopenhamn-kafekvinna.png", 0.5000);
+pub const KVINNA_LITEN: Bild = ("kopenhamn-kafekvinna-liten.png", 0.5000);
+pub const UNDERARM: Bild = ("kopenhamn-kafekvinna-underarm.png", 0.3759);
+pub const UNDERARM_LITEN: Bild = ("kopenhamn-kafekvinna-underarm-liten.png", 0.3717);
+pub const OVERARM: Bild = ("kopenhamn-kafekvinna-overarm.png", 0.4523);
+pub const OVERARM_LITEN: Bild = ("kopenhamn-kafekvinna-overarm-liten.png", 0.4468);
+pub const OVERARM_FYLL: Bild = ("kopenhamn-kafekvinna-overarm-fyll.png", 0.4504);
+pub const OVERARM_FYLL_LITEN: Bild = ("kopenhamn-kafekvinna-overarm-fyll-liten.png", 0.4421);
+pub const BAGERI: Bild = ("kopenhamn-bageri.png", 1.2390);
+pub const BAGERI_LITEN: Bild = ("kopenhamn-bageri-liten.png", 1.2391);
 pub const LYKTA: Bild = ("kopenhamn-gatlykta.png", 0.1455);
 pub const GRASREMSA: Bild = ("kopenhamn-grasremsa.png", 3.4767);
 pub const TUVA_BLOM: Bild = ("kopenhamn-tuva-blom.png", 0.9957);

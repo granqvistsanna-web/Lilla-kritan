@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 106 Bussen till Nordpolen
 
-**Schemalagd på YouTube 22 jan 2027 kl. 12:00:** https://youtu.be/SwUgzA8AdDE (uppladdad 2026-12-25).
+**Schemalagd på YouTube 22 jan 2027 kl. 12:00:** https://youtu.be/RqL2nv4HsJs (`avsnitt-106-ogon.mp4`, uppladdad 2026-12-27). Den gamla, https://youtu.be/SwUgzA8AdDE, är privat.
 
 Fil: `film/avsnitt-106-forhandsvisning.mp4` (4:46), byt till slutfilmen och kontrollera längden. **Använd nu `produktion/kritans-resa/nalle-flow/film/avsnitt-106-ogon.mp4`** (27/12): samma ljud och längd (8594 rutor), nallens mjukare ögon i vändningarna och ingen dubbel nalle i övertoningarna. Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
 

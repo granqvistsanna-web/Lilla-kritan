@@ -53,7 +53,7 @@ impl Tokyo {
         let rosa = if n == 0 { 0.3 } else { 0.8 + 0.2 * mjuk((t - b.ut2) / 6.) }; let hor = px(0., 0., -4.5)[1];
         let matta = |x: f64, z: f32, m: f64| { let p = px(x, 0., z); let h = 0.052 * m * p[2]; fframes::svgr!(<g opacity={rosa}>{bild(MATTA, p[0], p[1] + 0.45 * h, h, false, ctx)}</g>) };
         let trad = |fram: bool| TRAD.iter().filter(|q| (q.1 > 0.) == fram).map(|&(x, z, h, stor)| { let p = px(x, 0., z); fframes::svgr!(<g>{stall(t, if stor { TRAD_STOR } else { TRAD_LITEN }, p[0], p[1], h * p[2], x > 0.5, 0.5 * bump(t, b.ut2 - 1., 4.), ctx)}{matta(x + 0.03, z + 0.02, if stor { 1. } else { 0.8 })}</g>) }).collect::<Vec<_>>();
-        let mer: Vec<Svgr<'a>> = if n == 1 { [(-0.7, -0.12, 0.9), (0.02, -0.16, 1.), (0.72, -0.12, 0.9), (-0.42, 0.2, 1.), (0.5, 0.24, 1.1), (-0.05, 0.42, 1.2), (-0.75, 0.45, 1.)].iter().map(|&(x, z, m)| matta(x, z, m)).collect() } else { [(0.7, 0.3, 0.8), (-0.55, 0.35, 0.7)].iter().map(|&(x, z, m)| matta(x, z, m)).collect() };
+        let mer: Vec<Svgr<'a>> = if n == 1 { [(-0.7, -0.12, 0.9), (0.02, -0.16, 1.), (0.72, -0.12, 0.9), (-0.42, 0.2, 1.), (0.5, 0.24, 1.1), (-0.05, 0.42, 1.2), (-0.75, 0.45, 1.), (0.38, 0.66, 1.1), (-0.36, 0.72, 1.2), (0.02, 0.98, 1.1), (-0.52, 1.06, 1.), (0.55, 1.02, 1.1)].iter().map(|&(x, z, m)| matta(x, z, m)).collect() } else { [(0.7, 0.3, 0.8), (-0.55, 0.35, 0.7)].iter().map(|&(x, z, m)| matta(x, z, m)).collect() };
         let buss = u.rita_buss(k, t, Bussen { x: 0., hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx);
         let r = if n == 1 { t - b.regn } else { -1. }; let regnet = |antal: usize, k: f64, dx: f64| regn(r, 99., dx, antal, 1920., 1000., k, ctx);
         let fro = (t * 6.).floor() as i64 % 97 + 1; let bp = px(LANDAT[0], LANDAT[1], 0.08);
@@ -62,10 +62,10 @@ impl Tokyo {
             <defs>{tona_in()}{defs()}
                 <filter id="boil-ut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" /><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" /></filter>
             </defs>
-            {himmel(hor, 700., ctx)}
+            {himmel(hor, 700., ctx)}{grasremsa(-900., 2700., hor + 3., px(0., 0., -0.17)[1])}
             <g filter="url(#boil-ut)">{trad(false)}{if n == 1 { mer[..3].to_vec() } else { vec![] }}{regnet(8, 0.6, 300.)}</g>
             {buss}
-            <g filter="url(#boil-ut)">{if n == 1 { mer[3..].to_vec() } else { mer }}{landat(bp, n, ctx)}{trad(true)}{regnet(9, 0.95, 0.)}</g>
+            <g filter="url(#boil-ut)">{grasremsa(-900., 2700., px(0., 0., 0.34)[1], 1200.)}{if n == 1 { mer[3..].to_vec() } else { mer }}{landat(bp, n, ctx)}{trad(true)}{regnet(9, 0.95, 0.)}</g>
         </svg>)
     }
 }

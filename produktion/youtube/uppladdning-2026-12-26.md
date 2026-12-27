@@ -18,14 +18,14 @@ Sanna 26/12 ca 12.10: *"i subsession börja ladda upp youtube"*. Planen: `upplad
 | Mała Kredka | Bajka o myciu zębów 🦊🪥 Lisek myje ząbki – Spokojne bajki dla maluchów – Mała Kredka | https://youtu.be/B3ijNElYRp0 | 2027-02-08 17:00 | – |
 | Tiny Crayon TV | The Bus to the Savanna 🚌🦁 – Learn Animals for Toddlers – Tiny Crayon TV | https://youtu.be/fy-cn-2JKvg | 2027-01-14 09:00 | filen `avsnitt-104-en-fframes.mp4` |
 | Tiny Crayon TV | The Leopard Cleans the Stable 🐴🚜 – Little Animal Stories – horse and donkey – Tiny Crayon TV | https://youtu.be/af_0pvkrJK4 | 2027-01-16 09:00 | – |
-| Tiny Crayon TV | What Are the Animals Doing? 🐰🐥 – First Words for Toddlers – 10 action words – Tiny Crayon TV | https://youtu.be/H1-UverkVvU | 2027-01-20 09:00 | – |
+| Tiny Crayon TV | What Are the Animals Doing? 🐰🐥 – First Words for Toddlers – 10 action words – Tiny Crayon TV | https://youtu.be/H1-UverkVvU | – | arkiverad 27/12, privat |
 | Tiny Crayon TV | The Puppy Builds a Playground 🐶🏗️ – Little Animal Stories – excavator and crane – Tiny Crayon TV | https://youtu.be/j79iZQR-2LQ | 2027-01-22 09:00 | – |
 | Tiny Crayon TV | The Fox and the Umbrella 🦊☔ – Little Animal Stories – rain and a rainbow – Tiny Crayon TV | https://youtu.be/KtP-VAucQPk | 2027-01-24 09:00 | – |
 | Tiny Crayon TV | The Dino and the Egg 🦕🥚 – Little Animal Stories – count to five – Tiny Crayon TV | https://youtu.be/uxhEQmkj9j0 | 2027-01-28 09:00 | – |
 | Tiny Crayon TV | Good Night, Farm 🌙🐮 – Low Stimulation Bedtime Story for Toddlers – Tiny Crayon TV | https://youtu.be/j0jygKdn-G8 | 2027-01-30 09:00 | se QA-noten nedan |
 | Lilla Kritan | Borsta tänderna med hästen, hunden och åsnan 🐴🐶🪥 – Tandborstsång för barn – Lilla Kritan | https://youtu.be/Ll21x1C4jIk | 2027-01-24 12:00 | spellistan heter nu *Barnsånger för de minsta – sjung med* |
-| Lilla Kritan | Gissa ljudet: musikinstrument – 10 ljud för små barn 🥁🎺 | https://youtu.be/3ILthv9tShM | 2027-01-28 12:00 | mix, tillagd av Sanna 26/12 (*"Ja, ladda upp"*) |
-| Tiny Crayon TV | Guess the Sound: Musical Instruments – 10 Sounds for Toddlers 🥁🎺 | https://youtu.be/fC5Ud_zhop4 | 2027-01-26 09:00 | mix, tar platsen efter 080 på engelska, som är uppskjuten |
+| Lilla Kritan | Gissa ljudet: musikinstrument – 10 ljud för små barn 🥁🎺 | https://youtu.be/3ILthv9tShM | 2027-01-12 12:00 (flyttad 27/12) | mix, tillagd av Sanna 26/12 (*"Ja, ladda upp"*) |
+| Tiny Crayon TV | Guess the Sound: Musical Instruments – 10 Sounds for Toddlers 🥁🎺 | https://youtu.be/fC5Ud_zhop4 | 2027-01-20 09:00 (flyttad 27/12) | mix, tar platsen efter 080 på engelska, som är uppskjuten |
 
 De två mixarna var inte med i planen: första kapitlet är ändrat från 0:09/0:08 till 0:00, annars visar YouTube inga kapitel. 28 januari var ett förslag för 091, som får nästa lediga tid när den är klar.
 
@@ -54,6 +54,8 @@ Sanna 27/12: *"bondgrd mix godkänd ladda upp på yotube"*. Utkast 12 (`mix-9-ut
 **Bytt igen 27/12 kl. 08:15:** Sanna: *"in the farm mix remove the blomma from gissa"*, *"ladda upp utkast 13 på youtube"*. Utkast 13 (`mix-9-utkast-13.mp4`, 52:31): https://youtu.be/PHH1R1E2pCQ, samma datum, tid och spellistor. FGHkBi5SUsI (utkast 12) är privat utan schema och ute ur spellistorna, inte raderad. Två uppladdningar på Lilla Kritan 27/12, ingen dagsgräns i vägen.
 
 ## Kvar (11): daglig uppladdningsgräns
+
+**Uppdaterat 27/12 kl. 13.15:** åtta av de elva är uppladdade (också 090 på polska, den rättade filmen), se `uppladdning-2026-12-27.md`. 103 på polska är arkiverad. Kvar är bara 093 på tyska och polska.
 
 **090 på polska laddas inte upp 27/12** (managern 26/12 kväll): den renderas om i molnet. 27/12 är det alltså åtta videor: fem polska filmer och tre tyska shorts.
 

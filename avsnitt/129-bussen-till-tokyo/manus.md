@@ -6,7 +6,9 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Blomregnet som stora ögonblick och de röda lyktorna som slutplats gäller. Rösten är inte godkänd för inspelning än: fråga före krediter.
+**FÖRHANDSVISNINGEN UTAN RÖST: INTE KLAR.** Den är varken byggd eller kontrollerad (27/12). Så länge det står så här görs bara steg 1–3 under *Efter inspelningen av rösten* (hitta, dela och kontrollera tagningarna), inget bygge och ingen rendering. Den som bygger och granskar förhandsvisningen byter raden till KLAR med datum.
+
+**Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Blomregnet som stora ögonblick och de röda lyktorna som slutplats gäller. Rösten är godkänd för en inspelning och ligger i inspelningskön 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Ändra inte `rost-*.txt`.
 
 **Mina val, som Sanna inte har sagt något om:**
 - Det stora ögonblicket är **blomregnet**, inte tåget (frågan står kvar i planen). Blombladen dalar utanför rutan och landar aldrig på glaset, så att det inte blir vattnet på rutan i 104.
@@ -26,19 +28,59 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 **Val i bilderna:** karpens skäggtömmar är borta (de såg ut som tänder). Risbollen står i `lager/rishus.png`, husradens mittersta hus med dörren utbytt mot ett öppet fönster. Den ensamma grenen kommer fram bakom ett hus på andra sidan muren, så att den avsågade änden inte syns.
 
-**Bygget väntar.** Disken blev full 27/12 kl. 10.32, och 104, 106, 107 och resa-mixen ska ut först. Huvudsessionen säger till. Då gäller: bara `cargo build --release` i `stopp/` genom `rendera-plats.sh`, minst 20 GB ledigt, och inget fikabygge utan nytt besked. **Sanna vill se blomregnet så fort det går.** Ordningen då:
-1. `cp avsnitt/129-bussen-till-tokyo/lager/detaljstreck.json produktion/kritans-resa/stopp/tokyo-detaljer.json`, sedan `python3 klipp-tokyo.py` i `stopp/` (alla lager, dockorna, fikans konturer och måtten ur `lager/matt.json`).
-2. Bygg `stopp/`. `tokyo.rs` är ändrad sedan den kompilerades senast (tätare blomregn, grenens lutning, huset bakom muren).
-3. Stillbilder och en kort provbit av stopp 4, ca 14–32 s in i delen. Titta, rätta, visa Sanna.
-4. `python3 avsnitt/129-bussen-till-tokyo/intro/bygg.py` och `TOKYO` i `nalle-flow/intro/src/lib.rs`. Sedan fikan, slutet, ljudet och förhandsvisningen med text.
+**Bygget väntar på klartecken från huvudsessionen (27/12 kl. 13.15).** 126, 127, 128 och 129 byggs tillsammans: `CARGO_INCREMENTAL=0 cargo build --release` i `stopp/` och sedan i `nalle-flow/fika/`, genom `rendera-plats.sh`, med minst 20 GB ledigt. Alla lager, dockorna och fikans konturer är inlagda. Koden är ändrad sedan den kompilerades senast. **Sanna vill se blomregnet så fort det går**, så ordningen sedan är:
+1. Stillbilder och en kort provbit av stopp 4, ca 14–32 s in i delen. Titta, rätta, visa Sanna.
+2. `python3 avsnitt/129-bussen-till-tokyo/intro/bygg.py` och `TOKYO` i `nalle-flow/intro/src/lib.rs`. Sedan fikan, slutet, ljudet och förhandsvisningen med text.
+
+**Ändrat efter skisser av stoppen (27/12):** karpen är mindre (360), dammen går ner under fönstrets kant, bara munnen är över ytan, och bron står på två grästungor vid den bortre stranden. Fågelns näbb når blommans mitt (`DRICK`). Träden står på gräs, även i klippen utifrån. Perrongen är lika lång som taket. **Inga hus vid vattnet** (Sanna 27/12 om 127): husraden slutar innan dammen börjar, och bron i återblicken står på marken på var sida om sin lilla damm. Kolla dammen på stillbilderna efter bygget.
 
 **Inte kontrollerat än:** inget är sett i en scen, ingen har lyssnat på ljudet, och nallens mjukare ögon (Sanna 27/12, påslagna i `lagg-pa-tokyo.py`) är inte sedda i den här filmen.
+
+**Efter inspelningen av rösten** (schemalagt 28/12 kl. 22.30, `128-129-malin-28-dec`, Sanna 27/12: *"Ja, schemalägg"*; andra sessioner gör inte stegen). Steg 4–9 görs bara om förhandsvisningen utan röst står som KLAR överst i LÄGE. Gör inget av det här förrän alla fem tagningarna finns. Allt körs från repots rot.
+
+1. **Finns tagningarna?** `python3 produktion/youtube/inspelning-2026-12-28/alla.py | grep "129 tokyo"` visar fem rader med "finns" först och kostar inget. Filerna är `produktion/ljud-original/roster/bussen-till-tokyo/tagning-1.mp3` … `tagning-5.mp3`. Tagning 3 är `rost-3-fika.txt`, de andra har samma nummer som sin fil. Saknas någon: rapportera det till Sanna.
+2. **Dela vid pauserna**, en fil per replik (61 filer), och lägg varje fil på −3 dBFS. Befintliga filer skrivs inte över.
+```bash
+i=0; for r in 1 2 3-fika 4 5; do i=$((i+1)); bash verktyg/rendera-plats.sh python3 verktyg/dela-tagning.py produktion/ljud-original/roster/bussen-till-tokyo/tagning-$i.mp3 avsnitt/129-bussen-till-tokyo/rost-$r.txt assets/ljud/roster/bussen-till-tokyo; done
+```
+```bash
+for f in assets/ljud/roster/bussen-till-tokyo/*.m4a; do D=$(ffmpeg -hide_banner -i "$f" -af volumedetect -f null - 2>&1 | sed -n 's/.*max_volume: \(.*\) dB/\1/p'); ffmpeg -v error -y -i "$f" -af "volume=$(awk "BEGIN{print -3-($D)}")dB" -c:a aac -b:a 160k "$f.tmp.m4a" && mv "$f.tmp.m4a" "$f"; done; ls assets/ljud/roster/bussen-till-tokyo/*.m4a | wc -l
+```
+3. **Kontrollera** ord för ord, och att ingen fil börjar eller slutar mitt i ett ord. Ändra aldrig röstens tempo. Orden att lyssna på står under Rösten. En dålig rad står kvar tills Sanna sagt ja till en omtagning: skriv upp raden och dess antal tecken.
+```bash
+for r in 1 2 3-fika 4 5; do python3 verktyg/dela-tagning.py --kolla avsnitt/129-bussen-till-tokyo/rost-$r.txt assets/ljud/roster/bussen-till-tokyo; done
+```
+4. **Nya tider:** `python3 avsnitt/129-bussen-till-tokyo/langder.py` ska skriva "61 rader, 61 inspelade". Den skriver `stopp/src/tokyo_rader.rs`.
+   **Raderna i vägen in (01, 01b, 02):** räcker inte tiden stannar steg 7 och 8 med `vagen-in-tokyo` och de rader som krockar. Är det 01b som går in i 02 höjs `VILA` i `stopp/src/tokyo_vag.rs` med det som fattas plus 0,3 s, före bygget. Talet står bara där: nallen, texten, ljudet och delens längd läser det därifrån. Räkna före bygget: 2,2 + längden på 01 + 0,5 + längden på 01b ska vara högst 5,9 + `VILA`.
+5. **Bygg** `stopp/` och sedan `nalle-flow/fika/`, ett i taget, med minst 20 GB ledigt (`df -h .`) och efter besked om att det är vår tur. Ingen `cargo test`, `check` eller `run`, och ta inte bort något i `target-rust/`. Går bygget sönder på en annan stads fil: rör den inte, rapportera.
+```bash
+(cd produktion/kritans-resa/stopp && CARGO_INCREMENTAL=0 bash ../../../verktyg/rendera-plats.sh ~/.cargo/bin/cargo build --release)
+```
+```bash
+(cd produktion/kritans-resa/nalle-flow/fika && CARGO_INCREMENTAL=0 bash ../../../../verktyg/rendera-plats.sh ~/.cargo/bin/cargo build --release)
+```
+6. **`FIKA`:** fikapausen blir längre eller kortare med den riktiga rösten. Kör raden nedan. Stannar den med *"FIKA i ../../stopp/src/tokyo.rs … ska vara [a, b]"* skrivs de två talen in i `FIKA` i `stopp/src/tokyo_vag.rs` (filnamnet i felet stämmer inte), och steg 5 görs en gång till, båda byggena.
+```bash
+(cd produktion/kritans-resa/nalle-flow && DYLD_LIBRARY_PATH="$(~/.cargo/bin/rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib" PLATS=tokyo ../../../target-rust/release/kresa-fika timeline)
+```
+7. **Rendera om** alla delar som förhandsvisning (kommandot skriver också tiderna och nallens tabeller), och sätt ihop dem med rösten och utan text. Sök `plattor/pa-*.log` efter `Compilation took longer`: då saknas en figur i bilden, och den delen renderas igen. Introt behöver inte göras om.
+```bash
+(cd produktion/kritans-resa/nalle-flow && BYGGT=1 bash ../../../verktyg/rendera-plats.sh bash rendera-tokyo.sh snabb)
+```
+```bash
+(cd produktion/kritans-resa/nalle-flow && bash ../../../verktyg/rendera-plats.sh bash satt-ihop-tokyo.sh rost)
+```
+   Filmen blir `film/avsnitt-129-forhandsvisning.mp4`. Den med text ligger kvar bredvid.
+8. **Granska:** `bash verktyg/qa-film.sh avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4`, täta bilder och skarvar igen, eftersom alla tider har flyttats. Kolla att Malin kommer 0,4–0,8 s efter handlingen, att gissningspauserna är kvar, att rad 15 kommer när den sista vagnen är ute och att de två tysta sekunderna i blomregnet finns kvar.
+9. **Visa:** `python3 verktyg/feedback.py video 129 avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4 --status granska --not "Med Malins röst"`. Uppdatera LÄGE och Status. Slutrendering, uppladdning och commit kräver Sannas ja.
+
+Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. ~~Blomregnet eller tåget som stora ögonblick?~~ Blomregnet, godkänt med manuset.
 3. (Inte besvarad, lyktorna gäller tills Sanna säger annat.) Ska bussen i stället vara framme med berget Fuji långt bort, med en egen rad? Det ger Tokyo en känd sak vid namn, men Kapstaden i samma mix har också ett berg, och snön ligger bara på toppen ungefär fem månader om året, så raden får inte säga att den alltid är vit.
-4. Får rösten spelas in? Fem tagningar, tecknen står under Rösten.
+4. ~~Får rösten spelas in?~~ Ja, 27/12 (*"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 928 tecken enligt kön, en gång var.
 
 ## Status
 
@@ -47,7 +89,7 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ gjorda 27/12, inte provade i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 4 · Röst | **i inspelningskön 28/12**, körningen kl. 16.30. Fem tagningar, 1 928 tecken. Omtagningar kräver ett nytt ja från Sanna | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
 | 5 · Ljud | inte börjat. `blubb-3` och `-4` (CC0), `tag-tjoff`, `sus`, `fagel-pip`, `pling` finns. Lyssna på `tag-tjoff` först: tåget ska susa, inte tuffa | |
 | 6 · Förhandsvisning | scenerna är skrivna i fframes som 124 men inte byggda med bilderna än. Väntar på klartecken att bygga | `stopp/src/tokyo*.rs`, `slut_tokyo.rs`, `nalle-flow/rendera-tokyo.sh` |
 
@@ -227,7 +269,7 @@ Lyktorna är släta och röda, utan tecken eller text.
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-tokyo/`. 61 rader, 1 877 tecken med taggarna (ca 1 367 utan), räknat som 126, och ungefär 99 s tal.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-tokyo/`. 61 rader, 1 928 tecken med taggar och radbrytningar enligt inspelningskön (1 877 utan radbrytningarna, ca 1 367 utan taggar), och ungefär 99 s tal.
 
 Lyssna särskilt på *Tokyo* (betoning på *To*), *glasögonfågel* (ett långt ord, ska inte hackas), *körsbärsträd* och *risboll*.
 
@@ -254,7 +296,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 1. ~~Sannas svar på manuset.~~ Godkänt 27/12.
 2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
 3. **Bygget:** en ny `tokyo.rs` efter `paris.rs`. Blomregnet provas först som en kort bit, för hela resan hänger på att det blir lugnt och vackert.
-4. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 128.
+4. **Röst:** i inspelningskön 28/12. Sedan stegen under *Efter inspelningen av rösten* i LÄGE.
 
 ## Regelkoll
 

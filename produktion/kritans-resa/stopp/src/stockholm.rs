@@ -28,11 +28,37 @@ const LANGT: f64 = 0.4;
 const STRAND_Y: f64 = HORISONT - 40. + 62.;
 /// på andra sidan: (bild, stoppet, x i fönstret när bussen står där, botten under STRAND_Y, höjd)
 type Borta = (Bild, usize, f64, f64, f64);
+/// husen står på stadens strand (STAD), aldrig i vattnet (Sanna 27/12: "no floating houses on water please")
+const HUSEN: &[Borta] = &[(GATA, 0, -1500., 0., 270.), (GATA, 0, -560., 0., 270.), (GATA, 0, 1085., 0., 270.), (GATA, 1, 480., 0., 270.), (OCKRAHUS, 1, 1364., 0., 120.), (OCKRAHUS, 1, 1530., 0., 165.)];
+/// öarna. De tre första är tallklippor där stranden tar slut
 const BORTA: &[Borta] = &[
-    (GATA, 0, -1500., 0., 270.), (GATA, 0, -560., 0., 270.), (O_LITEN, 0, 130., 6., 120.), (GATA, 0, 720., 0., 270.), (TALLO, 1, -560., 8., 190.),
-    (TALLO, 2, 60., 8., 200.), (O_STOR, 2, 900., 10., 230.), (O_LITEN, 2, 1500., 6., 110.), (TALLO, 2, 2050., 8., 200.),
-    (O_STOR, 3, -2950., 10., 250.), (O_LITEN, 3, -2350., 8., 120.), (TALLO, 3, -1850., 8., 210.), (O_STOR, 3, -1050., 10., 240.), (TALLO, 3, -380., 8., 200.), (O_LITEN, 3, 260., 6., 120.), (GATA, 3, 1200., 0., 270.),
+    (TALLO, 0, 20., 46., 220.), (TALLO, 0, 745., 46., 190.), (O_STOR, 2, 900., 10., 230.), (TALLO, 2, 650., 46., 230.), (O_LITEN, 2, 1500., 6., 110.), (TALLO, 2, 2050., 8., 200.),
+    (O_STOR, 3, -2950., 10., 250.), (O_LITEN, 3, -2350., 8., 120.), (TALLO, 3, -1850., 8., 210.), (O_STOR, 3, -1050., 10., 240.), (TALLO, 3, -380., 8., 200.),
 ];
+/// stadens strand i husens lager: 820 px långa bitar från STAD_X. Mellan de två raderna bitar är det vatten, så att det syns från början
+const STAD_X: f64 = 380.;
+const STAD: [std::ops::Range<i64>; 2] = [-3..2, 3..6];
+/// husens fot, i bakgrundsbildens px
+const STAD_Y: f64 = STRAND_Y + 40.;
+/// strandens bitar `n`, bit 0 på x0, med skalan q, varannan spegelvänd. y: överkanten
+pub fn remsa<'a>(b: Bild, n: std::ops::Range<i64>, x0: f64, y: f64, q: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let (w, h) = (820. * q, 820. * q / b.1);
+    let v: Vec<Svgr<'a>> = n.filter_map(|i| { let x = x0 + i as f64 * w; if !(-w - 20. ..1960.).contains(&x) { return None; } let (tx, sx) = if i.rem_euclid(2) == 1 { (x + w + 0.8, -1) } else { (x, 1) };
+        ctx.get_image(b.0).map(|im| fframes::svgr!(<image transform={format!("translate({tx:.2} {y:.2}) scale({sx} 1)")} href={im.href()} width={w + 1.6} height={h} preserveAspectRatio="none" filter="url(#pdis)" />)) }).collect();
+    fframes::svgr!(<g>{v}</g>)
+}
+/// allt på andra sidan vattnet: grönskan, husen, kajen framför dem och öarna
+fn stranden<'a>(s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let k = kartan(); let x0 = STAD_X - s * LANGT;
+    let rad = |rad: &[Borta], vatten: bool| -> Vec<Svgr<'a>> { rad.iter().filter_map(|&(b, i, x, dy, h)| { let (x, w, y) = (x + (k.s[i] - s) * LANGT, h * b.1, STAD_Y + dy); if !(-w..1640. + w).contains(&x) { return None; }
+        ctx.get_image(b.0).map(|im| fframes::svgr!(<g>{if vatten { spegel(x, y, w, 1.) } else { Svgr::empty() }}<image href={im.href()} x={x - w / 2.} y={y - h} width={w} height={h} preserveAspectRatio="none" filter="url(#pdis)" /></g>)) }).collect() };
+    let gront: Vec<Svgr<'a>> = STAD.iter().map(|n| remsa(STADSGRONT, n.clone(), x0, STAD_Y + 4. - 820. / STADSGRONT.1, 1., ctx)).collect();
+    let kaj: Vec<Svgr<'a>> = STAD.iter().map(|n| { let (a, b) = ((x0 + n.start as f64 * 820.).max(-60.), (x0 + n.end as f64 * 820.).min(1960.)); if b <= a { return Svgr::empty(); }
+        fframes::svgr!(<g><rect x={a} y={STAD_Y + 32.} width={b - a} height="18" rx="8" fill="#2F6E8C" opacity="0.26" />{remsa(STADSKAJ, n.clone(), x0, STAD_Y - 8., 1., ctx)}</g>) }).collect();
+    fframes::svgr!(<g>{gront}{rad(HUSEN, false)}{kaj}{rad(BORTA, true)}</g>)
+}
+/// klotets mitt i fönstret när bussen kört s
+fn glob_x(s: f64) -> f64 { let v = kartan().s[1] - s; GLOBENS.x + if v < 0. { GLOB_BORT } else { GLOB_FART } * v }
 /// kajen, i bussens lager: (från, till). Mellan dem är det vatten
 pub fn kajer() -> [(f64, f64); 3] { let k = kartan(); [(-9000., k.l[2] - 1180.), (k.l[2] + 1050., avgang()), (ankomst(), k.l[3] + 9000.)] }
 /// kajens kant där färjan lägger till, och kajen på andra sidan
@@ -45,12 +71,11 @@ pub fn staden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { s
 pub fn stad<'a>(t: f64, bx: f64, ner: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let k = kartan();
     // öar i dis vid horisonten: tre gånger per bildpar
-    let langt: Vec<Svgr<'a>> = [(180., O_LANGT, 58.), (1290., GATA_LANGT, 74.), (2380., O_LANGT, 66.)].iter().flat_map(|&(start, b, h)| { let w = h * b.1; let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..1640. + w).contains(x)).map(move |x| (b.0, x, w, h)) })
+    let langt: Vec<Svgr<'a>> = [(180., O_LANGT, 58.), (1290., O_LANGT, 48.), (2380., O_LANGT, 66.)].iter().flat_map(|&(start, b, h)| { let w = h * b.1; let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..1640. + w).contains(x)).map(move |x| (b.0, x, w, h)) })
         .filter_map(|(fil, x, w, h)| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={HORISONT + 5. - h} width={w} height={h} preserveAspectRatio="none" />))).collect();
-    let borta: Vec<Svgr<'a>> = BORTA.iter().filter_map(|&(b, i, x, dy, h)| { let (x, w, y) = (x + (k.s[i] - s) * LANGT, h * b.1, STRAND_Y + 40. + dy); if !(-w..1640. + w).contains(&x) { return None; }
-        ctx.get_image(b.0).map(|im| fframes::svgr!(<g>{spegel(x, y, w, 1.)}<image href={im.href()} x={x - w / 2.} y={y - h} width={w} height={h} preserveAspectRatio="none" filter="url(#pdis)" /></g>)) }).collect();
+    let xg = glob_x(s); let klot = if (-300. ..1960.).contains(&xg) { globen(xg, GLOB_Y + 40., GLOB_H, false, ctx) } else { Svgr::empty() };   // klotet står i staden, bakom träden
     let kaj: Vec<Svgr<'a>> = kajer().iter().map(|&(a, b)| kaj_bit(a - s, b - s, KAJ_Y + 40. + ner, (923. - KAJ_Y - 40. - ner).max(208.), s, ctx)).collect();
-    fframes::svgr!(<g>{defs()}{langt}{vagor(t, s)}{borta}{kaj}</g>)
+    fframes::svgr!(<g>{defs()}{langt}{vagor(t, s)}{klot}{stranden(s, ctx)}{kaj}</g>)
 }
 /// kajens yta från a till b (bildens px), överkanten på y: ljus kantsten, och en mörk kant mot vattnet där den tar slut
 pub fn kaj_bit<'a>(a: f64, b: f64, y: f64, h: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -138,7 +163,8 @@ impl Pose {
 pub fn vila(djur: Djur, t: f64) -> Pose {
     let s = |p: f64, f: f64| (TAU * (t / p + f)).sin();
     match djur {
-        Koltrast => Pose { v: vec![("huvud", 2.5 * s(3.4, 0.)), ("stjart", 3. * s(2.6, 0.2)), ("vinge", 1. * s(2.8, 0.2))], glid: vec![("huvud", [0., 4. * s(2.8, 0.)])], ..Default::default() },
+        Koltrast => Pose { v: vec![("huvud", 2.5 * s(3.4, 0.)), ("stjart", 3. * s(2.6, 0.2)), ("vinge", 1. * s(2.8, 0.2))], glid: vec![("huvud", [0., 4. * s(2.8, 0.)]), ("ben-bort", [0., 24.])],   // bortre foten i höjd med den andra på grenen
+            ..Default::default() },
         Baver => Pose { v: vec![("svans", 3. * s(3.2, 0.)), ("huvud", 1.4 * s(3.6, 0.1)), ("ora", 3. * s(3., 0.)), ("ora-bort", 3. * s(3., 0.12))], ..Default::default() },
         _ => Pose::default(),
     }
@@ -146,7 +172,7 @@ pub fn vila(djur: Djur, t: f64) -> Pose {
 /// koltrasten sjunger, u 0–1: huvudet lyfts, bröstet spänns, näbben öppnas och stängs i tonernas takt
 pub fn sjunger(p: &mut Pose, t: f64, u: f64) {
     let ton = 0.45 + 0.55 * ((TAU * 2.3 * t).sin() * (TAU * 0.83 * t + 1.).sin()).abs();
-    p.v.push(("huvud", 17. * u)); p.hel += 5. * u; p.kring = KOLTRAST_FOT; for d in ["ben", "ben-bort"] { p.v.push((d, -5. * u)); } p.v.push(("stjart", -7. * u + 2. * ton * u)); p.v.push(("nabb-upp", 9. * u * ton)); p.v.push(("nabb-ner", -24. * u * ton));
+    p.v.push(("huvud", 17. * u)); p.hel += 5. * u; p.kring = KOLTRAST_HOFT; for d in ["ben", "ben-bort"] { p.v.push((d, -5. * u)); } p.v.push(("stjart", -7. * u + 2. * ton * u)); p.v.push(("nabb-upp", 9. * u * ton)); p.v.push(("nabb-ner", -24. * u * ton));
 }
 /// bävern simmar: benen paddlar under ytan, svansen styr
 fn simmar(p: &mut Pose, t: f64, u: f64) { for (d, f) in [("ben-fram", 0.), ("ben-bak", 0.5), ("ben-fram-bort", 0.5), ("ben-bak-bort", 0.)] { p.v.push((d, 24. * u * (TAU * (t / 0.7 + f)).sin())); } p.v.push(("svans", 5. * u * (TAU * t / 1.4).sin())); }
@@ -176,7 +202,7 @@ const GREN_Y: f64 = 470.;
 /// 2: husen framför klotet, klotets höjd och fot
 const HUS_H: f64 = 520.;
 pub const GLOB_H: f64 = 430.;
-const GLOB_Y: f64 = STRAND_Y + 22.;
+const GLOB_Y: f64 = STRAND_Y - 13.;
 /// 4: färjans sida när den glider in, däckets och räckets plats i rutan, och var däcket slutar till höger
 const DACK_Y: f64 = 758.;
 pub const DACK_SLUT: f64 = 1760.;
@@ -184,7 +210,7 @@ pub const DACK_SLUT: f64 = 1760.;
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Koltrast => &[(LYKTA, -1700., 796., 540.), (BJORK, -1240., 792., 600.), (KULLE, -1010., 806., 130.), (LYKTA, -700., 796., 540.)],
+        Koltrast => &[(LYKTA, -700., 796., 540.)],   // inget närmare: det skulle dyka upp i rutan när kameran går in i bussen (Sanna 27/12: "bg moved sudden")
         Glob => &[(BJORK, 640., 792., 610.), (LYKTA, 980., 796., 540.)],
         Baver => &[(LYKTA, -1420., 796., 540.)],
         Farja => &[(LYKTA, -8150., 796., 540.), (TALL, -7760., 792., 610.), (LYKTA, -7180., 796., 540.), (LYKTA, 1080., 796., 540.), (BJORK, 1480., 792., 600.), (LYKTA, 2020., 796., 540.), (TALL, 2420., 792., 610.)],
@@ -200,7 +226,9 @@ impl StoppFilm {
             Koltrast => {
                 // gömd bakom löven, två små hopp åt vänster längs grenen, sjunger i närbild
                 let v = (2. * (t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])).clamp(0., 2.); let hel = v.floor().min(1.); let luft = ((v - hel - 0.12) / 0.62).clamp(0., 1.); let fram = (hel + mjuk(luft)) / 2.;
-                let hopp = (PI * luft).sin(); p.v.push(("stjart", 10. * hopp)); p.v.push(("ben", 16. * hopp)); p.v.push(("ben-bort", 16. * hopp)); p.v.push(("vinge", -8. * hopp)); p.v.push(("huvud", -4. * hopp));
+                let fas = v - hel; let huk = bump(fas, 0., 0.2) + 1.2 * bump(fas, 0.7, 0.3);   // tar sats och tar emot med böjda ben, fötterna stilla på grenen
+                for d in ["kropp", "huvud", "vinge", "stjart"] { p.glid.push((d, [0., 20. * huk])); }
+                let hopp = (PI * luft).sin(); p.v.push(("stjart", 10. * hopp)); p.v.push(("ben", 20. * hopp)); p.v.push(("ben-bort", 12. * hopp)); p.v.push(("vinge", -8. * hopp)); p.v.push(("huvud", -4. * hopp));
                 let s1 = fonster(t, tt.fakta[0] + 0.35, tt.fakta[0] + 0.3 + SANG, 0.35); let s2 = fonster(t, tt.handl + 0.1, tt.k2 - 0.3, 0.35); sjunger(&mut p, t, s1.max(s2)); p.v.push(("huvud", -12. * nicka));
                 let x = self.stopp.kliv * (1. - fram); ([self.lag_x + x, gren_y(x) - 30. * hopp], rs, p)
             }
@@ -228,7 +256,7 @@ impl StoppFilm {
         let tt = &self.t; let hel = ([960., 540.], 1.);
         if djur == Farja { return if t >= tt.vem - 0.25 && t < resa(tt).u1 { (Prov::i_bild([1130., 600.]), 1.9) } else { hel }; }   // raka klipp
         // koltrasten sjunger i närbild
-        if (tt.fakta[0] - 0.2..tt.k2).contains(&t) { return (self.sth_px(djur, tt.pop + 1., [self.stopp.fot[0] - 40., self.stopp.fot[1] - 330.]), 2.7); }
+        if (tt.fakta[0] - 0.2..tt.k2).contains(&t) { return (self.sth_px(djur, tt.pop + 1., [self.stopp.fot[0] - 40., self.stopp.fot[1] - 278.]), 2.7); }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Koltrast => [1230., 400.], Baver => [1500., 700.], _ => [1080., 330.] });
@@ -274,15 +302,17 @@ impl StoppFilm {
         let scen = match djur {
             Koltrast => {
                 let gw = 760.; let gh = gw / GREN.1; let gren = ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image href={im.href()} x={x0 + GREN_X} y={GREN_Y - GREN_TOPP * gh} width={gw} height={gh} preserveAspectRatio="none" />));
-                fframes::svgr!(<g>{i(PARK, 60., 872., 178.)}{i(KIOSK, -440., 776., 330.)}{i(BULLE_LITEN, -440., 776. - LUCKA * 330., 76.)}{i(BJORK, 480., 792., 900.)}{Svgr::from(gren)}{docka(&l, false)}{i(LOV, 425., GREN_Y + 62., 250.)}{i(SMULTRONSTEN, -20., 822., 118.)}{i(TUVA, 250., 826., 70.)}</g>)
+                fframes::svgr!(<g>{i(PARK, 60., 872., 178.)}{i(KIOSK, -440., 776., 330.)}{i(BULLFAT, -440., 779. - LUCKA * 330., 64.)}{i(BJORK, 480., 792., 900.)}{Svgr::from(gren)}{fotskugga(x, gren_y(q[0] - self.lag_x) + 3., rs)}{docka(&l, false)}{i(LOV, 425., GREN_Y + 62., 250.)}{i(SMULTRONSTEN, -20., 822., 118.)}{i(TUVA, 250., 826., 70.)}</g>)
             }
             Glob => {
-                let g = t - tt.pop; let k = 1. + 0.04 * bump(t, tt.pop, 0.45); let vag_ = self.lag_x - s - self.stopp.x; let xg = x0 + (if vag_ < 0. { GLOB_BORT } else { GLOB_FART } - 1.) * vag_; let bild = |liten| globen(xg, GLOB_Y, GLOB_H, liten, ctx);
+                let g = t - tt.pop; let k = 1. + 0.04 * bump(t, tt.pop, 0.45); let xg = glob_x(s); let bild = |liten| globen(xg, GLOB_Y, GLOB_H, liten, ctx);
                 let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur(&id, vec![bild(false)], g, 15., [xg, GLOB_Y - GLOB_H / 2.], [xg - 0.6 * GLOB_H, GLOB_Y - GLOB_H - 40., 1.2 * GLOB_H, GLOB_H + 80.]) } else { Svgr::empty() };
+                // klotet ritas i `stad`. När det ploppar ritas det igen med sin kontur, och stranden framför det
+                let pop = if (0. ..2.6).contains(&g) { fframes::svgr!(<g><g transform={format!("translate({xg:.1} {GLOB_Y}) scale({k:.4}) translate({:.1} {:.1})", -xg, -GLOB_Y)}>{gul}{bild(false)}</g><g transform="translate(0 -40)">{stranden(s, ctx)}</g></g>) } else { Svgr::empty() };
                 // molnets skugga glider över klotet i närbilden, bara på klotet
                 let m = (t - tt.k2 + 0.4) / (tt.k3 - tt.k2 + 0.8); let r = 0.5 * GLOB_H; let moln = if (0. ..1.).contains(&m) { let mx = xg - 1.9 * r + 3.8 * r * m; fframes::svgr!(<g><clipPath id="sth-klot"><circle cx={xg} cy={GLOB_Y - 0.5 * GLOB_H} r={0.97 * r} /></clipPath><g clip-path="url(#sth-klot)" opacity="0.13"><g filter="url(#sth-mjuk)"><ellipse cx={mx} cy={GLOB_Y - 0.62 * GLOB_H} rx={0.62 * r} ry={0.34 * r} fill="#3C5C78" /><ellipse cx={mx + 0.42 * r} cy={GLOB_Y - 0.5 * GLOB_H} rx={0.5 * r} ry={0.28 * r} fill="#3C5C78" /></g></g></g>) } else { Svgr::empty() };
                 let sken = |a: f64| crate::paris_vag::glimt(xg - 0.2 * GLOB_H, GLOB_Y - 0.8 * GLOB_H, 74., t - a);
-                fframes::svgr!(<g><filter id="sth-mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="30" /></filter>{i_(t, OCKRAHUS, xg + 0.66 * GLOB_H, GLOB_Y + 6., 104., ctx)}<ellipse cx={xg} cy={GLOB_Y + 1.} rx={0.5 * GLOB_H} ry="12" fill="#8FA87A" /><g transform={format!("translate({xg:.1} {GLOB_Y}) scale({k:.4}) translate({:.1} {:.1})", -xg, -GLOB_Y)}>{gul}{bild(false)}</g>{moln}{sken(tt.handl + 0.3)}{sken(tt.nick)}{crate::paris_vag::glimt(xg + 0.06 * GLOB_H, GLOB_Y - 0.88 * GLOB_H, 74., t - tt.vem - 1.4)}{std::mem::take(&mut vag)}
+                fframes::svgr!(<g><filter id="sth-mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="30" /></filter>{pop}{moln}{sken(tt.handl + 0.3)}{sken(tt.nick)}{crate::paris_vag::glimt(xg + 0.06 * GLOB_H, GLOB_Y - 0.88 * GLOB_H, 74., t - tt.vem - 1.4)}{std::mem::take(&mut vag)}
                     {i(GATA, -HUS_UT - HUS_H * GATA.1 * 0.5, 772., HUS_H)}{i(GATA, -HUS_UT - HUS_H * GATA.1 * 1.5 + 36., 772., HUS_H)}</g>)
             }
             Baver => {
@@ -305,17 +335,18 @@ impl StoppFilm {
         fframes::svgr!(<g>{vag}{scen}</g>)
     }
 }
-fn i_<'a>(t: f64, b: Bild, x: f64, y: f64, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, b, x, y, h, false, ctx) }
 /// klotet står på andra sidan vattnet: så fort glider det, och så långt till vänster om klotet slutar husraden framför när bussen har stannat
-const GLOB_FART: f64 = 0.22;
-/// efter stoppet: fortare, så att klotet har åkt ur fönstret innan bävern (annars syns det som en gloria bakom nallens huvud)
-const GLOB_BORT: f64 = 0.48;
+const GLOB_FART: f64 = 0.23;
+/// efter stoppet: nästan som husen, så att klotet står kvar i staden och har åkt ur fönstret innan bävern (annars syns det som en gloria bakom nallens huvud)
+const GLOB_BORT: f64 = 0.44;
 const HUS_UT: f64 = 300.;
 /// grenens överkant där koltrasten står, x från slutplatsen
 const GREN_X: f64 = -270.;
 fn gren_y(x: f64) -> f64 { GREN_Y + GREN_LUT * x }
 /// Globen med foten på (x, botten)
 pub fn globen<'a>(x: f64, botten: f64, h: f64, liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (fil, bh) = if liten { GLOB_LITEN } else { GLOB }; ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - h * bh / 2.} y={botten - h} width={h * bh} height={h} preserveAspectRatio="none" />)).into() }
+/// skuggan under koltrastens två fötter på grenen, (x, y) = foten
+pub fn fotskugga<'a>(x: f64, y: f64, rs: f64) -> Svgr<'a> { fframes::svgr!(<g>{[-66., 16.].iter().map(|d| fframes::svgr!(<ellipse cx={x + d * rs} cy={y + 20. * rs} rx={82. * rs} ry={26. * rs} fill="#6B5A4A" opacity="0.2" />)).collect::<Vec<_>>()}</g>) }
 /// bäverns häll med vattenlinjen på VATTEN
 fn hallen<'a>(x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (w, h) = (2. * HALL_B, HALL_H / STRAND_TOPP); fframes::svgr!(<g><ellipse cx={x} cy={VATTEN + 10.} rx={1.06 * HALL_B} ry="22" fill="#2F6E8C" opacity="0.25" />{Svgr::from(ctx.get_image(STRAND.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={VATTEN - HALL_H} width={w} height={h} preserveAspectRatio="none" />)))}<ellipse cx={x} cy={VATTEN + 26.} rx={0.94 * HALL_B} ry="9" fill="none" stroke="#E8F7FB" stroke-width="5" opacity="0.45" /></g>) }
 /// svansen slår i ytan: några stora droppar upp och två ringar ut. Lågt, inget når bussrutan

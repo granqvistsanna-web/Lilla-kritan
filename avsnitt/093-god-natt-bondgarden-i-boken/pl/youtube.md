@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 093 Dobranoc, farmo
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-093-pl.mp4` (3:31). Miniatyr: `thumbnail/miniatyr-strimma-pl.png`, miniatyrtext: "Dobranoc, / farmo!". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-093-pl.mp4` (3:31). Miniatyr: `thumbnail/miniatyr-strimma-pl.png`, miniatyrtext: "Dobranoc, / farmo!". **Schemalagd på YouTube 20 feb 2027 kl. 17:00:** https://youtu.be/FLuzpSKglOI (den rättade filmen, uppladdad 2026-12-27).
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `pl/rost.txt`. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

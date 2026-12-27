@@ -123,6 +123,9 @@ const DRICKER = { ku3: [0.49, 0.27], ku2: [0.77, 0.29], katt: [0.27, 0.01, { spe
 const START = { vy: 'bord', parm: 0, kort: 0, upp: 1, vand: false, lucka: 'stangd', skalL: 'tom', hink: null, skalS: '', pall: null, hotuss: null,
   strale: null, bage: null, kritan: '', fig: {}, siffror: 0 };
 const HAR_HINK = { niva: 0, p: [L1[0] + 0.11, L1[1] + 0.04], lyft: 0.07 };
+// svenskan och engelskan: "Sch, sch … mjölk!" är borttagen på rad 21 och 22 (Sanna 2026-12-27: "remove malin lines"), bara mjölken i hinken hörs, lite starkare. Radernas längd är
+// kvar, så inget annat flyttas. Tyskan och polskan är publicerade och har kvar repliken
+const SCH = DE || PL ? [M('21', 0.3)] : [], MJOLKLJUD = [['mjolk-hink/mjolk-hink-2', 0.2, DE || PL ? 0.8 : 1.1]];
 export const RADER = [
   // ---- uppslag 1: vid ladan ----
   { id: '01', d: 0.3 + L('01') + 0.6, plats: 'Skrivbordet, helbild', malin: [M('01', 0.3)], ljud: [['glimt/glimt-1', 0.2]],
@@ -180,10 +183,10 @@ export const RADER = [
   { id: '20', d: R20.nu + L('51') + R20.fore, plats: 'Uppslag 2, kon och leoparden på pallen', malin: [M('20', 2.4), M('51', R20.nu)],
     bild: 'Kon står still. Leoparden ställer hinken rakt under juvret och sätter sig på pallen framför kon. Hon tittar glatt ut mot barnet (*"Nu kan leoparden mjölka kon."*), vänder sig mot juvret och sträcker fram tassen', ljudtext: '–',
     s: { vy: 'mjolka', fig: { leo: LEO_PALL, katt: [-0.7, 0.24], ko: KO2 }, hotuss: null, pall: PALL, hink: { niva: 0, p: HINK_JUVER } } },
-  { id: '21', d: 0.3 + L('21') + 0.6 + GLES, plats: 'Uppslag 2, mjölkningen', malin: [M('21', 0.3)], ljud: [['mjolk-hink/mjolk-hink-2', 0.2, 0.8]],
+  { id: '21', d: 0.3 + L('21') + 0.6 + GLES, plats: 'Uppslag 2, mjölkningen', malin: SCH, ljud: MJOLKLJUD,
     bild: 'Tassen upp och ner, en vit stråle går ner i hinken, mjölken stiger ett steg. Repliken på strålen', ljudtext: 'mjolk-hink-2',
     s: { hink: { niva: 1, p: HINK_JUVER }, strale: [JUVER, 0.055, 0.05] } },
-  { id: '22', d: 0.3 + L('21') + 0.6 + GLES, plats: 'Uppslag 2, mjölkningen', malin: [M('21', 0.3)], ljud: [['mjolk-hink/mjolk-hink-2', 0.2, 0.8]],
+  { id: '22', d: 0.3 + L('21') + 0.6 + GLES, plats: 'Uppslag 2, mjölkningen', malin: SCH, ljud: MJOLKLJUD,
     bild: 'Samma, mjölken stiger ett steg till (rad 21:s tagning)', ljudtext: 'mjolk-hink-2', s: { hink: { niva: 2, p: HINK_JUVER } } },
   { id: '23', d: 2.9 + L('22') + GLES, plats: 'Uppslag 2, mjölkningen och katten', malin: [M('22', 2.9)], ljud: [['slurp/slurp-3', 0.5], ['slick/slick-1', 1.3, 0.6], ['spinn-fniss/spinn-fniss-1', 2.0]],
     bild: 'Katten har satt sig bredvid och tittar upp med öppen mun. Tredje strålen går i en båge rakt i kattens mun (*slurp*). **Paus 1,2 s utan ord.** Katten slickar sig om munnen, leoparden stora ögon, fniss, sedan Malin',

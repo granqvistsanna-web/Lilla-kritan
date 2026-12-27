@@ -153,7 +153,12 @@ const UTE: Lager = Lager { bakgrund: "stockholm.jpg",
 pub const VILA: f64 = 2.2;
 pub struct VagenInStockholm(VagenIn);
 /// i helbilden utifrån ligger kajen högre, så att bussen kör på den; den glider ner på plats medan kameran går in mot fönstret (provets klocka)
-fn staden_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, -128. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet (3600 px × 0,15): husen ritas därför på samma ställe som inifrån, annars hoppar de när kameran går in (Sanna 27/12)
+const BX_UTE: f64 = BG_FAS + 540.;
+fn staden_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let ner = -128. * (1. - mjuk((t - 11.45) / 1.5)); if bx != 0. { return stad(t, bx, ner, ctx); }
+    fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{stad(t, BX_UTE, ner, ctx)}</g>)
+}
 impl VagenInStockholm {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);

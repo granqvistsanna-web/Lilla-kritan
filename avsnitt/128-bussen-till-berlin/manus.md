@@ -6,12 +6,17 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Porten som slutplats och spårvagnen som stopp 2 gäller. Rösten är inte godkänd för inspelning än: fråga före krediter.
+**FÖRHANDSVISNINGEN UTAN RÖST: INTE KLAR** (27/12). Den är varken byggd med de senaste ändringarna, renderad eller kontrollerad. Raden ändras till KLAR av avsnittets session när filmen ligger i `film/avsnitt-128-forhandsvisning-text.mp4` och är granskad. Så länge det står INTE KLAR får den schemalagda röstkörningen bara dela och kontrollera tagningarna (steg 1–4 i *Efter inspelningen av rösten*), inte köra `langder.py`, bygga eller rendera.
 
-**Var bygget står (27/12 kl. 11.30):** bilder, dockor, scener, nallens tabeller och ljud utan röst är gjorda. **Förhandsvisningen är inte renderad.** Rendering och bygge är pausade tills resa-mixen är ute (104, 106, 107 och mixen går först).
-1. Bygg om `stopp/` och sedan `nalle-flow/fika/` (minst 20 GB ledigt, inte samtidigt som någon annan). Fyra ändringar är skrivna men inte byggda och bara delvis provade i bild: lindbladet på stenbjörnen är gult och större, det landar 0,8 s tidigare, sparvhuvudena i fikapausens häck är högre och större, och kritans teckning av bladet har stjälk.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Porten som slutplats och spårvagnen som stopp 2 gäller. **Rösten spelas in 28/12**, se *Efter inspelningen av rösten*.
+
+**Var bygget står (27/12):** bilder, dockor, scener, nallens tabeller och ljud utan röst är gjorda. **Förhandsvisningen är inte renderad.** Städerna bygger ett i taget i ordningen 129, 127, 128: bygg och rendera först när huvudsessionen säger att det är 128:s tur.
+1. Kontrollera om 129:s eller 127:s bygge redan har med Berlins ändringar. Annars: bygg om `stopp/` och sedan `nalle-flow/fika/` (kommandot i steg 6 nedan). Fyra ändringar är skrivna men inte byggda och bara delvis provade i bild: lindbladet på stenbjörnen är gult och större, det landar 0,8 s tidigare, sparvhuvudena i fikapausens häck är högre och större, och kritans teckning av bladet har stjälk.
 2. Rendera alla sju delarna, sätt ihop med text och kör `qa-film.sh`.
 3. Titta på skarvarna mellan delarna och på sparvhuvudena och bladet i rörelse, lägg kort 128 under Att granska.
+4. Kontrollera i `slut-berlin` de två rättningar som gjordes före det samlade bygget 27/12: en mjuk skugga längs foten på husen långt bort, och skenorna utan line boil (den gav prickar som bytte plats).
+
+**Vatten:** Berlin har inget vatten i någon bild (kollat 27/12 efter Sannas feedback på 127, att hus inte får flyta på vattnet).
 
 **Bilderna från Flow är gjorda på Nano Banana 3**, inte 2.1: sparven, vildsvinet och lagerbild 1–9 beställdes utan `model`. **De behålls, Sannas ja 27/12** (*"nej det är okej med modell 3 det är bara att credits tar slut snabbt"*, via huvudsessionen). Nya Flow-jobb: alltid `model: "Nano Banana 2.1"` och `max_credits: 0`, för krediternas skull.
 
@@ -50,10 +55,107 @@ bash ../../../verktyg/rendera-plats.sh bash satt-ihop-berlin.sh text
 `BYGGT=1` före `bash rendera-berlin.sh` hoppar över bygget, `rendera-berlin.sh tider` skriver bara tiderna, och `satt-ihop-berlin.sh ljud text` byter bara ljudet. Introt: `cd intro && PLATS=berlin bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o ../film/intro-berlin.mp4`.
 Ändrade bilder: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, sedan `python3 klipp-berlin.py` i `produktion/kritans-resa/stopp/`.
 
+### Efter inspelningen av rösten
+
+**Gör inget av det här förrän alla fem tagningarna finns.** Rösten ligger i inspelningskön för 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Kl. 16.30-körningen kör `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`, som spelar in `rost-1.txt` … `rost-5.txt` en gång var, 1 891 tecken enligt `alla.py`. Spela inte in något för hand, och **ändra inte `rost-*.txt`**. En omtagning kostar krediter och kräver ett nytt ja från Sanna. Alla kommandon körs från repots rot.
+
+**Vem gör stegen:** den schemalagda körningen `128-129-malin-28-dec`, 28/12 kl. 22.30 (Sanna 27/12: *"Ja, schemalägg"*). Andra sessioner gör dem inte. Vad den får göra beror på raden överst i LÄGE:
+- **INTE KLAR:** bara steg 1–4. Kör inte steg 5: `langder.py` ändrar fikapausens längd, och då stannar programmet för fikapausen tills `FIKA` är ändrat och allt är ombyggt. Skriv här att rösten är delad och stanna där, avsnittets session gör resten.
+- **KLAR:** steg 1–12. Är 129 också klar: gör steg 1–5 för båda filmerna först, så räcker samma byggen till båda.
+
+**1. Finns tagningarna?** Fem filer, ingen tom. Saknas någon: stanna och säg till huvudsessionen.
+
+```bash
+ls -la produktion/ljud-original/roster/bussen-till-berlin/tagning-{1,2,3,4,5}.mp3
+```
+
+**2. Dela vid pauserna**, en fil per rad. Tagning 3 är `rost-3-fika.txt`. Filer som redan finns skrivs inte över, så ta bort en fil innan den delas om.
+
+```bash
+k=0; for f in 1 2 3-fika 4 5; do k=$((k+1)); python3 verktyg/dela-tagning.py produktion/ljud-original/roster/bussen-till-berlin/tagning-$k.mp3 avsnitt/128-bussen-till-berlin/rost-$f.txt assets/ljud/roster/bussen-till-berlin; done
+```
+
+**3. Kontrollera.** Det ska bli 62 filer. Varje tagning ska sluta med *Alla filer säger sin manusrad …*. Står det `KONTROLLERA` hör whisper något annat än manusraden, eller så börjar eller slutar filen mitt i ett ord: titta på raden och dela om vid rätt paus. Är själva inspelningen fel: fråga Sanna. Orden under *Rösten* måste någon lyssna på, whisper hör inte fel betoning. Skriv dem i kortets notis.
+
+```bash
+ls assets/ljud/roster/bussen-till-berlin/*.m4a | wc -l
+```
+
+**4. Samma nivå på alla rader**, −3 dBFS i topp, som i 106. Först när delningen är klar.
+
+```bash
+for f in assets/ljud/roster/bussen-till-berlin/*.m4a; do D=$(ffmpeg -hide_banner -i "$f" -af volumedetect -f null - 2>&1 | sed -n 's/.*max_volume: \(.*\) dB/\1/p'); ffmpeg -nostdin -v error -y -i "$f" -af "volume=$(awk "BEGIN{print -3-($D)}")dB" -c:a aac -b:a 160k "$f.tmp.m4a" && mv "$f.tmp.m4a" "$f"; done
+```
+
+**5. Längderna till koden.** Ska skriva *62 rader, 62 inspelade*. Skriver `produktion/kritans-resa/stopp/src/berlin_rader.rs`.
+
+```bash
+python3 avsnitt/128-bussen-till-berlin/langder.py
+```
+
+**Fällan `VILA` i vägen in:** där är tiderna fasta. `VILA` (2,2 s) är hur länge åkningen in väntar på rad 01b. Räkna nu, före bygget:
+- 01 och 01b får vara högst **4,9 s tillsammans** (skattat 4,5). Är de längre: höj `VILA` i `produktion/kritans-resa/stopp/src/berlin_vag.rs` lika mycket. Det är **enda stället** talet står: nallens vändning, antalet bildrutor, texten och ljudet läser det därifrån sedan 27/12. Ändra det inte i `lagg-pa-berlin.py`, `text-berlin.py`, `rendera-berlin.sh` eller `bygg-gard.py`.
+- Efter en ändring av `VILA` måste både bygget och `rendera-berlin.sh` köras om, annars vänder nallen sig vid fel tid. Titta på vändningen i `vagen-in-berlin`.
+- 02 får vara högst 5,2 s och 03 högst 2,1 s. Det hjälper `VILA` inte mot: säg till huvudsessionen.
+
+```bash
+grep -E 'R01B?:|R02:|R03:' produktion/kritans-resa/stopp/src/berlin_rader.rs
+```
+
+**6. Bygg `stopp/` och sedan `nalle-flow/fika/`.** Ett bygge i taget bland städerna: kontrollera att inget annat bygge är igång (`pgrep -lx "cargo|rustc"` ska inte skriva något) och att `df -h .` visar minst 20 GB ledigt. Annars: vänta, och stanna hellre än att bygga med för lite plats. Ingen `cargo test` eller `cargo clean`, och ta inte bort något i `target-rust/`.
+
+```bash
+bash verktyg/rendera-plats.sh bash -c 'export CARGO_INCREMENTAL=0; cd produktion/kritans-resa/stopp && cargo build --release && cd ../nalle-flow/fika && cargo build --release'
+```
+
+**7. `FIKA`.** Fikapausen har fått en ny längd, och programmet stannar tills talen stämmer. Kommandot skriver då *FIKA … ska vara [a, b]*. Skriv in de två talen i `pub const FIKA` i `produktion/kritans-resa/stopp/src/berlin_vag.rs`, **bygg om en gång till med steg 6** och kör kommandot igen. Klart när det inte skriver något. (`rendera-berlin.sh` visar inte felet, den stannar bara tyst.)
+
+```bash
+(cd produktion/kritans-resa/nalle-flow && DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib" PLATS=berlin TIDER=$PWD/plattor ../../../target-rust/release/kresa-fika timeline 2>&1 | grep 'FIKA i')
+```
+
+**8. Nya tider och nallens tabeller**, och en koll att ingen rad går in i nästa. Stannar det andra kommandot med `AssertionError` står raderna som krockar i felet (sekund, rad, slut, nästa start): flytta tiden i scenen, klipp eller snabba aldrig rösten. 
+
+```bash
+BYGGT=1 bash produktion/kritans-resa/nalle-flow/rendera-berlin.sh tider
+```
+```bash
+(cd produktion/kritans-resa/nalle-flow && python3 -c "import runpy; runpy.run_path('ljud/text-berlin.py'); print('inga rader krockar')")
+```
+
+**9. Rendera om alla sju delarna i halv skala** med de färdiga programmen. Det andra kommandot ska skriva 0 för varje logg, annars saknas en figur i bild.
+
+```bash
+BYGGT=1 bash verktyg/rendera-plats.sh bash produktion/kritans-resa/nalle-flow/rendera-berlin.sh snabb
+```
+```bash
+grep -c 'Compilation took longer' produktion/kritans-resa/nalle-flow/plattor/pa-{vagen-in-berlin,sparven,sparvagnen,vildsvinet,fika-berlin,stenbjornen,slut-berlin}.log
+```
+
+**10. Sätt ihop utan text, med rösten** → `film/avsnitt-128-forhandsvisning.mp4`. Valet `rost` är nytt 27/12 och inte provat. Utan något val används delarna i full skala, som hör till slutrenderingen.
+
+```bash
+bash verktyg/rendera-plats.sh bash produktion/kritans-resa/nalle-flow/satt-ihop-berlin.sh rost
+```
+
+**11. Granska.** Raderna i `qa-film.sh` ska vara tomma efter kolon. Titta på skarvarna mellan delarna, på täta bilder (6 per sekund) runt beröringarna och på skämtet vid stopp 4: 1,5 s tyst efter 43, sedan *Den är av sten!*, sedan fnisset. Kontrollera att nallens ljud inte ligger på Malins rader.
+
+```bash
+bash verktyg/qa-film.sh avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4
+```
+
+**12. Byt filmen i kortet** och uppdatera LÄGE, Status och Regelkoll här.
+
+```bash
+python3 verktyg/feedback.py video 128 avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4 --status granska --namn "Bussen till Berlin" --not "förhandsvisning med Malins röst, lyssna på Berlin, Brandenburger Tor, spårvagn, vildsvin och lindblad"
+```
+
+Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till slutrenderingen renderas även introt om, utan `--scale 0.5`.
+
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. ~~Går det bra att porten kommer sist?~~ Ja, godkänt med manuset.
-3. Får rösten spelas in? Fem tagningar, tecknen står under Rösten.
+3. ~~Får rösten spelas in?~~ Ja, 27/12 (*"Spela in rösten för 128 och 129 också 28 dec"*, via huvudsessionen): fem tagningar, 1 891 tecken enligt `alla.py`, en gång var.
 
 ## Status
 
@@ -62,9 +164,9 @@ bash ../../../verktyg/rendera-plats.sh bash satt-ihop-berlin.sh text
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ gjorda. Flow-bilderna behålls (Sanna 2026-12-27), resten ser hon i förhandsvisningen | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen vinkar med klippet `arm`, som finns | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 891 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | lagt utan röst. **Ingen har lyssnat än** | `nalle-flow/ljud/bygg-berlin.py`, [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | inte renderad än, väntar på renderplats. Granskad på stillbilder, 6 i sekunden runt beröringarna | |
+| 6 · Förhandsvisning | **INTE KLAR**: inte renderad än, väntar på renderplats. Granskad på stillbilder, 6 i sekunden runt beröringarna | |
 
 ## Kort
 
@@ -244,7 +346,7 @@ Hästarna på porten är statyer och ritas som en enkel grupp. Figuren som står
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-berlin/`. 62 rader, 1 839 tecken med taggarna (ca 1 314 utan), räknat som 126, och ungefär 96 s tal.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-berlin/`. 62 rader, 1 891 tecken med taggar och radbrytningar enligt `alla.py` (ca 1 314 utan), och ungefär 96 s tal.
 
 Lyssna särskilt på *Berlin* (betoning på *lin*), *Brandenburger Tor* (tyskt uttal: *brandenburger tår*), *spårvagn*, *vildsvin* och *lindblad*.
 
@@ -269,7 +371,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 1. ~~Sannas svar på manuset.~~ Godkänt 27/12.
 2. ~~Bilder.~~ Klara, se [`bildlista.md`](bildlista.md).
 3. **Förhandsvisningen:** bygg om, rendera, sätt ihop och granska, se "Var bygget står" i LÄGE.
-4. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 129.
+4. **Röst:** i inspelningskön 28/12 kl. 16.30. Den schemalagda körningen kl. 22.30 gör sedan stegen i *Efter inspelningen av rösten*.
 
 ## Regelkoll
 

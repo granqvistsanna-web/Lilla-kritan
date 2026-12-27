@@ -2,7 +2,7 @@
 Hela filmen, från nalle-flow/: AVSNITT=tokyo python3 ljud/bygg-gard.py ljud/tokyo-mix.wav <melodi> -13.9
 Malins rader och tider är samma lista som textförhandsvisningen (text-tokyo.py). Före inspelningen hoppas hennes filer över. Nallens nivåer: verktyg/nalleljud.json."""
 import re,json,importlib.util
-sp=importlib.util.spec_from_file_location('T','ljud/text-tokyo.py'); T_=importlib.util.module_from_spec(sp); sp.loader.exec_module(T_); L,RAD=T_.L,T_.RAD
+sp=importlib.util.spec_from_file_location('T','ljud/text-tokyo.py'); T_=importlib.util.module_from_spec(sp); sp.loader.exec_module(T_); L,RAD,VILA=T_.L,T_.RAD,T_.VILA
 R='../../..'; ro=R+'/assets/ljud/roster/bussen-till-tokyo/'; E='../../../avsnitt/129-bussen-till-tokyo/ljud/'      # tågets signal och svisch
 REP={r.split()[0].split('-')[0].lstrip('0'):r.split()[0] for f in sorted(T_.A.glob('rost-*.txt')) for r in f.read_text().splitlines() if r.strip()}
 malin=lambda d:[(t,REP[n]) for t,n in RAD[d]]

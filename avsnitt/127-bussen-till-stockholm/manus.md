@@ -8,20 +8,29 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*).
 
-**Filmen är byggd i fframes**, och en hel förhandsvisning utan röst finns (5:04, Malins rader som text, halv skala): `film/avsnitt-127-forhandsvisning-text.mp4`. Den ligger som kortet `127` under Att granska sedan 27/12 kl. 11.02, utan de fem rättningarna nedan. `qa-film.sh` anmärker bara på 3,2 s stillbild vid 1:04, där Globen gömmer sig bakom husen (rättning 4). **Kräver Sannas ja:** rösten (krediter), slutrenderingen, commit och uppladdning.
+**Filmen är byggd i fframes**, och en hel förhandsvisning utan röst finns (5:04, Malins rader som text, halv skala): `film/avsnitt-127-forhandsvisning-text.mp4`. Den ligger som kortet `127` under Att granska sedan 27/12 kl. 11.02, utan rättningarna nedan. `qa-film.sh` anmärker bara på 3,2 s stillbild vid 1:04, där Globen gömmer sig bakom husen (rättning 4). Rösten spelas in 28/12 (Sanna 27/12). **Kräver Sannas ja:** omtagningar av rösten (krediter), slutrenderingen, commit och uppladdning.
 
-**Regler från Sanna 27/12 om djuren:** bävern ska ha två öron (*"bäver need 2 ears"*), och ingen vit kant alls får synas inne i djuren (*"make inner white lines thinner mre seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Bara den tunna kritlinjen mellan delarna är kvar, och ytterkanten runt hela djuret. I 127 klipps varje del utan vit kant, och delarnas vita siluetter ritas längst bak bakom hela djuret, så att regeln håller i varje pose. Den simmande bävern i fikapausen görs ur dockan. Provbilderna: `dockor/koltrast/prov.jpg` och `dockor/baver/prov.jpg`.
+**Regler från Sanna 27/12 om djuren:** bävern ska ha två öron (*"bäver need 2 ears"*), och ingen vit kant alls får synas inne i djuren (*"make inner white lines thinner mre seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Bara den tunna kritlinjen mellan delarna är kvar, och ytterkanten runt hela djuret. I 127 klipps varje del utan vit kant, och delarnas vita siluetter ritas längst bak bakom hela djuret, så att regeln håller i varje pose. Provbilderna: `dockor/koltrast/prov.jpg` och `dockor/baver/prov.jpg`.
 
 I filmen är det kollat i vila, i sång, när bävern går, sitter, simmar och slår med svansen.
 
-**Väntar på ett bygge (pausat 27/12 kl. 10.32, disken var full, managersessionen säger till):** rättningarna 1–4 finns i `stopp/src/stockholm.rs` men är varken byggda, testade eller renderade.
+**Sannas sju punkter på förhandsvisning 1 (27/12).** Sex är rättade i kod och bilder men varken byggda, renderade eller sedda i filmen. De sex första är med i bygget från 27/12 kl. 13.59, den sjunde (hyddan) kommer i kvällens bygge:
+- **0:22 landskapet hoppade** när kameran gick in i bussen: husen ritades på en annan sträcka utifrån än inifrån (`BX_UTE` i `stockholm_vag.rs`), och en lyktstolpe och en björk fanns bara i bilden inifrån (borttagna ur `vagen(Koltrast)`).
+- **0:28 och 3:59 husen flöt i vattnet:** de står nu på en strand med stenkaj, gräs och träd (`stadsgront.png` och `stadskaj.png`, målade i `lager/rita.py`, `stranden` i `stockholm.rs`). Stranden slutar i tallklippor. Samma strand ligger under husen i slutet. Husen långt bort vid horisonten är borta.
+- **0:30 bullen i kiosken:** tre bullar på ett vitt fat (`bullfat.png`: bullen från sidan ur Flow, fatet målat i `lager/rita.py`). Samma fat i återblicken.
+- **0:48 koltrastens fötter:** tårna ligger om grenen med en skugga under, båda fötterna i samma höjd och stilla när den sjunger (vridningen sitter i höften). Den tar sats och landar med böjda ben.
+- **1:15 Globen** står i staden, bakom gräs och träd, med hus på båda sidor. Den stod för sig själv i vattnet.
+- **4:27 byt ut hyddan** (*"change up hydda to something else"*): det blir **tunnelbanetåget**. Sanna 27/12 i managersessionen: *"Tunnelbanetåget"*, och om de tre raderna *"Ja, spela in"* och *"spela in imorgon"*. Raderna 36, 37 och 55 är bytta i `rost-3-fika.txt` och `rost-5.txt`, och alla fem tagningarna är godkända i `alla.py`. Tåget är en ny Flow-bild (`kritans-resa-stockholm-taget`), kritan ritar det med samma form, och efter ritningen rullar det in i en tunnel. Högen av pinnar vid bäverns stopp är kvar. Bilden är variant 1, klippt till `lager/tag.png`. Tunnelns kulle är målad i `lager/rita.py` (`TUNNEL` är mynningens mått), och scenen är `tag` i `fika/src/stockholm.rs`. **Inlagt i koden 27/12 ca kl. 14.15, inte byggt:** kommer med i kvällens andra bygge (126, 127 och Tokyo). Provat i sex stillbilder.
+- (1:27 nallens ögon är rättade i koden sedan tidigare.)
+
+**Rättat tidigare 27/12, inte heller sett i filmen:**
 1. Bävern följer hällen ner i vattnet, den hängde i luften ett ögonblick.
 2. Globen har åkt ur fönstret före bäverstoppet, den syntes som en gloria bakom nallens huvud (`GLOB_BORT`).
 3. Rad 22 kommer 0,5 s efter svansplasket, den kom samtidigt.
 4. En glimt på Globen medan den gömmer sig bakom husen, så att bilden inte är helt still i 3 s.
-5. Nallens mjukare ögon i vändningarna (raden `ogon_mjuka.pa(L)` i `nalle-flow/lagg-pa-stockholm.py`, Sanna 27/12). Gäller alla delar med nallen, så **alla sju renderas om**.
+5. Nallens mjukare ögon i vändningarna (`ogon_mjuka.pa(L)` i `nalle-flow/lagg-pa-stockholm.py`). Gäller alla delar med nallen, så **alla sju renderas om**.
 
-Gör så här: minst 20 GB ledigt (`df -h .` direkt före), bygg med `cargo build --release` i `stopp/` och sedan i `nalle-flow/fika/`, utan egna miljövariabler, kör testerna `sth_` och `hjulen_pa_marken` i `stopp/`, rätta `FIKA` om fikan stannar på den, rendera alla sju delarna i halv skala, sätt ihop, titta på bäverns väg ner i vattnet (6 bilder/s) och skarvarna, kör `qa-film.sh` och ladda upp kortet: `python3 verktyg/feedback.py video 127 <filmen> --namn "127 Bussen till Stockholm"`.
+**Bygget är samlat:** 129 Tokyo bygger `stopp/` och `nalle-flow/fika/` för 126–129. Bygg inte själv. Bygge 1 blev klart 27/12 kl. 13.59 (sex av sju punkter). **Bygge 2 går på kvällen 27/12**, med tåget. Rendera sedan `fika-stockholm` och `slut-stockholm` med `BYGGT=1 bash rendera-stockholm.sh snabb …` genom `rendera-plats.sh`, sätt ihop, titta på de sju ställena ovan, bäverns väg ner i vattnet, hjulen på rampen och däcket (6 bilder/s) och skarvarna, kör `qa-film.sh`, byt filmen i kortet `127` och märk punkterna `fixad`.
 
 **Mina val, som Sanna inte har sagt något om:**
 
@@ -29,17 +38,17 @@ Gör så här: minst 20 GB ledigt (`df -h .` direkt före), bygg med `cargo buil
 - Saken vid stopp 2 är **Globen**, inte Stadshuset. Stadshuset är ikonen i introt och platsen där bussen är framme.
 - **Smultron i stället för rönnbär** i fikapausen. Koltrasten sjunger på våren och försommaren och rönnbären mognar på hösten.
 - Koltrastens sanna sak är att den är Sveriges fågel. *"Sjunger när det blir kväll"* är också sant, men filmen är i dagsljus.
-- Bävern nämns fyra gånger. Tänderna får sin egen rad utan namnet.
+- Bävern nämns tre gånger. Tänderna får sin egen rad utan namnet.
 
 *I bild:*
 - **Färjans kritkontur är vit**, inte gul som alla andra. Provad i stillbild: den gula syns inte mot den gula färjan, den vita syns tydligt mot vattnet.
 - **Styrhytten står högt på två ben**, så att bussen kan stå under den, och färjan har öppna ändar. Räcket går längs hela fönstret när nallen är ombord.
 - **Kajen, parken, bäverns häll och rampen** är målade i kod med samma krittextur (`klipp-stockholm.py`), resten är Flow-bilder. Vilka bilder som valdes står i [`bildlista.md`](bildlista.md).
-- **De ockragula husen** står på andra sidan vattnet. Bara vid Globen kör bussen tätt förbi dem.
+- **De ockragula husen** står på en kaj på andra sidan vattnet. Bara vid Globen kör bussen tätt förbi dem.
 - **Koltrasten** har en gul ring runt ögat, som i verkligheten, och ljusare vinge, annars försvinner de i det svarta. Den hoppar två gånger på grenen.
 - **Bävern** kommer fram bakom en sten till höger och glider ner i vattnet till vänster, så att svansplasket syns bredvid nallen. Närbilden på tänderna är dockans huvud.
 - **Globens närbild:** molnets skugga glider över klotet, så att bilden inte står still.
-- **Hyddan** är samma hög av pinnar på stranden före stopp 3, i fikapausen och i återblicken.
+- **Högen av pinnar** vid stranden före stopp 3 är bäverns hydda. Den nämns inte, och är inte med i fikapausen eller återblicken.
 - **Smultronens teckning** är ritad för hand efter bilden: konturverktyget tappade stjälken och bären.
 - **Hejdå-bilden:** kameran står längre bort än i 124, så att bävern, koltrasten, Globen, Stadshuset och hela färjan får plats.
 - Kritövergången efter introt är koppargrön, som taken (`7fc4ab`).
@@ -65,7 +74,89 @@ bash ../../../verktyg/qa-film.sh ../../../avsnitt/127-bussen-till-stockholm/film
 
 En enda del renderas om med delens namn sist (`rendera-stockholm.sh snabb bavern`). Delarna: `vagen-in-stockholm koltrasten globen bavern fika-stockholm farjan slut-stockholm`. Är koden oförändrad: sätt `BYGGT=1` före `rendera-stockholm.sh`. Sök sedan `plattor/pa-*.log` efter `Compilation took longer`. **Till slutrenderingen renderas introt om utan `--scale 0.5`.**
 
-**Efter inspelningen av rösten:** `python3 langder.py`, bygg om, sätt `FIKA` i `stopp/src/stockholm_vag.rs` till talen som fikan skriver ut, `bash rendera-stockholm.sh tider`, och rendera om utan `snabb` och `text`.
+**Rösten spelas in 28/12 kl. 16.30** av inspelningskön (`python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`). Spela inte in något här, och **ändra inte `rost-*.txt`**. **Kl. 21.15 samma dag** lägger den schemalagda körningen `126-127-malin-28-dec` in rösten (Sanna 27/12: *"Ja, schemalägg"*) efter listan här. Andra sessioner gör inte stegen.
+
+### Efter inspelningen av rösten
+
+Alla kommandon körs från repots rot. Gör inget av det här om inte alla fem tagningarna finns: `ls produktion/ljud-original/roster/bussen-till-stockholm/tagning-{1,2,3,4,5}.mp3`. Saknas någon: spela inte in den, skriv det i kortet och sluta.
+
+**1. Dela tagningarna** vid pauserna, en fil per rad. Tagning 3 är `rost-3-fika.txt`:
+
+```bash
+for x in 1:1 2:2 3:3-fika 4:4 5:5; do python3 verktyg/dela-tagning.py produktion/ljud-original/roster/bussen-till-stockholm/tagning-${x%%:*}.mp3 avsnitt/127-bussen-till-stockholm/rost-${x#*:}.txt assets/ljud/roster/bussen-till-stockholm; done
+```
+
+**2. Kontrollera filerna** (ska bli 62). Skriptet skriver `KONTROLLERA` vid rader där ett ord saknas eller är avklippt. Dela om den tagningen: ta bort just de `.m4a`-filerna först, för filer som finns skrivs inte över. Lyssna också efter orden under *Rösten*. Är själva inspelningen fel: skriv det till Sanna, en omtagning kräver ett nytt ja.
+
+```bash
+ls assets/ljud/roster/bussen-till-stockholm/*.m4a | wc -l
+```
+
+**3. Samma nivå på alla rader**, toppen på −3 dBFS som i 106 och 107. Delningen gör det inte själv. Efter kontrollen, före mätningen:
+
+```bash
+for f in assets/ljud/roster/bussen-till-stockholm/*.m4a; do D=$(ffmpeg -nostdin -hide_banner -i "$f" -af volumedetect -f null - 2>&1 | sed -n 's/.*max_volume: \(.*\) dB/\1/p'); ffmpeg -nostdin -v error -y -i "$f" -af "volume=$(awk "BEGIN{print -3-($D)}")dB" -c:a aac -b:a 160k "$f.tmp.m4a" && mv "$f.tmp.m4a" "$f"; done
+```
+
+**4. Mät längderna och räkna ut `FIKA`**, före bygget. Första kommandot ska säga `62 rader, 62 inspelade`. Det andra skriver talen i `stopp/src/stockholm_vag.rs`:
+
+```bash
+python3 avsnitt/127-bussen-till-stockholm/langder.py
+```
+```bash
+python3 produktion/kritans-resa/nalle-flow/fika-tid.py stockholm skriv
+```
+
+**5. Bygg**, en gång för 126 och 127 tillsammans. Gör därför steg 1–4 för båda först (126: `fika-tid.py kopenhamn skriv`). Minst 20 GB ledigt enligt `df -h .`, annars bygg inte. Kör i bakgrunden:
+
+```bash
+bash verktyg/rendera-plats.sh bash -c 'export PATH=$HOME/.cargo/bin:$PATH CARGO_INCREMENTAL=0; cd produktion/kritans-resa/stopp && cargo build --release && cd ../nalle-flow/fika && cargo build --release'
+```
+
+**6. Tiderna**, och kontrollen att ingen rad går in i nästa (skriver `ok`):
+
+```bash
+cd produktion/kritans-resa/nalle-flow && BYGGT=1 bash rendera-stockholm.sh tider && python3 -c "import runpy; runpy.run_path('ljud/text-stockholm.py'); print('ok')"
+```
+
+**7. Rendera alla sju delarna** i halv skala, i bakgrunden. Sju rader ska sluta med `klar`. Sök sedan loggarna, det ska vara tomt:
+
+```bash
+cd produktion/kritans-resa/nalle-flow && BYGGT=1 bash ../../../verktyg/rendera-plats.sh bash rendera-stockholm.sh snabb
+```
+```bash
+grep -l "Compilation took longer" produktion/kritans-resa/nalle-flow/plattor/pa-*stockholm*.log produktion/kritans-resa/nalle-flow/plattor/pa-{koltrasten,globen,bavern,farjan}.log
+```
+
+**8. Sätt ihop med rösten**, utan text och med ljudet på full nivå → `film/avsnitt-127-forhandsvisning.mp4`. Loggen ska ha 62 rader med `MALIN`:
+
+```bash
+cd produktion/kritans-resa/nalle-flow && bash ../../../verktyg/rendera-plats.sh bash satt-ihop-stockholm.sh snabb | tee /tmp/127-mix.log; grep -c MALIN /tmp/127-mix.log
+```
+
+**9. Granska och lägg upp.** Titta på täta bilder (6/s) av bussen på rampen och däcket, bäverns väg ner i vattnet och svansplasket, och på skarvarna mellan delarna. Kontrollera att det Malin säger syns när hon säger det. Sedan:
+
+```bash
+bash verktyg/qa-film.sh avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4
+```
+```bash
+python3 verktyg/feedback.py video 127 avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4 --namn "127 Bussen till Stockholm" --status granska --not "förhandsvisning med Malins röst, halv skala"
+```
+
+Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har godkänt förhandsvisningen med röst.
+
+**Fällor:**
+- **Kör alltid `rendera-stockholm.sh` med `BYGGT=1`.** Utan den bygger skriptet själv, gömmer felen och renderar vidare med det gamla programmet.
+- **Rätt ordning:** ändras en röstfil efter steg 4 måste 4–8 göras om. Tiderna ligger i programmet, och rösten hamnar annars bredvid bilden.
+- **Stannar `rendera-stockholm.sh` utan ett ord** har fikan troligen stannat på `FIKA`. Se felet, det skriver ut rätt tal till `stockholm_vag.rs` (bygg sedan om): `cd produktion/kritans-resa/nalle-flow && DYLD_LIBRARY_PATH="$($HOME/.cargo/bin/rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib" PLATS=stockholm EN_KONTEXT=1 UTAN_NALLE=1 ../../../target-rust/release/kresa-fika timeline`
+- **Vägen in har fasta tider.** Rad 01 och 01b får vara högst 5,4 s tillsammans, och rad 03 högst 2,1 s. Annars stannar steg 6 på `vagen-in-stockholm`. Gör dem då inte kortare: lägg lika mycket till `VILA` i `stockholm_vag.rs` (nallens vändningar och ljudet läser talet därifrån sedan 27/12) och till `16.8` i `rendera-stockholm.sh`, och bygg om.
+- **Saknade röstfiler ger inget fel**, mixen hoppar över dem. Därför räknas `MALIN` i steg 8.
+- **Valet `snabb` i `satt-ihop-stockholm.sh`** är provkört utan röst 27/12: 304,2 s bild och ljud, full nivå. Det skriver `film/avsnitt-127-forhandsvisning.mp4`.
+- **`satt-ihop-stockholm.sh` ska ha `snabb` sist.** Utan ord letar det efter delar i full storlek, som inte finns. Med `text` blir ljudet 5 dB lägre och raderna skrivs i bilden.
+- **Introt renderas inte om** (`film/intro-stockholm.mp4`, ingen röst i det).
+- **Ta inte bort något i `target-rust/`**, kör inte `cargo clean`, `cargo test` eller `cargo check`, och gör ingen ny kopia av repot. Går bygget sönder på en annan stads fil: rätta den inte, vänta och försök igen.
+- **Andra städer använder samma mapp.** Ändra bara filer med `stockholm` i namnet, utom raden i `bygg-gard.py` ovan.
+- **`qa-film.sh` anmärker på svart 0,8 s** strax före prenumerera-kortet. Det är kritirisen och ska vara så.
 
 **Var allt ligger:** scenerna i `produktion/kritans-resa/stopp/src/stockholm.rs`, `stockholm_vag.rs` (vägen in och färjan utifrån) och `slut_stockholm.rs`, fikapausen i `nalle-flow/fika/src/stockholm.rs`, nallen i `nalle-flow/lagg-pa-stockholm.py`, ljudet i `nalle-flow/ljud/bygg-stockholm.py`, texten i `nalle-flow/ljud/text-stockholm.py`. Bilderna klipps av `lager/klipp.py`, `dockor/bygg.py` och `stopp/klipp-stockholm.py`.
 
@@ -75,7 +166,7 @@ En enda del renderas om med delens namn sist (`rendera-stockholm.sh snabb bavern
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. Globen eller Stadshuset vid stopp 2? (Byggt med Globen.)
 3. ~~Ska bilderna som gjordes utan angiven modell (troligen Nano Banana 3) göras om?~~ Nej, Sanna 27/12: *"nej de ser bra ut"*. Alla 15 behålls.
-4. Får rösten spelas in? Fem tagningar, 1 842 tecken med taggar och radbrytningar (1 324 utan taggarna), räknat som 124.
+4. ~~Får rösten spelas in?~~ Ja, 27/12 (*"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 900 tecken enligt `alla.py`, en gång var.
 
 ## Status
 
@@ -84,9 +175,9 @@ En enda del renderas om med delens namn sist (`rendera-stockholm.sh snabb bavern
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27. Mina val i LÄGE gäller tills hon säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ klara 2026-12-27 (Google Flow, 0 krediter) | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 900 tecken, sist i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är gjord. **Ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-stockholm.py` |
-| 6 · Förhandsvisning | ⏳ version 1 renderad 2026-12-27, kortet `127` under Att granska. **Väntar på Sanna.** Fem rättningar väntar på ett bygge, se LÄGE | kommandona i LÄGE |
+| 6 · Förhandsvisning | ⏳ version 1 renderad 2026-12-27, kortet `127` under Att granska. Sannas sju punkter: sex rättade i koden, även tåget i stället för hyddan. Vägen in och stoppen renderas om 27/12 em, fikan och slutet efter kvällens bygge, se LÄGE | kommandona i LÄGE |
 
 ## Kort
 
@@ -98,7 +189,7 @@ En enda del renderas om med delens namn sist (`rendera-stockholm.sh snabb bavern
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på kajen, och färjan) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | koltrasten, Globen, bävern, färjan |
-| **Fikapausens saker (3)** | kanelbullen (hur det känns), smultronen (vad som växer), hyddan (var djuren är) |
+| **Fikapausens saker (3)** | kanelbullen (hur det känns), smultronen (vad som växer), tåget (hur man åker) |
 | **Stora ögonblicket** | bussen åker båt: den kör ombord på den gula färjan och gungar över vattnet mellan öarna |
 | **Kärna** | Stockholm ligger på öar, så ibland får bussen åka båt |
 | **Barnet övar på** | fyra nya ord, runt (klotet), platt (svansen), och att en stad kan ligga på öar |
@@ -218,13 +309,13 @@ Plasket är bäverns hej då. Vattnet stänker inte på rutan, det är 104:s sto
 | **ljusblå rullgardin**, kritan ritar tre smultron på en stjälk, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | smultronen fylls i | 33 *Smultron!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | stjälken bågnar lite och ett smultron gungar. Nallen slickar sig om munnen | 34 *Smultronen växer bland stenarna.* | `nalle-wow-2` (−8,6) |
-| **lila rullgardin**, kritan ritar hyddan: en rund hög av pinnar vid vattnet, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| hyddan fylls i | 36 *En hydda!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla bävern simmar fram**, dyker och är borta. En pinne på hyddan vickar | 37 *Här bor bävern.* | `plask` (mycket lågt) |
+| **lila rullgardin**, kritan ritar ett blått tunnelbanetåg från sidan, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| tåget fylls i | 36 *Ett tåg!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| en kulle med en tunnel kommer fram till höger, och **tåget rullar in i tunneln** tills det är borta | 37 *Tåget kör under marken.* när tåget är på väg in | `rull` (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
-Färjan varken syns eller nämns i pausen. Ingen gul rullgardin. Bävern dyker, för ingången till hyddan ligger under vattnet.
+Färjan varken syns eller nämns i pausen. Ingen gul rullgardin. Tåget har ingen logga, inga siffror och ingen text.
 
 ### Stopp 4, färjan, det stora ögonblicket, `rost-4`
 
@@ -247,7 +338,7 @@ Bussens hjul står på rampen och på däcket hela vägen, och rampen ligger mot
 
 Utsidan: bussen åker förbi allt en gång till, längs vattnet. Varje sak poppar på sitt ord, 2,15 s mellan orden. Färjan ligger vid kajen.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Koltrasten.* · 50 *Globen.* · 51 *Bävern.* · 52 *Färjan.* · 53 *Kanelbullen.* · 54 *Smultronen.* · 55 *Och hyddan.*
+48 *Oj, vad mycket vi har sett!* · 49 *Koltrasten.* · 50 *Globen.* · 51 *Bävern.* · 52 *Färjan.* · 53 *Kanelbullen.* · 54 *Smultronen.* · 55 *Och tåget.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -266,7 +357,7 @@ Utsidan: bussen åker förbi allt en gång till, längs vattnet. Varje sak poppa
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-stockholm/`.
 
-Lyssna särskilt på *koltrast* (betoning på *kol*), *Globen* (på *Glo*), *smultron*, *hydda* och *Stadshuset*.
+Lyssna särskilt på *koltrast* (betoning på *kol*), *Globen* (på *Glo*), *smultron*, *tåg* och *Stadshuset*.
 
 ## De sanna sakerna
 
@@ -278,7 +369,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 | 15 | Globen är ett hus, runt som en boll | sant. **Inte** *världens största*: ett klot i USA är större sedan 2023 |
 | 20–21 | Bävern gnager, och tänderna är orange | sant, järn i emaljen ger färgen |
 | 22 | Bävern slår svansen i vattnet | sant |
-| 37 | Bävern bor i en hydda av pinnar | sant för de flesta. Bävrar finns inne i Stockholm (källan är från 2014–2016) |
+| 37 | Tåget (tunnelbanan) kör under marken | sant för en stor del av banan, men tåget kör också ute i dagsljus och på broar. Allmänt känt, inte kollat mot en källa |
 | 44–45 | Stockholm ligger på öar, och färjan kör mellan öarna | sant: 14 öar, och gula vägfärjor går i skärgården |
 | 43 | Bussen åker färja | sant: en busslinje i länet kör ombord på den gula färjan |
 | 56b | Stadshuset har tre kronor högst upp, av guld | sant. Kronorna är av koppar och **förgyllda**: [Stockholms skönhetsråd](https://skonhetsradet.stockholm/wp-content/uploads/sites/17/2020/03/Svenska.pdf) (läst genom sökningens sammanfattning, inte hela dokumentet, 2026-12-27) |
@@ -286,11 +377,12 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 
 ## Att göra
 
-1. **Sannas svar på förhandsvisningen** och frågorna i LÄGE.
-2. ~~Kolla *av guld* (56b) och smultronens växtplats mot en källa.~~ Klart 27/12, källorna i tabellen ovanför.
-3. ~~Bilder.~~ Klart 27/12.
-4. ~~Bygget.~~ Klart 27/12, version 1.
-5. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 126.
+1. **Tåget i stället för hyddan:** raderna är klara. Bilden, teckningen, tunneln, återblicken och ljudet är inlagda. Kvar är kvällens bygge och granskningen.
+2. **Bygget och förhandsvisning 2** med rättningarna i LÄGE.
+3. ~~Kolla *av guld* (56b) och smultronens växtplats mot en källa.~~ Klart 27/12, källorna i tabellen ovanför.
+4. ~~Bilder.~~ Klart 27/12.
+5. ~~Bygget.~~ Klart 27/12, version 1.
+6. **Röst:** i inspelningskön 28/12, samma dag som 126. Sedan delning, nya tider och ny förhandsvisning, se LÄGE.
 
 ## Regelkoll
 
@@ -301,11 +393,11 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 - En sann sak vid varje stopp, se tabellen. ✅
 - Färjan avslöjas inte före stopp 4, och Stadshuset syns bara i introt och slutet. ✅
 - Koltrasten och bävern har inte varit med i någon tidigare resa eller något tidigare förslag. Bävern stod i reserven *Sjön* och är struken där. ✅
-- Fikapausens tre saker har glidit förbi utan namn: bullen i kioskens lucka, de röda bären i gräset, högen av pinnar vid stranden. ✅
+- Två av fikapausens tre saker har glidit förbi utan namn: bullen i kioskens lucka och de röda bären i gräset. Tåget syns först i pausen, för tunnelbanan går under marken (Sannas val 27/12). ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Inga skyltar på Globen. ✅
 - Malin efter handlingen: 07 efter sången, 20 och 42 kommer 0,6 s in, och 22 efter plasket. ✅
-- Namnen: koltrasten fyra gånger (06, 07, 10, 49), bävern fyra (19, 22, 37, 51). ✅
-- Inget går genom något: kollat på täta bilder, 6 per sekund (10 vid rampen), runt bussen på rampen och däcket, svansplasket och koltrastens hopp. **Bäverns väg ner i vattnet är rättad men inte sedd än.** Ett test räknar att hjulen står på kajen, rampen eller däcket i varje bildruta. ✅
+- Namnen: koltrasten fyra gånger (06, 07, 10, 49), bävern tre (19, 22, 51). ✅
+- Inget går genom något: kollat på täta bilder, 6 per sekund (10 vid rampen), runt bussen på rampen och däcket, svansplasket och koltrastens hopp. **Bäverns väg ner i vattnet och koltrastens nya fötter och hopp är rättade men inte sedda än.** Ett test räknar att hjulen står på kajen, rampen eller däcket i varje bildruta. ✅
 - Gungningen på färjan är högst 5 px och 4 s per gungning, och bussen står still mot däcket. Ett test räknar att den aldrig går över 6 px. ✅
 - Saker står i marken med skugga, småfågeln är liten, inget vatten på bussrutan. ✅
 - **Inte kollat:** ljudet (ingen har lyssnat) och Malins uttal (rösten är inte inspelad).

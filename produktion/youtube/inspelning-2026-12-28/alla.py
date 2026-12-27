@@ -27,7 +27,8 @@ bok = lambda n, l: glob.glob(f'avsnitt/{n}-*/{l}/rost.txt')[0]
 om = lambda n, l: glob.glob(f'avsnitt/{n}-*/{l}/omtag-2026-12-28.txt')[0]
 # 1. Omtagningar
 for i in ('03', '32'): rad('099-de', 'de', bok('099', 'de'), 'dinon-och-agget-i-boken-de', i)
-for i in ('22a', '22b', '38'): rad('103-de', 'de', bok('103', 'de'), 'vad-gor-djuren-de', i)
+# struken av Sanna 27/12, 103 är arkiverad på alla språk
+# for i in ('22a', '22b', '38'): rad('103-de', 'de', bok('103', 'de'), 'vad-gor-djuren-de', i)
 rad('099-pl', 'pl', f'{os.path.relpath(HAR)}/099-pl-omtag.txt', 'dinon-och-agget-i-boken-pl', '10d')
 tag('068-pl omtag', 'pl', om('068', 'pl'), 'musen-och-moroten-i-boken-pl/julia-omtag-kret-1.mp3')
 tag('046-de omtag', 'de', om('046', 'de'), 'kaninen-gar-till-doktorn-de/omtag-1228-1.mp3')
@@ -76,6 +77,15 @@ for b, delar in (('M', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 61
 tag('125 Älgen dukar till fika', 'sv', 'avsnitt/125-algen-dukar-till-fika/rost.txt', 'algen-dukar-till-fika/tagning-1.mp3', 'algen-dukar-till-fika')
 # 124 Bussen till Paris. Sanna 26/12: "Ja, lägg i kön" på frågan om rösten ska med i inspelningskön 28/12; en tagning per del. Omtagningar kräver ett nytt ja
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'124 paris {k}/5', 'sv', f'avsnitt/124-bussen-till-paris/rost-{f}.txt', f'bussen-till-paris/tagning-{k}.mp3', 'bussen-till-paris')
+# 126 Bussen till Köpenhamn och 127 Bussen till Stockholm. Sanna 27/12: "Spela in rösten för 126 och 127 28 dec"; en tagning per del, en gång var. Omtagningar kräver ett nytt ja
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'126 köpenhamn {k}/5', 'sv', f'avsnitt/126-bussen-till-kopenhamn/rost-{f}.txt', f'bussen-till-kopenhamn/tagning-{k}.mp3', 'bussen-till-kopenhamn')
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'127 stockholm {k}/5', 'sv', f'avsnitt/127-bussen-till-stockholm/rost-{f}.txt', f'bussen-till-stockholm/tagning-{k}.mp3', 'bussen-till-stockholm')   # rad 36, 37 och 55 bytta från hyddan till tåget 27/12 (Sanna i managersessionen: "Ja, spela in", "spela in imorgon")
+# 128 Bussen till Berlin och 129 Bussen till Tokyo. Sanna 27/12: "Spela in rösten för 128 och 129 också 28 dec"; en tagning per del, en gång var. Omtagningar kräver ett nytt ja
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'128 berlin {k}/5', 'sv', f'avsnitt/128-bussen-till-berlin/rost-{f}.txt', f'bussen-till-berlin/tagning-{k}.mp3', 'bussen-till-berlin')
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'129 tokyo {k}/5', 'sv', f'avsnitt/129-bussen-till-tokyo/rost-{f}.txt', f'bussen-till-tokyo/tagning-{k}.mp3', 'bussen-till-tokyo')
+# 130 Bussen till Washington, 131 Bussen till Brasilia och 132 Bussen till Kapstaden. Sanna 27/12: "Spela in rösten för 130–132 också 28 dec"; en tagning per del, en gång var. Omtagningar kräver ett nytt ja
+for n, m, s_ in (('130 washington', 'avsnitt/130-bussen-till-washington', 'bussen-till-washington'), ('131 brasilia', 'avsnitt/131-bussen-till-brasilia', 'bussen-till-brasilia'), ('132 kapstaden', 'avsnitt/132-bussen-till-kapstaden', 'bussen-till-kapstaden')):
+    for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'{n} {k}/5', 'sv', f'{m}/rost-{f}.txt', f'{s_}/tagning-{k}.mp3', s_)
 
 
 def las(p):

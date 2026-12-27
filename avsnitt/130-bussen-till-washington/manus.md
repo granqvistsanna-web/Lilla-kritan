@@ -6,7 +6,13 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är skrivet och väntar på Sanna.** Inget är byggt, inga bilder är gjorda och rösten är inte inspelad. Fråga före krediter.
+**Manuset är godkänt av Sanna 2026-12-27.** Filmen byggs mot en förhandsvisning utan röst, med skattade längder ur [`langder.py`](langder.py).
+
+**Rösten ligger i inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 130–132 också 28 dec"*). Spela inte in något själv. Körningen kl. 16.30 gör det: `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`. De fem `rost-N.txt` blir hela tagningar i `produktion/ljud-original/roster/bussen-till-washington/tagning-1.mp3` … `tagning-5.mp3`, 2 009 tecken, en gång var. **`rost-*.txt` får inte ändras.** En omtagning kräver ett nytt ja från Sanna.
+
+**När tagningarna finns:** dela dem vid pauserna till `assets/ljud/roster/bussen-till-washington/` med `verktyg/dela-tagning.py`, kontrollera raderna och kör `python3 langder.py`, som då mäter de riktiga längderna. Bygg sedan om, så får förhandsvisningen Malins röst direkt.
+
+**Byggstopp:** inget är byggt eller renderat. Tills huvudsessionen släpper byggena läggs inga bilder i `stopp/media/` och ingen `pub mod`-rad i de delade filerna. Koden är skriven men inte kompilerad. När det är dags: `python3 produktion/kritans-resa/stopp/klipp-washington.py --media`, `python3 intro/bygg.py --media`, `python3 koppla-in.py`, och sedan bygget.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Lönnlövet i stället för pumpan** i fikapausen. Gåsens ungar är små på våren och pumpor finns på hösten, så de passar inte i samma film. Lövet hänger ihop med pannkakan: sirapen kommer från lönnen.
@@ -17,24 +23,26 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **Bussen är framme vid Vita huset**, samma hus som vid stopp 2 och i introts ikon, som planen säger. Det finns ingen egen rad om slutplatsen.
 - **Inga flaggor och inga människor.** Vita huset har ingen flagga på taket och inget staket, bara en låg häck. Ringen av flaggor runt tornet finns inte.
 
-**Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`).
+**Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`). **Klart 27/12:** tvättbjörnen och gåsen (`python3 dockor/bygg.py tvatt gas`, delarna ur `ark-v2`). Gåsens hals tonas ut över bröstet utan skugga, och hennes vita fält är sänkta till 222, annars byter kantklippningen färg på dem. `GAS_VATTEN` = 710, ur `dockor/gas/punkter.json`.
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Frågor till Sanna:**
-1. Är manuset godkänt?
-2. Får rösten spelas in? Fem tagningar, tecknen står under Rösten.
+**Frågorna till Sanna är besvarade 27/12:** manuset är godkänt, och rösten spelas in 28/12.
+
+**Inget flyter på vattnet** (Sanna 27/12, ur 127): hus, träd och saker står på mark, med en strandkant och en skugga. Tornet, träden och häcken har 14–22 px gräs till den långa dammen vid stopp 4 och utifrån, och minst 14 px i slutet. **Kolla på stillbilder före renderingen:** bäcken, gåsens damm, fontänen, den långa dammen inifrån och utifrån, återblicken och hejdå-bilden.
+
+**Mat som står framme ligger på ett fat** (Sanna 27/12): pannkakorna har ett fat, i fönstret, i fikapausen och i återblicken.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | skrivet 2026-12-27, väntar på Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 1 · Manus | godkänd av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Lager, djur och saker | pågår. Förlagorna till tvättbjörnen och gåsen är klara, 2 av 17 jobb i Flow | [`bildlista.md`](bildlista.md) med alla prompter |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
-| 5 · Ljud | inte börjat. `tvattbjorn-gullig` finns. Gåsens kackel, plumset och fontänen söks på Openverse (CC0/BY) | |
-| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+| 4 · Röst | i inspelningskön 28/12 | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
+| 5 · Ljud | pågår. Bäcken, fontänen, ungarnas pip och plumsen är byggda ur vårt bibliotek, ingen har lyssnat. Gåsens kackel saknas, Openverse svarar inte än | [`ljud/README.md`](ljud/README.md) |
+| 6 · Förhandsvisning | koden är skriven, inte kompilerad. Väntar på bilderna och på att byggena släpps | `stopp/src/washington*.rs`, `slut_washington.rs`, `nalle-flow/fika/src/washington.rs` |
 
 ## Kort
 
@@ -210,7 +218,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-washington/`. 61 rader, 1 958 tecken med taggarna (ca 1 385 utan), räknat som 126, och ungefär 100 s tal.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-washington/`. 61 rader, 1 958 tecken med taggarna (ca 1 385 utan), räknat som 126, och ungefär 100 s tal. Inspelningskön räknar 2 009 tecken.
 
 Lyssna särskilt på *Washington* (betoning på *Wash*), *Washingtonmonumentet* (ett långt ord, ska inte hackas), *USA* (tre bokstäver, *u-ess-a*) och *lönnlöv*.
 
@@ -233,10 +241,10 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 
 ## Att göra
 
-1. **Sannas svar** på manuset.
-2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
-3. **Bygget:** en ny `washington.rs` efter `paris.rs`. Spegelbilden som går sönder provas först som en kort bit, för hela resan hänger på den.
-4. **Röst**, efter ett ja om krediter.
+1. **Bilder:** resten av [`bildlista.md`](bildlista.md) i Flow, sedan dockor och lager.
+2. **Ljud:** gåsens kackel.
+3. **Bygget,** när byggena är släppta. Spegelbilden som går sönder provas först som en kort bit, för hela resan hänger på den.
+4. **Röst:** dela tagningarna efter inspelningen 28/12 (se LÄGE).
 
 ## Regelkoll
 

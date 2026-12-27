@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 090 Der Leopard macht den Stall sauber
 
-**Schemalagd på YouTube 4 feb 2027 kl. 09:00:** https://youtu.be/1HUkqpFT1L0 (uppladdad 2026-12-25).
+**Schemalagd på YouTube 4 feb 2027 kl. 09:00:** https://youtu.be/rCWoVwHEc5w (den rättade filmen, bytt 2026-12-27; den gamla, 1HUkqpFT1L0, är privat, inte raderad).
 
 Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-090-de.mp4` (3:30). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Auf dem Bauernhof / Stall sauber machen".
 

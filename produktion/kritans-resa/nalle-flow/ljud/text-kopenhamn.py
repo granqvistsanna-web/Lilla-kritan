@@ -4,6 +4,7 @@ import re,sys,json,subprocess,tempfile,importlib.util,pathlib
 from PIL import Image,ImageDraw,ImageFont
 R=pathlib.Path('../../..').resolve(); A=R/'avsnitt/126-bussen-till-kopenhamn'
 L={a.lstrip('R').lower().lstrip('0') or '0':float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',open('../stopp/src/kopenhamn_rader.rs').read())}
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/kopenhamn_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
 TEXT={}
 for f in sorted(A.glob('rost-*.txt')):
     for r in f.read_text().splitlines():
@@ -13,7 +14,7 @@ def stopp(n,vem,namn,handl,harm,hej,tut,fakta=None):
     T=tid(n); r=[(T['vem'],vem),(T['pop']+.7,namn),(T['handl']+.6,handl),*([(T['k2']+.35,harm)] if harm else []),(T['hejda'],hej),(T['tut']+.7,tut)]
     return r+([(T['pop']+.7+L[namn]+.4,fakta)] if fakta else [])
 def rader():
-    D={}; V=2.2
+    D={}; V=VILA
     D['vagen-in-kopenhamn']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i kopenhamn_vag.rs)
     T=tid('masen'); D['masen']=[(T['vem'],'5'),(T['pop']+.7,'6'),(T['pop']+.7+L['6']+.4,'7'),(T['handl']+.6,'8'),(T['handl']+.6+L['8']+.8+.9,'9'),(T['hejda'],'10'),(T['tut']+.7,'11')]      # masken i kopenhamn.rs
     D['cykeln']=stopp('cykeln',*map(str,range(12,18))); D['svanen']=stopp('svanen',*map(str,range(18,24)))

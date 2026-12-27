@@ -14,7 +14,7 @@ Der Esel frisst das alte Heu! 🐴 | Der Leopard macht den Stall sauber | Kleine
 ```
 Hau ruck… und rein in den Anhänger! Huch, der Esel frisst ja das alte Heu! Nein, nein, kleiner Esel!
 
-Die ganze Geschichte: https://youtu.be/1HUkqpFT1L0
+Die ganze Geschichte: https://youtu.be/rCWoVwHEc5w
 
 #shorts #kleinekreide
 ```

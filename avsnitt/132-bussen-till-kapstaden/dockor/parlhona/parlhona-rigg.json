@@ -1,0 +1,73 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "ben",
+  "huvud",
+  "kropp",
+  "vinge"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/parlhona-ben-bort.png",
+   "vridpunkt": [
+    464.8,
+    712.2
+   ]
+  },
+  "ben": {
+   "fil": "cut/parlhona-ben.png",
+   "vridpunkt": [
+    544.9,
+    720.8
+   ]
+  },
+  "huvud": {
+   "fil": "cut/parlhona-huvud.png",
+   "vridpunkt": [
+    276.1,
+    500.6
+   ]
+  },
+  "kropp": {
+   "fil": "cut/parlhona-kropp.png",
+   "vridpunkt": [
+    559.2,
+    500.6
+   ]
+  },
+  "vinge": {
+   "fil": "cut/parlhona-vinge.png",
+   "vridpunkt": [
+    454.8,
+    457.7
+   ]
+  }
+ },
+ "oga": [
+  [
+   225,
+   269,
+   20
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   270,
+   316,
+   20
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

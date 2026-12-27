@@ -13,7 +13,7 @@ for d in sparven:sparv sparvagnen:sparvagn vildsvinet:vildsvin stenbjornen:stenb
 STOPP=slut-berlin TIDER=$P $B/kresa-stopp timeline >/dev/null 2>&1; PLATS=berlin TIDER=$P $B/kresa-fika timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-berlin':lambda:16.8,'slut-berlin':lambda:json.load(open('plattor/slut-berlin.json'))['slut'],'fika-berlin':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-berlin-tider.txt').read(),re.M)[1])}
+s={'vagen-in-berlin':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/berlin_vag.rs').read())[1]),'slut-berlin':lambda:json.load(open('plattor/slut-berlin.json'))['slut'],'fika-berlin':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-berlin-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/berlin-{n}.txt').read())[1]))*30)+2)
 P
 }

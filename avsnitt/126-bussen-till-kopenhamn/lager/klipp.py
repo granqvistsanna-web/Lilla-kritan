@@ -24,13 +24,29 @@ def bakgrund():
 @ark
 def tegelhus(): ut('2-tegelhus.jpeg', 26, ['tegelhus'], kontur=7)
 @ark
+def blandhus(): ut('11-blandhus.jpeg', 26, ['blandhus'], kontur=7)          # de blandade husen med de gula (Sanna 27/12)
+@ark
+def fatwiener(): ut('12-fat-wiener.jpeg', 22, ['fat-wiener'], kontur=4)          # fatet med tre wienerbröd i bageriets fönster (Sanna 27/12)
+@ark
+def kafekvinna():
+    """armen för sig, den ligger bakom kroppen (Sanna 27/12: en kvinna som vinkar i fönstret). Vänstra ögat får samma glans som det högra"""
+    ut('13-kafekvinna.jpeg', 22, ['kafekvinna', 'kafekvinna-arm'], kontur=3); a = np.asarray(Image.open(H / 'kafekvinna.png')).astype(float).copy(); y, x = np.mgrid[:a.shape[0], :a.shape[1]]
+    v = np.clip(1.6 * (1 - np.hypot((x - 372) / 6, (y - 461) / 7.5)) + .3, 0, 1)[..., None]; a[..., :3] = a[..., :3] * (1 - v) + np.array((247, 243, 240)) * v; Image.fromarray(a.astype('uint8')).save(H / 'kafekvinna.png', optimize=True)
+ARMBAGE = (127, 520, 103)          # armbågens mitt och armens halva bredd där, i kafekvinna-arm.png (235 × 934)
+@ark
+def armen():
+    """armen delad i armbågen ur sina egna pixlar (Sanna 27/12: "add elbows rig to her"). Båda bitarna går förbi leden med en rund ände, som får samma mörka kantlinje som ärmen.
+    -underarm (med handen) ligger ovanpå -overarm, och -overarm-fyll är överarmens inre utan linje: den läggs överst och gömmer underarmens linje inne i leden, så att bara ytterkonturen syns"""
+    a = np.asarray(Image.open(H / 'kafekvinna-arm.png')).astype(float); y, x = np.mgrid[:a.shape[0], :a.shape[1]]; cx, cy, r = ARMBAGE; d = np.hypot(x - cx, y - cy); mjuk = lambda q: np.clip(q / 1.6 + .5, 0, 1)
+    korn = nd.gaussian_filter(np.random.default_rng(126).normal(size=a.shape[:2]), 1.5); korn = korn / korn.std() * 1.3; linje = np.clip((d + korn - (r - 14)) / 4 + .5, 0, 1)
+    for namn, sida in (('underarm', y < cy), ('overarm', y >= cy)):
+        b = a.copy(); v = (linje * ~sida)[..., None]; rgb = a[..., :3] * (1 - v) + (np.array((137, 160, 132)) + (a[..., :3] - nd.gaussian_filter(a[..., :3], (6, 6, 0))) * .6) * v; b[..., :3] = rgb; b[..., 3] *= np.where(sida, 1, mjuk(r - d))
+        i = np.s_[:cy + r + 3] if namn == 'underarm' else np.s_[cy - r - 3:]; Image.fromarray(b[i].clip(0, 255).astype('uint8')).save(H / f'kafekvinna-{namn}.png', optimize=True)
+        if namn == 'overarm': f = a.copy(); inne = nd.distance_transform_edt(b[..., 3] > 128); f[..., 3] = 255 * np.clip((inne - 14) / 5, 0, 1); Image.fromarray(f[i].astype('uint8')).save(H / 'kafekvinna-overarm-fyll.png', optimize=True)
+@ark
 def bageri():
-    """huset utan Flows marklinje: allt under väggens fot skärs bort"""
-    J = np.asarray(Image.open(O / '3-bageri.jpeg').convert('RGB')).copy(); J[round(J.shape[0] * .938):] = 255; Image.fromarray(J).save(O / '3-bageri-ren.png'); ut('3-bageri-ren.png', 26, ['bageri'], kontur=7)
-    b = np.asarray(Image.open(H / 'bageri.png')).copy(); q = b.shape[1] / 900; rad = np.arange(b.shape[0]) > 300 * q; k = np.arange(b.shape[1]); b[np.ix_(rad, (k < 76 * q) | (k > 821 * q))] = 0; b = Image.fromarray(b)      # resten av marklinjen utanför väggarna
-    if (H / 'wienerbrod.png').exists():          # fatet med wienerbrödet på hyllan i fönstret (kör `fika` först)
-        for n, x, y, w in (('wienerbrod', 350, 566, 122), ('fat', 350, 578, 210)): im = Image.open(H / f'{n}.png'); im = im.resize((round(w * q), round(w * q * im.height / im.width)), Image.LANCZOS); b.alpha_composite(im, (round(x * q - im.width / 2), round(y * q - im.height)))
-    b.save(H / 'bageri.png', optimize=True)
+    """huset utan Flows marklinje: allt under väggens fot skärs bort. Fönstret är tomt: fatet och kafékvinnan läggs in av koden (kopenhamn.rs, `kiosken`)"""
+    J = np.asarray(Image.open(O / '14-kiosk.jpeg').convert('RGB')).copy(); J[round(J.shape[0] * .924):] = 255; Image.fromarray(J).save(O / '14-kiosk-ren.png'); ut('14-kiosk-ren.png', 26, ['bageri'], kontur=7)
 @ark
 def gras(): ut('4-gras.jpeg', 22, ['y', 'grasremsa', 'tuva-blom', 'tuva'], hal=500, kontur=5)
 @ark

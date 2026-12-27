@@ -1,0 +1,18 @@
+#!/bin/bash
+# Hela 130 Bussen till Washington: bilden och ljudet (ljud/bygg-gard.py med AVSNITT=washington). bash ../../../verktyg/rendera-plats.sh bash satt-ihop-washington.sh [text|ljud]
+# → avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4       ljud: bara nytt ljud på samma bild (också efter `text`: ljud text)
+# text: förhandsvisningen utan röst, av de snabba delarna med Malins rader som text → avsnitt-130-forhandsvisning-text.mp4
+set -e; cd "$(dirname "$0")"; R=../../..; U=$R/avsnitt/130-bussen-till-washington/film; mkdir -p $U; X=; N=; [ "${*: -1}" = text ] && { X=-text; N=-snabb; }
+if [ "$1" != ljud ]; then
+  T=$(mktemp -d); trap 'rm -rf $T' EXIT; F=scale=1920:1080:out_range=tv:out_color_matrix=smpte170m,fps=30,setsar=1,format=yuv420p; D="tvattbjornen vitahuset gasen fika-washington washingtontornet slut-washington"; V=film/washington-vagen-in-washington.mp4; I=; G=; n=1
+  if [ -n "$X" ]; then python3 ljud/text-washington.py $T/text.mp4; V=$T/text.mp4; D=; fi
+  bash $R/verktyg/kritovergang/skarv.sh film/intro-washington.mp4 $V b-${FARG:-8fbf5f} $T/a.mp4
+  I="-i $T/a.mp4"; G="[0:v]$F[v0];"
+  for f in $(for d in $D; do echo film/washington-$d.mp4; done) kort/kort-resa.mp4; do I="$I -i $f"; G="$G[$n:v]$F[v$n];"; n=$((n+1)); done
+  for ((i=0;i<n;i++)); do G="$G[v$i]"; done
+  ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset fast -crf 17 film/bild-washington$X.mp4
+fi
+# utan Malins röst drar mastringen upp musiken: textversionen sänks 5 dB
+AVSNITT=washington python3 ljud/bygg-gard.py ljud/washington-mix.wav $R/assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9
+ffmpeg -v error -y -i film/bild-washington$X.mp4 -i ljud/washington-mix.wav -map 0:v -map 1:a -af volume=$([ -n "$X" ] && echo -5dB || echo 0dB) -c:v copy -c:a aac -b:a 192k -movflags +faststart $U/avsnitt-130-forhandsvisning$X.mp4
+ffprobe -v error -show_entries stream=codec_type,duration,nb_frames -of csv=p=0 $U/avsnitt-130-forhandsvisning$X.mp4

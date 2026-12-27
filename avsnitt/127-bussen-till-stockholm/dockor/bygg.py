@@ -47,7 +47,7 @@ def koltrast():
     k = 1.42; e = 1.333 * k; X = karta(k, (512, 350)); ben = lambda x, y, **q: d(352, 398, (352, 345), X(x, y), e, bit='ben', **q); N = X(302, 156)
     D = {'stjart': d(590, 160, (536, 184), X(592, 374), e, vrid=11), 'ben-bort': ben(432, 468, mork=.8), 'ben': ben(486, 490), 'kropp': d(370, 160, (370, 160), X(450, 365), e),
          'huvud': d(125, 165, (112, 240), X(340, 296), e), 'nabb-ner': d(222, 375, (254, 368), N, .95 * e), 'nabb-upp': d(100, 362, (131, 368), N, e), 'vinge': d(544, 384, (470, 350), X(420, 302), e, mork=.78)}
-    PUNKTER['koltrast'] = dict(fot=X(470, 640), hoft=X(486, 490), nabb=N)
+    PUNKTER['koltrast'] = dict(fot=X(470, 603.5), hoft=X(486, 490), nabb=N)
     return D, dict(lager=list(D), kant=4, kopplad={'nabb-upp': 'huvud', 'nabb-ner': 'huvud'}, ansikte=dict(pa='huvud', oga=[.27, .29, .066], kind=[.36, .46, .07]),
         poser=[{}, {'huvud': -17, 'nabb-upp': -9, 'nabb-ner': 24, 'stjart': 8, 'vinge': 4}, {'huvud': 12, 'stjart': -10, 'ben': 16, 'ben-bort': 16, 'vinge': 8, 'bl': 0}])
 def baver():

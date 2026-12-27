@@ -1,10 +1,10 @@
 # YouTube – Avsnitt 093 God natt, bondgården
 
-**Schemalagd på YouTube 16 jan 2027 kl. 12:00:** https://youtu.be/PIEgwEQQ1eo (uppladdad 2026-12-24).
+**Schemalagd på YouTube 16 jan 2027 kl. 12:00:** https://youtu.be/EZHyu__Ebw8 (den rättade filmen, bytt 2026-12-27; den gamla, PIEgwEQQ1eo, är privat, inte raderad).
 
 **Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-093.mp4` (3:23, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png`. Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-093-qa.mp4` (3:23, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png`. Ställ in **Ja, det är gjort för barn**.
 
 En godnattsaga utan sång: Malin säger god natt till djuren ett i taget. Filmen utspelar sig på gården, ingen bok syns i bild, så texten nämner inte Kritans bok.
 

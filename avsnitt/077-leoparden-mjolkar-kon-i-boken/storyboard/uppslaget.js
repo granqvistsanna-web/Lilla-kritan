@@ -154,8 +154,9 @@ export async function byggUppslaget(scen) {
     lock: K(LOCK_B, LH * (LUCKA.lock[3] - LUCKA.lock[1]) / LUCKA.bild[1], LUCKAX, LAD[1] + 0.02, { y: LY + LH * (1 - LUCKA.gang / LUCKA.bild[1]), flik: false }) };
   LUCKOR.lock.m.scale.y = 0.32;   // uppsvängt utåt: syns förkortat ovanför gångjärnet
   const SKALAR_L = { tom: K(skalBild(false), SKAL_LH, ...SKAL_L, { flik: false }), mjolk: K(skalBild(true), SKAL_LH, ...SKAL_L, { flik: false }) };
-  // hinken: tom och tre mjölknivåer (öppningen 42 % ner i bilden, rörelseprovet); kritans kontur och detaljer
-  const HINKAR = [0, 1, 2, 3].map(n => K(n ? medMjolk(HINK_I, [0.5, 0.42 + (1 - n / 3) * 0.12, 0.34, 0.035]) : tex(HINK_I), HINKH, ...HINK1, { flik: false }));
+  // hinken: fyra nivåer (0–3), men ingen mjölk syns i någon: hinken är ritad rakt från sidan, man ser aldrig ner i den
+  // (Sanna 2026-12-27: "milk looks misplaced in bucket. we cant see inside the bucket"). Kritans kontur och detaljer
+  const HINKAR = [0, 1, 2, 3].map(() => K(tex(HINK_I), HINKH, ...HINK1, { flik: false }));
   const HINKKONT = { kontur: K(await teckning(RQ + 'mjolkhink/cut/mjolkhink', { n: 1 }), HINKH, ...HINK1, { flik: false, sank: fotSank(HINK_I) }),
     detalj: K(await teckning(RQ + 'mjolkhink/cut/mjolkhink'), HINKH, ...HINK1, { flik: false, sank: fotSank(HINK_I) }) };
   // den stora skålen: tom och med mjölk, kritans kontur och detaljer

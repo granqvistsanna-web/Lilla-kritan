@@ -1,0 +1,108 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-bak-bort",
+  "ben-fram-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "ora-bort",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/tvatt-svans.png",
+   "vridpunkt": [
+    663.9,
+    505.8
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/tvatt-ben-bak-bort.png",
+   "vridpunkt": [
+    535.2,
+    555.4
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/tvatt-ben-fram-bort.png",
+   "vridpunkt": [
+    321.4,
+    570.9
+   ]
+  },
+  "kropp": {
+   "fil": "cut/tvatt-kropp.png",
+   "vridpunkt": [
+    471.7,
+    518.2
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/tvatt-ben-bak.png",
+   "vridpunkt": [
+    611.2,
+    574.0
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/tvatt-ben-fram.png",
+   "vridpunkt": [
+    377.1,
+    589.5
+   ]
+  },
+  "ora-bort": {
+   "fil": "cut/tvatt-ora-bort.png",
+   "vridpunkt": [
+    195.8,
+    344.6
+   ]
+  },
+  "huvud": {
+   "fil": "cut/tvatt-huvud.png",
+   "vridpunkt": [
+    327.5,
+    481.0
+   ]
+  },
+  "ora": {
+   "fil": "cut/tvatt-ora.png",
+   "vridpunkt": [
+    296.5,
+    353.9
+   ]
+  }
+ },
+ "oga": [
+  [
+   202,
+   447,
+   19
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   279,
+   523,
+   18
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

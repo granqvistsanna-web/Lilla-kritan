@@ -1,5 +1,7 @@
 # Dinoland: läget 26/12 (för nästa session)
 
+**Uppdaterat 27/12 kl. 13.30: Dinoland 4 har Sannas två punkter från 0:58 och 1:22** (`dinorna-gungar/dinorna-gungar-omg9.mp4`, samma längd och kapitel, under Att granska som `dinoland-4-dal`). **Dinoland 5:** ljudet vid 0:07 väntar på hennes val, A eller B (`dinoland-5-introljud`); valet ligger i koden som `&introljud=a|b`. Det är filens eget `dinon-oj-1`, inte introt J5.
+
 **Uppdaterat 27/12: Dinoland 4 är omrenderad med klippet vid 0:41 rättat** (`dinorna-gungar/dinorna-gungar-omg8.mp4`, 3:31 med kortet, under Att granska som `dinoland-4-dal`, kapitlen flyttade). Det som står om 4:an nedan är läget före.
 
 **Uppdaterat 26/12 kl. 13.20: köjobbet är klart.** Dinoland 1 (sv, en), 2, 5 och 6 har J5, är kontrollerade och ligger under Att granska; 6:ans sju punkter är avbockade och filen heter `god-natt-dinon-dalen.mp4` (den förra: `…-fore-sju-punkter.mp4`). Dinoland 4 är omrenderad med punkten vid 0:34 (`dinorna-gungar/dinorna-gungar-sju-punkter.mp4`), kapitlen i dess `youtube.md` är flyttade 2 s. **Men den filmen (201,5 s) är från före rättningen av klippet vid 0:40.** Koden i `dinorna-gungar/film.js` ger 204,1 s, så 4:an måste renderas om en gång till, och kapitlen efter 0:36 flyttas då ca 2,6 s till. **Kvar: Dinoland 3** (hela filmen, efter Malins inspelning 28/12) och 7 (inspelning 28/12). `-j5.mp4` av 3 och 4 är inaktuella och inte upplagda. Resten av filen är läget före renderingen.

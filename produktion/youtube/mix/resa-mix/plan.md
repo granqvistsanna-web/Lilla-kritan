@@ -61,11 +61,17 @@ Teckningarna är inget som ritas eller syns i resorna. Deras egen musik är bort
 
 `yaaay-fore-efter.mp4` är provet. **Godkänt av Sanna 2026-12-27** (*"good"*). `resa-mix.mp4` och `kallor/` är orörda. Byggs mixen om: kör `spel.sh` först, `kallor/spel-*.mp4` saknar rättningarna.
 
-## Utkast 3 (2026-12-27), det som ligger på YouTube
+## Utkast 3 (2026-12-27)
 
 `resa-mix-utkast-3.mp4`, 26:33: utkast 2 med den rättade 108 (`avsnitt-108-qa.mp4`, Sanna: *"108 är godkänd"*). Samma längd, klippunkt (301,8) och kapiteltider. Bara 0:08–5:10 är ändrat, bildpaketen efter 5:10 är identiska med utkast 2. `spel.sh` tar nu 108 ur `-qa`-filmen.
 
 Uppladdad 27/12 och schemalagd 3 februari kl. 12:00: https://youtu.be/ejnt8f_s4VE.
+
+## Utkast 4 (2026-12-27), det som ligger på YouTube
+
+`resa-mix-utkast-4.mp4`, 26:33 (47 805 rutor): utkast 3 med bilden ur de rättade 104, 106 och 107 (`avsnitt-NNN-ogon.mp4`): nallens mjukare ögon i vändningarna och ingen dubbel nalle. Ljudet är kopierat orört ur utkast 3, längd och kapitel är desamma. Resans ruta 0 ligger på mixens ruta 14003 (104), 26407 (106) och 39374 (107). Resornas första 33 rutor och slutet efter ruta 7650 (104), 8193 (106) och 8430 (107) är kvar ur utkast 3, för där ligger kritövergångarna.
+
+https://youtu.be/ClEwED6OHsQ
 
 ## Kvar
 
@@ -73,7 +79,7 @@ Mixen är **godkänd av Sanna 2026-12-25**.
 
 Uppladdad och schemalagd 2026-12-25, bytt mot utkast 3 2026-12-27.
 
-**Väntar (besked från Manager 27/12):** nallens ögon rättas även i 104, 106 och 107, som ligger i mixen. De nya filmerna kommer som korten `104-ny`, `106-ny` och `107-ny`. Bygg inget utkast 4 och ladda inte upp något förrän Sanna har sett filmerna och sagt ja.
+**Klar.** Utkast 4 ligger ute sedan 27/12 kl. 12:45, på Sannas ord (*"mix kan sättas live när den är klar"*).
 
 ## YouTube
 

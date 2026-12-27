@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 103 Vad gör djuren?
 
-**Schemalagd på YouTube 12 jan 2027 kl. 12:00:** https://youtu.be/htPoOCsjqJ4 (uppladdad 2026-12-24).
+**Arkiverad av Sanna 2026-12-27 på alla språk.** https://youtu.be/htPoOCsjqJ4 (uppladdad 2026-12-24) är privat och utan datum, inte raderad.
 
 **Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 

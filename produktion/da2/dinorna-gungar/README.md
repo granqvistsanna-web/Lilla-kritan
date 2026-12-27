@@ -332,3 +332,13 @@ Inga tider är flyttade: samma repliker, samma effekter, samma längd.
 **Kontroller:** glidkollen flaggar 13 rader för rosa och 3 för lilla dinon (förut 10 och 8). En rad ligger i de ändrade scenerna: 0:38,8 (36 mm), när hon tar sats för skuttet. Resten är små rader (högst 78 mm) i gungscenerna, som inte är ändrade, bara flyttade i tid. Stillakollen har samma enda rad som förut. Ljudkollen: inga krockar i de ändrade scenerna; de nio som finns ligger i scener som inte är ändrade.
 
 **Längden är ny** (204,1 s före kortet, 4,7 s längre), så hela filmen måste renderas om. Kommandot står i [LAGE.md](../LAGE.md). Kapitlen i `youtube.md` gäller den gamla filmen. När den nya är renderad: 0:36 En flygande frukt!, och alla kapitel efter det flyttas 5 s. De tre första är som förut.
+
+## Sannas två punkter 27/12 (`dinorna-gungar-omg9.mp4`)
+
+Skrivna på versionen från 26/12; tiderna här är filmens nya. Längden är oförändrad (204,1 s före kortet), så bara 0:56–1:34 är renderat om och insatt i `dinorna-gungar-omg8-bild.mp4`.
+
+- **1:00 (hennes 0:58), "turn face to camera":** lilla dinon stod i profil när Malin säger hej. Det lilla skuttet när hon stannar landar nu vänt 34° mot kameran, och hon tittar rakt mot oss från strax före klippet till halvbilden och hela repliken ut (`KAMMAL` 0,95). Båda ögonen syns.
+- **1:23–1:27 (hennes 1:22), "not sad thats too much, maybe just frustrated or tired or annoyed":** lilla dinon har en ny min, `UTL.trumpen` (ritas i `index.html`): nästan vågräta bryn, rak mun, runda kinder. Inga ledsna bryn och inga blanka ögon. Hon trummar med tårna och vickar på svansen i stället för att hänga med huvudet. Samma min tonar bort när kritan kommer (1:29). Rosa dinon ser också mindre bekymrad ut (1:27). Lätet `lilla-ledsen-1` är bytt mot `pip-dino-trott-1`.
+- **Inte ändrat:** Malins replik *"Åh. Ingen gungtur för lilla dinon."* är inspelad med taggen [sad]. En ny tagning kostar krediter och väntar på Sannas ord.
+
+Glidkollen: samma 13 och 3 rader som förut, ingen i de ändrade bilderna.

@@ -77,7 +77,9 @@ bash verktyg/rendera-plats.sh bash avsnitt/075-leoparden-matar-djuren-i-boken/fi
 bash verktyg/rendera-plats.sh bash avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/resten.sh 2
 ```
 
-### 077 (klar 26/12, kortet 077-ny väntar på Sanna)
+### 077 (rättad igen 27/12 och bytt på YouTube)
+
+27/12: mjölken på hinken och "Sch, sch … mjölk!" borta efter Sannas kommentar. Ny film: `film/avsnitt-077-qa2.mp4`, schemalagd på YouTube 30/12 kl. 12. Se `077.md`, sist.
 
 Görs nu om i Rust av sessionen "Farm videos fframes Rust render performance" (Sanna: "in another session im rebuilding in rust"). QA-rättningarna ingår.
 Enligt dess LAGE.md har Sanna valt båda förslagen ("Add both"). Rendera inte three.js-versionen.

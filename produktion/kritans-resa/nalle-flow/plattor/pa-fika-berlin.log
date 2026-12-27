@@ -1,0 +1,19 @@
+stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
+rendering 2398 frames
+stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
+frames 240/2398 (10%) 5.7s
+frames 480/2398 (20%) 12.4s
+frames 720/2398 (30%) 23.6s
+frames 960/2398 (40%) 28.9s
+frames 1199/2398 (50%) 34.5s
+frames 1439/2398 (60%) 41.3s
+frames 1679/2398 (70%) 47.8s
+frames 1919/2398 (80%) 56.0s
+frames 2159/2398 (90%) 65.9s
+frames 2398/2398 (100%) 81.5s
+wrote film/berlin-fika-berlin-snabb.mp4 in 85.7s
+film/berlin-fika-berlin-snabb.mp4 frames 0..2398 (0.00s..79.93s) 960x540 in 85.7s

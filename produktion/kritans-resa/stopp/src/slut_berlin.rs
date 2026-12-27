@@ -84,7 +84,7 @@ impl SlutBerlin {
         let plattor: Vec<Svgr<'a>> = ctx.get_image("berlin.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx; let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
         let langt: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let (h, w) = (150., 150. * GATA_LANGT.1); let x = (300. + 1080. * i as f64 - bx).rem_euclid(4320.) - 500.;
-            ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" />)) }).collect();
+            ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<g><rect x={x + 1.} y={HOR + 4.} width={w - 2.} height="13" fill="url(#pner)" /><rect x={x + 2.} y={HOR + 4.} width={w - 2.} height="5" fill="url(#pner)" /><image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" /></g>)) }).collect();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{langt}</g>)
     }
     /// foten på marken i bild och px per meter där
@@ -108,7 +108,7 @@ impl SlutBerlin {
         let g = if hel { [-1., 12.] } else { gul(o, t, s) };
         fframes::svgr!(<g>{skugga(sx + 0.05 * HOJD[i] * m, sy, [0.3, 0.4][i] * HOJD[i] * m, 1.)}<g transform={format!("translate({sx:.1} {sy:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].be_fri(1. - blink(t, &blinkar), g, &p, ctx)}</g></g>)
     }
-    /// de två skenorna, raka längs hela gatan
+    /// de två skenorna, raka längs hela gatan (utan boil: den gav prickar på de tunna linjerna)
     fn spar<'a>(&self, k: Vec3) -> Svgr<'a> {
         let r: Vec<Svgr<'a>> = [Z_SPAR - 0.035, Z_SPAR + 0.035].iter().map(|&z| { let (_, y, m) = self.plats(k, 0., z); let b = 0.0085 * m; fframes::svgr!(<g><rect x="-20" y={y - b * 0.6} width="1960" height={b * 1.5} fill="#6F7780" /><rect x="-20" y={y - b * 0.4} width="1960" height={b * 0.75} fill="#D5DBDF" /></g>) }).collect(); fframes::svgr!(<g>{r}</g>)
     }
@@ -177,7 +177,7 @@ impl Video for SlutBerlin {
         let k = self.kamera(t); let xb = buss_x(t); let (hopp, nos) = gung(t);
         let buss = if topp(t) { Svgr::empty() } else { self.ute.rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, self.nallen(t), ctx) };
         let c = self.ute.nalle_px(k, xb as f32); let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]); let fro = (t * 6.).floor() as i64 % 97 + 1;
-        let varlden = if topp(t) { self.toppen(t, ctx) } else { fframes::svgr!(<g>{self.bakgrund(t, k, ctx)}<g filter="url(#boil-slut)">{if t < ORD[5] { self.spar(k) } else { Svgr::empty() }}{self.framme(t, k, ctx)}{if t < K_TOPP { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g></g>) };
+        let varlden = if topp(t) { self.toppen(t, ctx) } else { fframes::svgr!(<g>{self.bakgrund(t, k, ctx)}{if t < ORD[5] { self.spar(k) } else { Svgr::empty() }}<g filter="url(#boil-slut)">{self.framme(t, k, ctx)}{if t < K_TOPP { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g></g>) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
             <defs>{tona_in()}{defs()}{vagnkontur()}

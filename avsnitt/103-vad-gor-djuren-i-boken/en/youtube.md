@@ -1,5 +1,7 @@
 # YouTube (engelska) – Avsnitt 103 What Are the Animals Doing?
 
+**Arkiverad av Sanna 2026-12-27.** https://youtu.be/H1-UverkVvU (Tiny Crayon TV) är privat och utan datum, inte raderad.
+
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-103-en.mp4` (3:35). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png`, miniatyrtext: "Learn 10 Action Words / What Are They Doing?". Inte uppladdad.
 
 Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *What Are the Animals Doing?* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.

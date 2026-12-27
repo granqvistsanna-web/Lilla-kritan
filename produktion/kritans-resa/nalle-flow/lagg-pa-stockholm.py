@@ -3,7 +3,7 @@ python3 nalle-tabell.py <del> <ut.txt> <antal rutor> lagg-pa-stockholm.py      d
 Tiderna: plattor/stockholm-<del>.txt, kamera-<djur>.txt, kamera-farja-lage.txt, kamera-farja-ute.txt, fika-stockholm-tider.txt och slut-stockholm.json, skrivs av rendera-stockholm.sh."""
 import re,json,importlib.util,numpy as np
 sp=importlib.util.spec_from_file_location('H','lagg-pa-hav.py'); H=importlib.util.module_from_spec(sp); sp.loader.exec_module(H)      # LUT, laget, skutt och vägen in är havets
-L,LUT,VILA=H.L,H.LUT,H.VILA; titta,lugn,bortat=L.titta,L.lugn,L.bortat
+H.VILA=VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/stockholm_vag.rs').read())[1]); L,LUT=H.L,H.LUT; titta,lugn,bortat=L.titta,L.lugn,L.bortat
 def laget(d,namn,kt,t):
     """havets lutning med luft runt om: utan den kapas örat vid bildens överkant innan nallen vrids"""
     g=H.laget(d,namn,kt,t)

@@ -1,0 +1,100 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "stjart",
+  "ben-bort",
+  "ben",
+  "kropp",
+  "huvud",
+  "nabb-under",
+  "nabb-over",
+  "vinge"
+ ],
+ "kopplad": {
+  "nabb-under": "huvud",
+  "nabb-over": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "stjart": {
+   "fil": "cut/tukan-stjart.png",
+   "vridpunkt": [
+    733.2,
+    657.0
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/tukan-ben-bort.png",
+   "vridpunkt": [
+    494.5,
+    667.0
+   ]
+  },
+  "ben": {
+   "fil": "cut/tukan-ben.png",
+   "vridpunkt": [
+    577.0,
+    692.0
+   ]
+  },
+  "kropp": {
+   "fil": "cut/tukan-kropp.png",
+   "vridpunkt": [
+    543.9,
+    723.2
+   ]
+  },
+  "huvud": {
+   "fil": "cut/tukan-huvud.png",
+   "vridpunkt": [
+    538.0,
+    400.0
+   ]
+  },
+  "nabb-under": {
+   "fil": "cut/tukan-nabb-under.png",
+   "vridpunkt": [
+    422.6,
+    296.7
+   ]
+  },
+  "nabb-over": {
+   "fil": "cut/tukan-nabb-over.png",
+   "vridpunkt": [
+    422.6,
+    269.5
+   ]
+  },
+  "vinge": {
+   "fil": "cut/tukan-vinge.png",
+   "vridpunkt": [
+    533.2,
+    440.8
+   ]
+  }
+ },
+ "oga": [
+  [
+   493,
+   264,
+   17
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   515,
+   328,
+   19
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

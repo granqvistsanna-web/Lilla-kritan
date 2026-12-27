@@ -1,6 +1,6 @@
 # YouTube
 
-**Schemalagda 26 dec 2026:** svenska https://youtu.be/3ILthv9tShM (Lilla Kritan, 28 jan 2027 12:00, spellista *Lilla Kritan – alla avsnitt*), engelska https://youtu.be/fC5Ud_zhop4 (Tiny Crayon TV, 26 jan 2027 09:00, spellista *All episodes*).
+**Schemalagda 26 dec 2026:** svenska https://youtu.be/3ILthv9tShM (Lilla Kritan, 12 jan 2027 12:00, flyttad från 28 jan den 27/12, spellista *Lilla Kritan – alla avsnitt*), engelska https://youtu.be/fC5Ud_zhop4 (Tiny Crayon TV, 20 jan 2027 09:00, flyttad från 26 jan den 27/12, spellista *All episodes*).
 
 Tiderna fylls i ur `kapitel.txt` och `kapitel-en.txt` när filmen är hopsatt. Ljudkrediter läggs till om ett CC BY-ljud används.
 

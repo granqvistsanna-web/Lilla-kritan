@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 093 Good Night, Farm
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-093-en.mp4` (3:40). Miniatyr: `thumbnail/miniatyr-strimma-en.png`, miniatyrtext: "Good Night, Farm!". Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-093-en.mp4` (3:40). Miniatyr: `thumbnail/miniatyr-strimma-en.png`, miniatyrtext: "Good Night, Farm!". **Schemalagd på YouTube 30 jan 2027 kl. 09:00:** https://youtu.be/mKc0BDrpbAA (den rättade filmen, bytt 2026-12-27; den gamla, j0jygKdn-G8, är privat, inte raderad).
 
 Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *Good Night, Farm* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 

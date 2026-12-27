@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 090 The Leopard Cleans the Stable
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-090-en.mp4` (3:38). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png` (samma variant som den svenska; en äldre ligger i `thumbnail/miniatyr-bok-en.png`), miniatyrtext: "Learn About the Farm / Clean the Stable". Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-090-en.mp4` (3:38). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png` (samma variant som den svenska; en äldre ligger i `thumbnail/miniatyr-bok-en.png`), miniatyrtext: "Learn About the Farm / Clean the Stable". **Schemalagd på YouTube 16 jan 2027 kl. 09:00:** https://youtu.be/XF7I2i5_tFU (den rättade filmen, bytt 2026-12-27; den gamla, af_0pvkrJK4, är privat, inte raderad).
 
 Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *The Leopard Cleans the Stable* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 

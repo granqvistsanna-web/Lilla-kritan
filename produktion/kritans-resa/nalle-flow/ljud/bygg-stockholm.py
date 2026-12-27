@@ -2,7 +2,7 @@
 Hela filmen, från nalle-flow/: AVSNITT=stockholm python3 ljud/bygg-gard.py ljud/stockholm-mix.wav <melodi> -13.9
 Malins rader och tider är samma lista som textförhandsvisningen (text-stockholm.py). Före inspelningen hoppas hennes filer över. Nallens nivåer: verktyg/nalleljud.json."""
 import re,json,importlib.util
-sp=importlib.util.spec_from_file_location('T','ljud/text-stockholm.py'); T_=importlib.util.module_from_spec(sp); sp.loader.exec_module(T_); L,RAD=T_.L,T_.RAD
+sp=importlib.util.spec_from_file_location('T','ljud/text-stockholm.py'); T_=importlib.util.module_from_spec(sp); sp.loader.exec_module(T_); L,RAD,VILA=T_.L,T_.RAD,T_.VILA
 R='../../..'; ro=R+'/assets/ljud/roster/bussen-till-stockholm/'; E='../../../avsnitt/127-bussen-till-stockholm/ljud/koltrast-'      # koltrastens sång (ljud/README.md i avsnittet)
 REP={r.split()[0].split('-')[0].lstrip('0'):r.split()[0] for f in sorted(T_.A.glob('rost-*.txt')) for r in f.read_text().splitlines() if r.strip()}
 malin=lambda d:[(t,REP[n]) for t,n in RAD[d]]
@@ -24,11 +24,11 @@ STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['t
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(F['fakta_0']+L['31']+.15,'nalle-nojd/nalle-nojd-2',-18.2),
        (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
-       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+2.5,'plask/plask-1',-24),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
+       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+1.1,'vagn-rull/vagn-rull-1',-20,3.),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-stockholm.json (../stopp/src/slut_stockholm.rs)
 Z=json.load(open('plattor/slut-stockholm.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(49+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,malin=malin('slut-stockholm'),
-  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0)-.1,E+'3',-14,1.1),(efter(1),'glimt/glimt-2',-14),(efter(2),'knaper-morot/knaper-morot-1',-20,1.),(efter(3),'bat-tut/bat-tut-1',-20),(efter(4),'nalle-ah/nalle-ah-2',-14),(efter(5),'glimt/glimt-1',-14),(efter(6),'plask/plask-1',-25),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0)-.1,E+'3',-14,1.1),(efter(1),'glimt/glimt-2',-14),(efter(2),'knaper-morot/knaper-morot-1',-20,1.),(efter(3),'bat-tut/bat-tut-1',-20),(efter(4),'nalle-ah/nalle-ah-2',-14),(efter(5),'glimt/glimt-1',-14),(efter(6),'vagn-rull/vagn-rull-2',-24,1.2),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4)]+[(Z['torn']+.7+.55*k,'glimt/glimt-1',-12) for k in range(3)]+[(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
         (Z['nick']-.05,E+'3',-14),(Z['nick']+.75,'bat-tut/bat-tut-1',-21),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])

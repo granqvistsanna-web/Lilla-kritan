@@ -1,5 +1,5 @@
 sten 19.950
 m_sten 20.350
-slapper 23.550
-landar 26.350
+slapper 23.450
+landar 25.550
 m_djur 24.150

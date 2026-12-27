@@ -45,8 +45,10 @@ pub const STOCKHOLM: Plats = Plats { namn: "Stockholm", ikon: include_bytes!("..
 const STADSHUS_HB: f32 = 900. / 700.;
 /// Berlin (128): porten med de sex pelarna och fyra hästar. Nära HEMMA som Paris, så bussen börjar i söder (avsnitt/128-bussen-till-berlin/intro/bygg.py)
 pub const BERLIN: Plats = Plats { namn: "Berlin", ikon: include_bytes!("../media/brandenburg.png"), ikon_hb: 900. / 1270., karta: [0.508, 0.348], skugga: None };
+/// Tokyo (129): den röda papperslyktan. Öarna finns i en egen karta (avsnitt/129-bussen-till-tokyo/intro/bygg.py)
+pub const TOKYO: Plats = Plats { namn: "Tokyo", ikon: include_bytes!("../media/rod-lykta.png"), ikon_hb: 1050. / 900., karta: [0.895, 0.435], skugga: None };
 const HEMMA_SYD: [f32; 2] = [0.545, 0.77];
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "paris" => PARIS, "berlin" => BERLIN, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, _ => SAVANNEN } }
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "paris" => PARIS, "berlin" => BERLIN, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -161,7 +163,7 @@ impl Intro {
         let (a, b) = (punkt(if ["Paris", "Berlin", "Köpenhamn", "Stockholm"].contains(&plats.namn) { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
-        let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");
+        let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else if plats.namn == "Tokyo" { &include_bytes!("../media/varldskarta-tokyo.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");
         sc.add_to(klot, Node::mesh(klotet(), Material::standard(Rgb::WHITE).map(karta).roughness(1.).metalness(0.)).shadows(false, true));
         // den streckade kritvägen: ljusa streck som kritan ritar; biten under bussen finns från början
         let vitt = Material::standard(Rgb::hex(0xFFFBF0)).roughness(1.).metalness(0.);

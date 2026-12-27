@@ -4,13 +4,14 @@ import re,sys,json,subprocess,tempfile,importlib.util,pathlib
 from PIL import Image,ImageDraw,ImageFont
 R=pathlib.Path('../../..').resolve(); A=R/'avsnitt/128-bussen-till-berlin'
 L={a.lstrip('R').lower().lstrip('0') or '0':float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',open('../stopp/src/berlin_rader.rs').read())}
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/berlin_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
 TEXT={}
 for f in sorted(A.glob('rost-*.txt')):
     for r in f.read_text().splitlines():
         if m:=re.match(r'(\d+b?)-\S+\s+(?:\[[^]]*\]\s*)*(.+)',r): TEXT[m[1].lstrip('0')]=m[2]
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/berlin-{n}.txt').read())}
 def rader():
-    D={}; V=2.2
+    D={}; V=VILA
     D['vagen-in-berlin']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i berlin_vag.rs)
     # tider() och bjornen() i berlin.rs: 08, 15, 21 och 43 kommer i halvbilden eller närbilden (dit s efter k2)
     def stopp(n,vem,namn,handl,sann,hej,tut,dit): T=tid(n); return [(T['vem'],vem),(T['pop']+.7,namn),(T['handl']+.6,handl),(T['k2']+dit,sann),(T['hejda'],hej),(T['tut']+.7,tut)]

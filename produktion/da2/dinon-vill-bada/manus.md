@@ -47,15 +47,20 @@ Det är en varm dag. Rosa dinon tar sats och hoppar ner i dammen för att bada, 
 
 > **Ändrat 25/12 efter Sannas feedback:** trollsländan är borta ur hela filmen. Tabellerna och replikerna här är rättade. Längre ner (checklistan, orsakskedjan, bilderna) står trollsländan kvar som historik. Tiderna från 0:41 och framåt är de gamla.
 
+> **Ändrat 27/12:** öppningen är ny (hon sitter och fläktar sig, ingen gång och inget spring). Tiderna från 0:19 och framåt i tabellen är de gamla.
+
 ## Handlingen
 
 ### Akt 1: Inget plask (0:00–1:00)
 
 | Tid | I bild | Malin |
 |---|---|---|
-| 0:00 | Titeln, kameran går ner från himlen. Rosa dinon kommer gående och flämtar med öppen mun. Huvudet hänger lite | **"Vad varmt det är idag!"** |
-| 0:07 | Hon får syn på något, huvudet och svansen åker upp. Klipp i ögonhöjd: strandkanten framför henne. Härifrån syns inte botten. En tankebubbla ploppar upp bredvid huvudet: blått vatten och stora stänk. Hon ler | **"Titta, en damm! Där vill rosa dinon bada."** |
-| 0:15 | Klipp, snett uppifrån. Hon blundar av lycka på strandkanten vid viken. Dammen, stor med vikar och uddar, är brun och tom, och barnet ser det före henne. Sats, stort badhopp. Duns! Ett litet jordmoln | *(tyst, bara dunsen)* |
+| 0:00 | Titeln, kameran går ner från himlen till rosa dinon, som **sitter** i gräset. Hon flämtar, huvudet hänger och kinderna är röda | **"Vad varmt det är idag!"** |
+| 0:08 | Hon fläktar sig med svansen, allt fortare, och gräset fladdrar. Sedan orkar hon inte mer: svansen dunsar ner och hon pustar ut | *(tyst, svisch och duns)* |
+| 0:11 | Närbild. Huvudet åker upp: hon har sett något | *(hon säger "oj!")* |
+| 0:13 | Det hon ser: strandkanten och vassen, från marken. Härifrån syns inte botten | **"Titta, en damm!"** |
+| 0:15 | Tillbaka till henne. Hon ler med hela ansiktet, viftar på svansen, reser sig och skuttar fram. Klippet ligger mitt i skuttet | **"Där vill rosa dinon bada."** |
+| 0:18 | Klipp, snett uppifrån. Hon blundar av lycka på strandkanten vid viken. Dammen, stor med vikar och uddar, är brun och tom, och barnet ser det före henne. Sats, stort badhopp. Duns! Ett litet jordmoln | *(tyst, bara dunsen)* |
 | 0:19 | Närbild: hon står på alla fyra på torr jord, öppnar ögonen och tittar ner, åt ena hållet och åt det andra | **"Men … var är plasket?"** |
 | 0:24 | Hon känner på botten med ena framfoten. Jorden är ljus och sprucken. | **"Dammen är alldeles torr."** |
 | 0:28 | Eget försök 1: hon gräver med framfötterna. Jorden sprutar bakåt | **"Rosa dinon gräver efter vatten …"** |

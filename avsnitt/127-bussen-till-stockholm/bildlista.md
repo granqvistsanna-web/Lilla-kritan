@@ -11,7 +11,7 @@ Allt som hör till Stockholm är nytt. Bilderna är gjorda i Flow, 0 krediter, t
 | 3 | Djur, dockark | koltrasten i delar, näbben i två halvor (öppen och stängd) | `kritans-resa-stockholm-ark` 1 | ☑ v1 (hela former). Undernäbben är skild från den övre i klippningen, ögats gula ring är målad i kod och vingen mörkare |
 | 4 | Djur, dockark | bävern i delar. **Två öron**, det bortre bakom huvudet (Sanna 27/12: *"bäver need 2 ears"*) | `kritans-resa-stockholm-ark` 2 | ☑ v1 (bred paddelsvans, nosspringa som tänderna sitter under) |
 | 5 | Djur, närbild | bäverns ansikte med de två orange framtänderna: dockans eget huvud, stort | ingen egen bild | ☑ |
-| 6 | Fikapausen | den lilla bävern som simmar: dockan avskuren vid ytan | ingen egen bild | ☑ |
+| 6 | Fikapausen | ~~den lilla bävern som simmar~~ | borttagen 27/12, hyddan blev tåget | – |
 | 7 | Bakgrund | klar blå himmel, öppet vatten, en ö med tallar långt bort. Speglas skarvfritt | `kritans-resa-stockholm-lager` 1 | ☑ v1 (lugnast vatten) |
 | 8 | Lager | ockragula hus med gröna tak, också blekta långt bort | `kritans-resa-stockholm-lager` 2 | ☑ v1 |
 | 9 | Lager | björken, björken som lutar, tallen, gatlyktan | `kritans-resa-stockholm-lager` 3 | ☑ v2 |
@@ -21,11 +21,13 @@ Allt som hör till Stockholm är nytt. Bilderna är gjorda i Flow, 0 krediter, t
 | 13 | Färjan | den gula färjan från sidan. Stävarna är borttagna i klippningen, så att bussen kan rulla rakt ombord. Sidan och räcket utanför bussfönstret är gjorda ur samma bild | `kritans-resa-stockholm-lager` 7 | ☑ v2 (plant däck, styrhytten högt på två ben) |
 | 14 | Lager | öar med klippor och tallar, tre storlekar | `kritans-resa-stockholm-lager` 8 | ☑ v1 |
 | 15 | Slutet och introt | Stadshuset: rött tegel, tornet med tre kronor. Också ikonen | `kritans-resa-stockholm-lager` 9 | ☑ v1 (stora kronor) |
-| 16 | Fikapausen | kanelbullen, smultronen, hyddan. Hyddan är också högen av pinnar hos bävern | `kritans-resa-stockholm-lager` 10 | ☑ v1 (lugnast hydda, störst bär) |
+| 16 | Fikapausen | kanelbullen, smultronen och högen av pinnar hos bävern (hyddan, borttagen ur pausen 27/12) | `kritans-resa-stockholm-lager` 10 | ☑ v1 (lugnast hydda, störst bär) |
 | 17 | Lager | koltrastens björkgren och en tät lövklunga | `kritans-resa-stockholm-gren` 1 | ☑ grenen v2 (rak, så att trasten står stadigt), lövklungan v1 (rund runt om) |
 | 18 | Kod | kajen, parkens kulle, bäverns häll och rampen, i lagrens färger och med samma korn | [`lager/rita.py`](lager/rita.py) | ☑ |
 | 19 | Kod | gungningen på färjan, solblänket på klotet och kronorna, molnskuggan, ringarna och svansplasket | `stopp/src/stockholm.rs` |  |
 | 20 | Nallen | tittar, ler, vinkar och gungar (`gungar`) | seriens klipp, inget nytt |  |
+| 22 | Fikapausen | **tunnelbanetåget** i stället för hyddan (Sanna 27/12: *"Tunnelbanetåget"*), även i återblicken | `kritans-resa-stockholm-taget` 1 | ☑ v1 (jämna fönster, tydlig dörr). `lager/tag.png` |
+| 23 | Kod | stadens strand och kaj, bullarna på fat i kiosken, tunnelns kulle | [`lager/rita.py`](lager/rita.py) | ☑ |
 | 21 | Miniatyr | bävern stor med en gren | ny, görs när Sanna har sett filmen | ☐ |
 
 Klippningen: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, `python3 intro/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-stockholm.py` till filmens media.

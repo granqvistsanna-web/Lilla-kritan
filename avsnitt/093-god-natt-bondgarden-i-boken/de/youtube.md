@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 093 Gute Nacht, Bauernhof
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-093-de.mp4` (3:33). Miniatyr: `thumbnail/miniatyr-strimma-de.png`, miniatyrtext: "Gute Nacht, / Bauernhof!". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-093-de.mp4` (3:33). Miniatyr: `thumbnail/miniatyr-strimma-de.png`, miniatyrtext: "Gute Nacht, / Bauernhof!". **Schemalagd på YouTube 8 feb 2027 kl. 09:00:** https://youtu.be/XY36ZB4PZdI (den rättade filmen, uppladdad 2026-12-27).
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

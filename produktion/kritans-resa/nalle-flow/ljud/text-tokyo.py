@@ -12,8 +12,9 @@ def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'pl
 def stopp(n,vem,namn,handl,harm,hej,tut,fakta=None):
     T=tid(n); r=[(T['vem'],vem),(T['pop']+.7,namn),(T['handl']+.6,handl),*([(T['k2']+.35,harm)] if harm else []),(T['hejda'],hej),(T['tut']+.7,tut)]
     return r+([(T['pop']+.7+L[namn]+.4,fakta)] if fakta else [])
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/tokyo_vag.rs').read())[1])      # det enda stället talet står på
 def rader():
-    D={}; V=2.2
+    D={}; V=VILA
     D['vagen-in-tokyo']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i tokyo_vag.rs)
     D['karpen']=stopp('karpen','5','6','7','8','10','11')
     t=tid('taget'); u=tid('trad-ute'); D['taget']=[(t['vem'],'12'),(t['pop']+.7,'13'),(t['handl']+.6,'14'),(u['tag1']+.1,'15'),(t['hejda'],'16'),(t['tut']+.7,'17')]      # 15 när sista vagnen är ute (tokyo::avgang)

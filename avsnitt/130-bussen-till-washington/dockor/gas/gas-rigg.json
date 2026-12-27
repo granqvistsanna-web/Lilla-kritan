@@ -1,0 +1,73 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "ben",
+  "kropp",
+  "huvud",
+  "vinge"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/gas-ben-bort.png",
+   "vridpunkt": [
+    457.0,
+    696.8
+   ]
+  },
+  "ben": {
+   "fil": "cut/gas-ben.png",
+   "vridpunkt": [
+    525.2,
+    723.2
+   ]
+  },
+  "kropp": {
+   "fil": "cut/gas-kropp.png",
+   "vridpunkt": [
+    572.5,
+    579.1
+   ]
+  },
+  "huvud": {
+   "fil": "cut/gas-huvud.png",
+   "vridpunkt": [
+    334.9,
+    503.2
+   ]
+  },
+  "vinge": {
+   "fil": "cut/gas-vinge.png",
+   "vridpunkt": [
+    430.6,
+    492.2
+   ]
+  }
+ },
+ "oga": [
+  [
+   299,
+   199,
+   12
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   333,
+   234,
+   13
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

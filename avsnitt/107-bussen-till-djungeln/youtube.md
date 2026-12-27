@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 107 Bussen till djungeln
 
-**Schemalagd på YouTube 26 jan 2027 kl. 12:00:** https://youtu.be/3r9_loKTp30 (uppladdad 2026-12-25).
+**Schemalagd på YouTube 26 jan 2027 kl. 12:00:** https://youtu.be/qviQXAzblQs (`avsnitt-107-ogon.mp4`, uppladdad 2026-12-27). Den gamla, https://youtu.be/3r9_loKTp30, är privat.
 
 Fil: `film/avsnitt-107-forhandsvisning.mp4` (4:41, 1080p, med prenumerera-kortet). **Använd nu `produktion/kritans-resa/nalle-flow/film/avsnitt-107-ogon.mp4`** (27/12): samma ljud och längd (8431 rutor), nallens mjukare ögon i vändningarna och ingen dubbel nalle i övertoningarna. Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
 

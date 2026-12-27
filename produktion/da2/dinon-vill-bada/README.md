@@ -382,3 +382,14 @@ Röst, repliktider och längd (3:50) är orörda, och inga krediter är använda
 **Kontroll 26/12:** `qa-film.sh` utan anmärkning (det svarta 3:42 är pausen före kortet). `rorelsekoll.mjs`: ingen fot glider på land (3:02 och 3:24 listas, där simmar de). Introt, kortet och rösten är jämförda med förra versionen: ljudet skiljer sig bara vid 0:09–0:10, där bubblans två ljud låg. Alla ändrade ställen är granskade i täta bildremsor. Ingen har lyssnat på filmen.
 
 **Kvar, inte ändrat:** *… är en fontän!* och *Vilken plasksvans!* sägs strax efter att det hänt (repliktiderna är låsta). Inget hål där dinon gräver 0:27 (det vore ny handling). Rosa dinon står ganska stilla 1:45–1:47 och 0:45–0:48, där hon tittar uppåt med avsikt.
+
+## Ny öppning (27/12, beats godkända av Sanna: "Ja, bygg den")
+
+*"i just dont like the dino walk and the cut to another walk"* och *"intro with o oo sound it a bit jagged"*. *"Vad varmt det är idag!"* och "oj" fick vara kvar. Scen 1 och 2 (gången och springet) är ersatta, resten av berättelsen är oförändrad men ligger senare:
+
+1. Rosa dinon sitter och är varm, flämtar med huvudet hängande och röda kinder. Hon fläktar sig med svansen, allt fortare (`E.flakt`, `FLF`), gräset fladdrar. Hon orkar inte mer: svansen dunsar ner och hon pustar ut.
+2. Närbild, huvudet åker upp: "Oj!" (`dinon-oj-1` från 0,2 s, så att det lösa "o" är borta).
+3. Dammen från marken, *"Titta, en damm!"*. Kameran ligger på 0,13 m så att det inte syns att den är torr.
+4. Tillbaka till henne: *"Där vill rosa dinon bada."* Hon reser sig och skuttar fram (`BADH`). Klippet ligger mitt i skuttet, och scen 3 fortsätter det till strandkanten och badhoppet.
+
+Repliken `a02` är en enda fil, delad i sin paus vid 1,74 s (`MALIN.push` med fyra värden: tid, fil, längd, start). Dinobädden börjar 1,2 s tidigare, under jingelns slut, annars blir det tyst 6,3–7,3 s. `&introljud` finns inte längre. `introljud-prov.mp4` är ljudprovet från före ombygget.

@@ -1,0 +1,111 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ora-bort",
+  "ben-fram-bort",
+  "lar-bort",
+  "kropp",
+  "ben-fram",
+  "lar",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ora-bort": {
+   "fil": "cut/kapybara-ora-bort.png",
+   "vridpunkt": [
+    396.5,
+    126.5
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/kapybara-ben-fram-bort.png",
+   "vridpunkt": [
+    365.0,
+    576.5
+   ]
+  },
+  "lar-bort": {
+   "fil": "cut/kapybara-lar-bort.png",
+   "vridpunkt": [
+    720.5,
+    732.5
+   ]
+  },
+  "kropp": {
+   "fil": "cut/kapybara-kropp.png",
+   "vridpunkt": [
+    687.5,
+    905.0
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/kapybara-ben-fram.png",
+   "vridpunkt": [
+    470.0,
+    609.5
+   ]
+  },
+  "lar": {
+   "fil": "cut/kapybara-lar.png",
+   "vridpunkt": [
+    771.5,
+    762.5
+   ]
+  },
+  "huvud": {
+   "fil": "cut/kapybara-huvud.png",
+   "vridpunkt": [
+    425.8,
+    313.5
+   ]
+  },
+  "ora": {
+   "fil": "cut/kapybara-ora.png",
+   "vridpunkt": [
+    465.5,
+    164.0
+   ]
+  }
+ },
+ "oga": [
+  [
+   255,
+   214,
+   20
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   299,
+   293,
+   27
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "mun": [
+  135,
+  323,
+  58
+ ],
+ "mun_stil": {
+  "farg": "#4A3328",
+  "tjock": 5,
+  "djup": 10,
+  "lyft": 7
+ }
+}

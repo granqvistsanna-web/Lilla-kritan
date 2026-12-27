@@ -1,0 +1,214 @@
+//! 131 Bussen till Brasilia, slutet (STOPP=slut-brasilia): återblicken, framme vid katedralen och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
+//! Katedralen står långt bort hela vägen och kommer närmare. Tiderna skrivs av TIDER=<mapp> till slut-brasilia.json. Replikernas längder: brasilia_rader.rs.
+use crate::{blink, brasilia::{bild, bron, fagel, katedral, stall, vila, vitthus, Djur, BG_FAS, KAPYBARAN, TUKANEN}, brasilia_matt::*, brasilia_rader::*, bump, gulkrita, mjuk, paris::{defs, dis, skugga, slag, Pose}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use fframes::three_d::*;
+use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
+use kresa_savann::Ute;
+use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
+use kritan::bild::kritiris;
+use std::f64::consts::{PI, TAU};
+
+/// tukanen, katedralen, bron, kapybaran, ostbrödet, mangon, sjön: 2,15 s emellan
+const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
+const FART: f64 = 0.26;
+/// bussen stannar vid katedralen strax efter sjön
+const T_BROMS: f64 = ORD[6] + 1.6;
+const T_STOPP: f64 = T_BROMS + 2.5;
+const T_FRAMME: f64 = T_STOPP + 0.1;
+const T_TACK: f64 = T_FRAMME + R56 + 0.6;
+const T_TUT: f64 = T_TACK + R57 + 0.2;
+const K_NARA: f64 = T_TUT + 1.6;
+const T_FIN: f64 = K_NARA + 0.5;
+const T_BRUM: f64 = T_FIN + R58 + 0.1;
+const T_DA: f64 = T_BRUM + 1.9;
+const K_HEL: f64 = T_DA + R59 + 0.6;
+const T_PLATS: f64 = K_HEL + 0.7;
+const T_NICK: f64 = T_PLATS + R60 + 0.15;
+const K_NALLE: f64 = T_NICK + 1.7;
+const T_HEJDA: f64 = K_NALLE + 0.5;
+const T_IRIS: f64 = T_HEJDA + R61 + 1.6;
+const SLUT: f64 = T_IRIS + 0.95 + 0.6;
+
+// ---- platserna (m), som slut_madagaskar.rs ----
+const Z: f32 = -0.22;
+const FORE: [f64; 2] = [0.27, 0.15];
+/// ordets plats i bild när det sägs (katedralen står i bakgrunden, se `kat_px`)
+const ORD_X: [f64; 7] = [1300., 1330., 1220., 1290., 1130., 1130., 1130.];
+const HEL_D: f32 = 2.1;
+const HEL_X: f64 = 780.;
+/// riggarnas höjd (m, hela 1000-riggen): tukanen, kapybaran. Bussen är 0,22 m hög
+const HOJD: [f64; 2] = [0.15, 0.235];
+/// hejdå-bilden: x från bussen (m): tukanen i trädet, kapybaran med fåglarna
+const VID: [f64; 2] = [-0.45, 0.62];
+/// grenen tukanen sitter på, trädets höjd och hur långt till höger om tukanen det står
+const GREN_M: f64 = 0.17;
+const TRAD_M: [f64; 2] = [0.5, 0.17];
+/// katedralen i bakgrunden: höjden i bild (px) när bussen åker och när den är framme
+const KAT_PX: [f64; 2] = [130., 430.];
+/// var horisonten ligger i bild (bakgrundens trädrand)
+const HOR: f64 = 687.;
+
+fn buss_x(t: f64) -> f64 {
+    let d = T_STOPP - T_BROMS; let u = ((t - T_BROMS) / d).clamp(0., 1.);
+    FART * (t.min(T_BROMS) + d * (u - u.powi(3) + 0.5 * u.powi(4)))
+}
+fn fart(t: f64) -> f64 { 1. - mjuk((t - T_BROMS) / (T_STOPP - T_BROMS)) }
+fn kam_x(t: f64) -> f64 { buss_x(t) + FORE[0] + (FORE[1] - FORE[0]) * mjuk((t - T_BROMS + 0.6) / (T_STOPP - T_BROMS + 0.6)) }
+fn hel_x(f: f64) -> f64 { buss_x(SLUT) + (960. - HEL_X) * HEL_D as f64 / f }
+fn gul(i: usize, t: f64, s: f64) -> [f64; 2] { [1.5 * (t - ORD[i] + 0.25), 12. / s] }
+
+pub struct SlutBrasilia { ute: VagenIn, djur: [StoppFilm; 2], x: [f64; 7] }
+
+impl SlutBrasilia {
+    pub fn new() -> Self {
+        let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
+        let f = ute.f as f64;
+        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - Z) as f64 / f);
+        let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
+        SlutBrasilia { x, djur: [ny("tukanliten", TUKANEN), ny("kapybaraliten", KAPYBARAN)], ute }
+    }
+    fn kamera(&self, t: f64) -> Vec3 {
+        let xb = buss_x(t) as f32;
+        if (K_NARA..K_HEL).contains(&t) { vec3(xb - 0.045, 0.165, 0.33) }
+        else if (K_HEL..K_NALLE).contains(&t) { vec3(hel_x(self.ute.f as f64) as f32, 0.22, HEL_D) }
+        else if t >= K_NALLE { vec3(xb + K1[0] - 0.012, K1[1], 0.215) }
+        else { vec3(kam_x(t) as f32, K0[1], K0[2]) }
+    }
+    /// foten på marken i bild och px per meter där
+    fn plats(&self, k: Vec3, x: f64, z: f32) -> (f64, f64, f64) { let p = self.ute.px(k, vec3(x as f32, 0., z)); (p[0], p[1], self.ute.f as f64 / (k.z - z) as f64) }
+    /// katedralen (x, fot, höjd) i helbildens px: närmar sig med vägen, geometriskt som något man åker mot
+    fn kat_px(t: f64) -> [f64; 3] { let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.); let v = u.powf(1.6); [if t >= K_HEL { 1190. } else { 1660. - 270. * u.powi(4) }, HOR + 4. + 26. * v, KAT_PX[0] * (KAT_PX[1] / KAT_PX[0]).powf(v)] }
+    /// glaset: tänds på ordet, lyser när bussen är framme, och glittrar till på "Hej då, Brasilia!"
+    fn ljus(t: f64) -> [f64; 3] { [0., 0.18, 0.36].map(|d| (0.9 * bump(t, ORD[1] + d, 1.3) + 0.6 * mjuk((t - T_FRAMME - d) / 0.5) + 0.4 * bump(t, T_NICK + d, 1.1)).min(1.)) }
+    /// himlen och den röda jorden som i vägen in, med katedralen, och husen vid horisonten
+    fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (d0, d) = (K0[2] + 14., k.z + 14.); let (s, dy) = ((d0 / d).max(1.) as f64, (self.ute.f * (k.y - K0[1]) / d) as f64);
+        let b = 2160.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b);
+        let plattor: Vec<Svgr<'a>> = ctx.get_image("brasilia.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
+            let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
+            fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
+        let langt: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let (h, w) = (70., 70. * HUS_LANGT.1); let x = (300. + 1080. * i as f64 - bx).rem_euclid(4320.) - 500.;
+            ctx.get_image(HUS_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" />)) }).collect();
+        // vita moln långt bort, och bron på sjön vid horisonten i hejdå-bilden
+        let moln: Vec<Svgr<'a>> = [(300., 330., 120., MOLN1), (1500., 240., 90., MOLN2), (2700., 360., 80., MOLN3), (3700., 280., 110., MOLN1)].iter().map(|&(x, y, h, b)| bild(b, (x - bx * 0.6 - 4. * t).rem_euclid(4320.) - 600., y, h, false, ctx)).collect();
+        let fjarran = if (K_HEL..K_NALLE).contains(&t) { fframes::svgr!(<g><ellipse cx="330" cy={HOR + 16.} rx="330" ry="15" fill="#F0D9AE" /><ellipse cx="330" cy={HOR + 13.} rx="318" ry="12" fill="#74C0E4" />{bron("bro-langt", 200., HOR + 17., 126., 129., true, ctx)}</g>) } else { Svgr::empty() };
+        let [tx, ty, th] = Self::kat_px(t); let g = gul(1, t, 1.); let pop = 1. + 0.05 * bump(t, ORD[1] - 0.25, 0.45); let lj = Self::ljus(t); let kat = |id: &str| katedral(id, tx, ty, th, lj, true, ctx);
+        // långt bort ligger det i dis, som husen vid horisonten, och klarnar när bussen kommer närmare
+        let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.);
+        let kontur = if g[0] > 0. && t < T_TUT { gulkrita::kontur("brasilia-ord1", vec![kat("kat-g")], g[0], 12., [tx, ty - th / 2.], [tx - 0.7 * th - 30., ty - th - 30., 1.4 * th + 60., th + 60.]) } else { Svgr::empty() };
+        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{dis("tdis", 0.42 * (1. - u) + 0.06)}{plattor}{langt}{moln}{skugga(tx, ty, 0.42 * th * KATEDRAL.1, 0.8)}<g transform={format!("translate({tx:.1} {ty:.1}) scale({pop:.4}) translate({:.1} {:.1})", -tx, -ty)}>{kontur}<g filter="url(#tdis)">{kat("kat-slut")}</g></g>{fjarran}</g>)
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, ctx) }
+    /// saken med gul kritkontur på sitt ord, `lyft` m över marken. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
+    #[allow(clippy::too_many_arguments)]
+    fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, bh: f64, sk: f64, lyft: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
+        let (sx, mark, m) = self.plats(k, self.x[i], Z); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
+        if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
+        let s = 1. + 0.05 * bump(t, ORD[i] - 0.25, 0.45); let b = || fframes::svgr!(<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4})")}>{bild(hp)}</g>);
+        let [g, r] = gul(i, t, 1.);
+        let kontur = if g > 0. && t < T_TUT { gulkrita::kontur(&format!("brasilia-ord{i}"), vec![b()], g, r, [sx, sy - hp / 2.], [sx - w / 2. - 30., sy - hp - 30., w + 60., hp + 60.]) } else { Svgr::empty() };
+        fframes::svgr!(<g>{if sk > 0. { fframes::svgr!(<g>{slag(sx, sy - 2., [0.4, 0.13], bild(hp))}{skugga(sx, sy, sk * w, 1.)}</g>) } else { Svgr::empty() }}{kontur}{b()}</g>)
+    }
+    /// djurets pose: svaret på ordet och på "Hej då, Brasilia!". Tukanen nickar med hela näbben, kapybaran bara lite
+    fn pose(&self, i: usize, t: f64) -> Pose {
+        let hel = t >= K_HEL; let v = (if hel { fonster3(t, T_NICK + 0.15 * i as f64, 1.3) } else { fonster3(t, ORD[3 * i] + 0.05, 1.3) }) * (TAU * t / 1.1).sin();
+        let mut p = vila([Djur::Tukan, Djur::Kapybara][i], t + i as f64 * 0.7); p.v.push(("huvud", if i == 0 { 9. } else { 2.2 } * v)); p
+    }
+    /// djuret med fotpunkten på (x, y) i bild
+    #[allow(clippy::too_many_arguments)]
+    fn djuret<'a>(&self, i: usize, t: f64, x: f64, y: f64, m: f64, p: &Pose, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        if !(-450. ..2370.).contains(&x) { return Svgr::empty(); }
+        let (st, f, hel) = (&self.djur[i].stopp, i as f64 * 0.7, t >= K_HEL); let s = m * HOJD[i] / 1000.;
+        let skala = 1. + if hel { 0. } else { 0.06 * bump(t, ORD[3 * i] - 0.25, 0.45) };
+        let blinkar = [2.6 + f, 7.3 + f, 12.9 + f, K_HEL + 0.6 + 0.3 * f, K_HEL + 3. + 0.2 * f]; let sakta = if i == 1 { mjuk(1.4 * bump(t, T_NICK + 0.2, 1.2)) } else { 0. };   // kapybaran blinkar sakta till hej då
+        let g = if hel { [-1., 12.] } else { gul(3 * i, t, s) };
+        fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].br_fri((1. - blink(t, &blinkar)).min(1. - sakta), g, p, ctx)}</g>)
+    }
+    /// tukanen på en gren ur sitt träd
+    fn tukanen<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, x, Z); let gh = 0.05 * m; let gy = sy - GREN_M * m; let p = self.pose(0, t);
+        fframes::svgr!(<g>{self.sak(t, k, TUKANTRAD, x + TRAD_M[1], Z, TRAD_M[0], false, ctx)}{bild(GREN, sx + 0.03 * m, gy + (1. - GREN_FOT) * gh, gh, false, ctx)}{self.djuret(0, t, sx, gy + 1., m, &p, ctx)}</g>)
+    }
+    /// kapybaran i gräset vid stranden, med de två fåglarna på ryggen och huvudet
+    fn kapybaran<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, x, Z); let s = m * HOJD[1] / 1000.; let p = self.pose(1, t); let st = &self.djur[1];
+        let fag = |i: usize, del: &str, q: [f64; 2]| { let v = st.br_pa(&p, del, q); let pip = if t >= K_HEL { bump(t, T_NICK + 0.5 + 0.25 * i as f64, 0.4) } else { 0. };
+            fagel(sx + (v[0] - st.stopp.fot[0]) * s, sy + (v[1] - st.stopp.fot[1]) * s, 0.038 * m, -9. * pip + 2. * (TAU * t / 2.3 + 2. * i as f64).sin(), 1., 1. - blink(t, &[3.4 + i as f64, 8.8, 11.6 + i as f64, K_HEL + 1.4 + i as f64]), true, ctx) };
+        fframes::svgr!(<g>{self.sak(t, k, GRASHOG, x + 0.17, Z - 0.04, 0.14, false, ctx)}{self.sak(t, k, GRASLAG, x - 0.17, Z - 0.02, 0.04, false, ctx)}{skugga(sx, sy, 0.4 * HOJD[1] * m, 1.)}{self.djuret(1, t, sx, sy, m, &p, ctx)}{fag(0, "kropp", KAPYBARA_BAK)}{fag(1, "huvud", KAPYBARA_HJASSA)}</g>)
+    }
+    /// återblickens djur och saker
+    fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
+        let b0 = |b: Bild, hp: f64| -> Svgr<'a> { ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * b.1 / 2.} y={-hp} width={hp * b.1} height={hp} preserveAspectRatio="none" />)).into() };
+        // vattnet under bron, och huset med fönstret där brödet står
+        let (vx, vy, m) = self.plats(k, self.x[2], Z); let vatten = fframes::svgr!(<g><ellipse cx={vx} cy={vy + 5.} rx={0.275 * m} ry={0.021 * m} fill="#F0D9AE" /><ellipse cx={vx} cy={vy + 2.} rx={0.264 * m} ry={0.017 * m} fill="#74C0E4" /></g>);
+        let (hx, hy, hm) = self.plats(k, self.x[4], Z - 0.03);
+        fframes::svgr!(<g>{runt(SAVTRAD, 1, -0.1, 0.3)}{runt(SAVTRAD, 1, 0.24, 0.26)}{runt(PALM, 3, -0.27, 0.42)}
+            {self.tukanen(t, k, self.x[0], ctx)}{vatten}
+            {self.sak_ord(2, t, k, 0.075, 6.2, 0., 0., |hp| bron("bro-ord", -0.99 * hp * BAGE.1, 0., hp * BAGE.1, 0.99 * hp * BAGE.1, true, ctx))}
+            {self.kapybaran(t, k, self.x[3], ctx)}
+            {vitthus(hx, hy, 0.36 * hm, 0.4 * hm)}{bild(FONSTER, hx, hy - 0.07 * hm, 0.27 * hm, false, ctx)}{self.sak_ord(4, t, k, 0.085, BROD_LITEN.1, 0., 0.07 + BRADA * 0.27, |hp| fframes::svgr!(<g><ellipse cx="0" cy={-0.02 * hp} rx={0.78 * hp} ry={0.13 * hp} fill="#5FA9D6" /><ellipse cx="0" cy={-0.06 * hp} rx={0.72 * hp} ry={0.1 * hp} fill="#FFFDF6" /><g transform={format!("translate(0 {:.2})", -0.05 * hp)}>{b0(BROD_LITEN, hp)}</g></g>))}
+            {runt(MANGOTRAD, 5, 0.03, 0.44)}{self.sak_ord(5, t, k, 0.105, MANGO_LITEN.1, 0., 0.14, |hp| b0(MANGO_LITEN, hp))}
+            {runt(PALM, 6, 0.21, 0.44)}{runt(PALM2, 6, -0.2, 0.3)}{self.sak_ord(6, t, k, 0.15, SJO_LITEN.1, 0., 0., |hp| b0(SJO_LITEN, hp))}</g>)
+    }
+    /// framme: låga träd vid katedralen, och i hejdå-bilden tukanen i sitt träd och kapybaran med fåglarna
+    fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, h: f64| self.sak(t, k, b, xb + dx, Z - 0.05, h, false, ctx);
+        if !(K_HEL..K_NALLE).contains(&t) { return fframes::svgr!(<g>{s(SAVTRAD, 0.84, 0.28)}{s(BUSKE, 0.62, 0.06)}</g>); }
+        fframes::svgr!(<g>{self.tukanen(t, k, xb + VID[0], ctx)}{self.kapybaran(t, k, xb + VID[1], ctx)}</g>)
+    }
+    fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
+    /// tiderna till nallen (lagg-pa-brasilia.py) och ljudet
+    pub fn skriv(&self, mapp: &str) {
+        let par = [("stopp", T_STOPP), ("broms", T_BROMS), ("framme", T_FRAMME), ("tack", T_TACK), ("tut", T_TUT), ("nara", K_NARA), ("fin", T_FIN), ("brum", T_BRUM), ("da", T_DA), ("hel", K_HEL), ("plats", T_PLATS), ("nick", T_NICK), ("nalle", K_NALLE), ("hejda", T_HEJDA), ("iris", T_IRIS), ("slut", SLUT), ("sett", 0.6), ("sett_l", R48), ("ord_l", R55)];
+        let tid = par.iter().map(|(n, v)| format!("\"{n}\":{v:.3}")).collect::<Vec<_>>().join(",");
+        std::fs::write(format!("{mapp}/slut-brasilia.json"), format!("{{{tid},\"ord\":{ORD:?}}}\n")).expect("slut-brasilia.json");
+        // nallens läge per bildruta: tid, huvudets mitt, höjd och lutning
+        let f = self.ute.f as f64; let n = (SLUT * 30.).ceil() as usize + 2;
+        let rader: Vec<String> = (0..n).map(|j| { let t = j as f64 / 30.; let (k, xb, (hopp, nos)) = (self.kamera(t), buss_x(t), gung(t));
+            let d = k.z as f64 - 0.02; let q = self.ute.nalle_px(k, xb as f32);
+            let (lx, ly) = ((q[0] - 960.) * d / f + k.x as f64 - xb, (540. - q[1]) * d / f + k.y as f64);   // i bussens mått, vridet kring dess mitt på marken
+            let (x, y) = (xb + lx * nos.cos() - ly * nos.sin(), hopp + lx * nos.sin() + ly * nos.cos());
+            format!("{t:.4} {:.2} {:.2} {:.3} {:.3}", 960. + f * (x - k.x as f64) / d, 540. - f * (y - k.y as f64) / d, f / d * self.ute.nalle_h as f64, -nos.to_degrees()) }).collect();
+        std::fs::write(format!("{mapp}/lage-slut-brasilia.txt"), rader.join("\n") + "\n").expect("lage-slut-brasilia.txt");
+    }
+}
+/// bussens hopp (m) och nosens lutning (rad)
+fn gung(t: f64) -> (f64, f64) {
+    (0.0022 * fart(t) * (PI * 2.2 * t).sin().powi(2) + 0.008 * bump(t, T_TUT, 0.36), -0.045 * bump(t, T_STOPP - 0.5, 0.6) + 0.02 * bump(t, T_STOPP + 0.05, 0.5) + 0.03 * bump(t, T_TUT, 0.36))
+}
+/// mjukt upp och ner under d s
+fn fonster3(t: f64, a: f64, d: f64) -> f64 { mjuk((t - a) / 0.2) - mjuk((t - a - d + 0.2) / 0.2) }
+
+impl Video for SlutBrasilia {
+    const FPS: usize = 30;
+    const WIDTH: usize = WIDTH;
+    const HEIGHT: usize = HEIGHT;
+    fn duration(&self) -> Duration<'_> { Duration::Seconds(SLUT as f32) }
+    fn audio(&self) -> AudioMap<'_> { AudioMap(None) }
+    fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let t = frame.seconds() as f64 + 1e-4;   // avrundas annars nedåt på klippen
+        let k = self.kamera(t);
+        let xb = buss_x(t);
+        let (hopp, nos) = gung(t);
+        let buss = self.ute.rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, self.nallen(t), ctx);
+        let c = self.ute.nalle_px(k, xb as f32);
+        let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);
+        let fro = (t * 6.).floor() as i64 % 97 + 1;
+        fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+            {self.ute.defs(t)}
+            <defs>{tona_in()}{defs()}
+                <filter id="boil-slut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
+                    <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+            </defs>
+            <rect width="1920" height="1080" fill="#F6EFE4" />
+            {self.bakgrund(t, k, ctx)}
+            <g filter="url(#boil-slut)">{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
+            {buss}
+            {iris}
+        </svg>)
+    }
+}

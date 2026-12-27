@@ -1,6 +1,6 @@
 //! 126 Bussen till Köpenhamn, slutet (STOPP=slut-kopenhamn): återblicken, framme vid de färgade husen och hej då, utsidan. Samma kamera, buss och takt som slut_kopenhamn.rs.
 //! Bussen kör på kajen, med vattnet och husen på andra sidan bakom sig. De färgade husen kommer in först när bussen är nästan framme. Tiderna skrivs av TIDER=<mapp> till slut-kopenhamn.json. Replikernas längder: kopenhamn_rader.rs.
-use crate::{blink, bump, gulkrita, mjuk, kopenhamn::{flyter, krus, ladcykel, vila, Djur, BG_FAS, MASEN, SVANEN}, kopenhamn_matt::*, kopenhamn_rader::*, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, mjuk, kopenhamn::{flyter, husrad, i_fonstret, krus, ladcykel, vila, Djur, BG_FAS, MASEN, SVANEN}, kopenhamn_matt::*, kopenhamn_rader::*, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -46,7 +46,7 @@ const HOJD: [f64; 2] = [0.125, 0.24];
 /// hejdå-bilden: x från bussen (m): måsen, svanen, cykeln vid bageriets vägg
 const VID: [f64; 3] = [0.34, 0.68, -0.47];
 const CYKEL_H: f64 = 0.17;
-const BAGERI_H: f64 = 0.44;
+const BAGERI_H: f64 = 0.46;
 /// brons höjd (m) i återblicken: halvornas körbana ligger `BRO_UPP` över vattnet
 const BRO_L: f64 = 0.24;
 const BRO_UPP: f64 = 0.05;
@@ -94,7 +94,7 @@ impl SlutKopenhamn {
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
         // raden slutar strax före de färgade husen, så att de har himmel omkring sig, och har en öppning bakom bron
         let [h, y] = HUS_PX; let sh = (kam_x(SLUT) - kam_x(t)) * HUS_M; let hus = |(fil, bh): Bild, x: f64, h: f64| -> Svgr<'a> { let w = h * bh; if !(-w - 60. ..2000.).contains(&x) { return Svgr::empty(); } ctx.get_image(fil).map(|im| fframes::svgr!(<g><rect x={x - 14.} y={y - 3.} width={w + 28.} height="15" rx="5" fill="#D2D2CC" /><image transform={format!("translate(0 {:.1}) scale(1 -0.35)", y + 11.)} href={im.href()} x={x} y={-h} width={w} height={h} preserveAspectRatio="none" opacity="0.2" /><image href={im.href()} x={x} y={y - h} width={w} height={h} preserveAspectRatio="none" /></g>)).into() };
-        let w = h * HUS.1; let rad: Vec<Svgr<'a>> = (0..6).map(|i| hus(HUS, FARGADE_X - 90. - w * (i as f64 + 1.) - if i > 0 { 900. + 170. * ((i - 1) / 2) as f64 } else { 0. } + sh, h)).collect();
+        let rad: Vec<Svgr<'a>> = (0..6).map(|i| hus(husrad(i + 1).0, FARGADE_X - 90. - (0..=i).map(|j| h * husrad(j + 1).0.1).sum::<f64>() - if i > 0 { 900. + 170. * ((i - 1) / 2) as f64 } else { 0. } + sh, h)).collect();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{rad}{hus(FARGADE_LITEN, FARGADE_X + sh, 1.12 * h)}{krus(t, kam_x(t) * 900., HOR + 34., 860., 1920., 1.)}</g>)
     }
     /// kajen: kantstenen mot vattnet, fogarna och några flata stenar, i bussens värld
@@ -107,6 +107,8 @@ impl SlutKopenhamn {
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
+    /// kafékvinnan och fatet i bageriets fönster
+    fn kiosken<'a>(&self, id: &str, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, Z_HUS); if !(-900. ..2820.).contains(&sx) { return Svgr::empty(); } i_fonstret(id, t, sx, sy, BAGERI_H * m, true, ctx) }
     /// saken med gul kritkontur på sitt ord, `lyft` m över marken. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
     #[allow(clippy::too_many_arguments)]
     fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, z: f32, h: f64, bh: f64, sk: f64, lyft: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
@@ -145,7 +147,7 @@ impl SlutKopenhamn {
         // bageriets lilla bord med fatet, som wienerbrödet ligger på
         let bord = { let (x, y, m) = self.plats(k, self.x[4], Z); if (-300. ..2220.).contains(&x) { fframes::svgr!(<g>{skugga(x, y, 0.05 * m, 1.)}<g transform={format!("translate({x:.1} {y:.1}) scale({m:.3})")}><rect x="-0.006" y="-0.13" width="0.012" height="0.128" fill="#3F7258" /><rect x="-0.045" y="-0.008" width="0.09" height="0.01" rx="0.005" fill="#3F7258" /><rect x="-0.098" y="-0.139" width="0.196" height="0.012" rx="0.006" fill="#D9A15F" /><rect x="-0.098" y="-0.131" width="0.196" height="0.004" rx="0.002" fill="#B97F43" /><path d="M-0.062 -0.147 L0.062 -0.147 Q0.05 -0.138 0.03 -0.138 L-0.03 -0.138 Q-0.05 -0.138 -0.062 -0.147 Z" fill="#FBF6E9" /></g></g>) } else { Svgr::empty() } };
         fframes::svgr!(<g>{runt(VASS_LAG_LITEN, 2, -0.34, -0.72, 0.13)}{runt(VASS_HOG_LITEN, 2, 0.36, -0.7, 0.24)}{bro}{runt(VASS_HOG_LITEN, 6, -0.1, Z_VATTEN - 0.03, 0.25)}{runt(VASS_LAG_LITEN, 6, 0.15, Z_VATTEN - 0.02, 0.15)}{self.sak_ord(6, t, k, Z_VATTEN, 0.12, BOET_LITEN.1, 0., 0., |hp| bild(BOET_LITEN, hp))}{runt(VASS_LAG_LITEN, 6, -0.15, Z_VATTEN + 0.02, 0.1)}{self.svanen(t, k, self.x[2], ctx)}{self.kajen(k)}
-            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, 0.35, Z_HUS, BAGERI_H)}
+            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, 0.35, Z_HUS, BAGERI_H)}{self.kiosken("ko-kiosk", t, k, self.x[4] + 0.35, ctx)}
             {self.masen(t, k, self.x[0], Z, ctx)}
             {self.sak_ord(1, t, k, Z, CYKEL_H, LADCYKEL.1, 0.44, 0., |hp| ladcykel(0., 0., hp, 0.35 * (t - ORD[1]).max(-3.), 0.6 * (TAU * t / 2.3).sin(), true, ctx))}
             {bord}{self.sak_ord(4, t, k, Z, 0.092, WIENER_LITEN.1, 0., 0.142, |hp| bild(WIENER_LITEN, hp))}{runt(TUVA, 5, 0.03, Z - 0.02, 0.04)}{self.sak_ord(5, t, k, Z, 0.17, KRAGE_LITEN.1, 0.25, 0., |hp| bild(KRAGE_LITEN, hp))}</g>)
@@ -155,7 +157,7 @@ impl SlutKopenhamn {
         let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, z: f32, h: f64| self.sak(t, k, b, xb + dx, z, h, false, ctx);
         if !(K_HEL..K_NALLE).contains(&t) { return s(LYKTA, 0.29, Z_HUS, 0.42); }
         let (x, y, m) = self.plats(k, xb + VID[2], Z); let (bx, by, bm) = self.plats(k, xb + 1.02, -1.5); let bro = fframes::svgr!(<g transform={format!("translate({bx:.1} {by:.1})")}><ellipse cx="0" cy="2" rx={0.27 * bm} ry={0.018 * bm} fill="#5F8FAA" opacity="0.4" />{Self::bron(1.1 * BRO_L * bm, ctx)}</g>);
-        fframes::svgr!(<g>{bro}{self.svanen(t, k, xb + VID[1], ctx)}{self.kajen(k)}{s(BAGERI_LITEN, -0.62, Z_HUS, BAGERI_H)}{s(LYKTA, 0.22, Z_HUS, 0.42)}{s(TUVA_BLOM, 0.95, Z_HUS, 0.07)}{skugga(x, y, 0.44 * CYKEL_H * LADCYKEL.1 * m, 1.)}{ladcykel(x, y, CYKEL_H * m, 0., 0.6 * (TAU * t / 2.3).sin(), true, ctx)}{self.masen(t, k, xb + VID[0], Z_KANT + 0.03, ctx)}</g>)
+        fframes::svgr!(<g>{bro}{self.svanen(t, k, xb + VID[1], ctx)}{self.kajen(k)}{s(BAGERI_LITEN, -0.62, Z_HUS, BAGERI_H)}{self.kiosken("ko-kiosk-2", t, k, xb - 0.62, ctx)}{s(LYKTA, 0.22, Z_HUS, 0.42)}{s(TUVA_BLOM, 0.95, Z_HUS, 0.07)}{skugga(x, y, 0.44 * CYKEL_H * LADCYKEL.1 * m, 1.)}{ladcykel(x, y, CYKEL_H * m, 0., 0.6 * (TAU * t / 2.3).sin(), true, ctx)}{self.masen(t, k, xb + VID[0], Z_KANT + 0.03, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-kopenhamn.py) och ljudet

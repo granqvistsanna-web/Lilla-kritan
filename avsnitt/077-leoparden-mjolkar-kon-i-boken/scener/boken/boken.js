@@ -846,6 +846,14 @@ function stank(x, y, u, sk, n = 5, fro = 0) {
     h += droppe(x + Math.sin(a) * fart * 1.6 * u, y - fart * Math.cos(a) * (2.2 * u - 2.6 * u * u), Math.max(1.5, sk * 0.11 * (1 - 0.5 * u)), 0.95 * (1 - mjuk((u - 0.6) / 0.4))); }
   return h;
 }
+// strålen ner i hinken: rund upptill, och rakt avskuren vid hinkens överkant yK (där går den in bakom kanten). y0–y1 är det som syns av den just nu
+const HINKKANT = 0.0046;   // från HINKTOPP upp till linjen på hinkens överkant (bildens rad 590 av 1668)
+function straleIn(x, y0, y1, w, yK) {
+  if (y1 - y0 < 2) return '';
+  const inne = y1 > yK - w / 2, bit = (b, f) => { const u = Math.min(y0 + w / 2, yK), n = inne ? yK : y1 - w / 2; if (n <= u) return '';
+    return `<path d="M${(x - b).toFixed(1)} ${n.toFixed(1)} V${u.toFixed(1)} A${b.toFixed(1)} ${b.toFixed(1)} 0 0 1 ${(x + b).toFixed(1)} ${u.toFixed(1)} V${n.toFixed(1)} ${inne ? 'Z' : `A${b.toFixed(1)} ${b.toFixed(1)} 0 0 1 ${(x - b).toFixed(1)} ${n.toFixed(1)} Z`}" fill="${f}" opacity="0.95"/>`; };
+  return bit(w / 2 + 2, '#E6E0D2') + bit(w / 2, '#FFFDF6');
+}
 let SPENAR = null, HINKTOPP = null, KATTMUN = null;   // sätts i bildrutan
 const PULS = 2.2;   // tassen drar 2,2 gånger per s, spenarna om vartannat
 function stralar(t) {
@@ -853,13 +861,12 @@ function stralar(t) {
   if (F.fas || F.visad !== 2 || !SPENAR || !HINKTOPP) return '';
   const k = bump(MJOLKA[0], MJOLKA[1], t, 0.3), px = Math.abs(skarm(SPENAR[1].clone().add(v3(0.01, 0, 0)))[0] - skarm(SPENAR[1])[0]);   // px per 0,01 i världen
   if (k > 0.5 && t > S21 && t < S23 - 0.05) {
-    const yH = skarm(HINKTOPP)[1] + 0.6 * px;   // rakt ner i bild från spenen till mjölken i hinken
+    const yH = skarm(HINKTOPP.clone().add(v3(0, HINKKANT, 0)))[1];   // rakt ner i bild från spenen till hinkens överkant, där strålen försvinner in (Sanna 2026-12-27: man ser inte ner i hinken)
     for (const [i, fo] of [[1, 0], [2, 0.5]]) {
-      const fi = ((t - MJOLKA[0]) * PULS + fo) % 1, A_ = skarm(SPENAR[i]), B_ = [A_[0], yH], w = Math.max(4, 0.7 * px);
+      const fi = ((t - MJOLKA[0]) * PULS + fo) % 1, A_ = skarm(SPENAR[i]), w = Math.max(4, 0.42 * px);   // smal: vägen till kanten är kort i närbilden
       const hu = k01(fi / 0.22), sv = k01((fi - 0.32) / 0.28);   // huvudet når mjölken på 0,1 s, svansen släpper spenen efter
-      h += straleBit(A_, B_, sv, hu, w);
-      if (hu > 0.2 && hu < 1) h += droppe(A_[0] + 1.5 * Math.sin(fi * 40), lerp(A_[1], B_[1], hu) + 0.6 * w, 0.55 * w);
-      h += stank(B_[0], B_[1], (fi - 0.2) / 0.45, 0.9 * px, 4, i * 3 + Math.floor((t - MJOLKA[0]) * PULS)); } }
+      const y0 = A_[1] - 0.35 * px;   // börjar i spenens vita kant, utan glipa
+      h += straleIn(A_[0], lerp(y0, yH, sv), lerp(y0, yH, hu), w, yH); } }
   // tredje strålen: i en båge rakt i kattens öppna mun, stänk runt munnen när den träffar
   if (KATTMUN && t > S23 + 0.05 && t < S23 + 1.6) {
     const A_ = skarm(SPENAR[1]), B_ = skarm(KATTMUN), w = Math.max(4.5, 0.8 * px), u = t - S23 - 0.1;

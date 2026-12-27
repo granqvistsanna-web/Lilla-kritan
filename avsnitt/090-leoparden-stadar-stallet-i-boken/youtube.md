@@ -1,10 +1,10 @@
 # YouTube – Avsnitt 090 Leoparden städar stallet
 
-**Schemalagd på YouTube 10 jan 2027 kl. 12:00:** https://youtu.be/anErbb2fhtA (uppladdad 2026-12-24).
+**Schemalagd på YouTube 10 jan 2027 kl. 12:00:** https://youtu.be/H8EasnNXUuY (den rättade filmen, bytt 2026-12-27; den gamla, anErbb2fhtA, är privat, inte raderad).
 
 **Titel, text och miniatyr godkända av Sanna 2026-12-24.**
 
-Kanal: **lilla kritan**. Fil: `film/avsnitt-090.mp4` (3:17, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-bok.png`. Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `film/avsnitt-090-qa.mp4` (3:17, 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-bok.png`. Ställ in **Ja, det är gjort för barn**.
 
 En bilderbok utan sång: Malin berättar och djuren svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 

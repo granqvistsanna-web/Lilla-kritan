@@ -2,6 +2,7 @@
 # 126: tiderna, nallens tabeller och filmen → film/kopenhamn-<del>.mp4 (bara bild). Nallen ritas i samma rendering (NALLE_TABELL), så delarna renderas en gång.
 #   bash rendera-kopenhamn.sh tider                                         tiderna och tabellerna (snabbt, före stillbilder)
 #   bash ../../../verktyg/rendera-plats.sh bash rendera-kopenhamn.sh [snabb] [vagen-in-kopenhamn masen cykeln svanen fika-kopenhamn bron slut-kopenhamn]
+export KVINNA=1          # kafékvinnan i bageriets fönster, godkänd av Sanna 27/12
 set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=${BIN:-$PWD/../../../target-rust/release} PATH="$HOME/.cargo/bin:$PATH"
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
@@ -14,7 +15,7 @@ cp $P/kamera-bro-ute.txt $P/kopenhamn-bro-ute.txt
 STOPP=slut-kopenhamn TIDER=$P $B/kresa-stopp timeline >/dev/null 2>&1; PLATS=kopenhamn TIDER=$P $B/kresa-fika timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-kopenhamn':lambda:16.8,'slut-kopenhamn':lambda:json.load(open('plattor/slut-kopenhamn.json'))['slut'],'fika-kopenhamn':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-kopenhamn-tider.txt').read(),re.M)[1])}
+s={'vagen-in-kopenhamn':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/kopenhamn_vag.rs').read())[1]),'slut-kopenhamn':lambda:json.load(open('plattor/slut-kopenhamn.json'))['slut'],'fika-kopenhamn':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-kopenhamn-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/kopenhamn-{n}.txt').read())[1]))*30)+2)
 P
 }

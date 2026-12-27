@@ -6,7 +6,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är skrivet och väntar på Sanna.** Inget är byggt, inga bilder är gjorda och rösten är inte inspelad. Fråga före krediter.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Filmen byggs fram till en förhandsvisning utan röst, utan delgodkännanden. Rösten ligger i inspelningskön 28/12. Fråga före krediter, slutrendering, commit och uppladdning.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Tukanen och kapybaran är tagna från förslaget Sydamerika** (resa 13), med fåglarna som landar. Frågan stod i planen och är inte besvarad. Görs Brasilia, så stryks Sydamerika eller får två nya djur (myrsloken och tapiren är kvar).
@@ -18,23 +18,29 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **De gula träden utan blad** är stadens färg i bilden men nämns inte. De blommar under torrtiden och mangon mognar under regntiden, så filmen visar inte en bestämd månad.
 - **Bussen är framme vid katedralen**, samma som vid stopp 2 och i introts ikon, som planen säger.
 
+**Mina val i bygget (27/12):**
+- **Kapybaran sitter.** Den ligger lågt bakom gräset med nosen ner, reser sig medan bussen kryper och gräset glider undan, och sitter sedan still med alla fyra tassarna synliga. Den går inte.
+- **Fågeln är en enda bild** med ögat i kod, kopierad till två. De väntar på ett vasstrå, hoppar ner på ryggen, och den andra hoppar vidare till huvudet. Den första flyttar sig bakåt och pickar.
+- **Tukanen** hoppar ut ur bladen i två hopp, tar en röd frukt på kvisten framför sig och kastar huvudet bakåt. Näbben är två halvor, och frukten rullar mellan dem.
+- **Bron** är en båge och en brobana. Halva bågen ligger framför brobanan och halva bakom, åt växelvis håll. Vajrar, pelare och spegelbild ritas i kod.
+- **Katedralen och bron har var sitt klipp till utsidan** (rad 14 och 21). Glaset tänds i blått, grönt och vitt på orden i rad 15.
+- **Sjön, stranden, vägen och brödhuset** ritas i kod. Molnen är egna bilder som driver sakta.
+- **Bron heter `trebagsbron` i skripten**, eftersom `bron` redan är Köpenhamns.
+
 **Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`).
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Frågor till Sanna:**
-1. Är manuset godkänt?
-2. Katedralen, eller kongressens två skålar?
-3. Får rösten spelas in? Fem tagningar, tecknen står under Rösten.
+**Rösten ligger i inspelningskön för 28/12** (Sanna 27/12: *"Spela in rösten för 130–132 också 28 dec"*). Kl. 16.30-körningen kör `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`, som spelar in `rost-1.txt` … `rost-5.txt` en gång var (1 995 tecken) till `produktion/ljud-original/roster/bussen-till-brasilia/tagning-1.mp3` … `tagning-5.mp3`. Spela inte in något för hand och **ändra inte `rost-*.txt`**. En omtagning kräver ett nytt ja från Sanna. När tagningarna finns: dela dem vid pauserna med `verktyg/dela-tagning.py` till `assets/ljud/roster/bussen-till-brasilia/`, kontrollera raderna och kör `langder.py`.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | skrivet 2026-12-27, väntar på Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 1 · Manus | godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
 | 5 · Ljud | inte börjat. `fagel-pip` finns. Tukanens läte och kapybarans mjuka pip söks på Openverse (CC0/BY) | |
 | 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
 

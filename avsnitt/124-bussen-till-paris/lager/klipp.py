@@ -16,7 +16,12 @@ def bakgrund():
     Bilden läggs spegelvänd bredvid sig själv: de yttersta 5 % jämnas ut i sidled, och gatstenarna ritas efteråt, inga nära skarven"""
     J = np.asarray(Image.open(O / '1-bakgrund.jpeg').convert('RGB')).astype(float)[8:-8, 60:-60]; h, b = J.shape[:2]; x = np.arange(b); k = round(b * .05); korn = J - nd.gaussian_filter(J, (3, 3, 0))
     w = np.clip(1 - np.minimum(x, b - 1 - x) / k, 0, 1)[None, :, None] ** 1.5; J = J * (1 - w) + (nd.gaussian_filter1d(J, k * .5, axis=1, mode='reflect') + korn * .8) * w
-    y0 = round(h * .674); u = np.linspace(0, 1, h - y0)[:, None, None]; mark = np.array([224, 222, 217.]) * (1 - u) + np.array([203, 203, 203.]) * u
+    y0 = round(h * .674)
+    # Sanna 27/12 ("polish paris bg contrast", 1:39): karusellens gräddvita försvann mot den vitgula horisonten och den ljusgrå marken.
+    # Himlen behåller sitt blå ner till horisonten (disets ton i paris.rs), trädranden blir ett tydligt band och marken varm, ljus sand ett steg djupare
+    v = np.linspace(0, 1, y0)[:, None, None]; trad = nd.gaussian_filter(((J[:y0, :, 0] < 195) & (np.arange(y0)[:, None] > .6 * h)).astype(float), 1.)[..., None]
+    wv = np.clip((v - .35) / .65, 0, 1) ** 1.3 * .7 * (1 - trad); J[:y0] = J[:y0] * (1 - wv) + np.array([200, 228, 242.]) * wv; J[:y0] = J[:y0] * (1 - trad) + J[:y0] * np.array([.84, .92, .88]) * trad
+    u = np.linspace(0, 1, h - y0)[:, None, None]; mark = np.array([216, 205, 186.]) * (1 - u) + np.array([198, 187, 168.]) * u
     Z = 2; m = Image.new('L', (b * Z, (h - y0) * Z)); g = ImageDraw.Draw(m); rng = np.random.default_rng(11)
     for gx, gy, sk in ((150, .16, .5), (430, .3, .62), (760, .13, .48), (1060, .34, .66), (240, .62, .95), (640, .66, 1.), (980, .72, 1.05)):          # några få mjuka grupper av flata stenar, större mot oss
         for dx, dy, q in ((0, 0, 1.), (86, 3, .86), (40, 25, .95), (-46, 23, .8)):

@@ -6,13 +6,13 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*). Rösten, krediter, slutrendering, commit och uppladdning kräver ett eget ja.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*). Rösten har sitt ja (28/12, se nedan). Omtagningar och andra krediter, slutrendering, commit och uppladdning kräver ett eget ja.
 
 **Filmen är byggd i fframes** och ligger som en **förhandsvisning utan röst** (4:53, Malins rader som text) på kortet `126` under Att granska: `film/avsnitt-126-forhandsvisning-text.mp4`. Koden ligger i `produktion/kritans-resa/stopp/src/` (`kopenhamn.rs`, `kopenhamn_vag.rs`, `slut_kopenhamn.rs`), fikapausen i `nalle-flow/fika/src/kopenhamn.rs`. Bilderna och valen står i [`bildlista.md`](bildlista.md), allt nytt på ett ark i [`kontaktark.jpg`](kontaktark.jpg).
 
 **Mina val, som Sanna inte har sagt något om:**
 - Det stora ögonblicket är **bron som öppnas**, inte svanens ungar.
-- De färgade husen vid vattnet, **Nyhavn**, hålls utanför bilden tills bussen nästan är framme, som tornet i 124. Vägen dit har röda tegelhus och gröna koppartak. I introt är de ikon på skylten.
+- De färgade husen vid vattnet, **Nyhavn**, hålls utanför bilden tills bussen nästan är framme, som tornet i 124. Vägen dit har röda tegelhus och gröna koppartak, sedan 27/12 blandade med dämpade putsade hus i gult, vitt och gråblått. I introt är de ikon på skylten.
 - Masken äts inte. Den tittar upp och gömmer sig igen, allt i en enda närbild. Måsen stampar med fötterna, kikar på masken och sedan ner i hålet.
 - Svanen nämns fem gånger, en mer än receptets fyra, som katten i 124.
 - **Måsen** är 161 px hög i fönstret och tittar först upp över kajkanten. Den flyger inte: den hoppar upp på kajen och går.
@@ -26,6 +26,10 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Nallens mjukare ögon** i vändningarna är påslagna med en rad i `lagg-pa-kopenhamn.py` (`ogon_mjuka.pa(L)`, från 108).
 
+**Sannas kommentarer på version 1 (27/12). Bilder och kod är inlagda, men inte byggda eller renderade än:**
+- 0:15: *"make more houses for some variation, maybe a yellow house"* → sex nya hus (ljusgult, tegel med trappgavel, gräddvitt, gråblått, ockragult, brunt tegel) varannan gång med tegelhusen, överallt där staden syns, även i återblicken. Närmast de färgade husen i slutet står fortfarande tegelhusen (`husrad` i `kopenhamn.rs`).
+- 0:37: *"impove wieerbröd in kiosk, maybe they lay on aplate with a waving woman in window (some one like dentist but cafe worker)"* → bageriet är omritat med ett större fönster, tre wienerbröd ligger på ett fat på disken, och en kafékvinna i tandläkarens stil vinkar bakom disken med armen bakom kroppen. Hon säger inget. **Godkänd av Sanna 27/12** efter stillbilden (`lager/kafekvinna-stillbild.png`): *"Ja, ta med kafékvinnan"* (i Bussresa-sessionen). Den vinkande armen har en **armbåge** (*"add elbows rig to her"*, samma dag): överarm och underarm ur bildens egna pixlar (`armen` i `lager/klipp.py`), vinkningen kommer från armbågen. Armen som hänger ner sitter fast i kroppsbilden och har ingen armbåge, den syns bara ner till disken. Lägena: `lager/kafekvinna-prov.jpg`, hela rörelsen: `lager/kafekvinna-rorelse.jpg`. Programmet ritar henne bara med `KVINNA=1`, och det sätter `rendera-kopenhamn.sh` själv.
+
 **Inte kollat:**
 - Ingen har lyssnat på ljudet. Det är mixat efter ljudkartans dB-tal.
 - Replikernas längder är skattade ur stavelserna (`langder.py`). Tiderna flyttar sig när rösten finns.
@@ -33,7 +37,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 **Frågor till Sanna:**
 1. Bron eller svanens ungar som stora ögonblick? (Byggt med bron.)
 2. Får de färgade husen vara ikon i introt, fast de visas först i slutet?
-3. Får rösten spelas in? Fem tagningar, 1 812 tecken med taggarna (ca 1 290 utan).
+3. ~~Får rösten spelas in?~~ Ja, 27/12 (*"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 864 tecken enligt `alla.py`, en gång var.
 
 **Rendera om**, från `produktion/kritans-resa/nalle-flow/`, i den här ordningen:
 
@@ -52,7 +56,91 @@ bash ../../../verktyg/qa-film.sh ../../../avsnitt/126-bussen-till-kopenhamn/film
 
 Bilderna ändras i `lager/klipp.py` eller `dockor/bygg.py`, och sedan körs `python3 klipp-kopenhamn.py` i `stopp/` före bygget. Är koden oförändrad: sätt `BYGGT=1` före `rendera-kopenhamn.sh`. En enda del renderas om med delens namn sist (`rendera-kopenhamn.sh snabb bron`). Sök sedan `plattor/pa-*.log` efter `Compilation took longer`. **Till slutrenderingen renderas introt om utan `--scale 0.5`.**
 
-När rösten finns: spara den i `assets/ljud/roster/bussen-till-kopenhamn/`, kör `python3 langder.py`, bygg om, sätt `FIKA` i `stopp/src/kopenhamn_vag.rs` till det fikan skriver ut, rendera om allt och sätt ihop utan `text`.
+**Rösten spelas in 28/12 kl. 16.30** av inspelningskön (`python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`). Spela inte in något här, och **ändra inte `rost-*.txt`**. **Kl. 21.15 samma dag** lägger den schemalagda körningen `126-127-malin-28-dec` in rösten (Sanna 27/12: *"Ja, schemalägg"*) efter listan här. Andra sessioner gör inte stegen.
+
+### Efter inspelningen av rösten
+
+Alla kommandon körs från repots rot. Gör inget av det här om inte alla fem tagningarna finns: `ls produktion/ljud-original/roster/bussen-till-kopenhamn/tagning-{1,2,3,4,5}.mp3`. Saknas någon: spela inte in den, skriv det i kortet och sluta.
+
+**1. Dela tagningarna** vid pauserna, en fil per rad. Tagning 3 är `rost-3-fika.txt`:
+
+```bash
+for x in 1:1 2:2 3:3-fika 4:4 5:5; do python3 verktyg/dela-tagning.py produktion/ljud-original/roster/bussen-till-kopenhamn/tagning-${x%%:*}.mp3 avsnitt/126-bussen-till-kopenhamn/rost-${x#*:}.txt assets/ljud/roster/bussen-till-kopenhamn; done
+```
+
+**2. Kontrollera filerna** (ska bli 62). Skriptet skriver `KONTROLLERA` vid rader där ett ord saknas eller är avklippt. Dela om den tagningen: ta bort just de `.m4a`-filerna först, för filer som finns skrivs inte över. Lyssna också efter orden under *Rösten*. Är själva inspelningen fel: skriv det till Sanna, en omtagning kräver ett nytt ja.
+
+```bash
+ls assets/ljud/roster/bussen-till-kopenhamn/*.m4a | wc -l
+```
+
+**3. Samma nivå på alla rader**, toppen på −3 dBFS som i 106 och 107. Delningen gör det inte själv. Efter kontrollen, före mätningen:
+
+```bash
+for f in assets/ljud/roster/bussen-till-kopenhamn/*.m4a; do D=$(ffmpeg -nostdin -hide_banner -i "$f" -af volumedetect -f null - 2>&1 | sed -n 's/.*max_volume: \(.*\) dB/\1/p'); ffmpeg -nostdin -v error -y -i "$f" -af "volume=$(awk "BEGIN{print -3-($D)}")dB" -c:a aac -b:a 160k "$f.tmp.m4a" && mv "$f.tmp.m4a" "$f"; done
+```
+
+**4. Mät längderna och räkna ut `FIKA`**, före bygget. Första kommandot ska säga `62 rader, 62 inspelade`. Det andra skriver talen i `stopp/src/kopenhamn_vag.rs`:
+
+```bash
+python3 avsnitt/126-bussen-till-kopenhamn/langder.py
+```
+```bash
+python3 produktion/kritans-resa/nalle-flow/fika-tid.py kopenhamn skriv
+```
+
+**5. Bygg**, en gång för 126 och 127 tillsammans. Gör därför steg 1–4 för båda först (127: `fika-tid.py stockholm skriv`). Minst 20 GB ledigt enligt `df -h .`, annars bygg inte. Kör i bakgrunden:
+
+```bash
+bash verktyg/rendera-plats.sh bash -c 'export PATH=$HOME/.cargo/bin:$PATH CARGO_INCREMENTAL=0; cd produktion/kritans-resa/stopp && cargo build --release && cd ../nalle-flow/fika && cargo build --release'
+```
+
+**6. Tiderna**, och kontrollen att ingen rad går in i nästa (skriver `ok`):
+
+```bash
+cd produktion/kritans-resa/nalle-flow && BYGGT=1 bash rendera-kopenhamn.sh tider && python3 -c "import runpy; runpy.run_path('ljud/text-kopenhamn.py'); print('ok')"
+```
+
+**7. Rendera alla sju delarna** i halv skala, i bakgrunden. Sju rader ska sluta med `klar`. Sök sedan loggarna, det ska vara tomt:
+
+```bash
+cd produktion/kritans-resa/nalle-flow && BYGGT=1 bash ../../../verktyg/rendera-plats.sh bash rendera-kopenhamn.sh snabb
+```
+```bash
+grep -l "Compilation took longer" produktion/kritans-resa/nalle-flow/plattor/pa-*kopenhamn*.log produktion/kritans-resa/nalle-flow/plattor/pa-{masen,cykeln,svanen,bron}.log
+```
+
+**8. Sätt ihop med rösten**, utan text och med ljudet på full nivå → `film/avsnitt-126-forhandsvisning.mp4`. Loggen ska ha 62 rader med `MALIN`:
+
+```bash
+cd produktion/kritans-resa/nalle-flow && bash ../../../verktyg/rendera-plats.sh bash satt-ihop-kopenhamn.sh snabb | tee /tmp/126-mix.log; grep -c MALIN /tmp/126-mix.log
+```
+
+**9. Granska och lägg upp.** Titta på täta bilder (6/s) av måsen när masken kommer upp, svanens ungar, segelbåten genom bron och bron som fälls ner, och på skarvarna mellan delarna. Kontrollera att det Malin säger syns när hon säger det. Sedan:
+
+```bash
+bash verktyg/qa-film.sh avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4
+```
+```bash
+python3 verktyg/feedback.py video 126 avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4 --namn "Bussen till Köpenhamn" --status granska --not "förhandsvisning med Malins röst, halv skala"
+```
+
+Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har godkänt förhandsvisningen med röst.
+
+**Fällor:**
+- **Kör alltid `rendera-kopenhamn.sh` med `BYGGT=1`.** Utan den bygger skriptet själv, gömmer felen och renderar vidare med det gamla programmet.
+- **Rätt ordning:** ändras en röstfil efter steg 4 måste 4–8 göras om. Tiderna ligger i programmet, och rösten hamnar annars bredvid bilden.
+- **Stannar `rendera-kopenhamn.sh` utan ett ord** har fikan troligen stannat på `FIKA`. Se felet, det skriver ut rätt tal till `kopenhamn_vag.rs` (bygg sedan om): `cd produktion/kritans-resa/nalle-flow && DYLD_LIBRARY_PATH="$($HOME/.cargo/bin/rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib" PLATS=kopenhamn EN_KONTEXT=1 UTAN_NALLE=1 ../../../target-rust/release/kresa-fika timeline`
+- **Vägen in har fasta tider.** Rad 01 och 01b får vara högst 5,4 s tillsammans, rad 03 högst 2,1 s och rad 04 högst 1,4 s. Annars stannar steg 6 på `vagen-in-kopenhamn` med raderna som krockar. Korta då inte raderna och ändra inte rösten: höj `VILA` i `stopp/src/kopenhamn_vag.rs` med det som fattas och bygg om. Det är den enda siffran, ljudet, texten och nallen läser den därifrån. (Räcker det inte för rad 03, som ligger efter vilan: skriv det till Sanna.)
+- **Saknade röstfiler ger inget fel**, mixen hoppar över dem. Därför räknas `MALIN` i steg 8.
+- **`satt-ihop-kopenhamn.sh` ska ha `snabb` sist.** Utan ord letar det efter delar i full storlek, som inte finns. Med `text` blir ljudet 5 dB lägre och raderna skrivs i bilden.
+- **Kafékvinnan ritas bara med `KVINNA=1`.** `rendera-kopenhamn.sh` sätter det självt. Körs programmet på annat sätt (molnet, en enstaka stillbild) måste det sättas, annars är fönstret tomt så när som på fatet.
+- **Introt renderas inte om** (`film/intro-kopenhamn.mp4`, ingen röst i det).
+- **Ta inte bort något i `target-rust/`**, kör inte `cargo clean`, `cargo test` eller `cargo check`, och gör ingen ny kopia av repot. Går bygget sönder på en annan stads fil: rätta den inte, vänta och försök igen.
+- **Andra städer använder samma mapp.** Ändra bara filer med `kopenhamn` i namnet, utom raden i `bygg-gard.py` ovan.
+- **`qa-film.sh` anmärker på svart 0,8 s** strax före prenumerera-kortet. Det är kritirisen och ska vara så.
+- **Säger loggen `staden: bakgrunden hinner runt ett varv`** har filmen blivit så lång att himlen i fönstret börjar om. Bilden speglas och ska inte ha någon synlig skarv, men titta på himlen från bron och framåt.
+- **Raderna 41 och 42 och masken i 08–09 har egna tider** i `kopenhamn.rs` som följer längderna. Kontrollera ändå att masken är nere när Malin säger 09, och att bron är stängd innan 45.
 
 ## Status
 
@@ -61,7 +149,7 @@ När rösten finns: spara den i `assets/ljud/roster/bussen-till-kopenhamn/`, kö
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27. Mina val i LÄGE gäller tills hon säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ klart 2026-12-27, **inte sett av Sanna**. Två dockor (måsen, svanen), den vilande svanen, två ungar, stadens lager, cykeln, bron, segelbåten och fikasakerna | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 864 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | ⏳ mixat utan röst 2026-12-27, **ingen har lyssnat**. Måsen från Openverse (CC0), resten ur banken | `nalle-flow/ljud/bygg-kopenhamn.py`, [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | ⏳ version 2 utan röst renderad 2026-12-27 (utan vita innerkanter), kortet `126` under Att granska. **Väntar på Sanna** | kommandona i LÄGE |
 
@@ -84,7 +172,7 @@ När rösten finns: spara den i `assets/ljud/roster/bussen-till-kopenhamn/`, kö
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:50 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 
-**Det som skiljer den från de andra:** vatten mitt i staden. Röda tegelhus med gröna koppartak, grå kaj, vass och blankt blågrått vatten under en ljus sommarhimmel. Paris är gräddvitt och gråblått utan vatten. De starka färgerna (gult, rött, blått, orange) sparas till husraden i slutet.
+**Det som skiljer den från de andra:** vatten mitt i staden. Tegelhus och putsade hus med gröna koppartak, grå kaj, vass och blankt blågrått vatten under en ljus sommarhimmel. Paris är gräddvitt och gråblått utan vatten. De starka färgerna (gult, rött, blått, orange) sparas till husraden i slutet.
 
 ## Nytt mot 124
 
@@ -262,7 +350,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 ## Att göra
 
 1. **Sannas svar på förhandsvisningen** och frågorna i LÄGE.
-2. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 127.
+2. **Röst**: spelas in 28/12 kl. 16.30 och läggs in kl. 21.15, se LÄGE.
 3. **Miniatyr**: svanen stor med en unge på ryggen.
 4. **Slutrendering**, efter ett ja, med introt utan `--scale 0.5`.
 
@@ -276,7 +364,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 - Bron avslöjas inte före stopp 4, och de färgade husen syns bara i introt och slutet. ✅
 - Måsen och svanen har inte varit med i någon tidigare resa eller något tidigare förslag (duvan är 124:s, ankan 122:s, albatrossen 119:s). ✅
 - Fikapausens tre saker har glidit förbi utan namn: wienerbrödet i bagerifönstret, prästkragarna i gräset, boet i vassen. ✅
-- Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Ingen staty och inget nöjesfält. ✅
+- Inga människor (utom kafékvinnan i bageriets fönster, som Sanna bad om 27/12), inga flaggor, inga bilar, inga fåglar som flyger. Ingen staty och inget nöjesfält. ✅
 - Malin efter handlingen: 07, 14, 20, 41, 44 kommer 0,6 s in, och 45 när bron har fällts ner. ✅
 - Ingen vit kant inne i måsen, svanen eller ungarna, i vila och i rörelse. ✅
 - Inget går genom något: granskat på täta bilder, 6 per sekund, runt masken, ungarna, bron och masten, och på sista och första rutan i varje skarv. ✅ I 1 s, när halvorna nästan möts, är båten bakom broräcket, långt bort.

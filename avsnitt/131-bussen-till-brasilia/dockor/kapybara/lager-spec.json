@@ -1,0 +1,244 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "ora": [
+   0.46080000000000004,
+   0.13142857142857142
+  ],
+  "ben-fram": [
+   0.2165333333333333,
+   0.7457142857142857
+  ],
+  "lar": [
+   0.848,
+   0.7828571428571428
+  ],
+  "kropp": [
+   0.5599999999999999,
+   0.6
+  ],
+  "huvud": [
+   0.8213333333333334,
+   0.17857142857142858
+  ]
+ },
+ "delar": {
+  "ora-bort": {
+   "bit": "ora",
+   "hojd": 86.1,
+   "fast": [
+    0.4056,
+    0.8383
+   ],
+   "plats": [
+    396.5,
+    126.5
+   ],
+   "mork": 0.82
+  },
+  "ben-fram-bort": {
+   "bit": "ben-fram",
+   "hojd": 431.2,
+   "fast": [
+    0.616,
+    0.1787
+   ],
+   "plats": [
+    365.0,
+    576.5
+   ],
+   "mork": 0.8
+  },
+  "lar-bort": {
+   "bit": "lar",
+   "hojd": 344.8,
+   "fast": [
+    0.6345,
+    0.4127
+   ],
+   "plats": [
+    720.5,
+    732.5
+   ],
+   "mork": 0.8
+  },
+  "kropp": {
+   "bit": "kropp",
+   "hojd": 705.1,
+   "fast": [
+    0.6893,
+    0.9921
+   ],
+   "plats": [
+    687.5,
+    905.0
+   ]
+  },
+  "ben-fram": {
+   "bit": "ben-fram",
+   "hojd": 431.2,
+   "fast": [
+    0.616,
+    0.1787
+   ],
+   "plats": [
+    470.0,
+    609.5
+   ]
+  },
+  "lar": {
+   "bit": "lar",
+   "hojd": 344.8,
+   "fast": [
+    0.6345,
+    0.4127
+   ],
+   "plats": [
+    771.5,
+    762.5
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 303.6,
+   "fast": [
+    0.7841,
+    0.6845
+   ],
+   "plats": [
+    425.8,
+    313.5
+   ]
+  },
+  "ora": {
+   "bit": "ora",
+   "hojd": 86.1,
+   "fast": [
+    0.4056,
+    0.8383
+   ],
+   "plats": [
+    465.5,
+    164.0
+   ]
+  }
+ },
+ "lager": [
+  "ora-bort",
+  "ben-fram-bort",
+  "lar-bort",
+  "kropp",
+  "ben-fram",
+  "lar",
+  "huvud",
+  "ora"
+ ],
+ "sjalvkant": {
+  "ora-bort": [
+   "ben-fram-bort",
+   "lar-bort",
+   "kropp",
+   "ben-fram",
+   "lar",
+   "huvud",
+   "ora"
+  ],
+  "ben-fram-bort": [
+   "ora-bort",
+   "lar-bort",
+   "kropp",
+   "ben-fram",
+   "lar",
+   "huvud",
+   "ora"
+  ],
+  "lar-bort": [
+   "ora-bort",
+   "ben-fram-bort",
+   "kropp",
+   "ben-fram",
+   "lar",
+   "huvud",
+   "ora"
+  ],
+  "kropp": [
+   "ora-bort",
+   "ben-fram-bort",
+   "lar-bort",
+   "ben-fram",
+   "lar",
+   "huvud",
+   "ora"
+  ],
+  "ben-fram": [
+   "ora-bort",
+   "ben-fram-bort",
+   "lar-bort",
+   "kropp",
+   "lar",
+   "huvud",
+   "ora"
+  ],
+  "lar": [
+   "ora-bort",
+   "ben-fram-bort",
+   "lar-bort",
+   "kropp",
+   "ben-fram",
+   "huvud",
+   "ora"
+  ],
+  "huvud": [
+   "ora-bort",
+   "ben-fram-bort",
+   "lar-bort",
+   "kropp",
+   "ben-fram",
+   "lar",
+   "ora"
+  ],
+  "ora": [
+   "ora-bort",
+   "ben-fram-bort",
+   "lar-bort",
+   "kropp",
+   "ben-fram",
+   "lar",
+   "huvud"
+  ]
+ },
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.4,
+   0.36,
+   0.045
+  ],
+  "kind": [
+   0.5,
+   0.62,
+   0.06
+  ],
+  "mun": [
+   0.13,
+   0.72,
+   0.13
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 16,
+   "ora": -12
+  },
+  {
+   "huvud": -9,
+   "ora": 6,
+   "bl": 0
+  }
+ ]
+}

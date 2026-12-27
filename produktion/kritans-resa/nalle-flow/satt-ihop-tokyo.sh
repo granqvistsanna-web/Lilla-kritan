@@ -1,14 +1,15 @@
 #!/bin/bash
-# Hela 129 Bussen till Tokyo: bilden och ljudet (ljud/bygg-gard.py med AVSNITT=tokyo). bash ../../../verktyg/rendera-plats.sh bash satt-ihop-tokyo.sh [text|ljud]
+# Hela 129 Bussen till Tokyo: bilden och ljudet (ljud/bygg-gard.py med AVSNITT=tokyo). bash ../../../verktyg/rendera-plats.sh bash satt-ihop-tokyo.sh [text|rost|ljud]
 # → avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4       ljud: bara nytt ljud på samma bild (också efter `text`: ljud text)
 # text: förhandsvisningen utan röst, av de snabba delarna med Malins rader som text → avsnitt-129-forhandsvisning-text.mp4
-set -e; cd "$(dirname "$0")"; R=../../..; U=$R/avsnitt/129-bussen-till-tokyo/film; mkdir -p $U; X=; N=; [ "${*: -1}" = text ] && { X=-text; N=-snabb; }
+# rost: förhandsvisningen med Malins röst, av de snabba delarna, utan text → avsnitt-129-forhandsvisning.mp4 (bara nytt ljud: ljud)
+set -e; cd "$(dirname "$0")"; R=../../..; U=$R/avsnitt/129-bussen-till-tokyo/film; mkdir -p $U; X=; N=; [ "${*: -1}" = text ] && { X=-text; N=-snabb; }; [ "${*: -1}" = rost ] && N=-snabb
 if [ "$1" != ljud ]; then
-  T=$(mktemp -d); trap 'rm -rf $T' EXIT; F=scale=1920:1080:out_range=tv:out_color_matrix=smpte170m,fps=30,setsar=1,format=yuv420p; D="karpen taget glasogonfageln fika-tokyo korsbarstraden slut-tokyo"; V=film/tokyo-vagen-in-tokyo.mp4; I=; G=; n=1
+  T=$(mktemp -d); trap 'rm -rf $T' EXIT; F=scale=1920:1080:out_range=tv:out_color_matrix=smpte170m,fps=30,setsar=1,format=yuv420p; D="karpen taget glasogonfageln fika-tokyo korsbarstraden slut-tokyo"; V=film/tokyo-vagen-in-tokyo$N.mp4; I=; G=; n=1
   if [ -n "$X" ]; then python3 ljud/text-tokyo.py $T/text.mp4; V=$T/text.mp4; D=; fi
   bash $R/verktyg/kritovergang/skarv.sh film/intro-tokyo.mp4 $V b-${FARG:-f2b6c6} $T/a.mp4
   I="-i $T/a.mp4"; G="[0:v]$F[v0];"
-  for f in $(for d in $D; do echo film/tokyo-$d.mp4; done) kort/kort-resa.mp4; do I="$I -i $f"; G="$G[$n:v]$F[v$n];"; n=$((n+1)); done
+  for f in $(for d in $D; do echo film/tokyo-$d$N.mp4; done) kort/kort-resa.mp4; do I="$I -i $f"; G="$G[$n:v]$F[v$n];"; n=$((n+1)); done
   for ((i=0;i<n;i++)); do G="$G[v$i]"; done
   ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset fast -crf 17 film/bild-tokyo$X.mp4
 fi

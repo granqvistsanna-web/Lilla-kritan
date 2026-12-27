@@ -301,8 +301,9 @@ impl StoppFilm {
 }
 /// lindbladet: `fritt` 1 = rakt framifrån (i luften), 0 = ligger platt ovanpå huvudet, sett från sidan med undersidan mot stenen. (x, y) = där det rör vid stenen
 pub fn blad_ligger<'a>(x: f64, y: f64, h: f64, fritt: f64, v: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let (w, platt) = (h * LINDBLAD.1, 0.42 + 0.58 * fritt); let sk = if fritt < 0.5 { fframes::svgr!(<ellipse cx={x + 3.} cy={y + 2.} rx={0.42 * w} ry={0.07 * w} fill="#3C465C" opacity={0.34 * (1. - 2. * fritt)} />) } else { Svgr::empty() };
-    fframes::svgr!(<g>{sk}{Svgr::from(ctx.get_image(LINDBLAD.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({:.2}) scale(1 {platt:.3}) rotate({:.1} 0 {:.1})", v + 5. * (1. - fritt), 68. * (1. - fritt), -h / 2.)} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)))}</g>)
+    let (w, platt, ligg) = (h * LINDBLAD.1, 0.55 + 0.45 * fritt, 1. - fritt);   // `ligg` sänker bladet, så att det vilar på stenen i stället för att sväva
+    let sk = if fritt < 0.5 { fframes::svgr!(<ellipse cx={x + 3.} cy={y + 0.105 * h} rx={0.36 * w} ry={0.07 * w} fill="#3C465C" opacity={0.34 * (1. - 2. * fritt)} />) } else { Svgr::empty() };
+    fframes::svgr!(<g>{sk}{Svgr::from(ctx.get_image(LINDBLAD.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({x:.1} {:.1}) rotate({:.2}) scale(1 {platt:.3}) rotate({:.1} 0 {:.1})", y + 0.186 * h * ligg, v - 8. * ligg, 50. * ligg, -h / 2.)} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)))}</g>)
 }
 pub const BLAD_H: f64 = 86.;
 /// 0–1: sparven flaxar i sanden, i två omgångar
