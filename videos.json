@@ -25761,5 +25761,13 @@
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091.mp4",
   "status": "granska",
   "name": "091 Hunden bygger en lekplats (slutfilmen)"
+ },
+ "105-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/105-ny-1227-2352.mp4",
+  "duration": 179.7,
+  "rendered": "2026-12-27 23:53 (Den godkända filmen med prenumerera-kortet i kvällsljus sist. Kortet är nytt.)",
+  "file": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
+  "status": "granska",
+  "name": "105 Blunda, blunda (slutfilmen)"
  }
 }
