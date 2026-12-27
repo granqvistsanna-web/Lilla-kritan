@@ -1,5 +1,5 @@
 {
- "at": 1798397836,
+ "at": 1798397913,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -152,6 +152,11 @@
    "text": "lika.py",
    "vad": "render",
    "koad": 1798397813
+  },
+  {
+   "text": "produktion/youtube/shorts/sprak/gor.py",
+   "vad": "render",
+   "koad": 1798397912
   }
  ]
 }
