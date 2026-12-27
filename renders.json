@@ -1,5 +1,5 @@
 {
- "at": 1798407609,
+ "at": 1798407620,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -134,7 +134,8 @@
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/aldre/avsnitt-091-202612272224-loudnorm.mp4",
    "vad": "render",
-   "koad": 1798407018
+   "koad": 1798407018,
+   "start": 1798407620
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
