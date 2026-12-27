@@ -24490,9 +24490,11 @@
   "duration": 37.0,
   "rendered": "2026-12-25 23:32 (helskärm 1080×1920 ur boken, utan suddig ruta)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/02-kon-vill-ata-forst-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 077-2 stående: Kon vill äta först (14 jan)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-14 17:00",
+  "youtube": "https://youtube.com/shorts/nOMgD3NbumM"
  },
  "short-109-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-1-staende-1226-0009.mp4",
