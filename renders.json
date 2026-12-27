@@ -1,14 +1,6 @@
 {
- "at": 1798376354,
+ "at": 1798376374,
  "jobb": [
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798373465,
-   "start": 1798373796,
-   "slut": 1798374943,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
@@ -106,7 +98,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798375639,
-   "start": 1798376136
+   "start": 1798376136,
+   "slut": 1798376374,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
