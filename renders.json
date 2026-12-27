@@ -1,5 +1,5 @@
 {
- "at": 1798404212,
+ "at": 1798404595,
  "jobb": [
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798401923,
    "start": 1798401923,
    "slut": 1798402507,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798401966,
-   "start": 1798402027,
-   "slut": 1798402068,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
    "koad": 1798403732,
-   "start": 1798403733
+   "start": 1798403733,
+   "slut": 1798404594,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
