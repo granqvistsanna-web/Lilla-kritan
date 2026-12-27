@@ -19472,9 +19472,11 @@
   "duration": 295.5,
   "rendered": "2026-12-23 21:44 (Ny berättelse: leoparden gör yoga, äter yoghurt och vilar under en yllefilt. Nya röster, nya Y-toner. Lyssna extra på Y: 0:08, 0:11, 0:14, 0:40, 1:29, 2:04, 2:50, 3:59, 4:44)",
   "file": "produktion/youtube/alfabet/abc-y-recept-3/abc-y-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC Y – recept 3",
-  "approved": 1798062268747
+  "approved": 1798062268747,
+  "publish": "2027-01-15 12:00",
+  "youtube": "https://youtu.be/MUiVz-0dsYg"
  },
  "ABC-aa3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-aa3-1223-2119.mp4",
