@@ -1,5 +1,5 @@
 {
- "at": 1798409632,
+ "at": 1798409690,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -17,14 +17,6 @@
    "koad": 1798407430,
    "start": 1798407761,
    "slut": 1798407960,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
-   "vad": "render",
-   "koad": 1798407635,
-   "start": 1798407801,
-   "slut": 1798407958,
    "kod": 0
   },
   {
@@ -119,7 +111,9 @@
    "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
    "vad": "render",
    "koad": 1798409087,
-   "start": 1798409403
+   "start": 1798409403,
+   "slut": 1798409690,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
@@ -162,6 +156,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798409631
+  },
+  {
+   "text": "avsnitt/094-frukten-dansar/film/avsnitt-094.mp4",
+   "vad": "render",
+   "koad": 1798409690
   }
  ]
 }
