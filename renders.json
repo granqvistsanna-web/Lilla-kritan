@@ -1,18 +1,10 @@
 {
- "at": 1798383856,
+ "at": 1798384104,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798378567,
-   "start": 1798382589,
-   "slut": 1798382791,
-   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
@@ -136,7 +128,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
    "koad": 1798382149,
-   "start": 1798383852
+   "start": 1798383852,
+   "slut": 1798384103,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-utan-rost-5p.mp4",
