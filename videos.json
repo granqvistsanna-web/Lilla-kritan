@@ -24593,9 +24593,11 @@
   "duration": 26.3,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/02-vad-ska-hunden-leka-med-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 076-2 stående: Vad ska hunden leka med?",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-12 17:00",
+  "youtube": "https://youtube.com/shorts/uk_GnRl34KE"
  },
  "122": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/122-1227-1405.mp4",
