@@ -1,18 +1,10 @@
 {
- "at": 1798384508,
+ "at": 1798384622,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798378689,
-   "start": 1798382845,
-   "slut": 1798382861,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -130,7 +122,9 @@
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg10.mp4",
    "vad": "render",
    "koad": 1798382598,
-   "start": 1798384374
+   "start": 1798384374,
+   "slut": 1798384621,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb-j6.mp4",
