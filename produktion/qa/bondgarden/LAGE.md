@@ -165,3 +165,5 @@ Sanna: *"in all farm videos lets polsh animals so not too strong inner white rim
 - **Före renderingen:** Filmerna visar den gamla kanten tills de renderas om: 075, 076, 080, 090, 093, 098 (läser delarna vid rendering), 077 (ny export av lagren, sedan filmen), 108 (`gard/bygg.sh`, sedan plattorna), och mix 9 efter det.
 - **Fixbitar passar inte ihop med gammal film.** En bit som renderas med de nya delarna har svag innerkant och resten av filmen stark. Rendera hela filmen, inte bitar, när de nya delarna är med.
 - 116 (andra figurer, armarna har redan svag kant) och 122 (scenen tar redan bort innerkanten) är orörda.
+
+**Rättad 27/12 kl. 08.30.** Första versionen hade tre fel i närbild (taggigt hack där den vita kanten tog slut, prickad rad vid kritlinjen, grått band på kons svarta fläckar), och hundens öron hade kvar hel vit kant mot huvudet. Nu smalnar kanten mjukt av till en tunn, tät linje i djurets ljusa ton. Alla elva djur, 108:s kopior och lammet i bussfönstret är omgjorda. Jämförelse: `innerkant/rattad-ko-gris-hund-hast.jpg`. Molnkörningar från commit 6686bdf01 och cf9633e9b har den gamla kanten.
