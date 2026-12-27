@@ -25298,7 +25298,8 @@
   "duration": 208.4,
   "rendered": "2026-12-27 07:16 (Väntar på extrakontrollen.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
-  "status": "pagar",
-  "name": "090 Polska, rättad"
+  "status": "klar",
+  "name": "090 Polska, rättad",
+  "approved": 1798352867557
  }
 }
