@@ -1,5 +1,5 @@
 {
- "at": 1798373760,
+ "at": 1798373762,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
    "vad": "sätter ihop",
-   "koad": 1798373173
+   "koad": 1798373173,
+   "start": 1798373761
   },
   {
    "text": "qa-film.sh",
