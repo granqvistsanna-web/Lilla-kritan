@@ -1,5 +1,5 @@
 {
- "at": 1798415369,
+ "at": 1798415372,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798412684,
    "start": 1798414353,
    "slut": 1798414375,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning-text.mp4",
-   "vad": "render",
-   "koad": 1798413789,
-   "start": 1798413999,
-   "slut": 1798414253,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
    "vad": "kort bit",
    "koad": 1798415084,
-   "start": 1798415084
+   "start": 1798415084,
+   "slut": 1798415372,
+   "kod": 0
   }
  ]
 }
