@@ -4,6 +4,7 @@ media: releasen `forhandsvisningar-3` (`forhandsvisningar` blev full 2026-12-13 
 
   python3 verktyg/feedback.py lista [EP]            öppen feedback (alla, eller ett avsnitt)
   python3 verktyg/feedback.py fixad ID [ID ...]     bocka av efter en fix
+  python3 verktyg/feedback.py kod ID [ID ...]       rättat i koden men inte renderat än (står kvar som öppen, under "Rättat, väntar på rendering")
   python3 verktyg/feedback.py lokal < inklistrat.txt   lägg upp det sidan sparat i webbläsaren (```lk-lokal-blocket)
   python3 verktyg/feedback.py video EP FIL [--namn N] [--status granska] [--not "ny backe"]
                                                      gör förhandsvideo (640 px), ladda upp, uppdatera videos.json
@@ -99,7 +100,8 @@ def cmd_lokal(a):
                             r.pop("manusOk")
                     if r.get("rendered") == m.get("rendered") and not (r.get("status") in ("live", "schemalagd") and m.get("status") in ("klar", "granska")):
                         r.update(status=m.get("status"), approved=m.get("approved"))
-                elif not (name == "feedback" and r and r.get("fixed") and (r.get("fixedAt") or 1) > (m.get("fixedAt") or 0)):
+                elif not (name == "feedback" and r and (r.get("fixed") and (r.get("fixedAt") or 1) > (m.get("fixedAt") or 0)
+                                                        or "i-koden" in (r.get("tags") or []) and not m.get("fixed"))):
                     d[k] = m
         mutate(name, fn, f"{name}: {len(diff)} från webbläsaren")
         print(f"{name}: {len(diff)} upplagda")
@@ -114,6 +116,16 @@ def cmd_fixad(a):
             d[i]["fixedAt"] = int(datetime.datetime.now().timestamp() * 1000)   # the page lets the newest tick win
     mutate("feedback", fn, f"feedback fixad: {', '.join(a.id)}")
     print("fixad:", *a.id)
+
+
+def cmd_kod(a):
+    def fn(d):
+        for i in a.id:
+            if i not in d:
+                raise SystemExit(f"finns inte: {i}")
+            d[i]["tags"] = [*(t for t in d[i].get("tags") or [] if t != "i-koden"), "i-koden"]
+    mutate("feedback", fn, f"feedback rättad i koden: {', '.join(a.id)}")
+    print("i koden:", *a.id)
 
 
 def cmd_status(a):
@@ -233,6 +245,7 @@ s = p.add_subparsers(required=True)
 x = s.add_parser("lista"); x.add_argument("ep", nargs="?"); x.set_defaults(f=cmd_lista)
 x = s.add_parser("lokal"); x.set_defaults(f=cmd_lokal)
 x = s.add_parser("fixad"); x.add_argument("id", nargs="+"); x.set_defaults(f=cmd_fixad)
+x = s.add_parser("kod"); x.add_argument("id", nargs="+"); x.set_defaults(f=cmd_kod)
 x = s.add_parser("status"); x.add_argument("status", choices=["plan", "pagar", "granska", "klar", "schemalagd", "live", "arkiv"])
 x.add_argument("ep", nargs="+"); x.set_defaults(f=cmd_status)
 x.add_argument("--publicering", help='när den går ut, "2026-12-01 05:00"'); x.add_argument("--youtube", help="länken")

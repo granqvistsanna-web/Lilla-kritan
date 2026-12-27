@@ -500,7 +500,8 @@ const OLD = { "vit-kant":["bild","Vit kant för tjock"], stump:["bild","Stump/ro
   snurr:["bild","Figuren vänds/snurrar"], studs:["bild","För studsigt/hektiskt"], sak:["bild","Sak fel/saknas"], glitch:["bild","Glitch/hopp"], sova:["bild","Sover stående"],
   kamera:["bild","Kamera/zoom"], malin:["ljud","Malin för tidigt/sent"], replik:["ljud","Repliken låter fel"], djurnamn:["ljud","Djurnamn sägs"], ljudniva:["ljud","Ljudnivå"],
   "ljud-saknas":["ljud","Ljud saknas"], "ljud-fel":["ljud","Fel ljudeffekt"], orden:["tempo","Bilden matchar inte orden"], timing:["tempo","Timing/takt"],
-  "for-lang":["tempo","För långsamt"], "for-kort":["tempo","För snabbt"], klipp:["tempo","Klipp/övergång"], miniatyr:["text","Miniatyr/YouTube-text"] };
+  "for-lang":["tempo","För långsamt"], "for-kort":["tempo","För snabbt"], klipp:["tempo","Klipp/övergång"], miniatyr:["text","Miniatyr/YouTube-text"],
+  "i-koden":["bra","Rättat i koden, syns i nästa rendering"] };   // sätts av feedback.py kod
 const catOf = k => TAGS.some(t => t[0] === k) ? k : (OLD[k] || [""])[0];
 const tagName = k => (TAGS.find(t => t[0] === k) || [, (OLD[k] || [, k])[1]])[1];
 const TYPES = [["alla","Alla"],["avsnitt","Avsnitt"],["shorts","Shorts"],["bg","Bakgrunder"],["ovrigt","Övrigt"],["arkiv","Arkiv"]];
@@ -556,6 +557,7 @@ const toReview = id => statusOf(id) === "granska" && !!V(id).video;
 const isPick = id => id.endsWith("-bg");
 // Open = not fixed, and not a pure "Bra, behåll!" note (a note with no tags counts)
 const openItems = () => items.filter(i => !i.fixed && !((i.tags || []).length && i.tags.every(t => t === "bra")));
+const inCode = i => (i.tags || []).includes("i-koden");
 const seenKey = id => "lk-seen-" + id;
 function markSeen(id) { try { localStorage.setItem(seenKey(id), V(id).rendered || ""); } catch (e) {} }
 // New = waiting for review, rendered in the last two days, and nothing said about THIS render yet
@@ -667,21 +669,25 @@ $("#todoBody").addEventListener("click", e => { const b = e.target.closest("[dat
 function renderTodo() {
   const open = openItems(), eps = [...new Set(open.map(i => i.ep))].map(id => ({ id })).sort(byType);
   const nPagar = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "pagar").length, nPlan = ALL.filter(e => !isBg(e.id) && statusOf(e.id) === "plan").length;
-  $("#todoLead").textContent = !loaded ? "Laddar…" : `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}, ${nPagar} pågår, ${nPlan} planerade.`;
-  const fb = eps.length ? eps.map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="cnt">${open.filter(i => i.ep === e.id).length}</span></h3>
-    ${open.filter(i => i.ep === e.id).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("")
-    : `<div class="empty">${loaded ? "Ingen öppen feedback. Allt är fixat." : "Laddar…"}</div>`;
+  $("#todoLead").textContent = !loaded ? "Laddar…" : `${open.length} öppna i ${eps.length} ${eps.length === 1 ? "video" : "videor"}${open.some(inCode) ? ` (${open.filter(inCode).length} rättade i koden)` : ""}, ${nPagar} pågår, ${nPlan} planerade.`;
+  // Tre lägen (Sanna 2026-12-27): kvar att rätta, rättat i koden men inte renderat, och sist det som bockats av senaste dygnet
+  const byEp = list => [...new Set(list.map(i => i.ep))].map(id => ({ id })).sort(byType).map(e => `<div class="todo-ep"><h3><button type="button" data-go="${esc(e.id)}">${esc(titleOf(e.id))}</button><span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="cnt">${list.filter(i => i.ep === e.id).length}</span></h3>
+    ${list.filter(i => i.ep === e.id).sort(bySec).map(i => itemRow(i, false)).join("")}</div>`).join("");
+  const left = open.filter(i => !inCode(i)), coded = open.filter(inCode), done = items.filter(i => i.fixed && i.fixedAt > Date.now() - 864e5);
+  const fbSecs = [["fb", "Kvar att rätta", left], ["kod", "Rättat, väntar på rendering", coded]].filter(x => x[0] === "fb" || x[2].length);
+  const fbHtml = l => l.filter(([k]) => show(k)).map(([, n, l]) => `<h2 class="sec">${n} <span class="cnt">${l.length || ""}</span></h2><div class="panel">${byEp(l) || `<div class="empty">${loaded ? "Inget kvar att rätta." : "Laddar…"}</div>`}</div>`).join("");
+  const doneSec = done.length ? [["klart", "Klart senaste dygnet", done]] : [];
   // Pågående och planerade videor (även shorts), under feedbacken
   const wip = [["pagar", "Pågår"], ["plan", "Planerade"]].map(([st, n]) => [n, ALL.filter(e => !isBg(e.id) && statusOf(e.id) === st).sort(byType)]).filter(g => g[1].length);
-  const secs = [["fb", "Öppen feedback", open.length]].concat(wip.map(([n, list]) => [n === "Pågår" ? "pagar" : "plan", n, list.length]));
+  const secs = fbSecs.map(([k, n, l]) => [k, n, l.length]).concat(wip.map(([n, list]) => [n === "Pågår" ? "pagar" : "plan", n, list.length]), doneSec.map(([k, n, l]) => [k, n, l.length]));
   if (!secs.some(x => x[0] === todoF)) todoF = "alla";
   const chips = `<div class="filters">${[["alla", "Alla"], ...secs].map(([k, n, c]) => `<button class="chip" type="button" data-tf="${k}" aria-pressed="${k === todoF}">${n}${c != null ? ` <span class="cnt">${c}</span>` : ""}</button>`).join("")}</div>`;
   const show = k => todoF === "alla" || todoF === k;
-  put($("#todoBody"), chips + (show("fb") ? `<h2 class="sec">Öppen feedback <span class="cnt">${open.length || ""}</span></h2><div class="panel">${fb}</div>` : "")
+  put($("#todoBody"), chips + fbHtml(fbSecs)
     + wip.filter(([n]) => show(n === "Pågår" ? "pagar" : "plan")).map(([n, list]) => `<h2 class="sec">${n} <span class="cnt">${list.length}</span></h2><div class="panel"><div class="rows">${list.map(e => { const d = rDate(V(e.id).rendered), c = openItems().filter(i => i.ep === e.id).length;
       return `<button class="vrow" type="button" data-go="${esc(e.id)}"><span class="num">${esc(numOf(e.id))}</span><span class="name">${esc(shortName(e.id))}</span>
       <span class="st"><span class="dot ${statusOf(e.id)}"></span>${esc(statusText(e.id))}</span><span class="when">${d ? esc(when(d, true)) : "–"}</span>
-      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("")}</div></div>`).join(""));
+      <span>${c ? `<span class="cnt hot">${c}</span>` : ""}</span></button>`; }).join("")}</div></div>`).join("") + fbHtml(doneSec));
 }
 // Att publicera: approved videos (status klar), oldest approval first = the publishing queue
 const approvedAt = id => V(id).approved || +(rDate(V(id).rendered) || 0);
@@ -1262,7 +1268,7 @@ async function loadNow() {
     const l = token ? {} : readLocal();
     // a note copied to GitHub unchanged, or fixed there after this browser last ticked it, wins over the browser's copy
     if (!token && l.feedback) { for (const k in l.feedback) { const r = f.data[k], m = l.feedback[k];
-      if (r && m && ((r.fixed && (r.fixedAt || 1) > (m.fixedAt || 0)) || JSON.stringify(r) === JSON.stringify(m))) delete l.feedback[k]; }
+      if (r && m && ((r.fixed && (r.fixedAt || 1) > (m.fixedAt || 0)) || (inCode(r) && !m.fixed) || JSON.stringify(r) === JSON.stringify(m))) delete l.feedback[k]; }
       try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch (e) {} }
     store.feedback = merge(f.data, l.feedback); store.videos = merge(v.data, l.videos, true);
     db = token ? writer : localWriter;
