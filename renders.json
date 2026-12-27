@@ -1,5 +1,5 @@
 {
- "at": 1798376337,
+ "at": 1798376344,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
@@ -135,7 +135,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798375951
+   "koad": 1798375951,
+   "start": 1798376343
   },
   {
    "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
