@@ -1,5 +1,5 @@
 {
- "at": 1798388856,
+ "at": 1798388917,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -36,14 +36,6 @@
    "koad": 1798385754,
    "start": 1798387213,
    "slut": 1798387311,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-qa.mp4",
-   "vad": "render",
-   "koad": 1798385905,
-   "start": 1798386160,
-   "slut": 1798386953,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "rendera-stockholm.sh",
    "vad": "render",
    "koad": 1798388344,
-   "start": 1798388855
+   "start": 1798388855,
+   "slut": 1798388916,
+   "kod": 0
   },
   {
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
