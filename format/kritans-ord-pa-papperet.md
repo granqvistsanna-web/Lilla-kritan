@@ -319,7 +319,7 @@ Föreslagen ordning: I, J, K. Stafetten går vidare: lammet är gäst i I och b�
 
 #### I · Vad gör räven? → avsnitt 133
 
-Manuset ligger i [`avsnitt/133-vad-gor-raven/manus.md`](../avsnitt/133-vad-gor-raven/manus.md), grind 1 är godkänd 2026-12-27. Räven kastar kottar över en kulle och någon kastar tillbaka dem: smyger, kikar, balanserar, ramlar, kastar, fångar, kryper (lammet är gäst), skakar på sig, viftar.
+Manuset ligger i [`avsnitt/133-vad-gor-raven/manus.md`](../avsnitt/133-vad-gor-raven/manus.md), grind 1 är godkänd 2026-12-27. Räven kastar kottar över en kulle och någon kastar tillbaka dem: smyger, gömmer sig, balanserar, ramlar, kastar, fångar, springer (lammet är gäst), skakar på sig, viftar.
 
 #### J · Vad gör lammet? (kalaset)
 
