@@ -29122,7 +29122,9 @@
   "ep": "127",
   "time": "0:30",
   "sec": 30,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "at the kiosk cafe, improve the bun, maybe new image where they lay on plate",
   "fixed": false,
   "at": 1798367929296,
