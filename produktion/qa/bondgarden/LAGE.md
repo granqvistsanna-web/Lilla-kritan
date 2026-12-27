@@ -158,6 +158,8 @@ Fynden: 31 fel, 64 finputsar och 25 förbättringar (ett fel i mixen visade sig 
 
 ## Svag innerkant på djuren, 2026-12-27
 
+**SLOPAD 27/12 på Sannas ord** (*"skip this change keep as is"*, valde "Behåll gamla kanten", via managersessionen). Dockorna behåller den vanliga vita kanten. Alla renderingar med svag kant är stoppade (18 i molnet, 077 på datorn), inga kort är upplagda och ingen film är klar. Grenen ligger kvar men slås inte ihop. Texten nedan är historik.
+
 Sanna: *"in all farm videos lets polsh animals so not too strong inner white rim on limbs"*. De elva delade dockorna i `assets/rekvisita/*-fyra/cut/` är mjukade med `verktyg/mjuk_innerkant.py` (halv styrka, halv bredd), och 108:s kopior i `produktion/kritans-resa/nalle-flow/gard/media/` är bytta. Före och efter: `innerkant/`.
 
 - **Godkänt av Sanna 27/12** ("Yes, good"), och hela filmerna renderas om natten 27–28/12 ("Yes, render all", "render farm vids during night"): `bash produktion/qa/bondgarden/bitar/natt-innerkant.sh`, på grenen `claude/farm-videos-animal-polish-360386`. Resultat: `film/avsnitt-NNN-kant.mp4`. Inget laddas upp utan hennes ja.
