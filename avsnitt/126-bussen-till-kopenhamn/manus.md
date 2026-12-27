@@ -29,6 +29,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 **Sannas kommentarer på version 1 (27/12). Bilder och kod är inlagda, men inte byggda eller renderade än:**
 - 0:15: *"make more houses for some variation, maybe a yellow house"* → sex nya hus (ljusgult, tegel med trappgavel, gräddvitt, gråblått, ockragult, brunt tegel) varannan gång med tegelhusen, överallt där staden syns, även i återblicken. Närmast de färgade husen i slutet står fortfarande tegelhusen (`husrad` i `kopenhamn.rs`).
 - 0:37: *"impove wieerbröd in kiosk, maybe they lay on aplate with a waving woman in window (some one like dentist but cafe worker)"* → bageriet är omritat med ett större fönster, tre wienerbröd ligger på ett fat på disken, och en kafékvinna i tandläkarens stil vinkar bakom disken med armen bakom kroppen. Hon säger inget. **Godkänd av Sanna 27/12** efter stillbilden (`lager/kafekvinna-stillbild.png`): *"Ja, ta med kafékvinnan"* (i Bussresa-sessionen). Den vinkande armen har en **armbåge** (*"add elbows rig to her"*, samma dag): överarm och underarm ur bildens egna pixlar (`armen` i `lager/klipp.py`), vinkningen kommer från armbågen. Armen som hänger ner sitter fast i kroppsbilden och har ingen armbåge, den syns bara ner till disken. Lägena: `lager/kafekvinna-prov.jpg`, hela rörelsen: `lager/kafekvinna-rorelse.jpg`. Programmet ritar henne bara med `KVINNA=1`, och det sätter `rendera-kopenhamn.sh` själv.
+- Efter stillbilden av kiosken: *"add a boat at some point going in river too"* → segelbåten åker en gång genom kanalen i slutet av måsens stopp. Den kommer fram bakom nallen när hejdået är sagt, åker åt höger jämsides med bussen, bakom kiosken, och försvinner bakom cykelns mur. Malin nämner den inte, och den har inget eget ljud. Det är samma båt som bron öppnar sig för i stopp 4, så den åker två gånger i filmen (`ko-kanal` i `ko_landskap`).
 
 **Inte kollat:**
 - Ingen har lyssnat på ljudet. Det är mixat efter ljudkartans dB-tal.
@@ -234,7 +235,7 @@ Inga djur syns här, inte bron och inte de färgade husen.
 | samma närbild: en liten rosa mask tittar upp ur gräset. Måsen lägger huvudet på sned | 08 *Då kommer masken upp!* | `pop` (litet) |
 | masken ser måsen och dyker ner igen. Måsen tittar i hålet | 09 *Hoppsan! Masken gömde sig.* | litet plopp, sedan `nalle-fniss-4` (−2,7) |
 | klipp: helbild. Måsen nickar, nallen ler | 10 *Hej då, måsen!* | `nalle-hejda-1` (−6,3) |
-| tut, kajen glider | 11 *Vi åker vidare!* | `leksakstut-2` |
+| tut, kajen glider. Segelbåten åker förbi i kanalen, bakom kiosken | 11 *Vi åker vidare!* | `leksakstut-2` |
 
 Wienerbrödet och prästkragarna finns i bilden hela stoppet men nämns inte, de är fikapausens saker. Måsen flyger inte, och masken äts inte.
 

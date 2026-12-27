@@ -371,6 +371,7 @@ impl Tittut {
                 let t3 = t2 + 2.4;
                 let a = f[0].kurva(t3, &[(HINK[0] + 0.38, bz + 0.02), (HINK[0] + 0.46, HINK[1] + 0.1), (HINK[0] + 0.36, VAG - 0.24), (0.5, VAG + 0.02), (0.15, VAG)], 0.6);
                 k.glid(a - 1.5, 1.3, "vag", None);
+                b.sag(t3 + 0.6, "tittut-1");   // "ut" när hytten syns bakom hinken (Sanna 2026-12-27 1:18: "add tittut line here")
                 b.motor(t3, a, ls, 0.4); f[0].gung.push(a);
                 a
             } else {

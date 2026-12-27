@@ -19,6 +19,8 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **Bussen är framme vid katedralen**, samma som vid stopp 2 och i introts ikon, som planen säger.
 
 **Mina val i bygget (27/12):**
+- **Husen längs gatan är två våningar.** Flow ritade tre, så bottenvåningen är bortklippt och två dörrar är uppflyttade (`lager/klipp.py`). De vita pelarna mellan bågarna når marken.
+- **Brons båge är höjd 1,6 gånger** mot Flows bild, så att den läses som ett hopp.
 - **Kapybaran sitter.** Den ligger lågt bakom gräset med nosen ner, reser sig medan bussen kryper och gräset glider undan, och sitter sedan still med alla fyra tassarna synliga. Den går inte.
 - **Fågeln är en enda bild** med ögat i kod, kopierad till två. De väntar på ett vasstrå, hoppar ner på ryggen, och den andra hoppar vidare till huvudet. Den första flyttar sig bakåt och pickar.
 - **Tukanen** hoppar ut ur bladen i två hopp, tar en röd frukt på kvisten framför sig och kastar huvudet bakåt. Näbben är två halvor, och frukten rullar mellan dem.

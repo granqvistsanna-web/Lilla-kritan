@@ -29,7 +29,7 @@ const STRAND_Y: f64 = HORISONT - 40. + 62.;
 /// på andra sidan: (bild, stoppet, x i fönstret när bussen står där, botten under STRAND_Y, höjd)
 type Borta = (Bild, usize, f64, f64, f64);
 /// husen står på stadens strand (STAD), aldrig i vattnet (Sanna 27/12: "no floating houses on water please")
-const HUSEN: &[Borta] = &[(GATA, 0, -1500., 0., 270.), (GATA, 0, -560., 0., 270.), (GATA, 0, 1085., 0., 270.), (GATA, 1, 480., 0., 270.), (OCKRAHUS, 1, 1364., 0., 120.), (OCKRAHUS, 1, 1530., 0., 165.)];
+const HUSEN: &[Borta] = &[(GATA, 0, -1500., 0., 270.), (GATA, 0, -560., 0., 270.), (GATA, 0, 1085., 0., 270.), (GATA, 1, 480., 0., 270.), (GATA, 1, 1490., 0., 205.)];
 /// öarna. De tre första är tallklippor där stranden tar slut
 const BORTA: &[Borta] = &[
     (TALLO, 0, 20., 46., 220.), (TALLO, 0, 745., 46., 190.), (O_STOR, 2, 900., 10., 230.), (TALLO, 2, 650., 46., 230.), (O_LITEN, 2, 1500., 6., 110.), (TALLO, 2, 2050., 8., 200.),
@@ -57,6 +57,13 @@ fn stranden<'a>(s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         fframes::svgr!(<g><rect x={a} y={STAD_Y + 32.} width={b - a} height="18" rx="8" fill="#2F6E8C" opacity="0.26" />{remsa(STADSKAJ, n.clone(), x0, STAD_Y - 8., 1., ctx)}</g>) }).collect();
     fframes::svgr!(<g>{gront}{rad(HUSEN, false)}{kaj}{rad(BORTA, true)}</g>)
 }
+/// husen bakom Globen, i dis: de täcker vattnet, så att klotet står inne i staden och inte på en ö (Sanna 27/12: "now it looks like its sitting on an island")
+fn bakom_globen<'a>(s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let k = kartan(); let h = 150.; let w = h * GATA_LANGT.1;
+    let v: Vec<Svgr<'a>> = [(700., 1), (1000., -1), (1300., 1), (1600., -1)].iter().filter_map(|&(x, sp)| { let x = x + (k.s[1] - s) * LANGT; if !(-w..1640. + w).contains(&x) { return None; }
+        ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image transform={format!("translate({x:.2} {:.2}) scale({sp} 1)", STAD_Y + 4. - h)} href={im.href()} x={-w / 2.} width={w} height={h} preserveAspectRatio="none" />)) }).collect();
+    fframes::svgr!(<g>{v}</g>)
+}
 /// klotets mitt i fönstret när bussen kört s
 fn glob_x(s: f64) -> f64 { let v = kartan().s[1] - s; GLOBENS.x + if v < 0. { GLOB_BORT } else { GLOB_FART } * v }
 /// kajen, i bussens lager: (från, till). Mellan dem är det vatten
@@ -75,7 +82,7 @@ pub fn stad<'a>(t: f64, bx: f64, ner: f64, ctx: &FFramesContext<'a, '_>) -> Svgr
         .filter_map(|(fil, x, w, h)| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={HORISONT + 5. - h} width={w} height={h} preserveAspectRatio="none" />))).collect();
     let xg = glob_x(s); let klot = if (-300. ..1960.).contains(&xg) { globen(xg, GLOB_Y + 40., GLOB_H, false, ctx) } else { Svgr::empty() };   // klotet står i staden, bakom träden
     let kaj: Vec<Svgr<'a>> = kajer().iter().map(|&(a, b)| kaj_bit(a - s, b - s, KAJ_Y + 40. + ner, (923. - KAJ_Y - 40. - ner).max(208.), s, ctx)).collect();
-    fframes::svgr!(<g>{defs()}{langt}{vagor(t, s)}{klot}{stranden(s, ctx)}{kaj}</g>)
+    fframes::svgr!(<g>{defs()}{langt}{vagor(t, s)}{bakom_globen(s, ctx)}{klot}{stranden(s, ctx)}{kaj}</g>)
 }
 /// kajens yta från a till b (bildens px), överkanten på y: ljus kantsten, och en mörk kant mot vattnet där den tar slut
 pub fn kaj_bit<'a>(a: f64, b: f64, y: f64, h: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

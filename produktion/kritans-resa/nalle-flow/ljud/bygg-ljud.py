@@ -31,6 +31,7 @@ for rad in lista.splitlines():
     if len(c)!=8 or not c[3].startswith('`'): continue
     if c[2]=='B' or c[3].startswith('`savann'): continue          # inget savannljud (Sanna 22/12: "remove savanna sound")
     if c[3] in ('`gnagg-gullig-8.m4a`','`brum-gullig-2.m4a`'): continue   # Sanna 27/12: zebrans hej då säger "sweet baby" (1:45, 4:14) och nallens "jaa" (2:02) är borta
+    if SPR=='en' and c[3]=='`fagel-pip-1.m4a`' and c[0]=='1:51.75': continue   # Sanna 27/12: "remove bird piip here" (engelska 1:58)
     hej='brum-hej-1' in c[3]                                        # kvickare hej (Sanna 22/12: "use another hej hej less slow"): tagning 2, 5,4 dB lägre = samma styrka
     if hej: c[5]='-5,4'
     NY={'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # nallens fasta oj, lika starkt som det gamla

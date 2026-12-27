@@ -5,6 +5,9 @@ description: One-time run on 28 Dec 18:00: record Malin for Dinoland 7 if the ta
 
 Work in /Users/sannagranqvist/Documents/Lilla-kritan (Sanna's YouTube channel Lilla Kritan). Follow the repo's CLAUDE.md and memory. Files are in Swedish; end with a report to Sanna in Swedish. Run every command from the repo root. D = produktion/da2/dinon-och-flygdinon.
 
+## HOLD (27 Dec 2026, manager session)
+Sanna gave new feedback on 27 Dec: the egg gets feet already at 1:27, so the story and some lines are being rewritten (session dinoland-7-agget). The 25 approved lines are unchanged; three new ones (d01-d03 in D/rost-forslag.txt) wait for her yes, and everything is to be recorded in one take. Record NOTHING and render nothing unless this section has been replaced by a note quoting Sanna's yes to the new lines. If it is still here: stop and report "Dinoland 7 väntar på Sannas ja till de nya replikerna".
+
 ## Task
 Give the rough film of Dinoland 7 "Dinon hittar ett bo" Malin's recorded voice, and put the new version under Att granska.
 

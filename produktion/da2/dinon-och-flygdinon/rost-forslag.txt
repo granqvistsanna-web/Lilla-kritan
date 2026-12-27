@@ -1,0 +1,3 @@
+d01-ser-inget [giggly] Haha! Ägget springer, men det ser ingenting!
+d02-visar-vagen [warm] Rosa visar vägen hem. Ett steg i taget.
+d03-titta-ut [curious] Knack, knack! Nu vill någon titta ut.

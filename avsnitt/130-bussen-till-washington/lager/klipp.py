@@ -41,4 +41,6 @@ ROSA = lambda a: (a[..., 0] > a[..., 1] + 22) & (a[..., 2] > a[..., 1] - 14) & (
 def krona(n, ner): avgrona(n, lambda a: (a[..., 0] > a[..., 1] - 6) & (np.arange(len(a))[:, None] < ner * len(a)))          # bottnens rosa korn i kronans kant (ovanför stammen)
 @ark
 def lonnar(): klipp('lonnar-v1.jpeg', 24, ['lonntrad', 'lonntrad-litet', 'gatlykta', 'fonster'], 5, 900); [avgrona(n, ROSA) for n in ('lonntrad', 'lonntrad-litet', 'gatlykta', 'fonster')]; krona('lonntrad', .67); krona('lonntrad-litet', .63)
+@ark
+def park(): N = ['haltrad', 'skogtrad', 'sten', 'stenar', 'not']; klipp('park-v1.jpeg', 24, N, 5, 900); [avgrona(n, ROSA) for n in N]; krona('haltrad', .45); krona('skogtrad', .55)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

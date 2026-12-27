@@ -39,7 +39,7 @@ rad('022-pl', 'pl', bok('022', 'pl'), 'kaninen-ater-frukost-pl', '27')
 FLOD, SKOG = 'avsnitt/110-bussen-till-floden', 'avsnitt/111-bussen-till-skogen'
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'110 floden {k}/5', 'sv', f'{FLOD}/rost-{f}.txt', f'bussen-till-floden/tagning-{k}.mp3', 'bussen-till-floden')
 for k, r in enumerate(((1, 16), (17, 34), (35, 52), (53, 62), (63, 71)), 1): tag(f'114 Kaninens dag {k}/5', 'sv', 'avsnitt/114-kaninens-dag/rost.txt', f'kaninens-dag/tagning-{k}.mp3', 'kaninens-dag', r)
-tag('dinoland-7', 'sv', 'produktion/da2/dinon-och-flygdinon/rost.txt', 'dinon-hittar-ett-bo/malin-tagning-1.mp3', 'dinon-hittar-ett-bo')   # Sanna 25/12: "Yes, record it"
+tag('dinoland-7', 'sv', 'produktion/da2/dinon-och-flygdinon/rost.txt', 'dinon-hittar-ett-bo/malin-tagning-1.mp3', 'dinon-hittar-ett-bo', ja=False)   # VÄNTAR 27/12: ägget får fötter vid 1:27 (Sannas feedback), raderna skrivs om i sessionen dinoland-7-agget; släpps när Sanna sagt ja till de nya raderna. Förr 25/12: "Yes, record it"
 tag('ABC Mix 3 I–L', 'sv', 'assets/ljud/roster/abc-mix-i-l/rost.txt', 'abc-mix-i-l/tagning-1.mp3', 'abc-mix-i-l')   # Sanna 25/12: "Yes, record"; kontot hade 0 krediter, ca 520 tecken
 tag('115 Älgens vecka', 'sv', 'avsnitt/115-algens-vecka/rost.txt', 'algens-vecka/tagning-1.mp3', 'algens-vecka')   # Sanna 25/12: "Yes, record 115"; en tagning. 26/12: berättelsens åtta repliker godkända, 70 rader, 2 021 tecken
 tag('118 Vad gör elefanten', 'sv', 'avsnitt/118-vad-gor-elefanten/rost.txt', 'vad-gor-elefanten/tagning-1.mp3', 'vad-gor-elefanten')   # Sanna 25/12: "Ja, spela in"; en tagning, 1 696 tecken

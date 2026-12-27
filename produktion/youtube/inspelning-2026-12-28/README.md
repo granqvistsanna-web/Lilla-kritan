@@ -1,5 +1,7 @@
 # Inspelning den 28 december (spår B)
 
+> **STOPP, spela inte in Dinoland 7 (managersessionen 27/12).** Sannas nya feedback 27/12: ägget får fötter redan vid 1:27, så handlingen och några repliker skrivs om i sessionen `dinoland-7-agget`. De 25 godkända raderna är oförändrade; tre nya (d01–d03 i `rost-forslag.txt`) väntar på Sannas ja, och allt ska spelas in i samma tagning. Jobbet 28/12 kl. 18.00: spela inte in, rendera inte, rapportera *"Dinoland 7 väntar på Sannas ja till de nya replikerna"*. Rutan tas bort först när Sannas egna ord om de nya raderna står här.
+
 **103 på tyska är struken (Sanna 27/12: *"Ja, stryk den"*).** 103 är arkiverad på svenska, engelska och polska. Inga omtagningar, ingen rendering och ingen film av 103 de, även om den står i listorna nedan.
 
 **Hela kön på ett ställe (alla spår, tillagt 25/12):** `alla.py` i den här mappen listar allt som ska spelas in den 28:e. Utan argument visar den bara kön, med `kor` spelar den in det godkända i ordning. Den använder samma filnamn som skripten nedan och hoppar över det som finns, så **kör listan utan argument innan något spelas in med andra kommandon**.

@@ -1,5 +1,7 @@
 # Dinoland 7: från inspelning till grovfilm med Malin
 
+> **STOPP, spela inte in Dinoland 7 (managersessionen 27/12).** Sannas nya feedback 27/12: ägget får fötter redan vid 1:27, så handlingen och några repliker skrivs om i sessionen `dinoland-7-agget`. De 25 godkända raderna är oförändrade; tre nya (d01–d03 i `rost-forslag.txt`) väntar på Sannas ja, och allt ska spelas in i samma tagning. Jobbet 28/12 kl. 18.00: spela inte in, rendera inte, rapportera *"Dinoland 7 väntar på Sannas ja till de nya replikerna"*. Rutan tas bort först när Sannas egna ord om de nya raderna står här.
+
 Körs den 28 december efter ca 16.07, när ElevenLabs har fyllts på. **Schemalagt till 28/12 kl. 18.00** (`dinoland-7-malin-28-dec`, Sanna 25/12: *"Ja, schemalägg"*), inget är gjort än. Kommandona körs från repots rot. D = `produktion/da2/dinon-och-flygdinon`.
 
 **Godkänt av Sanna 25/12:** handlingen och replikerna (*"Ja, godkända"*), ungens utseende (*"Ja, behåll ungen"*) och Malin den 28 december för högst 2 000 tecken, omtagningar inräknade (*"Ja, med Malin"*, *"den 28e"*). Inga andra krediter.

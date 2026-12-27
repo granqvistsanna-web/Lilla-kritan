@@ -24,7 +24,7 @@ const HUS_Y: f64 = 716.;
 const HUS_H: f64 = 560.;
 /// trottoaren längs husen slutar här, sedan kommer spåren
 /// skenorna: det bortre spåret och det närmre (två skenor var)
-const SPAR: [[f64; 2]; 2] = [[754., 764.], [787., 803.]];
+const SPAR: [[f64; 2]; 2] = [[798., 808.], [833., 849.]];      // hjulens underkant + 40: allt i `gata` ritas 40 px högre upp än djuren (BG_Y i kresa-savann)
 /// sidogatan där spåren kommer fram mellan husen, och tomrummet efter sista huset där de svänger in igen: bredd vid djurens linje
 const GRAND: f64 = 520.;
 /// kurvan ut ur sidogatan: så långt bort börjar raka spåret (till vänster om spårvagnen när den står)
@@ -78,9 +78,10 @@ fn skenor<'a>(s: f64, ute: bool) -> Svgr<'a> {
     // kurvan ut ur sidogatan (kvartsbåge), raka spåret, och en liten vändslinga som går in bakom sista huset. Ovanför husets fot följer slingan huset, så att den aldrig sticker fram bakom det
     let linje = |y: f64, inn: f64| { let mut p: Vec<(f64, f64)> = (0..=14).rev().map(|i| { let a = i as f64 / 14. * PI / 2.; (mark_x(grand + inn + KURVA * (1. - a.sin()), y - (y - HORISONT - 26.) * (1. - a.cos()), s), y - (y - HORISONT - 26.) * (1. - a.cos())) }).collect();
         let (a, b) = (grand + inn + KURVA, b_slut + 60.); for i in 1..40 { p.push((mark_x(a + (b - a) * i as f64 / 40., y, s), y)); }
-        let yc = 735.; for i in 0..=16 { let v = i as f64 / 16. * PI; let yy = yc + (y - yc) * v.cos(); p.push((mark_x(b + (120. + (y - 754.) * 1.4) * v.sin(), yy.max(HUS_Y), s), yy)); } let yy = 2. * yc - y; p.push((mark_x(b_slut - 80., HUS_Y, s), yy)); p };
+        let yc = 755.; for i in 0..=16 { let v = i as f64 / 16. * PI; let yy = yc + (y - yc) * v.cos(); p.push((mark_x(b + (120. + (y - SPAR[0][0]) * 1.4) * v.sin(), yy.max(HUS_Y), s), yy)); } let yy = 2. * yc - y; p.push((mark_x(b_slut - 80., HUS_Y, s), yy)); p };
     let rita = |y: f64, inn: f64, w: f64| { let p = linje(y, inn); let q = p; if q.iter().all(|a| a.0 < -80.) || q.iter().all(|a| a.0 > 1720.) { return Svgr::empty(); }
-        let bit: Vec<Svgr<'a>> = q.windows(2).filter(|a| a[1].0.max(a[0].0) > -80. && a[0].0.min(a[1].0) < 1720.).map(|a| { let b = w * (0.35 + 0.65 * pp(a[0].1)); let d = format!("M{:.1} {:.1} L{:.1} {:.1}", a[0].0, a[0].1, a[1].0, a[1].1); fframes::svgr!(<g><path d={d.clone()} stroke="#6F7780" stroke-width={b + 5.} stroke-linecap="round" fill="none" /><path d={d} stroke="#D5DBDF" stroke-width={b * 0.72} stroke-linecap="round" fill="none" /></g>) }).collect(); fframes::svgr!(<g>{bit}</g>) };
+        // först hela den mörka linjen, sedan den ljusa ovanpå, så att bitarna inte ger mörka tvärstreck
+        let drag = |farg: &'static str, k: f64, ut: f64| -> Vec<Svgr<'a>> { q.windows(2).filter(|a| a[1].0.max(a[0].0) > -80. && a[0].0.min(a[1].0) < 1720.).map(|a| { let b = w * (0.35 + 0.65 * pp(a[0].1)); let d = format!("M{:.1} {:.1} L{:.1} {:.1}", a[0].0, a[0].1, a[1].0, a[1].1); fframes::svgr!(<path d={d} stroke={farg.to_string()} stroke-width={b * k + ut} stroke-linecap="round" fill="none" />) }).collect() }; fframes::svgr!(<g>{drag("#6F7780", 1., 5.)}{drag("#D5DBDF", 0.72, 0.)}</g>) };
     fframes::svgr!(<g>{rita(SPAR[0][0], 90., 5.)}{rita(SPAR[0][1], 70., 5.5)}{rita(SPAR[1][0], 20., 7.)}{rita(SPAR[1][1], 0., 8.)}</g>)
 }
 
@@ -256,9 +257,9 @@ impl StoppFilm {
             Vagn => {
                 // utom i halvbilden: en vagn till på det bortre spåret, åt höger
                 let bort = if utan_nalle(Vagn, tt, t) { let u = t - tt.k2; let h = VAGN2[0]; sparvagn(x0 - 700. + 215. * u, VAGN2[1], h, true, 0., ctx) } else { Svgr::empty() };
-                let vx = self.be_vagn(t) - s; let bild = || fframes::svgr!(<g transform={format!("translate({vx:.1} {VAGN_Y}) scale({popp:.4}) translate({:.1} {})", -vx, -VAGN_Y)}>{sparvagn(vx, VAGN_Y, VAGN_H, false, gnistan(tt, t), ctx)}</g>);
+                let vx = self.be_vagn(t) - s; let bild = || fframes::svgr!(<g transform={format!("translate({vx:.1} {VAGN_Y}) scale({popp:.4}) translate({:.1} {})", -vx, -VAGN_Y)}>{sparvagn_fri(vx, VAGN_Y, VAGN_H, false, gnistan(tt, t), ctx)}</g>);
                 let w = VAGN_H * SPARVAGN.1; let gul = if (0. ..2.6).contains(&gang) { kontur_vagn(&id, bild(), gang, vx, w) } else { Svgr::empty() };
-                if vx - w > 1700. || vx + w < -60. { bort } else { fframes::svgr!(<g>{bort}{gul}{bild()}</g>) }
+                if vx - w > 1700. || vx + w < -60. { bort } else { fframes::svgr!(<g>{bort}{vagnskugga(vx, VAGN_Y, VAGN_H, w)}{gul}{bild()}</g>) }
             }
             Svin => {
                 let svin = if syns { fframes::svgr!(<g>{skugga(x + 14., MARKEN + 6., 0.4 * rs * 1000., 1.)}{docka()}</g>) } else { Svgr::empty() };
@@ -336,9 +337,14 @@ fn bod<'a>(t: f64, x: f64, y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { l
 fn gnistan(tt: &Tider, t: f64) -> f64 { bump(t, tt.handl + PLING[2], 0.4) }
 /// spårvagnen med mitten nertill på (x, botten). gnista: 0–1 vid bygeln
 pub fn sparvagn<'a>(x: f64, botten: f64, h: f64, vand: bool, gnista: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    fframes::svgr!(<g>{vagnskugga(x, botten, h, h * SPARVAGN.1)}{sparvagn_fri(x, botten, h, vand, gnista, ctx)}</g>)
+}
+fn vagnskugga<'a>(x: f64, botten: f64, h: f64, w: f64) -> Svgr<'a> { fframes::svgr!(<rect x={x - 0.47 * w} y={botten - 0.05 * h} width={0.94 * w} height={0.065 * h} rx={0.03 * h} fill="#3C465C" opacity="0.42" />) }
+/// utan skugga, så att kritkonturen följer vagnen
+fn sparvagn_fri<'a>(x: f64, botten: f64, h: f64, vand: bool, gnista: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let (fil, bh) = if h < 320. { SPARVAGN_LITEN } else { SPARVAGN }; let w = h * bh; let sp = if vand { -1. } else { 1. };
     let g = if gnista <= 0. { Svgr::empty() } else { crate::paris_vag::glimt(x + sp * (BYGEL[0] - 0.5) * w, botten - (1. - BYGEL[1]) * h, 0.13 * h * gnista, 0.7) };
-    fframes::svgr!(<g><rect x={x - 0.47 * w} y={botten - 0.05 * h} width={0.94 * w} height={0.065 * h} rx={0.03 * h} fill="#3C465C" opacity="0.42" />{Svgr::from(ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {botten:.1}) scale({sp} 1)")} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)))}{g}</g>)
+    fframes::svgr!(<g>{Svgr::from(ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {botten:.1}) scale({sp} 1)")} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)))}{g}</g>)
 }
 /// kritkonturen runt spårvagnen: den vanliga gula, omfärgad av filtret `vagnkontur`
 fn kontur_vagn<'a>(id: &str, form: Svgr<'a>, g: f64, x: f64, w: f64) -> Svgr<'a> { fframes::svgr!(<g>{vagnkontur()}<g filter="url(#vagnkontur)">{gulkrita::kontur(id, vec![form], g, 17., [x, VAGN_Y - VAGN_H / 2.], [x - w / 2. - 50., VAGN_Y - VAGN_H - 50., w + 100., VAGN_H + 90.])}</g></g>) }
@@ -352,7 +358,7 @@ mod tests {
     #[test]
     fn be_skarven_inte_i_mitten() { let mut ok = true; for f in crate::berlin_vag::stoppen() { let x = (-(f.s(f.t.pop) * 0.15 + BG_FAS)).rem_euclid(1640.); eprintln!("{} skarv {x:.0} lag_x {:.0} s {:.0}", f.stopp.djur, f.lag_x, f.s(f.t.slut)); ok &= (x - 820.).abs() > 250.; } eprintln!("staden {:?}", staden()); assert!(ok, "BG_FAS"); }
     #[test]
-    fn be_skenorna_syns_forst_nar_sparven_ar_borta() { let v = crate::berlin_vag::stoppen(); let (f, g) = (&v[0], &v[1]); let s = f.lag_x - 200.; let x = mark_x(staden()[1] - GRAND / 2., 716., s); let start = mark_x(staden()[1] + KURVA, 803., g.s(g.t.pop)); eprintln!("sidogatan när sparven är bakom nallen {x:.0}, raka spåret börjar i fönstret vid stopp 2: {start:.0}"); assert!(x > 1640. && start < 620.); }
+    fn be_skenorna_syns_forst_nar_sparven_ar_borta() { let v = crate::berlin_vag::stoppen(); let (f, g) = (&v[0], &v[1]); let s = f.lag_x - 200.; let x = mark_x(staden()[1] - GRAND / 2., 716., s); let start = mark_x(staden()[1] + KURVA, SPAR[1][1], g.s(g.t.pop)); eprintln!("sidogatan när sparven är bakom nallen {x:.0}, raka spåret börjar i fönstret vid stopp 2: {start:.0}"); assert!(x > 1640. && start < 620.); }
     #[test]
     fn be_tiderna_gar_framat() {
         for (d, s) in [(Sparv, SPARVEN), (Vagn, SPARVAGNEN), (Svin, VILDSVINET), (Bjorn, STENBJORNEN)] {

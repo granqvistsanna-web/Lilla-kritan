@@ -22,7 +22,12 @@ def bakgrund():
     b = J.shape[1]; x = np.arange(b); kk = round(b * .05); korn = J - nd.gaussian_filter(J, (3, 3, 0)); w = np.clip(1 - np.minimum(x, b - 1 - x) / kk, 0, 1)[None, :, None] ** 1.5
     J = J * (1 - w) + (nd.gaussian_filter1d(J, kk * .5, axis=1, mode='reflect') + korn * .8) * w; Image.fromarray(J.clip(0, 255).astype('uint8')).save(H / 'brasilia.jpg', quality=94); print('brasilia.jpg', J.shape)
 @ark
-def husrad(): lager('husrad', ['husrad'], 26, 7)
+def husrad():
+    """Flow ritade tre våningar: bottenvåningen klipps bort, så att husen är låga och de vita segelpelarna når marken. Två dörrar flyttas upp i nedersta raden. Måtten i en 950 px bred bild"""
+    im = Image.open(O / fil('husrad')).convert('RGB'); q = im.width / 950; r = lambda *v: tuple(round(k * q) for k in v); botten = im.getpixel((8, 8))
+    for x0, x1, till in ((92, 145, 119.5), (514, 571, 544)):
+        d = im.crop(r(x0, 402, x1, 487)); k = .88; d = d.resize((round(d.width * k), round(d.height * k)), Image.LANCZOS); y = round(384 * q) - d.height; b = d.width // 2; x = round(till * q); im.paste(im.crop(r(x0, 387, x1, 401)).resize((2 * b, round(82 * q))), (x - b, round(302 * q))); im.paste(d, (x - b, y))
+    im.paste(botten, r(0, 383, 950, 530 * 2)); im.save(O / 'husrad-lag.png'); K.KONTUR = 7; K.lager('husrad-lag.png', 26, ['husrad'], hal=10 ** 9); K.KONTUR = 9
 @ark
 def trad(): lager('trad', ['mangotrad', 'gultrad', 'savtrad', 'buske'], 30, hal=300)
 @ark
@@ -32,7 +37,15 @@ def fonster(): lager('fonster', ['fonster', 'korg'], 24, 6)
 @ark
 def katedral(): lager('katedral', ['katedral'], 22, 4, hal=700)
 @ark
-def bro(): lager('bro', ['y', 'bage', 'dack', 'moln-1', 'moln-2', 'moln-3'], 22, 4, hal=700)
+def bro():
+    """bågen höjs 1,6 gånger, så att den läses som ett hopp: ytterkanten höjs, tjockleken är kvar på mitten och växer ut mot fötterna, som fortfarande är raka nertill"""
+    lager('bro', ['y', 'bage', 'dack', 'moln-1', 'moln-3', 'moln-2'], 22, 4, hal=700); hoj = 1.6
+    a = np.asarray(Image.open(H / 'bage.png').convert('RGBA')).astype(float); a[..., :3] *= a[..., 3:] / 255; h, b = a.shape[:2]; H2 = round(h * hoj); ut = np.zeros((H2, b, 4)); y = np.arange(H2)
+    topp = np.array([np.nonzero(a[:, x, 3] > 128)[0][0] if (a[:, x, 3] > 128).any() else h - 1 for x in range(b)], float); topp = nd.gaussian_filter1d(topp, 3)
+    for x in range(b):
+        u = min(1, abs(x - b / 2) / (b / 2) / .86); t = 1 + (hoj - 1) * u * u * (3 - 2 * u); kalla = topp[x] + (y - (H2 - (h - topp[x]) * hoj)) / t
+        for c in range(4): ut[:, x, c] = np.interp(kalla, np.arange(h), a[:, x, c], left=0, right=0 if t < hoj else a[-1, x, c])
+    al = ut[..., 3:]; ut[..., :3] = np.where(al > 0, ut[..., :3] * 255 / np.maximum(al, 1), 0); Image.fromarray(ut.clip(0, 255).astype('uint8')).save(H / 'bage.png', optimize=True); print('bage höjd', b, H2)
 @ark
 def strand(): lager('strand', ['palm', 'gras-lag', 'palm-lag', 'vass', 'gras-hog', 'vasstra'], 28, 5, hal=300)
 @ark

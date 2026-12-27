@@ -12,6 +12,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen och plasket ur ElevenLabs (`bubbla.png`, tankebubblan, används inte sedan 26/12), friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
+| `dinon-vill-bada-dalen-j6.mp4` | **gällande** förhandsvisning med ny öppning 27/12: 960 × 540, 3:53. `-j6-bild.mp4` = bilden utan ljud, kort och intro, för nästa fix med `hel.py --i` |
 | `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter Sannas feedback 26/12: 960 × 540, 30 bilder/s, 3:50 |
 | `dinon-vill-bada-dalen-bild.mp4` | samma films bild utan ljud, kort och nytt intro. Nästa fix läggs in i den med `hel.py --i` |
 | `dinon-vill-bada-dalen-forra.mp4` | versionen före 26/12 (med tankebubblan och siffermärkena), sparas tills den nya är godkänd |

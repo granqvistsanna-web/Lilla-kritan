@@ -108,9 +108,9 @@ impl SlutBerlin {
         let g = if hel { [-1., 12.] } else { gul(o, t, s) };
         fframes::svgr!(<g>{skugga(sx + 0.05 * HOJD[i] * m, sy, [0.3, 0.4][i] * HOJD[i] * m, 1.)}<g transform={format!("translate({sx:.1} {sy:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].be_fri(1. - blink(t, &blinkar), g, &p, ctx)}</g></g>)
     }
-    /// de två skenorna, raka längs hela gatan (utan boil: den gav prickar på de tunna linjerna)
+    /// de två skenorna, raka längs hela gatan, den närmaste under spårvagnens hjul (utan boil: den gav prickar på de tunna linjerna)
     fn spar<'a>(&self, k: Vec3) -> Svgr<'a> {
-        let r: Vec<Svgr<'a>> = [Z_SPAR - 0.035, Z_SPAR + 0.035].iter().map(|&z| { let (_, y, m) = self.plats(k, 0., z); let b = 0.0085 * m; fframes::svgr!(<g><rect x="-20" y={y - b * 0.6} width="1960" height={b * 1.5} fill="#6F7780" /><rect x="-20" y={y - b * 0.4} width="1960" height={b * 0.75} fill="#D5DBDF" /></g>) }).collect(); fframes::svgr!(<g>{r}</g>)
+        let r: Vec<Svgr<'a>> = [Z_SPAR - 0.065, Z_SPAR + 0.005].iter().map(|&z| { let (_, y, m) = self.plats(k, 0., z); let b = 0.0085 * m; fframes::svgr!(<g><rect x="-20" y={y - b * 0.6} width="1960" height={b * 1.5} fill="#6F7780" /><rect x="-20" y={y - b * 0.4} width="1960" height={b * 0.75} fill="#D5DBDF" /></g>) }).collect(); fframes::svgr!(<g>{r}</g>)
     }
     /// stenbjörnen med lindbladet på huvudet: h px, foten i (0, 0)
     fn bjorn<'a>(hp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let w = hp * STENBJORN.1; fframes::svgr!(<g>{bild(STENBJORN_LITEN, 0., 0., hp, false, ctx)}{blad_ligger((BJORN_TOPP[0] - 0.5) * w, -(1. - BJORN_TOPP[1]) * hp, hp * BLAD_H / 430., 0., 0., ctx)}</g>) }

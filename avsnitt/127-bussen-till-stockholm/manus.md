@@ -14,23 +14,23 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 I filmen är det kollat i vila, i sång, när bävern går, sitter, simmar och slår med svansen.
 
-**Sannas sju punkter på förhandsvisning 1 (27/12).** Sex är rättade i kod och bilder men varken byggda, renderade eller sedda i filmen. De sex första är med i bygget från 27/12 kl. 13.59, den sjunde (hyddan) kommer i kvällens bygge:
+**Sannas sju punkter på förhandsvisning 1 (27/12).** Vägen in och de fyra stoppen är omrenderade i halv skala 27/12 kl. 14.23 och granskade i täta stillbilder. 0:22, 0:28, 0:30, 0:48 och 3:59 är rätt där. **1:15 Globen räckte inte** och är rättad en gång till, den och hyddan kommer i kvällens bygge. Den nya filmen är inte ihopsatt och inte uppladdad:
 - **0:22 landskapet hoppade** när kameran gick in i bussen: husen ritades på en annan sträcka utifrån än inifrån (`BX_UTE` i `stockholm_vag.rs`), och en lyktstolpe och en björk fanns bara i bilden inifrån (borttagna ur `vagen(Koltrast)`).
 - **0:28 och 3:59 husen flöt i vattnet:** de står nu på en strand med stenkaj, gräs och träd (`stadsgront.png` och `stadskaj.png`, målade i `lager/rita.py`, `stranden` i `stockholm.rs`). Stranden slutar i tallklippor. Samma strand ligger under husen i slutet. Husen långt bort vid horisonten är borta.
 - **0:30 bullen i kiosken:** tre bullar på ett vitt fat (`bullfat.png`: bullen från sidan ur Flow, fatet målat i `lager/rita.py`). Samma fat i återblicken.
 - **0:48 koltrastens fötter:** tårna ligger om grenen med en skugga under, båda fötterna i samma höjd och stilla när den sjunger (vridningen sitter i höften). Den tar sats och landar med böjda ben.
-- **1:15 Globen** står i staden, bakom gräs och träd, med hus på båda sidor. Den stod för sig själv i vattnet.
+- **1:15 Globen** står i staden, bakom gräs och träd, med hus på båda sidor. Den stod för sig själv i vattnet. I bygge 1 syntes vattnet fortfarande bakom klotet, så att det såg ut att stå på en ö. Nu står en rad hus i dis bakom det (`bakom_globen` i `stockholm.rs`), och de två små ockrahusen är bytta mot en husrad. **Ändrat 27/12 kl. 14.30, inte byggt**, provat i fyra stillbilder.
 - **4:27 byt ut hyddan** (*"change up hydda to something else"*): det blir **tunnelbanetåget**. Sanna 27/12 i managersessionen: *"Tunnelbanetåget"*, och om de tre raderna *"Ja, spela in"* och *"spela in imorgon"*. Raderna 36, 37 och 55 är bytta i `rost-3-fika.txt` och `rost-5.txt`, och alla fem tagningarna är godkända i `alla.py`. Tåget är en ny Flow-bild (`kritans-resa-stockholm-taget`), kritan ritar det med samma form, och efter ritningen rullar det in i en tunnel. Högen av pinnar vid bäverns stopp är kvar. Bilden är variant 1, klippt till `lager/tag.png`. Tunnelns kulle är målad i `lager/rita.py` (`TUNNEL` är mynningens mått), och scenen är `tag` i `fika/src/stockholm.rs`. **Inlagt i koden 27/12 ca kl. 14.15, inte byggt:** kommer med i kvällens andra bygge (126, 127 och Tokyo). Provat i sex stillbilder.
 - (1:27 nallens ögon är rättade i koden sedan tidigare.)
 
-**Rättat tidigare 27/12, inte heller sett i filmen:**
+**Rättat tidigare 27/12** (1 och 5 är sedda i de nya delarna, liksom rampen och hjulen, 6 bilder/s):
 1. Bävern följer hällen ner i vattnet, den hängde i luften ett ögonblick.
 2. Globen har åkt ur fönstret före bäverstoppet, den syntes som en gloria bakom nallens huvud (`GLOB_BORT`).
 3. Rad 22 kommer 0,5 s efter svansplasket, den kom samtidigt.
 4. En glimt på Globen medan den gömmer sig bakom husen, så att bilden inte är helt still i 3 s.
 5. Nallens mjukare ögon i vändningarna (`ogon_mjuka.pa(L)` i `nalle-flow/lagg-pa-stockholm.py`). Gäller alla delar med nallen, så **alla sju renderas om**.
 
-**Bygget är samlat:** 129 Tokyo bygger `stopp/` och `nalle-flow/fika/` för 126–129. Bygg inte själv. Bygge 1 blev klart 27/12 kl. 13.59 (sex av sju punkter). **Bygge 2 går på kvällen 27/12**, med tåget. Rendera sedan `fika-stockholm` och `slut-stockholm` med `BYGGT=1 bash rendera-stockholm.sh snabb …` genom `rendera-plats.sh`, sätt ihop, titta på de sju ställena ovan, bäverns väg ner i vattnet, hjulen på rampen och däcket (6 bilder/s) och skarvarna, kör `qa-film.sh`, byt filmen i kortet `127` och märk punkterna `fixad`.
+**Bygget är samlat:** 129 Tokyo bygger `stopp/` och `nalle-flow/fika/` för 126–129. Bygg inte själv. Bygge 1 blev klart 27/12 kl. 13.59 (sex av sju punkter). **Bygge 2 går på kvällen 27/12**, med tåget. Rendera sedan `koltrasten` (slutet ska passa ihop med Globens början), `globen`, `bavern`, `fika-stockholm` och `slut-stockholm` med `BYGGT=1 bash rendera-stockholm.sh snabb …` genom `rendera-plats.sh`, sätt ihop, titta på de sju ställena ovan, bäverns väg ner i vattnet, hjulen på rampen och däcket (6 bilder/s) och skarvarna, kör `qa-film.sh`, byt filmen i kortet `127` och märk punkterna `fixad`.
 
 **Mina val, som Sanna inte har sagt något om:**
 
@@ -177,7 +177,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
 | 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 900 tecken, sist i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är gjord. **Ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-stockholm.py` |
-| 6 · Förhandsvisning | ⏳ version 1 renderad 2026-12-27, kortet `127` under Att granska. Sannas sju punkter: sex rättade i koden, även tåget i stället för hyddan. Vägen in och stoppen renderas om 27/12 em, fikan och slutet efter kvällens bygge, se LÄGE | kommandona i LÄGE |
+| 6 · Förhandsvisning | ⏳ version 1 renderad 2026-12-27, kortet `127` under Att granska. Sannas sju punkter: sex rättade i koden, även tåget i stället för hyddan. Vägen in och stoppen är omrenderade och granskade 27/12 em. Koltrasten, Globen, bävern, fikan och slutet renderas efter kvällens bygge, se LÄGE | kommandona i LÄGE |
 
 ## Kort
 
