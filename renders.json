@@ -1,14 +1,6 @@
 {
- "at": 1798407405,
+ "at": 1798407430,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798406137,
-   "start": 1798406137,
-   "slut": 1798406285,
-   "kod": 0
-  },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
@@ -133,7 +125,9 @@
    "text": "avsnitt/105-blunda-blunda/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798406866,
-   "start": 1798407318
+   "start": 1798407318,
+   "slut": 1798407430,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
