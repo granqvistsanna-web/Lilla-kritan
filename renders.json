@@ -1,5 +1,5 @@
 {
- "at": 1798358097,
+ "at": 1798358108,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798357518
+   "koad": 1798357518,
+   "start": 1798358107
   },
   {
    "text": "produktion/kritans-resa/stopp",
