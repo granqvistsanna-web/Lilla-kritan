@@ -1,5 +1,5 @@
 {
- "at": 1798350405,
+ "at": 1798350565,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798305872,
    "start": 1798309335,
    "slut": 1798309903,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten --en",
-   "vad": "kort bit",
-   "koad": 1798309519,
-   "start": 1798309610,
-   "slut": 1798309676,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798350401,
-   "start": 1798350402
+   "start": 1798350402,
+   "slut": 1798350564,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --en",
