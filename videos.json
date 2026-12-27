@@ -25249,5 +25249,13 @@
   "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/avsnitt-121.mp4",
   "status": "granska",
   "name": "121 Tittut med fordonen, rättad"
+ },
+ "108-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/108-ny-1227-0650.mp4",
+  "duration": 314.4,
+  "rendered": "2026-12-27 06:51 (Rättad 27/12: kons svans sitter fast (0:28), hönan pickar i gruset med fötterna kvar (1:52), nallen är inte längre dubbel (2:39), ladans dörrar öppnas och kon tittar ut (3:22), hon blundar på \"Här sover djuren\" och två trasiga bilder av henne är borta. Lammet har gul krita runt sig i stället för gnistor (4:12). Hönan syns hel på sitt ord (4:36), moroten är borta innan lammets fönster (4:46) och kullen ser inte ut som en fjäril (4:31). Ljud och tider är som förut. Den gamla ligger schemalagd till 30/1 kl. 12.)",
+  "file": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
+  "status": "granska",
+  "name": "108 Bussen till bondgården, rättad"
  }
 }
