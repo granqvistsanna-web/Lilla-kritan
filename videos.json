@@ -25080,9 +25080,11 @@
   "duration": 26.7,
   "rendered": "2026-12-26 10:01 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/en/zebran-2-tittut-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 026-2 stående: Peekaboo! Where's the zebra? 🦓 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-09 12:00",
+  "youtube": "https://youtube.com/shorts/oYKIcHN5ENQ"
  },
  "JP-short-027-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-1-en-1226-1001.mp4",
