@@ -25128,9 +25128,11 @@
   "duration": 39.0,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/en/zebran-plockar-4-var-ar-bollen-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-4 stående: Where's the ball? ⚽🦓 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-19 12:00",
+  "youtube": "https://youtube.com/shorts/x5AisRmAQp4"
  },
  "JP-short-022-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-2-en-1226-1002.mp4",
