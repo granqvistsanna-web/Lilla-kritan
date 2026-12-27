@@ -24664,9 +24664,11 @@
   "duration": 31.4,
   "rendered": "2026-12-26 09:43 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/de/01-en-rod-pulka-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 066-1 stående: Ein roter Schlitten! 🛷🐰 (tyska)",
-  "approved": 1798253374471
+  "approved": 1798253374471,
+  "publish": "2027-02-04 17:00",
+  "youtube": "https://youtube.com/shorts/t0LaYWh6OYI"
  },
  "JP-short-066-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-066-1-pl-1226-0943.mp4",
