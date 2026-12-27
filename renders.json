@@ -1,5 +1,5 @@
 {
- "at": 1798411608,
+ "at": 1798411611,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -17,14 +17,6 @@
    "koad": 1798409087,
    "start": 1798409403,
    "slut": 1798409690,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798409474,
-   "start": 1798409595,
-   "slut": 1798409604,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798410606,
-   "start": 1798411312
+   "start": 1798411312,
+   "slut": 1798411611,
+   "kod": 0
   },
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning-text.mp4",
