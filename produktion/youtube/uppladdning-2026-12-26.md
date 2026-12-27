@@ -47,6 +47,10 @@ Sanna: *"Byt ut 076, 077, 075 och 080 på YouTube mot de rättade versionerna, b
 - Inga upphovsrättsanspråk hittades. De gamla sattes till privat och togs ur spellistorna först när de nya var färdiga.
 - Shorts 080-1 (1 jan) och 080-2 (10 jan) länkar nu till den nya 080. De har ingen *Liknande video* vald, det hade de inte förut heller. Inga shorts ur 075–077 ligger på YouTube; länkarna i `shorts/texter.md` är bytta.
 
+## Mix på bondgården bytt 27/12
+
+Sanna 27/12: *"bondgrd mix godkänd ladda upp på yotube"*. Utkast 12 (`mix-9-utkast-12.mp4`, 52:51): https://youtu.be/FGHkBi5SUsI, Lilla Kritan, 5 jan 2027 kl. 12:00, spellistorna *Lilla Kritan – alla avsnitt*, *Vardagsberättelser* och *Mixar – långa stunder med Lilla Kritan*. Den gamla, j0ZfNuyFULk, är privat utan schema och ute ur spellistorna, inte raderad. Ingen dagsgräns i vägen. Texten: `mix/mix-9/youtube.md`.
+
 ## Kvar (11): daglig uppladdningsgräns
 
 **090 på polska laddas inte upp 27/12** (managern 26/12 kväll): den renderas om i molnet. 27/12 är det alltså åtta videor: fem polska filmer och tre tyska shorts.
