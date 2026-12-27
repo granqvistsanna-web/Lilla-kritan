@@ -1,5 +1,5 @@
 {
- "at": 1798396751,
+ "at": 1798396840,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb-2.mp4",
@@ -18,14 +18,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798393478
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798394047,
-   "start": 1798394123,
-   "slut": 1798394183,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -141,7 +133,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798396600,
-   "start": 1798396751
+   "start": 1798396751,
+   "slut": 1798396840,
+   "kod": 0
   },
   {
    "text": "rendera-brasilia.sh",
