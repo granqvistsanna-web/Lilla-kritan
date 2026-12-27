@@ -25094,9 +25094,11 @@
   "duration": 38.3,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/en/zebran-plockar-2-en-radio-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 027-2 stående: Cleanup time? 📻🦓 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-24 12:00",
+  "youtube": "https://youtube.com/shorts/oNcUyYGTBrA"
  },
  "JP-short-027-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-3-en-1226-1002.mp4",
