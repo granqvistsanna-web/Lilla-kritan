@@ -1,5 +1,5 @@
 {
- "at": 1798401448,
+ "at": 1798401574,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1798393478,
    "start": 1798400798,
    "slut": 1798400845,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
-   "vad": "render",
-   "koad": 1798398725,
-   "start": 1798399071,
-   "slut": 1798399526,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798401446,
-   "start": 1798401446
+   "start": 1798401446,
+   "slut": 1798401573,
+   "kod": 0
   }
  ]
 }
