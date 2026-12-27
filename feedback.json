@@ -29073,9 +29073,10 @@
    "i-koden"
   ],
   "note": "walk and carry plates beter",
-  "fixed": false,
+  "fixed": true,
   "at": 1798361226793,
-  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)"
+  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)",
+  "fixedAt": 1798382785708
  },
  "qvh9bpw3ahmy5luwt3": {
   "ep": "125",
@@ -29085,9 +29086,10 @@
    "i-koden"
   ],
   "note": "make underlägg for plates same color and set on low table",
-  "fixed": false,
+  "fixed": true,
   "at": 1798361254551,
-  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)"
+  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)",
+  "fixedAt": 1798382785708
  },
  "8krbm58bdvmy5lw7jq": {
   "ep": "125",
@@ -29097,9 +29099,10 @@
    "i-koden"
   ],
   "note": "improve positions of muggar på hornen",
-  "fixed": false,
+  "fixed": true,
   "at": 1798361315126,
-  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)"
+  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)",
+  "fixedAt": 1798382785708
  },
  "6290cpjmcamy5lxild": {
   "ep": "125",
@@ -29109,9 +29112,10 @@
    "i-koden"
   ],
   "note": "improve eating animaiton",
-  "fixed": false,
+  "fixed": true,
   "at": 1798361376097,
-  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)"
+  "render": "2026-12-26 19:37 (animatik utan röst, rättad efter granskningen 26/12 kväll: vändningen närmare, älgen står till höger när den bär, muggarna en i taget, hörnsiffran räknar med, turkost underlägg)",
+  "fixedAt": 1798382785708
  },
  "hppzoe3n32my5pt351": {
   "ep": "127",
