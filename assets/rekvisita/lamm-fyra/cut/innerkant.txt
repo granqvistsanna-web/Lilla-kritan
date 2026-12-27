@@ -1,0 +1,1 @@
+styrka 0.5 bredd 0.5 (verktyg/mjuk_innerkant.py)

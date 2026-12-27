@@ -61,6 +61,16 @@ Don't:
 - **Grey drop shadow under the rim** (013's apple): the tool reads the grey as colour and puts a second rim around it, so white scraps show under the item. Run with `--skugga`, which turns light grey white first. Check every thin copy on a dark background before rendering.
 - The tool eats thin white things inside the item (the balloon string got thinner); check those too.
 
+## Soft inner rim in the farm dolls
+
+Sanna 2026-12-27: "not too strong inner white rim on limbs". In the shared farm dolls (`assets/rekvisita/<djur>-fyra/`: ko, gris, lamm, hona, hast, asna, hund, katt and the three kattungar) the white rim of a part is thin and half transparent where it lies over the doll's own colour (head on body, near legs, ears, mane). The outer rim around the whole animal is untouched.
+
+- `python3 verktyg/mjuk_innerkant.py <…-rigg.json>` does it in the part images, measured in the rest pose. `cut/innerkant.txt` marks a doll as done.
+- **After rebuilding a farm doll** (`djur_rund.py`, `bygg-rigg.py`), run it again with `--om`, and copy the parts to `produktion/kritans-resa/nalle-flow/gard/media/` if 108 uses them.
+- Tune `STYRKA` and `BREDD` at the top of the tool (0 = only the crayon line). Before/after: `produktion/qa/bondgarden/innerkant/`.
+- Known limit: when a head is lowered far (eating), the bit of its rim that sat over the body at rest comes out against the background and is thinner there.
+- 122's dolls (`dockor/`) are not softened: that scene already drops the inner rim with its `-utan` parts.
+
 ## Tuning
 
 The numbers are at the top of `verktyg/kant.js`: `BAS` (3 px), `ANDEL` (0.01), `VAG` (how wobbly the edge is) and `KORN` (crayon grain). Change them there, and every episode that loads the script follows. Check with a still (`node render.mjs <scene> <t>`) in a close-up and in a wide shot.

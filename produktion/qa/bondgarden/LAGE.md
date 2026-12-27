@@ -155,3 +155,13 @@ Fynden: 31 fel, 64 finputsar och 25 förbättringar (ett fel i mixen visade sig 
 1. ~~Mixen 5 januari: ersätta den schemalagda?~~ **Ja, med utkast 12 (Sanna 26/12: "Ersätt den").** Stegen och texten står i `produktion/youtube/mix/mix-9/youtube.md`.
 2. Ska 121 ersätta det schemalagda tittutet 20 januari?
 3. Vilka av förbättringarna ska med? De står i varje rapport.
+
+## Svag innerkant på djuren, 2026-12-27
+
+Sanna: *"in all farm videos lets polsh animals so not too strong inner white rim on limbs"*. De elva delade dockorna i `assets/rekvisita/*-fyra/cut/` är mjukade med `verktyg/mjuk_innerkant.py` (halv styrka, halv bredd), och 108:s kopior i `produktion/kritans-resa/nalle-flow/gard/media/` är bytta. Före och efter: `innerkant/`.
+
+- **Godkänt av Sanna 27/12** ("Yes, good"), och hela filmerna renderas om natten 27–28/12 ("Yes, render all", "render farm vids during night"): `bash produktion/qa/bondgarden/bitar/natt-innerkant.sh`, på grenen `claude/farm-videos-animal-polish-360386`. Resultat: `film/avsnitt-NNN-kant.mp4`. Inget laddas upp utan hennes ja.
+- **108** renderas av sin egen session, som har nyare rättningar än grenen. Den ska ta med de mjukade delarna i `gard/media/`.
+- **Före renderingen:** Filmerna visar den gamla kanten tills de renderas om: 075, 076, 080, 090, 093, 098 (läser delarna vid rendering), 077 (ny export av lagren, sedan filmen), 108 (`gard/bygg.sh`, sedan plattorna), och mix 9 efter det.
+- **Fixbitar passar inte ihop med gammal film.** En bit som renderas med de nya delarna har svag innerkant och resten av filmen stark. Rendera hela filmen, inte bitar, när de nya delarna är med.
+- 116 (andra figurer, armarna har redan svag kant) och 122 (scenen tar redan bort innerkanten) är orörda.
