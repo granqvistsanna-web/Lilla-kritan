@@ -1,5 +1,5 @@
 {
- "at": 1798376374,
+ "at": 1798376383,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
    "vad": "render",
-   "koad": 1798376187
+   "koad": 1798376187,
+   "start": 1798376383
   },
   {
    "text": "qa-film.sh",
