@@ -1,5 +1,5 @@
 {
- "at": 1798356228,
+ "at": 1798356284,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798350375,
    "start": 1798350375,
    "slut": 1798351001,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798350754,
-   "start": 1798350829,
-   "slut": 1798350916,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
    "vad": "render",
    "koad": 1798354275,
-   "start": 1798355240
+   "start": 1798355240,
+   "slut": 1798356283,
+   "kod": 0
   },
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
