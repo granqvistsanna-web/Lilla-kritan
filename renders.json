@@ -1,5 +1,5 @@
 {
- "at": 1798404597,
+ "at": 1798404624,
  "jobb": [
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798401923,
    "start": 1798401923,
    "slut": 1798402507,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798402068,
-   "start": 1798402069,
-   "slut": 1798402378,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "prov.sh",
    "vad": "render",
    "koad": 1798404038,
-   "start": 1798404594
+   "start": 1798404594,
+   "slut": 1798404624,
+   "kod": 0
   }
  ]
 }
