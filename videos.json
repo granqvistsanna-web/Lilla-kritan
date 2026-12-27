@@ -24732,9 +24732,11 @@
   "duration": 52.6,
   "rendered": "2026-12-26 09:43 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/en/03-vems-spar-ar-det-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 073-3 stående: Whose footprints are these? 🐾 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-10 12:00",
+  "youtube": "https://youtube.com/shorts/r831kPU-eKA"
  },
  "JP-short-073-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-073-3-de-1226-0943.mp4",
