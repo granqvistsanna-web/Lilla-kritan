@@ -25777,5 +25777,13 @@
   "file": "avsnitt/094-frukten-dansar/film/avsnitt-094.mp4",
   "status": "granska",
   "name": "094 Frukten dansar (slutfilmen)"
+ },
+ "092-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/092-ny-1227-2353.mp4",
+  "duration": 404.7,
+  "rendered": "2026-12-27 23:54 (Scenen blev klar efter godkännandet 23/12: nya kaninen, färgfälten och tre rättningar. Titta igenom hela. Intro, prenumerera-kort och outro är med.)",
+  "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092.mp4",
+  "status": "granska",
+  "name": "092 Kritan överraskar med färger (slutfilmen)"
  }
 }
