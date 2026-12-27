@@ -25309,5 +25309,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-qa.mp4",
   "status": "granska",
   "name": "104 Bussen till savannen, rättat ljud"
+ },
+ "104-en-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-en-ny-1227-0729.mp4",
+  "duration": 285.1,
+  "rendered": "2026-12-27 07:30 (Zebrans Sweet baby är borta vid 1:52 och 4:30. Allt annat är oförändrat.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-qa.mp4",
+  "status": "granska",
+  "name": "104 Engelska, The Bus to the Savanna, rättat ljud"
  }
 }
