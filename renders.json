@@ -1,5 +1,5 @@
 {
- "at": 1798358432,
+ "at": 1798358433,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa",
    "vad": "render",
-   "koad": 1798358431
+   "koad": 1798358431,
+   "start": 1798358431
   }
  ]
 }
