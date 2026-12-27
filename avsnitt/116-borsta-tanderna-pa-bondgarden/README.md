@@ -36,6 +36,8 @@ bash ../../../verktyg/rendera-plats.sh cargo run --release --features bondgard -
 - **De tre i rad** står glesare än i 113 (352 px i stället för 330), hundens öron låg annars över åsnans kind.
 - **Hunden vinkar lägre**, annars försvinner den korta armen bakom örat.
 
+- **Benen** (Sanna 27/12: *"need to fix dog legs and horse legs"*): hundens och hästens ben är originalteckningens igen, med rot ur `verktyg/benrot.py`. Den gamla kapseln ur `langre_rot.py` gav sömmar, svarta flisor och bitar som stack ut. Hästens öron och svans är rättade på samma sätt (`verktyg/ren_rot.py`). Före och efter: `produktion/qa/ben-2026-12-27/`. Renderat 27/12 i `film/qa/116-ben-final.mp4` (samma ljud och kort som `116-qa.mp4`), godkänt av Sanna och schemalagt 24 januari. Mix på bondgården (offentlig sedan 27/12) har kvar de gamla benen.
+
 ## Kvar
 
 1. Slutfilmen är godkänd av Sanna 25/12.
