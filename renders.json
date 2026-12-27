@@ -1,5 +1,5 @@
 {
- "at": 1798380390,
+ "at": 1798380393,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798375639,
    "start": 1798376136,
    "slut": 1798376374,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet",
-   "vad": "render",
-   "koad": 1798375738,
-   "start": 1798376310,
-   "slut": 1798376336,
    "kod": 0
   },
   {
@@ -106,7 +98,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798377017,
-   "start": 1798379353
+   "start": 1798379353,
+   "slut": 1798380393,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
