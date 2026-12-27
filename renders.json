@@ -1,14 +1,6 @@
 {
- "at": 1798392766,
+ "at": 1798392773,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/t",
-   "vad": "render",
-   "koad": 1798373920,
-   "start": 1798390713,
-   "slut": 1798391063,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
    "vad": "render",
@@ -146,7 +138,9 @@
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798392401,
-   "start": 1798392552
+   "start": 1798392552,
+   "slut": 1798392772,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
