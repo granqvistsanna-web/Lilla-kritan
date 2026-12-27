@@ -1,5 +1,5 @@
 {
- "at": 1798373618,
+ "at": 1798373621,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798367758,
    "slut": 1798369872,
    "kod": 1
-  },
-  {
-   "text": "lagg-pa-flod.py",
-   "vad": "render",
-   "koad": 1798368388,
-   "start": 1798368705,
-   "slut": 1798368758,
-   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
@@ -131,7 +123,9 @@
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798372944,
-   "start": 1798373217
+   "start": 1798373217,
+   "slut": 1798373619,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
