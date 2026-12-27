@@ -1,5 +1,5 @@
 {
- "at": 1798357053,
+ "at": 1798357062,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
@@ -8,14 +8,6 @@
    "start": 1798352066,
    "slut": 1798353264,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/resa-mix/spel.sh",
-   "vad": "render",
-   "koad": 1798352730,
-   "start": 1798352731,
-   "slut": 1798352873,
-   "kod": 234
   },
   {
    "text": "produktion/youtube/mix/resa-mix/spel.sh",
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798354966,
-   "start": 1798357034
+   "start": 1798357034,
+   "slut": 1798357061,
+   "kod": 0
   },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
