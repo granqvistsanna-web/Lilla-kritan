@@ -1,5 +1,5 @@
 {
- "at": 1798394016,
+ "at": 1798394038,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -30,14 +30,6 @@
    "vad": "render",
    "koad": 1798391808,
    "start": 1798393945
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798391842,
-   "start": 1798392187,
-   "slut": 1798392249,
-   "kod": 0
   },
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
@@ -141,7 +133,9 @@
    "text": "prov.sh",
    "vad": "render",
    "koad": 1798393953,
-   "start": 1798394013
+   "start": 1798394013,
+   "slut": 1798394038,
+   "kod": 0
   },
   {
    "text": "rendera-brasilia.sh",
