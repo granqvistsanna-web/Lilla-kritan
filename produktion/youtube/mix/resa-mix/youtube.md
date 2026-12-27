@@ -1,4 +1,4 @@
-# YouTube – Resa med bussen (mixen av Kritans resa)
+# YouTube – Resa med nallen (mixen av Kritans resa)
 
 **Offentlig på YouTube sedan 27 dec 2026 kl. 12:45:** https://youtu.be/ClEwED6OHsQ (utkast 4). De gamla, https://youtu.be/ejnt8f_s4VE och https://youtu.be/WPkts_qOK4U, är privata.
 
@@ -11,7 +11,7 @@ Skriven av Claude 2026-12-25. Mixen är godkänd av Sanna 2026-12-25; uppladdad 
 ## Titel
 
 ```
-Resa med bussen 🚌🦁 | Lär dig djuren, pussel och gissa | Tecknat för barn på svenska | Lilla Kritan
+Resa med nallen 🚌🦁 | Lär dig djuren, pussel och gissa | Tecknat för barn på svenska | Lilla Kritan
 ```
 
 ## Beskrivning
