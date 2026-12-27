@@ -1,5 +1,5 @@
 {
- "at": 1798399611,
+ "at": 1798399896,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -10,14 +10,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798393478
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798397168,
-   "start": 1798397334,
-   "slut": 1798397506,
-   "kod": 0
   },
   {
    "text": "rendera-brasilia.sh",
@@ -127,7 +119,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798398821,
-   "start": 1798399242
+   "start": 1798399242,
+   "slut": 1798399895,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
