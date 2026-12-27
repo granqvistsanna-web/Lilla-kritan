@@ -1,5 +1,5 @@
 {
- "at": 1798391727,
+ "at": 1798391809,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -27,14 +27,8 @@
    "text": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-snabb-2.mp4",
    "vad": "render",
    "koad": 1798388052,
-   "start": 1798391454
-  },
-  {
-   "text": "rendera-stockholm.sh",
-   "vad": "render",
-   "koad": 1798388344,
-   "start": 1798388855,
-   "slut": 1798388916,
+   "start": 1798391454,
+   "slut": 1798391808,
    "kod": 0
   },
   {
