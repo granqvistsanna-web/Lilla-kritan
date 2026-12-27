@@ -1,18 +1,10 @@
 {
- "at": 1798389840,
+ "at": 1798390123,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/fframes",
-   "vad": "render",
-   "koad": 1798385673,
-   "start": 1798387207,
-   "slut": 1798387321,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
@@ -124,7 +116,9 @@
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
    "koad": 1798388361,
-   "start": 1798388918
+   "start": 1798388918,
+   "slut": 1798390122,
+   "kod": 0
   },
   {
    "text": "rendera-kopenhamn.sh",
