@@ -1,5 +1,5 @@
 {
- "at": 1798385592,
+ "at": 1798385673,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798381726,
    "start": 1798383697,
    "slut": 1798384149,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/fframes",
-   "vad": "render",
-   "koad": 1798382149,
-   "start": 1798383852,
-   "slut": 1798384103,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
    "koad": 1798384103,
-   "start": 1798385592
+   "start": 1798385592,
+   "slut": 1798385673,
+   "kod": 0
   },
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb-7.mp4",
