@@ -1,22 +1,6 @@
 {
- "at": 1798376578,
+ "at": 1798376703,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "kort bit",
-   "koad": 1798373583,
-   "start": 1798374957,
-   "slut": 1798375158,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
-   "vad": "render",
-   "koad": 1798373617,
-   "start": 1798373633,
-   "slut": 1798375031,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet",
    "vad": "render",
@@ -130,13 +114,17 @@
    "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
    "vad": "render",
    "koad": 1798376142,
-   "start": 1798376353
+   "start": 1798376353,
+   "slut": 1798376702,
+   "kod": 0
   },
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798376187,
-   "start": 1798376383
+   "start": 1798376383,
+   "slut": 1798376702,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
