@@ -1,18 +1,10 @@
 {
- "at": 1798382598,
+ "at": 1798382630,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798376578,
-   "start": 1798378042,
-   "slut": 1798378380,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet",
@@ -211,7 +203,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-en-qa3.mp4",
    "vad": "render",
    "koad": 1798381818,
-   "start": 1798382149
+   "start": 1798382149,
+   "slut": 1798382629,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
