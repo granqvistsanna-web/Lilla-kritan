@@ -1,5 +1,5 @@
 {
- "at": 1798407050,
+ "at": 1798407307,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798406137,
    "start": 1798406137,
    "slut": 1798406285,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798406150,
-   "start": 1798406151,
-   "slut": 1798406235,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798406986,
-   "start": 1798406986
+   "start": 1798406986,
+   "slut": 1798407306,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/aldre/avsnitt-091-202612272224-loudnorm.mp4",
