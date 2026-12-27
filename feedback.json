@@ -28997,9 +28997,10 @@
    "i-koden"
   ],
   "note": "improve sleeping position and kudde, use the madrass bed kudde",
-  "fixed": false,
+  "fixed": true,
   "at": 1798279067510,
-  "render": "2026-12-26 02:25"
+  "render": "2026-12-26 02:25",
+  "fixedAt": 1798385922068
  },
  "nb8dadf092my4ehtsk": {
   "ep": "dinoland-4-dal",
