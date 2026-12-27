@@ -25707,9 +25707,12 @@
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/134-1227-2158-1.jpg"
    }
   ],
-  "rendered": "2026-12-27 21:58 (bara bilderna: figurer och lager, ingen film än)",
-  "status": "pagar",
-  "name": "134 Bussen till London"
+  "rendered": "2026-12-28 00:15 (förhandsvisning utan röst, Malins rader som text)",
+  "status": "granska",
+  "name": "134 Bussen till London",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/134-1228-0014.mp4",
+  "duration": 292.1,
+  "file": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning-text.mp4"
  },
  "ABC-v4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-v4-1227-2213.mp4",
