@@ -1,5 +1,5 @@
 {
- "at": 1798361750,
+ "at": 1798361757,
  "jobb": [
   {
    "text": "rendera-stockholm.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
-   "koad": 1798361724
+   "koad": 1798361724,
+   "start": 1798361756
   }
  ]
 }
