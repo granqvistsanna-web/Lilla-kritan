@@ -1,5 +1,5 @@
 {
- "at": 1798310421,
+ "at": 1798350024,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798305872,
    "start": 1798309335,
    "slut": 1798309903,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten --en",
-   "vad": "kort bit",
-   "koad": 1798308601,
-   "start": 1798309419,
-   "slut": 1798309518,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
    "vad": "render",
    "koad": 1798310397,
-   "start": 1798310397
+   "start": 1798310397,
+   "slut": 1798350024,
+   "kod": 0
   }
  ]
 }
