@@ -1,18 +1,10 @@
 {
- "at": 1798386961,
+ "at": 1798387199,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg8.mp4",
-   "vad": "render",
-   "koad": 1798382891,
-   "start": 1798384652,
-   "slut": 1798384951,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-fotter.mp4",
@@ -122,7 +114,9 @@
    "text": "rendera-kopenhamn.sh",
    "vad": "render",
    "koad": 1798385165,
-   "start": 1798386955
+   "start": 1798386955,
+   "slut": 1798387199,
+   "kod": 0
   },
   {
    "text": "rendera-stockholm.sh",
