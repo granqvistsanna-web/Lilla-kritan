@@ -29049,9 +29049,10 @@
   "sec": 72,
   "tags": [],
   "note": "polish tröja animation and improve",
-  "fixed": false,
+  "fixed": true,
   "at": 1798288787842,
-  "render": "2026-12-26 06:27 (QA 26/12: skuggorna under tröjan, tåget och tutan i väskan ligger nu under sakerna, inte bakom orden. Inget annat är ändrat. Rösten är inte inspelad än.)"
+  "render": "2026-12-26 06:27 (QA 26/12: skuggorna under tröjan, tåget och tutan i väskan ligger nu under sakerna, inte bakom orden. Inget annat är ändrat. Rösten är inte inspelad än.)",
+  "fixedAt": 1798401471741
  },
  "z32mhutlcvmy4git5b": {
   "ep": "077-ny",
