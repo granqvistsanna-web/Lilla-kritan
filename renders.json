@@ -1,5 +1,5 @@
 {
- "at": 1798357296,
+ "at": 1798357309,
  "jobb": [
   {
    "text": "produktion/youtube/mix/resa-mix",
@@ -122,7 +122,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798357052
+   "koad": 1798357052,
+   "start": 1798357308
   },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
