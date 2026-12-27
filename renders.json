@@ -1,5 +1,5 @@
 {
- "at": 1798384823,
+ "at": 1798384846,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798378924,
    "start": 1798382872,
    "slut": 1798383000,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798379135,
-   "start": 1798382933,
-   "slut": 1798382959,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/alfabet",
    "vad": "render",
    "koad": 1798383018,
-   "start": 1798384823
+   "start": 1798384823,
+   "slut": 1798384846,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-fotter.mp4",
