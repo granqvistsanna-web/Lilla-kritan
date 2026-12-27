@@ -1,5 +1,5 @@
 {
- "at": 1798404636,
+ "at": 1798404638,
  "jobb": [
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
@@ -132,6 +132,11 @@
    "start": 1798404594,
    "slut": 1798404624,
    "kod": 0
+  },
+  {
+   "text": "klipp2.sh",
+   "vad": "render",
+   "koad": 1798404637
   }
  ]
 }
