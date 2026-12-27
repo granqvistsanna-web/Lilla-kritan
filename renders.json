@@ -1,5 +1,5 @@
 {
- "at": 1798364122,
+ "at": 1798364372,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -137,11 +137,6 @@
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798363061
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798363652
   }
  ]
 }
