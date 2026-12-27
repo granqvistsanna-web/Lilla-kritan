@@ -1,5 +1,5 @@
 {
- "at": 1798350764,
+ "at": 1798350824,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -31,14 +31,6 @@
    "koad": 1798309745,
    "start": 1798309956,
    "slut": 1798310035,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v4.mp4",
-   "vad": "render",
-   "koad": 1798309752,
-   "start": 1798309752,
-   "slut": 1798309835,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798350564,
-   "start": 1798350763
+   "start": 1798350763,
+   "slut": 1798350824,
+   "kod": 0
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
