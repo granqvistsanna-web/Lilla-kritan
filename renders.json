@@ -1,10 +1,11 @@
 {
- "at": 1798399896,
+ "at": 1798399897,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798393331
+   "koad": 1798393331,
+   "start": 1798399896
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
