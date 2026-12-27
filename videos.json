@@ -25421,5 +25421,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-ogon.mp4",
   "status": "granska",
   "name": "106 Bussen till isen, mjukare ögon"
+ },
+ "dinoland-5-introljud": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-5-introljud-1227-1320.mp4",
+  "duration": 36.0,
+  "rendered": "2026-12-27 13:20 (Som nu, A utan oj, B mjukt oo. 12 s var. Välj A eller B)",
+  "file": "produktion/da2/dinon-vill-bada/introljud-prov.mp4",
+  "status": "granska",
+  "name": "Dinoland 5: ljudet vid 0:07 (prov)"
  }
 }
