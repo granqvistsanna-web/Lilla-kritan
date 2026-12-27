@@ -25712,5 +25712,20 @@
   "file": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-snabb.mp4",
   "status": "pagar",
   "name": "ABC väska V"
+ },
+ "098-miniatyr": {
+  "stills": [
+   {
+    "label": "svensk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-miniatyr-1227-2225-1.png"
+   },
+   {
+    "label": "engelsk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-miniatyr-1227-2225-2.png"
+   }
+  ],
+  "rendered": "2026-12-27 22:25",
+  "status": "granska",
+  "name": "098 Traktorn drar loss vagnen: miniatyr, förslag"
  }
 }
