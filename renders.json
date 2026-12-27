@@ -1,5 +1,5 @@
 {
- "at": 1798355486,
+ "at": 1798355497,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
@@ -136,6 +136,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798354966
+  },
+  {
+   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
+   "vad": "render",
+   "koad": 1798355497
   }
  ]
 }
