@@ -1,18 +1,10 @@
 {
- "at": 1798387646,
+ "at": 1798387711,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-j7.mp4",
-   "vad": "render",
-   "koad": 1798383855,
-   "start": 1798385479,
-   "slut": 1798385714,
-   "kod": 0
   },
   {
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb-7.mp4",
@@ -135,7 +127,9 @@
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798386959,
-   "start": 1798387411
+   "start": 1798387411,
+   "slut": 1798387710,
+   "kod": 0
   },
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
