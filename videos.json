@@ -25635,5 +25635,13 @@
   "file": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
   "status": "pagar",
   "name": "Bussen till Berlin"
+ },
+ "080-en-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/080-en-ny-1227-1842.mp4",
+  "duration": 297.6,
+  "rendered": "2026-12-27 18:43 (Rättad som den svenska 26/12: leoparden är hel i bild (1:10, 1:48, 2:00, 2:38, 4:01), alla fem plantor syns (1:05), hatten kapas inte (2:37), röda fågeln flyger framåt (3:05), solen sjunker hela tiden (3:15), moroten bärs snett (3:47), ladan går inte genom leoparden när boken stängs (4:43). Nytt prenumerera-kort. Samma röst, ljud och tider som förut.)",
+  "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-en-qa.mp4",
+  "status": "granska",
+  "name": "080 The Leopard Grows Carrots (EN, rättad)"
  }
 }
