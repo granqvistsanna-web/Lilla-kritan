@@ -28,7 +28,14 @@ impl Djur {
 /// från sidan: var djuren står (räven, grisen, älgen), helbilden och golvets saker
 const X: [f64; 3] = [-720., 0., 690.];
 const HEL: [f64; 3] = [0., -330., 0.62];
-const FAGELGUL: &str = "#F2C14E";
+/// fågelns underlägg: turkos, så att det syns mot dukens ränder, mot den gula bilden uppifrån och under den röda fågeln
+const FAGELFARG: &str = "#49BFB3";
+/// halvnära: grisen, älgen, fatet mellan dem och fågelns plats till höger (räven är utanför bild)
+const NARA: [f64; 3] = [782., -280., 0.85];
+/// närbilden på fågelns plats
+const FNARA: [f64; 3] = [1200., 110., 3.2];
+/// så långt till höger om sin plats stannar älgen när den bär något högt i handen: saken hålls 397 px till vänster om älgen och ska gå fri från grisen
+const BAR: f64 = 330.;
 /// uppifrån: underläggens mitt, brickornas rad, underläggens rad och raden med det som inte är utdelat
 const OX4: [f64; 4] = [590., 1000., 1410., 1735.];
 const OX3: [f64; 4] = [690., 1100., 1510., 0.];
@@ -45,8 +52,10 @@ fn stund(x: f64, a: f64, b: f64, d: f64) -> f64 { ut(x, a, a + d) * (1. - ut(x, 
 fn lin(x: f64, a: f64, b: f64) -> f64 { ((x - a) / (b - a)).clamp(0., 1.) }
 /// ett litet hopp som börjar på s0 (0,5 s, h riggpx)
 fn hopp(q: &mut Fig, s: f64, s0: f64, h: f64) { let l = (s - s0) / 0.5; if (0. ..1.).contains(&l) { q.p.lyft -= 4. * h * l * (1. - l); q.p.strack += 0.03 * (PI * l).sin(); } }
-/// saken som hoppar på sitt ord uppifrån: (flytt i y, skala)
-fn skutt(t: f64, t0: f64) -> (f64, f64) { let l = (t - t0) / 0.4; if (0. ..1.).contains(&l) { let k = 4. * l * (1. - l); (-22. * k, 1. + 0.12 * k) } else { (0., 1.) } }
+/// saken som hoppar på sitt ord uppifrån: (flytt i y, skala). h: hur stort hoppet är (1 = 22 px och 12 %)
+fn skutt(t: f64, t0: f64, h: f64) -> (f64, f64) { let l = (t - t0) / 0.4; if (0. ..1.).contains(&l) { let k = 4. * l * (1. - l) * h; (-22. * k, 1. + 0.12 * k) } else { (0., 1.) } }
+/// sakerna uppifrån hoppar högt på sitt räkneord; arkets stora märken hoppar lite
+const ORD: f64 = 1.8;
 
 /// djuret med fötterna i (q.x, q.y), k gånger sin vanliga storlek
 fn djur<'a>(c: C<'_, 'a, '_>, d: Djur, q: &Fig, k: f64, z: f64, t: f64) -> S<'a> {
@@ -82,15 +91,16 @@ fn fagel_min<'a>(c: C<'_, 'a, '_>, x: f64, y: f64, s: f64, v: f64, blink: f64, f
         <path d={bryn} fill="none" stroke="#2B2321" stroke-width="8" stroke-linecap="round" opacity={ledsen} />
     </g>)
 }
-/// fågelns plats på duken (kritan ritar den i v5) och var fågeln och dess bulle står; fatet står mellan grisen och älgen
-const FP: [f64; 4] = [902., 136., 250., 94.];
-const FAGEL: [f64; 2] = [1085., 196.];
-const FBULLE: [f64; 2] = [965., 222.];
-const FAT: [f64; 2] = [345., 150.];
+/// fågelns plats på duken (kritan ritar den i v5): bullen ligger på den och fågeln står bakom, som djuren bakom sina underlägg.
+/// Fatet står mellan grisen och älgen, längst fram på duken där det som inte är utdelat står (som muggarnas rad i 2e), så att det inte ser ut som en fjärde plats
+const FP: [f64; 4] = [915., 112., 270., 120.];
+const FAGEL: [f64; 2] = [1140., 112.];
+const FBULLE: [f64; 2] = [1010., 218.];
+const FAT: [f64; 2] = [345., 300.];
 const BULLE: f64 = 130.;
 fn fagelplats<'a>(k: f64) -> S<'a> {
     let [x, y, w, h] = FP;
-    svgr!(<g filter="url(#rugg)" opacity={k}><rect x={x} y={y} width={w} height={h} rx="28" fill={FAGELGUL} />
+    svgr!(<g filter="url(#rugg)" opacity={k}><rect x={x} y={y} width={w} height={h} rx="28" fill={FAGELFARG} />
         <rect x={x + 12.} y={y + 10.} width={w - 24.} height={h - 20.} rx="20" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" opacity="0.6" /></g>)
 }
 
@@ -149,7 +159,7 @@ fn bricka<'a>(c: C<'_, 'a, '_>, r: &[Rigg; 3], i: usize, x: f64, vk: f64, t: f64
         let d = [Rav, Gris, Alg][i]; let (s0, fot, [hx, hy], _) = d.tal(); let k = 0.34 / s0;
         let q = Fig { f: r[i].uttryck(if vick { "ledsen" } else { "glad" }), p: r[i].pose0(), x: x - (hx - 512.) * 0.34, y: BY - (hy - fot) * 0.34 };
         djur(c, d, &q, k, 1., 0.) };
-    let farg = if i == 3 { FAGELGUL } else { [Rav, Gris, Alg][i].tal().3 };
+    let farg = if i == 3 { FAGELFARG } else { [Rav, Gris, Alg][i].tal().3 };
     let (id, url) = (format!("bricka{i}"), format!("url(#bricka{i})"));
     let streck = if vick { svgr!(<path d={format!("M{} {} q-14 22 0 44 M{} {} q-12 30 0 60 M{} {} q14 22 0 44 M{} {} q12 30 0 60", x - 106., BY - 22., x - 126., BY - 30., x + 106., BY - 22., x + 126., BY - 30.)}
         fill="none" stroke="#8A6A3A" stroke-width="6" stroke-linecap="round" opacity="0.75" />) } else { Svgr::empty() };
@@ -189,59 +199,61 @@ const ALLTID: (f64, f64) = (-10., 1e6);
 // ---- filmen i tid ----
 /// Slagen ur manuset i ordning: (namn, längd i s). Tiderna räknas om ur rösten vid grind 4.
 const SLAG: &[(&str, f64)] = &[
-    ("a1", 4.5), ("a2", 5.0), ("a3", 5.5), ("a4", 8.5),
-    ("1a", 5.0), ("1b", 3.5), ("1c", 4.0), ("1d", 2.5), ("1e", 8.5), ("1q", 7.0), ("1r", 10.5), ("1x", 8.0), ("1y", 5.5), ("1z", 7.5), ("1f", 4.0),
-    ("2a", 7.0), ("2b", 3.0), ("2c", 5.0), ("2d", 2.5), ("2e", 6.5), ("2q", 6.0), ("2r", 11.5), ("2f", 4.0),
+    ("a1", 4.5), ("a2", 5.5), ("a3", 6.0), ("a4", 8.5),
+    ("1a", 5.0), ("1b", 3.5), ("1c", 4.0), ("1d", 2.5), ("1e", 8.7), ("1q", 7.0), ("1r", 10.5), ("1x", 8.4), ("1y", 5.8), ("1z", 7.5), ("1f", 4.0),
+    ("2a", 7.0), ("2b", 3.0), ("2c", 5.0), ("2d", 2.5), ("2e", 7.0), ("2q", 6.0), ("2r", 11.5), ("2f", 4.0),
     ("3a", 5.5), ("3b", 3.0), ("3c", 4.5), ("3d", 2.5), ("3q", 7.5), ("3r", 14.0),
-    ("v1", 6.0), ("v2", 4.5), ("v3", 6.5), ("v4", 7.0), ("v5", 8.0), ("v6", 8.5), ("v7", 6.0),
-    ("s1", 11.0), ("s2", 8.0), ("h1", 6.5),
+    ("v1", 5.8), ("v2", 4.5), ("v3", 7.0), ("v4", 7.2), ("v5", 7.8), ("v6", 8.5), ("v7", 7.6),
+    ("s1", 11.0), ("s2", 8.0), ("h1", 8.2),
 ];
 /// Malins repliker som textremsa: (slag, s in i slaget, texten). Rörelsen först, repliken 0,4–0,8 s efter.
 const TEXT: &[(&str, f64, &str)] = &[
-    ("a1", 2.2, "Hej, älgen!"), ("a2", 3.3, "Hej, räven! Hej, grisen!"), ("a3", 1.5, "Nu blir det fika!"), ("a3", 3.5, "Älgen ska duka."),
+    ("a1", 2.2, "Hej, älgen!"), ("a2", 3.75, "Hej, räven! Hej, grisen!"), ("a3", 2.0, "Nu blir det fika!"), ("a3", 4.0, "Älgen ska duka."),
     ("a4", 0.4, "Hur många ska fika?"), ("a4", 3.0, "Ett."), ("a4", 4.0, "Två."), ("a4", 5.0, "Tre."), ("a4", 6.4, "Tre djur!"),
-    ("1a", 3.3, "Vad hämtar älgen?"), ("1c", 2.2, "Tallrikar!"), ("1e", 1.9, "En tallrik till räven."), ("1e", 3.8, "En tallrik till grisen."),
+    ("1a", 3.3, "Vad hämtar älgen?"), ("1c", 2.2, "Tallrikar!"), ("1e", 2.5, "En tallrik till räven."), ("1e", 4.6, "En tallrik till grisen."),
     ("1q", 0.6, "Tre djur. Räcker tallrikarna?"),
     ("1r", 0.5, "Ett."), ("1r", 1.5, "Två."), ("1r", 2.9, "Två tallrikar."), ("1r", 7.8, "Nej! Det räcker inte."),
-    ("1x", 1.4, "Oj! Älgen har ingen tallrik."), ("1x", 4.7, "Älgen glömde sig själv!"),
-    ("1y", 4.2, "En tallrik till!"), ("1z", 3.0, "Tre djur. Tre tallrikar."), ("1z", 5.4, "Lika många!"),
+    ("1x", 1.4, "Oj! Älgen har ingen tallrik."), ("1x", 5.6, "Älgen glömde sig själv!"),
+    ("1y", 4.3, "En tallrik till!"), ("1z", 3.0, "Tre djur. Tre tallrikar."), ("1z", 5.4, "Lika många!"),
     ("2a", 0.6, "Räven, grisen … och älgen!"), ("2a", 4.6, "Vad hämtar älgen nu?"), ("2c", 2.4, "Muggar! På hornen!"),
     ("2q", 0.6, "Räcker muggarna?"), ("2r", 0.5, "Ett."), ("2r", 1.3, "Två."), ("2r", 2.1, "Tre."), ("2r", 3.4, "Tre muggar!"), ("2r", 9.4, "Ja! En till var och en!"),
     ("3a", 1.0, "Mmm. Vad luktar så gott?"), ("3c", 2.6, "Bullar!"), ("3q", 0.6, "Räcker bullarna?"),
     ("3r", 0.5, "Ett."), ("3r", 1.3, "Två."), ("3r", 2.1, "Tre."), ("3r", 2.9, "Fyra."), ("3r", 4.2, "Fyra bullar!"), ("3r", 9.7, "Ja! En till var och en!"), ("3r", 11.8, "Och en över!"),
-    ("v1", 1.6, "Vem ska ha den sista bullen?"), ("v2", 1.7, "En liten fågel!"), ("v3", 0.8, "Fågeln har ingen bulle."), ("v3", 3.4, "Fågeln blir lite ledsen."),
-    ("v4", 4.7, "Älgen ger bullen till fågeln."), ("v5", 2.6, "Kritan ritar en plats till fågeln."), ("v5", 5.6, "Tack, kritan!"),
-    ("v6", 3.0, "Fyra bullar. Fyra som fikar."), ("v6", 5.8, "Lika många!"), ("v7", 2.9, "Mums!"),
+    ("v1", 1.7, "Vem ska ha den sista bullen?"), ("v2", 1.7, "En liten fågel!"), ("v3", 1.7, "Fågeln har ingen bulle."), ("v3", 4.3, "Fågeln blir lite ledsen."),
+    ("v4", 4.5, "Älgen ger bullen till fågeln."), ("v5", 2.6, "Kritan ritar en plats till fågeln."), ("v5", 6.2, "Tack, kritan!"),
+    ("v6", 3.0, "Fyra bullar. Fyra som fikar."), ("v6", 5.8, "Lika många!"), ("v7", 2.7, "Mums!"),
     ("s1", 1.0, "En gång till!"), ("s1", 4.0, "Tre tallrikar."), ("s1", 5.6, "Tre muggar."), ("s1", 7.2, "Fyra bullar."), ("s2", 0.4, "Var är det fyra?"), ("s2", 4.8, "Där! Fyra bullar."),
-    ("h1", 0.8, "Hej då, älgen!"), ("h1", 3.2, "Hej då, räven och grisen!"),
+    ("h1", 0.8, "Hej då, älgen!"), ("h1", 2.6, "Hej då, räven och grisen!"), ("h1", 5.5, "Hej då, lilla fågeln!"),
 ];
-/// Ljuden ur ljudbanken (assets/ljud/effekter/): (slag, s, fil, volym, längd i s eller 0 för hela)
+/// Ljuden ur ljudbanken (assets/ljud/effekter/): (slag, s, fil, volym, längd i s eller 0 för hela).
+/// Ett djurljud i taget, och aldrig under Malins replik: `python3 ljudkrock.py` skriver ut de ljud som krockar
 const LJUDEN: &[(&str, f64, &str, f32, f64)] = &[
-    ("a2", 2.1, "noff-glad/noff-glad-1", 0.35, 0.), ("a2", 2.8, "rav-gullig/rav-gullig-1", 0.35, 0.),
+    ("a2", 2.1, "noff-glad/noff-glad-2", 0.35, 0.), ("a2", 3.0, "rav-gullig/rav-gullig-1", 0.35, 0.),
     ("1b", 0.4, "skrammel/skrammel-1", 0.3, 2.2), ("1b", 1.6, "glas-klirr/glas-klirr-1", 0.25, 0.),
-    ("1e", 1.5, "mugg-klink/mugg-klink-1", 0.35, 0.), ("1e", 3.4, "mugg-klink/mugg-klink-2", 0.35, 0.),
+    ("1e", 2.0, "mugg-klink/mugg-klink-1", 0.35, 0.), ("1e", 4.1, "mugg-klink/mugg-klink-2", 0.35, 0.),
     ("1r", 4.2, "krita-ritar/krita-ritar-1", 0.3, 1.2), ("1r", 5.8, "krita-ritar/krita-ritar-2", 0.3, 1.2),
     ("1y", 1.5, "glas-klirr/glas-klirr-1", 0.25, 0.), ("1y", 3.9, "mugg-klink/mugg-klink-1", 0.35, 0.), ("1z", 0.6, "krita-ritar/krita-ritar-3", 0.3, 1.2),
     ("2b", 0.3, "skrammel/skrammel-2", 0.3, 1.2), ("2b", 1.3, "mugg-klink/mugg-klink-3", 0.3, 0.), ("2b", 1.7, "mugg-klink/mugg-klink-4", 0.3, 0.), ("2b", 2.1, "mugg-klink/mugg-klink-3", 0.3, 0.),
     ("2c", 1.0, "mugg-klink/mugg-klink-4", 0.2, 0.), ("2c", 1.9, "mugg-klink/mugg-klink-3", 0.2, 0.), ("2c", 2.8, "mugg-klink/mugg-klink-4", 0.2, 0.),
-    ("2e", 1.8, "mugg-klink/mugg-klink-1", 0.35, 0.), ("2e", 2.8, "mugg-klink/mugg-klink-2", 0.35, 0.), ("2e", 3.8, "mugg-klink/mugg-klink-1", 0.35, 0.),
-    ("2e", 4.3, "rav-gullig/rav-gullig-2", 0.3, 0.), ("2e", 4.5, "noff-glad/noff-glad-2", 0.3, 0.),
+    ("2e", 1.45, "mugg-klink/mugg-klink-1", 0.35, 0.), ("2e", 2.92, "mugg-klink/mugg-klink-2", 0.35, 0.), ("2e", 4.65, "mugg-klink/mugg-klink-1", 0.35, 0.),
+    ("2e", 5.3, "noff-glad/noff-glad-1", 0.3, 0.),
     ("2r", 5.0, "krita-ritar/krita-ritar-1", 0.3, 0.7), ("2r", 6.4, "krita-ritar/krita-ritar-2", 0.3, 0.7), ("2r", 7.8, "krita-ritar/krita-ritar-3", 0.3, 0.7),
-    ("3a", 0.3, "nos/nos-1", 0.35, 0.), ("3b", 0.4, "nos/nos-1", 0.3, 0.), ("3b", 1.5, "skrammel/skrammel-1", 0.3, 1.4),
+    ("3a", 0.3, "nos/nos-1", 0.35, 0.6), ("3b", 0.4, "nos/nos-1", 0.3, 0.), ("3b", 1.5, "skrammel/skrammel-1", 0.3, 1.4),
     ("3r", 6.45, "krita-ritar/krita-ritar-1", 0.3, 0.55), ("3r", 7.7, "krita-ritar/krita-ritar-2", 0.3, 0.55), ("3r", 8.95, "krita-ritar/krita-ritar-3", 0.3, 0.55),
-    ("v2", 0.3, "fagel-pip/fagel-pip-1", 0.35, 0.), ("v3", 1.4, "fagel-ledsen/fagel-ledsen-1", 0.35, 0.), ("v4", 3.9, "fagel-pip/fagel-pip-2", 0.3, 0.),
-    ("v5", 0.6, "krita-ritar/krita-ritar-4", 0.3, 1.6), ("v5", 5.3, "fagel-pip/fagel-pip-3", 0.35, 0.), ("v6", 0.6, "krita-ritar/krita-ritar-1", 0.3, 1.2),
-    ("v7", 1.0, "mums/mums-1", 0.35, 0.), ("v7", 1.6, "noff-mums/noff-mums-1", 0.3, 0.), ("h1", 1.6, "fagel-pip/fagel-pip-1", 0.3, 0.),
+    ("v2", 0.3, "fagel-pip/fagel-pip-1", 0.35, 0.), ("v3", 0.5, "fagel-ledsen/fagel-ledsen-1", 0.35, 0.), ("v4", 4.0, "fagel-pip/fagel-pip-2", 0.3, 0.),
+    ("v5", 0.6, "krita-ritar/krita-ritar-4", 0.3, 1.6), ("v5", 5.6, "fagel-pip/fagel-pip-3", 0.35, 0.), ("v6", 0.6, "krita-ritar/krita-ritar-1", 0.3, 1.2),
+    ("v7", 1.3, "noff-mums/noff-mums-1", 0.3, 0.), ("v7", 7.0, "fagel-pip/fagel-pip-2", 0.3, 0.), ("h1", 4.8, "fagel-pip/fagel-pip-1", 0.3, 0.),
 ];
-/// älgens ljud, som i ABC väska B (gasp, fniss, ooh, mmm, bett)
+/// älgens ljud, som i ABC väska B (fniss, ooh, mmm, bett). `gasp-1` och `gasp-2` i ljudbanken är tysta filer och `fniss-1`–`3` är platshållare:
+/// älgen har inget ljud när den blir förvånad i 1x (Malin säger "Oj!"), och fnisset är `fniss-6` och `fniss-8`
 const ALGEN: &[(&str, f64, &str, f32, f64)] = &[
-    ("a3", 1.0, "ooh/ooh-1", 0.35, 0.), ("1x", 0.9, "gasp/gasp-1", 0.3, 0.), ("1x", 4.2, "fniss/fniss-2", 0.4, 0.),
-    ("v1", 0.4, "ooh/ooh-2", 0.35, 0.), ("v4", 2.3, "fniss/fniss-1", 0.35, 0.),
-    ("v7", 0.95, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 1.9, "mmm/mmm-3", 0.35, 0.), ("v7", 3.45, "bett-saftigt/bett-saftigt-1", 0.45, 0.),
+    ("a3", 1.0, "ooh/ooh-1", 0.18, 0.9), ("1x", 4.3, "fniss/fniss-6", 0.4, 0.),
+    ("v1", 0.3, "ooh/ooh-2", 0.18, 0.9), ("v4", 1.7, "fniss/fniss-8", 0.4, 0.),
+    ("v7", 0.95, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 3.45, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 4.0, "mmm/mmm-3", 0.6, 0.),
 ];
 /// stegen när någon går eller springer: (slag, från, till, s mellan stegen)
 const STEG: &[(&str, f64, f64, f64)] = &[
-    ("a1", 0.3, 1.7, 0.28), ("a2", 0.3, 2.5, 0.3), ("1a", 2.9, 4.2, 0.28), ("1c", 0.3, 1.6, 0.28), ("1e", 4.0, 4.7, 0.3), ("1y", 0.1, 1.1, 0.28), ("1y", 2.0, 3.0, 0.28),
+    ("a1", 0.3, 1.7, 0.28), ("a2", 0.3, 2.5, 0.3), ("1a", 2.9, 4.2, 0.28), ("1c", 0.3, 1.6, 0.28), ("1e", 4.6, 5.4, 0.3), ("1y", 0.1, 1.1, 0.28), ("1y", 2.0, 3.0, 0.28), ("1y", 4.4, 5.2, 0.3),
     ("2a", 4.4, 5.7, 0.28), ("2c", 0.4, 3.4, 0.45), ("3a", 3.6, 4.9, 0.28), ("3c", 0.3, 2.0, 0.3),
 ];
 /// effekterna i LJUDEN är satta mot en svag musik: allt höjs lika mycket, till nivåerna i ABC väska B (musik 0,24, effekter 0,5–0,8)
@@ -259,10 +271,15 @@ fn slag(t: f64) -> (usize, f64) {
     unreachable!()
 }
 
-/// Saken sjunker från a ner på duken vid x = ner (första 40 %) och glider sedan längs duken till b: den går aldrig framför någons kropp
+/// Saken sjunker från a ner på duken vid x = ner (första 30 %) och glider sedan längs duken till b: den går aldrig framför någons kropp
 fn glid(a: [f64; 2], ner: f64, b: [f64; 2], k: f64) -> [f64; 2] {
-    let (f, g) = (ut(k, 0., 0.4), 1. - (1. - lin(k, 0.4, 1.)).powi(2));
-    [mix(mix(a[0], ner, f), b[0], g), mix(a[1], b[1], f) - 60. * (PI * lin(k, 0., 0.4)).sin()]
+    let (f, g) = (ut(k, 0., 0.3), 1. - (1. - lin(k, 0.3, 1.)).powi(2));
+    [mix(mix(a[0], ner, f), b[0], g), mix(a[1], b[1], f) - 60. * (PI * lin(k, 0., 0.3)).sin()]
+}
+/// Muggen i 2e: glider längs hornen ut över spetsen (till k1), faller rakt ner utanför älgen till duken (till k2) och glider längs duken till b
+fn av_hornet(a: [f64; 2], spets: f64, b: [f64; 2], k: f64, [k1, k2]: [f64; 2]) -> [f64; 2] {
+    let fall = lin(k, k1, k2);
+    [mix(mix(a[0], spets, ut(k, 0., k1)), b[0], 1. - (1. - lin(k, k2, 1.)).powi(2)), mix(a[1] - 24. * (PI * lin(k, 0., k1)).sin(), b[1], fall * fall)]
 }
 /// hur mycket älgen trycker ihop sig när den bugar i 2e (delen av sin höjd)
 const BUG: f64 = 0.15;
@@ -272,8 +289,8 @@ const MAGE: f64 = 700.;
 const BETT: f64 = 115.;
 /// muggarna på älgen (två på hornen, en på huvudet): riggens punkt och muggens lutning
 const HORN: [(f64, f64, f64); 3] = [(292., 262., -16.), (512., 238., 3.), (724., 262., 16.)];
-/// muggarnas rad på duken i 2e, innan de har fått sin plats
-const RAD: [f64; 3] = [-260., 0., 260.];
+/// muggarnas rad på duken i 2e, mellan grisen och älgen, innan de har fått sin plats. De faller i luckan mellan grisens och älgens tassar (älgen står BAR till höger om sin plats)
+const RAD: [f64; 3] = [220., 370., 520.];
 
 enum Bak { Rum([f64; 3]), Duk, Papper }
 /// från sidan: kameran, de tre (None = inte i bild), det som ligger dukat och lagren bakom och framför djuren
@@ -329,12 +346,20 @@ impl Film {
         (q, p)
     }
 
+    /// klövarna om bullen framför magen (ta 0–1, riggens pose "magen"), flyttade dy riggpx (uppåt negativt, -BETT är vid munnen). Ger också bullens botten i världen
+    fn haller(&self, d: Djur, mut q: Fig, ta: f64, dy: f64, w: f64) -> (Fig, [f64; 2]) {
+        let (s0, fot, ..) = d.tal();
+        q.p = self.bp(d, &q.p, "magen", ta); q.p.klapp = (KLAPP + (BULLE - w) / 2.) * ta; q.p.arm_y = dy;
+        let hand = [q.x, (MAGE + dy - fot) * s0 * (1. + q.p.strack.min(0.)) + q.p.lyft];
+        (q, hand)
+    }
+
     /// Bilden från sidan i slaget `namn`, s in i det (t = filmens tid)
     fn sida<'a>(&self, c: C<'_, 'a, '_>, namn: &str, s: f64, t: f64) -> (Bak, Vec<S<'a>>, Vec<S<'a>>) {
         let i = ix(namn); let ef = |n: &str| i > ix(n);
         let ra = &self.r[2];
         let sta = |d: Djur, min: &str, titt: [f64; 2]| self.sta(d, min, titt, t);
-        let horn = |e: &Fig| [e.x + 214., -ella::FOTTER + 176. + e.p.lyft];
+        let horn = |e: &Fig| [e.x + 214., (176. - ella::FOTTER) * (1. + e.p.strack.min(0.)) + e.p.lyft];
         let mut sc = Sida { kam: HEL, fig: [Some(sta(Rav, "glad", [0., 0.])), Some(sta(Gris, "glad", [0., 0.])), Some(sta(Alg, "glad", [0., 0.]))],
             lagt: [if ef("1y") { 3 } else if ef("1e") { 2 } else { 0 }, if ef("2r") { 3 } else { 0 }, if ef("v7") { 0 } else if ef("3r") { 3 } else { 0 }],
             bulle_w: BULLE, fat: ef("3r").then_some(if ef("v4") { 0 } else { 1 }), plats4: if ef("v5") { 1. } else { 0. }, fagel: None, fbulle: if ef("v4") && !ef("v7") { BULLE } else { 0. },
@@ -350,13 +375,14 @@ impl Film {
             }
             "a2" => {   // grisen och räven kommer in från vänster med var sitt lilla hopp (grisen först, så går ingen genom den andra)
                 let mut b = self.ga(sta(Gris, "glad", [8., 0.]), Gris, -1950., X[1], s, 0.2, 1.9, 1.5, 1.); hopp(&mut b, s, 2.1, 60.);
-                let mut a = self.ga(sta(Rav, "glad", [8., 0.]), Rav, -1950., X[0], s, 1.3, 2.5, 1.5, 1.); hopp(&mut a, s, 2.8, 60.);
+                let mut a = self.ga(sta(Rav, "glad", [8., 0.]), Rav, -1950., X[0], s, 1.3, 2.5, 1.5, 1.); hopp(&mut a, s, 3.0, 60.);
                 sc.fig = [Some(a), Some(b), Some(sta(Alg, "glad", [-10., 0.]))];
             }
             "a3" => {   // älgen ser på den tomma duken och blir jätteglad
                 let mut e = sta(Alg, "glad", [0., 0.]); let ned = stund(s, 0.2, 1.3, 0.4);
                 e.f.titt = [-6. * ned, 10. * ned]; e.f = self.bl(Alg, &e.f, "jatteglad", stund(s, 1.0, 5.2, 0.3)); hopp(&mut e, s, 1.1, 50.);
                 sc.fig[2] = Some(e);
+                let titt = [10. - 4. * ned, 9. * ned]; sc.fig[0] = Some(sta(Rav, "glad", titt)); sc.fig[1] = Some(sta(Gris, "glad", titt));
             }
             "a4" => {   // djuren hoppar på sitt ord, från vänster, och märket slås upp: 1, 2, 3
                 for (n, d) in [Rav, Gris, Alg].into_iter().enumerate() {
@@ -389,40 +415,41 @@ impl Film {
             }
             "1c" | "1d" => {   // älgen springer in med två tallrikar i en stapel högt i handen, bromsar, stapeln svajar; 1d: närbild
                 let u = if namn == "1d" { 4. + s } else { s };
-                let e = self.ga(sta(Alg, "mallig", [-6., 0.]), Alg, 1950., X[2] + 190., u, 0.2, 1.6, 1.7, 1.);
+                let e = self.ga(sta(Alg, "mallig", [-6., 0.]), Alg, 1950., X[2] + BAR, u, 0.2, 1.6, 1.7, 1.);
                 let (e, h) = self.bar(e, 1.);
                 let v = if u < 1.6 { 3. * (9. * u).sin() } else { 9. * (7. * (u - 1.6)).sin() * (-1.1 * (u - 1.6)).exp() };
-                if namn == "1d" { sc.kam = [h[0] + 20., h[1] - 30., 2.]; }
+                if namn == "1d" { sc.kam = [h[0] + 350., h[1] - 40., 1.6]; }   // tallrikarna och hela älgens ansikte
                 let zz = z(&sc);
                 sc.fram.push(svgr!(<g transform={format!("rotate({v:.2} {:.1} {:.1})", h[0], h[1])}>{tallrik(c, "s1", h[0] - 6., h[1], 0., zz)}{tallrik(c, "s2", h[0] + 5., h[1] - 34., 0., zz)}</g>));
                 let titt = [10., -3.];
                 sc.fig = [Some(sta(Rav, "nyfiken", titt)), Some(sta(Gris, "nyfiken", titt)), Some(e)];
             }
-            "1e" => {   // tallrikarna landar på var sitt underlägg, klink, klink; älgen står mallig och nöjd
-                let st = ut(s, 5.0, 5.4);
+            "1e" => {   // tallrikarna landar på var sitt underlägg, klink, klink; älgen kliver fram till sin plats och står mallig och nöjd
+                let st = ut(s, 5.6, 6.0);
                 let mut e = sta(Alg, "glad", [-8., 4.]); e.f = self.bl(Alg, &e.f, "mallig", st); e.p = self.bp(Alg, &e.p, "stolt", st);
-                let e = self.ga(e, Alg, X[2] + 190., X[2], s, 4.0, 4.7, 1.5, 1.);
-                let (e, h) = self.bar(Fig { x: e.x.max(X[2]), ..e }, 1. - ut(s, 3.5, 3.9));
+                let e = self.ga(e, Alg, X[2] + BAR, X[2], s, 4.6, 5.4, 1.5, 1.);
+                let (e, h) = self.bar(e, 1. - ut(s, 4.1, 4.5));
                 // tallriken lämnar handen, sjunker ner på duken bredvid älgen och glider längs duken fram till sitt underlägg
                 let flyg = |a: [f64; 2], b: [f64; 2], k: f64| glid(a, a[0] - 40., b, k);
-                let pa = flyg([h[0] + 5., h[1] - 34.], [X[0] - 30., 226.], lin(s, 0.6, 1.5));
-                let pb = flyg([h[0] - 6., h[1]], [X[1] - 30., 226.], lin(s, 2.6, 3.4));
+                let pa = flyg([h[0] + 5., h[1] - 34.], [X[0] - 30., 226.], lin(s, 0.6, 2.0));
+                let pb = flyg([h[0] - 6., h[1]], [X[1] - 30., 226.], lin(s, 2.9, 4.1));
                 sc.fram.push(tallrik(c, "s1", pb[0], pb[1], 0., HEL[2])); sc.fram.push(tallrik(c, "s2", pa[0], pa[1], 0., HEL[2]));
-                let mut a = sta(Rav, "glad", [8., 2.]); a.f = self.bl(Rav, &a.f, "jatteglad", stund(s, 1.5, 3.0, 0.2)); hopp(&mut a, s, 1.6, 55.);
-                let mut b = sta(Gris, "glad", [8., 2.]); b.f = self.bl(Gris, &b.f, "jatteglad", stund(s, 3.4, 4.9, 0.2)); hopp(&mut b, s, 3.5, 55.);
+                let mut a = sta(Rav, "glad", [8., 2.]); a.f = self.bl(Rav, &a.f, "jatteglad", stund(s, 2.0, 3.5, 0.2)); hopp(&mut a, s, 2.1, 55.);
+                let mut b = sta(Gris, "glad", [8., 2.]); b.f = self.bl(Gris, &b.f, "jatteglad", stund(s, 4.1, 5.6, 0.2)); hopp(&mut b, s, 4.2, 55.);
                 sc.fig = [Some(a), Some(b), Some(e)];
             }
-            "1x" => {   // närbild: älgen ser ner på sitt tomma underlägg, blir förvånad, ser upp i kameran och fnissar
-                sc.kam = [470., -330., 0.9];
+            "1x" => {   // halvnära på älgen och det tomma underlägget: älgen ser ner på det, blir förvånad, ser upp i kameran och fnissar. Grisen ser också
+                sc.kam = NARA;
                 let mut e = sta(Alg, "glad", [0., 0.]); let ner = stund(s, 0.2, 4.0, 0.4);
-                e.f.titt = [-3. * ner, 13. * ner];
+                e.f.titt = [0., 13. * ner];
                 e.f = self.bl(Alg, &e.f, "overraskad", stund(s, 1.0, 4.4, 0.3)); e.f = self.bl(Alg, &e.f, "fnissig", ut(s, 4.2, 4.6));
                 if s > 4.4 { e.p.lyft -= 9. * (2. * PI * 2.6 * (s - 4.4)).sin().abs() * (1. - ut(s, 6.2, 7.2)); }
-                sc.fig[1] = Some(sta(Gris, "glad", [10., 6. * ner])); sc.fig[2] = Some(e); sc.skarm.clear();
+                let mut b = sta(Gris, "glad", mix2([10., 0.], [11., 9.], stund(s, 0.6, 4.2, 0.4))); b.f = self.bl(Gris, &b.f, "overraskad", stund(s, 1.3, 4.4, 0.3));
+                sc.fig[1] = Some(b); sc.fig[2] = Some(e); sc.skarm.clear();
             }
-            "1y" => {   // älgen springer ut, ett klirr, och är tillbaka direkt med en tallrik. Klink på det blå underlägget
+            "1y" => {   // älgen springer ut, ett klirr, och är tillbaka direkt med en tallrik. Klink på det blå underlägget, och älgen kliver fram till sin plats
                 let q = sta(Alg, "glad", [0., 0.]);
-                let e = if s < 1.5 { self.ga(q, Alg, X[2], 1950., s, 0.1, 1.2, 1.7, 1.) } else { self.ga(q, Alg, 1950., X[2], s, 1.9, 3.0, 1.7, 1.) };
+                let e = if s < 1.5 { self.ga(q, Alg, X[2], 1950., s, 0.1, 1.2, 1.7, 1.) } else if s < 4.3 { self.ga(q, Alg, 1950., X[2] + BAR, s, 1.9, 3.0, 1.7, 1.) } else { self.ga(q, Alg, X[2] + BAR, X[2], s, 4.4, 5.2, 1.5, 1.) };
                 let (e, h) = self.bar(e, if s < 1.5 { 0. } else { 1. - ut(s, 3.9, 4.3) });
                 if s >= 1.9 { let p = mix2(h, [X[2] - 30., 226.], ut(s, 3.3, 3.9)); sc.fram.push(tallrik(c, "s1", p[0], p[1], 0., HEL[2])); }
                 sc.fig[2] = (!(1.2..1.9).contains(&s)).then_some(e);
@@ -434,22 +461,23 @@ impl Film {
                     if namn == "2f" { for h0 in [0.5, 1.6, 2.7] { hopp(&mut q, s, h0 + 0.25 * n as f64, 55.); } }
                     sc.fig[n] = Some(q); }
             }
-            "2c" | "2d" | "2e" => {   // älgen kommer in sakta och rak i ryggen med tre muggar; 2d: närbild; 2e: den bugar och muggarna glider av en i taget
+            "2c" | "2d" | "2e" => {   // älgen kommer in sakta och rak i ryggen med tre muggar och stannar till höger om sin plats; 2d: närbild; 2e: halvnära, den bugar och muggarna glider av en i taget
                 let u = if namn == "2d" { 5. + s } else if namn == "2e" { 7.5 + s } else { s };
-                let mut e = self.ga(sta(Alg, "stolt", [-6., -4.]), Alg, 1950., X[2], u, 0.2, 3.4, 1.1, 0.);
-                if namn == "2e" { let bug = stund(s, 0.3, 5.2, 0.6); e.p = self.bp(Alg, &e.p, "ner", bug); e.p.strack -= BUG * bug; e.p.bred += 0.05 * bug; e.f.titt = [-6., -4. + 16. * bug]; }
-                if namn == "2d" { sc.kam = [X[2], -700., 1.5]; }
+                let mut e = self.ga(sta(Alg, "stolt", [-6., -4.]), Alg, 1950., X[2] + BAR, u, 0.2, 3.4, 1.1, 0.);
+                if namn == "2e" { let bug = stund(s, 0.3, 5.6, 0.6); e.p = self.bp(Alg, &e.p, "ner", bug); e.p.strack -= BUG * bug; e.p.bred += 0.05 * bug; e.f.titt = [-6., -4. + 16. * bug]; sc.kam = NARA; }
+                if namn == "2d" { sc.kam = [e.x, -700., 1.5]; }
                 let (zz, sving) = (z(&sc), 6. * (7.5 * u).sin() * (1. - ut(u, 3.4, 4.6)));
                 for (n, (hx, hy, v)) in HORN.into_iter().enumerate() {
                     let a = [e.x + (hx - 512.) * (1. + e.p.bred), (hy - ella::FOTTER) * (1. + e.p.strack) + e.p.lyft - 6. * e.p.upp];   // muggarna följer med ner i bugningen
-                    let k = if namn == "2e" { lin(s, 0.9 + n as f64, 1.8 + n as f64) } else { 0. };
-                    let b = [RAD[n], 305.];
-                    let p = glid(a, e.x + [-290., -290., 290.][n], b, k);   // över hornets spets, ner bredvid älgen och fram till raden
+                    // en i taget: längs hornen ut över vänster spets, rakt ner i luckan mellan grisen och älgen och längs duken till raden. Den som har längst väg på hornen får mest tid där
+                    let (t0, d, del) = [(0.9, 1.1, [0.25, 0.5]), (2.2, 1.2, [0.35, 0.6]), (3.6, 1.4, [0.5, 0.75])][n];
+                    let k = if namn == "2e" { lin(s, t0, t0 + d) } else { 0. };
+                    let p = av_hornet(a, e.x - 450., [RAD[n], 305.], k, del);
                     sc.fram.push(mugg(c, &format!("h{n}"), p[0], p[1], (v + sving * [1., 0.5, 1.][n]) * (1. - k), zz));
                 }
                 for (n, d) in [Rav, Gris].into_iter().enumerate() {
                     let mut q = sta(d, "overraskad", [10., -9.]);
-                    if namn == "2e" { q = sta(d, "glad", [10., 4.]); q.f = self.bl(d, &q.f, "jatteglad", ut(s, 4.2, 4.5)); hopp(&mut q, s, 4.3 + 0.2 * n as f64, 55.); }
+                    if namn == "2e" { q = sta(d, "glad", [10., 4.]); q.f = self.bl(d, &q.f, "jatteglad", ut(s, 5.2, 5.5)); hopp(&mut q, s, 5.3 + 0.2 * n as f64, 55.); }
                     sc.fig[n] = Some(q);
                 }
                 sc.fig[2] = Some(e);
@@ -460,60 +488,76 @@ impl Film {
                 e.f = self.bl(Alg, &e.f, "jatteglad", ut(s, 1.6, 2.0));
                 let e = self.ga(e, Alg, X[2], 1950., s, 3.6, 5.0, 1.7, 1.);
                 sc.fig[2] = (s < 5.).then_some(e);
+                let titt = [10., -3.]; sc.fig[0] = Some(sta(Rav, "nyfiken", titt)); sc.fig[1] = Some(sta(Gris, "nyfiken", titt));
             }
             "3c" | "3d" => {   // älgen kommer in med ett fat bullar högt i handen, räven och grisen sträcker på sig; 3d: närbild på fatet
                 let u = if namn == "3d" { 4.5 + s } else { s };
-                let e = self.ga(sta(Alg, "jatteglad", [-6., 0.]), Alg, 1950., X[2], u, 0.2, 2.0, 1.4, 1.);
+                let e = self.ga(sta(Alg, "jatteglad", [-6., 0.]), Alg, 1950., X[2] + BAR, u, 0.2, 2.0, 1.4, 1.);
                 let (e, h) = self.bar(e, 1.);
-                if namn == "3d" { sc.kam = [h[0], h[1] - 50., 1.9]; }
+                if namn == "3d" { sc.kam = [h[0] + 405., h[1] - 40., 1.5]; }   // fatet och hela älgens ansikte
                 let zz = z(&sc);
                 sc.fram.push(tallrik(c, "fat", h[0], h[1], 0., zz));
                 for (n, dx) in [-105., -35., 35., 105.].into_iter().enumerate() { sc.fram.push(bulle(c, &format!("fb{n}"), h[0] + dx, h[1] - 20., 95., zz)); }
                 for (n, d) in [Rav, Gris].into_iter().enumerate() { let mut q = sta(d, "jatteglad", [10., -8.]); q.p = self.bp(d, &q.p, "strack", ut(u, 1.4, 1.9)); sc.fig[n] = Some(q); }
                 sc.fig[2] = Some(e);
             }
-            "v1" | "v2" => {   // v1: älgen ser på den sista bullen, in i kameran, lutar sig fram och gapar. v2: pip! en liten fågel landar på hornet
+            "v1" => {   // halvnära. Älgen ser på den sista bullen, in i kameran, och så hoppar bullen upp i klövarna: älgen lyfter den mot munnen och gapar …
+                sc.kam = NARA;
+                let (ser, kam, ta, lyft, gap) = (stund(s, 0.2, 1.6, 0.3).max(ut(s, 2.8, 3.1)), stund(s, 1.5, 2.9, 0.3), ut(s, 3.2, 3.8), ut(s, 4.1, 4.7), ut(s, 4.3, 4.8));
                 let mut e = sta(Alg, "glad", [0., 0.]);
-                if namn == "v1" {
-                    let (pa, kam, gap) = (stund(s, 0.2, 1.5, 0.3).max(ut(s, 3.0, 3.4)), stund(s, 1.5, 3.0, 0.3), ut(s, 3.4, 4.0));
-                    e.f.titt = [-10. * pa, 9. * pa]; e.f = self.bl(Alg, &e.f, "busig", kam); e.f = self.bl(Alg, &e.f, "gapar", gap); e.p = self.bp(Alg, &e.p, "lutaV", gap);
-                    let titt = [10., 2.]; sc.fig[0] = Some(sta(Rav, "nyfiken", titt)); sc.fig[1] = Some(sta(Gris, "nyfiken", titt));
-                } else {
-                    let (gap, upp) = (1. - ut(s, 0.4, 0.9), ut(s, 0.9, 1.3));
-                    e.f.titt = mix2([-10., 9.], [7., -13.], ut(s, 0.4, 1.2)); e.f = self.bl(Alg, &e.f, "gapar", gap); e.f = self.bl(Alg, &e.f, "overraskad", 1. - gap);
-                    e.p = self.bp(Alg, &e.p, "lutaV", gap); e.p.upp = 0.5 * upp;
-                    let k = lin(s, 0.3, 1.15); let h = horn(&sta(Alg, "glad", [0., 0.]));
-                    let p = [mix(1950., h[0], 1. - (1. - k).powi(2)), mix(-1500., h[1], k) - 140. * (PI * k).sin()];
-                    sc.fagel = Some(fageln(c, p[0], p[1], 0.2, 0., 0., if k < 1. { 1. } else { 0. }, t));
-                    let titt = mix2([10., 2.], [10., -8.], upp);
-                    for (n, d) in [Rav, Gris].into_iter().enumerate() { let mut q = sta(d, "nyfiken", titt); q.f = self.bl(d, &q.f, "overraskad", upp); sc.fig[n] = Some(q); }
-                }
+                e.f.titt = mix2([-11. * ser, 10. * ser], [0., 8.], ta); e.f = self.bl(Alg, &e.f, "busig", kam); e.f = self.bl(Alg, &e.f, "gapar", gap);
+                let (e, h) = self.haller(Alg, e, ta, -BETT * lyft, BULLE);
+                sc.fat = Some(if ta > 0. { 0 } else { 1 });
+                if ta > 0. { let b = mix2([FAT[0], FAT[1] - 20.], h, ta); sc.fram.push(bulle(c, "sista", b[0], b[1] - 110. * (PI * ta).sin(), BULLE, NARA[2])); }
+                sc.fig[2] = Some(e);
+                // räven och grisen ser på bullen, följer den med blicken och gör stora ögon när älgen gapar
+                for (n, d) in [Rav, Gris].into_iter().enumerate() { let mut q = sta(d, "nyfiken", mix2([10., 7.], [10., -1.], ta)); q.f = self.bl(d, &q.f, "overraskad", gap); sc.fig[n] = Some(q); }
+            }
+            "v2" => {   // pip! En liten fågel landar på hornet. Älgen stannar mitt i gapet, ser upp och sänker bullen från munnen
+                sc.kam = NARA;
+                let (gap, upp) = (1. - ut(s, 0.6, 1.1), ut(s, 0.9, 1.3));
+                let mut e = sta(Alg, "glad", [0., 0.]);
+                e.f.titt = mix2([0., 8.], [7., -13.], ut(s, 0.5, 1.1)); e.f = self.bl(Alg, &e.f, "gapar", gap); e.f = self.bl(Alg, &e.f, "overraskad", 1. - gap); e.p.upp = 0.5 * upp;
+                let (e, h) = self.haller(Alg, e, 1., -BETT * (1. - 0.7 * ut(s, 1.0, 1.6)), BULLE);
+                sc.fat = Some(0); sc.fram.push(bulle(c, "sista", h[0], h[1], BULLE, NARA[2]));
+                let k = lin(s, 0.3, 1.15); let hn = horn(&e);
+                let p = [mix(1950., hn[0], 1. - (1. - k).powi(2)), mix(-1500., hn[1], k) - 140. * (PI * k).sin()];
+                sc.fagel = Some(fageln(c, p[0], p[1], 0.2, 0., 0., if k < 1. { 1. } else { 0. }, t));
+                let titt = mix2([10., -1.], [10., -9.], upp);
+                for (n, d) in [Rav, Gris].into_iter().enumerate() { let mut q = sta(d, "overraskad", titt); q.f = self.bl(d, &q.f, "nyfiken", ut(s, 1.6, 2.0)); sc.fig[n] = Some(q); }
                 sc.fig[2] = Some(e);
             }
-            "v3" => {   // närbild på fågeln: den ser på bullen och hänger med huvudet
-                sc.kam = [790., -770., 2.2]; sc.skarm.clear();
-                let mut e = sta(Alg, "nyfiken", [7., -13.]); e.p.upp = 0.5;
-                let k = ut(s, 1.2, 2.2); let h = horn(&e);
-                sc.fagel = Some(fagel_min(c, h[0], h[1], 0.2, 14. * k, 0.3 * k, 0., t, k));
+            "v3" => {   // närbild på fågeln på hornet och älgen med bullen i klövarna: fågeln ser på bullen och hänger med huvudet. Älgen ser på bullen och på fågeln
+                let ser = stund(s, 3.0, 4.2, 0.4);
+                let mut e = sta(Alg, "nyfiken", mix2([7., -13.], [0., 11.], ser)); e.p.upp = 0.5 * (1. - ser);
+                let (e, h) = self.haller(Alg, e, 1., -0.3 * BETT, BULLE);
+                sc.kam = [e.x + 280., -545., 1.5]; sc.fat = Some(0); sc.fram.push(bulle(c, "sista", h[0], h[1], BULLE, 1.5));
+                let k = ut(s, 0.5, 1.4); let hn = horn(&e);
+                sc.fagel = Some(fagel_min(c, hn[0], hn[1], 0.2, 14. * k, 0.3 * k, 0., t, k));
                 sc.fig[2] = Some(e);
             }
-            "v4" => {   // älgen ser på bullen, ser på fågeln och blir glad. Fågeln flyger ner på duken och får bullen
+            "v4" => {   // halvnära. Älgen ser på bullen, ser på fågeln och blir glad. Den böjer sig och lägger bullen på duken bredvid sig, och fågeln flyger ner till den
+                sc.kam = NARA;
+                let (pa_b, pa_f, glad, boj, slapp) = (stund(s, 0.2, 1.1, 0.25), stund(s, 0.9, 2.0, 0.25), ut(s, 1.6, 1.9), stund(s, 2.0, 3.5, 0.5), ut(s, 2.5, 3.1));
                 let mut e = sta(Alg, "glad", [0., 0.]);
-                let (pa_b, pa_f) = (stund(s, 0.3, 1.4, 0.3), stund(s, 1.3, 2.8, 0.3));
-                e.f.titt = [-10. * pa_b + 7. * pa_f + 8. * ut(s, 4.0, 4.6), 9. * pa_b - 13. * pa_f + 8. * ut(s, 4.0, 4.6)]; e.p.upp = 0.5 * pa_f;
-                e.f = self.bl(Alg, &e.f, "jatteglad", stund(s, 2.3, 6.6, 0.3)); e.p = self.bp(Alg, &e.p, "lutaV", stund(s, 3.9, 4.8, 0.3));
-                let k = lin(s, 2.8, 3.8); let h = horn(&e);
-                let p = [mix(h[0], FAGEL[0], k), mix(h[1], FAGEL[1], k * k) - 160. * (PI * k).sin() * (1. - k)];
-                let led = 1. - ut(s, 2.2, 2.7);   // fortfarande ledsen tills älgen ler mot den
+                e.f.titt = [7. * pa_f + 10. * ut(s, 2.0, 2.5), 10. * pa_b - 13. * pa_f + 9. * ut(s, 2.0, 2.5)]; e.p.upp = 0.5 * pa_f;
+                e.f = self.bl(Alg, &e.f, "jatteglad", glad);
+                e.p = self.bp(Alg, &e.p, "ner", boj); e.p.strack -= 0.1 * boj; e.p.bred += 0.03 * boj;
+                let (e, h) = self.haller(Alg, e, 1. - ut(s, 3.0, 3.4), mix(-0.3 * BETT, 70., boj.max(ut(s, 2.0, 2.5))), BULLE);
+                // bullen lämnar klövarna när älgen är längst ner och landar på duken till höger om älgen
+                sc.fat = Some(0); sc.fbulle = if slapp >= 1. { BULLE } else { 0. };
+                if slapp < 1. { let b = mix2(h, FBULLE, slapp); sc.fram.push(bulle(c, "sista", b[0], b[1] - 70. * (PI * slapp).sin(), BULLE, NARA[2])); }
+                let k = lin(s, 3.2, 4.0); let hn = horn(&e);
+                let p = [mix(hn[0], FAGEL[0], k), mix(hn[1], FAGEL[1], k * k) - 160. * (PI * k).sin() * (1. - k)];
+                let led = 1. - ut(s, 1.6, 2.0);   // fortfarande ledsen tills älgen ler mot den
                 sc.fagel = Some(fagel_min(c, p[0], p[1], mix(0.2, 0.17, k), 14. * led, 0.3 * led, if k > 0. && k < 1. { 1. } else { 0. }, t, led));
-                // bullen åker i en båge från fatet till fågeln
-                let g = lin(s, 4.3, 5.1);
-                sc.fat = Some(if g > 0. { 0 } else { 1 });
-                if g > 0. { let b = [mix(FAT[0], FBULLE[0], g), mix(FAT[1] - 20., FBULLE[1], g) - 4. * 170. * g * (1. - g)]; sc.fram.push(bulle(c, "sista", b[0], b[1], BULLE, HEL[2])); }
-                sc.fbulle = 0.; sc.fig[2] = Some(e);
-                let titt = [10., 4.]; sc.fig[0] = Some(sta(Rav, "glad", titt)); sc.fig[1] = Some(sta(Gris, "glad", titt));
+                sc.fig[2] = Some(e);
+                // räven och grisen ser på fågeln där uppe, följer den ner och blir glada när den har fått bullen
+                let titt = mix2([10., -9.], [10., 5.], ut(s, 2.4, 4.0));
+                for (n, d) in [Rav, Gris].into_iter().enumerate() { let mut q = sta(d, "glad", titt); q.f = self.bl(d, &q.f, "jatteglad", ut(s, 4.0, 4.3)); hopp(&mut q, s, 4.1 + 0.2 * n as f64, 45.); sc.fig[n] = Some(q); }
             }
-            "v5" => {   // fågeln står direkt på duken. Kritan ritar ett litet underlägg under den, och det fylls i med gult
+            "v5" => {   // halvnära: kritan ritar ett underlägg under fågelns bulle, och det fylls i. Från 4,4 s närbild på fågeln vid sin plats: den hoppar till av glädje
+                if s >= 4.4 { sc.kam = FNARA; } else { sc.kam = NARA; }
                 let [x, y, w, h] = FP; let (x1, y1) = (x + w, y + h);
                 let (xa, xb, ya, yb) = (x + 26., x1 - 26., y + 26., y1 - 26.);
                 let d = format!("M{xa} {y} L{xb} {y} Q{x1} {y} {x1} {ya} L{x1} {yb} Q{x1} {y1} {xb} {y1} L{xa} {y1} Q{x} {y1} {x} {yb} L{x} {ya} Q{x} {y} {xa} {y}");
@@ -522,38 +566,40 @@ impl Film {
                 sc.plats4 = ut(s, 2.2, 2.8);
                 sc.bak.push(svgr!(<g opacity={1. - ut(s, 2.4, 3.1)}>{rb.html}</g>));
                 sc.fram.push(kritan(c, s, &[(0.6, 2.2, rb.start, rb.slut, rb.spets)], [1750., -1500.], 0.65));
-                let mut e = sta(Alg, "glad", [10., 9.]); e.f = self.bl(Alg, &e.f, "jatteglad", ut(s, 5.2, 5.6)); sc.fig[2] = Some(e);
-                let titt = [10., 4.]; sc.fig[0] = Some(sta(Rav, "glad", titt)); sc.fig[1] = Some(sta(Gris, "glad", titt));
-                let l = (s - 5.3) / 0.45; let upp = if (0. ..1.).contains(&l) { 40. * 4. * l * (1. - l) } else { 0. };
-                sc.fagel = Some(fageln(c, FAGEL[0], FAGEL[1] - upp, 0.17, 0., 0., 0., t));
+                let mut e = sta(Alg, "glad", [10., 9.]); e.f = self.bl(Alg, &e.f, "jatteglad", ut(s, 2.4, 2.8)); sc.fig[2] = Some(e);
+                for (n, d) in [Rav, Gris].into_iter().enumerate() { let mut q = sta(d, "nyfiken", [10., 5.]); q.f = self.bl(d, &q.f, "jatteglad", ut(s, 2.4, 2.8)); sc.fig[n] = Some(q); }
+                let l = (s - 5.6) / 0.45; let hoppar = (0. ..1.).contains(&l);
+                sc.fagel = Some(fageln(c, FAGEL[0], FAGEL[1] - if hoppar { 44. * 4. * l * (1. - l) } else { 0. }, 0.17, 0., 0., if hoppar { 1. } else { 0. }, t));
             }
-            "v7" => {   // alla äter; från 2,4 s närbild på älgen som tuggar och blundar. Fågeln pickar på sin bulle
-                if s >= 2.4 { sc.kam = [X[2], -420., 1.05]; sc.skarm.clear(); }
+            "v7" => {   // alla äter; 2,4–4,8 s närbild på älgen som tuggar och blundar; sedan närbild på fågeln, som pickar på sin bulle
+                if s >= 4.8 { sc.kam = FNARA; } else if s >= 2.4 { sc.kam = [X[2] + 75., -440., 2.]; }
                 let zz = z(&sc);
                 let w = BULLE * (1. - 0.25 * ut(s, 1.0, 1.1) - 0.25 * ut(s, 3.5, 3.6));
                 for (n, d) in [Rav, Gris, Alg].into_iter().enumerate() {
                     // bullen hoppar upp från tallriken, klövarna tar den framför magen och lyfter den till munnen för varje bett
-                    let (s0, fot, ..) = d.tal(); let dn = 0.12 * n as f64;
+                    let dn = 0.12 * n as f64;
                     let (ta, bett) = (ut(s, 0.1 + dn, 0.6 + dn), stund(s, 0.75 + dn, 1.35 + dn, 0.25) + stund(s, 3.25 + dn, 3.85 + dn, 0.25));
-                    let mut q = self.ror(d, "mumsa", (s - 1.2 - dn).max(0.), t);
-                    q.p = self.bp(d, &q.p, "magen", ta); q.p.klapp = (KLAPP + (BULLE - w) / 2.) * ta; q.p.arm_y = -BETT * bett;
-                    let i_hand = [q.x, (MAGE - BETT * bett - fot) * s0 + q.p.lyft];
+                    let (q, i_hand) = self.haller(d, self.ror(d, "mumsa", (s - 1.2 - dn).max(0.), t), ta, -BETT * bett, w);
                     let b = mix2([X[n] - 30., 206.], i_hand, ta);
                     sc.fram.push(bulle(c, &format!("b{n}"), b[0], b[1] - 90. * (PI * ta).sin(), w, zz));
                     sc.fig[n] = Some(q);
                 }
-                sc.lagt[2] = 0; sc.fbulle = w;
-                sc.fagel = Some(fageln(c, FAGEL[0], FAGEL[1], 0.17, 26. * (2. * PI * 1.1 * s).sin().max(0.), 0., 0., t));
+                // fågeln pickar tre gånger i närbilden, och dess bulle blir lite mindre för varje pick
+                let pick = [5.4, 6.0, 6.6].into_iter().map(|p| stund(s, p, p + 0.36, 0.15)).fold(0., f64::max);
+                sc.lagt[2] = 0; sc.fbulle = BULLE * (1. - 0.1 * [5.6, 6.2, 6.8].into_iter().filter(|p| s > *p).count() as f64);
+                sc.fagel = Some(fageln(c, FAGEL[0], FAGEL[1], 0.17, 30. * pick, 0., 0., t));
             }
-            "h1" => {   // tillbaka till fikat: alla tre vinkar, fågeln sitter på älgens horn
+            "h1" => {   // tillbaka till fikat: alla tre vinkar, fågeln sitter på älgens horn och hoppar till på sitt hej då
                 for (n, d) in [Rav, Gris, Alg].into_iter().enumerate() {
-                    let q = sta(d, "glad", [0., 0.]); let (f, p) = self.r[n].vinka(&q.f, &q.p, s - 0.6 - 0.15 * n as f64, stund(s, 0.6, 5.8, 0.3), 1);
+                    let q = sta(d, "glad", [0., 0.]); let (f, p) = self.r[n].vinka(&q.f, &q.p, s - 0.6 - 0.15 * n as f64, stund(s, 0.6, 7.6, 0.3), 1);
                     sc.fig[n] = Some(Fig { f, p, ..q });
                 }
-                let h = horn(sc.fig[2].as_ref().unwrap()); sc.fagel = Some(fageln(c, h[0], h[1], 0.2, 0., 0., 0., t));
+                let l = (s - 4.8) / 0.45; let hoppar = (0. ..1.).contains(&l);
+                let h = horn(sc.fig[2].as_ref().unwrap()); sc.fagel = Some(fageln(c, h[0], h[1] - if hoppar { 40. * 4. * l * (1. - l) } else { 0. }, 0.2, 0., 0., if hoppar { 1. } else { 0. }, t));
             }
             _ => panic!("slaget {namn} har ingen bild från sidan"),
         }
+        if sc.kam == NARA { sc.fig[0] = None; }   // räven står utanför den halvnära bilden: utan den här raden sticker en tass in i kanten
         // lagren bakifrån och fram: duken, fågelns plats, det kritan ritar, djuren med skuggor, det dukade, fatet, det som bärs och flyger, fågeln
         let zz = sc.kam[2];
         if zz != HEL[2] { sc.skarm.clear(); }   // närbilderna har inget märke i hörnet
@@ -583,10 +629,10 @@ impl Film {
         // underläggen och tallrikarna (älgens kommer i 1z)
         for n in 0..3 {
             l.push(underlagg(o[n], 350., 360., [Rav, Gris, Alg][n].tal().3));
-            let (dy, sk) = if n < 2 { skutt(t, at("1r", 0.5 + n as f64)) } else { (0., 1.) };
+            let (dy, sk) = if n < 2 { skutt(t, at("1r", 0.5 + n as f64), ORD) } else { (0., 1.) };
             l.push(if n < 2 || t >= at("1z", 0.) { tallrik_ovan(o[n] - 30., UY + 26. + dy, 118. * sk) } else { tallrik_sil(o[n] - 30., UY + 26., 118.) });
         }
-        if fyra { l.push(underlagg(o[3], 210., 230., FAGELGUL)); }
+        if fyra { l.push(underlagg(o[3], 210., 230., FAGELFARG)); }
         // varv 1: ett streck från varje tallrik till sitt djur
         if varv == b'1' { for n in 0..3 {
             let (t0, t1) = if n < 2 { (at("1r", 4.2 + 1.6 * n as f64), at("1r", 5.4 + 1.6 * n as f64)) } else { (at("1z", 0.6), at("1z", 1.8)) };
@@ -599,17 +645,17 @@ impl Film {
             let (t0, t1) = (at("2r", 5. + 1.4 * n as f64), at("2r", 5.7 + 1.4 * n as f64)); let g = ut(t, t1, t1 + 0.6);
             let (a, b) = ([o[n] + 82., RY], [o[n] + 108., UY - 112.]);
             if varv == b'2' { let (bild, spets) = streck(&format!("sm{n}"), [a[0] + 8., a[1] - 62.], [b[0], b[1] + 50.], lin(t, t0, t1), t, 1. - g); l.push(bild); if namn == "2r" { drag.push((t0, t1, [a[0] + 8., a[1] - 62.], [b[0], b[1] + 50.], spets)); } }
-            let (p, (dy, sk)) = (mix2(a, b, g), skutt(t, at("2r", 0.5 + 0.8 * n as f64)));
+            let (p, (dy, sk)) = (mix2(a, b, g), skutt(t, at("2r", 0.5 + 0.8 * n as f64), ORD));
             l.push(mugg_ovan(p[0], p[1] + dy, mix(52., 46., g) * sk));
         } }
         // bullarna: fyra på fatet i varv 3, tre glider till var sin tallrik och får ett streck till sitt djur; den fjärde blir över
         if varv == b'3' || fyra {
-            let fx = 1100.;
-            if !fyra { l.push(fat_ovan(fx, RY)); }
+            let fx = if fyra { 1000. } else { 1100. };   // i v6 står det tomma fatet kvar, som från sidan
+            l.push(fat_ovan(fx, RY));
             for n in 0..4 {
                 let a = [fx - 225. + 150. * n as f64, RY];
                 let (t0, t1) = (at("3r", 5.8 + 1.25 * n as f64), at("3r", 6.4 + 1.25 * n as f64));
-                let (dy, sk) = skutt(t, at("3r", 0.5 + 0.8 * n as f64));
+                let (dy, sk) = skutt(t, at("3r", 0.5 + 0.8 * n as f64), ORD);
                 if n == 3 {
                     if fyra {   // fågelns bulle, och det fjärde strecket
                         let (a, b) = ([o[3], UY - 68.], [o[3], topp]); let (t0, t1) = (at("v6", 0.6), at("v6", 1.8));
@@ -636,12 +682,15 @@ impl Film {
         if fyra { l.push(marke(t, 3, 190., BY, 210., -5., ALLTID.0, at("v6", 2.3))); l.push(marke(t, 4, 190., BY, 210., -5., at("v6", 2.5), 1e6)); l.push(marke(t, 4, 190., UY, 210., 4., ALLTID.0, 1e6)); }
         else {
             l.push(marke(t, 3, 190., BY, 210., -5., ALLTID.0, 1e6));
-            let (q, rr, vand, tal): (&str, &str, f64, u8) = match varv { b'1' => ("1q", "1r", 2.2, 2), b'2' => ("2q", "2r", 2.7, 3), _ => ("3q", "3r", 3.5, 4) };
-            l.push(fraga(t, 190., UY, 210., at(q, 0.3), at(rr, vand)));
-            l.push(marke(t, tal, 190., UY, 210., 4., at(rr, vand + 0.2), if varv == b'1' { at("1z", 2.3) } else { 1e6 }));
+            // det vända märket slås upp på första räkneordet och räknar med: 1, 2 (3, 4), ett tal per ord. Varje tal sitter kvar tills nästa har landat ovanpå, det sista sitter kvar
+            let (q, rr, steg, tal): (&str, &str, f64, u8) = match varv { b'1' => ("1q", "1r", 1.0, 2), b'2' => ("2q", "2r", 0.8, 3), _ => ("3q", "3r", 0.8, 4) };
+            l.push(fraga(t, 190., UY, 210., at(q, 0.3), at(rr, 0.5)));
+            for n in 1..=tal { l.push(marke(t, n, 190., UY, 210., 4., at(rr, 0.5 + steg * (n - 1) as f64), if n < tal { at(rr, 0.8 + steg * n as f64) } else if varv == b'1' { at("1z", 2.3) } else { 1e6 })); }
             if varv == b'1' { l.push(marke(t, 3, 190., UY, 210., 4., at("1z", 2.5), 1e6)); }
         }
         l.push(kritan(c, t, &drag, [2100., -160.], 0.4));
+        // varv 1 har ingen rad nedanför: bilden görs större och läggs mitt i rutan
+        if varv == b'1' { l = vec![svgr!(<g transform="translate(960 525) scale(1.12) translate(-887 -413)">{l}</g>)]; }
         (Bak::Duk, vec![], l)
     }
 
@@ -650,12 +699,12 @@ impl Film {
         let mut l: Vec<S<'a>> = vec![];
         for (n, x) in [410., 960., 1510.].into_iter().enumerate() {
             let (t0, ord) = (at("s1", 2. + 0.6 * n as f64), at("s1", 4. + 1.6 * n as f64));
-            let (mut dy, mut sk) = skutt(t, ord);
-            if n == 2 { for h in [4.4, 4.95] { let (a, b) = skutt(t, at("s2", h)); dy += a; sk *= b; } }
+            let (mut dy, mut sk) = skutt(t, ord, 1.);
+            if n == 2 { for h in [4.4, 4.95] { let (a, b) = skutt(t, at("s2", h), 1.); dy += a; sk *= b; } }
             let inne = ut(t, t0 + 0.1, t0 + 0.35);
             let p: &[(f64, f64)] = if n == 2 { &[(-82., -76.), (82., -76.), (-82., 84.), (82., 84.)] } else { &[(-90., -60.), (90., -60.), (0., 90.)] };
             let saker: Vec<S<'a>> = p.iter().enumerate().map(|(j, (dx, dy))| match n { 0 => tallrik_ovan(x + dx, 430. + dy, 72.), 1 => mugg_ovan(x + dx - 14., 430. + dy, 56.), _ => bulle_ovan(c, &format!("a{j}"), x + dx, 430. + dy, 144.) }).collect();
-            l.push(svgr!(<g transform={format!("translate({x} {:.1}) scale({sk:.3}) translate({} -430)", 430. + dy, -x)}>{klistermarke::skiva(t, x, 430., 460., t0, 1e6, ["#BFE0D2", "#F6C9BD", "#F7D98B"][n], [-3., 2., -2.][n], false)}
+            l.push(svgr!(<g transform={format!("translate({x} {:.1}) scale({sk:.3}) translate({} -430)", 430. + dy, -x)}>{klistermarke::skiva(t, x, 430., 460., t0, 1e6, ["#BFE0D2", "#BFD9F2", "#F7D98B"][n], [-3., 2., -2.][n], false)}
                 <g opacity={inne} transform={format!("translate({x} 430) scale({:.3}) translate({} -430)", 0.8 + 0.2 * inne, -x)}>{saker}</g></g>));
             l.push(marke(t, [3, 3, 4][n], x, 820., 200., [4., -4., 3.][n], ord, 1e6));
         }

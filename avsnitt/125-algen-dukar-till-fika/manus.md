@@ -12,8 +12,8 @@ Idé: Sanna 2026-12-26 (*"very simple math … concept ett till ett also"*, *"ne
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-26 (*"Approve, build stills"*). Förslagen under *Öppet* gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Stillbilder | ✅ godkända av Sanna 2026-12-26 (*"Approve, build animatic"*). Tolv bilder i fframes. I bilden sitter två muggar på hornen och en på huvudet. Fågeln har ingen ledsen min än, den lutar bara | [stillbilder.jpg](stillbilder.jpg), `fframes/` (`bash fframes/prov.sh`) |
-| 3 · Animatik | ✅ godkänd av Sanna 2026-12-26 (*"Approve, queue the voice"*): hela filmen i tid (4:04), utan röst, replikerna som textremsa, ljud ur ljudbanken och `gissa-glad-plockig` lågt. Slagets namn och tiden står uppe till höger. Se *Animatiken* nedan | [film/animatik.mp4](film/animatik.mp4), [animatik-slag.jpg](animatik-slag.jpg), `fframes/` (`bash fframes/animatik.sh`, stillbilder ur slagen `bash fframes/prov.sh`) |
-| 4 · Röst | i inspelningskön till 28/12 (Sanna 2026-12-26: *"Approve, queue the voice"*): en tagning, 43 rader, 1 308 tecken, sist i kön. Räkneorden tas ur röstbanken. Inget inspelat, ingen kredit använd. Omtagningar kräver ett nytt ja | [`rost.txt`](rost.txt), `produktion/youtube/inspelning-2026-12-28/alla.py` → `produktion/ljud-original/roster/algen-dukar-till-fika/tagning-1.mp3`, delas till `assets/ljud/roster/algen-dukar-till-fika/` |
+| 3 · Animatik | ✅ godkänd av Sanna 2026-12-26 (*"Approve, queue the voice"*): hela filmen i tid (4:04), utan röst, replikerna som textremsa, ljud ur ljudbanken och `gissa-glad-plockig` lågt. Slagets namn och tiden står uppe till höger. **Rättad igen samma kväll efter Claudes granskning** (Sanna: *"fix all"*), nu 4:10 och inte sedd av Sanna än. Se *Animatiken* nedan | [film/animatik.mp4](film/animatik.mp4), [animatik-slag.jpg](animatik-slag.jpg), `fframes/` (`bash fframes/animatik.sh`, stillbilder ur slagen `bash fframes/prov.sh`) |
+| 4 · Röst | i inspelningskön till 28/12 (Sanna 2026-12-26: *"Approve, queue the voice"*): en tagning, 44 rader, ca 1 340 tecken, sist i kön (rad 44, *"Hej då, lilla fågeln!"*, kom till efter granskningen, Sanna 27/12: *"Keep the line"*). Räkneorden tas ur röstbanken. Inget inspelat, ingen kredit använd. Omtagningar kräver ett nytt ja | [`rost.txt`](rost.txt), `produktion/youtube/inspelning-2026-12-28/alla.py` → `produktion/ljud-original/roster/algen-dukar-till-fika/tagning-1.mp3`, delas till `assets/ljud/roster/algen-dukar-till-fika/` |
 | 5 · Filmen | – (fframes) | – |
 
 ## Kort
@@ -51,7 +51,7 @@ Vändningen knyter ihop det: i första varvet fanns det ett djur utan sak, i sis
 | Räven, grisen | v2-riggarna `raven-rut` och `grisen-greta` (`produktion/fframes-bok/figurer/`). Samma kroppshöjd som älgen, mätt från fötterna till hjässan |
 | Fågeln | den röda småfågeln (`kritan::fagel`, kroppen ur `rekvisita/smafaglar`), liten, från sidan. Landar, hänger med huvudet, flyger ner, pickar |
 | Sakerna | `tallrik`, `muggen`, `kanelbulle` (sägs *bulle*) ur `rekvisita/`. Bullarna kommer in på en fjärde tallrik som fat |
-| Underläggen | rundade rutor i kod, en färg per djur: räven grön `#9CCB8E`, grisen lila `#C9B6EC`, älgen blå `#8CB7E0`. Fågelns är litet och gult, och kritan ritar det |
+| Underläggen | rundade rutor i kod, en färg per djur: räven grön `#9CCB8E`, grisen lila `#C9B6EC`, älgen blå `#8CB7E0`. Fågelns är litet och turkost (`#49BFB3`, gult syntes inte mot dukens ränder och den gula bilden uppifrån), och kritan ritar det |
 | Brickorna | djurets ansikte i en rund bricka ovanför sitt underlägg, bara i bilden uppifrån |
 | Siffrorna | två klistermärken uppe till vänster, det övre för dem som fikar och det undre för sakerna (skillen `klistermarken`). I gisspausen är det undre vänt, med ett frågetecken |
 
@@ -75,14 +75,14 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Räkneo
 | `1e` | Tallrikarna landar på var sitt underlägg, *klink*, *klink*. Räven och grisen blir glada. Älgen står mallig och nöjd, **2,5 s utan ord** | [warm] En tallrik till räven. En tallrik till grisen. |
 | `1q` | **Klipp till bilden uppifrån.** Tre underlägg, tre brickor, två tallrikar. Älgens underlägg är tomt, med en svag siluett av en tallrik. Det undre märket är vänt. **Gisspaus 3 s** | [curious] Tre djur. Räcker tallrikarna? |
 | `1r` | Tallrikarna hoppar på sitt ord och märket slås upp: 2. Kritan drar ett streck från rävens tallrik till räven och från grisens till grisen. Älgens bricka vickar, utan streck | ***Ett. Två.*** · [thoughtful] Två tallrikar. · [playful] Nej! Det räcker inte. |
-| `1x` | Från sidan, **närbild på älgen**: ser ner på sitt tomma underlägg, blir förvånad, ser upp i kameran och fnissar | [surprised] Oj! Älgen har ingen tallrik. · [playful] Älgen glömde sig själv! |
+| `1x` | Från sidan, **halvnära på grisen, älgen och det tomma blå underlägget**: älgen ser ner på det, blir förvånad, ser upp i kameran och fnissar. Grisen ser också ner på det och gör stora ögon | [surprised] Oj! Älgen har ingen tallrik. · [playful] Älgen glömde sig själv! |
 | `1y` | Älgen springer ut, ett klirr, och är tillbaka direkt med en tallrik. *Klink* på det blå underlägget | [happy] En tallrik till! |
 | `1z` | Uppifrån: kritan drar det tredje strecket. Märket med 2 vänds bort och 3 slås upp, bredvid djurens 3 | [happy] Tre djur. Tre tallrikar. · [happy] Lika många! |
 | `1f` | Från sidan: älgens glada dans | |
 | **2 Muggarna** `2a` | Älgen nickar mot räven, mot grisen, ser ner på sig själv och nickar en tredje gång. Springer ut | [playful] Räven, grisen … och älgen! · [curious] Vad hämtar älgen nu? |
 | `2b` | Skrammel, tre små *klink* utanför bild | |
 | `2c`–`2d` | Älgen kommer in sakta och rak i ryggen: **tre muggar hänger på hornen** och klingar för varje steg. **Närbild** på hornen | [surprised] Muggar! På hornen! |
-| `2e` | Älgen bugar djupt. Muggarna glider av hornen en i taget och ställer sig på rad på duken, *klink, klink, klink*. Räven och grisen hoppar | |
+| `2e` | **Halvnära.** Älgen bugar djupt. Muggarna glider längs hornen ut över vänster spets, en i taget, faller ner på duken mellan grisen och älgen och ställer sig på rad, *klink, klink, klink*. Grisen hoppar | |
 | `2q` | **Uppifrån.** Tallrikarna ligger kvar på sina underlägg. Muggarna står på rad nedanför. Märket är vänt. **Gisspaus 3 s** | [curious] Räcker muggarna? |
 | `2r` | Muggarna hoppar på sitt ord, märket slås upp: 3. Kritan drar ett streck från varje mugg till sitt underlägg, och muggen glider längs strecket till sin plats | ***Ett. Två. Tre.*** · [happy] Tre muggar! · [happy] Ja! En till var och en! |
 | `2f` | Älgens glada dans. Räven och grisen hoppar med | |
@@ -91,16 +91,16 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Räkneo
 | `3c`–`3d` | Älgen kommer in med ett fat bullar högt i handen. Räven och grisen sträcker på sig. **Närbild** på fatet | [happy] Bullar! |
 | `3q` | **Uppifrån.** Fatet med **fyra** bullar på rad ligger nedanför underläggen. Märket är vänt. **Gisspaus 4 s** | [curious] Räcker bullarna? |
 | `3r` | Bullarna hoppar på sitt ord, märket slås upp: 4. Kritan drar tre streck och tre bullar glider till var sin tallrik. Den fjärde ligger kvar på fatet och vickar, utan streck | ***Ett. Två. Tre. Fyra.*** · [happy] Fyra bullar! · [happy] Ja! En till var och en! · [surprised] Och en över! |
-| **Vändningen** `v1` | Från sidan. Älgen ser på den sista bullen, ser in i kameran, lutar sig fram och gapar … | [playful] Vem ska ha den sista bullen? |
-| `v2` | *Pip.* En liten fågel landar på älgens horn. Älgen stannar mitt i gapet och ser uppåt | [surprised] En liten fågel! |
-| `v3` | **Närbild på fågeln:** den ser på bullen och hänger med huvudet. 2–3 s | [warm] Fågeln har ingen bulle. · [warm] Fågeln blir lite ledsen. |
-| `v4` | Älgen ser på bullen, ser på fågeln och blir glad. Fågeln flyger ner på duken, bredvid älgens underlägg. Bullen läggs framför den | [happy] Älgen ger bullen till fågeln. |
-| `v5` | Fågeln står direkt på duken, utan plats. Kritan kommer in och ritar ett litet underlägg under fågeln, och det fylls i med gult | [warm] Kritan ritar en plats till fågeln. · [happy] Tack, kritan! |
+| **Vändningen** `v1` | Från sidan, **halvnära** (grisen, älgen, fatet, platsen till höger). Älgen ser på den sista bullen på fatet, ser in i kameran, och bullen hoppar upp i klövarna. Älgen lyfter den mot munnen och gapar … | [playful] Vem ska ha den sista bullen? |
+| `v2` | *Pip.* En liten fågel landar på älgens horn. Älgen stannar mitt i gapet, ser uppåt och sänker bullen | [surprised] En liten fågel! |
+| `v3` | **Närbild på fågeln på hornet och älgen med bullen i klövarna:** fågeln ser på bullen och hänger med huvudet. Älgen ser på bullen och på fågeln | [warm] Fågeln har ingen bulle. · [warm] Fågeln blir lite ledsen. |
+| `v4` | Halvnära. Älgen ser på bullen, ser på fågeln och blir glad. Älgen böjer sig och lägger bullen på duken bredvid sitt underlägg, och fågeln flyger ner till den | [happy] Älgen ger bullen till fågeln. |
+| `v5` | Bullen ligger direkt på duken och fågeln står bakom den, utan plats. Kritan kommer in och ritar ett litet underlägg under bullen, och det fylls i med turkost. **Närbild på fågeln vid sin plats:** den hoppar till av glädje | [warm] Kritan ritar en plats till fågeln. · [happy] Tack, kritan! |
 | `v6` | **Uppifrån.** Fyra underlägg, fyra brickor, fyra bullar. Kritan drar det fjärde strecket. Det övre märket byts från 3 till 4, bredvid bullarnas 4 | [happy] Fyra bullar. Fyra som fikar. · [happy] Lika många! |
-| `v7` | Från sidan: alla äter. **Närbild på älgen**, en tugga, älgen tuggar och blundar. Fågeln pickar på sin bulle | [happy] Mums! |
+| `v7` | Från sidan: alla äter. **Närbild på älgen**, en tugga, älgen tuggar och blundar. **Närbild på fågeln**, som pickar på sin bulle | [happy] Mums! |
 | **Arket** `s1` | Kameran glider upp till benvitt papper. Tre märken faller in i ordning, med siffran under: tre tallrikar, tre muggar, fyra bullar. Märkena studsar på sina ord | [happy] En gång till! · [warm] Tre tallrikar. Tre muggar. Fyra bullar. |
 | `s2` | **Gisspaus 2,5 s.** Bullarnas märke studsar | [curious] Var är det fyra? · [happy] Där! Fyra bullar. |
-| **Hej då** `h1` | Tillbaka till fikat. Alla tre vinkar, fågeln sitter på älgens horn | [warm] Hej då, älgen! · [happy] Hej då, räven och grisen! |
+| **Hej då** `h1` | Tillbaka till fikat. Alla tre vinkar, fågeln sitter på älgens horn och hoppar till på sitt hej då | [warm] Hej då, älgen! · [happy] Hej då, räven och grisen! · [happy] Hej då, lilla fågeln! |
 
 Uppskattad längd ca 3:40 före prenumerera-kortet och outrot: öppning 25 s, varv 1 ca 55 s, varv 2 och 3 ca 35 s var, vändningen 40 s, arket 22 s, hej då 8 s. Tiderna räknas om ur rösten.
 
@@ -110,19 +110,31 @@ Byggd 2026-12-26 i `fframes/src/main.rs`. Granskad i bilder ur filmen (var fjär
 
 Det som skiljer sig från uppslagen ovan, eller som bestämdes först i bygget:
 
-- **Längden är 4:04**, inte 3:40: varv 1 blev 66 s, varv 2 45 s, varv 3 37 s och vändningen 47 s.
+- **Längden är 4:10**, inte 3:40 (4:04 före granskningen): varv 1 blev 67 s, varv 2 46 s, varv 3 37 s och vändningen 48 s. Den kortas först när rösten finns och tiderna räknas om.
 - **`a2`: grisen kommer in före räven.** Båda kommer från vänster, och då går ingen genom den andra.
-- **`1e`, `1y`, `2e`: tallrikar och muggar sjunker ner på duken bredvid älgen och glider längs duken** till sin plats. De flyger aldrig framför någons kropp. Älgen delar alltså ut dem som kort, den går inte runt med dem.
+- **`1e`, `1y`: tallrikarna sjunker ner på duken bredvid älgen och glider längs duken** till sin plats. De flyger aldrig framför någons kropp. Älgen delar alltså ut dem som kort, den går inte runt med dem.
+- **När älgen bär något högt i handen stannar den 330 px till höger om sin plats** (`BAR`, i `1c`–`1e`, `1y`, `2c`–`2e`, `3c`–`3d`), så att saken inte hamnar framför grisen, och kliver sedan fram till sin plats (`1e`, `1y`) eller står där efter klippet.
 - **`2c`: älgen går in rakt framifrån** (inte vänd i färdriktningen), så att muggarna sitter still på hornen. Två muggar på hornen och en på huvudet, som i stillbilderna. I `2e` bugar älgen tydligt (trycker ihop sig 15 % och ser ner) och muggarna följer med hornen ner.
-- **`2e`: muggarna ställer sig på rad mitt fram på duken.** Uppifrån står de under var sitt underlägg.
+- **`2e`: muggarna ställer sig på rad längst fram på duken mellan grisen och älgen.** Alla tre glider ut över vänster hornspets och faller i luckan mellan grisens och älgens tassar. Uppifrån står de under var sitt underlägg.
 - **`3r`: bullen glider först till sin tallrik, sedan drar kritan strecket** från bullen till djurets bricka (som tallrikarna i varv 1). Muggarna i `2r` får strecket först och glider längs det.
-- **Fatet står på duken mellan grisen och älgen** från `v1` (i stillbilderna stod det till höger om älgen). Fågelns plats ligger till höger om älgens underlägg, så att ordningen från sidan är densamma som uppifrån.
+- **Fatet står längst fram på duken mellan grisen och älgen** från `v1` (i stillbilderna stod det till höger om älgen), framför raden med underlägg, där det som inte är utdelat står. Det står kvar tomt till slutet, också i `v6` uppifrån. Fågelns plats ligger till höger om älgens underlägg, så att ordningen från sidan är densamma som uppifrån: bullen på underlägget och fågeln bakom, som djuren bakom sina.
 - **`v3`: fågeln lutar sig fram, kisar och får ett ledset ögonbryn** (ritat i filmens egen kod ovanpå `kritan::fagel`, som inte har några miner). Den är ledsen tills älgen ler mot den i `v4`.
-- **`v4`: bullen åker i en båge från fatet till fågeln** när älgen lutar sig mot den. Älgen håller den inte i handen.
+- **`v1`–`v4`: älgen håller den sista bullen i klövarna** (som när djuren äter i `v7`): bullen hoppar upp från fatet i `v1`, älgen har den vid munnen när fågeln landar, och i `v4` böjer den sig och lägger bullen på duken till höger om sig.
 - **`v7`: bullen hoppar upp från tallriken och djuren håller den med båda klövarna framför magen** (riggens pose `magen`, klövarna på var sin sida om bullen), lyfter den till munnen för två bett och tuggar (`mumsa`). Bullen ligger framför klövarna, inte mellan klöven och kroppen som i ABC väska B.
 - **`s1`: arket glider ner över bilden** på 0,8 s i stället för att kameran glider upp.
-- **Ljuden** är förslagen ur tabellen *Ljuden*, lagda på sina slag men inte provlyssnade ett och ett. Älgen har ljuden ur ABC väska B (`ooh`, `gasp`, `fniss`, `bett-saftigt`, `mmm`) och alla som går har steg (`steg-1`–`4`). Musiken ligger på 0,2 och effekterna är höjda 1,6 gånger, mot nivåerna i ABC väska B.
+- **Ljuden** är förslagen ur tabellen *Ljuden*, lagda på sina slag men inte provlyssnade ett och ett. Älgen har ljuden ur ABC väska B (`ooh`, `fniss`, `bett-saftigt`, `mmm`; se rättningen nedan om `gasp` och `fniss`) och alla som går har steg (`steg-1`–`4`). Musiken ligger på 0,2 och effekterna är höjda 1,6 gånger, mot nivåerna i ABC väska B.
 - **Rättat 2026-12-26 kväll** (Sanna: *"Fix the rough spots"*): bugningen, fågelns min, klövarna om bullen, älgens ljud och ljudnivån. Bilder: [animatik-rattat.jpg](animatik-rattat.jpg). Omrenderad samma kväll (7 320 bildrutor, 244,0 s, ingen shadervarning; medelnivå −32,7 dB, topp −5,6 dB) och uppladdad på feedbacksidan. Den förra ligger i `film/aldre/`. Ingen har lyssnat på ljudet.
+- **Rättat igen 2026-12-26 kväll efter Claudes granskning** (Sanna: *"fix all"*). Bilder ur den nya filmen: [animatik-rattat-2.jpg](animatik-rattat-2.jpg). Sanna har inte sett den här versionen.
+  - **Vändningen närmare.** `v1`, `v2`, `v4` och början av `v5` är halvnära (`NARA`: grisen, älgen, fatet och fågelns plats; räven är utanför bild). `v3` är en tvåbild på fågeln på hornet och älgen med bullen. `v5` och `v7` slutar i närbild på fågeln vid sin plats (`FNARA`). Älgen håller bullen i klövarna från `v1` till `v4` och lägger den själv på duken; förut åkte bullen i en båge av sig själv.
+  - **Älgen står till höger när den bär** (`BAR`, se ovan). Förut täckte tallrikarna, muggarna och fatet grisens ansikte.
+  - **`2e` långsammare och närmare:** halvnära, en mugg i taget med 1,3–1,4 s mellan, ett *klink* per mugg när den landar, och bugningen hålls tills sista muggen står. Bara grisen jublar efteråt (räven är utanför bild).
+  - **Hörnsiffran räknar med** uppifrån: frågetecknet står tills första räkneordet, sedan `1`, `2`, `3` (`4`), ett märke per ord. Varje tal sitter kvar tills nästa har landat ovanpå.
+  - **Blickar och närbilder:** i `a3` ser räven och grisen på älgen och ner på duken, i `1x` syns det tomma blå underlägget och grisen reagerar också, i `3a` följer de älgen med blicken. `1d`, `2d` och `3d` är flyttade så att grisen inte sticker in i kanten.
+  - **Mindre:** fågelns underlägg är turkost, sakerna hoppar större i bilden uppifrån (`ORD`), varv 1 uppifrån är 12 % större, muggmärket på arket är ljusblått, det tomma fatet står kvar i `v6`, fågeln hoppar till på sitt hej då i `h1`.
+  - **Ljud:** `gasp-1/2` i ljudbanken är ett klick och sedan tystnad, så älgen har inget flämt (ett riktigt kostar ElevenLabs-kredit, Sannas beslut). `fniss-1`–`3` är platshållare; älgen fnissar med `fniss-6` (`1x`) och `fniss-8` (`v4`). `ooh` sänkt till 0,18 och kapat till 0,9 s, `mums-1` struken (tre läten låg på varandra i `v7`), `mmm-3` höjd till 0,6. `python3 fframes/ljudkrock.py` skriver ut djurljud som krockar med varandra eller med en replik (uppskattad längd); den är tom nu.
+  - **Ny replik:** *"Hej då, lilla fågeln!"* (rad 44), i textremsan i `h1` och i inspelningskön. Godkänd: Sanna 27/12: *"Keep the line"*.
+  - **Kontrollerat:** stillbilder och täta bilder (6/s) kring tallrikarna i `1e`/`1y`, muggarna i `2e`, bullen i `v1` och `v4`, fågelns flykt och räkningen i `1r` och `3r`: inget går genom något. Omrenderad: 7 500 bildrutor, 250,0 s, ingen shadervarning. `qa-film.sh`: alla rader tomma (−30,2 LUFS, topp −5,5 dBFS, line boil median 1,4 px/s). Den förra versionen ligger i `film/aldre/animatik-fore-granskning.mp4`. Uppladdad på feedbacksidan under Att granska (19:37).
+  - **Inte gjort:** ingen har lyssnat på ljudet. Filmen blev 6 s längre, inte kortare. Muggarna är fortfarande korallröda mot dukens korallränder (de står nu i en egen rad, men färgen är densamma). Från sidan står fatet längst fram mellan grisen och älgen, uppifrån mitt under raden.
 
 ## Räkningen i filmen
 
@@ -137,7 +149,7 @@ Fyra räkningar på tretton ord, ingen längre än fyra ord och alltid av något
 
 ## Rösten
 
-- **43 rader** i [`rost.txt`](rost.txt), en hel tagning med v4 som delas vid pauserna.
+- **44 rader** i [`rost.txt`](rost.txt), en hel tagning med v4 som delas vid pauserna. Rad 44 (*"Hej då, lilla fågeln!"*) lades till efter granskningen den 26/12, så att fågeln också får sitt hej då.
 - **Räkneorden spelas inte in:** `02-ett`, `03-tva`, `04-tre` och `05-fyra` i `assets/ljud/roster/rakna-snogubbens-knappar/`, som i [rakna.md](../../format/rakna.md). Ett ord i sekunden första gången, 0,8 s sedan.
 - **Två rader används två gånger:** *"Lika många!"* (`1z`, `v6`) och *"Ja! En till var och en!"* (`2r`, `3r`). De är seriens fasta repliker och kan användas i nästa film.
 - Inga djurnamn, inget *du* om djuren, inga repliker som hejar på medan något händer.
@@ -154,7 +166,7 @@ Förslag ur ljudbanken (`assets/ljud/effekter/`, alla finns där), inget är pro
 | Räven | `rav-gullig`, `rav-fniss` |
 | Grisen | `noff-glad`, `noff-titta`, `noff-mums` |
 | Fågeln | `fagel-pip` när den landar, `fagel-ledsen` i närbilden |
-| Alla äter | `mums` |
+| Alla äter | `bett-saftigt` och `mmm` (älgen), `noff-mums` (grisen) |
 | Kritan | `krita-ritar` |
 
 Älgens egna ljud tas ur ABC väska B. Musik: `gissa-glad-plockig` lågt under hela filmen, ingen ny musik.

@@ -41,3 +41,4 @@
 41-dar-fyra-bullar  [happy] Där! Fyra bullar.
 42-hej-da-algen  [warm] Hej då, älgen!
 43-hej-da-raven-och-grisen  [happy] Hej då, räven och grisen!
+44-hej-da-lilla-fageln  [happy] Hej då, lilla fågeln!
