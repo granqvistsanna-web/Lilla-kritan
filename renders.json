@@ -1,14 +1,6 @@
 {
- "at": 1798402159,
+ "at": 1798402379,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798393331,
-   "start": 1798399896,
-   "slut": 1798400436,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798402068,
-   "start": 1798402069
+   "start": 1798402069,
+   "slut": 1798402378,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
