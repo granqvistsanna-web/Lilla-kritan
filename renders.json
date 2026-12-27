@@ -1,5 +1,5 @@
 {
- "at": 1798408870,
+ "at": 1798408874,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/097-motsatser-i-boken-2/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798408677
+   "koad": 1798408677,
+   "start": 1798408873
   },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning-text.mp4",
