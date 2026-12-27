@@ -1,5 +1,5 @@
 {
- "at": 1798350826,
+ "at": 1798350830,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --de",
    "vad": "sätter ihop",
-   "koad": 1798350754
+   "koad": 1798350754,
+   "start": 1798350829
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
