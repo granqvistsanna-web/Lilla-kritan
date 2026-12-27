@@ -1,5 +1,5 @@
 {
- "at": 1798392402,
+ "at": 1798392546,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -31,14 +31,6 @@
    "koad": 1798388921,
    "start": 1798389840,
    "slut": 1798390258,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798389073,
-   "start": 1798390126,
-   "slut": 1798390191,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
    "koad": 1798391726,
-   "start": 1798391832
+   "start": 1798391832,
+   "slut": 1798392544,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb-2.mp4",
