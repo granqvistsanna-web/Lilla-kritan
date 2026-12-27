@@ -1,5 +1,5 @@
 {
- "at": 1798361812,
+ "at": 1798361824,
  "jobb": [
   {
    "text": "omgang1.sh",
@@ -7,14 +7,6 @@
    "koad": 1798360421,
    "start": 1798360421,
    "slut": 1798360823,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798360485,
-   "start": 1798360485,
-   "slut": 1798360790,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "sätter ihop",
    "koad": 1798361804,
-   "start": 1798361804
+   "start": 1798361804,
+   "slut": 1798361824,
+   "kod": 101
   }
  ]
 }
