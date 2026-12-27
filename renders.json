@@ -1,5 +1,5 @@
 {
- "at": 1798412307,
+ "at": 1798412372,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798409861,
    "start": 1798410297,
    "slut": 1798410602,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
-   "vad": "kort bit",
-   "koad": 1798409916,
-   "start": 1798410355,
-   "slut": 1798410441,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798411704,
-   "start": 1798412306
+   "start": 1798412306,
+   "slut": 1798412372,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
