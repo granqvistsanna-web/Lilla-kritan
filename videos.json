@@ -19385,9 +19385,11 @@
   "duration": 272.7,
   "rendered": "2026-12-23 21:36 (Uttern rör sig mjukt nu: kroppen böjer sig, huvudet nickar för sig och benen går var för sig. Samma utseende, repliker och tider som förut.)",
   "file": "produktion/youtube/alfabet/abc-u-recept-3/abc-u-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC U – recept 3",
-  "approved": 1798062285021
+  "approved": 1798062285021,
+  "publish": "2027-01-11 12:00",
+  "youtube": "https://youtu.be/Nqd95vz_2sc"
  },
  "ABC-w3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-w3-1223-2253.mp4",
