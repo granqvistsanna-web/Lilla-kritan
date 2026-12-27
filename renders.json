@@ -1,5 +1,5 @@
 {
- "at": 1798357147,
+ "at": 1798357149,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
@@ -136,6 +136,12 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798357052
+  },
+  {
+   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
+   "vad": "render",
+   "koad": 1798357147,
+   "start": 1798357147
   }
  ]
 }
