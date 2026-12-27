@@ -25627,5 +25627,13 @@
   "rendered": "2026-12-27 18:23 (Förhandsvisning utan röst: Malins rader som text. Rösten spelas in 28/12)",
   "file": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
   "status": "pagar"
+ },
+ "128": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/128-1227-1831.mp4",
+  "duration": 289.4,
+  "rendered": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
+  "file": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
+  "status": "pagar",
+  "name": "Bussen till Berlin"
  }
 }
