@@ -1,5 +1,5 @@
 {
- "at": 1798406433,
+ "at": 1798406436,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
-   "koad": 1798406433
+   "koad": 1798406433,
+   "start": 1798406433
   }
  ]
 }
