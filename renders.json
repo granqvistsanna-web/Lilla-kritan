@@ -1,14 +1,6 @@
 {
- "at": 1798359648,
+ "at": 1798359687,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/",
-   "vad": "render",
-   "koad": 1798356797,
-   "start": 1798357129,
-   "slut": 1798357383,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "rendera-kopenhamn.sh",
    "vad": "render",
    "koad": 1798359527,
-   "start": 1798359527
+   "start": 1798359527,
+   "slut": 1798359686,
+   "kod": 0
   },
   {
    "text": "rendera-kopenhamn.sh",
