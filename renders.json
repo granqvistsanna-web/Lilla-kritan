@@ -1,5 +1,5 @@
 {
- "at": 1798368698,
+ "at": 1798368705,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -130,7 +130,8 @@
   {
    "text": "lagg-pa-flod.py",
    "vad": "render",
-   "koad": 1798368388
+   "koad": 1798368388,
+   "start": 1798368705
   },
   {
    "text": "produktion/da2/hel.py",
