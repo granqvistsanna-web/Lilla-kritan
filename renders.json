@@ -1,5 +1,5 @@
 {
- "at": 1798406920,
+ "at": 1798406935,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798406859
+   "koad": 1798406859,
+   "start": 1798406934
   },
   {
    "text": "avsnitt/105-blunda-blunda/film/satt-ihop.sh",
