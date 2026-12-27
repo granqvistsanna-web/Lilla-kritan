@@ -1,14 +1,6 @@
 {
- "at": 1798376311,
+ "at": 1798376337,
  "jobb": [
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798371736,
-   "start": 1798371736,
-   "slut": 1798373756,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/alfabet",
    "vad": "render",
    "koad": 1798375738,
-   "start": 1798376310
+   "start": 1798376310,
+   "slut": 1798376336,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
