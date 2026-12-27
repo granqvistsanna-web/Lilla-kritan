@@ -1,18 +1,10 @@
 {
- "at": 1798377830,
+ "at": 1798378035,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg9.mp4",
-   "vad": "render",
-   "koad": 1798375168,
-   "start": 1798375439,
-   "slut": 1798375678,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -122,7 +114,9 @@
    "text": "rendera-berlin.sh",
    "vad": "render",
    "koad": 1798376511,
-   "start": 1798377642
+   "start": 1798377642,
+   "slut": 1798378033,
+   "kod": 0
   },
   {
    "text": "rendera-stockholm.sh",
