@@ -24810,9 +24810,11 @@
   "duration": 41.0,
   "rendered": "2026-12-26 09:44 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/en/01-tre-kattungar-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 076-1 stående: Who lives in the barn? 🐱🐱🐱 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-22 12:00",
+  "youtube": "https://youtube.com/shorts/83UmRBXJcrM"
  },
  "JP-short-076-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-1-de-1226-0944.mp4",
