@@ -1,5 +1,5 @@
 {
- "at": 1798406388,
+ "at": 1798406395,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -129,7 +129,8 @@
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798406304
+   "koad": 1798406304,
+   "start": 1798406394
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
