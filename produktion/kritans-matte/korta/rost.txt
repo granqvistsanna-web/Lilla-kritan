@@ -1,0 +1,51 @@
+01-algen-har-applen  [happy] Älgen har äpplen!
+02-tre-applen  [happy] Tre äpplen!
+03-algen-at-ett-apple  [playful] Älgen åt ett äpple!
+04-hur-manga-ar-kvar  [curious] Hur många är kvar?
+05-tva-kvar  [happy] Två kvar!
+06-vad-ritar-kritan  [curious] Vad ritar kritan?
+07-ett-apple-till  [happy] Ett äpple till!
+08-nu-ar-det-tre-igen  [happy] Nu är det tre igen!
+09-har-kommer-taget  [happy] Här kommer tåget!
+10-ska-aka-tag  [warm] Älgen, räven och grisen ska åka tåg.
+11-en-vagn-var  [warm] Älgen får en vagn. Räven får en vagn.
+12-racker-vagnarna  [curious] Räcker vagnarna?
+13-tva-vagnar  [thoughtful] Två vagnar.
+14-grisen-har-ingen-vagn  [warm] Grisen har ingen vagn.
+15-en-vagn-till  [happy] En vagn till!
+16-tre-djur-tre-vagnar  [happy] Tre djur. Tre vagnar.
+17-hej-da-taget  [warm] Hej då, tåget!
+18-algen-har-en-banan  [happy] Älgen har en banan!
+19-hej-raven  [happy] Hej, räven!
+20-raven-vill-ocksa-ha  [warm] Räven vill också ha.
+21-tva-djur-en-banan  [thoughtful] Två djur. En banan.
+22-kritan-delar-bananen  [warm] Kritan delar bananen.
+23-ar-det-lika  [curious] Är det lika?
+24-en-stor-och-en-liten  [playful] Nej! En stor och en liten.
+25-ar-det-lika-nu  [curious] Är det lika nu?
+26-ja-lika-stora  [happy] Ja! Lika stora!
+27-en-halv-var  [warm] En halv till räven. En halv till älgen.
+28-hej-da-raven  [warm] Hej då, räven!
+29-hej-grisen  [happy] Hej, grisen!
+30-en-strut-ingen-glass  [warm] Grisen har en strut. Men ingen glass!
+31-en-kula  [happy] En kula!
+32-tva-kulor  [happy] Två kulor!
+33-hur-manga-kulor-nu  [curious] Hur många kulor nu?
+34-tre-kulor  [happy] Tre kulor!
+35-oj-vad-hogt  [surprised] Oj, vad högt!
+36-hej-da-grisen  [warm] Hej då, grisen!
+37-har-kommer-lastbilen  [happy] Här kommer lastbilen!
+38-algen-kor-apelsiner  [warm] Älgen kör apelsiner.
+39-tre-apelsiner  [happy] Tre apelsiner!
+40-oj-ett-gupp  [surprised] Oj! Ett gupp!
+41-raven-hittade-apelsinen  [happy] Räven hittade apelsinen!
+42-tack-raven  [happy] Tack, räven!
+43-hej-da-lastbilen  [warm] Hej då, lastbilen!
+44-titta-ankungar  [happy] Titta! Ankungar!
+45-fyra-ankungar  [happy] Fyra ankungar!
+46-en-ankunge-gommer-sig  [playful] En ankunge gömmer sig!
+47-tre-kvar  [happy] Tre kvar!
+48-var-ar-ankungen  [curious] Var är ankungen?
+49-dar-pa-algens-huvud  [happy] Där! På älgens huvud!
+50-nu-ar-det-fyra-igen  [happy] Nu är det fyra igen!
+51-hej-da-ankungarna  [warm] Hej då, ankungarna!

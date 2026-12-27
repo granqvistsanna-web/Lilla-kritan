@@ -86,6 +86,8 @@ for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'129 tokyo {k}/5'
 # 130 Bussen till Washington, 131 Bussen till Brasilia och 132 Bussen till Kapstaden. Sanna 27/12: "Spela in rösten för 130–132 också 28 dec"; en tagning per del, en gång var. Omtagningar kräver ett nytt ja
 for n, m, s_ in (('130 washington', 'avsnitt/130-bussen-till-washington', 'bussen-till-washington'), ('131 brasilia', 'avsnitt/131-bussen-till-brasilia', 'bussen-till-brasilia'), ('132 kapstaden', 'avsnitt/132-bussen-till-kapstaden', 'bussen-till-kapstaden')):
     for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'{n} {k}/5', 'sv', f'{m}/rost-{f}.txt', f'{s_}/tagning-{k}.mp3', s_)
+# Kritans matte, sex korta filmer (inslag till mixar). Sanna 27/12: "Approve and queue"; en tagning, 51 rader, en gång. Räkneorden tas ur röstbanken och sju rader ur 125. Omtagningar kräver ett nytt ja
+tag('Kritans matte korta', 'sv', 'produktion/kritans-matte/korta/rost.txt', 'kritans-matte-korta/tagning-1.mp3', 'kritans-matte-korta')
 
 
 def las(p):
