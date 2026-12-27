@@ -1,5 +1,5 @@
 {
- "at": 1798406880,
+ "at": 1798406907,
  "jobb": [
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798405734,
    "start": 1798405735,
    "slut": 1798406132,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798405939,
-   "start": 1798405984,
-   "slut": 1798406076,
    "kod": 0
   },
   {
@@ -103,7 +95,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798406456,
-   "start": 1798406582
+   "start": 1798406582,
+   "slut": 1798406906,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
