@@ -1,5 +1,5 @@
 {
- "at": 1798384366,
+ "at": 1798384375,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg10.mp4",
    "vad": "render",
-   "koad": 1798382598
+   "koad": 1798382598,
+   "start": 1798384374
   },
   {
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb-j6.mp4",
