@@ -1,5 +1,5 @@
 {
- "at": 1798407430,
+ "at": 1798407431,
  "jobb": [
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
@@ -151,6 +151,11 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798407403
+  },
+  {
+   "text": "avsnitt/094-frukten-dansar/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798407430
   }
  ]
 }
