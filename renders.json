@@ -1,5 +1,5 @@
 {
- "at": 1798406569,
+ "at": 1798406583,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
-   "koad": 1798406456
+   "koad": 1798406456,
+   "start": 1798406582
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
