@@ -1,5 +1,5 @@
 {
- "at": 1798397169,
+ "at": 1798397186,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -10,14 +10,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798393478
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798394124,
-   "start": 1798395481,
-   "slut": 1798395547,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -135,7 +127,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798396621,
-   "start": 1798396848
+   "start": 1798396848,
+   "slut": 1798397185,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/media-prov",
@@ -162,6 +156,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798397168
+  },
+  {
+   "text": "rendera-brasilia.sh",
+   "vad": "render",
+   "koad": 1798397186
   }
  ]
 }
