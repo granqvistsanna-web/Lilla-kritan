@@ -1,5 +1,5 @@
 {
- "at": 1798394072,
+ "at": 1798394110,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1798391209,
    "start": 1798393210,
    "slut": 1798393426,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798391726,
-   "start": 1798391832,
-   "slut": 1798392544,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "rendera-brasilia.sh",
    "vad": "render",
    "koad": 1798394015,
-   "start": 1798394046
+   "start": 1798394046,
+   "slut": 1798394109,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
