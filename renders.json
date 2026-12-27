@@ -1,5 +1,5 @@
 {
- "at": 1798412674,
+ "at": 1798412677,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798406405,
    "start": 1798412259,
    "slut": 1798412292,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "sätter ihop",
-   "koad": 1798410334,
-   "start": 1798410800,
-   "slut": 1798411102,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798411982,
-   "start": 1798412403
+   "start": 1798412403,
+   "slut": 1798412676,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
