@@ -25653,7 +25653,7 @@
   "duration": 298.8,
   "rendered": "2026-12-27 20:32",
   "file": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning-text.mp4",
-  "status": "pagar",
+  "status": "granska",
   "name": "131 Bussen till Brasilia"
  },
  "130": {
@@ -25661,7 +25661,7 @@
   "duration": 302.7,
   "rendered": "2026-12-27 21:15 (förhandsvisning utan röst, Malins rader som text, halv skala)",
   "file": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
-  "status": "pagar",
+  "status": "granska",
   "name": "130 Bussen till Washington"
  },
  "132": {
