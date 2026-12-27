@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-parlhonan  [warm] Pärlhönan.
+50-fyren  [warm] Fyren.
+51-klippgravlingen  [warm] Klippgrävlingen.
+52-taffelberget  [warm] Taffelberget.
+53-skorpan  [warm] Skorpan.
+54-blomman  [warm] Blomman.
+55-och-stenen  [warm] Och stenen.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Taffelberget!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-kapstaden  [happy] Hej då, Kapstaden!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

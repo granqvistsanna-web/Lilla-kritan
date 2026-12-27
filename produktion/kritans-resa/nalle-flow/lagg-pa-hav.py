@@ -18,6 +18,7 @@ def laget(d,namn,kt,t):
     for a,b,v,p in LUT: vrid+=v*L.fonster(t,a,b,.7)*(np.sin(2*np.pi*(t-a)/p) if p else 1)
     return i,k,M,sk,vrid,c,pad,lyft,m
 L.laget=laget
+if __name__!='H': import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12). 123, 124 och 126–129 läser in den här filen som H: de har en egen rad
 def letar(a,b):
     """åt vänster, mot oss, åt höger. Inget av Flow-klippen tittar åt vänster (alla vänder sig mot rutan till höger), så där lutar hela nallen sig åt vänster"""
     LUT[:]=[(a-.3,a+1.75,-7,None)]; return L.tidkarta('buss-1',(a,0),(a+1.75,0),(b,(b-a-1.75)*24))

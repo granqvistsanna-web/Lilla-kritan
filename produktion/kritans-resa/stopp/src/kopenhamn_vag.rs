@@ -34,11 +34,11 @@ const OPPEN: f64 = 62.;
 const GLIPA: f64 = 4.5;
 /// (vänstra, högra) halvans vinkel
 fn vinkel(tt: &Tider, t: f64) -> [f64; 2] { let b = bron(tt.vem); let k = |a: [f64; 2]| mjuk((t - a[0]) / (a[1] - a[0])); let (u, n) = (k(b.res), k(b.ner)); [(GLIPA + (OPPEN - GLIPA) * u) * (1. - n), OPPEN * u * (1. - n)] }
-/// segelbåtens väg: in från höger framför kajen, genom öppningen, och bort bakom bron. (x, z) i m
+/// segelbåtens väg: in från höger framför kajen, genom öppningen, och rakt bort i mitten, så att halvorna fälls på var sin sida om den. (x, z) i m
 fn baten(tt: &Tider, t: f64) -> Option<[f64; 2]> {
     let b = bron(tt.vem); let u = (t - b.bat[0]) / (b.bat[1] - b.bat[0]); if !(0. ..=1.6).contains(&u) { return None; }
     // punkterna längs vägen, mjukt emellan (Catmull-Rom)
-    const P: [[f64; 3]; 7] = [[0., 1.35, 0.42], [0.24, 0.42, 0.38], [0.42, 0.15, 0.12], [0.56, 0.13, -0.3], [0.78, 0.04, -1.5], [1., -0.25, -2.6], [1.6, -1.3, -3.6]];
+    const P: [[f64; 3]; 7] = [[0., 1.35, 0.42], [0.24, 0.42, 0.38], [0.42, 0.15, 0.12], [0.56, 0.135, -0.35], [0.74, 0.19, -2.], [1., 0.28, -3.8], [1.6, 0.4, -6.]];
     let i = P.windows(2).position(|w| u <= w[1][0]).unwrap_or(5); let v = (u - P[i][0]) / (P[i + 1][0] - P[i][0]);
     let k = |a: usize| { let p = |j: usize| P[j][a]; let d = |j: usize| if j == 0 { (p(1) - p(0)) / (P[1][0] - P[0][0]) } else if j == 6 { (p(6) - p(5)) / (P[6][0] - P[5][0]) } else { (p(j + 1) - p(j - 1)) / (P[j + 1][0] - P[j - 1][0]) };
         let l = P[i + 1][0] - P[i][0]; let (v2, v3) = (v * v, v * v * v); (2. * v3 - 3. * v2 + 1.) * p(i) + (v3 - 2. * v2 + v) * l * d(i) + (-2. * v3 + 3. * v2) * p(i + 1) + (v3 - v2) * l * d(i + 1) };

@@ -7,64 +7,91 @@
   0.35
  ],
  "lager": [
+  "stjart",
   "ben-bort",
   "ben",
   "kropp",
   "huvud",
+  "nabb-ner",
+  "nabb-upp",
   "vinge"
  ],
- "kopplad": {},
+ "kopplad": {
+  "nabb-upp": "huvud",
+  "nabb-ner": "huvud"
+ },
  "ansikte_pa": "huvud",
  "delar": {
-  "ben-bort": {
-   "fil": "cut/duva-ben-bort.png",
+  "stjart": {
+   "fil": "cut/koltrast-stjart.png",
    "vridpunkt": [
-    393.1,
-    680.2
+    625.6,
+    546.1
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/koltrast-ben-bort.png",
+   "vridpunkt": [
+    398.4,
+    679.6
    ]
   },
   "ben": {
-   "fil": "cut/duva-ben.png",
+   "fil": "cut/koltrast-ben.png",
    "vridpunkt": [
-    469.9,
-    706.3
+    475.1,
+    710.8
    ]
   },
   "kropp": {
-   "fil": "cut/duva-kropp.png",
+   "fil": "cut/koltrast-kropp.png",
    "vridpunkt": [
-    533.8,
-    546.8
+    424.0,
+    533.3
    ]
   },
   "huvud": {
-   "fil": "cut/duva-huvud.png",
+   "fil": "cut/koltrast-huvud.png",
    "vridpunkt": [
-    404.7,
-    387.3
+    267.8,
+    435.3
+   ]
+  },
+  "nabb-ner": {
+   "fil": "cut/koltrast-nabb-ner.png",
+   "vridpunkt": [
+    213.8,
+    236.5
+   ]
+  },
+  "nabb-upp": {
+   "fil": "cut/koltrast-nabb-upp.png",
+   "vridpunkt": [
+    213.8,
+    236.5
    ]
   },
   "vinge": {
-   "fil": "cut/duva-vinge.png",
+   "fil": "cut/koltrast-vinge.png",
    "vridpunkt": [
-    398.9,
-    384.4
+    381.4,
+    443.8
    ]
   }
  },
  "oga": [
   [
-   233,
-   171,
-   23
+   230,
+   213,
+   18
   ]
  ],
  "oga_hojd": 1.2,
  "kinder": [
   [
-   241,
-   241,
-   20
+   254,
+   277,
+   19
   ]
  ],
  "kind_farg": "#EE8C95",

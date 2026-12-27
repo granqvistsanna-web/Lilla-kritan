@@ -1,0 +1,14 @@
+18-en-stor-vit-bage  [curious] En stor, vit båge! Vad är det där?
+19-en-bro  [happy] En bro!
+20-en-bage-en-till  [playful] En båge, en till, och en till!
+21-tre-bagar  [amazed] Bron har tre bågar. De hoppar över vattnet!
+22-hej-da-bron  [happy] Hej då, bron!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-brun-rygg  [curious] Oj, en brun rygg i gräset! Vem är det där?
+41-en-kapybara  [happy] En kapybara!
+42-en-fagel-pa-ryggen  [amazed] Oj! En fågel på ryggen.
+43-en-pa-huvudet  [playful] Och en på huvudet!
+44-plockar-sma-kryp  [warm] Fåglarna plockar små kryp ur pälsen.
+45-allas-kompis  [warm] Kapybaran är allas kompis.
+46-hej-da-kapybaran  [happy] Hej då, kapybaran!
+47-snart-framme  [cheerful] Snart är vi framme!

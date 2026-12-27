@@ -1,20 +1,20 @@
 # Bildlista – Avsnitt 129 Bussen till Tokyo
 
-Inget är gjort. Listan visar vad manuset kräver. Prompterna skrivs efter [124:s bildlista](../124-bussen-till-paris/bildlista.md) när manuset är godkänt, och djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Lagren ska vara utan konturer, i stora släta former med svagt kritkorn. Ingen text och inga tecken i någon bild.
+Listan visar vad manuset kräver, och vad som är valt. Prompterna står längre ner, djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Lagren ska vara utan konturer, i stora släta former med svagt kritkorn. Ingen text och inga tecken i någon bild.
 
 | # | Typ | Vad | Val |
 |---|---|---|---|
-| 1 | Djur, förlaga och dockark | karpen i profil åt vänster, orange och vit: kropp, stjärtfena, munnen stängd och gapande | ☐ |
-| 2 | Djur, två bilder | två karpar till, uppifrån snett: en röd och vit, en gul med svarta fläckar | ☐ |
-| 3 | Djur, förlaga och dockark | glasögonfågeln i profil åt vänster och bakifrån: kropp, huvud, stjärt, ett ben. Olivgrön med ljus buk. Ringen runt ögat ritas i kod | ☐ |
+| 1 | Djur, förlaga och dockark | karpen i profil åt vänster, orange och vit: kropp, stjärtfena, munnen stängd och gapande | ✅ förlaga a, ark v1 (`dockor/karp/`). Skäggtömmarna är bortplockade, de såg ut som tänder. Munnen ritas i kod |
+| 2 | Djur, två bilder | två karpar till, uppifrån snett: en röd och vit, en gul med svarta fläckar | ✅ `tva-v1`, sedda uppifrån (`lager/karp-vit.png`, `karp-gul.png`) |
+| 3 | Djur, förlaga och dockark | glasögonfågeln i profil åt vänster och bakifrån: kropp, huvud, stjärt, ett ben. Olivgrön med ljus buk. Ringen runt ögat ritas i kod | ✅ förlaga a, ark v1, rygg v1 (`dockor/fagel/`, `lager/fagel-rygg.png`) |
 | 4 | Fikapausen | den lilla karpen som simmar | ☐ |
-| 5 | Bakgrund | ljus vårhimmel, låg trädrand, grå gata. Speglas skarvfritt | ☐ |
+| 5 | Bakgrund | ljus vårhimmel, låg trädrand, grå gata. Speglas skarvfritt | ✅ v1 (`lager/tokyo.jpg`) |
 | 6 | Lager | låga hus i mörkt trä, runda klippta buskar, stenmuren, gatlyktan | ☐ |
 | 7 | Lager | dammen med näckrosblad, den röda bron, tallen klippt i tussar | ☐ |
 | 8 | Lager | ett fönster med ett fat med en risboll | ☐ |
 | 9 | Tåget | det vita tåget med lång nos och blå rand, nosen för sig och två vagnar. Banvallen, perrongen med tak | ☐ |
 | 10 | Lager | muren med den ensamma grenen med några rosa blommor | ☐ |
-| 11 | Körsbärsträden | ett rosa träd i två storlekar, grenen i närbild, ett blomblad i tre vinklar, den rosa marken | ☐ |
+| 11 | Körsbärsträden | ett rosa träd i två storlekar, grenen i närbild, ett blomblad i tre vinklar, den rosa marken | ✅ träden: andra omgången v2, första omgången var blanka ballonger. Kvisten ur första arket, blombladen och marken ur det andra |
 | 12 | Slutet och introt | en röd papperslykta, slät, och raden av lyktor. Också ikonen | ☐ |
 | 13 | Fikapausen | risbollen, tallen, bron | ☐ |
 | 14 | Kod | bubblorna, fågelns ögonring, tågets fart, blomregnet, vinden i grenarna | |
@@ -22,6 +22,8 @@ Inget är gjort. Listan visar vad manuset kräver. Prompterna skrivs efter [124:
 | 16 | Miniatyr | karpen stor, rosa grenar upptill | ☐ |
 
 ## Prompterna
+
+**Modell: alltid `Nano Banana 2.1`, utskriven i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*). Verktyget tar annars den nyaste, som är 3. Jobben ligger färdiga med modell, format och referensbild i [`lager/prompter.json`](lager/prompter.json).
 
 ### Karpen, förlaga
 
@@ -141,4 +143,24 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain flat light blue background. Draw a sheet with exactly three separate things for a toddler picture book, in one row, well apart, not touching, all completely inside the picture, all with flat bottoms, seen straight from the side. 1) one plump white rice ball standing up: a chubby triangle with very round corners, soft warm white with only a few big soft rice bumps in very pale cream, and one wide straight dark green, almost black strip of seaweed at the middle of the bottom edge. 2) one small crooked garden pine tree: one thick warm brown trunk that bends in one clear soft S-curve, and exactly three separate smooth round green tufts like balls, one at the top, one to the left lower down and one to the right in the middle, each at the end of a short brown branch. 3) one simple arched garden footbridge: one smooth high round arch in clear warm red with a simple red railing of one curved hand rail and five short straight posts, open and empty underneath so that the blue background shows. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no plate, no water, no ground, no shadow, no animals, no faces, no text.
+```
+
+### Projekt `kritans-resa-tokyo-dockor` (köas när förlagorna är valda, den valda förlagan är referens)
+
+**01 karpens delar (referens: vald karp ur `kritans-resa-tokyo-djur` 01)**
+
+```prompt
+Character parts sheet for the same cartoon carp puppet as the reference, exactly the same crayon style, colors and proportions, everything seen exactly from the side, facing left. Each part is a separate flat sticker with one thin white sticker rim only around its own outer edge, on a plain light blue background, all parts spaced well apart and not touching, all completely inside the picture. Exactly three parts. 1) very large, in the middle: the whole body with the head and the long low back fin in one single piece, creamy white with the same three soft orange patches, a round blunt snout to the left, two very short soft barbels, and a smooth rounded back end to the right without any tail fin. No side fin on the body. 2) the big soft two-lobed tail fin in light orange, with a long rounded root to the left. 3) one small rounded side fin in light orange, with a rounded root to the left. The face is completely blank: no eyes, no mouth, no smile, no cheeks. No single scales. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. No text, no numbers, no other objects.
+```
+
+**02 glasögonfågelns delar (referens: vald fågel ur 03)**
+
+```prompt
+Character parts sheet for the same tiny olive green cartoon bird puppet as the reference, exactly the same crayon style, colors and proportions, everything seen exactly from the side, facing left. Each part is a separate flat sticker with one thin white sticker rim only around its own outer edge, on a plain light pink background, all parts spaced well apart and not touching, all completely inside the picture. Exactly five parts. 1) the plump almost ball-shaped body alone, olive green back and pale cream belly, smooth and complete all the way round, without head, wing, tail and legs. 2) the big round head alone with the soft warm yellow throat and the short slim slightly curved dark grey beak, smooth and complete at the neck. 3) the small rounded wing alone. 4) the short straight tail alone with a long rounded root. 5) one single short thin dark grey leg with simple rounded toes. The face is completely blank: no eyes, no ring around the eye, no mouth line, no cheeks. No single feathers. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. No text, no numbers, no other objects.
+```
+
+**03 glasögonfågeln bakifrån (referens: vald fågel ur 03)**
+
+```prompt
+Use the reference for exactly the same bird, the same crayon style, colors and proportions. Draw only one picture: the same tiny plump olive green bird sitting calmly, seen exactly straight from behind, as one single sticker with one thin white rim only around the outside of the whole bird and no white lines inside it. We see the round olive green back of the head, the round olive green back, the two small folded wings as two simple rounded shapes in slightly darker olive green, the short straight tail hanging straight down in the middle, and two very short dark grey legs. No beak and no face can be seen. No branch, no ground, no shadow. Plain light pink background. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. No text, no numbers, no other objects.
 ```

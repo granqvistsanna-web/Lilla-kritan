@@ -1,1 +1,99 @@
-{"storlek": 1024, "lager": ["ben-bak-bort", "ben-fram-bort", "svans", "kropp", "ben-bak", "ben-fram", "huvud", "ora"], "kopplad": {"ora": "huvud"}, "ansikte_pa": "huvud", "delar": {"ben-bak-bort": {"fil": "", "vridpunkt": [500, 500]}, "ben-fram-bort": {"fil": "", "vridpunkt": [500, 500]}, "svans": {"fil": "", "vridpunkt": [500, 500]}, "kropp": {"fil": "", "vridpunkt": [500, 500]}, "ben-bak": {"fil": "", "vridpunkt": [500, 500]}, "ben-fram": {"fil": "", "vridpunkt": [500, 500]}, "huvud": {"fil": "", "vridpunkt": [500, 500]}, "ora": {"fil": "", "vridpunkt": [500, 500]}}, "oga": [[300, 300, 30]], "oga_hojd": 1.2, "kinder": [[330, 360, 30]], "kind_farg": "#EE8C95"}
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bak-bort",
+  "ben-fram-bort",
+  "svans",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bak-bort": {
+   "fil": "cut/vildsvin-ben-bak-bort.png",
+   "vridpunkt": [
+    757.7,
+    617.3
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/vildsvin-ben-fram-bort.png",
+   "vridpunkt": [
+    406.7,
+    586.1
+   ]
+  },
+  "svans": {
+   "fil": "cut/vildsvin-svans.png",
+   "vridpunkt": [
+    909.8,
+    422.3
+   ]
+  },
+  "kropp": {
+   "fil": "cut/vildsvin-kropp.png",
+   "vridpunkt": [
+    597.8,
+    453.5
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/vildsvin-ben-bak.png",
+   "vridpunkt": [
+    831.8,
+    523.7
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/vildsvin-ben-fram.png",
+   "vridpunkt": [
+    494.8,
+    586.1
+   ]
+  },
+  "huvud": {
+   "fil": "cut/vildsvin-huvud.png",
+   "vridpunkt": [
+    371.6,
+    445.7
+   ]
+  },
+  "ora": {
+   "fil": "cut/vildsvin-ora.png",
+   "vridpunkt": [
+    367.7,
+    371.6
+   ]
+  }
+ },
+ "oga": [
+  [
+   207,
+   433,
+   18
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   300,
+   527,
+   26
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

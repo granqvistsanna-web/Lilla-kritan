@@ -1,1 +1,57 @@
-{}
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "stjart",
+  "kropp",
+  "fena"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "kropp",
+ "delar": {
+  "stjart": {
+   "fil": "cut/karp-stjart.png",
+   "vridpunkt": [
+    788.8,
+    534.5
+   ]
+  },
+  "kropp": {
+   "fil": "cut/karp-kropp.png",
+   "vridpunkt": [
+    444.8,
+    512.9
+   ]
+  },
+  "fena": {
+   "fil": "cut/karp-fena.png",
+   "vridpunkt": [
+    331.1,
+    600.7
+   ]
+  }
+ },
+ "oga": [
+  [
+   161,
+   487,
+   25
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   212,
+   570,
+   27
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

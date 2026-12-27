@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """129: lägger Tokyos lager, dockorna och fikans saker i media/ som tokyo-*.png och tokyo.jpg, och skriver src/tokyo_matt.rs och src/tokyo-rutor.json (python3 klipp-tokyo.py).
 Som klipp-kopenhamn.py: varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering."""
-import json, subprocess, tempfile
+import json, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -23,10 +23,19 @@ def tussar(im):
         hel = nd.binary_fill_holes(nd.binary_dilation(m == j, iterations=5)); r = nd.find_objects(hel.astype(int))[0]; b = np.asarray(im).copy(); b[..., 3] = np.minimum(b[..., 3], nd.gaussian_filter(hel * 255., 1.2)); y, x = r[0].start, r[1].start
         spara(Image.fromarray(b[r]), None, f'tokyo-tuss-{len(ut)}.png'); ut.append([x, y, r[1].stop - x, r[0].stop - y])
     assert len(ut) == 3, 'tallen ska ha tre tussar'; return ut
-def main():
-    for n, h, c, liten in (('husrad', 760, 'HUSRAD', 0), ('gatlykta', 584, 'LYKTA', 0), ('buske', 260, 'BUSKE', 0), ('buskar', 300, 'BUSKAR', 0), ('mur', 420, 'MUR', 0), ('rishus', 940, 'RISHUS', 0), ('bro', 620, 'BRO', 0), ('tall', 1040, 'TALL', 0), ('blad', 110, 'BLAD', 0), ('blad-3', 190, 'BLAD3', 0), ('stenar', 150, 'STENAR', 0),
+LAGER = (('husrad', 760, 'HUSRAD', 0), ('gatlykta', 584, 'LYKTA', 0), ('buske', 260, 'BUSKE', 0), ('buskar', 300, 'BUSKAR', 0), ('mur', 420, 'MUR', 0), ('rishus', 940, 'RISHUS', 0), ('bro', 620, 'BRO', 0), ('tall', 1040, 'TALL', 0), ('blad', 110, 'BLAD', 0), ('blad-3', 190, 'BLAD3', 0), ('stenar', 150, 'STENAR', 0),
                            ('tag-nos', 460, 'TAG_NOS', 230), ('tag-vagn', 460, 'TAG_VAGN', 230), ('perrongtak', 700, 'PERRONGTAK', 0), ('perrong', 160, 'PERRONG', 0), ('gren', 900, 'GREN', 0), ('fagel-rygg', 520, 'FAGEL_RYGG', 0), ('karp-vit', 300, 'KARP_VIT', 0), ('karp-gul', 280, 'KARP_GUL', 0),
-                           ('korsbarstrad', 1350, 'TRAD_STOR', 680), ('korsbarstrad-litet', 760, 'TRAD_LITEN', 0), ('kvist', 900, 'KVIST', 0), ('kron-1', 150, 'KRON1', 0), ('kron-2', 130, 'KRON2', 0), ('kron-3', 90, 'KRON3', 0), ('matta', 150, 'MATTA', 0), ('rod-lykta', 380, 'LYKTA_ROD', 0), ('rod-lykta-oval', 400, 'LYKTA_OVAL', 0)):
+                           ('korsbarstrad', 1350, 'TRAD_STOR', 680), ('korsbarstrad-litet', 760, 'TRAD_LITEN', 0), ('kvist', 900, 'KVIST', 0), ('kron-1', 150, 'KRON1', 0), ('kron-2', 130, 'KRON2', 0), ('kron-3', 90, 'KRON3', 0), ('matta', 150, 'MATTA', 0), ('rod-lykta', 380, 'LYKTA_ROD', 0), ('rod-lykta-oval', 400, 'LYKTA_OVAL', 0))
+def bara(namn):
+    """provbiten: bara de här lagren (och bakgrunden om den finns) in i media, och deras rader i tokyo_matt.rs"""
+    for n, h, c, liten in LAGER:
+        if n in namn: im = oppna(n); lager(n, im, h, c); liten and lager(f'{n}-liten', im, liten, f'{c}_LITEN')
+    if (L / 'tokyo.jpg').exists(): Image.open(L / 'tokyo.jpg').resize((2047, 1151), Image.LANCZOS).save(M / 'tokyo.jpg', quality=93)
+    f = Path(__file__).parent / 'src/tokyo_matt.rs'; s = f.read_text()
+    for c, (fil, q) in BILD.items(): s, n = re.subn(rf'pub const {c}: Bild = .*', f'pub const {c}: Bild = ("{fil}", {q:.4f});', s); assert n == 1, c
+    f.write_text(s); print(*BILD)
+def main():
+    for n, h, c, liten in LAGER:
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
     Image.open(L / 'tokyo.jpg').resize((2047, 1151), Image.LANCZOS).save(M / 'tokyo.jpg', quality=93)
@@ -53,4 +62,4 @@ def main():
     rader += [f'pub const {n}: f64 = {float(v)};' if not isinstance(v, list) else f'pub const {n}: [f64; {len(v)}] = {[float(q) for q in v]};' for n, v in X.items()]
     rader += [f'pub const {d.upper()}_{n.upper()}: [f64; 2] = [{v[0]:.1f}, {v[1]:.1f}];' for d, q in P.items() for n, v in q.items()]
     (Path(__file__).parent / 'src/tokyo_matt.rs').write_text('\n'.join(rader) + '\n'); print(len(SEDDA), 'mått')
-if __name__ == '__main__': main()
+if __name__ == '__main__': bara(sys.argv[1:]) if sys.argv[1:] else main()

@@ -1,4 +1,4 @@
-"""124 utan röst: Malins rader som text längst ner i den snabba förhandsvisningen (rösten är inte inspelad). Från nalle-flow/, efter `rendera-kopenhamn.sh snabb`:
+"""126 utan röst: Malins rader som text längst ner i den snabba förhandsvisningen (rösten är inte inspelad). Från nalle-flow/, efter `rendera-kopenhamn.sh snabb`:
 python3 ljud/text-kopenhamn.py ut.mp4          Tiderna är samma som koden räknar med (Tider::ny och kopenhamn.rs), så listan RAD kan bli Malins lista i ljudbygget sedan."""
 import re,sys,json,subprocess,tempfile,importlib.util,pathlib
 from PIL import Image,ImageDraw,ImageFont
@@ -24,7 +24,7 @@ def rader():
     Z=json.load(open('plattor/slut-kopenhamn.json')); D['slut-kopenhamn']=[(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','56'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]
     return {k:sorted(v) for k,v in D.items()}
 RAD=rader(); alla=[n for v in RAD.values() for _,n in v]
-assert sorted(alla)==sorted(TEXT) and len(alla)==61,(set(TEXT)^set(alla),len(alla))
+assert sorted(alla)==sorted(TEXT) and len(alla)==62,(set(TEXT)^set(alla),len(alla))
 for k,v in RAD.items(): assert all(a+L[n]<=b+.02 for (a,n),(b,_) in zip(v,v[1:])),(k,[(round(a,2),n,round(a+L[n],2),round(b,2)) for (a,n),(b,_) in zip(v,v[1:]) if a+L[n]>b+.02])
 if __name__=='__main__':
     T=pathlib.Path(tempfile.mkdtemp()); ty=ImageFont.truetype(str(R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media/fredoka-600.ttf') if (R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media/fredoka-600.ttf').exists() else str(R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media-matt/fredoka-600.ttf'),27)

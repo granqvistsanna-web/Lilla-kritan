@@ -1,0 +1,18 @@
+stoppet före: djurets högerkant i fönstret vid start -491 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -413 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1316 (ska vara < 0)
+rendering 90 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 9/90 (10%) 97.2s
+frames 18/90 (20%) 98.2s
+frames 27/90 (30%) 99.6s
+frames 36/90 (40%) 100.5s
+frames 45/90 (50%) 101.1s
+frames 54/90 (60%) 102.0s
+frames 63/90 (70%) 103.2s
+frames 72/90 (80%) 105.0s
+frames 81/90 (90%) 105.9s
+frames 90/90 (100%) 106.8s
+wrote film/ogon/prov/hav-krabban.mp4 in 125.5s
+film/ogon/prov/hav-krabban.mp4 frames 855..945 (28.50s..31.50s) 960x540 in 125.5s

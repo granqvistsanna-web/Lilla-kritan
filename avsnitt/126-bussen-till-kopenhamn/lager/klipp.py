@@ -9,6 +9,9 @@ from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; O = H / 'original'
 sp = importlib.util.spec_from_file_location('K', H.parents[1] / '120-bussen-till-havet/lager/klipp.py'); K = importlib.util.module_from_spec(sp); sp.loader.exec_module(K); K.H, K.O = H, O
 ARK = {}
+def utan_vitt(im):
+    """boet: det vita som fastnat mellan kvistarna blir genomskinligt"""
+    a = np.asarray(im).copy(); w = np.clip((a[..., 2].astype(float) - 160) / 60, 0, 1); a[..., 3] = (a[..., 3] * (1 - w)).astype(np.uint8); a[w > 0, :3] = (226, 178, 88); return Image.fromarray(a)
 def ark(f): ARK[f.__name__] = f; return f
 def ut(fil, tal, namn, hal=10 ** 9, kontur=6, ihop=7): K.KONTUR = kontur; K.lager(fil, tal, namn, hal=hal, ihop=ihop); K.KONTUR = 9
 @ark
@@ -46,7 +49,7 @@ FRAM = (1202, 906, 290)          # lådcykelns framhjul i ladcykel.png: mitten o
 @ark
 def vass():
     """boet ur variant A (bredare strån), resten ur B"""
-    ut('6-bo.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'gatlykta'], hal=400, kontur=5); b = Image.open(H / 'bo.png').copy(); ut('6-vass.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'gatlykta'], hal=400, kontur=5); b.save(H / 'bo.png')
+    ut('6-bo.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'gatlykta'], hal=400, kontur=5); b = utan_vitt(Image.open(H / 'bo.png').convert('RGBA')); ut('6-vass.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'gatlykta'], hal=400, kontur=5); b.save(H / 'bo.png')
 @ark
 def bro():
     """brohalvan, tornet, och bommen delad i arm (färgen) och stolpe (det grå)"""

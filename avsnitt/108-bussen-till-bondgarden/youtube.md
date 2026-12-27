@@ -1,8 +1,8 @@
 # YouTube – Avsnitt 108 Bussen till bondgården
 
-**Schemalagd på YouTube 30 jan 2027 kl. 12:00:** https://youtu.be/abd3SRZ78SI (uppladdad 2026-12-25).
+**Publik på YouTube sedan 27 dec 2026 kl. 10:20:** https://youtu.be/CK96K5snaNM (Sanna 27/12: *"fix everything now and then reupload and set live now"*). Den förra, https://youtu.be/abd3SRZ78SI från 2026-12-25, är privat utan schema, inte raderad.
 
-Fil: `film/avsnitt-108-forhandsvisning.mp4` (5:14, 1080p, med prenumerera-kortet). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
+Fil: `film/avsnitt-108-qa.mp4` (5:14, 1080p, med prenumerera-kortet). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
 
 Skriven av Claude 2026-12-25 efter mallen i 104. Uppladdad på Sannas ord 2026-12-25 (*"Ladda upp alla fyra"*). Ingen sång, så texten kallar den aldrig en sång.
 

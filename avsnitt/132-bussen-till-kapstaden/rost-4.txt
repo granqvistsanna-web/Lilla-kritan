@@ -1,0 +1,14 @@
+18-stenen-tittar  [curious] Oj, stenen tittar! Vem är det där?
+19-en-klippgravling  [happy] En klippgrävling!
+20-varmer-sig-i-solen  [warm] Klippgrävlingen värmer sig i solen.
+21-slakt-med-elefanten  [amazed] Den är släkt med elefanten!
+22-hej-da-klippgravlingen  [happy] Hej då, klippgrävlingen!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-lang-rak-kant  [curious] Oj, en lång, rak kant! Vad är det där?
+41-ett-berg  [happy] Ett berg!
+42-taffelberget  [warm] Det heter Taffelberget.
+43-platt-som-ett-bord  [playful] Berget är platt som ett bord!
+44-ett-moln-over-kanten  [amazed] Oj! Ett moln kryper över kanten.
+45-som-en-duk  [warm] Molnet lägger sig som en duk på bordet.
+46-hej-da-taffelberget  [happy] Hej då, Taffelberget!
+47-snart-framme  [cheerful] Snart är vi framme!

@@ -20,14 +20,22 @@ def bakgrund():
     J[y0:] = np.array([221, 220, 217.]) * (1 - u) + np.array([199, 200, 203.]) * u + brus * 1.5; J[y0 - 3:y0 + 4] = nd.gaussian_filter1d(J[y0 - 3:y0 + 4], 1.2, axis=0)
     Image.fromarray(J.clip(0, 255).astype('uint8')).save(H / 'tokyo.jpg', quality=93); print('tokyo.jpg', J.shape)
 @ark
-def trad(): klipp('1-trad.jpeg', 24, ['korsbarstrad', 'korsbarstrad-litet'], hal=900)
+def trad(): klipp('1-trad.jpeg', 24, ['korsbarstrad', 'korsbarstrad-litet'], 5, 900); avgrona('korsbarstrad'); avgrona('korsbarstrad-litet')
 @ark
-def kvist(): klipp('2-kvist.jpeg', 24, ['y', 'kvist-allt'], 5, 700); delar('2-kvist.jpeg', 24, ['kron-1', 'kron-2', 'kron-3', 'matta'], .55)
+def kvist(): klipp('2-kvist-v1.jpeg', 24, ['y', 'kvist'], 5, 300); delar('2-kvist.jpeg', 24, ['kron-1', 'kron-2', 'kron-3', 'matta'], .66); [avgrona(n) for n in ('kvist', 'kron-1', 'kron-2', 'kron-3', 'matta')]
+def avgrona(namn):
+    """den gröna bottnen som ligger kvar inne i det rosa: stora hål blir genomskinliga, prickar får färgen bredvid"""
+    a = np.asarray(Image.open(H / f'{namn}.png').convert('RGBA')).copy(); g = nd.binary_dilation((a[..., 1].astype(int) > a[..., 0].astype(int) - 14) & (a[..., 3] > 0), iterations=2); m, n = nd.label(g)
+    if not n: return
+    stor = (nd.sum(g, m, range(n + 1)) > 260)[m] & g; i = nd.distance_transform_edt(g | (a[..., 3] < 128), return_indices=True)[1]; a[g, :3] = a[i[0][g], i[1][g], :3]
+    a[..., 3] = np.where(stor, 0, a[..., 3]); a[..., 3] = np.where(nd.binary_dilation(stor, iterations=2), nd.gaussian_filter(a[..., 3].astype(float), 1), a[..., 3]); Image.fromarray(a).save(H / f'{namn}.png')
 def delar(fil, tal, namn, fran):
     """sakerna på arkets nedre del (från `fran` av höjden), vänster till höger"""
     J = Image.open(O / fil).convert('RGB'); J.crop((0, round(fran * J.height), *J.size)).save(O / '_del.png'); klipp('_del.png', tal, namn, 4); (O / '_del.png').unlink()
 @ark
-def husrad(): klipp('4-husrad.jpeg', 24, ['husrad'], 7)
+def husrad():
+    klipp('4-husrad.jpeg', 24, ['husrad'], 7); a = np.asarray(Image.open(H / 'husrad.png')).copy(); r = a[1000:, 690:860].astype(int); g = nd.binary_dilation((r[..., 1] > r[..., 0] + 8) & (r[..., 1] > 130), iterations=4)
+    y0 = np.nonzero(g.any(1))[0].min() + 1000; n = a.shape[0] - y0; a[y0:, 690:860][g[y0 - 1000:]] = a[y0 - n:y0, 690:860][g[y0 - 1000:]]; Image.fromarray(a).save(H / 'husrad.png')          # bottnen som syntes under grinden får grindens trä
 @ark
 def park(): klipp('5-park.jpeg', 17, ['buske', 'buskar', 'gatlykta', 'mur'], 6, 240)
 @ark

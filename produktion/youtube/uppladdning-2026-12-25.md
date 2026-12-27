@@ -58,7 +58,7 @@ Sanna 25/12: *"Ladda upp alla fyra"*. Den dagliga gränsen stoppade inte Lilla K
 | 106 Bussen till Nordpolen | 2027-01-22 12:00 | https://youtu.be/SwUgzA8AdDE |
 | 107 Bussen till djungeln | 2027-01-26 12:00 | https://youtu.be/3r9_loKTp30 |
 | 108 Bussen till bondgården | 2027-01-30 12:00 | https://youtu.be/abd3SRZ78SI |
-| Mixen Resa med bussen | 2027-02-03 12:00 | https://youtu.be/WPkts_qOK4U |
+| Mixen Resa med bussen | 2027-02-03 12:00 | https://youtu.be/ejnt8f_s4VE (utkast 3, bytt 27/12; förut WPkts_qOK4U) |
 
 **Läge kl. 09.26 den 25 december (pausat):** alla fyra är färdigbearbetade och står som *Schemalagd* i Studio på rätt datum, kontrollerat efter omladdning. Inget är halvsparat, och `feedback.py` har status `schemalagd` på 106, 107, 108 och `mix-resa`.
 

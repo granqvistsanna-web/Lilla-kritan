@@ -276,6 +276,9 @@ Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är
 | Stockholm (127, manus 26/12) | stoppen: koltrast, Globen, bäver, färja · fikapausen: kanelbullen, smultronen, hyddan |
 | Berlin (128, manus 27/12) | stoppen: sparv, spårvagn, vildsvin, björn av sten · fikapausen: munken, lindbladet, häcken |
 | Tokyo (129, manus 27/12) | stoppen: karp, tåg, glasögonfågel, körsbärsträd · fikapausen: risbollen, tallen, bron |
+| Washington (130, manus 27/12) | stoppen: tvättbjörn, Vita huset, gås, tornet (Washingtonmonumentet) · fikapausen: pannkakan, lönnlövet, trädet med hål |
+| Brasilia (131, manus 27/12) | stoppen: tukan, katedral, bro, kapybara · fikapausen: ostbrödet, mangon, sjön |
+| Kapstaden (132, manus 27/12) | stoppen: pärlhöna, fyr, klippgrävling, Taffelberget · fikapausen: skorpan, blomman, den varma stenen |
 | Isen (106, 4:35; introts bricka säger *Nordpolen*) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
 | Bondgården (108, manus godkänt 22/12) | stoppen: ko, gris, höna med kyckling, lamm som får åka med · fikapausen: höstacken, moroten, ladan |
 | Floden (110, manus godkänt 23/12) | stoppen: struts, noshörning, krokodil, flodhäst · fikapausen: leran, vassen, den lilla ön |

@@ -1,1 +1,81 @@
-{}
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "stjart",
+  "ben-bort",
+  "ben",
+  "kropp",
+  "huvud",
+  "vinge"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "stjart": {
+   "fil": "cut/fagel-stjart.png",
+   "vridpunkt": [
+    691.9,
+    605.6
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/fagel-ben-bort.png",
+   "vridpunkt": [
+    440.0,
+    713.5
+   ]
+  },
+  "ben": {
+   "fil": "cut/fagel-ben.png",
+   "vridpunkt": [
+    533.6,
+    717.8
+   ]
+  },
+  "kropp": {
+   "fil": "cut/fagel-kropp.png",
+   "vridpunkt": [
+    496.2,
+    506.2
+   ]
+  },
+  "huvud": {
+   "fil": "cut/fagel-huvud.png",
+   "vridpunkt": [
+    378.1,
+    409.8
+   ]
+  },
+  "vinge": {
+   "fil": "cut/fagel-vinge.png",
+   "vridpunkt": [
+    428.5,
+    477.5
+   ]
+  }
+ },
+ "oga": [
+  [
+   309,
+   325,
+   18
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   353,
+   389,
+   22
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

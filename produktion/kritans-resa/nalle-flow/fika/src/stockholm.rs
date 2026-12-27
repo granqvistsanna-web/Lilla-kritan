@@ -27,7 +27,7 @@ pub fn vatten<'a>(t: f64, liv: f64) -> Svgr<'a> {
     let u = t - liv; if u < 0. { return Svgr::empty(); }
     let [x, y] = yta(); let k = &SAKER[2]; let topp = k.mitt[1] - 0.5 * k.s * k.wh[1]; let p = u - FRAMME - DYK - 0.5; let upp = mjuk(p / 0.4); let v = 13. + 7. * mjuk(p / 0.3) * (TAU * p / 0.55).sin() * (1. - mjuk((p - 1.6) / 0.5));
     let pinne = if p < 0. { Svgr::empty() } else { fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) rotate({v:.2})", k.mitt[0] + 40., topp + 130.)}><g transform={format!("translate(0 {:.1})", 190. * (1. - upp))}><rect x="-11" y="-250" width="22" height="260" rx="11" fill="#9A6A42" /><rect x="-4" y="-236" width="5" height="220" rx="2" fill="#B98A5E" /><ellipse cx="22" cy="-216" rx="26" ry="14" transform="rotate(-28 22 -216)" fill="#7FB25B" /></g></g>) };
-    fframes::svgr!(<g>{pinne}<ellipse cx={x} cy={y + 16.} rx={560. * mjuk(u / 0.5)} ry="58" fill="#7CC0E8" /><ellipse cx={x - 40.} cy={y + 24.} rx={430. * mjuk(u / 0.6)} ry="34" fill="#94D0F0" /></g>)
+    fframes::svgr!(<g>{pinne}<ellipse cx={x + 170.} cy={y + 16.} rx={760. * mjuk(u / 0.5)} ry="58" fill="#7CC0E8" /><ellipse cx={x + 130.} cy={y + 24.} rx={640. * mjuk(u / 0.6)} ry="34" fill="#94D0F0" /></g>)
 }
 /// den lilla bävern simmar in från höger, och dyker vid hyddan. Under ytan syns den inte
 pub fn baver<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

@@ -72,7 +72,7 @@ impl SlutKopenhamn {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - if i == 2 || i == 3 { Z_VATTEN } else { Z }) as f64 / f);
+        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - if matches!(i, 2 | 3 | 6) { Z_VATTEN } else { Z }) as f64 / f);
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutKopenhamn { x, djur: [ny("masliten", MASEN), ny("svanliten", SVANEN)], ute }
     }
@@ -142,12 +142,13 @@ impl SlutKopenhamn {
         let runt = |b: Bild, i: usize, dx: f64, z: f32, h: f64| self.sak(t, k, b, self.x[i] + dx, z, h, false, ctx);
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
         let bro = { let (x, y, m) = self.plats(k, self.x[3], Z_VATTEN); if (-600. ..2520.).contains(&x) { fframes::svgr!(<g><ellipse cx={x} cy={y + 2.} rx={0.27 * m} ry={0.018 * m} fill="#5F8FAA" opacity="0.4" />{self.sak_ord(3, t, k, Z_VATTEN, BRO_L, 2.2, 0., 0., |hp| Self::bron(hp, ctx))}</g>) } else { Svgr::empty() } };
-        fframes::svgr!(<g>{runt(VASS_LAG_LITEN, 2, -0.34, -0.72, 0.13)}{runt(VASS_HOG_LITEN, 2, 0.36, -0.7, 0.24)}{bro}{self.svanen(t, k, self.x[2], ctx)}{self.kajen(k)}
-            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, 0.3, Z_HUS, BAGERI_H)}
+        // bageriets lilla bord med fatet, som wienerbrödet ligger på
+        let bord = { let (x, y, m) = self.plats(k, self.x[4], Z); if (-300. ..2220.).contains(&x) { fframes::svgr!(<g>{skugga(x, y, 0.05 * m, 1.)}<g transform={format!("translate({x:.1} {y:.1}) scale({m:.3})")}><rect x="-0.006" y="-0.13" width="0.012" height="0.128" fill="#3F7258" /><rect x="-0.045" y="-0.008" width="0.09" height="0.01" rx="0.005" fill="#3F7258" /><rect x="-0.098" y="-0.139" width="0.196" height="0.012" rx="0.006" fill="#D9A15F" /><rect x="-0.098" y="-0.131" width="0.196" height="0.004" rx="0.002" fill="#B97F43" /><path d="M-0.062 -0.147 L0.062 -0.147 Q0.05 -0.138 0.03 -0.138 L-0.03 -0.138 Q-0.05 -0.138 -0.062 -0.147 Z" fill="#FBF6E9" /></g></g>) } else { Svgr::empty() } };
+        fframes::svgr!(<g>{runt(VASS_LAG_LITEN, 2, -0.34, -0.72, 0.13)}{runt(VASS_HOG_LITEN, 2, 0.36, -0.7, 0.24)}{bro}{runt(VASS_HOG_LITEN, 6, -0.1, Z_VATTEN - 0.03, 0.25)}{runt(VASS_LAG_LITEN, 6, 0.15, Z_VATTEN - 0.02, 0.15)}{self.sak_ord(6, t, k, Z_VATTEN, 0.12, BOET_LITEN.1, 0., 0., |hp| bild(BOET_LITEN, hp))}{runt(VASS_LAG_LITEN, 6, -0.15, Z_VATTEN + 0.02, 0.1)}{self.svanen(t, k, self.x[2], ctx)}{self.kajen(k)}
+            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, 0.35, Z_HUS, BAGERI_H)}
             {self.masen(t, k, self.x[0], Z, ctx)}
             {self.sak_ord(1, t, k, Z, CYKEL_H, LADCYKEL.1, 0.44, 0., |hp| ladcykel(0., 0., hp, 0.35 * (t - ORD[1]).max(-3.), 0.6 * (TAU * t / 2.3).sin(), true, ctx))}
-            {self.sak_ord(4, t, k, Z, 0.105, WIENER_LITEN.1, 0.4, 0., |hp| bild(WIENER_LITEN, hp))}{runt(TUVA, 5, 0.03, Z - 0.02, 0.04)}{self.sak_ord(5, t, k, Z, 0.17, KRAGE_LITEN.1, 0.25, 0., |hp| bild(KRAGE_LITEN, hp))}
-            {self.sak_ord(6, t, k, Z, 0.1, BOET_LITEN.1, 0.46, 0., |hp| bild(BOET_LITEN, hp))}</g>)
+            {bord}{self.sak_ord(4, t, k, Z, 0.092, WIENER_LITEN.1, 0., 0.142, |hp| bild(WIENER_LITEN, hp))}{runt(TUVA, 5, 0.03, Z - 0.02, 0.04)}{self.sak_ord(5, t, k, Z, 0.17, KRAGE_LITEN.1, 0.25, 0., |hp| bild(KRAGE_LITEN, hp))}</g>)
     }
     /// framme vid de färgade husen: en lykta på kajen, och i hejdå-bilden djuren, cykeln mot bageriets vägg och bron en bit bort
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

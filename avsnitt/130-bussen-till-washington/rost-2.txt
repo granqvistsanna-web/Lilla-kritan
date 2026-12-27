@@ -1,0 +1,12 @@
+05-en-randig-svans  [curious] Oj, en randig svans! Vem är det där?
+06-en-tvattbjorn  [happy] En tvättbjörn!
+07-doppar-tassarna  [playful] Tvättbjörnen doppar tassarna i vattnet.
+08-kanner-efter-mat  [amazed] Den känner efter mat med tassarna!
+10-hej-da-tvattbjornen  [happy] Hej då, tvättbjörnen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-hoga-vita-pelare  [curious] Hm … höga, vita pelare! Vad är det där?
+13-ett-stort-vitt-hus  [happy] Ett stort, vitt hus!
+14-vita-huset  [warm] Det heter Vita huset.
+15-over-hundra-rum  [amazed] Huset har över hundra rum!
+16-hej-da-vita-huset  [happy] Hej då, Vita huset!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

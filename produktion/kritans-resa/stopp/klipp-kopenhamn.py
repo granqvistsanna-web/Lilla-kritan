@@ -42,16 +42,21 @@ def main():
     for djur, sl in (('mas', .42), ('svan', .42)):
         rutor[djur] = {}
         for d in json.loads((A / f'dockor/{djur}/{djur}-rigg.json').read_text())['lager']:
-            im = Image.open(A / f'dockor/{djur}/cut/{djur}-{d}.png').convert('RGBA'); x0, y0, x1, y1 = im.getchannel('A').getbbox(); rutor[djur][d] = [x0, y0, x1 - x0, y1 - y0]; im = im.crop((x0, y0, x1, y1))
-            for namn, k in ((djur, 1), (f'{djur}liten', sl)): spara(im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), None, f'kopenhamn-{namn}-{d}.png')
+            hel = Image.open(A / f'dockor/{djur}/cut/{djur}-{d}-kant.png').convert('RGBA'); x0, y0, x1, y1 = hel.getchannel('A').getbbox(); rutor[djur][d] = [x0, y0, x1 - x0, y1 - y0]
+            for sort, im in (('', Image.open(A / f'dockor/{djur}/cut/{djur}-{d}.png').convert('RGBA')), ('-kant', hel)):          # utan vit kant, och med (ritas under hela djuret)
+                if (djur, d) == ('svan', 'huvud'): continue          # halsen ligger i remsor
+                im = im.crop((x0, y0, x1, y1))
+                for namn, k in ((djur, 1), (f'{djur}liten', sl)): spara(im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), None, f'kopenhamn-{namn}-{d}{sort}.png')
     P = {d: json.loads((A / f'dockor/{d}/punkter.json').read_text()) for d in ('mas', 'svan')}
     # svanens hals klipps i remsor som böjs: ruta (riggens px), remsans över- och underkant och mitten där; huvudet i en bit ovanför
-    a, b = P["svan"]["hals"]; im = Image.open(A / 'dockor/svan/cut/svan-huvud.png').convert('RGBA'); x0, y0, x1, y1 = im.getchannel('A').getbbox(); al = np.asarray(im)[..., 3] > 100; ys = [y0] + [a + (b - a) * i / 16 for i in range(17)] + [y1]
-    mitt = lambda y: float(np.where(al[int(np.clip(y, a, y1 - 4))])[0].mean()); ut = []
+    a, b = P["svan"]["hals"]; im, utan = (Image.open(A / f'dockor/svan/cut/svan-huvud{e}.png').convert('RGBA') for e in ('-kant', '')); x0, y0, x1, y1 = im.getchannel('A').getbbox(); al = np.asarray(im)[..., 3] > 100; ys = [y0] + [a + (b - a) * i / 16 for i in range(17)] + [y1]
+    mitt = lambda y: float(np.where(al[int(np.clip(y, a, np.nonzero(al.any(1))[0][-1]))])[0].mean()); ut = []
     for i, (p, q) in enumerate(zip(ys, ys[1:])):
         if q - p < 1: continue
-        t, u = max(y0, int(p) - 3), min(y1, int(np.ceil(q)) + 3); c = im.crop((x0, t, x1, u)); bx = c.getchannel('A').getbbox(); c = c.crop((bx[0], 0, bx[2], u - t)); n = len(ut); ut.append([x0 + bx[0], t, bx[2] - bx[0], u - t, p, q, mitt(p), mitt(q)])
-        for namn, k in (('svan', 1), ('svanliten', .42)): spara(c.resize((max(1, round(c.width * k)), max(1, round(c.height * k))), Image.LANCZOS), None, f'kopenhamn-{namn}-huvud-{n}.png')
+        t, u = max(y0, int(p) - 3), min(y1, int(np.ceil(q)) + 3); c = im.crop((x0, t, x1, u)); bx = c.getchannel('A').getbbox(); n = len(ut); ut.append([x0 + bx[0], t, bx[2] - bx[0], u - t, p, q, mitt(p), mitt(q)])
+        for sort, b_ in (('', utan), ('-kant', im)):
+            c = b_.crop((x0 + bx[0], t, x0 + bx[2], u))
+            for namn, k in (('svan', 1), ('svanliten', .42)): spara(c.resize((max(1, round(c.width * k)), max(1, round(c.height * k))), Image.LANCZOS), None, f'kopenhamn-{namn}-huvud-{n}{sort}.png')
     rutor['remsor'] = dict(svan=ut); (Path(__file__).parent / 'src/kopenhamn-rutor.json').write_text(json.dumps(rutor) + '\n')
     X = json.loads((L / 'matt.json').read_text())          # mått som klipp.py läser av: brons yta, bommens vridpunkt, ungarnas ögon
     rader = ['//! Måtten på Köpenhamns bilder (126), skrivna av ../klipp-kopenhamn.py: ändra inte för hand.', 'use crate::paris_matt::Bild;']

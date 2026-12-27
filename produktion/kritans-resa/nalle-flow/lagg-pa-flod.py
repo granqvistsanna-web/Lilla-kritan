@@ -3,6 +3,7 @@ python3 lagg-pa-flod.py <del> film/ut.mp4 [ruta0 ruta1]      del: vagen-in-flode
 python3 lagg-pa-flod.py <del> ut-mapp <s,s,…>                stillbilder"""
 import sys,os,re,json,subprocess,importlib.util,numpy as np,cv2
 sp=importlib.util.spec_from_file_location('L','lagg-pa.py'); L=importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
+import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 titta,lugn,bortat=L.titta,L.lugn,L.bortat; DJUR=dict(strutsen='struts',noshorningen='noshorning',krokodilen='krokodil',flodhasten='flodhast'); FORE=dict(noshorningen='strutsen',krokodilen='noshorningen')          # flodhästen kommer efter fikapausen
 skutt=lambda t,a,h=38:-h*np.sin(np.pi*np.clip((t-a)/.46,0,1))+h*.18*np.sin(np.pi*np.clip((t-a-.46)/.24,0,1))
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/flod-{n}.txt').read())}

@@ -1,1 +1,89 @@
-{"storlek": 1024, "lager": ["ben-bort", "stjart", "kropp", "burr", "ben", "vinge", "huvud"], "kopplad": {}, "ansikte_pa": "huvud", "delar": {"ben-bort": {"fil": "", "vridpunkt": [500, 500]}, "stjart": {"fil": "", "vridpunkt": [500, 500]}, "kropp": {"fil": "", "vridpunkt": [500, 500]}, "burr": {"fil": "", "vridpunkt": [500, 500]}, "ben": {"fil": "", "vridpunkt": [500, 500]}, "vinge": {"fil": "", "vridpunkt": [500, 500]}, "huvud": {"fil": "", "vridpunkt": [500, 500]}}, "oga": [[300, 300, 30]], "oga_hojd": 1.2, "kinder": [[330, 360, 30]], "kind_farg": "#EE8C95"}
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "ben",
+  "stjart",
+  "kropp",
+  "burr",
+  "vinge",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/sparv-ben-bort.png",
+   "vridpunkt": [
+    412.0,
+    733.4
+   ]
+  },
+  "ben": {
+   "fil": "cut/sparv-ben.png",
+   "vridpunkt": [
+    534.1,
+    733.4
+   ]
+  },
+  "stjart": {
+   "fil": "cut/sparv-stjart.png",
+   "vridpunkt": [
+    704.7,
+    503.8
+   ]
+  },
+  "kropp": {
+   "fil": "cut/sparv-kropp.png",
+   "vridpunkt": [
+    446.4,
+    536.6
+   ]
+  },
+  "burr": {
+   "fil": "cut/sparv-burr.png",
+   "vridpunkt": [
+    446.4,
+    536.6
+   ]
+  },
+  "vinge": {
+   "fil": "cut/sparv-vinge.png",
+   "vridpunkt": [
+    438.2,
+    450.5
+   ]
+  },
+  "huvud": {
+   "fil": "cut/sparv-huvud.png",
+   "vridpunkt": [
+    380.8,
+    389.0
+   ]
+  }
+ },
+ "oga": [
+  [
+   245,
+   278,
+   24
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   299,
+   360,
+   29
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

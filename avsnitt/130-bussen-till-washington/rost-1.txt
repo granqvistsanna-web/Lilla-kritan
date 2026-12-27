@@ -1,0 +1,5 @@
+01-bussen-till-washington  [happy] Titta! Bussen har kommit till Washington.
+01b-en-stor-stad-i-usa  [amazed] Washington är en stor stad i USA!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-washington  [curious] Vad finns det i Washington?
+04-nu-aker-vi  [cheerful] Nu åker vi!

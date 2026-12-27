@@ -1,8 +1,8 @@
 # YouTube – Resa med bussen (mixen av Kritans resa)
 
-**Schemalagd på YouTube 3 feb 2027 kl. 12:00:** https://youtu.be/WPkts_qOK4U (uppladdad 2026-12-25).
+**Schemalagd på YouTube 3 feb 2027 kl. 12:00:** https://youtu.be/ejnt8f_s4VE (utkast 3, uppladdad 2026-12-27). Ersätter https://youtu.be/WPkts_qOK4U från 2026-12-25.
 
-Fil: `resa-mix.mp4` (26:33). Miniatyr: `thumbnail/miniatyr-strimma.png`. Målgrupp: Gjort för barn.
+Fil: `resa-mix-utkast-3.mp4` (26:33). Miniatyr: `thumbnail/miniatyr-strimma.png`. Målgrupp: Gjort för barn.
 
 Skriven av Claude 2026-12-25. Mixen är godkänd av Sanna 2026-12-25; uppladdad på Sannas ord samma dag (*"Ladda upp alla fyra"*). Kapitlen kommer ur `kapitel.txt` (introt ihop med första resan, YouTube kräver minst 10 s).
 

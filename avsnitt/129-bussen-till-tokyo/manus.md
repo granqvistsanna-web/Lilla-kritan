@@ -15,12 +15,14 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 - Tåget står still vid en perrong när Malin frågar, och åker sedan. Det är vitt med en blå rand och har inget namn och ingen text.
 - **Karpens mun ritas i kod**, stängd och gapande. Bara munnen bryter ytan, resten syns genom vattnet. De två andra karparna glider förbi under ytan.
 - **Tåget** är nosen, två vagnar och nosen åt andra hållet. Det står bakom perrongen och taket hela tiden, går aldrig genom dem, och är borta på 2,5 s. Rad 15 kommer när den sista vagnen är ute.
-- **Blomregnet:** 18 stora kronblad som tar 7–10 s på sig ner, utanför fönstret. Ett landar på fönsterbrädan och ligger kvar i slutet.
+- **Blomregnet:** 24 stora kronblad i luften (17–19 syns bredvid nallen i de tysta sekunderna), 7–10 s på väg ner, utanför fönstret. Ett landar på fönsterbrädan och ligger kvar i slutet.
 - **Risbollen** syns före pausen på ett fat i ett husfönster, i slutet av vägen in.
 - **Introts karta** saknade Japan. Öarna är inlagda i en egen kopia (`varldskarta-tokyo.jpg`), som Madagaskar i 123.
 - **Tågets signal och svisch** är byggda ur vårt eget bibliotek (`ljud/README.md`). Openverse tog inte emot fler sökningar 27/12.
 
 **Ingen vit kant inne i djuren** (Sanna 27/12: *"make animal inner white rims more seamless"*, hon valde *"Ingen vit kant alls"*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Så är det löst: delarna klipps utan vit kant, och varje dels vita siluett ligger längst bak med samma vridning (`dockor/bygg.py`, `to_docka` i `stopp/src/tokyo.rs`). Kontroll: `dockor/karp/prov.jpg` och `dockor/fagel/prov.jpg`, i vila och i rörelsens två ytterlägen. Bilderna är inte gjorda än. Den lilla karpen i fikapausen och djuren i återblicken är samma dockor. De två andra karparna och fågeln bakifrån är en bild var, beställda med bara en ytterkant.
+
+**Bilderna, 27/12:** görs i Google Flow med `Nano Banana 2.1` (Sanna: *"sluta använda 3 du måste använda modell 2.1"*), 0 krediter, två jobb åt gången. De tre första jobben gick på Nano Banana 3, som var verktygets förval när `model` saknades, och stoppades med *"We noticed some unusual activity"*. Vad som är klart och valt står i `bildlista.md`. **Byggena:** disken blev full 27/12 kl. 10.32, så inget byggs förrän huvudsessionen säger till och 20 GB är ledigt. Därför är blomregnet inte provat i bild än.
 
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.

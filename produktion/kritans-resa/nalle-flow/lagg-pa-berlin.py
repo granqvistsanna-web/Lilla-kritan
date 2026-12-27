@@ -40,7 +40,7 @@ def delen(n):
       nara=(1e9,1e9),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,u+.3])
     # ingen närbild på nallen utom vid stenbjörnen: den sitter kvar och tittar, och ler
     d['klipp']=[x for x in d['klipp'] if x[0]!=a or x[0]==b]
-    U={r.split()[0]:[float(x) for x in r.split()[1:]] for r in open('plattor/kamera-berlin-utan.txt')}[DJUR[n]]; d['ute']=Ute(U); d['lage']=lambda t:(-9000,-9000,10,0)
+    U={r.split()[0]:[float(x) for x in r.split()[1:]] for r in open('plattor/kamera-berlin-utan.txt')}[DJUR[n]]; d['ute']=Ute(U); d['lage']=lambda t:(0,-9000,-9000,10,0)
     if n=='sparven': d['glad']+=[(b,b+1.2)]
     if n=='stenbjornen':
         # lutar sig fram mot öronen, blir glad vid poppet, och vinkar i sin egen närbild (42). Vinkar en gång till vid hej då, fast björnen är av sten (46)

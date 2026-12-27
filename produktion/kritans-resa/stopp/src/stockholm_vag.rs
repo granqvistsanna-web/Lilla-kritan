@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [79.73333333333333, 795.4999925926012];
+pub const FIKA: [f64; 2] = [79.9, 800.4999925925949];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KOLTRASTEN, None);
@@ -30,7 +30,7 @@ const KAJKANT: f64 = -0.035;
 const BUSS_X: [f64; 2] = [-0.56, 1.02];
 const AXEL: f64 = 0.092;
 /// kameran: ombordkörningen och bilden mellan öarna
-const KAM: [[f32; 3]; 2] = [[0.62, 0.40, 3.05], [1.0, 0.62, 7.4]];
+const KAM: [[f32; 3]; 2] = [[0.50, 0.40, 3.2], [1.0, 0.62, 7.4]];
 /// horisonten i de två bilderna (px)
 const HOR: [f64; 2] = [505., 452.];
 
@@ -120,9 +120,9 @@ fn landar(u: f64) -> f64 { let u = u.clamp(0., 1.); if u < 0.8 { let v = u / 0.8
 pub(crate) fn inne(tt: &crate::Tider, t: f64) -> (f64, f64) { let r = resa(tt); if t < r.u2 - 1e-3 { return (0., 1.); } (gungning(tt, t), 1. + 0.013 * (1. - mjuk((t - r.framme) / 1.2))) }
 /// himlen och vattnet ur bakgrunden, med horisonten på y (bildens px), och några lugna kritstreck på vattnet
 pub fn himmel_vatten<'a>(y: f64, dx: f64, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let b = 2160.; let h = (y / (HORISONT / 923.)).max(1080.); let y0 = y - h * HORISONT / 923.; let bx = dx.rem_euclid(2. * b);
+    let andel = HORISONT / 923.; let h = (y / andel).max((1086. - y) / (1. - andel)); let b = h * 2052. / 1154.; let y0 = y - h * andel; let bx = dx.rem_euclid(2. * b);
     let plattor: Vec<Svgr<'a>> = ctx.get_image("stockholm.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx; let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
-        fframes::svgr!(<image transform={format!("translate({x:.1} {:.1}) scale({sx} 1)", y0.min(0.))} href={im.href()} width={b + 5.} height={h - y0.min(0.) + 60.} preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
+        fframes::svgr!(<image transform={format!("translate({x:.1} {:.1}) scale({sx} 1)", y0)} href={im.href()} width={b + 5.} height={h} preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
     let v: Vec<Svgr<'a>> = (0..24).map(|i| { let f = i as f64; let u = (f * 0.618).fract(); let yy = y + 34. + (1060. - y) * u * u; let k = 0.4 + 1.1 * u; let x = (f * 733. - dx * (0.4 + u) + 12. * (TAU * t / 5. + f).sin()).rem_euclid(2300.) - 200.; let w = 80. * k;
         fframes::svgr!(<path d={format!("M{x:.1} {yy:.1} q{:.1} {:.1} {:.1} 0 q{:.1} {:.1} {:.1} 0", 0.25 * w, -7. * k, 0.5 * w, 0.25 * w, 6. * k, 0.5 * w)} stroke="#E8F7FB" stroke-width={5. * k} stroke-linecap="round" fill="none" opacity={(0.26 + 0.2 * (TAU * t / 3.6 + 1.7 * f).sin()).max(0.05)} />) }).collect();
     fframes::svgr!(<g>{plattor}{v}</g>)

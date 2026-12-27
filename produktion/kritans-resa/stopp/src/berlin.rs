@@ -23,11 +23,12 @@ fn mark_x(xw: f64, y: f64, s: f64) -> f64 { 820. + (xw - s - 820.) * pp(y) }
 const HUS_Y: f64 = 716.;
 const HUS_H: f64 = 560.;
 /// trottoaren längs husen slutar här, sedan kommer spåren
-const KANT: f64 = 742.;
 /// skenorna: det bortre spåret och det närmre (två skenor var)
 const SPAR: [[f64; 2]; 2] = [[754., 764.], [787., 803.]];
 /// sidogatan där spåren kommer fram mellan husen, och tomrummet efter sista huset där de svänger in igen: bredd vid djurens linje
 const GRAND: f64 = 520.;
+/// kurvan ut ur sidogatan: så långt bort börjar raka spåret (till vänster om spårvagnen när den står)
+const KURVA: f64 = 130.;
 /// (första husradens slut, sidogatans mitt, andra husradens slut, gräsets början) vid djurens linje
 fn staden() -> [f64; 4] { let l = lagen(); let slut = l[2] - 1650.; let b = HUS_H * GATA_KORT.1 / pp(HUS_Y); [slut - b - GRAND, slut - b - GRAND / 2., slut, l[2] - 1250.] }
 pub(crate) fn lagen() -> &'static [f64; 4] { static L: std::sync::OnceLock<[f64; 4]> = std::sync::OnceLock::new(); L.get_or_init(|| crate::berlin_vag::stoppen().map(|f| f.lag_x)) }
@@ -39,27 +40,28 @@ fn gatan<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { gata(t
 /// allt bakom djuren, i bildens px. bx: hur långt bakgrunden glidit. hus_y: husens fot (lägre tal = längre bort)
 pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let [a_slut, grand, b_slut, gras] = staden(); let ute = hus_y < HUS_Y;
-    let langt: Vec<Svgr<'a>> = [(180., 1.), (1290., 0.9), (2380., 1.05)].iter().flat_map(|&(start, k)| { let (h, w) = (96. * k, 96. * k * GATA_LANGT.1); let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..1640. + w).contains(x)).map(move |x| (x, w, h)) })
+    let langt: Vec<Svgr<'a>> = [(180., 1.), (1290., 0.9), (2380., 1.05)].iter().flat_map(|&(start, k)| { let (h, w) = (96. * k, 96. * k * GATA_LANGT.1); let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..2900.).contains(x)).map(move |x| (x, w, h)) })
         .filter_map(|(x, w, h)| ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={HORISONT + 4. - h} width={w} height={h} preserveAspectRatio="none" />))).collect();
     // husraderna: hela raden om och om igen fram till sidogatan, en kortare rad efter den
-    let hx = |xw: f64| mark_x(xw, HUS_Y, s); let hus = |(fil, bh): Bild, x: f64| { let w = HUS_H * bh; if !(-w - 20. ..1660.).contains(&x) { return None; } ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hus_y - HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#pdis)" />)) };
+    let hx = |xw: f64| mark_x(xw, HUS_Y, s); let hus = |(fil, bh): Bild, x: f64| { let w = HUS_H * bh; if !(-w - 20. ..2900.).contains(&x) { return None; } ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hus_y - HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#pdis)" />)) };
     let w = HUS_H * GATA.1; let mut rad: Vec<Svgr<'a>> = (0..8).filter_map(|i| hus(GATA, hx(a_slut) - w * (i as f64 + 1.))).collect(); rad.extend(hus(GATA_KORT, hx(b_slut) - HUS_H * GATA_KORT.1));
-    let trott = |a: f64, b: f64| { let (a, b) = (a.max(-900.), b.min(2600.)); if b <= a { Svgr::empty() } else { let w = b - a; fframes::svgr!(<g><rect x={a} y={hus_y - 3.} width={w} height="27" rx="5" fill="#DDD8CE" /><rect x={a} y={hus_y + 19.} width={w} height="7" rx="3" fill="#B3B4BA" /><rect x={a} y={hus_y - 2.} width={w} height="20" fill="url(#pner)" /><rect x={a} y={hus_y + 26.} width={w} height="14" fill="url(#pner)" opacity="0.7" /></g>) } };
+    let trott = |a: f64, b: f64| { let (a, b) = (a.max(-900.), b.min(3400.)); if b <= a { Svgr::empty() } else { let w = b - a; fframes::svgr!(<g><rect x={a} y={hus_y - 3.} width={w} height="27" rx="5" fill="#DDD8CE" /><rect x={a} y={hus_y + 19.} width={w} height="7" rx="3" fill="#B3B4BA" /><rect x={a} y={hus_y - 2.} width={w} height="20" fill="url(#pner)" /><rect x={a} y={hus_y + 26.} width={w} height="14" fill="url(#pner)" opacity="0.7" /></g>) } };
     let trottoar = fframes::svgr!(<g>{trott(-9000., hx(a_slut) + 14.)}{trott(hx(b_slut) - HUS_H * GATA_KORT.1 - 14., hx(b_slut) + 22.)}</g>);
     // lindarna på trottoaren längs husen, och lyktorna mellan dem
     let gatutrad: Vec<Svgr<'a>> = if ute { vec![] } else { (0..14).filter_map(|i| { let xw = l[0] - 2900. + 1050. * i as f64; if (xw - grand).abs() < 520. || xw > b_slut - 60. { return None; } let x = mark_x(xw, 736., s);
         Some(if i % 2 == 0 { stall(t, LIND_LAGT, x, 737., 372., i % 4 == 0, 0., ctx) } else { stall(t, LYKTA, x, 737., 300., false, 0., ctx) }) }).collect() };
     // gräset i parken: kanten är en rak linje i marken
     let g0 = |y: f64| mark_x(gras, y, s); let park_syns = g0(930.).min(g0(640.)) < 1700.;
-    let park = if !park_syns { Svgr::empty() } else {
+    let (gras_, trad) = if !park_syns { (Svgr::empty(), vec![]) } else {          // gräset ligger bakom husen, träden framför
         let trad: Vec<Svgr<'a>> = PARK.iter().map(|&(dx, y, h, ek)| stall(t, if ek { EK } else { LIND }, l[2] + dx - s, y, h, dx.rem_euclid(200.) < 100., 0., ctx)).collect();
         let y0 = HORISONT + 12.; let d = |ut: f64| { let v = |y: f64| (g0(y) - ut * pp(y)).max(-900.); format!("M{:.1} {y0} Q{:.1} 720 {:.1} 806 L{:.1} 1000 L3000 1000 L3000 {y0} Z", v(y0), v(720.) - 14., v(806.), v(1000.)) };
         let tuvor: Vec<Svgr<'a>> = (0..46).filter_map(|i| { let f = i as f64; let y = 690. + (f * 47.) % 215.; let xw = gras + 160. + f * 173.; let x = mark_x(xw, y, s); if !(-60. ..1700.).contains(&x) { return None; } let k = 0.5 + 0.7 * pp(y);
             Some(fframes::svgr!(<path d={format!("M{:.1} {y:.1} q{:.1} {:.1} {:.1} {:.1} M{x:.1} {y:.1} q0 {:.1} {:.1} {:.1} M{:.1} {y:.1} q{:.1} {:.1} {:.1} {:.1}", x - 8. * k, -3. * k, -9. * k, -7. * k, -14. * k, -11. * k, 2. * k, -19. * k, x + 8. * k, 3. * k, -8. * k, 8. * k, -13. * k)} fill="none" stroke="#7FA04E" stroke-width={4. * k} stroke-linecap="round" opacity="0.55" />)) }).collect();
-        fframes::svgr!(<g><path d={d(26.)} fill="#C9C6BE" /><path d={d(0.)} fill="url(#bgras)" />{tuvor}{trad}</g>) };
-    fframes::svgr!(<g>{defs()}{bdefs()}{langt}{skenor(s, ute)}{rad}{trottoar}{park}{if ute { Svgr::empty() } else { platta(s) }}{gatutrad}</g>)
+        (fframes::svgr!(<g><path d={d(26.)} fill="#C9C6BE" /><path d={d(0.)} fill="url(#bgras)" />{tuvor}</g>), trad) };
+    fframes::svgr!(<g>{defs()}{bdefs()}{langt}{gras_}{skenor(s, ute)}{rad}{trottoar}{trad}{if ute { Svgr::empty() } else { platta(s) }}{gatutrad}</g>)
 }
 pub(crate) fn bdefs<'a>() -> Svgr<'a> { fframes::svgr!(<g><linearGradient id="bgras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CC86" /><stop offset="0.45" stop-color="#A3BF6B" /><stop offset="1" stop-color="#94B45C" /></linearGradient>
+    <radialGradient id="bmoln"><stop offset="0" stop-color="#EED9A9" stop-opacity="0.85" /><stop offset="0.55" stop-color="#EED9A9" stop-opacity="0.5" /><stop offset="1" stop-color="#EED9A9" stop-opacity="0" /></radialGradient>
     <radialGradient id="bsand" cx="0.5" cy="0.62" r="0.62"><stop offset="0.35" stop-color="#F0DBAE" /><stop offset="1" stop-color="#D3B47E" /></radialGradient>
     <linearGradient id="bstal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E959C" /><stop offset="0.5" stop-color="#EEF3F6" /><stop offset="1" stop-color="#8E959C" /></linearGradient></g>) }
 /// den ljusa trottoaren närmast bussen, med kantsten bort mot gatan, fram till efter sparvens stopp
@@ -72,13 +74,12 @@ fn platta<'a>(s: f64) -> Svgr<'a> {
 /// skenorna: ut ur sidogatan, längs gatan, och in bakom sista huset. Ett stycke i taget med samma djup som marken
 fn skenor<'a>(s: f64, ute: bool) -> Svgr<'a> {
     if ute { return Svgr::empty(); }
-    let [_, grand, b_slut, _] = staden(); let ut = b_slut + 210.;
-    let linje = |y: f64, inn: f64| { let punkter = |xw: f64, sida: f64| (0..=14).map(move |i| { let u = i as f64 / 14.; let a = u * PI / 2.; (xw + sida * (330. * (1. - a.sin())) , y - (y - HORISONT - 26.) * (1. - a.cos())) });
-        // kurvan: från raka spåret (u = 1 … 0) in mellan husen
-        let v: Vec<(f64, f64)> = punkter(grand + inn, 1.).collect(); let h: Vec<(f64, f64)> = punkter(ut - inn, -1.).collect();
-        let mut p: Vec<(f64, f64)> = v.into_iter().rev().map(|(x, y)| (x, y)).collect(); let n = 40; let (a, b) = (grand + inn + 330., ut - inn - 330.);
-        for i in 1..n { p.push((a + (b - a) * i as f64 / n as f64, y)); } p.extend(h); p };
-    let rita = |y: f64, inn: f64, w: f64| { let p = linje(y, inn); let q: Vec<(f64, f64)> = p.iter().map(|&(xw, y)| (mark_x(xw, y, s), y)).collect(); if q.iter().all(|a| a.0 < -80.) || q.iter().all(|a| a.0 > 1720.) { return Svgr::empty(); }
+    let [_, grand, b_slut, _] = staden();
+    // kurvan ut ur sidogatan (kvartsbåge), raka spåret, och en liten vändslinga som går in bakom sista huset. Ovanför husets fot följer slingan huset, så att den aldrig sticker fram bakom det
+    let linje = |y: f64, inn: f64| { let mut p: Vec<(f64, f64)> = (0..=14).rev().map(|i| { let a = i as f64 / 14. * PI / 2.; (mark_x(grand + inn + KURVA * (1. - a.sin()), y - (y - HORISONT - 26.) * (1. - a.cos()), s), y - (y - HORISONT - 26.) * (1. - a.cos())) }).collect();
+        let (a, b) = (grand + inn + KURVA, b_slut + 60.); for i in 1..40 { p.push((mark_x(a + (b - a) * i as f64 / 40., y, s), y)); }
+        let yc = 735.; for i in 0..=16 { let v = i as f64 / 16. * PI; let yy = yc + (y - yc) * v.cos(); p.push((mark_x(b + (120. + (y - 754.) * 1.4) * v.sin(), yy.max(HUS_Y), s), yy)); } let yy = 2. * yc - y; p.push((mark_x(b_slut - 80., HUS_Y, s), yy)); p };
+    let rita = |y: f64, inn: f64, w: f64| { let p = linje(y, inn); let q = p; if q.iter().all(|a| a.0 < -80.) || q.iter().all(|a| a.0 > 1720.) { return Svgr::empty(); }
         let bit: Vec<Svgr<'a>> = q.windows(2).filter(|a| a[1].0.max(a[0].0) > -80. && a[0].0.min(a[1].0) < 1720.).map(|a| { let b = w * (0.35 + 0.65 * pp(a[0].1)); let d = format!("M{:.1} {:.1} L{:.1} {:.1}", a[0].0, a[0].1, a[1].0, a[1].1); fframes::svgr!(<g><path d={d.clone()} stroke="#6F7780" stroke-width={b + 5.} stroke-linecap="round" fill="none" /><path d={d} stroke="#D5DBDF" stroke-width={b * 0.72} stroke-linecap="round" fill="none" /></g>) }).collect(); fframes::svgr!(<g>{bit}</g>) };
     fframes::svgr!(<g>{rita(SPAR[0][0], 90., 5.)}{rita(SPAR[0][1], 70., 5.5)}{rita(SPAR[1][0], 20., 7.)}{rita(SPAR[1][1], 0., 8.)}</g>)
 }
@@ -86,12 +87,12 @@ fn skenor<'a>(s: f64, ute: bool) -> Svgr<'a> {
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Berlin(Sparv), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };
 /// sparven: x är där den står när den hoppat ur gropen, gropen ligger `kliv` till höger. Ungefär en tredjedel av duvan i 124
-pub const SPARVEN: Stopp = Stopp { djur: "sparv", rigg: include_str!("../../../../avsnitt/128-bussen-till-berlin/dockor/sparv/sparv-rigg.json"), hojd: 104., fot: SPARV_FOT, nos_x: 60., x: 905.,
+pub const SPARVEN: Stopp = Stopp { djur: "sparv", rigg: include_str!("../../../../avsnitt/128-bussen-till-berlin/dockor/sparv/sparv-rigg.json"), hojd: 140., fot: SPARV_FOT, nos_x: 60., x: 905.,
     kliv: 150., kliv_d: 1.7, repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R10), ("", R11)], ..GRUND };
 /// spårvagnen: x är mitten när den står
 pub const SPARVAGNEN: Stopp = Stopp { djur: "sparvagn", x: 1150., kliv_d: 2.6, handling: Handling::Berlin(Vagn), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
-pub const VILDSVINET: Stopp = Stopp { djur: "vildsvin", rigg: include_str!("../../../../avsnitt/128-bussen-till-berlin/dockor/vildsvin/vildsvin-rigg.json"), hojd: 520., fot: VILDSVIN_FOT, nos_x: 60., x: 1130.,
-    kliv: 430., kliv_d: 2.4, handling: Handling::Berlin(Svin), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
+pub const VILDSVINET: Stopp = Stopp { djur: "vildsvin", rigg: include_str!("../../../../avsnitt/128-bussen-till-berlin/dockor/vildsvin/vildsvin-rigg.json"), hojd: 520., fot: VILDSVIN_FOT, nos_x: 60., x: 1050.,
+    kliv: 530., kliv_d: 2.6, handling: Handling::Berlin(Svin), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// stenbjörnen: bussen rullar `kryp` px i gisspausen, så att häcken tar slut. 44 och 45 ligger i `bjornen`
 pub const STENBJORNEN: Stopp = Stopp { djur: "stenbjorn", x: 1150., kliv_d: 2.5, kryp: 300., handling: Handling::Berlin(Bjorn), repliker: [("", R40), ("", R41), ("", R42), ("", R43), ("", R46), ("", R47)], ..GRUND };
 
@@ -133,7 +134,7 @@ const SVIN_NER: [f64; 3] = [-17., -8., 34.];
 
 /// stoppens saker: x från djurets slutplats
 /// 1: gropen (rx, ry), linden, häcken, boden
-const GROP: [f64; 3] = [812., 118., 21.];
+const GROP: [f64; 3] = [790., 118., 21.];
 const BOD_H: f64 = 440.;
 /// 2: spårvagnens höjd, dess botten på det närmre spåret, och den bortre vagnens
 const VAGN_H: f64 = 430.;
@@ -144,7 +145,7 @@ const HOG: [f64; 3] = [-262., 822., 150.];
 /// 4: björnens höjd med sockeln, foten, häckens höjd och hur långt den glider undan
 const BJORN_H: f64 = 430.;
 const BJORN_Y: f64 = 812.;
-const HACK4: [f64; 3] = [840., 372., 700.];
+const HACK4: [f64; 3] = [840., 398., 700.];
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
@@ -174,13 +175,13 @@ impl StoppFilm {
                 let ner = 1. - mjuk((t - tt.kliv[0]) / 0.35); let h = |i: f64| ((u * 2. - i) / 0.72).clamp(0., 1.); let fram = (mjuk(h(0.)) + mjuk(h(1.))) / 2.; let luft = 30. * (PI * h(0.)).sin() + 22. * (PI * h(1.)).sin();
                 p.hel += -34. * ner; p.kring = self.stopp.fot; p.v.push(("stjart", ner * 15. * (TAU * 1.6 * t).sin() * (0.45 + 0.55 * mjuk((TAU * t / 2.4).sin() + 0.5)))); p.v.push(("vinge", -14. * (PI * h(0.)).sin() - 10. * (PI * h(1.)).sin()));
                 p.v.push(("huvud", -16. * nicka)); p.v.push(("ben", 16. * (PI * h(0.)).sin() + 16. * (PI * h(1.)).sin())); p.v.push(("ben-bort", 16. * (PI * h(0.)).sin() + 16. * (PI * h(1.)).sin()));
-                ([self.lag_x + grop * (1. - fram), MARKEN + 4. + 58. * (1. - mjuk(h(0.) / 0.6)) - luft], rs, p, 0.)
+                ([self.lag_x + grop * (1. - fram), MARKEN + 4. + 36. * (1. - mjuk(h(0.) / 0.6)) - luft], rs, p, 0.)
             }
             Svin => {
                 let vag = self.stopp.kliv * mjuk(u); let gar = fonster(t, tt.kliv[0], tt.kliv[1], 0.3);
                 for (d, f) in [("ben-fram", 0.), ("ben-bak", 0.5), ("ben-fram-bort", 0.5), ("ben-bak-bort", 0.)] { p.v.push((d, 13. * gar * steg(vag / 120. + 0.25 + f))); }
                 // bakom busken: bökar i marken, så att ryggen gungar
-                let gomd = 1. - mjuk((t - tt.kliv[0]) / 0.5); p.v.push(("huvud", -12. * gomd)); let gung = 7. * gomd * (TAU * t / 1.5).sin();
+                let gomd = 1. - mjuk((t - tt.kliv[0]) / 0.5); p.v.push(("huvud", -24. * gomd)); let gung = 7. * gomd * (TAU * t / 1.5).sin();
                 let ner = self.be_ner(t); bokar(&mut p, ner, (t - tt.handl) / 0.85);
                 let tugg = self.be_tugg(t); p.v.push(("huvud", 1.6 * (TAU * 2.2 * t).sin() * tugg - 11. * nicka));
                 ([self.lag_x + self.stopp.kliv - vag, MARKEN + 6. + gung - 4. * gar * (TAU * vag / 120.).sin().abs()], rs, p, 0.)
@@ -209,10 +210,10 @@ impl StoppFilm {
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
             // detaljen, och ut till helbilden medan djuret kliver fram
-            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let (del, z) = match djur { Sparv => ([x + self.stopp.kliv, 740.], 3.4), Vagn => ([1220., 760.], 2.1), Svin => ([x + self.stopp.kliv - 20., 560.], 2.1), Bjorn => ([x + 0.8 * self.stopp.kryp, 470.], 2.3) };
+            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let (del, z) = match djur { Sparv => ([x + self.stopp.kliv, 740.], 3.4), Vagn => ([1220., 760.], 2.1), Svin => ([x + self.stopp.kliv - 40., 600.], 2.1), Bjorn => ([x + 0.8 * self.stopp.kryp, 470.], 2.3) };
             let del = Prov::i_bild(del); return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], f64::powf(z, 1. - u));
         }
-        match djur { Vagn => (Prov::i_bild([1100., 560.]), 1.55), Svin => (Prov::i_bild([1130., 520.]), 1.45), _ => if t < bjornen(tt)[0] { (Prov::i_bild([1150., 560.]), 1.6) } else { (Prov::i_bild([1150., BJORN_Y - 0.7 * BJORN_H]), 2.7) } }
+        match djur { Vagn => (Prov::i_bild([1100., 560.]), 1.55), Svin => (Prov::i_bild([1070., 520.]), 1.45), _ => if t < bjornen(tt)[0] { (Prov::i_bild([1150., 560.]), 1.6) } else { (Prov::i_bild([1150., BJORN_Y - 0.7 * BJORN_H]), 2.7) } }
     }
     /// dockan i riggens px, som pa_docka utan remsor. burr: kroppen byts mot den uppburrade
     fn be_docka<'a>(&self, l: &Lage, p: &Pose, burr: bool, id: &str, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -250,7 +251,7 @@ impl StoppFilm {
                 // i gropen: allt under den främre kanten är gömt
                 let sparv = if gomd { let [gy, rx, ry] = GROP; fframes::svgr!(<g><clipPath id="be-grop"><path d={format!("M-3000 -3000 L4000 -3000 L4000 {gy} L{:.1} {gy} Q{:.1} {:.1} {gx:.1} {:.1} Q{:.1} {:.1} {:.1} {gy} L-3000 {gy} Z", gx + 0.86 * rx, gx + 0.6 * rx, gy + 0.8 * ry, gy + 0.8 * ry, gx - 0.6 * rx, gy + 0.8 * ry, gx - 0.86 * rx)} /></clipPath><g clip-path="url(#be-grop)">{sparv}</g></g>) }
                     else { fframes::svgr!(<g>{skugga(x + 4., MARKEN + 5., 0.3 * rs * 1000., 1. - 0.5 * mjuk((MARKEN + 4. - q[1]) / 30.))}{sparv}</g>) };
-                fframes::svgr!(<g>{i(HACK, -330., 790., 158.)}{i(HACK, 40., 790., 158.)}{i(HACK, 410., 790., 158.)}{bod(t, x0 + 565., 800., ctx)}{i(LIND, self.stopp.kliv + 95., 800., 690.)}{grop(gx)}{sparv}{grop_fram(gx)}{sand(tt, t, gx)}</g>)
+                fframes::svgr!(<g>{i(HACK, -330., 770., 158.)}{i(HACK, 40., 770., 158.)}{i(HACK, 410., 770., 158.)}{bod(t, x0 + 565., 800., ctx)}{i(LIND, self.stopp.kliv + 95., 780., 690.)}{grop(gx)}{sparv}{grop_fram(gx)}{sand(tt, t, gx)}</g>)
             }
             Vagn => {
                 // utom i halvbilden: en vagn till på det bortre spåret, åt höger
@@ -262,12 +263,12 @@ impl StoppFilm {
             Svin => {
                 let svin = if syns { fframes::svgr!(<g>{skugga(x + 14., MARKEN + 6., 0.4 * rs * 1000., 1.)}{docka()}</g>) } else { Svgr::empty() };
                 let [hx, hy, hh] = HOG; let ner = self.be_ner(t); let hog = stall(t, LOVHOG, x0 + hx, hy, hh * (1. - 0.12 * mjuk((t - tt.handl - 0.6) / 1.2)), false, 1.6 * ner * (TAU * (t - tt.handl) / 0.85).sin(), ctx);
-                fframes::svgr!(<g>{i(EK, 70., 772., 700.)}{i(LOVHOG, 640., 800., 96.)}{svin}{hog}{i(BUSKE, self.stopp.kliv + 24., 826., 316.)}{self.loven(t, x0, ctx)}</g>)
+                fframes::svgr!(<g>{i(EK, 70., 772., 700.)}{i(LOVHOG, 860., 800., 96.)}{svin}{hog}{i(BUSKE, 604., 816., 196.)}{i(BUSKE, 352., 826., 290.)}{self.loven(t, x0, ctx)}</g>)
             }
             Bjorn => {
                 let und = HACK4[2] * mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])); let b = || crate::kopenhamn::bild(STENBJORN, x0, BJORN_Y, BJORN_H, false, ctx);
                 let gul = if (0. ..2.6).contains(&gang) { gulkrita::kontur(&id, vec![b()], gang, 15., [x0, BJORN_Y - BJORN_H / 2.], [x0 - 0.5 * BJORN_H * STENBJORN.1 - 40., BJORN_Y - BJORN_H - 40., BJORN_H * STENBJORN.1 + 80., BJORN_H + 80.]) } else { Svgr::empty() };
-                let hw = HACK4[1] * HACK_HOG.1; let hack: Vec<Svgr<'a>> = (0..4).map(|n| stall(t, HACK_HOG, x0 + 330. - und - hw * (n as f64 + 0.5) + 6. * n as f64, HACK4[0], HACK4[1], n % 2 == 1, 0., ctx)).collect();
+                let hw = HACK4[1] * HACK_HOG.1; let hack: Vec<Svgr<'a>> = (0..4).map(|n| stall(t, HACK_HOG, x0 + 330. - und - hw * (n as f64 + 0.5) + 44. * n as f64, HACK4[0], HACK4[1], n % 2 == 1, 0., ctx)).collect();
                 fframes::svgr!(<g>{i(LIND, 215., 782., 730.)}{skugga(x0 + 8., BJORN_Y - 3., 0.5 * BJORN_H * STENBJORN.1, 1.)}<g transform={format!("translate({x0:.1} {BJORN_Y}) scale({popp:.4}) translate({:.1} {})", -x0, -BJORN_Y)}>{gul}{b()}</g>{self.lovet(t, x0, ctx)}{hack}</g>)
             }
         };
@@ -322,9 +323,10 @@ fn sand<'a>(tt: &Tider, t: f64, x: f64) -> Svgr<'a> {
     let korn: Vec<Svgr<'a>> = (0..130).filter_map(|i| { let f = i as f64; let fodd = tt.handl + 0.2 + f * (tt.k2 - tt.handl - 0.4) / 130.; if badar(tt, fodd) < 0.5 { return None; } let u = (t - fodd) / (0.62 + 0.25 * sl(f)); if !(0. ..1.).contains(&u) { return None; }
         let sida = if i % 2 == 0 { 1. } else { -1. }; let (a, b) = (sl(f + 3.), sl(f + 77.)); let px = x + sida * (16. + (26. + 74. * a) * u); let py = y - 14. - (52. + 66. * b) * u + (70. + 62. * b) * u * u; let r = 1.5 + 2.6 * sl(f + 21.);
         Some(fframes::svgr!(<ellipse cx={px} cy={py} rx={r} ry={0.86 * r} fill={["#E9CF98", "#D9B878", "#F6E6BF"][i % 3]} opacity={1. - mjuk((u - 0.75) / 0.25)} />)) }).collect();
-    let moln: Vec<Svgr<'a>> = (0..9).filter_map(|i| { let f = i as f64; let u = (t - tt.k2 - 0.2 - 0.07 * f) / 1.9; if !(0. ..1.).contains(&u) { return None; } let a = PI * (1.08 + 0.84 * (f + 0.5) / 9.); let r = 26. + 62. * mjuk(u);
-        Some(fframes::svgr!(<circle cx={x + 1.15 * r * a.cos()} cy={y - 34. + 0.85 * r * a.sin() - 12. * u} r={10. + 13. * u + 4. * sl(f)} fill="#EED9A9" opacity={0.55 * mjuk(u / 0.12) * (1. - mjuk((u - 0.35) / 0.65))} />)) }).collect();
-    let mal: Vec<Svgr<'a>> = (0..5).filter_map(|i| { let a = tt.handl + 0.5 + 0.5 * i as f64; if badar(tt, a) < 0.5 { return None; } let u = (t - a) / 1.; if !(0. ..1.).contains(&u) { return None; } let s = if i % 2 == 0 { 1. } else { -1. }; Some(fframes::svgr!(<ellipse cx={x + s * (44. + 22. * u)} cy={y - 14. - 16. * u} rx={16. + 14. * u} ry={9. + 8. * u} fill="#EED9A9" opacity={0.45 * bump(u, 0., 1.)} />)) }).collect();
+    // ett mjukt litet sandmoln som lättar åt båda sidor
+    let moln: Vec<Svgr<'a>> = (0..8).filter_map(|i| { let f = i as f64; let u = (t - tt.k2 - 0.15 - 0.05 * f) / 1.9; if !(0. ..1.).contains(&u) { return None; } let sida = if i % 2 == 0 { 1. } else { -1. }; let ut = 30. + 20. * sl(f + 5.) + (26. + 34. * sl(f)) * mjuk(u); let r = 26. + 12. * sl(f + 9.) + 26. * mjuk(u);
+        Some(fframes::svgr!(<ellipse cx={x + sida * ut} cy={y - 6. - 13. * f / 2. * 0.6 - (16. + 26. * sl(f + 31.)) * mjuk(u)} rx={1.2 * r} ry={0.8 * r} fill="url(#bmoln)" opacity={0.8 * mjuk(u / 0.15) * (1. - mjuk((u - 0.3) / 0.7))} />)) }).collect();
+    let mal: Vec<Svgr<'a>> = (0..5).filter_map(|i| { let a = tt.handl + 0.5 + 0.5 * i as f64; if badar(tt, a) < 0.5 { return None; } let u = (t - a) / 1.; if !(0. ..1.).contains(&u) { return None; } let s = if i % 2 == 0 { 1. } else { -1. }; Some(fframes::svgr!(<ellipse cx={x + s * (44. + 22. * u)} cy={y - 14. - 16. * u} rx={16. + 14. * u} ry={9. + 8. * u} fill="url(#bmoln)" opacity={0.7 * bump(u, 0., 1.)} />)) }).collect();
     fframes::svgr!(<g>{mal}{moln}{korn}</g>)
 }
 /// boden med randigt tak, och fatet med munken på disken
@@ -349,7 +351,7 @@ mod tests {
     #[test]
     fn be_skarven_inte_i_mitten() { let mut ok = true; for f in crate::berlin_vag::stoppen() { let x = (-(f.s(f.t.pop) * 0.15 + BG_FAS)).rem_euclid(1640.); eprintln!("{} skarv {x:.0} lag_x {:.0} s {:.0}", f.stopp.djur, f.lag_x, f.s(f.t.slut)); ok &= (x - 820.).abs() > 250.; } eprintln!("staden {:?}", staden()); assert!(ok, "BG_FAS"); }
     #[test]
-    fn be_skenorna_syns_forst_vid_stopp_2() { let f = &crate::berlin_vag::stoppen()[0]; let x = mark_x(staden()[1] - GRAND / 2., 716., f.s(f.t.slut)); eprintln!("sidogatan vid stopp 1:s slut {x:.0}"); assert!(x > 1640.); }
+    fn be_skenorna_syns_forst_nar_sparven_ar_borta() { let v = crate::berlin_vag::stoppen(); let (f, g) = (&v[0], &v[1]); let s = f.lag_x - 200.; let x = mark_x(staden()[1] - GRAND / 2., 716., s); let start = mark_x(staden()[1] + KURVA, 803., g.s(g.t.pop)); eprintln!("sidogatan när sparven är bakom nallen {x:.0}, raka spåret börjar i fönstret vid stopp 2: {start:.0}"); assert!(x > 1640. && start < 620.); }
     #[test]
     fn be_tiderna_gar_framat() {
         for (d, s) in [(Sparv, SPARVEN), (Vagn, SPARVAGNEN), (Svin, VILDSVINET), (Bjorn, STENBJORNEN)] {

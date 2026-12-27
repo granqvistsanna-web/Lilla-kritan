@@ -33,7 +33,7 @@ spel() { local n=$1 t; t=$(basename $4); shift
 # introt slutar i ett heltäckande lila svep: 108 öppnas ur samma lila (som godnatt-mix/kallor/oppna.sh), 0,4 s längre
 oppna() { local O=$R/verktyg/kritovergang/bilder/a-8e44c9-h.mov
   ffmpeg -nostdin -v error -y -sseof -0.1 -i intro/intro.mp4 -update 1 $T/sist.png
-  ffmpeg -nostdin -v error -y -i $R/avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-forhandsvisning.mp4 -i $O -i $R/assets/ljud/effekter/swoosh/swoosh-1.m4a -loop 1 -framerate 30 -t 0.4 -i $T/sist.png -filter_complex \
+  ffmpeg -nostdin -v error -y -i $R/avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4 -i $O -i $R/assets/ljud/effekter/swoosh/swoosh-1.m4a -loop 1 -framerate 30 -t 0.4 -i $T/sist.png -filter_complex \
  "[1:v]split[o1][o2];[o1]trim=start_frame=27,setpts=PTS-STARTPTS[u];[0:v]fps=30[b];[b][u]overlay=eof_action=pass,setsar=1,format=yuv420p[h];
   [o2]trim=start_frame=27:end_frame=28,setpts=PTS-STARTPTS,loop=11:1:0,format=rgba,fade=in:0:12:alpha=1[tack];[3:v]scale=1920:1080:out_range=tv,fps=30[sist];[sist][tack]overlay=shortest=1,trim=end_frame=12,setsar=1,format=yuv420p[fore];
   [fore][h]concat=n=2:v=1:a=0[v];[2:a]adelay=480:all=1,volume=-14dB[s];[0:a]adelay=400:all=1[g];[g][s]amix=inputs=2:duration=first:normalize=0[a]" \

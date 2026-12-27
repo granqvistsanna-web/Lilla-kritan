@@ -139,7 +139,7 @@ impl SlutBerlin {
     }
     /// 56b: portens topp mot himlen, med de fyra hästarna, och solen som blänker till i kopparn
     fn toppen<'a>(&self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let u = t - K_TOPP; let dy = 5. * u; let w = 1180.; let h = w / HASTAR.1; let y = 800. + dy; let (kw, ky) = (2300., y - 14.);
+        let u = t - K_TOPP; let dy = 5. * u; let w = 1180.; let h = w / HASTAR.1; let y = 800. + dy; let (kw, ky) = (w / 0.285, y - 14.);
         fframes::svgr!(<g><g>{Svgr::from(ctx.get_image("berlin.jpg").map(|im| fframes::svgr!(<image href={im.href()} x="-60" y="0" width="2040" height="2100" preserveAspectRatio="none" />)))}</g>
             {Svgr::from(ctx.get_image(PORT_TOPP.0).map(|im| fframes::svgr!(<image href={im.href()} x={960. - kw / 2.} y={ky} width={kw} height={kw / PORT_TOPP.1} preserveAspectRatio="none" />)))}
             <ellipse cx="975" cy={y + 4.} rx={0.47 * w} ry="15" fill="#5C4A36" opacity="0.28" />{bild(HASTAR, 960., y + 6., h, false, ctx)}{glimt(960. + (GLIMT[0] - 0.5) * w, y - (1. - GLIMT[1]) * h, 110., u - 1.1)}</g>)

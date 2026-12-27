@@ -4,32 +4,64 @@ Andra **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm …"* och sedan *"Skriv manusen"* (Köpenhamn och Stockholm). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 15.
 
-## LÄGE 2026-12-26, kväll (för en ny session)
+## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*). Filmen byggs i en egen session utan delgodkännanden, fram till en förhandsvisning utan röst. Rösten och krediter kräver ett eget ja.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*). Rösten, krediter, slutrendering, commit och uppladdning kräver ett eget ja.
+
+**Filmen är byggd i fframes** och ligger som en **förhandsvisning utan röst** (4:53, Malins rader som text) på kortet `126` under Att granska: `film/avsnitt-126-forhandsvisning-text.mp4`. Koden ligger i `produktion/kritans-resa/stopp/src/` (`kopenhamn.rs`, `kopenhamn_vag.rs`, `slut_kopenhamn.rs`), fikapausen i `nalle-flow/fika/src/kopenhamn.rs`. Bilderna och valen står i [`bildlista.md`](bildlista.md), allt nytt på ett ark i [`kontaktark.jpg`](kontaktark.jpg).
 
 **Mina val, som Sanna inte har sagt något om:**
-- Det stora ögonblicket är **bron som öppnas**, inte svanens ungar (frågan står kvar i planen).
-- De färgade husen vid vattnet, **Nyhavn**, hålls utanför bilden tills bussen är framme, som tornet i 124. Vägen dit har röda tegelhus och gröna koppartak.
-- Masken äts inte. Den tittar upp och gömmer sig igen.
+- Det stora ögonblicket är **bron som öppnas**, inte svanens ungar.
+- De färgade husen vid vattnet, **Nyhavn**, hålls utanför bilden tills bussen nästan är framme, som tornet i 124. Vägen dit har röda tegelhus och gröna koppartak. I introt är de ikon på skylten.
+- Masken äts inte. Den tittar upp och gömmer sig igen, allt i en enda närbild. Måsen stampar med fötterna, kikar på masken och sedan ner i hålet.
 - Svanen nämns fem gånger, en mer än receptets fyra, som katten i 124.
+- **Måsen** är 161 px hög i fönstret och tittar först upp över kajkanten. Den flyger inte: den hoppar upp på kajen och går.
+- **Svanen** är alltid i vattnet, med vattenlinje och spegling. Ungarna ligger på ryggen bakom vingen.
+- **De fem cyklarna** i stället är samma cykel i fem färger, visade med ett rakt klipp längre bort längs samma mur.
+- **Bron:** båten kommer in från höger framför kajen, vänder in i öppningen och seglar rakt bort i mitten, så att halvorna fälls på var sin sida om den. Masten går framför den högra halvan när båten kommer in (den är närmare oss), men har luft på båda sidor i själva öppningen. Ingen är ombord.
+- **Återblicken:** wienerbrödet ligger på ett litet bord vid bageriet, och boet i vassen, så att inget ser ditställt ut (din feedback på 124).
+- **Måsens läte** är ett enda CC0-ljud från Openverse, sänkt (`ljud/README.md`).
+
+**Ingen vit kant inne i djuren (Sanna 2026-12-27, *"make animal inner white rims more seamless"*, "Ingen vit kant alls"):** bara den tunna kritlinjen skiljer delarna åt, och ytterkanten runt hela djuret är kvar, som katten i 124. Varje del finns utan kant (`cut/<djur>-<del>.png`) och med hel kant (`…-kant.png`). Scenen ritar först hela djuret med kant och sedan alla delar utan kant ovanpå, så vitt syns bara utanför djuret, också när det rör sig. Den vilande svanens vinge är lite större, så att den täcker bandet där den vita kanten satt. Ungarna hade ingen inre kant. Proven i vila och ytterlägen: [`dockor/mas/prov.jpg`](dockor/mas/prov.jpg), [`dockor/svan/prov.jpg`](dockor/svan/prov.jpg).
+
+**Inte kollat:**
+- Ingen har lyssnat på ljudet. Det är mixat efter ljudkartans dB-tal.
+- Replikernas längder är skattade ur stavelserna (`langder.py`). Tiderna flyttar sig när rösten finns.
 
 **Frågor till Sanna:**
-1. ~~Är manuset godkänt?~~ Ja, 27/12.
-2. Bron eller svanens ungar som stora ögonblick? (Skrivet med bron.)
-3. Får de färgade husen vara ikon i introt, fast de visas först i slutet? (Samma fråga som tornet i 124.)
-4. Får rösten spelas in? Fem tagningar, 1 812 tecken med taggarna (ca 1 290 utan), räknat som 124.
+1. Bron eller svanens ungar som stora ögonblick? (Byggt med bron.)
+2. Får de färgade husen vara ikon i introt, fast de visas först i slutet?
+3. Får rösten spelas in? Fem tagningar, 1 812 tecken med taggarna (ca 1 290 utan).
+
+**Rendera om**, från `produktion/kritans-resa/nalle-flow/`, i den här ordningen:
+
+```bash
+(cd intro && PLATS=kopenhamn bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o ../film/intro-kopenhamn.mp4)
+```
+```bash
+bash ../../../verktyg/rendera-plats.sh bash rendera-kopenhamn.sh snabb
+```
+```bash
+bash ../../../verktyg/rendera-plats.sh bash satt-ihop-kopenhamn.sh text
+```
+```bash
+bash ../../../verktyg/qa-film.sh ../../../avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning-text.mp4
+```
+
+Bilderna ändras i `lager/klipp.py` eller `dockor/bygg.py`, och sedan körs `python3 klipp-kopenhamn.py` i `stopp/` före bygget. Är koden oförändrad: sätt `BYGGT=1` före `rendera-kopenhamn.sh`. En enda del renderas om med delens namn sist (`rendera-kopenhamn.sh snabb bron`). Sök sedan `plattor/pa-*.log` efter `Compilation took longer`. **Till slutrenderingen renderas introt om utan `--scale 0.5`.**
+
+När rösten finns: spara den i `assets/ljud/roster/bussen-till-kopenhamn/`, kör `python3 langder.py`, bygg om, sätt `FIKA` i `stopp/src/kopenhamn_vag.rs` till det fikan skriver ut, rendera om allt och sätt ihop utan `text`.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27. Mina val i LÄGE gäller tills hon säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 2 · Lager, djur och saker | ✅ klart 2026-12-27, **inte sett av Sanna**. Två dockor (måsen, svanen), den vilande svanen, två ungar, stadens lager, cykeln, bron, segelbåten och fikasakerna | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
-| 5 · Ljud | inte börjat. `cykelklocka`, `bat-tut`, `plask`, `ding`, `glimt` finns. Måsen söks på Openverse | |
-| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+| 5 · Ljud | ⏳ mixat utan röst 2026-12-27, **ingen har lyssnat**. Måsen från Openverse (CC0), resten ur banken | `nalle-flow/ljud/bygg-kopenhamn.py`, [`ljud/README.md`](ljud/README.md) |
+| 6 · Förhandsvisning | ⏳ version 2 utan röst renderad 2026-12-27 (utan vita innerkanter), kortet `126` under Att granska. **Väntar på Sanna** | kommandona i LÄGE |
 
 ## Kort
 
@@ -65,19 +97,19 @@ Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya sa
 
 ## Delarna i filmen
 
-Skattade mot 124:s byggda tider, med replikernas längd räknad ur stavelserna. Räknas om med `langder.py` när scenerna byggs.
+Som i förhandsvisningen 2026-12-27, med replikernas längd skattad ur stavelserna. Flyttar sig när rösten finns.
 
 | Del | Börjar | Längd |
 |---|---|---|
 | Intro | 0:00 | 10 s |
-| Vägen in | 0:10 | 18 s |
-| Stopp 1, måsen | 0:28 | 33 s |
-| Stopp 2, cykeln | 1:01 | 31 s |
-| Stopp 3, svanen | 1:32 | 31 s |
-| Fikapausen | 2:03 | 80 s |
-| Stopp 4, bron | 3:23 | 38 s |
-| Återblick och hej då | 4:01 | 44 s |
-| Prenumerera-kortet | 4:45 | 7 s |
+| Vägen in | 0:10 | 17 s |
+| Stopp 1, måsen | 0:27 | 32 s |
+| Stopp 2, cykeln | 0:59 | 30 s |
+| Stopp 3, svanen | 1:29 | 30 s |
+| Fikapausen | 1:59 | 80 s |
+| Stopp 4, bron | 3:20 | 43 s |
+| Återblick och hej då | 4:02 | 44 s |
+| Prenumerera-kortet | 4:47 | 7 s |
 
 ## Raderna
 
@@ -227,10 +259,10 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 
 ## Att göra
 
-1. **Sannas svar på manuset** och frågorna i LÄGE.
-2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
-3. **Bygget:** en ny `kopenhamn.rs` efter `paris.rs`, med vattnet som eget lager och bron i utsidan.
-4. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 127.
+1. **Sannas svar på förhandsvisningen** och frågorna i LÄGE.
+2. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 127.
+3. **Miniatyr**: svanen stor med en unge på ryggen.
+4. **Slutrendering**, efter ett ja, med introt utan `--scale 0.5`.
 
 ## Regelkoll
 
@@ -244,4 +276,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 - Fikapausens tre saker har glidit förbi utan namn: wienerbrödet i bagerifönstret, prästkragarna i gräset, boet i vassen. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Ingen staty och inget nöjesfält. ✅
 - Malin efter handlingen: 07, 14, 20, 41, 44 kommer 0,6 s in, och 45 när bron har fällts ner. ✅
-- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt masten i broöppningen, bussen vid bommen och ungarna på svanens rygg.
+- Ingen vit kant inne i måsen, svanen eller ungarna, i vila och i rörelse. ✅
+- Inget går genom något: granskat på täta bilder, 6 per sekund, runt masken, ungarna, bron och masten, och på sista och första rutan i varje skarv. ✅ I 1 s, när halvorna nästan möts, är båten bakom broräcket, långt bort.
+- `qa-film.sh`: tomt efter kolon utom `svart`, som är kritirisen före prenumerera-kortet och filmens sista bilder, som i 124. ✅
+- **Inte kollat än:** ljudet. Ingen har lyssnat på mixen eller måsen.

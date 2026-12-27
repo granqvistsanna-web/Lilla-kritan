@@ -1,26 +1,26 @@
 # Bildlista – Avsnitt 126 Bussen till Köpenhamn
 
-Inget är gjort. Listan visar vad manuset kräver. Prompterna skrivs efter [124:s bildlista](../124-bussen-till-paris/bildlista.md) när manuset är godkänt, och djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Lagren ska vara utan konturer, i stora släta former med svagt kritkorn.
+Allt som hör till Köpenhamn är nytt. Bilderna är gjorda i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje, 2026-12-27. Djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Inget är godkänt var för sig, Sanna ser allt samlat i förhandsvisningen. Översikt: [`kontaktark.jpg`](kontaktark.jpg). Lagren är utan konturer, i stora släta former med svagt kritkorn, och klipps med `lager/klipp.py`, dockorna med `dockor/bygg.py`.
 
-| # | Typ | Vad | Val |
-|---|---|---|---|
-| 1 | Djur, förlaga och dockark | måsen i profil åt vänster: kropp, huvud med hals, vinge, ett ben | ☐ |
-| 2 | Djur, förlaga och dockark | svanen i profil åt vänster, simmande: kropp med vinge, den långa halsen med huvud | ☐ |
-| 3 | Djur, en bild | två grå svanungar, bara huvud och bröst, till ryggen | ☐ |
-| 4 | Fikapausen | svanen som vilar med näbben under vingen, till boet | ☐ |
-| 5 | Bakgrund | ljus sommarhimmel, blankt blågrått vatten, kajkant. Speglas skarvfritt | ☐ |
-| 6 | Lager | röda tegelhus med gröna koppartak, också blekta långt bort | ☐ |
-| 7 | Lager | bageriet med fönster, och fatet med wienerbrödet | ☐ |
-| 8 | Lager | gräsremsan med prästkragar, häcken, tegelväggen, gatlyktan, träbåten vid kajen | ☐ |
-| 9 | Cykeln | cykeln med trälåda och blommor (hjulet som egen del), och fem cyklar i ett ställ | ☐ |
-| 10 | Lager | vassen, och boet i vassen | ☐ |
-| 11 | Bron | vägbanan i två halvor, bommen, bropelarna | ☐ |
-| 12 | Bron | segelbåten med hög mast och hoprullat segel | ☐ |
-| 13 | Slutet och introt | de färgade husen vid vattnet: gult, rött, blått, orange. Också ikonen | ☐ |
-| 14 | Fikapausen | wienerbrödet, prästkragen, boet | ☐ |
-| 15 | Kod | masken, smulorna, vinden i blommorna, knarret i bron | |
-| 16 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt | |
-| 17 | Miniatyr | svanen stor med en unge på ryggen | ☐ |
+| # | Typ | Vad | Flow | Val |
+|---|---|---|---|---|
+| 1 | Djur, förlaga | måsen i profil åt vänster | `kritans-resa-kopenhamn-mas` 1 | ☑ v2. Delarna ligger så fritt att dockan är klippt direkt ur förlagan, utan dockark |
+| 2 | Djur, förlaga och dockark | svanen i profil åt vänster, simmande: kropp, hals med huvud, vinge | `kritans-resa-kopenhamn-djur` 2, `kritans-resa-kopenhamn-svan` 1 | ☑ förlaga v1, dockark v2 (rundad bringa under halsen) |
+| 3 | Djur, en bild | två grå svanungar till ryggen | `kritans-resa-kopenhamn-svan` 3 | ☑ v1 |
+| 4 | Fikapausen | svanen som vilar med näbben under vingen, till boet | `kritans-resa-kopenhamn-svan` 2 | ☑ v1 (utan inritat öga). De vita kanterna inne i svanen är borttagna, och vingen är lite större (`vinge_over` i `dockor/bygg.py`) |
+| 5 | Bakgrund | ljus sommarhimmel, trädrand och blågrått vatten. Speglas skarvfritt | `kritans-resa-kopenhamn-lager` 1 | ☑ v2 |
+| 6 | Lager | röda tegelhus med gröna koppartak, också blekta långt bort | `kritans-resa-kopenhamn-lager` 2 | ☑ v2 |
+| 7 | Lager | bageriet med markis och fönster | `kritans-resa-kopenhamn-lager` 3 | ☑ v1. Fatet med wienerbrödet (nr 14) är inlagt i fönstret |
+| 8 | Lager | gräsremsan med prästkragar | `kritans-resa-kopenhamn-lager` 4 | ☑ v1 |
+| 9 | Cykeln | cykeln med trälåda och blommor, hjulet som egen del | `kritans-resa-kopenhamn-lager` 5 | ☑ v2. De fem cyklarna i stället är samma cykel i fem färger |
+| 10 | Lager | vassen, häcken, gatlyktan och boet i vassen | `kritans-resa-kopenhamn-lager` 6 | ☑ v2, boet v1 |
+| 11 | Bron | brohalvan, brotornet, bommen | `kritans-resa-kopenhamn-lager` 7 | ☑ v2 |
+| 12 | Bron, vägen in | segelbåten med hög mast och hoprullat segel, träbåten vid kajen | `kritans-resa-kopenhamn-lager` 8 | ☑ v1 |
+| 13 | Slutet och introt | de färgade husen vid vattnet. Introts ikon är de fyra första | `kritans-resa-kopenhamn-lager` 9 | ☑ v2 |
+| 14 | Fikapausen | wienerbrödet, prästkragen, fatet | `kritans-resa-kopenhamn-lager` 10 | ☑ v2 |
+| 15 | Kod | tegelmuren, cykelstället, pollaren, masken, hålet, smulorna, kajen, krusningarna | | `lager/klipp.py`, `stopp/src/kopenhamn.rs` |
+| 16 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt | | |
+| 17 | Miniatyr | svanen stor med en unge på ryggen | | ☐ inte gjord (görs efter att filmen är godkänd) |
 
 ## Prompterna
 

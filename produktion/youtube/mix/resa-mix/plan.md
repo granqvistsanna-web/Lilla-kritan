@@ -59,13 +59,21 @@ Teckningarna är inget som ritas eller syns i resorna. Deras egen musik är bort
 - **Savannen** (9:32, 9:49, 12:01): zebrans hej då och nallens "Jaa", ur `avsnitt-104-qa.mp4` (`delar.sh`).
 - **Valrossen** i Gissa ljudet (21:22–21:52): ansiktet, ur `gissa-ljudet-v2/klipp/valross.mp4`.
 
-`yaaay-fore-efter.mp4` är provet. **Godkänt av Sanna 2026-12-27** (*"good"*), inte uppladdat. **Laddas inte upp:** Sanna sa ja till bytet på YouTube och sedan *"Ja, vänta på 108"* (27/12). När hon har godkänt den rättade 108 (kort `108-ny`): lägg in den som utkast 3 (ny `108-oppnad`, mät om klippunkten 301,8 och kapiteltiderna), ladda upp med samma titel, text, miniatyr och datum (3 februari kl. 12:00) och gör den gamla (WPkts_qOK4U) privat. `resa-mix.mp4` och `kallor/` är orörda, och YouTube har den gamla versionen. Byggs mixen om: kör `spel.sh` först, `kallor/spel-*.mp4` saknar rättningarna.
+`yaaay-fore-efter.mp4` är provet. **Godkänt av Sanna 2026-12-27** (*"good"*). `resa-mix.mp4` och `kallor/` är orörda. Byggs mixen om: kör `spel.sh` först, `kallor/spel-*.mp4` saknar rättningarna.
+
+## Utkast 3 (2026-12-27), det som ligger på YouTube
+
+`resa-mix-utkast-3.mp4`, 26:33: utkast 2 med den rättade 108 (`avsnitt-108-qa.mp4`, Sanna: *"108 är godkänd"*). Samma längd, klippunkt (301,8) och kapiteltider. Bara 0:08–5:10 är ändrat, bildpaketen efter 5:10 är identiska med utkast 2. `spel.sh` tar nu 108 ur `-qa`-filmen.
+
+Uppladdad 27/12 och schemalagd 3 februari kl. 12:00: https://youtu.be/ejnt8f_s4VE.
 
 ## Kvar
 
 Mixen är **godkänd av Sanna 2026-12-25**.
 
-Uppladdad och schemalagd 2026-12-25, som 106, 107 och 108. Inget kvar.
+Uppladdad och schemalagd 2026-12-25, bytt mot utkast 3 2026-12-27.
+
+**Väntar (besked från Manager 27/12):** nallens ögon rättas även i 104, 106 och 107, som ligger i mixen. De nya filmerna kommer som korten `104-ny`, `106-ny` och `107-ny`. Bygg inget utkast 4 och ladda inte upp något förrän Sanna har sett filmerna och sagt ja.
 
 ## YouTube
 

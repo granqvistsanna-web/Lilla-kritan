@@ -85,7 +85,7 @@ fn kajen<'a>(s: f64, dy: f64, l: &[f64; 4], kant: &dyn Fn(f64) -> f64, hoger: f6
     let back: Vec<Svgr<'a>> = BACKAR.iter().filter_map(|&[a, b]| { let (a, b) = ((l[2] + a - s).max(-60.), (l[2] + b - s).min(hoger)); if b <= a { return None; }
         // mjuka vågor i överkanten, och ändarna rundas ner i marken
         let n = ((b - a) / 26.).ceil() as usize; let (a0, b0) = (l[2] + BACKAR[if a + s < l[2] { 0 } else { 1 }][0], l[2] + BACKAR[if a + s < l[2] { 0 } else { 1 }][1]);
-        let q: Vec<String> = (0..=n).map(|i| { let x = a + (b - a) * i as f64 / n as f64; let xw = x + s; let r = if b0 > l[2] { 520. } else { 130. }; let e = mjuk((xw - a0) / r).min(mjuk((b0 - xw) / r)); format!("{x:.1} {:.1}", kant(xw) - (16. + 5. * (xw / 47.).sin() + 3. * (xw / 19.).sin()) * e + 74. * (1. - e)) }).collect();
+        let q: Vec<String> = (0..=n).map(|i| { let x = a + (b - a) * i as f64 / n as f64; let xw = x + s; let r = if b0 > l[2] { 520. } else { 130. }; let e = mjuk((xw - a0) / r).min(mjuk((b0 - xw) / r)); format!("{x:.1} {:.1}", kant(xw) - (16. + 5. * (xw / 47.).sin() + 3. * (xw / 19.).sin()) * e + 150. * (1. - e)) }).collect();
         Some(fframes::svgr!(<path d={format!("M{} L{b:.1} 1000 L{a:.1} 1000 Z", q.join(" L"))} fill={GRON} />)) }).collect();
     fframes::svgr!(<g><linearGradient id="ko-kaj" gradientUnits="userSpaceOnUse" x1="0" y1={KANT - dy} x2="0" y2={KANT - dy + 110. + dy}><stop offset="0" stop-color="#D5D3CB" /><stop offset="1" stop-color="#C3C2BC" /></linearGradient>
         <path d={linje(-3.)} fill="none" stroke="#3F6C86" stroke-width="10" opacity="0.28" /><path d={yta} fill="url(#ko-kaj)" /><path d={linje(12.)} fill="none" stroke="#E6E4DC" stroke-width="22" /><path d={linje(25.)} fill="none" stroke="#3C465C" stroke-width="5" opacity="0.16" />{fog}{sten}{back}</g>)
@@ -144,7 +144,7 @@ fn hals(p: &Pose, y: f64) -> Mat { let w = 1. - mjuk((y - SVAN_HALS[0]) / (SVAN_
 fn remsor() -> Vec<Vec<f64>> { RUTOR.with(|r| serde_json::from_value(r["remsor"]["svan"].clone()).expect("remsor")) }
 
 /// 1: måsen syns så här långt över kajkanten (px), hålet där masken bor, bageriet
-const TITTAR: f64 = 100.;
+const TITTAR: f64 = 82.;
 const HAL_X: f64 = -196.;
 const HAL_Y: f64 = 818.;
 const MASK_H: f64 = 74.;
@@ -179,7 +179,7 @@ impl StoppFilm {
         match djur {
             Mas => {
                 // huvudet guppar bakom kajkanten, sedan ett litet skutt upp på kanten och några steg fram på gräset
-                let upp = mjuk(u / 0.3); let ga = mjuk((u - 0.34) / 0.66); let vag = self.stopp.kliv * ga; let gar = fonster(t, tt.kliv[0] + 0.34 * (tt.kliv[1] - tt.kliv[0]), tt.kliv[1], 0.2);
+                let upp = mjuk(u / 0.22); let ga = mjuk((u - 0.34) / 0.66); let vag = self.stopp.kliv * ga; let gar = fonster(t, tt.kliv[0] + 0.34 * (tt.kliv[1] - tt.kliv[0]), tt.kliv[1], 0.2);
                 for (d, f) in [("ben", 0.), ("ben-bort", 0.5)] { p.v.push((d, 22. * gar * steg(vag / 62. + 0.25 + f))); }
                 p.v.push(("vinge", 9. * bump(t, tt.kliv[0], 0.75))); p.v.push(("huvud", 5. * (1. - upp) * (TAU * 0.8 * (t - tt.vem)).sin()));
                 // trampar: benen lyfts växelvis, kroppen gungar med
@@ -189,7 +189,7 @@ impl StoppFilm {
                 // tittar ner på masken med huvudet på sned, och sedan ner i hålet
                 let ser = fonster(t, m.upp + 0.25, m.ner + 0.1, 0.35); let hal = fonster(t, m.ner + 0.45, tt.k3 + 0.1, 0.45); p.v.push(("huvud", -15. * ser - 27. * hal - 12. * nicka)); p.hel += -9. * hal; p.glid.push(("huvud", [-26. * hal, 22. * hal]));
                 for d in ["ben", "ben-bort"] { p.v.push((d, 9. * hal)); }
-                let gupp = 5. * (TAU * t / 2.4).sin() * (1. - upp); let y = KANT + 4. + (self.stopp.hojd * 0.88 - TITTAR) * (1. - upp) + gupp - 26. * bump(u, 0.12, 0.24) + (MARKEN - KANT - 4.) * ga;
+                let gupp = 5. * (TAU * t / 2.4).sin() * (1. - upp); let y = KANT + 4. + ((self.stopp.fot[1] - 241.) * rs - TITTAR - 48.) * (1. - upp) + gupp - 52. * bump(u, 0.12, 0.24) + (MARKEN - KANT - 4.) * ga;
                 ([self.lag_x + self.stopp.kliv * (1. - ga), y], rs, p)
             }
             Svan => {
@@ -216,7 +216,7 @@ impl StoppFilm {
         if djur == Mas && t >= tt.fakta[0] - 0.2 && t < tt.k3 { return (Prov::i_bild([self.stopp.x - 90., 645.]), 2.3); }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
-            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Mas => [self.stopp.x + self.stopp.kliv - 20., 640.], Cykel => [self.stopp.x + self.stopp.kryp + 130., 660.], _ => [self.stopp.x + self.stopp.kliv - 90., 480.] });
+            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Mas => [self.stopp.x + self.stopp.kliv - 20., 640.], Cykel => [self.stopp.x + self.stopp.kryp + 130., 660.], _ => [self.stopp.x + self.stopp.kliv - 90., 590.] });
             return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], 2.1_f64.powf(1. - u));
         }
         if djur == Cykel { (Prov::i_bild([1150., 560.]), 1.72) } else { (self.ko_px(djur, tt.k2, [SVAN_RYGG[0] - 40., SVAN_RYGG[1] - 60.]), 2.5) }
@@ -226,17 +226,19 @@ impl StoppFilm {
         let namn = self.stopp.djur; let rigg = namn.trim_end_matches("liten"); let remsad = rigg == "svan"; let halsen = if remsad { remsor() } else { vec![] };
         let vr = |d: &str| { if remsad && d == "huvud" { return remsa(&halsen[0], hals(p, halsen[0][4]), hals(p, halsen[0][5])); } let g = p.dx(d); format!("translate({:.2} {:.2}) rotate({:.2} {} {})", g[0], g[1], p.g(d), self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])) };
         let lager: Vec<(&str, String)> = self.rigg["lager"].as_array().unwrap().iter().filter_map(|d| d.as_str()).map(|d| (d, vr(d))).collect();
-        let en = |d: &str, tr: &str, filter: &str| -> Svgr<'a> { if remsad && d == "huvud" {
-            let r: Vec<Svgr<'a>> = halsen.iter().enumerate().rev().map(|(i, q)| ctx.get_image(&format!("kopenhamn-{namn}-huvud-{i}.png")).map(|im| fframes::svgr!(<image href={im.href()} transform={remsa(q, hals(p, q[4]), hals(p, q[5]))} x={q[0]} y={q[1]} width={q[2]} height={q[3]} preserveAspectRatio="none" />)).into()).collect();
-            fframes::svgr!(<g filter={filter.to_string()}>{r}</g>) } else { ctx.get_image(&format!("kopenhamn-{namn}-{d}.png")).map(|im| { let r = |i: usize| RUTOR.with(|r| r[rigg][d][i].as_f64().unwrap());
+        let en = |d: &str, tr: &str, filter: &str, kant: &str| -> Svgr<'a> { if remsad && d == "huvud" {
+            let r: Vec<Svgr<'a>> = halsen.iter().enumerate().rev().map(|(i, q)| ctx.get_image(&format!("kopenhamn-{namn}-huvud-{i}{kant}.png")).map(|im| fframes::svgr!(<image href={im.href()} transform={remsa(q, hals(p, q[4]), hals(p, q[5]))} x={q[0]} y={q[1]} width={q[2]} height={q[3]} preserveAspectRatio="none" />)).into()).collect();
+            fframes::svgr!(<g filter={filter.to_string()}>{r}</g>) } else { ctx.get_image(&format!("kopenhamn-{namn}-{d}{kant}.png")).map(|im| { let r = |i: usize| RUTOR.with(|r| r[rigg][d][i].as_f64().unwrap());
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x={r(0)} y={r(1)} width={r(2)} height={r(3)} preserveAspectRatio="none" filter={filter.to_string()} />) }).into() } };
-        let alla = |n: usize| lager[..n].iter().map(|(d, tr)| en(d, tr, "")).collect::<Vec<Svgr<'a>>>();
-        let mut bak = alla(lager.len()); if let Some((_, m)) = &mellan { bak.push(m.clone()); }
-        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, bak, l.gul[0], l.gul[1], [512., 540.], [-200., -200., 1424., 1424.])];
+        let alla = |n: usize, kant: &str| lager[..n].iter().map(|(d, tr)| en(d, tr, "", kant)).collect::<Vec<Svgr<'a>>>();
+        // hela djuret med vit kant underst, sedan delarna utan kant: vitt syns bara utanför djuret, hur det än rör sig
+        let hel = alla(lager.len(), "-kant"); let mut bak = hel.clone(); if let Some((_, m)) = &mellan { bak.push(m.clone()); }
+        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, bak, l.gul[0], l.gul[1], [512., 540.], [-200., -200., 1424., 1424.])]; ut.extend(hel);
         for (i, (d, tr)) in lager.iter().enumerate() {
             if let Some((v, m)) = &mellan { if v == d { ut.push(m.clone()); } }
-            if i > 0 { let mid = format!("{id}{i}"); ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-280" y="-280" width="1584" height="1584"><g filter="url(#vitt)">{alla(i)}</g></mask><g mask={format!("url(#{mid})")}>{en(d, tr, "url(#lskugga)")}</g></g>)); }
-            ut.push(en(d, tr, "")); if self.rigg["ansikte_pa"].as_str() == Some(*d) { ut.push(self.ansikte(l, tr.clone())); }
+            // halsen får ingen skugga: den tonas ut i bröstet, och skuggan skulle lysa igenom där
+            if i > 0 && !(remsad && *d == "huvud") { let mid = format!("{id}{i}"); ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-280" y="-280" width="1584" height="1584"><g filter="url(#vitt)">{alla(i, "")}</g></mask><g mask={format!("url(#{mid})")}>{en(d, tr, "url(#lskugga)", "")}</g></g>)); }
+            ut.push(en(d, tr, "", "")); if self.rigg["ansikte_pa"].as_str() == Some(*d) { ut.push(self.ansikte(l, tr.clone())); }
         }
         fframes::svgr!(<g transform={format!("rotate({:.2} {} {})", p.hel, p.kring[0], p.kring[1])}>{ut}</g>)
     }
@@ -253,9 +255,9 @@ impl StoppFilm {
         let platt = |b: Bild, dx: f64, y: f64, h: f64| bild(b, x0 + dx, y, h, false, ctx);
         let scen = match djur {
             Mas => {
-                let m = masken(tt); let uppe = t >= tt.kliv[0] + 0.32 * (tt.kliv[1] - tt.kliv[0]);
+                let m = masken(tt); let uppe = t >= tt.kliv[0] + 0.24 * (tt.kliv[1] - tt.kliv[0]);
                 let mas = if !syns { Svgr::empty() } else if uppe { fframes::svgr!(<g>{skugga(x + 10., q[1] + 2., 0.24 * rs * 1000., mjuk((t - tt.kliv[0] - 0.9) / 0.3))}{docka(None)}</g>) }
-                    else { fframes::svgr!(<g><clipPath id="ko-kant"><rect x="-3000" y="-3000" width="9000" height={3000. + KANT + 2.} /></clipPath><g clip-path="url(#ko-kant)">{docka(None)}</g></g>) };
+                    else { fframes::svgr!(<g><clipPath id="ko-kant"><rect x="-3000" y="-3000" width="9000" height={3000. + KANT - 45.} /></clipPath><g clip-path="url(#ko-kant)">{docka(None)}</g></g>) };
                 // masken: tittar upp, vickar lite, och drar sig ner igen. Klippt i hålets mörka öppning
                 let (hx, u) = (x0 + HAL_X, mjuk((t - m.upp) / 0.55) - mjuk((t - m.ner) / 0.28)); let hal = mjuk((t - m.upp + 0.12) / 0.2);
                 let mask = if hal <= 0. || !syns { Svgr::empty() } else { let vick = 5. * (TAU * (t - m.upp) / 1.3).sin();
@@ -278,8 +280,8 @@ impl StoppFilm {
                     {ra}{if i_bild { bild(CYKELSTALL, x1 + STALL_X, 815., 1090. / CYKELSTALL.1, false, ctx) } else { Svgr::empty() }}{i(HACK, -300. - und, 822., HACK_H)}</g>)
             }
             Svan => {
-                let upp = mjuk((t - tt.handl) / 0.55) + 0.12 * bump(t, tt.handl + 0.25, 0.5); let ner = 0.3 * mjuk((t - tt.k2 - 0.5) / 1.6);          // ungarna tittar upp, och lägger sig till rätta i närbilden
-                let svan = if syns { flyter(&id, t, x + 14., VATTEN, 0.33 * rs * 1000., 62., docka(Some(("vinge", ungar(t, upp - ner, ner / 0.3, ctx))))) } else { Svgr::empty() };
+                let upp = mjuk((t - tt.handl) / 0.55) + 0.12 * bump(t, tt.handl + 0.25, 0.5); let ner = 0.14 * mjuk((t - tt.k2 - 0.5) / 1.6);          // ungarna tittar upp, och lägger sig till rätta i närbilden
+                let svan = if syns { flyter(&id, t, x + 14., VATTEN, 0.33 * rs * 1000., 62., docka(Some(("vinge", ungar(t, upp - ner, ner / 0.14, ctx))))) } else { Svgr::empty() };
                 let v = |b: Bild, dx: f64, y: f64, h: f64, f: f64| { let lut = 0.9 * (TAU * t / 5.2 + f).sin(); let w = h * b.1; let xx = x0 + dx; if !(-w..1640. + w).contains(&xx) { return Svgr::empty(); } ctx.get_image(b.0).map(|im| fframes::svgr!(<g><ellipse cx={xx} cy={y - 6.} rx={0.46 * w} ry={0.045 * w} fill="#5F8FAA" opacity="0.4" /><image transform={format!("translate({xx:.1} {y:.1}) skewX({lut:.3})")} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" /></g>)).into() };
                 fframes::svgr!(<g>{v(VASS_LAG, 760., 742., 210., 1.)}{v(VASS_HOG, -1210., 772., 330., 2.)}{platt(BO, -1000., 800., 128.)}{v(VASS_LAG, -790., 806., 200., 0.4)}{v(VASS_LAG, -1260., 826., 190., 3.)}
                     {svan}{v(VASS_HOG, 420., 846., 400., 0.)}{v(VASS_LAG, 190., 852., 250., 1.7)}{v(VASS_LAG, 700., 856., 270., 4.)}</g>)
@@ -312,13 +314,13 @@ pub fn ladcykel<'a>(x: f64, botten: f64, h: f64, v: f64, vind: f64, liten: bool,
 /// svanens två ungar på ryggen, i riggens px: upp 0 = gömda bakom vingen, 1 = huvudena uppe. ro: 0–1 hur mycket de lagt sig till rätta (blundar)
 pub fn ungar<'a>(t: f64, upp: f64, ro: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     if upp <= 0.01 { return Svgr::empty(); }
-    let en = |(fil, bh): Bild, [dx, h]: [f64; 2], oga: [f64; 3], f: f64| { let up = upp - 0.10 * f * (1. - upp.min(1.)); let (x, y) = (SVAN_RYGG[0] + dx, SVAN_RYGG[1] + 0.5 * h + (0.95 * h) * (1. - up)); let v = 3. * (TAU * (t / 2.7 + f)).sin() * (1. - 0.6 * ro); let w = h * bh;
+    let en = |(fil, bh): Bild, [dx, h]: [f64; 2], oga: [f64; 3], f: f64| { let up = upp - 0.10 * f * (1. - upp.min(1.)); let (x, y) = (SVAN_RYGG[0] + dx, SVAN_RYGG[1] + 0.34 * h + (0.72 * h) * (1. - up)); let v = 3. * (TAU * (t / 2.7 + f)).sin() * (1. - 0.6 * ro); let w = h * bh;
         let bl = 1. - crate::blink(t, &[2.3 + f, 5.9 + f, 9.4 + f, 13.1 + f, 17.2 + f, 21.8 + f, 26.3 + f]); let (ox, oy, or) = (-w / 2. + oga[0] * w, -h + oga[1] * h, oga[2] * w);
         ctx.get_image(fil).map(|im| fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) rotate({v:.2})")}><image href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" /><ellipse cx={ox + 1.9 * or} cy={oy + 2.1 * or} rx={1.1 * or} ry={0.75 * or} fill="#EE8C95" opacity="0.5" /><ellipse cx={ox} cy={oy} rx={or} ry={(1.2 * or * bl).max(0.18 * or)} fill="#2B2523" /><circle cx={ox - 0.3 * or} cy={oy - 0.45 * or} r={0.32 * or * bl} fill="#FFFFFF" opacity="0.9" /></g>)) };
     fframes::svgr!(<g>{en(UNGE1, UNGE_PLATS[0], UNGE_OGA[0], 0.)}{en(UNGE2, UNGE_PLATS[1], UNGE_OGA[1], 0.6)}</g>)
 }
 /// dx från ryggens mitt och höjden, riggens px
-const UNGE_PLATS: [[f64; 2]; 2] = [[-62., 215.], [78., 185.]];
+const UNGE_PLATS: [[f64; 2]; 2] = [[-40., 230.], [92., 205.]];
 thread_local!(static RUTOR: serde_json::Value = serde_json::from_str(include_str!("kopenhamn-rutor.json")).expect("kopenhamn-rutor.json"));
 
 #[cfg(test)]

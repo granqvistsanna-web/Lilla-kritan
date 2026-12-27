@@ -59,7 +59,16 @@ def stadshuset():
     lager('09-stadshuset.jpeg', 24, ['stadshuset'], hal=60, kontur=5); im = Image.open(H / 'stadshuset.png'); im = im.crop((0, 0, im.width, im.height - 16)); a = np.asarray(im)[..., 3]          # marklinjen bort
     im.crop(im.getchannel('A').getbbox()).save(H / 'stadshuset.png', optimize=True)
 @ark
-def fika(): lager('10-fika.jpeg', 17, ['bulle', 'smultron', 'hydda'], hal=900, kontur=5)
+def fika():
+    lager('10-fika.jpeg', 17, ['bulle', 'smultron', 'hydda'], hal=300, kontur=4)
+    # parkens smultron: fikans stjälk, växande bakom de tre stenarna
+    st, sm = Image.open(H / 'stenar.png'), Image.open(H / 'smultron.png'); ut = Image.new('RGBA', (900, 620))
+    for x, hojd, vand in ((300, 560, False),):
+        q = sm.resize((round(sm.width * hojd / sm.height), hojd), Image.LANCZOS); q = q.transpose(Image.FLIP_LEFT_RIGHT) if vand else q; ut.alpha_composite(q, (x - 90, 575 - hojd))
+    ut.alpha_composite(st.resize((560, round(st.height * 560 / st.width)), Image.LANCZOS), (170, 618 - round(st.height * 560 / st.width)))
+    ut = ut.crop(ut.getchannel('A').getbbox()); ut.save(H / 'smultronsten.png', optimize=True); print('smultronsten', ut.size)
 @ark
-def gren(): lager('11-gren.jpeg', 17, ['gren', 'lov'], kontur=5)
+def gren():
+    # lövklungan ur variant 1 (rund runt om), grenen ur variant 2 (rak). Bäverns pinne är samma gren
+    lager('11-gren-b.jpeg', 17, ['gren', 'lov'], hal=60, kontur=5); lager('11-gren.jpeg', 10, ['gren', 'lov-b'], hal=60, kontur=3); (H / 'lov-b.png').unlink(); Image.open(H / 'gren.png').save(H / 'gnaggren.png', optimize=True)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

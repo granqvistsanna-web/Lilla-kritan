@@ -12,7 +12,7 @@ use Djur::*;
 
 pub const STOCKHOLM: Land = Land { bakgrund: "stockholm.jpg", nara: Some(("", 1.)), saker: &[(LYKTA.0, LYKTA.1, 0.001, 0.)], liv: Some((staden, liv_sak)) };   // mellanlagrets saker osynligt små, som paris.rs
 /// bakgrundens skarv: 250 px eller mer från fönstrets mitt vid stoppen (testet räknar)
-pub const BG_FAS: f64 = 465.;
+pub const BG_FAS: f64 = 435.;
 /// kajens bortre kant och där saker på kajen står
 pub const KAJ_Y: f64 = 744.;
 pub const MARKEN: f64 = 806.;
@@ -54,12 +54,12 @@ pub fn stad<'a>(t: f64, bx: f64, ner: f64, ctx: &FFramesContext<'a, '_>) -> Svgr
 }
 /// kajens yta från a till b (bildens px), överkanten på y: ljus kantsten, och en mörk kant mot vattnet där den tar slut
 pub fn kaj_bit<'a>(a: f64, b: f64, y: f64, h: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let (a0, b0) = (a.max(-300.), b.min(2300.)); if b0 <= a0 { return Svgr::empty(); }
-    let w = 208. * KAJ.1; let id = format!("kaj{:.0}", (y + h) * 10. + if a > -300. { 1. } else { 0. } + if b < 2300. { 2. } else { 0. });
+    let (a0, b0) = (a.max(-900.), b.min(3600.)); if b0 <= a0 { return Svgr::empty(); }
+    let w = 208. * KAJ.1; let id = format!("kaj{:.0}", (y + h) * 10. + if a > -900. { 1. } else { 0. } + if b < 3600. { 2. } else { 0. });
     let i0 = ((a0 + s) / w).floor() as i64; let bitar: Vec<Svgr<'a>> = (i0..i0 + 2 + ((b0 - a0) / w).ceil() as i64).filter_map(|i| { let x = i as f64 * w - s; let (tx, sx) = if i.rem_euclid(2) == 1 { (x + w + 0.8, -1) } else { (x, 1) };
         ctx.get_image(KAJ.0).map(|im| fframes::svgr!(<image transform={format!("translate({tx:.2} {y:.1}) scale({sx} 1)")} href={im.href()} width={w + 1.6} height={h} preserveAspectRatio="none" />)) }).collect();
     let kant = |x: f64| fframes::svgr!(<rect x={x - 5.} y={y + 8.} width="10" height={h} rx="4" fill="#A9A59C" />);
-    fframes::svgr!(<g><clipPath id={id.clone()}><rect x={a0} y={y - 6.} width={b0 - a0} height={h + 20.} rx="7" /></clipPath><rect x={a0 - 20.} y={y - 9.} width={b0 - a0 + 40.} height="16" rx="8" fill="#2F6E8C" opacity="0.2" /><g clip-path={format!("url(#{id})")}>{bitar}</g>{if a > -300. { kant(a) } else { Svgr::empty() }}{if b < 2300. { kant(b) } else { Svgr::empty() }}</g>)
+    fframes::svgr!(<g><clipPath id={id.clone()}><rect x={a0} y={y - 6.} width={b0 - a0} height={h + 20.} rx="7" /></clipPath><rect x={a0 - 20.} y={y - 9.} width={b0 - a0 + 40.} height="16" rx="8" fill="#2F6E8C" opacity="0.2" /><g clip-path={format!("url(#{id})")}>{bitar}</g>{if a > -900. { kant(a) } else { Svgr::empty() }}{if b < 3600. { kant(b) } else { Svgr::empty() }}</g>)
 }
 /// spegelbilden i vattnet under en ö: en mjuk mörkare strimma
 fn spegel<'a>(x: f64, y: f64, w: f64, op: f64) -> Svgr<'a> { fframes::svgr!(<g opacity={op}><ellipse cx={x} cy={y + 3.} rx={0.49 * w} ry="9" fill="#2F6E8C" opacity="0.28" /><ellipse cx={x} cy={y + 14.} rx={0.36 * w} ry="6" fill="#2F6E8C" opacity="0.14" /></g>) }
@@ -86,10 +86,10 @@ pub fn stall<'a>(t: f64, (fil, bh): Bild, x: f64, botten: f64, h: f64, vand: boo
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 0.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Stockholm(Koltrast), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };
 pub const KOLTRASTEN: Stopp = Stopp { djur: "koltrast", rigg: include_str!("../../../../avsnitt/127-bussen-till-stockholm/dockor/koltrast/koltrast-rigg.json"), hojd: 262., fot: KOLTRAST_FOT, nos_x: 60., x: 1010., kryp: 30.,
-    kliv: 215., kliv_d: 1.5, repliker: [("", R05), ("", R06), ("", R08), ("", 0.), ("", R10), ("", R11)], ..GRUND };
+    kliv: 310., kliv_d: 1.5, repliker: [("", R05), ("", R06), ("", R08), ("", 0.), ("", R10), ("", R11)], ..GRUND };
 /// Globen: x är mitten, bussen rullar `kryp` px i gisspausen och husen framför glider undan
 pub const GLOBENS: Stopp = Stopp { djur: "globen", x: 1080., kliv_d: 2.6, kryp: 640., handling: Handling::Stockholm(Glob), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
-pub const BAVERN: Stopp = Stopp { djur: "baver", rigg: include_str!("../../../../avsnitt/127-bussen-till-stockholm/dockor/baver/baver-rigg.json"), hojd: 400., fot: BAVER_FOT, nos_x: 60., x: 1000.,
+pub const BAVERN: Stopp = Stopp { djur: "baver", rigg: include_str!("../../../../avsnitt/127-bussen-till-stockholm/dockor/baver/baver-rigg.json"), hojd: 400., fot: BAVER_FOT, nos_x: 60., x: 1185.,
     kliv: SIM[0], kliv_d: 2.6, handling: Handling::Stockholm(Baver), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// kliv–kryp är här färjans resa: landskapet glider, bussen står stilla på däcket. repliker: 40, 41, 42, 43, 46, 47 (44 och 45 i bilden mellan öarna, se `ute`)
 pub const FARJAN: Stopp = Stopp { djur: "farja", x: 1200., kryp: FARJERESA, handling: Handling::Stockholm(Farja), repliker: [("", R40), ("", R41), ("", R42), ("", R43), ("", R46), ("", R47)], ..GRUND };
@@ -115,11 +115,11 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     match djur {
         Koltrast => { t.handl -= 0.3; t.m_handl = t.handl + 0.6; let a = t.m_handl + R08 + 1.1; narbild(&mut t, a, a, a, a + 0.5); }   // andra strofen under 08, sedan helbild
         Glob => { let a = t.m_handl + R14 + 1.1; let rad = a + 0.6; let b = rad + R15 + 0.8; narbild(&mut t, a, rad, b, b + 0.7); }   // närmare: det lilla huset bredvid och molnets skugga
-        Baver => { let a = t.m_handl + R20 + 1.3; let rad = a + 0.5; let b = rad + R21 + 1.2; narbild(&mut t, a, rad, b, b + 0.4); let d = 1.6; t.hejda += d; t.tut += d; t.gas = t.gas.map(|v| v + d); t.aker += d; t.slut += d; }   // glider i vattnet och slår med svansen, sedan hej då
+        Baver => { let a = t.m_handl + R20 + 1.3; let rad = a + 0.5; let b = rad + R21 + 1.2; narbild(&mut t, a, rad, b, b + 0.4); let d = 2.15; t.hejda += d; t.tut += d; t.gas = t.gas.map(|v| v + d); t.aker += d; t.slut += d; }   // glider i vattnet och slår med svansen, sedan hej då
         Farja => {
             t.vem = 6.5; let u1 = t.vem + R40 + 3.; t.pop = u1 + 2.3; t.namn = t.pop + 0.5; t.handl = t.namn + R41 + 0.7; t.m_handl = t.handl + 0.6;
             let q = resa(&t); t.kliv = [q.u2 + 0.5, q.framme]; t.k2 = q.u2; t.harm = q.u2; t.m_harm = q.m43; t.k3 = q.u4; t.nick = q.framme;
-            t.rull = q.av; t.rull_v = 1.1; t.hejda = q.av[1] + 0.9; t.tut = t.hejda + R46 + 0.6; t.gas = [t.tut + 0.1, t.tut + 1.6]; t.aker = t.tut + 0.7; t.slut = t.aker + R47 + 4.8;
+            t.rull = q.av; t.rull_v = 1.6; t.hejda = q.av[1] + 0.9; t.tut = t.hejda + R46 + 0.6; t.gas = [t.tut + 0.1, t.tut + 1.6]; t.aker = t.tut + 0.7; t.slut = t.aker + R47 + 4.8;
         }
     }
     t
@@ -156,10 +156,10 @@ pub fn sitter(p: &mut Pose, u: f64) { p.hel += SITT[0] * u; p.kring = BAVER_HOFT
 const SITT: [f64; 3] = [30., 42., -26.];
 
 /// bäverns väg: [börjar bakom stenen, slutar i vattnet till vänster], räknat från platsen där den gnager
-const SIM: [f64; 2] = [490., -395.];
+const SIM: [f64; 2] = [440., -335.];
 /// hällens mitt räknad från bävern, halva bredden, höjden över vattnet och vattenlinjen
 const HALL_X: f64 = 55.;
-const HALL_B: f64 = 300.;
+const HALL_B: f64 = 235.;
 const HALL_H: f64 = 118.;
 pub const VATTEN: f64 = 782.;
 /// så djupt under ytan fötterna är när bävern simmar
@@ -179,15 +179,15 @@ pub const GLOB_H: f64 = 430.;
 const GLOB_Y: f64 = STRAND_Y + 22.;
 /// 4: färjans sida när den glider in, däckets och räckets plats i rutan, och var däcket slutar till höger
 const DACK_Y: f64 = 758.;
-pub const DACK_SLUT: f64 = 1240.;
+pub const DACK_SLUT: f64 = 1760.;
 /// det som glider förbi på kajen före och efter stoppet: x från djurets slutplats, botten, höjd
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         Koltrast => &[(LYKTA, -1700., 796., 540.), (BJORK, -1240., 792., 600.), (KULLE, -1010., 806., 130.), (LYKTA, -700., 796., 540.)],
-        Glob => &[(LYKTA, -1500., 796., 540.), (BJORK, 640., 792., 610.), (LYKTA, 980., 796., 540.)],
+        Glob => &[(BJORK, 640., 792., 610.), (LYKTA, 980., 796., 540.)],
         Baver => &[(LYKTA, -1420., 796., 540.)],
-        Farja => &[(LYKTA, -8150., 796., 540.), (TALL, -7760., 792., 610.), (LYKTA, -7180., 796., 540.), (LYKTA, 560., 796., 540.), (BJORK, 960., 792., 600.), (LYKTA, 1500., 796., 540.), (TALL, 1900., 792., 610.)],
+        Farja => &[(LYKTA, -8150., 796., 540.), (TALL, -7760., 792., 610.), (LYKTA, -7180., 796., 540.), (LYKTA, 1080., 796., 540.), (BJORK, 1480., 792., 600.), (LYKTA, 2020., 796., 540.), (TALL, 2420., 792., 610.)],
     }
 }
 
@@ -205,14 +205,14 @@ impl StoppFilm {
                 let x = self.stopp.kliv * (1. - fram); ([self.lag_x + x, gren_y(x) - 30. * hopp], rs, p)
             }
             Baver => {
-                let upp = mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])); let ner = mjuk((t - tt.nick) / 1.5); let x = SIM[0] * (1. - upp) + SIM[1] * ner; let y = botten(x - HALL_X, 1.);
+                let upp = mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])); let ner = mjuk((t - tt.nick) / 1.5); let x = SIM[0] * (1. - upp) + SIM[1] * ner; let y = botten(x - HALL_X - 75. * (4. * ner).min(1.), 1.);   // nerför hällen är det framtassarna som följer stenen
                 let vat = ((y - VATTEN) / DJUP).clamp(0., 1.); simmar(&mut p, t, vat); let ga = (1. - vat) * (fonster(t, tt.kliv[0], tt.kliv[1], 0.2) + fonster(t, tt.nick, tt.nick + 1.5, 0.2));
                 for (d, f) in [("ben-fram", 0.), ("ben-bak", 0.5), ("ben-fram-bort", 0.5), ("ben-bak-bort", 0.)] { p.v.push((d, 15. * ga * (TAU * (x / 110. + f)).sin())); }
                 let sitt = fonster(t, tt.namn + 0.1, tt.nick - 0.1, 0.55); sitter(&mut p, sitt); let gnag = fonster(t, tt.handl, tt.k3 - 0.2, 0.25); p.v.push(("huvud", 2.2 * gnag * (TAU * 3.1 * t).sin()));
                 // lutar uppför och nerför hällen, och svansen slår i ytan
                 let lut = (botten(x - HALL_X + 60., 1.) - botten(x - HALL_X - 60., 1.)) / 120.; p.hel += lut.atan().to_degrees() * 0.7 * (1. - sitt) * (1. - vat * 0.6); if sitt < 0.01 { p.kring = BAVER_FOT; }
                 let slag_ = bump(t, tt.nick + 1.6, 0.75) * 48. - bump(t, tt.nick + 2.3, 0.3) * 6.; p.v.push(("svans", -slag_)); p.v.push(("huvud", -6. * bump(t, tt.nick + 2.5, 0.9)));
-                ([self.lag_x + x, y + 5. * vat * (TAU * t / 1.6).sin()], rs, p)
+                ([self.lag_x + x, y + 14. * (1. - vat) + 5. * vat * (TAU * t / 1.6).sin()], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
         }
@@ -231,7 +231,7 @@ impl StoppFilm {
         if (tt.fakta[0] - 0.2..tt.k2).contains(&t) { return (self.sth_px(djur, tt.pop + 1., [self.stopp.fot[0] - 40., self.stopp.fot[1] - 330.]), 2.7); }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
-            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Koltrast => [1150., 400.], Baver => [1450., 700.], _ => [1080., 330.] });
+            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Koltrast => [1230., 400.], Baver => [1500., 700.], _ => [1080., 330.] });
             return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], 2.1_f64.powf(1. - u));
         }
         if djur == Baver { (self.sth_px(djur, tt.k2, BAVER_NARA), 2.7) } else { (self.sth_px(djur, tt.k2, [70., GLOB_Y - 0.44 * GLOB_H]), 1.75) }
@@ -249,7 +249,7 @@ impl StoppFilm {
         // ytterkanten: varje dels vita siluett ligger bakom hela djuret, och delarna själva har ingen vit kant. Då syns ingen vit linje inne i djuret, i någon pose (Sanna 27/12)
         for (d, tr) in &lager { ut.push(en(&format!("kant-{d}"), tr, "")); }
         // grenen bävern gnager på ligger mellan den bortre tassen och huvudet
-        let gnag = || -> Svgr<'a> { if !gren { return Svgr::empty(); } let (b, m) = (560., BAVER_MUN); ctx.get_image(GNAGGREN.0).map(|im| fframes::svgr!(<g transform={vr("huvud")}><image transform={format!("translate({} {}) rotate(-14)", m[0], m[1])} href={im.href()} x={-0.56 * b} y={-0.42 * b / GNAGGREN.1} width={b} height={b / GNAGGREN.1} preserveAspectRatio="none" /></g>)).into() };
+        let gnag = || -> Svgr<'a> { if !gren { return Svgr::empty(); } let (b, m) = (560., BAVER_MUN); ctx.get_image(GNAGGREN.0).map(|im| fframes::svgr!(<g transform={vr("huvud")}><image transform={format!("translate({} {}) rotate(-14)", m[0], m[1])} href={im.href()} x={-0.56 * b} y={-0.22 * b / GNAGGREN.1} width={b} height={b / GNAGGREN.1} preserveAspectRatio="none" /></g>)).into() };
         for (i, (d, tr)) in lager.iter().enumerate() {
             if *d == "ben-fram" { ut.push(gnag()); }
             if i > 0 { let mid = format!("{id}{i}");
@@ -265,7 +265,7 @@ impl StoppFilm {
     pub(crate) fn sth_landskap<'a>(&self, djur: Djur, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (tt, x0) = (&self.t, self.lag_x - s);
         if !(-4600. ..12000.).contains(&x0) { return Svgr::empty(); }
-        let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx)).collect();
+        let mut vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx)).collect();
         let (q, rs, p) = self.sth_lage(djur, t); let x = q[0] - s;
         let mut l = self.lage(t); l.gul[1] = if djur == Koltrast { 12. } else { 15. } / rs; if t > tt.fakta[0] - 0.2 { l.gul[0] = -1.; }
         let syns = (-900. ..2600.).contains(&x); let id = format!("sth-{}", self.stopp.djur);
@@ -274,30 +274,30 @@ impl StoppFilm {
         let scen = match djur {
             Koltrast => {
                 let gw = 760.; let gh = gw / GREN.1; let gren = ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image href={im.href()} x={x0 + GREN_X} y={GREN_Y - GREN_TOPP * gh} width={gw} height={gh} preserveAspectRatio="none" />));
-                fframes::svgr!(<g>{i(PARK, 60., 872., 178.)}{i(KIOSK, -330., 776., 330.)}{i(BJORK, 480., 792., 900.)}{Svgr::from(gren)}{docka(&l, false)}{i(LOV, 300., GREN_Y + 62., 250.)}{i(SMULTRONSTEN, -20., 822., 118.)}{i(TUVA, 250., 826., 70.)}</g>)
+                fframes::svgr!(<g>{i(PARK, 60., 872., 178.)}{i(KIOSK, -440., 776., 330.)}{i(BULLE_LITEN, -440., 776. - LUCKA * 330., 76.)}{i(BJORK, 480., 792., 900.)}{Svgr::from(gren)}{docka(&l, false)}{i(LOV, 425., GREN_Y + 62., 250.)}{i(SMULTRONSTEN, -20., 822., 118.)}{i(TUVA, 250., 826., 70.)}</g>)
             }
             Glob => {
-                let g = t - tt.pop; let k = 1. + 0.04 * bump(t, tt.pop, 0.45); let xg = x0 + (GLOB_FART - 1.) * (self.lag_x - s - self.stopp.x); let bild = |liten| globen(xg, GLOB_Y, GLOB_H, liten, ctx);
+                let g = t - tt.pop; let k = 1. + 0.04 * bump(t, tt.pop, 0.45); let vag_ = self.lag_x - s - self.stopp.x; let xg = x0 + (if vag_ < 0. { GLOB_BORT } else { GLOB_FART } - 1.) * vag_; let bild = |liten| globen(xg, GLOB_Y, GLOB_H, liten, ctx);
                 let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur(&id, vec![bild(false)], g, 15., [xg, GLOB_Y - GLOB_H / 2.], [xg - 0.6 * GLOB_H, GLOB_Y - GLOB_H - 40., 1.2 * GLOB_H, GLOB_H + 80.]) } else { Svgr::empty() };
                 // molnets skugga glider över klotet i närbilden, bara på klotet
-                let m = (t - tt.k2 + 0.4) / (tt.k3 - tt.k2 + 0.8); let r = 0.5 * GLOB_H; let moln = if (0. ..1.).contains(&m) { let mx = xg - 1.9 * r + 3.8 * r * m; fframes::svgr!(<g><clipPath id="sth-klot"><circle cx={xg} cy={GLOB_Y - 0.5 * GLOB_H} r={0.97 * r} /></clipPath><g clip-path="url(#sth-klot)" opacity="0.16"><g filter="url(#sth-mjuk)"><ellipse cx={mx} cy={GLOB_Y - 0.62 * GLOB_H} rx={0.62 * r} ry={0.34 * r} fill="#3C5C78" /><ellipse cx={mx + 0.42 * r} cy={GLOB_Y - 0.5 * GLOB_H} rx={0.5 * r} ry={0.28 * r} fill="#3C5C78" /></g></g></g>) } else { Svgr::empty() };
+                let m = (t - tt.k2 + 0.4) / (tt.k3 - tt.k2 + 0.8); let r = 0.5 * GLOB_H; let moln = if (0. ..1.).contains(&m) { let mx = xg - 1.9 * r + 3.8 * r * m; fframes::svgr!(<g><clipPath id="sth-klot"><circle cx={xg} cy={GLOB_Y - 0.5 * GLOB_H} r={0.97 * r} /></clipPath><g clip-path="url(#sth-klot)" opacity="0.13"><g filter="url(#sth-mjuk)"><ellipse cx={mx} cy={GLOB_Y - 0.62 * GLOB_H} rx={0.62 * r} ry={0.34 * r} fill="#3C5C78" /><ellipse cx={mx + 0.42 * r} cy={GLOB_Y - 0.5 * GLOB_H} rx={0.5 * r} ry={0.28 * r} fill="#3C5C78" /></g></g></g>) } else { Svgr::empty() };
                 let sken = |a: f64| crate::paris_vag::glimt(xg - 0.2 * GLOB_H, GLOB_Y - 0.8 * GLOB_H, 74., t - a);
-                fframes::svgr!(<g><filter id="sth-mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="16" /></filter>{i_(t, OCKRAHUS, xg + 0.66 * GLOB_H, GLOB_Y + 6., 104., ctx)}<ellipse cx={xg} cy={GLOB_Y + 1.} rx={0.5 * GLOB_H} ry="12" fill="#8FA87A" /><g transform={format!("translate({xg:.1} {GLOB_Y}) scale({k:.4}) translate({:.1} {:.1})", -xg, -GLOB_Y)}>{gul}{bild(false)}</g>{moln}{sken(tt.handl + 0.3)}{sken(tt.nick)}
-                    {i(GATA, -HUS_UT - HUS_H * GATA.1 * 0.5, 772., HUS_H)}{i(GATA, -HUS_UT - HUS_H * GATA.1 * 1.5 + 6., 772., HUS_H)}</g>)
+                fframes::svgr!(<g><filter id="sth-mjuk" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="30" /></filter>{i_(t, OCKRAHUS, xg + 0.66 * GLOB_H, GLOB_Y + 6., 104., ctx)}<ellipse cx={xg} cy={GLOB_Y + 1.} rx={0.5 * GLOB_H} ry="12" fill="#8FA87A" /><g transform={format!("translate({xg:.1} {GLOB_Y}) scale({k:.4}) translate({:.1} {:.1})", -xg, -GLOB_Y)}>{gul}{bild(false)}</g>{moln}{sken(tt.handl + 0.3)}{sken(tt.nick)}{crate::paris_vag::glimt(xg + 0.06 * GLOB_H, GLOB_Y - 0.88 * GLOB_H, 74., t - tt.vem - 1.4)}{std::mem::take(&mut vag)}
+                    {i(GATA, -HUS_UT - HUS_H * GATA.1 * 0.5, 772., HUS_H)}{i(GATA, -HUS_UT - HUS_H * GATA.1 * 1.5 + 36., 772., HUS_H)}</g>)
             }
             Baver => {
                 l.bl = l.bl.min(1. - fonster(t, tt.nick + 2.5, tt.nick + 3.1, 0.15)); let xh = x0 + HALL_X;
                 let gren = t > tt.kliv[0] - 1. && t < tt.nick + 0.1;
                 // vattnet döljer det som är under ytan; ovanför hällen syns hela djuret
                 let vat = ((q[1] - VATTEN) / DJUP).clamp(0., 1.); let ring = if vat > 0.05 && syns { let v = TAU * t / 1.6; let ko = |rx: f64, a: f64| fframes::svgr!(<ellipse cx={x + 12.} cy={VATTEN + 5.} rx={rx} ry={0.055 * rx} fill="none" stroke="#E8F7FB" stroke-width="5" opacity={a * vat} />); fframes::svgr!(<g>{ko(150. + 8. * v.sin(), 0.75)}{ko(196. + 10. * (v - 0.8).sin(), 0.35)}</g>) } else { Svgr::empty() };
-                let klipp = fframes::svgr!(<clipPath id="sth-yta"><path d={format!("M-900 -900H2700V{0:.1}H{1:.1}V1200H{2:.1}V{0:.1}H-900Z", VATTEN + 5., xh + 0.93 * HALL_B, xh - 0.93 * HALL_B)} /></clipPath>);
-                fframes::svgr!(<g>{i(HYDDA, -980., 800., 250.)}{klipp}{i(BJORKLUT, 610., 772., 720.)}
-                    {hallen(xh, ctx)}<g clip-path="url(#sth-yta)">{if gren || t > tt.kliv[0] - 9. { docka(&l, gren && t > tt.kliv[0] + 0.1) } else { Svgr::empty() }}</g>{ring}{plask(t - tt.nick - 2.2, x + 130., VATTEN)}{i(KULLE, 470., 838., 215.)}{i(HALLEN2, 760., 850., 160.)}</g>)
+                let klipp = fframes::svgr!(<clipPath id="sth-yta"><path d={format!("M-900 -900H2700V{:.1}H-900Z", VATTEN + 5.)} /></clipPath>);
+                fframes::svgr!(<g>{i(HYDDA, -980., 800., 250.)}{klipp}{i(BJORKLUT, 545., 772., 720.)}
+                    {hallen(xh, ctx)}<g clip-path="url(#sth-yta)">{if gren || t > tt.kliv[0] - 9. { docka(&l, gren && t > tt.kliv[0] + 0.1) } else { Svgr::empty() }}</g>{ring}{plask(t - tt.nick - 2.2, x + 130., VATTEN)}{i(KULLE, 415., 838., 215.)}{i(HALLEN2, 705., 850., 160.)}</g>)
             }
             Farja => {
                 let r = resa(tt); let hem = self.stopp.x - self.lag_x;   // lagrets x → fönstrets när färjan ligger vid kajen
                 let _ = hem; let kant = avgang() - s; let in_ = (1. - mjuk((t - 3.9) / 2.2)) * 1500.;
-                let sida = if t < r.u2 { sidan(kant + 8. + in_, ctx) } else { Svgr::empty() };
+                let sida = if t < r.u2 - 1e-3 { sidan(kant + 8. + in_, 2.5 * (TAU * t / 4.).sin(), ctx) } else { Svgr::empty() };
                 let av = self.s(t) - self.s(r.framme); let av = if t > r.framme { av } else { 0. }; let dack = if t >= r.u2 - 1e-3 { dacket(DACK_SLUT - av, ctx) } else { Svgr::empty() };
                 fframes::svgr!(<g>{sida}{dack}</g>)
             }
@@ -308,6 +308,8 @@ impl StoppFilm {
 fn i_<'a>(t: f64, b: Bild, x: f64, y: f64, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, b, x, y, h, false, ctx) }
 /// klotet står på andra sidan vattnet: så fort glider det, och så långt till vänster om klotet slutar husraden framför när bussen har stannat
 const GLOB_FART: f64 = 0.22;
+/// efter stoppet: fortare, så att klotet har åkt ur fönstret innan bävern (annars syns det som en gloria bakom nallens huvud)
+const GLOB_BORT: f64 = 0.48;
 const HUS_UT: f64 = 300.;
 /// grenens överkant där koltrasten står, x från slutplatsen
 const GREN_X: f64 = -270.;
@@ -324,8 +326,8 @@ pub fn plask<'a>(u: f64, x: f64, y: f64) -> Svgr<'a> {
     fframes::svgr!(<g>{r}{d}</g>)
 }
 /// färjans gula sida med räcket, sedd från bussfönstret: vänstra änden på x
-fn sidan<'a>(x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let h = 420.; let w = h * SIDA.1; if x > 1700. { return Svgr::empty(); }
-    fframes::svgr!(<g><rect x={x + 6.} y="806" width="3000" height="40" fill="#2F6E8C" opacity="0.3" />{[0., w - 40.].iter().filter_map(|dx| ctx.get_image(SIDA.0).map(|im| fframes::svgr!(<image href={im.href()} x={x + dx} y="400" width={w} height={h} preserveAspectRatio="none" />))).collect::<Vec<_>>()}</g>) }
+fn sidan<'a>(x: f64, gung: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let h = 420.; let w = h * SIDA.1; if x > 1700. { return Svgr::empty(); }
+    fframes::svgr!(<g><rect x={x + 6.} y="806" width="3000" height="40" fill="#2F6E8C" opacity="0.3" />{[0., w - 40.].iter().filter_map(|dx| ctx.get_image(SIDA.0).map(|im| fframes::svgr!(<image href={im.href()} x={x + dx} y={400. + gung} width={w} height={h} preserveAspectRatio="none" />))).collect::<Vec<_>>()}</g>) }
 /// däcket och räcket utanför fönstret när bussen står på färjan. Däcket slutar vid x till höger
 fn dacket<'a>(x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let h = 170.; let w = h * RACKE.1; if x < -2300. { return Svgr::empty(); }
     fframes::svgr!(<g><rect x={x - 3600.} y={DACK_Y - 2.} width="3600" height="140" rx="10" fill="#C9CBCB" /><rect x={x - 3600.} y={DACK_Y - 4.} width="3600" height="12" rx="6" fill="#DDDEDB" /><rect x={x - 3600.} y={DACK_Y + 8.} width="3600" height="26" fill="url(#pner)" opacity="0.6" />

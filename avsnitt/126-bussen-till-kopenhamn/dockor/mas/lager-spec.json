@@ -48,7 +48,7 @@
    "bit": "kropp",
    "hojd": 309.7,
    "fast": [
-    0.4285,
+    0.4288,
     0.4921
    ],
    "plats": [
@@ -88,30 +88,6 @@
   "huvud",
   "vinge"
  ],
- "sjalvkant": {
-  "ben-bort": [
-   "kropp",
-   "ben"
-  ],
-  "ben": [
-   "kropp",
-   "ben-bort"
-  ],
-  "kropp": [
-   "ben",
-   "ben-bort",
-   "huvud",
-   "vinge"
-  ],
-  "huvud": [
-   "kropp",
-   "vinge"
-  ],
-  "vinge": [
-   "kropp",
-   "huvud"
-  ]
- },
  "ansikte": {
   "pa": "huvud",
   "oga": [
@@ -128,12 +104,15 @@
  "poser": [
   {},
   {
-   "huvud": -15,
-   "ben": -18,
-   "ben-bort": 18
+   "huvud": 7,
+   "ben": -22,
+   "ben-bort": 22,
+   "vinge": 9
   },
   {
    "huvud": -42,
+   "ben": 22,
+   "ben-bort": -22,
    "bl": 0
   }
  ]

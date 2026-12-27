@@ -15,105 +15,103 @@
   "ben-fram",
   "ora-bort",
   "huvud",
-  "ora"
+  "ora",
+  "tander"
  ],
  "kopplad": {
   "ora": "huvud",
-  "ora-bort": "huvud"
+  "ora-bort": "huvud",
+  "tander": "huvud"
  },
  "ansikte_pa": "huvud",
  "delar": {
   "svans": {
-   "fil": "cut/katt-svans.png",
+   "fil": "cut/baver-svans.png",
    "vridpunkt": [
-    808.4,
-    521.1
+    710.9,
+    603.5
    ]
   },
   "ben-fram-bort": {
-   "fil": "cut/katt-ben-fram-bort.png",
+   "fil": "cut/baver-ben-fram-bort.png",
    "vridpunkt": [
-    362.5,
-    655.0
+    308.3,
+    563.2
    ]
   },
   "ben-bak-bort": {
-   "fil": "cut/katt-ben-bak-bort.png",
+   "fil": "cut/baver-ben-bak-bort.png",
    "vridpunkt": [
-    631.6,
-    644.6
+    564.5,
+    544.9
    ]
   },
   "kropp": {
-   "fil": "cut/katt-kropp.png",
+   "fil": "cut/baver-kropp.png",
    "vridpunkt": [
-    541.9,
-    597.8
+    512.0,
+    496.1
    ]
   },
   "ben-bak": {
-   "fil": "cut/katt-ben-bak.png",
+   "fil": "cut/baver-ben-bak.png",
    "vridpunkt": [
-    726.5,
-    670.6
+    646.2,
+    573.0
    ]
   },
   "ben-fram": {
-   "fil": "cut/katt-ben-fram.png",
+   "fil": "cut/baver-ben-fram.png",
    "vridpunkt": [
-    443.1,
-    683.6
+    390.0,
+    585.2
    ]
   },
   "ora-bort": {
-   "fil": "cut/katt-ora-bort.png",
+   "fil": "cut/baver-ora-bort.png",
    "vridpunkt": [
-    200.0,
-    339.1
+    203.3,
+    293.6
    ]
   },
   "huvud": {
-   "fil": "cut/katt-huvud.png",
+   "fil": "cut/baver-huvud.png",
    "vridpunkt": [
-    328.7,
-    514.6
+    329.0,
+    454.7
    ]
   },
   "ora": {
-   "fil": "cut/katt-ora.png",
+   "fil": "cut/baver-ora.png",
    "vridpunkt": [
-    320.9,
-    362.5
+    305.8,
+    313.1
+   ]
+  },
+  "tander": {
+   "fil": "cut/baver-tander.png",
+   "vridpunkt": [
+    127.7,
+    475.4
    ]
   }
  },
  "oga": [
   [
-   189,
-   437,
-   22
+   176,
+   369,
+   17
   ]
  ],
  "oga_hojd": 1.2,
  "kinder": [
   [
-   232,
-   531,
-   28
+   229,
+   429,
+   22
   ]
  ],
  "kind_farg": "#EE8C95",
  "dolda": [],
- "bakom_gren": [],
- "mun": [
-  104,
-  554,
-  53
- ],
- "mun_stil": {
-  "farg": "#4A3328",
-  "tjock": 5,
-  "djup": 10,
-  "lyft": 7
- }
+ "bakom_gren": []
 }

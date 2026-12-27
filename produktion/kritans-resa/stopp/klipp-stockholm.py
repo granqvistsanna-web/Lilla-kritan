@@ -37,7 +37,8 @@ def main():
         lager(f'{n}-fika-liten', im, 230 if n != 'hydda' else 300, f'{c}_LITEN'); K = F / f'form-stockholm-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '6'], check=True)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
+        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; k['d'] = DETALJER.get(f'{n}_d', k['d']);   # smultronens stjälk är för tunn för kontur.py
+        K.write_text(json.dumps(k))
     lager('hydda', oppna('hydda'), 420, 'HYDDA')
     # dockorna: delens ruta i riggens px (1024), -liten till slutet
     rutor = {}; P = {}

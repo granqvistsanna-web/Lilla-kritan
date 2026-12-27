@@ -1,24 +1,29 @@
 # Bildlista – Avsnitt 128 Bussen till Berlin
 
-Inget är gjort. Listan visar vad manuset kräver. Prompterna skrivs efter [124:s bildlista](../124-bussen-till-paris/bildlista.md) när manuset är godkänt, och djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Lagren ska vara utan konturer, i stora släta former med svagt kritkorn.
+Allt som hör till Berlin är nytt. Bilderna är gjorda i Flow, Nano Banana 2.1, 0 krediter, två varianter av varje, 2026-12-27. Djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md) och har ingen vit kant inne i djuret, bara runt om. Lagren är utan konturer, i stora släta former med svagt kritkorn. Inget är godkänt var för sig, Sanna ser allt samlat i förhandsvisningen. Översikt: [`kontaktark.jpg`](kontaktark.jpg).
 
-| # | Typ | Vad | Val |
-|---|---|---|---|
-| 1 | Djur, förlaga och dockark | sparven i profil åt vänster: kropp med stjärt, huvud, vinge, ett ben. Också uppburrad, till sandbadet | ☐ |
-| 2 | Djur, förlaga och dockark | vildsvinet i profil åt vänster: kropp med ragg, huvud med tryne, öra, framben och bakben. Runt och mjukt | ☐ |
-| 3 | Fikapausen | två små sparvhuvuden, till häcken | ☐ |
-| 4 | Bakgrund | ljus himmel, grå gatsten, trädrand. Speglas skarvfritt | ☐ |
-| 5 | Lager | sandfärgade stenhus med tegelröda tak, också blekta långt bort | ☐ |
-| 6 | Lager | linden (två storlekar), den låga häcken, sandgropen, gatlyktan | ☐ |
-| 7 | Lager | boden med randigt tak och fatet med munken | ☐ |
-| 8 | Spårvagnen | den gula spårvagnen från sidan med bygel på taket, rutor som speglar himlen. Också en liten, längre bort. Skenorna | ☐ |
-| 9 | Lager | parken: ek, buske, lövhög, ekollon, hustak bakom träden | ☐ |
-| 10 | Stenbjörnen | en sittande björn i grå sten på en låg sockel, tassarna i knät, runda öron, lite mossa. Den klippta häcken | ☐ |
-| 11 | Slutet och introt | porten med sex pelare, och gruppen med fyra hästar och en vagn högst upp. Också ikonen | ☐ |
-| 12 | Fikapausen | munken, lindbladet, häcken | ☐ |
-| 13 | Kod | sanden som yr, löven som yr, gnistan på bygeln, lindbladet som singlar, solblänket på porten | |
-| 14 | Nallen | tittar, ler och vinkar (`arm`). Seriens klipp, inget nytt | |
-| 15 | Miniatyr | vildsvinet stort i löven | ☐ |
+| # | Typ | Vad | Flow | Val |
+|---|---|---|---|---|
+| 1 | Djur, förlaga | sparven i profil åt vänster | `kritans-resa-berlin-djur` 1 | ☑ v2 (lugnare ytor) |
+| 2 | Djur, förlaga | vildsvinet i profil åt vänster, runt och mjukt | `kritans-resa-berlin-djur` 2 | ☑ v1 (ljus kind, tydligt tryne) |
+| 3 | Djur, docka | sparven i delar, också en uppburrad kropp till sandbadet (gjord av kroppen) | klippt ur förlagan, som redan var delad av sin vita kant | ☑ `dockor/bygg.py` |
+| 4 | Djur, docka | vildsvinet i delar | klippt ur förlagan | ☑ `dockor/bygg.py` |
+| 5 | Bakgrund | ljus himmel, trädrand. Marken är utbytt mot slät grå gatsten i kod. Speglas skarvfritt | `kritans-resa-berlin-lager` 1 | ☑ v1 (rak horisont, ingen trottoarkant) |
+| 6 | Lager | husraden: sandfärgade stenhus med tegelröda tak, också husen långt bort (samma bild, blekt) | `kritans-resa-berlin-lager` 2 | ☑ v1 (olika höga hus) |
+| 7 | Lager | linden i två storlekar, den låga häcken, gatlyktan | `kritans-resa-berlin-lager` 3 | ☑ v2 (tydliga hjärtformade blad) |
+| 8 | Lager | boden med randigt tak och fatet med munken | `kritans-resa-berlin-lager` 4 | ☑ v2 (enklare trä) |
+| 9 | Spårvagnen | den gula spårvagnen från sidan med bygel, tomma rutor. Den som går längre bort är samma bild, mindre | `kritans-resa-berlin-lager` 5 | ☑ v1 (stora rutor) |
+| 10 | Lager | parken: ek, buske, lövhög, två ekblad, ekollon | `kritans-resa-berlin-lager` 6 | ☑ v2 (enklare lövhög och ekollon) |
+| 11 | Stenbjörnen | björnen i grå sten på sockel, rakt framifrån, tassarna i knät, lite mossa. Den klippta häcken | `kritans-resa-berlin-lager` 7 | ☑ björnen v2 (ingen mun, känns mest som sten), häcken v1 (rakt framifrån) |
+| 12 | Slutet och introt | porten med sex pelare. Också ikonen | `kritans-resa-berlin-lager` 8 | ☑ v2 (enkla block, ingen marklinje) |
+| 13 | Slutet och introt | de fyra hästarna och vagnen i grön koppar, utan kusk och ängel | `kritans-resa-berlin-lager` 9 | ☑ v1 |
+| 14 | Fikapausen | munken (ur bodens fat), häcken (samma som på gatan) och lindbladet (ritat i kod) | inte Flow: tjänsten spärrade kontot en stund 27/12 | ☑ `lager/rita.py` |
+| 15 | Fikapausen | sparvhuvudena i häcken: dockans huvud | samma docka som 3 |  |
+| 16 | Kod | skenorna, trottoaren, gräsmattan, sandgropen, sanden som yr, löven som yr, gnistan på bygeln, lindbladet som singlar, solblänket på porten, sylten | `stopp/src/berlin.rs`, `stopp/src/slut_berlin.rs`, `fika/src/berlin.rs` |  |
+| 17 | Nallen | tittar, ler och vinkar (`arm`) | seriens klipp, inget nytt |  |
+| 18 | Miniatyr | vildsvinet stort i löven | ny, görs när Sanna har sett filmen | ☐ |
+
+Klippningen: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, `python3 intro/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-berlin.py` till filmens media.
 
 ## Prompterna
 

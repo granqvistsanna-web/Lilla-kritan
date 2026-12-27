@@ -1,0 +1,12 @@
+05-en-prickig-rygg  [curious] Oj, en prickig rygg! Vem är det där?
+06-en-parlhona  [happy] En pärlhöna!
+07-spratter-i-sanden  [playful] Pärlhönan sprätter i sanden.
+08-som-sma-parlor  [amazed] Prickarna ser ut som små pärlor!
+10-hej-da-parlhonan  [happy] Hej då, pärlhönan!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-roda-och-vita-rander  [curious] Hm … röda och vita ränder! Vad är det där?
+13-en-fyr  [happy] En fyr!
+14-en-stor-lampa  [warm] Högst upp sitter en stor lampa.
+15-lyser-for-batarna  [warm] Fyren lyser för båtarna när det är mörkt.
+16-hej-da-fyren  [happy] Hej då, fyren!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

@@ -1,0 +1,12 @@
+05-en-stor-orange-nabb  [curious] Oj, en stor, orange näbb! Vem är det där?
+06-en-tukan  [happy] En tukan!
+07-kastar-huvudet-bakat  [playful] Tukanen kastar huvudet bakåt. Ner åker frukten!
+08-nabben-ar-jattelatt  [amazed] Näbben är stor, men den är jättelätt.
+10-hej-da-tukanen  [happy] Hej då, tukanen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-vita-spetsar  [curious] Hm … vita spetsar över träden! Vad är det där?
+13-en-katedral  [happy] En katedral!
+14-som-en-krona  [amazed] Katedralen ser ut som en krona!
+15-glas-blatt-gront-och-vitt  [warm] Mellan spetsarna är det glas. Blått, grönt och vitt!
+16-hej-da-katedralen  [happy] Hej då, katedralen!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

@@ -126,7 +126,7 @@ Fynden: 31 fel, 64 finputsar och 25 förbättringar (ett fel i mixen visade sig 
 | [090](090.md) | 10 jan 12:00 | 9 / 9 | Höet 2:23, åsnan 2:28 | Hela, sv, en, de, pl och shorten 090-1 | 3:02,7, hon fälls med traktorn |
 | [093](093.md) | 16 jan 12:00 | 5 / 10, och vägens blink troligen | Höet framför hönan | Hela, sv, en, de och pl. Godnattmixen byggs om | Vägen 1:19, 2:02, 2:26. Ladan 2:29 |
 | [121](121.md) | 20 jan 12:00 (gamla utseendet är schemalagt) | 1 / 7 | Sannas ja (kort 121-ny, Att granska). Ljudet är inte avlyssnat | **Klar 26/12 kväll**, `avsnitt-121.mp4` med ljud och kort, kontrollerad i bild | Cirkeln 1:50,6–1:52,5 |
-| [108](108.md) | 30 jan 12:00 (gamla filmen är schemalagd) | 3 / 6 (två delvis) | Sannas ja (kort 108-ny, Att granska). Ångan 3:34, djuren bakom fönstren. Ljudet är inte avlyssnat | **Klar 27/12 morgon**, `avsnitt-108-qa.mp4` med samma ljud, kontrollerad i bild | Ladans dörr 3:22 |
+| [108](108.md) | 30 jan 12:00 (gamla filmen är schemalagd) | 3 / 6 (två delvis) | Sannas ja (kort 108-ny, Att granska). Ångan 3:34, djuren bakom fönstren. Ljudet är inte avlyssnat | **Omgång 2 klar 27/12 08.50** (Sannas sex punkter), `avsnitt-108-qa.mp4`, bara "Moroten" ändrad i ljudet, kontrollerad i bild | Ladans dörr 3:22 |
 | [098](098.md) | 1 feb (förslag) | 4 / 9 | Repet i tassen 0:53, miniatyren | Hela, sv och en | En enda ruta ur molnet (0:57): gult rep |
 
 **Ordning när rendering släpps, efter omgång 1:** 116 (5 s), mixen, 090, 093, 121, 108, 098.

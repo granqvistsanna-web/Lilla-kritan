@@ -22,6 +22,10 @@ if os.environ.get('AVSNITT')=='kopenhamn':      # 126 ur bygg-kopenhamn.py, som 
     q={'__name__':'kopenhamn'}; exec(open('ljud/bygg-kopenhamn.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['masen','cykeln','svanen','fika','bron','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if os.environ.get('AVSNITT')=='tokyo':      # 129 ur bygg-tokyo.py, som 124
     q={'__name__':'tokyo'}; exec(open('ljud/bygg-tokyo.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['karpen','taget','glasogonfageln','fika','korsbarstraden','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='stockholm':      # 127 ur bygg-stockholm.py, som 124
+    q={'__name__':'stockholm'}; exec(open('ljud/bygg-stockholm.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['koltrasten','globen','bavern','fika','farjan','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='berlin':      # 128 ur bygg-berlin.py, som 124
+    q={'__name__':'berlin'}; exec(open('ljud/bygg-berlin.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['sparven','sparvagnen','vildsvinet','fika','stenbjornen','slut']; J={d:q['STOPP'][d] for d in DELAR}
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
@@ -53,7 +57,7 @@ import glob
 def malin(f,a,g=0.):
     if MADA and not os.path.exists(f): return
     lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
-for a,f in q['malin']('vagen-in-'+os.environ['AVSNITT'] if os.environ['AVSNITT'] in ('paris','tokyo','kopenhamn') else 'vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
+for a,f in q['malin']('vagen-in-'+os.environ['AVSNITT'] if os.environ['AVSNITT'] in ('berlin','paris','stockholm','tokyo','kopenhamn') else 'vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
 for d in DELAR:
     for a,f,*g in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a,*g)
     for a,f,g,*l in J[d]['eff']: f,g=(OJ[f][0],g+OJ[f][1]) if f in OJ else (f,g); l=[lang(ST[d]+a,x) for x in l]; 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))
@@ -82,6 +86,8 @@ buss=np.repeat(buss[:,None],2,1)*db(-13)
 if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((fram(IR)-fram(9.9))*SR/len(m)))); lagg(mel,m[:int((fram(jt)+.5-fram(9.9))*SR)],9.9,float(sys.argv[3]),1.2,3.5)
 for d in DELAR:      # melodin sänks från a till b (svensk deltid), valfritt per stopp: 110:s bubbla mot rutan
     if 'dampa' in J[d]: a,b,g=J[d]['dampa']; mel*=db(np.interp(T,(ST[d]+a-.6,ST[d]+a,ST[d]+b,ST[d]+b+1.2),(0,g,g,0)))[:,None]
+for d in DELAR:      # sanka: melodin och bussen g dB lägre från a till b, flera gånger om det behövs (127: koltrasten sjunger)
+    for a,b,g in J[d].get('sanka',()): w=db(np.interp(T,(ST[d]+a-.5,ST[d]+a,ST[d]+b,ST[d]+b+.8),(0,g,g,0)))[:,None]; mel*=w; buss=buss*w
 h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
 for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y
 du=np.interp(np.arange(n),np.arange(len(du))*h,du)[:,None]; mix=rost+ovr+buss*db(-5*du)+mel*db(-2.5*du); k=int(.5*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]

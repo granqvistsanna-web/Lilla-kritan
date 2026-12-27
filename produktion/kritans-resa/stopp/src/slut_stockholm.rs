@@ -41,8 +41,8 @@ const ZI: [f32; 7] = [Z, -1.9, Z, -0.42, Z, Z, -0.5];
 const HUS_Z: f32 = -1.72;
 const FORE: [f64; 2] = [0.27, 0.15];
 const ORD_X: [f64; 7] = [1290., 1300., 1330., 1290., 1180., 1180., 1180.];
-const HEL_D: f32 = 2.1;
-const HEL_X: f64 = 800.;
+const HEL_D: f32 = 2.35;
+const HEL_X: f64 = 835.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.115, 0.2];
 /// grenen koltrasten sitter på, över kajen, och hällen bävern sitter på
@@ -54,8 +54,8 @@ const HUS_M: f64 = 0.2;
 /// Stadshuset: x från bussen, djupet, höjden
 const STAD: (f64, f32, f64) = (0.4, -0.5, 0.62);
 /// hejdå-bilden: x från bussen: koltrasten, bävern, färjan, Globen
-const VID: [f64; 4] = [-0.40, 0.42, 0.98, -0.62];
-const HOR: f64 = 520.;
+const VID: [f64; 4] = [-0.40, -0.74, 0.98, -0.62];
+const HOR: f64 = 680.;
 
 fn buss_x(t: f64) -> f64 { let d = T_STOPP - T_BROMS; let u = ((t - T_BROMS) / d).clamp(0., 1.); FART * (t.min(T_BROMS) + d * (u - u.powi(3) + 0.5 * u.powi(4))) }
 fn fart(t: f64) -> f64 { 1. - mjuk((t - T_BROMS) / (T_STOPP - T_BROMS)) }
@@ -78,7 +78,7 @@ impl SlutStockholm {
     fn kamera(&self, t: f64) -> Vec3 {
         let xb = buss_x(t) as f32;
         if (K_NARA..K_HEL).contains(&t) { vec3(xb - 0.045, 0.165, 0.33) }
-        else if hel(t) { vec3(hel_x(self.ute.f as f64) as f32, 0.22, HEL_D) }
+        else if hel(t) { vec3(hel_x(self.ute.f as f64) as f32, 0.31, HEL_D) }
         else if t >= K_NALLE { vec3(xb + K1[0] - 0.012, K1[1], 0.215) }
         else { vec3(kam_x(t) as f32, K0[1], K0[2]) }
     }
@@ -134,7 +134,7 @@ impl SlutStockholm {
     fn vattnet<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let gung = 0.004 * (TAU * t / 4.).sin(); let h = FARJA_M / FARJA_LITEN.1;
         if hel(t) { return self.platt(k, FARJA_LITEN, buss_x(SLUT) + VID[2], ZI[3], h, 0.02 + gung, ctx); }
-        if t >= K_TORN { return Svgr::empty(); }
+        if t >= K_NARA { return Svgr::empty(); }
         fframes::svgr!(<g>{self.sak_ord(3, t, k, FARJA_LITEN, h, 0., -0.02 - gung, "url(#farjekontur)", ctx)}{self.sak_ord(6, t, k, HYDDA_LITEN, 0.23, 0., -0.02, "none", ctx)}</g>)
     }
     /// återblickens djur och saker på kajen
@@ -194,7 +194,7 @@ impl Video for SlutStockholm {
         let buss = if topp { Svgr::empty() } else { self.ute.rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, self.nallen(t), ctx) };
         let c = self.ute.nalle_px(k, xb as f32); let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);
         let fro = (t * 6.).floor() as i64 % 97 + 1;
-        let varlden = if topp { self.toppen(t, ctx) } else { fframes::svgr!(<g>{self.bakgrund(t, k, ctx)}<g filter="url(#boil-slut)">{self.vattnet(t, k, ctx)}{if t > ORD[5] { self.stadshuset(k, ctx) } else { Svgr::empty() }}{self.kajen(k, ctx)}{if t < K_TORN { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g></g>) };
+        let varlden = if topp { self.toppen(t, ctx) } else { fframes::svgr!(<g>{self.bakgrund(t, k, ctx)}<g filter="url(#boil-slut)">{self.vattnet(t, k, ctx)}{if t > ORD[5] { self.stadshuset(k, ctx) } else { Svgr::empty() }}{self.kajen(k, ctx)}{if t < K_NARA { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g></g>) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
             <defs>{tona_in()}{defs()}{farjekontur()}

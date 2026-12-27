@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-tvattbjornen  [warm] Tvättbjörnen.
+50-vita-huset  [warm] Vita huset.
+51-gasen  [warm] Gåsen.
+52-tornet  [warm] Tornet.
+53-pannkakan  [warm] Pannkakan.
+54-lonnlovet  [warm] Lönnlövet.
+55-och-tradet  [warm] Och trädet.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Vita huset!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-washington  [happy] Hej då, Washington!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

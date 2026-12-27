@@ -1,0 +1,14 @@
+18-en-lang-svart-hals  [curious] En lång, svart hals! Vem är det där?
+19-en-gas  [happy] En gås!
+20-ungarna-gar-pa-rad  [warm] Gåsens ungar går på rad.
+21-ungarna-kan-simma  [playful] Plums! Ungarna kan redan simma.
+22-hej-da-gasen  [happy] Hej då, gåsen!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-i-vattnet  [curious] Oj! Vad är det där, i vattnet?
+41-ett-hogt-torn  [happy] Ett högt torn!
+42-washingtonmonumentet  [warm] Det heter Washingtonmonumentet.
+43-upp-och-ner  [amazed] I vattnet står tornet en gång till. Upp och ner!
+44-vinden-blaser-bort-bilden  [amazed] Oj! Vinden blåser bort bilden.
+45-som-en-spegel  [warm] Där är tornet igen. Vattnet är som en spegel!
+46-hej-da-tornet  [happy] Hej då, tornet!
+47-snart-framme  [cheerful] Snart är vi framme!

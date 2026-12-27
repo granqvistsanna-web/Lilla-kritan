@@ -472,9 +472,9 @@ Sanna 26/12: *"kritan reser länder maybe like paris in france, copenhagen in de
 | 16 | **Bussen till Stockholm** ([127](../avsnitt/127-bussen-till-stockholm/manus.md), manus skrivet 26/12) | koltrasten, Globen, bävern, färjan ★ | bussen åker båt | kanelbullen, smultronen, bäverhyddan | Stadshuset |
 | 17 | **Bussen till Berlin** (128, manus godkänt 27/12) | sparven, spårvagnen, vildsvinet, stenbjörnen ★ | nallen möter en nalle som inte vinkar tillbaka | munken, lindbladet, häcken | porten (Brandenburger Tor, också slutplatsen) |
 | 18 | **Bussen till Tokyo** (129, manus godkänt 27/12) | karpen, tåget, glasögonfågeln, körsbärsträden ★ | det snöar blommor | risbollen, tallen, den lilla bron | en röd papperslykta |
-| 19 | **Bussen till Washington** | tvättbjörnen, Vita huset, gåsen, monumentet ★ | spegelbilden: stenen står en gång till i vattnet | pannkakan, pumpan, trädet med hål | Vita huset |
-| 20 | **Bussen till Brasilia** | tukanen, katedralen, bron, kapybaran ★ | fåglarna landar på kapybaran (lånat från förslag 13) | ostbrödet, mangon, sjön | katedralen |
-| 21 | **Bussen till Kapstaden** (Sannas val 26/12) | pärlhönan, fyren, klippgrävlingen, Taffelberget ★ | vädret gör något: molnet lägger sig som en duk över berget | skorpan, blomman, stenen | det platta berget |
+| 19 | **Bussen till Washington** (130, manus skrivet 27/12) | tvättbjörnen, Vita huset, gåsen, monumentet ★ | spegelbilden: stenen står en gång till i vattnet | pannkakan, pumpan, trädet med hål | Vita huset |
+| 20 | **Bussen till Brasilia** (131, manus skrivet 27/12) | tukanen, katedralen, bron, kapybaran ★ | fåglarna landar på kapybaran (lånat från förslag 13) | ostbrödet, mangon, sjön | katedralen |
+| 21 | **Bussen till Kapstaden** (132, manus skrivet 27/12; Sannas val 26/12) | pärlhönan, fyren, klippgrävlingen, Taffelberget ★ | vädret gör något: molnet lägger sig som en duk över berget | skorpan, blomman, stenen | det platta berget |
 
 YouTube-titlarna följer 124: *Bussen till Köpenhamn | Mås, cykel, svan och bro | Lugn film för små barn | Lilla Kritan*. Brasilia och Kapstaden får landet i titeln, för det är landet föräldern söker på: *Bussen till Brasilia | Tukan och kapybara i Brasilien | …*.
 
@@ -586,6 +586,8 @@ Vid stopp 3 sitter fågeln på en ensam gren och Malin säger inte *körsbär*. 
 
 ### 19 · Bussen till Washington
 
+**Manuset är skrivet 27/12: [`avsnitt/130-bussen-till-washington/manus.md`](../avsnitt/130-bussen-till-washington/manus.md), och det gäller före tabellerna här.** Ändrat mot tabellerna: tvättbjörnen känner efter mat med tassarna i vattnet (den doppar inte maten), gåsen har tre ungar som plumsar i dammen, *tornet* är ordet efter att hela namnet sagts en gång, vindpusten har två rader (bilden blåser bort och kommer tillbaka), och lönnlövet ersätter pumpan i fikapausen (pumpor hör hösten till, gåsungar våren).
+
 *"Washington är en stor stad i USA!"* Vit sten, stora gröna gräsmattor, mörkgröna träd, en lång smal damm, blå himmel. Snurran i gräsgrönt.
 
 | Stopp | Delen som syns först | Det som händer | Malin |
@@ -609,6 +611,8 @@ Paris hade höjden. Här är det spegeln som är saken, så stenen visas aldrig 
 
 ### 20 · Bussen till Brasilia
 
+**Manuset är skrivet 27/12: [`avsnitt/131-bussen-till-brasilia/manus.md`](../avsnitt/131-bussen-till-brasilia/manus.md), och det gäller före tabellerna här.** Ändrat mot tabellerna: tukanen äter en liten röd frukt och kastar huvudet bakåt (mangon är för stor, och tukaner kastar inte upp maten i luften), katedralens sanna sak är glaset i blått, grönt och vitt, fåglarna hoppar ner från ett vasstrå och plockar kryp ur pälsen, och fikapausens sjö hör ihop med bron (*Över sjön hoppar bron*), så att kapybaran inte avslöjas före stopp 4.
+
 *"Brasilia är en stor stad i Brasilien!"* Röd jord, stor blå himmel med vita moln, vita byggen med mjuka bågar, gula träd utan blad och en blank sjö. Snurran i solgult.
 
 | Stopp | Delen som syns först | Det som händer | Malin |
@@ -629,6 +633,8 @@ Paris hade höjden. Här är det spegeln som är saken, så stenen visas aldrig 
 **Att göra:** två dockor (tukanen, kapybaran) och de två små fåglarna. Katedralen, bron med tre bågar, gula träd, röd mark, sjön.
 
 ### 21 · Bussen till Kapstaden
+
+**Manuset är skrivet 27/12: [`avsnitt/132-bussen-till-kapstaden/manus.md`](../avsnitt/132-bussen-till-kapstaden/manus.md), och det gäller före tabellerna här.** Ändrat mot tabellerna: pärlhönan sprätter i sanden och prickarna *ser ut som små pärlor* (inte tre på rad, det gör gåsens ungar i 130), fyren har en rad om lampan högst upp, och molnet har två rader (kryper över kanten, lägger sig som en duk).
 
 Sanna 26/12: *"Kapstaden"*, på frågan Pretoria eller Kapstaden. Sydafrika har tre huvudstäder, och parlamentet sitter i Kapstaden.
 
@@ -674,7 +680,8 @@ De har glidit förbi utan namn: skorpan på ett fat i ett fönster, blommorna i 
 ### Frågor till Sanna
 
 1. ~~Pretoria eller Kapstaden?~~ Kapstaden (Sanna 26/12).
-2. **Får Brasilia ta tukanen och kapybaran** från förslaget Sydamerika?
+2. **Får Brasilia ta tukanen och kapybaran** från förslaget Sydamerika? (Manuset 131 är skrivet med dem. Säger Sanna ja stryks förslag 13 eller får två nya djur.)
+8. Brasilia (131): katedralen eller kongressens två skålar vid stopp 2? Kapstaden (132): *klippgrävling* eller *klipphyrax*?
 3. **Vilka två byggs först?** (Förslag: Köpenhamn och Stockholm.)
 4. ~~Köpenhamn: bron eller svanens ungar som stora ögonblicket?~~ Bron (manuset godkänt 27/12). Tokyo: blomregnet eller tåget? (Manuset 129 är skrivet med blomregnet.)
 6. ~~Berlin (128): går det bra att porten är slutplatsen och spårvagnen tar dess stopp?~~ Ja (manuset godkänt 27/12).

@@ -142,9 +142,9 @@ pub fn kronblad<'a>(i: usize, x: f64, y: f64, w: f64, grader: f64, platt: f64, o
 pub fn regn<'a>(u: f64, slutar: f64, dx: f64, n: usize, b: f64, hh: f64, k: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     if u <= 0. { return Svgr::empty(); }
     let r: Vec<Svgr<'a>> = (0..n).filter_map(|i| { let q = i as i64; let fall = 7.4 + 2.2 * h(q + 11);          // s från överkanten till underkanten
-        let v = u / fall - 0.5 * (i as f64 + 0.6 * h(q)) / n as f64 * 1.9; if v < 0. { return None; } let varv = v.floor(); let p = v - varv; if u - p * fall > slutar { return None; }
-        let j = q * 37 + varv as i64 * 101; let w = (40. + 24. * h(j + 1)) * k; let fas = TAU * h(j + 2); let gung = TAU * u / (3.1 + 1.1 * h(j + 3)) + fas;
-        let ett = b * (i as f64 + 0.5 + 0.7 * (h(j + 4) - 0.5)) / n as f64; let x = (ett * 7. % b + 46. * k * gung.sin() - 70. * k * p - dx).rem_euclid(b + 2. * w) - w; let y = -w + (hh + 2. * w) * p + 7. * k * (2. * gung).cos();
+        let v = 0.05 + u / fall - 0.48 * (i as f64 + 0.6 * h(q)) / n as f64; if v < 0. { return None; } let varv = v.floor(); let p = v - varv; if u - p * fall > slutar { return None; }
+        let j = q * 37 + varv as i64 * 101; let w = (48. + 28. * h(j + 1)) * k; let fas = TAU * h(j + 2); let gung = TAU * u / (3.1 + 1.1 * h(j + 3)) + fas;
+        let ett = b * (i as f64 + 0.5 + 0.7 * (h(j + 4) - 0.5)) / n as f64; let x = (ett * 11. % b + 46. * k * gung.sin() - 70. * k * p - dx).rem_euclid(b + 2. * w) - w; let y = -w + (hh + 2. * w) * p + 7. * k * (2. * gung).cos();
         Some(kronblad((j % 3) as usize, x, y, w, 26. * gung.cos() + 70. * (h(j + 5) - 0.5), 0.8 + 0.2 * (gung * 0.9).sin(), 1., ctx)) }).collect();
     fframes::svgr!(<g>{r}</g>)
 }
@@ -292,8 +292,8 @@ impl StoppFilm {
                 let nara: Vec<Svgr<'a>> = ALLE.iter().enumerate().map(|(n, a)| if n == 1 { fframes::svgr!(<g transform={format!("translate({:.1} {gy}) scale({k:.4}) translate({:.1} {:.1})", x0 + gx, -x0 - gx, -gy)}>{gul.clone()}{stor(a.0, a.1, a.2)}</g>) } else { stor(a.0, a.1, a.2) }).collect();
                 let matta: Vec<Svgr<'a>> = ALLE.iter().enumerate().map(|(n, a)| fframes::svgr!(<g opacity={0.25 + 0.75 * rosa}>{platt(MATTA, a.0 + 40., 822., MATTA_H * (0.75 + 0.25 * rosa))}{if n % 2 == 0 { platt(MATTA, a.0 + 390., 780., 0.7 * MATTA_H * rosa) } else { Svgr::empty() }}</g>)).collect();
                 // kvisten i detaljbilden hänger framför, och glider ur bild när bussen rullar
-                let kv = ctx.get_image(KVIST.0).map(|im| { let (w, x) = (KVIST_B, x0 + KVIST_X); let hh = w / KVIST.1; fframes::svgr!(<image href={im.href()} transform={format!("rotate({:.2} {:.1} 120)", 0.4 * vind(t, 2.), x + w / 2.)} x={x - w / 2.} y={300. - hh / 2.} width={w} height={hh} preserveAspectRatio="none" />) });
-                let mitt = (-1200. ..2600.).contains(&x0) || t > 0.; let faller = if mitt && t >= b.in1 { regn(u, (tt.aker - b.regn) + 1.5, (s - self.s(b.in1.min(tt.slut))) * 1.15, 18, 1640., 860., 1., ctx) } else { Svgr::empty() };
+                let kv = ctx.get_image(KVIST.0).map(|im| { let (w, x) = (KVIST_B, x0 + KVIST_X); let hh = w / KVIST.1; fframes::svgr!(<image href={im.href()} transform={format!("rotate({:.2} {:.1} -60) translate({x:.1} 205) rotate(-14)", 0.4 * vind(t, 2.), x + 0.5 * w)} x={-w / 2.} y={-hh / 2.} width={w} height={hh} preserveAspectRatio="none" />) });   // den avskurna änden är ovanför fönstret
+                let mitt = (-1200. ..2600.).contains(&x0) || t > 0.; let faller = if mitt && t >= b.in1 { regn(u, (tt.aker - b.regn) + 1.5, (s - self.s(b.in1.min(tt.slut))) * 1.15, 24, 1640., 860., 1., ctx) } else { Svgr::empty() };
                 fframes::svgr!(<g>{bort}{matta}{nara}{Svgr::from(kv)}{faller}{if t >= b.in1 { landar(t, b.landar, ctx) } else { Svgr::empty() }}</g>)
             }
         };

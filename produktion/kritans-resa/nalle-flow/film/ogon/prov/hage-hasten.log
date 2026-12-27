@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -226 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -354 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1335 (ska vara < 0)
+rendering 90 frames
+frames 9/90 (10%) 16.2s
+frames 18/90 (20%) 17.7s
+frames 27/90 (30%) 19.1s
+frames 36/90 (40%) 20.7s
+frames 45/90 (50%) 21.9s
+frames 54/90 (60%) 23.0s
+frames 63/90 (70%) 24.1s
+frames 72/90 (80%) 25.6s
+frames 81/90 (90%) 26.8s
+frames 90/90 (100%) 27.6s
+wrote film/ogon/prov/hage-hasten.mp4 in 53.0s
+film/ogon/prov/hage-hasten.mp4 frames 735..825 (24.50s..27.50s) 960x540 in 53.0s
