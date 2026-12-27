@@ -1,5 +1,5 @@
 {
- "at": 1798375433,
+ "at": 1798375440,
  "jobb": [
   {
    "text": "rendera-kopenhamn.sh",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg9.mp4",
    "vad": "render",
-   "koad": 1798375168
+   "koad": 1798375168,
+   "start": 1798375439
   },
   {
    "text": "okänt jobb",
