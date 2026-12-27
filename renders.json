@@ -1,5 +1,5 @@
 {
- "at": 1798409524,
+ "at": 1798409582,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798407048,
-   "start": 1798407642,
-   "slut": 1798407755,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -141,7 +133,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
    "vad": "render",
    "koad": 1798409267,
-   "start": 1798409524
+   "start": 1798409524,
+   "slut": 1798409581,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
