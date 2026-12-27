@@ -1,5 +1,5 @@
 {
- "at": 1798382641,
+ "at": 1798382791,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -37,14 +37,6 @@
    "start": 1798380403,
    "slut": 1798381009,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
-   "vad": "render",
-   "koad": 1798377709,
-   "start": 1798377829,
-   "slut": 1798378652,
-   "kod": 1
   },
   {
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
@@ -98,7 +90,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798378567,
-   "start": 1798382589
+   "start": 1798382589,
+   "slut": 1798382791,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
