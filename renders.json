@@ -1,18 +1,10 @@
 {
- "at": 1798388772,
+ "at": 1798388841,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "rendera-berlin.sh",
-   "vad": "render",
-   "koad": 1798385162,
-   "start": 1798386726,
-   "slut": 1798386943,
-   "kod": 0
   },
   {
    "text": "rendera-kopenhamn.sh",
@@ -141,7 +133,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798387646,
-   "start": 1798388759
+   "start": 1798388759,
+   "slut": 1798388841,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-snabb-2.mp4",
