@@ -25750,5 +25750,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-snabb.mp4",
   "status": "pagar",
   "name": "ABC väska D"
+ },
+ "091-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/091-ny-1227-2251.mp4",
+  "duration": 267.0,
+  "rendered": "2026-12-27 22:51 (Bilden är den godkända. Nytt: bokens musik i början och slutet, jämnare röstnivå och prenumerera-kortet. Lyssna på ljudet.)",
+  "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091.mp4",
+  "status": "granska",
+  "name": "091 Hunden bygger en lekplats (slutfilmen)"
  }
 }
