@@ -1,5 +1,5 @@
 {
- "at": 1798386603,
+ "at": 1798386626,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798382811,
    "start": 1798384498,
    "slut": 1798384783,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798382863,
-   "start": 1798384624,
-   "slut": 1798384642,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798385118,
-   "start": 1798386562
+   "start": 1798386562,
+   "slut": 1798386625,
+   "kod": 0
   },
   {
    "text": "rendera-tokyo.sh",
