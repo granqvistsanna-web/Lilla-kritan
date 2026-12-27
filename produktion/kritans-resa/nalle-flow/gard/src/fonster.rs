@@ -50,7 +50,7 @@ const SAKER: [Sak; 3] = [
     Sak { bild: "form-lada.png", kontur: include_str!("../data/lada.json"), wh: [890., 874.], s: 0.82, mitt: [1190., 498.], botten: "#4DB8B4", platta: "#7ACFC9", plr: [610., 430.], linje: "hsl(6 62% 27%)", rit: 4.8, vanta: [400., -200.], r: ["27", "28", "29"] },
 ];
 /// dörröppningen i form-lada.png, innanför den vita karmen (bildens px)
-const DORR: &str = "M259 461 L254 560 L253 650 L255 750 L259 833 L632 833 L637 740 L637 600 L633 480 L632 459 Z";
+const DORR: &str = "M259 461 L254 560 L253 650 L255 750 L259 836.5 L632 836 L637 740 L637 600 L633 480 L632 460 L600 460 L520 457.5 L445 456.5 L380 456.5 L300 460 Z";      // över- och nederkanten följer karmen, annars syns två vita rester av mittstolpen
 struct Tid { t0: f64, inn: f64, rit: [f64; 2], fraga: f64, fyll: [f64; 2], pop: f64, namn: f64, liv: f64, fakta: f64, /* kon vid höstacken och ladan (kliver fram), nästa sanna sak, och moroten upp ur jorden */ ko: f64, mer: f64, upp: f64, mer2: f64, slut: f64 }
 struct FikaT { tid: Vec<Tid>, paus: f64, vill: f64, brum: f64, kul: f64, ner: [f64; 2], klunk: f64, dricker: f64, mjolk: f64, tack: f64, upp: [f64; 2], aker: f64, tut: f64, slut: f64 }
 fn fikan(kritan: &mut Kritan<'static>) -> FikaT {

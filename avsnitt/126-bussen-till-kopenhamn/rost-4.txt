@@ -1,0 +1,14 @@
+18-en-lang-vit-hals  [curious] En lång, vit hals! Vem är det där?
+19-en-svan  [happy] En svan!
+20-tva-sma-ungar  [amazed] Oj! Två små ungar!
+21-aker-pa-ryggen  [warm] Svanens ungar får åka på ryggen.
+22-hej-da-svanen  [happy] Hej då, svanen!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-vad-ar-det  [amazed] Oj! Vad är det där?
+41-vagen-lyfter-sig  [curious] Vägen lyfter sig …
+42-hogre-och-hogre  [amazed] … högre och högre!
+43-en-bro  [happy] En bro!
+44-oppnar-sig-for-baten  [warm] Bron öppnar sig för båten.
+45-bron-ar-hel-igen  [happy] Nu är bron hel igen!
+46-hej-da-bron  [happy] Hej då, bron!
+47-snart-framme  [cheerful] Snart är vi framme!

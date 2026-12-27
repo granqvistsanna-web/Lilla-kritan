@@ -16,7 +16,7 @@ Vattna, vattna! 💧🥕 | Leoparden odlar morötter i boken | lilla kritan
 ```
 Titta på skylten! Här växer morötter. Leoparden vattnar med vattenkannan, vattna, vattna, och morötterna växer lite till.
 
-Hela avsnittet: https://youtu.be/sWOtTbrcf_4
+Hela avsnittet: https://youtu.be/V4LnrsY1xMU
 
 #shorts #lillakritan
 ```
@@ -33,7 +33,7 @@ En blå och en röd fågel 🐦 | Leoparden odlar morötter i boken | lilla krit
 ```
 Oj! Här kommer en blå fågel som äter på morötterna. Bort, bort! Och sedan en röd fågel till. Två fåglar!
 
-Hela avsnittet: https://youtu.be/sWOtTbrcf_4
+Hela avsnittet: https://youtu.be/V4LnrsY1xMU
 
 #shorts #lillakritan
 ```

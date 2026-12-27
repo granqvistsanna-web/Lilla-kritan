@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-masen  [warm] Måsen.
+50-cykeln  [warm] Cykeln.
+51-svanen  [warm] Svanen.
+52-bron  [warm] Bron.
+53-wienerbrodet  [warm] Wienerbrödet.
+54-prastkragen  [warm] Prästkragen.
+55-och-boet  [warm] Och boet.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid de färgade husen i Nyhavn!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-kopenhamn  [happy] Hej då, Köpenhamn!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

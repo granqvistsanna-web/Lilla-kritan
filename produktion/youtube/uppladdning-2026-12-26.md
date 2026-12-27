@@ -31,7 +31,25 @@ De två mixarna var inte med i planen: första kapitlet är ändrat från 0:09/0
 
 18 av 30: 10 Mała Kredka, 7 Tiny Crayon TV, 1 Lilla Kritan. Titel, text, taggar, språk, barninställning, spellistor, miniatyr, datum och tid lästes tillbaka före varje schemaläggning, och listorna i Studio visar rätt datum efter omladdning. Korten på feedbacksidan står som `schemalagd`.
 
+## Bytta på Lilla Kritan 26/12 kväll (4)
+
+Sanna: *"Byt ut 076, 077, 075 och 080 på YouTube mot de rättade versionerna, börja med 076 som går ut 29/12"*.
+
+| Avsnitt | Ny video | Datum | Den förra (privat, inte raderad) |
+|---|---|---|---|
+| 076 Leoparden hälsar på djuren | https://youtu.be/WYp5MQoNOnI | 2026-12-29 12:00 | byJl4K57vMI |
+| 077 Leoparden mjölkar kon | https://youtu.be/-7fapYvxIuA | 2026-12-30 12:00 | EtE8CaYOY28 |
+| 075 Leoparden matar djuren | https://youtu.be/h238aJKsYdg | 2026-12-31 12:00 | jLd0bZnkwHk |
+| 080 Leoparden odlar morötter | https://youtu.be/V4LnrsY1xMU | 2027-01-01 12:00 | sWOtTbrcf_4 |
+
+- Filerna är `film/avsnitt-NNN-qa.mp4`. Titel, text, taggar, miniatyr, språk, barninställning och spellistor (*Lilla Kritan – alla avsnitt*, *Vardagsberättelser*) är desamma; Studio och `youtube.md` stämde överens.
+- **Skillnad:** 076 hade bara YouTubes automatiska undertexter. Alla fyra nya har `film/avsnitt-NNN.sv.srt`.
+- Inga upphovsrättsanspråk hittades. De gamla sattes till privat och togs ur spellistorna först när de nya var färdiga.
+- Shorts 080-1 (1 jan) och 080-2 (10 jan) länkar nu till den nya 080. De har ingen *Liknande video* vald, det hade de inte förut heller. Inga shorts ur 075–077 ligger på YouTube; länkarna i `shorts/texter.md` är bytta.
+
 ## Kvar (11): daglig uppladdningsgräns
+
+**090 på polska laddas inte upp 27/12** (managern 26/12 kväll): den renderas om i molnet. 27/12 är det alltså åtta videor: fem polska filmer och tre tyska shorts.
 
 | Kanal | Fil i `serve/` | Titel | Datum | Spellistor |
 |---|---|---|---|---|
@@ -56,7 +74,7 @@ De två mixarna var inte med i planen: första kapitlet är ändrat från 0:09/0
 
 ## Överhoppat
 
-- **Dinoland 1 på engelska (18 jan 09:00): väntar.** Varken den gamla filen i paketet eller J4 ska upp. Sanna vill ha det nya introt J5 på alla Dinolandfilmer (`produktion/da2/LAGE.md`). `dinoland-stenar-till-frukten-en-j5.mp4` är inte renderad än (renderingen är pausad) och ska godkännas av Sanna före uppladdning. Datumet står kvar. Byt fil och storlek i `serve/dino1-en.*` då, och kontrollera kapitlen mot den nya filen (besked från Manager 26/12).
+- **Dinoland 1 på engelska (18 jan 09:00): uppladdad 27/12 kl. 06.55**, https://youtu.be/YWsLYdUQo54, med filen `dinoland-stenar-till-frukten-en-uttryck.mp4` (J5 och de nya ansiktsuttrycken, Sanna: *"Ja, ladda upp"*), spellistan *All episodes*. `serve/dino1-en.*` pekar fortfarande på den gamla filen och ska inte laddas upp. Det som stod förut: Varken den gamla filen i paketet eller J4 ska upp. Sanna vill ha det nya introt J5 på alla Dinolandfilmer (`produktion/da2/LAGE.md`). `dinoland-stenar-till-frukten-en-j5.mp4` är inte renderad än (renderingen är pausad) och ska godkännas av Sanna före uppladdning. Datumet står kvar. Byt fil och storlek i `serve/dino1-en.*` då, och kontrollera kapitlen mot den nya filen (besked från Manager 26/12).
 - **De tio för bondgårdsrättningarna** (080 på engelska och shorts ur 075, 076, 077 och 080) hålls kvar på Sannas ord.
 
 ## Att veta

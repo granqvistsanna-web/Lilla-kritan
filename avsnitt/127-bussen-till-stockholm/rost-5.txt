@@ -1,0 +1,15 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-koltrasten  [warm] Koltrasten.
+50-globen  [warm] Globen.
+51-bavern  [warm] Bävern.
+52-farjan  [warm] Färjan.
+53-kanelbullen  [warm] Kanelbullen.
+54-smultronen  [warm] Smultronen.
+55-och-hyddan  [warm] Och hyddan.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Stadshuset!
+56b-tre-kronor-av-guld  [amazed] Högst upp sitter tre kronor av guld.
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-stockholm  [happy] Hej då, Stockholm!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

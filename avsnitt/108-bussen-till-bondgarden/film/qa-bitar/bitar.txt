@@ -1,0 +1,11 @@
+# del från till (rutor i delen, till ingår inte). Allt annat tas ur de gamla delarna i nalle-flow/film/aldre-108-24dec/
+kon 94 264        # svansen (plattan skiljer 98-258)
+kon 858 946       # örat, övertoningen
+grisen 843 930    # örat, övertoningen
+honan 522 585     # pickandet (plattan skiljer 526-581)
+honan 874 962     # örat
+fika 782 860      # dubbel nalle
+fika 2138 2764    # ladans dörr, kon, kycklingen (plattan skiljer 2142-2759)
+lamm-ute 0 606
+lamm-b 0 487
+slut 0 1189

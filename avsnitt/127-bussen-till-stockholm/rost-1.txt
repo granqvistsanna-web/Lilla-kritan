@@ -1,0 +1,5 @@
+01-bussen-till-stockholm  [happy] Titta! Bussen har kommit till Stockholm.
+01b-en-stor-stad  [amazed] Stockholm är en stor stad i Sverige!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-stockholm  [curious] Vad finns det i Stockholm?
+04-nu-aker-vi  [cheerful] Nu åker vi!

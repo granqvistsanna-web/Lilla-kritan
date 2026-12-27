@@ -14,7 +14,7 @@ Vem bor i ladan? 🐱🐱🐱 | Leoparden hälsar på djuren i boken | lilla kri
 ```
 Hör du? Någon bor i ladan. Det är en katt, och sedan kommer en kattunge, två kattungar, tre! Åh, vad söta! Vad säger de? Mjau!
 
-Hela avsnittet: https://youtu.be/byJl4K57vMI
+Hela avsnittet: https://youtu.be/WYp5MQoNOnI
 
 #shorts #lillakritan
 ```
@@ -29,7 +29,7 @@ Vad ska hunden leka med? 🐶 | Leoparden hälsar på djuren i boken | lilla kri
 ```
 Hunden vill leka, men vad ska de leka med? Kritan ritar något långt och smalt. Det blir en pinne! Tack, kritan!
 
-Hela avsnittet: https://youtu.be/byJl4K57vMI
+Hela avsnittet: https://youtu.be/WYp5MQoNOnI
 
 #shorts #lillakritan
 ```

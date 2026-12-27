@@ -11,7 +11,7 @@ LAGE, SENAST = "/tmp/lk-renderlage.json", "/tmp/lk-renderlage-senast.json"
 PAUS = "/tmp/lk-render-paus"   # finns filen startar inget nytt jobb ur kön: touch pausar, rm släpper på. Står "utom bondgården" i den går rang 0 igenom
 # Turordning i kön, 0 går först, 1 är vanligt. Sanna 2026-12-26: "prio farm videos, last abc videos". Töm listan när det inte gäller längre.
 PRIO = ((r"avsnitt/(075|076|077|080|090|093|098|108|116)-|qa/bondgarden/|tittut/bondgarden/|mix/mix-9/", 0),
-        (r"da2/stenar-till-frukten --fran ", 0),   # Dinoland 3:s korta bitar förbi pausen, Sanna 2026-12-26 kl. 17.15: "Ja, alla korta"
+        (r"da2/stenar-till-frukten --fran ", 0),   # Dinoland 1:s korta bitar förbi pausen, Sanna 2026-12-26 kl. 17.15: "Ja, alla korta"
         (r"abc[-_]vaska|alfabet/", 2))
 
 

@@ -1,6 +1,6 @@
 # Kritans resa: planen för nästa resor
 
-Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa, och 2026-12-26 med **hagen**, **Madagaskar**, **trädgården** och **Sydamerika** (resemix 4). Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
+Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa, och 2026-12-26 med **hagen**, **Madagaskar**, **trädgården** och **Sydamerika** (resemix 4) och sju **stadsresor** efter Paris. Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
 
 ## Läget 2026-12-25
 
@@ -448,21 +448,232 @@ Den stora våtmarken: högt gräs, grunda blanka vatten, palmer och jättenäckr
 
 **Att göra:** fyra dockor och de två små fåglarna. Stopp 4 liknar pingvinerna i 119 (en, en till), så de två bör inte ligga i samma mix.
 
-## Stadsresor (förslag 2026-12-26)
+## Stadsresor (plan 2026-12-26)
 
-Sanna 26/12: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*. Paris har ett manus, [124](../avsnitt/124-bussen-till-paris/manus.md), som väntar på Sanna. Köpenhamn och Tokyo är förslag och skrivs först när Paris har visat att formen håller.
+Sanna 26/12: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och på kvällen *"planera bussen till köpenhamn, tokyo, washington, stockohlm, german huvudstad, brazil huvudstad, sydafrika huvudstad"*. Paris är byggd ([124](../avsnitt/124-bussen-till-paris/manus.md), förhandsvisning 3 väntar på Sanna). De sju nedan är **förslag från Claude, inte godkända**; bara valet av Kapstaden före Pretoria är Sannas. Manus skrivs när Sanna har sagt ja till en tabell.
 
-**Det som är nytt i en stadsresa** (står utförligt i 124): två djur och två saker vid stoppen, och vid en sak frågar Malin *"Vad är det där?"*. Inga människor och inga bilar, staden är en leksaksstad. Staden står i titeln och landet sägs i vägen in (*"Paris är en stor stad i Frankrike!"*). Kända byggen är bara formen, i dagsljus.
+**Det som gäller alla stadsresor** (förlagan är 124):
 
-| # | Resa | Stoppen | Stora ögonblicket | Fikapausen |
-|---|---|---|---|---|
-| 14 | **Bussen till Paris** (124) | duvan, katten, karusellen, tornet | tornet får inte plats i rutan: tre klipp uppåt, nallen dunsar ner i sätet | croissanten, kastanjen, fönstret |
-| 15 | **Bussen till Köpenhamn** | måsen, cykeln, svanen, bron | vägen lyfter sig: bron öppnas, en båt med hög mast glider igenom, bron fälls ner | wienerbrödet, boken (trädet), de färgade husen |
-| 16 | **Bussen till Tokyo** | karpen, tåget, sparven, körsbärsträden | en vindpust, och rosa blomblad dalar förbi hela rutan | risbollen, körsbärsblomman, papperslyktan |
+- **Två djur och två saker** vid stoppen. Vid en sak frågar Malin *"Vad är det där?"*, aldrig *"Vad kan det vara?"*. Vägen in frågar *"Vad finns det i …?"*.
+- **Ingen härmning.** Varje stopp har i stället en sann sak om djuret eller platsen (Sanna om 124, 26/12). Därför behövs inga nya Flow-klipp till nallen.
+- **Kända byggen sägs vid namn** (*"say name of tower too"*), som en enkel form i dagsljus.
+- **Leksaksstad:** inga människor, inga bilar, inga flaggor. En sak säger hej då med ett ljud eller en solglimt.
+- **Landet sägs i vägen in**, staden står i titeln: *"Paris är en stor stad i Frankrike!"*
+- **Fikapausens första sak är stadens fika**, och varje stad får sitt eget ord för hur den känns (varm, frasig, klibbig, salt …). De två andra är som vanligt: vad som växer och var djuren är.
+- **Inget djur kommer tillbaka** från en tidigare resa eller ett tidigare förslag, och det stora ögonblicket är en ny sorts händelse. Tagna hittills: vatten på rutan, nos mot nos, tut som får svar, en passagerare, bubbla, dunk på taket, tittut, bussen får hjälp, unge i pungen, upp ur vattnet en efter en, nysning, solfjäder, djur över vägen, smakar på bussen, färgbyte, blommor som lyfter, fåglar som landar, och i Paris något som inte får plats i rutan.
+- **Alla sanna saker kollas mot en källa när manuset skrivs.** De nedan är skrivna ur minnet, utom Köpenhamns och Stockholms, som kollades 26/12 (tabellen *De sanna sakerna* i 126 och 127). Två saker föll: *nästan alla cyklar* i Köpenhamn, och Globen som världens största klot.
 
-**Att bestämma för Köpenhamn:** bussen väntar vid bron, som vid renarna i fjällen. Känns det för likt kan svanen med ungarna på ryggen bli det stora ögonblicket i stället.
+### Översikt
 
-**Att bestämma för Tokyo:** blombladen över rutan liknar vattnet på rutan i 104. Reserv: det långa vita tåget som susar förbi bussen.
+| # | Resa | Stoppen (★ = stora ögonblicket) | Ny sorts händelse | Fikapausen | Ikon i introt, och framme |
+|---|---|---|---|---|---|
+| 14 | **Bussen till Paris** (124, byggd) | duvan, katten, karusellen, Eiffeltornet ★ | får inte plats i rutan: tre klipp uppåt | croissanten, kastanjen, fönstret | tornet |
+| 15 | **Bussen till Köpenhamn** ([126](../avsnitt/126-bussen-till-kopenhamn/manus.md), manus skrivet 26/12) | måsen, cykeln, svanen, bron ★ | vägen lyfter sig: bron öppnas för en båt | wienerbrödet, prästkragen, svanboet | de färgade husen vid vattnet |
+| 16 | **Bussen till Stockholm** ([127](../avsnitt/127-bussen-till-stockholm/manus.md), manus skrivet 26/12) | koltrasten, Globen, bävern, färjan ★ | bussen åker båt | kanelbullen, smultronen, bäverhyddan | Stadshuset |
+| 17 | **Bussen till Berlin** | sparven, Brandenburger Tor, vildsvinet, stenbjörnen ★ | nallen möter en nalle som inte vinkar tillbaka | munken, lindbladet, häcken | porten |
+| 18 | **Bussen till Tokyo** | karpen, tåget, glasögonfågeln, körsbärsträden ★ | det snöar blommor | risbollen, bladet, den lilla bron | en röd papperslykta |
+| 19 | **Bussen till Washington** | tvättbjörnen, Vita huset, gåsen, monumentet ★ | spegelbilden: stenen står en gång till i vattnet | pannkakan, pumpan, trädet med hål | Vita huset |
+| 20 | **Bussen till Brasilia** | tukanen, katedralen, bron, kapybaran ★ | fåglarna landar på kapybaran (lånat från förslag 13) | ostbrödet, mangon, sjön | katedralen |
+| 21 | **Bussen till Kapstaden** (Sannas val 26/12) | pärlhönan, fyren, klippgrävlingen, Taffelberget ★ | vädret gör något: molnet lägger sig som en duk över berget | skorpan, blomman, stenen | det platta berget |
+
+YouTube-titlarna följer 124: *Bussen till Köpenhamn | Mås, cykel, svan och bro | Lugn film för små barn | Lilla Kritan*. Brasilia och Kapstaden får landet i titeln, för det är landet föräldern söker på: *Bussen till Brasilia | Tukan och kapybara i Brasilien | …*.
+
+### 15 · Bussen till Köpenhamn
+
+**Manuset är skrivet 2026-12-26:** [126](../avsnitt/126-bussen-till-kopenhamn/manus.md), väntar på Sanna. Det gäller före tabellerna här. Ändrat i manuset: de färgade husen sparas till slutet och heter *Nyhavn*, cykelraden säger *"I Köpenhamn finns det cyklar överallt!"* (*nästan alla cyklar* höll inte mot källan), och masken gömmer sig igen.
+
+*"Köpenhamn är en stor stad i Danmark!"* Husrad i gult, rött, blått och orange mot vattnet, grå kaj, vass och ljus sommarhimmel. Paris är gräddvitt och gråblått, så Köpenhamn ska vara den färgglada staden. Snurran i havsblått.
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **måsen** | ett vitt huvud med gul näbb över kajkanten | trampar med fötterna i gräset, tramp, tramp, och en mask tittar upp | *En mås!* / *Måsen trampar i gräset. Då kommer masken upp!* |
+| 2 **cykeln** (sak) | ett hjul och en ringklocka bakom en häck | cyklarna står på rad. En har en låda full med blommor. Klockan plingar och framhjulet snurrar i vinden | *Vad är det där?* / *En cykel!* / *I Köpenhamn cyklar nästan alla.* |
+| 3 **svanen** | en lång vit hals som en krok över vassen | simmar fram ur vassen. Två grå ungar sitter på ryggen | *En svan!* / *Svanens ungar får åka på ryggen.* |
+| 4 **bron** ★ (sak) | bussen stannar: vägen framför reser sig | klipp till utsidan, som vid tornet i 124. Bron öppnas i två halvor, en segelbåt med hög mast glider igenom, båten tutar, bron fälls ner och bussen kör över | *Oj! Vägen lyfter sig!* / *Det är en bro. Den öppnar sig för båten.* / *Nu är bron hel igen!* |
+
+Masken äts inte, måsen lägger bara huvudet på sned. Måsen flyger inte.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| wienerbrödet | *Ett wienerbröd! Det är sött och frasigt.* | smulor faller, nallen slickar sig om munnen |
+| prästkragen | *En prästkrage! Prästkragen växer i gräset.* | blomman vajar |
+| svanboet | *Ett bo! Här vilar svanen.* | den lilla svanen lägger sig i boet |
+
+De har glidit förbi utan namn: wienerbrödet i ett bagerifönster, prästkragarna i måsens gräs, boet i vassen.
+
+**Att göra:** två dockor (måsen, svanen) och ungarna ur en bild. Cykeln med låda, bron i två halvor, segelbåten, husraden, kajen, vassen. `cykelklocka` och `bat-tut` finns; mås och svan söks på Openverse.
+
+**Att bestämma:** bussen väntar vid bron, som vid renarna i förslaget fjällen. Reserv: svanens ungar blir det stora ögonblicket (en unge klättrar upp, en till, och den tredje halkar ner i vattnet och får försöka igen).
+
+**Hålls utanför:** statyn vid vattnet (skyddad, arvingarna bevakar bilder av den) och nöjesfältet (varumärke, och karusellen är Paris). *Boken*, landets träd, är struken ur fikapausen: barnet hör *en bok* som en bok att läsa.
+
+### 16 · Bussen till Stockholm
+
+**Manuset är skrivet 2026-12-26:** [127](../avsnitt/127-bussen-till-stockholm/manus.md), väntar på Sanna. Det gäller före tabellerna här. Ändrat i manuset: **smultron i stället för rönnbär** (koltrasten sjunger på våren, rönnbären mognar på hösten), koltrastens sanna sak är att den är Sveriges fågel, bävern slår svansen i vattnet som sitt hej då, och Stadshuset får en egen rad om kronorna när bussen är framme.
+
+*"Stockholm är en stor stad i Sverige!"* och *"Stockholm ligger på öar."* Vatten åt alla håll, grå klippor, ockragula och röda hus med gröna koppartak, klar blå himmel. Snurran i ockragult eller koppargrönt.
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **koltrasten** | en gul näbb i en rönn | sjunger, lång och mjuk sång. Nallen blundar och lyssnar | *En koltrast!* / *Koltrasten sjunger när det blir kväll.* |
+| 2 **Globen** (sak) | en vit rund båge över hustaken, som en måne | bussen kryper fram och hela klotet syns, med solglimt | *Vad är det där?* / *Ett jättestort klot! Det heter Globen.* / *Globen är rund som en boll.* |
+| 3 **bävern** | en platt svans på vattnet | gnager på en gren och slår sedan svansen i vattnet, plask | *En bäver!* / *Bävern har orange tänder.* / *Bävern slår med svansen. Plask!* |
+| 4 **färjan** ★ (sak) | vägen tar slut vid vattnet. En gul färja ligger och väntar | bussen rullar ombord, färjan tutar, kajen glider bort och hela bussen gungar sakta. Öarna glider förbi. Nallen gungar med (`gungar` finns) | *Oj! Vägen tar slut!* / *En färja!* / *Bussen åker båt!* / *Färjan kör mellan öarna.* |
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| kanelbullen | *En kanelbulle! Den luktar kanel.* | nallen luktar och blundar |
+| rönnbären | *Rönnbär! Rönnbären växer på trädet.* | klasen gungar, ett bär faller |
+| bäverhyddan | *En hydda av pinnar! Här bor bävern.* | den lilla bävern kryper in |
+
+**Framme:** färjan lägger till vid Stadshuset, tornet med tre guldkronor ur introt: *"Nu är bussen framme, vid Stadshuset!"*
+
+**Att göra:** två dockor (koltrasten, bävern). Globen, den gula färjan, Stadshuset, klippor och öar. `plask`, `bat-tut` och `fagelsang` finns (kolla att sången är en koltrast, annars Openverse).
+
+**Att bestämma:** Globen eller Stadshuset som sak vid stopp 2. Globen är roligast för barnet (en jätteboll) men är en arena med ett sponsrat namn; vi säger bara *Globen*. Bävern stryks ur reserven *Sjön*.
+
+### 17 · Bussen till Berlin
+
+*"Berlin är en stor stad i Tyskland!"* Lindar i ljusgrönt, sandfärgad sten, tegelrött, grå gatsten och en stor grön park. Snurran i lindgrönt.
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **sparven** | en liten brun stjärt som sprätter i en sandgrop | badar i sanden och burrar upp sig, så att sanden yr | *En sparv!* / *Sparven badar i sand!* |
+| 2 **porten** (sak) | sex höga pelare mellan träden | bussen kryper fram, hela porten syns, med fyra hästar högst upp | *Vad är det där?* / *En stor port! Den heter Brandenburger Tor.* / *Högst upp står fyra hästar.* |
+| 3 **vildsvinet** | en borstig brun rygg i parkens buskar | bökar med trynet i löven. Tre randiga ungar kommer på rad | *Ett vildsvin!* / *Vildsvinets ungar är randiga.* |
+| 4 **stenbjörnen** ★ (sak) | två runda öron över en häck, precis som nallens | nallen lutar sig fram. Bussen kryper: en björn sitter där, alldeles stilla. Nallen vinkar. Björnen vinkar inte. Paus. Nallen lägger huvudet på sned, och fnissar | *Vem är det där?* / *En björn!* / *Björnen vinkar inte …* / *Björnen är av sten!* / *Björnen är Berlins eget djur.* |
+
+Det här är enda stället där Malin frågar *"Vem är det där?"* om en sak. Det är skämtet: det ser ut som en till nalle.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| munken | *En munk! Den är mjuk och full av sylt.* | en droppe sylt tittar fram, nallen slickar sig om munnen |
+| lindbladet | *Ett blad! Bladet ser ut som ett hjärta.* | bladet singlar ner |
+| häcken | *En häck! Här bor sparvarna.* | den lilla sparven hoppar in |
+
+**Att göra:** två dockor (sparven, vildsvinet) och ungarna ur en bild. Porten, stenbjörnen, lindarna. Vildsvin och sparv söks på Openverse, mjuka.
+
+**Att tänka på:** stenbjörnen är en enkel sittande björn på en sockel, grå och omålad. De målade björnstatyerna med armarna i vädret är ett skyddat konstprojekt, och gubben i trafikljuset är ett varumärke: ingen av dem är med. Grisen finns i 108, men vildsvinet räknar jag som ett nytt djur. Lyssna på *Brandenburger Tor* i tagningen.
+
+### 18 · Bussen till Tokyo
+
+*"Tokyo är en stor stad i Japan!"* Körsbärsrosa, röda papperslyktor längs gatan, mörkt trä, grågrönt vatten, ljus vårhimmel. Snurran i körsbärsrosa.
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **karpen** | en orange och vit rygg under näckrosbladen | simmar upp och gapar vid ytan, blubb | *En karp!* / *Karpar kan bli jättegamla.* / *Karpen gapar. Blubb!* |
+| 2 **tåget** (sak) | en lång vit nos på bron ovanför gatan | susar förbi, vagn efter vagn, och är borta. Träden vajar efteråt | *Vad är det där?* / *Ett tåg!* / *Tåget är jättesnabbt!* |
+| 3 **glasögonfågeln** | en liten grön fågel på en gren, med ryggen mot oss | vänder på huvudet: vita ringar runt ögonen. Doppar näbben i en blomma | *En glasögonfågel!* / *Den har vita ringar runt ögonen. Som glasögon!* |
+| 4 **körsbärsträden** ★ (sak) | bussen rullar in under rosa träd | en vindpust, och blombladen dalar förbi hela rutan. Ett landar på fönsterlisten och nallen följer det med blicken | *Rosa träd! Det är körsbärsträd.* / *Oj! Det snöar blommor!* |
+
+Vid stopp 3 sitter fågeln på en ensam gren och Malin säger inte *körsbär*. Träden kommer först vid stopp 4.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| risbollen | *En risboll! Riset är mjukt och klibbigt.* | nallen smackar |
+| bladet (ginkgo) | *Ett blad! Bladet ser ut som en solfjäder.* | bladet fläktar |
+| den lilla bron | *En liten bro! Under bron simmar karpen.* | den lilla karpen simmar under |
+
+**Att göra:** två dockor (karpen, glasögonfågeln). Tåget (ny bild, inte kanalens röda tåg), körsbärsträd, lyktor, dammen med den röda bron. `tag-tjoff` och `blubb-3`/`-4` finns.
+
+**Att bestämma:** blombladen över rutan liknar vattnet på rutan i 104. Reserv: tåget blir det stora ögonblicket och körsbärsträden ett stilla stopp. *Glasögonfågeln* ersätter sparven, som Berlin får.
+
+**Hålls utanför (mitt val):** tempelportar och pagoder, som är religiösa byggen. Maskotar och figurer, och tågets namn.
+
+### 19 · Bussen till Washington
+
+*"Washington är en stor stad i USA!"* Vit sten, stora gröna gräsmattor, mörkgröna träd, en lång smal damm, blå himmel. Snurran i gräsgrönt.
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **tvättbjörnen** | en randig svans som hänger ur ett träd | klättrar ner och doppar en nöt i vattnet, flera gånger | *En tvättbjörn!* / *Tvättbjörnen doppar maten i vattnet.* |
+| 2 **Vita huset** (sak) | vita pelare mellan träden | bussen kryper fram, hela huset syns, med en fontän på gräset | *Vad är det där?* / *Ett stort, vitt hus! Det heter Vita huset.* / *Det har över hundra rum!* |
+| 3 **gåsen** | en lång svart hals över gräset | går mot dammen. Fem gula ungar kommer på rad efter | *En gås!* / *Gåsens ungar går på rad.* |
+| 4 **monumentet** ★ (sak) | i dammen ligger en lång, spetsig, vit form, upp och ner | bussen kryper: ovanför vattnet står den höga stenen. En vindpust krusar vattnet, spegelbilden vickar och går sönder. Paus. Vattnet blir stilla och bilden är tillbaka | *Vad är det där, i vattnet?* / *En hög sten! Det heter Washingtonmonumentet.* / *Och i vattnet står den en gång till. Upp och ner!* / *Vattnet är som en spegel.* |
+
+Paris hade höjden. Här är det spegeln som är saken, så stenen visas aldrig klipp för klipp uppåt.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| pannkakan | *En pannkaka! Med söt sirap på.* | sirapen rinner sakta, nallen slickar sig om munnen |
+| pumpan | *En pumpa! Pumpan växer på marken.* | pumpan vickar |
+| trädet med hål | *Ett träd med ett hål! Här sover tvättbjörnen.* | den lilla tvättbjörnen kryper in och blundar |
+
+**Att göra:** två dockor (tvättbjörnen i profil: kanalens tvättbjörn är en tvåbent figur; gåsen) och gåsungarna ur en bild. Vita huset, monumentet, dammen med spegling. `tvattbjorn-gullig` finns.
+
+**Att bestämma:** örnen i stället för gåsen (landets fågel, sitter på sitt jättestora bo). Gåsen är lättare att känna igen och hör till dammen. Körsbärsträden i Washington hålls utanför, de är Tokyos. Lyssna på *Washingtonmonumentet* i tagningen.
+
+### 20 · Bussen till Brasilia
+
+*"Brasilia är en stor stad i Brasilien!"* Röd jord, stor blå himmel med vita moln, vita byggen med mjuka bågar, gula träd utan blad och en blank sjö. Snurran i solgult.
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **tukanen** | en stor orange näbb ur ett mangoträd | plockar en frukt, kastar upp den och fångar den | *En tukan!* / *Näbben är stor. Men den väger nästan ingenting!* |
+| 2 **katedralen** (sak) | vita spetsar som böjer sig utåt över träden | bussen kryper fram, hela syns | *Vad är det där?* / *Det ser ut som en krona! Det är katedralen i Brasilia.* |
+| 3 **bron** (sak) | en stor vit båge över sjön | bussen kör längs vattnet: en båge, en till, och en till | *En bro!* / *Bron har tre bågar. De hoppar över vattnet!* |
+| 4 **kapybaran** ★ | en brun rygg i gräset vid sjön | sitter helt still. En liten fågel landar på ryggen. En till på huvudet. Paus. Kapybaran gäspar, och fåglarna sitter kvar | *En kapybara!* / *Oj! En fågel på ryggen.* / *Och en på huvudet!* / *Kapybaran är allas kompis.* |
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| ostbrödet | *Ett litet bröd! Det är varmt och smakar ost.* | ånga stiger, nallen luktar |
+| mangon | *En mango! Mangon växer på träden längs gatan.* | mangon gungar på sin kvist |
+| sjön | *En sjö! Här badar kapybaran.* | den lilla kapybaran kliver i |
+
+**Lånat från förslag 13, Sydamerika:** tukanen, kapybaran och fåglarna som landar. Båda djuren finns på riktigt i Brasilia, kapybaran vid sjön. Görs Brasilia, så stryks 13 eller får två nya djur (myrsloken och tapiren är kvar).
+
+**Att göra:** två dockor (tukanen, kapybaran) och de två små fåglarna. Katedralen, bron med tre bågar, gula träd, röd mark, sjön.
+
+### 21 · Bussen till Kapstaden
+
+Sanna 26/12: *"Kapstaden"*, på frågan Pretoria eller Kapstaden. Sydafrika har tre huvudstäder, och parlamentet sitter i Kapstaden.
+
+*"Kapstaden är en stor stad i Sydafrika!"* Turkost hav, vit sand, grå runda stenar, grågröna buskar med stora rosa blommor, vita hus och ljus himmel. Snurran i turkos. Berget hålls utanför bilden före stopp 4, som tornet i 124: fönstret visar bara stranden och det som står lågt.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Kapstaden \| Pärlhöna, fyr och Taffelberget i Sydafrika \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | det platta berget. Samma berg där bussen är framme |
+| **Miniatyr** | klippgrävlingen stor på sin sten, berget som en enkel form bakom, *Kapstaden* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **pärlhönan** | en prickig rygg bland buskarna | tre stycken springer på rad över sanden och sprätter | *En pärlhöna!* / *Pärlhönan har vita prickar överallt.* |
+| 2 **fyren** (sak) | röda och vita ränder som sticker upp bakom en sanddyn | bussen kryper fram och hela fyren syns. Solen blänker i lyktan högst upp | *Vad är det där?* / *En fyr!* / *Fyren lyser för båtarna när det är mörkt.* |
+| 3 **klippgrävlingen** | en rund brun sten bland de grå stenarna. Stenen öppnar ett öga | sträcker på sig, vänder sig mot solen och lägger sig platt på stenen | *Oj, stenen tittar! Vem är det där?* / *En klippgrävling!* / *Klippgrävlingen är släkt med elefanten!* / *Den värmer sig i solen.* |
+| 4 **Taffelberget** ★ (sak) | en alldeles rak, lång kant högt över hustaken | klipp till utsidan, som vid tornet: ett jättestort berg, platt på toppen, bussen liten nedanför. Paus. Ett vitt moln kommer över kanten och rinner sakta ner längs sidan | *Vad är det där?* / *Ett berg! Det heter Taffelberget.* / *Det är platt som ett bord!* / *Och titta, molnet … Molnet lägger sig som en duk!* |
+
+**Ny sorts händelse:** vädret gör något. Molnet rinner på ca 4 s och stannar halvvägs ner, berget står still. Bilden på berget är raka klipp mellan stillbilder, ingen åkning.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| skorpan | *En skorpa! Skorpan är hård och knaprig.* | knas, smulor faller, nallen fnissar |
+| blomman (protean) | *En blomma! Den är stor som en tallrik.* | blomman öppnar sig lite till |
+| stenen | *En varm sten! Här solar klippgrävlingen.* | den lilla klippgrävlingen lägger sig platt och blundar |
+
+De har glidit förbi utan namn: skorpan på ett fat i ett fönster, blommorna i pärlhönans buskar, stenarna vid stranden. Berget och molnet varken syns eller nämns i pausen.
+
+**Att göra:** två dockor i profil (pärlhönan, klippgrävlingen). Fyren, berget och molnet i två lager, hav, sand, stenar, buskar med blommor, vita hus. Pärlhöna söks på Openverse; klippgrävlingen får ett litet mjukt pip.
+
+**Att kolla före manus:** att *klippgrävling* är ordet vi vill säga (djuret heter också klipphyrax), och släktskapet med elefanten mot en källa. Lyssna på *Taffelberget* och *klippgrävling* i tagningen.
+
+**Hålls utanför:** pingvinerna och sälarna, som är tagna (119, 106), och stadens färgade husrad, som är Köpenhamns.
+
+### Ordning, mixar och vad det kostar
+
+- **Två stadsmixar om fyra:** *Europa* (Paris, Köpenhamn, Berlin, Stockholm, i den ordningen så att bron och färjan inte ligger intill varandra) och *världen* (Tokyo, Washington, Brasilia, Kapstaden).
+- **Först Köpenhamn och Stockholm.** De delar vatten, kaj och vass, och Malin kan spelas in för båda samma dag. Sedan Berlin, så är Europa-mixen full.
+- **Manusen för Köpenhamn (126) och Stockholm (127) är skrivna** (Sanna 26/12: *"Skriv manusen"*). Bygget väntar på hennes ja till dem.
+- **Vänta på Paris.** Förhandsvisning 3 av 124 är inte godkänd, och ingen resa har legat ute än (104 går ut 6 januari). Det Sanna säger om Paris gäller alla sju.
+- **Per stad:** två dockor i profil, två saker, 6–8 lager, en eller två nya fikasaker och en ikon. Malin ca 1 850 tecken med taggar (124), alltså ungefär 13 000 för alla sju; fråga före krediter. Ingen ny musik och inga nya Flow-klipp.
+
+### Frågor till Sanna
+
+1. ~~Pretoria eller Kapstaden?~~ Kapstaden (Sanna 26/12).
+2. **Får Brasilia ta tukanen och kapybaran** från förslaget Sydamerika?
+3. **Vilka två byggs först?** (Förslag: Köpenhamn och Stockholm.)
+4. Köpenhamn: bron eller svanens ungar som stora ögonblicket? Tokyo: blomregnet eller tåget?
+5. Stockholm: Globen eller Stadshuset vid stopp 2?
 
 ---
 
@@ -491,6 +702,7 @@ Kvällen efter alla resor. Bussen åker förbi savannen, isen, bondgården och d
 ## Reserv
 
 - **Bergen:** murmeldjur, stenbock, gems och örn. Stora ögonblicket är ekot: nallen brummar och berget svarar. Liknar fjällen i bild, så bara en av dem per mix.
-- **Sjön:** svan, bäver, utter, and. Svenskt och sommar, men saknar ett stort ögonblick som inte redan finns.
+- **Sjön:** svan, bäver, utter, and. Svenskt och sommar, men saknar ett stort ögonblick som inte redan finns. Svanen och bävern är dessutom föreslagna till Köpenhamn och Stockholm (se Stadsresor).
 - **Dinosaurierna:** lockar många barn, men bryter mot seriens regel om riktiga platser och krockar med Dinoland. Bara om Sanna vill.
+- **Pretoria:** valdes bort för Kapstaden (Sanna 26/12). Två idéer därifrån är lediga: vävarfågeln som flätar sitt bo strå för strå (ett bo blir till, i tre klipp) och gatan som är en tunnel av lila träd. Med pärlhönan tagen av Kapstaden behövs ett nytt djur.
 - **Frankrike:** blev stadsresan *Bussen till Paris* (124), se Stadsresor ovan.

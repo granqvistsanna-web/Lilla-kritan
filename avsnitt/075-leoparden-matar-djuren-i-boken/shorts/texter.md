@@ -14,7 +14,7 @@ Men var är ladan? 🏠❤️ | Leoparden matar djuren i boken | lilla kritan
 ```
 Det finns ingen lada på bondgården, så kritan ritar en stor, stor kontur. Och vad blir det? En röd lada! Hej, leoparden!
 
-Hela avsnittet: https://youtu.be/jLd0bZnkwHk
+Hela avsnittet: https://youtu.be/h238aJKsYdg
 
 #shorts #lillakritan
 ```
@@ -29,7 +29,7 @@ Vem säger mu? 🐄 | Leoparden matar djuren i boken | lilla kritan
 ```
 Hör du? Något säger mu bakom höstacken. Det är kon! Hon är hungrig, och leoparden kommer med maten.
 
-Hela avsnittet: https://youtu.be/jLd0bZnkwHk
+Hela avsnittet: https://youtu.be/h238aJKsYdg
 
 #shorts #lillakritan
 ```
@@ -44,7 +44,7 @@ Vem säger nöff? 🐷 | Leoparden matar djuren i boken | lilla kritan
 ```
 Hör du? Något säger nöff bakom trädet. Det är grisen! Är du också hungrig, grisen?
 
-Hela avsnittet: https://youtu.be/jLd0bZnkwHk
+Hela avsnittet: https://youtu.be/h238aJKsYdg
 
 #shorts #lillakritan
 ```

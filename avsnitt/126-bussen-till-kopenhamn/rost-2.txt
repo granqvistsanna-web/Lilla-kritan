@@ -1,0 +1,13 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-mas  [happy] En mås!
+07-masen-trampar  [playful] Måsen trampar i gräset.
+08-masken-kommer-upp  [amazed] Då kommer masken upp!
+09-masken-gomde-sig  [playful] Hoppsan! Masken gömde sig.
+10-hej-da-masen  [happy] Hej då, måsen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-ett-hjul-vad-ar-det  [curious] Hm … ett hjul! Vad är det där?
+13-en-cykel  [happy] En cykel!
+14-hjulet-snurrar  [warm] Hjulet snurrar i vinden.
+15-cyklar-overallt  [amazed] I Köpenhamn finns det cyklar överallt!
+16-hej-da-cykeln  [happy] Hej då, cykeln!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

@@ -1,0 +1,14 @@
+18-en-platt-svans  [curious] En platt svans! Vem är det där?
+19-en-baver  [happy] En bäver!
+20-gnager-pa-en-gren  [playful] Den gnager på en gren.
+21-tanderna-ar-orange  [amazed] Tänderna är orange!
+22-hej-da-bavern  [happy] Hej då, bävern!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-nagot-gult  [curious] Oj, något gult! Vad är det där?
+41-en-farja  [happy] En färja!
+42-bussen-kor-ombord  [warm] Bussen kör ombord.
+43-bussen-aker-bat  [amazed] Bussen åker båt!
+44-stockholm-ligger-pa-oar  [warm] Stockholm ligger på öar.
+45-farjan-kor-mellan-oarna  [warm] Färjan kör mellan öarna.
+46-hej-da-farjan  [happy] Hej då, färjan!
+47-snart-framme  [cheerful] Snart är vi framme!

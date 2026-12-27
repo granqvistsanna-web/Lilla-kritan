@@ -38,8 +38,8 @@ Kör från repots rot, i bakgrunden. Färdiga filer hoppas över, så det går a
 | 3 | Gäller inte längre, se *Dinoland 3 och 4* nedan. `dinon-gommer-sig/dinon-gommer-sig-omg7-j5.mp4` är den gamla filmen med J5 | `dinoland-3-dal` |
 | 4 | Gäller inte längre, se *Dinoland 3 och 4* nedan. `dinorna-gungar/dinorna-gungar-dalen-j5.mp4` är den gamla filmen med J5 | `dinoland-4-dal` |
 | 5 | `dinon-vill-bada/dinon-vill-bada-dalen-j5.mp4` | `dinoland-5-dal` |
-| 1 svenska | `stenar-till-frukten/kritig/dinoland-stenar-till-frukten-j5-kort.mp4` | `dinoland-1` |
-| 1 engelska | `stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en-j5.mp4` | `dinoland-1-en` |
+| 1 svenska | `stenar-till-frukten/kritig/dinoland-stenar-till-frukten-uttryck.mp4` (J5 med de nya ansiktsuttrycken, schemalagd på YouTube 26/12 kl. 18.50) | `dinoland-1` |
+| 1 engelska | `stenar-till-frukten/kritig/dinoland-stenar-till-frukten-en-uttryck.mp4` (26/12 kväll: en-j5 med de nya ansiktsuttrycken, schemalagd på Tiny Crayon TV 18/1 kl. 09:00, https://youtu.be/YWsLYdUQo54; `…-en-j5.mp4` finns kvar) | `dinoland-1-en` |
 
 **Behövs lokalt, ligger inte i git:** `intro/flyg/flygturen-j5.mp4` (görs om: `cd produktion/da2/intro; node lager.mjs j5; uv run rikare.py j5 -o flyg/flygturen-j5.mp4`), filmerna och `*-bild.mp4`, `*-effekter.wav` i avsnitt 2–4. Byt eller städa inte bort dem före renderingen.
 

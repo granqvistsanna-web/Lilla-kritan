@@ -1,0 +1,12 @@
+05-en-gul-nabb  [curious] Oj! En gul näbb. Vem är det där?
+06-en-koltrast  [happy] En koltrast!
+07-koltrasten-sjunger  [warm] Koltrasten sjunger.
+08-sveriges-egen-fagel  [amazed] Den är Sveriges egen fågel!
+10-hej-da-koltrasten  [happy] Hej då, koltrasten!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-nagot-runt-och-vitt  [curious] Hm … något runt och vitt! Vad är det där?
+13-ett-klot  [happy] Ett klot!
+14-heter-globen  [warm] Det heter Globen.
+15-runt-som-en-boll  [amazed] Globen är ett hus, runt som en boll!
+16-hej-da-globen  [happy] Hej då, Globen!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

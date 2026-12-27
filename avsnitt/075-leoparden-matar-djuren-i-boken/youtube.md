@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 075 Leoparden matar djuren i boken
 
-**Uppladdad 2026-12-13, schemalagd 31 dec 2026 12:00:** https://youtu.be/jLd0bZnkwHk
+**Schemalagd på YouTube 31 dec 2026 kl. 12:00:** https://youtu.be/h238aJKsYdg (uppladdad 2026-12-26, den rättade filmen `film/avsnitt-075-qa.mp4`, Sanna: *"Byt ut 076, 077, 075 och 080 på YouTube mot de rättade versionerna"*). Samma längd, texter, miniatyr och spellistor som förut, och nu med undertexter ur `film/avsnitt-075.sv.srt`. Den förra är satt till privat och borttagen ur spellistorna, inte raderad: https://youtu.be/jLd0bZnkwHk (uppladdad 2026-12-13).
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-075.mp4` (6:33, slutrenderad i molnet 2026-12-13, 1920×1080, samma som fix 21 som Sanna godkände). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Lär dig vad djuren säger", "Mata djuren", leoparden, grisen och ladan). Ställ in **Ja, det är gjort för barn**.
 

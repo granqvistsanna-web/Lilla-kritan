@@ -1,0 +1,16 @@
+24-bussen-tar-paus  [warm] Nu tar bussen en paus.
+25-vill-du-fika  [curious] Vill du fika och lära dig mer om Köpenhamn, nallen?
+26-ja-vad-kul  [happy] Ja, vad kul!
+27-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
+28-kritan-ritar  [warm] Kritan ritar …
+29-vad-blir-det  [curious] Hm … vad blir det?
+30-ett-wienerbrod  [happy] Ett wienerbröd!
+31-sott-och-frasigt  [warm] Wienerbrödet är sött och frasigt.
+32-vad-blir-det-nu  [curious] Vad blir det nu?
+33-en-prastkrage  [happy] En prästkrage!
+34-vaxer-i-graset  [warm] Prästkragarna växer i gräset.
+35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+36-ett-bo  [happy] Ett bo!
+37-har-vilar-svanen  [warm] Här vilar svanen.
+38-tack-kritan  [happy] Tack, kritan!
+39-nu-aker-vi  [cheerful] Nu åker vi!

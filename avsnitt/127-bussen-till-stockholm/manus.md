@@ -1,0 +1,250 @@
+# Avsnitt 127 – Bussen till Stockholm
+
+Tredje **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), skriven efter [124 Bussen till Paris](../124-bussen-till-paris/manus.md): nallen åker buss genom Stockholm och tittar ut genom fönstret. Två djur och två saker vid stoppen, tre saker i fikapausen, ingen sång.
+
+Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm …"* och sedan *"Skriv manusen"* (Köpenhamn och Stockholm). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 16.
+
+## LÄGE 2026-12-26, kväll (för en ny session)
+
+**Bara manuset finns.** Inga bilder, inga dockor, ingen kod, ingen röst. Sanna har bett om manuset men inte läst det.
+
+**Mina val, som Sanna inte har sagt något om:**
+- Saken vid stopp 2 är **Globen**, inte Stadshuset (frågan står kvar i planen). Stadshuset är i stället ikonen i introt och platsen där bussen är framme.
+- **Smultron i stället för rönnbär** i fikapausen. Koltrasten sjunger på våren och försommaren och rönnbären mognar på hösten, så de kan inte vara i samma bild.
+- Koltrastens sanna sak är att den är Sveriges fågel. *"Sjunger när det blir kväll"* är också sant, men filmen är i dagsljus.
+- Bävern nämns fyra gånger. Tänderna får sin egen rad utan namnet.
+
+**Frågor till Sanna:**
+1. Är manuset godkänt?
+2. Globen eller Stadshuset vid stopp 2? (Skrivet med Globen.)
+3. Får rösten spelas in? Fem tagningar, 1 842 tecken med taggarna (ca 1 324 utan), räknat som 124.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ⏳ skrivet 2026-12-26, **väntar på Sanna** | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
+| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 5 · Ljud | inte börjat. `plask`, `bat-tut`, `glimt`, `knaster` finns. Koltrastens sång söks på Openverse (CC0), och `fagelsang` kollas först | |
+| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Bussen till Stockholm (avsnitt 127) |
+| **YouTube-titel (förslag)** | *Bussen till Stockholm \| Koltrast, bäver, Globen och en färja \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | bävern stor med en gren, vatten och en ö bakom, nallen i bussfönstret, *Stockholm* i märket |
+| **Resenären** | nallen ur Flow |
+| **Platser (2)** | utsidan (bussen på kajen, och färjan) och bussen (fönsterbilden, även fikapausen) |
+| **Stoppen (4)** | koltrasten, Globen, bävern, färjan |
+| **Fikapausens saker (3)** | kanelbullen (hur det känns), smultronen (vad som växer), hyddan (var djuren är) |
+| **Stora ögonblicket** | bussen åker båt: den kör ombord på den gula färjan och gungar över vattnet mellan öarna |
+| **Kärna** | Stockholm ligger på öar, så ibland får bussen åka båt |
+| **Barnet övar på** | fyra nya ord, runt (klotet), platt (svansen), och att en stad kan ligga på öar |
+| **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor. **Färjan är gul**, så konturen runt den provas först, och blir vit eller mörkblå om den inte syns |
+| **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
+
+**Det som skiljer den från de andra:** grå klippor, björkar och tallar, ockragula hus med gröna tak, och öppet vatten med öar under en klar blå försommarhimmel. Köpenhamn har röd tegel, kaj och vass; Stockholm har berg i dagen och öar. Här finns också det enda djuret i serien som bär en hel bild med sitt ljud: koltrastens sång får vara ensam i tre sekunder.
+
+## Nytt mot 124
+
+- **Ett stopp bärs av ett ljud.** När koltrasten sjunger sänks melodin och bussen, och Malin väntar tills sången har hörts.
+- **Bussen blir buren.** På färjan står bussen still och det är vattnet och öarna som rör sig. Hela fönsterbilden gungar sakta, högst 6 px och en gungning på ca 4 s, så att det är lugnt.
+- **Det kända bygget kommer sist.** Stadshuset visas inte förrän bussen är framme, och får då sin egen rad om kronorna.
+
+## Avsteg från `format/regler.md` och receptet
+
+Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya saker och introt utan titelkort. Som i 124: två stopp är saker, ingen härmning, och stopp 4 klipper till utsidan mitt i stoppet. Nytt här: en extra rad när bussen är framme (56b).
+
+## Delarna i filmen
+
+Skattade mot 124:s byggda tider, med replikernas längd räknad ur stavelserna. Räknas om med `langder.py` när scenerna byggs.
+
+| Del | Börjar | Längd |
+|---|---|---|
+| Intro | 0:00 | 10 s |
+| Vägen in | 0:10 | 18 s |
+| Stopp 1, koltrasten | 0:28 | 30 s |
+| Stopp 2, Globen | 0:58 | 32 s |
+| Stopp 3, bävern | 1:30 | 31 s |
+| Fikapausen | 2:01 | 80 s |
+| Stopp 4, färjan | 3:21 | 42 s |
+| Återblick och hej då | 4:03 | 46 s |
+| Prenumerera-kortet | 4:49 | 7 s |
+
+## Raderna
+
+⚓ = samma i varje avsnitt. Nallens ljud och dB-tal är 124:s på samma platser och kollas mot [nallens ljudkarta](../../assets/ljud/effekter/nalle-brum/README.md) när ljudet byggs.
+
+### Intro ⚓, 10 s
+
+Planeten, bussen landar, kritan ritar vägen till Sverige, **Stadshusets torn med tre kronor** poppar på ta-da:t med brickan *Stockholm*. Kritövergången i koppargrönt. Ingen röst.
+
+### Vägen in ⚓, `rost-1`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| utsidan, helbild: en kaj vid öppet vatten, grå klippor, ockragula hus med gröna tak, en björk och två gatlyktor. Långt bort en ö med tallar. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2` |
+| kajen och vattnet syns helt | 01 *Titta! Bussen har kommit till Stockholm.* | |
+| samma bild | 01b *Stockholm är en stor stad i Sverige!* | |
+| kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
+| kameran har glidit in genom fönstret | 03 *Vad finns det i Stockholm?* | svagt swoosh |
+| bussen startar | 04 *Nu åker vi!* | `leksakstut-2` |
+
+Inga djur syns här, inte färjan och inte Stadshuset.
+
+### Stopp 1, koltrasten, `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: en liten park på en klippa, med en björk, gräs med små röda bär mellan stenarna och en grön kiosk med en bulle på ett fat i luckan. **En gul näbb sticker fram bland björkens blad.** Bussen bromsar | – | |
+| klipp: detalj på näbben | 05 *Oj! En gul näbb. Vem är det där?* | |
+| gisspaus 3 s: koltrasten hoppar ut på grenen, två små hopp åt vänster | – | löv som prasslar (`prassel-krona`, lågt) |
+| koltrasten poppar | 06 *En koltrast!* | `pop` |
+| klipp: närbild. **Koltrasten lyfter huvudet och sjunger.** Sången hörs ensam i 3 s | när sången har hörts: 07 *Koltrasten sjunger.* | koltrastens sång (ny, riktig inspelning). Melodin och bussen sänks 6 dB under sången |
+| samma närbild: den sjunger en strof till, kortare | 08 *Den är Sveriges egen fågel!* | sången, lägre under Malin |
+| klipp: helbild. Koltrasten nickar, nallen sitter med slutna ögon och ler | 10 *Hej då, koltrasten!* | `nalle-nojd-2` (−18,2) före raden, `nalle-hejda-1` (−6,3) efter |
+| tut, parken glider | 11 *Vi åker vidare!* | `leksakstut-2` |
+
+Bullen och de röda bären finns i bilden hela stoppet men nämns inte, de är fikapausens saker. Koltrasten flyger inte, den hoppar på grenen. Nummer 09 är tomt, som i 124.
+
+### Stopp 2, Globen, `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: en rad ockragula hus med gröna tak. **En vit rund båge sticker upp över taken, som en måne på dagen.** Bussen bromsar | – | |
+| klipp: detalj på bågen | 12 *Hm … något runt och vitt! Vad är det där?* | |
+| gisspaus 3 s: bussen rullar sakta några meter till, husen glider undan och hela klotet syns, stilla | – | bussen, lågt |
+| klotet poppar | 13 *Ett klot!* | `pop`, `nalle-wow-2` (−8,6) |
+| samma bild. Solen blänker till högst upp på klotet | 14 *Det heter Globen.* | `glimt` (lågt) |
+| klipp: halvbild med ett litet hus bredvid, så att storleken syns. En molnskugga glider sakta över klotet | 15 *Globen är ett hus, runt som en boll!* | |
+| klipp: helbild. Solen blänker en gång till | 16 *Hej då, Globen!* | `glimt`, `nalle-hejda-2` (−5,2) |
+| tut, husen glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
+
+Globen är bara formen: ett vitt klot med ett svagt rutmönster, inga skyltar och ingen text.
+
+### Stopp 3, bävern, `rost-4`
+
+Före stoppet glider en strand förbi, och vid vattnet ligger en stor hög av pinnar, utan att Malin säger vad det är.
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: en klippstrand med en björk som lutar ut över vattnet. **En platt, mörk svans ligger på vattenytan.** Bussen bromsar | – | |
+| klipp: detalj på svansen | 18 *En platt svans! Vem är det där?* | |
+| gisspaus 3 s: bävern simmar fram åt vänster och kliver upp på strandkanten med en gren | – | `plask` (mycket lågt) |
+| bävern poppar | 19 *En bäver!* | `pop` |
+| **bävern sätter sig och gnager på grenen**, knaper, knaper | 0,6 s in: 20 *Den gnager på en gren.* | `knaper-morot` (lågt) |
+| klipp: närbild på bäverns ansikte. De två framtänderna syns, orange | 21 *Tänderna är orange!* | `nalle-oj-5` (−7,6) efter raden |
+| klipp: helbild. Bävern glider ner i vattnet och **slår svansen i ytan**, plask | 22 *Hej då, bävern!* efter plasket | `plask`, `nalle-fniss-4` (−2,7), `nalle-hejda-3` (−8,4) |
+| tut, stranden glider | 23 *Då åker vi lite till!* | `leksakstut-2` |
+
+Plasket är bäverns hej då. Vattnet stänker inte på rutan, det är 104:s stora ögonblick.
+
+### Fikapausen ⚓, `rost-3-fika`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
+| | 25 *Vill du fika och lära dig mer om Stockholm, nallen?* | |
+| nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
+| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **turkos rullgardin**, kritan ritar kanelbullen: en snurra med pärlsocker | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
+| kanelbullen fylls i | 30 *En kanelbulle!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| nallen sniffar i luften, två gånger, och blundar | 31 *Kanelbullen luktar kanel och socker.* | `nalle-nojd-2` (−18,2) |
+| **ljusblå rullgardin**, kritan ritar tre smultron på en stjälk, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| smultronen fylls i | 33 *Smultron!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| stjälken bågnar lite och ett smultron gungar. Nallen slickar sig om munnen | 34 *Smultronen växer bland stenarna.* | `nalle-wow-2` (−8,6) |
+| **lila rullgardin**, kritan ritar hyddan: en rund hög av pinnar vid vattnet, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| hyddan fylls i | 36 *En hydda!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **den lilla bävern simmar fram**, dyker och är borta. En pinne på hyddan vickar | 37 *Här bor bävern.* | `plask` (mycket lågt) |
+| | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
+| rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
+
+Färjan varken syns eller nämns i pausen. Ingen gul rullgardin. Bävern dyker, för ingången till hyddan ligger under vattnet.
+
+### Stopp 4, färjan, det stora ögonblicket, `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: kajen tar slut och i rutan finns bara vatten och en ö långt bort. Bussen bromsar och stannar. **En gul vägg med ett räcke glider in i rutan från höger och stannar** | – | ett dovt, mjukt brummande |
+| klipp: detalj på det gula räcket | 40 *Oj, något gult! Vad är det där?* | |
+| gisspaus 3 s, klipp till utsidan i helbild: en gul färja har lagt till vid kajen och rampen fälls ner. Bussen står och väntar | – | `nalle-hmm-1` (−11,2) |
+| färjan poppar | 41 *En färja!* | `pop`, `bat-tut` (lågt) |
+| **bussen rullar över rampen och ombord** och stannar mitt på däcket | 0,6 s in: 42 *Bussen kör ombord.* | bussen, två små dunk över rampen |
+| klipp: helbild i bussen. Kajen glider bort, vattnet är runt om, och hela bilden gungar sakta. Nallen gungar med | 43 *Bussen åker båt!* | vatten som kluckar (lågt), `nalle-fniss-4` (−2,7) efter raden |
+| klipp till utsidan, helbild: färjan liten på vattnet, mellan öar med klippor och tallar | 44 *Stockholm ligger på öar.* | |
+| samma bild, färjan glider vidare | 45 *Färjan kör mellan öarna.* | `nalle-wow-1` (−15,9) |
+| klipp: helbild i bussen. En kaj glider in och stannar, bussen rullar av. Färjan tutar | 46 *Hej då, färjan!* | `bat-tut`, `nalle-hejda-1` (−6,3) |
+| tut, kajen glider | 47 *Snart är vi framme!* | `leksakstut-2` |
+
+Bussens hjul står på rampen och på däcket hela vägen, och rampen ligger mot kajen innan bussen rullar. På färjan rör sig bussen inte mot däcket. Stadshuset syns inte från färjan.
+
+### Återblick ⚓, `rost-5`
+
+Utsidan: bussen åker förbi allt en gång till, längs vattnet. Varje sak poppar på sitt ord, 2,15 s mellan orden. Färjan ligger vid kajen.
+
+48 *Oj, vad mycket vi har sett!* · 49 *Koltrasten.* · 50 *Globen.* · 51 *Bävern.* · 52 *Färjan.* · 53 *Kanelbullen.* · 54 *Smultronen.* · 55 *Och hyddan.*
+
+### Framme och hej då ⚓, `rost-5`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar vid vattnet framför **Stadshuset**, samma torn som i introt: rött tegel och tre kronor högst upp | 56 *Nu är bussen framme, vid Stadshuset!* | `pschhh` |
+| klipp: tornets topp. De tre kronorna blänker i solen | 56b *Högst upp sitter tre kronor av guld.* | `glimt` |
+| klipp: bussen. Den tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
+| klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
+| | 59 *Då säger vi hej då.* | |
+| klipp: helbild. Koltrasten i en björk, bävern på strandkanten, färjan vid kajen och Globen långt bort över taken. Koltrasten och bävern nickar, färjan tutar | 60 *Hej då, Stockholm!* | en kort strof, `bat-tut`, lågt |
+| klipp: närbild på nallen, som vinkar | 61 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
+| kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
+
+## Rösten
+
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-stockholm/`.
+
+Lyssna särskilt på *koltrast* (betoning på *kol*), *Globen* (på *Glo*), *smultron*, *hydda* och *Stadshuset*.
+
+## De sanna sakerna
+
+Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dagen):
+
+| Rad | Det Malin säger | Läge |
+|---|---|---|
+| 08 | Koltrasten är Sveriges egen fågel | sant, vald i omröstning, inte i lag |
+| 15 | Globen är ett hus, runt som en boll | sant. **Inte** *världens största*: ett klot i USA är större sedan 2023 |
+| 20–21 | Bävern gnager, och tänderna är orange | sant, järn i emaljen ger färgen |
+| 22 | Bävern slår svansen i vattnet | sant |
+| 37 | Bävern bor i en hydda av pinnar | sant för de flesta. Bävrar finns inne i Stockholm (källan är från 2014–2016) |
+| 44–45 | Stockholm ligger på öar, och färjan kör mellan öarna | sant: 14 öar, och gula vägfärjor går i skärgården |
+| 43 | Bussen åker färja | sant: en busslinje i länet kör ombord på den gula färjan |
+| 56b | Stadshuset har tre kronor högst upp | sant. Att de är förgyllda stod inte i källan som lästes: **kolla *av guld* före inspelning** |
+| 34 | Smultron växer bland stenar | inte kollat mot källa. Smultron trivs i backar och stenig mark |
+
+## Att göra
+
+1. **Sannas svar på manuset** och frågorna i LÄGE.
+2. **Kolla *av guld*** (56b) och smultronens växtplats mot en källa.
+3. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
+4. **Bygget:** en ny `stockholm.rs` efter `paris.rs`. Färjan kräver en gungning av hela fönsterbilden och en egen utsida.
+5. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 126.
+
+## Regelkoll
+
+- Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
+- Ingen närbild där nallen härmar. Nallen gungar på färjan i helbild, och det är färjan som gungar. ✅
+- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
+- Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
+- En sann sak vid varje stopp, se tabellen. ✅
+- Färjan avslöjas inte före stopp 4, och Stadshuset syns bara i introt och slutet. ✅
+- Koltrasten och bävern har inte varit med i någon tidigare resa eller något tidigare förslag. Bävern stod i reserven *Sjön* och är struken där. ✅
+- Fikapausens tre saker har glidit förbi utan namn: bullen i kioskens lucka, de röda bären i gräset, högen av pinnar vid stranden. ✅
+- Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Inga skyltar på Globen. ✅
+- Malin efter handlingen: 07 efter sången, 20 och 42 kommer 0,6 s in, och 22 efter plasket. ✅
+- Namnen: koltrasten fyra gånger (06, 07, 10, 49), bävern fyra (19, 22, 37, 51). ✅
+- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt bussen på rampen och däcket, och bävern i vattenbrynet. Gungningen på färjan visas för Sanna som ett kort prov innan stoppet byggs klart.

@@ -1,8 +1,10 @@
 # YouTube (engelska) – Dinoland 1: The Dino Wants Some Fruit
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en-j4.mp4` (4:01; sedan 2026-12-26 med flygklippet J4, förra filen `…-en.mp4` har variant F). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Inte uppladdad. Filmen har sedan 2026-12-26 Dinolands intro Flygturen (*Episode 1*) och Dinolands eget prenumerera-kort; längden och kapitlens tider är desamma.
+**Schemalagd på YouTube 18 jan 2027 kl. 09:00:** https://youtu.be/YWsLYdUQo54 (uppladdad 2026-12-27 kl. 06.55, Sanna: *"Ja, ladda upp"*), i spellistan *All episodes*.
 
-Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Dino Wants Some Fruit* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `kritig/dinoland-stenar-till-frukten-en-uttryck.mp4` (4:01; introt Flygturen J5 med *Episode 1*, Dinolands eget prenumerera-kort och de nya ansiktsuttrycken). Miniatyr: `thumbnail/miniatyr-dinoland-en.png`. Text: *Dinoland*, *The Dino Wants Fruit*. Längden och kapitlens tider är desamma som i `…-en.mp4`, som kapitlen mättes på: ljudet efter introt ligger lika (skillnaden −66 dB, kontrollerat 27/12).
+
+Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Dino Wants Some Fruit* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten låg med i paketet som laddades upp 27/12; Sanna har inte kommenterat den. Ingen sång, så texten kallar den aldrig en sång.
 
 Kapitlen är uppmätta i den färdiga filmens ljud (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.
 

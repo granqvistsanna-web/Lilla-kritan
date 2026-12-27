@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 076 Leoparden hälsar på djuren i boken
 
-**Uppladdad 2026-12-13, schemalagd 29 dec 2026 12:00:** https://youtu.be/byJl4K57vMI
+**Schemalagd på YouTube 29 dec 2026 kl. 12:00:** https://youtu.be/WYp5MQoNOnI (uppladdad 2026-12-26, den rättade filmen `film/avsnitt-076-qa.mp4`, Sanna: *"Byt ut 076, 077, 075 och 080 på YouTube mot de rättade versionerna"*). Samma längd, texter, miniatyr och spellistor som förut, och nu med undertexter ur `film/avsnitt-076.sv.srt`. Den förra är satt till privat och borttagen ur spellistorna, inte raderad: https://youtu.be/byJl4K57vMI (uppladdad 2026-12-13).
 
 Kanal: **lilla kritan**. Fil: `film/avsnitt-076.mp4` (5:43, slutrenderad 2026-12-13, 1920×1080, godkänd av Sanna). Miniatyr: `thumbnail/miniatyr-bok.png` (Kritans bok, "Lär dig om bondgården", "Djuren på gården", leoparden med hästen och katten). Ställ in **Ja, det är gjort för barn**.
 

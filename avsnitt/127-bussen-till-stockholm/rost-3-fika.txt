@@ -1,0 +1,16 @@
+24-bussen-tar-paus  [warm] Nu tar bussen en paus.
+25-vill-du-fika  [curious] Vill du fika och lära dig mer om Stockholm, nallen?
+26-ja-vad-kul  [happy] Ja, vad kul!
+27-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
+28-kritan-ritar  [warm] Kritan ritar …
+29-vad-blir-det  [curious] Hm … vad blir det?
+30-en-kanelbulle  [happy] En kanelbulle!
+31-luktar-kanel-och-socker  [warm] Kanelbullen luktar kanel och socker.
+32-vad-blir-det-nu  [curious] Vad blir det nu?
+33-smultron  [happy] Smultron!
+34-vaxer-bland-stenarna  [warm] Smultronen växer bland stenarna.
+35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
+36-en-hydda  [happy] En hydda!
+37-har-bor-bavern  [warm] Här bor bävern.
+38-tack-kritan  [happy] Tack, kritan!
+39-nu-aker-vi  [cheerful] Nu åker vi!

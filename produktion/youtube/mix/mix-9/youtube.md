@@ -52,7 +52,7 @@ Tecknat i vaxkrita för de minsta, ungefär 1–4 år.
 32:49 Gissa ljudet: vad åker på räls?
 33:19 Tåget går, en sång
 35:09 Gissa teckningen: vem kan flyga?
-35:30 Leoparden mjölkar kon
+35:29 Leoparden mjölkar kon
 39:42 Gissa ljudet: vem surrar?
 40:14 Bä, bä, vita lamm, en sång
 41:34 Gissa ljudet: vem piper?
