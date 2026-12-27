@@ -1,14 +1,6 @@
 {
- "at": 1798361419,
+ "at": 1798361503,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-berlin.sh",
-   "vad": "render",
-   "koad": 1798359277,
-   "start": 1798359278,
-   "slut": 1798359322,
-   "kod": 101
-  },
   {
    "text": "produktion/kritans-resa",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "sätter ihop",
    "koad": 1798360798,
-   "start": 1798360828
+   "start": 1798360828,
+   "slut": 1798361502,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/resa-mix",
