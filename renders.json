@@ -1,18 +1,10 @@
 {
- "at": 1798388036,
+ "at": 1798388045,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798384888,
-   "start": 1798385745,
-   "slut": 1798386554,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -135,7 +127,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
    "koad": 1798387321,
-   "start": 1798387923
+   "start": 1798387923,
+   "slut": 1798388044,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
