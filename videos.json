@@ -24428,9 +24428,11 @@
   "duration": 23.5,
   "rendered": "2026-12-25 22:05 (helskärm 1080×1920 ur boken, utan suddig ruta. Kritan går en aning utanför högerkanten när den ritar takfoten)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/01-en-rod-lada-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-1 stående: En röd lada (31 dec)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2026-12-31 19:00",
+  "youtube": "https://youtube.com/shorts/8_GELhPd1Sg"
  },
  "067-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/067-pl-1225-2208.mp4",
