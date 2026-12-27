@@ -29018,7 +29018,9 @@
   "ep": "dinoland-5-dal",
   "time": "0:07",
   "sec": 7,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "intro with o oo sound it a bit jagged and feels misplaced",
   "fixed": false,
   "at": 1798288601009,
