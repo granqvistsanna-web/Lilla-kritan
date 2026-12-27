@@ -29241,7 +29241,9 @@
   "ep": "dinoland-2",
   "time": "1:04",
   "sec": 64,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "turn to look at camera",
   "fixed": false,
   "at": 1798376093903,
@@ -29251,7 +29253,9 @@
   "ep": "dinoland-4-dal",
   "time": "1:08",
   "sec": 68,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "reduce swaying bg elements , dont animate the trees in far away horisont",
   "fixed": false,
   "at": 1798376977106,
@@ -29261,7 +29265,9 @@
   "ep": "dinoland-4-dal",
   "time": "2:25",
   "sec": 145,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "we dont neeed the sway of grass and bg plants, remove it",
   "fixed": false,
   "at": 1798377013529,
