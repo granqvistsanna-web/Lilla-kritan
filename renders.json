@@ -1,14 +1,6 @@
 {
- "at": 1798396840,
+ "at": 1798396843,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb-2.mp4",
-   "vad": "render",
-   "koad": 1798391808,
-   "start": 1798393945,
-   "slut": 1798395474,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -111,7 +103,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798396410,
-   "start": 1798396486
+   "start": 1798396486,
+   "slut": 1798396843,
+   "kod": 0
   },
   {
    "text": "prov.sh",
