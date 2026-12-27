@@ -1,5 +1,5 @@
 {
- "at": 1798376345,
+ "at": 1798376354,
  "jobb": [
   {
    "text": "qa-film.sh",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
    "vad": "render",
-   "koad": 1798376142
+   "koad": 1798376142,
+   "start": 1798376353
   },
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
