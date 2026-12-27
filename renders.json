@@ -1,14 +1,6 @@
 {
- "at": 1798375336,
+ "at": 1798375425,
  "jobb": [
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798370135,
-   "start": 1798370135,
-   "slut": 1798370487,
-   "kod": 1
-  },
   {
    "text": "rendera-kopenhamn.sh",
    "vad": "render",
@@ -128,7 +120,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
    "vad": "sätter ihop",
    "koad": 1798373979,
-   "start": 1798375335
+   "start": 1798375335,
+   "slut": 1798375424,
+   "kod": 1
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
