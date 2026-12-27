@@ -29292,9 +29292,10 @@
   "sec": 78,
   "tags": [],
   "note": "add tittut line here",
-  "fixed": false,
+  "fixed": true,
   "at": 1798377121790,
-  "render": "2026-12-26 19:33 (Rättad efter kontroll. 0:15 grävskopan kör lugnt ut åt höger. 0:26 mer av grävskopans arm syns i kiken. 1:08 lastbilen svänger i en lång båge. 1:32 hela traktorns nos syns i kiken. 1:50 den gula cirkeln rullar i stället för att snurra i luften. 2:06 fågelpipet är borta. 2:10 hela traktorn syns i Tittut och backar sedan ut. Ljudet är starkare och prenumerera-kortet är med i slutet. Titta gärna på cirkeln 1:50 till 1:53.)"
+  "render": "2026-12-26 19:33 (Rättad efter kontroll. 0:15 grävskopan kör lugnt ut åt höger. 0:26 mer av grävskopans arm syns i kiken. 1:08 lastbilen svänger i en lång båge. 1:32 hela traktorns nos syns i kiken. 1:50 den gula cirkeln rullar i stället för att snurra i luften. 2:06 fågelpipet är borta. 2:10 hela traktorn syns i Tittut och backar sedan ut. Ljudet är starkare och prenumerera-kortet är med i slutet. Titta gärna på cirkeln 1:50 till 1:53.)",
+  "fixedAt": 1798379285985
  },
  "tenzgwemdhmy5vfpa1": {
   "ep": "MIX-gissa-ljudet-v2",
