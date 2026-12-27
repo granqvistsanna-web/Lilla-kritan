@@ -1,5 +1,5 @@
 {
- "at": 1798411705,
+ "at": 1798411866,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
-   "vad": "render",
-   "koad": 1798409087,
-   "start": 1798409403,
-   "slut": 1798409690,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -141,7 +133,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/film/avsnitt-097.mp4",
    "vad": "render",
    "koad": 1798411311,
-   "start": 1798411612
+   "start": 1798411612,
+   "slut": 1798411865,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
