@@ -1,14 +1,14 @@
 rendering 1414 frames
 WARN  usvgr::parser::filter: Filter 'farjekontur' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 142/1414 (10%) 1.6s
-frames 283/1414 (20%) 2.8s
-frames 425/1414 (30%) 5.2s
-frames 566/1414 (40%) 7.6s
-frames 707/1414 (50%) 9.0s
-frames 849/1414 (60%) 10.6s
-frames 990/1414 (70%) 11.5s
-frames 1132/1414 (80%) 12.6s
-frames 1273/1414 (90%) 13.6s
-frames 1414/1414 (100%) 15.1s
+frames 142/1414 (10%) 3.5s
+frames 283/1414 (20%) 4.8s
+frames 425/1414 (30%) 6.3s
+frames 566/1414 (40%) 8.0s
+frames 707/1414 (50%) 9.8s
+frames 849/1414 (60%) 11.2s
+frames 990/1414 (70%) 12.4s
+frames 1132/1414 (80%) 13.5s
+frames 1273/1414 (90%) 14.4s
+frames 1414/1414 (100%) 15.4s
 wrote film/stockholm-slut-stockholm-snabb.mp4 in 15.9s
 film/stockholm-slut-stockholm-snabb.mp4 frames 0..1414 (0.00s..47.13s) 960x540 in 15.9s

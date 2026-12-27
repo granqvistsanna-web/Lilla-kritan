@@ -140,6 +140,7 @@ Det som skiljer sig från uppslagen ovan, eller som bestämdes först i bygget (
   - **0:44 *"make underlägg for plates same color and set on low table"*:** duken är borta. Alla underlägg har samma turkos (`UNDERLAGG`) och ligger på ett lågt träbord (`bordet`) framför djuren. Bilden uppifrån visar samma bordsskiva.
   - **1:49 *"improve positions of muggar på hornen"*:** en mugg sitter upp och ner som en mössa på var och en av tre hornspetsar (`HORN`), ingen täcker ansiktet. Handtagen hänger inte på hornen: spetsarna är bredare än hålet i handtaget. I `2e` lyfts de rakt upp, vänder sig rätt i luften och landar i luckan mellan grisen och älgen.
   - **3:42 *"improve eating animaiton"*:** `ater`: djuret ser på bullen, lyfter den till munnen, gapar, biter och tuggar med stängda ögon. Bullen får riktiga bett och smulor. Fågeln pickar med stilla ben och gör tre hack. Samma runda gap i `v1`–`v2`.
+  - **Kontrollerat:** bilder ur koden (6/s) kring varje ändring och bilder ur den färdiga filmen: inget går genom något. Omrenderad: 7 617 bildrutor, 253,9 s, ingen shadervarning, `ljudkrock.py` tom, `qa-film.sh` tom på alla rader (−30,2 LUFS, topp −5,5 dBFS, line boil median 1,5 px/s). Uppladdad på feedbacksidan under Att granska (15:45). Den förra filmen ligger i `film/aldre/animatik-fore-bordet.mp4`. Ingen har lyssnat på ljudet.
 
 ## Räkningen i filmen
 

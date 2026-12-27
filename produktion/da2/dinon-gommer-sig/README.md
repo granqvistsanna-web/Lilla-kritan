@@ -287,3 +287,7 @@ Tiderna till vänster är i `dinon-gommer-sig-omg7-j4.mp4`. Alla är sedda i tä
 1. Replikerna i öppningen kommer nu i ordningen *"Lilla dinon blundar."*, *"Rosa dinon och lilla dinon leker kurragömma!"*, *"Rosa dinon vill gömma sig. Men var?"*. Texten och id:na är oförändrade. Är ordningen bra?
 
 **Lövet på nosen vid 1:51 är borttaget** (Sanna 26/12: *"Ja, ta bort det"*). Inget annat byggde på det: ingen nysning, inget eget ljud, och repliken *"Åh. Rosa dinon blir hittad varje gång."* handlar om att bli hittad. Hon ler, blinkar, och leendet försvinner när huvudet sjunker, i samma tider som förut. Utan lövet syntes en smal strimma av det bortre ögat, så huvudet börjar nu 10 grader mer från sidan (`vand` 24, sedan 34). Koden för löv på dinorna (`PALOV`, `paNosen`, `pa`) är borttagen. Resten av filmen är sedd i stillbilder: inget löv ligger på någon av dinorna. Löv som skakar loss ur buskarna är kvar, och vid 4:10 faller några förbi lilla dinon. Före och efter: `st/sanna-26-dec-8-lov-nosen.jpg`.
+
+## Inget vajar i bakgrunden (27/12)
+
+Sanna: *"Stäng av vajandet i träd, gräs och växter i Dinoland 2, 3 och 5 också, som i 4:an"*. `DALEN.vind(0)` i `film.js`, och avsnittets egna växter rör sig inte längre av sig själva. Det som händer i berättelsen är kvar: buskarna skakar när någon gömmer sig eller stöter till dem. Tider, röst och ljud är orörda. Film: `dinon-gommer-sig-omg8.mp4`.

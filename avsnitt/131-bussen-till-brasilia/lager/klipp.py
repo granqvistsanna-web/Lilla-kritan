@@ -8,7 +8,7 @@ from PIL import Image
 from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; O = H / 'original'
 sp = importlib.util.spec_from_file_location('K', H.parents[1] / '120-bussen-till-havet/lager/klipp.py'); K = importlib.util.module_from_spec(sp); sp.loader.exec_module(K); K.H, K.O = H, O
-VAL = {'bakgrund': 2}          # arkets valda variant, om det inte är v1
+VAL = {'bakgrund': 2, 'trad': 2, 'fonster': 2}          # arkets valda variant, om det inte är v1
 ARK = {}
 def ark(f): ARK[f.__name__] = f; return f
 def fil(n): return f'{n}-v{VAL.get(n, 1)}.jpeg'
@@ -31,7 +31,11 @@ def husrad():
 @ark
 def trad(): lager('trad', ['mangotrad', 'gultrad', 'savtrad', 'buske'], 30, hal=300)
 @ark
-def tukantrad(): lager('tukantrad', ['tukantrad', 'lovruska', 'gren', 'mur'], 26, hal=300)
+def tukantrad():
+    """frukten längst ut på kvisten tas bort: tukanen plockar den, och den ritas i kod på samma plats (GREN_FRUKT: x, y och radie i andelar av bildens bredd och höjd). GREN_FOT: grenens överkant där tukanen står"""
+    lager('tukantrad', ['tukantrad', 'mur', 'lovruska', 'gren'], 26, hal=300); a = np.asarray(Image.open(H / 'gren.png')).copy(); h, b = a.shape[:2]; rod = (a[..., 0].astype(int) > a[..., 1] + 95) & (a[..., 3] > 60)
+    L, n = nd.label(nd.binary_opening(rod, iterations=3)); C = sorted(((c[0], c[1], i + 1) for i, c in enumerate(nd.center_of_mass(L > 0, L, range(1, n + 1))) if (L == i + 1).sum() > 200)); y, x, i = min(C[:2], key=lambda c: c[1]); r = float(np.sqrt((L == i).sum() / np.pi))
+    yy, xx = np.mgrid[:h, :b]; a[np.hypot(yy - y, xx - x) < r + 9] = 0; g = Image.fromarray(a); g.save(H / 'gren.png', optimize=True); fx = round(.42 * b); fot = int(np.nonzero(a[:, fx, 3] > 128)[0][0]); print('GREN_FRUKT', [round(float(x) / b, 4), round(float(y) / h, 4), round(2 * r / b, 4)], 'GREN_FOT', round((fot + 5) / h, 4), g.size, len(C))
 @ark
 def fonster(): lager('fonster', ['fonster', 'korg'], 24, 6)
 @ark
@@ -49,5 +53,8 @@ def bro():
 @ark
 def strand(): lager('strand', ['palm', 'gras-lag', 'palm-lag', 'vass', 'gras-hog', 'vasstra'], 28, 5, hal=300)
 @ark
-def fika(): lager('fika', ['ostbrod-fika', 'mango-fika', 'sjo-fika'], 22, 5)
+def fika():
+    """sjön ur variant 1 (vågrät), brödet och mangon ur variant 2"""
+    for v in (1, 2): VAL['fika'] = v; lager('fika', ['ostbrod-fika', 'mango-fika'] + ['sjo-fika'] if v == 1 else ['ostbrod-fika', 'mango-fika', 'sjo-v2'], 22, 5, hal=700)
+    (H / 'sjo-v2.png').unlink()
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

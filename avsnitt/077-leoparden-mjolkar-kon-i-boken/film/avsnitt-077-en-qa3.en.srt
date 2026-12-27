@@ -1,0 +1,191 @@
+1
+00:00:00,300 --> 00:00:01,320
+A book!
+
+2
+00:00:04,020 --> 00:00:05,930
+Look, a red barn!
+
+3
+00:00:10,130 --> 00:00:13,250
+And there's the leopard! Hello, little leopard!
+
+4
+00:00:19,650 --> 00:00:21,860
+A kitty! Hi, kitty!
+
+5
+00:00:26,360 --> 00:00:28,820
+Oh! The bowl is empty.
+
+6
+00:00:31,220 --> 00:00:34,140
+Are you hungry, kitty? Do you want some milk?
+
+7
+00:00:37,340 --> 00:00:39,090
+Milk comes from the cow.
+
+8
+00:00:41,490 --> 00:00:43,080
+Let's go milk the cow!
+
+9
+00:00:44,080 --> 00:00:46,990
+Hmm… what can we carry the milk in?
+
+10
+00:00:49,190 --> 00:00:51,970
+Look, the crayon is drawing something.
+
+11
+00:00:53,470 --> 00:00:54,780
+What's it going to be?
+
+12
+00:00:58,580 --> 00:01:01,300
+A bucket! Here you go, little leopard.
+
+13
+00:01:03,300 --> 00:01:04,660
+Thank you, crayon!
+
+14
+00:01:06,660 --> 00:01:09,300
+Come on, let's go see the cow!
+
+15
+00:01:14,250 --> 00:01:16,820
+Look, a great big field!
+
+16
+00:01:19,820 --> 00:01:22,130
+A cow! Hello, cow!
+
+17
+00:01:23,730 --> 00:01:25,600
+Can we have some milk, cow?
+
+18
+00:01:33,400 --> 00:01:35,880
+Uh-oh! The cow walked away.
+
+19
+00:01:42,780 --> 00:01:46,260
+Oh, I see! The cow wants to eat first!
+
+20
+00:01:50,360 --> 00:01:52,110
+Here's some hay, cow.
+
+21
+00:01:55,310 --> 00:01:58,110
+Munch, munch. Yummy hay!
+
+22
+00:02:01,910 --> 00:02:04,890
+There. Now the cow is standing still.
+
+23
+00:02:05,510 --> 00:02:08,540
+Okay, leopard. Time to milk the cow!
+
+24
+00:02:20,900 --> 00:02:23,830
+Whoa! The kitty got some milk too!
+
+25
+00:02:25,530 --> 00:02:27,660
+Look, the bucket is full!
+
+26
+00:02:29,260 --> 00:02:30,620
+Thank you, cow!
+
+27
+00:02:36,220 --> 00:02:38,130
+Oof! So heavy!
+
+28
+00:02:40,230 --> 00:02:42,340
+Now back to the barn we go.
+
+29
+00:02:52,515 --> 00:02:53,675
+Do you hear that?
+
+30
+00:02:56,275 --> 00:02:58,835
+Who's making that tiny sound?
+
+31
+00:03:03,835 --> 00:03:04,635
+Kittens!
+
+32
+00:03:08,935 --> 00:03:10,615
+Hello, little kittens!
+
+33
+00:03:13,515 --> 00:03:15,465
+Do you want some milk too?
+
+34
+00:03:20,165 --> 00:03:23,325
+Oh no! The bowl is too small.
+
+35
+00:03:24,925 --> 00:03:28,675
+The crayon is drawing something round. Can you guess?
+
+36
+00:03:32,475 --> 00:03:34,855
+A big bowl! Here you go!
+
+37
+00:03:36,255 --> 00:03:37,615
+Thank you, crayon!
+
+38
+00:03:41,715 --> 00:03:44,625
+Pour, pour… in goes the milk!
+
+39
+00:03:46,125 --> 00:03:47,725
+Let's count the kitties!
+
+40
+00:03:49,025 --> 00:03:53,455
+One, two, three, four. Four kitties!
+
+41
+00:04:02,655 --> 00:04:04,855
+Oh! Milk on your nose!
+
+42
+00:04:10,355 --> 00:04:13,425
+Look who's here! The cow came too!
+
+43
+00:04:15,025 --> 00:04:17,685
+Milking the cow was so much fun!
+
+44
+00:04:19,185 --> 00:04:20,445
+Let's say goodbye.
+
+45
+00:04:21,545 --> 00:04:22,665
+Bye, bucket!
+
+46
+00:04:23,565 --> 00:04:24,665
+Bye, cow!
+
+47
+00:04:25,965 --> 00:04:28,515
+Bye, kitty! Bye, little kittens!
+
+48
+00:04:29,715 --> 00:04:32,385
+And bye-bye, leopard! See you soon!

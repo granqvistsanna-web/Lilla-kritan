@@ -75,10 +75,10 @@ fn platta<'a>(s: f64) -> Svgr<'a> {
 fn skenor<'a>(s: f64, ute: bool) -> Svgr<'a> {
     if ute { return Svgr::empty(); }
     let [_, grand, b_slut, _] = staden();
-    // kurvan ut ur sidogatan (kvartsbåge), raka spåret, och en liten vändslinga som går in bakom sista huset. Ovanför husets fot följer slingan huset, så att den aldrig sticker fram bakom det
+    // kurvan ut ur sidogatan (kvartsbåge), raka spåret, och en liten vändslinga som går in bakom sista huset. Slingan kommer tillbaka ovanför husets fot (`yb`), den yttersta skenan längst bort, och slutar långt in bakom huset
     let linje = |y: f64, inn: f64| { let mut p: Vec<(f64, f64)> = (0..=14).rev().map(|i| { let a = i as f64 / 14. * PI / 2.; (mark_x(grand + inn + KURVA * (1. - a.sin()), y - (y - HORISONT - 26.) * (1. - a.cos()), s), y - (y - HORISONT - 26.) * (1. - a.cos())) }).collect();
         let (a, b) = (grand + inn + KURVA, b_slut + 60.); for i in 1..40 { p.push((mark_x(a + (b - a) * i as f64 / 40., y, s), y)); }
-        let yc = 755.; for i in 0..=16 { let v = i as f64 / 16. * PI; let yy = yc + (y - yc) * v.cos(); p.push((mark_x(b + (120. + (y - SPAR[0][0]) * 1.4) * v.sin(), yy.max(HUS_Y), s), yy)); } let yy = 2. * yc - y; p.push((mark_x(b_slut - 80., HUS_Y, s), yy)); p };
+        let yb = HUS_Y - (y - SPAR[0][0]) * 0.55; for i in 0..=32 { let v = i as f64 / 32. * PI; let yy = (y + yb) / 2. + (y - yb) / 2. * v.cos(); p.push((mark_x(b + (120. + (y - SPAR[0][0]) * 1.4) * v.sin(), yy, s), yy)); } p.push((mark_x(b_slut - 400., yb, s), yb)); p };
     let rita = |y: f64, inn: f64, w: f64| { let p = linje(y, inn); let q = p; if q.iter().all(|a| a.0 < -80.) || q.iter().all(|a| a.0 > 1720.) { return Svgr::empty(); }
         // först hela den mörka linjen, sedan den ljusa ovanpå, så att bitarna inte ger mörka tvärstreck
         let drag = |farg: &'static str, k: f64, ut: f64| -> Vec<Svgr<'a>> { q.windows(2).filter(|a| a[1].0.max(a[0].0) > -80. && a[0].0.min(a[1].0) < 1720.).map(|a| { let b = w * (0.35 + 0.65 * pp(a[0].1)); let d = format!("M{:.1} {:.1} L{:.1} {:.1}", a[0].0, a[0].1, a[1].0, a[1].1); fframes::svgr!(<path d={d} stroke={farg.to_string()} stroke-width={b * k + ut} stroke-linecap="round" fill="none" />) }).collect() }; fframes::svgr!(<g>{drag("#6F7780", 1., 5.)}{drag("#D5DBDF", 0.72, 0.)}</g>) };

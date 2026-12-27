@@ -22,7 +22,7 @@ def rader():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-tokyo-tider.txt'))}
     D['fika-tokyo']=[(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['dricker'],'27'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]
     T=tid('korsbarstraden'); U=tid('trad-ute')      # tider() och blom() i tokyo.rs
-    D['korsbarstraden']=[(T['vem'],'40'),(T['namn'],'41'),(U['ut1']+.6,'42'),(U['regn']+1.,'43'),(U['ut2']+.6,'44'),(U['m45'],'45'),(T['hejda'],'46'),(T['tut']+.7,'47')]
+    D['korsbarstraden']=[(T['vem'],'40'),(T['pop']+.4,'41'),(U['ut1']+.6,'42'),(U['regn']+1.,'43'),(U['ut2']+.6,'44'),(U['m45'],'45'),(T['hejda'],'46'),(T['tut']+.7,'47')]
     Z=json.load(open('plattor/slut-tokyo.json')); D['slut-tokyo']=[(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','56'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]
     return {k:sorted(v) for k,v in D.items()}
 RAD=rader(); alla=[n for v in RAD.values() for _,n in v]

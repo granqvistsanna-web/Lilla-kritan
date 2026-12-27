@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
-"""Engångsskript (130): lägger in Washingtons rader i de fyra delade Rustfilerna, bredvid Tokyos. Körs när byggena är släppta och bilderna finns: python3 koppla-in.py [--prov].
+"""Engångsskript (130): lägger in Washingtons rader i de fyra delade Rustfilerna, bredvid Tokyos. Körs när byggena är släppta och bilderna finns: python3 koppla-in.py [--prov], och --ur tar ut raderna igen om bygget stannar på 130 (--ur --prov provar bara).
 Lägger bara till, läser filerna precis före, gör ingenting om raderna redan finns, och skriver inget alls om något ankare saknas. Ta bort när 130 bygger."""
 import re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2] / 'produktion/kritans-resa'; ut = {}
+def bort(s, gammal, ny, namn):
+    """tar bara bort det 130 lade till, även när 131 har skrivit på samma rad"""
+    if s.count(ny) == 1: return s.replace(ny, gammal)
+    i = next((i for i, (a, b) in enumerate(zip(gammal, ny)) if a != b), len(gammal)); kvar = gammal[i:]; nytt = ny[i:len(ny) - len(kvar)]
+    assert ny == gammal[:i] + nytt + kvar, (namn, ny[:90])
+    k = next((k for k in range(len(kvar) + 1) if s.count(nytt + kvar[:k]) == 1), None); assert k is not None, (namn, s.count(nytt), nytt[:90])
+    return s.replace(nytt + kvar[:k], kvar[:k])
 def fil(namn, *par):
     f = R / namn; s = f.read_text()
+    if '--ur' in sys.argv:
+        for gammal, ny in reversed(par): s = bort(s, gammal, ny, namn)
+        assert not re.search(r'washington|Washington|\bwash\b', s), namn; ut[f] = s; return
     if 'washington' in s: print('redan inne:', namn); return
     for gammal, ny in par: assert s.count(gammal) == 1, (namn, s.count(gammal), gammal[:90]); s = s.replace(gammal, ny)
     ut[f] = s
@@ -36,8 +46,9 @@ fil('nalle-flow/intro/src/lib.rs',
 K = 'kresa_stopp::'
 fil('nalle-flow/fika/src/main.rs',
     efter('mod tokyo;\n', 'mod washington;\n'),
-    ('Svanbo, Bulle, Smultron, Hydda', 'Svanbo, Bulle, Smultron, Hydda, Sirap, Droppe, Hal'),
-    ('let is = be || ', 'let wash = plats == "washington"; let is = wash || be || '),
+    ('enum Liv { ', 'enum Liv { Sirap, Droppe, Hal, '),
+    ('let is = be || ', 'let wash = plats == "washington"; let is = be || '),
+    ('let is = be || ', 'let is = wash || be || '),
     ('if be { &berlin::SAKER }', 'if wash { &washington::SAKER } else if be { &berlin::SAKER }'),
     ('let l = if be { berlin::LANGD }', 'let l = if wash { washington::LANGD } else if be { berlin::LANGD }'),
     ('match k.liv { Liv::Vander => berlin::VANT,', 'match k.liv { Liv::Droppe => washington::FALLER + 0.5, Liv::Hal => washington::FRAMME, Liv::Vander => berlin::VANT,'),
@@ -50,5 +61,5 @@ fil('nalle-flow/fika/src/main.rs',
     efter('            Liv::Tussar | Liv::Under => {}\n', '            Liv::Sirap | Liv::Droppe | Liv::Hal => {}\n'),
     ('let namn = if std::ptr::eq(self.saker, &berlin::SAKER)', 'let namn = if std::ptr::eq(self.saker, &washington::SAKER) { "fika-washington" } else if std::ptr::eq(self.saker, &berlin::SAKER)'),
     ('let ovan = match k.liv { ', 'let ovan = match k.liv { Liv::Sirap => fframes::svgr!(<g>{washington::sirap(t, self.tid[i].liv)}{washington::smor(t, self.tid[i].liv, ctx)}</g>), Liv::Droppe => washington::droppe(t, self.tid[i].liv), Liv::Hal => washington::halet(self.groda.as_ref(), t, self.tid[i].liv, ctx), '))
-if '--prov' in sys.argv: print('alla ankare finns i', *[f.name for f in ut])
+if '--prov' in sys.argv: print('alla ankare finns i', *[f.name for f in ut]); [(Path(d) / '-'.join(f.relative_to(R).parts)).write_text(s) for d in sys.argv[sys.argv.index('--prov') + 1:] for f, s in ut.items()]
 else: [f.write_text(s) for f, s in ut.items()]; print('skrev', *[str(f.relative_to(R)) for f in ut])

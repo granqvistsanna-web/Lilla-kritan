@@ -62,7 +62,7 @@ impl Tokyo {
             <defs>{tona_in()}{defs()}
                 <filter id="boil-ut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" /><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" /></filter>
             </defs>
-            {himmel(hor, 700., ctx)}{grasremsa(-900., 2700., hor + 3., px(0., 0., -0.17)[1])}
+            {himmel(hor, 700., ctx)}{grasremsa(-900., 2700., hor - 3., px(0., 0., -0.17)[1])}
             <g filter="url(#boil-ut)">{trad(false)}{if n == 1 { mer[..3].to_vec() } else { vec![] }}{regnet(8, 0.6, 300.)}</g>
             {buss}
             <g filter="url(#boil-ut)">{grasremsa(-900., 2700., px(0., 0., 0.34)[1], 1200.)}{if n == 1 { mer[3..].to_vec() } else { mer }}{landat(bp, n, ctx)}{trad(true)}{regnet(9, 0.95, 0.)}</g>
@@ -99,11 +99,18 @@ pub const VILA: f64 = 2.2;
 pub struct VagenInTokyo(VagenIn);
 /// i helbilden utifrån står husen längre bak, så att bussen kör på gatan; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
 fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 716. - 50. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T)
+const KLIPP: f64 = 21.2;
+/// karpens landskap i vägen in: x är var `lag_x` ligger i fönstret, provets klocka är KLIPP när stoppet börjar
+fn karpens<'a>(t: f64, bild: (&'static str, f64), [x, y, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    if bild.0 != "landskapet" { return liv_sak(t, bild, [x, y, h], ctx); }   // också sakerna utanför bussen och närlagret ritas härifrån
+    let f = StoppFilm::new(KARPEN, None); f.to_landskap(Djur::Karp, t - KLIPP, f.lag_x - x, ctx)
+}
 impl VagenInTokyo {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, liv_sak)), ..TOKYO }; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(KARPEN, None).to_vag(Djur::Karp);   // samma lyktor, buskar och hus med risbollen före och efter klippet
+        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, karpens)), ..TOKYO }; v.prov.bg_fas = BG_FAS;
+        v.prov.extra = vec![("landskapet", 1., StoppFilm::new(KARPEN, None).lag_x, 0., 0.)];   // hela karpens landskap (dammen, bron, lyktorna) före klippet, så att inget dyker upp i skarven
         v.vila = VILA;
         VagenInTokyo(v)
     }

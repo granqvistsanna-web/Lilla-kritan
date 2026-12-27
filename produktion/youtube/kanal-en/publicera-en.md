@@ -100,7 +100,7 @@ Egna uppladdningar på **Tiny Crayon TV**. YouTubes flerspråkiga ljudspår (eng
 | ABC O (uppladdad 13 dec) | klar (4:28) | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 6 jan 2027 09:00, https://youtu.be/iqDshZwK5-k |
 | ABC P (uppladdad 13 dec) | klar (4:37) | `miniatyr-strimma-en.png` | `en/youtube.md` | 📅 6 jan 2027 17:00, https://youtu.be/w9S5L65QA_8 |
 | 072 The Ice in the Book | klar (4:06) | `miniatyr-bok-en.png` | `en/youtube.md` | ✅ 13 dec, https://youtu.be/H9edn__NGUU (offentlig direkt, Sanna lät den ligga) |
-| 077 Milking the Cow in the Book | klar (4:48), fix 5 | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 7 jan 2027 09:00, https://youtu.be/S4iUBKjCQ2E |
+| 077 Milking the Cow in the Book | klar (4:48), qa3, bytt 27/12 | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 7 jan 2027 09:00, https://youtu.be/-Zu6CCjL3ss |
 | 075 The Leopard Feeds the Farm Animals | klar (6:59) | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 7 jan 2027 17:00, https://youtu.be/cj3lYndl1G8 |
 | 076 Visiting the Farm Animals | klar (6:35) | `miniatyr-bok-en.png` | `en/youtube.md` | 📅 8 jan 2027 09:00, https://youtu.be/tujPcbs72QM |
 | ABC N (uppladdad 13 dec) | klar (4:27) | `miniatyr-strimma-en.png` (sjuksköterskan) | `en/youtube.md` | 📅 8 jan 2027 17:00, https://youtu.be/3Oe8Vf9Cvwk |

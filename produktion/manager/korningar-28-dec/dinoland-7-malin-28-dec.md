@@ -5,8 +5,8 @@ description: One-time run on 28 Dec 18:00: record Malin for Dinoland 7 if the ta
 
 Work in /Users/sannagranqvist/Documents/Lilla-kritan (Sanna's YouTube channel Lilla Kritan). Follow the repo's CLAUDE.md and memory. Files are in Swedish; end with a report to Sanna in Swedish. Run every command from the repo root. D = produktion/da2/dinon-och-flygdinon.
 
-## HOLD (27 Dec 2026, manager session)
-Sanna gave new feedback on 27 Dec: the egg gets feet already at 1:27, so the story and some lines are being rewritten (session dinoland-7-agget). The 25 approved lines are unchanged; three new ones (d01-d03 in D/rost-forslag.txt) wait for her yes, and everything is to be recorded in one take. Record NOTHING and render nothing unless this section has been replaced by a note quoting Sanna's yes to the new lines. If it is still here: stop and report "Dinoland 7 väntar på Sannas ja till de nya replikerna".
+## Changed 27 Dec 2026, approved
+Three new lines (d01-ser-inget, d02-visar-vagen, d03-titta-ut), in Sanna's words on 27 Dec: "ja, alla tre replikerna är godkända". c12 and c13 only moved, to right after c02. rost.txt now has 28 lines, 1,187 characters in one take. The cap is still 2,000 characters including retakes, so about 800 are left: retake single lines only. The comparison version without voice is dinon-och-flygdinon-fotter.mp4; the film with voice is still written to dinon-och-flygdinon-grov.mp4.
 
 ## Task
 Give the rough film of Dinoland 7 "Dinon hittar ett bo" Malin's recorded voice, and put the new version under Att granska.
@@ -15,7 +15,7 @@ Give the rough film of Dinoland 7 "Dinon hittar ett bo" Malin's recorded voice, 
 - Story and lines: "Ja, godkända". The baby's looks: "Ja, behåll ungen".
 - The recording: asked "Får jag spela in Dinoland 7 med Malin den 28/12, för högst 2 000 tecken?" she answered "Ja, med Malin" and "den 28e".
 - This scheduled run: "Ja, schemalägg".
-That covers Malin's voice for this film only, at most 2,000 ElevenLabs characters in total, retakes included, no matter which job records. One whole take is 1,071, so a second whole take does not fit: retake single lines. It covers no sound effects, images, music, top-ups or other films.
+That covers Malin's voice for this film only, at most 2,000 ElevenLabs characters in total, retakes included, no matter which job records. One whole take is 1,187, so a second whole take does not fit: retake single lines. It covers no sound effects, images, music, top-ups or other films.
 
 ## Read first
 D/efter-inspelningen.md (the steps), D/inspelningslista.md (commands, where each line must land, the two counts), D/README.md, D/manus.md, format/dinoland.md (Malins repliker, ljudet) and the top of produktion/youtube/inspelning-2026-12-28/README.md. Check git status and the dates of rost.txt and film.js in D: if the lines were changed after 25 Dec 2026 and you cannot see that Sanna approved the change, stop and report that.

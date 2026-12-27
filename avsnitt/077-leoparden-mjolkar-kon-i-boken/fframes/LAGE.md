@@ -81,6 +81,45 @@ Sanna 27/12 om `077-ny`, 2:08: *"milk looks misplaced in bucket. we cant see ins
   träffar som i förra filmen. Jämförd med förra filmen 5 bilder/s: bara hinken och strålen skiljer. Whisper hör inget "sch" och alla andra repliker där.
   Ingen har lyssnat på filmen.
 - **YouTube:** bytt 27/12 kl. 13.58 till `film/avsnitt-077-qa2.mp4`: https://youtu.be/8Awb6lAfNYs, 30/12 kl. 12, med nya undertexter och ny beskrivning. Den förra är privat.
-- **Engelska, tyska och polska** har samma mjölkoval på hinken i sina färdiga filmer, och repliken finns kvar där. De är inte rörda. Bilden blir rätt
-  när de renderas nästa gång, repliken måste tas bort för sig (`SCH` i `rader.mjs`). Engelska går ut 7 januari, tyska är ute, polska var schemalagd till 22/12.
+- **Tyska och polska** har samma mjölkoval på hinken och repliken kvar. Båda är publicerade (13/12 och 19/12) och rörs inte. Engelska: se nedan.
 - **Kan bli bättre:** "Titta, hinken är full!" (2:13) visar en hink där mjölken inte syns, bara glitter.
+
+## Engelska versionen rättad 27/12
+
+Samma rättning som i den svenska: ingen mjölk på hinken, och "Squirt, squirt… milk!" är borta två gånger (`SCH` i `rader.mjs`, nu bara för tyska och polska). Inga tider
+ändrade, så 2:09–2:21 är utan berättare. Filmen är nu också ritad i Rust och får därmed den svenskas rättningar och två nya bilder från 26/12 (närbilden på
+mjölkningen 2:10–2:15 och hela leoparden vid "Bye, bucket!"). Dessutom det nya prenumerera-kortet.
+
+- **Film:** `film/avsnitt-077-en-qa2.mp4` (8 635 rutor, 287,8 s som förut), ersatt av qa3 nedan. `avsnitt-077-en.mp4` är kvar.
+- **Undertexter:** `film/avsnitt-077-en-qa3.en.srt` (samma som qa2), nya, 48 repliker ur `en/rost.txt` med tider ur `rader.mjs`. Det fanns inga engelska undertexter i `film/` förut.
+- **Rendera:** `LK_SPRAK=en bash film.sh` (lägena i `data-en/`, filmen `film/boken-fframes-en.mp4`). Två hela renderingar fick shaderfel mellan 2:20 och 2:49 när
+  datorn var hårt belastad. Bara 2:19–2:51 är omrenderat (`bok077 render 139s..171s`, inga shaderfel) och inbytt: `film/boken-fframes-en-qa2.mp4`.
+- **Ljud:** `film/boken-en-effekter-qa2.wav` i den här mappen, den gamla effektfilen där bara 130,0–137,3 s är utbytt. Hopfogning:
+  `BOK=<abs> EFF=<abs> bash film/satt-ihop.sh --en film/avsnitt-077-en-qa2.mp4` (utfil efter `--en` är nytt).
+- **YouTube:** bytt 27/12 på Sannas ord, se nedan. Textförslaget är inlagt.
+
+**Förslag till engelsk beskrivning** (`en/youtube.md`, bara en mening ändras, kapitlen är desamma):
+- Nu: "Now the leopard can milk the cow: squirt, squirt … milk! Whoa, the kitty got some milk too!"
+- Förslag: "Now the leopard can milk the cow! Whoa, the kitty got some milk too!"
+
+**Kontroller (engelska):** 8 635 rutor, inga blixtar (`qa-blixt.py`), 32 provrutor stämmer med facit, hela filmen sedd en bild varannan sekund och tätt runt
+2:09–2:19 och 2:36–2:51. Ljudet är mätt sekund för sekund mot den gamla filmen: bara 2:09–2:17 och prenumerera-kortet skiljer. Whisper hör inget mellan
+"Time to milk the cow!" och "Whoa! The kitty got some milk too!". Ingen har lyssnat.
+
+## Kattens hopp vid den lilla skålen rättat 27/12
+
+Vid klippet till den lilla skålen (svenska 3:00,9, engelska 3:16,6) stod katten i tre rutor på sin gamla plats och hoppade sedan bakåt. Felet fanns i alla
+versioner före detta. Orsak: gången började 0,1 s efter klippet (`vag(K3, S33 + 0.1, …)` i `boken.js` rad 496). Nu börjar den på klippet (`S33`). Kattungarna hade inte
+felet, de får sin nya plats på klippet.
+
+- **Filmer:** `film/avsnitt-077-qa3.mp4` (kort `077-ny`) och `film/avsnitt-077-en-qa3.mp4` (kort `077-en-ny`). qa2-filmerna är kvar.
+- **Gjort:** lägena exporterade för 6 s per språk (`data-katt-sv/`, `data-katt-en/`), 120 rutor renderade per språk (svenska 180–184 s, engelska 195–199 s) och inbytta.
+  Inga shaderfel. Ljudet är kopierat oförändrat ur qa2-filmerna, och undertexterna är samma (`avsnitt-077-qa3.sv.srt`, `avsnitt-077-en-qa3.en.srt`).
+- **Kontrollerat:** ruta för ruta mot qa2 skiljer bara 30 rutor i den svenska (5418–5451) och 31 i den engelska (5888–5921), alla runt katten. Skarvarna syns inte.
+  Ljudet är samma fil (MD5). Inga blixtar. `qa-borta.py`: 0 träffar i den engelska, samma 12 som förut i den svenska.
+- **Hela scenen utan prenumerera-kort:** `fframes/film/boken-fframes-qa3.mp4` och `boken-fframes-en-qa3.mp4`.
+- **Obs:** `data/` och `data-en/` har kvar det gamla hoppet. Kör `film.sh` utan `--utan-export` nästa gång.
+- **YouTube:** svenska bytt 27/12 kl. 15.45 till qa3: https://youtu.be/_mmRWpp0Z9o, 30/12 kl. 12, på Sannas ord. Den förra (8Awb6lAfNYs) är privat. Engelska bytt 27/12 till qa3: https://youtu.be/-Zu6CCjL3ss, 7/1 2027 kl. 9, på Sannas ord. Den förra (S4iUBKjCQ2E) är privat.
+- Tyska och polska är publicerade och har hoppet kvar.
+- **Filmkontroll (`qa-film.sh`):** rena rader på båda. Svenska −14,7 LUFS, topp −1,7 dBFS; engelska −14,3 LUFS, topp −1,5 dBFS.
+- **Feedbacksidan:** `077-ny` står som schemalagd med nya YouTube-länken, `077-en-ny` också schemalagd.

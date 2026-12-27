@@ -1,0 +1,166 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "ben-fram": [
+   0.16506024096385544,
+   0.7600043029259896
+  ],
+  "ben-bak": [
+   0.4,
+   0.756777108433735
+  ],
+  "kropp": [
+   0.7216867469879518,
+   0.2710843373493976
+  ],
+  "huvud": [
+   0.2253012048192771,
+   0.28722030981067126
+  ],
+  "ora": [
+   0.46506024096385545,
+   0.48407917383821
+  ]
+ },
+ "delar": {
+  "ben-fram-bort": {
+   "bit": "ben-fram",
+   "hojd": 254.0,
+   "fast": [
+    0.5524,
+    0.2062
+   ],
+   "plats": [
+    409.1,
+    576.5
+   ],
+   "mork": 0.84
+  },
+  "ben-bak-bort": {
+   "bit": "ben-bak",
+   "hojd": 292.7,
+   "fast": [
+    0.5271,
+    0.2116
+   ],
+   "plats": [
+    658.8,
+    550.4
+   ],
+   "mork": 0.84
+  },
+  "kropp": {
+   "bit": "kropp",
+   "hojd": 439.3,
+   "fast": [
+    0.4996,
+    0.4997
+   ],
+   "plats": [
+    614.9,
+    469.5
+   ]
+  },
+  "ben-fram": {
+   "bit": "ben-fram",
+   "hojd": 254.0,
+   "fast": [
+    0.5524,
+    0.2062
+   ],
+   "plats": [
+    479.1,
+    602.5
+   ]
+  },
+  "ben-bak": {
+   "bit": "ben-bak",
+   "hojd": 292.7,
+   "fast": [
+    0.5271,
+    0.2116
+   ],
+   "plats": [
+    749.3,
+    573.7
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 305.5,
+   "fast": [
+    0.9034,
+    0.5691
+   ],
+   "plats": [
+    421.5,
+    394.0
+   ]
+  },
+  "ora": {
+   "bit": "ora",
+   "hojd": 75.7,
+   "fast": [
+    0.1497,
+    0.8133
+   ],
+   "plats": [
+    378.9,
+    289.8
+   ]
+  }
+ },
+ "lager": [
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-fram",
+  "ben-bak",
+  "huvud",
+  "ora"
+ ],
+ "sjalvkant": {
+  "ben-fram-bort": [
+   "kropp"
+  ],
+  "ben-bak-bort": [
+   "kropp"
+  ],
+  "kropp": [
+   "huvud",
+   "ben-fram",
+   "ben-bak"
+  ],
+  "ben-fram": [
+   "kropp"
+  ],
+  "ben-bak": [
+   "kropp"
+  ],
+  "huvud": [
+   "kropp"
+  ],
+  "ora": [
+   "huvud"
+  ]
+ },
+ "kopplad": {
+  "ora": "huvud"
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.37,
+   0.4,
+   0.062
+  ],
+  "kind": [
+   0.56,
+   0.74,
+   0.07
+  ]
+ },
+ "poser": [
+  {}
+ ]
+}

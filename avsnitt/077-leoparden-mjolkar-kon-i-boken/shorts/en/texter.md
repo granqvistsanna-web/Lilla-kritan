@@ -14,7 +14,7 @@ Oh! The bowl is empty 🥛 | Milking the Cow in the Book | Tiny Crayon TV
 ```
 The kitty is hungry, but the bowl is empty. Milk comes from the cow! But what can we carry it in? The crayon draws a bucket. Thank you, crayon!
 
-Full episode: https://youtu.be/S4iUBKjCQ2E
+Full episode: https://youtu.be/-Zu6CCjL3ss
 
 Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0. WWS Handmilking by Work With Sounds / Technical Museum of Slovenia (commons.wikimedia.org), CC BY 4.0.
 
@@ -31,7 +31,7 @@ The cow wants to eat first! 🐄 | Milking the Cow in the Book | Tiny Crayon TV
 ```
 Can we have some milk, cow? But the cow walks away. She wants to eat first! The leopard brings some hay. Munch, munch!
 
-Full episode: https://youtu.be/S4iUBKjCQ2E
+Full episode: https://youtu.be/-Zu6CCjL3ss
 
 Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0. WWS Handmilking by Work With Sounds / Technical Museum of Slovenia (commons.wikimedia.org), CC BY 4.0.
 

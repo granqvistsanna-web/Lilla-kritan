@@ -37,5 +37,5 @@ pub fn bagar<'a>(t: f64, liv: f64) -> Svgr<'a> {
     let v: Vec<Svgr<'a>> = BAGE_T.iter().enumerate().filter(|q| u > *q.1).map(|(i, &s)| { let f = mjuk((u - s) / RITAS); let (x, y) = (a[0] + w * i as f64 + 7., a[1]); let d = format!("M{x:.1} {y:.1} a{r:.1} {r:.1} 0 0 1 {:.1} 0", 2. * r);
         fframes::svgr!(<g><path d={d.clone()} fill="none" stroke="#3E86B4" stroke-width="27" stroke-linecap="round" stroke-dasharray={format!("{:.1} {:.1}", l * f + 0.1, 2. * l)} opacity="0.35" /><path d={d} fill="none" stroke="#FFFDF6" stroke-width="20" stroke-linecap="round" stroke-dasharray={format!("{:.1} {:.1}", l * f + 0.1, 2. * l)} /></g>) }).collect();
     let bana = mjuk((u - BAGE_T[0]) / (BAGE_T[2] + RITAS - BAGE_T[0])); let y = a[1] - 0.42 * r;
-    fframes::svgr!(<g><path d={format!("M{:.1} {y:.1} H{:.1}", a[0] - 20., a[0] - 20. + (b[0] - a[0] + 40.) * bana)} stroke="#FFFDF6" stroke-width="12" stroke-linecap="round" />{v}</g>)
+    fframes::svgr!(<g><path d={format!("M{:.1} {y:.1} H{:.1}", a[0] + 16., a[0] + 16. + (b[0] - a[0] - 32.) * bana)} stroke="#FFFDF6" stroke-width="12" stroke-linecap="round" />{v}</g>)
 }

@@ -4,7 +4,7 @@ Klippningen är havets (120, lager/klipp.py: ingen kant, färgen i kanten tas in
 import sys, json, importlib.util
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; O = H / 'original'
 sp = importlib.util.spec_from_file_location('K', H.parents[1] / '120-bussen-till-havet/lager/klipp.py'); K = importlib.util.module_from_spec(sp); sp.loader.exec_module(K); K.H, K.O = H, O
@@ -42,5 +42,44 @@ def krona(n, ner): avgrona(n, lambda a: (a[..., 0] > a[..., 1] - 6) & (np.arange
 @ark
 def lonnar(): klipp('lonnar-v1.jpeg', 24, ['lonntrad', 'lonntrad-litet', 'gatlykta', 'fonster'], 5, 900); [avgrona(n, ROSA) for n in ('lonntrad', 'lonntrad-litet', 'gatlykta', 'fonster')]; krona('lonntrad', .67); krona('lonntrad-litet', .63)
 @ark
-def park(): N = ['haltrad', 'skogtrad', 'sten', 'stenar', 'not']; klipp('park-v1.jpeg', 24, N, 5, 900); [avgrona(n, ROSA) for n in N]; krona('haltrad', .45); krona('skogtrad', .55)
+def park(): N = ['haltrad', 'skogtrad', 'sten', 'stenar', 'not']; klipp('park-v1.jpeg', 24, N, 5, 900); [avgrona(n, ROSA) for n in N]; avgrona('haltrad', lambda a: (a[..., 0] > a[..., 1] - 6) & (a[..., 2] > 95) & (np.arange(len(a))[:, None] < .5 * len(a))); krona('skogtrad', .55)
+@ark
+def vitahuset(): klipp('vitahuset-v2.jpeg', 22, ['vitahuset'], 5, 60); avgrona('vitahuset', lambda a: (a[..., 1] > a[..., 0] + 8) & (a[..., 1] > a[..., 2] + 8))          # räckets hål är genomskinliga
+@ark
+def hack():
+    """fontänens gräddvita sten är nästan lika ljus som bottnens rosa: den klipps på färgtonen"""
+    klipp('hack-v2.jpeg', 24, ['y', 'hack', 'fontan', 'parktrad', 'rabatt'], 5, 900); [avgrona(n, ROSA) for n in ('hack', 'parktrad')]; krona('parktrad', .7); krona('hack', 1)
+    a = np.asarray(Image.open(O / 'hack-v2.jpeg').convert('RGB').crop((130, 590, 1310, 950))).astype(float); g = nd.gaussian_filter(a, (1.5, 1.5, 0)); m, _ = nd.label(nd.binary_opening(g[..., 0] - g[..., 1] < 19, iterations=3)); m = nd.binary_fill_holes(m == np.bincount(m[m > 0]).argmax())
+    m = nd.gaussian_filter(m.astype(float), 4) > .5; inne = nd.binary_erosion(m, iterations=5); ix = nd.distance_transform_edt(~inne, return_indices=True)[1]; a = a[ix[0], ix[1]]; im = Image.fromarray(np.dstack([a, nd.gaussian_filter(m.astype(float), 1) * 255]).astype(np.uint8)); im = im.crop(im.getchannel('A').getbbox()); im.save(H / 'fontan.png', optimize=True); print('fontan', im.size)
+@ark
+def gras(): N = ['gras-brett', 'gras-remsa', 'gras-hogt', 'maskros']; klipp('gras-v1.jpeg', 24, N, 4, 300); [avgrona(n, ROSA) for n in N]
+@ark
+def torn():
+    """markstrecket under tornet tas bort: bilden kapas strax ovanför det"""
+    J = Image.open(O / 'torn-v1.jpeg').convert('RGB'); b, h = J.size; J.crop((round(.36 * b), 0, round(.64 * b), round(.929 * h))).save(O / '_del.png'); klipp('_del.png', 24, ['torn'], 4, 10 ** 9); (O / '_del.png').unlink()
+    a = np.asarray(Image.open(H / 'torn.png')).astype(float); fram = np.median(a[1200:1400, 90:170, :3].reshape(-1, 3), 0); a[..., :3] = (a[..., :3] * (np.array([252, 250, 244.]) / fram)).clip(0, 255); Image.fromarray(a.astype(np.uint8)).save(H / 'torn.png', optimize=True)          # samma varma vita som Vita huset
+@ark
+def dammtrad():
+    """raden, almen och kronan. Kronans form vänds upp och ner så att den ojämna kanten hänger neråt framför tornet, men ljuset ligger kvar uppifrån"""
+    klipp('damm-trad-v2.jpeg', 24, ['almradtrad', 'almtrad', 'krona'], 5, 900); [avgrona(n, ROSA) for n in ('almradtrad', 'almtrad', 'krona')]; krona('almradtrad', .5); krona('almtrad', .5); krona('krona', 1)
+    q = np.asarray(Image.open(H / 'almtrad.png')).astype(float).copy(); q[:round(.64 * len(q)), :, :3] = (q[:round(.64 * len(q)), :, :3] * [.72, .82, .74]); Image.fromarray(q.astype(np.uint8)).save(H / 'almtrad.png', optimize=True)          # lika mörk krona som de andra
+    a = np.asarray(Image.open(H / 'krona.png')).astype(float); fyll = nd.binary_erosion(a[..., 3] > 250, iterations=10); f = nd.median_filter(a[..., :3], (13, 13, 1)); prick = (a[..., :3].min(2) - f.min(2)) > 22; c = np.where(prick[..., None], f, a[..., :3])
+    u = nd.gaussian_filter(nd.binary_erosion(fyll, iterations=8).astype(float), 3)[..., None]; ut = (c * u + c[::-1] * (1 - u)) * np.linspace(1.04, .82, len(a))[:, None, None]          # hörnen, där formen är bredare, får kronans egen struktur
+    Image.fromarray(np.dstack([ut, a[::-1, :, 3]]).clip(0, 255).astype(np.uint8)).save(H / 'krona.png', optimize=True)
+    t = Image.open(H / 'almtrad.png'); t = t.crop((0, round(.66 * t.height), t.width, t.height)); t.crop(t.getchannel('A').getbbox()).save(H / 'stam.png', optimize=True)          # stammen under den första kronan vid dammen
+@ark
+def fika():
+    """pannkakorna ställs på tallriken: samma bild i fönstret, i fikapausen och i återblicken"""
+    klipp('fika-v1.jpeg', 24, ['_stapel', '_fat', 'lonnlov'], 4, 900); s, f = (Image.open(H / f'{n}.png') for n in ('_stapel', '_fat')); f = f.resize((round(1.34 * s.width), round(1.34 * s.width * f.height / f.width)), Image.LANCZOS)
+    y = s.height - round(.60 * f.height); b = Image.new('RGBA', (f.width, y + f.height)); b.alpha_composite(f, (0, y)); x = (f.width - s.width) // 2
+    sk = Image.new('RGBA', b.size); m = Image.new('L', b.size); m.paste(s.getchannel('A'), (x + 8, 14)); m = m.filter(ImageFilter.GaussianBlur(9)).point(lambda v: v * .3); sk.paste((120, 84, 52), (0, 0), m); fa = np.asarray(b.getchannel('A')); q = np.asarray(sk).copy(); q[..., 3] = np.minimum(q[..., 3], fa); b.alpha_composite(Image.fromarray(q)); b.alpha_composite(s, (x, 0))
+    b.save(H / 'pannkaka.png', optimize=True); print('pannkaka', b.size); [(H / f'{n}.png').unlink() for n in ('_stapel', '_fat')]
+@ark
+def pannhus():
+    """huset där pannkakorna syns före fikapausen: husradens rosa hus, med det öppna fönstret i stället för det nedre fönstret. Körs efter husrad, lonnar och fika"""
+    q = 2674 / 1500; A = lambda v: round(v * q); x0 = 256; hus = Image.open(H / 'husrad.png').convert('RGBA').crop((A(x0), 0, A(628), 1056))
+    form = [(258, 8), (620, 1), (627, 5), (610, 50), (609, 584), (470, 584), (470, 588), (286, 588), (286, 583), (277, 583), (277, 52), (258, 16)]          # husets egen kant, läst i bilden: grannhusen utanför tas bort
+    m = Image.new('L', hus.size); ImageDraw.Draw(m).polygon([(A(x) - A(x0), A(y)) for x, y in form], fill=255); m = m.filter(ImageFilter.GaussianBlur(1.2)); hus.putalpha(Image.fromarray(np.minimum(np.asarray(m), np.asarray(hus)[..., 3])))
+    b = A(166); w = Image.open(H / 'fonster.png').convert('RGBA'); w = w.resize((b, round(b * w.height / w.width)), Image.LANCZOS); wx, wy = A(436) - A(x0), A(300); hus.alpha_composite(w, (wx, wy))
+    p = Image.open(H / 'pannkaka.png'); pb = round(.52 * b); p = p.resize((pb, round(pb * p.height / p.width)), Image.LANCZOS); hus.alpha_composite(p, (wx + (b - pb) // 2, wy + round(.935 * w.height) - p.height)); hus.save(H / 'pannhus.png', optimize=True); print('pannhus', hus.size)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

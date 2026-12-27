@@ -100,11 +100,17 @@ pub const VILA: f64 = 2.2;
 pub struct VagenInKapstaden(VagenIn);
 /// i helbilden utifrån står husen längre bak, så att bussen kör på vägen; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
 fn stranden_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { strand(t, bx, 734. - 18. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T), som i tokyo_vag.rs
+const KLIPP: f64 = 21.2;
+/// namnet som betyder pärlhönans hela landskap. Utsidan och närlagret kallar samma funktion med sina egna bilder (och med ""), och de ska ritas som vanligt
+const LANDSKAPET: &str = "landskapet";
+/// pärlhönans hela landskap i vägen in: x är var `lag_x` ligger i fönstret, provets klocka är KLIPP när stoppet börjar
+fn parlans<'a>(t: f64, sak: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { if sak.0 != LANDSKAPET { return liv_sak(t, sak, l, ctx); } let f = StoppFilm::new(PARLAN, None); f.ka_landskap(Djur::Parla, t - KLIPP, f.lag_x - l[0], ctx) }
 impl VagenInKapstaden {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((stranden_ute, liv_sak)), ..KAPSTADEN }; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(PARLAN, None).ka_vag(Djur::Parla);   // samma buskar och hus med skorporna före och efter klippet
+        v.prov.land = kresa_savann::Land { liv: Some((stranden_ute, parlans)), ..KAPSTADEN }; v.prov.bg_fas = BG_FAS;
+        v.prov.extra = vec![(LANDSKAPET, 1., StoppFilm::new(PARLAN, None).lag_x, 0., 0.)];   // hela landskapet (huset med skorporna, buskarna, pärlhönan bakom busken) före klippet, så att inget dyker upp i skarven
         v.vila = VILA;
         VagenInKapstaden(v)
     }

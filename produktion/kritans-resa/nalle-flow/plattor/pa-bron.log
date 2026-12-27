@@ -5,15 +5,15 @@ rendering 1279 frames
 stoppet före: djurets högerkant i fönstret vid start -651 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -44 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1244 (ska vara < 0)
-frames 128/1279 (10%) 2.5s
-frames 256/1279 (20%) 4.4s
-frames 384/1279 (30%) 5.6s
-frames 512/1279 (40%) 7.0s
-frames 640/1279 (50%) 8.5s
-frames 768/1279 (60%) 9.7s
-frames 896/1279 (70%) 10.8s
-frames 1024/1279 (80%) 12.2s
-frames 1152/1279 (90%) 13.4s
-frames 1279/1279 (100%) 15.3s
-wrote film/kopenhamn-bron-snabb.mp4 in 20.4s
-film/kopenhamn-bron-snabb.mp4 frames 0..1279 (0.00s..42.63s) 960x540 in 20.4s
+frames 128/1279 (10%) 3.5s
+frames 256/1279 (20%) 4.5s
+frames 384/1279 (30%) 5.7s
+frames 512/1279 (40%) 6.9s
+frames 640/1279 (50%) 8.2s
+frames 768/1279 (60%) 9.2s
+frames 896/1279 (70%) 10.3s
+frames 1024/1279 (80%) 11.4s
+frames 1152/1279 (90%) 14.0s
+frames 1279/1279 (100%) 15.6s
+wrote film/kopenhamn-bron-snabb.mp4 in 16.5s
+film/kopenhamn-bron-snabb.mp4 frames 0..1279 (0.00s..42.63s) 960x540 in 16.5s

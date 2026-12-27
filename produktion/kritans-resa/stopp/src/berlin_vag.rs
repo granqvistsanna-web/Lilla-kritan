@@ -57,7 +57,8 @@ impl VagenInBerlin {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);
         v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, crate::paris::liv_sak)), ..BERLIN }; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(SPARVEN, None).be_vag(Djur::Sparv);   // samma lyktor och träd före och efter klippet till sparvens stopp
+        let sparven = StoppFilm::new(SPARVEN, None); v.prov.extra = sparven.be_vag(Djur::Sparv);   // samma lyktor och träd före och efter klippet till sparvens stopp
+        v.prov.extra.push((HACK.0, HACK.1, sparven.lag_x - 330., 770., 158.));   // sparvens första häck (berlin.rs, scenen): den syns redan i klippets kant
         v.vila = VILA;
         VagenInBerlin(v)
     }

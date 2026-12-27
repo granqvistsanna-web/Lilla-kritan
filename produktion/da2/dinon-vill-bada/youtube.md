@@ -2,11 +2,11 @@
 
 **UTKAST, inte sett av Sanna än. Inget är uppladdat.**
 
-**Film:** `dinon-vill-bada-dalen-j6.mp4` (3:53 med prenumerera-kortet, förhandsvisning i 960 × 540; slutrendering i 1080p återstår)
+**Film:** `dinon-vill-bada-dalen-j7.mp4` (3:53 med prenumerera-kortet, förhandsvisning i 960 × 540; slutrendering i 1080p återstår)
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Ljudkrediterna måste stå kvar i beskrivningen** (se sist i filen). Kapitlen är mätta på klippen i `dinon-vill-bada-dalen-j6.mp4` (ny öppning 27/12, allt efter den ligger 3,6 s senare), minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
+**Ljudkrediterna måste stå kvar i beskrivningen** (se sist i filen). Kapitlen är mätta på klippen i `dinon-vill-bada-dalen-j7.mp4` (ny öppning 27/12, allt efter den ligger 3,6 s senare), minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
 
 ## Titel
 ```

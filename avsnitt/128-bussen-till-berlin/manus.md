@@ -13,7 +13,7 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 **Var bygget står (27/12):** bilder, dockor, scener, nallens tabeller och ljud utan röst är gjorda. **Förhandsvisningen är inte renderad.** Städerna bygger ett i taget i ordningen 129, 127, 128: bygg och rendera först när huvudsessionen säger att det är 128:s tur.
 1. Kontrollera om 129:s eller 127:s bygge redan har med Berlins ändringar. Annars: bygg om `stopp/` och sedan `nalle-flow/fika/` (kommandot i steg 6 nedan). Fyra ändringar är skrivna men inte byggda och bara delvis provade i bild: lindbladet på stenbjörnen är gult och större, det landar 0,8 s tidigare, sparvhuvudena i fikapausens häck är högre och större, och kritans teckning av bladet har stjälk.
 2. Rendera alla sju delarna, sätt ihop med text och kör `qa-film.sh`.
-3. Titta på skarvarna mellan delarna och på sparvhuvudena och bladet i rörelse, lägg kort 128 under Att granska.
+3. Titta på skarvarna mellan delarna och på sparvhuvudena och bladet i rörelse, lägg förhandsvisningen på kort 128 med `--status pagar`. Kortet blir `granska` först när Malins röst är inlagd (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen), se steg 12.
 4. Kontrollera i `slut-berlin` de två rättningar som gjordes före det samlade bygget 27/12: en mjuk skugga längs foten på husen långt bort, och skenorna utan line boil (den gav prickar som bytte plats).
 
 **Vatten:** Berlin har inget vatten i någon bild (kollat 27/12 efter Sannas feedback på 127, att hus inte får flyta på vattnet).

@@ -2,7 +2,7 @@
 
 **UTKAST, inte godkänt.** Skrivet av Claude 2026-12-25, inte sett av Sanna. Inget är uppladdat.
 
-**Film:** `dinon-och-flygdinon-grov.mp4` (3:01, grovfilm i 960 × 540 utan röst, med replikerna som text). Introt och prenumerera-kortet är inte med än, och slutfilmen byggs om i fframes.
+**Film:** `dinon-och-flygdinon-fotter.mp4` (3:16, grovfilm i 960 × 540 utan röst, med replikerna som text). Introt och prenumerera-kortet är inte med än, och slutfilmen byggs om i fframes.
 **Miniatyr:** finns inte än
 **Målgrupp:** Gjort för barn
 
@@ -23,7 +23,7 @@ Dinon hittar ett bo 🦕🥚 | Dinoland 7 | Tecknat för barn på svenska | Lill
 ```
 Titta, ett bo med tre ägg! Men när en jättedino går förbi skakar marken, och ett ägg hoppar ur och rullar ner för backen. Rosa dinon vill hjälpa ägget hem, men det rullar ner igen. Och ägget piper så fort hon reser sig!
 
-Då blir Rosa ett bo. Snart glider en skugga med vingar över gräset. Där kommer äggens mamma, en stor flygödla! Hon räknar: en, två. Var är det tredje ägget?
+Då blir Rosa ett bo. Snart glider en skugga med vingar över gräset. Där kommer äggens mamma, en stor flygödla! Men vad händer med ägget? Det får två små fötter och springer iväg, fast det inte ser någonting. Rosa hjälper det hem igen.
 
 En liten berättelse för små barn om att ta hand om någon, hjälpas åt och räkna till tre. Och lyssna noga på slutet: vem är det som knackar?
 
@@ -34,12 +34,13 @@ En liten berättelse för små barn om att ta hand om någon, hjälpas åt och r
 0:57 Ägget vill ligga kvar
 1:08 Rosa blir ett bo
 1:19 Äggens mamma kommer
-1:30 Ett ägg saknas
-1:48 Mammans vinge hjälper till
-2:05 En, två, tre!
-2:16 Plats för en till
-2:30 Knack, knack!
-2:40 Hej, lilla unge!
+1:29 Ägget får fötter
+1:47 Ett ägg saknas
+2:05 Rosa visar vägen
+2:22 En, två, tre!
+2:33 Plats för en till
+2:48 Knack, knack!
+2:55 Hej, lilla unge!
 
 Dinoland är en serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 

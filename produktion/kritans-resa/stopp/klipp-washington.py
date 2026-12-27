@@ -23,13 +23,13 @@ LAGER = (('husrad', 760, 'HUSRAD', 0), ('gatlykta', 584, 'LYKTA', 0), ('lonntrad
          ('haltrad', 1300, 'HALTRAD', 0), ('skogtrad', 1100, 'SKOGTRAD', 0), ('stenar', 200, 'STENAR', 0), ('sten', 190, 'STEN', 0), ('not', 300, 'NOT', 120),
          ('vitahuset', 860, 'VITAHUSET', 0), ('hack', 130, 'HACK', 0), ('fontan', 170, 'FONTAN', 0), ('rabatt', 150, 'RABATT', 0), ('parktrad', 980, 'PARKTRAD', 0),
          ('gras-brett', 640, 'GRAS_BRED', 0), ('gras-hogt', 600, 'GRAS_HOG', 0), ('gras-remsa', 120, 'GRAS_REMSA', 0), ('maskros', 170, 'MASKROS', 0),
-         ('torn', 1400, 'TORN', 0), ('almradtrad', 820, 'ALMRAD', 0), ('almtrad', 1080, 'ALM', 0), ('krona', 700, 'KRONA', 0),
+         ('torn', 1400, 'TORN', 0), ('almradtrad', 820, 'ALMRAD', 0), ('almtrad', 1080, 'ALM', 0), ('krona', 700, 'KRONA', 0), ('stam', 420, 'STAM', 0),
          ('gas-nacke', 760, 'NACKE', 0), ('unge-gar', 260, 'UNGE_GAR', 0), ('unge-sim', 230, 'UNGE_SIM', 0))
 def bara(namn):
     """provbiten: bara de här lagren (och bakgrunden om den finns) in i media, och deras rader i washington_matt.rs"""
     for n, h, c, liten in LAGER:
         if n in namn: im = oppna(n); lager(n, im, h, c); liten and lager(f'{n}-liten', im, liten, f'{c}_LITEN')
-    if (L / 'washington.jpg').exists(): Image.open(L / 'washington.jpg').resize((2047, 1151), Image.LANCZOS).save(M / 'washington.jpg', quality=93)
+    if (L / 'washington.jpg').exists(): Image.open(L / 'washington.jpg').resize((2045, 1149), Image.LANCZOS).save(M / 'washington.jpg', quality=93)
     f = Path(__file__).parent / 'src/washington_matt.rs'; s = f.read_text()
     for c, (fil, q) in BILD.items(): s, n = re.subn(rf'pub const {c}: Bild = .*', f'pub const {c}: Bild = ("{fil}", {q:.4f});', s); assert n == 1, c
     f.write_text(s); print(*BILD)
@@ -39,14 +39,14 @@ def main():
     for n, h, c, liten in LAGER:
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
-    Image.open(L / 'washington.jpg').resize((2047, 1151), Image.LANCZOS).save(M / 'washington.jpg', quality=93)
+    Image.open(L / 'washington.jpg').resize((2045, 1149), Image.LANCZOS).save(M / 'washington.jpg', quality=93)
     # fikans saker och deras konturer
     wh = {}
     for n, hojd, c, kalla in (('pannkaka', 760, 'PANNKAKA', 'pannkaka'), ('lonnlov', 900, 'LONNLOV', 'lonnlov'), ('haltrad', 1000, 'HALTRADET', 'haltrad')):
         im = spara(oppna(kalla), hojd, f'washington-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 420 if n == 'haltrad' else 330, f'{c}_LITEN'); K = F / f'form-washington-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        if n == 'pannkaka': x, y, b_, h_ = [round(v * q) for v, q in zip(X['SMOR'], im.size * 2)]; spara(im.crop((x, y, x + b_, y + h_)), None, 'washington-smor.png')          # klicken ligger ovanpå sirapen
+        if n == 'pannkaka': x, y, b_, h_ = [round(v * q) for v, q in zip(X['SMOR'], im.size * 2)]; q = np.asarray(im.crop((x, y, x + b_, y + h_))).copy(); m, _ = nd.label((q[..., 1] > 195) & (q[..., 3] > 200)); m = nd.binary_fill_holes(m == np.bincount(m[m > 0]).argmax()); q[..., 3] = nd.gaussian_filter(m * 255., .8); spara(Image.fromarray(q), None, 'washington-smor.png')          # klicken ligger ovanpå sirapen
         k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
     wh['TVATT_SOVER_WH'] = spara(oppna('tvatt-sover'), 420, 'washington-tvatt-sover.png').size
     # dockorna: delens ruta i riggens px (1024), -liten till slutet

@@ -47,8 +47,13 @@ const STADSHUS_HB: f32 = 900. / 700.;
 pub const BERLIN: Plats = Plats { namn: "Berlin", ikon: include_bytes!("../media/brandenburg.png"), ikon_hb: 900. / 1270., karta: [0.508, 0.348], skugga: None };
 /// Tokyo (129): den röda papperslyktan. Öarna finns i en egen karta (avsnitt/129-bussen-till-tokyo/intro/bygg.py)
 pub const TOKYO: Plats = Plats { namn: "Tokyo", ikon: include_bytes!("../media/rod-lykta.png"), ikon_hb: 1050. / 900., karta: [0.895, 0.435], skugga: None };
+/// Brasilia (131): katedralen med de vita bågarna, mitt i Brasilien (avsnitt/131-bussen-till-brasilia/intro/bygg.py)
+pub const BRASILIA: Plats = Plats { namn: "Brasilia", ikon: include_bytes!("../media/katedral.png"), ikon_hb: KATEDRAL_HB, karta: [0.3375, 0.70], skugga: None };
+const KATEDRAL_HB: f32 = 900. / 928.;
 const HEMMA_SYD: [f32; 2] = [0.545, 0.77];
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "paris" => PARIS, "berlin" => BERLIN, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
+/// Washington (130): Vita huset, på Nordamerikas östkust (avsnitt/130-bussen-till-washington/intro/bygg.py)
+pub const WASHINGTON: Plats = Plats { namn: "Washington", ikon: include_bytes!("../media/vita-huset.png"), ikon_hb: 439. / 900., karta: [0.262, 0.42], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 

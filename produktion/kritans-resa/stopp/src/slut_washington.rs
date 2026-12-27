@@ -1,6 +1,6 @@
 //! 130 Bussen till Washington, slutet (STOPP=slut-washington): återblicken, framme vid Vita huset och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
 //! Tornet med sin spegelbild och Vita huset ligger längre bort än djuren. Tiderna skrivs av TIDER=<mapp> till slut-washington.json. Replikernas längder: washington_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::{bild, flyter, krus}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, washington::{fontan, sitter, spegelbild, ungbild, vatten, vila, Djur, BG_FAS, GASEN, TVATTEN}, washington_matt::*, washington_rader::*, washington_vag::vagbana, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{bild, flyter, krus}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, washington::{fontan, sitter, spegelbild, ungbild, vatten, vila, Djur, BG_FAS, GASEN, SJUNK, TVATTEN}, washington_matt::*, washington_rader::*, washington_vag::vagbana, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -106,7 +106,7 @@ impl SlutWashington {
         if i == 0 { sitter(&mut p, 1.); let upp = if hel { -11. * fonster3(t, T_NICK - 0.2, 1.6) } else { 0. }; p.v.push(("ben-fram", upp)); p.v.push(("ben-fram-bort", upp)); }
         let skala = 1. + if hel { 0. } else { 0.06 * bump(t, ORD[2 * i] - 0.25, 0.45) };
         let blinkar = [2.6 + f, 7.3 + f, 12.9 + f, K_HEL + 0.6 + 0.3 * f, K_HEL + 3. + 0.2 * f]; let g = if hel { [-1., 12.] } else { gul(2 * i, t, s) };
-        fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].wa_fri(1. - blink(t, &blinkar), g, i == 0, &p, ctx)}</g>)
+        fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1] + if i == 0 { 1000. * SJUNK / TVATT_H } else { 0. })}>{self.djur[i].wa_fri(1. - blink(t, &blinkar), g, i == 0, &p, ctx)}</g>)
     }
     /// en liten rund damm med mitten på x, `b` m bred
     fn dammen<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, b: f64) -> Svgr<'a> {

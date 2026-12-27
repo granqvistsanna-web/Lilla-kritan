@@ -5,15 +5,15 @@ rendering 1099 frames
 stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
-frames 110/1099 (10%) 11.5s
-frames 220/1099 (20%) 14.6s
-frames 330/1099 (30%) 17.1s
-frames 440/1099 (40%) 18.4s
-frames 550/1099 (50%) 20.5s
-frames 660/1099 (60%) 23.8s
-frames 770/1099 (70%) 28.3s
-frames 880/1099 (80%) 35.2s
-frames 990/1099 (90%) 39.6s
-frames 1099/1099 (100%) 43.9s
-wrote film/berlin-stenbjornen-snabb.mp4 in 51.8s
-film/berlin-stenbjornen-snabb.mp4 frames 0..1099 (0.00s..36.63s) 960x540 in 51.9s
+frames 110/1099 (10%) 2.7s
+frames 220/1099 (20%) 3.6s
+frames 330/1099 (30%) 4.8s
+frames 440/1099 (40%) 6.6s
+frames 550/1099 (50%) 8.9s
+frames 660/1099 (60%) 10.0s
+frames 770/1099 (70%) 11.1s
+frames 880/1099 (80%) 12.8s
+frames 990/1099 (90%) 14.5s
+frames 1099/1099 (100%) 16.3s
+wrote film/berlin-stenbjornen-snabb.mp4 in 17.1s
+film/berlin-stenbjornen-snabb.mp4 frames 0..1099 (0.00s..36.63s) 960x540 in 17.1s

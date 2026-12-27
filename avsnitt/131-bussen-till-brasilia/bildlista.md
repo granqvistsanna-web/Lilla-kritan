@@ -6,21 +6,23 @@ Listan visar vad manuset kräver och vad som är valt. Djuren följer [`djurdock
 
 **Ingen vit kant inne i djuren** (Sanna 27/12): dockarken beställs med vit kant bara runt varje dels ytterkant, och delarna läggs i `sjalvkant` mot allt de kan ligga över. Provbild per docka i vila och i två ytterlägen.
 
+Allt samlat: [kontaktark.jpg](kontaktark.jpg).
+
 | # | Typ | Vad | Val |
 |---|---|---|---|
 | 1 | Djur, förlaga och dockark | tukanen i profil åt vänster: svart kropp med vit haklapp, huvud, den stora orange näbben i två delar (över och under), stjärt, ett ben | ☑ förlaga a, dockark v2 (näbben i två halvor). [Prov](dockor/tukan/prov.jpg) |
 | 2 | Djur, förlaga och dockark | kapybaran i profil åt vänster: rund brun kropp, huvud med trubbig nos, öra, framben och bakben. Också sittande, med alla fyra tassarna synliga | ☑ förlaga b, dockark v2. Bara sittande. Halsen är ifylld bakom huvudet (`dockor/bygg.py`). [Prov](dockor/kapybara/prov.jpg) |
 | 3 | Djur, en bild | den lilla fågeln i profil, stående: gul mage, grått huvud, olivbrun rygg. Kopieras till två | ☑ variant 1, ögat ritas i kod. [Bild](dockor/fagel/fagel.png) |
 | 4 | Bakgrund | stor blå himmel med vita moln, röd jord, låg trädrand. Speglas skarvfritt | ☑ variant 2, provad spegelvänd bredvid sig själv. Molnen ligger som egna lager. [Bild](lager/brasilia.jpg) |
-| 5 | Lager | gatan vid vägen in: låga vita hus med mjuka bågar, mangoträd med frukter, gula träd utan blad, fönstret med korgen små bröd | ☐ |
-| 6 | Lager | tukanens träd: täta mörkgröna blad, små röda frukter, en bar gren, muren | ☐ |
+| 5 | Lager | gatan vid vägen in: låga vita hus med mjuka bågar, mangoträd med frukter, gula träd utan blad, fönstret med korgen små bröd | ☑ arken husrad (variant 1, bottenvåningen bortklippt i `lager/klipp.py`), trad (variant 2) och fonster (variant 2, djup bräda som korgen står på). [Husen](lager/husrad.png), [mangoträdet](lager/mangotrad.png), [fönstret](lager/fonster.png), [korgen](lager/korg.png) |
+| 6 | Lager | tukanens träd: täta mörkgröna blad, små röda frukter, en bar gren, muren | ☑ ark tukantrad, variant 1. Frukten längst ut på kvisten är borttagen ur bilden och ritas i kod. [Trädet](lager/tukantrad.png), [grenen](lager/gren.png) |
 | 7 | Katedralen | de vita böjda pelarna som går ihop på mitten och öppnar sig upptill, glas i blått, grönt och vitt mellan dem. Inga statyer, inget kors. Också ikonen | ☑ katedralen variant 1. [Bild](lager/katedral.png) |
 | 8 | Bron | den långa bron med tre vita bågar som går snett över brobanan, i tre delar så att bågarna kan komma en i taget. Också hela bron liten, långt bort | ☑ ark bro, variant 1. En [båge](lager/bage.png), höjd 1,6 gånger i `lager/klipp.py`, används tre gånger. Brobanan och tre moln ligger på samma ark |
 | 9 | Lager | sjön: blank vattenyta, palmer, strand med högt gräs och vasstrån | ☑ ark strand, variant 1 (höga palmen, vasstrået lutar åt vänster). Vattnet ritas i kod. [Vasstrået](lager/vasstra.png) |
-| 10 | Fikapausen | ostbrödet, mangon på sin kvist, sjön med de tre små bågarna | ☐ |
+| 10 | Fikapausen | ostbrödet, mangon på sin kvist, sjön med de tre små bågarna | ☑ ark fika, brödet och mangon ur variant 2, sjön ur variant 1. De tre små bågarna ritas i kod. [Brödet](lager/ostbrod-fika.png), [mangon](lager/mango-fika.png), [sjön](lager/sjo-fika.png) |
 | 11 | Kod | frukten som rullar ner i gapet när tukanen kastar huvudet bakåt, glaset som lyser och glittrar, ångan, fåglarnas hopp, kapybarans blinkning och gäspning (ansiktet ritas i kod) |  |
 | 12 | Nallen | tittar, ler och vinkar (`arm`). Seriens klipp, inget nytt |  |
-| 13 | Karta | introts världskarta: vägen till Brasilien. Kolla att Sydamerika syns i 124:s karta | ☐ |
+| 13 | Karta | introts världskarta: vägen till Brasilien. Kolla att Sydamerika syns i 124:s karta | ☑ den vanliga kartan, punkten (0,3375, 0,70) ligger rätt i Sydamerika. Ingen egen karta behövs |
 | 14 | Miniatyr | kapybaran stor med en liten gul fågel på huvudet | ☐ |
 
 ## Prompterna
@@ -121,4 +123,20 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain white background. Draw a sheet with exactly four separate things for layering in a toddler picture book, side by side in one row, well apart, not touching, all completely inside the picture, all standing straight up with flat bottoms, seen straight from the side. 1) one big friendly mango tree with a short, thick, straight brown trunk and one very big, wide, round, dense, soft crown in deep green with a few big soft rounded lighter green shapes, and nine big plump mangoes hanging clearly in the crown on short stems, each mango a soft rounded drop shape in warm yellow orange with a red blush. 2) one tree in full bloom without a single leaf: a slim, slightly crooked grey brown trunk with a few simple bare branches, and on them one airy, wide, soft rounded crown made only of big soft clear sunny yellow blossom clouds, with some of the branches showing between them. 3) one small low savanna tree with a thin crooked brown trunk and three flat soft olive green tufts. 4) one low, wide, round bush in soft olive green. Completely matte like dry chalk, no shine, no glossy highlights. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no grass, no shadow, no animals, no faces, no text.
+```
+
+### Fonster
+
+`kritans-resa-brasilia-fonster/scene-01`, 16:9, referens: `avsnitt/124-bussen-till-paris/lager/original/3-fonster.jpeg`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain light green background. Draw a sheet with exactly two separate things for layering in a toddler picture book, side by side, well apart, not touching, both completely inside the picture, both seen exactly straight from the front. Left, very large: one wide open window opening with a softly rounded arched top in a thick smooth white frame, a calm plain dusty blue room behind the opening with nothing in it, and a thick, deep, straight white window sill along the whole bottom. The window is completely empty. Right: one low, wide, simple woven basket in warm honey brown with only a few broad simple weave bands, seen straight from the side, heaped with seven small, plump, round golden buns, clearly bigger than in real life, smooth and slightly bumpy, warm golden yellow with soft light brown tops. Completely matte like dry chalk, no shine, no glossy highlights. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no curtains, no shutters, no wall, no cloth, no shadow, no animals, no faces, no text.
+```
+
+### Fika
+
+`kritans-resa-brasilia-fika/scene-01`, 16:9, referens: `avsnitt/124-bussen-till-paris/lager/original/9-fika.jpeg`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain flat light pink background. Draw a sheet with exactly three separate things for a toddler picture book, in one row, well apart, not touching, all completely inside the picture. 1) large: one single, small, plump, round golden cheese bun seen straight from the side, a little wider than it is tall, with a flat bottom, warm golden yellow with a soft light brown top, a softly bumpy crust and two tiny soft cracks. 2) large: one big plump mango hanging straight down from a short brown twig, a soft rounded, slightly lopsided drop shape in warm golden yellow with a big soft red blush on one shoulder, and exactly two long, simple, pointed oval deep green leaves on the twig, one to each side. 3) large: one calm little lake seen a little from above, one long, wide, smooth, soft bean-shaped surface of clear blue water, about twice as wide as it is tall, with two or three broad lighter blue bands, and a narrow, soft, even edge of light warm sand all around it, a little wider at the front. Completely matte like dry chalk, no shine, no glossy highlights. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no plate, no cheese, no trees, no grass, no bridge, no boats, no shadow, no animals, no faces, no text.
 ```

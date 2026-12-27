@@ -78,6 +78,8 @@ def matt(typ, **k): f = H / 'matt.json'; j = json.loads(f.read_text()) if f.exis
 @ark
 def batar(): ut('8-batar.jpeg', 24, ['segelbat', 'traebat'], hal=300, kontur=5)
 @ark
+def kanalbat(): ut('15-kanalbat.jpeg', 24, ['kanalbat'], hal=300, kontur=5)
+@ark
 def fargade(): ut('9-fargade.jpeg', 26, ['fargade'], kontur=7)
 @ark
 def fika(): ut('10-fika.jpeg', 22, ['wienerbrod', 'prastkrage', 'fat'], hal=900, kontur=5)

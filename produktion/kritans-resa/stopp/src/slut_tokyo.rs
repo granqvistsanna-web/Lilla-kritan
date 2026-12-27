@@ -73,7 +73,7 @@ impl SlutTokyo {
         let xb = buss_x(t) as f32;
         if (K_NARA..K_HEL).contains(&t) { vec3(xb - 0.045, 0.165, 0.33) }
         else if (K_HEL..K_NALLE).contains(&t) { vec3(hel_x(self.ute.f as f64) as f32, 0.22, HEL_D) }
-        else if t >= K_NALLE { vec3(xb + K1[0] - 0.012, K1[1], 0.215) }
+        else if t >= K_NALLE { vec3(xb + K1[0] - 0.012, K1[1], 0.232) }
         else { vec3(kam_x(t) as f32, K0[1], K0[2]) }
     }
     /// foten på marken i bild och px per meter där

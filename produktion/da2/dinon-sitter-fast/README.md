@@ -82,3 +82,11 @@ bash produktion/da2/dinon-sitter-fast/rendera-snabb.sh
   - `window.DBG` sist i `film.js`: mätning från node med filmens egna namn (`node strip.mjs --js "uttryck"`).
 - De svagt inspelade replikerna (a05, a06, a15, b01, b08, c01, c04b) lyfts i mixen, sist i `film.js`. Tagningarna är orörda.
 - `strip.mjs` gör täta bildremsor direkt ur scenen, utan rendering: `node strip.mjs namn "a:b:steg" [kolumner] [bredd]`, till `st/` i mappen där den körs.
+
+## Sannas punkt 27/12, 1:04 (`dinon-sitter-fast-snabb-j6.mp4`)
+
+*"turn to look at camera"*. När Malin säger *"Rosa dinon sitter fast. Kan du hjälpa till, lilla dinon?"* vänder båda ansiktet mot tittaren (`MOT` i scen 10). Lilla dinon nickar mot kameran i närbilden och tittar sedan ner på rosa dinon igen. Tider, röst och ljud är orörda.
+
+## Inget vajar i bakgrunden (27/12)
+
+Sanna: *"Stäng av vajandet i träd, gräs och växter i Dinoland 2, 3 och 5 också, som i 4:an"*. `DALEN.vind(0)` i `film.js`, och avsnittets egna växter rör sig inte längre av sig själva. Det som händer i berättelsen är kvar: gräset och blommorna skakar till när det dunkar i marken. Tider, röst och ljud är orörda. Film: `dinon-sitter-fast-snabb-j6.mp4`.

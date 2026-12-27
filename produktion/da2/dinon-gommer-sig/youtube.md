@@ -2,11 +2,11 @@
 
 **UTKAST, inte sett av Sanna än. Inget är uppladdat.**
 
-**Film:** `dinon-gommer-sig-dalen.mp4` (förhandsvisning i 960 × 540, 3:54 med prenumerera-kortet). Slutfilmen i 1920 × 1080 är inte renderad än.
+**Film:** `dinon-gommer-sig-omg8.mp4` (förhandsvisning i 960 × 540, 4:31 med prenumerera-kortet). Slutfilmen i 1920 × 1080 är inte renderad än.
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Kapitlen är mätta på klippen i `dinon-gommer-sig-dalen.mp4`**, minst 10 s, det första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det. **Kapitlen är för gamla:** den senaste filmen är `dinon-gommer-sig-omg7.mp4` (4:31, fler rundor kurragömma), så tiderna mäts om när Malins nya rader är inspelade (28/12).
+**Kapitlen är mätta på klippen i `dinon-gommer-sig-dalen.mp4`**, minst 10 s, det första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det. **Kapitlen är för gamla:** den senaste filmen är `dinon-gommer-sig-omg8.mp4` (4:31, fler rundor kurragömma), så tiderna mäts om när Malins nya rader är inspelade (28/12).
 
 ## Titel
 ```

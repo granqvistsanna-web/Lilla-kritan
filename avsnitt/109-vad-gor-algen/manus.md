@@ -13,7 +13,7 @@ Idé: Sanna 2026-12-23 (*"simpler approach"*, *"clean off white paper bg"*, *"ki
 | 3 · Röst | inspelad 2026-12-23 (Eleven v4, Malin, hela manuset i en tagning, 84,4 s), delad i 59 filer i `assets/ljud/roster/vad-gor-algen/`, 80,2 s tal. Whisper och en fonemmodell: rätt ord i alla, ä-orden uttalas rätt (whisper skriver *Jesper* för *gäspar*, ljuden är rätt: *jespar*). Ingen fil börjar eller slutar mitt i ett ord. **Omgjorda med grannraderna:** 21 och 31 (otydliga i tagningen), 42 och 58 (nästan viskade). Tretton svaga rader är höjda 0,4–6 dB. Ingen har lyssnat: 57 *Gäspar.* är fortfarande luftig. **Väntar på Sanna** | `produktion/ljud-original/roster/vad-gor-algen/` (`tagning-1.mp3`, `omtagningar/`, `ersatta/`), [`ljud/provlyssna-109-rost.m4a`](ljud/provlyssna-109-rost.m4a) (2:19) |
 | 4 · Ljud | genomgången 2026-12-23: **allt finns i ljudbanken, inga nya ljud**. Bytt ur första förslaget: `brum` (är bussens motor) → `brum-gullig-4b`, `gaspning-1` (tyst fil) → `gaspning-2`, `brum-glad-1`, `-3`, `-5` och `-6` (säger *hello* och *hej*) → bara `-2` och `-4`, `kanin-gullig` → bara `-2` och `-3b` (aldrig `kanin-hej`, `kanin-hejda`), `steg` på stegen → `tra-knarr`. **Musik (förslag):** `gissa-ljudet/glad/gissa-glad-plockig.m4a` lågt under hela filmen (4:13, 76 BPM, räcker utan skarv), halverad när älgen sover. **Väntar på Sanna** | kolumnen *Ljud* under Rader |
 | 5 · Animatik | ✅ godkänd av Sanna 2026-12-23 (*"Godkänn animatiken"*). Byggd 2026-12-23, 3:41, 65 rader och 279 stillbilder ur riggarna, med Malin, ljuden och musiken (ca 18 dB under rösten). På feedbacksidan: [animatik 1](https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/109-1223-1321.mp4). Att veta inför grind 6: *gäspar* är en ny pose av delar som redan finns, sandhögen är lånad från 103, märkena har fem pastellfärger (gult, persika, mint, ljusblått, lila), äpplet ligger framför älgen så att den går fram till det. | [`storyboard/`](storyboard/storyboard.md) (`rader.mjs`, `bygg.mjs --animatik`, `animatik.mp4`, [`kontaktark.jpg`](storyboard/kontaktark.jpg)) |
-| 6 · Scenen | byggd 2026-12-24 i **fframes** (Sanna: *"frrames"*, och rörelserna *"Flytta till Rust"*), 3:53. Sannas feedback på förhandsvisningen 13:23 (fem punkter och musiken) är åtgärdad, ny förhandsvisning på feedbacksidan sedan 14:58, väntar på Sanna. Se *Scenen* nedan | [`fframes/`](fframes/) (Rust: `src/alg.rs`, `kaninen.rs`, `marken.rs`, `video.rs`, `kanin.rs`; älgen i `produktion/fframes-bok/src/ella.rs`), [`scener/papperet/`](scener/papperet/) (tiderna i `rader.json`, JS-scenen som facit) |
+| 6 · Scenen | byggd 2026-12-24 i **fframes** (Sanna: *"frrames"*, och rörelserna *"Flytta till Rust"*), 3:53. Sannas feedback på förhandsvisningen 13:23 (fem punkter och musiken) är åtgärdad, ✅ godkänd av Sanna 2026-12-24 (kortet 109 på feedbacksidan). Se *Scenen* och *Slutfilmen* nedan | [`fframes/`](fframes/) (Rust: `src/alg.rs`, `kaninen.rs`, `marken.rs`, `video.rs`, `kanin.rs`; älgen i `produktion/fframes-bok/src/ella.rs`), [`scener/papperet/`](scener/papperet/) (tiderna i `rader.json`, JS-scenen som facit) |
 
 ## Kort
 
@@ -141,6 +141,18 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 - **2:02, *"lower sandlådam make new one flow"*:** ny låg sandlåda ur Google Flow (`assets/rekvisita/sandlada/cut/sandlada-lag.png`), en bräda hög och sedd lite uppifrån. Sandens yta ligger 164 px över marken i stället för 315 (`window.SANDY`), och älgen står fritt bredvid lådans hörn.
 - **3:18, *"better position legs sleeping, maybe sleep on big pillow"*:** älgen hoppar upp på en stor blå golvkudde (ny sak, `rekvisita/golvkudde`), sätter sig och lägger sig på sidan med benen vilande mot kudden (`sover`, `sovY`, `LIGGBEN` i `alg.js`). Märket *sover* är nytaget ur scenen, med kudden.
 - **Musiken** höjd, se *Musik* överst.
+
+## Slutfilmen (2026-12-27)
+
+`film/avsnitt-109.mp4`, 4:00 (240,2 s), 1920×1080, 30 bilder/s, −15,0 LUFS (103: −14,9). Görs med `bash verktyg/rendera-plats.sh bash avsnitt/109-vad-gor-algen/film/satt-ihop.sh`. Väntar på Sanna.
+
+- **Scenen är den godkända filmen**, inte omrenderad: `papperet.mp4` är en full rendering i 1080p. Den gjordes med `MaxPerformance`, som kan ge enstaka felritade rutor, så alla 68 ställen som `kolla-rutor.py` flaggade är granskade: bara rörelser, klipp och studsande märken.
+- **Inget intro**, som 103: titeln står på papperet. **Outrot är prenumerera-kortet** (Sanna 2026-12-22), sommarversionen.
+- **Skarven:** scenen slutar på vitt papper och kortet öppnar ur svart. Scenens sista bildruta står kvar 0,5 s och tonas till svart. Scenens egna 233,0 s är orörda.
+- **Ljudet:** samma höjning hela vägen (+11,6 dB) och en limiter på topparna, i stället för 103:s loudnorm, som höjde de tysta gisspauserna (med musiken) mycket mer än Malin. Ingen har lyssnat på slutfilmen.
+- **Filmkontrollen** (`qa-film.sh`) är ren på alla rader.
+- **Undertexter:** `film/avsnitt-109.sv.srt`, 59 rader.
+- **Miniatyr:** `thumbnail/miniatyr.png` (`node thumbnail/render.mjs`), etiketten och titeln som 103:s, älgen i gungan ur storyboardens bild. Förslag, inte sett av Sanna.
 
 ## Avvikelser från receptet
 

@@ -178,10 +178,12 @@ const OGA: f64 = 0.12;
 /// bollen blir djuret: så långt in i klivet, och så lång tid
 const RESER: f64 = 0.55; const BYTE: f64 = 0.26;
 /// hopkrupen precis när stenen blivit ett djur (0–1): kroppen nere, benen under
-pub fn hukar(p: &mut Pose, u: f64) { for d in ["kropp", "huvud"] { p.glid.push((d, [0., HUK[0] * u])); } p.v.push(("huvud", HUK[1] * u)); for (d, v) in [("ben-fram", HUK[2]), ("ben-fram-bort", HUK[2] + 6.), ("ben-bak", HUK[3]), ("ben-bak-bort", HUK[3] + 6.)] { p.v.push((d, v * u)); p.glid.push((d, [0., HUK[0] * u])); } }
+pub fn hukar(p: &mut Pose, u: f64) { for d in ["kropp", "huvud"] { p.glid.push((d, [0., HUK[0] * u])); } p.v.push(("huvud", HUK[1] * u)); for (d, v, dy) in [("ben-fram", HUK[2], HUK[0]), ("ben-fram-bort", HUK[2] + 6., HUK[0]), ("ben-bak", HUK[3], HUK[4]), ("ben-bak-bort", HUK[3] + 6., HUK[4])] { p.v.push((d, v * u)); p.glid.push((d, [0., dy * u])); } }
 /// platt på stenen med tassarna rakt ut (0–1): kroppen ner på stenen, frambenen framåt, bakbenen bakåt, hakan på stenen
 pub fn platt(p: &mut Pose, u: f64) { p.glid.push(("kropp", [0., PLATT[0] * u])); p.glid.push(("huvud", [PLATT[1] * u, PLATT[2] * u])); p.v.push(("huvud", PLATT[3] * u));
-    for (d, v, dy) in [("ben-fram", PLATT[4], PLATT[6]), ("ben-fram-bort", PLATT[4] - 5., PLATT[6]), ("ben-bak", PLATT[5], PLATT[7]), ("ben-bak-bort", PLATT[5] + 5., PLATT[7])] { p.v.push((d, v * u)); p.glid.push((d, [0., dy * u])); } }
+    [("ben-fram", PLATT[4], PLATT[6], PLATT[8]), ("ben-fram-bort", PLATT[4] - 5., PLATT[6], PLATT[8]), ("ben-bak", PLATT[5], PLATT[7], PLATT[9]), ("ben-bak-bort", PLATT[5] + 5., PLATT[7], PLATT[9])].into_iter().for_each(|(d, v, dy, dx)| { p.v.push((d, v * u)); p.glid.push((d, [dx * u, dy * u])); }); }
+/// sträcker på sig: framtassarna fram, baktassarna bak och nosen upp
+pub fn stracker(p: &mut Pose, u: f64) { for d in ["kropp", "huvud"] { p.glid.push((d, [0., STRACK[0] * u])); } p.v.push(("huvud", STRACK[1] * u)); for (d, v, dy) in [("ben-fram", STRACK[2], STRACK[4]), ("ben-fram-bort", STRACK[2], STRACK[4]), ("ben-bak", STRACK[3], STRACK[5]), ("ben-bak-bort", STRACK[3], STRACK[5])] { p.v.push((d, v * u)); p.glid.push((d, [0., dy * u])); } }
 /// stenen som är ett djur: den hopkurade bollen med ett öga (0 = stängt, 1 = öppet), foten på (x, y)
 pub fn boll<'a>(t: f64, x: f64, y: f64, h: f64, oppet: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let w = h * BOLL.1; let a = 1. + 0.012 * (TAU * t / 2.8).sin(); let [ox, oy, r] = BOLL_OGA; let (ox, oy, r) = ((ox - 0.5) * w, (oy - 1.) * h, r * h);
@@ -202,7 +204,6 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
 }
 
 impl StoppFilm {
-    pub fn ka_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> { vagen(djur).iter().map(|v| (v.0.0, v.0.1, self.lag_x + v.1, v.2, v.3)).collect() }
     /// var riggens fot är (lagret), skalan och posen
     fn ka_lage(&self, djur: Djur, t: f64) -> ([f64; 2], f64, Pose) {
         let tt = &self.t; let rs = self.rs(); let mut p = vila(djur, t);
@@ -215,8 +216,8 @@ impl StoppFilm {
             }
             Klipp => {
                 let u = t - tt.kliv[0] - RESER; let huk = 1. - mjuk((u - 0.3) / 0.9); hukar(&mut p, huk);
-                // sträcker på sig: kroppen lutar fram och huvudet upp, sedan ner platt
-                let str = fonster(t, tt.handl + 0.05, tt.handl + 0.75, 0.35); p.hel = -4. * str; p.kring = self.stopp.fot; p.v.push(("huvud", -9. * str)); for d in ["ben-fram", "ben-fram-bort", "ben-bak", "ben-bak-bort"] { p.v.push((d, 4. * str)); }
+                // sträcker på sig med nosen upp, sedan ner platt
+                let str = fonster(t, tt.handl + 0.05, tt.handl + 0.75, 0.35); stracker(&mut p, str);
                 platt(&mut p, mjuk((t - tt.handl - 0.95) / 1.1));
                 p.v.push(("ora", 13. * (TAU * 2.1 * (t - tt.nick)).sin() * fonster(t, tt.nick, tt.nick + 1.3, 0.2) + 9. * (TAU * 2.1 * (t - tt.pop)).sin() * fonster(t, tt.pop + 0.3, tt.pop + 1.1, 0.2)));
                 ([self.lag_x, LIGG_Y], rs, p)

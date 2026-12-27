@@ -6,7 +6,7 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**FÖRHANDSVISNINGEN UTAN RÖST: INTE KLAR.** Den är varken byggd eller kontrollerad (27/12). Så länge det står så här görs bara steg 1–3 under *Efter inspelningen av rösten* (hitta, dela och kontrollera tagningarna), inget bygge och ingen rendering. Den som bygger och granskar förhandsvisningen byter raden till KLAR med datum.
+**FÖRHANDSVISNINGEN UTAN RÖST: INTE KLAR.** Hela filmen med text är ihopsatt och granskad (27/12 kl. 17.25, `film/avsnitt-129-forhandsvisning-text.mp4`, 4:55), men två rättningar återstår: dammen dyker upp plötsligt i skarven vid 26,8 s, och närbilden på tågets nos (1:03) står helt still i 3,1 s. Båda är rättade i koden och väntar på bygge 4. Så länge det står INTE KLAR här görs bara steg 1–3 under *Efter inspelningen av rösten* (hitta, dela och kontrollera tagningarna), inget bygge och ingen rendering.
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Blomregnet som stora ögonblick och de röda lyktorna som slutplats gäller. Rösten är godkänd för en inspelning och ligger i inspelningskön 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Ändra inte `rost-*.txt`.
 
@@ -18,7 +18,7 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 - **Karpens mun ritas i kod**, stängd och gapande. Bara munnen bryter ytan, resten syns genom vattnet. De två andra karparna glider förbi under ytan.
 - **Tåget** är nosen, två vagnar och nosen åt andra hållet. Det står bakom perrongen och taket hela tiden, går aldrig genom dem, och är borta på 2,5 s. Rad 15 kommer när den sista vagnen är ute.
 - **Blomregnet:** 24 stora kronblad i luften (17–19 syns bredvid nallen i de tysta sekunderna), 7–10 s på väg ner, utanför fönstret. Ett landar på fönsterbrädan och ligger kvar i slutet.
-- **Risbollen** syns före pausen på ett fat i ett husfönster, i slutet av vägen in.
+- **Risbollen** syns före pausen på ett fat i ett husfönster, i huset efter fågelns mur.
 - **Introts karta** saknade Japan. Öarna är inlagda i en egen kopia (`varldskarta-tokyo.jpg`), som Madagaskar i 123.
 - **Tågets signal och svisch** är byggda ur vårt eget bibliotek (`ljud/README.md`). Openverse tog inte emot fler sökningar 27/12.
 
@@ -28,13 +28,13 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 **Val i bilderna:** karpens skäggtömmar är borta (de såg ut som tänder). Risbollen står i `lager/rishus.png`, husradens mittersta hus med dörren utbytt mot ett öppet fönster. Den ensamma grenen kommer fram bakom ett hus på andra sidan muren, så att den avsågade änden inte syns.
 
-**Bygget väntar på klartecken från huvudsessionen (27/12 kl. 13.15).** 126, 127, 128 och 129 byggs tillsammans: `CARGO_INCREMENTAL=0 cargo build --release` i `stopp/` och sedan i `nalle-flow/fika/`, genom `rendera-plats.sh`, med minst 20 GB ledigt. Alla lager, dockorna och fikans konturer är inlagda. Koden är ändrad sedan den kompilerades senast. **Sanna vill se blomregnet så fort det går**, så ordningen sedan är:
-1. Stillbilder och en kort provbit av stopp 4, ca 14–32 s in i delen. Titta, rätta, visa Sanna.
-2. `python3 avsnitt/129-bussen-till-tokyo/intro/bygg.py` och `TOKYO` i `nalle-flow/intro/src/lib.rs`. Sedan fikan, slutet, ljudet och förhandsvisningen med text.
+**Bygge 1, 2 och 3 är klara (27/12).** Alla sju delar och introt är renderade med `kresa-stopp`, `kresa-fika` och `kresa-intro` därifrån, och `FIKA` stämmer (76,43 s). Inget `Compilation took longer` i loggarna.
 
-**Ändrat efter skisser av stoppen (27/12):** karpen är mindre (360), dammen går ner under fönstrets kant, bara munnen är över ytan, och bron står på två grästungor vid den bortre stranden. Fågelns näbb når blommans mitt (`DRICK`). Träden står på gräs, även i klippen utifrån. Perrongen är lika lång som taket. **Inga hus vid vattnet** (Sanna 27/12 om 127): husraden slutar innan dammen börjar, och bron i återblicken står på marken på var sida om sin lilla damm. Kolla dammen på stillbilderna efter bygget.
+**Rättat under granskningen:** perrongen följer vägen. Bara de två hjärtformade kronbladen används, det böjda såg ut som en månskära. Karpens bubblor stiger bredvid ögat. Bron i fikapausen står på gräs med strandkant. Tre lyktor är flyttade eller borttagna (en stod i en buske, två skars av vallen och muren). Den tunna grå springan vid horisonten i klippen utifrån är borta. Kronbladet på brädan syns helt i sista bilden på nallen. **I koden, syns först efter bygge 4:** vägen in ritar hela karpens landskap (`karpens` i `tokyo_vag.rs`), så att dammen är där redan före klippet. Kameran kryper in 4 % på tågets nos medan Malin frågar.
 
-**Inte kontrollerat än:** inget är sett i en scen, ingen har lyssnat på ljudet, och nallens mjukare ögon (Sanna 27/12, påslagna i `lagg-pa-tokyo.py`) är inte sedda i den här filmen.
+**Ändrat efter skisser av stoppen (27/12):** karpen är mindre (360), dammen går ner under fönstrets kant, bara munnen är över ytan, och bron står på två grästungor vid den bortre stranden. Fågelns näbb når blommans mitt (`DRICK`). Träden står på gräs, även i klippen utifrån. Perrongen är lika lång som taket. **Inga hus vid vattnet** (Sanna 27/12 om 127): husraden slutar innan dammen börjar, och bron i återblicken står på marken på var sida om sin lilla damm.
+
+**Inte kontrollerat:** ingen har lyssnat på ljudet, det är bara mätt. Rörelserna är sedda i täta stillbilder (6 per sekund), inte i uppspelning.
 
 **Efter inspelningen av rösten** (schemalagt 28/12 kl. 22.30, `128-129-malin-28-dec`, Sanna 27/12: *"Ja, schemalägg"*; andra sessioner gör inte stegen). Steg 4–9 görs bara om förhandsvisningen utan röst står som KLAR överst i LÄGE. Gör inget av det här förrän alla fem tagningarna finns. Allt körs från repots rot.
 
@@ -87,11 +87,11 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | ✅ gjorda 27/12, inte provade i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
+| 2 · Lager, djur och saker | ✅ gjorda 27/12 och sedda i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | **i inspelningskön 28/12**, körningen kl. 16.30. Fem tagningar, 1 928 tecken. Omtagningar kräver ett nytt ja från Sanna | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
-| 5 · Ljud | inte börjat. `blubb-3` och `-4` (CC0), `tag-tjoff`, `sus`, `fagel-pip`, `pling` finns. Lyssna på `tag-tjoff` först: tåget ska susa, inte tuffa | |
-| 6 · Förhandsvisning | scenerna är skrivna i fframes som 124 men inte byggda med bilderna än. Väntar på klartecken att bygga | `stopp/src/tokyo*.rs`, `slut_tokyo.rs`, `nalle-flow/rendera-tokyo.sh` |
+| 5 · Ljud | `ljud/bygg-tokyo.py` ligger på filmen, utan röst: 4:55, −14,9 LUFS, toppar −2,4 dB, alla 61 rader utan krockar. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. Ingen har lyssnat | |
+| 6 · Förhandsvisning | hela filmen med text är ihopsatt och granskad 27/12, 4:55. Två rättningar (vägen in, tågets nos) väntar på bygge 4 | `film/avsnitt-129-forhandsvisning-text.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh` |
 
 ## Kort
 
@@ -307,8 +307,9 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - En sann sak vid varje stopp, se tabellen. ✅
 - Körsbärsträden avslöjas inte före stopp 4 (en ensam gren utan namn vid stopp 3), och lyktorna syns bara i introt och slutet. ✅
 - Karpen och glasögonfågeln har inte varit med i någon tidigare resa eller något tidigare förslag. Sparven är Berlins. ✅
-- Fikapausens tre saker har glidit förbi utan namn: bron och tallen vid karpens damm. **Risbollen har inte synts före pausen:** lägg den på ett fat i ett fönster vid vägen in eller stopp 2 när lagren görs. ⚠️
+- Fikapausens tre saker har glidit förbi utan namn: bron och tallen vid karpens damm. Risbollen ligger på ett fat i ett öppet fönster i huset efter fågelns mur, strax före pausen. Den syns tydligt till höger om nallen. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Inga tecken eller text på tåg, lyktor och hus, inga maskotar, inga tempel. ✅
 - Malin efter handlingen: 07 och 21 kommer 0,6 s in, 15 när tåget är borta, 43 en sekund in i blomregnet. ✅
 - Namnen: karpen fem gånger med fikapausen (06, 07, 10, 37, 49), körsbärsträden fyra (41, 44, 46, 52). ✅
-- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt karpen vid vattenytan, tåget mot perrongtaket och blombladet som landar på fönsterlisten.
+- Inget går genom något: karpen vid ytan, tåget mot perrongtaket och stolparna, näbben i blomman, muggen och kronbladet som landar är sedda i täta bilder. ✅
+- Skarvarna mellan delarna är sedda bild för bild: alla går ihop utom vägen in mot karpen, där dammen dök upp (rättat i koden, väntar på bygge 4). ⚠️

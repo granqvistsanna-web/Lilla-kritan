@@ -69,7 +69,7 @@ fn vagen_fram<'a>() -> Svgr<'a> { fframes::svgr!(<g><rect x="-900" y="829" width
 /// huset med det öppna fönstret, där korgen med ostbröden står
 fn brodhus<'a>(x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let [_, y, h, w] = BRODHUS; if !(-600. ..2800.).contains(&x) { return Svgr::empty(); }
-    let fh = 0.68 * h; let (fx, fy) = (x, y - 0.17 * h); let kh = 0.33 * fh;
+    let fh = 0.68 * h; let (fx, fy) = (x, y - 0.17 * h); let kh = 0.42 * fh;
 fframes::svgr!(<g>{vitthus(x, y, w, h)}{bild(FONSTER, fx, fy, fh, false, ctx)}{bild(KORG, fx, fy - BRADA * fh, kh, false, ctx)}</g>)
 }
 /// ett lågt vitt hus med rundade hörn och en blå list nertill, (x, y) = mitten nertill

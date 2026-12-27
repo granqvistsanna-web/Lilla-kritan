@@ -5,15 +5,15 @@ rendering 954 frames
 stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1197 (ska vara < 0)
-frames 96/954 (10%) 4.4s
-frames 191/954 (20%) 6.2s
-frames 287/954 (30%) 7.4s
-frames 382/954 (40%) 9.3s
-frames 477/954 (50%) 11.1s
-frames 573/954 (60%) 15.5s
-frames 668/954 (70%) 17.7s
-frames 764/954 (80%) 21.9s
-frames 859/954 (90%) 23.2s
-frames 954/954 (100%) 24.3s
-wrote film/stockholm-bavern-snabb.mp4 in 25.7s
-film/stockholm-bavern-snabb.mp4 frames 0..954 (0.00s..31.80s) 960x540 in 25.7s
+frames 96/954 (10%) 3.5s
+frames 191/954 (20%) 5.0s
+frames 287/954 (30%) 6.2s
+frames 382/954 (40%) 7.6s
+frames 477/954 (50%) 9.3s
+frames 573/954 (60%) 10.6s
+frames 668/954 (70%) 12.2s
+frames 764/954 (80%) 13.7s
+frames 859/954 (90%) 15.3s
+frames 954/954 (100%) 16.7s
+wrote film/stockholm-bavern-snabb.mp4 in 17.4s
+film/stockholm-bavern-snabb.mp4 frames 0..954 (0.00s..31.80s) 960x540 in 17.4s

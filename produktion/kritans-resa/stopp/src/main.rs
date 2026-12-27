@@ -38,6 +38,14 @@ fn main() -> ExitCode {
     if let Some(i) = ["duvan", "katten", "karusellen", "tornet"].iter().position(|n| *n == val) { return kor(&kresa_stopp::paris_vag::Paris::new(i)); }
     if val == "vagen-in-paris" { return kor(&kresa_stopp::paris_vag::VagenInParis::new()); }
     if val == "slut-paris" { let f = kresa_stopp::slut_paris::SlutParis::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 130, src/washington_vag.rs
+    if let Some(i) = ["tvattbjornen", "vitahuset", "gasen", "washingtontornet"].iter().position(|n| *n == val) { return kor(&kresa_stopp::washington_vag::Washington::new(i)); }
+    if val == "vagen-in-washington" { return kor(&kresa_stopp::washington_vag::VagenInWashington::new()); }
+    if val == "slut-washington" { let f = kresa_stopp::slut_washington::SlutWashington::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 131, src/brasilia_vag.rs
+    if let Some(i) = ["tukanen", "katedralen", "trebagsbron", "kapybaran"].iter().position(|n| *n == val) { return kor(&kresa_stopp::brasilia_vag::Brasilia::new(i)); }
+    if val == "vagen-in-brasilia" { return kor(&kresa_stopp::brasilia_vag::VagenInBrasilia::new()); }
+    if val == "slut-brasilia" { let f = kresa_stopp::slut_brasilia::SlutBrasilia::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
     // 129, src/tokyo_vag.rs
     if let Some(i) = ["karpen", "taget", "glasogonfageln", "korsbarstraden"].iter().position(|n| *n == val) { return kor(&kresa_stopp::tokyo_vag::Tokyo::new(i)); }
     if val == "vagen-in-tokyo" { return kor(&kresa_stopp::tokyo_vag::VagenInTokyo::new()); }

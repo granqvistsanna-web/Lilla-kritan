@@ -42,6 +42,7 @@ pub const VASS_LAG_LITEN: Bild = ("kopenhamn-vass-lag-liten.png", 0.9786);
 pub const BO: Bild = ("kopenhamn-bo.png", 2.0588);
 pub const TRAEBAT: Bild = ("kopenhamn-traebat.png", 3.9961);
 pub const SEGELBAT: Bild = ("kopenhamn-segelbat.png", 0.9323);
+pub const KANALBAT: Bild = ("kopenhamn-kanalbat.png", 2.1124);
 pub const BROKLAFF: Bild = ("kopenhamn-broklaff.png", 6.1583);
 pub const BROKLAFF_LITEN: Bild = ("kopenhamn-broklaff-liten.png", 6.1579);
 pub const BROTORN: Bild = ("kopenhamn-brotorn.png", 0.6132);

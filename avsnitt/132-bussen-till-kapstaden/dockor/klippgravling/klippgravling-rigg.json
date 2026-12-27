@@ -1,0 +1,91 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-fram",
+  "ben-bak",
+  "huvud",
+  "ora"
+ ],
+ "kopplad": {
+  "ora": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-fram-bort": {
+   "fil": "cut/klippgravling-ben-fram-bort.png",
+   "vridpunkt": [
+    409.1,
+    576.5
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/klippgravling-ben-bak-bort.png",
+   "vridpunkt": [
+    658.8,
+    550.4
+   ]
+  },
+  "kropp": {
+   "fil": "cut/klippgravling-kropp.png",
+   "vridpunkt": [
+    614.9,
+    469.5
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/klippgravling-ben-fram.png",
+   "vridpunkt": [
+    479.1,
+    602.5
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/klippgravling-ben-bak.png",
+   "vridpunkt": [
+    749.3,
+    573.7
+   ]
+  },
+  "huvud": {
+   "fil": "cut/klippgravling-huvud.png",
+   "vridpunkt": [
+    421.5,
+    394.0
+   ]
+  },
+  "ora": {
+   "fil": "cut/klippgravling-ora.png",
+   "vridpunkt": [
+    378.9,
+    289.8
+   ]
+  }
+ },
+ "oga": [
+  [
+   220,
+   342,
+   23
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   292,
+   446,
+   26
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

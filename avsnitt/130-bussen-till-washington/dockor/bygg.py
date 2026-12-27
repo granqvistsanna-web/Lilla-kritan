@@ -58,7 +58,7 @@ def gas():
     """delarna ur ark-v2 (hel, rund kropp). Halsens nedre ände tonas ut över bröstet, så att ingen linje syns där. vatten: riggens y där vattnet når när hon simmar"""
     k = 2.2; P = karta(k, (352, 194)); D_ = lambda x, y, rx, ry, px, py, s=1., **e: d(x, y, (rx, ry), P(px, py), k * s, **e); ben = lambda x, y, **e: D_(577, 293, 585, 266, x, y, .93, bit='ben', **e)
     D = {'ben-bort': ben(327, 278, mork=.84), 'ben': ben(358, 290), 'kropp': D_(507, 113, 507, 113, 379.5, 224.5, .95), 'huvud': D_(114, 187, 135, 262, 271.5, 190, .92), 'vinge': D_(336, 275, 255, 260, 315, 185, .91)}
-    PUNKTER['gas'] = dict(fot=P(342, 363), vatten=P(342, 284))
+    PUNKTER['gas'] = dict(fot=P(342, 363))
     alla = list(D); return D, dict(lager=alla, kant=4, sjalvkant={a: [b for b in alla if b != a] for a in alla}, tona={'huvud': [.96, .8]}, ansikte=dict(pa='huvud', oga=[.52, .15, .042], kind=[.64, .23, .045]),
         poser=[{}, {'huvud': 12, 'vinge': 8, 'ben': 20, 'ben-bort': -20}, {'huvud': -10, 'vinge': -5, 'ben': -20, 'ben-bort': 20, 'bl': 0}])
 def enbild(fil, namn, h, kant, led=1):
@@ -68,5 +68,12 @@ def enbild(fil, namn, h, kant, led=1):
         k = h / max(e[0][0].stop - e[0][0].start for e in ETIK0(J.astype(int), len(namn))[0]); ut = Image.fromarray(np.dstack([J[r], m * 255]).astype(np.uint8)); hh = round(ut.height * k)
         ut = Image.fromarray(KANT0(DL.lagg(ut, dict(hojd=hh, fast=[0, 0], plats=[40, 40])))); ut = ut.crop(ut.getchannel('A').getbbox()); ut.save(H.parent / f'lager/{n}.png', optimize=True); print(n, ut.size)
 def ungar(): enbild('gas/original/ungar-v1.jpeg', ['unge-gar', 'unge-sim'], 560, 8)
+def sover():
+    """den sovande tvättbjörnen till fikapausen: ögat är en ljus, stängd båge på den mörka masken"""
+    enbild('tvatt/original/sover-v1.jpeg', ['tvatt-sover'], 600, 7); from PIL import ImageDraw, ImageFilter
+    f = H.parent / 'lager/tvatt-sover.png'; im = Image.open(f); b, h = im.size; k = 4; m = Image.new('L', (b * k, h * k)); ox, oy, r = .222 * b * k, .485 * h * k, .062 * b * k
+    ImageDraw.Draw(m).arc((ox - r, oy - .75 * r, ox + r, oy + .75 * r), 20, 160, fill=255, width=round(.0125 * b * k)); [ImageDraw.Draw(m).ellipse((ox + s * (r - w) * .94 - w, oy + .342 * (.75 * r - w) - w, ox + s * (r - w) * .94 + w, oy + .342 * (.75 * r - w) + w), fill=255) for s in (-1, 1) for w in (.00625 * b * k,)]
+    m = m.resize((b, h), Image.LANCZOS); im.paste((243, 234, 220, 255), (0, 0), m); im.save(f, optimize=True)
+def nacke(): enbild('gas/original/nacke-v1.jpeg', ['gas-nacke'], 760, 6)
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ('tvatt', 'gas', 'ungar'): bygg(n) if n in ARK else globals()[n]()
+    for n in sys.argv[1:] or ('tvatt', 'gas', 'ungar', 'nacke', 'sover'): bygg(n) if n in ARK else globals()[n]()

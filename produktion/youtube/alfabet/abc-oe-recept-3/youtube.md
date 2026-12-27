@@ -1,6 +1,6 @@
 # YouTube – Kritans ABC Ö
 
-Utkast 2026-12-27, filmen godkänd av Sanna på feedbacksidan (status klar). **Inte uppladdad, laddas upp först på Sannas ord.** Kanal: **lilla kritan**. Fil: `abc-oe-recept-3.mp4` (4:29, ska vara 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
+Utkast 2026-12-27, filmen godkänd av Sanna på feedbacksidan (status klar). **Schemalagd på YouTube 21 jan 2027 kl. 12:00:** https://youtu.be/Kh3Syq_r1hU (uppladdad 2026-12-27, med lägre bakgrundsmusik). Kanal: **lilla kritan**. Fil: `abc-oe-recept-3.mp4` (4:29, ska vara 1920×1080). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` (färgstrimman, "4 min"). Ställ in **Ja, det är gjort för barn**.
 
 Kapitlen är räknade ur scenens repliktider (`LJUD` i `index.html`) och kontrollerade mot ljudet i `abc-oe-recept-3.mp4` 2026-12-27, alla minst 10 s.
 

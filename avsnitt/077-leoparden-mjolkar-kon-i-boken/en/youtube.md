@@ -1,8 +1,8 @@
 # YouTube (engelska) – Avsnitt 077 Milking the Cow in the Book
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en.mp4` (4:48). Miniatyr: `thumbnail/miniatyr-bok-en.png`.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-077-en-qa3.mp4` (4:48), undertexter `film/avsnitt-077-en-qa3.en.srt`. Miniatyr: `thumbnail/miniatyr-bok-en.png`.
 
-**Uppladdad 13 dec 2026, schemalagd 7 jan 2027 09:00:** https://youtu.be/S4iUBKjCQ2E (slutrenderad med fix 5, samma som den svenska: mindre blå skål, den grå kattungen hoppar inte).
+**Uppladdad 27 dec 2026, schemalagd 7 jan 2027 09:00:** https://youtu.be/-Zu6CCjL3ss (Sanna: *"Ja, byt den"*). Ingen mjölk på hinken, "Squirt, squirt… milk!" och kattens hopp borta. Den förra är privat och ur spellistorna, inte raderad: https://youtu.be/S4iUBKjCQ2E (uppladdad 13 dec, slutrenderad med fix 5, samma som den svenska: mindre blå skål, den grå kattungen hoppar inte).
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och leoparden, katten, kattungarna och kon svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång. Spellistor: All episodes och Little Animal Stories, inte Kids songs (`produktion/youtube/kanal-en/publicera-en.md`).
 
@@ -19,7 +19,7 @@ Milking the Cow in the Book 🐄🥛 | Little Animal Stories – the crayon draw
 ## Beskrivning
 
 ```
-A book! Look, a red barn, and there's the leopard. A kitty comes out, but uh-oh, the kitty's bowl is empty. Milk comes from the cow! So the crayon draws something … a bucket! Thank you, crayon! Off to the big field to see the cow. Can we have some milk, cow? Uh-oh, the cow walked away. Oh, I see, the cow wants to eat first! Munch, munch, yummy hay. Now the leopard can milk the cow: squirt, squirt … milk! Whoa, the kitty got some milk too! Back at the barn … who's making that tiny sound? Kittens! The bowl is too small, so the crayon draws a big bowl. Pour, pour … let's count the kitties: one, two, three, four!
+A book! Look, a red barn, and there's the leopard. A kitty comes out, but uh-oh, the kitty's bowl is empty. Milk comes from the cow! So the crayon draws something … a bucket! Thank you, crayon! Off to the big field to see the cow. Can we have some milk, cow? Uh-oh, the cow walked away. Oh, I see, the cow wants to eat first! Munch, munch, yummy hay. Now the leopard can milk the cow! Whoa, the kitty got some milk too! Back at the barn … who's making that tiny sound? Kittens! The bowl is too small, so the crayon draws a big bowl. Pour, pour … let's count the kitties: one, two, three, four!
 
 A crayon picture book in a pop-up book for little kids, about 1–3 years old. The storyteller talks with the leopard, and the leopard, the kitty, the kittens and the cow answer with happy little sounds. Guess along: what is the crayon drawing? Count the kitties to four, say thank you to the crayon and the cow, and wave bye-bye.
 

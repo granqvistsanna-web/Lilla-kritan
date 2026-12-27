@@ -30,19 +30,23 @@ EFTER = {
     "c09-tack-hjalpen": "näbben nuddar rosa dinons nos",
     "c10-plats": "mamman har lagt vingen om rosa dinon",
     "c11-alla-hoppar": "närbilden, alla har hoppat till",
-    "c12-spricker": "ägget har knackat tre gånger och fått en spricka",
-    "c13-fotter": "två fötter har kommit ut och ägget står på bokanten",
+    "c12-spricker": "ägget har knackat, hoppat upp på höjden och fått en spricka nertill",
+    "c13-fotter": "två fötter har kommit ut och ägget står på dem i sanden",
+    "d01-ser-inget": "ägget har börjat springa",
+    "d02-visar-vagen": "rosa dinon har lagt nosen mot ägget",
+    "d03-titta-ut": "det har knackat igen i boet och sprickan på mitten växer",
     "c14-unge": "toppen har lyft och ungen har öppnat ögonen",
     "c15-tittar": "ungen tittar upp på mamman, sedan på rosa dinon",
     "c16-hej-da": "helbilden, rosa dinon vickar på huvudet"
 }
 ms = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'.replace('.', ',')
 tecken = sum(len(f'[{g}] {t}') for _, g, t in rader)
+rader.sort(key=lambda r: REP[r[0]][0])   # filmens ordning (manus 6 flyttade c12 och c13)
 ordn = [r[0] for r in rader]
 L = []
 L.append('# Inspelningslista: Dinoland 7, Dinon hittar ett bo\n')
 skickas = len('\n\n'.join(f'[{g}] {t}' for _, g, t in rader))   # det eleven-tagning.py skickar, med radbrytningar
-L.append(f'Skriven 25/12 ur `rost.txt` och grovfilmen ({ms(T["langd"])}). **Inget är inspelat än.** Replikerna är godkända (*"Ja, godkända"*), och Sanna valde Malin den 28 december, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*, 25/12). Tecknen ligger utanför de andra taken den dagen.\n')
+L.append(f'Skriven 27/12 ur `rost.txt` och grovfilmen ({ms(T["langd"])}). **Inget är inspelat än.** Replikerna är godkända (*"Ja, godkända"* 25/12, *"ja, alla tre replikerna är godkända"* om d01–d03 27/12), och Sanna valde Malin den 28 december, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*, 25/12). Tecknen ligger utanför de andra taken den dagen.\n')
 L.append('## Rösten\n')
 L.append('Malin, `zyfJspwEDo0sxPeFmtsn`, eleven_v4, svenska, stability 0,5: standard i `eleven-tagning.py`. Hon saktas aldrig ner och snabbas aldrig upp.\n')
 L.append(f'En tagning med alla {len(rader)} repliker är {skickas} tecken. Det räcker till en tagning och omtagningar av enstaka repliker, inte till två hela tagningar{"" if 2 * skickas > 2000 else " med marginal"}. Finns tagningen redan: spela inte in igen.\n')
@@ -55,7 +59,7 @@ L.append('| Nr | Fil | Tagg | Replik | Börjar | Uppskattad | Plats | Efter |\n|
 for n, (fid, tagg, text) in enumerate(rader, 1):
     a, b = REP[fid]
     scen_slut = next(s[2] for s in SC if s[1] <= a < s[2])
-    nasta = REP[ordn[n]][0] if n < len(rader) else T['langd'] - 3.5   # sista: före kritringen
+    nasta = min((x[0] for x in REP.values() if x[0] > a), default=T['langd'] - 3.5)   # sista: före kritringen
     plats = min(scen_slut, nasta) - a - 0.3
     k = lambda x: f'{x:.1f}'.replace('.', ',')
     L.append(f'| {n} | `{fid}` | {tagg} | {text} | {ms(a)} | {k(b - a)} s | {k(plats)} s | {EFTER[fid]} |')

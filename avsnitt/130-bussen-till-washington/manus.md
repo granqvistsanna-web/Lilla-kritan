@@ -12,7 +12,17 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **När tagningarna finns:** dela dem vid pauserna till `assets/ljud/roster/bussen-till-washington/` med `verktyg/dela-tagning.py`, kontrollera raderna och kör `python3 langder.py`, som då mäter de riktiga längderna. Bygg sedan om, så får förhandsvisningen Malins röst direkt.
 
-**Byggstopp:** inget är byggt eller renderat. Tills huvudsessionen släpper byggena läggs inga bilder i `stopp/media/` och ingen `pub mod`-rad i de delade filerna. Koden är skriven men inte kompilerad. När det är dags: `python3 produktion/kritans-resa/stopp/klipp-washington.py --media`, `python3 intro/bygg.py --media`, `python3 koppla-in.py`, och sedan bygget.
+**Inkopplad 27/12 kl. 17.20, inte byggd.** 93 bilder ligger i `stopp/media/`, `vita-huset.png` i introts `media/`, och raderna i `stopp/src/lib.rs` och `main.rs`, introts `lib.rs` och fikans `main.rs`. Jämfört med filerna precis före är det bara tillägg. Alla bilder koden nämner finns och ingen har samma mått som en annan bild (`washington.jpg` är 2045×1149, eftersom Tokyos är 2047×1151). Koden är inte kompilerad.
+
+**Bygge 4 (130 och 131 tillsammans, 130 kör):**
+1. 131 är inkopplad. Bygget ställs i renderingskön 27/12 kl. 17.35 och får sin plats efter de fyra första filmernas delar.
+2. Alla tre steg går i samma plats: `bash verktyg/rendera-plats.sh bash avsnitt/130-bussen-till-washington/bygg-4.sh stopp nalle-flow/fika nalle-flow/intro`. Skriptet väntar före varje steg tills ingen rendering använder programmen, kräver 20 GB ledigt och kontrollerar att programmet är nytt. Går ett steg fel behåller det sin plats i 15 minuter: rätta och kör `touch bygg-4.forsok` i avsnittets mapp. Inga `cargo test`, `check` eller `run`, och inget rörs i `target-rust/`.
+3. Stannar det på 130 och det inte går att rätta på några minuter: `python3 koppla-in.py --ur` tar ut raderna (provat 27/12 med 131 inkopplad). På 131: skicka felet till 131 och huvudsessionen, annars `python3 avsnitt/131-bussen-till-brasilia/koppla-in.py alla ut` från repots rot. Ska båda ut tas 131 ut först. På en av de fyra första städerna: skicka felet till huvudsessionen och rör inte filen. Paketet måste gå att bygga senast 28/12 kl. 16.00, då röstkörningarna börjar.
+   Rättat i koden kl. 17.30, efter Tokyos fynd: vägen in ritade bara lyktor, lönnar och hus, så bäcken, träden och trädet med hålet skulle ha dykt upp i skarven till tvättbjörnen. Nu ritar den hela landskapet (`tvattens` i `washington_vag.rs`, som i `tokyo_vag.rs`, bara för saken `"landskapet"`; lyktorna, lönnen och närlagret ritas som förut). Titta på bilderna precis före och efter skarven, på helbilden utifrån och på närlagret i vägen in när delarna är renderade.
+4. Saknas gåsens kackel då: lämna luckan och skriv upp det.
+5. När 130 bygger: ta bort `koppla-in.py` och `bygg-4.sh`.
+
+**Kortet på feedbacksidan:** förhandsvisningen med text får status `pagar`, eftersom Malins röst saknas (besked 27/12): `python3 verktyg/feedback.py video 130 <filmen> --namn "130 Bussen till Washington"` och direkt efter `python3 verktyg/feedback.py status pagar 130`. Kortet får `granska` först när rösten är inlagd efter inspelningen 28/12.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Lönnlövet i stället för pumpan** i fikapausen. Gåsens ungar är små på våren och pumpor finns på hösten, så de passar inte i samma film. Lövet hänger ihop med pannkakan: sirapen kommer från lönnen.
@@ -24,6 +34,12 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **Inga flaggor och inga människor.** Vita huset har ingen flagga på taket och inget staket, bara en låg häck. Ringen av flaggor runt tornet finns inte.
 
 **Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`). **Klart 27/12:** tvättbjörnen och gåsen (`python3 dockor/bygg.py tvatt gas`, delarna ur `ark-v2`). Gåsens hals tonas ut över bröstet utan skugga, och hennes vita fält är sänkta till 222, annars byter kantklippningen färg på dem. `GAS_VATTEN` = 710, ur `dockor/gas/punkter.json`.
+
+**Lagren är klara (27/12):** `python3 lager/klipp.py [ark]` klipper alla lager, `python3 dockor/bygg.py nacke sover` gåsens hals och den sovande tvättbjörnen, och hela samlingen syns i [`kontaktark.jpg`](kontaktark.jpg). Kör `pannhus` sist, den läser husraden, fönstret och pannkakan. Måtten ligger i `lager/matt.json`. `klipp-washington.py` är kört utan `--media`: `washington_matt.rs`, `washington-rutor.json` och kritans konturer finns, bilderna ligger i `lager/media/`.
+
+**Provat som stillbilder i filmens skala, med samma tal som i koden:** stopp 1 (svansen bakom stammen, tassarna på strandkanten, i vattnet och med nöten), stopp 2 (huset vitt mellan träden, sedan helt), stopp 3 (halsen bakifrån ur gräset, gåsen och ungarna vid dammen), stopp 4 (bara spegelbilden medan kronorna döljer tornet, sedan båda) och den sovande tvättbjörnen i hålet. **Inte provat:** vägen in, bilderna utifrån, återblicken, och all rörelse.
+
+**Rättat efter stillbilderna:** kronorna vid tornet glider fortare (`KRON_P` 2,2, annars syntes tornet för tidigt) och den första har fått en stam. Gåsens hals klipps vid marken när den dyker ner, och huvudet duckar djupare. Maskrosorna flyttades från gåsens fötter. Tornet är lika varmt vitt som Vita huset.
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
@@ -38,11 +54,11 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | godkänd av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | pågår. Förlagorna till tvättbjörnen och gåsen är klara, 2 av 17 jobb i Flow | [`bildlista.md`](bildlista.md) med alla prompter |
+| 2 · Lager, djur och saker | klar 27/12, 17 av 17 jobb i Flow | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) med alla prompter |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | i inspelningskön 28/12 | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
 | 5 · Ljud | pågår. Bäcken, fontänen, ungarnas pip och plumsen är byggda ur vårt bibliotek, ingen har lyssnat. Gåsens kackel saknas, Openverse svarar inte än | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | koden är skriven, inte kompilerad. Väntar på bilderna och på att byggena släpps | `stopp/src/washington*.rs`, `slut_washington.rs`, `nalle-flow/fika/src/washington.rs` |
+| 6 · Förhandsvisning | koden är skriven, inte kompilerad. Väntar bara på att byggena släpps | `stopp/src/washington*.rs`, `slut_washington.rs`, `nalle-flow/fika/src/washington.rs` |
 
 ## Kort
 

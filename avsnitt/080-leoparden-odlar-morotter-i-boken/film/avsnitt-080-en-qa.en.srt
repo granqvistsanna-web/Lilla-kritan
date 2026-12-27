@@ -1,0 +1,187 @@
+1
+00:00:00,500 --> 00:00:01,450
+A book!
+
+2
+00:00:04,300 --> 00:00:06,910
+Look, a great big field!
+
+3
+00:00:11,310 --> 00:00:14,330
+There's the leopard! Hello, little leopard!
+
+4
+00:00:16,230 --> 00:00:18,580
+Ooh, what's in the wheelbarrow?
+
+5
+00:00:19,830 --> 00:00:20,950
+A shovel!
+
+6
+00:00:21,830 --> 00:00:22,790
+A rake!
+
+7
+00:00:23,830 --> 00:00:25,430
+And a watering can!
+
+8
+00:00:26,930 --> 00:00:29,970
+Look at the sign! What's growing here?
+
+9
+00:00:33,470 --> 00:00:36,140
+Carrots! Carrots are growing here!
+
+10
+00:00:37,640 --> 00:00:40,260
+Are you going to water the carrots, little leopard?
+
+11
+00:00:42,660 --> 00:00:45,600
+Hmm… what do we need to water them?
+
+12
+00:00:51,500 --> 00:00:53,740
+Yes! The watering can!
+
+13
+00:00:56,240 --> 00:00:57,680
+Sprinkle, sprinkle!
+
+14
+00:01:06,020 --> 00:01:08,700
+Look! The carrots are getting bigger!
+
+15
+00:01:11,500 --> 00:01:15,110
+Oh! Here comes a blue bird! Hi, little bird!
+
+16
+00:01:19,010 --> 00:01:22,130
+Uh-oh! The bird is eating the carrots!
+
+17
+00:01:24,030 --> 00:01:26,870
+No, no, little bird! Shoo, shoo!
+
+18
+00:01:29,270 --> 00:01:31,800
+There. The bird flew away.
+
+19
+00:01:39,700 --> 00:01:42,640
+Oh no! Now there are two birds!
+
+20
+00:01:43,540 --> 00:01:46,120
+A blue bird… and a red bird!
+
+21
+00:01:48,320 --> 00:01:51,280
+No, no, little birds! Shoo, shoo!
+
+22
+00:02:00,380 --> 00:02:03,740
+Every time the leopard looks away, the birds come back!
+
+23
+00:02:05,940 --> 00:02:09,790
+If the birds eat the carrots, the carrots can't grow big.
+
+24
+00:02:14,190 --> 00:02:16,730
+Hmm… what can we do now?
+
+25
+00:02:19,130 --> 00:02:24,490
+Look, the crayon is drawing something with a big hat. What's it going to be?
+
+26
+00:02:28,490 --> 00:02:31,770
+A scarecrow! Here you go, little leopard.
+
+27
+00:02:33,170 --> 00:02:34,530
+Thank you, crayon!
+
+28
+00:02:41,430 --> 00:02:43,710
+Now the birds are staying away!
+
+29
+00:02:48,210 --> 00:02:50,680
+Aww, the birds are hungry.
+
+30
+00:02:52,280 --> 00:02:56,180
+The crayon is drawing something in the tree. Can you guess?
+
+31
+00:03:00,080 --> 00:03:03,360
+A birdseed ball! Here you go, little birds.
+
+32
+00:03:07,060 --> 00:03:10,980
+Now the birds have their own food. Yummy seeds!
+
+33
+00:03:15,980 --> 00:03:19,300
+The sun is going down. Good night, little leopard!
+
+34
+00:03:28,800 --> 00:03:32,060
+It's a new day! Good morning, little leopard!
+
+35
+00:03:36,360 --> 00:03:39,710
+Whoa! Look how big the carrots are!
+
+36
+00:03:43,310 --> 00:03:44,990
+Time to pick the carrots!
+
+37
+00:03:47,090 --> 00:03:50,370
+Up comes the carrot… and into the wheelbarrow!
+
+38
+00:03:52,470 --> 00:03:55,750
+Up comes the carrot… and into the wheelbarrow!
+
+39
+00:04:01,550 --> 00:04:03,310
+Look, it's full!
+
+40
+00:04:05,310 --> 00:04:12,190
+Let's count! One, two, three, four, five. Five carrots!
+
+41
+00:04:13,890 --> 00:04:16,690
+Oh, what a fun day on the farm!
+
+42
+00:04:19,390 --> 00:04:22,910
+What's that, little leopard? Time to take the carrots home?
+
+43
+00:04:25,110 --> 00:04:26,930
+Yes, good idea!
+
+44
+00:04:29,130 --> 00:04:30,420
+Let's say goodbye.
+
+45
+00:04:31,520 --> 00:04:32,890
+Bye, scarecrow!
+
+46
+00:04:34,590 --> 00:04:35,980
+Bye, little birds!
+
+47
+00:04:37,780 --> 00:04:40,740
+And bye-bye, little leopard! See you soon!

@@ -25,6 +25,7 @@ Allt som hör till Köpenhamn är nytt. Bilderna är gjorda i Flow, Nano Banana 
 | 19 | Lager | fatet med tre wienerbröd till bageriets fönster (Sanna 27/12) | `kritans-resa-kopenhamn-kommentarer` 2 | ☑ v1 (`12-fat-wiener.jpeg`) |
 | 20 | Figur | kafékvinnan: kroppen och den vinkande armen. Stilreferens tandläkaren (doktorn B), men en ny person | `kritans-resa-kopenhamn-kafe` 1 | ☑ v1 (`13-kafekvinna.jpeg`). Godkänd av Sanna 27/12. Den vinkande armen är delad i armbågen |
 | 21 | Lager | bageriet omritat med större fönster, tomt (ersätter nr 7) | `kritans-resa-kopenhamn-kiosk` 1 | ☑ v1 (`14-kiosk.jpeg`) |
+| 22 | Lager | kanalens lilla gula motorbåt, utan mast (Sanna 27/12) | `kritans-resa-kopenhamn-kanalbat` 1 | ☑ v1 (`15-kanalbat.jpeg`) |
 
 ## Prompterna
 
@@ -146,4 +147,10 @@ Use the reference for the drawing style and for the kind of person: the same sof
 
 ```prompt
 Redraw exactly the same little brick bakery shop as in the reference: same soft wax crayon and oil pastel drawing without outlines, same colours, same pale mint green copper roof with chimney, same warm red brown brick wall with a few single big bricks, same yellow and cream striped awning, same round-topped dark green door, plain white background, seen exactly straight from the front, one single building, completely inside the picture. Change only this: the shop window is much BIGGER and TALLER, so that a grown-up could stand behind it: it fills most of the wall to the left of the door, from just under the roof almost down to the ground, with a cream white frame. The striped awning is shorter in height and sits high up, right under the roof edge, and covers only the very top of the window. Inside the window there is one empty flat warm sand yellow wall, and low down one simple wide wooden counter along the whole window. The window is completely EMPTY: no people, no food, no plates, no shelves. The roof is a little lower than in the reference. No signs, no letters, no text, no plants, no ground, no shadow.
+```
+
+`kritans-resa-kopenhamn-kanalbat/scene-01`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Draw a different boat: exactly one single small friendly old wooden motor boat for layering in a toddler picture book, completely inside the picture, seen exactly straight from the side, with the front pointing right and a level flat underside. A short, round, chubby wooden hull painted warm sunny yellow with one cream white stripe along the top edge and two or three long soft plank lines. A small, chubby wooden wheelhouse in warm honey wood standing in the middle of the boat, with two big simple rounded windows with calm dusty blue glass and a gently rounded roof in soft rust red. One very short chubby chimney pipe in dark green behind the wheelhouse. The boat is clearly wider than it is tall. NO mast, no sail, no boom. The boat is empty. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no flags, no ropes, no oars, no fenders, no water, no waves, no smoke, no shadow, no animals, no people, no faces, no text, no numbers. Plain light pink background, nothing else in the picture.
 ```

@@ -2,7 +2,7 @@
 
 **UTKAST, inte godkänt.** Skrivet av Claude 2026-12-25, inte sett av Sanna. Inget är uppladdat.
 
-**Film:** `dinon-sitter-fast-snabb.mp4` (3:58 med prenumerera-kortet, förhandsvisning i 960 × 540 med Malins röst). Slutfilmen i 1920 × 1080 är inte renderad än.
+**Film:** `dinon-sitter-fast-snabb-j6.mp4` (3:58 med prenumerera-kortet, förhandsvisning i 960 × 540 med Malins röst). Slutfilmen i 1920 × 1080 är inte renderad än.
 **Miniatyr:** finns inte än
 **Målgrupp:** Gjort för barn
 

@@ -2,13 +2,13 @@
 
 **UTKAST, inte sett av Sanna än. Inget är uppladdat.**
 
-**Film:** `dinorna-gungar-omg9.mp4` (3:31, med prenumerera-kortet; 960 × 540, ska renderas i 1920 × 1080 före uppladdning)
+**Film:** `dinorna-gungar-omg10.mp4` (3:31, med prenumerera-kortet; 960 × 540, ska renderas i 1920 × 1080 före uppladdning)
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
 **Ljudkrediten måste stå kvar i beskrivningen** (`puff-1`, när lilla dinon pustar ut, ca 1:15). Den är den enda i filmens ljudplan som kräver kredit. Dinoland 1:s kredit för `sten-gras` gäller inte här, det ljudet används inte.
 
-Kapitlen är tagna ur scentiderna i `dinorna-gungar-omg9.mp4` (2026-12-27), minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
+Kapitlen är tagna ur scentiderna i `dinorna-gungar-omg10.mp4` (2026-12-27), minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
 
 ## Titel
 ```

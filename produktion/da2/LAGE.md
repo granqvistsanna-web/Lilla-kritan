@@ -1,5 +1,7 @@
 # Dinoland: läget 26/12 (för nästa session)
 
+**Uppdaterat 27/12 kl. 16.25: fyra nya filmer ligger under Att granska** (kontrollerade med `qa-film.sh`): Dinoland 4 `dinorna-gungar-omg10.mp4` (inget vajar i bakgrunden), Dinoland 2 `dinon-sitter-fast-snabb-j6.mp4` (båda tittar mot kameran 1:04) och Dinoland 3 `dinon-gommer-sig-omg8.mp4` (Sannas sex punkter 26/12, **utan** de 17 rader Malin spelar in 28/12: de står som text i bild, så 3:an renderas om efter inspelningen). Även Dinoland 5 är omrenderad (`dinon-vill-bada-dalen-j7.mp4`). Inget vajar längre i bakgrunden i 2, 3, 4 och 5 (`DALEN.vind(0)` i avsnittets `film.js`); 1 och 6 har kvar vinden.
+
 **Uppdaterat 27/12 kl. 13.30: Dinoland 4 har Sannas två punkter från 0:58 och 1:22** (`dinorna-gungar/dinorna-gungar-omg9.mp4`, samma längd och kapitel, under Att granska som `dinoland-4-dal`). **Dinoland 5 har ny öppning** (`dinon-vill-bada/dinon-vill-bada-dalen-j6.mp4`, 3:53, `dinoland-5-dal`): rosa dinon sitter och fläktar sig med svansen i stället för att gå och springa, "oj" är rensat, kapitlen flyttade 3,6 s. `dinon-oj-1` med det lösa "o" i början finns kvar i Dinoland 2, 3, 4 och 7 (`fran: 0.2` rättar det).
 
 **Uppdaterat 27/12: Dinoland 4 är omrenderad med klippet vid 0:41 rättat** (`dinorna-gungar/dinorna-gungar-omg8.mp4`, 3:31 med kortet, under Att granska som `dinoland-4-dal`, kapitlen flyttade). Det som står om 4:an nedan är läget före.

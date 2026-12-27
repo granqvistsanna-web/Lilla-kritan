@@ -493,7 +493,7 @@ const FLIP38 = { ku2: -1, katt: -1, ku3: 1, ku1: 1 }, DJ3N = n => n === 'katt' ?
 const FRAM = Object.fromEntries(['katt', 'ku1', 'ku2', 'ku3'].map(n => [n, 0.15 * DJ3N(n).D.h / DJ3N(n).D.s]));
 const vidSkal = (n, hx, z) => [hx - FLIP38[n] * (DJ3N(n).D.hx - FRAM[n] * DJ3N(n).D.s), z];
 const R33 = { katt: vidSkal('katt', SKAL_L[0] - 0.042, SKAL_L[1] - 0.026), ku1: vidSkal('ku1', SKAL_L[0] + 0.036, SKAL_L[1] - 0.02), ku2: [SKAL_L[0] + 0.21, SKAL_L[1] - 0.07], ku3: [SKAL_L[0] + 0.2, SKAL_L[1] + 0.06] };
-vag(K3, S33 + 0.1, S33 + 0.9, [[R33.katt[0] - 0.1, R33.katt[1]], R33.katt]);
+vag(K3, S33, S33 + 0.9, [[R33.katt[0] - 0.1, R33.katt[1]], R33.katt]);   // börjar på klippet: med S33 + 0.1 stod katten i tre rutor på sin gamla plats och hoppade sedan bakåt (2026-12-27)
 const IN33 = { ku1: [0.72, 0.0], ku2: [0.88, -0.11], ku3: [1.0, 0.05] };
 for (const [n, d] of [['ku1', 0], ['ku2', 0.15], ['ku3', 0.3]]) vag(DJ[n + '_3'], S33, S33 + 0.001, [IN33[n], IN33[n]], 'smyg'), vag(DJ[n + '_3'], S33 + d, S33 + d + 1.25, [IN33[n], R33[n]]);
 const PUTT = [S33 + 1.9, S33 + 2.35], PUTTAD = [0.8, 0.1];

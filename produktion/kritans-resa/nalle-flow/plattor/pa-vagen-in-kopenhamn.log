@@ -3,15 +3,15 @@ stoppet före: djurets högerkant i fönstret vid start -651 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -44 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1244 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 2.4s
-frames 101/504 (20%) 2.9s
-frames 152/504 (30%) 3.3s
-frames 202/504 (40%) 3.9s
-frames 252/504 (50%) 4.3s
-frames 303/504 (60%) 4.7s
-frames 353/504 (70%) 5.5s
-frames 404/504 (80%) 6.0s
-frames 454/504 (90%) 6.5s
-frames 504/504 (100%) 7.5s
-wrote film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 in 8.1s
-film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 8.1s
+frames 51/504 (10%) 3.7s
+frames 101/504 (20%) 4.6s
+frames 152/504 (30%) 5.0s
+frames 202/504 (40%) 5.3s
+frames 252/504 (50%) 5.9s
+frames 303/504 (60%) 7.3s
+frames 353/504 (70%) 8.1s
+frames 404/504 (80%) 8.7s
+frames 454/504 (90%) 9.4s
+frames 504/504 (100%) 10.3s
+wrote film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 in 11.1s
+film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 11.1s

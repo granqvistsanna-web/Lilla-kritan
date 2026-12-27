@@ -100,7 +100,7 @@ pub fn sitter(p: &mut Pose, u: f64) {
     for (d, v) in [("ben-bak", bak - hel), ("ben-bak-bort", bak - hel - 6.), ("ben-fram", fram - hel), ("ben-fram-bort", fram - hel - 8.), ("huvud", huvud - hel), ("svans", svans - hel)] { p.v.push((d, v * u)); }
 }
 /// tassarna i vattnet (0–1): kroppen lutar ner över bäcken och framtassarna känner sig fram, en i taget
-fn kanner(p: &mut Pose, u: f64, t: f64) { p.hel += -7. * u; p.kring = TVATT_HOFT; let k = |f: f64| (TAU * t / 1.5 + f).sin(); for (d, v) in [("ben-bak", 7.), ("ben-bak-bort", 7.), ("ben-fram", 17. + 7. * k(0.)), ("ben-fram-bort", 30. + 7. * k(PI)), ("huvud", -9.), ("svans", 5.)] { p.v.push((d, v * u)); } }
+fn kanner(p: &mut Pose, u: f64, t: f64) { p.hel += -13. * u; p.kring = TVATT_HOFT; let k = |f: f64| (TAU * t / 1.5 + f).sin(); for (d, v) in [("ben-bak", 13.), ("ben-bak-bort", 13.), ("ben-fram", 42. + 6. * k(0.)), ("ben-fram-bort", 50. + 6. * k(PI)), ("huvud", -9.), ("svans", 8.)] { p.v.push((d, v * u)); } }
 /// fyra ben som går, fas 0–1 per cykel
 pub fn gar(p: &mut Pose, fas: f64, a: f64) { for (d, f) in [("ben-fram", 0.), ("ben-bak-bort", 0.05), ("ben-fram-bort", 0.5), ("ben-bak", 0.55)] { p.v.push((d, 19. * a * steg(fas + 0.25 + f))); } }
 
@@ -155,7 +155,9 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
 
 // ---- stoppens mått ----
 /// trädet med hålet: x från tvättbjörnens plats, botten, höjd
-const HAL: [f64; 3] = [TVATT_KLIV - 6., 786., HALTRAD_H];
+const HAL: [f64; 3] = [TVATT_KLIV - 30., 786., HALTRAD_H];
+/// så långt sjunker kroppen när den sätter sig, så att bakdelen når marken
+pub const SJUNK: f64 = 22.;
 /// bäckens strand där framtassarna står, och vattenytans linje vid tassarna
 const STRAND: f64 = 804.;
 /// Vita huset: hur fort det glider, botten, höjd
@@ -174,7 +176,7 @@ const PA_LAND: f64 = 28.;
 const TORN_P: f64 = 0.5;
 const TORN_HOJD: f64 = 505.;
 /// kronorna närmast bussen skymmer tornet: hur fort de glider
-const KRON_P: f64 = 1.5;
+const KRON_P: f64 = 2.2;
 
 /// gåsungen med foten i (0, 0), gående eller simmande, i fönstrets storlek, med ögat i kod
 pub(crate) fn ungbild<'a>(gar: bool, blund: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -183,7 +185,6 @@ pub(crate) fn ungbild<'a>(gar: bool, blund: bool, ctx: &FFramesContext<'a, '_>) 
 }
 
 impl StoppFilm {
-    pub fn wa_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> { vagen(djur).iter().map(|v| (v.0.0, v.0.1, self.lag_x + v.1, v.2, v.3)).collect() }
     /// nötens rörelse: 0 i vattnet, 1 i tassarna framför magen
     fn upp(&self, t: f64) -> f64 { mjuk((t - self.t.k2 - 0.25) / 1.05) }
     /// tassarna i vattnet 0–1
@@ -200,13 +201,15 @@ impl StoppFilm {
                 // bakom stammen vickar svansen. Sedan går den runt stammen, fram och ner till bäcken
                 let vick = fonster(t, tt.vem - 0.2, tt.kliv[0] + 0.1, 0.4); p.v.push(("svans", 13. * vick * (TAU * (t - tt.vem) / 1.15).sin()));
                 let x = self.djur_x(t); gar(&mut p, (x - self.lag_x) / -TVATT_STEG, gang); let guppa = -4. * (TAU * 2. * (x - self.lag_x) / TVATT_STEG).sin().abs() * gang;
+                // framme vid bäcken står framtassarna på strandkanten, inte i vattnet
+                let still = mjuk((t - tt.kliv[1] + 0.35) / 0.6) * (1. - self.dopp(t)) * (1. - self.upp(t)); p.v.push(("ben-fram", -12. * still)); p.v.push(("ben-fram-bort", -26. * still));
                 kanner(&mut p, self.dopp(t), t); sitter(&mut p, self.upp(t)); let tittar = mjuk((t - tt.k3 + 0.1) / 0.5); p.v.push(("huvud", 5. * tittar - 8. * bump(t, tt.nick, 0.8) - 6. * bump(t, tt.hejda + 0.5, 0.7)));
-                ([x, 782. + (MARKEN - 6. - 782.) * mjuk((u - 0.35) / 0.65) + guppa], rs, p)
+                ([x, 742. + (MARKEN - 6. - 742.) * mjuk((u - 0.3) / 0.7) + guppa + SJUNK * self.upp(t)], rs, p)
             }
             Gas => {
                 let (ned, sim) = self.simmar(t); let duck = 1. - mjuk((t - tt.kliv[0] - 0.3) / 0.55); let x = self.djur_x(t) + GAS_VX * sim + self.bort(t); let land = (gang + fonster(t, tt.k2 + 0.1, tt.k2 + 1.5, 0.3)) * (1. - ned);
                 for (d, f) in [("ben", 0.), ("ben-bort", 0.5)] { p.v.push((d, 17. * land * steg((x - self.lag_x) / -GAS_STEG + 0.25 + f))); }
-                p.hel = 2.2 * land * (TAU * (x - self.lag_x) / GAS_STEG).sin(); p.kring = GAS_FOT; p.v.push(("huvud", 24. * duck - 9. * bump(t, tt.pop + 0.15, 0.7) - 7. * bump(t, tt.hejda + 0.35, 0.8) - 5. * bump(t, tt.hejda + 1.3, 0.8))); p.glid.push(("huvud", [0., 150. * duck]));
+                p.hel = 2.2 * land * (TAU * (x - self.lag_x) / GAS_STEG).sin(); p.kring = GAS_FOT; p.v.push(("huvud", 24. * duck - 9. * bump(t, tt.pop + 0.15, 0.7) - 7. * bump(t, tt.hejda + 0.35, 0.8) - 5. * bump(t, tt.hejda + 1.3, 0.8))); p.glid.push(("huvud", [0., 230. * duck]));
                 let sjunk = (GAS_FOT[1] - GAS_VATTEN) * rs - (MARKEN - 6. - LINJE); let gupp = 1.8 * (TAU * t / 2.9).sin() * ned;
                 ([x, MARKEN - 6. + sjunk * ned + gupp], rs, p)
             }
@@ -293,8 +296,8 @@ impl StoppFilm {
                 fframes::svgr!(<g>{i(SKOGTRAD, -760., 716., 600., 0.)}{i(SKOGTRAD, 130., 712., 560., 0.)}{i(LONN_LITEN, 760., 726., 480., 0.)}{i(SKOGTRAD, 1010., 730., 640., 0.)}
                     <path d={back(20.)} fill="#8DB765" /><path d={back(8.)} fill="#C9BE9F" /><path d={back(0.)} fill="url(#wa-damm)" /><clipPath id="wa-back"><path d={back(0.)} /></clipPath><g clip-path="url(#wa-back)">{krus(t * 1.6, s + 26. * t, 716., 900., 1640., 0.75)}</g>
                     {i(STENAR, -240., 712., 40., 0.)}{i(STENAR, -650., 764., 58., 0.)}{ringar(t, x0 + BACK_X - 150., 789., 40., 0.9)}{platt(STEN, BACK_X - 150., 792., 46.)}
-                    {if syns { fframes::svgr!(<g>{skugga(x, q[1], 0.3 * self.stopp.hojd, 0.9)}{docka("tvatt", &l, not, x, q[1])}</g>) } else { Svgr::empty() }}{tassar}{dropp}
-                    {i(HALTRAD, HAL[0], HAL[1], HAL[2], 0.)}{ringar(t, x0 + BACK_X - 250., 842., 60., 0.9)}{platt(STEN, BACK_X - 250., 846., 70.)}{i(MASKROS, 170., 846., 54., 0.)}{i(GRAS_HOG, 640., 838., 120., 0.)}</g>)
+                    {if syns { fframes::svgr!(<g>{skugga(x, q[1] - SJUNK * self.upp(t), 0.3 * self.stopp.hojd, 0.9)}{docka("tvatt", &l, not, x, q[1])}</g>) } else { Svgr::empty() }}<g clip-path="url(#wa-back)">{tassar}</g>{dropp}
+                    {i(HALTRAD, HAL[0], HAL[1], HAL[2], 0.)}{i(GRAS_REMSA, HAL[0] - 10., HAL[1] + 16., 68., 0.)}{ringar(t, x0 + BACK_X - 250., 842., 60., 0.9)}{platt(STEN, BACK_X - 250., 846., 70.)}{i(MASKROS, 170., 846., 54., 0.)}{i(GRAS_HOG, 640., 838., 120., 0.)}</g>)
             }
             Hus => {
                 let hx = lag(0., VITA[0]); if hx < -900. || hx > 2700. { return Svgr::empty(); }
@@ -314,14 +317,14 @@ impl StoppFilm {
                 let [cx, cy, rx, ry] = DAMM; let yta = |ut: f64| ytan([x0 + cx, cy], [rx + 1.6 * ut, ry + 0.7 * ut], 0.9);
                 let (ned, _) = self.simmar(t); let nacke = t < tt.kliv[0] + 0.3; let hals = 330. * mjuk((t - tt.kliv[0] + 0.02) / 0.3);
                 // halsen bakifrån sticker upp ur gräset, vrider sig lite och dyker ner. Sedan kommer gåsen fram ur samma gräs
-                let bakom = if nacke { let v = 3.4 * (TAU * 0.55 * (t - tt.vem)).sin(); fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) rotate({v:.2})", x0 + self.stopp.kliv, 800. + hals)}>{bild(NACKE, 0., 0., NACKE_H, false, ctx)}</g>) } else { Svgr::empty() };
+                let bakom = if nacke { let v = 3.4 * (TAU * 0.55 * (t - tt.vem)).sin(); fframes::svgr!(<g><clipPath id="wa-tuvan"><rect x="-600" y="-200" width="3000" height="1012" /></clipPath><g clip-path="url(#wa-tuvan)"><g transform={format!("translate({:.1} {:.1}) rotate({v:.2})", x0 + self.stopp.kliv, 770. + hals)}>{bild(NACKE, 0., 0., NACKE_H, false, ctx)}</g></g></g>) } else { Svgr::empty() };
                 let form = |dy: f64| docka("gas", &l, None, x, q[1] + dy);
                 let gas = if nacke || !syns { Svgr::empty() } else if ned > 0.02 { flyter("wa-gas", t, x, LINJE, 0.26 * self.stopp.hojd, 120. * ned, form(0.)) } else { fframes::svgr!(<g>{skugga(x, q[1], 0.24 * self.stopp.hojd, 0.9)}{form(0.)}</g>) };
                 let ungar: Vec<Svgr<'a>> = (0..3).map(|n| self.ungen(n, t, x0, ctx)).collect();
                 fframes::svgr!(<g>{i(ALM, -520., 700., 520., 0.)}{i(LONN_LITEN, 420., 720., 430., 0.)}{i(PARKTRAD, 1050., 716., 420., 0.)}
                     <path d={yta(26.)} fill="#93BD68" /><path d={yta(10.)} fill="#C9BE9F" /><path d={yta(0.)} fill="url(#wa-damm)" /><clipPath id="wa-dammen"><path d={yta(0.)} /></clipPath><g clip-path="url(#wa-dammen)">{krus(t, s, 744., 842., 1640., 0.75)}</g>
                     {i(GRAS_HOG, cx - rx - 20., 800., 150., 0.)}{bakom}{gas}{i(GRAS_BRED, self.stopp.kliv + 30., 822., GRAS_H, 0.)}{i(GRAS_HOG, self.stopp.kliv + 330., 826., GRAS_H * 0.95, 0.)}{ungar}
-                    {i(GRAS_REMSA, cx - 30., 850., 34., 0.)}{i(MASKROS, 40., 848., 56., 0.)}{i(MASKROS, 660., 852., 60., 0.)}</g>)
+                    {i(GRAS_REMSA, cx - 30., 850., 34., 0.)}{i(MASKROS, -190., 874., 56., 0.)}{i(MASKROS, 660., 852., 60., 0.)}</g>)
             }
             Torn => {
                 let [oy, sh, va, ho, ny] = LANGA; let b = spegel(tt.namn); let (br, bl) = (trasig(&b, t), blast(&b, t)); let pust = 3.2 * bl + 1.8 * bl * (TAU * t / 1.3).sin();
@@ -339,7 +342,7 @@ impl StoppFilm {
                 fframes::svgr!(<g>{trad}<g transform={format!("translate({tx:.1} {:.1}) scale({k:.4}) translate({:.1} {:.1})", oy - PA_LAND, -tx, PA_LAND - oy)}>{gul}{torn()}</g>{skugga(tx, oy - PA_LAND, 0.7 * w, 0.8)}{bild(HACK, tx - 0.5 * 34. * HACK.1 - 0.5 * w, oy - PA_LAND + 6., 34., false, ctx)}{bild(HACK, tx + 0.5 * 34. * HACK.1 + 0.5 * w, oy - PA_LAND + 6., 34., true, ctx)}
                     <path d={form(16.)} fill="#D9D4C6" /><path d={form(5.)} fill="#B5B0A3" /><path d={form(0.)} fill="url(#wa-damm)" /><clipPath id="wa-langa"><path d={form(0.)} /></clipPath>
                     <g clip-path="url(#wa-langa)">{tspegel}{spegelbild("sp", t, TORN, tx, oy, sh, w, br, 1.4 + 5. * bl * (1. - br), ctx)}{krus(t * (1. + 0.4 * bl), s, oy + 10., ny, 1640., 0.8)}{if bl > 0.02 { fframes::svgr!(<g opacity={bl}>{krus(1.7 * t + 9., s + 150. + 60. * (t - b.vind), oy + 22., ny - 6., 1640., 0.62)}</g>) } else { Svgr::empty() }}</g>
-                    {kron}</g>)
+                    {bild(STAM, lag(KRONOR[KRONOR.len() - 1].0 + 60., KRON_P), 884., 400., false, ctx)}{kron}</g>)
             }
         };
         fframes::svgr!(<g>{vatten("wa-damm")}{vag}{scen}</g>)

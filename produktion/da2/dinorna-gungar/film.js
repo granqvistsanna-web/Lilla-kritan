@@ -244,9 +244,10 @@ function ritaKrita(t) { let h = ''; STN.forEach((S, i) => { if (t < S.T.in[0] ||
   return h; }
 let KRITA2 = null;
 
+window.DALEN?.vind(0);   // träden, gräset och växterna står still (Sanna 27/12: "dont animate the trees in far away horisont", "we dont neeed the sway of grass and bg plants, remove it")
 // ---- blomman: böjs av änden, reser sig när den lyfter, nickar med i gunget. BRES: i den låga närbilden reser den sig först när vi ser den ----
 let BRES = null; const gap = v => STEN - LANGD / 2 * Math.sin(v), blomR = v => 1.25 * (1 - mjukk(gap(v) / 0.42));
-function blomma4(t) { let a = blomR(V(t - 0.1)); if (BRES && t > BRES[0] - 3 && t < BRES[1]) { const u = t - BRES[1] + BRES[2], f = blomR(MAXV); a = u < 0 ? f : a + (f - a) * Math.exp(-3.2 * u) * Math.cos(2 * PI * 0.9 * u); } BLOM.material.rotation = a + 0.04 * Math.sin(2 * PI * 0.33 * t) + 0.02 * Math.sin(1.15 * t + 1.6); }
+function blomma4(t) { let a = blomR(V(t - 0.1)); if (BRES && t > BRES[0] - 3 && t < BRES[1]) { const u = t - BRES[1] + BRES[2], f = blomR(MAXV); a = u < 0 ? f : a + (f - a) * Math.exp(-3.2 * u) * Math.cos(2 * PI * 0.9 * u); } BLOM.material.rotation = a; }   // står still när ingen rör den (Sanna 27/12)
 
 // ---- frukterna ----
 const FX = { tag: 1e9, lagd: 1e9, kast: 1e9, fang: 1e9, mun: null };

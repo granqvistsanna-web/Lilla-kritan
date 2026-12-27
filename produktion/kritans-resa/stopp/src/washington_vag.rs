@@ -111,11 +111,19 @@ pub const VILA: f64 = 2.2;
 pub struct VagenInWashington(VagenIn);
 /// i helbilden utifrån står husen längre bak, så att bussen kör på gatan; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
 fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 716. - 50. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T), som i tokyo_vag.rs
+const KLIPP: f64 = 21.2;
+/// tvättbjörnens hela landskap i vägen in: x är var `lag_x` ligger i fönstret, provets klocka är KLIPP när stoppet börjar
+/// Samma funktion ritar också lyktorna och lönnen i helbilden utifrån och närlagret: bara saken "landskapet" är landskapet
+fn tvattens<'a>(t: f64, (fil, bh): (&'static str, f64), [x, y, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    if fil != "landskapet" { return liv_sak(t, (fil, bh), [x, y, h], ctx); }
+    let f = StoppFilm::new(TVATTEN, None); f.wa_landskap(Djur::Tvatt, t - KLIPP, f.lag_x - x, ctx)
+}
 impl VagenInWashington {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, liv_sak)), ..WASHINGTON }; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(TVATTEN, None).wa_vag(Djur::Tvatt);   // samma lyktor, lönnar och hus med pannkakorna före och efter klippet
+        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, tvattens)), ..WASHINGTON }; v.prov.bg_fas = BG_FAS;
+        v.prov.extra = vec![("landskapet", 1., StoppFilm::new(TVATTEN, None).lag_x, 0., 0.)];   // hela landskapet (bäcken, träden, trädet med hålet, huset med pannkakorna) före klippet, så att inget dyker upp i skarven
         v.vila = VILA;
         VagenInWashington(v)
     }

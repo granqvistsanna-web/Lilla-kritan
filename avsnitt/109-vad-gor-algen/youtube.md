@@ -1,14 +1,12 @@
 # YouTube – Avsnitt 109 Vad gör älgen?
 
-**UTKAST, inte godkänt.** Skrivet av Claude 2026-12-25, inte sett av Sanna. Inget är uppladdat.
+**Titel, text och miniatyr är UTKAST, inte godkända av Sanna.** Skrivna av Claude 2026-12-25 och 2026-12-27. Inget är uppladdat.
 
-**Film:** `scener/papperet/papperet.mp4` (3:53, förhandsvisning med Malins röst), utan prenumerera-kort och outro.
-**Miniatyr:** finns inte än
-**Målgrupp:** Gjort för barn
+Kanal: **lilla kritan**. Fil: `film/avsnitt-109.mp4` (4:00, 1920×1080, prenumerera-kortet sist). Undertexter: `film/avsnitt-109.sv.srt`. Miniatyr: `thumbnail/miniatyr.png` ("Lär dig 9 verb", "Vad gör älgen?", älgen i gungan). Ställ in **Ja, det är gjort för barn**.
 
-**Kapitlen är preliminära.** De är räknade ur `scener/papperet/rader.json`. Malin är inspelad, men rösten väntar på Sannas godkännande. Mät om dem i slutfilmen.
+Andra filmen i **Kritans ord**, efter 103 (som Sanna arkiverade 2026-12-27). Samma upplägg i titeln. Ingen sång, Malin frågar och svarar.
 
-Andra filmen i Kritans ord, efter 103. Samma upplägg i titeln.
+Kapitlen är uppmätta i slutfilmen 2026-12-27 (Malins röstfiler sökta i filmens ljud, `verktyg/youtube-kapitel.py`): varje kapitel börjar när handlingen börjar, 0,5–2,6 s före Malins fråga. Undertexterna är räknade ur `scener/papperet/rader.json`. Ändras filmen: mät om.
 
 ## Titel
 
@@ -55,6 +53,7 @@ första orden, lära sig prata, prata för barn, ord för barn, verb för barn, 
 - Målgrupp: Ja, det är gjort för barn
 - Språk: svenska
 - Spellistor: **lilla kritan – alla avsnitt**
+- Undertexter: svenska, `film/avsnitt-109.sv.srt` (med tidskoder)
 
 ## Ljudkrediter
 

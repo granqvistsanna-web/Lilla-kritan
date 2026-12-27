@@ -1,8 +1,8 @@
 # YouTube (engelska) – Avsnitt 104 The Bus to the Savanna
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-ogon.mp4` (4:45). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *savanna*, etikett *Learn Words*, 5 min.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-utan-pip.mp4` (4:45). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *savanna*, etikett *Learn Words*, 5 min.
 
-**Schemalagd på YouTube 14 jan 2027 kl. 09:00:** https://youtu.be/T0YmNsU74Hc (`avsnitt-104-en-ogon.mp4`, uppladdad 2026-12-27): zebrans "Sweet baby" är borta och nallens ögon är mjukare i vändningarna. Den gamla, https://youtu.be/fy-cn-2JKvg, är privat.
+**Schemalagd på YouTube 14 jan 2027 kl. 09:00:** https://youtu.be/4AmNoOol6Sg (`avsnitt-104-en-utan-pip.mp4`, uppladdad 2026-12-27): fågelpipet vid 1:58 och nallens "jaa" vid 2:11 är borta, bilden är oförändrad. De gamla, https://youtu.be/T0YmNsU74Hc och https://youtu.be/fy-cn-2JKvg, är privata.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Bus to the Savanna* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 

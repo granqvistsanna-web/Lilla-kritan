@@ -8,7 +8,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; R = H.parents[2]; A = R / 'avsnitt/132-bussen-till-kapstaden'; L = A / 'lager'; MED = H / 'media'; M = Path(os.environ.get('KAPSTADEN_MEDIA', MED)); F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
-SEDDA = {Image.open(f).size for f in MED.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('kapstaden')}; BILD = {}
+MAPPAR = [MED, *(H.parent / m / 'media' for m in ('nalle-flow/fika', 'nalle-flow/intro', 'utsidan', 'savann-prov/fframes'))]          # crates vars bilder ritas i samma film
+SEDDA = {Image.open(f).size for m in MAPPAR if m.is_dir() for f in m.iterdir() if f.suffix in ('.png', '.jpg') and 'kapstaden' not in f.name}; BILD = {}
 def spara(im, h, ut):
     if h and h < im.height: im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
     q = next((im.width + a, im.height + b) for a, b in sorted(((a, b) for a in range(12) for b in range(12)), key=sum) if (im.width + a, im.height + b) not in SEDDA); SEDDA.add(q)
@@ -35,7 +36,7 @@ def main():
     for n, h, c, liten in LAGER:
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, NAMN.get(c, f'{c}_LITEN'))
-    im = Image.open(L / 'kapstaden.jpg').resize((2047, 1153), Image.LANCZOS); im.save(M / 'kapstaden.jpg', quality=93)
+    matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'kapstaden.jpg').resize(matt, Image.LANCZOS); im.save(M / 'kapstaden.jpg', quality=93); print('kapstaden.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
     for n, hojd, c in (('skorpan', 640, 'SKORPAN'), ('blomman', 760, 'BLOMMAN'), ('stenen', 820, 'STENEN')):
         im = spara(oppna(f'{n}-fika'), hojd, f'kapstaden-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 330, f'{c}_LITEN'); K = F / f'form-kapstaden-{n}-kontur.json'

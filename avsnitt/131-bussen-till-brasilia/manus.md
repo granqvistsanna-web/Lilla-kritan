@@ -27,6 +27,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **Bron** är en båge och en brobana. Halva bågen ligger framför brobanan och halva bakom, åt växelvis håll. Vajrar, pelare och spegelbild ritas i kod.
 - **Katedralen och bron har var sitt klipp till utsidan** (rad 14 och 21). Glaset tänds i blått, grönt och vitt på orden i rad 15.
 - **Sjön, stranden, vägen och brödhuset** ritas i kod. Molnen är egna bilder som driver sakta.
+- **Kapybarans pip är ett marsvin** (CC0), en nära släkting: det fanns ingen fri inspelning av en kapybara. **Tukanens rop är en riktig jättetukan** med licensen CC BY 4.0, så Fabrício Grigolin ska anges i YouTube-beskrivningen. Raden står i [`youtube.md`](youtube.md).
 - **Bron heter `trebagsbron` i skripten**, eftersom `bron` redan är Köpenhamns.
 
 **Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`).
@@ -35,16 +36,27 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Rösten ligger i inspelningskön för 28/12** (Sanna 27/12: *"Spela in rösten för 130–132 också 28 dec"*). Kl. 16.30-körningen kör `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`, som spelar in `rost-1.txt` … `rost-5.txt` en gång var (1 995 tecken) till `produktion/ljud-original/roster/bussen-till-brasilia/tagning-1.mp3` … `tagning-5.mp3`. Spela inte in något för hand och **ändra inte `rost-*.txt`**. En omtagning kräver ett nytt ja från Sanna. När tagningarna finns: dela dem vid pauserna med `verktyg/dela-tagning.py` till `assets/ljud/roster/bussen-till-brasilia/`, kontrollera raderna och kör `langder.py`.
 
+**Ordningen för bygge 4 (huvudsessionen 27/12, efter bygge 3 och introt, som Tokyo kör, och efter att 130 har kopplat in sig):**
+1. Vänta på besked. Rör inga delade filer före det.
+2. `df -h .` och `python3 koppla-in.py alla torr`. Skriptet säger ifrån om 130 eller någon annan har ändrat raderna det hakar i.
+3. `python3 ../../produktion/kritans-resa/stopp/klipp-brasilia.py` (bilderna till `stopp/media/`) och `python3 intro/bygg.py` (introts ikon).
+4. `python3 koppla-in.py alla`, kolla att de andras rader är kvar, och skriv "klart för bygge 4". **130 bygger för båda, 131 bygger inget.** Stannar bygget på 131 och det inte går att rätta på några minuter: `python3 koppla-in.py alla ut` tar bort raderna igen (bilderna i `media/` får ligga kvar, de stör inte bygget).
+5. Efter bygget: kapybarans stopp först, som en kort provbit. Titta på vattnet: palmer, udden under brons högra ände och stranden ska stå på mark. Titta också på bilderna precis före och efter skarven mellan vägen in och tukanen, så att inget dyker upp (Tokyos fel 27/12). Räknat ur koden börjar muren 80 px och trädet 685 px utanför fönstret, och vägen in ritar redan buskarna.
+6. `rendera-brasilia.sh`, `ljud/bygg-brasilia.py` och `satt-ihop-brasilia.sh` i `produktion/kritans-resa/nalle-flow/`, genom `verktyg/rendera-plats.sh`.
+7. Kortet på feedbacksidan: `python3 verktyg/feedback.py video 131 <filmen> --namn "131 Bussen till Brasilia"` och direkt efter `python3 verktyg/feedback.py status pagar 131`. Kortet står som pågår tills Malins röst är inlagd efter inspelningen 28/12 (Sanna 27/12: *"behöver malin lines first"*).
+
+**Inkopplad 27/12, inte byggd.** Steg 1–4 är gjorda: 103 bilder i `stopp/media/` (inga två har samma mått, varken sinsemellan eller mot de andra städerna), `katedral.png` i introts `media/` och raderna i de fyra delade filerna. Jämfört med filerna precis före är inget borttaget.
+
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 2 · Lager, djur och saker | klart 27/12: tukanen, kapybaran, fågeln, alla lager och fikapausens saker. Ligger i `lager/` och `dockor/`, och sedan inkopplingen 27/12 i `stopp/media/` | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
-| 5 · Ljud | inte börjat. `fagel-pip` finns. Tukanens läte och kapybarans mjuka pip söks på Openverse (CC0/BY) | |
-| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+| 5 · Ljud | djurljuden och vattnet klara 27/12, inga ord enligt whisper, ingen har lyssnat. Mixen är skriven men inte körd: den behöver tiderna ur bygget | [`ljud/README.md`](ljud/README.md), `produktion/kritans-resa/nalle-flow/ljud/bygg-brasilia.py` |
+| 6 · Förhandsvisning | koden är skriven men inte kompilerad: byggstopp för resorna sedan 27/12 | `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
 
 ## Kort
 

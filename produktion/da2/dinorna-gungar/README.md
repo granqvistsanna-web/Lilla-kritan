@@ -342,3 +342,7 @@ Skrivna på versionen från 26/12; tiderna här är filmens nya. Längden är of
 - **Inte ändrat:** Malins replik *"Åh. Ingen gungtur för lilla dinon."* är inspelad med taggen [sad]. En ny tagning kostar krediter och väntar på Sannas ord.
 
 Glidkollen: samma 13 och 3 rader som förut, ingen i de ändrade bilderna.
+
+## Sannas två punkter 27/12 eftermiddag (`dinorna-gungar-omg10.mp4`)
+
+*"reduce swaying bg elements , dont animate the trees in far away horisont"* (1:08) och *"we dont neeed the sway of grass and bg plants, remove it"* (2:25). Gäller hela filmen: `DALEN.vind(0)` i `film.js` stänger av vinden i träd, gräs och växter, bara i det här avsnittet (`../platser/dal.js` är orörd). Blomman vajar inte heller av sig själv, men böjs fortfarande av gungbrädan. Vattnet glittrar som förut. Tider, röst och ljud är orörda.

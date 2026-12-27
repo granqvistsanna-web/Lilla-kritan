@@ -2,7 +2,7 @@
 """131: lägger Brasilias lager, dockorna och fikans saker i media/ som brasilia-*.png och brasilia.jpg, och skriver src/brasilia_matt.rs och src/brasilia-rutor.json (python3 klipp-brasilia.py).
 Som klipp-berlin.py: varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering.
 Namnen styr vinden och skuggan i brasilia::liv: "trad" och "palm" vajar mest, "gras" och "vass" också, "buske" lite. MEDIA=<mapp> provkör utan att röra media/ (allt i media/ bakas in i paketet: lägg inget där före byggturen). Mått som läses av på bilderna: avsnitt/131-bussen-till-brasilia/lager/matt.json."""
-import json, os, subprocess, tempfile
+import json, os, re, subprocess, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -38,12 +38,12 @@ def main():
     k = lager('katedral', oppna('katedral'), 1300, 'KATEDRAL'); lager('katedral-liten', k, 520, 'KATEDRAL_LITEN'); glas(k)
     Image.open(L / 'brasilia.jpg').resize((2047, 1152), Image.LANCZOS).save(UT / 'brasilia.jpg', quality=93)
     # fikans saker och deras konturer
-    wh = {}
+    wh = {}; M = 30          # luft runt saken när konturen mäts, annars får den en buckla där bilden slutar
     for n, b, c in (('ostbrod', 820, 'BROD'), ('mango', 830, 'MANGO'), ('sjo', 1010, 'SJO')):
         im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = spara(im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS), None, f'brasilia-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 240, f'{c}_LITEN'); K = F / f'form-brasilia-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
+            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(np.pad(a, ((M, M), (M, M), (0, 0)))).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
+        k = json.loads(K.read_text()); k['d'] = re.sub(r'-?[\d.]+', lambda q: f'{float(q[0]) - M:.1f}', k['d']); k['bbox'] = [v - M for v in k['bbox']]; k['start'] = [v - M for v in k['start']]; k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet. Fågeln är en enda bild
     rutor, P = {}, {}
     for djur, sl in (('tukan', .3), ('kapybara', .42)):

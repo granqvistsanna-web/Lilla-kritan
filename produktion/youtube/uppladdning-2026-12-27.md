@@ -153,8 +153,10 @@ Sanna tittar på ABC-filmerna en i taget. R: *"Approve R"*, S med lägre musik (
 | ABC U | https://youtu.be/Nqd95vz_2sc | 2027-01-11 12:00 |
 | ABC Y | https://youtu.be/MUiVz-0dsYg | 2027-01-15 12:00 |
 | ABC Z | https://youtu.be/msv9IQ36YP4 | 2027-01-17 12:00 |
+| ABC Å | https://youtu.be/RkWF7AAeAmA | 2027-01-19 12:00 |
+| ABC Ö | https://youtu.be/Kh3Syq_r1hU | 2027-01-21 12:00 |
 
-U: *"Approve U"*. V väntar: Malin säger "badanka" med kort a i alla fem replikerna. Y: *"Approve Y"*. Z: *"Approve Z"*. Å och Ö väntar på Sanna.
+U: *"Approve U"*. V väntar: Malin säger "badanka" med kort a i alla fem replikerna. Y: *"Approve Y"*. Z: *"Approve Z"*. Å: *"Approve Å"*. Ö: *"approve ö"* (taggen "ö" gick inte att lägga till, YouTube tar inte en bokstav).
 
 ## Engelska 077 bytt
 

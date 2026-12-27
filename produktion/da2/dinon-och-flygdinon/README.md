@@ -2,7 +2,14 @@
 
 Rosa dinon hittar ett bo med tre ägg. Ett hoppar ur när en jättedino går förbi, och rosa dinon blir själv ett bo åt det tills äggens mamma, en stor flygödla, kommer hem. Till sist kläcks ägget. Handlingen, replikerna och Sannas ord står i [`manus.md`](manus.md).
 
-**Läget 25/12:** grovfilm till manus 5, 24 scener, 3:01, utan röst (replikerna som text i bild). Ungens utseende, handlingen och replikerna är godkända (25/12). Malin spelas in 28/12 (högst 2 000 tecken), inget är inspelat än. Mappen heter fortfarande `dinon-och-flygdinon`; i det som sägs heter figuren flygödlan.
+**Läget 27/12, manus 6:** ägget får fötter vid 1:33, springer blint och hittar hem med Rosas hjälp (Sannas ord och hela handlingen i `manus.md`). Ny grovfilm: `dinon-och-flygdinon-fotter.mp4`, 26 scener, 3:16, utan röst. Den gamla (`dinon-och-flygdinon-grov.mp4`, manus 5) är orörd och dess kod ligger i `aldre/film-5-klacks-i-slutet.js`. Alla 28 repliker är godkända (d01–d03 av Sanna 27/12: *"ja, alla tre replikerna är godkända"*), inget är inspelat. Tiderna i avsnitten nedan från 1:24 och framåt gäller manus 5.
+
+- **Ägget med fötter:** `benAgg` ritar ägget på två ben (`LB` benens höjd, `BB` fotens längd), `ga` låter det springa med fötter som står still i marken längs en bana av hela steg (`vag`), `tassLjud` lägger ljudet på stegen och `skarvor` är skalbitarna i sanden. Sprickorna nertill är `SPR`, den på mitten `SK`.
+- **Djupet:** ägget är ett platt kort. `djup` flyttar det närmare eller längre från kameran utan att bilden ändras, så att det går framför rosa dinon men bakom bokanten.
+- **Rosa dinons förvånade mun:** bara `forv`, inte `oppen`. Över 0,05 ger `oppen` den stora tuggmunnen med tänder.
+- **`nfz`/`nfy`:** var på äggets skal nosen puttar när det går på fötter.
+
+**Läget 25/12 (manus 5):** grovfilm till manus 5, 24 scener, 3:01, utan röst (replikerna som text i bild). Ungens utseende, handlingen och replikerna är godkända (25/12). Malin spelas in 28/12 (högst 2 000 tecken), inget är inspelat än. Mappen heter fortfarande `dinon-och-flygdinon`; i det som sägs heter figuren flygödlan.
 
 ```
 node produktion/three-rum/render.mjs produktion/da2/dinon-och-flygdinon 5 55 73 101 117 145 --fraga text

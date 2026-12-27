@@ -5,15 +5,15 @@ rendering 956 frames
 stoppet före: djurets högerkant i fönstret vid start -651 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -44 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1244 (ska vara < 0)
-frames 96/956 (10%) 3.2s
-frames 192/956 (20%) 4.0s
-frames 287/956 (30%) 4.9s
-frames 383/956 (40%) 5.6s
-frames 478/956 (50%) 6.7s
-frames 574/956 (60%) 7.5s
-frames 670/956 (70%) 8.4s
-frames 765/956 (80%) 9.4s
-frames 861/956 (90%) 10.4s
-frames 956/956 (100%) 11.4s
-wrote film/kopenhamn-masen-snabb.mp4 in 12.1s
-film/kopenhamn-masen-snabb.mp4 frames 0..956 (0.00s..31.87s) 960x540 in 12.1s
+frames 96/956 (10%) 3.7s
+frames 192/956 (20%) 5.3s
+frames 287/956 (30%) 6.0s
+frames 383/956 (40%) 7.0s
+frames 478/956 (50%) 8.1s
+frames 574/956 (60%) 9.2s
+frames 670/956 (70%) 10.4s
+frames 765/956 (80%) 11.2s
+frames 861/956 (90%) 12.5s
+frames 956/956 (100%) 13.5s
+wrote film/kopenhamn-masen-snabb.mp4 in 16.6s
+film/kopenhamn-masen-snabb.mp4 frames 0..956 (0.00s..31.87s) 960x540 in 16.6s

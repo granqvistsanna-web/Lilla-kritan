@@ -165,9 +165,9 @@ fn landar<'a>(t: f64, l: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Karp => &[(BUSKAR, -1960., 804., 150.), (LYKTA, -2330., 800., 500.), (LYKTA, -1560., 800., 500.), (BUSKE, -1330., 802., 130.), (LYKTA, 1230., 800., 500.), (BUSKAR, 1560., 804., 150.)],
-        Tag => &[(LYKTA, -1010., 802., 500.)],
-        Fagel => &[(LYKTA, -1180., 802., 500.)],
+        Karp => &[(BUSKAR, -1960., 804., 150.), (LYKTA, -2330., 800., 500.), (LYKTA, -1560., 800., 500.), (BUSKE, -1330., 802., 130.), (LYKTA, 1100., 800., 500.), (BUSKAR, 1560., 804., 150.)],
+        Tag => &[],   // ingen lykta framför vallen: den ritas före vallen och täcks på mitten
+        Fagel => &[],   // muren går hela vägen
         Trad => &[(LYKTA, -1250., 802., 500.), (BUSKE, -980., 804., 130.)],
     }
 }
@@ -212,7 +212,7 @@ impl StoppFilm {
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Karp => [x + self.stopp.kliv + 130., 740.], Tag => [x + self.stopp.kryp + 130., RALS - 90.], Fagel => [x + self.stopp.kliv, GREN_Y - 70.], Trad => [x + self.stopp.kryp + KVIST_X, 300.] });
-            return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], if djur == Fagel { 2.6_f64 } else { 2.1 }.powf(1. - u));
+            return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], match djur { Fagel => 2.6_f64, Tag => 2.1 + 0.09 * ((t - tt.k1) / 3.5).clamp(0., 1.), _ => 2.1 }.powf(1. - u));   // tåget står still: kameran kryper in 4 % under frågan, så att bilden inte fryser
         }
         match djur { Karp => (Prov::i_bild([x + 190., 700.]), 1.55), Fagel => (Prov::i_bild([x - 40., GREN_Y - 20.]), 2.0), _ => hel }
     }
@@ -245,7 +245,7 @@ impl StoppFilm {
         let (tt, x0) = (&self.t, self.lag_x - s);
         if !(-6500. ..5000.).contains(&x0) { return Svgr::empty(); }
         let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx)).collect();
-        let (q, rs, p) = self.to_lage(djur, t); let x = q[0] - s; let syns = (-900. ..2600.).contains(&x);
+        let (q, rs, p) = self.to_lage(djur, t); let x = q[0] - s; let syns = (-900. ..if djur == Karp { 1700. } else { 2600. }).contains(&x);
         let mut l = self.lage(t); l.gul[1] = 15. / rs; l.gl = 1.;
         let docka = |id: &str, l: &Lage| { let k = rs * l.skala; fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({k:.4} {:.4}) translate({} {})", q[1], k * (1. + 0.4 * l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.to_docka(l, &p, id, ctx)}</g>) };
         let platt = |b: Bild, dx: f64, y: f64, h: f64| bild(b, x0 + dx, y, h, false, ctx); let i = |b: Bild, dx: f64, y: f64, h: f64, ex: f64| stall(t, b, x0 + dx, y, h, false, ex, ctx);
@@ -258,7 +258,7 @@ impl StoppFilm {
                 let ned = mjuk((t - tt.hejda - 1.4) / 1.9); let upp = mjuk((t - tt.handl + 0.3) / 0.5) * (1. - mjuk((t - tt.hejda - 1.3) / 0.6)); let linje = YTA + 3.;
                 let karp = if !syns { Svgr::empty() } else { fframes::svgr!(<g><g opacity={(0.94 - 0.94 * ned).max(0.)} filter="url(#to-vatten)">{docka("karp-ned", &l)}</g>
                     {if upp > 0.02 { fframes::svgr!(<g>{ringar(t, x + 8., linje, 48., upp)}<radialGradient id="to-ytg"><stop offset="0.5" stop-color="#FFFFFF" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient><mask id="to-yta" maskUnits="userSpaceOnUse" x={x - 80.} y={linje - 90.} width="200" height="160"><circle cx={x + 10.} cy={YTA - 9.} r="48" fill="url(#to-ytg)" /></mask><g mask="url(#to-yta)" opacity={upp}>{docka("karp-upp", &Lage { gul: [-1., 1.], bl: l.bl, lock: l.lock, gl: l.gl, gap: l.gap, skala: l.skala, andas: l.andas, ..Default::default() })}</g></g>) } else { Svgr::empty() }}
-                    {bubblor(t, tt.handl + 0.45, x, linje)}{bubblor(t, tt.hejda + 0.7, x, linje)}</g>) };
+                    {bubblor(t, tt.handl + 0.45, x - 34., linje)}{bubblor(t, tt.hejda + 0.7, x - 34., linje)}</g>) };
                 // spegelbilden av bron
                 let spegel = ctx.get_image(BRO.0).map(|im| { let w = BRON_H * BRO.1; fframes::svgr!(<image transform={format!("translate({bx:.1} 660) scale(1 -0.34)")} href={im.href()} x={-w / 2.} y={-BRON_H} width={w} height={BRON_H} preserveAspectRatio="none" opacity="0.28" />) });
                 fframes::svgr!(<g><path d={damm(x0, 34.)} fill={GRAS} /><ellipse cx={x0 + BRON_X + 160.} cy="672" rx="760" ry="34" fill={GRAS} />

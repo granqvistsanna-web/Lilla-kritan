@@ -12,7 +12,7 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen och plasket ur ElevenLabs (`bubbla.png`, tankebubblan, används inte sedan 26/12), friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
-| `dinon-vill-bada-dalen-j6.mp4` | **gällande** förhandsvisning med ny öppning 27/12: 960 × 540, 3:53. `-j6-bild.mp4` = bilden utan ljud, kort och intro, för nästa fix med `hel.py --i` |
+| `dinon-vill-bada-dalen-j7.mp4` | **gällande** förhandsvisning med ny öppning 27/12: 960 × 540, 3:53. `-j7-bild.mp4` = bilden utan ljud, kort och intro, för nästa fix med `hel.py --i` |
 | `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter Sannas feedback 26/12: 960 × 540, 30 bilder/s, 3:50 |
 | `dinon-vill-bada-dalen-bild.mp4` | samma films bild utan ljud, kort och nytt intro. Nästa fix läggs in i den med `hel.py --i` |
 | `dinon-vill-bada-dalen-forra.mp4` | versionen före 26/12 (med tankebubblan och siffermärkena), sparas tills den nya är godkänd |
@@ -394,3 +394,7 @@ Röst, repliktider och längd (3:50) är orörda, och inga krediter är använda
 4. Tillbaka till henne: *"Där vill rosa dinon bada."* Hon reser sig och skuttar fram (`BADH`). Klippet ligger mitt i skuttet, och scen 3 fortsätter det till strandkanten och badhoppet.
 
 Repliken `a02` är en enda fil, delad i sin paus vid 1,74 s (`MALIN.push` med fyra värden: tid, fil, längd, start). Dinobädden börjar 1,2 s tidigare, under jingelns slut, annars blir det tyst 6,3–7,3 s. `&introljud` finns inte längre. `introljud-prov.mp4` är ljudprovet från före ombygget.
+
+## Inget vajar i bakgrunden (27/12)
+
+Sanna: *"Stäng av vajandet i träd, gräs och växter i Dinoland 2, 3 och 5 också, som i 4:an"*. `DALEN.vind(0)` i `film.js`, och avsnittets egna växter rör sig inte längre av sig själva. Det som händer i berättelsen är kvar: gräset fladdrar när hon fläktar med svansen, och palmen rör sig när hon knuffar den. Tider, röst och ljud är orörda. Film: `dinon-vill-bada-dalen-j7.mp4`.
