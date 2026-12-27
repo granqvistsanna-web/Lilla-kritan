@@ -25742,5 +25742,13 @@
   "rendered": "2026-12-27 22:25",
   "status": "granska",
   "name": "Gissa ljudet hemma: miniatyr, förslag"
+ },
+ "ABC-d4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-d4-1227-2227.mp4",
+  "duration": 267.6,
+  "rendered": "2026-12-27 22:27 (textremsa i stället för röst, väntar på Malins repliker)",
+  "file": "produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-snabb.mp4",
+  "status": "pagar",
+  "name": "ABC väska D"
  }
 }
