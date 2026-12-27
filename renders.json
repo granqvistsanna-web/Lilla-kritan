@@ -1,18 +1,10 @@
 {
- "at": 1798387341,
+ "at": 1798387387,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798383386,
-   "start": 1798385125,
-   "slut": 1798385473,
-   "kod": 0
   },
   {
    "text": "qa-film.sh",
@@ -135,7 +127,9 @@
    "text": "avsnitt/109-vad-gor-algen/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798386557,
-   "start": 1798387326
+   "start": 1798387326,
+   "slut": 1798387386,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
