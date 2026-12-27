@@ -1,18 +1,10 @@
 {
- "at": 1798385925,
+ "at": 1798386146,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-utan-rost-5p.mp4",
-   "vad": "render",
-   "koad": 1798382157,
-   "start": 1798384113,
-   "slut": 1798384493,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg10.mp4",
@@ -122,7 +114,9 @@
    "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb-7.mp4",
    "vad": "render",
    "koad": 1798384507,
-   "start": 1798385680
+   "start": 1798385680,
+   "slut": 1798386145,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
