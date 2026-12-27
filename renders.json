@@ -1,14 +1,6 @@
 {
- "at": 1798357320,
+ "at": 1798357384,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/resa-mix",
-   "vad": "render",
-   "koad": 1798353313,
-   "start": 1798353313,
-   "slut": 1798353402,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
    "vad": "förhandsvideo",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/",
    "vad": "render",
    "koad": 1798356797,
-   "start": 1798357129
+   "start": 1798357129,
+   "slut": 1798357383,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
