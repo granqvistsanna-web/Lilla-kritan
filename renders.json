@@ -1,5 +1,5 @@
 {
- "at": 1798378035,
+ "at": 1798378043,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -129,7 +129,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798376578
+   "koad": 1798376578,
+   "start": 1798378042
   },
   {
    "text": "produktion/youtube/alfabet",
@@ -156,6 +157,11 @@
    "vad": "render",
    "koad": 1798377709,
    "start": 1798377829
+  },
+  {
+   "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798378042
   }
  ]
 }
