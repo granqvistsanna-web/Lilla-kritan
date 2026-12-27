@@ -1,5 +1,5 @@
 {
- "at": 1798350402,
+ "at": 1798350405,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798350401
+   "koad": 1798350401,
+   "start": 1798350402
   },
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --en",
