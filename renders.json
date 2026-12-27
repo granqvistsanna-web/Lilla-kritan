@@ -1,5 +1,5 @@
 {
- "at": 1798400799,
+ "at": 1798400814,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -132,6 +132,11 @@
    "start": 1798400466,
    "slut": 1798400787,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
+   "vad": "render",
+   "koad": 1798400814
   }
  ]
 }
