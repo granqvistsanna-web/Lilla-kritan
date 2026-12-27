@@ -1,14 +1,6 @@
 {
- "at": 1798396300,
+ "at": 1798396312,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798390538,
-   "start": 1798393155,
-   "slut": 1798393207,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
@@ -133,7 +125,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798395588,
-   "start": 1798396299
+   "start": 1798396299,
+   "slut": 1798396311,
+   "kod": 0
   },
   {
    "text": "rendera-brasilia.sh",
