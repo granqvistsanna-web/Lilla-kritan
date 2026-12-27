@@ -1,5 +1,5 @@
 {
- "at": 1798387209,
+ "at": 1798387214,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -127,7 +127,8 @@
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798385754
+   "koad": 1798385754,
+   "start": 1798387213
   },
   {
    "text": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-qa.mp4",
