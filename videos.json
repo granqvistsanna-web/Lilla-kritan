@@ -25892,5 +25892,16 @@
   "rendered": "2026-12-28 00:02",
   "status": "granska",
   "name": "105 Blunda, blunda: miniatyr, förslag"
+ },
+ "094-miniatyr": {
+  "stills": [
+   {
+    "label": "svensk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/094-miniatyr-1228-0002-1.png"
+   }
+  ],
+  "rendered": "2026-12-28 00:02",
+  "status": "granska",
+  "name": "094 Frukten dansar: miniatyr, förslag"
  }
 }
