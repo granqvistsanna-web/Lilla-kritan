@@ -25609,5 +25609,13 @@
   "file": "avsnitt/109-vad-gor-algen/film/avsnitt-109.mp4",
   "status": "granska",
   "name": "109 Vad gör älgen? (slutfilmen)"
+ },
+ "116-ben": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-ben-1227-1803.mp4",
+  "duration": 171.5,
+  "rendered": "2026-12-27 18:03 (Hundens och hästens ben och hästens öron och svans är originalteckningens igen, utan sömmar och svarta flisor. Ljudet och resten av bilden är som i den förra. Godkänd och uppladdad 27/12. Mix på bondgården har kvar de gamla benen.)",
+  "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-ben-final.mp4",
+  "status": "schemalagd",
+  "name": "116 Borsta tänderna på bondgården (rena ben)"
  }
 }
