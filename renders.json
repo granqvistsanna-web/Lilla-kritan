@@ -1,5 +1,5 @@
 {
- "at": 1798407756,
+ "at": 1798407761,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/094-frukten-dansar/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798407430
+   "koad": 1798407430,
+   "start": 1798407761
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
