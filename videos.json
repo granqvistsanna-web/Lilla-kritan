@@ -25693,5 +25693,16 @@
   "rendered": "2026-12-27 21:40 (bara stillbilder av de fyra stoppen, ingen film än)",
   "status": "pagar",
   "name": "136 Bussen till Oslo"
+ },
+ "134": {
+  "stills": [
+   {
+    "label": "Kontaktark",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/134-1227-2158-1.jpg"
+   }
+  ],
+  "rendered": "2026-12-27 21:58 (bara bilderna: figurer och lager, ingen film än)",
+  "status": "pagar",
+  "name": "134 Bussen till London"
  }
 }
