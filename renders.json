@@ -1,5 +1,5 @@
 {
- "at": 1798414995,
+ "at": 1798415028,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798413498,
    "start": 1798413798,
    "slut": 1798414060,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798413775,
-   "start": 1798413806,
-   "slut": 1798413999,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798414860,
-   "start": 1798414860
+   "start": 1798414860,
+   "slut": 1798415027,
+   "kod": 0
   }
  ]
 }
