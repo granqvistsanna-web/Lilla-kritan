@@ -1,5 +1,5 @@
 {
- "at": 1798375440,
+ "at": 1798375461,
  "jobb": [
   {
    "text": "rendera-kopenhamn.sh",
@@ -152,11 +152,6 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798375255
-  },
-  {
-   "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
-   "vad": "render",
-   "koad": 1798375433
   }
  ]
 }
