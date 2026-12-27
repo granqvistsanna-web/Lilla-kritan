@@ -1,14 +1,6 @@
 {
- "at": 1798407435,
+ "at": 1798407609,
  "jobb": [
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798406188,
-   "start": 1798406251,
-   "slut": 1798406362,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -119,7 +111,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798406859,
-   "start": 1798406934
+   "start": 1798406934,
+   "slut": 1798407608,
+   "kod": 0
   },
   {
    "text": "avsnitt/105-blunda-blunda/film/satt-ihop.sh",
