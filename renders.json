@@ -1,5 +1,5 @@
 {
- "at": 1798378653,
+ "at": 1798378667,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -170,7 +170,8 @@
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken --en",
    "vad": "sätter ihop",
-   "koad": 1798378425
+   "koad": 1798378425,
+   "start": 1798378666
   },
   {
    "text": "produktion/da2/hel.py",
