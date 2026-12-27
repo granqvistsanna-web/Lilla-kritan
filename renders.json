@@ -1,5 +1,5 @@
 {
- "at": 1798387411,
+ "at": 1798387613,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798383855,
    "start": 1798385479,
    "slut": 1798385714,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/fframes",
-   "vad": "render",
-   "koad": 1798384103,
-   "start": 1798385592,
-   "slut": 1798385673,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798386602,
-   "start": 1798387340
+   "start": 1798387340,
+   "slut": 1798387613,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
