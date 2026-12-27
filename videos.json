@@ -25881,5 +25881,16 @@
   "file": "produktion/youtube/shorts/leoparden-applen/en/applen-4-tittut-en.mp4",
   "status": "granska",
   "name": "Short 029-4 stående: Peekaboo in the apple tree! 🌳🐆 (engelska)"
+ },
+ "105-miniatyr": {
+  "stills": [
+   {
+    "label": "svensk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/105-miniatyr-1228-0002-1.png"
+   }
+  ],
+  "rendered": "2026-12-28 00:02",
+  "status": "granska",
+  "name": "105 Blunda, blunda: miniatyr, förslag"
  }
 }
