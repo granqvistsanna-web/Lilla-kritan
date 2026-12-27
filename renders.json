@@ -1,5 +1,5 @@
 {
- "at": 1798359279,
+ "at": 1798359322,
  "jobb": [
   {
    "text": "produktion/kritans-resa/",
@@ -8,14 +8,6 @@
    "start": 1798357129,
    "slut": 1798357383,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798356959,
-   "start": 1798357295,
-   "slut": 1798357295,
-   "kod": 134
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-berlin.sh",
    "vad": "render",
    "koad": 1798359277,
-   "start": 1798359278
+   "start": 1798359278,
+   "slut": 1798359322,
+   "kod": 101
   }
  ]
 }
