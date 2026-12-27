@@ -1,5 +1,5 @@
 {
- "at": 1798350028,
+ "at": 1798350133,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798305872,
    "start": 1798309335,
    "slut": 1798309903,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten --en",
-   "vad": "kort bit",
-   "koad": 1798309419,
-   "start": 1798309525,
-   "slut": 1798309602,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
    "vad": "render",
    "koad": 1798350026,
-   "start": 1798350026
+   "start": 1798350026,
+   "slut": 1798350132,
+   "kod": 0
   }
  ]
 }
