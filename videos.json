@@ -25259,5 +25259,13 @@
   "file": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
   "status": "granska",
   "name": "108 Bussen till bondgården, rättad"
+ },
+ "098-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-ny-1227-0714.mp4",
+  "duration": 140.0,
+  "rendered": "2026-12-27 07:14 (Repet är gult och linan röd i hela filmen, förut var de svarta. 0:47 linan faller till marken när hästen backar. 0:52 och 0:56 kaninen hoppar in och ut utan att gå genom taket. 1:32 bara hästen, blommorna och vagnen i bild. Ljudet är oförändrat.)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-qa.mp4",
+  "status": "granska",
+  "name": "098 Traktorn drar loss vagnen, rättad"
  }
 }
