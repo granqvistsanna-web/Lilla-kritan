@@ -1,18 +1,10 @@
 {
- "at": 1798385261,
+ "at": 1798385270,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
-   "vad": "render",
-   "koad": 1798380393,
-   "start": 1798383012,
-   "slut": 1798383520,
-   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
@@ -130,7 +122,9 @@
    "text": "rendera-tokyo.sh",
    "vad": "render",
    "koad": 1798383365,
-   "start": 1798385065
+   "start": 1798385065,
+   "slut": 1798385270,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
