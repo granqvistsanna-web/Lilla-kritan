@@ -1,5 +1,5 @@
 {
- "at": 1798406643,
+ "at": 1798406680,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -162,6 +162,11 @@
    "text": "produktion/youtube/prenumerera/ny/prenumerera-kvall.mp4",
    "vad": "render",
    "koad": 1798406642
+  },
+  {
+   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
+   "vad": "kort bit",
+   "koad": 1798406680
   }
  ]
 }
