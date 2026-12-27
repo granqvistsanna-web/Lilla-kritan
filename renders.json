@@ -1,5 +1,5 @@
 {
- "at": 1798381807,
+ "at": 1798381813,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -97,7 +97,8 @@
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
-   "koad": 1798378050
+   "koad": 1798378050,
+   "start": 1798381812
   },
   {
    "text": "rendera-paris.sh",
