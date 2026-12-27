@@ -1,5 +1,5 @@
 {
- "at": 1798377650,
+ "at": 1798377673,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -13,14 +13,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
-   "vad": "sätter ihop",
-   "koad": 1798373979,
-   "start": 1798375335,
-   "slut": 1798375424,
-   "kod": 1
   },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg9.mp4",
@@ -130,7 +122,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
    "vad": "render",
    "koad": 1798376446,
-   "start": 1798376717
+   "start": 1798376717,
+   "slut": 1798377672,
+   "kod": 1
   },
   {
    "text": "rendera-berlin.sh",
