@@ -1,5 +1,5 @@
 {
- "at": 1798361372,
+ "at": 1798361373,
  "jobb": [
   {
    "text": "omgang2.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798360996
+   "koad": 1798360996,
+   "start": 1798361372
   },
   {
    "text": "produktion/kritans-resa/stopp",
