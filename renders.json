@@ -1,5 +1,5 @@
 {
- "at": 1798409369,
+ "at": 1798409401,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798406859,
-   "start": 1798406934,
-   "slut": 1798407608,
-   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/aldre/avsnitt-091-202612272224-loudnorm.mp4",
@@ -141,7 +133,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
    "koad": 1798409002,
-   "start": 1798409260
+   "start": 1798409260,
+   "slut": 1798409400,
+   "kod": 0
   },
   {
    "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
