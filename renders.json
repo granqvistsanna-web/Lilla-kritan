@@ -1,5 +1,5 @@
 {
- "at": 1798392250,
+ "at": 1798392252,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -145,7 +145,8 @@
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
    "vad": "render",
-   "koad": 1798392191
+   "koad": 1798392191,
+   "start": 1798392251
   },
   {
    "text": "rendera-brasilia.sh",
