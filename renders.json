@@ -1,18 +1,10 @@
 {
- "at": 1798407959,
+ "at": 1798407961,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406243
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798406304,
-   "start": 1798406394,
-   "slut": 1798406680,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -127,7 +119,9 @@
    "text": "avsnitt/094-frukten-dansar/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798407430,
-   "start": 1798407761
+   "start": 1798407761,
+   "slut": 1798407960,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
