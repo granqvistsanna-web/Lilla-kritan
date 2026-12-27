@@ -1,5 +1,5 @@
 {
- "at": 1798412404,
+ "at": 1798412654,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798410108,
    "start": 1798410454,
    "slut": 1798410807,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798410109,
-   "start": 1798410606,
-   "slut": 1798410792,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
    "vad": "sätter ihop",
    "koad": 1798411923,
-   "start": 1798412374
+   "start": 1798412374,
+   "slut": 1798412654,
+   "kod": 0
   },
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
