@@ -19483,9 +19483,11 @@
   "duration": 278.9,
   "rendered": "2026-12-23 21:20 (Större åsna i hela filmen, mindre mule och mun, kritstreck på pälsen (0:29–0:39). Ångbåt i alla repliker (0:43, 0:49, 0:52, 1:00, 1:44, 2:07, 2:12, 2:40, 2:44), ny replik Ångbåt börjar också på Å! (0:46). Större åsna i discot (4:05–4:16). Nya å-toner för märket (0:08, 0:10, 0:14, 0:33, 1:25, 2:00, 2:30, 3:45, 4:27).)",
   "file": "produktion/youtube/alfabet/abc-aa-recept-3/abc-aa-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC Å – recept 3",
-  "approved": 1798062288914
+  "approved": 1798062288914,
+  "publish": "2027-01-19 12:00",
+  "youtube": "https://youtu.be/RkWF7AAeAmA"
  },
  "ABC-oe3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-oe3-1223-2251.mp4",
