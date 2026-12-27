@@ -1,5 +1,5 @@
 {
- "at": 1798391441,
+ "at": 1798391449,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -20,14 +20,6 @@
    "koad": 1798387323,
    "start": 1798388045,
    "slut": 1798388970,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798387646,
-   "start": 1798388759,
-   "slut": 1798388841,
    "kod": 0
   },
   {
@@ -95,7 +87,9 @@
    "text": "avsnitt/130-bussen-till-washington/bygg-4.sh",
    "vad": "render",
    "koad": 1798389303,
-   "start": 1798390266
+   "start": 1798390266,
+   "slut": 1798391448,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
