@@ -1,5 +1,5 @@
 {
- "at": 1798391821,
+ "at": 1798391823,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -31,14 +31,6 @@
    "koad": 1798388361,
    "start": 1798388918,
    "slut": 1798390122,
-   "kod": 0
-  },
-  {
-   "text": "rendera-kopenhamn.sh",
-   "vad": "render",
-   "koad": 1798388413,
-   "start": 1798388970,
-   "slut": 1798389083,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798391490,
-   "start": 1798391821
+   "start": 1798391821,
+   "slut": 1798391821,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
