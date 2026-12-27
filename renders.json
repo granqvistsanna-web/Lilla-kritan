@@ -1,18 +1,10 @@
 {
- "at": 1798381530,
+ "at": 1798381664,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
-   "vad": "render",
-   "koad": 1798376142,
-   "start": 1798376353,
-   "slut": 1798376702,
-   "kod": 0
   },
   {
    "text": "qa-film.sh",
@@ -106,7 +98,9 @@
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798378042,
-   "start": 1798380938
+   "start": 1798380938,
+   "slut": 1798381663,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
