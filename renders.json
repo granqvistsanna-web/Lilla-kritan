@@ -1,5 +1,5 @@
 {
- "at": 1798411102,
+ "at": 1798411104,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798410427
+   "koad": 1798410427,
+   "start": 1798411104
   },
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning-text.mp4",
