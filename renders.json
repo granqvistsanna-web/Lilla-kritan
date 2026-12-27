@@ -1,5 +1,5 @@
 {
- "at": 1798390127,
+ "at": 1798390191,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -10,14 +10,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
    "vad": "render",
    "koad": 1798385925
-  },
-  {
-   "text": "avsnitt/109-vad-gor-algen/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798386557,
-   "start": 1798387326,
-   "slut": 1798387386,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -146,7 +138,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798389073,
-   "start": 1798390126
+   "start": 1798390126,
+   "slut": 1798390191,
+   "kod": 0
   },
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
