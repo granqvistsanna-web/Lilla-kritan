@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 067 Piłka plażowa w książeczce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-067-pl.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj lato / Piłka plażowa". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-067-pl.mp4` (4:36). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj lato / Piłka plażowa". Uppladdad 2026-12-27: https://youtu.be/CpszeXThkIo, publiceras 2027-02-22 17:00.
 
 Utkast 14 dec 2026, skrivet av Claude ur `pl/rost.txt`. **Ingen polsktalande har läst texten.** En bilderbok utan sång: Julia (ElevenLabs) berättar. Titel och beskrivning kallar det därför aldrig en sång.
 
