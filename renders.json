@@ -1,5 +1,5 @@
 {
- "at": 1798406499,
+ "at": 1798406546,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798404871,
    "slut": 1798405335,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798404883,
-   "start": 1798404988,
-   "slut": 1798404996,
-   "kod": 101
   },
   {
    "text": "okänt jobb",
@@ -141,7 +133,9 @@
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
    "koad": 1798406433,
-   "start": 1798406433
+   "start": 1798406433,
+   "slut": 1798406545,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
