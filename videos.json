@@ -25145,9 +25145,11 @@
   "duration": 32.0,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-1-en-rod-mossa-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-1 stående: A red hat for the lamb! 🐑❤️ (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2026-12-29 12:00",
+  "youtube": "https://youtube.com/shorts/HYe5wPIT6Ko"
  },
  "JP-short-024-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-2-en-1226-1003.mp4",
