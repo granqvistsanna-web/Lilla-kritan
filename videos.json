@@ -25317,5 +25317,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-qa.mp4",
   "status": "granska",
   "name": "104 Engelska, The Bus to the Savanna, rättat ljud"
+ },
+ "gissa-valross-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/gissa-valross-ny-1227-0735.mp4",
+  "duration": 29.9,
+  "rendered": "2026-12-27 07:35 (Ögonen är lika stora och sitter lägre, tätt ovanför nosen (från 0:20). Klippet läggs in i resa-mixen.)",
+  "file": "produktion/youtube/mix/gissa-ljudet-v2/klipp/valross.mp4",
+  "status": "granska",
+  "name": "Gissa ljudet: valrossen, nya ögon"
  }
 }
