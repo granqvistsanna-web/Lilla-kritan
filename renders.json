@@ -1,5 +1,5 @@
 {
- "at": 1798395524,
+ "at": 1798395528,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798394187
+   "koad": 1798394187,
+   "start": 1798395527
   },
   {
    "text": "rendera-brasilia.sh",
