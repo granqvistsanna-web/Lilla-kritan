@@ -1,5 +1,5 @@
 {
- "at": 1798392743,
+ "at": 1798392756,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -139,7 +139,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798392318
+   "koad": 1798392318,
+   "start": 1798392755
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
