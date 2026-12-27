@@ -1,5 +1,5 @@
 {
- "at": 1798406849,
+ "at": 1798406853,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -140,7 +140,8 @@
   {
    "text": "produktion/youtube/prenumerera/ny/prenumerera-kvall.mp4",
    "vad": "render",
-   "koad": 1798406642
+   "koad": 1798406642,
+   "start": 1798406853
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
