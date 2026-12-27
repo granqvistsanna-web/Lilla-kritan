@@ -21307,9 +21307,11 @@
   "duration": 222.2,
   "rendered": "2026-12-24 07:15 (polska, nattkörning 24/12, molnet)",
   "file": "avsnitt/056-raven-gar-och-lagger-sig/film/avsnitt-056-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "056 Räven går och lägger sig (polska)",
-  "approved": 1798099821716
+  "approved": 1798099821716,
+  "publish": "2027-02-10 17:00",
+  "youtube": "https://youtu.be/f3ZOi-IQtU8"
  },
  "054-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/054-pl-1224-0745.mp4",
