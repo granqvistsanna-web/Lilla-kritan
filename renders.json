@@ -1,5 +1,5 @@
 {
- "at": 1798412694,
+ "at": 1798412705,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "sätter ihop",
-   "koad": 1798412388
+   "koad": 1798412388,
+   "start": 1798412704
   },
   {
    "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning-text.mp4",
