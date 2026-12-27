@@ -1,18 +1,10 @@
 {
- "at": 1798383025,
+ "at": 1798383343,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/fframes",
-   "vad": "render",
-   "koad": 1798378050,
-   "start": 1798381812,
-   "slut": 1798382144,
-   "kod": 0
   },
   {
    "text": "rendera-paris.sh",
@@ -122,7 +114,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798379400,
-   "start": 1798383002
+   "start": 1798383002,
+   "slut": 1798383342,
+   "kod": 0
   },
   {
    "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
