@@ -29022,9 +29022,10 @@
    "i-koden"
   ],
   "note": "intro with o oo sound it a bit jagged and feels misplaced",
-  "fixed": false,
+  "fixed": true,
   "at": 1798288601009,
-  "render": "2026-12-26 13:09 (Nytt intro J5 utan ploppljud, resten av filmen är oförändrad)"
+  "render": "2026-12-26 13:09 (Nytt intro J5 utan ploppljud, resten av filmen är oförändrad)",
+  "fixedAt": 1798381074701
  },
  "3z1i6zed9umy4epp4y": {
   "ep": "ABC-t4",
