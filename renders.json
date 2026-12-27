@@ -1,5 +1,5 @@
 {
- "at": 1798392230,
+ "at": 1798392250,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -23,14 +23,6 @@
    "koad": 1798388052,
    "start": 1798391454,
    "slut": 1798391808,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798388361,
-   "start": 1798388918,
-   "slut": 1798390122,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798391842,
-   "start": 1798392187
+   "start": 1798392187,
+   "slut": 1798392249,
+   "kod": 0
   },
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
