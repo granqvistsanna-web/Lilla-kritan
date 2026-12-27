@@ -25663,5 +25663,13 @@
   "file": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
   "status": "pagar",
   "name": "130 Bussen till Washington"
+ },
+ "132": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/132-1227-2139.mp4",
+  "duration": 289.9,
+  "rendered": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)",
+  "file": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
+  "status": "granska",
+  "name": "132 Bussen till Kapstaden"
  }
 }
