@@ -1,5 +1,5 @@
 {
- "at": 1798376512,
+ "at": 1798376573,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -157,6 +157,11 @@
    "text": "rendera-berlin.sh",
    "vad": "render",
    "koad": 1798376511
+  },
+  {
+   "text": "rendera-stockholm.sh",
+   "vad": "render",
+   "koad": 1798376572
   }
  ]
 }
