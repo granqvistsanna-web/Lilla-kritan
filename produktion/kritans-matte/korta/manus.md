@@ -2,11 +2,11 @@
 
 Sex korta filmer i liggande format (1920 × 1080), ca en minut var, enligt [`format/kritans-matte.md`](../../../format/kritans-matte.md). Sanna 2026-12-27: *"lets plan some short videos od Kritans matte"*, *"Yes, all six"* och *"not shorts just short videos"*. **De är inslag mellan filmerna i mixar** (Sanna samma dag: *"we can use these as fillers for mixes"*). Handlingen, raderna och längden är Claudes förslag.
 
-**Status:** manusen godkända av Sanna 2026-12-27 (*"Approve and queue"*), rösten i inspelningskön till 28/12. Förslagen under *Öppet* gäller tills Sanna säger annat. Inget är inspelat eller byggt. Avsnittsnummer sätts när en film börjar byggas.
+**Status:** manusen godkända av Sanna 2026-12-27 (*"Approve and queue"*), rösten i inspelningskön till 28/12. Förslagen under *Öppet* gäller tills Sanna säger annat. Inget är inspelat. Film 1 har en animatik, de andra är inte byggda. Avsnittsnummer sätts när en film börjar byggas.
 
 | Film | Fråga | Tal | Djur | Påhittet | Vägg |
 |---|---|---|---|---|---|
-| 1 Älgens äpplen | Hur många är kvar? | 3 → 2 → 3 | älgen | kastar upp äpplet och fångar det med munnen | teal |
+| 1 Älgens äpplen | Hur många är kvar? | 3 → 2 → 3 | älgen | kastar upp äpplet, fångar det och tar en stor tugga | teal |
 | 2 Tåget | Räcker det? | 3 djur, 2 → 3 vagnar | älgen, räven, grisen | grisen står kvar på perrongen | solgul |
 | 3 En banan till två | Är det lika? | 1 → 2 halvor | älgen, räven | kritan drar strecket på fel ställe först | lila |
 | 4 Glasstornet | Hur många nu? | 0 → 3 | grisen | tornet vajar | ljusblå |
@@ -28,18 +28,22 @@ Sex korta filmer i liggande format (1920 × 1080), ca en minut var, enligt [`for
 
 Tre äpplen på ett fat på det låga bordet. Älgen är busig.
 
+**Animatik (grind 3), godkänd av Sanna 2026-12-27. Näst: Malins röst (kön 28/12), sedan tiderna efter rösten och slutfilmen:** `film/1-algens-applen-animatik.mp4` (55 s, `bash fframes/animatik.sh`), utan röst med replikerna som textremsa, med effekter och 125:s musik. Älgen tar två tuggor och bara äppelskrutten är kvar.
+
+**Stillbilder (grind 2), godkända av Sanna 2026-12-27:** [stillbilder-1-algens-applen.jpg](stillbilder-1-algens-applen.jpg), tolv bilder ur `fframes/` (`bash fframes/prov.sh`). Älgen fångar äpplet i klövarna i stället för med munnen: äpplet är mycket större än munnen och hade gått genom ansiktet.
+
 | | Bild | Malin |
 |---|---|---|
 | a | Älgen står bakom bordet och vinkar, ser ner på fatet och blir jätteglad | [125:01] Hej, älgen! · [01] Älgen har äpplen! |
 | b | Äpplena hoppar på sitt ord, siffran slås upp: 3 | ***Ett. Två. Tre.*** · [02] Tre äpplen! |
-| c | **Närbild.** Älgen ser in i kameran, ser på äpplet, kastar upp det och fångar det med munnen. *Krasch*, tugg, 1 s nöjd min | [03] Älgen åt ett äpple! |
+| c | **Närbild.** Älgen ser in i kameran, ser på äpplet, kastar upp det ovanför hornen, fångar det i klövarna och tar två tuggor. *Krasch*, tugg, bara skrutten är kvar, 1 s nöjd min | [03] Älgen åt ett äpple! |
 | d | **Uppifrån.** Två äpplen och en svag röd siluett. Siffran är vänd. **Gisspaus 3 s** | [04] Hur många är kvar? |
 | e | Äpplena hoppar, siffran slås upp: 2 | ***Ett. Två.*** · [05] Två kvar! |
 | f | Från sidan. Älgen ser på den tomma platsen. Kritan kommer in och ritar, 2 s utan ord | [06] Vad ritar kritan? |
 | g | Äpplet fylls i och ligger på fatet. Siffran byts till 3. Älgens glada dans | [07] Ett äpple till! · [125:35] Tack, kritan! · [08] Nu är det tre igen! |
 | h | **Ekot:** älgen vinkar, ser på äpplena, ser in i kameran och fnissar | [125:42] Hej då, älgen! |
 
-**Bilder:** `applet-rott`. Fatet är `tallrik` eller ritas i kod.
+**Bilder:** `applet-rott-v3-tunn`, `appelskrutt`. Fatet, bordet och siluetten ritas i kod.
 
 ## 2. Tåget (ca 70 s)
 
