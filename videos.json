@@ -25000,9 +25000,11 @@
   "duration": 44.5,
   "rendered": "2026-12-26 07:31 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/en/01-dropp-dropp-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 078-1 stående: Drip, drop, drip! ☔ (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-26 12:00",
+  "youtube": "https://youtube.com/shorts/zGLlNTSxClk"
  },
  "dinoland-intro-j2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-j2-1226-0754.mp4",
