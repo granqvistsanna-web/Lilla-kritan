@@ -1,5 +1,5 @@
 {
- "at": 1798401983,
+ "at": 1798402019,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1798393478,
    "start": 1798400798,
    "slut": 1798400845,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798399595,
-   "start": 1798399595,
-   "slut": 1798400090,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "prov.sh",
    "vad": "render",
    "koad": 1798401950,
-   "start": 1798401981
+   "start": 1798401981,
+   "slut": 1798402018,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
