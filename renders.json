@@ -1,5 +1,5 @@
 {
- "at": 1798393316,
+ "at": 1798393332,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
@@ -142,6 +142,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798393268
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798393331
   }
  ]
 }
