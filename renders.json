@@ -1,5 +1,5 @@
 {
- "at": 1798396312,
+ "at": 1798396321,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -132,7 +132,8 @@
   {
    "text": "rendera-brasilia.sh",
    "vad": "render",
-   "koad": 1798395639
+   "koad": 1798395639,
+   "start": 1798396319
   },
   {
    "text": "prov.sh",
