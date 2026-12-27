@@ -25360,7 +25360,7 @@
   "duration": 285.0,
   "rendered": "2026-12-27 16:20 (Förhandsvisning 4 utan röst, ny bakgrund)",
   "file": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning-text.mp4",
-  "status": "pagar",
+  "status": "granska",
   "name": "124 Bussen till Paris"
  },
  "125": {
@@ -25548,7 +25548,7 @@
   "duration": 293.3,
   "rendered": "2026-12-27 18:07 (Version 3, utan röst (Malins rader som text), väntar på Malins röst 28/12: fler olika hus med ett gult, ny kiosk med wienerbröd på fat och en kafékvinna som vinkar, och en gul motorbåt i kanalen)",
   "file": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning-text.mp4",
-  "status": "pagar",
+  "status": "granska",
   "name": "Bussen till Köpenhamn"
  },
  "127": {
@@ -25556,7 +25556,7 @@
   "duration": 304.8,
   "rendered": "2026-12-27 18:04 (Förhandsvisning 2, utan röst (Malins rader som text). Alla åtta punkterna är rättade: tunnelbanetåget i stället för hyddan, Globen inne i staden, husen på en kaj, bullarna på fat, koltrastens fötter och nallens ögon. Rösten spelas in 28/12.)",
   "file": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning-text.mp4",
-  "status": "pagar",
+  "status": "granska",
   "name": "127 Bussen till Stockholm"
  },
  "107-ny": {
@@ -25628,14 +25628,14 @@
   "duration": 294.8,
   "rendered": "2026-12-27 18:23 (Förhandsvisning utan röst: Malins rader som text. Rösten spelas in 28/12)",
   "file": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
-  "status": "pagar"
+  "status": "granska"
  },
  "128": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/128-1227-1831.mp4",
   "duration": 289.4,
   "rendered": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
   "file": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
-  "status": "pagar",
+  "status": "granska",
   "name": "Bussen till Berlin"
  },
  "080-en-ny": {
