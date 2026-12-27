@@ -1,5 +1,5 @@
 {
- "at": 1798392726,
+ "at": 1798392743,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -23,14 +23,6 @@
    "koad": 1798388052,
    "start": 1798391454,
    "slut": 1798391808,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798389090,
-   "start": 1798390204,
-   "slut": 1798390703,
    "kod": 0
   },
   {
@@ -140,7 +132,9 @@
    "text": "rendera-brasilia.sh",
    "vad": "render",
    "koad": 1798392229,
-   "start": 1798392725
+   "start": 1798392725,
+   "slut": 1798392742,
+   "kod": 101
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
