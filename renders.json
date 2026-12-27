@@ -1,5 +1,5 @@
 {
- "at": 1798406219,
+ "at": 1798406236,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -15,14 +15,6 @@
    "koad": 1798404017,
    "start": 1798404635,
    "slut": 1798404774,
-   "kod": 0
-  },
-  {
-   "text": "prov.sh",
-   "vad": "render",
-   "koad": 1798404038,
-   "start": 1798404594,
-   "slut": 1798404624,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798406150,
-   "start": 1798406151
+   "start": 1798406151,
+   "slut": 1798406235,
+   "kod": 0
   },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
