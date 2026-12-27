@@ -1,18 +1,10 @@
 {
- "at": 1798388052,
+ "at": 1798388260,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798385118,
-   "start": 1798386562,
-   "slut": 1798386625,
-   "kod": 0
   },
   {
    "text": "rendera-tokyo.sh",
@@ -141,7 +133,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798387613,
-   "start": 1798388049
+   "start": 1798388049,
+   "slut": 1798388259,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
