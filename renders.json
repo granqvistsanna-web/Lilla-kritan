@@ -1,5 +1,5 @@
 {
- "at": 1798409582,
+ "at": 1798409594,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -151,6 +151,11 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
    "koad": 1798409509
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
+   "vad": "sätter ihop",
+   "koad": 1798409593
   }
  ]
 }
