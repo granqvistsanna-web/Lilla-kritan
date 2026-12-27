@@ -1,5 +1,5 @@
 {
- "at": 1798356598,
+ "at": 1798356798,
  "jobb": [
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
@@ -142,6 +142,11 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798356228
+  },
+  {
+   "text": "produktion/kritans-resa/",
+   "vad": "render",
+   "koad": 1798356797
   }
  ]
 }
