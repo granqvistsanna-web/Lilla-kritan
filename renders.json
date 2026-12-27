@@ -1,5 +1,5 @@
 {
- "at": 1798374958,
+ "at": 1798375031,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798367758,
    "slut": 1798369872,
    "kod": 1
-  },
-  {
-   "text": "kort104.sh",
-   "vad": "render",
-   "koad": 1798369221,
-   "start": 1798369221,
-   "slut": 1798369230,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
    "vad": "render",
    "koad": 1798373617,
-   "start": 1798373633
+   "start": 1798373633,
+   "slut": 1798375031,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet",
