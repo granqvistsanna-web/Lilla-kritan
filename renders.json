@@ -1,5 +1,5 @@
 {
- "at": 1798360421,
+ "at": 1798360423,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -130,7 +130,8 @@
   {
    "text": "omgang1.sh",
    "vad": "render",
-   "koad": 1798360421
+   "koad": 1798360421,
+   "start": 1798360421
   }
  ]
 }
