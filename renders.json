@@ -1,18 +1,10 @@
 {
- "at": 1798382873,
+ "at": 1798382878,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798377249,
-   "start": 1798379363,
-   "slut": 1798380759,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-j6.mp4",
@@ -98,7 +90,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798378778,
-   "start": 1798382858
+   "start": 1798382858,
+   "slut": 1798382878,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
