@@ -1,5 +1,5 @@
 {
- "at": 1798359076,
+ "at": 1798359253,
  "jobb": [
   {
    "text": "produktion/kritans-resa/",
@@ -23,14 +23,6 @@
    "koad": 1798357052,
    "start": 1798357308,
    "slut": 1798357658,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
-   "vad": "render",
-   "koad": 1798357147,
-   "start": 1798357147,
-   "slut": 1798357293,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "omgang2.sh",
    "vad": "render",
    "koad": 1798358438,
-   "start": 1798358438
+   "start": 1798358438,
+   "slut": 1798359252,
+   "kod": 0
   }
  ]
 }
