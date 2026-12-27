@@ -25267,5 +25267,13 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-qa.mp4",
   "status": "granska",
   "name": "098 Traktorn drar loss vagnen, rättad"
+ },
+ "098-en-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-en-ny-1227-0714.mp4",
+  "duration": 143.0,
+  "rendered": "2026-12-27 07:14 (Samma rättningar som den svenska, ca 1–3 sekunder senare. Ljudet är oförändrat.)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-en.mp4",
+  "status": "granska",
+  "name": "098 Engelska, Tractor Pulls the Stuck Wagon, rättad"
  }
 }
