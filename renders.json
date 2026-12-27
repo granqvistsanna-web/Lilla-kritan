@@ -1,5 +1,5 @@
 {
- "at": 1798406812,
+ "at": 1798406849,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798405398,
    "start": 1798405413,
    "slut": 1798405975,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798405406,
-   "start": 1798405466,
-   "slut": 1798405734,
    "kod": 0
   },
   {
@@ -133,7 +125,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798406585,
-   "start": 1798406812
+   "start": 1798406812,
+   "slut": 1798406849,
+   "kod": 1
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
