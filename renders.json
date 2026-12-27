@@ -1,5 +1,5 @@
 {
- "at": 1798396473,
+ "at": 1798396486,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb-2.mp4",
@@ -145,7 +145,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
-   "koad": 1798396410
+   "koad": 1798396410,
+   "start": 1798396486
   },
   {
    "text": "prov.sh",
