@@ -25682,5 +25682,16 @@
   "rendered": "2026-12-27 21:40 (bara bilderna: figurer och lager, ingen film än)",
   "status": "pagar",
   "name": "135 Bussen till Rom"
+ },
+ "136": {
+  "stills": [
+   {
+    "label": "Scenprov",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/136-1227-2140-1.jpg"
+   }
+  ],
+  "rendered": "2026-12-27 21:40 (bara stillbilder av de fyra stoppen, ingen film än)",
+  "status": "pagar",
+  "name": "136 Bussen till Oslo"
  }
 }
