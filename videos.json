@@ -25645,5 +25645,13 @@
   "name": "080 The Leopard Grows Carrots (EN, rättad)",
   "publish": "2027-01-26 09:00",
   "youtube": "https://youtu.be/LRxxTR4NGuM"
+ },
+ "131": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/131-1227-2032.mp4",
+  "duration": 298.8,
+  "rendered": "2026-12-27 20:32",
+  "file": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning-text.mp4",
+  "status": "granska",
+  "name": "131 Bussen till Brasilia"
  }
 }
