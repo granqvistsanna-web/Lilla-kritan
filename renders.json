@@ -1,5 +1,5 @@
 {
- "at": 1798358095,
+ "at": 1798358097,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar",
@@ -8,14 +8,6 @@
    "start": 1798354192,
    "slut": 1798355485,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798354185,
-   "start": 1798354955,
-   "slut": 1798355226,
-   "kod": 137
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
@@ -131,7 +123,9 @@
    "text": "omgang1.sh",
    "vad": "render",
    "koad": 1798357418,
-   "start": 1798358095
+   "start": 1798358095,
+   "slut": 1798358095,
+   "kod": 9
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
