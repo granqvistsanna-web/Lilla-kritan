@@ -1,5 +1,5 @@
 {
- "at": 1798393954,
+ "at": 1798394003,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -15,14 +15,6 @@
    "koad": 1798391209,
    "start": 1798393210,
    "slut": 1798393426,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798391583,
-   "start": 1798391824,
-   "slut": 1798392173,
    "kod": 0
   },
   {
@@ -67,7 +59,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798392318,
-   "start": 1798392755
+   "start": 1798392755,
+   "slut": 1798394002,
+   "kod": 0
   },
   {
    "text": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/satt-ihop.sh --en",
