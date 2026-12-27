@@ -1,5 +1,5 @@
 {
- "at": 1798370170,
+ "at": 1798370172,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
    "vad": "render",
-   "koad": 1798370169
+   "koad": 1798370169,
+   "start": 1798370170
   }
  ]
 }
