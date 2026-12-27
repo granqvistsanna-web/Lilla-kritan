@@ -1,18 +1,10 @@
 {
- "at": 1798385680,
+ "at": 1798385714,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
-   "vad": "render",
-   "koad": 1798381726,
-   "start": 1798383697,
-   "slut": 1798384149,
-   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-utan-rost-5p.mp4",
@@ -122,7 +114,9 @@
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-j7.mp4",
    "vad": "render",
    "koad": 1798383855,
-   "start": 1798385479
+   "start": 1798385479,
+   "slut": 1798385714,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
