@@ -18421,7 +18421,7 @@
   "duration": 197.2,
   "rendered": "2026-12-21 02:43 (Slutrenderad i molnet, full kvalitet 1080p, med förhandsvisning 4:s fixar (1:26, 1:50, 2:31, 2:37). QA ren, −14,4 LUFS)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090.mp4",
-  "status": "schemalagd",
+  "status": "arkiv",
   "name": "090 Leoparden städar stallet i boken",
   "approved": 1797881059681,
   "final": true,
@@ -18443,7 +18443,7 @@
   "duration": 203.7,
   "rendered": "2026-12-21 13:29 (Slutrenderad i molnet, full kvalitet 1080p. QA ren, −14,7 LUFS)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093.mp4",
-  "status": "schemalagd",
+  "status": "arkiv",
   "name": "093 God natt, bondgården",
   "stills": [
    {
@@ -19890,7 +19890,7 @@
  },
  "090-en": {
   "name": "090 Leoparden städar stallet i boken (engelska)",
-  "status": "schemalagd",
+  "status": "arkiv",
   "manus": [
    [
     "01-en-bok",
@@ -20059,7 +20059,7 @@
  },
  "093-en": {
   "name": "093 God natt, bondgården (engelska)",
-  "status": "schemalagd",
+  "status": "arkiv",
   "manus": [
    [
     "02-solen-gar-ner-pa-garden",
@@ -22807,7 +22807,7 @@
   "duration": 210.1,
   "rendered": "2026-12-24 17:07 (Titeln är ett förslag. Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-de.mp4",
-  "status": "schemalagd",
+  "status": "arkiv",
   "name": "090 Der Leopard macht den Stall sauber (tyska)",
   "manus": [
    [
@@ -24226,7 +24226,7 @@
   "duration": 171.5,
   "rendered": "2026-12-25 15:39 (slutrendering 1080p, ny tandkräm, hästens mun mindre med fler tänder bak)",
   "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-borsta-tanderna-pa-bondgarden.mp4",
-  "status": "schemalagd",
+  "status": "arkiv",
   "name": "116 Borsta tänderna på bondgården",
   "approved": 1798210258809,
   "publish": "2027-01-24 12:00",
