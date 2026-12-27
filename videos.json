@@ -25343,5 +25343,13 @@
   "name": "Mix på bondgården, utkast 13",
   "publish": "2027-01-05 12:00",
   "youtube": "https://youtu.be/PHH1R1E2pCQ"
+ },
+ "126": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/126-1227-0931.mp4",
+  "duration": 293.3,
+  "rendered": "2026-12-27 09:31 (Förhandsvisning 1 utan röst, 4:53: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Mina val: bron är det stora ögonblicket, Nyhavn syns först på slutet.)",
+  "file": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning-text.mp4",
+  "status": "granska",
+  "name": "Bussen till Köpenhamn"
  }
 }
