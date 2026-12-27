@@ -1,5 +1,5 @@
 {
- "at": 1798414789,
+ "at": 1798414853,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798413197,
    "start": 1798413527,
    "slut": 1798413789,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798413446,
-   "start": 1798413776,
-   "slut": 1798413788,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798414513,
-   "start": 1798414558
+   "start": 1798414558,
+   "slut": 1798414853,
+   "kod": 0
   },
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
