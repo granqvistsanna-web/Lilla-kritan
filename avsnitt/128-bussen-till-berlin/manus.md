@@ -15,6 +15,8 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 - **Ett lindblad landar på stenbjörnens huvud** när nallen har förstått att den är av sten. Bladet har då redan fått sitt namn i fikapausen.
 - Björnen nämns fem gånger, en mer än receptets fyra.
 
+**Regel för djuren (Sanna 27/12):** ingen vit kant alls inne i djuret, bara den tunna kritlinjen mellan delarna. Ytterkanten runt hela djuret är kvar (*"make animal inner white rims more seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Så är det byggt här: varje del klipps helt utan vit kant, och delens vita siluett ritas bakom hela djuret med samma vridning, som i 127. Det gäller i varje pose, också när en del rör sig ut från kroppen. Den uppburrade sparven och sparvhuvudena i häcken görs ur dockan, så att inga inritade kanter följer med från Flow. Prov i viloläge och rörelsens ytterlägen: `dockor/sparv/prov.jpg` och `dockor/vildsvin/prov.jpg`. Stenbjörnen är en sak och berörs inte.
+
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. ~~Går det bra att porten kommer sist?~~ Ja, godkänt med manuset.

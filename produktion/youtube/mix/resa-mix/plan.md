@@ -59,7 +59,7 @@ Teckningarna är inget som ritas eller syns i resorna. Deras egen musik är bort
 - **Savannen** (9:32, 9:49, 12:01): zebrans hej då och nallens "Jaa", ur `avsnitt-104-qa.mp4` (`delar.sh`).
 - **Valrossen** i Gissa ljudet (21:22–21:52): ansiktet, ur `gissa-ljudet-v2/klipp/valross.mp4`.
 
-`yaaay-fore-efter.mp4` är provet. Väntar på Sanna. `resa-mix.mp4` och `kallor/` är orörda, och YouTube har den gamla versionen. Byggs mixen om: kör `spel.sh` först, `kallor/spel-*.mp4` saknar rättningarna.
+`yaaay-fore-efter.mp4` är provet. **Godkänt av Sanna 2026-12-27** (*"good"*), inte uppladdat. **Laddas inte upp:** Sanna sa ja till bytet på YouTube och sedan *"Ja, vänta på 108"* (27/12). När hon har godkänt den rättade 108 (kort `108-ny`): lägg in den som utkast 3 (ny `108-oppnad`, mät om klippunkten 301,8 och kapiteltiderna), ladda upp med samma titel, text, miniatyr och datum (3 februari kl. 12:00) och gör den gamla (WPkts_qOK4U) privat. `resa-mix.mp4` och `kallor/` är orörda, och YouTube har den gamla versionen. Byggs mixen om: kör `spel.sh` först, `kallor/spel-*.mp4` saknar rättningarna.
 
 ## Kvar
 

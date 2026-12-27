@@ -92,9 +92,9 @@ impl SlutKopenhamn {
         let plattor: Vec<Svgr<'a>> = ctx.get_image("kopenhamn.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        // raden slutar strax före de färgade husen, så att de har himmel omkring sig
+        // raden slutar strax före de färgade husen, så att de har himmel omkring sig, och har en öppning bakom bron
         let [h, y] = HUS_PX; let sh = (kam_x(SLUT) - kam_x(t)) * HUS_M; let hus = |(fil, bh): Bild, x: f64, h: f64| -> Svgr<'a> { let w = h * bh; if !(-w - 60. ..2000.).contains(&x) { return Svgr::empty(); } ctx.get_image(fil).map(|im| fframes::svgr!(<g><rect x={x - 14.} y={y - 3.} width={w + 28.} height="15" rx="5" fill="#D2D2CC" /><image transform={format!("translate(0 {:.1}) scale(1 -0.35)", y + 11.)} href={im.href()} x={x} y={-h} width={w} height={h} preserveAspectRatio="none" opacity="0.2" /><image href={im.href()} x={x} y={y - h} width={w} height={h} preserveAspectRatio="none" /></g>)).into() };
-        let w = h * HUS.1; let rad: Vec<Svgr<'a>> = (0..5).map(|i| hus(HUS, FARGADE_X - 90. - w * (i as f64 + 1.) - 170. * (i / 2) as f64 + sh, h)).collect();
+        let w = h * HUS.1; let rad: Vec<Svgr<'a>> = (0..6).map(|i| hus(HUS, FARGADE_X - 90. - w * (i as f64 + 1.) - if i > 0 { 900. + 170. * ((i - 1) / 2) as f64 } else { 0. } + sh, h)).collect();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{rad}{hus(FARGADE_LITEN, FARGADE_X + sh, 1.12 * h)}{krus(t, kam_x(t) * 900., HOR + 34., 860., 1920., 1.)}</g>)
     }
     /// kajen: kantstenen mot vattnet, fogarna och några flata stenar, i bussens värld
@@ -143,7 +143,7 @@ impl SlutKopenhamn {
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
         let bro = { let (x, y, m) = self.plats(k, self.x[3], Z_VATTEN); if (-600. ..2520.).contains(&x) { fframes::svgr!(<g><ellipse cx={x} cy={y + 2.} rx={0.27 * m} ry={0.018 * m} fill="#5F8FAA" opacity="0.4" />{self.sak_ord(3, t, k, Z_VATTEN, BRO_L, 2.2, 0., 0., |hp| Self::bron(hp, ctx))}</g>) } else { Svgr::empty() } };
         fframes::svgr!(<g>{runt(VASS_LAG_LITEN, 2, -0.34, -0.72, 0.13)}{runt(VASS_HOG_LITEN, 2, 0.36, -0.7, 0.24)}{bro}{self.svanen(t, k, self.x[2], ctx)}{self.kajen(k)}
-            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, -0.02, Z_HUS, BAGERI_H)}
+            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, 0.3, Z_HUS, BAGERI_H)}
             {self.masen(t, k, self.x[0], Z, ctx)}
             {self.sak_ord(1, t, k, Z, CYKEL_H, LADCYKEL.1, 0.44, 0., |hp| ladcykel(0., 0., hp, 0.35 * (t - ORD[1]).max(-3.), 0.6 * (TAU * t / 2.3).sin(), true, ctx))}
             {self.sak_ord(4, t, k, Z, 0.105, WIENER_LITEN.1, 0.4, 0., |hp| bild(WIENER_LITEN, hp))}{runt(TUVA, 5, 0.03, Z - 0.02, 0.04)}{self.sak_ord(5, t, k, Z, 0.17, KRAGE_LITEN.1, 0.25, 0., |hp| bild(KRAGE_LITEN, hp))}

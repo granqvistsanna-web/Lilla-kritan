@@ -43,7 +43,8 @@ def main():
     rutor = {}; P = {}
     for djur, sl in (('koltrast', .42), ('baver', .5)):
         rutor[djur] = {}; P[djur] = json.loads((A / f'dockor/{djur}/punkter.json').read_text())
-        for d in json.loads((A / f'dockor/{djur}/{djur}-rigg.json').read_text())['lager']:
+        L_ = json.loads((A / f'dockor/{djur}/{djur}-rigg.json').read_text())['lager']
+        for d in L_ + [f'kant-{q}' for q in L_]:          # kant-: delens vita siluett, längst bak
             im = Image.open(A / f'dockor/{djur}/cut/{djur}-{d}.png').convert('RGBA'); x0, y0, x1, y1 = im.getchannel('A').getbbox(); rutor[djur][d] = [x0, y0, x1 - x0, y1 - y0]; im = im.crop((x0, y0, x1, y1))
             for namn, k in ((djur, 1), (f'{djur}liten', sl)): spara(im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), None, f'stockholm-{namn}-{d}.png')
     (Path(__file__).parent / 'src/stockholm-rutor.json').write_text(json.dumps(rutor) + '\n')

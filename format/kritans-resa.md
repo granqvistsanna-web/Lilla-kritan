@@ -283,6 +283,8 @@ Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är
 
 Djuren görs som dockor i profil med receptet [`djurdocka-profil.md`](djurdocka-profil.md) (Sanna 21/12). Regler: inga djurnamn, bara vad de är. Djur från sidan som ABC-djuren (vanliga djur, inte tvåbenta figurer). Högst 3 figurer gäller **figurer** (resenären + de som vinkar); djuren i fönstret är klistermärken.
 
+**Ingen vit kant inne i djuret (Sanna 2026-12-27: *"make animal inner white rims more seamless"*, och valet *ingen vit kant alls*).** Den vita klistermärkeskanten går bara runt hela djuret. Där en del ligger över en annan del av samma djur syns bara den tunna kritlinjen: varje del står i `sjalvkant` mot alla delar den kan ligga över, också i rörelse. Måttet är katten i 124 (`avsnitt/124-bussen-till-paris/dockor/katt/prov.jpg`). Djur som är en enda bild (ungar, sovande djur, djur långt bort) görs ur dockan eller utan inritade kanter mellan delarna. Kolla varje docka förstorad i viloläge och i rörelsens ytterlägen.
+
 ## Ljud och röst
 
 Sanna ville ha filmen tystare och enklare än vi trodde: *"a bit too much sound"*, *"remove savanna sound"*. Börja lågt. Nivåerna är före mastringen, i `nalle-flow/ljud/bygg-ljud.py`:

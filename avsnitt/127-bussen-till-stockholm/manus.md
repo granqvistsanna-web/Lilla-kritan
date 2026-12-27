@@ -14,6 +14,8 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - Koltrastens sanna sak är att den är Sveriges fågel. *"Sjunger när det blir kväll"* är också sant, men filmen är i dagsljus.
 - Bävern nämns fyra gånger. Tänderna får sin egen rad utan namnet.
 
+**Regler från Sanna 27/12 om djuren:** bävern ska ha två öron (*"bäver need 2 ears"*), och ingen vit kant alls får synas inne i djuren (*"make inner white lines thinner mre seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Bara den tunna kritlinjen mellan delarna är kvar, och ytterkanten runt hela djuret. I 127 klipps varje del utan vit kant, och delarnas vita siluetter ritas längst bak bakom hela djuret, så att regeln håller i varje pose. Den simmande bävern i fikapausen görs ur dockan. Provbilderna: `dockor/koltrast/prov.jpg` och `dockor/baver/prov.jpg`.
+
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. Globen eller Stadshuset vid stopp 2? (Skrivet med Globen.)

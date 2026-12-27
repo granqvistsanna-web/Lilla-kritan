@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, VagenIn, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [79.73333333333333, 795.4999925926012];
+pub const FIKA: [f64; 2] = [80.5, 800.4999925925927];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(MASEN, None);
@@ -26,7 +26,7 @@ const YTA: f64 = -0.16;
 const FAST: [f64; 2] = [-0.24, 0.44];
 const KLAFF: f64 = 0.337;
 const KAJ_Z: [f32; 2] = [0.15, -0.2];
-const BUSS_X: f32 = -0.62;
+const BUSS_X: f32 = -0.645;
 const BOM_X: f64 = -0.262;
 const BAT_H: f64 = 0.47;
 /// så långt upp går halvorna, och så långt upp ligger den vänstra när bussen kommer (grader)
@@ -93,10 +93,12 @@ impl Kopenhamn {
         let baten = bat.map(|[x, z]| { let p = px(x, YTA, z as f32); let h = BAT_H * p[2]; let g = 0.006 * p[2] * (TAU * t / 3.1).sin(); let r = 0.8 * (TAU * t / 4.3).sin();
             let form = fframes::svgr!(<g transform={format!("rotate({r:.2} {:.1} {:.1})", p[0], p[1])}>{bild(SEGELBAT, p[0], p[1] + 0.07 * h + g, h, false, ctx)}</g>); let k = (1. - mjuk((t - b.bat[1] - 3.) / 1.)).max(0.); fframes::svgr!(<g opacity={k}>{flyter("bro-bat", t, p[0], p[1], 0.33 * h * SEGELBAT.1, 0.1 * p[2], form)}</g>) });
         let bom = |lyft: f64| { let p = px(BOM_X, 0., 0.05); let h = 0.14 * p[2]; let w = h * BOM_ARM.1; let (vx, vy) = ((BOM_VRID[0] - 0.5) * w, -(1. - BOM_VRID[1]) * h);
-            fframes::svgr!(<g transform={format!("translate({:.1} {:.1})", p[0] - (BOM_VRID[0] - 0.5) * w, p[1])}>{skugga(vx, 0., 0.03 * p[2], 0.9)}<g transform={format!("rotate({lyft:.2} {vx:.1} {vy:.1})")}>{bild(BOM_ARM, 0., 0., h, false, ctx)}</g>{bild(BOM_STOLPE, 0., 0., h, false, ctx)}</g>) };
+            // armen ligger tvärs över vägen, så från sidan ses den förkortad; när den lyfts blir den hela sin längd
+            let (c, s) = (lyft.to_radians().cos(), lyft.to_radians().sin()); let (ax, ay) = (0.40 * c, s + 0.13 * c); let (grader, langd) = (ay.atan2(ax).to_degrees(), 0.31 * p[2] * ax.hypot(ay) / (BOM_VRID[0] * w));
+            fframes::svgr!(<g transform={format!("translate({:.1} {:.1})", p[0] - (BOM_VRID[0] - 0.5) * w, p[1])}>{skugga(vx, 0., 0.03 * p[2], 0.9)}<g transform={format!("translate({vx:.1} {vy:.1}) rotate({grader:.2}) scale({langd:.4} 1) translate({:.1} {:.1})", -vx, -vy)}>{bild(BOM_ARM, 0., 0., h, false, ctx)}</g>{bild(BOM_STOLPE, 0., 0., h, false, ctx)}</g>) };
         let lyft = 74. * mjuk((t - b.inn + 0.75) / 0.7);
         let buss = if n == 0 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: BUSS_X, hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
-        let langt: Vec<Svgr<'a>> = if n == 0 { vec![] } else { [(300., 78.), (1560., 66.)].iter().map(|&(x, h)| bild(HUS_LANGT, x, hor + 5., h, false, ctx)).collect() };
+        let langt: Vec<Svgr<'a>> = if n == 0 { vec![] } else { [(1800., 66.)].iter().map(|&(x, h)| bild(HUS_LANGT, x, hor + 5., h, false, ctx)).collect() };
         let fro = (t * 6.).floor() as i64 % 97 + 1; let bak = bat_z <= 0.;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {u.defs(t)}
@@ -136,7 +138,7 @@ const UTE: Lager = Lager { bakgrund: "kopenhamn.jpg",
 pub const VILA: f64 = 2.2;
 pub struct VagenInKopenhamn(VagenIn);
 /// i helbilden utifrån ligger kajkanten högre, så att bussen kör på kajen; den glider ner på plats medan kameran går in mot fönstret (provets klocka)
-fn kajen_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 84. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+fn kajen_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 84. * (1. - mjuk((t - 11.45) / 1.5)), 2720., ctx) }
 impl VagenInKopenhamn {
     pub fn new() -> Self {
         let mut v = VagenIn::new(UTE);

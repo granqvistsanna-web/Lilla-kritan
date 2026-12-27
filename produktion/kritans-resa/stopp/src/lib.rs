@@ -34,6 +34,26 @@ pub mod kopenhamn_matt;
 pub mod kopenhamn_rader;
 pub mod kopenhamn_vag;
 pub mod slut_kopenhamn;
+#[cfg(berlin)]
+pub mod berlin;
+#[cfg(berlin)]
+pub mod berlin_matt;
+#[cfg(berlin)]
+pub mod berlin_rader;
+#[cfg(berlin)]
+pub mod berlin_vag;
+#[cfg(berlin)]
+pub mod slut_berlin;
+#[cfg(tokyo)]
+pub mod tokyo;
+#[cfg(tokyo)]
+pub mod tokyo_matt;
+#[cfg(tokyo)]
+pub mod tokyo_rader;
+#[cfg(tokyo)]
+pub mod tokyo_vag;
+#[cfg(tokyo)]
+pub mod slut_tokyo;
 pub mod slut_madagaskar;
 pub mod slut_paris;
 pub mod hagen;
@@ -89,6 +109,12 @@ pub enum Handling {
     Paris(paris::Djur),
     /// 126: måsen, cykeln, svanen eller bron (src/kopenhamn.rs)
     Kopenhamn(kopenhamn::Djur),
+    /// 128: sparven, spårvagnen, vildsvinet eller stenbjörnen (src/berlin.rs)
+    #[cfg(berlin)]
+    Berlin(berlin::Djur),
+    /// 129: karpen, tåget, glasögonfågeln eller träden (src/tokyo.rs)
+    #[cfg(tokyo)]
+    Tokyo(tokyo::Djur),
 }
 /// vad nallen gör i närbilden. Nya: Klappar, Ryggar
 pub enum Harmning { StrackerHals, Gaspar, Klappar, Fnissar, Gungar, Imma, Nos }
@@ -327,6 +353,10 @@ impl StoppFilm {
     pub fn efter(stopp: Stopp, fore: Option<&StoppFilm>, paus: [f64; 2]) -> Self {
         let rull_v = if let Handling::Springer { fart } = stopp.handling { fart } else { 0. };
         let t = if let Handling::Kopenhamn(d) = stopp.handling { kopenhamn::tider(d, &stopp) } else if let Handling::Paris(d) = stopp.handling { paris::tider(d, &stopp) } else if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else if let Handling::Floden(d) = stopp.handling { floden::tider(d, &stopp) } else if let Handling::Havet(d) = stopp.handling { havet::tider(d, &stopp) } else if let Handling::Hagen(d) = stopp.handling { hagen::tider(d, &stopp) } else if let Handling::Madagaskar(d) = stopp.handling { madagaskar::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar), matches!(stopp.handling, Handling::Glider), if let Handling::Dyker = stopp.handling { raven::FAKTA } else { 0. }) };
+        #[cfg(berlin)]
+        let t = if let Handling::Berlin(d) = stopp.handling { berlin::tider(d, &stopp) } else { t };
+        #[cfg(tokyo)]
+        let t = if let Handling::Tokyo(d) = stopp.handling { tokyo::tider(d, &stopp) } else { t };
         let mut prov = Prov::new();
         prov.djur = false;
         if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos = stopp.handling { prov.land = salen::ISEN; }
@@ -337,6 +367,10 @@ impl StoppFilm {
         if let Handling::Madagaskar(_) = stopp.handling { prov.land = madagaskar::MADAGASKAR; prov.bg_fas = madagaskar::BG_FAS; }
         if let Handling::Paris(_) = stopp.handling { prov.land = paris::PARIS; prov.bg_fas = paris::BG_FAS; }
         if let Handling::Kopenhamn(_) = stopp.handling { prov.land = kopenhamn::KOPENHAMN; prov.bg_fas = kopenhamn::BG_FAS; }
+        #[cfg(berlin)]
+        if let Handling::Berlin(_) = stopp.handling { prov.land = berlin::BERLIN; prov.bg_fas = berlin::BG_FAS; }
+        #[cfg(tokyo)]
+        if let Handling::Tokyo(_) = stopp.handling { prov.land = tokyo::TOKYO; prov.bg_fas = tokyo::BG_FAS; }
         let start = match fore {
             None => Start { t0: T_PROV, s0: prov.s_px(T_PROV), matta: 13.6, brum: 13.6, skrammel: 1.7, forst: true },
             Some(f) => { let (sl, g0) = (f.t.slut, f.t.gas[0]);
@@ -438,6 +472,10 @@ impl StoppFilm {
             Handling::Madagaskar(_) => {}   // src/madagaskar.rs
             Handling::Paris(_) => {}   // src/paris.rs
             Handling::Kopenhamn(_) => {}   // src/kopenhamn.rs
+            #[cfg(berlin)]
+            Handling::Berlin(_) => {}   // src/berlin.rs
+            #[cfg(tokyo)]
+            Handling::Tokyo(_) => {}   // src/tokyo.rs
             Handling::Sprutar => {
                 let h = tt.handl;
                 // vila: svänger lugnt; gömd och i gisspausen: spetsen uppe och vinkar
@@ -599,6 +637,10 @@ impl StoppFilm {
         if let Handling::Madagaskar(d) = self.stopp.handling { return self.md_landskap(d, t, s, ctx); }
         if let Handling::Paris(d) = self.stopp.handling { return self.pa_landskap(d, t, s, ctx); }
         if let Handling::Kopenhamn(d) = self.stopp.handling { return self.ko_landskap(d, t, s, ctx); }
+        #[cfg(berlin)]
+        if let Handling::Berlin(d) = self.stopp.handling { return self.be_landskap(d, t, s, ctx); }
+        #[cfg(tokyo)]
+        if let Handling::Tokyo(d) = self.stopp.handling { return self.to_landskap(d, t, s, ctx); }
         let sak = |k: &Sak| { let x = self.lag_x + k.dx - s; self.rita_sak(k, x, ctx) };
         let bak: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| !k.fram).filter_map(sak).collect();
         let mut fram: Vec<Svgr<'a>> = self.stopp.saker.iter().filter(|k| k.fram).filter_map(sak).collect();
@@ -628,6 +670,10 @@ impl StoppFilm {
         if let Handling::Madagaskar(d) = self.stopp.handling { return self.md_px(d, t, p); }
         if let Handling::Paris(d) = self.stopp.handling { return self.pa_px(d, t, p); }
         if let Handling::Kopenhamn(d) = self.stopp.handling { return self.ko_px(d, t, p); }
+        #[cfg(berlin)]
+        if let Handling::Berlin(d) = self.stopp.handling { return self.be_px(d, t, p); }
+        #[cfg(tokyo)]
+        if let Handling::Tokyo(d) = self.stopp.handling { return self.to_px(d, t, p); }
         let rs = self.rs();
         Prov::i_bild([self.djur_x(t) - self.s(t) + self.sx() * (p[0] - self.stopp.fot[0]) * rs, MARK + (p[1] - self.stopp.fot[1]) * rs])
     }
@@ -667,6 +713,10 @@ impl StoppFilm {
             }
             val
         };
+        #[cfg(tokyo)]
+        let (c, z) = if let Handling::Tokyo(d) = self.stopp.handling { self.to_kamera(d, t) } else { (c, z) };
+        #[cfg(berlin)]
+        let (c, z) = if let Handling::Berlin(d) = self.stopp.handling { self.be_kamera(d, t) } else { (c, z) };
         let (hx, hy) = (960. / z, 540. / z);
         ([c[0].clamp(hx, 1920. - hx), c[1].clamp(hy, 1080. - hy)], z)
     }
@@ -798,6 +848,10 @@ impl Video for StoppFilm {
     const HEIGHT: usize = HEIGHT;
     fn duration(&self) -> Duration<'_> { Duration::Seconds(self.t.slut as f32) }
     fn audio(&self) -> AudioMap<'_> {
+        #[cfg(berlin)]
+        if let Handling::Berlin(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        #[cfg(tokyo)]
+        if let Handling::Tokyo(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos | Handling::Djungel(_) | Handling::Floden(_) | Handling::Havet(_) | Handling::Hagen(_) | Handling::Madagaskar(_) | Handling::Paris(_) | Handling::Kopenhamn(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         let tt = &self.t;
         let s = |t: f64| Second(t as f32);

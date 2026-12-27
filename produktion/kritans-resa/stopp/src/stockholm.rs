@@ -246,6 +246,8 @@ impl StoppFilm {
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x={r(0)} y={r(1)} width={r(2)} height={r(3)} preserveAspectRatio="none" filter={filter.to_string()} />) }).into() };
         let alla = |n: usize| lager[..n].iter().map(|(d, tr)| en(d, tr, "")).collect::<Vec<Svgr<'a>>>();
         let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, alla(lager.len()), l.gul[0], l.gul[1], [512., 540.], [-200., -200., 1424., 1424.])];
+        // ytterkanten: varje dels vita siluett ligger bakom hela djuret, och delarna själva har ingen vit kant. Då syns ingen vit linje inne i djuret, i någon pose (Sanna 27/12)
+        for (d, tr) in &lager { ut.push(en(&format!("kant-{d}"), tr, "")); }
         // grenen bävern gnager på ligger mellan den bortre tassen och huvudet
         let gnag = || -> Svgr<'a> { if !gren { return Svgr::empty(); } let (b, m) = (560., BAVER_MUN); ctx.get_image(GNAGGREN.0).map(|im| fframes::svgr!(<g transform={vr("huvud")}><image transform={format!("translate({} {}) rotate(-14)", m[0], m[1])} href={im.href()} x={-0.56 * b} y={-0.42 * b / GNAGGREN.1} width={b} height={b / GNAGGREN.1} preserveAspectRatio="none" /></g>)).into() };
         for (i, (d, tr)) in lager.iter().enumerate() {

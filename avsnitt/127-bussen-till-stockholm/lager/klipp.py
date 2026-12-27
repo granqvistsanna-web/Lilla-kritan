@@ -19,22 +19,45 @@ def bakgrund():
     Image.fromarray(J.clip(0, 255).astype('uint8')).save(H / 'stockholm.jpg', quality=93)
     r = nd.gaussian_filter1d(J.mean(1), 2, axis=0); d = np.abs(np.diff(r, axis=0)).sum(1); y = int(d[h // 4:3 * h // 4].argmax()) + h // 4; print('stockholm.jpg', J.shape, 'horisont', y, '=', round(y / h * 923), 'av 923')
 @ark
-def husrad(): lager('02-husrad.jpeg', 24, ['husrad'])
+def husrad(): lager('02-husrad.jpeg', 24, ['husrad'], hal=150)
 @ark
-def trad(): lager('03-trad.jpeg', 17, ['bjork', 'bjork-lutar', 'tall', 'gatlykta'], hal=240)
+def trad():
+    # den gräddvita stammen är nära bottnen: låg gräns. Bottnen mellan tallens grenar tas bort för sig
+    lager('03-trad.jpeg', 10, ['bjork', 'bjork-lutar', 'tall', 'gatlykta'], hal=60)
+    for n in ('tall',): rosa(n)
+def rosa(n):
+    """små flikar av den rosa bottnen mellan grenarna"""
+    a = np.asarray(Image.open(H / f'{n}.png')).astype(float); m = (a[..., :3].min(2) > 170) & (a[..., 0] - a[..., 1] > 7) & (a[..., 2] > a[..., 1] - 5); m = nd.gaussian_filter(nd.binary_dilation(nd.binary_opening(m), iterations=8 if n == 'tall' else 3).astype(float), 1)
+    a[..., 3] *= 1 - m; Image.fromarray(a.clip(0, 255).astype('uint8')).save(H / f'{n}.png', optimize=True)
 @ark
 def klippor():
-    lager('04-klippor.jpeg', 22, ['a', 'b', 'c', 'd', 'e'])
+    # namnen från vänster (sakernas mitt). Stenarna ur variant a, gräset ur b (färre, bredare strån). Bären på arket ser ut som lingon och används inte
+    lager('04-klippor-b.jpeg', 18, ['_', '_', 'grastuva', '_', '_']); lager('04-klippor.jpeg', 18, ['stenar', 'klipphall', '_', 'klippkulle', '_']); (H / '_.png').unlink()
 @ark
 def kiosk(): lager('05-kiosk.jpeg', 17, ['kiosk', 'bulle-fat'])
 @ark
 def globen(): lager('06-globen.jpeg', 17, ['globen', 'ockrahus'])
 @ark
-def farja(): lager('07-farja.jpeg', 24, ['farja'], hal=900)
+def farja():
+    """färjan med öppna ändar: de höga stävarna kapas till däcket, så att bussen kan rulla ombord. Räcket slutar vid de yttersta stolparna. sida.png och racke.png (fönstrets färja i stopp 4) är utsnitt ur samma bild"""
+    lager('07-farja.jpeg', 24, ['farja'], hal=900); im = Image.open(H / 'farja.png'); a = np.asarray(im).astype(float); h, b = a.shape[:2]; al = a[..., 3] > 128; X = lambda u: round(u * b)
+    # däcket: skrovets överkant, under räckets öppningar. Räcket: de rader där öppningarna är
+    kol = al[:, X(.24)]; y = h - int(np.argmin(kol[:h - 20][::-1])) - 20; o1 = y - 1 - int(np.argmax(kol[:y - 1][::-1])); rack = o1 - int(np.argmin(kol[:o1][::-1])); rack = min(rack, np.nonzero(al[:, X(.05)])[0].min()) - 3; r = np.array([o1, y]); print('räcket', rack, 'däcket', y, 'av', h)
+    k = np.nonzero(al[(r.min() + r.max()) // 2])[0]; k = k[(k > b * .165) & (k < b * .845)]; v, ho = k.min() - 2, k.max() + 3
+    m = np.ones((h, b)); m[rack:y, :v] = 0; m[rack:y, ho:] = 0; m = nd.gaussian_filter(m, 1.2)
+    # rundade hörn på däckets ändar
+    for x0, sg in ((np.nonzero(al[y + 6])[0].min(), 1), (np.nonzero(al[y + 6])[0].max(), -1)):
+        for i in range(22): k = round(22 - (22 ** 2 - (22 - i) ** 2) ** .5); m[y + i, (slice(0, x0 + k) if sg > 0 else slice(x0 - k, b))] = 0
+    a[..., 3] *= m; im = Image.fromarray(a.clip(0, 255).astype('uint8')); im = im.crop(im.getchannel('A').getbbox()); im.save(H / 'farja.png', optimize=True); print('farja', im.size)
+    a = np.asarray(im); al = a[..., 3] > 128; b = a.shape[1]; kol = al[:, round(.235 * b)]; dy = len(kol) - 20 - int(np.argmin(kol[:-20][::-1])); ry = np.nonzero(al[:, round(.235 * b)])[0].min() - 4
+    st = np.nonzero(np.diff(al[(ry + dy) // 2, :round(.4 * b)].astype(int)) == 1)[0] + 1; p0, p1, p2 = st[:3]; per = p2 - p1; print('däcket', 1 - dy / len(kol), 'stolpar', st)
+    sida = np.concatenate([a[ry:, :p1]] + [a[ry:, p1:p2]] * 14, 1); Image.fromarray(sida).save(H / 'sida.png', optimize=True); r = np.concatenate([a[ry:dy + 4, p1:p2]] * 3 + [a[ry:dy + 4, p1:p1 + 12]], 1); Image.fromarray(r).save(H / 'racke.png', optimize=True); print('sida', sida.shape, 'racke', r.shape)
 @ark
-def oar(): lager('08-oar.jpeg', 17, ['o-stor', 'o-tallar', 'o-liten'])
+def oar(): lager('08-oar.jpeg', 17, ['o-tallar', 'o-stor', 'o-liten'], hal=60); [rosa(n) for n in ('o-tallar', 'o-stor')]
 @ark
-def stadshuset(): lager('09-stadshuset.jpeg', 24, ['stadshuset'], hal=1200, kontur=5)
+def stadshuset():
+    lager('09-stadshuset.jpeg', 24, ['stadshuset'], hal=60, kontur=5); im = Image.open(H / 'stadshuset.png'); im = im.crop((0, 0, im.width, im.height - 16)); a = np.asarray(im)[..., 3]          # marklinjen bort
+    im.crop(im.getchannel('A').getbbox()).save(H / 'stadshuset.png', optimize=True)
 @ark
 def fika(): lager('10-fika.jpeg', 17, ['bulle', 'smultron', 'hydda'], hal=900, kontur=5)
 @ark

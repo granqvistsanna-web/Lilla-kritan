@@ -24,6 +24,10 @@ def tegelhus(): ut('2-tegelhus.jpeg', 26, ['tegelhus'], kontur=7)
 def bageri():
     """huset utan Flows marklinje: allt under väggens fot skärs bort"""
     J = np.asarray(Image.open(O / '3-bageri.jpeg').convert('RGB')).copy(); J[round(J.shape[0] * .938):] = 255; Image.fromarray(J).save(O / '3-bageri-ren.png'); ut('3-bageri-ren.png', 26, ['bageri'], kontur=7)
+    b = np.asarray(Image.open(H / 'bageri.png')).copy(); q = b.shape[1] / 900; rad = np.arange(b.shape[0]) > 300 * q; k = np.arange(b.shape[1]); b[np.ix_(rad, (k < 76 * q) | (k > 821 * q))] = 0; b = Image.fromarray(b)      # resten av marklinjen utanför väggarna
+    if (H / 'wienerbrod.png').exists():          # fatet med wienerbrödet på hyllan i fönstret (kör `fika` först)
+        for n, x, y, w in (('wienerbrod', 350, 566, 122), ('fat', 350, 578, 210)): im = Image.open(H / f'{n}.png'); im = im.resize((round(w * q), round(w * q * im.height / im.width)), Image.LANCZOS); b.alpha_composite(im, (round(x * q - im.width / 2), round(y * q - im.height)))
+    b.save(H / 'bageri.png', optimize=True)
 @ark
 def gras(): ut('4-gras.jpeg', 22, ['y', 'grasremsa', 'tuva-blom', 'tuva'], hal=500, kontur=5)
 @ark

@@ -35,8 +35,8 @@ pub fn baver<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let [xy, y] = yta(); let y = y + 34.; let fram = mjuk(u / FRAMME); let x = xy + 780. + (300. - 780.) * fram; let d = ((u - FRAMME) / DYK).clamp(0., 1.);
     let w = 270.; let h = w / BAVER_SIM.1; let gupp = 4. * (TAU * u / 1.3).sin() * (1. - d);
     let rund = |a: f64, rx: f64, op: f64| { let v = (u - a) / 1.3; if !(0. ..1.).contains(&v) { return Svgr::empty(); } fframes::svgr!(<ellipse cx={x} cy={y} rx={rx + 110. * v} ry={12. + 14. * v} fill="none" stroke="#E8F7FB" stroke-width="6" opacity={op * (1. - v)} />) };
-    let kropp = if d >= 1. { Svgr::empty() } else { ctx.get_image(BAVER_SIM.0).map(|im| { let (ox, oy) = (x - w / 2. + SIM_OGA[0] * w, y - h + SIM_OGA[1] * h);
-        fframes::svgr!(<g clip-path="url(#sth-sim)"><g transform={format!("translate({:.1} {:.1}) rotate({:.2} {:.1} {:.1})", -70. * d, gupp + 1.25 * h * d * d, -34. * mjuk(d / 0.7), x, y)}><image href={im.href()} x={x - w / 2.} y={y - h} width={w} height={h + 1.} preserveAspectRatio="none" /><ellipse cx={ox} cy={oy} rx="6.5" ry="7.5" fill="#2B2523" /><circle cx={ox - 2.} cy={oy - 2.6} r="2.2" fill="#FFFFFF" /></g></g>) }).into() };
+    let kropp = if d >= 1. { Svgr::empty() } else { ctx.get_image(BAVER_SIM.0).map(|im| {   // dockan, avskuren vid ytan (dockor/bygg.py simmar)
+        fframes::svgr!(<g clip-path="url(#sth-sim)"><g transform={format!("translate({:.1} {:.1}) rotate({:.2} {:.1} {:.1})", -70. * d, gupp + 1.25 * h * d * d, -34. * mjuk(d / 0.7), x, y)}><image href={im.href()} x={x - w / 2.} y={y - h} width={w} height={h + 1.} preserveAspectRatio="none" /></g></g>) }).into() };
     let vag = if d < 1. { fframes::svgr!(<path d={format!("M{:.1} {:.1} q34 -9 68 0 t68 0 t68 0 t68 0", x - 0.52 * w, y + 3. + bump(u, 0., 9.))} stroke="#E8F7FB" stroke-width="7" stroke-linecap="round" fill="none" opacity={0.85 * (1. - d) * (0.7 + 0.3 * (PI * u).sin().abs())} />) } else { Svgr::empty() };
     fframes::svgr!(<g><clipPath id="sth-sim"><rect x="600" y="0" width="1400" height={y + 2.} /></clipPath>{kropp}{vag}{rund(FRAMME + 0.35, 70., 0.9)}{rund(FRAMME + 0.65, 60., 0.6)}</g>)
 }
