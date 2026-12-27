@@ -1,5 +1,5 @@
 {
- "at": 1798408735,
+ "at": 1798408870,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798406680,
-   "start": 1798406880,
-   "slut": 1798406975,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -141,7 +133,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
    "koad": 1798408536,
-   "start": 1798408734
+   "start": 1798408734,
+   "slut": 1798408869,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/film/satt-ihop.sh",
