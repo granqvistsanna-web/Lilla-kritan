@@ -29150,9 +29150,10 @@
    "i-koden"
   ],
   "note": "houses float in water",
-  "fixed": false,
+  "fixed": true,
   "at": 1798367903417,
-  "render": "2026-12-27 11:02 (Förhandsvisning 1 utan röst, 5:04: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Sanna godkände bilderna 27/12. Fem små rättningar är gjorda men syns inte här, de väntar på ett bygge: bäverns väg ner i vattnet, Globen bakom nallens huvud vid bävern, raden om svansen strax efter plasket, en glimt på Globen bakom husen, och nallens mjukare ögon. Mina val: Globen vid stopp 2, Stadshuset först på slutet, vit kritkontur på färjan.)"
+  "render": "2026-12-27 11:02 (Förhandsvisning 1 utan röst, 5:04: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Sanna godkände bilderna 27/12. Fem små rättningar är gjorda men syns inte här, de väntar på ett bygge: bäverns väg ner i vattnet, Globen bakom nallens huvud vid bävern, raden om svansen strax efter plasket, en glimt på Globen bakom husen, och nallens mjukare ögon. Mina val: Globen vid stopp 2, Stadshuset först på slutet, vit kritkontur på färjan.)",
+  "fixedAt": 1798391091346
  },
  "d5o3rqht7tmy5ptz2o": {
   "ep": "127",
