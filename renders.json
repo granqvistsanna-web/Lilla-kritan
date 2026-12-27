@@ -1,5 +1,5 @@
 {
- "at": 1798357072,
+ "at": 1798357117,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
@@ -7,14 +7,6 @@
    "koad": 1798352066,
    "start": 1798352066,
    "slut": 1798353264,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/resa-mix/spel.sh",
-   "vad": "render",
-   "koad": 1798352876,
-   "start": 1798352876,
-   "slut": 1798352983,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798356228,
-   "start": 1798357071
+   "start": 1798357071,
+   "slut": 1798357117,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/",
