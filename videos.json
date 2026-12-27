@@ -24843,9 +24843,11 @@
   "duration": 41.0,
   "rendered": "2026-12-26 09:45 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/01-skalen-ar-tom-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 077-1 stående: Oh! The bowl is empty 🥛 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-14 12:00",
+  "youtube": "https://youtube.com/shorts/IOKgYyyrhAw"
  },
  "JP-short-077-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-1-pl-1226-0945.mp4",
