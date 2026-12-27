@@ -1,5 +1,5 @@
 {
- "at": 1798406868,
+ "at": 1798406880,
  "jobb": [
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
-   "koad": 1798406680
+   "koad": 1798406680,
+   "start": 1798406880
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken",
