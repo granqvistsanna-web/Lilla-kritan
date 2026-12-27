@@ -1,14 +1,6 @@
 {
- "at": 1798375690,
+ "at": 1798375733,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
-   "vad": "render",
-   "koad": 1798371063,
-   "start": 1798371063,
-   "slut": 1798371109,
-   "kod": 0
-  },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/alfabet",
    "vad": "render",
    "koad": 1798375238,
-   "start": 1798375689
+   "start": 1798375689,
+   "slut": 1798375733,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
