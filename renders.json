@@ -1,5 +1,5 @@
 {
- "at": 1798379624,
+ "at": 1798380390,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -222,11 +222,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798379400
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-en-qa2.mp4",
-   "vad": "render",
-   "koad": 1798379623
   }
  ]
 }
