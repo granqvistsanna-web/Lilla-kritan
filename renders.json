@@ -1,5 +1,5 @@
 {
- "at": 1798361952,
+ "at": 1798361991,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798361950,
    "start": 1798361951
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "sätter ihop",
+   "koad": 1798361989
   }
  ]
 }
