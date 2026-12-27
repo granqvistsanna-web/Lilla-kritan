@@ -24634,9 +24634,11 @@
   "duration": 33.7,
   "rendered": "2026-12-26 09:43 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/064-vintern-i-boken/shorts/de/02-rulla-rulla-snoboll-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 064-2 stående: Bauen wir einen Schneemann? ⛄ (tyska)",
-  "approved": 1798253374471
+  "approved": 1798253374471,
+  "publish": "2026-12-30 17:00",
+  "youtube": "https://youtube.com/shorts/q5vmVPm-7o0"
  },
  "JP-short-064-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-pl-1226-0943.mp4",
