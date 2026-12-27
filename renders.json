@@ -1,5 +1,5 @@
 {
- "at": 1798408462,
+ "at": 1798408537,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -147,6 +147,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798408462
+  },
+  {
+   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
+   "vad": "kort bit",
+   "koad": 1798408536
   }
  ]
 }
