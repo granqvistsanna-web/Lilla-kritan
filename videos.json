@@ -25727,5 +25727,20 @@
   "rendered": "2026-12-27 22:25",
   "status": "granska",
   "name": "098 Traktorn drar loss vagnen: miniatyr, förslag"
+ },
+ "gissa-hemma-miniatyr": {
+  "stills": [
+   {
+    "label": "engelsk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/gissa-hemma-miniatyr-1227-2225-1.png"
+   },
+   {
+    "label": "svensk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/gissa-hemma-miniatyr-1227-2225-2.png"
+   }
+  ],
+  "rendered": "2026-12-27 22:25",
+  "status": "granska",
+  "name": "Gissa ljudet hemma: miniatyr, förslag"
  }
 }
