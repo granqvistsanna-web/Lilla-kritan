@@ -3,13 +3,17 @@ python3 lagg-pa-gard.py <del> film/ut.mp4 [ruta0 ruta1]      del: vagen-in kon g
 python3 lagg-pa-gard.py <del> stillbild.png <sekund>          en bild"""
 import sys,json,subprocess,importlib.util,os,numpy as np,cv2
 sp=importlib.util.spec_from_file_location('L','lagg-pa.py'); L=importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
+import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 J=lambda n:json.load(open(f'plattor/gard-{n}.json')); titta,lugn,bortat,andas,tittafram=L.titta,L.lugn,L.bortat,L.andas,L.tittafram; skutt=lambda t,a,h=38:-h*np.sin(np.pi*np.clip((t-a)/.46,0,1))+7*np.sin(np.pi*np.clip((t-a-.46)/.24,0,1))
 def stopp(namn,fore,mer):
     """fore: när nallen vände sig mot fönstret i stoppet före, räknat från det här stoppets början (så att vändningen fortsätter över klippet)"""
     q=J(namn); T=q['tid']; k2,k3=T['k2'],T['k3']
     return {**dict(film='gard-'+namn,kam='gard-'+namn,undan=780,nara=(k2,k3),
       klipp=[(0,bortat(fore),'klipp'),(6.5,titta('buss-1',7.6,.9,4.2),'klipp'),(k2,lugn(k2),'klipp'),(k3,titta('buss-3',k3,2.6,3.7,k3+2.45,5.15),'klipp'),(k3+4.15,lugn(k3+4.15),'mjuk'),(k3+5.45,bortat(k3+5.45),'mjuk')],
-      glad=[(T['pop']+.1,T['pop']+1.6),(k3+.5,k3+2.4)],blink=[7.4,9.4,T['handl']+.6,k3-.9,k3+4.5]),**mer(T,k2,k3)}
+      glad=[(T['pop']+.1,T['pop']+1.6),(k3+.5,k3+2.4)],blink=[7.4,9.4,T['handl']+.6,k3-.9,k3+2.34,k3+4.5]),**mer(T,k2,k3)}
+def vilar(t0):
+    """från hönans hej då till rullgardinen: ett enda lugnt andetag framifrån över klippet, i exakt vila i båda ändar. t0: delens start på hönans klocka"""
+    g=andas(J('honan')['tid']['k3']+4.15,J('honan')['slut']+J('fika')['tid']['ner0']-.1); return lambda t:g(t+t0)
 def delen(n):
     if n=='vagen-in': return {**L.DELAR['vagen_in'],'film':'lager/gard-vagen-in'}
     nasta=lambda f:J(f)['tid']['k3']+5.45-J(f)['slut']
@@ -19,9 +23,11 @@ def delen(n):
     if n=='grisen':     # nallen hoppar två gånger på sätet (Flow-klippet hoppar)
         d=stopp(n,nasta('kon'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(a+1.2,b),(b+.5,b+2.4)],forv=(T['handl']+.9,T['handl']+2.3),bryn=[(T['handl']+.8,'hapen'),(T['handl']+2.3,'av'),(a+1.2,'glad'),(b-.6,'av')])); a=d['nara'][0]; d['klipp'][2]=(a,L.fram('hoppar',a,14/24,1.25),'klipp'); return d
     if n=='honan':      # ingen närbild (k2 = k3): nallen är glad åt kycklingen och vinkar av hönan
-        return stopp(n,nasta('grisen'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(T['kyck']+.8,b+2.4)],bryn=[(T['kyck']+.5,'glad'),(a,'av')]))
+        # ingen vändning mot fönstret efter hönan: fikat börjar med att han är inne i bussen, så han sitter kvar framåt i samma lugna andetag (Sanna 27/12)
+        d=stopp(n,nasta('grisen'),mer=lambda T,a,b:dict(glad=[(T['pop']+.1,T['pop']+1.6),(T['kyck']+.8,b+2.4)],bryn=[(T['kyck']+.5,'glad'),(a,'av')])); d['klipp']=d['klipp'][:-2]+[(d['klipp'][-2][0],vilar(0.),'mjuk')]; d['blink'].append(J(n)['slut']-.6); return d
     if n=='fika':
         q=J(n); F={**q['tid'],'sakslut_2':q['tid']['klunk']}; d=L.fikan(F,'gard-fika',round(-nasta('honan')*24)); V0,V2,V3,K=F['fakta_0']+.1,F['liv_1']-.05,F['inn_2']-.1,F['ko_0']
+        d['klipp']=[(0,vilar(J('honan')['slut']),'klipp')]+d['klipp'][2:]; d['blink']+=[5.6,8.0]
         d['klipp']=[(V2,tittafram(V2,V3),'mjuk') if abs(a-V2)<1e-6 else (V0,andas(V0,K),'mjuk') if abs(a-V0)<1e-6 else (a,g,m) for a,g,m in d['klipp']]      # andas: i exakt vila när kon kommer
         # nallen tittar på kon vid höstacken, och är glad en kort stund när ladan fylls i
         d['klipp'].append((K,tittafram(K,F['inn_1']-.2),'mjuk')); d['klipp'].sort(key=lambda k:k[0]); d['blunda']=[(F['fakta_0'],K-.3)]

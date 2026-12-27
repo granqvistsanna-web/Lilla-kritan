@@ -138,11 +138,24 @@ impl FonsterFilm {
         let mut l = self.bas(q, t, 0.); l.ben = ben; l.ned = ned; l.hdy += 190. * ner; l.huvud = -7. * ner; l.mdx = 8. * tugg * v.sin(); l.gap = 0.8 * fonster(u, 0.7, 1.15, 0.2) + 0.3 * tugg * (0.5 - 0.5 * (2. * v).cos());
         let v = t - q.m_fakta; l.huvud += 4. * (TAU * 0.8 * v).sin() * fonster(v, 0.3, 1.5, 0.3); l.ora += 16. * (TAU * 1.3 * v).sin() * fonster(v, 1.8, 3.9, 0.25);      // hornen, sedan öronen
         l.tuss = fonster(u, 1.25, 1e3, 0.25) * (1. - mjuk((u - 2.6) / 2.8)); l.hdy += 5. * tugg * (2. * v).sin();
-        let gomd = mjuk((t - q.kliv[0]) / 0.4);
-        let djur = if t >= q.kliv[0] + 0.3 { self.ko.rita(&l, x, y, s, ctx) } else { self.ko.del("svans", /* roten bakom busken, bara tofsen sticker ut */ -25. + 9. * (TAU * t / 1.5).sin(), 1395. - 120. * gomd, MARK - 236., 0.78, ctx) };
+        let gomd = mjuk((t - q.kliv[0]) / 0.3);
+        let djur = if t >= q.kliv[0] + 0.3 { self.ko.rita(&l, x, y, s, ctx) } else { self.rumpa(t, gomd, ctx) };
         // tuvan kon äter av: lägre när en tuss är borta
         let tuva = self.bild("gard-gras.png", 498. / 253., 805., MARK + 22., 96. - 26. * mjuk((u - 1.2) / 0.3), ctx);
         fframes::svgr!(<g>{djur}{self.bild("gard-buske-nara.png", 527. / 290., 1262., MARK + 14., 318., ctx)}{tuva}</g>)
+    }
+    /// kon bakom busken före svaret: rumpan sticker upp och svansen hänger i en båge med roten bakom kroppen (Sanna 27/12: "ko svans looks odd").
+    /// gomd 0–1: hon duckar bakom busken innan hela kon tar över
+    fn rumpa<'a>(&self, t: f64, gomd: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let sv = (TAU * t / 1.9).sin(); let b = 10. * (TAU * t / 1.9 - 0.9).sin();      // tofsen släpar efter
+        let (x, y, s) = (1345. - 90. * gomd, MARK - 22. + 125. * gomd, 0.52);
+        let d = format!("M0 0 C40 -14 66 14 70 62 C74 104 {:.1} 128 {:.1} 172", 66. + 0.4 * b, 80. + b); let (tx, ty) = (80. + b, 172.);
+        let tofs = format!("M{:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {:.1} {:.1} Z", tx, ty - 12., tx + 26., ty + 6., tx + 24., ty + 38., tx + 6., ty + 66., tx - 18., ty + 44., tx - 24., ty + 10., tx, ty - 12.);
+        let tr = format!("translate({:.1} {:.1}) rotate({:.2}) scale(0.66)", x + 255. * s, y - 410. * s, -11. + 5. * sv);
+        fframes::svgr!(<g clip-path="url(#bakom-busken)"><clipPath id="bakom-busken"><rect x="700" y="-200" width="1200" height={MARK - 45. + 200.} /></clipPath><g transform={tr} stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d={d.clone()} stroke="#FFFFFF" stroke-width="32" /><path d={tofs.clone()} stroke="#FFFFFF" stroke-width="13" fill="#FFFFFF" />
+            <path d={d.clone()} stroke="#CDBBA6" stroke-width="20" /><path d={d} stroke="#EEDCC5" stroke-width="15" /><path d={tofs} fill="#2B2826" />
+        </g>{self.ko.del("body", 0.8 * sv, x, y, s, ctx)}</g>)
     }
     fn gris_plats(&self, t: f64) -> (f64, f64, f64, f64) {      // x, höjd över marken, skala, gång
         let q = &self.t[1]; let (k, _, _) = self.gang(q, t, 1.9, 30.); let u = t - q.handl;
@@ -348,7 +361,7 @@ impl Video for FonsterFilm {
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds() as f64; let s = self.s(t); let zoom = self.kamera(t);
         // och ingen buske där traktorn kör (mellan staketet och höstacken)
-        let fri: Vec<(f64, f64)> = [0, 1, 2, 5].iter().map(|&j| (self.s_stopp(j) + 850., 930.)).chain([(self.s_stopp(2) - 470., 150.), (self.s_stopp(3) + 530., 330.)])   // den sista: inget träd bakom nallens huvud i fikapausen
+        let fri: Vec<(f64, f64)> = [0, 1, 2, 5].iter().map(|&j| (self.s_stopp(j) + 850., 930.))/* busken i vägen in står vid kons vänsterkant: den åker ut med landskapet i stället för att försvinna i skarven */.map(|(x, b)| if x < self.s_stopp(0) + 851. { (x + 70., b - 70.) } else { (x, b) }).chain([(self.s_stopp(2) - 470., 150.), (self.s_stopp(3) + 530., 330.)])   // den sista: inget träd bakom nallens huvud i fikapausen
             .collect();
         let over = match self.del { Fika => self.fika_over(t, ctx), LammB => self.lamm_over(t, ctx), _ => Svgr::empty() };
         let bild = self.prov.fonsterbild(t, s, self.fart(t), &fri, self.varld(t, s, ctx), Ute::default(), over, zoom, ctx);

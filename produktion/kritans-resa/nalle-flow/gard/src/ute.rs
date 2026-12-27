@@ -125,7 +125,7 @@ const HEL_D: f32 = 1.75; const HEL_X: f64 = 700.; const SAMLAD: [f64; 4] = [1620
 pub struct Slut { ute: VagenIn, tom: VagenIn, djur: [Docka; 4], x: [f64; 7], samlad: [f64; 4], framme: f64, tack: f64, tut: f64, nara: f64, fin: f64, brum: f64, da: f64, hel: f64, plats: f64, nick: f64, nalle: f64, hejda: f64, iris: f64, slut: f64 }
 impl Slut {
     pub fn new() -> Self {
-        let mut ute = VagenIn::new(UTE); ute.sack = "lamm-fonster.png"; ute.sack_bak = Some(|b, t, r| gulkrita::kontur("lammet", vec![b], gul(3, t), 9., [r[0] + r[2] / 2., r[1] + r[3] / 2.], r)); let f = ute.f as f64;
+        let mut ute = VagenIn::new(UTE); ute.sack = "lamm-fonster.png"; /* huvudet lika högt i rutan som nallens (Sanna 27/12) */ ute.sack_matt = [0.066, 0.044, 0.012]; ute.sack_bak = Some(|b, t, r| gulkrita::kontur("lammet", vec![b], gul(3, t), 9., [r[0] + r[2] / 2., r[1] + r[3] / 2.], r)); let f = ute.f as f64;
         let vid = |t: f64, px: f64, z: f32| kam_x(t) + (px - 960.) * (K0[2] - z) as f64 / f;
         let framme = T_STOPP + 0.6; let tack = framme + l("57") + 0.6; let tut = tack + l("58") + 0.2; let nara = tut + 1.2; let fin = nara + 0.5; let brum = fin + l("59") + 0.1; let da = brum + 1.7; let hel = da + l("60") + 0.6;
         let plats = hel + 0.7; let nick = plats + l("61") + 0.15; let nalle = nick + 1.7; let hejda = nalle + 0.5; let iris = hejda + l("62") + 1.6;

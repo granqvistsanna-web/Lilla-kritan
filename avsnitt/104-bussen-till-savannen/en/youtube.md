@@ -2,6 +2,8 @@
 
 Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-fframes.mp4` (4:45). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *savanna*, etikett *Learn Words*, 5 min. Inte uppladdad.
 
+**Rättat ljud 27/12, väntar på Sanna:** `avsnitt-104-en-qa.mp4` i samma mapp, samma bild och längd (zebrans "Sweet baby" 1:52 och 4:30 är borta). Den uppladdade (https://youtu.be/fy-cn-2JKvg, 14/1) har kvar ljudet tills den byts.
+
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Bus to the Savanna* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
 Kapitlen är uppmätta i den färdiga filmens ljud (replikens röstfil sökt i filmen), avrundat nedåt, minst 10 s per kapitel. Mät om ifall filmen ändras.

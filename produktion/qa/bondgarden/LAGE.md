@@ -14,7 +14,7 @@ Rapport per film: `075.md`, `076.md`, `077.md`, `080.md` här, med bilder i mapp
 | 077 | 30 dec 12:00 | Ja, se `077.md` | Hela filmen, i Rust | `avsnitt/077-…/fframes/LAGE.md` |
 | 075 | 31 dec 12:00 | 8 fel, 1 finputs (2 lämnade med flit) | 8 bitar (ca 80 s), 2 förslagsklipp, 3D-kontrollen | `avsnitt/075-…/film/qa-bitar/` |
 | 080 | 1 jan 12:00 | Se `080.md` | rad1 (26,6 s) | `bitar/080/` |
-| 090 | 10 jan 12:00 | Inget. Bara riggen är provad, ingen QA gjord | **Svenska klar 26/12 kl. 16.59, väntar på Sanna**: `film/avsnitt-090-qa.mp4`, kort `090-ny`. En, de, pl i molnet, shortsen inte omgjorda | `avsnitt/090-…/scener/boken-nyrigg-prov/ANTECKNINGAR.md` |
+| 090 | 10 jan 12:00 | Inget. Bara riggen är provad, ingen QA gjord | **Svenska klar 26/12 kl. 16.59, väntar på Sanna**: `film/avsnitt-090-qa.mp4`, kort `090-ny`. **En klar 27/12, kort `090-en-ny` (granska). De och pl klara, extrakontroll godkänd 27/12.** Shortsen inte omgjorda | `avsnitt/090-…/scener/boken-nyrigg-prov/ANTECKNINGAR.md` |
 
 - De klara bitarna har rätt antal bildrutor (räknade). Filmbitar är utanför git och finns bara på den här datorn.
 - Ändra inte `boken.js` i 075, 076 eller 080 innan bitarna är klara, annars passar gamla och nya bitar inte ihop.
@@ -122,7 +122,7 @@ Fynden: 31 fel, 64 finputsar och 25 förbättringar (ett fel i mixen visade sig 
 | Film | Går ut | Rättat (fel / finputs) | Kvar | Rendera om | Titta först på |
 |---|---|---|---|---|---|
 | [116](116.md) | 5 jan i mixen, 24 jan själv | 1 / 5 | Hundens hand, svarta flisor | 0:44,6–0:49,8 till mixen, hela scenen till 24 jan | 0:45–0:49, tittut 2:18 |
-| [Mix](mix-9.md) | 5 jan 12:00 (utkast 8 är schemalagt) | 2 / 3, utkast 12 | Fler inslag per mellanrum (förbättring) | `bygg.sh`, efter 075, 076, 077 och 116 | Skarvarna 0:08, 39:41 och 40:14 |
+| [Mix](mix-9.md) | 5 jan 12:00, **utkast 12 uppladdat 27/12**: https://youtu.be/FGHkBi5SUsI. Gamla är privat | 2 / 3, utkast 12 | Fler inslag per mellanrum (förbättring) | Klar | Skarvarna 0:08, 39:41 och 40:14 |
 | [090](090.md) | 10 jan 12:00 | 9 / 9 | Höet 2:23, åsnan 2:28 | Hela, sv, en, de, pl och shorten 090-1 | 3:02,7, hon fälls med traktorn |
 | [093](093.md) | 16 jan 12:00 | 5 / 10, och vägens blink troligen | Höet framför hönan | Hela, sv, en, de och pl. Godnattmixen byggs om | Vägen 1:19, 2:02, 2:26. Ladan 2:29 |
 | [121](121.md) | 20 jan 12:00 (gamla utseendet är schemalagt) | 1 / 7 | Sannas ja (kort 121-ny, Att granska). Ljudet är inte avlyssnat | **Klar 26/12 kväll**, `avsnitt-121.mp4` med ljud och kort, kontrollerad i bild | Cirkeln 1:50,6–1:52,5 |

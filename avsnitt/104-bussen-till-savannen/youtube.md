@@ -2,7 +2,7 @@
 
 **Schemalagd på YouTube 6 jan 2027 kl. 12:00:** https://youtu.be/vXkGK-5lSx8 (uppladdad 2026-12-24).
 
-**Film:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4` (4:28, med prenumerera-kortet). Inte `film/avsnitt-104.mp4`, det är den gamla versionen med 3D-nallen.
+**Film:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4` (4:28, med prenumerera-kortet). Inte `film/avsnitt-104.mp4`, det är den gamla versionen med 3D-nallen. **Rättat ljud 27/12, väntar på Sanna:** `avsnitt-104-qa.mp4` i samma mapp, samma bild och längd (zebrans "Sweet baby" 1:45 och 4:14 och nallens "Jaa" 2:02 är borta, Sanna 27/12). Den uppladdade har kvar ljuden tills den byts.
 **Miniatyr:** `thumbnail/elevenlabs/miniatyr-strimma.png` (ett djur, vald av Sanna 2026-12-22)
 **Målgrupp:** Gjort för barn
 

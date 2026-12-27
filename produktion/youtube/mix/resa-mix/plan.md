@@ -51,6 +51,16 @@ Teckningarna är inget som ritas eller syns i resorna. Deras egen musik är bort
 - Motorn är `../scenmix.sh` med en `delar.sh`, som i God natt-mixen. Fältet *bilden slutar* tar klippunkterna ovan.
 - Resorna tas ur slutfilmerna, så mixen byggs när alla fyra är godkända.
 
+## Utkast 2 (2026-12-27)
+
+`resa-mix-utkast-2.mp4`, 26:33, samma längd och klipptider som den uppladdade. Tre rättningar, resten av bilden och ljudet är som förut:
+
+- **Jublet i alla sex pusslen** (5:47, 7:16, 12:39, 14:08, 19:51, 21:22). Sanna: *"yaaay is a bit clipped on puzzle videos"*. Varje pusselfilm slutar 1,2 s in i jublet, så det höggs av. `spel.sh` lägger nu resten (`pussel-prov.py pussel-resa-N --svans`) över nästa klipps tysta början.
+- **Savannen** (9:32, 9:49, 12:01): zebrans hej då och nallens "Jaa", ur `avsnitt-104-qa.mp4` (`delar.sh`).
+- **Valrossen** i Gissa ljudet (21:22–21:52): ansiktet, ur `gissa-ljudet-v2/klipp/valross.mp4`.
+
+`yaaay-fore-efter.mp4` är provet. Väntar på Sanna. `resa-mix.mp4` och `kallor/` är orörda, och YouTube har den gamla versionen. Byggs mixen om: kör `spel.sh` först, `kallor/spel-*.mp4` saknar rättningarna.
+
 ## Kvar
 
 Mixen är **godkänd av Sanna 2026-12-25**.

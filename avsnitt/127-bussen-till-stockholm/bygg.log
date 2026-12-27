@@ -1,0 +1,95 @@
+warning: variable does not need to be mutable
+  --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/nalle_bild.rs:87:65
+   |
+87 |     for y in 0..h { let r = &b[y * w * 3..(y + 1) * w * 3]; let mut med = |x: usize| alfa(&r[x * 3..x * 3 + 3]) > 0.;
+   |                                                                 ----^^^
+   |                                                                 |
+   |                                                                 help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `rander`
+   --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/savann-prov/fframes/src/lib.rs:669:17
+    |
+669 |             let rander = fframes::svgr!(<g filter="url(#randkrita)" fill={RAND_FARG} opacity="0.9">{
+    |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_rander`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kresa-savann` (lib) generated 2 warnings (run `cargo fix --lib -p kresa-savann` to apply 2 suggestions)
+   Compiling kresa-utsidan v0.1.0 (/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/utsidan)
+warning: constant `T_BROMS` is never used
+  --> /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/utsidan/src/lib.rs:38:7
+   |
+38 | const T_BROMS: f64 = 1.1;               // bromsljudet (som provet: 0,7 s före stoppet)
+   |       ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling kresa-stopp v0.1.0 (/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/stopp-127prov)
+warning: `kresa-utsidan` (lib) generated 1 warning
+warning: unused import: `blink`
+ --> src/slut_djungeln.rs:4:13
+  |
+4 | use crate::{blink, bump, droppe, djungeln::{APAN, GRODAN, PAPEGOJAN, SENGANGAREN}, gulkrita, mjuk, sl, tona_in, Stopp, StoppFilm, HEI...
+  |             ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `djur`
+   --> src/madagaskar.rs:265:34
+    |
+265 |         let Handling::Madagaskar(djur) = self.stopp.handling else { return Svgr::empty() };
+    |                                  ^^^^ help: if this is intentional, prefix it with an underscore: `_djur`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: type `Tider` is more private than the item `stockholm::resa`
+   --> src/stockholm.rs:103:1
+    |
+103 | pub fn resa(t: &Tider) -> Resa {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `stockholm::resa` is reachable at visibility `pub`
+    |
+note: but type `Tider` is only usable at visibility `pub(crate)`
+   --> src/lib.rs:238:1
+    |
+238 | struct Tider { broms: [f64; 2], k1: f64, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, handl: f64, m_handl: f64, k2: f64, harm: f6...
+    | ^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `Tider` is more private than the item `stockholm::utifran`
+   --> src/stockholm.rs:108:1
+    |
+108 | pub fn utifran(tt: &Tider, t: f64) -> Option<usize> { let r = resa(tt); let t = t + 1e-3; if t >= r.u1 && t < r.u2 { Some(0) } else...
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `stockholm::utifran` is reachable at visibility `pub`
+    |
+note: but type `Tider` is only usable at visibility `pub(crate)`
+   --> src/lib.rs:238:1
+    |
+238 | struct Tider { broms: [f64; 2], k1: f64, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, handl: f64, m_handl: f64, k2: f64, harm: f6...
+    | ^^^^^^^^^^^^
+
+warning: type `Tider` is more private than the item `stockholm::gungning`
+   --> src/stockholm.rs:110:1
+    |
+110 | pub fn gungning(tt: &Tider, t: f64) -> f64 { let r = resa(tt); 5. * (TAU * (t - r.u2) / 4.).sin() * mjuk((t - r.u2 - 0.2) / 1.5) * ...
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `stockholm::gungning` is reachable at visibility `pub`
+    |
+note: but type `Tider` is only usable at visibility `pub(crate)`
+   --> src/lib.rs:238:1
+    |
+238 | struct Tider { broms: [f64; 2], k1: f64, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, handl: f64, m_handl: f64, k2: f64, harm: f6...
+    | ^^^^^^^^^^^^
+
+warning: type `Tider` is more private than the item `inne`
+   --> src/stockholm_vag.rs:120:1
+    |
+120 | pub fn inne(tt: &crate::Tider, t: f64) -> (f64, f64) { let r = resa(tt); if t < r.u2 - 1e-3 { return (0., 1.); } (gungning(tt, t), ...
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `inne` is reachable at visibility `pub`
+    |
+note: but type `Tider` is only usable at visibility `pub(crate)`
+   --> src/lib.rs:238:1
+    |
+238 | struct Tider { broms: [f64; 2], k1: f64, vem: f64, kliv: [f64; 2], pop: f64, namn: f64, handl: f64, m_handl: f64, k2: f64, harm: f6...
+    | ^^^^^^^^^^^^
+

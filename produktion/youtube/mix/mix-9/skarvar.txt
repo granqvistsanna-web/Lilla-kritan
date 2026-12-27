@@ -1,29 +1,28 @@
 8.700 Leoparden matar djuren i boken
 380.533 Gissa teckningen: grisen
 403.266 Våren i boken
-687.633 Gissa teckningen: blomman
-707.866 Gissa ljudet: hönan
-738.766 Pussel: fåret, hönan, kycklingen
-844.533 Gissa teckningen: katten
-868.566 Traktorn kör
-999.466 Gissa teckningen: ankan
-1020.800 Leoparden hälsar på djuren i boken
-1345.066 Gissa teckningen: hunden
-1364.933 Lilla morot
-1531.833 Gissa teckningen: hästen
-1552.266 Grodan och badbollen i boken
-1810.766 Gissa teckningen: fåret
-1832.100 Pussel: fågelskrämman, ladan, traktorn
-1969.500 Gissa ljudet: tåget
-1999.166 Tåget går
-2109.366 Gissa teckningen: fågeln
-2129.966 Leoparden mjölkar kon i boken
-2382.366 Gissa ljudet: biet
-2414.166 Bä, bä, vita lamm
-2494.466 Gissa ljudet: musen
-2525.333 Ett, två, tre
-2658.933 Gissa teckningen: kon
-2683.366 Musen och moroten i boken
-2969.666 Gissa ljudet: tandborsten
-3000.800 Borsta tänderna på bondgården
-3164.700 Prenumerera
+687.633 Gissa ljudet: hönan
+718.533 Pussel: fåret, hönan, kycklingen
+824.300 Gissa teckningen: katten
+848.333 Traktorn kör
+979.233 Gissa teckningen: ankan
+1000.566 Leoparden hälsar på djuren i boken
+1324.833 Gissa teckningen: hunden
+1344.700 Lilla morot
+1511.600 Gissa teckningen: hästen
+1532.033 Grodan och badbollen i boken
+1790.533 Gissa teckningen: fåret
+1811.866 Pussel: fågelskrämman, ladan, traktorn
+1949.266 Gissa ljudet: tåget
+1978.933 Tåget går
+2089.133 Gissa teckningen: fågeln
+2109.733 Leoparden mjölkar kon i boken
+2362.133 Gissa ljudet: biet
+2393.933 Bä, bä, vita lamm
+2474.233 Gissa ljudet: musen
+2505.100 Ett, två, tre
+2638.700 Gissa teckningen: kon
+2663.133 Musen och moroten i boken
+2949.433 Gissa ljudet: tandborsten
+2980.566 Borsta tänderna på bondgården
+3144.466 Prenumerera

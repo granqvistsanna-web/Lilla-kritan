@@ -2,6 +2,8 @@
 
 Alla ljudspår i avsnittet på filmens klocka (min:s), ur scenernas egen kod (`gor-lista.py` skrev den första listan; kör den inte igen, då försvinner fikapausen). Sedan 22/12 är formleken borttagen, glidet genom fönstret (0:19,8–0:21,0) har lagt till 1 s och fikapausen ligger mellan zebran och elefanten, så från elefanten ligger allt 22,70 s senare än i `avsnitt-104.mp4`. dB är nivån före mastringen, offset är var i filen spåret börjar.
 
+**Borta sedan 27/12 (Sanna):** `gnagg-gullig-8` (zebran sa "Sleepy! Sweet baby!", 1:45,58 och 4:14,45) och `brum-gullig-2` (nallens "jaa", 2:02,43). `bygg-ljud.py` hoppar över raderna.
+
 **B** = bussljud som det nya bussljudet ska ersätta. Tutet (T) och allt annat ligger kvar. Filerna ligger i `media/` i respektive scen (`../intro`, `../utsidan`, `../stopp`).
 
 ## När bussen kör och står

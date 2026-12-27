@@ -480,7 +480,7 @@ YouTube-titlarna följer 124: *Bussen till Köpenhamn | Mås, cykel, svan och br
 
 ### 15 · Bussen till Köpenhamn
 
-**Manuset är skrivet 2026-12-26:** [126](../avsnitt/126-bussen-till-kopenhamn/manus.md), väntar på Sanna. Det gäller före tabellerna här. Ändrat i manuset: de färgade husen sparas till slutet och heter *Nyhavn*, cykelraden säger *"I Köpenhamn finns det cyklar överallt!"* (*nästan alla cyklar* höll inte mot källan), och masken gömmer sig igen.
+**Manuset är godkänt av Sanna 2026-12-27** och filmen byggs: [126](../avsnitt/126-bussen-till-kopenhamn/manus.md). Det gäller före tabellerna här. Ändrat i manuset: de färgade husen sparas till slutet och heter *Nyhavn*, cykelraden säger *"I Köpenhamn finns det cyklar överallt!"* (*nästan alla cyklar* höll inte mot källan), och masken gömmer sig igen.
 
 *"Köpenhamn är en stor stad i Danmark!"* Husrad i gult, rött, blått och orange mot vattnet, grå kaj, vass och ljus sommarhimmel. Paris är gräddvitt och gråblått, så Köpenhamn ska vara den färgglada staden. Snurran i havsblått.
 
@@ -509,7 +509,7 @@ De har glidit förbi utan namn: wienerbrödet i ett bagerifönster, prästkragar
 
 ### 16 · Bussen till Stockholm
 
-**Manuset är skrivet 2026-12-26:** [127](../avsnitt/127-bussen-till-stockholm/manus.md), väntar på Sanna. Det gäller före tabellerna här. Ändrat i manuset: **smultron i stället för rönnbär** (koltrasten sjunger på våren, rönnbären mognar på hösten), koltrastens sanna sak är att den är Sveriges fågel, bävern slår svansen i vattnet som sitt hej då, och Stadshuset får en egen rad om kronorna när bussen är framme.
+**Manuset är godkänt av Sanna 2026-12-27** och filmen byggs: [127](../avsnitt/127-bussen-till-stockholm/manus.md). Det gäller före tabellerna här. Ändrat i manuset: **smultron i stället för rönnbär** (koltrasten sjunger på våren, rönnbären mognar på hösten), koltrastens sanna sak är att den är Sveriges fågel, bävern slår svansen i vattnet som sitt hej då, och Stadshuset får en egen rad om kronorna när bussen är framme.
 
 *"Stockholm är en stor stad i Sverige!"* och *"Stockholm ligger på öar."* Vatten åt alla håll, grå klippor, ockragula och röda hus med gröna koppartak, klar blå himmel. Snurran i ockragult eller koppargrönt.
 
@@ -663,7 +663,7 @@ De har glidit förbi utan namn: skorpan på ett fat i ett fönster, blommorna i 
 
 - **Två stadsmixar om fyra:** *Europa* (Paris, Köpenhamn, Berlin, Stockholm, i den ordningen så att bron och färjan inte ligger intill varandra) och *världen* (Tokyo, Washington, Brasilia, Kapstaden).
 - **Först Köpenhamn och Stockholm.** De delar vatten, kaj och vass, och Malin kan spelas in för båda samma dag. Sedan Berlin, så är Europa-mixen full.
-- **Manusen för Köpenhamn (126) och Stockholm (127) är skrivna** (Sanna 26/12: *"Skriv manusen"*). Bygget väntar på hennes ja till dem.
+- **Manusen för Köpenhamn (126) och Stockholm (127) är skrivna** (Sanna 26/12: *"Skriv manusen"*). Godkända 27/12, och byggs i var sin session.
 - **Vänta på Paris.** Förhandsvisning 3 av 124 är inte godkänd, och ingen resa har legat ute än (104 går ut 6 januari). Det Sanna säger om Paris gäller alla sju.
 - **Per stad:** två dockor i profil, två saker, 6–8 lager, en eller två nya fikasaker och en ikon. Malin ca 1 850 tecken med taggar (124), alltså ungefär 13 000 för alla sju; fråga före krediter. Ingen ny musik och inga nya Flow-klipp.
 

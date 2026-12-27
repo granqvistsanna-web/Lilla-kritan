@@ -10,7 +10,7 @@ langd() { ffprobe -v error -select_streams v:0 -show_entries stream=duration -of
 lufs() { ffmpeg -nostdin -nostats -i "$1" -vn -af ebur128 -f null - 2>&1 | grep -E '^ +I:' | tail -1 | awk '{print $2}'; }
 FA=aformat=sample_rates=48000:channel_layouts=stereo
 # del <ut> <film> <ljud> <tomt papper till, s>
-del() { local L N g; L=$(langd "$2"); N=$(awk "BEGIN{printf \"%.0f\", ($L+$4)*30}"); g=$(awk "BEGIN{print -15-($(lufs "$3"))}")
+del() { local L N g; L=$(langd "$2"); N=$(awk "BEGIN{printf \"%.0f\", ($L+$4)*30}"); g=$(awk "BEGIN{print -15-($(lufs "$3"))}"); echo $g > "$1.niva"
   ffmpeg -nostdin -v error -y -i "$2" -i "$3" -filter_complex "[0:v]scale=1920:1080:out_range=tv,fps=30,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=1[v];[1:a]$FA,volume=${g}dB,alimiter=limit=0.84:level=false,apad,atrim=end_sample=$((N*1600))[a]" \
     -map "[v]" -map "[a]" -frames:v $N -r 30 -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p -color_range tv -c:a pcm_s16le "$1.mov"; }
 # spel <n> <pussel> <ljud> <teckning> <pussel> <ljud>
@@ -23,7 +23,11 @@ spel() { local n=$1 t; t=$(basename $4); shift
   for i in 1 2 3 4 5; do echo "file '$T/$n-$i.mov'"; done > $T/$n.txt
   ffmpeg -nostdin -v error -y -f concat -safe 0 -i $T/$n.txt -c copy $T/$n.mov
   : > $T/tyst; NIVA=-30 python3 ../gissa-ljudet-v2/musik.py $T/tyst 0 $(langd $T/$n.mov) $T/$n-musik.wav
-  ffmpeg -nostdin -v error -y -i $T/$n.mov -i $T/$n-musik.wav -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.84:level=false[a]" \
+  # jublet hörs hela vägen ut: pusselfilmen slutar mitt i det, resten läggs över nästa klipps tysta början (1,45 s), Sanna 2026-12-27
+  local i s=""; for i in 1 4; do t=$1; [ $i = 4 ] && t=$4
+    python3 $P/pussel-prov.py pussel-resa-$t --svans $T/$n-svans-$i.wav
+    s+="[$((i/4+2)):a]volume=$(cat $T/$n-$i.niva)dB,adelay=$(for j in $(seq $i); do langd $T/$n-$j.mov; done | awk '{x+=$1} END{printf "%.0f", x*1000-200}'):all=1[s$i];"; done
+  ffmpeg -nostdin -v error -y -i $T/$n.mov -i $T/$n-musik.wav -i $T/$n-svans-1.wav -i $T/$n-svans-4.wav -filter_complex "$s[0:a][1:a][s1][s4]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.84:level=false[a]" \
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k kallor/spel-$n.mp4
   echo "spel-$n $(langd kallor/spel-$n.mp4) s: $(for i in 1 2 3 4 5; do langd $T/$n-$i.mov; done | tr '\n' ' ')"; }
 # introt slutar i ett heltäckande lila svep: 108 öppnas ur samma lila (som godnatt-mix/kallor/oppna.sh), 0,4 s längre

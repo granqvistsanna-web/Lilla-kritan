@@ -1,5 +1,9 @@
 # Mix 9, Mix på bondgården: utkast 12 (2026-12-26)
 
+**Utkast 13 (27/12 kl. 07:34):** Sanna: *"in the farm mix remove the blomma from gissa"*. Byggt som `mix-9-utkast-13.mp4`, 52:31 (94 535 bildrutor), utkast 12 utan Gissa blomman. Kontrollerat: sju bildrutor före och efter skarven är identiska med utkast 12 (förskjutna 20,23 s), −14,4 LUFS, topp −1,6 dB, skarven Våren i boken → Gissa ljudet: hönan sedd i bild (orange svep, inget av blomman kvar). `qa-film.sh` är inte körd och ingen har lyssnat. Mellan 065 och pussel 1 ligger nu bara Gissa ljudet: hönan. Inte uppladdat: på YouTube ligger utkast 12.
+
+**Godkänd och uppladdad 27/12:** https://youtu.be/FGHkBi5SUsI, schemalagd 5 jan 2027 kl. 12:00. Den gamla (j0ZfNuyFULk) är privat. Se `youtube.md`.
+
 **Läge (26/12 kl. 15:08):** byggd som `mix-9-utkast-12.mp4`, 52:51, med de rättade 075, 076, 077 (`avsnitt-NNN-qa.mp4`) och 116 (`116-scen.mp4`), 081, 082 och 084 i full upplösning och jämnare ljud i pusslen. Kontrollerat: −14,5 LUFS, topp −1,2 dB, alla 29 skarvar sedda i bild (0:08, 39:42 och 40:14 tätt), rätt filmer ligger i mixen. De två felen nedan under *Rättat 26/12* är borta i källorna. Blixtar och korta vyer: inga fel. Under Att granska som `MIX-9-utkast-12` sedan kl. 15:17, utkast 11 är arkiverat på sidan. Ingen har lyssnat igenom den. Ändrar Sanna något i 075, 076, 077 eller 116 byggs mixen om.
 
 ## Utkast 11 (2026-12-25)
@@ -22,7 +26,7 @@ bash verktyg/rendera-plats.sh bash produktion/youtube/mix/mix-9/bygg.sh
 
 ## Innehåll (ordningen i `delar.sh`, 52:51)
 
-Intro, 075, Gissa grisen, 065, Gissa blomman, **ljudet: hönan**, pussel 1, Gissa katten, 082, Gissa ankan, 076, Gissa hunden, 081, Gissa hästen, 067, Gissa fåret, pussel 2, **ljudet: tåget**, 083, Gissa fågeln, 077, **ljudet: biet**, 015, **ljudet: musen**, 084, Gissa kon, 068, **ljudet: tandborsten**, **116 Borsta tänderna på bondgården**, prenumerera.
+Intro, 075, Gissa grisen, 065, ~~Gissa blomman~~ (ute i utkast 13), **ljudet: hönan**, pussel 1, Gissa katten, 082, Gissa ankan, 076, Gissa hunden, 081, Gissa hästen, 067, Gissa fåret, pussel 2, **ljudet: tåget**, 083, Gissa fågeln, 077, **ljudet: biet**, 015, **ljudet: musen**, 084, Gissa kon, 068, **ljudet: tandborsten**, **116 Borsta tänderna på bondgården**, prenumerera.
 
 - **Introt:** sångintro v2, grön, "Bondgården" (`intro/intro-v2.mp4`). 075 öppnas ur samma gröna svep.
 - **116 Borsta tänderna på bondgården:** hela sången, slut vid 163,9 s med filmens egen kritiris till svart. Tas direkt ur `avsnitt/116-borsta-tanderna-pa-bondgarden/film/116-scen.mp4`.

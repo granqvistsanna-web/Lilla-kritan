@@ -20,6 +20,7 @@
 # UTKAST 12 (26/12, QA, inte byggt): 081, 082 och 084 ur de färdiga filmerna i 1080p, de rättade 075, 076 och 077, 015 utan grönt i början (allt i bygg-utkast-12.sh).
 #  - Målen −13 och −16 sist på raden: pusslen låg 2 LU under grannarna, musen började starkt efter Bä, bä, vita lamm.
 #  - 116 läses direkt ur film/116-scen.mp4: lägg den med hästens rättade klapp (0:46) där först.
+# UTKAST 13 (27/12, Sanna: "in the farm mix remove the blomma from gissa"): Gissa blomman är ute. Mellan 065 och pussel 1 ligger bara Gissa ljudet: hönan.
 KA=kallor
 # 16/12 (Sanna: "update with less yellow videos"): räven (069) och leopardens morotsbok (080) ut; 031 Borsta bondgården, 067 Grodan och badbollen och 015 Bä, bä, vita lamm in.
 # Leoparden tre gånger, utspridd. 077 är nu sista leopardboken och behåller "Och hej då, leoparden!". kallor/015 och 031: ur färdiga avsnitten utan intro, irisen sist fryst bort.
@@ -28,7 +29,6 @@ DELAR=(
   "bok|$KA/075-ny||371.83|371.83|0.4|Leoparden matar djuren i boken"
   "gissa|$G/bondgarden/gris/gris-liggande-mix.mp4|a-f3a1bb-h||||Gissa teckningen: grisen"
   "bok|$KA/065|b-f28d3c|284.36|284.36|0.4|Våren i boken"   # före stängningen, efter musens hej då (som mix 5)
-  "gissa|$G/arstider/blomma/blomma-liggande-mix.mp4|a-e93c8f-h||||Gissa teckningen: blomman"
   "ljud|$KA/ljud-hona.mp4|a-f28d3c||||Gissa ljudet: hönan"
   "pussel|$KA/pussel-mix-9.mp4|c-000000||||Pussel: fåret, hönan, kycklingen||-13"
   "gissa|$G/bondgarden/katt/katt-liggande-mix.mp4|a-e93c8f-h||||Gissa teckningen: katten"   # Sanna 15/12: fler Gissa, 50 min

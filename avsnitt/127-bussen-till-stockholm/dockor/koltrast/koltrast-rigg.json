@@ -1,0 +1,73 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "ben",
+  "kropp",
+  "huvud",
+  "vinge"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/duva-ben-bort.png",
+   "vridpunkt": [
+    393.1,
+    680.2
+   ]
+  },
+  "ben": {
+   "fil": "cut/duva-ben.png",
+   "vridpunkt": [
+    469.9,
+    706.3
+   ]
+  },
+  "kropp": {
+   "fil": "cut/duva-kropp.png",
+   "vridpunkt": [
+    533.8,
+    546.8
+   ]
+  },
+  "huvud": {
+   "fil": "cut/duva-huvud.png",
+   "vridpunkt": [
+    404.7,
+    387.3
+   ]
+  },
+  "vinge": {
+   "fil": "cut/duva-vinge.png",
+   "vridpunkt": [
+    398.9,
+    384.4
+   ]
+  }
+ },
+ "oga": [
+  [
+   233,
+   171,
+   23
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   241,
+   241,
+   20
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

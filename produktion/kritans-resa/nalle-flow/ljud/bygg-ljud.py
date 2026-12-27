@@ -30,9 +30,10 @@ for rad in lista.splitlines():
     c=[q.strip() for q in rad.strip('|').split('|')]
     if len(c)!=8 or not c[3].startswith('`'): continue
     if c[2]=='B' or c[3].startswith('`savann'): continue          # inget savannljud (Sanna 22/12: "remove savanna sound")
+    if c[3] in ('`gnagg-gullig-8.m4a`','`brum-gullig-2.m4a`'): continue   # Sanna 27/12: zebrans hej då säger "sweet baby" (1:45, 4:14) och nallens "jaa" (2:02) är borta
     hej='brum-hej-1' in c[3]                                        # kvickare hej (Sanna 22/12: "use another hej hej less slow"): tagning 2, 5,4 dB lägre = samma styrka
     if hej: c[5]='-5,4'
-    NY={'`brum-gullig-2.m4a`':('nalle-glad/nalle-glad-1','-12,2'),'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # inget "ja" från nallen (Sanna 23/12: "sound very odd"), glad i stället, och nallens fasta oj; lika starka som de gamla
+    NY={'`nalle-oj-1.m4a`':('nalle-oj/nalle-oj-5','-6,4')}.get(c[3])     # nallens fasta oj, lika starkt som det gamla
     if NY: c[5]=NY[1]
     if EN and (hej or c[3]=='`nalle-oj-1.m4a`' and SPR!='pl'): NY=(('brum-gullig/brum-gullig-1','-4,7') if SPR=='en' else ('nalle-glad/nalle-glad-2','-8,0')) if hej else ('nalle-ah/nalle-ah-1','-5,1'); hej=False; c[5]=NY[1]     # "hej" blir "Hello!" (en) eller ett glatt hm (de, pl), "oj" blir "åh" (polskan har kvar oj), lika starka
     f=next(p for m in ('../stopp/media/','../utsidan/media/','../intro/media/',R+'/assets/ljud/roster/bussen-till-savannen-fika/',ef+'brum-gullig/',ef+'prassel-tyg/') for p in [m+c[3].strip('`')] if os.path.exists(p)); f=ef+'brum-hej/brum-hej-2.m4a' if hej else ef+NY[0]+'.m4a' if NY else f; t=tid(c[0]); slut=None if c[1]=='filens slut' else t+fram(tid(c[1]))-fram(t) if EN else tid(c[1])

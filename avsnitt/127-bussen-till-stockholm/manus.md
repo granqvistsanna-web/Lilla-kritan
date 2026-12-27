@@ -6,7 +6,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 ## LÄGE 2026-12-26, kväll (för en ny session)
 
-**Bara manuset finns.** Inga bilder, inga dockor, ingen kod, ingen röst. Sanna har bett om manuset men inte läst det.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*). Filmen byggs i en egen session utan delgodkännanden, fram till en förhandsvisning utan röst. Rösten och krediter kräver ett eget ja.
 
 **Mina val, som Sanna inte har sagt något om:**
 - Saken vid stopp 2 är **Globen**, inte Stadshuset (frågan står kvar i planen). Stadshuset är i stället ikonen i introt och platsen där bussen är framme.
@@ -15,7 +15,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - Bävern nämns fyra gånger. Tänderna får sin egen rad utan namnet.
 
 **Frågor till Sanna:**
-1. Är manuset godkänt?
+1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. Globen eller Stadshuset vid stopp 2? (Skrivet med Globen.)
 3. Får rösten spelas in? Fem tagningar, 1 842 tecken med taggarna (ca 1 324 utan), räknat som 124.
 
@@ -23,7 +23,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 | Grind | Status | Underlag |
 |---|---|---|
-| 1 · Manus | ⏳ skrivet 2026-12-26, **väntar på Sanna** | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-27. Mina val i LÄGE gäller tills hon säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
 | 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |

@@ -117,18 +117,18 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     t
 }
 /// Sanna 26/12: *"remove the parts similar to nallen smaskar med"*. k2–k3 är här närbilden på djuret eller saken med en sann sak om den (rad, från m_harm), och ingen närbild alls när a = b. Resten följer nicken
-fn narbild(t: &mut Tider, a: f64, rad: f64, b: f64, nick: f64) { t.k2 = a; t.harm = a; t.m_harm = rad; t.k3 = b; let d = nick - t.nick; senare(t, d); }
+pub(crate) fn narbild(t: &mut Tider, a: f64, rad: f64, b: f64, nick: f64) { t.k2 = a; t.harm = a; t.m_harm = rad; t.k3 = b; let d = nick - t.nick; senare(t, d); }
 /// så långt före närbilden slutar kattens sträckning, så att den hinner sätta sig i helbilden
 const SATT: f64 = 1.75;
 /// allt efter närbilden kommer d senare
-fn senare(t: &mut Tider, d: f64) { for v in [&mut t.nick, &mut t.hejda, &mut t.tut, &mut t.aker, &mut t.slut] { *v += d; } t.gas = t.gas.map(|v| v + d); }
+pub(crate) fn senare(t: &mut Tider, d: f64) { for v in [&mut t.nick, &mut t.hejda, &mut t.tut, &mut t.aker, &mut t.slut] { *v += d; } t.gas = t.gas.map(|v| v + d); }
 
 /// dockans läge: vridningen per del (grader), en dels glid (riggens px), hela djurets vridning kring `kring`
 #[derive(Default, Clone)]
 pub struct Pose { pub v: Vec<(&'static str, f64)>, pub glid: Vec<(&'static str, [f64; 2])>, pub hel: f64, pub kring: [f64; 2] }
 impl Pose {
-    fn g(&self, d: &str) -> f64 { self.v.iter().filter(|x| x.0 == d).map(|x| x.1).sum() }
-    fn dx(&self, d: &str) -> [f64; 2] { self.glid.iter().filter(|x| x.0 == d).fold([0., 0.], |a, x| [a[0] + x.1[0], a[1] + x.1[1]]) }
+    pub(crate) fn g(&self, d: &str) -> f64 { self.v.iter().filter(|x| x.0 == d).map(|x| x.1).sum() }
+    pub(crate) fn dx(&self, d: &str) -> [f64; 2] { self.glid.iter().filter(|x| x.0 == d).fold([0., 0.], |a, x| [a[0] + x.1[0], a[1] + x.1[1]]) }
 }
 /// lugn vila, samma i fönstret och i slutet
 pub fn vila(djur: Djur, t: f64) -> Pose {
@@ -140,7 +140,7 @@ pub fn vila(djur: Djur, t: f64) -> Pose {
     }
 }
 /// ett steg: fas 0–1 per cykel, första halvan i marken (foten bakåt), andra halvan i luften. −1…1
-fn steg(fas: f64) -> f64 { let f = fas.rem_euclid(1.); if f < 0.5 { 1. - 4. * f } else { -1. + 2. * mjuk((f - 0.5) * 2.) } }
+pub(crate) fn steg(fas: f64) -> f64 { let f = fas.rem_euclid(1.); if f < 0.5 { 1. - 4. * f } else { -1. + 2. * mjuk((f - 0.5) * 2.) } }
 /// duvan går: benen växelvis, huvudet skjuts fram en gång per steg och står sedan stilla i luften medan kroppen kommer efter
 pub fn ga(p: &mut Pose, fas: f64, a: f64) {
     for (d, f) in [("ben", 0.), ("ben-bort", 0.5)] { p.v.push((d, 20. * a * steg(fas + 0.25 + f))); }
@@ -154,12 +154,12 @@ pub fn plockar(p: &mut Pose, kropp: f64, hals: f64) { p.hel += PICK[0] * kropp; 
 const PICK: [f64; 4] = [-36., -55., -60., 162.];
 
 // ---- delar som böjs: bilden ligger i remsor (klipp-paris.py, `remsor`) och varje remsa får sin egen matris [a b c d e f] ----
-type Mat = [f64; 6];
-fn mul(m: Mat, n: Mat) -> Mat { [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]] }
-fn vrid(grader: f64, [x, y]: [f64; 2]) -> Mat { let (s, c) = grader.to_radians().sin_cos(); [c, s, -s, c, x - c * x + s * y, y - s * x - c * y] }
-fn pa(m: Mat, x: f64, y: f64) -> [f64; 2] { [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]] }
+pub(crate) type Mat = [f64; 6];
+pub(crate) fn mul(m: Mat, n: Mat) -> Mat { [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]] }
+pub(crate) fn vrid(grader: f64, [x, y]: [f64; 2]) -> Mat { let (s, c) = grader.to_radians().sin_cos(); [c, s, -s, c, x - c * x + s * y, y - s * x - c * y] }
+pub(crate) fn pa(m: Mat, x: f64, y: f64) -> [f64; 2] { [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]] }
 /// remsans matris: mitten i över- och underkanten hamnar precis där grannremsan har sin, så att det aldrig blir en glipa
-fn remsa(r: &[f64], ma: Mat, mb: Mat) -> String {
+pub(crate) fn remsa(r: &[f64], ma: Mat, mb: Mat) -> String {
     let (ya, yb, xa, xb) = (r[4], r[5], r[6], r[7]); let (p, q) = (pa(ma, xa, ya), pa(mb, xb, yb)); let ex = [(ma[0] + mb[0]) / 2., (ma[1] + mb[1]) / 2.];
     let ey = [(q[0] - p[0] - ex[0] * (xb - xa)) / (yb - ya), (q[1] - p[1] - ex[1] * (xb - xa)) / (yb - ya)];
     format!("matrix({:.5} {:.5} {:.5} {:.5} {:.3} {:.3})", ex[0], ex[1], ey[0], ey[1], p[0] - ex[0] * xa - ey[0] * ya, p[1] - ex[1] * xa - ey[1] * ya)

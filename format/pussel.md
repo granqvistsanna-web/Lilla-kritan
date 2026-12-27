@@ -132,7 +132,7 @@ Bara ljud som finns. Ingen ny musik.
 | Levande | se *Levande*; filerna i mappen roterar per pussel | långa ljud kapas och tonas ut 0,4 s: `tuff-tuff`, `bjallror`, `vagor` 2,5 s, `mums` 1,8 s. `tindra-1/2` är platshållare och hoppas över |
 | Saken poppar ut | `effekter/pop` 1–4 och lite `glitter-3` | vol 0.6 / 0.2 |
 | Saken snäpper tillbaka | `effekter/duns` 1–4 | vol 0.5 |
-| Jubel | varannat pussel `effekter/jubel` 1–4 (kapat 1,5 s), varannat tre `klapp` (0,28 s isär) | vol 0.4 / 0.5 |
+| Jubel | varannat pussel `effekter/jubel` 1–4 (kapat 1,5 s; i mixar där filmen slutar mitt i jublet läggs resten över nästa del: `pussel-prov.py … --svans`), varannat tre `klapp` (0,28 s isär) | vol 0.4 / 0.5 |
 | Under allt | Vanliga: `musik/stada-radion-slinga.m4a` (vol 0.13). Jul: `musik/jul/jul-badd-2.m4a` (vol 0.10). Slingan upprepas exakt på takten | tonas ut sist |
 
 ## De första filmerna

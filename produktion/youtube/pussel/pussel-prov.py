@@ -477,6 +477,20 @@ MUSIK = {'pussel-vanliga': ('assets/ljud/musik/stada-radion-slinga.m4a', 0.13),
          'pussel-lucka-10': ('assets/ljud/musik/jul/karol-up-on-the-housetop-slinga.m4a', 0.13)}   # Sanna 2026-11-18: lucka 5 följer julfilmen
 
 
+def svans(ljud, total, ut, kvar=1.4):
+    """Resten av sista jublet, som filmens slut annars hugger av (Sanna 2026-12-27: "yaaay is a bit clipped"). Mixen lägger filen ovanpå
+    nästa dels tysta början, med start 0,2 s FÖRE pusselfilmens slut: där fylls också toningen som redan ligger i filmen."""
+    import wave
+    fil, t0, vol = [x for x in ljud if '/jubel/' in x[0]][-1]; sr = 48000; u = total - int(t0 * 1000) / 1000     # så långt in i jublet slutar filmen
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(REPO, fil), '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).reshape(-1, 2); i0 = round((u - 0.2) * sr); a = a[i0:i0 + round((0.2 + kvar) * sr)]
+    t = (i0 + np.arange(len(a))) / sr; L = MAXLANGD['jubel']; slut = u + kvar
+    w = 0.5 + 0.5 * np.cos(np.pi * np.clip((t - L) / (slut - L), 0, 1))                 # hel till 1,5 s, sedan mjukt ut
+    w -= np.where(t < u, np.clip((L - t) / 0.4, 0, 1), 0)                               # det som redan hörs i filmen
+    with wave.open(ut, 'wb') as f:
+        f.setnchannels(2); f.setsampwidth(2); f.setframerate(sr); f.writeframes((np.clip(a * w[:, None] * vol, -1, 1) * 32767).astype('<i2').tobytes())
+
+
 def musikbadd(fil, langd, ut, mjuk=96):
     """Slingan upprepad exakt (takten glider aldrig) till langd s; sista 2 ms före varje skarv glider mot nästa varvs början."""
     import numpy as np, wave
@@ -786,7 +800,8 @@ def remsa(p):
 if __name__ == '__main__':
     import shutil
     a = [x for x in sys.argv[1:] if x not in ('--hd', '--en', '--pl', '--de', '--rust')]
-    tider = '--tider' in a; a = [x for x in a if x != '--tider']     # --tider: räkna bara tiderna och kolla Malins repliker (verktyg/qa-scen.py)
+    svansfil = a.pop(a.index('--svans') + 1) if '--svans' in a else None; a = [x for x in a if x != '--svans']     # --svans <ut.wav>: bara resten av sista jublet, ingen bild
+    tider = '--tider' in a or bool(svansfil); a = [x for x in a if x != '--tider']     # --tider: räkna bara tiderna och kolla Malins repliker (verktyg/qa-scen.py)
     if '--rost' in a:
         skriv_rost(); sys.exit()
     if a and a[0] == '--remsa':
@@ -808,6 +823,7 @@ if __name__ == '__main__':
     if tider:
         BARA_TID, f0, ljud, tagn = True, 0, [], Tagningar()
         for k, p in enumerate(val): f0 += rendera(p, None, f0, ljud, tagn, k == 0, k == len(val) - 1)
+        if svansfil: svans(ljud, f0 / FPS, svansfil); sys.exit()
         rost = sorted((t, langd(f), os.path.basename(f)[:-4]) for f, t, _ in ljud if ROST in f)
         fel = [f'{a[2]} ({a[0]:.1f}s) slutar {a[0] + a[1] - b[0]:.2f}s inne i {b[2]}' for a, b in zip(rost, rost[1:]) if a[0] + a[1] > b[0] + 0.02]
         fel += [f'{n} ({t:.1f}s) går förbi filmens slut' for t, d, n in rost if t + d > f0 / FPS + 0.02]

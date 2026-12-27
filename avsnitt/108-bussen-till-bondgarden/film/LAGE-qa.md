@@ -21,3 +21,10 @@ Gammalt material (delar, plattor, program, film) ligger kvar i `produktion/krita
 - 27/12 06.42 foga.py klar, kod 0
 - 27/12 06.42 film/avsnitt-108-qa.mp4 klar, 9431 rutor. Skarvarna, dörren (6/s) och ark över hela filmen sedda: rena. kontroll.sh kör qa-skripten. Sedan kortet, 108.md och LAGE.md.
 - 27/12 06.51 ALLT KLART: kontrollerna rena, kortet 108-ny uppe, 108.md och LAGE.md skrivna.
+- 27/12 07.11 Sannas feedback: moroten klippt, busken i början, svansen, större lamm i bussen. Undersöker (scratch v2).
+- 27/12 07.30: Sannas fyra punkter rättade i koden (`gard/src/fonster.rs`, `gard/src/ute.rs`, `utsidan/src/lib.rs` med nytt fält `sack_matt`) och i rösten (53–56 omdelade ur samma tagning, gamla i rostmappens `aldre/`). Plattorna kon och slut renderas (`plattor.sh kon slut`), sedan `nallen.sh` och `foga.py`. Förra versionen: `nalle-flow/film/qa108/omg1/`.
+- 27/12 07.40: punkt 5 (nallen vänder sig inte ut före fikat) och 6 (mjukare ögon) inne i `nalle-flow/lagg-pa-gard.py` och nya `nalle-flow/ogon_mjuka.py`. Kör i bakgrunden: `nallen.sh` (hela delar utom lamm-ute), `foga.py`, `kontroll.sh`. Kvar sedan: täta bilder, kortet 108-ny, 108.md.
+- **I KVÄLL 27/12 (begäran från sessionen "Farm videos animal polish", Sannas ja till nivån och nattrendering enligt den):** svagare vit kant inne i djuren. 15 delbilder på grenen `claude/farm-videos-animal-polish-360386`. Först när Sannas sex punkter är klara:
+  1. `git restore --source=claude/farm-videos-animal-polish-360386 --worktree -- produktion/kritans-resa/nalle-flow/gard/media` (rör varken index eller gren; spara de gamla i `film/qa108/omg2/` först)
+  2. `gard/bygg.sh`, sedan `plattor.sh kon grisen honan fika lamm-a lamm-ute lamm-b slut` (ta bort `.klar`-filerna i `film/qa108/` först; `grisen` och `lamm-a` går i den allmänna grenen), `nallen.sh` (flytta de gamla bitarna först), `foga.py`, `kontroll.sh`
+  3. nytt kort 108-ny med en rad om kanterna. Ingen commit.
