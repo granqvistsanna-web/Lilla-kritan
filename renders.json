@@ -1,5 +1,5 @@
 {
- "at": 1798353313,
+ "at": 1798353315,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/resa-mix",
    "vad": "render",
-   "koad": 1798353313
+   "koad": 1798353313,
+   "start": 1798353313
   }
  ]
 }
