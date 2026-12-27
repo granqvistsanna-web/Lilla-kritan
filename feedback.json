@@ -29279,9 +29279,10 @@
   "sec": 118,
   "tags": [],
   "note": "remove bird piip here",
-  "fixed": false,
+  "fixed": true,
   "at": 1798377066461,
-  "render": "2026-12-27 13:23 (nallens mjukare ögon i vändningarna: 0:24, 0:54, 1:20, 1:24, 1:54, 1:56, 2:03, 3:14, 3:42, 3:51, 4:21. Dubbla nallen borta vid 0:23 och 1:55. Ljudet utan Sweet baby. Allt annat som förut)"
+  "render": "2026-12-27 13:23 (nallens mjukare ögon i vändningarna: 0:24, 0:54, 1:20, 1:24, 1:54, 1:56, 2:03, 3:14, 3:42, 3:51, 4:21. Dubbla nallen borta vid 0:23 och 1:55. Ljudet utan Sweet baby. Allt annat som förut)",
+  "fixedAt": 1798378740420
  },
  "beaqw5cob8my5vb01q": {
   "ep": "121-ny",
