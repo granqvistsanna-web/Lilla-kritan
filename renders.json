@@ -1,14 +1,6 @@
 {
- "at": 1798359933,
+ "at": 1798360036,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798357168,
-   "start": 1798357394,
-   "slut": 1798358085,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798359782,
-   "start": 1798359782
+   "start": 1798359782,
+   "slut": 1798360035,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa",
