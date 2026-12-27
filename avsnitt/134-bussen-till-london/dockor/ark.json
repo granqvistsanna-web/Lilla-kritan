@@ -1,0 +1,32 @@
+{
+ "kritans-resa-london-korpark": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/dockor/korp/original/forlaga-a.jpeg"
+   ],
+   "prompt": "Character parts sheet for the same cute cartoon raven puppet as the reference, exactly the same crayon style, very dark blue black, slate blue and dark grey colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light pink background, parts spaced well apart and not touching. Exactly four parts. 1) top right, very large: the body alone from the side, one big plump smooth egg shape in very dark blue black with the lighter slate blue breast patch at the lower left, and with the long wedge-shaped dark tail with a softly rounded end pointing to the right and a little down, body and tail in one single piece, complete and closed and evenly rounded all the way around also where the wing, the head and the legs cover it in the reference, NO wing, NO head, NO legs, NO thighs. 2) top left, large: the big round very dark blue black head in profile facing left with the big thick dark grey beak, closed, together with the small tuft of three rounded feathers under the chin and a short neck as one single piece, the back of the head and the neck completely round and closed and a little longer downwards than in the reference for attaching, NO eye, NO cheeks, no extra mouth line. 3) bottom left: the one big simple rounded wing in slate blue with three broad soft feather tips at the end pointing right, complete. 4) bottom right: one straight upright dark grey leg with a rounded very dark blue black thigh at the top for attaching and a simple foot with three soft rounded toes pointing left. Only one leg. No text, no numbers, no other objects."
+  }
+ ],
+ "kritans-resa-london-pelikanark": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/dockor/pelikan/original/forlaga-b.jpeg"
+   ],
+   "prompt": "Character parts sheet for the same cute cartoon white pelican puppet as the reference, exactly the same crayon style, creamy white, pale pink, pale yellow, apricot orange, coral and grey colors and line: soft wax crayon texture, flat colors, thin darker warm grey crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain medium blue background, parts spaced well apart and not touching. Exactly five parts. 1) top right, very large: the body alone from the side, one big plump smooth egg shape in creamy white with the soft pale pink tone low down and the very short rounded tail at the right, complete and closed and evenly rounded all the way around also where the wing, the neck and the legs cover it in the reference, NO wing, NO neck, NO head, NO legs. 2) top left, large: the round creamy white head with the small soft tuft at the back, together with the whole long neck in its gentle S-shape and only the long straight pale yellow upper beak with the small coral tip pointing left and down, all in one single piece, the neck ending at the bottom in a plain wide rounded closed end for attaching, NO orange pouch under the beak, NO eye, NO mouth line, NO cheeks. 3) middle left: the big smooth hanging throat pouch alone in apricot orange, as long as the beak, with one long straight upper edge sloping down to the left at the same angle as the beak and one deep softly rounded lower edge, complete and closed. 4) bottom middle: the one big simple rounded wing in pale pink with three broad soft grey feather tips at the end pointing right, complete. 5) bottom right: one straight upright coral leg with a small rounded creamy white thigh at the top for attaching and one broad webbed foot with rounded corners pointing left. Only one leg. No text, no numbers, no other objects."
+  }
+ ]
+}

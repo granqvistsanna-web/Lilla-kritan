@@ -6,7 +6,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Filmen byggs fram till en förhandsvisning utan röst, utan delgodkännanden. Rösten ligger i inspelningskön 28/12. Fråga före krediter, slutrendering, commit och uppladdning.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Filmen byggs fram till en förhandsvisning utan röst, utan delgodkännanden. Rösten spelas in 28/12. Fråga före krediter, slutrendering, commit och uppladdning.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Tukanen och kapybaran är tagna från förslaget Sydamerika** (resa 13), med fåglarna som landar. Frågan stod i planen och är inte besvarad. Görs Brasilia, så stryks Sydamerika eller får två nya djur (myrsloken och tapiren är kvar).
@@ -34,29 +34,38 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Rösten ligger i inspelningskön för 28/12** (Sanna 27/12: *"Spela in rösten för 130–132 också 28 dec"*). Kl. 16.30-körningen kör `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`, som spelar in `rost-1.txt` … `rost-5.txt` en gång var (1 995 tecken) till `produktion/ljud-original/roster/bussen-till-brasilia/tagning-1.mp3` … `tagning-5.mp3`. Spela inte in något för hand och **ändra inte `rost-*.txt`**. En omtagning kräver ett nytt ja från Sanna. När tagningarna finns: dela dem vid pauserna med `verktyg/dela-tagning.py` till `assets/ljud/roster/bussen-till-brasilia/`, kontrollera raderna och kör `langder.py`.
+**Förhandsvisningen utan röst: INTE byggd och kontrollerad än** (27/12 kl. 19.15). Delarna renderas nu. Så länge den här raden står: dela bara tagningarna efter inspelningen (steg 1 och 2 nedan), bygg och rendera ingenting.
 
-**Ordningen för bygge 4 (huvudsessionen 27/12, efter bygge 3 och introt, som Tokyo kör, och efter att 130 har kopplat in sig):**
-1. Vänta på besked. Rör inga delade filer före det.
-2. `df -h .` och `python3 koppla-in.py alla torr`. Skriptet säger ifrån om 130 eller någon annan har ändrat raderna det hakar i.
-3. `python3 ../../produktion/kritans-resa/stopp/klipp-brasilia.py` (bilderna till `stopp/media/`) och `python3 intro/bygg.py` (introts ikon).
-4. `python3 koppla-in.py alla`, kolla att de andras rader är kvar, och skriv "klart för bygge 4". **130 bygger för båda, 131 bygger inget.** Stannar bygget på 131 och det inte går att rätta på några minuter: `python3 koppla-in.py alla ut` tar bort raderna igen (bilderna i `media/` får ligga kvar, de stör inte bygget).
-5. Efter bygget: kapybarans stopp först, som en kort provbit. Titta på vattnet: palmer, udden under brons högra ände och stranden ska stå på mark. Titta också på bilderna precis före och efter skarven mellan vägen in och tukanen, så att inget dyker upp (Tokyos fel 27/12). Räknat ur koden börjar muren 80 px och trädet 685 px utanför fönstret, och vägen in ritar redan buskarna.
-6. `rendera-brasilia.sh`, `ljud/bygg-brasilia.py` och `satt-ihop-brasilia.sh` i `produktion/kritans-resa/nalle-flow/`, genom `verktyg/rendera-plats.sh`.
-7. Kortet på feedbacksidan: `python3 verktyg/feedback.py video 131 <filmen> --namn "131 Bussen till Brasilia"` och direkt efter `python3 verktyg/feedback.py status pagar 131`. Kortet står som pågår tills Malins röst är inlagd efter inspelningen 28/12 (Sanna 27/12: *"behöver malin lines first"*).
+**Rösten:** den schemalagda körningen `130-132-malin-28-dec` (28/12 kl. 23.45) tar hand om tagningarna, som spelas in av `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`: `rost-1.txt` … `rost-5.txt` en gång var (1 995 tecken) till `produktion/ljud-original/roster/bussen-till-brasilia/tagning-1.mp3` … `tagning-5.mp3`. Spela inte in något för hand och **ändra inte `rost-*.txt`**. En omtagning kräver ett nytt ja från Sanna.
 
-**Inkopplad 27/12, inte byggd.** Steg 1–4 är gjorda: 103 bilder i `stopp/media/` (inga två har samma mått, varken sinsemellan eller mot de andra städerna), `katedral.png` i introts `media/` och raderna i de fyra delade filerna. Jämfört med filerna precis före är inget borttaget.
+**Efter inspelningen, i den här ordningen (från repots rot):**
+1. Dela: `for x in 1:1 2:2 3:3-fika 4:4 5:5; do python3 verktyg/dela-tagning.py produktion/ljud-original/roster/bussen-till-brasilia/tagning-${x%%:*}.mp3 avsnitt/131-bussen-till-brasilia/rost-${x#*:}.txt assets/ljud/roster/bussen-till-brasilia; done`. Läs varningarna, och lyssna av med whisper att varje fil säger sin rad.
+2. `python3 avsnitt/131-bussen-till-brasilia/langder.py` ska skriva att alla rader är inspelade. Den ändrar `stopp/src/brasilia_rader.rs`.
+3. Bygg (se nedan). Fikapausen blir en annan längd med den riktiga rösten: kör `rendera-brasilia.sh tider`. Stannar den på *"FIKA i … ska vara [x, y]"*, skriv de talen i `FIKA` i `stopp/src/brasilia_vag.rs`, bygg igen och kör `tider` igen.
+4. Rendera introt och alla delar och sätt ihop, utan `snabb` och utan `text` (kommandona nedan) → `film/avsnitt-131-forhandsvisning.mp4`.
+5. `bash verktyg/qa-film.sh` på filmen, täta bilder där rösten har flyttat något (frukten, bågarna, fåglarna, gäspningen), och kapitlen i [`youtube.md`](youtube.md).
+6. Kortet: `python3 verktyg/feedback.py video 131 <filmen> --namn "131 Bussen till Brasilia"`. Nu får det ligga under Att granska.
+
+**Bygget (nytt upplägg 27/12, för 130–132):** programmen heter `kresa-stopp-b` och `kresa-fika-b`, med bilderna i `stopp/media-b/`. De provstartades 20 av 20 gånger 27/12. Kommandona körs i `produktion/kritans-resa/nalle-flow/` om inget annat står.
+
+- **Bilder:** `python3 produktion/kritans-resa/stopp/klipp-brasilia.py` (från roten) skriver till `stopp/media-b/`, aldrig till `stopp/media/`.
+- **Bygg** bara med `bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh b` (från roten), efter en förvarning till 130 och 132. Filerna i `stopp/src` ska alltid gå att kompilera.
+- **Introt** är en del som de andra: `… rendera-brasilia.sh [snabb] intro`. Det renderas bara när det står med, och skrivs till `film/intro-brasilia.mp4`. Till filmen med rösten: rendera om det utan `snabb`.
+- **Delarna:** `bash ../../../verktyg/rendera-plats.sh bash rendera-brasilia.sh [snabb] [delar]`. `tider` i stället för delar skriver bara tiderna.
+- **Ihop:** `bash ../../../verktyg/rendera-plats.sh bash satt-ihop-brasilia.sh` med rösten, eller `… satt-ihop-brasilia.sh text` med Malins rader som text i bild.
+- **Titta på** kapybarans stopp, vattnet (palmer, udden under brons högra ände och stranden ska stå på mark) och skarven mellan vägen in och tukanen (inget får dyka upp, Tokyos fel 27/12).
+- **Kortet före rösten:** `python3 verktyg/feedback.py video 131 <filmen> --namn "131 Bussen till Brasilia"` och direkt efter `python3 verktyg/feedback.py status pagar 131` (Sanna 27/12: *"behöver malin lines first"*).
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | klart 27/12: tukanen, kapybaran, fågeln, alla lager och fikapausens saker. Ligger i `lager/` och `dockor/`, och sedan inkopplingen 27/12 i `stopp/media/` | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
+| 2 · Lager, djur och saker | klart 27/12: tukanen, kapybaran, fågeln, alla lager och fikapausens saker. Ligger i `lager/` och `dockor/`, och sedan 27/12 i `stopp/media-b/` | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
+| 4 · Röst | spelas in 28/12, körningen `130-132-malin-28-dec` | `rost-*.txt` |
 | 5 · Ljud | djurljuden och vattnet klara 27/12, inga ord enligt whisper, ingen har lyssnat. Mixen är skriven men inte körd: den behöver tiderna ur bygget | [`ljud/README.md`](ljud/README.md), `produktion/kritans-resa/nalle-flow/ljud/bygg-brasilia.py` |
-| 6 · Förhandsvisning | koden är skriven men inte kompilerad: byggstopp för resorna sedan 27/12 | `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
+| 6 · Förhandsvisning | på gång 27/12: kapybarans stopp är provrenderat och rättat, de andra delarna renderas, inget är ihopsatt | `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
 
 ## Kort
 

@@ -1,0 +1,12 @@
+05-en-stjart-med-tva-spetsar  [curious] Oj, en stjärt med två spetsar! Vem är det där?
+06-en-svala  [happy] En svala!
+07-hamtar-lera  [playful] Svalan flyger iväg och hämtar lera.
+08-bygger-sitt-bo  [warm] Den bygger sitt bo av lera!
+10-hej-da-svalan  [happy] Hej då, svalan!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-det-glittrar  [curious] Hm … det glittrar bakom muren! Vad är det där?
+13-en-fontan  [happy] En fontän!
+14-sprutar-hogt-upp  [amazed] Vattnet sprutar högt upp!
+15-en-regnbage  [warm] Solen lyser i vattnet. Då kommer en liten regnbåge!
+16-hej-da-fontanen  [happy] Hej då, fontänen!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

@@ -1,0 +1,14 @@
+rendering 504 frames
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 51/504 (10%) 3.9s
+frames 101/504 (20%) 8.9s
+frames 152/504 (30%) 10.9s
+frames 202/504 (40%) 11.7s
+frames 252/504 (50%) 13.1s
+frames 303/504 (60%) 17.9s
+frames 353/504 (70%) 21.3s
+frames 404/504 (80%) 29.2s
+frames 454/504 (90%) 36.3s
+frames 504/504 (100%) 41.6s
+wrote film/washington-vagen-in-washington-snabb.mp4 in 44.3s
+film/washington-vagen-in-washington-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 44.3s

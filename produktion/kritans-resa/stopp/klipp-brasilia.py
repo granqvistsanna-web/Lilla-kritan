@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""131: lägger Brasilias lager, dockorna och fikans saker i media/ som brasilia-*.png och brasilia.jpg, och skriver src/brasilia_matt.rs och src/brasilia-rutor.json (python3 klipp-brasilia.py).
+"""131: lägger Brasilias lager, dockorna och fikans saker i media-b/ som brasilia-*.png och brasilia.jpg, och skriver src/brasilia_matt.rs och src/brasilia-rutor.json (python3 klipp-brasilia.py).
 Som klipp-berlin.py: varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering.
-Namnen styr vinden och skuggan i brasilia::liv: "trad" och "palm" vajar mest, "gras" och "vass" också, "buske" lite. MEDIA=<mapp> provkör utan att röra media/ (allt i media/ bakas in i paketet: lägg inget där före byggturen). Mått som läses av på bilderna: avsnitt/131-bussen-till-brasilia/lager/matt.json."""
+Namnen styr vinden och skuggan i brasilia::liv: "trad" och "palm" vajar mest, "gras" och "vass" också, "buske" lite. MEDIA=<mapp> provkör utan att röra media-b/ (allt där bakas in i kresa-stopp-b). Mått som läses av på bilderna: avsnitt/131-bussen-till-brasilia/lager/matt.json."""
 import json, os, re, subprocess, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-R = Path(__file__).resolve().parents[3]; A = Path(os.environ.get('AVSNITTET', R / 'avsnitt/131-bussen-till-brasilia')); L = A / 'lager'; M = Path(__file__).parent / 'media'; UT = Path(os.environ.get('MEDIA', M)); F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
-SEDDA = {Image.open(f).size for f in M.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('brasilia')}; BILD = {}
+R = Path(__file__).resolve().parents[3]; A = Path(os.environ.get('AVSNITTET', R / 'avsnitt/131-bussen-till-brasilia')); L = A / 'lager'; M = Path(__file__).parent / 'media-b'; UT = Path(os.environ.get('MEDIA', M)); F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
+SEDDA = {Image.open(f).size for f in M.iterdir() if f.suffix in ('.png', '.jpg') and f.exists() and not f.name.startswith('brasilia')}; BILD = {}
 def spara(im, h, ut):
     if h and h < im.height: im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
     q = next((im.width + a, im.height + b) for a, b in sorted(((a, b) for a in range(12) for b in range(12)), key=sum) if (im.width + a, im.height + b) not in SEDDA); SEDDA.add(q)
@@ -26,13 +26,18 @@ def glas(im):
     y0 = X['GLAS_Y']; h = im.height; rad = np.arange(h)[:, None]; ruta = (rad > y0[0] * h) & (rad < y0[1] * h)
     for namn, m, ton in (('BLA', bla, (92, 190, 255)), ('GRON', gron, (120, 232, 140)), ('VIT', vit, (255, 253, 226))):
         m = nd.binary_opening(m & ruta, iterations=1); alfa = nd.gaussian_filter(m.astype(float), 1.4); sken = 0.45 * nd.gaussian_filter(m.astype(float), 12); ut = np.zeros(a.shape); ut[..., :3] = ton; ut[..., 3] = 255 * np.clip(np.maximum(0.86 * alfa, sken), 0, 1) * (a[..., 3] / 255); lager(f'glas-{namn.lower()}', Image.fromarray(ut.astype('uint8')), None, f'GLAS{namn}'); print('  andel', round(m.mean(), 4))
+def brun_kolv(im):
+    """vasstråets kolv i samma bruna ton som de andra kolvarna: det breda längst upp, inte strået"""
+    a = np.asarray(im).astype(float); h, w = a.shape[:2]; m = a[..., 3] > 128; r = round(0.022 * h); m = nd.binary_dilation(nd.binary_erosion(m, iterations=r), iterations=r + 3); m[round(0.24 * h):] = 0; m[:, round(0.42 * w):] = 0
+    m = nd.gaussian_filter(m.astype(float), 1.2)[..., None]; ljus = a[..., :3].mean(2, keepdims=True); ljus = ljus / ljus[m > 0.5].mean(); a[..., :3] = a[..., :3] * (1 - m) + (np.array((146., 98, 70)) * ljus).clip(0, 255) * m
+    return Image.fromarray(a.astype('uint8'))
 def main():
     # (lagrets fil, namnet i media, höjden, konstanten, höjden på den lilla kopian)
     for fil, n, h, c, liten in (('husrad', 'husrad', 700, 'HUS', 0), ('mangotrad', 'mangotrad', 760, 'MANGOTRAD', 0), ('gultrad', 'gultrad', 740, 'GULTRAD', 0), ('savtrad', 'savtrad', 560, 'SAVTRAD', 0), ('buske', 'buske', 260, 'BUSKE', 0), ('mur', 'mur', 250, 'MUR', 0),
                                 ('tukantrad', 'tukantrad', 1100, 'TUKANTRAD', 0), ('lovruska', 'lovruska', 700, 'LOVRUSKA', 0), ('gren', 'gren', 300, 'GREN', 0), ('fonster', 'fonster', 480, 'FONSTER', 0), ('korg', 'korg', 190, 'KORG', 0),
                                 ('bage', 'bage', 420, 'BAGE', 120), ('dack', 'dack', None, 'DACK', 0), ('moln-1', 'moln-1', 300, 'MOLN1', 0), ('moln-2', 'moln-2', 240, 'MOLN2', 0), ('moln-3', 'moln-3', 230, 'MOLN3', 0),
                                 ('palm', 'palm', 900, 'PALM', 0), ('palm-lag', 'palm-lag', 660, 'PALM2', 0), ('gras-hog', 'gras-hog', 640, 'GRASHOG', 0), ('gras-lag', 'gras-lag', 230, 'GRASLAG', 0), ('vass', 'vass', 620, 'VASS', 0), ('vasstra', 'vasstra', 800, 'VASSTRA', 0)):
-        im = oppna(fil); lager(n, im, h, c)
+        im = brun_kolv(oppna(fil)) if n == 'vasstra' else oppna(fil); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
     lager('hus-langt', dis(oppna('husrad'), .5), 120, 'HUS_LANGT'); d = oppna('dack'); lager('dack-liten', d.resize((d.width // 3, max(6, d.height // 3)), Image.LANCZOS), None, 'DACK_LITEN')
     k = lager('katedral', oppna('katedral'), 1300, 'KATEDRAL'); lager('katedral-liten', k, 520, 'KATEDRAL_LITEN'); glas(k)

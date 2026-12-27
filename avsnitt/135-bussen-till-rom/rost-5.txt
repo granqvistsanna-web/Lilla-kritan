@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-svalan  [warm] Svalan.
+50-fontanen  [warm] Fontänen.
+51-hagern  [warm] Hägern.
+52-colosseum  [warm] Colosseum.
+53-glassen  [warm] Glassen.
+54-apelsinen  [warm] Apelsinen.
+55-och-taket  [warm] Och taket.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Colosseum!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-rom  [happy] Hej då, Rom!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

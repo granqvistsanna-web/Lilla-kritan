@@ -128,7 +128,7 @@ Sanna till Manager: *"all shorts are approved"* och *"Ja, ladda upp"*. 37 av 43 
 
 **Väntar, 6 stycken:**
 - 109-1, 109-2, 109-3 och älgen på rutschkanan: film 109 har inget datum.
-- 080-1 och 080-2 på engelska: engelska 080 är inte uppladdad.
+- 080-1 och 080-2 på engelska: de har kvar bildfel som är rättade i filmen, laddas inte upp.
 
 ## Engelska 104 bytt igen
 
@@ -165,3 +165,7 @@ Sanna: *"Ja, byt den"*. `film/avsnitt-077-en-qa3.mp4` är uppe som https://youtu
 ## 067 på polska
 
 Sanna: *"Ladda upp 067"*. `film/avsnitt-067-pl.mp4` är uppe som https://youtu.be/CpszeXThkIo, Mała Kredka, 2027-02-22 17:00, spellistan *Bajki w książeczce*, med miniatyr. Datumet är läst tillbaka i Studio. Nästa lediga tid på Mała Kredka är 24 februari kl. 17.
+
+## Engelska 080
+
+Sanna: *"Ja, ladda upp"*. `film/avsnitt-080-en-qa.mp4` är uppe som https://youtu.be/LRxxTR4NGuM, Tiny Crayon TV, 2027-01-26 09:00, med undertexter och miniatyr. Spellistor: All episodes och Little Animal Stories. Krediten för `klonk-1` står i beskrivningen. Läst tillbaka i Studio.

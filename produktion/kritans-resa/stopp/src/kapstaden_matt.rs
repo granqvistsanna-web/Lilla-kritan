@@ -1,8 +1,8 @@
 //! Måtten på Kapstadens bilder (132), skrivna av ../klipp-kapstaden.py: ändra inte för hand. Talen: avsnitt/132-bussen-till-kapstaden/lager/matt.json
 use crate::paris_matt::Bild;
-pub const LAGA1: Bild = ("kapstaden-laga-1.png", 1.2915);
-pub const SKORPHUS: Bild = ("kapstaden-laga-skorpor.png", 1.1421);
-pub const LAGA3: Bild = ("kapstaden-laga-3.png", 0.9676);
+pub const LAGA1: Bild = ("kapstaden-laga-1.png", 1.2923);
+pub const SKORPHUS: Bild = ("kapstaden-laga-skorpor.png", 1.1429);
+pub const LAGA3: Bild = ("kapstaden-laga-3.png", 0.9673);
 pub const BUSKE: Bild = ("kapstaden-buske.png", 2.1333);
 pub const BUSKE_LITEN: Bild = ("kapstaden-buske-liten.png", 1.3192);
 pub const BUSKE_GRON: Bild = ("kapstaden-buske-gron.png", 1.2633);

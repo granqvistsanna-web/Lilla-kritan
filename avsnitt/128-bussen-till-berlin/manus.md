@@ -6,15 +6,15 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**FÖRHANDSVISNINGEN UTAN RÖST: INTE KLAR** (27/12). Den är varken byggd med de senaste ändringarna, renderad eller kontrollerad. Raden ändras till KLAR av avsnittets session när filmen ligger i `film/avsnitt-128-forhandsvisning-text.mp4` och är granskad. Så länge det står INTE KLAR får den schemalagda röstkörningen bara dela och kontrollera tagningarna (steg 1–4 i *Efter inspelningen av rösten*), inte köra `langder.py`, bygga eller rendera.
+**FÖRHANDSVISNINGEN UTAN RÖST: KLAR** (27/12 kl. 18.23). Den ligger i `film/avsnitt-128-forhandsvisning-text.mp4` (4:49, Malins rader som text), är granskad i bild och ligger på kort 128 med status `pagar`. **Ingen har lyssnat på ljudet.** Den schemalagda röstkörningen får göra steg 1–12 i *Efter inspelningen av rösten*. (Stod det INTE KLAR här fick den bara göra steg 1–4.)
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Porten som slutplats och spårvagnen som stopp 2 gäller. **Rösten spelas in 28/12**, se *Efter inspelningen av rösten*.
 
-**Var bygget står (27/12):** bilder, dockor, scener, nallens tabeller och ljud utan röst är gjorda. **Förhandsvisningen är inte renderad.** Städerna bygger ett i taget i ordningen 129, 127, 128: bygg och rendera först när huvudsessionen säger att det är 128:s tur.
-1. Kontrollera om 129:s eller 127:s bygge redan har med Berlins ändringar. Annars: bygg om `stopp/` och sedan `nalle-flow/fika/` (kommandot i steg 6 nedan). Fyra ändringar är skrivna men inte byggda och bara delvis provade i bild: lindbladet på stenbjörnen är gult och större, det landar 0,8 s tidigare, sparvhuvudena i fikapausens häck är högre och större, och kritans teckning av bladet har stjälk.
-2. Rendera alla sju delarna, sätt ihop med text och kör `qa-film.sh`.
-3. Titta på skarvarna mellan delarna och på sparvhuvudena och bladet i rörelse, lägg förhandsvisningen på kort 128 med `--status pagar`. Kortet blir `granska` först när Malins röst är inlagd (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen), se steg 12.
-4. Kontrollera i `slut-berlin` de två rättningar som gjordes före det samlade bygget 27/12: en mjuk skugga längs foten på husen långt bort, och skenorna utan line boil (den gav prickar som bytte plats).
+**Var bygget står (27/12):** allt är byggt och alla sju delarna är renderade i halv skala, med rösten som text. Kvar är rösten och allt efter den, se *Efter inspelningen av rösten*. Kortet blir `granska` först när Malins röst är inlagd (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen), se steg 12.
+
+**Rättat efter första filmen (27/12):** skenorna ligger under spårvagnens hjul och deras vändslinga håller sig från gräset, den vita konturen följer vagnen i stället för skuggan, lindbladet ligger på stenbjörnens huvud i stället för att sväva, och häcken vid sparvens stopp syns redan i slutet av vägen in (annars dök den upp i klippet). I den delade fikapausen (`nalle-flow/fika/src/main.rs`, alla resor): gardinens mask är 4 px lägre i höjd och den ljusa ovalen klipps mot duken, så att den inte sticker ut under listen.
+
+**Programmen får inte bli för stora:** över ca 2,0 GB kraschar de ibland direkt vid starten (kod 134, *dyld cache … not loaded*). Sedan 27/12 kl. 18.42 är de under gränsen och klarar 20 av 20 starter. `stopp/media` har bara ca 50 MB kvar, räknat som bredd × höjd × 4 byte per bild: lägg inga nya stora bilder där. Bygg alltid med `produktion/kritans-resa/bygg-resor.sh a` (steg 6), som stoppar vid 1,95 GB och provstartar.
 
 **Vatten:** Berlin har inget vatten i någon bild (kollat 27/12 efter Sannas feedback på 127, att hus inte får flyta på vattnet).
 
@@ -45,14 +45,14 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 **Rendera om en del** (från `produktion/kritans-resa/nalle-flow/`, delarna är `vagen-in-berlin sparven sparvagnen vildsvinet fika-berlin stenbjornen slut-berlin`):
 
 ```bash
-bash ../../../verktyg/rendera-plats.sh bash rendera-berlin.sh snabb stenbjornen
+BYGGT=1 bash ../../../verktyg/rendera-plats.sh bash rendera-berlin.sh snabb stenbjornen
 ```
 
 ```bash
 bash ../../../verktyg/rendera-plats.sh bash satt-ihop-berlin.sh text
 ```
 
-`BYGGT=1` före `bash rendera-berlin.sh` hoppar över bygget, `rendera-berlin.sh tider` skriver bara tiderna, och `satt-ihop-berlin.sh ljud text` byter bara ljudet. Introt: `cd intro && PLATS=berlin bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o ../film/intro-berlin.mp4`.
+`BYGGT=1` renderar med programmen som de är: ha det alltid med, annars bygger skriptet själv utan kontrollerna i steg 6. `BYGGT=1 bash rendera-berlin.sh tider` skriver bara tiderna, och `satt-ihop-berlin.sh ljud text` byter bara ljudet. Introt: `cd intro && PLATS=berlin bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o ../film/intro-berlin.mp4`.
 Ändrade bilder: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, sedan `python3 klipp-berlin.py` i `produktion/kritans-resa/stopp/`.
 
 ### Efter inspelningen av rösten
@@ -102,10 +102,10 @@ python3 avsnitt/128-bussen-till-berlin/langder.py
 grep -E 'R01B?:|R02:|R03:' produktion/kritans-resa/stopp/src/berlin_rader.rs
 ```
 
-**6. Bygg `stopp/` och sedan `nalle-flow/fika/`.** Ett bygge i taget bland städerna: kontrollera att inget annat bygge är igång (`pgrep -lx "cargo|rustc"` ska inte skriva något) och att `df -h .` visar minst 20 GB ledigt. Annars: vänta, och stanna hellre än att bygga med för lite plats. Ingen `cargo test` eller `cargo clean`, och ta inte bort något i `target-rust/`.
+**6. Bygg `stopp/` och `nalle-flow/fika/`** med skriptet nedan, aldrig med `cargo build` direkt. Det väntar på pågående renderingar, bygger inte med under 20 GB ledigt, stoppar vid 1,95 GB och provstartar programmen 20 gånger. Klart när sista raden är *SLUT, allt gick igenom*. Står det *FEL*: stanna och skriv felet här. Ingen `cargo test` eller `cargo clean`, och ta inte bort något i `target-rust/`.
 
 ```bash
-bash verktyg/rendera-plats.sh bash -c 'export CARGO_INCREMENTAL=0; cd produktion/kritans-resa/stopp && cargo build --release && cd ../nalle-flow/fika && cargo build --release'
+bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh a
 ```
 
 **7. `FIKA`.** Fikapausen har fått en ny längd, och programmet stannar tills talen stämmer. Kommandot skriver då *FIKA … ska vara [a, b]*. Skriv in de två talen i `pub const FIKA` i `produktion/kritans-resa/stopp/src/berlin_vag.rs`, **bygg om en gång till med steg 6** och kör kommandot igen. Klart när det inte skriver något. (`rendera-berlin.sh` visar inte felet, den stannar bara tyst.)
@@ -166,7 +166,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | 3 · Flow-klipp på nallen | behövs inte. Nallen vinkar med klippet `arm`, som finns | |
 | 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 891 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | lagt utan röst. **Ingen har lyssnat än** | `nalle-flow/ljud/bygg-berlin.py`, [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | **INTE KLAR**: inte renderad än, väntar på renderplats. Granskad på stillbilder, 6 i sekunden runt beröringarna | |
+| 6 · Förhandsvisning | ✅ klar utan röst 27/12, 4:49. Granskad med täta bilder runt beröringarna och alla skarvar, `qa-film.sh` utan anmärkning. Väntar på Malins röst | `film/avsnitt-128-forhandsvisning-text.mp4` |
 
 ## Kort
 
@@ -185,7 +185,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor. **Spårvagnen är gul**, så konturen runt den provas först, som färjan i 127 |
-| **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
+| **Längd** | 4:49 med prenumerera-kortet i förhandsvisningen utan röst (skattat 4:55). Ändras lite när Malins röst är inlagd |
 
 **Det som skiljer den från de andra:** det enda stora ögonblicket i serien som handlar om nallen själv. Färgerna är lindarnas ljusgröna, sandfärgad sten, tegelrött och grå gatsten, med en stor grön park i andra halvan. Inget vatten, till skillnad från 126 och 127.
 
@@ -370,7 +370,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 
 1. ~~Sannas svar på manuset.~~ Godkänt 27/12.
 2. ~~Bilder.~~ Klara, se [`bildlista.md`](bildlista.md).
-3. **Förhandsvisningen:** bygg om, rendera, sätt ihop och granska, se "Var bygget står" i LÄGE.
+3. ~~**Förhandsvisningen** utan röst.~~ Klar 27/12.
 4. **Röst:** i inspelningskön 28/12 kl. 16.30. Den schemalagda körningen kl. 22.30 gör sedan stegen i *Efter inspelningen av rösten*.
 
 ## Regelkoll
@@ -386,4 +386,6 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Ingen målad björnstaty och ingen gubbe i trafikljuset: båda är skyddade. ✅
 - Malin efter handlingen: 07, 14, 20 och 42 kommer 0,6 s in. ✅
 - Inget går genom något, kollat på täta stillbilder 27/12: sparvens hopp och sandbad, spårvagnen in och ut på rälsen, trynet i lövhögen, öronen över häcken, nallens vinkning och bladet på björnens huvud. ✅
-- **Inte kollat än:** skarvarna mellan delarna, det gula bladet och de högre sparvhuvudena i rörelse, `qa-film.sh` och hela ljudet (ingen har lyssnat).
+- Skarvarna mellan delarna: bara bussens lilla steg skiljer, och stenbjörnen → slutet är ett planerat klipp. Det gula bladet och sparvhuvudena är kollade i rörelse. ✅
+- `qa-film.sh` på filmen utan röst 27/12: inget fryst, ingen tystnad över 3 s, alla rader tomma. ✅
+- **Inte kollat än:** ljudet (ingen har lyssnat), Malins röst och rader mot bilden (görs efter 28/12), och medianbilden mot 5,6 s. En automatisk mätning, som missar mjuka klipp, ger 7,3 s, exakt som för 124.

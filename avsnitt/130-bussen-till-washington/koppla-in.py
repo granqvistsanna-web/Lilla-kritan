@@ -19,7 +19,7 @@ def fil(namn, *par):
     if 'washington' in s: print('redan inne:', namn); return
     for gammal, ny in par: assert s.count(gammal) == 1, (namn, s.count(gammal), gammal[:90]); s = s.replace(gammal, ny)
     ut[f] = s
-if '--prov' not in sys.argv: assert (R / 'stopp/media/washington.jpg').exists(), 'först, när byggena är släppta: python3 klipp-washington.py --media'
+if '--prov' not in sys.argv: assert (R / 'stopp/media-b/washington.jpg').exists(), 'först, när byggena är släppta: python3 klipp-washington.py --media'
 efter = lambda a, b: (a, a + b); fore = lambda a, b: (a, b + a)
 T = '        if let Handling::Tokyo(d) = self.stopp.handling { return self.to_'
 fil('stopp/src/lib.rs',

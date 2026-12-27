@@ -1,0 +1,13 @@
+18-en-lang-nabb  [curious] En lång, lång näbb! Vem är det där?
+19-en-pelikan  [happy] En pelikan!
+20-fangar-en-fisk  [playful] Pelikanen fångar en fisk.
+21-en-stor-pase  [amazed] Under näbben har den en stor påse!
+22-hej-da-pelikanen  [happy] Hej då, pelikanen!
+23-bussen-rullar-igen  [cheerful] Bussen rullar igen!
+40-en-hog-spetsig-topp  [curious] Oj, en hög, spetsig topp! Vad är det där?
+41-ett-torn-med-en-klocka  [happy] Ett torn med en klocka!
+42-klockan-heter-big-ben  [warm] Klockan heter Big Ben.
+43-visaren-hoppar  [amazed] Oj! Visaren hoppar.
+44-tre-slag  [warm] Tre slag! Klockan är tre.
+46-hej-da-big-ben  [happy] Hej då, Big Ben!
+47-snart-framme  [cheerful] Snart är vi framme!

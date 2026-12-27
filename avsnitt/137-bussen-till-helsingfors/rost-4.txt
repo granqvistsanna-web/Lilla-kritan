@@ -1,0 +1,15 @@
+18-en-brun-rygg  [curious] Oj, en brun rygg i vattnet! Vem är det där?
+19-en-utter  [happy] En utter!
+20-skakar-pa-sig  [playful] Uttern skakar av sig vattnet.
+21-kana-pa-magen  [amazed] Oj! Den åker kana på magen!
+22-hej-da-uttern  [happy] Hej då, uttern!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-hog-skorsten  [curious] Oj, en hög, gul skorsten! Vad är det där?
+41-en-jattestor-bat  [happy] En jättestor båt!
+42-en-isbrytare  [warm] Det är en isbrytare.
+43-kor-sonder-isen  [warm] På vintern kör den sönder isen.
+43b-andra-batar-kommer-fram  [warm] Då kommer andra båtar fram.
+44-baten-sager-hej  [amazed] Oj! Båten säger hej!
+45-bussen-svarar  [playful] Och bussen svarar.
+46-hej-da-isbrytaren  [happy] Hej då, isbrytaren!
+47-snart-framme  [cheerful] Snart är vi framme!

@@ -110,8 +110,9 @@ python3 produktion/kritans-resa/nalle-flow/fika-tid.py stockholm skriv
 **5. Bygg**, en gång för 126 och 127 tillsammans. Gör därför steg 1–4 för båda först (126: `fika-tid.py kopenhamn skriv`). Minst 20 GB ledigt enligt `df -h .`, annars bygg inte. Kör i bakgrunden:
 
 ```bash
-bash verktyg/rendera-plats.sh bash -c 'export PATH=$HOME/.cargo/bin:$PATH CARGO_INCREMENTAL=0; cd produktion/kritans-resa/stopp && cargo build --release && cd ../nalle-flow/fika && cargo build --release'
+bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh a
 ```
+Kör inte `cargo build` direkt. Skriptet väntar på renderingar som pågår, stoppar om ett program blir större än 1,95 GB (över ca 2,0 GB kraschar det vid start) och provstartar varje program 20 gånger. Sista raden ska vara `SLUT, allt gick igenom`. **`stopp/media` har bara ca 50 MB kvar till gränsen** (bilderna räknas avkodade: bredd × höjd × 4 byte), så lägg inte till bilder där utan att krympa eller ta bort andra.
 
 **6. Tiderna**, och kontrollen att ingen rad går in i nästa (skriver `ok`):
 

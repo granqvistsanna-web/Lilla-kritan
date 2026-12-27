@@ -68,6 +68,12 @@ def dammtrad():
     Image.fromarray(np.dstack([ut, a[::-1, :, 3]]).clip(0, 255).astype(np.uint8)).save(H / 'krona.png', optimize=True)
     t = Image.open(H / 'almtrad.png'); t = t.crop((0, round(.66 * t.height), t.width, t.height)); t.crop(t.getchannel('A').getbbox()).save(H / 'stam.png', optimize=True)          # stammen under den första kronan vid dammen
 @ark
+def kronor():
+    """två olika trädkronor närmast bussen vid dammen (27/12: den gamla kronan var mörk, strimmig och prickig i underkanten). Lite mörkare än i Flow, åt trädradens gröna, så att de ligger framför"""
+    klipp('kronor-v2.jpeg', 24, ['krona', 'krona2'], 5, 900)
+    for n, ton in (('krona', [.70, .80, .92]), ('krona2', [.74, .83, .74])):
+        avgrona(n, ROSA); a = np.asarray(Image.open(H / f'{n}.png')).astype(float); f = nd.median_filter(a[..., :3], (15, 15, 1)); prick = nd.binary_dilation((a[..., :3].min(2) - f.min(2)) > 14, iterations=1); a[prick, :3] = f[prick]; a[..., :3] *= ton; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / f'{n}.png', optimize=True)
+@ark
 def fika():
     """pannkakorna ställs på tallriken: samma bild i fönstret, i fikapausen och i återblicken"""
     klipp('fika-v1.jpeg', 24, ['_stapel', '_fat', 'lonnlov'], 4, 900); s, f = (Image.open(H / f'{n}.png') for n in ('_stapel', '_fat')); f = f.resize((round(1.34 * s.width), round(1.34 * s.width * f.height / f.width)), Image.LANCZOS)

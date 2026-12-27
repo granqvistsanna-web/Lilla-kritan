@@ -669,6 +669,134 @@ De har glidit förbi utan namn: skorpan på ett fat i ett fönster, blommorna i 
 
 **Hålls utanför:** pingvinerna och sälarna, som är tagna (119, 106), och stadens färgade husrad, som är Köpenhamns.
 
+### Fyra städer till (plan 2026-12-27)
+
+Sanna 27/12: *"börja bygga fler videor"*, och valet *fyra nya bussresor*. Städerna är mitt förslag: London, Rom, Oslo och Helsingfors, avsnitt 134–137. Manusen skrivs i byggsessionerna ur tabellerna här och gäller sedan före dem. Alla djur är nya för resorna, två av stoppen är saker, inga människor syns, och varje resa har en ny sorts händelse vid stopp 4. Bilderna bakas in i programmen `kresa-stopp-c` och `kresa-fika-c` (bildmappen `stopp/media-c`), se `produktion/kritans-resa/bygg-resor.sh`.
+
+### 22 · Bussen till London (134)
+
+**Manuset är skrivet 27/12: [`avsnitt/134-bussen-till-london/manus.md`](../avsnitt/134-bussen-till-london/manus.md), och det gäller före tabellerna här.** Ändrat: *Klockan heter Big Ben* (det är klockans namn, inte tornets), kritringar i stället för fåglar vid klockslagen, visaren har en egen rad, och påsen *har* pelikanen, den förvarar inte fisken där.
+
+*"London är en stor stad i England!"* Tegelröda och krämvita hus, en grön park med damm, en grå flod med stenbro, vita moln. Snurran i rött. Klocktornet hålls utanför bilden före stopp 4.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till London \| Korp, pelikan och Big Ben i England \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | klocktornet |
+| **Miniatyr** | pelikanen stor vid dammen, klocktornet som en enkel form bakom, *London* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **korpen** | en svart stjärt bakom en grå stenmur | hoppar upp på muren, lyfter på en liten sten med näbben och hittar ett bär under | *Vem är det där?* / *En korp!* / *Korpen är en klok fågel.* |
+| 2 **den röda bussen** (sak) | ett rött tak med en rad fönster över en låg mur | en röd buss med två våningar rullar fram bredvid, stannar, dörrarna öppnas och stängs, och den rullar vidare. Rutorna speglar himlen, inga människor | *Vad är det där?* / *En buss! En röd buss med två våningar.* / *Hej då, röda bussen!* |
+| 3 **pelikanen** | en lång ljus näbb som sticker fram ur vassen vid dammen | kliver fram, doppar näbben och fångar en fisk. Påsen under näbben buktar | *Vem är det där?* / *En pelikan!* / *Pelikanen har en påse under näbben. Där lägger den fisken!* |
+| 4 **klocktornet** ★ (sak) | en spetsig topp över hustaken | klipp till utsidan, som vid tornet i 124: ett högt torn med en stor rund klocka, bussen liten nedanför vid floden. Paus. Visaren hoppar fram till hel timme, klockan slår tre djupa, lugna slag, och en liten flock fåglar lyfter från taket | *Vad är det där?* / *Ett torn med en klocka! Det heter Big Ben.* / *Hör! Klockan slår.* |
+
+**Ny sorts händelse:** ljudet är händelsen. Tre klockslag, låga och mjuka, inget skarpt. Slagen söks på Openverse (CC0 eller BY).
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| smörgåsen | *En smörgås! Med gurka på.* | ligger på ett fat, en gurkskiva glider lite och nallen fnissar |
+| rosen | *En ros! Rosen luktar gott.* | rosen öppnar sig lite till |
+| bänken | *En bänk! Här vilar pelikanen.* | den lilla pelikanen sätter sig på bänken och blundar (pelikanerna i parken sitter på bänkarna på riktigt) |
+
+De har glidit förbi utan namn: smörgåsen på ett fat i ett fönster, rosorna vid parkens grind, bänken vid dammen.
+
+**Att göra:** två dockor i profil (korpen, pelikanen). Den röda bussen som egen bild (inte vår träbuss), klocktornet i två lager med visare i kod, stenmur, damm med vass, parkträd, tegelhus, flod och bro. Korpens krax och klockslagen på Openverse.
+
+### 23 · Bussen till Rom (135)
+
+**Manuset är skrivet 27/12: [`avsnitt/135-bussen-till-rom/manus.md`](../avsnitt/135-bussen-till-rom/manus.md), och det gäller före tabellerna här.** Ändrat mot tabellerna: svalan flyger ut till vänster och kommer in igen från höger med lera i näbben, hägern står under en hängande gren (bron ligger bakom), fontänen har en rad om regnbågen, och flocken har två rader.
+
+*"Rom är en stor stad i Italien!"* Hus i ockra och terrakotta, höga träd med platt krona, en flod med stenbro, klarblå himmel som blir varm och gul mot slutet. Snurran i orange. Det runda huset hålls utanför bilden före stopp 4.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Rom \| Svala, häger och Colosseum i Italien \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | Colosseum |
+| **Miniatyr** | hägern stor i floden, Colosseum som en enkel form bakom, *Rom* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **svalan** | en kluven stjärt som sticker ut under en takkant | flyger ut i en båge och tillbaka in under taket, där boet sitter | *Vem är det där?* / *En svala!* / *Svalan bygger sitt bo av lera.* |
+| 2 **fontänen** (sak) | vattenstrålar som glittrar över en mur | bussen kryper fram och hela fontänen syns. Vattnet stiger högt och faller i skålen, en liten regnbåge i stänket | *Vad är det där?* / *En fontän!* / *Fontänen sprutar vatten.* |
+| 3 **hägern** | två långa smala ben i vattnet vid stenbron | står alldeles stilla, hugger snabbt med näbben och har en fisk | *Vem är det där?* / *En häger!* / *Hägern står alldeles stilla och väntar.* / *Den fångade en fisk!* |
+| 4 **Colosseum** ★ (sak) | en rad bågar högt över träden | klipp till utsidan: ett stort runt hus av sten med bågar i rader, bussen liten nedanför. Paus. Ljuset blir varmt, och en stor flock småfåglar kommer över kanten och rör sig som ett moln som byter form | *Vad är det där?* / *Ett jättestort runt hus av sten! Det heter Colosseum.* / *Det är jättegammalt.* / *Titta, fåglarna dansar på himlen!* |
+
+**Ny sorts händelse:** en flock som rör sig som en enda form (ett fyrtiotal prickar i kod ur en bild, ca 5 s, lugnt). Fågelflockarna över Rom i kvällsljus finns på riktigt.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| glassen | *En glass! Glassen är kall och god.* | i en bägare på ett fat, en droppe rinner och nallen fnissar |
+| apelsinen | *En apelsin! Den växer på ett träd.* | ett blad vickar |
+| taket | *Ett tak! Under taket bor svalan.* | den lilla svalan flyger in i boet |
+
+De har glidit förbi utan namn: glassen på ett bord vid ett fönster, apelsinträden längs gatan, taken med tegelpannor.
+
+**Att göra:** två dockor i profil (svalan med vingar som går att fälla ut, hägern). Fontänen i lager med strålar i kod, Colosseum i två lager, flocken i kod, ockrahus, träd, flod och stenbro. Svalans kvitter på Openverse.
+
+### 24 · Bussen till Oslo (136)
+
+**Manuset är skrivet 27/12: [`avsnitt/136-bussen-till-oslo/manus.md`](../avsnitt/136-bussen-till-oslo/manus.md), och det gäller före tabellerna här.** Ändrat mot tabellerna: backen heter Holmenkollen, skeppet får raden *Så kunde ett skepp se ut för länge sedan!*, rådjuret hittar gröna blad under snön, och våfflan är *varm, och full av hjärtan*.
+
+*"Oslo är en stor stad i Norge!"* Första stadsresan i snö: vit mark, mörkgröna granar med snö på grenarna, trähus i rött, gult och vitt, mörkblå fjord, ljusblå himmel som blir rosa. Snurran i isblått. Backen hålls utanför bilden före stopp 4.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Oslo \| Domherre, rådjur och hoppbacke i Norge \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | hoppbacken |
+| **Miniatyr** | domherren stor på en snöig gren, backen som en enkel form bakom, *Oslo* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **domherren** | något runt och rött i en snöig gren | hoppar fram på grenen så att snön dråsar ner, och burrar upp sig till en boll | *Vem är det där?* / *En domherre!* / *Domherren burrar upp sig. Då håller den sig varm.* |
+| 2 **skeppet** (sak) | ett drakhuvud av trä som sticker fram bakom en klippa vid fjorden | ett långt träskepp med randigt segel glider förbi på vattnet, och seglet fylls av vind. Inga människor ombord | *Vad är det där?* / *Ett skepp! Ett skepp med drakhuvud.* / *Så såg båtarna ut för länge sedan.* |
+| 3 **rådjuret** | två öron och en vit bak bakom en snödriva | kliver fram, krafsar undan snön med klöven och äter gräset under | *Vem är det där?* / *Ett rådjur!* / *Rådjuret krafsar i snön. Där under finns gräset.* |
+| 4 **hoppbacken** ★ (sak) | en lång vit båge högt över grantopparna | klipp till utsidan: en jättestor backe som svänger upp mot himlen, bussen liten nedanför. Paus. Det skymmer, och lamporna längs backen tänds en efter en, nerifrån och upp | *Vad är det där?* / *En jättestor backe! Det är en hoppbacke.* / *Här hoppar man långt på skidor.* / *Titta, lamporna tänds!* |
+
+**Ny sorts händelse:** ljuset tänds steg för steg i skymningen, en lampa i taget på ca 5 s. Mjukt varmt ljus, inga strålar.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| våfflan | *En våffla! Den ser ut som hjärtan.* | på ett fat med en klick sylt, ett hjärta lossnar lite och nallen fnissar |
+| granen | *En gran! Granen är grön hela vintern.* | lite snö faller från en gren |
+| fågelbordet | *Ett fågelbord! Här äter domherren frön.* | den lilla domherren landar och pickar |
+
+De har glidit förbi utan namn: våfflan på ett fat i ett fönster, granarna längs vägen, fågelbordet vid ett rött hus.
+
+**Att göra:** två dockor i profil (domherren, rådjuret). Skeppet i lager (skrov med drakhuvud, segel), backen med lampor i kod, snölandskap, granar, trähus och fjord. Bussen och nallen ser ut som vanligt. Domherrens mjuka vissling på Openverse.
+
+### 25 · Bussen till Helsingfors (137)
+
+**Manuset är skrivet 27/12: [`avsnitt/137-bussen-till-helsingfors/manus.md`](../avsnitt/137-bussen-till-helsingfors/manus.md), och det gäller före tabellerna här.** Ändrat mot tabellerna: tofsen och de randiga ungarna bär stopp 1 (ungar på ryggen finns redan i 126), guldstjärnorna sitter på kyrkans små kupoler, uttern har en rad när den skakar pälsen och en när den åker kana, bussen får raden *Och bussen svarar*, och pirogen är *full av varm, mjuk gröt*.
+
+*"Helsingfors är en stor stad i Finland!"* Ljus sommarkväll vid havet: runda grå klippor, björkar med vita stammar, hus i gult och vitt, blått vatten med små öar. Snurran i havsblått. Det stora fartyget hålls utanför bilden före stopp 4.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Helsingfors \| Dopping, utter och isbrytare i Finland \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt** | isbrytaren |
+| **Miniatyr** | uttern stor på sin klippa, fartyget som en enkel form bakom, *Helsingfors* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **doppingen** | en fjädertofs som sticker upp ur vassen | simmar fram med två randiga ungar på ryggen | *Vem är det där?* / *En dopping!* / *Ungarna åker på ryggen!* |
+| 2 **kyrkan** (sak) | en grön kupol över hustaken | bussen kryper fram: en stor vit kyrka högst upp på en jättetrappa. Solen blänker i guldstjärnorna på kupolen | *Vad är det där?* / *En vit kyrka! Med gröna tak.* / *Så många trappsteg!* |
+| 3 **uttern** | en blank brun rygg i vattnet vid bryggan | klättrar upp på klippan, skakar pälsen så att det stänker och åker på magen ner i vattnet igen | *Vem är det där?* / *En utter!* / *Uttern åker kana på magen!* |
+| 4 **isbrytaren** ★ (sak) | en hög skorsten över husen vid hamnen | klipp till utsidan: ett jättestort fartyg vid kajen, bussen liten bredvid. Paus. Fartyget tutar djupt och långsamt, och bussen svarar med sitt lilla tut | *Vad är det där?* / *En jättestor båt! Det är en isbrytare.* / *På vintern kör den sönder isen, så att andra båtar kommer fram.* / *Båten säger hej!* |
+
+**Ny sorts händelse:** två fordon hälsar på varandra, ett djupt mjukt tut och bussens lilla leksakstut.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| pirogen | *En pirog! Den är varm och mjuk.* | på ett fat, lite ånga stiger |
+| björken | *En björk! Björken har vit stam.* | löven darrar i vinden |
+| bryggan | *En brygga! Här vilar uttern.* | den lilla uttern rullar ihop sig och blundar |
+
+De har glidit förbi utan namn: pirogen på ett fat i ett fönster, björkarna vid vattnet, bryggan vid klipporna.
+
+**Att göra:** två dockor i profil (doppingen med ungar som egna delar, uttern). Kyrkan i lager, isbrytaren i två lager, klippor, björkar, ljusa hus, vatten med öar, brygga. Doppingens läte på Openverse, fartygets tut görs djupt och mjukt ur ett ljud vi har.
+
 ### Ordning, mixar och vad det kostar
 
 - **Två stadsmixar om fyra:** *Europa* (Paris, Köpenhamn, Berlin, Stockholm, i den ordningen så att bron och färjan inte ligger intill varandra) och *världen* (Tokyo, Washington, Brasilia, Kapstaden).

@@ -59,7 +59,7 @@ pub fn klipp(namn: f64) -> Klipp { let ut1 = namn + R13 + 0.7; let ut2 = ut1 + 0
 pub struct Spegel { pub ut: f64, pub inn: f64, pub m43: f64, pub vind: f64, pub tyst: f64, pub hel: f64, pub bort: f64 }
 pub fn spegel(namn: f64) -> Spegel { let ut = namn + R41 + 0.9; let inn = ut + 0.5 + R42 + 0.9; let m43 = inn + 0.6; let vind = m43 + R43 + 1.5; let tyst = vind + 1.0 + R44 + 0.15; let hel = tyst + 2.35; Spegel { ut, inn, m43, vind, tyst, hel, bort: hel + 0.25 + R45 + 1.4 } }
 /// hur trasig spegelbilden är 0–1 och hur hård vinden är 0–1
-pub fn trasig(b: &Spegel, t: f64) -> f64 { mjuk((t - b.vind - 0.35) / 1.3) * (1. - mjuk((t - b.tyst - 0.1) / 2.1)) }
+pub fn trasig(b: &Spegel, t: f64) -> f64 { mjuk((t - b.vind - 0.9) / 1.3) * (1. - mjuk((t - b.tyst - 0.1) / 2.1)) }
 pub fn blast(b: &Spegel, t: f64) -> f64 { mjuk((t - b.vind) / 0.7) * (1. - mjuk((t - b.tyst + 0.5) / 1.6)) }
 /// 0 = Vita huset på avstånd, 1 = fönsterraderna, 2 = tornet vid dammen, None = inne i bussen
 pub(crate) fn utifran(djur: Djur, tt: &Tider, t: f64) -> Option<usize> { let t = t + 1e-3; match djur { Hus => { let k = klipp(tt.namn); if t >= k.ut1 && t < k.ut2 { Some(0) } else if t >= k.ut2 && t < k.inn { Some(1) } else { None } } Torn => { let b = spegel(tt.namn); (t >= b.ut && t < b.inn).then_some(2) } _ => None } }
@@ -127,18 +127,34 @@ pub fn fontan<'a>(t: f64, x: f64, y: f64, h: f64, k: f64) -> Svgr<'a> {
     let dropp: Vec<Svgr<'a>> = (0..14).map(|i| { let f = i as f64; let u = (t / 1.05 + f * 0.618).fract(); let dx = [0.42, -0.42, 0.78, -0.78][i % 4] * h * (0.9 + 0.35 * (f * 0.37).fract()); let hh = if i % 4 < 2 { 0.78 } else { 0.5 } * h; fframes::svgr!(<circle cx={x + dx * u} cy={y - 4. * hh * u * (1. - u)} r={k * (3.2 + 1.6 * (f * 0.71).fract())} fill="#F6FCFE" stroke="#8FC6DD" stroke-width={k} />) }).collect();
     fframes::svgr!(<g><path d={d.clone()} fill="none" stroke="#86C1DB" stroke-width={11. * k} stroke-linecap="round" /><path d={d} fill="none" stroke="#F2FAFD" stroke-width={6. * k} stroke-linecap="round" /><circle cx={x} cy={y - h * v} r={9. * k} fill="#F2FAFD" stroke="#86C1DB" stroke-width={2. * k} />{dropp}<ellipse cx={x} cy={y} rx={0.8 * h} ry={7. * k} fill="#F2FAFD" opacity="0.6" /></g>)
 }
-const REMSOR: usize = 26;
+const REMSOR: usize = 24;
 fn h(i: i64) -> f64 { let x = ((i as f64 * 12.9898).sin() * 43758.5453).abs(); x - x.floor() }
-/// tornets spegelbild: tornet upp och ner från dammens bortre kant (x, y), `ho` px lång. b: hur trasig den är (0 = hel, 1 = små vita bitar som glider isär),
-/// vag: hur mycket vattnet vaggar den när den är hel (px). Varje remsa är en bit av samma bild, så att den hela bilden är exakt tornet. Går aldrig upp över y
+/// så stor del av tornets bild är spetsen
+const SPETS: f64 = 0.0955;
+/// tornets spegelbild: tornet upp och ner från dammens bortre kant (x, y), `ho` px lång. Skaftet är kortare än på riktigt men spetsen har sin egen form, så att den syns (27/12).
+/// trasig: 0 = hel, 1 = små vita bitar som vinden sprider ut åt höger. vag: hur mycket vattnet vaggar den när den är hel (px). Går aldrig upp över y
 pub fn spegelbild<'a>(id: &str, t: f64, b: Bild, x: f64, y: f64, ho: f64, br: f64, trasig: f64, vag: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let Some(im) = ctx.get_image(b.0) else { return Svgr::empty() }; let href = im.href(); let dh = ho / REMSOR as f64; let q = trasig;
-    let r: Vec<Svgr<'a>> = (0..REMSOR).map(|i| { let f = i as f64; let n = i as i64; let u = (f + 0.5) / REMSOR as f64; let djup = 0.35 + 0.65 * u;
-        let vagga = vag * djup * (TAU * t / 2.7 - 0.55 * f).sin() * (1. + 5. * q * (1. - q));
-        let isar = q * djup * ((46. + 60. * h(n + 3)) * if n % 2 == 0 { 1. } else { -1. } + 20. * (TAU * t / 1.5 + 2.1 * f).sin()); let dy = q * 0.5 * dh * (TAU * t / 1.9 + 1.7 * f).sin();
-        let hh = dh * (1. - 0.52 * q) + 0.7 * (1. - q); let sk = 1. + q * (0.55 * h(n + 9) - 0.1); let (rx, bw) = (0.5 * hh * q, br * 1.02); let y0 = y + dh * f; let cid = format!("{id}{i}");
-        fframes::svgr!(<g transform={format!("translate({:.2} {dy:.2}) translate({x:.1} 0) scale({sk:.3} 1) translate({:.1} 0)", vagga + isar, -x)} opacity={1. - 0.12 * q}><clipPath id={cid.clone()}><rect x={x - bw / 2.} y={y0 + 0.5 * (dh - hh).max(0.)} width={bw} height={hh} rx={rx} ry={rx} /></clipPath>
-            <g clip-path={format!("url(#{cid})")}><image transform={format!("translate({x:.1} {y:.1}) scale(1 -1)")} href={href.clone()} x={-br / 2.} y={-ho} width={br} height={ho} preserveAspectRatio="none" /></g></g>) }).collect();
+    let tn = (0.62 * br).min(0.4 * ho); let skaft = ho - tn; let (hs, ht) = (skaft / (1. - SPETS), tn / SPETS);          // bildens höjd när skaftet och när spetsen har rätt längd
+    let r: Vec<Svgr<'a>> = (0..REMSOR).map(|i| { let f = i as f64; let n = i as i64; let u = (f + 0.5) / REMSOR as f64; let djup = 0.3 + 0.7 * u;
+        let s = 2. * h(7 * n + 3) - 1.; let vagga = vag * djup * (TAU * t / 2.7 - 0.4 * f).sin() * (1. + 5. * q * (1. - q));
+        let isar = q * djup * br / 88. * (150. * s * s.abs().powf(0.3) + 44. + 16. * (TAU * t / 1.7 + 2.1 * f).sin()); let dy = q * dh * (0.9 * (h(5 * n + 1) - 0.5) + 0.35 * (TAU * t / 1.9 + 1.7 * f).sin());
+        let hh = dh * (1. - 0.3 * q) + 0.7 * (1. - q); let bw = br * (1.02 + (0.36 + 0.85 * h(11 * n + 6) - 1.02) * q); let (rx, ry) = (0.5 * bw * q, 0.5 * hh * q); let (bx, by) = (x - bw / 2., y + (dh * f + 0.5 * (dh - hh).max(0.) + dy).max(0.));
+        let hb = if dh * (f + 0.5) > skaft { ht } else { hs }; let y1 = if hb == ht { y + ho - ht } else { y }; let cid = format!("{id}{i}");
+        // skaftets bild hänger från kanten, spetsens bild slutar i spetsen
+        let smula = if n % 2 == 1 { let s2 = 2. * h(13 * n + 2) - 1.; fframes::svgr!(<ellipse cx={x + djup * q * br / 88. * (190. * s2 + 60. + 14. * (TAU * t / 2.1 + f).sin())} cy={y + dh * (f + h(n + 21))} rx={br * (0.05 + 0.11 * h(17 * n + 4)) * q} ry={0.3 * hh * q} fill="#FBF9F3" opacity={0.85 * q} />) } else { Svgr::empty() };
+        fframes::svgr!(<g><g transform={format!("translate({:.2} 0)", vagga + isar)} opacity={1. - 0.1 * q}><clipPath id={cid.clone()}><rect x={bx} y={by} width={bw} height={hh} rx={rx} ry={ry} /></clipPath>
+            <g clip-path={format!("url(#{cid})")}><image transform={format!("translate({x:.1} {y1:.1}) scale(1 -1)")} href={href.clone()} x={-br / 2.} y={-hb} width={br} height={hb} preserveAspectRatio="none" /></g>
+            {if q > 0.02 { fframes::svgr!(<rect x={bx} y={by} width={bw} height={hh} rx={rx} ry={ry} fill="#FBF9F3" opacity={mjuk(1.4 * q - 0.4)} />) } else { Svgr::empty() }}</g>{if q > 0.02 { smula } else { Svgr::empty() }}</g>) }).collect();
+    fframes::svgr!(<g>{r}</g>)
+}
+
+/// lönnlöv som vinden tar med sig förbi fönstret, från vänster till höger. u: s sedan vinden kom
+fn lov<'a>(u: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    if !(0. ..5.).contains(&u) { return Svgr::empty(); } let (hp, bp) = (70., 70. * LONNLOV_LITEN.1);
+    let r: Vec<Svgr<'a>> = (0..5).map(|i| { let n = i as i64; let v = (u - 0.1 - 0.42 * i as f64) / (2.0 + 0.3 * h(n)); if !(0. ..1.).contains(&v) { return Svgr::empty(); }
+        let (x, y) = (-60. + 1800. * v, 210. + 330. * h(3 * n + 1) + 60. * (TAU * (1.1 * v + h(n))).sin()); let vr = 24. * (TAU * (1.3 * v + h(n + 4))).sin() - 70.;
+        ctx.get_image(LONNLOV_LITEN.0).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {y:.1}) rotate({vr:.1})")} href={im.href()} x={-bp / 2.} y={-hp / 2.} width={bp} height={hp} preserveAspectRatio="none" />)).into() }).collect();
     fframes::svgr!(<g>{r}</g>)
 }
 
@@ -170,7 +186,7 @@ const LINJE: f64 = 794.;
 /// gåsens och ungarnas platser i vattnet, ungarnas platser i gräset, strandkanten
 const GAS_VX: f64 = -590.; const UNGE_VX: [f64; 3] = [-412., -314., -216.]; const UNGE_GX: [f64; 3] = [190., 285., 380.]; const KANT: f64 = -62.; const LANDAR: f64 = -160.;
 /// den långa dammen: bortre kanten, spegelbildens längd, vänster och höger ände från tornet, hitre kanten. Bakgrundens gräs måste börja vid HORISONT <= 560 (../klipp-washington.py kollar det)
-pub const LANGA: [f64; 5] = [600., 236., -1160., 3600., 846.];
+pub const LANGA: [f64; 5] = [600., 200., -1160., 3600., 846.];
 /// tornet, träden och häcken står på gräset, så här långt ovanför vattnet: inget får se ut att flyta (Sanna 27/12 om 127)
 const PA_LAND: f64 = 28.;
 const TORN_P: f64 = 0.5;
@@ -230,7 +246,8 @@ impl StoppFilm {
             Tvatt if t >= tt.handl - 0.25 && t < tt.k2 => return (Prov::i_bild([x - 70., 690.]), 2.3),
             Tvatt if t >= tt.k2 && t < tt.k3 => return (Prov::i_bild([x - 10., 650.]), 1.75),
             Gas if t >= tt.handl - 0.25 && t < tt.k2 => return (Prov::i_bild([x + 150., 650.]), 1.6),
-            Torn => { let b = spegel(tt.namn); if t >= b.inn && t < b.bort { return (Prov::i_bild([x - 40., 462.]), 1.12); } }
+            // vinden syns i träden först; sedan närmare vattnet medan bilden blåser bort och kommer tillbaka (nallen utanför bilden)
+            Torn => { let b = spegel(tt.namn); if t >= b.vind + 0.95 && t < b.hel - 0.1 { return (Prov::i_bild([x + 30., 600.]), 1.6); } if t >= b.inn && t < b.bort { return (Prov::i_bild([x - 40., 462.]), 1.12); } }
             _ => {}
         }
         if t < tt.k1 || t >= tt.k3 || (t >= tt.kliv[1] + 0.3) { return hel; }
@@ -327,7 +344,7 @@ impl StoppFilm {
                     {i(GRAS_REMSA, cx - 30., 850., 34., 0.)}{i(MASKROS, -190., 874., 56., 0.)}{i(MASKROS, 660., 852., 60., 0.)}</g>)
             }
             Torn => {
-                let [oy, sh, va, ho, ny] = LANGA; let b = spegel(tt.namn); let (br, bl) = (trasig(&b, t), blast(&b, t)); let pust = 3.2 * bl + 1.8 * bl * (TAU * t / 1.3).sin();
+                let [oy, sh, va, ho, ny] = LANGA; let b = spegel(tt.namn); let (br, bl) = (trasig(&b, t), blast(&b, t)); let pust = 5.4 * bl + 2.6 * bl * (TAU * t / 1.3).sin();          // vinden blåser åt höger
                 let (a, z) = (x0 + va, x0 + ho); if a > 2000. { return fframes::svgr!(<g>{vag}</g>); }
                 let tx = lag(0., TORN_P); let w = TORN_HOJD * TORN.1; let g = t - tt.pop; let k = 1. + 0.03 * bump(t, tt.pop, 0.45); let torn = || bild(TORN, tx, oy - PA_LAND, TORN_HOJD, false, ctx);
                 let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur("monumentet", vec![torn()], g, 13., [tx, oy - PA_LAND - TORN_HOJD / 2.], [tx - w - 60., oy - PA_LAND - TORN_HOJD - 60., 2. * w + 120., TORN_HOJD + 110.]) } else { Svgr::empty() };
@@ -335,14 +352,14 @@ impl StoppFilm {
                 let form = |ut: f64| { let (l, r) = ((a - 1.6 * ut).max(-900.), (z + 1.6 * ut).min(2700.)); let rl = if l > -900. { 46. } else { 0. }; format!("M{:.1} {:.1} L{r:.1} {:.1} L{r:.1} {:.1} L{:.1} {:.1} Z", l + rl, oy - 0.5 * ut, oy - 0.5 * ut, ny + ut, l - 60., ny + ut) };
                 // träden på andra sidan dammen, med plats för tornet, och deras mörka spegelbilder
                 let rad: Vec<(f64, f64, Bild)> = (-3..5).filter(|n| *n != 0).map(|n| (lag(n as f64 * RAD_B * 0.96 + if n < 0 { RAD_GLIPA } else { -RAD_GLIPA }, TORN_P), 316. + 16. * (n as f64 * 1.7).sin(), ALMRAD)).filter(|r| r.0 > a - 200.).collect();
-                let trad: Vec<Svgr<'a>> = rad.iter().map(|r| stall(t, r.2, r.0, oy - PA_LAND - 2., r.1, false, 0.5 * pust, ctx)).collect();
-                let tspegel: Vec<Svgr<'a>> = rad.iter().map(|r| { let w = r.1 * r.2.1; ctx.get_image(r.2.0).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {oy}) scale(1 -0.5) skewX({:.2})", r.0 + (2. + 9. * bl) * (TAU * t / 2.1 + r.0 * 0.004).sin(), -0.6 * pust)} href={im.href()} x={-w / 2.} y={-r.1} width={w} height={r.1} preserveAspectRatio="none" opacity={0.42 - 0.2 * bl} />)).into() }).collect();
+                let trad: Vec<Svgr<'a>> = rad.iter().map(|r| stall(t, r.2, r.0, oy - PA_LAND - 2., r.1, false, -pust, ctx)).collect();
+                let tspegel: Vec<Svgr<'a>> = rad.iter().map(|r| { let w = r.1 * r.2.1; ctx.get_image(r.2.0).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {oy}) scale(1 -0.5) skewX({:.2})", r.0 + (2. + 5. * bl) * (TAU * t / 2.1 + r.0 * 0.004).sin(), -pust)} href={im.href()} x={-w / 2.} y={-r.1} width={w} height={r.1} preserveAspectRatio="none" opacity={0.42 - 0.2 * bl} />)).into() }).collect();
                 // kronorna närmast bussen fyller rutans övre del tills bussen rullar fram
-                let kron: Vec<Svgr<'a>> = KRONOR.iter().enumerate().map(|(n, &(dx, y, h))| { let x = lag(dx, KRON_P); let vj = 0.8 * vind(t, n as f64) + pust; ctx.get_image(KRONA.0).map(|im| { let w = h * KRONA.1; if x + w < -200. || x - w > 1900. { return Svgr::empty(); } fframes::svgr!(<image transform={format!("translate({x:.1} {y:.1}) skewX({:.2}) scale({} 1)", -0.7 * vj, if n % 2 == 0 { 1 } else { -1 })} href={im.href()} x={-w / 2.} y="0" width={w} height={h} preserveAspectRatio="none" />) }).unwrap_or_else(Svgr::empty) }).collect();
+                let kron: Vec<Svgr<'a>> = KRONOR.iter().enumerate().map(|(n, &(dx, y, h))| { let x = lag(dx, KRON_P); let vj = 0.8 * vind(t, n as f64) + pust; let (fil, bh) = if n % 2 == 0 { KRONA } else { KRONA2 }; let (y, h) = (y + 8., 1.06 * h); ctx.get_image(fil).map(|im| { let w = 1.2 * h * bh; if x + w < -200. || x - w > 1900. { return Svgr::empty(); } fframes::svgr!(<image transform={format!("translate({x:.1} {y:.1}) skewX({:.2})", vj)} href={im.href()} x={-w / 2.} y="0" width={w} height={h} preserveAspectRatio="none" />) }).unwrap_or_else(Svgr::empty) }).collect();
                 fframes::svgr!(<g>{trad}<g transform={format!("translate({tx:.1} {:.1}) scale({k:.4}) translate({:.1} {:.1})", oy - PA_LAND, -tx, PA_LAND - oy)}>{gul}{torn()}</g>{skugga(tx, oy - PA_LAND, 0.7 * w, 0.8)}{bild(HACK, tx - 0.5 * 34. * HACK.1 - 0.5 * w, oy - PA_LAND + 6., 34., false, ctx)}{bild(HACK, tx + 0.5 * 34. * HACK.1 + 0.5 * w, oy - PA_LAND + 6., 34., true, ctx)}
                     <path d={form(16.)} fill="#D9D4C6" /><path d={form(5.)} fill="#B5B0A3" /><path d={form(0.)} fill="url(#wa-damm)" /><clipPath id="wa-langa"><path d={form(0.)} /></clipPath>
-                    <g clip-path="url(#wa-langa)">{tspegel}{spegelbild("sp", t, TORN, tx, oy, sh, w, br, 1.4 + 5. * bl * (1. - br), ctx)}{krus(t * (1. + 0.4 * bl), s, oy + 10., ny, 1640., 0.8)}{if bl > 0.02 { fframes::svgr!(<g opacity={bl}>{krus(1.7 * t + 9., s + 150. + 60. * (t - b.vind), oy + 22., ny - 6., 1640., 0.62)}</g>) } else { Svgr::empty() }}</g>
-                    {bild(STAM, lag(KRONOR[KRONOR.len() - 1].0 + 60., KRON_P), 884., 400., false, ctx)}{kron}</g>)
+                    <g clip-path="url(#wa-langa)">{tspegel}{spegelbild("sp", t, TORN, tx, oy, sh, w, br, 1.4 + 3.2 * bl * (1. - br), ctx)}{krus(t * (1. + 0.4 * bl), s, oy + 10., ny, 1640., 0.8)}{if bl > 0.02 { fframes::svgr!(<g opacity={bl}>{krus(1.7 * t + 9., s + 150. + 60. * (t - b.vind), oy + 22., ny - 6., 1640., 0.62)}</g>) } else { Svgr::empty() }}</g>
+                    {bild(STAM, lag(KRONOR[KRONOR.len() - 1].0 + 60., KRON_P), 884., 400., false, ctx)}{kron}{lov(t - b.vind, ctx)}</g>)
             }
         };
         fframes::svgr!(<g>{vatten("wa-damm")}{vag}{scen}</g>)

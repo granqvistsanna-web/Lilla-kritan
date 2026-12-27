@@ -139,6 +139,8 @@ SIKTE_NYTT = {
     # 073: snöplattans kant syns nertill (33 px) i utsnittet 139,4–147. Bortbeskuret i efterhand 26/12 i en/de/pl (2 %); renderas de om måste utsnittet sänkas
     '073': _s('const KAM = kamera(cam, U.VY, {', [[116, .48, 2.6], [123.4, .48, 2.6], [123.6, .72, 1.6], [126.8, .72, 1.6], [128.2, .6, 2], [135.5, .56, 2], [135.7, .3, 1.6], [138, .3, 1.6],
         [139.4, .37, 2], [147, .38, 2], [147.2, .63, 2], [157.5, .61, 2]], ('MW', 'MD', ['#CBDAF5', '#EEF4FE', '#9DB4E3'])),
+    # 080 (2026-12-27): hela figurer i den stående bilden (kärran och leoparden, vattningen, fåglarna, leoparden som sjasar), ovanpå scenens egna kort- och jaga-vyer.
+    '080': _s('const KAM = kamera(cam, { ...O.VY, ...FALT, ...JAGA }, {', [[23.69, 0.5, 1], [29.24, 0.5, 1], [30.42, 0.45, 1.9], [33.59, 0.47, 1.1], [38.2, 0.49, 1.72], [43.12, 0.49, 1.72], [43.98, 0.47, 1.4], [49.09, 0.47, 1.4], [50.07, 0.44, 1.4], [53.56, 0.52, 1.4], [54.67, 0.46, 1.4], [57.76, 0.66, 1.4], [58.08, 0.5, 2.9], [63.26, 0.5, 1], [69.56, 0.58, 1.1], [75.61, 0.31, 2.75], [80.34, 0.47, 1.1], [84.65, 0.47, 1.1], [85.65, 0.45, 1.15], [89.45, 0.5, 1.25], [91.04, 0.5, 1.5], [94.56, 0.5, 1.25], [95.45, 0.5, 1.25], [95.98, 0.46, 1.25], [98.56, 0.31, 2.85]], ("(await import('/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js')).MW", "(await import('/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js')).MD", ['#7CCB4E', '#A2DE72', '#5DB040'])),
 }
 
 def srt_tid(t): return f'{int(t // 3600):02}:{int(t % 3600 // 60):02}:{int(t % 60):02},{int(round(t % 1 * 1000)) % 1000:03}'
@@ -151,7 +153,7 @@ def rendera_bok(D, l, a, b, bild, fps=30, samtidigt=2):
         n, slut, bitar = gr[h], gr[h + 1], []
         for forsok in range(8):
             bit = bild.with_name(f'{bild.stem}-{h}{forsok}.mp4'); bit.unlink(missing_ok=True)
-            p = subprocess.run(['node', str(HAR / 'render-bok.mjs'), str(D), f'--{l}', '--fraga', 'short', '--fran', repr(n / fps), '--till', repr(slut / fps), '--ut', str(bit)], capture_output=True, text=True)
+            p = subprocess.run(['node', str(HAR / 'render-bok.mjs'), str(D), *([] if l == 'sv' else [f'--{l}']), '--fraga', 'short', '--fran', repr(n / fps), '--till', repr(slut / fps), '--ut', str(bit)], capture_output=True, text=True)
             k = antal(bit)
             if p.returncode not in (0, 9): raise RuntimeError(p.stderr[-600:])
             if k: bitar.append(bit); n += k

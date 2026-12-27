@@ -1,0 +1,28 @@
+1
+00:00:00,180 --> 00:00:03,790
+Oh! Here comes a blue bird! Hi, little bird!
+
+2
+00:00:07,690 --> 00:00:10,810
+Uh-oh! The bird is eating the carrots!
+
+3
+00:00:12,710 --> 00:00:15,550
+No, no, little bird! Shoo, shoo!
+
+4
+00:00:17,950 --> 00:00:20,480
+There. The bird flew away.
+
+5
+00:00:28,380 --> 00:00:31,320
+Oh no! Now there are two birds!
+
+6
+00:00:32,220 --> 00:00:34,800
+A blue bird… and a red bird!
+
+7
+00:00:37,000 --> 00:00:39,960
+No, no, little birds! Shoo, shoo!
+
