@@ -1,14 +1,6 @@
 {
- "at": 1798403235,
+ "at": 1798403267,
  "jobb": [
-  {
-   "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
-   "vad": "render",
-   "koad": 1798400814,
-   "start": 1798400859,
-   "slut": 1798401151,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798402918,
-   "start": 1798402918
+   "start": 1798402918,
+   "slut": 1798403266,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
