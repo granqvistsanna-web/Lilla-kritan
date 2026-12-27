@@ -1,18 +1,10 @@
 {
- "at": 1798380770,
+ "at": 1798380936,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798375639,
-   "start": 1798376136,
-   "slut": 1798376374,
-   "kod": 0
   },
   {
    "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
@@ -221,7 +213,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken",
    "vad": "kort bit",
    "koad": 1798380423,
-   "start": 1798380769
+   "start": 1798380769,
+   "slut": 1798380936,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
