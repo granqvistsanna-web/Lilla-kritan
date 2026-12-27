@@ -1,5 +1,5 @@
 {
- "at": 1798385474,
+ "at": 1798385480,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-j7.mp4",
    "vad": "render",
-   "koad": 1798383855
+   "koad": 1798383855,
+   "start": 1798385479
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
