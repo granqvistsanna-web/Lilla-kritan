@@ -25945,5 +25945,13 @@
   ],
   "name": "137 Bussen till Helsingfors",
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/137-1228-0032.mp4"
+ },
+ "ABC-f4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-f4-1228-0041.mp4",
+  "duration": 278.3,
+  "rendered": "2026-12-28 00:42 (textremsa i stället för röst, väntar på Malins repliker)",
+  "file": "produktion/youtube/alfabet/abc-vaska/f/film/abc-vaska-f-snabb.mp4",
+  "status": "pagar",
+  "name": "ABC väska F"
  }
 }
