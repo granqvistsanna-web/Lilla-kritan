@@ -28808,9 +28808,10 @@
   "sec": 66,
   "tags": [],
   "note": "remove counting animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798241456337,
-  "render": "2026-12-26 00:29 (Nytt 26/12: Dinolands intro Flygturen i början (0:00–0:07), som i avsnitt 2. Resten av bilden och allt ljud är orört. Från förra omgången: Nytt vatten. 2:13 och 3:21: fontänen är en riktig stråle ur munnen som landar med plask och ringar. 2:50–3:27: dinorna lämnar ett svall efter sig när de simmar. 3:28: mindre plask när Lilla hoppar av, och vattnet droppar av dem på väg upp. Ljudet är orört.)"
+  "render": "2026-12-26 00:29 (Nytt 26/12: Dinolands intro Flygturen i början (0:00–0:07), som i avsnitt 2. Resten av bilden och allt ljud är orört. Från förra omgången: Nytt vatten. 2:13 och 3:21: fontänen är en riktig stråle ur munnen som landar med plask och ringar. 2:50–3:27: dinorna lämnar ett svall efter sig när de simmar. 3:28: mindre plask när Lilla hoppar av, och vattnet droppar av dem på väg upp. Ljudet är orört.)",
+  "fixedAt": 1798372818511
  },
  "656t2n5koomy3mjsue": {
   "ep": "dinoland-5-dal",
@@ -28818,9 +28819,10 @@
   "sec": 14,
   "tags": [],
   "note": "remove tankebubbla",
-  "fixed": false,
+  "fixed": true,
   "at": 1798241483462,
-  "render": "2026-12-26 00:29 (Nytt 26/12: Dinolands intro Flygturen i början (0:00–0:07), som i avsnitt 2. Resten av bilden och allt ljud är orört. Från förra omgången: Nytt vatten. 2:13 och 3:21: fontänen är en riktig stråle ur munnen som landar med plask och ringar. 2:50–3:27: dinorna lämnar ett svall efter sig när de simmar. 3:28: mindre plask när Lilla hoppar av, och vattnet droppar av dem på väg upp. Ljudet är orört.)"
+  "render": "2026-12-26 00:29 (Nytt 26/12: Dinolands intro Flygturen i början (0:00–0:07), som i avsnitt 2. Resten av bilden och allt ljud är orört. Från förra omgången: Nytt vatten. 2:13 och 3:21: fontänen är en riktig stråle ur munnen som landar med plask och ringar. 2:50–3:27: dinorna lämnar ett svall efter sig när de simmar. 3:28: mindre plask när Lilla hoppar av, och vattnet droppar av dem på väg upp. Ljudet är orört.)",
+  "fixedAt": 1798372818511
  },
  "qdzwukj3trmy3mu9yd": {
   "ep": "121",
@@ -28828,9 +28830,10 @@
   "sec": 126,
   "tags": [],
   "note": "remove bird sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1798241972197,
-  "render": "2026-12-25 18:50 (ljusblå bakgrund, ljusare sand, mörkgrå grävskopa; i övrigt samma film; ljudet orört till 28/12)"
+  "render": "2026-12-25 18:50 (ljusblå bakgrund, ljusare sand, mörkgrå grävskopa; i övrigt samma film; ljudet orört till 28/12)",
+  "fixedAt": 1798372818511
  },
  "3a43mh5yzsmy47n0j8": {
   "ep": "115",
@@ -28868,9 +28871,10 @@
   "sec": 34,
   "tags": [],
   "note": "more seamless transition between scenes",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277751121,
-  "render": "2026-12-26 08:37 (nytt intro J4, resten av filmen är oförändrad)"
+  "render": "2026-12-26 08:37 (nytt intro J4, resten av filmen är oförändrad)",
+  "fixedAt": 1798372818511
  },
  "jaagk7ygihmy487t6u": {
   "ep": "ABC-l4",
