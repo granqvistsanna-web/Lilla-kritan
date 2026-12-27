@@ -12,6 +12,8 @@ ARK = {}
 def ark(f): ARK[f.__name__] = f; return f
 def klipp(fil, tal, namn, kontur=6, hal=10 ** 9): K.KONTUR = kontur; K.lager(fil, tal, namn, hal=hal); K.KONTUR = 9
 oppna = lambda n: Image.open(H / f'{n}.png').convert('RGBA')
+def sval(n):
+    a = np.asarray(oppna(n)).astype(float); l = a[..., :3] @ [.3, .59, .11]; f = (a[..., :3] - l[..., None]) * .3; a[..., :3] = (255 - (255 - l[..., None]) * .9) + f + [-4, 1, 2]; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / f'{n}.png')
 @ark
 def berg(): klipp('1-berg.jpeg', 20, ['berg'], 6)
 @ark
@@ -30,17 +32,45 @@ def bakgrund():
 def laga(): klipp('4-laga-hus.jpeg', 16, ['laga-1', 'laga-skorpor', 'laga-3'], 6)
 @ark
 def buskar():
-    klipp('5-buskar.jpeg', 20, ['buske', 'buske-liten', 'gras-1', 'gras-2'], 6, 400)
+    klipp('5-buskar.jpeg', 20, ['gras-1', 'buske', 'gras-2', 'buske-liten'], 6, 400)          # från vänster
+    # busken utan blommor (slutet, där den stora blomman ställs i den): blommorna målas över med bladmassans gröna, och det som sticker utanför tas bort
+    a = np.asarray(oppna('buske-liten')).astype(float); full = a[..., 3] > 128; rosa = full & (a[..., 0] > a[..., 1] + 12); rosa = nd.binary_dilation(rosa, iterations=5); gron = nd.binary_opening(full & ~rosa, iterations=6); h, b = full.shape
+    y, x = np.mgrid[:h, :b]; kropp = gron.copy()
+    for cx, cy, r in ((.235, .43, .19), (.36, .24, .15), (.66, .25, .15), (.785, .43, .18)): kropp |= (x - cx * b) ** 2 + (y - cy * h) ** 2 < (r * b) ** 2          # nya rundade bladmassor där blommorna satt
+    kropp = nd.binary_fill_holes(kropp)
+    rgb = np.where((kropp & (rosa | ~full))[..., None], np.median(a[:round(.45 * h)][gron[:round(.45 * h)]][:, :3], 0) + nd.gaussian_filter(np.random.default_rng(1).normal(0, 5, (h, b)), 1)[..., None], a[..., :3]); alfa = nd.gaussian_filter(kropp.astype(float), 1.2) * 255
+    im = Image.fromarray(np.dstack([rgb, alfa]).clip(0, 255).astype(np.uint8)); im = im.crop(im.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox()); im.save(H / 'buske-gron.png'); print('buske-gron', im.size)
 @ark
 def fyr(): klipp('6-fyr.jpeg', 16, ['fyr', 'bat'], 6, 500)
 @ark
-def dyn(): klipp('7-dyn.jpeg', 18, ['dyn', 'dyn-lag'], 6)
+def dyn():
+    """nederkanten tonar ut i sandens egen färg, så att dynen växer upp ur stranden"""
+    klipp('7-dyn.jpeg', 18, ['dyn', 'dyn-lag'], 6); sand = np.array([int(json.loads((H / 'matt.json').read_text())['SAND_N'][i:i + 2], 16) for i in (1, 3, 5)])          # från vänster
+    for n in ('dyn-lag', 'dyn'):
+        a = np.asarray(oppna(n)).astype(float); h = a.shape[0]; u = np.clip((np.arange(h) / h - .5) / .47, 0, 1); u = (u * u * (3 - 2 * u))[:, None, None]; a[..., :3] = a[..., :3] * (1 - u) + sand * u; a[..., 3:] *= np.clip((h - 1 - np.arange(h)) / (.07 * h), 0, 1)[:, None, None]
+        Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / f'{n}.png')
 @ark
-def stenar(): klipp('8-stenar.jpeg', 18, ['stenhog', 'sittsten', 'rund-sten', 'smastenar'], 6)
+def stenar():
+    """svalare och ljusare grå än Flow gav, så att den bruna klippgrävlingen skiljer sig från stenarna"""
+    klipp('8-stenar.jpeg', 18, ['sittsten', 'stenhog', 'rund-sten', 'smastenar'], 6)          # från vänster
+    for n in ('sittsten', 'stenhog', 'rund-sten', 'smastenar'): sval(n)
 @ark
 def platta():
-    """husraden, och samma hus stora och nära: de två högsta husen omväxlande, vägg i vägg"""
+    """husraden, och samma hus stora och nära: de två högsta, klippta innanför väggarna och ställda vägg i vägg. Taken hamnar ovanför fönstret"""
     klipp('9-platta-hus.jpeg', 16, ['platta-hus'], 6)
+    im = oppna('platta-hus'); im = im.crop((0, 0, im.width, im.height - 6)); vagg = {2: (536, 797), 4: (1160, 1511)}; ut = Image.new('RGBA', (sum(vagg[n][1] - vagg[n][0] for n in (2, 4, 2, 4, 2)), im.height)); x = 0
+    for n in (2, 4, 2, 4, 2): b = im.crop((vagg[n][0], 0, vagg[n][1], im.height)); ut.paste(b, (x, 0), b); x += b.width
+    ut.save(H / 'hoga-hus.png'); print('hoga-hus', ut.size)
 @ark
-def fika(): klipp('10-fika.jpeg', 20, ['skorpan-fika', 'blomman-fika', 'blomman-knopp', 'stenen-platt', 'solen'], 5)
+def fika():
+    """fikapausens saker. Solens strålar sitter lösa från solen, därför ihop=16. Den varma stenen och solen snett ovanför blir en bild"""
+    K.KONTUR = 5; K.lager('10-fika.jpeg', 20, ['blomman-knopp', 'skorpan-fika', 'stenen-platt', 'blomman-fika', 'solen'], hal=10 ** 9, ihop=16); K.KONTUR = 9          # efter mitten, från vänster
+    sval('stenen-platt'); st, sol = oppna('stenen-platt'), oppna('solen')          # samma grå som stenarna i stopp 3
+    # åtta strålar i stället för tolv, så att kritan hinner rita dem alla: skivan för sig och den översta strålen vriden åtta gånger
+    a = np.asarray(sol).copy(); lab, _ = nd.label(a[..., 3] > 100); skiva = lab[sol.height // 2, sol.width // 2]; cy, cx = nd.center_of_mass(lab == skiva); topp = min((i for i in range(1, lab.max() + 1) if i != skiva), key=lambda i: nd.center_of_mass(lab == i)[0]); r = round(max(cx, cy)) + 6
+    def del_(i): q = a.copy(); q[..., 3] = q[..., 3] * nd.binary_dilation(lab == i, iterations=3); ut = Image.new('RGBA', (2 * r, 2 * r)); ut.paste(Image.fromarray(q), (round(r - cx), round(r - cy))); return ut
+    sol = del_(skiva); strale = del_(topp)
+    for n in range(8): sol.alpha_composite(strale.rotate(45 * n, Image.BICUBIC))
+    sol = sol.resize((330, round(330 * sol.height / sol.width)), Image.LANCZOS); ner = sol.height - 40; ut = Image.new('RGBA', (st.width, ner + st.height)); ut.alpha_composite(st, (0, ner)); ut.alpha_composite(sol, (0, 0)); ut.save(H / 'stenen-fika.png'); print('stenen-fika', ut.size, 'stenens överkant', round(ner / ut.height, 3))
+    for n in ('skorpan-fika', 'blomman-fika', 'stenen-fika'): im = oppna(n); ut = Image.new('RGBA', (im.width + 28, im.height + 28)); ut.paste(im, (14, 14)); ut.save(H / f'{n}.png')          # luft runt om: annars får kritans kontur knölar där bilden slutar
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

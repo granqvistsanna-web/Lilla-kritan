@@ -17,6 +17,8 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 - **Bussen är framme vid Taffelberget**, samma berg som vid stopp 4 och i introts ikon, som planen säger. Molnduken ligger kvar.
 - **Klippgrävlingen vänder sig inte om mot solen.** 2D-figurerna vänds aldrig runt. Den sträcker på sig med nosen upp och lägger sig platt.
 - **Bollen (stenen som är ett djur) är spegelvänd** jämfört med arket, så att den tittar åt samma håll som djuret den blir.
+- **Stenarna är svalare grå än Flow gjorde dem**, också den varma stenen i fikan, så att den bruna klippgrävlingen skiljer sig från dem.
+- **Solen i fikan har åtta strålar**, så att kritan hinner rita alla.
 - **Blomman har inget namn.** Det är Sydafrikas stora rosa blomma (protean), men ordet säger inte ett barn något.
 
 **Inget flyter på vattnet** (Sanna 27/12 om 127): husen, buskarna, fyren, stenarna och berget står på sand med strandkant och skugga, aldrig framför havet så att de ser ut att stå i det. **Mat som står framme ligger på ett fat**, också skorpan i återblicken.
@@ -27,6 +29,8 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 
 **Bygget (bygge 5) väntar på besked från huvudsessionen.** Rör inga delade filer och lägg inget i `stopp/media/` före det. Ordningen sedan: `stopp/klipp-kapstaden.py`, `intro/bygg.py`, `koppla-in.py` (`--prov` provar, `--ur` tar ut bara 132:s rader igen), blocket i `nalle-flow/ljud/bygg-gard.py`, bygg, `nalle-flow/rendera-kapstaden.sh`. **Skarven mellan vägen in och pärlhönan** är rättad i förväg: `parlans` i `kapstaden_vag.rs` ritar hela pärlhönans landskap, men bara för namnet `landskapet`. Utsidan och närlagret kallar samma funktion med sina egna bilder. Inget av detta är byggt eller renderat än.
 
+**Kortet 132 på feedbacksidan står som `pagar` tills Malins röst är inlagd** (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen). När förhandsvisningen med text läggs dit: `python3 verktyg/feedback.py video 132 <filmen> --namn "132 Bussen till Kapstaden" --status pagar`. Den blir `granska` först när rösten från 28/12 ligger i filmen.
+
 **Frågor till Sanna:** inga just nu. Rösten är besvarad 27/12, se överst.
 
 ## Status
@@ -34,10 +38,10 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | pågår: båda dockorna, berget, molnen och bakgrunden klara. Husen och buskarna i Flows kö, kvar att köa: fyren, dynen, stenarna, husraden och fikans saker (`lager/prompter.py 6`–`10`) | [`bildlista.md`](bildlista.md) |
+| 2 · Lager, djur och saker | alla lager, båda dockorna och fikans saker klara och urklippta 27/12, med kritans streck. Bara tittade på som stillbilder, inte i rörelse. Kartans väg och miniatyren återstår | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
-| 5 · Ljud | inte börjat. Pärlhönans läte och vågor söks på Openverse (CC0/BY). Klippgrävlingen får ett litet mjukt pip | |
+| 5 · Ljud | effekterna klara ur vårt eget bibliotek. **Pärlhönans läte är tills vidare vår egen höna**, lite ljusare: Openverse släpper bara igenom tio sökningar per dygn och öppnar igen 28/12 ca 7.30. Ingen har lyssnat | [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
 
 ## Kort
