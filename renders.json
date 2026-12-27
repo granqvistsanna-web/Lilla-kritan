@@ -1,18 +1,10 @@
 {
- "at": 1798385480,
+ "at": 1798385586,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798381367,
-   "start": 1798383520,
-   "slut": 1798383837,
-   "kod": 0
   },
   {
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
@@ -130,7 +122,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798383386,
-   "start": 1798385276
+   "start": 1798385276,
+   "slut": 1798385585,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-j7.mp4",
