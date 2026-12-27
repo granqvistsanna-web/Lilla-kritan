@@ -1,5 +1,5 @@
 {
- "at": 1798400860,
+ "at": 1798400866,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -23,14 +23,6 @@
    "koad": 1798397771,
    "start": 1798398403,
    "slut": 1798398813,
-   "kod": 0
-  },
-  {
-   "text": "lika.py",
-   "vad": "render",
-   "koad": 1798397813,
-   "start": 1798398490,
-   "slut": 1798398611,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798400335,
-   "start": 1798400441
+   "start": 1798400441,
+   "slut": 1798400866,
+   "kod": 0
   },
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
