@@ -14,14 +14,15 @@ r = np.random.default_rng(4); kant = lambda: ndimage.gaussian_filter1d(r.normal(
 y = np.arange(h)[:, None]; a = np.clip(y - 12 - kant()[None], 0, 1) * np.clip(h - 12 - y - kant()[None], 0, 1)
 Image.fromarray(np.dstack([b, ndimage.gaussian_filter(a, .8) * 255]).astype(np.uint8)).resize((3840, round(3840 * h / w)), Image.LANCZOS).save(ut + '/gard-vag.png'); print('band', w, h)
 # sitter framifrån: kroppen förminskad mitt under huvudet
-las = lambda d: Image.open(f'{R}{d}.png').convert('RGBA'); P = Image.new('RGBA', (1024, 1024)); b = las('body'); b = b.crop(b.getbbox()); k = 430 / b.width; b = b.resize((430, round(b.height * k)), Image.LANCZOS)
-P.alpha_composite(b, (338 - 215, 768 - b.height + 20))
+# delarna får först hel vit kant (10 px), sedan svag där de ligger över lammet i just den här posen (Sanna 2026-12-27, verktyg/mjuk_innerkant.py)
+sys.path.insert(0, L + '/../../../verktyg'); from mjuk_innerkant import kant as vitkant, mjuka
+def las(d):
+    i = Image.open(f'{R}{d}.png').convert('RGBA'); q = np.asarray(i); f = (q[..., 3] > 200) & (q[..., :3].min(-1) < 245); f = ndimage.binary_fill_holes(ndimage.binary_opening(f, iterations=2)); v = np.full(q.shape, 255, np.uint8)
+    v[..., 3] = np.clip(10.5 - ndimage.distance_transform_edt(~f), 0, 1) * 255; v = Image.fromarray(v); v.alpha_composite(i); return v
+P = Image.new('RGBA', (1024, 1024)); b = las('body'); b = b.crop(b.getbbox()); k = 430 / b.width; b = b.resize((430, round(b.height * k)), Image.LANCZOS)
+P.alpha_composite(b, (338 - 215, 768 - b.height + 20)); a = np.asarray(P); under = (a[..., 3] > 128) & ~vitkant(a)[0]
 for x in ('ora-1', 'ora-2', 'huvud'):
-    i = las(x)
-    if x == 'huvud':        # jämn vit kant runt hela huvudet
-        q = np.asarray(i); f = (q[..., 3] > 200) & (q[..., :3].min(-1) < 245); f = ndimage.binary_fill_holes(ndimage.binary_opening(f, iterations=2)); v = np.full(q.shape, 255, np.uint8)
-        v[..., 3] = ndimage.gaussian_filter(ndimage.binary_dilation(f, iterations=10).astype(float), .8) * 255; P.alpha_composite(Image.fromarray(v))
-    P.alpha_composite(i)
+    a = np.asarray(las(x)); P.alpha_composite(Image.fromarray(mjuka(a, under))); under |= (a[..., 3] > 128) & ~vitkant(a)[0]
 d = ImageDraw.Draw(P)
 for x, y in ((288, 400), (388, 400)): d.ellipse((x - 14, y - 16, x + 14, y + 16), fill='#2B2523'); d.ellipse((x - 9, y - 11, x - 1, y - 3), fill='white')
 d.arc((315, 484, 361, 520), 10, 170, fill='#5A3A2A', width=6)
