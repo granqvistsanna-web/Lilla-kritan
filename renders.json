@@ -1,5 +1,5 @@
 {
- "at": 1798362078,
+ "at": 1798362747,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -7,14 +7,6 @@
    "koad": 1798360798,
    "start": 1798360828,
    "slut": 1798361502,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798360996,
-   "start": 1798361372,
-   "slut": 1798361417,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798361944,
-   "start": 1798361945
+   "start": 1798361945,
+   "slut": 1798362746,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
