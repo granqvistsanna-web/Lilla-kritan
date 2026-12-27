@@ -1,5 +1,5 @@
 {
- "at": 1798400442,
+ "at": 1798400466,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -21,14 +21,6 @@
    "start": 1798397790,
    "slut": 1798398402,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798397535,
-   "start": 1798397835,
-   "slut": 1798398123,
-   "kod": 1
   },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -130,7 +122,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798400090,
-   "start": 1798400346
+   "start": 1798400346,
+   "slut": 1798400465,
+   "kod": 0
   },
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
