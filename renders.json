@@ -1,5 +1,5 @@
 {
- "at": 1798392790,
+ "at": 1798392792,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
@@ -145,7 +145,8 @@
   {
    "text": "nystil-bygg.py",
    "vad": "render",
-   "koad": 1798392656
+   "koad": 1798392656,
+   "start": 1798392791
   },
   {
    "text": "okänt jobb",
