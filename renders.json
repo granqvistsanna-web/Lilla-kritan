@@ -1,5 +1,5 @@
 {
- "at": 1798375678,
+ "at": 1798375690,
  "jobb": [
   {
    "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/youtube/alfabet",
    "vad": "render",
-   "koad": 1798375238
+   "koad": 1798375238,
+   "start": 1798375689
   },
   {
    "text": "qa-film.sh",
