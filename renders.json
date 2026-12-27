@@ -1,14 +1,6 @@
 {
- "at": 1798369159,
+ "at": 1798369190,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798361944,
-   "start": 1798361945,
-   "slut": 1798362746,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "fore-efter.sh",
    "vad": "render",
    "koad": 1798369098,
-   "start": 1798369159
+   "start": 1798369159,
+   "slut": 1798369189,
+   "kod": 0
   }
  ]
 }
