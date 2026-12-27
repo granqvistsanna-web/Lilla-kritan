@@ -1,5 +1,5 @@
 {
- "at": 1798382159,
+ "at": 1798382414,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798376511,
    "start": 1798377642,
    "slut": 1798378033,
-   "kod": 0
-  },
-  {
-   "text": "rendera-stockholm.sh",
-   "vad": "render",
-   "koad": 1798376572,
-   "start": 1798377673,
-   "slut": 1798377826,
    "kod": 0
   },
   {
@@ -90,7 +82,9 @@
    "text": "rendera-paris.sh",
    "vad": "render",
    "koad": 1798378314,
-   "start": 1798382156
+   "start": 1798382156,
+   "slut": 1798382414,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/avsnitt-121-qa2.mp4",
