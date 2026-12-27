@@ -1,5 +1,5 @@
 {
- "at": 1798403733,
+ "at": 1798403735,
  "jobb": [
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1798403606,
    "start": 1798403606
+  },
+  {
+   "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning-text.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798403732,
+   "start": 1798403733
   }
  ]
 }
