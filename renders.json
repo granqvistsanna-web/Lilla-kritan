@@ -1,5 +1,5 @@
 {
- "at": 1798376717,
+ "at": 1798376727,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet",
@@ -129,7 +129,8 @@
   {
    "text": "qa-film.sh",
    "vad": "sätter ihop",
-   "koad": 1798376289
+   "koad": 1798376289,
+   "start": 1798376726
   },
   {
    "text": "produktion/da2/hel.py",
