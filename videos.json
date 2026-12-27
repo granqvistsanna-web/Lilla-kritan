@@ -25286,11 +25286,11 @@
   "approved": 1798291853154
  },
  "077-ny": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/077-ny-1227-1349.mp4",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/077-ny-1227-1535.mp4",
   "duration": 266.0,
-  "rendered": "2026-12-27 13:50 (Rättad 27/12 efter din kommentar. Mjölken syns inte längre på hinken, för man ser inte ner i den: strålen går in bakom kanten (2:00–2:04), och hinken är ren i resten av filmen. Malins två \"Sch, sch … mjölk!\" är borta, där hörs bara mjölken i hinken (2:00–2:06). Allt annat är som förut. Den förra versionen ligger schemalagd på YouTube till 30/12 kl. 12.)",
-  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-qa2.mp4",
-  "status": "schemalagd",
+  "rendered": "2026-12-27 15:36 (Ny 27/12: vid 3:01, när kattungarna kommer till den lilla skålen, hoppade katten bakåt direkt efter klippet. Nu går hon lugnt fram till skålen. Allt annat i bilden och allt ljud är som i förra versionen.)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-qa3.mp4",
+  "status": "granska",
   "name": "077 Leoparden mjölkar kon (rättad, i Rust)",
   "publish": "2026-12-30 12:00",
   "youtube": "https://youtu.be/8Awb6lAfNYs"
