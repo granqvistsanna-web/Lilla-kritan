@@ -1,5 +1,5 @@
 {
- "at": 1798361905,
+ "at": 1798361914,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -7,14 +7,6 @@
    "koad": 1798360798,
    "start": 1798360828,
    "slut": 1798361502,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/resa-mix",
-   "vad": "render",
-   "koad": 1798360883,
-   "start": 1798361214,
-   "slut": 1798361367,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "sätter ihop",
    "koad": 1798361899,
-   "start": 1798361899
+   "start": 1798361899,
+   "slut": 1798361914,
+   "kod": 101
   }
  ]
 }
