@@ -25785,5 +25785,13 @@
   "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092.mp4",
   "status": "granska",
   "name": "092 Kritan överraskar med färger (slutfilmen)"
+ },
+ "097-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/097-ny-1227-2354.mp4",
+  "duration": 258.5,
+  "rendered": "2026-12-27 23:54 (Den godkända filmen med bokens musik i början och slutet, rättad ljudnivå och prenumerera-kortet sist.)",
+  "file": "avsnitt/097-motsatser-i-boken-2/film/avsnitt-097.mp4",
+  "status": "granska",
+  "name": "097 Motsatser i boken 2 (slutfilmen)"
  }
 }
