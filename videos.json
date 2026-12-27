@@ -24560,9 +24560,11 @@
   "duration": 21.4,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad. Texten till YouTube ändrad: Något säger mu bakom höstacken)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/02-vem-sager-mu-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-2 stående: Vem säger mu?",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-07 17:00",
+  "youtube": "https://youtube.com/shorts/sjNMotAIddo"
  },
  "short-078-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-078-1-staende-1226-0133.mp4",
