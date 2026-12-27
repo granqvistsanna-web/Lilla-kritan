@@ -25170,9 +25170,11 @@
   "duration": 21.7,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-2-tittut-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-2 stående: Peekaboo! Where's the lamb? 🐑 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-20 12:00",
+  "youtube": "https://youtube.com/shorts/nbjGoiGkhnc"
  },
  "JP-short-024-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-3-en-1226-1003.mp4",
