@@ -25191,9 +25191,11 @@
   "duration": 171.5,
   "rendered": "2026-12-26 14:44 (Rättad 26/12. Hästen svajar med glada ögon i stället för att klappa med lösa hovar (0:46). Tassarna täcker munnen i tittuten (2:18, 2:35). Skummet börjar mjukare vid munnen (0:35, 1:04, 1:34, 2:03). Stora bubblor går bakom djuren. Handduken ligger inte bakom tandraden i hästens närbild (1:24). Åsnans öron får plats. Ljudet är samma som i den godkända filmen. Används sist i Mix på bondgården 5/1.)",
   "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-qa.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "116 Borsta tänderna på bondgården (rättad)",
-  "approved": 1798293110362
+  "approved": 1798293110362,
+  "publish": "2027-01-24 12:00",
+  "youtube": "https://youtu.be/TL7UkpvFvLM"
  },
  "075-hona": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/075-hona-1226-1449.mp4",
