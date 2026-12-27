@@ -1,5 +1,5 @@
 {
- "at": 1798373465,
+ "at": 1798373584,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -142,6 +142,11 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798373465
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "kort bit",
+   "koad": 1798373583
   }
  ]
 }
