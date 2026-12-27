@@ -19328,8 +19328,8 @@
   "youtube": "https://youtu.be/5d4-cbzZPnU"
  },
  "MIX-gissa-ljudet-v2": {
-  "duration": 594.6,
-  "rendered": "2026-12-27 17:33",
+  "duration": 594.8,
+  "rendered": "2026-12-27 17:35 (Sex nya ansikten och fem nya ljud. Före = filmen från 25/12 18:27, bilden före/efter ligger på kortet.\nAnsikten: 0:33 Kon: större öga, närmare mulen. 1:35 Fåret: ett öga, nos och mun längst fram. 3:36 Katten: ett öga, nosen i spetsen. 4:35 Grodan: ingen ritad mun. 5:03 Musen: ett öga. 5:33 Biet: mindre öga, munnen längst fram.\nLjud: 4:38 Musen: nya mjuka pip. 6:09 Traktorn: riktig diesel. 7:15 Bussen: tagning 2. 7:44 Tåget: ångpuffar och tut. 8:45 Flygplanet: tagning 2.\nKon och fåret i outrot har samma ansikten. Röst och musik är som förut. Ljuden är inte avlyssnade av Claude.)",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
   "status": "granska",
   "name": "Gissa ljudet v2: djur och fordon",
@@ -19338,7 +19338,8 @@
     "label": "De sex nya ansiktena, före och efter",
     "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-gissa-ljudet-v2-1227-1733-1.png"
    }
-  ]
+  ],
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-gissa-ljudet-v2-1227-1733.mp4"
  },
  "MIX-gissa-ljudet-hemma": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-hemma-1224-0125.mp4",
