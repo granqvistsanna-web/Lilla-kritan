@@ -24666,9 +24666,11 @@
   "duration": 38.0,
   "rendered": "2026-12-26 09:42 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/064-vintern-i-boken/shorts/en/02-rulla-rulla-snoboll-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 064-2 stående: Roll, roll… snowball! ⛄ (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-02 12:00",
+  "youtube": "https://youtube.com/shorts/eEHvhFVyhac"
  },
  "JP-short-064-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-de-1226-0942.mp4",
