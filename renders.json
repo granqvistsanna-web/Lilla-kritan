@@ -1,5 +1,5 @@
 {
- "at": 1798410105,
+ "at": 1798410108,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -17,14 +17,6 @@
    "koad": 1798407861,
    "start": 1798408309,
    "slut": 1798408413,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798407938,
-   "start": 1798407969,
-   "slut": 1798408320,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
    "vad": "sätter ihop",
    "koad": 1798409593,
-   "start": 1798409865
+   "start": 1798409865,
+   "slut": 1798410108,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
