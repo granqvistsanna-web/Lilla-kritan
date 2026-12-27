@@ -1,18 +1,10 @@
 {
- "at": 1798384375,
+ "at": 1798384493,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798378574,
-   "start": 1798382640,
-   "slut": 1798382854,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -122,7 +114,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-utan-rost-5p.mp4",
    "vad": "render",
    "koad": 1798382157,
-   "start": 1798384113
+   "start": 1798384113,
+   "slut": 1798384493,
+   "kod": 0
   },
   {
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
