@@ -1,5 +1,5 @@
 {
- "at": 1798380962,
+ "at": 1798381010,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -11,14 +11,6 @@
    "vad": "render",
    "koad": 1798376142,
    "start": 1798376353,
-   "slut": 1798376702,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
-   "vad": "render",
-   "koad": 1798376187,
-   "start": 1798376383,
    "slut": 1798376702,
    "kod": 0
   },
@@ -98,7 +90,9 @@
    "text": "produktion/da2/dinon-vill-bada/dinon-vill-bada-dalen-j6.mp4",
    "vad": "render",
    "koad": 1798377649,
-   "start": 1798380403
+   "start": 1798380403,
+   "slut": 1798381009,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
