@@ -1,18 +1,10 @@
 {
- "at": 1798384953,
+ "at": 1798385052,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798378924,
-   "start": 1798382872,
-   "slut": 1798383000,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -130,7 +122,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-fotter.mp4",
    "vad": "render",
    "koad": 1798383025,
-   "start": 1798384860
+   "start": 1798384860,
+   "slut": 1798385051,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
