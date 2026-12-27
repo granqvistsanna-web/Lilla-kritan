@@ -1,5 +1,5 @@
 {
- "at": 1798414075,
+ "at": 1798414254,
  "jobb": [
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798411982,
    "start": 1798412403,
    "slut": 1798412676,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798412263,
-   "start": 1798412654,
-   "slut": 1798412667,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798413789,
-   "start": 1798413999
+   "start": 1798413999,
+   "slut": 1798414253,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
