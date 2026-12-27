@@ -24765,9 +24765,11 @@
   "duration": 25.7,
   "rendered": "2026-12-26 03:34 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/01-en-rod-lada-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-1 stående: Where's the barn? 🏠❤️ (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-18 12:00",
+  "youtube": "https://youtube.com/shorts/-CIuUxFtXME"
  },
  "ABC-p4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-p4-1226-0637.mp4",
