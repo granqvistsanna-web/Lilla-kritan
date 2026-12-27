@@ -1,24 +1,18 @@
 {
- "at": 1798412233,
+ "at": 1798412259,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406243,
-   "start": 1798412232
+   "start": 1798412232,
+   "slut": 1798412258,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798409631,
-   "start": 1798410113,
-   "slut": 1798410288,
-   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/film/avsnitt-094.mp4",
