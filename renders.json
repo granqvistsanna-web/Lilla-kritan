@@ -1,5 +1,5 @@
 {
- "at": 1798392792,
+ "at": 1798392807,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
@@ -34,14 +34,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798391209
-  },
-  {
-   "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798391316,
-   "start": 1798391331,
-   "slut": 1798391332,
-   "kod": 134
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -146,7 +138,9 @@
    "text": "nystil-bygg.py",
    "vad": "render",
    "koad": 1798392656,
-   "start": 1798392791
+   "start": 1798392791,
+   "slut": 1798392807,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
