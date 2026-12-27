@@ -1,14 +1,6 @@
 {
- "at": 1798357130,
+ "at": 1798357147,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9/bygg.sh",
-   "vad": "render",
-   "koad": 1798352066,
-   "start": 1798352066,
-   "slut": 1798353264,
-   "kod": 0
-  },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
    "vad": "render",
    "koad": 1798356100,
-   "start": 1798356597
+   "start": 1798356597,
+   "slut": 1798357146,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
