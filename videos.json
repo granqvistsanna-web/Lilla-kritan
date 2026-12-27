@@ -19420,9 +19420,11 @@
   "duration": 283.6,
   "rendered": "2026-12-24 04:25 (slutrendering 1920×1080 ur molnet 24/12, samma film som den godkända)",
   "file": "produktion/youtube/alfabet/abc-r-recept-3/abc-r-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC R: Räven vill snurra rockring",
-  "approved": 1798054438576
+  "approved": 1798054438576,
+  "publish": "2027-01-07 12:00",
+  "youtube": "https://youtu.be/yNGZPP26Ips"
  },
  "ABC-s3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-s3-1224-0044.mp4",
