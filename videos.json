@@ -25324,9 +25324,11 @@
   "duration": 208.4,
   "rendered": "2026-12-27 07:16 (Väntar på extrakontrollen.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "090 Polska, rättad",
-  "approved": 1798352867557
+  "approved": 1798352867557,
+  "publish": "2027-02-18 17:00",
+  "youtube": "https://youtu.be/ZfchMfYMpOc"
  },
  "104-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-ny-1227-1205.mp4",
