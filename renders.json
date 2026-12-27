@@ -1,18 +1,10 @@
 {
- "at": 1798389073,
+ "at": 1798389083,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "rendera-stockholm.sh",
-   "vad": "render",
-   "koad": 1798385260,
-   "start": 1798386961,
-   "slut": 1798387203,
-   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
@@ -146,7 +138,9 @@
    "text": "rendera-kopenhamn.sh",
    "vad": "render",
    "koad": 1798388413,
-   "start": 1798388970
+   "start": 1798388970,
+   "slut": 1798389083,
+   "kod": 0
   },
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
