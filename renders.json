@@ -1,5 +1,5 @@
 {
- "at": 1798409051,
+ "at": 1798409072,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -25,14 +25,6 @@
    "koad": 1798406866,
    "start": 1798407318,
    "slut": 1798407430,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798406986,
-   "start": 1798406986,
-   "slut": 1798407306,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "avsnitt/097-motsatser-i-boken-2/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798408677,
-   "start": 1798408873
+   "start": 1798408873,
+   "slut": 1798409072,
+   "kod": 0
   },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning-text.mp4",
