@@ -1,5 +1,5 @@
 {
- "at": 1798398404,
+ "at": 1798398421,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -152,6 +152,11 @@
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798398320
+  },
+  {
+   "text": "rendera-brasilia.sh",
+   "vad": "render",
+   "koad": 1798398420
   }
  ]
 }
