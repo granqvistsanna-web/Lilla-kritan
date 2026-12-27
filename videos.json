@@ -25933,10 +25933,16 @@
   "name": "092 Kritan överraskar med färger: miniatyr, förslag"
  },
  "137": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/137-1228-0019.mp4",
   "duration": 291.8,
-  "rendered": "2026-12-28 00:19 (utan röst, Malins rader syns som text. Doppingens läte är tillfälligt. En glimt på kyrkans kupol (1:03, där bilden står stilla) kommer i nästa film)",
+  "rendered": "2026-12-28 00:19",
   "file": "../../../../private/tmp/claude-501/s/715520371973/scratchpad/upp/avsnitt-137-forhandsvisning-text.mp4",
-  "status": "granska"
+  "status": "pagar",
+  "stills": [
+   {
+    "label": "Kontaktark",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/137-1228-0019-1.jpg"
+   }
+  ],
+  "name": "137 Bussen till Helsingfors"
  }
 }
