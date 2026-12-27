@@ -25325,5 +25325,13 @@
   "file": "produktion/youtube/mix/gissa-ljudet-v2/klipp/valross.mp4",
   "status": "granska",
   "name": "Gissa ljudet: valrossen, nya ögon"
+ },
+ "mix-resa-utkast-2": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/mix-resa-utkast-2-1227-0738.mp4",
+  "duration": 1593.5,
+  "rendered": "2026-12-27 07:40 (Tre rättningar, resten är som förut, 26:33.\nJublet i pusslen klingar ut i stället för att huggas av: 5:47, 7:16, 12:39, 14:08, 19:51, 21:22.\nSavannen: zebrans hej då 9:32 och 12:01, nallens läte 9:49.\nValrossens ansikte: från 21:22.\nDen gamla mixen är schemalagd på YouTube 3 februari.)",
+  "file": "produktion/youtube/mix/resa-mix/resa-mix-utkast-2.mp4",
+  "status": "granska",
+  "name": "Resa med bussen (mix), utkast 2"
  }
 }
