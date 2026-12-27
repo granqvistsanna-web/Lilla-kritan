@@ -1,5 +1,5 @@
 {
- "at": 1798350377,
+ "at": 1798350402,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -126,6 +126,16 @@
    "vad": "render",
    "koad": 1798350375,
    "start": 1798350375
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798350401
+  },
+  {
+   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798350401
   }
  ]
 }
