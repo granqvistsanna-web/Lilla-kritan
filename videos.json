@@ -25280,9 +25280,11 @@
   "duration": 210.7,
   "rendered": "2026-12-26 19:14 (Samma rättningar som i svenska: kycklingarna och vägen lyser inte för starkt vid lyktan, hela himlen och gården syns när ladan släcks, och hönan syns på slutbilden. Ljudet är oförändrat. Extrakontroll pågår.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "093 Dobranoc, farmo (polska), rättad",
-  "approved": 1798309413999
+  "approved": 1798309413999,
+  "publish": "2027-02-20 17:00",
+  "youtube": "https://youtu.be/FLuzpSKglOI"
  },
  "121-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/121-ny-1226-1932.mp4",
