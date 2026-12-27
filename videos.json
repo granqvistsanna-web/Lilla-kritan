@@ -24941,9 +24941,11 @@
   "duration": 22.9,
   "rendered": "2026-12-26 10:06 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/03-vem-sager-noff-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-3 stående: Who says oink? 🐷 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-15 12:00",
+  "youtube": "https://youtube.com/shorts/bTjlpyYmcjo"
  },
  "JP-short-076-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-2-en-1226-0945.mp4",
