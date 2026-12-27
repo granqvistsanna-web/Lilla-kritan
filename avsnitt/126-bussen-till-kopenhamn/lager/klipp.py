@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Klipper Köpenhamns lager (126) ur Flows botten: python3 lager/klipp.py [ark …]  ->  lager/<namn>.png och kopenhamn.jpg.
 Klippningen är havets (120, lager/klipp.py: ingen kant, färgen i kanten tas inifrån), som i 124."""
-import sys, importlib.util
+import sys, json, importlib.util
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -31,18 +31,27 @@ def cyklar():
     """lådcykeln utan framhjul och blommor (ladcykel-kropp), blommorna för sig, hjulet, och de fem cyklarna i egna färger"""
     ut('5-cyklar.jpeg', 24, ['ladcykel', 'cykel', 'hjul'], hal=60, kontur=4); oppna = lambda n: np.asarray(Image.open(H / f'{n}.png').convert('RGBA')).astype(float)
     spara = lambda a, n: Image.fromarray(a.clip(0, 255).astype('uint8')).save(H / f'{n}.png', optimize=True); a = oppna('ladcykel'); y, x = np.mgrid[:a.shape[0], :a.shape[1]]; mx, mn = a[..., :3].max(2), a[..., :3].min(2); m = (mx - mn) / np.maximum(mx, 1); A = a[..., 3] > 100
-    r = np.hypot(x - FRAM[0], y - FRAM[1]); inne = (r < FRAM[2] + 8) & (y > 560); ram = nd.binary_opening(A & (m > .2) & (a[..., 2] > a[..., 0] + 28), iterations=9); ram = nd.binary_dilation(ram, iterations=2) | (r < 27)          # ekrarna är smalare än gaffeln och stänkskärmen
+    r = np.hypot(x - FRAM[0], y - FRAM[1]); inne = (r < FRAM[2] + 26) & (y > 560); ram = nd.binary_opening(A & (m > .2) & (a[..., 2] > a[..., 0] + 28), iterations=9); ram = nd.binary_dilation(ram, iterations=2) | (r < 27)          # ekrarna är smalare än gaffeln och stänkskärmen
     bl = (x > 962) & (y < 300) | (x > 962) & (y < 372) & A & ((a[..., 1] > a[..., 0]) | (a[..., 2] > .62 * a[..., 0]) | (a[..., 0] > 236)); bl = nd.binary_opening(bl & A, iterations=1); hal = nd.binary_fill_holes(nd.binary_closing(np.pad(bl, 9), iterations=7))[9:-9, 9:-9] & (y < 312)
     b = a.copy(); vit = hal & ((~bl) | (mn > 226)); b[vit, :3] = (112, 146, 96); b[..., 3] = 255 * np.clip(nd.gaussian_filter((bl | hal).astype(float), 1.) * 1.6 - .3, 0, 1); q = np.s_[:376, 955:]; spara(b[q], 'lad-blommor')
     k = a.copy(); k[..., 3] *= ~((x > 962) & (y < 296)); k[..., 3] *= np.where(inne, nd.gaussian_filter(ram.astype(float), .8), 1); spara(k, 'ladcykel-kropp')
     c = oppna('cykel'); rod = np.clip((c[..., 0] - c[..., 1:3].max(2)) / 90, 0, 1) * (c[..., 2] < .6 * c[..., 0]) * (np.abs(c[..., 1] - c[..., 2]) < 26); lj = c[..., :3].max(2, keepdims=True) / 200
     for i, f in enumerate(((200, 62, 48), (236, 178, 66), (92, 148, 104), (86, 132, 178), (222, 132, 150))):
         d = c.copy(); d[..., :3] = c[..., :3] * (1 - rod[..., None]) + np.array(f) * lj * rod[..., None]; spara(d, f'cykel-{i + 1}')
-FRAM = (1210, 918, 292)          # lådcykelns framhjul i ladcykel.png: mitten och radien
+FRAM = (1202, 906, 290)          # lådcykelns framhjul i ladcykel.png: mitten och radien
 @ark
-def vass(): ut('6-vass.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'lykta'], hal=400, kontur=5)
+def vass():
+    """boet ur variant A (bredare strån), resten ur B"""
+    ut('6-bo.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'gatlykta'], hal=400, kontur=5); b = Image.open(H / 'bo.png').copy(); ut('6-vass.jpeg', 22, ['vass-hog', 'vass-lag', 'bo', 'hack', 'gatlykta'], hal=400, kontur=5); b.save(H / 'bo.png')
 @ark
-def bro(): ut('7-bro.jpeg', 24, ['y', 'broklaff', 'brotorn', 'bom'], hal=300, kontur=5)
+def bro():
+    """brohalvan, tornet, och bommen delad i arm (färgen) och stolpe (det grå)"""
+    ut('7-bro.jpeg', 24, ['y', 'broklaff', 'brotorn', 'bom'], hal=300, kontur=5); im = Image.open(H / 'bom.png'); a = np.asarray(im).astype(float); r, b = a[..., 0], a[..., 2]; hh, ww = a.shape[:2]; x = np.arange(ww)
+    gra = nd.binary_opening((r < 150) & (np.abs(r - b) < 45) & (a[..., 3] > 60), iterations=3); lab, n = nd.label(gra); gra = nd.binary_dilation(lab == 1 + np.argmax(nd.sum(gra, lab, range(1, n + 1))), iterations=3); stolpe = a.copy(); stolpe[..., 3] *= nd.gaussian_filter(gra.astype(float), .8); arm = a.copy(); x0, x1 = np.nonzero(gra.any(0))[0][[0, -1]]
+    rad = nd.binary_erosion(~gra & (a[..., 3] > 200), iterations=4); y0, y1 = np.nonzero((a[..., 3] > 100)[:, x0 - 20])[0][[0, -1]]; arm[y1 + 6:] = 0; arm[gra] = 0; f = a[y0:y1 + 1, x0 - 22:x0 - 12].mean(1); arm[y0:y1 + 1, x0 - 6:x1 - 6] = f[:, None]; arm[:, x1 - 6:] = 0; mitt = (y0 + y1) / 2
+    for v, k in ((arm, 'bom-arm'), (stolpe, 'bom-stolpe')): Image.fromarray(v.clip(0, 255).astype('uint8')).save(H / f'{k}.png', optimize=True)
+    matt('listor', BOM_VRID=[(x0 + x1) / 2 / ww, mitt / hh]); matt('tal', BRO_YTA=.47)          # körbanans mitt i brohalvans höjd, avläst på bilden
+def matt(typ, **k): f = H / 'matt.json'; j = json.loads(f.read_text()) if f.exists() else dict(tal={}, listor={}); j[typ] = {**j[typ], **k}; f.write_text(json.dumps(j, indent=1) + '\n')
 @ark
 def batar(): ut('8-batar.jpeg', 24, ['segelbat', 'traebat'], hal=300, kontur=5)
 @ark

@@ -1,0 +1,14 @@
+18-en-borstig-rygg  [curious] En borstig rygg! Vem är det där?
+19-ett-vildsvin  [happy] Ett vildsvin!
+20-letar-mat-med-trynet  [playful] Det letar mat med trynet.
+21-i-berlin-bor-vildsvin  [amazed] I Berlin bor det vildsvin!
+22-hej-da-vildsvinet  [happy] Hej då, vildsvinet!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-tva-runda-oron  [curious] Två runda öron! Vem är det där?
+41-en-bjorn  [happy] En björn!
+42-nallen-vinkar  [warm] Nallen vinkar.
+43-bjornen-vinkar-inte  [curious] Björnen vinkar inte …
+44-den-ar-av-sten  [amazed] Den är av sten!
+45-berlins-eget-djur  [warm] Björnen är Berlins eget djur.
+46-hej-da-stenbjornen  [happy] Hej då, stenbjörnen!
+47-snart-framme  [cheerful] Snart är vi framme!

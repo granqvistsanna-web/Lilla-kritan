@@ -51,6 +51,8 @@ Sanna: *"Byt ut 076, 077, 075 och 080 på YouTube mot de rättade versionerna, b
 
 Sanna 27/12: *"bondgrd mix godkänd ladda upp på yotube"*. Utkast 12 (`mix-9-utkast-12.mp4`, 52:51): https://youtu.be/FGHkBi5SUsI, Lilla Kritan, 5 jan 2027 kl. 12:00, spellistorna *Lilla Kritan – alla avsnitt*, *Vardagsberättelser* och *Mixar – långa stunder med Lilla Kritan*. Den gamla, j0ZfNuyFULk, är privat utan schema och ute ur spellistorna, inte raderad. Ingen dagsgräns i vägen. Texten: `mix/mix-9/youtube.md`.
 
+**Bytt igen 27/12 kl. 08:15:** Sanna: *"in the farm mix remove the blomma from gissa"*, *"ladda upp utkast 13 på youtube"*. Utkast 13 (`mix-9-utkast-13.mp4`, 52:31): https://youtu.be/PHH1R1E2pCQ, samma datum, tid och spellistor. FGHkBi5SUsI (utkast 12) är privat utan schema och ute ur spellistorna, inte raderad. Två uppladdningar på Lilla Kritan 27/12, ingen dagsgräns i vägen.
+
 ## Kvar (11): daglig uppladdningsgräns
 
 **090 på polska laddas inte upp 27/12** (managern 26/12 kväll): den renderas om i molnet. 27/12 är det alltså åtta videor: fem polska filmer och tre tyska shorts.

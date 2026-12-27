@@ -117,7 +117,7 @@ pub fn farjekontur<'a>() -> Svgr<'a> { fframes::svgr!(<filter id="farjekontur" x
 /// rampen faller lugnt och studsar pyttelite när den når kajen
 fn landar(u: f64) -> f64 { let u = u.clamp(0., 1.); if u < 0.8 { let v = u / 0.8; v * v * (1.6 - 0.6 * v) } else { 1. - 0.03 * ((u - 0.8) / 0.2 * std::f64::consts::PI).sin() } }
 /// bilden inne i bussen på färjan: (gungningen i px, zoomen som gör att kanten aldrig syns)
-pub fn inne(tt: &crate::Tider, t: f64) -> (f64, f64) { let r = resa(tt); if t < r.u2 - 1e-3 { return (0., 1.); } (gungning(tt, t), 1. + 0.013 * (1. - mjuk((t - r.framme) / 1.2))) }
+pub(crate) fn inne(tt: &crate::Tider, t: f64) -> (f64, f64) { let r = resa(tt); if t < r.u2 - 1e-3 { return (0., 1.); } (gungning(tt, t), 1. + 0.013 * (1. - mjuk((t - r.framme) / 1.2))) }
 /// himlen och vattnet ur bakgrunden, med horisonten på y (bildens px), och några lugna kritstreck på vattnet
 pub fn himmel_vatten<'a>(y: f64, dx: f64, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let b = 2160.; let h = (y / (HORISONT / 923.)).max(1080.); let y0 = y - h * HORISONT / 923.; let bx = dx.rem_euclid(2. * b);

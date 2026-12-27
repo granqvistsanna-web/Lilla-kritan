@@ -30,6 +30,7 @@ fn h(i: i64) -> f64 { let x = ((i as f64 * 12.9898).sin() * 43758.5453).abs(); x
 /// markens överkant vid lagrets x: kajen, vattnet som når ända fram till bussen vid svanen, och brons körbana sist
 fn kanty(l: &[f64; 4], x: f64) -> f64 { KANT + 88. * fonster(x, l[2] - 1500., l[2] + 1050., 380.) }
 /// bron i fönstret börjar här (x från stopp 4:s mitt)
+const BRO_GRON: &str = "#62A082"; const BRO_LJUS: &str = "#8FC4A6";   // brohalvans färger, mätta i lager/broklaff.png
 const BRO_FRAN: f64 = 640.;
 /// gräsbackarna ner mot vattnet på båda sidor om svanen
 const BACKAR: [[f64; 2]; 2] = [[-2050., -1050.], [980., 2100.]];
@@ -303,8 +304,8 @@ pub fn ladcykel<'a>(x: f64, botten: f64, h: f64, v: f64, vind: f64, liten: bool,
     let w = h * LADCYKEL.1; let (kropp, hj, bl) = if liten { (LADCYKEL_LITEN, LADHJUL_LITEN, LADBLOM_LITEN) } else { (LADCYKEL, LADHJUL, LADBLOM) }; let r = |[cx, cy, d]: [f64; 3]| (x - w / 2. + cx * w, botten - h + cy * h, d * h);
     let hjul = |m: [f64; 3], grader: f64| { let (cx, cy, d) = r(m); ctx.get_image(hj.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({cx:.1} {cy:.1}) rotate({grader:.2})")} x={-d / 2.} y={-d / 2.} width={d} height={d} preserveAspectRatio="none" />)) };
     let (bx, by) = (x - w / 2. + BLOM[0] * w, botten - h + BLOM[1] * h); let (bb, bh) = (BLOM[2] * w, BLOM[2] * w / bl.1);
-    let blom = ctx.get_image(bl.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({bx:.1} {by:.1}) skewX({:.2})", -3.5 * vind)} x={-bb / 2.} y={-bh} width={bb} height={bh} preserveAspectRatio="none" />));
-    fframes::svgr!(<g>{hjul(HJUL_BAK, 0.)}{hjul(HJUL_FRAM, -360. * v)}{blom}{bild(kropp, x, botten, h, false, ctx)}</g>)
+    let blom = ctx.get_image(bl.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({bx:.1} {by:.1}) skewX({:.2})", 3.5 * vind)} x={-bb / 2.} y={-bh} width={bb} height={bh} preserveAspectRatio="none" />));
+    fframes::svgr!(<g>{hjul(HJUL_FRAM, 360. * v)}{bild(kropp, x, botten, h, false, ctx)}{blom}</g>)
 }
 /// svanens två ungar på ryggen, i riggens px: upp 0 = gömda bakom vingen, 1 = huvudena uppe. ro: 0–1 hur mycket de lagt sig till rätta (blundar)
 pub fn ungar<'a>(t: f64, upp: f64, ro: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

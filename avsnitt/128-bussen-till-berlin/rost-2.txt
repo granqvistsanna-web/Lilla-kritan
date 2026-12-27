@@ -1,0 +1,12 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-sparv  [happy] En sparv!
+07-sparven-badar-i-sand  [playful] Sparven badar i sand!
+08-fjadrarna-rena  [warm] Sanden gör fjädrarna rena.
+10-hej-da-sparven  [happy] Hej då, sparven!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-skenor-i-gatan  [curious] Hm … skenor i gatan! Vad är det där?
+13-en-sparvagn  [happy] En spårvagn!
+14-sparvagnen-plingar  [playful] Spårvagnen plingar.
+15-sparvagnarna-ar-gula  [amazed] I Berlin är spårvagnarna gula!
+16-hej-da-sparvagnen  [happy] Hej då, spårvagnen!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

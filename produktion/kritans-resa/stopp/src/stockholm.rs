@@ -139,7 +139,7 @@ pub fn vila(djur: Djur, t: f64) -> Pose {
     let s = |p: f64, f: f64| (TAU * (t / p + f)).sin();
     match djur {
         Koltrast => Pose { v: vec![("huvud", 2.5 * s(3.4, 0.)), ("stjart", 3. * s(2.6, 0.2)), ("vinge", 1. * s(2.8, 0.2))], glid: vec![("huvud", [0., 4. * s(2.8, 0.)])], ..Default::default() },
-        Baver => Pose { v: vec![("svans", 3. * s(3.2, 0.)), ("huvud", 1.4 * s(3.6, 0.1)), ("ora", 3. * s(3., 0.))], ..Default::default() },
+        Baver => Pose { v: vec![("svans", 3. * s(3.2, 0.)), ("huvud", 1.4 * s(3.6, 0.1)), ("ora", 3. * s(3., 0.)), ("ora-bort", 3. * s(3., 0.12))], ..Default::default() },
         _ => Pose::default(),
     }
 }

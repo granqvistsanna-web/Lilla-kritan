@@ -223,13 +223,13 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 | 37 | Bävern bor i en hydda av pinnar | sant för de flesta. Bävrar finns inne i Stockholm (källan är från 2014–2016) |
 | 44–45 | Stockholm ligger på öar, och färjan kör mellan öarna | sant: 14 öar, och gula vägfärjor går i skärgården |
 | 43 | Bussen åker färja | sant: en busslinje i länet kör ombord på den gula färjan |
-| 56b | Stadshuset har tre kronor högst upp | sant. Att de är förgyllda stod inte i källan som lästes: **kolla *av guld* före inspelning** |
-| 34 | Smultron växer bland stenar | inte kollat mot källa. Smultron trivs i backar och stenig mark |
+| 56b | Stadshuset har tre kronor högst upp, av guld | sant. Kronorna är av koppar och **förgyllda**: [Stockholms skönhetsråd](https://skonhetsradet.stockholm/wp-content/uploads/sites/17/2020/03/Svenska.pdf) (läst genom sökningens sammanfattning, inte hela dokumentet, 2026-12-27) |
+| 34 | Smultron växer bland stenar | stämmer, men stödet är svagt: växer i backar och längs *sten- och grusvägar* ([Wikipedia, Fragaria vesca](https://en.wikipedia.org/wiki/Fragaria_vesca)), på torra backar och ängar ([SNL](https://snl.no/markjordbær)). Ingen av källorna säger just "bland stenarna" (2026-12-27) |
 
 ## Att göra
 
 1. **Sannas svar på manuset** och frågorna i LÄGE.
-2. **Kolla *av guld*** (56b) och smultronens växtplats mot en källa.
+2. ~~Kolla *av guld* (56b) och smultronens växtplats mot en källa.~~ Klart 27/12, källorna i tabellen ovanför.
 3. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
 4. **Bygget:** en ny `stockholm.rs` efter `paris.rs`. Färjan kräver en gungning av hela fönsterbilden och en egen utsida.
 5. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 126.

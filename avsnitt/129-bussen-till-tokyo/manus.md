@@ -1,0 +1,252 @@
+# Avsnitt 129 – Bussen till Tokyo
+
+Femte **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), skriven efter [124 Bussen till Paris](../124-bussen-till-paris/manus.md): nallen åker buss genom Tokyo och tittar ut genom fönstret. Två djur och två saker vid stoppen, tre saker i fikapausen, ingen sång.
+
+Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 18.
+
+## LÄGE 2026-12-27 (för en ny session)
+
+**Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Blomregnet som stora ögonblick och de röda lyktorna som slutplats gäller. Rösten är inte godkänd för inspelning än: fråga före krediter.
+
+**Mina val, som Sanna inte har sagt något om:**
+- Det stora ögonblicket är **blomregnet**, inte tåget (frågan står kvar i planen). Blombladen dalar utanför rutan och landar aldrig på glaset, så att det inte blir vattnet på rutan i 104.
+- **Tallen i stället för ginkgobladet** i fikapausen. Berlin (128) har redan ett blad som ser ut som något, och två sådana rader blir för lika.
+- **De röda papperslyktorna** är ikonen och platsen där bussen är framme. Tokyo får alltså inget bygge vid namn. Tempelportar och pagoder har jag hållit utanför, eftersom de är religiösa byggen.
+- Tåget står still vid en perrong när Malin frågar, och åker sedan. Det är vitt med en blå rand och har inget namn och ingen text.
+
+**Frågor till Sanna:**
+1. ~~Är manuset godkänt?~~ Ja, 27/12.
+2. ~~Blomregnet eller tåget som stora ögonblick?~~ Blomregnet, godkänt med manuset.
+3. (Inte besvarad, lyktorna gäller tills Sanna säger annat.) Ska bussen i stället vara framme med berget Fuji långt bort, med en egen rad? Det ger Tokyo en känd sak vid namn, men Kapstaden i samma mix har också ett berg, och snön ligger bara på toppen ungefär fem månader om året, så raden får inte säga att den alltid är vit.
+4. Får rösten spelas in? Fem tagningar, tecknen står under Rösten.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
+| 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
+| 5 · Ljud | inte börjat. `blubb-3` och `-4` (CC0), `tag-tjoff`, `sus`, `fagel-pip`, `pling` finns. Lyssna på `tag-tjoff` först: tåget ska susa, inte tuffa | |
+| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Bussen till Tokyo (avsnitt 129) |
+| **YouTube-titel (förslag)** | *Bussen till Tokyo \| Karp, snabbtåg och körsbärsblommor i Japan \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | karpen stor i orange och vitt, rosa körsbärsgrenar upptill, nallen i bussfönstret, *Tokyo* i märket |
+| **Resenären** | nallen ur Flow |
+| **Platser (2)** | utsidan (bussen på gatan, och allén) och bussen (fönsterbilden, även fikapausen) |
+| **Stoppen (4)** | karpen, tåget, glasögonfågeln, körsbärsträden |
+| **Fikapausens saker (3)** | risbollen (hur det känns), tallen (vad som växer), den lilla bron (var djuren är) |
+| **Stora ögonblicket** | en vindpust i körsbärsträden, och rosa blomblad dalar förbi hela rutan: det snöar blommor |
+| **Kärna** | Något vackert kan vara över på en liten stund, och då tittar man noga |
+| **Barnet övar på** | fyra nya ord, snabbt och sakta, rosa, och att titta nära (ringarna runt ögonen, mönstret på karpen) |
+| **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
+| **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
+
+**Det som skiljer den från de andra:** rytmen. Tåget är det snabbaste i hela serien och blomregnet det långsammaste, och de ligger på var sin sida om fikapausen. Färgerna är mörkt trä, röda lyktor, grågrönt vatten, mossgröna klippta buskar och ljus vårhimmel. Det rosa sparas till stopp 4, utom en enda gren hos fågeln.
+
+## Nytt mot 124
+
+- **Något åker ifrån bussen.** Tåget står still när Malin frågar och susar sedan iväg åt vänster på två sekunder. Bussen står kvar.
+- **Det stora ögonblicket har ingen som gör något.** Det är vinden. Nallen sitter still och följer ett blomblad med blicken.
+- **Fågelns ansikte är saken.** De vita ringarna runt ögonen ritas i kod med resten av ansiktet och syns först när fågeln vänder sig.
+
+## Avsteg från `format/regler.md` och receptet
+
+Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya saker och introt utan titelkort. Som i 124: två stopp är saker, ingen härmning, och stopp 4 klipper till utsidan mitt i stoppet.
+
+## Delarna i filmen
+
+Skattade mot 124:s byggda tider, med replikernas längd räknad ur stavelserna. Räknas om med `langder.py` när scenerna byggs.
+
+| Del | Börjar | Längd |
+|---|---|---|
+| Intro | 0:00 | 10 s |
+| Vägen in | 0:10 | 17 s |
+| Stopp 1, karpen | 0:27 | 31 s |
+| Stopp 2, tåget | 0:58 | 31 s |
+| Stopp 3, glasögonfågeln | 1:29 | 32 s |
+| Fikapausen | 2:01 | 80 s |
+| Stopp 4, körsbärsträden | 3:21 | 40 s |
+| Återblick och hej då | 4:01 | 46 s |
+| Prenumerera-kortet | 4:47 | 7 s |
+
+## Raderna
+
+⚓ = samma i varje avsnitt. Nallens ljud och dB-tal är 124:s på samma platser och kollas mot [nallens ljudkarta](../../assets/ljud/effekter/nalle-brum/README.md) när ljudet byggs.
+
+### Intro ⚓, 10 s
+
+Planeten, bussen landar, kritan ritar vägen till Japan, **en röd papperslykta** poppar på ta-da:t med brickan *Tokyo*. Kritövergången i körsbärsrosa. Ingen röst.
+
+### Vägen in ⚓, `rost-1`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| utsidan, helbild: en smal gata med låga hus i mörkt trä, runda klippta buskar, en stenmur och två gatlyktor. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2` |
+| gatan syns helt | 01 *Titta! Bussen har kommit till Tokyo.* | |
+| samma bild | 01b *Tokyo är en jättestor stad i Japan!* | |
+| kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
+| kameran har glidit in genom fönstret | 03 *Vad finns det i Tokyo?* | svagt swoosh |
+| bussen startar | 04 *Nu åker vi!* | `leksakstut-2` |
+
+Inga djur syns här, inga rosa träd och inga röda lyktor.
+
+### Stopp 1, karpen, `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: en trädgård med en damm. Näckrosblad på vattnet, en liten röd bro över dammens smala ände och en tall klippt i runda tussar. **En orange och vit rygg glider under ett näckrosblad.** Bussen bromsar | – | |
+| klipp: detalj på ryggen, som står still under bladet | 05 *Oj! Vem är det där?* | |
+| gisspaus 3 s: karpen simmar fram åt vänster och upp mot ytan | – | vatten som kluckar (lågt) |
+| karpen poppar | 06 *En karp!* | `pop`, `blubb-3` |
+| klipp: närbild. **Karpen sticker upp munnen ur vattnet och gapar**, rund som ett o. Två bubblor | 0,6 s in: 07 *Karpen gapar. Blubb, blubb!* | `blubb-3`, `blubb-4`, sedan `nalle-fniss-4` (−2,7) |
+| klipp: halvbild på dammen. Två karpar till glider förbi under ytan, en röd och vit och en gul med svarta fläckar | 08 *Varje karp har sitt eget mönster.* | |
+| klipp: helbild. Karpen gapar en gång till och sjunker | 10 *Hej då, karpen!* | `blubb-4`, `nalle-hejda-1` (−6,3) |
+| tut, trädgården glider | 11 *Vi åker vidare!* | `leksakstut-2` |
+
+Bron och tallen finns i bilden hela stoppet men nämns inte, de är fikapausens saker. Karpen stannar i vattnet och hoppar inte. Nummer 09 är tomt, som i 124.
+
+### Stopp 2, tåget, `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: gatan går längs en hög banvall med en perrong. **En lång, vit, spetsig nos sticker fram bakom perrongens tak.** Bussen bromsar | – | |
+| klipp: detalj på nosen, som står still | 12 *Hm … en lång, vit nos! Vad är det där?* | |
+| gisspaus 3 s: bussen rullar sakta några meter till, taket glider undan och tåget syns: vitt, med en blå rand och en rad fönster | – | bussen, lågt |
+| tåget poppar | 13 *Ett tåg!* | `pop`, en mjuk tvåtonssignal (ny) |
+| klipp: närbild på nosen från sidan | 14 *Nosen är lång, som en fågelnäbb!* | `nalle-ooo-2` (−16,3) före raden |
+| klipp: helbild. **Tåget glider iväg åt vänster, snabbare och snabbare**, vagn efter vagn, och är borta. Buskarna på banvallen vajar efteråt | när sista vagnen är ute: 15 *Swisch! Tåget är jättesnabbt.* | ett mjukt sus som stiger och klingar av (`sus`), `nalle-wow-2` (−8,6) efter raden |
+| samma bild. Banan är tom, och långt bort hörs signalen en gång till | 16 *Hej då, tåget!* | signalen, lågt, `nalle-hejda-2` (−5,2) |
+| tut, banvallen glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
+
+Tåget åker på sin banvall ovanför gatan och korsar aldrig bussens väg. Ingen syns i fönstren. Det är en ny bild, inte kanalens röda tåg. Nosen ritas lång och spetsig, som på den tågmodell vars nos gjordes efter kungsfiskarens näbb.
+
+### Stopp 3, glasögonfågeln, `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: en trädgårdsmur med en ensam gren över, med några få rosa blommor. **En liten grön fågel sitter på grenen med ryggen mot oss.** Bussen bromsar | – | |
+| klipp: detalj på fågelns rygg och stjärt | 18 *En liten grön fågel! Vem är det där?* | |
+| gisspaus 3 s: fågeln hoppar runt på grenen, ett halvt varv i två små hopp, och står vänd åt vänster | – | `fagel-pip` (lågt) |
+| fågeln poppar | 19 *En glasögonfågel!* | `pop`, `fagel-pip` |
+| klipp: närbild på huvudet. En vit ring runt ögat. Fågeln blinkar | 20 *Den har vita ringar runt ögonen. Som glasögon!* | `nalle-fniss-4` (−2,7) efter raden |
+| klipp: halvbild. **Fågeln sträcker sig fram och sticker näbben i en blomma** | 0,6 s in: 21 *Fågeln dricker ur blomman.* | |
+| klipp: helbild. Fågeln nickar, grenen gungar lite | 22 *Hej då, glasögonfågeln!* | `fagel-pip`, `nalle-hejda-3` (−8,4) |
+| tut, muren glider | 23 *Då åker vi lite till!* | `leksakstut-2` |
+
+Malin säger inte *körsbär* här, och det är en enda gren, inte ett träd. Fågeln är liten, mindre än sparven i 128, och hoppar men flyger inte.
+
+### Fikapausen ⚓, `rost-3-fika`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
+| | 25 *Vill du fika och lära dig mer om Tokyo, nallen?* | |
+| nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
+| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **turkos rullgardin**, kritan ritar risbollen: en rundad trekant med en mörk remsa nertill | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
+| risbollen fylls i | 30 *En risboll!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| risbollen vickar till och står kvar. Nallen slickar sig om munnen | 31 *Riset är mjukt och klibbigt.* | `nalle-nojd-2` (−18,2) |
+| **lila rullgardin**, kritan ritar tallen: en krokig stam och tre runda gröna tussar, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| tallen fylls i | 33 *En tall!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| tussarna gungar mjukt, en i taget. Nallen tittar upp | 34 *Tallen är klippt som små moln.* | `nalle-wow-2` (−8,6) |
+| **ljusblå rullgardin**, kritan ritar den röda bron: en båge med räcke, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| bron fylls i | 36 *En liten bro!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **den lilla karpen simmar under bron**, från höger till vänster | 37 *Under bron simmar karpen.* | `blubb-4` (lågt) |
+| | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
+| rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
+
+Körsbärsträden varken syns eller nämns i pausen. Ingen gul rullgardin, och ingen rosa, så att det rosa sparas.
+
+### Stopp 4, körsbärsträden, det stora ögonblicket, `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: muren tar slut och **hela rutan fylls av rosa**. Bussen bromsar. Nallen lutar sig fram mot rutan | – | `nalle-ooo-3` (−11,7) |
+| klipp: detalj på en gren full av blommor, som står still | 40 *Oj, så rosa! Vad är det där?* | |
+| gisspaus 3 s, helbild: bussen rullar sakta och stannar. Träd efter träd, alla rosa | – | bussen, lågt |
+| träden poppar | 41 *Körsbärsträd!* | `pop`, `nalle-wow-1` (−15,9) |
+| klipp till utsidan, helbild: bussen liten i en allé av rosa träd | 42 *Träden är fulla av rosa blommor.* | |
+| klipp: helbild i bussen. **En vindpust: grenarna vajar, och blomblad lossnar och dalar sakta förbi hela rutan.** Nallen följer ett av dem med blicken. Det landar på fönsterlistens utsida | 1,0 s in: 43 *Oj! Det snöar blommor!* | ett mjukt sus (`sus`, lågt), `nalle-wow-2` (−8,6) efter raden |
+| samma bild, 2 s utan ord. Bladen dalar | – | melodin ensam |
+| klipp till utsidan: marken under träden är rosa av blad, och fler dalar | 44 *Körsbärsträden blommar varje vår.* | |
+| samma bild | 45 *Sedan dalar blommorna ner.* | |
+| klipp: helbild i bussen. De sista bladen dalar, nallen ler | 46 *Hej då, körsbärsträden!* | `nalle-hejda-1` (−6,3) |
+| tut, allén glider | 47 *Snart är vi framme!* | `leksakstut-2` |
+
+Blombladen faller utanför rutan och fastnar aldrig på glaset. De är få och stora, 15–20 åt gången, och faller sakta med en liten svängning, så att bilden blir lugn. Träden är fortfarande rosa när bussen åker.
+
+### Återblick ⚓, `rost-5`
+
+Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Tåget står vid sin perrong.
+
+48 *Oj, vad mycket vi har sett!* · 49 *Karpen.* · 50 *Tåget.* · 51 *Glasögonfågeln.* · 52 *Körsbärsträden.* · 53 *Risbollen.* · 54 *Tallen.* · 55 *Och bron.*
+
+### Framme och hej då ⚓, `rost-5`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar på en gata där **röda papperslyktor hänger på rad**, samma lykta som i introt | 56 *Nu är bussen framme, vid de röda lyktorna!* | `pschhh` |
+| bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
+| klipp närmare: nallen i fönstret ler, med ett rosa blomblad kvar på fönsterlisten | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
+| | 59 *Då säger vi hej då.* | |
+| klipp: helbild. Dammen med karpen, glasögonfågeln på sin gren, tåget på banvallen och ett körsbärsträd. Karpen gapar, fågeln nickar, tåget ger signal och ett blomblad dalar | 60 *Hej då, Tokyo!* | blubb, pip, signalen, lågt |
+| klipp: närbild på nallen, som vinkar | 61 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
+| kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
+
+Lyktorna är släta och röda, utan tecken eller text.
+
+## Rösten
+
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-tokyo/`. 61 rader, 1 877 tecken med taggarna (ca 1 367 utan), räknat som 126, och ungefär 99 s tal.
+
+Lyssna särskilt på *Tokyo* (betoning på *To*), *glasögonfågel* (ett långt ord, ska inte hackas), *körsbärsträd* och *risboll*.
+
+## De sanna sakerna
+
+Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
+
+| Rad | Påstående | Källa |
+|---|---|---|
+| 01b | Tokyo är en jättestor stad | FN:s siffror 2025: 33 miljoner, trea i världen. Därför inte *störst* |
+| 07 | karpar kommer upp till ytan och gapar | Duke Gardens |
+| 08 | ingen karp har samma mönster som en annan | Practical Fishkeeping (en hobbytidning, ingen studie). Mönstret kan ändras när karpen växer, så raden säger inget om hela livet |
+| 14, 15 | snabbtågens nos är lång, och en modells nos gjordes efter kungsfiskarens näbb. Tågen hör till världens snabbaste | Trellis om ingenjören bakom nosen, Railway Gazette 2025 (320 km/h) |
+| 19, 20 | fågeln heter glasögonfågel och har en vit ring runt ögat | Wikipedia. Artens hela namn är längre, *glasögonfågel* är släktets namn och räcker för barn |
+| 21 | glasögonfågeln äter nektar | Wikipedia. Att den gör det just i körsbärs- och plommonblommor står bara i sökträffar |
+| 31 | riset i en risboll är klibbigt, och bollen är ofta en trekant med en remsa sjögräs | Wikipedia om onigiri, Japans jordbruksdepartement |
+| 34 | tallar i japanska trädgårdar klipps i molnform | Royal Horticultural Society om cloud pruning |
+| 37 | trädgårdar i Tokyo har karpdammar med små röda bågbroar | Hotel New Otanis trädgård |
+| 43–45 | körsbärsträden blommar varje vår i ungefär två veckor, och bladen faller som snö | japan-guide.com. *Blomsnö* är ett eget ord på japanska (sökträff) |
+| 56 | röda papperslyktor hänger längs gator i Tokyo | Wikipedia om chōchin. De hänger mest utanför matställen och på festivaler och är inga religiösa föremål |
+
+## Att göra
+
+1. ~~Sannas svar på manuset.~~ Godkänt 27/12.
+2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
+3. **Bygget:** en ny `tokyo.rs` efter `paris.rs`. Blomregnet provas först som en kort bit, för hela resan hänger på att det blir lugnt och vackert.
+4. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 128.
+
+## Regelkoll
+
+- Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
+- Ingen närbild där nallen härmar, och ingen närbild på nallen alls utanför fikapausen och slutet. ✅
+- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
+- Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
+- En sann sak vid varje stopp, se tabellen. ✅
+- Körsbärsträden avslöjas inte före stopp 4 (en ensam gren utan namn vid stopp 3), och lyktorna syns bara i introt och slutet. ✅
+- Karpen och glasögonfågeln har inte varit med i någon tidigare resa eller något tidigare förslag. Sparven är Berlins. ✅
+- Fikapausens tre saker har glidit förbi utan namn: bron och tallen vid karpens damm. **Risbollen har inte synts före pausen:** lägg den på ett fat i ett fönster vid vägen in eller stopp 2 när lagren görs. ⚠️
+- Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Inga tecken eller text på tåg, lyktor och hus, inga maskotar, inga tempel. ✅
+- Malin efter handlingen: 07 och 21 kommer 0,6 s in, 15 när tåget är borta, 43 en sekund in i blomregnet. ✅
+- Namnen: karpen fem gånger med fikapausen (06, 07, 10, 37, 49), körsbärsträden fyra (41, 44, 46, 52). ✅
+- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt karpen vid vattenytan, tåget mot perrongtaket och blombladet som landar på fönsterlisten.

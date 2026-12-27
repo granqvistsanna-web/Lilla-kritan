@@ -1,0 +1,15 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-sparven  [warm] Sparven.
+50-sparvagnen  [warm] Spårvagnen.
+51-vildsvinet  [warm] Vildsvinet.
+52-stenbjornen  [warm] Stenbjörnen.
+53-munken  [warm] Munken.
+54-lindbladet  [warm] Lindbladet.
+55-och-hacken  [warm] Och häcken.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Brandenburger Tor!
+56b-fyra-hastar  [amazed] Högst upp står fyra hästar.
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-berlin  [happy] Hej då, Berlin!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

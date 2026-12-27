@@ -1,0 +1,12 @@
+05-vem-ar-det  [curious] Oj! Vem är det där?
+06-en-karp  [happy] En karp!
+07-karpen-gapar  [playful] Karpen gapar. Blubb, blubb!
+08-eget-monster  [warm] Varje karp har sitt eget mönster.
+10-hej-da-karpen  [happy] Hej då, karpen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-en-lang-vit-nos  [curious] Hm … en lång, vit nos! Vad är det där?
+13-ett-tag  [happy] Ett tåg!
+14-som-en-fagelnabb  [amazed] Nosen är lång, som en fågelnäbb!
+15-taget-ar-jattesnabbt  [playful] Swisch! Tåget är jättesnabbt.
+16-hej-da-taget  [happy] Hej då, tåget!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

@@ -1,0 +1,5 @@
+01-bussen-till-berlin  [happy] Titta! Bussen har kommit till Berlin.
+01b-en-stor-stad  [amazed] Berlin är en stor stad i Tyskland!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-berlin  [curious] Vad finns det i Berlin?
+04-nu-aker-vi  [cheerful] Nu åker vi!

@@ -36,9 +36,12 @@ pub const HAGEN: Plats = Plats { namn: "Hagen", ikon: include_bytes!("../media/a
 pub const MADAGASKAR: Plats = Plats { namn: "Madagaskar", ikon: include_bytes!("../media/baobab.png"), ikon_hb: 458. / 640., karta: [0.628, 0.70], skugga: None };
 /// Paris (124): det höga tornet. Platsen ligger för nära HEMMA, så här börjar bussen i södra Afrika (HEMMA_SYD) och kör norrut (avsnitt/124-bussen-till-paris/intro/bygg.py)
 pub const PARIS: Plats = Plats { namn: "Paris", ikon: include_bytes!("../media/torn.png"), ikon_hb: TORN_HB, karta: [0.478, 0.355], skugga: None };
+/// Köpenhamn (126): de färgade husen vid vattnet. Nära HEMMA som Paris, så bussen börjar i söder (avsnitt/126-bussen-till-kopenhamn/intro/bygg.py)
+pub const KOPENHAMN: Plats = Plats { namn: "Köpenhamn", ikon: include_bytes!("../media/fargade-hus.png"), ikon_hb: HUS_HB, karta: [0.501, 0.325], skugga: None };
+const HUS_HB: f32 = 747. / 1000.;
 const TORN_HB: f32 = 900. / 525.;
 const HEMMA_SYD: [f32; 2] = [0.545, 0.77];
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "paris" => PARIS, _ => SAVANNEN } }
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "paris" => PARIS, "kopenhamn" => KOPENHAMN, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -150,7 +153,7 @@ impl Intro {
         let mut sc = Scene::new();
         sc.add(Node::light(Light::hemisphere(Rgb::WHITE, Rgb::hex(0xF4EDE4), 2.3)));
         sc.add(Node::light(Light::sun(Rgb::hex(0xFFF6E6), 1.3, vec3(-2.5, 4.5, 3.5))));
-        let (a, b) = (punkt(if plats.namn == "Paris" { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
+        let (a, b) = (punkt(if ["Paris", "Köpenhamn"].contains(&plats.namn) { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
         let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");

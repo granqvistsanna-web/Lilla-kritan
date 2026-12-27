@@ -1,0 +1,14 @@
+18-en-liten-gron-fagel  [curious] En liten grön fågel! Vem är det där?
+19-en-glasogonfagel  [happy] En glasögonfågel!
+20-som-glasogon  [playful] Den har vita ringar runt ögonen. Som glasögon!
+21-dricker-ur-blomman  [warm] Fågeln dricker ur blomman.
+22-hej-da-glasogonfageln  [happy] Hej då, glasögonfågeln!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-sa-rosa  [amazed] Oj, så rosa! Vad är det där?
+41-korsbarstrad  [happy] Körsbärsträd!
+42-fulla-av-rosa-blommor  [warm] Träden är fulla av rosa blommor.
+43-det-snoar-blommor  [amazed] Oj! Det snöar blommor!
+44-blommar-varje-var  [warm] Körsbärsträden blommar varje vår.
+45-dalar-blommorna-ner  [warm] Sedan dalar blommorna ner.
+46-hej-da-korsbarstraden  [happy] Hej då, körsbärsträden!
+47-snart-framme  [cheerful] Snart är vi framme!

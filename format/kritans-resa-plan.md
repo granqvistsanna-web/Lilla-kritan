@@ -470,8 +470,8 @@ Sanna 26/12: *"kritan reser länder maybe like paris in france, copenhagen in de
 | 14 | **Bussen till Paris** (124, byggd) | duvan, katten, karusellen, Eiffeltornet ★ | får inte plats i rutan: tre klipp uppåt | croissanten, kastanjen, fönstret | tornet |
 | 15 | **Bussen till Köpenhamn** ([126](../avsnitt/126-bussen-till-kopenhamn/manus.md), manus skrivet 26/12) | måsen, cykeln, svanen, bron ★ | vägen lyfter sig: bron öppnas för en båt | wienerbrödet, prästkragen, svanboet | de färgade husen vid vattnet |
 | 16 | **Bussen till Stockholm** ([127](../avsnitt/127-bussen-till-stockholm/manus.md), manus skrivet 26/12) | koltrasten, Globen, bävern, färjan ★ | bussen åker båt | kanelbullen, smultronen, bäverhyddan | Stadshuset |
-| 17 | **Bussen till Berlin** | sparven, Brandenburger Tor, vildsvinet, stenbjörnen ★ | nallen möter en nalle som inte vinkar tillbaka | munken, lindbladet, häcken | porten |
-| 18 | **Bussen till Tokyo** | karpen, tåget, glasögonfågeln, körsbärsträden ★ | det snöar blommor | risbollen, bladet, den lilla bron | en röd papperslykta |
+| 17 | **Bussen till Berlin** (128, manus godkänt 27/12) | sparven, spårvagnen, vildsvinet, stenbjörnen ★ | nallen möter en nalle som inte vinkar tillbaka | munken, lindbladet, häcken | porten (Brandenburger Tor, också slutplatsen) |
+| 18 | **Bussen till Tokyo** (129, manus godkänt 27/12) | karpen, tåget, glasögonfågeln, körsbärsträden ★ | det snöar blommor | risbollen, tallen, den lilla bron | en röd papperslykta |
 | 19 | **Bussen till Washington** | tvättbjörnen, Vita huset, gåsen, monumentet ★ | spegelbilden: stenen står en gång till i vattnet | pannkakan, pumpan, trädet med hål | Vita huset |
 | 20 | **Bussen till Brasilia** | tukanen, katedralen, bron, kapybaran ★ | fåglarna landar på kapybaran (lånat från förslag 13) | ostbrödet, mangon, sjön | katedralen |
 | 21 | **Bussen till Kapstaden** (Sannas val 26/12) | pärlhönan, fyren, klippgrävlingen, Taffelberget ★ | vädret gör något: molnet lägger sig som en duk över berget | skorpan, blomman, stenen | det platta berget |
@@ -534,6 +534,8 @@ De har glidit förbi utan namn: wienerbrödet i ett bagerifönster, prästkragar
 
 ### 17 · Bussen till Berlin
 
+**Manuset är skrivet 2026-12-27 som [avsnitt 128](../avsnitt/128-bussen-till-berlin/manus.md) och godkänt av Sanna samma dag, och filmen byggs. Manuset gäller där det skiljer sig från tabellerna här:** spårvagnen är stopp 2 (*I Berlin är spårvagnarna gula!*) och porten är slutplatsen med raden om hästarna, vildsvinet har inga ungar (svanen i 126 har redan ungar), och efter källkollen heter det *I Berlin bor det vildsvin!* och *Här gömmer sig sparvarna.*
+
 *"Berlin är en stor stad i Tyskland!"* Lindar i ljusgrönt, sandfärgad sten, tegelrött, grå gatsten och en stor grön park. Snurran i lindgrönt.
 
 | Stopp | Delen som syns först | Det som händer | Malin |
@@ -556,6 +558,8 @@ Det här är enda stället där Malin frågar *"Vem är det där?"* om en sak. D
 **Att tänka på:** stenbjörnen är en enkel sittande björn på en sockel, grå och omålad. De målade björnstatyerna med armarna i vädret är ett skyddat konstprojekt, och gubben i trafikljuset är ett varumärke: ingen av dem är med. Grisen finns i 108, men vildsvinet räknar jag som ett nytt djur. Lyssna på *Brandenburger Tor* i tagningen.
 
 ### 18 · Bussen till Tokyo
+
+**Manuset är skrivet 2026-12-27 som [avsnitt 129](../avsnitt/129-bussen-till-tokyo/manus.md) och godkänt av Sanna samma dag, och filmen byggs. Manuset gäller där det skiljer sig från tabellerna här:** tallen klippt som små moln ersätter ginkgobladet (Berlin har redan ett blad som ser ut som något), karpens sanna sak är *Varje karp har sitt eget mönster.*, tåget står vid en perrong när Malin frågar och susar sedan iväg, och blomregnet är det stora ögonblicket.
 
 *"Tokyo är en stor stad i Japan!"* Körsbärsrosa, röda papperslyktor längs gatan, mörkt trä, grågrönt vatten, ljus vårhimmel. Snurran i körsbärsrosa.
 
@@ -672,7 +676,9 @@ De har glidit förbi utan namn: skorpan på ett fat i ett fönster, blommorna i 
 1. ~~Pretoria eller Kapstaden?~~ Kapstaden (Sanna 26/12).
 2. **Får Brasilia ta tukanen och kapybaran** från förslaget Sydamerika?
 3. **Vilka två byggs först?** (Förslag: Köpenhamn och Stockholm.)
-4. Köpenhamn: bron eller svanens ungar som stora ögonblicket? Tokyo: blomregnet eller tåget?
+4. ~~Köpenhamn: bron eller svanens ungar som stora ögonblicket?~~ Bron (manuset godkänt 27/12). Tokyo: blomregnet eller tåget? (Manuset 129 är skrivet med blomregnet.)
+6. ~~Berlin (128): går det bra att porten är slutplatsen och spårvagnen tar dess stopp?~~ Ja (manuset godkänt 27/12).
+7. Tokyo (129): röda lyktor eller berget Fuji där bussen är framme?
 5. Stockholm: Globen eller Stadshuset vid stopp 2?
 
 ---

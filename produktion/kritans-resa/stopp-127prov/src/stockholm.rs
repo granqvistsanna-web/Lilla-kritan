@@ -99,15 +99,15 @@ pub const SANG: f64 = 3.6;
 const FAKTA: f64 = SANG + R07 + 0.5;
 
 /// färjans tider: rampen fälls (från, till), bussen rullar ombord (från, till), inne på färjan, ut igen mellan öarna, in igen, framme vid nästa kaj, bussen rullar av (från, till)
-pub struct Resa { pub u1: f64, pub ramp: [f64; 2], pub ombord: [f64; 2], pub u2: f64, pub m43: f64, pub u3: f64, pub m44: f64, pub m45: f64, pub u4: f64, pub framme: f64, pub av: [f64; 2] }
-pub fn resa(t: &Tider) -> Resa {
+pub(crate) struct Resa { pub u1: f64, pub ramp: [f64; 2], pub ombord: [f64; 2], pub u2: f64, pub m43: f64, pub u3: f64, pub m44: f64, pub m45: f64, pub u4: f64, pub framme: f64, pub av: [f64; 2] }
+pub(crate) fn resa(t: &Tider) -> Resa {
     let u1 = t.vem + R40 + 3.; let ramp = [u1 + 0.35, u1 + 1.95]; let ombord = [t.handl, t.handl + 3.6]; let u2 = ombord[1] + 0.8; let m43 = u2 + 0.9; let u3 = m43 + R43 + 2.9;
     let m44 = u3 + 0.6; let m45 = m44 + R44 + 0.9; let u4 = m45 + R45 + 1.7; let framme = u4 + 3.0; let av = [framme + 0.5, framme + 4.]; Resa { u1, ramp, ombord, u2, m43, u3, m44, m45, u4, framme, av }
 }
 /// 0: ombordkörningen, 1: färjan mellan öarna, None = inne i bussen
-pub fn utifran(tt: &Tider, t: f64) -> Option<usize> { let r = resa(tt); let t = t + 1e-3; if t >= r.u1 && t < r.u2 { Some(0) } else if t >= r.u3 && t < r.u4 { Some(1) } else { None } }
+pub(crate) fn utifran(tt: &Tider, t: f64) -> Option<usize> { let r = resa(tt); let t = t + 1e-3; if t >= r.u1 && t < r.u2 { Some(0) } else if t >= r.u3 && t < r.u4 { Some(1) } else { None } }
 /// hur mycket bilden inne i bussen gungar på färjan (px, + nedåt): 4 s per gungning, tonas in när färjan lägger ut och ut innan den lägger till
-pub fn gungning(tt: &Tider, t: f64) -> f64 { let r = resa(tt); 5. * (TAU * (t - r.u2) / 4.).sin() * mjuk((t - r.u2 - 0.2) / 1.5) * (1. - mjuk((t - r.framme + 1.2) / 1.6)) }
+pub(crate) fn gungning(tt: &Tider, t: f64) -> f64 { let r = resa(tt); 5. * (TAU * (t - r.u2) / 4.).sin() * mjuk((t - r.u2 - 0.2) / 1.5) * (1. - mjuk((t - r.framme + 1.2) / 1.6)) }
 
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker;

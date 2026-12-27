@@ -1,12 +1,10 @@
 # Mix 9 – Mix på bondgården – text till YouTube
 
-**Utkast 13 (27/12, Sanna: *"in the farm mix remove the blomma from gissa"*): byggt som `mix-9-utkast-13.mp4`, 52:31, inte uppladdat.** Gissa blomman är borta, allt annat är samma bildrutor som utkast 12. Beskrivningen och kapitlen nedan gäller utkast 13. På YouTube ligger fortfarande utkast 12 med sin text (samma text, med "en blomma" och kapitlet 11:27 Gissa teckningen: något som växer, och alla tider efter det 20 s senare). YouTube kan inte byta fil: utkast 13 blir en ny uppladdning med samma datum, och FGHkBi5SUsI sätts då till privat.
+**Uppladdad 2026-12-27 kl. 08:15: https://youtu.be/PHH1R1E2pCQ, schemalagd 5 jan 2027 kl. 12:00.** Sanna 27/12: *"in the farm mix remove the blomma from gissa"* och sedan *"ladda upp utkast 13 på youtube"*. Fil: `mix-9-utkast-13.mp4` (52:31): utkast 12 utan Gissa blomman, och jublet efter de två pusslen klingar ut (`jubel.sh`). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` ("50 min"). Titel, text, taggar, språk, barninställning, de tre spellistorna, datum och tid är lästa tillbaka i Studio. Texten nedan är den som ligger på videon. När det här skrevs bearbetade YouTube filmen och synligheten stod som "Väntar", med 5 jan. 2027 12:00 i schemat. Inga undertexter är uppladdade.
 
-**Uppladdad 2026-12-27: https://youtu.be/FGHkBi5SUsI, schemalagd 5 jan 2027 kl. 12:00.** Sanna 27/12: *"bondgrd mix godkänd ladda upp på yotube"*. Fil: `mix-9-utkast-12.mp4` (52:51). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` ("50 min"). Titel, text, taggar, språk, barninställning, de tre spellistorna, datum och tid är lästa tillbaka i Studio. Texten nedan är den som ligger på videon (077 börjar 35:29 enligt `kapitel.txt`, inte 35:30).
-
-När det här skrevs bearbetade YouTube fortfarande filmen och synligheten stod som "Väntar", med 5 jan. 2027 12:00 ifyllt i schemat. Inga undertexter är uppladdade.
-
-Den gamla, https://youtu.be/j0ZfNuyFULk (`mix-9.mp4`, utkast 8, 50:19), är privat utan schema och togs ur spellistorna 27/12. Den var redan privat utan schema när den nya laddades upp. Den är inte raderad.
+Tidigare uppladdningar, båda privata utan schema och ute ur spellistorna, inte raderade:
+- https://youtu.be/FGHkBi5SUsI: utkast 12 (52:51, med Gissa blomman), uppladdad och schemalagd 27/12 på morgonen (Sanna: *"bondgrd mix godkänd ladda upp på yotube"*), privat sedan utkast 13 kom upp.
+- https://youtu.be/j0ZfNuyFULk: `mix-9.mp4` (utkast 8, 50:19). Den var redan privat utan schema 27/12.
 
 ## Den gamla uppladdningen
 

@@ -1,0 +1,18 @@
+warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/QTKit.framework/QTKit.tbd': tapi error: missing required architecture arm64 in file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/Versions/A/QTKit.tbd
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+rendering 300 frames
+frames 30/300 (10%) 0.5s
+frames 60/300 (20%) 0.8s
+frames 90/300 (30%) 1.0s
+frames 120/300 (40%) 1.2s
+frames 150/300 (50%) 1.5s
+frames 180/300 (60%) 1.7s
+frames 210/300 (70%) 1.9s
+frames 240/300 (80%) 2.1s
+frames 270/300 (90%) 2.4s
+frames 300/300 (100%) 2.7s
+encoding audio
+wrote ../film/intro-bondgarden.mp4 in 12.8s
+../film/intro-bondgarden.mp4 frames 0..300 (0.00s..10.00s) 1920x1080 in 12.8s

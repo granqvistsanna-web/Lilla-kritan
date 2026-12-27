@@ -1,6 +1,6 @@
 //! 126 Bussen till Köpenhamn, skarvarna (som paris_vag.rs): de fyra stoppen på samma sträcka och klocka. Mellan svanen och bron ligger fikapausen
 //! (../../nalle-flow/fika, PLATS=kopenhamn). Vägen in: STOPP=vagen-in-kopenhamn, GLID=1. Brons två raka klipp utifrån ritas här, med bussen ur vägen in.
-use crate::{bump, gulkrita, kopenhamn::*, kopenhamn_matt::*, mjuk, paris::{defs, skugga, stall}, tona_in, StoppFilm, Tider, HEIGHT, WIDTH};
+use crate::{bump, gulkrita, kopenhamn::*, kopenhamn_matt::*, mjuk, paris::{defs, skugga}, tona_in, StoppFilm, Tider, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -28,7 +28,7 @@ const KLAFF: f64 = 0.337;
 const KAJ_Z: [f32; 2] = [0.15, -0.2];
 const BUSS_X: f32 = -0.62;
 const BOM_X: f64 = -0.262;
-const BAT_H: f64 = 0.5;
+const BAT_H: f64 = 0.47;
 /// så långt upp går halvorna, och så långt upp ligger den vänstra när bussen kommer (grader)
 const OPPEN: f64 = 62.;
 const GLIPA: f64 = 4.5;
@@ -38,7 +38,7 @@ fn vinkel(tt: &Tider, t: f64) -> [f64; 2] { let b = bron(tt.vem); let k = |a: [f
 fn baten(tt: &Tider, t: f64) -> Option<[f64; 2]> {
     let b = bron(tt.vem); let u = (t - b.bat[0]) / (b.bat[1] - b.bat[0]); if !(0. ..=1.6).contains(&u) { return None; }
     // punkterna längs vägen, mjukt emellan (Catmull-Rom)
-    const P: [[f64; 3]; 7] = [[0., 1.35, 0.42], [0.24, 0.42, 0.38], [0.42, 0.13, 0.12], [0.56, 0.10, -0.3], [0.78, 0.02, -1.5], [1., -0.25, -2.6], [1.6, -1.3, -3.6]];
+    const P: [[f64; 3]; 7] = [[0., 1.35, 0.42], [0.24, 0.42, 0.38], [0.42, 0.15, 0.12], [0.56, 0.13, -0.3], [0.78, 0.04, -1.5], [1., -0.25, -2.6], [1.6, -1.3, -3.6]];
     let i = P.windows(2).position(|w| u <= w[1][0]).unwrap_or(5); let v = (u - P[i][0]) / (P[i + 1][0] - P[i][0]);
     let k = |a: usize| { let p = |j: usize| P[j][a]; let d = |j: usize| if j == 0 { (p(1) - p(0)) / (P[1][0] - P[0][0]) } else if j == 6 { (p(6) - p(5)) / (P[6][0] - P[5][0]) } else { (p(j + 1) - p(j - 1)) / (P[j + 1][0] - P[j - 1][0]) };
         let l = P[i + 1][0] - P[i][0]; let (v2, v3) = (v * v, v * v * v); (2. * v3 - 3. * v2 + 1.) * p(i) + (v3 - 2. * v2 + v) * l * d(i) + (-2. * v3 + 3. * v2) * p(i + 1) + (v3 - v2) * l * d(i + 1) };
@@ -91,9 +91,9 @@ impl Kopenhamn {
         let torn = |x: f64, h: f64| { let p = px(x, 0., -0.17); fframes::svgr!(<g>{skugga(p[0], p[1], 0.42 * h * p[2] * BROTORN.1, 0.9)}{bild(BROTORN, p[0], p[1] + 3., h * p[2], x > 0., ctx)}</g>) };
         let bat = baten(tt, t).filter(|_| n == 1); let bat_z = bat.map_or(9., |q| q[1]);
         let baten = bat.map(|[x, z]| { let p = px(x, YTA, z as f32); let h = BAT_H * p[2]; let g = 0.006 * p[2] * (TAU * t / 3.1).sin(); let r = 0.8 * (TAU * t / 4.3).sin();
-            let form = fframes::svgr!(<g transform={format!("rotate({r:.2} {:.1} {:.1})", p[0], p[1])}>{bild(SEGELBAT, p[0], p[1] + 0.045 * h + g, h, false, ctx)}</g>); let k = (1. - mjuk((t - b.bat[1] - 3.) / 1.)).max(0.); fframes::svgr!(<g opacity={k}>{flyter("bro-bat", t, p[0], p[1], 0.33 * h * SEGELBAT.1, 0.1 * p[2], form)}</g>) });
-        let bom = |lyft: f64| { let p = px(BOM_X, 0., 0.05); let h = 0.14 * p[2]; let w = h * BOM.1; let (vx, vy) = ((BOM_VRID[0] - 0.5) * w, -(1. - BOM_VRID[1]) * h);
-            fframes::svgr!(<g transform={format!("translate({:.1} {:.1})", p[0] - (BOM_VRID[0] - 0.5) * w, p[1])}>{skugga(vx, 0., 0.03 * p[2], 0.9)}{bild(BOM_STOLPE, 0., 0., h, false, ctx).clone()}<g transform={format!("rotate({lyft:.2} {vx:.1} {vy:.1})")}>{bild(BOM_ARM, 0., 0., h, false, ctx)}</g></g>) };
+            let form = fframes::svgr!(<g transform={format!("rotate({r:.2} {:.1} {:.1})", p[0], p[1])}>{bild(SEGELBAT, p[0], p[1] + 0.07 * h + g, h, false, ctx)}</g>); let k = (1. - mjuk((t - b.bat[1] - 3.) / 1.)).max(0.); fframes::svgr!(<g opacity={k}>{flyter("bro-bat", t, p[0], p[1], 0.33 * h * SEGELBAT.1, 0.1 * p[2], form)}</g>) });
+        let bom = |lyft: f64| { let p = px(BOM_X, 0., 0.05); let h = 0.14 * p[2]; let w = h * BOM_ARM.1; let (vx, vy) = ((BOM_VRID[0] - 0.5) * w, -(1. - BOM_VRID[1]) * h);
+            fframes::svgr!(<g transform={format!("translate({:.1} {:.1})", p[0] - (BOM_VRID[0] - 0.5) * w, p[1])}>{skugga(vx, 0., 0.03 * p[2], 0.9)}<g transform={format!("rotate({lyft:.2} {vx:.1} {vy:.1})")}>{bild(BOM_ARM, 0., 0., h, false, ctx)}</g>{bild(BOM_STOLPE, 0., 0., h, false, ctx)}</g>) };
         let lyft = 74. * mjuk((t - b.inn + 0.75) / 0.7);
         let buss = if n == 0 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: BUSS_X, hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
         let langt: Vec<Svgr<'a>> = if n == 0 { vec![] } else { [(300., 78.), (1560., 66.)].iter().map(|&(x, h)| bild(HUS_LANGT, x, hor + 5., h, false, ctx)).collect() };

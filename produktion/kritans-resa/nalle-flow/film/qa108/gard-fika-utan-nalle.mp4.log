@@ -1,0 +1,14 @@
+rendering 2872 frames
+frames 288/2872 (10%) 5.5s
+frames 575/2872 (20%) 19.2s
+frames 862/2872 (30%) 26.1s
+frames 1149/2872 (40%) 30.0s
+frames 1436/2872 (50%) 34.5s
+frames 1724/2872 (60%) 38.2s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 2011/2872 (70%) 43.7s
+frames 2298/2872 (80%) 49.1s
+frames 2585/2872 (90%) 61.1s
+frames 2872/2872 (100%) 66.1s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/gard/../plattor/gard-fika-utan-nalle.mp4 in 68.5s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/gard/../plattor/gard-fika-utan-nalle.mp4 frames 0..2872 (0.00s..95.73s) 1920x1080 in 68.5s
