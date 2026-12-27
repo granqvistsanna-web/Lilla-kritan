@@ -1,5 +1,5 @@
 {
- "at": 1798402886,
+ "at": 1798402918,
  "jobb": [
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
@@ -120,6 +120,11 @@
    "start": 1798402738,
    "slut": 1798402863,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798402918
   }
  ]
 }
