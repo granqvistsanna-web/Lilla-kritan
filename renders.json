@@ -1,5 +1,5 @@
 {
- "at": 1798357062,
+ "at": 1798357072,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
-   "koad": 1798356228
+   "koad": 1798356228,
+   "start": 1798357071
   },
   {
    "text": "produktion/kritans-resa/",
