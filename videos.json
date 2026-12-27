@@ -25113,9 +25113,11 @@
   "duration": 40.0,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/en/kaninen-frukost-3-tittut-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 022-2 stående: Uh-oh! Where's the bunny? 🐰🥪 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-04 12:00",
+  "youtube": "https://youtube.com/shorts/qVKiCJZ54-I"
  },
  "JP-short-022-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-3-en-1226-1002.mp4",
