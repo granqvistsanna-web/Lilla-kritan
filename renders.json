@@ -1,5 +1,5 @@
 {
- "at": 1798406987,
+ "at": 1798406988,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -145,7 +145,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
-   "koad": 1798406986
+   "koad": 1798406986,
+   "start": 1798406986
   }
  ]
 }
