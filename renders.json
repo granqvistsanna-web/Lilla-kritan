@@ -1,5 +1,5 @@
 {
- "at": 1798400881,
+ "at": 1798400922,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -23,14 +23,6 @@
    "koad": 1798397771,
    "start": 1798398403,
    "slut": 1798398813,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798398320,
-   "start": 1798398621,
-   "slut": 1798398725,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798400879,
-   "start": 1798400879
+   "start": 1798400879,
+   "slut": 1798400921,
+   "kod": 0
   }
  ]
 }
