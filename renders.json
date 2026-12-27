@@ -1,5 +1,5 @@
 {
- "at": 1798413498,
+ "at": 1798413521,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798411578,
    "start": 1798411879,
    "slut": 1798412393,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798411606,
-   "start": 1798411922,
-   "slut": 1798411982,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798412676,
-   "start": 1798413248
+   "start": 1798413248,
+   "slut": 1798413521,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
