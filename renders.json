@@ -1,14 +1,6 @@
 {
- "at": 1798361829,
+ "at": 1798361840,
  "jobb": [
-  {
-   "text": "omgang1.sh",
-   "vad": "render",
-   "koad": 1798360421,
-   "start": 1798360421,
-   "slut": 1798360823,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798361827,
-   "start": 1798361827
+   "start": 1798361827,
+   "slut": 1798361840,
+   "kod": 1
   }
  ]
 }
