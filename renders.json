@@ -1,14 +1,6 @@
 {
- "at": 1798406859,
+ "at": 1798406866,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798405398,
-   "start": 1798405413,
-   "slut": 1798405975,
-   "kod": 0
-  },
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
    "vad": "render",
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/prenumerera/ny/prenumerera-kvall.mp4",
    "vad": "render",
    "koad": 1798406642,
-   "start": 1798406853
+   "start": 1798406853,
+   "slut": 1798406866,
+   "kod": 0
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
