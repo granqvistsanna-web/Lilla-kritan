@@ -1,5 +1,5 @@
 {
- "at": 1798375256,
+ "at": 1798375334,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798370135,
    "slut": 1798370487,
    "kod": 1
-  },
-  {
-   "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
-   "vad": "render",
-   "koad": 1798370169,
-   "start": 1798370170,
-   "slut": 1798370290,
-   "kod": 0
   },
   {
    "text": "rendera-kopenhamn.sh",
@@ -141,7 +133,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798375041,
-   "start": 1798375041
+   "start": 1798375041,
+   "slut": 1798375333,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg9.mp4",
