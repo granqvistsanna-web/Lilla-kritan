@@ -1,14 +1,6 @@
 {
- "at": 1798372474,
+ "at": 1798372595,
  "jobb": [
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798364880,
-   "start": 1798365791,
-   "slut": 1798367758,
-   "kod": 0
-  },
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798371995,
-   "start": 1798371996
+   "start": 1798371996,
+   "slut": 1798372594,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
