@@ -1,5 +1,5 @@
 {
- "at": 1798350930,
+ "at": 1798351002,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/gard",
@@ -23,14 +23,6 @@
    "koad": 1798309745,
    "start": 1798309956,
    "slut": 1798310035,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon-c-v4.mp4",
-   "vad": "render",
-   "koad": 1798309842,
-   "start": 1798309842,
-   "slut": 1798309940,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
    "vad": "render",
    "koad": 1798350375,
-   "start": 1798350375
+   "start": 1798350375,
+   "slut": 1798351001,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh",
