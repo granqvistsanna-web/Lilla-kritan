@@ -1,5 +1,5 @@
 {
- "at": 1798402385,
+ "at": 1798402428,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -7,14 +7,6 @@
    "koad": 1798393478,
    "start": 1798400798,
    "slut": 1798400845,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798400090,
-   "start": 1798400346,
-   "slut": 1798400465,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "prov.sh",
    "vad": "render",
    "koad": 1798402158,
-   "start": 1798402384
+   "start": 1798402384,
+   "slut": 1798402428,
+   "kod": 0
   },
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
