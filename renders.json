@@ -1,5 +1,5 @@
 {
- "at": 1798377637,
+ "at": 1798377642,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -135,7 +135,8 @@
   {
    "text": "rendera-berlin.sh",
    "vad": "render",
-   "koad": 1798376511
+   "koad": 1798376511,
+   "start": 1798377642
   },
   {
    "text": "rendera-stockholm.sh",
