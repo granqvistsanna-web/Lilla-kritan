@@ -1,5 +1,5 @@
 {
- "at": 1798373980,
+ "at": 1798374945,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798367758,
    "slut": 1798369872,
    "kod": 1
-  },
-  {
-   "text": "fore-efter.sh",
-   "vad": "render",
-   "koad": 1798369098,
-   "start": 1798369159,
-   "slut": 1798369189,
-   "kod": 0
   },
   {
    "text": "kort104.sh",
@@ -125,7 +117,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798373465,
-   "start": 1798373796
+   "start": 1798373796,
+   "slut": 1798374943,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
