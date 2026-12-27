@@ -1,5 +1,5 @@
 {
- "at": 1798387203,
+ "at": 1798387209,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -121,7 +121,8 @@
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
-   "koad": 1798385673
+   "koad": 1798385673,
+   "start": 1798387207
   },
   {
    "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
