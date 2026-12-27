@@ -1,5 +1,5 @@
 {
- "at": 1798406305,
+ "at": 1798406333,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -142,6 +142,11 @@
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798406304
+  },
+  {
+   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
+   "vad": "render",
+   "koad": 1798406332
   }
  ]
 }
