@@ -1,18 +1,10 @@
 {
- "at": 1798385276,
+ "at": 1798385474,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
-   "vad": "render",
-   "koad": 1798380434,
-   "start": 1798383355,
-   "slut": 1798383689,
-   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +122,9 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798383386,
-   "start": 1798385125
+   "start": 1798385125,
+   "slut": 1798385473,
+   "kod": 0
   },
   {
    "text": "qa-film.sh",
