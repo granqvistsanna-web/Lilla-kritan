@@ -1,19 +1,11 @@
 {
- "at": 1798370172,
+ "at": 1798370290,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798362756,
    "start": 1798363956,
-   "slut": 1798364574,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798363040,
-   "start": 1798364121,
    "slut": 1798364574,
    "kod": 0
   },
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
    "vad": "render",
    "koad": 1798370169,
-   "start": 1798370170
+   "start": 1798370170,
+   "slut": 1798370290,
+   "kod": 0
   }
  ]
 }
