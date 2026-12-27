@@ -25160,9 +25160,11 @@
   "duration": 46.0,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/en/bjornen-hander-4-klapp-klapp-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-4 stående: Clap, clap, clap! Wet paws 👏🐻 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-01 12:00",
+  "youtube": "https://youtube.com/shorts/1ymBgvQdjSQ"
  },
  "JP-short-024-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-1-en-1226-1003.mp4",
