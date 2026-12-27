@@ -25953,5 +25953,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/f/film/abc-vaska-f-snabb.mp4",
   "status": "pagar",
   "name": "ABC väska F"
+ },
+ "ABC-g4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-g4-1228-0042.mp4",
+  "duration": 278.1,
+  "rendered": "2026-12-28 00:42 (textremsa i stället för röst, väntar på Malins repliker)",
+  "file": "produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-snabb.mp4",
+  "status": "pagar",
+  "name": "ABC väska G"
  }
 }
