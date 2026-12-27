@@ -1,5 +1,5 @@
 {
- "at": 1798410808,
+ "at": 1798410811,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092.mp4",
    "vad": "render",
-   "koad": 1798410344
+   "koad": 1798410344,
+   "start": 1798410811
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
