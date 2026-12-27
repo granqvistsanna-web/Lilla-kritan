@@ -1,5 +1,5 @@
 {
- "at": 1798397502,
+ "at": 1798397506,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -17,14 +17,6 @@
    "koad": 1798394563,
    "start": 1798395724,
    "slut": 1798396580,
-   "kod": 0
-  },
-  {
-   "text": "rendera-brasilia.sh",
-   "vad": "render",
-   "koad": 1798395639,
-   "start": 1798396319,
-   "slut": 1798396353,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798397168,
-   "start": 1798397334
+   "start": 1798397334,
+   "slut": 1798397506,
+   "kod": 0
   },
   {
    "text": "rendera-brasilia.sh",
