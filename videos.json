@@ -25571,5 +25571,13 @@
   "file": "produktion/da2/dinon-vill-bada/introljud-prov.mp4",
   "status": "arkiv",
   "name": "Dinoland 5: ljudet vid 0:07 (prov)"
+ },
+ "077-en-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/077-en-ny-1227-1543.mp4",
+  "duration": 287.9,
+  "rendered": "2026-12-27 15:44 (Rättad som den svenska 27/12. Ingen mjölk ritad på hinken, och \"Squirt, squirt… milk!\" är borta, så 2:09–2:21 är utan berättare. Nya bilder från den svenska: närbild på mjölkningen 2:10–2:15 och hela leoparden vid \"Bye, bucket!\". Katten hoppar inte längre bakåt vid 3:16. Samma röst och samma tider som förut.)",
+  "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-en-qa3.mp4",
+  "status": "granska",
+  "name": "077 Milking the Cow in the Book (EN, rättad, i Rust)"
  }
 }
