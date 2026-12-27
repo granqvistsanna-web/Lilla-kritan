@@ -1,5 +1,5 @@
 {
- "at": 1798379354,
+ "at": 1798379356,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798375639,
    "start": 1798376136,
    "slut": 1798376374,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798375660,
-   "start": 1798376188,
-   "slut": 1798376309,
    "kod": 0
   },
   {
@@ -161,7 +153,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken --en",
    "vad": "sätter ihop",
    "koad": 1798378425,
-   "start": 1798378666
+   "start": 1798378666,
+   "slut": 1798379355,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
