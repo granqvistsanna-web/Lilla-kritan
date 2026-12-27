@@ -1,5 +1,5 @@
 {
- "at": 1798371110,
+ "at": 1798371737,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -120,6 +120,11 @@
    "start": 1798371063,
    "slut": 1798371109,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
+   "vad": "render",
+   "koad": 1798371736
   }
  ]
 }
