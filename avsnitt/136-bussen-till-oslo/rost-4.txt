@@ -1,0 +1,14 @@
+18-tva-oron  [curious] Oj, två stora öron! Vem är det där?
+19-ett-radjur  [happy] Ett rådjur!
+20-krafsar-i-snon  [warm] Rådjuret krafsar i snön.
+21-grona-blad  [amazed] Under snön finns det gröna blad!
+22-hej-da-radjuret  [happy] Hej då, rådjuret!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-lang-vit-bage  [curious] Oj, en lång, vit båge! Vad är det där?
+41-en-hoppbacke  [happy] En hoppbacke!
+42-holmenkollen  [warm] Den heter Holmenkollen.
+43-langt-pa-skidor  [playful] Här hoppar man jättelångt på skidor!
+44-lamporna-tands  [amazed] Titta! Lamporna tänds.
+45-hela-backen-lyser  [warm] Nu lyser hela backen.
+46-hej-da-hoppbacken  [happy] Hej då, hoppbacken!
+47-snart-framme  [cheerful] Snart är vi framme!

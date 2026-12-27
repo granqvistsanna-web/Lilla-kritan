@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""130: lägger Washingtons lager, dockorna och fikans saker i media/ som washington-*.png och washington.jpg, och skriver src/washington_matt.rs och src/washington-rutor.json (python3 klipp-washington.py --media).
-Utan --media hamnar allt i avsnitt/130-bussen-till-washington/lager/media/: inget får läggas i stopp/media/ förrän huvudsessionen har släppt byggena (27/12), för allt där bakas in i paketet.
+"""130: lägger Washingtons lager, dockorna och fikans saker i media-b/ som washington-*.png och washington.jpg, och skriver src/washington_matt.rs och src/washington-rutor.json (python3 klipp-washington.py --media).
+Utan --media hamnar allt i avsnitt/130-bussen-till-washington/lager/media/: inget får läggas i stopp/media-b/ (130–132, se ../media-b.sh) förrän huvudsessionen har släppt byggena, för allt där bakas in i programmet.
 Som klipp-kopenhamn.py: varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering."""
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/130-bussen-till-washington'; L = A / 'lager'; M = Path(__file__).parent / 'media'; F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
+R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/130-bussen-till-washington'; L = A / 'lager'; M = Path(__file__).parent / 'media-b'; F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
 SKARPT = '--media' in sys.argv; RIKTIG = M
 if not SKARPT: M = F = L / 'media'; M.mkdir(exist_ok=True)
 SEDDA = {Image.open(f).size for f in RIKTIG.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('washington')}; BILD = {}
@@ -23,7 +23,7 @@ LAGER = (('husrad', 760, 'HUSRAD', 0), ('gatlykta', 584, 'LYKTA', 0), ('lonntrad
          ('haltrad', 1300, 'HALTRAD', 0), ('skogtrad', 1100, 'SKOGTRAD', 0), ('stenar', 200, 'STENAR', 0), ('sten', 190, 'STEN', 0), ('not', 300, 'NOT', 120),
          ('vitahuset', 860, 'VITAHUSET', 0), ('hack', 130, 'HACK', 0), ('fontan', 170, 'FONTAN', 0), ('rabatt', 150, 'RABATT', 0), ('parktrad', 980, 'PARKTRAD', 0),
          ('gras-brett', 640, 'GRAS_BRED', 0), ('gras-hogt', 600, 'GRAS_HOG', 0), ('gras-remsa', 120, 'GRAS_REMSA', 0), ('maskros', 170, 'MASKROS', 0),
-         ('torn', 1400, 'TORN', 0), ('almradtrad', 820, 'ALMRAD', 0), ('almtrad', 1080, 'ALM', 0), ('krona', 700, 'KRONA', 0), ('stam', 420, 'STAM', 0),
+         ('torn', 1400, 'TORN', 0), ('almradtrad', 820, 'ALMRAD', 0), ('almtrad', 1080, 'ALM', 0), ('krona', 700, 'KRONA', 0), ('krona2', 700, 'KRONA2', 0), ('stam', 420, 'STAM', 0),
          ('gas-nacke', 760, 'NACKE', 0), ('unge-gar', 260, 'UNGE_GAR', 0), ('unge-sim', 230, 'UNGE_SIM', 0))
 def bara(namn):
     """provbiten: bara de här lagren (och bakgrunden om den finns) in i media, och deras rader i washington_matt.rs"""

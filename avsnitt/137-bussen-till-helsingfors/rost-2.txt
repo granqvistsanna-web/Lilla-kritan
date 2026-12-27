@@ -1,0 +1,12 @@
+05-en-fin-tofs  [curious] Oj, en fin tofs! Vem är det där?
+06-en-dopping  [happy] En dopping!
+07-ungar-pa-ryggen  [amazed] Två ungar åker på ryggen!
+08-randiga-som-pyjamasar  [playful] Ungarna har ränder, som små pyjamasar!
+10-hej-da-doppingen  [happy] Hej då, doppingen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-ett-runt-gront-tak  [curious] Hm … ett runt, grönt tak! Vad är det där?
+13-en-vit-kyrka  [happy] En stor, vit kyrka!
+14-stjarnor-av-guld  [amazed] På de små taken sitter det stjärnor av guld.
+15-en-jattestor-trappa  [warm] Domkyrkan har en jättestor trappa!
+16-hej-da-kyrkan  [happy] Hej då, kyrkan!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

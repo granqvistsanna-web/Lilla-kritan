@@ -1,0 +1,12 @@
+05-en-svart-stjart  [curious] Oj, en svart stjärt! Vem är det där?
+06-en-korp  [happy] En korp!
+07-lyfter-pa-en-sten  [playful] Korpen lyfter på en sten.
+08-dar-lag-ett-bar  [amazed] Där låg ett bär! Korpen är en klok fågel.
+10-hej-da-korpen  [happy] Hej då, korpen!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-ett-hogt-rott-tak  [curious] Hm … ett högt, rött tak! Vad är det där?
+13-en-buss  [happy] En buss!
+14-med-tva-vaningar  [amazed] En röd buss med två våningar.
+15-dorrarna-oppnas  [playful] Dörrarna öppnas. Och stängs igen!
+16-hej-da-roda-bussen  [happy] Hej då, röda bussen!
+17-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!

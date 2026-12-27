@@ -6,7 +6,7 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**FÖRHANDSVISNINGEN UTAN RÖST: INTE KLAR.** Hela filmen med text är ihopsatt och granskad (27/12 kl. 17.25, `film/avsnitt-129-forhandsvisning-text.mp4`, 4:55), men två rättningar återstår: dammen dyker upp plötsligt i skarven vid 26,8 s, och närbilden på tågets nos (1:03) står helt still i 3,1 s. Båda är rättade i koden och väntar på bygge 4. Så länge det står INTE KLAR här görs bara steg 1–3 under *Efter inspelningen av rösten* (hitta, dela och kontrollera tagningarna), inget bygge och ingen rendering.
+**FÖRHANDSVISNINGEN UTAN RÖST: KLAR (2026-12-27).** Hela filmen med Malins rader som text är ihopsatt, granskad och ligger på kort 129 på feedbacksidan med status `pagar`: `film/avsnitt-129-forhandsvisning-text.mp4`, 4:55. Kortet får status `granska` först när rösten är inlagd. Steg 1–9 under *Efter inspelningen av rösten* kan göras när alla fem tagningarna finns.
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Blomregnet som stora ögonblick och de röda lyktorna som slutplats gäller. Rösten är godkänd för en inspelning och ligger i inspelningskön 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Ändra inte `rost-*.txt`.
 
@@ -28,9 +28,11 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 
 **Val i bilderna:** karpens skäggtömmar är borta (de såg ut som tänder). Risbollen står i `lager/rishus.png`, husradens mittersta hus med dörren utbytt mot ett öppet fönster. Den ensamma grenen kommer fram bakom ett hus på andra sidan muren, så att den avsågade änden inte syns.
 
-**Bygge 1, 2 och 3 är klara (27/12).** Alla sju delar och introt är renderade med `kresa-stopp`, `kresa-fika` och `kresa-intro` därifrån, och `FIKA` stämmer (76,43 s). Inget `Compilation took longer` i loggarna.
+**Bygge 1–4 är klara (27/12).** Vägen in och tåget är renderade med bygge 4, resten med bygge 2 och 3. `FIKA` stämmer (76,43 s). Inget `Compilation took longer` i loggarna.
 
-**Rättat under granskningen:** perrongen följer vägen. Bara de två hjärtformade kronbladen används, det böjda såg ut som en månskära. Karpens bubblor stiger bredvid ögat. Bron i fikapausen står på gräs med strandkant. Tre lyktor är flyttade eller borttagna (en stod i en buske, två skars av vallen och muren). Den tunna grå springan vid horisonten i klippen utifrån är borta. Kronbladet på brädan syns helt i sista bilden på nallen. **I koden, syns först efter bygge 4:** vägen in ritar hela karpens landskap (`karpens` i `tokyo_vag.rs`), så att dammen är där redan före klippet. Kameran kryper in 4 % på tågets nos medan Malin frågar.
+**Programmen är nära gränsen (27/12):** macOS startar inte säkert ett program över ca 2 GB (*Abort trap: 6*, kod 134, före första bilden), och bilderna i `stopp/media` byggs in avkodade. Lägg inga nya stora bilder där, det är ca 50 MB kvar. `kresa-stopp` och `kresa-fika` är ombyggda mindre 27/12 kl. 18.37 och 18.42, med samma Tokyo-kod, och klarade 20 av 20 starter. `rendera-tokyo.sh` kör om av sig självt vid kod 134. Kommandot i steg 6 gör det inte: kör det igen om det dör så.
+
+**Rättat under granskningen:** perrongen följer vägen. Bara de två hjärtformade kronbladen används, det böjda såg ut som en månskära. Karpens bubblor stiger bredvid ögat. Bron i fikapausen står på gräs med strandkant. Tre lyktor är flyttade eller borttagna (en stod i en buske, två skars av vallen och muren). Den tunna grå springan vid horisonten i klippen utifrån är borta. Kronbladet på brädan syns helt i sista bilden på nallen. Vägen in ritar hela karpens landskap (`karpens` i `tokyo_vag.rs`), så att dammen är där redan före klippet. Kameran kryper in 4 % på tågets nos medan Malin frågar.
 
 **Ändrat efter skisser av stoppen (27/12):** karpen är mindre (360), dammen går ner under fönstrets kant, bara munnen är över ytan, och bron står på två grästungor vid den bortre stranden. Fågelns näbb når blommans mitt (`DRICK`). Träden står på gräs, även i klippen utifrån. Perrongen är lika lång som taket. **Inga hus vid vattnet** (Sanna 27/12 om 127): husraden slutar innan dammen börjar, och bron i återblicken står på marken på var sida om sin lilla damm.
 
@@ -52,12 +54,9 @@ for r in 1 2 3-fika 4 5; do python3 verktyg/dela-tagning.py --kolla avsnitt/129-
 ```
 4. **Nya tider:** `python3 avsnitt/129-bussen-till-tokyo/langder.py` ska skriva "61 rader, 61 inspelade". Den skriver `stopp/src/tokyo_rader.rs`.
    **Raderna i vägen in (01, 01b, 02):** räcker inte tiden stannar steg 7 och 8 med `vagen-in-tokyo` och de rader som krockar. Är det 01b som går in i 02 höjs `VILA` i `stopp/src/tokyo_vag.rs` med det som fattas plus 0,3 s, före bygget. Talet står bara där: nallen, texten, ljudet och delens längd läser det därifrån. Räkna före bygget: 2,2 + längden på 01 + 0,5 + längden på 01b ska vara högst 5,9 + `VILA`.
-5. **Bygg** `stopp/` och sedan `nalle-flow/fika/`, ett i taget, med minst 20 GB ledigt (`df -h .`) och efter besked om att det är vår tur. Ingen `cargo test`, `check` eller `run`, och ta inte bort något i `target-rust/`. Går bygget sönder på en annan stads fil: rör den inte, rapportera.
+5. **Bygg** `kresa-stopp` och sedan `kresa-fika` med det gemensamma skriptet, efter besked om att det är vår tur. Det kräver 20 GB ledigt, stoppar om ett program blir över 1,95 GB och provstartar 20 gånger. Ingen `cargo test`, `check` eller `run`, och ta inte bort något i `target-rust/`. Går bygget sönder på en annan stads fil: rör den inte, rapportera.
 ```bash
-(cd produktion/kritans-resa/stopp && CARGO_INCREMENTAL=0 bash ../../../verktyg/rendera-plats.sh ~/.cargo/bin/cargo build --release)
-```
-```bash
-(cd produktion/kritans-resa/nalle-flow/fika && CARGO_INCREMENTAL=0 bash ../../../../verktyg/rendera-plats.sh ~/.cargo/bin/cargo build --release)
+PATH="$HOME/.cargo/bin:$PATH" bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh a
 ```
 6. **`FIKA`:** fikapausen blir längre eller kortare med den riktiga rösten. Kör raden nedan. Stannar den med *"FIKA i ../../stopp/src/tokyo.rs … ska vara [a, b]"* skrivs de två talen in i `FIKA` i `stopp/src/tokyo_vag.rs` (filnamnet i felet stämmer inte), och steg 5 görs en gång till, båda byggena.
 ```bash
@@ -91,7 +90,7 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | **i inspelningskön 28/12**, körningen kl. 16.30. Fem tagningar, 1 928 tecken. Omtagningar kräver ett nytt ja från Sanna | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
 | 5 · Ljud | `ljud/bygg-tokyo.py` ligger på filmen, utan röst: 4:55, −14,9 LUFS, toppar −2,4 dB, alla 61 rader utan krockar. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. Ingen har lyssnat | |
-| 6 · Förhandsvisning | hela filmen med text är ihopsatt och granskad 27/12, 4:55. Två rättningar (vägen in, tågets nos) väntar på bygge 4 | `film/avsnitt-129-forhandsvisning-text.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh` |
+| 6 · Förhandsvisning | ✅ med text, utan röst, 27/12, 4:55. Ligger som `pagar` tills rösten är inlagd | `film/avsnitt-129-forhandsvisning-text.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh` |
 
 ## Kort
 
@@ -295,7 +294,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 
 1. ~~Sannas svar på manuset.~~ Godkänt 27/12.
 2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
-3. **Bygget:** en ny `tokyo.rs` efter `paris.rs`. Blomregnet provas först som en kort bit, för hela resan hänger på att det blir lugnt och vackert.
+3. ~~Bygget.~~ Klart 27/12. Blomregnet som egen bit: `film/prov-blomregnet.mp4`, visad för Sanna 27/12, inget svar än.
 4. **Röst:** i inspelningskön 28/12. Sedan stegen under *Efter inspelningen av rösten* i LÄGE.
 
 ## Regelkoll
@@ -312,4 +311,5 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - Malin efter handlingen: 07 och 21 kommer 0,6 s in, 15 när tåget är borta, 43 en sekund in i blomregnet. ✅
 - Namnen: karpen fem gånger med fikapausen (06, 07, 10, 37, 49), körsbärsträden fyra (41, 44, 46, 52). ✅
 - Inget går genom något: karpen vid ytan, tåget mot perrongtaket och stolparna, näbben i blomman, muggen och kronbladet som landar är sedda i täta bilder. ✅
-- Skarvarna mellan delarna är sedda bild för bild: alla går ihop utom vägen in mot karpen, där dammen dök upp (rättat i koden, väntar på bygge 4). ⚠️
+- Skarvarna mellan delarna är sedda bild för bild och går ihop. ✅
+- När kameran åker in genom fönstret (0:22) byts utsikten i det lilla fönstret mellan två bilder. Det är likadant i 124 och hör till seriens glid.

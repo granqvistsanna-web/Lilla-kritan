@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-korpen  [warm] Korpen.
+50-den-roda-bussen  [warm] Den röda bussen.
+51-pelikanen  [warm] Pelikanen.
+52-klocktornet  [warm] Klocktornet.
+53-smorgasen  [warm] Smörgåsen.
+54-rosen  [warm] Rosen.
+55-och-banken  [warm] Och bänken.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid klocktornet!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-london  [happy] Hej då, London!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

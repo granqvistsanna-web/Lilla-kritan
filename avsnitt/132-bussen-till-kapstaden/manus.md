@@ -6,7 +6,15 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Bygget pågår: bilder, dockor, ljud och kod görs fram till en förhandsvisning med Malins rader som text. Rösten är beställd: Sanna skrev 27/12 *"Spela in rösten för 130–132 också 28 dec"*, och de fem `rost-*.txt` ligger i inspelningskön (`produktion/youtube/inspelning-2026-12-28/alla.py`, 28/12 kl. 16.30, 1 995 tecken, en gång var). **`rost-*.txt` får inte ändras.** Omtagningar kräver ett nytt ja. När `produktion/ljud-original/roster/bussen-till-kapstaden/tagning-1…5.mp3` finns: dela dem vid pauserna med `verktyg/dela-tagning.py` och kör `langder.py`.
+**FÖRHANDSVISNINGEN UTAN RÖST ÄR INTE BYGGD OCH KONTROLLERAD ÄN** (27/12 kl. 19.20: inkopplad, första bygget står i kön). Så länge den här raden står kvar: dela bara Malins tagningar, bygg inte filmen.
+
+**Efter inspelningen**, från `produktion/kritans-resa/nalle-flow/` om inget annat står:
+1. Dela `produktion/ljud-original/roster/bussen-till-kapstaden/tagning-1…5.mp3` till `assets/ljud/roster/bussen-till-kapstaden/` (`verktyg/dela-tagning.py`), sedan `python3 avsnitt/132-bussen-till-kapstaden/langder.py` från repots rot.
+2. Bygg, från repots rot: `bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh b` (aldrig `cargo` direkt). Stannar fikan vid start skriver den ut talen till `FIKA` i `stopp/src/kapstaden_vag.rs`: lägg in dem och bygg en gång till.
+3. `bash ../../../verktyg/rendera-plats.sh bash rendera-kapstaden.sh snabb [del …]` skriver nya tider och nalletabeller och renderar delarna (utan namn: alla sju). Introt ändras inte av rösten.
+4. `bash ../../../verktyg/rendera-plats.sh bash satt-ihop-kapstaden.sh rost` → `film/avsnitt-132-forhandsvisning.mp4`, utan text och med full ljudnivå. Textversionen ligger kvar.
+
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Bygget pågår: bilder, dockor, ljud och kod görs fram till en förhandsvisning med Malins rader som text. Rösten är beställd: Sanna skrev 27/12 *"Spela in rösten för 130–132 också 28 dec"*, och de fem `rost-*.txt` ligger i inspelningskön (`produktion/youtube/inspelning-2026-12-28/alla.py`, 28/12 kl. 16.30, 1 995 tecken, en gång var). **`rost-*.txt` får inte ändras.** Omtagningar kräver ett nytt ja.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Klippgrävling** är ordet Malin säger. Djuret heter också klipphyrax. Klippgrävling låter som ett djur för ett barn och går att säga, men det är ingen grävling.
@@ -27,7 +35,9 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Bygget (bygge 5) väntar på besked från huvudsessionen.** Rör inga delade filer och lägg inget i `stopp/media/` före det. Ordningen sedan: `stopp/klipp-kapstaden.py`, `intro/bygg.py`, `koppla-in.py` (`--prov` provar, `--ur` tar ut bara 132:s rader igen), blocket i `nalle-flow/ljud/bygg-gard.py`, bygg, `nalle-flow/rendera-kapstaden.sh`. **Skarven mellan vägen in och pärlhönan** är rättad i förväg: `parlans` i `kapstaden_vag.rs` ritar hela pärlhönans landskap, men bara för namnet `landskapet`. Utsidan och närlagret kallar samma funktion med sina egna bilder. Inget av detta är byggt eller renderat än.
+**130–132 har egna program**, `kresa-stopp-b` och `kresa-fika-b`, med bildmappen `produktion/kritans-resa/stopp/media-b/`, eftersom programmen kraschar över ca 2,0 GB. Introt är `kresa-intro`, samma för alla. Kapstadens 83 bilder (77 MB avkodade) ligger där som riktiga filer (`stopp/klipp-kapstaden.py`). Lånade bilder, länkade dit av `media-b.sh`: `buss-fonster-ny.png`, `ryggsack-brun.png`, `krita-rod-tunn.png`. Raderna i `lib.rs`, `main.rs`, fikans `main.rs`, introts `lib.rs` och `bygg-gard.py` är inlagda 27/12 (`koppla-in.py --ur` tar ut dem om bygget stannar på 132). Rör inte `include_media_dir!` i `lib.rs` eller `[features]`/`[[bin]]` i `Cargo.toml`.
+
+**Skarven mellan vägen in och pärlhönan** är rättad i förväg: `parlans` i `kapstaden_vag.rs` ritar hela pärlhönans landskap, men bara för namnet `landskapet`. Utsidan och närlagret kallar samma funktion med sina egna bilder. Inget av detta är byggt eller renderat än.
 
 **Kortet 132 på feedbacksidan står som `pagar` tills Malins röst är inlagd** (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen). När förhandsvisningen med text läggs dit: `python3 verktyg/feedback.py video 132 <filmen> --namn "132 Bussen till Kapstaden" --status pagar`. Den blir `granska` först när rösten från 28/12 ligger i filmen.
 

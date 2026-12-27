@@ -30,6 +30,12 @@ if os.environ.get('AVSNITT')=='washington':      # 130 ur bygg-washington.py, so
     q={'__name__':'washington'}; exec(open('ljud/bygg-washington.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['tvattbjornen','vitahuset','gasen','fika','washingtontornet','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if os.environ.get('AVSNITT')=='brasilia':      # 131 ur bygg-brasilia.py, som 124
     q={'__name__':'brasilia'}; exec(open('ljud/bygg-brasilia.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['tukanen','katedralen','trebagsbron','fika','kapybaran','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='kapstaden':      # 132 ur bygg-kapstaden.py, som 124
+    q={'__name__':'kapstaden'}; exec(open('ljud/bygg-kapstaden.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['parlhonan','fyren','klippgravlingen','fika','taffelberget','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='london':      # 134 ur bygg-london.py, som 124
+    q={'__name__':'london'}; exec(open('ljud/bygg-london.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['korpen','roda-bussen','pelikanen','fika','klocktornet','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='helsingfors':      # 137 ur bygg-helsingfors.py, som 124
+    q={'__name__':'helsingfors'}; exec(open('ljud/bygg-helsingfors.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['doppingen','domkyrkan','uttern','fika','isbrytaren','slut']; J={d:q['STOPP'][d] for d in DELAR}
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
@@ -61,7 +67,7 @@ import glob
 def malin(f,a,g=0.):
     if MADA and not os.path.exists(f): return
     lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
-for a,f in q['malin']('vagen-in-'+os.environ['AVSNITT'] if os.environ['AVSNITT'] in ('brasilia','washington','berlin','paris','stockholm','tokyo','kopenhamn') else 'vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
+for a,f in q['malin']('vagen-in-'+os.environ['AVSNITT'] if os.environ['AVSNITT'] in ('helsingfors','london','kapstaden','brasilia','washington','berlin','paris','stockholm','tokyo','kopenhamn') else 'vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
 for d in DELAR:
     for a,f,*g in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a,*g)
     for a,f,g,*l in J[d]['eff']: f,g=(OJ[f][0],g+OJ[f][1]) if f in OJ else (f,g); l=[lang(ST[d]+a,x) for x in l]; 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))

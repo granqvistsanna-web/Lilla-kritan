@@ -1,0 +1,82 @@
+[
+ [
+  "Djur, förlaga och dockark",
+  "korpen i profil åt vänster: rund blåsvart kropp, lång stjärt, kraftig näbb, tre fjädrar under hakan",
+  "förlaga ✅ v1 (rundast och tydligast), arket ☐"
+ ],
+ [
+  "Djur, förlaga och dockark",
+  "pelikanen i profil åt vänster: gräddvit kropp, lång hals, lång näbb och en stor orange påse som egen del",
+  "förlaga ✅ v2 (näbben och påsen går fria från halsen), arket ☐"
+ ],
+ [
+  "Bakgrund",
+  "ljus himmel och en park med låga träd längst bort, speglas skarvfritt",
+  "☐"
+ ],
+ [
+  "Lager",
+  "raden med tegelröda och krämvita hus (vägen in, stopp 2 och stopp 4)",
+  "☐"
+ ],
+ [
+  "Lager",
+  "husfönstret med det blå fatet med smörgåsar (vägen in)",
+  "☐"
+ ],
+ [
+  "Lager",
+  "stenmuren, den röda trädgårdsmuren, den platta stenen, bäret, gräset",
+  "☐"
+ ],
+ [
+  "Den röda bussen",
+  "slätt röd, två våningar, dubbeldörr, rutor som speglar himlen. Inga skyltar, siffror eller människor. Dörrbladen klipps ur bilden i `klipp.py`",
+  "☐"
+ ],
+ [
+  "Lager",
+  "dammen, vassen (två storlekar), den gröna bänken, fisken",
+  "☐"
+ ],
+ [
+  "Lager",
+  "stora trädet, unga trädet, rosenbusken, parkens grind, molnet",
+  "☐"
+ ],
+ [
+  "Klocktornet",
+  "tornet med tom skiva, och urtavlan med tolv streck för sig. Visarna ritas i kod",
+  "☐"
+ ],
+ [
+  "Klocktornet",
+  "floden och kajen (utifrån), stenbron, och tornets vägg nära runt den tomma skivan",
+  "☐"
+ ],
+ [
+  "Fikapausen",
+  "smörgåsen på fatet, gurkskivan, rosen halvöppen och utslagen, bänken (samma som i stopp 3)",
+  "☐"
+ ],
+ [
+  "Kod",
+  "gatorna och trottoarerna, visarna, kritringen vid varje slag, dörröppningen, hjulens bultar, ringarna i dammen, ansiktena",
+  ""
+ ],
+ [
+  "Nallen",
+  "tittar, ler och vinkar. Seriens klipp, inget nytt",
+  ""
+ ],
+ [
+  "Karta",
+  "introts karta: vägen till England, ikonen är klocktornet",
+  "☐"
+ ],
+ [
+  "Miniatyr",
+  "pelikanen stor vid dammen, nallen i bussfönstret",
+  "☐"
+ ]
+]

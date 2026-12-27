@@ -1,12 +1,12 @@
 # YouTube (engelska) – Avsnitt 080 The Leopard Grows Carrots
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-080-en.mp4` (4:57). Miniatyr: `thumbnail/flow/miniatyr-bok-en.png` (Flow-bilden, samma som den svenska; en äldre ligger i `thumbnail/miniatyr-bok-en.png`), miniatyrtext: "Learn About the Farm / Grow Carrots". Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-080-en-qa.mp4` (4:57, rättad bild 2026-12-27, uppladdad på Sannas ord *"Ja, ladda upp"*; den gamla är `film/avsnitt-080-en.mp4`). Undertexter: `film/avsnitt-080-en-qa.en.srt`. Miniatyr: `thumbnail/flow/miniatyr-bok-en.png` (Flow-bilden, samma som den svenska; en äldre ligger i `thumbnail/miniatyr-bok-en.png`), miniatyrtext: "Learn About the Farm / Grow Carrots". **Schemalagd på YouTube 26 jan 2027 kl. 09:00:** https://youtu.be/LRxxTR4NGuM (uppladdad 2026-12-27 med undertexter).
 
 Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *The Leopard Grows Carrots* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 
 En bilderbok utan sång (Little Animal Stories, Kritans bok, den uppfällbara boken): Shanny berättar och leoparden och fåglarna svarar med små ljud. Titel och beskrivning kallar det därför aldrig en sång.
 
-Kapitlen är uträknade ur den engelska filmens radtider (`storyboard/rader.mjs` med Shannys längder (`EN=1`, `rostdata-en.mjs`)) och kontrollerade mot stillbilder ur `film/avsnitt-080-en.mp4` 2026-12-24, avrundat nedåt, minst 10 s per kapitel. Scenen börjar på 0:00, inget intro ligger före. Mät om ifall filmen ändras.
+Kapitlen är uträknade ur den engelska filmens radtider (`storyboard/rader.mjs` med Shannys längder (`EN=1`, `rostdata-en.mjs`)) och kontrollerade mot stillbilder ur `film/avsnitt-080-en.mp4` 2026-12-24, avrundat nedåt, minst 10 s per kapitel. Scenen börjar på 0:00, inget intro ligger före. Kontrollerade igen 2026-12-27 mot den rättade filmen: samma längd och samma tider, inget ändrat. Mät om ifall filmen ändras.
 
 **Krediten för `klonk-1` (CC BY 4.0) måste stå i beskrivningen**, före prenumerera-raden. Övriga ljud är CC0, ElevenLabs eller egna (fåglarnas pip är tagning 1–3 och 6, inte den femte som är CC BY), och Kritans boks musik är ElevenLabs Music (ingen kredit).
 
@@ -62,5 +62,5 @@ stories for kids, toddler stories, picture book, read aloud, pop-up book, farm, 
 
 - Målgrupp: Yes, it's made for kids
 - Språk: English (US)
-- Synlighet: Sanna bestämmer datum
+- Synlighet: schemalagd 26 jan 2027 kl. 09:00
 - Spellistor: All episodes, Little Animal Stories

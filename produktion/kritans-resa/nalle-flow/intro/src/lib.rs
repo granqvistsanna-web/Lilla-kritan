@@ -52,8 +52,10 @@ pub const BRASILIA: Plats = Plats { namn: "Brasilia", ikon: include_bytes!("../m
 const KATEDRAL_HB: f32 = 900. / 928.;
 const HEMMA_SYD: [f32; 2] = [0.545, 0.77];
 /// Washington (130): Vita huset, på Nordamerikas östkust (avsnitt/130-bussen-till-washington/intro/bygg.py)
-pub const WASHINGTON: Plats = Plats { namn: "Washington", ikon: include_bytes!("../media/vita-huset.png"), ikon_hb: 439. / 900., karta: [0.262, 0.42], skugga: None };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
+pub const WASHINGTON: Plats = Plats { namn: "Washington", ikon: include_bytes!("../media/vita-huset.png"), ikon_hb: 600. / 900., karta: [0.262, 0.42], skugga: None };
+/// Kapstaden (132): Taffelberget, längst ner i Afrika (avsnitt/132-bussen-till-kapstaden/intro/bygg.py)
+pub const KAPSTADEN: Plats = Plats { namn: "Kapstaden", ikon: include_bytes!("../media/taffelberget.png"), ikon_hb: 573. / 1400., karta: [0.535, 0.775], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 

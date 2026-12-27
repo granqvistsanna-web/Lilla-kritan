@@ -10,4 +10,6 @@ g = Image.open(A / 'lager/vitahuset.png').convert('RGBA'); g = g.crop(g.getchann
 f = Image.new('RGBA', (900, g.height + 2 * P)); f.paste(g, (P, P)); a = np.asarray(f).astype(float); al = a[..., 3] / 255
 ut = nd.distance_transform_edt(al < .5); kant = nd.gaussian_filter(np.clip(10 - ut, 0, 1), .8)
 rgb = a[..., :3] * al[..., None] + np.array([255, 254, 250]) * (1 - al[..., None]); im = Image.fromarray(np.dstack([rgb, np.maximum(al, kant) * 255]).clip(0, 255).astype(np.uint8))
+# luft ovanför: introt gör alla ikoner lika höga, och utan luften blev huset 640 px brett av 800, hängde utanför jordklotet och skymde bussen (27/12)
+luft = Image.new('RGBA', (im.width, 600)); luft.paste(im, (0, 600 - im.height)); im = luft
 im.save(UT / 'vita-huset.png', optimize=True); print(im.size, 'ikon_hb =', f'{im.height}. / {im.width}.')

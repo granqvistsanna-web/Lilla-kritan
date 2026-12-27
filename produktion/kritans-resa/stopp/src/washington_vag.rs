@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [76.43333333333334, 795.4999925925958];
+pub const FIKA: [f64; 2] = [82.53333333333333, 795.4999925925936];
 const DJUR: [Djur; 4] = [Djur::Tvatt, Djur::Hus, Djur::Gas, Djur::Torn];
 
 pub fn stoppen() -> [StoppFilm; 4] {
@@ -19,11 +19,13 @@ pub fn stoppen() -> [StoppFilm; 4] {
 }
 
 /// kameran per klipp (m): Vita huset med bussen liten på gatan, fönsterraderna (kameran glider sakta längs dem), tornet vid dammen
-const KAM: [[f32; 3]; 3] = [[0.0, 0.55, 3.6], [-0.86, 0.62, 0.62], [0.30, 0.75, 5.2]];
+const KAM: [[f32; 3]; 3] = [[0.0, 0.55, 3.6], [-0.86, 0.62, 0.62], [0.30, 1.25, 5.2]];
+/// så mycket högre upp ligger hela bilden i klippet vid tornet (px): kameran står högre, så att dammen är djup nog för hela spegelbilden (27/12)
+const LYFT: [f64; 3] = [0., 0., 150.];
 /// Vita huset utifrån: z, höjd (m). Tornet: x, z, höjd. Den långa dammen: z för bortre och hitre kanten, vänster ände
 const HUS_UTE: (f32, f64) = (-1.2, 1.12);
-const TORN_UTE: (f64, f32, f64) = (0.62, -2.0, 2.3);
-const DAMM_UTE: ([f32; 2], f64) = ([-1.35, -0.60], -1.5);          // 17 px gräs mellan tornets fot och dammens kant, och 8 px till gatan
+const TORN_UTE: (f64, f32, f64) = (0.62, -3.3, 2.15);
+const DAMM_UTE: ([f32; 2], f64) = ([-3.0, -0.50], -2.1);          // 11 px gräs mellan tornets fot och dammens kant
 /// himlen, trädranden och gräset ur stadens bakgrund, med horisonten på y (bildens px)
 pub fn himmel<'a>(y: f64, dx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let h = y / (HORISONT / 923.); let b = 2160.; let bx = dx.rem_euclid(2. * b);
@@ -48,7 +50,7 @@ impl Washington {
     fn skriv(&self, fil: &str) {
         let (u, tt, i) = (self.ute.as_ref().unwrap(), &self.f[self.i].t, self.i); let f = u.f as f64; let namn = ["", "hus", "", "torn"][i];
         let rader: Vec<String> = (0..(tt.slut * 30.) as usize + 2).map(|j| { let t = j as f64 / 30.; let Some(n) = utifran(DJUR[i], tt, t).filter(|n| *n != 1) else { return format!("{t:.4} -9000 -9000 10 0") };
-            let k = self.kam(n, t); let q = u.nalle_px(k, 0.); format!("{t:.4} {:.2} {:.2} {:.3} 0", q[0], q[1], f / (k.z as f64 - 0.02) * u.nalle_h as f64) }).collect();
+            let k = self.kam(n, t); let q = u.nalle_px(k, 0.); format!("{t:.4} {:.2} {:.2} {:.3} 0", q[0], q[1] - LYFT[n], f / (k.z as f64 - 0.02) * u.nalle_h as f64) }).collect();
         std::fs::write(format!("{fil}-{namn}-lage.txt"), rader.join("\n") + "\n").expect("läget utifrån");
         let (k, b) = (klipp(tt.namn), spegel(tt.namn));
         let par: Vec<(&str, f64)> = if i == 1 { let g = &self.f[2].t; let u = |n: usize| ungtid(g, n); vec![("ut1", k.ut1), ("ut2", k.ut2), ("m15", k.m15), ("in", k.inn), ("fontan", tt.handl), ("unge0", u(0)[0]), ("unge1", u(1)[0]), ("unge2", u(2)[0]), ("plums0", u(0)[1] + HOPP), ("plums1", u(1)[1] + HOPP), ("plums2", u(2)[1] + HOPP)] }
@@ -57,7 +59,7 @@ impl Washington {
     }
     fn utsidan<'a>(&'a self, n: usize, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let u = self.ute.as_ref().unwrap(); let k = self.kam(n, t); let f = u.f as f64;
-        let px = |x: f64, z: f32| { let m = f / (k.z - z) as f64; [960. + (x - k.x as f64) * m, 540. + k.y as f64 * m, m] };
+        let px = |x: f64, z: f32| { let m = f / (k.z - z) as f64; [960. + (x - k.x as f64) * m, 540. - LYFT[n] + k.y as f64 * m, m] };
         let s = |b, x: f64, z: f32, h: f64| { let p = px(x, z); stall(t, b, p[0], p[1], h * p[2], x > 0., 0., ctx) };
         let vag = if n == 1 { Svgr::empty() } else { vagbana(px(0., -0.14)[1], px(0., 0.3)[1], 0.9) };
         let scen = if n < 2 {
@@ -68,10 +70,11 @@ impl Washington {
                 {s(PARKTRAD, -1.55, -0.75, 0.74)}{s(PARKTRAD, 1.6, -0.75, 0.78)}{if n == 0 { fframes::svgr!(<g>{rab(-0.62)}{rab(0.62)}{skugga(q[0], q[1], 0.5 * fh * FONTAN.1, 0.7)}{bild(FONTAN, q[0], q[1], fh, false, ctx)}{fontan(t, q[0], q[1] - FONTAN_YTA * fh, 0.13 * q[2], 0.55)}</g>) } else { Svgr::empty() }}</g>)
         } else {
             let (x, z, h) = TORN_UTE; let p = px(x, z); let ho = h * p[2]; let ([z0, z1], vx) = DAMM_UTE; let (a, b) = (px(vx, z0), px(vx, z1)); let d = |ut: f64| format!("M{:.1} {:.1} L2000 {:.1} L2000 {:.1} L{:.1} {:.1} Z", a[0] - ut, a[1] - 0.5 * ut, a[1] - 0.5 * ut, b[1] + 0.7 * ut, b[0] - 1.5 * ut, b[1] + 0.7 * ut);
+            let tspeg = |x: f64, z: f32, h: f64| { let q = px(x, z); let hp = h * q[2]; ctx.get_image(ALMRAD.0).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {:.1}) scale(1 -0.4)", q[0], a[1])} href={im.href()} x={-hp * ALMRAD.1 / 2.} y={-hp} width={hp * ALMRAD.1} height={hp} preserveAspectRatio="none" opacity="0.4" />)).unwrap_or_else(Svgr::empty) };
             let rad = |x: f64, z: f32, h: f64| { let q = px(x, z); stall(t, ALMRAD, q[0], q[1], h * q[2], x > 0., 0., ctx) };
-            fframes::svgr!(<g>{rad(x - 1.75, -2.2, 0.72)}{rad(x + 1.75, -2.2, 0.76)}{skugga(p[0], p[1], 0.7 * ho * TORN.1, 0.8)}{bild(TORN, p[0], p[1], ho, false, ctx)}{rad(x - 1.62, -1.96, 0.64)}{rad(x + 1.62, -1.96, 0.62)}
+            fframes::svgr!(<g>{rad(x - 2.35, z - 0.5, 0.86)}{rad(x + 2.3, z - 0.5, 0.9)}{rad(x - 4.0, z - 0.3, 0.84)}{skugga(p[0], p[1], 0.7 * ho * TORN.1, 0.8)}{bild(TORN, p[0], p[1], ho, false, ctx)}
                 {vatten("wa-damm")}<path d={d(11.)} fill="#D9D4C6" /><path d={d(4.)} fill="#B5B0A3" /><path d={d(0.)} fill="url(#wa-damm)" /><clipPath id="wa-ute"><path d={d(0.)} /></clipPath>
-                <g clip-path="url(#wa-ute)">{spegelbild("spu", t, TORN, p[0], a[1], (ho * 0.45).min(0.92 * (b[1] - a[1])), ho * TORN.1, 0., 1.2, ctx)}{krus(t, 300., a[1] + 4., b[1], 1920., 0.5)}</g>{s(ALM, -1.88, -0.35, 0.95)}</g>)
+                <g clip-path="url(#wa-ute)">{tspeg(x - 2.35, z - 0.5, 0.86)}{tspeg(x + 2.3, z - 0.5, 0.9)}{spegelbild("spu", t, TORN, p[0], a[1], 0.86 * (b[1] - a[1]), ho * TORN.1, 0., 1.2, ctx)}{krus(t, 300., a[1] + 4., b[1], 1920., 0.5)}</g>{s(ALM, -2.05, -0.3, 0.95)}</g>)
         };
         let buss = if n == 1 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: 0., hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
@@ -82,7 +85,7 @@ impl Washington {
             </defs>
             {himmel(px(0., -4.5)[1], 700., ctx)}
             <g filter="url(#boil-ut)">{vag}{scen}</g>
-            {buss}
+            <g transform={format!("translate(0 {})", -LYFT[n])}>{buss}</g>
         </svg>)
     }
 }

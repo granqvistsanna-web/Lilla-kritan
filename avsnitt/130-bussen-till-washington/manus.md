@@ -12,15 +12,25 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **När tagningarna finns:** dela dem vid pauserna till `assets/ljud/roster/bussen-till-washington/` med `verktyg/dela-tagning.py`, kontrollera raderna och kör `python3 langder.py`, som då mäter de riktiga längderna. Bygg sedan om, så får förhandsvisningen Malins röst direkt.
 
-**Inkopplad 27/12 kl. 17.20, inte byggd.** 93 bilder ligger i `stopp/media/`, `vita-huset.png` i introts `media/`, och raderna i `stopp/src/lib.rs` och `main.rs`, introts `lib.rs` och fikans `main.rs`. Jämfört med filerna precis före är det bara tillägg. Alla bilder koden nämner finns och ingen har samma mått som en annan bild (`washington.jpg` är 2045×1149, eftersom Tokyos är 2047×1151). Koden är inte kompilerad.
+**Egna program för 130–132 (sedan 27/12 kl. 18.24):** `kresa-stopp` blev över 2 GB och startade bara två gånger av tre. Washingtons bilder ligger därför som riktiga filer i `stopp/media-b/`, och filmen renderas med `kresa-stopp-b` och `kresa-fika-b`. Bygg med `bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh b`, efter besked till huvudsessionen. `klipp-washington.py --media [lager …]` skriver till `media-b/`, och `rendera-washington.sh` använder de nya programmen.
 
-**Bygge 4 (130 och 131 tillsammans, 130 kör):**
-1. 131 är inkopplad. Bygget ställs i renderingskön 27/12 kl. 17.35 och får sin plats efter de fyra första filmernas delar.
-2. Alla tre steg går i samma plats: `bash verktyg/rendera-plats.sh bash avsnitt/130-bussen-till-washington/bygg-4.sh stopp nalle-flow/fika nalle-flow/intro`. Skriptet väntar före varje steg tills ingen rendering använder programmen, kräver 20 GB ledigt och kontrollerar att programmet är nytt. Går ett steg fel behåller det sin plats i 15 minuter: rätta och kör `touch bygg-4.forsok` i avsnittets mapp. Inga `cargo test`, `check` eller `run`, och inget rörs i `target-rust/`.
-3. Stannar det på 130 och det inte går att rätta på några minuter: `python3 koppla-in.py --ur` tar ut raderna (provat 27/12 med 131 inkopplad). På 131: skicka felet till 131 och huvudsessionen, annars `python3 avsnitt/131-bussen-till-brasilia/koppla-in.py alla ut` från repots rot. Ska båda ut tas 131 ut först. På en av de fyra första städerna: skicka felet till huvudsessionen och rör inte filen. Paketet måste gå att bygga senast 28/12 kl. 16.00, då röstkörningarna börjar.
-   Rättat i koden kl. 17.30, efter Tokyos fynd: vägen in ritade bara lyktor, lönnar och hus, så bäcken, träden och trädet med hålet skulle ha dykt upp i skarven till tvättbjörnen. Nu ritar den hela landskapet (`tvattens` i `washington_vag.rs`, som i `tokyo_vag.rs`, bara för saken `"landskapet"`; lyktorna, lönnen och närlagret ritas som förut). Titta på bilderna precis före och efter skarven, på helbilden utifrån och på närlagret i vägen in när delarna är renderade.
-4. Saknas gåsens kackel då: lämna luckan och skriv upp det.
-5. När 130 bygger: ta bort `koppla-in.py` och `bygg-4.sh`.
+**Första bygget gick igenom 27/12 kl. 18.10**, och provklippet av spegelbilden är renderat: [`film/prov-spegelbilden.mp4`](film/prov-spegelbilden.mp4) (35 s, halv upplösning, utan ljud och röst). Det skickades till Sanna samma kväll, inget svar än.
+
+**Rättat i koden efter provklippet (väntar på nästa bygge, inte sett i film):**
+- **Spetsen:** spegelbilden är 200 px i stället för 236 och slutar över fönsterkanten. Skaftet är kortat men spetsen har sin egen form (`spegelbild`, `SPETS`).
+- **Splittringen:** olika långa, rundade vita bitar som sprids åt höger, i stället för jämna remsor varannan åt vänster och höger.
+- **Vinden:** träden lutar tydligt innan bilden går sönder, fem lönnlöv blåser förbi fönstret, och bilden bryts 0,9 s efter vinden.
+- **Närmare bild medan det blåser:** klipp till tornets fot och vattnet från 0,95 s efter vinden tills bilden är hel. Förut stod samma utsnitt i 15 s.
+- **Kronorna:** två nya ur Flow (`kronor-v2.jpeg`), ljusare, med runda lövklumpar och ren underkant.
+- **Klippet utifrån:** kameran står högre, dammen är djup nog för hela spegelbilden, och träden står en rad på varje sida.
+- **Introt:** renderat 27/12 kl. 18.33 (`nalle-flow/film/intro-washington.mp4`). Vita huset var bredare än jordklotet och skymde bussen, så ikonen är gjord mindre. Kräver ett nytt bygge av `kresa-intro` (litet, ca 300 MB).
+- **Fikapausens längd** (`FIKA`) är satt till det `kresa-fika` räknade ut: 82,53 s.
+
+**Nästa steg när `kresa-stopp-b` och `kresa-fika-b` finns:** i `nalle-flow/`, allt genom renderingskön: `bash rendera-washington.sh tider`, `bash rendera-washington.sh snabb [del]`, introt med `EN_KONTEXT=1 PLATS=washington …/kresa-intro render --scale 0.5 -o film/intro-washington.mp4`, sedan `bash satt-ihop-washington.sh text` och `qa-film.sh`. Titta på stillbilder av vattnet först, på skarven från vägen in till tvättbjörnen, och på helbilden utifrån och närlagret i vägen in.
+
+**Om Washingtons kod stoppar ett bygge** och inte går att rätta på några minuter: `python3 koppla-in.py --ur` tar ut raderna. Ska 131 också ut tas den ut först. Paketet måste gå att bygga senast 28/12 kl. 16.00. Ta bort `koppla-in.py` när `kresa-stopp-b` är byggt.
+
+**Gåsens kackel saknas**, eftersom Openverse inte svarar. Finns det inte när ljudet läggs: lämna luckan och skriv upp det.
 
 **Kortet på feedbacksidan:** förhandsvisningen med text får status `pagar`, eftersom Malins röst saknas (besked 27/12): `python3 verktyg/feedback.py video 130 <filmen> --namn "130 Bussen till Washington"` och direkt efter `python3 verktyg/feedback.py status pagar 130`. Kortet får `granska` först när rösten är inlagd efter inspelningen 28/12.
 
@@ -58,7 +68,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | i inspelningskön 28/12 | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
 | 5 · Ljud | pågår. Bäcken, fontänen, ungarnas pip och plumsen är byggda ur vårt bibliotek, ingen har lyssnat. Gåsens kackel saknas, Openverse svarar inte än | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | koden är skriven, inte kompilerad. Väntar bara på att byggena släpps | `stopp/src/washington*.rs`, `slut_washington.rs`, `nalle-flow/fika/src/washington.rs` |
+| 6 · Förhandsvisning | koden gick att bygga 27/12 kl. 18.10. Spegelbilden, vinden och klippet utifrån är rättade efter provklippet och väntar på nästa bygge | `stopp/src/washington*.rs`, `slut_washington.rs`, `nalle-flow/fika/src/washington.rs` |
 
 ## Kort
 
@@ -206,9 +216,9 @@ Tornet och vattnet varken syns eller nämns i pausen. Ingen gul rullgardin. Tvä
 | tornet poppar | 41 *Ett högt torn!* | `pop`, `nalle-wow-1` (−15,9) |
 | klipp till utsidan, helbild: bussen liten vid dammen, tornet högt över träden | 42 *Det heter Washingtonmonumentet.* | |
 | klipp: helbild i bussen. Tornet och spegelbilden syns samtidigt | 43 *I vattnet står tornet en gång till. Upp och ner!* | `nalle-fniss-4` (−2,7) efter raden |
-| samma bild. **En vindpust: träden vajar, vattnet krusas, och spegelbilden vickar och går sönder i små vita bitar** | 1,0 s in: 44 *Oj! Vinden blåser bort bilden.* | ett mjukt sus (`sus`, lågt) |
+| samma bild: **en vindpust, träden lutar och löv blåser förbi.** Klipp närmare vattnet: spegelbilden vickar och går sönder i små vita bitar | 1,0 s in: 44 *Oj! Vinden blåser bort bilden.* | ett mjukt sus (`sus`, lågt) |
 | samma bild, 2 s utan ord. Vattnet blir stilla, och bitarna glider ihop till tornet igen | – | melodin ensam |
-| samma bild. Spegelbilden är hel | 45 *Där är tornet igen. Vattnet är som en spegel!* | `nalle-wow-2` (−8,6) efter raden |
+| klipp tillbaka. Tornet och spegelbilden är hela | 45 *Där är tornet igen. Vattnet är som en spegel!* | `nalle-wow-2` (−8,6) efter raden |
 | klipp: helbild i bussen, lite längre bort. Nallen ler | 46 *Hej då, tornet!* | `nalle-hejda-1` (−6,3) |
 | tut, dammen glider | 47 *Snart är vi framme!* | `leksakstut-2` |
 

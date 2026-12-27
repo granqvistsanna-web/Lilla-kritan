@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-domherren  [warm] Domherren.
+50-skeppet  [warm] Skeppet.
+51-radjuret  [warm] Rådjuret.
+52-hoppbacken  [warm] Hoppbacken.
+53-vafflan  [warm] Våfflan.
+54-granen  [warm] Granen.
+55-och-fagelbordet  [warm] Och fågelbordet.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid hoppbacken!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-oslo  [happy] Hej då, Oslo!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

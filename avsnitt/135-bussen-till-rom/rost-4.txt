@@ -1,0 +1,14 @@
+18-tva-langa-ben  [curious] Oj, två långa ben! Vem är det där?
+19-en-hager  [happy] En häger!
+20-star-stilla-och-vantar  [warm] Hägern står alldeles stilla och väntar.
+21-fangade-en-fisk  [amazed] Den fångade en fisk!
+22-hej-da-hagern  [happy] Hej då, hägern!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-massa-bagar  [curious] Oj, en massa bågar! Vad är det där?
+41-ett-jattestort-runt-hus  [happy] Ett jättestort, runt hus!
+42-colosseum  [warm] Det heter Colosseum.
+43-byggt-av-sten  [warm] Det är byggt av sten, och det är jättegammalt.
+44-faglarna-dansar  [amazed] Titta, fåglarna dansar på himlen!
+45-som-ett-stort-moln  [warm] Alla tillsammans, som ett stort moln.
+46-hej-da-colosseum  [happy] Hej då, Colosseum!
+47-snart-framme  [cheerful] Snart är vi framme!

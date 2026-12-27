@@ -175,3 +175,15 @@ Samma kamera, buss och takt som savannens slut, utan ljud (det läggs i `../nall
 - De fyra stoppen ligger på samma sträcka och klocka: varje stopp börjar där det förra slutar och ritar också grannstoppens landskap (`rita(t, fore, efter)`), så att berg, moln, drivor och hav är desamma på båda sidor om klippet. Fikapausen (`../nalle-flow/fika`, `PLATS=isen`) ligger mellan valen och isbjörnen. Dess längd och sträcka står i `FIKA`, och fikan stannar med rätt värden om de inte stämmer.
 - Vägen in: `STOPP=vagen-in-isen GLID=1`. `Prov::fri` håller undan lösa saker där sälens stopp har sina.
 - Rendera: `../nalle-flow/rendera-is.sh` (allt eller namngivna delar), ljudet `AVSNITT=isen python3 ljud/bygg-gard.py ljud/is-mix.wav ../../../assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9`, ihop med `satt-ihop-is.sh`.
+
+## Tre program, tre bildmappar (27/12)
+
+`fframes::include_media_dir!` avkodar varje bild när programmet byggs och lägger in bildpunkterna (bredd × höjd × 4 byte, ljud som PCM). `media/` är 183 MB på disk men 1,8 GB i programmet. macOS startar inte ett program över ca 2,0 GB: 1,98 GB startade 60 av 60 gånger, 2,07–2,09 GB kraschade vid var tredje start (kod 134, `dyld cache '(null)' not loaded`), och länkarflaggor hjälper inte. Därför:
+
+| Variant | Program | Bildmapp | Resor |
+|---|---|---|---|
+| a | `kresa-stopp`, `kresa-fika` | `media/` | allt till och med 129 (1,92 GB, ca 50 MB kvar: inga nya stora bilder här) |
+| b | `kresa-stopp-b`, `kresa-fika-b` | `media-b/` | 130–132 (1,2 GB utan Kapstaden) |
+| c | `kresa-stopp-c`, `kresa-fika-c` | `media-c/` | 134–137 |
+
+`media-b` och `media-c` är länkar till `media/` utom naturresornas dockor, plus städernas egna bilder som riktiga filer (`../media-b.sh [b|c]`). `kresa-intro` är ett program för alla. Bygg alltid genom kön med `bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh <a|b|c|alla> [stopp] [fika] [intro]`: skriptet väntar på renderingar, kräver 20 GB ledigt, stoppar vid 1,95 GB och provstartar varje nytt program 20 gånger. All kod i `src/` kompileras in i alla tre varianterna, så den ska alltid gå att kompilera; en bild som saknas i variantens mapp ger inget fel, den ritas bara inte. En ny grupp resor får en ny variant på samma sätt (feature och `[[bin]]` i de två `Cargo.toml`, en rad i `src/lib.rs`, en bokstav i de två skripten).

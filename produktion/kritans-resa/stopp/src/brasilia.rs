@@ -33,7 +33,8 @@ const SJO_FRAN: f64 = -1150.;
 pub const STRAND: f64 = 762.;
 /// mangoträden och de två gula träden längs gatan: från tukanen, foten, höjden, vilket
 const GATUTRAD: [(f64, f64, f64, u8); 9] = [(-4300., 752., 440., 0), (-3560., 750., 450., 1), (-2900., 754., 460., 0), (-2230., 752., 440., 0), (-1900., 750., 470., 1), (-840., 752., 450., 0), (-330., 750., 420., 0), (900., 752., 450., 0), (1500., 750., 460., 1)];
-fn landet<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { land(t, bx, 0., ctx) }
+/// fönstret ger bakgrundens läge modulo 3280 (två plattor), och resan är längre än så strax efter kapybaran: räkna vidare, annars hoppar landet tillbaka till husraden
+fn landet<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { land(t, if bx > 0. && bx < BG_FAS - 20. { bx + 3280. } else { bx }, 0., ctx) }
 /// allt bakom djuren, i bildens px. bx: hur långt bakgrunden glidit. upp: så mycket längre bort husen står (vägen in utifrån)
 pub fn land<'a>(t: f64, bx: f64, upp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     // vägen in ritar landet utifrån med bx 0 och flyttar det BG_FAS i sidled: samma land som i fönstret när bussen står
@@ -162,7 +163,7 @@ const BRO_Y: f64 = 700.;
 pub const BAGE_B: f64 = 396.;
 const BAGE_STEG: f64 = 404.;
 /// 4: gräset närmast oss: botten, höjden och hur mycket fortare det glider
-const NARA: [f64; 3] = [880., 350., 2.8];
+const NARA: [f64; 3] = [885., 380., 2.8];
 /// vasstrået fåglarna väntar på: från kapybaran, foten, höjden
 const STRA: [f64; 3] = [335., 806., 520.];
 type Vagsak = (Bild, f64, f64, f64);
@@ -197,11 +198,11 @@ impl StoppFilm {
             }
             Kapybara => {
                 // ligger lågt bakom gräset närmast oss, med nosen ner, och reser sig medan det glider undan. Uppe innan tassarna syns
-                let ner = 1. - mjuk(u / 0.58); p.hel = -15. * ner; p.kring = self.stopp.fot;
+                let ner = 1. - mjuk(u / 0.58); p.hel = -30. * ner; p.kring = self.stopp.fot;
                 let k = kapybaran(tt); let gasp = fonster(t, k.gasp[0], k.gasp[1], 0.7);
                 // gäspningen lyfter huvudet, och fågelns landning trycker ner det pyttelite
-                p.v.push(("huvud", 9. * gasp + -7. * nicka - 2.2 * bump(t, k.f2[2] - 0.04, 0.4) - 16. * ner)); p.v.push(("kropp", -0.7 * bump(t, k.f1[1] - 0.04, 0.4))); p.v.push(("ora", 14. * bump(t, k.f2[2], 0.5)));
-                ([self.lag_x, MARKEN + 4. + 140. * ner], rs, p)
+                p.v.push(("huvud", 9. * gasp + -7. * nicka - 2.2 * bump(t, k.f2[2] - 0.04, 0.4) - 30. * ner)); p.v.push(("kropp", -0.7 * bump(t, k.f1[1] - 0.04, 0.4))); p.v.push(("ora", 14. * bump(t, k.f2[2], 0.5)));
+                ([self.lag_x, MARKEN + 4. + 120. * ner], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
         }
@@ -225,7 +226,7 @@ impl StoppFilm {
         let t = t + 1e-3;   // som pa_kamera: rutans tid avrundas nedåt
         let tt = &self.t; let hel = ([960., 540.], 1.); let x = self.stopp.x;
         if djur == Tukan && t >= tt.handl && t < tt.k3 { return if t < tt.k2 { (Prov::i_bild([x - 95., GREN_Y - 215.]), 2.15) } else { (Prov::i_bild([x - 95., GREN_Y - 250.]), 2.9) }; }
-        if djur == Kapybara && t >= tt.handl && t < tt.k3 { let k = kapybaran(tt); return if t >= k.k44 && t < k.k45 { let q = self.br_fagel(tt.slut, 0); (Prov::i_bild([q[0] - 40., q[1] - 10.]), 3.4) } else { (Prov::i_bild([x + 20., 560.]), 1.75) }; }
+        if djur == Kapybara && t >= tt.handl && t < tt.k3 { let k = kapybaran(tt); return if t >= k.k44 && t < k.k45 { let q = self.br_fagel(k.k44, 0); (Prov::i_bild([q[0] - 40., q[1] - 10.]), 3.4) } else { (Prov::i_bild([x + 20., 543.]), 1.6) }; }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if djur == Bro && t >= tt.pop { return hel; }
         if t < tt.k2 {
@@ -309,12 +310,12 @@ impl StoppFilm {
             Kapybara => {
                 let k = kapybaran(tt); let gasp = fonster(t, k.gasp[0], k.gasp[1], 0.7); let blund = fonster(t, k.k45 - 0.01, tt.k3 - 0.9, 0.5);
                 // blinkar sakta, blundar när den gäspar och är nöjd, och är vaken när bussen åker
-                let sakta = [k.f1[1] + 0.5, k.f2[1] + 0.7, k.k44 + 1.4].iter().map(|&a| bump(t, a, 0.9)).fold(0., f64::max); let ihop = gasp.max(blund).max(mjuk(1.4 * sakta)); l.bl = l.bl.min(1. - ihop); l.lock = l.lock.max(ihop); l.gap = l.gap.max(gasp); l.gl = 1.;
+                let sakta = [k.f1[1] + 0.5, k.f2[1] + 0.7, k.k44 + 1.4].iter().map(|&a| bump(t, a, 0.9)).fold(0., f64::max); let gomd = 1. - mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0]) / 0.4); let ihop = gasp.max(blund).max(gomd).max(mjuk(1.4 * sakta)); l.bl = l.bl.min(1. - ihop); l.lock = l.lock.max(ihop); l.gap = l.gap.max(gasp); l.gl = 1.;
                 let fram = (0..2).map(|n| self.br_rita_fagel(t, n, ctx)); let fagel_syns = t + 1e-3 >= tt.handl - 9.; let faglar: Vec<Svgr<'a>> = if fagel_syns && syns { fram.collect() } else { vec![] };
                 let kapy = if syns { fframes::svgr!(<g>{skugga(x + 6., MARKEN + 4., 0.4 * rs * 1000., 1.)}{docka(&l, None)}</g>) } else { Svgr::empty() };
                 let bojd = 3.5 * bump(t, k.f1[0], 1.1) + 3. * bump(t, k.f2[0], 1.1);
                 // gräset närmast oss glider fortare: det täcker kapybaran när bussen bromsar, och är förbi när den sitter
-                let [ny, nh, nf] = NARA; let nx = self.stopp.x + self.stopp.kryp + (x0 - self.stopp.x - self.stopp.kryp) * nf;
+                let [ny, nh, nf] = NARA; let d = x0 - self.stopp.x - self.stopp.kryp; let nx = self.stopp.x + self.stopp.kryp - 30. + d * if d > 0. { 1. } else { nf };   // fram till stoppet följer gräset kapybaran, så att den är gömd hela vägen in
                 fframes::svgr!(<g>{i(VASS, -330., 780., 330.)}{i(GRASHOG, 470., 786., 270.)}{i(GRASHOG, -560., 790., 210.)}{stall_lut(t, VASSTRA, x0 + STRA[0], STRA[1], STRA[2], false, bojd, ctx)}{i(GRASLAG, 330., 802., 74.)}{kapy}{faglar}{i(GRASLAG, 690., 812., 92.)}{bild(GRASHOG, nx - 0.3 * nh, ny, nh, true, ctx)}{bild(GRASHOG, nx + 0.42 * nh, ny + 8., 0.96 * nh, false, ctx)}{bild(GRASLAG, nx, ny + 10., 0.52 * nh, false, ctx)}</g>)
             }
         };

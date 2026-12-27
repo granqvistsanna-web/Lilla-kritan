@@ -93,7 +93,7 @@ python3 produktion/kritans-resa/nalle-flow/fika-tid.py kopenhamn skriv
 **5. Bygg**, en gång för 126 och 127 tillsammans. Gör därför steg 1–4 för båda först (127: `fika-tid.py stockholm skriv`). Minst 20 GB ledigt enligt `df -h .`, annars bygg inte. Kör i bakgrunden:
 
 ```bash
-bash verktyg/rendera-plats.sh bash -c 'export PATH=$HOME/.cargo/bin:$PATH CARGO_INCREMENTAL=0; cd produktion/kritans-resa/stopp && cargo build --release && cd ../nalle-flow/fika && cargo build --release'
+bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh a
 ```
 
 **6. Tiderna**, och kontrollen att ingen rad går in i nästa (skriver `ok`):
@@ -137,6 +137,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 - **`satt-ihop-kopenhamn.sh` ska ha `snabb` sist.** Utan ord letar det efter delar i full storlek, som inte finns. Med `text` blir ljudet 5 dB lägre och raderna skrivs i bilden.
 - **Kafékvinnan ritas bara med `KVINNA=1`.** `rendera-kopenhamn.sh` sätter det självt. Körs programmet på annat sätt (molnet, en enstaka stillbild) måste det sättas, annars är fönstret tomt så när som på fatet.
 - **Introt renderas inte om** (`film/intro-kopenhamn.mp4`, ingen röst i det).
+- **`stopp/media` har bara ca 50 MB kvar till gränsen** (mätt 27/12, räknat avkodat: bredd × höjd × 4 byte per bild). Program över ca 2,0 GB kraschar vid start, så lägg inte till bilder där. `bygg-resor.sh` väntar på renderingar, stoppar vid 1,95 GB och provstartar programmen 20 gånger. Raden `BYGG-RESOR … SLUT, allt gick igenom` ska komma sist, annars: rendera inte.
 - **Ta inte bort något i `target-rust/`**, kör inte `cargo clean`, `cargo test` eller `cargo check`, och gör ingen ny kopia av repot. Går bygget sönder på en annan stads fil: rätta den inte, vänta och försök igen.
 - **Andra städer använder samma mapp.** Ändra bara filer med `kopenhamn` i namnet, utom raden i `bygg-gard.py` ovan.
 - **`qa-film.sh` anmärker på svart 0,8 s** strax före prenumerera-kortet. Det är kritirisen och ska vara så.
