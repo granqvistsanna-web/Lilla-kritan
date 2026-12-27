@@ -1,5 +1,5 @@
 {
- "at": 1798352066,
+ "at": 1798352068,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten --en",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
-   "koad": 1798352066
+   "koad": 1798352066,
+   "start": 1798352066
   }
  ]
 }
