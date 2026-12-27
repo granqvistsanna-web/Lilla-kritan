@@ -29233,9 +29233,10 @@
    "i-koden"
   ],
   "note": "make more houses for some variation, maybe a yellow house",
-  "fixed": false,
+  "fixed": true,
   "at": 1798368223142,
-  "render": "2026-12-27 09:31 (Förhandsvisning 1 utan röst, 4:53: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Mina val: bron är det stora ögonblicket, Nyhavn syns först på slutet.)"
+  "render": "2026-12-27 09:31 (Förhandsvisning 1 utan röst, 4:53: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Mina val: bron är det stora ögonblicket, Nyhavn syns först på slutet.)",
+  "fixedAt": 1798388379362
  },
  "hkv4bo5hkrmy5q1552": {
   "ep": "126",
@@ -29245,9 +29246,10 @@
    "i-koden"
   ],
   "note": "impove wieerbröd in kiosk, maybe they lay on aplate with a waving woman in window (some one like dentist but cafe worker)",
-  "fixed": false,
+  "fixed": true,
   "at": 1798368263750,
-  "render": "2026-12-27 09:31 (Förhandsvisning 1 utan röst, 4:53: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Mina val: bron är det stora ögonblicket, Nyhavn syns först på slutet.)"
+  "render": "2026-12-27 09:31 (Förhandsvisning 1 utan röst, 4:53: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Mina val: bron är det stora ögonblicket, Nyhavn syns först på slutet.)",
+  "fixedAt": 1798388379362
  },
  "4k912pdv8amy5t000u": {
   "ep": "dinoland-7",
