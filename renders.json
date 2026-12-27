@@ -1,5 +1,5 @@
 {
- "at": 1798413421,
+ "at": 1798413431,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -135,7 +135,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798412694
+   "koad": 1798412694,
+   "start": 1798413431
   },
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning-text.mp4",
