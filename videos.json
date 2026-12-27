@@ -24519,9 +24519,11 @@
   "duration": 21.5,
   "rendered": "2026-12-26 10:20 (Kamerahoppet är borta, resten av filmen oförändrad. Texten till YouTube ändrad: Något säger nöff bakom trädet)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/03-vem-sager-noff-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-3 stående: Vem säger nöff? (16 jan)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-16 17:00",
+  "youtube": "https://youtube.com/shorts/tw16PXsRYPI"
  },
  "JP-short-080-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-1-en-1226-0041.mp4",
