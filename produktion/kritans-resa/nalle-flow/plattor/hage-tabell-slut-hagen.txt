@@ -1,7 +1,7 @@
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/buss-3.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/buss-1.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/andas.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/arm.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/klipp/720/buss-3.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/klipp/720/buss-1.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/klipp/720/andas.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/klipp/720/arm.mp4
 ruta 1
 nalle 0 62 1.00000 2.00000 212.71203 500.99158 0.43121 -0 348.28000 576.37000 0 0 1.00000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 95.50000 364.12381 125.49473 1.08000 417.68720 115.86972 0.52950 346.60421 157.47458 1.20000 429.39826 159.85430 0 1.64638 1.00000 35.58109 418.78937 150.71428 23.99572 1.15507 0
 ruta 1

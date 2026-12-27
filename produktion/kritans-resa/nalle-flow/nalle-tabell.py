@@ -10,7 +10,7 @@ TID=[float(x) for x in open(f"plattor/{L.EN}/tid-{del_}.txt")] if L.EN else None
 def form(n):                                                        # klippets mått räcker, bildpunkterna läser Rust
     w,h,r=map(int,subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v:0','-show_entries','stream=width,height,nb_read_packets','-of','csv=p=0',L.hitta(n)+'.mp4'],capture_output=True,text=True,check=True).stdout.strip().strip(',').split(','))
     w,h=(1280,840) if n=='hoppar' else (1280,720) if '/720/' in L.hitta(n) else (640,360); return np.broadcast_to(np.uint8(0),(r,h,w,3))
-L.rutor=form; klipp={}
+L.rutor=form; klipp={}; fil=getattr(L,'hitta_tabell',L.hitta)      # ogon_mjuka.py: det rättade slut-tur-klippet
 def ansiktet(q,i,namn,m):
     bl,glad,ga,fo,bryn,(tk,tv)=m; egen='j0' in q and i>=int(q['j0']); styrka=0. if bryn is None else bryn[4]*(float(np.clip((int(q['j0'])-i)/8,0,1)) if 'j0' in q else 1.)
     kx,ky,kb=q['kind'][i] if egen else (0,0,0); kb=kb*min((58-i)/6,1) if egen and kb>.05 and i<58 else 0.
@@ -28,5 +28,5 @@ for j in range(len(TID) if TID else antal):
     if K[k][2]=='mjuk' and t-K[k][0]<L.TONA: u=(t-K[k][0]+1/L.FPS)/(L.TONA+1/L.FPS)
     rader.append(f'ruta {int(t<d["ute"])}'); rader+=[x for x in ([en(K[k-1][1](t),t,1-u)] if u<1 else [])+[en(K[k][1](t),t,u)] if x]
 with open(ut,'w') as f:
-    for n in klipp: x=form(n); f.write(f"klipp {x.shape[2]} {x.shape[1]} {os.path.abspath(L.hitta(n)+'.mp4')}\n")
+    for n in klipp: x=form(n); f.write(f"klipp {x.shape[2]} {x.shape[1]} {os.path.abspath(fil(n)+'.mp4')}\n")
     f.write('\n'.join(rader)+'\n')

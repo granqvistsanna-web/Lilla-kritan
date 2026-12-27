@@ -3,6 +3,7 @@ python3 nalle-tabell.py <del> <ut.txt> <antal rutor> lagg-pa-hagen.py      del: 
 Tiderna: plattor/hage-<del>.txt, kamera-<djur>.txt, fika-hagen-tider.txt och slut-hagen.json, skrivs av rendera-hagen.sh."""
 import re,json,importlib.util,numpy as np
 sp=importlib.util.spec_from_file_location('L','lagg-pa.py'); L=importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
+import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 titta,lugn,bortat=L.titta,L.lugn,L.bortat; DJUR=dict(hasten='hast',ankan='anka',hunden='hund',geten='get'); FORE=dict(ankan='hasten',hunden='ankan')          # geten kommer efter fikapausen
 R={int(a):float(b) for a,b in re.findall(r'R(\d+): f64 = ([\d.]+)',open('../stopp/src/hagen_rader.rs').read())}
 skutt=lambda t,a,h=38:-h*np.sin(np.pi*np.clip((t-a)/.46,0,1))+h*.18*np.sin(np.pi*np.clip((t-a-.46)/.24,0,1))
