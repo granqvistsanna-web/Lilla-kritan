@@ -1,5 +1,5 @@
 {
- "at": 1798415087,
+ "at": 1798415369,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798412684,
    "start": 1798414353,
    "slut": 1798414375,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798413498,
-   "start": 1798413798,
-   "slut": 1798414060,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
    "vad": "kort bit",
    "koad": 1798415075,
-   "start": 1798415075
+   "start": 1798415075,
+   "slut": 1798415368,
+   "kod": 0
   },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
