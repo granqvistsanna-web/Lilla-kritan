@@ -1,5 +1,5 @@
 {
- "at": 1798353276,
+ "at": 1798353280,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798310028,
    "start": 1798310043,
    "slut": 1798310420,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/stenar-till-frukten --en",
-   "vad": "kort bit",
-   "koad": 1798310035,
-   "start": 1798310095,
-   "slut": 1798310176,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
    "vad": "render",
    "koad": 1798352901,
-   "start": 1798352992
+   "start": 1798352992,
+   "slut": 1798353280,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
