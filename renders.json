@@ -1,5 +1,5 @@
 {
- "at": 1798398801,
+ "at": 1798398813,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -10,14 +10,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798393478
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798396621,
-   "start": 1798396848,
-   "slut": 1798397185,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/media-prov",
@@ -103,7 +95,9 @@
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798397771,
-   "start": 1798398403
+   "start": 1798398403,
+   "slut": 1798398813,
+   "kod": 0
   },
   {
    "text": "lika.py",
