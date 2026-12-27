@@ -24948,9 +24948,11 @@
   "duration": 33.4,
   "rendered": "2026-12-26 09:45 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/en/02-vad-ska-hunden-leka-med-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 076-2 stående: What can the dog play with? 🐶 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-07 12:00",
+  "youtube": "https://youtube.com/shorts/TzTSitsYQA0"
  },
  "JP-short-076-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-2-de-1226-0945.mp4",
