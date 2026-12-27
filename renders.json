@@ -1,18 +1,10 @@
 {
- "at": 1798388922,
+ "at": 1798388971,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "rendera-kopenhamn.sh",
-   "vad": "render",
-   "koad": 1798385165,
-   "start": 1798386955,
-   "slut": 1798387199,
-   "kod": 0
   },
   {
    "text": "rendera-stockholm.sh",
@@ -103,7 +95,9 @@
    "text": "produktion/youtube/mix/gissa-ljudet-v2/gissa-ljudet-v2.mp4",
    "vad": "render",
    "koad": 1798387323,
-   "start": 1798388045
+   "start": 1798388045,
+   "slut": 1798388970,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
