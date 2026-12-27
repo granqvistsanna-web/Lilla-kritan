@@ -1,5 +1,5 @@
 {
- "at": 1798408322,
+ "at": 1798408414,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -17,14 +17,6 @@
    "koad": 1798406456,
    "start": 1798406582,
    "slut": 1798406906,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/prenumerera/ny/prenumerera-kvall.mp4",
-   "vad": "render",
-   "koad": 1798406642,
-   "start": 1798406853,
-   "slut": 1798406866,
    "kod": 0
   },
   {
@@ -127,7 +119,9 @@
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
    "koad": 1798407861,
-   "start": 1798408309
+   "start": 1798408309,
+   "slut": 1798408413,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
