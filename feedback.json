@@ -28996,9 +28996,10 @@
    "i-koden"
   ],
   "note": "turn face to camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1798288420628,
-  "render": "2026-12-26 13:17 (Din punkt vid 0:34: rosa dinon hoppar ner från stocken, tar druvklasen i munnen och lägger den på stocken i bild (0:33–0:40). Nytt intro J5 utan ploppljud. 2 s längre.)"
+  "render": "2026-12-26 13:17 (Din punkt vid 0:34: rosa dinon hoppar ner från stocken, tar druvklasen i munnen och lägger den på stocken i bild (0:33–0:40). Nytt intro J5 utan ploppljud. 2 s längre.)",
+  "fixedAt": 1798375711958
  },
  "eoen3ch20ymy4eilij": {
   "ep": "dinoland-4-dal",
@@ -29008,9 +29009,10 @@
    "i-koden"
   ],
   "note": "not sad thats too much, maybe just frustrated or tired or annoyed",
-  "fixed": false,
+  "fixed": true,
   "at": 1798288456555,
-  "render": "2026-12-26 13:17 (Din punkt vid 0:34: rosa dinon hoppar ner från stocken, tar druvklasen i munnen och lägger den på stocken i bild (0:33–0:40). Nytt intro J5 utan ploppljud. 2 s längre.)"
+  "render": "2026-12-26 13:17 (Din punkt vid 0:34: rosa dinon hoppar ner från stocken, tar druvklasen i munnen och lägger den på stocken i bild (0:33–0:40). Nytt intro J5 utan ploppljud. 2 s längre.)",
+  "fixedAt": 1798375711958
  },
  "1uevvxam2kmy4eloz5": {
   "ep": "dinoland-5-dal",
