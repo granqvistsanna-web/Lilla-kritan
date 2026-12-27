@@ -1,5 +1,5 @@
 {
- "at": 1798389303,
+ "at": 1798389830,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -12,14 +12,6 @@
    "koad": 1798385673,
    "start": 1798387207,
    "slut": 1798387321,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/gissa-ljudet-v2/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798385754,
-   "start": 1798387213,
-   "slut": 1798387311,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798388771,
-   "start": 1798389087
+   "start": 1798389087,
+   "slut": 1798389830,
+   "kod": 0
   },
   {
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
