@@ -1,5 +1,5 @@
 {
- "at": 1798355499,
+ "at": 1798355768,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798350375,
    "start": 1798350375,
    "slut": 1798351001,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798350564,
-   "start": 1798350763,
-   "slut": 1798350824,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
    "vad": "render",
    "koad": 1798355497,
-   "start": 1798355497
+   "start": 1798355497,
+   "slut": 1798355767,
+   "kod": 0
   }
  ]
 }
