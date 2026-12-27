@@ -1,4 +1,10 @@
-# 122 Bussen till hagen: läget 2026-12-26
+# 122 Bussen till hagen: läget 2026-12-27
+
+**Nytt 27/12 kl. 08:48:** förhandsvisningen är renderad efter bildputs 2, kontrollerad och uppladdad under Att granska (text i bild, ingen röst). `qa-film.sh` är tom, `qa-blixt.py` flaggade bara nallens mun när den frustar (0:40), svart är kritirisen före slutet. Täta bilder är granskade och `prompt.py --lista` går igenom. Rusttesterna i `stopp` körs om, resultatet skrivs in här. Att titta på: buskarna viks ner snabbt när hästen och hunden kliver ut (ca 0:34 och 1:37). Allt nedanför är läget från 26/12, frågorna till Sanna gäller fortfarande.
+
+Ljudbygget behöver `produktion/ljud-original/047-buss/{brum-540398,brum-453419,broms-801435}.mp3`, som inte följer med i git: kopiera dem från huvudmappen till en ny worktree.
+
+## Läget 2026-12-26
 
 Skrivet inför byte av app och konto. Allt som behövs för att fortsätta står här. Mer bakgrund: `manus.md` ("Bildputs 2" och "Kvar att rendera") och `bildlista.md`.
 
