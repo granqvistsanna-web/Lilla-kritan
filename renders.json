@@ -1,5 +1,5 @@
 {
- "at": 1798375334,
+ "at": 1798375336,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -127,7 +127,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
    "vad": "sätter ihop",
-   "koad": 1798373979
+   "koad": 1798373979,
+   "start": 1798375335
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
