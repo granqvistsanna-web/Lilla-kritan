@@ -25320,9 +25320,11 @@
   "duration": 218.0,
   "rendered": "2026-12-27 07:15 (Samma rättningar som den svenska: gaffeln hoppar inte (1:22, 1:36), högen försvinner mjukt (1:37), leoparden är hel i bild (2:24) och fälls ihop med traktorn (3:23). Ljudet är oförändrat.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "090 Engelska, Leoparden städar stallet, rättad",
-  "approved": 1798361166447
+  "approved": 1798361166447,
+  "publish": "2027-01-16 09:00",
+  "youtube": "https://youtu.be/XF7I2i5_tFU"
  },
  "090-de-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-de-ny-1227-0715.mp4",
