@@ -1,5 +1,5 @@
 {
- "at": 1798407650,
+ "at": 1798407756,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1798406304,
    "start": 1798406394,
    "slut": 1798406680,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
-   "vad": "render",
-   "koad": 1798406332,
-   "start": 1798406377,
-   "slut": 1798406425,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
    "koad": 1798407048,
-   "start": 1798407642
+   "start": 1798407642,
+   "slut": 1798407755,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
