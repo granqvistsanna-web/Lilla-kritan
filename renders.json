@@ -1,14 +1,6 @@
 {
- "at": 1798405467,
+ "at": 1798405735,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798403267,
-   "start": 1798403267,
-   "slut": 1798403415,
-   "kod": 0
-  },
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798405406,
-   "start": 1798405466
+   "start": 1798405466,
+   "slut": 1798405734,
+   "kod": 0
   }
  ]
 }
