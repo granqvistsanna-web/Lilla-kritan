@@ -1,5 +1,5 @@
 {
- "at": 1798402446,
+ "at": 1798402507,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -15,14 +15,6 @@
    "koad": 1798400335,
    "start": 1798400441,
    "slut": 1798400866,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798400465,
-   "start": 1798400466,
-   "slut": 1798400787,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798401923,
-   "start": 1798401923
+   "start": 1798401923,
+   "slut": 1798402507,
+   "kod": 0
   },
   {
    "text": "prov.sh",
