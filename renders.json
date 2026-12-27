@@ -1,18 +1,10 @@
 {
- "at": 1798387923,
+ "at": 1798388036,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/115-algens-vecka/film/algens-vecka-snabb-7.mp4",
-   "vad": "render",
-   "koad": 1798384507,
-   "start": 1798385680,
-   "slut": 1798386145,
-   "kod": 0
   },
   {
    "text": "qa-film.sh",
@@ -135,7 +127,9 @@
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798387225,
-   "start": 1798387722
+   "start": 1798387722,
+   "slut": 1798388035,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
