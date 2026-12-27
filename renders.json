@@ -1,5 +1,5 @@
 {
- "at": 1798406546,
+ "at": 1798406549,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
    "vad": "render",
-   "koad": 1798406444
+   "koad": 1798406444,
+   "start": 1798406549
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
