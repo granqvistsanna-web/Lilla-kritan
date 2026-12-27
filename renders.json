@@ -1,5 +1,5 @@
 {
- "at": 1798384493,
+ "at": 1798384499,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb-j6.mp4",
    "vad": "render",
-   "koad": 1798382811
+   "koad": 1798382811,
+   "start": 1798384498
   },
   {
    "text": "okänt jobb",
