@@ -1,5 +1,5 @@
 {
- "at": 1798360829,
+ "at": 1798360885,
  "jobb": [
   {
    "text": "omgang1.sh",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798360798,
    "start": 1798360828
+  },
+  {
+   "text": "produktion/youtube/mix/resa-mix",
+   "vad": "render",
+   "koad": 1798360883
   }
  ]
 }
