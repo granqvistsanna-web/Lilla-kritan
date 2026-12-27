@@ -1,5 +1,5 @@
 {
- "at": 1798352873,
+ "at": 1798352876,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten --en",
@@ -126,6 +126,11 @@
    "start": 1798352731,
    "slut": 1798352873,
    "kod": 234
+  },
+  {
+   "text": "produktion/youtube/mix/resa-mix/spel.sh",
+   "vad": "render",
+   "koad": 1798352876
   }
  ]
 }
