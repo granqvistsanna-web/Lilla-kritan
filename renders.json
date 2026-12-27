@@ -1,18 +1,10 @@
 {
- "at": 1798383387,
+ "at": 1798383521,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "rendera-paris.sh",
-   "vad": "render",
-   "koad": 1798378314,
-   "start": 1798382156,
-   "slut": 1798382414,
-   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
@@ -122,7 +114,9 @@
    "text": "avsnitt/125-algen-dukar-till-fika/film/animatik.mp4",
    "vad": "render",
    "koad": 1798380393,
-   "start": 1798383012
+   "start": 1798383012,
+   "slut": 1798383520,
+   "kod": 0
   },
   {
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
