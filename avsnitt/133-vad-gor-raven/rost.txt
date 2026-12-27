@@ -1,0 +1,60 @@
+01-hej-raven  [happy] Titta! En räv. Hej, räven!
+02-vad-gor-raven-i-dag  [curious] Vad gör räven i dag?
+03-vad-gor-raven-1  [curious] Vad gör räven?
+04-smyger  [happy] Jag vet! Smyger!
+05-raven-smyger  [warm] Räven smyger.
+06-smyger-tyst  [playful] Räven smyger tyst.
+07-vad-gor-raven-2  [curious] Vad gör räven?
+08-kikar  [happy] Jag vet! Kikar!
+09-raven-kikar  [warm] Räven kikar.
+10-kikar-fram  [playful] Räven kikar fram bakom stubben!
+11-vad-gor-raven-3  [curious] Vad gör räven?
+12-balanserar  [happy] Jag vet! Balanserar!
+13-raven-balanserar  [warm] Räven balanserar.
+14-balanserar-pa-stocken  [happy] Räven balanserar på stocken!
+15-vad-gor-raven-4  [curious] Oj! Vad gör räven?
+16-ramlar  [playful] Ramlar!
+17-raven-ramlar  [warm] Räven ramlar.
+18-ramlar-pa-rumpan  [playful] Räven ramlar på rumpan!
+19-balanserar-igen  [happy] Räven balanserar igen!
+20-vad-gor-raven-5  [curious] Vad gör räven?
+21-balanserar-raven  [curious] Balanserar räven?
+22-nej-1  [playful] Nej!
+23-kastar  [happy] Kastar!
+24-raven-kastar  [warm] Räven kastar.
+25-kastar-langt  [happy] Räven kastar kotten långt!
+26-vad-gor-raven-6  [curious] Och nu? Vad gör räven?
+27-fangar  [happy] Jag vet! Fångar!
+28-raven-fangar  [warm] Räven fångar.
+29-fangar-kotten  [happy] Räven fångar kotten!
+30-vem-kastar  [curious] Men vem kastar kotten?
+31-titta-lammet  [happy] Titta, lammet! Hej, lammet!
+32-vad-gor-lammet  [curious] Vad gör lammet?
+33-ramlar-lammet  [curious] Ramlar lammet?
+34-nej-2  [playful] Nej!
+35-kryper  [happy] Kryper!
+36-lammet-kryper  [warm] Lammet kryper.
+37-raven-kryper-ocksa  [playful] Räven kryper också!
+38-kryper-genom-tunneln  [happy] De kryper genom tunneln.
+39-vad-gor-raven-7  [curious] Vad gör räven?
+40-skakar-pa-sig  [happy] Jag vet! Skakar på sig!
+41-raven-skakar-pa-sig  [warm] Räven skakar på sig.
+42-skakar-av-sig-graset  [playful] De skakar av sig gräset!
+43-vad-gor-raven-8  [curious] Vad gör räven?
+44-fangar-raven  [curious] Fångar räven?
+45-nej-3  [playful] Nej!
+46-viftar  [happy] Viftar!
+47-raven-viftar  [warm] Räven viftar.
+48-viftar-pa-svansen  [happy] Räven viftar på svansen!
+49-lammet-viftar-ocksa  [warm] Lammet viftar också!
+50-en-gang-till  [happy] En gång till!
+51-m-smyger  [happy] Smyger!
+52-m-kikar  [happy] Kikar!
+53-m-balanserar  [happy] Balanserar!
+54-m-ramlar  [happy] Ramlar!
+55-m-kastar  [happy] Kastar!
+56-m-fangar  [happy] Fångar!
+57-m-kryper  [happy] Kryper!
+58-m-skakar-pa-sig  [happy] Skakar på sig!
+59-m-viftar  [happy] Viftar!
+60-hej-da  [warm] Hej då, räven! Hej då, lammet! Vi ses!

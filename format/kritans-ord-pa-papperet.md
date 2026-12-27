@@ -141,7 +141,7 @@ Sedan samma film med andra djur och andra saker, se *Serien* nedan.
 
 ## Serien – fler filmer (förslag 2026-12-24)
 
-Sanna 2026-12-24: *"plan more vad gör älgen episodes"*. Allt här är Claudes förslag, inget är godkänt. Inga avsnittsmappar och inga rader i `harriets-favoriter.md` förrän Sanna valt en film. Film A är vald och är avsnitt 112. **Nyare förslag från 2026-12-25** (motsatser, pandan, elefanten och kycklingen) står under *Nästa omgång* nedan och ersätter B och E.
+Sanna 2026-12-24: *"plan more vad gör älgen episodes"*. Allt här är Claudes förslag, inget är godkänt. Inga avsnittsmappar och inga rader i `harriets-favoriter.md` förrän Sanna valt en film. Film A är vald och är avsnitt 112. **Nyare förslag från 2026-12-25** (motsatser, pandan, elefanten och kycklingen) står under *Nästa omgång* nedan och ersätter B och E. **Nyast, 2026-12-27:** *Räven och lammet: tre filmer till*.
 
 **Fast i varje film:** papperet, marklinjen, slingan med gisspaus 2,5 s, Malin som gissar (*"Jag vet!"*, fel ungefär vart tredje ord), ett klistermärke per ord och arket sist, `gissa-glad-plockig` lågt under, nio ord, ca 3:50, fframes.
 
@@ -227,7 +227,7 @@ Grisen ([`grisen-greta`](../karaktarer/grisen-greta.md)) leker sig över pappere
 
 ### Nästa omgång: motsatser och fler handlingsord (förslag 2026-12-25)
 
-Sanna 2026-12-25: *"plan more älgen gör saker videor showing motsatser and more action verbs, maybe use panda and elephant + chick"*. Filmerna, orden och raderna är Claudes förslag, inget är godkänt. F och B2 är valda (117 och 118). Inga mappar för G och H förrän Sanna valt; nästa lediga nummer är 119.
+Sanna 2026-12-25: *"plan more älgen gör saker videor showing motsatser and more action verbs, maybe use panda and elephant + chick"*. Filmerna, orden och raderna är Claudes förslag, inget är godkänt. F och B2 är valda (117 och 118). Inga mappar för G och H förrän Sanna valt; nästa lediga nummer stod då på 119, nu 134.
 
 | | Film | Figurer | Vad den lär ut | Arbete |
 |---|---|---|---|---|
@@ -302,6 +302,87 @@ Varje par visas i receptets tre steg: ena halvan ensam, andra halvan ensam, båd
 #### Öppet om omgången
 
 G eller H härnäst?
+
+### Räven och lammet: tre filmer till (förslag 2026-12-27)
+
+Sanna 2026-12-27: *"plan more but with fox and lamm 109-ny Vad gör älgen? (slutfilmen)"*, *"use recept"*. Förlagan är slutfilmen av 109. Filmerna, orden och raderna är Claudes förslag, inget är godkänt. **I är vald av Sanna 2026-12-27** (*"Vad gör räven?"*) och är avsnitt 133. Inga mappar för J och K förrän Sanna valt; nästa lediga nummer är 134.
+
+| | Film | Bär filmen | Gäst | Tema | Arbete |
+|---|---|---|---|---|---|
+| **I** → 133 | **Vad gör räven?** | räven | lammet | leker i skogen | medel |
+| **J** | **Vad gör lammet?** | lammet | räven | kalaset | medel |
+| **K** | **Vad gör räven och lammet?** | båda | – | kompisar | mest |
+
+Föreslagen ordning: I, J, K. Stafetten går vidare: lammet är gäst i I och bär J, räven är gäst i J, och i K bär de filmen ihop.
+
+**Som i 109:** slingan, gisspausen 2,5 s, nio ord, tre felgissningar, ett klistermärke per ord, arket sist, `gissa-glad-plockig` lågt, prenumerera-kortet som slut, ca 4 min, fframes. **Skiljer från 109:** färgad vägg och benvitt golv enligt *Väggen och golvet* ovan (109 har rent papper), och alla tre slutar vakna, eftersom 109 och 112 slutar med sömn.
+
+#### I · Vad gör räven? → avsnitt 133
+
+Manuset ligger i [`avsnitt/133-vad-gor-raven/manus.md`](../avsnitt/133-vad-gor-raven/manus.md), grind 1 är godkänd 2026-12-27. Räven kastar kottar över en kulle och någon kastar tillbaka dem: smyger, kikar, balanserar, ramlar, kastar, fångar, kryper (lammet är gäst), skakar på sig, viftar.
+
+#### J · Vad gör lammet? (kalaset)
+
+Lammet gör i ordning ett kalas, och räven kommer. Varje ord är nästa steg i kalaset.
+
+| # | Sak på papperet | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|
+| 1 | vaxkritan | ritar | ett hjärta | rätt |
+| 2 | röda ballongen | blåser | upp ballongen, större och större | rätt |
+| 3 | bordet, två muggar | dukar | bordet | fel: *"Ritar lammet?"* |
+| 4 | tårtan | bär | tårtan till bordet | rätt |
+| 5 | dörren, **räven** står där | knackar | på dörren | fel: *"Blåser räven?"* |
+| 6 | paketet | ger | räven ett paket | rätt |
+| 7 | trumman, ur paketet | trummar | räven först, sedan *"Lammet trummar också."* | rätt |
+| 8 | – | sjunger | högt | fel: *"Knackar lammet?"* |
+| 9 | – | dansar | tillsammans | rätt |
+
+- **Skämtet:** dörren står helt ensam på golvet. Räven knackar artigt och går sedan runt den. Då behövs ingen bild av dörren öppen.
+- **Åt vänster:** lammet hämtar tårtan till höger och bär den tillbaka till bordet.
+- **Slut:** räven får hjärtat, båda vinkar.
+- **Saker:** `vaxkrita`, `ballong-rod`, `bordet`, `muggen`, `kalaskaka-abc` (utan låga), `dorr-abc`, `paket` (en färg som inte känns som jul), `trumma`. Inga nya. Hjärtat ritas i kod.
+- **Nya rörelser:** ritar, blåser, dukar, bär, ger, trummar, sjunger. *Knackar* och *trummar* gör räven också.
+- **Ljud:** `krita-ritar`, `mugg-klink`, `knack`, `trumma-bom`, `ba` finns. **Saknas:** en ballong som blåses upp; sök på Openverse först. Lammet sjunger med sina bä, inga ord och ingen känd melodi.
+- *Dansar* finns i 103. De andra åtta är nya i serien.
+- **Titel (förslag):** *Vad gör lammet? Ritar, blåser, trummar | Första orden för små barn | Lilla Kritan*
+
+#### K · Vad gör räven och lammet? (kompisar)
+
+Nio ord som man gör med någon annan. **Avvikelse från receptet:** två djur bär filmen, och Malin frågar växelvis *"Vad gör räven?"*, *"Vad gör lammet?"* och *"Vad gör de?"*.
+
+| # | Sak på papperet | Vem | Ord | Utbyggnad | Malin gissar |
+|---|---|---|---|---|---|
+| 1 | – | de | hälsar | på varandra | rätt |
+| 2 | – | räven | viskar | i lammets öra | rätt |
+| 3 | gungan, lammet sitter på | räven | puttar | på gungan | fel: *"Viskar räven?"* |
+| 4 | rutschkanan, lammet åker först | räven | väntar | på sin tur | rätt |
+| 5 | mössan och halsduken | de | byter | mössan mot halsduken | fel: *"Väntar de?"* |
+| 6 | nallen är borta | lammet | gråter | lite | rätt |
+| 7 | – | räven | tröstar | lammet | rätt |
+| 8 | stubben, ett nalleöra sticker upp | räven | hjälper | lammet att få fram nallen | fel: *"Gråter räven?"* |
+| 9 | nallen | de | kramas | alla tre | rätt |
+
+- **Berättelsen:** lammet har nallen med sig från början och ställer ifrån sig den före gungan. Barnet kan se örat bakom stubben före räven.
+- **Gråter:** kort (ca 2 s), en tår och ett litet läte. Räven är framme direkt.
+- **Åt vänster:** de går tillbaka för att leta efter nallen.
+- **Slut:** kramen, sedan vinkar båda. Lammet håller nallen.
+- **Saker:** `gungstallning`, `rutschkana-gul-v2`, `mossa-oronhal`, `halsduk`, `nalle`, `stubbe`. Inga nya bilder, men mössan måste provas på lammet och halsduken på båda.
+- **Tyngst av de tre:** i sju av nio ord rör figurerna vid varandra eller vid samma sak, och ingen arm får gå genom någon.
+- **Titel (förslag):** *Vad gör räven och lammet? Viskar, puttar, kramas | Första orden för små barn | Lilla Kritan*
+
+#### Arbetsgång
+
+Manus → stillbilder av de svåraste greppen och tre väggfärger → röst → animatik → scen. Stillbilderna kommer före rösten, så att ett ord som inte går att visa byts innan det spelas in. Räven i 133 fick blå `#5A93C0` (Sanna 2026-12-27). Till lammet: prova plommon först (ballongen, dörren och trumman är röda). Lila, teal och grön är tagna av 112, 117 och 118.
+
+#### Krockar att undvika
+
+*Kastar* och *skakar* finns också i C, *kastar*, *ritar* och *dansar* i D, *bär* i H. Alla tre är ogjorda, så orden byts där om I och J görs först.
+
+#### Öppet
+
+1. ~~Vilken först?~~ ✅ I (Sanna 2026-12-27).
+2. **Orden i J och K:** godkänn eller byt.
+3. ***Gråter* i K:** behåll, eller byt mot *letar*?
 
 ### Mixen
 

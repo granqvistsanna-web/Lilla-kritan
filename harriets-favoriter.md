@@ -30,7 +30,7 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 | 🧥 Jacka | i kod på figuren | 014 |
 | ☀️ Solen | i bakgrunden | 010 (B, plan), 011 (plan) |
 | 🤗 Kramas | handling | 008 (plan), 015 (plan), 018 (plan) |
-| 🙃 Trilla, ramla | handling (snällt, man reser sig) | 008 (plan), 009 (plan), 014 |
+| 🙃 Trilla, ramla | handling (snällt, man reser sig) | 008 (plan), 009 (plan), 014, 133 (plan) |
 | 👅 Mun, tunga | handling (räcka ut tungan, smaka) | 008 (plan), 010 (plan), 011 (plan), 012 (plan), 013 (plan), 017 (plan), 020 (plan) |
 | ⚽ Boll (leksak) | Bollarna (rekvisita) | |
 | 🧱 Klossar | (ingen sak än) | |
@@ -183,3 +183,4 @@ Bygger på de mest sedda svenska barnvideorna på YouTube (vidIQ, 6–7 nov 2026
 | **104. Bussen till Washington** → 130 (manus skrivet 2026-12-27, väntar på Sanna), se `avsnitt/130-bussen-till-washington/manus.md`. Kritans resa, stadsresa: nallen åker bussen genom Washington, fyra stopp (tvättbjörnen som känner efter mat i vattnet, Vita huset, gåsen med ungarna som plumsar i, tornet som står en gång till i vattnet), fikapaus, framme vid Vita huset. | nallen | bussen, Washington | pannkakan, lönnlövet, trädet med hål |
 | **105. Bussen till Brasilia** → 131 (manus skrivet 2026-12-27, väntar på Sanna), se `avsnitt/131-bussen-till-brasilia/manus.md`. Kritans resa, stadsresa: nallen åker bussen genom Brasilia, fyra stopp (tukanen som kastar huvudet bakåt och sväljer en frukt, katedralen som en krona, bron med tre bågar, kapybaran som får fåglar på ryggen), fikapaus, framme vid katedralen. | nallen | bussen, Brasilia | ostbrödet, mangon, sjön |
 | **106. Bussen till Kapstaden** → 132 (manus skrivet 2026-12-27, väntar på Sanna), se `avsnitt/132-bussen-till-kapstaden/manus.md`. Kritans resa, stadsresa: nallen åker bussen genom Kapstaden, fyra stopp (pärlhönan som sprätter, fyren, klippgrävlingen som ser ut som en sten, Taffelberget där molnet lägger sig som en duk), fikapaus, framme vid Taffelberget. | nallen | bussen, Kapstaden | skorpan, blomman, den varma stenen |
+| **107. Vad gör räven?** → 133 (✅ grind 1 godkänd 2026-12-27), se `avsnitt/133-vad-gor-raven/manus.md`. Charad i Kritans ord på papperet (`format/kritans-ord-pa-papperet.md`) med nio handlingsord: smyger, kikar, balanserar, ramlar, kastar, fångar, kryper, skakar på sig, viftar. Räven kastar kottar över en kulle och någon kastar tillbaka dem, lammet är gäst. | Rut, Ludde | Papperet | – |
