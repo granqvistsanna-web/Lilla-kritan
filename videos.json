@@ -25183,7 +25183,6 @@
   "file": "produktion/youtube/mix/mix-9/mix-9-utkast-12.mp4",
   "status": "arkiv",
   "name": "Mix på bondgården, utkast 12",
-  "publish": "2027-01-05 12:00",
   "youtube": "https://youtu.be/FGHkBi5SUsI"
  },
  "124": {
@@ -25337,9 +25336,11 @@
  "MIX-9-utkast-13": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-13-1227-0739.mp4",
   "duration": 3151.2,
-  "rendered": "2026-12-27 07:47 (Utkast 12 utan Gissa blomman (11:27). 52:31, allt annat är samma bilder och ljud. Utkast 12 ligger schemalagt på YouTube 5 januari.)",
+  "rendered": "2026-12-27 07:47 (Uppladdad 27/12, schemalagd 5 januari kl. 12:00. Utkast 12 utan Gissa blomman (11:27), 52:31. Förhandsvisningen här är från 07.47, före jubelrättningen: på YouTube klingar jublet efter de två pusslen ut (13:44 och 32:29), här huggs det av.)",
   "file": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
-  "status": "granska",
-  "name": "Mix på bondgården, utkast 13"
+  "status": "schemalagd",
+  "name": "Mix på bondgården, utkast 13",
+  "publish": "2027-01-05 12:00",
+  "youtube": "https://youtu.be/PHH1R1E2pCQ"
  }
 }
