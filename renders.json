@@ -1,5 +1,5 @@
 {
- "at": 1798361570,
+ "at": 1798361610,
  "jobb": [
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798361568,
    "start": 1798361568
+  },
+  {
+   "text": "produktion/kritans-resa/stopp",
+   "vad": "sätter ihop",
+   "koad": 1798361610
   }
  ]
 }
