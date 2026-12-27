@@ -1,5 +1,5 @@
 {
- "at": 1798384861,
+ "at": 1798384889,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -177,6 +177,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798384643
+  },
+  {
+   "text": "qa-film.sh",
+   "vad": "sätter ihop",
+   "koad": 1798384888
   }
  ]
 }
