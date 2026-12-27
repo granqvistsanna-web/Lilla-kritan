@@ -24910,9 +24910,11 @@
   "duration": 23.3,
   "rendered": "2026-12-26 09:44 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/02-vem-sager-mu-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-2 stående: Who says moo? 🐄 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-30 12:00",
+  "youtube": "https://youtube.com/shorts/H5oS_n5e0Bc"
  },
  "JP-short-075-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-2-de-1226-0944.mp4",
