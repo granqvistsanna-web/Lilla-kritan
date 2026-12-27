@@ -25769,5 +25769,13 @@
   "file": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
   "status": "granska",
   "name": "105 Blunda, blunda (slutfilmen)"
+ },
+ "094-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/094-ny-1227-2353.mp4",
+  "duration": 181.7,
+  "rendered": "2026-12-27 23:53 (Den godkända filmen med prenumerera-kortet sist.)",
+  "file": "avsnitt/094-frukten-dansar/film/avsnitt-094.mp4",
+  "status": "granska",
+  "name": "094 Frukten dansar (slutfilmen)"
  }
 }
