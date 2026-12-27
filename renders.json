@@ -1,18 +1,10 @@
 {
- "at": 1798379247,
+ "at": 1798379349,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
-   "vad": "sätter ihop",
-   "koad": 1798375462,
-   "start": 1798376125,
-   "slut": 1798376176,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -114,7 +106,9 @@
    "text": "produktion/youtube/alfabet",
    "vad": "render",
    "koad": 1798376863,
-   "start": 1798379246
+   "start": 1798379246,
+   "slut": 1798379344,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
