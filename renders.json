@@ -1,14 +1,6 @@
 {
- "at": 1798375661,
+ "at": 1798375678,
  "jobb": [
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798370685,
-   "start": 1798370686,
-   "slut": 1798371061,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
    "vad": "render",
@@ -130,7 +122,9 @@
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg9.mp4",
    "vad": "render",
    "koad": 1798375168,
-   "start": 1798375439
+   "start": 1798375439,
+   "slut": 1798375678,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
