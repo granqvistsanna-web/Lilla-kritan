@@ -19183,24 +19183,27 @@
   "duration": 21.4,
   "rendered": "2026-12-23 22:59 (Färgen följer kuddens kontur.)",
   "file": "produktion/youtube/shorts/gissa/godnatt/kudde/kudde-staende.mp4",
-  "status": "granska",
-  "name": "Gissa teckningen: kudde (God natt)"
+  "status": "klar",
+  "name": "Gissa teckningen: kudde (God natt)",
+  "approved": 1798378447449
  },
  "gissa-sang": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-sang-1222-0123.mp4",
   "duration": 22.7,
   "rendered": "2026-12-22 01:23 (Sängen ur 026. Mixfil: sang-liggande-mix.mp4)",
   "file": "produktion/youtube/shorts/gissa/godnatt/sang/sang-staende.mp4",
-  "status": "granska",
-  "name": "Gissa teckningen: säng (God natt)"
+  "status": "klar",
+  "name": "Gissa teckningen: säng (God natt)",
+  "approved": 1798378447449
  },
  "gissa-pyjamas": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/gissa-pyjamas-1223-2259.mp4",
   "duration": 25.1,
   "rendered": "2026-12-23 22:59 (Teckningen har midja, krage och muddar som bilden.)",
   "file": "produktion/youtube/shorts/gissa/godnatt/pyjamas/pyjamas-staende.mp4",
-  "status": "granska",
-  "name": "Gissa teckningen: pyjamas (God natt)"
+  "status": "klar",
+  "name": "Gissa teckningen: pyjamas (God natt)",
+  "approved": 1798378447449
  },
  "105": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/105-1224-0202.mp4",
@@ -24425,8 +24428,9 @@
   "duration": 23.5,
   "rendered": "2026-12-25 22:05 (helskärm 1080×1920 ur boken, utan suddig ruta. Kritan går en aning utanför högerkanten när den ritar takfoten)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/01-en-rod-lada-staende.mp4",
-  "status": "granska",
-  "name": "Short 075-1 stående: En röd lada (31 dec)"
+  "status": "klar",
+  "name": "Short 075-1 stående: En röd lada (31 dec)",
+  "approved": 1798378447449
  },
  "067-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/067-pl-1225-2208.mp4",
@@ -24442,72 +24446,81 @@
   "duration": 35.0,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/01-tre-kattungar-staende.mp4",
-  "status": "granska",
-  "name": "Short 076-1 stående: Tre kattungar (2 jan)"
+  "status": "klar",
+  "name": "Short 076-1 stående: Tre kattungar (2 jan)",
+  "approved": 1798378447449
  },
  "JP-short-077-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-1-staende-1226-0942.mp4",
   "duration": 37.6,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/01-skalen-ar-tom-staende.mp4",
-  "status": "granska",
-  "name": "Short 077-1 stående: Skålen är tom (5 jan)"
+  "status": "klar",
+  "name": "Short 077-1 stående: Skålen är tom (5 jan)",
+  "approved": 1798378447449
  },
  "JP-short-078-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-078-2-staende-1225-2256.mp4",
   "duration": 33.7,
   "rendered": "2026-12-25 22:56 (helskärm 1080×1920 ur boken, utan suddig ruta)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/02-ett-lov-som-gar-staende.mp4",
-  "status": "granska",
-  "name": "Short 078-2 stående: Ett löv som går (9 jan)"
+  "status": "klar",
+  "name": "Short 078-2 stående: Ett löv som går (9 jan)",
+  "approved": 1798378447449
  },
  "short-algen-rutschkana-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-algen-rutschkana-staende-1225-2332.mp4",
   "duration": 28.5,
   "rendered": "2026-12-25 23:32 (slutrendering 1080×1920 av den godkända förhandsvisningen. Laddas upp när 109 är publikt)",
   "file": "produktion/youtube/shorts/algen-rutschkana/algen-rutschkana.mp4",
-  "status": "granska",
-  "name": "Short: Älgen och rutschkanan (slutrendering)"
+  "status": "klar",
+  "name": "Short: Älgen och rutschkanan (slutrendering)",
+  "approved": 1798378447449
  },
  "JP-short-077-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-2-staende-1225-2332.mp4",
   "duration": 37.0,
   "rendered": "2026-12-25 23:32 (helskärm 1080×1920 ur boken, utan suddig ruta)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/02-kon-vill-ata-forst-staende.mp4",
-  "status": "granska",
-  "name": "Short 077-2 stående: Kon vill äta först (14 jan)"
+  "status": "klar",
+  "name": "Short 077-2 stående: Kon vill äta först (14 jan)",
+  "approved": 1798378447449
  },
  "short-109-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-1-staende-1226-0009.mp4",
   "duration": 20.4,
   "rendered": "2026-12-26 00:09 (förhandsvisning i helskärm 1080×1920. Laddas upp när 109 är publikt)",
   "file": "avsnitt/109-vad-gor-algen/shorts/01-gungar-staende.mp4",
-  "status": "granska",
-  "name": "Short 109-1 stående: Vad gör älgen? Gungar!"
+  "status": "klar",
+  "name": "Short 109-1 stående: Vad gör älgen? Gungar!",
+  "approved": 1798378447449
  },
  "short-109-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-109-3-staende-1226-0009.mp4",
   "duration": 33.2,
   "rendered": "2026-12-26 00:09 (förhandsvisning i helskärm 1080×1920. Laddas upp när 109 är publikt)",
   "file": "avsnitt/109-vad-gor-algen/shorts/03-god-natt-algen-staende.mp4",
-  "status": "granska",
-  "name": "Short 109-3 stående: God natt, älgen (kvällsshort)"
+  "status": "klar",
+  "name": "Short 109-3 stående: God natt, älgen (kvällsshort)",
+  "approved": 1798378447449
  },
  "JP-short-075-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-staende-1226-1020.mp4",
   "duration": 21.5,
   "rendered": "2026-12-26 10:20 (Kamerahoppet är borta, resten av filmen oförändrad. Texten till YouTube ändrad: Något säger nöff bakom trädet)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/03-vem-sager-noff-staende.mp4",
-  "status": "granska",
-  "name": "Short 075-3 stående: Vem säger nöff? (16 jan)"
+  "status": "klar",
+  "name": "Short 075-3 stående: Vem säger nöff? (16 jan)",
+  "approved": 1798378447449
  },
  "JP-short-080-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-1-en-1226-0041.mp4",
   "duration": 42.5,
   "rendered": "2026-12-26 00:41 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/en/01-vattna-vattna-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 080-1 stående: Sprinkle, sprinkle! 💧🥕 (engelska)"
+  "status": "klar",
+  "name": "Short 080-1 stående: Sprinkle, sprinkle! 💧🥕 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-080-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-1-de-1226-0044.mp4",
@@ -24523,8 +24536,9 @@
   "duration": 28.7,
   "rendered": "2026-12-26 00:52 (förhandsvisning i helskärm 1080×1920. Laddas upp när 109 är publikt)",
   "file": "avsnitt/109-vad-gor-algen/shorts/02-gungar-kaninen-nej-staende.mp4",
-  "status": "granska",
-  "name": "Short 109-2 stående: Gungar kaninen? Nej!"
+  "status": "klar",
+  "name": "Short 109-2 stående: Gungar kaninen? Nej!",
+  "approved": 1798378447449
  },
  "JP-short-080-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-1-pl-1226-0105.mp4",
@@ -24540,32 +24554,36 @@
   "duration": 21.4,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad. Texten till YouTube ändrad: Något säger mu bakom höstacken)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/02-vem-sager-mu-staende.mp4",
-  "status": "granska",
-  "name": "Short 075-2 stående: Vem säger mu?"
+  "status": "klar",
+  "name": "Short 075-2 stående: Vem säger mu?",
+  "approved": 1798378447449
  },
  "short-078-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-078-1-staende-1226-0133.mp4",
   "duration": 38.0,
   "rendered": "2026-12-26 01:33 (förhandsvisning i helskärm 1080×1920, omrenderad med figurerna helt i bild)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/01-dropp-dropp-staende.mp4",
-  "status": "granska",
-  "name": "Short 078-1 stående: Dropp, dropp!"
+  "status": "klar",
+  "name": "Short 078-1 stående: Dropp, dropp!",
+  "approved": 1798378447449
  },
  "short-090-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-090-1-staende-1226-0133.mp4",
   "duration": 22.3,
   "rendered": "2026-12-26 01:33 (förhandsvisning i helskärm 1080×1920, omrenderad med figurerna helt i bild)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/01-asnan-ater-det-gamla-hoet-staende.mp4",
-  "status": "granska",
-  "name": "Short 090-1 stående: Åsnan äter det gamla höet"
+  "status": "klar",
+  "name": "Short 090-1 stående: Åsnan äter det gamla höet",
+  "approved": 1798378447449
  },
  "short-076-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-076-2-staende-1226-0942.mp4",
   "duration": 26.3,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/02-vad-ska-hunden-leka-med-staende.mp4",
-  "status": "granska",
-  "name": "Short 076-2 stående: Vad ska hunden leka med?"
+  "status": "klar",
+  "name": "Short 076-2 stående: Vad ska hunden leka med?",
+  "approved": 1798378447449
  },
  "122": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/122-1227-1405.mp4",
@@ -24628,8 +24646,9 @@
   "duration": 38.0,
   "rendered": "2026-12-26 09:42 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/064-vintern-i-boken/shorts/en/02-rulla-rulla-snoboll-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 064-2 stående: Roll, roll… snowball! ⛄ (engelska)"
+  "status": "klar",
+  "name": "Short 064-2 stående: Roll, roll… snowball! ⛄ (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-064-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-de-1226-0942.mp4",
@@ -24658,8 +24677,9 @@
   "duration": 33.0,
   "rendered": "2026-12-26 09:43 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/066-kaninen-och-vanten-i-boken/shorts/en/01-en-rod-pulka-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 066-1 stående: A red sled! 🛷🐰 (engelska)"
+  "status": "klar",
+  "name": "Short 066-1 stående: A red sled! 🛷🐰 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-066-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-066-1-de-1226-0943.mp4",
@@ -24688,8 +24708,9 @@
   "duration": 52.6,
   "rendered": "2026-12-26 09:43 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/073-kaninen-och-stjarnorna-i-boken/shorts/en/03-vems-spar-ar-det-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 073-3 stående: Whose footprints are these? 🐾 (engelska)"
+  "status": "klar",
+  "name": "Short 073-3 stående: Whose footprints are these? 🐾 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-073-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-073-3-de-1226-0943.mp4",
@@ -24718,8 +24739,9 @@
   "duration": 25.7,
   "rendered": "2026-12-26 03:34 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/01-en-rod-lada-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 075-1 stående: Where's the barn? 🏠❤️ (engelska)"
+  "status": "klar",
+  "name": "Short 075-1 stående: Where's the barn? 🏠❤️ (engelska)",
+  "approved": 1798378447449
  },
  "ABC-p4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-p4-1226-0637.mp4",
@@ -24760,8 +24782,9 @@
   "duration": 41.0,
   "rendered": "2026-12-26 09:44 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/en/01-tre-kattungar-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 076-1 stående: Who lives in the barn? 🐱🐱🐱 (engelska)"
+  "status": "klar",
+  "name": "Short 076-1 stående: Who lives in the barn? 🐱🐱🐱 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-076-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-1-de-1226-0944.mp4",
@@ -24786,8 +24809,9 @@
   "duration": 41.0,
   "rendered": "2026-12-26 09:45 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/01-skalen-ar-tom-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 077-1 stående: Oh! The bowl is empty 🥛 (engelska)"
+  "status": "klar",
+  "name": "Short 077-1 stående: Oh! The bowl is empty 🥛 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-077-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-077-1-pl-1226-0945.mp4",
@@ -24803,24 +24827,27 @@
   "duration": 39.8,
   "rendered": "2026-12-26 06:47 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/en/02-kon-vill-ata-forst-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 077-2 stående: The cow wants to eat first! 🐄 (engelska)"
+  "status": "klar",
+  "name": "Short 077-2 stående: The cow wants to eat first! 🐄 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-078-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-078-2-en-1226-0647.mp4",
   "duration": 36.7,
   "rendered": "2026-12-26 06:47 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/en/02-ett-lov-som-gar-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 078-2 stående: A walking leaf! 🍂 (engelska)"
+  "status": "klar",
+  "name": "Short 078-2 stående: A walking leaf! 🍂 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-080-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-2-en-1226-0647.mp4",
   "duration": 40.5,
   "rendered": "2026-12-26 06:47 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/en/02-en-bla-och-en-rod-fagel-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 080-2 stående: A blue bird and a red bird 🐦 (engelska)"
+  "status": "klar",
+  "name": "Short 080-2 stående: A blue bird and a red bird 🐦 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-080-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-2-de-1226-0647.mp4",
@@ -24853,8 +24880,9 @@
   "duration": 23.3,
   "rendered": "2026-12-26 09:44 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/02-vem-sager-mu-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 075-2 stående: Who says moo? 🐄 (engelska)"
+  "status": "klar",
+  "name": "Short 075-2 stående: Who says moo? 🐄 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-075-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-2-de-1226-0944.mp4",
@@ -24879,16 +24907,18 @@
   "duration": 22.9,
   "rendered": "2026-12-26 10:06 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/en/03-vem-sager-noff-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 075-3 stående: Who says oink? 🐷 (engelska)"
+  "status": "klar",
+  "name": "Short 075-3 stående: Who says oink? 🐷 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-076-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-2-en-1226-0945.mp4",
   "duration": 33.4,
   "rendered": "2026-12-26 09:45 (kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/076-leoparden-halsar-pa-djuren-i-boken/shorts/en/02-vad-ska-hunden-leka-med-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 076-2 stående: What can the dog play with? 🐶 (engelska)"
+  "status": "klar",
+  "name": "Short 076-2 stående: What can the dog play with? 🐶 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-076-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-076-2-de-1226-0945.mp4",
@@ -24940,8 +24970,9 @@
   "duration": 44.5,
   "rendered": "2026-12-26 07:31 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/shorts/en/01-dropp-dropp-staende-en.mp4",
-  "status": "granska",
-  "name": "Short 078-1 stående: Drip, drop, drip! ☔ (engelska)"
+  "status": "klar",
+  "name": "Short 078-1 stående: Drip, drop, drip! ☔ (engelska)",
+  "approved": 1798378447449
  },
  "dinoland-intro-j2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-j2-1226-0754.mp4",
@@ -25013,120 +25044,135 @@
   "duration": 26.7,
   "rendered": "2026-12-26 10:01 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran/en/zebran-2-tittut-en.mp4",
-  "status": "granska",
-  "name": "Short 026-2 stående: Peekaboo! Where's the zebra? 🦓 (engelska)"
+  "status": "klar",
+  "name": "Short 026-2 stående: Peekaboo! Where's the zebra? 🦓 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-027-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-1-en-1226-1001.mp4",
   "duration": 35.6,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/en/zebran-plockar-1-en-korg-en.mp4",
-  "status": "granska",
-  "name": "Short 027-1 stående: A basket for all the toys! 🧺🦓 (engelska)"
+  "status": "klar",
+  "name": "Short 027-1 stående: A basket for all the toys! 🧺🦓 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-027-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-2-en-1226-1002.mp4",
   "duration": 38.3,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/en/zebran-plockar-2-en-radio-en.mp4",
-  "status": "granska",
-  "name": "Short 027-2 stående: Cleanup time? 📻🦓 (engelska)"
+  "status": "klar",
+  "name": "Short 027-2 stående: Cleanup time? 📻🦓 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-027-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-3-en-1226-1002.mp4",
   "duration": 31.9,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/en/zebran-plockar-3-ett-tva-i-korgen-en.mp4",
-  "status": "granska",
-  "name": "Short 027-3 stående: One, two… in the basket! 🧺🦆 (engelska)"
+  "status": "klar",
+  "name": "Short 027-3 stående: One, two… in the basket! 🧺🦆 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-027-4-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-4-en-1226-1002.mp4",
   "duration": 39.0,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/en/zebran-plockar-4-var-ar-bollen-en.mp4",
-  "status": "granska",
-  "name": "Short 027-4 stående: Where's the ball? ⚽🦓 (engelska)"
+  "status": "klar",
+  "name": "Short 027-4 stående: Where's the ball? ⚽🦓 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-022-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-2-en-1226-1002.mp4",
   "duration": 40.0,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/en/kaninen-frukost-3-tittut-en.mp4",
-  "status": "granska",
-  "name": "Short 022-2 stående: Uh-oh! Where's the bunny? 🐰🥪 (engelska)"
+  "status": "klar",
+  "name": "Short 022-2 stående: Uh-oh! Where's the bunny? 🐰🥪 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-022-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-3-en-1226-1002.mp4",
   "duration": 22.2,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/en/kaninen-frukost-4-var-ar-glaset-en.mp4",
-  "status": "granska",
-  "name": "Short 022-3 stående: Where's the glass of milk? 🥛🐰 (engelska)"
+  "status": "klar",
+  "name": "Short 022-3 stående: Where's the glass of milk? 🥛🐰 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-023-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-2-en-1226-1002.mp4",
   "duration": 20.1,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/en/bjornen-hander-3-gnugga-en.mp4",
-  "status": "granska",
-  "name": "Short 023-2 stående: Scrub, scrub… gone! 🍯🐻 (engelska)"
+  "status": "klar",
+  "name": "Short 023-2 stående: Scrub, scrub… gone! 🍯🐻 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-023-4-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-4-en-1226-1002.mp4",
   "duration": 46.0,
   "rendered": "2026-12-26 10:02 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/en/bjornen-hander-4-klapp-klapp-en.mp4",
-  "status": "granska",
-  "name": "Short 023-4 stående: Clap, clap, clap! Wet paws 👏🐻 (engelska)"
+  "status": "klar",
+  "name": "Short 023-4 stående: Clap, clap, clap! Wet paws 👏🐻 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-024-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-1-en-1226-1003.mp4",
   "duration": 32.0,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-1-en-rod-mossa-en.mp4",
-  "status": "granska",
-  "name": "Short 024-1 stående: A red hat for the lamb! 🐑❤️ (engelska)"
+  "status": "klar",
+  "name": "Short 024-1 stående: A red hat for the lamb! 🐑❤️ (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-024-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-2-en-1226-1003.mp4",
   "duration": 21.7,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-2-tittut-en.mp4",
-  "status": "granska",
-  "name": "Short 024-2 stående: Peekaboo! Where's the lamb? 🐑 (engelska)"
+  "status": "klar",
+  "name": "Short 024-2 stående: Peekaboo! Where's the lamb? 🐑 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-024-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-3-en-1226-1003.mp4",
   "duration": 30.5,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-3-var-ar-stovlarna-en.mp4",
-  "status": "granska",
-  "name": "Short 024-3 stående: Where are the boots? 🐑👢 (engelska)"
+  "status": "klar",
+  "name": "Short 024-3 stående: Where are the boots? 🐑👢 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-024-4-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-4-en-1226-1003.mp4",
   "duration": 26.8,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-4-stamp-stamp-en.mp4",
-  "status": "granska",
-  "name": "Short 024-4 stående: Stomp, stomp, stomp! 🐑👢 (engelska)"
+  "status": "klar",
+  "name": "Short 024-4 stående: Stomp, stomp, stomp! 🐑👢 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-020-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-020-3-en-1226-1003.mp4",
   "duration": 39.4,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/grisen-badar/en/grisen-badar-3-plask-plask-en.mp4",
-  "status": "granska",
-  "name": "Short 020-3 stående: Splash, splash! Playtime in the tub 🫧🐷 (engelska)"
+  "status": "klar",
+  "name": "Short 020-3 stående: Splash, splash! Playtime in the tub 🫧🐷 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-021-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-021-3-en-1226-1003.mp4",
   "duration": 41.5,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/en/hunden-leker-3-kliv-kliv-hopp-en.mp4",
-  "status": "granska",
-  "name": "Short 021-3 stående: Up, up, up… and jump! 🐶🪜 (engelska)"
+  "status": "klar",
+  "name": "Short 021-3 stående: Up, up, up… and jump! 🐶🪜 (engelska)",
+  "approved": 1798378447449
  },
  "JP-short-075-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-pl-1226-1006.mp4",
@@ -25378,8 +25424,9 @@
   "duration": 29.9,
   "rendered": "2026-12-27 07:35 (Ögonen är lika stora och sitter lägre, tätt ovanför nosen (från 0:20). Klippet läggs in i resa-mixen.)",
   "file": "produktion/youtube/mix/gissa-ljudet-v2/klipp/valross.mp4",
-  "status": "granska",
-  "name": "Gissa ljudet: valrossen, nya ögon"
+  "status": "klar",
+  "name": "Gissa ljudet: valrossen, nya ögon",
+  "approved": 1798378447449
  },
  "mix-resa-utkast-2": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/mix-resa-utkast-2-1227-0738.mp4",
