@@ -1,5 +1,5 @@
 {
- "at": 1798409087,
+ "at": 1798409248,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -17,14 +17,6 @@
    "koad": 1798406859,
    "start": 1798406934,
    "slut": 1798407608,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/105-blunda-blunda/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798406866,
-   "start": 1798407318,
-   "slut": 1798407430,
    "kod": 0
   },
   {
@@ -119,7 +111,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798408462,
-   "start": 1798408687
+   "start": 1798408687,
+   "slut": 1798409248,
+   "kod": 0
   },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
