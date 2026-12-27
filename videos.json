@@ -25914,5 +25914,16 @@
   "rendered": "2026-12-28 00:02",
   "status": "granska",
   "name": "097 Motsatser i boken 2: miniatyr, förslag"
+ },
+ "092-miniatyr": {
+  "stills": [
+   {
+    "label": "svensk",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/092-miniatyr-1228-0003-1.png"
+   }
+  ],
+  "rendered": "2026-12-28 00:03",
+  "status": "granska",
+  "name": "092 Kritan överraskar med färger: miniatyr, förslag"
  }
 }
