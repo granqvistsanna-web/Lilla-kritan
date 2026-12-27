@@ -25671,5 +25671,16 @@
   "file": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
   "status": "granska",
   "name": "132 Bussen till Kapstaden"
+ },
+ "135": {
+  "stills": [
+   {
+    "label": "Kontaktark",
+    "src": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/135-1227-2140-1.jpg"
+   }
+  ],
+  "rendered": "2026-12-27 21:40 (bara bilderna: figurer och lager, ingen film än)",
+  "status": "pagar",
+  "name": "135 Bussen till Rom"
  }
 }
