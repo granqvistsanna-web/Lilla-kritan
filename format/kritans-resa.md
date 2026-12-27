@@ -4,11 +4,26 @@ Nallen åker buss till ett nytt land eller en ny natur och tittar ut genom föns
 
 **Bilden i bussen:** en stor ruta nästan över hela bilden i bussens korallröda innervägg, med en list i ljust trä som hjulen (Flow-bilden `buss-fonster-ny.png`, samma buss inifrån som utifrån). Nallen sitter nere till vänster, stor och klippt av bildens underkant. När bussen kör är den vänd mot rutan, bortåt från oss. När något händer vänder den sig så att ansiktet syns. Ingen ratt, inget säte, inga kritdrag över fönstret (Sanna 22/12: *"is there some odd texture drawn on?"*) och inga fåglar som flyger över himlen.
 
+## Nytt 27/12: nallen härmar inte, och ett fordon i bakgrunden
+
+Sanna 27/12: *"skip the part where like nallen gungar med. nalle can react but only where it makes sense"* och *"kritans resa bondgård video has a tractor, that is really fun. maybe more kritans resa can have a fordon where it suits"*. Gäller alla nya resor och går före det som står i äldre avsnitt och i tabellerna i planen.
+
+1. **Nallen härmar inte.** Närbilden där nallen gör om djurets rörelse är borta ur stoppet (som i 124, där Sanna tog bort den 26/12: *"it dont add value"*), och i fikapausen gör nallen inte heller som saken (*"nallen gungar med"*). Malin säger aldrig *"Nallen … också!"* eller *"Nallen … med!"*.
+2. **Nallen får reagera där det är rimligt**, alltså när något händer **nallen, bussen eller rutan**, eller när någon hälsar:
+   - den rycker till och lutar sig fram när delen syns, och följer djuret med blicken
+   - den ler eller vinkar på hej och hej då, och tittar tillbaka när djuret tittar in på den
+   - det stora ögonblicket: vatten på rutan, en kotte i fönstret, ett löv på huvudet, bussen som sitter fast. Då får den hoppa till, vänta och fnissa
+   - fikapausen: den tittar på kritan och reagerar på saken som den är (blundar i solvärmen, tittar upp mot trädkronan, luktar på bullen)
+
+   Finns det ingen sådan anledning sitter nallen kvar i helbilden, tittar och ler. Provet: skulle nallen ha gjort det om djuret inte hade gjort samma sak först? Annars är det härmning.
+3. **Tiden som blir över** (ca 3,5 s per stopp) går till den sanna saken (regel 2 nedan), inte till en ny nallebild.
+4. **Ett fordon i bakgrunden, där det passar.** Se **Ett fordon i bakgrunden** under stoppen. Förlagan är den röda traktorn i 108.
+
 ## Nytt 23/12: reglerna från 106 och 108
 
 Sannas noter på 106, godkända för hela serien. De går före det som står i äldre avsnitt.
 
-1. **Varje närbild på nallen ska betyda något.** Malin har en replik om det nallen gör, eller så hoppas bilden över och vi stannar i helbild på djuret (*"scip this nalle scene is makes no sense"* om gunget vid sälen; 108 har ingen närbild vid hönan).
+1. **Varje närbild på nallen ska betyda något.** Sedan 27/12 betyder det en riktig reaktion (se ovan), aldrig härmning. Annars hoppas bilden över och vi stannar i helbild på djuret (*"scip this nalle scene is makes no sense"* om gunget vid sälen; 108 har ingen närbild vid hönan).
 2. **En liten sann sak om djuret**, en kort mening vid högst två eller tre av stoppen, efter namnet och före handlingen. Klipp till närbild på djuret, som rör det Malin talar om (*"maybe add a little fact about räven"* → *"Räven fryser inte. Den har tjock, varm päls!"*, räven ruskar på pälsen).
 3. **Mjölken direkt efter fikafrågan**, inte sist i pausen (*"nalle should take a zip earlier"*).
 4. **Nallen säger inte "ja"** (*"this ja sound effect sound very odd"*). `nalle-glad-1` i stället, och Malin säger *"Ja, vad kul!"*.
@@ -46,13 +61,13 @@ Tiderna är 104:s, med fikapausen efter stopp 3:
 | 4:19–4:22 | Kritirisen ⚓ | runt nallens ansikte, till svart. Resans jingel (F) kommer tillbaka lågt och klingar ut med kortet |
 | 4:22–4:28 | Prenumerera ⚓ | resans eget kort (`nalle-flow/kort/`): introts planet med bussen, knappen ritas i himlen, jingelns sista slag på klockan |
 
-⚓ = samma i varje avsnitt. **Byts per avsnitt:** platsen och ikonen, övergångens färg, 2D-lagren (himmel, kullar, mellanlagrets saker, gräs), de fyra djuren och delen som syns först, djurets handling och nallens härmning, fikapausens tre saker och färger, djurljuden, det stora ögonblicket.
+⚓ = samma i varje avsnitt. **Byts per avsnitt:** platsen och ikonen, övergångens färg, 2D-lagren (himmel, kullar, mellanlagrets saker, gräs), de fyra djuren och delen som syns först, djurets handling och den sanna saken, fordonet i bakgrunden om platsen har ett, fikapausens tre saker och färger, djurljuden, det stora ögonblicket.
 
 **Längden:** räkna den ur raderna innan något lovas (som i `kritans-bok.md`). Böckerna har alltid blivit längre än planen, därför fyra stopp och inte fem eller sex.
 
 **Upprepning:** samma ordning vid varje stopp, så att barnet lär sig rytmen, och samma fasta repliker: *"Vem är det där?"*, *"En …!"*, *"Hej då, …!"*. **Avfärden varieras** (Sanna 23/12: *"nu åker vi! is a bit repetative"*): *"Nu åker vi!"* sägs vid första starten och efter fikapausen, däremellan t.ex. *"Vi åker vidare!"*, *"Bussen rullar igen!"*, *"Då åker vi lite till!"*, och efter sista stoppet *"Snart är vi framme!"* (106). **Djuret ska synas helt bredvid nallen** när det har poppat: ansiktet minst till höger om x 770 i bild (Sanna 23/12 om valen: *"a bit hidden by nalle"*). Platsens namn sägs tre gånger: i vägen in, i återblicken och i hej då.
 
-### Ett stopp, ca 30 s (samma varje gång)
+### Ett stopp, ca 26–30 s (samma varje gång)
 
 | s | Bild | Vad händer | Malin |
 |---|---|---|---|
@@ -60,19 +75,35 @@ Tiderna är 104:s, med fikapausen efter stopp 3:
 | 5 | klipp: **detalj** på delen | står still | *"Vem är det där?"* |
 | 6–9 | | gisspaus 3 s. Delen vickar, bussen kryper sista biten och parallaxen visar hela djuret, som står still minst 0,4 s | – |
 | 9,5 | | djuret poppar, en gul kritkontur ritas runt det, djurets ljud | *"En giraff!"* |
-| (+4) | klipp: närbild på djuret, bara vid vissa stopp | **en liten sann sak** (räven ruskar på pälsen) | *"Räven fryser inte. Den har tjock, varm päls!"* |
+| (+4) | klipp: närbild på djuret, vid de flesta stoppen | **en liten sann sak** (räven ruskar på pälsen) | *"Räven fryser inte. Den har tjock, varm päls!"* |
 | 11–14,5 | | **djuret gör en sak** (äter, gäspar, springer, blåser bubblor) | 0,6 s in: *"Giraffen äter blad."* |
-| 14,5–18 | klipp: **närbild på nallen**, bara när Malin har en replik om den | **nallen härmar** (sträcker på halsen, gäspar). Chock och paus ca 1 s. Barnet kan härma också | *"Nallen sträcker på halsen!"* |
-| 18–23 | klipp: helbild | djuret nickar, nallen blir glad eller vinkar (i 104 vid giraffen och elefanten). Inga klistermärken på ramen (Sanna 21/12) | *"Hej då, giraffen!"* |
-| 23–30 | helbild | tut, landskapet glider, nallen vänder sig mot rutan igen. Inga fåglar på himlen (Sanna 22/12) | en avfärdsreplik, ny vid varje stopp (se **Upprepning**) |
+| 14,5–19,5 | helbild | djuret nickar, nallen blir glad eller vinkar (i 104 vid giraffen och elefanten). Inga klistermärken på ramen (Sanna 21/12) | *"Hej då, giraffen!"* |
+| 19,5–26 | helbild | tut, landskapet glider, nallen vänder sig mot rutan igen. Inga fåglar på himlen (Sanna 22/12) | en avfärdsreplik, ny vid varje stopp (se **Upprepning**) |
 
-- **Byggt 21/12** som modulen [`produktion/kritans-resa/stopp/`](../produktion/kritans-resa/stopp/README.md) (stopp 1, giraffen, 29,2 s): en `Stopp`-konstant per djur (djuret, sakerna det gömmer sig bakom, delen, kliv, handling, härmning, ljud, repliker), tiderna räknas ur replikernas längd. Delen syns över ett gömställe på djurets djup; i gisspausen kliver djuret fram åt vänster (det vänds aldrig) medan bussen kryper och kameran går ut från detaljen till helbild, så det djuret gör något med står till vänster. Dockans delar är sömlösa: ingen vit kant och en mjuk toning där halsen och benen går in i kroppen.
+**Ingen närbild där nallen härmar** (27/12). Raden *"nallen härmar"* (14,5–18 s i 104 och 106) är struken, och tiderna efter den är flyttade 3,5 s. En närbild på nallen finns bara i det stora ögonblicket eller när något annat händer nallen själv.
+
+- **Byggt 21/12** som modulen [`produktion/kritans-resa/stopp/`](../produktion/kritans-resa/stopp/README.md) (stopp 1, giraffen, 29,2 s): en `Stopp`-konstant per djur (djuret, sakerna det gömmer sig bakom, delen, kliv, handling, härmning, ljud, repliker; i nya resor blir härmningens tider närbilden på djuret med den sanna saken, eller ingen närbild alls: `narbild()` i `paris.rs`), tiderna räknas ur replikernas längd. Delen syns över ett gömställe på djurets djup; i gisspausen kliver djuret fram åt vänster (det vänds aldrig) medan bussen kryper och kameran går ut från detaljen till helbild, så det djuret gör något med står till vänster. Dockans delar är sömlösa: ingen vit kant och en mjuk toning där halsen och benen går in i kroppen.
 - **Inga klistermärken på ramen** (Sanna 21/12: *"i dont want to log stickers of animals bottom of screen"*). Återblicken är därför bussens väg förbi alla sju (`stopp/src/slut.rs`).
-- Fyra bilder per stopp, 3,5–12 s. Den långa helbilden har landskapet i rörelse, vilket regelboken räknar som vybyte. Provet med en enda bild i 38 s låg långt utanför regelbokens median (1,5–5,6 s).
+- Tre eller fyra bilder per stopp, 3,5–12 s. Den långa helbilden har landskapet i rörelse, vilket regelboken räknar som vybyte. Provet med en enda bild i 38 s låg långt utanför regelbokens median (1,5–5,6 s).
 - Namnet högst fyra gånger per djur. Lejonet hörs som ett mjukt muller i gisspausen, aldrig ett rytande.
 - **Detaljbilden på djuret** visar bara djuret. Nallen flyttas utanför bild (`undan` i `lagg-pa.py`) så att kanten inte skär genom ansiktet, och kommer in när kameran går ut.
 - **Det stora ögonblicket** är sista stoppet: elefanten sprutar vatten på rutan, nallen hoppar bakåt, paus, och sedan skrattar den.
-- Savannen: giraffen (äter blad, nallen sträcker på halsen), lejonet (gäspar, nallen gäspar), zebran (springer bredvid bussen, nallen klappar i takt med hovarna), elefanten (sprutar på rutan). I stopp 3 säger Malin *"Där är trädet med platt topp!"*. Det skrevs när gissningsleken låg före stoppet; nu kommer det före gissningen, så gör inte så i nya avsnitt (106 säger *"Där är havet!"*)
+- Savannen (104, byggd före 27/12 och har härmningarna kvar): giraffen (äter blad, nallen sträcker på halsen), lejonet (gäspar, nallen gäspar), zebran (springer bredvid bussen, nallen klappar i takt med hovarna), elefanten (sprutar på rutan). I stopp 3 säger Malin *"Där är trädet med platt topp!"*. Det skrevs när gissningsleken låg före stoppet; nu kommer det före gissningen, så gör inte så i nya avsnitt (106 säger *"Där är havet!"*)
+
+### Ett fordon i bakgrunden (där det passar)
+
+Den röda traktorn på fältet i 108 är det Sanna tycker är roligt (27/12: *"that is really fun"*). Fler resor får ett fordon **när platsen har ett som hör dit**. Annars inget: hellre en resa utan fordon än ett som ser ditsatt ut. Förslag per resa står i [planen](kritans-resa-plan.md).
+
+- **Bara i bakgrunden, och ingen säger något om det** (*"fordon needs no comment can only be in the bg like bondgård"*). Malin nämner det inte och frågar inte om det. Ingen pop, ingen gul kontur, ingen närbild, och nallen reagerar inte på det. Det är inte med i återblicken, i gruppbilden eller bland fikapausens saker. Barnet får hitta det själv.
+- **Ett fordon per resa**, en gång, under en avfärd **mellan två stopp**. Det är långt bort och litet (traktorn är ca 160 px hög i bild, en sjundedel av rutans höjd) och möter bussen i 200 px/s, så att det är ute ur bild på ca 10 s.
+- **Borta innan nästa del syns.** Det är aldrig i bild samtidigt som en del man ska gissa på, och inte under fikapausen eller det stora ögonblicket. Det går aldrig bakom nallens huvud, framför ett djur eller genom något (buskar, staket och höstackar hålls borta från dess väg: `fri` i `gard/src/fonster.rs`).
+- **Det rör sig som ett fordon:** hjulen rullar i takt med farten, kroppen skakar lite, en mjuk skugga på marken. Det vänds aldrig och snurrar inte. En båt glider och guppar lugnt.
+- **Ingen förare**, som traktorn. Det stämmer med stadsresornas regel om inga människor.
+- **Mark eller vatten, inte himlen.** Sanna tog bort fåglarna på himlen 22/12, så flygplan och helikoptrar föreslås inte utan att hon ber om det.
+- **Inte samma sorts fordon som ett stopp.** Har resan ett fordon som stopp (cykeln i 126, färjan i 127, spårvagnen i 128, tåget i 129) är det resans fordon, och då får bakgrunden vara utan eller ha en annan sort.
+- **Bilden:** ta i första hand ett fordon som finns, i Gissa siluettens stil (`assets/rekvisita/gissa-siluett/cut/`: traktor, bil, brandbil, buss och cykel med lösa hjul; båt och tåg som en bild), färgat om för platsen och **utan vit kant**, eftersom det är långt bort. Förlagan är [`avsnitt/108-bussen-till-bondgarden/lager/traktor.py`](../avsnitt/108-bussen-till-bondgarden/lager/traktor.py) och `traktorn` i `nalle-flow/gard/src/fonster.rs`. Ett helt nytt fordon är en ny bild och görs först när Sanna har sagt ja.
+- **Ljudet:** fordonets eget ljud, lågt och långt bort (traktorn: `tuff-tuff-3`, en gång, strax efter avfärdsrepliken, se `ljud/gard-lista.txt`). Under bussen och aldrig över Malin. Det tutar inte: tutet är bussens.
+- **Grind:** en stillbild med fordonet och ljudet för sig, som i 108 (*"Approve tractor and hay"*, *"Approve tractor sound"*).
 
 ### Landskapet hänger ihop mellan stoppen ⚓
 
@@ -106,7 +137,7 @@ Ersatte formleken på ren botten i 104: samma tre saker och samma gissning, men 
 
 Tiderna är 106:s. 104 och 108 har den äldre ordningen med mjölken sist.
 
-**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens korta utrop (*oj*; *ja* används inte längre, se regel 4) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst. De görs med **ElevenLabs Sound Effects**, inte med en röst (Sanna 23/12: *"made for teddy cartoon"*, *"use sound effects"*). Prompten som blev djup nog: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* (*oj*: *one short surprised "oj!" (sounds like "oy!"), round and plush*). Skriv *"Jaa!"*, inte *"sounds like yah"*, som blir ett engelskt "yeah". Välj tagning med whisper och tonhöjd (runt 100–190 Hz). Tagningarna: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/`. **Nallens fasta oj är `nalle-oj-5`**, i röst A (`nallerost-a/`, `ljud/nallerost.py`). `nalle-ja-3` valdes först men lät konstigt i filmen, även höjt, och togs bort samma dag.
+**En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på saken som den är: blundar i solvärmen, tittar upp mot trädkronan, följer det lilla djuret med blicken. Den gör inte som saken (inget *"nallen gungar med"* när sjögräset vajar, Sanna 27/12), och en sak som inte ger någon rimlig reaktion får den bara titta på. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens korta utrop (*oj*; *ja* används inte längre, se regel 4) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst. De görs med **ElevenLabs Sound Effects**, inte med en röst (Sanna 23/12: *"made for teddy cartoon"*, *"use sound effects"*). Prompten som blev djup nog: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* (*oj*: *one short surprised "oj!" (sounds like "oy!"), round and plush*). Skriv *"Jaa!"*, inte *"sounds like yah"*, som blir ett engelskt "yeah". Välj tagning med whisper och tonhöjd (runt 100–190 Hz). Tagningarna: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/`. **Nallens fasta oj är `nalle-oj-5`**, i röst A (`nallerost-a/`, `ljud/nallerost.py`). `nalle-ja-3` valdes först men lät konstigt i filmen, även höjt, och togs bort samma dag.
 
 **De tre sakerna berättar om platsen** (Sanna 22/12: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*). De är **inte djur**, helst saker som redan glidit förbi i fönstret utan namn, och kommer alltid i samma ordning:
 
@@ -136,7 +167,7 @@ Koden: `GLID=1` i `produktion/kritans-resa/utsidan/`. Reservplan om det inte ser
 
 ### Nallen ur Flow
 
-Sanna gör klippen själv i Google Flow: nallen utan ansikte på grön botten. Vi nycklar ut den, ritar ansiktet i kod och lägger den över scenen. **Claude skriver hela prompten och använder aldrig Flow-krediter utan ett ja.** Klippen från 104 passar alla resor, så ett nytt avsnitt behöver bara nya härmningar.
+Sanna gör klippen själv i Google Flow: nallen utan ansikte på grön botten. Vi nycklar ut den, ritar ansiktet i kod och lägger den över scenen. **Claude skriver hela prompten och använder aldrig Flow-krediter utan ett ja.** Klippen från 104 passar alla resor, och sedan härmningen togs bort 27/12 behöver ett nytt avsnitt inga nya klipp. Ett nytt klipp görs bara om det stora ögonblicket kräver en reaktion som inte finns.
 
 | Klipp (`klipp/720/`) | Används till |
 |---|---|
@@ -145,10 +176,10 @@ Sanna gör klippen själv i Google Flow: nallen utan ansikte på grön botten. V
 | `slut-tur` | från oss till bortvänd (`bygg-slut.py`, av `buss-1` och `vander-sig`) |
 | `andas` | sitter still framifrån, i halv fart |
 | `arm` | vinkar |
-| `stracker`, `gaspar`, `klappar`, `fnissar` | härmningarna vid stopp 1–4 |
+| `stracker`, `gaspar`, `klappar`, `fnissar` | härmningarna vid stopp 1–4 i 104. I nya resor bara som reaktioner: `fnissar` i det stora ögonblicket, `klappar` när nallen blir glad över något (kamelen puttar loss bussen), `gaspar` om nallen själv är trött |
 | `kakao` | dricker ur den gula muggen |
-| `tuggar` | huvudet vickar lugnt från sida till sida (23/12): kon i 108. Själva tuggandet ritas i kod (`tugg` i `lagg-pa.py`): stängd mun som mal, kinderna putar ut varannan gång |
-| `gungar` | gungar i sidled med armarna ut (23/12): sälen i 106, apan i 107. Farten ändras så att gunget går i djurets takt |
+| `tuggar` | huvudet vickar lugnt från sida till sida (23/12): kon i 108, härmning och används inte så längre. Själva tuggandet ritas i kod (`tugg` i `lagg-pa.py`): stängd mun som mal, kinderna putar ut varannan gång |
+| `gungar` | gungar i sidled med armarna ut (23/12): sälen i 106, apan i 107. Härmning och används inte så längre; kvar för när bussen själv gungar (färjan i 127) |
 
 **Regler för klippen**
 
@@ -196,7 +227,7 @@ Sanna gör klippen själv i Google Flow: nallen utan ansikte på grön botten. V
 
 ### Malin, savannen (vägen in, stopp 1–2, fikapausen)
 
-Mönstret för nya resor: 104:s repliker, med avfärden varierad och mjölken flyttad enligt 23/12-reglerna.
+Mönstret för nya resor: 104:s repliker, med avfärden varierad och mjölken flyttad enligt 23/12-reglerna, och utan härmningsraderna (27/12). 104 har också *"Nallen sträcker på halsen!"* och *"Nu gäspar nallen också!"* efter handlingen; i nya resor står den sanna saken efter namnet i stället (regel 2).
 
 En tagning per block, v4:
 
@@ -211,14 +242,12 @@ En tagning per block, v4:
 [curious] Oj! Vem är det där?
 [happy] En giraff!
 [warm] Giraffen äter blad.
-[laughs] Nallen sträcker på halsen!
 [happy] Hej då, giraffen!
 [cheerful] Vi åker vidare!
 
 [curious] Hm … vem är det där?
 [happy] Ett lejon!
 [surprised] Oj! Lejonet gäspar.
-[laughs] Nu gäspar nallen också!
 [happy] Hej då, lejonet!
 [cheerful] Bussen rullar igen!
 ```
@@ -247,9 +276,9 @@ En tagning per block, v4:
 ### Per avsnitt: att göra och kolla
 
 - **Moduler:** introt (`nalle-flow/intro/`, en ny `Plats`), stoppen (`stopp/`), utsidan med glidet (`utsidan/`), fikapausen (`nalle-flow/fika/`), nallen (`nalle-flow/lagg-pa.py`), allt i fframes (skillen `fframes-video`), `kritovergang` efter introt (snurran i platsens färg), djuren med `djurdocka-profil.md`, `vita-kanter`, `kritan-ritar`.
-- **Nytt varje gång:** Flow-bilder till platsens lager (ca 6–8 saker) och fyra djur, 1–2 saker till fikapausen (konturer med `verktyg/kontur.py`), ikonen om den inte finns; nya Flow-klipp bara för nya härmningar; Malin i hela tagningar; djurljud (Openverse först). Melodin är alltid savannens, ingen ny.
+- **Nytt varje gång:** Flow-bilder till platsens lager (ca 6–8 saker) och fyra djur, 1–2 saker till fikapausen (konturer med `verktyg/kontur.py`), ikonen om den inte finns; inga nya Flow-klipp (bara om det stora ögonblicket kräver en ny reaktion); ett fordon till bakgrunden om platsen har ett; Malin i hela tagningar; djurljud (Openverse först). Melodin är alltid savannens, ingen ny.
 - **Grindar:** manus (stopptabell) → lager och djur i ett kontaktark → Flow-klippen (Sanna) → röst → ljud → stillbilder ur scenen, fikapausen för sig → hela filmen → YouTube-texten med kapitel ur den **färdiga** filmen.
-- **Kolla:** `qa-film.sh`; den gula konturen syns mot varje botten; ingen närbild på nallen utan replik; gruppbilden (nos, svans, storlekar); djuret står still 0,4 s före namnet; frågan kommer när det man frågar om står still; Malin efter handlingen; inget går genom något; bildkanten skär inte genom nallens ansikte; båda ögonen syns; det Malin säger syns (klappar nallen när hon säger det?); bild och ljud är lika långa; medianbilden högst ca 5,6 s; landskapet och nallen stämmer över varje klipp mellan stoppen; längden räknad ur raderna.
+- **Kolla:** `qa-film.sh`; den gula konturen syns mot varje botten; ingen härmning: nallen gör aldrig om djurets rörelse och Malin säger aldrig *"Nallen … också!"* eller *"… med!"*; ingen närbild på nallen utan en riktig reaktion; fordonet är borta innan Malin frågar, nämns inte och hörs lågt; gruppbilden (nos, svans, storlekar); djuret står still 0,4 s före namnet; frågan kommer när det man frågar om står still; Malin efter handlingen; inget går genom något; bildkanten skär inte genom nallens ansikte; båda ögonen syns; det Malin säger syns (klappar nallen när hon säger det?); bild och ljud är lika långa; medianbilden högst ca 5,6 s; landskapet och nallen stämmer över varje klipp mellan stoppen; längden räknad ur raderna.
 
 ## Bilder
 
@@ -297,6 +326,7 @@ Sanna ville ha filmen tystare och enklare än vi trodde: *"a bit too much sound"
 | **Platsljud** | inget | ingen savannmatta, inga vindar (Sanna 22/12) |
 | **Tutet** | −6 dB | `leksakstut-2` |
 | **Djuren** | −9 till −16 dB | lejonet mullrar mjukt, ryter aldrig |
+| **Fordonet i bakgrunden** | lågt, under bussen | en gång, långt bort (108: `tuff-tuff-3`). Aldrig över Malin, inget tut |
 | **Nallen** | brum −12 dB, `brum-hej-2` −5,4 dB | klunken −14 dB, swooshet i glidet −20 dB |
 | **Pop, pling, glimt** | −1 till −7 dB | |
 | **Slutjingeln** | −9 dB | `resa-jingel-f` |

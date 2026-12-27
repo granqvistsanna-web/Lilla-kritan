@@ -1,6 +1,6 @@
 # Kritans resa: planen för nästa resor
 
-Förslag från Claude 2026-12-22, utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa, och 2026-12-26 med **hagen**, **Madagaskar**, **trädgården** och **Sydamerika** (resemix 4) och sju **stadsresor** efter Paris. Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
+Förslag från Claude 2026-12-22, ändrat 2026-12-27 (nallen härmar inte längre, och förslag på fordon i bakgrunden), utökat 2026-12-23 med **skogen** och **öknen** och en ny ordning, och 2026-12-25 med **Sydpolen**, **bambuskogen**, **Indien** och **fjällen** (resemix 3) och en nattresa, och 2026-12-26 med **hagen**, **Madagaskar**, **trädgården** och **Sydamerika** (resemix 4) och sju **stadsresor** efter Paris. Bara djungeln och bondgården är godkända av Sanna. Formen, stopprytmen, fikapausen och nivåerna står i [`kritans-resa.md`](kritans-resa.md). Här står bara det som byts per resa. Avsnittsnumren sätts när mappen skapas.
 
 ## Läget 2026-12-25
 
@@ -33,7 +33,31 @@ Floden delar världsdel med savannen. Den får därför en egen färg: brungrön
 
 **Så skiljer sig resorna åt:** inget djur kommer tillbaka från en tidigare resa, och varje stort ögonblick är en ny sorts händelse (104 vatten på rutan, 106 nos mot nos, 107 ljud, 108 en passagerare, sedan bubbla, dunk på taket, tittut, bussen får hjälp, en unge i pungen).
 
-**Nallens härmningar** tas i första hand ur klippen som finns (`stracker`, `gaspar`, `klappar`, `fnissar`, `arm`, `gungar`, `tuggar`; `hoppar` finns men väntar på Sannas ok) och ur ansiktet i kod. Högst **ett** nytt Flow-klipp per resa.
+**Nallen härmar inte (Sanna 2026-12-27).** Reglerna står i receptet under *Nytt 27/12*: nallen gör aldrig om djurets rörelse, Malin säger aldrig *"Nallen … också!"* eller *"… med!"*, och nallen reagerar bara när något händer den själv, bussen eller rutan, eller när någon hälsar. Tabellerna för resorna som inte är byggda (öknen, Australien, bambuskogen, Indien, fjällen, trädgården, Sydamerika) är rättade efter det. Tabellerna för floden, skogen, havet, Sydpolen, hagen och Madagaskar är kvar som de skrevs, eftersom manuset gäller där: 110, 111, 119, 120 och 122 har härmningsrepliker kvar i manuset och rättas när Sanna säger till. De godkända filmerna före 27/12 har också härmning kvar (107: *"Nallen gungar med!"*) och ändras inte utan att hon ber om det. Inga nya Flow-klipp behövs.
+
+## Fordon i bakgrunden (förslag 2026-12-27)
+
+Sanna 27/12 om traktorn i 108: *"that is really fun. maybe more kritans resa can have a fordon where it suits"*. Reglerna står i receptet (*Ett fordon i bakgrunden*): ett fordon per resa, långt bort, mellan två stopp, ingen säger något om det. **Förslag från Claude, inte godkända.** Resor som saknas här får inget fordon: platsen har inget som hör dit (isen, djungeln, öknen, bambuskogen, Indien, Madagaskar, trädgården), eller så är filmen godkänd och klar (104, 106, 107).
+
+| Resa | Fordon i bakgrunden | Var | Bild och ljud |
+|---|---|---|---|
+| **Bondgården** (108) ✅ | röd traktor på fältet | mellan grisen och hönan | finns, godkänd 23/12 |
+| **Hagen** (122) | en cykel som rullar förbi på grusvägen bakom gärdsgården | mellan ankan och hunden | Gissa siluettens cykel, `cykelklocka` en gång |
+| **Skogen** (111) | ett litet tåg långt bort mellan granarna | mellan igelkotten och ugglan | Gissa siluettens tåg, `tag-tjoff` lågt |
+| **Floden** (110) | en liten båt som glider med strömmen långt ut | mellan strutsen och noshörningen, före krokodilen så att ingen tror att stocken är båten | Gissa siluettens båt, nästan tyst (ett lågt puttrande) |
+| **Havet** (120) | en båt på ytan, sedd underifrån: skrovet glider förbi högst upp i rutan | mellan sköldpaddan och bläckfisken | ny enkel form (bara ett skrov), svagt motorbrum genom vattnet |
+| **Sydpolen** (119) | en röd båt långt ute på det mörkblå havet | mellan albatrossen och sjöelefanten | Gissa siluettens båt i rött |
+| **Australien** | ett långt tåg på den röda slätten vid horisonten | mellan emun och kakaduan | Gissa siluettens tåg, `tag-tjoff` lågt |
+| **Fjällen** | ett tåg på en bro långt borta i dalen | mellan ripan och myskoxen | samma tåg |
+| **Sydamerika** | en liten båt på det blanka vattnet | mellan tukanen och myrsloken | Gissa siluettens båt |
+| **Paris** (124) | en flodbåt på floden | mellan duvan och katten | Gissa siluettens båt, lång och låg |
+| **Washington** | en liten båt på floden bakom träden | mellan Vita huset och gåsen | samma båt |
+| **Brasilia** | en segelbåt på sjön | mellan katedralen och bron | ny bild eller segelbåten ur 126 |
+| **Kapstaden** | en fiskebåt långt ute på det turkosa havet | mellan pärlhönan och fyren, så att fyrens rad om båtarna får en båt | Gissa siluettens båt |
+
+**Utan fordon i bakgrunden, eftersom ett stopp redan är ett fordon:** Köpenhamn (cykeln, segelbåten), Stockholm (färjan), Berlin (spårvagnen) och Tokyo (tåget).
+
+**Att tänka på:** tre av förslagen är tåg och sex är båtar. Ligger två resor i samma mix bör de inte ha samma fordon; då får den ena vara utan. Floden, skogen, Sydpolen, havet, hagen och Paris är byggda eller under bygge, så där är fordonet ett tillägg som Sanna får säga ja till per film.
 
 ---
 
@@ -148,9 +172,9 @@ Sahara: mjuka sanddyner i gult och persika, klarblå himmel. Alla fyra djuren h�
 
 | Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
 |---|---|---|---|---|
-| 1 **ödlan** | svansen bakom en sten | lyfter en fot i taget från sanden | gungar i samma takt (`gungar`) | *Ödlan lyfter på fötterna.* / *Nallen gungar med!* |
-| 2 **ökenräven** | två jättestora öron över en dyn | vrider öronen och lyssnar. Bussen hörs långt bort, sedan är det helt tyst | håller huvudet på sned och lyssnar (kod) | *Ökenräven lyssnar.* / *Nallen lyssnar också!* |
-| 3 **ökenråttan** | en lång svans med tofs | skuttar i höga små hopp | hoppar till (`hoppar`) | *Ökenråttan hoppar högt!* / *Nallen hoppar också!* |
+| 1 **ödlan** | svansen bakom en sten | lyfter en fot i taget från sanden | tittar på, kvar i helbild | *Ödlan lyfter på fötterna.* |
+| 2 **ökenräven** | två jättestora öron över en dyn | vrider öronen och lyssnar. Bussen hörs långt bort, sedan är det helt tyst | tittar på, kvar i helbild | *Ökenräven lyssnar.* |
+| 3 **ökenråttan** | en lång svans med tofs | skuttar i höga små hopp | tittar på, kvar i helbild | *Ökenråttan hoppar högt!* |
 | 4 **kamelen** ★ | bussen stannar, hjulen snurrar i sanden. En puckel bakom dynen | går fram och puttar på bussen med nosen. Paus. Bussen rullar! | orolig, sedan glad, klappar (`klappar`) | *Oj! Bussen sitter fast.* / *Vem är det där?* / *En kamel!* / *Kamelen puttar på bussen.* / *Nu rullar bussen! Tack, kamelen!* |
 
 **Fikapausen:**
@@ -179,9 +203,9 @@ Bara natur och djur. Inga kända heliga platser, alltså inte den stora röda kl
 
 | Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
 |---|---|---|---|---|
-| 1 **koalan** | ett runt, luddigt öra bakom stammen | kramar trädet | kramar sig själv (**nytt klipp**) | *Koalan kramar trädet.* / *Nallen kramas också!* |
-| 2 **emun** | huvudet över gräset | lägger huvudet på sned och tittar in | lägger huvudet på sned (kod) | *Emun tittar på nallen.* / *Nallen tittar på emun!* |
-| 3 **kakaduan** | den gula tofsen | reser tofsen rakt upp | sträcker på sig (`stracker`) | *Kakaduan reser tofsen.* / *Nallen sträcker på sig!* |
+| 1 **koalan** | ett runt, luddigt öra bakom stammen | kramar trädet | tittar på, kvar i helbild | *Koalan kramar trädet.* |
+| 2 **emun** | huvudet över gräset | lägger huvudet på sned och tittar in | tittar tillbaka, kvar i helbild (emun tittar in på nallen) | *Emun tittar på nallen.* / *Nallen tittar på emun!* |
+| 3 **kakaduan** | den gula tofsen | reser tofsen rakt upp | tittar på, kvar i helbild | *Kakaduan reser tofsen.* |
 | 4 **kängurun** ★ | två långa öron över en buske | hoppar fram och stannar. Paus. Något rör sig i pungen och ungen tittar upp | förvånad, sedan glad | *Oj! Vem är det i pungen?* / *En liten unge! Hej, ungen!* |
 
 **Fikapausen:**
@@ -252,9 +276,9 @@ Bergen i Kina: höga gröna stammar, mjuk dimma, runda berg. Ljust bambugrönt m
 
 | Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
 |---|---|---|---|---|
-| 1 **tranan** | den långa halsen över gräset | dansar med små lugna hopp | gungar med (`gungar`) | *Tranan dansar.* / *Nallen dansar med!* |
-| 2 **fasanen** | en jättelång svans som sticker ut | burrar upp guldkragen och nickar | nickar (som i 108) | *Fasanen nickar.* / *Nallen nickar också!* |
-| 3 **den röda pandan** | en randig, yvig svans runt en stam | ställer sig på bakbenen med armarna rakt upp | armarna rakt upp (**nytt klipp**) | *Den röda pandan sträcker upp armarna!* / *Nallen sträcker också upp armarna!* |
+| 1 **tranan** | den långa halsen över gräset | dansar med små lugna hopp | tittar på, kvar i helbild | *Tranan dansar.* |
+| 2 **fasanen** | en jättelång svans som sticker ut | burrar upp guldkragen och nickar | tittar på, kvar i helbild | *Fasanen nickar.* |
+| 3 **den röda pandan** | en randig, yvig svans runt en stam | ställer sig på bakbenen med armarna rakt upp | tittar på, kvar i helbild | *Den röda pandan sträcker upp armarna!* |
 | 4 **pandan** ★ | två svarta öron bakom bambun. Tugg, tugg | äter bambu. Stannar upp. Nosen rycker … atjo! Bambun skakar och löven dalar | hoppar till, paus, fnissar med ett löv på huvudet | *Pandan äter bambu.* / *Atjo! Pandan nyser!* / *Nallen fick ett löv på huvudet!* |
 
 **Fikapausen:**
@@ -279,8 +303,8 @@ Högt guldgult gräs, stora gröna träd, en damm med näckrosor och varm orange
 
 | Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
 |---|---|---|---|---|
-| 1 **hjorten** | en prickig rygg i gräset | vrider på öronen och stampar lätt | klappar i takt med hovarna (`klappar`) | *Hjorten stampar med hoven.* / *Nallen klappar med!* |
-| 2 **mungon** | en spetsig nos bakom en sten | reser sig på bakbenen och spanar | sträcker på sig och spanar (`stracker`) | *Mungon spanar.* / *Nallen spanar också!* |
+| 1 **hjorten** | en prickig rygg i gräset | vrider på öronen och stampar lätt | tittar på, kvar i helbild | *Hjorten stampar med hoven.* |
+| 2 **mungon** | en spetsig nos bakom en sten | reser sig på bakbenen och spanar | tittar på, kvar i helbild | *Mungon spanar.* |
 | 3 **tigern** | en randig svans över dammens kant | går ner i vattnet och badar | tittar på, kvar i helbild | *Tigern gillar att bada!* (ingen närbild på nallen) |
 | 4 **påfågeln** ★ | en liten topp med prickar bakom en buske | går fram med svansen släpande. Paus. Fjädrarna fälls ut tills de fyller rutan | lutar sig bakåt, stannar, *wow* | *En påfågel!* / *Titta på svansen …* / *Åh! Så många fjädrar!* |
 
@@ -308,7 +332,7 @@ Tidig höst: rött och gult på marken, blågrå fjäll med lite snö på toppar
 |---|---|---|---|---|
 | 1 **lämmeln** | en liten nos i ett hål i mossan | tittar upp, försvinner, tittar upp igen | letar, blir glad (kod) | *Lämmeln försvann!* / *Där är lämmeln!* |
 | 2 **ripan** | ett öga och en näbb bland röda blad | burrar upp fjädrarna | tittar på, kvar i helbild | *Ripan är brun nu. På vintern blir den vit!* / *Ripan burrar upp sig.* |
-| 3 **myskoxen** | en lång, raggig päls bakom en sten | puffar ut luft genom nosen | puffar med kinderna (blåser, som i 106) | *Myskoxen puffar med nosen.* / *Nallen puffar också!* |
+| 3 **myskoxen** | en lång, raggig päls bakom en sten | puffar ut luft genom nosen | tittar på, kvar i helbild | *Myskoxen puffar med nosen.* |
 | 4 **renen** ★ | bussen stannar. En ren står mitt på vägen (bild utifrån) | går lugnt över. En till kommer. Paus. Sist kommer en liten kalv, som stannar och tittar på nallen | väntar, vinkar till kalven (`arm`) | *Oj! Bussen måste vänta.* / *En ren!* / *Renarna går över vägen.* / *Och sist kommer den lilla kalven!* |
 
 **Fikapausen:**
@@ -326,6 +350,8 @@ Tidig höst: rött och gult på marken, blågrå fjäll med lite snö på toppar
 Sanna 26/12: *"plan more kritans resa videos"*, och sedan *"start building 2 plans in subsessions - dont ask for approoval just go, dont stop"*. **Hagen (122) och Madagaskar (123) byggs nu** i var sin session, utan delgodkännanden. Trädgården och Sydamerika är förslag.
 
 Samma regler som förut: inget djur kommer tillbaka från en tidigare resa, och det stora ögonblicket är en ny sorts händelse (hittills: vatten på rutan, nos mot nos, ljud, en passagerare, bubbla, dunk på taket, tittut, bussen får hjälp, unge i pungen, upp ur vattnet en efter en, nysning, solfjäder, djur över vägen). Ingen av de fyra behöver ett nytt Flow-klipp till nallen.
+
+**Där härmningen ströks 27/12** (öknen, Australien, bambuskogen, Indien, fjällen, trädgården, Sydamerika) har stoppen bara djurets handling kvar. Varje sådant stopp får en sann sak om djuret när manuset skrivs, kollad mot en källa.
 
 | # | Resa | Stora ögonblicket | Djurdockor att göra | Varför |
 |---|---|---|---|---|
@@ -406,8 +432,8 @@ Bussen är en träbuss och nallen en nalle, så här får de vara små: grässtr
 
 | Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
 |---|---|---|---|---|
-| 1 **snigeln** | ett snäckhus bakom ett blad | sträcker ut sina spröt, ett i taget | sträcker på halsen (`stracker`) | sann sak: *Snigeln bär sitt hus på ryggen.* / *Snigeln sträcker ut sina spröt.* / *Nallen sträcker också på sig!* |
-| 2 **nyckelpigan** | en röd prickig kupa högst upp på ett strå | öppnar skalet, breder ut vingarna och flyger till nästa strå | breder ut armarna (`gungar`) | *Nyckelpigan breder ut vingarna.* / *Nallen breder ut armarna!* |
+| 1 **snigeln** | ett snäckhus bakom ett blad | sträcker ut sina spröt, ett i taget | tittar på, kvar i helbild | sann sak: *Snigeln bär sitt hus på ryggen.* / *Snigeln sträcker ut sina spröt.* |
+| 2 **nyckelpigan** | en röd prickig kupa högst upp på ett strå | öppnar skalet, breder ut vingarna och flyger till nästa strå | tittar på, kvar i helbild | *Nyckelpigan breder ut vingarna.* |
 | 3 **humlan** | **först bara ett surr.** En rund randig bak i en blomma | backar ut, gul av pollen på nosen | tittar på, kvar i helbild | *Humlan har gult på nosen!* (ingen närbild på nallen) |
 | 4 **fjärilarna** ★ | en buske full av blommor | bussen tutar. Paus. Alla blommorna lyfter på en gång: det var fjärilar. En landar på fönsterlisten | hoppar till, paus, *wow* | *Titta, så många blommor!* / *Oj! Blommorna flyger!* / *Det är fjärilar!* |
 
@@ -433,9 +459,9 @@ Den stora våtmarken: högt gräs, grunda blanka vatten, palmer och jättenäckr
 
 | Stopp | Delen som syns först | Djuret gör | Nallen gör | Malin |
 |---|---|---|---|---|
-| 1 **tukanen** | en stor orange näbb ur bladen | kastar upp ett bär och fångar det i näbben | gapar (`gaspar`) | *Tukanen fångar bäret!* / *Nallen gapar också!* |
-| 2 **myrsloken** | en yvig svans som en borste | sticker in sin långa tunga i en stack | räcker ut tungan (kod, ny min) | *Myrsloken har en jättelång tunga!* / *Nallen räcker också ut tungan!* |
-| 3 **tapiren** | en liten nos som vickar bakom ett blad | vickar på nosen och luktar på en blomma | vickar på nosen (kod) | *Tapiren vickar på nosen.* / *Nallen vickar också på nosen!* |
+| 1 **tukanen** | en stor orange näbb ur bladen | kastar upp ett bär och fångar det i näbben | tittar på, kvar i helbild | *Tukanen fångar bäret!* |
+| 2 **myrsloken** | en yvig svans som en borste | sticker in sin långa tunga i en stack | tittar på, kvar i helbild | *Myrsloken har en jättelång tunga!* |
+| 3 **tapiren** | en liten nos som vickar bakom ett blad | vickar på nosen och luktar på en blomma | tittar på, kvar i helbild | *Tapiren vickar på nosen.* |
 | 4 **kapybaran** ★ | en brun rygg i gräset | sitter helt still. En liten fågel landar på ryggen. En till på huvudet. Paus. Kapybaran gäspar, och fåglarna sitter kvar | fnissar (`fnissar`) | *En kapybara!* / *Oj! En fågel på ryggen.* / *Och en på huvudet!* / *Kapybaran är allas kompis.* |
 
 **Fikapausen:**
@@ -455,9 +481,9 @@ Sanna 26/12: *"kritan reser länder maybe like paris in france, copenhagen in de
 **Det som gäller alla stadsresor** (förlagan är 124):
 
 - **Två djur och två saker** vid stoppen. Vid en sak frågar Malin *"Vad är det där?"*, aldrig *"Vad kan det vara?"*. Vägen in frågar *"Vad finns det i …?"*.
-- **Ingen härmning.** Varje stopp har i stället en sann sak om djuret eller platsen (Sanna om 124, 26/12). Därför behövs inga nya Flow-klipp till nallen.
+- **Ingen härmning.** Varje stopp har i stället en sann sak om djuret eller platsen (Sanna om 124, 26/12; sedan 27/12 gäller det alla resor). Därför behövs inga nya Flow-klipp till nallen.
 - **Kända byggen sägs vid namn** (*"say name of tower too"*), som en enkel form i dagsljus.
-- **Leksaksstad:** inga människor, inga bilar, inga flaggor. En sak säger hej då med ett ljud eller en solglimt.
+- **Leksaksstad:** inga människor, ingen trafik, inga flaggor. Ett enda fordon långt bort får finnas (se *Fordon i bakgrunden*), utan förare. En sak säger hej då med ett ljud eller en solglimt.
 - **Landet sägs i vägen in**, staden står i titeln: *"Paris är en stor stad i Frankrike!"*
 - **Fikapausens första sak är stadens fika**, och varje stad får sitt eget ord för hur den känns (varm, frasig, klibbig, salt …). De två andra är som vanligt: vad som växer och var djuren är.
 - **Inget djur kommer tillbaka** från en tidigare resa eller ett tidigare förslag, och det stora ögonblicket är en ny sorts händelse. Tagna hittills: vatten på rutan, nos mot nos, tut som får svar, en passagerare, bubbla, dunk på taket, tittut, bussen får hjälp, unge i pungen, upp ur vattnet en efter en, nysning, solfjäder, djur över vägen, smakar på bussen, färgbyte, blommor som lyfter, fåglar som landar, och i Paris något som inte får plats i rutan.
