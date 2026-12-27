@@ -1,5 +1,5 @@
 {
- "at": 1798358156,
+ "at": 1798358158,
  "jobb": [
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "omgang1.sh",
    "vad": "render",
-   "koad": 1798358156
+   "koad": 1798358156,
+   "start": 1798358156
   }
  ]
 }
