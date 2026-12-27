@@ -5,23 +5,24 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 import { homedir } from 'node:os';
-import { SCENER } from './scener.mjs';
+import { SCENER, MARKEN } from './scener.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const ROT = new URL('../../../', import.meta.url).pathname, UT = new URL('./', import.meta.url).pathname, HAR = 'avsnitt/133-vad-gor-raven/grepp/';
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' };
 const srv = createServer(async (q, r) => { try { const f = join(ROT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); const d = await readFile(f); r.writeHead(200, { 'Content-Type': TYP[extname(f)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
 const BAS = `http://localhost:${srv.address().port}/`, b = await chromium.launch(), arg = process.argv.slice(2), fi = arg.indexOf('--farg'), farg = fi < 0 ? 'plommon' : arg.splice(fi, 2)[1];
-const namn = arg.length ? arg : Object.keys(SCENER), ko = [...namn], fil = n => farg === 'plommon' ? n : `${n}-${farg}`;
+const marken = arg.includes('--marken');   // -> ../fframes/marke-<n>.png, genomskinliga (kör ../fframes/bygg-media.py efteråt)
+const namn = marken ? MARKEN.map(m => m[0]) : arg.length ? arg : Object.keys(SCENER).filter(n => !n.startsWith('m-')), ko = [...namn], fil = n => farg === 'plommon' ? n : `${n}-${farg}`;
 const arbeta = async () => { const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); p.on('pageerror', e => console.error('sidfel:', e.message));
   p.on('response', r => { if (r.status() === 404 && !r.url().endsWith('favicon.ico')) console.error('saknas:', r.url()); });
   for (let n; (n = ko.shift());) {
     await p.goto(BAS + HAR + 'tom.html');
-    await p.evaluate(async ({ s, bas, vagg, hex }) => {
+    await p.evaluate(async ({ s, bas, vagg, hex, marken }) => {
       const [cx, z] = s.kam || [960, 1], H = document.createElement('div'); document.body.appendChild(H);
       H.style.cssText = `position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:translate(${960 - cx * z}px,${930 - 930 * z}px) scale(${z})`;   // golvet ligger kvar på 930
       const yta = 'position:absolute;left:-1920px;top:-1080px;width:5760px;height:2160px;border:0', VB = '-1920 -1080 5760 2160';
       const svg = m => { const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.setAttribute('viewBox', VB); v.style.cssText = yta; v.innerHTML = m; H.appendChild(v); return v; };
-      svg(`<rect x="-1920" y="-1080" width="5760" height="700" fill="${hex}"/>` + [-2940, -340, 2260].map(x => `<image href="${vagg}" x="${x}" y="-436" width="2600"/>`).join(''));
+      if (marken) document.documentElement.style.background = document.body.style.background = 'transparent'; else svg(`<rect x="-1920" y="-1080" width="5760" height="700" fill="${hex}"/>` + [-2940, -340, 2260].map(x => `<image href="${vagg}" x="${x}" y="-436" width="2600"/>`).join(''));
       for (const l of s.lager) {
         if (l[0] === 'svg') { svg(l[1]); continue; }
         if (l[0] === 'fig') {
@@ -44,8 +45,10 @@ const arbeta = async () => { const p = await b.newPage({ viewport: { width: 1920
           svg(`${o.skugga === 0 ? '' : `<ellipse cx="${x}" cy="${y - 4}" rx="${w * 0.48}" ry="13" fill="#000" opacity=".09"/>`}<image href="${im.src}" x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}" transform="rotate(${o.rot || 0} ${x} ${y - h / 2})"/>`);
         }
       }
-    }, { s: SCENER[n], bas: BAS, vagg: `${BAS}${HAR}media/vagg-${farg}.png`, hex: { plommon: '#94597F', bla: '#5A93C0', rosa: '#D88A9E' }[farg] });
-    await p.waitForTimeout(300); await p.screenshot({ path: `${UT}${fil(n)}.jpg`, type: 'jpeg', quality: 88 }); console.log(fil(n));
+    }, { s: SCENER[n], bas: BAS, vagg: `${BAS}${HAR}media/vagg-${farg}.png`, hex: { plommon: '#94597F', bla: '#5A93C0', rosa: '#D88A9E' }[farg], marken });
+    await p.waitForTimeout(300);
+    if (marken) { const i = MARKEN.findIndex(m => m[0] === n), [, x, y, w] = MARKEN[i]; await p.setViewportSize({ width: 1920, height: 1300 }); await p.screenshot({ path: `${ROT}avsnitt/133-vad-gor-raven/fframes/marke-${i + 1}.png`, omitBackground: true, clip: { x: x - w / 2, y: y - w / 2, width: w, height: w } }); continue; }
+    await p.screenshot({ path: `${UT}${fil(n)}.jpg`, type: 'jpeg', quality: 88 }); console.log(fil(n));
   } };
 await Promise.all([1, 2, 3].map(arbeta));
 if (!arg.length) {

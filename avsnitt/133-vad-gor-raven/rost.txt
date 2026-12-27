@@ -5,9 +5,9 @@
 05-raven-smyger  [warm] Räven smyger.
 06-smyger-tyst  [playful] Räven smyger tyst.
 07-vad-gor-raven-2  [curious] Vad gör räven?
-08-kikar  [happy] Jag vet! Kikar!
-09-raven-kikar  [warm] Räven kikar.
-10-kikar-fram  [playful] Räven kikar fram bakom stubben!
+08-gommer-sig  [happy] Jag vet! Gömmer sig!
+09-raven-gommer-sig  [warm] Räven gömmer sig.
+10-gommer-sig-bakom-stubben  [playful] Räven gömmer sig bakom stubben!
 11-vad-gor-raven-3  [curious] Vad gör räven?
 12-balanserar  [happy] Jag vet! Balanserar!
 13-raven-balanserar  [warm] Räven balanserar.
@@ -32,10 +32,10 @@
 32-vad-gor-lammet  [curious] Vad gör lammet?
 33-ramlar-lammet  [curious] Ramlar lammet?
 34-nej-2  [playful] Nej!
-35-kryper  [happy] Kryper!
-36-lammet-kryper  [warm] Lammet kryper.
-37-raven-kryper-ocksa  [playful] Räven kryper också!
-38-kryper-genom-tunneln  [happy] De kryper genom tunneln.
+35-springer  [happy] Springer!
+36-lammet-springer  [warm] Lammet springer.
+37-raven-springer-ocksa  [playful] Räven springer också!
+38-springer-genom-tunneln  [happy] De springer genom tunneln!
 39-vad-gor-raven-7  [curious] Vad gör räven?
 40-skakar-pa-sig  [happy] Jag vet! Skakar på sig!
 41-raven-skakar-pa-sig  [warm] Räven skakar på sig.
@@ -49,12 +49,12 @@
 49-lammet-viftar-ocksa  [warm] Lammet viftar också!
 50-en-gang-till  [happy] En gång till!
 51-m-smyger  [happy] Smyger!
-52-m-kikar  [happy] Kikar!
+52-m-gommer-sig  [happy] Gömmer sig!
 53-m-balanserar  [happy] Balanserar!
 54-m-ramlar  [happy] Ramlar!
 55-m-kastar  [happy] Kastar!
 56-m-fangar  [happy] Fångar!
-57-m-kryper  [happy] Kryper!
+57-m-springer  [happy] Springer!
 58-m-skakar-pa-sig  [happy] Skakar på sig!
 59-m-viftar  [happy] Viftar!
 60-hej-da  [warm] Hej då, räven! Hej då, lammet! Vi ses!
