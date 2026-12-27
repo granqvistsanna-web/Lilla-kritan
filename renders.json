@@ -1,5 +1,5 @@
 {
- "at": 1798359529,
+ "at": 1798359648,
  "jobb": [
   {
    "text": "produktion/kritans-resa/",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798359527,
    "start": 1798359527
+  },
+  {
+   "text": "rendera-kopenhamn.sh",
+   "vad": "render",
+   "koad": 1798359648
   }
  ]
 }
