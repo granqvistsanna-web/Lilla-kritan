@@ -1,5 +1,5 @@
 {
- "at": 1798409917,
+ "at": 1798410105,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798407791,
-   "start": 1798408123,
-   "slut": 1798408306,
-   "kod": 0
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
@@ -141,7 +133,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798409609,
-   "start": 1798409865
+   "start": 1798409865,
+   "slut": 1798410104,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
