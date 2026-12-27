@@ -1,5 +1,5 @@
 {
- "at": 1798356284,
+ "at": 1798356297,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/avsnitt-108-qa.mp4",
@@ -135,7 +135,8 @@
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
    "vad": "render",
-   "koad": 1798356100
+   "koad": 1798356100,
+   "start": 1798356296
   },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
