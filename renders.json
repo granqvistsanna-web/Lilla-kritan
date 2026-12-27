@@ -1,5 +1,5 @@
 {
- "at": 1798376383,
+ "at": 1798376429,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -142,6 +142,11 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798376289
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "förhandsvisning",
+   "koad": 1798376428
   }
  ]
 }
