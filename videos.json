@@ -25597,5 +25597,13 @@
   "name": "077 Milking the Cow in the Book (EN, rättad, i Rust)",
   "publish": "2027-01-07 09:00",
   "youtube": "https://youtu.be/-Zu6CCjL3ss"
+ },
+ "109-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/109-ny-1227-1712.mp4",
+  "duration": 240.2,
+  "rendered": "2026-12-27 17:12 (Samma film som du godkände 24/12, nu med prenumerera-kortet på slutet och samma ljudnivå som de andra filmerna. Nytt att titta på: slutet från 3:50. Ingen har lyssnat på den)",
+  "file": "avsnitt/109-vad-gor-algen/film/avsnitt-109.mp4",
+  "status": "granska",
+  "name": "109 Vad gör älgen? (slutfilmen)"
  }
 }
