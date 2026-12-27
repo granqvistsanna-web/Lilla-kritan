@@ -24459,9 +24459,11 @@
   "duration": 37.6,
   "rendered": "2026-12-26 09:42 (helskärm 1080×1920, kamerahoppet borta, resten av filmen oförändrad)",
   "file": "avsnitt/077-leoparden-mjolkar-kon-i-boken/shorts/01-skalen-ar-tom-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 077-1 stående: Skålen är tom (5 jan)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-05 17:00",
+  "youtube": "https://youtube.com/shorts/1WnwZkDzd0c"
  },
  "JP-short-078-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-078-2-staende-1225-2256.mp4",
