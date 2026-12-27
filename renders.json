@@ -1,5 +1,5 @@
 {
- "at": 1798357035,
+ "at": 1798357053,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
@@ -147,6 +147,11 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798356959
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "sätter ihop",
+   "koad": 1798357052
   }
  ]
 }
