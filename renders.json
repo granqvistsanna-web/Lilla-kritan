@@ -1,18 +1,10 @@
 {
- "at": 1798386639,
+ "at": 1798386723,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-snabb-j6.mp4",
-   "vad": "render",
-   "koad": 1798382811,
-   "start": 1798384498,
-   "slut": 1798384783,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg8.mp4",
@@ -130,7 +122,9 @@
    "text": "rendera-tokyo.sh",
    "vad": "render",
    "koad": 1798385128,
-   "start": 1798386633
+   "start": 1798386633,
+   "slut": 1798386722,
+   "kod": 0
   },
   {
    "text": "rendera-berlin.sh",
