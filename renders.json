@@ -1,5 +1,5 @@
 {
- "at": 1798408146,
+ "at": 1798408307,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -18,14 +18,6 @@
    "start": 1798406582,
    "slut": 1798406906,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798406498,
-   "start": 1798406694,
-   "slut": 1798406809,
-   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -135,7 +127,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798407791,
-   "start": 1798408123
+   "start": 1798408123,
+   "slut": 1798408306,
+   "kod": 0
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
