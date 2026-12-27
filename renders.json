@@ -1,5 +1,5 @@
 {
- "at": 1798407962,
+ "at": 1798407970,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -149,7 +149,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
-   "koad": 1798407938
+   "koad": 1798407938,
+   "start": 1798407969
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
