@@ -29260,9 +29260,10 @@
    "i-koden"
   ],
   "note": "turn to look at camera",
-  "fixed": false,
+  "fixed": true,
   "at": 1798376093903,
-  "render": "2026-12-26 13:09 (Nytt intro J5 utan ploppljud, resten av filmen är oförändrad)"
+  "render": "2026-12-26 13:09 (Nytt intro J5 utan ploppljud, resten av filmen är oförändrad)",
+  "fixedAt": 1798384826113
  },
  "rb2rkd795wmy5v7weq": {
   "ep": "dinoland-4-dal",
