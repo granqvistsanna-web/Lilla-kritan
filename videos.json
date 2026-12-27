@@ -25364,5 +25364,13 @@
   "file": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning-text.mp4",
   "status": "granska",
   "name": "127 Bussen till Stockholm"
+ },
+ "107-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/107-ny-1227-1158.mp4",
+  "duration": 281.1,
+  "rendered": "2026-12-27 11:59 (nallens mjukare ögon i vändningarna: 0:23, 0:47, 0:51, 1:18, 1:21, 1:51, 1:55, 2:00, 3:13, 3:44, 3:47, 4:19. Dubbla nallen borta vid 0:22, 0:49, 1:19, 1:53 och 3:45. Allt annat som förut)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-ogon.mp4",
+  "status": "granska",
+  "name": "107 Bussen till djungeln, mjukare ögon"
  }
 }
