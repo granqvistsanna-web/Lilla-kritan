@@ -1,5 +1,5 @@
 {
- "at": 1798358158,
+ "at": 1798358349,
  "jobb": [
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
@@ -15,14 +15,6 @@
    "koad": 1798354966,
    "start": 1798357034,
    "slut": 1798357061,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
-   "vad": "render",
-   "koad": 1798356100,
-   "start": 1798356296,
-   "slut": 1798356585,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "omgang1.sh",
    "vad": "render",
    "koad": 1798358156,
-   "start": 1798358156
+   "start": 1798358156,
+   "slut": 1798358348,
+   "kod": 0
   }
  ]
 }
