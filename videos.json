@@ -25372,5 +25372,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-ogon.mp4",
   "status": "granska",
   "name": "107 Bussen till djungeln, mjukare ögon"
+ },
+ "nallens-ogon": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/nallens-ogon-1227-1200.mp4",
+  "duration": 36.0,
+  "rendered": "2026-12-27 12:00 (Före till vänster, efter till höger. Först i vanlig fart, sedan i halv fart: strutsen (110), krabban (120), flamingon (123), katten (124). Inget ljud)",
+  "file": "produktion/kritans-resa/nalle-flow/film/ogon/ogon-fore-efter.mp4",
+  "status": "granska",
+  "name": "Nallens ögon: före och efter"
  }
 }
