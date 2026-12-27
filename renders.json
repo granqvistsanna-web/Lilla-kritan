@@ -1,5 +1,5 @@
 {
- "at": 1798405737,
+ "at": 1798405940,
  "jobb": [
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798405734,
    "start": 1798405735
+  },
+  {
+   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
+   "vad": "kort bit",
+   "koad": 1798405939
   }
  ]
 }
