@@ -1,5 +1,5 @@
 {
- "at": 1798361517,
+ "at": 1798361519,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -7,14 +7,6 @@
    "koad": 1798359404,
    "start": 1798359404,
    "slut": 1798359740,
-   "kod": 0
-  },
-  {
-   "text": "rendera-kopenhamn.sh",
-   "vad": "render",
-   "koad": 1798359527,
-   "start": 1798359527,
-   "slut": 1798359686,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "omgang1.sh",
    "vad": "render",
    "koad": 1798361336,
-   "start": 1798361517
+   "start": 1798361517,
+   "slut": 1798361519,
+   "kod": 101
   },
   {
    "text": "produktion/kritans-resa/stopp",
