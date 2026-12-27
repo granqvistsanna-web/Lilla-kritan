@@ -25206,9 +25206,11 @@
   "duration": 41.5,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/en/hunden-leker-3-kliv-kliv-hopp-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-3 stående: Up, up, up… and jump! 🐶🪜 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-01-16 12:00",
+  "youtube": "https://youtube.com/shorts/r8V6AZCeeYI"
  },
  "JP-short-075-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-pl-1226-1006.mp4",
