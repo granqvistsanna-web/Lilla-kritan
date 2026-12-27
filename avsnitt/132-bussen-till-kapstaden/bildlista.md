@@ -11,14 +11,14 @@ Listan visar vad manuset kräver. Prompterna och valen står längst ner, skrivn
 | 1 | Djur, förlaga och dockark | pärlhönan i profil åt vänster: rund mörk kropp med vita prickar, litet blått huvud, två ben som egna delar (till sprättandet) | ✅ förlaga b, ark v2, `dockor/parlhona/prov.jpg` |
 | 2 | Djur, förlaga och dockark | klippgrävlingen i profil åt vänster: rund brun kropp utan svans, huvud med små runda öron och trubbig nos, korta framben och bakben. Också hopkurad som en sten, och liggande platt med tassarna rakt ut | ✅ förlaga c, ark v1, `dockor/klippgravling/prov.jpg` och `boll.png` (den hopkurade, vänd åt samma håll som djuret) |
 | 3 | Bakgrund | ljus himmel, turkost hav, vit sand. Speglas skarvfritt. Inget berg | ✅ v2: sanden är ljusare och svalare mot de vita husen. Himlen sträckt och havet hoptryckt till `HORISONT` och `STRAND` |
-| 4 | Lager | strandvägen vid vägen in: låga vita hus, fönstret med fatet skorpor, grågröna buskar med stora rosa blommor | ☐ |
-| 5 | Lager | pärlhönans buskar (två storlekar), sandfläcken | ☐ |
-| 6 | Fyren | fyren, ett fyrkantigt torn med sneda röda och vita ränder och lyktan högst upp, sanddynen med strandgräs, den lilla båten | ☐ |
-| 7 | Lager | stenhögen: stora, runda, grå stenar i sol, en av dem platt upptill | ☐ |
+| 4 | Lager | strandvägen vid vägen in: låga vita hus, fönstret med fatet skorpor, grågröna buskar med stora rosa blommor | husen ✅ v2: låga och i samma skala, skorporna på ett blått fat. Buskarna ✅ v1: stora enkla blommor med stjälkar; `buske-gron` är samma buske utan blommor (gjord i `klipp.py`) |
+| 5 | Lager | pärlhönans buskar (två storlekar), sandfläcken | ✅ samma ark som rad 4; gropen i sanden ritas i koden |
+| 6 | Fyren | fyren, ett fyrkantigt torn med sneda röda och vita ränder och lyktan högst upp, sanddynen med strandgräs, den lilla båten | fyren och båten ✅ v2: varmare vitt som husen, tydlig ram runt lyktan. Dynen ✅ v1: lugnast form, nederkanten tonar ut i sanden (`klipp.py`) |
+| 7 | Lager | stenhögen: stora, runda, grå stenar i sol, en av dem platt upptill | ✅ v2, gjord svalare grå i `klipp.py`, så att den bruna klippgrävlingen skiljer sig från stenarna |
 | 8 | Berget | det platta berget i tre bilder: kanten över hustaken (från bussen), bergväggen under kanten, och hela berget från utsidan med staden liten nedanför. Också ikonen | ✅ v1: rak kant och lugna, breda band. En bild räcker till alla utsnitt och till ikonen |
 | 9 | Berget | molnet i två lager: det som ligger på toppen och det som hänger ner över kanten | ✅ v1: mjuka bullar som ser ut som moln. v2 såg ut som en markis |
-| 10 | Lager | vita hus med platta tak, tätt, till stopp 4 | ☐ |
-| 11 | Fikapausen | skorpan, den stora rosa blomman, den varma stenen med solen | ☐ |
+| 10 | Lager | vita hus med platta tak, tätt, till stopp 4 | ✅ v2: vitast och rakast tak. `hoga-hus` är de två högsta husen, stora och nära, gjort i `klipp.py` |
+| 11 | Fikapausen | skorpan, den stora rosa blomman, den varma stenen med solen | ✅ v1: rak skorpa med tydliga hörn. Stenen har samma grå som i stopp 3, och solen fick åtta strålar i stället för tolv, så att kritan hinner rita alla |
 | 12 | Kod | sanden som stänker, blänket i lyktan, vågen, molnet som rinner (mask), smulorna, klippgrävlingens öga som öppnas (ansiktet ritas i kod) |  |
 | 13 | Nallen | tittar, ler och vinkar (`arm`). Seriens klipp, inget nytt |  |
 | 14 | Karta | introts världskarta: vägen till Sydafrika. Afrika finns i kartan från savannen | ☐ |

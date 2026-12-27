@@ -188,6 +188,26 @@ Det finns bara en räknesång (084). Sannas regel 6/12: mycket räkning gör att
 
 Problem: 075, 067, 065 och 084 är redan med i Mix 9, och 084 och 085 är också med i C. **Förslag:** slå ihop G med C till en "Lär dig"-mix nu, och gör en egen räknemix först när det finns en sång till (till exempel 086 eller en räknesång till tio).
 
+### G2. Räkna och matte (skiss 2026-12-27, inget bestämt)
+
+Sanna 2026-12-27: *"i would like to do a counting and math mix at some point"*. De sex korta mattefilmerna ([`korta/manus.md`](../../kritans-matte/korta/manus.md)) löser det som gjorde G tunn: de ligger mellan filmerna, en i varje mellanrum. Ordningen är Claudes förslag.
+
+| Film | Matten | Inslaget efter |
+|---|---|---|
+| Ett, två, tre (084) | sången | Älgens äpplen |
+| Dinon och ägget (099) | räkna till fem | Ankungarna |
+| Älgen dukar till fika (125) | räcker det? | Lastbilen på guppet |
+| Fyrkant, trekant, cirkel (085) | former | En banan till två |
+| Snögubbens knappar (räkna 01) | räkna till fem | Tåget |
+| Räven och äpplena i boken (069) | äpplena | Glasstornet |
+| Fruktsallad (095), sist | räkna till tio | prenumerera och outro |
+
+- Uppskattad längd ca 25–30 min. Inte uträknad: inslagen och 125 är inte klara.
+- Samma fråga ligger aldrig två gånger i rad, och äppelinslaget ligger långt från 069.
+- Snögubben är vintrig. På sommaren byts den mot en annan räknebok.
+- Mycket räkning i rad kan trötta barnet (Sannas regel 6/12). Mixregeln om 2–3 sorters inslag per mellanrum (25/12) talar för att blanda in Gissa ljudet eller ett pussel också.
+- Kontrollera före bygget att 085, 095 och 099 är godkända, och vilka som redan ligger i andra mixar (084 är med i Mix 9).
+
 ---
 
 ## Att bestämma (Sanna)

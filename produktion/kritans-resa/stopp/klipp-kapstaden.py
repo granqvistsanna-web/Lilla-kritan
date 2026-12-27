@@ -38,7 +38,7 @@ def main():
         if liten: lager(f'{n}-liten', im, liten, NAMN.get(c, f'{c}_LITEN'))
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'kapstaden.jpg').resize(matt, Image.LANCZOS); im.save(M / 'kapstaden.jpg', quality=93); print('kapstaden.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
-    for n, hojd, c in (('skorpan', 640, 'SKORPAN'), ('blomman', 760, 'BLOMMAN'), ('stenen', 820, 'STENEN')):
+    for n, hojd, c in (('skorpan', 640, 'SKORPAN'), ('blomman', 760, 'BLOMMAN'), ('stenen', 900, 'STENEN')):
         im = spara(oppna(f'{n}-fika'), hojd, f'kapstaden-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 330, f'{c}_LITEN'); K = F / f'form-kapstaden-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)

@@ -203,6 +203,10 @@ Efter sista varvet glider kameran upp till benvitt papper. **Ett klistermärke p
 
 Tre varv ger ca 2:50 och fyra ca 3:20, före prenumerera-kortet och outrot. Tre filmer blir en mix på ca 10 min med Tittut-matte emellan.
 
+### Kort form (utkast 2026-12-27)
+
+Sanna 2026-12-27: *"not shorts just short videos"*. Liggande filmer på ca en minut med **ett enda varv**: räkningen, påhittet, frågan med gisspaus, svaret, en vändning där kritan eller en kompis gör antalet helt igen, och hej då. Högst två räkningar ord för ord, inget ark. De är **inslag mellan filmerna i mixar** (*"we can use these as fillers for mixes"*) och har därför ingen egen titelbild, inget prenumerera-kort och inget outro. Sex manus: [`produktion/kritans-matte/korta/manus.md`](../produktion/kritans-matte/korta/manus.md) (godkända 2026-12-27, rösten i kön till 28/12).
+
 ## Röst och ljud
 
 - Malin med v4 och en tagg per replik (`[happy]`, `[curious]`, `[warm]`), hela tagningar som delas vid pauserna. Tempot ändras aldrig, pauserna gör lugnet.

@@ -21,7 +21,7 @@ fn punkt(k: &Sak, p: [f64; 2]) -> [f64; 2] { [k.mitt[0] + k.s * k.wh[0] * (p[0] 
 pub fn sirap<'a>(t: f64, liv: f64) -> Svgr<'a> {
     let u = t - liv; if u <= 0. { return Svgr::empty(); } let k = &SAKER[0]; let (w, h) = (k.s * k.wh[0], k.s * k.wh[1]); let [cx, cy] = punkt(k, [SIRAP[0], SIRAP[1]]); let ut = mjuk(u / 1.1); let (rx, ry) = (SIRAP[2] * w * (0.35 + 0.65 * ut), SIRAP[3] * h * (0.45 + 0.55 * ut));
     // (x från mitten i andelar av radien, längd i andelar av bildens höjd, bredd, start)
-    let rinn = [(-0.62, 0.36, 40., 0.7), (-0.16, 0.56, 48., 0.5), (0.36, 0.27, 38., 0.95), (0.74, 0.45, 42., 0.8)];
+    let rinn: [(f64, f64, f64, f64); 4] = [(-0.62, 0.36, 40., 0.7), (-0.16, 0.56, 48., 0.5), (0.36, 0.27, 38., 0.95), (0.74, 0.45, 42., 0.8)];
     let en = |dv: f64, farg: &str, op: f64| -> Svgr<'a> { let r: Vec<Svgr<'a>> = rinn.iter().map(|&(x, l, b, t0)| { let v = mjuk((u - t0) / 2.6); if v <= 0. { return Svgr::empty(); } let y0 = cy + ry * (1. - x * x).sqrt() * 0.7; let y1 = y0 + l * h * v; let b = (b - dv) * (0.7 + 0.3 * v);
             fframes::svgr!(<g><path d={format!("M{:.1} {y0:.1} L{:.1} {y1:.1}", cx + x * rx, cx + x * rx)} stroke={farg.to_string()} stroke-width={b} stroke-linecap="round" fill="none" /><ellipse cx={cx + x * rx} cy={y1} rx={0.6 * b} ry={0.68 * b} fill={farg.to_string()} /></g>) }).collect();
         fframes::svgr!(<g opacity={op}><ellipse cx={cx} cy={cy} rx={rx - 0.5 * dv} ry={ry - 0.5 * dv} fill={farg.to_string()} />{r}</g>) };

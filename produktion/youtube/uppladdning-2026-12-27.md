@@ -47,7 +47,7 @@ Sanna: *"please swap corrected videos unless they are live"*. Ingen av dem var u
 | 090 Leoparden städar stallet | https://youtu.be/H8EasnNXUuY | 2027-01-10 12:00 | anErbb2fhtA |
 | 090 på engelska | https://youtu.be/XF7I2i5_tFU | 2027-01-16 09:00 | af_0pvkrJK4 |
 | 093 God natt, bondgården | https://youtu.be/EZHyu__Ebw8 | 2027-01-16 12:00 | PIEgwEQQ1eo |
-| 116 Borsta tänderna på bondgården | https://youtu.be/TL7UkpvFvLM | 2027-01-24 12:00 | Ll21x1C4jIk |
+| 116 Borsta tänderna på bondgården | https://youtu.be/KOr9VOIAxJ4 | 2027-01-24 12:00 | TL7UkpvFvLM (gamla benen), Ll21x1C4jIk |
 | 093 på engelska | https://youtu.be/mKc0BDrpbAA | 2027-01-30 09:00 | j0jygKdn-G8 |
 | 090 på tyska | https://youtu.be/rCWoVwHEc5w | 2027-02-04 09:00 | 1HUkqpFT1L0 |
 

@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
+rendering 1050 frames
+frames 105/1050 (10%) 3.6s
+frames 210/1050 (20%) 4.4s
+frames 315/1050 (30%) 6.5s
+frames 420/1050 (40%) 8.6s
+frames 525/1050 (50%) 10.6s
+frames 630/1050 (60%) 13.2s
+frames 735/1050 (70%) 14.7s
+frames 840/1050 (80%) 16.9s
+frames 945/1050 (90%) 19.0s
+frames 1050/1050 (100%) 20.4s
+wrote film/washington-prov-spegel.mp4 in 21.8s
+film/washington-prov-spegel.mp4 frames 0..1050 (0.00s..35.00s) 960x540 in 21.8s
