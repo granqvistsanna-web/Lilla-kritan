@@ -36,8 +36,8 @@
     "langd": 1.63
   },
   "mus": {
-    "fil": "assets/ljud/effekter/gissa-mus/gissa-mus-1.m4a",
-    "langd": 2.07
+    "fil": "assets/ljud/effekter/gissa-mus/gissa-mus-4.m4a",
+    "langd": 1.85
   },
   "bi": {
     "fil": "assets/ljud/effekter/gissa-bi/gissa-bi-1.m4a",
@@ -48,28 +48,28 @@
     "langd": 2.41
   },
   "traktor": {
-    "fil": "assets/ljud/effekter/gissa-traktor/gissa-traktor-1.m4a",
-    "langd": 2.4
+    "fil": "assets/ljud/effekter/gissa-traktor/gissa-traktor-3.m4a",
+    "langd": 2.6
   },
   "bil": {
     "fil": "assets/ljud/effekter/gissa-bil/gissa-bil-1.m4a",
     "langd": 1.25
   },
   "buss": {
-    "fil": "assets/ljud/effekter/gissa-buss/gissa-buss-3.m4a",
+    "fil": "assets/ljud/effekter/gissa-buss/gissa-buss-2.m4a",
     "langd": 2.5
   },
   "tag": {
-    "fil": "assets/ljud/effekter/gissa-tag/gissa-tag-1.m4a",
-    "langd": 2.5
+    "fil": "assets/ljud/effekter/gissa-tag/gissa-tag-8.m4a",
+    "langd": 2.6
   },
   "bat": {
     "fil": "assets/ljud/effekter/gissa-bat/gissa-bat-1.m4a",
     "langd": 2.42
   },
   "flygplan": {
-    "fil": "assets/ljud/effekter/gissa-flygplan/gissa-flygplan-3.m4a",
-    "langd": 2.45
+    "fil": "assets/ljud/effekter/gissa-flygplan/gissa-flygplan-2.m4a",
+    "langd": 2.5
   },
   "cykel": {
     "fil": "assets/ljud/effekter/gissa-cykel/gissa-cykel-1.m4a",

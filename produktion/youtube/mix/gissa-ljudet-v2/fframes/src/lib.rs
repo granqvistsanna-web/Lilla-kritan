@@ -651,7 +651,7 @@ impl GissaLjud {
             let ry = r * blink.max(0.12);
             let gl = if blink > 0.6 { fframes::svgr!(<circle cx={x + r * 0.3} cy={y - r * 0.35} r={r * 0.32} fill="#fff" />) } else { Svgr::empty() };
             // ögonvita: på ett mörkt huvud (biet) ett vitt öga runt pupillen, annars syns den inte
-            let vita = if self.sak.ogonvita { fframes::svgr!(<ellipse cx={x - r * 0.25} cy={y} rx={r * 1.7} ry={r * 1.7 * blink.max(0.12)} fill="#FFFDF7" />) } else { Svgr::empty() };
+            let vita = if self.sak.ogonvita { fframes::svgr!(<ellipse cx={x} cy={y} rx={r * 1.4} ry={r * 1.4 * blink.max(0.12)} fill="#FFFDF7" />) } else { Svgr::empty() };
             fframes::svgr!(<g>{vita}<ellipse cx={x} cy={y} rx={r} ry={ry} fill="#2B2523" />{gl}</g>)
         }).collect();
         let kind_farg = self.sak.kind_farg.clone().unwrap_or("#EFA3A8".into());

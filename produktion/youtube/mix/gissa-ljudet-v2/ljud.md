@@ -101,6 +101,7 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Prompt `groda` (3 s): One big green frog croaking twice, slowly: each croak is a short two-part throaty croak, a low part snapping quickly up to a higher rattling part. Wet, guttural, pulsing and rough, unmistakably a frog, not a duck. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the animal sound.
 
 ### Musen (`gissa-mus`)
+- **Tagning 4 (vald 2026-12-27, Sanna: *"mouse need new pip sound"*):** tre mjuka tecknade pip ur `mus-pip-5` och `-6`. Byggs av `gor-ljud.py`.
 - Tagning 1: mus2-1. Tagning 2: mus-2.
 - Bearbetning: sänkt en oktav (originalen låg på 8–10 kHz, för gällt och för svagt i en telefon), pipen satta tätare.
 - Prompt `mus2` (2.5 s): A small mouse squeaking softly: three short round little squeaks with pauses between, mid-high pitch like a small rubber squeak, around two to four kilohertz, soft and cute, never ultrasonic or piercing. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the animal sound.
@@ -118,6 +119,7 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Prompt `uggla` (3 s): One real tawny owl hooting: one hoot, a short pause, then a longer soft wavering hoot. Round, mellow, friendly. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the animal sound.
 
 ### Traktorn (`gissa-traktor`)
+- **Tagning 3 (vald 2026-12-27, Sanna om 1 och 2: *"both are bad need new sound"*):** en riktig diesel, Diesel tractor 2 (nuncaconoci, freesound 506059, CC0), 2,6 s från 8,0 s, basen dämpad. Byggs av `gor-ljud.py`.
 - Tagning 1: traktor-1 + putt-3. Tagning 2: traktor2-3 + putt-6.
 - Bearbetning: motorn pulsad i en jämn takt med ett enstaka puttljud på varje slag, eftersom modellen inte gjorde tydliga putt själv.
 - Prompt `traktor` (3 s): An old farm tractor with a one-cylinder diesel engine running very slowly, clear separate single putting thumps with audible gaps between, about four per second, friendly and steady. No horn. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.
@@ -130,7 +132,8 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Prompt `bil` (2 s): A small car horn: two short, light, friendly toots in quick succession. No engine, no traffic. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.
 
 ### Bussen (`gissa-buss`)
-- **Tagning 3 (vald 2026-12-26, Sanna: *"bättre mer passande ljud för buss"*):** en riktig buss som kommer körande, saktar in, bromsar med ett luftpys och står på tomgång. Samma CC0-inspelningar som bussen i Kritans resa, ingen tuta. Byggs av `produktion/ljud-original/047-buss/gissa-buss-3.py`. 89 % av energin över 300 Hz. Tagning 1 finns kvar i den uppladdade engelska filmen och i `gissa-ljudet-v2.mp4`.
+- **Tagning 2 vald 2026-12-27 av Sanna**, i stället för 3.
+- **Tagning 3 (vald 2026-12-26 till 2026-12-27, Sanna: *"bättre mer passande ljud för buss"*):** en riktig buss som kommer körande, saktar in, bromsar med ett luftpys och står på tomgång. Samma CC0-inspelningar som bussen i Kritans resa, ingen tuta. Byggs av `produktion/ljud-original/047-buss/gissa-buss-3.py`. 89 % av energin över 300 Hz. Tagning 1 finns kvar i den uppladdade engelska filmen och i `gissa-ljudet-v2.mp4`.
 - Tagning 1: buss-motor-1 + buss-tuta-2. Tagning 2: buss-motor-3 + buss-2.
 - Bearbetning: motorn varvar upp (tonhöjden stiger), djupt sänkt tuta ovanpå: 1 = kort + lång, 2 = en lång.
 - Prompt `buss-motor` (3 s): A big heavy city bus pulls away from the bus stop: strong diesel engine revs up from idle, deep growling and rising in pitch, then shifts gear. Loud and clear engine with rattling mid tones. No horn, no door, no brakes. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.
@@ -138,6 +141,7 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Prompt `buss` (3.5 s): A big city bus pulling away: first a deep, long, low two-note bus horn, then the heavy diesel engine revs up with a deep rumbling growl as the bus drives off. Close, dry, isolated vehicle recording, friendly, no traffic, no music, absolutely no spoken words in any language, only the vehicle sound.
 
 ### Tåget (`gissa-tag`)
+- **Tagning 8 (vald 2026-12-27, Sanna om 1 och 2: *"both are bad need new"*, sedan *"need horn for train"*):** åtta ångpuffar i jämn takt ur single steam train chuff (birdOfTheNorth, freesound 623817, CC0) och ett tut, kort och långt, ur `bat-tut-1` 1,7 gånger ljusare. Byggs av `gor-ljud.py`.
 - Tagning 1: tuff-3 + tag-4. Tagning 2: tuff-6 + tag-2.
 - Bearbetning: enstaka ångpuffar satta i takt, mjuk vissla från 1,0 s.
 - Prompt `tuff` (0.7 s): One single short puff of steam from a steam locomotive chimney, one soft breathy burst with a quick start and fast decay, then silence. One-shot. Close-up, dry, no music, absolutely no spoken words in any language.
@@ -149,6 +153,7 @@ Whisper hittar på text när det inte finns något tal ("Svensktextning.nu", "Ta
 - Prompt `bat` (3 s): A large ship's horn, one single very low, long, soft blast, smooth and round with a gentle fade out. No engine, no birds, no waves. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.
 
 ### Flygplanet (`gissa-flygplan`)
+- **Tagning 2 vald 2026-12-27 av Sanna** (före det 3, jet).
 - Tagning 1: flygplan-2. Tagning 2: flygplan2-2.
 - Bearbetning: klippt runt förbiflygningen, basen dämpad och mellanregistret lyft.
 - Prompt `flygplan` (3.5 s): A small propeller airplane flying past overhead: droning propeller engine coming closer, passing, and falling in pitch as it goes away. Close-up, dry, clean isolated recording, silent background, no music, absolutely no spoken words in any language, only the vehicle sound.
