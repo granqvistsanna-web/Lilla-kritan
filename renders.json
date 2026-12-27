@@ -1,5 +1,5 @@
 {
- "at": 1798413197,
+ "at": 1798413243,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798410796,
    "start": 1798411578,
    "slut": 1798411869,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/097-motsatser-i-boken-2/film/avsnitt-097.mp4",
-   "vad": "render",
-   "koad": 1798411311,
-   "start": 1798411612,
-   "slut": 1798411865,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798412402,
-   "start": 1798412958
+   "start": 1798412958,
+   "slut": 1798413243,
+   "kod": 0
   },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning-text.mp4",
