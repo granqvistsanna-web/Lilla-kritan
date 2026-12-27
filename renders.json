@@ -1,5 +1,5 @@
 {
- "at": 1798415802,
+ "at": 1798415875,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798414060,
    "start": 1798414256,
    "slut": 1798414493,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798414422,
-   "start": 1798414453,
-   "slut": 1798414469,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
    "koad": 1798415791,
-   "start": 1798415791
+   "start": 1798415791,
+   "slut": 1798415875,
+   "kod": 0
   },
   {
    "text": "avsnitt/020-grisen-badar/scener/badet",
