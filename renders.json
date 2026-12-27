@@ -1,5 +1,5 @@
 {
- "at": 1798375461,
+ "at": 1798375463,
  "jobb": [
   {
    "text": "rendera-kopenhamn.sh",
@@ -152,6 +152,11 @@
    "text": "qa-film.sh",
    "vad": "sätter ihop",
    "koad": 1798375255
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
+   "vad": "sätter ihop",
+   "koad": 1798375462
   }
  ]
 }
