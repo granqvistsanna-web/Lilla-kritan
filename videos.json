@@ -19494,9 +19494,11 @@
   "duration": 269.0,
   "rendered": "2026-12-23 22:52 (Örnen flyger med riktiga vingslag och landar (2:08–2:20). Grästuvan på ön är borttagen (2:01–2:33).)",
   "file": "produktion/youtube/alfabet/abc-oe-recept-3/abc-oe-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC Ö – recept 3",
-  "approved": 1798063103142
+  "approved": 1798063103142,
+  "publish": "2027-01-21 12:00",
+  "youtube": "https://youtu.be/Kh3Syq_r1hU"
  },
  "ABC-ae3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-ae3-1224-0056.mp4",
