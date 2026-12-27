@@ -1,5 +1,5 @@
 {
- "at": 1798361213,
+ "at": 1798361215,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/resa-mix",
    "vad": "render",
-   "koad": 1798360883
+   "koad": 1798360883,
+   "start": 1798361214
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
