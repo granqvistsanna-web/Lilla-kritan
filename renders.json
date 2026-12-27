@@ -1,5 +1,5 @@
 {
- "at": 1798364881,
+ "at": 1798365413,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -8,14 +8,6 @@
    "start": 1798361418,
    "slut": 1798361812,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/stopp",
-   "vad": "sätter ihop",
-   "koad": 1798361610,
-   "start": 1798361610,
-   "slut": 1798361629,
-   "kod": 101
   },
   {
    "text": "produktion/kritans-resa/stopp",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798364514,
-   "start": 1798364576
+   "start": 1798364576,
+   "slut": 1798365412,
+   "kod": 0
   },
   {
    "text": "omgang2.sh",
