@@ -28992,7 +28992,9 @@
   "ep": "dinoland-4-dal",
   "time": "0:58",
   "sec": 58,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "turn face to camera",
   "fixed": false,
   "at": 1798288420628,
@@ -29002,7 +29004,9 @@
   "ep": "dinoland-4-dal",
   "time": "1:22",
   "sec": 82,
-  "tags": [],
+  "tags": [
+   "i-koden"
+  ],
   "note": "not sad thats too much, maybe just frustrated or tired or annoyed",
   "fixed": false,
   "at": 1798288456555,
