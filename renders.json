@@ -1,5 +1,5 @@
 {
- "at": 1798404871,
+ "at": 1798404873,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798404855
+   "koad": 1798404855,
+   "start": 1798404871
   }
  ]
 }
