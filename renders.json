@@ -1,5 +1,5 @@
 {
- "at": 1798414613,
+ "at": 1798414615,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "kort bit",
-   "koad": 1798414613
+   "koad": 1798414613,
+   "start": 1798414613
   }
  ]
 }
