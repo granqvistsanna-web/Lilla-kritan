@@ -1,5 +1,5 @@
 {
- "at": 1798371065,
+ "at": 1798371110,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798364880,
    "start": 1798365791,
    "slut": 1798367758,
-   "kod": 0
-  },
-  {
-   "text": "rendera-berlin.sh",
-   "vad": "render",
-   "koad": 1798366381,
-   "start": 1798366381,
-   "slut": 1798366387,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/resa-mix/resa-mix-utkast-3.mp4",
    "vad": "render",
    "koad": 1798371063,
-   "start": 1798371063
+   "start": 1798371063,
+   "slut": 1798371109,
+   "kod": 0
   }
  ]
 }
