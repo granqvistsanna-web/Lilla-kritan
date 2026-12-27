@@ -1,14 +1,6 @@
 {
- "at": 1798354036,
+ "at": 1798354084,
  "jobb": [
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
-   "vad": "render",
-   "koad": 1798310397,
-   "start": 1798310397,
-   "slut": 1798350024,
-   "kod": 0
-  },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
    "vad": "render",
    "koad": 1798353606,
-   "start": 1798353607
+   "start": 1798353607,
+   "slut": 1798354083,
+   "kod": 0
   }
  ]
 }
