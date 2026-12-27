@@ -1,5 +1,5 @@
 {
- "at": 1798408309,
+ "at": 1798408320,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -18,14 +18,6 @@
    "start": 1798406582,
    "slut": 1798406906,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798406585,
-   "start": 1798406812,
-   "slut": 1798406849,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/prenumerera/ny/prenumerera-kvall.mp4",
@@ -141,7 +133,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798407938,
-   "start": 1798407969
+   "start": 1798407969,
+   "slut": 1798408320,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
