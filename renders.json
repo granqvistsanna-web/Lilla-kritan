@@ -1,5 +1,5 @@
 {
- "at": 1798407307,
+ "at": 1798407319,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -132,7 +132,8 @@
   {
    "text": "avsnitt/105-blunda-blunda/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798406866
+   "koad": 1798406866,
+   "start": 1798407318
   },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
