@@ -1,5 +1,5 @@
 {
- "at": 1798387324,
+ "at": 1798387326,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -134,7 +134,8 @@
   {
    "text": "avsnitt/109-vad-gor-algen/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798386557
+   "koad": 1798386557,
+   "start": 1798387326
   },
   {
    "text": "okänt jobb",
