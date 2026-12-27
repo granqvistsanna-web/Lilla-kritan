@@ -1,5 +1,5 @@
 {
- "at": 1798413431,
+ "at": 1798413443,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798411578,
    "start": 1798411879,
    "slut": 1798412393,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
-   "vad": "render",
-   "koad": 1798411582,
-   "start": 1798411882,
-   "slut": 1798411908,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798412694,
-   "start": 1798413431
+   "start": 1798413431,
+   "slut": 1798413443,
+   "kod": 0
   },
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning-text.mp4",
