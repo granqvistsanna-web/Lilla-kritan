@@ -1,5 +1,5 @@
 {
- "at": 1798407981,
+ "at": 1798408113,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -34,14 +34,6 @@
    "start": 1798406812,
    "slut": 1798406849,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/thumbnail/hjalte.mjs",
-   "vad": "render",
-   "koad": 1798406605,
-   "start": 1798406681,
-   "slut": 1798406689,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/ny/prenumerera-kvall.mp4",
@@ -135,7 +127,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
    "vad": "render",
    "koad": 1798407649,
-   "start": 1798407981
+   "start": 1798407981,
+   "slut": 1798408112,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
