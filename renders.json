@@ -1,14 +1,6 @@
 {
- "at": 1798358126,
+ "at": 1798358127,
  "jobb": [
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
-   "vad": "render",
-   "koad": 1798354275,
-   "start": 1798355240,
-   "slut": 1798356283,
-   "kod": 0
-  },
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
@@ -23,14 +15,6 @@
    "koad": 1798354966,
    "start": 1798357034,
    "slut": 1798357061,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
-   "vad": "render",
-   "koad": 1798355497,
-   "start": 1798355497,
-   "slut": 1798355767,
    "kod": 0
   },
   {
@@ -131,7 +115,17 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798357763,
-   "start": 1798358125
+   "start": 1798358125,
+   "slut": 1798358125,
+   "kod": 3
+  },
+  {
+   "text": "omgang1.sh",
+   "vad": "render",
+   "koad": 1798358125,
+   "start": 1798358125,
+   "slut": 1798358125,
+   "kod": 9
   }
  ]
 }
