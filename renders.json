@@ -1,14 +1,6 @@
 {
- "at": 1798396321,
+ "at": 1798396354,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/t",
-   "vad": "render",
-   "koad": 1798391209,
-   "start": 1798393210,
-   "slut": 1798393426,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-snabb-2.mp4",
    "vad": "render",
@@ -133,7 +125,9 @@
    "text": "rendera-brasilia.sh",
    "vad": "render",
    "koad": 1798395639,
-   "start": 1798396319
+   "start": 1798396319,
+   "slut": 1798396353,
+   "kod": 0
   },
   {
    "text": "prov.sh",
