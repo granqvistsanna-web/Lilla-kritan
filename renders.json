@@ -1,5 +1,5 @@
 {
- "at": 1798411866,
+ "at": 1798411869,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -16,14 +16,6 @@
    "vad": "render",
    "koad": 1798409496,
    "start": 1798409617,
-   "slut": 1798409856,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
-   "vad": "kort bit",
-   "koad": 1798409509,
-   "start": 1798409691,
    "slut": 1798409856,
    "kod": 0
   },
@@ -127,7 +119,9 @@
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning-text.mp4",
    "vad": "render",
    "koad": 1798410796,
-   "start": 1798411578
+   "start": 1798411578,
+   "slut": 1798411869,
+   "kod": 0
   },
   {
    "text": "avsnitt/097-motsatser-i-boken-2/film/avsnitt-097.mp4",
