@@ -1,5 +1,5 @@
 {
- "at": 1798408688,
+ "at": 1798408721,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -17,14 +17,6 @@
    "koad": 1798406680,
    "start": 1798406880,
    "slut": 1798406975,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken",
-   "vad": "render",
-   "koad": 1798406795,
-   "start": 1798406916,
-   "slut": 1798406919,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
    "vad": "sätter ihop",
    "koad": 1798408146,
-   "start": 1798408416
+   "start": 1798408416,
+   "slut": 1798408720,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
