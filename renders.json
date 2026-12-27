@@ -1,5 +1,5 @@
 {
- "at": 1798368759,
+ "at": 1798368767,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
-   "koad": 1798368631
+   "koad": 1798368631,
+   "start": 1798368767
   }
  ]
 }
