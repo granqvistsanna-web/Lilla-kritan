@@ -1,14 +1,6 @@
 {
- "at": 1798358108,
+ "at": 1798358113,
  "jobb": [
-  {
-   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar",
-   "vad": "render",
-   "koad": 1798354177,
-   "start": 1798354192,
-   "slut": 1798355485,
-   "kod": 0
-  },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798357518,
-   "start": 1798358107
+   "start": 1798358107,
+   "slut": 1798358112,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
