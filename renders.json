@@ -1,5 +1,5 @@
 {
- "at": 1798373921,
+ "at": 1798373980,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -152,6 +152,11 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
+   "vad": "sätter ihop",
+   "koad": 1798373979
   }
  ]
 }
