@@ -25275,5 +25275,13 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-en.mp4",
   "status": "granska",
   "name": "098 Engelska, Tractor Pulls the Stuck Wagon, rättad"
+ },
+ "090-en-ny": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-en-ny-1227-0714.mp4",
+  "duration": 218.0,
+  "rendered": "2026-12-27 07:15 (Samma rättningar som den svenska: gaffeln hoppar inte (1:22, 1:36), högen försvinner mjukt (1:37), leoparden är hel i bild (2:24) och fälls ihop med traktorn (3:23). Ljudet är oförändrat.)",
+  "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
+  "status": "granska",
+  "name": "090 Engelska, Leoparden städar stallet, rättad"
  }
 }
