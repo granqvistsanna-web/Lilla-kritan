@@ -1,14 +1,6 @@
 {
- "at": 1798360798,
+ "at": 1798360823,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa",
-   "vad": "render",
-   "koad": 1798357398,
-   "start": 1798357804,
-   "slut": 1798358412,
-   "kod": 0
-  },
   {
    "text": "omgang1.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "omgang1.sh",
    "vad": "render",
    "koad": 1798360421,
-   "start": 1798360421
+   "start": 1798360421,
+   "slut": 1798360823,
+   "kod": 0
   },
   {
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
