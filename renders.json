@@ -1,5 +1,5 @@
 {
- "at": 1798397535,
+ "at": 1798397716,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -17,14 +17,6 @@
    "koad": 1798394563,
    "start": 1798395724,
    "slut": 1798396580,
-   "kod": 0
-  },
-  {
-   "text": "prov.sh",
-   "vad": "render",
-   "koad": 1798395713,
-   "start": 1798396364,
-   "slut": 1798396380,
    "kod": 0
   },
   {
@@ -135,7 +127,9 @@
    "text": "rendera-brasilia.sh",
    "vad": "render",
    "koad": 1798397186,
-   "start": 1798397518
+   "start": 1798397518,
+   "slut": 1798397716,
+   "kod": 0
   },
   {
    "text": "mat.py",
