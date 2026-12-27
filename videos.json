@@ -25258,9 +25258,11 @@
   "duration": 220.2,
   "rendered": "2026-12-26 19:13 (Samma rättningar som i svenska: kycklingarna och vägen lyser inte för starkt vid lyktan, hela himlen och gården syns när ladan släcks, och hönan syns på slutbilden. Ljudet är oförändrat.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "093 Good Night, Farm (engelska), rättad",
-  "approved": 1798309325535
+  "approved": 1798309325535,
+  "publish": "2027-01-30 09:00",
+  "youtube": "https://youtu.be/mKc0BDrpbAA"
  },
  "093-de-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-de-ny-1226-1913.mp4",
