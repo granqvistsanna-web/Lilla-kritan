@@ -1,5 +1,5 @@
 {
- "at": 1798409596,
+ "at": 1798409605,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798407403,
-   "start": 1798407435,
-   "slut": 1798407788,
-   "kod": 0
   },
   {
    "text": "avsnitt/094-frukten-dansar/film/satt-ihop.sh",
@@ -141,7 +133,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798409474,
-   "start": 1798409595
+   "start": 1798409595,
+   "slut": 1798409604,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
