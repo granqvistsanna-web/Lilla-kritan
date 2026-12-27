@@ -25193,9 +25193,11 @@
   "duration": 30.5,
   "rendered": "2026-12-26 10:03 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/en/lammet-klar-3-var-ar-stovlarna-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-3 stående: Where are the boots? 🐑👢 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-05 12:00",
+  "youtube": "https://youtube.com/shorts/qQKMRbhqR1c"
  },
  "JP-short-024-4-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-4-en-1226-1003.mp4",
