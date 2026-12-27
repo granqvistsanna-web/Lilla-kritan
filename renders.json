@@ -1,14 +1,6 @@
 {
- "at": 1798357519,
+ "at": 1798357659,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798353596,
-   "start": 1798353596,
-   "slut": 1798354035,
-   "kod": 0
-  },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798357052,
-   "start": 1798357308
+   "start": 1798357308,
+   "slut": 1798357658,
+   "kod": 0
   },
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
