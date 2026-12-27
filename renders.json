@@ -1,18 +1,10 @@
 {
- "at": 1798387199,
+ "at": 1798387203,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-fotter.mp4",
-   "vad": "render",
-   "koad": 1798383025,
-   "start": 1798384860,
-   "slut": 1798385051,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -122,7 +114,9 @@
    "text": "rendera-stockholm.sh",
    "vad": "render",
    "koad": 1798385260,
-   "start": 1798386961
+   "start": 1798386961,
+   "slut": 1798387203,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
