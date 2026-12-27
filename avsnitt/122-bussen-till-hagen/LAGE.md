@@ -53,4 +53,4 @@ Det bygger, renderar sju delar och skriver över `film/avsnitt-122-forhandsvisni
 
 - Ska äppelträdet förenklas så att det passar de nya växterna? Det ligger kvar som det är om hon inte säger något.
 - Är den nya stilen på blommorna, dammen och staketet rätt?
-- Manuset är inte läst av henne. Malins röst väntar på hennes ja (inspelningskön 2026-12-28, `alla.py kor 122`); förhandsvisningen har text i stället för röst.
+- ~~Malins röst väntar på hennes ja~~ **Ja, 27/12:** *"record 28 dec"*. Spelas in av körningen 28/12 kl. 16.30, som kör hela `alla.py` (62 rader, fem tagningar, 1 848 tecken; omtagningar kräver ett nytt ja). Körningen spelar bara in. **Kvar efteråt, inte schemalagt:** dela tagningarna till `assets/ljud/roster/bussen-till-hagen/`, kontrollera replikerna, `python3 langder.py`, bygg, sätt `FIKA` i `stopp/src/hage.rs`, Rusttesterna, rendera och ny förhandsvisning under Att granska.
