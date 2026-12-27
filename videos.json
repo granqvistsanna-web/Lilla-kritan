@@ -25704,5 +25704,13 @@
   "rendered": "2026-12-27 21:58 (bara bilderna: figurer och lager, ingen film än)",
   "status": "pagar",
   "name": "134 Bussen till London"
+ },
+ "ABC-v4": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-v4-1227-2213.mp4",
+  "duration": 270.8,
+  "rendered": "2026-12-27 22:13 (textremsa i stället för röst, väntar på Malins repliker)",
+  "file": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-snabb.mp4",
+  "status": "pagar",
+  "name": "ABC väska V"
  }
 }
