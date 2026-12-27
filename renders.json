@@ -1,5 +1,5 @@
 {
- "at": 1798361418,
+ "at": 1798361419,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-berlin.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "sätter ihop",
-   "koad": 1798361282
+   "koad": 1798361282,
+   "start": 1798361418
   },
   {
    "text": "omgang1.sh",
