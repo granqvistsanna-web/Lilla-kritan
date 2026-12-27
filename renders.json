@@ -1,5 +1,5 @@
 {
- "at": 1798361914,
+ "at": 1798361945,
  "jobb": [
   {
    "text": "produktion/kritans-resa/stopp",
@@ -120,6 +120,11 @@
    "start": 1798361899,
    "slut": 1798361914,
    "kod": 101
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "render",
+   "koad": 1798361944
   }
  ]
 }
