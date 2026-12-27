@@ -1,14 +1,6 @@
 {
- "at": 1798405988,
+ "at": 1798406077,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798403325,
-   "start": 1798403415,
-   "slut": 1798403732,
-   "kod": 0
-  },
   {
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning-text.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798405939,
-   "start": 1798405984
+   "start": 1798405984,
+   "slut": 1798406076,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
