@@ -125,7 +125,7 @@ Gör som lejonet i `produktion/kritans-resa/savann-prov/fframes/src/lib.rs` (`fn
 - Arket ger rena delar. Att klippa ur förlagan och fylla i det som skyms blir rörigt.
 - Benen ska ha samma form på arket, annars ser fram- och bakben olika ut. Lejonet v1:s ark hade olika ben, och därför blev det kodben där.
 - Ingen vit kant där en del går in under en annan (benens överkant under kroppen, örat i manen).
-- **Svag vit kant inne i djuret (Sanna 2026-12-27, bondgårdsdockorna):** där en del ligger över djurets egen färg är den vita kanten tunn och halvt genomskinlig, ytterkanten runt djuret är orörd. `python3 verktyg/mjuk_innerkant.py <…-rigg.json>`, och `--om` efter varje ombyggnad. Se skillen `vita-kanter`.
+- **Svag vit kant inne i djuret (Sanna 2026-12-27, bondgårdsdockorna):** där en del ligger över djurets egen färg smalnar den vita kanten av till en tunn, tät linje i djurets ljusa ton (aldrig genomskinlig, det blir grått på svarta fläckar), ytterkanten runt djuret är orörd. `python3 verktyg/mjuk_innerkant.py <…-rigg.json>`, och `--om` efter varje ombyggnad. Se skillen `vita-kanter`.
 - Visa stillbilder i scenen innan hela filmen renderas, och jämför mot förlagan sida vid sida.
 - Varje djur kan avvika från receptet när Sanna väljer det (elefanten 21/12: öra i huvudet, ben bakom kroppen, färre inre vita kanter; strutsen och elefanten klipptes ur hennes bild). Skriv avvikelsen i tabellen ovan och i djurets egen fil i `rekvisita/`. Gör den till regel för alla djur först när Sanna säger det.
 - Ansiktet skiljer sig mellan djuren (öga, mun, nos). Det som riggen har utöver lejonets (`oga_hojd`, `mun_stil`, `'ansikte': 'profil'`) måste scenen rita likadant som `verktyg/djur_rund_riggtest.py`.
