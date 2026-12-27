@@ -1,5 +1,5 @@
 {
- "at": 1798353599,
+ "at": 1798353607,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/plattor.sh",
@@ -126,6 +126,11 @@
    "vad": "förhandsvideo",
    "koad": 1798353596,
    "start": 1798353596
+  },
+  {
+   "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/nallen.sh",
+   "vad": "render",
+   "koad": 1798353606
   }
  ]
 }
