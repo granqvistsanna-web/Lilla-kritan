@@ -1,5 +1,5 @@
 {
- "at": 1798391332,
+ "at": 1798391334,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -13,14 +13,6 @@
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
    "vad": "render",
    "koad": 1798385925
-  },
-  {
-   "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798387225,
-   "start": 1798387722,
-   "slut": 1798388035,
-   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
@@ -151,7 +143,9 @@
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
    "koad": 1798391316,
-   "start": 1798391331
+   "start": 1798391331,
+   "slut": 1798391332,
+   "kod": 134
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
