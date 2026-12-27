@@ -1,5 +1,5 @@
 {
- "at": 1798354186,
+ "at": 1798354192,
  "jobb": [
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar/foga.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/108-bussen-till-bondgarden/film/qa-bitar",
    "vad": "render",
-   "koad": 1798354177
+   "koad": 1798354177,
+   "start": 1798354192
   },
   {
    "text": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
