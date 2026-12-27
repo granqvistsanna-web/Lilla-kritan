@@ -29226,5 +29226,75 @@
   "fixed": false,
   "at": 1798368263750,
   "render": "2026-12-27 09:31 (Förhandsvisning 1 utan röst, 4:53: Malins rader som text, musik och ljud på plats (ingen har lyssnat). Mina val: bron är det stora ögonblicket, Nyhavn syns först på slutet.)"
+ },
+ "4k912pdv8amy5t000u": {
+  "ep": "dinoland-7",
+  "time": "1:27",
+  "sec": 87,
+  "tags": [],
+  "note": "i think it would be more fun if the egg gets feet and run around blind here and then make its way back it nest with help of rosa.\n\nlike the egg crack at bottom and only feet show",
+  "fixed": false,
+  "at": 1798373249310,
+  "render": "2026-12-25 18:48 (utan röst. Putsad 25/12 sent: skog till höger bakom boet, ingen räkneanimation (1:30, 2:05), alla klipp tydliga byten utan hack, tacket och vingen i en tagning (2:10–2:21), mamman vänder sig med ett hopp, skuggan och flygningen åt samma håll (1:14–1:24), jättedinon går utan hopp. Samma längd och repliktider.)"
+ },
+ "omzkdl4j39my5uoyxb": {
+  "ep": "dinoland-2",
+  "time": "1:04",
+  "sec": 64,
+  "tags": [],
+  "note": "turn to look at camera",
+  "fixed": false,
+  "at": 1798376093903,
+  "render": "2026-12-26 13:09 (Nytt intro J5 utan ploppljud, resten av filmen är oförändrad)"
+ },
+ "rb2rkd795wmy5v7weq": {
+  "ep": "dinoland-4-dal",
+  "time": "1:08",
+  "sec": 68,
+  "tags": [],
+  "note": "reduce swaying bg elements , dont animate the trees in far away horisont",
+  "fixed": false,
+  "at": 1798376977106,
+  "render": "2026-12-27 13:48 (1:00 lilla dinon tittar i kameran, 1:25 trött och otålig i stället för ledsen)"
+ },
+ "euxgdfu3e3my5v8oih": {
+  "ep": "dinoland-4-dal",
+  "time": "2:25",
+  "sec": 145,
+  "tags": [],
+  "note": "we dont neeed the sway of grass and bg plants, remove it",
+  "fixed": false,
+  "at": 1798377013529,
+  "render": "2026-12-27 13:48 (1:00 lilla dinon tittar i kameran, 1:25 trött och otålig i stället för ledsen)"
+ },
+ "10p44za3kumy5v9tct": {
+  "ep": "104-en-ny",
+  "time": "1:58",
+  "sec": 118,
+  "tags": [],
+  "note": "remove bird piip here",
+  "fixed": false,
+  "at": 1798377066461,
+  "render": "2026-12-27 13:23 (nallens mjukare ögon i vändningarna: 0:24, 0:54, 1:20, 1:24, 1:54, 1:56, 2:03, 3:14, 3:42, 3:51, 4:21. Dubbla nallen borta vid 0:23 och 1:55. Ljudet utan Sweet baby. Allt annat som förut)"
+ },
+ "beaqw5cob8my5vb01q": {
+  "ep": "121-ny",
+  "time": "1:18",
+  "sec": 78,
+  "tags": [],
+  "note": "add tittut line here",
+  "fixed": false,
+  "at": 1798377121790,
+  "render": "2026-12-26 19:33 (Rättad efter kontroll. 0:15 grävskopan kör lugnt ut åt höger. 0:26 mer av grävskopans arm syns i kiken. 1:08 lastbilen svänger i en lång båge. 1:32 hela traktorns nos syns i kiken. 1:50 den gula cirkeln rullar i stället för att snurra i luften. 2:06 fågelpipet är borta. 2:10 hela traktorn syns i Tittut och backar sedan ut. Ljudet är starkare och prenumerera-kortet är med i slutet. Titta gärna på cirkeln 1:50 till 1:53.)"
+ },
+ "tenzgwemdhmy5vfpa1": {
+  "ep": "MIX-gissa-ljudet-v2",
+  "time": "3:38",
+  "sec": 218,
+  "tags": [],
+  "note": "fix eyes and nose",
+  "fixed": false,
+  "at": 1798377341113,
+  "render": "2026-12-25 18:27 (Alla tolv ansikten är genomgångna en gång till, bilden före/efter ligger på kortet. Före = filmen från 24/12 01:54. Näsborrarna sitter nu ovanför munnen på alla djur som har näsborrar.\n0:31 Kon: två näsborrar ovanför munnen, lite större öga.\n1:03 Grisen: näsborrarna högre upp på trynet.\n1:33 Fåret: två näsborrar mitt över munnen (förut en ute vid kanten).\n2:05 Hästen: två näsborrar ovanför munnen.\n2:33 Hönan: två näsborrar på näbben.\n3:03 Ankan: två näsborrar på näbben.\n3:34 Katten: nosen in från kanten, mitt över munnen.\n4:04 Hunden: två näsborrar, munnen under nosen.\n4:31 Grodan: två näsborrar, bredare mun under dem.\n5:02 Musen: munnen längre ner under nosen.\n5:32 Biet: munnen mitt under ögat.\n6:02 Ugglan: lite större ögon.\nGrisen, kon och fåret i outrot har samma ansikten. Fordon, ljud, röst och längd är som förut.)"
  }
 }
