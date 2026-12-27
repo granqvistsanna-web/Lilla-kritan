@@ -29271,9 +29271,10 @@
    "i-koden"
   ],
   "note": "reduce swaying bg elements , dont animate the trees in far away horisont",
-  "fixed": false,
+  "fixed": true,
   "at": 1798376977106,
-  "render": "2026-12-27 13:48 (1:00 lilla dinon tittar i kameran, 1:25 trött och otålig i stället för ledsen)"
+  "render": "2026-12-27 13:48 (1:00 lilla dinon tittar i kameran, 1:25 trött och otålig i stället för ledsen)",
+  "fixedAt": 1798384651048
  },
  "euxgdfu3e3my5v8oih": {
   "ep": "dinoland-4-dal",
@@ -29283,9 +29284,10 @@
    "i-koden"
   ],
   "note": "we dont neeed the sway of grass and bg plants, remove it",
-  "fixed": false,
+  "fixed": true,
   "at": 1798377013529,
-  "render": "2026-12-27 13:48 (1:00 lilla dinon tittar i kameran, 1:25 trött och otålig i stället för ledsen)"
+  "render": "2026-12-27 13:48 (1:00 lilla dinon tittar i kameran, 1:25 trött och otålig i stället för ledsen)",
+  "fixedAt": 1798384651048
  },
  "10p44za3kumy5v9tct": {
   "ep": "104-en-ny",
