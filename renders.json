@@ -1,18 +1,10 @@
 {
- "at": 1798382142,
+ "at": 1798382144,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
-   "vad": "render",
-   "koad": 1798376446,
-   "start": 1798376717,
-   "slut": 1798377672,
-   "kod": 1
   },
   {
    "text": "rendera-berlin.sh",
@@ -90,7 +82,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
    "koad": 1798378050,
-   "start": 1798381812
+   "start": 1798381812,
+   "slut": 1798382144,
+   "kod": 0
   },
   {
    "text": "rendera-paris.sh",
