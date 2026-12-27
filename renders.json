@@ -1,14 +1,6 @@
 {
- "at": 1798356959,
+ "at": 1798357025,
  "jobb": [
-  {
-   "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798350824,
-   "start": 1798350929,
-   "slut": 1798351017,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/mix-9/bygg.sh",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4",
    "vad": "sätter ihop",
    "koad": 1798354428,
-   "start": 1798355772
+   "start": 1798355772,
+   "slut": 1798357023,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
