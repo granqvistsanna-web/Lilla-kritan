@@ -23524,8 +23524,9 @@
   "duration": 173.1,
   "rendered": "2026-12-25 08:09 (Nytt sedan förra: (1) Tittut med tassarna 2:22–2:35: alla tre håller tassarna för munnen på \"Var är tänderna?\" och tar bort dem på sitt eget \"dom\". (2) De som väntar lever i helbilderna 0:47–0:52 och 1:17–1:22: svajar i takt, alligatorn klappar mjukt, lejonet blir glad och lyfter borsten. Öppningen (närbild, jättetuben, ankans öga) är som i förra versionen. Borstningens tider är orörda. Halv upplösning.)",
   "file": "avsnitt/113-borsta-tanderna-i-tva-minuter/film/113-forhandsvisning-tandkram-hel.mp4",
-  "status": "granska",
-  "name": "113 Borsta tänderna i två minuter"
+  "status": "arkiv",
+  "name": "113 Borsta tänderna i två minuter",
+  "approved": null
  },
  "dinoland-3-dal": {
   "stills": [
@@ -24405,8 +24406,9 @@
   "duration": 270.7,
   "rendered": "2026-12-25 20:00 (grov förhandsvisning utan ljud, raderna som text)",
   "file": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning-text.mp4",
-  "status": "granska",
-  "name": "120 Bussen till havet"
+  "status": "klar",
+  "name": "120 Bussen till havet",
+  "approved": 1798278886446
  },
  "JP-short-075-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-staende-1225-2205.mp4",
@@ -25147,8 +25149,9 @@
   "duration": 272.2,
   "rendered": "2026-12-26 13:40 (Rättad 26/12: leoparden är hel i bild (1:03, 1:38, 1:50, 2:25, 3:40), hatten kapas inte i närbilderna, moroten bärs snett (3:28), röda fågeln flyger framåt (2:48), alla fem plantor syns (0:59), solen sjunker hela tiden (2:59), ladan går inte genom leoparden när boken stängs (4:18). Nytt prenumerera-kort. Ljud och tider är som förut. Den gamla ligger schemalagd till 1/1 kl. 12.)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/film/avsnitt-080-qa.mp4",
-  "status": "granska",
-  "name": "080 Leoparden odlar morötter (rättad)"
+  "status": "klar",
+  "name": "080 Leoparden odlar morötter (rättad)",
+  "approved": 1798291853154
  },
  "077-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/077-ny-1226-1356.mp4",
@@ -25163,24 +25166,27 @@
   "duration": 392.8,
   "rendered": "2026-12-26 14:38 (Rättad 26/12. Tassen håller i kärran när hon skjuter den, och handtaget flimrar inte (0:58, 1:43, 2:56, 3:49, 5:38). Grisen, äpplena och leoparden är hela när grisen äter (2:28–2:50). Hatten är hel i närbilderna och i hoppet (4:36, 5:12, 5:33). Ingen tom bild 5:38. Lammets huvud är helt i glädjehoppet (3:46). Bokens vita kant syns inte längst ner (5:47–6:02). Tassen som vinkar hej då är hel (6:11). Ingen vit fläck när boken stängs (6:19). Nytt prenumerera-kort. Ljud och tider är som förut. Den gamla ligger schemalagd till 31/12.)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/avsnitt-075-qa.mp4",
-  "status": "granska",
-  "name": "075 Leoparden matar djuren (rättad)"
+  "status": "klar",
+  "name": "075 Leoparden matar djuren (rättad)",
+  "approved": 1798293114419
  },
  "116-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/116-ny-1226-1443.mp4",
   "duration": 171.5,
   "rendered": "2026-12-26 14:44 (Rättad 26/12. Hästen svajar med glada ögon i stället för att klappa med lösa hovar (0:46). Tassarna täcker munnen i tittuten (2:18, 2:35). Skummet börjar mjukare vid munnen (0:35, 1:04, 1:34, 2:03). Stora bubblor går bakom djuren. Handduken ligger inte bakom tandraden i hästens närbild (1:24). Åsnans öron får plats. Ljudet är samma som i den godkända filmen. Används sist i Mix på bondgården 5/1.)",
   "file": "avsnitt/116-borsta-tanderna-pa-bondgarden/film/qa/116-qa.mp4",
-  "status": "granska",
-  "name": "116 Borsta tänderna på bondgården (rättad)"
+  "status": "klar",
+  "name": "116 Borsta tänderna på bondgården (rättad)",
+  "approved": 1798293110362
  },
  "075-hona": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/075-hona-1226-1449.mp4",
   "duration": 13.8,
   "rendered": "2026-12-26 14:49 (Förslag, inte inlagt i filmen (4:24–4:31). Först som det är nu, sedan en kort paus, sedan förslaget: hönan böjer sig djupare så att näbben kommer närmare kornen. Välj nu eller förslaget.)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/film/qa-bitar/hona-fore-efter.mp4",
-  "status": "granska",
-  "name": "075 Förslag: hönan når kornen"
+  "status": "klar",
+  "name": "075 Förslag: hönan når kornen",
+  "approved": 1798293061546
  },
  "MIX-9-utkast-12": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-12-1226-1512.mp4",
@@ -25212,24 +25218,27 @@
   "duration": 203.7,
   "rendered": "2026-12-26 16:12 (Vägen blinkar inte längre (1:19, 2:02, 2:26). Kycklingarna har samma gula färg och lyktan bränner inte ut marken (2:00-2:17). Hönans Z syns i närbilden. Vid ladan (2:28) syns nu alla djuren och alla stjärnor, men ladan och fönstret är mindre. Ljudet är oförändrat. Går ut 16 januari.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-qa.mp4",
-  "status": "granska",
-  "name": "093 God natt, bondgården, rättad"
+  "status": "klar",
+  "name": "093 God natt, bondgården, rättad",
+  "approved": 1798299272865
  },
  "090-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-ny-1226-1659.mp4",
   "duration": 197.2,
   "rendered": "2026-12-26 16:59 (Leoparden sitter kvar i traktorn när boken stängs (3:02). Gaffeln täcker inte ögat längre och hela hatten syns (1:02, 1:43). Hästen syns i dörren direkt (1:36). Gaffeln och högen rör sig mjukt utan hopp (1:14, 1:27). Höet på gaffeln krymper inte när det flyger (2:25). Ljudet är oförändrat. Går ut 10 januari.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-qa.mp4",
-  "status": "granska",
-  "name": "090 Leoparden städar stallet, rättad"
+  "status": "klar",
+  "name": "090 Leoparden städar stallet, rättad",
+  "approved": 1798309329927
  },
  "093-en-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-en-ny-1226-1913.mp4",
   "duration": 220.2,
   "rendered": "2026-12-26 19:13 (Samma rättningar som i svenska: kycklingarna och vägen lyser inte för starkt vid lyktan, hela himlen och gården syns när ladan släcks, och hönan syns på slutbilden. Ljudet är oförändrat.)",
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/film/avsnitt-093-en.mp4",
-  "status": "granska",
-  "name": "093 Good Night, Farm (engelska), rättad"
+  "status": "klar",
+  "name": "093 Good Night, Farm (engelska), rättad",
+  "approved": 1798309325535
  },
  "093-de-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-de-ny-1226-1913.mp4",
@@ -25271,24 +25280,27 @@
   "duration": 140.0,
   "rendered": "2026-12-27 07:14 (Repet är gult och linan röd i hela filmen, förut var de svarta. 0:47 linan faller till marken när hästen backar. 0:52 och 0:56 kaninen hoppar in och ut utan att gå genom taket. 1:32 bara hästen, blommorna och vagnen i bild. Ljudet är oförändrat.)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-qa.mp4",
-  "status": "granska",
-  "name": "098 Traktorn drar loss vagnen, rättad"
+  "status": "klar",
+  "name": "098 Traktorn drar loss vagnen, rättad",
+  "approved": 1798361175684
  },
  "098-en-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-en-ny-1227-0714.mp4",
   "duration": 143.0,
   "rendered": "2026-12-27 07:14 (Samma rättningar som den svenska, ca 1–3 sekunder senare. Ljudet är oförändrat.)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-en.mp4",
-  "status": "granska",
-  "name": "098 Engelska, Tractor Pulls the Stuck Wagon, rättad"
+  "status": "klar",
+  "name": "098 Engelska, Tractor Pulls the Stuck Wagon, rättad",
+  "approved": 1798361177843
  },
  "090-en-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-en-ny-1227-0714.mp4",
   "duration": 218.0,
   "rendered": "2026-12-27 07:15 (Samma rättningar som den svenska: gaffeln hoppar inte (1:22, 1:36), högen försvinner mjukt (1:37), leoparden är hel i bild (2:24) och fälls ihop med traktorn (3:23). Ljudet är oförändrat.)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/avsnitt-090-en.mp4",
-  "status": "granska",
-  "name": "090 Engelska, Leoparden städar stallet, rättad"
+  "status": "klar",
+  "name": "090 Engelska, Leoparden städar stallet, rättad",
+  "approved": 1798361166447
  },
  "090-de-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-de-ny-1227-0715.mp4",
@@ -25321,8 +25333,9 @@
   "duration": 285.1,
   "rendered": "2026-12-27 07:30 (Zebrans Sweet baby är borta vid 1:52 och 4:30. Allt annat är oförändrat.)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-qa.mp4",
-  "status": "granska",
-  "name": "104 Engelska, The Bus to the Savanna, rättat ljud"
+  "status": "klar",
+  "name": "104 Engelska, The Bus to the Savanna, rättat ljud",
+  "approved": 1798360799320
  },
  "gissa-valross-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/gissa-valross-ny-1227-0735.mp4",
