@@ -1,5 +1,5 @@
 {
- "at": 1798357384,
+ "at": 1798357395,
  "jobb": [
   {
    "text": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798357168
+   "koad": 1798357168,
+   "start": 1798357394
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/intro",
