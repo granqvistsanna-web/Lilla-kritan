@@ -1,5 +1,5 @@
 {
- "at": 1798409248,
+ "at": 1798409260,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
-   "koad": 1798409002
+   "koad": 1798409002,
+   "start": 1798409260
   },
   {
    "text": "okänt jobb",
