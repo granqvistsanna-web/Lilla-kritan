@@ -1,5 +1,5 @@
 {
- "at": 1798410428,
+ "at": 1798410442,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
-   "vad": "sätter ihop",
-   "koad": 1798408146,
-   "start": 1798408416,
-   "slut": 1798408720,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -141,7 +133,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
    "koad": 1798409916,
-   "start": 1798410355
+   "start": 1798410355,
+   "slut": 1798410441,
+   "kod": 0
   },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning-text.mp4",
