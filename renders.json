@@ -1,5 +1,5 @@
 {
- "at": 1798377249,
+ "at": 1798377637,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -21,14 +21,6 @@
    "start": 1798375335,
    "slut": 1798375424,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798375041,
-   "start": 1798375041,
-   "slut": 1798375333,
-   "kod": 0
   },
   {
    "text": "produktion/da2/dinorna-gungar/dinorna-gungar-omg9.mp4",
@@ -130,7 +122,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798376428,
-   "start": 1798377241
+   "start": 1798377241,
+   "slut": 1798377636,
+   "kod": 0
   },
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
