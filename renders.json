@@ -1,5 +1,5 @@
 {
- "at": 1798382964,
+ "at": 1798382993,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -112,7 +112,9 @@
    "text": "produktion/youtube/alfabet",
    "vad": "render",
    "koad": 1798379350,
-   "start": 1798382964
+   "start": 1798382964,
+   "slut": 1798382992,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -128,14 +130,6 @@
    "text": "avsnitt/113-borsta-tanderna-i-tva-minuter/fframes",
    "vad": "render",
    "koad": 1798380434
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken",
-   "vad": "render",
-   "koad": 1798380960,
-   "start": 1798381021,
-   "slut": 1798381807,
-   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
