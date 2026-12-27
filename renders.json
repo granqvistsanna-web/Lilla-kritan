@@ -1,5 +1,5 @@
 {
- "at": 1798414774,
+ "at": 1798414788,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798413197,
    "start": 1798413527,
    "slut": 1798413789,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798413420,
-   "start": 1798413751,
-   "slut": 1798413775,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "kort bit",
    "koad": 1798414718,
-   "start": 1798414718
+   "start": 1798414718,
+   "slut": 1798414787,
+   "kod": 0
   },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
