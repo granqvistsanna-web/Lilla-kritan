@@ -25435,9 +25435,11 @@
   "duration": 285.1,
   "rendered": "2026-12-27 14:38 (Bara ljudet ändrat: fågelpipet vid 1:58 är borta, och nallens \"jaa\" vid 2:11, som fanns kvar i den engelska. Bilden är som förut. Filmen på YouTube (14/1) är inte bytt)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-en-utan-pip.mp4",
-  "status": "granska",
+  "status": "schemalagd",
   "name": "104 Engelska, The Bus to the Savanna, rättat ljud",
-  "approved": 1798360799320
+  "approved": 1798360799320,
+  "publish": "2027-01-14 09:00",
+  "youtube": "https://youtu.be/4AmNoOol6Sg"
  },
  "gissa-valross-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/gissa-valross-ny-1227-0735.mp4",
