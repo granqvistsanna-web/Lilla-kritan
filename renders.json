@@ -1,5 +1,5 @@
 {
- "at": 1798376703,
+ "at": 1798376717,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet",
@@ -139,7 +139,8 @@
   {
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
    "vad": "render",
-   "koad": 1798376446
+   "koad": 1798376446,
+   "start": 1798376717
   },
   {
    "text": "rendera-berlin.sh",
