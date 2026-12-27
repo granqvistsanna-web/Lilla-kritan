@@ -1,18 +1,10 @@
 {
- "at": 1798381727,
+ "at": 1798381807,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798373920
-  },
-  {
-   "text": "qa-film.sh",
-   "vad": "sätter ihop",
-   "koad": 1798376289,
-   "start": 1798376726,
-   "slut": 1798377229,
-   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
@@ -215,7 +207,9 @@
    "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken",
    "vad": "render",
    "koad": 1798380960,
-   "start": 1798381021
+   "start": 1798381021,
+   "slut": 1798381807,
+   "kod": 0
   },
   {
    "text": "produktion/da2/hel.py",
