@@ -1,14 +1,6 @@
 {
- "at": 1798357294,
+ "at": 1798357296,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798353170,
-   "start": 1798353276,
-   "slut": 1798353290,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/resa-mix",
    "vad": "render",
@@ -122,7 +114,10 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798356959
+   "koad": 1798356959,
+   "start": 1798357295,
+   "slut": 1798357295,
+   "kod": 134
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
