@@ -2,13 +2,13 @@
 
 **UTKAST, inte sett av Sanna än. Inget är uppladdat.**
 
-**Film:** `dinorna-gungar-dalen.mp4` (3:26, med prenumerera-kortet; 960 × 540, ska renderas i 1920 × 1080 före uppladdning)
+**Film:** `dinorna-gungar-omg8.mp4` (3:31, med prenumerera-kortet; 960 × 540, ska renderas i 1920 × 1080 före uppladdning)
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Ljudkrediten måste stå kvar i beskrivningen** (`puff-1`, när lilla dinon pustar ut, 1:10). Den är den enda i filmens ljudplan som kräver kredit. Dinoland 1:s kredit för `sten-gras` gäller inte här, det ljudet används inte.
+**Ljudkrediten måste stå kvar i beskrivningen** (`puff-1`, när lilla dinon pustar ut, ca 1:15). Den är den enda i filmens ljudplan som kräver kredit. Dinoland 1:s kredit för `sten-gras` gäller inte här, det ljudet används inte.
 
-Kapitlen är mätta på `dinorna-gungar-dalen.mp4`, minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
+Kapitlen är tagna ur scentiderna i `dinorna-gungar-omg8.mp4` (2026-12-27), minst 10 s, första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det.
 
 ## Titel
 ```
@@ -27,15 +27,15 @@ En liten berättelse för små barn om tungt och lätt, att hjälpas åt och att
 0:13 Duns! Rosa dinon är tung
 0:24 Kan rosa dinon sitta på båda sidorna?
 0:36 En flygande frukt!
-0:51 Hej, lilla dinon!
-1:14 Stor och tung, liten och lätt
-1:26 Kritan ritar en sten
-1:39 Två stenar
-1:50 Tre stenar
-2:01 Nu gungar vi!
-2:18 Trollsländan vill också gunga
-2:44 Var ska trollsländan sitta?
-3:11 Hej då, dinorna!
+0:54 Hej, lilla dinon!
+1:17 Stor och tung, liten och lätt
+1:29 Kritan ritar en sten
+1:41 Två stenar
+1:52 Tre stenar
+2:03 Nu gungar vi!
+2:21 Trollsländan vill också gunga
+2:47 Var ska trollsländan sitta?
+3:14 Hej då, dinorna!
 
 Dinoland är en serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 

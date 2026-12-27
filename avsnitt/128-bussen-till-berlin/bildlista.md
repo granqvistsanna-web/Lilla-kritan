@@ -45,6 +45,8 @@ Use the reference only for the drawing style, the thin white sticker rims and th
 
 ### Sparven, dockark
 
+(används inte: dockan klipptes direkt ur förlagan)
+
 `kritans-resa-berlin-dockor/scene-01`
 
 ```prompt
@@ -52,6 +54,8 @@ Character parts sheet for the same cartoon sparrow puppet as the reference, exac
 ```
 
 ### Vildsvinet, dockark
+
+(används inte: dockan klipptes direkt ur förlagan)
 
 `kritans-resa-berlin-dockor/scene-02`
 
@@ -132,6 +136,8 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 ```
 
 ### Fikapausens tre saker
+
+(kördes inte klart: Flow spärrade. Sakerna görs i `lager/rita.py`)
 
 `kritans-resa-berlin-lager/scene-10`
 

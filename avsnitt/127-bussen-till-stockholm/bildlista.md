@@ -1,6 +1,6 @@
 # Bildlista – Avsnitt 127 Bussen till Stockholm
 
-Allt som hör till Stockholm är nytt. Bilderna är gjorda i Flow, 0 krediter, två varianter av varje, 2026-12-27. **Modellen angavs inte i något av anropen**, så alla 15 bildjobben gick på Flow-verktygets dåvarande standardval, som enligt verktygets kod var Nano Banana 3 och inte 2.1. Sanna avgör om något ska göras om. Nya bilder görs med `model: "Nano Banana 2.1"` i varje anrop. Djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Lagren är utan konturer, i stora släta former med svagt kritkorn. Inget är godkänt var för sig, Sanna ser allt samlat i förhandsvisningen. Översikt: [`kontaktark.jpg`](kontaktark.jpg).
+Allt som hör till Stockholm är nytt. Bilderna är gjorda i Flow, 0 krediter, två varianter av varje, 2026-12-27. **Modellen angavs inte i något av anropen**, så alla 15 bildjobben gick på Flow-verktygets dåvarande standardval, som enligt verktygets kod var Nano Banana 3 och inte 2.1. **Sanna godkände bilderna 27/12** (*"nej de ser bra ut"* på frågan om de skulle göras om). Nya bilder görs med `model: "Nano Banana 2.1"` i varje anrop. Djuren följer [`djurdocka-profil.md`](../../format/djurdocka-profil.md). Lagren är utan konturer, i stora släta former med svagt kritkorn. Översikt: [`kontaktark.jpg`](kontaktark.jpg).
 
 **Sanna 27/12 om djuren:** *"bäver need 2 ears"* och *"make inner white lines thinner mre seamless"*. Ingen vit kant alls inne i djuret, bara den tunna kritlinjen mellan delarna, med katten i 124 som mått. Ytterkanten runt hela djuret är kvar (`dockor/bygg.py`).
 

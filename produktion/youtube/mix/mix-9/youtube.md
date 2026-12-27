@@ -1,5 +1,7 @@
 # Mix 9 – Mix på bondgården – text till YouTube
 
+**Offentlig sedan 2026-12-27 kl. 09:55** (Sanna: *"publish mix now, latest version"*), i stället för 5 jan. Bearbetad i HD, inga anspråk under Meddelanden, länken kontrollerad utifrån.
+
 **Uppladdad 2026-12-27 kl. 08:15: https://youtu.be/PHH1R1E2pCQ, schemalagd 5 jan 2027 kl. 12:00.** Sanna 27/12: *"in the farm mix remove the blomma from gissa"* och sedan *"ladda upp utkast 13 på youtube"*. Fil: `mix-9-utkast-13.mp4` (52:31): utkast 12 utan Gissa blomman, och jublet efter de två pusslen klingar ut (`jubel.sh`). Miniatyr: `thumbnail/flow/miniatyr-strimma.png` ("50 min"). Titel, text, taggar, språk, barninställning, de tre spellistorna, datum och tid är lästa tillbaka i Studio. Texten nedan är den som ligger på videon. När det här skrevs bearbetade YouTube filmen och synligheten stod som "Väntar", med 5 jan. 2027 12:00 i schemat. Inga undertexter är uppladdade.
 
 Tidigare uppladdningar, båda privata utan schema och ute ur spellistorna, inte raderade:

@@ -15,7 +15,7 @@ Sannas noter på 106, godkända för hela serien. De går före det som står i 
 5. **Avfärden varieras** (se Upprepning).
 6. **Djuret syns helt bredvid nallen**, och i återblicken och på gruppbilden är djuren rätt stora mot varandra: räven är liten (*"make räven smaller"*). Kolla gruppbilden igen när en storlek ändras, ingen nos in bakom grannen och ingen svans i bildkanten.
 7. **Gul kritkontur på ordet**, inga gnistor. Kräver en botten som inte är gul: ingen gul rullgardin i fikapausen (108:s lada fick turkos). Sakerna får gärna vara gula.
-8. **Resans eget prenumerera-kort** och hela jingeln till slut.
+8. **Resans eget prenumerera-kort, alltid** (`nalle-flow/kort/kort-resa.mp4`, engelska `kort-resa-en.mp4`: bussen på jordklotet) och hela jingeln till slut. Aldrig det vanliga kortet med fjärilen, inte heller när en äldre resa byggs om eller i en mix med bara resor (Sanna 2026-12-27: *"update recept to always use kort resa"*).
 9. **Kritan väntar helt i bild** i fikapausen, inte halvt utanför kanten.
 
 **Mål:** ordförråd och en första känsla för att världen ser olika ut. Inga faktagenomgångar (en liten sann sak om ett djur går bra, regel 2), inga flaggor, inga folk i dräkter (inga stereotyper): bara natur, djur, mat och ett eller två kända byggen.

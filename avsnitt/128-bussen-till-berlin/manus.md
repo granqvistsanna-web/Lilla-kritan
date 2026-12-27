@@ -8,6 +8,13 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Porten som slutplats och spårvagnen som stopp 2 gäller. Rösten är inte godkänd för inspelning än: fråga före krediter.
 
+**Var bygget står (27/12 kl. 11.30):** bilder, dockor, scener, nallens tabeller och ljud utan röst är gjorda. **Förhandsvisningen är inte renderad.** Rendering och bygge är pausade tills resa-mixen är ute (104, 106, 107 och mixen går först).
+1. Bygg om `stopp/` och sedan `nalle-flow/fika/` (minst 20 GB ledigt, inte samtidigt som någon annan). Fyra ändringar är skrivna men inte byggda och bara delvis provade i bild: lindbladet på stenbjörnen är gult och större, det landar 0,8 s tidigare, sparvhuvudena i fikapausens häck är högre och större, och kritans teckning av bladet har stjälk.
+2. Rendera alla sju delarna, sätt ihop med text och kör `qa-film.sh`.
+3. Titta på skarvarna mellan delarna och på sparvhuvudena och bladet i rörelse, lägg kort 128 under Att granska.
+
+**Bilderna från Flow är gjorda på Nano Banana 3**, inte 2.1: sparven, vildsvinet och lagerbild 1–9 beställdes utan `model`. **De behålls, Sannas ja 27/12** (*"nej det är okej med modell 3 det är bara att credits tar slut snabbt"*, via huvudsessionen). Nya Flow-jobb: alltid `model: "Nano Banana 2.1"` och `max_credits: 0`, för krediternas skull.
+
 **Ändrat mot tabellen i planen, mina val:**
 - **Spårvagnen är stopp 2**, inte porten. Brandenburger Tor är i stället ikonen i introt och platsen där bussen är framme, med en egen rad om hästarna (som Stadshuset i 127). Annars hade bussen varit framme vid något den redan åkt förbi.
 - **Vildsvinet har inga ungar med sig.** Svanen i 126 har redan *"Oj! Två små ungar!"*, och de två filmerna hamnar i samma mix. De randiga ungarna är en reserv.
@@ -16,6 +23,32 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 - Björnen nämns fem gånger, en mer än receptets fyra.
 
 **Regel för djuren (Sanna 27/12):** ingen vit kant alls inne i djuret, bara den tunna kritlinjen mellan delarna. Ytterkanten runt hela djuret är kvar (*"make animal inner white rims more seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Så är det byggt här: varje del klipps helt utan vit kant, och delens vita siluett ritas bakom hela djuret med samma vridning, som i 127. Det gäller i varje pose, också när en del rör sig ut från kroppen. Den uppburrade sparven och sparvhuvudena i häcken görs ur dockan, så att inga inritade kanter följer med från Flow. Prov i viloläge och rörelsens ytterlägen: `dockor/sparv/prov.jpg` och `dockor/vildsvin/prov.jpg`. Stenbjörnen är en sak och berörs inte.
+
+**Mina val i bygget (27/12):**
+- **Sparven** är förlaga 2, ungefär 105 px hög i fönstret (duvan i 124 var 260). Den hoppar i stället för att flyga, badar i en grop vid lindens fot och visas i närbild 4 gånger. **Vildsvinet** är förlaga 1, runt och mjukt med en liten bete.
+- **Dockorna är klippta direkt ur förlagorna**, inte ur egna dockark: förlagornas vita kant delade redan kroppen i rätt delar. Den uppburrade sparvkroppen är gjord av sparvens egen kropp.
+- **Fikapausens saker är inte från Flow.** Tjänsten spärrade kontot en stund på förmiddagen. Munken är bodens munk utan fat, häcken är gatans häck och lindbladet är ritat i kod (`lager/rita.py`).
+- **Spårvagnens kontur är vit.** Gul syns inte på den gula vagnen, vit syns tydligt. Alla andra ord har gul kontur.
+- **Skenorna** kommer ut ur en sidogata och syns först när sparven har glidit bort bakom nallen. De slutar i en liten slinga bakom det sista huset. Den andra spårvagnen (15) är samma bild, mindre och längre bort, på ett eget spår.
+- **Vildsvinet gömmer sig bakom två buskar**, så att bara den borstiga ryggen syns i gissningen.
+- **Stenbjörnen** är den utan mun, som ser mest ut som sten. Den sitter rakt framifrån, så att öronen över häcken liknar nallens. Häcken är så hög att ögonen är gömda. Bussen rullar 300 px medan häcken glider undan.
+- **Lindbladet** som landar på stenbjörnen är gult. Det gröna försvann mot trädet. Fikapausens blad är grönt.
+- **Nallens ögon** är de mjukare i vändningarna (`ogon_mjuka.py`), som i 108.
+- **Porten** har sex pelare, fyra hästar och en tom vagn, utan kusk. Den glider in från höger när bussen bromsar i slutet.
+- **Klockan** är två korta, dämpade slag och **grymtet** är sänkt och filtrerat (Openverse, CC0, se `ljud/README.md`).
+
+**Rendera om en del** (från `produktion/kritans-resa/nalle-flow/`, delarna är `vagen-in-berlin sparven sparvagnen vildsvinet fika-berlin stenbjornen slut-berlin`):
+
+```bash
+bash ../../../verktyg/rendera-plats.sh bash rendera-berlin.sh snabb stenbjornen
+```
+
+```bash
+bash ../../../verktyg/rendera-plats.sh bash satt-ihop-berlin.sh text
+```
+
+`BYGGT=1` före `bash rendera-berlin.sh` hoppar över bygget, `rendera-berlin.sh tider` skriver bara tiderna, och `satt-ihop-berlin.sh ljud text` byter bara ljudet. Introt: `cd intro && PLATS=berlin bash ../../../../verktyg/rendera-plats.sh cargo run --release -- render --scale 0.5 -o ../film/intro-berlin.mp4`.
+Ändrade bilder: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, sedan `python3 klipp-berlin.py` i `produktion/kritans-resa/stopp/`.
 
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
@@ -27,11 +60,11 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 2 · Lager, djur och saker | ✅ gjorda. Flow-bilderna behålls (Sanna 2026-12-27), resten ser hon i förhandsvisningen | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen vinkar med klippet `arm`, som finns | |
 | 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
-| 5 · Ljud | inte börjat. `fagel-pip`, `pling`, `glimt`, `prassel-lov` finns. Vildsvinets grymt och spårvagnens klocka söks på Openverse | |
-| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+| 5 · Ljud | lagt utan röst. **Ingen har lyssnat än** | `nalle-flow/ljud/bygg-berlin.py`, [`ljud/README.md`](ljud/README.md) |
+| 6 · Förhandsvisning | inte renderad än, väntar på renderplats. Granskad på stillbilder, 6 i sekunden runt beröringarna | |
 
 ## Kort
 
@@ -234,8 +267,8 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 ## Att göra
 
 1. ~~Sannas svar på manuset.~~ Godkänt 27/12.
-2. **Bilder:** listan i [`bildlista.md`](bildlista.md). Prompterna skrivs efter 124:s.
-3. **Bygget:** en ny `berlin.rs` efter `paris.rs`. Spårvagnen är ett eget lager som rör sig längs skenorna.
+2. ~~Bilder.~~ Klara, se [`bildlista.md`](bildlista.md).
+3. **Förhandsvisningen:** bygg om, rendera, sätt ihop och granska, se "Var bygget står" i LÄGE.
 4. **Röst**, efter ett ja om krediter. Kan spelas in samma dag som 129.
 
 ## Regelkoll
@@ -250,4 +283,5 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - Fikapausens tre saker har glidit förbi utan namn: munken på bodens disk, lindens blad, häcken vid sparvens grop. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Ingen målad björnstaty och ingen gubbe i trafikljuset: båda är skyddade. ✅
 - Malin efter handlingen: 07, 14, 20 och 42 kommer 0,6 s in. ✅
-- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt spårvagnen bredvid bussen, vildsvinets tryne i lövhögen och bladet som landar på björnens huvud.
+- Inget går genom något, kollat på täta stillbilder 27/12: sparvens hopp och sandbad, spårvagnen in och ut på rälsen, trynet i lövhögen, öronen över häcken, nallens vinkning och bladet på björnens huvud. ✅
+- **Inte kollat än:** skarvarna mellan delarna, det gula bladet och de högre sparvhuvudena i rörelse, `qa-film.sh` och hela ljudet (ingen har lyssnat).

@@ -8,19 +8,20 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*).
 
-**Filmen är byggd i fframes**, och en hel förhandsvisning utan röst finns (5:04, Malins rader som text, halv skala): `film/avsnitt-127-forhandsvisning-text.mp4`. Den är **inte uppladdad** på feedbacksidan än. **Kräver Sannas ja:** rösten (krediter), slutrenderingen, commit och uppladdning.
+**Filmen är byggd i fframes**, och en hel förhandsvisning utan röst finns (5:04, Malins rader som text, halv skala): `film/avsnitt-127-forhandsvisning-text.mp4`. Den ligger som kortet `127` under Att granska sedan 27/12 kl. 11.02, utan de fem rättningarna nedan. `qa-film.sh` anmärker bara på 3,2 s stillbild vid 1:04, där Globen gömmer sig bakom husen (rättning 4). **Kräver Sannas ja:** rösten (krediter), slutrenderingen, commit och uppladdning.
 
 **Regler från Sanna 27/12 om djuren:** bävern ska ha två öron (*"bäver need 2 ears"*), och ingen vit kant alls får synas inne i djuren (*"make inner white lines thinner mre seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Bara den tunna kritlinjen mellan delarna är kvar, och ytterkanten runt hela djuret. I 127 klipps varje del utan vit kant, och delarnas vita siluetter ritas längst bak bakom hela djuret, så att regeln håller i varje pose. Den simmande bävern i fikapausen görs ur dockan. Provbilderna: `dockor/koltrast/prov.jpg` och `dockor/baver/prov.jpg`.
 
 I filmen är det kollat i vila, i sång, när bävern går, sitter, simmar och slår med svansen.
 
-**Väntar på ett bygge (pausat 27/12 kl. 10.32, disken var full, managersessionen säger till):** fyra rättningar finns i `stopp/src/stockholm.rs` men är varken byggda, testade eller renderade.
+**Väntar på ett bygge (pausat 27/12 kl. 10.32, disken var full, managersessionen säger till):** rättningarna 1–4 finns i `stopp/src/stockholm.rs` men är varken byggda, testade eller renderade.
 1. Bävern följer hällen ner i vattnet, den hängde i luften ett ögonblick.
 2. Globen har åkt ur fönstret före bäverstoppet, den syntes som en gloria bakom nallens huvud (`GLOB_BORT`).
 3. Rad 22 kommer 0,5 s efter svansplasket, den kom samtidigt.
 4. En glimt på Globen medan den gömmer sig bakom husen, så att bilden inte är helt still i 3 s.
+5. Nallens mjukare ögon i vändningarna (raden `ogon_mjuka.pa(L)` i `nalle-flow/lagg-pa-stockholm.py`, Sanna 27/12). Gäller alla delar med nallen, så **alla sju renderas om**.
 
-Gör så här: minst 20 GB ledigt (`df -h .` direkt före), bygg med `cargo build --release` i `stopp/` och sedan i `nalle-flow/fika/`, utan egna miljövariabler, kör testerna `sth_` och `hjulen_pa_marken` i `stopp/`, rätta `FIKA` om fikan stannar på den, rendera `globen bavern fika-stockholm farjan`, sätt ihop, titta på bäverns väg ner i vattnet (6 bilder/s) och skarvarna, kör `qa-film.sh` och ladda upp kortet: `python3 verktyg/feedback.py video 127 <filmen> --namn "127 Bussen till Stockholm"`.
+Gör så här: minst 20 GB ledigt (`df -h .` direkt före), bygg med `cargo build --release` i `stopp/` och sedan i `nalle-flow/fika/`, utan egna miljövariabler, kör testerna `sth_` och `hjulen_pa_marken` i `stopp/`, rätta `FIKA` om fikan stannar på den, rendera alla sju delarna i halv skala, sätt ihop, titta på bäverns väg ner i vattnet (6 bilder/s) och skarvarna, kör `qa-film.sh` och ladda upp kortet: `python3 verktyg/feedback.py video 127 <filmen> --namn "127 Bussen till Stockholm"`.
 
 **Mina val, som Sanna inte har sagt något om:**
 
@@ -73,7 +74,7 @@ En enda del renderas om med delens namn sist (`rendera-stockholm.sh snabb bavern
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. Globen eller Stadshuset vid stopp 2? (Byggt med Globen.)
-3. Bilderna gjordes utan angiven modell, troligen Nano Banana 3 i stället för 2.1 (se [`bildlista.md`](bildlista.md)). Ska något göras om?
+3. ~~Ska bilderna som gjordes utan angiven modell (troligen Nano Banana 3) göras om?~~ Nej, Sanna 27/12: *"nej de ser bra ut"*. Alla 15 behålls.
 4. Får rösten spelas in? Fem tagningar, 1 842 tecken med taggar och radbrytningar (1 324 utan taggarna), räknat som 124.
 
 ## Status
@@ -85,7 +86,7 @@ En enda del renderas om med delens namn sist (`rendera-stockholm.sh snabb bavern
 | 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
 | 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är gjord. **Ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-stockholm.py` |
-| 6 · Förhandsvisning | ⏳ version 1 renderad 2026-12-27, inte uppladdad. Fyra rättningar väntar på ett bygge, se LÄGE | kommandona i LÄGE |
+| 6 · Förhandsvisning | ⏳ version 1 renderad 2026-12-27, kortet `127` under Att granska. **Väntar på Sanna.** Fem rättningar väntar på ett bygge, se LÄGE | kommandona i LÄGE |
 
 ## Kort
 

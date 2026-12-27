@@ -35,9 +35,9 @@ pub fn sparvar<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let en = |x: f64, y: f64, sk: f64, f: f64, luft: f64| -> Svgr<'a> { let mut p = vila(Djur::Sparv, t + f); for d in ["ben", "ben-bort"] { p.v.push((d, 18. * luft)); } p.v.push(("vinge", -12. * luft)); let bl = [liv + 3.4 + f, liv + 5.1 + 0.6 * f].iter().map(|b| (1. - (t - b).abs() / 0.13).max(0.)).fold(0., f64::max);
         fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({sk:.4}) translate({} {})", -SPARV_FOT[0], -SPARV_FOT[1])}>{S.with(|s| s.be_fri(1. - bl, [-1., 12.], &p, ctx))}</g>) };
     // tre hopp längs marken in bakom häckens högra kant
-    let sk = 0.19; let (x0, x1) = (k.mitt[0] + w / 2. + 190., k.mitt[0] + 0.30 * w); let v = (u / 1.35).clamp(0., 1.) * 3.; let hel = v.floor().min(2.); let b = ((v - hel) / 0.75).clamp(0., 1.); let luft = (PI * b).sin();
+    let sk = 0.25; let (x0, x1) = (k.mitt[0] + w / 2. + 190., k.mitt[0] + 0.30 * w); let v = (u / 1.35).clamp(0., 1.) * 3.; let hel = v.floor().min(2.); let b = ((v - hel) / 0.75).clamp(0., 1.); let luft = (PI * b).sin();
     let x = x0 + (x1 - x0) * (hel + mjuk(b)) / 3.; let upp = |a: f64| { let q = ((u - a) / 0.5).clamp(0., 1.); mjuk(q) + 0.10 * (PI * q).sin() };
     // uppe: bara huvudet och bröstet över häcken
-    let titt = |x: f64, a: f64, sk: f64, f: f64| if u < a { Svgr::empty() } else { en(x, topp + 1000. * sk * (1.0 - 0.52 * upp(a)) + 12., sk, f, 0.) };
+    let titt = |x: f64, a: f64, sk: f64, f: f64| if u < a { Svgr::empty() } else { en(x, topp + 1000. * sk * (1.0 - 0.65 * upp(a)) + 12., sk, f, 0.) };
     fframes::svgr!(<g>{if u < 1.35 { en(x, mark - 62. * luft, sk, 0., luft) } else { Svgr::empty() }}{titt(k.mitt[0] + 0.22 * w, 1.6, sk, 0.)}{titt(k.mitt[0] - 0.08 * w, 2.5, 0.92 * sk, 0.8)}{titt(k.mitt[0] - 0.33 * w, 3.1, 0.96 * sk, 1.7)}</g>)
 }

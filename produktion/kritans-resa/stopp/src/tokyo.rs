@@ -191,7 +191,7 @@ impl StoppFilm {
         }
     }
     /// fågelns fötter i lagret (rakt av grenen), och om den visar ryggen
-    fn hopp(&self, t: f64) -> ([f64; 2], bool) { let tt = &self.t; let k = self.stopp.kliv; let h1 = tt.kliv[0] + 0.15; let h2 = h1 + 0.95; let (a, b) = ((t - h1) / 0.34, (t - h2) / 0.34); let x = self.lag_x + k * (1. - 0.5 * mjuk(a) - 0.5 * mjuk(b)); let hop = |u: f64| if (0. ..1.).contains(&u) { 4. * u * (1. - u) } else { 0. }; ([x, GREN_Y - 22. * (hop(a) + hop(b))], b < 0.5) }
+    fn hopp(&self, t: f64) -> ([f64; 2], bool) { let tt = &self.t; let k = self.stopp.kliv; let h1 = tt.kliv[0] + 0.15; let h2 = h1 + 0.95; let (a, b) = ((t - h1) / 0.34, (t - h2) / 0.34); let x = self.lag_x + k * (1. - 0.5 * mjuk(a) - 0.5 * mjuk(b)); let hop = |u: f64| if (0. ..1.).contains(&u) { 4. * u * (1. - u) } else { 0. }; ([x, GREN_Y + 4. + 0.15 * (x - self.lag_x) - 22. * (hop(a) + hop(b))], b < 0.5) }
     /// riggens punkt i bildens px (helbild), utan delarnas egna vridningar
     pub(crate) fn to_px(&self, djur: Djur, t: f64, p: [f64; 2]) -> [f64; 2] {
         let (q, rs, _) = self.to_lage(djur, t); if matches!(djur, Tag | Trad) { return Prov::i_bild([q[0] - self.s(t) + p[0], p[1]]); }
@@ -281,7 +281,8 @@ impl StoppFilm {
                 let (kx, ky) = (x0 + GREN_X, GREN_YB); let landa = { let h1 = tt.kliv[0] + 0.49; 0.7 * (bump(t, h1, 0.5) + bump(t, h1 + 0.95, 0.5)) + 0.6 * bump(t, tt.nick + 0.2, 1.1) }; let v = 0.45 * vind(t, 0.8) - landa; let (rx, ry) = (kx + 0.5 * GREN_B, ky - 0.4 * GREN_B / GREN.1);
                 let (_, rygg) = self.hopp(t); let fagel = if !syns { Svgr::empty() } else if rygg { let h = FAGELRYGG_H; let vik = 3. * (TAU * 0.6 * (t - tt.vem)).sin(); let g = t - tt.pop; let _ = g; fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) rotate({vik:.2})", q[1])}>{bild(FAGEL_RYGG, 0., FAGELRYGG_NED, h, false, ctx)}</g>) } else { docka("fagel", &l) };
                 let form = ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image href={im.href()} x={kx - GREN_B / 2.} y={ky - GREN_B / GREN.1} width={GREN_B} height={GREN_B / GREN.1} preserveAspectRatio="none" />));
-                fframes::svgr!(<g>{i(BUSKAR, -260., 640., 170., 0.)}{i(BUSKE, 760., 640., 150., 0.)}<rect x={x0 + 60. - 2.5 * bw} y="792" width={5. * bw} height="22" fill="url(#pner)" />{mur}<g transform={format!("rotate({v:.3} {rx:.1} {ry:.1})")}>{Svgr::from(form)}{fagel}</g></g>)
+                fframes::svgr!(<g>{i(BUSKAR, -260., 640., 170., 0.)}{i(BUSKE, 760., 640., 150., 0.)}<rect x={x0 + 60. - 2.5 * bw} y="792" width={5. * bw} height="22" fill="url(#pner)" />{mur}<g transform={format!("rotate({v:.3} {rx:.1} {ry:.1})")}>{Svgr::from(form)}{fagel}</g>
+                    <clipPath id="to-hus"><rect x={x0 + 300.} y="0" width="2600" height="598" /></clipPath><g clip-path="url(#to-hus)">{bild(HUSRAD, x0 + 1440., 800., 620., false, ctx)}</g></g>)
             }
             Trad => {
                 let b = blom(tt.namn); let u = t - b.regn; let pust = 1.6 * bump(t, b.regn, 2.2) + 0.7 * bump(t, b.regn + 2.4, 2.6); let rosa = mjuk((t - b.regn - 1.) / 6.);

@@ -9,6 +9,7 @@ class Klipp:
     def __init__(s,f,w=640,h=360):
         p=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-vf',f'scale={w}:{h}:flags=lanczos','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE); s.b=[]; s.egna=None
         while len(x:=p.stdout.read(w*h*3))==w*h*3: s.b.append(cv2.imencode('.png',np.frombuffer(x,np.uint8).reshape(h,w,3),[cv2.IMWRITE_PNG_COMPRESSION,1])[1])
+        assert s.b, f'{f} går inte att läsa (tömd av iCloud?)'
         s.shape=(len(s.b),h,w,3)
     def __len__(s): return len(s.b)
     def __getitem__(s,i):
@@ -25,7 +26,7 @@ def lager(v,*a):
     return L.nalle(*a)
 YUV=np.array([[65.481,128.553,24.966],[-37.797,-74.203,112.],[112.,-93.786,-18.214]])/255      # smpte170m, som lagg-pa.py kodar
 W,H=1920,1080; BYTS=('buss-1','buss-3','slut-tur')
-delen=lambda v:(lager_satt(v),L.klart(N.delen(del_) if L is not N else L.DELAR[del_.replace('-','_')]))[1]
+delen=lambda v:(lager_satt(v),L.klart(dict(N.delen(del_) if L is not N else L.DELAR[del_.replace('-','_')])))[1]
 def lager_satt(v):
     for x,y in v.items(): setattr(L,x,y)
 PL=[None,-1]

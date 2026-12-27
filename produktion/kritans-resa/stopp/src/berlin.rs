@@ -100,7 +100,7 @@ pub const STENBJORNEN: Stopp = Stopp { djur: "stenbjorn", x: 1150., kliv_d: 2.5,
 fn fran_pop(t: &mut Tider, d: f64) { for v in [&mut t.pop, &mut t.namn, &mut t.handl, &mut t.m_handl, &mut t.k2, &mut t.harm, &mut t.m_harm, &mut t.k3] { *v += d; } senare(t, d); }
 fn avfard(t: &mut Tider, d: f64) { t.tut += d; t.gas = t.gas.map(|v| v + d); t.aker += d; t.slut += d; }
 /// nallens tysta närbild, björnen i halvbild med 1,5 s tystnad, sedan stenen: (klippet till närbilden, rad 44, lövet släpper, lövet har landat, rad 45)
-pub(crate) fn bjornen(t: &Tider) -> [f64; 5] { let sten = t.m_harm + R43 + 1.5; [sten, sten + 0.4, t.k3 + 0.2, t.k3 + 3., t.k3 + 0.8] }
+pub(crate) fn bjornen(t: &Tider) -> [f64; 5] { let sten = t.m_harm + R43 + 1.5; [sten, sten + 0.4, t.k3 + 0.1, t.k3 + 2.2, t.k3 + 0.8] }
 /// spårvagnen glider ut åt vänster: från, till
 fn ut(t: &Tider) -> [f64; 2] { [t.hejda - 0.05, t.hejda + 3.3] }
 /// spårvagnens två pling vid handlingen, och gnistan
@@ -304,7 +304,7 @@ pub fn blad_ligger<'a>(x: f64, y: f64, h: f64, fritt: f64, v: f64, ctx: &FFrames
     let (w, platt) = (h * LINDBLAD.1, 0.42 + 0.58 * fritt); let sk = if fritt < 0.5 { fframes::svgr!(<ellipse cx={x + 3.} cy={y + 2.} rx={0.42 * w} ry={0.07 * w} fill="#3C465C" opacity={0.34 * (1. - 2. * fritt)} />) } else { Svgr::empty() };
     fframes::svgr!(<g>{sk}{Svgr::from(ctx.get_image(LINDBLAD.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({:.2}) scale(1 {platt:.3}) rotate({:.1} 0 {:.1})", v + 5. * (1. - fritt), 68. * (1. - fritt), -h / 2.)} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)))}</g>)
 }
-pub const BLAD_H: f64 = 62.;
+pub const BLAD_H: f64 = 86.;
 /// 0–1: sparven flaxar i sanden, i två omgångar
 fn badar(tt: &Tider, t: f64) -> f64 { fonster(t, tt.handl + 0.15, tt.handl + 1.35, 0.2).max(fonster(t, tt.handl + 1.75, tt.k2 - 0.25, 0.2)) }
 fn ruskar(tt: &Tider, t: f64) -> f64 { fonster(t, tt.k2 + 0.1, tt.k2 + 1.1, 0.15) }

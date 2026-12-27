@@ -10,6 +10,7 @@ def laget(d,namn,kt,t):
     if g is None or g[6] or not (g[4] or g[7]) or t<d['ute']: return g
     i,k,M,sk,vrid,c,_,lyft,m=g; return i,k,M+240,sk,vrid,(c[0]+240,c[1]+240),240,lyft,m
 L.laget=laget
+import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 DJUR=dict(sparven='sparv',sparvagnen='sparvagn',vildsvinet='vildsvin',stenbjornen='stenbjorn'); FORE=dict(sparvagnen='sparven',vildsvinet='sparvagnen')          # stenbjörnen kommer efter fikapausen
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/berlin-{n}.txt').read())}
 vand=lambda T:T['tut']+2.5
@@ -44,6 +45,6 @@ def delen(n):
     if n=='sparven': d['glad']+=[(b,b+1.2)]
     if n=='stenbjornen':
         # lutar sig fram mot öronen, blir glad vid poppet, och vinkar i sin egen närbild (42). Vinkar en gång till vid hej då, fast björnen är av sten (46)
-        d['klipp']=[d['klipp'][0],(T['vem']-.6,titta('buss-1',T['vem']-.6,.9,4.2),'klipp'),(h,L.vinka(h+.15),'klipp'),(b,titta('buss-3',b,2.6,3.7),'klipp'),(T['hejda']-.35,L.vinka(T['hejda']-.25),'mjuk'),(v,bortat(v),'mjuk')]
+        d['klipp']=[d['klipp'][0],(T['vem']-.6,titta('buss-1',T['vem']-.6,.9,4.2),'klipp'),(h,L.vinka(h+.15),'klipp'),(b,titta('buss-3',b,2.6,3.7,T['hejda']-1.8,4.9),'klipp'),(T['hejda']-.35,L.vinka(T['hejda']-.25),'mjuk'),(v,bortat(v),'mjuk')]
         d.update(glad=[(T['pop']+.1,a),(T['nick'],T['hejda']+1.8)],bryn=[(T['vem']-.3,'hapen'),(T['pop']+.2,'glad'),(a,'av')],blink=[T['vem']+2.2,h+1.6,b+1.5])
     return d

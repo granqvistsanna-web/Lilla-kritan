@@ -7,16 +7,16 @@ Listan visar vad manuset kräver, och vad som är valt. Prompterna står längre
 | 1 | Djur, förlaga och dockark | karpen i profil åt vänster, orange och vit: kropp, stjärtfena, munnen stängd och gapande | ✅ förlaga a, ark v1 (`dockor/karp/`). Skäggtömmarna är bortplockade, de såg ut som tänder. Munnen ritas i kod |
 | 2 | Djur, två bilder | två karpar till, uppifrån snett: en röd och vit, en gul med svarta fläckar | ✅ `tva-v1`, sedda uppifrån (`lager/karp-vit.png`, `karp-gul.png`) |
 | 3 | Djur, förlaga och dockark | glasögonfågeln i profil åt vänster och bakifrån: kropp, huvud, stjärt, ett ben. Olivgrön med ljus buk. Ringen runt ögat ritas i kod | ✅ förlaga a, ark v1, rygg v1 (`dockor/fagel/`, `lager/fagel-rygg.png`) |
-| 4 | Fikapausen | den lilla karpen som simmar | ☐ |
+| 4 | Fikapausen | den lilla karpen som simmar | ✅ karpdockan ur 1 i liten storlek (`karpliten`), ingen egen bild |
 | 5 | Bakgrund | ljus vårhimmel, låg trädrand, grå gata. Speglas skarvfritt | ✅ v1 (`lager/tokyo.jpg`) |
-| 6 | Lager | låga hus i mörkt trä, runda klippta buskar, stenmuren, gatlyktan | ☐ |
-| 7 | Lager | dammen med näckrosblad, den röda bron, tallen klippt i tussar | ☐ |
-| 8 | Lager | ett fönster med ett fat med en risboll | ☐ |
-| 9 | Tåget | det vita tåget med lång nos och blå rand, nosen för sig och två vagnar. Banvallen, perrongen med tak | ☐ |
-| 10 | Lager | muren med den ensamma grenen med några rosa blommor | ☐ |
+| 6 | Lager | låga hus i mörkt trä, runda klippta buskar, stenmuren, gatlyktan | ✅ husraden v1 (utan skorstenar och spjälstaket), buskarna, muren och lyktan v2 |
+| 7 | Lager | dammen med näckrosblad, den röda bron, tallen klippt i tussar | ✅ v1 |
+| 8 | Lager | ett fönster med ett fat med en risboll | ✅ v1. Fatet med risbollen står i `lager/rishus.png`, husradens mittersta hus med dörren utbytt mot fönstret |
+| 9 | Tåget | det vita tåget med lång nos och blå rand, nosen för sig och två vagnar. Banvallen, perrongen med tak | ✅ tåget v2 (vit dörr, bälgar mellan vagnarna), perrongen med tak v2. Banvallen ritas i kod |
+| 10 | Lager | muren med den ensamma grenen med några rosa blommor | ✅ grenen v2 (lång fri bit där fågeln hoppar). Den kommer fram bakom ett hus, så att den avsågade änden inte syns |
 | 11 | Körsbärsträden | ett rosa träd i två storlekar, grenen i närbild, ett blomblad i tre vinklar, den rosa marken | ✅ träden: andra omgången v2, första omgången var blanka ballonger. Kvisten ur första arket, blombladen och marken ur det andra |
-| 12 | Slutet och introt | en röd papperslykta, slät, och raden av lyktor. Också ikonen | ☐ |
-| 13 | Fikapausen | risbollen, tallen, bron | ☐ |
+| 12 | Slutet och introt | en röd papperslykta, slät, och raden av lyktor. Också ikonen | ✅ v1, en rund och en smal lykta. Raden sätts ihop i kod |
+| 13 | Fikapausen | risbollen, tallen, bron | ✅ v2. Kritans detaljstreck: `lager/detaljstreck.json` |
 | 14 | Kod | bubblorna, fågelns ögonring, tågets fart, blomregnet, vinden i grenarna | |
 | 15 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt | |
 | 16 | Miniatyr | karpen stor, rosa grenar upptill | ☐ |

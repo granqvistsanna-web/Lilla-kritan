@@ -316,7 +316,7 @@ Inga tider är flyttade: samma repliker, samma effekter, samma längd.
 6. **"Rosa dinon lyfter en liten bit"** → "åker upp en liten bit", bara om repliken ändå spelas in om.
 7. **Flytta gungbrädan 2–3 m från klippan**, om den blekare klippan inte räcker. Det rör den delade dalen och går genom sessionen för enhetlig design.
 
-## Sannas punkt 26/12 (rättat i koden, inte renderat)
+## Sannas punkt 26/12 (renderat 27/12: `dinorna-gungar-omg8.mp4`)
 
 **0:34, "more seamless transition between scenes".** Förut klippte filmen från rosa dinon på stocken till rosa dinon i gräset, vänd åt andra hållet, med en frukt som redan låg på plats. Nu händer allt i bild:
 

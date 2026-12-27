@@ -20,9 +20,19 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 - **Introts karta** saknade Japan. Öarna är inlagda i en egen kopia (`varldskarta-tokyo.jpg`), som Madagaskar i 123.
 - **Tågets signal och svisch** är byggda ur vårt eget bibliotek (`ljud/README.md`). Openverse tog inte emot fler sökningar 27/12.
 
-**Ingen vit kant inne i djuren** (Sanna 27/12: *"make animal inner white rims more seamless"*, hon valde *"Ingen vit kant alls"*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Så är det löst: delarna klipps utan vit kant, och varje dels vita siluett ligger längst bak med samma vridning (`dockor/bygg.py`, `to_docka` i `stopp/src/tokyo.rs`). Kontroll: `dockor/karp/prov.jpg` och `dockor/fagel/prov.jpg`, i vila och i rörelsens två ytterlägen. Bilderna är inte gjorda än. Den lilla karpen i fikapausen och djuren i återblicken är samma dockor. De två andra karparna och fågeln bakifrån är en bild var, beställda med bara en ytterkant.
+**Ingen vit kant inne i djuren** (Sanna 27/12: *"make animal inner white rims more seamless"*, hon valde *"Ingen vit kant alls"*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Så är det löst: delarna klipps utan vit kant, och varje dels vita siluett ligger längst bak med samma vridning (`dockor/bygg.py`, `to_docka` i `stopp/src/tokyo.rs`). Kontroll: `dockor/karp/prov.jpg` och `dockor/fagel/prov.jpg`, i vila och i rörelsens två ytterlägen. Båda är sedda 27/12: ingen vit linje inne i djuren. Den lilla karpen i fikapausen och djuren i återblicken är samma dockor. De två andra karparna och fågeln bakifrån är en bild var, beställda med bara en ytterkant.
 
-**Bilderna, 27/12:** görs i Google Flow med `Nano Banana 2.1` (Sanna: *"sluta använda 3 du måste använda modell 2.1"*), 0 krediter, två jobb åt gången. De tre första jobben gick på Nano Banana 3, som var verktygets förval när `model` saknades, och stoppades med *"We noticed some unusual activity"*. Vad som är klart och valt står i `bildlista.md`. **Byggena:** disken blev full 27/12 kl. 10.32, så inget byggs förrän huvudsessionen säger till och 20 GB är ledigt. Därför är blomregnet inte provat i bild än.
+**Bilderna är klara (27/12 kl. 11.15):** 2 dockor, bakgrunden och 31 lager, se `kontaktark.jpg` och valen i `bildlista.md`. De är gjorda i Google Flow med `Nano Banana 2.1` (Sanna: *"sluta använda 3 du måste använda modell 2.1"*), 0 krediter. De tre första jobben gick på Nano Banana 3, som var verktygets förval när `model` saknades, och stoppades med *"We noticed some unusual activity"*. Miniatyren är inte gjord.
+
+**Val i bilderna:** karpens skäggtömmar är borta (de såg ut som tänder). Risbollen står i `lager/rishus.png`, husradens mittersta hus med dörren utbytt mot ett öppet fönster. Den ensamma grenen kommer fram bakom ett hus på andra sidan muren, så att den avsågade änden inte syns.
+
+**Bygget väntar.** Disken blev full 27/12 kl. 10.32, och 104, 106, 107 och resa-mixen ska ut först. Huvudsessionen säger till. Då gäller: bara `cargo build --release` i `stopp/` genom `rendera-plats.sh`, minst 20 GB ledigt, och inget fikabygge utan nytt besked. **Sanna vill se blomregnet så fort det går.** Ordningen då:
+1. `cp avsnitt/129-bussen-till-tokyo/lager/detaljstreck.json produktion/kritans-resa/stopp/tokyo-detaljer.json`, sedan `python3 klipp-tokyo.py` i `stopp/` (alla lager, dockorna, fikans konturer och måtten ur `lager/matt.json`).
+2. Bygg `stopp/`. `tokyo.rs` är ändrad sedan den kompilerades senast (tätare blomregn, grenens lutning, huset bakom muren).
+3. Stillbilder och en kort provbit av stopp 4, ca 14–32 s in i delen. Titta, rätta, visa Sanna.
+4. `python3 avsnitt/129-bussen-till-tokyo/intro/bygg.py` och `TOKYO` i `nalle-flow/intro/src/lib.rs`. Sedan fikan, slutet, ljudet och förhandsvisningen med text.
+
+**Inte kontrollerat än:** inget är sett i en scen, ingen har lyssnat på ljudet, och nallens mjukare ögon (Sanna 27/12, påslagna i `lagg-pa-tokyo.py`) är inte sedda i den här filmen.
 
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
@@ -35,11 +45,11 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat. Listan står i [`bildlista.md`](bildlista.md), prompterna skrivs när manuset är godkänt | |
+| 2 · Lager, djur och saker | ✅ gjorda 27/12, inte provade i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte inspelad. **Fråga före krediter** | `rost-*.txt` |
 | 5 · Ljud | inte börjat. `blubb-3` och `-4` (CC0), `tag-tjoff`, `sus`, `fagel-pip`, `pling` finns. Lyssna på `tag-tjoff` först: tåget ska susa, inte tuffa | |
-| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+| 6 · Förhandsvisning | scenerna är skrivna i fframes som 124 men inte byggda med bilderna än. Väntar på klartecken att bygga | `stopp/src/tokyo*.rs`, `slut_tokyo.rs`, `nalle-flow/rendera-tokyo.sh` |
 
 ## Kort
 

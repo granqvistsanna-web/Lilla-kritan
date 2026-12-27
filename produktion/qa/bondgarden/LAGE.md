@@ -122,7 +122,7 @@ Fynden: 31 fel, 64 finputsar och 25 förbättringar (ett fel i mixen visade sig 
 | Film | Går ut | Rättat (fel / finputs) | Kvar | Rendera om | Titta först på |
 |---|---|---|---|---|---|
 | [116](116.md) | 5 jan i mixen, 24 jan själv | 1 / 5 | Hundens hand, svarta flisor | 0:44,6–0:49,8 till mixen, hela scenen till 24 jan | 0:45–0:49, tittut 2:18 |
-| [Mix](mix-9.md) | 5 jan 12:00, **utkast 13 uppladdat 27/12** (utan Gissa blomman, jublet efter pusslen helt): https://youtu.be/PHH1R1E2pCQ. Utkast 12 och den gamla är privata | 2 / 3, utkast 12 | Fler inslag per mellanrum (förbättring) | Klar | Skarvarna 0:08, 39:41 och 40:14 |
+| [Mix](mix-9.md) | **Offentlig sedan 27/12 kl. 09:55** (var 5 jan), utkast 13 (utan Gissa blomman, jublet efter pusslen helt): https://youtu.be/PHH1R1E2pCQ. Utkast 12 och den gamla är privata | 2 / 3, utkast 12 | Fler inslag per mellanrum (förbättring) | Klar | Skarvarna 0:08, 39:41 och 40:14 |
 | [090](090.md) | 10 jan 12:00 | 9 / 9 | Höet 2:23, åsnan 2:28 | Hela, sv, en, de, pl och shorten 090-1 | 3:02,7, hon fälls med traktorn |
 | [093](093.md) | 16 jan 12:00 | 5 / 10, och vägens blink troligen | Höet framför hönan | Hela, sv, en, de och pl. Godnattmixen byggs om | Vägen 1:19, 2:02, 2:26. Ladan 2:29 |
 | [121](121.md) | 20 jan 12:00 (gamla utseendet är schemalagt) | 1 / 7 | Sannas ja (kort 121-ny, Att granska). Ljudet är inte avlyssnat | **Klar 26/12 kväll**, `avsnitt-121.mp4` med ljud och kort, kontrollerad i bild | Cirkeln 1:50,6–1:52,5 |

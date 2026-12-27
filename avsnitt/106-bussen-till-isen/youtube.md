@@ -2,7 +2,7 @@
 
 **Schemalagd på YouTube 22 jan 2027 kl. 12:00:** https://youtu.be/SwUgzA8AdDE (uppladdad 2026-12-25).
 
-Fil: `film/avsnitt-106-forhandsvisning.mp4` (4:46), byt till slutfilmen och kontrollera längden. Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
+Fil: `film/avsnitt-106-forhandsvisning.mp4` (4:46), byt till slutfilmen och kontrollera längden. **Använd nu `produktion/kritans-resa/nalle-flow/film/avsnitt-106-ogon.mp4`** (27/12): samma ljud och längd (8594 rutor), nallens mjukare ögon i vändningarna och ingen dubbel nalle i övertoningarna. Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma.png`.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur manuset. Uppladdad på Sannas ord 2026-12-25 (*"Ladda upp alla fyra"*). Ingen sång, så texten kallar den aldrig en sång.
 

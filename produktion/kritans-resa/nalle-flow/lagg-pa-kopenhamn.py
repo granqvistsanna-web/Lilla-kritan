@@ -10,6 +10,7 @@ def laget(d,namn,kt,t):
     if g is None or g[6] or not (g[4] or g[7]) or t<d['ute']: return g
     i,k,M,sk,vrid,c,_,lyft,m=g; return i,k,M+240,sk,vrid,(c[0]+240,c[1]+240),240,lyft,m
 L.laget=laget
+import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 DJUR=dict(masen='mas',cykeln='cykel',svanen='svan',bron='bro'); FORE=dict(cykeln='masen',svanen='cykeln')          # bron kommer efter fikapausen
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/kopenhamn-{n}.txt').read())}
 vand=lambda T:T['tut']+2.5

@@ -24,6 +24,8 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Ingen vit kant inne i djuren (Sanna 2026-12-27, *"make animal inner white rims more seamless"*, "Ingen vit kant alls"):** bara den tunna kritlinjen skiljer delarna åt, och ytterkanten runt hela djuret är kvar, som katten i 124. Varje del finns utan kant (`cut/<djur>-<del>.png`) och med hel kant (`…-kant.png`). Scenen ritar först hela djuret med kant och sedan alla delar utan kant ovanpå, så vitt syns bara utanför djuret, också när det rör sig. Den vilande svanens vinge är lite större, så att den täcker bandet där den vita kanten satt. Ungarna hade ingen inre kant. Proven i vila och ytterlägen: [`dockor/mas/prov.jpg`](dockor/mas/prov.jpg), [`dockor/svan/prov.jpg`](dockor/svan/prov.jpg).
 
+**Nallens mjukare ögon** i vändningarna är påslagna med en rad i `lagg-pa-kopenhamn.py` (`ogon_mjuka.pa(L)`, från 108).
+
 **Inte kollat:**
 - Ingen har lyssnat på ljudet. Det är mixat efter ljudkartans dB-tal.
 - Replikernas längder är skattade ur stavelserna (`langder.py`). Tiderna flyttar sig när rösten finns.
