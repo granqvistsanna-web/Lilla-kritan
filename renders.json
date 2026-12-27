@@ -1,14 +1,6 @@
 {
- "at": 1798351002,
+ "at": 1798351017,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/gard",
-   "vad": "render",
-   "koad": 1798309652,
-   "start": 1798309907,
-   "slut": 1798309947,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/stenar-till-frukten --en",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798350824,
-   "start": 1798350929
+   "start": 1798350929,
+   "slut": 1798351017,
+   "kod": 0
   }
  ]
 }
