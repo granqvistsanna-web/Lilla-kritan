@@ -1,5 +1,5 @@
 {
- "at": 1798408537,
+ "at": 1798408678,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -10,14 +10,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798406405
-  },
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798406456,
-   "start": 1798406582,
-   "slut": 1798406906,
-   "kod": 0
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
@@ -135,7 +127,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798407960,
-   "start": 1798408321
+   "start": 1798408321,
+   "slut": 1798408677,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-rom.sh",
