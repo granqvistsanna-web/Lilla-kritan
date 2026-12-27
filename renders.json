@@ -1,14 +1,6 @@
 {
- "at": 1798363062,
+ "at": 1798363191,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/stopp",
-   "vad": "sätter ihop",
-   "koad": 1798360798,
-   "start": 1798360828,
-   "slut": 1798361502,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/stopp",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798361950,
-   "start": 1798361951
+   "start": 1798361951,
+   "slut": 1798363191,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/stopp",
