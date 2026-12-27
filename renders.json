@@ -1,5 +1,5 @@
 {
- "at": 1798393156,
+ "at": 1798393208,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-snabb-2.mp4",
@@ -29,20 +29,14 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798390538,
-   "start": 1798393155
+   "start": 1798393155,
+   "slut": 1798393207,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
    "vad": "render",
    "koad": 1798391209
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798391423,
-   "start": 1798391439,
-   "slut": 1798391439,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
