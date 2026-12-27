@@ -1,5 +1,5 @@
 {
- "at": 1798382993,
+ "at": 1798383000,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t",
@@ -82,7 +82,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798378924,
-   "start": 1798382872
+   "start": 1798382872,
+   "slut": 1798383000,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -135,14 +137,6 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798381367
-  },
-  {
-   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/film/avsnitt-077-qa3.mp4",
-   "vad": "render",
-   "koad": 1798381529,
-   "start": 1798381665,
-   "slut": 1798382141,
-   "kod": 0
   },
   {
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning-text.mp4",
