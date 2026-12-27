@@ -28884,9 +28884,10 @@
    "i-koden"
   ],
   "note": "this doesnt look great, maybe carry it another way",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277252102,
-  "render": "2026-12-26 09:15"
+  "render": "2026-12-26 09:15",
+  "fixedAt": 1798388109355
  },
  "6rk1ju3wbzmy48555d": {
   "ep": "dinoland-4-dal",
@@ -28907,9 +28908,10 @@
    "i-koden"
   ],
   "note": "polish poisiton lion",
-  "fixed": false,
+  "fixed": true,
   "at": 1798277875590,
-  "render": "2026-12-26 09:00"
+  "render": "2026-12-26 09:00",
+  "fixedAt": 1798388109355
  },
  "1crutghg14my4899bq": {
   "ep": "dinoland-3-dal",
