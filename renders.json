@@ -1,5 +1,5 @@
 {
- "at": 1798373584,
+ "at": 1798373618,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
@@ -147,6 +147,11 @@
    "text": "produktion/da2/hel.py",
    "vad": "kort bit",
    "koad": 1798373583
+  },
+  {
+   "text": "avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh",
+   "vad": "render",
+   "koad": 1798373617
   }
  ]
 }
