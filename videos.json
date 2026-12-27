@@ -25333,5 +25333,13 @@
   "file": "produktion/youtube/mix/resa-mix/resa-mix-utkast-2.mp4",
   "status": "granska",
   "name": "Resa med bussen (mix), utkast 2"
+ },
+ "MIX-9-utkast-13": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/MIX-9-utkast-13-1227-0739.mp4",
+  "duration": 3151.2,
+  "rendered": "2026-12-27 07:47 (Utkast 12 utan Gissa blomman (11:27). 52:31, allt annat är samma bilder och ljud. Utkast 12 ligger schemalagt på YouTube 5 januari.)",
+  "file": "produktion/youtube/mix/mix-9/mix-9-utkast-13.mp4",
+  "status": "granska",
+  "name": "Mix på bondgården, utkast 13"
  }
 }
