@@ -1,5 +1,5 @@
 {
- "at": 1798407970,
+ "at": 1798407981,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -134,7 +134,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-rom.sh",
    "vad": "render",
-   "koad": 1798407649
+   "koad": 1798407649,
+   "start": 1798407981
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
