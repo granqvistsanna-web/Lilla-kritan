@@ -1,14 +1,6 @@
 {
- "at": 1798361538,
+ "at": 1798361561,
  "jobb": [
-  {
-   "text": "rendera-kopenhamn.sh",
-   "vad": "render",
-   "koad": 1798359648,
-   "start": 1798359693,
-   "slut": 1798359777,
-   "kod": 0
-  },
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/stopp",
    "vad": "render",
    "koad": 1798361535,
-   "start": 1798361536
+   "start": 1798361536,
+   "slut": 1798361560,
+   "kod": 1
   }
  ]
 }
