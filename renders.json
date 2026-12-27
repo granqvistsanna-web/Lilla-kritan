@@ -1,5 +1,5 @@
 {
- "at": 1798350917,
+ "at": 1798350930,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/gard",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/090-leoparden-stadar-stallet-i-boken/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798350824
+   "koad": 1798350824,
+   "start": 1798350929
   }
  ]
 }
