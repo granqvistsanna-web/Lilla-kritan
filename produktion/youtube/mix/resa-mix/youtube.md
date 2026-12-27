@@ -1,6 +1,6 @@
 # YouTube – Resa med nallen (mixen av Kritans resa)
 
-**Offentlig på YouTube sedan 27 dec 2026 kl. 12:45:** https://youtu.be/ClEwED6OHsQ (utkast 4). De gamla, https://youtu.be/ejnt8f_s4VE och https://youtu.be/WPkts_qOK4U, är privata.
+**Offentlig på YouTube sedan 27 dec 2026 kl. 12:45:** https://youtu.be/ClEwED6OHsQ (utkast 4). De gamla, https://youtu.be/ejnt8f_s4VE och https://youtu.be/WPkts_qOK4U, är privata. Titel och miniatyr bytta från "Resa med bussen" till "Resa med nallen" 27 dec (Sannas val: bara titel och miniatyr, filmens intro säger fortfarande "Resa med bussen").
 
 Fil: `resa-mix-utkast-4.mp4` (26:33). Miniatyr: `thumbnail/miniatyr-strimma.png`. Målgrupp: Gjort för barn.
 
