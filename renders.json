@@ -1,5 +1,5 @@
 {
- "at": 1798493625,
+ "at": 1798493626,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -138,6 +138,12 @@
    "vad": "render",
    "koad": 1798493557,
    "start": 1798493572
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken",
+   "vad": "render",
+   "koad": 1798493625,
+   "start": 1798493625
   }
  ]
 }
