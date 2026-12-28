@@ -1,5 +1,5 @@
 {
- "at": 1798484743,
+ "at": 1798484770,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -13,14 +13,6 @@
    "start": 1798477407,
    "slut": 1798483112,
    "kod": 143
-  },
-  {
-   "text": "produktion/da2/intro/rendera.mjs",
-   "vad": "render",
-   "koad": 1798477371,
-   "start": 1798478693,
-   "slut": 1798478782,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -87,7 +79,9 @@
    "text": "dela_mina.py",
    "vad": "render",
    "koad": 1798478881,
-   "start": 1798482670
+   "start": 1798482670,
+   "slut": 1798484769,
+   "kod": 0
   },
   {
    "text": "dela_mina.py",
