@@ -234,5 +234,5 @@ for (const r of RADER) r.d = +(r.d + (SLAG[r.id] || 0)).toFixed(3);
 // ordtider (whisper ord för ord, 2026-11-27): bollen stannar på "där", gunganden vippar på "gung". Mät om om en tagning byts.
 // Engelska (Shanny, 2026-12-04): början av "there" och "rock" ur pauserna i filerna (silencedetect −32 dB), whisper ord för ord som kontroll.
 // Polska (Julia, 2026-12-16): början av "o!" ur pauserna i filerna (silencedetect −32 dB, whisper ord för ord som kontroll); "Buju" i 16b och 46 likaså.
-export const DAR = DE ? null : PL ? { '19': 2.25, '20': 1.33, '24': 2.19 } : EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.93, '20': 1.51, '24': 2.95 };   // sv: tagning v2 8/12
-export const GUNG = DE ? null : PL ? { '16b': [0.07, 0.65], '46': [0.90, 1.60] } : EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.05, 0.32], '46': [1.80, 2.77] };
+export const DAR = DE ? { '19': 3.27, '20': 1.69, '24': 2.73 } : PL ? { '19': 2.25, '20': 1.33, '24': 2.19 } : EN ? { '19': 2.93, '20': 1.69, '24': 3.04 } : { '19': 2.93, '20': 1.51, '24': 2.95 };   // sv: tagning v2 8/12
+export const GUNG = DE ? { '16b': [0.07, 0.54], '46': [1.73, 2.90] } : PL ? { '16b': [0.07, 0.65], '46': [0.90, 1.60] } : EN ? { '16b': [0.05, 0.49], '46': [1.42, 2.74] } : { '16b': [0.05, 0.32], '46': [1.80, 2.77] };
