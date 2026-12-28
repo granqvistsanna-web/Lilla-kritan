@@ -1,5 +1,5 @@
 {
- "at": 1798417516,
+ "at": 1798417518,
  "jobb": [
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
-   "koad": 1798417515
+   "koad": 1798417515,
+   "start": 1798417515
   }
  ]
 }
