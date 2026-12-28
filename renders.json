@@ -1,5 +1,5 @@
 {
- "at": 1798423997,
+ "at": 1798423999,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
-   "koad": 1798423996
+   "koad": 1798423996,
+   "start": 1798423997
   }
  ]
 }
