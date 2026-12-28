@@ -1,5 +1,5 @@
 {
- "at": 1798420432,
+ "at": 1798420443,
  "jobb": [
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
-   "koad": 1798420427
+   "koad": 1798420427,
+   "start": 1798420442
   }
  ]
 }
