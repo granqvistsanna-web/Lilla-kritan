@@ -1,14 +1,6 @@
 {
- "at": 1798463060,
+ "at": 1798463086,
  "jobb": [
-  {
-   "text": "rendera-tokyo.sh",
-   "vad": "render",
-   "koad": 1798459416,
-   "start": 1798460123,
-   "slut": 1798460358,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798462020,
-   "start": 1798463059
+   "start": 1798463059,
+   "slut": 1798463086,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
