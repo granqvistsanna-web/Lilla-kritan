@@ -1,19 +1,11 @@
 {
- "at": 1798416527,
+ "at": 1798416530,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
    "koad": 1798415418,
    "start": 1798415418,
-   "slut": 1798415581,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
-   "vad": "kort bit",
-   "koad": 1798415426,
-   "start": 1798415426,
    "slut": 1798415581,
    "kod": 0
   },
@@ -125,7 +117,9 @@
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798416415,
-   "start": 1798416415
+   "start": 1798416415,
+   "slut": 1798416528,
+   "kod": 0
   },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
