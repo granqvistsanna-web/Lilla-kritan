@@ -1,5 +1,5 @@
 {
- "at": 1798461180,
+ "at": 1798461191,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-djungel.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798460544
+   "koad": 1798460544,
+   "start": 1798461190
   },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
