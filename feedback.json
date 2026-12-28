@@ -29549,9 +29549,10 @@
   "sec": 95,
   "tags": [],
   "note": "improve transition bird neck",
-  "fixed": false,
+  "fixed": true,
   "at": 1798406019010,
-  "render": "2026-12-27 21:15 (förhandsvisning utan röst, Malins rader som text, halv skala)"
+  "render": "2026-12-27 21:15 (förhandsvisning utan röst, Malins rader som text, halv skala)",
+  "fixedAt": 1798449539275
  },
  "vgmwah1dp4my6ciq5l": {
   "ep": "130",
@@ -29559,9 +29560,10 @@
   "sec": 169,
   "tags": [],
   "note": "improve drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1798406035689,
-  "render": "2026-12-27 21:15 (förhandsvisning utan röst, Malins rader som text, halv skala)"
+  "render": "2026-12-27 21:15 (förhandsvisning utan röst, Malins rader som text, halv skala)",
+  "fixedAt": 1798449539275
  },
  "doxpjaxo1hmy6zcawu": {
   "ep": "137",
