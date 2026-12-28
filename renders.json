@@ -1,5 +1,5 @@
 {
- "at": 1798491293,
+ "at": 1798491335,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798489100,
    "start": 1798489100,
    "slut": 1798489432,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798489312,
-   "start": 1798489313,
-   "slut": 1798489320,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-k",
    "vad": "render",
    "koad": 1798491029,
-   "start": 1798491029
+   "start": 1798491029,
+   "slut": 1798491335,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
