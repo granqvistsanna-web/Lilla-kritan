@@ -1,5 +1,5 @@
 {
- "at": 1798446448,
+ "at": 1798446721,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
@@ -147,6 +147,11 @@
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798446448
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798446720
   }
  ]
 }
