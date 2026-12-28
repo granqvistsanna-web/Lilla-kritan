@@ -1,14 +1,6 @@
 {
- "at": 1798417376,
+ "at": 1798417462,
  "jobb": [
-  {
-   "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
-   "vad": "kort bit",
-   "koad": 1798416415,
-   "start": 1798416415,
-   "slut": 1798416528,
-   "kod": 0
-  },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798417365,
-   "start": 1798417365
+   "start": 1798417365,
+   "slut": 1798417461,
+   "kod": 0
   },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
