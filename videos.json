@@ -26812,5 +26812,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
   "status": "granska",
   "name": "106 The Bus to the North Pole (engelska)"
+ },
+ "091-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/091-pl-1229-0021.mp4",
+  "duration": 268.4,
+  "rendered": "2026-12-29 00:22 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-pl.mp4",
+  "status": "klar",
+  "name": "091 Piesek buduje plac zabaw (polska)"
  }
 }
