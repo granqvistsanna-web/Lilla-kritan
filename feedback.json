@@ -29810,9 +29810,10 @@
   "sec": 22,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798446191414,
-  "render": "2026-12-28 07:48 (förhandsvisning utan röst, Malins rader som text, halv skala. 28/12: gåsens kackel inlagt)"
+  "render": "2026-12-28 07:48 (förhandsvisning utan röst, Malins rader som text, halv skala. 28/12: gåsens kackel inlagt)",
+  "fixedAt": 1798460444685
  },
  "17dr3g5w6umy70g3fa": {
   "ep": "136",
