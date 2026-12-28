@@ -1,5 +1,5 @@
 {
- "at": 1798421145,
+ "at": 1798421218,
  "jobb": [
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
@@ -7,14 +7,6 @@
    "koad": 1798420266,
    "start": 1798420282,
    "slut": 1798420382,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
-   "vad": "kort bit",
-   "koad": 1798420313,
-   "start": 1798420314,
-   "slut": 1798420372,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
    "koad": 1798421125,
-   "start": 1798421125
+   "start": 1798421125,
+   "slut": 1798421218,
+   "kod": 0
   },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
