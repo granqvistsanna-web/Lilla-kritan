@@ -1,14 +1,6 @@
 {
- "at": 1798446276,
+ "at": 1798446278,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798424870,
-   "start": 1798424870,
-   "slut": 1798424975,
-   "kod": 0
-  },
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798446110,
-   "start": 1798446275
+   "start": 1798446275,
+   "slut": 1798446277,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
