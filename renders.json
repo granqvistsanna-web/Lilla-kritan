@@ -1,5 +1,5 @@
 {
- "at": 1798459308,
+ "at": 1798459320,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798458567
+   "koad": 1798458567,
+   "start": 1798459319
   },
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
