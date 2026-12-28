@@ -1,5 +1,5 @@
 {
- "at": 1798462570,
+ "at": 1798462817,
  "jobb": [
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798458896,
    "start": 1798459754,
    "slut": 1798460153,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-djungel.sh",
-   "vad": "sätter ihop",
-   "koad": 1798459306,
-   "start": 1798459847,
-   "slut": 1798460118,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798461422,
-   "start": 1798461873
+   "start": 1798461873,
+   "slut": 1798462816,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
