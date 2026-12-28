@@ -1,14 +1,6 @@
 {
- "at": 1798493482,
+ "at": 1798493486,
  "jobb": [
-  {
-   "text": "produktion/ljud-original/roster/alfabet/abc-vaska-k",
-   "vad": "render",
-   "koad": 1798491029,
-   "start": 1798491029,
-   "slut": 1798491335,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
@@ -101,7 +93,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798492425,
-   "start": 1798492425
+   "start": 1798492425,
+   "slut": 1798493485,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-indien/tagning-",
