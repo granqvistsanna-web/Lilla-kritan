@@ -1,5 +1,5 @@
 {
- "at": 1798487697,
+ "at": 1798487741,
  "jobb": [
   {
    "text": "kolla.sh",
@@ -23,14 +23,6 @@
    "koad": 1798485933,
    "start": 1798485933,
    "slut": 1798486960,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/s/film/abc-vaska-s-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798486472,
-   "start": 1798486472,
-   "slut": 1798486719,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/alfabet/abc-de/forhandsvisning-h.sh",
    "vad": "render",
    "koad": 1798487441,
-   "start": 1798487696
+   "start": 1798487696,
+   "slut": 1798487740,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
