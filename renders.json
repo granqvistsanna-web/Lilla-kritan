@@ -1,14 +1,6 @@
 {
- "at": 1798491688,
+ "at": 1798491693,
  "jobb": [
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798489463,
-   "start": 1798489463,
-   "slut": 1798489779,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798491659,
-   "start": 1798491659
+   "start": 1798491659,
+   "slut": 1798491693,
+   "kod": 0
   }
  ]
 }
