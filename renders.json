@@ -1,5 +1,5 @@
 {
- "at": 1798495225,
+ "at": 1798495232,
  "jobb": [
   {
    "text": "dela-tagning.py",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798494717
+   "koad": 1798494717,
+   "start": 1798495231
   },
   {
    "text": "okänt jobb",
