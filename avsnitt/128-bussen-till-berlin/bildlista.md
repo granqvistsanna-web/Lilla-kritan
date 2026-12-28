@@ -17,8 +17,8 @@ Allt som hör till Berlin är nytt. Bilderna är gjorda i Flow, Nano Banana 2.1,
 | 11 | Stenbjörnen | björnen i grå sten på sockel, rakt framifrån, tassarna i knät, lite mossa. Den klippta häcken | `kritans-resa-berlin-lager` 7 | ☑ björnen v2 (ingen mun, känns mest som sten), häcken v1 (rakt framifrån) |
 | 12 | Slutet och introt | porten med sex pelare. Också ikonen | `kritans-resa-berlin-lager` 8 | ☑ v2 (enkla block, ingen marklinje) |
 | 13 | Slutet och introt | de fyra hästarna och vagnen i grön koppar, utan kusk och ängel | `kritans-resa-berlin-lager` 9 | ☑ v1 |
-| 14 | Fikapausen | munken (ur bodens fat), häcken (samma som på gatan) och lindbladet (ritat i kod) | inte Flow: tjänsten spärrade kontot en stund 27/12 | ☑ `lager/rita.py` |
-| 15 | Fikapausen | sparvhuvudena i häcken: dockans huvud | samma docka som 3 |  |
+| 14 | Fikapausen | munken, kringlan (båda på ståndets tallrik) och tv-tornet, gjorda om 28/12 efter Sannas noter | `kritans-resa-berlin-fika` 1–3 | ☑ v1 av munken och kringlan, `lager/rita.py` |
+| 15 | Fikapausen | sparven som pickar på smulan: hela dockan, smulan ritas i kod | samma docka som 3 |  |
 | 16 | Kod | skenorna, trottoaren, gräsmattan, sandgropen, sanden som yr, löven som yr, gnistan på bygeln, lindbladet som singlar, solblänket på porten, sylten | `stopp/src/berlin.rs`, `stopp/src/slut_berlin.rs`, `fika/src/berlin.rs` |  |
 | 17 | Nallen | tittar, ler och vinkar (`arm`) | seriens klipp, inget nytt |  |
 | 18 | Miniatyr | vildsvinet stort i löven | ny, görs när Sanna har sett filmen | ☐ |
@@ -143,4 +143,26 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain light blue background. Draw a sheet with exactly three separate things for a toddler picture book, side by side in one row, well apart, not touching, all completely inside the picture. 1) large: one plump, soft, round, golden brown doughnut without a hole, seen straight from the side, a little wider than it is tall, with one paler cream band around the middle, a thick soft layer of white sugar on the top and one round spot of shiny red jam on its right side. 2) large: one single linden leaf seen flat from the front, clearly shaped like a heart with a soft pointed tip at the bottom and one short straight stem at the top, in fresh light green with one simple lighter middle vein and only three pairs of simple lighter side veins, soft smooth edges. 3) large: one long, low, dense, rounded hedge seen straight from the side, about twice as wide as it is tall, in fresh middle green, built of big simple soft rounded leaf shapes, with a level flat bottom. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no plate, no ground, no shadow, no animals, no faces, no text.
+```
+
+### Fikapausens saker, 28/12
+
+Nano Banana 2.1, 4:3 (tornet 3:4), 0 krediter, två förslag av varje.
+
+**Munken**
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Draw one single object, very large, centered and completely inside the picture, for a toddler picture book: one Berliner jam doughnut without a hole. The doughnut is one plump, soft, single round ball, only slightly wider than it is tall, in one even warm golden brown, NOT split, NOT sliced, no pale band around the middle, no layers, nothing like a burger or a sandwich. On top lies one thick, bright white cap of powdered sugar that covers the upper third like soft snow, one single clear shape with a wavy lower edge of about six big soft rounded bumps. In the middle of the front, below the sugar, one big round opening filled with shiny bright red strawberry jam, and the jam runs out as one short, fat, rounded drip down the front. One small soft white highlight on the jam. Large simple shapes, very few details. NO outlines, no dark contour lines, no white rim, no plate, no ground, no shadow, no face, no text. Plain flat light blue background.
+```
+
+**Kringlan**
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Draw one single object, very large, centered and completely inside the picture, for a toddler picture book: one classic big soft German pretzel (Brezel), seen exactly straight from the front, symmetrical. One thick, plump, rounded rope of dough in warm chestnut brown, thickest at the wide round bottom, crossed and twisted once in the middle, with the two thinner ends resting on the lower curve. Exactly three clear, big, open holes: two large ones side by side and one smaller one in the middle, and the plain background shows through all three. One soft lighter golden split along the thick bottom curve. About twelve big, white, simple rounded salt grains spread evenly on the dough. Large simple shapes, very few details. NO outlines, no dark contour lines, no white rim, no plate, no ground, no shadow, no face, no text. Plain flat light blue background.
+```
+
+**Tv-tornet**
+
+```prompt
+A single tall television tower for a toddler picture book, seen straight from the front, centered, the whole tower visible with space around it. Slender light warm-grey concrete shaft that flares out gently at the foot, a big round shiny silver ball two thirds of the way up with one row of small dark window squares around its middle and soft light and shade so it looks round, a small grey cylinder above the ball, and a tall thin antenna with clear red and white stripes at the very top. Simple clean shapes, soft hand-painted wax crayon and gouache texture, gentle depth, slightly darker outline in the same colors as each part, no black lines. The ball is large and chunky compared to the shaft so it reads at a glance. Plain flat light blue background, nothing else, no ground, no clouds, no text, no letters, no people, no faces.
 ```

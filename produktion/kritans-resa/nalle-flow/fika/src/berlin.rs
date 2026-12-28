@@ -24,7 +24,7 @@ pub fn sylt<'a>(t: f64, liv: f64) -> Svgr<'a> {
         <ellipse cx={x - 0.36 * b} cy={y + 0.1 * h + 0.45 * ner} rx={5. * a} ry={5. * a + 0.18 * ner} fill="#FFFFFF" opacity="0.75" /></g>)
 }
 /// solen glider över tornets kula, och kulan glittrar till: när Malin säger 34
-pub const SOLEN: f64 = 0.5;
+pub const SOLEN: f64 = 0.7;
 pub fn glittrar<'a>(t: f64, liv: f64) -> Svgr<'a> {
     let u = t - liv - 0.2; if u <= 0. { return Svgr::empty(); } let k = &SAKER[1]; let (x, y, r) = (k.mitt[0] + k.s * k.wh[0] * (KULA[0] - 0.5), k.mitt[1] + k.s * k.wh[1] * (KULA[1] - 0.5), k.s * k.wh[0] * KULA[2]);
     // en ljus strimma som följer kulans rundning från vänster till höger, en gång var tredje sekund

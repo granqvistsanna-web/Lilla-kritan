@@ -29,8 +29,8 @@ Nya fikasaker, godkända av Sanna 28/12: tv-tornet (33, 34, 54) i stället för 
 **Ändrat mot tabellen i planen, mina val:**
 - **Spårvagnen är stopp 2**, inte porten. Brandenburger Tor är i stället ikonen i introt och platsen där bussen är framme, med en egen rad om hästarna (som Stadshuset i 127). Annars hade bussen varit framme vid något den redan åkt förbi.
 - **Vildsvinet har inga ungar med sig.** Svanen i 126 har redan *"Oj! Två små ungar!"*, och de två filmerna hamnar i samma mix. De randiga ungarna är en reserv.
-- **Två rader ändrade efter källkollen:** 21 är *I Berlin bor det vildsvin!* (inte *mitt i staden*: de håller mest till i stadens skogar och utkanter), och 37 är *Här gömmer sig sparvarna.* (sparvar bor lika ofta i hus som i häckar).
-- **Ett lindblad landar på stenbjörnens huvud** när nallen har förstått att den är av sten. Bladet har då redan fått sitt namn i fikapausen.
+- **Rad ändrad efter källkollen:** 21 är *I Berlin bor det vildsvin!* (inte *mitt i staden*: de håller mest till i stadens skogar och utkanter). 37 byttes igen 28/12, när häcken blev en kringla.
+- **Ett lindblad landar på stenbjörnens huvud** när nallen har förstått att den är av sten. Malin nämner det inte.
 - Björnen nämns fem gånger, en mer än receptets fyra.
 
 **Regel för djuren (Sanna 27/12):** ingen vit kant alls inne i djuret, bara den tunna kritlinjen mellan delarna. Ytterkanten runt hela djuret är kvar (*"make animal inner white rims more seamless"*, sedan valet *"Ingen vit kant alls"*, med katten i 124 som mått). Så är det byggt här: varje del klipps helt utan vit kant, och delens vita siluett ritas bakom hela djuret med samma vridning, som i 127. Det gäller i varje pose, också när en del rör sig ut från kroppen. Den uppburrade sparven och sparvhuvudena i häcken görs ur dockan, så att inga inritade kanter följer med från Flow. Prov i viloläge och rörelsens ytterlägen: `dockor/sparv/prov.jpg` och `dockor/vildsvin/prov.jpg`. Stenbjörnen är en sak och berörs inte.
@@ -38,12 +38,12 @@ Nya fikasaker, godkända av Sanna 28/12: tv-tornet (33, 34, 54) i stället för 
 **Mina val i bygget (27/12):**
 - **Sparven** är förlaga 2, ungefär 105 px hög i fönstret (duvan i 124 var 260). Den hoppar i stället för att flyga, badar i en grop vid lindens fot och visas i närbild 4 gånger. **Vildsvinet** är förlaga 1, runt och mjukt med en liten bete.
 - **Dockorna är klippta direkt ur förlagorna**, inte ur egna dockark: förlagornas vita kant delade redan kroppen i rätt delar. Den uppburrade sparvkroppen är gjord av sparvens egen kropp.
-- **Fikapausens saker är inte från Flow.** Tjänsten spärrade kontot en stund på förmiddagen. Munken är bodens munk utan fat, häcken är gatans häck och lindbladet är ritat i kod (`lager/rita.py`).
+- **Fikapausens saker är från Flow (28/12):** munken och kringlan på ståndets tallrik och tv-tornet (`original/10–12`, klippta med `lager/rita.py`). Det gula lindbladet på stenbjörnens huvud är ritat i kod.
 - **Spårvagnens kontur är vit.** Gul syns inte på den gula vagnen, vit syns tydligt. Alla andra ord har gul kontur.
 - **Skenorna** kommer ut ur en sidogata och syns först när sparven har glidit bort bakom nallen. De slutar i en liten slinga bakom det sista huset. Den andra spårvagnen (15) är samma bild, mindre och längre bort, på ett eget spår.
 - **Vildsvinet gömmer sig bakom två buskar**, så att bara den borstiga ryggen syns i gissningen.
 - **Stenbjörnen** är den utan mun, som ser mest ut som sten. Den sitter rakt framifrån, så att öronen över häcken liknar nallens. Häcken är så hög att ögonen är gömda. Bussen rullar 300 px medan häcken glider undan.
-- **Lindbladet** som landar på stenbjörnen är gult. Det gröna försvann mot trädet. Fikapausens blad är grönt.
+- **Lindbladet** som landar på stenbjörnen är gult. Ett grönt försvann mot trädet.
 - **Nallens ögon** är de mjukare i vändningarna (`ogon_mjuka.py`), som i 108.
 - **Porten** har sex pelare, fyra hästar och en tom vagn, utan kusk. Den glider in från höger när bussen bromsar i slutet.
 - **Klockan** är två korta, dämpade slag och **grymtet** är sänkt och filtrerat (Openverse, CC0, se `ljud/README.md`).
@@ -63,7 +63,7 @@ bash ../../../verktyg/rendera-plats.sh bash satt-ihop-berlin.sh text
 
 ### Efter inspelningen av rösten
 
-**Gör inget av det här förrän alla fem tagningarna finns.** Rösten ligger i inspelningskön för 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Kl. 16.30-körningen kör `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`, som spelar in `rost-1.txt` … `rost-5.txt` en gång var, 1 891 tecken enligt `alla.py`. Spela inte in något för hand, och **ändra inte `rost-*.txt`**. En omtagning kostar krediter och kräver ett nytt ja från Sanna. Alla kommandon körs från repots rot.
+**Gör inget av det här förrän alla fem tagningarna finns.** Rösten ligger i inspelningskön för 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Kl. 16.30-körningen kör `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`, som spelar in `rost-1.txt` … `rost-5.txt` en gång var, 1 885 tecken enligt `alla.py`. Spela inte in något för hand, och **ändra inte `rost-*.txt`**. En omtagning kostar krediter och kräver ett nytt ja från Sanna. Alla kommandon körs från repots rot.
 
 **Vem gör stegen:** den schemalagda körningen `128-129-malin-28-dec`, 28/12 kl. 22.30 (Sanna 27/12: *"Ja, schemalägg"*). Andra sessioner gör dem inte. Vad den får göra beror på raden överst i LÄGE:
 - **INTE KLAR:** bara steg 1–4. Kör inte steg 5: `langder.py` ändrar fikapausens längd, och då stannar programmet för fikapausen tills `FIKA` är ändrat och allt är ombyggt. Skriv här att rösten är delad och stanna där, avsnittets session gör resten.
@@ -153,7 +153,7 @@ bash verktyg/qa-film.sh avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhands
 **12. Byt filmen i kortet** och uppdatera LÄGE, Status och Regelkoll här.
 
 ```bash
-python3 verktyg/feedback.py video 128 avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4 --status granska --namn "Bussen till Berlin" --not "förhandsvisning med Malins röst, lyssna på Berlin, Brandenburger Tor, spårvagn, vildsvin och lindblad"
+python3 verktyg/feedback.py video 128 avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4 --status granska --namn "Bussen till Berlin" --not "förhandsvisning med Malins röst, lyssna på Berlin, Brandenburger Tor, spårvagn, vildsvin och kringla"
 ```
 
 Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till slutrenderingen renderas även introt om, utan `--scale 0.5`.
@@ -161,7 +161,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 **Frågor till Sanna:**
 1. ~~Är manuset godkänt?~~ Ja, 27/12.
 2. ~~Går det bra att porten kommer sist?~~ Ja, godkänt med manuset.
-3. ~~Får rösten spelas in?~~ Ja, 27/12 (*"Spela in rösten för 128 och 129 också 28 dec"*, via huvudsessionen): fem tagningar, 1 891 tecken enligt `alla.py`, en gång var.
+3. ~~Får rösten spelas in?~~ Ja, 27/12 (*"Spela in rösten för 128 och 129 också 28 dec"*, via huvudsessionen): fem tagningar, 1 885 tecken enligt `alla.py`, en gång var.
 
 ## Status
 
@@ -170,7 +170,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ gjorda. Flow-bilderna behålls (Sanna 2026-12-27), resten ser hon i förhandsvisningen | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen vinkar med klippet `arm`, som finns | |
-| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 891 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
+| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 885 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | lagt utan röst. **Ingen har lyssnat än** | `nalle-flow/ljud/bygg-berlin.py`, [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | ✅ klar utan röst 27/12, 4:49. Granskad med täta bilder runt beröringarna och alla skarvar, `qa-film.sh` utan anmärkning. Väntar på Malins röst | `film/avsnitt-128-forhandsvisning-text.mp4` |
 
@@ -184,7 +184,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | sparven, spårvagnen, vildsvinet, stenbjörnen |
-| **Fikapausens saker (3)** | munken (hur det känns), lindbladet (vad som växer), häcken (var djuren är) |
+| **Fikapausens saker (3)** | munken (hur det känns), tv-tornet (hur det ser ut), kringlan (vem som får smaka) |
 | **Stora ögonblicket** | nallen ser två runda öron som sina egna och vinkar till en björn som inte vinkar tillbaka: den är av sten |
 | **Kärna** | Allt som ser levande ut är inte det, och det får man skratta åt |
 | **Barnet övar på** | fyra nya ord, levande och av sten, gult, och att vinka |
@@ -246,7 +246,7 @@ Inga djur syns här, inga skenor och inte porten.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: trottoaren under en lind. En låg häck, en liten bod med randigt tak och ett fat med en munk på disken, och en grop med torr sand vid trädets fot. **En liten brun stjärt vippar upp ur gropen.** Bussen bromsar | – | |
+| helbild: trottoaren under en lind. En låg häck, en liten bod med randigt tak och en kafékvinna bakom disken med en munk och en kringla på fat, och en grop med torr sand vid trädets fot. **En liten brun stjärt vippar upp ur gropen.** Bussen bromsar | – | |
 | klipp: detalj på stjärten, som vippar | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: sparven hoppar upp ur gropen, två små hopp åt vänster | – | små hopp (`smasteg`, mycket lågt) |
 | sparven poppar | 06 *En sparv!* | `pop`, `fagel-pip` |
@@ -255,7 +255,7 @@ Inga djur syns här, inga skenor och inte porten.
 | klipp: helbild. Sparven nickar, nallen ler | 10 *Hej då, sparven!* | `fagel-pip`, `nalle-hejda-1` (−6,3) |
 | tut, gatan glider | 11 *Vi åker vidare!* | `leksakstut-2` |
 
-Häcken, munken och lindens blad finns i bilden hela stoppet men nämns inte, de är fikapausens saker. Sparven är liten, ungefär en tredjedel av duvan i 124, och flyger inte. Nummer 09 är tomt, som i 124.
+I boden står kafékvinnan (samma som i 126) bakom disken med munken och kringlan på varsitt fat (Sanna 28/12: *"add cafekvinna"*). De är fikapausens saker, så Malin nämner dem inte. Sparven är liten, ungefär en tredjedel av duvan i 124, och flyger inte. Nummer 09 är tomt, som i 124.
 
 ### Stopp 2, spårvagnen, `rost-2`
 
@@ -297,16 +297,16 @@ Vildsvinet är runt och mjukt i formen, med små öron och små betar som knappt
 | | 25 *Vill du fika och lära dig mer om Berlin, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
 | **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **turkos rullgardin**, kritan ritar munken: rund, med socker på och en prick sylt i sidan | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **turkos rullgardin**, kritan ritar munken: rund, på ett fat, med florsocker i vågor och en klick röd sylt mitt på (Sanna 28/12: *"better drawing"*) | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | munken fylls i | 30 *En munk!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| en droppe röd sylt tittar fram ur sidan. Nallen slickar sig om munnen | 31 *Munken är mjuk och full av sylt.* | `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar lindbladet, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| lindbladet fylls i | 33 *Ett lindblad!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| bladet vänder sig sakta, så att hjärtformen syns tydligt | 34 *Bladet ser ut som ett hjärta.* | `nalle-wow-2` (−8,6) |
-| **ljusblå rullgardin**, kritan ritar häcken, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| häcken fylls i | 36 *En häck!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla sparven hoppar in i häcken**, och två små huvuden till tittar ut | 37 *Här gömmer sig sparvarna.* | `fagelkvitter` (lågt) |
+| syltdroppen blir längre. Nallen slickar sig om munnen | 31 *Munken är mjuk och full av sylt.* | `nalle-nojd-2` (−18,2) |
+| **lila rullgardin**, kritan ritar tv-tornet med den runda kulan och den randiga antennen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| tornet fylls i | 33 *Ett högt torn!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| solen glider över kulan, som glittrar | 34 *Kulan glittrar i solen.* | `glimt`, `nalle-wow-2` (−8,6) |
+| **ljusblå rullgardin**, kritan ritar kringlan med saltkorn, på ett fat, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| kringlan fylls i | 36 *En kringla!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| en smula lossnar och lägger sig bredvid fatet. **Den lilla sparven hoppar fram och pickar på den** (inget ligger i näbben) | 37 *Sparven får en smula.* | `tass` ×3, `fagel-pip` (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -333,7 +333,7 @@ Stenbjörnen är en enkel sittande björn med tassarna i knät, omålad, på en 
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Spårvagnen står på sina skenor.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Sparven.* · 50 *Spårvagnen.* · 51 *Vildsvinet.* · 52 *Stenbjörnen.* · 53 *Munken.* · 54 *Lindbladet.* · 55 *Och häcken.*
+48 *Oj, vad mycket vi har sett!* · 49 *Sparven.* · 50 *Spårvagnen.* · 51 *Vildsvinet.* · 52 *Stenbjörnen.* · 53 *Munken.* · 54 *Tornet.* · 55 *Och kringlan.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -352,9 +352,9 @@ Hästarna på porten är statyer och ritas som en enkel grupp. Figuren som står
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-berlin/`. 62 rader, 1 891 tecken med taggar och radbrytningar enligt `alla.py` (ca 1 314 utan), och ungefär 96 s tal.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-berlin/`. 62 rader, 1 885 tecken med taggar och radbrytningar enligt `alla.py` (ca 1 314 utan), och ungefär 96 s tal.
 
-Lyssna särskilt på *Berlin* (betoning på *lin*), *Brandenburger Tor* (tyskt uttal: *brandenburger tår*), *spårvagn*, *vildsvin* och *lindblad*.
+Lyssna särskilt på *Berlin* (betoning på *lin*), *Brandenburger Tor* (tyskt uttal: *brandenburger tår*), *spårvagn*, *vildsvin* och *kringla*.
 
 ## De sanna sakerna
 
@@ -366,8 +366,8 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 | 14, 15 | spårvagnarna i Berlin är gula och har en klocka | Wikipedia om Berlins spårvagnar, tyska spårvägsförordningen (signalen är en ton eller en klocka) |
 | 20, 21 | vildsvin bökar med trynet, och det finns vildsvin i Berlin | Berlins senat: de håller mest till i stadens skogar och utkanter och tar sig in via grönområden. Därför inte *mitt i staden* |
 | 31 | berlinermunken är fylld med sylt | svenska recept (kan också ha vaniljkräm). *Mjuk* är mitt ord |
-| 34 | lindens blad är hjärtformade, och linden är Berlins vanligaste gatuträd | Wikipedia om skogslind, Datawrapper om Berlins gatuträd |
-| 37 | sparvar håller till i täta häckar och buskar | Natural History Museum. De häckar lika ofta i hus, därför *gömmer sig* |
+| 34 | tv-tornet i Berlin har en kula av rostfritt stål, och solen blänker i den | allmänt känt, ingen källa kollad 28/12 |
+| 37 | sparvar pickar smulor vid kaféer | allmänt känt, ingen källa kollad 28/12 |
 | 44 | det finns gamla björnar av sten i Berlin | Bärenbrunnen vid Werderscher Markt, 1928, i tuffsten (materialet bara ur en sökträff) |
 | 45 | björnen är Berlins vapendjur | delstaten Berlins sida om vapnet |
 | 56b | fyra hästar drar vagnen högst upp på porten | berlin.de om Brandenburger Tor |
@@ -388,7 +388,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - En sann sak vid varje stopp, se tabellen. ✅
 - Stenbjörnen avslöjas inte före stopp 4, och porten syns bara i introt och slutet. ✅
 - Sparven och vildsvinet har inte varit med i någon tidigare resa eller något tidigare förslag (grisen är 108:s, duvan 124:s). Tokyo får en annan liten fågel. ✅
-- Fikapausens tre saker har glidit förbi utan namn: munken på bodens disk, lindens blad, häcken vid sparvens grop. ✅
+- Fikapausens tre saker har glidit förbi utan namn: munken och kringlan på bodens disk. Tornet syns först i fikapausen, sedan bakom husen i återblicken. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Ingen målad björnstaty och ingen gubbe i trafikljuset: båda är skyddade. ✅
 - Malin efter handlingen: 07, 14, 20 och 42 kommer 0,6 s in. ✅
 - Inget går genom något, kollat på täta stillbilder 27/12: sparvens hopp och sandbad, spårvagnen in och ut på rälsen, trynet i lövhögen, öronen över häcken, nallens vinkning och bladet på björnens huvud. ✅

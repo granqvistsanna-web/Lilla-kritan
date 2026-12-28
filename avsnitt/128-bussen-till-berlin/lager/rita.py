@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
-"""128, fikapausens tre saker (python3 lager/rita.py): munken och kringlan ur Flow-bilderna original/10-munk.jpeg och 11-kringla.jpeg (28/12), och lindbladet ritat i kod som en slät kritform (Flow var spärrat 27/12). -> munk-fika.png och kringla-fika.png (på ståndets tallrik), lindblad.png, lindblad-fika.png"""
-import json
+"""128, fikapausens saker (python3 lager/rita.py): munken, kringlan och tv-tornet ur Flow-bilderna original/10-munk.jpeg, 11-kringla.jpeg och 12-torn.jpeg (28/12), och lindbladet ritat i kod som en slät kritform (Flow var spärrat 27/12). -> torn-fika.png, munk-fika.png och kringla-fika.png (på ståndets tallrik), lindblad.png"""
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; r = np.random.default_rng(128)
 def beskar(im): return im.crop(im.getchannel('A').getbbox())
-def klipp(fil, hal=0, tat=0):          # en sak på ljusblå slät botten (Flow 28/12): bottnen är det som hänger ihop med kanten, plus hål större än `hal` px. Kanten får färgen inifrån
+def klipp(fil, hal=0, tat=0, bred=1000):          # en sak på ljusblå slät botten (Flow 28/12): bottnen är det som hänger ihop med kanten, plus hål större än `hal` px. Kanten får färgen inifrån
     J = np.asarray(Image.open(H / 'original' / fil).convert('RGB')).astype(float); d = np.linalg.norm(J - np.median(np.r_[J[:12].reshape(-1, 3), J[-12:].reshape(-1, 3)], 0), axis=2)
     lab, n = nd.label(d < 38); yta = nd.sum(np.ones_like(d), lab, range(1, n + 1)); ut = np.isin(lab, [lab[0, 0]] + ([1 + q for q in range(n) if yta[q] > hal] if hal else []))
     m = nd.binary_opening(~ut, iterations=3); m = lab_storst(m); m = nd.binary_closing(np.pad(m, 60), iterations=tat)[60:-60, 60:-60] if tat else m; inne = nd.binary_erosion(m, iterations=6); m = nd.binary_erosion(m, iterations=2); _, (y, x) = nd.distance_transform_edt(~inne, return_indices=True)
     rgb = np.where(inne[..., None], J, J[y, x]); im = beskar(Image.fromarray(np.dstack([rgb, np.clip((nd.gaussian_filter(m.astype(float), 1.4) - .5) * 1.8 + .5, 0, 1) * 255]).clip(0, 255).astype(np.uint8)))
-    return im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+    return im.resize((bred, round(im.height * bred / im.width)), Image.LANCZOS) if bred else im
 def lab_storst(m): lab, n = nd.label(m); return lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
 def pa_fat(fil, ut, bred, ner, **k):          # saken på ståndets tallrik (nedre delen av fat.png), `bred` px av tallrikens 961 och `ner` px ner bakom kanten: samma bild i fikapausen och på disken
     im = klipp(fil, **k); f = Image.open(H / 'fat.png').convert('RGBA'); t = f.crop((0, 441, f.width, f.height)); m = im.resize((bred, round(bred * im.height / im.width)), Image.LANCZOS)
     b = Image.new('RGBA', (f.width, m.height - ner + t.height)); b.alpha_composite(m, ((f.width - bred) // 2, 0)); b.alpha_composite(t, (0, m.height - ner)); b.save(H / ut, optimize=True); print(ut, b.size, 'saken', m.size)
 def munk(): pa_fat('10-munk.jpeg', 'munk-fika.png', 690, 16, tat=30)
+def torn():          # tv-tornet (28/12, i stället för lindbladet), utan fat. Antennen, halsen och skaftet görs knubbigare rad för rad, så att kritans linje får plats i dem. Kulan är orörd
+    im = klipp('12-torn.jpeg', bred=0); a = np.asarray(im).astype(float); h, w = a.shape[:2]; b = np.array([np.ptp(np.nonzero(r)[0]) if r.any() else 0 for r in a[..., 3] > 128]); kula = np.nonzero(b > .72 * w)[0]; r = w / 2; my = (kula[0] + kula[-1]) / 2; hals = next(y for y in range(h) if b[y] > .25 * w)
+    c = np.array([np.nonzero(q)[0].mean() if q.any() else w / 2 for q in a[..., 3] > 128]); p = np.pad(a, ((0, 0), (60, 60), (0, 0))); ut = np.zeros_like(p); x = np.arange(w + 120)
+    for y in range(h):
+        k = 1. if abs(y - my) < r - 3 else 2.1 if y < hals else 1.45; src = (x - (w / 2 + 60)) / k + c[y] + 60 if k > 1 else x.astype(float)
+        al = np.interp(src, x, p[y, :, 3]); ut[y] = np.stack([*[np.interp(src, x, p[y, :, q]) for q in range(3)], al], 1)
+    im = beskar(Image.fromarray(ut.clip(0, 255).astype(np.uint8))); im = im.resize((round(im.width * 900 / im.height), 900), Image.LANCZOS); im.save(H / 'torn-fika.png', optimize=True); print('torn', im.size)
 def kringla(): pa_fat('11-kringla.jpeg', 'kringla-fika.png', 700, 14, hal=3000)
 def blad(namn='lindblad', botten=(150, 187, 84), morkt=(112, 152, 62), ljust=(206, 224, 140), skaft=(126, 156, 66)):
     r = np.random.default_rng(128); W, h = 900, 1040; q = lambda s: nd.gaussian_filter(r.normal(0, 1, (h, W)), s); korn = q((1.1, 2.2)); korn /= korn.std(); fl = q(38); fl /= fl.std()
@@ -34,6 +40,4 @@ def blad(namn='lindblad', botten=(150, 187, 84), morkt=(112, 152, 62), ljust=(20
     c = np.array(botten, float) + ljus[..., None] * np.array([26, 20, 14.]) + korn[..., None] * 2.6; skugga = np.clip((ljus < -.42) * 1. , 0, 1); skugga = nd.gaussian_filter(skugga, 14) * (korn > -.9); c = c * (1 - .28 * skugga[..., None]) + np.array(morkt, float) * .28 * skugga[..., None]
     n = (nerv * (.82 + .16 * np.clip(korn, -1.5, 1)))[..., None]; c = c * (1 - n) + np.array(ljust, float) * n; st = stjalk * (1 - form); c = c * (1 - st[..., None]) + (np.array(skaft, float) + korn[..., None] * 4) * st[..., None]
     kant = np.clip(np.maximum(form, stjalk) * 1.15 - .06 * (korn > 1.2), 0, 1); im = beskar(Image.fromarray(np.dstack([c, kant * 255]).clip(0, 255).astype(np.uint8))); im.save(H / f'{namn}.png', optimize=True)
-    if namn != 'lindblad-gront': return          # det gula singlar ner på stenbjörnen; det gröna är fikapausens
-    s = beskar(im.rotate(-json.loads((H / 'matt.json').read_text())['BLAD_SNED'], expand=True, resample=Image.BICUBIC)); s.save(H / 'lindblad-fika.png', optimize=True); print('blad', im.size, s.size)
-if __name__ == '__main__': munk(); kringla(); blad('lindblad-gront'); blad('lindblad', (240, 200, 66), (214, 164, 44), (252, 232, 150), (186, 140, 48))
+if __name__ == '__main__': munk(); torn(); kringla(); blad('lindblad', (240, 200, 66), (214, 164, 44), (252, 232, 150), (186, 140, 48))

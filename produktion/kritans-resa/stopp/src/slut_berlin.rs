@@ -206,7 +206,7 @@ impl Video for SlutBerlin {
         let k = self.kamera(t); let xb = buss_x(t); let (hopp, nos) = gung(t);
         let buss = if topp(t) { Svgr::empty() } else { self.ute.rita_buss(k, t, Bussen { x: xb as f32, hopp: hopp as f32, nos: nos as f32, rull: xb as f32 }, self.nallen(t), ctx) };
         let c = self.ute.nalle_px(k, xb as f32); let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]); let fro = (t * 6.).floor() as i64 % 97 + 1;
-        let varlden = if topp(t) { self.toppen(t, ctx) } else { fframes::svgr!(<g>{self.bakgrund(t, k, ctx)}{if t < ORD[5] { self.spar(k) } else { Svgr::empty() }}<g filter="url(#boil-slut)">{self.framme(t, k, ctx)}{if t < K_TOPP { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g></g>) };
+        let varlden = if topp(t) { self.toppen(t, ctx) } else { fframes::svgr!(<g>{self.bakgrund(t, k, ctx)}{self.staden(t, k, ctx)}{if t < ORD[5] { self.spar(k) } else { Svgr::empty() }}<g filter="url(#boil-slut)">{self.framme(t, k, ctx)}{if t < K_TOPP { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g></g>) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
             <defs>{tona_in()}{defs()}{vagnkontur()}
