@@ -1,5 +1,5 @@
 {
- "at": 1798462562,
+ "at": 1798462565,
  "jobb": [
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -161,6 +161,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798462362
+  },
+  {
+   "text": "produktion/youtube/bilderbok-outro --en",
+   "vad": "sätter ihop",
+   "koad": 1798462562
   }
  ]
 }
