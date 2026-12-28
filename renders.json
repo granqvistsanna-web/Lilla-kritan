@@ -1,5 +1,5 @@
 {
- "at": 1798418803,
+ "at": 1798418882,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -126,6 +126,11 @@
    "vad": "kort bit",
    "koad": 1798418801,
    "start": 1798418801
+  },
+  {
+   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
+   "vad": "kort bit",
+   "koad": 1798418882
   }
  ]
 }
