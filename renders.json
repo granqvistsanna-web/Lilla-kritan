@@ -1,14 +1,6 @@
 {
- "at": 1798416418,
+ "at": 1798416475,
  "jobb": [
-  {
-   "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
-   "vad": "kort bit",
-   "koad": 1798415084,
-   "start": 1798415084,
-   "slut": 1798415372,
-   "kod": 0
-  },
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
    "koad": 1798416364,
-   "start": 1798416365
+   "start": 1798416365,
+   "slut": 1798416474,
+   "kod": 0
   },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
