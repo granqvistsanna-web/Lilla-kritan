@@ -79,3 +79,7 @@ Bokstavsnamn som hörs som själva bokstaven (Ghé → G, Eff → F, Dé → D e
 - Klipp: ljudnivån i originaltagningen vid varje snitt, pauslängden vid snitten och ljudpartierna i misstänkta filer.
 - `qa-uttal.py` kördes inte, den gäller bara tyska och polska. Dess gränser för avklippt början, slut och hack användes i stället. Många svaga flaggor är andning eller rumsljud.
 - Kontrollerna hittar inte fel betoning eller konstigt uttal. Det hörs bara vid lyssning.
+
+## 138, 139 och 140 (tillagt 28/12 kväll)
+
+Sanna: "Ja, spela in". 15 tagningar, 5 886 tecken i kön (raderna är desamma som de 5 733 hon sa ja till, kön räknar även tomraderna). 61 av 61 repliker i varje, −3 dBFS. Omklippt för hand: *"Mm!"* (26 och 27) i alla tre, och i 140 även 24, 25, 34 och 35, där skriptets egen flytt av snittet blev fel. Lyssna på 138 rad 52, 139 rad 53 och 140 rad 61.

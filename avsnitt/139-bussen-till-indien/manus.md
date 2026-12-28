@@ -6,7 +6,7 @@ Sanna 2026-12-27: *"lets make plan for kuba, india, australia"*, och sedan *"Skr
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nederst) och **godkänt av Sanna 27/12**. Inga bilder är gjorda och ingen kod är skriven. Rösten är inte beställd: inspelningen kostar krediter och kräver Sannas ja.
+Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nederst) och **godkänt av Sanna 27/12**. Inga bilder är gjorda och ingen kod är skriven. Rösten är inspelad 28/12 (Sanna: "Ja, spela in"). Omtagningar kräver ett nytt ja.
 
 **Mina val, godkända med manuset:**
 - **Taj Mahal är med vid namn** (14). Det är ett gravmonument. Malin säger bara *ett stort, vitt hus*.
@@ -23,7 +23,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | inte börjat | |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte beställd | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad av maskin 28/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till 27. Lyssna på 53 *Brödet.* (maskinen hör "Brad"). Ingen människa har lyssnat än | `rost-*.txt`, `assets/ljud/roster/bussen-till-indien/` |
 | 5 · Ljud | inte börjat | |
 | 6 · Förhandsvisning | inte börjat | |
 
@@ -217,7 +217,7 @@ Kollade 2026-12-27 mot sökträffar på webben, om inget annat står. Sidorna ä
 1. ~~Sannas ja till manuset.~~ Klart 27/12.
 2. **Bilder:** **Prova solfjädern först av allt**, före de andra bilderna. Hela filmen hänger på den. Dockor: hjorten, tigern och påfågeln i profil. Den turkosa påfågeln som finns är vänd åt höger och görs om. Lager: guldgult gräs, stora träd, trädet med rötter, Taj Mahal i ett lager med rosa ljus ovanpå, dammen, låga buskar och lerhuset. Prompterna skrivs i en `bildlista.md`, när 134–137 är ur kön.
 3. **Bygget:** en ny bildvariant `d`, efter 134–137.
-4. **Röst:** kräver Sannas ja till krediterna.
+4. ~~**Röst:** kräver Sannas ja till krediterna.~~ Klart 28/12.
 
 ## Regelkoll
 

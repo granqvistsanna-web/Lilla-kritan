@@ -97,6 +97,9 @@ for b, delar in (('V', ((1, 12), (13, 19), (20, 25), (26, 37), (38, 47), (48, 62
 
 # 134 Bussen till London. Sanna 28/12: "beställ rösten till London när filmen är klar"; en tagning per del, en gång. Sanna 28/12 kväll: "record 134 london too", inspelad. Omtagningar kräver ett nytt ja
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'134 london {k}/5', 'sv', f'avsnitt/134-bussen-till-london/rost-{f}.txt', f'bussen-till-london/tagning-{k}.mp3', 'bussen-till-london')
+# 138 Australien, 139 Indien och 140 Kuba. Sanna 28/12 kväll: "Ja, spela in" (5 733 tecken); en tagning per del, en gång. Omtagningar kräver ett nytt ja
+for n, l in ((138, 'australien'), (139, 'indien'), (140, 'kuba')):
+    for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'{n} {l} {k}/5', 'sv', f'avsnitt/{n}-bussen-till-{l}/rost-{f}.txt', f'bussen-till-{l}/tagning-{k}.mp3', f'bussen-till-{l}')
 
 
 def las(p):

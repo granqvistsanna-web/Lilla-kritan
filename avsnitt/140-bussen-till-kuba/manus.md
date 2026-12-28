@@ -6,7 +6,7 @@ Sanna 2026-12-27: *"lets make plan for kuba, india, australia"*, och sedan *"Skr
 
 ## LÄGE 2026-12-27 (för en ny session)
 
-Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nederst) och **godkänt av Sanna 27/12**. Inga bilder är gjorda och ingen kod är skriven. Rösten är inte beställd: inspelningen kostar krediter och kräver Sannas ja.
+Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nederst) och **godkänt av Sanna 27/12**. Inga bilder är gjorda och ingen kod är skriven. Rösten är inspelad 28/12 (Sanna: "Ja, spela in"). Omtagningar kräver ett nytt ja.
 
 **Mina val, godkända med manuset:**
 - **En bil är med** (12–16), fast stadsresorna annars inte har bilar. Den står parkerad och tom, och är en sak man tittar på.
@@ -23,7 +23,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | inte börjat | |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte beställd | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad av maskin 28/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till 27. Slutet av *paus* (24) låg i 25, och ett snitt mellan 34 och 35 var fel, båda rättade. Lyssna på 61 *Och hej då, nallen!* (maskinen hör inte *och*). Ingen människa har lyssnat än | `rost-*.txt`, `assets/ljud/roster/bussen-till-kuba/` |
 | 5 · Ljud | inte börjat | |
 | 6 · Förhandsvisning | inte börjat | |
 
@@ -217,7 +217,7 @@ Kollade 2026-12-27 mot sökträffar på webben, om inget annat står. Sidorna ä
 1. ~~Sannas ja till manuset.~~ Klart 27/12.
 2. **Bilder:** Dockor: sjökon och kolibrin i profil. Kolibrins vinge är en egen bild i två suddiga lägen. Lager: turkost hav med sjögräs, låga hus, den rosa bilen, palmer, röd mark, de tre bergen i två lager och blombusken i tre storlekar. Prompterna skrivs i en `bildlista.md`, när 134–137 är ur kön.
 3. **Bygget:** en ny bildvariant `d`, efter 134–137.
-4. **Röst:** kräver Sannas ja till krediterna.
+4. ~~**Röst:** kräver Sannas ja till krediterna.~~ Klart 28/12.
 
 ## Regelkoll
 
