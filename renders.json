@@ -1,5 +1,5 @@
 {
- "at": 1798446267,
+ "at": 1798446269,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
@@ -141,6 +141,11 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798446219
+  },
+  {
+   "text": "rendera-kopenhamn.sh",
+   "vad": "render",
+   "koad": 1798446268
   }
  ]
 }
