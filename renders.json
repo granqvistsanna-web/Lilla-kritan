@@ -1,11 +1,13 @@
 {
- "at": 1798486341,
+ "at": 1798486351,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798475662,
-   "start": 1798486341
+   "start": 1798486341,
+   "slut": 1798486351,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-",
@@ -37,14 +39,6 @@
    "koad": 1798482551,
    "start": 1798483710,
    "slut": 1798484734,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798482552,
-   "start": 1798484222,
-   "slut": 1798484266,
    "kod": 0
   },
   {
