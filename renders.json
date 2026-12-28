@@ -1,5 +1,5 @@
 {
- "at": 1798468556,
+ "at": 1798471297,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798460514,
    "start": 1798460980,
    "slut": 1798462043,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798460544,
-   "start": 1798461190,
-   "slut": 1798461309,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/bilderbok-outro --en",
    "vad": "sätter ihop",
    "koad": 1798462562,
-   "start": 1798463705
+   "start": 1798463705,
+   "slut": 1798471296,
+   "kod": 0
   },
   {
    "text": "rendera-tokyo.sh",
