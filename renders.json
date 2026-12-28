@@ -1,5 +1,5 @@
 {
- "at": 1798459842,
+ "at": 1798459848,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-djungel.sh",
    "vad": "sätter ihop",
-   "koad": 1798459306
+   "koad": 1798459306,
+   "start": 1798459847
   },
   {
    "text": "rendera-tokyo.sh",
