@@ -1,14 +1,6 @@
 {
- "at": 1798420266,
+ "at": 1798420276,
  "jobb": [
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
-   "vad": "kort bit",
-   "koad": 1798419144,
-   "start": 1798419144,
-   "slut": 1798419251,
-   "kod": 0
-  },
   {
    "text": "avsnitt/020-grisen-badar/scener/badet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
    "koad": 1798420213,
-   "start": 1798420213
+   "start": 1798420213,
+   "slut": 1798420276,
+   "kod": 0
   },
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
