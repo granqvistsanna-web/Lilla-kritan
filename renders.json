@@ -1,5 +1,5 @@
 {
- "at": 1798494635,
+ "at": 1798494650,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798492425,
    "start": 1798492425,
    "slut": 1798493485,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/bussen-till-australien/tagning-",
-   "vad": "render",
-   "koad": 1798492846,
-   "start": 1798492861,
-   "slut": 1798493481,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798494307,
-   "start": 1798494307
+   "start": 1798494307,
+   "slut": 1798494650,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
