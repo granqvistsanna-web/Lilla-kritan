@@ -1,14 +1,6 @@
 {
- "at": 1798418884,
+ "at": 1798418931,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798417365,
-   "start": 1798417365,
-   "slut": 1798417461,
-   "kod": 0
-  },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
    "koad": 1798418801,
-   "start": 1798418801
+   "start": 1798418801,
+   "slut": 1798418930,
+   "kod": 0
   },
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
