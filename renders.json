@@ -1,14 +1,6 @@
 {
- "at": 1798452389,
+ "at": 1798452673,
  "jobb": [
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798448512,
-   "start": 1798448918,
-   "slut": 1798448934,
-   "kod": 0
-  },
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798452219,
-   "start": 1798452219
+   "start": 1798452219,
+   "slut": 1798452672,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
