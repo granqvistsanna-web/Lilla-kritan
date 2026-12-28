@@ -1,5 +1,5 @@
 {
- "at": 1798416598,
+ "at": 1798416599,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
-   "koad": 1798416597
+   "koad": 1798416597,
+   "start": 1798416597
   }
  ]
 }
