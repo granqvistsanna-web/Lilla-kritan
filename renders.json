@@ -1,5 +1,5 @@
 {
- "at": 1798486834,
+ "at": 1798486961,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798478881,
    "start": 1798482744,
    "slut": 1798484950,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798483165,
-   "start": 1798484743,
-   "slut": 1798484923,
    "kod": 0
   },
   {
@@ -113,7 +105,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798485933,
-   "start": 1798485933
+   "start": 1798485933,
+   "slut": 1798486960,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
