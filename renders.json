@@ -1,14 +1,6 @@
 {
- "at": 1798445879,
+ "at": 1798446095,
  "jobb": [
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
-   "vad": "kort bit",
-   "koad": 1798423888,
-   "start": 1798423888,
-   "slut": 1798423966,
-   "kod": 0
-  },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798445448,
-   "start": 1798445448
+   "start": 1798445448,
+   "slut": 1798446095,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
