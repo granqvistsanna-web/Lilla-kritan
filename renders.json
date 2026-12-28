@@ -1,5 +1,5 @@
 {
- "at": 1798478689,
+ "at": 1798478694,
  "jobb": [
   {
    "text": "rendera-stockholm.sh",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798477371
+   "koad": 1798477371,
+   "start": 1798478693
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
