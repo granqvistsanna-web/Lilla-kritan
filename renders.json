@@ -1,5 +1,5 @@
 {
- "at": 1798499415,
+ "at": 1798499433,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1798495223,
    "start": 1798495900,
    "slut": 1798496612,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/115-algens-vecka/fframes",
-   "vad": "render",
-   "koad": 1798495363,
-   "start": 1798496085,
-   "slut": 1798496429,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "kor.sh",
    "vad": "render",
    "koad": 1798497685,
-   "start": 1798499415
+   "start": 1798499415,
+   "slut": 1798499432,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
