@@ -1,14 +1,6 @@
 {
- "at": 1798418364,
+ "at": 1798418456,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798417132,
-   "start": 1798417133,
-   "slut": 1798417215,
-   "kod": 0
-  },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798418306,
-   "start": 1798418307
+   "start": 1798418307,
+   "slut": 1798418455,
+   "kod": 0
   }
  ]
 }
