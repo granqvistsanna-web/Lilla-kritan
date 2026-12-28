@@ -1,14 +1,6 @@
 {
- "at": 1798477268,
+ "at": 1798477368,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798468552,
-   "start": 1798473102,
-   "slut": 1798473319,
-   "kod": 0
-  },
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -141,7 +133,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798475884,
-   "start": 1798477267
+   "start": 1798477267,
+   "slut": 1798477367,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-paris/tagning-1.mp3",
