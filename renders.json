@@ -1,5 +1,5 @@
 {
- "at": 1798487878,
+ "at": 1798487929,
  "jobb": [
   {
    "text": "kolla.sh",
@@ -24,14 +24,6 @@
    "start": 1798486832,
    "slut": 1798487124,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798486961,
-   "start": 1798486961,
-   "slut": 1798487014,
-   "kod": 2
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
    "vad": "sätter ihop",
    "koad": 1798487807,
-   "start": 1798487868
+   "start": 1798487868,
+   "slut": 1798487928,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
