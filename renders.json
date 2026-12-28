@@ -1,14 +1,6 @@
 {
- "at": 1798446841,
+ "at": 1798446964,
  "jobb": [
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
-   "vad": "kort bit",
-   "koad": 1798425153,
-   "start": 1798425153,
-   "slut": 1798425224,
-   "kod": 0
-  },
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798446296,
-   "start": 1798446431
+   "start": 1798446431,
+   "slut": 1798446964,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
