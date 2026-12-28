@@ -1,5 +1,5 @@
 {
- "at": 1798447487,
+ "at": 1798447526,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -137,6 +137,11 @@
    "text": "rendera-paris.sh",
    "vad": "render",
    "koad": 1798447481
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798447525
   }
  ]
 }
