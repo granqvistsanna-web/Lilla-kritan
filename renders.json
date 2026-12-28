@@ -1,5 +1,5 @@
 {
- "at": 1798423888,
+ "at": 1798423889,
  "jobb": [
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
-   "koad": 1798423888
+   "koad": 1798423888,
+   "start": 1798423888
   }
  ]
 }
