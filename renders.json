@@ -1,14 +1,6 @@
 {
- "at": 1798478657,
+ "at": 1798478689,
  "jobb": [
-  {
-   "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798471567,
-   "start": 1798473208,
-   "slut": 1798473530,
-   "kod": 0
-  },
   {
    "text": "rendera-stockholm.sh",
    "vad": "render",
@@ -69,7 +61,9 @@
    "text": "dela_mina.py",
    "vad": "render",
    "koad": 1798475511,
-   "start": 1798475511
+   "start": 1798475511,
+   "slut": 1798478688,
+   "kod": 143
   },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-2.mp3",
