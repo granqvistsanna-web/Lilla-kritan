@@ -1,14 +1,6 @@
 {
- "at": 1798418713,
+ "at": 1798418796,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798417253,
-   "start": 1798417253,
-   "slut": 1798417339,
-   "kod": 0
-  },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
    "vad": "kort bit",
    "koad": 1798418556,
-   "start": 1798418556
+   "start": 1798418556,
+   "slut": 1798418796,
+   "kod": 0
   }
  ]
 }
