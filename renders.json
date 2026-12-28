@@ -1,5 +1,5 @@
 {
- "at": 1798424217,
+ "at": 1798424870,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
@@ -120,6 +120,16 @@
    "start": 1798424117,
    "slut": 1798424216,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
+   "vad": "kort bit",
+   "koad": 1798424870
+  },
+  {
+   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
+   "vad": "kort bit",
+   "koad": 1798424870
   }
  ]
 }
