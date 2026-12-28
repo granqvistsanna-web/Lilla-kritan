@@ -29613,9 +29613,10 @@
   "sec": 107,
   "tags": [],
   "note": "place a bit better on stoen",
-  "fixed": false,
+  "fixed": true,
   "at": 1798444595798,
-  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)"
+  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)",
+  "fixedAt": 1798449392299
  },
  "hwwyovmixkmy6zhup6": {
   "ep": "137",
