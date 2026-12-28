@@ -1,5 +1,5 @@
 {
- "at": 1798477395,
+ "at": 1798477407,
  "jobb": [
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
    "vad": "render",
-   "koad": 1798477211
+   "koad": 1798477211,
+   "start": 1798477407
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-hagen/tagning-2.mp3",
