@@ -77,7 +77,7 @@ const ROST_SV = [
 export const ROST = EN ? (await import(`./rostdata-${DE ? 'de' : PL ? 'pl' : 'en'}.mjs`)).ROST : ROST_SV;
 export const L = n => ROST[n - 1][1], LSV = n => ROST_SV[n - 1][1];
 // ordens tider inne i replikerna (whisper + silencedetect): talen i 41, färgerna i 49, "i kojan"/"in the fort" i 42
-export const ORD = DE || PL ? { de: null, pl: null }[DE ? 'de' : 'pl'] : EN ? { tal: [0.03, 0.97, 1.83], farg: [0, 0.99, 2.13, 3.67], kojan: 2.23 } : { tal: null, farg: [0, 0.86, 1.59, 2.41], kojan: 1.0 };
+export const ORD = DE || PL ? { de: { tal: [0, 0.82, 1.63], farg: [0.09, 0.94, 1.72, 2.79], kojan: 1.51 }, pl: null }[DE ? 'de' : 'pl'] : EN ? { tal: [0.03, 0.97, 1.83], farg: [0, 0.99, 2.13, 3.67], kojan: 2.23 } : { tal: null, farg: [0, 0.86, 1.59, 2.41], kojan: 1.0 };
 // EN: tiderna i en rad är skrivna efter Malins längder. Före repliken ligger de kvar, inne i den flyttas de i proportion, efter den med skillnaden.
 // TID(id, x): Malins tid i raden -> den här versionens; TILLBAKA(id, x) åt andra hållet. På svenska ändras inget.
 const KARTA = {};
