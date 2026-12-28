@@ -1,14 +1,6 @@
 {
- "at": 1798475513,
+ "at": 1798475553,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798463053,
-   "start": 1798471303,
-   "slut": 1798472066,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-1.mp3",
    "vad": "render",
    "koad": 1798475418,
-   "start": 1798475418
+   "start": 1798475418,
+   "slut": 1798475553,
+   "kod": 0
   },
   {
    "text": "dela_mina.py",
