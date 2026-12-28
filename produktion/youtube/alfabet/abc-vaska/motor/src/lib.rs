@@ -168,6 +168,9 @@ pub trait Bokstav: Send + Sync {
     fn market(&self, _m: &M, _t: f64, _id: &str, _s: f64) -> Min { Min::default() }
     /// något som har landat på märket, i dess egna mått (mitten 0, 0, radien 105): ett popcorn, stänk
     fn pa_market<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64) -> Svgr<'a> { Svgr::empty() }
+    /// Malins röst: mappen under assets/ljud/roster/ och en fil (utan .m4a) per replik i slagens text, i filmens ordning (motor/rost-tider.py
+    /// skriver listan). Tom lista som standard: textremsa i stället för röst, och ljudet som förut
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("", &[]) }
     /// ljuden till letandet, skämten och platsen (fx, matta)
     fn ljud(&self, _m: &M) -> Vec<Value> { vec![] }
 }

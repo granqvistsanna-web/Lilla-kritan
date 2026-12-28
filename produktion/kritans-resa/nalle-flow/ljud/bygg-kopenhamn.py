@@ -18,8 +18,8 @@ STOPP=dict(
     +[(t['handl']+.1,'pop/pop-2',-12),(rad('masen','9')-.8,'plopp/plopp-1',-13),(rad('masen','9')+L['9']+.05,'nalle-fniss/nalle-fniss-4',-2.7),(t['nick']+.1,E+'mas-2',-17),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
   cykeln=stopp('cykeln',lambda t:[(t['kliv']+.3,'prassel-lov/prassel-lov-1',-16),(t['pop']+.25,'cykelklocka/cykelklocka-1',-13)]+[(t['handl']+.3+.3*k,'tick/tick-1',-22) for k in range(int((t['k2']-t['handl']-.3)/.3))]
     +[(rad('cykeln','15')+L['15']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['nick']-.1,'cykelklocka/cykelklocka-1',-15),(t['hejda']+L['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
-  svanen=stopp('svanen',lambda t:[(t['kliv']+.4,'plask/plask-3',-24),(t['kliv']+1.7,'plask/plask-4',-14),(t['handl']+.12,'fagelunge-pip/fagelunge-pip-1',-20),(t['handl']+.42,'fagelunge-pip/fagelunge-pip-2',-21),
-    (rad('svanen','20')+L['20']+.05,'nalle-oj/nalle-oj-5',-7.6),(rad('svanen','21')+L['21']+.1,'nalle-nojd/nalle-nojd-2',-18.2),(t['nick']+.2,'plask/plask-4',-16),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
+  svanen=stopp('svanen',lambda t:[(t['kliv']+.4,'plask/plask-3',-28),(t['kliv']+1.7,'plask/plask-4',-18),(t['handl']+.12,'fagelunge-pip/fagelunge-pip-1',-20),(t['handl']+.42,'fagelunge-pip/fagelunge-pip-2',-21),
+    (rad('svanen','20')+L['20']+.05,'nalle-oj/nalle-oj-5',-7.6),(rad('svanen','21')+L['21']+.1,'nalle-nojd/nalle-nojd-2',-18.2),(t['nick']+.2,'plask/plask-4',-20),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   bron=stopp('bron',lambda t:[(3.4+.85*k,'ding/ding-1',-14) for k in range(3)]+[(5.6,'nalle-hmm/nalle-hmm-1',-11.2),(U['res0']+.1,'gung-knarr/gung-knarr-1',-20),(U['res0']+2.4,'gung-knarr/gung-knarr-1',-22),(t['pop']+.5+L['43']+.05,'nalle-wow/nalle-wow-1',-15.9),
     (U['bat0']+.6+L['44']+.4,'bat-tut/bat-tut-1',-6),(U['ner0']+.2,'gung-knarr/gung-knarr-1',-22),(U['ner1']-.05,'dunk/dunk-1',-13),(U['ner1']+.12,'ding/ding-1',-15),(U['inn']+.35,'ding/ding-1',-14),(t['hejda']+L['46']+.05,'nalle-hejda/nalle-hejda-1',-6.3)]))
 # fikapausen: plattor/fika-kopenhamn-tider.txt (fika/src/kopenhamn.rs)
@@ -33,6 +33,6 @@ STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['t
 # slutet: plattor/slut-kopenhamn.json (../stopp/src/slut_kopenhamn.rs)
 Z=json.load(open('plattor/slut-kopenhamn.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(49+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,malin=malin('slut-kopenhamn'),
-  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),E+'mas-2',-16),(efter(1),'cykelklocka/cykelklocka-1',-17),(efter(2),'plask/plask-4',-14),(efter(3),'ding/ding-1',-16),(efter(4),'glimt/glimt-2',-12),(efter(5),'glimt/glimt-1',-12),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),E+'mas-2',-16),(efter(1),'cykelklocka/cykelklocka-1',-17),(efter(2),'plask/plask-4',-18),(efter(3),'ding/ding-1',-16),(efter(4),'glimt/glimt-2',-12),(efter(5),'glimt/glimt-1',-12),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],BUSSTUT,-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
         (Z['nick'],E+'mas-2',-17),(Z['nick']+.7,'cykelklocka/cykelklocka-1',-18),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])

@@ -8,7 +8,10 @@ db=lambda x:10**(x/20)
 sys.path.insert(0,A); from langder import rader
 RADER=rader(); REP={r[0]:r[1] for r in RADER}; L={r[0]:r[3] for r in RADER}
 if not all(r[4] for r in RADER): ro=A+'/skissrost/'; print('OBS: skissröst, inte Malin')
-def m(t,nr,*g): return (t,REP[nr],*g)
+def jamn(nr):      # raderna skiljer 9 LU i Malins tagningar (28/12): 70 % av vägen mot -16 LUFS (starkaste 0,4 s), högst 3,5 dB
+    e=subprocess.run(['ffmpeg','-hide_banner','-i',f'{ro}{REP[nr]}.m4a','-af','apad=pad_dur=1,ebur128','-f','null','-'],capture_output=True,text=True).stderr
+    return round(float(np.clip(.7*(-16-max(float(x) for x in re.findall(r'M:\s*(-?[\d.]+)',e))),-3.5,3.5)),1)
+def m(t,nr): return (t,REP[nr],jamn(nr))
 def T_(n): x=open(f'plattor/flod-{n}.txt').read(); return {**{a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',x)},'kliv1':float(re.search(r'kliv [\d.]+-([\d.]+)',x)[1])}
 def stopp(n,malin,eff):
     T=T_(n); e,z=malin(T),eff(T)

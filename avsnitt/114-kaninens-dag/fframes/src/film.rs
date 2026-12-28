@@ -369,11 +369,12 @@ pub const ARK_TIM: [f64; 7] = [7., 10., 12., 15., 17., 18., 19.];
 pub const ARK_KLOCKA: [f64; 3] = [610., 425., 0.8]; pub const ARK_STORT: [f64; 3] = [1290., 425., 460.];
 pub fn ark_plats(i: usize) -> [f64; 3] { [960. + 215. * (i as f64 - 3.), 905., 150.] }
 /// rad 49–53 (sju rader): [visaren börjar gå, siffran tänds, ordet sägs (sista meningen i repliken), märket flyger ner, är framme i raden]
+/// ordet efter klockslaget i Malins filer (s in), mätt 28/12 med silencedetect -35 dB
+const ARK_ORD: [f64; 7] = [1.16, 1.28, 1.15, 1.17, 1.16, 1.14, 1.09];
 pub fn ark_tider(i: usize) -> [f64; 5] {
     let q = &RADER[nr("49") + i];
-    let forst = q.text.find(". ").map_or(0, |b| q.text[..b + 2].chars().count());
     let (a, [m0, m1]) = (start(q.id), malin(q.id));
-    [a + 0.05, a + 0.55, m0 + langd(q) * forst as f64 / q.text.chars().count() as f64, m1 + 0.5, m1 + 1.0]
+    [a + 0.05, a + 0.55, m0 + ARK_ORD[i], m1 + 0.5, m1 + 1.0]
 }
 /// (klockslaget som är på tur, hur långt visaren har gått dit 0–1). Före rad 49 och efter rad 53 står den på sju
 pub fn ark_nu(t: f64) -> (usize, f64) { let i = (0..7).rev().find(|i| t >= ark_tider(*i)[0]).unwrap_or(0); let [a, b, ..] = ark_tider(i); (i, e(t, a, b)) }

@@ -39,7 +39,7 @@ const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): svalan, hägern. Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.135, 0.36];
 /// Colosseum i återblicken, och när bussen är framme: z och bredd (m)
-const COL_ORD: (f32, f64) = (Z - 0.40, 0.75);
+const COL_ORD: (f32, f64) = (Z - 0.40, 0.92);
 const COL_BORTA: (f32, f64) = (-1.1, 1.36);
 /// svalans hus med boet: höjden (m). Boets mitt, kant och bredd i delar av husets höjd är samma som i stoppet (rom.rs: VAGG_H, BO_Y, BO_W)
 const TAK_M: f64 = 0.37;
@@ -61,6 +61,8 @@ fn buss_x(t: f64) -> f64 {
 }
 fn fart(t: f64) -> f64 { 1. - mjuk((t - T_BROMS) / (T_STOPP - T_BROMS)) }
 fn kam_x(t: f64) -> f64 { buss_x(t) + FORE[0] + (FORE[1] - FORE[0]) * mjuk((t - T_BROMS + 0.6) / (T_STOPP - T_BROMS + 0.6)) }
+/// kvällshimlen genom Colosseums öppna valv, så att husraden bakom inte syns i dem
+fn valven<'a>(x: f64, y: f64, w: f64, h: f64) -> Svgr<'a> { let r = |[a, b, c, d]: [f64; 4]| format!("M{:.1} {:.1}H{:.1}V{:.1}H{:.1}Z", x + (a - 0.5) * w, y - (1. - b) * h, x + (c - 0.5) * w, y - (1. - d) * h, x + (a - 0.5) * w); fframes::svgr!(<path d={r([0.17, 0.13, 0.60, 0.32]) + &r([0.12, 0.34, 0.68, 0.54])} fill="#F6DC9E" />) }
 fn hel_x(f: f64) -> f64 { buss_x(SLUT) + (960. - HEL_X) * HEL_D as f64 / f }
 fn gul(i: usize, t: f64, s: f64) -> [f64; 2] { [1.5 * (t - ORD[i] + 0.25), 12. / s] }
 
@@ -121,7 +123,7 @@ impl SlutRom {
     /// staden bakom återblicken och slutplatsen: kupolen i dis, husraden vägg i vägg, trottoaren och stenläggningen fram till bussen
     fn staden<'a>(&self, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let v = [-120., 2040.]; let (hx, hy, hm) = self.plats(k, 0., STAD.0); let (lx, ly, lm) = self.plats(k, 0.6, LANGT.0);
-        let sten: Vec<Svgr<'a>> = (0..9).filter_map(|i| { let z = -1.42 + 0.17 * i as f32; let (a, b) = (self.plats(k, 0.03 * i as f64, z), self.plats(k, 0., z + 0.17)); (z < k.z - 0.2 && a.1 < 1120.).then(|| gatstenar(a.0, a.1, 0.55 * (b.1 - a.1).min(60.), v)) }).collect();
+        let sten: Vec<Svgr<'a>> = (0..18).filter_map(|i| { let z = -1.42 + 0.17 * i as f32; let (a, b) = (self.plats(k, 0.03 * i as f64, z), self.plats(k, 0., z + 0.17)); (z < k.z - 0.2 && a.1 < 1120.).then(|| gatstenar(a.0, a.1, 0.55 * (b.1 - a.1).min(60.), v)) }).collect();
         fframes::svgr!(<g>{siluetten(lx, ly.max(hy - 0.1 * hm), LANGT.1 * lm, v, ctx)}{raden(hx, hy, STAD.1 * hm, v, ctx)}{trottoaren(hy, 1.1 * hm / 715., v)}{sten}</g>)
     }
     /// svalans hus med boet under takkanten: svalan sitter nere i skålen, framför boets bakre kant och bakom den främre. x: boets mitt
@@ -138,7 +140,7 @@ impl SlutRom {
     /// återblickens Colosseum: på torget bakom vägen
     fn colosseum_ord<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (z, b) = COL_ORD; let (sx, sy, m) = self.plats(k, self.x[3], z); let w = b * m; if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); } let h = w / COLOS_LITEN.1;
-        let s = 1. + 0.04 * bump(t, ORD[3] - 0.25, 0.45); let [g, r] = gul(3, t, 1.); let form = || crate::kopenhamn::bild(COLOS_LITEN, sx, sy, h, false, ctx);
+        let s = 1. + 0.04 * bump(t, ORD[3] - 0.25, 0.45); let [g, r] = gul(3, t, 1.); let form = || fframes::svgr!(<g>{valven(sx, sy, w, h)}{crate::kopenhamn::bild(COLOS_LITEN, sx, sy, h, false, ctx)}</g>);
         let kontur = if g > 0. && t < T_TUT { gulkrita::kontur("rom-ord3", vec![form()], g, r, [sx, sy - h / 2.], [sx - w / 2. - 40., sy - h - 40., w + 80., h + 80.]) } else { Svgr::empty() };
         fframes::svgr!(<g>{skugga(sx, sy - 2., 0.52 * w, 1.)}<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4}) translate({:.1} {:.1})", -sx, -sy)}>{kontur}{form()}</g></g>)
     }
@@ -160,11 +162,11 @@ impl SlutRom {
     /// framme: Colosseum på andra sidan torget, och i hejdå-bilden djuren, fontänen och pelaren
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let (z, b) = COL_BORTA; let (sx, sy, m) = self.plats(k, xb + VID[3], z); let w = b * m;
-        let huset = if sx - w / 2. > 1960. { Svgr::empty() } else { fframes::svgr!(<g>{skugga(sx, sy - 2., 0.54 * w, 1.)}{crate::kopenhamn::bild(COLOS, sx, sy, w / COLOS.1, false, ctx)}{self.sak(t, k, TRAD1, xb + VID[3] - 0.98, z + 0.2, 0.92, false, ctx)}{self.sak(t, k, TRAD2, xb + VID[3] + 1.04, z + 0.2, 0.84, false, ctx)}</g>) };
+        let huset = if sx - w / 2. > 1960. { Svgr::empty() } else { fframes::svgr!(<g>{skugga(sx, sy - 2., 0.54 * w, 1.)}{valven(sx, sy, w, w / COLOS.1)}{crate::kopenhamn::bild(COLOS, sx, sy, w / COLOS.1, false, ctx)}{self.sak(t, k, TRAD1, xb + VID[3] - 0.98, z + 0.2, 0.92, false, ctx)}{self.sak(t, k, TRAD2, xb + VID[3] + 1.04, z + 0.2, 0.84, false, ctx)}</g>) };
         if !(K_HEL..K_NALLE).contains(&t) { return huset; }
         // svalan sitter högst upp på pelaren, som i fikapausen
         let (hx, hy, hm) = self.plats(k, xb + VID[0], Z + 0.42); let (tx, ty, tm) = self.plats(k, xb + VID[1], Z + 0.1); let h = PELARE_M * tm; let pel = |x: f64, y: f64| crate::kopenhamn::bild(PELAREN_LITEN, x, y, h, false, ctx);
-        fframes::svgr!(<g>{huset}{self.fontanen(t, k, xb + VID[2], Z - 0.05, 0.46, 1. + 0.9 * mjuk((t - T_NICK + 0.2) / 0.7), ctx)}{slag(tx, ty - 2., [0.4, 0.13], pel(0., 0.))}{skugga(tx, ty - 2., 0.45 * h * PELAREN_LITEN.1, 1.)}{pel(tx, ty)}{self.djuret(0, t, tx, ty - h * (1. - PELARE_TOPP), 0.9 * tm, ctx)}{self.djuret(1, t, hx, hy, hm, ctx)}</g>)
+        fframes::svgr!(<g>{huset}{self.fontanen(t, k, xb + VID[2], Z - 0.05, 0.46, 1. + 0.9 * mjuk((t - T_NICK + 0.2) / 0.7), ctx)}{slag(tx, ty - 2., [0.4, 0.13], pel(0., 0.))}{skugga(tx, ty - 2., 0.45 * h * PELAREN_LITEN.1, 1.)}{pel(tx, ty)}{self.djuret(0, t, tx, ty - h * (1. - PELARE_TOPP), 1.5 * tm, ctx)}{self.djuret(1, t, hx, hy, hm, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-rom.py) och ljudet

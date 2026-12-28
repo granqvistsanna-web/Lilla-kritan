@@ -10,5 +10,6 @@ if [ "$1" != ljud ]; then
   for ((i=0;i<n;i++)); do G="$G[v$i]"; done
   ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset fast -crf 17 film/bild-flod.mp4
 fi
-ffmpeg -v error -y -i film/bild-flod.mp4 -i ljud/flod-mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart $U/avsnitt-110-forhandsvisning.mp4
+# +1,2 dB med limiter: Malins toppar höll mixen på -15,1 LUFS (28/12)
+ffmpeg -v error -y -i film/bild-flod.mp4 -i ljud/flod-mix.wav -map 0:v -map 1:a -af volume=1.2dB,alimiter=limit=0.68:level=false,aresample=48000 -c:v copy -c:a aac -b:a 192k -movflags +faststart $U/avsnitt-110-forhandsvisning.mp4
 ffprobe -v error -show_entries stream=codec_type,duration,nb_frames -of csv=p=0 $U/avsnitt-110-forhandsvisning.mp4

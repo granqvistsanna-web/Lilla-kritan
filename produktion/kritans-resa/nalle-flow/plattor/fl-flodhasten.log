@@ -1,17 +1,17 @@
-stoppet före: djurets högerkant i fönstret vid start -236 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -242 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1136 (ska vara < 0)
-rendering 1087 frames
+stoppet före: djurets högerkant i fönstret vid start -238 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -304 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1143 (ska vara < 0)
+rendering 1115 frames
 WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 109/1087 (10%) 3.7s
-frames 218/1087 (20%) 6.3s
-frames 327/1087 (30%) 9.1s
-frames 435/1087 (40%) 16.2s
-frames 544/1087 (50%) 20.1s
-frames 653/1087 (60%) 24.7s
-frames 761/1087 (70%) 30.1s
-frames 870/1087 (80%) 38.0s
-frames 979/1087 (90%) 43.5s
-frames 1087/1087 (100%) 48.2s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-flodhasten-utan-nalle.mp4 in 56.1s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-flodhasten-utan-nalle.mp4 frames 0..1087 (0.00s..36.23s) 1920x1080 in 56.1s
+frames 112/1115 (10%) 3.3s
+frames 223/1115 (20%) 8.0s
+frames 335/1115 (30%) 11.3s
+frames 446/1115 (40%) 16.5s
+frames 558/1115 (50%) 20.5s
+frames 669/1115 (60%) 23.9s
+frames 781/1115 (70%) 28.7s
+frames 892/1115 (80%) 32.4s
+frames 1004/1115 (90%) 36.4s
+frames 1115/1115 (100%) 40.1s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-flodhasten-utan-nalle.mp4 in 45.7s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-flodhasten-utan-nalle.mp4 frames 0..1115 (0.00s..37.17s) 1920x1080 in 45.7s

@@ -51,7 +51,7 @@ pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Sv
     let bak: Vec<Svgr<'a>> = { let h = 168.; let w = h * RAD_LANGT.1; let y = hus_y - 12.; let h1 = mark_x(gatorna().iter().map(|g| g[2]).fold(0., f64::max) + 480., HUS_Y, s); (0..40).filter_map(|i| { let x = h1 - w - w * OMLOTT * i as f64; if !(-w - 20. ..2900.).contains(&x) { return None; }
         ctx.get_image(RAD_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - h} width={w + 1.} height={h} preserveAspectRatio="none" opacity="0.8" />)) }).collect() };
     // kiosken med fisk och pommes, på trottoaren framför husen: det första vi ser när bussen börjar rulla
-    let kx = mark_x(l[0] - 640., HUS_Y, s); let kiosken = kiosken("lo-gatukiosk", t - crate::london_vag::stoppen()[0].start.t0, kx, hus_y + 10., 350., true, ctx);          // utanför första bilden, rullar in när bussen har börjat åka (Sanna 28/12)
+    let kx = mark_x(l[0] - 640., HUS_Y, s); let kiosken = kiosken("lo-gatukiosk", t - crate::london_vag::stoppen()[0].start.t0, kx, hus_y + 10., 350., true, ctx);          // till höger om bussen i första bilden, aldrig bakom den (Sanna 28/12)
     let trad: Vec<Svgr<'a>> = PARK.iter().map(|&(i, dx, y, h, stor)| { let x = mark_x(l[i] + dx, y + 40., s); stall(t, if stor { TRAD } else { TRAD_UNGT }, x, y - upp, h, dx.rem_euclid(200.) < 100., 0., ctx) }).collect();
     fframes::svgr!(<g>{defs()}{flygplanet(t, ctx)}{moln}{tornet_langt(t, l[3] - s, ctx)}{bak}{gator}{kiosken}{trad}</g>)
 }
@@ -223,7 +223,7 @@ type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         // parkens grind och den stora rosenbusken glider förbi efter korpen
-        Korp => &[(GRAS, -520., 806., 70.), (GRIND, 1010., 786., 400.), (GRAS, 1480., 806., 78.), (ROSBUSKE, 1880., 802., 292.)],
+        Korp => &[(GRIND, 1010., 786., 400.), (GRAS, 1480., 806., 78.), (ROSBUSKE, 1880., 802., 292.)],
         Buss => &[],
         Pelikan => &[(GRAS, -1180., 806., 74.), (TELEFON, 900., 794., 372.), (VASS_LITEN, 1230., 800., 210.), (GRAS, 1330., 806., 78.)],
         Torn => &[],

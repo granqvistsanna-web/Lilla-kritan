@@ -1,5 +1,19 @@
 # Dinoland 7: från inspelning till grovfilm med Malin
 
+> **KLART 28/12 kl. 18.30 (det schemalagda jobbet). Spela inte in igen och kör inte stegen en gång till.**
+>
+> - **Tagningen** spelades in av kön (`alla.py`) kl. 17.06: `malin-tagning-1.mp3`, 77,5 s, 1 187 tecken av de 2 000. Inga omtagningar, 813 tecken kvar av taket.
+> - **Delad** till `rost/` (28 filer). Alla filer säger sin rad enligt whisper, ingen börjar eller slutar mitt i ett ord. Två att lyssna på: `c04-saknas` (whisper hör *"Vad är det?"*, manus *"Var är det?"*) och `c11-alla-hoppar` (skrattet först hörs inte av whisper, men två korta stötar ligger före *"Alla"*).
+> - **Längderna** i `rost-langd.json` är uppmätta (73,9 s tal). Filmen blev 14 s kortare: 3:12,4 med introt.
+> - **Räkningarna:** `ord` i `film.js` är `c03` 1,54 och 2,60 s, `c08` 0,08, 0,94 och 1,56 s (*Alla är hemma* 2,34). Äggets pip ligger 0,4 s efter att ordet börjat i stället för 0,05 s, så att det inte hamnar på ordet, och pipet på *hemma* kommer 0,1 s efter repliken. Bara ljudet är flyttat, bilden är som förut. Fjäderprasslet under `d02` är sänkt från 0,3 till 0,15. Kopian före: `aldre/film-7-fore-malins-rost.js`.
+> - **Kontroll:** `nabbfel` 0, `nosfolj` högst 7 mm, ingen replik in i nästa. Stillbilder runt båda räkningarna och genom kläckningen: rosa dinons mun ligger aldrig på skalhatten.
+> - **Mixen:** −15,3 LUFS, topp −1,6 dBFS (Dinoland 1: −14,8 och −1,0). Malin ligger ca 12 dB över musik och effekter. `rendera-grov.sh` är oförändrat: rösten är inte mer hoptryckt än i Dinoland 1 (toppfaktor 13,4 dB mot 12,4).
+> - **Läten som fortfarande ligger nära eller på Malins ord** (i bilden, därför inte flyttade): jättedinons steg under `a02`, `c10` och `c11`, rosa dinons *undrar* 0,15 s före `b01`, hennes *oj* före `c13` och äggets tassteg under samma replik, och hennes *hej* under början av `c16`. Malin ligger 11–20 dB över dem, utom tasstegen (4–6 dB, 0,1 s långa).
+> - Den gamla grovfilmen utan röst: `aldre/dinon-och-flygdinon-grov-utan-rost.mp4`.
+> - **Nästa steg:** Sannas ja till den här versionen. Sedan byggs den riktiga filmen i fframes med Dinolands intro och eget prenumerera-kort.
+
+Det som står nedanför är stegen som de skrevs före inspelningen.
+
 > **Raderna är ändrade 27/12 och godkända av Sanna.** Tre nya: `d01-ser-inget`, `d02-visar-vagen`, `d03-titta-ut`, i Sannas egna ord 27/12: *"ja, alla tre replikerna är godkända"*. `c12` och `c13` är bara flyttade, till direkt efter `c02`. `rost.txt` har nu 28 rader, 1 187 tecken i en tagning. Taket är fortfarande 2 000 tecken med omtagningar: ta bara om enstaka rader. Inspelningen 28/12 är fri att göra.
 
 > **Nytt 28/12 på dagen (Sannas fyra anteckningar på grovfilmen från 27/12). Replikerna i `rost.txt` är oförändrade och godkända, och inspelningen är fri att göra som planerat.** Det som skiljer för röstjobbet kl. 18.00:

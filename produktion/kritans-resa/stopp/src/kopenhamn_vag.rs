@@ -4,11 +4,11 @@ use crate::{bump, gulkrita, kopenhamn::*, kopenhamn_matt::*, mjuk, paris::{defs,
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
-use kresa_utsidan::{Lage as Bussen, Lager, VagenIn, SAVANNEN};
+use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [80.5, 800.4999925925927];
+pub const FIKA: [f64; 2] = [84.4, 800.4999925925864];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(MASEN, None);
@@ -29,6 +29,8 @@ const KAJ_Z: [f32; 2] = [0.15, -0.2];
 const BUSS_X: f32 = -0.645;
 const BOM_X: f64 = -0.262;
 const BAT_H: f64 = 0.47;
+/// husen på andra sidan bron (m, 7 m bort)
+const STAD_H: f64 = 1.15;
 /// så långt upp går halvorna, och så långt upp ligger den vänstra när bussen kommer (grader)
 const OPPEN: f64 = 62.;
 const GLIPA: f64 = 4.5;
@@ -98,7 +100,8 @@ impl Kopenhamn {
             fframes::svgr!(<g transform={format!("translate({:.1} {:.1})", p[0] - (BOM_VRID[0] - 0.5) * w, p[1])}>{skugga(vx, 0., 0.03 * p[2], 0.9)}<g transform={format!("translate({vx:.1} {vy:.1}) rotate({grader:.2}) scale({langd:.4} 1) translate({:.1} {:.1})", -vx, -vy)}>{bild(BOM_ARM, 0., 0., h, false, ctx)}</g>{bild(BOM_STOLPE, 0., 0., h, false, ctx)}</g>) };
         let lyft = 74. * mjuk((t - b.inn + 0.75) / 0.7);
         let buss = if n == 0 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: BUSS_X, hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
-        let langt: Vec<Svgr<'a>> = if n == 0 { vec![] } else { [(1800., 66.)].iter().map(|&(x, h)| bild(HUS_LANGT, x, hor + 5., h, false, ctx)).collect() };
+        // staden på andra sidan, i en obruten rad på sin kaj (28/12): båten seglar dit in
+        let langt = { let p = px(0.1, YTA, -7.); let q = STAD_H * p[2] / 400.; let y = p[1] - KAJ_H * q; let vilka = |i: i64| (if i.rem_euclid(2) == 0 { HUS2_LANGT } else { HUS_LANGT }, false); fframes::svgr!(<g>{husen(p[0] - 0.4 * STAD_H * p[2], y, q, 1920., vilka, false, ctx)}</g>) };
         let fro = (t * 6.).floor() as i64 % 97 + 1; let bak = bat_z <= 0.;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {u.defs(t)}
@@ -106,7 +109,7 @@ impl Kopenhamn {
                 <filter id="boil-ut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" /><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" /></filter>
             </defs>
             {himmel_vatten(hor, 900., ctx)}
-            <g filter="url(#boil-ut)">{langt}{krus(t, 700., hor + 24., 1100., 1920., if n == 0 { 1.7 } else { 1.15 })}{Svgr::from(baten.clone().filter(|_| bak))}
+            <g filter="url(#boil-ut)">{langt}{krus(t, 700., px(0., YTA, -7.)[1] + 16., 1100., 1920., if n == 0 { 1.7 } else { 1.15 })}{Svgr::from(baten.clone().filter(|_| bak))}
                 {torn(-0.36, 0.42)}{torn(0.6, 0.42)}{kaj(FAST[0], -3.)}{kaj(FAST[1], 3.)}
                 <g transform={format!("translate({mx:.1} {vag:.1}) scale({pop:.4}) translate({:.1} {:.1})", -mx, -vag)}>{gul}{halvor()}</g></g>
             {buss}
@@ -130,19 +133,36 @@ impl Video for Kopenhamn {
     }
 }
 
-/// vägen in utifrån: två gatlyktor på kajen; husen, vattnet och den förtöjda båten ligger i landskapet (`stad`). Inga djur, ingen bro och inga färgade hus
+/// vägen in utifrån: lyktorna och pollaren är fönstrets egna (`ute_saker`); husen, vattnet och den förtöjda båten ligger i landskapet (`stad`). Inga djur, ingen bro och inga färgade hus
 const UTE: Lager = Lager { bakgrund: "kopenhamn.jpg",
-    saker: &[kresa_utsidan::Sak { fil: LYKTA.0, bh: LYKTA.1, x: 330., y: 842., h: 470. }, kresa_utsidan::Sak { fil: LYKTA.0, bh: LYKTA.1, x: 1660., y: 842., h: 470. }],
-    tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+    saker: &[], tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;
 pub struct VagenInKopenhamn(VagenIn);
 /// i helbilden utifrån ligger kajkanten högre, så att bussen kör på kajen; den glider ner på plats medan kameran går in mot fönstret (provets klocka)
-fn kajen_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 84. * (1. - mjuk((t - 11.45) / 1.5)), 2720., ctx) }
+/// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i berlin_vag.rs: samma hus på samma plats före, under och efter glidet (Sanna 28/12: "the bg change suddently")
+fn kajen_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let dy = 84. * (1. - mjuk((t - 11.45) / 1.5)); if bx != 0. { return stad(t, bx, dy, 1640., ctx); }
+    fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{stad(t, BX_UTE, dy, 1720., ctx)}</g>)
+}
+const BX_UTE: f64 = BG_FAS + 540.;
+/// bussen står på samma plats i landskapet som i fönsterbilden när kameran åkt in: utsidans klocka + 6,6
+const UTE_KLOCKA: f64 = 6.6;
+/// provets klocka när vägen in slutar och måsens stopp börjar
+const KLIPP: f64 = 21.2;
+/// fönstrets lyktor och pollare (`vagen(Mas)`), räknade baklänges till den plats de har när glidet genom bussen börjar, som `ute_saker` i berlin_vag.rs
+fn ute_saker() -> &'static [Sak] {
+    let s = kresa_savann::Prov::new().s_px(9.8 + UTE_KLOCKA); let x0 = StoppFilm::new(MASEN, None).lag_x - s; let f = 540. / 14_f64.to_radians().tan();
+    let (r, c, d) = (1.1415, 1848. / 1640., K1[2] as f64 + 1.); let z = (K0[2] as f64 + 1.) / d; let (dx, dy) = (-f * (K1[0] - K0[0]) as f64 / d, f * (K1[1] - K0[1]) as f64 / d);
+    let v: Vec<Sak> = vagen(Djur::Mas).iter().map(|&((fil, bh), x, y, h)| Sak { fil, bh, x: 960. + (960. * (1. - r) + r * (36. + c * (x0 + x)) - 960. - dx) / z, y: 540. + (-47.7 + r * (30. + c * y) - 540. - dy) / z, h: h * r * c / z }).collect();
+    Box::leak(v.into_boxed_slice())
+}
+/// vinden på sakernas klocka: utsidans tid är delens egen, fönstrets är provets
+fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { crate::paris::liv_sak(if t < 13. { t + UTE_KLOCKA } else { t } - KLIPP, b, l, ctx) }
 impl VagenInKopenhamn {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((kajen_ute, crate::paris::liv_sak)), ..KOPENHAMN }; v.prov.bg_fas = BG_FAS;
+        let mut v = VagenIn::new(Lager { saker: ute_saker(), ..UTE });
+        v.prov.land = kresa_savann::Land { liv: Some((kajen_ute, vag_sak)), ..KOPENHAMN }; v.prov.bg_fas = BG_FAS;
         v.prov.extra = StoppFilm::new(MASEN, None).ko_vag(Djur::Mas);   // samma lyktor och pollare före och efter klippet till måsens stopp
         v.vila = VILA;
         VagenInKopenhamn(v)

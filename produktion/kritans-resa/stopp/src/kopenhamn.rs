@@ -24,7 +24,6 @@ const HUS_Y: f64 = 650.;
 const HUS_H: f64 = 400.;
 /// raderna i tur och ordning: varannan tegelhusen, varannan de blandade husen med de gula (Sanna 27/12: "more houses for some variation, maybe a yellow house"), som är vända varannan gång. (bilden, vänd)
 pub fn husrad(i: usize) -> (Bild, bool) { if i % 2 == 0 { (HUS2, i % 4 == 2) } else { (HUS, false) } }
-const LANGT_H: f64 = 66.;
 struct Karta { l: [f64; 4] }
 fn kartan() -> &'static Karta { static K: std::sync::OnceLock<Karta> = std::sync::OnceLock::new(); K.get_or_init(|| { let f = crate::kopenhamn_vag::stoppen(); let s = f[3].s(f[3].t.slut) * 0.15 + BG_FAS; if s > 3280. { eprintln!("staden: bakgrunden hinner runt ett varv {s:.0}"); } Karta { l: f.map(|f| f.lag_x) } }) }
 /// fast slump per plats
@@ -59,22 +58,52 @@ pub fn flyter<'a>(id: &str, t: f64, x: f64, y: f64, rx: f64, spegel: f64, form: 
     fframes::svgr!(<g><clipPath id={format!("{id}-ned")}><rect x="-4000" y={y} width="9000" height={spegel} /></clipPath><clipPath id={format!("{id}-upp")}><rect x="-4000" y="-4000" width="9000" height={4000. + y + 1.} /></clipPath>
         <g clip-path={format!("url(#{id}-ned)")} opacity="0.2"><g transform={format!("translate(0 {:.1}) scale(1 -1)", 2. * y)}>{form.clone()}</g></g>{ringar(t, x, y, rx, 1.)}<g clip-path={format!("url(#{id}-upp)")}>{form}</g></g>)
 }
+/// stadens kaj på andra sidan vattnet: så hög är muren mellan gatan och vattenytan
+pub const KAJ_H: f64 = 40.;
+const BAK_P: f64 = 0.36;
+/// husen i en obruten rad på en kaj med gata, stenmur, skugga och spegelbild. x0: skarven där hus 0 börjar (hus -1, -2 … till vänster om det), y: husens fot, k: skalan (1 = 400 px höga hus), b: ritas så långt åt höger
+#[allow(clippy::too_many_arguments)]
+pub fn husen<'a>(x0: f64, y: f64, k: f64, b: f64, vilka: impl Fn(i64) -> (Bild, bool), pdis: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let (h, van, ihop) = (HUS_H * k, -900. * k.max(0.3), 22. * k);   // taken sticker ut: utan överlappet syns vattnet mellan bilderna
+    let mut rad: Vec<(Bild, bool, f64, f64)> = vec![];
+    let mut x = x0; let mut i = 0; while x < b + 60. && i < 60 { let (q, v) = vilka(i); let w = h * q.1; if x + w > van { rad.push((q, v, x, w)); } x += w - ihop; i += 1; }
+    let mut x = x0; let mut i = -1; while x > van && i > -60 { let (q, v) = vilka(i); let w = h * q.1; x -= w - ihop; if x < b + 60. { rad.push((q, v, x, w)); } i -= 1; }
+    let hus = |sy: f64, yy: f64, filter: &str| -> Vec<Svgr<'a>> { rad.iter().map(|&((fil, _), v, x, w)| ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {yy:.1}) scale({} {sy})", x + w / 2., if v { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-h} width={w + 1.} height={h} preserveAspectRatio="none" filter={filter.to_string()} />)).into()).collect() };
+    let id = format!("ko-spegel{:.0}", y * 10. + 7. * k); let vy = y + KAJ_H * k;
+    fframes::svgr!(<g><clipPath id={id.clone()}><rect x="-900" y={vy} width="3800" height={96. * k} /></clipPath><g clip-path={format!("url(#{id})")} opacity="0.22">{hus(-0.6, vy + 6. * k, "none")}</g>{hus(1., y, if pdis { "url(#pdis)" } else { "none" })}{kajmur(x0, y, k, b)}</g>)
+}
+/// gatan framför husen, muren ner till vattnet med sina stenar, och skuggan på vattenytan
+pub fn kajmur<'a>(x0: f64, y: f64, k: f64, b: f64) -> Svgr<'a> {
+    let (a, w) = (-900., b + 1000.); let steg = 118. * k; let i0 = ((a - x0) / steg).floor() as i64;
+    let sten: Vec<Svgr<'a>> = (i0..i0 + (w / steg) as i64 + 2).flat_map(|i| [(0., 0.40), (0.5, 0.70)].map(|(d, r)| (x0 + (i as f64 + d + 0.12 * h(i + 60)) * steg, r))).map(|(x, r)| fframes::svgr!(<rect x={x} y={y + (r * KAJ_H - 1.) * k} width={46. * k} height={6. * k} rx={3. * k} fill="#8B929A" opacity="0.55" />)).collect();
+    let ringar: Vec<Svgr<'a>> = (i0 / 4..i0 / 4 + (w / steg / 4.) as i64 + 3).map(|i| x0 + (4 * i) as f64 * steg + 70. * k).map(|x| fframes::svgr!(<rect x={x} y={y + 12. * k} width={9. * k} height={(KAJ_H - 14.) * k} rx={4. * k} fill="#6E5A48" opacity="0.8" />)).collect();
+    fframes::svgr!(<g><rect x={a} y={y + (KAJ_H - 3.) * k} width={w} height={26. * k} rx={6. * k} fill="#3F6C86" opacity="0.30" /><rect x={a} y={y - 5. * k} width={w} height={16. * k} fill="#CFCDC5" /><rect x={a} y={y - 5. * k} width={w} height={5. * k} fill="#8E8A84" opacity="0.35" />
+        <rect x={a} y={y + 9. * k} width={w} height={(KAJ_H - 9.) * k} fill="#A5ABB1" /><rect x={a} y={y + 7. * k} width={w} height={7. * k} fill="#EAE8E0" />{sten}{ringar}<rect x={a} y={y + (KAJ_H - 6.) * k} width={w} height={6. * k} fill="#5B7482" opacity="0.7" /></g>)
+}
+/// den bortre raden: högre upp och blekare, med tre gröna kopparspiror
+pub fn bakrad<'a>(x0: f64, y: f64, k: f64, b: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let hh = 0.9 * HUS_H * k; let lyft = 92. * k; let w = |i: i64| hh * if i.rem_euclid(2) == 0 { HUS2_LANGT.1 } else { HUS_LANGT.1 }; let par = w(0) + w(1); let j0 = ((-60. - x0) / par).floor() as i64;
+    let rad: Vec<Svgr<'a>> = (j0..j0 + (b / par) as i64 + 3).flat_map(|j| [(HUS2_LANGT, x0 + j as f64 * par), (HUS_LANGT, x0 + j as f64 * par + w(0))]).map(|(q, x)| ctx.get_image(q.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - lyft - hh} width={hh * q.1 + 1.} height={hh} preserveAspectRatio="none" />)).into()).collect();
+    // spirorna: koppargröna, bleka som raden, en smal kon på ett torn med två avsatser
+    let spira = |x: f64, q: f64| { let (x, t, r) = (x, y - lyft - hh + 60. * k, k * q); fframes::svgr!(<g transform={format!("translate({x:.1} {t:.1}) scale({r:.4})")}><path d="M-34 90 L-34 -40 L34 -40 L34 90 Z" fill="#C9A9A0" /><path d="M4 90 L4 -40 L34 -40 L34 90 Z" fill="#B99990" opacity="0.6" /><rect x="-13" y="-24" width="26" height="40" rx="13" fill="#8FA6B2" /><path d="M-42 -38 Q0 -52 42 -38 Q30 -62 20 -78 L-20 -78 Q-30 -62 -42 -38 Z" fill="#A9CFC0" /><rect x="-18" y="-104" width="36" height="28" fill="#BCDCCF" /><path d="M-25 -102 Q-8 -134 -3 -232 L3 -232 Q8 -134 25 -102 Z" fill="#A9CFC0" /><path d="M2 -102 Q6 -134 1 -232 L3 -232 Q8 -134 25 -102 Z" fill="#8DBBA9" opacity="0.8" /><circle cx="0" cy="-236" r="7" fill="#E9CF86" /></g>) };
+    let spiror: Vec<Svgr<'a>> = (j0..j0 + (b / par) as i64 + 3).flat_map(|j| [(x0 + (j as f64 + 0.23) * par, 0.92), (x0 + (j as f64 + 0.71) * par, 0.74)]).filter(|q| (-120. ..b + 120.).contains(&q.0)).map(|(x, q)| spira(x, q)).collect();
+    fframes::svgr!(<g>{spiror}{rad}</g>)
+}
+/// väderkvarnen med vingarna vridna `grader`, foten i (x, y) och hela höjden h (till hättans topp)
+pub fn kvarn<'a>(x: f64, y: f64, h: f64, grader: f64, liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let (hus, vingar) = if liten { (KVARNHUS_LITEN, VINGAR_LITEN) } else { (KVARNHUS, VINGAR) }; let d = h * NAV[2];
+    fframes::svgr!(<g>{bild(hus, x, y, h, false, ctx)}{ctx.get_image(vingar.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({:.1} {:.1}) rotate({grader:.2})", x + (NAV[0] - 0.5) * h * hus.1, y - h + NAV[1] * h)} x={-d / 2.} y={-d / 2.} width={d} height={d} preserveAspectRatio="none" />))}</g>)
+}
 /// allt bakom djuren, i bildens px (1640 × 923), bx: hur långt bakgrunden glidit. dy: hur långt upp kajkanten flyttas (utifrån, så att bussen står på kajen). b: så långt åt höger ritas allt
 pub fn stad<'a>(t: f64, bx: f64, dy: f64, b: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let s = (bx - BG_FAS) / 0.15; let k = kartan(); let l = &k.l; let hy = HUS_Y - 0.42 * dy; let kant = |x: f64| kanty(l, x) - dy;
-    let langt: Vec<Svgr<'a>> = [(180., 1.), (1290., 0.85), (2380., 1.1)].iter().flat_map(|&(start, q)| { let (h, w) = (LANGT_H * q, LANGT_H * q * HUS_LANGT.1); let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..1640. + w).contains(x)).map(move |x| (x, h)) })
-        .map(|(x, h)| bild(HUS_LANGT, x, HORISONT + 4., h, false, ctx)).collect();
-    // husraden: från långt före vägen in till strax före svanen, och en rad till efter svanen
-    let bredd = |i: usize| HUS_H * husrad(i).0.1; let slut = (l[2] - 1500.) * HUS_P + 420.; let igen = (l[2] + 1500.) * HUS_P + 900.;
-    let rad: Vec<(usize, f64, f64)> = (0..8).map(|i| (i, slut - (0..=i).map(bredd).sum::<f64>())).chain((0..2).map(|i| (i, igen + (0..i).map(bredd).sum::<f64>()))).map(|(i, x)| (i, x - s * HUS_P, bredd(i))).filter(|&(_, x, w)| (-w - 40. ..b + 60.).contains(&x)).collect();
-    let kaj2: Vec<Svgr<'a>> = [(-9000., slut + 26.), (igen - 26., igen + bredd(0) + bredd(1) + 26.)].iter().filter_map(|&(a, b)| { let (a, b) = ((a - s * HUS_P).max(-900.), (b - s * HUS_P).min(2800.)); if b <= a { return None; } Some(fframes::svgr!(<g><rect x={a} y={hy + 10.} width={b - a} height="34" rx="6" fill="#4F7F9B" opacity="0.25" /><rect x={a} y={hy - 4.} width={b - a} height="18" rx="5" fill="#C9CBC7" /><rect x={a} y={hy - 4.} width={b - a} height="6" rx="3" fill="#E1E0DA" /></g>)) }).collect();
-    let spegel: Vec<Svgr<'a>> = rad.iter().map(|&(i, x, w)| { let ((fil, _), v) = husrad(i); ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {:.1}) scale({} -0.6)", x + w / 2., hy + 12., if v { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" />)).into() }).collect();
-    let hus: Vec<Svgr<'a>> = rad.iter().map(|&(i, x, w)| { let ((fil, _), v) = husrad(i); ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} {hy:.1}) scale({} 1)", x + w / 2., if v { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#pdis)" />)).into() }).collect();
+    let s = (bx - BG_FAS) / 0.15; let k = kartan(); let l = &k.l; let hy = HUS_Y - 0.6 * dy; let kant = |x: f64| kanty(l, x) - dy;
+    // staden är en enda lång rad på sin kaj, utan luckor (Sanna 28/12: "sometimes too little city or floating city in water"), och bakom den en högre, blekare rad som glider långsammare
+    let slut = (l[2] - 1500.) * HUS_P + 420.;
+    let stan = fframes::svgr!(<g>{bakrad(slut * BAK_P / HUS_P - s * BAK_P, hy - 6., 1., b, ctx)}{husen(slut - s * HUS_P, hy, 1., b, |i| husrad(i.unsigned_abs() as usize), true, ctx)}</g>);
     // båtarna som ligger förtöjda intill kajen
     let batar: Vec<Svgr<'a>> = [(l[0] - 1500., 122., false), (l[1] - 980., 116., true), (l[3] - 960., 120., false)].iter().map(|&(x, h, v)| { let (x, y) = (x - s, KANT - dy - 8.); if !(-400. ..b + 400.).contains(&x) { return Svgr::empty(); } let g = 3. * (TAU * t / 3.8 + x * 0.).sin(); flyter(&format!("bat{}", v as u8), t, x, y, 0.42 * h * TRAEBAT.1, 40., bild(TRAEBAT, x, y + 0.2 * h + g, h, v, ctx)) }).collect();
-    fframes::svgr!(<g>{defs()}{langt}
-        <clipPath id="ko-spegel"><rect x="-900" y={hy} width="3800" height="104" /></clipPath><g clip-path="url(#ko-spegel)" opacity="0.26">{spegel}</g>{kaj2}{hus}
-        {krus(t, s, hy + 26., 900., b, 1.)}{batar}{kajen(s, dy, l, &kant, b + 80.)}</g>)
+    fframes::svgr!(<g>{defs()}{stan}
+        {krus(t, s, hy + KAJ_H + 14., 900., b, 1.)}{batar}{kajen(s, dy, l, &kant, b + 80.)}</g>)
 }
 /// kajen närmast: kantstenen, stenläggningen, och gräsbackarna vid svanen
 fn kajen<'a>(s: f64, dy: f64, l: &[f64; 4], kant: &dyn Fn(f64) -> f64, hoger: f64) -> Svgr<'a> {
@@ -179,6 +208,8 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
 /// det som finns i bageriets fönster, ovanpå bilden av huset med foten på (x, y) och höjden h: kafékvinnan bakom disken, som vinkar och blinkar men inte säger något, och fatet med wienerbröden på disken (Sanna 27/12).
 /// Armen ligger bakom kroppen och hänger ner mellan vinkningarna. Kvinnan ritas bara med KVINNA=1, som rendera-kopenhamn.sh sätter (godkänd av Sanna 27/12)
 pub fn i_fonstret<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { i_fonstret_med(id, t, x, y, h, liten, true, ctx) }
+/// klockan till `i_fonstret`: hon vinkar en enda gång, från t0, och blinkar annars bara (Sanna 28/12: "just wave once when in view")
+pub fn en_gang(t: f64, t0: f64) -> f64 { if (0. ..6.).contains(&(t - t0)) { t - t0 } else { 1008. + t } }
 /// fat: false = bara kafékvinnan, för en annan plats mat (137: pirogen)
 #[allow(clippy::too_many_arguments)]
 pub fn i_fonstret_med<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, med_fat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { i_fonstret_av(None, id, t, x, y, h, liten, med_fat, ctx) }
@@ -198,7 +229,7 @@ pub fn kvinnan_av<'a>(person: Option<Bild>, id: &str, t: f64, [v, topp, ho, disk
     let (kvinna, arm) = if liten { (KVINNA_LITEN, [OVERARM_LITEN, UNDERARM_LITEN, OVERARM_FYLL_LITEN]) } else { (KVINNA, [OVERARM, UNDERARM, OVERARM_FYLL]) };
     let kvinna = person.unwrap_or(kvinna);
     let bild = |(fil, _): Bild, x: f64, y: f64, w: f64, h: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />)).into() };
-        // i bildens egna px (779 × 1556): axeln (655, 872), ögonen (365, 471) och (564, 471). 6 s i taget: armen upp, tre vinkningar, ner igen. t över 1000: armen hänger still, bara blinkningarna (se tokyo::kiosken, en vinkning)
+        // i bildens egna px (779 × 1556): axeln (655, 872), ögonen (365, 471) och (564, 471). 6 s i taget: armen upp, tre vinkningar, ner igen.
         // vinkningen kommer från armbågen: överarmen rör sig lite, underarmen svänger mer och följer efter (Sanna 27/12: "add elbows rig to her"). Armen i sina px (235 × 934): axeln (117, 803), armbågen (127, 520)
         let u = if t > 1000. { 0. } else { t.rem_euclid(6.) }; let vag = |d: f64| (TAU * (u - 1.2 - d) / 1.1).sin();
         // på väg upp och ner är armbågen böjd, så att handen går nära kroppen och stannar innanför fönstret
@@ -308,7 +339,7 @@ impl StoppFilm {
                 // Sanna 28/12: "boat go slower and more placed in middle of water": den följer vattnet (0,62 av bussens fart, som krusningarna där) och åker själv bara 70 px/s. Vattnet går från y 626 till kajkanten 723 i lagret, vattenlinjen ligger på 692
                 let u = t - tt.tut; let bat = if (-0.4..8.5).contains(&u) { let (bx, by, bh) = (1477. + 70. * u - 0.62 * (s - self.s(tt.tut)), 692., 186. / KANALBAT.1); flyter("ko-kanal", t, bx, by, 64., 26., bild(KANALBAT, bx, by + 0.1 * bh + 1.2 * (TAU * t / 3.1).sin(), bh, false, ctx)) } else { Svgr::empty() };
                 // måsen är bakom gräsmattan tills den står på kanten
-                fframes::svgr!(<g>{bat}{if uppe { Svgr::empty() } else { mas.clone() }}{platt(BAGERI, BAGERI_X, 788., BAGERI_H)}{if syns_kiosk { i_fonstret("ko-kiosk", t, x0 + BAGERI_X, 788., BAGERI_H, false, ctx) } else { Svgr::empty() }}{grasmatta}{skugga(x0 + BAGERI_X, 792., 0.5 * BAGERI_H * BAGERI.1, 0.8)}{platt(GRASREMSA, BAGERI_X + 190., 806., 62.)}{platt(TUVA_BLOM, -350., 812., 84.)}{mask}{if uppe { mas } else { Svgr::empty() }}{platt(TUVA, 150., 850., 50.)}{platt(TUVA, -390., 856., 46.)}</g>)
+                fframes::svgr!(<g>{bat}{if uppe { Svgr::empty() } else { mas.clone() }}{platt(BAGERI, BAGERI_X, 788., BAGERI_H)}{if syns_kiosk { i_fonstret("ko-kiosk", en_gang(t, self.t.hejda - 0.2), x0 + BAGERI_X, 788., BAGERI_H, false, ctx) } else { Svgr::empty() }}{grasmatta}{skugga(x0 + BAGERI_X, 792., 0.5 * BAGERI_H * BAGERI.1, 0.8)}{platt(GRASREMSA, BAGERI_X + 190., 806., 62.)}{platt(TUVA_BLOM, -350., 812., 84.)}{mask}{if uppe { mas } else { Svgr::empty() }}{platt(TUVA, 150., 850., 50.)}{platt(TUVA, -390., 856., 46.)}</g>)
             }
             Cykel => {
                 let und = UNDAN * mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])); let x1 = x0 - self.ko_skift(t);

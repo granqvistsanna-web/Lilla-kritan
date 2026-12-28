@@ -4,15 +4,18 @@ Femte **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 18.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-28 (för en ny session)
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Bilden är ombyggd efter Sannas krav på alla resor (28/12)** och hennes noter på 128 och 130. Granskad med 6 bilder per sekund i den färdiga förhandsvisningen:
+- **Glidet (0:22–0:23):** samma hus, lyktor och buske ute och inne. Ute och inne ritas av samma `stad()` (`gatan_ute` i `tokyo_vag.rs`).
+- **Staden:** husrad och höghus på två djup i första bilden, i stoppen, i återblicken och på slutplatsen. Raderna ligger 5,6 % omlott (`raden` i `tokyo.rs`), så att det inte blir glipor. Parken med körsbärsträden är det enda uppehållet.
+- **Kiosken med kafémannen och risbollen:** 2:05 före fikapausen, i återblicken och på slutplatsen, aldrig i första bilden. Han vinkar en gång före fikapausen och en gång på slutplatsen (`vink` i `kiosken`).
+- **Fikapausen:** risbollen på fat, solfjädern och röda bron, med detaljstreck ur `stopp/tokyo-detaljer.json`.
+- **Vattenljuden** är 7 dB lägre.
 
-Nya fikasaker, godkända av Sanna 28/12: solfjädern (33, 34, 54) i stället för tallen. `rost-*.txt` är redan ändrade (1928 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+`FIKA` är 80,5 s och filmen 4:59. `rost-*.txt` är låsta (1 928 tecken) och gäller före äldre text.
 
-## LÄGE 2026-12-27 (för en ny session)
-
-**FÖRHANDSVISNINGEN UTAN RÖST: KLAR (2026-12-27).** Hela filmen med Malins rader som text är ihopsatt, granskad och ligger på kort 129 på feedbacksidan med status `pagar`: `film/avsnitt-129-forhandsvisning-text.mp4`, 4:55. Kortet får status `granska` först när rösten är inlagd. Steg 1–9 under *Efter inspelningen av rösten* kan göras när alla fem tagningarna finns.
+**FÖRHANDSVISNINGEN UTAN RÖST: KLAR (2026-12-28).** Hela filmen med Malins rader som text är ihopsatt, granskad och ligger på kort 129 på feedbacksidan med status `granska`: `film/avsnitt-129-forhandsvisning-text.mp4`, 4:59. Steg 1–9 under *Efter inspelningen av rösten* kan göras när alla fem tagningarna finns.
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Blomregnet som stora ögonblick och de röda lyktorna som slutplats gäller. Rösten är godkänd för en inspelning och ligger i inspelningskön 28/12 (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*). Ändra inte `rost-*.txt`.
 
@@ -34,7 +37,7 @@ Nya fikasaker, godkända av Sanna 28/12: solfjädern (33, 34, 54) i stället fö
 
 **Val i bilderna:** karpens skäggtömmar är borta (de såg ut som tänder). Risbollen står i `lager/rishus.png`, husradens mittersta hus med dörren utbytt mot ett öppet fönster. Den ensamma grenen kommer fram bakom ett hus på andra sidan muren, så att den avsågade änden inte syns.
 
-**Bygge 1–4 är klara (27/12).** Vägen in och tåget är renderade med bygge 4, resten med bygge 2 och 3. `FIKA` stämmer (76,43 s). Inget `Compilation took longer` i loggarna.
+**Bygge 1–4 är klara (27/12).** Vägen in och tåget är renderade med bygge 4, resten med bygge 2 och 3. `FIKA` var då 76,43 s, nu 80,5 (28/12). Inget `Compilation took longer` i loggarna.
 
 **Programmen är nära gränsen (27/12):** macOS startar inte säkert ett program över ca 2 GB (*Abort trap: 6*, kod 134, före första bilden), och bilderna i `stopp/media` byggs in avkodade. Lägg inga nya stora bilder där, det är ca 50 MB kvar. `kresa-stopp` och `kresa-fika` är ombyggda mindre 27/12 kl. 18.37 och 18.42, med samma Tokyo-kod, och klarade 20 av 20 starter. `rendera-tokyo.sh` kör om av sig självt vid kod 134. Kommandot i steg 6 gör det inte: kör det igen om det dör så.
 
@@ -95,8 +98,8 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | 2 · Lager, djur och saker | ✅ gjorda 27/12 och sedda i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | **i inspelningskön 28/12**, körningen kl. 16.30. Fem tagningar, 1 928 tecken. Omtagningar kräver ett nytt ja från Sanna | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
-| 5 · Ljud | `ljud/bygg-tokyo.py` ligger på filmen, utan röst: 4:55, −14,9 LUFS, toppar −2,4 dB, alla 61 rader utan krockar. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. Ingen har lyssnat | |
-| 6 · Förhandsvisning | ✅ med text, utan röst, 27/12, 4:55. Ligger som `pagar` tills rösten är inlagd | `film/avsnitt-129-forhandsvisning-text.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh` |
+| 5 · Ljud | `ljud/bygg-tokyo.py` ligger på filmen, utan röst: 4:59, −19,9 LUFS, toppar −7,7 dB (qa-film 28/12), alla 61 rader utan krockar. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. Ingen har lyssnat | |
+| 6 · Förhandsvisning | ✅ med text, utan röst, 28/12, 4:59, `granska` | `film/avsnitt-129-forhandsvisning-text.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh` |
 
 ## Kort
 

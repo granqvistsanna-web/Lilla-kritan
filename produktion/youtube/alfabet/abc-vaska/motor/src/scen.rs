@@ -187,6 +187,7 @@ impl M {
 
     /// textremsan: Malins replik, tills rösten är inspelad
     pub(crate) fn remsa<'a>(&self, t: f64) -> Svgr<'a> {
+        if !self.b.rost().1.is_empty() { return Svgr::empty(); }
         let (sl, s) = self.slag_vid(t);
         let Some(&(a, text)) = sl.text.iter().rev().find(|x| x.0 <= s) else { return Svgr::empty() };
         let d = 1.0 + 0.075 * text.chars().count() as f64;

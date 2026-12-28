@@ -4,7 +4,7 @@
 
 **Namn (Sanna 2026-12-25):** från det här avsnittet säger Malin **Rosa** om rosa dinon, ett beskrivande namn (*"kalla dom rosa och lilla istället"*, *"vi kör på deskriptiva namn"*; först föreslogs Rosie). Sex repliker är ändrade från *rosa dinon* till *Rosa*: b01, b03, c05, c09, c15, c16. Inget annat i manus 5 är ändrat. I bildbeskrivningarna står *rosa dinon* kvar.
 
-**Godkänt av Sanna 25/12, efter grovfilmen:** ungens utseende (*"Ja, behåll ungen"*), handlingen och replikerna (*"Ja, godkända"*). Malin berättar och spelas in 28/12, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*). Platsen Sandbacken har hon inte sagt något särskilt om. Inget är inspelat. Följer [format/dinoland.md](../../../format/dinoland.md).
+**Godkänt av Sanna 25/12, efter grovfilmen:** ungens utseende (*"Ja, behåll ungen"*), handlingen och replikerna (*"Ja, godkända"*). Malin berättar och spelas in 28/12, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*). Platsen Sandbacken har hon inte sagt något särskilt om. **Inspelat 28/12:** en tagning med alla 28 replikerna, 1 187 tecken av de 2 000, inga omtagningar; filerna ligger i `rost/` och grovfilmen har Malins röst. Följer [format/dinoland.md](../../../format/dinoland.md).
 
 Sannas ord som manuset bygger på:
 
@@ -22,7 +22,7 @@ Rosa dinon hittar ett bo i sanden med tre ägg. En jättedino går förbi långt
 
 | | |
 |---|---|
-| Längd | 3:26 i grovfilmen med introt, plus prenumerera-kortet |
+| Längd | 3:12 i grovfilmen med Malins röst och introt (3:26 utan röst, med uppskattade repliklängder), plus prenumerera-kortet |
 | Figurer | rosa dinon, flygödlan och ungen, som får fötter vid 1:33 men tittar ut först vid 2:57. Jättedinon går bara förbi långt borta, två gånger. Ägget piper och vickar |
 | Plats | Sandbacken |
 | Kritan ritar | en sak: det saknade äggets kontur på den tomma platsen i boet |
@@ -32,7 +32,7 @@ Rosa dinon hittar ett bo i sanden med tre ägg. En jättedino går förbi långt
 
 ## Handlingen (tiderna ur grovfilmen, utan introt)
 
-Sedan 28/12 ligger Dinolands intro först i filmen: lägg till 5 s för tiden i filmen.
+Sedan 28/12 ligger Dinolands intro först i filmen: lägg till 5 s för tiden i filmen. Tiderna i tabellen är från grovfilmen utan röst. Med Malins inspelade repliker (28/12) är filmen 14 s kortare, och de riktiga tiderna står i `inspelningslista.md`.
 
 | Tid | I bild | Malin |
 |---|---|---|

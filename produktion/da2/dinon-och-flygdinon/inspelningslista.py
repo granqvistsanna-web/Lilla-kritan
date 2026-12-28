@@ -47,16 +47,16 @@ ordn = [r[0] for r in rader]
 L = []
 L.append('# Inspelningslista: Dinoland 7, Dinon hittar ett bo\n')
 skickas = len('\n\n'.join(f'[{g}] {t}' for _, g, t in rader))   # det eleven-tagning.py skickar, med radbrytningar
-L.append(f'Skriven 28/12 ur `rost.txt` och grovfilmen ({ms(T["langd"] + INTRO)} med introt). **Inget är inspelat än.** Replikerna är godkända (*"Ja, godkända"* 25/12, *"ja, alla tre replikerna är godkända"* om d01–d03 27/12), och Sanna valde Malin den 28 december, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*, 25/12). Tecknen ligger utanför de andra taken den dagen.\n')
+L.append(f'Skriven 28/12 ur `rost.txt` och grovfilmen ({ms(T["langd"] + INTRO)} med introt). **Inspelat 28/12 kl. 17.06** av kön (`alla.py`): en tagning, {skickas} tecken av de 2 000, inga omtagningar. Delad till `rost/` (28 filer), längderna i `rost-langd.json` är uppmätta och grovfilmen har Malins röst. Replikerna är godkända (*"Ja, godkända"* 25/12, *"ja, alla tre replikerna är godkända"* om d01–d03 27/12), och Sanna valde Malin den 28 december, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*, 25/12). Tecknen ligger utanför de andra taken den dagen.\n')
 L.append('## Rösten\n')
 L.append('Malin, `zyfJspwEDo0sxPeFmtsn`, eleven_v4, svenska, stability 0,5: standard i `eleven-tagning.py`. Hon saktas aldrig ner och snabbas aldrig upp.\n')
-L.append(f'En tagning med alla {len(rader)} repliker är {skickas} tecken. Det räcker till en tagning och omtagningar av enstaka repliker, inte till två hela tagningar{"" if 2 * skickas > 2000 else " med marginal"}. Finns tagningen redan: spela inte in igen.\n')
+L.append(f'En tagning med alla {len(rader)} repliker är {skickas} tecken. Kvar av taket: {2000 - skickas} tecken, alltså bara omtagningar av enstaka repliker (`verktyg/eleven-repliker.py`), inte en hel tagning till. Tagningen finns: spela inte in igen.\n')
 L.append('```\nmkdir -p produktion/ljud-original/roster/dinon-hittar-ett-bo\npython3 verktyg/eleven-tagning.py produktion/da2/dinon-och-flygdinon/rost.txt produktion/ljud-original/roster/dinon-hittar-ett-bo/malin-tagning-1.mp3\npython3 verktyg/dela-tagning.py produktion/ljud-original/roster/dinon-hittar-ett-bo/malin-tagning-1.mp3 produktion/da2/dinon-och-flygdinon/rost.txt produktion/da2/dinon-och-flygdinon/rost\n```\n')
 L.append('När längderna är inskrivna: `LK_ROST=1 bash produktion/da2/dinon-och-flygdinon/rendera-grov.sh` gör grovfilmen med Malin i stället för texten (provat med tonfiler 25/12).\n')
 L.append('Tagningen delas med `verktyg/dela-tagning.py`. De uppmätta längderna skrivs in i `rost-langd.json`: filmen räknar själv om bildernas längd efter dem, så en replik som blir längre än uppskattat skjuter resten framåt i stället för att gå in i nästa.\n')
 L.append('## Replikerna och var de ska landa\n')
 L.append('*Börjar* är tiden i grovfilmen, med introt (5,17 s) först. `--tider` och stillbilderna räknar utan introt: dra bort 5,17 s. *Plats* är hur lång repliken får bli innan nästa replik eller nästa bild börjar, om bilden inte ska flyttas. *Efter* är det som ska ha hänt i bild när hon börjar tala (handlingen först, rösten 0,6–1,5 s efter).\n')
-L.append('| Nr | Fil | Tagg | Replik | Börjar | Uppskattad | Plats | Efter |\n|---|---|---|---|---|---|---|---|')
+L.append('| Nr | Fil | Tagg | Replik | Börjar | Längd (uppmätt) | Plats | Efter |\n|---|---|---|---|---|---|---|---|')
 for n, (fid, tagg, text) in enumerate(rader, 1):
     a, b = REP[fid]
     scen_slut = next(s[2] for s in SC if s[1] <= a < s[2])
@@ -65,16 +65,16 @@ for n, (fid, tagg, text) in enumerate(rader, 1):
     k = lambda x: f'{x:.1f}'.replace('.', ',')
     L.append(f'| {n} | `{fid}` | {tagg} | {text} | {ms(a + INTRO)} | {k(b - a)} s | {k(plats)} s | {EFTER[fid]} |')
 L.append('\n## De två räkningarna\n')
-L.append('Siffran visas när ordet sägs. Orden ska ligga så här, räknat från replikens början:\n')
+L.append('Näbben nuddar ägget när ordet sägs, och ägget piper 0,4 s efter att ordet börjat, så att pipet inte ligger på ordet. Så här ligger orden i tagningen (uppmätt 28/12), räknat från replikens början; samma tal står i `ord` i `film.js`:\n')
 L.append('| Replik | Ord | Från början | I filmen |\n|---|---|---|---|')
-for fid, ord_ in (('c03-raknar', [('En.', 1.7), ('Två.', 2.75)]), ('c08-alla-tre', [('En.', 0.15), ('Två.', 1.0), ('Tre!', 1.85), ('Alla är hemma.', 2.6)])):
+for fid, ord_ in (('c03-raknar', [('En.', 1.54), ('Två.', 2.6)]), ('c08-alla-tre', [('En.', 0.08), ('Två.', 0.94), ('Tre!', 1.56), ('Alla är hemma.', 2.34)])):
     for o, d in ord_:
         L.append(f'| `{fid}` | *{o}* | ' + f'{d:.2f}'.replace('.', ',') + f' s | {ms(REP[fid][0] + d + INTRO)} |')
-L.append('\nSkriv orden som egna stycken i tagningen och lägg varje ord på sin tid. Låter en tagning bra med tätare ord, flytta siffrorna i `film.js` (`ord` i scen 14 och 17) i stället.\n')
-L.append('## Före inspelningen\n')
+L.append('\nTas en räknereplik om: mät orden på nytt och flytta talen i `film.js` (`ord` i scenerna med `c03` och `c08`). Kopian före ändringen 28/12 är `aldre/film-7-fore-malins-rost.js`.\n')
+L.append('## Att lyssna på\n')
 L.append('- Läs alla repliker i följd utan bild: flyt, att de hänger ihop, och att samma ord inte kommer hela tiden (`format/dinoland.md`, Malins repliker).')
 L.append('- *Flygödla* sägs en gång (replik 11). Lyssna på uttalet i första tagningen: betoningen ska ligga på *flyg*.')
 L.append('- Ingen replik får ligga på ett tydligt läte: äggets pip, rosa dinons *oj* och suck, vingslagen. Undantaget är pipet på orden *"Ägget piper"* i replik 4, som ligger lågt med flit.')
-L.append('- Efter inspelningen: mät längderna, skriv in dem i `rost-langd.json`, kör `--tider` och kontrollera att ingen replik går in i nästa.\n')
+L.append('- Gjort 28/12: längderna är mätta och inskrivna i `rost-langd.json`, `--tider` ger `nabbfel` 0, `nosfolj` högst 7 mm och ingen replik går in i nästa.\n- `c04-saknas`: whisper hör *"Vad är det?"* i stället för *"Var är det?"*. `c11-alla-hoppar`: skrattet först hörs inte av whisper men finns i ljudet (två korta stötar före *"Alla"*). Lyssna på båda.\n')
 open(f'{MAPP}/inspelningslista.md', 'w').write('\n'.join(L) + '\n')
 print(len(rader), 'repliker,', tecken, 'tecken')

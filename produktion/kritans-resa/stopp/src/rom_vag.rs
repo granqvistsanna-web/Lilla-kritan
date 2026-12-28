@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [78.73333333333333, 795.4999925925927];
+pub const FIKA: [f64; 2] = [81.0, 800.4999925925927];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(SVALAN, None);
@@ -62,7 +62,7 @@ impl Rom {
         } else {
             // samma landskap som i fönstret, sett från längre håll. Fåglarna kommer upp bakom kanten och är alltid bakom huset
             let m = flock(tt.namn); let [x, y, w] = COL_UT; let hh = w / COLOS.1; let q = w / COL[2]; let ruta = format!("translate({:.2} {:.2}) scale({q:.4})", x - q * COL[0], y - q * (COL[1] - 40.));
-            (fframes::svgr!(<g>{torgvy(y - q * (COL[1] - HORISONT), 300., 1., ctx)}<g transform={ruta.clone()}><g transform="translate(0 -40)">{stad(t, bx, HUS_Y, ctx)}</g></g></g>), (fframes::svgr!(<g>{faglarna(t - m.kommer, [x - 20., 160.], 280., y - hh + 60.)}<g transform={ruta}>{crate::kopenhamn::bild(COLOS, COL[0], COL[1] - 40., COL[2] / COLOS.1, false, ctx)}{g.ro_landskap(Djur::Colos, t, s, ctx)}</g></g>),
+            (fframes::svgr!(<g>{torgvy(y - q * (COL[1] - HORISONT), 300., 1., ctx)}<g transform={ruta.clone()}><g transform="translate(0 -40)">{stad_utan_himmel(t, bx, HUS_Y, ctx)}</g></g></g>), (fframes::svgr!(<g>{faglarna(t - m.kommer, [x - 20., 160.], 280., y - hh + 60.)}<g transform={ruta}>{crate::kopenhamn::bild(COLOS, COL[0], COL[1] - 40., COL[2] / COLOS.1, false, ctx)}{g.ro_landskap(Djur::Colos, t, s, ctx)}</g></g>),
                 fframes::svgr!(<g>{sak(KRUKA, 0.95, 0.5, 0.19, false)}</g>)))
         };
         let fro = (t * 6.).floor() as i64 % 97 + 1;

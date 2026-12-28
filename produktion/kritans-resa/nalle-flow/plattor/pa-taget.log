@@ -5,15 +5,15 @@ rendering 1038 frames
 stoppet före: djurets högerkant i fönstret vid start -564 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -552 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1521 (ska vara < 0)
-frames 104/1038 (10%) 4.5s
-frames 208/1038 (20%) 5.2s
-frames 312/1038 (30%) 6.0s
-frames 416/1038 (40%) 6.7s
-frames 519/1038 (50%) 7.6s
-frames 623/1038 (60%) 8.4s
-frames 727/1038 (70%) 9.1s
-frames 831/1038 (80%) 9.9s
-frames 935/1038 (90%) 11.5s
-frames 1038/1038 (100%) 12.5s
-wrote film/tokyo-taget-snabb.mp4 in 13.0s
-film/tokyo-taget-snabb.mp4 frames 0..1038 (0.00s..34.60s) 960x540 in 13.0s
+frames 104/1038 (10%) 8.4s
+frames 208/1038 (20%) 11.9s
+frames 312/1038 (30%) 19.6s
+frames 416/1038 (40%) 22.4s
+frames 519/1038 (50%) 25.9s
+frames 623/1038 (60%) 28.6s
+frames 727/1038 (70%) 29.8s
+frames 831/1038 (80%) 30.7s
+frames 935/1038 (90%) 31.8s
+frames 1038/1038 (100%) 33.8s
+wrote film/tokyo-taget-snabb.mp4 in 35.4s
+film/tokyo-taget-snabb.mp4 frames 0..1038 (0.00s..34.60s) 960x540 in 35.4s

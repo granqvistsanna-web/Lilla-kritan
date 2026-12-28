@@ -1,17 +1,17 @@
 rendering 504 frames
 stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1197 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 3.7s
-frames 101/504 (20%) 4.6s
-frames 152/504 (30%) 5.0s
-frames 202/504 (40%) 5.4s
-frames 252/504 (50%) 5.7s
-frames 303/504 (60%) 7.2s
-frames 353/504 (70%) 8.1s
-frames 404/504 (80%) 8.8s
-frames 454/504 (90%) 10.0s
-frames 504/504 (100%) 10.5s
-wrote film/stockholm-vagen-in-stockholm-snabb.mp4 in 11.1s
-film/stockholm-vagen-in-stockholm-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 11.1s
+frames 51/504 (10%) 4.8s
+frames 101/504 (20%) 6.6s
+frames 152/504 (30%) 8.2s
+frames 202/504 (40%) 8.8s
+frames 252/504 (50%) 9.7s
+frames 303/504 (60%) 10.5s
+frames 353/504 (70%) 11.3s
+frames 404/504 (80%) 12.9s
+frames 454/504 (90%) 15.0s
+frames 504/504 (100%) 17.7s
+wrote film/stockholm-vagen-in-stockholm-snabb.mp4 in 20.0s
+film/stockholm-vagen-in-stockholm-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 20.0s

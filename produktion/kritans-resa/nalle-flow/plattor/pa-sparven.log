@@ -5,15 +5,15 @@ rendering 851 frames
 stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
-frames 86/851 (10%) 4.2s
-frames 171/851 (20%) 4.9s
-frames 256/851 (30%) 6.0s
-frames 341/851 (40%) 6.8s
-frames 426/851 (50%) 8.2s
-frames 511/851 (60%) 9.4s
-frames 596/851 (70%) 10.3s
-frames 681/851 (80%) 12.6s
-frames 766/851 (90%) 13.6s
-frames 851/851 (100%) 14.8s
-wrote film/berlin-sparven-snabb.mp4 in 16.0s
-film/berlin-sparven-snabb.mp4 frames 0..851 (0.00s..28.37s) 960x540 in 16.0s
+frames 86/851 (10%) 3.0s
+frames 171/851 (20%) 5.7s
+frames 256/851 (30%) 6.9s
+frames 341/851 (40%) 9.2s
+frames 426/851 (50%) 10.1s
+frames 511/851 (60%) 11.2s
+frames 596/851 (70%) 12.0s
+frames 681/851 (80%) 13.5s
+frames 766/851 (90%) 16.1s
+frames 851/851 (100%) 19.1s
+wrote film/berlin-sparven-snabb.mp4 in 19.8s
+film/berlin-sparven-snabb.mp4 frames 0..851 (0.00s..28.37s) 960x540 in 19.8s

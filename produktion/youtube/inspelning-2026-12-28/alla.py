@@ -95,8 +95,8 @@ for b, delar in (('V', ((1, 12), (13, 19), (20, 25), (26, 37), (38, 47), (48, 62
                  ('G', ((1, 12), (13, 18), (19, 25), (26, 37), (38, 46), (47, 61))), ('F', ((1, 14), (15, 20), (21, 26), (27, 38), (39, 47), (48, 62)))):
     for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/abc-vaska-{b.lower()}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)
 
-# 134 Bussen till London. Sanna 28/12: "beställ rösten till London när filmen är klar"; en tagning per del, en gång. Väntar (ja=False) tills den rättade filmen är kontrollerad: byt då till ja=True, eller kör "kor '134 london'". Omtagningar kräver ett nytt ja
-for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'134 london {k}/5', 'sv', f'avsnitt/134-bussen-till-london/rost-{f}.txt', f'bussen-till-london/tagning-{k}.mp3', 'bussen-till-london', ja=False)
+# 134 Bussen till London. Sanna 28/12: "beställ rösten till London när filmen är klar"; en tagning per del, en gång. Sanna 28/12 kväll: "record 134 london too", inspelad. Omtagningar kräver ett nytt ja
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'134 london {k}/5', 'sv', f'avsnitt/134-bussen-till-london/rost-{f}.txt', f'bussen-till-london/tagning-{k}.mp3', 'bussen-till-london')
 
 
 def las(p):

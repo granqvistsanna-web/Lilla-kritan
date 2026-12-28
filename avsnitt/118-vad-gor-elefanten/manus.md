@@ -197,7 +197,7 @@ Mot [`assets/ljud/effekter/README.md`](../../assets/ljud/effekter/README.md), fi
 | `plask-3`, `droppar`, `skaka-vatten-1` | hinken, dropparna, kycklingen skakar sig | `skaka-vatten` är en hund: ljusa upp den för kycklingen. **Inte `plask-4`**, nästan tyst |
 | `sus-1` | ballongen svävar in | lågt, första 2 s |
 | `hopp-mjuk`, `landa-mjuk`, `plopp`, `pop`, `glimt-2` | skutt, landningar, tofsen, märkena, titeln | `glimt-1` är svag |
-| **`elefant-nysning-1`, `-2`** | nysningarna | **saknas** |
+| **`elefant-nysning-1`, `-2`** | nysningarna | gjorda 2026-12-28, ingen har lyssnat |
 
 `dinon-nysning-1` finns, men den är rosa dinons röst, så den används inte.
 

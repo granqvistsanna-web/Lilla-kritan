@@ -1,23 +1,22 @@
-struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.20 k2 19.40 harm 19.70 k3 23.50 nick 24.00 hejda 24.60 tut 26.25 slut 32.80 rull 16.10-23.70
-stoppet före: djurets högerkant i fönstret vid start -236 (ska vara < 0)
-noshorning vem 5.35 kliv 8.15-10.55 pop 10.85 handl 17.05 k2 20.45 harm 20.75 k3 24.75 nick 25.25 hejda 25.85 tut 27.70 slut 34.30 rull 16.95-24.95
-stoppet före: djurets högerkant i fönstret vid start -242 (ska vara < 0)
-krokodil vem 6.80 kliv 10.30-11.50 pop 13.00 handl 15.45 k2 25.50 harm 25.80 k3 29.65 nick 30.15 hejda 31.25 tut 33.05 slut 39.90 rull 13.90-21.75
-stoppet före: djurets högerkant i fönstret vid start -1136 (ska vara < 0)
-flodhast vem 5.35 kliv 8.35-10.65 pop 11.05 handl 13.45 k2 20.35 harm 22.75 k3 26.45 nick 26.95 hejda 27.55 tut 29.40 slut 36.25 rull 13.35-20.95
-krokodil vem 6.80 kliv 10.30-11.50 pop 13.00 handl 15.45 k2 25.50 harm 25.80 k3 29.65 nick 30.15 hejda 31.25 tut 33.05 slut 39.90 rull 13.90-21.75
-rendering 2383 frames
+struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.66 k2 20.15 harm 20.45 k3 24.47 nick 24.97 hejda 25.57 tut 27.31 slut 33.86 rull 16.56-24.67
+stoppet före: djurets högerkant i fönstret vid start -238 (ska vara < 0)
+noshorning vem 5.35 kliv 8.65-11.05 pop 11.35 handl 17.48 k2 21.14 harm 21.44 k3 25.79 nick 26.29 hejda 26.89 tut 28.76 slut 35.57 rull 17.38-25.99
+stoppet före: djurets högerkant i fönstret vid start -304 (ska vara < 0)
+krokodil vem 6.80 kliv 10.84-12.04 pop 13.54 handl 16.02 k2 26.59 harm 26.89 k3 30.92 nick 31.42 hejda 32.52 tut 34.34 slut 41.22 rull 14.47-22.43
+stoppet före: djurets högerkant i fönstret vid start -1143 (ska vara < 0)
+flodhast vem 5.35 kliv 8.65-10.95 pop 11.35 handl 14.02 k2 20.81 harm 23.21 k3 27.51 nick 28.01 hejda 28.61 tut 30.45 slut 37.18 rull 13.92-21.97
+krokodil vem 6.80 kliv 10.84-12.04 pop 13.54 handl 16.02 k2 26.59 harm 26.89 k3 30.92 nick 31.42 hejda 32.52 tut 34.34 slut 41.22 rull 14.47-22.43
+rendering 2385 frames
 WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 239/2383 (10%) 6.3s
-frames 477/2383 (20%) 9.2s
-frames 715/2383 (30%) 11.5s
-frames 954/2383 (40%) 15.1s
-frames 1192/2383 (50%) 18.7s
-frames 1430/2383 (60%) 23.1s
-frames 1669/2383 (70%) 29.9s
-frames 1907/2383 (80%) 34.4s
-frames 2145/2383 (90%) 37.1s
-frames 2383/2383 (100%) 41.9s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 48.3s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2383 (0.00s..79.43s) 1920x1080 in 48.3s
+frames 239/2385 (10%) 2.1s
+frames 477/2385 (20%) 7.2s
+frames 716/2385 (30%) 10.3s
+frames 954/2385 (40%) 15.1s
+frames 1193/2385 (50%) 17.6s
+frames 1431/2385 (60%) 19.5s
+frames 1670/2385 (70%) 22.6s
+frames 1908/2385 (80%) 25.5s
+frames 2147/2385 (90%) 27.8s
+frames 2385/2385 (100%) 31.1s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 36.4s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2385 (0.00s..79.50s) 1920x1080 in 36.4s

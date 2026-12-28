@@ -35,7 +35,7 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | 1 · Manus | skrivet 27/12, visas för Sanna med förhandsvisningen | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klart 27/12, visas för Sanna med förhandsvisningen | [`bildlista.md`](bildlista.md), `kontaktark.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad, kräver ett ja från Sanna | `rost-*.txt` |
+| 4 · Röst | inspelad 28/12 (Sanna: *"record 134 london too"*), fem tagningar, 1 929 tecken; delas i sessionen Bussresorna 122–132. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | inlagt på rätt tider, inte lyssnat på. Korpens krax saknas | [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning utan röst | omgjord 28/12 efter Sannas nio punkter, LÄNGD, under Att granska | `film/avsnitt-134-forhandsvisning-text.mp4` |
 
@@ -97,7 +97,7 @@ Planeten, bussen landar, kritan ritar vägen till England, **klocktornet** poppa
 | samma bild | 01b *London är en stor stad i England!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i London?* | svagt swoosh |
-| bussen startar. Kiosken syns inte i första bilden: den rullar in från höger när bussen har börjat åka, med fisk och pommes på ett fat, och kafékvinnan vinkar en gång | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. Kiosken står till höger om bussen, aldrig bakom den, med fisk och pommes på ett fat, och kafékvinnan vinkar en gång, när korpens del börjar | 04 *Nu åker vi!* | `leksakstut-2` |
 
 Inga djur, ingen röd buss och inget torn syns här: himlen ovanför hustaken är tom utom ett par vita moln. Fisken och pommesen glider förbi utan namn. Efter korpen glider parkens grind med rosorna och en stor rosenbuske förbi. Husen, kiosken och gatan är desamma utifrån och genom fönstret, så att inget byts när kameran glider in.
 
