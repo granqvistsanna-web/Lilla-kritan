@@ -30047,5 +30047,95 @@
   "at": 1798449710404,
   "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
   "fixedAt": 1798459551960
+ },
+ "ig6ichria0my796de3": {
+  "ep": "130",
+  "time": "0:11",
+  "sec": 11,
+  "tags": [],
+  "note": "place pancake stand else where a bit distracting in this intro, or place more to right and just wave oce when in view",
+  "fixed": false,
+  "at": 1798460886603,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "qctm6qpwqymy796ub7": {
+  "ep": "130",
+  "time": "0:28",
+  "sec": 28,
+  "tags": [],
+  "note": "improve skarv of houses",
+  "fixed": false,
+  "at": 1798460908531,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "oy4s7nzqzcmy797bmx": {
+  "ep": "130",
+  "time": "0:45",
+  "sec": 45,
+  "tags": [],
+  "note": "lower water sound",
+  "fixed": false,
+  "at": 1798460930985,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "mt72t33s3amy7980i0": {
+  "ep": "130",
+  "time": "0:56",
+  "sec": 56,
+  "tags": [],
+  "note": "front tree positioned behind back trees, fix",
+  "fixed": false,
+  "at": 1798460963208,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "qx2yboq55omy79e657": {
+  "ep": "130",
+  "time": "1:24",
+  "sec": 84,
+  "tags": [],
+  "note": "make base of fontän larger so water fit",
+  "fixed": false,
+  "at": 1798461250459,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "evzp11njwpmy79eqhm": {
+  "ep": "130",
+  "time": "1:34",
+  "sec": 94,
+  "tags": [],
+  "note": "polish transitions a bit too many trees moving in diffrent levels",
+  "fixed": false,
+  "at": 1798461276826,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "utcpuw0h9kmy79fghz": {
+  "ep": "130",
+  "time": "2:07",
+  "sec": 127,
+  "tags": [],
+  "note": "tree suddenly go away to the left, polish",
+  "fixed": false,
+  "at": 1798461310535,
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+ },
+ "515z0tea3umy79h871": {
+  "ep": "128",
+  "time": "0:55",
+  "sec": 55,
+  "tags": [],
+  "note": "in kiosk make the cakes and kringla lay on plates and not stand up",
+  "fixed": false,
+  "at": 1798461393085,
+  "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)"
+ },
+ "pbj3amohb5my79k1bb": {
+  "ep": "128",
+  "time": "1:10",
+  "sec": 70,
+  "tags": [],
+  "note": "make top lines more faint",
+  "fixed": false,
+  "at": 1798461524135,
+  "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)"
  }
 }
