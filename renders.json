@@ -1,5 +1,5 @@
 {
- "at": 1798420835,
+ "at": 1798420843,
  "jobb": [
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
@@ -120,6 +120,11 @@
    "start": 1798420757,
    "slut": 1798420834,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
+   "vad": "kort bit",
+   "koad": 1798420843
   }
  ]
 }
