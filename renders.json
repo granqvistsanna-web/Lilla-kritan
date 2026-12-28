@@ -1,5 +1,5 @@
 {
- "at": 1798487806,
+ "at": 1798487808,
  "jobb": [
   {
    "text": "kolla.sh",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798487745,
    "start": 1798487805
+  },
+  {
+   "text": "produktion/youtube/alfabet/satt-ihop.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798487807
   }
  ]
 }
