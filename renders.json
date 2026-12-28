@@ -1,5 +1,5 @@
 {
- "at": 1798495769,
+ "at": 1798495772,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
-   "koad": 1798495170
+   "koad": 1798495170,
+   "start": 1798495771
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
