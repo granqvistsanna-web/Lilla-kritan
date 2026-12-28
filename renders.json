@@ -1,5 +1,5 @@
 {
- "at": 1798446219,
+ "at": 1798446221,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798446100
+   "koad": 1798446100,
+   "start": 1798446220
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
