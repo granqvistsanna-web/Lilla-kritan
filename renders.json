@@ -1,5 +1,5 @@
 {
- "at": 1798460549,
+ "at": 1798460610,
  "jobb": [
   {
    "text": "rendera-berlin.sh",
@@ -152,6 +152,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798460544
+  },
+  {
+   "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798460609
   }
  ]
 }
