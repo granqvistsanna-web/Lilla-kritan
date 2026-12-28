@@ -1,14 +1,6 @@
 {
- "at": 1798489453,
+ "at": 1798489463,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798488478,
-   "start": 1798488478,
-   "slut": 1798488501,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-de/forhandsvisning-h.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798489450,
-   "start": 1798489450
+   "start": 1798489450,
+   "slut": 1798489462,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
