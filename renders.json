@@ -1,5 +1,5 @@
 {
- "at": 1798473101,
+ "at": 1798473103,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798468552
+   "koad": 1798468552,
+   "start": 1798473102
   },
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
