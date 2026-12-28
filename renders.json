@@ -1,14 +1,6 @@
 {
- "at": 1798446389,
+ "at": 1798446430,
  "jobb": [
-  {
-   "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
-   "vad": "kort bit",
-   "koad": 1798425007,
-   "start": 1798425007,
-   "slut": 1798425117,
-   "kod": 0
-  },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "rendera-kopenhamn.sh",
    "vad": "render",
    "koad": 1798446268,
-   "start": 1798446389
+   "start": 1798446389,
+   "slut": 1798446430,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
