@@ -1,5 +1,5 @@
 {
- "at": 1798493897,
+ "at": 1798493898,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-rost-snabb.mp4",
@@ -120,6 +120,12 @@
    "start": 1798493625,
    "slut": 1798493896,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798493897,
+   "start": 1798493897
   }
  ]
 }
