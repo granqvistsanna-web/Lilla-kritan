@@ -1,5 +1,5 @@
 {
- "at": 1798460183,
+ "at": 1798460359,
  "jobb": [
   {
    "text": "rendera-berlin.sh",
@@ -8,14 +8,6 @@
    "start": 1798458099,
    "slut": 1798458289,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798457766,
-   "start": 1798458142,
-   "slut": 1798458143,
-   "kod": 1
   },
   {
    "text": "rendera-brasilia.sh",
@@ -125,7 +117,9 @@
    "text": "rendera-tokyo.sh",
    "vad": "render",
    "koad": 1798459416,
-   "start": 1798460123
+   "start": 1798460123,
+   "slut": 1798460358,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
