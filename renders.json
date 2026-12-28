@@ -1,14 +1,6 @@
 {
- "at": 1798419447,
+ "at": 1798419532,
  "jobb": [
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
-   "vad": "kort bit",
-   "koad": 1798417851,
-   "start": 1798417851,
-   "slut": 1798417983,
-   "kod": 0
-  },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
    "koad": 1798419446,
-   "start": 1798419446
+   "start": 1798419446,
+   "slut": 1798419531,
+   "kod": 0
   }
  ]
 }
