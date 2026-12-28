@@ -1,5 +1,5 @@
 {
- "at": 1798478881,
+ "at": 1798478883,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -192,6 +192,16 @@
   },
   {
    "text": "dela_mina.py",
+   "vad": "render",
+   "koad": 1798478881
+  },
+  {
+   "text": "dela_mina.py",
+   "vad": "render",
+   "koad": 1798478881
+  },
+  {
+   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798478881
   }
