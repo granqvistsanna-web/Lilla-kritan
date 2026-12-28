@@ -1,5 +1,5 @@
 {
- "at": 1798498533,
+ "at": 1798498889,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1798495104,
    "start": 1798495420,
    "slut": 1798496049,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798495170,
-   "start": 1798495771,
-   "slut": 1798495893,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798497585,
-   "start": 1798498533
+   "start": 1798498533,
+   "slut": 1798498888,
+   "kod": 0
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-pl.mp4",
