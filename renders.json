@@ -1,5 +1,5 @@
 {
- "at": 1798502055,
+ "at": 1798502059,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1798497489,
    "start": 1798498272,
    "slut": 1798499609,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
-   "vad": "render",
-   "koad": 1798497585,
-   "start": 1798498533,
-   "slut": 1798498888,
    "kod": 0
   },
   {
@@ -130,7 +122,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798500684,
-   "start": 1798501633
+   "start": 1798501633,
+   "slut": 1798502059,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
