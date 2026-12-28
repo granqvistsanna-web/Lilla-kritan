@@ -29635,9 +29635,10 @@
   "sec": 127,
   "tags": [],
   "note": "polish skarv between house",
-  "fixed": false,
+  "fixed": true,
   "at": 1798444646842,
-  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)"
+  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)",
+  "fixedAt": 1798449399225
  },
  "lnq8izr0a9my6zilfw": {
   "ep": "137",
