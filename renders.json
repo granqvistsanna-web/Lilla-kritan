@@ -1,14 +1,6 @@
 {
- "at": 1798496058,
+ "at": 1798496076,
  "jobb": [
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798493897,
-   "start": 1798493897,
-   "slut": 1798494251,
-   "kod": 1
-  },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798495349,
-   "start": 1798496057
+   "start": 1798496057,
+   "slut": 1798496075,
+   "kod": 0
   },
   {
    "text": "avsnitt/115-algens-vecka/fframes",
