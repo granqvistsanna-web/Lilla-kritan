@@ -1,5 +1,5 @@
 {
- "at": 1798445386,
+ "at": 1798445393,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
@@ -120,6 +120,11 @@
    "start": 1798445313,
    "slut": 1798445386,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798445392
   }
  ]
 }
