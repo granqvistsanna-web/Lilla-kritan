@@ -1,5 +1,5 @@
 {
- "at": 1798483180,
+ "at": 1798483250,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -13,14 +13,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798475662
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798475681,
-   "start": 1798475712,
-   "slut": 1798477223,
-   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-hagen/tagning-1.mp3",
@@ -153,7 +145,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798479799,
-   "start": 1798483180
+   "start": 1798483180,
+   "slut": 1798483250,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
