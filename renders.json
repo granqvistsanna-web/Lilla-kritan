@@ -1,5 +1,5 @@
 {
- "at": 1798483250,
+ "at": 1798483258,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -152,7 +152,8 @@
   {
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
-   "koad": 1798482550
+   "koad": 1798482550,
+   "start": 1798483258
   },
   {
    "text": "produktion/ljud-original/roster/",
