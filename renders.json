@@ -1,5 +1,5 @@
 {
- "at": 1798487600,
+ "at": 1798487642,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798485838,
    "start": 1798485853,
    "slut": 1798487080,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798485841,
-   "start": 1798485886,
-   "slut": 1798486329,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t/film/abc-vaska-t-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798487295,
-   "start": 1798487386
+   "start": 1798487386,
+   "slut": 1798487641,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-de/forhandsvisning-h.sh",
