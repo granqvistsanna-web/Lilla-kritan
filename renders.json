@@ -1,14 +1,6 @@
 {
- "at": 1798423257,
+ "at": 1798423264,
  "jobb": [
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798421125,
-   "start": 1798421125,
-   "slut": 1798421218,
-   "kod": 0
-  },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798423175,
-   "start": 1798423176
+   "start": 1798423176,
+   "slut": 1798423264,
+   "kod": 0
   }
  ]
 }
