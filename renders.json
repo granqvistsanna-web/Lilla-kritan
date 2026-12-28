@@ -1,5 +1,5 @@
 {
- "at": 1798488655,
+ "at": 1798488679,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -132,6 +132,11 @@
    "vad": "sätter ihop",
    "koad": 1798488624,
    "start": 1798488654
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798488679
   }
  ]
 }
