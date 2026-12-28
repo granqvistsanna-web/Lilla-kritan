@@ -1,5 +1,5 @@
 {
- "at": 1798451632,
+ "at": 1798451689,
  "jobb": [
   {
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798448167,
    "start": 1798448453,
    "slut": 1798448681,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798448188,
-   "start": 1798448460,
-   "slut": 1798448477,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-oslo.sh",
    "vad": "render",
    "koad": 1798451565,
-   "start": 1798451628
+   "start": 1798451628,
+   "slut": 1798451688,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
