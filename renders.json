@@ -1,5 +1,5 @@
 {
- "at": 1798487017,
+ "at": 1798487039,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798478650,
    "start": 1798484779,
    "slut": 1798485841,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798483838,
-   "start": 1798484845,
-   "slut": 1798485150,
    "kod": 0
   },
   {
@@ -143,7 +135,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798487015,
-   "start": 1798487015
+   "start": 1798487015,
+   "slut": 1798487038,
+   "kod": 0
   }
  ]
 }
