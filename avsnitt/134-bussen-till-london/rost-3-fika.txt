@@ -4,13 +4,13 @@
 27-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
 28-kritan-ritar  [warm] Kritan ritar …
 29-vad-blir-det  [curious] Hm … vad blir det?
-30-en-smorgas  [happy] En smörgås!
-31-gurkan-ar-kall  [playful] Gurkan är kall och knaprig.
+30-fisk-och-pommes  [happy] Fisk och pommes!
+31-pommesen-ar-varma  [playful] Pommesen är varma och krispiga.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
 33-en-ros  [happy] En ros!
 34-rosen-luktar-gott  [warm] Rosen luktar gott.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-36-en-bank  [happy] En bänk!
-37-har-vilar-pelikanen  [warm] Här vilar pelikanen.
+36-en-rod-telefonkiosk  [happy] En röd telefonkiosk!
+37-pelikanen-ar-dar-inne  [amazed] Titta, pelikanen är där inne!
 38-tack-kritan  [happy] Tack, kritan!
 39-nu-aker-vi  [cheerful] Nu åker vi!

@@ -1,0 +1,234 @@
+# Avsnitt 138 – Bussen till Australien
+
+**Landsresa** i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), skriven efter [136 Bussen till Oslo](../136-bussen-till-oslo/manus.md): nallen åker buss genom Australien och tittar ut genom fönstret. Tre djur och en sak vid stoppen, tre saker i fikapausen, ingen sång.
+
+Sanna 2026-12-27: *"lets make plan for kuba, india, australia"*, och sedan *"Skriv manusen"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 26.
+
+## LÄGE 2026-12-27 (för en ny session)
+
+Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nederst) och **godkänt av Sanna 27/12**. Inga bilder är gjorda och ingen kod är skriven. Rösten är inte beställd: inspelningen kostar krediter och kräver Sannas ja.
+
+**Mina val, godkända med manuset:**
+- **Det heter *pung*** (45), och raden förklarar det: *"Det är en varm ficka!"*.
+- **Näbbdjuret lurar oss** (18, 19): *"Är det en anka?"* i stället för *"Vem är det där?"*. Det är enda stoppet där frågan byts.
+- **Koalan får *"Sov gott"*** i stället för *"Hej då"* (10), för den har somnat.
+- **Bussen är framme vid Operahuset**, samma hus som i stopp 2 och i introts ikon. Vägen går tillbaka till hamnen i återblicken.
+- **Den stora röda klippan är inte med.** Den är en helig plats.
+- **Kängurun gör tre lugna hopp, ett skutt till på raden om benen (42)** och står sedan helt still, så att blicken går till magen.
+
+## Status
+
+| Grind | Status | Underlag |
+|---|---|---|
+| 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
+| 2 · Lager, djur och saker | inte börjat | |
+| 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
+| 4 · Röst | inte beställd | `rost-*.txt` |
+| 5 · Ljud | inte börjat | |
+| 6 · Förhandsvisning | inte börjat | |
+
+## Kort
+
+| | |
+|---|---|
+| **Titel** | Bussen till Australien (avsnitt 138) |
+| **YouTube-titel (förslag)** | *Bussen till Australien \| Koala, näbbdjur och känguru \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | kängurun stor med ungen i pungen, nallen i bussfönstret, *Australien* i märket (långt ord, prova bredden) |
+| **Resenären** | nallen ur Flow |
+| **Platser (2)** | utsidan (bussen på vägen) och bussen (fönsterbilden, även fikapausen) |
+| **Stoppen (4)** | koalan, Operahuset, näbbdjuret, kängurun |
+| **Fikapausens saker (3)** | kokoskakan (landets fika), den gula blomman (vad som växer), hålet vid vattnet (var djuren är) |
+| **Stora ögonblicket** | något rör sig på kängurumammans mage, och en unge tittar upp ur pungen |
+| **Kärna** | Det finns många sätt att bo och sova: i ett träd, i ett hål och i en varm ficka |
+| **Barnet övar på** | sju ord, luddig, platt och lång, och att gissa på en del i taget |
+| **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
+| **Längd** | ca 4:46 med prenumerera-kortet, skattad mot 136 (se Delarna) |
+
+**Det som skiljer den från de andra:** tre landskap i samma film. Först ljus eukalyptusskog, sedan den blå hamnen, och efter fikapausen röd jord med torrt, gult gräs. Bytet till röd jord sker medan rullgardinen är nere, så att inget landskap behöver tona om i bild.
+
+## Avsteg från `format/regler.md` och receptet
+
+Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya saker och introt utan titelkort. Som i 124: ingen härmning, och saker kan vara stopp.
+
+## Delarna i filmen
+
+Skattade mot 136 ur stavelserna. Räknas om när scenerna byggs.
+
+| Del | Börjar | Längd |
+|---|---|---|
+| Intro | 0:00 | 10 s |
+| Vägen in | 0:10 | 18 s |
+| Stopp 1, koalan | 0:28 | 30 s |
+| Stopp 2, Operahuset | 0:58 | 30 s |
+| Stopp 3, näbbdjuret | 1:28 | 30 s |
+| Fikapausen | 1:58 | 75 s |
+| Stopp 4, kängurun | 3:13 | 44 s |
+| Återblick och hej då | 3:57 | 42 s |
+| Prenumerera-kortet | 4:39 | 7 s |
+
+## Raderna
+
+⚓ = samma i varje avsnitt. Nallens ljud och dB-tal är 124:s på samma platser och kollas mot [nallens ljudkarta](../../assets/ljud/effekter/nalle-brum/README.md) när ljudet byggs. Nummer 09 är tomt, som i 124.
+
+### Intro ⚓, 10 s
+
+Planeten, bussen landar, kritan ritar vägen till Australien, **Operahuset** poppar på ta-da:t med brickan *Australien*. Kritövergången i tegelrött. Ingen röst.
+
+### Vägen in ⚓, `rost-1`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| utsidan, helbild: en väg genom ljus eukalyptusskog med släta, gråvita stammar, den blå hamnen långt bort. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2` |
+| vägen syns helt | 01 *Titta! Bussen har kommit till Australien.* |  |
+| samma bild | 01b *Australien är ett stort land, långt, långt bort!* |  |
+| kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
+| kameran har glidit in genom fönstret | 03 *Vad finns det i Australien?* | svagt swoosh |
+| bussen startar. I ett fönster vid vägen står ett fat med kokoskakor, och gula blommor hänger vid vägkanten | 04 *Nu åker vi!* | `leksakstut-2` |
+
+Inga djur syns här, och Operahusets tak är dolt bakom träden. Fikasakerna glider förbi utan namn.
+
+### Stopp 1, koalan, `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: höga, släta stammar och hängande blad. **Bakom en stam sticker ett runt, luddigt öra fram.** Bussen bromsar | – | – |
+| klipp: detalj på örat, som vickar | 05 *Oj, ett runt, luddigt öra! Vem är det där?* |  |
+| gisspaus 3 s: koalan klättrar ett steg runt stammen och kramar den | – | ett litet raspande mot barken |
+| koalan poppar | 06 *En koala!* | `pop` |
+| klipp: halvbild. **Koalan tuggar på ett blad, långsammare och långsammare.** Ögonen faller ihop i pausen mitt i raden, före ordet *somnar* | 1,2 s in: 07 *Koalan äter ett blad … och somnar.* | mums, sedan `nalle-fniss-4` (−2,7) |
+| klipp: närbild på koalan, som sover med kinden mot stammen | 08 *Koalan sover nästan hela dagen.* | `nalle-ooo-2` (−16,3) |
+| klipp: helbild. Koalan sover vidare, nallen ler | 10 *Sov gott, koalan!* | `nalle-hejda-1` (−6,3) |
+| tut, skogen glider och hamnen öppnar sig | 11 *Vi åker vidare!* | `leksakstut-2` |
+
+Koalan håller i stammen med alla fyra tassarna hela tiden. Bladet är kvar i munnen när den somnar.
+
+### Stopp 2, Operahuset, `rost-2`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: blått vatten bakom träden. **En vit, böjd spets sticker upp över trädtopparna.** Bussen bromsar | – | vatten, lågt |
+| klipp: detalj på spetsen mot himlen | 12 *Hm … en vit spets vid vattnet! Vad är det där?* |  |
+| gisspaus 3 s: bussen rullar sakta, träden tar slut och hela huset syns | – | bussen, lågt |
+| huset poppar | 13 *Ett hus vid vattnet!* | `pop`, `nalle-wow-1` (−15,9) |
+| samma bild | 14 *Det heter Operahuset.* |  |
+| klipp till utsidan, helbild: huset på sin udde, bussen liten nedanför. **En solglimt glider över taket, från spets till spets** | 0,6 s in: 15 *Taket ser ut som stora segel!* | ett svagt pling, `nalle-ooo-2` (−16,3) efter raden |
+| klipp: helbild i bussen. Huset glider bort åt vänster | 16 *Hej då, Operahuset!* | `nalle-hejda-2` (−5,2) |
+| tut, hamnen glider och en bäck börjar | 17 *Bussen rullar igen!* | `leksakstut-2` |
+
+Huset står på en fast udde av sten, aldrig i vattnet. Inga riktiga segelbåtar i bilden, för då blir raden om seglen oklar.
+
+### Stopp 3, näbbdjuret, `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| helbild: en lugn bäck mellan gröna strandkanter. **En platt, mörk näbb sticker upp ur vattnet bakom en grästuva.** Bussen bromsar | – | vatten, lågt |
+| klipp: detalj på näbben, som rör sig lite | 18 *Oj, en platt näbb! Är det en anka?* |  |
+| gisspaus 3 s: djuret simmar fram åt vänster. Först pälsen, sist en bred, platt svans | – | vatten |
+| näbbdjuret poppar | 19 *Nej, ett näbbdjur!* | `pop`, `nalle-wow-2` (−8,6) |
+| klipp: halvbild på näbben. **Näbbdjuret vickar näbben i vattnet, så att det blir ringar** | 0,6 s in: 20 *Näbbdjuret har en näbb som en anka …* | små plask |
+| klipp: helbild. **Näbbdjuret kliver upp på strandkanten och skakar pälsen**, nallen tittar på sin egen arm | 0,8 s in: 21 *… och mjuk päls som nallen!* | ett fras, `nalle-fniss-4` (−2,7) efter raden |
+| samma bild. Näbbdjuret nickar | 22 *Hej då, näbbdjuret!* | `nalle-hejda-3` (−8,4) |
+| tut, bäcken glider. Ett litet mörkt hål i strandkanten åker förbi | 23 *Då åker vi lite till!* | `leksakstut-2` |
+
+Raderna 20 och 21 är en mening i två bilder. Vattnet skvätter aldrig mot rutan (det är 104:s).
+
+### Fikapausen ⚓, `rost-3-fika`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
+|  | 25 *Vill du fika och lära dig mer om Australien, nallen?* |  |
+| nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
+| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **plommonlila rullgardin**, kritan ritar kakan: en fyrkantig bit på ett runt fat | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* |  |
+| kakan fylls i, chokladbrun med vit kokos på ett blått fat | 30 *En kaka!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| kakan rullar ett halvt varv på fatet och lite kokos dalar ner, nallen fnissar | 0,6 s in: 31 *Kakan är rullad i vit kokos!* | `nalle-fniss-4` (−2,7) |
+| **blågrön rullgardin**, kritan ritar blomman: en kvist med runda bollar, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| blomman fylls i, varmt gul med gröna blad | 33 *En gul blomma!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| bollarna gungar mjukt | 34 *Den är full av små, mjuka bollar.* | `nalle-wow-2` (−8,6) efter raden |
+| **tegelröd rullgardin**, kritan ritar hålet: en strandkant med gräs, vatten och en rund öppning, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| hålet fylls i, mörkt med gröna strån runt om | 36 *Ett hål vid vattnet!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **det lilla näbbdjuret kryper in i hålet**, vänder nosen utåt och blundar | 37 *Här bor näbbdjuret.* | mjukt, efter handlingen |
+|  | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
+| rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
+
+Kängurun, ungen och den röda jorden varken syns eller nämns i pausen. Den gula blomman ligger på blågrön botten.
+
+### Stopp 4, kängurun, det stora ögonblicket, `rost-4`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| rullgardinen har gått upp mot ett nytt landskap: röd jord, torrt gult gräs, varm himmel. **Två långa öron sticker upp ur gräset.** Bussen bromsar, nallen lutar sig fram | – | `nalle-ooo-3` (−11,7) |
+| klipp: detalj på öronen, som vrider sig åt var sitt håll | 40 *Oj, två långa öron! Vem är det där?* |  |
+| gisspaus 3 s, helbild: kängurun hoppar fram, tre lugna hopp, och stannar | – | tre mjuka dunsar |
+| kängurun poppar | 41 *En känguru!* | `pop`, `nalle-wow-1` (−15,9) |
+| klipp: halvbild på benen. **Kängurun tar ett skutt till** och landar mjukt, svansen lägger sig till rätta | 0,4 s in: 42 *Kängurun hoppar på sina starka ben.* | en mjuk duns |
+| klipp: halvbild på magen, 2 s utan ord. **Pungen buktar till, en gång och en gång till** | – | melodin ensam |
+| samma bild | 43 *Men oj … något rör sig på magen.* | `nalle-hmm-2` (−15,5) före raden |
+| **två små öron, sedan ett litet ansikte, tittar upp över kanten.** Ungen blinkar | 0,6 s in: 44 *En liten unge!* | ett litet mjukt pip |
+| samma bild. Mamman böjer ner huvudet och nosar på ungen | 45 *Den bor i mammas pung. Det är en varm ficka!* | `nalle-nojd-2` efter raden |
+| klipp: helbild. Mamman nickar, ungen sitter kvar i pungen | 46 *Hej då, kängurun och ungen!* | `nalle-hejda-1` (−6,3) |
+| tut, gräset glider | 47 *Snart är vi framme!* | `leksakstut-2` |
+
+Ungen ligger bakom pungens framkant i alla lägen och går aldrig igenom den. Kameran står still.
+
+### Återblick ⚓, `rost-5`
+
+Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
+
+48 *Oj, vad mycket vi har sett!* · 49 *Koalan.* · 50 *Operahuset.* · 51 *Näbbdjuret.* · 52 *Kängurun.* · 53 *Kakan.* · 54 *Blomman.* · 55 *Och hålet.*
+
+### Framme och hej då ⚓, `rost-5`
+
+| Bild | Malin | Ljud |
+|---|---|---|
+| bussen stannar med **Operahuset** bakom, samma hus som i introt | 56 *Nu är bussen framme, vid Operahuset!* | `pschhh` |
+| bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
+| klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
+|  | 59 *Då säger vi hej då.* |  |
+| klipp: helbild. Koalan i sitt träd öppnar ett öga, näbbdjuret vid strandkanten vickar på näbben, kängurun nickar och ungen tittar upp. Operahuset bakom | 60 *Hej då, Australien!* | ett litet pip, lågt |
+| klipp: närbild på nallen, som vinkar | 61 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
+| kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
+
+## Rösten
+
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-australien/`. 61 rader, ca 1900 tecken med taggarna, och ungefär 87 s tal.
+
+Lyssna särskilt på *Australien*, *koala* (betoning på *a*), *Operahuset*, *näbbdjur* och *känguru*. Raderna 20 och 21 ska låta som en mening.
+
+## De sanna sakerna
+
+Kollade 2026-12-27 mot sökträffar på webben, om inget annat står. Sidorna är inte lästa i sin helhet.
+
+| Rad | Påstående | Källa |
+|---|---|---|
+| 08 | koalan sover nästan hela dagen | [Tourism Australia](https://www.australia.com/en-nz/things-to-do/wildlife/facts-about-koalas.html): 18–22 timmar om dygnet. Talen varierar mellan källor |
+| 14, 15 | Operahuset har ett tak som ser ut som segel | [Sydney Opera House](https://sydneyoperahouse.com/our-story/the-spherical-solution): takets skal kallas ofta segel. Raden säger bara att det *ser ut som* segel |
+| 20, 21 | näbbdjuret har näbb och päls | [Wikipedia](https://www.Wikipedia.org/wiki/Platypus) |
+| 31 | kakan (lamington) är en australisk kaka med choklad och kokos | [Wikipedia](https://wikipedia.com/wiki/Lamington) |
+| 33, 34 | akacian har stora, luddiga, gula blommor. Den är landets blomma | [Australiens regering](https://pmc.gov.au/government/australian-national-symbols/australian-floral-emblem) |
+| 37 | näbbdjuret bor i ett hål i strandkanten | [Queenslands regering](https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/platypus) |
+| 45 | kängurungen bor i mammas pung | ur minnet, allmänt känt. Tiden i pungen varierar mellan källor och nämns inte |
+
+## Att göra
+
+1. ~~Sannas ja till manuset.~~ Klart 27/12.
+2. **Bilder:** Dockor: koalan, näbbdjuret och kängurun i profil, och ungen som egen bit bakom pungens kant. Lager: eukalyptusträd, hamnen, Operahuset i ett lager, bäcken med strandkanter, röd mark, torrt gräs, den gula blomman och hålet. Prompterna skrivs i en `bildlista.md`, när 134–137 är ur kön.
+3. **Bygget:** en ny bildvariant `d`, efter 134–137.
+4. **Röst:** kräver Sannas ja till krediterna.
+
+## Regelkoll
+
+- Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
+- Ingen härmning, och ingen närbild på nallen utanför fikapausen och slutet. ✅
+- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul eller vit rullgardin, mat på fat. ✅
+- Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
+- Det stora ögonblicket avslöjas inte före stopp 4, inte heller i introt eller fikapausen. ✅
+- Kängurun, koalan och näbbdjuret har inte varit med i någon annan byggd resa (sökt 27/12). ✅
+- Fikapausens tre saker har glidit förbi utan namn: kakorna i fönstret och blommorna vid vägen in, hålet efter näbbdjuret. ✅
+- Inga människor, inga flaggor, inga varumärken, ingen text på husen. ✅
+- Kimi har granskat. **Rättat:** kängurun tar ett skutt på raden om benen (42), kakan är inte längre *luddig* (31), *en* näbb (20), och raderna 34 och 45 är enklare. **Behållet:** 07 (Malin gör en paus före *somnar*, och ögonen faller ihop i den), 01b och 56 (samma form som i de andra resorna). ✅
+- **Inte kollat än:** allt i bild. Täta bilder behövs särskilt för ungen i pungen, koalans tassar runt stammen och näbbdjuret i vattenlinjen.

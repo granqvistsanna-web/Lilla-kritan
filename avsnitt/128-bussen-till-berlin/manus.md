@@ -4,6 +4,12 @@ Fjärde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../form
 
 Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 17.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: tv-tornet (33, 34, 54) i stället för lindbladet, kringlan (36, 37, 55) i stället för häcken. `rost-*.txt` är redan ändrade (1885 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
 **FÖRHANDSVISNINGEN UTAN RÖST: KLAR** (27/12 kl. 18.23). Den ligger i `film/avsnitt-128-forhandsvisning-text.mp4` (4:49, Malins rader som text), är granskad i bild och ligger på kort 128 med status `pagar`. **Ingen har lyssnat på ljudet.** Den schemalagda röstkörningen får göra steg 1–12 i *Efter inspelningen av rösten*. (Stod det INTE KLAR här fick den bara göra steg 1–4.)

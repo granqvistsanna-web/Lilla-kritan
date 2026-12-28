@@ -6,16 +6,16 @@ stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -802 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 125/1249 (10%) 3.8s
-frames 250/1249 (20%) 6.0s
-frames 375/1249 (30%) 7.4s
-frames 500/1249 (40%) 10.0s
-frames 625/1249 (50%) 11.0s
-frames 750/1249 (60%) 13.0s
-frames 875/1249 (70%) 14.3s
-frames 1000/1249 (80%) 17.0s
-frames 1125/1249 (90%) 19.7s
-frames 1249/1249 (100%) 21.1s
-wrote film/brasilia-kapybaran-snabb.mp4 in 22.4s
+frames 125/1249 (10%) 2.8s
+frames 250/1249 (20%) 3.8s
+frames 375/1249 (30%) 5.0s
+frames 500/1249 (40%) 9.3s
+frames 625/1249 (50%) 10.5s
+frames 750/1249 (60%) 11.8s
+frames 875/1249 (70%) 13.2s
+frames 1000/1249 (80%) 14.6s
+frames 1125/1249 (90%) 17.9s
+frames 1249/1249 (100%) 20.3s
+wrote film/brasilia-kapybaran-snabb.mp4 in 20.9s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-kapybaran-snabb.mp4 frames 0..1249 (0.00s..41.63s) 960x540 in 22.4s
+film/brasilia-kapybaran-snabb.mp4 frames 0..1249 (0.00s..41.63s) 960x540 in 20.9s

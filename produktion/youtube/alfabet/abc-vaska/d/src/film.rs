@@ -206,7 +206,7 @@ fn kullen<'a>(ctx: &FFramesContext<'a, '_>, t: f64, x0: f64) -> Svgr<'a> {
         <linearGradient id="dag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A9DAF2" /><stop offset="100%" stop-color="#E4F5F4" /></linearGradient>
         <rect x="-900" y="-1000" width="4200" height="760" fill="#A9DAF2" /><rect x="-900" y="-241" width="4200" height={GOLVKANT + 241.} fill="url(#dag)" />
         {glider(70., 700., -90., 330., 2)}{glider(70., 2500., 250., 380., 1)}{glider(110., 1500., 60., 520., 0)}{glider(110., 3400., -190., 420., 1)}
-        <path d="M-900 800 C-500 640 100 610 700 690 C1200 750 1700 640 2300 660 C2800 670 3100 740 3300 800 V900 H-900Z" fill="#C2E3BC" />
+        <path d="M-900 800 C-500 640 100 610 700 690 C1200 750 1700 640 2300 660 C2800 670 3100 740 3300 800 V1700 H-900Z" fill="#C2E3BC" />
         <g transform={format!("rotate({:.2} 2010 850)", 5. + 1.2 * sv(t, 0.45))}>{star_bild(ctx, "ek.png", [731., 795.], 2010., GOLVKANT + 56., 470.)}</g>
         <path d={"M-900 1700 V1040 C-100 800 500 770 1000 770 C1500 770 2200 800 3300 1060 V1700Z"} fill="#AAD88F" /><path d={"M-900 1040 C-100 800 500 770 1000 770 C1500 770 2200 800 3300 1060"} fill="none" stroke="#8FC274" stroke-width="7" />
     </g>)

@@ -1,0 +1,12 @@
+05-en-rund-gra-nos  [curious] Oj, en rund, grå nos! Vem är det där?
+06-en-sjoko  [happy] En sjöko!
+07-tuggar-pa-sjogras  [playful] Sjökon tuggar på sjögräs.
+08-som-kon-pa-angen  [warm] Precis som kon tuggar gräs på ängen!
+10-hej-da-sjokon  [happy] Hej då, sjökon!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-nagot-rosa-och-blankt  [curious] Hm … något rosa och blankt! Vad är det där?
+13-en-rosa-bil  [happy] En rosa bil!
+14-blank-som-en-spegel  [warm] Bilen är blank som en spegel.
+15-jattegammal  [amazed] Och tänk, den är jättegammal!
+16-hej-da-bilen  [happy] Hej då, bilen!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

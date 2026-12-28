@@ -8,21 +8,21 @@ Listan visar vad manuset kräver, och valen. Skriven av `bildlista.py` ur `lager
 
 | # | Typ | Vad | Val |
 |---|---|---|---|
-| 1 | Djur, förlaga och dockark | korpen i profil åt vänster: rund blåsvart kropp, lång stjärt, kraftig näbb, tre fjädrar under hakan | förlaga ✅ v1 (rundast och tydligast), arket ☐ |
-| 2 | Djur, förlaga och dockark | pelikanen i profil åt vänster: gräddvit kropp, lång hals, lång näbb och en stor orange påse som egen del | förlaga ✅ v2 (näbben och påsen går fria från halsen), arket ☐ |
-| 3 | Bakgrund | ljus himmel och en park med låga träd längst bort, speglas skarvfritt | ☐ |
-| 4 | Lager | raden med tegelröda och krämvita hus (vägen in, stopp 2 och stopp 4) | ☐ |
-| 5 | Lager | husfönstret med det blå fatet med smörgåsar (vägen in) | ☐ |
-| 6 | Lager | stenmuren, den röda trädgårdsmuren, den platta stenen, bäret, gräset | ☐ |
-| 7 | Den röda bussen | slätt röd, två våningar, dubbeldörr, rutor som speglar himlen. Inga skyltar, siffror eller människor. Dörrbladen klipps ur bilden i `klipp.py` | ☐ |
-| 8 | Lager | dammen, vassen (två storlekar), den gröna bänken, fisken | ☐ |
-| 9 | Lager | stora trädet, unga trädet, rosenbusken, parkens grind, molnet | ☐ |
-| 10 | Klocktornet | tornet med tom skiva, och urtavlan med tolv streck för sig. Visarna ritas i kod | ☐ |
-| 11 | Klocktornet | floden och kajen (utifrån), stenbron, och tornets vägg nära runt den tomma skivan | ☐ |
-| 12 | Fikapausen | smörgåsen på fatet, gurkskivan, rosen halvöppen och utslagen, bänken (samma som i stopp 3) | ☐ |
+| 1 | Djur, förlaga och dockark | korpen i profil åt vänster: rund blåsvart kropp, lång stjärt, kraftig näbb, tre fjädrar under hakan | förlaga ✅ v1 (rundast och tydligast), arket ✅ v1 |
+| 2 | Djur, förlaga och dockark | pelikanen i profil åt vänster: gräddvit kropp, lång hals, lång näbb och en stor orange påse som egen del | förlaga ✅ v2 (näbben och påsen går fria från halsen), arket ✅ v1, påsen ur v2 |
+| 3 | Bakgrund | ljus himmel och en park med låga träd längst bort, speglas skarvfritt | ✅ v1 (lugnast, inga enskilda träd) |
+| 4 | Lager | raden med tegelröda och krämvita hus (vägen in, stopp 2 och stopp 4) | ✅ v2 (rena väggar, ingen marklinje) |
+| 5 | Lager | husfönstret med det blå fatet med smörgåsar (vägen in) | ✅ v1 (hel i bild, tydliga smörgåsar) |
+| 6 | Lager | stenmuren, den röda trädgårdsmuren, den platta stenen, bäret, gräset | ✅ v2 (lugna gråtoner, helt jämn ovankant) |
+| 7 | Den röda bussen | slätt röd, två våningar, dubbeldörr, rutor som speglar himlen. Inga skyltar, siffror eller människor. Dörrbladen klipps ur bilden i `klipp.py` | ✅ v1 (slät, moln i rutorna, inga skyltar); en röd stolpe framför vindrutan i `klipp.py` |
+| 8 | Lager | dammen, vassen (två storlekar), den gröna bänken, fisken | ✅ v1 (hög vass att gömma sig i); fiskens öga målat över i `klipp.py` |
+| 9 | Lager | stora trädet, unga trädet, rosenbusken, parkens grind, molnet | ✅ v1 (stora lugna bladmassor, ren grind) |
+| 10 | Klocktornet | tornet med tom skiva, och urtavlan med tolv streck för sig. Visarna ritas i kod | ✅ v1 (hela tornet med spiran, tolv rena streck) |
+| 11 | Klocktornet | floden och kajen (utifrån), stenbron, och tornets vägg nära runt den tomma skivan | floden ✅ v2 (brett vatten, lite blåare i `klipp.py`), bron ✅ v1 (jämn ton), tornets vägg nära ✅ v1 (samma sten som tornet) |
+| 12 | Fikapausen | smörgåsen på fatet, gurkskivan, rosen halvöppen och utslagen, bänken (samma som i stopp 3) | ✅ v2 (smörgåsen läses direkt). Fatet var genomskinligt och är omritat helt i `klipp.py`, den lösa skivan är en kopia av mittskivan |
 | 13 | Kod | gatorna och trottoarerna, visarna, kritringen vid varje slag, dörröppningen, hjulens bultar, ringarna i dammen, ansiktena |  |
 | 14 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt |  |
-| 15 | Karta | introts karta: vägen till England, ikonen är klocktornet | ☐ |
+| 15 | Karta | introts karta: vägen till England, ikonen är klocktornet | ikonen ✅, kartan visas i introt |
 | 16 | Miniatyr | pelikanen stor vid dammen, nallen i bussfönstret | ☐ |
 
 ## Prompterna

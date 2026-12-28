@@ -1,0 +1,95 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "unge-2",
+  "unge-1",
+  "kropp",
+  "vinge",
+  "tofs",
+  "huvud"
+ ],
+ "kopplad": {
+  "tofs": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "unge-2": {
+   "fil": "cut/dopping-unge-2.png",
+   "vridpunkt": [
+    696.3,
+    539.1
+   ]
+  },
+  "unge-1": {
+   "fil": "cut/dopping-unge-1.png",
+   "vridpunkt": [
+    497.8,
+    536.6
+   ]
+  },
+  "kropp": {
+   "fil": "cut/dopping-kropp.png",
+   "vridpunkt": [
+    602.1,
+    638.4
+   ]
+  },
+  "vinge": {
+   "fil": "cut/dopping-vinge.png",
+   "vridpunkt": [
+    416.4,
+    602.8
+   ]
+  },
+  "tofs": {
+   "fil": "cut/dopping-tofs.png",
+   "vridpunkt": [
+    264.7,
+    237.9
+   ]
+  },
+  "huvud": {
+   "fil": "cut/dopping-huvud.png",
+   "vridpunkt": [
+    240.8,
+    686.7
+   ]
+  }
+ },
+ "oga": [
+  [
+   221,
+   279,
+   19
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   246,
+   332,
+   19
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "ungars_oga": {
+  "unge-2": [
+   637.2,
+   372.4,
+   11.9
+  ],
+  "unge-1": [
+   428.6,
+   398.7,
+   11.9
+  ]
+ }
+}

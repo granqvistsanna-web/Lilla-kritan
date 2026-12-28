@@ -22,12 +22,12 @@ STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['t
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(F['liv_0'],'knaster/knaster-1',-8,.5),(F['fakta_0']+L['31']+.15,'nalle-fniss/nalle-fniss-4',-2.7),
        (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
-       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+.4,'hopp-mjuk/hopp-mjuk-1',-18),(l2+.9,'hopp-mjuk/hopp-mjuk-1',-18),(l2+1.65,'hopp-mjuk/hopp-mjuk-1',-15),(l2+2.1,E+'pip-2',-18),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
+       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(F['pop_2']+.2,E+'vagor-lugn',-20,4.5),(l2+.15,'plask/plask-1',-14),(l2+1.45,'plask/plask-2',-20),(l2+2.,'plask/plask-3',-20),(l2+2.55,'plask/plask-2',-20),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-kapstaden.json (../stopp/src/slut_kapstaden.rs)
 Z=json.load(open('plattor/slut-kapstaden.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(49+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,malin=malin('slut-kapstaden'),
-  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),E+'parlhona-1',-16),(efter(1),'pling/pling-1',-17),(efter(2),E+'pip-1',-16),(efter(3),'glimt/glimt-2',-12),(efter(4),'glimt/glimt-1',-12),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),E+'parlhona-1',-16),(efter(1),'pling/pling-1',-17),(efter(2),E+'pip-1',-16),(efter(3),'glimt/glimt-2',-12),(efter(4),'glimt/glimt-1',-12),(O[6]+.4,'plask/plask-2',-20),(efter(6),'plask/plask-3',-20),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
         (Z['nick']+.1,E+'parlhona-2',-17),(Z['nick']+.9,E+'pip-1',-17),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])
 # ett ljud som inte finns än (ljud/README.md) lämnar en lucka

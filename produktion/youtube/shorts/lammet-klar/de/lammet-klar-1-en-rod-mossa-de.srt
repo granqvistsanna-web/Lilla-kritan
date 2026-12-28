@@ -1,0 +1,20 @@
+1
+00:00:01,300 --> 00:00:03,760
+Schau mal, der Malstift malt was!
+
+2
+00:00:13,360 --> 00:00:15,840
+Eine Mütze! Bitte schön, kleines Lamm.
+
+3
+00:00:18,340 --> 00:00:19,810
+Danke, lieber Malstift!
+
+4
+00:00:22,010 --> 00:00:22,880
+Gefällt sie dir?
+
+5
+00:00:26,480 --> 00:00:28,370
+Und jetzt… Mütze auf!
+

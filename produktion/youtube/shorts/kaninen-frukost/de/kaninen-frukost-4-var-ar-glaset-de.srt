@@ -1,0 +1,12 @@
+1
+00:00:00,300 --> 00:00:03,440
+Und die Milch? Hm… wo ist denn das Glas?
+
+2
+00:00:07,140 --> 00:00:09,510
+Hilfst du dem Hasen? Siehst du die Milch?
+
+3
+00:00:15,010 --> 00:00:17,240
+Ja, da! Da ist das Glas!
+

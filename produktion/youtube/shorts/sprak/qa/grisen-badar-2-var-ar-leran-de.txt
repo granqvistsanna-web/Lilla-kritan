@@ -1,0 +1,9 @@
+grisen-badar-2-var-ar-leran-de längd 25.500000   I: -13.3 LUFS  Peak: -2.3 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: silence_start: 10.136917 silence_duration: 3.539187 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (0 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/grisen-badar-2-var-ar-leran-de-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

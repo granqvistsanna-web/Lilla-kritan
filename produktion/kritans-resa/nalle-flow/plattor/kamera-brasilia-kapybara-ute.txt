@@ -2,7 +2,7 @@ f1 14.350
 landar1 14.900
 flytt 17.150
 f2 17.850
-landar2 18.400
+landar2 18.350
 huvud 19.000
 m43 19.300
 gasp0 21.000

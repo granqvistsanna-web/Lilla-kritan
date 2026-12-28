@@ -7,10 +7,10 @@
 30-en-croissant  [happy] En croissant!
 31-varm-och-mjuk  [warm] Croissanten är varm och mjuk.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
-33-en-kastanj  [happy] En kastanj!
-34-vaxer-pa-traden  [warm] Kastanjerna växer på träden.
+33-en-flodbat  [happy] En flodbåt!
+34-under-broarna  [warm] Båten åker under broarna.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-36-ett-fonster  [happy] Ett fönster!
-37-har-sover-katten  [warm] Här sover katten.
+36-en-basker  [happy] En basker!
+37-mjuk-rund-mossa  [warm] Baskern är en mjuk, rund mössa.
 38-tack-kritan  [happy] Tack, kritan!
 39-nu-aker-vi  [cheerful] Nu åker vi!

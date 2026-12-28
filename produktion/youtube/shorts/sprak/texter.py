@@ -23,8 +23,8 @@ if sys.argv[1] == 'skriv':
         kan, hela, tagg, sprak, sv, lista = KANAL[l]; avs = K[L[0][0]]['avs']; namn, _ = A[f'{avs}-{l}']
         ut = f'# {namn} ({avs}) – {sv} Shorts ({kan})\n\nStående 1080×1920 i helskärm, renderade ur scenen på {sv} med `produktion/youtube/shorts/sprak/gor.py` (2026-12-26). Ljudet är oförändrat ur `film/avsnitt-{avs}-{l}.mp4`. En bilderbok utan sång: texterna kallar den aldrig sång. Inte uppladdade.\n\n**Samma för alla:** Gjort för barn: **Ja**. Språk: {sprak}. {f"Spellista: **{lista}**. " if lista else ""}Undertexter → Ladda upp fil → Med tidskoder (`.srt` bredvid varje film). Relaterad video: {namn}. Länken till hela avsnittet fungerar först när avsnittet är offentligt på kanalen: ligger det schemalagt senare än shorten, ta bort länkraden tills dess.\n'
         for i, l, f in L:
-            r = P[f'{i}-{l}']; t, b = T[f'{i}-{l}']; lank = A[f'{avs}-{l}'][1] or 'LÄNK (avsnittet är inte uppladdat än)'
-            ut += f"\n---\n\n## {f.stem} ({r['b'] - r['a']:.0f} s, film {tid(r['a'] + r['off'])}–{tid(r['b'] + r['off'])})\n\n```\n{t} | {namn} | {kan}\n```\n```\n{b}\n\n{hela}: {lank}\n\n{kredit(avs, l)}{tagg}\n```\n"
+            r = P[f'{i}-{l}']; t, b = T[f'{i}-{l}']; lank = A[f'{avs}-{l}'][1]; saknas = '' if lank else f'*Länken saknas: avsnittet är inte uppladdat än. Lägg in den i `avsnitt.json` och kör `texter.py skriv` igen, så kommer raden "{hela}: …" med.*\n\n'
+            ut += f"\n---\n\n## {f.stem} ({r['b'] - r['a']:.0f} s, film {tid(r['a'] + r['off'])}–{tid(r['b'] + r['off'])})\n\n{saknas}```\n{t} | {namn} | {kan}\n```\n```\n{b}\n\n{f'{hela}: {lank}' + chr(10) * 2 if lank else ''}{kredit(avs, l)}{tagg}\n```\n"
             if len(f'{t} | {namn} | {kan}') > 100: print('FÖR LÅNG TITEL', i, l)
         m = mapp / ('texter.md' if not (mapp / 'texter.md').exists() or 'sprak/gor.py' in (mapp / 'texter.md').read_text() else 'texter-2.md'); m.write_text(ut); print(m)
 else:

@@ -1,0 +1,16 @@
+1
+00:00:00,600 --> 00:00:04,640
+Fertig angezogen, kleines Lamm! Kannst du mit den Stiefeln stampfen?
+
+2
+00:00:08,640 --> 00:00:10,370
+Stampf, stampf, stampf!
+
+3
+00:00:14,670 --> 00:00:17,110
+Tschüss, kleines Lamm! Tschüss, rote Mütze!
+
+4
+00:00:20,710 --> 00:00:22,780
+Viel Spaß draußen! Bis bald!
+

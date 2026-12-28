@@ -2,7 +2,7 @@
 # 132: tiderna, nallens tabeller och filmen → film/kapstaden-<del>.mp4 (bara bild). Nallen ritas i samma rendering (NALLE_TABELL), så delarna renderas en gång.
 #   bash rendera-kapstaden.sh tider                                         tiderna och tabellerna (snabbt, före stillbilder)
 #   bash ../../../verktyg/rendera-plats.sh bash rendera-kapstaden.sh [snabb] [vagen-in-kapstaden parlhonan fyren klippgravlingen fika-kapstaden taffelberget slut-kapstaden]
-set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
+set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 KVINNA=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-kapstaden parlhonan fyren klippgravlingen fika-kapstaden taffelberget slut-kapstaden}"

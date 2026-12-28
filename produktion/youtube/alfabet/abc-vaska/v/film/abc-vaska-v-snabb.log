@@ -1,0 +1,16 @@
+plats 1: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_v render --draft -o film/abc-vaska-v-snabb.mp4
+rendering 8124 frames
+frames 813/8124 (10%) 10.2s
+frames 1625/8124 (20%) 21.1s
+frames 2438/8124 (30%) 30.3s
+frames 3250/8124 (40%) 39.3s
+frames 4062/8124 (50%) 48.9s
+frames 4875/8124 (60%) 59.2s
+frames 5687/8124 (70%) 68.4s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 6500/8124 (80%) 79.1s
+frames 7312/8124 (90%) 89.9s
+frames 8124/8124 (100%) 98.3s
+encoding audio
+wrote film/abc-vaska-v-snabb.mp4 in 106.4s
+film/abc-vaska-v-snabb.mp4 frames 0..8124 (0.00s..270.80s) 960x540 in 106.4s

@@ -33,3 +33,33 @@ Full episode: https://youtu.be/OOo5K9QkOvQ
 
 #shorts #kidsstory #tinycrayontv
 ```
+
+---
+
+## sanden-3-var-ar-spaden-en (40 s, film 2:05,3–2:45,6)
+
+```
+Where's the shovel? 🏖️🐆 | Sandcastles with the Leopard | Tiny Crayon TV
+```
+```
+Uh-oh, where did the shovel go? Can you help the leopard? There it is, behind the bucket! Wow, three sandcastles!
+
+Full episode: https://youtu.be/OOo5K9QkOvQ
+
+#shorts #kidsstory #tinycrayontv
+```
+
+---
+
+## sanden-4-plask-plask-en (42 s, film 3:18,2–3:59,9)
+
+```
+Splash, splash! A floatie! 🛟🐆 | Sandcastles with the Leopard | Tiny Crayon TV
+```
+```
+What's the crayon drawing now? A floatie for the leopard! Look at you float! Splash, splash!
+
+Full episode: https://youtu.be/OOo5K9QkOvQ
+
+#shorts #kidsstory #tinycrayontv
+```

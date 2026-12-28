@@ -1,0 +1,20 @@
+1
+00:00:02,010 --> 00:00:04,110
+Huch! Ein Eimer auf dem Kopf!
+
+2
+00:00:08,210 --> 00:00:10,510
+Der Eimer ist ein Hut!
+
+3
+00:00:17,310 --> 00:00:18,950
+Na, wollen wir jetzt bauen?
+
+4
+00:00:24,150 --> 00:00:27,460
+Erst ein Sandkuchen. Klopf, klopf… tada!
+
+5
+00:00:32,500 --> 00:00:35,480
+Und noch einer. Klopf, klopf… tada!
+

@@ -1,6 +1,6 @@
 //! 132 Bussen till Kapstaden, slutet (STOPP=slut-kapstaden): återblicken, framme vid Taffelberget och hej då, utsidan. Samma kamera, buss och takt som slut_tokyo.rs.
-//! Berget med sin molnduk ligger på andra sidan vattnet när bussen är framme. Tiderna skrivs av TIDER=<mapp> till slut-kapstaden.json. Replikernas längder: kapstaden_rader.rs.
-use crate::{blink, bump, gulkrita, kapstaden::{berg, havet, molnbank, molnduk, platt, sprattar, vila, Djur, BG_FAS, KLIPPIS, PARLAN}, kapstaden_matt::*, kapstaden_rader::*, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, paris_vag::glimt, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+//! Berget med sin molnduk är ett enda, långt bort bakom vägen: där stannar bussen. Tiderna skrivs av TIDER=<mapp> till slut-kapstaden.json. Replikernas längder: kapstaden_rader.rs.
+use crate::{blink, bump, gulkrita, kapstaden::{berg, havet, molnbank, molnduk, pingvin, platt, sprattar, vila, Djur, BADAR, BG_FAS, KLIPPIS, PARLAN}, kapstaden_matt::*, kapstaden_rader::*, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, paris_vag::glimt, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -8,10 +8,10 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// pärlhönan, fyren, klippgrävlingen, Taffelberget, skorpan, blomman, stenen: 2,15 s emellan
+/// pärlhönan, fyren, klippgrävlingen, Taffelberget, skorpan, blomman, stranden: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.31;
-/// bussen stannar strax efter stenen, med berget på andra sidan vattnet
+/// bussen stannar strax efter stranden, med berget på andra sidan vattnet
 const T_BROMS: f64 = ORD[6] + 2.2;
 const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
@@ -40,11 +40,12 @@ const HEL_X: f64 = 780.;
 const HOJD: [f64; 2] = [0.20, 0.15];
 /// den platta stenen klippgrävlingen ligger på (m)
 const STEN_M: f64 = 0.075;
-/// berget i återblicken: z och bredd (m). När bussen är framme ligger det på andra sidan vattnet: z och bredd
-const BERG_ORD: (f32, f64) = (Z - 0.34, 1.06);
-const BERG_BORTA: (f32, f64) = (-2.6, 2.75);
-/// hejdå-bilden: x från bussen (m): pärlhönan, klippgrävlingens sten, fyren, berget
-const VID: [f64; 4] = [0.36, 0.80, -0.56, 0.16];
+/// berget: z och bredd (m). Det är ett enda berg, långt bort: det glider sakta in under återblicken, får sin kontur på ordet och är sedan där bussen stannar
+const BERG_BORTA: (f32, f64) = (-7.07, 5.43);
+/// dess mitt från bussen (m) i resan och i hejdå-bilden
+const BERG_X: [f64; 2] = [-0.16, 0.386];
+/// hejdå-bilden: x från bussen (m): pärlhönan, klippgrävlingens sten, fyren
+const VID: [f64; 3] = [0.36, 0.80, -0.56];
 
 /// så mycket av himlen ligger ovanför bilden: vattenlinjen hamnar på y ≈ 686, minst 45 px bakom allt som står på sanden (testet räknar)
 const UPP: f64 = 250.;
@@ -64,7 +65,7 @@ impl SlutKapstaden {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - if i == 3 { BERG_ORD.0 } else { Z }) as f64 / f);
+        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - Z) as f64 / f);
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutKapstaden { x, djur: [ny("parlhonaliten", PARLAN), ny("klippgravlingliten", KLIPPIS)], ute }
     }
@@ -125,14 +126,6 @@ impl SlutKapstaden {
         let (kx, kw) = (x + 0.5 * (BERG_KANTB[0] + BERG_KANTB[1] - 1.) * w, (BERG_KANTB[1] - BERG_KANTB[0]) * w);
         fframes::svgr!(<g>{molnbank(t, 9., kx, y, kw, ctx)}{berg(x, y, w, true, ctx)}{molnduk(id, t, 9., kx, y, kw, ctx)}</g>)
     }
-    /// återblickens berg: på stranden bakom vägen, med en rad vita hus vid foten
-    fn berget_ord<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let (z, b) = BERG_ORD; let (sx, sy, m) = self.plats(k, self.x[3], z); let w = b * m; if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); } let h = w / BERG_LITEN.1; let y = sy - (1. - BERG_KANT) * h;
-        let s = 1. + 0.04 * bump(t, ORD[3] - 0.25, 0.45); let [g, r] = gul(3, t, 1.);
-        let kontur = if g > 0. && t < T_TUT { gulkrita::kontur("kapstaden-ord3", vec![self.berget("sduk-g", t, sx, y, w, ctx)], g, r, [sx, sy - h / 2.], [sx - w / 2. - 40., sy - 1.25 * h - 40., w + 80., 1.25 * h + 80.]) } else { Svgr::empty() };
-        let (_, _, mh) = self.plats(k, self.x[3], z + 0.06); let hh = 0.05 * mh; let hw = hh * PLATTA_LITEN.1;
-        fframes::svgr!(<g><g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4}) translate({:.1} {:.1})", -sx, -sy)}>{kontur}{self.berget("sduk", t, sx, y, w, ctx)}</g>{skugga(sx - 0.55 * hw, sy + 0.012 * m, 0.48 * hw, 0.7)}{crate::kopenhamn::bild(PLATTA_LITEN, sx - 0.55 * hw, sy + 0.016 * m, hh, false, ctx)}{skugga(sx + 0.75 * hw, sy + 0.012 * m, 0.48 * hw, 0.7)}{crate::kopenhamn::bild(PLATTA_LITEN, sx + 0.75 * hw, sy + 0.016 * m, hh, true, ctx)}</g>)
-    }
     /// en låg vit trädgårdsmur, som skorpan ligger på. x: mitten
     fn muren<'a>(&self, k: Vec3, x: f64) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(k, x, Z - 0.02); let (w, h) = (0.42 * m, MUR_M * m); if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
@@ -143,29 +136,39 @@ impl SlutKapstaden {
         let (sx, sy, m) = self.plats(k, x, Z - 0.02); let r = 0.115 * m; let y = sy - (MUR_M + 0.016) * m; if !(-300. ..2220.).contains(&sx) { return Svgr::empty(); }
         fframes::svgr!(<g><ellipse cx={sx} cy={y + 0.2 * r} rx={0.7 * r} ry={0.09 * r} fill="#8E8574" opacity="0.4" /><path d={format!("M{:.1} {y:.1} Q{:.1} {:.1} {:.1} {:.1} L{:.1} {:.1} Q{:.1} {:.1} {:.1} {y:.1} Z", sx - r, sx - 0.8 * r, y + 0.2 * r, sx - 0.5 * r, y + 0.2 * r, sx + 0.5 * r, y + 0.2 * r, sx + 0.8 * r, y + 0.2 * r, sx + r)} fill="#5E9BC4" /><ellipse cx={sx} cy={y} rx={r} ry={0.11 * r} fill="#7FB6D8" /></g>)
     }
+    /// en låg dyn, utan skugga: den går mjukt över i sanden
+    fn dynen<'a>(&self, k: Vec3, x: f64, z: f32, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); crate::kopenhamn::bild(DYN_LAG, sx, sy, h * m, false, ctx) }
     /// det blänker i lyktan när ordet sägs och när vi säger hej då
     fn lyktan<'a>(&self, k: Vec3, x: f64, z: f32, h: f64, u: f64) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); glimt(sx - 0.02 * h * m, sy - h * m * (1. - LYKTA_Y + 0.01), 0.1 * h * m, u) }
+    /// fikapausens strand med pingvinen i vattnet: den stänker när ordet sägs
+    fn stranden_liten<'a>(&self, t: f64, hp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let ([x, y], s) = BADAR; let q = hp / STRANDEN_WH[1]; let (fil, bh) = STRANDEN_LITEN;
+        let bild = ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />));
+        fframes::svgr!(<g>{bild}<g transform={format!("translate({:.2} {:.2}) scale({:.5})", q * (x - STRANDEN_WH[0] / 2.), q * (y - STRANDEN_WH[1]), q * s)}>{pingvin(t - ORD[6] + 1.1, ctx)}</g></g>)
+    }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
         let (hx, hy, hm) = self.plats(k, self.x[0], Z);
-        fframes::svgr!(<g>{self.berget_ord(t, k, ctx)}{runt(BUSKE, 0, 0.27, 0.15)}{runt(GRASTUVA, 0, -0.3, 0.07)}{self.djuret(0, t, hx, hy, hm, ctx)}
-            {runt(DYN_LAG, 1, 0.2, 0.06)}{self.sak_ord(1, t, k, 0.5, FYREN_LITEN.1, 0.3, 0., |hp| bild(FYREN_LITEN, hp))}{self.lyktan(k, self.x[1], Z, 0.5, t - ORD[1] - 0.15)}{runt(GRASTUVA2, 1, -0.24, 0.06)}
+        fframes::svgr!(<g>{runt(BUSKE, 0, 0.27, 0.15)}{runt(GRASTUVA, 0, -0.3, 0.07)}{self.djuret(0, t, hx, hy, hm, ctx)}
+            {self.dynen(k, self.x[1] + 0.2, Z - 0.05, 0.06, ctx)}{self.sak_ord(1, t, k, 0.5, FYREN_LITEN.1, 0.3, 0., |hp| bild(FYREN_LITEN, hp))}{self.lyktan(k, self.x[1], Z, 0.5, t - ORD[1] - 0.15)}{runt(GRASTUVA2, 1, -0.24, 0.06)}
             {self.klippis(t, k, self.x[2], Z, true, ctx)}
             {self.muren(k, self.x[4])}{self.fatet(k, self.x[4])}{self.sak_ord(4, t, k, 0.085, SKORPAN_LITEN.1, 0., 0.96 * MUR_M + 0.016, |hp| bild(SKORPAN_LITEN, hp))}
-            {self.sak(t, k, GRASTUVA2, self.x[5] + 0.3, Z - 0.03, 0.06, false, ctx)}{self.sak(t, k, BUSKE_GRON, self.x[5], Z - 0.02, 0.13, false, ctx)}{self.sak_ord(5, t, k, 0.17, BLOMMAN_LITEN.1, 0., 0.05, |hp| bild(BLOMMAN_LITEN, hp))}
-            {self.sak_ord(6, t, k, 0.12, STENEN_LITEN.1, 0.46, 0., |hp| bild(STENEN_LITEN, hp))}{self.sak(t, k, SMASTENAR, self.x[6] + 0.25, Z + 0.02, 0.022, false, ctx)}</g>)
+            {self.sak(t, k, GRASTUVA2, self.x[5] + 0.24, Z - 0.03, 0.06, false, ctx)}{self.sak_ord(5, t, k, 0.2, PROTEA_LITEN.1, 0., 0.03, |hp| bild(PROTEA_LITEN, hp))}{self.sak(t, k, BUSKE_GRON, self.x[5], Z + 0.01, 0.07, false, ctx)}
+            {self.sak_ord(6, t, k, 0.23, STRANDEN_LITEN.1, 0., 0., |hp| self.stranden_liten(t, hp, ctx))}</g>)
     }
     /// framme: berget med duken på stranden, och i hejdå-bilden djuren och fyren
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let xb = buss_x(SLUT); let (z, b) = BERG_BORTA; let (sx, _, m) = self.plats(k, xb + VID[3], z); let w = b * m;
-        let berget = if sx - w / 2. > 1960. { Svgr::empty() } else { let h = w / BERG_LITEN.1; let fot = self.stranden(k) + 0.012 * w; let dh = 0.62 * w / DYN_LAG.1;
+        let xb = buss_x(SLUT); let (z, b) = BERG_BORTA; let (sx, _, m) = self.plats(k, xb + BERG_X[(K_HEL..K_NALLE).contains(&t) as usize], z); let w = b * m;
+        let berget = if sx - w / 2. > 1960. { Svgr::empty() } else { let h = w / BERG_LITEN.1; let fot = self.stranden(k) + 0.012 * w; let dh = 0.62 * w / DYN_LAG.1; let y = fot - (1. - BERG_KANT) * h;
+            let s = 1. + 0.03 * bump(t, ORD[3] - 0.25, 0.45); let [g, r] = gul(3, t, 1.);
+            let kontur = if g > 0. && t < T_TUT { gulkrita::kontur("kapstaden-ord3", vec![self.berget("sduk-g", t, sx, y, w, ctx)], g, r, [sx, fot - h / 2.], [sx - w / 2. - 40., fot - 1.25 * h - 40., w + 80., 1.25 * h + 80.]) } else { Svgr::empty() };
             // foten står på sanden innanför vattenlinjen, bakom en låg dyn: inget får se ut att flyta på vattnet (Sanna 27/12, 127)
-            fframes::svgr!(<g>{self.berget("fduk", t, sx, fot - (1. - BERG_KANT) * h, w, ctx)}{skugga(sx, fot, 0.46 * w, 0.8)}{crate::kopenhamn::bild(DYN_LAG, sx - 0.29 * w, fot + 0.16 * dh, dh, false, ctx)}{crate::kopenhamn::bild(DYN_LAG, sx + 0.29 * w, fot + 0.2 * dh, dh, true, ctx)}</g>) };
+            fframes::svgr!(<g><g transform={format!("translate({sx:.1} {fot:.1}) scale({s:.4}) translate({:.1} {:.1})", -sx, -fot)}>{kontur}{self.berget("fduk", t, sx, y, w, ctx)}</g>{crate::kopenhamn::bild(DYN_LAG, sx - 0.29 * w, fot + 0.16 * dh, dh, false, ctx)}{crate::kopenhamn::bild(DYN_LAG, sx + 0.29 * w, fot + 0.2 * dh, dh, true, ctx)}</g>) };
         if !(K_HEL..K_NALLE).contains(&t) { return berget; }
         let (hx, hy, hm) = self.plats(k, xb + VID[0], Z + 0.42);
-        fframes::svgr!(<g>{berget}{self.sak(t, k, DYN_LAG, xb + VID[2] - 0.12, Z - 0.1, 0.055, false, ctx)}{self.sak(t, k, FYREN_LITEN, xb + VID[2], Z - 0.02, 0.5, false, ctx)}{self.lyktan(k, xb + VID[2], Z - 0.02, 0.5, t - T_NICK)}{self.sak(t, k, BUSKE_LITEN, xb + 0.42, Z - 0.05, 0.13, false, ctx)}{self.klippis(t, k, xb + VID[1], Z + 0.1, false, ctx)}{self.djuret(0, t, hx, hy, hm, ctx)}</g>)
+        fframes::svgr!(<g>{berget}{self.dynen(k, xb + VID[2] - 0.12, Z - 0.1, 0.055, ctx)}{self.sak(t, k, FYREN_LITEN, xb + VID[2], Z - 0.02, 0.5, false, ctx)}{self.lyktan(k, xb + VID[2], Z - 0.02, 0.5, t - T_NICK)}{self.klippis(t, k, xb + VID[1], Z + 0.1, false, ctx)}{self.djuret(0, t, hx, hy, hm, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-kapstaden.py) och ljudet
@@ -215,7 +218,7 @@ impl Video for SlutKapstaden {
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {self.bakgrund(t, k, ctx)}
-            <g filter="url(#boil-slut)">{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
+            <g filter="url(#boil-slut)">{self.framme(t, k, ctx)}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g>
             {buss}
             {iris}
         </svg>)
@@ -226,5 +229,5 @@ mod tests {
     use super::*;
     /// inget står i vattnet (Sanna 27/12, 127): foten längst bak i varje kamera ligger på sanden
     #[test]
-    fn slut_ka_pa_sanden() { let f = SlutKapstaden::new(); for (t, z) in [(ORD[3], BERG_ORD.0), (ORD[0], Z - 0.05), (K_HEL + 0.1, Z - 0.1)] { let k = f.kamera(t); let (fot, vatten) = (f.plats(k, 0., z).1, f.stranden(k)); eprintln!("fot {fot:.0} vatten {vatten:.0}"); assert!(fot > vatten + 25.); } }
+    fn slut_ka_pa_sanden() { let f = SlutKapstaden::new(); for (t, z) in [(ORD[0], Z - 0.05), (K_HEL + 0.1, Z - 0.1)] { let k = f.kamera(t); let (fot, vatten) = (f.plats(k, 0., z).1, f.stranden(k)); eprintln!("fot {fot:.0} vatten {vatten:.0}"); assert!(fot > vatten + 25.); } }
 }

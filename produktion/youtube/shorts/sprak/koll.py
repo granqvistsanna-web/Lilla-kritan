@@ -16,7 +16,7 @@ for i, k in K.items():
         med = [x for x in gor.roster(gor.tider(k['avs']), l) if r['a'] - .05 <= x[1] < r['b'] - .05]
         if len(med) != len(r['srt']): fel.append('antal repliker')
         for namn, t, fil in med:
-            L = gor.langd(fil); p, s = gor.lage(str(f), fil, t - r['a'], 1.0) if t - r['a'] + L < D else (None, 0)
+            L = gor.langd(fil); p, s = gor.lage(str(f), fil, t - r['a'], 1.2) if t - r['a'] + L < D else (None, 0)
             if p is None or abs(p - (t - r['a'])) > 0.08 or s < 0.4: fel.append(f'{namn}: {p} mot {t - r["a"]:.2f}, säkerhet {s}')
             if t - r['a'] + L > D - 0.2: fel.append(f'{namn} slutar i toningen')
         print(n, 'FEL ' + '; '.join(fel) if fel else f'ok, {len(med)} repliker hela')

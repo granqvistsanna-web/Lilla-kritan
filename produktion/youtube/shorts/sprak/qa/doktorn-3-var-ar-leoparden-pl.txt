@@ -1,0 +1,9 @@
+doktorn-3-var-ar-leoparden-pl längd 36.470000   I: -12.6 LUFS  Peak: -2.0 dBFS 
+ svart: 
+ fryst >3s: freeze_start: 17.7 freeze_duration: 4.366667 
+ tyst >3s: silence_start: 4.407729 silence_duration: 3.1115 silence_start: 16.012937 silence_duration: 3.097229 
+ färgomfång: 
+ boil film (median 0.6 px/s, gräns 4.0): 
+ röst tvärt vid klipp (6 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/doktorn-3-var-ar-leoparden-pl-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

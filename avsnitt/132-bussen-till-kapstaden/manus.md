@@ -4,9 +4,15 @@
 
 Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 21.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: den flätade kakan, koeksister (30, 31, 53) i stället för skorpan; stranden är kvar, blomman ritas om. `rost-*.txt` är redan ändrade (1988 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
-**FÖRHANDSVISNINGEN UTAN RÖST ÄR INTE BYGGD OCH KONTROLLERAD ÄN** (27/12 kl. 19.20: inkopplad, första bygget står i kön). Så länge den här raden står kvar: dela bara Malins tagningar, bygg inte filmen.
+**Förhandsvisningen utan röst är byggd och kontrollerad** (27/12 kl. 22.15): `film/avsnitt-132-forhandsvisning-text.mp4`, 4 min 51 s, med Malins rader som text. Nästa steg är Malins röst, se nedan.
 
 **Efter inspelningen**, från `produktion/kritans-resa/nalle-flow/` om inget annat står:
 1. Dela `produktion/ljud-original/roster/bussen-till-kapstaden/tagning-1…5.mp3` till `assets/ljud/roster/bussen-till-kapstaden/` (`verktyg/dela-tagning.py`), sedan `python3 avsnitt/132-bussen-till-kapstaden/langder.py` från repots rot.
@@ -14,7 +20,7 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 3. `bash ../../../verktyg/rendera-plats.sh bash rendera-kapstaden.sh snabb [del …]` skriver nya tider och nalletabeller och renderar delarna (utan namn: alla sju). Introt ändras inte av rösten.
 4. `bash ../../../verktyg/rendera-plats.sh bash satt-ihop-kapstaden.sh rost` → `film/avsnitt-132-forhandsvisning.mp4`, utan text och med full ljudnivå. Textversionen ligger kvar.
 
-**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Bygget pågår: bilder, dockor, ljud och kod görs fram till en förhandsvisning med Malins rader som text. Rösten är beställd: Sanna skrev 27/12 *"Spela in rösten för 130–132 också 28 dec"*, och de fem `rost-*.txt` ligger i inspelningskön (`produktion/youtube/inspelning-2026-12-28/alla.py`, 28/12 kl. 16.30, 1 995 tecken, en gång var). **`rost-*.txt` får inte ändras.** Omtagningar kräver ett nytt ja.
+**Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Rösten är beställd: Sanna skrev 27/12 *"Spela in rösten för 130–132 också 28 dec"*, och de fem `rost-*.txt` ligger i inspelningskön (`produktion/youtube/inspelning-2026-12-28/alla.py`, 28/12 kl. 16.30, 1 995 tecken, en gång var). **`rost-*.txt` får inte ändras.** Omtagningar kräver ett nytt ja.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Klippgrävling** är ordet Malin säger. Djuret heter också klipphyrax. Klippgrävling låter som ett djur för ett barn och går att säga, men det är ingen grävling.
@@ -25,11 +31,18 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 - **Bussen är framme vid Taffelberget**, samma berg som vid stopp 4 och i introts ikon, som planen säger. Molnduken ligger kvar.
 - **Klippgrävlingen vänder sig inte om mot solen.** 2D-figurerna vänds aldrig runt. Den sträcker på sig med nosen upp och lägger sig platt.
 - **Bollen (stenen som är ett djur) är spegelvänd** jämfört med arket, så att den tittar åt samma håll som djuret den blir.
-- **Stenarna är svalare grå än Flow gjorde dem**, också den varma stenen i fikan, så att den bruna klippgrävlingen skiljer sig från dem.
-- **Solen i fikan har åtta strålar**, så att kritan hinner rita alla.
+- **Stenarna är svalare grå än Flow gjorde dem**, så att den bruna klippgrävlingen skiljer sig från dem.
 - **Blomman har inget namn.** Det är Sydafrikas stora rosa blomma (protean), men ordet säger inte ett barn något.
+- **Slutet har ett enda berg.** Det glider in bakom återblickens saker, får sin gula kontur på ordet och är samma berg som bussen står vid på slutet. Ett eget berg i återblicken gav två berg i bild.
+- **Busken är borttagen i hej då-bilden.** Den stod som en rosa buske bakom pärlhönan.
+- **Segelbåten glider förbi bakom fyren** medan Malin frågar om ränderna, samma båt som i klippet utifrån. Utan den stod bilden still i 3,3 s.
+- **Dynerna saknar skugga** och går mjukt över i sanden. Med skugga såg de ut att sväva.
+- **En hel rad små hus vid bergets fot** i klippet utifrån, på en gata, så att berget står på land och ser jättestort ut.
+- **Bergets ikon på introts jordglob är 15 % smalare** än i filmen, så att den får plats. Skylten med namnet sitter med luft ovanför, som i Washington.
+- **Pingvinen kommer upp ur vattnet mellan stenarna**, guppar och stänker med vingen. Den går aldrig genom en sten. Dockan har tre delar (kropp, huvud, vinge), ögat ritas i koden.
+- **Berget syns inte bakom staden i första bilden**, eftersom det är gåtan vid stopp 4.
 
-**Inget flyter på vattnet** (Sanna 27/12 om 127): husen, buskarna, fyren, stenarna och berget står på sand med strandkant och skugga, aldrig framför havet så att de ser ut att stå i det. **Mat som står framme ligger på ett fat**, också skorpan i återblicken.
+**Inget flyter på vattnet** (Sanna 27/12 om 127): husen, buskarna, fyren, stenarna och berget står på sand med strandkant och skugga, aldrig framför havet så att de ser ut att stå i det. **Mat som står framme ligger på ett fat**, också den flätade kakan i kiosken och i fikapausen. Fatet är ritat i själva bilden (`pa_fat` i `stopp/klipp-kapstaden.py`, `--saker` gör om bara fikans saker, kiosken och staden), så att kritans teckning får samma form.
 
 **Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`).
 
@@ -37,9 +50,9 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 
 **130–132 har egna program**, `kresa-stopp-b` och `kresa-fika-b`, med bildmappen `produktion/kritans-resa/stopp/media-b/`, eftersom programmen kraschar över ca 2,0 GB. Introt är `kresa-intro`, samma för alla. Kapstadens 83 bilder (77 MB avkodade) ligger där som riktiga filer (`stopp/klipp-kapstaden.py`). Lånade bilder, länkade dit av `media-b.sh`: `buss-fonster-ny.png`, `ryggsack-brun.png`, `krita-rod-tunn.png`. Raderna i `lib.rs`, `main.rs`, fikans `main.rs`, introts `lib.rs` och `bygg-gard.py` är inlagda 27/12 (`koppla-in.py --ur` tar ut dem om bygget stannar på 132). Rör inte `include_media_dir!` i `lib.rs` eller `[features]`/`[[bin]]` i `Cargo.toml`.
 
-**Skarven mellan vägen in och pärlhönan** är rättad i förväg: `parlans` i `kapstaden_vag.rs` ritar hela pärlhönans landskap, men bara för namnet `landskapet`. Utsidan och närlagret kallar samma funktion med sina egna bilder. Inget av detta är byggt eller renderat än.
+**Skarven mellan vägen in och pärlhönan** är rättad i förväg: `parlans` i `kapstaden_vag.rs` ritar hela pärlhönans landskap, men bara för namnet `landskapet`. Utsidan och närlagret kallar samma funktion med sina egna bilder. Alla fem skarvar är kollade i de renderade delarna 27/12: sista bilden i varje del är samma som första i nästa.
 
-**Kortet 132 på feedbacksidan står som `pagar` tills Malins röst är inlagd** (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen). När förhandsvisningen med text läggs dit: `python3 verktyg/feedback.py video 132 <filmen> --namn "132 Bussen till Kapstaden" --status pagar`. Den blir `granska` först när rösten från 28/12 ligger i filmen.
+**Kortet 132 på feedbacksidan står som `granska` sedan 27/12 kl. 21.39**, med filmen utan röst (bytt kl. 22.20 till den med fat under skorpan): Sanna ville granska 130–132 redan nu (*"send up what you got to the feedback page for me to review"*, via huvudsessionen). En ny film på samma kort: `python3 verktyg/feedback.py video 132 <filmen> --namn "132 Bussen till Kapstaden" --status granska`. Läs hennes synpunkter på kortet innan rösten läggs in.
 
 **Frågor till Sanna:** inga just nu. Rösten är besvarad 27/12, se överst.
 
@@ -48,11 +61,11 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | alla lager, båda dockorna och fikans saker klara och urklippta 27/12, med kritans streck. Bara tittade på som stillbilder, inte i rörelse. Kartans väg och miniatyren återstår | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
+| 2 · Lager, djur och saker | alla lager, båda dockorna och fikans saker klara och urklippta 27/12, med kritans streck, och kollade i rörelse. Miniatyren återstår | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
 | 5 · Ljud | effekterna klara ur vårt eget bibliotek. **Pärlhönans läte är tills vidare vår egen höna**, lite ljusare: Openverse släpper bara igenom tio sökningar per dygn och öppnar igen 28/12 ca 7.30. Ingen har lyssnat | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | inte börjat. Byggs i fframes som 124 | |
+| 6 · Förhandsvisning | utan röst klar 27/12, QA ren, hos Sanna för granskning | [`film/avsnitt-132-forhandsvisning-text.mp4`](film/avsnitt-132-forhandsvisning-text.mp4) |
 
 ## Kort
 
@@ -64,16 +77,16 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på strandvägen, och berget) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | pärlhönan, fyren, klippgrävlingen, Taffelberget |
-| **Fikapausens saker (3)** | skorpan (hur det känns), blomman (vad som växer), den varma stenen (var djuren är) |
+| **Fikapausens saker (3)** | den flätade kakan (koeksister, maten), den stora blomman (kungsprotean), stranden med de runda stenarna där pingvinen badar |
 | **Stora ögonblicket** | ett jättestort berg, platt som ett bord. Ett vitt moln kryper över kanten och lägger sig som en duk |
 | **Kärna** | Vädret kan klä på ett berg |
-| **Barnet övar på** | fyra nya ord, prickig och randig, platt, och hård och knaprig |
+| **Barnet övar på** | fyra nya ord, prickig och randig, platt, och söt och klibbig |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 
-**Det som skiljer den från de andra:** vädret gör något. Ingen i bilden rör sig vid det stora ögonblicket, det är molnet som kommer. Färgerna är turkost hav, vit sand, grå runda stenar, grågröna buskar med stora rosa blommor, vita hus och ljus himmel. Det är också den enda stadsresan vid havet.
+**Det som skiljer den från de andra:** vädret gör något. Ingen i bilden rör sig vid det stora ögonblicket, det är molnet som kommer. Färgerna är turkost hav, vit sand, grå runda stenar, grågröna buskar med stora rosa blommor, låga hus i glada färger och ljus himmel. Det är också den enda stadsresan vid havet.
 
 ## Nytt mot 124
 
@@ -113,14 +126,14 @@ Planeten, bussen landar, kritan ritar vägen till Sydafrika, **det platta berget
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| utsidan, helbild, tagen lågt från landsidan: en strandväg med vit sand, turkost hav bakom, låga vita hus och grågröna buskar med stora rosa blommor. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2`, vågor (lågt) |
+| utsidan, helbild, tagen lågt från landsidan: en strandväg med vit sand, turkost hav bakom, **staden: en hel rad låga hus i glada färger på en gata, högre vita hus bakom**, en kiosk och grågröna buskar med stora rosa blommor. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2`, vågor (lågt) |
 | vägen syns helt | 01 *Titta! Bussen har kommit till Kapstaden.* | |
 | samma bild | 01b *Kapstaden är en stor stad i Sydafrika!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Kapstaden?* | svagt swoosh |
-| bussen startar. I ett husfönster står ett fat med skorpor | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. I kiosken säljer en kaféperson den flätade kakan, som ligger på ett fat på disken | 04 *Nu åker vi!* | `leksakstut-2` |
 
-Inga djur syns här, ingen fyr och inget berg: himlen ovanför hustaken är tom. Blommorna och skorporna glider förbi utan namn.
+Inga djur syns här, ingen fyr och inget berg: himlen ovanför hustaken är tom. Blommorna och kakan glider förbi utan namn.
 
 ### Stopp 1, pärlhönan, `rost-2`
 
@@ -175,16 +188,16 @@ Klippgrävlingen ligger på stenen, inte i den, och tassarna syns hela tiden. De
 | | 25 *Vill du fika och lära dig mer om Kapstaden, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
 | **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **turkos rullgardin**, kritan ritar skorpan: en avlång, kantig bit | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **turkos rullgardin**, kritan ritar kakan på sitt fat: en tjock fläta med tydliga varv | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
-| skorpan fylls i, gyllenbrun | 30 *En skorpa!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| ett hörn bryts av med ett knas, och tre smulor faller. Nallen fnissar | efter knaset: 31 *Skorpan är hård och knaprig.* | `knaster` (kort), `nalle-fniss-4` (−2,7) |
-| **lila rullgardin**, kritan ritar blomman: en stor rund blomma med spetsiga blad i en krans, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| kakan fylls i, gyllenbrun och blank | 30 *En flätad kaka!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| sirapen rinner sakta över kakan och droppar ner på fatet. Nallen fnissar | när den första droppen faller: 31 *Kakan är söt och klibbig.* | `droppe` (lågt), `nalle-fniss-4` (−2,7) |
+| **lila rullgardin**, kritan ritar blomman: den stora blomman (protean) med spetsiga blad i en krans, en rund mitt, stjälk och blad, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | blomman fylls i, rosa | 33 *En blomma!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| blomman öppnar sig lite till | 34 *Blomman är stor som en tallrik.* | `nalle-wow-2` (−8,6) |
-| **ljusblå rullgardin**, kritan ritar stenen: en stor, rund, platt sten med en sol ovanför, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| stenen fylls i | 36 *En varm sten!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla klippgrävlingen kliver upp på stenen**, lägger sig platt och blundar | 37 *Här solar klippgrävlingen.* | pipet (lågt) |
+| blomman öppnar sig: nya spetsiga blad kommer fram mellan de gamla | 34 *Blomman är stor som en tallrik.* | `nalle-wow-2` (−8,6) |
+| **ljusblå rullgardin**, kritan ritar stranden: stora runda stenar på båda sidor, havet med vågor, och sanden, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| stranden fylls i | 36 *En strand!* | `pling`, `pop`, `nalle-aaa-3` (−7,7), vågor (lågt) |
+| **pingvinen kommer upp ur vattnet**, guppar och stänker med vingen | 37 *Här badar pingvinen.* | `plask` (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -212,7 +225,9 @@ Berget står still. Molnet rör sig framför bergväggen och aldrig genom den. H
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Berget kommer sist av stoppen och syns inte bakom de andra.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Pärlhönan.* · 50 *Fyren.* · 51 *Klippgrävlingen.* · 52 *Taffelberget.* · 53 *Skorpan.* · 54 *Blomman.* · 55 *Och stenen.*
+48 *Oj, vad mycket vi har sett!* · 49 *Pärlhönan.* · 50 *Fyren.* · 51 *Klippgrävlingen.* · 52 *Taffelberget.* · 53 *Kakan.* · 54 *Blomman.* · 55 *Och stranden.*
+
+Staden går längs hela vägen, ljusare i diset än djuren. Kakan ligger på disken i kiosken hos kafépersonen, och pingvinen badar vid den lilla stranden.
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -228,7 +243,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-kapstaden/`. 61 rader, 1 944 tecken med taggarna (ca 1 368 utan), räknat som 126, och ungefär 99 s tal.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-kapstaden/`. 61 rader, 1 988 tecken med taggarna (28/12), och ungefär 99 s tal.
 
 Lyssna särskilt på *Kapstaden* (betoning på *Kap*), *Taffelberget* (betoning på *Taf*), *klippgrävling* (ett långt ord, ska inte hackas) och *pärlhöna*.
 
@@ -243,9 +258,9 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 | 12–15 | fyren i Kapstaden är ett fyrkantigt torn med sneda röda och vita ränder och är fortfarande i bruk | Lighthouse Digest, Wikipedia |
 | 19, 20 | klippgrävlingen bor bland stenar på berget och vid kusten och solar sig. *Klippgrävling* och *klipphyrax* är båda svenska namn | svenska Wikipedia, Smithsonians zoo, Wikipedia |
 | 21 | dess närmaste nu levande släktingar är elefanter och sjökor | Smithsonians zoo |
-| 31 | sydafrikanska skorpor är hårda och torra och doppas i kaffe eller te | Wikipedia om rusk |
+| 30, 31 | koeksister är en flätad, friterad kaka som doppas i kall sirap: söt och klibbig | Wikipedia om koeksister (kollas) |
 | 34 | landets blomma (kungsprotean) växer runt Kapstaden och blir upp till 30 cm bred | Wikipedia |
-| 37 | klippgrävlingar solar på varma stenar | Wikipedia, Smithsonians zoo |
+| 37 | svartfotade pingviner lever och badar vid Boulders Beach i Kapstaden, bland stora runda granitstenar | Sydafrikas nationalparker (kollas) |
 | 41–45 | berget heter Taffelberget på svenska, är platt upptill, och molnet över kanten kallas duken | svenska Wikipedia, Wikipedia |
 
 ## Att göra
@@ -263,11 +278,13 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - En sann sak vid varje stopp, se tabellen. ✅
 - Berget avslöjas inte före stopp 4, inte heller från utsidan. Det syns i introt, vid stopp 4 och i slutet. ✅
-- Pärlhönan och klippgrävlingen har inte varit med i någon tidigare resa eller något tidigare förslag. Pingvinerna (119) och sälarna (106) är tagna och hålls utanför, liksom stadens färgade husrad, som är Köpenhamns. ✅
-- Fikapausens tre saker har glidit förbi utan namn: skorporna i fönstret vid vägen in, blommorna i pärlhönans buskar, stenarna vid stopp 3. ✅
-- Inga människor, inga flaggor, inga bilar, inga fåglar som flyger, ingen text på husen. ✅
-- Malin efter handlingen: 07, 14, 18 och 20 kommer 0,6 s in, 31 efter knaset, 44 en sekund in i molnet. ✅
-- Sover liggande: den lilla klippgrävlingen ligger platt och blundar i fikapausen. Vid stopp 3 är den vaken. ✅
-- Namnen: klippgrävlingen fem gånger med fikapausen (19, 20, 22, 37, 51), Taffelberget fyra (42, 46, 52, 56). ✅
+- Pärlhönan och klippgrävlingen har inte varit med i någon tidigare resa eller något tidigare förslag. Sälarna (106) är tagna och hålls utanför. Pingvinen (119) är med i fikapausen sedan 28/12, efter Sannas punkt om stenen. De färgade husen är låga med platta tak och böjda gavlar, inte Köpenhamns höga. ✅
+- Fikapausens tre saker har glidit förbi utan namn: kakan i kiosken vid vägen in, blommorna i pärlhönans buskar, stranden. ✅
+- Inga människor utom kafépersonen i kiosken (krav 2, Sanna 28/12), inga flaggor, inga bilar, inga fåglar som flyger, ingen text på husen. ✅
+- Malin efter handlingen: 07, 14, 18 och 20 kommer 0,6 s in, 31 när droppen faller, 44 en sekund in i molnet. ✅
+- Namnen: klippgrävlingen fyra gånger (19, 20, 22, 51), Taffelberget fyra (42, 46, 52, 56). ✅
 - I samma mix som Washington (130): där går gåsens ungar på rad, så pärlhönorna gör det inte här.
-- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt pärlhönan bakom busken, klippgrävlingen mot stenen och molnet mot bergväggen.
+- Inget går genom något, kollat på täta bilder (6 per sekund): pärlhönan ut ur busken och när den sprätter, de två som springer förbi, klippgrävlingen när den reser sig och lägger sig, pingvinen i vattnet mellan stenarna, och molnet över bergkanten (3 per sekund). ✅
+- Molnet rinner i ca 4 s, stannar en bit ner på bergväggen och ligger kvar i slutet. Berget står still hela tiden. ✅
+- Skarvarna: sista bilden i varje del bredvid första i nästa, alla fem lika. ✅
+- **Inte kollat:** ingen har lyssnat på ljudet, bara mätt det. Pärlhönans läte är tills vidare vår egen höna. Delarna är renderade i halv storlek. Bildernas längd räknas om när Malins röst finns.

@@ -4,8 +4,8 @@
 51-hagern  [warm] Hägern.
 52-colosseum  [warm] Colosseum.
 53-glassen  [warm] Glassen.
-54-apelsinen  [warm] Apelsinen.
-55-och-taket  [warm] Och taket.
+54-skotern  [warm] Skotern.
+55-och-pelaren  [warm] Och pelaren.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid Colosseum!
 57-tack-bussen  [warm] Tack, bussen!
 58-vilken-fin-resa  [warm] Åh, vilken fin resa!

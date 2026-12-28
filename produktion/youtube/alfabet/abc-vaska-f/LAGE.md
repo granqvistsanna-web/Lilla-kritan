@@ -1,5 +1,19 @@
 # Läget för ABC väska F
 
+## Börja här (28/12, kl. 00.50)
+
+**Rösten 28/12:** Sanna 28/12: *"Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"*. Sex tagningar (62 repliker, 1797 tecken) ligger sist i `alla.py`, en gång var, omtagningar kräver ett nytt ja. Tagningarna hamnar i `produktion/ljud-original/roster/alfabet/abc-vaska-f/`. Nästa steg: dela, kontrollera och lägga rösten i filmen. Inget jobb är schemalagt för det.
+
+**Läge:** granskad av en ny subagent, 8 av 9 utvalda fynd rättade i `film.rs` och omrenderad (4:38, ren logg, tomma rader i `qa-film.sh`, 0 misstänkta rutor i `qa-blixt.py`). Rättningarna är sedda i täta bilder. Uppladdad som `ABC-f4` med status *pagar*, eftersom rösten saknas. **Nästa steg:** Malins röst när Sanna säger ja. Ingen har lyssnat på ljuden.
+
+- `5y`: flaskan ställs på golvet medan båda klövarna håller brevet. Den rör sig ca 0,3 s utan synligt grepp på vägen ner och upp (176,8–177,1 och 181,7–181,9).
+- `f3`: *"Titta! Stöveln följer med!"* börjar 4,45 s in i slaget, medan stöveln syns.
+- `a1` lämnades som den var: en annan vinkning såg ut att växa ut bakom örat.
+
+Allt nedanför är historik från 26/12.
+
+---
+
 Uppdaterad 2026-12-26 kl. 12.15. Scenen är byggd. **Renderingspaus** (Sannas ord), inget jobb ligger i kön. **Inte uppladdad.** Ingen röst. Det mesta är med i managerns samlade commits från 26/12, de sista ändringarna tar manager-sessionen i sin nästa. Committa inte själv.
 
 - [x] manus, `rost.txt`, `bilder.md`

@@ -1,0 +1,12 @@
+bjornen-hander-3-gnugga-pl längd 18.180000   I: -14.7 LUFS  Peak: -2.1 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.2 px/s, gräns 4.0): 
+ röst tvärt vid klipp (1 klipp): 
+Invalid duration for option ss: .90900000000000000000
+Error parsing options for input file produktion/youtube/shorts/bjornen-hander/pl/bjornen-hander-3-gnugga-pl.mp4.
+Error opening input files: Invalid argument
+ kontaktark: produktion/youtube/shorts/sprak/qa/bjornen-hander-3-gnugga-pl-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

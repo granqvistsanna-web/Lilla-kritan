@@ -4,6 +4,12 @@ Femte **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 18.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: solfjädern (33, 34, 54) i stället för tallen. `rost-*.txt` är redan ändrade (1928 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
 **FÖRHANDSVISNINGEN UTAN RÖST: KLAR (2026-12-27).** Hela filmen med Malins rader som text är ihopsatt, granskad och ligger på kort 129 på feedbacksidan med status `pagar`: `film/avsnitt-129-forhandsvisning-text.mp4`, 4:55. Kortet får status `granska` först när rösten är inlagd. Steg 1–9 under *Efter inspelningen av rösten* kan göras när alla fem tagningarna finns.

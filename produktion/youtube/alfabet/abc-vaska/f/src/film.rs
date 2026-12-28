@@ -69,7 +69,7 @@ const SLAG: &[Slag] = &[
     // full väska: linan hänger utanför, och stöveln följer med
     slag("f1", Uppifran, 9.2, &[(0.3, "Vad ligger i väskan?"), (2.4, "Fiskespö."), (3.6, "Flytväst."), (4.8, "Ficklampa."), (6.0, "Flaska."), (7.3, "Alla börjar på F!")]),
     slag("f2", Sidan, 4.0, &[]),
-    slag("f3", Sidan, 7.8, &[(0.6, "Nu går älgen till sjön."), (4.6, "Titta! Stöveln följer med!")]),
+    slag("f3", Sidan, 7.8, &[(0.6, "Nu går älgen till sjön."), (4.45, "Titta! Stöveln följer med!")]),
     // sjön
     slag("g1", Sidan, 5.6, &[(4.0, "Framme!")]),
     slag("g2", Sidan, 6.2, &[(1.7, "Hur ska älgen komma ut på vattnet?"), (4.4, "Båten är ju hemma.")]),
@@ -92,7 +92,7 @@ const FILM: Film = Film {
     ting: [
         Ting { bild: "fiskespo", wh: [619., 700.], ord: "fiskespö", tal: &SPO, v: 4., ut: 1., hand: [860., 440.], slapp: [840., 430.] },
         Ting { bild: "flytvast", wh: [749., 840.], ord: "flytväst", tal: &VAST, v: -4., ut: -1., hand: [860., 440.], slapp: [840., 430.] },
-        Ting { bild: "bat", wh: [844., 372.], ord: "båt", tal: &BAT, v: 0., ut: 1., hand: [860., 440.], slapp: [840., 430.] },
+        Ting { bild: "bat", wh: [844., 372.], ord: "båt", tal: &BAT, v: 0., ut: 1., hand: [1646., 813.], slapp: [840., 430.] },
         Ting { bild: "ficklampa", wh: [640., 415.], ord: "ficklampa", tal: &LAMPA, v: 12., ut: 1., hand: [860., 440.], slapp: [840., 430.] },
         Ting { bild: "flaska", wh: [510., 700.], ord: "flaska", tal: &FLASKA, v: -4., ut: 1., hand: [860., 440.], slapp: [840., 430.] },
     ],
@@ -127,13 +127,18 @@ const BATX: f64 = 1600.;                  // båten på golvet, bredden, foten, 
 const BATB: f64 = 600.;
 const BATF: f64 = 922.;
 const VID: f64 = 1140.;
-const FOLJER: [f64; 2] = [4.05, 3.2];      // s in i f3: linan sträcks och stöveln skuttar efter, sex små skutt
+const FOLJER: [f64; 2] = [4.05, 3.7];      // s in i f3: linan sträcks och stöveln skuttar efter, sex små skutt. Den syns till ca 7,4 s, hela repliken
 const HOPPEN: [(f64, f64, f64); 7] = [(-0.6, 2440., 2170.), (0.5, 2170., 1990.), (1.6, 1990., 1820.), (2.7, 1820., 1705.), (3.6, 1705., 1640.), (7.0, 1640., 1600.), (99., 0., 0.)];      // s, från, till. 0,5 s i luften
 const UR: [f64; 2] = [8.5, 9.1];          // älgen kliver ur
 const KLICK: f64 = 9.0;                   // s in i 4x: lampan släcks
 const POFF: f64 = 2.6;                    // s in i 5y: korken
 const TILL_F: [f64; 2] = [6.6, 7.5];
 const KORKEN_NER: f64 = 8.5;
+const FLASKAN: [f64; 4] = [2.95, 3.4, 7.75, 8.15];      // s in i 5y: flaskan ställs ner på golvet och tas upp igen, så att båda klövarna kan hålla brevet
+const FLASKAN_UPPE: [f64; 2] = [882., 503.];              // flaskans mitt i handen, räknat ur posen
+const FLASKAN_NERE: [f64; 2] = [975., 832.];
+const GREPPET: [[f64; 2]; 2] = [[3.8, 4.1], [3.5, 3.8]];      // vänster och höger klöv tar brevet, och släpper det
+const SLAPPER: [f64; 2] = [6.55, 6.85];
 const UPP: [f64; 5] = [0.5, 1.9, 3.3, 4.7, 6.1];      // s in i g5: lampan, flaskan, spöet, västen lämnar väskan, och stöveln hoppar efter
 const SVAV: f64 = 0.9;
 const FANGST: [f64; 3] = [1.1, 1.9, 2.6]; // s in i g7: den andra stöveln ur vattnet, uppe, nere på flotten
@@ -223,9 +228,17 @@ fn flacken(m: &M, t: f64) -> Option<[f64; 2]> { let (sl, s) = m.slag_vid(t); let
     "4b" if s > 0.5 => Some([nyckel(s, &[(0.5, 1720.), (1.7, 1180.), (3.2, 1560.)]), 330. + svaj]),
     "4x" if s < KLICK => { let x = lampans_x(s).0; let k = e(s, 6.3, 7.1); let y = 330. + svaj * (1. - k); Some([mix(mix(1560., x - 640., e(s, 0., 0.7)), 195., k), mix(y, 180., k)]) } _ => None } }
 fn lampans_x(s: f64) -> (f64, f64) { vagen(s, &[(0., 2330.), (1.7, 1610.), (2.5, 1610.), (3.1, 1430.), (4.0, 1430.), (4.6, 1570.), (5.1, 1570.), (5.8, HEMMA)]) }
+/// klöven på brevets kant (i 0 vänster, 1 höger): från armen rakt upp till greppet och tillbaka. Roten ligger på kroppen och glider lite med när brevet sänks
+fn brevhand<'a>(ctx: &FFramesContext<'a, '_>, i: usize, s: f64, [x, y]: [f64; 2], v: f64, k: f64) -> Svgr<'a> {
+    if !(GREPPET[i][0]..SLAPPER[1]).contains(&s) { return Svgr::empty(); }
+    let sida = [1., -1.][i]; let (si, co) = v.to_radians().sin_cos(); let (gx, gy) = (-sida * 156. * k, 57. * k); let [hx, hy] = [x + gx * co - gy * si, y + gx * si + gy * co];
+    let ry = mix(535., 650., kl(0., 1., (hy - 480.) / 225.)); let dy = hy - ry; let dx = (82f64 * 82. - dy * dy).max(400.).sqrt().min(68.); let u = e(s, GREPPET[i][0], GREPPET[i][1]) * (1. - e(s, SLAPPER[0], SLAPPER[1]));
+    let rot = [mix(HEMMA - 3. - sida * 212., hx - sida * dx, u) + sida * 32. * (PI * u).sin(), mix(590., ry, u)]; let g = mix(236., 360. + dy.atan2(dx).to_degrees(), u) - 137.;      // 236: rakt upp och ut, 56 grader. 137: armens riktning i bilden
+    ctx.get_image(["ella-arm-l-fram.png", "ella-arm-r-fram.png"][i]).map(|im| svgr!(<g transform={format!("translate({:.2} {:.2}) rotate({:.2}) scale({ES}) translate({} -560)", rot[0], rot[1], sida * g, [-257., -758.][i])}><image href={im.href()} width="1024" height="1024" /></g>)).unwrap_or_else(Svgr::empty)
+}
 /// brevets plats i 5y: mitten, bredden och hur utrullat det är
-fn brevet(m: &M, s: f64) -> Option<([f64; 2], f64, f64, f64)> { if !(POFF..TILL_F[1]).contains(&s) { return None; } let h = m.f.ting[4].hand; let a = kurva([h[0], h[1] - 120.], [HEMMA, 420.], e(s, POFF, 3.5), 130.); let ner = e(s, 5.0, 5.4); let y = a[1] + 262. * ner; let u = e(s, TILL_F[0], TILL_F[1]); let q = kurva([a[0], y], [195., 180.], u, 90.);
-    Some((q, mix(330., 90., u), e(s, 3.0, 3.6), 20. * (1. - e(s, POFF, 3.5)) - 14. * u + 2. * sv(s, 0.6))) }
+fn brevet(m: &M, s: f64) -> Option<([f64; 2], f64, f64, f64)> { if !(POFF..TILL_F[1]).contains(&s) { return None; } let h = m.f.ting[4].hand; let a = kurva([h[0], h[1] - 120.], [HEMMA, 430.], e(s, POFF, 3.5), 130.); let ner = e(s, 5.0, 5.4); let y = a[1] + 225. * ner; let u = e(s, TILL_F[0], TILL_F[1]); let q = kurva([a[0], y], [195., 180.], u, 90.);
+    Some((q, mix(290., 90., u), e(s, 3.0, 3.6), 20. * (1. - e(s, POFF, 3.5)) - 14. * u + 2. * sv(s, 0.6))) }
 
 pub struct F;
 impl F {
@@ -270,21 +283,27 @@ impl F {
             "3e" => { let j = m.f.ja_s[2]; let upp = e(s, 0.9, 1.4); let (f, p) = bl(ser(star_fp(0.45, [12., 7.], t), [12., 7.], 1.), m.pa_market(t), upp); (VID, min((f, p), "skeptisk", e(s, j + 0.5, j + 0.8)), None) }
             "3f" => (VID, bas(min(star_fp(0., [0., 0.], t), "skeptisk", 1.), |f, p| R.skaka_huvud(f, p, s - 0.9, 1.7, 2.)), None),
             // skjuter ut den baklänges
-            "3g" => { if s < 3.0 { let (x, fart) = vagen(s, &[(0., VID), (0.7, BATX - 395.), (0.95, BATX - 395.), (3.0, BATX + 860.)]); let (f, mut p) = stegar(min(ser(star_fp(0.5, [10., 6.], t), [10., 8.], 1.), "ledsen", 1.), x, fart, 100., 0.); let k = e(s, 0.5, 0.9); p.rack[1] = k; p.mal[1] = [790., 640.]; p.bas.luta += 7. * k; (x, (f, p), None) }
+            "3g" => { if s < 3.0 { let (x, fart) = vagen(s, &[(0., VID), (0.7, BATX - 395.), (0.95, BATX - 395.), (3.0, BATX + 860.)]); let (f, mut p) = stegar(min(ser(star_fp(0.5, [10., 6.], t), [10., 8.], 1.), "ledsen", 1.), x, fart, 100., 0.); let k = e(s, 0.2, 0.6); p.rack[1] = k; p.mal[1] = [850., 706.]; p.bas.luta += 7. * k; (x, (f, p), None) }
                 else if s < 3.3 { return Some(None); } else { let (x, fp) = springer(s - 3.3, UTE_H, HEMMA, 1.5, 0.5, None, t); let (f, mut p) = min(fp, "jatteglad", e(s, 3.9, 4.05)); p.bas.strack += 0.05 * puls(s, 4.7, 5.1); p.bas.lyft -= 22. * bage(s, 4.75, 5.05); (x, (f, p), None) } }
             // ser fläcken, går mot den, backar, springer. Och så hamnar den på F:et
             "4x" => { let (x, fart) = lampans_x(s); let oj = stund(s, 2.9, 4.1, 0.1); let klur = stund(s, 4.1, 5.8, 0.12); let hitta = stund(s, 7.5, 8.4, 0.12); let glad = e(s, 8.4, 8.55); let vr = v + 16. * e(s, 6.3, 7.1);
                 let fp = min(min(min(min(star_fp(-0.4 * (1. - hitta), [0., 0.], t), "klurig", klur), "overraskad", oj + hitta), "jatteglad", stund(s, 6.4, 7.5, 0.1)), "jatteglad", glad); let fp = ser(ser(fp, [-13., -9.], 1. - e(s, 7.5, 7.6)), [-13., 1.], hitta); let (f, mut p) = haller(stegar(fp, x, fart, 84., 1.5), 50. + 3. * sv(s, 0.7), 1., vr); fniss(&mut p, s, stund(s, 8.5, 9.4, 0.15)); (x, (f, p), Some(&LAMPA)) }
             // kaptenen spanar, åt vänster och åt höger, nickar stolt, och ser vad den håller i
-            "5x" => { let (x, fart) = vagen(s, &[(-0.4, UTE_H), (2.5, HEMMA)]); let ner = e(s, 6.4, 6.95); let sp = lin(s, &[(2.5, 0.), (2.9, -1.), (3.6, -1.), (4.1, 0.8), (4.5, 0.8), (4.8, 0.)]); let fp = min(min(star_fp(0.25 * sp, [0., 0.], t), "mallig", 1. - ner), "overraskad", e(s, 6.7, 6.85)); let (f, mut p) = nickar(stegar(ser(fp, [-13., -3.], ner), x, fart, 104., 3.5), s - 4.9, 1.0, 2.);
-                p.bas.luta += 3.5 * sp; p.bas.strack += 0.035 * (1. - ner); let (f, p) = haller((f, p), 62. - 12. * ner, 1., mix(90. + 7. * sp, v, ner)); (x, (f, p), Some(&FLASKA_BREV)) }
+            "5x" => { let (x, fart) = vagen(s, &[(-0.4, UTE_H), (2.5, HEMMA)]); let ner = e(s, 6.4, 6.95); let sp = lin(s, &[(2.5, 0.), (2.9, -1.), (3.6, -1.), (4.1, 0.8), (4.5, 0.8), (4.8, 0.)]); let fp = min(min(star_fp(0.25 * sp, [0., 0.], t), "mallig", 1. - ner), "overraskad", e(s, 6.7, 6.85)); let (mut f, mut p) = nickar(stegar(ser(ser(fp, [13. * sp, -2.], 1. - ner), [-13., -3.], ner), x, fart, 104., 3.5), s - 4.9, 1.0, 2.); f.glad = [0.; 2]; f.sov = 0.; f.lock = [0.; 2];      // ögat som inte är bakom flaskan är öppet och spanar
+                p.bas.luta += 3.5 * sp; p.bas.strack += 0.035 * (1. - ner); let (f, mut p) = haller((f, p), 62. - 12. * ner, 1., mix(90. + 7. * sp, v, ner));
+                // korken ligger över vänster öga: armen flyttas dit (rack), och ögat räknas ur posen som i ella.rs
+                let b = &p.bas; let lut = f.luta + b.luta + 2. * b.rikt; let (ex, ey) = (404. + 36. * b.rikt - 512., (360. + f.ogon_y - ella::FOTTER) * (f.strack + b.strack) + b.sank); let (si, co) = lut.to_radians().sin_cos(); let vs = p.sak_v + lut; let (vsi, vco) = vs.to_radians().sin_cos();
+                p.sak_fri = [512. + b.x + ex * co - ey * si - 118. * vsi, ella::FOTTER + b.lyft + ex * si + ey * co + 118. * vco, vs]; p.rack[0] = 1. - ner; (x, (f, p), Some(&FLASKA_BREV)) }
             "5d" => (HEMMA, haller(ser(min(star_fp(-0.2, [0., 0.], t), "jatteglad", e(s, 0.5, 0.65)), [-12., 0.], 1. - e(s, 1.8, 2.)), 50. + 1.5 * sv(s, 0.9), 1., v), Some(&FLASKA_BREV)),
             // skakar, ser på oss, plopp! Gömmer sig bakom brevet, och ger det till F:et
             "5y" => { let skak = stund(s, 0.3, 1.4, 0.15); let mot = stund(s, 1.5, 2.55, 0.1); let oj = stund(s, POFF, 3.5, 0.06); let glad = e(s, 3.5, 3.6); let fp = min(min(min(star_fp(-0.2 * (1. - mot), [0., 0.], t), "klurig", stund(s, 1.4, POFF, 0.1)), "overraskad", oj), "jatteglad", glad); let fp = ser(ser(ser(fp, [-12., -1.], stund(s, 0., 1.5, 0.05)), [0., 0.], mot), [-9., -13.], oj + stund(s, 6.7, 8.2, 0.12)); let fp = ser(fp, [0., 6.], stund(s, 5.3, 6.6, 0.12));
-                let (f, mut p) = arm(haller(fp, 50. + 7. * sv(s, 3.4) * skak - 8. * puls(s, POFF, POFF + 0.3) - 5. * puls(s, KORKEN_NER, KORKEN_NER + 0.3), 1., v + 10. * sv(s, 3.4) * skak), 1, 56., stund(s, 3.4, 7.6, 0.25)); p.bas.strack -= 0.05 * puls(s, POFF, POFF + 0.35) - 0.03 * puls(s, 5.0, 5.5); p.bas.luta += 1.5 * sv(s, 3.4) * skak + 3. * sv(s, 0.55) * stund(s, 3.7, 6.5, 0.3); fniss(&mut p, s, stund(s, 5.6, 6.5, 0.15) + stund(s, 8.7, 9.6, 0.15));
-                (HEMMA, (f, p), Some(if s < POFF { &FLASKA_BREV } else if s < KORKEN_NER { &FLASKA_UK } else { &FLASKA })) }
+                let i_handen = !(FLASKAN[0]..FLASKAN[3]).contains(&s); let v5 = v + 10. * sv(s, 3.4) * skak;
+                let fp = if i_handen { haller(fp, 50. + 7. * sv(s, 3.4) * skak - 8. * puls(s, POFF, POFF + 0.3) - 5. * puls(s, KORKEN_NER, KORKEN_NER + 0.3), 1., v5) } else if s < 3.42 { arm(fp, 0, 50., 1. - e(s, FLASKAN[0], FLASKAN[1])) } else if s < GREPPET[0][0] { arm(fp, 0, 56., e(s, 3.42, GREPPET[0][0])) } else if s < SLAPPER[1] { arm(fp, 0, 16., 1.) } else if s < 7.7 { arm(fp, 0, 56., 1. - e(s, 7.2, 7.6)) } else { arm(fp, 0, 50., e(s, FLASKAN[2], FLASKAN[3])) };      // 16 grader: gömd bakom kroppen medan klövarna i over() håller brevet
+                let (f, mut p) = if s < GREPPET[1][0] { arm(fp, 1, 56., e(s, 3.2, GREPPET[1][0])) } else if s < SLAPPER[1] { arm(fp, 1, 16., 1.) } else { arm(fp, 1, 56., 1. - e(s, 7.2, 7.6)) };
+                let bojer = puls(s, FLASKAN[0], 3.7) + puls(s, 7.5, FLASKAN[3]); p.bas.strack -= 0.05 * puls(s, POFF, POFF + 0.35) - 0.03 * puls(s, 5.0, 5.5) + 0.06 * bojer; p.bas.luta += 1.5 * sv(s, 3.4) * skak + 1.2 * sv(s, 0.55) * stund(s, 3.7, 6.5, 0.3) - 5. * bojer; fniss(&mut p, s, stund(s, 5.6, 6.5, 0.15) + stund(s, 8.7, 9.6, 0.15));
+                (HEMMA, (f, p), i_handen.then_some(if s < POFF { &FLASKA_BREV } else if s < KORKEN_NER { &FLASKA_UK } else { &FLASKA })) }
             // doppar en klöv: kallt! Och ser ut över vattnet
-            "g2" => { let dopp = stund(s, 0.5, 1.25, 0.25); let kallt = stund(s, 1.0, 1.7, 0.08); let ledsen = e(s, 4.2, 4.35); let fp = min(min(min(star_fp(0.45, [12., 6.], t), "overraskad", kallt), "klurig", stund(s, 1.7, 4.2, 0.12)), "ledsen", ledsen); let (f, mut p) = ser(ser(fp, [11., 11.], dopp.max(kallt)), [0., 9.], ledsen); p.bas.ben[1] -= 30. * dopp; p.bas.luta -= 5. * dopp; p.bas.strack += 0.05 * puls(s, 1.1, 1.6); p.bas.lyft -= 26. * bage(s, 1.12, 1.45); (AX, (f, p), None) }
+            "g2" => { let (x, fart) = vagen(s, &[(0., AX), (0.55, AX + 115.), (1.25, AX + 115.), (2.1, AX)]); let dopp = stund(s, 0.5, 1.3, 0.25); let kallt = stund(s, 1.0, 1.7, 0.08); let ledsen = e(s, 4.2, 4.35); let fp = min(min(min(star_fp(0.45, [12., 6.], t), "overraskad", kallt), "klurig", stund(s, 1.7, 4.2, 0.12)), "ledsen", ledsen); let (f, mut p) = stegar(ser(ser(fp, [11., 11.], dopp.max(kallt)), [0., 9.], ledsen), x - AX, fart, 58., 0.); p.bas.ben[1] += 34. * dopp; p.bas.luta -= 5. * dopp; p.bas.strack += 0.05 * puls(s, 1.1, 1.6); p.bas.lyft -= 26. * bage(s, 1.12, 1.45); (x, (f, p), None) }
             "g5" => { let k = stund(s, 0.1, UPP[3], 0.25); let ryck = puls(s, UPP[3] + SVAV - 0.03, UPP[3] + SVAV + 0.4); let bak = stund(s, UPP[4] - 0.1, 7.6, 0.2); let fp = min(star_fp(0.3 * k, [0., 0.], t), "jatteglad", 1.); let fp = ser(ser(fp, [lin(s, &[(0.4, -12.), (1.1, 12.), (1.8, -12.), (2.6, 12.), (3.2, -12.), (4.0, 10.)]), -5.], k), [lin(s, &[(6.1, -12.), (6.9, 13.)]), -9.], bak);
                 let (f, mut p) = arm(fp, 1, SPO_H, e(s, UPP[2] + 0.3, UPP[2] + SVAV)); p.bas.strack -= 0.05 * ryck; p.bas.lyft -= 40. * bage(s, UPP[3] + SVAV + 0.05, UPP[3] + SVAV + 0.4); (AX, (f, p), None) }
             // ute på sjön, med klövarna över kanten
@@ -299,7 +318,7 @@ impl F {
     }
     /// stöveln med flottören i, från det att väskan drar i väg med den: (sulans mitt, är den fast i linan)
     fn foljer(&self, m: &M, t: f64) -> ([f64; 2], bool) { let (sl, s) = m.slag_vid(t); let hopp = |a: f64, d: f64, n: f64, x0: f64, x1: f64, y0: f64, y1: f64| { let u = kl(0., 1., (s - a) / d); [mix(x0, x1, u), mix(y0, y1, u) - 46. * (n * PI * u).sin().abs()] };
-        match sl.id { "f3" => { let u = kl(0., 1., (s - FOLJER[0]) / FOLJER[1]); ([mix(STOVEL[0], 2200., u.powf(1.4)), STOVEL[1] + 20. * u - 46. * (6. * PI * u).sin().abs()], s >= FOLJER[0] - 0.05) }, "g1" => (hopp(3.5, 1.3, 3., -520., STOVEL_UTE[0], 960., STOVEL_UTE[1]), true), _ => (STOVEL_UTE, true) } }
+        match sl.id { "f3" => { let u = kl(0., 1., (s - FOLJER[0]) / FOLJER[1]); ([mix(STOVEL[0], 1990., u.powf(1.5)), STOVEL[1] + 20. * u - 46. * (6. * PI * u).sin().abs()], s >= FOLJER[0] - 0.05) }, "g1" => (hopp(3.5, 1.3, 3., -520., STOVEL_UTE[0], 960., STOVEL_UTE[1]), true), _ => (STOVEL_UTE, true) } }
     /// linan ur skarven: hänger fritt, eller sitter i stöveln
     fn slapet<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> { let (sl, s) = m.slag_vid(t); let k = match sl.id { "f2" => e(s, 1.45, 1.75), "f3" | "g1" | "g2" | "g3" | "g4" => 1., "g5" => f64::from(s < UPP[2]), _ => 0. }; if k <= 0. { return Svgr::empty(); }
         let a = [self.vaskan_x(m, t) - LINA, SKARV_Y + 3.]; let ([bx, by], fast) = if m.ute(t) || sl.id == "f3" { self.foljer(m, t) } else { ([0.; 2], false) };
@@ -311,7 +330,7 @@ const LINA: f64 = 262.;                   // från väskans mitt till linan
 impl Bokstav for F {
     fn film(&self) -> Film { FILM }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
-    fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> { match id { "3d" => Some([1480., 630., 1.35]), "1f" | "2f" => Some([1130., 490., 1.4]), "3f" => Some([VID, 480., 1.8]), "g6" | "g7" | "h2" => Some([B0 + 960., 560., 0.9]), _ => None } }
+    fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> { match id { "3d" => Some([1380., 605., 1.3]), "5q" => Some([1350., 770., 2.3]), "1f" | "2f" => Some([1130., 490., 1.4]), "3f" => Some([VID, 480., 1.8]), "g6" | "g7" | "h2" => Some([B0 + 960., 560., 0.9]), _ => None } }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { let (sl, s) = m.slag_vid(t); match sl.id { "f3" => if s < 0.8 { VX } else { fard(s - 0.8, VX, 2700., 4.8, 0.4, 0.) }, "g6" | "g7" | "h2" => B0 - 3000., _ => m.vaskan_x(t) } }
     fn lock(&self, m: &M, t: f64) -> f64 { let g = t - m.t0("g5"); if g > -1e-4 { e(g, 0.05, 0.45) } else if m.ute(t) { 0. } else { m.lock(t) } }
     fn small(&self, m: &M) -> Vec<f64> { STUDS.iter().map(|a| m.t0("2x") + a).collect() }
@@ -349,7 +368,7 @@ impl Bokstav for F {
         let (sl, s) = m.slag_vid(t); if sl.id != "5y" { return Svgr::empty(); } let Some(([x, y], b, ut, v)) = brevet(m, s) else { return Svgr::empty() };
         let w = mix(62., 330., ut); let h = 400.; let k = b / 330. * mix(0.45, 1., e(s, POFF, 3.4)); let rulle = |x: f64| svgr!(<g><rect x={x - 17.} y={-h / 2. - 9.} width="34" height={h + 18.} rx="16" fill="#EBD3A0" stroke="#C39A5B" stroke-width="5" /><path d={format!("M{x} {} V{}", -h / 2. + 14., h / 2. - 14.)} stroke="#D8BB82" stroke-width="5" stroke-linecap="round" /></g>);
         let bok = ctx.get_image("bokstav.png").map(|im| svgr!(<image href={im.href()} x="-128" y="-128" width="256" height="256" opacity={e(ut, 0.6, 1.)} />));
-        svgr!(<g transform={format!("translate({x:.2} {y:.2}) rotate({v:.2}) scale({k:.4})")}><rect x={-w / 2. - 9.} y={-h / 2. - 18.} width={w + 18.} height={h + 36.} rx="22" fill="#FFFFFF" /><rect x={-w / 2.} y={-h / 2.} width={w} height={h} fill="#FBEFCF" stroke="#C39A5B" stroke-width="5" />{bok}{rulle(-w / 2. + 9.)}{rulle(w / 2. - 9.)}</g>)
+        svgr!(<g><g transform={format!("translate({x:.2} {y:.2}) rotate({v:.2}) scale({k:.4})")}><rect x={-w / 2. - 9.} y={-h / 2. - 18.} width={w + 18.} height={h + 36.} rx="22" fill="#FFFFFF" /><rect x={-w / 2.} y={-h / 2.} width={w} height={h} fill="#FBEFCF" stroke="#C39A5B" stroke-width="5" />{bok}{rulle(-w / 2. + 9.)}{rulle(w / 2. - 9.)}</g>{(0..2).map(|i| brevhand(ctx, i, s, [x, y], v, k)).collect::<Vec<_>>()}</g>)
     }
 
     fn hemma<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {
@@ -372,7 +391,9 @@ impl Bokstav for F {
             "3g" if s < 3.2 => { let bx = m.algen(t).map_or(BATX + 900., |q| (q.0 + 395.).max(BATX)); self.rita_bat(m, ctx, &mut l, bx, 0., false, false); }
             "4x" if s < KLICK => { if let (Some([fx_, fy]), Some((x, _, _))) = (flacken(m, t), m.algen(t)) { let h = m.f.ting[3].hand; let a = [h[0] + x - HEMMA - 80., h[1] - 14. - 26. * e(s, 6.3, 7.1)]; let (dx, dy) = (fx_ - a[0], fy - a[1]); let d = dx.hypot(dy).max(1.); let (nx, ny) = (-dy / d, dx / d);
                 l.mellan.push(svgr!(<g><linearGradient id="kagla" gradientUnits="userSpaceOnUse" x1={a[0]} y1={a[1]} x2={fx_} y2={fy}><stop offset="0%" stop-color="#FFE97A" stop-opacity="0.75" /><stop offset="100%" stop-color="#FFF2A8" stop-opacity="0.25" /></linearGradient><path d={format!("M{:.1} {:.1} L{:.1} {:.1} L{:.1} {:.1} L{:.1} {:.1} Z", a[0] + nx * 42., a[1] + ny * 42., fx_ + nx * 140., fy + ny * 140., fx_ - nx * 140., fy - ny * 140., a[0] - nx * 42., a[1] - ny * 42.)} fill="url(#kagla)" /></g>)); } }
-            "5y" => { let h = m.f.ting[4].hand; let topp = [h[0] - 1., h[1] - 90.]; let upp = (s - POFF) / 0.5; let y = if (0. ..1.).contains(&upp) { Some(topp[1] - 700. * upp) } else if (KORKEN_NER - 0.45..KORKEN_NER).contains(&s) { let u = (s - KORKEN_NER + 0.45) / 0.45; Some(topp[1] - 700. * (1. - u * u)) } else { None };
+            "5y" => { let h = FLASKAN_UPPE;
+                if (FLASKAN[0]..FLASKAN[3]).contains(&s) { let ner = e(s, FLASKAN[0], FLASKAN[1]) * (1. - e(s, FLASKAN[2], FLASKAN[3])); let [x, y] = [mix(h[0], FLASKAN_NERE[0], ner), mix(h[1], FLASKAN_NERE[1], ner)]; let b = 0.42 * ES * 510.; l.fram.push(m.skugga(x, FLASKAN_NERE[1] + 122., b * 0.42, 9., 0.14 * ner)); l.fram.push(bild(ctx, "flaska-utan-kork.png", [510., 700.], x, y, b, m.f.ting[4].v * (1. - ner), [1., 1.], 1.)); }
+                let topp = [h[0] - 7., h[1] - 104.]; let upp = (s - POFF) / 0.5; let y = if (0. ..1.).contains(&upp) { Some(topp[1] - 700. * upp) } else if (KORKEN_NER - 0.45..KORKEN_NER).contains(&s) { let u = (s - KORKEN_NER + 0.45) / 0.45; Some(topp[1] - 700. * (1. - u * u)) } else { None };
                 if let Some(y) = y { l.fram.push(ctx.get_image("kork.png").map(|im| svgr!(<g transform={format!("translate({:.2} {y:.2}) rotate({:.1}) scale({}) translate(-99 -105)", topp[0], 500. * (topp[1] - y) / 700., 0.42 * ES)}><image href={im.href()} width="199" height="210" /></g>)).unwrap_or_else(Svgr::empty)); } }
             "f2" => l.mellan.push(self.slapet(m, ctx, t)),
             "f3" => { let (b, _) = self.foljer(m, t); l.bak.push(m.skugga(b[0], sy - 2., sb * 0.5, 9., 0.14)); l.bak.push(stovel(ctx, 1, b, sb, 0., 1.)); l.mellan.push(self.slapet(m, ctx, t)); }
@@ -385,7 +406,7 @@ impl Bokstav for F {
     fn ute<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, id: &str, s: f64) -> Lager<'a> {
         let mut l = Lager::default();
         if t < m.t0("g6") - 1e-4 {
-            let g5 = t - m.t0("g5"); if id == "g2" { l.mellan.push(stank([AX + 150., MARK + 6.], (s - 0.8) / 0.5, 60.)); l.mellan.push(ringar([AX + 150., MARK + 10.], 90., s, stund(s, 0.75, 3., 0.3))); }
+            let g5 = t - m.t0("g5"); if id == "g2" { l.fram.push(stank([AX + 230., MARK + 6.], (s - 0.8) / 0.5, 60.)); l.fram.push(ringar([AX + 230., MARK + 4.], 56., s, stund(s, 0.75, 3., 0.3))); }
             l.mellan.push(self.slapet(m, ctx, t)); let hopp = (g5 - UPP[4]) / 0.95; let (b, _) = self.foljer(m, t);
             if id == "g1" || g5 < UPP[4] { l.fram.push(m.skugga(b[0], b[1].max(960.) - 2., 60., 9., 0.14)); l.fram.push(stovel(ctx, 1, b, STOVEL[2], 0., 1.)); }
             else { let q = kurva(STOVEL_UTE, [KX + 235., 852.], kl(0., 1., hopp), 760.); l.mellan.push(stovel(ctx, 1, q, STOVEL[2], 360. * kl(0., 1., hopp), 1. - 0.12 * puls(hopp, 0.98, 1.3))); }
@@ -405,7 +426,7 @@ impl Bokstav for F {
         l.bak.push(svgr!(<g><ellipse cx={B0 + fx0} cy={ff - 18.} rx={fb * 0.53} ry="46" fill="#3F96B8" opacity="0.35" />{ringar([B0 + fx0, ff - 14.], fb * 0.62, 0.5 * t, 0.6)}</g>));
         l.bak.push(svgr!(<g transform={format!("translate({B0} {gy:.2}) rotate({gv:.3} {fx0} {})", ff - fh / 2.)}>{d}</g>));
         // spöet i handen, linan och flottören, och det som nappar
-        let hand = [B0 + fx0 + HAND_H[0], SITT_Y + gy + HAND_H[1] + SITT_DY]; let (v, boj) = self.ute_spo(t, id, s); let (sp, tip) = spoet(ctx, hand, 0.42, v, boj); let ryck = if id == "g6" { [2.6, 3.2, 3.8, 4.5].iter().map(|&a| puls(s, a, a + 0.5)).sum::<f64>() } else { 0. };
+        let hand = handen(m, t); let (v, boj) = self.ute_spo(t, id, s); let (sp, tip) = spoet(ctx, hand, 0.42, v, boj); let ryck = if id == "g6" { [2.6, 3.2, 3.8, 4.5].iter().map(|&a| puls(s, a, a + 0.5)).sum::<f64>() } else { 0. };
         let vatten = [B0 + FLOT[0], FLOT[1]]; let under = if id == "g6" { 40. * ryck } else { 0. };
         if id == "g7" && s < FANGST[2] { let a = e(s, FANGST[0], FANGST[1]); let n = e(s, FANGST[1], FANGST[2]); let mal = [B0 + PA_FLOTTEN[3][0], PA_FLOTTEN[3][1]]; let uppe = [tip[0] + 20., tip[1] + 250.]; let q = if s < FANGST[1] { [mix(vatten[0], uppe[0], a), mix(FLOT[1] + 150., uppe[1], a)] } else { kurva(uppe, mal, n, 20.) }; let b = PA_FLOTTEN[3][2]; let k = skaft(q, b);
             l.mellan.push(linan(tip, [k[0], k[1] + 4.], 0.)); let id_ = "ytan"; let url = "url(#ytan)"; l.mellan.push(svgr!(<g><clipPath id={id_}><rect x={B0 - 200.} y="-400" width="3000" height={if a < 0.55 { FLOT[1] + 410. } else { 2000. }} /></clipPath><g clip-path={url}>{stovel(ctx, 2, q, b, 10. * sv(s, 1.1) * (1. - n), 1.)}</g></g>));
@@ -427,9 +448,9 @@ impl Bokstav for F {
         l.extend([0.3, 1.1, 1.9].map(|a| fx("dunk-1", at("3b", a), 0.5))); l.extend(HOPPEN[..6].iter().map(|h| fx(if h.0 > 6. { "landa-mjuk-1" } else { "dunk-2" }, at("3x", h.0 + 0.5).max(at("3x", 0.)), 0.5))); l.extend([fx("hopp-mjuk-1", at("3x", UR[0]), 0.6), fx("landa-mjuk-4", at("3x", UR[1]), 0.6), bit("is-glid/is-glid-1", at("3g", 1.0), 0.35, 1.9, 0.5)]);
         // ficklampan och flaskan
         l.extend([fx("lampa-klick-1", at("4b", 0.48), 0.8), fx("fniss-7", at("4x", 8.5), 0.5), fx("lampa-klick-2", at("4x", KLICK - 0.02), 0.8), fx("lampa-klick-3", at("4h", 0.75), 0.6)]);
-        l.extend((0..4).map(|i| fx("fro-prassel-1", at("5y", 0.3 + 0.28 * i as f64), 0.35))); l.extend([fx("plopp-1", at("5y", POFF - 0.02), 0.9), bit("papperstuta-rulle/papperstuta-rulle-1", at("5y", 2.95), 0.5, 0.8, 0.2), fx("fniss-6", at("5y", 5.6), 0.5), fx("swoosh-1", at("5y", TILL_F[0]), 0.35), fx("plopp-1", at("5y", KORKEN_NER - 0.03), 0.7), fx("fniss-8", at("5y", 8.7), 0.45), fx("klunk-1", at("5h", 0.75), 0.35)]);
+        l.extend((0..4).map(|i| fx("fro-prassel-1", at("5y", 0.3 + 0.28 * i as f64), 0.35))); l.extend([fx("plopp-1", at("5y", POFF - 0.02), 0.9), bit("papperstuta-rulle/papperstuta-rulle-1", at("5y", 2.95), 0.5, 0.8, 0.2), fx("landa-mjuk-1", at("5y", FLASKAN[1]), 0.4), fx("fniss-6", at("5y", 5.6), 0.5), fx("swoosh-1", at("5y", TILL_F[0]), 0.35), fx("plopp-1", at("5y", KORKEN_NER - 0.03), 0.7), fx("fniss-8", at("5y", 8.7), 0.45), fx("klunk-1", at("5h", 0.75), 0.35)]);
         // stöveln följer med
-        l.extend([fx("plupp-1", at("f2", 1.6), 0.4), fx("svansvift-2", at("f3", FOLJER[0]), 0.4)]); l.extend((1..5).map(|i| fx("landa-mjuk-2", at("f3", FOLJER[0] + FOLJER[1] / 6. * i as f64), 0.6))); l.extend((1..4).map(|i| fx("landa-mjuk-1", at("g1", 3.5 + 0.433 * i as f64), 0.5)));
+        l.extend([fx("plupp-1", at("f2", 1.6), 0.4), fx("svansvift-2", at("f3", FOLJER[0]), 0.4)]); l.extend((1..6).map(|i| fx("landa-mjuk-2", at("f3", FOLJER[0] + FOLJER[1] / 6. * i as f64), 0.6))); l.extend((1..4).map(|i| fx("landa-mjuk-1", at("g1", 3.5 + 0.433 * i as f64), 0.5)));
         // sjön
         l.push(matta("effekter/vagor/vagor-1.m4a", at("g1", 0.), at("h1", -0.3), 0.2, 1.5, 0.8)); l.push(matta("effekter/fagelkvitter/fagelkvitter-1-stark.m4a", at("g1", 0.), at("h1", -0.3), 0.1, 1.5, 0.8)); l.push(matta("effekter/vagor/vagor-1.m4a", at("h2", 0.), m.langd, 0.2, 0.6, 1.5));
         l.extend([fx("plupp-1", at("g2", 0.8), 0.7), fx("lampa-klick-3", at("g5", 0.1), 0.6), fx("boing-1", at("g5", UPP[0]), 0.3), fx("landa-mjuk-1", at("g5", UPP[0] + SVAV), 0.7), fx("boing-2", at("g5", UPP[1]), 0.3), fx("landa-mjuk-2", at("g5", UPP[1] + SVAV), 0.6), fx("swoosh-1", at("g5", UPP[2]), 0.4), fx("swoosh-2", at("g5", UPP[3]), 0.35), fx("boing-3", at("g5", UPP[3] + SVAV), 0.45), fx("hopp-mjuk-1", at("g5", UPP[4]), 0.5), fx("landa-mjuk-4", at("g5", UPP[4] + 0.95), 0.7)]);
@@ -437,7 +458,14 @@ impl Bokstav for F {
         l
     }
 }
-const SITT_DY: f64 = 0.;                  // handen när älgen sitter
+/// höger klöv i världen när armen är uppe, ur älgens pose (som ella.rs räknar den): den sitter lägre på flotten och lutar sig när det nappar
+fn handen(m: &M, t: f64) -> [f64; 2] {
+    let Some((x, (f, p), _)) = m.algen(t) else { return [0.; 2] }; let b = &p.bas;
+    let vrid = |[a, b]: [f64; 2], g: f64| { let (s, c) = g.to_radians().sin_cos(); [a * c - b * s, a * s + b * c] };
+    let h = vrid([62., 46.], -(f.armar[1] + b.armar[1])); let y = 560. - (f.strack + b.strack - 1.) * (ella::FOTTER - 560.) + b.sank + b.arm_y - 20.;
+    let q = vrid([758. + 36. + 246. * b.bred + h[0] - 512., y + h[1] - ella::FOTTER], f.luta + b.luta + 2. * b.rikt);
+    [x + ES * (q[0] + b.x), MARK + ES * (q[1] + b.lyft - p.golv.first().unwrap_or(&0.))]
+}
 impl F {
     /// båten på golvet. med: älgen sitter i den (framsidan framför älgen, klövarna över relingen)
     fn rita_bat<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, l: &mut Lager<'a>, x: f64, h: f64, med: bool, klovar: bool) {

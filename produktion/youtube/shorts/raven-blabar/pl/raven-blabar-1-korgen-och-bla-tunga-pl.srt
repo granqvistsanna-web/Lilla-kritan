@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,080
+Patrz, kredka coś rysuje!
+
+2
+00:00:07,080 --> 00:00:08,860
+Koszyk! Proszę, lisku.
+
+3
+00:00:11,760 --> 00:00:13,090
+Dziękujemy, kredko!
+
+4
+00:00:16,090 --> 00:00:18,290
+Jagódki do koszyka. Pyk, pyk!
+
+5
+00:00:20,590 --> 00:00:21,910
+Spróbujesz jagódki?
+
+6
+00:00:25,210 --> 00:00:26,290
+Mniam!
+
+7
+00:00:28,490 --> 00:00:30,750
+Mmm… jaka słodziutka!
+
+8
+00:00:33,650 --> 00:00:35,860
+Ha, ha! Niebieski języczek!
+

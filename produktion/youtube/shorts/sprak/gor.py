@@ -125,6 +125,7 @@ def spegel(k, l):
     j = (S / 'boken.js').read_text().replace("'../../", f"'{bas}")
     extra = SIKTE_NYTT.get(k['avs'])
     if extra: j = j.replace(*extra) if extra[0] in j else sys.exit('SIKTE_NYTT passar inte')
+    for g, n in KOD_NYTT.get(k['avs'], ()): j = j.replace(g, n) if j.count(g) == 1 else sys.exit('KOD_NYTT passar inte')
     x = re.search(r'const SIKTE = (\[\[.*?\]\]);', j, re.S)
     if x: j = j.replace(x[0], 'const SIKTE = ' + json.dumps([[m(r[0]), *r[1:]] for r in ast.literal_eval(re.sub(r'//[^\n]*', '', x[1]))]) + ';')
     (D / 'boken.js').write_text(j); return D
@@ -142,6 +143,11 @@ SIKTE_NYTT = {
     # 080 (2026-12-27): hela figurer i den stående bilden (kärran och leoparden, vattningen, fåglarna, leoparden som sjasar), ovanpå scenens egna kort- och jaga-vyer.
     '080': _s('const KAM = kamera(cam, { ...O.VY, ...FALT, ...JAGA }, {', [[23.69, 0.5, 1], [29.24, 0.5, 1], [30.42, 0.45, 1.9], [33.59, 0.47, 1.1], [38.2, 0.49, 1.72], [43.12, 0.49, 1.72], [43.98, 0.47, 1.4], [49.09, 0.47, 1.4], [50.07, 0.44, 1.4], [53.56, 0.52, 1.4], [54.67, 0.46, 1.4], [57.76, 0.66, 1.4], [58.08, 0.5, 2.9], [63.26, 0.5, 1], [69.56, 0.58, 1.1], [75.61, 0.31, 2.75], [80.34, 0.47, 1.1], [84.65, 0.47, 1.1], [85.65, 0.45, 1.15], [89.45, 0.5, 1.25], [91.04, 0.5, 1.5], [94.56, 0.5, 1.25], [95.45, 0.5, 1.25], [95.98, 0.46, 1.25], [98.56, 0.31, 2.85]], ("(await import('/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js')).MW", "(await import('/avsnitt/075-leoparden-matar-djuren-i-boken/storyboard/uppslaget.js')).MD", ['#7CCB4E', '#A2DE72', '#5DB040'])),
 }
+
+# 080 (2026-12-27): kannan går ner till magen innan den far åt höger, annars sveper strilen över leopardens öga i 0,1 s (syns i den nära stående bilden)
+KOD_NYTT = {'080': [('lerp(a.x, r.x, c ** 1.5), lerp(a.y, r.y, mjuk(c * 1.35))', 'lerp(a.x, r.x, c ** 1.75), lerp(a.y, r.y, mjuk(c * 1.6))'), ('KANHEM.y + 0.07 * u', 'KANHEM.y + 0.057 * u')],
+    # 090 (2026-12-28): vidare och längre åt höger när höet kastas, så att det landar i släpvagnen i bild
+    '090': [('[[70,0.345,1.4,0.02], [77.8,0.345,1.4,0.02], [78,0.425,2.35,0.042], [79.4,0.425,2.35,0.042], [79.5,0.54,1.65,0.02], [83.1,0.54,1.65,0.02], [83.3,0.345,1.4,0.02], [92.4,0.36,1.45,0.02]]', '[[70,0.41,1.85,0.02], [73.4,0.41,1.85,0.02], [74.8,0.345,1.4,0.02], [77.8,0.345,1.4,0.02], [78,0.425,2.35,0.042], [79.4,0.425,2.35,0.042], [79.5,0.54,1.65,0.02], [83.1,0.54,1.65,0.02], [83.3,0.345,1.4,0.02], [86.6,0.35,1.4,0.02], [88,0.41,1.85,0.02], [92.4,0.41,1.85,0.02]]')]}
 
 def srt_tid(t): return f'{int(t // 3600):02}:{int(t % 3600 // 60):02}:{int(t % 60):02},{int(round(t % 1 * 1000)) % 1000:03}'
 def antal(f): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'default=nk=1:nw=1', str(f)], capture_output=True, text=True).stdout.strip() or 0) if f.exists() else 0

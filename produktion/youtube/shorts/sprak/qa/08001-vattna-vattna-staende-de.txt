@@ -1,4 +1,4 @@
-01-vattna-vattna-staende-de längd 43.800000   I: -14.4 LUFS  Peak: -1.5 dBFS 
+01-vattna-vattna-staende-de längd 43.800000   I: -14.4 LUFS  Peak: -1.8 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 

@@ -1,0 +1,14 @@
+18-en-platt-nabb  [curious] Oj, en platt näbb! Är det en anka?
+19-nej-ett-nabbdjur  [happy] Nej, ett näbbdjur!
+20-nabb-som-en-anka  [playful] Näbbdjuret har en näbb som en anka …
+21-pals-som-nallen  [warm] … och mjuk päls som nallen!
+22-hej-da-nabbdjuret  [happy] Hej då, näbbdjuret!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-tva-langa-oron  [curious] Oj, två långa öron! Vem är det där?
+41-en-kanguru  [happy] En känguru!
+42-starka-ben  [warm] Kängurun hoppar på sina starka ben.
+43-nagot-ror-sig  [curious] Men oj … något rör sig på magen.
+44-en-liten-unge  [amazed] En liten unge!
+45-bor-i-mammas-pung  [warm] Den bor i mammas pung. Det är en varm ficka!
+46-hej-da-kangurun  [happy] Hej då, kängurun och ungen!
+47-snart-framme  [cheerful] Snart är vi framme!

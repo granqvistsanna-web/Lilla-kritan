@@ -12,6 +12,7 @@ pub const BORD: Bild = ("paris-kafebord.png", 0.8241);
 pub const VAGG: Bild = ("paris-vagg.png", 1.4945);
 pub const FONSTER: Bild = ("paris-fonster.png", 1.8978);
 pub const LADA: Bild = ("paris-blomlada.png", 2.1633);
+pub const LADA_LITEN: Bild = ("paris-blomlada-liten.png", 2.1650);
 pub const MUR: Bild = ("paris-mur.png", 3.5353);
 pub const MOLN: Bild = ("paris-moln.png", 2.3349);
 pub const K_TAK: Bild = ("paris-karusell-tak.png", 2.6242);

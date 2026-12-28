@@ -1,0 +1,23 @@
+stoppet före: djurets högerkant i fönstret vid start -369 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -254 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1053 (ska vara < 0)
+rendering 2349 frames
+stoppet före: djurets högerkant i fönstret vid start -369 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -254 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1053 (ska vara < 0)
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 235/2349 (10%) 7.2s
+frames 470/2349 (20%) 9.8s
+frames 705/2349 (30%) 13.7s
+frames 940/2349 (40%) 16.7s
+frames 1175/2349 (50%) 19.6s
+frames 1410/2349 (60%) 24.3s
+frames 1645/2349 (70%) 27.2s
+stoppet före: djurets högerkant i fönstret vid start -369 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -254 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1053 (ska vara < 0)
+frames 1880/2349 (80%) 29.3s
+frames 2115/2349 (90%) 32.4s
+frames 2349/2349 (100%) 34.7s
+wrote film/london-fika-london-snabb.mp4 in 35.3s
+film/london-fika-london-snabb.mp4 frames 0..2349 (0.00s..78.30s) 960x540 in 35.3s

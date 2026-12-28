@@ -6,16 +6,16 @@ stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -802 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 101/1002 (10%) 2.3s
-frames 201/1002 (20%) 3.3s
-frames 301/1002 (30%) 4.8s
-frames 401/1002 (40%) 6.1s
-frames 501/1002 (50%) 6.8s
-frames 602/1002 (60%) 7.5s
-frames 702/1002 (70%) 8.2s
-frames 802/1002 (80%) 8.9s
-frames 902/1002 (90%) 10.2s
-frames 1002/1002 (100%) 10.9s
-wrote film/brasilia-katedralen-snabb.mp4 in 11.6s
+frames 101/1002 (10%) 1.9s
+frames 201/1002 (20%) 2.5s
+frames 301/1002 (30%) 6.5s
+frames 401/1002 (40%) 7.1s
+frames 501/1002 (50%) 7.9s
+frames 602/1002 (60%) 9.1s
+frames 702/1002 (70%) 10.1s
+frames 802/1002 (80%) 10.9s
+frames 902/1002 (90%) 11.9s
+frames 1002/1002 (100%) 13.4s
+wrote film/brasilia-katedralen-snabb.mp4 in 17.6s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-katedralen-snabb.mp4 frames 0..1002 (0.00s..33.40s) 960x540 in 11.6s
+film/brasilia-katedralen-snabb.mp4 frames 0..1002 (0.00s..33.40s) 960x540 in 17.6s

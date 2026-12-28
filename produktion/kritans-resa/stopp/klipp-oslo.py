@@ -26,7 +26,7 @@ NAMN = {}
 def hjartat(im, litet):
     """ett av våfflans fem hjärtan för sig (det snett nere till höger), och våfflan utan det, i samma ruta: fatets färg där hjärtat låg. HJARTA i matt.json: fatets mitt, hjärtats riktning (grader, 0 = höger, + = nedåt), våfflans radie och syltens radie, i andelar av bredden"""
     X = json.loads((L / 'matt.json').read_text())['_HJARTA']; a = np.asarray(im).astype(float); h, b = a.shape[:2]; y, x = np.mgrid[:h, :b]; dx, dy = x - X[0] * b, y - X[1] * h; r = np.hypot(dx, dy); v = (np.degrees(np.arctan2(dy, dx)) - X[2] + 180) % 360 - 180
-    vaffla = (a[..., 0] > a[..., 2] + 15) & (a[..., 3] > 100); m = nd.binary_fill_holes(nd.binary_opening(vaffla & (np.abs(v) < 36) & (r > X[4] * b) & (r < X[3] * b), iterations=2)); mj = nd.gaussian_filter(m.astype(float), 1.0)
+    vaffla = (a[..., 0] > a[..., 2] + 15) & (a[..., 3] > 100); m = nd.binary_fill_holes(nd.binary_opening(vaffla & (a[..., 1] > 88) & (np.abs(v) < 36) & (r > X[4] * b) & (r < X[3] * b), iterations=2)); mj = nd.gaussian_filter(m.astype(float), 1.0)
     fat = np.median(a[(~vaffla) & (a[..., 3] > 200) & (r > X[3] * b * .9)][:, :3], 0); korn = nd.gaussian_filter(np.random.default_rng(136).normal(0, 6, (h, b)), 1)[..., None]
     rest = a.copy(); w = nd.gaussian_filter(nd.binary_dilation(m, iterations=3).astype(float), 1.0)[..., None]; w = w * ~(vaffla & ~m)[..., None]; rest[..., :3] = rest[..., :3] * (1 - w) + (fat + korn) * w; bit = a.copy(); bit[..., 3] = mj * 255
     for q, n in ((rest, 'rest'), (bit, 'hjarta')): spara(Image.fromarray(q.clip(0, 255).astype(np.uint8)), round(h * litet), f'oslo-vafflan-{n}.png')

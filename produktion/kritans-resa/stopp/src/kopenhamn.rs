@@ -178,8 +178,15 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
 
 /// det som finns i bageriets fönster, ovanpå bilden av huset med foten på (x, y) och höjden h: kafékvinnan bakom disken, som vinkar och blinkar men inte säger något, och fatet med wienerbröden på disken (Sanna 27/12).
 /// Armen ligger bakom kroppen och hänger ner mellan vinkningarna. Kvinnan ritas bara med KVINNA=1, som rendera-kopenhamn.sh sätter (godkänd av Sanna 27/12)
-pub fn i_fonstret<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+pub fn i_fonstret<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { i_fonstret_med(id, t, x, y, h, liten, true, ctx) }
+/// fat: false = bara kafékvinnan, för en annan plats mat (137: pirogen)
+#[allow(clippy::too_many_arguments)]
+pub fn i_fonstret_med<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, med_fat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { i_fonstret_av(None, id, t, x, y, h, liten, med_fat, ctx) }
+/// person: en annan kropp i kvinnans ruta (779 × 1556) med samma armar och ögon på samma ställe, som kafémannen (130, washington_matt::KAFEMAN)
+#[allow(clippy::too_many_arguments)]
+pub fn i_fonstret_av<'a>(person: Option<Bild>, id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, med_fat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let (kvinna, arm, fat) = if liten { (KVINNA_LITEN, [OVERARM_LITEN, UNDERARM_LITEN, OVERARM_FYLL_LITEN], FATET_LITEN) } else { (KVINNA, [OVERARM, UNDERARM, OVERARM_FYLL], FATET) };
+    let kvinna = person.unwrap_or(kvinna);
     let bild = |(fil, _): Bild, x: f64, y: f64, w: f64, h: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />)).into() };
     let k = h / KIOSK_PX; let [v, topp, ho, disk] = FONSTER; let [fx, fy, fb] = FATET_VID; let fh = fb / fat.1;
     let hon = if std::env::var_os("KVINNA").is_none() { Svgr::empty() } else {
@@ -193,7 +200,7 @@ pub fn i_fonstret<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, ctx
         let oga = |ox: f64| fframes::svgr!(<g><ellipse cx={ox} cy="471" rx="24" ry="33" fill="#F9C7AA" /><path d={format!("M{} 474 Q{ox} 486 {} 474", ox - 20., ox + 20.)} fill="none" stroke="#4A3029" stroke-width="7" stroke-linecap="round" /></g>);
         fframes::svgr!(<g><clipPath id={format!("{id}-ruta")}><rect x={v} y={topp} width={ho - v} height={disk - topp} /></clipPath><g clip-path={format!("url(#{id}-ruta)")}><g transform={format!("translate({kx} {ky}) scale({s}) rotate({gunga:.2} 390 1500)")}>
             <g transform={format!("translate(655 872) rotate({axel:.2}) scale(0.86) translate(-117 -803)")}>{bild(arm[0], 0., 414., 235., 520.)}<g transform={format!("rotate({armb:.2} 127 520)")}>{bild(arm[1], 0., 0., 235., 626.)}</g>{bild(arm[2], 0., 414., 235., 520.)}</g>{bild(kvinna, 0., 0., 779., 1556.)}{if lock > 0.5 { fframes::svgr!(<g>{oga(365.)}{oga(564.)}</g>) } else { Svgr::empty() }}</g></g></g>) };
-    fframes::svgr!(<g transform={format!("translate({:.2} {:.2}) scale({k:.5})", x - 0.5 * h * BAGERI.1, y - h)}>{hon}<ellipse cx={fx} cy={fy - 4.} rx={0.36 * fb} ry="9" fill="#7A4A18" opacity="0.35" />{bild(fat, fx - fb / 2., fy - fh, fb, fh)}</g>)
+    fframes::svgr!(<g transform={format!("translate({:.2} {:.2}) scale({k:.5})", x - 0.5 * h * BAGERI.1, y - h)}>{hon}{if med_fat { fframes::svgr!(<g><ellipse cx={fx} cy={fy - 4.} rx={0.36 * fb} ry="9" fill="#7A4A18" opacity="0.35" />{bild(fat, fx - fb / 2., fy - fh, fb, fh)}</g>) } else { Svgr::empty() }}</g>)
 }
 impl StoppFilm {
     pub fn ko_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> { vagen(djur).iter().map(|v| (v.0.0, v.0.1, self.lag_x + v.1, v.2, v.3)).collect() }
@@ -290,8 +297,9 @@ impl StoppFilm {
                     fframes::svgr!(<g><g transform={format!("translate({hx:.1} {HAL_Y}) scale({hal:.3})")}>{bild(HAL, 0., 13., 26., false, ctx)}</g><clipPath id="ko-hal"><path d={format!("M{:.1} 0 L{:.1} 0 L{:.1} {HAL_Y} Q{hx:.1} {:.1} {:.1} {HAL_Y} Z", hx - 90., hx + 90., hx + 27., HAL_Y + 13., hx - 27.)} /></clipPath>
                         <g clip-path="url(#ko-hal)"><g transform={format!("translate({hx:.1} {:.1}) rotate({vick:.2})", HAL_Y + 12. + (MASK_H + 14.) * (1. - u))}>{bild(MASK, 0., 0., MASK_H * 1.15, false, ctx)}</g></g></g>) };
                 let syns_kiosk = (-900. ..2600.).contains(&(x0 + BAGERI_X)); let gx = x0 - 40.; let grasmatta = fframes::svgr!(<path d={format!("M{:.1} 842 Q{:.1} 786 {:.1} 782 Q{gx:.1} 772 {:.1} 782 Q{:.1} 786 {:.1} 842 L{:.1} 1000 L{:.1} 1000 Z", gx - 460., gx - 440., gx - 340., gx + 700., gx + 1010., gx + 1060., gx + 1060., gx - 460.)} fill={GRON} />);
-                // en liten motorbåt i kanalen (Sanna 27/12: "add a boat at some point going in river too", "byt båten i kanalen mot en annan"): fram bakom nallen när hejdået är sagt, jämsides med bussen åt höger, bakom kiosken och ut bakom cykelns mur. Malin nämner den inte
-                let u = t - tt.tut; let bat = if (-0.4..8.5).contains(&u) { let (bx, by, bh) = (540. + 90. * u, 728., 220. / KANALBAT.1); flyter("ko-kanal", t, bx, by, 75., 32., bild(KANALBAT, bx, by + 0.1 * bh + 1.5 * (TAU * t / 3.1).sin(), bh, false, ctx)) } else { Svgr::empty() };
+                // en liten motorbåt i kanalen (Sanna 27/12: "add a boat at some point going in river too", "byt båten i kanalen mot en annan"): fram bakom kiosken när bussen har åkt, lugnt åt höger, tills cykelns mur skymmer den. Malin nämner den inte
+                // Sanna 28/12: "boat go slower and more placed in middle of water": den följer vattnet (0,62 av bussens fart, som krusningarna där) och åker själv bara 70 px/s. Vattnet går från y 626 till kajkanten 723 i lagret, vattenlinjen ligger på 692
+                let u = t - tt.tut; let bat = if (-0.4..8.5).contains(&u) { let (bx, by, bh) = (1477. + 70. * u - 0.62 * (s - self.s(tt.tut)), 692., 186. / KANALBAT.1); flyter("ko-kanal", t, bx, by, 64., 26., bild(KANALBAT, bx, by + 0.1 * bh + 1.2 * (TAU * t / 3.1).sin(), bh, false, ctx)) } else { Svgr::empty() };
                 // måsen är bakom gräsmattan tills den står på kanten
                 fframes::svgr!(<g>{bat}{if uppe { Svgr::empty() } else { mas.clone() }}{platt(BAGERI, BAGERI_X, 788., BAGERI_H)}{if syns_kiosk { i_fonstret("ko-kiosk", t, x0 + BAGERI_X, 788., BAGERI_H, false, ctx) } else { Svgr::empty() }}{grasmatta}{skugga(x0 + BAGERI_X, 792., 0.5 * BAGERI_H * BAGERI.1, 0.8)}{platt(GRASREMSA, BAGERI_X + 190., 806., 62.)}{platt(TUVA_BLOM, -350., 812., 84.)}{mask}{if uppe { mas } else { Svgr::empty() }}{platt(TUVA, 150., 850., 50.)}{platt(TUVA, -390., 856., 46.)}</g>)
             }

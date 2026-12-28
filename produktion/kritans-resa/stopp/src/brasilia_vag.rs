@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [79.0333, 795.5];
+pub const FIKA: [f64; 2] = [81.3333, 795.5];
 pub(crate) const DJUREN: [Djur; 4] = [Djur::Tukan, Djur::Katedral, Djur::Bro, Djur::Kapybara];
 
 pub fn stoppen() -> [StoppFilm; 4] {
@@ -69,7 +69,7 @@ impl Brasilia {
             fframes::svgr!(<g>{moln_ute(t, &[(330., 300., 150., MOLN2), (1640., 215., 120., MOLN3), (1080., 110., 60., MOLN2)], ctx)}{i(SAVTRAD, 300., 752., 190., false)}{i(SAVTRAD, 1690., 760., 215., true)}
                 {crate::paris::skugga(KAT[2], KAT[0] - 3., 0.42 * KAT[1] * KATEDRAL.1, 1.)}{katedral("kat-ute", KAT[2], KAT[0], KAT[1], [0.; 3], false, ctx)}{vag}</g>)
         } else {
-            fframes::svgr!(<g>{moln_ute(t, &[(420., 250., 130., MOLN1), (1400., 190., 105., MOLN3)], ctx)}{sjo_ute(t, HOR[1], mark - 74.)}{spegel(BRO[0], bron("bro-s", BRO[3], BRO[0], BRO[1], BRO[2], false, ctx))}{bron("bro-ute", BRO[3], BRO[0], BRO[1], BRO[2], false, ctx)}{vag}{i(PALM, 1700., mark - 30., 520., false)}{i(PALM2, 1530., mark - 34., 330., true)}</g>)
+            fframes::svgr!(<g>{moln_ute(t, &[(420., 250., 130., MOLN1), (1400., 190., 105., MOLN3)], ctx)}{sjo_ute(t, HOR[1], mark - 74.)}{spegel(BRO[0], bron("bro-s", BRO[3], BRO[0], BRO[1], BRO[2], false, ctx))}{bron("bro-ute", BRO[3], BRO[0], BRO[1], BRO[2], false, ctx)}{vag}{i(PALM, 1870., mark - 30., 520., false)}{i(PALM2, 1750., mark - 34., 330., true)}</g>)
         };
         let buss = u.rita_buss(k, t, Bussen { x: x as f32, hopp: 0., nos: 0., rull: (x + 1.) as f32 }, Ute::default(), ctx);
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

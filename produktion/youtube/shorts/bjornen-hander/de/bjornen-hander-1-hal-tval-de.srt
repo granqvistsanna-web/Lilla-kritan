@@ -1,0 +1,24 @@
+1
+00:00:01,500 --> 00:00:04,050
+Schau mal, der Malstift malt was!
+
+2
+00:00:11,050 --> 00:00:13,440
+Seife! Bitte schön, kleiner Bär.
+
+3
+00:00:15,790 --> 00:00:17,330
+Danke, lieber Malstift!
+
+4
+00:00:18,530 --> 00:00:19,940
+Und jetzt waschen!
+
+5
+00:00:27,240 --> 00:00:29,640
+Hui! Die Seife ist ja rutschig!
+
+6
+00:00:34,940 --> 00:00:36,730
+Haha! Und noch mal!
+

@@ -1,0 +1,186 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "svans": [
+   0.7298136645962733,
+   0.7717623064800221
+  ],
+  "ben-fram": [
+   0.1261645962732919,
+   0.7404746454065079
+  ],
+  "ben-bak": [
+   0.3610248447204969,
+   0.7196162046908315
+  ],
+  "kropp": [
+   0.6793478260869564,
+   0.3163530175210902
+  ],
+  "huvud": [
+   0.21350931677018636,
+   0.28158894966162973
+  ]
+ },
+ "delar": {
+  "svans": {
+   "bit": "svans",
+   "hojd": 155.5,
+   "fast": [
+    0.1414,
+    0.3922
+   ],
+   "plats": [
+    624.0,
+    519.1
+   ],
+   "vrid": -19
+  },
+  "ben-fram-bort": {
+   "bit": "ben-fram",
+   "hojd": 196.5,
+   "fast": [
+    0.58,
+    0.2029
+   ],
+   "plats": [
+    256.6,
+    544.9
+   ],
+   "mork": 0.78
+  },
+  "ben-bak-bort": {
+   "bit": "ben-bak",
+   "hojd": 229.9,
+   "fast": [
+    0.5444,
+    0.2729
+   ],
+   "plats": [
+    524.4,
+    532.4
+   ],
+   "mork": 0.78
+  },
+  "kropp": {
+   "bit": "kropp",
+   "hojd": 263.4,
+   "fast": [
+    0.4995,
+    0.5007
+   ],
+   "plats": [
+    428.9,
+    495.5
+   ]
+  },
+  "ben-bak": {
+   "bit": "ben-bak",
+   "hojd": 229.9,
+   "fast": [
+    0.5444,
+    0.2729
+   ],
+   "plats": [
+    592.9,
+    549.4
+   ]
+  },
+  "ben-fram": {
+   "bit": "ben-fram",
+   "hojd": 196.5,
+   "fast": [
+    0.58,
+    0.2029
+   ],
+   "plats": [
+    328.0,
+    563.6
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 217.0,
+   "fast": [
+    1.0129,
+    0.639
+   ],
+   "plats": [
+    296.9,
+    431.1
+   ]
+  }
+ },
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "huvud"
+ ],
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.25,
+   0.35,
+   0.06
+  ],
+  "kind": [
+   0.56,
+   0.67,
+   0.075
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 5,
+   "ben-fram": 20,
+   "ben-bak": -20,
+   "ben-fram-bort": -20,
+   "ben-bak-bort": 20,
+   "svans": 6
+  },
+  {
+   "huvud": -4,
+   "svans": 18,
+   "ben-fram": -72,
+   "ben-fram-bort": -67,
+   "ben-bak": 96,
+   "ben-bak-bort": 101,
+   "flytta": {
+    "kropp": [
+     0,
+     96
+    ],
+    "huvud": [
+     0,
+     96
+    ],
+    "svans": [
+     0,
+     96
+    ],
+    "ben-fram": [
+     0,
+     52
+    ],
+    "ben-fram-bort": [
+     0,
+     52
+    ],
+    "ben-bak": [
+     0,
+     44
+    ],
+    "ben-bak-bort": [
+     0,
+     44
+    ]
+   },
+   "bl": 0
+  }
+ ]
+}

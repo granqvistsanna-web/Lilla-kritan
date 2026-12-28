@@ -1,0 +1,83 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "ben",
+  "kropp",
+  "pase",
+  "huvud",
+  "vinge"
+ ],
+ "kopplad": {
+  "pase": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/pelikan-ben-bort.png",
+   "vridpunkt": [
+    610.7,
+    613.5
+   ]
+  },
+  "ben": {
+   "fil": "cut/pelikan-ben.png",
+   "vridpunkt": [
+    672.1,
+    639.3
+   ]
+  },
+  "kropp": {
+   "fil": "cut/pelikan-kropp.png",
+   "vridpunkt": [
+    626.4,
+    552.0
+   ]
+  },
+  "pase": {
+   "fil": "cut/pelikan-pase.png",
+   "vridpunkt": [
+    277.5,
+    399.0
+   ]
+  },
+  "huvud": {
+   "fil": "cut/pelikan-huvud.png",
+   "vridpunkt": [
+    482.0,
+    533.4
+   ]
+  },
+  "vinge": {
+   "fil": "cut/pelikan-vinge.png",
+   "vridpunkt": [
+    589.2,
+    507.7
+   ]
+  }
+ },
+ "oga": [
+  [
+   411,
+   293,
+   18
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   454,
+   332,
+   22
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

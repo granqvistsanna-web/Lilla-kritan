@@ -4,7 +4,7 @@
 51-bron  [warm] Bron.
 52-kapybaran  [warm] Kapybaran.
 53-ostbrodet  [warm] Ostbrödet.
-54-mangon  [warm] Mangon.
+54-fotbollen  [warm] Fotbollen.
 55-och-sjon  [warm] Och sjön.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid katedralen!
 57-tack-bussen  [warm] Tack, bussen!

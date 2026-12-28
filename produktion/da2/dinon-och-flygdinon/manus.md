@@ -22,7 +22,7 @@ Rosa dinon hittar ett bo i sanden med tre ägg. En jättedino går förbi långt
 
 | | |
 |---|---|
-| Längd | 3:16 i grovfilmen, plus introt och prenumerera-kortet |
+| Längd | 3:26 i grovfilmen med introt, plus prenumerera-kortet |
 | Figurer | rosa dinon, flygödlan och ungen, som får fötter vid 1:33 men tittar ut först vid 2:57. Jättedinon går bara förbi långt borta, två gånger. Ägget piper och vickar |
 | Plats | Sandbacken |
 | Kritan ritar | en sak: det saknade äggets kontur på den tomma platsen i boet |
@@ -30,7 +30,9 @@ Rosa dinon hittar ett bo i sanden med tre ägg. En jättedino går förbi långt
 
 **Avsteg att känna till:** mamman kommer hem *innan* ägget är hemma (Sannas idé hade omvänd ordning), och kritan ritar en gång, inte tre (receptet i `dinoland.md`).
 
-## Handlingen (tiderna ur grovfilmen)
+## Handlingen (tiderna ur grovfilmen, utan introt)
+
+Sedan 28/12 ligger Dinolands intro först i filmen: lägg till 5 s för tiden i filmen.
 
 | Tid | I bild | Malin |
 |---|---|---|
@@ -54,14 +56,14 @@ Rosa dinon hittar ett bo i sanden med tre ägg. En jättedino går förbi långt
 | 1:56 | Helbild, tyst: ägget springer förbi rosa dinon och en bit upp i backen medan mamman letar åt fel håll. Barnet pekar | |
 | 1:59 | PIP! Mamman ser det. Ägget vänder med ett hopp och springer ner i famnen på rosa dinon | **"Där! Hos Rosa."** |
 | 2:05 | Rosa dinon visar vägen med nosen, ägget tar små steg uppför backen | **"Rosa visar vägen hem. Ett steg i taget."** (d02, ny) |
-| 2:11 | Ägget snubblar bakåt och sprattlar med fötterna, mammans vinge tar emot. Sedan över kanten, ner i den ritade konturen | **"Mammans vinge stoppar ägget! Nu rullar det inte ner."** · **"Hemma i boet!"** |
-| 2:22 | Mamman räknar från början. På *Tre!* reser sig ägget på fötterna | **"En. Två. Tre! Alla är hemma."** |
-| 2:28 | Näbb mot nos | **"Tack för hjälpen, Rosa!"** |
-| 2:33 | Mamman lägger vingen om rosa dinon. Jättedinon går hem. Alla hoppar, ingen ramlar ur | **"Under vingen finns det plats för en till."** · **"Haha! Alla hoppar, men ingen ramlar ur."** |
-| 2:48 | Det knackar igen, nu högre upp, och ägget spricker på mitten. Det hoppar upp på bokanten och går fram till rosa dinon | **"Knack, knack! Nu vill någon titta ut."** (d03, ny) |
-| 2:55 | Toppen lyfter. Ungen blinkar till, med skalet som hatt | **"En liten unge! Hej, lilla unge!"** |
-| 3:01 | Ungen flaxar mot mamman, tittar på rosa dinon och skuttar till. Nu ser hon dem för första gången | **"Där är mamma. Och där är Rosa."** |
-| 3:08 | De vinkar. Kritringen | **"Hej då, Rosa! Hej då, lilla unge!"** |
+| 2:11 | Ägget snubblar bakåt och sprattlar med fötterna, mammans vinge tar emot. Hon tittar ner på ägget och kuttrar åt det, och ägget piper. Sedan över kanten, ner i den ritade konturen | **"Mammans vinge stoppar ägget! Nu rullar det inte ner."** · **"Hemma i boet!"** |
+| 2:24 | Mamman räknar från början. På *Tre!* reser sig ägget på fötterna | **"En. Två. Tre! Alla är hemma."** |
+| 2:30 | Näbb mot nos | **"Tack för hjälpen, Rosa!"** |
+| 2:35 | Mamman lägger vingen om rosa dinon. Jättedinon går hem. Alla hoppar, ingen ramlar ur | **"Under vingen finns det plats för en till."** · **"Haha! Alla hoppar, men ingen ramlar ur."** |
+| 2:50 | Det knackar igen, nu högre upp, och ägget spricker på mitten. Det hoppar upp på bokanten och går fram till rosa dinon | **"Knack, knack! Nu vill någon titta ut."** (d03, ny) |
+| 2:57 | Toppen lyfter. Ungen blinkar till, med skalet som hatt, och bara fötterna syns under skalet. Sedan spricker skalet på mitten och faller av, och ungen står på sina egna fötter | **"En liten unge! Hej, lilla unge!"** |
+| 3:06 | Ungen flaxar mot mamman, tittar på rosa dinon och skuttar till. Nu ser hon dem för första gången | **"Där är mamma. Och där är Rosa."** |
+| 3:13 | De vinkar. Kritringen | **"Hej då, Rosa! Hej då, lilla unge!"** |
 
 ## Berättarens repliker (godkända 25/12, d01–d03 27/12)
 

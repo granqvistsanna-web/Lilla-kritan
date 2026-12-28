@@ -1,12 +1,12 @@
 # YouTube – Avsnitt 105 Blunda, blunda
 
-**UTKAST, inte godkänt.** Skrivet av Claude 2026-12-25, inte sett av Sanna. Inget är uppladdat.
+**Skriven av Claude 2026-12-25, inte läst av Sanna.** Inte uppladdad.
 
-**Film:** `film/blunda-blunda.mp4` (2:53, 1920×1080), utan prenumerera-kort. Kortet gör filmen ungefär 7 s längre.
-**Miniatyr:** finns inte än
+**Fil:** `film/avsnitt-105.mp4` (2:59, 1920×1080), med prenumerera-kortet (kväll), hopsatt 27/12.
+**Miniatyr:** `thumbnail/miniatyr-strimma.png` (förslag 2026-12-28, inte sett av Sanna)
 **Målgrupp:** Gjort för barn
 
-Kapitlen är tagna ur sångens uppmätta tider och bildplanen i manuset. Sången är färdig, så de ändras bara om något läggs före filmen.
+Kapitlen är tagna ur sångens uppmätta tider och bildplanen i manuset. Kontrollerade mot slutfilmen 2026-12-28: sången börjar på 0:00 och kapitlen följer filmens klipp och sångens ord.
 
 Vaggvisa i Kritans musik. Hela texten sjungs, ingen berättarröst.
 

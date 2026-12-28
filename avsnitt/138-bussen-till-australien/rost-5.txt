@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-koalan  [warm] Koalan.
+50-operahuset-igen  [warm] Operahuset.
+51-nabbdjuret  [warm] Näbbdjuret.
+52-kangurun  [warm] Kängurun.
+53-kakan  [warm] Kakan.
+54-blomman  [warm] Blomman.
+55-och-halet  [warm] Och hålet.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid Operahuset!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-australien  [happy] Hej då, Australien!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

@@ -50,6 +50,22 @@ fn main() -> ExitCode {
     if let Some(i) = ["parlhonan", "fyren", "klippgravlingen", "taffelberget"].iter().position(|n| *n == val) { return kor(&kresa_stopp::kapstaden_vag::Kapstaden::new(i)); }
     if val == "vagen-in-kapstaden" { return kor(&kresa_stopp::kapstaden_vag::VagenInKapstaden::new()); }
     if val == "slut-kapstaden" { let f = kresa_stopp::slut_kapstaden::SlutKapstaden::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 135, src/rom_vag.rs
+    if let Some(i) = ["svalan", "fontanen", "hagern", "colosseum"].iter().position(|n| *n == val) { return kor(&kresa_stopp::rom_vag::Rom::new(i)); }
+    if val == "vagen-in-rom" { return kor(&kresa_stopp::rom_vag::VagenInRom::new()); }
+    if val == "slut-rom" { let f = kresa_stopp::slut_rom::SlutRom::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 136, src/oslo_vag.rs
+    if let Some(i) = ["domherren", "skeppet", "radjuret", "hoppbacken"].iter().position(|n| *n == val) { return kor(&kresa_stopp::oslo_vag::Oslo::new(i)); }
+    if val == "vagen-in-oslo" { return kor(&kresa_stopp::oslo_vag::VagenInOslo::new()); }
+    if val == "slut-oslo" { let f = kresa_stopp::slut_oslo::SlutOslo::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 134, src/london_vag.rs
+    if let Some(i) = ["korpen", "roda-bussen", "pelikanen", "klocktornet"].iter().position(|n| *n == val) { return kor(&kresa_stopp::london_vag::London::new(i)); }
+    if val == "vagen-in-london" { return kor(&kresa_stopp::london_vag::VagenInLondon::new()); }
+    if val == "slut-london" { let f = kresa_stopp::slut_london::SlutLondon::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 137, src/helsingfors_vag.rs
+    if let Some(i) = ["doppingen", "domkyrkan", "uttern", "isbrytaren"].iter().position(|n| *n == val) { return kor(&kresa_stopp::helsingfors_vag::Helsingfors::new(i)); }
+    if val == "vagen-in-helsingfors" { return kor(&kresa_stopp::helsingfors_vag::VagenInHelsingfors::new()); }
+    if val == "slut-helsingfors" { let f = kresa_stopp::slut_helsingfors::SlutHelsingfors::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
     // 129, src/tokyo_vag.rs
     if let Some(i) = ["karpen", "taget", "glasogonfageln", "korsbarstraden"].iter().position(|n| *n == val) { return kor(&kresa_stopp::tokyo_vag::Tokyo::new(i)); }
     if val == "vagen-in-tokyo" { return kor(&kresa_stopp::tokyo_vag::VagenInTokyo::new()); }

@@ -8,10 +8,12 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// sparven, spårvagnen, vildsvinet, stenbjörnen, munken, lindbladet, häcken: 2,15 s emellan
+/// sparven, spårvagnen, vildsvinet, stenbjörnen, munken, tornet, kringlan: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
-const T_BROMS: f64 = ORD[6] + 1.6;
+/// vid boden saktar bussen in, så att munken, tornet och kringlan hinner nämnas medan samma bod syns: från, till, farten, och när den tar fart igen
+const SAKTA: [f64; 5] = [11.1, 12.1, 0.35, ORD[6] + 0.7, ORD[6] + 1.5];
+const T_BROMS: f64 = ORD[6] + 2.6;
 const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
 /// klippet upp till portens topp (56b), och tillbaka till bussen
@@ -36,14 +38,22 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 const Z: f32 = -0.22;
 const Z_SPAR: f32 = -0.46;
 const Z_PORT: f32 = -0.72;
+/// husraden längs gatan, med en lucka för porten, och tv-tornet bakom taken
+const Z_HUS: f32 = -0.98;
+const HUS_M: f64 = 0.37;
+const LUCKA: f64 = 0.64;
+const Z_TORN: f32 = -1.2;
+const TORN_M: f64 = 0.76;
 const FORE: [f64; 2] = [0.27, 0.15];
-const ORD_X: [f64; 7] = [1290., 1310., 1330., 1290., 1180., 1180., 1180.];
+/// munken och kringlan står på bodens disk, tornet bakom husen till höger om boden
+const ORD_X: [f64; 7] = [1290., 1310., 1330., 1290., 1530., 1720., 1180.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 800.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.062, 0.235];
 const VAGN_M: f64 = 0.27;
 const BJORN_M: f64 = 0.215;
+const BOD_M: f64 = 0.34;
 /// porten: x från bussen, höjden med hästarna
 const PORT_X: f64 = 0.40;
 const PORT_M: f64 = 0.74;
@@ -52,8 +62,9 @@ const VID: [f64; 4] = [0.27, -0.45, 0.62, -0.50];
 /// var horisonten ligger i bild (bakgrundens trädrand)
 const HOR: f64 = 687.;
 
-fn buss_x(t: f64) -> f64 { let d = T_STOPP - T_BROMS; let u = ((t - T_BROMS) / d).clamp(0., 1.); FART * (t.min(T_BROMS) + d * (u - u.powi(3) + 0.5 * u.powi(4))) }
-fn fart(t: f64) -> f64 { 1. - mjuk((t - T_BROMS) / (T_STOPP - T_BROMS)) }
+/// farten (1 = FART), och sträckan: integralen av samma mjuka steg
+fn fart(t: f64) -> f64 { 1. - (1. - SAKTA[2]) * (mjuk((t - SAKTA[0]) / (SAKTA[1] - SAKTA[0])) - mjuk((t - SAKTA[3]) / (SAKTA[4] - SAKTA[3]))) - mjuk((t - T_BROMS) / (T_STOPP - T_BROMS)) }
+fn buss_x(t: f64) -> f64 { let steg = |a: f64, b: f64| { let u = ((t - a) / (b - a)).clamp(0., 1.); (b - a) * (u.powi(3) - 0.5 * u.powi(4)) + (t - b).max(0.) }; FART * (t - (1. - SAKTA[2]) * (steg(SAKTA[0], SAKTA[1]) - steg(SAKTA[3], SAKTA[4])) - steg(T_BROMS, T_STOPP)) }
 fn kam_x(t: f64) -> f64 { buss_x(t) + FORE[0] + (FORE[1] - FORE[0]) * mjuk((t - T_BROMS + 0.6) / (T_STOPP - T_BROMS + 0.6)) }
 fn hel_x(f: f64) -> f64 { buss_x(SLUT) + (960. - HEL_X) * HEL_D as f64 / f }
 fn gul(i: usize, t: f64, s: f64) -> [f64; 2] { [1.5 * (t - ORD[i] + 0.25), 12. / s] }
@@ -66,7 +77,8 @@ impl SlutBerlin {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - if i == 1 { Z_SPAR } else { Z }) as f64 / f);
+        let mut x: [f64; 7] = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - match i { 1 => Z_SPAR, 5 => Z_TORN, _ => Z }) as f64 / f);
+        x[6] = x[4] + (KRINGLA_DISK[0] - DISK[0]) * BOD_M * BOD.1;   // på samma disk
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutBerlin { x, djur: [ny("sparvliten", SPARVEN), ny("vildsvinliten", VILDSVINET)], ute }
     }
@@ -83,9 +95,17 @@ impl SlutBerlin {
         let b = 2160.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b);
         let plattor: Vec<Svgr<'a>> = ctx.get_image("berlin.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx; let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        let langt: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let (h, w) = (150., 150. * GATA_LANGT.1); let x = (300. + 1080. * i as f64 - bx).rem_euclid(4320.) - 500.;
+        let langt: Vec<Svgr<'a>> = (0..13).filter_map(|i| { let (h, w) = (150., 4320. / 13. + 1.); let x = (300. + 4320. / 13. * i as f64 - bx).rem_euclid(4320.) - 500.;
             ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<g><rect x={x + 1.} y={HOR + 4.} width={w - 2.} height="13" fill="url(#pner)" /><rect x={x + 2.} y={HOR + 4.} width={w - 2.} height="5" fill="url(#pner)" /><image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" /></g>)) }).collect();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{langt}</g>)
+    }
+    /// tornet på sitt ord, och framför det husraden på sin trottoar: hus vid hus längs hela gatan, med plats för porten
+    fn staden<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let port = buss_x(SLUT) + PORT_X; let (w, wk) = (HUS_M * GATA.1, HUS_M * GATA_KORT.1); let (_, y, m) = self.plats(k, 0., Z_HUS); let px = |x: f64| self.plats(k, x, Z_HUS).0;
+        let hus = |b: Bild, x: f64| { let (a, bb) = (px(x), px(x + HUS_M * b.1)); if bb < -10. || a > 1930. { return None; } ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={a} y={y - HUS_M * m} width={bb - a + 1.} height={HUS_M * m} preserveAspectRatio="none" filter="url(#pdis)" />)) };
+        let mut rad: Vec<Svgr<'a>> = (0..12).filter_map(|i| hus(GATA, port - LUCKA - wk - w * (i + 1) as f64)).collect(); rad.extend(hus(GATA_KORT, port - LUCKA - wk)); rad.extend((0..3).filter_map(|i| hus(GATA, port + LUCKA + w * i as f64)));
+        let trott = |a: f64, b: f64| { let (a, b) = (px(a).max(-30.), px(b).min(1950.)); if b <= a { return Svgr::empty(); } let w = b - a; fframes::svgr!(<g><rect x={a} y={y - 3.} width={w} height="20" rx="5" fill="#DDD8CE" /><rect x={a} y={y + 13.} width={w} height="6" rx="3" fill="#B3B4BA" /><rect x={a} y={y - 2.} width={w} height="15" fill="url(#pner)" /><rect x={a} y={y + 19.} width={w} height="11" fill="url(#pner)" opacity="0.7" /></g>) };
+        fframes::svgr!(<g>{self.sak_ord(5, t, k, Z_TORN, TORN_M, TORN_LITEN.1, 0., 0., "none", |hp| bild(TORN_LITEN, 0., 0., hp, false, ctx))}{rad}{trott(-9., port - LUCKA + 0.02)}{trott(port + LUCKA - 0.02, 30.)}</g>)
     }
     /// foten på marken i bild och px per meter där
     fn plats(&self, k: Vec3, x: f64, z: f32) -> (f64, f64, f64) { let p = self.ute.px(k, vec3(x as f32, 0., z)); (p[0], p[1], self.ute.f as f64 / (k.z - z) as f64) }
@@ -110,10 +130,20 @@ impl SlutBerlin {
     }
     /// de två skenorna, raka längs hela gatan, den närmaste under spårvagnens hjul (utan boil: den gav prickar på de tunna linjerna)
     fn spar<'a>(&self, k: Vec3) -> Svgr<'a> {
-        let r: Vec<Svgr<'a>> = [Z_SPAR - 0.065, Z_SPAR + 0.005].iter().map(|&z| { let (_, y, m) = self.plats(k, 0., z); let b = 0.0085 * m; fframes::svgr!(<g><rect x="-20" y={y - b * 0.6} width="1960" height={b * 1.5} fill="#6F7780" /><rect x="-20" y={y - b * 0.4} width="1960" height={b * 0.75} fill="#D5DBDF" /></g>) }).collect(); fframes::svgr!(<g>{r}</g>)
+        let r: Vec<Svgr<'a>> = [Z_SPAR - 0.065, Z_SPAR + 0.005].iter().map(|&z| { let (_, y, m) = self.plats(k, 0., z); let b = 0.0085 * m; fframes::svgr!(<g><rect x="-20" y={y - b * 0.6} width="1960" height={b * 1.5} fill="#6F7780" /><rect x="-20" y={y - b * 0.4} width="1960" height={b * 0.75} fill="#D5DBDF" /></g>) }).collect(); fframes::svgr!(<g>{r}{self.ledning(k)}</g>)
+    }
+    /// kontaktledningen över spåret, på bygelns höjd, och stolparna bakom spåret. Vid porten står inga stolpar
+    fn ledning<'a>(&self, k: Vec3) -> Svgr<'a> {
+        let port = buss_x(SLUT) + PORT_X; let hojd = (1. - BYGEL[1]) * VAGN_M; let z = Z_SPAR - 0.09;
+        let st: Vec<Svgr<'a>> = (-1..9).map(|i| 0.55 + 0.97 * i as f64).filter(|x| (x - port).abs() > 0.62).filter_map(|x| { let (sx, sy, m) = self.plats(k, x, z); if !(-60. ..1980.).contains(&sx) { return None; } let (_, _, ms) = self.plats(k, x, Z_SPAR); let ty = self.ute.px(k, vec3(x as f32, hojd as f32, Z_SPAR))[1]; let b = 0.0085 * m; let topp = ty - 0.018 * ms;
+            Some(fframes::svgr!(<g>{skugga(sx, sy, 0.014 * m, 0.8)}<rect x={sx - b / 2.} y={topp} width={b} height={sy - topp} rx={0.4 * b} fill="#4F6B62" /><rect x={sx - b / 2.} y={topp} width={0.38 * b} height={sy - topp} rx={0.19 * b} fill="#6F8C82" /><circle cx={sx} cy={topp} r={0.75 * b} fill="#4F6B62" /><rect x={sx - 0.8 * b} y={ty - 0.65 * b} width={1.6 * b} height={1.3 * b} rx={0.4 * b} fill="#D9D3C4" /></g>)) }).collect();
+        let y = self.ute.px(k, vec3(0., hojd as f32, Z_SPAR))[1]; let (_, _, m) = self.plats(k, 0., Z_SPAR);
+        fframes::svgr!(<g>{st}<rect x="-20" y={y - 0.0014 * m} width="1960" height={0.0028 * m} fill="#5B6670" /></g>)
     }
     /// stenbjörnen med lindbladet på huvudet: h px, foten i (0, 0)
     fn bjorn<'a>(hp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let w = hp * STENBJORN.1; fframes::svgr!(<g>{bild(STENBJORN_LITEN, 0., 0., hp, false, ctx)}{blad_ligger((BJORN_TOPP[0] - 0.5) * w, -(1. - BJORN_TOPP[1]) * hp, hp * BLAD_H / 430., 0., 0., ctx)}</g>) }
+    /// boden med kafékvinnan, ställd så att munkens plats på disken hamnar på ordets plats
+    fn boden<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - (DISK[0] - 0.5) * BOD_M * BOD.1, Z); if !(-600. ..2520.).contains(&sx) { return Svgr::empty(); } bod("be-bod", t, sx, sy, BOD_M * m, true, false, ctx) }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, ctx);
@@ -122,9 +152,8 @@ impl SlutBerlin {
             {runt(LYKTA, 0, -0.3, 0.42)}{runt(LIND, 0, 0.12, 0.44)}{self.djuret(0, t, k, self.x[0], Z, ctx)}
             {runt(EK, 2, 0.16, 0.46)}{self.djuret(1, t, k, self.x[2], Z, ctx)}{runt(LOVHOG, 2, -0.17, 0.05)}
             {self.sak_ord(3, t, k, Z, BJORN_M, STENBJORN.1, 0.5, 0., "none", |hp| Self::bjorn(hp, ctx))}{runt(LIND, 3, 0.26, 0.44)}
-            {runt(BOD, 4, 0., 0.34)}{self.sak_ord(4, t, k, Z, 0.088, MUNK_LITEN.1, 0., 0.34 * (1. - DISK[1]), "none", |hp| bild(MUNK_LITEN, 0., 0., hp, false, ctx))}
-            {runt(LIND, 5, 0.17, 0.44)}{self.sak_ord(5, t, k, Z, 0.125, BLAD_LITEN.1, 0.3, 0., "none", |hp| bild(BLAD_LITEN, 0., 0., hp, false, ctx))}
-            {self.sak_ord(6, t, k, Z, 0.12, HACKEN_LITEN.1, 0.47, 0., "none", |hp| bild(HACKEN_LITEN, 0., 0., hp, false, ctx))}{runt(LYKTA, 6, 0.27, 0.42)}</g>)
+            {self.boden(t, k, ctx)}{self.sak_ord(4, t, k, Z, DISK_H * BOD_M, MUNK_LITEN.1, 0., BOD_M * (1. - DISK[1]), "none", |hp| bild(MUNK_LITEN, 0., 0., hp, false, ctx))}
+            {self.sak_ord(6, t, k, Z, DISK_H * BOD_M, KRINGLA_LITEN.1, 0., BOD_M * (1. - KRINGLA_DISK[1]), "none", |hp| bild(KRINGLA_LITEN, 0., 0., hp, false, ctx))}{runt(LYKTA, 6, 0.62, 0.42)}</g>)
     }
     /// framme: porten på sin platta, och i hejdå-bilden djuren, spårvagnen och björnen
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

@@ -4,11 +4,17 @@ Första **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../form
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och sedan *"Write Paris script"*. Köpenhamn och Tokyo står som förslag i [planen](../../format/kritans-resa-plan.md).
 
-## LÄGE 2026-12-26, eftermiddag (för en ny session)
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: flodbåten (33, 34, 54) och baskern (36, 37, 55) i stället för kastanjen och fönstret. `rost-*.txt` är redan ändrade (1851 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
+## LÄGE 2026-12-28, förmiddag (för en ny session)
 
 **Bestämt av Sanna:** stadsresor ska prövas i Kritans resa (*"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*), manuset är godkänt (*"ja"*), och filmen ska byggas (*"build paris kritans resa"*, *"i dont want to approve each just go"*). Köpenhamn och Tokyo är bara förslag.
 
-**Filmen är byggd i fframes.** Allt är granskat på stillbilder och täta bilder, 6 per sekund runt rörelserna. **Förhandsvisning 3 utan röst** (4:45, Malins rader som text) ligger som kortet `124` under Att granska: `film/avsnitt-124-forhandsvisning-text.mp4`.
+**Filmen är byggd i fframes.** Allt är granskat på stillbilder och täta bilder, 6 per sekund runt rörelserna. **Förhandsvisning 5 utan röst** (28/12, 4:45, Malins rader som text) ligger som kortet `124` under Att granska: `film/avsnitt-124-forhandsvisning-text.mp4`.
 
 **Sannas feedback på första versionen (26/12):** *"make the assets looka bit more integrated and not just placed down. bird should be smaller"*. Gjort:
 - **Duvan** är 260 px hög i fönstret (var 420) och 0,115 m i återblicken (var 0,17). Steg, nick och närbild följer den nya storleken.
@@ -25,6 +31,15 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 - **Kattens svans** hänger bakom blommorna och bladen och framför lådans brädor (`paris-blommor.png`), kastar skugga på lådan och rör sig som en våg ut i spetsen (`svansvag`).
 
 **Sannas feedback på version 3 (27/12)**, ordagrant, vid 1:39 (karusellen): *"polish paris bg contrast"*. Gjort i bilden, inte renderat: karusellens gräddvita försvann mot den vitgula horisonten och den ljusgrå marken. I `lager/klipp.py` (`bakgrund`) behåller himlen nu sitt blå ner till horisonten, trädranden är ett tydligare band och marken är varm, ljus sand ett steg djupare. Nya `lager/paris.jpg` ligger också i `stopp/media/paris.jpg` och kommer med i nästa bygge av `stopp`. **Kollat på stillbilder** ur bygget 27/12 kl. 13.47 (en bildruta ur vägen in och ur varje stopp, halv skala): karusellen står tydligare mot den blå horisonten, och duvan, katten, tornet och bussen utifrån ser ut som förut. Inte kollat i rörelse. Förhandsvisning 4 utan röst renderades 27/12 med den nya bakgrunden och ligger på kort 124 under Att granska.
+
+**Sannas feedback på version 4 (28/12)**, ordagrant, vid 1:05: *"it do not make sense cat sticking out of flowers and then coming out of windows, should come out of flowers"*. Gjort:
+- **Katten kommer ur blommorna.** Den står i blomlådan, framför fönstret, och reser sig rakt upp där svansen hängde. Svansen dras upp mellan blommorna, spetsen kommer upp på samma ställe och sedan öronen, ansiktet och ryggen. Den går inte längre ut på fönsterbrädan.
+- **Lådan** är större (225 px, var 172) och hänger framför brädan, så att katten får plats i den. Tassarna står i jorden, gömda bakom blommorna, hela stoppet (`LADA_Y`, `LADA_X`, `JORD` i `paris.rs`).
+- **Sträckningen, närbilden och hej då** är på samma plats. Svansen står upp när katten sitter, så att den inte går genom lådan.
+- **Återblicken och hejdå-bilden:** katten sitter i en likadan blomlåda på gatan i stället för på muren (`paris-blomlada-liten.png`).
+- **Ljudet:** ett lågt prassel när katten kommer upp, i stället för två tassteg.
+- **Kollat** på täta bilder ur filmen, 6 per sekund 1:03–1:09: ingen lucka eller hopp, inget går genom lådan. `qa-film.sh` utan anmärkning. Ingen har lyssnat på prasslet.
+- Replikerna är oförändrade. Fikapausens fönster (37 *Här sover katten.*) är också oförändrat: där ligger katten på brädan ovanför blommorna.
 
 **Sannas ja till renderingen:** *"Ja, rendera 124"* (26/12), på frågan om förhandsvisningen får renderas trots renderpausen. Jaet gäller bara förhandsvisningen, inte röst, krediter eller commit. Den kördes direkt och inte genom kön, som 076, och `/tmp/lk-render-paus` är orörd.
 
@@ -168,9 +183,9 @@ Croissanten ligger på bordet hela stoppet men nämns inte, den är fikapausens 
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: ett hus med ett öppet fönster i rutans höjd, gråblå luckor och en blomlåda med röda blommor. **En svans hänger ner över blomlådan** och svänger sakta. Bussen bromsar | – | |
+| helbild: ett hus med ett öppet fönster i rutans höjd, gråblå luckor och en blomlåda med röda blommor. **En svans hänger ut mellan blommorna**, ner över blomlådan, och svänger sakta. Bussen bromsar | – | |
 | klipp: detalj på svansen, som svänger | 12 *Hm … en svans! Vem är det där?* | |
-| gisspaus 3 s: katten reser sig bakom blommorna och kliver fram på fönsterbrädan, vänd åt vänster | – | `spinn` (lågt) |
+| gisspaus 3 s: svansen dras upp och katten reser sig ur blommorna på samma ställe, vänd åt vänster. Tassarna är kvar i lådan, bakom blommorna | – | `spinn` (lågt), `prassel-lov-1` |
 | katten poppar | 13 *En katt!* | `pop`, `mjau` |
 | **katten skjuter rumpan i vädret och sträcker fram tassarna**, långt och länge | 0,6 s in: 14 *Katten sträcker på sig.* | `mjau-gullig-4` (mysig suck) |
 | samma bild: katten sätter sig. Klipp: närbild på katten, som blundar mer och mer | 15 *Katter sover nästan hela dagen.* | `mjau-spinn-1` (−14,0) |
@@ -250,7 +265,7 @@ Utsidan: bussen åker förbi allt en gång till. Tornet står långt bort i bakg
 | bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
 | | 59 *Då säger vi hej då.* | |
-| klipp: helbild. Duvan på gatan, katten på en låg mur, karusellen till höger och tornet bakom. Duvan och katten nickar, karusellen plingar | 60 *Hej då, Paris!* | kutter, `mjau`, `ding`, lågt |
+| klipp: helbild. Duvan på gatan, katten i en blomlåda, karusellen till höger och tornet bakom. Duvan och katten nickar, karusellen plingar | 60 *Hej då, Paris!* | kutter, `mjau`, `ding`, lågt |
 | klipp: närbild på nallen, som vinkar | 61 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
 | kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
 
@@ -262,7 +277,7 @@ Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroas
 
 ## Att göra
 
-1. **Sannas svar på förhandsvisning 3** (kortet `124`).
+1. **Sannas svar på förhandsvisning 5** (kortet `124`).
 2. **Röst:** fem tagningar i inspelningskön 28/12. Sedan nya tider och slutrendering.
 3. **Miniatyren:** katten stor i fönstret.
 4. **YouTube-texterna.**
@@ -279,7 +294,7 @@ Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroas
 - Fikapausens tre saker har glidit förbi utan namn: croissanten på kafébordet, kastanjerna i träden, fönstret hos katten. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. ✅
 - Kattens färg mot kanalens katter: orange är ledigt, de andra är svarta och grå. ✅
-- **Täta bilder, 6 per sekund, 2026-12-26:** duvans näbb når marken och går fritt från stolsbenet, kattens svans ligger över blomlådan och dras upp bakom blommorna, tassarna står på fönsterbrädan, och hästarna håller sig innanför karusellens kant. ✅
+- **Täta bilder, 6 per sekund, 2026-12-26:** duvans näbb når marken och går fritt från stolsbenet, kattens svans ligger över blomlådan och dras upp bakom blommorna, tassarna står på fönsterbrädan (sedan 28/12 i blomlådan), och hästarna håller sig innanför karusellens kant. ✅
 - Skarvarna mellan delarna: sista bilden i varje del bredvid första i nästa, landskapet och nallen stämmer. ✅
 - **Filmen, 2026-12-26:** `qa-film.sh` utan anmärkning (svart bara i kritirisen och sista halvsekunden), `qa-blixt.py` 0 rutor, ingen `Compilation took longer`. I version 3 mäter verktyget 12,2 s mellan klippen (version 2: 7,0) när härmningsnärbilderna är borta, men 3,2 s mellan bildutsnitten som förut, med kameraåkningarna räknade. `cargo test` 2 av 2. ✅
 - **Inte kollat än:** hur ljudet låter (ingen har lyssnat), och att Malins riktiga röst passar tiderna.

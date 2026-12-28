@@ -1,0 +1,10 @@
+plats 1: cargo build --release
+   Compiling abc_vaska_v v0.1.0 (/Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/alfabet/abc-vaska/v)
+warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/QTKit.framework/QTKit.tbd': tapi error: missing required architecture arm64 in file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/Versions/A/QTKit.tbd
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `abc_vaska_v` (bin "abc_vaska_v") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 38.32s
+warning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

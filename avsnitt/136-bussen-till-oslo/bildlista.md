@@ -8,19 +8,19 @@ Listan visar vad manuset kräver. Djuren följer [`djurdocka-profil.md`](../../f
 
 | # | Typ | Vad | Val |
 |---|---|---|---|
-| 1 | Djur, förlaga och dockark | domherren i profil åt vänster: rund röd mage, svart hätta, blågrå vinge | ☐ |
-| 2 | Djur, förlaga och dockark | rådjuret i profil åt vänster: två stora öron, vit bak. Huvudet och halsen i en bit, så att nosen når marken | förlagan ✅ v1 (tydligast huvud), arket ☐ |
-| 3 | Bakgrund | ljus vinterhimmel, låga skogsåsar, fjorden, slät snö. Speglas skarvfritt | ☐ |
-| 4 | Lager | trähusen: rött, senapsgult med våfflorna på ett blått fat i fönstret, vitt | ☐ |
-| 5 | Lager | granarna: en stor, en mindre, en låg, och en tät grupp | ☐ |
-| 6 | Lager | den snöiga grenen och granriset som domherren gömmer sig bakom | ☐ |
-| 7 | Skeppet | skrovet med drakhuvudet, det randiga seglet, klippan med snö. Masten ritas i koden | ☐ |
-| 8 | Lager | den höga drivan rådjuret gömmer sig bakom, den låga drivan, de gröna bladen under snön, busken, staketet | ☐ |
-| 9 | Hoppbacken | hela backen från sidan, utan lampor. Också ikonen i introt | ☐ |
-| 10 | Fikapausen | våfflan på sitt blå fat uppifrån, granen, fågelbordet, det lilla fatet med våfflor till slutet | ☐ |
+| 1 | Djur, förlaga och dockark | domherren i profil åt vänster: rund röd mage, svart hätta, blågrå vinge | ✅ förlagan v2, arket v2, dockan klippt 27/12, ljus ring runt ögat |
+| 2 | Djur, förlaga och dockark | rådjuret i profil åt vänster: två stora öron, vit bak. Huvudet och halsen i en bit, så att nosen når marken | ✅ förlagan v1 (tydligast huvud), arket v2, dockan klippt 27/12 (benen färgade om till kroppens gråbruna) |
+| 3 | Bakgrund | ljus vinterhimmel, låga skogsåsar, fjorden, slät snö. Speglas skarvfritt | ✅ v1, klippt 27/12 |
+| 4 | Lager | trähusen: rött, senapsgult med våfflorna på ett blått fat i fönstret, vitt | ✅ v1, klippt 27/12 |
+| 5 | Lager | granarna: en stor, en mindre, en låg, och en tät grupp | ✅ v1, klippt 27/12 |
+| 6 | Lager | den snöiga grenen och granriset som domherren gömmer sig bakom | ✅ v1, klippt 27/12 |
+| 7 | Skeppet | skrovet med drakhuvudet, det randiga seglet, klippan med snö. Masten ritas i koden | ✅ v2 (snällast drake, inga horn), klippt 27/12 |
+| 8 | Lager | den höga drivan rådjuret gömmer sig bakom, den låga drivan, de gröna bladen under snön, busken, staketet | ✅ v2, klippt 27/12 |
+| 9 | Hoppbacken | hela backen från sidan, utan lampor. Också ikonen i introt (`intro/bygg.py`: kapad fot, blåare snö, en gran) | ✅ v1, klippt 27/12 |
+| 10 | Fikapausen | våfflan på sitt blå fat uppifrån, granen, fågelbordet, det lilla fatet med våfflor till slutet | ✅ våfflan och fatet v1, granen och fågelbordet v2, klippt 27/12 |
 | 11 | Kod | snön som dråsar, gropen i snön, krusningarna, vinden i seglet, skymningen, de tolv lamporna och deras sken, ångan |  |
 | 12 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt |  |
-| 13 | Karta | introts världskarta: Oslo till vänster om Stockholm | ☐ |
+| 13 | Karta | introts världskarta: Oslo till vänster om Stockholm | ✅ prickad i introt, ingen ny bild |
 | 14 | Miniatyr | ett stort djur (rådjuret), nallen i bussfönstret | ☐ |
 
 ## Prompterna

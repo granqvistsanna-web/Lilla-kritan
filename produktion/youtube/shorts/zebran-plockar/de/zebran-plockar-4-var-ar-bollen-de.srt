@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:02,630
+Hilfst du dem Zebra? Siehst du den Ball?
+
+2
+00:00:10,730 --> 00:00:12,980
+Ja, da ist er! Unter dem Bett!
+
+3
+00:00:19,190 --> 00:00:22,610
+Komm, wir spielen! Rollen, rollen… zu dir!
+
+4
+00:00:26,520 --> 00:00:27,930
+Rollst du den Ball zurück?
+
+5
+00:00:31,930 --> 00:00:34,200
+Rollen, rollen… zum Zebra!
+

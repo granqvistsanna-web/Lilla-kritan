@@ -12,7 +12,8 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 | `tagning/` | Malins hela tagning (`tagning-1.mp3`) och omtagningarna (`tagning-2` till `-5`), orörda. *Moln nummer två* och *tre* kommer ur `tagning-4`. *Det räcker till tårna!* kommer ur `tagning-2`, för i den första lät det som *läcker* |
 | `bilder/` | de tre molnen och plasket ur ElevenLabs (`bubbla.png`, tankebubblan, används inte sedan 26/12), friställda. `original/` = som de kom, `jobb.json` = prompterna, `moln.json` = konturen och detaljstrecken som kritan ritar |
 | `bilder/fond.py`, `dungen.webp`, `raden.webp`, `fond.json` | växterna vid dammen ur Google Flow, frilagda (`original/dungen.jpg`, `original/raden.jpg`, prompterna i `bilder/flow-prompter.md`) |
-| `dinon-vill-bada-dalen-j7.mp4` | **gällande** förhandsvisning med ny öppning 27/12: 960 × 540, 3:53. `-j7-bild.mp4` = bilden utan ljud, kort och intro, för nästa fix med `hel.py --i` |
+| `dinon-vill-bada-dalen-j9.mp4` | **gällande** förhandsvisning med tydlig pust och nya plask 28/12: 960 × 540, 3:53. `-j9-bild.mp4` = bilden utan ljud, kort och intro, för nästa fix med `hel.py --i` |
+| `dinon-vill-bada-dalen-j7.mp4` | versionen före 28/12, sparas tills den nya är godkänd |
 | `dinon-vill-bada-dalen.mp4` | förhandsvisningen i dalen efter Sannas feedback 26/12: 960 × 540, 30 bilder/s, 3:50 |
 | `dinon-vill-bada-dalen-bild.mp4` | samma films bild utan ljud, kort och nytt intro. Nästa fix läggs in i den med `hel.py --i` |
 | `dinon-vill-bada-dalen-forra.mp4` | versionen före 26/12 (med tankebubblan och siffermärkena), sparas tills den nya är godkänd |
@@ -35,8 +36,9 @@ bash produktion/da2/dinon-vill-bada/rendera-snabb.sh
 - **Dammen:** formen i `DP`, djupet i `djup(k)`, markens höjd överallt i `BOT(z, x)`. Fötter, skuggor och lutning räknas ur `BOT`.
 - **Vattnet:** nivåerna i `YN` (pölen, magen, full), tiderna i `REGN` (sätts av `regna`). Ringarna runt kropparna räknas ur kroppen, stänkens ringar ligger i `SLAG`.
 - **Regnet:** `regna(moln, start, slut, plats, bredd, droppar)`. Molnet krymper medan vattnet stiger (`molnK`).
-- **Plask:** `plask: [[tid, x, z, storlek, 1 = bakom dinorna, bredd (1 om inget anges)]]` i scenen. Över 0,14 får det kronan ur `bilder/plask-krona.png`.
-- **Fontänen:** `font: [[start, slut, x, z, höjd över munnen]]`, där x och z är punkten i ytan där strålen slår ner.
+- **Plask:** `plask: [[tid, x, z, storlek, 1 = bakom dinorna, bredd (1 om inget anges)]]` i scenen. Ritas i kod (`plaskRita`, `tungor`): vattentungor ur skum, som delar sig till droppar och slår ner. Höjden kommer ur storleken (`PH`).
+- **Fontänen:** `font: [[start, slut, x, z, höjd över munnen]]`, där x och z är punkten i ytan där strålen slår ner. Nedslaget är samma plask, i liten storlek.
+- **Pusten:** `PUSTAR = [[andas in, ut, klar, styrka]]` i öppningen. `pust: 1` i scenen ritar andetaget (`pusten`).
 - **Svallet:** `svallet` ritar vågorna efter den som simmar eller vadar, ur banan i `r`/`l`. Inget att ställa in per scen.
 - **Vattnet som rinner av:** `vat: [[start, slut, 'r' | 'l', sekunder mellan dropparna]]`.
 - **Rosa dinons gång:** `gaRosa`. Foten planteras i marken och benet räknas efter den, så att inget glider. `PER_R` är takten.
@@ -398,3 +400,15 @@ Repliken `a02` är en enda fil, delad i sin paus vid 1,74 s (`MALIN.push` med fy
 ## Inget vajar i bakgrunden (27/12)
 
 Sanna: *"Stäng av vajandet i träd, gräs och växter i Dinoland 2, 3 och 5 också, som i 4:an"*. `DALEN.vind(0)` i `film.js`, och avsnittets egna växter rör sig inte längre av sig själva. Det som händer i berättelsen är kvar: gräset fladdrar när hon fläktar med svansen, och palmen rör sig när hon knuffar den. Tider, röst och ljud är orörda. Film: `dinon-vill-bada-dalen-j7.mp4`.
+
+## Pusten och plasken (28/12)
+
+Sanna på j7: *"make pustande more clear"* (0:07) och *"imporve splags animation"* (2:28). Film: `dinon-vill-bada-dalen-j9.mp4`. Repliker och tider är oförändrade.
+
+- **Pusten:** tre andetag i stället för flämtningar, det sista störst och i närbild. Bröstet växer och huvudet lyfts vid inandningen. Vid utandningen sjunker hon ihop lite, blundar, öppnar munnen, blir röd om kinderna och blåser ut ett litet moln. Första kameran är närmare, och klippet till närbilden ligger 0,8 s tidigare. Svansfläktandet börjar 8,1 s (förut 7,65). Ljuden är `dinon-pust-3` två gånger och `dinon-pust-1`, `flamt-2` är borta.
+- **Plasken:** den uppskalade bilden av en krona är borta. Vattnet kastas upp i tungor ur vitt skum, delar sig i droppar, faller i bågar och ger små kronor där det slår ner. Gäller alla plask i filmen och fontänens nedslag.
+- **2:27–2:30:** svansen lyfts och slår i ytan när plasket börjar, och dropparna till lilla dinons nos kommer ur det tredje plasket. Dropparna i rosa dinons ansikte (3:18) kommer på samma sätt ur den lillas svansplask.
+- **Badhoppet 2:11:** plasket och dess ljud ligger 0,08 s senare, så att de börjar när fötterna når ytan.
+- **3:32:** plasket i strandkanten är litet och ligger i vattnet, förut hamnade det på sanden.
+
+**Kontroll:** täta bilder (6/s) ur filmen vid 0:05–0:12 och vid plasken 1:16, 1:53, 2:11, 2:17, 2:27–2:30, 3:14, 3:18, 3:25 och 3:32. `qa-film.sh` utan anmärkning. Ljudet är mätt mot j7: det skiljer bara i öppningen och vid badhoppet, resten är kodningsbrus. Ingen har lyssnat på de nya pustarna.

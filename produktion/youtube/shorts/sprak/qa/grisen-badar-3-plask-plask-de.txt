@@ -1,0 +1,9 @@
+grisen-badar-3-plask-plask-de längd 38.400000   I: -14.9 LUFS  Peak: -1.6 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: silence_start: 3.213708 silence_duration: 3.496917 silence_start: 6.855542 silence_duration: 4.618375 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (0 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/grisen-badar-3-plask-plask-de-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

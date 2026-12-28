@@ -1,0 +1,5 @@
+01-bussen-till-kuba  [happy] Titta! Bussen har kommit till Kuba.
+01b-en-varm-o-i-havet  [amazed] Kuba är en varm ö i havet!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-pa-kuba  [curious] Vad finns det på Kuba?
+04-nu-aker-vi  [cheerful] Nu åker vi!

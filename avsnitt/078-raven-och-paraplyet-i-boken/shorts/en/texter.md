@@ -8,13 +8,13 @@ Stående 1080×1920 i helskärm, renderade ur scenen på engelska med `produktio
 
 ## 01-dropp-dropp-staende-en (45 s, film 0:27,4–1:11,9)
 
+*Länken saknas: avsnittet är inte uppladdat än. Lägg in den i `avsnitt.json` och kör `texter.py skriv` igen, så kommer raden "Full episode: …" med.*
+
 ```
 Drip, drop, drip! ☔ | The Fox and the Umbrella | Tiny Crayon TV
 ```
 ```
 Do you hear that? It's raining in the book, and the little fox has two soaking wet ears. The crayon draws something round, like a little roof. An umbrella!
-
-Full episode: LÄNK (avsnittet är inte uppladdat än)
 
 #shorts #kidsstory #tinycrayontv
 ```
@@ -23,13 +23,13 @@ Full episode: LÄNK (avsnittet är inte uppladdat än)
 
 ## 02-ett-lov-som-gar-staende-en (37 s, film 1:24,7–2:01,4)
 
+*Länken saknas: avsnittet är inte uppladdat än. Lägg in den i `avsnitt.json` och kör `texter.py skriv` igen, så kommer raden "Full episode: …" med.*
+
 ```
 A walking leaf! 🍂 | The Fox and the Umbrella | Tiny Crayon TV
 ```
 ```
 What's that? A walking leaf! Who's under it? A little mouse. Is there room under the umbrella? Come on in!
-
-Full episode: LÄNK (avsnittet är inte uppladdat än)
 
 #shorts #kidsstory #tinycrayontv
 ```

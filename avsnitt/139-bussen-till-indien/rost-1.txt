@@ -1,0 +1,5 @@
+01-bussen-till-indien  [happy] Titta! Bussen har kommit till Indien.
+01b-ett-stort-varmt-land  [amazed] Indien är ett stort, varmt land!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-indien  [curious] Vad finns det i Indien?
+04-nu-aker-vi  [cheerful] Nu åker vi!

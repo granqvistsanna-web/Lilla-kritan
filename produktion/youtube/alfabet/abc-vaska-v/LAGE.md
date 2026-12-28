@@ -1,6 +1,14 @@
 # Läget för ABC väska V
 
-## Börja här (26/12, kl. 11.55, inför byte av konto)
+## Börja här (27/12, kl. 22.15)
+
+**Rösten 28/12:** Sanna 28/12: *"Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"*. Sex tagningar (62 repliker, 1755 tecken) ligger sist i `alla.py`, en gång var, omtagningar kräver ett nytt ja. Tagningarna hamnar i `produktion/ljud-original/roster/alfabet/abc-vaska-v/`. Nästa steg: dela, kontrollera och lägga rösten i filmen. Inget jobb är schemalagt för det.
+
+**Läge:** ny förhandsvisning renderad 27/12 (4:31, ren logg, tomma rader i `qa-film.sh`, 0 misstänkta rutor i `qa-blixt.py`). Alla rättningarna är sedda i täta bilder och ser rätt ut. Uppladdad som `ABC-v4` med status *pagar*, eftersom rösten saknas. **Nästa steg:** Malins röst (62 repliker, 1 755 tecken) när Sanna säger ja. Ingen har lyssnat på ljuden. Allt nedanför är historik från 26/12.
+
+---
+
+## Historik (26/12, kl. 11.55, inför byte av konto)
 
 **Läge:** scenen är klar och bygger. Den första förhandsvisningen är granskad, och 12 av 13 fynd är rättade i koden. **Inte uppladdad.** Filmen i `abc-vaska/v/film/` är den gamla, före rättningarna: ladda inte upp den.
 
@@ -46,7 +54,7 @@ Uppdaterad 2026-12-26 kl. 11.50. Första förhandsvisningen (4:31) är renderad 
 - [x] scenen: `../abc-vaska/v/src/film.rs`
 - [x] stillbilder, `mat-hand.py`
 - [x] första förhandsvisningen, `qa-film.sh` och `qa-blixt.py` utan anmärkning
-- [ ] ny förhandsvisning med rättningarna
+- [x] ny förhandsvisning med rättningarna
 - [x] oberoende granskning
-- [ ] rättningarna sedda i bild, `ABC-v4` på feedbacksidan
+- [x] rättningarna sedda i bild, `ABC-v4` på feedbacksidan
 

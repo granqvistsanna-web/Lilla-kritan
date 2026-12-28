@@ -5,7 +5,7 @@
 52-bron  [warm] Bron.
 53-wienerbrodet  [warm] Wienerbrödet.
 54-prastkragen  [warm] Prästkragen.
-55-och-boet  [warm] Och boet.
+55-och-vaderkvarnen  [warm] Och väderkvarnen.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid de färgade husen i Nyhavn!
 57-tack-bussen  [warm] Tack, bussen!
 58-vilken-fin-resa  [warm] Åh, vilken fin resa!

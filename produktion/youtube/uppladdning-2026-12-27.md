@@ -151,12 +151,13 @@ Sanna tittar på ABC-filmerna en i taget. R: *"Approve R"*, S med lägre musik (
 | ABC R | https://youtu.be/yNGZPP26Ips | 2027-01-07 12:00 |
 | ABC S | https://youtu.be/7sDHUotOm7Y | 2027-01-09 12:00 |
 | ABC U | https://youtu.be/Nqd95vz_2sc | 2027-01-11 12:00 |
+| ABC V | https://youtu.be/U1patadhgbE | 2027-01-13 12:00 |
 | ABC Y | https://youtu.be/MUiVz-0dsYg | 2027-01-15 12:00 |
 | ABC Z | https://youtu.be/msv9IQ36YP4 | 2027-01-17 12:00 |
 | ABC Å | https://youtu.be/RkWF7AAeAmA | 2027-01-19 12:00 |
 | ABC Ö | https://youtu.be/Kh3Syq_r1hU | 2027-01-21 12:00 |
 
-U: *"Approve U"*. V väntar: Malin säger "badanka" med kort a i alla fem replikerna. Y: *"Approve Y"*. Z: *"Approve Z"*. Å: *"Approve Å"*. Ö: *"approve ö"* (taggen "ö" gick inte att lägga till, YouTube tar inte en bokstav).
+U: *"Approve U"*. V: Sanna *"Approve V, upload it for 13 January at 12:00"*. "Badanka" är bytt till tagningen från lammets bad, "Hej då, badankan!" är nu "Hej då!" och repliken "Badankan vill också bada!" är ersatt med ankans pip. Bilden är oförändrad. Y: *"Approve Y"*. Z: *"Approve Z"*. Å: *"Approve Å"*. Ö: *"approve ö"* (taggen "ö" gick inte att lägga till, YouTube tar inte en bokstav).
 
 ## Engelska 077 bytt
 
@@ -169,3 +170,12 @@ Sanna: *"Ladda upp 067"*. `film/avsnitt-067-pl.mp4` är uppe som https://youtu.b
 ## Engelska 080
 
 Sanna: *"Ja, ladda upp"*. `film/avsnitt-080-en-qa.mp4` är uppe som https://youtu.be/LRxxTR4NGuM, Tiny Crayon TV, 2027-01-26 09:00, med undertexter och miniatyr. Spellistor: All episodes och Little Animal Stories. Krediten för `klonk-1` står i beskrivningen. Läst tillbaka i Studio.
+
+## Svenska 080-shorts bytta
+
+Sanna: *"Ja, byt dem"*. De rättade ligger på Lilla Kritan på samma tider, med svenska undertexter, gjort för barn och spellistan Korta klipp – Lilla Kritan. Ingen *Liknande video*, som på de gamla. De gamla är privata, utan datum och borttagna ur spellistan. Inget är raderat. Läst tillbaka i Studio.
+
+| Short | Ny länk | Går ut | Ersätter (privat) |
+|---|---|---|---|
+| 080-1 Vattna, vattna! | https://youtube.com/shorts/Z5EnuF8128c | 2027-01-01 17:00 | ZWR1fltg250 |
+| 080-2 En blå och en röd fågel | https://youtube.com/shorts/aix2seSsoOQ | 2027-01-10 17:00 | fLm4eX5dx-c |

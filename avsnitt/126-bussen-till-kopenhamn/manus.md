@@ -4,11 +4,17 @@ Andra **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm …"* och sedan *"Skriv manusen"* (Köpenhamn och Stockholm). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 15.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: väderkvarnen (36, 37, 55) i stället för boet; prästkragen är kvar men ritas om. `rost-*.txt` är redan ändrade (1888 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*). Rösten har sitt ja (28/12, se nedan). Omtagningar och andra krediter, slutrendering, commit och uppladdning kräver ett eget ja.
 
-**Filmen är byggd i fframes** och ligger som en **förhandsvisning utan röst** (4:53, Malins rader som text) på kortet `126`, som står som `pagar` tills Malins röst är inlagd (sedan läggs det under Att granska): `film/avsnitt-126-forhandsvisning-text.mp4`. Koden ligger i `produktion/kritans-resa/stopp/src/` (`kopenhamn.rs`, `kopenhamn_vag.rs`, `slut_kopenhamn.rs`), fikapausen i `nalle-flow/fika/src/kopenhamn.rs`. Bilderna och valen står i [`bildlista.md`](bildlista.md), allt nytt på ett ark i [`kontaktark.jpg`](kontaktark.jpg).
+**Filmen är byggd i fframes** och ligger som en **förhandsvisning utan röst** (version 4, 4:53, Malins rader som text) på kortet `126` under Att granska: `film/avsnitt-126-forhandsvisning-text.mp4`. Koden ligger i `produktion/kritans-resa/stopp/src/` (`kopenhamn.rs`, `kopenhamn_vag.rs`, `slut_kopenhamn.rs`), fikapausen i `nalle-flow/fika/src/kopenhamn.rs`. Bilderna och valen står i [`bildlista.md`](bildlista.md), allt nytt på ett ark i [`kontaktark.jpg`](kontaktark.jpg).
 
 **Mina val, som Sanna inte har sagt något om:**
 - Det stora ögonblicket är **bron som öppnas**, inte svanens ungar.
@@ -30,6 +36,12 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - 0:15: *"make more houses for some variation, maybe a yellow house"* → sex nya hus (ljusgult, tegel med trappgavel, gräddvitt, gråblått, ockragult, brunt tegel) varannan gång med tegelhusen, överallt där staden syns, även i återblicken. Närmast de färgade husen i slutet står fortfarande tegelhusen (`husrad` i `kopenhamn.rs`).
 - 0:37: *"impove wieerbröd in kiosk, maybe they lay on aplate with a waving woman in window (some one like dentist but cafe worker)"* → bageriet är omritat med ett större fönster, tre wienerbröd ligger på ett fat på disken, och en kafékvinna i tandläkarens stil vinkar bakom disken med armen bakom kroppen. Hon säger inget. **Godkänd av Sanna 27/12** efter stillbilden (`lager/kafekvinna-stillbild.png`): *"Ja, ta med kafékvinnan"* (i Bussresa-sessionen). Den vinkande armen har en **armbåge** (*"add elbows rig to her"*, samma dag): överarm och underarm ur bildens egna pixlar (`armen` i `lager/klipp.py`), vinkningen kommer från armbågen. Armen som hänger ner sitter fast i kroppsbilden och har ingen armbåge, den syns bara ner till disken. Lägena: `lager/kafekvinna-prov.jpg`, hela rörelsen: `lager/kafekvinna-rorelse.jpg`. Programmet ritar henne bara med `KVINNA=1`, och det sätter `rendera-kopenhamn.sh` själv.
 - Efter stillbilden av kiosken: *"add a boat at some point going in river too"* → en liten gul motorbåt i trä åker en gång genom kanalen i slutet av måsens stopp. Den kommer fram bakom nallen när hejdået är sagt, åker åt höger jämsides med bussen, bakom kiosken, och försvinner bakom cykelns mur. Malin nämner den inte, och den har inget eget ljud. Först var det segelbåten från bron, men Sanna ville ha en annan (*"byt båten i kanalen mot en annan"*), så segelbåten syns bara i stopp 4 (`ko-kanal` i `ko_landskap`, skiss: `lager/kanalbat-skiss.jpg`).
+
+**Sannas kommentarer på version 3 (28/12). Rättade i version 4, på kortet `126`:**
+- 0:59: *"boat go slower and more placed in middle of water"* → den gula motorbåten ligger mitt i kanalen med vatten på båda sidor (vattenlinjen på y 692 i lagret, förut 728, då den låg ovanpå kajkanten) och är lite mindre (186 px bred, förut 220). Den följer vattnet när bussen kör och åker själv bara 70 px/s, så den går ungefär sju gånger långsammare mot husen än förut. Den kommer fram bakom kiosken, syns i ca 5 s och försvinner bakom cykelns mur. (`ko-kanal` i `kopenhamn.rs`; texten om båten ovan gäller version 3.)
+- 3:18: *"improve sound to sound more like traffic horn"* → bussens tut är ett riktigt biltut (`ljud/busstut-1.m4a`, CC0) i stället för `leksakstut-2`, på alla tio ställen i 126, även introt och vägen in (`BUSSTUT` i `bygg-kopenhamn.py`, en rad i `bygg-gard.py`). Bron och segelbåten är oförändrade. De andra resorna har kvar leksakstutet.
+
+Röstjobbet kl. 21.15 får med båda utan extra steg: koden är byggd (variant a) och tiderna är desamma.
 
 **Inte kollat:**
 - Ingen har lyssnat på ljudet. Det är mixat efter ljudkartans dB-tal.
@@ -152,8 +164,8 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | 2 · Lager, djur och saker | ✅ klart 2026-12-27, **inte sett av Sanna**. Två dockor (måsen, svanen), den vilande svanen, två ungar, stadens lager, cykeln, bron, segelbåten och fikasakerna | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 864 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
-| 5 · Ljud | ⏳ mixat utan röst 2026-12-27, **ingen har lyssnat**. Måsen från Openverse (CC0), resten ur banken | `nalle-flow/ljud/bygg-kopenhamn.py`, [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | ⏳ version 3 utan röst renderad 2026-12-27 (nya hus, ny kiosk med kafékvinnan, gul motorbåt; bygge 2, fikapausen bygge 3), på kortet `126` med status `pagar`. **Väntar på Malins röst 28/12**, sedan till Att granska | kommandona i LÄGE |
+| 5 · Ljud | ⏳ mixat utan röst 2026-12-28, **ingen har lyssnat**. Måsen och bussens tut från Openverse (CC0), resten ur banken | `nalle-flow/ljud/bygg-kopenhamn.py`, [`ljud/README.md`](ljud/README.md) |
+| 6 · Förhandsvisning | ⏳ version 4 utan röst ligger på kortet `126` under Att granska sedan 2026-12-28 (lugnare båt, nytt tut). Version 3 renderad 2026-12-27 (nya hus, ny kiosk med kafékvinnan, gul motorbåt; bygge 2, fikapausen bygge 3), var `pagar`. **Väntar på Malins röst 28/12**, sedan till Att granska | kommandona i LÄGE |
 
 ## Kort
 

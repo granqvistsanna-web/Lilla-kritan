@@ -38,9 +38,11 @@ const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.115, 0.21];
-/// hejdå-bilden: x från bussen (m): duvan, katten på muren, karusellen
+/// hejdå-bilden: x från bussen (m): duvan, katten i blomlådan, karusellen
 const VID: [f64; 3] = [0.33, -0.4, 0.86];
-const MUR_H: f64 = 0.1;
+/// blomlådan, lika stor mot katten som i stoppet, och jorden i den (del av höjden)
+const LADA_H: f64 = 0.105;
+const JORD: f64 = 0.57;
 const KAR_H: f64 = 0.4;
 /// tornet i bakgrunden: höjden i bild (px) när bussen åker och när den är framme, och foten
 const TORN_PX: [f64; 2] = [250., 640.];
@@ -120,8 +122,8 @@ impl SlutParis {
         fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4}) translate({} {})", y + dy, s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].pa_fri(1. - blink(t, &blinkar), g, &p, ctx)}</g>)
     }
     fn duvan<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{skugga(sx + 0.05 * HOJD[0] * m, sy, 0.32 * HOJD[0] * m, 1.)}{self.djuret(0, t, sx, sy, m, ctx)}</g>) }
-    /// katten sitter på en låg mur
-    fn katten<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, Z); fframes::svgr!(<g>{self.sak(t, k, MUR, x, Z, MUR_H, false, ctx)}{self.djuret(1, t, sx, sy - 0.97 * MUR_H * m, m, ctx)}</g>) }
+    /// katten sitter i en blomlåda, bakom blommorna, som i stoppet
+    fn katten<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, Z); fframes::svgr!(<g>{self.djuret(1, t, sx, sy - JORD * LADA_H * m, m, ctx)}{self.sak(t, k, LADA_LITEN, x, Z, LADA_H, false, ctx)}</g>) }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);

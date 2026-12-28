@@ -46,6 +46,7 @@ try: b, h = Image.open(R / 'nalle-flow/intro/media/colosseum.png').size
 except FileNotFoundError: b, h = 900, 0; assert {'--prov', '--ur'} & set(sys.argv), 'ikonen saknas: python3 intro/bygg.py'
 fil('nalle-flow/intro/src/lib.rs', 'pub const ROM: Plats',
     fore('pub fn plats(namn: &str) -> Plats { match namn {', f'/// Rom (135): Colosseum, i Italien (avsnitt/135-bussen-till-rom/intro/bygg.py)\npub const ROM: Plats = Plats {{ namn: "Rom", ikon: include_bytes!("../media/colosseum.png"), ikon_hb: {h}. / {b}., karta: [0.509, 0.398], skugga: None }};\n'),
+    ('punkt(if ["Paris",', 'punkt(if plats.namn == "Rom" { HEMMA_OST } else if ["Paris",'),          # Rom ligger för nära både HEMMA och HEMMA_SYD: bussen börjar i Asien
     fore('"paris" => PARIS,', '"rom" => ROM, '))
 # ankarna i fikan är början på varje val, så att de håller också när fler städer har lagts in före
 fil('nalle-flow/fika/src/main.rs', 'mod rom;',

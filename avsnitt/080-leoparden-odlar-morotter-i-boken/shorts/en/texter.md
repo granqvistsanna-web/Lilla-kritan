@@ -8,13 +8,13 @@ Stående 1080×1920 i helskärm, renderade ur scenen på engelska med `produktio
 
 ## 01-vattna-vattna-staende-en (43 s, film 0:26,6–1:09,2)
 
+*Länken saknas: avsnittet är inte uppladdat än. Lägg in den i `avsnitt.json` och kör `texter.py skriv` igen, så kommer raden "Full episode: …" med.*
+
 ```
 Sprinkle, sprinkle! 💧🥕 | The Leopard Grows Carrots | Tiny Crayon TV
 ```
 ```
 Look at the sign! Carrots are growing here. The leopard waters them with the watering can, sprinkle, sprinkle, and the carrots get bigger.
-
-Full episode: LÄNK (avsnittet är inte uppladdat än)
 
 Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
 
@@ -25,13 +25,13 @@ Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
 
 ## 02-en-bla-och-en-rod-fagel-staende-en (41 s, film 1:11,3–1:51,9)
 
+*Länken saknas: avsnittet är inte uppladdat än. Lägg in den i `avsnitt.json` och kör `texter.py skriv` igen, så kommer raden "Full episode: …" med.*
+
 ```
 A blue bird and a red bird 🐦 | The Leopard Grows Carrots | Tiny Crayon TV
 ```
 ```
 Uh-oh! A blue bird is eating the carrots. Shoo, shoo! And then a red bird comes along. Now there are two!
-
-Full episode: LÄNK (avsnittet är inte uppladdat än)
 
 Sound: Soft hit wooden block by jorickhoofd (freesound.org), CC BY 4.0.
 

@@ -19,26 +19,31 @@ def lager(namn, im, h, const): im = spara(im, h, f'london-{namn}.png'); BILD[con
 oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
 DETALJER = json.loads((H / 'london-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, höjden i px, konstanten, höjden på en liten kopia). Höjden är så stor som bilden visas som mest, med inzoomningen
-LAGER = (('husrad', 760, 'RAD', 0), ('fonster', 520, 'FONSTER', 0), ('moln', 110, 'MOLN', 0), ('trad', 720, 'TRAD', 0), ('trad-ungt', 560, 'TRAD_UNGT', 0), ('rosbuske', 220, 'ROSBUSKE', 0), ('grind', 480, 'GRIND', 0), ('gras', 100, 'GRAS', 0),
+LAGER = (('husrad', 760, 'RAD', 350), ('husrad', 238, 'RAD_LANGT', 0), ('flygplan', 84, 'FLYGPLAN', 0), ('moln', 110, 'MOLN', 0), ('trad', 720, 'TRAD', 0), ('trad-ungt', 560, 'TRAD_UNGT', 0), ('rosbuske', 370, 'ROSBUSKE', 0), ('grind', 480, 'GRIND', 0), ('gras', 100, 'GRAS', 0),
          ('stenmur', 420, 'STENMUR', 0), ('flatsten', 118, 'FLATSTEN', 0), ('bar', 104, 'BAR', 0), ('rod-mur', 290, 'ROD_MUR', 0), ('rod-buss', 900, 'ROD_BUSS', 330), ('dorr-v', 620, 'DORR_V', 0), ('dorr-h', 612, 'DORR_H', 0),
-         ('damm', 330, 'DAMM', 90), ('vass', 640, 'VASS', 0), ('vass-liten', 300, 'VASS_LITEN', 0), ('bank', 230, 'BANK', 0), ('fisk', 130, 'FISK', 0),
-         ('torn', 1130, 'TORN', 460), ('urtavla', 830, 'URTAVLA', 170), ('narvagg', 1240, 'NARVAGG', 0), ('bro', 260, 'BRO', 0), ('gurkskiva', 300, 'GURKSKIVA', 0), ('ros-utslagen', 700, 'ROS_UTSLAGEN', 0))
+         ('damm', 330, 'DAMM', 90), ('vass', 640, 'VASS', 0), ('vass-liten', 300, 'VASS_LITEN', 0), ('telefon', 480, 'TELEFON', 0), ('fisk', 130, 'FISK', 0),
+         ('torn', 1130, 'TORN', 460), ('urtavla', 830, 'URTAVLA', 170), ('narvagg', 1170, 'NARVAGG', 0), ('bro', 236, 'BRO', 0), *((f'ros-{i}', h, f'ROS_{i}', 0) for i, h in ((1, 540), (2, 520), (3, 370), (4, 240))))
+def rosen():
+    """rosen halvöppen: lagren läggs ihop exakt som london::slar_ut ritar dem när den börjar slå ut (ROS_LAGER i matt.json)"""
+    ut = Image.new('RGBA', (1060, 900))
+    for i, (x, y, h, s) in enumerate(json.loads((L / 'matt.json').read_text())['ROS_LAGER']): im = oppna(f'ros-{i + 1}'); im = im.resize((round(im.width * h * s / im.height), round(h * s)), Image.LANCZOS); ut.alpha_composite(im, (round(x - im.width / 2), round(y - im.height / 2)))
+    return ut
 def main():
-    M.mkdir(exist_ok=True)
+    M.mkdir(exist_ok=True); [f.unlink() for f in M.glob('london*') if not f.is_symlink()]          # inga gamla bilder kvar: allt i mappen byggs in i programmet
     for n, h, c, liten in LAGER:
-        im = oppna(n); lager(n, im, h, c)
+        im = oppna(n); lager(c.lower().replace('_', '-') if c == 'RAD_LANGT' else n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'london.jpg').resize(matt, Image.LANCZOS); im.save(M / 'london.jpg', quality=93); print('london.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Själva bilden sparas så stor som den visas (visas: bredden i bild), eftersom varje bild tar bredd × höjd × 4 byte i programmet
-    fl = Image.open(L / 'flod.jpg'); q = next(q for q in ((1936 - n, 1089 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(q); fl.resize(q, Image.LANCZOS).save(M / 'london-flod.jpg', quality=93)
-    for n, hojd, c, visas in (('smorgas', 760, 'SMORGAS', 800), ('ros', 760, 'ROS', 800), ('bank', 620, 'BANK', 840)):
-        im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'london-{n}-fika.png'); wh[f'{c}_WH'] = im.size; K = F / f'form-london-{n}-kontur.json'
-        if n == 'smorgas': r = oppna('smorgas-rest').resize(im.size, Image.LANCZOS); spara(r, round(im.height * litet), 'london-smorgas-rest.png')
-        if n != 'bank': lager(f'{n}-fika-liten', im, 330, f'{c}_LITEN')
+    for n, hojd, c, visas in (('fisk-pommes', 760, 'FISK', 850), ('ros', 900, 'ROS', 700), ('telefon', 900, 'TELEFON', 460)):
+        im = rosen() if n == 'ros' else oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'london-{n}-fika.png'); wh[f'{c}_WH'] = im.size; k_ = n.split('-')[0]; K = F / f'form-london-{k_}-kontur.json'
+        if n == 'telefon': spara(oppna('telefon-ram').resize(im.size, Image.LANCZOS), round(im.height * litet), 'london-telefon-ram.png')
+        if n == 'fisk-pommes': lager(f'{n}-liten', im, 100, 'FISKPOMMES_LITEN')
+        if n == 'ros': lager(f'{n}-fika-liten', im, 250, f'{c}_LITEN')
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
+        k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(k_, []); K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet och fikan
     rutor = {}; P = {}
     for djur, sl in (('korp', .36), ('pelikan', .42)):

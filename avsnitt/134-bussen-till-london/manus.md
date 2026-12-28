@@ -14,12 +14,11 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 - **Visaren har fått en egen rad** (43), och Malin säger *Tre slag! Klockan är tre.* efter det tredje slaget, i stället för *Hör! Klockan slår*, som hade legat ovanpå slagen.
 - **Korpen har två rader om stenen:** den lyfter på den, och där låg ett bär. Klokheten hör ihop med bäret.
 - **Pelikanens påse:** *Under näbben har den en stor påse!*, inte *Där lägger den fisken*. Pelikanen fångar fisken med påsen men förvarar den inte där.
-- **Gurkan är kall och knaprig** i stället för *Med gurka på*, eftersom fikapausens första sak säger hur det känns.
-- **Smörgåsen är en skiva med gurka på**, så som ett svenskt barn känner igen en smörgås. Den ligger på ett blått fat överallt.
+- **Pommesen är varma och krispiga:** fikapausens första sak säger hur det känns. Fisken och pommesen ligger på ett blått fat överallt.
 - **Den röda bussen kör åt vänster**, så vi ser dörrsidan (i England går man på från vänster). Den har inga skyltar, siffror eller märken.
 - **Bussen är framme vid klocktornet**, samma som vid stopp 4 och i introts ikon.
 
-**Inget flyter på vattnet:** husen, tornet, bänken och träden står på mark med strandkant och skugga. Bara bron har sina ben i floden. **Mat ligger på ett fat**, också i återblicken.
+**Inget flyter på vattnet:** husen, tornet, telefonkiosken och träden står på mark med strandkant och skugga. Bara bron har sina ben i floden. **Mat ligger på ett fat**, också i återblicken.
 
 **Ingen vit kant inne i djuren.** Provbild per docka i `dockor/<djur>/prov.jpg`.
 
@@ -32,11 +31,11 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | skrivet 27/12, visas för Sanna med förhandsvisningen | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | pågår | [`bildlista.md`](bildlista.md) |
+| 2 · Lager, djur och saker | klart 27/12, visas för Sanna med förhandsvisningen | [`bildlista.md`](bildlista.md), `kontaktark.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte inspelad, kräver ett ja från Sanna | `rost-*.txt` |
-| 5 · Ljud | pågår | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning utan röst | inte börjat | |
+| 5 · Ljud | inlagt på rätt tider, inte lyssnat på. Korpens krax saknas | [`ljud/README.md`](ljud/README.md) |
+| 6 · Förhandsvisning utan röst | klar 28/12, 4:52, under Att granska. I återblicken och hejdå-bilden står sakerna på gräset bakom trottoaren och den röda bussen på gatan | `film/avsnitt-134-forhandsvisning-text.mp4` |
 
 ## Kort
 
@@ -48,10 +47,10 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (gatan med tegelhusen, och klocktornet vid floden) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | korpen, den röda bussen, pelikanen, klocktornet |
-| **Fikapausens saker (3)** | smörgåsen (hur det känns), rosen (vad som växer), bänken (var djuren är) |
+| **Fikapausens saker (3)** | fisk och pommes (hur det känns), rosen (vad som växer), telefonkiosken (var djuren är) |
 | **Stora ögonblicket** | ett högt torn med en stor klocka. Visaren hoppar fram, och klockan slår tre djupa, mjuka slag |
 | **Kärna** | Klockan berättar hur mycket den är |
-| **Barnet övar på** | sju nya ord, hög, lång och spetsig, två våningar, öppnas och stängs, kall och knaprig |
+| **Barnet övar på** | sju nya ord, hög, lång och spetsig, två våningar, öppnas och stängs, varma och krispiga |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
@@ -96,9 +95,9 @@ Planeten, bussen landar, kritan ritar vägen till England, **klocktornet** poppa
 | samma bild | 01b *London är en stor stad i England!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i London?* | svagt swoosh |
-| bussen startar. I ett husfönster står ett blått fat med smörgåsar | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. Framför husen står kiosken med kafékvinnan, med fisk och pommes på disken | 04 *Nu åker vi!* | `leksakstut-2` |
 
-Inga djur, ingen röd buss och inget torn syns här: himlen ovanför hustaken är tom utom ett par vita moln. Smörgåsarna och rosorna vid parkens grind glider förbi utan namn.
+Inga djur, ingen röd buss och inget torn syns här: himlen ovanför hustaken är tom utom ett par vita moln. Fisken och pommesen glider förbi utan namn. Efter korpen glider parkens grind med rosorna och en stor rosenbuske förbi. Husen, kiosken och gatan är desamma utifrån och genom fönstret, så att inget byts när kameran glider in.
 
 ### Stopp 1, korpen, `rost-2`
 
@@ -134,7 +133,7 @@ Rutorna speglar himlen, inga människor syns. Bussen är en egen bild, slätt r�
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en rund damm i parken med hög vass, en grön bänk på gräset. **En lång, ljus näbb sticker fram ur vassen.** Bussen bromsar | – | |
+| helbild: en rund damm i parken med hög vass. Ett litet flygplan flyger långt bort på himlen, från det att den röda bussen har åkt; Malin nämner det inte. **En lång, ljus näbb sticker fram ur vassen.** Bussen bromsar | – | |
 | klipp: detalj på näbben | 18 *En lång, lång näbb! Vem är det där?* | |
 | gisspaus 3 s: pelikanen kliver fram ur vassen åt vänster, till dammens kant | – | små plask (lågt) |
 | pelikanen poppar | 19 *En pelikan!* | `pop`, `nalle-wow-1` (−15,9) |
@@ -143,7 +142,7 @@ Rutorna speglar himlen, inga människor syns. Bussen är en egen bild, slätt r�
 | klipp: helbild. Pelikanen lyfter näbben och ruskar lite på vingen | 22 *Hej då, pelikanen!* | `nalle-hejda-3` (−8,4) |
 | tut, dammen glider | 23 *Bussen rullar igen!* | `leksakstut-2` |
 
-Bänken syns men nämns inte, den är fikapausens sak. Näbben går ner i vattnet, aldrig genom strandkanten. Pelikaner är nästan tysta, därför inget läte.
+Den röda telefonkiosken glider förbi efteråt men nämns inte, den är fikapausens sak. Näbben går ner i vattnet, aldrig genom strandkanten. Pelikaner är nästan tysta, därför inget läte.
 
 ### Fikapausen ⚓, `rost-3-fika`
 
@@ -153,16 +152,16 @@ Bänken syns men nämns inte, den är fikapausens sak. Näbben går ner i vattne
 | | 25 *Vill du fika och lära dig mer om London, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
 | **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **turkos rullgardin**, kritan ritar smörgåsen: en brödskiva med tre runda gurkskivor på ett fat | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **turkos rullgardin**, kritan ritar fisk och pommes på ett fat, med en citronklyfta | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
-| smörgåsen fylls i | 30 *En smörgås!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| en gurkskiva glider långsamt ner mot kanten och stannar på fatet. Nallen fnissar | 31 *Gurkan är kall och knaprig.* | `knaster` (kort), `nalle-fniss-4` (−2,7) |
+| fisken och pommesen fylls i | 30 *Fisk och pommes!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| vit ånga stiger från pommesen. Nallen fnissar | 31 *Pommesen är varma och krispiga.* | `nalle-fniss-4` (−2,7) |
 | **lila rullgardin**, kritan ritar rosen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | rosen fylls i, röd | 33 *En ros!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| rosen öppnar sig lite till, nallen blundar och luktar | 34 *Rosen luktar gott.* | `nalle-nojd-2` (−18,2) |
-| **ljusblå rullgardin**, kritan ritar bänken, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| bänken fylls i, grön | 36 *En bänk!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla pelikanen hoppar upp på bänken**, sätter sig med näbben mot bröstet och blundar | 37 *Här vilar pelikanen.* | |
+| rosen slår ut blad för blad, nallen blundar och luktar | 34 *Rosen luktar gott.* | `nalle-nojd-2` (−18,2) |
+| **ljusblå rullgardin**, kritan ritar telefonkiosken, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| telefonkiosken fylls i, röd, utan text eller märken | 36 *En röd telefonkiosk!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **den lilla pelikanen sträcker på sig inne i kiosken** och syns genom rutorna, bakom spröjsen | 37 *Titta, pelikanen är där inne!* | |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -176,7 +175,7 @@ Klocktornet varken syns eller nämns i pausen. Ingen gul rullgardin.
 | klipp: detalj på toppen mot himlen, som står still | 40 *Oj, en hög, spetsig topp! Vad är det där?* | |
 | gisspaus 3 s, helbild: bussen rullar sakta och stannar. Husen tar slut, och ett högt torn med en stor rund klocka syns | – | bussen, lågt |
 | tornet poppar | 41 *Ett torn med en klocka!* | `pop`, `nalle-wow-1` (−15,9) |
-| klipp till utsidan, helbild: hela tornet vid floden, stenbron, bussen liten nedanför | 42 *Klockan heter Big Ben.* | |
+| klipp till utsidan, helbild: samma stad som i fönstret, utan fönstret: husen, floden, stenbron och tornet. Bara bussen kommer till, på gatan framför | 42 *Klockan heter Big Ben.* | |
 | klipp: närbild på urtavlan. Den är en minut i tre. Paus 1 s. **Den långa visaren hoppar fram till tolvan** | 0,6 s efter hoppet: 43 *Oj! Visaren hoppar.* | ett mjukt klick |
 | samma bild: **första slaget.** En gul kritring går ut från urtavlan | – | klockslag 1 |
 | klipp: helbild utifrån: **andra slaget**, en ring till | – | klockslag 2 |
@@ -191,13 +190,15 @@ Raka klipp mellan stillbilder, ingen åkning. Slagen är låga, runda och långs
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Klocktornet kommer sist av stoppen.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Korpen.* · 50 *Den röda bussen.* · 51 *Pelikanen.* · 52 *Klocktornet.* · 53 *Smörgåsen.* · 54 *Rosen.* · 55 *Och bänken.*
+48 *Oj, vad mycket vi har sett!* · 49 *Korpen.* · 50 *Den röda bussen.* · 51 *Pelikanen.* · 52 *Klocktornet.* · 53 *Fisken och pommesen.* · 54 *Rosen.* · 55 *Och telefonkiosken.*
+
+Bakom allt går tegelhusens rad, fram till floden där klocktornet står. Fisken och pommesen står på disken i kiosken med kafékvinnan (samma kiosk som i 126 och 137).
 
 ### Framme och hej då ⚓, `rost-5`
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| bussen stannar nedanför **klocktornet**, samma torn som i introt | 56 *Nu är bussen framme, vid klocktornet!* | `pschhh` |
+| bussen stannar vid floden, med husen, bron och **klocktornet** på andra sidan, samma plats som vid stopp 4 | 56 *Nu är bussen framme, vid klocktornet!* | `pschhh` |
 | bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
 | | 59 *Då säger vi hej då.* | |
@@ -219,7 +220,7 @@ Kollade 2026-12-27 med webbsökning (sökresultatens sammanfattningar, sidorna �
 |---|---|---|
 | 05–06 | korpar bor i London, vid Towern | [Curious Rambler om Londons fåglar](https://curiousrambler.com/curious-birds-of-london/) |
 | 08 | korpen är klok: den planerar framåt i försök | [Lunds universitet, 2017](https://www.lunduniversity.lu.se/article/ravens-parallel-great-apes-their-planning-abilities) |
-| 19, 37 | pelikaner har bott i St James's Park sedan 1664 och sitter ibland på parkbänkarna | [Royal Parks](https://www.royalparks.org.uk/visit/parks/st-jamess-park/pelicans-st-jamess-park) |
+| 19 | pelikaner har bott i St James's Park sedan 1664 | [Royal Parks](https://www.royalparks.org.uk/visit/parks/st-jamess-park/pelicans-st-jamess-park) |
 | 20, 21 | pelikanen öser upp fisk med den stora påsen under näbben | samma sökning |
 | 42 | Big Ben är namnet på den stora klockan som slår timmarna. Tornet heter Elizabeth Tower | [Wikipedia](https://en.wikipedia.org/wiki/Big_Ben) |
 
@@ -231,6 +232,6 @@ Kollade 2026-12-27 med webbsökning (sökresultatens sammanfattningar, sidorna �
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - Klocktornet syns inte före stopp 4, inte heller från utsidan. Det syns i introt, vid stopp 4 och i slutet. ✅
 - Korpen och pelikanen har inte varit med i någon tidigare resa eller något tidigare förslag (sökt i alla manus och planen). ✅
-- Fikapausens tre saker har glidit förbi utan namn: smörgåsarna i fönstret, rosorna vid parkens grind, bänken vid dammen. ✅
-- Inga människor, inga flaggor, inga varumärken, inga fåglar som flyger, ingen text på hus eller buss. ✅
+- Fikapausens tre saker har glidit förbi utan namn: fisken och pommesen i kiosken, rosorna vid parkens grind, telefonkiosken efter dammen. ✅
+- Inga människor utom kafékvinnan i kiosken, inga flaggor, inga varumärken, inga fåglar som flyger, ingen text på hus eller buss. ✅
 - **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt korpen över murkanten, näbben mot stenen och vattnet, och röda bussen bakom muren.

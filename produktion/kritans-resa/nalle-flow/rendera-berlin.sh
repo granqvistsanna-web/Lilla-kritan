@@ -2,7 +2,7 @@
 # 128: tiderna, nallens tabeller och filmen → film/berlin-<del>.mp4 (bara bild). Nallen ritas i samma rendering (NALLE_TABELL), så delarna renderas en gång.
 #   bash rendera-berlin.sh tider                                         tiderna och tabellerna (snabbt, före stillbilder)
 #   bash ../../../verktyg/rendera-plats.sh bash rendera-berlin.sh [snabb] [vagen-in-berlin sparven sparvagnen vildsvinet fika-berlin stenbjornen slut-berlin]
-set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
+set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 KVINNA=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-berlin sparven sparvagnen vildsvinet fika-berlin stenbjornen slut-berlin}"

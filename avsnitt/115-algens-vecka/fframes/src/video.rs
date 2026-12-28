@@ -121,6 +121,18 @@ fn filten<'a>(ctx: C<'_, 'a, '_>, x: f64, k: f64, z: f64) -> S<'a> {
     </g>)
 }
 
+// ---- radions noter ----
+/// tre noter som stiger ur radion, vickar och tonar bort, en ny var 0,9 s (som i 103)
+fn noter<'a>(t: f64, [x, y]: [f64; 2], k: f64) -> Vec<S<'a>> {
+    if k <= 0. { return vec![]; }
+    (0..3).map(|j| { let i = (t / 0.9).floor() - j as f64; let u = (t - i * 0.9) / 2.7;
+        let (nx, ny) = (x + 70. * (i * 1.7).sin() + 14. * (2. * PI * u).sin(), y - 170. * u); let op = k * kl(0., 1., u / 0.15) * (1. - kl(0., 1., (u - 0.6) / 0.4));
+        let farg = ["#F2B53A", "#F07A5F", "#6CCBC3"][i.rem_euclid(3.) as usize];
+        svgr!(<g transform={format!("translate({nx:.1} {ny:.1}) scale(1.15) rotate({:.1})", 12. * (3. * PI * u).sin())} opacity={op}>
+            <path d="M-14 10 a12 9 -20 1 0 24 -6 a12 9 -20 1 0 -24 6 M8 4 L8 -44 Q20 -36 26 -22" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M-14 10 a12 9 -20 1 0 24 -6 a12 9 -20 1 0 -24 6" fill={farg} /><path d="M8 4 L8 -44 Q20 -36 26 -22" fill="none" stroke={farg} stroke-width="6" stroke-linecap="round" /></g>) }).collect()
+}
+
 // ---- färgburken ----
 /// tisdagens färgburk med röd färg (Sanna 2026-12-26: "add paintbucket", sedan "more like colouring tub for preschool paint"): en låg, bred
 /// plastburk med tjock kant, som förskolans färgburkar, ritad i kod som papperet och filten. (x, y) = bottnens mitt på golvet.
@@ -203,11 +215,11 @@ impl Video for Filmen {
         let kroken = nar(w.krok + 460., 600., &|| { let (x, y) = (w.krok + KNOPP[0], KNOPP[1]);
             svgr!(<g>{sak(ctx, "kladhangare.png", [986., 282.], [160., 123.], [x, y], 0.56)}{if v::hanger(t) { let r = [512. - KNOPP[0] / PLATTA, ella::FOTTER + (KNOPP[1] - MARK) / PLATTA, 0.]; ens("sack-krok", w.krok, Sak::Ryggsack, r) } else { Svgr::empty() }}</g>) });
         // måndagens kompisar vid krokarna: kaninen (som i sandlådan) och lammet (ludde::rita har sin egen vita kant och line boil)
-        let kompis = |i: usize| match v::kompis(i, t) { Some(q) if syn(q.x, 300.) => { let (y, s) = (KOMPIS[i][1], KOMPIS_S[i]);
+        let kompis = |i: usize, q: Option<v::Kompis>, y: f64| match q { Some(q) if syn(q.x, 300.) => { let s = KOMPIS_S[i];
             if i == 0 { svgr!(<g transform={format!("translate({} {y}) scale({s}) translate(-512 -947)", q.x)} filter="url(#boil-k)">{kanel_grav::rita(ctx, &q.f, &q.p, None)}</g>) }
             else { let hojd = (-q.p.lyft / 220.).min(1.); svgr!(<g>{skugga(q.x, y - 16., 186. * (1. - 0.4 * hojd), 22.)}
                 <g transform={format!("translate({} {y}) scale({s}) translate({} {})", q.x, ludde::VB.0 - 512., ludde::VB.1 - ludde::FOTTER)}>{ludde::rita(ctx, &q.f, &q.p, s * z, t, &ludde::Tillagg { sak: None })}</g></g>) } }, _ => Svgr::empty() };
-        let kompisar = svgr!(<g>{kompis(0)}{kompis(1)}</g>);
+        let kompisar = svgr!(<g>{kompis(0, v::kompis(0, t), KOMPIS[0][1])}{kompis(1, v::kompis(1, t), KOMPIS[1][1])}{kompis(0, v::sangkompis(0, t), SANG_Y)}{kompis(1, v::sangkompis(1, t), SANG_Y)}</g>);
         let tisdag = nar(w.mala + 400., 400., &|| { let (x, y) = (w.mala + HJARTA[0], HJARTA[1]); let [a, c, f] = v::malat(t);
             // papperet: ett vitt ark med tejp, ett förslag ritat i kod
             let ark = format!("M{} {} L{} {} L{} {} L{} {}Z", x - 152., y - 178., x + 156., y - 173., x + 150., y + 172., x - 157., y + 176.);
@@ -221,7 +233,7 @@ impl Video for Filmen {
         let burk = |del: usize| nar(w.mala + BURK[0], 300., &|| burken(ctx, w.mala + BURK[0], BURK[1], z, del));
         let (hink, burk_fram, burk_over) = (burk(0), burk(1), if v::burk_over(t) { burk(2) } else { Svgr::empty() });
         let pensel = nar(w.mala + 300., 400., &|| if haller(Sak::Pensel) { Svgr::empty() } else { ens("pensel-burk", w.mala, Sak::Pensel, PENSEL_BURK) });
-        let torsdag = nar(w.pall + 400., 500., &|| { const P: f64 = 0.5; let (x, y) = (w.pall + 180., 862.);   // pallen speglad: det höga steget mot älgen
+        let torsdag = nar(w.pall + 400., 500., &|| { const P: f64 = 0.44; let (x, y) = (w.pall + (512. - PANNKAKA[0]) * PLATTA + 50. - 195. * P, 862.);   // pallen speglad: det höga steget mot älgen
             let topp = |hx: f64, hy: f64| [x + (760. - hx) * P, y - (529. - hy) * P];
             let (hog, lag_) = (topp(565., 48.), topp(190., 262.));
             let at = t > T("25") + 4.0;   // efter närbilden ligger det en pannkaka mindre i traven
@@ -229,8 +241,14 @@ impl Video for Filmen {
             svgr!(<g>{skugga(x + 185., y + 6., 215., 17.)}<g transform={format!("translate({} {y}) scale(-{P} {P}) translate(-20 -529)", x + 740. * P)}>{bild(ctx, "pall-tunn.png", [0., 0., 781., 551.])}</g>
                 {sak(ctx, "tallrik.png", [992., 557.], [496., 270.], hog, 0.18)}{sak(ctx, "tallrik.png", [992., 557.], [496., 270.], lag_, 0.18)}
                 <clipPath id="traven"><rect x={lag_[0] - 120.} y={lag_[1] - 120.} width="240" height="122" /></clipPath><g clip-path="url(#traven)">{trave}</g>
-                {if t < T("23") + 2.5 { ens("pannkaka-tallrik", w.pall, Sak::Pannkaka, PANNKAKA) } else { Svgr::empty() }}</g>) });
-        let fredag = nar(w.filt + 330., 200., &|| if (T("28") + FILT_UPP..T("31")).contains(&t) { Svgr::empty() } else { svgr!(<g>{skugga(w.filt + 350., 866., 190., 15.)}{sak(ctx, "yllefilt.png", [1024., 1024.], [512., 800.], [w.filt + 350., 862.], 0.36)}</g>) });
+                {if t < T("23") + TAGEN { ens("pannkaka-tallrik", w.pall, Sak::Annan(&RULLE), *PANNKAKA) } else { Svgr::empty() }}</g>) });
+        // fredagen: radion på pallen (spegelvänd, så att rattarna är mot älgen) och filten hopvikt på golvet bredvid
+        let fredag = nar(w.filt + 500., 700., &|| { const P: f64 = 0.44; const R: f64 = 0.25; let [rx, _] = *RATT;
+            let (x, y) = (w.filt + rx + 75. - 195. * P, 862.); let (hx, hy) = (x + 195. * P, y - 481. * P);   // pallens höga steg, mitten
+            let (k, n) = (v::radion(t), v::radioslag(t)); let gung = 1. + 0.018 * k * (2. * PI * n).cos();
+            svgr!(<g>{skugga(x + 162., y + 6., 190., 16.)}<g transform={format!("translate({} {y}) scale(-{P} {P}) translate(-20 -529)", x + 740. * P)}>{bild(ctx, "pall-tunn.png", [0., 0., 781., 551.])}</g>
+                <g transform={format!("translate({hx} {}) scale({} {}) translate(-402 -652)", hy + 12., -R, R * gung)}>{bild(ctx, "radio.png", [0., 0., 804., 678.])}</g>{noter(t, [hx, hy - 165.], k * if crate::rader::rad_vid(t).id == "29" { 1. - kl(0., 1., (t - T("29") - 0.5) / 0.4) } else { 1. })}
+                {if (T("30m")..T("31")).contains(&t) { Svgr::empty() } else { svgr!(<g>{skugga(w.filt + 760., 866., 190., 15.)}{sak(ctx, "yllefilt.png", [1024., 1024.], [512., 800.], [w.filt + 760., 862.], 0.36)}</g>) }}</g>) });
         let sandladan = nar(w.sand, 900., &|| svgr!(<g>{skugga(w.sand + LADX, LADTOPP + 646. * LADHOJD, 835., 15.)}<image href={ctx.get_image("sandlada-lag.png").expect("sandlådan").href()} x={w.sand + LADX - 820.} y={LADTOPP} width="1640" height={658. * LADHOJD} preserveAspectRatio="none" /></g>));
         let hog = |x: f64, br: f64| bild(ctx, "sandhog.png", [x - br / 2., SANDY + 43. - br * 0.24, br, br * 0.24]);
         let spade = nar(w.sand, 900., &|| if haller(Sak::Spade) { Svgr::empty() } else { svgr!(<g transform={v::plats(w.sand - 425., SANDY - 24., false)}>{ella::sak_ensam(ctx, "spade-hog", Sak::Spade, [600., 985., 7.])}</g>) });

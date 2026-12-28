@@ -1,6 +1,16 @@
 # Läget för ABC väska G
 
-## Börja här (26/12, kl. 11.55, inför byte av konto)
+## Börja här (28/12, kl. 01.00)
+
+**Rösten 28/12:** Sanna 28/12: *"Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"*. Sex tagningar (61 repliker, 1774 tecken) ligger sist i `alla.py`, en gång var, omtagningar kräver ett nytt ja. Tagningarna hamnar i `produktion/ljud-original/roster/alfabet/abc-vaska-g/`. Nästa steg: dela, kontrollera och lägga rösten i filmen. Inget jobb är schemalagt för det.
+
+**Läge:** renderad (4:38, ren logg, tomma rader i `qa-film.sh`), granskad av en ny subagent, åtta fynd rättade i `film.rs` och omrenderad. Rättningarna är sedda i täta bilder. `qa-blixt.py` flaggar fem rutor, alla är väskan som gungar till av en duns. Uppladdad som `ABC-g4` med status *pagar*, eftersom rösten saknas. **Nästa steg:** Malins röst när Sanna säger ja. Ingen har lyssnat på ljuden.
+
+- `g5`: textremsan täcker grävskopans hjul. Remsan försvinner när rösten läggs in.
+
+---
+
+## Historik (26/12, kl. 11.55, inför byte av konto)
 
 **Läge:** scenen är klar och bygger, 4:38. **Aldrig renderad som film, inte uppladdad.**
 

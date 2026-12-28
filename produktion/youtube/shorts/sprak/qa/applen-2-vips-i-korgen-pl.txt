@@ -1,0 +1,9 @@
+applen-2-vips-i-korgen-pl längd 38.410000   I: -15.2 LUFS  Peak: -3.5 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (4 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/applen-2-vips-i-korgen-pl-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

@@ -8,6 +8,8 @@ Uppdateras efter varje delsteg. Senast 2026-12-26 ca kl. 02.30.
 
 - K: den oberoende granskningen gjord, fynden rättade, QA-raderna tomma, B fortfarande lika (18 av 18). Uppladdad som `ABC-k4` under *Att granska* (4:47, textremsa, ingen röst).
 
+- **T, tröjan (Sannas *"polish tröja animation and improve"* vid 1:12), 27/12:** rörelsen omgjord i `t/src/film.rs`: ärmar och mage böjs som tyg, älgen kastar av sig tröjan (6,42 s in i 2x), fångar den på hoven (7,06 s) och kastar den i väskan. Ny film `t/film/abc-vaska-t-snabb-2.mp4`, uppladdad som `ABC-t4`, punkten avbockad, `qa-film.sh` utan anmärkning. Före/efter: `t/troja-fore-efter.jpg`. Repliker och tider är orörda. Fallet uppifrån i väskbilden (2h) ritas av motorn och är som förut. Inte committat.
+
 ## Nästa
 1. Sannas feedback på `ABC-k4`.
 2. Malins inspelning (1 667 tecken, `../packa-k/inspelning.md`). **Sanna godkände inspelningen 26/12 (*"Ja, spela in"*):** ligger i `alla.py`, spelas in 28/12 av kl. 16.30-körningen (den kör hela kön), en gång var, omtagningar kräver ett nytt ja.

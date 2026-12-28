@@ -1,0 +1,97 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "vinge-ut-bort",
+  "stjart",
+  "ben-bort",
+  "ben",
+  "kropp",
+  "huvud",
+  "vinge",
+  "vinge-ut"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "vinge-ut-bort": {
+   "fil": "cut/svala-vinge-ut-bort.png",
+   "vridpunkt": [
+    371.6,
+    618.7
+   ]
+  },
+  "stjart": {
+   "fil": "cut/svala-stjart.png",
+   "vridpunkt": [
+    638.4,
+    749.8
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/svala-ben-bort.png",
+   "vridpunkt": [
+    423.1,
+    815.3
+   ]
+  },
+  "ben": {
+   "fil": "cut/svala-ben.png",
+   "vridpunkt": [
+    488.6,
+    820.0
+   ]
+  },
+  "kropp": {
+   "fil": "cut/svala-kropp.png",
+   "vridpunkt": [
+    445.1,
+    651.5
+   ]
+  },
+  "huvud": {
+   "fil": "cut/svala-huvud.png",
+   "vridpunkt": [
+    324.8,
+    539.2
+   ]
+  },
+  "vinge": {
+   "fil": "cut/svala-vinge.png",
+   "vridpunkt": [
+    388.0,
+    609.4
+   ]
+  },
+  "vinge-ut": {
+   "fil": "cut/svala-vinge-ut.png",
+   "vridpunkt": [
+    446.5,
+    623.4
+   ]
+  }
+ },
+ "oga": [
+  [
+   219,
+   462,
+   20
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   259,
+   528,
+   16
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

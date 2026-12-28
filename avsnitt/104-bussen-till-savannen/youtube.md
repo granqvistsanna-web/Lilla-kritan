@@ -1,8 +1,10 @@
 # YouTube – 104 Bussen till savannen
 
-**Schemalagd på YouTube 6 jan 2027 kl. 12:00:** https://youtu.be/wAOwi7ALDyk (uppladdad 2026-12-27). Den gamla, https://youtu.be/vXkGK-5lSx8, är privat.
+**Schemalagd på YouTube 6 jan 2027 kl. 12:00:** https://youtu.be/ea4vbsiwBp8 (`avsnitt-104-utan-pip.mp4`, uppladdad 2026-12-28). De gamla, https://youtu.be/wAOwi7ALDyk och https://youtu.be/vXkGK-5lSx8, är privata.
 
-**Filen som ligger uppe:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-ogon.mp4` (4:28): rättat ljud, nallens mjukare ögon och resans eget prenumerera-kort.
+**Rättat ljud 28/12, uppe på YouTube:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-utan-pip.mp4`, samma bild och längd: fågelpipen vid alla fem avfärderna är borta (0:51, 1:21, 1:52, 2:52, 3:38). Sanna 28/12: *"Ja, byt båda"*.
+
+**Filen före bytet 28/12:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-ogon.mp4` (4:28): rättat ljud, nallens mjukare ögon och resans eget prenumerera-kort.
 
 **Film:** `produktion/kritans-resa/nalle-flow/film/avsnitt-104-flow-nalle.mp4` (4:28, med prenumerera-kortet). Inte `film/avsnitt-104.mp4`, det är den gamla versionen med 3D-nallen. **Rättat ljud 27/12, väntar på Sanna:** `avsnitt-104-qa.mp4` i samma mapp, samma bild och längd (zebrans "Sweet baby" 1:45 och 4:14 och nallens "Jaa" 2:02 är borta, Sanna 27/12). Den uppladdade har kvar ljuden tills den byts. **Använd nu `avsnitt-104-ogon.mp4`** i samma mapp (27/12): samma rättade ljud och längd (8051 rutor), nallens mjukare ögon i vändningarna, ingen dubbel nalle vid 0:22 och 1:48, och resans eget prenumerera-kort med jingeln på kortets klocka.
 **Miniatyr:** `thumbnail/elevenlabs/miniatyr-strimma.png` (ett djur, vald av Sanna 2026-12-22)

@@ -1,6 +1,6 @@
 05-en-fin-tofs  [curious] Oj, en fin tofs! Vem är det där?
 06-en-dopping  [happy] En dopping!
-07-ungar-pa-ryggen  [amazed] Två ungar åker på ryggen!
+07-ungar-simmar-bredvid  [amazed] Två ungar simmar bredvid!
 08-randiga-som-pyjamasar  [playful] Ungarna har ränder, som små pyjamasar!
 10-hej-da-doppingen  [happy] Hej då, doppingen!
 11-vi-aker-vidare  [cheerful] Vi åker vidare!

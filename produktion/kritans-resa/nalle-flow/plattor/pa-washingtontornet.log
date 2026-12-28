@@ -2,15 +2,15 @@ stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
 rendering 1255 frames
-frames 126/1255 (10%) 3.0s
-frames 251/1255 (20%) 4.5s
-frames 377/1255 (30%) 6.0s
-frames 502/1255 (40%) 9.0s
-frames 628/1255 (50%) 11.0s
-frames 753/1255 (60%) 12.4s
-frames 879/1255 (70%) 14.1s
-frames 1004/1255 (80%) 18.6s
-frames 1130/1255 (90%) 22.8s
-frames 1255/1255 (100%) 25.7s
-wrote film/washington-washingtontornet-snabb.mp4 in 29.3s
-film/washington-washingtontornet-snabb.mp4 frames 0..1255 (0.00s..41.83s) 960x540 in 29.3s
+frames 126/1255 (10%) 3.1s
+frames 251/1255 (20%) 4.7s
+frames 377/1255 (30%) 6.2s
+frames 502/1255 (40%) 7.8s
+frames 628/1255 (50%) 9.3s
+frames 753/1255 (60%) 10.2s
+frames 879/1255 (70%) 11.7s
+frames 1004/1255 (80%) 12.9s
+frames 1130/1255 (90%) 14.2s
+frames 1255/1255 (100%) 15.4s
+wrote film/washington-washingtontornet-snabb.mp4 in 16.2s
+film/washington-washingtontornet-snabb.mp4 frames 0..1255 (0.00s..41.83s) 960x540 in 16.2s

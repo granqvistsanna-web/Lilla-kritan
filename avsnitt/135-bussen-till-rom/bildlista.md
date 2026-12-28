@@ -10,16 +10,16 @@ Listan visar vad manuset kräver. Prompterna står längst ner och skrivs av [`l
 
 | # | Typ | Vad | Val |
 |---|---|---|---|
-| 1 | Djur, förlaga och dockark | svalan i profil åt vänster: kropp, huvud, kluven stjärt, hopfälld vinge, och två utfällda vingar (den närmre och den bortre) till flykten | ☐ |
-| 2 | Djur, förlaga och dockark | hägern i profil åt vänster: kropp, vinge, huvud med S-böjd hals, samma huvud med utsträckt hals till hugget, ett ben | ☐ |
-| 3 | Bakgrund | klarblå himmel, ett lågt band av avlägsna träd, ljus stengata. Speglas skarvfritt. Stopp 4 och slutet får kvällsljus i koden | ☐ |
-| 4 | Lager | tre hus i ockra, terrakottarosa och persika. I mittenhusets fönster står glassen i en bägare på ett fat | ☐ |
-| 5 | Lager | väggen med det utskjutande tegeltaket till stopp 1, och boet av lera för sig | ☐ |
-| 6 | Lager | två höga träd med platt krona, cypress, apelsinträd, kruka med buske | ☐ |
-| 7 | Lager | fontänen utan vatten, den låga ockramuren | ☐ |
-| 8 | Lager | stenbron med tre valv, den hängande grenen, vassen, fisken | ☐ |
-| 9 | Lager | Colosseum framifrån. Samma bild till fönstret, utsidan och ikonen i introt | ☐ |
-| 10 | Fikapausen | glassen i bägaren på fatet, apelsinen på sin kvist, taket med väggbiten och boet | ☐ |
+| 1 | Djur, förlaga och dockark | svalan i profil åt vänster: kropp, huvud, kluven stjärt, hopfälld vinge, och två utfällda vingar (den närmre och den bortre) till flykten | ✅ förlaga a, ark v1 (`dockor/svala/`) |
+| 2 | Djur, förlaga och dockark | hägern i profil åt vänster: kropp, vinge, huvud med S-böjd hals, samma huvud med utsträckt hals till hugget, ett ben | ✅ förlaga b, ark v1 (`dockor/hager/`). Rak hals till hugget |
+| 3 | Bakgrund | klarblå himmel, ett lågt band av avlägsna träd, ljus stengata. Speglas skarvfritt. Stopp 4 och slutet får kvällsljus i koden | ✅ v1, torget jämnat i klippningen (`lager/rom.jpg`) |
+| 4 | Lager | tre hus i ockra, terrakottarosa och persika. I mittenhusets fönster står glassen i en bägare på ett fat | ✅ v1 (`hus-1`, `vagg-glass`, `hus-3`, och `hoga-vagg` hopsatt av dem) |
+| 5 | Lager | väggen med det utskjutande tegeltaket till stopp 1, och boet av lera för sig | ✅ v1 |
+| 6 | Lager | två höga träd med platt krona, cypress, apelsinträd, kruka med buske | ✅ v1 |
+| 7 | Lager | fontänen utan vatten, den låga ockramuren | ✅ v1 |
+| 8 | Lager | stenbron med tre valv, den hängande grenen, vassen, fisken | ✅ v1 |
+| 9 | Lager | Colosseum framifrån. Samma bild till fönstret, utsidan och ikonen i introt | ✅ v1, de översta valven öppna |
+| 10 | Fikapausen | glassen i bägaren på fatet, apelsinen på sin kvist, taket med väggbiten och boet | ✅ v1 |
 | 11 | Kod | fontänens strålar, regnbågen, floden, ringarna runt benen, lerklumpen, droppen från glassen, kvällsljuset, fågelflocken (ett fyrtiotal små siluetter) | |
 | 12 | Nallen | tittar, ler och vinkar (`arm`). Seriens klipp, inget nytt | |
 | 13 | Karta | introts världskarta: vägen till Italien | ☐ |

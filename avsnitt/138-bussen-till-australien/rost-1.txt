@@ -1,0 +1,5 @@
+01-bussen-till-australien  [happy] Titta! Bussen har kommit till Australien.
+01b-ett-stort-land  [amazed] Australien är ett stort land, långt, långt bort!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-australien  [curious] Vad finns det i Australien?
+04-nu-aker-vi  [cheerful] Nu åker vi!

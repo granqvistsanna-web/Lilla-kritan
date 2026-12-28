@@ -54,7 +54,8 @@ def bro():
 def strand(): lager('strand', ['palm', 'gras-lag', 'palm-lag', 'vass', 'gras-hog', 'vasstra'], 28, 5, hal=300)
 @ark
 def fika():
-    """sjön ur variant 1 (vågrät), brödet och mangon ur variant 2"""
-    for v in (1, 2): VAL['fika'] = v; lager('fika', ['ostbrod-fika', 'mango-fika'] + ['sjo-fika'] if v == 1 else ['ostbrod-fika', 'mango-fika', 'sjo-v2'], 22, 5, hal=700)
-    (H / 'sjo-v2.png').unlink()
+    """brödet och mangon ur variant 2. Arkets sjö används inte sedan 28/12, se sjo()"""
+    VAL['fika'] = 2; lager('fika', ['ostbrod-fika', 'mango-fika', 'sjo-v2'], 22, 5, hal=700); (H / 'sjo-v2.png').unlink()
+@ark
+def sjo(): lager('sjo', ['sjo-fika'], 22, 4, hal=300)          # Sanna 28/12: en finare sjö med strand och vass, utan bågar
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

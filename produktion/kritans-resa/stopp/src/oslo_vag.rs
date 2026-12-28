@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [76.43333333333334, 795.4999925925958];
+pub const FIKA: [f64; 2] = [79.0, 800.4999925925966];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(DOMHERREN, None);
@@ -18,7 +18,7 @@ pub fn stoppen() -> [StoppFilm; 4] {
 }
 
 /// kameran per klipp (m): skeppet på fjorden, hela backen. Bussen står på x = BUSS[n]
-const KAM: [[f32; 3]; 2] = [[0.0, 0.36, 3.3], [0.0, 0.46, 3.9]];
+const KAM: [[f32; 3]; 2] = [[0.0, 0.36, 3.3], [0.0, 0.54, 3.9]];
 const BUSS: [f64; 2] = [-0.42, -0.62];
 /// himlen, fjorden och snön ur bakgrunden, med horisonten på y (bildens px). Ger också vattenlinjens y
 pub fn strandvy<'a>(t: f64, y: f64, dx: f64, sjo: bool, ctx: &FFramesContext<'a, '_>) -> (Svgr<'a>, f64) {
@@ -53,14 +53,13 @@ impl Oslo {
         let (bak, fram, over) = if n == 0 {
             // skeppet på fjorden, bussen liten på vägen nedanför
             let (vy, vatten) = strandvy(t, 470., 420., true, ctx); let v = t - tt.k2; let q = px(0., 0., -0.9);
-            (fframes::svgr!(<g>{vy}</g>), (fframes::svgr!(<g>{skeppet("uskepp", t, 1130. + 16. * v, vatten - 26., 900., 1., false, ctx)}{bild(DRIVA_LAG, 330., q[1], 92., false, ctx)}{sak(GRAN2, -1.55, -0.85, 0.50, false)}{sak(GRAN3, -1.22, -0.8, 0.26, false)}{sak(GRAN3, 1.62, -0.7, 0.28, true)}</g>),
+            (fframes::svgr!(<g>{vy}</g>), (fframes::svgr!(<g>{skeppet("uskepp", t, 1130. + 16. * v, vatten - 62., 900., 1., false, ctx)}{bild(DRIVA_LAG, 330., q[1], 92., false, ctx)}{sak(GRAN2, -1.55, -0.85, 0.50, false)}{sak(GRAN3, -1.22, -0.8, 0.26, false)}{sak(GRAN3, 1.62, -0.7, 0.28, true)}</g>),
                 fframes::svgr!(<g>{sak(BUSKE, 0.66, 0.35, 0.07, false)}{sak(GRAN3, 1.18, 0.4, 0.17, false)}</g>)), Svgr::empty())
         } else {
             // hela backen, med granarna och bussen små nedanför
-            let l = ljus(tt.namn); let (x, y, w) = (1070., 846., 1240.); let (vy, _) = strandvy(t, 640., 300., true, ctx); let sh = 210.; let sw = sh * SKOG_LITEN.1;
+            let l = ljus(tt.namn); let (x, y, w) = (1070., 786., 1240.); let (vy, _) = strandvy(t, 580., 300., true, ctx); let sh = 210.; let sw = sh * SKOG_LITEN.1;
             let rad: Vec<Svgr<'a>> = [(-0.1, false), (0.8, true), (8.1, false)].iter().map(|&(k, vand)| fframes::svgr!(<g>{skugga(k * sw, y + 12., 0.46 * sw, 0.8)}{bild(SKOG_LITEN, k * sw, y + 16., sh, vand, ctx)}</g>)).collect();
-            (fframes::svgr!(<g>{vy}</g>), (fframes::svgr!(<g>{backe(x, y, w, false, ctx)}{bild(DRIVA_LAG, x - 0.22 * w, y + 34., 70., false, ctx)}{bild(DRIVA_LAG, x + 0.24 * w, y + 32., 66., true, ctx)}{rad}</g>),
-                fframes::svgr!(<g>{sak(GRAN3, 0.92, 0.45, 0.17, false)}{sak(BUSKE, 0.5, 0.5, 0.07, false)}</g>)), fframes::svgr!(<g>{skymning("usk", skym(&l, t), -20., 1960., 1080., 640.)}{lampor("ul", t - l.tand, x, y, w)}</g>))
+            (fframes::svgr!(<g>{vy}</g>), (fframes::svgr!(<g>{backe(x, y, w, false, ctx)}{bild(DRIVA_LAG, x - 0.22 * w, y + 34., 70., false, ctx)}{bild(DRIVA_LAG, x + 0.24 * w, y + 32., 66., true, ctx)}{rad}{sak(GRAN3, 0.92, 0.45, 0.17, false)}{sak(BUSKE, 0.5, 0.5, 0.07, false)}</g>), Svgr::empty()), fframes::svgr!(<g>{skymning("usk", skym(&l, t), -20., 1960., 1080., 580.)}{lampor("ul", t - l.tand, x, y, w)}</g>))
         };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

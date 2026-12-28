@@ -2,6 +2,15 @@
 
 > **Raderna är ändrade 27/12 och godkända av Sanna.** Tre nya: `d01-ser-inget`, `d02-visar-vagen`, `d03-titta-ut`, i Sannas egna ord 27/12: *"ja, alla tre replikerna är godkända"*. `c12` och `c13` är bara flyttade, till direkt efter `c02`. `rost.txt` har nu 28 rader, 1 187 tecken i en tagning. Taket är fortfarande 2 000 tecken med omtagningar: ta bara om enstaka rader. Inspelningen 28/12 är fri att göra.
 
+> **Nytt 28/12 på dagen (Sannas fyra anteckningar på grovfilmen från 27/12). Replikerna i `rost.txt` är oförändrade och godkända, och inspelningen är fri att göra som planerat.** Det som skiljer för röstjobbet kl. 18.00:
+>
+> - **Introt läggs på av sig självt.** `rendera-grov.sh` (också med `LK_ROST=1`) lägger Dinolands intro, *Avsnitt 7*, först. Lägg inte på det en gång till. `LK_UTAN_INTRO=1` hoppar över det.
+> - **Två tidslinjer:** filmtid = scentid + 5,17 s. `--tider`, stillbilderna och `film.js` räknar i scentid (utan intro), `inspelningslista.md`, filmen och Sannas anteckningar i filmtid.
+> - **Scenerna är längre** (4,9 s sammanlagt): mammans kutter ligger direkt efter `c06-vingen`, och skalet spricker och faller av efter `c14-unge`. Båda ligger i tysta luckor efter repliken och flyttar sig med dess längd. Lägg inget av det under Malin.
+> - **Kontrollera kläckningen** från scentid ca 2:49, inte 2:30: skalbitarna får inte täcka rosa dinons mun.
+> - **`film.js` och `rendera-grov.sh` ändrades 28/12 på förmiddagen** med flit. Kopian före ändringen är `aldre/film-6-fore-sannas-fyra-punkter.js`; gå inte tillbaka till den.
+> - Prenumerera-kortet ligger inte i grovfilmen än.
+
 Körs den 28 december efter ca 16.07, när ElevenLabs har fyllts på. **Schemalagt till 28/12 kl. 18.00** (`dinoland-7-malin-28-dec`, Sanna 25/12: *"Ja, schemalägg"*), inget är gjort än. Kommandona körs från repots rot. D = `produktion/da2/dinon-och-flygdinon`.
 
 **Godkänt av Sanna 25/12:** handlingen och replikerna (*"Ja, godkända"*), ungens utseende (*"Ja, behåll ungen"*) och Malin den 28 december för högst 2 000 tecken, omtagningar inräknade (*"Ja, med Malin"*, *"den 28e"*). Inga andra krediter.
@@ -16,4 +25,4 @@ Körs den 28 december efter ca 16.07, när ElevenLabs har fyllts på. **Schemala
 7. **QA:** `bash verktyg/rendera-plats.sh bash verktyg/qa-film.sh D/dinon-och-flygdinon-grov.mp4`. Svart allra sist är kritringen.
 8. **Skriv in** längd och tecken i listan, manuset och README, och lägg upp filmen: `python3 verktyg/feedback.py video dinoland-7 … --status granska`.
 
-Efter Sannas ja till den versionen byggs den riktiga filmen i fframes, med Dinolands intro och eget prenumerera-kort.
+Efter Sannas ja till den versionen byggs den riktiga filmen i fframes, med samma intro och Dinolands eget prenumerera-kort.

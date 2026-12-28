@@ -13,7 +13,7 @@ def bort(s, gammal, ny, namn):
     return s.replace(nytt + kvar[:k], kvar[:k])
 def ur(s, par, namn):
     for gammal, ny in reversed(par): s = bort(s, gammal, ny, namn)
-    assert not re.search(r'[Ll]ondon|LONDON|\blon\b', s), (namn, 'rader kvar'); return s
+    assert not re.search(r'[Ll]ondon|LONDON|\blon\b', s.replace('"London", "Oslo"', '')), (namn, 'rader kvar'); return s          # introts lista över korta vägar har redan namnet
 def fil(namn, *par):
     f = R / namn; s = f.read_text()
     if '--ur' in sys.argv:

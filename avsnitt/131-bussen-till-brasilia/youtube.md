@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 131 Bussen till Brasilia
 
-**Utkast, inte uppladdad.** Skrivet av Claude 2026-12-27 efter mallen i 108, innan filmen är byggd. Ingen sång, så texten kallar den aldrig en sång.
+**Utkast, inte uppladdad.** Skrivet av Claude 2026-12-27 efter mallen i 108, innan rösten är inspelad. Ingen sång, så texten kallar den aldrig en sång.
 
 **Krediten för tukanens läte (CC BY 4.0) måste stå i beskrivningen.** Den står sist nedan. Licensen kräver namnet, länken till licensen och att ändringen nämns. Källorna till ljuden står i [`ljud/README.md`](ljud/README.md).
 

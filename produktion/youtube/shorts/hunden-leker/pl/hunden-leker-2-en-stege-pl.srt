@@ -1,0 +1,24 @@
+1
+00:00:01,000 --> 00:00:03,080
+Zobacz! Kredka znowu rysuje!
+
+2
+00:00:10,580 --> 00:00:12,440
+Drabinka! Proszę, piesku.
+
+3
+00:00:15,140 --> 00:00:16,460
+Dziękujemy, kredko!
+
+4
+00:00:19,860 --> 00:00:21,820
+Krok… krok… krok!
+
+5
+00:00:25,220 --> 00:00:27,100
+Jest piłka! Leci w dół!
+
+6
+00:00:32,120 --> 00:00:33,890
+I schodzimy na dół… hop!
+

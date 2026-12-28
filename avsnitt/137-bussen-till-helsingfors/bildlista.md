@@ -4,18 +4,22 @@ Alla bilder görs i Google Flow med `model: "Nano Banana 2.1"` och `max_credits:
 
 | Bild | Visar | Används | Status |
 |---|---|---|---|
-| `dopping` | doppingens förlaga (dockan) | stopp 1, slutet | inte gjord, jobbet föll på timeout 27/12 |
-| `utter` | utterns förlaga (dockan) | stopp 3, fikan, slutet | inte gjord, jobbet föll på timeout 27/12 |
-| `bakgrund` | himmel i kvällsljus och blått vatten | alla stopp, utsidan | inte beställd |
-| `husrad` | fem låga hus i ljusgult och vitt | vägen in, stopp 2 och 4, slutet | inte beställd |
-| `litet-hus` | gult trähus med fat med piroger i fönstret | vägen in | inte beställd |
-| `kyrka` | domkyrkan rakt framifrån | stopp 2, återblicken, slutet | inte beställd |
-| `trappa` | kyrkans trappa, och en liten kupol med stjärnor till närbilden | stopp 2 | inte beställd |
-| `isbrytare` | isbrytaren från sidan | introts ikon, stopp 4, slutet | inte beställd |
-| `klippor` | utterns klippa, runda klippor, stenar, markremsa | alla stopp | inte beställd |
-| `bjorkar` | björkar, vass och grästuva | alla stopp, fikan (björken) | inte beställd |
-| `brygga` | bryggan, och låga öar långt bort | stopp 3, fikan (bryggan) | inte beställd |
-| `pirog` | pirogen på fat | fikan, återblicken | inte beställd |
+| `dopping` | doppingens förlaga (dockan) | stopp 1, slutet | klar 27/12 |
+| `utter` | utterns förlaga (dockan) | stopp 3, fikan, slutet | klar 27/12 |
+| `bakgrund` | himmel i kvällsljus och blått vatten | alla stopp, utsidan | klar 27/12 |
+| `husrad` | fem låga hus i ljusgult och vitt | vägen in, stopp 2 och 4, slutet | klar 27/12 |
+| `litet-hus` | gult trähus med fat med piroger i fönstret | vägen in | klar 27/12 |
+| `kyrka` | domkyrkan rakt framifrån | stopp 2, återblicken, slutet | klar 27/12 |
+| `trappa` | kyrkans trappa, och en liten kupol med stjärnor till närbilden | stopp 2 | klar 27/12 |
+| `isbrytare` | isbrytaren från sidan | introts ikon, stopp 4, slutet | klar 27/12 |
+| `klippor` | utterns klippa, runda klippor, stenar, markremsa | alla stopp | klar 27/12 |
+| `bjorkar` | björkar, vass och grästuva | alla stopp, fikan (björken) | klar 27/12 |
+| `brygga` | bryggan, och låga öar långt bort | stopp 3, fikan (bryggan) | klar 27/12 |
+| `pirog` | pirogen på fat | fikan, återblicken | klar 27/12 |
+| `dopping-ark`, `ungar` | doppingens lösa delar och de två ungarna | dockan | klar 27/12 |
+| `utter-ark`, `utter-rullad` | utterns lösa delar, och uttern hoprullad | dockan, fikan | klar 27/12 |
+
+Prompterna till arken och varianten som valdes: `python3 lager/prompter.py <namn>`, och `lager/original/` (den valda har inget tillägg i namnet, den andra slutar på `-b`). Skorstenen är gjord högre och trappan bredare i `lager/klipp.py`.
 
 **Görs efter förlagorna**, med dem som referens: dockarken (delarna fritt var för sig), doppingens två randiga ungar, uttern på magen (kanan) och uttern hoprullad (fikan).
 

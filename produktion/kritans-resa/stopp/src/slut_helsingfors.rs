@@ -1,7 +1,7 @@
 //! 137 Bussen till Helsingfors, slutet (STOPP=slut-helsingfors): återblicken, framme vid isbrytaren och hej då, utsidan. Samma kamera, buss och takt som slut_kapstaden.rs.
 //! Bussen kör på klippstranden, med havet bakom kanten (KANT_Z). Doppingen, utterns klippa, bryggan och fartyget ligger i vattnet; kyrkan, pirogen och björken står på land.
 //! Tiderna skrivs av TIDER=<mapp> till slut-helsingfors.json. Replikernas längder: helsingfors_rader.rs.
-use crate::{blink, bump, gulkrita, helsingfors::{fartyget, kyrkan, marken, pa_magen, reser_tofsen, ringar, rokpuff, vila, Djur, BG_FAS, DOPPINGEN, UTTERN}, helsingfors_matt::*, helsingfors_rader::*, helsingfors_vag::himmel_hav, kopenhamn::bild, mjuk, paris::{defs, skugga, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, helsingfors::{fartyget, kyrkan, marken, pa_magen, reser_tofsen, ringar, roken, rokpuff, vila, Djur, BG_FAS, DOPPINGEN, UTTERN}, helsingfors_matt::*, helsingfors_rader::*, helsingfors_vag::himmel_hav, kopenhamn::{bild, i_fonstret_med}, kopenhamn_matt::BAGERI_LITEN, mjuk, paris::{defs, skugga, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -36,7 +36,10 @@ const Z: f32 = -0.22;
 const KANT_Z: f32 = -0.33;
 const VAT_Z: f32 = -0.44;
 /// ordens djup: i vattnet eller på land
-const ZI: [f32; 7] = [VAT_Z, -0.27, VAT_Z, -0.80, Z, Z, VAT_Z];
+const ZI: [f32; 7] = [VAT_Z, -0.27, VAT_Z, -0.80, -0.27, Z, -0.60];
+/// kiosken där kafékvinnan bjuder på pirogen (samma hus och kvinna som i 126, Sanna 28/12): höjden (m), och fatet på disken i husets px (1662 × 1341): mitten, foten, bredden
+const KIOSK_M: f64 = 0.46;
+const FAT: [f64; 3] = [446., 1146., 350.];
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
 const ORD_X: [f64; 7] = [1330., 1250., 1330., 1180., 1150., 1180., 1150.];
@@ -45,12 +48,12 @@ const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): doppingen, uttern. Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.21, 0.20];
 const KLIPPA_M: f64 = 0.105;
-const KYRKA_M: f64 = 0.56;
+const KYRKA_M: f64 = 0.52;
 /// fartyget: höjden i återblicken och när bussen är framme, och djupet där
-const BAT_M: [f64; 2] = [0.62, 0.92];
+const BAT_M: [f64; 2] = [0.58, 0.64];
 const BAT_Z: f32 = -0.95;
 /// hejdå-bilden: x från bussen (m): doppingen, utterns klippa, kyrkan, fartygets skorsten
-const VID: [f64; 4] = [0.40, 0.86, -0.60, 0.22];
+const VID: [f64; 4] = [0.40, 0.86, -0.60, 0.42];
 const HOR: f64 = 640.;
 
 fn buss_x(t: f64) -> f64 {
@@ -100,7 +103,8 @@ impl SlutHelsingfors {
         let (sx, sy, m) = self.plats(k, x, VAT_Z); if !(-450. ..2370.).contains(&sx) { return Svgr::empty(); }
         let st = &self.djur[0].stopp; let s = m * HOJD[0] / 1000.; let y = sy + 0.003 * m * (2. * t).sin(); let mut p = vila(Djur::Dopping, t); p.v.push(("tofs", 9. * bump(t, ORD[0] + 0.1, 0.9))); if hel(t) { reser_tofsen(&mut p, mjuk((t - T_NICK) / 0.3) * (1. - mjuk((t - T_NICK - 1.6) / 0.3))); }
         let skala = 1. + if hel(t) { 0. } else { 0.06 * bump(t, ORD[0] - 0.25, 0.45) }; let g = if hel(t) { [-1., 12.] } else { gul(0, t, s) };
-        fframes::svgr!(<g>{ringar(t, sx, sy + 2., 0.42 * HOJD[0] * m, 0.9)}<clipPath id="hel-yta-s"><path d={format!("M-900 -900H2900V{:.1}H-900Z", sy + 1.)} /></clipPath><g clip-path="url(#hel-yta-s)"><g transform={format!("translate({sx:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[0].he_fri(1. - blink(t, &[2.6, 7.3, K_HEL + 0.6, K_HEL + 3.]), g, &p, ctx)}</g></g></g>)
+        let ungar = |kontur: bool| self.djur[0].ungar(t, sx, sy, s * skala, [0., 0.], 0.35, 0., 1. - blink(t, &[3.1, 7.9, K_HEL + 1.1, K_HEL + 3.4]), [g[0], g[1] * s], kontur, ctx);
+        fframes::svgr!(<g>{ringar(t, sx, sy + 2., 0.42 * HOJD[0] * m, 0.9)}{ungar(true)}<clipPath id="hel-yta-s"><path d={format!("M-900 -900H2900V{:.1}H-900Z", sy + 1.)} /></clipPath><g clip-path="url(#hel-yta-s)"><g transform={format!("translate({sx:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[0].he_fri(1. - blink(t, &[2.6, 7.3, K_HEL + 0.6, K_HEL + 3.]), g, &p, ctx)}</g></g>{ungar(false)}</g>)
     }
     /// uttern på magen på sin klippa i vattnet. x: klippans mitt
     fn uttern<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -114,7 +118,7 @@ impl SlutHelsingfors {
     #[allow(clippy::too_many_arguments)]
     fn skeppet<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, h: f64, puff: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(k, x, z); let hp = h * m; let w = hp * BATBILD.1; if sx + w < 0. || sx - w > 1920. { return Svgr::empty(); } let y = sy + 0.004 * m * (1.25 * t).sin();
-        fframes::svgr!(<g><ellipse cx={sx + (0.5 - SKORSTEN[0]) * w} cy={sy + 2.} rx={0.5 * w} ry={0.02 * w} fill="#2F6E8C" opacity="0.3" />{rokpuff(t - puff, sx, y - (1. - SKORSTEN[1]) * hp, hp / 620.)}{fartyget(sx, y, hp, true, ctx)}</g>)
+        fframes::svgr!(<g><ellipse cx={sx + (0.5 - SKORSTEN[0]) * w} cy={sy + 2.} rx={0.5 * w} ry={0.02 * w} fill="#2F6E8C" opacity="0.3" />{roken(t, sx, y - (1. - SKORSTEN[1]) * hp, hp / 620.)}{rokpuff(t - puff, sx, y - (1. - SKORSTEN[1]) * hp, 1.35 * hp / 620.)}{fartyget(sx, y, hp, true, ctx)}</g>)
     }
     /// kyrkan på sin trappa, med låga hus på båda sidor: på land
     fn kyrkbilden<'a>(&self, k: Vec3, x: f64, rita: Svgr<'a>, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -124,15 +128,19 @@ impl SlutHelsingfors {
     /// allt i vattnet i återblicken
     fn vattnet<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let s = |hp: f64| fartyget(0., 0., hp, true, ctx);
+        let (rx, ry, rm) = self.plats(k, self.x[3], ZI[3]); let hp = BAT_M[0] * rm; let rok = roken(t, rx, ry + 0.01 * rm - (1. - SKORSTEN[1]) * hp, hp / 620.);
         let skepp = self.sak_ord(3, t, k, BAT_M[0], BATBILD.1, 0., -0.01, s);
-        fframes::svgr!(<g>{skepp}{self.doppingen(t, k, self.x[0], ctx)}{self.uttern(t, k, self.x[2], ctx)}{self.sak_ord(6, t, k, 0.13, BRYGGA.1, 0., -0.012, |hp| bild(BRYGGA_LITEN, 0., 0., hp, false, ctx))}</g>)
+        fframes::svgr!(<g>{rok}{skepp}{self.doppingen(t, k, self.x[0], ctx)}{self.uttern(t, k, self.x[2], ctx)}{self.sak_ord(6, t, k, 0.13, BRYGGA.1, 0., 0., |hp| bild(BRYGGA_LITEN, 0., 0., hp, false, ctx))}</g>)
     }
+    /// kiosken med kafékvinnan, ställd så att fatet på disken hamnar på ordets plats
+    fn kiosken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let x = self.x[4] + (0.5 * 1662. - FAT[0]) * KIOSK_M / 1341.; let (sx, sy, m) = self.plats(k, x, ZI[4]); if !(-900. ..2820.).contains(&sx) { return Svgr::empty(); } let h = KIOSK_M * m;
+        fframes::svgr!(<g>{skugga(sx, sy, 0.5 * h * BAGERI_LITEN.1, 0.5)}{bild(BAGERI_LITEN, sx, sy, h, false, ctx)}{i_fonstret_med("he-kiosk", t, sx, sy, h, true, false, ctx)}</g>) }
     /// allt på land i återblicken
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let kyrka = self.sak_ord(1, t, k, KYRKA_M, 0.8, 0., 0., |hp| kyrkan(0., 0., hp / 618., true, ctx));
         fframes::svgr!(<g>{self.kyrkbilden(k, self.x[1], kyrka, ctx)}{self.sak(t, k, TUVA, self.x[0] - 0.42, Z, 0.05, false, ctx)}{self.sak(t, k, STENAR, self.x[2] + 0.34, Z, 0.045, false, ctx)}
-            {self.sak(t, k, KLIPPLAG, self.x[4], Z - 0.02, 0.10, false, ctx)}{self.sak_ord(4, t, k, 0.13, PIROGEN_LITEN.1, 0., 0.085, |hp| bild(PIROGEN_LITEN, 0., 0., hp, false, ctx))}
-            {self.sak_ord(5, t, k, 0.62, BJORKEN_LITEN.1, 0.16, 0., |hp| bild(BJORKEN_LITEN, 0., 0., hp, false, ctx))}{self.sak(t, k, TUVA, self.x[5] + 0.17, Z + 0.02, 0.05, false, ctx)}</g>)
+            {self.kiosken(t, k, ctx)}{self.sak_ord(4, t, k, FAT[2] * KIOSK_M / 1341. / PIROGEN_LITEN.1, PIROGEN_LITEN.1, 0., (1341. - FAT[1]) * KIOSK_M / 1341., |hp| bild(PIROGEN_LITEN, 0., 0., hp, false, ctx))}
+            {self.sak_ord(5, t, k, 0.50, BJORKEN_LITEN.1, 0.16, 0., |hp| bild(BJORKEN_LITEN, 0., 0., hp, false, ctx))}{self.sak(t, k, TUVA, self.x[5] + 0.17, Z + 0.02, 0.05, false, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-helsingfors.py) och ljudet

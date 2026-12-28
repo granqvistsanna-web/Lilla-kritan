@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""128, fikapausens tre saker (python3 lager/rita.py): munken ur fat.png utan fat, häcken ur hack.png, och lindbladet ritat i kod som en slät kritform (Flow var spärrat 27/12). -> munk-fika.png, hack-fika.png, lindblad.png, lindblad-fika.png"""
+"""128, fikapausens tre saker (python3 lager/rita.py): munken och kringlan ur Flow-bilderna original/10-munk.jpeg och 11-kringla.jpeg (28/12), och lindbladet ritat i kod som en slät kritform (Flow var spärrat 27/12). -> munk-fika.png och kringla-fika.png (på ståndets tallrik), lindblad.png, lindblad-fika.png"""
 import json
 from pathlib import Path
 import numpy as np
@@ -7,12 +7,18 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; r = np.random.default_rng(128)
 def beskar(im): return im.crop(im.getchannel('A').getbbox())
-def munk():
-    a = np.asarray(Image.open(H / 'fat.png').convert('RGBA')).astype(float); y0 = 420; a = a[:y0, 112:848]; h, w = 44, a.shape[1]          # tallrikens kant ligger på y0
-    b = np.concatenate([a, a[-h:][::-1] * [.95, .93, .9, 1]]); fast = nd.binary_fill_holes(a[..., 3] > 100); rad = np.nonzero(fast[y0 - 6])[0]; xx = np.arange(w); c, hb = (rad[0] + rad[-1]) / 2, (rad[-1] - rad[0]) / 2
-    under = np.array([np.abs(xx - c) < hb * np.sqrt(max(0, 1 - ((i + 6) / (h + 6)) ** 2)) ** 1.0 for i in range(h)]); m = np.concatenate([fast, under]); g = nd.gaussian_filter(np.pad(m.astype(float), 30), 14)[30:-30, 30:-30] > .5; m[-110:] = g[-110:]; b[:, :, :3][m & (b[..., 3] < 200)] = [196, 124, 54]          # rund undersida i stället för den platta mot fatet
-    b[..., 3] = nd.gaussian_filter(nd.binary_opening(m, iterations=3) * 255., 1.); im = beskar(Image.fromarray(b.clip(0, 255).astype(np.uint8))); im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS); im.save(H / 'munk-fika.png', optimize=True); print('munk', im.size)
-def hack(): im = Image.open(H / 'hack.png').convert('RGBA'); im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS); im.save(H / 'hack-fika.png', optimize=True); print('häck', im.size)
+def klipp(fil, hal=0, tat=0):          # en sak på ljusblå slät botten (Flow 28/12): bottnen är det som hänger ihop med kanten, plus hål större än `hal` px. Kanten får färgen inifrån
+    J = np.asarray(Image.open(H / 'original' / fil).convert('RGB')).astype(float); d = np.linalg.norm(J - np.median(np.r_[J[:12].reshape(-1, 3), J[-12:].reshape(-1, 3)], 0), axis=2)
+    lab, n = nd.label(d < 38); yta = nd.sum(np.ones_like(d), lab, range(1, n + 1)); ut = np.isin(lab, [lab[0, 0]] + ([1 + q for q in range(n) if yta[q] > hal] if hal else []))
+    m = nd.binary_opening(~ut, iterations=3); m = lab_storst(m); m = nd.binary_closing(np.pad(m, 60), iterations=tat)[60:-60, 60:-60] if tat else m; inne = nd.binary_erosion(m, iterations=6); m = nd.binary_erosion(m, iterations=2); _, (y, x) = nd.distance_transform_edt(~inne, return_indices=True)
+    rgb = np.where(inne[..., None], J, J[y, x]); im = beskar(Image.fromarray(np.dstack([rgb, np.clip((nd.gaussian_filter(m.astype(float), 1.4) - .5) * 1.8 + .5, 0, 1) * 255]).clip(0, 255).astype(np.uint8)))
+    return im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+def lab_storst(m): lab, n = nd.label(m); return lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1))))
+def pa_fat(fil, ut, bred, ner, **k):          # saken på ståndets tallrik (nedre delen av fat.png), `bred` px av tallrikens 961 och `ner` px ner bakom kanten: samma bild i fikapausen och på disken
+    im = klipp(fil, **k); f = Image.open(H / 'fat.png').convert('RGBA'); t = f.crop((0, 441, f.width, f.height)); m = im.resize((bred, round(bred * im.height / im.width)), Image.LANCZOS)
+    b = Image.new('RGBA', (f.width, m.height - ner + t.height)); b.alpha_composite(m, ((f.width - bred) // 2, 0)); b.alpha_composite(t, (0, m.height - ner)); b.save(H / ut, optimize=True); print(ut, b.size, 'saken', m.size)
+def munk(): pa_fat('10-munk.jpeg', 'munk-fika.png', 690, 16, tat=30)
+def kringla(): pa_fat('11-kringla.jpeg', 'kringla-fika.png', 700, 14, hal=3000)
 def blad(namn='lindblad', botten=(150, 187, 84), morkt=(112, 152, 62), ljust=(206, 224, 140), skaft=(126, 156, 66)):
     r = np.random.default_rng(128); W, h = 900, 1040; q = lambda s: nd.gaussian_filter(r.normal(0, 1, (h, W)), s); korn = q((1.1, 2.2)); korn /= korn.std(); fl = q(38); fl /= fl.std()
     def bez(p, n=60): t = np.linspace(0, 1, n)[:, None]; p = [np.array(v, float) for v in p]; return (1 - t) ** 3 * p[0] + 3 * t * (1 - t) ** 2 * p[1] + 3 * t * t * (1 - t) * p[2] + t ** 3 * p[3]
@@ -30,4 +36,4 @@ def blad(namn='lindblad', botten=(150, 187, 84), morkt=(112, 152, 62), ljust=(20
     kant = np.clip(np.maximum(form, stjalk) * 1.15 - .06 * (korn > 1.2), 0, 1); im = beskar(Image.fromarray(np.dstack([c, kant * 255]).clip(0, 255).astype(np.uint8))); im.save(H / f'{namn}.png', optimize=True)
     if namn != 'lindblad-gront': return          # det gula singlar ner på stenbjörnen; det gröna är fikapausens
     s = beskar(im.rotate(-json.loads((H / 'matt.json').read_text())['BLAD_SNED'], expand=True, resample=Image.BICUBIC)); s.save(H / 'lindblad-fika.png', optimize=True); print('blad', im.size, s.size)
-if __name__ == '__main__': munk(); hack(); blad('lindblad-gront'); blad('lindblad', (240, 200, 66), (214, 164, 44), (252, 232, 150), (186, 140, 48))
+if __name__ == '__main__': munk(); kringla(); blad('lindblad-gront'); blad('lindblad', (240, 200, 66), (214, 164, 44), (252, 232, 150), (186, 140, 48))

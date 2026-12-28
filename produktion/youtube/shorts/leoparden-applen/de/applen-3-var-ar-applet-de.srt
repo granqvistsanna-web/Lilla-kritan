@@ -1,0 +1,20 @@
+1
+00:00:00,660 --> 00:00:03,850
+Huch! Ein Apfel fehlt noch. Wo ist er denn hin?
+
+2
+00:00:08,350 --> 00:00:10,990
+Hilfst du dem Leoparden? Siehst du den Apfel?
+
+3
+00:00:18,790 --> 00:00:20,920
+Da ist er ja! Hinter dem Baum!
+
+4
+00:00:32,920 --> 00:00:34,620
+Rein in den Korb… plopp!
+
+5
+00:00:38,920 --> 00:00:41,060
+Geschafft! Der Korb ist voll!
+

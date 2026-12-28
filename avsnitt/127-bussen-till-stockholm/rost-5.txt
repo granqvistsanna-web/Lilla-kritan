@@ -4,7 +4,7 @@
 51-bavern  [warm] Bävern.
 52-farjan  [warm] Färjan.
 53-kanelbullen  [warm] Kanelbullen.
-54-smultronen  [warm] Smultronen.
+54-dalahasten  [warm] Dalahästen.
 55-och-taget  [warm] Och tåget.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid Stadshuset!
 56b-tre-kronor-av-guld  [amazed] Högst upp sitter tre kronor av guld.

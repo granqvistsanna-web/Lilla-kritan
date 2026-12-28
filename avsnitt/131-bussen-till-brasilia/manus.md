@@ -4,14 +4,31 @@ Sjunde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm, german huvudstad, brazil huvudstad, sydafrika huvudstad"*, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 20.
 
-## LÄGE 2026-12-27 (för en ny session)
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för mangon; sjön är kvar. `rost-*.txt` är redan ändrade (1993 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
+## LÄGE 2026-12-28 (för en ny session)
+
+**Sannas två punkter 28/12:**
+- **Mangon** (*"better drawing"*): kritan ritar frukten, kvisten, två blad med mittnerv, den röda kinden och glansen var för sig, spårat ur bilden. `rit` är 5,6 s (var 4,8).
+- **Sjön** (*"change this"*, Sannas val): en ny bild ur Flow med strand och vass (`lager/original/sjo-v1.jpeg`), en teckning med samma delar, och kapybaran som simmar in i stället för de tre bågarna. Rad 37 är *"Här simmar kapybaran."* `rit` är 6,5 s (var 5,0). Koden: `simmar` i `nalle-flow/fika/src/brasilia.rs`. Återblicken visar samma sjö.
+- Teckningarna görs om med `python3 -W ignore klipp-brasilia.py mango sjo` i `stopp/`. Nyckeln `detalj_bred` i konturfilen gör detaljstrecken smalare än konturen.
+
+**Till röstjobbet 28/12 kl. 23.45:**
+- `FIKA` i `stopp/src/brasilia_vag.rs` är nu `[81.3333, 795.5]` med de uppskattade längderna (var 79,0333). Den ska sättas om med den riktiga rösten som i steg 3 nedan.
+- Rad 37 heter `37-har-simmar-kapybaran`. En fil med den gamla raden (*Över sjön hoppar bron*) ska inte användas.
+- Kapybaran simmar i ca 10 s från `liv_2`, så rad 37 och 38 får bli längre utan att den stannar tvärt. Titta på täta bilder från `liv_2` till att rullgardinen är uppe.
+- Rendera alla delar utan `snabb`, även `fika-brasilia`, `kapybaran` och `slut-brasilia`, som ändrades 28/12.
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Filmen byggs fram till en förhandsvisning utan röst, utan delgodkännanden. Rösten spelas in 28/12. Fråga före krediter, slutrendering, commit och uppladdning.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Tukanen och kapybaran är tagna från förslaget Sydamerika** (resa 13), med fåglarna som landar. Frågan stod i planen och är inte besvarad. Görs Brasilia, så stryks Sydamerika eller får två nya djur (myrsloken och tapiren är kvar).
 - **Katedralen är med, som i planen.** Den är en kyrka, och i Tokyo (129) höll jag tempel utanför. Här är det formen som är saken: vita spetsar som en krona, och glas i blått, grönt och vitt. Vill Sanna hellre slippa en kyrka finns kongressens två vita skålar, en rättvänd och en upp och ner.
-- **Fikapausens sjö hör ihop med bron, inte med kapybaran.** Planens rad *Här badar kapybaran* hade avslöjat stopp 4 i förväg.
+- **Fikapausens sjö: Sanna valde 28/12** en finare sjö med strand och vass, utan bågar, där kapybaran simmar in (*"Här simmar kapybaran."*). Tidigare hoppade bron över sjön. Kapybaran nämns alltså före stopp 4, där Malin sedan frågar *"Vem är det där?"* om ryggen i gräset.
 - **Småfåglarna hoppar ner** på kapybaran från ett vasstrå. Inga fåglar flyger i resorna.
 - **Tukanen äter en liten röd frukt**, inte en mango, som är för stor. Den kastar huvudet bakåt så att frukten rullar ner. Planens kast upp i luften är inte hur tukaner äter (faktakollen 27/12). Mangoträden står längs gatan vid vägen in.
 - **Bron har inget namn i filmen.** Den heter efter en person, och namnet är svårt att säga.
@@ -22,7 +39,10 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **Husen längs gatan är två våningar.** Flow ritade tre, så bottenvåningen är bortklippt och två dörrar är uppflyttade (`lager/klipp.py`). De vita pelarna mellan bågarna når marken.
 - **Brons båge är höjd 1,6 gånger** mot Flows bild, så att den läses som ett hopp.
 - **Kapybaran sitter.** Den ligger lågt bakom gräset med nosen ner, reser sig medan bussen kryper och gräset glider undan, och sitter sedan still med alla fyra tassarna synliga. Den går inte.
-- **Fågeln är en enda bild** med ögat i kod, kopierad till två. De väntar på ett vasstrå, hoppar ner på ryggen, och den andra hoppar vidare till huvudet. Den första flyttar sig bakåt och pickar.
+- **Fågeln är en enda bild** med ögat i kod, kopierad till två. De väntar på ett vasstrå. Den första hoppar ner på ryggen, flyttar sig bakåt och pickar. Den andra hoppar i en enda båge till huvudet, över den första och öronen.
+- **En klunga savannträd döljer katedralen först**, så att bara spetsarna syns när Malin frågar. Den glider undan medan bussen kryper. Solens moln ligger till höger om spetsarna.
+- **Ostbrödet ligger på ett vitt fat med blå rand** i fikapausen, i både teckningen och bilden, som i återblicken. Fatet läggs dit av `stopp/klipp-brasilia.py` (`pa_fat`).
+- **I återblicken ligger vattnet under bron som en platt damm på marken.** Sjön är samma bild som i fikapausen (28/12), och katedralen syns liten långt bort på sitt ord. Den växer sedan tills bussen är framme.
 - **Tukanen** hoppar ut ur bladen i två hopp, tar en röd frukt på kvisten framför sig och kastar huvudet bakåt. Näbben är två halvor, och frukten rullar mellan dem.
 - **Bron** är en båge och en brobana. Halva bågen ligger framför brobanan och halva bakom, åt växelvis håll. Vajrar, pelare och spegelbild ritas i kod.
 - **Katedralen och bron har var sitt klipp till utsidan** (rad 14 och 21). Glaset tänds i blått, grönt och vitt på orden i rad 15.
@@ -34,7 +54,11 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Förhandsvisningen utan röst: INTE byggd och kontrollerad än** (27/12 kl. 19.15). Delarna renderas nu. Så länge den här raden står: dela bara tagningarna efter inspelningen (steg 1 och 2 nedan), bygg och rendera ingenting.
+**Förhandsvisningen utan röst: BYGGD OCH KONTROLLERAD** (27/12 kl. 21.50, med fat under ostbrödet). Filmen är `film/avsnitt-131-forhandsvisning-text.mp4`: 298,8 s (4 min 59 s) i halv upplösning, med Malins rader som text i bild. Den ligger på feedbacksidan som kort 131 med status `granska` (Sanna bad 27/12 kl. 21.38, via huvudsessionen, att få granska filmen utan röst). Efter inspelningen görs alla stegen nedan.
+
+**Det här är kollat:** varje del i kontaktark, täta bilder runt frukten i näbben, fåglarnas hopp och pickande, kapybaran som reser sig och träden som glider undan från katedralen, sista mot första bilden i alla sex skarvar, `qa-film.sh` (tomt efter kolon, utom den svarta sekunden mellan slutet och outrot, som Paris, Köpenhamn och Tokyo också har) och `prompt.py --lista`.
+
+**Det här är inte kollat:** ingen har lyssnat på ljudet, bara whisper har gått igenom djurljuden. Bilden är bara sedd i halv upplösning. Med den riktiga rösten flyttar sig alla tider, så de täta bilderna behöver göras om då. Miniatyren är inte gjord.
 
 **Rösten:** den schemalagda körningen `130-132-malin-28-dec` (28/12 kl. 23.45) tar hand om tagningarna, som spelas in av `python3 produktion/youtube/inspelning-2026-12-28/alla.py kor`: `rost-1.txt` … `rost-5.txt` en gång var (1 995 tecken) till `produktion/ljud-original/roster/bussen-till-brasilia/tagning-1.mp3` … `tagning-5.mp3`. Spela inte in något för hand och **ändra inte `rost-*.txt`**. En omtagning kräver ett nytt ja från Sanna.
 
@@ -54,7 +78,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **Delarna:** `bash ../../../verktyg/rendera-plats.sh bash rendera-brasilia.sh [snabb] [delar]`. `tider` i stället för delar skriver bara tiderna.
 - **Ihop:** `bash ../../../verktyg/rendera-plats.sh bash satt-ihop-brasilia.sh` med rösten, eller `… satt-ihop-brasilia.sh text` med Malins rader som text i bild.
 - **Titta på** kapybarans stopp, vattnet (palmer, udden under brons högra ände och stranden ska stå på mark) och skarven mellan vägen in och tukanen (inget får dyka upp, Tokyos fel 27/12).
-- **Kortet före rösten:** `python3 verktyg/feedback.py video 131 <filmen> --namn "131 Bussen till Brasilia"` och direkt efter `python3 verktyg/feedback.py status pagar 131` (Sanna 27/12: *"behöver malin lines first"*).
+- **Kortet före rösten:** `python3 verktyg/feedback.py video 131 <filmen> --namn "131 Bussen till Brasilia"` med `--status granska` (Sanna 27/12 kl. 21.38 vill granska det som finns, även utan röst; tidigare samma dag låg det som `pagar`).
 
 ## Status
 
@@ -64,8 +88,8 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 | 2 · Lager, djur och saker | klart 27/12: tukanen, kapybaran, fågeln, alla lager och fikapausens saker. Ligger i `lager/` och `dockor/`, och sedan 27/12 i `stopp/media-b/` | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | spelas in 28/12, körningen `130-132-malin-28-dec` | `rost-*.txt` |
-| 5 · Ljud | djurljuden och vattnet klara 27/12, inga ord enligt whisper, ingen har lyssnat. Mixen är skriven men inte körd: den behöver tiderna ur bygget | [`ljud/README.md`](ljud/README.md), `produktion/kritans-resa/nalle-flow/ljud/bygg-brasilia.py` |
-| 6 · Förhandsvisning | på gång 27/12: kapybarans stopp är provrenderat och rättat, de andra delarna renderas, inget är ihopsatt | `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
+| 5 · Ljud | klart 27/12 för förhandsvisningen: djurljuden, vattnet och mixen. Inga ord enligt whisper, **ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `produktion/kritans-resa/nalle-flow/ljud/bygg-brasilia.py` |
+| 6 · Förhandsvisning | utan röst klar 27/12, 298,8 s, kort 131 som `granska`. Med röst efter 28/12 | `film/avsnitt-131-forhandsvisning-text.mp4`, `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
 
 ## Kort
 
@@ -77,7 +101,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan, och vägen längs sjön) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | tukanen, katedralen, bron, kapybaran |
-| **Fikapausens saker (3)** | ostbrödet (hur det känns), mangon (vad som växer), sjön (var bron är) |
+| **Fikapausens saker (3)** | ostbrödet (hur det känns), mangon (vad som växer), sjön (var kapybaran simmar) |
 | **Stora ögonblicket** | kapybaran sitter alldeles still, och en liten fågel hoppar upp på ryggen. Och en på huvudet |
 | **Kärna** | Den som sitter stilla får kompisar |
 | **Barnet övar på** | fyra nya ord, stor och lätt, på ryggen och på huvudet, och att sitta still |
@@ -192,16 +216,16 @@ Bron är tom, utan bilar. Ingen kapybara och inget gräs vid stranden syns här.
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | brödet fylls i, gyllene | 30 *Ett ostbröd!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | en liten ångslinga stiger. Nallen luktar och slickar sig om munnen | 31 *Ostbrödet är varmt och mjukt.* | `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar mangon: en rundad frukt på en kvist med två blad, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| **lila rullgardin**, kritan ritar mangon: först den runda, lite sneda frukten, sedan kvisten, två blad med mittnerv och den röda kinden, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | mangon fylls i, gul och röd | 33 *En mango!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | mangon gungar på sin kvist | 34 *Mangon växer på träden längs gatan.* | `nalle-wow-2` (−8,6) |
-| **ljusblå rullgardin**, kritan ritar sjön: en lång, rundad vattenyta med en liten strand, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| **ljusblå rullgardin**, kritan ritar sjön: stranden, vattnet, vassen med fyra bruna kolvar, två stenar, en grästuva och tre vågor, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | sjön fylls i | 36 *En sjö!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **tre små vita bågar ritas över sjön**, hopp, hopp, hopp | efter den tredje: 37 *Över sjön hoppar bron.* | tre mjuka `pop` |
+| **kapybaran simmar in** från höger, fram bakom grästuvan, lugnt åt vänster med vattenlinjen under munnen | 2,45 s in, när hela kapybaran syns: 37 *Här simmar kapybaran.* | vattnet som kluckar (`klucka-1`), lågt |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
-Kapybaran och fåglarna varken syns eller nämns i pausen. Ingen gul rullgardin.
+Kapybaran simmar i sjön i pausen (Sanna 28/12). Fåglarna varken syns eller nämns. Ingen gul rullgardin.
 
 ### Stopp 4, kapybaran, det stora ögonblicket, `rost-4`
 
@@ -259,7 +283,7 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 | 19–21 | bron har tre bågar som går snett över brobanan, ritade efter en sten som studsar över vattnet | Wikipedia, Money Times |
 | 31 | ostbrödet äts varmt och är mjukt och segt inuti | Wikipedia om pão de queijo (att det äts varmt står bara i sökträffar) |
 | 34 | mangoträd står längs gator och i parker i Brasilia | stadens nyhetsbyrå Agência Brasília |
-| 41 | kapybaror bor längs sjöns stränder i Brasilia | Correio Braziliense 2023: på en fjärdedel av stranden |
+| 37, 41 | kapybaror bor längs sjöns stränder i Brasilia | Correio Braziliense 2023: på en fjärdedel av stranden |
 | 42–44 | småfåglar sitter på kapybaror och plockar flugor och fästingar. Fågeln i bilden är en liten tyrann med gul mage | Wikipedia om arten, en studie i Papéis Avulsos de Zoologia. Ingen studie från just Brasilia |
 | bilden | de gula träden blommar utan blad i juli–september, och mangon är mogen i november–januari | Jornal de Brasília, Correio Braziliense. Bilden blandar alltså två årstider, se Mina val |
 
@@ -277,13 +301,14 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 - Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - En sann sak vid varje stopp, se tabellen. ✅
-- Kapybaran avslöjas inte före stopp 4: fikapausens sjö har bron, inte kapybaran. Katedralen syns i introt, vid stopp 2 och i slutet. ✅
+- Kapybaran syns och nämns i fikapausens sjö före stopp 4, efter Sannas val 28/12. ⚠️ Katedralen syns i introt, vid stopp 2 och i slutet. ✅
 - Tukanen och kapybaran har inte varit med i någon byggd resa. De står i förslaget Sydamerika (resa 13), som då ändras. ⚠️
 - Fikapausens tre saker har glidit förbi utan namn: bröden i fönstret och mangoträden vid vägen in, sjön vid stopp 3. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger, ingen text på husen. ✅
 - Malin efter handlingen: 07 när frukten är nere, 15 kommer 0,6 s in, 20 när den tredje bågen är inne, 42 och 43 kommer 0,8 s in. ✅
 - Fötterna syns: kapybaran sitter med tassarna framför sig. ✅
 - Räkningen stämmer med bilden: tre bågar syns när Malin säger tre. ✅
-- Namnen: tukanen fyra gånger (06, 07, 10, 49), kapybaran fyra (41, 45, 46, 52). ✅
+- Namnen: tukanen fyra gånger (06, 07, 10, 49), kapybaran fem (37, 41, 45, 46, 52), en mer än receptets fyra efter Sannas val 28/12. ⚠️
 - I samma mix som Tokyo (129), som har en liten röd bro i fikapausen. Här är bron stor och vit och ett eget stopp. Ordet *bron* kommer i båda återblickarna.
-- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt frukten vid näbben, fåglarnas fötter på pälsen och bågarna mot brobanan.
+- **I bild (27/12):** frukten hålls i näbbens spets och rullar mellan näbbhalvorna, aldrig genom dem. Fåglarnas fötter står på pälsen. Bågarna går över och bakom brobanan åt växelvis håll. Bron, palmerna och husen står på mark. Ingen kapybara och inget högt gräs syns vid stopp 3. Skarvarna är rena. ✅
+- **Inte kollat:** hur det låter, och tiderna med den riktiga rösten.

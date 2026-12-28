@@ -1,0 +1,20 @@
+1
+00:00:00,970 --> 00:00:03,570
+Ein Hocker! Bitte schön, kleiner Leopard.
+
+2
+00:00:06,970 --> 00:00:08,370
+Danke, lieber Malstift!
+
+3
+00:00:12,370 --> 00:00:14,380
+Rauf auf den Hocker! Hopp, hopp!
+
+4
+00:00:19,520 --> 00:00:22,710
+Erst mal ein Apfel. Rein in den Korb… plopp!
+
+5
+00:00:31,770 --> 00:00:34,460
+Und noch einer. Rein in den Korb… plopp!
+

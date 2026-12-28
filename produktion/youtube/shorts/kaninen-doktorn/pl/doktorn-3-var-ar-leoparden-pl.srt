@@ -1,0 +1,24 @@
+1
+00:00:00,950 --> 00:00:02,900
+Ojej! Gdzie jest lamparcik?
+
+2
+00:00:07,000 --> 00:00:08,910
+Hmm… gdzie on się schował?
+
+3
+00:00:13,010 --> 00:00:15,600
+Pomożesz króliczkowi? Widzisz lamparcika?
+
+4
+00:00:21,500 --> 00:00:23,250
+Jest! Za schodkami!
+
+5
+00:00:28,050 --> 00:00:29,670
+Tu jesteś, lamparciku!
+
+6
+00:00:33,570 --> 00:00:35,470
+Patrz! Kredka znowu rysuje.
+

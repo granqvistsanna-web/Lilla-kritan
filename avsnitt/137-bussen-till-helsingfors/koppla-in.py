@@ -13,7 +13,8 @@ def bort(s, gammal, ny, namn):
     return s.replace(nytt + kvar[:k], kvar[:k])
 def ur(s, par, namn):
     for gammal, ny in reversed(par): s = bort(s, gammal, ny, namn)
-    assert not re.search(r'[Hh]elsingfors|\bhelf\b', s), (namn, 'rader kvar'); return s
+    # introts gemensamma lista över städerna i norr (HEMMA_SYD) har alltid med Helsingfors
+    assert not [r for r in s.splitlines() if re.search(r'[Hh]elsingfors|\bhelf\b', r) and 'HEMMA_SYD' not in r], (namn, 'rader kvar'); return s
 def fil(namn, *par):
     f = R / namn; s = f.read_text(); inne = 'helsingfors' in s
     if '--ur' in sys.argv:

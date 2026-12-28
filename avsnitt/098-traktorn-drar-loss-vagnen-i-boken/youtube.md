@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 098 Traktorn drar loss vagnen
 
-Fil: `film/avsnitt-098.mp4` (2:20). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raderna ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+Fil: `film/avsnitt-098.mp4` (2:20). Miniatyr: förslag 27/12 i `thumbnail/` (`miniatyr-strimma.png`, engelsk `miniatyr-strimma-en.png`), väntar på Sannas ja. Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur manuset. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
 

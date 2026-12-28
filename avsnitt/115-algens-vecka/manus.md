@@ -10,10 +10,19 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 |---|---|---|
 | 1 · Manus | ✅ **version 2 godkänd av Sanna 2026-12-24** (*"Godkänn version 2"*): den typiska veckan, med ordningsfrågan och arkets frågor. Förslagen under *Öppet* gäller tills Sanna säger annat. Version 1, med 109:s sysslor, godkändes samma dag (*"Godkänn manuset"*) och ligger i [`aldre/`](aldre/manus-1.md). Slingan, meningen, de fasta replikerna och arket är oförändrade; sysslorna, sakerna och 10 av de 53 replikerna är nya | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Stillbild och saker | 🟡 **visas för Sanna.** Väggarna: 2026-12-24 *"i like it"* (riktningen, version 1:s sysslor). Pannkakorna är klara (`rekvisita/pannkakor.md`). Kontaktarket visar version 2:s sysslor, märket mot sin egen vägg, väggens överkant, den blå filten mot den blå väggen och papperet med hjärtat (ett förslag ritat i kod, inte i `rekvisita/`) | [`produktion/veckodagar/stillbild/v2.jpg`](../../produktion/veckodagar/stillbild/v2.jpg) (`node produktion/veckodagar/stillbild/bygg.mjs --v2`) |
-| 3 · Röst | 🟡 godkänd att spelas in 2026-12-28 (Sanna 2026-12-25: *"Yes, record 115"*), en tagning, 70 rader och 2 021 tecken enligt `alla.py`, med berättelsens åtta repliker (godkända 2026-12-26: *"Godkänn replikerna"*), i kön `produktion/youtube/inspelning-2026-12-28/alla.py` | [`rost.txt`](rost.txt) |
+| 3 · Röst | 🟡 godkänd att spelas in 2026-12-28 (Sanna 2026-12-25: *"Yes, record 115"*), en tagning, **71 rader** (Sannas fredag 2026-12-28; 70 rader och 2 021 tecken före det) enligt `alla.py`, med berättelsens åtta repliker (godkända 2026-12-26: *"Godkänn replikerna"*), i kön `produktion/youtube/inspelning-2026-12-28/alla.py` | [`rost.txt`](rost.txt) |
 | 4 · Ljud | 🟡 alla ljud ligger i förhandsvisningen. Penseln mot papperet kommer från Freesound (`assets/ljud/effekter/pensel/`, **CC BY 4.0**, ska stå i YouTube-texten: *Brush Strokes on a Canvas by ChamoneSteyn (freesound.org), CC BY 4.0*). Ingen har lyssnat för den här filmen | *Rader* nedan, `ljud()` i `fframes/src/veckan.rs` |
 | 5 · Animatik | 🟡 replikernas tider är uppskattade ur textlängden tills rösten finns. `node fframes/bygg-rader.mjs` tar de riktiga längderna när filerna ligger i `assets/ljud/roster/algens-vecka/` och `veckodagar/` | [`fframes/src/rader.json`](fframes/src/rader.json) |
 | 6 · Scenen | 🟡 **sjätte förhandsvisningen 2026-12-26, väntar på Sanna**: berättelsen (en mening i älgens svar varje dag, replikerna godkända) och **kaninen och lammet vid krokarna på måndagen**, se *Berättelsen 2026-12-26*, 5:21. Före den, femte förhandsvisningen samma dag: färgburken med penseln i (i stället för målarhinken), se *Feedback 2026-12-26*. Före den, fjärde förhandsvisningen samma dag: målarhinken, sandlådan på golvet och märkena med bara saken. Före den, tredje förhandsvisningen 2026-12-25 kväll: omarbetad efter *"polish this video and make it better. look at story and learning of weekdays. maybe walking sequence is too long? or it will be filled with talk?"* och *"the end song is boring and not very balanced composition"*, se *Omarbetningen 2026-12-25*. Utan röst (replikerna står som text), med sången och effekterna. Ligger under Att granska på feedbacksidan som 115. Ingen slutrendering | [`fframes/`](fframes/), `film/algens-vecka-snabb.mp4`, `film/algens-vecka-snabb-text.mp4` |
+
+## Feedback 2026-12-28
+
+| Tid (förhandsvisning 7) | Sanna | Ändrat |
+|---|---|---|
+| 2:07 | *"polish arm holding pannkaka"* | armen sitter fast i axeln och vrids bara; klöven tar pannkakan i änden närmast älgen, och pannkakan räcker själv till munnen. Mellan tuggorna ligger den framför magen i samma klöv |
+| 2:44 | *"frdag kan också vara sätta på en radio och dansa"* | Sannas val samma dag: **först radio och dans, sedan filten**. Nya repliker 27t, 29, 30 och 30m i `rost.txt` (71 rader). Fredagens märke är radion överallt |
+| 5:00 | *"polish gap between foam and bathtub in sticker lördag"* | skummet i märket ligger över karets kant. I lördagens scen fanns ingen glipa |
+| 5:12 | *"maybe more animals in second verse to make it more fun"* | kaninen och lammet springer in på *"Sju små märken på en rad"* och dansar med. När veckan sjungs en gång till hoppar älgen måndag–onsdag, kaninen torsdag och fredag, lammet lördag och söndag. Fortfarande tre figurer. Sången är oförändrad |
 
 ## Kort
 
@@ -23,12 +32,12 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | **YouTube-titel (förslag)** | *Veckans dagar för små barn \| Älgens vecka \| Lilla Kritan* |
 | **Figurer (3)** | **älgen** ([`algen-ella`](../../karaktarer/algen-ella.md)) bär filmen, **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) gräver i sandlådan på onsdagen, och **kaninen och lammet** ([`lammet-ludde`](../../karaktarer/lammet-ludde.md)) står vid krokarna på måndagen (Sanna 2026-12-26) |
 | **Plats (1)** | remsan med sju väggar och benvitt golv `#FAF8F2`. Papper utan vägg före måndagen och ovanför väggarna |
-| **Dagarna (7)** | måndag går till förskolan, tisdag målar, onsdag gräver, torsdag äter pannkakor, fredag myser, lördag badar, söndag vilar |
+| **Dagarna (7)** | måndag går till förskolan, tisdag målar, onsdag gräver, torsdag äter pannkakor, fredag dansar (och myser sedan under filten), lördag badar, söndag vilar |
 | **Meningen** | *"På [dag] [gör] älgen [saken]."*, samma form alla sju dagarna |
 | **Felgissningar (2)** | *Målar älgen?* (gräver), *Äter älgen?* (badar). Båda felorden har filmen redan haft |
-| **Klistermärken (7)** | **dagens sak, stor och ensam** på en rund platta i dagens väggfärg, utan älgen (Sanna 2026-12-26: *"no elk in every sticker, focus on thing"*): ryggsäcken, papperet med hjärtat och penseln, spaden i sandhögen, pannkakorna, filten, badkaret med ankan, kudden. Förut älgen i dagens handling |
+| **Klistermärken (7)** | **dagens sak, stor och ensam** på en rund platta i dagens väggfärg, utan älgen (Sanna 2026-12-26: *"no elk in every sticker, focus on thing"*): ryggsäcken, papperet med hjärtat och penseln, spaden i sandhögen, pannkakorna, radion (filten före 2026-12-28), badkaret med ankan, kudden. Förut älgen i dagens handling |
 | **Musik** | `gissa-glad-plockig` på 0,2 som i 109, halverad på söndagen, tyst under sången. **Ny:** veckosången `det-blir-sju` (38 s, Sanna gjorde den i Suno 2026-12-24) sist på arket |
-| **Längd** | 5:21 i förhandsvisningen med berättelsen och kompisarna på måndagen (5:05 utan dem), varav sången 38 s, före prenumerera-kortet och outrot. 70 godkända repliker (de sex upptäcktsreplikerna godkända 2026-12-25 kväll, berättelsens åtta 2026-12-26, varav söndagens ersätter rad 43). Räknas om ur röstfilerna |
+| **Längd** | 5:26 med fredagens radio (2026-12-28); 5:21 i förhandsvisningen med berättelsen och kompisarna på måndagen (5:05 utan dem), varav sången 38 s, före prenumerera-kortet och outrot. 71 repliker (de sex upptäcktsreplikerna godkända 2026-12-25 kväll, berättelsens åtta 2026-12-26, varav söndagens ersätter rad 43). Räknas om ur röstfilerna |
 
 ## Varför de här sysslorna
 
@@ -38,7 +47,7 @@ Idé: Sanna 2026-12-24 (*"plan learning weekdays recept"*, *"lets have similar s
 | tisdag | målar | en vanlig dag med pyssel |
 | onsdag | gräver med kaninen | mitt i veckan, leker med en kompis |
 | torsdag | äter pannkakor | pannkakor på torsdagar |
-| fredag | myser under filten | fredagsmys |
+| fredag | dansar till radion, myser sedan under filten | fredagsmys (Sanna 2026-12-28: *"frdag kan också vara sätta på en radio och dansa"*, hon valde först radio och dans, sedan filten) |
 | lördag | badar | lördag kommer av *lögardag*, baddagen |
 | söndag | vilar | vilodagen |
 
@@ -52,7 +61,7 @@ Lördagsgodis är valt bort: filmen är för barn på 1–4 år.
 | tisdag | korall `#F07A5F` | ett vitt papper på väggen och, på golvet under det, **färgburken** med röd färg: en låg turkos plastburk som förskolans färgburkar, med penseln stående i (Sanna 2026-12-26: *"add paintbucket"*, *"put the brush in the bucket"*, *"bucket more like colouring tub for preschool paint"*) | `pensel` (röd färg); papperet, hjärtat och burken i kod (`burken()` i `video.rs`) | **ny:** målar (penseln i handen, tre drag) |
 | onsdag | grön `#5DB85C` | den låga sandlådan, spaden, kaninen. Lådan ligger på golvet: bilden är hoptryckt på höjden så att sandens bakre kant ligger vid golvets kant mot väggen (`LADTOPP`, `LADHOJD`) | `sandlada-lag`, `spade` | `grava` (109) |
 | torsdag | teal `#2A8C7A` | pallen med tallriken och pannkakorna | `pall`, `tallrik`; `pannkakor` (traven och den rullade i klöven, Sannas bilder 2026-12-24) | `apple` (109) med pannkakan i stället för äpplet |
-| fredag | blå `#3F6EA6` | yllefilten, hopvikt på golvet | `yllefilt` (hopvikt och utbredd) | `sitter` (finns); **ny:** drar upp filten |
+| fredag | blå `#3F6EA6` | radion på pallen, yllefilten hopvikt på golvet bredvid | `radio` (027), `pall`, `yllefilt` | **ny:** vrider på ratten, dansar i takt till radion (`gunga()`), drar upp filten |
 | lördag | lila `#8A6BBE` | badkaret med badankan | `badkar-bla-kran`, `badanka` (som 112) | `bada` och `skum` (finns i riggen); kliver i över kanten som i 112 |
 | söndag | röd `#D9534A` | golvkudden | `rekvisita/golvkudde` | gäspar, lägger sig på sidan (109 rad 39–48) |
 
@@ -104,12 +113,14 @@ Handlingen kommer alltid före Malins replik. Namnet på väggen tonas bort när
 | 25 | Närbild mulen, sista tuggan. Traven på tallriken har blivit lägre | På torsdag äter älgen pannkakor. | `mums-5` |
 | | Svar: älgen klappar sig på magen | | `brum-gullig-4` |
 | 26 | Älgen går åt höger. Nästa färg tittar fram i bildens högerkant. **Paus 2 s** | Efter torsdag kommer … | `steg` |
-| **Fredag · myser** | | | |
+| **Fredag · dansar** | | | |
 | 27 | Skarven glider genom bilden, teal ut, blått in, och svaret kommer med färgen. Älgen stannar framför den blå väggen. *Fredag* skrivs på väggen | Fredag! | `krita-ritar` |
-| 28 | Älgen ser filten, går dit, sätter sig med klövarna framåt och drar upp filten till hakan. Den suckar nöjt och vaggar lite. Gisspaus | Vad gör älgen på fredag? | `steg`, `landa-mjuk`, `prassel-tyg` |
-| 29 | Halvnära. Märket *fredag* | Jag vet! Myser! | `pop` |
-| 30 | Närbild ansiktet över filtkanten, ögonen halvslutna, kinderna rosa | På fredag myser älgen under filten. | `brum-gullig-2b` |
-| | Svar: älgen kryper ihop lite till, klövarna sticker fram under filten | | `brum-gullig-4` |
+| 27t **ny** | Älgen går mot radion, som står på en pall. Filten ligger hopvikt på golvet bredvid (inne i rad 28) | Titta, en radio! | `steg` |
+| 28 | Älgen vrider på den röda ratten, radion spelar och noterna stiger. Hon tar tre danssteg åt vänster på slagen och dansar i takt. Gisspaus | Vad gör älgen på fredag? | `lampa-klick-2`, `stada-radion` ur radion (bädden är tyst så länge) |
+| 29 **ny text** | Halvnära, älgen dansar. Märket *fredag* (radion) | Jag vet! Dansar! | `pop`, radion |
+| 30 **ny text** | Helbild, dansen fortsätter, armarna är nere fyra slag och uppe fyra slag | På fredag dansar älgen till musiken. | radion |
+| 30m **ny** | Klipp: älgen sitter och drar upp filten till hakan. Närbild ansiktet över filtkanten, hon blundar. Radion spelar lågt | Sedan myser älgen under filten. | `prassel-tyg`, `brum-gullig-2b` |
+| 30s | Svar: älgen kryper ihop lite till, klövarna sticker fram under filten | Veckan på förskolan är slut. Nu är det helg! | `brum-gullig-4` |
 | 31 | Älgen viker undan filten, reser sig och går åt höger. Nästa färg tittar fram i bildens högerkant. **Paus 2 s** | Efter fredag kommer … | `prassel-tyg`, `steg` |
 | **Lördag · badar** | | | |
 | 32 | Skarven glider genom bilden, blått ut, lila in, och svaret kommer med färgen. Älgen stannar framför den lila väggen. *Lördag* skrivs på väggen | Lördag! | `krita-ritar` |
@@ -149,7 +160,7 @@ Sanna: *"polish this video and make it better. look at story and learning of wee
 |---|---|---|
 | **Kortare väg till nästa dag** | älgen stannar framför dagens namn 2,0–3,4 s in i namnraden i stället för 4,5 (`ANK` i `veckan.rs`, `NAMN` i `bygg-rader.mjs`), så kort som går utan att nästa vägg syns i förväg (provet `nasta_vagg_gomd`). Nästa färg tittar fram redan medan Malin frågar *"Efter onsdag kommer …"*, och svaret kommer direkt efter pausen. Måndagen är orörd (väggen får inte synas bakom titeln). 12 s kortare, inga repliker rörda | byggt |
 | **Namnet står kvar** tills älgen går mot saken (förut tonades det bort medan hon stod kvar) | `namnet()` | byggt |
-| **En replik när älgen ser saken** | sex nya, korta rader i tystnaden på väg till saken, som onsdagens *"Titta, kaninen!"* redan gör: *Titta, en ryggsäck!* (rad 04), *Titta, en pensel!* (09), *Mmm, pannkakor!* (23), *Åh, en filt!* (28), *Titta, ett badkar!* (33), *Åh, en kudde.* (40). Saken får sitt ord, barnet får en ledtråd till gissningen och det längsta tysta stycket blir ca 3 s. De flyttar inga tider | **godkända av Sanna 2026-12-25 kväll** (*"Ja, spela in dem"*). De ligger i `rost.txt` (som `03t`, `08t`, `22t`, `27t`, `32t`, `39t`, efter dagens namn) och spelas in med resten 28/12 |
+| **En replik när älgen ser saken** | sex nya, korta rader i tystnaden på väg till saken, som onsdagens *"Titta, kaninen!"* redan gör: *Titta, en ryggsäck!* (rad 04), *Titta, en pensel!* (09), *Mmm, pannkakor!* (23), *Åh, en filt!* (28, sedan 2026-12-28 *Titta, en radio!*), *Titta, ett badkar!* (33), *Åh, en kudde.* (40). Saken får sitt ord, barnet får en ledtråd till gissningen och det längsta tysta stycket blir ca 3 s. De flyttar inga tider | **godkända av Sanna 2026-12-25 kväll** (*"Ja, spela in dem"*). De ligger i `rost.txt` (som `03t`, `08t`, `22t`, `27t`, `32t`, `39t`, efter dagens namn) och spelas in med resten 28/12 |
 | **Sången på veckoremsan** | se raden *Sången* ovan. Dagarnas ordning syns som sju remsor bredvid varandra, älgen går åt höger genom veckan som i filmen, och efter söndagen kommer måndagen | byggt, `remsan()` i `veckan.rs` och `video.rs` |
 | **Hej då med hela veckan i bild** | älgen vinkar från söndagen, märkena och namnen står kvar | byggt |
 

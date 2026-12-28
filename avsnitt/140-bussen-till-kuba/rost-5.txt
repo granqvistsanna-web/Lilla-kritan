@@ -1,0 +1,14 @@
+48-vad-mycket-vi-har-sett  [amazed] Oj, vad mycket vi har sett!
+49-sjokon  [warm] Sjökon.
+50-bilen  [warm] Bilen.
+51-bergen  [warm] Bergen.
+52-kolibrin  [warm] Kolibrin.
+53-chipsen  [warm] Chipsen.
+54-palmen  [warm] Palmen.
+55-och-sjograset  [warm] Och sjögräset.
+56-bussen-ar-framme  [happy] Nu är bussen framme, vid de runda bergen!
+57-tack-bussen  [warm] Tack, bussen!
+58-vilken-fin-resa  [warm] Åh, vilken fin resa!
+59-da-sager-vi-hej-da  [warm] Då säger vi hej då.
+60-hej-da-kuba  [happy] Hej då, Kuba!
+61-hej-da-nallen  [warm] Och hej då, nallen! Vi ses!

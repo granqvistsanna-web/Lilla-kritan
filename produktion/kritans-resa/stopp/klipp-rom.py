@@ -17,6 +17,9 @@ def spara(im, h, ut):
     im.save(M / ut, optimize=True); return im
 def lager(namn, im, h, const): im = spara(im, h, f'rom-{namn}.png'); BILD[const] = (f'rom-{namn}.png', im.width / im.height); return im
 oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
+def tata(im):          # små hål mellan bladen får bladens färg, annars syns bakgrunden som ljusa fläckar
+    a = np.asarray(im).copy(); tat = a[..., 3] > 128; hal = nd.binary_dilation(nd.binary_fill_holes(tat) & ~tat, iterations=4); i = nd.distance_transform_edt(hal | ~tat, return_distances=False, return_indices=True)
+    fyll = nd.gaussian_filter(a[i[0], i[1], :3].astype(float), (2, 2, 0)); a[hal, :3] = fyll[hal]; a[hal, 3] = 255; return Image.fromarray(a)
 DETALJER = json.loads((H / 'rom-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, höjden i px, konstanten, höjden på en liten kopia)
 LAGER = (('hus-1', 460, 'HUS1', 0), ('vagg-glass', 520, 'GLASHUS', 0), ('hus-3', 440, 'HUS3', 0), ('hoga-vagg', 960, 'HOGA_HUS', 0), ('vagg-tak', 1080, 'TAKVAGG', 0), ('vagg-bo', 330, 'BO', 0),
@@ -25,7 +28,7 @@ LAGER = (('hus-1', 460, 'HUS1', 0), ('vagg-glass', 520, 'GLASHUS', 0), ('hus-3',
 def main():
     M.mkdir(exist_ok=True)
     for n, h, c, liten in LAGER:
-        im = oppna(n); lager(n, im, h, c)
+        im = tata(oppna(n)) if n == 'gren' else oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'rom.jpg').resize(matt, Image.LANCZOS); im.save(M / 'rom.jpg', quality=93); print('rom.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}

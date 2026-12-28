@@ -4,7 +4,7 @@
 51-glasogonfageln  [warm] Glasögonfågeln.
 52-korsbarstraden  [warm] Körsbärsträden.
 53-risbollen  [warm] Risbollen.
-54-tallen  [warm] Tallen.
+54-solfjadern  [warm] Solfjädern.
 55-och-bron  [warm] Och bron.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid de röda lyktorna!
 57-tack-bussen  [warm] Tack, bussen!

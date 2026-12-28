@@ -2,7 +2,7 @@
 //! (../../nalle-flow/fika, PLATS=berlin). Vägen in: STOPP=vagen-in-berlin, GLID=1.
 use crate::{berlin::*, berlin_matt::*, StoppFilm, HEIGHT, WIDTH};
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
-use kresa_utsidan::{Lager, Sak, VagenIn};
+use kresa_utsidan::{Lager, Sak, VagenIn, K0, K1};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
 pub const FIKA: [f64; 2] = [79.93333333333334, 795.4999925926003];
@@ -44,19 +44,36 @@ impl Video for Berlin {
     }
 }
 
-/// vägen in utifrån: två gatlyktor och lindar på rad på den grå gatan; husraden ligger redan i landskapet (`gata`). Inga djur, inga skenor och ingen port
-const UTE: Lager = Lager { bakgrund: "berlin.jpg",
-    saker: &[Sak { fil: LYKTA.0, bh: LYKTA.1, x: 330., y: 842., h: 470. }, Sak { fil: LYKTA.0, bh: LYKTA.1, x: 1660., y: 842., h: 470. }, Sak { fil: LIND.0, bh: LIND.1, x: 1400., y: 840., h: 450. }, Sak { fil: LIND_LAGT.0, bh: LIND_LAGT.1, x: 700., y: 838., h: 400. }],
-    tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+/// vägen in utifrån: lyktorna och linden är fönstrets egna (`ute_saker`), husraden med sina träd ligger i landskapet (`gata`). Inga djur, inga skenor och ingen port
+const UTE: Lager = Lager { bakgrund: "berlin.jpg", saker: &[], tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+/// bussen står på samma plats i landskapet som i fönsterbilden när kameran åkt in: utsidans klocka + 6,6 (som helsingfors_vag.rs)
+const UTE_KLOCKA: f64 = 6.6;
+/// provets klocka när vägen in slutar och sparvens stopp börjar
+const KLIPP: f64 = 21.2;
+/// samma lyktor och lind som i fönstret (`vagen(Sparv)`), räknade baklänges till den plats de har när glidet genom bussen börjar, som `ute_saker` i helsingfors_vag.rs.
+/// Då står landskapet still i skarven (Sanna 28/12: "polish transition so bg dont jump")
+fn ute_saker() -> &'static [Sak] {
+    let s = kresa_savann::Prov::new().s_px(9.8 + UTE_KLOCKA); let x0 = StoppFilm::new(SPARVEN, None).lag_x - s; let f = 540. / 14_f64.to_radians().tan();
+    let (r, c, d) = (1.1415, 1848. / 1640., K1[2] as f64 + 1.); let z = (K0[2] as f64 + 1.) / d; let (dx, dy) = (-f * (K1[0] - K0[0]) as f64 / d, f * (K1[1] - K0[1]) as f64 / d);
+    let v: Vec<Sak> = vagen(Djur::Sparv).iter().map(|&((fil, bh), x, y, h)| Sak { fil, bh, x: 960. + (960. * (1. - r) + r * (36. + c * (x0 + x)) - 960. - dx) / z, y: 540. + (-47.7 + r * (30. + c * y) - 540. - dy) / z, h: h * r * c / z }).collect();
+    Box::leak(v.into_boxed_slice())
+}
+/// vinden på sakernas klocka: utsidans tid är delens egen, fönstrets är provets
+fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { crate::paris::liv_sak(if t < 13. { t + UTE_KLOCKA } else { t } - KLIPP, b, l, ctx) }
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;
 pub struct VagenInBerlin(VagenIn);
 /// som paris_vag.rs: husen står längre bak i helbilden utifrån, och glider ner på plats medan kameran går in mot fönstret
-fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { gata(t, bx, 716. - 50. * (1. - crate::mjuk((t - 11.45) / 1.5)), ctx) }
+/// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i helsingfors_vag.rs
+const BX_UTE: f64 = BG_FAS + 540.;
+fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let y = 716. - 50. * (1. - crate::mjuk((t - 11.45) / 1.5)); if bx != 0. { return gata(t, bx, y, ctx); }
+    fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{gata(t, BX_UTE, y, ctx)}</g>)
+}
 impl VagenInBerlin {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, crate::paris::liv_sak)), ..BERLIN }; v.prov.bg_fas = BG_FAS;
+        let mut v = VagenIn::new(Lager { saker: ute_saker(), ..UTE });
+        v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, vag_sak)), ..BERLIN }; v.prov.bg_fas = BG_FAS;
         let sparven = StoppFilm::new(SPARVEN, None); v.prov.extra = sparven.be_vag(Djur::Sparv);   // samma lyktor och träd före och efter klippet till sparvens stopp
         v.prov.extra.push((HACK.0, HACK.1, sparven.lag_x - 330., 770., 158.));   // sparvens första häck (berlin.rs, scenen): den syns redan i klippets kant
         v.vila = VILA;

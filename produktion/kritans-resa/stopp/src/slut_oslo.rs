@@ -126,7 +126,7 @@ impl SlutOslo {
     }
     /// skeppet på fjorden, med sin gula kontur på ordet
     fn skeppet<'a>(&self, id: &str, t: f64, k: Vec3, x: f64, w: f64, ord: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        if !(-w..1920. + w).contains(&x) { return Svgr::empty(); } let y = self.stranden(k) - 16.; let w = w * if ord { 1. + 0.05 * bump(t, ORD[1] - 0.25, 0.45) } else { 1. }; let [g, r] = gul(1, t, 1.);
+        if !(-w..1920. + w).contains(&x) { return Svgr::empty(); } let y = self.stranden(k) - 34.; let w = w * if ord { 1. + 0.05 * bump(t, ORD[1] - 0.25, 0.45) } else { 1. }; let [g, r] = gul(1, t, 1.);
         let kontur = if ord && g > 0. && t < T_TUT { gulkrita::kontur("oslo-ord1", vec![skeppet("sg-ord", t, x, y, w, 1., true, ctx)], g, r, [x, y - 0.3 * w], [x - 0.58 * w, y - 0.7 * w, 1.16 * w, 0.78 * w]) } else { Svgr::empty() };
         fframes::svgr!(<g>{kontur}{skeppet(id, t, x, y, w, 1., true, ctx)}</g>)
     }

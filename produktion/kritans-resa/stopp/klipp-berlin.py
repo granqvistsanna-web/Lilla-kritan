@@ -22,7 +22,7 @@ X = json.loads((L / 'matt.json').read_text()); DETALJER = json.loads((Path(__fil
 def main():
     # (lagrets fil, namnet i media, höjden, konstanten, höjden på den lilla kopian)
     for fil, n, h, c, liten in (('gatlykta', 'gatlykta', 584, 'LYKTA', 0), ('husrad', 'husrad', 900, 'GATA', 0), ('lind', 'lind-trad', 760, 'LIND', 0), ('lind-smal', 'lindsmal-trad', 500, 'LIND_LAGT', 0), ('ek', 'ek-trad', 780, 'EK', 0), ('hack', 'hack', 240, 'HACK', 0), ('hack-hog', 'hack-hog', 470, 'HACK_HOG', 0),
-                                ('buske', 'buske-hack', 380, 'BUSKE', 0), ('bod', 'bod', 640, 'BOD', 0), ('fat', 'fat', 150, 'FAT', 0), ('lovhog', 'lovhog', 260, 'LOVHOG', 0), ('ekblad-1', 'ekblad-1', 120, 'LOV1', 0), ('ekblad-2', 'ekblad-2', 118, 'LOV2', 0), ('ekollon', 'ekollon', 116, 'EKOLLON', 0),
+                                ('buske', 'buske-hack', 380, 'BUSKE', 0), ('bod', 'bod', 640, 'BOD', 0), ('lovhog', 'lovhog', 260, 'LOVHOG', 0), ('ekblad-1', 'ekblad-1', 120, 'LOV1', 0), ('ekblad-2', 'ekblad-2', 118, 'LOV2', 0), ('ekollon', 'ekollon', 116, 'EKOLLON', 0),
                                 ('sparvagn', 'sparvagn', 1000, 'SPARVAGN', 330), ('stenbjorn', 'stenbjorn', 1500, 'STENBJORN', 400), ('port', 'port', 1000, 'PORT', 0), ('hastar', 'hastar', 900, 'HASTAR', 0), ('lindblad', 'lindblad', 190, 'LINDBLAD', 0)):
         im = oppna(fil); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
@@ -31,11 +31,11 @@ def main():
     Image.open(L / 'berlin.jpg').resize((2046, 1150), Image.LANCZOS).save(M / 'berlin.jpg', quality=93)
     # fikans saker och deras konturer
     wh = {}
-    for n, b, c in (('munk', 840, 'MUNK'), ('lindblad', 820, 'BLAD'), ('hack', 1000, 'HACK')):
-        im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = spara(im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS), None, f'berlin-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 236, {'HACK': 'HACKEN'}.get(c, c) + '_LITEN'); K = F / f'form-berlin-{n}-kontur.json'
+    for n, b, c in (('munk', 900, 'MUNK'), ('torn', 900, 'TORN'), ('kringla', 900, 'KRINGLA')):
+        im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = spara(im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS), None, f'berlin-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 236, f'{c}_LITEN'); K = F / f'form-berlin-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
+        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; k.update(hornradie=.02, detalj_bred=.8); K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet och fikan
     rutor, P = {}, {}
     for djur, sl in (('sparv', .3), ('vildsvin', .42)):

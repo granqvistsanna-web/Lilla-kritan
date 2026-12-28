@@ -1,6 +1,6 @@
 # Inspelningslista: Dinoland 7, Dinon hittar ett bo
 
-Skriven 27/12 ur `rost.txt` och grovfilmen (3:15,8). **Inget är inspelat än.** Replikerna är godkända (*"Ja, godkända"* 25/12, *"ja, alla tre replikerna är godkända"* om d01–d03 27/12), och Sanna valde Malin den 28 december, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*, 25/12). Tecknen ligger utanför de andra taken den dagen.
+Skriven 28/12 ur `rost.txt` och grovfilmen (3:25,9 med introt). **Inget är inspelat än.** Replikerna är godkända (*"Ja, godkända"* 25/12, *"ja, alla tre replikerna är godkända"* om d01–d03 27/12), och Sanna valde Malin den 28 december, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*, 25/12). Tecknen ligger utanför de andra taken den dagen.
 
 ## Rösten
 
@@ -20,38 +20,38 @@ Tagningen delas med `verktyg/dela-tagning.py`. De uppmätta längderna skrivs in
 
 ## Replikerna och var de ska landa
 
-*Börjar* är tiden i grovfilmen. *Plats* är hur lång repliken får bli innan nästa replik eller nästa bild börjar, om bilden inte ska flyttas. *Efter* är det som ska ha hänt i bild när hon börjar tala (handlingen först, rösten 0,6–1,5 s efter).
+*Börjar* är tiden i grovfilmen, med introt (5,17 s) först. `--tider` och stillbilderna räknar utan introt: dra bort 5,17 s. *Plats* är hur lång repliken får bli innan nästa replik eller nästa bild börjar, om bilden inte ska flyttas. *Efter* är det som ska ha hänt i bild när hon börjar tala (handlingen först, rösten 0,6–1,5 s efter).
 
 | Nr | Fil | Tagg | Replik | Börjar | Uppskattad | Plats | Efter |
 |---|---|---|---|---|---|---|---|
-| 1 | `a01-bo` | happy | Titta, ett bo! Med tre ägg. | 0:04,0 | 2,3 s | 2,5 s | klippet till boet nära, ett ägg vickar och piper |
-| 2 | `a02-jatten` | surprised | Marken skakar! Där går en jättedino. | 0:09,3 | 3,4 s | 3,4 s | marken har skakat två gånger och jättedinon syns bakom palmerna |
-| 3 | `a03-hoppade-ur` | surprised | Oj! Ett ägg hoppade ur boet. | 0:16,5 | 2,7 s | 2,7 s | ägget har studsat över kanten och rullar i backen |
-| 4 | `a04-vill-hem` | warm | Hör! Ägget piper. Det vill hem till boet. | 0:20,9 | 3,5 s | 4,0 s | ägget ligger i gräset och har pipit två gånger; ett tredje pip kommer på "Ägget piper" |
-| 5 | `a05-svansen` | giggly | Haha! Där är det, bakom svansen. | 0:31,3 | 3,1 s | 3,4 s | ägget har pipit bakom henne och hon har vänt sig om |
-| 6 | `a06-ner-igen` | surprised | Nästan uppe! Men så rullade det ner igen. | 0:42,2 | 3,8 s | 4,2 s | ägget har börjat rulla ner |
-| 7 | `b01-rakt-ner` | surprised | Hoppsan! Rakt ner till Rosa! | 0:53,2 | 3,4 s | 3,7 s | ägget har stannat mot hennes bröst |
-| 8 | `b02-ligga-kvar` | giggly | Ägget vill ligga kvar! | 1:04,7 | 2,2 s | 2,6 s | hon har rest sig två gånger och satt sig igen, ägget är tyst |
-| 9 | `b03-ett-bo` | warm | Då blir Rosa ett bo. | 1:09,3 | 2,6 s | 4,9 s | hon har böjt halsen över ägget |
-| 10 | `c01-skugga` | curious | Titta, en skugga! En skugga med vingar. | 1:15,8 | 3,1 s | 3,3 s | skuggan har glidit in över gräset |
-| 11 | `c02-mamma` | happy | Där kommer äggens mamma! En flygödla. | 1:20,2 | 3,1 s | 3,4 s | klippet till himlen, flygödlan syns hel |
-| 12 | `c12-spricker` | surprised | Knack, knack! Ägget spricker! | 1:30,2 | 2,8 s | 3,8 s | ägget har knackat, hoppat upp på höjden och fått en spricka nertill |
-| 13 | `c13-fotter` | giggly | Två små fötter! Ägget kan gå! | 1:34,3 | 2,9 s | 3,0 s | två fötter har kommit ut och ägget står på dem i sanden |
-| 14 | `d01-ser-inget` | giggly | Haha! Ägget springer, men det ser ingenting! | 1:39,1 | 3,5 s | 7,4 s | ägget har börjat springa |
-| 15 | `c03-raknar` | curious | Mamman räknar. En. Två. | 1:47,5 | 3,4 s | 5,3 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
-| 16 | `c04-saknas` | curious | Ett ägg saknas! Var är det? | 1:53,2 | 2,7 s | 2,6 s | kritan har börjat rita konturen på den tomma platsen |
-| 17 | `c05-dar` | happy | Där! Hos Rosa. | 2:02,3 | 2,1 s | 2,6 s | mamman har sett dem och bilden har klippt till ägget hos rosa dinon |
-| 18 | `d02-visar-vagen` | warm | Rosa visar vägen hem. Ett steg i taget. | 2:06,4 | 3,3 s | 5,2 s | rosa dinon har lagt nosen mot ägget |
-| 19 | `c06-vingen` | happy | Mammans vinge stoppar ägget! Nu rullar det inte ner. | 2:12,0 | 4,6 s | 7,8 s | vingen har stoppat ägget |
-| 20 | `c07-hemma` | proud | Hemma i boet! | 2:20,1 | 1,6 s | 2,0 s | ägget har landat i boet |
-| 21 | `c08-alla-tre` | happy | En. Två. Tre! Alla är hemma. | 2:23,2 | 3,9 s | 4,5 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
-| 22 | `c09-tack-hjalpen` | warm | Tack för hjälpen, Rosa! | 2:29,5 | 2,5 s | 3,1 s | näbben nuddar rosa dinons nos |
-| 23 | `c10-plats` | warm | Under vingen finns det plats för en till. | 2:34,4 | 3,8 s | 7,2 s | mamman har lagt vingen om rosa dinon |
-| 24 | `c11-alla-hoppar` | laughs | Haha! Alla hoppar, men ingen ramlar ur. | 2:41,9 | 3,6 s | 5,4 s | närbilden, alla har hoppat till |
-| 25 | `d03-titta-ut` | curious | Knack, knack! Nu vill någon titta ut. | 2:48,9 | 3,1 s | 5,8 s | det har knackat igen i boet och sprickan på mitten växer |
-| 26 | `c14-unge` | happy | En liten unge! Hej, lilla unge! | 2:57,1 | 3,0 s | 3,5 s | toppen har lyft och ungen har öppnat ögonen |
-| 27 | `c15-tittar` | warm | Där är mamma. Och där är Rosa. | 3:01,9 | 3,5 s | 5,5 s | ungen tittar upp på mamman, sedan på rosa dinon |
-| 28 | `c16-hej-da` | warm | Hej då, Rosa! Hej då, lilla unge! | 3:08,6 | 3,1 s | 3,4 s | helbilden, rosa dinon vickar på huvudet |
+| 1 | `a01-bo` | happy | Titta, ett bo! Med tre ägg. | 0:09,2 | 2,3 s | 2,5 s | klippet till boet nära, ett ägg vickar och piper |
+| 2 | `a02-jatten` | surprised | Marken skakar! Där går en jättedino. | 0:14,5 | 3,4 s | 3,4 s | marken har skakat två gånger och jättedinon syns bakom palmerna |
+| 3 | `a03-hoppade-ur` | surprised | Oj! Ett ägg hoppade ur boet. | 0:21,7 | 2,7 s | 2,7 s | ägget har studsat över kanten och rullar i backen |
+| 4 | `a04-vill-hem` | warm | Hör! Ägget piper. Det vill hem till boet. | 0:26,1 | 3,5 s | 4,0 s | ägget ligger i gräset och har pipit två gånger; ett tredje pip kommer på "Ägget piper" |
+| 5 | `a05-svansen` | giggly | Haha! Där är det, bakom svansen. | 0:36,5 | 3,1 s | 3,4 s | ägget har pipit bakom henne och hon har vänt sig om |
+| 6 | `a06-ner-igen` | surprised | Nästan uppe! Men så rullade det ner igen. | 0:47,3 | 3,8 s | 4,2 s | ägget har börjat rulla ner |
+| 7 | `b01-rakt-ner` | surprised | Hoppsan! Rakt ner till Rosa! | 0:58,4 | 3,4 s | 3,7 s | ägget har stannat mot hennes bröst |
+| 8 | `b02-ligga-kvar` | giggly | Ägget vill ligga kvar! | 1:09,8 | 2,2 s | 2,6 s | hon har rest sig två gånger och satt sig igen, ägget är tyst |
+| 9 | `b03-ett-bo` | warm | Då blir Rosa ett bo. | 1:14,4 | 2,6 s | 4,9 s | hon har böjt halsen över ägget |
+| 10 | `c01-skugga` | curious | Titta, en skugga! En skugga med vingar. | 1:20,9 | 3,1 s | 3,3 s | skuggan har glidit in över gräset |
+| 11 | `c02-mamma` | happy | Där kommer äggens mamma! En flygödla. | 1:25,4 | 3,1 s | 3,4 s | klippet till himlen, flygödlan syns hel |
+| 12 | `c12-spricker` | surprised | Knack, knack! Ägget spricker! | 1:35,4 | 2,8 s | 3,8 s | ägget har knackat, hoppat upp på höjden och fått en spricka nertill |
+| 13 | `c13-fotter` | giggly | Två små fötter! Ägget kan gå! | 1:39,5 | 2,9 s | 3,0 s | två fötter har kommit ut och ägget står på dem i sanden |
+| 14 | `d01-ser-inget` | giggly | Haha! Ägget springer, men det ser ingenting! | 1:44,3 | 3,5 s | 7,4 s | ägget har börjat springa |
+| 15 | `c03-raknar` | curious | Mamman räknar. En. Två. | 1:52,7 | 3,4 s | 5,3 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
+| 16 | `c04-saknas` | curious | Ett ägg saknas! Var är det? | 1:58,3 | 2,7 s | 2,6 s | kritan har börjat rita konturen på den tomma platsen |
+| 17 | `c05-dar` | happy | Där! Hos Rosa. | 2:07,5 | 2,1 s | 2,6 s | mamman har sett dem och bilden har klippt till ägget hos rosa dinon |
+| 18 | `d02-visar-vagen` | warm | Rosa visar vägen hem. Ett steg i taget. | 2:11,6 | 3,3 s | 5,2 s | rosa dinon har lagt nosen mot ägget |
+| 19 | `c06-vingen` | happy | Mammans vinge stoppar ägget! Nu rullar det inte ner. | 2:17,1 | 4,6 s | 10,0 s | vingen har stoppat ägget |
+| 20 | `c07-hemma` | proud | Hemma i boet! | 2:27,4 | 1,6 s | 2,0 s | ägget har landat i boet |
+| 21 | `c08-alla-tre` | happy | En. Två. Tre! Alla är hemma. | 2:30,6 | 3,9 s | 4,5 s | mamman tittar ner på äggen. Orden ska ligga på siffrorna, se nedan |
+| 22 | `c09-tack-hjalpen` | warm | Tack för hjälpen, Rosa! | 2:36,9 | 2,5 s | 3,1 s | näbben nuddar rosa dinons nos |
+| 23 | `c10-plats` | warm | Under vingen finns det plats för en till. | 2:41,7 | 3,8 s | 7,2 s | mamman har lagt vingen om rosa dinon |
+| 24 | `c11-alla-hoppar` | laughs | Haha! Alla hoppar, men ingen ramlar ur. | 2:49,2 | 3,6 s | 5,4 s | närbilden, alla har hoppat till |
+| 25 | `d03-titta-ut` | curious | Knack, knack! Nu vill någon titta ut. | 2:56,2 | 3,1 s | 5,8 s | det har knackat igen i boet och sprickan på mitten växer |
+| 26 | `c14-unge` | happy | En liten unge! Hej, lilla unge! | 3:04,4 | 3,0 s | 6,3 s | toppen har lyft och ungen har öppnat ögonen |
+| 27 | `c15-tittar` | warm | Där är mamma. Och där är Rosa. | 3:11,9 | 3,5 s | 5,5 s | ungen tittar upp på mamman, sedan på rosa dinon |
+| 28 | `c16-hej-da` | warm | Hej då, Rosa! Hej då, lilla unge! | 3:18,7 | 3,1 s | 3,4 s | helbilden, rosa dinon vickar på huvudet |
 
 ## De två räkningarna
 
@@ -59,12 +59,12 @@ Siffran visas när ordet sägs. Orden ska ligga så här, räknat från repliken
 
 | Replik | Ord | Från början | I filmen |
 |---|---|---|---|
-| `c03-raknar` | *En.* | 1,70 s | 1:49,2 |
-| `c03-raknar` | *Två.* | 2,75 s | 1:50,3 |
-| `c08-alla-tre` | *En.* | 0,15 s | 2:23,4 |
-| `c08-alla-tre` | *Två.* | 1,00 s | 2:24,2 |
-| `c08-alla-tre` | *Tre!* | 1,85 s | 2:25,1 |
-| `c08-alla-tre` | *Alla är hemma.* | 2,60 s | 2:25,8 |
+| `c03-raknar` | *En.* | 1,70 s | 1:54,4 |
+| `c03-raknar` | *Två.* | 2,75 s | 1:55,5 |
+| `c08-alla-tre` | *En.* | 0,15 s | 2:30,7 |
+| `c08-alla-tre` | *Två.* | 1,00 s | 2:31,6 |
+| `c08-alla-tre` | *Tre!* | 1,85 s | 2:32,4 |
+| `c08-alla-tre` | *Alla är hemma.* | 2,60 s | 2:33,2 |
 
 Skriv orden som egna stycken i tagningen och lägg varje ord på sin tid. Låter en tagning bra med tätare ord, flytta siffrorna i `film.js` (`ord` i scen 14 och 17) i stället.
 

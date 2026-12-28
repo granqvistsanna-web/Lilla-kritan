@@ -1,0 +1,17 @@
+plats 1: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_d render --draft -o film/abc-vaska-d-snabb.mp4
+rendering 8028 frames
+frames 803/8028 (10%) 15.4s
+frames 1606/8028 (20%) 28.5s
+frames 2409/8028 (30%) 40.1s
+frames 3212/8028 (40%) 48.8s
+WARN  usvgr::parser::image: Image has an invalid size. Skipped.
+frames 4014/8028 (50%) 60.6s
+frames 4817/8028 (60%) 72.5s
+frames 5620/8028 (70%) 87.0s
+frames 6423/8028 (80%) 96.3s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 7226/8028 (90%) 105.5s
+frames 8028/8028 (100%) 117.9s
+encoding audio
+wrote film/abc-vaska-d-snabb.mp4 in 127.9s
+film/abc-vaska-d-snabb.mp4 frames 0..8028 (0.00s..267.60s) 960x540 in 127.9s

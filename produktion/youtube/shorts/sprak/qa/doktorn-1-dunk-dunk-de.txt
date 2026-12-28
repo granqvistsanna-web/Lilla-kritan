@@ -1,0 +1,9 @@
+doktorn-1-dunk-dunk-de längd 37.933333   I: -15.3 LUFS  Peak: -2.2 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: silence_start: 22.855479 silence_duration: 3.584708 
+ färgomfång: 
+ boil film (median 1.5 px/s, gräns 4.0): 
+ röst tvärt vid klipp (4 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/doktorn-1-dunk-dunk-de-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

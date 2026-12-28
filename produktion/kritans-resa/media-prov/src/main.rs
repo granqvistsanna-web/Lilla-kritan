@@ -41,7 +41,7 @@ fn rita<'a, V: Video + Send + Sync, M: MediaProvider<'a>>(video: &'a V, bilder: 
     let video = kresa_savann::en::EnTid(video);
     let video = &kresa_savann::nalle_flow::MedNalle(&video);
     cli::new(video, RenderOptions { media: Some(bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
-        codec_params: kresa_savann::nalle_flow::kodning(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() }, ..Default::default())
+        codec_params: kresa_savann::nalle_flow::kodning(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: if std::env::var("EN_KONTEXT").is_ok() { SkiaPipelineConcurrencyPolicy::OnePipeline } else { SkiaPipelineConcurrencyPolicy::MaxPerformance }, ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()

@@ -4,6 +4,19 @@ Nallen åker buss till ett nytt land eller en ny natur och tittar ut genom föns
 
 **Bilden i bussen:** en stor ruta nästan över hela bilden i bussens korallröda innervägg, med en list i ljust trä som hjulen (Flow-bilden `buss-fonster-ny.png`, samma buss inifrån som utifrån). Nallen sitter nere till vänster, stor och klippt av bildens underkant. När bussen kör är den vänd mot rutan, bortåt från oss. När något händer vänder den sig så att ansiktet syns. Ingen ratt, inget säte, inga kritdrag över fönstret (Sanna 22/12: *"is there some odd texture drawn on?"*) och inga fåglar som flyger över himlen.
 
+## Fyra krav på varje resa ⚓ (Sanna 28/12)
+
+Sanna om alla resor: *"transition from outside window bus in the beginning, the bg change suddently. food in kiosk with cafe man or woman. sometimes too little city or floating city in water. sketches in fika pause is not polished or detailed enugh and the subjects are not specific to country"*. Kontrollera alla fyra i animatiken, innan filmen visas:
+
+1. **Bakgrunden hoppar inte** när kameran åker in genom bussens fönster. Samma hus, träd och mark på samma plats före, under och efter glidet, ur en och samma lista (se *Glidet in genom fönstret*). Prov: sex bilder i sekunden från vinken till *"Vad finns det i …?"*. Inget får bytas, dyka upp eller försvinna.
+2. **Maten säljs i en kiosk eller ett kafé av en person**, en kafékvinna eller en kaféman, varje gång maten syns: när den glider förbi vid stoppen, i återblicken och på slutplatsen. Maten ligger aldrig ensam på ett bord, en mur eller i ett tomt fönster. Personen är så stor att ansiktet syns. Växla mellan kvinna och man mellan resorna.
+3. **En riktig stad som står på mark.** Första bilden, återblicken och slutplatsen har en sammanhängande husrad på två djup, i stadens egna färger och hustyper. Högst en kort lucka mellan husen. Husen står på en kaj eller gata med synlig kant och skugga, aldrig direkt på vattenytan och aldrig som en ensam ö av hus. Är vatten med ska vi se var det slutar och kajen börjar. Miniatyrhus långt bort räcker inte som stad.
+4. **Fikapausens tre saker hör till just det landet, och teckningen är färdig nog att gissa på.**
+   - **Saken:** ett barn eller en förälder ska kunna säga landet när de ser de tre sakerna tillsammans. En är maten; de andra är typiska saker, som ett fordon, ett plagg, ett instrument, en byggnad eller en växt som bara hör dit. Vanliga saker som finns överallt (en häck, en bänk, ett fönster, ett bo, en sjö, en sten) duger inte.
+   - **Teckningen:** kontur plus 5–10 detaljstreck mätta ur bilden (`verktyg/kontur.py`), så att saken går att känna igen **innan** den fylls i. Den fyller minst två tredjedelar av plattans höjd. Raka kanter är raka och hörn är hörn (`hornradie`). En oval, en rektangel eller en våglinje är inte en teckning.
+   - **Bilden:** lika rik som resten av filmen, med skugga, ljus och material, och maten på ett fat. Exakt samma form som teckningen.
+   - **Prov:** visa bara teckningen, utan färg och text. Kan man inte säga vad det är ritas den om.
+
 ## Nytt 23/12: reglerna från 106 och 108
 
 Sannas noter på 106, godkända för hela serien. De går före det som står i äldre avsnitt.
@@ -108,7 +121,7 @@ Tiderna är 106:s. 104 och 108 har den äldre ordningen med mjölken sist.
 
 **En sak:** kritan flyger in och ritar i 4 s, *"Hm … vad blir det?"*, gisspaus 3 s, bilden fylls i inifrån, pop, *"En sol!"*, en liten rörelse och en enkel sak om den. Nallen tittar på kritan medan den ritar och reagerar sedan på varje sak: blundar i solvärmen, tittar upp mot trädkronan, dricker som djuren. Ljuden: *Ooo* när kritan börjar, *Hmm* mitt i, tyst i gisspausen, *Åh* eller *Wow* när bilden fylls i, *Aaa* efter Malins ord; två eller tre av dem per sak (se nallens ljudkarta). Nallens korta utrop (*oj*; *ja* används inte längre, se regel 4) ska låta som en **gullig, låg, tecknad nalle** (Sanna 23/12: *"more like cartoon cute teddy low voice"*): mjuk och rund, aldrig ljus och aldrig som en vanlig vuxen röst. De görs med **ElevenLabs Sound Effects**, inte med en röst (Sanna 23/12: *"made for teddy cartoon"*, *"use sound effects"*). Prompten som blev djup nog: *Big chubby cartoon teddy bear, very deep low cute voice, one short happy Swedish yes: "Jaa!", open round aaa sound, plush and smiling, close dry recording, no music, no background* (*oj*: *one short surprised "oj!" (sounds like "oy!"), round and plush*). Skriv *"Jaa!"*, inte *"sounds like yah"*, som blir ett engelskt "yeah". Välj tagning med whisper och tonhöjd (runt 100–190 Hz). Tagningarna: `produktion/ljud-original/effekter/nalle-reaktioner/sfx-ja-oj-3/`. **Nallens fasta oj är `nalle-oj-5`**, i röst A (`nallerost-a/`, `ljud/nallerost.py`). `nalle-ja-3` valdes först men lät konstigt i filmen, även höjt, och togs bort samma dag.
 
-**De tre sakerna berättar om platsen** (Sanna 22/12: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*). De är **inte djur**, helst saker som redan glidit förbi i fönstret utan namn, och kommer alltid i samma ordning:
+**De tre sakerna berättar om platsen** (Sanna 22/12: *"tänker tre saker som typ finns i landet, typ på savannen är det varmt"*). De är **inte djur**, helst saker som redan glidit förbi i fönstret utan namn. **I stads- och landsresor går krav 4 ovan före ordningen här under** (Sanna 28/12): först maten, sedan två saker som är typiska för landet. Naturresorna har kvar ordningen:
 
 1. **Hur det känns** – savannen: solen, *"Solen är varm på savannen."*
 2. **Vad som växer** – savannen: trädet, *"Trädet har en platt topp."* (växer inget där: hur det ser ut)
@@ -131,6 +144,10 @@ Tiderna är 106:s. 104 och 108 har den äldre ordningen med mjölken sist.
 3. Nallen är **en och samma** hela vägen, till vänster: den ligger i ett eget lager och går mjukt från sin plats i bussfönstret till sin plats inne i bussen. Den zoomas inte med bakgrunden.
 4. Landskapet i det bortre fönstret är fönsterbildens redan från 0:10, så att kullarna inte hoppar. Listen byts mot träramen när rörelsen är som snabbast.
 5. Malin säger *"Vem bor på …?"* när kameran har landat. Ljud: ett mycket svagt swoosh (−20 dB).
+
+**Samma landskap ute och inne (Sanna 28/12: *"polish transition so bg dont jump"*, i 128, 130, 134, 135, 136 och 137).** Husen och träden i bussens fönster före glidet ska vara samma saker, på samma plats och i samma storlek, som i fönsterbilden efter. Skriv dem som **en** lista och räkna om den till utsidan, aldrig två. Förlagan är `ute_saker()` i `stopp/src/helsingfors_vag.rs`. Bussen står stilla under glidet, så landskapet rör sig bara med kameran. Samma regel gäller klippen vid det stora stoppet, ut ur bussen och in igen (Big Ben, fontänen): samma hus, mark och vatten på samma plats i båda bilderna.
+
+**Staden ska se ut som en stad från första bilden (Sanna 28/12, 135, 136 och 137):** en sammanhängande husrad på två djup bakom bussen, inte ett ensamt hus på en tom slätt. Träd vid ett djur är större än djuret. **Maten i återblicken står på disken i en kiosk med kafékvinnan** (`i_fonstret_med` i `stopp/src/kopenhamn.rs`), inte på en mur (Sanna 28/12, 128, 134, 136 och 137).
 
 Koden: `GLID=1` i `produktion/kritans-resa/utsidan/`. Reservplan om det inte ser naturligt ut på en ny plats: nallen vinkar klart, börjar vända sig och vi klipper mitt i vridningen.
 
@@ -266,23 +283,26 @@ Figuren vänds aldrig runt i bild som ett urklipp: vridningarna är Flow-klipp. 
 
 **Nästa resor** (floden, skogen, havet, öknen, Australien, Sydpolen, bambuskogen, Indien, fjällen, hagen, Madagaskar, trädgården, Sydamerika och stadsresorna Paris, Köpenhamn, Stockholm, Berlin, Tokyo, Washington, Brasilia och Kapstaden) står stopp för stopp i [`kritans-resa-plan.md`](kritans-resa-plan.md), förslag 23/12, 25/12 och 26/12.
 
-Fyra djur vid stoppen och tre saker i fikapausen (inte djur). De tre sakerna är alltid **hur det känns, vad som växer och var djuren är** (se Fikapausen). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
+Fyra djur vid stoppen och tre saker i fikapausen (inte djur). I naturresorna är de tre sakerna **hur det känns, vad som växer och var djuren är**; i stads- och landsresorna **maten och två typiska saker för landet** (krav 4, Sanna 28/12). Raderna nedan utom savannen är äldre förslag och delas upp så när avsnittet skrivs.
 
 | Resa | Saker (förslag) |
 |---|---|
 | Savannen | stoppen: giraff, lejon, zebra, elefant · fikapausen: solen, trädet med platt topp (akacian), vattenhålet |
-| Paris (124, manus 26/12, första stadsresan) | stoppen: duva, katt, karusell, torn · fikapausen: croissanten, kastanjen, fönstret. Två av stoppen är saker, inga människor |
-| Köpenhamn (126, manus 26/12) | stoppen: mås, cykel, svan, bro som öppnas · fikapausen: wienerbrödet, prästkragen, boet |
-| Stockholm (127, manus 26/12) | stoppen: koltrast, Globen, bäver, färja · fikapausen: kanelbullen, smultronen, hyddan |
-| Berlin (128, manus 27/12) | stoppen: sparv, spårvagn, vildsvin, björn av sten · fikapausen: munken, lindbladet, häcken |
-| Tokyo (129, manus 27/12) | stoppen: karp, tåg, glasögonfågel, körsbärsträd · fikapausen: risbollen, tallen, bron |
-| Washington (130, manus 27/12) | stoppen: tvättbjörn, Vita huset, gås, tornet (Washingtonmonumentet) · fikapausen: pannkakan, lönnlövet, trädet med hål |
-| Brasilia (131, manus 27/12) | stoppen: tukan, katedral, bro, kapybara · fikapausen: ostbrödet, mangon, sjön |
-| Kapstaden (132, manus 27/12) | stoppen: pärlhöna, fyr, klippgrävling, Taffelberget · fikapausen: skorpan, blomman, den varma stenen |
-| London (134, manus 27/12) | stoppen: korp, röd buss med två våningar, pelikan, klocktorn (Big Ben) · fikapausen: smörgåsen, rosen, bänken |
-| Rom (135, manus 27/12) | stoppen: svala, fontän, häger, Colosseum · fikapausen: glassen, apelsinen, taket |
-| Oslo (136, manus 27/12) | stoppen: domherre, skepp med drakhuvud, rådjur, hoppbacke · fikapausen: våfflan, granen, fågelbordet. Första stadsresan i snö |
-| Helsingfors (137, manus 27/12) | stoppen: dopping, domkyrkan, utter, isbrytare · fikapausen: pirogen, björken, bryggan |
+| Paris (124, manus 26/12, första stadsresan) | stoppen: duva, katt, karusell, torn · fikapausen: croissanten, flodbåten, baskern. Två av stoppen är saker, inga människor |
+| Köpenhamn (126, manus 26/12) | stoppen: mås, cykel, svan, bro som öppnas · fikapausen: wienerbrödet, prästkragen, väderkvarnen |
+| Stockholm (127, manus 26/12) | stoppen: koltrast, Globen, bäver, färja · fikapausen: kanelbullen, dalahästen, tunnelbanetåget |
+| Berlin (128, manus 27/12) | stoppen: sparv, spårvagn, vildsvin, björn av sten · fikapausen: munken, tv-tornet, kringlan |
+| Tokyo (129, manus 27/12) | stoppen: karp, tåg, glasögonfågel, körsbärsträd · fikapausen: risbollen, solfjädern, bron |
+| Washington (130, manus 27/12) | stoppen: tvättbjörn, Vita huset, gås, tornet (Washingtonmonumentet) · fikapausen: pannkakan, skolbussen, raketen |
+| Brasilia (131, manus 27/12) | stoppen: tukan, katedral, bro, kapybara · fikapausen: ostbrödet, fotbollen, sjön |
+| Kapstaden (132, manus 27/12) | stoppen: pärlhöna, fyr, klippgrävling, Taffelberget · fikapausen: den flätade kakan, blomman, stranden |
+| London (134, manus 27/12) | stoppen: korp, röd buss med två våningar, pelikan, klocktorn (Big Ben) · fikapausen: fisk och pommes, rosen, telefonkiosken |
+| Rom (135, manus 27/12) | stoppen: svala, fontän, häger, Colosseum · fikapausen: glassen, skotern, pelaren |
+| Oslo (136, manus 27/12) | stoppen: domherre, skepp med drakhuvud, rådjur, hoppbacke · fikapausen: våfflan, tröjan, skidorna. Första stadsresan i snö |
+| Helsingfors (137, manus 27/12) | stoppen: dopping, domkyrkan, utter, isbrytare · fikapausen: pirogen, bastun, bryggan |
+| Australien (138, manus godkänt 27/12) | stoppen: koala, Operahuset, näbbdjur, känguru med unge · fikapausen: kokoskakan, den gula blomman, hålet vid vattnet |
+| Indien (139, manus godkänt 27/12) | stoppen: hjort, Taj Mahal, tiger, påfågel · fikapausen: brödet, trädet med hängande rötter, dammen |
+| Kuba (140, manus godkänt 27/12) | stoppen: sjöko, rosa bil, runda berg, kolibri · fikapausen: bananchipsen, palmen, sjögräset |
 | Isen (106, 4:35; introts bricka säger *Nordpolen*) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
 | Bondgården (108, manus godkänt 22/12) | stoppen: ko, gris, höna med kyckling, lamm som får åka med · fikapausen: höstacken, moroten, ladan |
 | Floden (110, manus godkänt 23/12) | stoppen: struts, noshörning, krokodil, flodhäst · fikapausen: leran, vassen, den lilla ön |
@@ -302,6 +322,7 @@ Sanna ville ha filmen tystare och enklare än vi trodde: *"a bit too much sound"
 | **Melodin** | −13,9 dB, 2,5 dB till ner under Malin | ⚓ **samma i alla resor** (Sanna 23/12: *"så att kritans resa alltid har samma"*, *"Savannens"*): 104:s melodi B, marimba och träflöjt, 84 slag/min, `assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a` (loopad till 5:00). Gör ingen ny melodi per resa; isens melodi (`…/isen/`) används inte längre. In på 1,2 s efter introt, ut före slutjingeln |
 | **Bussen** | −13 dB, 5 dB till ner under Malin | version C: riktiga inspelningar (`buss/`, CC0) som följer bussens fart: tomgång, gas, en växling, broms med luftpys. Nästan tyst i fikapausen, av när vi är framme. Första försöket på −7 dB var för högt |
 | **Platsljud** | inget | ingen savannmatta, inga vindar (Sanna 22/12) |
+| **Fågelpip** | bara när en fågel syns i bild | inget pip vid avfärden, i landskapet eller som utfyllnad (Sanna 28/12: *"sometimes there is an odd bird pip but i dont know why"*). I 104 togs fåglarna på himlen bort 22/12 men deras `fagel-pip-1` blev kvar vid alla fem avfärderna. **Tas något bort ur bilden ska dess ljud också bort ur ljudlistan.** Kolla i ljudbygget: sök på `pip` och `kvitter` och se att varje träff har en fågel (eller ett djur som piper) i bild just då |
 | **Tutet** | −6 dB | `leksakstut-2` |
 | **Djuren** | −9 till −16 dB | lejonet mullrar mjukt, ryter aldrig |
 | **Nallen** | brum −12 dB, `brum-hej-2` −5,4 dB | klunken −14 dB, swooshet i glidet −20 dB |

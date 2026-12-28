@@ -4,6 +4,12 @@
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, valet *fyra nya bussresor*, och *"Don't ask for approval, just go"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 24.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: tröjan (33, 34, 54) och skidorna (36, 37, 55) i stället för granen och fågelbordet. `rost-*.txt` är redan ändrade (1941 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
 Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden fram till en förhandsvisning **utan röst** (Malins rader som text, som 132). Kortet på feedbacksidan står som `pagar` tills Malins röst ligger i filmen.
@@ -28,20 +34,20 @@ Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"`** och `max_credits: 0` i varje jobb.
 
-**Bygget hör till variant `c`** (134–137, `stopp/media-c`). Inget kopplas in och inget byggs förrän huvudsessionen säger att `c` finns.
+**Bygget hör till variant `c`** (134–137, `stopp/media-c`).
 
-**Koden är skriven men aldrig kompilerad** (27/12 kväll): `stopp/src/oslo.rs`, `oslo_vag.rs`, `slut_oslo.rs`, fikans `oslo.rs`, `stopp/klipp-oslo.py`, `lager/klipp.py`, `koppla-in.py` (`--prov` hittar alla ankare), `rendera-oslo.sh`, `satt-ihop-oslo.sh`, `lagg-pa-oslo.py` och `ljud/`. Kvar innan den går att bygga: bilderna, `lager/matt.json`, `dockor/bygg.py`, `oslo_matt.rs` och `oslo-rutor.json`. **Flow svarade inte** från ca 19.10: bara rådjurets förlaga är gjord. Prompterna ligger i `lager/prompter.json` och `dockor/prompter.json`.
+**Koden är inkopplad och byggd i `c`** (27/12 kväll) och alla delar går att rendera med `rendera-oslo.sh`. `koppla-in.py --ur` kopplar ur den.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | skrivet 2026-12-27, Sanna har inte läst det | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | börjat | [`bildlista.md`](bildlista.md) |
+| 2 · Lager, djur och saker | klart 27/12 utom miniatyren, Sanna har inte sett det | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte beställd | `rost-*.txt` |
 | 5 · Ljud | effekterna gjorda ur vårt bibliotek, inte lyssnade på. Domherrens vissling är tills vidare, söks på Openverse | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | inte börjat | |
+| 6 · Förhandsvisning | utan röst, halv storlek, 27/12 | `film/avsnitt-136-forhandsvisning-text.mp4` |
 
 ## Kort
 

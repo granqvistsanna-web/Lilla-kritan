@@ -4,9 +4,15 @@ Tionde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor* (134–137). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 23. Hon har sagt *"Don't ask for approval, just go"*: manus, lager och dockor byggs utan delgodkännanden och visas samlat.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: skotern (33, 34, 54) och pelaren (36, 37, 55) i stället för apelsinen och taket. `rost-*.txt` är redan ändrade (1956 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
-Manuset är skrivet. **Inget är ritat, kodat eller inspelat än.** Resan byggs i `kresa-stopp-c` och `kresa-fika-c` (bilder i `stopp/media-c/`, högst ca 90 MB avkodat). Inkopplingen väntar på huvudsessionens besked. Ingen röst spelas in, och kortet på feedbacksidan ska stå som `pagar` tills Malins röst är inlagd.
+Manuset är skrivet. Alla lager och de två dockorna är klara (`kontaktark.jpg`), och koden ligger i egna filer (`rom*.rs`, `slut_rom.rs`, fikans `rom.rs`). **Förhandsvisningen utan röst är renderad och ihopsatt 27/12** (`film/avsnitt-135-forhandsvisning-text.mp4`, 4 min 53 s). `koppla-in.py` lägger in raderna i de delade filerna, `--ur` tar ut dem. Resan byggs i `kresa-stopp-c` och `kresa-fika-c` (bilder i `stopp/media-c/`, högst ca 90 MB avkodat). Ingen röst är inspelad, och kortet på feedbacksidan står som `granska` sedan 27/12, utan röst, eftersom Sanna vill granska bussresorna redan nu.
 
 **Ändrat mot planens tabell, och varför:**
 - **Svalan flyger ut till vänster och kommer tillbaka in från höger**, med en lerklump i näbben. Planens båge ut och tillbaka hade krävt att figuren vändes, och det görs aldrig.
@@ -29,11 +35,11 @@ Manuset är skrivet. **Inget är ritat, kodat eller inspelat än.** Resan byggs 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | skrivet 27/12, visas samlat med förhandsvisningen | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat | `bildlista.md` |
+| 2 · Lager, djur och saker | klart 27/12, 64 MB avkodat, visas samlat | `kontaktark.jpg`, `bildlista.md` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte beställd | `rost-*.txt` |
-| 5 · Ljud | inte börjat | |
-| 6 · Förhandsvisning | inte börjat | |
+| 5 · Ljud | byggda ur eget bibliotek, inte lyssnade på. Riktigt svalläte väntar på Openverse | `ljud/README.md` |
+| 6 · Förhandsvisning | klar 27/12 utan röst (textrader), väntar på Malins röst | `film/avsnitt-135-forhandsvisning-text.mp4` |
 
 ## Kort
 

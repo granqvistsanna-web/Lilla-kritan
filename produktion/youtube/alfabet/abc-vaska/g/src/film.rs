@@ -6,7 +6,7 @@ use fframes::{FFramesContext, Svgr, svgr};
 
 const GURKA: SakTal = SakTal { fil: "gurka.png", w: 760., h: 349., grepp: (430., 300.), grepp_fram: (430., 300.), fot: (380., 170.), skala: 0.46, kant: 12., mun: None, bett: &[], mun_steg: (0., 0.), hand_over: true };
 const GAFFEL: SakTal = sak("gaffel.png", 253., 760., (126., 640.), (126., 640.), 0.50, None, &[]);
-const MATTA: SakTal = sak("hangmatta.png", 1000., 707., (500., 640.), (500., 640.), 0.42, None, &[]);
+const MATTA: SakTal = sak("hangmatta.png", 1000., 707., (500., 640.), (500., 640.), 0.35, None, &[]);
 const GRAV: SakTal = sak("gravskopa.png", 760., 590., (430., 540.), (430., 540.), 0.48, None, &[]);
 const GLAS: SakTal = sak("glasogon.png", 760., 345., (380., 300.), (380., 300.), 0.50, None, &[]);
 
@@ -94,7 +94,7 @@ const FILM: Film = Film {
     ting: [
         Ting { bild: "gurka", wh: [760., 349.], ord: "gurka", tal: &GURKA, v: -8., ut: 1., hand: [931., 494.], slapp: [905., 489.] },
         Ting { bild: "gaffel", wh: [253., 760.], ord: "gaffel", tal: &GAFFEL, v: -8., ut: -1., hand: [943., 433.], slapp: [920., 415.] },
-        Ting { bild: "hangmatta", wh: [1000., 707.], ord: "hängmatta", tal: &MATTA, v: -4., ut: 1., hand: [949., 438.], slapp: [928., 415.] },
+        Ting { bild: "hangmatta", wh: [1000., 707.], ord: "hängmatta", tal: &MATTA, v: -4., ut: 1., hand: [950., 455.], slapp: [929., 432.] },
         Ting { bild: "gravskopa", wh: [760., 590.], ord: "grävskopa", tal: &GRAV, v: 0., ut: -1., hand: [938., 440.], slapp: [913., 428.] },
         Ting { bild: "glasogon", wh: [760., 345.], ord: "glasögon", tal: &GLAS, v: -6., ut: 1., hand: [952., 488.], slapp: [932., 472.] },
     ],
@@ -103,7 +103,7 @@ const FILM: Film = Film {
     broms: &[3, 4],
     charm: true, bonk: true, ute_kam: [965., 470., 0.74], vaska_ute: 50., alg_ute: AX,
     ritad: Ritad { bild: "gunga.png", wh: [1300., 849.], skala: GB / 1300., x: GX, fot: GFOT, ord: "gunga", kontur: include_str!("../data/gunga-kontur.json"), vanta: [0., 40.], farg: "#7A4A1E" },
-    hopp: &[Hopp { i: 1, slag: "g5", s: 0.3, mal: [250., 1130.], b: 250., hojd: 330. }, Hopp { i: 2, slag: "g5", s: 1.5, mal: [690., 1150.], b: 92., hojd: 560. }],
+    hopp: &[Hopp { i: 1, slag: "g5", s: 0.3, mal: [250., 1130.], b: 250., hojd: 330. }, Hopp { i: 2, slag: "g5", s: 1.5, mal: [40., 1150.], b: 92., hojd: 560. }],
 };
 
 // ---- måtten ----
@@ -140,8 +140,8 @@ fn kurva(a: [f64; 2], b: [f64; 2], u: f64, h: f64) -> [f64; 2] { let [x, y] = mi
 fn arm(fp: Fp, i: usize, h: f64, k: f64) -> Fp { bas(fp, move |f, p| R.satt(f, p, i, h, k)) }
 /// riggens punkt i världen när älgen står i x
 fn rigg(x: f64, [rx, ry]: [f64; 2]) -> [f64; 2] { [x + (rx - 512.) * ES, MARK + (ry - ella::FOTTER) * ES] }
-/// jättestora ögon bakom glasen (k 0–1), och en långsam blinkning (b 0–1)
-fn stora((mut f, p): Fp, k: f64, b: f64) -> Fp { f.ogon_s = [f.ogon_s[0] * mix(1., 2.4, k), f.ogon_s[1] * mix(1., 2.4, k) * (1. - 0.93 * b)]; (f, p) }
+/// jättestora ögon bakom glasen (k 0–1), och en långsam blinkning (b 0–1). Riggens egen blinkning (locket) kapar de stora ögonen rakt av, så den är av
+fn stora((mut f, p): Fp, k: f64, b: f64) -> Fp { f.lock = f.lock.map(|l| l * (1. - (4. * k).min(1.))); f.ogon_s = [f.ogon_s[0] * mix(1., 2.4, k), f.ogon_s[1] * mix(1., 2.4, k) * (1. - 0.93 * b)]; (f, p) }
 
 // ---- grävskopan ----
 const BAS_T: [f64; 2] = [397., 293.];     // tapparna i bilden (760 × 590): bommens fäste, armbågen, skopans fäste
@@ -182,10 +182,12 @@ fn rep<'a>([x0, y0]: [f64; 2], [x1, y1]: [f64; 2], slak: f64) -> Svgr<'a> {
     let d = format!("M{x0:.1} {y0:.1} Q{:.1} {:.1} {x1:.1} {y1:.1}", (x0 + x1) / 2., (y0 + y1) / 2. + slak);
     svgr!(<g><path d={d.clone()} fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" /><path d={d} fill="none" stroke="#B98A52" stroke-width="11" stroke-linecap="round" /></g>)
 }
+/// hängmattans mitt när handen släpper den (3x, s 0,9). Den sjunker först, vecklas ut under hakan och spänns sedan upp
+const MATTA_0: [f64; 2] = [958., 453.];
 /// 3x: [vänstra ringen, högra ringen, ringarnas höjd, höjden ner till botten], och hur långt älgen har sjunkit i tyget (px)
 fn matta_lage(s: f64) -> ([f64; 4], f64) {
-    let ut = e(s, 0.9, 1.5); let studs = puls(s, 1.45, 2.0) + 1.4 * puls(s, 2.55, 3.1); let d = e(s, RULL[0], RULL[1]); let gung = 9. * sv(s, 0.42) * stund(s, 3.0, RULL[0] + 0.4, 0.5);
-    ([mix(1250. - 60., 800., ut) + RULLAR * d + gung, mix(1250. + 60., 1720., ut) + gung, mix(478., 560., d), mix(120., mix(372., 345., d), ut) * (1. + 0.035 * studs)], 300. * e(s, RULL[1], RULL[1] + 0.25) - 105. * e(s, 9.0, 9.35))
+    let (ner, ut, upp) = (e(s, 0.9, 1.12), e(s, 1.08, 1.45), e(s, 1.4, 1.7)); let k = MATTA.skala * ES; let studs = puls(s, 1.45, 2.0) + 1.4 * puls(s, 2.55, 3.1); let d = e(s, RULL[0], RULL[1]); let gung = 9. * sv(s, 0.42) * stund(s, 3.0, RULL[0] + 0.4, 0.5);
+    ([mix(MATTA_0[0] - 445. * k, 800., ut) + RULLAR * d + gung, mix(MATTA_0[0] + 445. * k, 1720., ut) + gung, mix(mix(MATTA_0[1] - 298.5 * k, 620., ner), mix(478., 560., d), upp), mix(mix(642. * k, 285., ner), mix(372., 345., d), upp) * (1. + 0.035 * studs)], 300. * e(s, RULL[1], RULL[1] + 0.25) - 105. * e(s, 9.0, 9.35))
 }
 
 // ---- parken ----
@@ -237,8 +239,8 @@ impl G {
         let dingel = (9. * sv(s - 2.3, 1.1) * (-0.5 * (s - 2.3).max(0.)).exp() + 3. * sv(s, 0.8)) * k; let hem = rigg(HEMMA, [510.8 + 14. * e(s, 4.3, TILLBAKA), 195.8]);
         (mal, 26. * e(s, 0.9, 1.4) * (1. - e(s, TILLBAKA, TILLBAKA + 0.6)) - 10. * puls(s, NAPP - 0.05, NAPP + 0.25), (NAPP..TILLBAKA).contains(&s).then(|| [hem[0] + mal[0] - ta[0], hem[1] + mal[1] - ta[1], -13. * k + dingel + 9. * e(s, 4.3, TILLBAKA)]))
     }
-    /// g5: grävskopan i luften, från väskan över älgens huvud till gräset
-    fn over_alg(&self, u: f64) -> [f64; 2] { let b = GRAV_B; let slut = [GRAV_X, GRAV_FOT - b * 590. / 760. / 2.]; [mix(20., slut[0], u), mix(MARK - 120., slut[1], u) - 4. * 830. * u * (1. - u)] }
+    /// g5: grävskopan i luften, från väskan över älgens huvud till gräset. På vägen ner svänger den ut, så att den inte går över ögonen
+    fn over_alg(&self, u: f64) -> [f64; 2] { let b = GRAV_B; let slut = [GRAV_X, GRAV_FOT - b * 590. / 760. / 2.]; [mix(20., slut[0], u) + 140. * (2. * PI * (u - 0.5).max(0.)).sin(), mix(MARK - 120., slut[1], u) - 4. * 830. * u * (1. - u)] }
 
     fn skamt(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {
         let v = slinga(id).map_or(0., |(i, _)| m.f.ting[i - 1].v);
@@ -257,7 +259,7 @@ impl G {
             "2x" => { let (x, (f, p)) = if s < 1.9 { (fard(s, UTE_V, HEMMA, 1.9, 0., 0.4), star_fp(0.15, [4., 0.], t)) } else { (HEMMA, star_fp(0., [0., 0.], t)) }; let gar = 1. - e(s, 1.6, 1.9); let n = 2.6 * s; let kliar = stund(s, 2.0, 3.6, 0.2) + stund(s, 4.7, 6.8, 0.2); let njuter = stund(s, 4.8, 6.6, 0.1) + 0.6 * stund(s, 2.2, 3.1, 0.15);
                 let fp = min(min((f, p), "mallig", stund(s, 1.9, 4.7, 0.15)), "jatteglad", stund(s, 4.75, 6.7, 0.1)); let (mut f, mut p) = bas(fp, |f, p| R.nicka(f, p, s - 3.9, 0.8, 2.)); f.ogon_s[1] *= 1. - 0.9 * if s > 4.7 { stund(s, 4.8, 6.4, 0.1) } else { 0. };
                 p.bas.luta += 4. * (PI * n).cos() * gar + 7. * njuter; for i in 0..2 { p.bas.ben_y[i] -= 26. * (PI * (n + i as f64)).sin().max(0.) * gar; } p.bas.ben_y[0] -= 30. * sv(s, 2.2).max(0.) * stund(s, 5.0, 6.5, 0.15); p.bas.lyft -= 3. * sv(s, 4.) * kliar;
-                let (f, p) = arm((f, p), 1, 53. + 4. * sv(s, 2.4) * kliar, 1.); (x, (f, p), None) }
+                let (f, p) = arm((f, p), 1, R.hojd(1, 53.), 1.); (x, (f, p), None) }
             // hängmattan: älgen ritas i hemma(), klippt bakom tygets framkant
             "3x" => if s < 0.9 { (HEMMA, haller(ser(min(star_fp(0., [0., 0.], t), "klurig", stund(s, 0.2, 1.4, 0.12)), [0., 0.], stund(s, 0.45, 0.9, 0.1)), 50. - 12. * e(s, 0.5, 0.75) + 26. * e(s, 0.75, 0.9), 1., v), Some(&MATTA)) } else { return Some(None) },
             // hängmattan glider ut längs golvet. Älgen rullar tillbaka väskan
@@ -276,7 +278,7 @@ impl G {
             "g2" => { let r = lin(s, &[(0.3, 0.), (0.7, 1.), (1.7, 1.), (2.2, -1.), (3.2, -1.), (3.6, 0.), (6.4, 0.)]); let fp = min(min(star_fp(0.45 * r, [0., 0.], t), "skeptisk", stund(s, 0.5, 4.1, 0.12)), "ledsen", e(s, 4.4, 4.55)); (AX, ser(ser(fp, [13. * r, -1.], r.abs()), [0., 9.], e(s, 4.5, 4.8)), None) }
             // följer grävskopan över huvudet, känner efter kepsen, får glasögonen
             "g5" => { let u = kl(0., 1., (s - GRAV_G5[0]) / (GRAV_G5[1] - GRAV_G5[0])); let flyger = stund(s, GRAV_G5[0], GRAV_G5[1] + 0.8, 0.1); let sak = stund(s, 0.3, 2.7, 0.15); let pa = s >= GLAS_G5[1]; let fp = min(min(star_fp(mix(-0.35, 0.4, u) * flyger, [0., 0.], t), "jatteglad", stund(s, -1., 2.7, 0.15).max(e(s, 7.0, 7.15))), "overraskad", stund(s, 3.3, 6.3, 0.1));
-                let fp = ser(ser(ser(fp, [mix(-12., 13., u), if u < 1. { -13. } else { 9. }], flyger), [mix(-13., 6., e(s, 1.5, 1.8)), 9.], sak), [-11., -8.], stund(s, GLAS_G5[0], GLAS_G5[1], 0.1)); let (f, mut p) = if pa { stora(fp, e(s, GLAS_G5[1], GLAS_G5[1] + 0.15), stund(s, 6.5, 6.95, 0.13)) } else { fp }; p.bas.strack -= 0.05 * puls(s, 3.35, 3.7) + 0.03 * puls(s, GLAS_G5[1], GLAS_G5[1] + 0.3); (AX, (f, p), None) }
+                let fp = ser(ser(ser(fp, [mix(-12., 13., u), if u < 1. { -13. } else { 9. }], flyger), [-13., 9.], sak), [-11., -8.], stund(s, GLAS_G5[0], GLAS_G5[1], 0.1)); let (f, mut p) = if pa { stora(fp, e(s, GLAS_G5[1], GLAS_G5[1] + 0.15), stund(s, 6.5, 6.95, 0.13)) } else { fp }; p.bas.strack -= 0.05 * puls(s, 3.35, 3.7) + 0.03 * puls(s, GLAS_G5[1], GLAS_G5[1] + 0.3); (AX, (f, p), None) }
             "g6" | "g7" | "h2" => return Some(None),
             _ => return None,
         };
@@ -316,7 +318,6 @@ impl Bokstav for G {
             _ => Min::default(),
         }
     }
-    fn pa_market<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> { storre(m, ctx, t, "gunga.png", [1300., 849.], 205., 117.) }
     fn kast(&self, _m: &M, i: usize, u: f64) -> [f64; 3] {
         let k = (PI * u).sin();
         match i {
@@ -339,7 +340,7 @@ impl Bokstav for G {
         let mut l = Lager { i_vaskan: self.packat(m, ctx, t), ..Lager::default() };
         match id {
             // gaffelns spetsar bakom axeln, upp och ner
-            "2x" => if let Some((x, (f, p), _)) = m.algen(t) { let kliar = stund(s, 2.0, 3.6, 0.2) + stund(s, 4.7, 6.8, 0.2); let d = 20. * sv(s, 2.4) * kliar; let v = -25f64; let c = [x + 293. + d * v.to_radians().sin(), 462. - d * v.to_radians().cos() + p.bas.lyft * ES];
+            "2x" => if let Some((x, (f, p), _)) = m.algen(t) { let kliar = stund(s, 2.0, 3.6, 0.2) + stund(s, 4.7, 6.8, 0.2); let d = 20. * sv(s, 2.4) * kliar; let v = 35f64; let c = [x + 200. + d * v.to_radians().sin(), 520. - d * v.to_radians().cos() + p.bas.lyft * ES];
                 l.mellan.push(svgr!(<g transform={format!("rotate({:.2} {x:.2} {MARK})", f.luta + p.bas.luta + 2. * p.bas.rikt)}>{sakbild(ctx, &m.f.ting[1], c[0], c[1], 253. * GAFFEL.skala * ES, v, [1., 1.])}</g>)); }
             "3x" => if s >= 0.9 {
                 let ([x0, x1, y, h], ner) = matta_lage(s); let (hel, fram) = hangmattan(ctx, x0, x1, y, h); let mitt = (x0 + x1) / 2.; let kant = y + 330. * h / 642.; let ut = e(s, 0.95, 1.5);
@@ -358,8 +359,8 @@ impl Bokstav for G {
             "3g" => if s >= 1.4 && s < 2.7 { let tg = &m.f.ting[2]; let u = kl(0., 1., (s - 1.4) / 0.35); let ut = ((s - 1.75).max(0.) / 0.9).powi(2); let b = 1000. * MATTA.skala * ES; l.fram.push(sakbild(ctx, tg, tg.hand[0] + 40. * u + 1500. * ut, mix(tg.hand[1], MARK + 40. - b * 0.3, u * u), b, tg.v * (1. - u) + 6. * (ut).min(1.), [1. + 0.12 * ut.min(1.), 1. - 0.12 * ut.min(1.)])); },
             "4x" => { let (mal, v, keps) = self.norpar(m, s); if let Some([x, y, kv]) = keps { l.fram.push(kepsen(ctx, x, y, KEPS_B, kv)); } l.fram.push(grav(ctx, m.f.ting[3].hand, 760. * GRAV.skala * ES, 0., Some(mal), v, true)); }
             // skopan kommer upp ur väskan, tar locket och drar igen det
-            "f2" => { let upp = e(s, 2.6, 3.4); let k = self.lock(m, t); if k > 0.2 { let lk = mjuk((k - 0.5) * 2.).max(0.12); let kant = [VX + 118., V_MARK + (429. - 385. * lk - V_FOT) * VS - 24.]; let vila = [VX + 120., 800.]; let over = [kant[0] + 10., kant[1] - 70.]; let ta = e(s, 3.65, 4.0); let mal = mix2(mix2(vila, over, upp), kant, ta);
-                l.i_vaskan.push(grav(ctx, [VX - 60., 830.], 400., 0., Some(mal), 24. * ta, false)); } }
+            "f2" => { let upp = e(s, 2.6, 3.4); let k = self.lock(m, t); if k > 0.5 { let lk = mjuk((k - 0.5) * 2.).max(0.12); let kant = [VX + 118., V_MARK + (429. - 385. * lk - V_FOT) * VS - 24.]; let vila = [VX + 120., 800.]; let over = [kant[0] + 10., kant[1] - 70.]; let ta = e(s, 3.65, 4.0); let ner = 190. * kl(0., 1., (0.74 - k) / 0.22); let mal = mix2(mix2(vila, over, upp), kant, ta);
+                l.i_vaskan.push(grav(ctx, [VX - 60., 830. + ner], 400., 0., Some([mal[0], mal[1] + ner]), 24. * ta, false)); } }
             _ => {}
         }
         l
@@ -377,8 +378,12 @@ impl Bokstav for G {
             // grävskopan far över älgens huvud och norpar kepsen i farten
             let u = (s - GRAV_G5[0]) / (GRAV_G5[1] - GRAV_G5[0]);
             if u >= 1. { l.fram.push(i_parken(ctx, m, 0., landad, 7. * puls(s, GRAV_G5[1], GRAV_G5[1] + 0.35))); }
-            else if u >= 0. { let c = self.over_alg(u); let k = GRAV_B / 760.; let mut g = vec![grav(ctx, c, GRAV_B * mix(0.8, 1., (2. * u).min(1.)), -14. * (1. - u) + 6. * u, None, 0., true)];
-                if u >= NORP { let w = kl(0., 1., (u - NORP) / 0.32); let hem = rigg(AX, [510.8, 195.8]); let tak = [c[0] + (194. - 380.) * k, c[1] + (62. - 295.) * k]; let [x, y] = mix2(hem, tak, w); g.push(kepsen(ctx, x, y, mix(KEPS_B, 150., w), 14. * (PI * w).sin() - 3. * w)); }
+            else if u >= 0. { let c = self.over_alg(u); let k = GRAV_B / 760.; let b = GRAV_B * mix(0.8, 1., (2. * u).min(1.));
+                let w = kl(0., 1., (u - NORP) / 0.32); let [x, y] = mix2(rigg(AX, [510.8, 195.8]), [c[0] + (194. - 380.) * k, c[1] + (62. - 295.) * k], w);
+                // armen sträcks mot kepsens topp, håller den tills den ligger på taket och går tillbaka till vila
+                let tar = e(u, 0.25, NORP) * (1. - e(u, 0.84, 1.)); let mal = mix2(tapp(c, b), [x + 10., y - mix(105., 60., w)], tar);
+                let mut g = vec![grav(ctx, c, b, -14. * (1. - u) + 6. * u, Some(mal), 20. * tar, true)];
+                if u >= NORP { g.push(kepsen(ctx, x, y, mix(KEPS_B, 150., w), 14. * (PI * w).sin() - 3. * w)); }
                 if u < 0.16 { l.i_vaskan.extend(g); } else { l.fram.extend(g); } }
             // glasögonen landar på nosen
             let u = (s - GLAS_G5[0]) / (GLAS_G5[1] - GLAS_G5[0]); if (0. ..1.).contains(&u) { let [x, y] = kurva([20., MARK - 105.], rigg(AX, GLAS_MITT), u, 330.); let g = bild(ctx, "glasogon.png", [760., 345.], x, y, 465. * ES * mix(0.8, 1., u), 24. * sv(u, 2.) * (1. - u), [1., 1.], 1.); if u < 0.16 { l.i_vaskan.push(g); } else { l.fram.push(g); } }
@@ -409,13 +414,4 @@ impl Bokstav for G {
         l.extend([fx("lampa-klick-3", at("g5", 0.05), 0.7), fx("swoosh-1", at("g5", GRAV_G5[0]), 0.6), brum(at("g5", GRAV_G5[0]), 0.25, 1.3), fx("pop-3", at("g5", mix(GRAV_G5[0], GRAV_G5[1], NORP)), 0.6), fx("landa-mjuk-6", at("g5", GRAV_G5[1]), 0.9), fx("boing-2", at("g5", GLAS_G5[0]), 0.5), fx("landa-mjuk-2", at("g5", GLAS_G5[1]), 0.6), fx("fniss-6", at("g5", 7.1), 0.5)]);
         for i in 0..5 { let g = at("g6", 0.) + GT * i as f64; l.extend([fx("swoosh-2", g + 0.55, 0.16), fx("tra-knarr-2", g + 1.75, 0.25)]); } l.push(fx("jippi-4", at("g6", 3.3), 0.45)); l
     }
-}
-/// det kritan ritade, större i samlingen (h1): motorn ritar det 165 px högt, här läggs en större bild rakt ovanpå. Märkets egen rörelse räknas
-/// bort (samma tal som motorns market_ror), och strax före hej då krymper bilden till motorns mått och försvinner
-fn storre<'a>(m: &M, ctx: &FFramesContext<'a, '_>, t: f64, bild: &str, wh: [f64; 2], h: f64, y: f64) -> Svgr<'a> {
-    let s = t - m.t0("h1"); let a = s - 7.0; let slut = m.t0("h2") - m.t0("h1"); if a < 0. || s >= slut { return Svgr::empty(); }
-    let ton = |c: f64| 34. * (puls(s, c, c + 0.4) + 0.6 * puls(s, c + 0.45, c + 0.8)); let hopp = ton(0.9) + ton(8.9) + (0..5).map(|k| 16. * puls(s - 2.2 - 1.2 * k as f64, 0., 0.35)).sum::<f64>();
-    let ut = e(s, slut - 0.7, slut - 0.35); let sk = e(a, 0., 0.22) * (1. + 0.16 * puls(a, 0.12, 0.5)); let h = mix(h, 165., ut) * sk; let b = h * wh[0] / wh[1]; let y = mix(y, 118., ut) + 3. * (2. * PI * 0.4 * t + 4.).sin();
-    ctx.get_image(bild).map(|im| svgr!(<g transform={format!("scale({:.6}) rotate({:.4}) translate(-960 {:.3})", 1. / 2.3, -2. * (1.3 * t).sin(), -(570. - 1.6 * hopp))} opacity={1. - e(s, slut - 0.45, slut - 0.32)}>
-        <image href={im.href()} x={960. - b / 2.} y={y - h / 2.} width={b} height={h} preserveAspectRatio="none" /></g>)).unwrap_or_else(Svgr::empty)
 }

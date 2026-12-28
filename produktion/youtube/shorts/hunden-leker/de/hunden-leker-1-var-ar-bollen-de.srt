@@ -1,0 +1,20 @@
+1
+00:00:01,900 --> 00:00:04,970
+Oje! Der Ball ist weg! Wo ist er denn hin?
+
+2
+00:00:08,970 --> 00:00:11,190
+Hilfst du dem Hund? Siehst du den Ball?
+
+3
+00:00:18,190 --> 00:00:20,150
+Da ist er! Hinter der Rutsche!
+
+4
+00:00:24,450 --> 00:00:26,380
+Rollen, rollen… da!
+
+5
+00:00:30,180 --> 00:00:32,380
+Juhu! Dein Ball ist wieder da!
+

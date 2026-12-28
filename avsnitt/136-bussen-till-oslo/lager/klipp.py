@@ -24,17 +24,32 @@ def bakgrund():
 @ark
 def hus(): klipp('2-trahus.jpeg', 18, ['hus-rott', 'hus-gult', 'hus-vitt'])
 @ark
-def granar(): klipp('3-granar.jpeg', 18, ['gran-stor', 'gran-2', 'gran-3', 'skog'])
+def granar():
+    klipp('3-granar.jpeg', 18, ['gran-stor', 'gran-2', 'gran-3', 'skog'], hal=60)
+    a = np.asarray(oppna('skog')).copy(); c = a.astype(int); m = nd.binary_dilation((c[..., 0] > c[..., 1] + 12) & (c[..., 0] > 185) & (c[..., 3] > 60), iterations=3); gron = (c[..., 1] > c[..., 0] + 15) & (c[..., 0] < 90) & ~m; _, (y, x) = nd.distance_transform_edt(~gron, return_indices=True)          # de rosa gluggarna mellan granarna blir mörk skog
+    m &= ~nd.binary_dilation((c[..., 2] > 215) & (c[..., 0] < c[..., 2] - 4), iterations=1); a[m, :3] = a[y, x, :3][m]; Image.fromarray(a).save(H / 'skog.png')
 @ark
-def gren(): klipp('4-gren.jpeg', 18, ['gren', 'granris'])
+def gren(): klipp('4-gren.jpeg', 18, ['granris', 'gren'], hal=60)          # sorterade från vänster
 @ark
-def skepp(): klipp('5-skepp.jpeg', 18, ['skrov', 'segel', 'klippa'])
+def skepp():
+    klipp('5-skepp.jpeg', 18, ['skrov', 'segel', 'klippa'], hal=60)
+    a = np.asarray(oppna('segel')).copy(); c = a.astype(int); m = nd.binary_dilation((c[..., 1] > c[..., 0] + 6) & (np.arange(len(a))[:, None] < .2 * len(a)), iterations=2); a[m, 3] = 0; ra = np.nonzero((a[..., 3] > 100).sum(1) > .8 * a.shape[1])[0][0]; a = a[ra:]; Image.fromarray(a[:, ::-1]).save(H / 'segel.png')          # bottnen mellan rån och seglet. Spegelvänt: vinden kommer bakifrån när skeppet seglar åt höger
 @ark
-def drivor(): klipp('6-drivor.jpeg', 14, ['driva-hog', 'driva-lag', 'blad', 'buske', 'staket'])
+def drivor():
+    klipp('6-drivor.jpeg', 14, ['blad', 'driva-lag', 'driva-hog', 'buske', 'staket'], hal=60)
+    im = oppna('driva-hog'); im.resize((round(im.width * .72), im.height), Image.LANCZOS).save(H / 'driva-hog.png')          # smalare, så att rådjuret får plats bredvid
 @ark
-def backe(): klipp('7-backe.jpeg', 14, ['backe'])
+def backe():
+    klipp('7-backe.jpeg', 14, ['backe'], hal=60)
+    a = np.asarray(oppna('backe')).copy(); h, b = a.shape[:2]; y, x = np.mgrid[:h, :b]; u = np.clip(x / b / .2, 0, 1); topp = h * (1 - .14 * np.sin(np.pi / 2 * u) ** 1.3); a[..., 3] = np.where(u < 1, a[..., 3] * np.clip(y - topp + .5, 0, 1), a[..., 3]); c = a.astype(int)
+    a[nd.binary_dilation((c[..., 0] > c[..., 1] + 14) & (c[..., 3] > 0) & (c[..., 0] > 170), iterations=3), 3] = 0; Image.fromarray(a).save(H / 'backe.png')          # nedre kanten går ner i snön, och de rosa gluggarna vid stöden bort
 @ark
 def fika():
-    klipp('8-fika.jpeg', 18, ['vafflan-fika', 'vaffel-hjarta', 'fagelbordet-fika', 'granen-fika', 'fat-vafflor'], 5)
+    # sorterade från vänster. Granen och fågelbordet ur ark 2 (bredare bord), våfflan och fatet ur ark 1
+    for fil in ('8-fika-2.jpeg', '8-fika.jpeg'):
+        behall = {n: (H / f'{n}-fika.png').read_bytes() for n in ('fagelbordet', 'granen')} if fil == '8-fika.jpeg' else {}
+        klipp(fil, 18, ['fagelbordet-fika', 'vafflan-fika', 'granen-fika', 'vaffel-hjarta', 'fat-vafflor'], 5, hal=60)
+        for n, d in behall.items(): (H / f'{n}-fika.png').write_bytes(d)
+    (H / 'vaffel-hjarta.png').unlink()          # används inte: hjärtat klipps ur våfflan i klipp-oslo.py
     for n in ('vafflan-fika', 'granen-fika', 'fagelbordet-fika'): im = oppna(n); ut = Image.new('RGBA', (im.width + 28, im.height + 28)); ut.paste(im, (14, 14)); ut.save(H / f'{n}.png')          # luft runt om: annars får kritans kontur knölar där bilden slutar
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

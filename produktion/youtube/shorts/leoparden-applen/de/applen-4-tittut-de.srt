@@ -1,0 +1,20 @@
+1
+00:00:01,170 --> 00:00:03,120
+Hui! Rauf auf den Baum!
+
+2
+00:00:07,420 --> 00:00:08,930
+Wo ist denn der Leopard?
+
+3
+00:00:16,230 --> 00:00:17,490
+Kuckuck!
+
+4
+00:00:21,190 --> 00:00:22,690
+Wo ist denn der Leopard?
+
+5
+00:00:24,990 --> 00:00:26,800
+Kuckuck! Da bist du ja!
+

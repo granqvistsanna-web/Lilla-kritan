@@ -1,0 +1,101 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/utter-svans.png",
+   "vridpunkt": [
+    624.0,
+    519.1
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/utter-ben-fram-bort.png",
+   "vridpunkt": [
+    256.6,
+    544.9
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/utter-ben-bak-bort.png",
+   "vridpunkt": [
+    524.4,
+    532.4
+   ]
+  },
+  "kropp": {
+   "fil": "cut/utter-kropp.png",
+   "vridpunkt": [
+    428.9,
+    495.5
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/utter-ben-bak.png",
+   "vridpunkt": [
+    592.9,
+    549.4
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/utter-ben-fram.png",
+   "vridpunkt": [
+    328.0,
+    563.6
+   ]
+  },
+  "huvud": {
+   "fil": "cut/utter-huvud.png",
+   "vridpunkt": [
+    296.9,
+    431.1
+   ]
+  }
+ },
+ "oga": [
+  [
+   103,
+   368,
+   15
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   182,
+   437,
+   19
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": [],
+ "ungars_oga": {},
+ "mun": [
+  93,
+  441,
+  62
+ ],
+ "mun_stil": {
+  "farg": "#6B3A28",
+  "lyft": 13,
+  "tjock": 6,
+  "djup": 7
+ }
+}

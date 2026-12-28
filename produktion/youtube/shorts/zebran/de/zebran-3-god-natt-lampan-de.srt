@@ -1,0 +1,12 @@
+1
+00:00:01,220 --> 00:00:04,550
+Oh, da gähnt aber jemand! Bist du jetzt müde?
+
+2
+00:00:08,750 --> 00:00:12,200
+Erst die Lampe. Gähn… gute Nacht, Lampe!
+
+3
+00:00:17,700 --> 00:00:21,340
+Und jetzt der Mond. Gähn… gute Nacht!
+

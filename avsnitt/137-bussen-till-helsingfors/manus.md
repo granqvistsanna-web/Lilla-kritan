@@ -2,7 +2,20 @@
 
 Stadsresa i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), skriven efter [132 Bussen till Kapstaden](../132-bussen-till-kapstaden/manus.md): nallen åker buss genom Helsingfors en ljus sommarkväll och tittar ut genom fönstret. Två djur och två saker vid stoppen, tre saker i fikapausen, ingen sång. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 25.
 
+## BILDEN BYGGS OM 28/12 – läs det här först
+
+**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+
+Nya fikasaker, godkända av Sanna 28/12: bastun (33, 34, 54) i stället för björken; bryggan är kvar men ritas om. `rost-*.txt` är redan ändrade (1992 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
 ## LÄGE 2026-12-27 (för en ny session)
+
+**28/12: Sannas 13 bildpunkter är rättade, ny förhandsvisning med text ligger för granskning** (`film/avsnitt-137-forhandsvisning-text.mp4`, `--snabb`, 4:52). Inte committat.
+- **Ny rad:** 07 *Två ungar simmar bredvid!* (`07-ungar-simmar-bredvid` i `rost-2.txt`). Ungarna ritas av `ungar()` i `helsingfors.rs`, inte på mammans rygg.
+- **Staden vid kajen** är samma lista utifrån och inifrån: `vagen(Dopping)`, räknad om i `ute_saker()` i `helsingfors_vag.rs`. Ändra bara listan, annars rör sig landskapet i glidet igen.
+- **Isbrytaren utifrån** är samma landskap som i fönstret, och kameran åker i sidled med `ute_glid()`. Röken är `roken()`.
+- **Kiosken** i återblicken är 126:s hus och kafékvinna (`i_fonstret_med` i `kopenhamn.rs`, kräver `KVINNA=1`, som `rendera-helsingfors.sh` sätter) med pirogen på disken.
+- Rusttesterna i filerna är inte körda (bygget går bara genom `bygg-resor.sh`).
 
 **Manuset är skrivet. Ingen har godkänt det än.** Det byggs utan delgodkännanden fram till en förhandsvisning med Malins rader som text, enligt uppdraget från huvudsessionen. Ingen röst är beställd eller inspelad: `rost-*.txt` ligger klara med en v4-tagg per replik. Inspelning och slutrendering kräver ett ja från Sanna.
 
@@ -16,7 +29,7 @@ Stadsresa i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-re
 
 | Planen | Manuset | Varför |
 |---|---|---|
-| doppingen: ungarna på ryggen är nyheten | tofsen och de **randiga** ungarna bär stoppet, ungarna sitter fortfarande på ryggen (07, 08) | svanens ungar åker redan på ryggen i Köpenhamn (126). De två resorna ska inte ligga i samma mix |
+| doppingen: ungarna på ryggen är nyheten | tofsen och de **randiga** ungarna bär stoppet, ungarna simmar bredvid mamman (07, 08; Sanna 28/12: *"have kids swim next to mama"*) | svanens ungar åker redan på ryggen i Köpenhamn (126). De två resorna ska inte ligga i samma mix |
 | kyrkan: *"Så många trappsteg!"*, stjärnor på kupolen | *"På de små taken sitter det stjärnor av guld."* och *"Domkyrkan har en jättestor trappa!"* | på foton sitter stjärnorna på de små kupolerna, den stora är slät och grön. Antalet trappsteg är osäkert och sägs inte |
 | uttern: en rad om kanan | två rader: skakar av sig vattnet (20), åker kana (21) | en sak i taget, Malin efter handlingen |
 | uttern syns vid bryggan | uttern syns i viken bredvid klippan, bryggan ligger längre bort | klippan behöver plats åt båda håll så att kanan går fritt ner i vattnet |
@@ -36,11 +49,11 @@ Stadsresa i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-re
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | skrivet 2026-12-27, inte godkänt | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | väntar på Flow: jobben har fallit fyra gånger på timeout 27/12, inga bilder finns | [`bildlista.md`](bildlista.md) |
+| 2 · Lager, djur och saker | klart 27/12: alla bilder gjorda i Flow (modell 2.1), klippta och inmätta, doppingen med ungarna och uttern byggda som dockor, [`kontaktark.jpg`](kontaktark.jpg). Inte granskat av Sanna | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte beställd | `rost-*.txt` |
 | 5 · Ljud | klara i [`ljud/`](ljud/README.md), ingen har lyssnat. Doppingens läte är tills vidare ett eget ljud, ett riktigt söks på Openverse från 28/12 | |
-| 6 · Förhandsvisning | koden är skriven i egna filer (stoppen, vägen in, slutet, fikan) med `koppla-in.py`, `stopp/klipp-helsingfors.py` och skripten i `nalle-flow/`. **Aldrig kompilerad eller körd**, inte inkopplad | |
+| 6 · Förhandsvisning | utan röst uppe för granskning 28/12, 4 min 52 s. QA flaggar bara stilla bild i 3 s vid 1:03: kupolen under Malins fråga, där bara en liten glimt på kulan rör sig. Ingen har lyssnat på ljudet | [`film/avsnitt-137-forhandsvisning-text.mp4`](film/avsnitt-137-forhandsvisning-text.mp4) |
 
 ## Kort
 
@@ -108,9 +121,9 @@ Inga djur syns här, ingen kupol, ingen skorsten och inget fartyg. Björkarna oc
 |---|---|---|
 | helbild: en vik med tät vass mellan runda klippor. **En svart och rödbrun fjädertofs sticker upp bakom vassen.** Bussen bromsar | – | |
 | klipp: detalj på tofsen, som vickar till | 05 *Oj, en fin tofs! Vem är det där?* | |
-| gisspaus 3 s: doppingen simmar sakta fram ur vassen åt vänster, med två små ungar på ryggen | – | vatten (lågt) |
+| gisspaus 3 s: doppingen simmar sakta fram ur vassen åt vänster, och två små ungar simmar efter | – | vatten (lågt) |
 | doppingen poppar | 06 *En dopping!* | `pop`, doppingens läte |
-| klipp: halvbild. **Ungarna gungar med på ryggen**, den ena sträcker på halsen | 0,6 s in: 07 *Två ungar åker på ryggen!* | `fagelunge-pip`, sedan `nalle-fniss-4` (−2,7) |
+| klipp: halvbild. **Ungarna simmar bredvid mamman**, den ena sträcker på halsen | 0,6 s in: 07 *Två ungar simmar bredvid!* | `fagelunge-pip`, sedan `nalle-fniss-4` (−2,7) |
 | klipp: närbild på ungarna. Ränder på huvudet och ryggen | 08 *Ungarna har ränder, som små pyjamasar!* | `nalle-ooo-2` (−16,3) |
 | klipp: helbild. Doppingen reser tofsen och skakar lite på huvudet | 10 *Hej då, doppingen!* | läte, `nalle-hejda-1` (−6,3) |
 | tut, vassen glider | 11 *Vi åker vidare!* | `leksakstut-2` |
@@ -217,7 +230,7 @@ Källkollade 2026-12-27 av en egen faktakoll. Kyrkans stjärnor och båtarnas f�
 | Rad | Påstående | Källa |
 |---|---|---|
 | 01b | Helsingfors är en stor stad i Finland | Wikipedia: 694 392 invånare 31/12 2025 |
-| 05–07 | skäggdoppingen har tofs, häckar mitt i Helsingfors (Tölöviken) och bär sina små ungar på ryggen | finska Wikipedia, RSPB |
+| 05–07 | skäggdoppingen har tofs, häckar mitt i Helsingfors (Tölöviken). De minsta ungarna åker ofta på ryggen, men de simmar också själva bredvid | finska Wikipedia, RSPB |
 | 08 | ungarna är randiga | Wikipedia: svartvitrandiga huvuden. Att ryggen är randig fanns inte på de lästa sidorna, så ränderna är tydligast på huvudet |
 | 12–15 | domkyrkan är vit med gröna kupoler och en stor trappa, stjärnorna sitter på de små kupolerna | Wikipedia, tre foton |
 | 18, 19 | uttern finns i Helsingfors, men är ovanlig | MyHelsinki (Gammelstadsforsen) |

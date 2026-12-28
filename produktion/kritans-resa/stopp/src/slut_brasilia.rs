@@ -29,6 +29,8 @@ const T_HEJDA: f64 = K_NALLE + 0.5;
 const T_IRIS: f64 = T_HEJDA + R61 + 1.6;
 const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 
+/// sjöns höjd (m) i återblicken: samma bild som i fikapausen, med strand och vass
+const SJO_H: f64 = 0.165;
 // ---- platserna (m), som slut_madagaskar.rs ----
 const Z: f32 = -0.22;
 const FORE: [f64; 2] = [0.27, 0.15];
@@ -144,13 +146,13 @@ impl SlutBrasilia {
         // vattnet under bron, och huset med fönstret där brödet står
         let (vx, vy, m) = self.plats(k, self.x[2], Z); let vatten = fframes::svgr!(<g><ellipse cx={vx} cy={vy + 5.} rx={0.275 * m} ry={0.021 * m} fill="#F0D9AE" /><ellipse cx={vx} cy={vy + 2.} rx={0.264 * m} ry={0.017 * m} fill="#74C0E4" /></g>);
         let (hx, hy, hm) = self.plats(k, self.x[4], Z - 0.03);
-        fframes::svgr!(<g>{runt(SAVTRAD, 1, -0.1, 0.3)}{runt(SAVTRAD, 1, 0.24, 0.26)}{runt(PALM, 3, -0.27, 0.42)}
+        fframes::svgr!(<g>{runt(SAVTRAD, 1, -0.1, 0.3)}{runt(PALM, 3, -0.27, 0.42)}
             {self.tukanen(t, k, self.x[0], ctx)}{vatten}
             {self.sak_ord(2, t, k, 0.075, 6.2, 0., 0., |hp| bron("bro-ord", -0.99 * hp * BAGE.1, 0., hp * BAGE.1, 0.99 * hp * BAGE.1, true, ctx))}
             {self.kapybaran(t, k, self.x[3], ctx)}
             {vitthus(hx, hy, 0.36 * hm, 0.4 * hm)}{bild(FONSTER, hx, hy - 0.07 * hm, 0.27 * hm, false, ctx)}{self.sak_ord(4, t, k, 0.085, BROD_LITEN.1, 0., 0.07 + BRADA * 0.27, |hp| fframes::svgr!(<g><ellipse cx="0" cy={-0.02 * hp} rx={0.78 * hp} ry={0.13 * hp} fill="#5FA9D6" /><ellipse cx="0" cy={-0.06 * hp} rx={0.72 * hp} ry={0.1 * hp} fill="#FFFDF6" /><g transform={format!("translate(0 {:.2})", -0.05 * hp)}>{b0(BROD_LITEN, hp)}</g></g>))}
             {runt(MANGOTRAD, 5, 0.03, 0.44)}{self.sak_ord(5, t, k, 0.105, MANGO_LITEN.1, 0., 0.14, |hp| b0(MANGO_LITEN, hp))}
-            {runt(PALM, 6, 0.21, 0.44)}{runt(PALM2, 6, -0.2, 0.3)}{self.sak_ord(6, t, k, 0.15, SJO_LITEN.1, 0., 0., |hp| b0(SJO_LITEN, hp))}</g>)
+            {runt(PALM, 6, 0.21, 0.44)}{runt(PALM2, 6, -0.2, 0.3)}{self.sak_ord(6, t, k, SJO_H, SJO_LITEN.1, 0., 0., |hp| b0(SJO_LITEN, hp))}</g>)
     }
     /// framme: låga träd vid katedralen, och i hejdå-bilden tukanen i sitt träd och kapybaran med fåglarna
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

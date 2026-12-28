@@ -1,0 +1,24 @@
+1
+00:00:01,220 --> 00:00:03,910
+Oj, oj. Nie chce ci się jeszcze spać?
+
+2
+00:00:04,910 --> 00:00:06,820
+Hmm… i co teraz?
+
+3
+00:00:11,620 --> 00:00:13,470
+Patrz, kredka coś rysuje!
+
+4
+00:00:22,020 --> 00:00:24,370
+Poduszka! Proszę, to dla ciebie.
+
+5
+00:00:27,970 --> 00:00:29,220
+Dziękujemy, kredko!
+
+6
+00:00:30,420 --> 00:00:31,270
+Hura!
+

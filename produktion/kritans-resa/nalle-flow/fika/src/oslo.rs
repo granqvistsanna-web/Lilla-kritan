@@ -19,7 +19,7 @@ pub const SAKER: [Sak; 3] = [
 fn punkt(k: &Sak, p: [f64; 2]) -> [f64; 2] { [k.mitt[0] + k.s * k.wh[0] * (p[0] - 0.5), k.mitt[1] + k.s * k.wh[1] * (p[1] - 0.5)] }
 /// ett hjärta glider ut från de andra (resten av våfflan i samma ruta), och tre lugna slingor ånga. Den hela våfflan är borta från samma ögonblick (main.rs)
 pub fn hjarta<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let u = t - liv; if u < 0. { return Svgr::empty(); } let k = &SAKER[0]; let ut = mjuk((u - 0.25) / 1.1); let g = 0.10 * k.s * k.wh[0] * ut;
+    let u = t - liv; if u < 0. { return Svgr::empty(); } let k = &SAKER[0]; let ut = mjuk((u - 0.25) / 1.1); let g = 0.07 * k.s * k.wh[0] * ut;
     let en = |fil: &'static str, dx: f64, dy: f64| -> Svgr<'a> { let [x, y] = punkt(k, [0., 0.]); ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x + dx} y={y + dy} width={k.s * k.wh[0]} height={k.s * k.wh[1]} preserveAspectRatio="none" />)).into() };
     let r: Vec<Svgr<'a>> = (0..3).filter_map(|i| { let f = i as f64; let q = (u - 0.9 - 0.55 * f) / 2.6; if q <= 0. { return None; } let v = q.fract(); let x = k.mitt[0] + 125. * (f - 1.); let y = k.mitt[1] - 40. - 130. * v; let w = 18. * (TAU * (0.6 * q + 0.3 * f)).sin();
         Some(fframes::svgr!(<path d={format!("M{x:.1} {y:.1} q{:.1} -32 0 -64 q{:.1} -32 0 -64", 32. + w, -32. - w)} fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity={0.62 * (PI * v).sin()} />)) }).collect();

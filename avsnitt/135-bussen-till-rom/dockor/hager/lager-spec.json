@@ -1,0 +1,242 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "ben": [
+   0.8811568007230003,
+   0.7322800335678782
+  ],
+  "stjart": [
+   0.5738816086760054,
+   0.8260845006778128
+  ],
+  "hals": [
+   0.6009941256213285,
+   0.21786843973920342
+  ],
+  "hals-ut": [
+   0.869859918662449,
+   0.254179846362404
+  ],
+  "kropp": [
+   0.4685946678716674,
+   0.5174375443806081
+  ],
+  "vinge": [
+   0.22864889290555804,
+   0.7613291588664385
+  ],
+  "huvud": [
+   0.19746949841843653,
+   0.16763766057710927
+  ]
+ },
+ "delar": {
+  "ben-bort": {
+   "bit": "ben",
+   "hojd": 420.8,
+   "fast": [
+    0.4669,
+    0.0985
+   ],
+   "plats": [
+    602.2,
+    567.8
+   ],
+   "mork": 0.84
+  },
+  "stjart": {
+   "bit": "stjart",
+   "hojd": 163.5,
+   "fast": [
+    0.2123,
+    0.2253
+   ],
+   "plats": [
+    862.6,
+    502.7
+   ]
+  },
+  "ben": {
+   "bit": "ben",
+   "hojd": 429.3,
+   "fast": [
+    0.4669,
+    0.0985
+   ],
+   "plats": [
+    671.6,
+    577.1
+   ]
+  },
+  "hals": {
+   "bit": "hals",
+   "hojd": 347.8,
+   "fast": [
+    0.7737,
+    0.8191
+   ],
+   "plats": [
+    534.0,
+    468.6
+   ],
+   "vrid": -7
+  },
+  "hals-ut": {
+   "bit": "hals-ut",
+   "hojd": 440.0,
+   "fast": [
+    0.4951,
+    0.9008
+   ],
+   "plats": [
+    468.9,
+    437.6
+   ],
+   "vrid": 103
+  },
+  "kropp": {
+   "bit": "kropp",
+   "hojd": 299.6,
+   "fast": [
+    0.7239,
+    0.7178
+   ],
+   "plats": [
+    783.8,
+    501.5
+   ]
+  },
+  "vinge": {
+   "bit": "vinge",
+   "hojd": 201.8,
+   "fast": [
+    0.1617,
+    0.2877
+   ],
+   "plats": [
+    571.2,
+    384.9
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 173.6,
+   "fast": [
+    0.7026,
+    0.7728
+   ],
+   "plats": [
+    450.3,
+    202.0
+   ]
+  }
+ },
+ "lager": [
+  "ben-bort",
+  "stjart",
+  "ben",
+  "hals",
+  "hals-ut",
+  "kropp",
+  "vinge",
+  "huvud"
+ ],
+ "sjalvkant": {
+  "ben-bort": [
+   "stjart",
+   "ben",
+   "hals",
+   "hals-ut",
+   "kropp",
+   "vinge",
+   "huvud"
+  ],
+  "stjart": [
+   "ben-bort",
+   "ben",
+   "hals",
+   "hals-ut",
+   "kropp",
+   "vinge",
+   "huvud"
+  ],
+  "ben": [
+   "ben-bort",
+   "stjart",
+   "hals",
+   "hals-ut",
+   "kropp",
+   "vinge",
+   "huvud"
+  ],
+  "hals": [
+   "ben-bort",
+   "stjart",
+   "ben",
+   "hals-ut",
+   "kropp",
+   "vinge",
+   "huvud"
+  ],
+  "hals-ut": [
+   "ben-bort",
+   "stjart",
+   "ben",
+   "hals",
+   "kropp",
+   "vinge",
+   "huvud"
+  ],
+  "kropp": [
+   "ben-bort",
+   "stjart",
+   "ben",
+   "hals",
+   "hals-ut",
+   "vinge",
+   "huvud"
+  ],
+  "vinge": [
+   "ben-bort",
+   "stjart",
+   "ben",
+   "hals",
+   "hals-ut",
+   "kropp",
+   "huvud"
+  ],
+  "huvud": [
+   "ben-bort",
+   "stjart",
+   "ben",
+   "hals",
+   "hals-ut",
+   "kropp",
+   "vinge"
+  ]
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.56,
+   0.44,
+   0.036
+  ],
+  "kind": [
+   0.66,
+   0.62,
+   0.032
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 9,
+   "vinge": 4,
+   "bl": 0
+  },
+  {
+   "ut": 1
+  }
+ ]
+}

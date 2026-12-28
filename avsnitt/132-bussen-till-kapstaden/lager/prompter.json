@@ -148,5 +148,96 @@
    ],
    "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw a sheet with exactly five separate things for a toddler picture book, well apart, not touching, all completely inside the picture. 1) top left, large: one single thick, long, chunky baked rusk lying level, seen from the side a little from above, a long rectangular block with softly uneven straight edges and clear corners, golden brown and a little darker at the edges, with a dry crumbly top and a few big simple crumb marks. 2) top right, large: one single very big round flower seen straight from the front, wide open: a wreath of about fourteen broad, long, pointed petals in clear soft pink, a little darker pink at the tips, in two layers around one very big round soft pale cream pink middle with a simple ring of short soft strokes. 3) bottom left, large: exactly the same flower but still half closed, seen straight from the front, smaller, the pointed pink petals folded inwards like a cup around the middle. 4) bottom middle, very wide: one single big, wide, heavy, round-cornered boulder with a flat level top, about two and a half times as wide as it is tall, in warm sunny grey with a lighter top. 5) bottom right: one simple round warm yellow sun with ten short, thick, rounded rays that sit close to it. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no leaves, no stem, no plate, no ground, no shadow, no animals, no people, no faces, no text."
   }
+ ],
+ "kritans-resa-kapstaden-11-protea": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/132-bussen-till-kapstaden/lager/original/5-buskar.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique and the pink and grey green colours: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine. Plain flat light blue background. Draw one single object, very large, completely inside the picture with air all around: one magnificent giant king protea flower, the big flower of South Africa, seen from the side and slightly from above, so that it looks like a wide open bowl. In the middle one very big, round, high, soft dome in pale cream with a rosy pink top, made of many fine soft upright strokes gathered to a point. Around the dome a rich crown of long, broad, sharply pointed petals in three layers, one behind the other: the back layer stands up tall and fans out behind the dome in deeper pink, the middle layer spreads out to the sides in clear pink, the front layer is shorter and curves outwards in front of the dome in light pink, each petal with a slightly darker pink tip and one soft lighter stripe. Under the flower a short thick stem and four big broad rounded leaves in calm grey green, two to each side, spreading like a collar. The whole flower is wider than it is tall. Clear layered shapes that a toddler can see, rich but tidy. NO outlines, no dark contour lines, no white rims, no vase, no bush, no other flowers, no ground, no shadow, no insects, no animals, no faces, no text."
+  }
+ ],
+ "kritans-resa-kapstaden-12-strand": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/132-bussen-till-kapstaden/lager/original/8-stenar.jpeg",
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/132-bussen-till-kapstaden/lager/original/3-bakgrund.jpeg"
+   ],
+   "prompt": "Use the references only for the drawing technique and the colours: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine. Plain flat light pink background. Draw one single wide object, very large, completely inside the picture with air all around, like a big paper cut-out: one small sheltered beach cove with very big round granite boulders, seen from the front and slightly from above. To the left a group of three huge, smooth, round, egg-shaped grey boulders leaning together, the tallest at the far left. To the right a group of two huge smooth round grey boulders, a little lower. Between the two boulder groups lies open calm turquoise sea water, a wide empty area, with a perfectly straight level top edge, the horizon, clear turquoise far away and lighter mint green nearer, with only two long soft white foam lines. In front of the water one curved soft white foam edge, and in front of that a wide smooth beach of warm white sand, that goes all the way under both boulder groups and ends in one softly rounded bottom edge. The boulders close off the water completely at the left and right sides, so the sea never reaches the outer edge. Above the horizon there is only the plain pink background, no sky. The whole object is about twice as wide as it is tall. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no sky, no sun, no clouds, no plants, no shells, no small stones, no birds, no animals, no people, no faces, no text."
+  }
+ ],
+ "kritans-resa-kapstaden-13-pingvin": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/119-bussen-till-sydpolen/original/pingvin-dockark.jpeg"
+   ],
+   "prompt": "Use the reference for the drawing technique only: soft wax crayon with a thin dark crayon line in the shape's own darker tone, simple rounded shapes, gentle soft shading. Plain flat light green background. Draw a cut-out puppet sheet with exactly three separate parts of ONE cute chubby little African penguin, the black-footed penguin from the beaches of Cape Town, that floats on the water like a duck, seen straight from the side, facing left. The parts lie well apart, not touching, all completely inside the picture, WITHOUT any white rims. 1) left, very large: the body only, without head and without wing: a plump rounded oval lying almost level, a little higher in front, about one and a half times as long as it is tall, with a short thick neck stump pointing up at the front left, black back, a small pointed black tail at the right end, warm cream white side and belly, and ONE clear black band that runs as an arch from the chest along the side of the belly, the typical mark of an African penguin, and three small black dots on the white chest. 2) top right: the head only, seen from the side, facing left: a round black head with a long rounded neck at the bottom, a broad white stripe that curves from the forehead behind the cheek and forward under the chin, a black cheek, a small soft pink patch above the place where the eye would be, and one short sturdy black beak with a pale grey band. NO eye at all, the place for the eye is empty and plain. 3) bottom right: one single wing, a long rounded black flipper with a thin pale edge. No feet. No water, no ground, no shadow, no eyes, no text."
+  }
+ ],
+ "kritans-resa-kapstaden-14-kaka": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/124-bussen-till-paris/lager/original/9-fika.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw one single very large object for a toddler picture book, completely inside the picture: one single long, thick, plump, plaited sweet pastry lying level, seen from the side a little from above, about two and a half times as long as it is tall. It is a braid of three thick, soft, rounded dough strands, with about six big, very clear, fat plait bulges along its length that cross over and under each other, and pinched together into a small rounded tip at each end. Warm golden brown fried dough, lighter honey gold on top of every bulge and deeper caramel brown in the folds between the strands so that every strand is easy to see, soaked in syrup: a few broad, soft, pale honey coloured patches on top of the bulges. Large clear shapes, the plait easy to see, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no sugar, no seeds, no plate, no crumbs, no ground, no shadow, no animals, no people, no faces, no text."
+  }
+ ],
+ "kritans-resa-kapstaden-15-kiosk": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/124-bussen-till-paris/lager/original/2-husrad.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw one single object for layering in a toddler picture book, very large, completely inside the picture, seen exactly straight from the front, standing on one straight ground line: one small friendly food kiosk by the beach, a little taller than it is wide, with smooth warm white walls, a gently curved white gable at the top in the shape of a soft rounded bell, and a turquoise and white striped awning that is short and wide just above the opening. In the middle one single very big, square, open serving window, completely EMPTY, more than half as wide as the kiosk, showing only a plain, calm, dark warm brown room behind, and under it one wide, thick, level wooden counter all the way across the opening, completely empty. Below the counter a plain white wall with three broad turquoise boards. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no food, no plates, no signs, no lamps, no menu, no plants, no door, no ground, no sky, no shadow, no animals, no people, no faces, no text."
+  }
+ ],
+ "kritans-resa-kapstaden-16-stad": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/124-bussen-till-paris/lager/original/2-husrad.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat clear medium blue background. Draw one single wide object for layering in a toddler picture book: one long row of eight friendly old town houses standing tightly wall to wall with no gaps, seen exactly straight from the front, all completely inside the picture. The houses are low and wide, one or two floors high, with flat straight roofs and one simple white level edge along the top, each house in its own single happy clear colour: sunny yellow, coral pink, warm white, mint turquoise, orange, soft lime green, warm white, rose pink. The two warm white houses are different: they have a tall, softly curved, rounded bell shaped white gable in the middle of the front and a low grey thatched roof behind it. Every house has a white framed door with two low steps in front and two or three big simple white framed windows with soft grey blue glass. The whole row stands on one perfectly straight ground line. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no pointed roofs, no chimneys, no signs, no shops, no lamps, no cars, no plants, no ground, no sky, no mountain, no shadow, no animals, no people, no faces, no text."
+  }
  ]
 }

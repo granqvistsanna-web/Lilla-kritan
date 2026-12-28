@@ -1,0 +1,14 @@
+18-en-randig-svans  [curious] Oj, en randig svans! Vem är det där?
+19-en-tiger  [happy] En tiger!
+20-kliver-ner-i-vattnet  [warm] Tigern kliver ner i vattnet.
+21-vill-tigern-bada  [playful] När det är varmt vill tigern bada!
+22-hej-da-tigern  [happy] Hej då, tigern!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-krona-av-fjadrar  [curious] Oj, en liten krona av fjädrar! Vem är det där?
+41-en-pafagel  [happy] En påfågel!
+42-langa-fjadrar  [warm] Påfågeln har långa, långa fjädrar.
+43-titta-pa-fjadrarna  [curious] Titta på fjädrarna …
+44-en-jattestor-solfjader  [amazed] Åh! En jättestor solfjäder!
+45-sa-manga-fina-farger  [warm] Så många fina färger!
+46-hej-da-pafageln  [happy] Hej då, påfågeln!
+47-snart-framme  [cheerful] Snart är vi framme!

@@ -4,8 +4,8 @@
 51-vildsvinet  [warm] Vildsvinet.
 52-stenbjornen  [warm] Stenbjörnen.
 53-munken  [warm] Munken.
-54-lindbladet  [warm] Lindbladet.
-55-och-hacken  [warm] Och häcken.
+54-tornet  [warm] Tornet.
+55-och-kringlan  [warm] Och kringlan.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid Brandenburger Tor!
 56b-fyra-hastar  [amazed] Högst upp står fyra hästar.
 57-tack-bussen  [warm] Tack, bussen!

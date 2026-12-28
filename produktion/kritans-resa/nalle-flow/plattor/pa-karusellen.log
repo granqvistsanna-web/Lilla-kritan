@@ -9,15 +9,15 @@ stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pvagg' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 99/988 (10%) 5.4s
-frames 198/988 (20%) 6.1s
-frames 297/988 (30%) 7.2s
-frames 396/988 (40%) 8.2s
-frames 494/988 (50%) 9.5s
-frames 593/988 (60%) 10.5s
-frames 692/988 (70%) 12.1s
-frames 791/988 (80%) 14.3s
-frames 890/988 (90%) 16.1s
-frames 988/988 (100%) 17.9s
-wrote film/paris-karusellen-snabb.mp4 in 20.0s
-film/paris-karusellen-snabb.mp4 frames 0..988 (0.00s..32.93s) 960x540 in 20.0s
+frames 99/988 (10%) 3.1s
+frames 198/988 (20%) 3.8s
+frames 297/988 (30%) 4.5s
+frames 396/988 (40%) 5.3s
+frames 494/988 (50%) 6.5s
+frames 593/988 (60%) 7.4s
+frames 692/988 (70%) 8.3s
+frames 791/988 (80%) 9.4s
+frames 890/988 (90%) 10.6s
+frames 988/988 (100%) 11.5s
+wrote film/paris-karusellen-snabb.mp4 in 12.8s
+film/paris-karusellen-snabb.mp4 frames 0..988 (0.00s..32.93s) 960x540 in 12.8s

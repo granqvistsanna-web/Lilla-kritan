@@ -154,5 +154,57 @@
    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/124-bussen-till-paris/lager/original/9-fika.jpeg"
   ],
   "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw one single object, very large, in the middle of the picture, completely inside the picture: one big oval pasty lying on one wide, simple, round light blue plate, seen a little from above. The pasty is a flat, open, oval boat of thin brown rye crust with a pinched, wavy, evenly pleated edge of about fourteen big soft folds all the way around, filled with smooth, thick, creamy white rice porridge with a few very soft golden baked spots. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no butter, no egg, no cutlery, no napkin, no steam, no table, no hands, no shadow, no animals, no people, no faces, no text."
+ },
+ "dopping-ark": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "max_credits": 0,
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "retries": 0,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/137-bussen-till-helsingfors/dockor/dopping/original/forlaga.jpeg"
+  ],
+  "prompt": "Character parts sheet for the same cartoon great crested grebe puppet as the reference, exactly the same crayon style, grey brown, cream white, rust red and dark brown colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light pink background, parts spaced well apart and not touching. Exactly four parts. 1) bottom right, very large: the body alone from the side, one long, plump, low boat shape in soft grey brown with the wide creamy white belly along the front and the underside and the very short rounded tail at the right, the back softly rounded and nearly flat, complete and closed and evenly rounded all the way around also where the wing and the neck cover it in the reference, NO wing, NO neck, NO head, NO legs. 2) left, tall: the round head in profile facing left with the short pointed dusty pink beak and the wide rust red ruff with the dark brown edge, together with the long upright creamy white neck as one single piece, the neck getting wider downwards and ending in a plain wide rounded lower end for attaching, the top of the head smooth and round, NO crest, NO tufts, NO eye, NO mouth line, NO cheeks. 3) top middle: the dark brown feather crest alone, two thick, soft, rounded tufts that point up and back, joined at the bottom in one plain rounded base for attaching. 4) top right: the one simple rounded folded wing in darker grey brown, complete. No text, no numbers, no water, no other objects."
+ },
+ "ungar": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "max_credits": 0,
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "retries": 0,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/137-bussen-till-helsingfors/dockor/dopping/original/forlaga.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing style, the thin white sticker rims and the colors. Draw two very cute, tiny, round, fluffy great crested grebe chicks for a toddler picture book, side by side, well apart, not touching, each one one single complete sticker with one thin white sticker rim, seen exactly from the side, both facing left, sitting calmly like two soft round balls with no legs and no feet visible, with a softly rounded underside. Each chick has a round egg-shaped body and a big round head on a short soft neck, pale creamy grey, with four broad, simple, soft dark grey brown stripes running along the back and three along the head and neck, and one very short, small, rounded, dusty pink beak. The left chick looks straight ahead, the right chick stretches its neck a little higher. The faces are blank: no eyes, no mouth line, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no single feathers, no small details. No crest, no water, no ground, no text. Plain light pink background, nothing else in the picture."
+ },
+ "utter-ark": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "max_credits": 0,
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "retries": 0,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/137-bussen-till-helsingfors/dockor/utter/original/forlaga.jpeg"
+  ],
+  "prompt": "Character parts sheet for the same cartoon otter puppet as the reference, exactly the same crayon style, warm chocolate brown and creamy light beige colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light blue background, parts spaced well apart and not touching. Exactly five parts. 1) top right, very large: the body alone from the side, one long, low, smooth sausage shape in warm chocolate brown with the creamy light beige belly and chest along the lower edge, complete and closed and evenly rounded all the way around also where the head, the legs and the tail cover it in the reference, NO head, NO legs, NO tail. 2) top left, large: the round broad flat head in profile facing left with the short blunt creamy light beige muzzle, the dark brown nose and the one very small round ear, together with a short thick neck as one single piece, the neck complete and round and closed at the right end for attaching, NO eye, NO mouth line, NO cheeks. 3) bottom left: one short sturdy front leg, straight and upright, with a wide rounded shoulder at the top for attaching and a simple rounded paw pointing left. 4) bottom middle: one short sturdy hind leg, straight and upright, with a big rounded thigh at the top for attaching and a simple rounded paw pointing left. 5) bottom right: the long, thick, smooth tail alone, lying straight and level, widest at the left end with a plain rounded root for attaching, tapering to a soft rounded tip at the right. No text, no numbers, no water, no other objects."
+ },
+ "utter-rullad": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "max_credits": 0,
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "retries": 0,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/137-bussen-till-helsingfors/dockor/utter/original/forlaga.jpeg"
+  ],
+  "prompt": "The same cartoon otter as in the reference, exactly the same crayon style, warm chocolate brown and creamy light beige colors, the same round head, blunt muzzle, dark brown nose and very small round ear. Now the otter is asleep, curled up in one soft, round, low bun, seen from the side, the head resting calmly on its own front paws at the left with the closed eye as one single short, soft, dark brown curved line, and the long thick tail wrapped around the front of the body. One single sticker with one thin white sticker rim only around the outside, no white lines inside the animal. Cute, chubby, peaceful, level flat underside. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no single hairs, no small details. No water, no ground, no text. Plain light blue background, nothing else in the picture."
  }
 }

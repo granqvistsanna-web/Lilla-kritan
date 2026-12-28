@@ -4,8 +4,8 @@
 51-gasen  [warm] Gåsen.
 52-tornet  [warm] Tornet.
 53-pannkakan  [warm] Pannkakan.
-54-lonnlovet  [warm] Lönnlövet.
-55-och-tradet  [warm] Och trädet.
+54-skolbussen  [warm] Skolbussen.
+55-och-raketen  [warm] Och raketen.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid Vita huset!
 57-tack-bussen  [warm] Tack, bussen!
 58-vilken-fin-resa  [warm] Åh, vilken fin resa!

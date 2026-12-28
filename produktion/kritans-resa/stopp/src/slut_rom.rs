@@ -33,20 +33,22 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 const Z: f32 = -0.22;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
-const ORD_X: [f64; 7] = [1330., 1230., 1330., 1180., 1130., 1130., 1130.];
+const ORD_X: [f64; 7] = [1330., 1230., 1330., 1060., 1130., 1130., 1130.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): svalan, hägern. Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.135, 0.36];
 /// Colosseum i återblicken, och när bussen är framme: z och bredd (m)
-const COL_ORD: (f32, f64) = (Z - 0.40, 0.98);
-const COL_BORTA: (f32, f64) = (-1.7, 1.9);
+const COL_ORD: (f32, f64) = (Z - 0.40, 0.75);
+const COL_BORTA: (f32, f64) = (-1.1, 1.36);
 /// taket med boet: höjden (m)
 const TAK_M: f64 = 0.36;
+/// bilden på taket har så mycket tom kant nertill (av höjden): sänks så att väggen står på marken
+const TAK_NER: f64 = 0.033;
 /// låga murar: svalans, och glassens
 const MUR_M: f64 = 0.12;
 /// hejdå-bilden: x från bussen (m): hägern, taket med svalan, fontänen, Colosseum
-const VID: [f64; 4] = [0.40, 0.88, -0.60, 0.14];
+const VID: [f64; 4] = [0.40, 0.88, -0.60, 0.34];
 /// så mycket av himlen ligger ovanför bilden
 const UPP: f64 = 190.;
 
@@ -141,15 +143,15 @@ impl SlutRom {
             {runt(CYPRESS, 2, 0.30, 0.42)}{self.djuret(1, t, hx, hy, hm, ctx)}
             {self.muren(k, self.x[4], 0.42)}{self.sak_ord(4, t, k, 0.15, GLASSEN_LITEN.1, 0., 0.97 * MUR_M, |hp| bild(GLASSEN_LITEN, hp))}
             {self.sak(t, k, APELSIN, self.x[5], Z - 0.02, 0.46, false, ctx)}{self.sak_ord(5, t, k, 0.18, APELSINEN_LITEN.1, 0., 0.13, |hp| bild(APELSINEN_LITEN, hp))}
-            {self.sak_ord(6, t, k, TAK_M, TAKET_LITEN.1, 0.4, 0., |hp| bild(TAKET_LITEN, hp))}{runt(KRUKA, 6, 0.42, 0.12)}</g>)
+            {self.sak_ord(6, t, k, TAK_M, TAKET_LITEN.1, 0.4, 0., |hp| fframes::svgr!(<g transform={format!("translate(0 {:.1})", TAK_NER * hp)}>{bild(TAKET_LITEN, hp)}</g>))}{runt(KRUKA, 6, 0.42, 0.12)}</g>)
     }
     /// framme: Colosseum på andra sidan torget, och i hejdå-bilden djuren, fontänen och taket
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let (z, b) = COL_BORTA; let (sx, sy, m) = self.plats(k, xb + VID[3], z); let w = b * m;
-        let huset = if sx - w / 2. > 1960. { Svgr::empty() } else { fframes::svgr!(<g>{skugga(sx, sy - 2., 0.52 * w, 1.)}{crate::kopenhamn::bild(COLOS, sx, sy, w / COLOS.1, false, ctx)}{self.sak(t, k, TRAD1, xb + VID[3] - 1.25, z + 0.2, 0.92, false, ctx)}{self.sak(t, k, TRAD2, xb + VID[3] + 1.3, z + 0.2, 0.8, false, ctx)}</g>) };
+        let huset = if sx - w / 2. > 1960. { Svgr::empty() } else { fframes::svgr!(<g>{skugga(sx, sy - 2., 0.52 * w, 1.)}{crate::kopenhamn::bild(COLOS, sx, sy, w / COLOS.1, false, ctx)}{self.sak(t, k, TRAD1, xb + VID[3] - 0.95, z + 0.2, 0.78, false, ctx)}{self.sak(t, k, TRAD2, xb + VID[3] + 1.0, z + 0.2, 0.7, false, ctx)}</g>) };
         if !(K_HEL..K_NALLE).contains(&t) { return huset; }
-        let (hx, hy, hm) = self.plats(k, xb + VID[0], Z + 0.42); let zt = Z + 0.1; let (tx, ty, tm) = self.plats(k, xb + VID[1], zt); let h = TAK_M * tm; let tw = h * TAKET_LITEN.1;
-        fframes::svgr!(<g>{huset}{self.fontanen(t, k, xb + VID[2], Z - 0.05, 0.42, 1. + 0.9 * mjuk((t - T_NICK + 0.2) / 0.7), ctx)}{self.sak(t, k, TAKET_LITEN, xb + VID[1], zt, TAK_M, false, ctx)}{self.djuret(0, t, tx + (TAK_BO[0] - 0.5) * tw, ty - h * (1. - TAK_BO[1]), 0.62 * tm, ctx)}{self.djuret(1, t, hx, hy, hm, ctx)}</g>)
+        let (hx, hy, hm) = self.plats(k, xb + VID[0], Z + 0.42); let zt = Z + 0.1; let (tx, ty, tm) = self.plats(k, xb + VID[1], zt); let h = TAK_M * tm; let tw = h * TAKET_LITEN.1; let ner = TAK_NER * h; let tak = |x: f64, y: f64| crate::kopenhamn::bild(TAKET_LITEN, x, y, h, false, ctx);
+        fframes::svgr!(<g>{huset}{self.fontanen(t, k, xb + VID[2], Z - 0.05, 0.42, 1. + 0.9 * mjuk((t - T_NICK + 0.2) / 0.7), ctx)}{slag(tx, ty - 2., [0.4, 0.13], tak(0., ner))}{skugga(tx, ty - 2., 0.4 * tw, 1.)}{tak(tx, ty + ner)}{self.djuret(0, t, tx + (TAK_BO[0] - 0.5) * tw, ty + ner - h * (1. - TAK_BO[1]), 0.62 * tm, ctx)}{self.djuret(1, t, hx, hy, hm, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-rom.py) och ljudet
@@ -199,7 +201,7 @@ impl Video for SlutRom {
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {self.bakgrund(t, k, ctx)}
-            <g filter="url(#boil-slut)">{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
+            <g filter="url(#boil-slut)">{self.framme(t, k, ctx)}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g>
             {buss}
             {iris}
         </svg>)

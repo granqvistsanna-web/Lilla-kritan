@@ -60,9 +60,9 @@ const KANNA = (() => { const g = new THREE.PlaneGeometry(KAN.width * KS, KAN.hei
 const KANHEM = v3(O.SAKER[2].x0 + (144 - KAN.width / 2) * 0.95 * KS, O.SAKER[2].y0 + 0.095 - 36 * 0.95 * KS, O.SAKER[2].z0);
 const tassL = h => { const [x, y] = A.tass('l', h); return [(x - 512) * FIG.ENHET, FIG.y + (FOT - y) * FIG.ENHET]; };
 const KANH = (() => { let b = 0; for (let h = -30; h <= 70; h++) if (Math.abs(tassL(h)[1] - KANHEM.y) < Math.abs(tassL(b)[1] - KANHEM.y)) b = h; return b; })(), HK = [KANHEM.x - tassL(KANH)[0] + 0.01, 0.125];   // bakom kärran, så att kannan syns hela vägen
-function kannanBars(t, l, r) { const g = t - KANT[0], u = mjuk((g - 0.1) / 0.45), kant = KANHEM.y + 0.07 * u, z1 = leo.position.z + 0.014, c = mjuk((t - OVER + 0.3) / 0.6);
+function kannanBars(t, l, r) { const g = t - KANT[0], u = mjuk((g - 0.1) / 0.45), kant = KANHEM.y + 0.057 * u, z1 = leo.position.z + 0.014, c = mjuk((t - OVER + 0.3) / 0.6);
   const a = KANHEM.clone().lerp(v3(l.x, 0, 0), mjuk((g - 0.5) / 0.25)); a.y = Math.max(kant, lerp(kant, l.y, mjuk((g - 0.5) / 0.25))); 
-  KANNA.position.set(lerp(a.x, r.x, c ** 1.5), lerp(a.y, r.y, mjuk(c * 1.35)), KANHEM.z); KANNA.position.z = lerp(KANHEM.z, z1, mjuk((c - 0.8) / 0.2)); }
+  KANNA.position.set(lerp(a.x, r.x, c ** 1.75), lerp(a.y, r.y, mjuk(c * 1.6)), KANHEM.z); KANNA.position.z = lerp(KANHEM.z, z1, mjuk((c - 0.8) / 0.2)); }
 const STRIL = v3((366 - 144) * KS, (36 - 84) * KS, 0);
 
 // ---- fåglarna, en blå och en röd (Sanna 2026-12-13, 1:25): kroppen är urklippet, vinge, näbb och ben i kod; origo i fötterna (459, 678); FS = px per enhet, 15 % mindre än först (Sanna 2026-12-13, 2:46) ----

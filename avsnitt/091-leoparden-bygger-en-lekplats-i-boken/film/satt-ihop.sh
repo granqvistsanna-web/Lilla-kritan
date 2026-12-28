@@ -25,7 +25,13 @@ bash ../../produktion/three-rum/popupbok/musik.sh $T/utan-musik.wav $SC $T/mix.w
 M=$(ffmpeg -hide_banner -i $T/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 [ -f "$UT" ] && { mkdir -p film/aldre; mv "$UT" "film/aldre/avsnitt-091$X-$(date +%Y%m%d%H%M).mp4"; }
+if [ -z "$X" ]; then   # svenska (2026-12-27): fast nivå och limiter. loudnorm blir dynamisk här (mixens LRA 14,7 > 11) och höjde Malins repliker olika mycket, 2,5–9 dB
+ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
+  "[1:a]volume=1dB,aresample=192000,alimiter=limit=0.76:level=false:attack=5:release=80,aresample=48000[a]" \
+  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
+else
 ffmpeg -loglevel error -y -i $T/bild.mp4 -i $T/mix.wav -filter_complex \
   "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.68:level=false[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k $UT
+fi
 langd $UT

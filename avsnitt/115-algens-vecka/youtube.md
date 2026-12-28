@@ -23,7 +23,7 @@ Veckans dagar för små barn | Älgens vecka | Lilla Kritan
 ## Beskrivning
 
 ```
-Vad gör älgen den här veckan? På måndag går älgen till förskolan. På tisdag målar den ett hjärta. På onsdag gräver älgen i sanden med kaninen, och på torsdag blir det pannkakor! Fredag är mysdag under filten, på lördag badar älgen med ankan och på söndag vilar den.
+Vad gör älgen den här veckan? På måndag går älgen till förskolan. På tisdag målar den ett hjärta. På onsdag gräver älgen i sanden med kaninen, och på torsdag blir det pannkakor! På fredag dansar älgen till musiken och myser sedan under filten, på lördag badar älgen med ankan och på söndag vilar den.
 
 Varje dag har sin egen färg på väggen, så det är lätt att se när en ny dag börjar. Först kommer frågan, sedan en paus så att barnet hinner gissa, och sedan svaret. På slutet kommer alla sju dagarna en gång till, och så sjunger vi veckosången.
 
@@ -31,15 +31,15 @@ En film om veckodagarna för de minsta, ungefär 1–4 år. Till er vuxna: vilke
 
 0:00 Hej, älgen!
 0:14 Måndag: älgen går till förskolan
-0:41 Tisdag: älgen målar
-1:11 Onsdag: älgen gräver i sanden
-1:49 Torsdag: älgen äter pannkakor
-2:17 Fredag: älgen myser under filten
-2:43 Lördag: älgen badar
-3:16 Söndag: älgen vilar
-3:42 Alla dagarna en gång till
-4:20 Veckosången: Det blir sju
-4:58 Hej då, älgen!
+0:49 Tisdag: älgen målar
+1:19 Onsdag: älgen gräver i sanden
+1:59 Torsdag: älgen äter pannkakor
+2:27 Fredag: älgen dansar till radion
+3:01 Lördag: älgen badar
+3:36 Söndag: älgen vilar
+4:03 Alla dagarna en gång till
+4:41 Veckosången: Det blir sju
+5:20 Hej då, älgen!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

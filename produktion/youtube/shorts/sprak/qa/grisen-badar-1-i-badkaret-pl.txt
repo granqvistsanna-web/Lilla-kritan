@@ -1,0 +1,9 @@
+grisen-badar-1-i-badkaret-pl längd 32.500000   I: -14.8 LUFS  Peak: -1.9 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: silence_start: 11.080542 silence_duration: 3.342417 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (1 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/grisen-badar-1-i-badkaret-pl-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

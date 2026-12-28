@@ -7,8 +7,8 @@
 30-en-kanelbulle  [happy] En kanelbulle!
 31-luktar-kanel-och-socker  [warm] Kanelbullen luktar kanel och socker.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
-33-smultron  [happy] Smultron!
-34-vaxer-bland-stenarna  [warm] Smultronen växer bland stenarna.
+33-en-dalahast  [happy] En dalahäst!
+34-gjord-av-tra  [warm] Den är röd, och gjord av trä.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 36-ett-tag  [happy] Ett tåg!
 37-taget-under-marken  [warm] Tåget kör under marken.

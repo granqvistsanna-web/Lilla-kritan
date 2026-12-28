@@ -1,6 +1,6 @@
 //! 130 Bussen till Washington, slutet (STOPP=slut-washington): återblicken, framme vid Vita huset och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
 //! Tornet med sin spegelbild och Vita huset ligger längre bort än djuren. Tiderna skrivs av TIDER=<mapp> till slut-washington.json. Replikernas längder: washington_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::{bild, flyter, krus}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, washington::{fontan, sitter, spegelbild, ungbild, vatten, vila, Djur, BG_FAS, GASEN, SJUNK, TVATTEN}, washington_matt::*, washington_rader::*, washington_vag::vagbana, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{bild, flyter, krus}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, washington::{fontan, kiosken, kvarter, sitter, spegelbild, ungbild, vatten, vila, Djur, PA_DISKEN, BG_FAS, GASEN, TVATTEN}, washington_matt::*, washington_rader::*, washington_vag::vagbana, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -31,11 +31,19 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 
 // ---- platserna (m), som slut_paris.rs ----
 const Z: f32 = -0.22;
+/// dammarna ligger på gräset bortom vägen, aldrig ut över den: gåsens z, och hur långt bakom tvättbjörnen bäcken ligger
+const GAS_Z: f32 = -0.55;
+const BACK_DZ: f32 = -0.26;
 /// Vita huset och tornet ligger längre bort: z och höjd i återblicken, framme och i hejdå-bilden
 const HUS: (f32, f64) = (-0.9, 0.40);
 const HUS_FRAMME: (f32, f64, f64) = (-0.9, 0.55, 0.36);
 const TORN_LANGT: (f32, f64) = (-1.35, 0.73);
 const DAMM_FRAM: f32 = -0.42;
+/// husraderna bakom återblicken: djup och höjd
+const STAD_Z: f32 = -1.7;
+const STAD_H: f64 = 0.52;
+/// pannkakskioskens höjd
+const KIOSK_M: f64 = 0.50;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
 const ORD_X: [f64; 7] = [1150., 1200., 1220., 1290., 1130., 1130., 1130.];
@@ -61,7 +69,7 @@ impl SlutWashington {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - [Z, HUS.0, Z, TORN_LANGT.0, Z, Z, Z][i]) as f64 / f);
+        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - [Z, HUS.0, GAS_Z, TORN_LANGT.0, Z, Z, Z][i]) as f64 / f);
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutWashington { x, djur: [ny("tvattliten", TVATTEN), ny("gasliten", GASEN)], ute }
     }
@@ -106,17 +114,17 @@ impl SlutWashington {
         if i == 0 { sitter(&mut p, 1.); let upp = if hel { -11. * fonster3(t, T_NICK - 0.2, 1.6) } else { 0. }; p.v.push(("ben-fram", upp)); p.v.push(("ben-fram-bort", upp)); }
         let skala = 1. + if hel { 0. } else { 0.06 * bump(t, ORD[2 * i] - 0.25, 0.45) };
         let blinkar = [2.6 + f, 7.3 + f, 12.9 + f, K_HEL + 0.6 + 0.3 * f, K_HEL + 3. + 0.2 * f]; let g = if hel { [-1., 12.] } else { gul(2 * i, t, s) };
-        fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1] + if i == 0 { 1000. * SJUNK / TVATT_H } else { 0. })}>{self.djur[i].wa_fri(1. - blink(t, &blinkar), g, i == 0, &p, ctx)}</g>)
+        fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].wa_fri(1. - blink(t, &blinkar), g, i == 0, &p, ctx)}</g>)
     }
     /// en liten rund damm med mitten på x, `b` m bred
     fn dammen<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, b: f64) -> Svgr<'a> {
-        let (sx, sy, m) = self.plats(k, x, z); let (rx, ry) = (0.5 * b * m, 0.085 * b * m + 6.); if sx + rx < -150. || sx - rx > 2070. { return Svgr::empty(); } let id = format!("sdamm{:.0}", x.abs() * 100.);
+        let (sx, sy, m) = self.plats(k, x, z); let (rx, ry) = (0.5 * b * m, 0.045 * b * m + 6.); if sx + rx < -150. || sx - rx > 2070. { return Svgr::empty(); } let id = format!("sdamm{:.0}", x.abs() * 100.);
         fframes::svgr!(<g><ellipse cx={sx} cy={sy} rx={rx + 9.} ry={ry + 6.} fill="#C9BE9F" /><ellipse cx={sx} cy={sy} rx={rx} ry={ry} fill="url(#wa-damm)" /><clipPath id={id.clone()}><ellipse cx={sx} cy={sy} rx={rx} ry={ry} /></clipPath><g clip-path={format!("url(#{id})")}><g transform={format!("translate({:.1} 0)", sx - 960.)}>{krus(t, 300., sy - ry, sy + ry, 1920., 0.6)}</g></g></g>)
     }
     /// tvättbjörnen med nöten, vid sin bäck
     fn tvatten<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(k, x, z);
-        fframes::svgr!(<g>{self.dammen(t, k, x - 0.27, z, 0.3)}{self.sak(t, k, STEN, x - 0.38, z + 0.03, 0.035, false, ctx)}{skugga(sx + 0.05 * HOJD[0] * m, sy, 0.3 * HOJD[0] * m, 1.)}{self.djuret(0, t, sx, sy, m, ctx)}</g>)
+        fframes::svgr!(<g>{self.dammen(t, k, x - 0.27, z + BACK_DZ, 0.3)}{self.sak(t, k, STEN, x - 0.36, z + BACK_DZ + 0.01, 0.035, false, ctx)}{skugga(sx + 0.05 * HOJD[0] * m, sy, 0.3 * HOJD[0] * m, 1.)}{self.djuret(0, t, sx, sy, m, ctx)}</g>)
     }
     /// gåsen som simmar med ungarna på rad efter sig, eller (`land`) går med dem på gräset. x: gåsen
     fn gasen<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, land: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -128,7 +136,7 @@ impl SlutWashington {
         let ungar: Vec<Svgr<'a>> = (0..3).map(unge).collect();
         if land { return fframes::svgr!(<g>{skugga(sx, sy, 0.24 * HOJD[1] * m, 1.)}{self.djuret(1, t, sx, sy, m, ctx)}{ungar}</g>); }
         let y = sy + (GAS_FOT[1] - GAS_VATTEN) * s + 1.6 * (TAU * t / 2.9).sin();
-        fframes::svgr!(<g>{self.dammen(t, k, x + 0.09, z, 0.56)}{flyter("sl-gas", t, sx, sy, 0.26 * HOJD[1] * m, 60., self.djuret(1, t, sx, y, m, ctx))}{ungar}</g>)
+        fframes::svgr!(<g>{self.dammen(t, k, x + 0.08, z, 0.5)}{flyter("sl-gas", t, sx, sy, 0.26 * HOJD[1] * m, 60., self.djuret(1, t, sx, y, m, ctx))}{ungar}</g>)
     }
     /// Vita huset med häcken och fontänen. x: husets mitt, st: fontänens stråle (m)
     #[allow(clippy::too_many_arguments)]
@@ -150,13 +158,19 @@ impl SlutWashington {
         fframes::svgr!(<g>{self.sak(t, k, ALMRAD, x - 0.62, z - 0.05, 0.27, false, ctx)}{self.sak(t, k, ALMRAD, x + 0.62, z - 0.05, 0.27, true, ctx)}{skugga(sx, sy, 0.7 * w, 0.8)}<g transform={format!("translate({sx:.1} {sy:.1}) scale({q:.4}) translate({:.1} {:.1})", -sx, -sy)}>{kontur}{torn()}</g>
             <path d={d(9.)} fill="#D9D4C6" /><path d={d(3.)} fill="#B5B0A3" /><path d={d(0.)} fill="url(#wa-damm)" /><clipPath id={format!("{id}-d")}><path d={d(0.)} /></clipPath><g clip-path={format!("url(#{id}-d)")}>{spegelbild(id, t, TORN, sx, y0, (0.45 * ho).min(0.92 * (y1 - y0)), w, 0., vick, ctx)}{krus(t, 300., y0 + 4., y1, 1920., 0.5)}</g></g>)
     }
+    /// husraderna bakom allt, i två bitar runt Vita huset och tornet: staden tar aldrig slut (Sanna 28/12). a, b: från och till (m), raden slutar alltid med ett helt hus
+    fn stad<'a>(&self, k: Vec3, a: f64, b: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (h, (sa, y, m)) = (STAD_H, self.plats(k, a, STAD_Z)); let n = ((b - a) / (h * HUSRAD.1)).round().max(1.); kvarter(sa, n as i32, y, h * m, 2100., ctx)
+    }
+    /// kiosken där kafémannen säljer pannkakorna. Pannkakorna på disken ritas av sak_ord, med gul kontur på sitt ord
+    fn kiosk<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - (PA_DISKEN[0] - 0.5) * KIOSK_M * KIOSK.1, Z); kiosken("sl-kiosk", t, sx, sy, KIOSK_M * m, false, ctx) }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx); let x = |i: usize| self.x[i];
         let en = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
-        fframes::svgr!(<g>{self.huset(t, k, x(1), HUS.0, HUS.1, 0.05 + 0.05 * mjuk((t - ORD[1]) / 0.5), true, ctx)}{self.tornet(t, k, x(3), [-0.34, 0.95], TORN_LANGT.1, true, ctx)}
-            {self.sak(t, k, SKOGTRAD, x(0) + 0.24, Z - 0.3, 0.46, false, ctx)}{self.tvatten(t, k, x(0), Z, ctx)}{self.gasen(t, k, x(2), Z, false, ctx)}
-            {runt(STEN, 4, 0., 0.085)}{self.sak_ord(4, t, k, 0.14, PANNKAKA_LITEN.1, 0., 0.07, |hp| en(PANNKAKA_LITEN, hp))}
+        fframes::svgr!(<g>{self.stad(k, x(0) - 4.0, x(1) - 0.5, ctx)}{self.stad(k, x(1) + 0.55, x(3) - 0.55, ctx)}{self.stad(k, x(3) + 0.75, buss_x(SLUT) + 4.5, ctx)}{self.huset(t, k, x(1), HUS.0, HUS.1, 0.05 + 0.05 * mjuk((t - ORD[1]) / 0.5), true, ctx)}{self.tornet(t, k, x(3), [-0.24, 0.95], TORN_LANGT.1, true, ctx)}
+            {self.sak(t, k, SKOGTRAD, x(0) + 0.24, Z - 0.3, 0.46, false, ctx)}{self.tvatten(t, k, x(0), Z, ctx)}{self.gasen(t, k, x(2), GAS_Z, false, ctx)}
+            {self.kiosk(t, k, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KIOSK_M, PANNKAKA_LITEN.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| en(PANNKAKA_LITEN, hp))}
             {runt(LONN, 5, 0.18, 0.46)}{self.sak_ord(5, t, k, 0.17, LONNLOV_LITEN.1, 0.3, 0., |hp| en(LONNLOV_LITEN, hp))}
             {self.sak_ord(6, t, k, 0.48, HALTRADET_LITEN.1, 0.24, 0., |hp| en(HALTRADET_LITEN, hp))}</g>)
     }
@@ -164,7 +178,7 @@ impl SlutWashington {
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let (z, h, dx) = HUS_FRAMME; let hel = (K_HEL..K_NALLE).contains(&t); let st = 0.10 + 0.045 * if hel { fonster3(t, T_NICK, 1.6) } else { mjuk((t - T_FRAMME) / 0.6) };
         let hus = self.huset(t, k, xb + dx, z, h, st, false, ctx); let trad = |x: f64, h: f64| self.sak(t, k, PARKTRAD, xb + x, z + 0.12, h, x > 0., ctx);
-        if !hel { return fframes::svgr!(<g>{hus}{trad(-0.66, 0.42)}{trad(1.36, 0.42)}</g>); }
+        if !hel { return fframes::svgr!(<g>{hus}{trad(1.36, 0.42)}</g>); }
         let [tv, ga, to] = VID;
         fframes::svgr!(<g>{self.tornet(t, k, xb + to.0, [-0.9, 0.26], 0.88, false, ctx)}{hus}{self.sak(t, k, SKOGTRAD, xb + tv.0 + 0.26, tv.1 - 0.2, 0.46, false, ctx)}{self.tvatten(t, k, xb + tv.0, tv.1, ctx)}{self.gasen(t, k, xb + ga.0, ga.1, true, ctx)}</g>)
     }

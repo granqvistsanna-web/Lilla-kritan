@@ -1,0 +1,16 @@
+1
+00:00:00,900 --> 00:00:03,530
+Schau mal, der Malstift malt was!
+
+2
+00:00:09,400 --> 00:00:12,060
+Eine Banane! Bitte schön, kleiner Hase.
+
+3
+00:00:14,660 --> 00:00:16,290
+Oh! Ist die für dich?
+
+4
+00:00:20,290 --> 00:00:22,760
+Juhu! Danke, lieber Malstift!
+

@@ -1,0 +1,20 @@
+1
+00:00:00,860 --> 00:00:03,160
+Oj! A gdzie jest ostatnie jabłko?
+
+2
+00:00:07,660 --> 00:00:10,260
+Pomożesz lamparcikowi? Widzisz jabłko?
+
+3
+00:00:18,060 --> 00:00:19,630
+Jest! Za drzewem!
+
+4
+00:00:31,630 --> 00:00:33,140
+Do koszyka… pyk!
+
+5
+00:00:37,440 --> 00:00:39,460
+Hura! Koszyk jest pełny!
+

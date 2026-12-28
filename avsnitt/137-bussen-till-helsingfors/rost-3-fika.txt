@@ -7,8 +7,8 @@
 30-en-pirog  [happy] En pirog!
 31-full-av-grot  [playful] Den är full av varm, mjuk gröt!
 32-vad-blir-det-nu  [curious] Vad blir det nu?
-33-en-bjork  [happy] En björk!
-34-vit-stam  [warm] Björken har vit stam.
+33-en-bastu  [happy] En bastu!
+34-varmt-och-skont  [warm] Där är det varmt och skönt.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 36-en-brygga  [happy] En brygga!
 37-har-vilar-uttern  [warm] Här vilar uttern.

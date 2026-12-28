@@ -185,7 +185,7 @@ fn bage(a: P, b: P, rx: f64, ry: f64, stor: bool, svep: bool) -> Vec<Seg> {
 }
 
 /// _mjukD: draget lagt om i jämna punkter, hörnen rundade, en svag buktning, skrivet som en mjuk kurva (tal med en decimal, som JS)
-fn mjuk_d(e: &Bana) -> String {
+fn mjuk_d(e: &Bana, rund: f64) -> String {
     let l = e.l;
     let n = ((l / 4.) + 0.5).floor().max(16.) as usize;
     let slut = avst(e.punkt(0.), e.punkt(l)) < 2.;
@@ -194,7 +194,7 @@ fn mjuk_d(e: &Bana) -> String {
     let (mut x0, mut y0, mut x1, mut y1) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
     for q in &p { x0 = x0.min(q[0]); x1 = x1.max(q[0]); y0 = y0.min(q[1]); y1 = y1.max(q[1]); }
     let (kort, lang) = ((x1 - x0).min(y1 - y0), (x1 - x0).max(y1 - y0));
-    let sig = ((if slut { kort } else { (if kort != 0. { kort } else { lang }).min(lang) }) * RUND / (l / n as f64)).max(1.);
+    let sig = ((if slut { kort } else { (if kort != 0. { kort } else { lang }).min(lang) }) * rund / (l / n as f64)).max(1.);
     let r = (3. * sig).ceil() as i64;
     let ix = |i: i64| -> usize { if slut { i.rem_euclid(m as i64) as usize } else { i.clamp(0, m as i64 - 1) as usize } };
     let q: Vec<P> = (0..m).map(|i| {
@@ -225,8 +225,10 @@ fn mjuk_d(e: &Bana) -> String {
 /// Ett mätt streck (_mat): den mjuka banan, längden, start och slut. bred: strecket × linjens bredd (standard 1; 092:s detaljer är tunnare)
 pub struct Drag { pub d: String, pub l: f64, pub a: P, pub b: P, pub bred: f64, bana: Bana }
 /// _mat: dragen mjukade och mätta, och rutan runt alla
-pub fn mat(drag: &[String]) -> (Vec<Drag>, [f64; 4]) {
-    let m: Vec<Drag> = drag.iter().map(|d0| { let d = mjuk_d(&Bana::ny(d0)); let bana = Bana::ny(&d);
+pub fn mat(drag: &[String]) -> (Vec<Drag>, [f64; 4]) { mat_rund(drag, RUND) }
+/// `rund` i kritan-ritar.js: mindre hörnradie (t.ex. 0.006) när konturen har uddar som annars rundas bort (130: lönnlövet)
+pub fn mat_rund(drag: &[String], rund: f64) -> (Vec<Drag>, [f64; 4]) {
+    let m: Vec<Drag> = drag.iter().map(|d0| { let d = mjuk_d(&Bana::ny(d0), rund); let bana = Bana::ny(&d);
         Drag { a: bana.punkt(0.), b: bana.punkt(bana.l), l: bana.l, bred: 1., d, bana } }).collect();
     let mut r = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
     for x in &m { let b = x.bana.ruta(); r = [r[0].min(b[0]), r[1].min(b[1]), r[2].max(b[2]), r[3].max(b[3])]; }
@@ -277,6 +279,12 @@ pub struct Teckning<'f> {
 /// ritBana under: { farg, k, op, blur }: ett mjukt underlag, k × linjens bredd, oskärpa blur × bredden
 #[derive(Clone, Debug)]
 pub struct Under { pub farg: String, pub k: f64, pub op: f64, pub blur: f64 }
+
+impl Teckning<'_> {
+    /// hörnradien ur kontur.json (`hornradie`), efter teckning(): dragen mäts om. `detalj_bred`: detaljstreckens bredd × konturens (131: vassen). Utan nycklarna ändras inget
+    pub fn hornradie(&mut self, json: &str) { let j: serde_json::Value = serde_json::from_str(json).expect("kontur.json"); if let Some(r) = j["hornradie"].as_f64() { (self.drag, self.ruta) = mat_rund(&kontur(json), r); }
+        if let Some(b) = j["detalj_bred"].as_f64() { for d in self.drag.iter_mut().skip(1) { d.bred = b; } } }
+}
 
 /// staende(): teckningen står på sakens fotpunkt i sakens storlek, utan lutning. Ger (m, s).
 fn staende(a: [f64; 6], r: &Ruta) -> ([f64; 6], f64) {

@@ -1,0 +1,12 @@
+05-grenarna-ror-sig  [curious] Oj, grenarna rör sig! Vem är det där?
+06-en-hjort  [happy] En hjort!
+07-det-var-horn  [playful] Det var inga grenar. Det var horn!
+08-vita-prickar  [warm] Hjorten har vita prickar på ryggen.
+10-hej-da-hjorten  [happy] Hej då, hjorten!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-ett-runt-vitt-tak  [curious] Hm … ett runt, vitt tak! Vad är det där?
+13-ett-stort-vitt-hus  [happy] Ett stort, vitt hus!
+14-taj-mahal  [warm] Det heter Taj Mahal.
+15-blir-rosa  [amazed] Titta! I morgonsolen blir det rosa.
+16-hej-da-taj-mahal  [happy] Hej då, Taj Mahal!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

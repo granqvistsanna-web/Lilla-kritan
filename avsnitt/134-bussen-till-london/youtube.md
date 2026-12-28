@@ -34,7 +34,7 @@ Stenens ljud bygger på "Soft hit wooden block" av jorickhoofd (freesound.org), 
 ## Taggar
 
 ```
-london för barn, england för barn, big ben, korp, pelikan, röd buss, dubbeldäckare, djur för barn, lär dig djuren, klocka, smörgås, ros, buss för barn, bussen, nalle, gissa djuret, resa för barn, städer för barn, tecknat för barn, tecknat på svenska, barnprogram, barnprogram på svenska, berättelse för barn, små barn, lilla kritan
+london för barn, england för barn, big ben, korp, pelikan, röd buss, dubbeldäckare, djur för barn, lär dig djuren, klocka, fisk och pommes, telefonkiosk, ros, buss för barn, bussen, nalle, gissa djuret, resa för barn, städer för barn, tecknat för barn, tecknat på svenska, barnprogram, barnprogram på svenska, berättelse för barn, små barn, lilla kritan
 ```
 
 ## Inställningar

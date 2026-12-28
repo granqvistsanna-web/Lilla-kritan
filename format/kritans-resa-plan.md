@@ -169,6 +169,8 @@ Sahara: mjuka sanddyner i gult och persika, klarblå himmel. Alla fyra djuren h�
 
 ## 5 · Bussen till Australien
 
+**Ersatt 27/12 av [26 · Bussen till Australien](#26--bussen-till-australien) nedan**, utan härmningar och med ett känt bygge.
+
 Bara natur och djur. Inga kända heliga platser, alltså inte den stora röda klippan.
 
 | | |
@@ -268,6 +270,8 @@ Bergen i Kina: höga gröna stammar, mjuk dimma, runda berg. Ljust bambugrönt m
 **Att göra:** fyra dockor i profil, bambulagren (stammarna är raka och enkla), en gullig nysning och tugg. Löven faller bakom nallens ansikte, aldrig över det.
 
 ### 8 · Bussen till Indien
+
+**Ersatt 27/12 av [27 · Bussen till Indien](#27--bussen-till-indien) nedan**, utan härmningar och med ett känt bygge.
 
 Högt guldgult gräs, stora gröna träd, en damm med näckrosor och varm orange himmel. Glesare än 107, inga lianer. Bara natur och djur: inga palats, inga kläder, inga elefanter med smycken.
 
@@ -796,6 +800,122 @@ De har glidit förbi utan namn: våfflan på ett fat i ett fönster, granarna l�
 De har glidit förbi utan namn: pirogen på ett fat i ett fönster, björkarna vid vattnet, bryggan vid klipporna.
 
 **Att göra:** två dockor i profil (doppingen med ungar som egna delar, uttern). Kyrkan i lager, isbrytaren i två lager, klippor, björkar, ljusa hus, vatten med öar, brygga. Doppingens läte på Openverse, fartygets tut görs djupt och mjukt ur ett ljud vi har.
+
+### Tre länder (plan 2026-12-27)
+
+Sanna 27/12: *"lets make plan for kuba, india, australia"*. Samma kväll: *"Skriv manusen"*. **Manusen är skrivna och godkända av Sanna 27/12:** [138 Australien](../avsnitt/138-bussen-till-australien/manus.md), [139 Indien](../avsnitt/139-bussen-till-indien/manus.md) och [140 Kuba](../avsnitt/140-bussen-till-kuba/manus.md), granskade av Kimi på hennes önskan. **Raderna i manusen gäller före tabellerna här.** Indien och Australien ersätter de äldre förslagen 8 och 5, som hade härmningar och bara djur.
+
+**Så skiljer de sig från stadsresorna:** landet är titeln, och bussen åker genom flera sorters landskap. **Tre djur och en eller två saker**, för här är det djuren som är lockelsen. Resten är som i städerna: ingen härmning, en sann sak per stopp, inga människor, inga flaggor, mat på fat, savannens melodi och inget nytt Flow-klipp till nallen.
+
+| # | Resa | Stoppen (★ = stora ögonblicket) | Ny sorts händelse | Fikapausen | Ikon i introt, och framme |
+|---|---|---|---|---|---|
+| 26 | **Bussen till Australien** | koalan, operahuset, näbbdjuret, kängurun ★ | någon tittar ut ur någon annan | kokoskakan, den gula blomman, hålet i strandkanten | operahuset |
+| 27 | **Bussen till Indien** | hjorten, Taj Mahal, tigern, påfågeln ★ | något vecklar ut sig tills det fyller rutan | brödet som blåser upp sig, trädet med hängande rötter, dammen | Taj Mahal |
+| 28 | **Bussen till Kuba** | sjökon, den rosa bilen, de runda bergen, kolibrin ★ | det minsta: vi måste titta närmare och närmare | bananchipsen, palmen, sjögräset | ett runt grönt berg med en palm |
+
+### 26 · Bussen till Australien (138)
+
+**Ändrat i manuset:** koalan får *"Sov gott"*, näbbdjuret kliver upp och skakar pälsen i stället för att dyka, kakan är *rullad i vit kokos*, och pungen förklaras som *en varm ficka*.
+
+*"Australien är ett stort land, långt, långt bort!"* Tre landskap i följd: ljus eukalyptusskog, en blå hamn, och sist röd jord med torrt gult gräs. Snurran i tegelrött. Den stora röda klippan är en helig plats och är inte med.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Australien \| Koala, näbbdjur och känguru \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | kängurun med ungen i pungen, *Australien* i märket (långt ord, prova bredden) |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **koalan** | ett runt, luddigt öra bakom en stam | kramar stammen, tuggar på ett blad, blundar och somnar mitt i tugget | *Vem är det där?* / *En koala!* / *Koalan sover nästan hela dagen.* |
+| 2 **operahuset** (sak) | en vit spets över träden vid vattnet | bussen kryper fram och hela huset syns, solen glittrar i taket | *Vad är det där?* / *Ett hus vid vattnet! Det heter Operahuset.* / *Taket ser ut som stora segel.* |
+| 3 **näbbdjuret** | en platt näbb som sticker upp ur en bäck | *en anka?* Den simmar fram, och resten har päls och en platt svans. Den blundar och dyker | *Är det en anka?* / *Nej, det är ett näbbdjur!* / *Näbbdjuret har både näbb och päls.* |
+| 4 **kängurun** ★ | två långa öron över det torra gräset | tre lugna hopp fram, stannar. Paus. Magen buktar. Två små öron, och sedan tittar ungen upp | *Vem är det där?* / *En känguru!* / *Oj, något rör sig …* / *En unge! Den bor i mammas pung.* |
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| kokoskakan (lamington) | *En kaka! Den är luddig av kokos.* | på ett fat, lite kokos dalar och nallen fnissar |
+| den gula blomman (akacian) | *En gul blomma! Den ser ut som små, mjuka bollar.* | bollarna vajar |
+| hålet i strandkanten | *Ett hål! Här bor näbbdjuret.* | det lilla näbbdjuret kryper in och blundar |
+
+**Att göra:** tre dockor i profil (koalan, näbbdjuret, kängurun) och ungen som egen bit bakom pungens kant. Operahuset, eukalyptusträd, hamn, bäck, röd mark, gräs.
+
+### 27 · Bussen till Indien (139)
+
+**Ändrat i manuset:** hela filmen är på morgonen, *det var horn* sägs, tigern badar *när det är varmt*, och påfågeln har *långa, långa fjädrar* i stället för ett släp.
+
+*"Indien är ett stort, varmt land!"* Guldgult gräs, stora gröna träd, en damm och varm aprikosfärgad himmel. Snurran i varmt rosa. Påfågelns färger sparas: inget annat i filmen är starkt blågrönt.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Indien \| Tiger, påfågel och Taj Mahal \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | påfågeln med hela solfjädern, *Indien* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **hjorten** | två grenar i gräset. Grenarna rör sig | lyfter huvudet: det var horn. Spetsar öronen och äter vidare | *Oj, grenarna rör sig! Vem är det där?* / *En hjort!* / *Hjorten har vita prickar på ryggen.* |
+| 2 **Taj Mahal** (sak) | en rund vit kupol över träden | bussen kryper fram. Ljuset går från vitt till mjukt rosa över stenen | *Vad är det där?* / *Ett stort vitt hus! Det heter Taj Mahal.* / *När solen går upp blir det rosa.* |
+| 3 **tigern** | en randig svans över dammens kant | kliver ner i vattnet, sätter sig och blundar | *Vem är det där?* / *En tiger!* / *Tigern tycker om att bada.* |
+| 4 **påfågeln** ★ | en liten krona av fjädrar bakom en buske | går fram med släpet efter sig. Paus. Fjädrarna reser sig en efter en till en solfjäder som fyller rutan, och darrar lätt | *Vem är det där?* / *En påfågel!* / *Titta på fjädrarna …* / *Åh! Vilken stor solfjäder!* |
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| brödet (chapati) | *Ett bröd! Det blåser upp sig som en ballong!* | på ett fat, blir runt och sjunker ihop med ett litet *pyss*, nallen fnissar |
+| trädet (banyan) | *Ett stort träd! Rötterna hänger ner från grenarna.* | rötterna gungar |
+| dammen | *En damm! Här badar tigern.* | den lilla tigern kliver i |
+
+**Att göra:** tre dockor i profil (hjorten, tigern, påfågeln). Solfjädern byggs av en fjäderbild som vrids ut många gånger, och **provas först av allt**, för hela resan hänger på den. Den turkosa påfågeln som finns är vänd åt höger och görs om. Taj Mahal, damm, gräs, träd. Tigern får ett mjukt läte, aldrig ett rytande.
+
+### 28 · Bussen till Kuba (140)
+
+**Ändrat i manuset:** fikapausens tredje sak är sjögräset, inte viken. Palmen är *högre än ett hus*, bilen *jättegammal*, och kolibrin *mindre än nallens tass*.
+
+*"Kuba är en varm ö i havet!"* Turkost hav, palmer, röd jord, gröna runda berg och låga hus i rosa, gult och turkos. Snurran i korall. Kolibrin visas inte före stopp 4, inte heller i ikonen eller fikapausen.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Kuba \| Sjöko och världens minsta fågel \| Lugn film för små barn \| Lilla Kritan* |
+| **Miniatyr** | kolibrin stor vid en röd blomma, *Kuba* i märket |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **sjökon** | en rund grå nos i det blanka vattnet | andas ut så att vattnet krusas, tuggar på sjögräs och sjunker lugnt | *Vem är det där?* / *En sjöko!* / *Sjökon äter gräs, precis som kon.* |
+| 2 **den rosa bilen** (sak) | en rund rosa bakdel bakom ett gult hus | står parkerad och tom. En solglimt glider över lacken, och lyktorna blinkar två gånger | *Vad är det där?* / *En rosa bil!* / *Bilen är gammal, men den glänser som ny.* |
+| 3 **de runda bergen** (sak) | en grön kulle som växer upp bakom palmerna | bussen kör förbi: ett runt berg, ett till, och ett till | *Vad är det där?* / *Ett runt berg! Och ett till!* / *Bergen ser ut som stora gröna bullar.* |
+| 4 **kolibrin** ★ | en röd blomma som darrar. Ingen syns | tre raka klipp, närmare för varje: buskarna, blomman, och där står en pytteliten fågel stilla i luften och dricker. Vingarna surrar mjukt | *Blomman rör sig! Vem är det där?* / *Vi tittar närmare …* / *En kolibri!* / *Det är världens minsta fågel!* |
+
+**Varför kolibrin är starkast:** alla andra stora ögonblick är stora saker. Här är det tvärtom, och den arten finns bara på Kuba. Paris hade tre klipp uppåt, det här är tre klipp inåt.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| bananchipsen | *Chips av banan! De knastrar.* | på ett fat, ett chips knäcks och nallen fnissar |
+| palmen (kungspalmen) | *En palm! Palmen är hög och rak.* | bladen vajar |
+| viken | *En vik! Här bor sjökon.* | den lilla sjökon flyter upp och blundar |
+
+**Att göra:** två dockor i profil (sjökon, kolibrin med vingen som två suddiga lägen). Bilen, bergen i två lager, hus, palmer, hav, blombuske. **Godkänt avsteg:** städerna har *inga bilar*. Bilen här är en sak man tittar på, tom och parkerad.
+
+### De sanna sakerna i de tre länderna
+
+| Sak | Läge |
+|---|---|
+| Bikolibrin är världens minsta fågel och finns bara på Kuba, ca 5–6 cm | kollad 27/12 |
+| Sjökor (manater) lever vid Kubas kust | kollad 27/12, även att de äter sjögräs |
+| Chapati blåser upp sig av ånga. Banyanträdet har hängande rötter | kollade 27/12 |
+| Taj Mahal ser rosa ut i soluppgången | kollad 27/12, svaga källor |
+| Bara tuppen har släpet, och han reser det till en solfjäder | kollad 27/12 |
+| Koalan sover 18–20 timmar om dygnet | kollad 27/12, talen varierar |
+| Näbbdjuret blundar när det dyker | kollad 27/12, en källa säger emot. Sägs därför inte av Malin |
+| Akacian har luddiga, runda gula blommor. Lamington rullas i kokos | kollade 27/12 |
+| **Mungon ströks:** ingen bra källa på att den reser sig och spanar | 27/12 |
+| De runda bergen i Viñales, kungspalmen, hjortens prickar, tigern som badar, näbbdjurets hål | kollade 27/12, källorna står i manusen |
+
+### Ordning, bygge och frågor (tre länder)
+
+- **Ordning: Australien, Indien, Kuba.** Kängurun och koalan är lättast att känna igen, Indien kräver att solfjädern provas först, och Kuba är mest ny i formen.
+- **De blir en egen mix med en fjärde resa**, till exempel Madagaskar (123).
+- **Kostar:** åtta dockor, en ny bildvariant `d` i bygget (a–c är fulla eller tagna), och Malin ca 1 850 tecken per film. Ingen ny musik.
+- **Börja inte bygga förrän** 134–137 är ur kön: Flow, programbygget och datorns två renderingsplatser är redan delade på fyra.
+
+Avgjort med manusen (Sanna 27/12): Kuba har en bil, Taj Mahal är med vid namn, och ordet är *pung*.
 
 ### Ordning, mixar och vad det kostar
 

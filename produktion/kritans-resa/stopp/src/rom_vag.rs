@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [76.43333333333334, 795.4999925925958];
+pub const FIKA: [f64; 2] = [78.73333333333333, 795.4999925925927];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(SVALAN, None);
@@ -23,7 +23,7 @@ const BUSS: [f64; 2] = [-0.46, -0.10];
 /// fontänen på torget: x (m), z, bredd (m)
 const FONT: (f64, f32, f64) = (0.42, -0.75, 0.92);
 /// Colosseum i kvällsljus: mitten, foten och bredden i bild, och var fåglarna samlas
-const COL_UT: [f64; 3] = [960., 800., 1080.];
+const COL_UT: [f64; 3] = [960., 800., 900.];
 /// himlen, träden längst bort och torget ur bakgrunden, med horisonten på y (bildens px)
 pub fn torgvy<'a>(y: f64, dx: f64, v: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let k = y / HORISONT; let (h, b) = (923. * k, 2160.); let bx = dx.rem_euclid(2. * b);
@@ -62,7 +62,7 @@ impl Rom {
         } else {
             // hela Colosseum i kvällsljus. Fåglarna kommer upp bakom kanten och är alltid bakom huset
             let m = flock(tt.namn); let [x, y, w] = COL_UT; let hh = w / COLOS.1;
-            (torgvy(600., 300., 1., ctx), (fframes::svgr!(<g>{faglarna(t - m.kommer, [x - 20., 0.40 * (y - hh)], 400., y - hh)}{skugga(x, y - 3., 0.52 * w, 1.)}{bild(COLOS, x, y, hh, false, ctx)}{sak(TRAD1, -1.72, -1.0, 1.18, false)}{sak(CYPRESS, -1.28, -1.0, 0.72, false)}{sak(CYPRESS, 1.42, -1.0, 0.76, false)}{sak(TRAD2, 1.84, -1.0, 1.02, false)}</g>),
+            (torgvy(600., 300., 1., ctx), (fframes::svgr!(<g>{faglarna(t - m.kommer, [x - 20., 175.], 280., y - hh)}{skugga(x, y - 3., 0.52 * w, 1.)}{bild(COLOS, x, y, hh, false, ctx)}{sak(TRAD1, -1.72, -1.0, 1.18, false)}{sak(CYPRESS, -1.18, -1.0, 0.72, false)}{sak(CYPRESS, 1.28, -1.0, 0.76, false)}{sak(TRAD2, 1.84, -1.0, 1.02, false)}</g>),
                 fframes::svgr!(<g>{sak(KRUKA, 0.95, 0.5, 0.19, false)}</g>)))
         };
         let fro = (t * 6.).floor() as i64 % 97 + 1;

@@ -1,12 +1,12 @@
 # YouTube – Avsnitt 092 Kritan överraskar med färger
 
-Fil: `film/avsnitt-092.mp4` (inte ihopsatt här än, förhandsvisningen var 6:45, fyll i längden). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raderna ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+**Skriven av Claude (natten till 2026-12-25) ur manuset, inte läst av Sanna.** Inte uppladdad.
 
-Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur manuset. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
+Fil: `film/avsnitt-092.mp4` (6:44, 1080p, med intro, prenumerera-kortet och outro, hopsatt 27/12). Miniatyr: `thumbnail/miniatyr-strimma.png` (förslag 2026-12-28, inte sett av Sanna; byggd av filmens egna delar, `thumbnail/hjalte.py`). Ingen sång, så texten kallar den aldrig en sång.
 
-Kapitlen är uppmätta i scenfilmen `scener/rummet/rummet.mp4` (replikens röstfil sökt i ljudet) plus introt på 8,7 s, avrundat nedåt. **Kontrollera mot slutfilmen.**
+Kapitlen är kontrollerade mot slutfilmen 2026-12-28 (filmens radtider plus introt på 8,7 s, och whisper på slutfilmens ljud), avrundat nedåt.
 
-Inga ljud med krediträtt hittades i ljudlistan. Kontrollera mot slutfilmen.
+Ingen kreditrad behövs: inget ljud i filmens ljudlista är märkt CC BY i `assets/ljud/effekter/README.md` (kollat 2026-12-28).
 
 ## Titel
 

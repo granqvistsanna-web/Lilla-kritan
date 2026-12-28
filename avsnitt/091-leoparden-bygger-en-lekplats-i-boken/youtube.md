@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 091 Hunden bygger en lekplats
 
-Fil: `fframes/film/091-1219-v6.mp4` (scenen, 4:20) + prenumerera-kortet, ca 4:27. Den hopsatta slutfilmen ligger inte här, kontrollera längden. Miniatyr: `thumbnail/miniatyr-strimma.png` (godkänd av Sanna 2026-12-24). Inte uppladdad.
+Fil: `film/avsnitt-091.mp4` (4:27, 1080p, med prenumerera-kortet, hopsatt 27/12, väntar på Sannas granskning som `091-ny`). Miniatyr: `thumbnail/miniatyr-strimma.png` (godkänd av Sanna 2026-12-24). Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur manuset. **Titeln och texten är inte sedda av Sanna än.** Ingen sång, så texten kallar den aldrig en sång.
 

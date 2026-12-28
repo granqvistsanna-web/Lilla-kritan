@@ -1,0 +1,15 @@
+plats 2: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_g render --draft -o film/abc-vaska-g-snabb.mp4
+rendering 8343 frames
+frames 835/8343 (10%) 7.0s
+frames 1669/8343 (20%) 13.6s
+frames 2503/8343 (30%) 19.8s
+frames 3338/8343 (40%) 26.4s
+frames 4172/8343 (50%) 32.6s
+frames 5006/8343 (60%) 39.0s
+frames 5841/8343 (70%) 45.3s
+frames 6675/8343 (80%) 53.7s
+frames 7509/8343 (90%) 61.5s
+frames 8343/8343 (100%) 69.4s
+encoding audio
+wrote film/abc-vaska-g-snabb.mp4 in 75.2s
+film/abc-vaska-g-snabb.mp4 frames 0..8343 (0.00s..278.10s) 960x540 in 75.2s

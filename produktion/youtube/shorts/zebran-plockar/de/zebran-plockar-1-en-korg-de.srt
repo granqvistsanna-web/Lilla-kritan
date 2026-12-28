@@ -1,0 +1,20 @@
+1
+00:00:01,800 --> 00:00:04,230
+Huch! So viele Spielsachen!
+
+2
+00:00:10,530 --> 00:00:13,640
+Oh, schau mal! Was malt der Malstift denn da?
+
+3
+00:00:21,230 --> 00:00:23,770
+Ein Korb! Bitte schön, kleines Zebra.
+
+4
+00:00:27,670 --> 00:00:29,030
+Danke, lieber Malstift!
+
+5
+00:00:30,230 --> 00:00:31,410
+Juhu!
+

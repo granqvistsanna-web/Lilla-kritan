@@ -90,6 +90,13 @@ for n, m, s_ in (('130 washington', 'avsnitt/130-bussen-till-washington', 'busse
 tag('Kritans matte korta', 'sv', 'produktion/kritans-matte/korta/rost.txt', 'kritans-matte-korta/tagning-1.mp3', 'kritans-matte-korta')
 # 133 Vad gör räven. Sanna 27/12: "Blå, spela in"; provat samma kväll men kontot hade 0 krediter. En tagning, 60 rader, en gång. Omtagningar kräver ett nytt ja
 tag('133 Vad gör räven', 'sv', 'avsnitt/133-vad-gor-raven/rost.txt', 'vad-gor-raven/tagning-1.mp3', 'vad-gor-raven')
+# ABC väska V, D, G och F. Sanna 28/12 kl. 09: "Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"; sex tagningar per film, en gång var. Omtagningar kräver ett nytt ja
+for b, delar in (('V', ((1, 12), (13, 19), (20, 25), (26, 37), (38, 47), (48, 62))), ('D', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 61))),
+                 ('G', ((1, 12), (13, 18), (19, 25), (26, 37), (38, 46), (47, 61))), ('F', ((1, 14), (15, 20), (21, 26), (27, 38), (39, 47), (48, 62)))):
+    for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/abc-vaska-{b.lower()}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)
+
+# 134 Bussen till London. Sanna 28/12: "beställ rösten till London när filmen är klar"; en tagning per del, en gång. Väntar (ja=False) tills den rättade filmen är kontrollerad: byt då till ja=True, eller kör "kor '134 london'". Omtagningar kräver ett nytt ja
+for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'134 london {k}/5', 'sv', f'avsnitt/134-bussen-till-london/rost-{f}.txt', f'bussen-till-london/tagning-{k}.mp3', 'bussen-till-london', ja=False)
 
 
 def las(p):

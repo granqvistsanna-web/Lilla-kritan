@@ -33,10 +33,11 @@
 25s-matt-i-magen  [warm] Nu är älgen mätt i magen.
 26-efter-torsdag  [curious] Efter torsdag kommer …
 27-fredag  [happy] Fredag!
-27t-ah-en-filt  [warm] Åh, en filt!
+27t-titta-en-radio  [happy] Titta, en radio!
 28-vad-gor-algen-pa-fredag  [curious] Vad gör älgen på fredag?
-29-myser  [warm] Jag vet! Myser!
-30-pa-fredag-myser  [warm] På fredag myser älgen under filten.
+29-dansar  [happy] Jag vet! Dansar!
+30-pa-fredag-dansar  [happy] På fredag dansar älgen till musiken.
+30m-sedan-under-filten  [warm] Sedan myser älgen under filten.
 30s-veckan-ar-slut  [happy] Veckan på förskolan är slut. Nu är det helg!
 31-efter-fredag  [curious] Efter fredag kommer …
 32-lordag  [happy] Lördag!

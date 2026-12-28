@@ -4,7 +4,7 @@
 51-uttern  [warm] Uttern.
 52-isbrytaren  [warm] Isbrytaren.
 53-pirogen  [warm] Pirogen.
-54-bjorken  [warm] Björken.
+54-bastun  [warm] Bastun.
 55-och-bryggan  [warm] Och bryggan.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid isbrytaren!
 57-tack-bussen  [warm] Tack, bussen!

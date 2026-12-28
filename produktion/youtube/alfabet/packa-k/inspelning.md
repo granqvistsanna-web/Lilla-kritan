@@ -81,7 +81,7 @@ En tom rad mellan replikerna är pausen som delningen klipper i.
 ```text
 [curious] Vad fattas här?
 
-[surprised] Oj! Vad var det?
+[surprised] Nämen! Vad var det?
 
 [warm] Nu är den tyst.
 

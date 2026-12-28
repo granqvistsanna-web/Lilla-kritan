@@ -1,0 +1,20 @@
+1
+00:00:00,300 --> 00:00:02,050
+Pomożesz zebrze znaleźć piłkę?
+
+2
+00:00:10,160 --> 00:00:11,730
+Jest! Pod łóżkiem!
+
+3
+00:00:17,930 --> 00:00:20,700
+Pobawimy się? Turlu, turlu… do ciebie!
+
+4
+00:00:24,600 --> 00:00:26,000
+Poturlasz ją z powrotem?
+
+5
+00:00:30,000 --> 00:00:31,870
+Turlu, turlu… do zebry!
+

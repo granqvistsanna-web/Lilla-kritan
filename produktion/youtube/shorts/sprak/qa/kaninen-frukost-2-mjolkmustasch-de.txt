@@ -1,0 +1,9 @@
+kaninen-frukost-2-mjolkmustasch-de längd 26.120000   I: -15.4 LUFS  Peak: -2.2 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.0 px/s, gräns 4.0): 
+ röst tvärt vid klipp (2 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/kaninen-frukost-2-mjolkmustasch-de-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

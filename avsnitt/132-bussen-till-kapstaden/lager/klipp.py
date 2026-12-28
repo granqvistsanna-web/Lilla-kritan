@@ -73,4 +73,25 @@ def fika():
     for n in range(8): sol.alpha_composite(strale.rotate(45 * n, Image.BICUBIC))
     sol = sol.resize((330, round(330 * sol.height / sol.width)), Image.LANCZOS); ner = sol.height - 40; ut = Image.new('RGBA', (st.width, ner + st.height)); ut.alpha_composite(st, (0, ner)); ut.alpha_composite(sol, (0, 0)); ut.save(H / 'stenen-fika.png'); print('stenen-fika', ut.size, 'stenens överkant', round(ner / ut.height, 3))
     for n in ('skorpan-fika', 'blomman-fika', 'stenen-fika'): im = oppna(n); ut = Image.new('RGBA', (im.width + 28, im.height + 28)); ut.paste(im, (14, 14)); ut.save(H / f'{n}.png')          # luft runt om: annars får kritans kontur knölar där bilden slutar
+def luft(n, l=14):
+    im = oppna(n); im = im.crop(im.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox()); ut = Image.new('RGBA', (im.width + 2 * l, im.height + 2 * l)); ut.paste(im, (l, l)); ut.save(H / f'{n}.png'); return ut
+@ark
+def protea():
+    """fikapausens blomma sedan 28/12 (Sanna: "too simple"): Sydafrikas stora protea från sidan. protea-krans är bara kronbladen, lite mörkare: de vecklas ut bakom när blomman öppnar sig"""
+    klipp('11-protea.jpeg', 20, ['protea-fika'], 4, 400); im = luft('protea-fika'); a = np.asarray(im).astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    rosa = nd.binary_opening((a[..., 3] > 128) & (r > g + 25), iterations=3); lab, n = nd.label(rosa); rosa = nd.binary_fill_holes(lab == 1 + np.argmax(nd.sum(rosa, lab, range(1, n + 1))))
+    a[..., :3] *= .9; a[..., 3] = np.minimum(a[..., 3], nd.gaussian_filter(rosa.astype(float), 1.4) * 255); Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / 'protea-krans.png'); print('protea', im.size)
+@ark
+def strand():
+    """fikapausens strand (Sanna 28/12, i stället för den varma stenen): runda granitblock, havet och sanden. Stenarna får samma svala grå som i stopp 3"""
+    klipp('12-strand.jpeg', 16, ['strand-fika'], 5); im = luft('strand-fika'); a = np.asarray(im).astype(float); r, b = a[..., 0], a[..., 2]; l = a[..., :3] @ [.3, .59, .11]
+    sten = nd.binary_fill_holes(nd.binary_opening((a[..., 3] > 60) & (l < 200) & (np.ptp(a[..., :3], 2) < 45) & (r > b - 4), iterations=4)); w = nd.gaussian_filter(sten.astype(float), 1.5)[..., None]
+    gra = (255 - (255 - l[..., None]) * .9) + (a[..., :3] - l[..., None]) * .3 + [-4, 1, 2]; a[..., :3] = a[..., :3] * (1 - w) + gra * w
+    a[:293, 600:2160, 3] *= w[:293, 600:2160, 0]          # havets överkant rak och utan ljus rand
+    Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / 'strand-fika.png'); print('strand', im.size)
+@ark
+def pingvin():
+    """pingvinen som badar: kropp, huvud och vinge utan vit kant. Halsens nederkant tonar ut, så att ingen linje syns mot kroppen"""
+    klipp('13-pingvin.jpeg', 20, ['pingvin-kropp', 'pingvin-huvud', 'pingvin-vinge'], 3)
+    a = np.asarray(oppna('pingvin-huvud')).astype(float); h = a.shape[0]; a[..., 3] *= np.clip((h * .985 - np.arange(h)) / (.10 * h), 0, 1)[:, None]; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / 'pingvin-huvud.png')
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

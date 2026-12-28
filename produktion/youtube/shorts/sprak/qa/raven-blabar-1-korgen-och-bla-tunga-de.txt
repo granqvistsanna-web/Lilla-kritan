@@ -1,0 +1,9 @@
+raven-blabar-1-korgen-och-bla-tunga-de längd 40.333333   I: -13.7 LUFS  Peak: -2.2 dBFS 
+ svart: 
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 1.8 px/s, gräns 4.0): 
+ röst tvärt vid klipp (5 klipp): 
+ kontaktark: produktion/youtube/shorts/sprak/qa/raven-blabar-1-korgen-och-bla-tunga-de-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

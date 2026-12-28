@@ -197,3 +197,13 @@ Förslag ur ljudbanken (`assets/ljud/effekter/`, alla finns där), inget är pro
 5. **Längden.** Ca 3:40 med tre varv. Varv 1 är längst, eftersom älgen hämtar två gånger.
 6. **Lilla röda bilen** är inte gömd i filmen. Ska den stå bakom bordet?
 7. **Titeln:** *Älgen dukar till fika*.
+
+## Ljudnivån (förslag 27/12)
+
+**Orsak:** inget spår är fel. Animatiken (−30,2 LUFS, topp −5,5 dBFS) saknar Malin och är inte mastrad. Musiken (−20,1 LUFS × `MUSIK` 0,2 = ca −34) är golvet (median korttid i filmen −33,7) och effekterna lyfter helheten till −30. Färdiga filmer mastras till −14 i slutsteget (109: −15,0). Förhandsvisningar utan mastring: 133 −28,7, 114 utan röst −32,8.
+
+**Förslag:**
+- Behåll `MUSIK` 0.2 och `FX` 1.6.
+- När rösten läggs in i `fframes/src/main.rs`: vol **0.74** per replik, utan `FX` (motsvarar 2,5 i `ljud::las` för monofiler). Lyssna sedan.
+- Mastra slutfilmen med `avsnitt/114-kaninens-dag/satt-ihop.sh` (−14 LUFS, −1,5 dBTP). Lyft inte animatiken (+16 dB skulle trycka topparna hårt i begränsaren).
+- Sidofynd: musikfilen är 252,6 s och filmen 253,9 s. Loopa den som i 133, annars saknas musik sista 1,3 s.

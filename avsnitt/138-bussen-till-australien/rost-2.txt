@@ -1,0 +1,12 @@
+05-ett-luddigt-ora  [curious] Oj, ett runt, luddigt öra! Vem är det där?
+06-en-koala  [happy] En koala!
+07-ater-och-somnar  [playful] Koalan äter ett blad … och somnar.
+08-sover-nastan-hela-dagen  [warm] Koalan sover nästan hela dagen.
+10-sov-gott-koalan  [warm] Sov gott, koalan!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-en-vit-spets  [curious] Hm … en vit spets vid vattnet! Vad är det där?
+13-ett-hus-vid-vattnet  [happy] Ett hus vid vattnet!
+14-operahuset  [warm] Det heter Operahuset.
+15-som-stora-segel  [amazed] Taket ser ut som stora segel!
+16-hej-da-operahuset  [happy] Hej då, Operahuset!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

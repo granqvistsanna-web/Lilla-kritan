@@ -1,0 +1,24 @@
+1
+00:00:00,800 --> 00:00:02,610
+Ha, ha! I znowu w górę!
+
+2
+00:00:08,410 --> 00:00:10,260
+A teraz zajrzymy do buzi!
+
+3
+00:00:12,860 --> 00:00:18,400
+Najpierw lamparcik. Buzia szeroko… och! Lamparcik nie otwiera buzi!
+
+4
+00:00:23,300 --> 00:00:26,490
+Teraz króliczek. Buzia szeroko… aaa!
+
+5
+00:00:29,490 --> 00:00:31,790
+Brawo! A ty też otworzysz buzię?
+
+6
+00:00:35,790 --> 00:00:36,610
+Aaa!
+

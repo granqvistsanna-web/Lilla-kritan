@@ -2,67 +2,72 @@
  [
   "Djur, förlaga och dockark",
   "korpen i profil åt vänster: rund blåsvart kropp, lång stjärt, kraftig näbb, tre fjädrar under hakan",
-  "förlaga ✅ v1 (rundast och tydligast), arket ☐"
+  "förlaga ✅ v1 (rundast och tydligast), arket ✅ v1"
  ],
  [
   "Djur, förlaga och dockark",
   "pelikanen i profil åt vänster: gräddvit kropp, lång hals, lång näbb och en stor orange påse som egen del",
-  "förlaga ✅ v2 (näbben och påsen går fria från halsen), arket ☐"
+  "förlaga ✅ v2 (näbben och påsen går fria från halsen), arket ✅ v1, påsen ur v2"
  ],
  [
   "Bakgrund",
   "ljus himmel och en park med låga träd längst bort, speglas skarvfritt",
-  "☐"
+  "✅ v1 (lugnast, inga enskilda träd)"
  ],
  [
   "Lager",
   "raden med tegelröda och krämvita hus (vägen in, stopp 2 och stopp 4)",
-  "☐"
+  "✅ v2 (rena väggar, ingen marklinje)"
  ],
  [
   "Lager",
-  "husfönstret med det blå fatet med smörgåsar (vägen in)",
-  "☐"
+  "kiosken med kafékvinnan (126) framför husen, med fisk och pommes på disken",
+  "samma bilder som i 126 och 137"
  ],
  [
   "Lager",
   "stenmuren, den röda trädgårdsmuren, den platta stenen, bäret, gräset",
-  "☐"
+  "✅ v2 (lugna gråtoner, helt jämn ovankant)"
  ],
  [
   "Den röda bussen",
   "slätt röd, två våningar, dubbeldörr, rutor som speglar himlen. Inga skyltar, siffror eller människor. Dörrbladen klipps ur bilden i `klipp.py`",
-  "☐"
+  "✅ v1 (slät, moln i rutorna, inga skyltar); en röd stolpe framför vindrutan i `klipp.py`"
  ],
  [
   "Lager",
-  "dammen, vassen (två storlekar), den gröna bänken, fisken",
-  "☐"
+  "dammen, vassen (två storlekar), fisken",
+  "✅ v1 (hög vass att gömma sig i); fiskens öga målat över i `klipp.py`"
  ],
  [
   "Lager",
   "stora trädet, unga trädet, rosenbusken, parkens grind, molnet",
-  "☐"
+  "✅ v1 (stora lugna bladmassor, ren grind)"
  ],
  [
   "Klocktornet",
   "tornet med tom skiva, och urtavlan med tolv streck för sig. Visarna ritas i kod",
-  "☐"
+  "✅ v1 (hela tornet med spiran, tolv rena streck)"
  ],
  [
   "Klocktornet",
-  "floden och kajen (utifrån), stenbron, och tornets vägg nära runt den tomma skivan",
-  "☐"
+  "floden (ritad i kod), stenbron, och tornets vägg nära runt den tomma skivan",
+  "bron ✅ v1 (jämn ton), tornets vägg nära ✅ v1. Husen, floden, bron och tornet är en och samma plats i fönstret, utifrån och i slutet (`vid_floden`)"
  ],
  [
   "Fikapausen",
-  "smörgåsen på fatet, gurkskivan, rosen halvöppen och utslagen, bänken (samma som i stopp 3)",
-  "☐"
+  "fisk och pommes på ett blått fat, rosen i fyra lager (gröna blad, yttre blad, mellersta blad, hjärtat), den röda telefonkiosken med utskurna rutor",
+  "fisken ✅ v1 (tydlig stjärt, ljust fat), rosen ✅ v2 (lagren går att lägga på varandra), telefonkiosken ✅ v2 (störst rutor, pelikanen syns bäst)"
  ],
  [
   "Kod",
   "gatorna och trottoarerna, visarna, kritringen vid varje slag, dörröppningen, hjulens bultar, ringarna i dammen, ansiktena",
   ""
+ ],
+ [
+  "Lager",
+  "litet flygplan långt bort på himlen, utan märken",
+  "✅ FP"
  ],
  [
   "Nallen",
@@ -72,7 +77,7 @@
  [
   "Karta",
   "introts karta: vägen till England, ikonen är klocktornet",
-  "☐"
+  "ikonen ✅, kartan visas i introt"
  ],
  [
   "Miniatyr",

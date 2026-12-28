@@ -44,7 +44,12 @@ def lonnar(): klipp('lonnar-v1.jpeg', 24, ['lonntrad', 'lonntrad-litet', 'gatlyk
 @ark
 def park(): N = ['haltrad', 'skogtrad', 'sten', 'stenar', 'not']; klipp('park-v1.jpeg', 24, N, 5, 900); [avgrona(n, ROSA) for n in N]; avgrona('haltrad', lambda a: (a[..., 0] > a[..., 1] - 6) & (a[..., 2] > 95) & (np.arange(len(a))[:, None] < .5 * len(a))); krona('skogtrad', .55)
 @ark
-def vitahuset(): klipp('vitahuset-v2.jpeg', 22, ['vitahuset'], 5, 60); avgrona('vitahuset', lambda a: (a[..., 1] > a[..., 0] + 8) & (a[..., 1] > a[..., 2] + 8))          # räckets hål är genomskinliga
+def vitahuset():
+    """räckets hål på taket fylls med ljus blågrå: genomskinliga såg de ut som bokstäver mot himlen (27/12)"""
+    klipp('vitahuset-v2.jpeg', 22, ['vitahuset'], 5, 60); avgrona('vitahuset', lambda a: (a[..., 1] > a[..., 0] + 8) & (a[..., 1] > a[..., 2] + 8))
+    a = np.asarray(Image.open(H / 'vitahuset.png')).astype(float); al = a[..., 3:] / 255; inne = nd.binary_fill_holes(a[..., 3] > 128); hal = nd.binary_dilation(inne & (a[..., 3] <= 250), iterations=1) & nd.binary_erosion(inne, iterations=3)
+    platta = nd.binary_closing(hal, np.ones((5, 21))) | hal; f = nd.gaussian_filter(platta.astype(float), 1.2)[..., None]          # springorna i en grupp blir en slät platta, annars läses de ändå som bokstäver på håll
+    a[..., :3] = np.where(platta[..., None] | (f > .02), np.array([250, 246, 234.]) * (1 - f) + np.array([228, 233, 236.]) * f, a[..., :3]); a[platta, 3] = 255; Image.fromarray(a.astype(np.uint8)).save(H / 'vitahuset.png', optimize=True)
 @ark
 def hack():
     """fontänens gräddvita sten är nästan lika ljus som bottnens rosa: den klipps på färgtonen"""
@@ -88,4 +93,15 @@ def pannhus():
     m = Image.new('L', hus.size); ImageDraw.Draw(m).polygon([(A(x) - A(x0), A(y)) for x, y in form], fill=255); m = m.filter(ImageFilter.GaussianBlur(1.2)); hus.putalpha(Image.fromarray(np.minimum(np.asarray(m), np.asarray(hus)[..., 3])))
     b = A(166); w = Image.open(H / 'fonster.png').convert('RGBA'); w = w.resize((b, round(b * w.height / w.width)), Image.LANCZOS); wx, wy = A(436) - A(x0), A(300); hus.alpha_composite(w, (wx, wy))
     p = Image.open(H / 'pannkaka.png'); pb = round(.52 * b); p = p.resize((pb, round(pb * p.height / p.width)), Image.LANCZOS); hus.alpha_composite(p, (wx + (b - pb) // 2, wy + round(.935 * w.height) - p.height)); hus.save(H / 'pannhus.png', optimize=True); print('pannhus', hus.size)
+@ark
+def kafeman():
+    """kafémannen som säljer pannkakorna (Sanna 28/12): kafékvinnans bild (126) med annat huvud, samma kropp på samma ställe, så att hennes arm och blinkning passar. Läggs i hennes ruta, 779 × 1556, med förklädets nederkant och handen på samma ställe"""
+    J = Image.open(O / 'kafeman-v1.jpeg').convert('RGB'); J.resize((2400, 1792), Image.LANCZOS).save(O / '_man.png'); klipp('_man.png', 22, ['kafeman', '_arm'], 3); [f.unlink() for f in (O / '_man.png', H / '_arm.png')]
+    m = Image.open(H / 'kafeman.png').convert('RGBA'); b = Image.new('RGBA', (779, 1556)); b.alpha_composite(m.crop((0, 0, min(779, m.width), m.height)), (0, 1556 - m.height));     a = np.asarray(b).astype(float); y, x = np.mgrid[:a.shape[0], :a.shape[1]]          # samma glans i ögonen som kvinnan
+    for ox in (372, 571): v = np.clip(1.6 * (1 - np.hypot((x - ox) / 6, (y - 461) / 7.5)) + .3, 0, 1)[..., None]; a[..., :3] = a[..., :3] * (1 - v) + np.array((247, 243, 240)) * v
+    Image.fromarray(a.astype('uint8')).save(H / 'kafeman.png', optimize=True); print('kafeman', m.size)
+@ark
+def kiosk():
+    """pannkakskiosken (Sanna 28/12): tomt fönster, mannen och pannkakorna läggs in av koden (washington.rs, `kiosken`)"""
+    klipp('kiosk-v1.jpeg', 22, ['kiosk'], 5)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

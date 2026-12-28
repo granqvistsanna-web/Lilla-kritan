@@ -52,7 +52,7 @@ const SLAG: &[Slag] = &[
     slag("4q", Uppifran, 2.6, &[(0.5, "Vad fattas här?")]),
     slag("4r", Uppifran, 4.0, &[]),
     slag("4a", Sidan, 2.3, &[]),
-    slag("4b", Sidan, 4.0, &[(2.4, "Oj! Vad var det?")]),
+    slag("4b", Sidan, 4.0, &[(2.4, "Nämen! Vad var det?")]),
     slag("4c", Sidan, 2.8, &[]),
     slag("4x", Sidan, 4.0, &[(1.5, "Nu är den tyst.")]),
     slag("4d", Sidan, 2.6, &[(0.4, "En klocka!")]),

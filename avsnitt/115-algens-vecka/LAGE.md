@@ -1,53 +1,39 @@
 # 115 Älgens vecka: läget
 
-**2026-12-26 eftermiddag:** Sannas två punkter på sjätte förhandsvisningen är rättade i koden och kollade i stillbilder. Inget är renderat (`/tmp/lk-render-paus`), inget är committat. Filmerna i `film/` är alltså den gamla versionen.
+**2026-12-28:** Sannas fyra punkter på sjunde förhandsvisningen är rättade och renderade i **åttonde förhandsvisningen**, `film/algens-vecka-snabb-8.mp4` (med Malins rader som text: `algens-vecka-snabb-text-8.mp4`). Den väntar på Sanna. Inget är committat.
 
-Före och efter: [`fore-efter-2026-12-26.jpg`](fore-efter-2026-12-26.jpg)
+## Ändrat 2026-12-28
 
-## Ändrat
-
-| Sanna | Nu |
+| Sanna (tid i förhandsvisning 7) | Nu (tid i förhandsvisning 8) |
 |---|---|
-| 0:33 *"have friends run in and jump after hanging bag playful"* | Kaninen och lammet är inte i bild förrän väskan hänger. Älgen hänger upp den, Malin säger måndagens mening, älgen är stolt i närbilden och ser sedan åt höger. I helbilden (rad 06k, 0:36,8) springer kaninen in från höger och lammet strax efter. De bromsar och tar två lugna hopp var, det andra lägre (98 och 59 px), med ansats och landning. Malin börjar 0,7 s in: *"Helgen är slut. Nu får älgen träffa kompisarna!"*, och de hoppar medan hon säger det |
-| 0:34 *"animals same size"* | Lammet var för litet (skala 0,62, nu 0,698). Kaninen gick från 0,7 till 0,694. Båda stod dessutom 40 px högre upp på golvet än älgen, så att kaninen såg störst ut; nu skiljer 16–18 px |
+| 2:07 *"polish arm holding pannkaka"* | 2:06–2:13. Armen sitter fast i axeln och vrids bara. Klöven tar pannkakan i änden närmast älgen och håller den hela vägen till munnen och tillbaka. Inga kodarmar (`arm_i()`, `klov()`, `RULLE`) |
+| 2:44 *"frdag kan också vara sätta på en radio och dansa"* | 2:31–2:56. Älgen vrider på radion, musiken börjar, tre danssteg bort från radion och dans i takt. Klipp till filten i rad 30m (2:47), med radion lågt i bakgrunden. Radion är fredagens märke i dagen, på arket och i sången |
+| 5:00 *"polish gap between foam and bathtub in sticker lördag"* | Skummet i märket ligger över karets kant (`marken.py`). Lördagens scen hade ingen glipa |
+| 5:12 *"maybe more animals in second verse to make it more fun"* | Från 4:56. Lammet och kaninen springer in på *"Sju små märken"*, dansar, gäspar på *"Söndag somnar"* och hoppar sedan till sina dagar: älgen måndag–onsdag, kaninen torsdag och fredag, lammet lördag och söndag (`sangkompis()`). Sången är oförändrad |
 
-Uppmätt kroppshöjd i bild (klövarna till hjässan med vit kant, utan öron och horn, omräknat till zoom 1):
+Filmen är 5:26,1 (5:21,0 förut), allt efter fredagen ligger ca 5 s senare. Radion är `assets/rekvisita/radio/`, låten `assets/ljud/musik/stada-radion.m4a` på `RADIOVOL` 0,21 (uppmätt ca 2 dB över bakgrundsmusiken i dansen, mot Malins röst är det inte provat). Inga nya bilder är genererade.
 
-| Scen | | Älgen | Kaninen | Lammet |
-|---|---|---|---|---|
-| Måndag, krokarna | före | 544 | 548 | **480** |
-| | efter | 543 | 543 | 544 |
-| Onsdag, sandlådan (rad 14, 19s, 20) | efter (skalan oförändrad) | 521–528 | 516–527 | – |
+Kontrollerat i den färdiga filmen: täta bilder 6/s på pannkakan, fredagen och sången, `cargo test --release --lib` 5 av 5, `qa-film.sh` utan anmärkning, `kolla-rutor.py` samma ofarliga blink som i version 7.
 
-Djuren är lika stora sinsemellan, men ca 520 px utan kant och inte regelns 430: hela filmen är byggd med älgen i den skalan (`PLATTA` 0,75), och den är inte ändrad. Andra scener med kompisar finns inte.
+## Rösten: det här behöver inläggningen veta
 
-**Tiderna:** 06s är 0,7 s kortare (2,0 s) och 06k 0,3 s längre, så allt från 06h ligger 0,4 s tidigare. Filmen är 5:21,0. Repliker och id är orörda, och `rost.txt` likaså.
-
-**Annat som följde med:** kameran i 06k och 06h är lite vidare (zoom 0,95), och kompisarna står längre isär så att lammets klöv inte ligger på kaninen. Låga ljud för stegen, hoppen och landningarna är inlagda men inte avlyssnade.
-
-Kod: `KOMPIS`, `KOMPIS_S`, `KOMPIS_IN`, `KHOPP` och `kompis()` i `fframes/src/veckan.rs`, ritningen i `video.rs`, radernas längd i `bygg-rader.mjs`.
-
-## Kontrollerat
-
-- Täta stillbilder, 6 per sekund genom hela insprånget och hoppen, och varje bildruta runt första avstampet och landningen.
-- `cargo test --release --lib`: 4 av 4. Det nya provet `kompisarna_springer_in` kollar att de börjar utanför bild, aldrig krockar och inte rycker.
-- `python3 verktyg/qa-scen.py avsnitt/115-algens-vecka`: inga fel. Skriptet läser bara JS-scener, så det säger inget om fframes-koden.
-
-## Val att titta på
-
-- Kompisarna kommer efter närbilden på den stolta älgen, ca 5 s efter att väskan hängts upp, så att de inte stör måndagens mening och så att Malins replik om kompisarna hör ihop med insprånget.
-- I *Hej då, måndag* går älgen fortfarande framför kompisarna och skymmer dem en stund.
+- `rost.txt` är **71 rader**. Sedan 70-versionen: `27t`, `29` och `30` har ny text och nya filnamn (`27t-titta-en-radio`, `29-dansar`, `30-pa-fredag-dansar`), och `30m-sedan-under-filten` är ny.
+- Filerna ska heta exakt som första ordet på raden, `.m4a`, i `assets/ljud/roster/algens-vecka/` (veckodagarna får ligga i `veckodagar/`). `bygg-rader.mjs` hittar dem på hela namnet. Ingen av mapparna finns ännu.
+- 65 av raderna är egna rader i `rader.json`. De sex upptäcktsreplikerna (`03t`, `08t`, `22t`, `27t`, `32t`, `39t`) ligger inne i raden före frågan och flyttar ingen tid.
+- `RADIO_PA = 3,75` (klicket på radion, s in i rad 28) står på två ställen, `bygg-rader.mjs` och `veckan.rs`, och måste vara lika. `27t` börjar 1,1 s in och ska vara slut före klicket.
+- Dansen följer låtens slag från klicket, inte rösten. Rad 30 är minst 4,0 s och 30m börjar 1,7 s in, så att filten landar före *"Sedan myser älgen under filten"*. Titta på 28–31 när rösten ligger inne.
+- Hoppen på måndagen är bundna till starten av 06k: blir den repliken mycket kortare än 2,9 s, titta på 06k och 06h.
+- Kör `cargo test --release --lib` efter att rösten lagts in (5 prov: ryck, krockar och väggar räknas på de nya tiderna) och mät om kapitlen i `youtube.md`.
 
 ## Kvar
 
-1. Rendera förhandsvisningen när Sanna släpper pausen.
-2. Sanna ser den, i rörelse och med ljud.
-3. Malins 70 rader 28/12, sedan `bash avsnitt/115-algens-vecka/slutfilm.sh`. Hoppen är bundna till starten av 06k: blir Malins replik mycket kortare än 2,9 s kan lammets sista landning hamna nära vinkningen, så titta på 06k och 06h igen.
+1. Sanna tittar på förhandsvisning 8, i rörelse och med ljud.
+2. Malins 71 rader, sedan `bash avsnitt/115-algens-vecka/slutfilm.sh`.
 
-## Renderkommando (först när pausen är släppt)
+## Renderkommando
 
-Från repots rot:
+Från repots rot. Skriver nästa förhandsvisning bredvid de gamla (ändra numret):
 
 ```bash
-cd avsnitt/115-algens-vecka/fframes && export PATH="$HOME/.cargo/bin:$PATH" && cargo build --release && mkdir -p ../film/aldre && mv ../film/algens-vecka-snabb.mp4 ../film/aldre/algens-vecka-snabb-6.mp4 && bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/veckan115 render -o ../film/algens-vecka-snabb.mp4 && python3 textad.py ../film/algens-vecka-snabb.mp4 ../film/algens-vecka-snabb-text.mp4
+cd avsnitt/115-algens-vecka/fframes && export PATH="$HOME/.cargo/bin:$PATH" && cargo build --release && bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/veckan115 render -o ../film/algens-vecka-snabb-9.mp4 && python3 textad.py ../film/algens-vecka-snabb-9.mp4 ../film/algens-vecka-snabb-text-9.mp4
 ```

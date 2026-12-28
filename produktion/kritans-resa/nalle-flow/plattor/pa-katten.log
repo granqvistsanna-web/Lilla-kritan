@@ -8,16 +8,15 @@ stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
-WARN  usvgr::parser::filter: Filter 'pvagg' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 97/970 (10%) 4.4s
-frames 194/970 (20%) 5.1s
-frames 291/970 (30%) 6.1s
-frames 388/970 (40%) 7.0s
-frames 485/970 (50%) 10.1s
-frames 582/970 (60%) 11.0s
-frames 679/970 (70%) 12.6s
-frames 776/970 (80%) 13.8s
-frames 873/970 (90%) 15.0s
-frames 970/970 (100%) 16.3s
-wrote film/paris-katten-snabb.mp4 in 18.5s
-film/paris-katten-snabb.mp4 frames 0..970 (0.00s..32.33s) 960x540 in 18.5s
+frames 97/970 (10%) 3.5s
+frames 194/970 (20%) 4.3s
+frames 291/970 (30%) 5.1s
+frames 388/970 (40%) 5.8s
+frames 485/970 (50%) 6.7s
+frames 582/970 (60%) 7.5s
+frames 679/970 (70%) 8.3s
+frames 776/970 (80%) 9.5s
+frames 873/970 (90%) 10.6s
+frames 970/970 (100%) 11.5s
+wrote film/paris-katten-snabb.mp4 in 12.1s
+film/paris-katten-snabb.mp4 frames 0..970 (0.00s..32.33s) 960x540 in 12.1s

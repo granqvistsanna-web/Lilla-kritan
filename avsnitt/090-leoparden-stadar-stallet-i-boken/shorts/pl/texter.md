@@ -8,13 +8,13 @@ Stående 1080×1920 i helskärm, renderade ur scenen på polska med `produktion/
 
 ## 01-asnan-ater-det-gamla-hoet-staende-pl (25 s, film 1:13,7–1:38,2)
 
+*Länken saknas: avsnittet är inte uppladdat än. Lägg in den i `avsnitt.json` och kör `texter.py skriv` igen, så kommer raden "Cała bajka: …" med.*
+
 ```
 Osiołek zjada stare sianko! 🐴 | Lamparcik sprząta stajnię | Mała Kredka
 ```
 ```
 Podnosimy… i hop, na przyczepę! Oj, osiołek zjada stare sianko! Nie, nie, osiołku!
-
-Cała bajka: LÄNK (avsnittet är inte uppladdat än)
 
 #shorts #malakredka
 ```

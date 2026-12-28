@@ -1,5 +1,13 @@
 # Läget för ABC väska D
 
+## Börja här (27/12, kl. 22.30)
+
+**Rösten 28/12:** Sanna 28/12: *"Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"*. Sex tagningar (61 repliker, 1696 tecken) ligger sist i `alla.py`, en gång var, omtagningar kräver ett nytt ja. Tagningarna hamnar i `produktion/ljud-original/roster/alfabet/abc-vaska-d/`. Nästa steg: dela, kontrollera och lägga rösten i filmen. Inget jobb är schemalagt för det.
+
+**Läge:** ny förhandsvisning renderad 27/12 (4:28, ren logg, tomma rader i `qa-film.sh`). Rättningarna är sedda i täta bilder och ser rätt ut. En vit glipa vid kullens högra kant (`g6`–`h2`) hittades och är rättad i `film.rs`. Uppladdad som `ABC-d4` med status *pagar*, eftersom rösten saknas. **Nästa steg:** Malins röst när Sanna säger ja. Ingen har lyssnat på ljuden. Allt nedanför är historik från 26/12.
+
+---
+
 Uppdaterad 2026-12-26 kl. 12.15. Scenen är byggd. **Renderingspaus** (Sannas ord), inget jobb ligger i kön. **Inte uppladdad.** Ingen röst. Det mesta är med i managerns samlade commits från 26/12, de sista ändringarna tar manager-sessionen i sin nästa. Committa inte själv.
 
 - [x] manus, `rost.txt`, `bilder.md`

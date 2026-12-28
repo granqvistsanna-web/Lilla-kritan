@@ -1,6 +1,6 @@
 # YouTube (engelska) – Avsnitt 098 Tractor Pulls the Stuck Wagon
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-098-en.mp4` (2:23). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `film/avsnitt-098-en.mp4` (2:23). Miniatyr: förslag 27/12 i `thumbnail/` (`miniatyr-strimma.png`, engelsk `miniatyr-strimma-en.png`), väntar på Sannas ja. Inte uppladdad.
 
 Skriven av Claude 2026-12-24 ur `en/rost.txt`. **Titeln *Tractor Pulls the Stuck Wagon* är godkänd av Sanna 2026-12-25** (*"approve the eight English titles in the morning report"*). Resten av YouTube-raden och beskrivningen har hon inte läst.
 

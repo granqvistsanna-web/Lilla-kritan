@@ -1,0 +1,14 @@
+18-en-gron-topp  [curious] Oj, en rund, grön topp! Vad är det där?
+19-ett-runt-berg  [happy] Ett runt berg!
+20-och-ett-till  [playful] Och ett till! Och ett till!
+21-som-grona-bullar  [amazed] Bergen ser ut som stora, gröna bullar!
+22-hej-da-bergen  [happy] Hej då, bergen!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-blomman-ror-sig  [curious] Oj, blomman rör sig! Vem är det där?
+41-lite-narmare  [curious] Vi tittar lite närmare …
+42-en-liten-kolibri  [happy] En liten, liten kolibri!
+43-varldens-minsta-fagel  [amazed] Det är världens minsta fågel!
+44-mindre-an-nallens-tass  [warm] Den är mindre än nallens tass!
+45-star-stilla-i-luften  [warm] Kolibrin står stilla i luften och dricker.
+46-hej-da-kolibrin  [happy] Hej då, kolibrin!
+47-snart-framme  [cheerful] Snart är vi framme!

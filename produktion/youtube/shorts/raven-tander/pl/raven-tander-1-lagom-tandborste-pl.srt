@@ -1,0 +1,24 @@
+1
+00:00:00,210 --> 00:00:02,040
+Patrz, kredka coś rysuje!
+
+2
+00:00:10,740 --> 00:00:13,270
+O rety! Jaka wielka szczoteczka!
+
+3
+00:00:16,870 --> 00:00:19,430
+Za duża! Nie mieści się w buzi!
+
+4
+00:00:23,130 --> 00:00:24,820
+Kredka rysuje jeszcze jedną!
+
+5
+00:00:30,920 --> 00:00:33,090
+Nowa szczoteczka! Proszę, lisku.
+
+6
+00:00:35,790 --> 00:00:37,030
+Dziękujemy, kredko!
+

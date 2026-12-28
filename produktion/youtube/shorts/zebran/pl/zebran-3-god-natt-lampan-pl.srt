@@ -1,0 +1,12 @@
+1
+00:00:01,220 --> 00:00:04,050
+Oho, ale ziewasz! Chce ci się spać?
+
+2
+00:00:08,250 --> 00:00:11,930
+Najpierw lampka. Ziew… dobranoc, lampko!
+
+3
+00:00:17,430 --> 00:00:20,620
+A teraz księżyc. Ziew… dobranoc!
+

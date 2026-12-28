@@ -21,12 +21,12 @@ def papper():
     return im.rotate(-3, expand=True, resample=Image.BICUBIC)
 
 def skum(bredd):
-    """badkarets skum: tussar längs kanten, som tuss() i video.rs"""
-    im = Image.new('RGBA', (bredd, 190), (0, 0, 0, 0))
+    """badkarets skum: tussar längs kanten, som tuss() i video.rs. Det ligger över kanten, så att det aldrig blir en glipa mot karet (Sanna 2026-12-28)"""
+    im = Image.new('RGBA', (bredd, 210), (0, 0, 0, 0))
     for vit in (False, True):
         d = ImageDraw.Draw(im)
         for i in range(15):
-            x = 55 + (bredd - 110) * i / 14; r = 40 + 26 * abs(math.sin(2.3 * i)); y = 112 - 0.3 * r
+            x = 80 + (bredd - 160) * i / 14; r = 40 + 26 * abs(math.sin(2.3 * i)); y = 112 - 0.3 * r
             for a, b, q in ((0, 0, 1), (-0.8, 0.25, 0.7), (0.8, 0.2, 0.75), (-0.35, -0.55, 0.65), (0.4, -0.5, 0.6)):
                 rr = q * r + (0 if vit else 0.07 * r + 3); d.ellipse((x + a * r - rr, y + b * r - rr, x + a * r + rr, y + b * r + rr), fill='#fff' if vit else '#c4dfea')
     return im
@@ -35,8 +35,8 @@ M = [[('ryggsack/cut/ryggsack.png', 0.56, 0.50, 0.49, 0)],
      [(papper(), 0.60, 0.46, 0.47, 0), ('pensel/cut/pensel.png', 0.56, 0.62, 0.71, 28)],
      [('spade/cut/spade.png', 0.215, 0.50, 0.44, -10), ('media/sandhog.png', 0.74, 0.50, 0.77, 0)],
      [('tallrik/cut/tallrik.png', 0.76, 0.50, 0.63, 0), ('pannkakor/cut/pannkakor-trave.png', 0.60, 0.50, 0.47, 0)],
-     [('yllefilt/cut/yllefilt.png', 0.70, 0.50, 0.50, 0)],
-     [('badkar/cut/badkar-bla-kran-tunn.png', 0.80, 0.50, 0.58, 0), (skum(1040), 0.65, 0.465, 0.385, 0), ('badanka/cut/badanka.png', 0.27, 0.29, 0.275, 0)],
+     [('radio/cut/radio.png', 0.68, 0.50, 0.49, 0)],
+     [('badkar/cut/badkar-bla-kran-tunn.png', 0.80, 0.50, 0.58, 0), (skum(1080), 0.70, 0.50, 0.468, 0), ('badanka/cut/badanka.png', 0.27, 0.29, 0.335, 0)],
      [('golvkudde/cut/golvkudde.png', 0.80, 0.50, 0.52, 0)]]
 SKUGGA = [0.81, None, 0.86, 0.78, 0.78, 0.84, 0.675]   # sakens skugga på plattan: mittens höjd (papperet sitter på väggen och har ingen)
 for i, lager in enumerate(M):

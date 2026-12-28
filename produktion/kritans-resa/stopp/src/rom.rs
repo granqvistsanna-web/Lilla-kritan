@@ -23,9 +23,9 @@ pub const HUS_Y: f64 = 738.;
 /// lagrets x per stopp
 fn lagen() -> &'static [f64; 4] { static L: std::sync::OnceLock<[f64; 4]> = std::sync::OnceLock::new(); L.get_or_init(|| { let f = crate::rom_vag::stoppen(); let s = f[3].s(f[3].t.slut) * 0.15 + BG_FAS; if s > 3280. { eprintln!("staden: bakgrunden hinner runt ett varv {s:.0}"); } f.map(|f| f.lag_x) }) }
 /// det som står på andra sidan torget: vid vilket stopp, x i fönstret när bussen står där, bilden, höjd
-const LANGRE: [(usize, f64, Bild, f64); 14] = [
+const LANGRE: [(usize, f64, Bild, f64); 11] = [
     (0, -2420., HUS1, 400.), (0, -2130., HUS3, 365.), (0, -1840., TRAD1, 430.), (0, -1530., HUS1, 385.), (0, -1190., HUS3, 370.), (0, -900., TRAD2, 400.), (0, -590., HUS1, 395.), (0, -250., HUS3, 360.),
-    (0, 1880., TRAD1, 420.), (1, 130., HUS3, 350.), (1, 560., CYPRESS, 280.), (1, 1530., HUS1, 380.), (1, 1890., TRAD2, 400.), (1, 2160., HUS3, 360.)];
+    (0, 1880., TRAD1, 420.), (1, 130., HUS3, 350.), (1, 1530., HUS1, 380.)];
 fn staden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, HUS_Y, ctx) }
 /// allt bakom djuren, i bildens px (1640 × 923), bx: hur långt bakgrunden glidit. Husen har foten på hus_y
 pub fn stad<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -81,7 +81,7 @@ pub const SVALAN: Stopp = Stopp { djur: "svala", rigg: include_str!("../../../..
 /// fontänen: x är mitten när bussen rullat klart
 pub const FONTANEN: Stopp = Stopp { djur: "fontan", x: 1080., kliv_d: 2.6, kryp: 800., handling: Handling::Rom(Fontan), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// hägern: kliver fram under grenen åt vänster. fot = mitt emellan fötterna
-pub const HAGERN: Stopp = Stopp { djur: "hager", rigg: include_str!("../../../../avsnitt/135-bussen-till-rom/dockor/hager/hager-rigg.json"), hojd: HAGER_H, fot: HAGER_FOT, nos_x: 60., x: 900.,
+pub const HAGERN: Stopp = Stopp { djur: "hager", rigg: include_str!("../../../../avsnitt/135-bussen-till-rom/dockor/hager/hager-rigg.json"), hojd: HAGER_H, fot: HAGER_FOT, nos_x: 60., x: 1010.,
     kliv: 430., kliv_d: 2.3, handling: Handling::Rom(Hager), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// repliker: 40, 41, 42, 43, 46, 47 (44 och 45 i klippet utifrån, se `Flock`)
 pub const COLOSSEUM: Stopp = Stopp { djur: "colosseum", x: 1200., kliv_d: 3.2, kryp: 1000., handling: Handling::Rom(Colos), repliker: [("", R40), ("", R41), ("", R42), ("", R43), ("", R46), ("", R47)], ..GRUND };
@@ -170,6 +170,8 @@ impl StoppFilm {
 /// väggen med taket: bildens höjd, var överkanten ligger, och boet: rand (y där tassarna står), bredd. Takkanten: TAK_KANT (del av höjden)
 const VAGG_H: f64 = 930.; const VAGG_Y: f64 = -70.; const VAGG_DX: f64 = 40.;
 pub const BO_Y: f64 = 402.; const BO_W: f64 = 250.;
+/// tassarnas plats på boets högra kant, från boets mitt och BO_Y: näbben når då den vänstra kanten
+const KANT: [f64; 2] = [75., -9.];
 /// flykten: ut ur bild, tomt bo, in från höger, landar (s efter handlingen)
 const UT: [f64; 2] = [0.38, 2.5]; const IN: [f64; 2] = [3.5, 5.6]; pub const FLYKT: f64 = 5.6;
 /// de två trycken med lerklumpen (s efter klippet till närbilden)
@@ -209,13 +211,15 @@ pub fn vattnet<'a>(t: f64, x: f64, y: f64, w: f64, st: f64) -> Svgr<'a> {
     for s in [-1., 1.] { for f in [0.35, 0.72] { linjer.push(([x, topp - 0.2 * mitt], mitt * (1.05 - 0.22 * f), [x + s * r0 * f, y0], 0.85)); }
         for (f, g) in [(0.97, 0.55), (0.90, 0.40)] { linjer.push(([x + s * r0 * f, y0], 5. * k, [x + s * (r0 + (r1 - r0) * g), y1], 1.)); }
         for (f, g) in [(0.98, 0.52), (0.93, 0.38), (0.84, 0.22)] { linjer.push(([x + s * r1 * f, y1], 6. * k, [x + s * (r1 + (r2 - r1) * g), y2], 1.)); } }
-    let pkt = |&(a, upp, b, _): &([f64; 2], f64, [f64; 2], f64), u: f64| { let g = 2. * upp + (b[1] - a[1]) + 2. * (upp * (upp + b[1] - a[1])).max(0.).sqrt(); let v = (2. * g * upp).sqrt(); [a[0] + (b[0] - a[0]) * u, a[1] - v * u + 0.5 * g * u * u] };
+    let pkt = |&(a, upp, b, _): &([f64; 2], f64, [f64; 2], f64), u: f64| { let g = 2. * (2. * upp + (b[1] - a[1]) + 2. * (upp * (upp + b[1] - a[1])).max(0.).sqrt()); let v = (2. * g * upp).sqrt(); [a[0] + (b[0] - a[0]) * u, a[1] - v * u + 0.5 * g * u * u] };
     let d = |q: &([f64; 2], f64, [f64; 2], f64)| (0..=14).map(|i| { let p = pkt(q, i as f64 / 14.); format!("{}{:.1} {:.1}", if i == 0 { "M" } else { "L" }, p[0], p[1]) }).collect::<String>();
     let alla: String = linjer.iter().map(&d).collect(); let ror = format!("M{x:.1} {topp:.1} L{x:.1} {:.1}", topp - mitt);
     let dropp: Vec<Svgr<'a>> = (0..linjer.len() * 3).map(|i| { let q = &linjer[i % linjer.len()]; let u = (t / (0.75 + 0.35 * q.3) + 0.618 * i as f64).fract(); let p = pkt(q, u); fframes::svgr!(<circle cx={p[0] + 5. * k * (h(i as i64) - 0.5)} cy={p[1]} r={k * (3. + 2.2 * h(i as i64 + 40))} fill="#FFFFFF" opacity="0.95" />) }).collect();
-    let yta: Vec<Svgr<'a>> = [(y1, r1), (y2, r2)].iter().map(|&(yy, r)| fframes::svgr!(<ellipse cx={x} cy={yy} rx={0.93 * r} ry={6. * k} fill="#D8F0F8" opacity="0.9" />)).collect();
+    // vattenytan: en tunn hinna i mellersta skålen, och bassängen runt om pelaren (pelarens halva bredd 0.062 w)
+    let (c, ry) = (0.062 * w, 0.028 * w); let a0 = (c / r2).asin(); let bas: String = (0..=48).map(|i| { let a = a0 + (TAU - 2. * a0) * i as f64 / 48.; format!("{}{:.1} {:.1}", if i == 0 { "M" } else { "L" }, x + r2 * a.sin(), y2 - ry * a.cos()) }).collect::<String>() + &format!("L{:.1} {:.1} L{:.1} {:.1} Z", x - c, y2 + 0.85 * ry, x + c, y2 + 0.85 * ry);
+    let yta = fframes::svgr!(<g><ellipse cx={x} cy={y1} rx={0.93 * r1} ry={3.5 * k} fill="#D8F0F8" opacity="0.9" /><path d={bas} fill="#9FD3E8" /></g>);
     fframes::svgr!(<g>{yta}<path d={alla.clone()} fill="none" stroke="#86C1DB" stroke-width={9.5 * k} stroke-linecap="round" stroke-linejoin="round" opacity="0.8" /><path d={ror.clone()} fill="none" stroke="#86C1DB" stroke-width={15. * k} stroke-linecap="round" /><path d={alla} fill="none" stroke="#EEF9FD" stroke-width={5.5 * k} stroke-linecap="round" stroke-linejoin="round" /><path d={ror} fill="none" stroke="#F6FCFE" stroke-width={9. * k} stroke-linecap="round" />
-        <ellipse cx={x} cy={topp - mitt} rx={11. * k} ry={9. * k} fill="#F6FCFE" stroke="#86C1DB" stroke-width={2. * k} />{dropp}</g>)
+        <ellipse cx={x} cy={topp - mitt} rx={11. * k} ry={9. * k} fill="#F6FCFE" />{dropp}</g>)
 }
 /// solglittret över strålarna
 fn glitter<'a>(t: f64, x: f64, y: f64, w: f64, hh: f64) -> Svgr<'a> { let g: Vec<Svgr<'a>> = (0..5).map(|i| { let p = 2.3; let q = t / p + 0.2 * i as f64; let n = q.floor() as i64 * 7 + i; glimt(x + w * (h(n) - 0.5), y - hh * h(n + 3), 20. + 12. * h(n + 9), q.fract() * p) }).collect(); fframes::svgr!(<g>{g}</g>) }
@@ -228,7 +232,7 @@ pub fn regnbage<'a>(x: f64, y: f64, r: f64, v: f64) -> Svgr<'a> {
 
 // ---- 3: hägern ----
 /// vattenytan där hägern står: fötterna är under den
-pub const VATTEN_Y: f64 = 786.; const HAGER_Y: f64 = 822.;
+pub const VATTEN_Y: f64 = 786.; const HAGER_Y: f64 = 846.;
 /// hugget: ner, kvar i vattnet, upp (s)
 pub const HUGG_D: [f64; 3] = [0.15, 0.12, 0.5];
 /// 0 = står och väntar, 1 = näbben i vattnet. u: s efter hugget börjar
@@ -264,7 +268,7 @@ pub fn faglarna<'a>(u: f64, c: [f64; 2], rx: f64, y0: f64) -> Svgr<'a> {
         // de kommer en efter en upp bakom kanten, från höger, på 1,9 s
         let e = mjuk((u - 1.1 * h(i as i64 * 3 + 1)) / 1.9); let fran = [c[0] + rx * (0.9 + 0.5 * h(i as i64 + 9)), y0 + 70. + 60. * h(i as i64 + 17)];
         let (px, py) = (fran[0] + (mitt[0] + x - fran[0]) * e, fran[1] + (mitt[1] + y - fran[1]) * mjuk(e * 1.15) - 26. * (PI * e).sin());
-        let s = 0.0185 * rx * (0.88 + 0.3 * h(i as i64 + 5)); let v = (TAU * (u * 2.3 + h(i as i64 + 2))).sin() * 0.6 + 0.25;
+        let s = 0.0225 * rx * (0.88 + 0.3 * h(i as i64 + 5)); let v = (TAU * (u * 2.3 + h(i as i64 + 2))).sin() * 0.6 + 0.25;
         fframes::svgr!(<path transform={format!("translate({px:.1} {py:.1}) scale({s:.3})")} d={format!("M-1.5 {:.2} Q-0.7 {:.2} -0.12 -0.12 Q0 -0.3 0.12 -0.12 Q0.7 {:.2} 1.5 {:.2} Q0.8 {:.2} 0.22 0.28 Q0 0.62 -0.22 0.28 Q-0.8 {:.2} -1.5 {:.2} Z", -0.9 * v, -0.75 * v - 0.2, -0.75 * v - 0.2, -0.9 * v, -0.2 * v + 0.1, -0.2 * v + 0.1, -0.9 * v)} fill="#4A4B5E" />)
     }).collect();
     fframes::svgr!(<g>{ut}</g>)
@@ -289,13 +293,16 @@ impl StoppFilm {
         match djur {
             Svala => {
                 // i boet: huvudet nere, stjärten rakt upp. Vickar, och kliver upp på kanten med ett litet hopp
-                let u = ((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])).clamp(0., 1.); let v = mjuk((u - 0.12) / 0.6); let hopp = bump(u, 0.70, 0.30);
+                let u = ((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])).clamp(0., 1.); let v = mjuk((u - 0.10) / 0.62);
                 p.hel += BOET[2] * (1. - v); p.v.push(("stjart", 13. * (TAU * 1.5 * (t - tt.vem)).sin() * fonster(t, tt.k1 + 0.5, tt.kliv[0] + 0.3, 0.3)));
-                let mut q = [self.lag_x + BOET[0] * (1. - v), BO_Y + BOET[1] * (1. - v) + 34. * (v - mjuk((u - 0.70) / 0.2)).max(0.) - 26. * hopp];
+                // djupt i boet vrider den upp nosen, sedan reser den sig: huvudet och stjärten kommer upp innanför randen
+                let mut q = [self.lag_x + BOET[0] + 78. * mjuk(u / 0.30) - (BOET[0] + 78. - KANT[0]) * mjuk((u - 0.42) / 0.3), BO_Y + BOET[1] + 24. * mjuk(u / 0.24) - (BOET[1] + 24. - KANT[1]) * mjuk((u - 0.26) / 0.50) - 28. * bump(u, 0.70, 0.30)];
                 p.v.push(("stjart", 12. * (TAU * 2.2 * (t - tt.nick)).sin() * fonster(t, tt.nick, tt.nick + 1.3, 0.2)));
                 let mut f = hel; let w = t - tt.handl;
                 if w >= 0. { let (d, lut, g) = flykt(w)?; q = [q[0] + d[0], q[1] + d[1]]; p.hel += lut; f = g; }
-                for d in TRYCK { let b = bump(t, tt.k2 + d - 0.3, 0.6); p.hel += PRESS[0] * b; p.v.push(("huvud", PRESS[1] * b)); }
+                // lutar sig fram över boet och trycker två gånger. Tassarna står kvar på randen
+                let b = 0.72 * fonster(t, tt.k2, tt.k2 + TRYCK[1] + 0.6, 0.4) + 0.28 * TRYCK.iter().map(|d| bump(t, tt.k2 + d - 0.3, 0.6)).sum::<f64>();
+                if b > 0. { p.hel += PRESS[0] * b; for (d, g) in [("huvud", PRESS[1]), ("ben", PRESS[2]), ("ben-bort", PRESS[2])] { p.v.push((d, g * b)); } let n = self.ro_pkt(&p, f, "ben", self.stopp.fot); q = [q[0] + (self.stopp.fot[0] - n[0]) * rs, q[1] + (self.stopp.fot[1] - n[1]) * rs]; }
                 Some((q, rs, p, f))
             }
             Hager => {
@@ -321,7 +328,7 @@ impl StoppFilm {
         let tt = &self.t; let hel = ([960., 540.], 1.); let x = self.stopp.x;
         if t < tt.k1 || t >= tt.k3 || (djur == Colos && t >= tt.pop) { return hel; }
         // raka klipp: från strax före handlingen
-        if t >= tt.handl - 0.25 { return match djur { Svala if t < tt.k2 => (Prov::i_bild([x - 110., 420.]), 1.3), Svala => (Prov::i_bild([x - 20., BO_Y - 30.]), 2.9), Fontan if t < tt.k2 => (Prov::i_bild([x, FONT_Y - FONT_W / FONTAN.1 - 60.]), 2.3), Hager => (Prov::i_bild([x - 70., 560.]), 1.6), _ => hel }; }
+        if t >= tt.handl - 0.25 { return match djur { Svala if t < tt.k2 => (Prov::i_bild([x - 110., 420.]), 1.3), Svala => (Prov::i_bild([x + 60., BO_Y - 62.]), 2.6), Fontan if t < tt.k2 => (Prov::i_bild([x, 365.]), 1.5), Hager => (Prov::i_bild([x - 70., 560.]), 1.6), _ => hel }; }
         let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let (del, z) = match djur { Svala => ([x + 30., BO_Y - 40.], 2.7_f64), Fontan => ([x + FONT_P * self.stopp.kryp, 380.], 2.2), Hager => ([x + self.stopp.kliv, 690.], 2.3), Colos => ([COL[0] + COL_P * self.stopp.kryp - 40., COL[1] - 0.86 * COL[2] / COLOS.1], 2.2) };
         let del = Prov::i_bild(del); ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], z.powf(1. - u))
     }
@@ -338,11 +345,11 @@ impl StoppFilm {
                 let vw = VAGG_H * TAKVAGG.1; if !(-vw..1640. + vw).contains(&x0) { return fframes::svgr!(<g>{vag}</g>); }
                 let bh = BO_W / BO.1; let bo = |f: &str| ctx.get_image(BO.0).map(|im| fframes::svgr!(<image href={im.href()} x={x0 - BO_W / 2.} y={BO_Y - BO_RAND * bh} width={BO_W} height={bh} preserveAspectRatio="none" filter={f.to_string()} />));
                 // i boet syns bara det som är ovanför randen; när den står på kanten är hela svalan framför
-                let framme = t >= tt.kliv[0] + 0.72 * (tt.kliv[1] - tt.kliv[0]);
-                let svala = if framme { docka("svala") } else { fframes::svgr!(<g><clipPath id="robo"><rect x={x0 - 0.46 * BO_W} y="-60" width={0.92 * BO_W} height={BO_Y + 60. + 0.3 * bh} /></clipPath><g clip-path="url(#robo)">{docka("svala")}</g></g>) };
+                let framme = t >= tt.kliv[0] + 0.84 * (tt.kliv[1] - tt.kliv[0]);
+                let svala = if framme { docka("svala") } else { fframes::svgr!(<g><clipPath id="robo"><path d={format!("M{:.1} -60 L{:.1} -60 L{:.1} {h:.1} L{:.1} {h:.1} L{:.1} {n:.1} L{:.1} {n:.1} L{:.1} {y:.1} L{:.1} {y:.1} Z", x0 - 600., x0 + 600., x0 + 600., x0 + 0.46 * BO_W, x0 + 0.33 * BO_W, x0 - 0.33 * BO_W, x0 - 0.46 * BO_W, x0 - 600., y = BO_Y - 24., h = BO_Y + 26., n = BO_Y + 0.3 * bh)} /></clipPath><g clip-path="url(#robo)">{docka("svala")}</g></g>) };
                 // leran: i näbben på vägen tillbaka, sedan fast på boets kant
                 let fast = t >= tt.k2 + TRYCK[1] - 0.02; let klump = if fast { let mut a = None; if let Some(n) = self.nabb(Svala, tt.k2 + TRYCK[1]) { a = Some([n[0] + self.s(tt.k2 + TRYCK[1]) - s, n[1]]); } a } else if t >= tt.handl + IN[0] { self.nabb(Svala, t) } else { None };
-                let platt = 1. - 0.12 * fonster(t, tt.k2 + TRYCK[0] - 0.05, 1e9, 0.1) - 0.12 * fonster(t, tt.k2 + TRYCK[1] - 0.05, 1e9, 0.1); let kl = |c: [f64; 2]| fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({:.3} {platt:.3})", c[0] - 2., c[1] + 5., 2. - platt)}>{lera(0., 0., 15.)}</g>);
+                let platt = 1. - 0.12 * fonster(t, tt.k2 + TRYCK[0] - 0.05, 1e9, 0.1) - 0.12 * fonster(t, tt.k2 + TRYCK[1] - 0.05, 1e9, 0.1); let kl = |c: [f64; 2]| fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({:.3} {platt:.3})", c[0] - 6., c[1] + 3., 2. - platt)}>{lera(0., 0., 15.)}</g>);
                 let (klb, klf) = match klump { Some(c) if fast => (kl(c), Svgr::empty()), Some(c) => (Svgr::empty(), kl(c)), None => (Svgr::empty(), Svgr::empty()) };
                 fframes::svgr!(<g>{bild(TAKVAGG, x0 + VAGG_DX, VAGG_Y + VAGG_H, VAGG_H, false, ctx)}<g transform="translate(9 11)" opacity="0.8">{bo("url(#pvagg)")}</g>{if framme { fframes::svgr!(<g>{bo("")}{klb}{svala}{klf}</g>) } else { fframes::svgr!(<g>{svala}{bo("")}</g>) }}{i(KRUKA, -430., 812., 150.)}{i(KRUKA, 520., 814., 160.)}</g>)
             }
@@ -366,11 +373,13 @@ impl StoppFilm {
                 let gren = { let gh = GREN_W / GREN.1; let v = 0.35 * (TAU * t / 5.6).sin(); ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image transform={format!("translate({:.1} -56) skewX({v:.3})", x0 + self.stopp.kliv + GREN_DX)} href={im.href()} x={-GREN_W / 2.} y="0" width={GREN_W} height={gh} preserveAspectRatio="none" />)) };
                 let vass = |dx: f64, y: f64, hh: f64| { let v = 1.2 * (TAU * t / 4.3 + dx).sin(); ctx.get_image(VASS.0).map(|im| fframes::svgr!(<g><ellipse cx={x0 + dx} cy={y - 2.} rx={0.42 * hh * VASS.1} ry="6" fill="#4F8871" opacity="0.35" /><image transform={format!("translate({:.1} {y:.1}) skewX({v:.3})", x0 + dx)} href={im.href()} x={-hh * VASS.1 / 2.} y={-hh} width={hh * VASS.1} height={hh} preserveAspectRatio="none" /></g>)) };
                 fframes::svgr!(<g><clipPath id="roupp"><rect x="-900" y="-400" width="3600" height={400. + VATTEN_Y} /></clipPath><clipPath id="roner"><rect x="-900" y={VATTEN_Y} width="3600" height="300" /></clipPath>
-                    {vass(690., 752., 170.)}{skuggan}<g clip-path="url(#roner)" opacity="0.17"><g transform={format!("translate(0 {:.1}) scale(1 -1)", 2. * VATTEN_Y)}>{docka("hagersp")}</g></g>{ben}<g clip-path="url(#roupp)">{hela()}</g>{steg}{plums(u - HUGG_D[0], traff, VATTEN_Y + 4., 1.1)}{gren}{vass(-500., 838., 200.)}{vass(1010., 846., 215.)}</g>)
+                    {vass(690., 752., 170.)}{skuggan}<g clip-path="url(#roner)" opacity="0.17"><g transform={format!("translate(0 {:.1}) scale(1 -1)", 2. * VATTEN_Y)}>{docka("hagersp")}</g></g>{ben}<g clip-path="url(#roupp)">{hela()}</g>{steg}{plums(u - HUGG_D[0], traff, VATTEN_Y + 4., 1.1)}{gren}{vass(-660., 838., 200.)}{vass(1010., 846., 215.)}</g>)
             }
             Colos => {
-                let g = t - tt.pop; let x = col_x(x0); let hh = COL[2] / COLOS.1; let form = || bild(COLOS, x, COL[1], hh, false, ctx);
-                let gul = if (0. ..2.6).contains(&g) { fframes::svgr!(<g>{gulkrita::kontur("colosseum", vec![form()], g, 15., [x, COL[1] - hh / 2.], [x - COL[2] / 2. - 60., COL[1] - hh - 60., COL[2] + 120., hh + 120.])}{form()}</g>) } else { Svgr::empty() };
+                let g = t - tt.pop; let x = col_x(x0); let hh = COL[2] / COLOS.1; let cy = COL[1] - 40.;   // staden ritas 40 px högre upp än djuren (BG_Y i kresa-savann)
+                let form = || bild(COLOS, x, cy, hh, false, ctx);
+                let gul = if (0. ..2.6).contains(&g) { let v = COL[2]; let ruta = |a: [f64; 4]| format!("M{:.1} {:.1} H{:.1} V{:.1} H{:.1} Z", x + (a[0] - 0.5) * v, cy - (1. - a[1]) * hh, x + (a[2] - 0.5) * v, cy - (1. - a[3]) * hh, x + (a[0] - 0.5) * v);
+                    fframes::svgr!(<g><clipPath id="rokont"><path clip-rule="evenodd" d={ruta([-0.2, -0.3, 1.2, 1.3]) + &ruta([0.165, 0.12, 0.62, 0.32]) + &ruta([0.10, 0.33, 0.70, 0.55])} /></clipPath><g clip-path="url(#rokont)">{gulkrita::kontur("colosseum", vec![form()], g, 15., [x, cy - hh / 2.], [x - COL[2] / 2. - 60., cy - hh - 60., COL[2] + 120., hh + 120.])}</g>{form()}</g>) } else { Svgr::empty() };
                 // de höga träden, tätt: cypresser framför höga träd med platt krona. De täcker Colosseum upp till bågarna tills bussen rullar
                 let rad: Vec<Svgr<'a>> = (0..11).flat_map(|n| { let n = n as f64; [(TRAD1, RAD_R - 90. - 205. * n, 790., 560. - 34. * (n * 1.7).sin()), (CYPRESS, RAD_R - 40. - 118. * n, 806., 470. - 40. * (n * 2.3).cos()), (CYPRESS, RAD_R - 40. - 118. * (n + 11.), 806., 465. - 40. * (n * 1.9).cos())] }).map(|(b, dx, y, h)| i(b, dx, y, h)).collect();
                 let igen: Vec<Svgr<'a>> = [(TRAD2, 760., 480.), (CYPRESS, 960., 400.), (TRAD1, 1180., 540.), (CYPRESS, 1390., 430.), (TRAD2, 1600., 500.)].iter().map(|&(b, dx, h)| i(b, dx, 804., h)).collect();

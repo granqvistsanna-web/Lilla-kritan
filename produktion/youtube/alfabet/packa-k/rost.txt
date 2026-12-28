@@ -24,7 +24,7 @@
 24-nej-talt-borjar-pa-te  [thoughtful] Nej. Tält börjar på Te.
 25-taltet-far-stanna-hemma  [warm] Tältet får stanna hemma.
 26-vad-fattas-har  [curious] Vad fattas här?
-27-oj-vad-var-det  [surprised] Oj! Vad var det?
+27-namen-vad-var-det  [surprised] Nämen! Vad var det?
 28-nu-ar-den-tyst  [warm] Nu är den tyst.
 29-en-klocka  [happy] En klocka!
 30-klocka-borjar-pa-ka  [warm] Klocka börjar på Kå.

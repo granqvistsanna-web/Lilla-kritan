@@ -1,0 +1,12 @@
+1
+00:00:00,300 --> 00:00:01,710
+Teraz zmywamy miód!
+
+2
+00:00:05,310 --> 00:00:08,960
+Najpierw jedna łapka. Myju, myju… czysta!
+
+3
+00:00:12,160 --> 00:00:15,380
+I druga łapka. Myju, myju… czysta!
+

@@ -1,0 +1,16 @@
+1
+00:00:00,600 --> 00:00:03,260
+Już ubrany! Potupiesz w kaloszkach, baranku?
+
+2
+00:00:07,260 --> 00:00:08,210
+Tup, tup, tup!
+
+3
+00:00:12,510 --> 00:00:14,640
+Pa, pa, baranku! Pa, pa, czapko!
+
+4
+00:00:18,240 --> 00:00:20,190
+Miłej zabawy! Do zobaczenia!
+
