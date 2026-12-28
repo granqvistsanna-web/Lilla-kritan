@@ -1,5 +1,5 @@
 {
- "at": 1798458290,
+ "at": 1798458292,
  "jobb": [
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
@@ -146,6 +146,11 @@
    "text": "rendera-brasilia.sh",
    "vad": "render",
    "koad": 1798458263
+  },
+  {
+   "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798458290
   }
  ]
 }
