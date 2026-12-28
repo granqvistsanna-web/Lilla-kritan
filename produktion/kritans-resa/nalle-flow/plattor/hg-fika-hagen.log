@@ -3,15 +3,15 @@ stoppet före: djurets högerkant i fönstret vid start -354 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1335 (ska vara < 0)
 rendering 2394 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 240/2394 (10%) 5.1s
-frames 479/2394 (20%) 7.5s
-frames 719/2394 (30%) 9.6s
-frames 958/2394 (40%) 11.9s
-frames 1197/2394 (50%) 14.0s
-frames 1437/2394 (60%) 15.8s
-frames 1676/2394 (70%) 18.0s
-frames 1916/2394 (80%) 20.3s
-frames 2155/2394 (90%) 22.2s
-frames 2394/2394 (100%) 24.4s
-wrote film/hage-fika-hagen-snabb.mp4 in 24.9s
-film/hage-fika-hagen-snabb.mp4 frames 0..2394 (0.00s..79.80s) 960x540 in 24.9s
+frames 240/2394 (10%) 3.7s
+frames 479/2394 (20%) 5.7s
+frames 719/2394 (30%) 7.4s
+frames 958/2394 (40%) 9.5s
+frames 1197/2394 (50%) 11.4s
+frames 1437/2394 (60%) 13.1s
+frames 1676/2394 (70%) 15.1s
+frames 1916/2394 (80%) 17.3s
+frames 2155/2394 (90%) 20.0s
+frames 2394/2394 (100%) 22.0s
+wrote film/hage-fika-hagen-snabb.mp4 in 23.7s
+film/hage-fika-hagen-snabb.mp4 frames 0..2394 (0.00s..79.80s) 960x540 in 23.7s

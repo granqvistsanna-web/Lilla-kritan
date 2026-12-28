@@ -1,4 +1,10 @@
-# 122 Bussen till hagen: läget 2026-12-26
+# 122 Bussen till hagen: läget 2026-12-27
+
+**Nytt 27/12 kl. 08:48:** förhandsvisningen är renderad efter bildputs 2, kontrollerad och uppladdad under Att granska (text i bild, ingen röst). `qa-film.sh` är tom, `qa-blixt.py` flaggade bara nallens mun när den frustar (0:40), svart är kritirisen före slutet. Täta bilder är granskade och `prompt.py --lista` går igenom. **Rusttesterna i `stopp` är inte körda** (disken hade 12 GB kvar när de skulle byggas). Putsens två sista commits (26/12 kl. 11:00 och 11:41) rör inga av tiderna eller skarvens läge som `hagen.rs`-testerna räknar på. Kör `cargo test --release --lib` i samband med nästa bygge, senast när Malins röst ändrar replikernas längd. Att titta på: buskarna viks ner snabbt när hästen och hunden kliver ut (ca 0:34 och 1:37). Allt nedanför är läget från 26/12, frågorna till Sanna gäller fortfarande.
+
+Ljudbygget behöver `produktion/ljud-original/047-buss/{brum-540398,brum-453419,broms-801435}.mp3`, som inte följer med i git: kopiera dem från huvudmappen till en ny worktree.
+
+## Läget 2026-12-26
 
 Skrivet inför byte av app och konto. Allt som behövs för att fortsätta står här. Mer bakgrund: `manus.md` ("Bildputs 2" och "Kvar att rendera") och `bildlista.md`.
 
@@ -47,4 +53,4 @@ Det bygger, renderar sju delar och skriver över `film/avsnitt-122-forhandsvisni
 
 - Ska äppelträdet förenklas så att det passar de nya växterna? Det ligger kvar som det är om hon inte säger något.
 - Är den nya stilen på blommorna, dammen och staketet rätt?
-- Manuset är inte läst av henne. Malins röst väntar på hennes ja (inspelningskön 2026-12-28, `alla.py kor 122`); förhandsvisningen har text i stället för röst.
+- ~~Malins röst väntar på hennes ja~~ **Ja, 27/12:** *"record 28 dec"*. Spelas in av körningen 28/12 kl. 16.30, som kör hela `alla.py` (62 rader, fem tagningar, 1 848 tecken; omtagningar kräver ett nytt ja). Körningen spelar bara in. **Resten är schemalagt 28/12 kl. 20.00** (`122-hagen-malin-28-dec`, Sanna 27/12: *"Yes, schedule it"*), i huvudmappen: dela tagningarna till `assets/ljud/roster/bussen-till-hagen/`, kontrollera replikerna, `python3 langder.py`, bygg, sätt `FIKA` i `stopp/src/hage.rs`, Rusttesterna, rendera och ny förhandsvisning under Att granska.
