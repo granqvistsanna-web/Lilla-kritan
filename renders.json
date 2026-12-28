@@ -1,5 +1,5 @@
 {
- "at": 1798483165,
+ "at": 1798483174,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -8,14 +8,6 @@
    "start": 1798475511,
    "slut": 1798478688,
    "kod": 143
-  },
-  {
-   "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-3.mp3",
-   "vad": "render",
-   "koad": 1798475638,
-   "start": 1798475668,
-   "slut": 1798475709,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -147,7 +139,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798478881,
-   "start": 1798482969
+   "start": 1798482969,
+   "slut": 1798483174,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
