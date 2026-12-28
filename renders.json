@@ -1,18 +1,10 @@
 {
- "at": 1798499467,
+ "at": 1798499609,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798494634
-  },
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798495223,
-   "start": 1798495900,
-   "slut": 1798496612,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -98,7 +90,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798497489,
-   "start": 1798498272
+   "start": 1798498272,
+   "slut": 1798499609,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
