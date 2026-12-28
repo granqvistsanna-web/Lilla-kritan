@@ -1,5 +1,5 @@
 {
- "at": 1798494936,
+ "at": 1798494938,
  "jobb": [
   {
    "text": "dela-tagning.py",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
-   "koad": 1798494650
+   "koad": 1798494650,
+   "start": 1798494936
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
