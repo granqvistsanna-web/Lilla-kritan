@@ -1,5 +1,5 @@
 {
- "at": 1798463672,
+ "at": 1798463694,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798460182,
    "start": 1798460649,
    "slut": 1798461179,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798460358,
-   "start": 1798460780,
-   "slut": 1798460971,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798462362,
-   "start": 1798463670
+   "start": 1798463670,
+   "slut": 1798463694,
+   "kod": 1
   },
   {
    "text": "produktion/youtube/bilderbok-outro --en",
