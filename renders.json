@@ -1,5 +1,5 @@
 {
- "at": 1798483115,
+ "at": 1798483125,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -152,7 +152,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798479597
+   "koad": 1798479597,
+   "start": 1798483124
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
