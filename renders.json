@@ -1,14 +1,6 @@
 {
- "at": 1798420581,
+ "at": 1798420614,
  "jobb": [
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
-   "vad": "kort bit",
-   "koad": 1798419687,
-   "start": 1798419688,
-   "slut": 1798419809,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798420556,
-   "start": 1798420556
+   "start": 1798420556,
+   "slut": 1798420613,
+   "kod": 0
   },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
