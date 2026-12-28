@@ -1,5 +1,5 @@
 {
- "at": 1798447457,
+ "at": 1798447464,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798445667,
    "start": 1798445682,
    "slut": 1798446267,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798445670,
-   "start": 1798446106,
-   "slut": 1798446110,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "par.sh",
    "vad": "render",
    "koad": 1798447304,
-   "start": 1798447455
+   "start": 1798447455,
+   "slut": 1798447463,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
