@@ -1,5 +1,5 @@
 {
- "at": 1798419285,
+ "at": 1798419286,
  "jobb": [
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
@@ -124,7 +124,14 @@
   {
    "text": "avsnitt/020-grisen-badar/scener/badet",
    "vad": "kort bit",
-   "koad": 1798419284
+   "koad": 1798419284,
+   "start": 1798419284
+  },
+  {
+   "text": "avsnitt/020-grisen-badar/scener/badet",
+   "vad": "kort bit",
+   "koad": 1798419285,
+   "start": 1798419285
   }
  ]
 }
