@@ -1,5 +1,5 @@
 {
- "at": 1798475682,
+ "at": 1798475709,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -7,14 +7,6 @@
    "koad": 1798463189,
    "start": 1798472086,
    "slut": 1798473207,
-   "kod": 0
-  },
-  {
-   "text": "rendera-berlin.sh",
-   "vad": "render",
-   "koad": 1798463698,
-   "start": 1798472823,
-   "slut": 1798473069,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-3.mp3",
    "vad": "render",
    "koad": 1798475638,
-   "start": 1798475668
+   "start": 1798475668,
+   "slut": 1798475709,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
