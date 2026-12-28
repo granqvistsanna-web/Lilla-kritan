@@ -26458,5 +26458,13 @@
   "file": "produktion/youtube/shorts/zebran/pl/zebran-1-en-kudde-pl.mp4",
   "status": "pagar",
   "name": "Short 026-1 stående: Poduszka dla zebry! 🦓🌙 (polska)"
+ },
+ "JP-short-026-2-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-2-pl-1228-0235.mp4",
+  "duration": 25.6,
+  "rendered": "2026-12-28 02:35 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
+  "file": "produktion/youtube/shorts/zebran/pl/zebran-2-tittut-pl.mp4",
+  "status": "pagar",
+  "name": "Short 026-2 stående: A kuku! Gdzie jest zebra? 🦓 (polska)"
  }
 }
