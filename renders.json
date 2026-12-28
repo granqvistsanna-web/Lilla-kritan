@@ -1,5 +1,5 @@
 {
- "at": 1798420558,
+ "at": 1798420580,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
@@ -126,6 +126,11 @@
    "vad": "kort bit",
    "koad": 1798420556,
    "start": 1798420556
+  },
+  {
+   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
+   "vad": "kort bit",
+   "koad": 1798420579
   }
  ]
 }
