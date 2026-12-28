@@ -25961,5 +25961,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-snabb.mp4",
   "status": "pagar",
   "name": "ABC väska G"
+ },
+ "JP-short-055-1-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-055-1-de-1228-0137.mp4",
+  "duration": 41.4,
+  "rendered": "2026-12-28 01:37 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
+  "file": "produktion/youtube/shorts/raven-tander/de/raven-tander-1-lagom-tandborste-de.mp4",
+  "status": "pagar",
+  "name": "Short 055-1 stående: Eine Riesenzahnbürste! 🪥🦊 (tyska)"
  }
 }
