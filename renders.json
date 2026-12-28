@@ -1,5 +1,5 @@
 {
- "at": 1798479795,
+ "at": 1798479799,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798472432,
    "start": 1798474433,
    "slut": 1798474903,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
-   "vad": "render",
-   "koad": 1798474551,
-   "start": 1798474597,
-   "slut": 1798474606,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798478648,
-   "start": 1798478846
+   "start": 1798478846,
+   "slut": 1798479799,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
@@ -199,6 +193,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798479597
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "sätter ihop",
+   "koad": 1798479799
   }
  ]
 }
