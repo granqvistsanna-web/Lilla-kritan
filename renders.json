@@ -1,5 +1,5 @@
 {
- "at": 1798459848,
+ "at": 1798460119,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798458068,
    "slut": 1798458131,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798456977,
-   "start": 1798458075,
-   "slut": 1798458086,
-   "kod": 1
   },
   {
    "text": "rendera-berlin.sh",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-djungel.sh",
    "vad": "sätter ihop",
    "koad": 1798459306,
-   "start": 1798459847
+   "start": 1798459847,
+   "slut": 1798460118,
+   "kod": 0
   },
   {
    "text": "rendera-tokyo.sh",
@@ -142,6 +136,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798459502
+  },
+  {
+   "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
+   "vad": "render",
+   "koad": 1798460118
   }
  ]
 }
