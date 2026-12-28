@@ -1,5 +1,5 @@
 {
- "at": 1798448460,
+ "at": 1798448477,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798446307,
    "start": 1798446818,
    "slut": 1798447304,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
-   "vad": "render",
-   "koad": 1798446383,
-   "start": 1798446971,
-   "slut": 1798447241,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798448188,
-   "start": 1798448460
+   "start": 1798448460,
+   "slut": 1798448477,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
