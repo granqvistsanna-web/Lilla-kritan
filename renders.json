@@ -1,14 +1,6 @@
 {
- "at": 1798447245,
+ "at": 1798447305,
  "jobb": [
-  {
-   "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798440445,
-   "start": 1798440445,
-   "slut": 1798440478,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798446307,
-   "start": 1798446818
+   "start": 1798446818,
+   "slut": 1798447304,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
