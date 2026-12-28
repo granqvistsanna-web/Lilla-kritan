@@ -1,5 +1,5 @@
 {
- "at": 1798448201,
+ "at": 1798448203,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa",
    "vad": "render",
-   "koad": 1798447811
+   "koad": 1798447811,
+   "start": 1798448202
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -146,6 +147,11 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798448188
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798448201
   }
  ]
 }
