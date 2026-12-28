@@ -1,5 +1,5 @@
 {
- "at": 1798448169,
+ "at": 1798448173,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
-   "koad": 1798447525
+   "koad": 1798447525,
+   "start": 1798448172
   },
   {
    "text": "okänt jobb",
