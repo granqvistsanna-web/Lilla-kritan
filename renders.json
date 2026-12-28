@@ -1,5 +1,5 @@
 {
- "at": 1798497490,
+ "at": 1798497493,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798495898
+   "koad": 1798495898,
+   "start": 1798497493
   },
   {
    "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/scen-091-pl.mp4",
