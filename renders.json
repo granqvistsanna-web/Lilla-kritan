@@ -1,5 +1,5 @@
 {
- "at": 1798495773,
+ "at": 1798495893,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -8,14 +8,6 @@
    "start": 1798493897,
    "slut": 1798494251,
    "kod": 1
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798493914,
-   "start": 1798493915,
-   "slut": 1798493937,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -136,7 +128,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798495170,
-   "start": 1798495771
+   "start": 1798495771,
+   "slut": 1798495893,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
