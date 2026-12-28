@@ -1,5 +1,5 @@
 {
- "at": 1798462829,
+ "at": 1798462898,
  "jobb": [
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -162,6 +162,11 @@
    "text": "produktion/youtube/bilderbok-outro --en",
    "vad": "sätter ihop",
    "koad": 1798462562
+  },
+  {
+   "text": "rendera-tokyo.sh",
+   "vad": "render",
+   "koad": 1798462897
   }
  ]
 }
