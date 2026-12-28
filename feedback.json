@@ -30144,9 +30144,10 @@
   "sec": 20,
   "tags": [],
   "note": "polish transition the tree appear suddenly.",
-  "fixed": false,
+  "fixed": true,
   "at": 1798484745590,
-  "render": "2026-12-28 19:46 (Malins röst i stället för datorrösten, nya leran i fikapausen, 5:02)"
+  "render": "2026-12-28 19:46 (Malins röst i stället för datorrösten, nya leran i fikapausen, 5:02)",
+  "fixedAt": 1798500490831
  },
  "z1ajnm77zrmy7nhrc1": {
   "ep": "dinoland-7",
