@@ -1,5 +1,5 @@
 {
- "at": 1798491030,
+ "at": 1798491031,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-k",
    "vad": "render",
-   "koad": 1798491029
+   "koad": 1798491029,
+   "start": 1798491029
   }
  ]
 }
