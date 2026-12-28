@@ -1,14 +1,6 @@
 {
- "at": 1798420096,
+ "at": 1798420178,
  "jobb": [
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
-   "vad": "kort bit",
-   "koad": 1798418983,
-   "start": 1798418983,
-   "slut": 1798419082,
-   "kod": 0
-  },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798420072,
-   "start": 1798420072
+   "start": 1798420072,
+   "slut": 1798420177,
+   "kod": 0
   },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
