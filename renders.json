@@ -1,5 +1,5 @@
 {
- "at": 1798474504,
+ "at": 1798474511,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-outro --en",
@@ -130,7 +130,8 @@
   {
    "text": "rendera-brasilia.sh",
    "vad": "render",
-   "koad": 1798472991
+   "koad": 1798472991,
+   "start": 1798474510
   },
   {
    "text": "rendera-brasilia.sh",
