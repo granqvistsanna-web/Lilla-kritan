@@ -1,14 +1,6 @@
 {
- "at": 1798495421,
+ "at": 1798495768,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken",
-   "vad": "render",
-   "koad": 1798493625,
-   "start": 1798493625,
-   "slut": 1798493896,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
@@ -122,7 +114,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798494717,
-   "start": 1798495231
+   "start": 1798495231,
+   "slut": 1798495767,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
