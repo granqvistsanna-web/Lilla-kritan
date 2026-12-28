@@ -29456,9 +29456,10 @@
   "sec": 59,
   "tags": [],
   "note": "boat go slower and more placed in middle of water",
-  "fixed": false,
+  "fixed": true,
   "at": 1798388859736,
-  "render": "2026-12-27 17:19 (Version 3, utan röst (Malins rader som text): fler olika hus med ett gult, ny kiosk med wienerbröd på fat och en kafékvinna som vinkar, och en gul motorbåt i kanalen)"
+  "render": "2026-12-27 17:19 (Version 3, utan röst (Malins rader som text): fler olika hus med ett gult, ny kiosk med wienerbröd på fat och en kafékvinna som vinkar, och en gul motorbåt i kanalen)",
+  "fixedAt": 1798447818267
  },
  "u3qs6ukk1fmy62beos": {
   "ep": "126",
@@ -29466,9 +29467,10 @@
   "sec": 198,
   "tags": [],
   "note": "improve sound to soud more like traffic horn or bro sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1798388898076,
-  "render": "2026-12-27 17:19 (Version 3, utan röst (Malins rader som text): fler olika hus med ett gult, ny kiosk med wienerbröd på fat och en kafékvinna som vinkar, och en gul motorbåt i kanalen)"
+  "render": "2026-12-27 17:19 (Version 3, utan röst (Malins rader som text): fler olika hus med ett gult, ny kiosk med wienerbröd på fat och en kafékvinna som vinkar, och en gul motorbåt i kanalen)",
+  "fixedAt": 1798447818267
  },
  "3npyef8at9my62f28i": {
   "ep": "dinoland-5-dal",
