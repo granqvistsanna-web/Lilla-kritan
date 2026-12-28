@@ -1,5 +1,5 @@
 {
- "at": 1798420395,
+ "at": 1798420396,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
-   "koad": 1798420394
+   "koad": 1798420394,
+   "start": 1798420395
   }
  ]
 }
