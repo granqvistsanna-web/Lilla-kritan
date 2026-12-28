@@ -1,5 +1,5 @@
 {
- "at": 1798493557,
+ "at": 1798493559,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -130,12 +130,14 @@
   {
    "text": "dela-tagning.py",
    "vad": "render",
-   "koad": 1798493557
+   "koad": 1798493557,
+   "start": 1798493557
   },
   {
    "text": "dela-tagning.py",
    "vad": "render",
-   "koad": 1798493557
+   "koad": 1798493557,
+   "start": 1798493557
   },
   {
    "text": "dela-tagning.py",
