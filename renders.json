@@ -1,5 +1,5 @@
 {
- "at": 1798494402,
+ "at": 1798494448,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798492425,
    "start": 1798492425,
    "slut": 1798493485,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/bussen-till-kuba/tagning-",
-   "vad": "render",
-   "koad": 1798492846,
-   "start": 1798492846,
-   "slut": 1798493465,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798494370,
-   "start": 1798494401
+   "start": 1798494401,
+   "slut": 1798494448,
+   "kod": 0
   }
  ]
 }
