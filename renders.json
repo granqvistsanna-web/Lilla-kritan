@@ -1,5 +1,5 @@
 {
- "at": 1798418002,
+ "at": 1798418004,
  "jobb": [
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
-   "koad": 1798418002
+   "koad": 1798418002,
+   "start": 1798418002
   }
  ]
 }
