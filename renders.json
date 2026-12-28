@@ -1,5 +1,5 @@
 {
- "at": 1798476016,
+ "at": 1798477212,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -157,6 +157,11 @@
    "text": "produktion/ljud-original/roster/bussen-till-paris/tagning-1.mp3",
    "vad": "render",
    "koad": 1798476015
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
+   "vad": "render",
+   "koad": 1798477211
   }
  ]
 }
