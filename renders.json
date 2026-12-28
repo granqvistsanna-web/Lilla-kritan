@@ -1,14 +1,6 @@
 {
- "at": 1798423296,
+ "at": 1798423468,
  "jobb": [
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
-   "vad": "kort bit",
-   "koad": 1798421142,
-   "start": 1798421143,
-   "slut": 1798421256,
-   "kod": 0
-  },
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
    "vad": "kort bit",
    "koad": 1798423287,
-   "start": 1798423287
+   "start": 1798423287,
+   "slut": 1798423468,
+   "kod": 0
   },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
