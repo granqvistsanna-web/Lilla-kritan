@@ -1,14 +1,6 @@
 {
- "at": 1798446107,
+ "at": 1798446110,
  "jobb": [
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798423992,
-   "start": 1798423993,
-   "slut": 1798424082,
-   "kod": 0
-  },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798445670,
-   "start": 1798446106
+   "start": 1798446106,
+   "slut": 1798446110,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
