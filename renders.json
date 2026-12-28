@@ -1,5 +1,5 @@
 {
- "at": 1798418556,
+ "at": 1798418560,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
    "vad": "kort bit",
-   "koad": 1798418556
+   "koad": 1798418556,
+   "start": 1798418556
   }
  ]
 }
