@@ -1,5 +1,5 @@
 {
- "at": 1798502062,
+ "at": 1798502063,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1798497489,
    "start": 1798498272,
    "slut": 1798499609,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-pl.mp4",
-   "vad": "render",
-   "koad": 1798497657,
-   "start": 1798498891,
-   "slut": 1798499109,
    "kod": 0
   },
   {
@@ -136,7 +128,9 @@
    "text": "avsnitt/078-raven-och-paraplyet-i-boken",
    "vad": "render",
    "koad": 1798501129,
-   "start": 1798502061
+   "start": 1798502061,
+   "slut": 1798502062,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -157,6 +151,11 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798501633
+  },
+  {
+   "text": "avsnitt/078-raven-och-paraplyet-i-boken",
+   "vad": "render",
+   "koad": 1798502062
   }
  ]
 }
