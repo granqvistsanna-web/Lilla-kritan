@@ -29483,9 +29483,10 @@
   "sec": 7,
   "tags": [],
   "note": "make pustande more clear",
-  "fixed": false,
+  "fixed": true,
   "at": 1798389068562,
-  "render": "2026-12-27 16:35 (Ny öppning: rosa dinon sitter och fläktar sig med svansen. Inget vajar i bakgrunden längre; gräset rör sig bara när hon fläktar och palmen bara när hon knuffar den.)"
+  "render": "2026-12-27 16:35 (Ny öppning: rosa dinon sitter och fläktar sig med svansen. Inget vajar i bakgrunden längre; gräset rör sig bara när hon fläktar och palmen bara när hon knuffar den.)",
+  "fixedAt": 1798450906047
  },
  "0y4wi48rkqmy62hrda": {
   "ep": "dinoland-5-dal",
@@ -29493,9 +29494,10 @@
   "sec": 148,
   "tags": [],
   "note": "imporve splags animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798389194446,
-  "render": "2026-12-27 16:35 (Ny öppning: rosa dinon sitter och fläktar sig med svansen. Inget vajar i bakgrunden längre; gräset rör sig bara när hon fläktar och palmen bara när hon knuffar den.)"
+  "render": "2026-12-27 16:35 (Ny öppning: rosa dinon sitter och fläktar sig med svansen. Inget vajar i bakgrunden längre; gräset rör sig bara när hon fläktar och palmen bara när hon knuffar den.)",
+  "fixedAt": 1798450906047
  },
  "lasgiqbva7my6bqa18": {
   "ep": "132",
