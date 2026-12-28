@@ -1,5 +1,5 @@
 {
- "at": 1798458899,
+ "at": 1798458908,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
    "vad": "sätter ihop",
-   "koad": 1798458290
+   "koad": 1798458290,
+   "start": 1798458907
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
