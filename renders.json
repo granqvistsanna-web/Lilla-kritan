@@ -1,5 +1,5 @@
 {
- "at": 1798446121,
+ "at": 1798446146,
  "jobb": [
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
@@ -142,6 +142,11 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798446110
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798446146
   }
  ]
 }
