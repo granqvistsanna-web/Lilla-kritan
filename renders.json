@@ -1,14 +1,6 @@
 {
- "at": 1798423144,
+ "at": 1798423157,
  "jobb": [
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798420983,
-   "start": 1798420984,
-   "slut": 1798421067,
-   "kod": 0
-  },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
    "koad": 1798423058,
-   "start": 1798423074
+   "start": 1798423074,
+   "slut": 1798423156,
+   "kod": 0
   }
  ]
 }
