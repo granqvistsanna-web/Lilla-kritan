@@ -29909,9 +29909,10 @@
   "sec": 13,
   "tags": [],
   "note": "improve this visual, make it loo more like rome city",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447527190,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "834x7lq5qtmy718a56": {
   "ep": "135",
@@ -29919,9 +29920,10 @@
   "sec": 22,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447538778,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "05dv745wapmy718osp": {
   "ep": "135",
@@ -29929,9 +29931,10 @@
   "sec": 30,
   "tags": [],
   "note": "place bird INSIDE nest not behind",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447557769,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "jcsbo938lpmy719fne": {
   "ep": "135",
@@ -29939,9 +29942,10 @@
   "sec": 58,
   "tags": [],
   "note": "trees look a bit small",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447592570,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "w1bf7eb6i3my71ac3s": {
   "ep": "135",
@@ -29949,9 +29953,10 @@
   "sec": 78,
   "tags": [],
   "note": "polish this scene and make ut look more like city, review the composition and make more stunning",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447634632,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "sqzmguloahmy71df7x": {
   "ep": "135",
@@ -29959,9 +29964,10 @@
   "sec": 82,
   "tags": [],
   "note": "polish transition so bg dont change so much when bus is inside vs outside view",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447778637,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "kaz2riz2zdmy71dsqq": {
   "ep": "135",
@@ -29969,9 +29975,10 @@
   "sec": 88,
   "tags": [],
   "note": "assets show suddently",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447796162,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "ssrorcvdmymy71e0vc": {
   "ep": "135",
@@ -29979,9 +29986,10 @@
   "sec": 92,
   "tags": [],
   "note": "jagged cut here polish",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447806696,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "r6rgdwrhllmy71esqk": {
   "ep": "135",
@@ -29989,9 +29997,10 @@
   "sec": -1,
   "tags": [],
   "note": "overall polish contrasts for asstes and bg and make it a bit stronger",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447842812,
-  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)"
+  "render": "2026-12-28 00:17 (utan röst, Malins rader som text. Nytt: huset med taket står på marken)",
+  "fixedAt": 1798502149409
  },
  "jd18d0jp29my72byfo": {
   "ep": "128",
