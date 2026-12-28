@@ -1,5 +1,5 @@
 {
- "at": 1798484223,
+ "at": 1798484266,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -13,14 +13,6 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798475662
-  },
-  {
-   "text": "produktion/ljud-original/roster/bussen-till-paris/tagning-1.mp3",
-   "vad": "render",
-   "koad": 1798476015,
-   "start": 1798477369,
-   "slut": 1798477393,
-   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
@@ -153,12 +145,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798482552,
-   "start": 1798484222
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798482553
+   "start": 1798484222,
+   "slut": 1798484266,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh",
