@@ -1,14 +1,6 @@
 {
- "at": 1798463090,
+ "at": 1798463103,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798459502,
-   "start": 1798460164,
-   "slut": 1798460543,
-   "kod": 0
-  },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798461876,
-   "start": 1798462569
+   "start": 1798462569,
+   "slut": 1798463103,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
