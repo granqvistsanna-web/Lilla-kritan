@@ -1,14 +1,6 @@
 {
- "at": 1798446146,
+ "at": 1798446216,
  "jobb": [
-  {
-   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
-   "vad": "kort bit",
-   "koad": 1798423996,
-   "start": 1798423997,
-   "slut": 1798424085,
-   "kod": 0
-  },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798445879,
-   "start": 1798446120
+   "start": 1798446120,
+   "slut": 1798446216,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
