@@ -1,14 +1,6 @@
 {
- "at": 1798418178,
+ "at": 1798418226,
  "jobb": [
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798417031,
-   "start": 1798417031,
-   "slut": 1798417092,
-   "kod": 0
-  },
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "kort bit",
    "koad": 1798418143,
-   "start": 1798418143
+   "start": 1798418143,
+   "slut": 1798418225,
+   "kod": 0
   },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
