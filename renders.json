@@ -1,5 +1,5 @@
 {
- "at": 1798488515,
+ "at": 1798488561,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798487945,
    "start": 1798487945,
    "slut": 1798488458,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798487996,
-   "start": 1798487996,
-   "slut": 1798488006,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/abc-de/forhandsvisning-h.sh",
    "vad": "render",
    "koad": 1798488485,
-   "start": 1798488515
+   "start": 1798488515,
+   "slut": 1798488560,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
