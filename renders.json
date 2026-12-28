@@ -1,14 +1,6 @@
 {
- "at": 1798416900,
+ "at": 1798416911,
  "jobb": [
-  {
-   "text": "avsnitt/020-grisen-badar/scener/badet",
-   "vad": "kort bit",
-   "koad": 1798415922,
-   "start": 1798415922,
-   "slut": 1798416022,
-   "kod": 0
-  },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
    "koad": 1798416848,
-   "start": 1798416849
+   "start": 1798416849,
+   "slut": 1798416910,
+   "kod": 0
   }
  ]
 }
