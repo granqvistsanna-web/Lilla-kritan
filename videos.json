@@ -26787,5 +26787,13 @@
   "status": "klar",
   "name": "Short 021-3 stående: Krok, krok, krok… i hop! 🐶🪜 (polska)",
   "approved": 1798423135823
+ },
+ "068-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/068-pl-1228-2107.mp4",
+  "duration": 319.4,
+  "rendered": "2026-12-28 21:08 (polska, omtagning kret 28/12, molnet. Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-pl.mp4",
+  "status": "pagar",
+  "name": "068 Musen och moroten i boken (polska)"
  }
 }
