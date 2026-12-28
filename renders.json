@@ -1,5 +1,5 @@
 {
- "at": 1798487946,
+ "at": 1798487948,
  "jobb": [
   {
    "text": "kolla.sh",
@@ -15,14 +15,6 @@
    "koad": 1798487038,
    "start": 1798487038,
    "slut": 1798487448,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798487065,
-   "start": 1798487125,
-   "slut": 1798487185,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798487944,
-   "start": 1798487944
+   "start": 1798487944,
+   "slut": 1798487947,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
