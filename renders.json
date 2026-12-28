@@ -1,5 +1,5 @@
 {
- "at": 1798487441,
+ "at": 1798487449,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -14,14 +14,6 @@
    "vad": "render",
    "koad": 1798484941,
    "start": 1798484956
-  },
-  {
-   "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798485156,
-   "start": 1798485577,
-   "slut": 1798485914,
-   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
@@ -107,7 +99,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798487038,
-   "start": 1798487038
+   "start": 1798487038,
+   "slut": 1798487448,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
