@@ -1,5 +1,5 @@
 {
- "at": 1798422154,
+ "at": 1798422156,
  "jobb": [
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
-   "koad": 1798422154
+   "koad": 1798422154,
+   "start": 1798422154
   }
  ]
 }
