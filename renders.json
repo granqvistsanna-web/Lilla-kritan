@@ -1,14 +1,6 @@
 {
- "at": 1798451886,
+ "at": 1798452053,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa",
-   "vad": "render",
-   "koad": 1798448273,
-   "start": 1798448649,
-   "slut": 1798448907,
-   "kod": 0
-  },
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798451629,
-   "start": 1798451869
+   "start": 1798451869,
+   "slut": 1798452052,
+   "kod": 0
   }
  ]
 }
