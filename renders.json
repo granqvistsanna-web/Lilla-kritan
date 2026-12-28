@@ -1,5 +1,5 @@
 {
- "at": 1798446095,
+ "at": 1798446100,
  "jobb": [
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
@@ -136,6 +136,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798445879
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798446100
   }
  ]
 }
