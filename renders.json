@@ -1,5 +1,5 @@
 {
- "at": 1798486474,
+ "at": 1798486719,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -15,14 +15,6 @@
    "koad": 1798478650,
    "start": 1798484779,
    "slut": 1798485841,
-   "kod": 0
-  },
-  {
-   "text": "dela_mina.py",
-   "vad": "render",
-   "koad": 1798478881,
-   "start": 1798482670,
-   "slut": 1798484769,
    "kod": 0
   },
   {
@@ -143,7 +135,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/s/film/abc-vaska-s-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798486472,
-   "start": 1798486472
+   "start": 1798486472,
+   "slut": 1798486719,
+   "kod": 0
   }
  ]
 }
