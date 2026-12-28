@@ -1,5 +1,5 @@
 {
- "at": 1798423508,
+ "at": 1798423509,
  "jobb": [
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
-   "koad": 1798423507
+   "koad": 1798423507,
+   "start": 1798423507
   }
  ]
 }
