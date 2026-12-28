@@ -1,5 +1,5 @@
 {
- "at": 1798448488,
+ "at": 1798448512,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -142,6 +142,11 @@
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798448447
+  },
+  {
+   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
+   "vad": "render",
+   "koad": 1798448512
   }
  ]
 }
