@@ -1,5 +1,5 @@
 {
- "at": 1798458265,
+ "at": 1798458278,
  "jobb": [
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "gen.sh",
    "vad": "render",
-   "koad": 1798457841
+   "koad": 1798457841,
+   "start": 1798458277
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-djungel.sh",
