@@ -25090,16 +25090,18 @@
   "duration": 23.3,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/de/01-asnan-ater-det-gamla-hoet-staende-de.mp4",
-  "status": "pagar",
-  "name": "Short 090-1 stående: Der Esel frisst das alte Heu! 🐴 (tyska)"
+  "status": "klar",
+  "name": "Short 090-1 stående: Der Esel frisst das alte Heu! 🐴 (tyska)",
+  "approved": 1798424870961
  },
  "JP-short-090-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-090-1-pl-1228-0258.mp4",
   "duration": 24.5,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/090-leoparden-stadar-stallet-i-boken/shorts/pl/01-asnan-ater-det-gamla-hoet-staende-pl.mp4",
-  "status": "pagar",
-  "name": "Short 090-1 stående: Osiołek zjada stare sianko! 🐴 (polska)"
+  "status": "klar",
+  "name": "Short 090-1 stående: Osiołek zjada stare sianko! 🐴 (polska)",
+  "approved": 1798424870961
  },
  "JP-short-026-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-2-en-1226-1001.mp4",
@@ -25996,7 +25998,7 @@
   "duration": 37.3,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/katten-hander/de/katten-hander-2-bla-flacken-de.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "Short 057-2 stående: Wo ist noch blaue Farbe? 💙🐱 (tyska)",
   "approved": 1798420263575
  },
@@ -26023,7 +26025,7 @@
   "duration": 29.8,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/de/kaninen-pottan-1-du-kissade-de.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "Short 060-1 stående: Juhu! Pipi im Töpfchen! 🚽🐰 (tyska)",
   "approved": 1798420263575
  },
@@ -26245,7 +26247,7 @@
   "duration": 25.8,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-1-en-banan-de.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "Short 022-1 stående: Eine Banane für den Hasen! 🐰🍌 (tyska)",
   "approved": 1798420263575
  },
@@ -26398,8 +26400,9 @@
   "duration": 36.8,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/katten-hander/pl/katten-hander-2-bla-flacken-pl.mp4",
-  "status": "pagar",
-  "name": "Short 057-2 stående: Gdzie jest niebieska plamka? 💙🐱 (polska)"
+  "status": "klar",
+  "name": "Short 057-2 stående: Gdzie jest niebieska plamka? 💙🐱 (polska)",
+  "approved": 1798424870961
  },
  "JP-short-059-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-059-1-pl-1228-0234.mp4",
@@ -26424,8 +26427,9 @@
   "duration": 29.4,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/pl/kaninen-pottan-1-du-kissade-pl.mp4",
-  "status": "pagar",
-  "name": "Short 060-1 stående: Hura! Siusiu w nocniczku! 🚽🐰 (polska)"
+  "status": "klar",
+  "name": "Short 060-1 stående: Hura! Siusiu w nocniczku! 🚽🐰 (polska)",
+  "approved": 1798424870961
  },
  "JP-short-060-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-060-2-pl-1228-0320.mp4",
@@ -26448,8 +26452,9 @@
   "duration": 41.0,
   "rendered": "2026-12-28 03:20 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/pl/doktorn-2-gapa-aaa-pl.mp4",
-  "status": "pagar",
-  "name": "Short 046-2 stående: Buzia szeroko… aaa! 🩺🐰 (polska)"
+  "status": "klar",
+  "name": "Short 046-2 stående: Buzia szeroko… aaa! 🩺🐰 (polska)",
+  "approved": 1798424870961
  },
  "JP-short-046-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-3-pl-1228-0320.mp4",
@@ -26509,8 +26514,9 @@
   "duration": 36.8,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/pl/zebran-plockar-2-en-radio-pl.mp4",
-  "status": "pagar",
-  "name": "Short 027-2 stående: Czas na sprzątanie? 📻🦓 (polska)"
+  "status": "klar",
+  "name": "Short 027-2 stående: Czas na sprzątanie? 📻🦓 (polska)",
+  "approved": 1798424870961
  },
  "JP-short-027-3-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-027-3-pl-1228-0236.mp4",
@@ -26643,8 +26649,9 @@
   "duration": 24.7,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-frukost/pl/kaninen-frukost-1-en-banan-pl.mp4",
-  "status": "pagar",
-  "name": "Short 022-1 stående: Banan dla króliczka! 🐰🍌 (polska)"
+  "status": "klar",
+  "name": "Short 022-1 stående: Banan dla króliczka! 🐰🍌 (polska)",
+  "approved": 1798424870961
  },
  "JP-short-022-4-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-4-pl-1228-0239.mp4",
