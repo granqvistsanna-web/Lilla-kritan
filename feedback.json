@@ -30164,9 +30164,10 @@
   "sec": 7,
   "tags": [],
   "note": "maybe it should start with dino just walking and then hearing a pip so its a bit more discovery and anticipation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798484969046,
-  "render": "2026-12-28 19:40 (Med Malins röst.)"
+  "render": "2026-12-28 19:40 (Med Malins röst.)",
+  "fixedAt": 1798499021596
  },
  "vr13twhza3my7njaix": {
   "ep": "dinoland-7",
@@ -30184,9 +30185,10 @@
   "sec": 161,
   "tags": [],
   "note": "polish rosas feet on this scene",
-  "fixed": false,
+  "fixed": true,
   "at": 1798485067436,
-  "render": "2026-12-28 19:40 (Med Malins röst.)"
+  "render": "2026-12-28 19:40 (Med Malins röst.)",
+  "fixedAt": 1798499021596
  },
  "zoa0wtupkrmy7nl9z1": {
   "ep": "dinoland-7",
@@ -30194,9 +30196,10 @@
   "sec": 186,
   "tags": [],
   "note": "have the top egg shell shake off too",
-  "fixed": false,
+  "fixed": true,
   "at": 1798485096637,
-  "render": "2026-12-28 19:40 (Med Malins röst.)"
+  "render": "2026-12-28 19:40 (Med Malins röst.)",
+  "fixedAt": 1798499021596
  },
  "1cj7mf179xmy7ofwcl": {
   "ep": "129",
