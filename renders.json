@@ -1,14 +1,6 @@
 {
- "at": 1798417304,
+ "at": 1798417340,
  "jobb": [
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
-   "vad": "kort bit",
-   "koad": 1798416364,
-   "start": 1798416365,
-   "slut": 1798416474,
-   "kod": 0
-  },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798417253,
-   "start": 1798417253
+   "start": 1798417253,
+   "slut": 1798417339,
+   "kod": 0
   }
  ]
 }
