@@ -1,5 +1,5 @@
 {
- "at": 1798495404,
+ "at": 1798495412,
  "jobb": [
   {
    "text": "dela-tagning.py",
@@ -135,7 +135,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798494718
+   "koad": 1798494718,
+   "start": 1798495412
   },
   {
    "text": "okänt jobb",
