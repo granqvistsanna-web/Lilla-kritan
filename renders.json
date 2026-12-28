@@ -1,5 +1,5 @@
 {
- "at": 1798483125,
+ "at": 1798483165,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -184,6 +184,11 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh",
    "vad": "render",
    "koad": 1798483114
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "förhandsvisning",
+   "koad": 1798483165
   }
  ]
 }
