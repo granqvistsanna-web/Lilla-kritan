@@ -1,5 +1,5 @@
 {
- "at": 1798458013,
+ "at": 1798458059,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798455911,
    "slut": 1798456018,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798455939,
-   "start": 1798455939,
-   "slut": 1798455947,
-   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798456779,
-   "start": 1798458013
+   "start": 1798458013,
+   "slut": 1798458059,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
