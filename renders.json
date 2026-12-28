@@ -1,14 +1,6 @@
 {
- "at": 1798423700,
+ "at": 1798423855,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798421797,
-   "start": 1798421797,
-   "slut": 1798421811,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
    "koad": 1798423698,
-   "start": 1798423699
+   "start": 1798423699,
+   "slut": 1798423854,
+   "kod": 0
   }
  ]
 }
