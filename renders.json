@@ -1,5 +1,5 @@
 {
- "at": 1798479553,
+ "at": 1798479561,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798474433,
    "slut": 1798474903,
    "kod": 0
-  },
-  {
-   "text": "rendera-brasilia.sh",
-   "vad": "render",
-   "koad": 1798472991,
-   "start": 1798474510,
-   "slut": 1798474595,
-   "kod": 137
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
@@ -136,7 +128,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798478644,
-   "start": 1798478644
+   "start": 1798478644,
+   "slut": 1798479561,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
