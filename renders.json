@@ -1,5 +1,5 @@
 {
- "at": 1798416815,
+ "at": 1798416841,
  "jobb": [
   {
    "text": "avsnitt/020-grisen-badar/scener/badet",
@@ -120,6 +120,11 @@
    "start": 1798416767,
    "slut": 1798416815,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
+   "vad": "kort bit",
+   "koad": 1798416840
   }
  ]
 }
