@@ -15,19 +15,24 @@ Allt som hör till Stockholm är nytt. Bilderna är gjorda i Flow, 0 krediter, t
 | 7 | Bakgrund | klar blå himmel, öppet vatten, en ö med tallar långt bort. Speglas skarvfritt | `kritans-resa-stockholm-lager` 1 | ☑ v1 (lugnast vatten) |
 | 8 | Lager | ockragula hus med gröna tak, också blekta långt bort | `kritans-resa-stockholm-lager` 2 | ☑ v1 |
 | 9 | Lager | björken, björken som lutar, tallen, gatlyktan | `kritans-resa-stockholm-lager` 3 | ☑ v2 |
-| 10 | Lager | grå klippor, stenar och grästuvan. Smultronen mellan stenarna är fikapausens, så att det är samma bär i hela filmen | `kritans-resa-stockholm-lager` 4 | ☑ v1, gräset ur v2 |
+| 10 | Lager | grå klippor, stenar och grästuvan. Smultronen mellan stenarna är borttagna 28/12 | `kritans-resa-stockholm-lager` 4 | ☑ v1, gräset ur v2 |
 | 11 | Lager | den gröna kiosken och bullen på ett fat | `kritans-resa-stockholm-lager` 5 | ☑ v2 |
 | 12 | Globen | det vita klotet med svagt rutmönster, och ett litet hus att mäta mot | `kritans-resa-stockholm-lager` 6 | ☑ v1 |
 | 13 | Färjan | den gula färjan från sidan. Stävarna är borttagna i klippningen, så att bussen kan rulla rakt ombord. Sidan och räcket utanför bussfönstret är gjorda ur samma bild | `kritans-resa-stockholm-lager` 7 | ☑ v2 (plant däck, styrhytten högt på två ben) |
 | 14 | Lager | öar med klippor och tallar, tre storlekar | `kritans-resa-stockholm-lager` 8 | ☑ v1 |
 | 15 | Slutet och introt | Stadshuset: rött tegel, tornet med tre kronor. Också ikonen | `kritans-resa-stockholm-lager` 9 | ☑ v1 (stora kronor) |
-| 16 | Fikapausen | kanelbullen, smultronen och högen av pinnar hos bävern (hyddan, borttagen ur pausen 27/12) | `kritans-resa-stockholm-lager` 10 | ☑ v1 (lugnast hydda, störst bär) |
+| 16 | Fikapausen | kanelbullen (28/12 på ett fat, `bulle-fika.png`), smultronen (bytta mot dalahästen 28/12) och högen av pinnar hos bävern (hyddan, borttagen ur pausen 27/12) | `kritans-resa-stockholm-lager` 10 | ☑ v1 (lugnast hydda, störst bär) |
 | 17 | Lager | koltrastens björkgren och en tät lövklunga | `kritans-resa-stockholm-gren` 1 | ☑ grenen v2 (rak, så att trasten står stadigt), lövklungan v1 (rund runt om) |
 | 18 | Kod | kajen, parkens kulle, bäverns häll och rampen, i lagrens färger och med samma korn | [`lager/rita.py`](lager/rita.py) | ☑ |
 | 19 | Kod | gungningen på färjan, solblänket på klotet och kronorna, molnskuggan, ringarna och svansplasket | `stopp/src/stockholm.rs` |  |
 | 20 | Nallen | tittar, ler, vinkar och gungar (`gungar`) | seriens klipp, inget nytt |  |
 | 22 | Fikapausen | **tunnelbanetåget** i stället för hyddan (Sanna 27/12: *"Tunnelbanetåget"*), även i återblicken | `kritans-resa-stockholm-taget` 1 | ☑ v1 (jämna fönster, tydlig dörr). `lager/tag.png` |
 | 23 | Kod | stadens strand och kaj, bullarna på fat i kiosken, tunnelns kulle | [`lager/rita.py`](lager/rita.py) | ☑ |
+| 24 | Lager | **husraden med kyrkan**, den andra husraden i Gamla stan: staden är sammanhängande på två djup (Sannas krav 28/12) | `kritans-resa-stockholm-krav` 1 | ☑ v1 (rena former). `lager/gamlastan.png` |
+| 25 | Fikapausen | **dalahästen** i stället för smultronen (Sanna 28/12), även i återblicken | `kritans-resa-stockholm-krav` 2 | ☑ v1 (tydlig sadel). `lager/dalahast.png` |
+| 26 | Fikapausen | **tunnelbanetåget**, större och med fler detaljer, ersätter nr 22 | `kritans-resa-stockholm-krav` 3 | ☑ v2 (klarblått, hela hjul). `lager/tag.png` |
+| 27 | Kod | kiosken med högre lucka, i grönt och faluröd, och bullen på fat | [`lager/rita.py`](lager/rita.py) | ☑ |
+| 28 | Lager | kafémannen (130) och kafékvinnan (126) bakom kioskernas diskar | finns i andra resor, inget nytt | ☑ |
 | 21 | Miniatyr | bävern stor med en gren | ny, görs när Sanna har sett filmen | ☐ |
 
 Klippningen: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, `python3 intro/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-stockholm.py` till filmens media.
@@ -152,4 +157,28 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain light pink background. Draw a sheet with exactly two separate things for layering in a toddler picture book, one above the other, well apart, not touching, both completely inside the picture, seen straight from the side. Top: one long, thick, sturdy, almost straight and almost level birch branch, cream white with seven short soft dark grey marks, thickest at the right end and slowly thinner towards the rounded left end, with the whole upper side bare and smooth so that a small bird can stand on it, and only three small groups of big simple rounded fresh light green leaves hanging down from the underside near the left end. Bottom: one big, dense, wide, soft, rounded bunch of birch leaves in fresh light spring green, about twice as wide as it is tall, made of big simple rounded leaf shapes in three close green tones, no trunk and no branch visible. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no bird, no ground, no shadow, no animals, no faces, no text.
+```
+
+### Husraden med kyrkan
+
+`kritans-resa-stockholm-krav/scene-01` (Nano Banana 2.1)
+
+```prompt
+Use the reference for the drawing technique, the colours and the house style: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain light pink background. Draw one single continuous row of old Stockholm old town houses for layering in a toddler picture book, seen exactly straight from the front, completely inside the picture, all standing wall to wall with no gaps on one perfectly flat straight bottom line. From left to right eight narrow tall houses in different heights and widths: ochre yellow, deep rust red, pale apricot, warm orange, one slender church with a cream wall, a tall square tower and a pointed dark copper green spire with a small golden ball at the top, soft pink, ochre yellow, rust red. Some have stepped gables, some have rounded gables, some have soft copper green hipped roofs with small dormers and chimneys. Even rows of simple dusty blue windows with thin cream frames, and simple dark green arched doors on the ground floor. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no signs, no text, no flags, no street, no water, no trees, no people, no shadow on the ground.
+```
+
+### Dalahästen
+
+`kritans-resa-stockholm-krav/scene-02` (Nano Banana 2.1)
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes, flat colours with two or three close tones per shape, soft light from the upper left, subtle paper grain, plain light blue background. Draw one single very large object for a toddler picture book, completely inside the picture, seen exactly straight from the side, facing right: one friendly traditional Swedish carved and painted wooden toy horse. Sturdy simple carved body with a short thick arched neck, a rounded head with a blunt muzzle and two small pointed ears, a smooth rounded rump without any hanging tail, and four straight sturdy legs, all four clearly separated with the background visible between front and back legs, flat straight feet. The wood is painted bright warm red. A painted saddle in white, leaf green, blue and golden yellow with a scalloped lower edge and one simple big flower, a painted harness band across the chest with leaf green and white scallops and small yellow dots, a painted bridle on the head in white and yellow, a painted mane of broad soft green and white strokes along the neck, and small green bands above the feet. One simple dark eye dot. The painted pattern is made of large clear simple shapes. No rider, no ground, no shadow, no text, no other objects.
+```
+
+### Tunnelbanetåget, större
+
+`kritans-resa-stockholm-krav/scene-03` (Nano Banana 2.1)
+
+```prompt
+Use the reference for the drawing technique, the colours and the style: soft wax crayon and oil pastel shapes, flat colours with two or three close tones per shape, subtle paper grain, plain light pink background. Draw one single very large underground train car for a toddler picture book, completely inside the picture, seen exactly straight from the side, facing right, a little more detailed than the reference and taller, about twice as long as it is high. Bright blue body with one broad cream white stripe below the windows, a rounded sloping front at the right end with one big slanted driver window and two round warm yellow headlights, straight flat rear end at the left. Four big rounded windows with warm yellow light and thin light frames, two pairs of light blue sliding doors, each door with its own tall window and a thin gap in the middle. A slightly raised darker blue roof with two low rounded boxes on top. A dark grey undercarriage with four large clearly round wheels with light grey hubs in two pairs, and a small coupling at the front. Large clear simple shapes. No logo, no letters, no numbers, no text, no people, no faces, no rails, no ground, no shadow.
 ```

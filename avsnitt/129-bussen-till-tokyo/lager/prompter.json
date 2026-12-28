@@ -232,5 +232,59 @@
    ],
    "prompt": "Use the reference for exactly the same bird, the same crayon style, colors and proportions. Draw only one picture: the same tiny plump olive green bird sitting calmly, seen exactly straight from behind, as one single sticker with one thin white rim only around the outside of the whole bird and no white lines inside it. We see the round olive green back of the head, the round olive green back, the two small folded wings as two simple rounded shapes in slightly darker olive green, the short straight tail hanging straight down in the middle, and two very short dark grey legs. No beak and no face can be seen. No branch, no ground, no shadow. Plain light pink background. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. No text, no numbers, no other objects."
   }
+ ],
+ "kritans-resa-tokyo-krav": [
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "4:3",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/129-bussen-till-tokyo/lager/original/4-husrad.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique, the dark wood and the blue grey tiled roofs: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain flat light green background. Draw exactly one thing, large, completely inside the picture, seen straight from the front: one small one-storey street food kiosk from a quiet old street in Tokyo, wider than it is tall. A low, wide, softly curved blue grey tiled roof that sticks out on both sides. Under the roof one very large, wide, open, rectangular serving window that takes up most of the front, with nothing in it, only a plain smooth warm light beige back wall inside. Along the top edge of the opening hangs one very short plain indigo blue cloth curtain in four pieces, completely plain without any pattern. Below the window one long thick light wooden counter that sticks out on both sides, completely empty. Below the counter a low wall of warm reddish brown vertical wooden boards with a flat straight bottom. Large simple shapes, few details. The counter and the window are perfectly level. NO outlines, no dark contour lines, no white rims, no lanterns, no food, no plates, no signs, no writing, no letters, no symbols, no ground, no shadow, no animals, no people."
+  },
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "21:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/129-bussen-till-tokyo/lager/original/4-husrad.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain flat light green background. Draw exactly one thing, across the whole width: one long unbroken row of tall modern city buildings far away in a very big city, seen straight from the side, standing close together shoulder to shoulder with no gaps at all, all with one common straight flat bottom edge. About fourteen simple rectangular buildings of clearly different heights and widths, some tall and slim, some low and wide, a few with a small step at the top, all with flat roofs. Soft, light, friendly, slightly hazy colours: pale blue grey, pale lilac grey, warm cream and pale dusty peach. Each building has only a few big, simple, softly drawn rows of plain rectangular windows in a slightly lighter or slightly darker tone. The low buildings are at the left and right ends. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no towers with antennas, no famous buildings, no signs, no screens, no writing, no letters, no symbols, no trees, no sky, no ground, no shadow, no animals, no people."
+  },
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/129-bussen-till-tokyo/lager/original/12-fika.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape, soft light from the upper left, gentle shading, subtle paper grain. Plain flat light green background. Draw a sheet with exactly two separate things for a toddler picture book, side by side, large, well apart, not touching, both completely inside the picture. 1) left: one open Japanese folding hand fan seen straight from the front, standing upright, spread out in a wide half circle. The upper part is a pleated paper leaf in clear warm red with a scalloped zigzag upper edge and clearly visible straight folds that spread out like sunrays, with three big simple cream white five-petalled cherry blossoms painted on it. Below the paper, about ten light bamboo sticks with clear gaps between them all meet in one small round golden brown pin at the bottom, and the two outermost sticks are thicker. 2) right: one Japanese rice ball on a plate, seen straight from the front: a plump, softly rounded triangle of warm white rice, with a clearly bumpy edge and many small soft oval rice grains drawn all over it in slightly darker cream, with soft shading at the right side, and one straight dark green seaweed strip, wrapped around the lower middle, with a few soft lighter green streaks. It stands on a wide, low, simple blue ceramic plate with a lighter blue rim. Large clear shapes. NO outlines, no dark contour lines, no white rims, no face, no hand, no text, no letters, no symbols, no ground, no shadow on the background."
+  },
+  {
+   "type": "image",
+   "model": "Nano Banana 2.1",
+   "aspect_ratio": "16:9",
+   "variants": 2,
+   "max_credits": 0,
+   "retries": 0,
+   "download_quality": "upscaled",
+   "reference_images": [
+    "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/129-bussen-till-tokyo/lager/original/12-fika.jpeg"
+   ],
+   "prompt": "Use the reference only for the drawing technique and the red colour: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape, soft light from the upper left, gentle shading, subtle paper grain. Plain flat light green background. Draw exactly one thing, large, in the middle, completely inside the picture: one small, high, softly arched red wooden garden bridge from a Japanese garden, seen exactly straight from the side, perfectly symmetrical. One thick red arched beam with a big round open arch under it. On top of the beam one row of short wooden planks seen from the edge, a little darker. A railing with seven straight upright red posts, each post thicker than the rails and with a round golden cap on top that sticks up above the railing, and between the posts two thin parallel curved red rails that follow the arch. The bridge ends stand on two flat low grey stone blocks at the same height. The background is clearly visible between the posts, between the rails and under the arch. Large clear shapes. NO outlines, no dark contour lines, no white rims, no water, no grass, no text, no letters, no symbols, no ground, no shadow, no animals, no people."
+  }
  ]
 }

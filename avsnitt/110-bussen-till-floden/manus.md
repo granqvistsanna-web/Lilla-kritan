@@ -4,6 +4,9 @@ Femte avsnittet i **Kritans resa** ([`format/kritans-resa.md`](../../format/krit
 
 Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../format/kritans-resa-plan.md). Berättelsen och raderna är Claudes förslag.
 
+
+**28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Leran har fått stenar, en grästuva och bubblor, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Klart i koden men inte renderat: röstjobbet i kväll renderar om fikapausen och slutet ändå. Kontrollera då att teckningen och bilden stämmer överens.
+
 ## Status
 
 | Grind | Status | Underlag |

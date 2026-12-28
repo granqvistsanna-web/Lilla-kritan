@@ -12,20 +12,20 @@ Manuset är godkänt av Sanna 2026-12-27. Prompterna står längst ner, i samma 
 | 2 | Djur, förlaga och dockark | gåsen i profil åt vänster: brun kropp, lång svart hals med vit kind, ett ben. Också simmande, utan ben | ☐ |
 | 3 | Djur, en bild | gåsungen i profil åt vänster, gul och dunig, gående. Också simmande. Kopieras till tre | ☐ |
 | 4 | Bakgrund | blå himmel, grön gräsmatta, mörkgrön trädrand. Speglas skarvfritt | ☐ |
-| 5 | Lager | gatan vid vägen in: låga hus i rött tegel med trappor, lönnar (två storlekar), gatlykta, fönstret med fatet pannkakor | ☐ |
+| 5 | Lager | gatan vid vägen in: låga hus i rött tegel med trappor, lönnar (två storlekar), gatlykta, kiosken med kafémannen och pannkakorna (28/12) | ☑ |
 | 6 | Lager | parken: höga träd, det stora trädet med hål i stammen, bäcken med runda stenar, nöten | ☐ |
 | 7 | Vita huset | det vita huset rakt framifrån med den runda delen med pelare, fönster i två rader, låg häck, fontänen. Ingen flagga, inget staket. Också ikonen | ☐ |
 | 8 | Lager | gräset vid gåsen: högt gräs i kanten, den lilla runda dammen | ☐ |
 | 9 | Tornet | det höga, vita, spetsiga tornet, slätt. Den långa smala dammen med träd på båda sidor. Trädkronor som skymmer tornet | ☐ |
-| 10 | Fikapausen | pannkakan (en trave med en klick), lönnlövet, trädet med hål | ☐ |
-| 11 | Kod | spegelbilden av tornet (vänds, krusas, går sönder i bitar och sätts ihop), krusningarna, plumsen, fontänens stråle, sirapen som rinner, droppen |  |
+| 10 | Fikapausen | pannkakan (en trave med en klick), skolbussen (med och utan barn) och raketen, `lager/original/skolbuss-v2.jpeg` och `raket-v1.jpeg` (Flow 28/12) | ☑ |
+| 11 | Kod | spegelbilden av tornet (vänds, krusas, går sönder i bitar och sätts ihop), krusningarna, plumsen, fontänens stråle, sirapen som rinner, barnen i skolbussen, raketens eld och rök, månen |  |
 | 12 | Nallen | tittar, ler och vinkar (`arm`). Seriens klipp, inget nytt |  |
 | 13 | Karta | introts världskarta: vägen till USA. Kolla att Nordamerika syns i 124:s karta | ☐ |
 | 14 | Miniatyr | tvättbjörnen stor med tassarna i vattnet | ☐ |
 
 ## Klippningen
 
-- **Pannkakorna** läggs på det gräddvita fatet från samma ark (`fika`) och blir en enda bild. Den används i fönstret, i fikapausen och i återblicken.
+- **Pannkakorna** läggs på det gräddvita fatet från samma ark (`fika`) och blir en enda bild. Den används i kiosken, i fikapausen och i återblicken.
 - **Bakgrundens himmel** beskärs, så att gräset börjar högst 560 px ner i fönsterbilden (`HORISONT`). Annars hamnar den långa dammen och tornets fot i trädranden. `klipp-washington.py` stannar om det inte stämmer.
 
 ## Prompterna
@@ -143,6 +143,10 @@ Jobb `fika`, 16:9, referens `/Users/sannagranqvist/Documents/Lilla-kritan/avsnit
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Plain flat light blue background. Draw a sheet with exactly three separate things for a toddler picture book, in one row, well apart, not touching, all completely inside the picture. 1) very large, seen straight from the side: one chubby stack of four thick, round, soft, golden brown pancakes lying on top of each other, each with a paler cream yellow side, and one simple square pat of light yellow butter on the very top. No syrup and no plate. 2) one low, wide, simple cream white plate seen straight from the side, completely empty. 3) very large, seen flat straight from the front: one big, simple, clear maple leaf with exactly five wide, softly pointed lobes, in fresh warm green, with five broad simple lighter green veins that meet at the bottom, and one long, slim, straight stalk pointing down. Completely matte like dry chalk, no shine, no glossy highlights. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no shadow, no flags, no signs, no animals, no people, no faces, no text.
 ```
+
+### Skolbussen och raketen (28/12)
+
+I stället för lönnlövet och trädet (Sanna 28/12). Projekten `kritans-resa-washington-skolbuss-raket` och `kritans-resa-washington-skolbuss-barn` i Flow, `Nano Banana 2.1`, 0 krediter. Barnen är en ändring av den valda bussen, så att bussen är exakt densamma, och klipps ut för sig (`python3 lager/klipp.py skolbuss raket`).
 
 ### Tvättbjörnen, dockark
 

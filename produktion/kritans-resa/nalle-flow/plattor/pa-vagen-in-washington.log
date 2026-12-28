@@ -1,14 +1,14 @@
 rendering 504 frames
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 5.7s
-frames 101/504 (20%) 6.9s
-frames 152/504 (30%) 7.4s
-frames 202/504 (40%) 7.8s
-frames 252/504 (50%) 8.3s
-frames 303/504 (60%) 8.8s
-frames 353/504 (70%) 9.4s
-frames 404/504 (80%) 12.6s
-frames 454/504 (90%) 15.2s
-frames 504/504 (100%) 17.2s
-wrote film/washington-vagen-in-washington-snabb.mp4 in 17.6s
-film/washington-vagen-in-washington-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 17.6s
+frames 51/504 (10%) 6.4s
+frames 101/504 (20%) 11.0s
+frames 152/504 (30%) 15.2s
+frames 202/504 (40%) 18.7s
+frames 252/504 (50%) 22.6s
+frames 303/504 (60%) 25.5s
+frames 353/504 (70%) 28.9s
+frames 404/504 (80%) 31.8s
+frames 454/504 (90%) 34.9s
+frames 504/504 (100%) 37.8s
+wrote film/washington-vagen-in-washington-snabb.mp4 in 38.3s
+film/washington-vagen-in-washington-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 38.3s

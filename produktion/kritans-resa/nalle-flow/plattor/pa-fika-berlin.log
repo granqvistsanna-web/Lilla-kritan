@@ -1,19 +1,20 @@
 stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
-rendering 2398 frames
+rendering 2410 frames
 stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
-frames 240/2398 (10%) 9.0s
-frames 480/2398 (20%) 14.5s
-frames 720/2398 (30%) 23.2s
-frames 960/2398 (40%) 29.5s
-frames 1199/2398 (50%) 36.9s
-frames 1439/2398 (60%) 44.2s
-frames 1679/2398 (70%) 52.7s
-frames 1919/2398 (80%) 57.9s
-frames 2159/2398 (90%) 64.6s
-frames 2398/2398 (100%) 69.2s
-wrote film/berlin-fika-berlin-snabb.mp4 in 71.4s
-film/berlin-fika-berlin-snabb.mp4 frames 0..2398 (0.00s..79.93s) 960x540 in 71.4s
+frames 241/2410 (10%) 11.1s
+frames 482/2410 (20%) 14.8s
+frames 723/2410 (30%) 17.4s
+frames 964/2410 (40%) 22.3s
+frames 1205/2410 (50%) 25.2s
+frames 1446/2410 (60%) 27.7s
+frames 1687/2410 (70%) 31.7s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 1928/2410 (80%) 34.4s
+frames 2169/2410 (90%) 36.6s
+frames 2410/2410 (100%) 40.5s
+wrote film/berlin-fika-berlin-snabb.mp4 in 40.8s
+film/berlin-fika-berlin-snabb.mp4 frames 0..2410 (0.00s..80.33s) 960x540 in 40.8s

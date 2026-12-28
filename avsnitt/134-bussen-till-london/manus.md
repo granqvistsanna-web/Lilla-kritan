@@ -8,6 +8,8 @@ Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor*. 
 
 Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhandsvisningen (*"don't ask for approval, just go"*). Filmen byggs fram till en förhandsvisning **utan röst**, med längderna skattade i [`langder.py`](langder.py). Ingen röst spelas in och inga krediter används.
 
+**28/12, Sannas nio punkter på förhandsvisningen:** husen och kiosken är desamma utifrån och i fönstret, så inget byts när kameran glider in. Rosenbusken är större. Ett litet flygplan flyger långt bort på himlen. Smörgåsen är fisk och pommes, bänken är en röd telefonkiosk med pelikanen inne i. Rosen har fyra lager och slår ut mjukt. Big Ben står i en och samma stad i fönstret, utifrån och i slutet (`vid_floden` i `london.rs`), och klippen byter bara kameraläge. I återblicken står maten på disken i kiosken med kafékvinnan. Raderna 30, 31, 36, 37, 53 och 55 är nya, längderna är skattade.
+
 **Mina val, som Sanna inte har sagt något om:**
 - **Klockan heter Big Ben**, inte tornet. Big Ben är namnet på klockan som slår (tornet heter Elizabeth Tower), och på svenska betyder *klocka* både uret och den som slår. Planen hade *Det heter Big Ben*. I återblicken och på slutplatsen säger Malin *klocktornet*.
 - **Inga fåglar lyfter från taket** vid klockslagen, som planen hade. Regeln från 22/12 är inga fåglar på himlen. I stället går en mjuk gul kritring ut från urtavlan för varje slag, så att ljudet syns.
@@ -35,7 +37,7 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte inspelad, kräver ett ja från Sanna | `rost-*.txt` |
 | 5 · Ljud | inlagt på rätt tider, inte lyssnat på. Korpens krax saknas | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning utan röst | klar 28/12, 4:52, under Att granska. I återblicken och hejdå-bilden står sakerna på gräset bakom trottoaren och den röda bussen på gatan | `film/avsnitt-134-forhandsvisning-text.mp4` |
+| 6 · Förhandsvisning utan röst | omgjord 28/12 efter Sannas nio punkter, LÄNGD, under Att granska | `film/avsnitt-134-forhandsvisning-text.mp4` |
 
 ## Kort
 
@@ -95,7 +97,7 @@ Planeten, bussen landar, kritan ritar vägen till England, **klocktornet** poppa
 | samma bild | 01b *London är en stor stad i England!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i London?* | svagt swoosh |
-| bussen startar. Framför husen står kiosken med kafékvinnan, med fisk och pommes på disken | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. Kiosken syns inte i första bilden: den rullar in från höger när bussen har börjat åka, med fisk och pommes på ett fat, och kafékvinnan vinkar en gång | 04 *Nu åker vi!* | `leksakstut-2` |
 
 Inga djur, ingen röd buss och inget torn syns här: himlen ovanför hustaken är tom utom ett par vita moln. Fisken och pommesen glider förbi utan namn. Efter korpen glider parkens grind med rosorna och en stor rosenbuske förbi. Husen, kiosken och gatan är desamma utifrån och genom fönstret, så att inget byts när kameran glider in.
 

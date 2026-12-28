@@ -94,4 +94,19 @@ def pingvin():
     """pingvinen som badar: kropp, huvud och vinge utan vit kant. Halsens nederkant tonar ut, så att ingen linje syns mot kroppen"""
     klipp('13-pingvin.jpeg', 20, ['pingvin-kropp', 'pingvin-huvud', 'pingvin-vinge'], 3)
     a = np.asarray(oppna('pingvin-huvud')).astype(float); h = a.shape[0]; a[..., 3] *= np.clip((h * .985 - np.arange(h)) / (.10 * h), 0, 1)[:, None]; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / 'pingvin-huvud.png')
+@ark
+def kaka():
+    """den flätade kakan (koeksister, Sanna 28/12) i fikapausen och i kiosken: lite tjockare än Flow ritade den. Fatet läggs under i stopp/klipp-kapstaden.py"""
+    klipp('14-kaka.jpeg', 20, ['kaka-fika'], 4); im = oppna('kaka-fika'); im.resize((1500, round(1500 * im.height / im.width * 1.392)), Image.LANCZOS).save(H / 'kaka-fika.png'); print('kaka', Image.open(H / 'kaka-fika.png').size)
+@ark
+def kiosk():
+    """kiosken där kafépersonen säljer kakan. Marklinjen klipps bort. kiosk-markis är markisen för sig: den ligger framför personen"""
+    a = np.asarray(Image.open(O / '15-kiosk.jpeg').convert('RGB')).copy(); a[1414:] = np.median(a[:200, :200], (0, 1)); f = O / 'kiosk-tmp.png'; Image.fromarray(a).save(f); klipp(f.name, 16, ['kiosk'], 5); f.unlink()
+    im = oppna('kiosk'); a = np.asarray(im).copy(); y, x = np.mgrid[:im.height, :im.width]; r, g, b = [a[..., i].astype(int) for i in range(3)]; ljus = (r + g + b > 330) & (a[..., 3] > 128)
+    topp = next(i for i in range(im.height) if b[i, im.width // 4] - r[i, im.width // 4] > 40 and a[i, im.width // 4, 3] > 200); m = ljus & (y > topp) & (y < topp + 212); lab, n = nd.label(m); m = lab == 1 + np.argmax(nd.sum(m, lab, range(1, n + 1)))
+    a[..., 3] = np.minimum(a[..., 3], nd.gaussian_filter(m.astype(float), 1) * 255); Image.fromarray(a).save(H / 'kiosk-markis.png'); print('kiosk', im.size, 'markis', topp)
+@ark
+def stad():
+    """raden med låga hus i glada färger (Sanna 28/12): ändarna klipps raka, så att raderna kan stå vägg i vägg"""
+    klipp('16-stad.jpeg', 16, ['stad'], 5); im = oppna('stad'); im = im.crop((24, 0, im.width - 27, im.height - 6)); im.save(H / 'stad.png'); print('stad', im.size)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

@@ -35,7 +35,7 @@ def main():
     # fikans saker och deras konturer
     wh = {}
     for n, b, c in (('munk', 900, 'MUNK'), ('torn', 900, 'TORN'), ('kringla', 900, 'KRINGLA')):
-        im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = spara(im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS), None, f'berlin-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 640 if n == 'torn' else 236, f'{c}_LITEN'); K = F / f'form-berlin-{n}-kontur.json'
+        im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = spara(im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS), None, f'berlin-{n}-fika.png'); wh[f'{c}_WH'] = im.size; d = im if n == 'torn' else oppna(f'{n}-disk'); lager(f'{n}-fika-liten', d, 640 if n == 'torn' else round(300 * d.height / d.width), f'{c}_LITEN'); K = F / f'form-berlin-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; a = np.pad(a, ((20, 20), (20, 20), (0, 0))); Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
         k = json.loads(K.read_text()); k['d'] = DETALJER.get(f'{n}-kontur') or re.sub(r'-?[\d.]+', lambda m: f'{float(m[0]) - 20:.1f}', k['d']); k['start'] = [q - 20 for q in k['start']]; k['detaljer'] = DETALJER[n]; k.update(hornradie=.02, detalj_bred=.6 if n == 'torn' else .8); K.write_text(json.dumps(k))

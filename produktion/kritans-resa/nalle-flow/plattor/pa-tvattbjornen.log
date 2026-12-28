@@ -2,15 +2,15 @@ stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
 rendering 958 frames
-frames 96/958 (10%) 2.5s
-frames 192/958 (20%) 3.4s
-frames 288/958 (30%) 4.4s
-frames 384/958 (40%) 5.4s
-frames 479/958 (50%) 7.9s
-frames 575/958 (60%) 9.7s
-frames 671/958 (70%) 10.7s
-frames 767/958 (80%) 11.8s
-frames 863/958 (90%) 12.8s
-frames 958/958 (100%) 13.8s
-wrote film/washington-tvattbjornen-snabb.mp4 in 14.4s
-film/washington-tvattbjornen-snabb.mp4 frames 0..958 (0.00s..31.93s) 960x540 in 14.4s
+frames 96/958 (10%) 2.0s
+frames 192/958 (20%) 2.9s
+frames 288/958 (30%) 3.9s
+frames 384/958 (40%) 5.2s
+frames 479/958 (50%) 6.2s
+frames 575/958 (60%) 7.1s
+frames 671/958 (70%) 8.0s
+frames 767/958 (80%) 9.0s
+frames 863/958 (90%) 10.2s
+frames 958/958 (100%) 11.2s
+wrote film/washington-tvattbjornen-snabb.mp4 in 11.8s
+film/washington-tvattbjornen-snabb.mp4 frames 0..958 (0.00s..31.93s) 960x540 in 11.8s

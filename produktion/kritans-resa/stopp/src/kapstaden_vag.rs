@@ -1,10 +1,10 @@
 //! 132 Bussen till Kapstaden, skarvarna (som tokyo_vag.rs): de fyra stoppen på samma sträcka och klocka. Mellan klippgrävlingen och berget ligger fikapausen
 //! (../../nalle-flow/fika, PLATS=kapstaden). Vägen in: STOPP=vagen-in-kapstaden, GLID=1. Fyren och berget har varsitt rakt klipp utifrån, med stilla kamera.
-use crate::{bump, kapstaden::*, kapstaden_matt::*, kopenhamn::bild, mjuk, paris::{defs, liv_sak, skugga, stall}, paris_vag::glimt, tona_in, StoppFilm, HEIGHT, WIDTH};
+use crate::{bump, kapstaden::*, kapstaden_matt::*, kopenhamn::bild, mjuk, paris::{defs, skugga, stall}, paris_vag::glimt, tona_in, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
-use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
+use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
@@ -53,17 +53,16 @@ impl Kapstaden {
         let buss = u.rita_buss(k, t, Bussen { x: BUSS[n] as f32, hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx);
         let (bak, fram) = if n == 0 {
             // fyren på stranden med havet bakom, och en liten båt långt ute
-            let (vy, _) = strandvy(t, 520., 420., true, ctx); let q = px(0.42, 0., -1.15); let h = 1.13 * q[2]; let v = t - tt.k2; let (bx, by) = (330. + 15. * v, 562. + 1.6 * (TAU * t / 3.4).sin()); let ly = q[1] - h * (1. - LYKTA_Y);
-            (fframes::svgr!(<g>{vy}</g>), (fframes::svgr!(<g><ellipse cx={bx} cy={by - 1.} rx="34" ry="3.5" fill="#FFFFFF" opacity="0.6" /><g transform={format!("rotate({:.2} {bx:.1} {by:.1})", 1.6 * (TAU * t / 4.1).sin())}>{bild(BAT, bx, by + 3., 64., false, ctx)}</g>
+            let (vy, _) = strandvy(t, 520., 420., true, ctx); let q = px(0.42, 0., -1.15); let h = 1.13 * q[2]; let v = t - tt.k2; let (bx, by) = (700. + 15. * v, 562. + 1.6 * (TAU * t / 3.4).sin()); let ly = q[1] - h * (1. - LYKTA_Y);
+            (fframes::svgr!(<g>{vy}{husraden(-150., 652., 170., 2, true, 676., "url(#pdis)", ctx)}</g>), (fframes::svgr!(<g><ellipse cx={bx} cy={by - 1.} rx="34" ry="3.5" fill="#FFFFFF" opacity="0.6" /><g transform={format!("rotate({:.2} {bx:.1} {by:.1})", 1.6 * (TAU * t / 4.1).sin())}>{bild(BAT, bx, by + 3., 64., false, ctx)}</g>
                 {dynen(-1.35, -0.95, 0.10, false)}{skugga(q[0], q[1] - 2., 0.5 * h * FYREN_B.1, 0.9)}{bild(FYREN_B, q[0], q[1], h, false, ctx)}{glimt(q[0] - 0.02 * h, ly - 0.01 * h, 0.09 * h, v - 1.7)}{dynen(1.35, -0.75, 0.12, true)}{sak(GRASTUVA2, 0.78, -0.85, 0.09, false)}{sak(BUSKE_LITEN, -0.98, -0.4, 0.17, false)}</g>),
                 fframes::svgr!(<g>{sak(GRASTUVA, 0.62, 0.35, 0.10, false)}{sak(GRASTUVA2, -0.86, 0.45, 0.08, true)}</g>)))
         } else {
             // hela berget, med staden liten nedanför. Berget står still, molnet kryper över kanten
             let m = moln(tt.namn); let v = t - m.kryper; let (x, y, w) = (960., 210., 1530.); let (kx, kw) = (x + 0.5 * (BERG_KANTB[0] + BERG_KANTB[1] - 1.) * w, (BERG_KANTB[1] - BERG_KANTB[0]) * w);
-            let (vy, _) = strandvy(t, 620., 300., false, ctx); let fot = y + (1. - BERG_KANT) * w / BERG.1; let hh = 96.;
-            // husen står i en gles rad vid bergets fot, bakom bussen: långt bort är de små
-            let hus: Vec<Svgr<'a>> = [(130., 0.8, false), (505., 1., true), (1195., 0.86, false), (1560., 1., false), (1765., 0.8, true)].iter().map(|&(hx, q, vand)| { let hy = fot + 6. + 10. * q; let hw = hh * q * PLATTA_LITEN.1; fframes::svgr!(<g>{skugga(hx, hy - 1., 0.48 * hw, 0.6)}{bild(PLATTA_LITEN, hx, hy, hh * q, vand, ctx)}</g>) }).collect();
-            (fframes::svgr!(<g>{vy}<rect y={fot - 14.} width="1920" height={1094. - fot} fill="url(#kmark2)" /></g>), (fframes::svgr!(<g>{molnbank(t, v, kx, y, kw, ctx)}{berg(x, y, w, false, ctx)}{molnduk("uduk", t, v, kx, y, kw, ctx)}<rect y={fot - 14.} width="1920" height={1094. - fot} fill="url(#kmark2)" />{hus}{sak(BUSKE_LITEN, 0.62, -0.4, 0.14, false)}{sak(BUSKE_LITEN, -1.0, -0.5, 0.13, true)}</g>),
+            let (vy, _) = strandvy(t, 620., 300., false, ctx); let fot = y + (1. - BERG_KANT) * w / BERG.1; 
+            // staden ligger som en hel rad hus vid bergets fot, på en gata: långt bort är de små, så att berget är jättestort
+            (fframes::svgr!(<g>{vy}<rect y={fot - 14.} width="1920" height={1094. - fot} fill="url(#kmark2)" /></g>), (fframes::svgr!(<g>{molnbank(t, v, kx, y, kw, ctx)}{berg(x, y, w, false, ctx)}{molnduk("uduk", t, v, kx, y, kw, ctx)}<rect y={fot - 14.} width="1920" height={1094. - fot} fill="url(#kmark2)" />{husraden(-90., fot + 2., 112., 9, true, fot + 20., "url(#pdis)", ctx)}{sak(BUSKE_LITEN, 0.62, -0.4, 0.14, false)}{sak(BUSKE_LITEN, -1.0, -0.5, 0.13, true)}</g>),
                 fframes::svgr!(<g>{sak(BUSKE, 0.88, 0.4, 0.15, false)}{sak(GRASTUVA, -0.72, 0.5, 0.09, false)}</g>)))
         };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
@@ -93,26 +92,38 @@ impl Video for Kapstaden {
     }
 }
 
-/// vägen in utifrån: buskar med stora rosa blommor och strandgräs; de låga vita husen och havet ligger i landskapet (`strand`). Inga djur, ingen fyr och inget berg
-const UTE: Lager = Lager { bakgrund: "kapstaden.jpg",
-    saker: &[Sak { fil: BUSKE.0, bh: BUSKE.1, x: 330., y: 846., h: 175. }, Sak { fil: BUSKE_LITEN.0, bh: BUSKE_LITEN.1, x: 1640., y: 846., h: 165. }, Sak { fil: GRASTUVA.0, bh: GRASTUVA.1, x: 1390., y: 842., h: 90. }, Sak { fil: GRASTUVA2.0, bh: GRASTUVA2.1, x: 620., y: 840., h: 74. }],
-    tuvor: &[], tuvfarg: ["#B9C29A", "#B9C29A"] };
+/// vägen in utifrån: staden och havet ligger i landskapet (`strand`), buskarna är `ute_saker`. Inga djur, ingen fyr och inget berg
+const UTE: Lager = Lager { bakgrund: "kapstaden.jpg", saker: &[], tuvor: &[], tuvfarg: ["#B9C29A", "#B9C29A"] };
+/// bussen står på samma plats i landskapet som i fönsterbilden när kameran åkt in: utsidans klocka + 6,6 (som helsingfors_vag.rs)
+const UTE_KLOCKA: f64 = 6.6;
+/// buskarna utifrån är samma saker som i fönstret (`vagen(Parla)`), räknade baklänges till den plats de har när glidet genom bussen börjar: då hoppar inget (Sanna 28/12)
+fn ute_saker() -> &'static [Sak] {
+    let s = kresa_savann::Prov::new().s_px(9.8 + UTE_KLOCKA); let x0 = StoppFilm::new(PARLAN, None).lag_x - s; let f = 540. / 14_f64.to_radians().tan();
+    let (r, c, d) = (1.1415, 1848. / 1640., K1[2] as f64 + 1.); let z = (K0[2] as f64 + 1.) / d; let (dx, dy) = (-f * (K1[0] - K0[0]) as f64 / d, f * (K1[1] - K0[1]) as f64 / d);
+    let v: Vec<Sak> = vagen(Djur::Parla).iter().map(|&((fil, bh), x, y, h)| Sak { fil, bh, x: 960. + (960. * (1. - r) + r * (36. + c * (x0 + x)) - 960. - dx) / z, y: 540. + (-47.7 + r * (30. + c * y) - 540. - dy) / z, h: h * r * c / z }).collect();
+    Box::leak(v.into_boxed_slice())
+}
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;
 pub struct VagenInKapstaden(VagenIn);
-/// i helbilden utifrån står husen längre bak, så att bussen kör på vägen; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
-fn stranden_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { strand(t, bx, 734. - 18. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// i helbilden utifrån står husen längre bak, så att bussen kör på vägen; de glider ner på plats medan kameran går in mot fönstret (provets klocka).
+/// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i helsingfors_vag.rs: annars hoppar staden när kameran går in
+const BX_UTE: f64 = BG_FAS + 540.;
+fn stranden_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let y = 734. - 18. * (1. - mjuk((t - 11.45) / 1.5)); if bx != 0. { return strand(t, bx, y, ctx); }
+    fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{strand(t, BX_UTE, y, ctx)}</g>)
+}
 /// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T), som i tokyo_vag.rs
 const KLIPP: f64 = 21.2;
 /// namnet som betyder pärlhönans hela landskap. Utsidan och närlagret kallar samma funktion med sina egna bilder (och med ""), och de ska ritas som vanligt
 const LANDSKAPET: &str = "landskapet";
 /// pärlhönans hela landskap i vägen in: x är var `lag_x` ligger i fönstret, provets klocka är KLIPP när stoppet börjar
-fn parlans<'a>(t: f64, sak: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { if sak.0 != LANDSKAPET { return liv_sak(t, sak, l, ctx); } let f = StoppFilm::new(PARLAN, None); f.ka_landskap(Djur::Parla, t - KLIPP, f.lag_x - l[0], ctx) }
+fn parlans<'a>(t: f64, sak: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { if sak.0 != LANDSKAPET { return vag_sak(t + UTE_KLOCKA - KLIPP, sak, l, ctx); } let f = StoppFilm::new(PARLAN, None); f.ka_landskap(Djur::Parla, t - KLIPP, f.lag_x - l[0], ctx) }
 impl VagenInKapstaden {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
+        let mut v = VagenIn::new(Lager { saker: ute_saker(), ..UTE });
         v.prov.land = kresa_savann::Land { liv: Some((stranden_ute, parlans)), ..KAPSTADEN }; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = vec![(LANDSKAPET, 1., StoppFilm::new(PARLAN, None).lag_x, 0., 0.)];   // hela landskapet (huset med skorporna, buskarna, pärlhönan bakom busken) före klippet, så att inget dyker upp i skarven
+        v.prov.extra = vec![(LANDSKAPET, 1., StoppFilm::new(PARLAN, None).lag_x, 0., 0.)];   // hela landskapet (buskarna, pärlhönan bakom busken) före klippet, så att inget dyker upp i skarven
         v.vila = VILA;
         VagenInKapstaden(v)
     }

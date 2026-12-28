@@ -18,13 +18,13 @@ Nya fikasaker, godkända av Sanna 28/12: solfjädern (33, 34, 54) i stället fö
 
 **Mina val, som Sanna inte har sagt något om:**
 - Det stora ögonblicket är **blomregnet**, inte tåget (frågan står kvar i planen). Blombladen dalar utanför rutan och landar aldrig på glaset, så att det inte blir vattnet på rutan i 104.
-- **Tallen i stället för ginkgobladet** i fikapausen. Berlin (128) har redan ett blad som ser ut som något, och två sådana rader blir för lika.
+- **Solfjädern i stället för tallen** i fikapausen (godkänd av Sanna 28/12). Den är röd med tre ljusa blommor. Tallen står kvar vid dammen utan namn.
 - **De röda papperslyktorna** är ikonen och platsen där bussen är framme. Tokyo får alltså inget bygge vid namn. Tempelportar och pagoder har jag hållit utanför, eftersom de är religiösa byggen.
 - Tåget står still vid en perrong när Malin frågar, och åker sedan. Det är vitt med en blå rand och har inget namn och ingen text.
 - **Karpens mun ritas i kod**, stängd och gapande. Bara munnen bryter ytan, resten syns genom vattnet. De två andra karparna glider förbi under ytan.
 - **Tåget** är nosen, två vagnar och nosen åt andra hållet. Det står bakom perrongen och taket hela tiden, går aldrig genom dem, och är borta på 2,5 s. Rad 15 kommer när den sista vagnen är ute.
 - **Blomregnet:** 24 stora kronblad i luften (17–19 syns bredvid nallen i de tysta sekunderna), 7–10 s på väg ner, utanför fönstret. Ett landar på fönsterbrädan och ligger kvar i slutet.
-- **Risbollen** syns före pausen på ett fat i ett husfönster, i huset efter fågelns mur.
+- **Risbollen** står på ett fat på kioskens disk, och kafémannen (samma figur som i 130) säljer den. Kiosken kommer efter fågelns mur och huset bredvid, i återblicken och på slutplatsen.
 - **Introts karta** saknade Japan. Öarna är inlagda i en egen kopia (`varldskarta-tokyo.jpg`), som Madagaskar i 123.
 - **Tågets signal och svisch** är byggda ur vårt eget bibliotek (`ljud/README.md`). Openverse tog inte emot fler sökningar 27/12.
 
@@ -40,7 +40,7 @@ Nya fikasaker, godkända av Sanna 28/12: solfjädern (33, 34, 54) i stället fö
 
 **Rättat under granskningen:** perrongen följer vägen. Bara de två hjärtformade kronbladen används, det böjda såg ut som en månskära. Karpens bubblor stiger bredvid ögat. Bron i fikapausen står på gräs med strandkant. Tre lyktor är flyttade eller borttagna (en stod i en buske, två skars av vallen och muren). Den tunna grå springan vid horisonten i klippen utifrån är borta. Kronbladet på brädan syns helt i sista bilden på nallen. Vägen in ritar hela karpens landskap (`karpens` i `tokyo_vag.rs`), så att dammen är där redan före klippet. Kameran kryper in 4 % på tågets nos medan Malin frågar.
 
-**Ändrat efter skisser av stoppen (27/12):** karpen är mindre (360), dammen går ner under fönstrets kant, bara munnen är över ytan, och bron står på två grästungor vid den bortre stranden. Fågelns näbb når blommans mitt (`DRICK`). Träden står på gräs, även i klippen utifrån. Perrongen är lika lång som taket. **Inga hus vid vattnet** (Sanna 27/12 om 127): husraden slutar innan dammen börjar, och bron i återblicken står på marken på var sida om sin lilla damm.
+**Ändrat efter skisser av stoppen (27/12):** karpen är mindre (360), dammen går ner under fönstrets kant, bara munnen är över ytan, och bron står på två grästungor vid den bortre stranden. Fågelns näbb når blommans mitt (`DRICK`). Träden står på gräs, även i klippen utifrån. Perrongen är lika lång som taket. **Hus vid vattnet:** 28/12 går husraden utan avbrott bakom dammen (Sannas krav 3), på sin trottoar bakom gräset, och bron i återblicken står på marken på var sida om sin lilla damm.
 
 **Inte kontrollerat:** ingen har lyssnat på ljudet, det är bara mätt. Rörelserna är sedda i täta stillbilder (6 per sekund), inte i uppspelning.
 
@@ -108,7 +108,7 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan, och allén) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | karpen, tåget, glasögonfågeln, körsbärsträden |
-| **Fikapausens saker (3)** | risbollen (hur det känns), tallen (vad som växer), den lilla bron (var djuren är) |
+| **Fikapausens saker (3)** | risbollen (hur det känns), solfjädern (en sak man använder), den lilla bron (var djuren är) |
 | **Stora ögonblicket** | en vindpust i körsbärsträden, och rosa blomblad dalar förbi hela rutan: det snöar blommor |
 | **Kärna** | Något vackert kan vara över på en liten stund, och då tittar man noga |
 | **Barnet övar på** | fyra nya ord, snabbt och sakta, rosa, och att titta nära (ringarna runt ögonen, mönstret på karpen) |
@@ -219,13 +219,13 @@ Malin säger inte *körsbär* här, och det är en enda gren, inte ett träd. F�
 | | 25 *Vill du fika och lära dig mer om Tokyo, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
 | **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **turkos rullgardin**, kritan ritar risbollen: en rundad trekant med en mörk remsa nertill | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **turkos rullgardin**, kritan ritar risbollen på sitt fat: en rundad trekant med riskorn och en mörk remsa nertill | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | risbollen fylls i | 30 *En risboll!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | risbollen vickar till och står kvar. Nallen slickar sig om munnen | 31 *Riset är mjukt och klibbigt.* | `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar tallen: en krokig stam och tre runda gröna tussar, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| tallen fylls i | 33 *En tall!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| tussarna gungar mjukt, en i taget. Nallen tittar upp | 34 *Tallen är klippt som små moln.* | `nalle-wow-2` (−8,6) |
+| **lila rullgardin**, kritan ritar solfjädern: en halvcirkel med veck, spjälor och tre blommor, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| solfjädern fylls i | 33 *En solfjäder!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| solfjädern vajar lugnt fram och tillbaka, med en liten bris vid kanterna. Nallen tittar upp | 34 *Den fläktar så skönt.* | `nalle-wow-2` (−8,6) |
 | **ljusblå rullgardin**, kritan ritar den röda bron: en båge med räcke, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | bron fylls i | 36 *En liten bro!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
 | **den lilla karpen simmar under bron**, från höger till vänster | 37 *Under bron simmar karpen.* | `blubb-4` (lågt) |
@@ -256,7 +256,7 @@ Blombladen faller utanför rutan och fastnar aldrig på glaset. De är få och s
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Tåget står vid sin perrong.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Karpen.* · 50 *Tåget.* · 51 *Glasögonfågeln.* · 52 *Körsbärsträden.* · 53 *Risbollen.* · 54 *Tallen.* · 55 *Och bron.*
+48 *Oj, vad mycket vi har sett!* · 49 *Karpen.* · 50 *Tåget.* · 51 *Glasögonfågeln.* · 52 *Körsbärsträden.* · 53 *Risbollen.* · 54 *Solfjädern.* · 55 *Och bron.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -291,7 +291,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 | 19, 20 | fågeln heter glasögonfågel och har en vit ring runt ögat | Wikipedia. Artens hela namn är längre, *glasögonfågel* är släktets namn och räcker för barn |
 | 21 | glasögonfågeln äter nektar | Wikipedia. Att den gör det just i körsbärs- och plommonblommor står bara i sökträffar |
 | 31 | riset i en risboll är klibbigt, och bollen är ofta en trekant med en remsa sjögräs | Wikipedia om onigiri, Japans jordbruksdepartement |
-| 34 | tallar i japanska trädgårdar klipps i molnform | Royal Horticultural Society om cloud pruning |
+| 34 | en solfjäder fläktar svalt | allmänt känt, ingen källa behövs |
 | 37 | trädgårdar i Tokyo har karpdammar med små röda bågbroar | Hotel New Otanis trädgård |
 | 43–45 | körsbärsträden blommar varje vår i ungefär två veckor, och bladen faller som snö | japan-guide.com. *Blomsnö* är ett eget ord på japanska (sökträff) |
 | 56 | röda papperslyktor hänger längs gator i Tokyo | Wikipedia om chōchin. De hänger mest utanför matställen och på festivaler och är inga religiösa föremål |
@@ -312,10 +312,10 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - En sann sak vid varje stopp, se tabellen. ✅
 - Körsbärsträden avslöjas inte före stopp 4 (en ensam gren utan namn vid stopp 3), och lyktorna syns bara i introt och slutet. ✅
 - Karpen och glasögonfågeln har inte varit med i någon tidigare resa eller något tidigare förslag. Sparven är Berlins. ✅
-- Fikapausens tre saker har glidit förbi utan namn: bron och tallen vid karpens damm. Risbollen ligger på ett fat i ett öppet fönster i huset efter fågelns mur, strax före pausen. Den syns tydligt till höger om nallen. ✅
-- Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Inga tecken eller text på tåg, lyktor och hus, inga maskotar, inga tempel. ✅
+- Två av fikapausens saker har synts utan namn före pausen: bron vid karpens damm, och risbollen på sitt fat i kiosken efter fågelns mur. Solfjädern är ny i pausen och står på ett litet bord i återblicken. ✅
+- Ingen människa utom kafémannen i kiosken (Sannas krav 2), inga flaggor, inga bilar, inga fåglar som flyger. Inga tecken eller text på tåg, lyktor och hus, inga maskotar, inga tempel. ✅
 - Malin efter handlingen: 07 och 21 kommer 0,6 s in, 15 när tåget är borta, 43 en sekund in i blomregnet. ✅
 - Namnen: karpen fem gånger med fikapausen (06, 07, 10, 37, 49), körsbärsträden fyra (41, 44, 46, 52). ✅
 - Inget går genom något: karpen vid ytan, tåget mot perrongtaket och stolparna, näbben i blomman, muggen och kronbladet som landar är sedda i täta bilder. ✅
 - Skarvarna mellan delarna är sedda bild för bild och går ihop. ✅
-- När kameran åker in genom fönstret (0:22) byts utsikten i det lilla fönstret mellan två bilder. Det är likadant i 124 och hör till seriens glid.
+- När kameran åker in genom fönstret (0:22) står samma hus, lyktor och buskar kvar på samma plats (`ute_saker`, `gatan_ute` i `tokyo_vag.rs`). ✅

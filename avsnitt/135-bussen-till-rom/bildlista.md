@@ -20,6 +20,8 @@ Listan visar vad manuset kräver. Prompterna står längst ner och skrivs av [`l
 | 8 | Lager | stenbron med tre valv, den hängande grenen, vassen, fisken | ✅ v1 |
 | 9 | Lager | Colosseum framifrån. Samma bild till fönstret, utsidan och ikonen i introt | ✅ v1, de översta valven öppna |
 | 10 | Fikapausen | glassen i bägaren på fatet, apelsinen på sin kvist, taket med väggbiten och boet | ✅ v1 |
+| 10b | Lager (28/12) | husraden i två delar (`husrad`, `husrad-b`), siluetten med kupolen (`siluett`), glasskiosken (`kiosk`), ny bro med hela torn i ändarna (`bron`), `hoga-vagg` ur husraden | ✅ `lager/original/9–12` |
+| 10c | Fikapausen (28/12) | skotern och pelaren i stället för apelsinen och taket | ✅ `lager/original/13–14` |
 | 11 | Kod | fontänens strålar, regnbågen, floden, ringarna runt benen, lerklumpen, droppen från glassen, kvällsljuset, fågelflocken (ett fyrtiotal små siluetter) | |
 | 12 | Nallen | tittar, ler och vinkar (`arm`). Seriens klipp, inget nytt | |
 | 13 | Karta | introts världskarta: vägen till Italien | ☐ |

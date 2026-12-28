@@ -1,6 +1,6 @@
 //! 134 Bussen till London, slutet (STOPP=slut-london): återblicken, framme vid klocktornet och hej då, utsidan. Samma kamera, buss och takt som slut_kapstaden.rs.
 //! Tornet står på andra sidan gatan när bussen är framme. Tiderna skrivs av TIDER=<mapp> till slut-london.json. Replikernas längder: london_rader.rs.
-use crate::{blink, bump, gulkrita, london::{kiosken, rod_buss, torn, vid_floden, vila, Djur, BG_FAS, FAT, KORPEN, PELIKANEN, PASE_VILA}, london_matt::*, london_rader::*, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, london::{kiosken, rod_buss, torn, vid_floden, vila, Djur, BG_FAS, FAT, OMLOTT, KORPEN, PELIKANEN, PASE_VILA}, london_matt::*, london_rader::*, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -127,12 +127,13 @@ impl SlutLondon {
         fframes::svgr!(<g>{self.sak(t, k, VASS_LITEN, x + 0.14, z - 0.05, 0.175, false, ctx)}{crate::kopenhamn::bild(DAMM_LITEN, sx - 0.56 * b, sy + 0.12 * b / DAMM_LITEN.1, b / DAMM_LITEN.1, false, ctx)}{self.djuret(1, t, sx, sy, m, ctx)}</g>)
     }
     /// kiosken med kafékvinnan, ställd så att fatet på disken hamnar på ordets plats (som slut_helsingfors.rs)
-    fn matkiosken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] + (0.5 * 1662. - FAT[0]) * KIOSK_M / 1341., Z); kiosken("lo-kiosk", t, sx, sy, KIOSK_M * m, false, ctx) }
+    fn matkiosken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] + (0.5 * 1662. - FAT[0]) * KIOSK_M / 1341., Z); kiosken("lo-kiosk", t - ORD[4] + 1.5, sx, sy, KIOSK_M * m, false, ctx) }
     /// tegelhusen bakom hela återblicken, fram till floden
     fn husraden<'a>(&self, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(k, buss_x(SLUT) + RAD_SLUT, RAD_Z); let h = RAD_M * m; let b = if h > 420. { RAD } else { RAD_LITEN }; let w = h * b.1;
-        let hus: Vec<Svgr<'a>> = (1..16).filter_map(|i| { let x = sx - i as f64 * (w - 1.); if !(-w..1960.).contains(&x) { return None; } ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={sy - h} width={w + 1.} height={h} preserveAspectRatio="none" />)) }).collect();
-        fframes::svgr!(<g><rect x="-20" y={sy - 2.} width={(sx + 24.).max(0.)} height={0.018 * m} fill="#D8D3CA" /><g filter="url(#pdis)">{hus}</g></g>)
+        let rad = |dx: f64, y: f64| -> Vec<Svgr<'a>> { (0..16).filter_map(|i| { let x = sx - dx * w - (1. + i as f64 * OMLOTT) * w; if !(-w..1960.).contains(&x) { return None; } ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - h} width={w + 1.} height={h} preserveAspectRatio="none" />)) }).collect() };
+        let (hus, bak) = (rad(0., sy), rad(0.07, sy - 0.2 * h));          // den bakre raden är blekare: stad på två djup
+        fframes::svgr!(<g><rect x="-20" y={sy - 2.} width={(sx + 24.).max(0.)} height={0.018 * m} fill="#D8D3CA" /><g opacity="0.5">{bak}</g><g filter="url(#pdis)">{hus}</g></g>)
     }
     /// klocktornet med visarna på tre. (x, y): foten i bild
     fn tornet<'a>(&self, x: f64, y: f64, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { torn(x, y, h, h < 520., 0., ctx) }

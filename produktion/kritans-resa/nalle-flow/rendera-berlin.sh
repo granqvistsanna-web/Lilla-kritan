@@ -6,7 +6,7 @@ set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-berlin sparven sparvagnen vildsvinet fika-berlin stenbjornen slut-berlin}"
-[ -n "$BYGGT" ] || { (cd ../stopp; cargo build --release -q 2>/dev/null); (cd fika; cargo build --release -q 2>/dev/null); }   # BYGGT=1: rendera med binärerna som de är (varje bygge tar 3–7 GB disk)
+[ -n "$BYGGT" ] || { bash ../bygg-resor.sh a; }   # BYGGT=1: rendera med binärerna som de är (varje bygge tar 3–7 GB disk)
 # kresa-stopp är så stort (2,09 GB, bygge 4 27/12) att det ibland krockar med macOS systembibliotek och kraschar direkt vid starten (kod 134): starta om då
 om() { local k n; for n in $(seq 30); do k=0; "$@" || k=$?; [ $k = 134 ] || return $k; done; return 134; }
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT

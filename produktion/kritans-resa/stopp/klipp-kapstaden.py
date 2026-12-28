@@ -32,26 +32,32 @@ def horn(im):
         ut = np.asarray(im).astype(float).copy(); ut[..., 3] *= w; inne = ut[..., 3] > 128; djup = nd.distance_transform_edt(w > .5); z = np.clip((9 - djup) / 5, 0, 1) * (inne & (a[..., 3] > 128)); ut[..., :3] = ut[..., :3] * (1 - .75 * z[..., None]) + np.array([244, 214, 156.]) * .75 * z[..., None]; return Image.fromarray(ut.clip(0, 255).astype(np.uint8))
     rest, bit = med(1 - m), med(m); r = bit.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox(); return rest, bit.crop(r), [r[0], r[1], r[2] - r[0], r[3] - r[1]]
 FAT = (1860, 716, 255, 14)          # rutan med fatet, och var skorpans ruta (1349 × 507) ligger i den
-def pa_fat(im):
+def pa_fat(im, mat=(*FAT, 424, 252, (600, 78, 58))):
     """skorpan ligger på samma blåa fat som i fönstret (mat som står framme ligger på ett fat, Sanna 27/12): sett lite uppifrån, som skorpan. I bilden, så att teckningen och konturen får samma form"""
-    B, H_, ox, oy = FAT; q = 2; y, x = np.mgrid[0:H_ * q, 0:B * q] / q; cx, cy = B / 2, 424; rng = np.random.default_rng(7)
-    v = np.arctan2((y - cy) / 252, (x - cx) / 902); vag = 1.6 * np.sin(5 * v) + 1.1 * np.sin(9 * v + 1)          # en lätt handritad kant
+    B, H_, ox, oy, fy, ry, sk_ = mat; q = 2; y, x = np.mgrid[0:H_ * q, 0:B * q] / q; cx, cy = B / 2, fy; rng = np.random.default_rng(7)
+    v = np.arctan2((y - cy) / ry, (x - cx) / 902); vag = 1.6 * np.sin(5 * v) + 1.1 * np.sin(9 * v + 1)          # en lätt handritad kant
     e = lambda rx, ry, dy=0: np.clip((1 - np.hypot((x - cx) / rx, (y - cy - dy) / ry)) * min(rx, ry) + vag + .5, 0, 1)
     korn = nd.gaussian_filter(rng.normal(size=x.shape), (1.4, 3.2)); korn /= korn.std(); ut = np.zeros((*x.shape, 4))
     def lagg(a, f, k=0.): f = np.array(f, float) * (1 + k * korn[..., None]); ut[..., :3] = ut[..., :3] * (1 - a[..., None]) + f * a[..., None]; ut[..., 3] = np.maximum(ut[..., 3], a)
-    lagg(e(902, 252, 24), (62, 92, 138)); lagg(e(897, 247, 22), (86, 122, 172), .02)          # fatets tjocklek nedtill, med en mörkare linje i fatets egen färg
-    lagg(e(902, 252), (62, 92, 138)); lagg(e(896, 246), (148, 183, 214), .025); lagg(e(846, 222, 3), (108, 146, 192)); lagg(e(841, 218, 5), (122, 160, 203), .02)          # kanten, linjen innanför och ytan
-    sk = nd.gaussian_filter(e(600, 78, 58), (9, 20)); lagg(np.minimum(sk * .42, ut[..., 3]), (52, 78, 118))          # skorpans skugga på fatet
+    lagg(e(902, ry, 24), (62, 92, 138)); lagg(e(897, ry - 5, 22), (86, 122, 172), .02)          # fatets tjocklek nedtill, med en mörkare linje i fatets egen färg
+    lagg(e(902, ry), (62, 92, 138)); lagg(e(896, ry - 6), (148, 183, 214), .025); lagg(e(846, ry * .88, 3), (108, 146, 192)); lagg(e(841, ry * .88 - 4, 5), (122, 160, 203), .02)          # kanten, linjen innanför och ytan
+    sk = nd.gaussian_filter(e(*sk_), (9, 20)); lagg(np.minimum(sk * .42, ut[..., 3]), (52, 78, 118))          # skorpans skugga på fatet
     fat = Image.fromarray((np.dstack([ut[..., :3].clip(0, 255), ut[..., 3] * 255])).astype(np.uint8)).resize((B, H_), Image.LANCZOS); fat.alpha_composite(im, (ox, oy)); return fat
 def skorpan():
     """skorpan på sitt fat i fikapausen: bilden, bilden utan hörnet, biten och kritans kontur. Återblickens skorpa (-liten) är utan, den får sitt fat i slut_kapstaden.rs"""
     im = oppna('skorpan-fika'); assert im.size == (1349, 507), im.size
     litet = 970 / FAT[0]; hel = pa_fat(im); spara(hel, round(hel.height * litet), 'kapstaden-skorpan-fika.png'); rest, bit, r = horn(im); spara(pa_fat(rest), round(hel.height * litet), 'kapstaden-skorpan-rest.png'); spara(bit, round(bit.height * litet), 'kapstaden-skorpan-horn.png')
     k = kontur(hel, 'skorpan'); k['detaljer'] = DETALJER['skorpan']; (F / 'form-kapstaden-skorpan-kontur.json').write_text(json.dumps(k)); return hel.size, [r[0] + FAT[2], r[1] + FAT[3], r[2], r[3]]
+KAKFAT = (1860, 884, 180, 40, 540, 310, (700, 110, 44)); KAKFAT_LITET = (1860, 700, 180, 14, 500, 160, (700, 70, 40))          # fatet under den flätade kakan: i fikapausen lite uppifrån, i kiosken nästan från sidan
+def kakan():
+    """den flätade kakan på sitt fat: fikapausens bild, konturen med flätans varv, och en liten till kiosken"""
+    im = oppna('kaka-fika'); hel = pa_fat(im, KAKFAT); spara(hel, round(hel.height * 1080 / hel.width), 'kapstaden-kaka-fika.png'); lager('kaka-liten', pa_fat(im, KAKFAT_LITET), 200, 'KAKAN_LITEN')
+    k = kontur(hel, 'kaka'); k['detaljer'] = DETALJER.get('kaka', []); (F / 'form-kapstaden-kaka-kontur.json').write_text(json.dumps(k)); return hel.size
 PINGVIN = dict(kropp=(0, 0, 1.), huvud=(-293, -304, 1.1), vinge=(500, 285, .95)); PSKALA = .36          # delarnas plats i pingvinens ruta (kroppens px i arket), och bildernas skala
 def saker():
     """fikans blomma (protean) och strand, och pingvinen som badar (Sanna 28/12). *_WH är rutan som konturen och strecken är mätta i; bilden sparas så stor som den visas"""
-    wh = {}
+    wh = {'KAKAN_WH': kakan(), 'KIOSK_WH': oppna('kiosk').size, 'KIOSK_RUTA': [274, 526, 1170, 969]}          # kioskens fönster i dess px: vänster, överkant, höger, disken
+    lager('kiosk', oppna('kiosk'), 640, 'KIOSKEN'); lager('kiosk-markis', oppna('kiosk-markis'), 640, 'KIOSK_MARKIS'); lager('stad', oppna('stad'), 380, 'STAD'); lager('stad-liten', oppna('stad'), 170, 'STAD_LITEN')
     for n, c, b, visas in (('protea', 'PROTEA', 1899, 900), ('strand', 'STRANDEN', 2618, 1160)):
         im = oppna(f'{n}-fika'); assert im.width == b, (n, im.size); wh[f'{c}_WH'] = im.size; h = round(im.height * visas / b); spara(im, h, f'kapstaden-{n}-fika.png')
         if n == 'protea': spara(oppna('protea-krans'), h, 'kapstaden-protea-krans.png'); lager('protea-fika-liten', im, 330, 'PROTEA_LITEN')
@@ -111,7 +117,7 @@ if '--skorpan' in sys.argv:          # bara skorpan: de andra bilderna och mått
     m.write_text(t); print(wh, hn); sys.exit()
 if '--saker' in sys.argv:          # bara blomman, stranden och pingvinen: de andra bilderna rörs inte
     import re
-    SEDDA |= {Image.open(f).size for f in MED.iterdir() if f.suffix in ('.png', '.jpg') and not re.search('protea|strand-|pingvin', f.name)}; wh = saker(); m = H / 'src/kapstaden_matt.rs'; t = m.read_text()
+    SEDDA |= {Image.open(f).size for f in MED.iterdir() if f.suffix in ('.png', '.jpg') and not re.search('kaka-|kiosk|-stad|protea|strand-|pingvin', f.name)}; wh = saker(); m = H / 'src/kapstaden_matt.rs'; t = m.read_text()
     rader = [f'pub const {c}: Bild = ("{f}", {q:.4f});' for c, (f, q) in BILD.items()] + [f'pub const {c}: [f64; {len(v)}] = {[float(x) for x in v]};' for c, v in wh.items()]
     for rad in rader: c = rad.split(':')[0]; t = re.sub(rf'{c}:.*\n', '', t) + rad + '\n'
     m.write_text(t); print(*rader, sep='\n'); sys.exit()

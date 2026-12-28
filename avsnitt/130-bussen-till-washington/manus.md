@@ -6,9 +6,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 ## BILDEN BYGGS OM 28/12 – läs det här först
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
-
-Nya fikasaker, godkända av Sanna 28/12: skolbussen (33, 34, 54) och raketen (36, 37, 55) i stället för lönnlövet och trädet med hålet. `rost-*.txt` är redan ändrade (2001 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+**Bilden rättas efter Sannas sju punkter 28/12 och är inte kontrollerad än.** Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
 
 ## LÄGE 2026-12-27 (för en ny session)
 
@@ -28,10 +26,17 @@ Nya fikasaker, godkända av Sanna 28/12: skolbussen (33, 34, 54) och raketen (36
 - **Introt:** Vita huset är mindre, så att bussen syns.
 - **Tvättbjörnen** reser sig med bakfötterna plant på marken (förut pekade tårna upp), och båda framtassarna är i vattnet.
 
-**Rättat efter Sannas feedback 28/12** (renderat och upplagt som textförhandsvisning 28/12 kl. 10; ligger i koden, så bygget kl. 23.45 får med det av sig självt; inga tider och ingen `FIKA` ändrades):
+**Rättat efter Sannas feedback 28/12** (renderat och upplagt som textförhandsvisning 28/12 kl. 10; ligger i koden, så bygget kl. 23.45 får med det av sig självt):
 - **Gåsens hals** (1:35, *"improve transition bird neck"*): den lösa bilden av halsen bakifrån är borta. Det är samma gås hela vägen: den ligger gömd i ett tätare gräs, sträcker mjukt upp halsen strax efter klippet till detaljbilden, tittar sig om, reser sig och går fram (`wa_lage` och `wa_landskap` i `washington.rs`, `LIGGER`). Gräset prasslar svagt två gånger (`bygg-washington.py`). `washington-gas-nacke.png` används inte längre.
-- **Lönnlövets teckning** (2:49, *"improve drawing"*): konturen följer bildens alla uddar, och skaftet och mittnerven är ett eget drag. `python3 klipp-washington.py --media lonnlov` i `produktion/kritans-resa/stopp/` gör om den (`lovkontur`, strecken i `washington-detaljer.json`). Uddarna rundas inte bort tack vare `hornradie` i konturens json (`kritan_ritar.rs`, utan nyckeln är allt som förut). Bilden av lövet är oförändrad.
 - `TVATT_SITT` i `lager/matt.json` är rättad till samma tal som i `washington_matt.rs`, annars hade nästa körning av `klipp-washington.py` tagit tillbaka tårna som pekar upp.
+
+**Ombyggt 28/12 efter Sannas fyra krav och hennes byte av fikasaker** (granskat i den färdiga filmen, 6 bilder/s från utsidan till *Nu åker vi*, skolbussen och raketen, resten glesare; upplagt som textförhandsvisning kl. 13):
+- **Övergången in** (0:22, *"polish transition"*): gatan är densamma ute och inne (`staden_ute` i `washington_vag.rs`, `vagsak` i `washington.rs`). Klippet ut och in vid tornet har också samma träd, häck och damm.
+- **Kiosken:** kafémannen säljer pannkakorna (`kiosken` i `washington.rs`, `i_fonstret_av` i `kopenhamn.rs`), på vägen in och i återblicken. När bussen kör förbi hamnar han bakom nallen en knapp sekund innan pannkakorna har gått ur bild.
+- **Staden:** husraderna fortsätter bakom parken (`KVARTER`), i återblicken och i hejdå-bilden (`stad` i `slut_washington.rs`). Runt Vita huset och vid den långa dammen är det park, utan husrader.
+- **Skolbussen och raketen** i stället för lönnlövet och trädet med hålet, i fikapausen (`fika/src/washington.rs`: `barnen`, `elden`, `lyfter`) och i återblicken. Lönnlöven som blåser förbi vid tornet är kvar.
+- **Teckningarna:** kontur och 9–10 streck mätta ur bilden (`hornkontur` i `klipp-washington.py`, `washington-detaljer.json`). Pannkakans är också omgjord.
+- `langder.py` och `FIKA` är omräknade efter de nya raderna.
 
 **Inte kollat:** ingen har lyssnat på ljudet. Replikernas längder är skattade ur stavelserna, så tiderna flyttar sig när rösten finns. Gåsens kackel lades in 28/12: en riktig kanadagås, CC0 (`ljud/README.md`).
 
@@ -123,7 +128,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte.**
 **Fällor:** ändras en röstfil efter steg 4 måste 4–8 göras om. **Vägen in har fasta tider:** rad 01 och 01b får vara högst 5,4 s tillsammans, rad 03 högst 2,1 s och rad 04 högst 1,4 s. Annars stannar steg 6 med raderna som krockar. Höj då `VILA` i `stopp/src/washington_vag.rs` **och `V=2.2`** i `ljud/text-washington.py` och på Washingtons rad i `ljud/bygg-gard.py`, och bygg om. Ljudskriptet ska inte skriva `SAKNAS` någonstans. Introt renderas inte om.
 
 **Mina val, som Sanna inte har sagt något om:**
-- **Lönnlövet i stället för pumpan** i fikapausen. Gåsens ungar är små på våren och pumpor finns på hösten, så de passar inte i samma film. Lövet hänger ihop med pannkakan: sirapen kommer från lönnen.
+- **Barnen i skolbussens fönster:** Malin säger att den kör barnen till skolan, så sex barn tittar upp ett efter ett. **Månen** syns när Malin säger att raketen kan flyga dit.
 - **Tvättbjörnen känner efter mat med tassarna**, i stället för planens *doppar maten*. Att tvättbjörnar tvättar maten är mest sett hos djur i fångenskap. Ute letar de med tassarna i vattnet, och det är det bilden visar.
 - **Gåsens ungar plumsar i dammen**, en i taget. Tre ungar, inte fem, så att stoppet inte blir längre än de andra.
 - **Tornet** är ordet för Washingtonmonumentet efter att Malin har sagt hela namnet en gång. Planen hade *en hög sten*.
@@ -135,7 +140,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte.**
 
 **Ingen vit kant inne i djuren** (Sanna 27/12, *ingen vit kant alls*). Bara den tunna kritlinjen syns mellan delarna, och den vita kanten går runt hela djuret. Varje docka får en provbild i vila och i rörelsens två ytterlägen (`dockor/<djur>/prov.jpg`). **Klart 27/12:** tvättbjörnen och gåsen (`python3 dockor/bygg.py tvatt gas`, delarna ur `ark-v2`). Gåsens hals tonas ut över bröstet utan skugga, och hennes vita fält är sänkta till 222, annars byter kantklippningen färg på dem. `GAS_VATTEN` = 710, ur `dockor/gas/punkter.json`.
 
-**Lagren är klara (27/12):** `python3 lager/klipp.py [ark]` klipper alla lager, `python3 dockor/bygg.py nacke sover` gåsens hals och den sovande tvättbjörnen, och hela samlingen syns i [`kontaktark.jpg`](kontaktark.jpg). Kör `pannhus` sist, den läser husraden, fönstret och pannkakan. Måtten ligger i `lager/matt.json`. `klipp-washington.py` är kört utan `--media`: `washington_matt.rs`, `washington-rutor.json` och kritans konturer finns, bilderna ligger i `lager/media/`.
+**Lagren är klara (27/12):** `python3 lager/klipp.py [ark]` klipper alla lager, `python3 dockor/bygg.py nacke sover` gåsens hals och den sovande tvättbjörnen, och hela samlingen syns i [`kontaktark.jpg`](kontaktark.jpg). Sedan 28/12 används inte `pannhus` längre, utan `kiosk` och `kafeman`. Måtten ligger i `lager/matt.json`. `klipp-washington.py` är kört utan `--media`: `washington_matt.rs`, `washington-rutor.json` och kritans konturer finns, bilderna ligger i `lager/media/`.
 
 **Provat som stillbilder i filmens skala, med samma tal som i koden:** stopp 1 (svansen bakom stammen, tassarna på strandkanten, i vattnet och med nöten), stopp 2 (huset vitt mellan träden, sedan helt), stopp 3 (halsen bakifrån ur gräset, gåsen och ungarna vid dammen), stopp 4 (bara spegelbilden medan kronorna döljer tornet, sedan båda) och den sovande tvättbjörnen i hålet. **Inte provat:** vägen in, bilderna utifrån, återblicken, och all rörelse.
 
@@ -147,7 +152,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte.**
 
 **Inget flyter på vattnet** (Sanna 27/12, ur 127): hus, träd och saker står på mark, med en strandkant och en skugga. Tornet, träden och häcken har 14–22 px gräs till den långa dammen vid stopp 4 och utifrån, och minst 14 px i slutet. **Kolla på stillbilder före renderingen:** bäcken, gåsens damm, fontänen, den långa dammen inifrån och utifrån, återblicken och hejdå-bilden.
 
-**Mat som står framme ligger på ett fat** (Sanna 27/12): pannkakorna har ett fat, i fönstret, i fikapausen och i återblicken.
+**Mat som står framme ligger på ett fat** (Sanna 27/12): pannkakorna har ett fat, på kioskens disk, i fikapausen och i återblicken.
 
 ## Status
 
@@ -170,7 +175,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte.**
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan, och den långa dammen) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | tvättbjörnen, Vita huset, gåsen, tornet (Washingtonmonumentet) |
-| **Fikapausens saker (3)** | pannkakan (hur det känns), lönnlövet (vad som växer), trädet med hål (var djuren är) |
+| **Fikapausens saker (3)** | pannkakan (hur det känns), skolbussen (vad den gör), raketen (vart den kan flyga) |
 | **Stora ögonblicket** | tornet står en gång till i vattnet, upp och ner. En vindpust blåser bort bilden, och när vattnet blir stilla är den tillbaka |
 | **Kärna** | Vattnet kan visa en sak en gång till |
 | **Barnet övar på** | fyra nya ord, upp och ner, borta och tillbaka, och vitt |
@@ -224,7 +229,7 @@ Planeten, bussen landar, kritan ritar vägen till USA, **Vita huset** poppar på
 | samma bild | 01b *Washington är en stor stad i USA!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Washington?* | svagt swoosh |
-| bussen startar. I ett husfönster står ett fat med en trave pannkakor | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. Husen står tätt på båda sidor. I en kiosk säljer en kaféperson pannkakor | 04 *Nu åker vi!* | `leksakstut-2` |
 
 Inga djur syns här, inget vitt hus och inget torn. Pannkakorna och lönnarna glider förbi utan namn.
 
@@ -241,7 +246,7 @@ Inga djur syns här, inget vitt hus och inget torn. Pannkakorna och lönnarna gl
 | klipp: helbild. Tvättbjörnen tittar upp mot bussen med nöten i tassarna | 10 *Hej då, tvättbjörnen!* | `tvattbjorn-gullig`, `nalle-hejda-1` (−6,3) |
 | tut, parken glider | 11 *Vi åker vidare!* | `leksakstut-2` |
 
-Trädet med hålet finns i bilden hela stoppet men nämns inte, det är fikapausens sak. Tvättbjörnen går på fyra ben, från sidan, och är en ny docka: kanalens tvättbjörn är en tvåbent figur. Tassarna ligger på nöten, inte i den. Nummer 09 är tomt, som i 124.
+Trädet med hålet finns i bilden hela stoppet men nämns inte. Tvättbjörnen går på fyra ben, från sidan, och är en ny docka: kanalens tvättbjörn är en tvåbent figur. Tassarna ligger på nöten, inte i den. Nummer 09 är tomt, som i 124.
 
 ### Stopp 2, Vita huset, `rost-2`
 
@@ -285,16 +290,16 @@ Dammen här är liten och rund. Den långa dammen sparas till stopp 4, och inget
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | pannkakan fylls i | 30 *En pannkaka!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | sirapen rinner sakta ner längs kanten. Nallen slickar sig om munnen | 31 *Pannkakan är varm, med söt sirap på.* | `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar lönnlövet: ett löv med fem spetsar och ett skaft, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| lövet fylls i | 33 *Ett lönnlöv!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| en gyllene droppe samlas på skaftet och faller | 34 *Sirapen kommer från lönnens saft.* | en droppe (`pling`, lågt), `nalle-wow-2` (−8,6) |
-| **ljusblå rullgardin**, kritan ritar trädet: en tjock stam med ett runt hål, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| trädet fylls i | 36 *Ett träd med ett hål!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla tvättbjörnen kryper in i hålet**, lägger sig på sidan med svansen om nosen och blundar | 37 *Här sover tvättbjörnen.* | `tvattbjorn-gullig` (lågt) |
+| **lila rullgardin**, kritan ritar skolbussen: lång, med huv, sex fönster, dörr, rand och två hjul, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| bussen fylls i | 33 *En gul skolbuss!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| barnen tittar upp i fönstren ett efter ett, och bussen skumpar lite | 34 *Den kör barnen till skolan.* | `nalle-wow-2` (−8,6), `leksakstut-4` (−14) |
+| **ljusblå rullgardin**, kritan ritar raketen: spets, runt fönster och tre fenor, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| raketen fylls i | 36 *En raket!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **raketen lyfter lite** med eld och rök, står en stund i luften med månen ovanför och landar igen | 37 *Den kan flyga till månen.* | `pschhh-2`, `sus-1` (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
-Tornet och vattnet varken syns eller nämns i pausen. Ingen gul rullgardin. Tvättbjörnen kryper in genom hålets öppning, inte genom stammen.
+Tornet och vattnet varken syns eller nämns i pausen. Ingen gul rullgardin. Skolbussen har huv, svart rand och svarta hjul, så att den inte liknar nallens buss. Raketen är vit utan flagga och märken.
 
 ### Stopp 4, tornet, det stora ögonblicket, `rost-4`
 
@@ -318,7 +323,7 @@ Tornet står still hela tiden. Det är bara spegelbilden som rör sig. Spegelbil
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Tvättbjörnen.* · 50 *Vita huset.* · 51 *Gåsen.* · 52 *Tornet.* · 53 *Pannkakan.* · 54 *Lönnlövet.* · 55 *Och trädet.*
+48 *Oj, vad mycket vi har sett!* · 49 *Tvättbjörnen.* · 50 *Vita huset.* · 51 *Gåsen.* · 52 *Tornet.* · 53 *Pannkakan.* · 54 *Skolbussen.* · 55 *Och raketen.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -336,7 +341,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-washington/`. 61 rader, 1 958 tecken med taggarna (ca 1 385 utan), räknat som 126, och ungefär 100 s tal. Inspelningskön räknar 2 009 tecken.
 
-Lyssna särskilt på *Washington* (betoning på *Wash*), *Washingtonmonumentet* (ett långt ord, ska inte hackas), *USA* (tre bokstäver, *u-ess-a*) och *lönnlöv*.
+Lyssna särskilt på *Washington* (betoning på *Wash*), *Washingtonmonumentet* (ett långt ord, ska inte hackas), *USA* (tre bokstäver, *u-ess-a*) och *skolbuss*.
 
 ## De sanna sakerna
 
@@ -351,8 +356,8 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 | 19 | kanadagäss bor vid dammarna i parken | parkförvaltningen (NPS), USGS |
 | 20, 21 | gässlingar går och simmar direkt efter kläckningen, och familjen går ofta på rad | Wikipedia om kanadagåsen |
 | 31 | pannkakor äts med lönnsirap | Wikipedia om lönnsirap |
-| 34 | sirapen kokas av lönnens saft, och rödlönn är stadens vanligaste gatuträd | Wikipedia. Gatuträden står i en rapport från USDA som inte gick att öppna (bara sökträff) |
-| 37 | tvättbjörnar sover i ihåliga träd | Pennsylvanias viltmyndighet, parkförvaltningen |
+| 34 | gula skolbussar kör barn till skolan i USA | allmänt känt, inte slaget upp |
+| 37 | raketer har flugit människor till månen (1969) | allmänt känt, inte slaget upp |
 | 41–45 | Washingtonmonumentet heter så på svenska, är en obelisk av vit sten som också kallas torn och har hiss, och speglar sig i den långa dammen | svenska Wikipedia, parkförvaltningen, Wikipedia om dammen |
 
 ## Att göra
@@ -371,9 +376,8 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 - En sann sak vid varje stopp, se tabellen. ✅
 - Tornet och den långa dammen avslöjas inte före stopp 4. Vita huset syns i introt, vid stopp 2 och i slutet. ✅
 - Tvättbjörnen och gåsen har inte varit med i någon tidigare resa eller något tidigare förslag. Ankan är hagens (122). ✅
-- Fikapausens tre saker har glidit förbi utan namn: pannkakorna i fönstret och lönnarna vid vägen in, trädet med hål vid stopp 1. ✅
-- Inga människor, inga flaggor, inga bilar, inga fåglar som flyger, ingen text på husen. ✅
+- Pannkakorna har glidit förbi utan namn, i kiosken vid vägen in. Skolbussen och raketen syns först i fikapausen (Sannas byte 28/12).
+- Inga flaggor, inga bilar utom skolbussen, inga människor utom kafépersonen i kiosken och barnen i skolbussen, inga fåglar som flyger, ingen text på husen. ✅
 - Malin efter handlingen: 07 kommer 0,6 s in, 20 när den tredje ungen är framme, 21 efter det tredje plumset, 44 en sekund in i vindpusten. ✅
-- Sover liggande: den lilla tvättbjörnen ligger på sidan och blundar. ✅
-- Namnen: tvättbjörnen fem gånger med fikapausen (06, 07, 10, 37, 49), tornet sex (41, 43, 45, 46, 52 och hela namnet i 42). ✅
+- Namnen: tvättbjörnen fyra gånger (06, 07, 10, 49), tornet sex (41, 43, 45, 46, 52 och hela namnet i 42). ✅
 - Inget går genom något: täta bilder (6/s) av tvättbjörnen runt stammen, tassarna i vattnet och ungarna som plumsar i, och spegelbilden mot dammens kant, 27/12. ✅ Det som inte är kollat står i LÄGE.

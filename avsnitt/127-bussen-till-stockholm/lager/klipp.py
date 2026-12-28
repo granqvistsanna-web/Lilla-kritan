@@ -72,5 +72,9 @@ def gren():
     # lövklungan ur variant 1 (rund runt om), grenen ur variant 2 (rak). Bäverns pinne är samma gren
     lager('11-gren-b.jpeg', 17, ['gren', 'lov'], hal=60, kontur=5); lager('11-gren.jpeg', 10, ['gren', 'lov-b'], hal=60, kontur=3); (H / 'lov-b.png').unlink(); Image.open(H / 'gren.png').save(H / 'gnaggren.png', optimize=True)
 @ark
-def taget(): lager('12-taget.jpeg', 17, ['tag'], kontur=4)          # tunnelbanetåget i fikapausen och återblicken, i stället för hyddan (Sanna 27/12: "Tunnelbanetåget")
+def taget(): lager('15-taget-stort.jpeg', 17, ['tag'], kontur=4)          # tunnelbanetåget i fikapausen och återblicken: större och mer detaljerat (Sanna 28/12), originalet 12-taget.jpeg är det gamla
+@ark
+def gamlastan(): lager('13-gamlastan.jpeg', 13, ['gamlastan'], kontur=5); rosa('gamlastan')          # andra husraden, med kyrktornet: staden är sammanhängande på två djup (Sanna 28/12). Låg gräns: kyrkan är gräddvit
+@ark
+def dalahast(): lager('14-dalahast.jpeg', 17, ['dalahast'], hal=300, kontur=4)          # fikapausens dalahäst i stället för smultronen (Sanna 28/12)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

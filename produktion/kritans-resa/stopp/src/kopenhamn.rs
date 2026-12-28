@@ -194,13 +194,13 @@ pub fn i_fonstret_av<'a>(person: Option<Bild>, id: &str, t: f64, x: f64, y: f64,
 /// kafékvinnan bakom en disk: vinkar och blinkar. fönstret (vänster, topp, höger, disken) och hon (vänster, topp, skala) i samma px (136 har henne i en annan kiosk)
 pub fn kvinnan<'a>(id: &str, t: f64, [v, topp, ho, disk]: [f64; 4], [kx, ky, s]: [f64; 3], liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { kvinnan_av(None, id, t, [v, topp, ho, disk], [kx, ky, s], liten, ctx) }
 #[allow(clippy::too_many_arguments)]
-fn kvinnan_av<'a>(person: Option<Bild>, id: &str, t: f64, [v, topp, ho, disk]: [f64; 4], [kx, ky, s]: [f64; 3], liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+pub fn kvinnan_av<'a>(person: Option<Bild>, id: &str, t: f64, [v, topp, ho, disk]: [f64; 4], [kx, ky, s]: [f64; 3], liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let (kvinna, arm) = if liten { (KVINNA_LITEN, [OVERARM_LITEN, UNDERARM_LITEN, OVERARM_FYLL_LITEN]) } else { (KVINNA, [OVERARM, UNDERARM, OVERARM_FYLL]) };
     let kvinna = person.unwrap_or(kvinna);
     let bild = |(fil, _): Bild, x: f64, y: f64, w: f64, h: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />)).into() };
-        // i bildens egna px (779 × 1556): axeln (655, 872), ögonen (365, 471) och (564, 471). 6 s i taget: armen upp, tre vinkningar, ner igen.
+        // i bildens egna px (779 × 1556): axeln (655, 872), ögonen (365, 471) och (564, 471). 6 s i taget: armen upp, tre vinkningar, ner igen. t över 1000: armen hänger still, bara blinkningarna (se tokyo::kiosken, en vinkning)
         // vinkningen kommer från armbågen: överarmen rör sig lite, underarmen svänger mer och följer efter (Sanna 27/12: "add elbows rig to her"). Armen i sina px (235 × 934): axeln (117, 803), armbågen (127, 520)
-        let u = t.rem_euclid(6.); let vag = |d: f64| (TAU * (u - 1.2 - d) / 1.1).sin();
+        let u = if t > 1000. { 0. } else { t.rem_euclid(6.) }; let vag = |d: f64| (TAU * (u - 1.2 - d) / 1.1).sin();
         // på väg upp och ner är armbågen böjd, så att handen går nära kroppen och stannar innanför fönstret
         let a = mjuk(u - 0.3) - mjuk(u - 4.2); let b = mjuk(u - 0.1) - mjuk(u - 4.5);
         let axel = 173. - 122. * a + 2.5 * a * vag(0.); let armb = 3. - 39. * b - 225. * a * (1. - a) + 13. * a * vag(0.14);

@@ -17,6 +17,14 @@ Sanna om alla resor: *"transition from outside window bus in the beginning, the 
    - **Bilden:** lika rik som resten av filmen, med skugga, ljus och material, och maten på ett fat. Exakt samma form som teckningen.
    - **Prov:** visa bara teckningen, utan färg och text. Kan man inte säga vad det är ritas den om.
 
+**Kontrollera också (Sannas noter på 128 och 130, 28/12 eftermiddag):**
+- **Kiosken stör inte första bilden.** Den står inte bakom bussen när vi ser den utifrån. Den kommer längre till höger eller senare i resan, och personen vinkar **en** gång, när den är väl synlig (*"a bit distracting in this intro … just wave once when in view"*).
+- **Maten ligger på fat.** Munken, kringlan och kakan ligger ner på fatet, de står inte på högkant på disken.
+- **Träden i högst två djup under åkturen**, och allt i samma djup rör sig lika fort (*"too many trees moving in different levels"*). Ett större, närmare träd ligger alltid helt framför de mindre bakom, aldrig genomskinligt. Ett träd åker ut ur bild i samma fart som marken det står på, det försvinner inte plötsligt.
+- **Husraden har inga synliga skarvar:** samma takhöjd, marklinje och ljus där två bitar möts, och ingen glipa mitt i raden.
+- **Luftledningar är svaga:** tunna och ljusa mot himlen, och de går alltid mellan stolpar.
+- **Vatten är lågt i mixen**, och en fontän har en skål som är bred nog för strålarna.
+
 ## Nytt 27/12: nallen härmar inte, och ett fordon i bakgrunden
 
 Sanna 27/12: *"skip the part where like nallen gungar med. nalle can react but only where it makes sense"* och *"kritans resa bondgård video has a tractor, that is really fun. maybe more kritans resa can have a fordon where it suits"*. Gäller alla nya resor och går före det som står i äldre avsnitt och i tabellerna i planen.

@@ -67,4 +67,8 @@ def gren(): klipp('10-gren.jpeg', 22, ['gren'], 5, 700); avgrona('gren')
 def lyktor(): klipp('11-lyktor.jpeg', 26, ['rod-lykta', 'rod-lykta-oval'], 6, 300); avvita('rod-lykta', 'rod-lykta-oval')
 @ark
 def fika(): klipp('12-fika.jpeg', 22, ['risboll', 'tall-fika', 'bro-fika'], 5, 700); [avgrona(n, lambda a: (a[..., 2] > a[..., 0] + 6) & (a[..., 2] > 120)) for n in ('risboll', 'tall-fika', 'bro-fika')]
+@ark
+def krav():
+    """28/12, Sannas fyra krav: kiosken, höghusen långt bort, solfjädern, risbollen på fat och den nya bron"""
+    klipp('14-kiosk.jpeg', 24, ['kiosk'], 5); klipp('15-langhus.jpeg', 22, ['langhus'], 5); klipp('16-fika.jpeg', 24, ['solfjader', 'risboll'], 5, 250); klipp('17-bro.jpeg', 24, ['bro-fika'], 5, 250)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

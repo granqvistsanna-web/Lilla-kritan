@@ -7,7 +7,7 @@ Allt som hör till Köpenhamn är nytt. Bilderna är gjorda i Flow, Nano Banana 
 | 1 | Djur, förlaga | måsen i profil åt vänster | `kritans-resa-kopenhamn-mas` 1 | ☑ v2. Delarna ligger så fritt att dockan är klippt direkt ur förlagan, utan dockark |
 | 2 | Djur, förlaga och dockark | svanen i profil åt vänster, simmande: kropp, hals med huvud, vinge | `kritans-resa-kopenhamn-djur` 2, `kritans-resa-kopenhamn-svan` 1 | ☑ förlaga v1, dockark v2 (rundad bringa under halsen) |
 | 3 | Djur, en bild | två grå svanungar till ryggen | `kritans-resa-kopenhamn-svan` 3 | ☑ v1 |
-| 4 | Fikapausen | svanen som vilar med näbben under vingen, till boet | `kritans-resa-kopenhamn-svan` 2 | ☑ v1 (utan inritat öga). De vita kanterna inne i svanen är borttagna, och vingen är lite större (`vinge_over` i `dockor/bygg.py`) |
+| 4 | Fikapausen (borttagen 28/12, väderkvarnen i stället) | svanen som vilar med näbben under vingen, till boet | `kritans-resa-kopenhamn-svan` 2 | ☑ v1 (utan inritat öga). De vita kanterna inne i svanen är borttagna, och vingen är lite större (`vinge_over` i `dockor/bygg.py`) |
 | 5 | Bakgrund | ljus sommarhimmel, trädrand och blågrått vatten. Speglas skarvfritt | `kritans-resa-kopenhamn-lager` 1 | ☑ v2 |
 | 6 | Lager | röda tegelhus med gröna koppartak, också blekta långt bort | `kritans-resa-kopenhamn-lager` 2 | ☑ v2 |
 | 7 | Lager | bageriet med markis och fönster | `kritans-resa-kopenhamn-lager` 3 | ☑ v1. Fatet med wienerbrödet (nr 14) är inlagt i fönstret |
@@ -17,7 +17,7 @@ Allt som hör till Köpenhamn är nytt. Bilderna är gjorda i Flow, Nano Banana 
 | 11 | Bron | brohalvan, brotornet, bommen | `kritans-resa-kopenhamn-lager` 7 | ☑ v2 |
 | 12 | Bron, vägen in | segelbåten med hög mast och hoprullat segel, träbåten vid kajen | `kritans-resa-kopenhamn-lager` 8 | ☑ v1 |
 | 13 | Slutet och introt | de färgade husen vid vattnet. Introts ikon är de fyra första | `kritans-resa-kopenhamn-lager` 9 | ☑ v2 |
-| 14 | Fikapausen | wienerbrödet, prästkragen, fatet | `kritans-resa-kopenhamn-lager` 10 | ☑ v2 |
+| 14 | Fikapausen (ersatt av 23 och 24, 28/12) | wienerbrödet, prästkragen, fatet | `kritans-resa-kopenhamn-lager` 10 | ☑ v2 |
 | 15 | Kod | tegelmuren, cykelstället, pollaren, masken, hålet, smulorna, kajen, krusningarna | | `lager/klipp.py`, `stopp/src/kopenhamn.rs` |
 | 16 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt | | |
 | 17 | Miniatyr | svanen stor med en unge på ryggen | | ☐ inte gjord (görs efter att filmen är godkänd) |
@@ -26,6 +26,9 @@ Allt som hör till Köpenhamn är nytt. Bilderna är gjorda i Flow, Nano Banana 
 | 20 | Figur | kafékvinnan: kroppen och den vinkande armen. Stilreferens tandläkaren (doktorn B), men en ny person | `kritans-resa-kopenhamn-kafe` 1 | ☑ v1 (`13-kafekvinna.jpeg`). Godkänd av Sanna 27/12. Den vinkande armen är delad i armbågen |
 | 21 | Lager | bageriet omritat med större fönster, tomt (ersätter nr 7) | `kritans-resa-kopenhamn-kiosk` 1 | ☑ v1 (`14-kiosk.jpeg`) |
 | 22 | Lager | kanalens lilla gula motorbåt, utan mast (Sanna 27/12) | `kritans-resa-kopenhamn-kanalbat` 1 | ☑ v1 (`15-kanalbat.jpeg`) |
+| 23 | Fikapausen | wienerbrödet med vikta hörn, röd sylt och vit glasyr (Sannas fyra krav 28/12) | `kritans-resa-kopenhamn-fika2` 1 | ☑ v1 (`16-wienerbrod.jpeg`). Ligger på ett fat som `lager/fika.py` ritar |
+| 24 | Fikapausen | prästkragen med tolv tydliga blad | `kritans-resa-kopenhamn-fika2` 2 | ☑ v1 (`17-prastkrage.jpeg`) |
+| 25 | Fikapausen och återblicken | väderkvarnen: huset och vingarna var för sig, så att vingarna kan snurra. Sanna valde väderkvarnen 28/12 | `kritans-resa-kopenhamn-fika2` 3 | ☑ v1 (`18-kvarn.jpeg`), klipps i `lager/fika.py` |
 
 ## Prompterna
 
@@ -153,4 +156,24 @@ Redraw exactly the same little brick bakery shop as in the reference: same soft 
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Draw a different boat: exactly one single small friendly old wooden motor boat for layering in a toddler picture book, completely inside the picture, seen exactly straight from the side, with the front pointing right and a level flat underside. A short, round, chubby wooden hull painted warm sunny yellow with one cream white stripe along the top edge and two or three long soft plank lines. A small, chubby wooden wheelhouse in warm honey wood standing in the middle of the boat, with two big simple rounded windows with calm dusty blue glass and a gently rounded roof in soft rust red. One very short chubby chimney pipe in dark green behind the wheelhouse. The boat is clearly wider than it is tall. NO mast, no sail, no boom. The boat is empty. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no flags, no ropes, no oars, no fenders, no water, no waves, no smoke, no shadow, no animals, no people, no faces, no text, no numbers. Plain light pink background, nothing else in the picture.
+```
+
+### 23–25. Fikapausens saker, omritade 28/12
+
+`kritans-resa-kopenhamn-fika2/scene-01`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Draw one single object, very large, centered and completely inside the picture, for a toddler picture book: one classic Danish pastry (spandauer), seen from slightly above and in front. A plump, soft, square golden brown pastry with rounded corners, its four corners folded in toward the middle so that four clear, big, pointed flaps with visible flaky layered edges meet around one big round pool of shiny bright red strawberry jam in the middle. Three thick, simple, bright white icing stripes run zigzag across the pastry on both sides of the jam. One small soft white highlight on the jam. Large simple shapes, few details. NO outlines, no dark contour lines, no white rim, no plate, no ground, no shadow, no face, no text. Plain flat light blue background.
+```
+
+`kritans-resa-kopenhamn-fika2/scene-02`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain. Draw one single object, very large, centered and completely inside the picture, for a toddler picture book: one big oxeye daisy (marguerite), the flower seen exactly straight from the front. One big, round, warm yellow center with a slightly darker lower edge, and exactly twelve long, clearly separated, rounded cream white petals around it like the rays of a sun, each petal a distinct long oval with a narrow gap of background visible between it and the next petal, and one soft light grey shade line along the middle of every petal. One straight, thick, green stem, and low on the stem two big simple green leaves with soft toothed edges, one to the left and one to the right, each with one lighter vein along the middle. Large simple shapes, few details. NO outlines, no dark contour lines, no white rim, no pot, no grass, no ground, no shadow, no face, no text. Plain flat light blue background.
+```
+
+`kritans-resa-kopenhamn-fika2/scene-03`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain light blue background. Draw a sheet with exactly two separate things for layering in a toddler picture book, side by side, well apart, not touching, both completely inside the picture. 1) left: the building of one old Danish smock windmill WITHOUT any sails, seen exactly straight from the front: a low, wide, round base of warm red brick with one dark green rounded door in the middle, above it a simple wooden gallery balcony with a white railing all the way around, above that a tall tapering eight-sided tower covered in dark warm brown wooden shingles with two small white-framed windows above each other, and on top a rounded cap like an upturned boat in soft green copper. There are no sails, no blades and no cross on this building, only one small round wooden hub in the middle of the cap. 2) right: only the four sails of the same windmill, alone, seen exactly straight from the front, as one big symmetrical X-shaped cross: four long, equal, straight cream white wooden sails at right angles to each other, each a long narrow rectangle with a simple lattice of a few wide squares, joined in the middle by one round brown wooden hub. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no grass, no shadow, no flags, no animals, no people, no faces, no text.
 ```

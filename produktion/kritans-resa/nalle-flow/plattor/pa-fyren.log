@@ -5,15 +5,15 @@ rendering 958 frames
 stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 96/958 (10%) 5.8s
-frames 192/958 (20%) 6.6s
-frames 288/958 (30%) 7.7s
-frames 384/958 (40%) 8.4s
-frames 479/958 (50%) 8.9s
-frames 575/958 (60%) 9.7s
-frames 671/958 (70%) 10.4s
-frames 767/958 (80%) 11.6s
-frames 863/958 (90%) 13.2s
-frames 958/958 (100%) 15.0s
-wrote film/kapstaden-fyren-snabb.mp4 in 16.2s
-film/kapstaden-fyren-snabb.mp4 frames 0..958 (0.00s..31.93s) 960x540 in 16.2s
+frames 96/958 (10%) 2.6s
+frames 192/958 (20%) 3.8s
+frames 288/958 (30%) 4.6s
+frames 384/958 (40%) 5.5s
+frames 479/958 (50%) 6.3s
+frames 575/958 (60%) 7.4s
+frames 671/958 (70%) 8.1s
+frames 767/958 (80%) 8.8s
+frames 863/958 (90%) 9.6s
+frames 958/958 (100%) 11.6s
+wrote film/kapstaden-fyren-snabb.mp4 in 12.4s
+film/kapstaden-fyren-snabb.mp4 frames 0..958 (0.00s..31.93s) 960x540 in 12.4s

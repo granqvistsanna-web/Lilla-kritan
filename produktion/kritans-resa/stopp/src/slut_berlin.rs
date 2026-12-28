@@ -45,8 +45,8 @@ const LUCKA: f64 = 0.64;
 const Z_TORN: f32 = -1.2;
 const TORN_M: f64 = 0.76;
 const FORE: [f64; 2] = [0.27, 0.15];
-/// munken och kringlan står på bodens disk, tornet bakom husen till höger om boden
-const ORD_X: [f64; 7] = [1290., 1310., 1330., 1290., 1530., 1720., 1180.];
+/// munken och kringlan står på bodens disk, tornet bakom husen till vänster om boden
+const ORD_X: [f64; 7] = [1290., 1310., 1330., 1290., 1530., 925., 1180.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 800.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
@@ -138,7 +138,7 @@ impl SlutBerlin {
         let st: Vec<Svgr<'a>> = (-1..9).map(|i| 0.55 + 0.97 * i as f64).filter(|x| (x - port).abs() > 0.62).filter_map(|x| { let (sx, sy, m) = self.plats(k, x, z); if !(-60. ..1980.).contains(&sx) { return None; } let (_, _, ms) = self.plats(k, x, Z_SPAR); let ty = self.ute.px(k, vec3(x as f32, hojd as f32, Z_SPAR))[1]; let b = 0.0085 * m; let topp = ty - 0.018 * ms;
             Some(fframes::svgr!(<g>{skugga(sx, sy, 0.014 * m, 0.8)}<rect x={sx - b / 2.} y={topp} width={b} height={sy - topp} rx={0.4 * b} fill="#4F6B62" /><rect x={sx - b / 2.} y={topp} width={0.38 * b} height={sy - topp} rx={0.19 * b} fill="#6F8C82" /><circle cx={sx} cy={topp} r={0.75 * b} fill="#4F6B62" /><rect x={sx - 0.8 * b} y={ty - 0.65 * b} width={1.6 * b} height={1.3 * b} rx={0.4 * b} fill="#D9D3C4" /></g>)) }).collect();
         let y = self.ute.px(k, vec3(0., hojd as f32, Z_SPAR))[1]; let (_, _, m) = self.plats(k, 0., Z_SPAR);
-        fframes::svgr!(<g>{st}<rect x="-20" y={y - 0.0014 * m} width="1960" height={0.0028 * m} fill="#5B6670" /></g>)
+        fframes::svgr!(<g>{st}<rect x="-20" y={y - 0.0008 * m} width="1960" height={0.0016 * m} fill="#8E9AA3" opacity="0.7" /></g>)
     }
     /// stenbjörnen med lindbladet på huvudet: h px, foten i (0, 0)
     fn bjorn<'a>(hp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let w = hp * STENBJORN.1; fframes::svgr!(<g>{bild(STENBJORN_LITEN, 0., 0., hp, false, ctx)}{blad_ligger((BJORN_TOPP[0] - 0.5) * w, -(1. - BJORN_TOPP[1]) * hp, hp * BLAD_H / 430., 0., 0., ctx)}</g>) }
@@ -151,9 +151,9 @@ impl SlutBerlin {
         fframes::svgr!(<g>{self.sak_ord(1, t, k, Z_SPAR, VAGN_M, SPARVAGN.1, 0., 0., "url(#vagnkontur)", vagn)}
             {runt(LYKTA, 0, -0.3, 0.42)}{runt(LIND, 0, 0.12, 0.44)}{self.djuret(0, t, k, self.x[0], Z, ctx)}
             {runt(EK, 2, 0.16, 0.46)}{self.djuret(1, t, k, self.x[2], Z, ctx)}{runt(LOVHOG, 2, -0.17, 0.05)}
-            {self.sak_ord(3, t, k, Z, BJORN_M, STENBJORN.1, 0.5, 0., "none", |hp| Self::bjorn(hp, ctx))}{runt(LIND, 3, 0.26, 0.44)}
-            {self.boden(t, k, ctx)}{self.sak_ord(4, t, k, Z, DISK_H * BOD_M, MUNK_LITEN.1, 0., BOD_M * (1. - DISK[1]), "none", |hp| bild(MUNK_LITEN, 0., 0., hp, false, ctx))}
-            {self.sak_ord(6, t, k, Z, DISK_H * BOD_M, KRINGLA_LITEN.1, 0., BOD_M * (1. - KRINGLA_DISK[1]), "none", |hp| bild(KRINGLA_LITEN, 0., 0., hp, false, ctx))}{runt(LYKTA, 6, 0.62, 0.42)}</g>)
+            {self.sak_ord(3, t, k, Z, BJORN_M, STENBJORN.1, 0.5, 0., "none", |hp| Self::bjorn(hp, ctx))}
+            {self.boden(t, k, ctx)}{self.sak_ord(4, t, k, Z, FAT_B * BOD_M / MUNK_LITEN.1, MUNK_LITEN.1, 0., BOD_M * (1. - DISK[1]), "none", |hp| bild(MUNK_LITEN, 0., 0., hp, false, ctx))}
+            {self.sak_ord(6, t, k, Z, FAT_B * BOD_M / KRINGLA_LITEN.1, KRINGLA_LITEN.1, 0., BOD_M * (1. - KRINGLA_DISK[1]), "none", |hp| bild(KRINGLA_LITEN, 0., 0., hp, false, ctx))}</g>)
     }
     /// framme: porten på sin platta, och i hejdå-bilden djuren, spårvagnen och björnen
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

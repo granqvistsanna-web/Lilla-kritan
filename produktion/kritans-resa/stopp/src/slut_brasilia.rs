@@ -1,6 +1,6 @@
 //! 131 Bussen till Brasilia, slutet (STOPP=slut-brasilia): återblicken, framme vid katedralen och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
-//! Katedralen står långt bort hela vägen och kommer närmare. Tiderna skrivs av TIDER=<mapp> till slut-brasilia.json. Replikernas längder: brasilia_rader.rs.
-use crate::{blink, brasilia::{bild, bron, fagel, katedral, stall, vila, vitthus, Djur, BG_FAS, KAPYBARAN, TUKANEN}, brasilia_matt::*, brasilia_rader::*, bump, gulkrita, mjuk, paris::{defs, dis, skugga, slag, Pose}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+//! Katedralen står bakom husraderna hela vägen och kommer närmare (Sanna 28/12: en riktig stad i återblicken och på slutplatsen). Tiderna skrivs av TIDER=<mapp> till slut-brasilia.json. Replikernas längder: brasilia_rader.rs.
+use crate::{blink, brasilia::{bild, bron, fagel, katedral, kiosken, stall, vila, Djur, BG_FAS, KAPYBARAN, PA_DISKEN, TUKANEN}, brasilia_matt::*, brasilia_rader::*, bump, gulkrita, mjuk, paris::{defs, dis, skugga, slag, Pose}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// tukanen, katedralen, bron, kapybaran, ostbrödet, mangon, sjön: 2,15 s emellan
+/// tukanen, katedralen, bron, kapybaran, ostbrödet, fotbollen, sjön: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
 /// bussen stannar vid katedralen strax efter sjön
@@ -41,12 +41,19 @@ const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): tukanen, kapybaran. Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.15, 0.235];
 /// hejdå-bilden: x från bussen (m): tukanen i trädet, kapybaran med fåglarna
-const VID: [f64; 2] = [-0.45, 0.62];
+const VID: [f64; 2] = [-0.45, 0.80];
 /// grenen tukanen sitter på, trädets höjd och hur långt till höger om tukanen det står
 const GREN_M: f64 = 0.17;
 const TRAD_M: [f64; 2] = [0.5, 0.17];
 /// katedralen i bakgrunden: höjden i bild (px) när bussen åker och när den är framme
-const KAT_PX: [f64; 2] = [130., 430.];
+const KAT_PX: [f64; 2] = [330., 440.];
+/// husraderna (z, husens höjd i m): den främre på en ljus trottoar, den bortre högre och i dis
+const RAD_FRAM: (f32, f64) = (-0.77, 0.245);
+const RAD_BAK: (f32, f64) = (-1.0, 0.31);
+/// luckorna i raderna, i bildens px: gatan där katedralen syns på sitt ord, och torget där den står när bussen är framme
+const LUCKOR: [[f64; 2]; 2] = [[1440., 1860.], [1130., 1650.]];
+/// kioskens höjd (m)
+const KIOSK_M: f64 = 0.4;
 /// var horisonten ligger i bild (bakgrundens trädrand)
 const HOR: f64 = 687.;
 
@@ -79,26 +86,38 @@ impl SlutBrasilia {
     /// foten på marken i bild och px per meter där
     fn plats(&self, k: Vec3, x: f64, z: f32) -> (f64, f64, f64) { let p = self.ute.px(k, vec3(x as f32, 0., z)); (p[0], p[1], self.ute.f as f64 / (k.z - z) as f64) }
     /// katedralen (x, fot, höjd) i helbildens px: närmar sig med vägen, geometriskt som något man åker mot
-    fn kat_px(t: f64) -> [f64; 3] { let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.); let v = u.powf(1.6); [if t >= K_HEL { 1190. } else { 1660. - 270. * u.powi(4) }, HOR + 4. + 26. * v, KAT_PX[0] * (KAT_PX[1] / KAT_PX[0]).powf(v)] }
+    fn kat_px(t: f64) -> [f64; 3] { let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.); let v = u.powf(1.6); [if t >= K_HEL { 1268. } else { 1660. - 270. * u.powi(4) }, HOR + 6. + 24. * v, if t >= K_HEL { 0.86 } else { 1. } * KAT_PX[0] * (KAT_PX[1] / KAT_PX[0]).powf(v)] }
     /// glaset: tänds på ordet, lyser när bussen är framme, och glittrar till på "Hej då, Brasilia!"
     fn ljus(t: f64) -> [f64; 3] { [0., 0.18, 0.36].map(|d| (0.9 * bump(t, ORD[1] + d, 1.3) + 0.6 * mjuk((t - T_FRAMME - d) / 0.5) + 0.4 * bump(t, T_NICK + d, 1.1)).min(1.)) }
-    /// himlen och den röda jorden som i vägen in, med katedralen, och husen vid horisonten
-    fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    /// himlen och den röda jorden som i vägen in, och katedralen för sig (husen ligger mellan dem eller framför, se render_frame)
+    fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> [Svgr<'a>; 2] {
         let (d0, d) = (K0[2] + 14., k.z + 14.); let (s, dy) = ((d0 / d).max(1.) as f64, (self.ute.f * (k.y - K0[1]) / d) as f64);
         let b = 2160.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b);
         let plattor: Vec<Svgr<'a>> = ctx.get_image("brasilia.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        let langt: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let (h, w) = (70., 70. * HUS_LANGT.1); let x = (300. + 1080. * i as f64 - bx).rem_euclid(4320.) - 500.;
-            ctx.get_image(HUS_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" />)) }).collect();
-        // vita moln långt bort, och bron på sjön vid horisonten i hejdå-bilden
+        // vita moln långt bort
         let moln: Vec<Svgr<'a>> = [(300., 330., 120., MOLN1), (1500., 240., 90., MOLN2), (2700., 360., 80., MOLN3), (3700., 280., 110., MOLN1)].iter().map(|&(x, y, h, b)| bild(b, (x - bx * 0.6 - 4. * t).rem_euclid(4320.) - 600., y, h, false, ctx)).collect();
-        let fjarran = if (K_HEL..K_NALLE).contains(&t) { fframes::svgr!(<g><ellipse cx="330" cy={HOR + 16.} rx="330" ry="15" fill="#F0D9AE" /><ellipse cx="330" cy={HOR + 13.} rx="318" ry="12" fill="#74C0E4" />{bron("bro-langt", 200., HOR + 17., 126., 129., true, ctx)}</g>) } else { Svgr::empty() };
         let [tx, ty, th] = Self::kat_px(t); let g = gul(1, t, 1.); let pop = 1. + 0.05 * bump(t, ORD[1] - 0.25, 0.45); let lj = Self::ljus(t); let kat = |id: &str| katedral(id, tx, ty, th, lj, true, ctx);
         // långt bort ligger det i dis, som husen vid horisonten, och klarnar när bussen kommer närmare
         let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.);
         let kontur = if g[0] > 0. && t < T_TUT { gulkrita::kontur("brasilia-ord1", vec![kat("kat-g")], g[0], 12., [tx, ty - th / 2.], [tx - 0.7 * th - 30., ty - th - 30., 1.4 * th + 60., th + 60.]) } else { Svgr::empty() };
-        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{dis("tdis", 0.42 * (1. - u) + 0.06)}{plattor}{langt}{moln}{skugga(tx, ty, 0.42 * th * KATEDRAL.1, 0.8)}<g transform={format!("translate({tx:.1} {ty:.1}) scale({pop:.4}) translate({:.1} {:.1})", -tx, -ty)}>{kontur}<g filter="url(#tdis)">{kat("kat-slut")}</g></g>{fjarran}</g>)
+        let tr = format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy);
+        [fframes::svgr!(<g transform={tr.clone()}>{plattor}{moln}</g>),
+         fframes::svgr!(<g transform={tr}>{dis("tdis", 0.16 * (1. - u) + 0.04)}{skugga(tx, ty, 0.42 * th * KATEDRAL.1, 0.8)}<g transform={format!("translate({tx:.1} {ty:.1}) scale({pop:.4}) translate({:.1} {:.1})", -tx, -ty)}>{kontur}<g filter="url(#tdis)">{kat("kat-slut")}</g></g></g>)]
+    }
+    /// staden: två husrader på varsitt djup, från återblickens början till förbi torget, med en gata och ett torg mellan husen. Husen dras ut lite så att varje kvarter går jämnt upp
+    fn staden<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let f = self.ute.f as f64; let lucka = |z: f32, i: usize| { let kx = kam_x([ORD[1] + 0.35, SLUT][i]); LUCKOR[i].map(|px| kx + (px - 960.) * (K0[2] - z) as f64 / f) };
+        let rad = |(z, h): (f32, f64), b: Bild, fas: f64| -> Svgr<'a> {
+            let ([a0, a1], [b0, b1]) = (lucka(z, 0), lucka(z, 1)); let w = h * b.1; let v: Vec<Svgr<'a>> = [(a0 - 3. * w, a0, 3.), (a1, b0, ((b0 - a1) / w).round().max(1.)), (b1, b1 + 3. * w, 3.)].iter().flat_map(|&(x0, x1, n)| (0..n as usize).map(move |i| (x0 + (x1 - x0) * i as f64 / n, (x1 - x0) / n)))
+                .filter_map(|(x, w)| { let (sx, sy, m) = self.plats(k, x, z); if sx > 1960. || sx + w * m < -40. { return None; } ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={sx} y={sy - h * m} width={w * m / 0.973 + fas} height={h * m} preserveAspectRatio="none" />)) }).collect();
+            fframes::svgr!(<g>{v}</g>) };
+        let (_, y, m) = self.plats(k, 0., RAD_FRAM.0); let s = m / 1000.;
+        // träden står på trottoaren framför skarvarna mellan husen
+        let [_, a1] = lucka(RAD_FRAM.0, 0); let trad: Vec<Svgr<'a>> = [(-1.9, GULTRAD), (-1.02, MANGOTRAD), (0.08, MANGOTRAD), (0.95, GULTRAD), (1.85, MANGOTRAD), (3.45, MANGOTRAD), (4.3, GULTRAD)].iter().map(|&(dx, b)| self.sak(t, k, b, a1 + dx, RAD_FRAM.0 + 0.03, 0.27, false, ctx)).collect();
+        let trottoar = fframes::svgr!(<g><rect x="-20" y={y - 5. * s} width="1960" height={26. * s} fill="#EFE3D2" /><rect x="-20" y={y + 15. * s} width="1960" height={8. * s} fill="#CDB49C" /><rect x="-20" y={y + 23. * s} width="1960" height={12. * s} fill="#7A3B22" opacity="0.18" /></g>);
+        fframes::svgr!(<g>{rad(RAD_BAK, HUS_BAK, 1.)}{trottoar}{rad(RAD_FRAM, HUS, 1.)}{trad}</g>)
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, ctx) }
@@ -143,15 +162,16 @@ impl SlutBrasilia {
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
         let b0 = |b: Bild, hp: f64| -> Svgr<'a> { ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * b.1 / 2.} y={-hp} width={hp * b.1} height={hp} preserveAspectRatio="none" />)).into() };
-        // vattnet under bron, och huset med fönstret där brödet står
+        // vattnet under bron, kiosken där brödet säljs, och gräsmattan bollen ligger på
         let (vx, vy, m) = self.plats(k, self.x[2], Z); let vatten = fframes::svgr!(<g><ellipse cx={vx} cy={vy + 5.} rx={0.275 * m} ry={0.021 * m} fill="#F0D9AE" /><ellipse cx={vx} cy={vy + 2.} rx={0.264 * m} ry={0.017 * m} fill="#74C0E4" /></g>);
-        let (hx, hy, hm) = self.plats(k, self.x[4], Z - 0.03);
+        let kioskx = self.x[4] - (PA_DISKEN[0] - 0.5) * KIOSK_M * KIOSK.1; let (hx, hy, hm) = self.plats(k, kioskx, Z);
+        let (gx, gy, gm) = self.plats(k, self.x[5], Z); let gras = fframes::svgr!(<g><ellipse cx={gx + 0.03 * gm} cy={gy + 4.} rx={0.235 * gm} ry={0.024 * gm} fill="#6E9B45" /><ellipse cx={gx + 0.03 * gm} cy={gy + 1.} rx={0.228 * gm} ry={0.021 * gm} fill="#8FB95A" />{bild(GRASLAG, gx + 0.17 * gm, gy + 2., 0.05 * gm, false, ctx)}{bild(GRASLAG, gx - 0.13 * gm, gy - 2., 0.036 * gm, true, ctx)}</g>);
         fframes::svgr!(<g>{runt(SAVTRAD, 1, -0.1, 0.3)}{runt(PALM, 3, -0.27, 0.42)}
             {self.tukanen(t, k, self.x[0], ctx)}{vatten}
             {self.sak_ord(2, t, k, 0.075, 6.2, 0., 0., |hp| bron("bro-ord", -0.99 * hp * BAGE.1, 0., hp * BAGE.1, 0.99 * hp * BAGE.1, true, ctx))}
             {self.kapybaran(t, k, self.x[3], ctx)}
-            {vitthus(hx, hy, 0.36 * hm, 0.4 * hm)}{bild(FONSTER, hx, hy - 0.07 * hm, 0.27 * hm, false, ctx)}{self.sak_ord(4, t, k, 0.085, BROD_LITEN.1, 0., 0.07 + BRADA * 0.27, |hp| fframes::svgr!(<g><ellipse cx="0" cy={-0.02 * hp} rx={0.78 * hp} ry={0.13 * hp} fill="#5FA9D6" /><ellipse cx="0" cy={-0.06 * hp} rx={0.72 * hp} ry={0.1 * hp} fill="#FFFDF6" /><g transform={format!("translate(0 {:.2})", -0.05 * hp)}>{b0(BROD_LITEN, hp)}</g></g>))}
-            {runt(MANGOTRAD, 5, 0.03, 0.44)}{self.sak_ord(5, t, k, 0.105, MANGO_LITEN.1, 0., 0.14, |hp| b0(MANGO_LITEN, hp))}
+            {kiosken("br-slutkiosk", (t - 9.6).clamp(0., 5.99), hx, hy, KIOSK_M * hm, false, ctx)}{self.sak_ord(4, t, k, 0.082, BROD_LITEN.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| fframes::svgr!(<g><ellipse cx="0" cy={-0.02 * hp} rx={0.78 * hp} ry={0.13 * hp} fill="#5FA9D6" /><ellipse cx="0" cy={-0.06 * hp} rx={0.72 * hp} ry={0.1 * hp} fill="#FFFDF6" /><g transform={format!("translate(0 {:.2})", -0.05 * hp)}>{b0(BROD_LITEN, hp)}</g></g>))}
+            {gras}{self.sak_ord(5, t, k, 0.115, BOLL_LITEN.1, 0.4, 0., |hp| b0(BOLL_LITEN, hp))}
             {runt(PALM, 6, 0.21, 0.44)}{runt(PALM2, 6, -0.2, 0.3)}{self.sak_ord(6, t, k, SJO_H, SJO_LITEN.1, 0., 0., |hp| b0(SJO_LITEN, hp))}</g>)
     }
     /// framme: låga träd vid katedralen, och i hejdå-bilden tukanen i sitt träd och kapybaran med fåglarna
@@ -198,6 +218,8 @@ impl Video for SlutBrasilia {
         let c = self.ute.nalle_px(k, xb as f32);
         let iris = kritiris(t, T_IRIS - 2.0, [c[0] + 40., c[1] - 130.]);
         let fro = (t * 6.).floor() as i64 % 97 + 1;
+        // katedralen står bakom husen, på torget mellan dem. I nallens närbilder täcker husen torget, så där står den framför
+        let [himmel, kat] = self.bakgrund(t, k, ctx); let stad = self.staden(t, k, ctx); let landet = if (K_NARA..K_HEL).contains(&t) || t >= K_NALLE { fframes::svgr!(<g>{stad}{kat}</g>) } else { fframes::svgr!(<g>{kat}{stad}</g>) };
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
             <defs>{tona_in()}{defs()}
@@ -207,7 +229,7 @@ impl Video for SlutBrasilia {
                 </filter>
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
-            {self.bakgrund(t, k, ctx)}
+            {himmel}{landet}
             <g filter="url(#boil-slut)">{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
             {buss}
             {iris}

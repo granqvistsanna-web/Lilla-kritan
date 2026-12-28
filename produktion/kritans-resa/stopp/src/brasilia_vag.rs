@@ -4,11 +4,11 @@ use crate::{brasilia::*, brasilia_matt::*, mjuk, paris::defs, tona_in, StoppFilm
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
-use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
+use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [81.3333, 795.5];
+pub const FIKA: [f64; 2] = [81.6, 800.5];
 pub(crate) const DJUREN: [Djur; 4] = [Djur::Tukan, Djur::Katedral, Djur::Bro, Djur::Kapybara];
 
 pub fn stoppen() -> [StoppFilm; 4] {
@@ -115,19 +115,35 @@ impl Video for Brasilia {
     }
 }
 
-/// vägen in utifrån: två mangoträd vid vägen; husen, de gula träden och molnen ligger redan i landet (`land`). Inga djur, inga vita spetsar och ingen sjö
-const UTE: Lager = Lager { bakgrund: "brasilia.jpg",
-    saker: &[Sak { fil: MANGOTRAD.0, bh: MANGOTRAD.1, x: 215., y: 842., h: 500. }, Sak { fil: MANGOTRAD.0, bh: MANGOTRAD.1, x: 1745., y: 840., h: 470. }],
-    tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+/// vägen in utifrån: husen, träden, kiosken och molnen ligger i landet (`land`), och buskarna är fönstrets egna (`ute_saker`). Inga djur, inga vita spetsar och ingen sjö
+const UTE: Lager = Lager { bakgrund: "brasilia.jpg", saker: &[], tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+/// bussen står på samma plats i landskapet som i fönsterbilden när kameran åkt in: utsidans klocka + 6,6 (som berlin_vag.rs)
+const UTE_KLOCKA: f64 = 6.6;
+/// provets klocka när vägen in slutar och tukanens stopp börjar
+const KLIPP: f64 = 21.2;
+/// samma saker som i fönstret (`vagen(Tukan)`), räknade baklänges till den plats de har när glidet genom bussen börjar, som `ute_saker` i berlin_vag.rs. Då byts inget i skarven (Sanna 28/12)
+fn ute_saker() -> &'static [Sak] {
+    let s = kresa_savann::Prov::new().s_px(9.8 + UTE_KLOCKA); let x0 = StoppFilm::new(TUKANEN, None).lag_x - s; let f = 540. / 14_f64.to_radians().tan();
+    let (r, c, d) = (1.1415, 1848. / 1640., K1[2] as f64 + 1.); let z = (K0[2] as f64 + 1.) / d; let (dx, dy) = (-f * (K1[0] - K0[0]) as f64 / d, f * (K1[1] - K0[1]) as f64 / d);
+    let v: Vec<Sak> = vagen(Djur::Tukan).iter().map(|&((fil, bh), x, y, h)| Sak { fil, bh, x: 960. + (960. * (1. - r) + r * (36. + c * (x0 + x)) - 960. - dx) / z, y: 540. + (-47.7 + r * (30. + c * y) - 540. - dy) / z, h: h * r * c / z }).collect();
+    Box::leak(v.into_boxed_slice())
+}
+/// vinden på sakernas klocka, som i berlin_vag.rs: utsidans tid är delens egen, fönstrets är provets
+fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { liv_sak(if t < 13. { t + UTE_KLOCKA } else { t } - KLIPP, b, l, ctx) }
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;
 pub struct VagenInBrasilia(VagenIn);
-/// som paris_vag.rs: husen står längre bak i helbilden utifrån, och glider ner på plats medan kameran går in mot fönstret (provets klocka)
-fn land_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { land(t, bx, 50. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// som paris_vag.rs: husen står längre bak i helbilden utifrån, och glider ner på plats medan kameran går in mot fönstret (provets klocka).
+/// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i berlin_vag.rs. Molnen, vinden och kafékvinnan går på tukanens klocka, så att de inte hoppar i klippet dit
+const BX_UTE: f64 = BG_FAS + 540.;
+fn land_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let upp = 50. * (1. - mjuk((t - 11.45) / 1.5)); if bx != 0. { return land(t - KLIPP, bx, upp, ctx); }
+    fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{land(t - KLIPP, BX_UTE, upp, ctx)}</g>)
+}
 impl VagenInBrasilia {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((land_ute, liv_sak)), ..BRASILIA }; v.prov.bg_fas = BG_FAS;
+        let mut v = VagenIn::new(Lager { saker: ute_saker(), ..UTE });
+        v.prov.land = kresa_savann::Land { liv: Some((land_ute, vag_sak)), ..BRASILIA }; v.prov.bg_fas = BG_FAS;
         v.prov.extra = StoppFilm::new(TUKANEN, None).br_vag(Djur::Tukan);   // samma saker vid vägen före och efter klippet till tukanens stopp
         v.vila = VILA;
         VagenInBrasilia(v)

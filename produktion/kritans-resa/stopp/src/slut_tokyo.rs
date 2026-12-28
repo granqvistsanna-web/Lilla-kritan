@@ -1,6 +1,6 @@
 //! 129 Bussen till Tokyo, slutet (STOPP=slut-tokyo): återblicken, framme vid de röda lyktorna och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
 //! De röda lyktorna syns först när bussen är nästan framme. Kronbladet från blomregnet ligger kvar på fönsterbrädan. Tiderna skrivs av TIDER=<mapp> till slut-tokyo.json. Replikernas längder: tokyo_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::{krus, ringar}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tokyo::{kronblad, perrongen, taget, vall, vila, Djur, BG_FAS, FAGELN, KARPEN}, tokyo_matt::*, tokyo_rader::*, tokyo_vag::LANDAT, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{krus, ringar}, mjuk, paris::{defs, dis, skugga, slag, stall}, paris_matt::Bild, tokyo::{kiosken, kronblad, perrongen, raden, taget, trottoaren, vall, vila, Djur, BG_FAS, FAGELN, KARPEN}, tokyo_matt::*, tokyo_rader::*, tokyo_vag::LANDAT, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// karpen, tåget, glasögonfågeln, körsbärsträden, risbollen, tallen, bron: 2,15 s emellan
+/// karpen, tåget, glasögonfågeln, körsbärsträden, risbollen, solfjädern, bron: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.31;
 /// bussen stannar vid lyktorna strax efter bron
@@ -47,6 +47,14 @@ const GREN_M: [f64; 2] = [0.21, 0.5];
 /// lyktornas rep: höjden, x från bussen där det börjar och slutar, antal (m)
 const REP: [f64; 3] = [0.40, -1.0, 1.55];
 const LYKTOR: usize = 9;
+/// staden på två djup, hela vägen (Sanna 28/12, krav 3): trähusen (z, höjd i m), och höghusen långt bort (px per m kameran åker, foten och höjden i helbilden)
+const HUS: (f32, f64) = (-0.95, 0.40);
+const LANGT: [f64; 3] = [430., 696., 480.];
+/// kioskens höjd i återblicken och på slutplatsen, och var den står där (m från bussen)
+const KIOSK_M: f64 = 0.33;
+const KIOSK_DX: f64 = 0.60;
+/// det lilla bordet med solfjädern: bordets höjd, solfjäderns höjd (m)
+const BORD_M: [f64; 2] = [0.085, 0.2];
 /// hejdå-bilden: x från bussen (m): dammen, muren med grenen, trädet, tågets nos
 const VID: [f64; 4] = [0.36, 0.86, -0.62, -0.42];
 
@@ -85,7 +93,14 @@ impl SlutTokyo {
         let plattor: Vec<Svgr<'a>> = ctx.get_image("tokyo.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}</g>)
+        fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{plattor}{raden(LANGHUS, -kam_x(t) * LANGT[0], LANGT[1], LANGT[2], -100., 2020., "url(#tdis)", ctx)}<rect x="-100" y={LANGT[1] - 4.} width="2120" height="24" fill="url(#pner)" opacity="0.7" /></g>)
+    }
+    /// trähusen utan avbrott på andra sidan gatan, med trottoar
+    fn husen<'a>(&self, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (x0, y, m) = self.plats(k, 0., HUS.0); fframes::svgr!(<g>{raden(HUSRAD, x0, y, HUS.1 * m, -100., 2020., "url(#hdis)", ctx)}{trottoaren(-100., 2020., y, m / 900.)}</g>) }
+    /// bordet solfjädern står på, med sin lilla träfot
+    fn bordet<'a>(&self, k: Vec3, x: f64) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, x, Z); let (h, w) = (BORD_M[0] * m, 0.26 * m); if sx + w < -50. || sx - w > 1970. { return Svgr::empty(); } let ben = |d: f64| fframes::svgr!(<rect x={sx + d * w - 0.035 * w} y={sy - h} width={0.07 * w} height={h} rx="3" fill="#7A5643" />);
+        fframes::svgr!(<g>{skugga(sx, sy - 0.02 * m, 0.55 * w, 1.)}{ben(-0.38)}{ben(0.38)}<rect x={sx - 0.5 * w} y={sy - h} width={w} height={0.17 * w} rx="5" fill="#A9754B" /><rect x={sx - 0.5 * w} y={sy - h} width={w} height={0.06 * w} rx="4" fill="#C08E60" /><rect x={sx - 0.11 * w} y={sy - 1.12 * h} width={0.22 * w} height={0.13 * h} rx="4" fill="#6B4A3A" /></g>)
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
@@ -155,14 +170,14 @@ impl SlutTokyo {
         fframes::svgr!(<g>{self.taget(t, k, self.x[1], true, ctx)}{runt(LYKTA, 0, -0.36, 0.42)}
             {self.karpen(t, k, self.x[0], Z, 0.44, gap, ctx)}{self.fageln(t, k, self.x[2], ctx)}
             {self.sak(t, k, TRAD_LITEN, self.x[3] + 0.38, Z - 0.3, 0.44, false, ctx)}{self.sak_ord(3, t, k, 0.56, TRAD_STOR_LITEN.1, 0.2, 0., |hp| bild(TRAD_STOR_LITEN, hp))}{self.sak(t, k, MATTA, self.x[3] + 0.02, Z + 0.03, 0.035, false, ctx)}
-            {self.sak(t, k, MUR, self.x[4], Z - 0.02, MUR_M, false, ctx)}{self.sak_ord(4, t, k, 0.1, RISBOLL_LITEN.1, 0., 0.97 * MUR_M, |hp| bild(RISBOLL_LITEN, hp))}
-            {self.sak_ord(5, t, k, 0.4, TALLEN_LITEN.1, 0.24, 0., |hp| bild(TALLEN_LITEN, hp))}
+            {let (sx, sy, m) = self.plats(k, self.x[4] - (PA_DISKEN[0] - 0.5) * KIOSK.1 * KIOSK_M, Z); kiosken("sto-kiosk", t, f64::MAX, sx, sy, KIOSK_M * m, false, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KIOSK_M, RISBOLL_LITEN.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| bild(RISBOLL_LITEN, hp))}
+            {self.bordet(k, self.x[5])}{self.sak_ord(5, t, k, BORD_M[1], SOLFJADER_LITEN.1, 0., 1.04 * BORD_M[0], |hp| bild(SOLFJADER_LITEN, hp))}
             {self.dammen(t, k, self.x[6], Z - 0.02, 0.15)}{[-0.125, 0.125].iter().map(|d| { let (a, b, m) = self.plats(k, self.x[6] + d, Z); skugga(a, b, 0.04 * m, 0.8) }).collect::<Vec<Svgr<'a>>>()}{self.sak_ord(6, t, k, 0.17, BRON_LITEN.1, 0., 0., |hp| bild(BRON_LITEN, hp))}</g>)
     }
-    /// framme: husen och de röda lyktorna, och i hejdå-bilden djuren, tåget och ett träd
+    /// framme: de röda lyktorna och kiosken, och i hejdå-bilden djuren, tåget och ett träd
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, z: f32, h: f64| self.sak(t, k, b, xb + dx, z, h, false, ctx);
-        if !(K_HEL..K_NALLE).contains(&t) { let hus = |i: f64| { let (sx, sy, m) = self.plats(k, xb - 0.53 + i * 0.46 * HUSRAD.1, -0.62); fframes::svgr!(<g><rect x={sx - 0.23 * HUSRAD.1 * m} y={sy - 4.} width={0.46 * HUSRAD.1 * m} height="22" fill="url(#pner)" />{crate::kopenhamn::bild(HUSRAD, sx, sy, 0.46 * m, false, ctx)}</g>) }; return fframes::svgr!(<g>{hus(0.5)}{hus(1.5)}{self.lyktorna(t, k, Z - 0.1, ctx)}</g>); }
+        if !(K_HEL..K_NALLE).contains(&t) { let (sx, sy, m) = self.plats(k, xb + KIOSK_DX, Z - 0.04); return fframes::svgr!(<g>{self.lyktorna(t, k, Z - 0.1, ctx)}{kiosken("sto-framme", t, T_FRAMME, sx, sy, KIOSK_M * m, true, ctx)}</g>); }
         let gap = fonster3(t, T_PLATS + 0.3, 0.8).max(fonster3(t, T_NICK + 0.2, 0.8)); let (kx, ky, km) = self.plats(k, xb + VID[2], Z + 0.1); let u = (t - K_HEL) / 5.2;
         fframes::svgr!(<g>{self.taget(t, k, xb + VID[3], false, ctx)}{self.lyktorna(t, k, Z - 0.12, ctx)}{s(TRAD_STOR_LITEN, VID[2], Z - 0.02, 0.56)}{s(MATTA, VID[2] + 0.02, Z + 0.02, 0.035)}{self.fageln(t, k, xb + VID[1], ctx)}{self.karpen(t, k, xb + VID[0], Z + 0.42, 0.4, gap, ctx)}
             {kronblad(0, kx + (0.24 + 0.03 * (TAU * u * 1.6).sin()) * km, ky - (0.42 - 0.42 * u.min(1.)) * km, 0.026 * km, 30. * (TAU * u * 1.6).cos(), 0.85, 1., ctx)}</g>)
@@ -209,7 +224,7 @@ impl Video for SlutTokyo {
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
-            <defs>{tona_in()}{defs()}
+            <defs>{tona_in()}{defs()}{dis("tdis", 0.42)}{dis("hdis", 0.28)}
                 <filter id="boil-slut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120">
                     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
                     <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
@@ -217,7 +232,7 @@ impl Video for SlutTokyo {
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {self.bakgrund(t, k, ctx)}
-            <g filter="url(#boil-slut)">{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
+            <g filter="url(#boil-slut)">{self.husen(k, ctx)}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
             {buss}{self.landat(t, k, ctx)}
             {iris}
         </svg>)

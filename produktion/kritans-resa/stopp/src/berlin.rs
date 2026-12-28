@@ -22,6 +22,8 @@ fn pp(y: f64) -> f64 { 0.15 + 0.85 * (y - HORISONT) / (MARKEN - HORISONT) }
 fn mark_x(xw: f64, y: f64, s: f64) -> f64 { 820. + (xw - s - 820.) * pp(y) }
 const HUS_Y: f64 = 716.;
 const HUS_H: f64 = 560.;
+/// tv-tornet långt bort i staden (Sanna 28/12): platsen räknad från vildsvinet vid djurens linje, och höjden vid horisonten
+const TORN_LANGT: [f64; 2] = [4450., 330.];
 /// trottoaren längs husen slutar här, sedan kommer spåren
 /// skenorna: det bortre spåret och det närmre (två skenor var)
 const SPAR: [[f64; 2]; 2] = [[798., 808.], [833., 849.]];      // hjulens underkant + 40: allt i `gata` ritas 40 px högre upp än djuren (BG_Y i kresa-savann)
@@ -42,6 +44,9 @@ pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Sv
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let [a_slut, grand, b_slut, gras] = staden(); let ute = hus_y < HUS_Y; let lyft = HUS_Y - hus_y;
     let langt: Vec<Svgr<'a>> = [(180., 1.), (1290., 0.9), (2380., 1.05)].iter().flat_map(|&(start, k)| { let (h, w) = (96. * k, 96. * k * GATA_LANGT.1); let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..2900.).contains(x)).map(move |x| (x, w, h)) })
         .filter_map(|(x, w, h)| ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={HORISONT + 4. - h} width={w} height={h} preserveAspectRatio="none" />))).collect();
+    // tornet vid horisonten med en egen husrad framför foten
+    let tx = mark_x(l[2] + TORN_LANGT[0], HORISONT, s);
+    let tornet = fframes::svgr!(<g><g opacity="0.85">{crate::kopenhamn::bild(TORN_LITEN, tx, HORISONT + 4., TORN_LANGT[1], false, ctx)}</g>{crate::kopenhamn::bild(GATA_LANGT, tx, HORISONT + 4., 96., false, ctx)}</g>);
     // husraderna: hela raden om och om igen fram till sidogatan, en kortare rad efter den
     let hx = |xw: f64| mark_x(xw, HUS_Y, s); let hus = |(fil, bh): Bild, x: f64| { let w = HUS_H * bh; if !(-w - 20. ..2900.).contains(&x) { return None; } ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hus_y - HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#pdis)" />)) };
     let w = HUS_H * GATA.1; let mut rad: Vec<Svgr<'a>> = (0..8).filter_map(|i| hus(GATA, hx(a_slut) - w * (i as f64 + 1.))).collect(); rad.extend(hus(GATA_KORT, hx(b_slut) - HUS_H * GATA_KORT.1));
@@ -58,7 +63,7 @@ pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Sv
         let tuvor: Vec<Svgr<'a>> = (0..46).filter_map(|i| { let f = i as f64; let y = 690. + (f * 47.) % 215.; let xw = gras + 160. + f * 173.; let x = mark_x(xw, y, s); if !(-60. ..1700.).contains(&x) { return None; } let k = 0.5 + 0.7 * pp(y);
             Some(fframes::svgr!(<path d={format!("M{:.1} {y:.1} q{:.1} {:.1} {:.1} {:.1} M{x:.1} {y:.1} q0 {:.1} {:.1} {:.1} M{:.1} {y:.1} q{:.1} {:.1} {:.1} {:.1}", x - 8. * k, -3. * k, -9. * k, -7. * k, -14. * k, -11. * k, 2. * k, -19. * k, x + 8. * k, 3. * k, -8. * k, 8. * k, -13. * k)} fill="none" stroke="#7FA04E" stroke-width={4. * k} stroke-linecap="round" opacity="0.55" />)) }).collect();
         (fframes::svgr!(<g><path d={d(26.)} fill="#C9C6BE" /><path d={d(0.)} fill="url(#bgras)" />{tuvor}</g>), trad) };
-    fframes::svgr!(<g>{defs()}{bdefs()}{langt}{gras_}{skenor(s, ute)}{rad}{trottoar}{trad}<g opacity={1. - lyft / 50.}>{platta(s)}</g>{gatutrad}{ledningar(s, ute)}</g>)
+    fframes::svgr!(<g>{defs()}{bdefs()}{langt}{tornet}{gras_}{skenor(s, ute)}{rad}{trottoar}{trad}<g opacity={1. - lyft / 50.}>{platta(s)}</g>{gatutrad}{ledningar(s, ute)}</g>)
 }
 pub(crate) fn bdefs<'a>() -> Svgr<'a> { fframes::svgr!(<g><linearGradient id="bgras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CC86" /><stop offset="0.45" stop-color="#A3BF6B" /><stop offset="1" stop-color="#94B45C" /></linearGradient>
     <radialGradient id="bmoln"><stop offset="0" stop-color="#EED9A9" stop-opacity="0.85" /><stop offset="0.55" stop-color="#EED9A9" stop-opacity="0.5" /><stop offset="1" stop-color="#EED9A9" stop-opacity="0" /></radialGradient>
@@ -71,22 +76,19 @@ fn platta<'a>(s: f64) -> Svgr<'a> {
     let fog: Vec<Svgr<'a>> = (0..26).filter_map(|i| { let xw = ((s - 900.) / 300.).floor() * 300. + 300. * i as f64 - 1500.; if xw > slut - 60. { return None; } let (a, b) = (mark_x(xw, y0 + 8., s), mark_x(xw, 960., s)); if b < -200. && a < -200. || a > 1900. { return None; } Some(fframes::svgr!(<path d={format!("M{a:.1} {:.1} L{b:.1} 960", y0 + 8.)} stroke="#C4BCAE" stroke-width="4" opacity="0.55" />)) }).collect();
     fframes::svgr!(<g><path d={d(-6., 10.)} fill="#B3B4BA" /><path d={d(0., 0.)} fill="#E2DCD0" /><g>{fog}<path d={format!("M-900 836 L{:.1} 836", x(836.) - 16.)} stroke="#C4BCAE" stroke-width="4" opacity="0.55" /></g></g>)
 }
-/// kontaktledningen: en tråd över varje spår, på bygelns höjd, från sidogatan till sista stolpen vid spårets slut (Sanna 28/12: "spårvagn need line above too").
-/// Stolparna står på trottoarkanten mellan lindarna och lyktorna och håller båda trådarna med en liten isolator
+/// kontaktledningen: en svag tråd över varje spår, på bygelns höjd, från stolpen på trottoaren efter sidogatan (rälsens kurva ligger före den) till sista stolpen vid spårets slut (Sanna 28/12: "spårvagn need line above too", sedan "make top lines more faint").
+/// Trådarna går bara mellan stolpar, aldrig in i sidogatan. Stolparna står på trottoarkanten mellan lindarna och lyktorna och håller båda trådarna med en liten isolator
 const LEDNING: [f64; 2] = [VAGN2[1] - (1. - BYGEL[1]) * VAGN2[0] + 41., VAGN_Y - (1. - BYGEL[1]) * VAGN_H + 41.];      // +40: som SPAR
 const STOLP_Y: f64 = 768.;
 fn ledningar<'a>(s: f64, ute: bool) -> Svgr<'a> {
     if ute { return Svgr::empty(); } let [_, grand, b_slut, _] = staden(); let l0 = lagen()[0]; let sx = |xw: f64| mark_x(xw, STOLP_Y, s);
-    let slut = b_slut + 40.; let mut stolpar: Vec<f64> = (0..14).map(|i| l0 - 2900. + 525. + 1050. * i as f64).filter(|&x| x > grand + 330. && x < slut - 300.).collect(); stolpar.push(slut);
-    let (a, b) = (mark_x(grand + KURVA, SPAR[1][0], s), sx(slut)); if b < -80. || mark_x(grand, SPAR[1][0], s) > 1900. { return Svgr::empty(); }
-    let trad: Vec<Svgr<'a>> = [(SPAR[0][1], LEDNING[0], 3.2), (SPAR[1][0], LEDNING[1], 4.)].iter().map(|&(y, h, w)| {
-        // samma kurva som skenorna under: höjden över marken krymper med avståndet
-        let k = (y - h) / pp(y); let kurva: String = (0..=14).map(|i| { let v = i as f64 / 14. * PI / 2.; let yy = y - (y - HORISONT - 26.) * (1. - v.cos()); format!("L{:.1} {:.1} ", mark_x(grand + 20. + KURVA * (1. - v.sin()), yy, s), yy - k * pp(yy)) }).collect();
-        fframes::svgr!(<path d={format!("M{b:.1} {h:.1} L{a:.1} {h:.1} {kurva}")} fill="none" stroke="#5B6670" stroke-width={w} stroke-linecap="round" stroke-linejoin="round" />) }).collect();
+    let (start, slut) = (grand + 330., b_slut + 40.); let (a, b) = (sx(start), sx(slut)); if b < -80. || a > 1900. { return Svgr::empty(); }
+    let mut stolpar: Vec<f64> = (0..14).map(|i| l0 - 2900. + 525. + 1050. * i as f64).filter(|&x| x > start + 500. && x < slut - 300.).collect(); stolpar.extend([start, slut]);
+    let trad: Vec<Svgr<'a>> = [(LEDNING[0], 1.8), (LEDNING[1], 2.2)].iter().map(|&(h, w)| fframes::svgr!(<path d={format!("M{:.1} {h:.1} L{:.1} {h:.1}", a.max(-80.), b.min(2400.))} stroke="#8E9AA3" stroke-width={w} opacity="0.7" />)).collect();
     let st: Vec<Svgr<'a>> = stolpar.iter().map(|&x| sx(x)).filter(|x| (-60. ..1720.).contains(x)).map(|x| { let topp = LEDNING[1] - 26.;
         fframes::svgr!(<g>{skugga(x, STOLP_Y - 1., 20., 0.8)}<rect x={x - 6.} y={topp} width="12" height={STOLP_Y - topp} rx="5" fill="#4F6B62" /><rect x={x - 6.} y={topp} width="4.5" height={STOLP_Y - topp} rx="2.2" fill="#6F8C82" /><rect x={x - 11.} y={STOLP_Y - 26.} width="22" height="26" rx="5" fill="#46605A" /><circle cx={x} cy={topp} r="9" fill="#4F6B62" />
             <rect x={x - 9.} y={LEDNING[0] - 7.} width="18" height="14" rx="5" fill="#D9D3C4" /><rect x={x - 10.} y={LEDNING[1] - 8.} width="20" height="16" rx="5" fill="#D9D3C4" /></g>) }).collect();
-    fframes::svgr!(<g>{st}{trad}</g>)
+    fframes::svgr!(<g>{trad}{st}</g>)
 }
 /// skenorna: ut ur sidogatan, längs gatan, och in bakom sista huset. Ett stycke i taget med samma djup som marken
 fn skenor<'a>(s: f64, ute: bool) -> Svgr<'a> {
@@ -355,12 +357,12 @@ pub(crate) fn bod<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, mat
     // hennes fönster i kioskens px (1662 × 1341): disken på 1106, kroppens mitt på 705
     let k = 0.30 * h / BOD_H; let hk = 1341. * k; let kx = x - 4. * h / BOD_H + 0.5 * 1662. * k - 705. * k; let ky = y - (1. - 0.642) * h + 235. * k;
     let (mx, my) = disk(DISK); let (bx, by) = disk(KRINGLA_DISK);
-    let fat = if mat { fframes::svgr!(<g>{crate::kopenhamn::bild(MUNK_LITEN, mx, my, DISK_H * h, false, ctx)}{crate::kopenhamn::bild(KRINGLA_LITEN, bx, by, DISK_H * h, false, ctx)}</g>) } else { Svgr::empty() };
+    let fat = if mat { fframes::svgr!(<g>{crate::kopenhamn::bild(MUNK_LITEN, mx, my, FAT_B * h / MUNK_LITEN.1, false, ctx)}{crate::kopenhamn::bild(KRINGLA_LITEN, bx, by, FAT_B * h / KRINGLA_LITEN.1, false, ctx)}</g>) } else { Svgr::empty() };
     fframes::svgr!(<g>{stall(t, BOD, x, y, h, false, 0., ctx)}{crate::kopenhamn::i_fonstret_med(id, t, kx, ky, hk, liten, false, ctx)}{fat}</g>)
 }
-/// kringlan på bodens disk: mitten och foten i bodens mått, och höjden på faten med munken och kringlan
+/// kringlan på bodens disk: mitten och foten i bodens mått, och fatens bredd. Munken och kringlan ligger ner på varsitt fat (Sanna 28/12)
 pub(crate) const KRINGLA_DISK: [f64; 2] = [0.70, 0.668];
-pub(crate) const DISK_H: f64 = 0.15;
+pub(crate) const FAT_B: f64 = 0.26;
 /// gnistan vid bygeln, 0–1
 fn gnistan(tt: &Tider, t: f64) -> f64 { bump(t, tt.handl + PLING[2], 0.4) }
 /// spårvagnen med mitten nertill på (x, botten). gnista: 0–1 vid bygeln

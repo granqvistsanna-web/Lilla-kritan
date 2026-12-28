@@ -36,7 +36,7 @@ def main():
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'london.jpg').resize(matt, Image.LANCZOS); im.save(M / 'london.jpg', quality=93); print('london.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Själva bilden sparas så stor som den visas (visas: bredden i bild), eftersom varje bild tar bredd × höjd × 4 byte i programmet
-    for n, hojd, c, visas in (('fisk-pommes', 760, 'FISK', 850), ('ros', 900, 'ROS', 700), ('telefon', 900, 'TELEFON', 460)):
+    for n, hojd, c, visas in (('fisk-pommes', 760, 'FISK', 1040), ('ros', 900, 'ROS', 760), ('telefon', 900, 'TELEFON', 460)):
         im = rosen() if n == 'ros' else oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'london-{n}-fika.png'); wh[f'{c}_WH'] = im.size; k_ = n.split('-')[0]; K = F / f'form-london-{k_}-kontur.json'
         if n == 'telefon': spara(oppna('telefon-ram').resize(im.size, Image.LANCZOS), round(im.height * litet), 'london-telefon-ram.png')
         if n == 'fisk-pommes': lager(f'{n}-liten', im, 100, 'FISKPOMMES_LITEN')

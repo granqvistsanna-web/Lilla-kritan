@@ -4,6 +4,9 @@ Tredje avsnittet i **Kritans resa** ([`format/kritans-resa.md`](../../format/kri
 
 Sanna valde djungeln 2026-12-22 (*"Start with djungeln"*). Berättelsen och raderna är Claudes förslag.
 
+
+**ATT GÖRA före 26/1 2027 kl. 12: byt filmen på YouTube.** Sanna 28/12: "Ja, byt 107", sedan "byt ut 107 senare". Den schemalagda videon (youtu.be/qviQXAzblQs) är versionen från 24/12. Den nya, med nerver i bladet, är `film/avsnitt-107-forhandsvisning.mp4` (28/12). Ladda upp den med samma texter, miniatyr och tid, kontrollera den och ta först därefter bort den gamla. Vänta på Sannas ord om när.
+
 ## Status
 
 | Grind | Status | Underlag |

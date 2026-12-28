@@ -16,15 +16,15 @@ def spara(im, h, ut):
     if q != im.size: im = im.resize(q, Image.LANCZOS)
     im.save(M / ut, optimize=True); return im
 def lager(namn, im, h, const): im = spara(im, h, f'rom-{namn}.png'); BILD[const] = (f'rom-{namn}.png', im.width / im.height); return im
-oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
+oppna = lambda f: Image.open((R / 'avsnitt/130-bussen-till-washington/lager/kafeman.png') if f == 'kafeman' else L / f'{f}.png').convert('RGBA')
 def tata(im):          # små hål mellan bladen får bladens färg, annars syns bakgrunden som ljusa fläckar
     a = np.asarray(im).copy(); tat = a[..., 3] > 128; hal = nd.binary_dilation(nd.binary_fill_holes(tat) & ~tat, iterations=4); i = nd.distance_transform_edt(hal | ~tat, return_distances=False, return_indices=True)
     fyll = nd.gaussian_filter(a[i[0], i[1], :3].astype(float), (2, 2, 0)); a[hal, :3] = fyll[hal]; a[hal, 3] = 255; return Image.fromarray(a)
 DETALJER = json.loads((H / 'rom-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, höjden i px, konstanten, höjden på en liten kopia)
-LAGER = (('hus-1', 460, 'HUS1', 0), ('vagg-glass', 520, 'GLASHUS', 0), ('hus-3', 440, 'HUS3', 0), ('hoga-vagg', 960, 'HOGA_HUS', 0), ('vagg-tak', 1080, 'TAKVAGG', 0), ('vagg-bo', 330, 'BO', 0),
-         ('trad-1', 640, 'TRAD1', 0), ('trad-2', 560, 'TRAD2', 0), ('trad-cypress', 480, 'CYPRESS', 0), ('trad-apelsin', 420, 'APELSIN', 0), ('trad-kruka', 200, 'KRUKA', 0),
-         ('fontan', 760, 'FONTAN', 330), ('vagg-mur', 420, 'MUR', 0), ('bron', 420, 'BRON', 0), ('gren', 620, 'GREN', 0), ('vass', 260, 'VASS', 0), ('fisk', 90, 'FISK', 0), ('colosseum', 640, 'COLOS', 400))
+LAGER = (('husrad', 400, 'HUSRAD', 0), ('husrad-b', 415, 'HUSRAD_B', 0), ('siluett', 500, 'SILUETT', 0), ('kiosk', 700, 'KIOSK', 0), ('kafeman', 612, 'KAFEMAN', 0), ('hoga-vagg', 960, 'HOGA_HUS', 0), ('vagg-tak', 1080, 'TAKVAGG', 0), ('vagg-bo', 330, 'BO', 0), ('vagg-bo-fram', 330, 'BO_FRAM', 0),
+         ('trad-1', 640, 'TRAD1', 0), ('trad-2', 560, 'TRAD2', 0), ('trad-cypress', 480, 'CYPRESS', 0), ('trad-apelsin', 440, 'APELSIN', 0), ('trad-kruka', 200, 'KRUKA', 0),
+         ('fontan', 760, 'FONTAN', 330), ('vagg-mur', 420, 'MUR', 0), ('bron', 460, 'BRON', 0), ('gren', 620, 'GREN', 0), ('vass', 260, 'VASS', 0), ('fisk', 90, 'FISK', 0), ('colosseum', 640, 'COLOS', 400))
 def main():
     M.mkdir(exist_ok=True)
     for n, h, c, liten in LAGER:
@@ -33,11 +33,13 @@ def main():
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'rom.jpg').resize(matt, Image.LANCZOS); im.save(M / 'rom.jpg', quality=93); print('rom.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Själva bilden sparas så stor som den visas (visas: bredden i bild), eftersom varje bild tar bredd × höjd × 4 byte i programmet
-    for n, hojd, c, visas in (('glassen', 760, 'GLASSEN', 780), ('apelsinen', 760, 'APELSINEN', 780), ('taket', 720, 'TAKET', 870)):
+    for n, hojd, c, visas in (('glassen', 760, 'GLASSEN', 780), ('skotern', 760, 'SKOTERN', 870), ('pelaren', 900, 'PELAREN', 600)):
         im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'rom-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 330, f'{c}_LITEN'); K = F / f'form-rom-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
+            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; 
+            if n == 'skotern': r = a[:130, 358:410, 3]; r[:] = nd.binary_dilation(r > 100, iterations=5) * 255          # spegelns smala arm, annars tappar konturen spegeln
+            Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, *(('--rund', '8') if n == 'glassen' else ('--krymp', '3', '--rund', '2', '--slat', '2.5', '--steg', '8'))], check=True, stdout=subprocess.DEVNULL)
+        k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); k.update({} if n == 'glassen' else {'hornradie': .006}); K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet och fikan
     rutor = {}; P = {}
     for djur, sl in (('svala', .42), ('hager', .42)):

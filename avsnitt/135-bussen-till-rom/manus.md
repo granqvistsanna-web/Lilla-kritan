@@ -20,7 +20,6 @@ Manuset är skrivet. Alla lager och de två dockorna är klara (`kontaktark.jpg`
 - **Fontänen fick en rad om regnbågen.** Den är stoppets sanna sak, och den går att se.
 - **Hägerns ben sticker ner under en hängande platangren** vid floden, inte vid själva bron. Bron ligger i bakgrunden. Ur ett brovalv hade hägern fått gå genom en pelare för att komma fram.
 - **Fågelflocken fick två rader** (44 och 45): först dansar den, sedan blir den ett moln.
-- **Planens *"En apelsin! Den växer på ett träd."*** säger nu ordet en gång till: *"Apelsinen växer på ett träd."*
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Svalan är ritad efter husvalan:** mörkblå rygg, vit mage, kort kluven stjärt och ingen röd haka. Det är den som bygger utanpå husen, under takkanten. Malin säger bara *svala*.
@@ -51,7 +50,7 @@ Manuset är skrivet. Alla lager och de två dockorna är klara (`kontaktark.jpg`
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan, torget och Colosseum) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | svalan, fontänen, hägern, Colosseum |
-| **Fikapausens saker (3)** | glassen (hur det känns), apelsinen (vad som växer), taket (var djuren är) |
+| **Fikapausens saker (3)** | glassen (hur det känns), skotern (hur den låter), pelaren (hur gammal den är, och svalan högst upp) |
 | **Stora ögonblicket** | en stor flock småfåglar rör sig på kvällshimlen över Colosseum, som ett moln som byter form |
 | **Kärna** | Många små blir något stort tillsammans |
 | **Barnet övar på** | fyra nya ord, två spetsar, långa ben, stilla, runt, och kall och god |
@@ -99,15 +98,15 @@ Planeten, bussen landar, kritan ritar vägen till Italien, **Colosseum** poppar 
 | samma bild | 01b *Rom är en stor stad i Italien!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Rom?* | svagt swoosh |
-| bussen startar. På ett bord vid ett fönster står ett fat med en bägare glass | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar och husraden glider sakta förbi | 04 *Nu åker vi!* | `leksakstut-2` |
 
-Inga djur, ingen fontän och inget Colosseum syns här. Glassen, apelsinträden och tegeltaken glider förbi utan namn.
+Inga djur, ingen fontän och inget Colosseum syns här. Apelsinträden glider förbi utan namn, framför en sammanhängande rad av stadens hus och en kupol långt bort. Glasskiosken kommer först efter hägern.
 
 ### Stopp 1, svalan, `rost-2`
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en vägg i ockra med ett tegeltak som sticker ut. Under takkanten sitter ett litet bo av lera, och **en mörk stjärt med två spetsar sticker upp ur boet.** Bussen bromsar | – | |
+| helbild: en vägg i ockra med ett tegeltak som sticker ut. Under takkanten sitter ett litet bo av lera. Svalan sitter hela tiden **nere i** boet, bakom dess främre kant, och **en mörk stjärt med två spetsar sticker upp ur boet.** Bussen bromsar | – | |
 | klipp: detalj på stjärten | 05 *Oj, en stjärt med två spetsar! Vem är det där?* | |
 | gisspaus 3 s: stjärten vickar, och svalan kliver upp på boets kant, vänd åt vänster. Den står still minst 0,4 s | – | svalans kvitter (lågt) |
 | svalan poppar | 06 *En svala!* | `pop`, kvitter |
@@ -145,7 +144,7 @@ Vattnet faller alltid ner i skålarna, aldrig utanför. Inga mynt och inga staty
 | klipp: halvbild. **Hägern står alldeles stilla**, bara vattnet rör sig | 0,6 s in: 20 *Hägern står alldeles stilla och väntar.* | – |
 | 1,2 s tystnad. En liten skugga glider fram i vattnet. **Hägern sträcker ut halsen och doppar näbben, snabbt**, och lyfter huvudet med en liten fisk | 0,6 s efter: 21 *Den fångade en fisk!* | `plask` (kort), `nalle-wow-2` (−8,6) efter raden |
 | klipp: helbild. Fisken är uppäten. Hägern nickar | 22 *Hej då, hägern!* | `nalle-hejda-3` (−8,4) |
-| tut, floden glider | 23 *Då åker vi lite till!* | `leksakstut-2` |
+| tut, floden glider. En glasskiosk kommer in, och glassförsäljaren vinkar en gång. Bussen stannar där till fikapausen | 23 *Då åker vi lite till!* | `leksakstut-2` |
 
 Hugget tar 0,15 s ner och 0,5 s upp. Fisken är en enkel silverform utan ansikte. Benen går ner i vattnet hela tiden, med en ring runt varje.
 
@@ -161,12 +160,12 @@ Hugget tar 0,15 s ner och 0,5 s upp. Fisken är en enkel silverform utan ansikte
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | glassen fylls i, rosa, gräddvit och ljusgrön | 30 *En glass!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | en droppe rinner ner längs bägaren och landar på fatet. Nallen fnissar | efter droppen: 31 *Glassen är kall och god.* | `droppar`, `nalle-fniss-4` (−2,7) |
-| **lila rullgardin**, kritan ritar apelsinen: en rund frukt på en kvist med två blad, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| apelsinen fylls i | 33 *En apelsin!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| kvisten gungar lite och bladen vickar | 34 *Apelsinen växer på ett träd.* | `nalle-wow-2` (−8,6) |
-| **ljusblå rullgardin**, kritan ritar taket: en låg vinkel med rader av tegelpannor, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| taket fylls i, terrakotta, med en bit vägg och ett litet bo under kanten | 36 *Ett tak!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla svalan seglar in från höger** och landar på boets kant | när den landat: 37 *Under taket bor svalan.* | kvitter (lågt) |
+| **orange rullgardin**, kritan ritar skotern: hjulen, skölden, sadeln och korgen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| skotern fylls i, mintgrön | 33 *En skoter!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| skotern skakar lite och puffar små moln | 34 *Brum, säger skotern.* | `buss-brum` (lågt), `nalle-wow-2` (−8,6) |
+| **ljusblå rullgardin**, kritan ritar pelaren: foten, räfflorna och de två snurrorna högst upp, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| pelaren fylls i, varm sandsten | 36 *En gammal pelare!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **den lilla svalan seglar in från höger** och landar högst upp på pelaren | när den landat: 37 *Högst upp sitter svalan.* | kvitter (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -192,9 +191,9 @@ Colosseum står still. Fåglarna håller sig på himlen, bakom och ovanför kant
 
 ### Återblick ⚓, `rost-5`
 
-Utsidan i kvällsljus: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Colosseum kommer sist av stoppen och syns inte bakom de andra. Glassen står i sin bägare på fatet.
+Utsidan i kvällsljus: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden. Colosseum kommer sist av stoppen och syns inte bakom de andra. Glassen står i sin bägare på fatet, på disken i glasskiosken. Bakom allt går stadens husrad med kupolen.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Svalan.* · 50 *Fontänen.* · 51 *Hägern.* · 52 *Colosseum.* · 53 *Glassen.* · 54 *Apelsinen.* · 55 *Och taket.*
+48 *Oj, vad mycket vi har sett!* · 49 *Svalan.* · 50 *Fontänen.* · 51 *Hägern.* · 52 *Colosseum.* · 53 *Glassen.* · 54 *Skotern.* · 55 *Och pelaren.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -204,7 +203,7 @@ Utsidan i kvällsljus: bussen åker förbi allt en gång till. Varje sak poppar 
 | bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
 | | 59 *Då säger vi hej då.* | |
-| klipp: helbild. Svalan på kanten av sitt bo under taket, hägern vid fontänen och Colosseum bakom. Svalan vickar på stjärten, hägern nickar och vattnet sprutar | 60 *Hej då, Rom!* | kvitter, vatten, lågt |
+| klipp: helbild. Svalan högst upp på pelaren, hägern vid fontänen och Colosseum bakom. Svalan vickar på stjärten, hägern nickar och vattnet sprutar | 60 *Hej då, Rom!* | kvitter, vatten, lågt |
 | klipp: närbild på nallen, som vinkar | 61 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
 | kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
 
@@ -222,12 +221,12 @@ Kollade 2026-12-27. *Läst* = sidan öppnad och läst. *Sökträff* = bara läst
 |---|---|---|
 | 01b | Rom är en stor stad i Italien | Wikipedia (läst): ca 2,7 miljoner invånare, huvudstad |
 | 07, 08 | svalan hämtar lera i näbben och bygger boet av den | Wikipedia om husvala och ladusvala (läst) |
-| 05, 37 | husvalan har kluven stjärt och bygger utanpå hus, under takkanten, också i Rom | boet: Wikipedia (läst). Stjärten, och att Rom skyddar bona: sökträffar (BTO m.fl., greenMe) |
+| 05 | husvalan har kluven stjärt och bygger utanpå hus, under takkanten, också i Rom | boet: Wikipedia (läst). Stjärten, och att Rom skyddar bona: sökträffar (BTO m.fl., greenMe) |
 | 13 | Rom har över 2 000 fontäner | Wikipedia, *Fountains of Rome* (läst) |
 | 15 | sol i vattenstänk ger en regnbåge | allmänt känt, ingen källa öppnad |
 | 20, 21 | hägern står stilla på grunt vatten och hugger mycket snabbt | Wikipedia om gråhäger (läst) |
 | 19 | hägrar syns längs Tibern i Rom | sökträff: Bruno Cignini, *Il Tevere a Roma* |
-| 34 | apelsinträd växer i Rom | sökträff: Turismo Roma om Giardino degli Aranci. Just de apelsinerna är beska, och raden säger bara att de växer på träd |
+| 36 | gamla stenpelare står kvar på många platser i Rom | allmänt känt, ingen källa öppnad |
 | 41, 43 | Colosseum är av sten, ovalt (189 × 156 m), 48 m högt och nästan 2 000 år gammalt | Wikipedia (läst) |
 | 44, 45 | stora flockar starar formar moln över Rom före solnedgången, november till februari | sökträffar: Euronews, NPR, The Local. Att de syns just över Colosseum är inte belagt |
 
@@ -246,8 +245,8 @@ Kollade 2026-12-27. *Läst* = sidan öppnad och läst. *Sökträff* = bara läst
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - Colosseum avslöjas inte före stopp 4. Det syns i introt, vid stopp 4 och i slutet. ✅
 - Svalan och hägern har inte varit med i någon tidigare resa eller plan. Fontänen på Vita husets gräs i 130 nämns inte där. ✅
-- Fikapausens saker har glidit förbi utan namn: glassen vid vägen in, apelsinträden längs gatan, tegeltaken. ✅
-- Inga människor, flaggor, bilar, statyer eller text på husen. ✅
+- Fikapausens saker har glidit förbi utan namn: glassen i kiosken efter hägern. Skotern och pelaren syns först i fikapausen. ✅
+- Glassförsäljaren i kiosken är den enda människan. Inga flaggor, bilar, statyer eller text på husen. ✅
 - Malin efter handlingen: 07, 14 och 20 kommer 0,6 s in, 08 efter första trycket, 21 efter hugget, 31 efter droppen, 44 en sekund in. ✅
 - Namnen: svalan fem gånger med fikapausen (06, 07, 10, 37, 49), Colosseum fyra (42, 46, 52, 56). ✅
 - **Inte kollat än:** allt i bild. Särskilt svalan mot takkanten och boet, hägern mot grenen, näbben i vattnet och flocken mot Colosseums kant.

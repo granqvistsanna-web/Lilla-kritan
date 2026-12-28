@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [82.53333333333333, 795.4999925925936];
+pub const FIKA: [f64; 2] = [80.73333333333333, 795.4999925925882];
 const DJUR: [Djur; 4] = [Djur::Tvatt, Djur::Hus, Djur::Gas, Djur::Torn];
 
 pub fn stoppen() -> [StoppFilm; 4] {
@@ -132,7 +132,7 @@ fn staden_ute<'a>(t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     // gatan fortsätter förbi husen nedanför det som syns i fönstret, så att bussen har väg framför sig
     fframes::svgr!(<g transform={format!("translate({x:.3} {y:.3}) scale({k:.5})")}>
         <g transform="translate(0 -40)">{staden(klocka, BG_FAS + 0.15 * s, ctx)}<rect x="1600" y="874" width="1200" height="10" fill="#E2DED5" /><rect x="-900" y="882" width="3700" height="440" fill="#D3D3D0" /></g>
-        {saker}{lunden(klocka, x0, ctx)}
+        {lunden(klocka, x0, ctx)}{saker}
     </g>)
 }
 /// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T), som i tokyo_vag.rs

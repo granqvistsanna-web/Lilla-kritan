@@ -8,11 +8,11 @@ use std::f64::consts::PI;
 /// 24 paus, 25 vill du fika, 39 nu åker vi
 pub const LANGD: [f64; 3] = [R24, R25, R39];
 pub const SAKER: [Sak; 3] = [
-    Sak { bild: "berlin-munk-fika.png", kontur: include_str!("../data/form-berlin-munk-kontur.json"), wh: MUNK_WH, s: 780. / MUNK_WH[0], mitt: [1225., 510.],
+    Sak { bild: "berlin-munk-fika.png", kontur: include_str!("../data/form-berlin-munk-kontur.json"), wh: MUNK_WH, s: 620. / MUNK_WH[1], mitt: [1225., 505.],
         botten: "#3FB6AC", platta: "#66CBC2", plr: [560., 410.], linje: "hsl(22 60% 24%)", rit: 4.8, vanta: [410., -280.], liv: Liv::Sylt, fraga: R29, namn: R30, fakta: R31 },
     Sak { bild: "berlin-torn-fika.png", kontur: include_str!("../data/form-berlin-torn-kontur.json"), wh: TORN_WH, s: 740. / TORN_WH[1], mitt: [1225., 500.],
         botten: "#A78BD9", platta: "#BCA5E6", plr: [550., 420.], linje: "hsl(215 30% 24%)", rit: 4.8, vanta: [400., -200.], liv: Liv::Glittrar, fraga: R32, namn: R33, fakta: R34 },
-    Sak { bild: "berlin-kringla-fika.png", kontur: include_str!("../data/form-berlin-kringla-kontur.json"), wh: KRINGLA_WH, s: 760. / KRINGLA_WH[0], mitt: [1100., 500.],
+    Sak { bild: "berlin-kringla-fika.png", kontur: include_str!("../data/form-berlin-kringla-kontur.json"), wh: KRINGLA_WH, s: 620. / KRINGLA_WH[1], mitt: [1125., 500.],
         botten: "#6CB8EE", platta: "#8CCBF5", plr: [580., 410.], linje: "hsl(20 60% 22%)", rit: 6.0, vanta: [470., -250.], liv: Liv::Sparvar, fraga: R35, namn: R36, fakta: R37 },
 ];
 /// syltdroppen mitt på munken blir längre och hänger kvar

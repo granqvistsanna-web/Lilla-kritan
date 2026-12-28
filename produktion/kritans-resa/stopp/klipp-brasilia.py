@@ -86,6 +86,15 @@ def rita_mango(im):
     ner = lambda p: linje(np.array(p, float), 26)
     return dict(d=sluten(kant(f, 4, fast), 16), detaljer=[sluten(k, 3), d[0], ner([(392, 138), (327, 190), (242, 262), (177, 345), (107, 440), (36, 540)]), d[1], ner([(525, 160), (572, 235), (627, 330), (672, 420), (712, 530), (744, 646)]),
         ner([(330, 292), (400, 316), (446, 345), (486, 410), (520, 466), (528, 540)]), ner([(287, 318), (252, 352), (236, 400), (240, 446)])], hornradie=.008, detalj_bred=.72)
+def rita_boll(im):
+    """bollen: kanten, den mörka femhörningen i mitten, de fem sömmarna ut och innerkanten på de fem mörka fälten vid kanten"""
+    a = np.asarray(im).astype(int); syns = a[..., 3] > 128; h, b = syns.shape; m = np.array([b / 2, h / 2]); r = min(h, b) / 2; falt = storst(nd.binary_opening(syns & (a[..., :3].max(2) < 110), iterations=3), 6)
+    mitt = min(falt, key=lambda f: np.hypot(np.nonzero(f)[1].mean() - m[0], np.nonzero(f)[0].mean() - m[1])); ute = sorted((f for f in falt if f is not mitt), key=lambda f: (np.degrees(np.arctan2(np.nonzero(f)[0].mean() - m[1], np.nonzero(f)[1].mean() - m[0])) + 90 + 20) % 360)
+    fram = kant(mitt, 0); s = []
+    for f in ute:
+        k = kant(f, 0); av = np.hypot(*(k - m).T); v = np.array([np.nonzero(f)[1].mean(), np.nonzero(f)[0].mean()]) - m; v /= np.hypot(*v); ho = fram[np.argmax((fram - m) @ v)]
+        fri = av < .955 * r; i = int(np.argmax(~fri)); k = np.roll(k, -i, axis=0); s += [linje([ho + 10 * v, k[np.argmin(np.hypot(*(k - m).T))] - 8 * v], 3), linje(k[np.roll(fri, -i)], 6)]
+    return dict(d=sluten(kant(syns, 4, (b / 2, 0)), 14), detaljer=[sluten(fram, 4)] + s, hornradie=.008, detalj_bred=.8)
 SJO_W = 1050; TUVA = (1262, 612, 350)          # tuvan till höger (mitten, foten, bredden) i en 1500 px bred bild: kapybaran simmar fram bakom den
 def sjo_bild():
     """sjön med grästuvan framför till höger. Ger (bilden, tuvans bild, tuvans x och y, sjön utan tuva)"""
@@ -95,6 +104,19 @@ def sjo_bild():
     rund = g.height - 2 - 9 * np.abs((xx - b / 2) / (b / 2)) ** 2; q[..., 3] *= np.clip(rund - yy, 0, 1); g = Image.fromarray(q.astype('uint8')); x, y = round(TUVA[0] * k - b / 2), round(TUVA[1] * k - g.height)
     hel = im.copy(); sk = Image.fromarray((np.dstack([np.full((g.height + 30, b, 3), (150, 108, 62)), 105 * np.exp(-(((np.mgrid[:g.height + 30, :b][1] - b / 2) / (.40 * b)) ** 2 + ((np.mgrid[:g.height + 30, :b][0] - g.height + 3) / 9) ** 2) ** 1.5)])).astype('uint8'), 'RGBA')
     hel.alpha_composite(sk, (x, y)); hel.alpha_composite(g, (x, y)); return hel, g, x, y, im
+KAPY = (445, 318, .52 / (980 / 1050), 372, 78)          # kapybaran i sjön när den ritas: nosens x och vattenlinjen i sjöns px, skalan, vattenlinjen och nosen i riggens px. Samma tal som KS, START och LINJEN i ../nalle-flow/fika/src/brasilia.rs
+def kapybara_i_sjon(form):
+    """kapybaran i vila, bara det som är ovanför vattnet: (masken, strecken: kroppen, örat, ögat, nosen, munnen och vattnet runt den) i sjöns px"""
+    nx, vy, q, lin, nr = KAPY; rig = json.loads((A / 'dockor/kapybara/kapybara-rigg.json').read_text()); rut = json.loads((Path(__file__).parent / 'src/brasilia-rutor.json').read_text())['kapybara']; hel = Image.new('L', (1024, 1024)); ora = Image.new('L', (1024, 1024))
+    for d in rig['lager']:
+        al = Image.open(M / f'brasilia-kapybara-{d}.png').getchannel('A'); x0, y0, w, h = rut[d]; al = al.resize((round(w), round(h))); hel.paste(255, (round(x0), round(y0)), al)
+        if d == 'ora': ora.paste(255, (round(x0), round(y0)), al)
+    T = lambda p: np.array([[nx + q * (a - nr), vy + q * (b - lin)] for a, b in p]); m = np.asarray(hel) > 128; m[lin:] = 0; m = nd.binary_fill_holes(nd.binary_closing(m, iterations=6)); c = kant(m, 3); c = c[c[:, 1] < lin - 7]; i = int(np.argmax(np.hypot(*np.diff(np.r_[c, c[:1]], axis=0).T))) + 1; c = np.roll(c, -i, axis=0)
+    o = kant(np.asarray(ora) > 128, 2); ut = nd.binary_dilation(~(np.asarray(hel.crop((0, 0, 1024, 1024))) > 128), iterations=1); o = np.array([p for p in np.roll(o, -int(np.argmin(o[:, 1])), axis=0)])
+    (ex, ey, er), (mx, my, mw) = rig['oga'][0], rig['mun']; v = np.linspace(0, 2 * np.pi, 20)
+    yy, xx = np.mgrid[:form[0], :form[1]]; rx, ry = (xx - nx) / q + nr, (yy - vy) / q + lin; mask = nd.map_coordinates(m.astype(float), [ry, rx], order=1) > .5
+    v2 = np.linspace(0, 1, 30); vatten = np.c_[nx - 58 + v2 * (q * 562 + 130), vy + 9 + 5 * np.sin(v2 * 2 * np.pi * 4.2)]
+    return mask, [linje(T(c), 7), linje(T(o), 5, 5), linje(T(np.c_[ex + er * np.cos(v), ey + 1.2 * er * np.sin(v)]), 1, 3), linje(T([(114, 212), (128, 200), (142, 214)]), 3, 3), linje(T([(mx - mw / 2, my), (mx, my + 15), (mx + mw / 2, my - 6)]), 4, 4), linje(vatten, 6)]
 def rita_sjo(im, g, x, y):
     """im: sjön utan tuva"""
     a = np.asarray(im).astype(int); r, gr, b, al = (a[..., i] for i in range(4)); k = im.width / 1500; P = lambda p: np.array(p, float) * k
@@ -109,13 +131,14 @@ def rita_sjo(im, g, x, y):
     q = g.width / 915; tuva = np.array([(152, 596), (112, 440), (42, 270), (150, 370), (212, 430), (185, 210), (130, 68), (240, 210), (318, 330), (350, 170), (338, 14), (400, 170), (425, 318), (460, 150), (540, 3), (520, 180), (590, 340), (680, 190), (772, 42), (730, 230), (745, 390), (810, 300), (890, 220), (815, 380), (765, 596)], float) * q + [x, y]
     def utan(c, m, del_=0): return linje(oppen(c, m, 2, del_), 9, 9)
     strand = kant(vatten, 0, (700 * k, 0))
-    ruta = lambda x0, y0, x1, y1: (lambda m: (m.__setitem__((slice(round(y0 * k), round(y1 * k)), slice(max(0, round(x0 * k)), round(x1 * k))), True), m)[1])(np.zeros(al.shape, bool)); bakom = ruta(150, 0, 375, 335); gras = np.zeros(al.shape, bool); gras[y:y + g.height, x:x + g.width] = np.asarray(g)[..., 3] > 128; gras = nd.binary_closing(gras, iterations=6)
-    vag = [linje(P(p), 30) for p in ([(430, 380), (560, 362), (700, 350), (840, 352)], [(640, 440), (800, 420), (950, 420), (1090, 428)], [(210, 492), (330, 470), (450, 462), (560, 476)])]
-    return dict(d=utan(kant(ig, 4, (900 * k, 0)), bakom), detaljer=[utan(strand, bakom | gras), utan(strand, bakom | gras, 1)] + vass + sten + [linje(tuva, 3, 5)] + vag, hornradie=.006, detalj_bred=.66)
+    ruta = lambda x0, y0, x1, y1: (lambda m: (m.__setitem__((slice(round(y0 * k), round(y1 * k)), slice(max(0, round(x0 * k)), round(x1 * k))), True), m)[1])(np.zeros(al.shape, bool)); kapy, kstreck = kapybara_i_sjon(al.shape); bakom = ruta(150, 0, 375, 335) | kapy; gras = np.zeros(al.shape, bool); gras[y:y + g.height, x:x + g.width] = np.asarray(g)[..., 3] > 128; gras = nd.binary_closing(gras, iterations=6)
+    vag = [linje(P(p), 30) for p in ([(200, 492), (290, 474), (380, 465), (470, 468)], [(330, 398), (420, 386), (510, 380), (580, 380)])]
+    return dict(d=utan(kant(ig, 4, (900 * k, 0)), bakom), detaljer=[utan(strand, bakom | gras), utan(strand, bakom | gras, 1)] + vass + sten + [linje(tuva, 3, 5)] + kstreck + vag, hornradie=.006, detalj_bred=.66)
 def fika_om(namn):
-    """bara mangon och/eller sjön: bilden, teckningen och raderna i brasilia_matt.rs (python3 klipp-brasilia.py mango sjo)"""
+    """bara bollen, sjön och/eller staden: bilden, teckningen och raderna i brasilia_matt.rs (python3 klipp-brasilia.py boll sjo)"""
     f = Path(__file__).parent / 'src/brasilia_matt.rs'; txt = f.read_text()
-    if 'mango' in namn: fikabild('mango', oppna('mango-fika'), 'MANGO', 830, rita_mango)
+    if 'stad' in namn: stad()
+    if 'boll' in namn: fikabild('boll', oppna('boll-fika'), 'BOLL', 800, rita_boll); txt = re.sub(r'pub const MANGO_.*\n', '', txt)
     if 'sjo' in namn:
         hel, g, x, y, im = sjo_bild(); fikabild('sjo', hel, 'SJO', SJO_W, lambda ny: rita_sjo(im, g, x, y)); g2 = lager('sjo-gras', g, None, 'SJO_GRAS'); X['SJO_TUVA'] = [float(x), float(y), float(g2.width), float(g2.height)]; txt = re.sub(r'pub const SJO_BRO.*\n', '', txt)
     for rad in [f'pub const {c}: Bild = ("{n}", {q:.4f});' for c, (n, q) in BILD.items()] + [f'pub const {c}: [f64; 2] = [{w}., {h}.];' for c, (w, h) in FIKA_WH.items()] + (['pub const SJO_TUVA: [f64; 4] = {};'.format(X['SJO_TUVA'])] if 'sjo' in namn else []):
@@ -124,6 +147,11 @@ def fika_om(namn):
 def fikabild(n, im, c, b, rita):
     if im.width > b: im = im.resize((b, round(im.height * b / im.width)), Image.LANCZOS)
     lager(f'{n}-fika-liten', im, 240, f'{c}_LITEN'); im = spara(im, None, f'brasilia-{n}-fika.png'); FIKA_WH[f'{c}_WH'] = im.size; (F / f'form-brasilia-{n}-kontur.json').write_text(json.dumps(rita(im)))
+def stad():
+    """den bortre husraden (samma hus, spegelvända och lite i dis) och kiosken där ostbröden säljs (Sanna 28/12). Också för sig: python3 klipp-brasilia.py stad"""
+    lager('husrad-bak', dis(oppna('husrad').transpose(Image.FLIP_LEFT_RIGHT), .3), 520, 'HUS_BAK')
+    k = np.asarray(oppna('kiosk')).copy(); h, b = k.shape[:2]; yy, xx = np.mgrid[:h, :b]; k[..., 3][(yy > .096 * h) & (yy < .668 * h) & ((xx < .094 * b) | (xx > .907 * b))] = 0          # de vita vingarna på sidorna såg ut som gardiner
+    lager('kiosk', Image.fromarray(k), 900, 'KIOSK')
 def main():
     # (lagrets fil, namnet i media, höjden, konstanten, höjden på den lilla kopian)
     for fil, n, h, c, liten in (('husrad', 'husrad', 700, 'HUS', 0), ('mangotrad', 'mangotrad', 760, 'MANGOTRAD', 0), ('gultrad', 'gultrad', 740, 'GULTRAD', 0), ('savtrad', 'savtrad', 560, 'SAVTRAD', 0), ('buske', 'buske', 260, 'BUSKE', 0), ('mur', 'mur', 250, 'MUR', 0),
@@ -133,6 +161,7 @@ def main():
         im = brun_kolv(oppna(fil)) if n == 'vasstra' else oppna(fil); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
     lager('hus-langt', dis(oppna('husrad'), .5), 120, 'HUS_LANGT'); d = oppna('dack'); lager('dack-liten', d.resize((d.width // 3, max(6, d.height // 3)), Image.LANCZOS), None, 'DACK_LITEN')
+    stad()
     k = lager('katedral', oppna('katedral'), 1300, 'KATEDRAL'); lager('katedral-liten', k, 520, 'KATEDRAL_LITEN'); glas(k)
     Image.open(L / 'brasilia.jpg').resize((2047, 1152), Image.LANCZOS).save(UT / 'brasilia.jpg', quality=93)
     # fikans saker och deras konturer
@@ -157,4 +186,4 @@ def main():
     (Path(__file__).parent / 'src/brasilia_matt.rs').write_text('\n'.join(rader) + '\n')
 if __name__ == '__main__':
     if sys.argv[1:]: fika_om(sys.argv[1:])
-    else: main(); fika_om(['mango', 'sjo'])
+    else: main(); fika_om(['boll', 'sjo'])

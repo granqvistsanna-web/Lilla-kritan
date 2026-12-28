@@ -6,17 +6,23 @@ Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`krit
 
 ## BILDEN BYGGS OM 28/12 – läs det här först
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Två punkter från Sanna rättas:** munken och kringlan ska ligga ner på faten i kiosken, och spårvagnens luftledningar ska vara svagare och gå mellan stolpar. Röstjobbet kl. 22.30 gör bara delningen och kontrollen av tagningarna (steg 1–4) så länge den här rutan står här. Avsnittets session tar bort den när filmen är klar.
 
-Nya fikasaker, godkända av Sanna 28/12: tv-tornet (33, 34, 54) i stället för lindbladet, kringlan (36, 37, 55) i stället för häcken. `rost-*.txt` är redan ändrade (1885 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+## LÄGE 2026-12-28 kl. 13 (för en ny session)
 
-## LÄGE 2026-12-27 (för en ny session)
+**FÖRHANDSVISNINGEN UTAN RÖST: KLAR** (28/12 kl. 13.00). Den ligger i `film/avsnitt-128-forhandsvisning-text.mp4` (4:51, Malins rader som text) och på kort 128 med status `granska`. Alla sju delarna är omrenderade efter Sannas feedback 28/12 och de fyra kraven i [`format/kritans-resa.md`](../../format/kritans-resa.md), och granskade i täta bilder. **Ingen har lyssnat på ljudet.** Den schemalagda röstkörningen får göra steg 1–12 i *Efter inspelningen av rösten*. (Stod det INTE KLAR här fick den bara göra steg 1–4.)
 
-**FÖRHANDSVISNINGEN UTAN RÖST: KLAR** (27/12 kl. 18.23). Den ligger i `film/avsnitt-128-forhandsvisning-text.mp4` (4:49, Malins rader som text), är granskad i bild och ligger på kort 128 med status `pagar`. **Ingen har lyssnat på ljudet.** Den schemalagda röstkörningen får göra steg 1–12 i *Efter inspelningen av rösten*. (Stod det INTE KLAR här fick den bara göra steg 1–4.)
+**Det röstkörningen kl. 22.30 behöver veta:**
+- **Nya rader sedan 27/12:** 33 *Ett högt torn!*, 34 *Kulan glittrar i solen.*, 36 *En kringla!*, 37 *Sparven får en smula.*, 54 *Tornet.*, 55 *Och kringlan.* `rost-*.txt` gäller före äldre text. Lindbladet och häcken är inte längre fikasaker.
+- **`FIKA` i `berlin_vag.rs`** är 80,333 s nu och stämmer med programmet. När `langder.py` har körts på den riktiga rösten ändras längden: kontrollera `FIKA` igen i steg 7.
+- **Alla sju delarna** ska renderas om med rösten, eftersom tiderna flyttas.
+- **Bygg bara** med `bash verktyg/rendera-plats.sh bash produktion/kritans-resa/bygg-resor.sh a`, inga egna cargo-kommandon och ingen egen byggmapp. Skriptet stannar under 20 GB ledigt. Programmet är nu 1 935 MB, gränsen är 1 950.
+
+**Nytt i bilden 28/12 (Sannas fem punkter):** bakgrunden är densamma genom hela glidet in i bussen; kafékvinnan står i boden med munk och kringla på disken, också i återblicken; kontaktledning och stolpar vid båda spårvagnarna och i återblicken; munken har sylt och florsocker och teckningen följer bilden; häcken blev en kringla och sparven pickar på en smula bredvid fatet. **Dessutom:** tv-tornet i stället för lindbladet, tornet långt bort i staden från stopp 3 och en sammanhängande husrad i återblicken.
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Godkända, bygg båda"*) och filmen byggs. Porten som slutplats och spårvagnen som stopp 2 gäller. **Rösten spelas in 28/12**, se *Efter inspelningen av rösten*.
 
-**Var bygget står (27/12):** allt är byggt och alla sju delarna är renderade i halv skala, med rösten som text. Kvar är rösten och allt efter den, se *Efter inspelningen av rösten*. Kortet blir `granska` först när Malins röst är inlagd (Sanna 27/12: *"behöver malin lines first"*, via huvudsessionen), se steg 12.
+**Var bygget står (28/12):** allt är byggt och renderat i halv skala, med rösten som text. Kvar är rösten och allt efter den, se *Efter inspelningen av rösten*.
 
 **Rättat efter första filmen (27/12):** skenorna ligger under spårvagnens hjul och deras vändslinga håller sig från gräset, den vita konturen följer vagnen i stället för skuggan, lindbladet ligger på stenbjörnens huvud i stället för att sväva, och häcken vid sparvens stopp syns redan i slutet av vägen in (annars dök den upp i klippet). I den delade fikapausen (`nalle-flow/fika/src/main.rs`, alla resor): gardinens mask är 4 px lägre i höjd och den ljusa ovalen klipps mot duken, så att den inte sticker ut under listen.
 
@@ -38,13 +44,14 @@ Nya fikasaker, godkända av Sanna 28/12: tv-tornet (33, 34, 54) i stället för 
 **Mina val i bygget (27/12):**
 - **Sparven** är förlaga 2, ungefär 105 px hög i fönstret (duvan i 124 var 260). Den hoppar i stället för att flyga, badar i en grop vid lindens fot och visas i närbild 4 gånger. **Vildsvinet** är förlaga 1, runt och mjukt med en liten bete.
 - **Dockorna är klippta direkt ur förlagorna**, inte ur egna dockark: förlagornas vita kant delade redan kroppen i rätt delar. Den uppburrade sparvkroppen är gjord av sparvens egen kropp.
-- **Fikapausens saker är från Flow (28/12):** munken och kringlan på ståndets tallrik och tv-tornet (`original/10–12`, klippta med `lager/rita.py`). Det gula lindbladet på stenbjörnens huvud är ritat i kod.
+- **Fikapausens saker är från Flow (28/12):** munken och kringlan på fat och tv-tornet (`original/10–12`, klippta med `lager/rita.py`). Teckningen är bildens egen kontur plus detaljstreck (`stopp/berlin-detaljer.json`) och fyller minst två tredjedelar av plattans höjd. Samma bilder står på bodens disk hos kafékvinnan, vid stopp 1 och i återblicken. Det gula lindbladet på stenbjörnens huvud är ritat i kod.
 - **Spårvagnens kontur är vit.** Gul syns inte på den gula vagnen, vit syns tydligt. Alla andra ord har gul kontur.
-- **Skenorna** kommer ut ur en sidogata och syns först när sparven har glidit bort bakom nallen. De slutar i en liten slinga bakom det sista huset. Den andra spårvagnen (15) är samma bild, mindre och längre bort, på ett eget spår.
+- **Skenorna** kommer ut ur en sidogata och syns först när sparven har glidit bort bakom nallen. De slutar i en liten slinga bakom det sista huset. Den andra spårvagnen (15) är samma bild, mindre och längre bort, på ett eget spår. **Kontaktledningen** (28/12, Sanna: *"spårvagn need line above too"*) går över varje spår på strömavtagarens höjd, med stolpar på trottoaren, också i återblicken.
 - **Vildsvinet gömmer sig bakom två buskar**, så att bara den borstiga ryggen syns i gissningen.
 - **Stenbjörnen** är den utan mun, som ser mest ut som sten. Den sitter rakt framifrån, så att öronen över häcken liknar nallens. Häcken är så hög att ögonen är gömda. Bussen rullar 300 px medan häcken glider undan.
 - **Lindbladet** som landar på stenbjörnen är gult. Ett grönt försvann mot trädet.
 - **Nallens ögon** är de mjukare i vändningarna (`ogon_mjuka.py`), som i 108.
+- **Staden i återblicken (28/12)** är en sammanhängande husrad med trottoar framför en lägre rad längre bort, med en kort lucka för porten. Tv-tornet står bakom taken till vänster om boden och får kontur på *Tornet.* Bussen saktar in vid boden, så att munken, tornet och kringlan hinner visas.
 - **Porten** har sex pelare, fyra hästar och en tom vagn, utan kusk. Den glider in från höger när bussen bromsar i slutet.
 - **Klockan** är två korta, dämpade slag och **grymtet** är sänkt och filtrerat (Openverse, CC0, se `ljud/README.md`).
 
@@ -172,7 +179,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | 3 · Flow-klipp på nallen | behövs inte. Nallen vinkar med klippet `arm`, som finns | |
 | 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 885 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
 | 5 · Ljud | lagt utan röst. **Ingen har lyssnat än** | `nalle-flow/ljud/bygg-berlin.py`, [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | ✅ klar utan röst 27/12, 4:49. Granskad med täta bilder runt beröringarna och alla skarvar, `qa-film.sh` utan anmärkning. Väntar på Malins röst | `film/avsnitt-128-forhandsvisning-text.mp4` |
+| 6 · Förhandsvisning | ✅ klar utan röst 28/12, 4:51. Granskad med täta bilder runt de fem punkterna, beröringarna och skarvarna, `qa-film.sh` utan anmärkning. Väntar på Malins röst | `film/avsnitt-128-forhandsvisning-text.mp4` |
 
 ## Kort
 
@@ -388,10 +395,10 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 - En sann sak vid varje stopp, se tabellen. ✅
 - Stenbjörnen avslöjas inte före stopp 4, och porten syns bara i introt och slutet. ✅
 - Sparven och vildsvinet har inte varit med i någon tidigare resa eller något tidigare förslag (grisen är 108:s, duvan 124:s). Tokyo får en annan liten fågel. ✅
-- Fikapausens tre saker har glidit förbi utan namn: munken och kringlan på bodens disk. Tornet syns först i fikapausen, sedan bakom husen i återblicken. ✅
+- Fikapausens tre saker har glidit förbi utan namn: munken och kringlan på bodens disk. Tornet syns långt bort över parken från stopp 3, stort i fikapausen och bakom husen i återblicken. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Ingen målad björnstaty och ingen gubbe i trafikljuset: båda är skyddade. ✅
 - Malin efter handlingen: 07, 14, 20 och 42 kommer 0,6 s in. ✅
 - Inget går genom något, kollat på täta stillbilder 27/12: sparvens hopp och sandbad, spårvagnen in och ut på rälsen, trynet i lövhögen, öronen över häcken, nallens vinkning och bladet på björnens huvud. ✅
 - Skarvarna mellan delarna: bara bussens lilla steg skiljer, och stenbjörnen → slutet är ett planerat klipp. Det gula bladet och sparvhuvudena är kollade i rörelse. ✅
-- `qa-film.sh` på filmen utan röst 27/12: inget fryst, ingen tystnad över 3 s, alla rader tomma. ✅
+- `qa-film.sh` på filmen utan röst 28/12: inget fryst, ingen tystnad över 3 s, alla rader tomma. ✅
 - **Inte kollat än:** ljudet (ingen har lyssnat), Malins röst och rader mot bilden (görs efter 28/12), och medianbilden mot 5,6 s. En automatisk mätning, som missar mjuka klipp, ger 7,3 s, exakt som för 124.

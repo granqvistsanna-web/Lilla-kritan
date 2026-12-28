@@ -12,23 +12,26 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 
 ## LÄGE 2026-12-28 (för en ny session)
 
-**Sannas två punkter 28/12:**
-- **Mangon** (*"better drawing"*): kritan ritar frukten, kvisten, två blad med mittnerv, den röda kinden och glansen var för sig, spårat ur bilden. `rit` är 5,6 s (var 4,8).
-- **Sjön** (*"change this"*, Sannas val): en ny bild ur Flow med strand och vass (`lager/original/sjo-v1.jpeg`), en teckning med samma delar, och kapybaran som simmar in i stället för de tre bågarna. Rad 37 är *"Här simmar kapybaran."* `rit` är 6,5 s (var 5,0). Koden: `simmar` i `nalle-flow/fika/src/brasilia.rs`. Återblicken visar samma sjö.
-- Teckningarna görs om med `python3 -W ignore klipp-brasilia.py mango sjo` i `stopp/`. Nyckeln `detalj_bred` i konturfilen gör detaljstrecken smalare än konturen.
+**Ombyggt 28/12 efter Sannas feedback och de fyra kraven på alla resor** (förhandsvisningen med text är 301,4 s, i halv upplösning):
+- **Fotbollen i stället för mangon** (33, 34, 54): ny bild ur Flow (`lager/original/boll-v2.jpeg`). Kritan ritar kanten, femhörningen, fem sömmar och fem fält ur samma bild. Bollen studsar en gång (`studsar` i `nalle-flow/fika/src/brasilia.rs`) och ligger på gräs i återblicken.
+- **Sjön** (Sannas val: strand och vass, utan bågar): kritan ritar också kapybaran. Den ligger kvar på samma ställe när bilden fylls i och simmar sedan åt vänster (`simmar`). Kraven nämnde bron som detalj i teckningen. Den är inte med, eftersom Sanna valde sjön utan bågar.
+- **Fast bakgrund i glidet:** `ute_saker()` i `stopp/src/brasilia_vag.rs`, samma lösning som Berlin och Helsingfors.
+- **Kiosken med kafékvinnan** (`kiosken` i `stopp/src/brasilia.rs`) säljer ostbröden på gatan efter tukanen och i återblicken, och vinkar en gång. Hon ritas bara med `KVINNA=1`, som står i `rendera-brasilia.sh`.
+- **Staden:** två husrader på olika djup vid vägen in, i återblicken och på slutplatsen (`staden` i `stopp/src/slut_brasilia.rs`), på en trottoar, med en lucka där katedralen står. Väggarna möts i skarvarna, och gatans träd och kiosken ligger i samma djup. Stopp 2 är fortfarande en öppen plats, som manuset säger.
+- Teckningarna görs om med `python3 -W ignore klipp-brasilia.py boll sjo` i `stopp/`, husraden och kiosken med `… stad`.
 
 **Till röstjobbet 28/12 kl. 23.45:**
-- `FIKA` i `stopp/src/brasilia_vag.rs` är nu `[81.3333, 795.5]` med de uppskattade längderna (var 79,0333). Den ska sättas om med den riktiga rösten som i steg 3 nedan.
-- Rad 37 heter `37-har-simmar-kapybaran`. En fil med den gamla raden (*Över sjön hoppar bron*) ska inte användas.
-- Kapybaran simmar i ca 10 s från `liv_2`, så rad 37 och 38 får bli längre utan att den stannar tvärt. Titta på täta bilder från `liv_2` till att rullgardinen är uppe.
-- Rendera alla delar utan `snabb`, även `fika-brasilia`, `kapybaran` och `slut-brasilia`, som ändrades 28/12.
+- `FIKA` i `stopp/src/brasilia_vag.rs` är `[81.6, 800.5]` med de uppskattade längderna. Den ska sättas om med den riktiga rösten som i steg 3 nedan.
+- Nya filnamn: `33-en-fotboll`, `34-har-spelar-manga-fotboll`, `54-fotbollen` och `37-har-simmar-kapybaran`. Filer med de gamla raderna om mangon och bron ska inte användas.
+- Kapybaran simmar i ca 9 s från `liv_2`, så rad 37 och 38 får bli längre utan att den stannar tvärt. Titta på täta bilder från `liv_2` till att rullgardinen är uppe.
+- Rendera introt och alla delar utan `snabb`.
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 130–132 är godkända, bygg alla tre"*). Filmen byggs fram till en förhandsvisning utan röst, utan delgodkännanden. Rösten spelas in 28/12. Fråga före krediter, slutrendering, commit och uppladdning.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Tukanen och kapybaran är tagna från förslaget Sydamerika** (resa 13), med fåglarna som landar. Frågan stod i planen och är inte besvarad. Görs Brasilia, så stryks Sydamerika eller får två nya djur (myrsloken och tapiren är kvar).
 - **Katedralen är med, som i planen.** Den är en kyrka, och i Tokyo (129) höll jag tempel utanför. Här är det formen som är saken: vita spetsar som en krona, och glas i blått, grönt och vitt. Vill Sanna hellre slippa en kyrka finns kongressens två vita skålar, en rättvänd och en upp och ner.
-- **Fikapausens sjö: Sanna valde 28/12** en finare sjö med strand och vass, utan bågar, där kapybaran simmar in (*"Här simmar kapybaran."*). Tidigare hoppade bron över sjön. Kapybaran nämns alltså före stopp 4, där Malin sedan frågar *"Vem är det där?"* om ryggen i gräset.
+- **Fikapausens sjö: Sanna valde 28/12** en finare sjö med strand och vass, utan bågar, där kapybaran simmar (*"Här simmar kapybaran."*). Tidigare hoppade bron över sjön. Kapybaran syns och nämns alltså före stopp 4, där Malin sedan frågar *"Vem är det där?"* om ryggen i gräset.
 - **Småfåglarna hoppar ner** på kapybaran från ett vasstrå. Inga fåglar flyger i resorna.
 - **Tukanen äter en liten röd frukt**, inte en mango, som är för stor. Den kastar huvudet bakåt så att frukten rullar ner. Planens kast upp i luften är inte hur tukaner äter (faktakollen 27/12). Mangoträden står längs gatan vid vägen in.
 - **Bron har inget namn i filmen.** Den heter efter en person, och namnet är svårt att säga.
@@ -46,7 +49,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 - **Tukanen** hoppar ut ur bladen i två hopp, tar en röd frukt på kvisten framför sig och kastar huvudet bakåt. Näbben är två halvor, och frukten rullar mellan dem.
 - **Bron** är en båge och en brobana. Halva bågen ligger framför brobanan och halva bakom, åt växelvis håll. Vajrar, pelare och spegelbild ritas i kod.
 - **Katedralen och bron har var sitt klipp till utsidan** (rad 14 och 21). Glaset tänds i blått, grönt och vitt på orden i rad 15.
-- **Sjön, stranden, vägen och brödhuset** ritas i kod. Molnen är egna bilder som driver sakta.
+- **Sjön, stranden och vägen** ritas i kod. Molnen är egna bilder som driver sakta.
 - **Kapybarans pip är ett marsvin** (CC0), en nära släkting: det fanns ingen fri inspelning av en kapybara. **Tukanens rop är en riktig jättetukan** med licensen CC BY 4.0, så Fabrício Grigolin ska anges i YouTube-beskrivningen. Raden står i [`youtube.md`](youtube.md).
 - **Bron heter `trebagsbron` i skripten**, eftersom `bron` redan är Köpenhamns.
 
@@ -54,7 +57,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"` utskrivet i varje jobb** (Sanna 27/12: *"sluta använda 3 du måste använda modell 2.1"*), `max_credits: 0`, högst två jobb i kön åt gången.
 
-**Förhandsvisningen utan röst: BYGGD OCH KONTROLLERAD** (27/12 kl. 21.50, med fat under ostbrödet). Filmen är `film/avsnitt-131-forhandsvisning-text.mp4`: 298,8 s (4 min 59 s) i halv upplösning, med Malins rader som text i bild. Den ligger på feedbacksidan som kort 131 med status `granska` (Sanna bad 27/12 kl. 21.38, via huvudsessionen, att få granska filmen utan röst). Efter inspelningen görs alla stegen nedan.
+**Förhandsvisningen utan röst: BYGGD OCH KONTROLLERAD** (28/12, ombyggd efter feedbacken). Filmen är `film/avsnitt-131-forhandsvisning-text.mp4`: 301,4 s (5 min 1 s) i halv upplösning, med Malins rader som text i bild. Den ligger på feedbacksidan som kort 131 med status `granska` (Sanna bad 27/12 kl. 21.38, via huvudsessionen, att få granska filmen utan röst). Efter inspelningen görs alla stegen nedan.
 
 **Det här är kollat:** varje del i kontaktark, täta bilder runt frukten i näbben, fåglarnas hopp och pickande, kapybaran som reser sig och träden som glider undan från katedralen, sista mot första bilden i alla sex skarvar, `qa-film.sh` (tomt efter kolon, utom den svarta sekunden mellan slutet och outrot, som Paris, Köpenhamn och Tokyo också har) och `prompt.py --lista`.
 
@@ -89,7 +92,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | spelas in 28/12, körningen `130-132-malin-28-dec` | `rost-*.txt` |
 | 5 · Ljud | klart 27/12 för förhandsvisningen: djurljuden, vattnet och mixen. Inga ord enligt whisper, **ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `produktion/kritans-resa/nalle-flow/ljud/bygg-brasilia.py` |
-| 6 · Förhandsvisning | utan röst klar 27/12, 298,8 s, kort 131 som `granska`. Med röst efter 28/12 | `film/avsnitt-131-forhandsvisning-text.mp4`, `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
+| 6 · Förhandsvisning | utan röst ombyggd 28/12, 301,4 s, kort 131 som `granska`. Med röst efter 28/12 | `film/avsnitt-131-forhandsvisning-text.mp4`, `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
 
 ## Kort
 
@@ -101,7 +104,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan, och vägen längs sjön) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | tukanen, katedralen, bron, kapybaran |
-| **Fikapausens saker (3)** | ostbrödet (hur det känns), mangon (vad som växer), sjön (var kapybaran simmar) |
+| **Fikapausens saker (3)** | ostbrödet (hur det känns), fotbollen (vad många spelar), sjön (var kapybaran simmar) |
 | **Stora ögonblicket** | kapybaran sitter alldeles still, och en liten fågel hoppar upp på ryggen. Och en på huvudet |
 | **Kärna** | Den som sitter stilla får kompisar |
 | **Barnet övar på** | fyra nya ord, stor och lätt, på ryggen och på huvudet, och att sitta still |
@@ -155,9 +158,9 @@ Planeten, bussen landar, kritan ritar vägen till Brasilien, **katedralen** popp
 | samma bild | 01b *Brasilia är en stor stad i Brasilien!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Brasilia?* | svagt swoosh |
-| bussen startar. I ett husfönster står en korg med små runda bröd | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar och husen glider förbi | 04 *Nu åker vi!* | `leksakstut-2` |
 
-Inga djur syns här, inga vita spetsar och ingen sjö. Mangoträden och bröden glider förbi utan namn.
+Inga djur syns här, inga vita spetsar och ingen sjö. Mangoträden glider förbi utan namn. Kiosken kommer först efter tukanen (Sanna 28/12: den ska inte stå bakom bussen i första bilden).
 
 ### Stopp 1, tukanen, `rost-2`
 
@@ -170,7 +173,7 @@ Inga djur syns här, inga vita spetsar och ingen sjö. Mangoträden och bröden 
 | klipp: närbild. **Tukanen plockar en röd frukt med näbbens spets, kastar huvudet bakåt, och frukten rullar ner i gapet** | när frukten är nere: 07 *Tukanen kastar huvudet bakåt. Ner åker frukten!* | ett litet `pop` när frukten är nere, sedan `nalle-fniss-4` (−2,7) |
 | klipp: halvbild på näbben från sidan. Tukanen vickar lätt på huvudet | 08 *Näbben är stor, men den är jättelätt.* | `nalle-ooo-2` (−16,3) |
 | klipp: helbild. Tukanen nickar med hela näbben | 10 *Hej då, tukanen!* | tukanens läte, `nalle-hejda-1` (−6,3) |
-| tut, trädet glider | 11 *Vi åker vidare!* | `leksakstut-2` |
+| tut, trädet glider. Kiosken med ostbröden glider förbi, och kafékvinnan vinkar en gång | 11 *Vi åker vidare!* | `leksakstut-2` |
 
 Tukanen hoppar men flyger inte. Frukten hålls i näbbens spets och rullar ner mellan näbbhalvorna, aldrig genom dem. Den kastas inte upp i luften: så gör tukaner inte. Nummer 09 är tomt, som i 124.
 
@@ -216,12 +219,12 @@ Bron är tom, utan bilar. Ingen kapybara och inget gräs vid stranden syns här.
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | brödet fylls i, gyllene | 30 *Ett ostbröd!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | en liten ångslinga stiger. Nallen luktar och slickar sig om munnen | 31 *Ostbrödet är varmt och mjukt.* | `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar mangon: först den runda, lite sneda frukten, sedan kvisten, två blad med mittnerv och den röda kinden, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| mangon fylls i, gul och röd | 33 *En mango!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| mangon gungar på sin kvist | 34 *Mangon växer på träden längs gatan.* | `nalle-wow-2` (−8,6) |
-| **ljusblå rullgardin**, kritan ritar sjön: stranden, vattnet, vassen med fyra bruna kolvar, två stenar, en grästuva och tre vågor, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| **lila rullgardin**, kritan ritar fotbollen: först den runda kanten, sedan femhörningen i mitten, sömmarna och de fem fälten längs kanten, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| fotbollen fylls i, vit och svart | 33 *En fotboll!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| bollen studsar lugnt en gång | 34 *Här spelar många fotboll.* | `nalle-wow-2` (−8,6) |
+| **ljusblå rullgardin**, kritan ritar sjön: stranden, vattnet, vassen med fyra kolvar, två stenar, en grästuva och kapybaran som ligger i vattnet, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | sjön fylls i | 36 *En sjö!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **kapybaran simmar in** från höger, fram bakom grästuvan, lugnt åt vänster med vattenlinjen under munnen | 2,45 s in, när hela kapybaran syns: 37 *Här simmar kapybaran.* | vattnet som kluckar (`klucka-1`), lågt |
+| **kapybaran, som kritan ritade i sjön, börjar simma** lugnt åt vänster med vattenlinjen under munnen | 0,8 s in: 37 *Här simmar kapybaran.* | vattnet som kluckar (`klucka-1`), lågt |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -249,7 +252,7 @@ Kapybaran sitter med alla fyra tassarna synliga, inget är gömt i gräset. Fåg
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Tukanen.* · 50 *Katedralen.* · 51 *Bron.* · 52 *Kapybaran.* · 53 *Ostbrödet.* · 54 *Mangon.* · 55 *Och sjön.*
+48 *Oj, vad mycket vi har sett!* · 49 *Tukanen.* · 50 *Katedralen.* · 51 *Bron.* · 52 *Kapybaran.* · 53 *Ostbrödet.* · 54 *Fotbollen.* · 55 *Och sjön.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -282,7 +285,7 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 | 13–15 | katedralen har 16 böjda pelare som liknar en krona, med glas i blått, grönt, vitt och brunt emellan | Google Arts & Culture, Wikipedia. Raden säger tre av färgerna |
 | 19–21 | bron har tre bågar som går snett över brobanan, ritade efter en sten som studsar över vattnet | Wikipedia, Money Times |
 | 31 | ostbrödet äts varmt och är mjukt och segt inuti | Wikipedia om pão de queijo (att det äts varmt står bara i sökträffar) |
-| 34 | mangoträd står längs gator och i parker i Brasilia | stadens nyhetsbyrå Agência Brasília |
+| 34 | fotboll är den vanligaste sporten i Brasilien | allmänt känt, inte kollat mot en källa |
 | 37, 41 | kapybaror bor längs sjöns stränder i Brasilia | Correio Braziliense 2023: på en fjärdedel av stranden |
 | 42–44 | småfåglar sitter på kapybaror och plockar flugor och fästingar. Fågeln i bilden är en liten tyrann med gul mage | Wikipedia om arten, en studie i Papéis Avulsos de Zoologia. Ingen studie från just Brasilia |
 | bilden | de gula träden blommar utan blad i juli–september, och mangon är mogen i november–januari | Jornal de Brasília, Correio Braziliense. Bilden blandar alltså två årstider, se Mina val |
@@ -303,7 +306,7 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 - En sann sak vid varje stopp, se tabellen. ✅
 - Kapybaran syns och nämns i fikapausens sjö före stopp 4, efter Sannas val 28/12. ⚠️ Katedralen syns i introt, vid stopp 2 och i slutet. ✅
 - Tukanen och kapybaran har inte varit med i någon byggd resa. De står i förslaget Sydamerika (resa 13), som då ändras. ⚠️
-- Fikapausens tre saker har glidit förbi utan namn: bröden i fönstret och mangoträden vid vägen in, sjön vid stopp 3. ✅
+- Fikapausens tre saker har glidit förbi utan namn: bröden i kiosken efter tukanen och sjön vid stopp 3. Fotbollen syns först i fikapausen (Sannas byte 28/12). ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger, ingen text på husen. ✅
 - Malin efter handlingen: 07 när frukten är nere, 15 kommer 0,6 s in, 20 när den tredje bågen är inne, 42 och 43 kommer 0,8 s in. ✅
 - Fötterna syns: kapybaran sitter med tassarna framför sig. ✅

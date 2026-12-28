@@ -19,6 +19,9 @@ Listan visar vad manuset kräver, och vad som är valt. Prompterna står längre
 | 13 | Fikapausen | risbollen, tallen, bron | ✅ v2. Kritans detaljstreck: `lager/detaljstreck.json` |
 | 14 | Kod | bubblorna, fågelns ögonring, tågets fart, blomregnet, vinden i grenarna | |
 | 15 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt | |
+| 17 | Kiosken (28/12) | en låg träkiosk med blågrått tak och tom lucka. Kafémannen är 130:s | se `lager/original/14-kiosk.jpeg` |
+| 18 | Höghusen (28/12) | en obruten rad ljusa höghus långt bort, utan text | se `lager/original/15-langhus.jpeg` |
+| 19 | Fikapausen (28/12) | solfjädern i stället för tallen, risbollen på fat och en bro med fler delar | se `lager/original/16-fika.jpeg`, `17-bro.jpeg` |
 | 16 | Miniatyr | karpen stor, rosa grenar upptill | ☐ |
 
 ## Prompterna

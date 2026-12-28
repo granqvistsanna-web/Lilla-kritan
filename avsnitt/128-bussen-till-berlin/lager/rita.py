@@ -16,7 +16,7 @@ def lab_storst(m): lab, n = nd.label(m); return lab == 1 + int(np.argmax(nd.sum(
 def pa_fat(fil, ut, bred, ner, **k):          # saken på ståndets tallrik (nedre delen av fat.png), `bred` px av tallrikens 961 och `ner` px ner bakom kanten: samma bild i fikapausen och på disken
     im = klipp(fil, **k); f = Image.open(H / 'fat.png').convert('RGBA'); t = f.crop((0, 441, f.width, f.height)); m = im.resize((bred, round(bred * im.height / im.width)), Image.LANCZOS)
     b = Image.new('RGBA', (f.width, m.height - ner + t.height)); b.alpha_composite(m, ((f.width - bred) // 2, 0)); b.alpha_composite(t, (0, m.height - ner)); b.save(H / ut, optimize=True); print(ut, b.size, 'saken', m.size)
-def munk(): pa_fat('10-munk.jpeg', 'munk-fika.png', 690, 16, tat=30)
+def munk(): pa_fat('10-munk.jpeg', 'munk-fika.png', 828, 19, tat=30)
 def torn():          # tv-tornet (28/12, i stället för lindbladet), utan fat. Antennen, halsen och skaftet görs knubbigare rad för rad, så att kritans linje får plats i dem. Kulan är orörd
     im = klipp('12-torn.jpeg', bred=0); a = np.asarray(im).astype(float); h, w = a.shape[:2]; b = np.array([np.ptp(np.nonzero(r)[0]) if r.any() else 0 for r in a[..., 3] > 128]); kula = np.nonzero(b > .72 * w)[0]; r = w / 2; my = (kula[0] + kula[-1]) / 2; hals = next(y for y in range(h) if b[y] > .25 * w)
     c = np.array([np.nonzero(q)[0].mean() if q.any() else w / 2 for q in a[..., 3] > 128]); p = np.pad(a, ((0, 0), (60, 60), (0, 0))); ut = np.zeros_like(p); x = np.arange(w + 120)
@@ -24,7 +24,9 @@ def torn():          # tv-tornet (28/12, i stället för lindbladet), utan fat. 
         k = 1. if abs(y - my) < r - 3 else 2.1 if y < hals else 1.45; src = (x - (w / 2 + 60)) / k + c[y] + 60 if k > 1 else x.astype(float)
         al = np.interp(src, x, p[y, :, 3]); ut[y] = np.stack([*[np.interp(src, x, p[y, :, q]) for q in range(3)], al], 1)
     im = beskar(Image.fromarray(ut.clip(0, 255).astype(np.uint8))); im = im.resize((round(im.width * 900 / im.height), 900), Image.LANCZOS); im.save(H / 'torn-fika.png', optimize=True); print('torn', im.size)
-def kringla(): pa_fat('11-kringla.jpeg', 'kringla-fika.png', 700, 14, hal=3000)
+def kringla(): pa_fat('11-kringla.jpeg', 'kringla-fika.png', 840, 17, hal=3000)
+def ligger():          # munken och kringlan liggande på varsitt fat, till kioskens disk (Sanna 28/12: "lay on plates and not stand up")
+    for fil, ut in (('13-munk-ligger.jpeg', 'munk-disk.png'), ('14-kringla-ligger.jpeg', 'kringla-disk.png')): im = klipp(fil); im.save(H / ut, optimize=True); print(ut, im.size)
 def blad(namn='lindblad', botten=(150, 187, 84), morkt=(112, 152, 62), ljust=(206, 224, 140), skaft=(126, 156, 66)):
     r = np.random.default_rng(128); W, h = 900, 1040; q = lambda s: nd.gaussian_filter(r.normal(0, 1, (h, W)), s); korn = q((1.1, 2.2)); korn /= korn.std(); fl = q(38); fl /= fl.std()
     def bez(p, n=60): t = np.linspace(0, 1, n)[:, None]; p = [np.array(v, float) for v in p]; return (1 - t) ** 3 * p[0] + 3 * t * (1 - t) ** 2 * p[1] + 3 * t * t * (1 - t) * p[2] + t ** 3 * p[3]
@@ -40,4 +42,4 @@ def blad(namn='lindblad', botten=(150, 187, 84), morkt=(112, 152, 62), ljust=(20
     c = np.array(botten, float) + ljus[..., None] * np.array([26, 20, 14.]) + korn[..., None] * 2.6; skugga = np.clip((ljus < -.42) * 1. , 0, 1); skugga = nd.gaussian_filter(skugga, 14) * (korn > -.9); c = c * (1 - .28 * skugga[..., None]) + np.array(morkt, float) * .28 * skugga[..., None]
     n = (nerv * (.82 + .16 * np.clip(korn, -1.5, 1)))[..., None]; c = c * (1 - n) + np.array(ljust, float) * n; st = stjalk * (1 - form); c = c * (1 - st[..., None]) + (np.array(skaft, float) + korn[..., None] * 4) * st[..., None]
     kant = np.clip(np.maximum(form, stjalk) * 1.15 - .06 * (korn > 1.2), 0, 1); im = beskar(Image.fromarray(np.dstack([c, kant * 255]).clip(0, 255).astype(np.uint8))); im.save(H / f'{namn}.png', optimize=True)
-if __name__ == '__main__': munk(); torn(); kringla(); blad('lindblad', (240, 200, 66), (214, 164, 44), (252, 232, 150), (186, 140, 48))
+if __name__ == '__main__': munk(); torn(); kringla(); ligger(); blad('lindblad', (240, 200, 66), (214, 164, 44), (252, 232, 150), (186, 140, 48))

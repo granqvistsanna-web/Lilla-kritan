@@ -6,7 +6,7 @@ set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-madagaskar lemuren flamingon geckon fika-madagaskar kameleonten slut-madagaskar}"
-(cd ../stopp; cargo build --release -q 2>/dev/null); (cd fika; cargo build --release -q 2>/dev/null)
+bash ../bygg-resor.sh a
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 STOPP=lemuren TIDER=1 KAMERA=$P/kamera $B/kresa-stopp frame 0s --scale 0.1 -o $T >$T/logg 2>&1
 for d in lemuren:lemur flamingon:flamingo geckon:gecko kameleonten:kameleont; do grep -m1 "^${d#*:}[: ].*vem" $T/logg > $P/mada-${d%:*}.txt; done

@@ -93,15 +93,51 @@ def pannhus():
     m = Image.new('L', hus.size); ImageDraw.Draw(m).polygon([(A(x) - A(x0), A(y)) for x, y in form], fill=255); m = m.filter(ImageFilter.GaussianBlur(1.2)); hus.putalpha(Image.fromarray(np.minimum(np.asarray(m), np.asarray(hus)[..., 3])))
     b = A(166); w = Image.open(H / 'fonster.png').convert('RGBA'); w = w.resize((b, round(b * w.height / w.width)), Image.LANCZOS); wx, wy = A(436) - A(x0), A(300); hus.alpha_composite(w, (wx, wy))
     p = Image.open(H / 'pannkaka.png'); pb = round(.52 * b); p = p.resize((pb, round(pb * p.height / p.width)), Image.LANCZOS); hus.alpha_composite(p, (wx + (b - pb) // 2, wy + round(.935 * w.height) - p.height)); hus.save(H / 'pannhus.png', optimize=True); print('pannhus', hus.size)
+def glad_min(a):
+    """kafémannens glada min (28/12, mustaschen pekade nedåt och dolde munnen): kort mustasch med spetsarna uppåt, ett öppet leende under och ögonbrynen högre. Talen är px i hans ruta"""
+    a = a.copy(); r = np.random.default_rng(130); y, x = np.mgrid[:a.shape[0], :a.shape[1]]; ruta = lambda x0, y0, x1, y1: (x >= x0) & (x < x1) & (y >= y0) & (y < y1)
+    bryn = ruta(312, 388, 404, 430) | ruta(526, 388, 618, 430); mork = nd.gaussian_filter((bryn & (a[..., :3].sum(2) < 480)).astype(float), .7); gammalt = a.copy()
+    # huden tillbaka: jämn färg ur huden runt om, med samma korn
+    bort = nd.binary_dilation((bryn | ruta(378, 514, 556, 590)) & (a[..., :3].sum(2) < 610), iterations=5) & ~(ruta(370, 480, 556, 519) & (a[..., 0] > 190)); hud = ruta(300, 380, 630, 610) & ~bort & (a[..., 1] > 185) & (a[..., 1] < 212)
+    v = nd.gaussian_filter(hud.astype(float), 16) + 1e-6; jamn = np.stack([nd.gaussian_filter(a[..., k] * hud, 16) / v for k in range(3)], 2) + nd.gaussian_filter(r.normal(0, 1, a.shape[:2]), .8)[..., None] * 3
+    v = nd.gaussian_filter(bort.astype(float), 1.2)[..., None]; a[..., :3] = a[..., :3] * (1 - v) + jamn * v
+    v = np.roll(mork, -11, axis=0)[..., None]; a[..., :3] = a[..., :3] * (1 - v) + np.roll(gammalt[..., :3], -11, axis=0) * v
+    def bez(p, n=24):
+        ut = []
+        for p0, p1, p2, p3 in zip(p[::3], p[1::3], p[2::3], p[3::3]): t = np.linspace(0, 1, n)[:, None]; ut += list((1 - t) ** 3 * np.array(p0) + 3 * (1 - t) ** 2 * t * np.array(p1) + 3 * (1 - t) * t * t * np.array(p2) + t ** 3 * np.array(p3))
+        return ut
+    def mala(p, farg, korn=1.1, inom=None):
+        b = Image.new('L', (a.shape[1] * 4, a.shape[0] * 4)); ImageDraw.Draw(b).polygon([(q[0] * 4, q[1] * 4) for q in p], fill=255); m = nd.gaussian_filter(np.asarray(b.resize((a.shape[1], a.shape[0]), Image.LANCZOS)) / 255., .9)
+        m = np.clip((m + korn * .11 * nd.gaussian_filter(r.normal(0, 1, m.shape), .9) * 3 * (m > .02) * (m < .98) - .5) * 2.2 + .5, 0, 1); m = m if inom is None else m * inom; ljus = nd.gaussian_filter(r.normal(0, 1, m.shape), 1.)[..., None] * 9
+        a[..., :3] = np.clip(a[..., :3] * (1 - m[..., None]) + (np.array(farg) + ljus) * m[..., None], 0, 255); return m
+    c = 466
+    mun = mala(bez([(c - 60, 550), (c - 30, 565), (c + 30, 565), (c + 60, 550), (c + 56, 588), (c + 28, 610), (c, 610), (c - 28, 610), (c - 56, 588), (c - 60, 550)]), (160, 62, 56))
+    mala(bez([(c - 44, 602), (c - 26, 581), (c + 26, 581), (c + 44, 602), (c + 24, 622), (c - 24, 622), (c - 44, 602)]), (240, 142, 134), .5, mun)
+    halva = [(0, 522), (10, 514), (28, 516), (40, 522), (49, 526), (54, 518), (58, 510), (64, 503), (74, 508), (71, 518), (66, 536), (52, 543), (38, 543), (26, 544), (10, 543), (0, 534)]
+    for s in (-1, 1): mala(bez([(c + s * q[0], q[1]) for q in halva]), (88, 62, 54))
+    return a
 @ark
 def kafeman():
     """kafémannen som säljer pannkakorna (Sanna 28/12): kafékvinnans bild (126) med annat huvud, samma kropp på samma ställe, så att hennes arm och blinkning passar. Läggs i hennes ruta, 779 × 1556, med förklädets nederkant och handen på samma ställe"""
     J = Image.open(O / 'kafeman-v1.jpeg').convert('RGB'); J.resize((2400, 1792), Image.LANCZOS).save(O / '_man.png'); klipp('_man.png', 22, ['kafeman', '_arm'], 3); [f.unlink() for f in (O / '_man.png', H / '_arm.png')]
     m = Image.open(H / 'kafeman.png').convert('RGBA'); b = Image.new('RGBA', (779, 1556)); b.alpha_composite(m.crop((0, 0, min(779, m.width), m.height)), (0, 1556 - m.height));     a = np.asarray(b).astype(float); y, x = np.mgrid[:a.shape[0], :a.shape[1]]          # samma glans i ögonen som kvinnan
     for ox in (372, 571): v = np.clip(1.6 * (1 - np.hypot((x - ox) / 6, (y - 461) / 7.5)) + .3, 0, 1)[..., None]; a[..., :3] = a[..., :3] * (1 - v) + np.array((247, 243, 240)) * v
+    a = glad_min(a)
     Image.fromarray(a.astype('uint8')).save(H / 'kafeman.png', optimize=True); print('kafeman', m.size)
 @ark
 def kiosk():
     """pannkakskiosken (Sanna 28/12): tomt fönster, mannen och pannkakorna läggs in av koden (washington.rs, `kiosken`)"""
     klipp('kiosk-v1.jpeg', 22, ['kiosk'], 5)
+@ark
+def skolbuss():
+    """fikapausens skolbuss (Sanna 28/12), och barnen i fönstren för sig i samma ruta (RUTOR: fönstren, andelar av bussen)"""
+    klipp('skolbuss-v2.jpeg', 24, ['skolbuss'], 5, 10 ** 9)
+    klipp('skolbuss-barn-v1.jpeg', 24, ['skolbuss-barn'], 5, 10 ** 9); bas = Image.open(H / 'skolbuss.png'); q = np.asarray(Image.open(H / 'skolbuss-barn.png').convert('RGBA').resize(bas.size, Image.LANCZOS)).astype(float); ut = np.zeros_like(q)
+    for a, _, b, _ in json.loads((H / 'matt.json').read_text())['RUTOR']:          # bara barnet: rutans ljusblå glas blir genomskinligt, från kanten och in
+        x0, x1, y0, y1 = round(a * bas.width) + 3, round(b * bas.width) - 3, 92, 185; r = q[y0:y1, x0:x1]; glas = np.median(r[4:10, 4:10, :3], axis=(0, 1)); d = np.linalg.norm(r[..., :3] - glas, axis=2)
+        m, _ = nd.label(d < 26); kant = set(m[2]) | set(m[:60, 2]) | set(m[:60, -3]); al = np.pad(~np.isin(m, list(kant - {0})), 4, mode='edge'); al = nd.gaussian_filter(nd.binary_opening(al, np.ones((7, 7)))[4:-4, 4:-4].astype(float), .8); n, _ = nd.label(al > .4); al[n != np.bincount(n[n > 0]).argmax()] = 0
+        ut[y0:y1, x0:x1, :3] = r[..., :3]; ut[y0:y1, x0:x1, 3] = al * 255
+    Image.fromarray(ut.clip(0, 255).astype(np.uint8)).save(H / 'skolbuss-barn.png')
+@ark
+def raket(): klipp('raket-v1.jpeg', 24, ['raket'], 5, 300)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

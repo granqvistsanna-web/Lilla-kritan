@@ -25,30 +25,34 @@ pub(crate) fn lagen() -> &'static [f64; 4] { static L: std::sync::OnceLock<[f64;
 const HUS_Y: f64 = 716.;
 const HUS_H: f64 = 300.;
 /// husraden slutar så här långt efter tukanen (vid djurens linje)
-const HUS_SLUT: f64 = 1050.;
-/// brödhuset vid vägen in: från tukanen, foten, höjden, bredden
-const BRODHUS: [f64; 4] = [-1430., 788., 340., 470.];
+const HUS_SLUT: f64 = 1620.;
+/// kiosken med ostbröden: från tukanen, foten, höjden. Efter tukanen, så att den aldrig står bakom bussen i första bilden, i samma djup som gatans träd (Sanna 28/12)
+const KIOSKEN: [f64; 3] = [1290., 752., 470.];
+/// kafékvinnan vinkar en gång: börjar när kiosken kommer in i fönstret, klockan räknas på hur långt den glidit (px från x, px/s)
+const VINKAR: [f64; 2] = [1750., 261.];
 /// sjön börjar så här långt före bron, och når fram till hit
 const SJO_FRAN: f64 = -1150.;
 pub const STRAND: f64 = 762.;
 /// mangoträden och de två gula träden längs gatan: från tukanen, foten, höjden, vilket
-const GATUTRAD: [(f64, f64, f64, u8); 9] = [(-4300., 752., 440., 0), (-3560., 750., 450., 1), (-2900., 754., 460., 0), (-2230., 752., 440., 0), (-1900., 750., 470., 1), (-840., 752., 450., 0), (-330., 750., 420., 0), (900., 752., 450., 0), (1500., 750., 460., 1)];
+const GATUTRAD: [(f64, f64, f64, u8); 9] = [(-4300., 752., 440., 0), (-3560., 752., 450., 1), (-2900., 752., 460., 0), (-2230., 752., 440., 0), (-1900., 752., 470., 1), (-840., 752., 450., 0), (-330., 752., 420., 0), (870., 752., 450., 0), (1710., 752., 460., 1)];
 /// fönstret ger bakgrundens läge modulo 3280 (två plattor), och resan är längre än så strax efter kapybaran: räkna vidare, annars hoppar landet tillbaka till husraden
 fn landet<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { land(t, if bx > 0. && bx < BG_FAS - 20. { bx + 3280. } else { bx }, 0., ctx) }
 /// allt bakom djuren, i bildens px. bx: hur långt bakgrunden glidit. upp: så mycket längre bort husen står (vägen in utifrån)
 pub fn land<'a>(t: f64, bx: f64, upp: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    // vägen in ritar landet utifrån med bx 0 och flyttar det BG_FAS i sidled: samma land som i fönstret när bussen står
-    if bx == 0. { return fframes::svgr!(<g transform={format!("translate({BG_FAS} 0)")}>{land(t, BG_FAS, upp, ctx)}</g>); }
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let hy = HUS_Y - upp;
     // små vita hus i dis långt bort. Aldrig där sjön ligger: inga hus får se ut att stå på vattnet (Sanna 27/12, 127). Husen räknas bort hela vägen, så att de inte försvinner i bild
     let langt: Vec<Svgr<'a>> = [(180_f64, 1_f64), (1290., 0.85), (2380., 1.1)].iter().flat_map(|&(start, k)| { let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().map(move |x| (x, 46. * k)) })
         .filter(|&(x, _)| mark_x(l[2] + SJO_FRAN, HORISONT + 9., (bx + x - 820. - BG_FAS) / 0.15) > 1500.).map(|(x, h)| bild(HUS_LANGT, x, HORISONT + 5., h, false, ctx)).collect();
     // husraden: om och om igen fram till strax efter tukanen, på en ljus trottoar
-    let w = HUS_H * HUS.1; let slut = mark_x(l[0] + HUS_SLUT, HUS_Y, s); let rad: Vec<Svgr<'a>> = (0..9).filter_map(|i| { let x = slut - w * (i as f64 + 1.) - 26. * i as f64; if !(-w - 20. ..2700.).contains(&x) { return None; }
+    let w = HUS_H * HUS.1; let slut = mark_x(l[0] + HUS_SLUT, HUS_Y, s); let rad: Vec<Svgr<'a>> = (0..9).filter_map(|i| { let x = slut - w - (w - 30.) * i as f64; if !(-w - 20. ..2700.).contains(&x) { return None; }
         ctx.get_image(HUS.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hy - HUS_H} width={w} height={HUS_H} preserveAspectRatio="none" />)) }).collect();
+    // den bortre raden: högre och lite i dis, spegelvänd och en halv rad förskjuten, så att taken sticker upp mellan husen framför (Sanna 28/12: en riktig stad på två djup)
+    let (bh, by) = (1.2 * HUS_H, HUS_Y - 16.); let bw = bh * HUS_BAK.1; let bslut = mark_x(l[0] + HUS_SLUT - 330., by, s); let bak: Vec<Svgr<'a>> = (0..9).filter_map(|i| { let x = bslut - (bw - 37.) * (i as f64 + 1.); if !(-bw - 20. ..2700.).contains(&x) { return None; }
+        ctx.get_image(HUS_BAK.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={by - upp - bh} width={bw} height={bh} preserveAspectRatio="none" />)) }).collect();
     let trott = if slut < -40. { Svgr::empty() } else { let b = slut + 30. + 900.; fframes::svgr!(<g><rect x="-900" y={hy - 4.} width={b} height="24" rx="6" fill="#EFE3D2" /><rect x="-900" y={hy + 14.} width={b} height="7" rx="3" fill="#CDB49C" /><rect x="-900" y={hy - 3.} width={b} height="16" fill="url(#pner)" opacity="0.6" /><rect x="-900" y={hy + 21.} width={b} height="13" fill="url(#pner)" opacity="0.6" /></g>) };
+    let kx = mark_x(l[0] + KIOSKEN[0], KIOSKEN[1], s);
     let trad: Vec<Svgr<'a>> = GATUTRAD.iter().map(|&(dx, y, h, v)| stall(t, [MANGOTRAD, GULTRAD][v as usize], mark_x(l[0] + dx, y, s), y - 0.8 * upp, h, dx.rem_euclid(140.) < 70., ctx)).collect();
-    fframes::svgr!(<g>{defs()}{ldefs()}{moln(t, s, ctx)}{langt}{sjo(t, s)}{trott}{rad}{trad}{brodhus(l[0] + BRODHUS[0] - s, ctx)}{vagen_fram()}</g>)
+    fframes::svgr!(<g>{defs()}{ldefs()}{moln(t, s, ctx)}{langt}{sjo(t, s)}{bak}{trott}{rad}{trad}{kiosken("br-kiosk", ((VINKAR[0] - kx) / VINKAR[1]).clamp(0., 5.99), kx, KIOSKEN[1] - 0.8 * upp, KIOSKEN[2], true, ctx)}{vagen_fram()}</g>)
 }
 fn ldefs<'a>() -> Svgr<'a> { fframes::svgr!(<g><linearGradient id="lsjo" gradientUnits="userSpaceOnUse" x1="0" y1={HORISONT} x2="0" y2={STRAND}><stop offset="0" stop-color="#A9DBEF" /><stop offset="0.4" stop-color="#74C0E4" /><stop offset="1" stop-color="#4FA8D8" /></linearGradient>
     <radialGradient id="lsol"><stop offset="0" stop-color="#FFF3B8" stop-opacity="0.95" /><stop offset="0.42" stop-color="#FFEFA6" stop-opacity="0.55" /><stop offset="1" stop-color="#FFEFA6" stop-opacity="0" /></radialGradient></g>) }
@@ -67,16 +71,18 @@ fn sjo<'a>(t: f64, s: f64) -> Svgr<'a> {
 }
 /// vägen bussen kör på, närmast oss: syns i helbilden utifrån
 fn vagen_fram<'a>() -> Svgr<'a> { fframes::svgr!(<g><rect x="-900" y="829" width="4300" height="171" fill="#D9CBB9" /><rect x="-900" y="829" width="4300" height="9" fill="#EFE4D3" /></g>) }
-/// huset med det öppna fönstret, där korgen med ostbröden står
-fn brodhus<'a>(x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let [_, y, h, w] = BRODHUS; if !(-600. ..2800.).contains(&x) { return Svgr::empty(); }
-    let fh = 0.68 * h; let (fx, fy) = (x, y - 0.17 * h); let kh = 0.42 * fh;
-fframes::svgr!(<g>{vitthus(x, y, w, h)}{bild(FONSTER, fx, fy, fh, false, ctx)}{bild(KORG, fx, fy - BRADA * fh, kh, false, ctx)}</g>)
-}
-/// ett lågt vitt hus med rundade hörn och en blå list nertill, (x, y) = mitten nertill
-pub fn vitthus<'a>(x: f64, y: f64, w: f64, h: f64) -> Svgr<'a> {
-    let r = 0.13 * h; let d = |a: f64, b: f64, topp: f64| format!("M{:.1} {b:.1} V{:.1} q0 {:.1} {r:.1} {:.1} H{:.1} q{r:.1} 0 {r:.1} {r:.1} V{b:.1} Z", x - a, topp + r, -r, -r, x + a - r);
-    fframes::svgr!(<g>{skugga(x, y - 2., 0.52 * w, 1.)}<path d={d(w / 2., y, y - h)} fill="#FBF6EA" /><path d={format!("M{:.1} {:.1} H{:.1}", x - w / 2. + 0.6 * r, y - h + 0.09 * h, x + w / 2. - 0.6 * r)} stroke="#E9DFCB" stroke-width={0.028 * h} stroke-linecap="round" /><rect x={x - w / 2.} y={y - 0.1 * h} width={w} height={0.1 * h} fill="#7FB7DD" /></g>)
+/// kioskens lucka (vänster, topp, höger, disken) och kafékvinnans mitt, i delar av bilden, och hur stor hon är mot kioskens höjd
+const LUCKA: [f64; 4] = [0.157, 0.300, 0.852, 0.671];
+const KVINNAN: [f64; 2] = [0.35, 0.00078];
+/// var maten står på disken (x, disken) och korgens höjd mot kioskens
+pub(crate) const PA_DISKEN: [f64; 3] = [0.70, 0.708, 0.17];
+/// kiosken där kafékvinnan säljer ostbröden (Sanna 28/12), med foten på (x, y). t: hennes klocka, 0–6 s är en vinkning. mat: korgen med bröd på disken. Som washington::kiosken: hon är ritad i Köpenhamns bageri, disken på 1106 av 1341
+pub(crate) fn kiosken<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, mat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let w = h * KIOSK.1; if !(-300. - w..2500. + w).contains(&x) { return Svgr::empty(); } let p = |a: f64, b: f64| (x + (a - 0.5) * w, y - (1. - b) * h); let [v, topp, ho, disk] = LUCKA;
+    let k = KVINNAN[1] * h; let (mx, dy) = p(KVINNAN[0], disk); let ((x0, y0), (x1, _)) = (p(v, topp), p(ho, topp)); let [bx, by, bh] = PA_DISKEN; let (px, py) = p(bx, by);
+    let hon = crate::kopenhamn::i_fonstret_med(id, t, mx + 126. * k, dy + 235. * k, 1341. * k, false, false, ctx);
+    let korg = if mat { fframes::svgr!(<g><ellipse cx={px} cy={py - 2.} rx={0.42 * bh * h * KORG.1} ry={0.012 * h} fill="#7A4A18" opacity="0.35" />{bild(KORG, px, py, bh * h, false, ctx)}</g>) } else { Svgr::empty() };
+    fframes::svgr!(<g>{stall(t, KIOSK, x, y, h, false, ctx)}<clipPath id={format!("{id}-lucka")}><rect x={x0} y={y0} width={x1 - x0} height={dy - y0} /></clipPath><g clip-path={format!("url(#{id}-lucka)")}>{hon}</g>{korg}</g>)
 }
 /// (graderna i vinden, markskuggans halva bredd i delar av bildens bredd)
 fn liv(fil: &str) -> (f64, f64) { if fil.contains("trad") || fil.contains("palm") { (0.7, 0.17) } else if fil.contains("gras") || fil.contains("vass") { (1.3, 0.42) } else if fil.contains("buske") { (0.3, 0.46) } else { (0., 0.46) } }

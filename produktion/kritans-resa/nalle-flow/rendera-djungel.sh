@@ -5,7 +5,7 @@
 set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
 export RUSTLIB="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; export DYLD_LIBRARY_PATH=$RUSTLIB; mkdir -p $P/lager film
 D="${*:-vagen-in-djungeln grodan apan sengangaren fika-djungeln papegojan slut-djungeln}"
-(cd ../stopp; cargo build --release -q 2>/dev/null); (cd fika; cargo build --release -q 2>/dev/null)
+bash ../bygg-resor.sh a
 # tiderna och kameran till de fyra stoppen, och samma buss och kamera i vägen in som i 104
 cp $P/lage-vagen-in.txt $P/lage-vagen-in-djungeln.txt; T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 STOPP=grodan TIDER=1 KAMERA=$P/kamera $B/kresa-stopp frame 0s --scale 0.1 -o $T >$T/logg 2>&1

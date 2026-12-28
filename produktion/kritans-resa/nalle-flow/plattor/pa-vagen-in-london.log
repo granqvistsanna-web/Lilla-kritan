@@ -2,16 +2,19 @@ rendering 504 frames
 stoppet före: djurets högerkant i fönstret vid start -369 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -254 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1053 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -369 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -254 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1053 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 2.4s
-frames 101/504 (20%) 2.8s
-frames 152/504 (30%) 3.4s
-frames 202/504 (40%) 4.6s
-frames 252/504 (50%) 6.1s
-frames 303/504 (60%) 7.7s
-frames 353/504 (70%) 9.4s
-frames 404/504 (80%) 11.6s
-frames 454/504 (90%) 14.0s
-frames 504/504 (100%) 17.5s
-wrote film/london-vagen-in-london-snabb.mp4 in 18.1s
-film/london-vagen-in-london-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 18.1s
+frames 51/504 (10%) 5.7s
+frames 101/504 (20%) 6.0s
+frames 152/504 (30%) 6.7s
+frames 202/504 (40%) 7.2s
+frames 252/504 (50%) 7.8s
+frames 303/504 (60%) 8.8s
+frames 353/504 (70%) 9.6s
+frames 404/504 (80%) 11.7s
+frames 454/504 (90%) 15.6s
+frames 504/504 (100%) 23.0s
+wrote film/london-vagen-in-london-snabb.mp4 in 25.3s
+film/london-vagen-in-london-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 25.3s

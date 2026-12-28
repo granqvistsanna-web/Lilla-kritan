@@ -1,21 +1,21 @@
 stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -802 (ska vara < 0)
-rendering 2371 frames
+stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
+rendering 2448 frames
 stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -802 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 238/2371 (10%) 5.9s
-frames 475/2371 (20%) 11.1s
-frames 712/2371 (30%) 13.8s
-frames 949/2371 (40%) 20.0s
-frames 1186/2371 (50%) 23.1s
-frames 1423/2371 (60%) 29.3s
-frames 1660/2371 (70%) 32.5s
-frames 1897/2371 (80%) 40.1s
-frames 2134/2371 (90%) 43.1s
-frames 2371/2371 (100%) 47.8s
-wrote film/brasilia-fika-brasilia-snabb.mp4 in 49.6s
+frames 245/2448 (10%) 4.2s
+frames 490/2448 (20%) 6.7s
+frames 735/2448 (30%) 9.2s
+frames 980/2448 (40%) 11.4s
+frames 1224/2448 (50%) 13.8s
+frames 1469/2448 (60%) 16.0s
+frames 1714/2448 (70%) 18.3s
+frames 1959/2448 (80%) 20.8s
+frames 2204/2448 (90%) 23.7s
+frames 2448/2448 (100%) 26.1s
+wrote film/brasilia-fika-brasilia-snabb.mp4 in 26.7s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-fika-brasilia-snabb.mp4 frames 0..2371 (0.00s..79.03s) 960x540 in 49.6s
+film/brasilia-fika-brasilia-snabb.mp4 frames 0..2448 (0.00s..81.60s) 960x540 in 26.7s

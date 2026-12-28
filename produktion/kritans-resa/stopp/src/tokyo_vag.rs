@@ -4,10 +4,10 @@ use crate::{bump, kopenhamn::bild, mjuk, paris::{defs, liv_sak, stall}, tokyo::*
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
-use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
+use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [76.43333333333334, 795.4999925925958];
+pub const FIKA: [f64; 2] = [80.5, 800.4999925925966];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KARPEN, None);
@@ -90,25 +90,35 @@ impl Video for Tokyo {
     }
 }
 
-/// vägen in utifrån: två gatlyktor och runda buskar på gatan; husraden ligger i landskapet (`stad`). Inga djur, rosa träd eller lyktor i rött
-const UTE: Lager = Lager { bakgrund: "tokyo.jpg",
-    saker: &[Sak { fil: LYKTA.0, bh: LYKTA.1, x: 330., y: 842., h: 470. }, Sak { fil: LYKTA.0, bh: LYKTA.1, x: 1660., y: 842., h: 470. }, Sak { fil: BUSKAR.0, bh: BUSKAR.1, x: 1390., y: 838., h: 130. }, Sak { fil: BUSKE.0, bh: BUSKE.1, x: 560., y: 838., h: 110. }],
-    tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+/// vägen in utifrån: gatlyktorna och buskarna (`ute_saker`); husen ligger i landskapet (`stad`). Inga djur, rosa träd eller lyktor i rött
+const UTE: Lager = Lager { bakgrund: "tokyo.jpg", saker: &[], tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+/// bussen står på samma plats i landskapet som i fönsterbilden när kameran åkt in: utsidans klocka + 6,6 (utsidan: PROV_T − GLID_D)
+const UTE_KLOCKA: f64 = 6.6;
+/// gatans saker utifrån är samma som i fönstret (`vagen(Karp)`), räknade baklänges till platsen de har när glidet genom bussen börjar, som i helsingfors_vag.rs. Då står landskapet still i skarven (Sanna 28/12, krav 1)
+fn ute_saker() -> &'static [Sak] {
+    let s = ute_s(); let x0 = StoppFilm::new(KARPEN, None).lag_x - s; let f = 540. / 14_f64.to_radians().tan();
+    let (r, c, d) = (1.1415, 1848. / 1640., K1[2] as f64 + 1.); let z = (K0[2] as f64 + 1.) / d; let (dx, dy) = (-f * (K1[0] - K0[0]) as f64 / d, f * (K1[1] - K0[1]) as f64 / d);
+    let v: Vec<Sak> = vagen(Djur::Karp).iter().map(|&((fil, bh), x, y, h)| Sak { fil, bh, x: 960. + (960. * (1. - r) + r * (36. + c * (x0 + x)) - 960. - dx) / z, y: 540. + (-47.7 + r * (30. + c * y) - 540. - dy) / z, h: h * r * c / z }).collect();
+    Box::leak(v.into_boxed_slice())
+}
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;
 pub struct VagenInTokyo(VagenIn);
-/// i helbilden utifrån står husen längre bak, så att bussen kör på gatan; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
-fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 716. - 50. * (1. - mjuk((t - 11.45) / 1.5)), ctx) }
+/// utifrån är bx 0: då ritas staden för den sträcka bussen kört (ute_s), flyttad så att varje hus står där det står i fönstret när glidet börjar.
+/// UTE_DX: utsidans bakgrund mot fönstrets vid kameran K1 (utsidan: bakgrund(), lager_tr, glider())
+fn ute_s() -> f64 { static S: std::sync::OnceLock<f64> = std::sync::OnceLock::new(); *S.get_or_init(|| kresa_savann::Prov::new().s_px(9.8 + UTE_KLOCKA)) }
+const UTE_DX: f64 = 1007.45;
+fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { if bx != 0. { return stad(t, bx, ctx); } fframes::svgr!(<g transform={format!("translate({UTE_DX} 0)")}>{stad(t, BG_FAS + ute_s() * 0.15, ctx)}</g>) }
 /// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T)
 const KLIPP: f64 = 21.2;
 /// karpens landskap i vägen in: x är var `lag_x` ligger i fönstret, provets klocka är KLIPP när stoppet börjar
 fn karpens<'a>(t: f64, bild: (&'static str, f64), [x, y, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    if bild.0 != "landskapet" { return liv_sak(t, bild, [x, y, h], ctx); }   // också sakerna utanför bussen och närlagret ritas härifrån
+    if bild.0 != "landskapet" { return liv_sak(t + UTE_KLOCKA - KLIPP, bild, [x, y, h], ctx); }   // också sakerna utanför bussen och närlagret ritas härifrån
     let f = StoppFilm::new(KARPEN, None); f.to_landskap(Djur::Karp, t - KLIPP, f.lag_x - x, ctx)
 }
 impl VagenInTokyo {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
+        let mut v = VagenIn::new(Lager { saker: ute_saker(), ..UTE });
         v.prov.land = kresa_savann::Land { liv: Some((gatan_ute, karpens)), ..TOKYO }; v.prov.bg_fas = BG_FAS;
         v.prov.extra = vec![("landskapet", 1., StoppFilm::new(KARPEN, None).lag_x, 0., 0.)];   // hela karpens landskap (dammen, bron, lyktorna) före klippet, så att inget dyker upp i skarven
         v.vila = VILA;

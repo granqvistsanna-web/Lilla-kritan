@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// koltrasten, Globen, bävern, färjan, kanelbullen, smultronen, tåget: 2,15 s emellan
+/// koltrasten, Globen, bävern, färjan, kanelbullen, dalahästen, tåget: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
 const T_BROMS: f64 = ORD[6] + 1.6;
@@ -35,7 +35,7 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 // ---- platserna (m), som slut_paris.rs. Kajen slutar i KANT_Z, bakom den är det vatten ----
 const Z: f32 = -0.22;
 const KANT_Z: f32 = -0.31;
-/// djupet: koltrasten, Globen på andra sidan vattnet, bävern, färjan vid kajen, bullen i kiosken, smultronen, tåget
+/// djupet: koltrasten, Globen på andra sidan vattnet, bävern, färjan vid kajen, bullarna i kiosken, dalahästen i den röda kiosken, tåget
 const ZI: [f32; 7] = [Z, -1.9, Z, -0.42, Z, Z, Z];
 /// husraden på andra sidan
 const HUS_Z: f32 = -1.72;
@@ -48,9 +48,12 @@ const HOJD: [f64; 2] = [0.115, 0.2];
 /// grenen koltrasten sitter på, över kajen, och hällen bävern sitter på
 const GREN_M: f64 = 0.2;
 const HALL_M: f64 = 0.05;
-const GLOB_M: f64 = 0.46;
+const GLOB_M: f64 = 0.52;
 const FARJA_M: f64 = 0.72;
-const HUS_M: f64 = 0.2;
+const HUS_M: f64 = 0.36;
+/// kioskerna, och hur långt till vänster om maten de står (personen till vänster, maten till höger)
+const KIOSK_M: f64 = 0.43;
+const MAT_DX: f64 = 0.065;
 /// Stadshuset: x från bussen, djupet, höjden
 const STAD: (f64, f32, f64) = (0.4, -0.5, 0.62);
 /// hejdå-bilden: x från bussen: koltrasten, bävern, färjan, Globen
@@ -123,12 +126,13 @@ impl SlutStockholm {
     }
     /// himlen och vattnet, husen på andra sidan och Globen över taken
     fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let i0 = (k.x as f64 / 1.9).floor() as i64;
-        let rad: Vec<Svgr<'a>> = (i0 - 1..i0 + 3).map(|i| self.platt(k, GATA_LANGT, i as f64 * 1.9 + 0.3, HUS_Z, HUS_M, 0., ctx)).collect();
         // samma strand under husen som i fönstret (stockholm.rs): 270 px hus = HUS_M
         let (sx, sy, m) = self.plats(k, 0., HUS_Z); let q = HUS_M * m / 270.; let strand = |b: Bild, y: f64| remsa(b, -8..24, sx, sy + y * q, q, ctx);
+        // husen är en rad på två djup hela vägen, med en enda lucka där Globen syns
+        let xg = if hel(t) { buss_x(SLUT) + VID[3] } else { self.x[1] }; let gx = sx + m * (k.x as f64 + (xg - k.x as f64) * (k.z - HUS_Z) as f64 / (k.z - ZI[1]) as f64); let hus = |a: f64, b: f64| husen(gx + a * m, gx + b * m, sy, q, true, ctx);
+        let bakom = self.platt(k, GATA_LANGT, xg, ZI[1] - 0.05, 0.22, 0., ctx);
         let glob = if hel(t) { let x = buss_x(SLUT) + VID[3]; self.platt(k, GLOB_LITEN, x, ZI[1], GLOB_M, 0., ctx) } else if t < K_TORN { self.sak_ord(1, t, k, GLOB_LITEN, GLOB_M, 0., 0., "none", ctx) } else { Svgr::empty() };
-        fframes::svgr!(<g>{himmel_vatten(HOR, k.x as f64 * 60. + 700., t, ctx)}{glob}{strand(STADSGRONT_LITEN, 4. - 820. / STADSGRONT_LITEN.1)}{rad}{strand(STADSKAJ_LITEN, -8.)}</g>)
+        fframes::svgr!(<g>{himmel_vatten(HOR, k.x as f64 * 60. + 700., t, ctx)}{bakom}{glob}{strand(STADSGRONT_LITEN, 4. - 820. / STADSGRONT_LITEN.1)}{hus(-8., -0.27)}{hus(0.27, 8.)}<rect x="-60" y={sy + 32. * q} width="2040" height={18. * q} fill="#2F6E8C" opacity="0.26" />{strand(STADSKAJ_LITEN, -8.)}</g>)
     }
     /// kajen bussen kör på
     fn kajen<'a>(&self, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, y, _) = self.plats(k, 0., KANT_Z); if y > 1070. { return Svgr::empty(); } kaj_bit(-400., 2400., y, 1100. - y, 960. - sx, ctx) }
@@ -142,9 +146,10 @@ impl SlutStockholm {
     /// återblickens djur och saker på kajen
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.04, h, ctx);
+        let kiosk = |i: usize, rod: bool| -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[i] - MAT_DX - if rod { 0.02 } else { 0. }, Z); if !(-500. ..2420.).contains(&sx) { return Svgr::empty(); } kiosken(&format!("sth-kiosk{i}"), vinka(t, ORD[i] - 0.5), sx, sy, KIOSK_M * m, rod, true, false, ctx) };
         fframes::svgr!(<g>{runt(LYKTA, 0, -0.42, 0.42)}{self.koltrasten(t, k, self.x[0], ctx)}{runt(LYKTA, 1, 0.16, 0.42)}{self.bavern(t, k, self.x[2], ctx)}
-            {runt(KIOSK, 4, 0., 0.36)}{self.sak_ord(4, t, k, BULLFAT, 0.07, 0., 0.36 * LUCKA - 0.003, "none", ctx)}
-            {runt(STENAR, 5, 0.1, 0.09)}{self.sak_ord(5, t, k, SMULTRON_LITEN, 0.15, 0.2, 0., "none", ctx)}{runt(LYKTA, 6, 0.32, 0.42)}{self.sak_ord(6, t, k, TAG_LITEN, 0.16, 0.42, 0., "none", ctx)}</g>)
+            {kiosk(4, false)}{self.sak_ord(4, t, k, BULLFAT, 0.054, 0., KIOSK_M * DISK, "none", ctx)}
+            {kiosk(5, true)}{self.sak_ord(5, t, k, DALAHAST_LITEN, 0.094, 0., KIOSK_M * DISK, "none", ctx)}{runt(LYKTA, 6, 0.32, 0.42)}{self.sak_ord(6, t, k, TAG_LITEN, 0.16, 0.42, 0., "none", ctx)}</g>)
     }
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, h: f64| self.sak(t, k, b, xb + dx, Z - 0.05, h, ctx);

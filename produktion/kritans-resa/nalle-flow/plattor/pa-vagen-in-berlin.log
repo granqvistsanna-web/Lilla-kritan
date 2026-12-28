@@ -1,27 +1,17 @@
-dyld[67596]: dyld cache '(null)' not loaded: syscall to map cache into shared region failed
-dyld[67596]: Library not loaded: /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
-  Referenced from: <58761578-C8A8-33EF-ABC6-E7DE168B87DB> /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/kresa-stopp
-  Reason: tried: '/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics' (no such file), '/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics' (no such file, no dyld cache)
-rendera-berlin.sh: line 11: 67596 Abort trap: 6           "$@"
-dyld[67597]: dyld cache '(null)' not loaded: syscall to map cache into shared region failed
-dyld[67597]: Library not loaded: /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
-  Referenced from: <58761578-C8A8-33EF-ABC6-E7DE168B87DB> /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/kresa-stopp
-  Reason: tried: '/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics' (no such file), '/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics' (no such file, no dyld cache)
-rendera-berlin.sh: line 11: 67597 Abort trap: 6           "$@"
 rendering 504 frames
 stoppet före: djurets högerkant i fönstret vid start -723 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start 38 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1345 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 3.1s
-frames 101/504 (20%) 4.4s
-frames 152/504 (30%) 5.4s
-frames 202/504 (40%) 6.7s
-frames 252/504 (50%) 7.2s
-frames 303/504 (60%) 8.4s
-frames 353/504 (70%) 9.9s
-frames 404/504 (80%) 10.8s
-frames 454/504 (90%) 11.5s
-frames 504/504 (100%) 12.3s
-wrote film/berlin-vagen-in-berlin-snabb.mp4 in 13.1s
-film/berlin-vagen-in-berlin-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 13.1s
+frames 51/504 (10%) 2.2s
+frames 101/504 (20%) 2.6s
+frames 152/504 (30%) 3.1s
+frames 202/504 (40%) 3.3s
+frames 252/504 (50%) 3.5s
+frames 303/504 (60%) 4.0s
+frames 353/504 (70%) 4.4s
+frames 404/504 (80%) 4.8s
+frames 454/504 (90%) 5.3s
+frames 504/504 (100%) 5.7s
+wrote film/berlin-vagen-in-berlin-snabb.mp4 in 6.2s
+film/berlin-vagen-in-berlin-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 6.2s

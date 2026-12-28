@@ -2,11 +2,11 @@
 # 129: tiderna, nallens tabeller och filmen → film/tokyo-<del>.mp4 (bara bild). Nallen ritas i samma rendering (NALLE_TABELL), så delarna renderas en gång.
 #   bash rendera-tokyo.sh tider                                         tiderna och tabellerna (snabbt, före stillbilder)
 #   bash ../../../verktyg/rendera-plats.sh bash rendera-tokyo.sh [snabb] [vagen-in-tokyo karpen taget glasogonfageln fika-tokyo korsbarstraden slut-tokyo]
-set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
+set -e; cd "$(dirname "$0")"; export P=$PWD/plattor KVINNA=1 GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-tokyo karpen taget glasogonfageln fika-tokyo korsbarstraden slut-tokyo}"
-[ -n "$BYGGT" ] || { (cd ../stopp; cargo build --release -q 2>/dev/null); (cd fika; cargo build --release -q 2>/dev/null); }   # BYGGT=1: rendera med binärerna som de är (varje bygge tar 3–7 GB disk)
+[ -n "$BYGGT" ] || { bash ../bygg-resor.sh a; }   # BYGGT=1: rendera med binärerna som de är (varje bygge tar 3–7 GB disk)
 # programmen är 2 GB och krockar ibland med macOS bibliotek vid start (kod 134, före första bilden): kör om, högst 15 gånger
 om() { local i r; for i in $(seq 15); do r=0; "$@" || r=$?; [ $r = 134 ] || return $r; done; return 134; }
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT

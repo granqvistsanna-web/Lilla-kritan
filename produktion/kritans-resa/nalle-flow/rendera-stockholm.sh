@@ -2,11 +2,11 @@
 # 127: tiderna, nallens tabeller och filmen → film/stockholm-<del>.mp4 (bara bild). Nallen ritas i samma rendering (NALLE_TABELL), så delarna renderas en gång.
 #   bash rendera-stockholm.sh tider                                         tiderna och tabellerna (snabbt, före stillbilder)
 #   bash ../../../verktyg/rendera-plats.sh bash rendera-stockholm.sh [snabb] [vagen-in-stockholm koltrasten globen bavern fika-stockholm farjan slut-stockholm]
-set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
+set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 KVINNA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-stockholm koltrasten globen bavern fika-stockholm farjan slut-stockholm}"
-[ -n "$BYGGT" ] || { (cd ../stopp; cargo build --release -q 2>/dev/null); (cd fika; cargo build --release -q 2>/dev/null); }   # BYGGT=1: rendera med binärerna som de är (varje bygge tar 3–7 GB disk)
+[ -n "$BYGGT" ] || { bash ../bygg-resor.sh a; }   # BYGGT=1: rendera med binärerna som de är (varje bygge tar 3–7 GB disk)
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 STOPP=farjan TIDER=1 KAMERA=$P/kamera $B/kresa-stopp frame 0s --scale 0.1 -o $T >$T/logg 2>&1
 for d in koltrasten:koltrast globen:globen bavern:baver farjan:farja; do grep -m1 "^${d#*:}[: ].*vem" $T/logg > $P/stockholm-${d%:*}.txt; done

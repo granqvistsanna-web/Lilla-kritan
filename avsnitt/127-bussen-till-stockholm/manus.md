@@ -42,7 +42,7 @@ I filmen är det kollat i vila, i sång, när bävern går, sitter, simmar och s
 
 *I manuset:*
 - Saken vid stopp 2 är **Globen**, inte Stadshuset. Stadshuset är ikonen i introt och platsen där bussen är framme.
-- **Smultron i stället för rönnbär** i fikapausen. Koltrasten sjunger på våren och försommaren och rönnbären mognar på hösten.
+- **Dalahästen i stället för smultronen** i fikapausen (Sanna 28/12): tydligt svensk, och inget annat land har den.
 - Koltrastens sanna sak är att den är Sveriges fågel. *"Sjunger när det blir kväll"* är också sant, men filmen är i dagsljus.
 - Bävern nämns tre gånger. Tänderna får sin egen rad utan namnet.
 
@@ -55,7 +55,7 @@ I filmen är det kollat i vila, i sång, när bävern går, sitter, simmar och s
 - **Bävern** kommer fram bakom en sten till höger och glider ner i vattnet till vänster, så att svansplasket syns bredvid nallen. Närbilden på tänderna är dockans huvud.
 - **Globens närbild:** molnets skugga glider över klotet, så att bilden inte står still.
 - **Högen av pinnar** vid stranden före stopp 3 är bäverns hydda. Den nämns inte, och är inte med i fikapausen eller återblicken.
-- **Smultronens teckning** är ritad för hand efter bilden: konturverktyget tappade stjälken och bären.
+- **Teckningarnas streck** (kanelbullen på fat, dalahästen, tåget) är mätta i bilderna: `stopp/stockholm-detaljer.json`. Fatet är en ren ellips och tåget har raka kanter.
 - **Hejdå-bilden:** kameran står längre bort än i 124, så att bävern, koltrasten, Globen, Stadshuset och hela färjan får plats.
 - Kritövergången efter introt är koppargrön, som taken (`7fc4ab`).
 
@@ -196,7 +196,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på kajen, och färjan) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | koltrasten, Globen, bävern, färjan |
-| **Fikapausens saker (3)** | kanelbullen (hur det känns), smultronen (vad som växer), tåget (hur man åker) |
+| **Fikapausens saker (3)** | kanelbullen (hur det känns), dalahästen (vad den är gjord av), tåget (hur man åker) |
 | **Stora ögonblicket** | bussen åker båt: den kör ombord på den gula färjan och gungar över vattnet mellan öarna |
 | **Kärna** | Stockholm ligger på öar, så ibland får bussen åka båt |
 | **Barnet övar på** | fyra nya ord, runt (klotet), platt (svansen), och att en stad kan ligga på öar |
@@ -258,7 +258,7 @@ Inga djur syns här, inte färjan och inte Stadshuset.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en liten park på en klippa, med en björk, gräs med små röda bär mellan stenarna och en grön kiosk med en bulle på ett fat i luckan. **En gul näbb sticker fram bland björkens blad.** Bussen bromsar | – | |
+| helbild: en liten park på en klippa, med en björk och gräs. Den gröna kiosken med kafémannen och bullarna på disken glider förbi när bussen åker vidare. **En gul näbb sticker fram bland björkens blad.** Bussen bromsar | – | |
 | klipp: detalj på näbben | 05 *Oj! En gul näbb. Vem är det där?* | |
 | gisspaus 3 s: koltrasten hoppar ut på grenen, två små hopp åt vänster | – | löv som prasslar (`prassel-krona`, lågt) |
 | koltrasten poppar | 06 *En koltrast!* | `pop` |
@@ -309,13 +309,13 @@ Plasket är bäverns hej då. Vattnet stänker inte på rutan, det är 104:s sto
 | | 25 *Vill du fika och lära dig mer om Stockholm, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
 | **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **turkos rullgardin**, kritan ritar kanelbullen: en snurra med pärlsocker | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **turkos rullgardin**, kritan ritar kanelbullen på ett fat: snurran, vecken och pärlsockret | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | kanelbullen fylls i | 30 *En kanelbulle!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | nallen sniffar i luften, två gånger, och blundar | 31 *Kanelbullen luktar kanel och socker.* | `nalle-nojd-2` (−18,2) |
-| **ljusblå rullgardin**, kritan ritar tre smultron på en stjälk, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| smultronen fylls i | 33 *Smultron!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| stjälken bågnar lite och ett smultron gungar. Nallen slickar sig om munnen | 34 *Smultronen växer bland stenarna.* | `nalle-wow-2` (−8,6) |
+| **ljusblå rullgardin**, kritan ritar en dalahäst med sadel, blomma, man och träns, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| dalahästen fylls i | 33 *En dalahäst!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| dalahästen vaggar till på sina ben och ställer sig stilla | 34 *Den är röd, och gjord av trä.* | `nalle-wow-2` (−8,6) |
 | **lila rullgardin**, kritan ritar ett blått tunnelbanetåg från sidan, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | tåget fylls i | 36 *Ett tåg!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
 | en kulle med en tunnel kommer fram till höger, och **tåget rullar in i tunneln** tills det är borta | 37 *Tåget kör under marken.* när tåget är på väg in | `rull` (lågt) |
@@ -345,7 +345,7 @@ Bussens hjul står på rampen och på däcket hela vägen, och rampen ligger mot
 
 Utsidan: bussen åker förbi allt en gång till, längs vattnet. Varje sak poppar på sitt ord, 2,15 s mellan orden. Färjan ligger vid kajen.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Koltrasten.* · 50 *Globen.* · 51 *Bävern.* · 52 *Färjan.* · 53 *Kanelbullen.* · 54 *Smultronen.* · 55 *Och tåget.*
+48 *Oj, vad mycket vi har sett!* · 49 *Koltrasten.* · 50 *Globen.* · 51 *Bävern.* · 52 *Färjan.* · 53 *Kanelbullen.* · 54 *Dalahästen.* · 55 *Och tåget.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -364,7 +364,7 @@ Utsidan: bussen åker förbi allt en gång till, längs vattnet. Varje sak poppa
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-stockholm/`.
 
-Lyssna särskilt på *koltrast* (betoning på *kol*), *Globen* (på *Glo*), *smultron*, *tåg* och *Stadshuset*.
+Lyssna särskilt på *koltrast* (betoning på *kol*), *Globen* (på *Glo*), *dalahäst*, *tåg* och *Stadshuset*.
 
 ## De sanna sakerna
 
@@ -380,7 +380,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 | 44–45 | Stockholm ligger på öar, och färjan kör mellan öarna | sant: 14 öar, och gula vägfärjor går i skärgården |
 | 43 | Bussen åker färja | sant: en busslinje i länet kör ombord på den gula färjan |
 | 56b | Stadshuset har tre kronor högst upp, av guld | sant. Kronorna är av koppar och **förgyllda**: [Stockholms skönhetsråd](https://skonhetsradet.stockholm/wp-content/uploads/sites/17/2020/03/Svenska.pdf) (läst genom sökningens sammanfattning, inte hela dokumentet, 2026-12-27) |
-| 34 | Smultron växer bland stenar | stämmer, men stödet är svagt: växer i backar och längs *sten- och grusvägar* ([Wikipedia, Fragaria vesca](https://en.wikipedia.org/wiki/Fragaria_vesca)), på torra backar och ängar ([SNL](https://snl.no/markjordbær)). Ingen av källorna säger just "bland stenarna" (2026-12-27) |
+| 34 | Dalahästen är röd, och gjord av trä | sant för den vanligaste dalahästen: täljd i trä och målad, oftast röd. Allmänt känt, inte kollat mot en källa |
 
 ## Att göra
 
@@ -400,7 +400,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 - En sann sak vid varje stopp, se tabellen. ✅
 - Färjan avslöjas inte före stopp 4, och Stadshuset syns bara i introt och slutet. ✅
 - Koltrasten och bävern har inte varit med i någon tidigare resa eller något tidigare förslag. Bävern stod i reserven *Sjön* och är struken där. ✅
-- Två av fikapausens tre saker har glidit förbi utan namn: bullen i kioskens lucka och de röda bären i gräset. Tåget syns först i pausen, för tunnelbanan går under marken (Sannas val 27/12). ✅
+- En av fikapausens tre saker har glidit förbi utan namn: bullarna i kiosken. Dalahästen och tåget syns först i pausen. Tåget: för tunnelbanan går under marken (Sannas val 27/12). ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. Inga skyltar på Globen. ✅
 - Malin efter handlingen: 07 efter sången, 20 och 42 kommer 0,6 s in, och 22 efter plasket. ✅
 - Namnen: koltrasten fyra gånger (06, 07, 10, 49), bävern tre (19, 22, 51). ✅

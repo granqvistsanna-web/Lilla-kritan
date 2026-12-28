@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [79.9, 800.4999925925949];
+pub const FIKA: [f64; 2] = [84.03333333333333, 795.4999925925895];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KOLTRASTEN, None);
@@ -94,7 +94,7 @@ impl Stockholm {
             let kaj = fframes::svgr!(<g><rect x="-60" y={ky + 26.} width={kx + 60.} height="400" rx="6" fill="#BDB6A8" /><rect x="-60" y={ky + 26.} width={kx + 60.} height="26" fill="url(#pner)" opacity="0.7" />{[(-20., 74., 250.), (270., 80., 190.), (90., 122., 260.), (-60., 168., 210.), (300., 166., 170.)].into_iter().map(|(x, y, w)| fframes::svgr!(<rect x={x} y={ky + y} width={w} height="26" rx="8" fill="#CBC5B8" opacity="0.7" />)).collect::<Vec<_>>()}{kaj_bit(-400., kx, ky - 24., 56., 300., ctx)}</g>);
             let lykta = px(-0.86, 0.)[0];
             (u.rita_buss(k - vec3(0., h as f32, 0.), t, Bussen { x: x as f32, hopp: 0., nos: nos as f32, rull: (x - BUSS_X[0]) as f32 }, Ute::default(), ctx),
-             fframes::svgr!(<g>{o(O_STOR, 330., HOR[0] + 30., 150., true)}{o(TALLO, 1560., HOR[0] + 26., 130., true)}{vatten(mitt, fw, vl)}<g transform={format!("translate({mitt:.1} {vl:.1}) scale({pop:.4}) translate({:.1} {:.1})", -mitt, -vl)}>{gul}{farja(false)}</g>{Svgr::from(ramp)}{krus(mitt, fw, vl + 8.)}{stall(t, LYKTA, lykta, ky - 6., 0.52 * m, false, ctx)}{kaj}{skugga(-900., 0., 1., 0.)}</g>))
+             fframes::svgr!(<g>{stadsraden(HOR[0] + 40., 0.8, ctx)}{vatten(mitt, fw, vl)}<g transform={format!("translate({mitt:.1} {vl:.1}) scale({pop:.4}) translate({:.1} {:.1})", -mitt, -vl)}>{gul}{farja(false)}</g>{Svgr::from(ramp)}{krus(mitt, fw, vl + 8.)}{stall(t, LYKTA, lykta, ky - 6., 0.52 * m, false, ctx)}{kaj}{skugga(-900., 0., 1., 0.)}</g>))
         } else {
             let [ax, ay, w, dx, dy] = self.seglar(t); let gung = format!("translate({dx:.2} {dy:.2}) rotate({w:.3} {ax:.1} {ay:.1})");
             let b = u.rita_buss(k - vec3(0., DACK as f32, 0.), t, Bussen { x: BUSS_X[1] as f32, hopp: 0., nos: 0., rull: (BUSS_X[1] - BUSS_X[0]) as f32 }, Ute::default(), ctx);
@@ -112,6 +112,8 @@ impl Stockholm {
         </svg>)
     }
 }
+/// staden på andra sidan vattnet bakom färjan vid kajen (Sanna 28/12: en riktig stad, inte öar): kajen, husen på två djup. y: husens fot
+fn stadsraden<'a>(y: f64, q: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { fframes::svgr!(<g>{remsa(STADSGRONT_LITEN, -1..4, -200., y + (4. - 820. / STADSGRONT_LITEN.1) * q, q, ctx)}{husen(-330., 2230., y, q, true, ctx)}<rect x="-60" y={y + 32. * q} width="2040" height={18. * q} fill="#2F6E8C" opacity="0.26" />{remsa(STADSKAJ_LITEN, -1..4, -200., y - 8. * q, q, ctx)}</g>) }
 /// färjan är gul, så hennes kritkontur är vit (den gula syns inte mot gult)
 pub fn farjekontur<'a>() -> Svgr<'a> { fframes::svgr!(<filter id="farjekontur" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 0.96  0 0 0 1 0" /></filter>) }
 /// rampen faller lugnt och studsar pyttelite när den når kajen

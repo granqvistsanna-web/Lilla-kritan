@@ -44,6 +44,9 @@ const STAD_Z: f32 = -1.7;
 const STAD_H: f64 = 0.52;
 /// pannkakskioskens höjd
 const KIOSK_M: f64 = 0.50;
+/// skolbussen står på gatans bortre kant, bakom nallens buss: z och höjd
+const SKOLBUSS_Z: f32 = -0.125;
+const SKOLBUSS_M: f64 = 0.25;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
 const ORD_X: [f64; 7] = [1150., 1200., 1220., 1290., 1130., 1130., 1130.];
@@ -69,7 +72,7 @@ impl SlutWashington {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - [Z, HUS.0, GAS_Z, TORN_LANGT.0, Z, Z, Z][i]) as f64 / f);
+        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - [Z, HUS.0, GAS_Z, TORN_LANGT.0, Z, SKOLBUSS_Z, Z][i]) as f64 / f + if i == 5 { 0.13 } else { 0. });
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutWashington { x, djur: [ny("tvattliten", TVATTEN), ny("gasliten", GASEN)], ute }
     }
@@ -96,7 +99,7 @@ impl SlutWashington {
     /// saken med gul kritkontur på sitt ord, `lyft` m över marken. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
     #[allow(clippy::too_many_arguments)]
     fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, bh: f64, sk: f64, lyft: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
-        let (sx, mark, m) = self.plats(k, self.x[i], Z); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
+        let (sx, mark, m) = self.plats(k, self.x[i], if i == 5 { SKOLBUSS_Z } else { Z }); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
         if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
         let s = 1. + 0.05 * bump(t, ORD[i] - 0.25, 0.45); let b = || fframes::svgr!(<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4})")}>{bild(hp)}</g>);
         let [g, r] = gul(i, t, 1.);
@@ -163,7 +166,10 @@ impl SlutWashington {
         let (h, (sa, y, m)) = (STAD_H, self.plats(k, a, STAD_Z)); let n = ((b - a) / (h * HUSRAD.1)).round().max(1.); kvarter(sa, n as i32, y, h * m, 2100., ctx)
     }
     /// kiosken där kafémannen säljer pannkakorna. Pannkakorna på disken ritas av sak_ord, med gul kontur på sitt ord
-    fn kiosk<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - (PA_DISKEN[0] - 0.5) * KIOSK_M * KIOSK.1, Z); kiosken("sl-kiosk", t, sx, sy, KIOSK_M * m, false, ctx) }
+    fn kiosk<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - (PA_DISKEN[0] - 0.5) * KIOSK_M * KIOSK.1, Z); kiosken("sl-kiosk", t, ORD[4] - 0.5, sx, sy, KIOSK_M * m, false, ctx) }
+    /// den runda plattan i gräset som raketen står på
+    fn plattan<'a>(&self, k: Vec3) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[6], Z); let r = 0.19 * m; if sx + r < 0. || sx - r > 1920. { return Svgr::empty(); }
+        fframes::svgr!(<g><ellipse cx={sx} cy={sy - 0.02 * r} rx={r} ry={0.17 * r} fill="#A9A79C" /><ellipse cx={sx} cy={sy - 0.05 * r} rx={r} ry={0.17 * r} fill="#D2D0C6" /></g>) }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx); let x = |i: usize| self.x[i];
@@ -171,8 +177,8 @@ impl SlutWashington {
         fframes::svgr!(<g>{self.stad(k, x(0) - 4.0, x(1) - 0.5, ctx)}{self.stad(k, x(1) + 0.55, x(3) - 0.55, ctx)}{self.stad(k, x(3) + 0.75, buss_x(SLUT) + 4.5, ctx)}{self.huset(t, k, x(1), HUS.0, HUS.1, 0.05 + 0.05 * mjuk((t - ORD[1]) / 0.5), true, ctx)}{self.tornet(t, k, x(3), [-0.24, 0.95], TORN_LANGT.1, true, ctx)}
             {self.sak(t, k, SKOGTRAD, x(0) + 0.24, Z - 0.3, 0.46, false, ctx)}{self.tvatten(t, k, x(0), Z, ctx)}{self.gasen(t, k, x(2), GAS_Z, false, ctx)}
             {self.kiosk(t, k, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KIOSK_M, PANNKAKA_LITEN.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| en(PANNKAKA_LITEN, hp))}
-            {runt(LONN, 5, 0.18, 0.46)}{self.sak_ord(5, t, k, 0.17, LONNLOV_LITEN.1, 0.3, 0., |hp| en(LONNLOV_LITEN, hp))}
-            {self.sak_ord(6, t, k, 0.48, HALTRADET_LITEN.1, 0.24, 0., |hp| en(HALTRADET_LITEN, hp))}</g>)
+            {runt(LONN, 5, 0.42, 0.46)}{self.sak_ord(5, t, k, SKOLBUSS_M, SKOLBUSS_LITEN.1, 0.45, 0., |hp| en(SKOLBUSS_LITEN, hp))}
+            {self.plattan(k)}{self.sak_ord(6, t, k, 0.42, RAKET_LITEN.1, 0.36, 0., |hp| en(RAKET_LITEN, hp))}</g>)
     }
     /// framme vid Vita huset, och i hejdå-bilden också djuren och tornet med sin spegelbild
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -180,7 +186,7 @@ impl SlutWashington {
         let hus = self.huset(t, k, xb + dx, z, h, st, false, ctx); let trad = |x: f64, h: f64| self.sak(t, k, PARKTRAD, xb + x, z + 0.12, h, x > 0., ctx);
         if !hel { return fframes::svgr!(<g>{hus}{trad(1.36, 0.42)}</g>); }
         let [tv, ga, to] = VID;
-        fframes::svgr!(<g>{self.tornet(t, k, xb + to.0, [-0.9, 0.26], 0.88, false, ctx)}{hus}{self.sak(t, k, SKOGTRAD, xb + tv.0 + 0.26, tv.1 - 0.2, 0.46, false, ctx)}{self.tvatten(t, k, xb + tv.0, tv.1, ctx)}{self.gasen(t, k, xb + ga.0, ga.1, true, ctx)}</g>)
+        fframes::svgr!(<g>{self.stad(k, xb - 5.0, xb + to.0 - 0.45, ctx)}{self.stad(k, xb + to.0 + 0.45, xb + 4.5, ctx)}{self.tornet(t, k, xb + to.0, [-0.9, 0.26], 0.88, false, ctx)}{hus}{self.sak(t, k, SKOGTRAD, xb + tv.0 + 0.26, tv.1 - 0.2, 0.46, false, ctx)}{self.tvatten(t, k, xb + tv.0, tv.1, ctx)}{self.gasen(t, k, xb + ga.0, ga.1, true, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-washington.py) och ljudet

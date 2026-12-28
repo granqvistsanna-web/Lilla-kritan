@@ -58,4 +58,8 @@ def fika():
     VAL['fika'] = 2; lager('fika', ['ostbrod-fika', 'mango-fika', 'sjo-v2'], 22, 5, hal=700); (H / 'sjo-v2.png').unlink()
 @ark
 def sjo(): lager('sjo', ['sjo-fika'], 22, 4, hal=300)          # Sanna 28/12: en finare sjö med strand och vass, utan bågar
+@ark
+def boll(): VAL['boll'] = 2; lager('boll', ['boll-fika'], 22, 4, hal=10 ** 9)          # Sanna 28/12: fotbollen i stället för mangon
+@ark
+def kiosk(): lager('kiosk', ['kiosk'], 22, 4, hal=10 ** 9)          # Sanna 28/12: kiosken där kafékvinnan säljer ostbröden
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

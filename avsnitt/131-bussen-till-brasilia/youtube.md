@@ -36,7 +36,7 @@ Tukanens läte: "Toco Toucan call (Ramphastos toco)" av Fabrício Grigolin, Wiki
 ## Taggar
 
 ```
-brasilia för barn, brasilien för barn, tukan, kapybara, djur för barn, lär dig djuren, katedral, bro, mango, ostbröd, buss för barn, bussen, nalle, gissa djuret, resa för barn, städer för barn, tecknat för barn, tecknat på svenska, barnprogram, barnprogram på svenska, berättelse för barn, små barn, lilla kritan
+brasilia för barn, brasilien för barn, tukan, kapybara, djur för barn, lär dig djuren, katedral, bro, fotboll, ostbröd, buss för barn, bussen, nalle, gissa djuret, resa för barn, städer för barn, tecknat för barn, tecknat på svenska, barnprogram, barnprogram på svenska, berättelse för barn, små barn, lilla kritan
 ```
 
 ## Inställningar

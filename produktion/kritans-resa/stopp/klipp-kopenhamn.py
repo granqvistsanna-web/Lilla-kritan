@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """126: lägger Köpenhamns lager, dockorna och fikans saker i media/ som kopenhamn-*.png och kopenhamn.jpg, och skriver src/kopenhamn_matt.rs och src/kopenhamn-rutor.json (python3 klipp-kopenhamn.py).
 Som klipp-paris.py: varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering."""
-import json, subprocess, sys, tempfile
+import json, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
+import cv2
 from scipy import ndimage as nd
 R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/126-bussen-till-kopenhamn'; L = A / 'lager'; M = Path(__file__).parent / 'media'; F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
 SEDDA = {Image.open(f).size for f in M.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('kopenhamn')}; BILD = {}
@@ -21,22 +22,28 @@ DIS = (206, 224, 236)          # himlens ton vid horisonten
 TAL = dict(HORISONT=591.)          # där trädranden slutar, i fönstrets 923 px
 LISTOR = dict(HJUL_FRAM=[1202 / 1493, 906 / 1197, 580 / 1197], BLOM=[1206.5 / 1493, 376 / 1197, 503 / 1493])
 DETALJER = json.loads((Path(__file__).parent / 'kopenhamn-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
+def rundad(im):          # mjuka saker: kontur.py, med luft runt bilden så att kanten inte får knölar där den når bildens kant
+    with tempfile.TemporaryDirectory() as t:
+        a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(np.pad(a, ((20, 20), (20, 20), (0, 0)))).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', f'{t}/k.json', '--rund', '8'], check=True, stdout=subprocess.DEVNULL); k = json.loads(Path(f'{t}/k.json').read_text())
+    k['d'] = re.sub(r'-?[\d.]+', lambda m: f'{float(m[0]) - 20:.1f}', k['d']); k['start'] = [q - 20 for q in k['start']]; return k
+def kantig(im):          # kvarnen: skarpa hörn och raka kanter (som klipp-tokyo.py)
+    m = nd.binary_fill_holes(np.pad(np.asarray(im)[..., 3] > 100, 20)); m = nd.binary_erosion(m, iterations=3).astype(np.uint8); c = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea); c = cv2.approxPolyDP(c, 3.5, True)[:, 0].astype(float) - 20
+    c = c if cv2.contourArea(c.astype(np.float32), oriented=True) > 0 else c[::-1]; c = np.roll(c, -int(np.argmin(c[:, 1])), 0); return dict(d='M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in c) + ' Z', punkter=len(c), start=c[0].round(1).tolist(), hornradie=.006)
 def main():
     for n, h, c, liten in (('tegelhus', 900, 'HUS', 0), ('blandhus', 900, 'HUS2', 0), ('fat-wiener', 260, 'FATET', 120), ('kafekvinna', 620, 'KVINNA', 280), ('kafekvinna-underarm', 290, 'UNDERARM', 113), ('kafekvinna-overarm', 241, 'OVERARM', 94), ('kafekvinna-overarm-fyll', 241, 'OVERARM_FYLL', 94), ('bageri', 1000, 'BAGERI', 460), ('gatlykta', 584, 'LYKTA', 0), ('grasremsa', 300, 'GRASREMSA', 0), ('tuva-blom', 230, 'TUVA_BLOM', 0), ('tuva', 150, 'TUVA', 0), ('pollare', 190, 'POLLARE', 0), ('mask', 300, 'MASK', 0), ('hal', 90, 'HAL', 0),
                            ('tegelvagg', 999, 'TEGELVAGG', 0), ('cykelstall', 220, 'CYKELSTALL', 0), ('hack', 700, 'HACK', 0), ('ladcykel-kropp', 1000, 'LADCYKEL', 330), ('hjul', 400, 'LADHJUL', 160), ('lad-blommor', 330, 'LADBLOM', 110), *((f'cykel-{i}', 640, f'CYKEL{i}', 0) for i in range(1, 6)),
                            ('vass-hog', 900, 'VASS_HOG', 420), ('vass-lag', 600, 'VASS_LAG', 280), ('bo', 340, 'BO', 0), ('traebat', 330, 'TRAEBAT', 0), ('segelbat', 1300, 'SEGELBAT', 0), ('kanalbat', 420, 'KANALBAT', 0), ('broklaff', 420, 'BROKLAFF', 190), ('brotorn', 760, 'BROTORN', 330), ('bom-arm', 330, 'BOM_ARM', 0), ('bom-stolpe', 330, 'BOM_STOLPE', 0),
-                           ('fargade', 1000, 'FARGADE', 0), ('svan-vilar', 460, 'SVAN_VILAR', 0), ('unge-1', 330, 'UNGE1', 0), ('unge-2', 330, 'UNGE2', 0), ('smula', 90, 'SMULA', 0)):
+                           ('kvarnhus', 640, 'KVARNHUS', 300), ('vingar', 640, 'VINGAR', 300), ('unge-1', 330, 'UNGE1', 0), ('unge-2', 330, 'UNGE2', 0), ('smula', 90, 'SMULA', 0)):
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
-    lager('hus-langt', dis(oppna('tegelhus'), .52, DIS), 210, 'HUS_LANGT'); lager('fargade-langt', oppna('fargade'), 420, 'FARGADE_LITEN')
+    lager('hus-langt', dis(oppna('tegelhus'), .52, DIS), 330, 'HUS_LANGT'); lager('hus2-langt', dis(oppna('blandhus'), .52, DIS), 330, 'HUS2_LANGT'); lager('fargade-langt', oppna('fargade'), 420, 'FARGADE_LITEN')
     Image.open(L / 'kopenhamn.jpg').resize((2049, 1153), Image.LANCZOS).save(M / 'kopenhamn.jpg', quality=93)
     # fikans saker och deras konturer
     wh = {}
-    for n, hojd, c in (('wienerbrod', 700, 'WIENER'), ('prastkrage', 900, 'KRAGE'), ('bo-fika', 560, 'BOET')):
-        im = oppna('bo' if n == 'bo-fika' else n); im = spara(im, hojd, f'kopenhamn-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 230, f'{c}_LITEN'); K = F / f'form-kopenhamn-{n}-kontur.json'
-        with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
+    for n, hojd, c, li in (('wiener', 640, 'WIENER', 0), ('krage', 900, 'KRAGE', 230), ('kvarn', 900, 'KVARN', 0)):
+        im = oppna(f'{n}-fika'); im0 = im; im = spara(im, hojd, f'kopenhamn-{n}-fika.png'); wh[f'{c}_WH'] = im.size; li and lager(f'{n}-fika-liten', im, li, f'{c}_LITEN'); K = F / f'form-kopenhamn-{n}-kontur.json'
+        k = kantig(im) if n == 'kvarn' else rundad(im); k['detaljer'] = [re.sub(r'\d+', lambda q: str(round(int(q[0]) * im.width / im0.width)), d) for d in DETALJER[n]]          # skrivna i lagrets px
+        K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet
     rutor = {}
     for djur, sl in (('mas', .42), ('svan', .42)):
@@ -58,7 +65,7 @@ def main():
             c = b_.crop((x0 + bx[0], t, x0 + bx[2], u))
             for namn, k in (('svan', 1), ('svanliten', .42)): spara(c.resize((max(1, round(c.width * k)), max(1, round(c.height * k))), Image.LANCZOS), None, f'kopenhamn-{namn}-huvud-{n}{sort}.png')
     rutor['remsor'] = dict(svan=ut); (Path(__file__).parent / 'src/kopenhamn-rutor.json').write_text(json.dumps(rutor) + '\n')
-    X = json.loads((L / 'matt.json').read_text())          # mått som klipp.py läser av: brons yta, bommens vridpunkt, ungarnas ögon
+    KV = json.loads((L / 'kvarn.json').read_text()); LISTOR.update(NAV=KV['NAV'], KVARN_HUS=KV['KVARN_HUS']); X = json.loads((L / 'matt.json').read_text())          # mått som klipp.py läser av: brons yta, bommens vridpunkt, ungarnas ögon
     rader = ['//! Måtten på Köpenhamns bilder (126), skrivna av ../klipp-kopenhamn.py: ändra inte för hand.', 'use crate::paris_matt::Bild;']
     rader += [f'pub const {c}: Bild = ("{f}", {q:.4f});' for c, (f, q) in BILD.items()] + ['pub const CYKLAR: [Bild; 5] = [CYKEL1, CYKEL2, CYKEL3, CYKEL4, CYKEL5];'] + [f'pub const {c}: [f64; 2] = [{w}., {h}.];' for c, (w, h) in wh.items()]
     rader += [f'pub const {n}: f64 = {float(v)};' for n, v in {**TAL, **X['tal']}.items()] + [f'pub const {n}: [f64; {len(v)}] = {[round(float(q), 4) for q in v]};' for n, v in {**LISTOR, **X['listor']}.items()] + [f'pub const UNGE_OGA: [[f64; 3]; 2] = {X["unge_oga"]};']

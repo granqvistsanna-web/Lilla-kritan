@@ -12,18 +12,19 @@ Listan visar vad manuset kräver, och valen. Skriven av `bildlista.py` ur `lager
 | 2 | Djur, förlaga och dockark | pelikanen i profil åt vänster: gräddvit kropp, lång hals, lång näbb och en stor orange påse som egen del | förlaga ✅ v2 (näbben och påsen går fria från halsen), arket ✅ v1, påsen ur v2 |
 | 3 | Bakgrund | ljus himmel och en park med låga träd längst bort, speglas skarvfritt | ✅ v1 (lugnast, inga enskilda träd) |
 | 4 | Lager | raden med tegelröda och krämvita hus (vägen in, stopp 2 och stopp 4) | ✅ v2 (rena väggar, ingen marklinje) |
-| 5 | Lager | husfönstret med det blå fatet med smörgåsar (vägen in) | ✅ v1 (hel i bild, tydliga smörgåsar) |
+| 5 | Lager | kiosken med kafékvinnan (126) framför husen, med fisk och pommes på disken | samma bilder som i 126 och 137 |
 | 6 | Lager | stenmuren, den röda trädgårdsmuren, den platta stenen, bäret, gräset | ✅ v2 (lugna gråtoner, helt jämn ovankant) |
 | 7 | Den röda bussen | slätt röd, två våningar, dubbeldörr, rutor som speglar himlen. Inga skyltar, siffror eller människor. Dörrbladen klipps ur bilden i `klipp.py` | ✅ v1 (slät, moln i rutorna, inga skyltar); en röd stolpe framför vindrutan i `klipp.py` |
-| 8 | Lager | dammen, vassen (två storlekar), den gröna bänken, fisken | ✅ v1 (hög vass att gömma sig i); fiskens öga målat över i `klipp.py` |
+| 8 | Lager | dammen, vassen (två storlekar), fisken | ✅ v1 (hög vass att gömma sig i); fiskens öga målat över i `klipp.py` |
 | 9 | Lager | stora trädet, unga trädet, rosenbusken, parkens grind, molnet | ✅ v1 (stora lugna bladmassor, ren grind) |
 | 10 | Klocktornet | tornet med tom skiva, och urtavlan med tolv streck för sig. Visarna ritas i kod | ✅ v1 (hela tornet med spiran, tolv rena streck) |
-| 11 | Klocktornet | floden och kajen (utifrån), stenbron, och tornets vägg nära runt den tomma skivan | floden ✅ v2 (brett vatten, lite blåare i `klipp.py`), bron ✅ v1 (jämn ton), tornets vägg nära ✅ v1 (samma sten som tornet) |
-| 12 | Fikapausen | smörgåsen på fatet, gurkskivan, rosen halvöppen och utslagen, bänken (samma som i stopp 3) | ✅ v2 (smörgåsen läses direkt). Fatet var genomskinligt och är omritat helt i `klipp.py`, den lösa skivan är en kopia av mittskivan |
+| 11 | Klocktornet | floden (ritad i kod), stenbron, och tornets vägg nära runt den tomma skivan | bron ✅ v1 (jämn ton), tornets vägg nära ✅ v1. Husen, floden, bron och tornet är en och samma plats i fönstret, utifrån och i slutet (`vid_floden`) |
+| 12 | Fikapausen | fisk och pommes på ett blått fat, rosen i fyra lager (gröna blad, yttre blad, mellersta blad, hjärtat), den röda telefonkiosken med utskurna rutor | fisken ✅ v1 (tydlig stjärt, ljust fat), rosen ✅ v2 (lagren går att lägga på varandra), telefonkiosken ✅ v2 (störst rutor, pelikanen syns bäst) |
 | 13 | Kod | gatorna och trottoarerna, visarna, kritringen vid varje slag, dörröppningen, hjulens bultar, ringarna i dammen, ansiktena |  |
-| 14 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt |  |
-| 15 | Karta | introts karta: vägen till England, ikonen är klocktornet | ikonen ✅, kartan visas i introt |
-| 16 | Miniatyr | pelikanen stor vid dammen, nallen i bussfönstret | ☐ |
+| 14 | Lager | litet flygplan långt bort på himlen, utan märken | ✅ v1 |
+| 15 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt |  |
+| 16 | Karta | introts karta: vägen till England, ikonen är klocktornet | ikonen ✅, kartan visas i introt |
+| 17 | Miniatyr | pelikanen stor vid dammen, nallen i bussfönstret | ☐ |
 
 ## Prompterna
 
@@ -111,6 +112,30 @@ Use the reference only for the drawing style, the thin white sticker rims and th
 
 ```prompt
 Use exactly the stone colours and the drawing technique of the tower in the reference: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Draw a very close view of only the square clock part of exactly the same tower as in the reference, seen exactly straight from the front, filling the whole picture from edge to edge: the wall in the same warm golden sand coloured stone in two or three close tones, with only a few broad, soft, simple vertical and level bands, and exactly in the middle of the picture one very big, plain, completely EMPTY round creamy white disc with one broad simple golden ring around it, a perfect circle, about three quarters as tall as the picture. Nothing on the disc. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no clock hands, no marks on the disc, no numbers, no letters, no roman numerals, no lace patterns, no small ornaments, no windows, no roof, no sky, no birds, no animals, no people, no faces, no text.
+```
+
+### kritans-resa-london-15-fisk-pommes
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw a sheet with exactly two separate things for a toddler picture book, well apart, not touching, both completely inside the picture. 1) very large, in the middle: one wide, low, clear blue plate seen from the front a little from above, solid and matte, and on it one single very big, plump piece of golden fried fish with a crispy golden brown crust, a simple long rounded fish fillet shape with a softly pointed tail end, lying across the left half of the plate, and beside it to the right one big, high pile of about twelve thick, simple, straight, pale golden yellow potato chips with square ends, lying criss-cross, each chip large and easy to see. One small yellow lemon wedge at the front. 2) small, in the bottom right corner: one single thick straight potato chip alone. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, the fish has no eyes and no face, no newspaper, no paper, no fork, no peas, no sauce, no cup, no table, no ground, no shadow, no animals, no people, no faces, no letters, no text.
+```
+
+### kritans-resa-london-16-ros-lager
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw a sheet with exactly four separate parts of the same big red rose, like paper cut-outs that will be stacked on top of each other, side by side in two rows, well apart, not touching, all completely inside the picture, all seen exactly straight from the front. 1) top left, the largest: the outer flower layer: one full round flower shape of seven very broad, soft, rounded, overlapping petals in clear red with a slightly lighter soft edge on each petal, the middle filled with plain darker red. 2) top right, medium: the middle layer: one smaller full round flower shape of five broad, rounded, overlapping petals in a slightly deeper red with lighter soft edges, the middle filled with plain darker red. 3) bottom left, smaller: the heart of the rose: one round, closed bud of four broad petals folded around each other in a clear, simple, soft spiral, in three close red tones. 4) bottom right: the green part under the flower: three big, simple, pointed oval rose leaves in calm fresh green with one lighter middle line and a few simple side lines each, spread out to the left, to the right and down, joined in the middle. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no stem, no thorns, no complete rose, no drops, no ground, no shadow, no animals, no people, no faces, no letters, no text.
+```
+
+### kritans-resa-london-17-telefonkiosk
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light green background. Draw one single object for a toddler picture book, very large, completely inside the picture, seen exactly straight from the front: one friendly, chunky, simple old street telephone box in clear bright red, a little wide and toy-like, about twice as tall as it is wide. A softly domed red roof, and under it one plain, completely empty cream white band. The whole front is one big door with a sturdy red frame and one very big window, divided by thin straight red bars into three columns and five rows of big equal panes of plain, flat, pale light blue glass, nothing inside, nothing reflected. Below the window one plain solid red panel, and at the bottom one wide flat red base. One small simple golden round door knob. The bottom is flat and straight. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, completely plain: no crown, no emblem, no logo, no signs, no letters, no numbers, no text, no telephone, no people, no lamps, no ground, no sky, no shadow, no animals, no faces.
+```
+
+### kritans-resa-london-18-flygplan
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw one single object for layering in a toddler picture book, large, completely inside the picture: one small, friendly, chunky, simple passenger aeroplane seen exactly straight from the side, flying level to the right, with a plump, softly rounded cream white body, one row of six round light blue windows, one simple light blue cockpit window at the right end, one rounded wing in soft warm yellow in the middle, one small round grey engine under the wing and one rounded tail fin in soft warm yellow. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, completely plain: no logo, no stripes, no flag, no letters, no numbers, no wheels, no propeller, no smoke, no clouds, no sky, no shadow, no people, no animals, no eyes, no faces, no text.
 ```
 
 ### kritans-resa-london-korpark

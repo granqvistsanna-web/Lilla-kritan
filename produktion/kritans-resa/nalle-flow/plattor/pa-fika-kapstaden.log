@@ -5,16 +5,16 @@ rendering 2400 frames
 stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 240/2400 (10%) 4.6s
-frames 480/2400 (20%) 6.8s
-frames 720/2400 (30%) 10.0s
+frames 240/2400 (10%) 5.8s
+frames 480/2400 (20%) 7.9s
+frames 720/2400 (30%) 10.3s
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 960/2400 (40%) 12.7s
-frames 1200/2400 (50%) 15.1s
-frames 1440/2400 (60%) 17.0s
-frames 1680/2400 (70%) 20.4s
-frames 1920/2400 (80%) 23.1s
-frames 2160/2400 (90%) 26.0s
-frames 2400/2400 (100%) 28.4s
-wrote film/kapstaden-fika-kapstaden-snabb.mp4 in 29.9s
-film/kapstaden-fika-kapstaden-snabb.mp4 frames 0..2400 (0.00s..80.00s) 960x540 in 29.9s
+frames 960/2400 (40%) 13.4s
+frames 1200/2400 (50%) 16.1s
+frames 1440/2400 (60%) 17.9s
+frames 1680/2400 (70%) 20.6s
+frames 1920/2400 (80%) 24.6s
+frames 2160/2400 (90%) 27.4s
+frames 2400/2400 (100%) 29.6s
+wrote film/kapstaden-fika-kapstaden-snabb.mp4 in 31.3s
+film/kapstaden-fika-kapstaden-snabb.mp4 frames 0..2400 (0.00s..80.00s) 960x540 in 31.3s

@@ -12,7 +12,7 @@ def stopp(n,eff):
     t=T(n); return dict(slut=t['slut'],broms=(3,5),tut=t['tut'],malin=malin(n),eff=[(t['pop'],'pop/pop-2',-3.1),(t['pop']+.05,'glimt/glimt-1',-7)]+eff(t)+[(t['tut'],'leksakstut/leksakstut-2',-6)])
 f7=rad('karpen','7'); U=T_.tid('trad-ute')
 STOPP=dict(
-  karpen=stopp('karpen',lambda t:[(t['kliv']+.3,'porl/porl-1',-24),(t['pop']+.2,'blubb/blubb-3',2),(t['handl']+.1,'blubb/blubb-3',4),(t['handl']+1.75,'blubb/blubb-4',2),(f7+L['7']+.25,'nalle-fniss/nalle-fniss-4',-2.7),(t['hejda']+.35,'blubb/blubb-4',2),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
+  karpen=stopp('karpen',lambda t:[(t['kliv']+.3,'porl/porl-1',-24),(t['pop']+.2,'blubb/blubb-3',-5),(t['handl']+.1,'blubb/blubb-3',-3),(t['handl']+1.75,'blubb/blubb-4',-5),(f7+L['7']+.25,'nalle-fniss/nalle-fniss-4',-2.7),(t['hejda']+.35,'blubb/blubb-4',-5),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
   taget=stopp('taget',lambda t:[(t['pop']+.35,E+'signal-1',-9),(t['handl']-.5,'nalle-ooo/nalle-ooo-2',-16.3),(U['tag0'],E+'svisch-1',-7),(U['tag1']+.1+L['15']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']-1.1,E+'signal-1',-24),(t['hejda']+L['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
   glasogonfageln=stopp('glasogonfageln',lambda t:[(t['kliv']+.15,'hopp-mjuk/hopp-mjuk-1',-16),(t['kliv']+1.1,'hopp-mjuk/hopp-mjuk-1',-16),(t['pop']+.15,'fagel-pip/fagel-pip-1',-14),(rad('glasogonfageln','20')+L['20']+.15,'nalle-fniss/nalle-fniss-4',-2.7),(t['hejda']+.2,'fagel-pip/fagel-pip-3',-13),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   korsbarstraden=stopp('korsbarstraden',lambda t:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['pop']+.4+L['41']+.05,'nalle-wow/nalle-wow-1',-15.9),(U['regn']-.2,'sus/sus-1',-20,7.5),(U['regn']+1.+L['43']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']+L['46']+.05,'nalle-hejda/nalle-hejda-1',-6.3)]))
@@ -21,12 +21,12 @@ F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-tokyo-tider.txt'
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),malin=malin('fika-tokyo'),
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(F['fakta_0']+L['31']+.15,'nalle-nojd/nalle-nojd-2',-18.2),
-       (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(l1+.15,'prassel-krona/prassel-krona-1',-20),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
-       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+1.2,'blubb/blubb-4',-3),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
+       (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(l1+.15,'klad-sus/klad-sus-1',-20),(l1+.95,'klad-sus/klad-sus-2',-22),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
+       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+1.2,'blubb/blubb-4',-10),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-tokyo.json (../stopp/src/slut_tokyo.rs)
 Z=json.load(open('plattor/slut-tokyo.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(49+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,malin=malin('slut-tokyo'),
-  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),'blubb/blubb-3',-1),(efter(1),E+'signal-1',-15),(efter(2),'fagel-pip/fagel-pip-1',-18),(efter(3),'glimt/glimt-2',-12),(efter(4),'glimt/glimt-1',-12),(efter(5),'prassel-krona/prassel-krona-2',-20),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),'blubb/blubb-3',-8),(efter(1),E+'signal-1',-15),(efter(2),'fagel-pip/fagel-pip-1',-18),(efter(3),'glimt/glimt-2',-12),(efter(4),'glimt/glimt-1',-12),(efter(5),'klad-sus/klad-sus-3',-20),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
-        (Z['nick']+.2,'blubb/blubb-4',-3),(Z['nick']+.75,'fagel-pip/fagel-pip-3',-18),(Z['nick']+1.05,E+'signal-1',-18,.65),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])
+        (Z['nick']+.2,'blubb/blubb-4',-10),(Z['nick']+.75,'fagel-pip/fagel-pip-3',-18),(Z['nick']+1.05,E+'signal-1',-18,.65),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])

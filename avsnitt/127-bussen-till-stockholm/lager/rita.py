@@ -64,5 +64,17 @@ def tunnel():
     for x, q, w, e in ((590, 250, 80, 17), (730, 380, 60, 15), (520, 470, 60, 16), (690, 590, 90, 18)): d.form(oval(x, q, w, e, -4), '#CFA680', ruff=1.2, tack=.6)
     b_ = lambda u, v: np.r_[[(m - r - u, y + v)], [(m + (r + u) * np.cos(a), y - (t - r * 1.6) - (r * 1.6 + u) * np.sin(a)) for a in np.linspace(np.pi, 0, 40)], [(m + r + u, y + v)]]
     d.form(b_(46, 40), '#D5CFC6', '#BDB6AD', '#E4DFD6', ruff=.8); d.form(b_(0, 40), '#4A4058', '#3B3348', '#574C67', ruff=.6); d.spara('tunnel')
-ALLA = dict(kaj=kaj, park=park, strand=strand, ramp=ramp, stadsstrand=stadsstrand, bullfat=bullfat, tunnel=tunnel)
+def kiosk_hog():
+    """kiosken med högre lucka, så att kafémannen syns till bröstet (Sanna 28/12: "food in kiosk with cafe man or woman"): luckans mitt töjs 170 px. kiosk-rod: samma kiosk i faluröd, där dalahästen säljs i återblicken"""
+    from PIL import Image
+    a = np.asarray(Image.open(H / 'kiosk.png').convert('RGBA')); bit = a[600:770]; a = np.concatenate([a[:770], bit[::-1], a[770:]]); Image.fromarray(a).save(H / 'kiosk-hog.png', optimize=True); print('kiosk-hog', a.shape)
+    f = a.astype(float); r, g, b = f[..., 0], f[..., 1], f[..., 2]; gron = np.clip((g - r - 8) / 14, 0, 1)[..., None]; l = (.3 * r + .55 * g + .15 * b)[..., None] / 255
+    rod = np.where(l < .5, np.array([150, 52, 42]) * (.45 + 1.9 * l), np.array([242, 232, 214]) * (.62 + .55 * l)); f[..., :3] = f[..., :3] * (1 - gron) + rod * gron; Image.fromarray(f.clip(0, 255).astype('uint8')).save(H / 'kiosk-rod.png', optimize=True)
+def bulle_fat_fika():
+    """kanelbullen på ett vitt fat, sett snett uppifrån, i fikapausen (Sanna 28/12: maten på ett fat)"""
+    from PIL import Image, ImageFilter
+    d = Duk(1000, 800, 33); d.form(oval(500, 430, 484, 352), '#C9D3DB', ruff=.5); d.form(oval(500, 416, 484, 352), '#FAF6EC', '#E6E6E2', '#FFFDF6', ruff=.5); d.form(oval(500, 420, 392, 280), '#DFE3E4', '#EDEBE4', ruff=.5); d.form(oval(500, 428, 384, 270), '#F6F2E8', '#FBF8F0', '#E9E8E3', ruff=.5); d.spara('bulle-fika')
+    fat = Image.open(H / 'bulle-fika.png'); bu = Image.open(H / 'bulle.png').convert('RGBA'); w = 660; bu = bu.resize((w, round(bu.height * w / bu.width)), Image.LANCZOS); x, y = (fat.width - w) // 2, 402 - bu.height // 2
+    k = Image.new('L', fat.size); k.paste(bu.getchannel('A').point(lambda v: v * 120 // 255), (x + 10, y + 24)); k = k.filter(ImageFilter.GaussianBlur(13)); sk = Image.new('RGBA', fat.size, (110, 74, 48, 0)); sk.putalpha(Image.fromarray(np.minimum(np.asarray(k), np.asarray(fat.getchannel('A'))))); fat.alpha_composite(sk); fat.alpha_composite(bu, (x, y)); fat.save(H / 'bulle-fika.png', optimize=True); print('bulle-fika', fat.size, 'bullen på', x, y, w / 725)
+ALLA = dict(kiosk_hog=kiosk_hog, bulle_fat_fika=bulle_fat_fika, kaj=kaj, park=park, strand=strand, ramp=ramp, stadsstrand=stadsstrand, bullfat=bullfat, tunnel=tunnel)
 if __name__ == '__main__': [ALLA[n]() for n in sys.argv[1:] or ALLA]
