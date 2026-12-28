@@ -1,5 +1,5 @@
 {
- "at": 1798461667,
+ "at": 1798461763,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-djungel.sh",
@@ -132,11 +132,6 @@
    "vad": "render",
    "koad": 1798461320,
    "start": 1798461667
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798461352
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
