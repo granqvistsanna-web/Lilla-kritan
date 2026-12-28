@@ -1,5 +1,5 @@
 {
- "at": 1798477371,
+ "at": 1798477394,
  "jobb": [
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798471567,
    "start": 1798473208,
    "slut": 1798473530,
-   "kod": 0
-  },
-  {
-   "text": "prov.sh",
-   "vad": "render",
-   "koad": 1798472045,
-   "start": 1798473324,
-   "slut": 1798473428,
    "kod": 0
   },
   {
@@ -141,7 +133,9 @@
    "text": "produktion/ljud-original/roster/bussen-till-paris/tagning-1.mp3",
    "vad": "render",
    "koad": 1798476015,
-   "start": 1798477369
+   "start": 1798477369,
+   "slut": 1798477393,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
