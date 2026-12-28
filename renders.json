@@ -1,14 +1,6 @@
 {
- "at": 1798424215,
+ "at": 1798424217,
  "jobb": [
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
-   "vad": "kort bit",
-   "koad": 1798423058,
-   "start": 1798423059,
-   "slut": 1798423144,
-   "kod": 0
-  },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
    "koad": 1798424117,
-   "start": 1798424117
+   "start": 1798424117,
+   "slut": 1798424216,
+   "kod": 0
   }
  ]
 }
