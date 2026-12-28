@@ -351,5 +351,5 @@ starta({ ...RD, RAD: RD.RAD.map(r => ({ ...r, ljud: (r.ljud || []).filter(l => !
 window.LJUD = window.LJUD.filter(c => c.vol > 0);   // mattan är en mp3 och ligger i EXTRA; starta() lägger sin egen (m4a) med volym 0
 // ?en: samma bild vid omräknade tider, så att hästen, traktorn och kaninen följer Shannys ord ("it's out!" när hjulet lossnar)
 // ordet när vagnen lossnar (rad 17): "loss" 1,85 på svenska, "out", "raus" och "udało się" på de andra (whisper + silencedetect)
-if (EN_L) { const ORD = { '17-dra-dra-loss': [[1.85, { en: 1.7, de: 1.82, pl: null }[SPR]]] };
+if (EN_L) { const ORD = { '17-dra-dra-loss': [[1.85, { en: 1.7, de: 1.82, pl: 2.11 }[SPR]]] };
   engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; return n && EN_L[n] && { sv: EN_L[n][0], en: EN_L[n][1], fil: f, ord: ORD[n] }; }); }
