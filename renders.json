@@ -1,5 +1,5 @@
 {
- "at": 1798416768,
+ "at": 1798416769,
  "jobb": [
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
    "vad": "kort bit",
-   "koad": 1798416766
+   "koad": 1798416766,
+   "start": 1798416767
   }
  ]
 }
