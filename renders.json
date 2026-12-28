@@ -1,5 +1,5 @@
 {
- "at": 1798459306,
+ "at": 1798459308,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798456102,
    "start": 1798457635,
    "slut": 1798458074,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798456413,
-   "start": 1798457842,
-   "slut": 1798457984,
    "kod": 0
   },
   {
@@ -125,12 +117,15 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798458554,
-   "start": 1798459202
+   "start": 1798459202,
+   "slut": 1798459306,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798458555
+   "koad": 1798458555,
+   "start": 1798459307
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -146,6 +141,11 @@
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798458896
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-djungel.sh",
+   "vad": "sätter ihop",
+   "koad": 1798459306
   }
  ]
 }
