@@ -1,14 +1,6 @@
 {
- "at": 1798494719,
+ "at": 1798494724,
  "jobb": [
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798492425,
-   "start": 1798492425,
-   "slut": 1798493485,
-   "kod": 0
-  },
   {
    "text": "avsnitt/099-dinon-och-agget-i-boken/film/scen-099-de.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798494452,
-   "start": 1798494452
+   "start": 1798494452,
+   "slut": 1798494724,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
