@@ -1,14 +1,6 @@
 {
- "at": 1798448921,
+ "at": 1798448935,
  "jobb": [
-  {
-   "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798446448,
-   "start": 1798447245,
-   "slut": 1798447452,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
    "koad": 1798448512,
-   "start": 1798448918
+   "start": 1798448918,
+   "slut": 1798448934,
+   "kod": 0
   },
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
