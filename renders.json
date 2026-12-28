@@ -1,5 +1,5 @@
 {
- "at": 1798485927,
+ "at": 1798485933,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -28,14 +28,6 @@
    "koad": 1798478881,
    "start": 1798482744,
    "slut": 1798484950,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798479597,
-   "start": 1798483124,
-   "slut": 1798483702,
    "kod": 0
   },
   {
@@ -148,7 +140,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798485881,
-   "start": 1798485927
+   "start": 1798485927,
+   "slut": 1798485932,
+   "kod": 101
   }
  ]
 }
