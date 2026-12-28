@@ -1,14 +1,6 @@
 {
- "at": 1798421376,
+ "at": 1798421423,
  "jobb": [
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798420394,
-   "start": 1798420395,
-   "slut": 1798420473,
-   "kod": 0
-  },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
    "koad": 1798421303,
-   "start": 1798421303
+   "start": 1798421303,
+   "slut": 1798421422,
+   "kod": 0
   }
  ]
 }
