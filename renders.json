@@ -1,5 +1,5 @@
 {
- "at": 1798418035,
+ "at": 1798418089,
  "jobb": [
   {
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
@@ -7,14 +7,6 @@
    "koad": 1798416921,
    "start": 1798416921,
    "slut": 1798417001,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798416929,
-   "start": 1798416930,
-   "slut": 1798416991,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
    "vad": "kort bit",
    "koad": 1798418002,
-   "start": 1798418002
+   "start": 1798418002,
+   "slut": 1798418088,
+   "kod": 0
   },
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
