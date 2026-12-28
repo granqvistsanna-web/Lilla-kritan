@@ -1,5 +1,5 @@
 {
- "at": 1798485329,
+ "at": 1798485341,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -141,7 +141,8 @@
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg9.mp4",
    "vad": "render",
-   "koad": 1798484934
+   "koad": 1798484934,
+   "start": 1798485340
   },
   {
    "text": "kolla.sh",
