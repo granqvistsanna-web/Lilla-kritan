@@ -1,5 +1,5 @@
 {
- "at": 1798449656,
+ "at": 1798449707,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798447456,
    "start": 1798447486,
    "slut": 1798448201,
-   "kod": 0
-  },
-  {
-   "text": "rendera-paris.sh",
-   "vad": "render",
-   "koad": 1798447481,
-   "start": 1798448052,
-   "slut": 1798448166,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "kor.py",
    "vad": "render",
    "koad": 1798448958,
-   "start": 1798448958
+   "start": 1798448958,
+   "slut": 1798449706,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
