@@ -26796,5 +26796,13 @@
   "status": "klar",
   "name": "068 Musen och moroten i boken (polska)",
   "approved": 1798488827998
+ },
+ "099-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/099-de-1228-2244.mp4",
+  "duration": 320.3,
+  "rendered": "2026-12-28 22:44 (Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-de.mp4",
+  "status": "klar",
+  "name": "099 Der Dino und das Ei (tyska)"
  }
 }
