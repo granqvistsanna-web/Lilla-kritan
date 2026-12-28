@@ -1,19 +1,11 @@
 {
- "at": 1798461527,
+ "at": 1798461659,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-djungel.sh",
    "vad": "render",
    "koad": 1798458074,
    "start": 1798458301,
-   "slut": 1798459306,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798458554,
-   "start": 1798459202,
    "slut": 1798459306,
    "kod": 0
   },
@@ -131,7 +123,9 @@
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798461309,
-   "start": 1798461415
+   "start": 1798461415,
+   "slut": 1798461658,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
