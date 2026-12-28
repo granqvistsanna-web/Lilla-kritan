@@ -7,14 +7,14 @@
   0.35
  ],
  "lager": [
-  "ora-bort",
   "ben-bak-bort",
   "ben-fram-bort",
+  "ora-bort",
+  "huvud",
+  "ora",
   "kropp",
   "ben-bak",
-  "huvud",
-  "ben-fram",
-  "ora"
+  "ben-fram"
  ],
  "kopplad": {
   "ora": "huvud",
@@ -22,75 +22,75 @@
  },
  "ansikte_pa": "huvud",
  "delar": {
-  "ora-bort": {
-   "fil": "cut/radjur-ora-bort.png",
-   "vridpunkt": [
-    290.1,
-    255.0
-   ]
-  },
   "ben-bak-bort": {
    "fil": "cut/radjur-ben-bak-bort.png",
    "vridpunkt": [
-    635.9,
+    641.3,
     614.4
    ]
   },
   "ben-fram-bort": {
    "fil": "cut/radjur-ben-fram-bort.png",
    "vridpunkt": [
-    442.0,
+    420.4,
     649.4
    ]
   },
-  "kropp": {
-   "fil": "cut/radjur-kropp.png",
+  "ora-bort": {
+   "fil": "cut/radjur-ora-bort.png",
    "vridpunkt": [
-    563.2,
-    582.0
-   ]
-  },
-  "ben-bak": {
-   "fil": "cut/radjur-ben-bak.png",
-   "vridpunkt": [
-    693.8,
-    626.5
+    315.6,
+    238.9
    ]
   },
   "huvud": {
    "fil": "cut/radjur-huvud.png",
    "vridpunkt": [
-    425.8,
-    584.7
-   ]
-  },
-  "ben-fram": {
-   "fil": "cut/radjur-ben-fram.png",
-   "vridpunkt": [
-    508.0,
-    662.8
+    451.4,
+    568.6
    ]
   },
   "ora": {
    "fil": "cut/radjur-ora.png",
    "vridpunkt": [
-    326.4,
-    286.6
+    352.0,
+    270.4
+   ]
+  },
+  "kropp": {
+   "fil": "cut/radjur-kropp.png",
+   "vridpunkt": [
+    555.1,
+    576.6
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/radjur-ben-bak.png",
+   "vridpunkt": [
+    697.9,
+    626.5
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/radjur-ben-fram.png",
+   "vridpunkt": [
+    479.7,
+    662.8
    ]
   }
  },
  "oga": [
   [
-   233,
-   324,
+   259,
+   308,
    15
   ]
  ],
  "oga_hojd": 1.2,
  "kinder": [
   [
-   263,
-   371,
+   289,
+   355,
    16
   ]
  ],

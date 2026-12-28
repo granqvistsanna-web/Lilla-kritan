@@ -1,9 +1,9 @@
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/aker-loop.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/slut-tur-mjuk.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/andas.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/kakao.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/buss-1.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/stracker.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/youtube-upload-a94847/produktion/kritans-resa/nalle-flow/klipp/720/aker-loop.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/youtube-upload-a94847/produktion/kritans-resa/nalle-flow/klipp/720/slut-tur-mjuk.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/youtube-upload-a94847/produktion/kritans-resa/nalle-flow/klipp/720/andas.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/youtube-upload-a94847/produktion/kritans-resa/nalle-flow/klipp/720/kakao.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/youtube-upload-a94847/produktion/kritans-resa/nalle-flow/klipp/720/buss-1.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/youtube-upload-a94847/produktion/kritans-resa/nalle-flow/klipp/720/stracker.mp4
 ruta 0
 nalle 0 16 1.00000 2.00000 -370.00000 191.45200 2.47800 0 413.04800 1083.53200 0 0 0
 ruta 0

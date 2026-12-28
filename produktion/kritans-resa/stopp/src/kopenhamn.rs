@@ -185,22 +185,29 @@ pub fn i_fonstret_med<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool,
 /// person: en annan kropp i kvinnans ruta (779 × 1556) med samma armar och ögon på samma ställe, som kafémannen (130, washington_matt::KAFEMAN)
 #[allow(clippy::too_many_arguments)]
 pub fn i_fonstret_av<'a>(person: Option<Bild>, id: &str, t: f64, x: f64, y: f64, h: f64, liten: bool, med_fat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let (kvinna, arm, fat) = if liten { (KVINNA_LITEN, [OVERARM_LITEN, UNDERARM_LITEN, OVERARM_FYLL_LITEN], FATET_LITEN) } else { (KVINNA, [OVERARM, UNDERARM, OVERARM_FYLL], FATET) };
+    let fat = if liten { FATET_LITEN } else { FATET };
+    let bild = |(fil, _): Bild, x: f64, y: f64, w: f64, h: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />)).into() };
+    let k = h / KIOSK_PX; let [fx, fy, fb] = FATET_VID; let fh = fb / fat.1;
+    let hon = if std::env::var_os("KVINNA").is_none() { Svgr::empty() } else { kvinnan_av(person, id, t, FONSTER, KVINNA_VID, liten, ctx) };
+    fframes::svgr!(<g transform={format!("translate({:.2} {:.2}) scale({k:.5})", x - 0.5 * h * BAGERI.1, y - h)}>{hon}{if med_fat { fframes::svgr!(<g><ellipse cx={fx} cy={fy - 4.} rx={0.36 * fb} ry="9" fill="#7A4A18" opacity="0.35" />{bild(fat, fx - fb / 2., fy - fh, fb, fh)}</g>) } else { Svgr::empty() }}</g>)
+}
+/// kafékvinnan bakom en disk: vinkar och blinkar. fönstret (vänster, topp, höger, disken) och hon (vänster, topp, skala) i samma px (136 har henne i en annan kiosk)
+pub fn kvinnan<'a>(id: &str, t: f64, [v, topp, ho, disk]: [f64; 4], [kx, ky, s]: [f64; 3], liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { kvinnan_av(None, id, t, [v, topp, ho, disk], [kx, ky, s], liten, ctx) }
+#[allow(clippy::too_many_arguments)]
+fn kvinnan_av<'a>(person: Option<Bild>, id: &str, t: f64, [v, topp, ho, disk]: [f64; 4], [kx, ky, s]: [f64; 3], liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let (kvinna, arm) = if liten { (KVINNA_LITEN, [OVERARM_LITEN, UNDERARM_LITEN, OVERARM_FYLL_LITEN]) } else { (KVINNA, [OVERARM, UNDERARM, OVERARM_FYLL]) };
     let kvinna = person.unwrap_or(kvinna);
     let bild = |(fil, _): Bild, x: f64, y: f64, w: f64, h: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y} width={w} height={h} preserveAspectRatio="none" />)).into() };
-    let k = h / KIOSK_PX; let [v, topp, ho, disk] = FONSTER; let [fx, fy, fb] = FATET_VID; let fh = fb / fat.1;
-    let hon = if std::env::var_os("KVINNA").is_none() { Svgr::empty() } else {
         // i bildens egna px (779 × 1556): axeln (655, 872), ögonen (365, 471) och (564, 471). 6 s i taget: armen upp, tre vinkningar, ner igen.
         // vinkningen kommer från armbågen: överarmen rör sig lite, underarmen svänger mer och följer efter (Sanna 27/12: "add elbows rig to her"). Armen i sina px (235 × 934): axeln (117, 803), armbågen (127, 520)
-        let [kx, ky, s] = KVINNA_VID; let u = t.rem_euclid(6.); let vag = |d: f64| (TAU * (u - 1.2 - d) / 1.1).sin();
+        let u = t.rem_euclid(6.); let vag = |d: f64| (TAU * (u - 1.2 - d) / 1.1).sin();
         // på väg upp och ner är armbågen böjd, så att handen går nära kroppen och stannar innanför fönstret
         let a = mjuk(u - 0.3) - mjuk(u - 4.2); let b = mjuk(u - 0.1) - mjuk(u - 4.5);
         let axel = 173. - 122. * a + 2.5 * a * vag(0.); let armb = 3. - 39. * b - 225. * a * (1. - a) + 13. * a * vag(0.14);
         let lock = crate::blink(t.rem_euclid(9.), &[1.6, 5.1, 8.2]); let gunga = 0.8 * a * (TAU * (u - 1.2) / 2.2).sin();
         let oga = |ox: f64| fframes::svgr!(<g><ellipse cx={ox} cy="471" rx="24" ry="33" fill="#F9C7AA" /><path d={format!("M{} 474 Q{ox} 486 {} 474", ox - 20., ox + 20.)} fill="none" stroke="#4A3029" stroke-width="7" stroke-linecap="round" /></g>);
         fframes::svgr!(<g><clipPath id={format!("{id}-ruta")}><rect x={v} y={topp} width={ho - v} height={disk - topp} /></clipPath><g clip-path={format!("url(#{id}-ruta)")}><g transform={format!("translate({kx} {ky}) scale({s}) rotate({gunga:.2} 390 1500)")}>
-            <g transform={format!("translate(655 872) rotate({axel:.2}) scale(0.86) translate(-117 -803)")}>{bild(arm[0], 0., 414., 235., 520.)}<g transform={format!("rotate({armb:.2} 127 520)")}>{bild(arm[1], 0., 0., 235., 626.)}</g>{bild(arm[2], 0., 414., 235., 520.)}</g>{bild(kvinna, 0., 0., 779., 1556.)}{if lock > 0.5 { fframes::svgr!(<g>{oga(365.)}{oga(564.)}</g>) } else { Svgr::empty() }}</g></g></g>) };
-    fframes::svgr!(<g transform={format!("translate({:.2} {:.2}) scale({k:.5})", x - 0.5 * h * BAGERI.1, y - h)}>{hon}{if med_fat { fframes::svgr!(<g><ellipse cx={fx} cy={fy - 4.} rx={0.36 * fb} ry="9" fill="#7A4A18" opacity="0.35" />{bild(fat, fx - fb / 2., fy - fh, fb, fh)}</g>) } else { Svgr::empty() }}</g>)
+            <g transform={format!("translate(655 872) rotate({axel:.2}) scale(0.86) translate(-117 -803)")}>{bild(arm[0], 0., 414., 235., 520.)}<g transform={format!("rotate({armb:.2} 127 520)")}>{bild(arm[1], 0., 0., 235., 626.)}</g>{bild(arm[2], 0., 414., 235., 520.)}</g>{bild(kvinna, 0., 0., 779., 1556.)}{if lock > 0.5 { fframes::svgr!(<g>{oga(365.)}{oga(564.)}</g>) } else { Svgr::empty() }}</g></g></g>)
 }
 impl StoppFilm {
     pub fn ko_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> { vagen(djur).iter().map(|v| (v.0.0, v.0.1, self.lag_x + v.1, v.2, v.3)).collect() }

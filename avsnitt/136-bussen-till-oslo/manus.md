@@ -38,6 +38,24 @@ Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden
 
 **Koden är inkopplad och byggd i `c`** (27/12 kväll) och alla delar går att rendera med `rendera-oslo.sh`. `koppla-in.py --ur` kopplar ur den.
 
+## Omgjort 28/12 efter Sannas anteckningar
+
+Sanna: *"lets review and improve this video bg and assets. more city feel of oslo. aim for stunning video and animation and fun engaging with some charm"*. Sju anteckningar på förhandsvisningen, och vad som gjordes:
+
+| Tid | Sanna | Nu |
+|---|---|---|
+| hela | mer putsad bakgrund, bättre komposition | resan har tre platser i ordning: **staden**, **fjorden**, **skogen** upp till Holmenkollen. Allt räknas ur hur långt bussen kört (`oslo::strand`) |
+| 0:11 | mer stad | rader av trähus, rådhuset, operan vid vattnet, gatlyktor och en ljusblå spårvagn. Staden syns liten på andra sidan fjorden |
+| 0:25 | minst två staket ihop | staketen står alltid två eller tre i rad |
+| 1:36 | stort djur, små träd | granarna vid rådjuret är högre än bilden |
+| 1:51 | halsen bakom kroppen | ny kropp med rund bringa, halsen ligger bakom den, också när rådjuret äter |
+| 2:31 | bättre teckning | våfflan har fem tydliga hjärtan, och kritan ritar just dem. Det översta hjärtat lossnar |
+| 3:40 | någon som åker skidor, inget vatten | ny backe i skogen, inget vatten bakom. **Haren på skidor** åker, hoppar långt och landar när Malin säger 43 |
+| 0:22 | mjukare övergång när utsikten byts utanför bussfönstret | det är samma hus utanför rutan före, under och efter åkningen genom bussen. Förut byttes de mitt i. Spårvagnen glider in bakom nallen medan han vinkar |
+| 4:12 | våfflorna i kiosken med kafékvinnan | våfflorna står på disken i kiosken från Stockholm (129), med snö på taket. Kafékvinnan från Köpenhamn (126) vinkar bakom disken |
+
+**Haren** sägs aldrig av Malin. Den kikar fram bakom granen vid rådjuret, hoppar i backen och är med i hejdå. Spårvagnen nämns inte heller.
+
 ## Status
 
 | Grind | Status | Underlag |

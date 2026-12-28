@@ -6,6 +6,7 @@ import sys, json, importlib.util
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage as nd
 H = Path(__file__).resolve().parent
 sp = importlib.util.spec_from_file_location('T', H.parents[1] / '129-bussen-till-tokyo/dockor/bygg.py'); T = importlib.util.module_from_spec(sp); sp.loader.exec_module(T); T.H = T.B.H = H; d = T.d
 T.ARK = {'radjur': 'ark-v1.jpeg', 'domherre': 'ark-v1.jpeg'}; q = 690 / 830
@@ -17,15 +18,17 @@ def ark(namn):
     J = ARK(namn)
     if namn == 'radjur':          # benen blev orange: samma gråbruna som kroppen, lite varmare och mörkare
         J = J.copy(); k = 2400 / 830; r = np.s_[round(222 * k):, round(370 * k):]; c = J[r].astype(float); v = np.clip((c[..., 0] - c[..., 2] - 28) / 34, 0, 1)[..., None]; J[r] = np.clip(c * (1 - v) + c * np.array([.885, 1.045, 1.29]) * v, 0, 255).astype(np.uint8)
-        im = Image.fromarray(J); g = ImageDraw.Draw(im); L = [(x * k, y * k) for x, y in [(572, 69.5), (556, 72), (538, 78), (516, 90), (494, 106), (470, 128), (461, 146)]]; g.polygon(L + [(440 * k, 146 * k), (440 * k, 25 * k), (572 * k, 25 * k)], fill=tuple(int(v) for v in J[4, 4])); g.line(L[:-1], fill=(110, 84, 72), width=8, joint='curve'); J = np.asarray(im).copy()          # nackstumpen bort: den stack upp som en puckel när rådjuret äter
+        # kroppen byts mot en med hel, rund bringa (Sanna 28/12: "neck should be behind body"): den gamla var spetsig till vänster, så halsen måste ligga utanpå
+        g = tuple(int(v) for v in J[4, 4]); im = Image.fromarray(J); r = ImageDraw.Draw(im); r.rectangle([round(447 * k), 0, J.shape[1], round(223 * k)], fill=g); r.rectangle([round(447 * k), 0, round(684 * k), round(236 * k)], fill=g); N = Image.open(H / namn / 'original/kropp-v3.jpeg').convert('RGB'); n = np.asarray(N).astype(int); m = np.abs(n - n[4, 4]).sum(2) > 150; m = nd.binary_fill_holes(m); inat = nd.distance_transform_edt(m); q = np.asarray(N).copy(); vit = (n.min(2) > 222) & (inat > 20) & (np.arange(n.shape[1]) > .8 * n.shape[1]); q[vit] = (244, 236, 220); linje = (inat > 25) & (inat < 34) & (nd.binary_dilation(vit, iterations=9) | (n.min(2) > 112)); q[linje] = (110, 84, 72); N = Image.fromarray(q)          # spegeln blir gräddvit med kontur: annars klipps den bort med den vita kanten
+        ys, xs = np.nonzero(m); N = N.crop((xs.min() - 14, ys.min() - 14, xs.max() + 15, ys.max() + 15)); im.paste(N.resize((round(322 * k), round(192 * k)), Image.LANCZOS), (round(470 * k), round(24 * k))); J = np.asarray(im).copy()
         Image.fromarray(J).save(H / namn / 'dockark.png')
     return J
 T.ark = T.B.ark = ark
 def radjur():
-    """huvudet och halsen är en bit och vrids i bogen (270, 330 på arket), så att nosen når marken"""
-    P, D_ = hjalp(1.62, (420, 190)); bog = (356, 244); s = .9; h = lambda x, y: (bog[0] + s * (x - 270), bog[1] + s * (y - 330))
+    """huvudet och halsen är en bit, bakom kroppen, och vrids i bogen (270, 330 på arket), så att nosen når marken. Kroppen ligger över halsens fäste"""
+    P, D_ = hjalp(1.62, (420, 190)); bog = (375, 232); s = .9; h = lambda x, y: (bog[0] + s * (x - 270), bog[1] + s * (y - 330))
     fram = lambda x, y, **e: D_(415, 350, 416, 302, x, y, bit='ben-fram', **e); bak = lambda x, y, **e: D_(745, 330, 740, 282, x, y, bit='ben-bak', **e)
-    D = {'ora-bort': D_(402, 183, 402, 232, *h(158, 58), .95), 'ben-bak-bort': bak(512, 266, mork=.84), 'ben-fram-bort': fram(368, 292, mork=.84), 'kropp': D_(626, 132, 626, 132, 458, 242), 'ben-bak': bak(555, 275), 'huvud': D_(192, 226, 270, 330, *bog, s), 'ben-fram': fram(417, 302), 'ora': D_(337, 97, 302, 140, *h(188, 84), .95)}
+    D = {'ben-bak-bort': bak(516, 266, mork=.84), 'ben-fram-bort': fram(352, 292, mork=.84), 'ora-bort': D_(402, 183, 402, 232, *h(158, 58), .95), 'huvud': D_(192, 226, 270, 330, *bog, s), 'ora': D_(337, 97, 302, 140, *h(188, 84), .95), 'kropp': D_(631, 120, 631, 120, 452, 238, 1.03), 'ben-bak': bak(558, 275), 'ben-fram': fram(396, 302)}
     T.PUNKTER['radjur'] = dict(fot=P(470, 431))
     return D, dict(lager=list(D), kant=4, sjalvkant={'ora-bort': ['huvud'], 'ben-bak-bort': ['kropp'], 'ben-fram-bort': ['kropp'], 'kropp': ['huvud', 'ben-fram', 'ben-bak'], 'ben-bak': ['kropp'], 'huvud': ['kropp'], 'ben-fram': ['kropp', 'huvud'], 'ora': ['huvud']},
         kopplad={'ora': 'huvud', 'ora-bort': 'huvud'}, ansikte=dict(pa='huvud', oga=[.235, .2, .04], kind=[.32, .305, .045]), poser=[{}])
