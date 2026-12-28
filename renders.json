@@ -1,14 +1,6 @@
 {
- "at": 1798473093,
+ "at": 1798473101,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798461422,
-   "start": 1798461873,
-   "slut": 1798462816,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798463748,
-   "start": 1798473080
+   "start": 1798473080,
+   "slut": 1798473100,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
