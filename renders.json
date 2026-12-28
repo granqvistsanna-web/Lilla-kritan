@@ -1,5 +1,5 @@
 {
- "at": 1798452191,
+ "at": 1798452197,
  "jobb": [
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
@@ -120,6 +120,11 @@
    "start": 1798452189,
    "slut": 1798452189,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798452196
   }
  ]
 }
