@@ -4,6 +4,9 @@ Avsnitt i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa
 
 Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-resa-plan.md). Sanna 2026-12-26: *"start building 2 plans in subsessions - dont ask for approoval just go, dont stop"*. Manus, djur, lager och film är därför gjorda i ett svep och visas samlat.
 
+
+**28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Gräset har fått fler strån och mittlinjer, dammen vågor och stenarnas kanter, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Klart i koden men inte renderat: röstjobbet i kväll renderar om fikapausen och slutet ändå. Kontrollera då att teckningen och bilden stämmer överens.
+
 ## Status
 
 | Grind | Status | Underlag |
