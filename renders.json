@@ -1,5 +1,5 @@
 {
- "at": 1798487456,
+ "at": 1798487572,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -13,7 +13,9 @@
    "text": "kolla.sh",
    "vad": "render",
    "koad": 1798484941,
-   "start": 1798484956
+   "start": 1798484956,
+   "slut": 1798487572,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
@@ -30,14 +32,6 @@
    "start": 1798485886,
    "slut": 1798486329,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798485881,
-   "start": 1798485927,
-   "slut": 1798485932,
-   "kod": 101
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
