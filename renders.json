@@ -1,14 +1,6 @@
 {
- "at": 1798419568,
+ "at": 1798419641,
  "jobb": [
-  {
-   "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
-   "vad": "kort bit",
-   "koad": 1798418033,
-   "start": 1798418033,
-   "slut": 1798418133,
-   "kod": 0
-  },
   {
    "text": "avsnitt/055-raven-borstar-tanderna/scener/badet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
    "koad": 1798419566,
-   "start": 1798419566
+   "start": 1798419566,
+   "slut": 1798419640,
+   "kod": 0
   },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
