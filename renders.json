@@ -1,5 +1,5 @@
 {
- "at": 1798448689,
+ "at": 1798448907,
  "jobb": [
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798447245,
    "slut": 1798447452,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa",
-   "vad": "render",
-   "koad": 1798446841,
-   "start": 1798447337,
-   "slut": 1798447386,
-   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa",
    "vad": "render",
    "koad": 1798448273,
-   "start": 1798448649
+   "start": 1798448649,
+   "slut": 1798448907,
+   "kod": 0
   },
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
