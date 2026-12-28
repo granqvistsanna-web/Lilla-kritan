@@ -1,5 +1,5 @@
 {
- "at": 1798487081,
+ "at": 1798487125,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -23,14 +23,6 @@
    "koad": 1798483840,
    "start": 1798484936,
    "slut": 1798485835,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg9.mp4",
-   "vad": "render",
-   "koad": 1798484934,
-   "start": 1798485340,
-   "slut": 1798485575,
    "kod": 0
   },
   {
@@ -115,7 +107,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/p/film/abc-vaska-p-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798486832,
-   "start": 1798486832
+   "start": 1798486832,
+   "slut": 1798487124,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
