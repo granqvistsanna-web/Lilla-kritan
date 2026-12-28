@@ -1,5 +1,5 @@
 {
- "at": 1798448682,
+ "at": 1798448689,
  "jobb": [
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
    "vad": "sätter ihop",
-   "koad": 1798448447
+   "koad": 1798448447,
+   "start": 1798448688
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
