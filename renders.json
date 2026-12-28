@@ -1,5 +1,5 @@
 {
- "at": 1798493457,
+ "at": 1798493465,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-k",
@@ -7,14 +7,6 @@
    "koad": 1798491029,
    "start": 1798491029,
    "slut": 1798491335,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798491153,
-   "start": 1798491153,
-   "slut": 1798491170,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/ljud-original/roster/bussen-till-kuba/tagning-",
    "vad": "render",
    "koad": 1798492846,
-   "start": 1798492846
+   "start": 1798492846,
+   "slut": 1798493465,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-australien/tagning-",
