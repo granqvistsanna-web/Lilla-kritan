@@ -29351,9 +29351,10 @@
   "sec": 87,
   "tags": [],
   "note": "sometimes there is an odd bird pip but i dont know why. review kritans resa vids for this, rmeove and update recept so its avided",
-  "fixed": false,
+  "fixed": true,
   "at": 1798380046315,
-  "render": "2026-12-27 14:38 (Bara ljudet ändrat: fågelpipet vid 1:58 är borta, och nallens \"jaa\" vid 2:11, som fanns kvar i den engelska. Bilden är som förut. Filmen på YouTube (14/1) är inte bytt)"
+  "render": "2026-12-27 14:38 (Bara ljudet ändrat: fågelpipet vid 1:58 är borta, och nallens \"jaa\" vid 2:11, som fanns kvar i den engelska. Bilden är som förut. Filmen på YouTube (14/1) är inte bytt)",
+  "fixedAt": 1798445493709
  },
  "olqxsjnlpbmy5zzh97": {
   "ep": "115",
