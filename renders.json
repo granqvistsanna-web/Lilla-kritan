@@ -1,5 +1,5 @@
 {
- "at": 1798448919,
+ "at": 1798448921,
  "jobb": [
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
    "vad": "sätter ihop",
-   "koad": 1798448647
+   "koad": 1798448647,
+   "start": 1798448918
   }
  ]
 }
