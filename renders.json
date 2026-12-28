@@ -1,5 +1,5 @@
 {
- "at": 1798484941,
+ "at": 1798484951,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -13,14 +13,6 @@
    "start": 1798477407,
    "slut": 1798483112,
    "kod": 143
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798478644,
-   "start": 1798478644,
-   "slut": 1798479561,
-   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
@@ -72,7 +64,9 @@
    "text": "dela_mina.py",
    "vad": "render",
    "koad": 1798478881,
-   "start": 1798482744
+   "start": 1798482744,
+   "slut": 1798484950,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
