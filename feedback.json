@@ -29897,9 +29897,10 @@
   "sec": 252,
   "tags": [],
   "note": "place waffles in kiosk with cafekvinna",
-  "fixed": false,
+  "fixed": true,
   "at": 1798447491615,
-  "render": "2026-12-28 00:31 (Förhandsvisning utan röst, Malins rader ligger som text. Domherrens blinkning är rättad. Domherrens vissling är tills vidare.)"
+  "render": "2026-12-28 00:31 (Förhandsvisning utan röst, Malins rader ligger som text. Domherrens blinkning är rättad. Domherrens vissling är tills vidare.)",
+  "fixedAt": 1798452139495
  },
  "hc48c87ro8my71817a": {
   "ep": "135",
