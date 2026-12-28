@@ -1,5 +1,5 @@
 {
- "at": 1798500689,
+ "at": 1798500715,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -13,14 +13,6 @@
    "start": 1798497189,
    "slut": 1798497787,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/scen-091-pl.mp4",
-   "vad": "render",
-   "koad": 1798496612,
-   "start": 1798497575,
-   "slut": 1798497657,
-   "kod": 1
   },
   {
    "text": "okänt jobb",
@@ -122,7 +114,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798498265,
-   "start": 1798500177
+   "start": 1798500177,
+   "slut": 1798500715,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
