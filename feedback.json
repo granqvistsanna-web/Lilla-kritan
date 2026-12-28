@@ -30054,9 +30054,10 @@
   "sec": 11,
   "tags": [],
   "note": "place pancake stand else where a bit distracting in this intro, or place more to right and just wave oce when in view",
-  "fixed": false,
+  "fixed": true,
   "at": 1798460886603,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "qctm6qpwqymy796ub7": {
   "ep": "130",
@@ -30064,9 +30065,10 @@
   "sec": 28,
   "tags": [],
   "note": "improve skarv of houses",
-  "fixed": false,
+  "fixed": true,
   "at": 1798460908531,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "oy4s7nzqzcmy797bmx": {
   "ep": "130",
@@ -30074,9 +30076,10 @@
   "sec": 45,
   "tags": [],
   "note": "lower water sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1798460930985,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "mt72t33s3amy7980i0": {
   "ep": "130",
@@ -30084,9 +30087,10 @@
   "sec": 56,
   "tags": [],
   "note": "front tree positioned behind back trees, fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1798460963208,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "qx2yboq55omy79e657": {
   "ep": "130",
@@ -30094,9 +30098,10 @@
   "sec": 84,
   "tags": [],
   "note": "make base of fontän larger so water fit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798461250459,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "evzp11njwpmy79eqhm": {
   "ep": "130",
@@ -30104,9 +30109,10 @@
   "sec": 94,
   "tags": [],
   "note": "polish transitions a bit too many trees moving in diffrent levels",
-  "fixed": false,
+  "fixed": true,
   "at": 1798461276826,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "utcpuw0h9kmy79fghz": {
   "ep": "130",
@@ -30114,9 +30120,10 @@
   "sec": 127,
   "tags": [],
   "note": "tree suddenly go away to the left, polish",
-  "fixed": false,
+  "fixed": true,
   "at": 1798461310535,
-  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)"
+  "render": "2026-12-28 13:20 (Ny version 28/12 kl. 13: samma gata ute och inne vid 0:22, pannkakorna säljs i en kiosk, staden fortsätter, och skolbussen och raketen är med i fikapausen och i återblicken. Utan röst, Malins rader som text.)",
+  "fixedAt": 1798501298395
  },
  "515z0tea3umy79h871": {
   "ep": "128",
