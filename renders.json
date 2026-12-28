@@ -1,5 +1,5 @@
 {
- "at": 1798493486,
+ "at": 1798493487,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -120,6 +120,12 @@
    "start": 1798492861,
    "slut": 1798493481,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/099-dinon-och-agget-i-boken/film/scen-099-de.mp4",
+   "vad": "render",
+   "koad": 1798493485,
+   "start": 1798493486
   }
  ]
 }
