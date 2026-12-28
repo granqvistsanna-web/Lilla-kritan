@@ -1,5 +1,5 @@
 {
- "at": 1798460515,
+ "at": 1798460544,
  "jobb": [
   {
    "text": "rendera-berlin.sh",
@@ -7,14 +7,6 @@
    "koad": 1798457693,
    "start": 1798458099,
    "slut": 1798458289,
-   "kod": 0
-  },
-  {
-   "text": "rendera-brasilia.sh",
-   "vad": "render",
-   "koad": 1798457819,
-   "start": 1798458151,
-   "slut": 1798458263,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798459502,
-   "start": 1798460164
+   "start": 1798460164,
+   "slut": 1798460543,
+   "kod": 0
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
