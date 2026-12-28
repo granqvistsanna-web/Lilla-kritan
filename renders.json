@@ -1,5 +1,5 @@
 {
- "at": 1798420965,
+ "at": 1798420984,
  "jobb": [
   {
    "text": "avsnitt/024-lammet-klar-pa-sig/scener/hallen",
@@ -120,6 +120,11 @@
    "start": 1798420878,
    "slut": 1798420964,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
+   "vad": "kort bit",
+   "koad": 1798420983
   }
  ]
 }
