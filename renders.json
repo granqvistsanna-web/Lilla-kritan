@@ -1,5 +1,5 @@
 {
- "at": 1798482963,
+ "at": 1798482970,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -152,7 +152,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
-   "koad": 1798478881
+   "koad": 1798478881,
+   "start": 1798482969
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
