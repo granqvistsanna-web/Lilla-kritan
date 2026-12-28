@@ -26249,5 +26249,13 @@
   "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-3-tittut-de.mp4",
   "status": "pagar",
   "name": "Short 022-2 stående: Huch! Wo ist denn der Hase? 🐰🥪 (tyska)"
+ },
+ "JP-short-022-3-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-3-de-1228-0144.mp4",
+  "duration": 21.2,
+  "rendered": "2026-12-28 01:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
+  "file": "produktion/youtube/shorts/kaninen-frukost/de/kaninen-frukost-4-var-ar-glaset-de.mp4",
+  "status": "pagar",
+  "name": "Short 022-3 stående: Wo ist das Glas Milch? 🥛🐰 (tyska)"
  }
 }
