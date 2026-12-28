@@ -1,5 +1,5 @@
 {
- "at": 1798417206,
+ "at": 1798417216,
  "jobb": [
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
@@ -7,14 +7,6 @@
    "koad": 1798416254,
    "start": 1798416254,
    "slut": 1798416370,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
-   "vad": "kort bit",
-   "koad": 1798416264,
-   "start": 1798416264,
-   "slut": 1798416330,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798417132,
-   "start": 1798417133
+   "start": 1798417133,
+   "slut": 1798417215,
+   "kod": 0
   },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
