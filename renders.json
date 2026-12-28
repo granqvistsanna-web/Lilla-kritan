@@ -1,5 +1,5 @@
 {
- "at": 1798446282,
+ "at": 1798446295,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
-   "koad": 1798446219
+   "koad": 1798446219,
+   "start": 1798446295
   },
   {
    "text": "rendera-kopenhamn.sh",
