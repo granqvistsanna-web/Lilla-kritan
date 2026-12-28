@@ -26034,7 +26034,7 @@
   "duration": 32.6,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/de/kaninen-pottan-2-var-ar-toarullen-de.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "Short 060-2 stående: Wo ist das Klopapier? 🧻🐰 (tyska)",
   "approved": 1798420263575
  },
@@ -26051,16 +26051,18 @@
   "duration": 40.7,
   "rendered": "2026-12-28 03:20 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/de/doktorn-2-gapa-aaa-de.mp4",
-  "status": "pagar",
-  "name": "Short 046-2 stående: Mund auf… aaah! 🩺🐰 (tyska)"
+  "status": "klar",
+  "name": "Short 046-2 stående: Mund auf… aaah! 🩺🐰 (tyska)",
+  "approved": 1798425393378
  },
  "JP-short-046-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-3-de-1228-0334.mp4",
   "duration": 37.7,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/de/doktorn-3-var-ar-leoparden-de.mp4",
-  "status": "pagar",
-  "name": "Short 046-3 stående: Wo ist denn der Leopard? 🐆🐰 (tyska)"
+  "status": "klar",
+  "name": "Short 046-3 stående: Wo ist denn der Leopard? 🐆🐰 (tyska)",
+  "approved": 1798425393378
  },
  "JP-short-026-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-1-de-1228-0139.mp4",
@@ -26112,7 +26114,7 @@
   "duration": 37.6,
   "rendered": "2026-12-28 03:35 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/zebran-plockar/de/zebran-plockar-2-en-radio-de.mp4",
-  "status": "pagar",
+  "status": "klar",
   "name": "Short 027-2 stående: Keine Lust zum Aufräumen? 📻🦓 (tyska)",
   "approved": 1798420263575
  },
@@ -26436,16 +26438,18 @@
   "duration": 32.2,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-pottan/pl/kaninen-pottan-2-var-ar-toarullen-pl.mp4",
-  "status": "pagar",
-  "name": "Short 060-2 stående: Gdzie jest papier toaletowy? 🧻🐰 (polska)"
+  "status": "klar",
+  "name": "Short 060-2 stående: Gdzie jest papier toaletowy? 🧻🐰 (polska)",
+  "approved": 1798425393378
  },
  "JP-short-046-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-1-pl-1228-0235.mp4",
   "duration": 37.6,
   "rendered": "2026-12-28 02:35 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/pl/doktorn-1-dunk-dunk-pl.mp4",
-  "status": "pagar",
-  "name": "Short 046-1 stående: Słuchamy, słuchamy… bum, bum! 🩺🐰 (polska)"
+  "status": "klar",
+  "name": "Short 046-1 stående: Słuchamy, słuchamy… bum, bum! 🩺🐰 (polska)",
+  "approved": 1798425393378
  },
  "JP-short-046-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-046-2-pl-1228-0320.mp4",
@@ -26461,8 +26465,9 @@
   "duration": 36.0,
   "rendered": "2026-12-28 03:34 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/kaninen-doktorn/pl/doktorn-3-var-ar-leoparden-pl.mp4",
-  "status": "pagar",
-  "name": "Short 046-3 stående: Gdzie jest lamparcik? 🐆🐰 (polska)"
+  "status": "klar",
+  "name": "Short 046-3 stående: Gdzie jest lamparcik? 🐆🐰 (polska)",
+  "approved": 1798425393378
  },
  "JP-short-026-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-026-1-pl-1228-0235.mp4",
