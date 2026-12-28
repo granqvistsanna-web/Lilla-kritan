@@ -1,5 +1,5 @@
 {
- "at": 1798423264,
+ "at": 1798423287,
  "jobb": [
   {
    "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
@@ -120,6 +120,11 @@
    "start": 1798423176,
    "slut": 1798423264,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
+   "vad": "kort bit",
+   "koad": 1798423287
   }
  ]
 }
