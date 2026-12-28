@@ -1,14 +1,6 @@
 {
- "at": 1798425042,
+ "at": 1798425118,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798423175,
-   "start": 1798423176,
-   "slut": 1798423264,
-   "kod": 0
-  },
   {
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
    "koad": 1798425007,
-   "start": 1798425007
+   "start": 1798425007,
+   "slut": 1798425117,
+   "kod": 0
   },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
