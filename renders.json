@@ -1,5 +1,5 @@
 {
- "at": 1798460780,
+ "at": 1798460971,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-djungel.sh",
@@ -7,14 +7,6 @@
    "koad": 1798458074,
    "start": 1798458301,
    "slut": 1798459306,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798458131,
-   "start": 1798458462,
-   "slut": 1798458687,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798460358,
-   "start": 1798460780
+   "start": 1798460780,
+   "slut": 1798460971,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
