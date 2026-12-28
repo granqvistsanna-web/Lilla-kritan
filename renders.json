@@ -1,14 +1,6 @@
 {
- "at": 1798420443,
+ "at": 1798420473,
  "jobb": [
-  {
-   "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
-   "vad": "kort bit",
-   "koad": 1798419566,
-   "start": 1798419566,
-   "slut": 1798419640,
-   "kod": 0
-  },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/026-zebran-gar-och-lagger-sig/scener/sovrummet",
    "vad": "kort bit",
    "koad": 1798420394,
-   "start": 1798420395
+   "start": 1798420395,
+   "slut": 1798420473,
+   "kod": 0
   },
   {
    "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
