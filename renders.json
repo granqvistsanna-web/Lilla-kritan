@@ -1,5 +1,5 @@
 {
- "at": 1798419810,
+ "at": 1798419852,
  "jobb": [
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
@@ -126,6 +126,11 @@
    "vad": "kort bit",
    "koad": 1798419807,
    "start": 1798419807
+  },
+  {
+   "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
+   "vad": "kort bit",
+   "koad": 1798419852
   }
  ]
 }
