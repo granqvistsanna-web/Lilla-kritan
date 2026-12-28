@@ -30137,5 +30137,75 @@
   "fixed": false,
   "at": 1798461524135,
   "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)"
+ },
+ "qg24ka8ipsmy7ndr3q": {
+  "ep": "110",
+  "time": "0:20",
+  "sec": 20,
+  "tags": [],
+  "note": "polish transition the tree appear suddenly.",
+  "fixed": false,
+  "at": 1798484745590,
+  "render": "2026-12-28 19:46 (Malins röst i stället för datorrösten, nya leran i fikapausen, 5:02)"
+ },
+ "z1ajnm77zrmy7nhrc1": {
+  "ep": "dinoland-7",
+  "time": "1:05",
+  "sec": 65,
+  "tags": [],
+  "note": "call her rosa dinon",
+  "fixed": false,
+  "at": 1798484932513,
+  "render": "2026-12-28 19:40 (Med Malins röst.)"
+ },
+ "o6870zfqbzmy7nijiu": {
+  "ep": "dinoland-7",
+  "time": "0:07",
+  "sec": 7,
+  "tags": [],
+  "note": "maybe it should start with dino just walking and then hearing a pip so its a bit more discovery and anticipation",
+  "fixed": false,
+  "at": 1798484969046,
+  "render": "2026-12-28 19:40 (Med Malins röst.)"
+ },
+ "vr13twhza3my7njaix": {
+  "ep": "dinoland-7",
+  "time": "1:25",
+  "sec": 85,
+  "tags": [],
+  "note": "en flygande dinosauie och säg arten",
+  "fixed": false,
+  "at": 1798485004041,
+  "render": "2026-12-28 19:40 (Med Malins röst.)"
+ },
+ "5wxzmczbt1my7nknfw": {
+  "ep": "dinoland-7",
+  "time": "2:41",
+  "sec": 161,
+  "tags": [],
+  "note": "polish rosas feet on this scene",
+  "fixed": false,
+  "at": 1798485067436,
+  "render": "2026-12-28 19:40 (Med Malins röst.)"
+ },
+ "zoa0wtupkrmy7nl9z1": {
+  "ep": "dinoland-7",
+  "time": "3:06",
+  "sec": 186,
+  "tags": [],
+  "note": "have the top egg shell shake off too",
+  "fixed": false,
+  "at": 1798485096637,
+  "render": "2026-12-28 19:40 (Med Malins röst.)"
+ },
+ "1cj7mf179xmy7ofwcl": {
+  "ep": "129",
+  "time": "1:00",
+  "sec": 60,
+  "tags": [],
+  "note": "polish contrasts a bit",
+  "fixed": false,
+  "at": 1798486525317,
+  "render": "2026-12-28 20:32 (Med Malins röst)"
  }
 }
