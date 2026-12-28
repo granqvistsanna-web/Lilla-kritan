@@ -1,5 +1,5 @@
 {
- "at": 1798478846,
+ "at": 1798478881,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -189,6 +189,11 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798478655
+  },
+  {
+   "text": "dela_mina.py",
+   "vad": "render",
+   "koad": 1798478881
   }
  ]
 }
