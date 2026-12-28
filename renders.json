@@ -1,5 +1,5 @@
 {
- "at": 1798475711,
+ "at": 1798475713,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798475681
+   "koad": 1798475681,
+   "start": 1798475712
   },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-4.mp3",
