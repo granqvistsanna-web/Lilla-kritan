@@ -1,14 +1,6 @@
 {
- "at": 1798451870,
+ "at": 1798451886,
  "jobb": [
-  {
-   "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798448167,
-   "start": 1798448453,
-   "slut": 1798448681,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798451378,
-   "start": 1798451379
+   "start": 1798451379,
+   "slut": 1798451885,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-oslo.sh",
