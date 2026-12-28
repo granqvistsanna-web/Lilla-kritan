@@ -1,14 +1,6 @@
 {
- "at": 1798495170,
+ "at": 1798495224,
  "jobb": [
-  {
-   "text": "dela-tagning.py",
-   "vad": "render",
-   "koad": 1798493557,
-   "start": 1798493557,
-   "slut": 1798493743,
-   "kod": 0
-  },
   {
    "text": "dela-tagning.py",
    "vad": "render",
@@ -136,7 +128,9 @@
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
    "koad": 1798494650,
-   "start": 1798494936
+   "start": 1798494936,
+   "slut": 1798495223,
+   "kod": 2
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
