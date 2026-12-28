@@ -1,5 +1,5 @@
 {
- "at": 1798416475,
+ "at": 1798416526,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
@@ -126,6 +126,11 @@
    "vad": "kort bit",
    "koad": 1798416415,
    "start": 1798416415
+  },
+  {
+   "text": "avsnitt/023-bjornen-tvattar-handerna/scener/badet",
+   "vad": "kort bit",
+   "koad": 1798416525
   }
  ]
 }
