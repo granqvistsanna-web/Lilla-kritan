@@ -29679,9 +29679,10 @@
   "sec": 212,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798444926725,
-  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)"
+  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)",
+  "fixedAt": 1798449411503
  },
  "tckcc7v9krmy6zpaz8": {
   "ep": "137",
