@@ -29998,9 +29998,10 @@
   "sec": 49,
   "tags": [],
   "note": "add cafekvinna",
-  "fixed": false,
+  "fixed": true,
   "at": 1798449389844,
-  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)"
+  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
+  "fixedAt": 1798459551960
  },
  "ac3n0o4t33my72cpz4": {
   "ep": "128",
@@ -30008,9 +30009,10 @@
   "sec": 72,
   "tags": [],
   "note": "spårvagn need line above too",
-  "fixed": false,
+  "fixed": true,
   "at": 1798449425536,
-  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)"
+  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
+  "fixedAt": 1798459551960
  },
  "vvokokrj0vmy72ht0p": {
   "ep": "128",
@@ -30018,9 +30020,10 @@
   "sec": 146,
   "tags": [],
   "note": "better drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1798449662761,
-  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)"
+  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
+  "fixedAt": 1798459551960
  },
  "4ycv3ziwv5my72i44t": {
   "ep": "128",
@@ -30028,9 +30031,10 @@
   "sec": 179,
   "tags": [],
   "note": "something else more german",
-  "fixed": false,
+  "fixed": true,
   "at": 1798449677165,
-  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)"
+  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
+  "fixedAt": 1798459551960
  },
  "nkots1e4t5my72its5": {
   "ep": "128",
@@ -30038,8 +30042,9 @@
   "sec": 23,
   "tags": [],
   "note": "polish transition so bg dont jump",
-  "fixed": false,
+  "fixed": true,
   "at": 1798449710404,
-  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)"
+  "render": "2026-12-27 18:31 (förhandsvisning utan röst, Malins rader som text; rösten spelas in 28/12)",
+  "fixedAt": 1798459551960
  }
 }
