@@ -1,5 +1,5 @@
 {
- "at": 1798492846,
+ "at": 1798492848,
  "jobb": [
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
@@ -130,12 +130,14 @@
   {
    "text": "produktion/ljud-original/roster/bussen-till-indien/tagning-",
    "vad": "render",
-   "koad": 1798492846
+   "koad": 1798492846,
+   "start": 1798492846
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-kuba/tagning-",
    "vad": "render",
-   "koad": 1798492846
+   "koad": 1798492846,
+   "start": 1798492846
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-australien/tagning-",
