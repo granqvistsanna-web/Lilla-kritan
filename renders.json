@@ -1,5 +1,5 @@
 {
- "at": 1798448452,
+ "at": 1798448454,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -124,7 +124,8 @@
   {
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
    "vad": "sätter ihop",
-   "koad": 1798448167
+   "koad": 1798448167,
+   "start": 1798448453
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
