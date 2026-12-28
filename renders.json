@@ -1,5 +1,5 @@
 {
- "at": 1798416264,
+ "at": 1798416266,
  "jobb": [
   {
    "text": "avsnitt/057-katten-tvattar-handerna/scener/badet",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
-   "koad": 1798416264
+   "koad": 1798416264,
+   "start": 1798416264
   }
  ]
 }
