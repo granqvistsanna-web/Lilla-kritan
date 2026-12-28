@@ -1,5 +1,5 @@
 {
- "at": 1798446295,
+ "at": 1798446297,
  "jobb": [
   {
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
@@ -137,6 +137,11 @@
    "text": "rendera-kopenhamn.sh",
    "vad": "render",
    "koad": 1798446268
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798446296
   }
  ]
 }
