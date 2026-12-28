@@ -1,5 +1,5 @@
 {
- "at": 1798488071,
+ "at": 1798488084,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-de/forhandsvisning-h.sh",
@@ -126,6 +126,11 @@
    "start": 1798488056,
    "slut": 1798488071,
    "kod": 0
+  },
+  {
+   "text": "w.sh",
+   "vad": "render",
+   "koad": 1798488084
   }
  ]
 }
