@@ -1,5 +1,5 @@
 {
- "at": 1798477212,
+ "at": 1798477223,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -8,14 +8,6 @@
    "start": 1798472086,
    "slut": 1798473207,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798463748,
-   "start": 1798473080,
-   "slut": 1798473100,
-   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -136,7 +128,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798475681,
-   "start": 1798475712
+   "start": 1798475712,
+   "slut": 1798477223,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-4.mp3",
