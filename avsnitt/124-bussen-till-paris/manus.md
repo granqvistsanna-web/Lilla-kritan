@@ -82,7 +82,7 @@ Sök sedan `plattor/pa-*.log` efter `Compilation took longer` och titta på tät
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-26 (*"ja"*). Förslagen i frågorna gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ klart 2026-12-26, **inte sett av Sanna**. Två dockor (duvan, katten), den sovande katten, karusellen, tornet, stadens lager, fikapausens tre saker. Kvar: miniatyren | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, härmningarna är borttagna | |
-| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 26/12: *"Ja, lägg i kön"*): fem tagningar, 1 843 tecken med taggarna, sist i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 61 av 61 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Slutet av 54 *Flodbåten.* låg i 55, rättat. Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-paris/`, `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är byggd 2026-12-26: savannens melodi, bussen, tutan, duvans kutter (CC0), nallens ljud. **Ingen har lyssnat än** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-paris.py` |
 | 6 · Förhandsvisning | ⏳ version 3 renderad 2026-12-26 efter Sannas feedback, kortet `124` under Att granska. **Väntar på Sanna** | kommandona i LÄGE |
 

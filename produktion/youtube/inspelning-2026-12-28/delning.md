@@ -24,7 +24,7 @@ Röstmapparna ligger under `assets/ljud/roster/`.
 | ABC väska R | 61 / 61 | `alfabet/abc-vaska-r` | Ett snitt rättat (13/14). |
 | ABC väska L | 62 / 62 | `alfabet/abc-vaska-l` | Lyssna på `09` och `19`. |
 | ABC väska V | 62 / 62 | `alfabet/abc-vaska-v` | Lyssna på `09`, `21` och `59`. |
-| ABC väska D | 61 / 61 | `alfabet/abc-vaska-d` | Skriptet flyttade två snitt själv (14/15, 17/18). Kontrollerade, rätt. |
+| ABC väska D | 61 / 61 | `alfabet/abc-vaska-d` | Skriptet flyttade två snitt själv (14/15, 17/18). Kontrollerade, rätt. Lyssna på `17`. |
 | ABC väska G | 61 / 61 | `alfabet/abc-vaska-g` | Skriptet flyttade ett snitt (50/51), rätt. Lyssna på `18` och `40`. |
 | ABC väska F | 62 / 62 | `alfabet/abc-vaska-f` | Skriptet flyttade två snitt (42/43, 43/44), ljudpartierna ser rätt ut. Lyssna på `47`. |
 | 125 Älgen dukar till fika | 44 / 44 | `algen-dukar-till-fika` | Lyssna på `06` och `30`. |
@@ -63,6 +63,7 @@ Ingen säker omtagning hittad. Det här är rader där maskinen hör något anna
 | ABC V | `09-nu-har-ve-hander` | Nu har Ve händer! | Nu har vi händer! | 26 |
 | ABC V | `21-algen-har-klivit-i-korgen` | Älgen har klivit i korgen! | trivit | 34 |
 | ABC V | `59-och-ett-apple-till-ve` | Och ett äpple till Ve! | Och ett äpple-tv! | 30 |
+| ABC D | `17-borjar-domino-pa-de` | Börjar domino på Dé? | Börjar de med något det? | 30 |
 | ABC G | `40-gaffel` | Gaffel. | Jaffel! | 15 |
 | ABC G | `18-gaffeln-ligger-i-vaskan` | Gaffeln ligger i väskan. | Gaffen | 31 |
 | ABC F | `47-titta-stoveln-foljer-med` | Titta! Stöveln följer med! | Stöven | 34 |
@@ -73,7 +74,7 @@ Bokstavsnamn som hörs som själva bokstaven (Ghé → G, Eff → F, Dé → D e
 
 ## Så här är det kontrollerat
 
-- `dela-tagning.py` (whisper per fil) på varje delning, och `--kolla` på alla 20 mapparna efteråt.
+- `dela-tagning.py` (whisper per fil) på varje delning, och `--kolla` på alla 20 mapparna efteråt. `--kolla` flaggade 76 filer, nästan alla bokstavsnamn och "älgen". Övriga står i tabellen ovan eller är småsaker ("i skogen" i 111 `01`, "Börja macka" i ABC M `11`, "Bea" för B, "steget börjar" i ABC R `22`, "Häng mattan" i ABC G `25`). De omklippta snitten i 117, 119, 120, 123, 111 och ABC väska R gav inga flaggor.
 - Nivå: toppen satt till −3 dBFS per fil (delningsskriptet gör inte det). Talnivån har median −13,8 till −15,7 dB, i linje med de färdiga mapparna för savannen (−14,4) och isen (−14,5). "Tack, kritan!" och liknande ligger 7–13 dB lägre i talnivå, likadant som i de färdiga mapparna.
 - Klipp: ljudnivån i originaltagningen vid varje snitt, pauslängden vid snitten och ljudpartierna i misstänkta filer.
 - `qa-uttal.py` kördes inte, den gäller bara tyska och polska. Dess gränser för avklippt början, slut och hack användes i stället. Många svaga flaggor är andning eller rumsljud.

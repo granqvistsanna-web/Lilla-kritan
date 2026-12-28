@@ -35,7 +35,7 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | 1 · Manus | skrivet 27/12, visas för Sanna med förhandsvisningen | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klart 27/12, visas för Sanna med förhandsvisningen | [`bildlista.md`](bildlista.md), `kontaktark.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inspelad 28/12 (Sanna: *"record 134 london too"*), fem tagningar, 1 929 tecken; delas i sessionen Bussresorna 122–132. Omtagningar kräver ett nytt ja | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 60 av 60 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Slutet av 43 *hoppar* låg i 44, rättat. Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-london/`, `rost-*.txt` |
 | 5 · Ljud | inlagt på rätt tider, inte lyssnat på. Korpens krax saknas | [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning utan röst | omgjord 28/12 efter Sannas nio punkter, LÄNGD, under Att granska | `film/avsnitt-134-forhandsvisning-text.mp4` |
 
