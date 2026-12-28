@@ -1,14 +1,6 @@
 {
- "at": 1798494730,
+ "at": 1798494931,
  "jobb": [
-  {
-   "text": "avsnitt/099-dinon-och-agget-i-boken/film/scen-099-de.mp4",
-   "vad": "render",
-   "koad": 1798493485,
-   "start": 1798493486,
-   "slut": 1798493624,
-   "kod": 1
-  },
   {
    "text": "dela-tagning.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798494507,
-   "start": 1798494658
+   "start": 1798494658,
+   "slut": 1798494930,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
