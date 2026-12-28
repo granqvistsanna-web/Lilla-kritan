@@ -1,5 +1,5 @@
 {
- "at": 1798460359,
+ "at": 1798460361,
  "jobb": [
   {
    "text": "rendera-berlin.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/107-bussen-till-djungeln/film/avsnitt-107-forhandsvisning.mp4",
    "vad": "render",
-   "koad": 1798460118
+   "koad": 1798460118,
+   "start": 1798460359
   },
   {
    "text": "okänt jobb",
@@ -141,6 +142,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798460182
+  },
+  {
+   "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798460358
   }
  ]
 }
