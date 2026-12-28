@@ -1,5 +1,5 @@
 {
- "at": 1798486243,
+ "at": 1798486330,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -28,14 +28,6 @@
    "koad": 1798478881,
    "start": 1798482744,
    "slut": 1798484950,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/",
-   "vad": "render",
-   "koad": 1798482550,
-   "start": 1798483258,
-   "slut": 1798484212,
    "kod": 0
   },
   {
@@ -134,7 +126,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798485841,
-   "start": 1798485886
+   "start": 1798485886,
+   "slut": 1798486329,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
