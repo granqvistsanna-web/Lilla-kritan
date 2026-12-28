@@ -29402,9 +29402,10 @@
   "sec": 65,
   "tags": [],
   "note": "it do not make sense cat sticking out of flowers and then coming out of windows, should come out of flowers",
-  "fixed": false,
+  "fixed": true,
   "at": 1798385182657,
-  "render": "2026-12-27 16:20 (Förhandsvisning 4 utan röst, ny bakgrund)"
+  "render": "2026-12-27 16:20 (Förhandsvisning 4 utan röst, ny bakgrund)",
+  "fixedAt": 1798449198672
  },
  "edu0dzmtqsmy60cz6y": {
   "ep": "dinoland-7",
