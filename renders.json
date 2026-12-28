@@ -1,5 +1,5 @@
 {
- "at": 1798448649,
+ "at": 1798448682,
  "jobb": [
   {
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798446448,
    "start": 1798447245,
    "slut": 1798447452,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-vill-bada/strip.mjs",
-   "vad": "render",
-   "koad": 1798446720,
-   "start": 1798447306,
-   "slut": 1798447324,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798448167,
-   "start": 1798448453
+   "start": 1798448453,
+   "slut": 1798448681,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
