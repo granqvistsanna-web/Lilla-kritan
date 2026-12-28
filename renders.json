@@ -1,14 +1,6 @@
 {
- "at": 1798477236,
+ "at": 1798477258,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa",
-   "vad": "render",
-   "koad": 1798463189,
-   "start": 1798472086,
-   "slut": 1798473207,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -141,7 +133,9 @@
    "text": "produktion/ljud-original/roster/bussen-till-hagen/tagning-1.mp3",
    "vad": "render",
    "koad": 1798475747,
-   "start": 1798477236
+   "start": 1798477236,
+   "slut": 1798477257,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
