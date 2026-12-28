@@ -1,5 +1,5 @@
 {
- "at": 1798477532,
+ "at": 1798478173,
  "jobb": [
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
@@ -144,19 +144,9 @@
    "start": 1798477407
   },
   {
-   "text": "produktion/ljud-original/roster/bussen-till-hagen/tagning-2.mp3",
-   "vad": "render",
-   "koad": 1798477257
-  },
-  {
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798477371
-  },
-  {
-   "text": "produktion/ljud-original/roster/bussen-till-paris/tagning-2.mp3",
-   "vad": "render",
-   "koad": 1798477393
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
