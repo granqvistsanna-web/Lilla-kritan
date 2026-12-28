@@ -1,5 +1,5 @@
 {
- "at": 1798474511,
+ "at": 1798474552,
  "jobb": [
   {
    "text": "produktion/youtube/bilderbok-outro --en",
@@ -182,6 +182,11 @@
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
    "koad": 1798474439
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
+   "vad": "render",
+   "koad": 1798474551
   }
  ]
 }
