@@ -1,14 +1,6 @@
 {
- "at": 1798446269,
+ "at": 1798446271,
  "jobb": [
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
-   "vad": "kort bit",
-   "koad": 1798424117,
-   "start": 1798424117,
-   "slut": 1798424216,
-   "kod": 0
-  },
   {
    "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798446100,
-   "start": 1798446220
+   "start": 1798446220,
+   "slut": 1798446270,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
