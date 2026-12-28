@@ -1,5 +1,5 @@
 {
- "at": 1798471305,
+ "at": 1798471568,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798460514,
    "start": 1798460980,
    "slut": 1798462043,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798460609,
-   "start": 1798461316,
-   "slut": 1798461400,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "rendera-tokyo.sh",
    "vad": "render",
    "koad": 1798462897,
-   "start": 1798468508
+   "start": 1798468508,
+   "slut": 1798471567,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
