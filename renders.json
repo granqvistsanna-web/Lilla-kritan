@@ -1,14 +1,6 @@
 {
- "at": 1798416367,
+ "at": 1798416371,
  "jobb": [
-  {
-   "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
-   "vad": "kort bit",
-   "koad": 1798415075,
-   "start": 1798415075,
-   "slut": 1798415368,
-   "kod": 0
-  },
   {
    "text": "avsnitt/059-raven-plockar-blabar/scener/skogen",
    "vad": "kort bit",
@@ -117,7 +109,9 @@
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
    "vad": "kort bit",
    "koad": 1798416254,
-   "start": 1798416254
+   "start": 1798416254,
+   "slut": 1798416370,
+   "kod": 0
   },
   {
    "text": "avsnitt/022-kaninen-ater-frukost/scener/koket",
