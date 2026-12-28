@@ -1,14 +1,6 @@
 {
- "at": 1798493807,
+ "at": 1798493897,
  "jobb": [
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798491466,
-   "start": 1798491466,
-   "slut": 1798491659,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-rost-snabb.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/099-dinon-och-agget-i-boken",
    "vad": "render",
    "koad": 1798493625,
-   "start": 1798493625
+   "start": 1798493625,
+   "slut": 1798493896,
+   "kod": 0
   }
  ]
 }
