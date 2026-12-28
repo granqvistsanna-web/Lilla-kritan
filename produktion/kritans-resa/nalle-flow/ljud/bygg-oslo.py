@@ -10,12 +10,13 @@ rad=lambda d,n:next(t for t,m in RAD[d] if m==n)
 def T(n): x=open(f'plattor/oslo-{n}.txt').read(); return {**T_.tid(n),'kliv1':float(re.search(r'kliv [\d.]+-([\d.]+)',x)[1])}
 def stopp(n,eff):
     t=T(n); return dict(slut=t['slut'],broms=(3,5),tut=t['tut'],malin=malin(n),eff=[(t['pop'],'pop/pop-2',-3.1),(t['pop']+.05,'glimt/glimt-1',-7)]+eff(t)+[(t['tut'],'leksakstut/leksakstut-2',-6)])
-U=T_.tid('backe-ute'); DRAG=(.15,.9,1.65); LANDAR=(.49,1.44)      # oslo::DRAG och LANDAR
+U=T_.tid('backe-ute'); DRAG=(.15,.9,1.65); LANDAR=(.53,1.17,1.81)      # oslo::DRAG och LANDAR
 STOPP=dict(
-  domherren=stopp('domherren',lambda t:[(t['kliv']-1.4,E+'domherre-1',-20)]+[(t['kliv']+s,'hopp-mjuk/hopp-mjuk-1',-17) for s in LANDAR]+[(t['kliv']+s-.1,E+f'drasar-{1+i}',-14) for i,s in enumerate(LANDAR)]+[(t['pop']+.2,E+'domherre-2',-14),(t['handl']+.1,'fjader-prassel/fjader-prassel-1',-12),(rad('domherren','8')+L['8']+.1,'nalle-ooo/nalle-ooo-2',-16.3),(t['nick'],E+'domherre-1',-15),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
+  domherren=stopp('domherren',lambda t:[(t['kliv']-1.4,E+'domherre-1',-20)]+[(t['kliv']+s,'hopp-mjuk/hopp-mjuk-1',-17) for s in LANDAR]+[(t['kliv']+s-.1,E+f'drasar-{1+i%2}',-14) for i,s in enumerate(LANDAR)]+[(t['pop']+.2,E+'domherre-2',-14),(t['handl']+.1,'fjader-prassel/fjader-prassel-1',-12),(rad('domherren','8')+L['8']+.1,'nalle-ooo/nalle-ooo-2',-16.3),(t['nick'],E+'domherre-1',-15),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
   skeppet=stopp('skeppet',lambda t:[(.2,E+'fjord-lugn',-13,t['slut']-1.),(t['pop']+.4+L['13']+.4,'nalle-wow/nalle-wow-1',-15.9),(t['handl'],E+'segel-1',-10),(t['hejda']+L['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
   radjuret=stopp('radjuret',lambda t:[(t['kliv']+.2,'knarr-sno/knarr-sno-1',-14,t['kliv1']-t['kliv'])]+[(t['handl']+s+.2,E+f'krafs-{1+i%2}',-9) for i,s in enumerate(DRAG)]+[(t['k2']+.2,'knaper-morot/knaper-morot-1',-20,1.6),(rad('radjuret','21')+L['21']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
-  hoppbacken=stopp('hoppbacken',lambda t:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['pop']+.4+L['41']+.05,'nalle-wow/nalle-wow-1',-15.9)]+[(U['tand']+i*(U['tand_d']-.5)/(U['lampor']-1),E+f'lampa-{1+i//3}',-16) for i in range(0,int(U['lampor']),3)]+[(U['m45']+L['45']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']+L['46']+.05,'nalle-hejda/nalle-hejda-1',-6.3)]))
+  hoppbacken=stopp('hoppbacken',lambda t:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['pop']+.4+L['41']+.05,'nalle-wow/nalle-wow-1',-15.9)]+[(U['m43']-.7,'is-glid/is-glid-1',-15,1.9),(U['m43']+3.3,'landa-mjuk/landa-mjuk-1',-16)]          # haren åker, hoppar och landar (oslo::AKER)
+      +[(U['tand']+i*(U['tand_d']-.5)/(U['lampor']-1),E+f'lampa-{1+i//3}',-16) for i in range(0,int(U['lampor']),3)]+[(U['m45']+L['45']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']+L['46']+.05,'nalle-hejda/nalle-hejda-1',-6.3)]))
 # fikapausen: plattor/fika-oslo-tider.txt (fika/src/oslo.rs)
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-oslo-tider.txt'))}; l1,l2=F['liv_1'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),malin=malin('fika-oslo'),

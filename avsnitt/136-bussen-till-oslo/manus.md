@@ -28,20 +28,38 @@ Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden
 
 **Bilderna görs i Google Flow med `model: "Nano Banana 2.1"`** och `max_credits: 0` i varje jobb.
 
-**Bygget hör till variant `c`** (134–137, `stopp/media-c`). Inget kopplas in och inget byggs förrän huvudsessionen säger att `c` finns.
+**Bygget hör till variant `c`** (134–137, `stopp/media-c`).
 
-**Koden är skriven men aldrig kompilerad** (27/12 kväll): `stopp/src/oslo.rs`, `oslo_vag.rs`, `slut_oslo.rs`, fikans `oslo.rs`, `stopp/klipp-oslo.py`, `lager/klipp.py`, `koppla-in.py` (`--prov` hittar alla ankare), `rendera-oslo.sh`, `satt-ihop-oslo.sh`, `lagg-pa-oslo.py` och `ljud/`. Kvar innan den går att bygga: bilderna, `lager/matt.json`, `dockor/bygg.py`, `oslo_matt.rs` och `oslo-rutor.json`. **Flow svarade inte** från ca 19.10: bara rådjurets förlaga är gjord. Prompterna ligger i `lager/prompter.json` och `dockor/prompter.json`.
+**Koden är inkopplad och byggd i `c`** (27/12 kväll) och alla delar går att rendera med `rendera-oslo.sh`. `koppla-in.py --ur` kopplar ur den.
+
+## Omgjort 28/12 efter Sannas anteckningar
+
+Sanna: *"lets review and improve this video bg and assets. more city feel of oslo. aim for stunning video and animation and fun engaging with some charm"*. Sju anteckningar på förhandsvisningen, och vad som gjordes:
+
+| Tid | Sanna | Nu |
+|---|---|---|
+| hela | mer putsad bakgrund, bättre komposition | resan har tre platser i ordning: **staden**, **fjorden**, **skogen** upp till Holmenkollen. Allt räknas ur hur långt bussen kört (`oslo::strand`) |
+| 0:11 | mer stad | rader av trähus, rådhuset, operan vid vattnet, gatlyktor och en ljusblå spårvagn. Staden syns liten på andra sidan fjorden |
+| 0:25 | minst två staket ihop | staketen står alltid två eller tre i rad |
+| 1:36 | stort djur, små träd | granarna vid rådjuret är högre än bilden |
+| 1:51 | halsen bakom kroppen | ny kropp med rund bringa, halsen ligger bakom den, också när rådjuret äter |
+| 2:31 | bättre teckning | våfflan har fem tydliga hjärtan, och kritan ritar just dem. Det översta hjärtat lossnar |
+| 3:40 | någon som åker skidor, inget vatten | ny backe i skogen, inget vatten bakom. **Haren på skidor** åker, hoppar långt och landar när Malin säger 43 |
+| 0:22 | mjukare övergång när utsikten byts utanför bussfönstret | det är samma hus utanför rutan före, under och efter åkningen genom bussen. Förut byttes de mitt i. Spårvagnen glider in bakom nallen medan han vinkar |
+| 4:12 | våfflorna i kiosken med kafékvinnan | våfflorna står på disken i kiosken från Stockholm (129), med snö på taket. Kafékvinnan från Köpenhamn (126) vinkar bakom disken |
+
+**Haren** sägs aldrig av Malin. Den kikar fram bakom granen vid rådjuret, hoppar i backen och är med i hejdå. Spårvagnen nämns inte heller.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | skrivet 2026-12-27, Sanna har inte läst det | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | börjat | [`bildlista.md`](bildlista.md) |
+| 2 · Lager, djur och saker | klart 27/12 utom miniatyren, Sanna har inte sett det | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inte beställd | `rost-*.txt` |
 | 5 · Ljud | effekterna gjorda ur vårt bibliotek, inte lyssnade på. Domherrens vissling är tills vidare, söks på Openverse | [`ljud/README.md`](ljud/README.md) |
-| 6 · Förhandsvisning | inte börjat | |
+| 6 · Förhandsvisning | utan röst, halv storlek, 27/12 | `film/avsnitt-136-forhandsvisning-text.mp4` |
 
 ## Kort
 

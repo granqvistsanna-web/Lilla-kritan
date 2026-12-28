@@ -1,0 +1,188 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "ben-bak": [
+   0.8975903614457832,
+   0.7121021399028951
+  ],
+  "ben-fram": [
+   0.5,
+   0.7552598453515554
+  ],
+  "ora-bort": [
+   0.48433734939759043,
+   0.3948930048552418
+  ],
+  "huvud": [
+   0.23132530120481926,
+   0.48768207156986154
+  ],
+  "ora": [
+   0.40602409638554215,
+   0.20931487142600252
+  ],
+  "kropp": [
+   0.7602409638554217,
+   0.2589462326919619
+  ]
+ },
+ "delar": {
+  "ben-bak-bort": {
+   "bit": "ben-bak",
+   "hojd": 271.5,
+   "fast": [
+    0.4405,
+    0.2529
+   ],
+   "plats": [
+    641.3,
+    614.4
+   ],
+   "mork": 0.84
+  },
+  "ben-fram-bort": {
+   "bit": "ben-fram",
+   "hojd": 214.7,
+   "fast": [
+    0.4794,
+    0.1806
+   ],
+   "plats": [
+    420.4,
+    649.4
+   ],
+   "mork": 0.84
+  },
+  "ora-bort": {
+   "bit": "ora-bort",
+   "hojd": 144.2,
+   "fast": [
+    0.5196,
+    0.929
+   ],
+   "plats": [
+    315.6,
+    238.9
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 447.7,
+   "fast": [
+    0.7632,
+    0.7811
+   ],
+   "plats": [
+    451.4,
+    568.6
+   ]
+  },
+  "ora": {
+   "bit": "ora",
+   "hojd": 140.7,
+   "fast": [
+    0.1201,
+    0.8988
+   ],
+   "plats": [
+    352.0,
+    270.4
+   ]
+  },
+  "kropp": {
+   "bit": "kropp",
+   "hojd": 249.5,
+   "fast": [
+    0.4995,
+    0.5019
+   ],
+   "plats": [
+    555.1,
+    576.6
+   ]
+  },
+  "ben-bak": {
+   "bit": "ben-bak",
+   "hojd": 271.5,
+   "fast": [
+    0.4405,
+    0.2529
+   ],
+   "plats": [
+    697.9,
+    626.5
+   ]
+  },
+  "ben-fram": {
+   "bit": "ben-fram",
+   "hojd": 214.7,
+   "fast": [
+    0.4794,
+    0.1806
+   ],
+   "plats": [
+    479.7,
+    662.8
+   ]
+  }
+ },
+ "lager": [
+  "ben-bak-bort",
+  "ben-fram-bort",
+  "ora-bort",
+  "huvud",
+  "ora",
+  "kropp",
+  "ben-bak",
+  "ben-fram"
+ ],
+ "sjalvkant": {
+  "ora-bort": [
+   "huvud"
+  ],
+  "ben-bak-bort": [
+   "kropp"
+  ],
+  "ben-fram-bort": [
+   "kropp"
+  ],
+  "kropp": [
+   "huvud",
+   "ben-fram",
+   "ben-bak"
+  ],
+  "ben-bak": [
+   "kropp"
+  ],
+  "huvud": [
+   "kropp"
+  ],
+  "ben-fram": [
+   "kropp",
+   "huvud"
+  ],
+  "ora": [
+   "huvud"
+  ]
+ },
+ "kopplad": {
+  "ora": "huvud",
+  "ora-bort": "huvud"
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   0.235,
+   0.2,
+   0.04
+  ],
+  "kind": [
+   0.32,
+   0.305,
+   0.045
+  ]
+ },
+ "poser": [
+  {}
+ ]
+}

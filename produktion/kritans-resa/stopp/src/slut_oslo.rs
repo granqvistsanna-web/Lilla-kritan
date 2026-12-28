@@ -1,6 +1,6 @@
 //! 136 Bussen till Oslo, slutet (STOPP=slut-oslo): återblicken, framme vid hoppbacken och hej då, utsidan i skymningen. Samma kamera, buss och takt som slut_kapstaden.rs.
 //! Skymningen från stopp 4 ligger över himlen, fjorden, snön och backen, svagare över djuren och sakerna, och inte alls över bussen. Tiderna skrivs av TIDER=<mapp> till slut-oslo.json. Replikernas längder: oslo_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::bild, mjuk, oslo::{backe, burrar, fjorden, lampor, skeppet, skymning, vila, Djur, BG_FAS, DOMHERREN, RADJURET}, oslo_matt::*, oslo_rader::*, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{bild, kvinnan}, mjuk, oslo::{andra_sidan, backe, burrar, fjorden, lampor, skeppet, skogsranden, skymning, vila, Djur, BG_FAS, DOMHERREN, RADJURET}, oslo_matt::*, oslo_rader::*, paris::{defs, skugga, slag, stall}, paris_matt::Bild, stockholm_matt::KIOSK, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -33,18 +33,22 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 const Z: f32 = -0.22;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
-const ORD_X: [f64; 7] = [1330., 1240., 1330., 1210., 1130., 1130., 1130.];
+const ORD_X: [f64; 7] = [1330., 1240., 1330., 1210., 1190., 1130., 1130.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
+/// så långt bort börjar skogen
+const KANT_Z: f32 = -0.75;
 /// riggarnas höjd (m, hela 1000-riggen): domherren, rådjuret. Bussen är 0,22 m hög
 const HOJD: [f64; 2] = [0.17, 0.33];
 /// staketet domherren sitter på (m)
 const STAKET_M: f64 = 0.10;
+/// kiosken med kafékvinnan och våfflorna på disken (Sanna 28/12: "place waffles in kiosk with cafekvinna"): 129:s kiosk och 126:s kvinna. Höjden (m), och i kioskens px (490 × 520): fönstret (vänster, topp, höger, disken), kvinnan (vänster, topp, skala), fatet (mitten, foten, höjden)
+const KIOSK_M: f64 = 0.50; const RUTA: [f64; 4] = [104., 238., 386., 372.]; const HON: [f64; 3] = [222., 243., 0.145]; const FATET: [f64; 3] = [178., 389., 92.];
 /// skeppets skrov i återblicken och när vi säger hej då (bildens px), och hur långt ut skeppet ligger (z)
 const SKEPP: [f64; 2] = [560., 430.]; const SKEPP_Z: f32 = -0.9;
 /// backen i återblicken: z och bredd (m), på snön bakom vägen. När bussen är framme ligger den längre bort: z och bredd
-const BACKE_ORD: (f32, f64) = (Z - 0.48, 0.90);
-const BACKE_BORTA: (f32, f64) = (-2.6, 1.85);
+const BACKE_ORD: (f32, f64) = (Z - 0.48, 1.16);
+const BACKE_BORTA: (f32, f64) = (-2.6, 2.45);
 /// hejdå-bilden: x från bussen (m): domherrens staket, rådjuret, backen. Skeppets x i bild
 const VID: [f64; 3] = [0.40, 0.80, 0.66]; const VID_SKEPP: f64 = 270.;
 
@@ -83,6 +87,11 @@ impl SlutOslo {
     fn vy(&self, k: Vec3) -> (f64, f64) { let (d0, d) = (K0[2] + 14., k.z + 14.); ((d0 / d).max(1.) as f64, (self.ute.f * (k.y - K0[1]) / d) as f64) }
     /// vattenlinjen i bild
     fn stranden(&self, k: Vec3) -> f64 { let (s, dy) = self.vy(k); (STRAND / 923. * 1262. - UPP - 540.) * s + 540. + dy }
+    /// här börjar skogen: mellan skeppet och rådjuret i återblicken. När alla säger hej då ligger fjorden med skeppet till vänster och skogen med backen till höger
+    fn kanten(&self, t: f64, k: Vec3) -> f64 { if (K_HEL..K_NALLE).contains(&t) { 610. } else { self.plats(k, 0.5 * (self.x[1] + self.x[2]) - 0.02, KANT_Z).0 } }
+    /// skogsdungen där skogen börjar: gömmer kanten
+    fn dungen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let x = self.kanten(t, k); if !(-700. ..2600.).contains(&x) { return Svgr::empty(); } let y = self.stranden(k) + 26.;
+        let r: Vec<Svgr<'a>> = [(-150., 230., false, 0.), (-20., 330., true, 5.), (150., 380., false, 0.), (320., 270., true, 6.)].iter().map(|&(dx, h, v, ned)| stall(t, SKOG, x + dx, y + ned, h, v, 0., ctx)).collect(); fframes::svgr!(<g>{r}</g>) }
     /// himlen, fjorden och snön som i vägen in
     fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (s, dy) = self.vy(k); let b = 2160.; let bx = (kam_x(t) * 300. + BG_FAS * b / 1640.).rem_euclid(2. * b); let y = |v: f64| v / 923. * 1262. - UPP; let ned = 1262. - UPP;
@@ -90,7 +99,7 @@ impl SlutOslo {
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y={-UPP} href={im.href()} width={b + 5.} height="1262" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}><linearGradient id="oslut" gradientUnits="userSpaceOnUse" x1="0" y1={ned - 170.} x2="0" y2={ned - 20.}><stop offset="0" stop-color={SNO_N} stop-opacity="0" /><stop offset="1" stop-color={SNO_N} /></linearGradient>
-            {plattor}<rect x="-200" y={ned - 170.} width="2320" height="420" fill="url(#oslut)" />{fjorden(t, kam_x(t) * 300., y(HORISONT), y(STRAND), 1920.)}</g>)
+            {plattor}<rect x="-200" y={ned - 170.} width="2320" height="420" fill="url(#oslut)" />{fjorden(t, kam_x(t) * 300., y(HORISONT), y(STRAND), 1920.)}{if t < T_BROMS { andra_sidan(1500. - 300. * (kam_x(t) - kam_x(ORD[1])), y(HORISONT), 1.4, ctx) } else { andra_sidan(250., y(HORISONT), 1.2, ctx) }}<g transform={format!("translate(0 {:.2})", -UPP)}>{skogsranden("slutskog", bx, self.kanten(t, k), b, 1262., 1920., ctx)}</g></g>)
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
@@ -118,15 +127,19 @@ impl SlutOslo {
         fframes::svgr!(<g>{if i == 1 { skugga(x, y, 0.07 * m, 1.) } else { Svgr::empty() }}<g transform={format!("translate({x:.1} {y:.1}) scale({:.4}) translate({} {})", s * skala, -st.fot[0], -st.fot[1])}>{self.djur[i].os_fri(1. - blink(t, &blinkar), g, &p, b, "", ctx)}</g></g>)
     }
     /// domherren på ett staket med snö. x: staketets mitt
-    fn domherren<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{self.sak(t, k, STAKET, x, z, STAKET_M, false, ctx)}{self.djuret(0, t, sx, sy - STAKET_M * STAKET_YTA * m, m, ctx)}</g>) }
-    /// en låg stenmur med snö, som fatet med våfflorna står på. x: mitten
-    fn muren<'a>(&self, k: Vec3, x: f64) -> Svgr<'a> {
-        let (sx, sy, m) = self.plats(k, x, Z - 0.02); let (w, h) = (0.42 * m, MUR_M * m); if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
-        fframes::svgr!(<g>{skugga(sx, sy - 1., 0.5 * w, 1.)}<rect x={sx - w / 2. + 6.} y={sy - h + 8.} width={w - 12.} height={h - 8.} rx="6" fill="#8E9BB0" /><rect x={sx - w / 2. + 6.} y={sy - 0.32 * h} width={w - 12.} height={0.32 * h} rx="6" fill="#7E8BA2" /><rect x={sx - w / 2.} y={sy - h} width={w} height={0.3 * h} rx={0.13 * h} fill="#D3E3EF" /><rect x={sx - w / 2.} y={sy - h} width={w} height={0.22 * h} rx={0.11 * h} fill="#F8FCFE" /></g>)
+    fn domherren<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{self.sak(t, k, STAKET, x - 0.93 * STAKET_M * STAKET.1, z, STAKET_M, false, ctx)}{self.sak(t, k, STAKET, x, z, STAKET_M, false, ctx)}{self.djuret(0, t, sx, sy - STAKET_M * STAKET_YTA * m, m, ctx)}</g>) }
+    /// kiosken med snö på taket, ställd så att fatet på disken hamnar på ordets plats
+    fn kiosken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, self.x[4] + (245. - FATET[0]) * KIOSK_M / 520., Z - 0.02); let h = KIOSK_M * m; if !(-h..1920. + h).contains(&sx) { return Svgr::empty(); }
+        let (fx, fy) = (FATET[0], FATET[1] - 3.);
+        fframes::svgr!(<g>{skugga(sx, sy - 1., 0.42 * h, 1.)}{bild(KIOSK, sx, sy, h, false, ctx)}<g transform={format!("translate({:.2} {:.2}) scale({:.5})", sx - 0.5 * h * KIOSK.1, sy - h, h / 520.)}>{kvinnan("os-kiosk", t, RUTA, HON, true, ctx)}
+            <path d="M245 20 C232 20 224 30 214 40 L62 138 C46 149 52 166 70 164 C86 162 92 150 108 152 C126 155 130 172 150 170 C170 168 172 146 192 148 C214 150 214 174 240 173 C264 172 264 149 286 149 C306 149 308 168 328 167 C348 166 350 148 368 149 C386 150 394 165 414 163 C432 161 440 148 426 138 L276 40 C266 30 258 20 245 20 Z" fill="#CFE0EE" />
+            <path d="M245 18 C232 18 224 28 214 38 L62 134 C46 145 54 157 70 154 C86 151 92 141 108 143 C126 146 130 161 150 159 C170 157 172 137 192 139 C214 141 214 164 240 163 C264 162 264 140 286 140 C306 140 308 158 328 157 C348 156 350 139 368 140 C386 141 394 155 414 153 C432 151 440 144 426 134 L276 38 C266 28 258 18 245 18 Z" fill="#F4FAFE" />
+            <ellipse cx={fx} cy={fy} rx="58" ry="5" fill="#7A4A18" opacity="0.35" /></g></g>)
     }
     /// skeppet på fjorden, med sin gula kontur på ordet
     fn skeppet<'a>(&self, id: &str, t: f64, k: Vec3, x: f64, w: f64, ord: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        if !(-w..1920. + w).contains(&x) { return Svgr::empty(); } let y = self.stranden(k) - 16.; let w = w * if ord { 1. + 0.05 * bump(t, ORD[1] - 0.25, 0.45) } else { 1. }; let [g, r] = gul(1, t, 1.);
+        if !(-w..1920. + w).contains(&x) { return Svgr::empty(); } let y = self.stranden(k) - 34.; let w = w * if ord { 1. + 0.05 * bump(t, ORD[1] - 0.25, 0.45) } else { 1. }; let [g, r] = gul(1, t, 1.);
         let kontur = if ord && g > 0. && t < T_TUT { gulkrita::kontur("oslo-ord1", vec![skeppet("sg-ord", t, x, y, w, 1., true, ctx)], g, r, [x, y - 0.3 * w], [x - 0.58 * w, y - 0.7 * w, 1.16 * w, 0.78 * w]) } else { Svgr::empty() };
         fframes::svgr!(<g>{kontur}{skeppet(id, t, x, y, w, 1., true, ctx)}</g>)
     }
@@ -143,9 +156,9 @@ impl SlutOslo {
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
         let (hx, hy, hm) = self.plats(k, self.x[2], Z); let (sx, _, _) = self.plats(k, self.x[1], SKEPP_Z);
         fframes::svgr!(<g>{self.skeppet("sk-ord", t, k, sx, SKEPP[0], true, ctx)}
-            {runt(GRAN3, 0, 0.30, 0.20)}{self.domherren(t, k, self.x[0], Z, ctx)}
-            {runt(GRAN3, 2, 0.34, 0.22)}{runt(BUSKE, 2, -0.34, 0.06)}{self.djuret(1, t, hx, hy, hm, ctx)}
-            {self.muren(k, self.x[4])}{self.sak_ord(4, t, k, 0.12, FAT_VAFFLOR.1, 0., 0.93 * MUR_M, |hp| bild(FAT_VAFFLOR, hp))}
+            {runt(LYKTA, 0, 0.27, 0.27)}{runt(GRAN3, 0, 0.42, 0.20)}{self.domherren(t, k, self.x[0], Z, ctx)}
+            {runt(GRAN1, 2, 0.36, 0.52)}{runt(GRAN2, 2, -0.36, 0.40)}{runt(BUSKE, 2, -0.30, 0.06)}{self.djuret(1, t, hx, hy, hm, ctx)}
+            {self.kiosken(t, k, ctx)}{self.sak_ord(4, t, k, FATET[2] * KIOSK_M / 520., FAT_VAFFLOR.1, 0., (520. - FATET[1]) * KIOSK_M / 520., |hp| bild(FAT_VAFFLOR, hp))}
             {self.sak_ord(5, t, k, 0.36, GRANEN_LITEN.1, 0.4, 0., |hp| bild(GRANEN_LITEN, hp))}
             {self.sak_ord(6, t, k, 0.24, FAGELBORD.1, 0.34, 0., |hp| bild(FAGELBORD, hp))}{runt(BUSKE, 6, 0.3, 0.06)}</g>)
     }
@@ -157,7 +170,7 @@ impl SlutOslo {
             (fframes::svgr!(<g>{backe(sx, fot, w, true, ctx)}{skugga(sx, fot + 2., 0.46 * w, 0.6)}{bild(DRIVA_LAG, sx - 0.1 * w, fot + 0.02 * w, 0.045 * w, false, ctx)}{bild(SKOG_LITEN, sx + 0.52 * w + 0.4 * sw, fot + 0.02 * w, sh, false, ctx)}{bild(SKOG_LITEN, sx - 0.52 * w - 0.2 * sw, fot + 0.016 * w, 0.86 * sh, true, ctx)}</g>), lampor("fl", 99., sx, fot, w)) };
         if !(K_HEL..K_NALLE).contains(&t) { return (backen, ljusen); }
         let (hx, hy, hm) = self.plats(k, xb + VID[1], Z + 0.1);
-        (backen, fframes::svgr!(<g>{ljusen}{self.skeppet("sk-hej", t, k, VID_SKEPP + 6. * (t - K_HEL), SKEPP[1], false, ctx)}{self.djuret(1, t, hx, hy, hm, ctx)}{self.domherren(t, k, xb + VID[0], Z + 0.42, ctx)}</g>))
+        (backen, fframes::svgr!(<g>{ljusen}{self.skeppet("sk-hej", t, k, VID_SKEPP + 6. * (t - K_HEL), SKEPP[1], false, ctx)}{self.sak(t, k, HARE_STAR, xb + 0.965, Z + 0.10, 0.155 * (1. + 0.05 * bump(t, T_NICK, 0.5)), false, ctx)}{self.djuret(1, t, hx, hy, hm, ctx)}{self.domherren(t, k, xb + VID[0], Z + 0.42, ctx)}</g>))
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-oslo.py) och ljudet
@@ -208,7 +221,7 @@ impl Video for SlutOslo {
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {self.bakgrund(t, k, ctx)}
-            <g filter="url(#boil-slut)">{backen.0}{framme.0}</g>{skymning("slsk", 1., -20., 1960., 1080., self.stranden(k) - 90.)}
+            <g filter="url(#boil-slut)">{self.dungen(t, k, ctx)}{backen.0}{framme.0}</g>{skymning("slsk", 1., -20., 1960., 1080., self.stranden(k) - 90.)}
             <g filter="url(#boil-slut)">{backen.1}{framme.1}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}</g>{skymning("slsk2", 0.28, -20., 1960., 1080., self.stranden(k) - 90.)}
             {buss}
             {iris}

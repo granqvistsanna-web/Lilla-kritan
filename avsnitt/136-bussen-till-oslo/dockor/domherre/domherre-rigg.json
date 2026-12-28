@@ -1,0 +1,81 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "stjart",
+  "ben-bort",
+  "ben",
+  "kropp",
+  "huvud",
+  "vinge"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "stjart": {
+   "fil": "cut/domherre-stjart.png",
+   "vridpunkt": [
+    651.0,
+    614.7
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/domherre-ben-bort.png",
+   "vridpunkt": [
+    393.5,
+    706.3
+   ]
+  },
+  "ben": {
+   "fil": "cut/domherre-ben.png",
+   "vridpunkt": [
+    491.5,
+    717.3
+   ]
+  },
+  "kropp": {
+   "fil": "cut/domherre-kropp.png",
+   "vridpunkt": [
+    429.1,
+    512.0
+   ]
+  },
+  "huvud": {
+   "fil": "cut/domherre-huvud.png",
+   "vridpunkt": [
+    365.1,
+    382.5
+   ]
+  },
+  "vinge": {
+   "fil": "cut/domherre-vinge.png",
+   "vridpunkt": [
+    459.9,
+    467.8
+   ]
+  }
+ },
+ "oga": [
+  [
+   258,
+   291,
+   16
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   338,
+   377,
+   16
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

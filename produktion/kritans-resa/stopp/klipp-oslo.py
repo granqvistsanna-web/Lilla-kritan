@@ -21,16 +21,11 @@ DETALJER = json.loads((H / 'oslo-detaljer.json').read_text())          # kritans
 # (lagret, höjden i px, konstanten, höjden på en liten kopia)
 LAGER = (('gren', 330, 'GREN', 0), ('granris', 300, 'GRANRIS', 0), ('gran-stor', 1250, 'GRAN1', 0), ('gran-2', 560, 'GRAN2', 0), ('gran-3', 330, 'GRAN3', 0), ('skog', 760, 'SKOG', 250),
          ('hus-rott', 560, 'HUS_ROTT', 0), ('hus-gult', 600, 'HUS_GULT', 0), ('hus-vitt', 330, 'HUS_VITT', 0), ('skrov', 640, 'SKROV', 270), ('segel', 700, 'SEGEL', 330), ('klippa', 260, 'KLIPPA', 0),
-         ('driva-hog', 430, 'DRIVA_HOG', 0), ('driva-lag', 170, 'DRIVA_LAG', 0), ('blad', 230, 'BLAD', 0), ('buske', 210, 'BUSKE', 0), ('staket', 260, 'STAKET', 0), ('backe', 1050, 'BACKE', 460), ('fat-vafflor', 200, 'FAT_VAFFLOR', 0))
+         ('driva-hog', 430, 'DRIVA_HOG', 0), ('driva-lag', 170, 'DRIVA_LAG', 0), ('blad', 230, 'BLAD', 0), ('buske', 210, 'BUSKE', 0), ('staket', 260, 'STAKET', 0), ('backe', 900, 'BACKE', 460), ('fat-vafflor', 200, 'FAT_VAFFLOR', 0),
+         # staden, skogen och haren på skidor (28/12)
+         ('husrad', 640, 'HUSRAD', 150), ('radhuset', 560, 'RADHUSET', 138), ('opera', 300, 'OPERA', 0), ('sparvagn', 230, 'SPARVAGN', 0), ('lykta', 440, 'LYKTA', 0), ('skogsrand', 560, 'SKOGSRAND', 0),
+         ('hare-ner', 230, 'HARE_NER', 0), ('hare-flyger', 210, 'HARE_FLYGER', 0), ('hare-star', 330, 'HARE_STAR', 0))
 NAMN = {}
-def hjartat(im, litet):
-    """ett av våfflans fem hjärtan för sig (det snett nere till höger), och våfflan utan det, i samma ruta: fatets färg där hjärtat låg. HJARTA i matt.json: fatets mitt, hjärtats riktning (grader, 0 = höger, + = nedåt), våfflans radie och syltens radie, i andelar av bredden"""
-    X = json.loads((L / 'matt.json').read_text())['_HJARTA']; a = np.asarray(im).astype(float); h, b = a.shape[:2]; y, x = np.mgrid[:h, :b]; dx, dy = x - X[0] * b, y - X[1] * h; r = np.hypot(dx, dy); v = (np.degrees(np.arctan2(dy, dx)) - X[2] + 180) % 360 - 180
-    vaffla = (a[..., 0] > a[..., 2] + 15) & (a[..., 3] > 100); m = nd.binary_fill_holes(nd.binary_opening(vaffla & (np.abs(v) < 36) & (r > X[4] * b) & (r < X[3] * b), iterations=2)); mj = nd.gaussian_filter(m.astype(float), 1.0)
-    fat = np.median(a[(~vaffla) & (a[..., 3] > 200) & (r > X[3] * b * .9)][:, :3], 0); korn = nd.gaussian_filter(np.random.default_rng(136).normal(0, 6, (h, b)), 1)[..., None]
-    rest = a.copy(); w = nd.gaussian_filter(nd.binary_dilation(m, iterations=3).astype(float), 1.0)[..., None]; w = w * ~(vaffla & ~m)[..., None]; rest[..., :3] = rest[..., :3] * (1 - w) + (fat + korn) * w; bit = a.copy(); bit[..., 3] = mj * 255
-    for q, n in ((rest, 'rest'), (bit, 'hjarta')): spara(Image.fromarray(q.clip(0, 255).astype(np.uint8)), round(h * litet), f'oslo-vafflan-{n}.png')
-    return [float(np.cos(np.radians(X[2]))), float(np.sin(np.radians(X[2])))]
 def main():
     M.mkdir(exist_ok=True)
     for n, h, c, liten in LAGER:
@@ -43,7 +38,7 @@ def main():
         im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'oslo-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 340, 'FAGELBORD' if n == 'fagelbordet' else f'{c}_LITEN'); K = F / f'form-oslo-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        if n == 'vafflan': wh['HJARTA_UT'] = hjartat(im, litet)
+        if n == 'vafflan': [spara(oppna(f'vafflan-{q}'), round(im.height * litet), f'oslo-vafflan-{q}.png') for q in ('rest', 'hjarta')]
         k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet och fikan
     rutor = {}; P = {}
