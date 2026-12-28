@@ -29668,9 +29668,10 @@
   "sec": 211,
   "tags": [],
   "note": "animate puffs from boat",
-  "fixed": false,
+  "fixed": true,
   "at": 1798444912408,
-  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)"
+  "render": "2026-12-28 00:33 (Förhandsvisning utan röst, Malins rader ligger som text. Nytt: kulan på kyrkans kupol glimmar till vid 1:05. Doppingens läte är tills vidare.)",
+  "fixedAt": 1798449408231
  },
  "2x7jsujgnomy6zoao5": {
   "ep": "137",
