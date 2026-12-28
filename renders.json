@@ -1,5 +1,5 @@
 {
- "at": 1798479598,
+ "at": 1798479795,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -194,11 +194,6 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798478881
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-flod.sh",
-   "vad": "sätter ihop",
-   "koad": 1798479118
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
