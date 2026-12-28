@@ -1,14 +1,6 @@
 {
- "at": 1798482553,
+ "at": 1798482669,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798472432,
-   "start": 1798474433,
-   "slut": 1798474903,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-1.mp3",
    "vad": "render",
@@ -147,7 +139,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798478650,
-   "start": 1798479570
+   "start": 1798479570,
+   "slut": 1798482669,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/",
