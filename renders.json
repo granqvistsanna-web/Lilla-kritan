@@ -1,5 +1,5 @@
 {
- "at": 1798482970,
+ "at": 1798483112,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -8,14 +8,6 @@
    "start": 1798475511,
    "slut": 1798478688,
    "kod": 143
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798475635,
-   "start": 1798475650,
-   "slut": 1798475662,
-   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-3.mp3",
@@ -66,7 +58,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/pl/omtag-2026-12-28.sh",
    "vad": "render",
    "koad": 1798477211,
-   "start": 1798477407
+   "start": 1798477407,
+   "slut": 1798483112,
+   "kod": 143
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
