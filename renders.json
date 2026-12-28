@@ -1,14 +1,6 @@
 {
- "at": 1798416015,
+ "at": 1798416023,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798414469,
-   "start": 1798414499,
-   "slut": 1798414588,
-   "kod": 0
-  },
   {
    "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning-text.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/020-grisen-badar/scener/badet",
    "vad": "kort bit",
    "koad": 1798415922,
-   "start": 1798415922
+   "start": 1798415922,
+   "slut": 1798416022,
+   "kod": 0
   },
   {
    "text": "avsnitt/021-hunden-leker/scener/lekplatsen",
