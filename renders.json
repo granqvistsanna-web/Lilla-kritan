@@ -1,5 +1,5 @@
 {
- "at": 1798459204,
+ "at": 1798459306,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798456102,
    "start": 1798457635,
    "slut": 1798458074,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa",
-   "vad": "render",
-   "koad": 1798456287,
-   "start": 1798457822,
-   "slut": 1798457840,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-djungel.sh",
    "vad": "render",
    "koad": 1798458074,
-   "start": 1798458301
+   "start": 1798458301,
+   "slut": 1798459306,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
