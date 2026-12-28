@@ -1,14 +1,6 @@
 {
- "at": 1798446721,
+ "at": 1798446813,
  "jobb": [
-  {
-   "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
-   "vad": "kort bit",
-   "koad": 1798425039,
-   "start": 1798425039,
-   "slut": 1798425127,
-   "kod": 0
-  },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798446146,
-   "start": 1798446281
+   "start": 1798446281,
+   "slut": 1798446812,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
