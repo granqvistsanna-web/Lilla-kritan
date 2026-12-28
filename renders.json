@@ -1,14 +1,6 @@
 {
- "at": 1798495363,
+ "at": 1798495401,
  "jobb": [
-  {
-   "text": "dela-tagning.py",
-   "vad": "render",
-   "koad": 1798493557,
-   "start": 1798493557,
-   "slut": 1798493801,
-   "kod": 0
-  },
   {
    "text": "dela-tagning.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798494609,
-   "start": 1798494729
+   "start": 1798494729,
+   "slut": 1798495401,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
