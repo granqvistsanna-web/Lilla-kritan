@@ -1,5 +1,5 @@
 {
- "at": 1798483174,
+ "at": 1798483180,
  "jobb": [
   {
    "text": "dela_mina.py",
@@ -152,7 +152,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798479799
+   "koad": 1798479799,
+   "start": 1798483180
   },
   {
    "text": "produktion/ljud-original/roster/",
