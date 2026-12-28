@@ -1,14 +1,6 @@
 {
- "at": 1798482671,
+ "at": 1798482739,
  "jobb": [
-  {
-   "text": "produktion/ljud-original/roster/alfabet/abc-vaska-s/tagning-1.mp3",
-   "vad": "render",
-   "koad": 1798475418,
-   "start": 1798475418,
-   "slut": 1798475553,
-   "kod": 0
-  },
   {
    "text": "dela_mina.py",
    "vad": "render",
@@ -128,7 +120,9 @@
    "text": "produktion/ljud-original/roster/",
    "vad": "render",
    "koad": 1798478649,
-   "start": 1798479553
+   "start": 1798479553,
+   "slut": 1798482739,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-",
