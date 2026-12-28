@@ -1,14 +1,6 @@
 {
- "at": 1798423667,
+ "at": 1798423669,
  "jobb": [
-  {
-   "text": "avsnitt/029-leoparden-plockar-applen/scener/appeltradet",
-   "vad": "kort bit",
-   "koad": 1798421427,
-   "start": 1798421427,
-   "slut": 1798421503,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/060-kaninen-gar-pa-pottan/scener/badrummet",
    "vad": "kort bit",
    "koad": 1798423511,
-   "start": 1798423512
+   "start": 1798423512,
+   "slut": 1798423668,
+   "kod": 0
   }
  ]
 }
