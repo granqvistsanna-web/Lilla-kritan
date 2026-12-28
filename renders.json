@@ -1,14 +1,6 @@
 {
- "at": 1798452189,
+ "at": 1798452191,
  "jobb": [
-  {
-   "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798448447,
-   "start": 1798448688,
-   "slut": 1798448909,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/dinon-vill-bada/strip.mjs",
    "vad": "render",
@@ -124,7 +116,10 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798452189
+   "koad": 1798452189,
+   "start": 1798452189,
+   "slut": 1798452189,
+   "kod": 0
   }
  ]
 }
