@@ -1,14 +1,6 @@
 {
- "at": 1798423966,
+ "at": 1798423967,
  "jobb": [
-  {
-   "text": "produktion/youtube/shorts/sprak/gor.py",
-   "vad": "render",
-   "koad": 1798421880,
-   "start": 1798421880,
-   "slut": 1798422127,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
    "vad": "kort bit",
    "koad": 1798423888,
-   "start": 1798423888
+   "start": 1798423888,
+   "slut": 1798423966,
+   "kod": 0
   },
   {
    "text": "avsnitt/046-kaninen-gar-till-doktorn/scener/mottagningen",
