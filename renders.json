@@ -1,14 +1,6 @@
 {
- "at": 1798422728,
+ "at": 1798422965,
  "jobb": [
-  {
-   "text": "avsnitt/027-zebran-plockar-undan/scener/sovrummet",
-   "vad": "kort bit",
-   "koad": 1798420843,
-   "start": 1798420843,
-   "slut": 1798420925,
-   "kod": 0
-  },
   {
    "text": "avsnitt/028-leoparden-bygger-i-sanden/scener/stranden",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/sprak/gor.py",
    "vad": "render",
    "koad": 1798422726,
-   "start": 1798422726
+   "start": 1798422726,
+   "slut": 1798422964,
+   "kod": 0
   }
  ]
 }
