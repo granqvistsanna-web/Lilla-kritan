@@ -1,5 +1,5 @@
 {
- "at": 1798495224,
+ "at": 1798495225,
  "jobb": [
   {
    "text": "dela-tagning.py",
@@ -151,6 +151,11 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "förhandsvisning",
    "koad": 1798495170
+  },
+  {
+   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798495223
   }
  ]
 }
