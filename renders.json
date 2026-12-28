@@ -1,14 +1,6 @@
 {
- "at": 1798473444,
+ "at": 1798473531,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798462021,
-   "start": 1798463090,
-   "slut": 1798463124,
-   "kod": 1
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798471567,
-   "start": 1798473208
+   "start": 1798473208,
+   "slut": 1798473530,
+   "kod": 0
   },
   {
    "text": "prov.sh",
