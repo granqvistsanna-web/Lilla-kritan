@@ -1,5 +1,5 @@
 {
- "at": 1798487230,
+ "at": 1798487296,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798475662,
    "start": 1798486341,
    "slut": 1798486351,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/alfabet/abc-vaska-",
-   "vad": "render",
-   "koad": 1798478650,
-   "start": 1798484779,
-   "slut": 1798485841,
    "kod": 0
   },
   {
@@ -137,7 +129,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798487125,
-   "start": 1798487185
+   "start": 1798487185,
+   "slut": 1798487295,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
