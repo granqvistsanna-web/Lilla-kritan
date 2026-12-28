@@ -1,4 +1,6 @@
-# 122 Bussen till hagen: läget 2026-12-27
+# 122 Bussen till hagen: läget 2026-12-28
+
+**Nytt 28/12 kl. 20:25:** Malins röst är inlagd och förhandsvisningen med röst (4:56) ligger under Att granska. Den görs med `rendera-hagen.sh snabb` och sedan `satt-ihop-hagen.sh rost`. `FIKA` i `stopp/src/hage.rs` är 80,667 s med de riktiga replikerna. **Kvar:** Sanna lyssnar och tittar, sedan slutrendering. Rusttesterna är fortfarande inte körda. Allt nedanför är äldre.
 
 **Nytt 27/12 kl. 08:48:** förhandsvisningen är renderad efter bildputs 2, kontrollerad och uppladdad under Att granska (text i bild, ingen röst). `qa-film.sh` är tom, `qa-blixt.py` flaggade bara nallens mun när den frustar (0:40), svart är kritirisen före slutet. Täta bilder är granskade och `prompt.py --lista` går igenom. **Rusttesterna i `stopp` är inte körda** (disken hade 12 GB kvar när de skulle byggas). Putsens två sista commits (26/12 kl. 11:00 och 11:41) rör inga av tiderna eller skarvens läge som `hagen.rs`-testerna räknar på. Kör `cargo test --release --lib` i samband med nästa bygge, senast när Malins röst ändrar replikernas längd. Att titta på: buskarna viks ner snabbt när hästen och hunden kliver ut (ca 0:34 och 1:37). Allt nedanför är läget från 26/12, frågorna till Sanna gäller fortfarande.
 

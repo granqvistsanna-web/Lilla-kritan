@@ -161,7 +161,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte.**
 | 1 · Manus | godkänd av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klar 27/12, 17 av 17 jobb i Flow | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) med alla prompter |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | i inspelningskön 28/12 | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 61 av 61 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-washington/`, `rost-*.txt` |
 | 5 · Ljud | byggt ur vårt bibliotek, ingen har lyssnat. Gåsens kackel (CC0) inlagt 28/12 | [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | klar utan röst 27/12, på kort `130` som `granska`. Rösten läggs in 28/12 | `film/avsnitt-130-forhandsvisning-text.mp4` |
 

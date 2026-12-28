@@ -13,7 +13,9 @@ Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen 
 - **Fikapausen:** risbollen på fat, solfjädern och röda bron, med detaljstreck ur `stopp/tokyo-detaljer.json`.
 - **Vattenljuden** är 7 dB lägre.
 
-`FIKA` är 80,5 s och filmen 4:59. `rost-*.txt` är låsta (1 928 tecken) och gäller före äldre text.
+Med Malins riktiga repliker är `FIKA` 82,433 s och 795,5 px, `VILA` 2,6 s (rad 01 och 01b krockade annars med 02) och filmen 5:07. `rost-*.txt` är låsta (1 928 tecken) och gäller före äldre text.
+
+**FÖRHANDSVISNINGEN MED MALINS RÖST: KLAR (2026-12-28 kl. 20.32).** 5:07, ligger på kort 129 under Att granska: `film/avsnitt-129-forhandsvisning.mp4`. Alla steg under *Efter inspelningen av rösten* är gjorda, gör inte om dem. **Kvar:** Sanna lyssnar och tittar, sedan slutrendering. Att veta: bilden står helt still i 3 s vid 0:14, när Malin säger rad 01b, som i de andra stadsresorna.
 
 **FÖRHANDSVISNINGEN UTAN RÖST: KLAR (2026-12-28).** Hela filmen med Malins rader som text är ihopsatt, granskad och ligger på kort 129 på feedbacksidan med status `granska`: `film/avsnitt-129-forhandsvisning-text.mp4`, 4:59. Steg 1–9 under *Efter inspelningen av rösten* kan göras när alla fem tagningarna finns.
 
@@ -97,9 +99,9 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ gjorda 27/12 och sedda i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | **i inspelningskön 28/12**, körningen kl. 16.30. Fem tagningar, 1 928 tecken. Omtagningar kräver ett nytt ja från Sanna | `rost-*.txt`, `produktion/youtube/inspelning-2026-12-28/alla.py` |
-| 5 · Ljud | `ljud/bygg-tokyo.py` ligger på filmen, utan röst: 4:59, −19,9 LUFS, toppar −7,7 dB (qa-film 28/12), alla 61 rader utan krockar. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. Ingen har lyssnat | |
-| 6 · Förhandsvisning | ✅ med text, utan röst, 28/12, 4:59, `granska` | `film/avsnitt-129-forhandsvisning-text.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh` |
+| 4 · Röst | ✅ **inspelad, delad och kontrollerad 28/12:** 61 av 61 repliker, −3 dBFS, jämförda ord för ord med whisper, även i den färdiga filmen. *"Mm!"* låg i raden före och är flyttat. Ingen har lyssnat än. Omtagningar kräver ett nytt ja från Sanna | `assets/ljud/roster/bussen-till-tokyo/`, `rost-*.txt` |
+| 5 · Ljud | ⏳ `ljud/bygg-tokyo.py` med Malins röst 28/12: −15,2 LUFS (som 106–110), toppar −2,3 dB, inga repliker krockar, rad 15 kommer 0,1 s efter att sista vagnen är ute. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. **Ingen har lyssnat** | |
+| 6 · Förhandsvisning | ⏳ **med Malins röst, 5:07, `granska` sedan 28/12.** `qa-film.sh` flaggar bara stillbilden vid 0:14. Täta bilder granskade: karpen, tåget, fågeln, blomregnet, fikapausens teckningar, slutplatsen och skarvarna | `film/avsnitt-129-forhandsvisning.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh rost` |
 
 ## Kort
 

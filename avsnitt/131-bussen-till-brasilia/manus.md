@@ -90,7 +90,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 | 1 · Manus | godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klart 27/12: tukanen, kapybaran, fågeln, alla lager och fikapausens saker. Ligger i `lager/` och `dockor/`, och sedan 27/12 i `stopp/media-b/` | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | spelas in 28/12, körningen `130-132-malin-28-dec` | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 61 av 61 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. **Lyssna på 06** *En tukan!* (whisper hör "Enter com"). Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-brasilia/`, `rost-*.txt` |
 | 5 · Ljud | klart 27/12 för förhandsvisningen: djurljuden, vattnet och mixen. Inga ord enligt whisper, **ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `produktion/kritans-resa/nalle-flow/ljud/bygg-brasilia.py` |
 | 6 · Förhandsvisning | utan röst ombyggd 28/12, 301,4 s, kort 131 som `granska`. Med röst efter 28/12 | `film/avsnitt-131-forhandsvisning-text.mp4`, `stopp/src/brasilia*.rs`, `slut_brasilia.rs` |
 

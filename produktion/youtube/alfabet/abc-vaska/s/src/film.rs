@@ -35,7 +35,7 @@ const SLAG: &[Slag] = &[
     slag("2x", Sidan, 8.4, &[(0.6, "Titta! Den gungar runt magen."), (5.1, "Hoppsan! Där ramlade den.")]),
     slag("2d", Sidan, 2.6, &[(0.4, "En simring!")]),
     slag("2e", Sidan, 5.2, &[(0.5, "Börjar simring på S?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Simring börjar också på S.")]),
+    slag("2f", Sidan, 3.2, &[(0.2, "Ja! Simring börjar också på S.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.8, &[(1.5, "Simringen ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
@@ -46,7 +46,7 @@ const SLAG: &[Slag] = &[
     slag("3x", Sidan, 8.6, &[(2.9, "Oj! Älgen duschar!")]),
     slag("3d", Sidan, 2.6, &[(0.4, "En vattenkanna!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar vattenkanna på S?")]),
-    slag("3f", Sidan, 3.4, &[(0.3, "Nej. Vattenkanna börjar på V.")]),
+    slag("3f", Sidan, 3.6, &[(0.3, "Nej. Vattenkanna börjar på V.")]),
     slag("3g", Sidan, 7.4, &[(0.5, "Vattenkannan får stanna hemma.")]),
     // 4 sandalerna: på händerna
     slag("4q", Uppifran, 2.6, &[(0.5, "Vad fattas här?")]),
@@ -58,7 +58,7 @@ const SLAG: &[Slag] = &[
     slag("4d", Sidan, 2.4, &[]),
     slag("4e", Sidan, 3.8, &[(0.4, "Sandaler börjar på S.")]),
     slag("4g", Sidan, 1.5, &[]),
-    slag("4h", Uppifran, 3.8, &[(1.7, "Sandalerna ligger i väskan.")]),
+    slag("4h", Uppifran, 4.0, &[(1.7, "Sandalerna ligger i väskan.")]),
     slag("4i", Sidan, 2.6, &[]),
     // 5 smörgåsen: en tugga är borta
     slag("5q", Uppifran, 4.6, &[(0.4, "Och vad fattas här?")]),
@@ -77,14 +77,14 @@ const SLAG: &[Slag] = &[
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen till stranden.")]),
     // stranden
     slag("g1", Sidan, 6.4, &[(3.9, "Framme!")]),
-    slag("g2", Sidan, 12.6, &[(3.9, "Varför går tornet sönder?"), (8.0, "Sanden är för torr."), (10.2, "Vattenkannan är ju hemma.")]),
-    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på S."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.8, &[(0.5, "Ett sandslott!"), (2.2, "Sandslott börjar på S."), (4.2, "Tack, kritan!")]),
+    slag("g2", Sidan, 12.6, &[(3.9, "Varför går tornet sönder?"), (8.0, "Sanden är för torr."), (10.3, "Vattenkannan är ju hemma.")]),
+    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på S."), (3.4, "Hmm."), (4.9, "Vad blir det?")]),
+    slag("g4", Sidan, 6.6, &[(0.5, "Ett sandslott!"), (2.5, "Sandslott börjar på S."), (5.0, "Tack, kritan!")]),
     slag("g5", Sidan, 4.6, &[(0.9, "Spade."), (2.9, "Simring.")]),
     slag("g6", Sidan, 6.2, &[(0.9, "Sandaler."), (4.2, "Och en smörgås!")]),
     slag("g7", Sidan, 2.6, &[]),
     slag("g8", Sidan, 6.6, &[(2.2, "En tugga till!")]),      // här klipps filmen i en mix
-    slag("h1", Kort, 11.0, &[(0.5, "Bokstaven S."), (2.2, "Spade."), (3.4, "Simring."), (4.6, "Sandaler."), (5.8, "Smörgås."), (7.0, "Sandslott."), (8.6, "Alla börjar på S!")]),
+    slag("h1", Kort, 11.0, &[(0.3, "Bokstaven S."), (2.2, "Spade."), (3.4, "Simring."), (4.6, "Sandaler."), (5.8, "Smörgås."), (7.0, "Sandslott."), (8.8, "Alla börjar på S!")]),
     slag("h2", Sidan, 6.2, &[(0.5, "Hej då, älgen!"), (2.8, "Hej då, S!")]),
 ];
 
@@ -437,8 +437,12 @@ fn bakom_ryggen((f, mut p): Fp, k: f64) -> Fp { p.bas.armar[0] = mix(p.bas.armar
 /// tuggar med munnen stängd: kroppen gungar lite i takt
 fn tuggar((mut f, mut p): Fp, t: f64) -> Fp { let k = sv(t, 1.6).abs(); f.streck = 1.; f.le = 0.35; f.le_bred = 0.6; p.bas.strack -= 0.012 * k; p.bas.bred += 0.008 * k; (f, p) }
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-stranden", "04-kritan-ritar-en-bokstav", "05-bokstaven-ess", "06-bara-saker-pa-ess-far", "07-vad-letar-algen-efter", "08-namen-sa-mycket-sand", "09-en-spade", "10-borjar-spade-pa-ess", "11-ja-spade-borjar-pa-ess", "12-spaden-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-titta-den-gungar-runt-magen", "15-hoppsan-dar-ramlade-den", "16-en-simring", "17-borjar-simring-pa-ess", "18-ja-simring-borjar-ocksa-pa", "19-simringen-ligger-i-vaskan", "20-vad-ar-det-som-rinner", "21-oj-algen-duschar", "22-en-vattenkanna", "23-borjar-vattenkanna-pa-ess", "24-nej-vattenkanna-borjar-pa-ve", "25-vattenkannan-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-klapprar", "28-sandaler-pa-handerna", "29-de-ska-ju-sitta-pa", "30-sandaler-borjar-pa-ess", "31-sandalerna-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vem-ar-det-som-smaskar", "34-har-algen-atit-nagot", "35-en-tugga-ar-borta", "36-en-smorgas", "37-smorgas-borjar-pa-ess", "38-smorgasen-ligger-i-vaskan", "39-vad-ligger-i-vaskan", "40-spade", "41-simring", "42-sandaler", "43-smorgas", "44-alla-borjar-pa-ess", "45-vaskan-ar-full", "46-nu-gar-algen-till-stranden", "47-framme", "48-varfor-gar-tornet-sonder", "49-sanden-ar-for-torr", "50-vattenkannan-ar-ju-hemma", "51-kritan-ritar-nagot-pa-ess", "52-hmm", "53-vad-blir-det", "54-ett-sandslott", "55-sandslott-borjar-pa-ess", "56-tack-kritan", "40-spade", "41-simring", "42-sandaler", "57-och-en-smorgas", "58-en-tugga-till", "59-bokstaven-ess", "40-spade", "41-simring", "42-sandaler", "43-smorgas", "60-sandslott", "44-alla-borjar-pa-ess", "61-hej-da-algen", "62-hej-da-ess"];
+
 impl Bokstav for S {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-s", ROST) }
 
     /// skämten, och ögonbrynen gömda när glasögonen är för ögonen
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {

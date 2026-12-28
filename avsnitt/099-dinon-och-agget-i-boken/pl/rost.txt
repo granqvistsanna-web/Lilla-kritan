@@ -13,7 +13,7 @@
 10-kan-du-simma  [curious] Umiesz pływać, dinozaurku?
 10b-kan-inte-simma  [warm] Nie umiesz? Nic nie szkodzi!
 10c-kan-du-hoppa  [playful] A może skoczysz? Jak daleko umiesz skoczyć?
-10d-inte-langt  [warm] Hmm. Troszkę za blisko.
+10d-inte-langt  [warm] Hmm. To jeszcze za mało.
 10e-vad-ska-vi-gora  [curious] Co teraz zrobimy? Jak jajko trafi do gniazdka?
 11-ritar-nagot-langt  [curious] Kredka rysuje coś długiego. Zgadniesz, co to?
 12-en-bro  [happy] Mostek! Proszę, dinozaurku!

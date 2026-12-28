@@ -13,7 +13,7 @@ const POPP: SakTal = sak("popcorn-1.png", 240., 233., (128., 222.), (120., 200.)
 
 const SLAG: &[Slag] = &[
     // öppningen: kylan syns innan Malin säger den
-    slag("a1", Sidan, 5.8, &[(1.9, "Hej, älgen!"), (4.4, "Vart ska älgen?")]),
+    slag("a1", Sidan, 6.0, &[(1.9, "Hej, älgen!"), (4.4, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.2, &[(1.9, "Älgen ska leka i snön!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven P!")]),
     slag("a4", Sidan, 5.2, &[(0.5, "Bara saker på P får följa med.")]),
@@ -24,7 +24,7 @@ const SLAG: &[Slag] = &[
     slag("1x", Sidan, 4.8, &[(2.0, "Nämen! Var kom det ifrån?")]),
     slag("1d", Sidan, 2.6, &[(0.4, "Ett päron!")]),
     slag("1e", Sidan, 6.2, &[(0.5, "Börjar päron på P?")]),
-    slag("1f", Sidan, 2.6, &[(0.2, "Ja! Päron börjar på P.")]),
+    slag("1f", Sidan, 2.8, &[(0.2, "Ja! Päron börjar på P.")]),
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.6, &[(1.5, "Päronet ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
@@ -35,7 +35,7 @@ const SLAG: &[Slag] = &[
     slag("2c", Sidan, 2.5, &[]),
     slag("2d", Sidan, 2.4, &[(0.4, "Popcorn!")]),
     slag("2e", Sidan, 5.2, &[(0.5, "Börjar popcorn på P?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Popcorn börjar också på P.")]),
+    slag("2f", Sidan, 3.2, &[(0.2, "Ja! Popcorn börjar också på P.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.8, &[(1.7, "Popcornen ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
@@ -77,10 +77,10 @@ const SLAG: &[Slag] = &[
     slag("f2b", Sidan, 4.3, &[]),       // närbild: tittar sig omkring och äter upp popcornet
     slag("f3", Sidan, 4.4, &[(0.9, "Nu går älgen ut i snön.")]),
     // snön: kritan ritar pulkan, backen, drivan
-    slag("g1", Sidan, 5.2, &[(3.9, "Framme!")]),
+    slag("g1", Sidan, 5.4, &[(3.9, "Framme!")]),
     slag("g2", Sidan, 5.6, &[(0.5, "Men vad ska älgen åka på?"), (3.2, "Skridskorna är ju hemma.")]),
-    slag("g3", Sidan, 7.2, &[(0.6, "Kritan ritar något på P."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.6, &[(0.5, "En pulka!"), (2.2, "Pulka börjar på P."), (4.0, "Tack, kritan!")]),
+    slag("g3", Sidan, 7.2, &[(0.6, "Kritan ritar något på P."), (3.4, "Hmm."), (5.1, "Vad blir det?")]),
+    slag("g4", Sidan, 6.0, &[(0.5, "En pulka!"), (2.2, "Pulka börjar på P."), (4.4, "Tack, kritan!")]),
     slag("g5", Sidan, 5.2, &[(2.6, "Päron."), (3.9, "Popcorn.")]),
     slag("g6", Sidan, 4.0, &[(0.4, "Pepparkaka."), (2.0, "Och en potta!")]),
     slag("g7", Sidan, 2.5, &[]),
@@ -88,7 +88,7 @@ const SLAG: &[Slag] = &[
     slag("g8", Sidan, 9.4, &[(1.1, "Oj! Älgen är alldeles vit!")]),
     slag("g9", Sidan, 3.2, &[(0.7, "En gång till!")]),      // här klipps filmen i en mix
     // P:et i helbild och hej då
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven P."), (2.2, "Päron."), (3.4, "Popcorn."), (4.6, "Potta."), (5.8, "Pepparkaka."), (7.0, "Pulka."), (8.6, "Alla börjar på P!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven P."), (2.2, "Päron."), (3.4, "Popcorn."), (4.6, "Potta."), (5.8, "Pepparkaka."), (7.0, "Pulka."), (8.6, "Alla börjar på P!")]),
     slag("h2", Sidan, 6.2, &[(0.5, "Hej då, älgen!"), (2.8, "Hej då, P!")]),
 ];
 
@@ -234,8 +234,12 @@ fn snomoln<'a>([x, y]: [f64; 2], k: f64) -> Svgr<'a> {
 }
 
 pub struct P;
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-leka-i-snon", "04-kritan-ritar-en-bokstav", "05-bokstaven-pe-glad", "06-bara-saker-pa-pe-far", "07-vad-letar-algen-efter", "08-hittade-algen-nagot", "09-namen-var-kom-det-ifran", "10-ett-paron", "11-borjar-paron-pa-pe", "12-ja-paron-borjar-pa-pe", "13-paronet-ligger-i-vaskan", "14-vad-ar-det-som-poppar", "15-titta-pa-pe", "16-popcorn-glad", "17-borjar-popcorn-pa-pe", "18-ja-popcorn-borjar-ocksa-pa", "19-popcornen-ligger-i-vaskan", "20-vad-ar-det-for-ljud", "21-hoppsan-sa-halt-det-var", "22-skridskor", "23-borjar-skridskor-pa-pe", "24-nej-skridskor-borjar-pa-ess", "25-skridskorna-far-stanna-hemma", "26-vad-fattas-har", "27-har-algen-en-ny-hatt", "28-det-ar-ju-en-potta", "29-potta-borjar-pa-pe", "30-pottan-ligger-i-vaskan", "31-och-vad-fattas-har", "32-vad-ar-det-som-luktar", "33-en-pepparkaka", "34-algen-gor-likadant", "35-pepparkaka-borjar-pa-pe", "36-pepparkakan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-paron", "39-popcorn", "40-potta", "41-pepparkaka", "43-alla-borjar-pa-pe", "44-vaskan-ar-full", "45-nu-gar-algen-ut-i", "46-framme", "47-men-vad-ska-algen-aka", "48-skridskorna-ar-ju-hemma", "49-kritan-ritar-nagot-pa-pe", "50-hmm", "51-vad-blir-det", "52-en-pulka", "53-pulka-borjar-pa-pe", "54-tack-kritan", "38-paron", "16-popcorn-glad", "41-pepparkaka", "55-och-en-potta", "56-oj-algen-ar-alldeles-vit", "57-en-gang-till", "58-bokstaven-pe", "38-paron", "16-popcorn-glad", "40-potta", "41-pepparkaka", "42-pulka", "43-alla-borjar-pa-pe", "59-hej-da-algen", "60-hej-da-pe"];
+
 impl Bokstav for P {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-p", ROST) }
 
     fn small(&self, m: &M) -> Vec<f64> { [("1b", 1.9), ("3b", 0.3), ("3b", 1.0), ("4b", 1.2)].map(|(id, s)| m.t0(id) + s).to_vec() }
     fn market(&self, _m: &M, _t: f64, id: &str, s: f64) -> Min {

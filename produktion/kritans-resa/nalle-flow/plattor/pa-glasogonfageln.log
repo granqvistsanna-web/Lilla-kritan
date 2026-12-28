@@ -1,20 +1,20 @@
-stoppet före: djurets högerkant i fönstret vid start -564 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -552 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1521 (ska vara < 0)
-rendering 996 frames
-stoppet före: djurets högerkant i fönstret vid start -564 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -552 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1521 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
+rendering 1014 frames
+stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
 WARN  usvgr::parser::shapes: Rect '' has an invalid 'width' value. Skipped.
-frames 100/996 (10%) 2.2s
-frames 200/996 (20%) 2.7s
-frames 299/996 (30%) 3.9s
-frames 399/996 (40%) 6.4s
-frames 498/996 (50%) 7.3s
-frames 598/996 (60%) 9.8s
-frames 698/996 (70%) 10.5s
-frames 797/996 (80%) 11.2s
-frames 897/996 (90%) 12.1s
-frames 996/996 (100%) 12.9s
-wrote film/tokyo-glasogonfageln-snabb.mp4 in 14.0s
-film/tokyo-glasogonfageln-snabb.mp4 frames 0..996 (0.00s..33.20s) 960x540 in 14.0s
+frames 102/1014 (10%) 3.9s
+frames 203/1014 (20%) 4.9s
+frames 305/1014 (30%) 6.0s
+frames 406/1014 (40%) 7.2s
+frames 507/1014 (50%) 8.2s
+frames 609/1014 (60%) 9.3s
+frames 710/1014 (70%) 10.3s
+frames 812/1014 (80%) 11.5s
+frames 913/1014 (90%) 12.5s
+frames 1014/1014 (100%) 13.4s
+wrote film/tokyo-glasogonfageln-snabb.mp4 in 14.3s
+film/tokyo-glasogonfageln-snabb.mp4 frames 0..1014 (0.00s..33.80s) 960x540 in 14.3s

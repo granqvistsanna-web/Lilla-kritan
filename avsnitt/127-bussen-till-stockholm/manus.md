@@ -182,7 +182,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27. Mina val i LÄGE gäller tills hon säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ klara 2026-12-27 (Google Flow, 0 krediter) | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
-| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 126 och 127 28 dec"*): fem tagningar, 1 900 tecken, sist i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 62 av 62 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Slutet av 42 låg i 43, rättat. **Lyssna på 51** *Bävern.* (whisper hör "Bavin", 15 tecken med taggen). Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-stockholm/`, `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är gjord. **Ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-stockholm.py` |
 | 6 · Förhandsvisning | ⏳ version 2 utan röst klar 2026-12-27, på kortet `127` med status `pagar`. Sannas åtta punkter är rättade och avbockade. Version 3 med Malins röst efter inspelningen 28/12, sedan granskar Sanna | kommandona i LÄGE |
 

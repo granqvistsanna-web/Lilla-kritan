@@ -5,7 +5,7 @@ Avsnitt i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa
 Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-resa-plan.md). Sanna 2026-12-26: *"start building 2 plans in subsessions - dont ask for approoval just go, dont stop"*. Manus, djur, lager och film är därför gjorda i ett svep och visas samlat.
 
 
-**28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Gräset har fått fler strån och mittlinjer, dammen vågor och stenarnas kanter, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Klart i koden men inte renderat: röstjobbet i kväll renderar om fikapausen och slutet ändå. Kontrollera då att teckningen och bilden stämmer överens.
+**28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Gräset har fått fler strån och mittlinjer, dammen vågor och stenarnas kanter, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Renderat i förhandsvisningen med röst 28/12, och teckning och bild stämmer överens.
 
 ## Status
 
@@ -14,9 +14,9 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 | 1 · Manus | ⏳ skrivet 2026-12-26, byggt utan stopp på Sannas ord. **Inte läst av Sanna än** | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager och djur | ⏳ klart 2026-12-26, **inte sett av Sanna än** | [`bildlista.md`](bildlista.md), storlekarna i [`dockor/kontaktark.jpg`](dockor/kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | – |
-| 4 · Röst | ⏳ i [inspelningskön](../../produktion/youtube/inspelning-2026-12-28/alla.py) för 2026-12-28 och är godkänd för inspelning av Sanna 26/12 (*"ja"*), krediterna är slut till dess | `rost-*.txt` |
-| 5 · Ljud | ⏳ klart utom Malins röst, **inte hört av Sanna än** | under **Ljud** |
-| 6 · Förhandsvisning | ⏳ med text i stället för röst, 4:52, omrenderad efter bildputs 2 och QA utan anmärkning 2026-12-27 kl. 08:46. Täta bilder granskade (djuren ur buskarna, hunden som lägger sig, geten, dammen, staketet, slutet). **Ligger under Att granska, inte sedd av Sanna än**. Ljudet väntar på rösten | `film/avsnitt-122-forhandsvisning-text.mp4`, [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#122) |
+| 4 · Röst | ✅ **inspelad, delad och kontrollerad 28/12:** 62 av 62 repliker, −3 dBFS, jämförda ord för ord med whisper, även i den färdiga filmen. *"Mm!"* låg i raden före och slutet av *"En get!"* i raden efter, båda rättade. Ingen har lyssnat än. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-hagen/`, `rost-*.txt` |
+| 5 · Ljud | ⏳ klart med Malins röst 28/12: −15,3 LUFS (som 106–110), toppar −3,0 dB, inga repliker krockar. **Inte hört av Sanna än** | under **Ljud**, `nalle-flow/ljud/hagen-lista.txt` |
+| 6 · Förhandsvisning | ⏳ **med Malins röst, 4:56, ligger under Att granska sedan 28/12 kl. 20:25.** `qa-film.sh` utan anmärkning (två flaggor vid bildklipp är ordpauser i hela repliker, 1:47 och 3:39). Täta bilder granskade: hästen, hunden, geten, dammen, början och skarvarna. Fikapausens tre teckningar stämmer med bilderna. Rusttesterna är inte körda (disken) | `film/avsnitt-122-forhandsvisning.mp4`, `nalle-flow/satt-ihop-hagen.sh rost`, [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#122) |
 
 ## Kort
 

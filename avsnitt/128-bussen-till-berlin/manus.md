@@ -177,7 +177,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ gjorda. Flow-bilderna behålls (Sanna 2026-12-27), resten ser hon i förhandsvisningen | [`kontaktark.jpg`](kontaktark.jpg), [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen vinkar med klippet `arm`, som finns | |
-| 4 · Röst | inte inspelad. **I inspelningskön 28/12** (Sanna 27/12: *"Spela in rösten för 128 och 129 också 28 dec"*): fem tagningar, 1 885 tecken, i `produktion/youtube/inspelning-2026-12-28/alla.py`. Omtagningar kräver ett nytt ja | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 62 av 62 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-berlin/`, `rost-*.txt` |
 | 5 · Ljud | lagt utan röst. **Ingen har lyssnat än** | `nalle-flow/ljud/bygg-berlin.py`, [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | ✅ klar utan röst 28/12, 4:51. Granskad med täta bilder runt de fem punkterna, beröringarna och skarvarna, `qa-film.sh` utan anmärkning. Väntar på Malins röst | `film/avsnitt-128-forhandsvisning-text.mp4` |
 

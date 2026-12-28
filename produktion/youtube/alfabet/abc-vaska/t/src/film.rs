@@ -12,7 +12,7 @@ const TUTA: SakTal = sak("tuta.png", 560., 320., (398., 262.), (398., 262.), 0.5
 
 const SLAG: &[Slag] = &[
     // öppningen: hatten fortsätter när älgen bromsar
-    slag("a1", Sidan, 7.6, &[(3.7, "Hej, älgen!"), (5.4, "Vart ska älgen?")]),
+    slag("a1", Sidan, 7.9, &[(3.7, "Hej, älgen!"), (5.7, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska på kalas!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven T!")]),
     slag("a4", Sidan, 5.0, &[(0.5, "Bara saker på T får följa med.")]),
@@ -29,12 +29,12 @@ const SLAG: &[Slag] = &[
     slag("1i", Sidan, 2.6, &[]),
     // 2 tröjan: den sitter på hornen, och ärmarna vinkar
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 3.2, &[(0.8, "Vad hämtar älgen nu?")]),
+    slag("2b", Sidan, 3.4, &[(0.8, "Vad hämtar älgen nu?")]),
     slag("2c", Sidan, 2.5, &[]),
     slag("2x", Sidan, 7.6, &[(1.0, "Vem är det som vinkar?")]),
     slag("2d", Sidan, 2.4, &[(0.4, "En tröja!")]),
     slag("2e", Sidan, 5.2, &[(0.5, "Börjar tröja på T?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Tröja börjar också på T.")]),
+    slag("2f", Sidan, 3.0, &[(0.2, "Ja! Tröja börjar också på T.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Tröjan ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
@@ -44,10 +44,10 @@ const SLAG: &[Slag] = &[
     slag("3x", Sidan, 6.4, &[]),
     slag("3d", Sidan, 2.4, &[(0.4, "En kaka!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar kaka på T?")]),
-    slag("3f", Sidan, 3.2, &[(0.3, "Nej. Kaka börjar på K.")]),
+    slag("3f", Sidan, 3.5, &[(0.3, "Nej. Kaka börjar på K.")]),
     slag("3g", Sidan, 5.4, &[(0.4, "Kakan får stanna hemma.")]),
     // 4 tåget: det följer efter älgen som en valp
-    slag("4q", Uppifran, 2.4, &[(0.5, "Vad fattas här?")]),
+    slag("4q", Uppifran, 2.7, &[(0.5, "Vad fattas här?")]),
     slag("4r", Uppifran, 3.6, &[]),
     slag("4a", Sidan, 2.3, &[]),
     slag("4b", Sidan, 3.4, &[(1.4, "Vad kommer där?")]),
@@ -70,13 +70,13 @@ const SLAG: &[Slag] = &[
     slag("5i", Sidan, 2.6, &[]),
     // väskan är full, och tåget kör i väg med den
     slag("f1", Uppifran, 9.4, &[(0.3, "Vad ligger i väskan?"), (2.4, "Tulpan."), (3.6, "Tröja."), (4.8, "Tåg."), (6.0, "Tuta."), (7.3, "Alla börjar på T!")]),
-    slag("f2", Sidan, 6.4, &[(1.1, "Väskan är full."), (4.3, "Oj! Väskan åker iväg!")]),
+    slag("f2", Sidan, 6.4, &[(1.1, "Väskan är full."), (4.1, "Oj! Väskan åker iväg!")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu springer älgen till kalaset!")]),
     // kalaset
-    slag("g1", Sidan, 5.2, &[(3.8, "Framme!")]),
-    slag("g2", Sidan, 5.0, &[(0.5, "Men bordet är tomt!"), (2.9, "Kakan är ju hemma.")]),
-    slag("g3", Sidan, 7.6, &[(0.6, "Kritan ritar något på T."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.4, &[(0.5, "En tårta!"), (2.1, "Tårta börjar på T."), (3.9, "Tack, kritan!")]),
+    slag("g1", Sidan, 5.4, &[(3.8, "Framme!")]),
+    slag("g2", Sidan, 5.3, &[(0.5, "Men bordet är tomt!"), (3.2, "Kakan är ju hemma.")]),
+    slag("g3", Sidan, 7.6, &[(0.6, "Kritan ritar något på T."), (3.4, "Hmm."), (4.9, "Vad blir det?")]),
+    slag("g4", Sidan, 6.0, &[(0.5, "En tårta!"), (2.2, "Tårta börjar på T."), (4.5, "Tack, kritan!")]),
     slag("g5", Sidan, 11.2, &[(0.5, "Vem är det som fyller år?"), (3.0, "Är det älgen?"), (9.8, "Det är T!")]),
     slag("g5b", Sidan, 2.8, &[(0.4, "Grattis, T!")]),
     slag("g6", Sidan, 6.6, &[(1.0, "Tulpan."), (2.3, "Tröja."), (3.6, "Tåg."), (5.0, "Och en tuta!")]),
@@ -84,7 +84,7 @@ const SLAG: &[Slag] = &[
     slag("g7b", Sidan, 1.7, &[]),
     slag("g8", Sidan, 4.2, &[(0.6, "Nu är det kalas!")]),      // här klipps filmen i en mix
     // T:et i helbild och hej då
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven T."), (2.2, "Tulpan."), (3.4, "Tröja."), (4.6, "Tåg."), (5.8, "Tuta."), (7.0, "Tårta."), (8.6, "Alla börjar på T!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven T."), (2.2, "Tulpan."), (3.4, "Tröja."), (4.6, "Tåg."), (5.8, "Tuta."), (7.0, "Tårta."), (8.6, "Alla börjar på T!")]),
     slag("h2", Sidan, 6.2, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, T!")]),
 ];
 
@@ -574,8 +574,12 @@ fn blashand((f, mut p): Fp, i: usize) -> Fp { p.bas.armar[i] = 53. - f.armar[i];
 /// blåser: rund mun och hopknipna ögon
 fn blaser((mut f, p): Fp, k: f64) -> Fp { if k > 0.5 { f.sov = 1.; f.glad = [0.; 2]; } (f, p) }
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-pa-kalas", "04-kritan-ritar-en-bokstav", "05-bokstaven-te", "06-bara-saker-pa-te-far-folja", "07-vad-letar-algen-efter", "08-en-tulpan", "09-prosit-algen", "10-borjar-tulpan-pa-te", "11-ja-tulpan-borjar-pa-te", "12-tulpanen-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-vem-ar-det-som-vinkar", "15-en-troja", "16-borjar-troja-pa-te", "17-ja-troja-borjar-ocksa-pa-te", "18-trojan-ligger-i-vaskan", "19-vad-ar-det-som-rullar", "20-en-kaka", "21-borjar-kaka-pa-te", "22-nej-kaka-borjar-pa-ka", "23-kakan-far-stanna-hemma", "24-vad-fattas-har", "25-vad-kommer-dar", "26-namen-taget-foljer-efter-algen", "27-ett-tag", "28-tag-borjar-pa-te", "29-taget-ligger-i-vaskan", "30-och-vad-fattas-har", "31-vad-gor-algen-nu", "32-men-den-ar-ju-bakfram", "33-sa-hogt-det-lat", "34-en-tuta", "35-tuta-borjar-pa-te", "36-tutan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-tulpan", "39-troja", "40-tag", "41-tuta", "43-alla-borjar-pa-te", "44-vaskan-ar-full", "45-oj-vaskan-aker-ivag", "46-nu-springer-algen-till-kalaset", "47-framme", "48-men-bordet-ar-tomt", "49-kakan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-te", "51-hmm", "52-vad-blir-det", "53-en-tarta", "54-tarta-borjar-pa-te", "55-tack-kritan", "56-vem-ar-det-som-fyller-ar", "57-ar-det-algen", "58-det-ar-te", "59-grattis-te", "38-tulpan", "39-troja", "40-tag", "60-och-en-tuta", "61-nu-ar-det-kalas", "62-bokstaven-te", "38-tulpan", "39-troja", "40-tag", "41-tuta", "42-tarta", "43-alla-borjar-pa-te", "63-hej-da-algen", "64-hej-da-te"];
+
 impl Bokstav for T {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-t", ROST) }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { T::vaskan_x(self, m, t) }
     fn lock(&self, m: &M, t: f64) -> f64 { if m.ute(t) { e(t, m.t0("g6"), m.t0("g6") + 0.45) } else { m.lock(t) } }

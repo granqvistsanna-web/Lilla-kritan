@@ -4,11 +4,11 @@ Grov hel film (steg 2 i [format/dinoland.md](../../../format/dinoland.md)). Manu
 
 | Fil | Vad |
 |---|---|
-| `dinon-gommer-sig-omg7.mp4` | den senaste förhandsvisningen (omgång 7, i Skogsbrynet) |
+| `dinon-gommer-sig-omg9.mp4` | den senaste förhandsvisningen (omgång 8, med Malins alla rader) |
 | `dinon-gommer-sig-snabb.mp4` | den första förhandsvisningen (960 × 540) med röst, ljud, intro, kritring och prenumerera-kort |
 | `film.js` | hela filmen: platsen, buskarna, gräset, gömposerna, scenerna, kritan och ljuden |
 | `index.html` | laddar avsnitt 2:s frusna `../dinon-sitter-fast/bas.html` med `film.js`. Basen läses bara, den ändras aldrig |
-| `rost/`, `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna. Id:n i `EJ` i `film.js` är inte inspelade: längden är uppskattad och raden visas som text. `rost-2026-12-28.txt` är bara de raderna |
+| `rost/`, `rost.txt`, `rost-langd.json` | Malins repliker och deras längder. Hela tidslinjen räknas ur längderna. `rost-2026-12-28.txt` är de 17 rader som spelades in 28/12 |
 | `bilder/` | buskarna, löven och bladbakgrunden ur ElevenLabs, dungen och gräset ur Google Flow (frilagda), `original/` källbilderna, `jobb.json` prompterna, `frilagg.py` friläggningen, `kontur1–3.json` konturerna som kritan ritar |
 | `rendera-snabb.sh` | förhandsvisningen. `rendera-snabb.sh ljud` lägger bara nytt ljud på `bild.mp4` |
 | `strip.mjs` | bildremsor direkt ur scenen till `st/`: `node strip.mjs namn "a:b:steg,t,t" [kolumner] [bredd] [--js uttryck]` |
@@ -291,3 +291,17 @@ Tiderna till vänster är i `dinon-gommer-sig-omg7-j4.mp4`. Alla är sedda i tä
 ## Inget vajar i bakgrunden (27/12)
 
 Sanna: *"Stäng av vajandet i träd, gräs och växter i Dinoland 2, 3 och 5 också, som i 4:an"*. `DALEN.vind(0)` i `film.js`, och avsnittets egna växter rör sig inte längre av sig själva. Det som händer i berättelsen är kvar: buskarna skakar när någon gömmer sig eller stöter till dem. Tider, röst och ljud är orörda. Film: `dinon-gommer-sig-omg8.mp4`.
+
+## Omgång 8: Malins 17 nya rader (28/12)
+
+Film: `dinon-gommer-sig-omg9.mp4` (4:30 med kortet, 960 × 540, J5-introt). Namnet `omg8` var upptaget av filmen från 27/12. `omg7` och `omg8` är kvar tills Sanna har godkänt.
+
+- **Rösten:** en tagning, 398 tecken (`produktion/ljud-original/roster/dinon-gommer-sig/tagning-nya-1.mp3`), delad för hand vid pauserna eftersom `dela-tagning.py` skar *Ett* och *Två* i runda 6 fel. Nivån är höjd per fil (0–6,5 dB) till de gamla replikernas. Farten är orörd. `EJ` är tom, så ingen text står i bild.
+- **`KITTL` 2,4:** *"Det kittlar!"* börjar 2,4 s in i b13.
+- **Tre tider ändrade:** räkneorden i runda 2 och 6 har fått 0,07–0,1 s mer luft, och *"Och hej då, trollsländan!"* väntar 0,8 s till, för den låg ovanpå dinornas hej-läten.
+- **Kontroller:** ljudkollen 50 repliker och 61 läten utan krockar. Ansiktskollen flaggar bara 0:00,7–0:06,3 (introt ligger över). Glidkollen 19 rader, landningar och klipp som förut. Whisper hör alla 17 rader som i manuset. `qa-film.sh`: −14,6 LUFS, topp −2,2 dBFS, svart bara vid toningen till kortet och i slutet, resten tomt. Filmen är mätt, inte lyssnad på.
+- **Kvar:** kapitlen i `youtube.md` stämmer inte med de nya tiderna.
+
+```bash
+LK_KODA=1 python3 produktion/da2/hel.py dinon-gommer-sig --ut produktion/da2/dinon-gommer-sig/<ny>.mp4 --snabb --intro --fraga dal
+```

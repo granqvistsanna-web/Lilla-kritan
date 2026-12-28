@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -564 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -552 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1521 (ska vara < 0)
-rendering 930 frames
-stoppet före: djurets högerkant i fönstret vid start -564 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -552 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1521 (ska vara < 0)
-frames 93/930 (10%) 3.3s
-frames 186/930 (20%) 6.1s
-frames 279/930 (30%) 7.4s
-frames 372/930 (40%) 10.1s
-frames 465/930 (50%) 11.4s
-frames 558/930 (60%) 13.0s
-frames 651/930 (70%) 16.8s
-frames 744/930 (80%) 20.7s
-frames 837/930 (90%) 23.3s
-frames 930/930 (100%) 26.7s
-wrote film/tokyo-karpen-snabb.mp4 in 30.0s
-film/tokyo-karpen-snabb.mp4 frames 0..930 (0.00s..31.00s) 960x540 in 30.0s
+stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
+rendering 951 frames
+stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
+frames 96/951 (10%) 3.3s
+frames 191/951 (20%) 4.3s
+frames 286/951 (30%) 5.2s
+frames 381/951 (40%) 6.3s
+frames 476/951 (50%) 7.9s
+frames 571/951 (60%) 9.2s
+frames 666/951 (70%) 10.8s
+frames 761/951 (80%) 12.5s
+frames 856/951 (90%) 13.8s
+frames 951/951 (100%) 15.3s
+wrote film/tokyo-karpen-snabb.mp4 in 15.9s
+film/tokyo-karpen-snabb.mp4 frames 0..951 (0.00s..31.70s) 960x540 in 15.9s

@@ -464,6 +464,12 @@
 ],
 "ljud": "De-buch.ogg"
 },
+"Buchstabe": {
+"ipa": [
+"ˈbuːxˌʃtaːbə"
+],
+"ljud": "De-Buchstabe.ogg"
+},
 "Buddel": {
 "ipa": [
 "ˈbʊdl̩"
@@ -1479,6 +1485,12 @@
 "ipa": [],
 "ljud": ""
 },
+"Hummel": {
+"ipa": [
+"ˈhʊml̩"
+],
+"ljud": "De-Hummel.ogg"
+},
 "Hund": {
 "ipa": [
 "hʊnt"
@@ -2025,6 +2037,12 @@
 "lɪçt"
 ],
 "ljud": "De-licht.ogg"
+},
+"Lieber": {
+"ipa": [
+"ˈliːbɐ"
+],
+"ljud": "De-lieber.ogg"
 },
 "Liege": {
 "ipa": [
@@ -3336,6 +3354,12 @@
 ],
 "ljud": "De-stücke.ogg"
 },
+"Summ": {
+"ipa": [
+"zʊm"
+],
+"ljud": "De-summ.ogg"
+},
 "Super": {
 "ipa": [
 "ˈzuːpɐ"
@@ -3357,6 +3381,12 @@
 "taːk"
 ],
 "ljud": "De-Tag.ogg"
+},
+"Tanz": {
+"ipa": [
+"tant͡s"
+],
+"ljud": "De-tanz.ogg"
 },
 "Tanzen": {
 "ipa": [
@@ -4167,6 +4197,12 @@
 ],
 "ljud": "De-anderen.ogg"
 },
+"anfangen": {
+"ipa": [
+"ˈanˌfaŋən"
+],
+"ljud": "De-anfangen.ogg"
+},
 "anga": {
 "ipa": [],
 "ljud": ""
@@ -4336,6 +4372,12 @@
 "bɪst"
 ],
 "ljud": "De-bist.ogg"
+},
+"bitte": {
+"ipa": [
+"ˈbɪtə"
+],
+"ljud": "De-bitte-2.ogg"
 },
 "blau": {
 "ipa": [
@@ -4788,6 +4830,12 @@
 ],
 "ljud": "De-fallen.ogg"
 },
+"fangen": {
+"ipa": [
+"ˈfaŋən"
+],
+"ljud": "De-fangen.ogg"
+},
 "fardiga": {
 "ipa": [],
 "ljud": ""
@@ -4882,6 +4930,12 @@
 "fɛːɐ̯t"
 ],
 "ljud": "LL-Q188 (deu)-Sebastian Wallroth-fährt.wav"
+},
+"fängt": {
+"ipa": [
+"fɛŋt"
+],
+"ljud": "De-fängt.ogg"
 },
 "fühlt": {
 "ipa": [
@@ -5653,6 +5707,12 @@
 ],
 "ljud": "De-keinen.ogg"
 },
+"kichert": {
+"ipa": [
+"ˈkɪçɐt"
+],
+"ljud": "De-kichert.ogg"
+},
 "kitzelt": {
 "ipa": [
 "ˈkɪt͡sl̩t"
@@ -6046,6 +6106,12 @@
 "maːl"
 ],
 "ljud": "De-mal.ogg"
+},
+"malst": {
+"ipa": [
+"maːlst"
+],
+"ljud": "De-malst.ogg"
 },
 "malt": {
 "ipa": [
@@ -6686,6 +6752,13 @@
 ],
 "ljud": "De-sauber.ogg"
 },
+"schattig": {
+"ipa": [
+"ˈʃatɪç",
+"ˈʃatɪk"
+],
+"ljud": "De-schattig.ogg"
+},
 "schau": {
 "ipa": [
 "ʃaʊ̯"
@@ -7128,6 +7201,12 @@
 "tada": {
 "ipa": [],
 "ljud": ""
+},
+"tanz": {
+"ipa": [
+"tant͡s"
+],
+"ljud": "De-tanz.ogg"
 },
 "tanzt": {
 "ipa": [

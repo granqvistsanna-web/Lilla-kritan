@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [80.5, 800.4999925925966];
+pub const FIKA: [f64; 2] = [82.43333333333334, 795.4999925925916];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KARPEN, None);
@@ -102,7 +102,7 @@ fn ute_saker() -> &'static [Sak] {
     Box::leak(v.into_boxed_slice())
 }
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.6;
 pub struct VagenInTokyo(VagenIn);
 /// utifrån är bx 0: då ritas staden för den sträcka bussen kört (ute_s), flyttad så att varje hus står där det står i fönstret när glidet börjar.
 /// UTE_DX: utsidans bakgrund mot fönstrets vid kameran K1 (utsidan: bakgrund(), lager_tr, glider())

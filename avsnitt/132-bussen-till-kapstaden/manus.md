@@ -71,7 +71,7 @@ Nya fikasaker, godkända av Sanna 28/12: den flätade kakan, koeksister (30, 31,
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | alla lager, båda dockorna och fikans saker klara och urklippta 27/12, med kritans streck, och kollade i rörelse. Miniatyren återstår | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | i inspelningskön 28/12 | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 61 av 61 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. 53 *Kakan.* var delad mitt i ordet, rättat. Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-kapstaden/`, `rost-*.txt` |
 | 5 · Ljud | effekterna klara ur vårt eget bibliotek. **Pärlhönans läte är tills vidare vår egen höna**, lite ljusare: Openverse släpper bara igenom tio sökningar per dygn och öppnar igen 28/12 ca 7.30. Ingen har lyssnat | [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | utan röst klar 27/12, QA ren, hos Sanna för granskning | [`film/avsnitt-132-forhandsvisning-text.mp4`](film/avsnitt-132-forhandsvisning-text.mp4) |
 

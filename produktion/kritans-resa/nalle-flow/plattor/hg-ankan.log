@@ -1,16 +1,16 @@
-stoppet före: djurets högerkant i fönstret vid start -226 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -354 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1335 (ska vara < 0)
-rendering 1041 frames
-frames 105/1041 (10%) 2.1s
-frames 209/1041 (20%) 2.9s
-frames 313/1041 (30%) 3.8s
-frames 417/1041 (40%) 4.5s
-frames 521/1041 (50%) 5.5s
-frames 625/1041 (60%) 6.2s
-frames 729/1041 (70%) 6.9s
-frames 833/1041 (80%) 7.7s
-frames 937/1041 (90%) 8.6s
-frames 1041/1041 (100%) 9.9s
-wrote film/hage-ankan-snabb.mp4 in 10.6s
-film/hage-ankan-snabb.mp4 frames 0..1041 (0.00s..34.70s) 960x540 in 10.6s
+stoppet före: djurets högerkant i fönstret vid start -228 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -417 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1319 (ska vara < 0)
+rendering 1077 frames
+frames 108/1077 (10%) 2.1s
+frames 216/1077 (20%) 3.0s
+frames 324/1077 (30%) 4.1s
+frames 431/1077 (40%) 5.0s
+frames 539/1077 (50%) 6.6s
+frames 647/1077 (60%) 7.3s
+frames 754/1077 (70%) 8.1s
+frames 862/1077 (80%) 9.1s
+frames 970/1077 (90%) 10.1s
+frames 1077/1077 (100%) 10.9s
+wrote film/hage-ankan-snabb.mp4 in 11.4s
+film/hage-ankan-snabb.mp4 frames 0..1077 (0.00s..35.90s) 960x540 in 11.4s
