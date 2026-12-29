@@ -1,14 +1,6 @@
 {
- "at": 1798579446,
+ "at": 1798579491,
  "jobb": [
-  {
-   "text": "avsnitt/065-varen-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798570522,
-   "start": 1798570522,
-   "slut": 1798570835,
-   "kod": 0
-  },
   {
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
    "koad": 1798579444,
-   "start": 1798579444
+   "start": 1798579444,
+   "slut": 1798579490,
+   "kod": 0
   }
  ]
 }
