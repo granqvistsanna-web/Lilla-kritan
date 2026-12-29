@@ -1,4 +1,4 @@
-w01  [happy] Das ist der Buchstabe W!
+w01  [warm] Schau mal! Das ist der Buchstabe W!
 w02  [happy] Hallo, W!
 w03  [happy] Ein Wal!
 w04  [happy] Wal fängt mit W an!

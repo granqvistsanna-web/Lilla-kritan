@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 058 Der Panda spielt draußen
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-058-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Draußen / spielen!". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-058-de.mp4` (färdig 2026-12-28, 5:59). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png`, miniatyrtext: "Draußen / spielen!". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 ## Titel
 
@@ -20,21 +20,20 @@ Der Panda will draußen spielen, aber womit denn nur? Da malt der Malstift einen
 Ein gezeichnetes Bilderbuch übers Spielen auf dem Spielplatz, für kleine Kinder von etwa 1 bis 3 Jahren, mit kurzen Sätzen, vielen Wiederholungen und Zeit zum Schauen. Zum Mitmachen: Wo ist der Ball? Welche Farbe hat er? Und welche Farbe hat der Apfel? Wir sagen zusammen: rollen, rollen!
 
 0:00 Der Malstift malt. Was wird das wohl?
-[rad 03c] Eine gelbe Schaukelente
-[rad 04] Hallo, kleiner Panda!
-[rad 08] Nichts zum Spielen?
-[rad 12] Der Malstift malt einen Ball
-[rad 14b] Ein roter Ball
-[rad 16] Der Ball schaukelt auf der Ente
-[rad 19] Rollen, rollen … im Sandkasten!
-[rad 20] Hinter der Ente
-[rad 21] Wo ist der Ball?
-[rad 27] Der Ball steckt im Baum fest
-[rad 31] Ein roter Apfel
-[rad 39] Der Malstift malt einen Eimer
-[rad 44] Mmm, lecker, der Apfel!
-[rad 45b] Der Panda schaukelt
-[rad 49] Tschüss, kleiner Panda!
+0:18 Eine gelbe Schaukelente
+0:37 Hallo, kleiner Panda!
+1:02 Nichts zum Spielen?
+1:36 Der Malstift malt einen Ball
+1:52 Ein roter Ball
+2:16 Der Ball schaukelt auf der Ente
+2:38 Rollen, rollen … im Sandkasten!
+2:59 Wo ist der Ball?
+3:36 Der Ball steckt im Baum fest
+3:55 Ein roter Apfel
+4:29 Der Malstift malt einen Eimer
+5:01 Mmm, lecker, der Apfel!
+5:12 Der Panda schaukelt
+5:37 Tschüss, kleiner Panda!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

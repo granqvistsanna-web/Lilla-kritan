@@ -1,4 +1,4 @@
-ae01  [happy] Das ist der Buchstabe Ä!
+ae01  [warm] Schau mal! Das ist der Buchstabe Ä!
 ae02  [happy] Hallo, Ä!
 ae03  [happy] Ein Äffchen!
 ae04  [happy] Äffchen fängt mit Ä an!

@@ -1,4 +1,4 @@
-ue01  [happy] Das ist der Buchstabe Ü!
+ue01  [warm] Schau mal! Das ist der Buchstabe Ü!
 ue02  [happy] Hallo, Ü!
 ue03  [happy] Ein Küken!
 ue04  [happy] Küken hat ein Ü!

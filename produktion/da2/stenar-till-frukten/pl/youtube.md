@@ -1,10 +1,10 @@
 # YouTube (polska) – Dinoland 1 Dinozaur chce owoce
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: inte färdig 2026-12-24, fyll i fil och längd. Miniatyr: `thumbnail/miniatyr-dinoland-pl.png`, miniatyrtext: "Dinoland / Dinozaur chce owoce". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-pl.mp4` (färdig 2026-12-29). Miniatyr: `thumbnail/miniatyr-dinoland-pl.png`, miniatyrtext: "Dinoland / Dinozaur chce owoce". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `pl/rost.txt`. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Samma ljud som i den svenska filmen.
 
@@ -24,17 +24,16 @@ Liczymy kamienie razem: jeden, dwa, trzy! Czy dinozaur teraz dosięgnie? A co si
 Krótka bajka dla małych dzieci o tym, jak próbować jeszcze raz, pomagać sobie i dzielić się.
 
 0:00 Zobacz! Czerwone owoce!
-[rad m04b] Dinozaur pcha drzewo
-[rad m05] Och, ważka!
-[rad m07] Kredka rysuje kamień
-[rad m11] Większy kamień i ogromny kamień
-[rad m15] Jeden, dwa, trzy! Mniam, mniam!
-[rad l19] Mały dinozaurek!
-[rad p04] Dinozaur dzieli się owocami
-[rad n16] A mały dinozaurek też tak potrafi?
-[rad q01] Kredka rysuje więcej kamieni
-[rad r01] Liczymy do sześciu
-[rad n13] Oba dinozaury na samej górze!
+0:36 Dinozaur pcha drzewo
+1:00 Kredka rysuje kamień
+1:22 Większy kamień i ogromny kamień
+1:37 Jeden, dwa, trzy! Mniam, mniam!
+2:02 Mały dinozaurek!
+2:17 Dinozaur dzieli się owocami
+2:35 A mały dinozaurek też tak potrafi?
+3:04 Kredka rysuje więcej kamieni
+3:18 Liczymy do sześciu
+3:33 Oba dinozaury na samej górze!
 
 Dinoland to nowa seria na kanale Mała Kredka: dinozaury, kredka i małe przygody.
 

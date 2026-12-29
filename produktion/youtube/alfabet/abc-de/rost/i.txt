@@ -1,4 +1,4 @@
-i01  [happy] Das ist der Buchstabe I!
+i01  [warm] Schau mal! Das ist der Buchstabe I!
 i02  [happy] Hallo, I!
 i03  [happy] Ein Igel!
 i04  [happy] Igel fängt mit I an!

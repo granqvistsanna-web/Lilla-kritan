@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 099 Der Dino und das Ei
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-099-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Zählen lernen / Der Dino und das Ei". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-099-de.mp4` (färdig 2026-12-28, 5:20). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Zählen lernen / Der Dino und das Ei". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-Kapitlen är räknade ur filmens tidsdata, avrundat nedåt, minst 10 s per kapitel. Filmen var inte färdig: jämför med slutfilmen före uppladdning.
+Kapitlen är räknade ur filmens tidsdata, avrundat nedåt, minst 10 s per kapitel. Jämförda med slutfilmen 2026-12-28.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Samma ljud som i den svenska filmen.
 
@@ -36,7 +36,7 @@ Ein gezeichnetes Bilderbuch über Dinos, für kleine Kinder von etwa 1 bis 3 Jah
 3:20 Was fressen kleine Dinos?
 3:38 Grüne Blätter, hoch oben im Baum
 4:00 Wer kommt denn da?
-4:20 Mampf, mampf! Leckere Blätter
+4:20 Die Mama kommt an die Blätter ran
 4:39 Die Kleinen sind müde
 4:52 Tschüss, lila Dino! Bis bald!
 

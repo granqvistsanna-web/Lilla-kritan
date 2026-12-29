@@ -1,4 +1,4 @@
-u01  [happy] Das ist der Buchstabe U!
+u01  [warm] Schau mal! Das ist der Buchstabe U!
 u02  [happy] Hallo, U!
 u03  [happy] Ein Uhu!
 u04  [happy] Uhu fängt mit U an!

@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 092 Farben lernen mit dem Malstift
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-092-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-092-de.mp4` (färdig 2026-12-28, 6:51). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur `de/rost.txt` och manuset, för avsnittet har ingen svensk YouTube-text än. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 Inga ljud med krediträtt hittades i ljudlistan. Kontrollera mot slutfilmen.
 
@@ -22,21 +22,20 @@ Der Hase macht ein Picknick, aber der Korb ist ja leer! Lieber Malstift, hilfst 
 Ein gezeichnetes Lernvideo für kleine Kinder von etwa 1 bis 3 Jahren, mit kurzen Sätzen, vielen Wiederholungen und Zeit zum Raten. Zum Mitmachen: Was malt der Malstift? Welche Farbe bekommt es? Rot, Gelb, Grün, Orange, Blau, Rosa, Lila, Braun und Weiß.
 
 0:00 Hallo, kleiner Hase! Der Korb ist leer
-[rad 06] Was wird das wohl? Ein Apfel!
-[rad 08] Rot: der Apfel
-[rad 13] Eine blaue Banane?
-[rad 17] Gelb: die Banane
-[rad 20] Ist das ein Ball?
-[rad 24] Grün: der Frosch
-[rad 29] Orange: die Karotte
-[rad 34] Blau: die Beeren
-[rad 38] Rosa: das Eis
-[rad 43] Lila: die Weintrauben
-[rad 47] Braun: der Teddy
-[rad 53] Weiß: das Ei
-[rad 57] Jetzt gibt es Picknick!
-[rad 67] Alle Farben: ein Regenbogen!
-[rad 74] Tschüss, kleiner Hase! Bis bald!
+0:38 Was wird das wohl? Ein roter Apfel!
+1:11 Eine blaue Banane?
+1:29 Gelb: die Banane
+1:43 Ist das ein Ball?
+2:03 Grün: der Frosch
+2:33 Orange: die Karotte
+3:05 Blau: die Beeren
+3:26 Rosa: das Eis
+3:50 Lila: die Weintrauben
+4:30 Braun: der Teddy
+5:07 Weiß: das Ei
+5:23 Jetzt gibt es Picknick!
+6:04 Alle Farben: ein Regenbogen!
+6:35 Tschüss, kleiner Hase! Bis bald!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

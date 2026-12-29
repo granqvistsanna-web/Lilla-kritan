@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 078 Der Fuchs und der Regenschirm
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-078-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Herbstgeschichte / Unterm Regenschirm". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-078-de.mp4` (färdig 2026-12-28, 5:35). Miniatyr: `thumbnail/flow/miniatyr-bok-de.png`, miniatyrtext: "Herbstgeschichte / Unterm Regenschirm". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 ## Titel
 
@@ -20,23 +20,23 @@ Das Buch geht auf, und im Buch ist Herbst! Der Fuchs geht spazieren. Tropf, trop
 Ein gezeichnetes Pop-up-Bilderbuch über den Herbst und den Regen, für kleine Kinder von etwa 1 bis 3 Jahren, mit kurzen Sätzen, vielen Wiederholungen und Zeit zum Schauen. Zum Mitmachen: Was tropft denn da? Was malt der Malstift? Wer ist unter dem Blatt? Wir zählen die drei Freunde in der Hütte und sagen die Farben vom Regenbogen: Rot, Gelb, Grün und Blau.
 
 0:00 Ein Buch! Im Buch ist Herbst
-[rad 04] Hallo, kleiner Fuchs!
-[rad 06] Tropf, tropf! Es regnet
-[rad 08] Oje, die Ohren sind ganz nass
-[rad 10] Der Malstift malt einen Regenschirm
-[rad 13] Tropf, tropf auf den Schirm
-[rad 15a] Ein Blatt mit kleinen Füßen!
-[rad 17] Hallo, kleine Maus!
-[rad 22b] Hallo, kleiner Igel!
-[rad 27a] Huch! Die Stacheln piksen
-[rad 30] Der Schwanz guckt raus
-[rad 33] Der Malstift malt eine Blätterhütte
-[rad 36] Rein in die Hütte!
-[rad 41] Eins, zwei, drei Freunde
-[rad 43] Tropf, tropf aufs Dach, und dann ist es still
-[rad 45] Der Regen hat aufgehört
-[rad 47a] Ein Regenbogen: Rot, Gelb, Grün und Blau
-[rad 53] Tschüss, kleiner Fuchs! Bis bald!
+0:16 Hallo, kleiner Fuchs!
+0:27 Tropf, tropf! Es regnet
+0:40 Oje, die Ohren sind ganz nass
+0:52 Der Malstift malt einen Regenschirm
+1:11 Tropf, tropf auf den Schirm
+1:23 Ein Blatt mit kleinen Füßen!
+1:36 Hallo, kleine Maus!
+2:01 Hallo, kleiner Igel!
+2:26 Huch! Die Stacheln piksen
+2:45 Der Schwanz guckt raus
+3:03 Der Malstift malt eine Blätterhütte
+3:21 Rein in die Hütte!
+3:49 Eins, zwei, drei Freunde
+4:01 Tropf, tropf aufs Dach, und dann ist es still
+4:17 Der Regen hat aufgehört
+4:28 Ein Regenbogen: Rot, Gelb, Grün und Blau
+5:02 Tschüss, kleiner Fuchs! Bis bald!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

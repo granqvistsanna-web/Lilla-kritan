@@ -1,4 +1,4 @@
-v01  [happy] Das ist der Buchstabe V!
+v01  [warm] Schau mal! Das ist der Buchstabe V!
 v02  [happy] Hallo, V!
 v03  [happy] Ein Vogel!
 v04  [happy] Vogel fängt mit V an!

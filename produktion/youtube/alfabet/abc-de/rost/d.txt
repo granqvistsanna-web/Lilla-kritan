@@ -1,4 +1,4 @@
-d01  [happy] Das ist der Buchstabe D!
+d01  [warm] Schau mal! Das ist der Buchstabe D!
 d02  [happy] Hallo, D!
 d03  [happy] Ein Dino!
 d04  [happy] Dino fängt mit D an!

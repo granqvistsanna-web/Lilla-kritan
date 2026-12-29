@@ -1,4 +1,4 @@
-f01  [happy] Das ist der Buchstabe F!
+f01  [warm] Schau mal! Das ist der Buchstabe F!
 f02  [happy] Hallo, F!
 f03  [happy] Ein Flugzeug!
 f04  [happy] Flugzeug fängt mit F an!

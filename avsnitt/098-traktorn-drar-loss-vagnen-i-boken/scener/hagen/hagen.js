@@ -352,4 +352,8 @@ window.LJUD = window.LJUD.filter(c => c.vol > 0);   // mattan är en mp3 och lig
 // ?en: samma bild vid omräknade tider, så att hästen, traktorn och kaninen följer Shannys ord ("it's out!" när hjulet lossnar)
 // ordet när vagnen lossnar (rad 17): "loss" 1,85 på svenska, "out", "raus" och "udało się" på de andra (whisper + silencedetect)
 if (EN_L) { const ORD = { '17-dra-dra-loss': [[1.85, { en: 1.7, de: 1.82, pl: 2.11 }[SPR]]] };
-  engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; return n && EN_L[n] && { sv: EN_L[n][0], en: EN_L[n][1], fil: f, ord: ORD[n] }; }); }
+  engelska(f => { const n = f.match(/roster\/.*\/(.+)\.m4a$/)?.[1]; return n && EN_L[n] && { sv: EN_L[n][0], en: EN_L[n][1], fil: f, ord: ORD[n] }; });
+  // tyska och polska: hästens mhm (1,7 s) väntar tills repliken är slut, eller sänks om det inte finns plats före nästa replik (det dolde "Wagen" i 04e, 2026-12-29)
+  if (SPR !== 'en') { const R = window.LJUD.map(c => ({ t: c.t, n: c.fil.match(/roster\/.*\/(.+)\.m4a$/)?.[1] })).filter(r => EN_L[r.n]).map(r => [r.t, r.t + EN_L[r.n][1]]);
+    window.LJUD = window.LJUD.map(c => { const r = /hast-mhm/.test(c.fil) && R.find(([a, b]) => c.t >= a && c.t < b); if (!r) return c;
+      return R.some(([a]) => a > c.t && a < r[1] + 1.8) ? { ...c, vol: c.vol * 0.4 } : { ...c, t: r[1] + 0.1 }; }); } }

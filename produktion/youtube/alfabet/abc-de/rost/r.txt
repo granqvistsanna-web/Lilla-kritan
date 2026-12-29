@@ -1,4 +1,4 @@
-r01  [happy] Das ist der Buchstabe R!
+r01  [warm] Schau mal! Das ist der Buchstabe R!
 r02  [happy] Hallo, R!
 r03  [happy] Ein Roboter!
 r04  [happy] Roboter fängt mit R an!

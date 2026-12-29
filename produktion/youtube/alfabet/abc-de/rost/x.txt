@@ -1,4 +1,4 @@
-x01  [happy] Das ist der Buchstabe X!
+x01  [warm] Schau mal! Das ist der Buchstabe X!
 x02  [curious] Das X sieht aus wie ein Kreuz!
 x03  [happy] Hallo, X!
 x04  [happy] Ein Taxi!

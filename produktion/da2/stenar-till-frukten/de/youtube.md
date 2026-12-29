@@ -1,10 +1,10 @@
 # YouTube (tyska) – Dinoland 1 Der Dino will Früchte
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: inte färdig 2026-12-24, fyll i fil och längd. Miniatyr: `thumbnail/miniatyr-dinoland-de.png`, miniatyrtext: "Dinoland / Der Dino will Früchte". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4` (färdig 2026-12-29, 3:55). Miniatyr: `thumbnail/miniatyr-dinoland-de.png`, miniatyrtext: "Dinoland / Der Dino will Früchte". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Samma ljud som i den svenska filmen.
 
@@ -24,17 +24,16 @@ Wir zählen die Steine zusammen: eins, zwei, drei! Kommt der rosa Dino jetzt ran
 Eine kleine Geschichte für kleine Kinder: Es geht ums Weiterprobieren, Helfen und Teilen.
 
 0:00 Schau mal! Rote Früchte!
-[rad m04b] Der Dino schubst den Baum
-[rad m05] Oh, eine Libelle!
-[rad m07] Der Malstift malt einen Stein
-[rad m11] Ein größerer Stein und ein riesengroßer
-[rad m15] Eins, zwei, drei! Mmm, lecker!
-[rad l19] Da kommt der kleine Dino!
-[rad p04] Der rosa Dino teilt
-[rad n16] Kann der kleine Dino das auch?
-[rad q01] Der Malstift malt noch mehr Steine
-[rad r01] Wir zählen bis sechs
-[rad n13] Beide ganz oben!
+0:36 Der Dino schubst den Baum
+1:00 Der Malstift malt einen Stein
+1:22 Ein größerer Stein und ein riesengroßer
+1:37 Eins, zwei, drei! Mmm, lecker!
+2:03 Da kommt der kleine Dino!
+2:17 Der rosa Dino teilt
+2:36 Kann der kleine Dino das auch?
+3:04 Der Malstift malt noch mehr Steine
+3:17 Wir zählen bis sechs
+3:32 Beide ganz oben!
 
 Dinoland ist eine neue Serie von Kleine Kreide, mit Dinos, dem Malstift und kleinen Abenteuern.
 

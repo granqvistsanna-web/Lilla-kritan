@@ -1,4 +1,4 @@
-s01  [happy] Das ist der Buchstabe S!
+s01  [warm] Schau mal! Das ist der Buchstabe S!
 s02  [happy] Hallo, S!
 s03  [happy] Ein Seehund!
 s04  [happy] Seehund fängt mit S an!

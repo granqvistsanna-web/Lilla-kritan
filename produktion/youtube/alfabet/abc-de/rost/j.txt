@@ -1,4 +1,4 @@
-j01  [happy] Das ist der Buchstabe J!
+j01  [warm] Schau mal! Das ist der Buchstabe J!
 j02  [happy] Hallo, J!
 j03  [happy] Ein Junge!
 j04  [happy] Junge fängt mit J an!

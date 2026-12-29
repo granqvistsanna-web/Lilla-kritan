@@ -3,9 +3,10 @@
 # ljudet i samma kedja som rendera-hel.sh, prenumerera-kortet på språket (+10 dB), Dinolands intro Flygturen över det gamla (../intro/pa-forhandsvisning.sh) och qa-film. Den svenska filmen rörs inte.
 #   bash verktyg/rendera-plats.sh bash produktion/da2/stenar-till-frukten/rendera-sprak.sh en [ljud]     (ljud: bara nytt ljud och ny hopsättning, delarna finns)
 #   VOL: ljudet före begränsaren, så att filmen hamnar på −14,8 LUFS som den svenska (6.7 för Shanny; svenska 9)
+#   Bilden har de 16 nya ansiktsuttrycken (&uttryck), som svenska och engelska filmen sedan 26/12 (tillagt 29/12).
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-L=$1; SCEN=produktion/da2/stenar-till-frukten; F='film=hel&lang&kritig'; T=$SCEN/kritig/delar-$L; UT=$SCEN/kritig/dinoland-stenar-till-frukten-$L.mp4; mkdir -p $T
+L=$1; SCEN=produktion/da2/stenar-till-frukten; F='film=hel&lang&kritig&uttryck'; T=$SCEN/kritig/delar-$L; UT=$SCEN/kritig/dinoland-stenar-till-frukten-$L.mp4; mkdir -p $T
 KORT=produktion/da2/outro/prenumerera-dinoland-$L.mp4; [ -f $KORT ]
 R() { node produktion/three-rum/render.mjs $SCEN --$L --fraga "$F" "$@"; }
 # kortet börjar vid svenska 223,0 s (0,6 s svart efter kritringen)

@@ -1,4 +1,4 @@
-p01  [happy] Das ist der Buchstabe P!
+p01  [warm] Schau mal! Das ist der Buchstabe P!
 p02  [happy] Hallo, P!
 p03  [happy] Ein Panda!
 p04  [happy] Panda fängt mit P an!

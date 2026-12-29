@@ -1,4 +1,4 @@
-k01  [happy] Das ist der Buchstabe K!
+k01  [warm] Schau mal! Das ist der Buchstabe K!
 k02  [happy] Hallo, K!
 k03  [happy] Ein Kaninchen!
 k04  [happy] Kaninchen fängt mit K an!

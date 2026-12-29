@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 078 Lisek i parasol
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-078-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj jesień / Lisek i parasol". Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-078-pl.mp4` (färdig 2026-12-28, 5:22). Miniatyr: `thumbnail/flow/miniatyr-bok-pl.png`, miniatyrtext: "Poznaj jesień / Lisek i parasol". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `pl/rost.txt`. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 ## Titel
 
@@ -20,23 +20,23 @@ Książeczka się otwiera, a w niej jest jesień! Lisek idzie na spacer. Kap, ka
 Rysowana książeczka pop-up dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: co tak kapie? Co rysuje kredka? Kto jest pod listkiem? Liczymy przyjaciół w domku: jeden, dwa, trzy. I nazywamy kolory tęczy: czerwony, żółty, zielony i niebieski.
 
 0:00 Książeczka! W książeczce jest jesień
-[rad 04] Cześć, lisku!
-[rad 06] Kap, kap! Pada deszczyk
-[rad 08] Oj, uszka całe mokre
-[rad 10] Kredka rysuje parasol
-[rad 13] Kap, kap na parasol
-[rad 15a] Listek na nóżkach!
-[rad 17] Cześć, myszko!
-[rad 22b] Cześć, jeżyku!
-[rad 27a] Oj! Kolce kłują
-[rad 30] Ogonek się nie mieści
-[rad 33] Kredka rysuje domek z liści
-[rad 36] Wchodzimy do domku
-[rad 41] Jeden, dwa, trzy: troje przyjaciół
-[rad 43] Kap, kap na daszek, a potem cicho
-[rad 45] Deszczyk przestał padać
-[rad 47a] Tęcza: czerwony, żółty, zielony i niebieski
-[rad 53] Pa, pa, lisku! Do zobaczenia!
+0:17 Cześć, lisku!
+0:27 Kap, kap! Pada deszczyk
+0:39 Oj, uszka całe mokre
+0:49 Kredka rysuje parasol
+1:07 Kap, kap na parasol
+1:18 Listek na nóżkach!
+1:30 Cześć, myszko!
+1:55 Cześć, jeżyku!
+2:18 Oj! Kolce kłują
+2:36 Ogonek się nie mieści
+2:53 Kredka rysuje domek z liści
+3:11 Wchodzimy do domku
+3:38 Jeden, dwa, trzy: troje przyjaciół
+3:50 Kap, kap na daszek, a potem cicho
+4:05 Deszczyk przestał padać
+4:16 Tęcza: czerwony, żółty, zielony i niebieski
+4:50 Pa, pa, lisku! Do zobaczenia!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

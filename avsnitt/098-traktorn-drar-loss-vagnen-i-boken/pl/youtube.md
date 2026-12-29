@@ -1,10 +1,10 @@
 # YouTube (polska) – Avsnitt 098 Traktor pomaga konikowi
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-098-pl.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: **saknas**, det finns ingen hjältebild än. Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-098-pl.mp4` (färdig 2026-12-28, 2:21). Miniatyr: **saknas på språket** (hjältebilden `thumbnail/miniatyr-utan-text.png` finns). Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur `pl/rost.txt` och manuset, för avsnittet har ingen svensk YouTube-text än. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`pl/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Tagen ur ljudlistan, kontrollera mot slutfilmen.
 
@@ -22,16 +22,14 @@ Zobacz, jaka ładna dróżka na wsi! Konik ciągnie cały wóz jabłek. Ojej, ko
 Rysowana bajka dla małych dzieci w wieku około 1–3 lat: krótkie zdania, dużo powtórzeń i czas, żeby wszystkiemu się przyjrzeć. Do wspólnej zabawy: kto robi pyr, pyr, pyr? Gdzie jest jabłko? I ciągniemy razem: ciągniemy, ciągniemy!
 
 0:00 Ładna dróżka na wsi
-[rad 03] Cześć, koniku!
-[rad 05] Koło utknęło w błocie
-[rad 08] Kto tak robi: pyr, pyr, pyr?
-[rad 10] Traktor! I króliczek
-[rad 13] Bierzemy linę!
-[rad 16] Ciągniemy, ciągniemy… udało się!
-[rad 18] Błoto na nosku!
-[rad 04b] Gdzie jest jabłko?
-[rad 22] Dziękujemy, traktorku!
-[rad 27] Pa, pa, króliczku! Do zobaczenia!
+0:17 Koło utknęło w błocie
+0:31 Słyszysz?
+0:41 Traktor! I króliczek
+0:53 Bierzemy linę!
+1:07 Ciągniemy, ciągniemy… udało się!
+1:20 Ups! Spadło jabłko!
+1:40 Dziękujemy, traktorku!
+2:00 Robimy pa, pa!
 
 Mała Kredka: rysowane bajki dla małych dzieci. Jedna rzecz naraz i dużo powtórzeń.
 

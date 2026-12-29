@@ -1,4 +1,4 @@
-c01  [happy] Das ist der Buchstabe C!
+c01  [warm] Schau mal! Das ist der Buchstabe C!
 c02  [happy] Hallo, C!
 c03  [happy] Ein Clown!
 c04  [happy] Clown fängt mit C an!

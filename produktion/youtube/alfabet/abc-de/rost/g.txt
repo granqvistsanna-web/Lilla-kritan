@@ -1,4 +1,4 @@
-g01  [happy] Das ist der Buchstabe G!
+g01  [warm] Schau mal! Das ist der Buchstabe G!
 g02  [happy] Hallo, G!
 g03  [happy] Eine Giraffe!
 g04  [happy] Giraffe fängt mit G an!

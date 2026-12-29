@@ -1,4 +1,4 @@
-a01  [happy] Das ist der Buchstabe A!
+a01  [warm] Schau mal! Das ist der Buchstabe A!
 a02  [happy] Hallo, A!
 a03  [happy] Ein Affe!
 a04  [happy] Affe fängt mit A an!

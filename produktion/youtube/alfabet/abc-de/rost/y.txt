@@ -1,4 +1,4 @@
-y01  [happy] Das ist der Buchstabe Y!
+y01  [warm] Schau mal! Das ist der Buchstabe Y!
 y02  [happy] Hallo, Y!
 y03  [happy] Ein Leopard!
 y04  [warm] Hallo, kleiner Leopard!

@@ -10,8 +10,8 @@ p-vad-blir  [curious] Was wird das wohl?
 n-busiga  [laughs] Haha! So ein frecher Malstift!
 p-engang  [happy] Wir versuchen es noch mal!
 n-tack  [happy] Danke, lieber Malstift!
-p-nuleker  [happy] Jetzt spielen wir mit den Klötzen!
+p-nuleker  [happy] Jetzt spielen wir mit den Bausteinen!
 n-titta-noga-1  [curious] Schau genau hin!
-n-vad-gor-kritan  [surprised] Huch! Was macht der Malstift denn da?
+n-vad-gor-kritan  [surprised] Huch! Was macht denn der Malstift da?
 p-nu-dansar  [happy] Jetzt wird getanzt!
 p-hej-da-slut  [warm] Tschüss! Bis bald!

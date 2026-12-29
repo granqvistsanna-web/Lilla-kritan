@@ -17,9 +17,9 @@ p-vad-blir|c|Was wird das wohl?|Vad blir det?
 n-busiga|l|Haha! So ein frecher Malstift!|Ha ha! Vilken busig krita!
 p-engang|h|Wir versuchen es noch mal!|Vi försöker en gång till!
 n-tack|h|Danke, lieber Malstift!|Tack, kära kritan!
-p-nuleker|h|Jetzt spielen wir mit den Klötzen!|Nu leker vi med klossarna!
+p-nuleker|h|Jetzt spielen wir mit den Bausteinen!|Nu leker vi med klossarna!
 n-titta-noga-1|c|Schau genau hin!|Titta noga!
-n-vad-gor-kritan|s|Huch! Was macht der Malstift denn da?|Oj! Vad gör kritan där?
+n-vad-gor-kritan|s|Huch! Was macht denn der Malstift da?|Oj! Vad gör kritan där?
 p-nu-dansar|h|Jetzt wird getanzt!|Nu blir det dans!
 p-hej-da-slut|w|Tschüss! Bis bald!|Hej då! Vi ses snart!'''
 M = 'lieber Malstift'
@@ -214,7 +214,7 @@ def rader(b):
         if x == '=': return g('n-tack')
         a, sv = x.split('|'); e(a[0], gross(a[2:]), sv)
     svh = h[2]
-    g('p-hej-hej'); g('p-kritan-ritar'); e('h', f'Das ist der Buchstabe {N}!', f'Det här är bokstaven {N}!')
+    g('p-hej-hej'); g('p-kritan-ritar'); e('w', f'Schau mal! Das ist der Buchstabe {N}!', f'Titta! Det här är bokstaven {N}!')
     if L == 'X': e('c', 'Das X sieht aus wie ein Kreuz!', 'X ser ut som ett kryss!')
     e('h', f'Hallo, {N}!', f'Hej, {N}!'); g('n-ska-vi-leka'); g('n-ja-vad-kul'); g('n-vad-ritar-nu'); g('p-hmm'); g('p-vem')
     e('h', ein(h) + '!', gross(svh) + '!')

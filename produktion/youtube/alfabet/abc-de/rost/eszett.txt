@@ -1,4 +1,4 @@
-eszett01  [happy] Das ist der Buchstabe Eszett!
+eszett01  [warm] Schau mal! Das ist der Buchstabe Eszett!
 eszett02  [happy] Hallo, Eszett!
 eszett03  [happy] Ein Strauß!
 eszett04  [happy] Strauß hat ein Eszett!

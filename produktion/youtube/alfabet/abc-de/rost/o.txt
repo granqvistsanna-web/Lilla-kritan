@@ -1,4 +1,4 @@
-o01  [happy] Das ist der Buchstabe O!
+o01  [warm] Schau mal! Das ist der Buchstabe O!
 o02  [happy] Hallo, O!
 o03  [happy] Ein Otter!
 o04  [happy] Otter fängt mit O an!

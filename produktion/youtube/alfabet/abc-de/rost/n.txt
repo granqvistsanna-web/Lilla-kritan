@@ -1,4 +1,4 @@
-n01  [happy] Das ist der Buchstabe N!
+n01  [warm] Schau mal! Das ist der Buchstabe N!
 n02  [happy] Hallo, N!
 n03  [happy] Ein Nashorn!
 n04  [happy] Nashorn fängt mit N an!

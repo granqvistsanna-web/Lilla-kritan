@@ -1,4 +1,4 @@
-h01  [happy] Das ist der Buchstabe H!
+h01  [warm] Schau mal! Das ist der Buchstabe H!
 h02  [happy] Hallo, H!
 h03  [happy] Ein Hund!
 h04  [happy] Hund fängt mit H an!

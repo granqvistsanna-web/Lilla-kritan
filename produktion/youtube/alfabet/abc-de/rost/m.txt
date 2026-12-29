@@ -1,4 +1,4 @@
-m01  [happy] Das ist der Buchstabe M!
+m01  [warm] Schau mal! Das ist der Buchstabe M!
 m02  [happy] Hallo, M!
 m03  [happy] Eine Maus!
 m04  [happy] Maus fängt mit M an!

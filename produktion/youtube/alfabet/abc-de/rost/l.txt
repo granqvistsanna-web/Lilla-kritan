@@ -1,4 +1,4 @@
-l01  [happy] Das ist der Buchstabe L!
+l01  [warm] Schau mal! Das ist der Buchstabe L!
 l02  [happy] Hallo, L!
 l03  [happy] Ein Lamm!
 l04  [happy] Lamm fängt mit L an!

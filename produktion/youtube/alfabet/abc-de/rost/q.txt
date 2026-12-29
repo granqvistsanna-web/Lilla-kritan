@@ -1,4 +1,4 @@
-q01  [happy] Das ist der Buchstabe Q!
+q01  [warm] Schau mal! Das ist der Buchstabe Q!
 q02  [happy] Hallo, Q!
 q03  [happy] Ein Quokka!
 q04  [happy] Quokka fängt mit Q an!

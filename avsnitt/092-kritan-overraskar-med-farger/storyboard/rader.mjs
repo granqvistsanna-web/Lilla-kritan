@@ -11,7 +11,7 @@ const pa = l => globalThis.process?.env[l.toUpperCase()] === '1' || new URLSearc
 export const SPRAK = ['en', 'de', 'pl'].find(pa) ?? null;
 export const ROSTMAPP = SPRAK ? `kritan-overraskar-med-farger-${SPRAK}` : 'kritan-overraskar-med-farger-v2';
 // orden som bilden väntar på, s in i ljudfilen: 38 = de två kulorna, 43 = två och tre. null = mäts när rösten är inspelad (2026-12-28)
-const ORDTID = SPRAK ? { en: null, de: null, pl: null }[SPRAK] : { kula: [1.8, 3.0], ring: [0.75, 1.5] };
+const ORDTID = SPRAK ? { en: { kula: [2.62, 4.08], ring: [1.36, 2.1] }, de: { kula: [2.57, 3.84], ring: [1.06, 1.89] }, pl: { kula: [2.0, 3.79], ring: [1.28, 2.19] } }[SPRAK] : { kula: [1.8, 3.0], ring: [0.75, 1.5] };
 if (!ORDTID) throw new Error(`092: ordtiderna för ${SPRAK} saknas (ORDTID i storyboard/rader.mjs)`);
 const ROST_SV = [
   ['01-hej-kaninen', 4.00, 'Hej! Titta, där är kaninen. Hej, kaninen!'],

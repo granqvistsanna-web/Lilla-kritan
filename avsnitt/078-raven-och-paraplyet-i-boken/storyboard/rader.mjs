@@ -91,9 +91,10 @@ export const GLES = 1.0, GISS = 3.0, SVAR = 1.0;   // luften i radens slut, giss
 const START = { vy: 'bord', parm: 0, kort: 0, fig: null, gra: 0, regn: 0, sol: true, bage: 0, para: null, koja: false, mus: null, ig: null, lov: null, droppar: null, kontur: null, siffra: null, glimt: null };
 const ENG = { droppar: null, siffra: null, glimt: null };   // gäller bara sin rad
 const ORDLJUD = { 41: x => 1.0 + ORD.tal[[1.0, 1.45, 2.4].indexOf(x)], 49: x => x };   // ljuden på orden: egna tider
+const TIDIGARE = { 15: 0.68, 39: 0.78 };   // tyska: "Oh!" och "Hm…" låg i raden före, nu först i 15a och 39a. Bara rösten börjar tidigare, bilden och allt annat ligger kvar (2026-12-29)
 function R(id, plats, rep, svans, bild, s = {}, ljud = []) {
   let t = 0, ts = 0; KARTA[id] = [];
-  const malin = rep.map(([n, fore]) => { t += fore; ts += fore; const m = [n, +t.toFixed(2)]; KARTA[id].push([ts, ts + LSV(n), t, t + L(n)]); t += L(n); ts += LSV(n); return m; });
+  const malin = rep.map(([n, fore]) => { t += fore; ts += fore; const m = [n, +(t - (DE ? TIDIGARE[n] ?? 0 : 0)).toFixed(2)]; KARTA[id].push([ts, ts + LSV(n), t, t + L(n)]); t += L(n); ts += LSV(n); return m; });
   if (EN) ljud = ljud.map(([f, x, v, o]) => [f, +(ORDLJUD[id]?.(x) ?? TID(id, x)).toFixed(2), +((v ?? 0.5) * (EN_VOL[f] ?? 1)).toFixed(3), ...(o ? [{ ...o, langd: +(TID(id, x + o.langd) - TID(id, x)).toFixed(2) }] : [])]);
   const enPaus = rep.some(([n]) => L(n) < LSV(n)) ? 0.6 : 0;   // extra luft bara där rösten är kortare än Malin (som 069)
   return { id, plats, bild, malin, ljud, ljudtext: ljud.map(l => l[0].split('/').pop()).filter((x, i, a) => a.indexOf(x) === i).join(', ') || '–', d: +(t + svans).toFixed(2), s: { ...ENG, ...s }, enPaus };

@@ -1,4 +1,4 @@
-z01  [happy] Das ist der Buchstabe Z!
+z01  [warm] Schau mal! Das ist der Buchstabe Z!
 z02  [happy] Hallo, Z!
 z03  [happy] Ein Zebra!
 z04  [happy] Zebra fängt mit Z an!

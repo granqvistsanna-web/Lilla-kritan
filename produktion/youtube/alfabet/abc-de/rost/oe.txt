@@ -1,4 +1,4 @@
-oe01  [happy] Das ist der Buchstabe Ö!
+oe01  [warm] Schau mal! Das ist der Buchstabe Ö!
 oe02  [happy] Hallo, Ö!
 oe03  [happy] Ein Löwe!
 oe04  [happy] Löwe hat ein Ö!

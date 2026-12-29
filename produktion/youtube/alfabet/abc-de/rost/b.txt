@@ -1,4 +1,4 @@
-b01  [happy] Das ist der Buchstabe B!
+b01  [warm] Schau mal! Das ist der Buchstabe B!
 b02  [happy] Hallo, B!
 b03  [happy] Ein Bär!
 b04  [happy] Bär fängt mit B an!

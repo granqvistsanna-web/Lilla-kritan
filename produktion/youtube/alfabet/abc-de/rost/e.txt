@@ -1,4 +1,4 @@
-e01  [happy] Das ist der Buchstabe E!
+e01  [warm] Schau mal! Das ist der Buchstabe E!
 e02  [happy] Hallo, E!
 e03  [happy] Ein Elefant!
 e04  [happy] Elefant fängt mit E an!

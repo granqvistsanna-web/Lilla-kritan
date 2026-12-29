@@ -1,4 +1,4 @@
-t01  [happy] Das ist der Buchstabe T!
+t01  [warm] Schau mal! Das ist der Buchstabe T!
 t02  [happy] Hallo, T!
 t03  [happy] Ein Teddy!
 t04  [happy] Teddy fängt mit T an!

@@ -1,4 +1,4 @@
-p-bokstaven-h  [happy] Das ist der Buchstabe H!
+p-bokstaven-h  [warm] Schau mal! Das ist der Buchstabe H!
 n-hej-h  [happy] Hallo, H!
 p-hund  [happy] Ein Hund!
 p-hund-h  [happy] Hund fängt mit H an!
