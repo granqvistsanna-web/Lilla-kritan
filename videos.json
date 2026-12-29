@@ -25731,11 +25731,11 @@
   "file": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning.mp4"
  },
  "ABC-v4": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-v4-1227-2213.mp4",
-  "duration": 270.8,
-  "rendered": "2026-12-27 22:13 (textremsa i stället för röst, väntar på Malins repliker)",
-  "file": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-snabb.mp4",
-  "status": "pagar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-v4-1229-0244.mp4",
+  "duration": 273.4,
+  "rendered": "2026-12-29 02:44 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "file": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb.mp4",
+  "status": "granska",
   "name": "ABC väska V"
  },
  "098-miniatyr": {
