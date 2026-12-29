@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
-rendering 957 frames
-stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
-frames 96/957 (10%) 1.7s
-stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
-frames 192/957 (20%) 3.8s
-frames 288/957 (30%) 5.1s
-frames 383/957 (40%) 6.2s
-frames 479/957 (50%) 7.0s
-frames 575/957 (60%) 7.6s
-frames 670/957 (70%) 8.4s
-frames 766/957 (80%) 9.1s
-frames 862/957 (90%) 9.9s
-frames 957/957 (100%) 10.6s
-wrote film/oslo-skeppet-snabb.mp4 in 11.3s
-film/oslo-skeppet-snabb.mp4 frames 0..957 (0.00s..31.90s) 960x540 in 11.3s
+stoppet före: djurets högerkant i fönstret vid start -557 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -195 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1279 (ska vara < 0)
+rendering 1020 frames
+stoppet före: djurets högerkant i fönstret vid start -557 (ska vara < 0)
+frames 102/1020 (10%) 4.0s
+stoppet före: djurets högerkant i fönstret vid start -195 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1279 (ska vara < 0)
+frames 204/1020 (20%) 6.2s
+frames 306/1020 (30%) 7.9s
+frames 408/1020 (40%) 10.1s
+frames 510/1020 (50%) 12.9s
+frames 612/1020 (60%) 15.5s
+frames 714/1020 (70%) 16.4s
+frames 816/1020 (80%) 17.3s
+frames 918/1020 (90%) 18.2s
+frames 1020/1020 (100%) 19.4s
+wrote film/oslo-skeppet-snabb.mp4 in 21.7s
+film/oslo-skeppet-snabb.mp4 frames 0..1020 (0.00s..34.00s) 960x540 in 21.7s

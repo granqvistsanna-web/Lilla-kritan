@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
-rendering 1243 frames
-stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
-frames 125/1243 (10%) 1.7s
-stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
-frames 249/1243 (20%) 2.8s
-frames 373/1243 (30%) 3.7s
-frames 498/1243 (40%) 5.0s
-frames 622/1243 (50%) 7.5s
-frames 746/1243 (60%) 9.4s
-frames 871/1243 (70%) 10.6s
-frames 995/1243 (80%) 12.0s
-frames 1119/1243 (90%) 13.4s
-frames 1243/1243 (100%) 14.6s
-wrote film/oslo-hoppbacken-snabb.mp4 in 16.5s
-film/oslo-hoppbacken-snabb.mp4 frames 0..1243 (0.00s..41.43s) 960x540 in 16.5s
+stoppet före: djurets högerkant i fönstret vid start -557 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -195 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1279 (ska vara < 0)
+rendering 1303 frames
+stoppet före: djurets högerkant i fönstret vid start -557 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -195 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1279 (ska vara < 0)
+frames 131/1303 (10%) 2.9s
+frames 261/1303 (20%) 4.0s
+frames 391/1303 (30%) 4.9s
+frames 522/1303 (40%) 6.1s
+frames 652/1303 (50%) 7.1s
+frames 782/1303 (60%) 8.0s
+frames 913/1303 (70%) 8.9s
+frames 1043/1303 (80%) 9.8s
+frames 1173/1303 (90%) 11.4s
+frames 1303/1303 (100%) 13.1s
+wrote film/oslo-hoppbacken-snabb.mp4 in 14.3s
+film/oslo-hoppbacken-snabb.mp4 frames 0..1303 (0.00s..43.43s) 960x540 in 14.3s

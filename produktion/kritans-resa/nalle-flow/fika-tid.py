@@ -7,7 +7,9 @@ H=pathlib.Path(__file__).resolve().parent; p=sys.argv[1]; S=H.parent/'stopp/src'
 R={a:float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',(S/f'{p}_rader.rs').read_text())}
 k=(H/f'fika/src/{p}.rs').read_text(); m=(H/'fika/src/main.rs').read_text()
 K={}
-for a,b in re.findall(r'const (\w+): f64 = ([\w. +]+);',k): K[a]=sum(K[x] if x in K else float(x) for x in b.split(' + '))
+for a,b in re.findall(r'const (\w+): (?:f64|\[f64; \d\]) = ([\w. +\-\[\],]+);',k):          # tal och listor av tal, också "IN[1] - 0.15" (136)
+    try: K[a]=eval(b,{},K)
+    except Exception: pass
 vill,brum,aker=(R[x] for x in re.search(r'LANGD: \[f64; 3\] = \[(\w+), (\w+), (\w+)\]',k).groups())
 saker=re.findall(r'rit: ([\d.]+),.*?liv: Liv::(\w+), fraga: (\w+), namn: (\w+), fakta: (\w+)',k); assert len(saker)==3,saker
 def vantar(liv):      # hur länge saken rör sig innan Malin säger den sanna saken

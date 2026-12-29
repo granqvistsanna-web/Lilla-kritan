@@ -13,5 +13,5 @@ rad(20, 480, [('Domherren: vila, burrar upp sig, tittar ner', A / 'dockor/domher
 rad(520, 400, [('Bakgrunden', L / 'oslo.jpg'), P('Hoppbacken', 'backe'), P('Skrovet', 'skrov'), P('Seglet', 'segel'), P('Klippan', 'klippa')])
 rad(940, 380, [P('Rött hus', 'hus-rott'), P('Gult hus med våfflor', 'hus-gult'), P('Vitt hus', 'hus-vitt'), P('Stora granen', 'gran-stor'), P('Gran 2', 'gran-2'), P('Gran 3', 'gran-3'), P('Skogen', 'skog')])
 rad(1340, 420, [P('Grenen', 'gren'), P('Granriset', 'granris'), P('Höga drivan', 'driva-hog'), P('Låga drivan', 'driva-lag'), P('Bladen', 'blad'), P('Busken', 'buske'), P('Staketet', 'staket')])
-rad(1780, 440, [P('Våfflan', 'vafflan-fika'), P('Granen', 'granen-fika'), P('Fågelbordet', 'fagelbordet-fika'), P('Fatet till slutet', 'fat-vafflor')])
+rad(1780, 440, [P('Våfflan', 'vafflan-fika'), P('Tröjan', 'trojan-fika'), P('Skidorna', 'skidorna-fika'), P('Fatet till slutet', 'fat-vafflor')])
 W.save(A / 'kontaktark.jpg', quality=88)

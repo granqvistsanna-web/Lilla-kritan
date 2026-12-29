@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
-rendering 925 frames
-stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
-frames 93/925 (10%) 5.9s
-frames 185/925 (20%) 6.9s
-frames 278/925 (30%) 9.4s
-frames 370/925 (40%) 11.5s
-frames 463/925 (50%) 13.3s
-frames 555/925 (60%) 14.8s
-frames 648/925 (70%) 16.2s
-frames 740/925 (80%) 17.5s
-frames 833/925 (90%) 20.6s
-frames 925/925 (100%) 22.3s
-wrote film/oslo-radjuret-snabb.mp4 in 22.9s
-film/oslo-radjuret-snabb.mp4 frames 0..925 (0.00s..30.83s) 960x540 in 22.9s
+stoppet före: djurets högerkant i fönstret vid start -557 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -195 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1279 (ska vara < 0)
+rendering 997 frames
+stoppet före: djurets högerkant i fönstret vid start -557 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -195 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1279 (ska vara < 0)
+frames 100/997 (10%) 4.6s
+frames 200/997 (20%) 6.4s
+frames 300/997 (30%) 9.4s
+frames 399/997 (40%) 13.4s
+frames 499/997 (50%) 15.5s
+frames 599/997 (60%) 17.8s
+frames 698/997 (70%) 20.2s
+frames 798/997 (80%) 22.6s
+frames 898/997 (90%) 24.2s
+frames 997/997 (100%) 25.6s
+wrote film/oslo-radjuret-snabb.mp4 in 28.2s
+film/oslo-radjuret-snabb.mp4 frames 0..997 (0.00s..33.23s) 960x540 in 28.2s

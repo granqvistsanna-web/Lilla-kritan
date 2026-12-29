@@ -27,6 +27,9 @@ Listan visar vad manuset kräver. Djuren följer [`djurdocka-profil.md`](../../f
 | 18 | Haren på skidor (28/12) | tre lägen: hukar, flyger, jublar. Röd mössa, röda skidor, vit kant runt om | ✅ v2, klippt 28/12 (`klipp.py hare`) |
 | 19 | Rådjurets kropp, ny (28/12) | hel, rund bringa, så att halsen kan ligga bakom kroppen | ✅ v2, i dockarket 28/12 (`dockor/bygg.py radjur`) |
 | 20 | Våfflan i fikapausen, ny (28/12) | fem tydliga hjärtan med sylt i mitten. Byggd av hjärtat i arket till nr 10 | ✅ `klipp.py vaffla` |
+| 21 | Tröjan i fikapausen (28/12) | blå stickad tröja med stjärnmönster rakt framifrån. Klipps i kropp och två ärmar, så att den kan sträcka på sig | ✅ v2, klippt 28/12 (`klipp.py troja`) |
+| 22 | Skidorna i fikapausen (28/12) | ett par röda skidor i kors med bambustavar | ✅ v1, klippt 28/12 (`klipp.py skidor`) |
+| 23 | Gula huset med tomt fönster (28/12) | nr 2 med rummet innanför ifyllt, plats för kafékvinnan (126) och fatet | ✅ `klipp.py vaffelhus`, ingen ny bild |
 | 14 | Miniatyr | ett stort djur (rådjuret), nallen i bussfönstret | ☐ |
 
 ## Prompterna
@@ -175,4 +178,15 @@ Referens: `avsnitt/136-bussen-till-oslo/dockor/radjur/dockark.png`
 
 ```prompt
 Use the reference for the exact drawing style, the grey brown fur colour, the soft wax crayon texture, the flat colours, the thin darker brown crayon outline and the thin white sticker rim. Plain flat light green background. Draw exactly one single sticker, very large, in the middle of the picture, completely inside it: ONLY the body of the same cute cartoon roe deer puppet seen from the side, the chest at the LEFT and the back end at the RIGHT, for a cut-out puppet whose head, neck and legs are attached later. One smooth, compact, plump, softly rounded bean shape, about one and a half times as wide as it is high: a full, high, round chest at the left that bulges softly forward, a gently curved back, a round high rump at the right with one big round white patch, and a paler cream belly along the bottom that continues softly up the front of the chest. Completely closed and evenly rounded all the way around, the outline and the white rim unbroken everywhere. NO neck, NO head, NO legs, NO tail, no holes, no stumps, no flat or pointed left end, no other objects, no shadow, no text.
+```
+
+### kritans-resa-oslo-fika-2
+
+Referens: `avsnitt/136-bussen-till-oslo/lager/original/8-fika.jpeg`, 1:1
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes, two or three close tones per shape, gentle soft shading, subtle paper grain, completely matte. Plain flat light green background. Exactly one single thing for a toddler picture book, large, centred, completely inside the picture with space all around: one cosy thick hand knitted Norwegian winter sweater seen exactly straight from the front, laid out flat, perfectly symmetrical. Medium clear blue wool. Round ribbed cream collar. Across the shoulders and chest one wide cream band with a simple traditional pattern of three big eight-pointed snowflake stars in blue, edged by one row of small red diamonds. Two long, thick sleeves that hang down and out at the sides with a clear open gap of background between each sleeve and the body, one cream stripe on each sleeve and cream ribbed cuffs. Wide cream ribbed hem at the bottom. Softly visible knitted stitches, soft shadow in the folds under the arms, chunky and warm. Large simple shapes, easy to recognise. No person, no hanger, no buttons, no text, no letters, no logo, no ground, no shadow on the background, no white rim.
+```
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes, two or three close tones per shape, gentle soft shading, subtle paper grain, completely matte. Plain flat light green background. Exactly one single motif for a toddler picture book, large, centred, completely inside the picture with space all around: one pair of classic children's cross-country skis, crossed in a big upright X, seen from the front. Each ski is one long, wide, chunky flat board in clear warm red with one broad cream stripe along the middle, with a rounded, softly pointed tip that curls forward at the top and a straight flat end at the bottom, and one simple dark brown leather binding in the middle. Behind the skis two ski poles cross in the same point in a wider, lower X: each pole is one straight, thick, light brown bamboo stick with a dark brown handle and a small loop strap at the top and one round simple basket ring near the bottom tip. Everything is joined in the middle where it crosses, everywhere else there is clear open background between the parts. Perfectly balanced and nearly symmetrical, thick sturdy shapes, easy to recognise. No person, no boots, no snow, no text, no letters, no logo, no ground, no shadow on the background, no white rim.
 ```

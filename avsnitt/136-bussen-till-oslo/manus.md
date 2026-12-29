@@ -4,17 +4,15 @@
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, valet *fyra nya bussresor*, och *"Don't ask for approval, just go"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 24.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
-
-Nya fikasaker, godkända av Sanna 28/12: tröjan (33, 34, 54) och skidorna (36, 37, 55) i stället för granen och fågelbordet. `rost-*.txt` är redan ändrade (1941 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+**Förhandsvisning med Malins röst, 5 min 3 s, ligger under Att granska sedan 29/12** (`film/avsnitt-136-forhandsvisning.mp4`, halv storlek). Oslo med Malins röst. Bilden är den Sanna godkände (tröjan och skidorna är med), bara tiderna är omräknade efter rösten. Mixad om 29/12 med isens melodi. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 ## LÄGE 2026-12-27 (för en ny session)
 
 Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden fram till en förhandsvisning **utan röst** (Malins rader som text, som 132). Kortet på feedbacksidan står som `pagar` tills Malins röst ligger i filmen.
 
-**Rösten är inte inspelad och inte beställd.** `rost-*.txt` är klara, men inspelningen kostar krediter och kräver Sannas ja.
+**Rösten är inspelad och delad 29/12, och inlagd i filmen samma dag.** Sanna 29/12: *"Bilderna i 135 Rom, 136 Oslo och 137 Helsingfors är godkända, spela in Malins röst till dem och dela tagningarna"*.
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Backen har ett namn: Holmenkollen** (42), som tornet i 124 och berget i 132. Vid hej då och i återblicken heter den *hoppbacken*.
@@ -24,7 +22,7 @@ Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden
 - **Domherren är en hane**, för det röda är delen som syns först.
 - **Bussen är framme vid hoppbacken** med lamporna tända, samma backe som i stopp 4 och i introts ikon.
 - **Skymningen ligger kvar** från stopp 4 till slutet: himlen är rosa och lila, snön svagt lila, och lamporna lyser.
-- **Det snöar inte.** Snön rör sig där någon rör den: när domherren hoppar, när rådjuret krafsar, och från granen i fikapausen. Fallande flingor skulle ligga i vägen för lamporna och för nallens ansikte i bussfönstret.
+- **Det snöar inte.** Snön rör sig där någon rör den: när domherren hoppar, när rådjuret krafsar, och när skidorna susar i fikapausen. Fallande flingor skulle ligga i vägen för lamporna och för nallens ansikte i bussfönstret.
 
 **Vitt mot vitt:** marken är svagt blåvit och aldrig rent vit, så att den vita klistermärkeskanten syns (som 106). Domherren sitter framför mörkgröna granar, rådjuret går framför en skogsrad, skeppet ligger mot den mörkblå fjorden, och backen står mot himlen.
 
@@ -53,6 +51,9 @@ Sanna: *"lets review and improve this video bg and assets. more city feel of osl
 | 3:40 | någon som åker skidor, inget vatten | ny backe i skogen, inget vatten bakom. **Haren på skidor** åker, hoppar långt och landar när Malin säger 43 |
 | 0:22 | mjukare övergång när utsikten byts utanför bussfönstret | det är samma hus utanför rutan före, under och efter åkningen genom bussen. Förut byttes de mitt i. Spårvagnen glider in bakom nallen medan han vinkar |
 | 4:12 | våfflorna i kiosken med kafékvinnan | våfflorna står på disken i kiosken från Stockholm (129), med snö på taket. Kafékvinnan från Köpenhamn (126) vinkar bakom disken |
+| fikapausen | *"subjects are not specific to country"* | tröjan och skidorna i stället för granen och fågelbordet, med färdigare teckningar (18 och 21 streck). Tröjan sträcker på ärmarna, skidorna susar ut och kommer tillbaka |
+| 0:26 | maten säljs av en person | kafékvinnan står i det gula husets fönster bakom våfflorna, som förut stod ensamma |
+| 4:15 | tröjan och skidorna i återblicken | tröjan hänger på en torklina mellan två stolpar, skidorna står i snön |
 
 **Haren** sägs aldrig av Malin. Den kikar fram bakom granen vid rådjuret, hoppar i backen och är med i hejdå. Spårvagnen nämns inte heller.
 
@@ -63,7 +64,7 @@ Sanna: *"lets review and improve this video bg and assets. more city feel of osl
 | 1 · Manus | skrivet 2026-12-27, Sanna har inte läst det | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klart 27/12 utom miniatyren, Sanna har inte sett det | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte beställd | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad av maskin 29/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före och är flyttat till 27. Ingen människa har lyssnat. Omtagningar kräver ett nytt ja | `rost-*.txt`, `assets/ljud/roster/bussen-till-oslo/` |
 | 5 · Ljud | effekterna gjorda ur vårt bibliotek, inte lyssnade på. Domherrens vissling är tills vidare, söks på Openverse | [`ljud/README.md`](ljud/README.md) |
 | 6 · Förhandsvisning | utan röst, halv storlek, 27/12 | `film/avsnitt-136-forhandsvisning-text.mp4` |
 
@@ -77,12 +78,12 @@ Sanna: *"lets review and improve this video bg and assets. more city feel of osl
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på vägen vid fjorden, och hoppbacken) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | domherren, skeppet, rådjuret, hoppbacken |
-| **Fikapausens saker (3)** | våfflan (stadens fika), granen (vad som växer), fågelbordet (var djuren är) |
+| **Fikapausens saker (3)** | våfflan (maten), den stickade tröjan och skidorna (typiskt för landet, Sanna 28/12) |
 | **Stora ögonblicket** | det skymmer, och lamporna längs hoppbacken tänds en efter en, nerifrån och upp |
 | **Kärna** | Det finns värme i vintern: fjädrar, en varm våffla och ljus när det blir mörkt |
 | **Barnet övar på** | sju ord, rund och röd, randig, och att följa något nerifrån och upp |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan isens melodi A som i vinterresorna (`isen-badd-a-lang.m4a`, −15,9 dB, Sanna 2026-12-29) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 132 (se Delarna) |
 
@@ -192,12 +193,12 @@ Skeppet är tomt, utan åror. Drakhuvudet är snällt: rund nos, stängd mun, in
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | våfflan fylls i, gyllenbrun på ett blått fat | 30 *En våffla!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | ett hjärta lossnar och glider en bit ut. Lite ånga stiger, nallen fnissar | 0,6 s in: 31 *Våfflan är varm, och full av hjärtan!* | `nalle-fniss-4` (−2,7) |
-| **mörkrosa rullgardin**, kritan ritar granen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| granen fylls i, grön med lite snö | 33 *En gran!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| snön på en gren släpper och faller mjukt | 34 *Granen är grön hela vintern.* | snön, mjukt, `nalle-wow-2` (−8,6) |
-| **turkos rullgardin**, kritan ritar fågelbordet, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| fågelbordet fylls i | 36 *Ett fågelbord!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla domherren hoppar in under taket** och pickar frön | 37 *Här äter domherren frön.* | pick, visslingen (lågt) |
+| **mörkrosa rullgardin**, kritan ritar tröjan, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| tröjan fylls i, blå med stjärnmönster | 33 *En stickad tröja!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| tröjan sträcker på ärmarna, två gånger | 34 *Tröjan är varm och mjuk.* | `klad-sus`, `nalle-wow-2` (−8,6) |
+| **turkos rullgardin**, kritan ritar skidorna, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| skidorna fylls i, röda, med stavar | 36 *Ett par skidor!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **skidorna tar sats, susar ut till höger** och glider tillbaka, med snö efter sig | 37 *Med skidor åker man fort i snön.* | `is-glid-1`, `knarr-sno-1` |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -225,7 +226,9 @@ Mjukt varmt ljus runt varje lampa, inga strålar och inget blink. Kameran står 
 
 Utsidan i skymningen: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Domherren.* · 50 *Skeppet.* · 51 *Rådjuret.* · 52 *Hoppbacken.* · 53 *Våfflan.* · 54 *Granen.* · 55 *Och fågelbordet.*
+48 *Oj, vad mycket vi har sett!* · 49 *Domherren.* · 50 *Skeppet.* · 51 *Rådjuret.* · 52 *Hoppbacken.* · 53 *Våfflan.* · 54 *Tröjan.* · 55 *Och skidorna.*
+
+Tröjan hänger på en torklina, skidorna står i snön.
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -252,12 +255,11 @@ Kollade 2026-12-27 mot sidor på webben, om inget annat står.
 | Rad | Påstående | Källa |
 |---|---|---|
 | 01b | Oslo är en stor stad i Norge | Wikipedia: Norges huvudstad och största stad, drygt 700 000 invånare |
-| 05, 37 | domherrens hane är röd på bröstet och äter solrosfrön vid matplatser på vintern | Store norske leksikon (dompap) |
+| 05 | domherrens hane är röd på bröstet | Store norske leksikon (dompap) |
 | 07, 08 | fåglar burrar upp fjädrarna på vintern, och luften mellan dem håller dem varma | U.S. Fish & Wildlife Service, Audubon. Gäller småfåglar i allmänhet, ingen av sidorna nämner domherren |
 | 12–15 | skepp för länge sedan kunde ha drakhuvud och randigt segel | National Geographic och PBS (Nova): tyg i starka färger eller ränder, och drakhuvuden på en del skepp. Bara rester av segel är kvar, och inget helt drakskepp har hittats. Därför *kunde* |
 | 20, 21 | rådjur letar mat på marken under snön och äter blad, skott och gräs | Wikipedia (föda), Dagbladet/NTB (djup snö gör det svårt att hitta mat på marken, många rådjur vid Oslofjorden). **Själva krafsandet med klöven är inte belagt av en sida jag har läst** |
 | 31 | norska våfflor görs ofta i hjärtform och äts med sylt | Store norske leksikon (vaffel) |
-| 34 | granen är grön hela året | Wikipedia |
 | 41–45 | hoppbacken i Oslo ligger i Holmenkollen och är belyst på kvällen | Wikipedia (Holmenkollbakken) |
 
 ## Att göra
@@ -274,8 +276,8 @@ Kollade 2026-12-27 mot sidor på webben, om inget annat står.
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - Hoppbacken avslöjas inte före stopp 4. Den syns i introt, vid stopp 4 och i slutet. ✅
 - Domherren och rådjuret har inte varit med i någon annan resa eller i planens förslag (sökt 27/12). ✅
-- Fikapausens tre saker har glidit förbi utan namn: våfflorna i fönstret vid vägen in, granarna hela vägen, fågelbordet efter rådjuret. ✅
+- Våfflorna har glidit förbi före fikapausen. Tröjan och skidorna syns först där; haren åker på röda skidor vid stopp 4, efter gissningen. ✅
 - Inga människor, inga flaggor, inga fåglar på himlen, ingen text på husen. ✅
 - Malin efter handlingen: 07, 14, 20 och 31 kommer 0,6 s in, 44 en sekund in i ljuset. ✅
 - Namnen: domherren fem gånger med fikapausen (06, 07, 10, 37, 49), hoppbacken fyra (41, 46, 52, 56). ✅
-- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt domherren i granriset, skeppet bakom klippan, klöven i snön och den lilla domherren under fågelbordets tak.
+- **Inte kollat än:** allt i bild. Inget går genom något prövas på täta bilder när scenerna finns, särskilt domherren i granriset, skeppet bakom klippan och klöven i snön.
