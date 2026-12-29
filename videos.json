@@ -27176,5 +27176,13 @@
   "file": "avsnitt/062-sommaren-i-boken/shorts/02-ett-sandslott-staende.mp4",
   "status": "granska",
   "name": "Short 062-2: Ett sandslott"
+ },
+ "short-072-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-072-1-staende-1229-2042.mp4",
+  "duration": 20.9,
+  "rendered": "2026-12-29 20:42 (ny, stående helskärm, 21 s)",
+  "file": "avsnitt/072-kaninen-och-isen-i-boken/shorts/01-kaninen-halkar-staende.mp4",
+  "status": "granska",
+  "name": "Short 072-1: Kaninen halkar"
  }
 }
