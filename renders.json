@@ -1,5 +1,5 @@
 {
- "at": 1798508229,
+ "at": 1798508263,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798494634,
    "start": 1798506408,
    "slut": 1798506502,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/106-bussen-till-isen",
-   "vad": "render",
-   "koad": 1798504624,
-   "start": 1798505422,
-   "slut": 1798506024,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken",
    "vad": "render",
    "koad": 1798507724,
-   "start": 1798507724
+   "start": 1798507724,
+   "slut": 1798508262,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
