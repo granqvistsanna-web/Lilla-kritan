@@ -1,5 +1,5 @@
 {
- "at": 1798587582,
+ "at": 1798587587,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798587013
+   "koad": 1798587013,
+   "start": 1798587587
   },
   {
    "text": "okänt jobb",
