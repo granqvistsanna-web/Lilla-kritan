@@ -1,5 +1,5 @@
 {
- "at": 1798567353,
+ "at": 1798567460,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798563175,
    "start": 1798564650,
    "slut": 1798564760,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "kort bit",
-   "koad": 1798563929,
-   "start": 1798564020,
-   "slut": 1798564706,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798566709,
-   "start": 1798567130
+   "start": 1798567130,
+   "slut": 1798567459,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
