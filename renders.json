@@ -1,14 +1,6 @@
 {
- "at": 1798564989,
+ "at": 1798565094,
  "jobb": [
-  {
-   "text": "avsnitt/107-bussen-till-djungeln",
-   "vad": "render",
-   "koad": 1798557861,
-   "start": 1798558387,
-   "slut": 1798559034,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798564090,
-   "start": 1798564707
+   "start": 1798564707,
+   "slut": 1798565094,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
