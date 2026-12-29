@@ -1,5 +1,5 @@
 {
- "at": 1798506504,
+ "at": 1798506709,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798494634,
    "start": 1798506408,
    "slut": 1798506502,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798501633,
-   "start": 1798502552,
-   "slut": 1798502981,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798506502,
-   "start": 1798506502
+   "start": 1798506502,
+   "slut": 1798506709,
+   "kod": 0
   }
  ]
 }
