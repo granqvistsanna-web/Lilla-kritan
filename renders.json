@@ -1,5 +1,5 @@
 {
- "at": 1798533419,
+ "at": 1798533431,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "jamfor.py",
    "vad": "render",
-   "koad": 1798533280
+   "koad": 1798533280,
+   "start": 1798533431
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/k",
