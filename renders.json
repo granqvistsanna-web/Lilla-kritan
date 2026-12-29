@@ -1,5 +1,5 @@
 {
- "at": 1798539801,
+ "at": 1798539810,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "rutor.sh",
    "vad": "render",
-   "koad": 1798539492
+   "koad": 1798539492,
+   "start": 1798539809
   },
   {
    "text": "okänt jobb",
