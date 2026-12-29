@@ -26931,5 +26931,13 @@
   "status": "klar",
   "name": "104 Mit dem Bus in die Savanne (tyska)",
   "approved": 1798520952472
+ },
+ "104-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-pl-1229-0615.mp4",
+  "duration": 272.9,
+  "rendered": "2026-12-29 06:15 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-pl.mp4",
+  "status": "pagar",
+  "name": "104 Autobusem na sawannę (polska)"
  }
 }
