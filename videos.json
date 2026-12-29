@@ -25950,9 +25950,9 @@
   "name": "092 Kritan överraskar med färger: miniatyr, förslag"
  },
  "137": {
-  "duration": 291.8,
-  "rendered": "2026-12-28 10:16 (Ny förhandsvisning med text (ingen röst än). Rättat: stadsrad längs kajen 0:13, landskapet står still in genom fönstret 0:22, ungarna simmar bredvid mamman 0:38 (ny rad: Två ungar simmar bredvid!), utterns mun och tassar 1:45, marken glider in 1:59, husraden utan glipor 2:05, pirogens teckning 2:30, vatten under bryggan 3:08, rök från båten och mjukare övergång 3:29, pirogen i kiosken hos kafékvinnan 4:12, bryggan i vattnet 4:17.)",
-  "file": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning-text.mp4",
+  "duration": 305.0,
+  "rendered": "2026-12-29 09:54 (Helsingfors med Malins röst och den nya melodin (Stockholms). Nya bilder: bastun och bryggan i fikapausen och återblicken (Sanna har sett stillbilderna, inte filmen). Också nytt och inte sett: staden syns bakom vattnet i återblicken och vid slutet, och huset i första bilden har vanliga fönster i stället för bakverk utan försäljare. Ingen människa har lyssnat än.)",
+  "file": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
   "status": "granska",
   "stills": [
    {
@@ -25961,7 +25961,7 @@
    }
   ],
   "name": "137 Bussen till Helsingfors",
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/137-1228-1015.mp4"
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/137-1229-0954.mp4"
  },
  "ABC-f4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-f4-1229-0242.mp4",
