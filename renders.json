@@ -1,5 +1,5 @@
 {
- "at": 1798580763,
+ "at": 1798580780,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1798580705,
    "slut": 1798580760,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/hel.py",
+   "vad": "render",
+   "koad": 1798580779
   }
  ]
 }
