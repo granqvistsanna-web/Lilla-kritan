@@ -27048,5 +27048,13 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/03-vem-puffar-staende.mp4",
   "status": "granska",
   "name": "Short 098-3: Vem puffar?"
+ },
+ "short-098-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-098-1-staende-1229-1821.mp4",
+  "duration": 23.2,
+  "rendered": "2026-12-29 18:22 (ny, stående helskärm, 23 s)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/01-dra-dra-loss-staende.mp4",
+  "status": "granska",
+  "name": "Short 098-1: Dra, dra … loss!"
  }
 }
