@@ -1,5 +1,5 @@
 {
- "at": 1798530952,
+ "at": 1798530988,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -31,14 +31,6 @@
    "koad": 1798528655,
    "start": 1798528761,
    "slut": 1798530605,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
-   "vad": "render",
-   "koad": 1798528742,
-   "start": 1798529465,
-   "slut": 1798529712,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798530921,
-   "start": 1798530951
+   "start": 1798530951,
+   "slut": 1798530987,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
