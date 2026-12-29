@@ -1,5 +1,5 @@
 {
- "at": 1798533389,
+ "at": 1798533391,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798531657,
    "start": 1798531733,
    "slut": 1798531847,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/106-bussen-till-isen/film/avsnitt-106-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798531744,
-   "start": 1798531744,
-   "slut": 1798531752,
    "kod": 0
   },
   {
@@ -77,7 +69,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798531912,
-   "start": 1798533040
+   "start": 1798533040,
+   "slut": 1798533391,
+   "kod": 1
   },
   {
    "text": "okänt jobb",
