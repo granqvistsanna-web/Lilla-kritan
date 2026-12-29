@@ -6,7 +6,11 @@ Sanna 2026-12-27: *"börja bygga fler videor"*, valet *fyra nya bussresor*, och 
 
 ## LÄGE 2026-12-29
 
-**Förhandsvisning med Malins röst, 5 min 3 s, ligger under Att granska sedan 29/12** (`film/avsnitt-136-forhandsvisning.mp4`, halv storlek). Oslo med Malins röst. Bilden är den Sanna godkände (tröjan och skidorna är med), bara tiderna är omräknade efter rösten. Mixad om 29/12 med isens melodi. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+**Förhandsvisning med Malins röst, 5 min 12 s, ligger under Att granska sedan 29/12, omgjord samma dag efter Sannas två anteckningar nedan** (`film/avsnitt-136-forhandsvisning.mp4`, halv storlek). Oslo med Malins röst. Bilden är den Sanna godkände (tröjan och skidorna är med), bara tiderna är omräknade efter rösten. Mixad om 29/12 med isens melodi. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
+**Sannas två anteckningar 29/12, rättade samma dag:**
+- 1:23 *"mention vikingar"*: rad 15 är nu *Vikingarna seglade i såna skepp för länge sedan!* (förut *Så kunde ett skepp se ut för länge sedan!*), inspelad med Malin i Eleven v4.
+- 3:54 *"jump one more time"*: haren på skidor hoppar **två gånger**. Efter första landningen glider den ut bakom granarna till vänster, tittar upp bakom tornet, skuttar ner på banan och hoppar igen, lite högre. Samma ljud båda gångerna. Skymningen, lamporna och raderna 44–47 kommer 8,5 s senare (`oslo::OM`).
 
 ## LÄGE 2026-12-27 (för en ny session)
 
@@ -16,7 +20,7 @@ Manuset är skrivet. Sanna har inte läst det. Bygget går utan delgodkännanden
 
 **Mina val, som Sanna inte har sagt något om:**
 - **Backen har ett namn: Holmenkollen** (42), som tornet i 124 och berget i 132. Vid hej då och i återblicken heter den *hoppbacken*.
-- **Skeppet är "Så kunde ett skepp se ut för länge sedan"**, inte *så såg båtarna ut*. Drakhuvuden är kända ur gamla berättelser, men inget helt sådant skepp har hittats.
+- **Skeppet:** rad 15 nämner vikingarna sedan 29/12 (Sanna: *"mention vikingar"*). Drakhuvuden är kända ur gamla berättelser, men inget helt sådant skepp har hittats.
 - **Seglet är händelsen vid stopp 2** (14): vinden fyller det. Raden om för länge sedan kommer i bilden utifrån.
 - **Rådjuret hittar gröna blad under snön**, inte gräs. Rådjur äter mest blad, skott och ris.
 - **Domherren är en hane**, för det röda är delen som syns först.
@@ -92,7 +96,7 @@ Sanna: *"lets review and improve this video bg and assets. more city feel of osl
 ## Ändrat mot planens tabell
 
 - Domherrens tre rader blev två korta (07, 08) efter namnet.
-- Skeppet fick raden om seglet, och *så kunde ett skepp se ut* i stället för *så såg båtarna ut*.
+- Skeppet fick raden om seglet, och *Vikingarna seglade i såna skepp* i stället för *så såg båtarna ut*.
 - Rådjuret: *två stora öron* i frågan, och gröna blad i stället för gräs.
 - Backen: *En hoppbacke!* i stället för *En jättestor backe! Det är en hoppbacke*, sedan namnet Holmenkollen, och en rad till när alla lampor lyser (45).
 - Våfflan: *varm, och full av hjärtan* (varje stad får ett ord för hur fikat känns).
@@ -162,7 +166,7 @@ Domherren hoppar men flyger inte. Nummer 09 är tomt, som i 124.
 | gisspaus 3 s: skeppet glider fram åt vänster bakom klippan, tills hela syns | – | vatten |
 | skeppet poppar | 13 *Ett skepp!* | `pop`, `nalle-wow-1` (−15,9) |
 | klipp: halvbild på seglet, som hänger slappt. **Vinden fyller det och det blir runt** | 0,6 s in: 14 *Vinden blåser i det randiga seglet.* | en mjuk vindpust |
-| klipp till utsidan, helbild: skeppet glider på fjorden, bussen liten på vägen | 15 *Så kunde ett skepp se ut för länge sedan!* | `nalle-ooo-2` (−16,3) före raden |
+| klipp till utsidan, helbild: skeppet glider på fjorden, bussen liten på vägen | 15 *Vikingarna seglade i såna skepp för länge sedan!* | `nalle-ooo-2` (−16,3) före raden |
 | klipp: helbild i bussen. Skeppet glider vidare åt vänster | 16 *Hej då, skeppet!* | vatten, `nalle-hejda-2` (−5,2) |
 | tut, fjorden glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
 
@@ -213,7 +217,8 @@ Backen och lamporna varken syns eller nämns i pausen. Ingen gul och ingen vit r
 | gisspaus 3 s, helbild: bussen rullar sakta och stannar. Granarna tar slut, och hela backen syns, med tornet högst upp | – | bussen, lågt |
 | backen poppar | 41 *En hoppbacke!* | `pop`, `nalle-wow-1` (−15,9) |
 | klipp till utsidan, helbild: en jättestor backe som svänger upp mot himlen, granarna och bussen små nedanför | 42 *Den heter Holmenkollen.* | |
-| samma bild | 43 *Här hoppar man jättelångt på skidor!* | `nalle-fniss-4` (−2,7) efter raden |
+| samma bild. **Haren på skidor** åker, hoppar och landar | 43 *Här hoppar man jättelångt på skidor!* | `is-glid-1`, `landa-mjuk-1` |
+| samma bild, 8,5 s utan ord. Haren glider ut bakom granarna, tittar upp bakom tornet, **hoppar en gång till, lite högre**, landar och jublar | – | samma två ljud |
 | samma bild, 2 s utan ord. **Det skymmer:** himlen blir rosa och lila, snön svagt lila | – | melodin ensam |
 | samma bild. **Lamporna längs backen tänds en efter en, nerifrån och upp**, på ca 5 s | 1,0 s in: 44 *Titta! Lamporna tänds.* | ett svagt, mjukt pling per lampa, stigande |
 | alla lampor lyser | 45 *Nu lyser hela backen.* | `nalle-wow-2` (−8,6) efter raden |
@@ -257,7 +262,7 @@ Kollade 2026-12-27 mot sidor på webben, om inget annat står.
 | 01b | Oslo är en stor stad i Norge | Wikipedia: Norges huvudstad och största stad, drygt 700 000 invånare |
 | 05 | domherrens hane är röd på bröstet | Store norske leksikon (dompap) |
 | 07, 08 | fåglar burrar upp fjädrarna på vintern, och luften mellan dem håller dem varma | U.S. Fish & Wildlife Service, Audubon. Gäller småfåglar i allmänhet, ingen av sidorna nämner domherren |
-| 12–15 | skepp för länge sedan kunde ha drakhuvud och randigt segel | National Geographic och PBS (Nova): tyg i starka färger eller ränder, och drakhuvuden på en del skepp. Bara rester av segel är kvar, och inget helt drakskepp har hittats. Därför *kunde* |
+| 12–15 | skepp för länge sedan kunde ha drakhuvud och randigt segel | National Geographic och PBS (Nova): tyg i starka färger eller ränder, och drakhuvuden på en del skepp. Bara rester av segel är kvar, och inget helt drakskepp har hittats. Vikingarnas skepp hade segel; raden säger inte att alla hade drakhuvud |
 | 20, 21 | rådjur letar mat på marken under snön och äter blad, skott och gräs | Wikipedia (föda), Dagbladet/NTB (djup snö gör det svårt att hitta mat på marken, många rådjur vid Oslofjorden). **Själva krafsandet med klöven är inte belagt av en sida jag har läst** |
 | 31 | norska våfflor görs ofta i hjärtform och äts med sylt | Store norske leksikon (vaffel) |
 | 41–45 | hoppbacken i Oslo ligger i Holmenkollen och är belyst på kvällen | Wikipedia (Holmenkollbakken) |

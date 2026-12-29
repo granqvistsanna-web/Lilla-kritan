@@ -45,7 +45,7 @@ Sanna 27/12 om traktorn i 108: *"that is really fun. maybe more kritans resa can
 | **Hagen** (122) | en cykel som rullar förbi på grusvägen bakom gärdsgården | mellan ankan och hunden | Gissa siluettens cykel, `cykelklocka` en gång |
 | **Skogen** (111) | ett litet tåg långt bort mellan granarna | mellan igelkotten och ugglan | Gissa siluettens tåg, `tag-tjoff` lågt |
 | **Floden** (110) | en liten båt som glider med strömmen långt ut | mellan strutsen och noshörningen, före krokodilen så att ingen tror att stocken är båten | Gissa siluettens båt, nästan tyst (ett lågt puttrande) |
-| **Havet** (120) | en båt på ytan, sedd underifrån: skrovet glider förbi högst upp i rutan | mellan sköldpaddan och bläckfisken | ny enkel form (bara ett skrov), svagt motorbrum genom vattnet |
+| **Havet** (120) | ✅ byggt 29/12 (Sannas idé): 070:s ubåt i gult glider förbi långt bort | när fikapausen börjar | utan eget ljud |
 | **Sydpolen** (119) | en röd båt långt ute på det mörkblå havet | mellan albatrossen och sjöelefanten | Gissa siluettens båt i rött |
 | **Australien** | ett långt tåg på den röda slätten vid horisonten | mellan emun och kakaduan | Gissa siluettens tåg, `tag-tjoff` lågt |
 | **Fjällen** | ett tåg på en bro långt borta i dalen | mellan ripan och myskoxen | samma tåg |

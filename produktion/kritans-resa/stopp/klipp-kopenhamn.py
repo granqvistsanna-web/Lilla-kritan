@@ -20,7 +20,7 @@ oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
 DIS = (206, 224, 236)          # himlens ton vid horisonten
 # ---- måtten som läses av på bilderna (delar av bildens bredd och höjd) ----
 TAL = dict(HORISONT=591.)          # där trädranden slutar, i fönstrets 923 px
-LISTOR = dict(HJUL_FRAM=[1202 / 1493, 906 / 1197, 580 / 1197], BLOM=[1206.5 / 1493, 376 / 1197, 503 / 1493])
+LISTOR = dict(HJUL_FRAM=[1202 / 1493, 906 / 1197, 580 / 1197], HJUL_BAK=[291.4 / 1493, 904.2 / 1197, 580 / 1197], VEV=[671.7 / 1493, 913.3 / 1197, 135.6 / 1197], BLOM=[1206.5 / 1493, 376 / 1197, 503 / 1493])
 DETALJER = json.loads((Path(__file__).parent / 'kopenhamn-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 def rundad(im):          # mjuka saker: kontur.py, med luft runt bilden så att kanten inte får knölar där den når bildens kant
     with tempfile.TemporaryDirectory() as t:
@@ -36,13 +36,16 @@ def main():
                            ('kvarnhus', 640, 'KVARNHUS', 300), ('vingar', 640, 'VINGAR', 300), ('unge-1', 330, 'UNGE1', 0), ('unge-2', 330, 'UNGE2', 0), ('smula', 90, 'SMULA', 0)):
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
+    for d in ('kropp', 'vinge-1', 'vinge-2'): lager(f'bi-{d}', Image.open(R / f'assets/rekvisita/gissa-siluett/cut/bi-{d}.png').convert('RGBA'), 230, f'BI_{d.upper().replace("-", "")}')          # biet vid prästkragarna (Sanna 29/12), alla på samma yta 1152 × 864
     lager('hus-langt', dis(oppna('tegelhus'), .52, DIS), 330, 'HUS_LANGT'); lager('hus2-langt', dis(oppna('blandhus'), .52, DIS), 330, 'HUS2_LANGT'); lager('fargade-langt', oppna('fargade'), 420, 'FARGADE_LITEN')
     Image.open(L / 'kopenhamn.jpg').resize((2049, 1153), Image.LANCZOS).save(M / 'kopenhamn.jpg', quality=93)
     # fikans saker och deras konturer
     wh = {}
     for n, hojd, c, li in (('wiener', 640, 'WIENER', 0), ('krage', 900, 'KRAGE', 230), ('kvarn', 900, 'KVARN', 0)):
         im = oppna(f'{n}-fika'); im0 = im; im = spara(im, hojd, f'kopenhamn-{n}-fika.png'); wh[f'{c}_WH'] = im.size; li and lager(f'{n}-fika-liten', im, li, f'{c}_LITEN'); K = F / f'form-kopenhamn-{n}-kontur.json'
-        k = kantig(im) if n == 'kvarn' else rundad(im); k['detaljer'] = [re.sub(r'\d+', lambda q: str(round(int(q[0]) * im.width / im0.width)), d) for d in DETALJER[n]]          # skrivna i lagrets px
+        form = im.copy()
+        if n == 'wiener': form.putalpha(Image.open(L / 'wiener-form.png').resize(im.size, Image.LANCZOS))          # brödets egen kontur, fatet är två av detaljstrecken
+        k = kantig(im) if n == 'kvarn' else rundad(form); k['detaljer'] = [re.sub(r'\d+', lambda q: str(round(int(q[0]) * im.width / im0.width)), d) for d in DETALJER[n]]          # skrivna i lagrets px
         K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet
     rutor = {}

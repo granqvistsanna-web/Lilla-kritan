@@ -7,16 +7,19 @@ use std::f64::consts::{PI, TAU};
 
 /// 24 paus, 25 vill du fika, 39 nu åker vi
 pub const LANGD: [f64; 3] = [R24, R25, R39];
+/// raderna om risbollen i följd: 30b den heter onigiri, 31 hur riset känns, 31b mellanmålet (Sanna 29/12). Samma pauser i ../../ljud/text-tokyo.py
+const ONIGIRI: f64 = R30B + 0.45 + R31 + 0.45 + R31B;
 pub const SAKER: [Sak; 3] = [
     Sak { bild: "tokyo-risboll-fika.png", kontur: include_str!("../data/form-tokyo-risboll-kontur.json"), wh: RISBOLL_WH, s: 780. / RISBOLL_WH[0], mitt: [1225., 500.],
-        botten: "#3FB6AC", platta: "#66CBC2", plr: [560., 410.], linje: "hsl(178 60% 16%)", rit: 5.0, vanta: [420., -290.], liv: Liv::Vickar, fraga: R29, namn: R30, fakta: R31 },
+        botten: "#3FB6AC", platta: "#66CBC2", plr: [560., 410.], linje: "hsl(178 60% 16%)", rit: 5.0, vanta: [420., -290.], liv: Liv::Vickar, fraga: R29, namn: R30, fakta: ONIGIRI },
     Sak { bild: "tokyo-solfjader-fika.png", kontur: include_str!("../data/form-tokyo-solfjader-kontur.json"), wh: SOLFJADER_WH, s: 900. / SOLFJADER_WH[0], mitt: [1270., 490.],
         botten: "#A78BD9", platta: "#BCA5E6", plr: [580., 415.], linje: "hsl(265 45% 22%)", rit: 6.6, vanta: [420., -260.], liv: Liv::Flaktar, fraga: R32, namn: R33, fakta: R34 },
     Sak { bild: "tokyo-bro-fika-fika.png", kontur: include_str!("../data/form-tokyo-bro-fika-kontur.json"), wh: BRON_WH, s: 1030. / BRON_WH[0], mitt: [1270., 480.],
         botten: "#6CB8EE", platta: "#8CCBF5", plr: [605., 350.], linje: "hsl(8 60% 26%)", rit: 6.2, vanta: [420., -330.], liv: Liv::Under, fraga: R35, namn: R36, fakta: R37 },
 ];
-/// risbollen vickar runt sin fot och blir stilla
-pub fn vick(u: f64) -> f64 { if u <= 0. { 0. } else { 7. * (-1.1 * u).exp() * (TAU * u / 0.95).sin() } }
+/// risbollen vickar runt sin fot och blir stilla, och en gång till när mellanmålet nämns (31b börjar 0,6 s + raderna före efter `liv`)
+pub fn vick(u: f64) -> f64 { vicket(u) + 0.7 * vicket(u - 0.6 - R30B - R31 - 0.9 - 0.3) }
+fn vicket(u: f64) -> f64 { if u <= 0. { 0. } else { 7. * (-1.1 * u).exp() * (TAU * u / 0.95).sin() } }
 /// solfjädern fläktar lugnt kring sin sprint medan Malin säger att det är skönt, och blir stilla
 pub fn flaktar(u: f64) -> f64 { if u <= 0. { 0. } else { 7.5 * mjuk(u / 0.5) * (1. - mjuk((u - 2.15) / 0.5)) * (TAU * u / 1.55).sin() } }
 /// brisen: tre mjuka kritstreck som drar ut från solfjäderns kanter, ett på varje slag

@@ -156,7 +156,7 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker; let mut t = Tider::ny(r, stopp.kliv_d, 0., false, false, if djur == Mas { R07 + 1.3 } else { 0. });
     match djur {
         Mas => { let m = masken(&t); t.handl = m.upp; t.m_handl = m.upp + 0.6; let a = m.ner + 0.9 + R09 + 1.1; narbild(&mut t, a, a, a, a + 0.6); }   // hela maskhistorien i en enda närbild
-        Cykel => { let a = t.handl + 0.6 + R14 + 1.; let rad = a + 0.35; let b = rad + R15 + 1.7; narbild(&mut t, a, rad, b, b + 0.4); }          // vinden, sedan cyklarna längs väggen
+        Cykel => { let a = t.handl + 0.6 + R14 + 1.; let rad = a + 0.35; let b = rad + R15 + 1.7; narbild(&mut t, a, rad, b, b + 0.4); }          // hjulen och pedalerna snurrar, sedan cyklarna längs väggen
         Svan => { let a = t.handl + 0.9 + R20 + 0.7; t.m_handl = t.handl + 0.9; let rad = a + 0.35; let b = rad + R21 + 1.4; narbild(&mut t, a, rad, b, b + 0.4); }
         Bro => {
             t.vem = t.k1 + 2.2; let b = bron(t.vem); t.kliv = b.res; t.pop = b.res[1] + 0.3; t.namn = t.pop + 0.5; t.handl = b.bat[0]; t.m_handl = t.handl + 0.6;
@@ -351,7 +351,7 @@ impl StoppFilm {
                 let i = |b: Bild, dx: f64, y: f64, h: f64| stall(t, b, x1 + dx, y, h, false, 0., ctx); let vh = 470.; let vb = vh * TEGELVAGG.1 - 46.;
                 let i_bild = self.ko_skift(t) > 0.; let antal = if i_bild { 3 } else { 2 };          // muren slutar före svanens vatten; i närbilden går den hela vägen
                 let vagg: Vec<Svgr<'a>> = (0..antal).map(|n| bild(TEGELVAGG, x1 - 900. + vb * n as f64, 786., vh, n == 1, ctx)).collect();
-                let snurr = varv(t, tt.handl - 0.1, tt.k2 + 1.); let k = 1. + 0.05 * bump(t, tt.pop, 0.45); let g = t - tt.pop; let c = || ladcykel(x1, CYKEL_Y, CYKEL_H, snurr, 1.3 * bump(t, tt.handl - 0.1, 1.6) , false, ctx); let ch = CYKEL_H;
+                let snurr = 1.7 * varv(t, tt.handl - 0.1, tt.k2 + 1.); let k = 1. + 0.05 * bump(t, tt.pop, 0.45); let g = t - tt.pop; let c = || ladcykel(x1, CYKEL_Y, CYKEL_H, snurr, 0., false, ctx); let ch = CYKEL_H;
                 let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur(&id, vec![c()], g, 17., [x1, CYKEL_Y - ch / 2.], [x1 - 0.5 * ch * LADCYKEL.1 - 40., CYKEL_Y - ch - 40., ch * LADCYKEL.1 + 80., ch + 80.]) } else { Svgr::empty() };
                 let stolpe = |x: f64| fframes::svgr!(<g><rect x={x - 40.} y="296" width="80" height="494" rx="5" fill="#A94F3B" /><rect x={x + 14.} y="300" width="26" height="488" fill="#8E3F30" opacity="0.35" /><rect x={x - 52.} y="272" width="104" height="38" rx="9" fill="#D3D1C9" /><rect x={x - 52.} y="298" width="104" height="12" rx="6" fill="#3C465C" opacity="0.16" /><rect x={x - 48.} y="768" width="96" height="26" rx="6" fill="#CFCDC5" /></g>);
                 let ra: Vec<Svgr<'a>> = CYKLAR.iter().enumerate().filter(|_| i_bild).map(|(n, &b)| i(b, STALL_X + 215. * (n as f64 - 2.), 806., 232.)).collect();
@@ -380,15 +380,18 @@ fn racket<'a>(x: f64) -> Svgr<'a> {
     let i0 = ((v - x) / 170.).floor().max(0.) as i64; let st: Vec<Svgr<'a>> = (i0..i0 + 12).map(|i| { let q = x + 18. + 170. * i as f64; fframes::svgr!(<g><rect x={q} y={y0} width="18" height={y1 - y0 + 6.} rx="6" fill={BRO_GRON} /><rect x={q + 3.} y={y0 + 6.} width="5" height={y1 - y0 - 8.} rx="2.5" fill={BRO_LJUS} opacity="0.7" /></g>) }).collect();
     fframes::svgr!(<g><rect x={v} y={y1 - 4.} width={h - v} height="200" fill="#9AA0A4" /><rect x={v} y={y1 - 6.} width={h - v} height="16" fill={BRO_GRON} />{st}<rect x={v} y={y0 - 12.} width={h - v} height="22" rx="9" fill={BRO_GRON} /><rect x={v + 4.} y={y0 - 9.} width={h - v} height="6" rx="3" fill={BRO_LJUS} opacity="0.7" /><rect x={v} y={y0 + 58.} width={h - v} height="11" rx="5" fill={BRO_GRON} /></g>)
 }
-/// hjulets varv i vinden: mjukt i gång, lugn fart, och stannar mjukt
+/// hjulens varv när man trampar: mjukt i gång, lugn fart, och stannar mjukt
 pub fn varv(t: f64, a: f64, b: f64) -> f64 { let i = |x: f64| if x <= 0. { 0. } else if x < 1. { x.powi(3) - x.powi(4) / 2. } else { x - 0.5 }; (1.4 * i((t - a) / 1.4) - 2. * i((t - b) / 2.)) * 0.3 }
-/// lådcykeln med hjulen på (x, botten): framhjulet snurrar v varv, blommorna i lådan vajar (grader)
+/// lådcykeln med hjulen på (x, botten): båda hjulen snurrar v varv och pedalerna med dem (Sanna 29/12: "snurrar när man trampar", inte i vinden), blommorna i lådan vajar (grader)
 pub fn ladcykel<'a>(x: f64, botten: f64, h: f64, v: f64, vind: f64, liten: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let w = h * LADCYKEL.1; let (kropp, hj, bl) = if liten { (LADCYKEL_LITEN, LADHJUL_LITEN, LADBLOM_LITEN) } else { (LADCYKEL, LADHJUL, LADBLOM) }; let r = |[cx, cy, d]: [f64; 3]| (x - w / 2. + cx * w, botten - h + cy * h, d * h);
     let hjul = |m: [f64; 3], grader: f64| { let (cx, cy, d) = r(m); ctx.get_image(hj.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({cx:.1} {cy:.1}) rotate({grader:.2})")} x={-d / 2.} y={-d / 2.} width={d} height={d} preserveAspectRatio="none" />)) };
     let (bx, by) = (x - w / 2. + BLOM[0] * w, botten - h + BLOM[1] * h); let (bb, bh) = (BLOM[2] * w, BLOM[2] * w / bl.1);
     let blom = ctx.get_image(bl.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({bx:.1} {by:.1}) skewX({:.2})", 3.5 * vind)} x={-bb / 2.} y={-bh} width={bb} height={bh} preserveAspectRatio="none" />));
-    fframes::svgr!(<g>{hjul(HJUL_FRAM, 360. * v)}{bild(kropp, x, botten, h, false, ctx)}{blom}</g>)
+    // veven går 0,6 varv per hjulvarv, pedalen ligger alltid plant. Den bortre armen är ett halvt varv efter, bakom ramen
+    let (mx, my, l) = r(VEV); let k = l / 135.6; let vev = |halv: f64, arm: &'static str, pedal: &'static str| { let a = (64.5 + 216. * v + halv).to_radians(); let (px, py) = (mx + l * a.cos(), my + l * a.sin());
+        fframes::svgr!(<g><line x1={mx} y1={my} x2={px} y2={py} stroke={arm} stroke-width={25. * k} stroke-linecap="round" /><rect x={px - 49. * k} y={py - 12.5 * k} width={98. * k} height={25. * k} rx={8. * k} fill={pedal} /></g>) };
+    fframes::svgr!(<g>{hjul(HJUL_BAK, 360. * v)}{hjul(HJUL_FRAM, 360. * v)}{vev(180., "#35585F", "#45423F")}{bild(kropp, x, botten, h, false, ctx)}{vev(0., "#3D6770", "#56534F")}{blom}</g>)
 }
 /// svanens två ungar på ryggen, i riggens px: upp 0 = gömda bakom vingen, 1 = huvudena uppe. ro: 0–1 hur mycket de lagt sig till rätta (blundar)
 pub fn ungar<'a>(t: f64, upp: f64, ro: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

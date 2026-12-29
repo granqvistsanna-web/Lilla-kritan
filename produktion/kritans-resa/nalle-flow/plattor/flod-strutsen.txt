@@ -1,1 +1,1 @@
-struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.66 k2 20.15 harm 20.45 k3 24.47 nick 24.97 hejda 25.57 tut 27.31 slut 33.86 rull 16.56-24.67
+struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.66 k2 19.46 harm 19.46 k3 19.46 nick 20.16 hejda 20.76 tut 22.50 slut 29.05 rull 16.56-19.66

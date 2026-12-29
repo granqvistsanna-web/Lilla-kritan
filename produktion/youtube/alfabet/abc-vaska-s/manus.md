@@ -52,7 +52,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 
 | Del | Bild | Malin |
 |---|---|---|
-| **Öppning** `a1` | Väskan står stängd. Älgen kommer in från höger och simmar genom luften med lugna armtag, i simglasögon. Älgen bromsar, och glasögonen snäpper ner för ögonen, *snäpp*. Älgen skjuter upp dem och vinkar. Efter frågan två simtag till, som svar. Paus 2 s | [happy] Hej, älgen! · [curious] Vart ska älgen? |
+| **Öppning** `a1` | Väskan står stängd. Älgen kommer in från höger och simmar genom luften med lugna armtag, i simglasögon. Älgen bromsar, och glasögonen snäpper ner för ögonen, *snäpp*. Älgen skjuter upp dem och hälsar tillbaka på Malins hej: ett litet skutt, en stor vink och ett eget hej-ljud (29/12). Efter frågan två simtag till och ett fniss, som svar. Paus 2 s | [happy] Hej, älgen! · [curious] Vart ska älgen? |
 | `a2` | Älgen blir jätteglad. Locket fälls upp, älgen tittar ner i den tomma väskan | [happy] Älgen ska till stranden! |
 | `a3` | Ett ljusblått pappersark dras ner över rummet. Kritan ritar ett stort S. Det fylls i, brickan poppar fram, S:et får ögon och säger sitt ljud. Märket flyger upp i hörnet medan arket dras upp | [warm] Kritan ritar en bokstav. · [happy] Bokstaven Ess! |
 | `a4` | Älgen tittar upp på S:et och nickar | [warm] Bara saker på Ess får följa med. |

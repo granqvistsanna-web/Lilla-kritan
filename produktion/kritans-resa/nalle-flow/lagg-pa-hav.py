@@ -50,8 +50,7 @@ def delen(n):
       nara=(a,b),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,u+.3])
     if n=='krabban':         # klappar i krabbans takt: tassarna möts när klorna gör det (0,6 s, havet.rs)
         c=[h+.6+.6*i for i in range(20)]; c=[x for x in c if x>=a+.4][:5]; d['klipp'][2]=(a,L.tidkarta('klappar',(a,77),*zip(c,(83.6,93.6,102.6,113.6,124.6)),(c[-1]+.5,128),(c[-1]+1.2,139)),'klipp'); d['glad']+=[(a+.3,b)]
-    if n=='skoldpaddan':     # sträcker på halsen, högst ruta 45 (längre bak trängs det bortre ögat mot nosen)
-        d['klipp'][2]=(a,L.tidkarta('stracker',(a+.1,10),(a+1.4,45),(b-1.3,41),(b,24)),'klipp'); d['glad']+=[(b-1.4,b)]
+    if n=='skoldpaddan': d['nara']=(9e9,9e9)      # närbilderna är på sköldpaddan, nallen härmar inte (Sanna 29/12): utanför bild i dem, som i detaljen
     if n=='blackfisken': d['klipp'][2]=(a,L.vinka(a+.1,.9),'klipp'); d['glad']+=[(a+.9,b)]
     if n=='delfinen':        # letar: åt vänster, mot oss, åt höger. Tittar sedan ut i det tomma vattnet, hoppar till när delfinen är tillbaka och skrattar
         e=T['harm']+.3+R44+2.; f1=e+1.9; d['klipp'][2]=(a,letar(a,b),'klipp'); d['klipp'][3]=(b,titta('buss-1',b-2.2,.9,4.2,u-1.45,6.6),'klipp')

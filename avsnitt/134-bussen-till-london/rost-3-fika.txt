@@ -5,6 +5,7 @@
 28-kritan-ritar  [warm] Kritan ritar …
 29-vad-blir-det  [curious] Hm … vad blir det?
 30-fisk-och-pommes  [happy] Fisk och pommes!
+30b-fish-and-chips  [playful] I London heter det fish and chips!
 31-pommesen-ar-varma  [playful] Pommesen är varma och krispiga.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
 33-en-ros  [happy] En ros!

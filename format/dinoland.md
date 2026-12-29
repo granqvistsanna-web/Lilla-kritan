@@ -2,14 +2,14 @@
 
 Från Dinoland 1 *Dinon vill ha frukt* (`produktion/da2/stenar-till-frukten/`, godkänd av Sanna 2026-12-22 i 3:29; fler stenar tillagda samma dag, 3:49). Det här är receptet för **nästa avsnitt**: berättelsen, rösten, rörelsen, kameran, ljudet, arbetssättet och det som ska med till YouTube. Tekniken (modell, rigg, ansikte, kritlook, kommandon) står i [3d-dinor.md](3d-dinor.md), och varje beslut med datum och citat i [scenens README](../produktion/da2/stenar-till-frukten/README.md).
 
-"DA-2" är ett internt namn. **Dinorna har beskrivande namn** (Sanna 2026-12-25): den rosa heter **Rosa** och den gula lilla heter **Lilla**. Först föreslog hon Rosie och Bove och att Malin säger namnen från avsnitt 7 (*"Ja, från avsnitt 7"*), sedan samma dag: *"kalla dom rosa och lilla istället"*, *"vi kör på deskriptiva namn"*. Från avsnitt 7 säger Malin *Rosa* och *Lilla* som namn i repliker och YouTube-texter, utan *dinon* efter. Namnen säger vad figuren är, så det går ihop med regeln om inga djurnamn: inga påhittade namn, och alla andra figurer (flygödlan, ungen, jättedinon, trollsländan) kallas vad de är. Avsnitt 1–6 är gjorda med *rosa dinon* och *lilla dinon* och ändras inte. *Rosie* är bara filnamnet (`karaktarer/dinon-rosie.md`) och sägs aldrig; *Bove* används inte.
+"DA-2" är ett internt namn. **Dinorna kallas *rosa dinon* och *lilla dinon* i det som sägs, i alla avsnitt** (Sanna 2026-12-29: *"byt till "rosa dinon" i alla sju repliker"* och *"Ja, lilla dinon"*). Det ersätter namnen *Rosa* och *Lilla*, som hon valde 25/12 för avsnitt 7 och framåt. Namnen säger vad figuren är, så det går ihop med regeln om inga djurnamn: inga påhittade namn, och alla andra figurer (flygödlan, ungen, jättedinon, trollsländan) kallas vad de är. *Rosie* är bara filnamnet (`karaktarer/dinon-rosie.md`) och sägs aldrig; *Bove* används inte.
 
 ## Serien i korthet
 
 | | |
 |---|---|
 | Längd | ca 3:20–3:45 + prenumerera-kortet (6,7 s) |
-| Figurer | Rosa (rosa dinon), från mitten Lilla (lilla dinon), en liten gäst (trollsländan). Högst tre |
+| Figurer | rosa dinon, från mitten lilla dinon, en liten gäst (trollsländan). Högst tre |
 | Plats | en per avsnitt, vald på [världskartan](#platsen-och-kartan). Alltid den friska gröna ängen, mörkgröna kullar och rosa–persika himmel utan moln |
 | Berättare | Malin. Dinorna svarar med läten, aldrig med ord |
 | Hjälpen | kritan ritar en sak som behövs, tre gånger |
@@ -44,7 +44,7 @@ Ett enkelt önskemål, ett hinder, tre steg upp, och sedan en kompis som vill sa
 
 Sannas mått: *"nice flow, make sense together, is clear and with some charm"*. Läs alla repliker i följd utan bild innan inspelning och kolla:
 
-- **Vem?** Från avsnitt 7 säger Malin **Rosa** och **Lilla** (avsnitt 1–6: *rosa dinon* och *lilla dinon*). Från det att det finns två dinor sägs alltid namnet, aldrig bara *dinon*. Första gången i ett avsnitt får namnet gärna stå med vem det är (*"Där är Rosa!"* när hon kommer in i bild), eftersom barnet kan se avsnitten i vilken ordning som helst. Se upp med *lilla* som vanligt ord i samma replik som namnet (*"Lilla hälsar på lilla ungen"*): skriv om så att det inte krockar.
+- **Vem?** Malin säger **rosa dinon** och **lilla dinon** i alla avsnitt (Sanna 2026-12-29). Från det att det finns två dinor sägs alltid namnet, aldrig bara *dinon*. Första gången i ett avsnitt får namnet gärna stå med vem det är (*"Där är rosa dinon!"* när hon kommer in i bild), eftersom barnet kan se avsnitten i vilken ordning som helst. Se upp med *lilla* om något annat i samma replik (*"Lilla dinon hälsar på lilla ungen"*): skriv om så att det inte krockar.
 - **Inte samma ord hela tiden.** *"Högt upp"* fanns i fem repliker. Räkna de vanligaste uttrycken och byt ut dem.
 - **En replik säger mer än bilden.** *"Lilla dinon når inte."* blev *"Lilla dinon vill också smaka."*
 - **Lite lek:** *jätteskutt*, *jättestor*, *"Hopp … hopp … högst upp!"*, *"Haha! Rakt in i munnen!"*
@@ -252,7 +252,7 @@ python3 produktion/da2/hel.py <film> --ut /hel/sökväg/ny.mp4
 
 - **Namnet säger vem som gör eller vill vad**, med ett barns ord: *Dinon vill ha frukt*. *Stenar till frukten* var för stelt. Högst två rader om ca 11 tecken. Avslöja inte slutet.
 - **Miniatyren** har en egen mall, *ryggtaggarna*: skillen `miniatyrer`, `verktyg/miniatyr-dinoland.html`. Filmens färger och bokstäver, bara två titlar, mycket luft. Hjälten görs i Flow med två bilder ur filmen som referens, i filmens mjuka färger (skriv inte *saturated*). Kolla att sakerna har filmens färger.
-- **YouTube-texten** (`youtube.md` i scenmappen): `Namnet 🦕 | Dinoland N | Tecknat för barn på svenska | Lilla Kritan`. Från avsnitt 7 står *Rosa* och *Lilla* i beskrivningen (första gången går det bra med *rosa dinon* och *lilla dinon*, så att den som söker förstår vem det är). Avsnittets namn har kvar *Dinon* (Sanna 2026-12-25 om avsnitt 7: *"Behåll Dinon"*, alltså *Dinon hittar ett bo*, inte *Rosie hittar ett bo*). Kapitel på minst 10 s, det första på 0:00.
+- **YouTube-texten** (`youtube.md` i scenmappen): `Namnet 🦕 | Dinoland N | Tecknat för barn på svenska | Lilla Kritan`. I beskrivningen står *rosa dinon* och *lilla dinon* (Sanna 2026-12-29). Avsnittets namn har kvar *Dinon* (Sanna 2026-12-25 om avsnitt 7: *"Behåll Dinon"*, alltså *Dinon hittar ett bo*, inte *Rosie hittar ett bo*). Kapitel på minst 10 s, det första på 0:00.
 - **Ljudkrediter:** ta listan ur filmens ljudplan, inte ur koden, och slå upp varje mapp i `assets/ljud/effekter/README.md`. Dinoland 1 måste kreditera `sten-gras` (CC BY 4.0).
 
 ## Nästa avsnitt: byt och behåll

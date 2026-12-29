@@ -1,17 +1,17 @@
 rendering 522 frames
 stoppet före: djurets högerkant i fönstret vid start -663 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -110 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1249 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -87 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1248 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 53/522 (10%) 1.7s
-frames 105/522 (20%) 1.9s
-frames 157/522 (30%) 2.2s
-frames 209/522 (40%) 2.4s
-frames 261/522 (50%) 2.8s
-frames 314/522 (60%) 3.2s
-frames 366/522 (70%) 3.5s
-frames 418/522 (80%) 3.8s
-frames 470/522 (90%) 4.2s
-frames 522/522 (100%) 4.8s
-wrote film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 in 5.3s
-film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 frames 0..522 (0.00s..17.40s) 960x540 in 5.3s
+frames 53/522 (10%) 2.7s
+frames 105/522 (20%) 2.9s
+frames 157/522 (30%) 3.1s
+frames 209/522 (40%) 3.4s
+frames 261/522 (50%) 3.6s
+frames 314/522 (60%) 3.9s
+frames 366/522 (70%) 4.4s
+frames 418/522 (80%) 5.1s
+frames 470/522 (90%) 5.7s
+frames 522/522 (100%) 6.2s
+wrote film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 in 6.9s
+film/kopenhamn-vagen-in-kopenhamn-snabb.mp4 frames 0..522 (0.00s..17.40s) 960x540 in 6.9s

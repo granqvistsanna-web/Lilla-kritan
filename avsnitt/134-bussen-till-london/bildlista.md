@@ -19,7 +19,7 @@ Listan visar vad manuset kräver, och valen. Skriven av `bildlista.py` ur `lager
 | 9 | Lager | stora trädet, unga trädet, rosenbusken, parkens grind, molnet | ✅ v1 (stora lugna bladmassor, ren grind) |
 | 10 | Klocktornet | tornet med tom skiva, och urtavlan med tolv streck för sig. Visarna ritas i kod | ✅ v1 (hela tornet med spiran, tolv rena streck) |
 | 11 | Klocktornet | floden (ritad i kod), stenbron, och tornets vägg nära runt den tomma skivan | bron ✅ v1 (jämn ton), tornets vägg nära ✅ v1. Husen, floden, bron och tornet är en och samma plats i fönstret, utifrån och i slutet (`vid_floden`) |
-| 12 | Fikapausen | fisk och pommes på ett blått fat, rosen i fyra lager (gröna blad, yttre blad, mellersta blad, hjärtat), den röda telefonkiosken med utskurna rutor | fisken ✅ v1 (tydlig stjärt, ljust fat), rosen ✅ v2 (lagren går att lägga på varandra), telefonkiosken ✅ v2 (störst rutor, pelikanen syns bäst) |
+| 12 | Fikapausen | fisk och pommes på ett blått fat, rosen på en stjälk med två blad, i fyra lager (stjälken med bladen, yttre blad, mellersta blad, hjärtat), den röda telefonkiosken med utskurna rutor | fisken ✅ v1 (tydlig stjärt, ljust fat), rosen ✅ v2 (lagren går att lägga på varandra); stjälken är byggd 29/12 av de gröna bladen i samma bild (`lager/fika-teckningar.py`), ingen ny Flow-bild, telefonkiosken ✅ v2 (störst rutor, pelikanen syns bäst) |
 | 13 | Kod | gatorna och trottoarerna, visarna, kritringen vid varje slag, dörröppningen, hjulens bultar, ringarna i dammen, ansiktena |  |
 | 14 | Lager | litet flygplan långt bort på himlen, utan märken | ✅ v1 |
 | 15 | Nallen | tittar, ler och vinkar. Seriens klipp, inget nytt |  |

@@ -447,3 +447,22 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Ficklampan | [ficklampa.md](ficklampa.md) | ABC väska F (Kritans ABC recept 4) |
 | Flaskan med brevet | [flaska-brev.md](flaska-brev.md) | ABC väska F (Kritans ABC recept 4) |
 | Flotten | [flotte.md](flotte.md) | ABC väska F (Kritans ABC recept 4) |
+| Nappen | [napp.md](napp.md) | ABC väska N (Kritans ABC recept 4) |
+| Näsduken | [nasduk.md](nasduk.md) | ABC väska N (Kritans ABC recept 4) |
+| Noshörningen, ett gosedjur | [gosedjur-noshorning.md](gosedjur-noshorning.md) | ABC väska N (Kritans ABC recept 4) |
+| Nudlarna | [nudlar-skal.md](nudlar-skal.md) | ABC väska N (Kritans ABC recept 4) |
+| Nattlampan | [nattlampa.md](nattlampa.md) | ABC väska N (Kritans ABC recept 4) |
+| Sängbordet | [sangbord.md](sangbord.md) | ABC väska N (Kritans ABC recept 4) |
+| Hopprepet | [hopprep.md](hopprep.md) | ABC väska H (Kritans ABC recept 4) |
+| Hinken man kan ropa i | [hink-oppen.md](hink-oppen.md) | ABC väska H (Kritans ABC recept 4) |
+| Höbalen | [ho-bal.md](ho-bal.md) | ABC väska H (Kritans ABC recept 4) |
+| Hårborsten | [harborste.md](harborste.md) | ABC väska H (Kritans ABC recept 4) |
+| Sadeln | [sadel.md](sadel.md) | ABC väska H (Kritans ABC recept 4) |
+| Gunghästen | [gunghast.md](gunghast.md) | ABC väska H (Kritans ABC recept 4) |
+| Hårtofsen | [hartofs.md](hartofs.md) | ABC väska H (Kritans ABC recept 4) |
+| Sadelbocken | [sadelbock.md](sadelbock.md) | ABC väska H (Kritans ABC recept 4) |
+| Armpuffarna | [armpuffar.md](armpuffar.md) | ABC väska A (Kritans ABC recept 4) |
+| Armbandet | [armband.md](armband.md) | ABC väska A (Kritans ABC recept 4) |
+| Gummialligatorn | [alligator-gummi.md](alligator-gummi.md) | ABC väska A (Kritans ABC recept 4) |
+| Luftmadrassen | [luftmadrass.md](luftmadrass.md) | ABC väska A (Kritans ABC recept 4) |
+| Ankan att åka på | [anka-uppblasbar.md](anka-uppblasbar.md) | ABC väska A (Kritans ABC recept 4) |

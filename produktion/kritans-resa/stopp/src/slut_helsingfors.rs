@@ -132,7 +132,7 @@ impl SlutHelsingfors {
         let rad = |(z, hm): (f32, f64), forst: f64, filter: &'static str| -> Vec<Svgr<'a>> { let (x0, y, m) = self.plats(k, forst, z); let h = hm * m; let w = h * HUSRAD_LANGT.1; let steg = w * (1. - 26. / 918.);
             (0..24).map(|i| x0 + steg * i as f64).filter(|x| (-w - 20. ..1940.).contains(x)).filter_map(|x| ctx.get_image(HUSRAD_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - h} width={w} height={h} preserveAspectRatio="none" filter={filter} />))).collect() };
         let (y, y1) = (self.plats(k, 0., HUS[1].0).1, self.plats(k, 0., KAJ).1);
-        fframes::svgr!(<g>{rad(HUS[0], -3.1, "url(#pdis)")}{rad(HUS[1], -2.8, "none")}<rect x="-20" y={y - 2.} width="1960" height={y1 - y + 3.} fill="#D9D3C8" /><rect x="-20" y={y1} width="1960" height="7" fill="#A9A79F" /></g>)
+        fframes::svgr!(<g>{rad(HUS[0], -3.1, "url(#pdis)")}{rad(HUS[1], -2.8, "none")}<rect x="-20" y={y - 2.} width="1960" height={y1 - y + 3.} fill="#CFC7BA" /><rect x="-20" y={y1} width="1960" height="7" fill="#95938A" /></g>)
     }
     /// allt i vattnet i återblicken
     fn vattnet<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

@@ -1,0 +1,16 @@
+plats 1: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_a render --draft -o film/abc-vaska-a-snabb.mp4
+rendering 8895 frames
+frames 890/8895 (10%) 9.7s
+frames 1779/8895 (20%) 19.3s
+frames 2669/8895 (30%) 30.0s
+frames 3558/8895 (40%) 41.1s
+frames 4448/8895 (50%) 56.0s
+WARN  usvgr::parser::image: Image has an invalid size. Skipped.
+frames 5337/8895 (60%) 67.1s
+frames 6227/8895 (70%) 78.5s
+frames 7116/8895 (80%) 91.8s
+frames 8006/8895 (90%) 105.6s
+frames 8895/8895 (100%) 119.8s
+encoding audio
+wrote film/abc-vaska-a-snabb.mp4 in 163.0s
+film/abc-vaska-a-snabb.mp4 frames 0..8895 (0.00s..296.50s) 960x540 in 163.1s

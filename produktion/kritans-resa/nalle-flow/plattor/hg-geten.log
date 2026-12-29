@@ -1,16 +1,16 @@
 stoppet före: djurets högerkant i fönstret vid start -228 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -417 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1319 (ska vara < 0)
-rendering 1267 frames
-frames 127/1267 (10%) 2.7s
-frames 254/1267 (20%) 4.4s
-frames 381/1267 (30%) 5.7s
-frames 507/1267 (40%) 7.3s
-frames 634/1267 (50%) 8.6s
-frames 761/1267 (60%) 10.2s
-frames 887/1267 (70%) 11.6s
-frames 1014/1267 (80%) 13.1s
-frames 1141/1267 (90%) 15.0s
-frames 1267/1267 (100%) 16.8s
-wrote film/hage-geten-snabb.mp4 in 17.8s
-film/hage-geten-snabb.mp4 frames 0..1267 (0.00s..42.23s) 960x540 in 17.8s
+stoppet före: djurets högerkant i fönstret vid start -1318 (ska vara < 0)
+rendering 1306 frames
+frames 131/1306 (10%) 6.8s
+frames 262/1306 (20%) 10.1s
+frames 392/1306 (30%) 12.8s
+frames 523/1306 (40%) 15.3s
+frames 653/1306 (50%) 18.1s
+frames 784/1306 (60%) 20.6s
+frames 915/1306 (70%) 22.7s
+frames 1045/1306 (80%) 25.8s
+frames 1176/1306 (90%) 28.7s
+frames 1306/1306 (100%) 30.9s
+wrote film/hage-geten-snabb.mp4 in 32.5s
+film/hage-geten-snabb.mp4 frames 0..1306 (0.00s..43.53s) 960x540 in 32.5s

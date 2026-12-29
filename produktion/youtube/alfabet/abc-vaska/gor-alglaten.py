@@ -6,7 +6,7 @@ and so on for moods in the abc väska videos and similar". Tagningar som finns h
 import json, os, re, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 UT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../ljud-original/effekter/alg-lynne')
-TAK, ANTAL = 5000, 4
+TAK, ANTAL = 5000, int(os.environ.get('ANTAL', 4))      # ANTAL=1: tre tagningar av de djupa (d-)
 FIGUR = 'Big gentle cartoon moose character, low warm round voice, slightly nasal and hollow through a big soft muzzle, cute and friendly, for a toddler picture-book cartoon'
 SLUT = 'absolutely no spoken words in any language, only the character\'s vocal sound, close dry recording, no music, no background'
 P = {'hmm': (1.2, 'one short thoughtful closed-mouth hum that rises a little at the end, curious and pondering'),
@@ -23,7 +23,9 @@ P = {'hmm': (1.2, 'one short thoughtful closed-mouth hum that rises a little at 
 DJUP = 'Very big gentle cartoon moose character, deep low chesty male voice around 150 hertz, slow and warm, never high or squeaky, slightly nasal through a big soft muzzle, cute and friendly, for a toddler picture-book cartoon'
 P2 = {'d-hmm': P['hmm'], 'd-ooo': P['ooo'], 'd-oj': (1.0, 'one short low surprised rounded vocal sound, startled but cheerful'),
       'd-hihi': (1.4, 'a short deep closed-mouth chuckle, three soft low laughs, shy and delighted'),
-      'd-aha': (1.2, 'two low hums, the second higher and longer, a happy moment of understanding')}
+      'd-aha': (1.2, 'two low hums, the second higher and longer, a happy moment of understanding'),
+      # hälsningen (Sanna 29/12: "the älg need to respond more at start and say hello"). Inga hälsningsord i prompten: då sägs de högt
+      'd-hej': (1.2, 'one short happy two-note call on an open vowel, low then a little higher, warm, greeting a friend')}
 FIGURER = {**{k: FIGUR for k in P}, **{k: DJUP for k in P2}}; P.update(P2)
 key = os.environ.get('ELEVENLABS_API_KEY') or re.findall(r"^export ELEVENLABS_API_KEY=['\"]?([^'\"\n]+)", open(os.path.expanduser('~/.zshrc')).read(), re.M)[-1]
 os.makedirs(UT, exist_ok=True); LOGG = f'{UT}/kostnad.tsv'

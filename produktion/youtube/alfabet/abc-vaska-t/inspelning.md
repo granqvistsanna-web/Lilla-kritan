@@ -93,7 +93,7 @@ Sakernas namn (*Tulpan. Tröja. Tåg. Tuta. Tårta.*) och *"Alla börjar på Te!
 
 [curious] Vad gör älgen nu?
 
-[warm] Men den är ju bakfram!
+[warm] Men den är ju bak och fram!
 
 [laughs] Så högt det lät!
 

@@ -113,8 +113,8 @@ pub const BLACKFISKEN: Stopp = Stopp { djur: "blackfisk", rigg: include_str!("..
 /// repliker: 41, 42, 43, 44, 47, 48 (45 och 46 när den är tillbaka, se `extra`)
 pub const DELFINEN: Stopp = Stopp { djur: "delfin", rigg: include_str!("../../../../avsnitt/120-bussen-till-havet/dockor/delfin/delfin-rigg.json"), hojd: 646., fot: [501., 725.], nos_x: 15., x: 1065.,
     kliv: 380., kliv_d: 2.4, handling: Handling::Havet(Delfin), repliker: [("", R41), ("", R42), ("", R43), ("", R44), ("", R47), ("", R48)], ..GRUND };
-/// faktaraderna i närbild på djuret: 07 benen, 20 armarna
-const FAKTA: [f64; 2] = [R07 + 0.5, R20 + 0.5];
+/// faktaraderna i närbild på djuret: 07 benen, 20 armarna, 13b fenorna
+const FAKTA: [f64; 3] = [R07 + 0.5, R20 + 0.5, R13B + 0.7];
 /// där djuren står på sanden, och där simmarna svävar (y i fönstret för `fot`)
 const GOLV: f64 = 806.;
 const SVAVAR: [f64; 2] = [512., 470.];
@@ -123,7 +123,7 @@ const SVAVAR: [f64; 2] = [512., 470.];
 pub(crate) fn extra(t: &Tider, r: &[(&'static str, f64); 6]) -> [f64; 6] { let inn = t.m_harm + r[3].1 + 2.; let m45 = inn + 1.9; [t.handl + 0.55, t.handl + 2.35, inn, inn + 1.7, m45, m45 + R45 + 1.] }
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker;
-    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, false, match djur { Krabba => FAKTA[0], Blackfisk => FAKTA[1], _ => 0. });
+    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, false, match djur { Krabba => FAKTA[0], Blackfisk => FAKTA[1], Skoldpadda => FAKTA[2], _ => 0. });
     // skjuter allt från och med ett fält (som floden.rs)
     fn skjut(t: &mut Tider, d: f64, n: usize) {
         let [a, b] = &mut t.kliv; let [g, h] = &mut t.gas;
@@ -131,7 +131,8 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
         if n < 5 { t.fakta = [t.fakta[0] + d, t.fakta[1] + d]; }
     }
     match djur {
-        Krabba | Skoldpadda => {}
+        Krabba => {}
+        Skoldpadda => { let d = t.k2 + 0.6 - t.m_harm; skjut(&mut t, d, 9); skjut(&mut t, R15B + 1.3, 11); }   // närbild på skalet: 15 (nallen härmar inte, Sanna 29/12), sedan helbild: 15b, den simmar upp och ner
         Blackfisk => skjut(&mut t, 1.3, 0),   // den andra armen kommer upp, sedan "En arm! Och en till!"
         Delfin => {
             let d = (t.handl + 2.6 - t.k2).max(0.); skjut(&mut t, d, 7);   // delfinen är ute ur bild i närbilden
@@ -181,6 +182,32 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     }
 }
 
+/// långt bort, bakom allt på sanden: ett litet stim efter krabban och ett efter sköldpaddan, och en ubåt när bussen tar paus (Sanna 29/12). Malin nämner dem inte.
+/// Allt är ute ur bild (eller bakom rullgardinen) innan nästa del syns. t = stoppets tid, också i nästa del
+fn langt_bort<'a>(djur: Djur, tt: &Tider, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let im = |fil: &str, x: f64, y: f64, w: f64, bh: f64, v: f64, op: f64| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({x:.1} {y:.1}) rotate({v:.2})")} x={-w / 2.} y={-w / bh / 2.} width={w} height={w / bh} opacity={op} preserveAspectRatio="none" />));
+    match djur {
+        Krabba | Skoldpadda => {
+            let u = t - tt.tut - 2.; if !(0. ..10.).contains(&u) { return Svgr::empty(); }
+            let (y0, bla) = if djur == Krabba { (300., 1) } else { (215., 0) };
+            let f: Vec<Svgr<'a>> = [(0., 0., 62.), (92., -46., 54.), (108., 40., 58.), (190., -8., 50.), (214., 62., 46.), (286., -52., 48.), (318., 22., 44.)].iter().enumerate().filter_map(|(i, &(dx, dy, w))| { let i = i as f64;
+                let x = 1700. + dx - 215. * u + 9. * (TAU * t / 3.1 + 1.9 * i).sin(); let y = y0 + dy + 9. * (TAU * t / 2.7 + 1.3 * i).sin();
+                let (fil, bh) = if i as i32 % 3 == bla { ("havet-fisk-gul-langt.png", 125. / 70.) } else { ("havet-fisk-bla-langt.png", 141. / 70.) };
+                im(fil, x, y, w, bh, 5. * (TAU * t / 0.8 + i).sin(), 0.8) }).collect();
+            fframes::svgr!(<g>{f}</g>)
+        }
+        Blackfisk => {
+            let u = t - tt.slut - 0.6; if !(0. ..20.).contains(&u) { return Svgr::empty(); }
+            let (x, y) = (1760. - 52. * u, 300. + 9. * (TAU * u / 5.).sin());
+            let b: Vec<Svgr<'a>> = (0..14).map(|i| { let t0 = 0.7 + 1.3 * i as f64; let v = (u - t0) / 2.2; if !(0. ..1.).contains(&v) { return Svgr::empty(); }
+                bubbla(1760. - 52. * t0 + 112. + 5. * (TAU * v + t0).sin(), 312. - 110. * v, (4. + 2. * sl(i as f64)) * mjuk(v / 0.15), 0.8 * (1. - mjuk((v - 0.6) / 0.4))) }).collect();
+            fframes::svgr!(<g>{b}{im("havet-ubat-langt.png", x, y, 205., UBAT, 1.2 * (TAU * u / 5. + 1.).sin(), 0.92)}</g>)
+        }
+        Delfin => Svgr::empty(),
+    }
+}
+const UBAT: f64 = 271. / 210.;
+
 impl StoppFilm {
     pub fn hv_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> {
         let [a, b, c] = platser(djur); let dx = self.lag_x - self.stopp.x;
@@ -200,18 +227,18 @@ impl StoppFilm {
                 let g = |f: f64| 9. * steg * (TAU * (t / 0.55 + f)).sin();
                 for (d, f) in [("ben-v1", 0.5), ("ben-v2", 0.), ("ben-v3", 0.5), ("ben-v4", 0.), ("ben-h1", 0.75), ("ben-h2", 0.25), ("ben-h3", 0.75), ("ben-h4", 0.25)] { satt(d, g(f)); }
                 let lyft = fonster(t, tt.handl, tt.k3 - 0.2, 0.35); let nyp = lyft * (PI * ((t - tt.handl - 0.3) / 0.6)).sin().powi(2) * fonster(t, tt.handl + 0.3, tt.k3 - 0.4, 0.1);
-                for (d, v) in [("arm-v", -7. * lyft), ("arm-h", 7. * lyft), ("finger-v", 24. * nyp), ("finger-h", -24. * nyp)] { satt(d, v); }
+                for (d, v) in [("arm-v", -7. * lyft), ("arm-h", 7. * lyft), ("finger-v", -20. * nyp), ("finger-h", 20. * nyp)] { satt(d, v); }
                 p.hel = 1.2 * steg * s(1.1, 0.);
                 // längre bort (mindre) bakom stenen, närmare när den har gått ut
                 ([x - sida, GOLV - 14. * (1. - u) - 5. * steg * s(0.55, 0.).abs() + 12. * nick], rs * (0.76 + 0.24 * mjuk(1.4 * u)), p)
             }
             Skoldpadda => {
-                let strack = fonster(t, tt.handl, tt.k3 + 0.3, 0.8); let tag = gar + 0.4 * bump(t, tt.nick, 1.2);
+                let strack = fonster(t, tt.handl, tt.k2, 0.8); let upp = fonster(t, tt.k3 + 0.3, tt.nick + 0.2, 1.3); let tag = gar + 0.4 * bump(t, tt.nick, 1.2) + 0.8 * upp + 0.9 * fonster(t, tt.fakta[0], tt.fakta[1], 0.3);
                 for (d, v) in [("fena", 12. * tag * s(1.2, 0.)), ("fena-bort", 10. * tag * s(1.2, -0.12)), ("huvud", 5. * nick)] { satt(d, v); }
-                p.huvud = [-26. * strack, -8. * strack];
+                p.huvud = [-26. * strack, -8. * strack]; p.hel += 9. * upp;
                 // guppar till i detaljbilden
                 let gupp = -20. * bump(t, tt.k1 + 0.25, 0.9);
-                ([x, SVAVAR[0] + 150. * (1. - u) + gupp - 7. * s(3., 0.2)], rs, p)
+                ([x, SVAVAR[0] + 150. * (1. - u) + gupp - 120. * upp - 7. * s(3., 0.2)], rs, p)
             }
             Blackfisk => {
                 // vinken: en våg från vänster till höger, två varv, nästa arm 0,1 s senare; de yttersta svänger mest, de innersta minst. Utåt mest, så att ingen byter plats med grannen
@@ -244,6 +271,8 @@ impl StoppFilm {
     /// kameran: (punkt, zoom); kamera() håller den inom plattan
     pub(crate) fn hv_kamera(&self, djur: Djur, t: f64) -> ([f64; 2], f64) {
         let tt = &self.t;
+        // sköldpaddan: fenorna, sedan skalet
+        if djur == Skoldpadda { if (tt.fakta[0] - 0.2..tt.fakta[1] + 0.2).contains(&t) { return (self.hv_px(djur, tt.fakta[0], [430., 610.]), 1.9); } if (tt.k2..tt.k3).contains(&t) { return (self.hv_px(djur, tt.k2, [600., 470.]), 2.0); } }
         if (tt.fakta[0] - 0.2..tt.fakta[1] + 0.2).contains(&t) { return if djur == Krabba { (self.hv_px(djur, tt.fakta[0] + 1.0, [512., 481.]), 2.75) } else { (self.hv_px(djur, tt.fakta[0], [512., 390.]), 1.75) }; }
         if t < tt.k1 || t >= tt.k3 { return ([960., 540.], 1.); }
         if t < tt.k2 {
@@ -294,16 +323,16 @@ impl StoppFilm {
         let gomd = t < tt.kliv[0];
         // gömd: bara delen som kikar fram ritas (klon, skalet, armarna, stjärten); den dyker ner när djuret kommer ut
         let kik = Self::hv_kik(djur); let ner = mjuk((t - tt.kliv[0] + 0.05) / 0.4);
-        let del = |delar: &[&'static str], mitt: [f64; 2], at: [f64; 2], v: f64, extra: Vec<(&'static str, f64)>, id: &str| fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({rs:.4}) rotate({v:.2}) translate({} {})", at[0] + dx, at[1], -mitt[0], -mitt[1])}>
-            {self.hv_docka(djur, &l, &Pose { v: extra, ..Default::default() }, delar, id, ctx)}</g>);
+        let del = |delar: &[&'static str], mitt: [f64; 2], at: [f64; 2], v: f64, extra: Vec<(&'static str, f64)>, id: &str| fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({:.4}) rotate({v:.2}) translate({} {})", at[0] + dx, at[1], rs * if djur == Blackfisk { 1.3 } else { 1. }, -mitt[0], -mitt[1])}>
+            {self.hv_docka(djur, &l, &Pose { v: extra, ..Default::default() }, delar, id, ctx)}</g>);   // roten göms alltid bakom stenens kant (Sanna 29/12: den vänstra svävade ovanför)
         let sticker = if ner >= 1. { Svgr::empty() } else { match djur {
             // klon öppnas och stängs en gång i detaljbilden
-            Krabba => { let nyp = bump(t, tt.k1 + 0.3, 0.8); del(&["finger-h", "arm-h", "klo-h"], [850., 340.], [kik[0], kik[1] + 12. + 200. * ner], 4. * (TAU * t / 2.6).sin(), vec![("finger-h", -26. * nyp)], "kik") }
+            Krabba => { let nyp = bump(t, tt.k1 + 0.3, 0.8); del(&["finger-h", "arm-h", "klo-h"], [850., 340.], [kik[0], kik[1] + 12. + 200. * ner], 4. * (TAU * t / 2.6).sin(), vec![("finger-h", 20. * nyp)], "kik") }
             Skoldpadda => Svgr::empty(),
             // en arm, 0,5 s in i detaljbilden en till
             Blackfisk => { let tva = mjuk((t - tt.k1 - 0.55) / 0.45); fframes::svgr!(<g>
-                {del(&["arm-h1"], [700., 420.], [kik[0] + 62., kik[1] + 220. * ner], 7. * (TAU * t / 1.8).sin(), vec![], "kik")}
-                {if tva > 0. { del(&["arm-v1"], [320., 420.], [kik[0] - 62., kik[1] + 8. + 220. * (ner + 1. - tva).min(1.)], 7. * (TAU * t / 1.8 + 1.4).sin(), vec![], "kik2") } else { Svgr::empty() }}</g>) }
+                {del(&["arm-h1"], [700., 420.], [kik[0] + 58., kik[1] + 12. + 240. * ner], 7. * (TAU * t / 1.8).sin(), vec![], "kik")}
+                {if tva > 0. { del(&["arm-v1"], [320., 420.], [kik[0] - 38., kik[1] + 18. + 240. * (ner + 1. - tva).min(1.)], 7. * (TAU * t / 1.8 + 1.4).sin(), vec![], "kik2") } else { Svgr::empty() }}</g>) }
             Delfin => { let vift = (TAU * t / 1.3).sin() * (0.45 + 0.55 * fonster(t, tt.k1 + 0.2, tt.kliv[0], 0.3)); del(&["stjart"], [860., 540.], [kik[0], kik[1] + 16. + 190. * ner], -76. + 13. * vift, vec![], "kik") }
         } };
         let docka = |bara: &[&str], id: &str| if !(-900. ..2600.).contains(&x) { Svgr::empty() } else { let k = rs * l.skala; fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({k:.4} {:.4}) translate({} {})", q[1], k * (1. + 0.6 * l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.hv_docka(djur, &l, &p, bara, id, ctx)}</g>) };
@@ -313,7 +342,7 @@ impl StoppFilm {
         let e = extra(tt, &self.stopp.repliker);
         let sma = match djur {
             Krabba => fframes::svgr!(<g>{bubblor(t, 1180. + dx, 700., &[(tt.nick + 0.3, 0., 8.), (tt.nick + 0.6, 14., 6.)])}</g>),
-            Skoldpadda => bubblor(t, x0 - 250., 330., &[(tt.kliv[1] - 0.4, 0., 8.), (tt.kliv[1] - 0.1, 16., 6.), (tt.nick + 0.2, 4., 8.)]),
+            Skoldpadda => bubblor(t, x0 - 250., 330., &[(tt.kliv[1] - 0.4, 0., 8.), (tt.kliv[1] - 0.1, 16., 6.), (tt.k3 + 0.9, 4., 8.), (tt.k3 + 1.3, 18., 6.), (tt.nick + 0.2, 4., 8.)]),
             Blackfisk => fframes::svgr!(<g>{sandmoln(x0, GOLV + 8., 150., (t - tt.kliv[1] + 0.1) / 1.2)}{sandmoln(x0, GOLV + 8., 130., (t - tt.nick + 0.3) / 1.2)}{bubblor(t, x0 + 190., 560., &[(tt.kliv[0] + 0.9, 0., 9.), (tt.kliv[0] + 1.2, 16., 7.), (tt.handl + 0.5, 40., 8.)])}</g>),
             // en rad små bubblor blir kvar när den simmar ut, de sista stiger i det tomma vattnet
             Delfin => { let b: Vec<Svgr<'a>> = (0..8).map(|i| { let i = i as f64; bubblor(t, x0 + 170. - 95. * i, 400. - 40. * (0.4 * i).sin(), &[(e[0] + 0.55 + 0.13 * i, 0., 7. + 3. * sl(i)), (e[0] + 1.6 + 0.42 * i, 26., 6. + 3. * sl(i + 4.))]) }).collect(); fframes::svgr!(<g>{b}</g>) }
@@ -327,7 +356,7 @@ impl StoppFilm {
         // bläckfisken svävar över stenen och landar framför den
         let framfor = djur == Blackfisk && t > 0.5 * (tt.kliv[0] + tt.kliv[1]);
         let (kropp, kropp2) = if framfor { (Svgr::empty(), kropp) } else { (kropp, Svgr::empty()) };
-        fframes::svgr!(<g>{vag}{bak}{luft}{mark}{sticker}{kropp}{fram}{kropp2}{sma}{nara}{gras}</g>)
+        fframes::svgr!(<g>{langt_bort(djur, tt, t, ctx)}{vag}{bak}{luft}{mark}{sticker}{kropp}{fram}{kropp2}{sma}{nara}{gras}</g>)
     }
 }
 thread_local!(static RUTOR: serde_json::Value = serde_json::from_str(include_str!("hav-rutor.json")).expect("hav-rutor.json"));

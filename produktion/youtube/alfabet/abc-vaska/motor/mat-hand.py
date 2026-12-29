@@ -27,7 +27,7 @@ for x in sys.argv[sys.argv.index("--till") + 1:] if "--till" in sys.argv else []
     nar, bild, v, sk, var = x.split(":"); jobb.append((f"{bild} {nar}", nar, bild, float(v), float(sk), tuple(map(int, var.split(",")))))
 kam = [tuple(map(float, r.split()[1:])) for r in kor("tid", *[j[1] for j in jobb])]      # sekunden och kameran
 d = Path(tempfile.mkdtemp(prefix="mat-"))
-subprocess.run(["bash", str(ROT / "verktyg/rendera-plats.sh"), prog, "frame", ",".join(f"{k[0]:.4f}s" for k in kam), "-o", str(d)], cwd=HAR, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.run(["bash", str(ROT / "verktyg/rendera-plats.sh"), prog, "frame", ",".join(dict.fromkeys(f"{k[0]:.4f}s" for k in kam)), "-o", str(d)], cwd=HAR, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 filer = {float(f.name[:-5]): f for f in d.glob("*.png")}
 for (namn, _, bild, v, sk, (gx, gy)), (t, kx, ky, z) in zip(jobb, kam):
     f = filer[min(filer, key=lambda x: abs(x - t))]

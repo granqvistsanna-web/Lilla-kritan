@@ -81,6 +81,9 @@ pub const fn slag(id: &'static str, vy: Vy, d: f64, text: &'static [(f64, &'stat
 const SLAGEN: [&str; 40] = ["a1", "a2", "a3", "a4", "1a", "1e", "1f", "1g", "1h", "1i", "2a", "2e", "2f", "2g", "2h", "2i", "3a", "3e", "3f", "3g", "4q", "4a", "4e", "4g", "4h", "4i",
     "5q", "5a", "5e", "5g", "5h", "5i", "f1", "f2", "f3", "g1", "g3", "g4", "h1", "h2"];
 
+/// de här av dem får strykas (P, 29/12): utan e svarar bokstaven ja när saken landar i väskan
+const FAR_STRYKAS: [&str; 7] = ["2e", "2i", "4q", "4e", "4i", "5q", "5e"];
+
 /// det kritan ritar framme (sak 5): bilden, måtten, skalan i världen, mitten och foten där, ordet, konturen (data/…-kontur.json), var kritan
 /// väntar (i skärmen, från teckningens mitt) och linjens färg
 pub struct Ritad { pub bild: &'static str, pub wh: [f64; 2], pub skala: f64, pub x: f64, pub fot: f64, pub ord: &'static str, pub kontur: &'static str, pub vanta: [f64; 2], pub farg: &'static str }
@@ -161,6 +164,8 @@ pub trait Bokstav: Send + Sync {
     fn i_facket(&self, _m: &M, _i: usize, _s: f64) -> [f64; 3] { [0.; 3] }
     /// bakgrundsmusiken tystnar [från, till] (s i filmen), t.ex. när något i bilden spelar egen musik (R: radion). Tonas på 0,25 s och börjar om från början efteråt
     fn tyst(&self, _m: &M) -> Vec<[f64; 2]> { vec![] }
+    /// siluetten i sakens fack, 0–1. Alla syns som standard. Dold tills Malin frågar avslöjar väskan inte gissningarna (P)
+    fn siluett(&self, _m: &M, _i: usize, _t: f64) -> f64 { 1. }
     /// sakens eget ljud när den har landat, i stället för motorns pling: (namn, styrka)
     fn landljud(&self, _m: &M, _i: usize) -> Option<(&'static str, f64)> { None }
     /// bokstavens egna toner utöver motorns: (tid, 1 glad / 2 ja / 3 nej / 4 hejda, växer den)
@@ -169,7 +174,8 @@ pub trait Bokstav: Send + Sync {
     /// något som har landat på märket, i dess egna mått (mitten 0, 0, radien 105): ett popcorn, stänk
     fn pa_market<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64) -> Svgr<'a> { Svgr::empty() }
     /// Malins röst: mappen under assets/ljud/roster/ och en fil (utan .m4a) per replik i slagens text, i filmens ordning (motor/rost-tider.py
-    /// skriver listan). Tom lista som standard: textremsa i stället för röst, och ljudet som förut
+    /// skriver listan). Tom lista som standard: textremsa i stället för röst, och ljudet som förut. "" för en replik som inte är inspelad än:
+    /// den får textremsa, resten röst
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("", &[]) }
     /// älgens stämningsljud (verktyg/algljud.json) när rösten är i: (slag, s in i slaget, fil under assets/ljud/effekter/ utan .m4a, styrka).
     /// motor/rost-tider.py föreslår listan: aldrig över Malins röst. Tom som standard
@@ -189,7 +195,8 @@ impl M {
         m.kontrollera();
         m.small = m.b.small(&m);
         let at = |id: &str, s: f64| m.t0(id) + s;
-        let mut v = vec![(at("a3", 5.7), 1, false), (at("a4", 2.3), 1, false), (at("f1", 7.5), 1, false), (at("g4", 0.3), 2, true), (at("h1", 0.9), 1, false), (at("h1", 8.9), 1, false), (at("h2", 3.8), 4, false)];
+        let mut v = vec![(at("a3", 5.7), 1, false), (at("a4", 2.3), 1, false), (at("g4", 0.3), 2, true), (at("h1", 0.9), 1, false), (at("h1", 8.9), 1, false), (at("h2", 3.8), 4, false)];
+        if m.raknar() { v.insert(2, (at("f1", 7.5), 1, false)); }
         v.extend((1..=5).map(|i| (m.ja(i), if i == FEL { 3 } else { 2 }, true)));
         v.extend(m.b.toner(&m));
         m.toner = v;
@@ -197,23 +204,26 @@ impl M {
     }
     /// stannar direkt, med vad som är fel, i stället för en konstig film: slagen finns i ordning och bildernas mått är bildernas
     fn kontrollera(&self) {
-        let pos: Vec<usize> = SLAGEN.iter().map(|id| self.f.slag.iter().position(|s| s.id == *id).unwrap_or_else(|| panic!("slaget {id} saknas i filmen"))).collect();
+        let pos: Vec<usize> = SLAGEN.iter().filter(|id| self.har(id) || !FAR_STRYKAS.contains(id)).map(|id| self.f.slag.iter().position(|s| s.id == *id).unwrap_or_else(|| panic!("slaget {id} saknas i filmen"))).collect();
         assert!(pos.windows(2).all(|w| w[0] < w[1]), "slagen ligger i fel ordning, ska vara {SLAGEN:?}");
         let matt: Value = serde_json::from_str(self.f.matt).expect("data/matt.json");
         let koll = |namn: String, wh: [f64; 2]| { let m = &matt[&namn]; assert!(m[0].as_f64() == Some(wh[0]) && m[1].as_f64() == Some(wh[1]), "{namn}: måtten i filmen är {wh:?}, i data/matt.json {m}"); };
         for t in &self.f.ting { koll(format!("{}.png", t.bild), t.wh); if t.tal.fil == format!("{}.png", t.bild) { koll(t.tal.fil.into(), [t.tal.w, t.tal.h]); } }
         koll(self.f.ritad.bild.into(), self.f.ritad.wh);
     }
+    pub fn har(&self, id: &str) -> bool { self.f.slag.iter().any(|s| s.id == id) }
     /// slagets start i s
     pub fn t0(&self, id: &str) -> f64 { self.start[self.f.slag.iter().position(|s| s.id == id).unwrap_or_else(|| panic!("slaget {id} saknas"))] }
     pub fn slag_vid(&self, t: f64) -> (&'static Slag, f64) { let i = self.start.iter().rposition(|&a| a <= t + 1e-9).unwrap_or(0); (&self.f.slag[i], t - self.start[i]) }
     /// framme: från g1 till slutet
     pub fn ute(&self, t: f64) -> bool { t >= self.t0("g1") }
-    pub fn ja(&self, i: usize) -> f64 { self.t0(&format!("{i}e")) + self.f.ja_s[i - 1] }
+    pub fn ja(&self, i: usize) -> f64 { let e = format!("{i}e"); if self.har(&e) { self.t0(&e) + self.f.ja_s[i - 1] } else { self.landar(i) + 0.25 } }
     /// slingans sak landar i sitt fack (bilden uppifrån)
     pub fn landar(&self, i: usize) -> f64 { self.t0(&format!("{i}h")) + 0.7 }
     /// sak k (0–3) poppar i uppräkningen (f1)
     pub fn pop(&self, k: usize) -> f64 { self.t0("f1") + 2.4 + 1.2 * k as f64 }
+    /// räknas orden upp i f1 (uppifrån, minst 9 s)? Är f1 kortare eller från sidan är uppräkningen struken (receptets Det som stryks): då inga plopp och ingen ton
+    pub fn raknar(&self) -> bool { self.f.slag.iter().any(|s| s.id == "f1" && s.vy == Uppifran && s.d >= 9.) }
     pub fn hoppar(&self, h: &Hopp) -> f64 { self.t0(h.slag) + h.s }
     /// motorns lock (se Bokstav::lock)
     pub fn lock(&self, t: f64) -> f64 {

@@ -1,0 +1,17 @@
+plats 2: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_n render --draft -o film/abc-vaska-n-snabb.mp4
+rendering 9108 frames
+frames 911/9108 (10%) 10.8s
+frames 1822/9108 (20%) 19.9s
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 2733/9108 (30%) 30.0s
+frames 3644/9108 (40%) 38.4s
+WARN  usvgr::parser::image: Image has an invalid size. Skipped.
+frames 4554/9108 (50%) 49.0s
+frames 5465/9108 (60%) 60.1s
+frames 6376/9108 (70%) 72.3s
+frames 7287/9108 (80%) 82.3s
+frames 8198/9108 (90%) 92.0s
+frames 9108/9108 (100%) 100.8s
+encoding audio
+wrote film/abc-vaska-n-snabb.mp4 in 109.1s
+film/abc-vaska-n-snabb.mp4 frames 0..9108 (0.00s..303.60s) 960x540 in 109.1s

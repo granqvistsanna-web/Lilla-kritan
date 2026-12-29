@@ -5,7 +5,7 @@
 53-flodhasten  [warm] Flodhästen.
 54-leran  [warm] Leran.
 55-vassen  [warm] Vassen.
-56-och-den-lilla-on  [happy] Och den lilla ön.
+56-och-motorbaten  [happy] Och motorbåten.
 57-framme-vid-vassen  [happy] Nu är bussen framme, vid den höga vassen!
 58-tack-bussen  [cheerful] Tack, bussen!
 59-fin-resa  [warm] Åh, vilken fin resa!

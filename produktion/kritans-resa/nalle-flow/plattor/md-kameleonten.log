@@ -1,19 +1,19 @@
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
 rendering 1141 frames
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
-frames 115/1141 (10%) 2.3s
-frames 229/1141 (20%) 2.9s
-frames 343/1141 (30%) 3.7s
-frames 457/1141 (40%) 4.7s
-frames 571/1141 (50%) 5.6s
-frames 685/1141 (60%) 6.4s
-frames 799/1141 (70%) 7.2s
-frames 913/1141 (80%) 8.0s
-frames 1027/1141 (90%) 9.1s
-frames 1141/1141 (100%) 10.0s
-wrote film/mada-kameleonten-snabb.mp4 in 10.5s
-film/mada-kameleonten-snabb.mp4 frames 0..1141 (0.00s..38.03s) 960x540 in 10.5s
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+frames 115/1141 (10%) 4.8s
+frames 229/1141 (20%) 6.2s
+frames 343/1141 (30%) 7.7s
+frames 457/1141 (40%) 9.2s
+frames 571/1141 (50%) 10.9s
+frames 685/1141 (60%) 12.6s
+frames 799/1141 (70%) 14.3s
+frames 913/1141 (80%) 15.8s
+frames 1027/1141 (90%) 17.5s
+frames 1141/1141 (100%) 18.9s
+wrote film/mada-kameleonten-snabb.mp4 in 19.7s
+film/mada-kameleonten-snabb.mp4 frames 0..1141 (0.00s..38.03s) 960x540 in 19.7s

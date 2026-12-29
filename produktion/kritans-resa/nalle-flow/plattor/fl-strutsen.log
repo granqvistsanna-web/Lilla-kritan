@@ -1,16 +1,16 @@
-stoppet före: djurets högerkant i fönstret vid start -238 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -99 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -304 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1143 (ska vara < 0)
-rendering 1015 frames
-frames 102/1015 (10%) 1.6s
-frames 203/1015 (20%) 3.5s
-frames 305/1015 (30%) 5.1s
-frames 406/1015 (40%) 9.2s
-frames 508/1015 (50%) 11.9s
-frames 609/1015 (60%) 14.4s
-frames 711/1015 (70%) 17.0s
-frames 812/1015 (80%) 19.7s
-frames 914/1015 (90%) 21.6s
-frames 1015/1015 (100%) 23.4s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-strutsen-utan-nalle.mp4 in 31.5s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-strutsen-utan-nalle.mp4 frames 0..1015 (0.00s..33.83s) 1920x1080 in 31.5s
+stoppet före: djurets högerkant i fönstret vid start -1142 (ska vara < 0)
+rendering 871 frames
+frames 88/871 (10%) 4.0s
+frames 175/871 (20%) 6.0s
+frames 262/871 (30%) 7.4s
+frames 349/871 (40%) 8.7s
+frames 436/871 (50%) 14.7s
+frames 523/871 (60%) 16.2s
+frames 610/871 (70%) 17.4s
+frames 697/871 (80%) 18.6s
+frames 784/871 (90%) 23.5s
+frames 871/871 (100%) 24.9s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-strutsen-utan-nalle.mp4 in 27.5s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/flod-strutsen-utan-nalle.mp4 frames 0..871 (0.00s..29.03s) 1920x1080 in 27.5s

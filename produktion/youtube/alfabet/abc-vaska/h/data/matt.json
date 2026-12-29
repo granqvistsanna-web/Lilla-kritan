@@ -1,0 +1,100 @@
+{
+ "tofs.png": [
+  420,
+  552
+ ],
+ "bock.png": [
+  620,
+  452
+ ],
+ "staket.png": [
+  597,
+  334
+ ],
+ "tuva-bred.png": [
+  460,
+  270
+ ],
+ "tuva-klover.png": [
+  300,
+  302
+ ],
+ "moln-mellan.png": [
+  514,
+  292
+ ],
+ "moln-liten.png": [
+  404,
+  234
+ ],
+ "plagg.png": [
+  889,
+  530
+ ],
+ "plagg": [
+  290.0,
+  35.0,
+  444.5,
+  265.0
+ ],
+ "vaska-bas.png": [
+  1000,
+  722
+ ],
+ "vaska-lock-ut.png": [
+  1000,
+  722
+ ],
+ "vaska-oppen-lock.png": [
+  1699,
+  771
+ ],
+ "vaska-oppen-lada.png": [
+  1941,
+  571
+ ],
+ "vaska-oppen-fram.png": [
+  1941,
+  360
+ ],
+ "vaska-uppifran.png": [
+  1200,
+  971
+ ],
+ "hopprep.png": [
+  502,
+  700
+ ],
+ "ho.png": [
+  700,
+  530
+ ],
+ "sadel.png": [
+  509,
+  680
+ ],
+ "hink.png": [
+  550,
+  690
+ ],
+ "harborste.png": [
+  710,
+  344
+ ],
+ "hast.png": [
+  1200,
+  966
+ ],
+ "hink-ner.png": [
+  550,
+  690
+ ],
+ "hink-svang-1.png": [
+  550,
+  690
+ ],
+ "hink-svang-2.png": [
+  550,
+  690
+ ]
+}

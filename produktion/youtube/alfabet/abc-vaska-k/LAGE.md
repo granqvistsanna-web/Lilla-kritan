@@ -1,6 +1,41 @@
 # Läget för ABC väska K
 
-Manus, röstrader och bildnoter ligger i [`../packa-k/`](../packa-k/), koden i [`../abc-vaska/k/`](../abc-vaska/k/). Förhandsvisningen `ABC-k4` (4:47, textremsa i stället för röst) ligger under *Att granska*.
+Manus, röstrader och bildnoter ligger i [`../packa-k/`](../packa-k/), koden i [`../abc-vaska/k/`](../abc-vaska/k/).
+
+## Sannas tre anteckningar 29/12, andra omgången
+
+Filmen: `film/abc-vaska-k-rost-snabb-4.mp4` (5:01, förut 5:28). Den förra ligger i `film/aldre/`.
+
+- **Tempot** (*"add a bit more faster pacing overall"*): 27 s bort ur väntan i slagen. Malins röst är inte snabbare. Gisspausen efter *"Börjar … på K?"* är 2,5 s (förut 2,9), landningen i väskan 3,2 s (3,8), dansen efter 2,0 s (2,8), tuggorna 1,7 s (1,95). Bara `k/src/film.rs`, motorn och de andra bokstäverna är orörda.
+- **0:10** (förut 0:20 i anteckningen): *"Då måste vi packa väskan!"* i stället för *"Väskan är tom."* Älgen svarar med *aha* och en nick i stället för *oj* och en huvudskakning.
+- **Prasslet** (`3b`, nu 1:46): `prassel-tyg.mp3` låg där men var nästan tyst (topp −25 dB). Nu `prassel-tyg-1`, starkare, i `3b`, `3x` och `3g`. Det prasslar först, sedan frågar Malin, och så prasslar det igen. B (`3c`) och P (`g8`) använder fortfarande den svaga filen.
+
+**Sex repliker väntar på Sannas ja till inspelning:** de fem i tabellen nedan och `a2` [happy] Då måste vi packa väskan! De står som textremsa.
+
+## Sannas anteckningar 29/12 rättade
+
+Bygger på provet från samma dag (älgens hej, nallen i väskan, klockan som gissning), som nu är med i hela filmen.
+
+- **Öppningen** (0:08, *"need elk sayig hej, and reply more to malin in the beginning"*): `a1` hej-ljud, stor vink och ett litet skutt efter *"Hej, älgen!"*. `a2`: lampan blinkar två gånger, älgen nickar, *ooo* efter *"Älgen ska sova i skogen!"*, och *oj* med en huvudskakning åt *"Väskan är tom."* (ersatt, se ovan) `a4`: nick och *aha* åt regeln. `h2`: samma hej-ljud efter *"Hej då, älgen!"*.
+- **Korven** (1:23, *"älgen kanske får äta en korv om den är hungrig, och lägga ner en till korv tll väskan"*): kurret är nu orsaken till ätandet, ett skämt i två steg. `2x` längtar och nickar, `2y` äter upp korven i tre tuggor (den blir kortare för varje), *mums*, `2z` *oj*, hämtar en till. Den nya hamnar i väskan.
+- **Nallens tråd:** bredvid väskan från början, borta (`4q`), i väskan (`x1`), i famnen och ner igen (`x2`), upp i famnen före avfärden (`p1`), i famnen i skogen, i sömnen, på morgonen och vid hej då. När älgen ligger hålls den av höger arm (`NALLE_LIGG`): vänster är riggens sovarm.
+- **Struket ur filmen, inspelat och kvar på disk:** 17 *Börjar korv på Kå?* (K:et svarar själv, receptets *Mer gissa, mindre lära*, så att slingan inte blir för lång) och 26 *Vad fattas här?* (redan i provet).
+
+**Fem repliker väntar på Sannas ja till inspelning** (textremsa i filmen, `""` i `ROST`), 123 tecken med taggar:
+
+| Slag | Replik |
+|---|---|
+| `2x` | [curious] Är älgen hungrig? |
+| `2z` | [happy] En korv till! |
+| `x1` | [curious] Vem gömmer sig i väskan? |
+| `x2` | [happy] Nallen! |
+| `n1` | [softly] God natt, nallen. |
+
+De står inte i `rost.txt` än, så `motor/rost-tider.py k` stannar på dem tills de är tillagda.
+
+**Filmen:** `film/abc-vaska-k-rost-snabb-3.mp4` (5:28, förut 4:49), upplagd som `ABC-k4` under *Att granska* 29/12, båda anteckningarna avbockade. `qa-film.sh` utan anmärkning, 0 `Compilation took longer`, täta bilder (6/s) runt varje ändrad rörelse. Den förra ligger i `film/aldre/`.
+
+**Inte kontrollerat:** ingen har lyssnat på ljudet. Tightast är `h2`: hej-ljudet börjar 0,25 s efter *"Hej då, älgen!"* och slutar 0,22 s före *"Hej då, K!"*. Pauserna vid de fem oinspelade replikerna är uppskattade. Slutet (kritiris och prenumerera-kort, T:s `avslut.sh`) är inte med. Inte committat.
 
 ## Sannas punkt 26/12 rättad i koden (kl. 13)
 
@@ -13,7 +48,7 @@ Manus, röstrader och bildnoter ligger i [`../packa-k/`](../packa-k/), koden i [
 
 **Bilder:** [`fore-efter-26-dec.jpg`](fore-efter-26-dec.jpg) (före ur filmen, efter ur koden) och [`tata-26-dec.jpg`](tata-26-dec.jpg) (6 per sekund runt rörelserna).
 
-**Filmen under *Att granska* är äldre än koden.** Bara stillbilder är gjorda, ingen film: rörelsen är inte sedd i farten. Rendera när Sanna har släppt pausen (`/tmp/lk-render-paus`), från repots rot:
+**Renderad sedan dess** (`film/abc-vaska-k-rost-snabb-3.mp4`, 29/12). Så renderas en ny snabb film, från repots rot:
 
 ```bash
 mkdir -p produktion/youtube/alfabet/abc-vaska/k/film && cd produktion/youtube/alfabet/abc-vaska/k && CARGO_INCREMENTAL=0 bash ../../../../../verktyg/rendera-plats.sh cargo run --release -- render --draft -o film/abc-vaska-k-snabb.mp4 > film/render.log 2>&1

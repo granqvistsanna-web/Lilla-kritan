@@ -4,9 +4,20 @@
 
 Sanna valde havet 2026-12-25 ur [planen för nästa resor](../../format/kritans-resa-plan.md). Stopptabellen, berättelsen och raderna är Claudes förslag, godkända av Sanna 2026-12-25 (*"Godkänn manuset"*).
 
-## LÄGE 2026-12-29, natten
+## LÄGE 2026-12-29
 
-**Förhandsvisning med Malins röst, 4.51, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-120-forhandsvisning.mp4`, halv storlek). Första versionen med Malins röst. Klippan i första bilden står längre åt höger, så att den inte skymtar i fönstret och sedan försvinner när kameran åker in. Lyssna gärna på raderna 10, 22, 27, 30 och 46, där pauserna vid klippen är korta. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+**Förhandsvisning med Sannas sex noter inlagda, 4.57, ligger under Att granska sedan 29/12** (`film/avsnitt-120-forhandsvisning.mp4`, halv storlek, varma melodin). Den förra versionen ligger i `film/aldre/`. De tre nya replikerna är kontrollerade med whisper, men ingen människa har lyssnat på dem än. Den här raden gäller före äldre lägen nedan.
+
+## Ändrat 2026-12-29, Sannas sex noter
+
+| Not | Ändring |
+|---|---|
+| 0:40 klorna | den lilla klon satt spegelvänd: nu böjer den sig in mot den stora (`dockor/bygg.py`) |
+| 0:58 fiskar | ett litet blekt stim långt bort efter krabban, och ett efter sköldpaddan. Borta innan nästa del syns |
+| 1:17 nallen | närbilden *Nallen sträcker också på halsen!* är borta |
+| 1:19 fakta | tre nya rader: 13b, 15 och 15b (godkända av Sanna 29/12, inspelade samma dag) |
+| 1:37 armarna | den vänstra armen svävade ovanför stenen. Båda är större och sticker upp bakom kanten |
+| 2:12 ubåten | 070:s ubåt i gult glider förbi långt bort när bussen tar paus. Malin nämner den inte |
 
 ## Status
 
@@ -58,7 +69,7 @@ Samma som i 104, 106, 108, 110 och 111: ingen sång, fler än 6 utsnitt, fler ä
 - **Krabban och bläckfisken är vända mot oss**, inte i profil. Krabban går åt sidan, och det syns bara framifrån. Bläckfiskens åtta armar syns inte från sidan. Sköldpaddan och delfinen är i profil och vända åt vänster.
 - **En extra rad i vägen in** (01b), för att barnet ska förstå var bussen är.
 - **Bussen stannar vid korallen, inte vid introts ikon.** Vågen finns på ytan, och där är vi inte (se **Öppet**).
-- **Ingen närbild på djuret vid stopp 2 och 4.** De har ingen faktarad.
+- **Ingen närbild på djuret vid stopp 4.** Det har ingen faktarad.
 
 ## Raderna
 
@@ -105,9 +116,11 @@ Klorna klapprar i luften bredvid kroppen, aldrig mot stenen eller varandra. Krab
 | klipp: detalj på skalet, som guppar till | 12 *Hm … ett skal! Vem är det där?* | |
 | gisspaus 3 s: sköldpaddan simmar fram ur sjögräset med två långsamma simtag. Den syns hel och svävar still | – | `simma-2` (mycket lågt) |
 | sköldpaddan poppar | 13 *En sköldpadda!* | `pop` |
-| **sköldpaddan sträcker fram halsen** och tittar på nallen | 0,6 s in: 14 *Sköldpaddan sträcker på halsen.* | |
-| klipp: närbild på nallen, som sträcker på halsen | 15 *Nallen sträcker också på halsen!* | `nalle-hmm-1` (−11,2) |
-| klipp: helbild. Sköldpaddan nickar och lyfter en fena | 16 *Hej då, sköldpaddan!* | `nalle-hejda-2` (−5,2) |
+| klipp: närbild på fenorna, som tar simtag | 13b *Den simmar med fenorna.* | `simma-1` (mycket lågt) |
+| klipp: helbild. **sköldpaddan sträcker fram halsen** och tittar på nallen | 0,6 s in: 14 *Sköldpaddan sträcker på halsen.* | |
+| klipp: närbild på skalet | 15 *Skalet är hårt som en sten.* | |
+| klipp: helbild. Sköldpaddan simmar uppåt med nosen först och kommer ner igen, två små bubblor | 15b *Ibland simmar den upp och andas luft.* | `simma-2` (mycket lågt) |
+| Sköldpaddan nickar och lyfter en fena | 16 *Hej då, sköldpaddan!* | `nalle-hejda-2` (−5,2) |
 | tut, landskapet glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
 
 Halsen är en egen målad bit som glider fram ur skalet. Den böjs inte. Den sträcks bara lite, för en havssköldpadda kan inte dra in huvudet.
@@ -248,10 +261,10 @@ Lyssna särskilt på *botten*, *korall* (betoning på sista stavelsen, *korallen
 ## Regelkoll
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling (*"Vill du fika …"* sägs till nallen). *Åtta armar* är en faktarad, ingen räknar. ✅
-- En närbild på nallen vid varje stopp (09, 15, 22, 44), och alla fyra har en replik. ✅
+- En närbild på nallen vid tre stopp (09, 22, 44), och alla tre har en replik. Vid sköldpaddan härmar nallen inte (Sanna 29/12). ✅
 - Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 24, 48. ✅
-- En liten sann sak vid två stopp: krabbor går mest åt sidan, för benen böjs åt det hållet, och en åttaarmad bläckfisk har åtta armar. ✅
+- En liten sann sak vid tre stopp: sköldpaddan simmar med fenorna, har ett hårt skal och måste upp och andas luft (Sanna 29/12: *"add more facts about sköldpadda"*), krabbor går mest åt sidan, för benen böjs åt det hållet, och en åttaarmad bläckfisk har åtta armar. ✅
 - Varje djur nämns högst fyra gånger i stoppen och återblicken. Delfinen: 42, 44, 47, 53. Därför *"Där är **den**!"*. ✅
 - Inget avslöjas före gissningen: snäckan, sjögräset och korallen syns utan namn. Delfinen varken syns eller nämns före stopp 4, och fiskarna syns först i fikapausen. ✅
 - Allt hör ihop: krabba, havssköldpadda, åttaarmad bläckfisk och delfin finns alla i varma, grunda hav med koraller. ✅

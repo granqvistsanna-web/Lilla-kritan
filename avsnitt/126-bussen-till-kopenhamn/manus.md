@@ -4,6 +4,14 @@ Andra **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm …"* och sedan *"Skriv manusen"* (Köpenhamn och Stockholm). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 15.
 
+## LÄGE 2026-12-29, förmiddagen
+
+Sannas fyra kommentarer 29/12, rättade i förhandsvisningen:
+- **1:16** *"remove snurrar i vinden and add snurrar när man trampar"* → rad 14 är ny, och båda hjulen och pedalerna snurrar (`ladcykel` i `kopenhamn.rs`, bakhjulet och veven är borttagna ur `ladcykel-kropp.png`). Vindpusten i blommorna är borta. Rad 12–17 är inspelade på nytt i en tagning, så att tonen hänger ihop.
+- **2:33** *"make drawing more clear"* → kritan ritar brödet för sig och fatet för sig, fyra vikta hörn, sylten och glasyren som enkla streck (`kopenhamn-detaljer.json`, `lager/wiener-form.png`).
+- **3:03** *"something like prästkragen är gul i mitten med vita blad and add a bee flyger förbi"* → rad 34 är ny (32–34 i en tagning), och biet ur `gissa-siluett` flyger förbi (`biet` i fikans `kopenhamn.rs`).
+- **4:03** *"better pling that sounds like broöppning create honk with elevenlabs"* → bron har ett eget horn (`ljud/bro-signal-1` och `-2`) i stället för alla `ding`, också när bron ska öppnas och i återblicken.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5:02, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-126-forhandsvisning.mp4`, halv storlek). Med Malins röst. De fyra kraven är kontrollerade: samma kaj och hus före och efter glidet in, kafékvinnan i bageriet, husrad på två djup, och väderkvarnen i stället för boet i fikapausen. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -193,7 +201,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 - **Vattnet är alltid med.** Kajkanten går genom hela resan, så att bron och svanen har en plats att komma ifrån.
 - **Bron är en sak som gör något stort.** Det stora ögonblicket i 124 var en storlek; här är det en rörelse, och bussen måste vänta.
 - **Båten har ingen ombord.** Den glider igenom och tutar, som karusellen snurrade av sig själv.
-- **Cykeln rör sig med vinden**, inte av sig själv: hjulet snurrar sakta och klockan plingar.
+- **Cykeln visar vad som händer när man trampar** (Sanna 29/12, inte vinden): pedalerna går runt och hjulen snurrar, och klockan plingar.
 
 ## Avsteg från `format/regler.md` och receptet
 
@@ -260,7 +268,7 @@ Wienerbrödet och prästkragarna finns i bilden hela stoppet men nämns inte, de
 | klipp: detalj på hjulet, som står still | 12 *Hm … ett hjul! Vad är det där?* | |
 | gisspaus 3 s: bussen rullar sakta några meter till, häcken glider undan. En cykel med en stor trälåda fram, full med blommor | – | bussen, lågt |
 | cykeln poppar | 13 *En cykel!* | `pop`, `cykelklocka` |
-| **en vindpust: framhjulet snurrar sakta** och blommorna i lådan vajar | 0,6 s in: 14 *Hjulet snurrar i vinden.* | ett mjukt tickande från hjulet |
+| **pedalerna går runt och båda hjulen snurrar** | 0,6 s in: 14 *Hjulet snurrar när man trampar.* | ett mjukt tickande från hjulet |
 | klipp: halvbild längs väggen. Fem cyklar på rad i ett ställ, i olika färger | 15 *I Köpenhamn finns det cyklar överallt!* | `nalle-wow-2` (−8,6) efter raden |
 | klipp: helbild. Klockan på cykeln plingar | 16 *Hej då, cykeln!* | `cykelklocka`, `nalle-hejda-2` (−5,2) |
 | tut, väggen glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
@@ -298,7 +306,7 @@ Svanen är nästan tyst på riktigt och får inget läte, bara vattnet. Den simm
 | två smulor faller från kanten. Nallen slickar sig om munnen | 31 *Wienerbrödet är sött och frasigt.* | `knaster` (lågt), `nalle-nojd-2` (−18,2) |
 | **lila rullgardin**, kritan ritar prästkragen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | prästkragen fylls i | 33 *En prästkrage!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| blomman vajar, och en till skjuter upp bredvid. Nallen följer den med blicken | 34 *Prästkragarna växer i gräset.* | `nalle-wow-2` (−8,6) |
+| blomman vajar, och en till skjuter upp bredvid. Ett bi flyger förbi framför dem och ut till höger, Malin nämner det inte | 34 *Prästkragen är gul i mitten, med vita blad.* | `nalle-wow-2` (−8,6) |
 | **havsblå rullgardin**, kritan ritar boet: en stor rund hög av strån, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | boet fylls i | 36 *Ett bo!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
 | **den lilla svanen ligger i boet**, stoppar näbben under vingen och blundar | 37 *Här vilar svanen.* | |
@@ -311,15 +319,15 @@ Bron varken syns eller nämns i pausen. Ingen gul rullgardin. Wienerbrödet är 
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: kajen och vattnet. Bussen bromsar och stannar. En klocka ringer, ding, ding, ding. Nallen lutar sig fram mot rutan | – | `ding` tre gånger, `nalle-hmm-1` (−11,2) |
+| helbild: kajen och vattnet. Bussen bromsar och stannar. Brons horn tutar, långt och kort. Nallen lutar sig fram mot rutan | – | `bro-signal-1`, `nalle-hmm-1` (−11,2) |
 | klipp till utsidan, detalj: vägen framför bussen har en springa tvärs över, och den ena kanten har lyft sig en liten bit. Den står still | 40 *Oj! Vad är det där?* | |
 | gisspaus 3 s, utsidan i helbild: bussen står vid en röd- och vitrandig bom. Vägen går ut över vattnet | – | |
 | **de två halvorna reser sig sakta** | 0,6 s in: 41 *Vägen lyfter sig …* | ett mjukt knarr |
 | halvorna fortsätter upp och stannar | 42 *… högre och högre!* | |
 | bron står öppen och still, och poppar | 43 *En bro!* | `pop`, `nalle-wow-1` (−15,9) |
 | en segelbåt med hög mast glider igenom öppningen, från höger till vänster, och tutar | 0,6 s in: 44 *Bron öppnar sig för båten.* | `bat-tut` (lågt) |
-| halvorna fälls sakta ner och möts | när de har mötts: 45 *Nu är bron hel igen!* | ett mjukt `dunk`, `ding` |
-| klipp: helbild i bussen. Bussen rullar ut på bron, i rutan syns vattnet och båten som seglar bort. Klockan ringer en gång | 46 *Hej då, bron!* | `ding`, `nalle-hejda-1` (−6,3) |
+| halvorna fälls sakta ner och möts | när de har mötts: 45 *Nu är bron hel igen!* | `bro-signal-2` just innan de möts, sedan ett mjukt `dunk` |
+| klipp: helbild i bussen. Bussen rullar ut på bron, i rutan syns vattnet och båten som seglar bort. | 46 *Hej då, bron!* | `nalle-hejda-1` (−6,3) |
 | tut, vattnet glider | 47 *Snart är vi framme!* | `leksakstut-2` |
 
 Båten glider genom öppningen med luft på båda sidor om masten, och bussen står bakom bommen hela tiden. Bron fälls ner helt innan bussen rullar. Bilderna utifrån är två utsnitt med raka klipp, ingen åkning.
@@ -357,7 +365,7 @@ Kollade mot källor 2026-12-26 (en Sonnet-subagent, källorna i chatten den dage
 | 07–08 | Måsen trampar i gräset, och masken kommer upp | sant: flera måsarter trampar så, och det lockar ofta upp maskar (inte varje gång) |
 | 15 | I Köpenhamn finns det cyklar överallt | sant. *"Nästan alla cyklar"* var för starkt: 43 % av resorna till jobb och skola 2025 |
 | 21 | Svanens ungar får åka på ryggen | sant för knölsvanen, som också är Danmarks fågel |
-| 34 | Prästkragarna växer i gräset | sant. Prästkragen räknas som Danmarks blomma |
+| 34 | Prästkragen är gul i mitten, med vita blad | sant. Prästkragen räknas som Danmarks blomma |
 | 37 | Svanen vilar i ett stort bo | sant: stort bo av vattenväxter nära vattnet |
 | 44 | Bron öppnar sig för båten | sant: bron mitt i staden öppnas för båtar som har bokat |
 

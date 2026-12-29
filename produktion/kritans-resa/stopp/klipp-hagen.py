@@ -5,14 +5,15 @@ och lagrens namn och bredd/höjd till src/hag_bilder.rs. Varje fil får ett eget
 import json
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/122-bussen-till-hagen'; L = A / 'lager'; M = Path(__file__).parent / 'media'; S = Path(__file__).parent / 'src'
 # konstant: (fil, höjd i media, dis mot himlens ton)
 LAGER = {'TRAD': ('trad', 900, 0), 'TRAD_LITEN': ('trad', 330, .3), 'BUSKE': ('buske', 880, 0), 'BUSKE_REN': ('buske-ren', 700, 0), 'BUSKE_LITEN': ('buske', 110, .3),
          'STANGSEL': ('stangsel', 360, 0), 'STANGSEL_KORT': ('stangsel-kort', 320, 0), 'STANGSEL_LITEN': ('stangsel', 105, .3),
          'DAMM': ('damm', 520, 0), 'VASS': ('vass', 640, 0), 'NACKROS': ('nackros', 150, 0), 'GRAS': ('gras', 540, 0), 'GRAS_BLOM': ('gras-blom', 600, 0),
          'KLOVER': ('klover', 110, 0), 'KLOVER_LITEN': ('klover', 48, 0), 'TUVA_BLOM': ('tuva-blom', 260, 0), 'TUVA_LAG': ('tuva-lag', 90, 0), 'PINNE': ('pinne', 200, 0),
-         'GRAS_FIKA': ('gras-fika', 640, 0), 'DAMM_FIKA': ('damm-fika', 660, 0), 'APPLE': (R / 'assets/rekvisita/applet-rott/cut/applet-rott-v3-tunn.png', 160, 0)}
+         'MASKROS': ('maskros', 800, 0), 'MASKROS_KAL': ('maskros-kal', 800, 0), 'MASKROS_FRO': ('maskros-fro', 238, 0), 'TRAKTOR': ('traktor', 500, 0), 'TRAKTOR_KAL': ('traktor-kal', 500, 0),
+         'TRAKTOR_HJUL1': ('traktor-hjul-1', 294, 0), 'TRAKTOR_HJUL2': ('traktor-hjul-2', 193, 0), 'TRAKTOR_HJUL3': ('traktor-hjul-3', 168, 0), 'APPLE': (R / 'assets/rekvisita/applet-rott/cut/applet-rott-v3-tunn.png', 160, 0)}
 # de gröna tonerna (Sanna 26/12: "a bit more contrast, very much same shade of green"): ängen, buskarna, gräset och kronan låg alla på nyans 80–84 och ljushet ca 50.
 # Kronan djupast och varm, buskarna kallare och mörka, gräset och tuvorna friskt gulgröna. (nyans i grader, mättnad ×, ljushet ×)
 # Sedan rita.py (26/12) har allt utom trädet sina slutliga färger redan i lager/.
@@ -62,26 +63,40 @@ for djur, sk, sl in (('hast', 1, .42), ('anka', .8, .3), ('hund', .9, .3), ('get
             for q, b in (('', im), ('-utan', utan_kant(im))): spara(b.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), None, f'hagen-{namn}-{d}{q}.png')
 (S / 'hag-rutor.json').write_text(json.dumps(rutor) + '\n')
 
-# fikans konturer: dammens rand är en slät oval, vassen och näckrosen är detaljstreck (px i damm-fika.png halverad, k till hagen-damm-fika.png)
+# fikans konturer: ytterkonturen ur bilden, sedan detaljstrecken i lagrets px, omräknade till media (maskrosen och traktorn: lager/fika-detaljer.json, rita.py)
 import subprocess, math, re, tempfile
-F = R / 'produktion/kritans-resa/nalle-flow/fika/data'; K = R / 'verktyg/kontur.py'
-for n, fil, v in (('gras', 'hagen-gras-fika.png', []), ('damm', 'hagen-damm-fika.png', ['--rund', '16']), ('appeltrad', 'hagen-trad.png', ['--rund', '12'])):          # 60 px luft runt bilden, annars plattar --rund till nederkanten
-    im = Image.open(M / fil); luft = Image.new('RGBA', (im.width + 120, im.height + 120)); luft.paste(im, (60, 60)); tmp = Path(tempfile.gettempdir()) / f'hagen-{n}-luft.png'; luft.save(tmp); ut = F / f'form-{n}-kontur.json'
-    subprocess.run(['python3', K, tmp, ut, *v], check=True, stdout=subprocess.DEVNULL); tmp.unlink(); d = json.load(open(ut))
-    flytt = lambda xs: [round(x - 60, 1) for x in xs]
-    d.update(d=re.sub(r'-?[\d.]+', lambda m: f'{float(m[0]) - 60:.1f}', d['d']), start=flytt(d['start']), bbox=flytt(d['bbox'][:2]) + d['bbox'][2:]); json.dump(d, open(ut, 'w'))
-k = Image.open(M / 'hagen-damm-fika.png').width / 887
-def streck(*p): return 'M ' + ' '.join(f'{x * k:.0f} {y * k:.0f}' + (' C' if i == 0 else '') for i, (x, y) in enumerate(p))
-def kolv(x, y, a, b, v):
-    """en vasskolv: avlång, lutad v grader, och stjälken ner till dammen"""
-    c, s = math.cos(math.radians(v)), math.sin(math.radians(v)); r = lambda dx, dy: (x + dx * c - dy * s, y + dx * s + dy * c)
-    return streck(r(0, b), r(-1.35 * a, b), r(-1.35 * a, -b), r(0, -b), r(1.35 * a, -b), r(1.35 * a, b), r(0, b))
-d = json.load(open(F / 'form-damm-kontur.json'))
-d['detaljer'] = [kolv(577, 68, 13, 33, -10), streck((582, 101), (588, 130), (595, 160), (601, 188)), kolv(651, 37, 13, 37, 0), streck((651, 74), (651, 110), (651, 145), (650, 180)), kolv(716, 88, 13, 31, 9), streck((711, 119), (707, 140), (702, 160), (698, 180)),
-    streck((258, 334), (282, 336), (290, 342), (289, 350), (286, 366), (250, 378), (207, 378), (160, 378), (126, 364), (126, 350), (150, 349), (180, 348), (205, 346), (180, 343), (155, 340), (131, 336), (140, 326), (170, 318), (198, 318)),
-    streck((218, 344), (204, 340), (199, 330), (201, 320), (206, 320), (210, 322), (214, 325), (214, 312), (222, 303), (233, 300), (244, 303), (252, 312), (252, 325), (256, 322), (260, 320), (265, 320), (267, 330), (262, 340), (248, 344), (240, 347), (226, 347), (218, 344))]
-json.dump(d, open(F / 'form-damm-kontur.json', 'w'))
-# äppelträdet (Sanna 26/12: kritan ritar inte äpplet i gissningen): kronan och stammen i ett drag, sedan kronans undersida och tre äpplen (px i hagen-trad.png)
-k = 1; d = json.load(open(F / 'form-appeltrad-kontur.json'))
-d['detaljer'] = [streck((315, 533), (400, 575), (480, 590), (565, 640)), streck((876, 526), (800, 560), (740, 580), (690, 640))] + [kolv(APPLEN[i][0], APPLEN[i][1] - 2, APPLEN[i][2], APPLEN[i][2], 0) for i in (4, 0, 6, 3)]      # två grenar och fyra äpplen, osymmetriskt: två ringar och ett streck under blev ett ledset ansikte
-json.dump(d, open(F / 'form-appeltrad-kontur.json', 'w'))
+F = R / 'produktion/kritans-resa/nalle-flow/fika/data'; K = R / 'verktyg/kontur.py'; DET = json.load(open(L / 'fika-detaljer.json'))
+def kontur(n, fil, detaljer, bred, tat=1):          # 60 px luft runt bilden, annars plattas kanten till; tat: smala glipor under så många px täpps till
+    im = Image.open(M / fil); luft = Image.new('RGBA', (im.width + 120, im.height + 120)); luft.paste(im, (60, 60)); luft.putalpha(luft.getchannel('A').filter(ImageFilter.MaxFilter(tat)).filter(ImageFilter.MinFilter(tat))); tmp = Path(tempfile.gettempdir()) / f'hagen-{n}-luft.png'; luft.save(tmp); ut = F / f'form-{n}-kontur.json'
+    subprocess.run(['python3', K, tmp, ut], check=True, stdout=subprocess.DEVNULL); tmp.unlink(); d = json.load(open(ut)); flytt = lambda xs: [round(x - 60, 1) for x in xs]
+    d.update(d=re.sub(r'-?[\d.]+', lambda m: f'{float(m[0]) - 60:.1f}', d['d']), start=flytt(d['start']), bbox=flytt(d['bbox'][:2]) + d['bbox'][2:], detaljer=detaljer, hornradie=.006, detalj_bred=bred); json.dump(d, open(ut, 'w'))
+def mjuk(p, k=1.):
+    """en mjuk kurva genom punkterna (Catmull-Rom)"""
+    p = np.asarray(p, float) * k; q = np.r_[p[:1], p, p[-1:]]; ut = f'M {p[0][0]:.0f} {p[0][1]:.0f} C'
+    for i in range(1, len(p)): a, c = q[i] + (q[i + 1] - q[i - 1]) / 6, q[i + 1] - (q[i + 2] - q[i]) / 6; ut += f' {a[0]:.0f} {a[1]:.0f} {c[0]:.0f} {c[1]:.0f} {q[i + 1][0]:.0f} {q[i + 1][1]:.0f}'
+    return ut
+def rakt(p, k=1.): return 'M ' + ' L '.join(f'{x * k:.0f} {y * k:.0f}' for x, y in p)
+def ring(x, y, r, k=1., n=16): return mjuk([(x + r * math.sin(2 * math.pi * i / n), y - r * math.cos(2 * math.pi * i / n)) for i in range(n + 1)], k)
+# maskrosen: fröbollens mitt, åtta frön med solfjäder, två bladnerver
+k = Image.open(M / 'hagen-maskros.png').width / Image.open(L / 'maskros.png').width; st = DET['maskros']['streck']
+kontur('maskros', 'hagen-maskros.png', [mjuk(st[0], k)] + [rakt(p, k) for p in st[1:9]] + [mjuk(p, k) for p in st[9:]], .8, 17)
+# traktorn: hjulen, hytten, ratten, huven, vagnen och höet
+k = Image.open(M / 'hagen-traktor.png').width / Image.open(L / 'traktor.png').width; HJ = DET['traktor']['hjul']
+kontur('traktor', 'hagen-traktor.png', [mjuk([(730, 305), (790, 262), (882, 243), (985, 272), (1060, 340), (1104, 438)], k), ring(882, 478, 105, k), ring(882, 478, 38, k), rakt([(832, 238), (850, 52), (944, 52), (944, 236)], k), rakt([(968, 240), (968, 52), (1122, 52), (1162, 250), (1162, 404), (1112, 404)], k),
+    rakt([(1074, 272), (1122, 212)], k), rakt([(1098, 244), (1138, 280)], k), rakt([(1190, 252), (1190, 436)], k), rakt([(1192, 322), (1508, 322)], k), ring(1431, 546, 66, k), mjuk([(1306, 522), (1330, 462), (1378, 426), (1431, 416), (1500, 436)], k),
+    rakt([(28, 357), (606, 357)], k), rakt([(94, 358), (94, 532)], k), rakt([(138, 358), (138, 532)], k), rakt([(494, 358), (494, 532)], k), rakt([(538, 358), (538, 532)], k), mjuk([(206, 540), (228, 492), (268, 460), (316, 451), (364, 460), (404, 492), (426, 540)], k), ring(316, 564, 58, k)] + [mjuk(p, k) for p in DET['traktor']['ho'][:4]], .72)
+rader2 = [f'/// maskrosens mitt, fröets fot i sin bild, och fröna som flyger (grader, längd), i bildernas px\npub const MASKROS_FRON: ([f64; 2], [f64; 2], &[[f64; 2]]) = ({[round(v * KM, 1) for v in DET["maskros"]["mitt"]]}, {[round(v * KF, 1) for v in DET["maskros"]["fro_fot"]]}, &{[[float(a), float(b)] for a, b in DET["maskros"]["fron"]]});'
+          for KM, KF in [(Image.open(M / 'hagen-maskros.png').width / Image.open(L / 'maskros.png').width, Image.open(M / 'hagen-maskros-fro.png').width / Image.open(L / 'maskros-fro.png').width)]]
+rader2.append(f'/// traktorns hjul: mitten och storleken i hagen-traktor.png\npub const TRAKTOR_HJUL: [[f64; 4]; 3] = {[[round(v * k, 1) for v in h] for h in HJ]};')
+rader2 += [f'pub const {n}_PX: [f64; 2] = [{w}., {h}.];' for n in ('MASKROS', 'TRAKTOR', 'MASKROS_FRO') for w, h in [Image.open(M / f"hagen-{n.lower().replace('_', '-')}.png").size]]
+(S / 'hag_bilder.rs').write_text((S / 'hag_bilder.rs').read_text() + '\n'.join(rader2) + '\n')
+# äppelträdet (Sanna 29/12: "better drawing"): lövklasarna, grenarna, barken och äpplen som äpplen, mätta ur hagen-trad.png
+def apple(x, y, r):
+    """samma äpple som i kronan: två kullar upptill, smalare nertill, skaftet sist i samma drag"""
+    y += .22 * r; return mjuk([(x + dx * r, y + dy * r) for dx, dy in ((0, -.62), (.42, -.92), (.92, -.62), (1.02, .02), (.72, .68), (.3, .92), (0, .84), (-.3, .92), (-.72, .68), (-1.02, .02), (-.92, -.62), (-.42, -.92), (0, -.62), (-.02, -1.), (-.2, -1.32))])
+LOV = [[(440, 408), (424, 385), (428, 340), (445, 320), (452, 285), (485, 270), (518, 276), (535, 232), (590, 207), (645, 232), (700, 236), (742, 262), (748, 300), (776, 330), (770, 380), (738, 402), (728, 440), (680, 466), (628, 460)],
+       [(200, 335), (240, 316), (285, 325), (302, 350), (335, 350), (346, 385), (338, 408), (385, 412), (412, 450), (395, 495), (350, 516), (322, 512), (312, 552), (262, 572), (212, 556)],
+       [(1062, 340), (1030, 308), (980, 304), (942, 335), (932, 362), (880, 338), (828, 350), (810, 392), (768, 402), (754, 440), (775, 482), (846, 486), (862, 528), (920, 549), (985, 535), (1014, 495)],
+       [(208, 212), (240, 268), (310, 290), (400, 266), (430, 228), (482, 222), (497, 180), (482, 138)], [(505, 132), (540, 172), (610, 186), (700, 172), (752, 128)], [(868, 136), (850, 165), (790, 166), (756, 200), (770, 250), (820, 270)]]
+GREN = [[(316, 534), (380, 590), (470, 612), (530, 648), (556, 692)], [(400, 500), (428, 555), (470, 585), (540, 600), (584, 624), (594, 580), (584, 530), (566, 490)], [(604, 470), (622, 505), (634, 518), (642, 500), (650, 466)], [(682, 462), (672, 520), (676, 578), (684, 606), (722, 572), (760, 540), (784, 490)], [(866, 520), (790, 560), (735, 608), (700, 684)], [(604, 700), (600, 770), (580, 830), (556, 880)], [(652, 690), (646, 770), (656, 830), (668, 884)]]
+kontur('appeltrad', 'hagen-trad.png', [mjuk(p) for p in LOV + GREN] + [apple(*APPLEN[i]) for i in (0, 1, 2, 4, 5, 3, 7, 6, 8)], .72)

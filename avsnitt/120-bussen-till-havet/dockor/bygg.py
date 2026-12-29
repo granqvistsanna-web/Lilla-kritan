@@ -12,7 +12,8 @@ def krabba():
     X = lambda x, y: (512 + (x - 330) * 1.6, 520 + (y - 245) * 1.6); D = {}
     for sida, m in (('v', lambda x: x), ('h', lambda x: 690 - x)):
         T = (lambda x, y: X(x, y)) if sida == 'v' else (lambda x, y: X(660 - x, y)); t = 1 if sida == 'v' else -1
-        D |= {f'finger-{sida}': d(m(72), 287, (m(70), 322), T(168, 165), 1.6 * 1.05, vrid=-24 * t), f'arm-{sida}': d(m(152), 250, (m(172), 275), T(180, 262), 1.75), f'klo-{sida}': d(m(115), 130, (m(125), 200), T(125, 195), 1.6)}
+        # lilla klon är den andra sidans bit: den böjer sig in mot den stora, foten göms bakom den (Sanna 29/12: "small claw is turned reverse on both")
+        andra = 'h' if sida == 'v' else 'v'; D |= {f'finger-{sida}': d(690 - m(72), 287, (690 - m(70), 322), T(160, 165), 1.6 * 1.3, vrid=-20 * t, bit=f'finger-{andra}'), f'arm-{sida}': d(m(152), 250, (m(172), 275), T(180, 262), 1.75), f'klo-{sida}': d(m(115), 130, (m(125), 200), T(125, 195), 1.6)}
         for i, (x, y, v) in enumerate(((190, 292, -20), (190, 325, -10), (205, 350, 0), (232, 372, 10))):
             a = 90 if i % 2 == 0 else 205; r = 122 if i % 2 == 0 else 230; D[f'ben-{sida}{i + 1}'] = d(m(a), 415, (m(r), 380), T(x, y), 1.6, vrid=v * t, bit=f'ben-{sida}-{i % 2}')
     D['kropp'] = d(345, 240, (345, 350), X(330, 412), 1.6 * 1.27)

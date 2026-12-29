@@ -4,16 +4,16 @@ stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
 rendering 1339 frames
 stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
+frames 134/1339 (10%) 2.7s
 stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
-frames 134/1339 (10%) 1.4s
-frames 268/1339 (20%) 2.2s
-frames 402/1339 (30%) 2.9s
-frames 536/1339 (40%) 3.9s
-frames 670/1339 (50%) 4.8s
-frames 804/1339 (60%) 5.7s
-frames 938/1339 (70%) 6.6s
-frames 1072/1339 (80%) 7.8s
-frames 1206/1339 (90%) 8.6s
-frames 1339/1339 (100%) 9.6s
-wrote film/tokyo-korsbarstraden-snabb.mp4 in 10.3s
-film/tokyo-korsbarstraden-snabb.mp4 frames 0..1339 (0.00s..44.63s) 960x540 in 10.3s
+frames 268/1339 (20%) 4.3s
+frames 402/1339 (30%) 5.8s
+frames 536/1339 (40%) 7.4s
+frames 670/1339 (50%) 9.5s
+frames 804/1339 (60%) 10.8s
+frames 938/1339 (70%) 12.8s
+frames 1072/1339 (80%) 14.6s
+frames 1206/1339 (90%) 15.8s
+frames 1339/1339 (100%) 16.9s
+wrote film/tokyo-korsbarstraden-snabb.mp4 in 17.8s
+film/tokyo-korsbarstraden-snabb.mp4 frames 0..1339 (0.00s..44.63s) 960x540 in 17.8s

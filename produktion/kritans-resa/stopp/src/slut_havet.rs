@@ -112,7 +112,7 @@ impl SlutHavet {
         let mut p = vila(djur, t + f);
         // svaret på ordet och på "Hej då, havet!": krabban klapprar, sköldpaddan nickar, bläckfisken vinkar, delfinen viftar med stjärten
         match djur {
-            Djur::Krabba => { let nyp = svar * (PI * t / 0.45).sin().powi(2); p.v.extend([("arm-v", -7. * svar), ("arm-h", 7. * svar), ("finger-v", 24. * nyp), ("finger-h", -24. * nyp)]); }
+            Djur::Krabba => { let nyp = svar * (PI * t / 0.45).sin().powi(2); p.v.extend([("arm-v", -7. * svar), ("arm-h", 7. * svar), ("finger-v", -20. * nyp), ("finger-h", 20. * nyp)]); }
             Djur::Skoldpadda => { p.v.push(("huvud", 7. * svar * (TAU * t / 1.1).sin())); p.v.push(("fena", 10. * svar * (TAU * t / 1.1).sin())); }
             Djur::Blackfisk => { let v = 10. * svar * (TAU * t / 0.8).sin(); p.v.extend([("arm-v1", v), ("arm-h1", -5. * svar + 0.5 * v), ("arm-v2", 0.7 * v), ("arm-h2", -0.7 * v)]); }
             Djur::Delfin => { p.v.push(("stjart", 7. * svar * (TAU * t / 0.8).sin())); p.hel -= 4. * svar; }

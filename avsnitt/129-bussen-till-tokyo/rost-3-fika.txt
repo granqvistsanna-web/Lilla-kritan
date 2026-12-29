@@ -5,7 +5,9 @@
 28-kritan-ritar  [warm] Kritan ritar …
 29-vad-blir-det  [curious] Hm … vad blir det?
 30-en-risboll  [happy] En risboll!
+30b-den-heter-onigiri  [warm] Den heter onigiri.
 31-mjukt-och-klibbigt  [warm] Riset är mjukt och klibbigt.
+31b-vanligt-mellanmal  [warm] Onigiri är ett vanligt mellanmål i Japan.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
 33-en-solfjader  [happy] En solfjäder!
 34-flaktar-sa-skont  [warm] Den fläktar så skönt.

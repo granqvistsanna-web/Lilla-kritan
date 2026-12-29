@@ -20,28 +20,43 @@ spara(Image.open(K / "simglasogon/cut/simglasogon-nere.png").convert("RGBA"), "g
 for n in ["sandal-v", "sandal-h", "sandal-v-fram", "sandal-h-fram"]: krymp(R / f"sandaler-gula/cut/{n}.png", f"{n}.png", 360)
 krymp(R / "moln/cut/moln-mellan.png", "moln-mellan.png", 420); krymp(R / "moln/cut/moln-liten.png", "moln-liten.png", 300)
 
-def ring():
-    """simringen runt magen: samma ring med ett större hål, så att älgen ryms i det. Hålets ellips flyttas ut och röret trycks ihop, vinkel för vinkel.
-    Delad på mitten: baksidan ritas bakom älgen och framsidan framför"""
+RING_WH = (1040, 680)
+def ring(k):
+    """simringen från runt magen (k = 0) till i handen (k = 1): samma ring, hålets ellips flyttas vinkel för vinkel. Runt magen är hålet så brett att
+    älgen ryms, men röret är tjockt som på en uppblåst ring, med ljus ovansida och skugga undertill (Sanna 2026-12-29: "tjockare när den är runt älgen").
+    k = 1 har samma form som simring.png. Alla på samma duk, med den vita kanten (3 px + 1 % av höjden i bild)"""
     im = Image.open(R / "badring/cut/badring.png").convert("RGBA"); a = np.asarray(im).astype(float); a[..., :3] *= a[..., 3:] / 255
     al = a[..., 3] > 128; h, w = al.shape; cx, cy = (w - 1) / 2, (h - 1) / 2
-    W, H = 1000, 620; hal = [0.72, 0.58]
     hy, hx = np.nonzero(ndimage.binary_fill_holes(al) & ~al); hx0, hy0 = (hx.min() + hx.max()) / 2, (hy.min() + hy.max()) / 2
     gx, gy = np.ptp(hx) / 2, np.ptp(hy) / 2
-    yy, xx = np.mgrid[:H, :W]; x, y = (xx - (W - 1) / 2) / (W / 2), (yy - (H - 1) / 2) / (H / 2)
+    W, H = 1000, round(478 + (1000 * h / w - 478) * k); hal = [0.67 + (2 * gx / w - 0.67) * k, 0.32 + (2 * gy / h - 0.32) * k]
+    BW, BH = RING_WH; yy, xx = np.mgrid[:BH, :BW]; x, y = (xx - (BW - 1) / 2) / (W / 2), (yy - (BH - 1) / 2) / (H / 2)
     r, v = np.hypot(x, y), np.arctan2(y, x); c, s = np.cos(v), np.sin(v)
     inre = 1 / np.hypot(c / hal[0], s / hal[1])
     u = (r - inre) / (1 - inre)                                          # 0 vid hålet, 1 ytterst
-    ix, iy = hx0 + gx * c / np.hypot(c, s), hy0 + gy * s                 # samma vinkel i källan
+    ix, iy = hx0 + gx * c, hy0 + gy * s                                  # samma vinkel i källan
     ox, oy = cx + w / 2 * c, cy + h / 2 * s
     sx, sy = ix + (ox - ix) * u, iy + (oy - iy) * u
     ut = np.stack([ndimage.map_coordinates(a[..., i], [sy, sx], order=1, cval=0) for i in range(4)], -1)
     ut[(u < -0.03) | (u > 1.03)] = 0
     ut[..., :3] = np.where(ut[..., 3:] > 0, ut[..., :3] / np.maximum(ut[..., 3:], 1) * 255, 255)
-    return tonkant(Image.fromarray(ut.clip(0, 255).round().astype(np.uint8)), (150, 42, 40))
-rg = np.asarray(ring())
-for namn, rader in [("ring-bak.png", slice(0, 312)), ("ring-fram.png", slice(310, 620))]:
-    d = rg.copy(); mask = np.zeros(620, bool); mask[rader] = True; d[~mask] = 0; spara(Image.fromarray(d), namn)
+    ut = np.asarray(tonkant(Image.fromarray(ut.clip(0, 255).round().astype(np.uint8)), (150, 42, 40))).astype(float)
+    ner = (2 * u - 1) * s                                                # tvärs över röret: -1 överst, 1 underst
+    skugga = (0.17 * np.clip((ner - 0.15) / 0.85, 0, 1) ** 1.4 + 0.05 * np.clip(np.abs(2 * u - 1) - 0.5, 0, 1)) * (1 - k)
+    ljus = 0.26 * np.exp(-((ner + 0.42) / 0.2) ** 2) * (1 - k)
+    ut[..., :3] = ut[..., :3] * (1 - skugga[..., None]); ut[..., :3] += (255 - ut[..., :3]) * ljus[..., None]
+    t = ut.clip(0, 255)
+    kant = np.clip(9.5 - ndimage.distance_transform_edt(t[..., 3] < 128), 0, 1)      # 9 px i bilden = 6,5 px i filmen
+    ta = t[..., 3:] / 255; ka = kant[..., None]; ny = np.concatenate([t[..., :3] * ta + 255 * (1 - ta), 255 * (ta + ka * (1 - ta))], -1)
+    return Image.fromarray(ny.round().astype(np.uint8))
+RINGSTEG = 6                                                             # mellanstegen ritas hela: ring-1 … ring-6
+rg = np.asarray(ring(0))
+# skarven: främre halvan fortsätter uppåt och utåt från hålets kant i en mjuk båge, så att kroppen försvinner bakom röret utan hack när ringen gungar
+skarv = 340 - 70 * np.clip((np.abs(np.arange(1040) - 519.5) - 325) / 90, 0, 1) ** 0.7
+framfor = np.arange(680)[:, None] >= skarv[None]
+for namn, mask in [("ring-bak.png", ~ndimage.binary_erosion(framfor, iterations=2)), ("ring-fram.png", framfor)]:
+    d = rg.copy(); d[~mask] = 0; spara(Image.fromarray(d), namn)
+for i in range(1, RINGSTEG + 1): spara(ring(i / RINGSTEG), f"ring-{i}.png")
 
 def efter():
     """smörgåsen: biten i filmen, men siluetten är hel (hålet efter tuggan syns i facket). Alla tre på samma duk"""

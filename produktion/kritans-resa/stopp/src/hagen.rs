@@ -32,7 +32,7 @@ pub fn liv_bak<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 pub fn liv((fil, _): Bild) -> (f64, f64) {
     match fil {
         f if f == TRAD.0 || f == TRAD_LITEN.0 => (0.5, 0.3), f if f == BUSKE.0 || f == BUSKE_REN.0 || f == BUSKE_LITEN.0 => (0.6, 0.46),
-        f if f == STANGSEL.0 || f == STANGSEL_LITEN.0 => (0., 0.46), f if f == STANGSEL_KORT.0 => (0., 0.), f if f == DAMM.0 || f == DAMM_FIKA.0 || f == NACKROS.0 => (0., 0.),
+        f if f == STANGSEL.0 || f == STANGSEL_LITEN.0 => (0., 0.46), f if f == STANGSEL_KORT.0 => (0., 0.), f if f == DAMM.0 || f == NACKROS.0 => (0., 0.), f if f == TRAKTOR.0 => (0., 0.48),
         f if f == VASS.0 => (1.4, 0.), f if f == APPLE.0 => (0., 0.45), _ => (2.2, 0.42) }
 }
 /// en sak med mitten nertill på (x, botten). extra: grader utöver vinden
@@ -74,18 +74,31 @@ const BETT: f64 = 2.4;
 const ZOOM: f64 = 2.3;
 const H_RUTA: f64 = 640.;
 /// äpplet: där det hänger och landar (från getens slutplats, fönstret), höjden
-const APPLET: [f64; 3] = [-262., 442., 76.];
+const APPLET: [f64; 3] = [-262., 442., 66.];
 const LANDAR: f64 = 0.55;
+/// manens fäste i riggen: uppe vid öronen, nere vid manken, och lockarnas toppar
+const MAN: [[f64; 2]; 3] = [[300., 300.], [520., 470.], [465., 545.]];
+/// manen sitter fast i halsen (Sanna 29/12: "mane looks disconnected"): uppe följer den huvudet en bit, nere vid manken står den still, och bara lockarna svänger (grader)
+fn manen(uppe: [f64; 2], v: f64) -> String {
+    let [a, b, c] = MAN; let ([ax, ay], [cx, cy]) = ([a[0] - b[0], a[1] - b[1]], [c[0] - b[0], c[1] - b[1]]);
+    let ([px, py], [qx, qy]) = ([uppe[0] - b[0], uppe[1] - b[1]], [cx - 2.2 * v, cy - 0.6 * v.abs()]); let d = ax * cy - cx * ay;
+    let (m, n, o, r) = ((px * cy - qx * ay) / d, (py * cy - qy * ay) / d, (qx * ax - px * cx) / d, (qy * ax - py * cx) / d);
+    format!("matrix({m:.5} {n:.5} {o:.5} {r:.5} {:.3} {:.3})", b[0] - m * b[0] - o * b[1], b[1] - n * b[0] - r * b[1])
+}
+/// äpplets mitt i munnen, från greppet (riggens px); sticker ut framför mulen
+const HALL: [f64; 2] = [-12., 16.];
+/// de tre krasen: första så långt efter att geten tagit äpplet, och tiden emellan (../nalle-flow/ljud/bygg-hagen.py)
+const KRAS: [f64; 2] = [1.25, 0.6];
 /// geten när mulen når äpplet på marken
-const NER_TILL_APPLET: Pose = Pose { kropp: [0., 60., -16.], huvud: -50., ora: 0., svans: 0., man: 0., vinge: 0., ben: [(0., 0.); 4], ligg: 0., dyk: 0., vatten: false, pinne: false, kak: 0. };
+const NER_TILL_APPLET: Pose = Pose { kropp: [0., 60., -16.], huvud: -50., ora: 0., svans: 0., man: 0., vinge: 0., ben: [(0., 0.); 4], ligg: 0., dyk: 0., vatten: false, pinne: false, kak: 0., applet: None };
 /// riggens längd från höft till fot (px) och benens största vinkel i steget
 fn ben(djur: Djur) -> (f64, f64) { match djur { Hast => (290., 14.), Anka => (210., 18.), Hund => (255., 18.), Get => (280., 15.) } }
 
 /// geten efter närbilden: [börjar backa, äpplet lossnar, landar, 45, går, tar äpplet, 46, uppätet]
 pub(crate) fn extra(djur: Djur, t: &Tider) -> [f64; 8] {
     if djur != Get { return [f64::INFINITY; 8]; }
-    let a = t.k3 + 0.25; let f = a + 1.5; let l = f + LANDAR; let r45 = l + 0.5; let g = r45 + R45 - 0.2; let b = g + 1.5; let r46 = b + 0.6;
-    [a, f, l, r45, g, b, r46, r46 + R46 + 0.5]
+    let a = t.k3 + 0.25; let f = a + 1.5; let l = f + LANDAR; let r45 = l + 0.5; let g = r45 + R45 - 0.2; let b = g + 1.5; let r46 = b + 2.1;
+    [a, f, l, r45, g, b, r46, r46 + R46 + 0.3]
 }
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let fakta = match djur { Anka => 0.6 + R13 + 0.9, Hund => 0.6 + R20 + 0.4, _ => 0. };
@@ -110,7 +123,7 @@ fn steg(fas: f64) -> (f64, f64) { let f = fas.rem_euclid(1.); if f < 0.5 { (1. -
 
 /// dockans läge i riggens px och grader. dyk: ankan 0–1, ligg: hunden 0–1, vatten: benen under ytan ritas inte
 #[derive(Default, Clone)]
-pub struct Pose { pub kropp: [f64; 3], pub huvud: f64, pub ora: f64, pub svans: f64, pub man: f64, pub vinge: f64, pub ben: [(f64, f64); 4], pub ligg: f64, pub dyk: f64, pub vatten: bool, pub pinne: bool, /* underkäken öppen, grader */ pub kak: f64 }
+pub struct Pose { pub kropp: [f64; 3], pub huvud: f64, pub ora: f64, pub svans: f64, pub man: f64, pub vinge: f64, pub ben: [(f64, f64); 4], pub ligg: f64, pub dyk: f64, pub vatten: bool, pub pinne: bool, /* underkäken öppen, grader */ pub kak: f64, /* äpplet i munnen: hur långt in (px), storlek, vinkel */ pub applet: Option<[f64; 3]> }
 
 /// gärdsgården ställs två eller tre i rad (Sanna 26/12), 0,901 × bredden isär, så att stolparna ligger på varandra
 type Vagsak = (Bild, f64, f64, f64);
@@ -139,8 +152,8 @@ impl StoppFilm {
     /// riggens punkt med huvudets vridning v (grader), i riggens px
     fn hg_med_huvud(&self, p: [f64; 2], v: f64) -> [f64; 2] { let v = v.to_radians(); let h = [self.rv(&["delar", "huvud", "vridpunkt", "0"]), self.rv(&["delar", "huvud", "vridpunkt", "1"])];
         let d = [p[0] - h[0], p[1] - h[1]]; [h[0] + d[0] * v.cos() - d[1] * v.sin(), h[1] + d[0] * v.sin() + d[1] * v.cos()] }
-    /// munnen i riggens px med huvudets och kroppens läge
-    fn hg_mun_i(&self, p: &Pose) -> [f64; 2] { let n = self.hg_med_huvud(self.hg_mun(), p.huvud); let ([dx, dy, v], d) = (p.kropp, [n[0] - 540., n[1] - 860.]); let v = v.to_radians();
+    /// äpplets mitt i munnen, i riggens px med huvudets och kroppens läge
+    fn hg_hall(&self, p: &Pose) -> [f64; 2] { let m = self.hg_mun(); let n = self.hg_med_huvud([m[0] + HALL[0], m[1] + HALL[1]], p.huvud); let ([dx, dy, v], d) = (p.kropp, [n[0] - 540., n[1] - 860.]); let v = v.to_radians();
         [540. + dx + d[0] * v.cos() - d[1] * v.sin(), 860. + dy + d[0] * v.sin() + d[1] * v.cos()] }
     /// munnen i riggen: där pinnen och äpplet sitter
     fn hg_mun(&self) -> [f64; 2] { [self.rv(&["grepp", "0"]), self.rv(&["grepp", "1"])] }
@@ -162,7 +175,7 @@ impl StoppFilm {
                 let tugg = 1. - mjuk((t - tt.kliv[0]) / 0.9); p.huvud += tugg * (26. + 2.4 * (TAU * 1.3 * t).sin()); p.kropp[1] += 215. * tugg; p.kak = 3.5 * tugg * (TAU * 1.3 * t).sin().max(0.);
                 // frustar: huvudet ner, skakar snabbt i sidled, manen och öronen efter
                 let h = tt.handl; let ner = fonster(t, h, h + 2.1, 0.45); let sk = fonster(t, h + 0.4, h + 1.95, 0.25); let f = TAU * 2.6 * (t - h);
-                p.huvud += -19. * ner + 11. * f.sin() * sk; p.man = 0.35 * p.huvud + 9. * (f - 0.9).sin() * sk + 0.9 * vind(t, 1.); p.kropp[2] = -1.2 * f.sin() * sk; p.kak += 5. * sk * (TAU * 6.5 * t).sin().abs(); p.svans += 10. * bump(t, h + 1.2, 1.2);
+                p.huvud += -17. * ner + 8. * f.sin() * sk; p.man = 7. * (f - 1.1).sin() * sk + 0.9 * vind(t, 1.); p.kropp[2] = -1.2 * f.sin() * sk; p.kak = p.kak.max(5. * sk); p.svans += 10. * bump(t, h + 1.2, 1.2);
                 ([x, MARK], rs, p)
             }
             Anka => {
@@ -191,16 +204,19 @@ impl StoppFilm {
                 // vid bussen: huvudet ner mot ramen, små bett
                 let tugg = fonster(t, tt.handl + TILL_BUSSEN, e[0], 0.15); let vid = mjuk((t - tt.handl - 1.1) / (TILL_BUSSEN - 1.1)) * (1. - mjuk((t - e[0]) / 0.55));
                 // små bett: gapar, lyfter lite, och biter ihop om ramens utkant
-                let b = 0.5 - 0.5 * (TAU * 1.45 * (t - tt.handl - TILL_BUSSEN)).cos(); let v0 = -42.; p.huvud = p.huvud * (1. - vid) + vid * v0 + 7. * tugg * b; p.kak = 8.5 * tugg * b + 5. * tuggar(t, &e).max(0.);
+                let b = 0.5 - 0.5 * (TAU * 1.45 * (t - tt.handl - TILL_BUSSEN)).cos(); let v0 = -42.; p.huvud = p.huvud * (1. - vid) + vid * v0 + 7. * tugg * b; p.kak = 8.5 * tugg * b + kaken(t, &e);
                 let n = self.hg_med_huvud(self.hg_mun(), v0); let noll = Prov::i_bild([0., 0.]); let ett = Prov::i_bild([1., 0.])[0] - noll[0];
                 let k = [(KONTAKT[0] - noll[0]) / ett + self.s(tt.k3) + (self.stopp.fot[0] - n[0]) * r1, (KONTAKT[1] - noll[1]) / ett + (self.stopp.fot[1] - n[1]) * r1];
                 let y = mel(mel(MARK, k[1], fram), MARK, back); x = mel(mel(x, k[0], fram), self.lag_x + 60., back);
                 // tittar upp när äpplet lossnar, följer det ner, går dit och tar det
                 p.huvud += 9. * fonster(t, e[1] - 0.35, e[1] + 0.25, 0.3) - 6. * fonster(t, e[2] - 0.1, e[4] + 0.3, 0.3);
                 let g = mjuk((t - e[4]) / 1.0);
-                let m = self.hg_mun_i(&NER_TILL_APPLET); let vid_applet = self.lag_x + APPLET[0] + 14. + (self.stopp.fot[0] - m[0]) * rs; x = mel(x, vid_applet, g);
-                let n = fonster(t, e[4] + 0.7, e[5] + 0.75, 0.6);          // frambenen isär, hela framkroppen ner till äpplet
-                p.huvud += (NER_TILL_APPLET.huvud - p.huvud) * n - 3. * tuggar(t, &e); for i in 0..3 { p.kropp[i] += (NER_TILL_APPLET.kropp[i] - p.kropp[i]) * n; }
+                let m = self.hg_hall(&NER_TILL_APPLET); let vid_applet = self.lag_x + APPLET[0] + (self.stopp.fot[0] - m[0]) * rs; x = mel(x, vid_applet, g);
+                // så djupt att äpplet ligger precis där munnen tar det
+                let mut mal = NER_TILL_APPLET; mal.kropp[1] += self.stopp.fot[1] - (20. + 0.5 * APPLET[2]) / rs - m[1];
+                if t >= e[5] { let c = kras(t, &e); p.applet = Some([30. * (c[0] + c[1] + c[2]), 1. - 0.2 * c[0] - 0.2 * c[1] - 0.6 * c[2], 16. - mal.huvud - mal.kropp[2]]).filter(|a| a[1] > 0.02); }
+                let n = fonster(t, e[4] + 0.7, e[5] + 0.3, 0.6);          // frambenen isär, hela framkroppen ner till äpplet
+                p.huvud += (mal.huvud - p.huvud) * n + 7. * fonster(t, e[5] + 0.45, e[7] - 0.3, 0.5) - 3. * tuggar(t, &e); for i in 0..3 { p.kropp[i] += (mal.kropp[i] - p.kropp[i]) * n; }
                 p.ben[0].0 += 11. * n; p.ben[1].0 += 13. * n;
                 ga(&mut p, 560. * fram, 0.5 * (rs + r1), bump4(fram)); ga(&mut p, -330. * back, rs, bump4(back)); ga(&mut p, (self.lag_x + 60. - vid_applet) * g, rs, bump4(g));
                 p.svans += 9. * (TAU * 2.2 * t).sin() * fonster(t, e[5], e[7], 0.3);
@@ -216,6 +232,7 @@ impl StoppFilm {
         if djur == Hund && (tt.m_handl + 0.9..tt.k2).contains(&t) { return (self.hg_px(djur, tt.handl, [460., 650.]), 1.9); }      // hela hunden, svansen fri
         if djur == Hast && (tt.handl - 0.1..tt.k2).contains(&t) { let c = self.hg_px(djur, tt.handl, [330., 520.]); return ([c[0], c[1]], 1.75); }          // frustar
         if djur == Get && (tt.handl + TILL_BUSSEN - 0.1..tt.handl + TILL_BUSSEN + BETT).contains(&t) { return ([1275., 796.], 1.9); }          // smakar på ramen
+        if djur == Get { let e = extra(djur, tt); if (e[5] - 0.45..e[7] - 0.1).contains(&t) { let c = self.hg_px(djur, e[5] + 1.6, [215., 600.]); return ([c[0], c[1].min(790.)], 1.9); } }          // tar äpplet och äter det
         if t < tt.k1 || t >= tt.k3 { return ([960., 540.], 1.); }
         if t < tt.k2 {
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let (del, z) = if djur == Anka { let c = self.hg_px(djur, tt.k1, TIPP.0); ([c[0], c[1] - 60.], 2.) } else { (self.stopp.del, ZOOM) };          // delen som sticker fram ligger nära bildens mitt
@@ -235,7 +252,7 @@ impl StoppFilm {
         let tr = |d: &str| -> String {
             if d.starts_with("ben-") { let i = d.bytes().last().map_or(0, |b| b.wrapping_sub(b'1') as usize); let (v, l) = p.ben[i]; return format!("translate({dx:.2} {:.2}) {}", ner - l, vr(d, v + self.rv(&["ligger", &(i + 1).to_string()]) * p.ligg)); }
             let h = format!("{kropp} {}", vr("huvud", p.huvud));
-            match d { "body" => kropp.clone(), "svans" => format!("{kropp} {}", vr(d, -p.svans)), "man" => format!("{kropp} {}", vr(d, p.man + 0.25 * p.huvud)), "vinge" => format!("{kropp} {}", vr(d, p.vinge)),
+            match d { "body" => kropp.clone(), "svans" => format!("{kropp} {}", vr(d, -p.svans)), "man" => format!("{kropp} {}", manen(self.hg_med_huvud(MAN[0], 0.45 * p.huvud), p.man)), "vinge" => format!("{kropp} {}", vr(d, p.vinge)),
                 "huvud" => h, _ => format!("{h} {}", vr(d, p.ora)) }
         };
         let namn = self.stopp.djur.trim_end_matches("liten");
@@ -245,22 +262,30 @@ impl StoppFilm {
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x={r(0)} y={r(1)} width={r(2)} height={r(3)} preserveAspectRatio="none" filter={filter.to_string()} />) });
         let bild = |d: &str, tr: &str, filter: &str| rita(d, tr, filter, "-utan");
         let alla = |n: usize, q: &str| lager[..n].iter().filter_map(|(d, tr)| rita(d, tr, "", q)).collect::<Vec<_>>();
-        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, alla(lager.len(), ""), l.gul[0], l.gul[1], [512., 600.], [-60., -20., 1144., 1064.]), fframes::svgr!(<g filter="url(#vitt)">{alla(lager.len(), "")}</g>)];
+        // munnen öppen: allt under munlinjen och framför mungipan sjunker mjukt framåt (skevning, noll vid mungipan), så att hakan och skägget hänger ihop.
+        // Mellan läpparna är det mörkt, och det som sitter i munnen (`mat`) syns där och framför mulen. k: hur mycket käken sjunker per px framåt
+        let kak = Some([126., 543.]).filter(|_| self.stopp.djur == "get" && p.kak > 0.3).map(|c: [f64; 2]| (c, (1.6 * p.kak).to_radians().tan()));
+        let gap = |tr: &str, q: &str, mat: Svgr<'a>| -> Svgr<'a> { let Some(([cx, cy], k)) = kak else { return Svgr::empty() }; let x0 = cx; let kid = format!("{id}kak{}", q.len());
+            let fram = self.stopp.nos_x + 13.; let ned = k * (x0 - fram);
+            let inne = if q.is_empty() { Svgr::empty() } else { fframes::svgr!(<path d={format!("M{cx:.1} {:.1} L{fram:.1} {:.1} L{:.1} {:.1} L{cx:.1} {:.1} Z", cy - 6., cy - 12., fram + 5., cy + ned + 16., cy + 6.)} fill="#7A3B33" />) };
+            // läpparna: nästan stängd mun är leendets linje, och ju mer den öppnas desto längre fram når de
+            let o = mjuk(p.kak / 6.); let a = cx - 55. + (fram + 55. - cx) * o; let (m, le) = (0.5 * (cx + a), 16. * (1. - o)); let sj = |x: f64| k * (x0 - x) + 3. * o;
+            let lappar = if q.is_empty() { Svgr::empty() } else { fframes::svgr!(<path d={format!("M{a:.1} {:.1} Q{m:.1} {:.1} {cx:.1} {cy:.1} Q{m:.1} {:.1} {:.1} {:.1}", cy + 3., cy + 3. + le, cy + 3. + le + sj(m), a + 3. * o, cy + 3. + sj(a))} fill="none" stroke="#4A2A22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />) };
+            fframes::svgr!(<g transform={tr.to_string()}><clipPath id={format!("{kid}ovan")}><path d={format!("M-300 -300 H1400 V1400 H-300 Z M-300 {:.1} L{cx} {cy} V1400 H-300 Z", cy + 4.)} clip-rule="evenodd" /></clipPath><clipPath id={format!("{kid}under")}><path d={format!("M-300 {:.1} L{cx} {cy} L{} {:.1} V1400 H-300 Z", cy + 4., x0 + 4., cy - 1.)} /></clipPath>
+                {inne}{mat}<g transform={format!("matrix(1 {:.4} 0 1 0 {:.3})", -k, k * x0)}><g clip-path={format!("url(#{kid}under)")}>{rita("huvud", "", "", q)}</g></g><g clip-path={format!("url(#{kid}ovan)")}>{rita("huvud", "", "", q)}</g>{lappar}</g>) };
+        let mut ut: Vec<Svgr<'a>> = vec![gulkrita::kontur(id, alla(lager.len(), ""), l.gul[0], l.gul[1], [512., 600.], [-60., -20., 1144., 1064.]), fframes::svgr!(<g filter="url(#vitt)">{lager.iter().filter_map(|(d, tr)| if *d == "huvud" && kak.is_some() { Some(gap(tr, "", Svgr::empty())) } else { rita(d, tr, "", "") }).collect::<Vec<_>>()}</g>)];
         for (i, (d, tr)) in lager.iter().enumerate() {
+            // äpplet sitter mellan läpparna: bakom hela huvudet, så att bara det som sticker ut och det i gapet syns
+            let mat: Svgr<'a> = if let (Some([inne, k, v]), "huvud") = (p.applet, *d) { let m = self.hg_mun(); let h = APPLET[2] / self.rs(); let w = h * APPLE.1;
+                ctx.get_image(APPLE.0).map(|im| fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) rotate({v:.1}) scale({k:.3})", m[0] + HALL[0] + inne, m[1] + HALL[1] - 0.25 * inne)}><clipPath id={format!("{id}apple")}><ellipse cx="0" cy={0.165 * h} rx={0.52 * w} ry={0.345 * h} /></clipPath><image clip-path={format!("url(#{id}apple)")} href={im.href()} x={-w / 2.} y={-h / 2.} width={w} height={h} /></g>)).into() } else { Svgr::empty() };
             if i > 0 { let mid = format!("{id}{i}");
                 ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-80" y="-80" width="1184" height="1184"><g filter="url(#vitt)">{alla(i, "-utan")}</g></mask>
                     <g mask={format!("url(#{mid})")}>{bild(d, tr, "url(#lskugga)")}</g></g>)); }
-            let kak = match self.stopp.djur { "hast" => Some(([124., 556.], [250., 520.])), "get" => Some(([126., 543.], [250., 520.])), _ => None }.filter(|_| *d == "huvud" && p.kak > 0.3);
-            if let Some((c, led)) = kak {
-                // munnen öppen: underkäken (med skägget) vrids kring käkleden och ligger under resten av huvudet, så att skarven inte syns, och munnen är rund under leendet
-                let yta = |u: f64| format!("M-60 {:.1} L{} {:.1} L{:.1} {:.1} V1100 H-60 Z", c[1] + 4. - u, c[0], c[1] - u, led[0] + 0.5 * u, led[1] - u);
-                let (mx, my, w, ms) = (self.rv(&["mun", "0"]), self.rv(&["mun", "1"]), self.rv(&["mun", "2"]), &self.rigg["mun_stil"]); let (ly, le) = (ms["lyft"].as_f64().unwrap_or(0.), ms["djup"].as_f64().unwrap_or(6.) + l.gl * 8.);
-                let (a, b) = ([mx - w / 2., my - 3. + ly / 2.], [mx + w / 2., my - 3. - ly / 2.]);
-                ut.push(fframes::svgr!(<g transform={tr.clone()}><clipPath id={format!("{id}ovan")}><path d={format!("M-300 -300 H1400 V1400 H-300 Z {}", yta(0.))} clip-rule="evenodd" /></clipPath><clipPath id={format!("{id}under")}><path d={yta(40.)} /></clipPath>
-                    <g transform={format!("rotate({:.2} {} {})", -p.kak, led[0], led[1])}><g clip-path={format!("url(#{id}under)")}>{bild(d, "", "")}</g></g><g clip-path={format!("url(#{id}ovan)")}>{bild(d, "", "")}</g>
-                    <path d={format!("M{:.1} {:.1} Q{mx} {:.1} {:.1} {:.1} Q{mx} {:.1} {:.1} {:.1} Z", a[0], a[1], my + le, b[0], b[1], my + le + 6.4 * p.kak, a[0], a[1])} fill="#7A3B33" stroke="#4A2A22" stroke-width="4" stroke-linejoin="round" /></g>));
-            } else { ut.extend(bild(d, tr, "")); }
-            if *d == "huvud" { ut.push(self.ansikte(l, tr.clone()));
+            if *d == "huvud" && kak.is_some() { ut.push(gap(tr, "-utan", mat));
+            } else { if *d == "huvud" { ut.push(fframes::svgr!(<g transform={tr.clone()}>{mat}</g>)); } ut.extend(bild(d, tr, "")); }
+            if *d == "huvud" { ut.push(match kak { None => self.ansikte(l, tr.clone()),
+                    // leendet göms när munnen är öppen
+                    Some(([cx, cy], _)) => fframes::svgr!(<g transform={tr.clone()}><clipPath id={format!("{id}utanmun")}><path d={format!("M-300 -300 H1400 V1400 H-300 Z M-300 {:.1} H{:.1} V1400 H-300 Z", cy - 18., cx + 14.)} clip-rule="evenodd" /></clipPath><g clip-path={format!("url(#{id}utanmun)")}>{self.ansikte(l, String::new())}</g></g>) });
                 // pinnen ligger i munnen: överkäken ritas en gång till ovanpå
                 if p.pinne { let g = self.hg_mun(); let (w, h) = (330., 330. / PINNE.1); let kid = format!("{id}kak");
                     ut.push(fframes::svgr!(<g><g transform={tr.clone()}><clipPath id={kid.clone()}><path d={format!("M-200 -200 L1300 -200 L1300 {:.1} L{:.1} {:.1} L-200 {:.1} Z", g[1] + 4., g[0], g[1] + 4., g[1] - 14.)} /></clipPath>
@@ -285,7 +310,7 @@ impl StoppFilm {
         let ute = mjuk((t - tt.kliv[0] - 0.62 * (tt.kliv[1] - tt.kliv[0])) / 0.6); let over = if djur != Anka && ute < 1. { fframes::svgr!(<g transform={format!("translate(0 804) scale(1 {:.4}) translate(0 -804)", 1. - ute)} opacity={(4. * (1. - ute)).min(1.)}>{rita(platser(djur)[1])}</g>) } else { Svgr::empty() };
         let (q, r, p) = self.hg_lage(djur, t); let x = q[0] - s;
         let mut l = self.lage(t); l.gul[1] = 17. / r; if t > tt.fakta[0] - 0.2 || t > tt.handl { l.gul[0] = -1.; }
-        let e = extra(djur, tt); if p.kak > 1. { l.mun = 0.; }
+        let e = extra(djur, tt); if djur == Hast { l.mun = l.mun.max(p.kak); } else if p.kak > 1. { l.mun = 0.; }          // hästen öppnar leendet lite när den tuggar och frustar
         let id = format!("hg-{}", self.stopp.djur);
         let docka = if (-900. ..2500.).contains(&x) { fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4} {:.4}) translate({} {})", q[1], r * l.skala, r * l.skala * (1. + 0.7 * l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.hg_docka(&l, &p, &id, ctx)}</g>) } else { Svgr::empty() };
         // medan djuret är gömt är det sänkt bakom busken: inget sticker ut under marken
@@ -312,31 +337,38 @@ impl StoppFilm {
             }
             Hund => fframes::svgr!(<g>{bak}{fram}{mark}{docka}{over}</g>),
             Get => {
-                let applet = self.hg_applet(t, x, q[1], r, &p, &e, x0, ctx);
-                fframes::svgr!(<g>{bak}{fram}{mark}{applet}{docka}{over}</g>)
+                let applet = self.hg_applet(t, &e, x0, ctx);
+                // smulor vid varje kras: ut ur munnen, ner i gräset
+                let smulor: Vec<Svgr<'a>> = (0..15).filter_map(|i| { let (j, f) = ((i / 5) as f64, i as f64); let a = e[5] + KRAS[0] + KRAS[1] * j; let u = t - a - 0.02 * sl(f); if !(0. ..0.6).contains(&u) { return None; }
+                    let m = self.hg_mun(); let [mx, my] = { let (q, r, pa) = self.hg_lage(djur, a); let n = self.hg_med_huvud([m[0] - 14., m[1] + 22.], pa.huvud); [q[0] - s + (n[0] - self.stopp.fot[0]) * r, q[1] + (n[1] - self.stopp.fot[1]) * r] };
+                    Some(fframes::svgr!(<circle cx={mx + (110. * sl(f + 3.) - 85.) * u} cy={(my - 70. * (0.4 + sl(f + 7.)) * u + 620. * u * u).min(MARK)} r={2. + 2.2 * sl(f + 11.)} fill={if i % 3 == 0 { "#D8433A" } else { "#FBEFC4" }} opacity={1. - mjuk((u - 0.4) / 0.2)} />)) }).collect();
+                fframes::svgr!(<g>{bak}{fram}{mark}{applet}{docka}{smulor}{over}</g>)
             }
         };
         fframes::svgr!(<g>{vag}{scen}</g>)
     }
-    /// äpplet: hänger i kronan, faller, studsar en gång och ligger; följer sedan mulen och blir mindre för varje bett. Ritas bakom geten
-    #[allow(clippy::too_many_arguments)]
-    fn hg_applet<'a>(&self, t: f64, x: f64, y: f64, r: f64, p: &Pose, e: &[f64; 8], x0: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    /// äpplet: hänger i kronan, faller, studsar en gång och ligger. När geten tagit det ritas det i munnen (`hg_docka`)
+    fn hg_applet<'a>(&self, t: f64, e: &[f64; 8], x0: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        if t >= e[5] { return Svgr::empty(); }
         let [dx, uppe, h] = APPLET; let nere = MARK - 20.;          // strax bakom grästuvan närmast bussen
-        let (mut ax, mut ay, mut k, mut v) = (x0 + dx, uppe, 1., 2. * vind(t, 1.));
+        let (ax, mut ay, mut v) = (x0 + dx, uppe, 2. * vind(t, 1.));
         if t >= e[1] { let u = t - e[1]; v = 0.;
             if u < LANDAR { ay = uppe + (nere - uppe) * (u / LANDAR).powi(2); } else { let w = (u - LANDAR) / 0.34; let w2 = (w - 1.) / 0.55; let b = if w < 1. { 44. * 4. * w * (1. - w) } else if w2 < 1. { 10. * 4. * w2 * (1. - w2) } else { 0. }; ay = nere - b; v = 16. * mjuk((u - LANDAR) / 0.8); } }
-        if t >= e[5] {   // i mulen: tre bett
-            let m = self.hg_mun_i(p); let g = mjuk((t - e[5]) / 0.2); let mal = [x + (m[0] - self.stopp.fot[0]) * r - 6., y + (m[1] - self.stopp.fot[1]) * r + 0.55 * h];
-            ax += (mal[0] - ax) * g; ay += (mal[1] - ay) * g; k = 1. - 0.3 * mjuk((t - e[5] - 0.7) / 0.12) - 0.3 * mjuk((t - e[5] - 1.35) / 0.12) - 0.4 * mjuk((t - e[5] - 2.) / 0.15);
-        }
-        if k <= 0.01 { return Svgr::empty(); }
-        let sk = if t >= e[1] && t < e[5] + 0.1 { skugga(ax, nere - 3., 0.55 * h * (1. - ((nere - ay) / 440.).min(0.8))) } else { Svgr::empty() };
-        let (w, hh) = (h * APPLE.1 * k, h * k);
+        let sk = if t >= e[1] { skugga(ax, nere - 3., 0.55 * h * (1. - ((nere - ay) / 440.).min(0.8))) } else { Svgr::empty() };
+        let (w, hh) = (h * APPLE.1, h);
         fframes::svgr!(<g>{sk}{ctx.get_image(if t < e[1] { APPLE_UTAN.0 } else { APPLE.0 }).map(|im| fframes::svgr!(<image transform={format!("translate({ax:.1} {ay:.1}) rotate({v:.2} 0 {:.1})", -hh / 2.)} href={im.href()} x={-w / 2.} y={-hh} width={w} height={hh} />))}</g>)
     }
 }
+/// de tre krasen, 0–1 var
+fn kras(t: f64, e: &[f64; 8]) -> [f64; 3] { [0., 1., 2.].map(|i| mjuk((t - e[5] - KRAS[0] - KRAS[1] * i + 0.05) / 0.14)) }
 /// tuggar äpplet (−1…1), mjukt in och ut
-fn tuggar(t: f64, e: &[f64; 8]) -> f64 { if !e[5].is_finite() { return 0.; } fonster(t, e[5] + 0.5, e[7] - 0.1, 0.2) * (TAU * 1.9 * (t - e[5])).sin() }
+fn tuggar(t: f64, e: &[f64; 8]) -> f64 { if !e[5].is_finite() { return 0.; } fonster(t, e[5] + KRAS[0] - 0.3, e[7] - 0.6, 0.2) * (TAU * (t - e[5] - KRAS[0]) / KRAS[1]).cos() }
+/// underkäken: gapar över äpplet, håller det, öppnar och krasar tre gånger, tuggar med nästan stängd mun
+fn kaken(t: f64, e: &[f64; 8]) -> f64 {
+    if !e[5].is_finite() { return 0.; } let (a, sist) = (e[5] + KRAS[0], e[5] + KRAS[0] + 2. * KRAS[1]);
+    let oppen = 0.5 - 0.5 * (TAU * (t - a) / KRAS[1]).cos(); let bit = mjuk((t - a + 0.4) / 0.2); let tugg = mjuk((t - sist) / 0.1);
+    14. * fonster(t, e[5] - 0.4, e[5] - 0.05, 0.25) + fonster(t, e[5] - 0.05, e[7] - 0.6, 0.2) * (8. * (1. - bit) + bit * ((3. + 8. * oppen) * (1. - tugg) + (0.8 + 4.5 * oppen) * tugg))
+}
 /// 0 i ändarna, 1 mitt i en rörelse 0–1
 fn bump4(u: f64) -> f64 { (5. * u * (1. - u)).min(1.) }
 

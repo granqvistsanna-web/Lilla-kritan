@@ -18,7 +18,7 @@ def rader():
     D['hasten']=stopp('hasten',*map(str,range(5,11))); D['ankan']=stopp('ankan','11','12','14','15','16','17','13'); D['hunden']=stopp('hunden','18','19','21','22','23','24','20')
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-hagen-tider.txt'))}
     D['fika-hagen']=[(F['paus'],'25'),(F['vill'],'26'),(F['kul'],'27'),(F['dricker'],'28'),(F['rit0_0']-.1,'29')]+[(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'39'),(F['aker'],'40')]
-    T=tid('geten'); m45=T['k3']+.25+1.5+.55+.5; m46=m45+L['45']-.2+1.5+.6                       # extra() i hagen.rs
+    T=tid('geten'); m45=T['k3']+.25+1.5+.55+.5; m46=m45+L['45']-.2+1.5+2.1                       # extra() i hagen.rs
     D['geten']=stopp('geten','41','42','43','44','47','48')+[(m45,'45'),(m46,'46')]
     Z=json.load(open('plattor/slut-hagen.json')); D['slut-hagen']=[(Z['sett'],'49')]+[(t,str(50+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','57'),('tack','58'),('fin','59'),('da','60'),('plats','61'),('hejda','62'))]
     return {k:sorted(v) for k,v in D.items()}

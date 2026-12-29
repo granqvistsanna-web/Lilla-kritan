@@ -4,6 +4,11 @@ Tionde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor* (134–137). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 23. Hon har sagt *"Don't ask for approval, just go"*: manus, lager och dockor byggs utan delgodkännanden och visas samlat.
 
+## LÄGE 2026-12-29, Sannas två anteckningar
+
+- **1:21 "better fontän sound":** det gamla ljudet var en trädgårdsslang och lät som brus. Nu är det två riktiga fontäner från Freesound (CC0): porlet ner i skålen och plasken från en springbrunn, se [`ljud/README.md`](ljud/README.md). Ljudet tonar in när strålarna syns över muren, blir starkare när mittstrålen stiger och tonar ut när fontänen glider bort.
+- **2:43 "säg att den heter gelato i italien":** ny rad 31b *I Italien heter den gelato!* efter 31. Glassen vickar till på fatet, och nallen tittar upp. Allt efter raden i filmen kommer 2,9 s senare. Filmen är nu 5 min 5 s. `qa-film.sh` är körd utan anmärkningar. Ingen människa har lyssnat på det nya.
+
 ## LÄGE 2026-12-29
 
 **Förhandsvisning med Malins röst, 5 min 2 s, ligger under Att granska sedan 29/12** (`film/avsnitt-135-forhandsvisning.mp4`, halv storlek). Rom med Malins röst. Bilden är den Sanna godkände, bara tiderna är omräknade efter rösten. Mixad om 29/12 med Paris-melodin. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -126,11 +131,11 @@ Svalan vänds aldrig: den flyger alltid åt vänster. Den passerar framför väg
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en låg ockramur. **Glittrande vattenstrålar syns ovanför muren.** Bussen bromsar | – | fontänen, lågt |
+| helbild: en låg ockramur. **Glittrande vattenstrålar syns ovanför muren.** Bussen bromsar | – | `fontan` (−19), tonar in |
 | klipp: detalj på strålarnas toppar över murens kant | 12 *Hm … det glittrar bakom muren! Vad är det där?* | |
 | gisspaus 3 s: bussen rullar sakta några meter till, muren glider undan och hela fontänen syns: två runda skålar av ljus sten | – | bussen, lågt |
 | fontänen poppar | 13 *En fontän!* | `pop`, `nalle-wow-1` (−15,9) |
-| klipp: närbild på mittstrålen, som **stiger och blir dubbelt så hög** | 0,6 s in: 14 *Vattnet sprutar högt upp!* | vattnet lite starkare |
+| klipp: närbild på mittstrålen, som **stiger och blir dubbelt så hög** | 0,6 s in: 14 *Vattnet sprutar högt upp!* | `fontan-hog` (−12) ovanpå |
 | klipp till utsidan, helbild: torget med fontänen, bussen liten bredvid. **En regnbåge växer fram i stänket** när Malin säger ordet | 15 *Solen lyser i vattnet. Då kommer en liten regnbåge!* | `pling` (lågt), `nalle-ooo-2` (−16,3) |
 | klipp: helbild i bussen. Fontänen porlar | 16 *Hej då, fontänen!* | `nalle-hejda-2` (−5,2) |
 | tut, torget glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
@@ -163,7 +168,8 @@ Hugget tar 0,15 s ner och 0,5 s upp. Fisken är en enkel silverform utan ansikte
 | **turkos rullgardin**, kritan ritar glassen: tre runda kulor i en bägare på ett fat | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | glassen fylls i, rosa, gräddvit och ljusgrön | 30 *En glass!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| en droppe rinner ner längs bägaren och landar på fatet. Nallen fnissar | efter droppen: 31 *Glassen är kall och god.* | `droppar`, `nalle-fniss-4` (−2,7) |
+| en droppe rinner ner längs bägaren och landar på fatet. Nallen blundar | efter droppen: 31 *Glassen är kall och god.* | `droppar` |
+| **glassen vickar till på fatet**, fram och tillbaka tills den står still. Nallen tittar upp och ler | 0,45 s in: 31b *I Italien heter den gelato!* | `nalle-fniss-4` (−2,7) efter raden |
 | **orange rullgardin**, kritan ritar skotern: hjulen, skölden, sadeln och korgen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | skotern fylls i, mintgrön | 33 *En skoter!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | skotern skakar lite och puffar små moln | 34 *Brum, säger skotern.* | `buss-brum` (lågt), `nalle-wow-2` (−8,6) |
@@ -213,7 +219,7 @@ Utsidan i kvällsljus: bussen åker förbi allt en gång till. Varje sak poppar 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-rom/`. 61 rader. **Inspelat och delat 29/12.**
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Rad 31b är inspelad för sig 29/12, i en tagning med raderna runt om (30–32). `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-rom/`. 62 rader. **Inspelat och delat 29/12.** *Gelato* är kontrollerat av en ljudmodell: dʒelaːto, som den italienska systemrösten. Ingen människa har lyssnat.
 
 Lyssna särskilt på *Colosseum* (betoning på *se*), *fontänen* (betoning på *tä*) och *häger*.
 
@@ -230,6 +236,7 @@ Kollade 2026-12-27. *Läst* = sidan öppnad och läst. *Sökträff* = bara läst
 | 15 | sol i vattenstänk ger en regnbåge | allmänt känt, ingen källa öppnad |
 | 20, 21 | hägern står stilla på grunt vatten och hugger mycket snabbt | Wikipedia om gråhäger (läst) |
 | 19 | hägrar syns längs Tibern i Rom | sökträff: Bruno Cignini, *Il Tevere a Roma* |
+| 31b | glass heter *gelato* på italienska | allmänt känt, ingen källa öppnad |
 | 36 | gamla stenpelare står kvar på många platser i Rom | allmänt känt, ingen källa öppnad |
 | 41, 43 | Colosseum är av sten, ovalt (189 × 156 m), 48 m högt och nästan 2 000 år gammalt | Wikipedia (läst) |
 | 44, 45 | stora flockar starar formar moln över Rom före solnedgången, november till februari | sökträffar: Euronews, NPR, The Local. Att de syns just över Colosseum är inte belagt |
@@ -238,7 +245,7 @@ Kollade 2026-12-27. *Läst* = sidan öppnad och läst. *Sökträff* = bara läst
 
 1. **Bilder:** `bildlista.md`, lagren, svalan och hägern, kontaktark.
 2. **Bygget:** `rom.rs`, `rom_vag.rs`, `slut_rom.rs`, fikans `rom.rs`, introts plats och `koppla-in.py` med `--ur`. Flocken och svalans flykt provas först som korta bitar, för de är nya i serien.
-3. **Ljud:** svalans kvitter, fontänen och vingsuset på Openverse (CC0 eller BY).
+3. **Ljud:** svalans kvitter och vingsuset på Openverse (CC0 eller BY).
 4. ~~**Röst**~~ Klar 29/12. Kvar: lägg in den i filmen.
 
 ## Regelkoll
@@ -251,6 +258,6 @@ Kollade 2026-12-27. *Läst* = sidan öppnad och läst. *Sökträff* = bara läst
 - Svalan och hägern har inte varit med i någon tidigare resa eller plan. Fontänen på Vita husets gräs i 130 nämns inte där. ✅
 - Fikapausens saker har glidit förbi utan namn: glassen i kiosken efter hägern. Skotern och pelaren syns först i fikapausen. ✅
 - Glassförsäljaren i kiosken är den enda människan. Inga flaggor, bilar, statyer eller text på husen. ✅
-- Malin efter handlingen: 07, 14 och 20 kommer 0,6 s in, 08 efter första trycket, 21 efter hugget, 31 efter droppen, 44 en sekund in. ✅
+- Malin efter handlingen: 07, 14 och 20 kommer 0,6 s in, 08 efter första trycket, 21 efter hugget, 31 efter droppen, 31b när glassen har börjat vicka, 44 en sekund in. ✅
 - Namnen: svalan fem gånger med fikapausen (06, 07, 10, 37, 49), Colosseum fyra (42, 46, 52, 56). ✅
 - **Inte kollat än:** allt i bild. Särskilt svalan mot takkanten och boet, hägern mot grenen, näbben i vattnet och flocken mot Colosseums kant.

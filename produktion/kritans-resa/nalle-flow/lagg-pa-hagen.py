@@ -11,13 +11,13 @@ def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'pl
 vand=lambda T:T['tut']+2.5          # vänder sig till fönstret igen medan bussen får fart, och nästa del börjar i samma ruta
 def get_extra(T):
     """extra() i ../stopp/src/hagen.rs: börjar backa, äpplet lossnar, landar, 45, går, tar äpplet, 46, uppätet"""
-    a=T['k3']+.25; f=a+1.5; l=f+.55; r=l+.5; g=r+R[45]-.2; b=g+1.5; return a,f,l,r,g,b,b+.6,b+.6+R[46]+.5
+    a=T['k3']+.25; f=a+1.5; l=f+.55; r=l+.5; g=r+R[45]-.2; b=g+1.5; return a,f,l,r,g,b,b+2.1,b+2.1+R[46]+.3
 def vagen_in(): return {**L.DELAR['vagen_in'],'film':'lager/vagen-in-hagen'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-hagen-tider.txt'))}; T=tid('hunden'); l0,l1,l2=(F[f'liv_{i}'] for i in range(3))
-    # fnissar när gräset kittlar, tittar upp mot trädet (stracker) och ler när ankan simmar in
-    return L.fikan(F,'fika-hagen',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,blunda=[],fniss=(F['fakta_0']+R[32]-.5,F['fakta_0']+R[32]+1.1),
-        bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l2+.3,'hapen'),(l2+1.2,'glad'),(l2+3.4,'av')])
+    # blåser på maskrosen (fröna lyfter i fika/src/hagen.rs), tittar upp mot trädet (stracker) och blir glad när traktorn rullar
+    return L.fikan(F,'fika-hagen',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,blunda=[],blas=[(l0-.25,l0+1.)],
+        bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+1.2,'glad'),(F['fakta_0']+R[32]+.5,'av'),(l2+.3,'hapen'),(l2+1.2,'glad'),(l2+3.4,'av')])
 def slutet():
     T=json.load(open('plattor/slut-hagen.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-hagen',ute=1e9,iris=c,
@@ -41,5 +41,5 @@ def delen(n):
     if n=='hunden': d['klipp'][2]=(a,L.vinka(a+.1,.9),'klipp'); d['glad']+=[(a+.9,b)]
     if n=='geten':          # häpen när geten smakar på bussen, följer äpplet med blicken och fnissar när geten äter
         e=get_extra(T); d['klipp'][3]=(b,titta('buss-3',b,1.2,3.7,u-1.45,4.9),'klipp')
-        d.update(forv=(h+4.7,h+5.9),blas=[(a+.05,a+1.)],hopp=lambda t:skutt(t,h+4.7,20),bryn=[(h+4.5,'hapen'),(a-.05,'hapen'),(b+.6,'av'),(e[1]+.05,'hapen'),(e[2]+.8,'glad'),(e[7],'av')],glad=[d['glad'][0],(e[2]+.8,T['hejda']+1.4)],fniss=(e[5]+.6,e[5]+2.3),blink=[T['pop']-2.8,T['pop']-.8,h+.4,b+.7,e[4]+.3,u+.3])
+        d.update(forv=(h+4.7,h+5.9),blas=[(a+.05,a+1.)],hopp=lambda t:skutt(t,h+4.7,20),bryn=[(h+4.5,'hapen'),(a-.05,'hapen'),(b+.6,'av'),(e[1]+.05,'hapen'),(e[2]+.8,'glad'),(e[7],'av')],glad=[d['glad'][0],(e[2]+.8,T['hejda']+1.4)],fniss=(e[7]-.05,e[7]+1.2),blink=[T['pop']-2.8,T['pop']-.8,h+.4,b+.7,e[4]+.3,u+.3])
     return d

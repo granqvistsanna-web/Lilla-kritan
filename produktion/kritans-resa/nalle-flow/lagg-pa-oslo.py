@@ -48,5 +48,5 @@ def delen(n):
     if n=='hoppbacken':
         U=tid('backe-ute'); l=np.loadtxt('plattor/kamera-backe-lage.txt'); d['ute']=Ute((U['ut'],U['inn'])); d['lage']=lambda t:L.rad(l,t)
         d['klipp'][1]=(T['vem']+1.15,titta('buss-1',T['vem']+1.15,.9,4.2),'klipp')
-        d.update(glad=[(T['pop']+.1,U['ut']),(U['inn'],T['hejda']+1.4)],bryn=[(T['vem']-1.6,'hapen'),(T['pop']+.2,'glad'),(U['ut']+.1,'av'),(U['m44'],'hapen'),(U['m45']+2.,'av')],blink=[T['vem']+2.2,U['m43']+.6,u+.3])
+        d.update(glad=[(T['pop']+.1,U['ut']),(U['inn'],T['hejda']+1.4)],bryn=[(T['vem']-1.6,'hapen'),(T['pop']+.2,'glad'),(U['ut']+.1,'av'),(U['m44'],'hapen'),(U['m45']+2.,'av')],blink=[T['vem']+2.2,U['m43']+.6,U['m43']+6.,u+.3])
     return d

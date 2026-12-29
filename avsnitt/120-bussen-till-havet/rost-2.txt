@@ -7,7 +7,9 @@
 11-vi-aker-vidare  [cheerful] Vi åker vidare!
 12-ett-skal-vem-ar-det  [curious] Hm … ett skal! Vem är det där?
 13-en-skoldpadda  [happy] En sköldpadda!
+13b-simmar-med-fenorna  [warm] Den simmar med fenorna.
 14-skoldpaddan-stracker  [warm] Sköldpaddan sträcker på halsen.
-15-nallen-stracker  [laughs] Nallen sträcker också på halsen!
+15-skalet-ar-hart  [curious] Skalet är hårt som en sten.
+15b-upp-och-andas  [warm] Ibland simmar den upp och andas luft.
 16-hej-da-skoldpaddan  [happy] Hej då, sköldpaddan!
 17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

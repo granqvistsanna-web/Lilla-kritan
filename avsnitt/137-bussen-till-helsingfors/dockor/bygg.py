@@ -45,7 +45,7 @@ def utter():
     PUNKTER['utter'] = dict(fot=X(1150, 1262), hoft=X(1565, 863))
     m = json.loads((H.parent / 'lager/matt.json').read_text())['KANA']; mage = {'huvud': -m[1], 'svans': -m[2], 'ben-fram': -m[3], 'ben-fram-bort': 5 - m[3], 'ben-bak': -m[4], 'ben-bak-bort': 5 - m[4],          # KANA är grader medurs, som i Rust. PIL vrider moturs
         'flytta': {**{q: [0, m[0]] for q in ('kropp', 'huvud', 'svans')}, **{q: [0, m[5]] for q in ('ben-fram', 'ben-fram-bort')}, **{q: [0, m[6]] for q in ('ben-bak', 'ben-bak-bort')}}}
-    return D, dict(lager=list(D), kant=4, ansikte=dict(pa='huvud', oga=[.25, .35, .06], kind=[.56, .67, .075]),
+    return D, dict(lager=list(D), kant=4, ansikte=dict(pa='huvud', oga=[.325, .405, .062], kind=[.56, .67, .075]),
         poser=[{}, {'huvud': 5, 'ben-fram': 20, 'ben-bak': -20, 'ben-fram-bort': -20, 'ben-bak-bort': 20, 'svans': 6}, {**mage, 'bl': 0}])
 def rita(namn, st):
     """som S7.rita, men siluetterna flyttas också med 'flytta' (uttern på magen)"""

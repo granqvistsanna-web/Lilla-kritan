@@ -1,0 +1,67 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-sova-borta  [happy] Älgen ska sova borta!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-enn  [happy] Bokstaven Enn!
+06-bara-saker-pa-enn-far-folja  [warm] Bara saker på Enn får följa med.
+07-vad-ar-det-som-smackar  [curious] Vad är det som smackar?
+08-en-napp  [happy] En napp!
+09-vem-ska-ha-nappen  [curious] Vem ska ha nappen?
+10-hoppsan-enn-somnade  [surprised] Hoppsan! Enn somnade.
+11-borjar-napp-pa-enn  [curious] Börjar napp på Enn?
+12-ja-napp-borjar-pa-enn  [happy] Ja! Napp börjar på Enn.
+13-nu-ligger-nappen-i-vaskan  [warm] Nu ligger nappen i väskan.
+
+14-vem-ar-det-som-gaspar  [curious] Vem är det som gäspar?
+15-ar-det-ett-tacke  [curious] Är det ett täcke?
+16-det-ar-ju-en-nasduk  [happy] Det är ju en näsduk!
+17-borjar-nasduk-pa-enn  [curious] Börjar näsduk på Enn?
+18-ja-nasduk-borjar-ocksa-pa  [happy] Ja! Näsduk börjar också på Enn.
+19-nasduken-ligger-i-vaskan  [warm] Näsduken ligger i väskan.
+
+20-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+21-namen-vem-ar-det  [surprised] Nämen! Vem är det?
+22-det-ar-algens-skugga  [laughs] Det är älgens skugga!
+23-en-ficklampa  [happy] En ficklampa!
+24-borjar-ficklampa-pa-enn  [curious] Börjar ficklampa på Enn?
+25-nej-ficklampa-borjar-pa-eff  [thoughtful] Nej. Ficklampa börjar på Eff.
+26-ficklampan-far-stanna-hemma  [warm] Ficklampan får stanna hemma.
+
+27-vad-fattas-har  [curious] Vad fattas här?
+28-vem-ar-det-som-tittar-fram  [curious] Vem är det som tittar fram?
+29-en-noshorning  [happy] En noshörning!
+30-noshorning-borjar-pa-enn  [warm] Noshörning börjar på Enn.
+31-noshorningen-ligger-i-vaskan  [warm] Noshörningen ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-vad-ar-det-som-slurpar  [curious] Vad är det som slurpar?
+34-noshorningen-vill-ocksa-ha  [laughs] Noshörningen vill också ha!
+35-nudlar  [happy] Nudlar!
+36-nudlar-borjar-pa-enn  [warm] Nudlar börjar på Enn.
+37-nudlarna-ligger-i-vaskan  [warm] Nudlarna ligger i väskan.
+
+38-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+39-napp  [happy] Napp.
+40-nasduk  [happy] Näsduk.
+41-noshorning  [happy] Noshörning.
+42-nudlar-ord  [happy] Nudlar.
+43-nattlampa  [happy] Nattlampa.
+44-alla-borjar-pa-enn  [happy] Alla börjar på Enn!
+45-titta-den-har-nappen  [laughs] Titta! Den har nappen!
+46-nu-gar-algen-i-vag  [happy] Nu går älgen i väg.
+
+47-framme  [happy] Framme!
+48-det-ar-morkt-har  [warm] Det är mörkt här.
+49-ficklampan-ar-ju-hemma  [warm] Ficklampan är ju hemma.
+50-kritan-ritar-nagot-pa-enn  [warm] Kritan ritar något på Enn.
+51-hmm  [thoughtful] Hmm.
+52-vad-blir-det  [curious] Vad blir det?
+53-en-nattlampa  [happy] En nattlampa!
+54-nattlampa-borjar-pa-enn  [warm] Nattlampa börjar på Enn.
+55-tack-kritan  [happy] Tack, kritan!
+56-och-en-noshorning  [happy] Och en noshörning!
+57-nu-ar-nasduken-ett-tacke  [warm] Nu är näsduken ett täcke!
+58-sov-gott-noshorningen  [warm] Sov gott, noshörningen.
+59-sov-gott-algen  [warm] Sov gott, älgen.
+60-bokstaven-enn  [warm] Bokstaven Enn.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-enn  [happy] Hej då, Enn!

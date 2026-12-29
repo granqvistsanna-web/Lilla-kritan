@@ -8,7 +8,7 @@
 31-sott-och-frasigt  [warm] Wienerbrödet är sött och frasigt.
 32-vad-blir-det-nu  [curious] Vad blir det nu?
 33-en-prastkrage  [happy] En prästkrage!
-34-vaxer-i-graset  [warm] Prästkragarna växer i gräset.
+34-gul-i-mitten  [warm] Prästkragen är gul i mitten, med vita blad.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
 36-en-vaderkvarn  [happy] En väderkvarn!
 37-vingarna-snurrar  [warm] Vingarna snurrar i vinden.

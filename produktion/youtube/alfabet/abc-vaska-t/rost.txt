@@ -29,7 +29,7 @@
 29-taget-ligger-i-vaskan  [warm] Tåget ligger i väskan.
 30-och-vad-fattas-har  [curious] Och vad fattas här?
 31-vad-gor-algen-nu  [curious] Vad gör älgen nu?
-32-men-den-ar-ju-bakfram  [warm] Men den är ju bakfram!
+32-men-den-ar-ju-bak-och-fram  [warm] Men den är ju bak och fram!
 33-sa-hogt-det-lat  [laughs] Så högt det lät!
 34-en-tuta  [happy] En tuta!
 35-tuta-borjar-pa-te  [warm] Tuta börjar på Te.

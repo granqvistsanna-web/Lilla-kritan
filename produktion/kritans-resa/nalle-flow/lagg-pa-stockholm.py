@@ -25,7 +25,7 @@ def vagen_in():
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-stockholm-tider.txt'))}; T=tid('bavern'); l0,l2=F['liv_0'],F['liv_2']; b=F['sakslut_0']-.1
     LUT[:]=[(l0+.3,l0+1.3,6,None),(l0+1.7,b,6,None)]      # sniffar två gånger på bullen: lutar sig mot den, och blundar andra gången
-    d=L.fikan(F,'fika-stockholm',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.2,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); d['blunda']=[(l0+2.,b-.2)]; return d
+    d=L.fikan(F,'fika-stockholm',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.2,'av'),(l2+.2,'glad'),(l2+3.4,'av'),(l2+4.7,'hapen'),(l2+5.6,'glad'),(l2+8.2,'av')]); d['blunda']=[(l0+2.,b-.2)]; return d
 def slutet():
     T=json.load(open('plattor/slut-stockholm.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-stockholm',ute=1e9,iris=c,

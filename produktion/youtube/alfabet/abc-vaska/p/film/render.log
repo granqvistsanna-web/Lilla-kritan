@@ -1,0 +1,15 @@
+plats 2: ../../../../../target-rust/release/abc_vaska_p render --draft -o film/abc-vaska-p-rost-snabb-3.mp4
+rendering 7674 frames
+frames 768/7674 (10%) 9.7s
+frames 1535/7674 (20%) 17.6s
+frames 2303/7674 (30%) 27.4s
+frames 3070/7674 (40%) 44.2s
+frames 3837/7674 (50%) 67.5s
+frames 4605/7674 (60%) 84.4s
+frames 5372/7674 (70%) 97.0s
+frames 6140/7674 (80%) 109.1s
+frames 6907/7674 (90%) 125.4s
+frames 7674/7674 (100%) 135.1s
+encoding audio
+wrote film/abc-vaska-p-rost-snabb-3.mp4 in 156.8s
+film/abc-vaska-p-rost-snabb-3.mp4 frames 0..7674 (0.00s..255.80s) 960x540 in 156.8s

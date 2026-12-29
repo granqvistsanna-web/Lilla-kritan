@@ -102,27 +102,39 @@ fn lampor_bakom<'a>(id: &str, u: f64, x: f64, y: f64, w: f64, syns: &dyn Fn(f64,
 
 // ---- haren på skidor (Sanna 28/12: "add some one åker skidor") ----
 /// åkbanans yta vid x (delar av backens bild)
-pub fn yta(x: f64) -> f64 { let l = &BACKE_LINJE; if x <= l[0][0] { return l[0][1]; } l.windows(2).find(|w| x <= w[1][0]).map_or(l[l.len() - 1][1], |w| w[0][1] + (w[1][1] - w[0][1]) * (x - w[0][0]) / (w[1][0] - w[0][0])) }
+/// till vänster om bilden planar snön ut på marken bakom granarna
+pub fn yta(x: f64) -> f64 { let l = &BACKE_LINJE; if x <= l[0][0] { let q = ((l[0][0] - x) / 0.135).min(1.); return l[0][1] + (1. - l[0][1]) * q * (2. - q); } l.windows(2).find(|w| x <= w[1][0]).map_or(l[l.len() - 1][1], |w| w[0][1] + (w[1][1] - w[0][1]) * (x - w[0][0]) / (w[1][0] - w[0][0])) }
 /// så lång tid tar åkningen: ner till hoppkanten, luftfärden, och rullen ut på planen
 pub const AKER: [f64; 3] = [1.9, 2.1, 2.2];
+/// haren hoppar en gång till (Sanna 29/12: "jump one more time"): så långt efter det första hoppet börjar det andra. Den glider ut bakom granarna till vänster (UT_D), tittar upp bakom tornet (UPP) och åker igen
+pub const OM: f64 = 8.5; const UT_D: f64 = 3.1; const UPP: [f64; 2] = [-1.35, 1.0];
 const START_X: f64 = 0.668; const LAND_X: f64 = 0.185; const STOPP_X: f64 = 0.098;
 /// haren i backen: (x, y) i delar av bilden, lutningen (grader, + = medurs) och bilden. u: s sedan den släppte taget, negativt = väntar högst upp
 pub fn haren_i_backen(u: f64) -> ([f64; 2], f64, Bild) {
-    let k = HOPP[0] + 0.006; let [a, b, c] = AKER;
+    let k = HOPP[0] + 0.006; let [a, b, c] = AKER; let andra = u >= OM + UPP[0]; let u = if andra { u - OM } else { u };
+    if andra && u < UPP[0] + UPP[1] {   // upp bakom tornets tak, och ett litet skutt ner på banan
+        let v = (u - UPP[0]) / UPP[1]; let ner = mjuk((v - 0.55) / 0.45); let g = (START_X, yta(START_X)); let (x, y) = (g.0 + 0.036 * (1. - ner), -0.012 - 0.018 * (PI * ner).sin() + 0.222 * (1. - mjuk(v / 0.5)));
+        return ([x, y + (g.1 + 0.012) * ner * ner], haren_i_backen(-1.).1 * ner, HARE_NER);
+    }
+    // andra hoppet är lite högre
+    let hojd = if andra { 0.15 } else { 0.11 };
     let pos = |u: f64| -> [f64; 2] {
         if u < a { let q = (u / a).clamp(0., 1.).powf(1.9); let x = START_X - (START_X - k) * q; [x, yta(x)] }
-        else if u < a + b { let v = (u - a) / b; [k + (LAND_X - k) * v, yta(k) + (yta(LAND_X) - yta(k)) * v.powf(1.75) - 0.11 * v * (1. - v)] }
+        else if u < a + b { let v = (u - a) / b; [k + (LAND_X - k) * v, yta(k) + (yta(LAND_X) - yta(k)) * v.powf(1.75) - hojd * v * (1. - v)] }
+        else if !andra { let v = (u - a - b).min(UT_D); let x = LAND_X - 0.1 * v - 0.0211 * v * v; [x, yta(x)] }
         else { let v = ((u - a - b) / c).clamp(0., 1.); let x = LAND_X + (STOPP_X - LAND_X) * (1. - (1. - v) * (1. - v)); [x, yta(x)] } };
     // lutningen: banans riktning, utjämnad. I luften ligger skidorna lite flackare än färden
     let lut = |u: f64| { let (p, q) = (pos(u - 0.06), pos(u + 0.06)); let (dx, dy) = ((q[0] - p[0]) * BACKE.1, q[1] - p[1]); if dx.abs() < 1e-5 { let x = p[0]; ((yta(x - 0.012) - yta(x + 0.012)) / (0.024 * BACKE.1)).atan().to_degrees() * -1. } else { (dy / -dx).atan().to_degrees() * -1. } };
     let g = (-2..=2).map(|i| lut(u + 0.05 * i as f64)).sum::<f64>() / 5.; let luft = fonster(u, a, a + b, 0.3);
     (pos(u), g * (1. - 0.45 * luft), if u < a { HARE_NER } else if u < a + b { HARE_FLYGER } else { HARE_STAR })
 }
+/// haren tittar upp bakom tornet: ritas då bakom backen, och bara ovanför taket
+pub fn bakom_tornet(u: f64) -> bool { (OM + UPP[0]..OM + UPP[0] + 0.55 * UPP[1]).contains(&u) }
 /// haren i backen med mitten nertill på (x, y), backen w bred. Med lite snörök i spåret
 pub fn haren<'a>(u: f64, x: f64, y: f64, w: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let h = w / BACKE.1; let ([px, py], g, b) = haren_i_backen(u); let (sx, sy) = (x + (px - 0.5) * w, y - (1. - py) * h); let land = u - AKER[0] - AKER[1]; let jubel = if land > 0. { 0.05 * bump(land, 0.15, 0.5) + 0.02 * (TAU * land / 1.6).sin() * mjuk(land - 1.) } else { 0. };
+    let h = w / BACKE.1; let ([px, py], g, b) = haren_i_backen(u); let abs = u; let u = if u >= OM + UPP[0] { u - OM } else { u }; let (sx, sy) = (x + (px - 0.5) * w, y - (1. - py) * h); let land = u - AKER[0] - AKER[1]; let jubel = if land > 0. { 0.05 * bump(land, 0.15, 0.5) + 0.02 * (TAU * land / 1.6).sin() * mjuk(land - 1.) } else { 0. };
     let hh = w * match b { q if q == HARE_FLYGER => HARE_H[1], q if q == HARE_STAR => HARE_H[2], _ => HARE_H[0] };
-    let rok: Vec<Svgr<'a>> = if (0. ..AKER[0]).contains(&u) || land > 0. { (1..6).filter_map(|i| { let v = u - 0.09 * i as f64; if v < 0.35 || (land > 0. && v < AKER[0] + AKER[1]) { return None; } let p = haren_i_backen(v).0; let fart = ((haren_i_backen(v).0[0] - haren_i_backen(v + 0.05).0[0]) * 18.).min(1.); Some(klump(x + (p[0] - 0.5) * w, y - (1. - p[1]) * h - 0.004 * w * i as f64 * 0.6, 0.0052 * w * (1. + 0.18 * i as f64), 0., 0.75 * fart * (1. - i as f64 / 6.))) }).collect() } else { vec![] };
+    let rok: Vec<Svgr<'a>> = if (0. ..AKER[0]).contains(&u) || land > 0. { (1..6).filter_map(|i| { let (v, o) = (u - 0.09 * i as f64, abs - u); if v < 0.35 || (land > 0. && v < AKER[0] + AKER[1]) { return None; } let p = haren_i_backen(v + o).0; let fart = ((haren_i_backen(v + o).0[0] - haren_i_backen(v + o + 0.05).0[0]) * 18.).min(1.); Some(klump(x + (p[0] - 0.5) * w, y - (1. - p[1]) * h - 0.004 * w * i as f64 * 0.6, 0.0052 * w * (1. + 0.18 * i as f64), 0., 0.75 * fart * (1. - i as f64 / 6.))) }).collect() } else { vec![] };
     let duns = if (0. ..1.4).contains(&land) { puder(x + (LAND_X - 0.5) * w, y - (1. - yta(LAND_X)) * h - 0.01 * w, 0.06 * w, land) } else { Svgr::empty() };
     fframes::svgr!(<g>{rok}{duns}<g transform={format!("translate({sx:.1} {:.1}) rotate({:.2}) scale(1 {:.3})", sy + 0.004 * h, g - if b == HARE_FLYGER { 8. } else { 0. }, 1. + jubel)}>{bild(b, 0., if b == HARE_FLYGER { 0.13 * hh } else { 0. }, hh, false, ctx)}</g></g>)
 }
@@ -143,7 +155,7 @@ pub const BACKEN: Stopp = Stopp { djur: "backe", x: 1100., kliv_d: 3.4, kryp: 86
 /// det stora ögonblickets tider: ut till backen, 42, 43, det skymmer, lamporna tänds, 44, 45, in till bussen igen
 #[derive(Clone, Copy)]
 pub struct Ljus { pub ut: f64, pub m42: f64, pub m43: f64, pub skymmer: f64, pub tand: f64, pub m44: f64, pub m45: f64, pub inn: f64 }
-pub fn ljus(namn: f64) -> Ljus { let ut = namn + R41 + 1.3; let m42 = ut + 0.8; let m43 = m42 + R42 + 0.8; let skymmer = m43 + R43 + 0.4; let tand = skymmer + 2.4; let m44 = tand + 1.; let m45 = (m44 + R44 + 1.).max(tand + TAND_D + 0.2); Ljus { ut, m42, m43, skymmer, tand, m44, m45, inn: m45 + R45 + 1.6 } }
+pub fn ljus(namn: f64) -> Ljus { let ut = namn + R41 + 1.3; let m42 = ut + 0.8; let m43 = m42 + R42 + 0.8; let skymmer = m43 + OM + R43 + 0.4; let tand = skymmer + 2.4; let m44 = tand + 1.; let m45 = (m44 + R44 + 1.).max(tand + TAND_D + 0.2); Ljus { ut, m42, m43, skymmer, tand, m44, m45, inn: m45 + R45 + 1.6 } }
 /// hur mycket det har skymt, 0–1
 pub fn skym(l: &Ljus, t: f64) -> f64 { mjuk((t - l.skymmer) / 3.2) }
 /// klippen utifrån: skeppet på fjorden, och hela backen. false = inne i bussen

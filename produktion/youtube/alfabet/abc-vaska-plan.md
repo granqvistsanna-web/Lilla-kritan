@@ -24,6 +24,9 @@ Förslag 2026-12-25. Receptet är [`format/abc-recept-4-packa-vaskan.md`](../../
 | **G** | till parken | gurka, gaffel, grävskopa, glasögon | hängmatta | gunga | keps | 5 |
 | **D** (ny 26/12) | ut i blåsten | duk, domino, diadem, dyna | vindsnurra | drake | lång halsduk | 6 |
 | **F** (ny 26/12) | till sjön | fiskespö, flytväst, ficklampa, flaska | båt | flotte | sjömansmössa | 7 |
+| **N** (ny 29/12) | sova borta | napp, näsduk, noshörning (gosedjur), nudlar | ficklampa | nattlampa | nattmössa | 7 |
+| **H** (ny 29/12) | ut och rida | hopprep, hö, hink, hårborste | sadel | häst (en gunghäst) | cowboyhatt | 7 |
+| **A** (ny 29/12) | till simhallen | armpuffar, avokado, armband, alligator | luftmadrass | anka | badmössa | 7 |
 
 Tillsammans blir det tolv bokstäver.
 
@@ -212,16 +215,110 @@ Varje sak har ett eget skämt, och inget skämt finns i B eller K. Färgerna är
 **Väskan:** skogsgrön. **Finns:** gula stövlar. **Nya (7):** sjömansmössa på älgen, fiskespö (med en rund flottör, ingen krok), flytväst (den som finns är i den gamla stilen), ficklampa, flaska, liten båt, flotte. **Manus klart 26/12:** [`abc-vaska-f/`](abc-vaska-f/manus.md).
 **Mot reglerna:** F:s recept 3-film har fjärilen, fågeln och flaggan, och ingen av dem är med. Filten är inte med, den är felet i B. Båten har inte varit fel förut. Alla ord har vanligt f.
 
+## Våg 4: H, N och A (29/12)
+
+Sanna 2026-12-29: *"skapa mer älgen packar abc"*. Av bokstäverna som väntade går tre att lösa. De byggs som de förra: en session per bokstav på Opus, utan delgodkännanden, färdig förhandsvisning med textremsa under *Att granska*. Malins röst spelas in först när Sanna sagt ja till tecknen.
+
+| Bokstav | Älgen ska | I väskan | Stannar hemma | Kritan ritar | Plagg | Väskan |
+|---|---|---|---|---|---|---|
+| **H** | ut och rida | hopprep, hink, hö, hårborste | sadel | häst (en gunghäst) | cowboyhatt | lime |
+| **N** | sova borta | napp, näsduk, noshörning (gosedjur), nudlar | ficklampa | nattlampa | nattmössa | indigo |
+| **A** | till simhallen | armpuffar, avokado, armband, alligator (badleksak) | luftmadrass | anka (en stor badanka att åka på) | badmössa | turkos |
+
+Det här är skelettet, och det är låst så att de tre inte krockar. Skämten nedan är förslag: sessionen skriver de slutliga, kollar dem mot tabellerna ovan (inget skämt, inget tokigt och ingen tråd som redan finns) och lägger in sin rad i tabellen *Charmen*.
+
+### H – Älgen ska ut och rida
+
+**Luckan:** sadeln stannar hemma. Framme i hagen finns ingen att rida på. *"Vad ska älgen rida på?"* Kritan ritar en häst: en gunghäst i trä. Malin säger *häst*.
+**Öppningen:** älgen kommer in i galopp på stället, *klapp, klapp*, och hatten guppar.
+
+| Sak | Förslag på skämt |
+|---|---|
+| Hopprepet | **Det tokiga:** det är ett lasso. Älgen snurrar det över huvudet (bara repet rör sig) och fångar H:et, som gungar i öglan. *"Det är ju ett hopprep!"* |
+| Hinken | Älgen ropar ner i den och det ekar. H:et svarar med eko |
+| Sadeln (fel) | Älgen har sadlat sig själv: sadeln sitter på ryggen och stigbyglarna klirrar. *"Vem ska rida på älgen?"* |
+| Höet | Tittut: en höhög kommer gående av sig själv, och hornen sticker upp |
+| Hårborsten | Älgen borstar luggen, som ställer sig rakt upp |
+
+**Tråden:** höet (hittas, strån sticker ut ur den stängda väskan, framme får hästen hö). **Slutet:** älgen gungar lugnt på hästen med klövarna synliga, hästen får vatten ur hinken och manen borstas.
+**Finns:** `hink-bla`, `hink-gul`, `hotuss`, `borste` (kolla stilen och siluetten: höet behöver en form som känns igen, till exempel en bal med snöre). **Nya:** cowboyhatt på älgen (brun, hög kulle med veck, uppvikt brätte, band med stjärna: den får inte likna B:s halmhatt), hopprep, sadel, gunghäst, kanske hö och hårborste.
+**Mot reglerna:** H:s recept 3-film har hunden, hatten och humlan. Ingen hatt som sak. Hinken är fel i Y:s recept 3-film men är rätt här. Sadeln har inte varit fel förut. Älgen rider redan på roboten i R (*"roboten är en häst"*): lägg inte H och R intill varandra i en mix.
+
+### N – Älgen ska sova borta
+
+**Luckan:** ficklampan stannar hemma (*"Ficklampa börjar på F."*). Framme är rummet mörkt. *"Det är så mörkt. Ficklampan är ju hemma."* Kritan ritar en nattlampa, som tänds med varmt ljus.
+**Öppningen:** älgen kommer in och gäspar stort, och nattmössans tofs dinglar.
+
+| Sak | Förslag på skämt |
+|---|---|
+| Nappen | Den är noshörningens. N:et får låna den och somnar en stund (svarar med en sömnig ton) |
+| Näsduken | Älgen snyter noshörningens horn: *honk* |
+| Ficklampan (fel) | Älgen lyser sig själv under hakan och gör en min, och blir rädd för sin egen skugga på väggen. Mjukt, inte läskigt (F har ljusfläcken som går undan: gör inte den) |
+| Noshörningen | Sitter redan i väskan och tittar upp när älgen letar som mest |
+| Nudlarna | *Sluuurp*: en enda lång nudel som älgen suger i sig |
+
+**Tråden:** noshörningen (har nappen, tittar upp ur den stängda väskan, sover bredvid älgen). **Slutet:** älgen lägger sig på sidan och blundar ([[sova-liggande]]), noshörningen bredvid med nappen, lampan lyser. Vilorna högst ca 4 s.
+**Finns:** `ficklampa` (F:s). **Nya:** nattmössa på älgen (lång, randig, med tofs: inte lik V:s mössa med boll), napp, näsduk, gosedjursnoshörning (sittande, som `gosedjur-lejon`), nudlar i skål, nattlampa, rummet med säng.
+**Mot reglerna:** N:s recept 3-film har nyckelpigan, nyckeln och nallen, och ingen av dem är med. Inga nötter (kvävningsrisk). Ficklampan har inte varit fel förut. K är också en natt (skogen, kojan): lägg inte N och K intill varandra i en mix, och gör N:s slut inne och varmt.
+
+### A – Älgen ska till simhallen
+
+Simhallen är Sannas eget förslag från 24/12.
+
+**Luckan:** luftmadrassen stannar hemma (*"Luftmadrass börjar på L."*). Framme vid bassängen: *"Vad ska älgen åka på i vattnet? Luftmadrassen är ju hemma."* Kritan ritar en anka, en stor gul badanka att sitta på.
+**Öppningen:** älgen kommer in och håller för näsan, tar sats och låtsas hoppa i.
+
+| Sak | Förslag på skämt |
+|---|---|
+| Armpuffarna | *Gnek, gnek* utanför bild. Älgen kramar dem och de piper |
+| Avokadon | **Det tokiga:** den är en mikrofon, och älgen sjunger i den. *"Det är ju en avokado!"* |
+| Luftmadrassen (fel) | Älgen pumpar med klöven, *pff, pff*, madrassen växer och lyfter älgen upp ur bild |
+| Armbandet | En hel rad armband som klirrar och glider ner ett i taget. Ett blir kvar |
+| Alligatorn | En liten badleksak som sprutar en stråle vatten, rakt på A:et |
+
+**Tråden:** alligatorn (sprutar, sprutar ur den stängda väskan, sprutar på älgen i bassängen). **Slutet:** älgen åker på ankan med klövarna synliga, armpuffarna på.
+**Finns:** `avokado`, `alligator` (ett djur på fyra ben: kolla om den går att använda som gummileksak, annars en ny bild), `badanka` (liten: den stora görs ny eller skalas om den håller). **Nya:** badmössa på älgen (hornen sticker ut, tydlig badmössa med rem under hakan), armpuffar, armband, luftmadrass, stor anka, bassängen.
+**Mot reglerna:** A:s recept 3-film har apan, apelsinen och ananasen. Alla ord har kort a. Luftmadrassen har inte varit fel förut. S är stranden med simring och simglasögon: lägg inte A och S intill varandra i en mix.
+
+**Färgerna** är nya toner mellan de tolv som finns: lime (mellan gult och gräsgrönt), indigo (mellan mörkblått och lila) och turkos (mellan teal och havsblått). Prova var och en bredvid grannarna och flytta tonen om de ser lika ut.
+
+## Gissningar per bokstav (förslag 29/12, inte godkänt)
+
+Sanna 2026-12-29: för mycket lärande, fler gissningar som inte är likadana i varje film, älgen ska hälsa och svara mer i början, Malin ser hatten ibland, och älgen får en nalle i en film. Reglerna står i receptet under *Mer gissa, mindre lära*. **Gemensamt för alla femton:** älgens hej-ljud och stora vink efter *"Hej, älgen!"*, bokstavsfrågan bara för sak 1 och den som stannar hemma, ingen uppräkning i den fulla väskan, och siluetten en gång.
+
+*Finns* betyder att frågan redan står i manuset och, för de elva med röst, redan är inspelad. Då är ändringen bara pausen (3 s) och att svaret inte visas i förväg.
+
+| Bokstav | Gissning 1 | Gissning 2 | Malin ser plagget | Nytt att spela in |
+|---|---|---|---|---|
+| B | gömstället: klumpen under filten (*"Vem är det där?"*, finns) | fordonet: en liten tippbil kommer med blåbären och tippar dem i en hög (ny) | *"Vilken fin hatt, älgen!"* | hela filmen är oinspelad |
+| K | gissa ljudet: klockan ringer (*"Nämen! Vad var det?"*, finns; `4r` stryks) | **nallen** gömmer sig i väskan, öronen över kanten (ny) | – (pannlampan har sitt eget) | 3: *"Vem gömmer sig i väskan?"*, *"Nallen!"*, *"God natt, nallen."* |
+| S | gissa ljudet: *"Vem är det som smaskar?"* (finns) | gömstället: hornen bakom sandhögen (*"Vad letar älgen efter?"*, finns) | – (glasögonen snäpper redan ner) | 0 |
+| P | gissa ljudet: *"Vad är det som poppar?"* (finns) | gömstället: *"Nämen! Var kom det ifrån?"* (päronet, finns) | – (pottan är redan *"en ny hatt"*) | 0 |
+| T | fordonet: tåget tuffar in (*"Vad kommer där?"*, finns) | gömstället: tröjan (*"Vem är det som vinkar?"*, finns) | *"Vilken fin kalashatt!"* | 1 |
+| M | fordonet: cykeln (*"Vad är det som plingar?"*, finns) | gömstället: blasten som smyger (*"Vad är det gröna?"*, finns) | – (hjälmen får sin förklaring vid mopeden) | 0 |
+| R | gissa ljudet: *"Var kommer musiken ifrån?"* (finns) | gömstället: ryggsäcken på ryggen, barnet ser den men inte älgen (*"Hittar älgen ryggsäcken?"*, finns) | – | 0 |
+| L | fordonet: flygplanet (*"Vad är det som surrar?"*, finns) och lastbilens brum | gissa ljudet: *"Vem är det som ryter?"* (finns) | – | 0 |
+| V | gissa ljudet: *"Vad är det som fräser?"* (våfflan, finns) | **hunden** kommer med den andra vanten i munnen (ny) | *"Vilken fin mössa, älgen!"* | 4 (hundens tre och mössan) |
+| G | fordonet: grävskopan (*"Vad är det som brummar?"*, finns) | gissa ljudet: *"Vad är det som krafsar?"* (finns) | – (kepsen lyfts redan av) | 0 |
+| D | gömstället: *"Var är Dé?"* under duken (finns) | **hunden** kommer med dynan, som piper för varje steg (*"Vad är det som piper?"*, finns) | *"Oj, vilken lång halsduk!"* | 1 (hundens tre delas med V) |
+| F | gömstället: det som nappar (*"Är det en fisk?"*, finns) | gissa ljudet: *"Vad är det som dunkar?"* (finns) | *"Vilken fin mössa, kapten!"* | 1 |
+| N | gömstället: noshörningen (*"Vem är det som tittar fram?"*, finns) | gissa ljudet: *"Vad är det som smackar?"* (finns) | *"Har älgen nattmössa?"* | oinspelad |
+| H | gömstället: höhögen som går (*"Vad håller älgen på med?"*, finns) | kritan ritar hårborsten hemma (ny) | *"Vilken fin hatt, älgen!"* (inte samma ord som B: välj ett av dem) | oinspelad |
+| A | gissa ljudet: *"Vad är det som pyser?"* (finns) | gömstället: *"Var är älgen?"* (finns) | *"Har älgen badmössa?"* | 1 |
+
+- **Hunden:** V och D. En tredje film först när de två fungerar. Ny bild: en liten hund från sidan på fyra ben, med saken i munnen (Flow, 0 krediter), svans och ben som egna delar.
+- **Fordonen:** T, M, L och G har sitt eget fordon. B får tippbilen (`rekvisita/tippbil`).
+- **I en mix:** lägg inte två filmer med hunden eller två med samma par intill varandra.
+- **Varje bokstavs session** kollar förslaget mot sitt manus innan något byggs: tabellen är gjord ur `rost.txt`, planens skämttabell och filmerna K och S, inte ur varje scen.
+- **Först ett prov i K** (hälsningen, nallen i väskan och klockan som riktig gissning, ca 45 s, de nya replikerna som textremsa), som bananprovet för B. Resten byggs när provet är godkänt. **Provet är byggt 29/12** (`abc-vaska/k/film/prov/abc-vaska-k-prov-gissa.mp4`, 51 s): öppningen med älgens hej (`a1`, ljudet `alg-hej-1`), nallen (`4q`, `x1`, `x2`) och klockan (`4b` med en ringning till, `4r` struken). Oinspelade repliker skrivs som `""` i `ROST` och får textremsa (motorn). **Inbyggt i hela K samma dag** (Sanna: *"Bygg in i hela K"*): nallen är med i famnen på vägen, i skogen, i sömnen och vid hej då, och *"God natt, nallen."* ligger i `n1`. Läget och filmen står i [`abc-vaska-k/LAGE.md`](abc-vaska-k/LAGE.md), kortet är `ABC-k4`.
+
 ## Bokstäver som väntar
 
-Genomgånget igen 26/12. De här får ingen film förrän någon hittar fyra packbara saker som små barn kan, ett fel som hör till utflykten och en lucka som kritan kan lösa.
+Genomgånget igen 29/12. De här får ingen film förrän någon hittar fyra packbara saker som små barn kan, ett fel som hör till utflykten och en lucka som kritan kan lösa.
 
-- **H:** hopprep, hallon, halsduk, hammare, handduk, hink. Det finns gott om ord, men ingen lucka som kritan kan lösa än.
-- **Ä:** älgen börjar själv på Ä, så filmen kräver en egen idé.
-- **A:** apelsinen och ananasen är upptagna av recept 3. Kvar är anka, armband, avokado och armpuffar, som inte hör ihop med någon utflykt.
-- **J:** jul (julklapp, julkula, jojo, kritan ritar en julgran) fungerar, men hör hemma i december 2027.
-- **N:** napp, nattlampa, näsduk. Nallen vore den självklara femte saken, men den är med i N:s recept 3-film.
-- **C, E, I, O, U, Ö:** för få saker som går att packa och som små barn kan.
+- **Ä:** älgen börjar själv på Ä, så filmen kräver en egen idé. Ägget och äpplet är upptagna av recept 3.
+- **J:** jul (julklapp, julkula, jojo, kritan ritar en julgran) fungerar, men hör hemma i december 2027. Utan jul finns bara jojo, jeans och jordglob.
+- **C, E, I, O, U, Ö:** för få saker som går att packa och som små barn kan, eller två olika ljud på bokstaven.
 - **Q, W, X, Y, Z, Å:** för få saker som går att packa.
 
 Lova alltså inte hela alfabetet i titlarna.
@@ -261,6 +358,9 @@ Lova alltså inte hela alfabetet i titlarna.
 | G | väntar på röst | 28/12: förhandsvisningen ligger som `ABC-g4` (4:38, textremsa i stället för röst, status *pågår* tills rösten är inlagd). Granskad, rättad och rättningarna sedda i bild. Väntar på rösten. Se [`abc-vaska-g/LAGE.md`](abc-vaska-g/LAGE.md) |
 | D | väntar på röst | 27/12: förhandsvisningen ligger som `ABC-d4` (4:28, textremsa i stället för röst, status *pågår* tills rösten är inlagd). Granskad, rättad och rättningarna sedda i bild. Väntar på rösten. Se [`abc-vaska-d/LAGE.md`](abc-vaska-d/LAGE.md) |
 | F | väntar på röst | 28/12: förhandsvisningen ligger som `ABC-f4` (4:38, textremsa i stället för röst, status *pågår* tills rösten är inlagd). Granskad, rättad och rättningarna sedda i bild. Väntar på rösten. Se [`abc-vaska-f/LAGE.md`](abc-vaska-f/LAGE.md) |
+| N | att granska | 29/12: förhandsvisningen med Malins röst ligger som `ABC-n4` (5:04). Rösten tog 2 429 tecken med två omtagningar och en ny rad 13, *"Nu ligger nappen i väskan."* Väntar på Sanna. Se [`abc-vaska-n/LAGE.md`](abc-vaska-n/LAGE.md) |
+| H | att granska | 29/12: förhandsvisningen med Malins röst ligger som `ABC-h4` (4:58). Granskad oberoende och rättad före rösten. Rösten: 62 repliker, 1 722 tecken, inga omtagningar, ingen människa har lyssnat. Väntar på Sanna. Se [`abc-vaska-h/LAGE.md`](abc-vaska-h/LAGE.md) |
+| A | utkast på feedbacksidan (`ABC-a4`), väntar på Sanna | 29/12: 4:56 med Malins röst (62 repliker, 1 830 tecken, ingen omtagning). Oberoende granskad och rättad. Ingen människa har lyssnat på rösten. Se [`abc-vaska-a/LAGE.md`](abc-vaska-a/LAGE.md) |
 
 **Efter förhandsvisningarna:** Malins tagningar (ca 1 500–1 800 tecken per film, alltså runt 20 000 tecken för elva filmer) spelas in först när Sanna sagt ja till tecknen. Därefter mäts tiderna om, textremsan tas bort, och filmen får titelbild, prenumerera-kort, outro, miniatyr och YouTube-text.
 
@@ -308,6 +408,9 @@ Varje mapp har `manus.md`, `bilder.md` och `rost.txt`. Inget är beställt, bygg
 | G | gurkan är en telefon | grävskopan: lyfter kepsen, stänger väskan, tar kepsen | G:et svarar i telefonen |
 | D | dynan är en ratt | duken: mantel, hörnet som krånglar, golv på kullen | duken lägger sig över D:et, tittut |
 | F | flaskan är en kikare | stöveln: nappar, hakar i linan, får sin kompis | F:et får ett brev |
+| N | näsduken är ett täcke | noshörningen: gömmer sig bakom locket, tar nappen i den stängda väskan, sover under näsduken | N:et suger på nappen och somnar |
+| H | hopprepet är ett lasso, hinken svarar själv | höet kittlas: först älgen och H:et, sedan väskan, till sist hästen | H:et fångas i lassot och låtsas vara ekot i hinken |
+| A | avokadon är en mikrofon | alligatorn: sprutar på A:et, ur den stängda väskan, på ankan så att den åker, på badmössan | A:et leker tittut med strålen |
 
 **Siluetterna:** de svaga (gurka, gaffel, duk, domino, reflexväst) ligger som sak 1 eller 2, där barnet ser saken direkt. Limpan är borta. Diademet är det som är mest osäkert av dem som ska gissas.
 **Färgerna** stämmer med tabellen ovan. Lägg inte R, P och D intill varandra i en mix (alla har rosa vägg), och inte heller M, F och B (grönt och teal).

@@ -10,6 +10,8 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 Nya fikasaker, godkända av Sanna 28/12: dalahästen (33, 34, 54) i stället för smultronen. `rost-*.txt` är redan ändrade (1900 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 
+**Sannas not 29/12, 3:21 (*"mention tunnelbana"*):** ny replik 37b *"Det heter tunnelbana!"* efter *"Tåget kör under marken."* (`rost-3-fika.txt`, inspelad för sig med `verktyg/eleven-repliker.py`, Eleven v4). När första tåget är borta i tunneln rullar ett tåg ut igen, så att det syns när ordet sägs (`HETER` och `UT` i `fika/src/stockholm.rs`). Fikapausen är 3,4 s längre. Återblicken säger fortfarande *"Och tåget."* (55). Det är nu 63 rader, även i stegen nedan där det står 62.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
 **Manuset är godkänt av Sanna 2026-12-27** (*"Manusen för 126 Köpenhamn och 127 Stockholm är godkända. Bygg båda i subsessioner, don't ask for approval, just go."*).
@@ -319,6 +321,7 @@ Plasket är bäverns hej då. Vattnet stänker inte på rutan, det är 104:s sto
 | **lila rullgardin**, kritan ritar ett blått tunnelbanetåg från sidan, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | tåget fylls i | 36 *Ett tåg!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
 | en kulle med en tunnel kommer fram till höger, och **tåget rullar in i tunneln** tills det är borta | 37 *Tåget kör under marken.* när tåget är på väg in | `rull` (lågt) |
+| **ett likadant tåg rullar ut ur tunneln** åt andra hållet, med nosen först, och stannar på rälsen | 37b *Det heter tunnelbana!* när nosen är ute | `rull` (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 

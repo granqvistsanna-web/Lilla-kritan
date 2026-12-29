@@ -6,15 +6,15 @@ stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
 WARN  usvgr::parser::shapes: Rect '' has an invalid 'width' value. Skipped.
-frames 102/1014 (10%) 3.1s
-frames 203/1014 (20%) 3.9s
-frames 305/1014 (30%) 4.6s
-frames 406/1014 (40%) 5.7s
-frames 507/1014 (50%) 6.8s
-frames 609/1014 (60%) 7.7s
-frames 710/1014 (70%) 8.6s
-frames 812/1014 (80%) 9.5s
-frames 913/1014 (90%) 10.5s
-frames 1014/1014 (100%) 11.3s
-wrote film/tokyo-glasogonfageln-snabb.mp4 in 12.5s
-film/tokyo-glasogonfageln-snabb.mp4 frames 0..1014 (0.00s..33.80s) 960x540 in 12.5s
+frames 102/1014 (10%) 3.5s
+frames 203/1014 (20%) 4.2s
+frames 305/1014 (30%) 5.4s
+frames 406/1014 (40%) 7.1s
+frames 507/1014 (50%) 8.7s
+frames 609/1014 (60%) 9.4s
+frames 710/1014 (70%) 10.9s
+frames 812/1014 (80%) 11.9s
+frames 913/1014 (90%) 13.2s
+frames 1014/1014 (100%) 14.5s
+wrote film/tokyo-glasogonfageln-snabb.mp4 in 15.4s
+film/tokyo-glasogonfageln-snabb.mp4 frames 0..1014 (0.00s..33.80s) 960x540 in 15.4s

@@ -1,0 +1,67 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-till-simhallen  [happy] Älgen ska till simhallen!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-a  [happy] Bokstaven A!
+06-bara-saker-pa-a-far-folja  [warm] Bara saker på A får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-namen-armarna-aker-upp  [surprised] Nämen! Armarna åker upp!
+09-armpuffar-glad  [happy] Armpuffar!
+10-borjar-armpuffar-pa-a  [curious] Börjar armpuffar på A?
+11-ja-armpuffar-borjar-pa-a  [happy] Ja! Armpuffar börjar på A.
+12-armpuffarna-ligger-i-vaskan  [warm] Armpuffarna ligger i väskan.
+
+13-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+14-ar-det-en-mikrofon  [curious] Är det en mikrofon?
+15-det-ar-ju-en-avokado  [laughs] Det är ju en avokado!
+16-borjar-avokado-pa-a  [curious] Börjar avokado på A?
+17-ja-avokado-borjar-ocksa-pa  [happy] Ja! Avokado börjar också på A.
+18-avokadon-ligger-i-vaskan  [warm] Avokadon ligger i väskan.
+
+19-vad-ar-det-som-pyser  [curious] Vad är det som pyser?
+20-oj-algen-aker-upp  [surprised] Oj! Älgen åker upp!
+21-var-ar-algen  [curious] Var är älgen?
+22-en-luftmadrass  [happy] En luftmadrass!
+23-borjar-luftmadrass-pa-a  [curious] Börjar luftmadrass på A?
+24-nej-luftmadrass-borjar-pa-ell  [thoughtful] Nej. Luftmadrass börjar på Ell.
+25-luftmadrassen-far-stanna-hemma  [warm] Luftmadrassen får stanna hemma.
+
+26-vad-fattas-har  [curious] Vad fattas här?
+27-vad-ar-det-som-klirrar  [curious] Vad är det som klirrar?
+28-hoppsan-de-rullar-ivag  [surprised] Hoppsan! De rullar iväg!
+29-ett-armband  [happy] Ett armband!
+30-armband-borjar-pa-a  [warm] Armband börjar på A.
+31-armbandet-ligger-i-vaskan  [warm] Armbandet ligger i väskan.
+32-och-vad-fattas-har  [curious] Och vad fattas här?
+33-vem-ar-det-som-piper  [curious] Vem är det som piper?
+34-en-alligator  [happy] En alligator!
+35-oj-den-sprutar  [surprised] Oj! Den sprutar!
+36-alligator-borjar-pa-a  [warm] Alligator börjar på A.
+37-alligatorn-ligger-i-vaskan  [warm] Alligatorn ligger i väskan.
+
+38-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+39-armpuffar  [happy] Armpuffar.
+40-avokado  [happy] Avokado.
+41-armband  [happy] Armband.
+42-alligator  [happy] Alligator.
+43-anka  [happy] Anka.
+44-alla-borjar-pa-a  [happy] Alla börjar på A!
+45-nu-gar-algen-till-simhallen  [happy] Nu går älgen till simhallen.
+46-titta-vaskan-sprutar  [laughs] Titta! Väskan sprutar!
+
+47-framme  [happy] Framme!
+48-vad-ska-algen-aka-pa-i  [curious] Vad ska älgen åka på i vattnet?
+49-luftmadrassen-ar-ju-hemma  [warm] Luftmadrassen är ju hemma.
+50-kritan-ritar-nagot-pa-a  [warm] Kritan ritar något på A.
+51-hmm  [thoughtful] Hmm.
+52-vad-blir-det  [curious] Vad blir det?
+53-en-anka  [happy] En anka!
+54-anka-borjar-pa-a  [warm] Anka börjar på A.
+55-tack-kritan  [happy] Tack, kritan!
+56-och-armpuffar  [happy] Och armpuffar!
+57-ankan-ligger-stilla  [thoughtful] Ankan ligger alldeles stilla.
+58-titta-alligatorn-hjalper-till  [happy] Titta! Alligatorn hjälper till!
+59-nu-aker-algen  [happy] Nu åker älgen!
+60-bokstaven-a-lugn  [warm] Bokstaven A.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-a  [happy] Hej då, A!

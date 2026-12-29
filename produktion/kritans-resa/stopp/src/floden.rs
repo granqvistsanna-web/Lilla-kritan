@@ -47,14 +47,12 @@ pub fn liv_sak<'a>(t: f64, (fil, bh): (&'static str, f64), [x, botten, h]: [f64;
 /// bakgrundens skarv: vid stoppen ligger den 290 px eller mer från fönstrets mitt (Sanna 24/12: "dont center it in the scene"); testet räknar
 pub const BG_FAS: f64 = 522.;
 
-/// true när klippet "nallen kliar sig på magen" finns (Sanna gör det i Flow): då får stopp 2 sin närbild med replik 14
-pub const NALLEN_KLIAR: bool = true;
-
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "", rigg_h: 900., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Floden(Struts), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };
 // replikernas längder: flod_rader.rs, skriven av avsnitt/110-bussen-till-floden/langder.py
-pub const STRUTSEN: Stopp = Stopp { djur: "struts", rigg: include_str!("../../../../assets/rekvisita/struts-tva/struts-rigg.json"), fot: [500., 960.], nos_x: 127., hojd: 640., x: 1100., del: [250., 170.],
-    kliv: 500., repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R09), ("", R10)], ..GRUND };
+/// står vänd åt höger, bussens håll, så att den kan springa bredvid (Sanna 29/12: "have struts run"): riggen spegelvänds i `fl_landskap` och `fl_px`
+pub const STRUTSEN: Stopp = Stopp { djur: "struts", rigg: include_str!("../../../../assets/rekvisita/struts-tva/struts-rigg.json"), fot: [500., 960.], nos_x: 127., hojd: 640., x: 1240., del: [250., 170.],
+    kliv: 500., repliker: [("", R05), ("", R06), ("", R07), ("", 0.), ("", R09), ("", R10)], ..GRUND };
 pub const NOSHORNINGEN: Stopp = Stopp { djur: "noshorning", rigg: include_str!("../../../../assets/rekvisita/noshorning-fyra/noshorning-rigg.json"), rigg_h: 500., fot: [570., 962.], nos_x: 25., hojd: 390., x: 1130., del: [110., 680.],
     kliv: 640., handling: Handling::Floden(Noshorning), repliker: [("", R11), ("", R12), ("", R13), ("", R14), ("", R15), ("", R16)], ..GRUND };
 /// repliker: 18 + 19 i ett, 20, 21, 23, 24, 25 (22 ligger mellan 21 och närbilden, se EXTRA)
@@ -84,7 +82,7 @@ const UR: f64 = 1.8;
 fn ur_vattnet(u: f64) -> f64 { mjuk((u - RESER[1]) / (UR - RESER[1])) }
 fn krok_gar(u: f64) -> f64 { mjuk((u - GAR[0]) / (GAR[1] - GAR[0])) }
 /// strutsens vass och noshörningens buske och träd (från slutplatsen)
-const VASS: [(f64, f64, bool); 8] = [(300., 545., false), (392., 590., true), (470., 560., false), (556., 600., true), (640., 555., false), (724., 590., true), (806., 540., false), (890., 575., true)];
+const VASS: [(f64, f64, bool); 8] = [(-300., 545., true), (-392., 590., false), (-470., 560., true), (-556., 600., false), (-640., 555., true), (-724., 590., false), (-806., 540., true), (-890., 575., false)];
 const BUSKE: [f64; 2] = [688., 470.];
 const TRAD: [f64; 2] = [285., 720.];          // flodträdets stam lutar åt höger: foten står längre in under djuret, så att rumpan når stammen
 /// så långt noshörningen backar till trädet
@@ -101,7 +99,7 @@ pub(crate) fn extra(djur: Djur, t: &Tider, r2: f64) -> [f64; 5] {
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker;
     let fakta = match djur { Struts => FAKTA[0] + 0.3, Noshorning => FAKTA[1] + 0.3, _ => 0. };
-    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, djur == Noshorning && !NALLEN_KLIAR, fakta);
+    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, matches!(djur, Struts | Noshorning), fakta);   // ingen närbild på nallen i de två (Sanna 29/12)
     // skjuter allt från och med ett fält
     fn skjut(t: &mut Tider, d: f64, n: usize) {
         let [a, b] = &mut t.kliv; let [g, h] = &mut t.gas;
@@ -109,12 +107,13 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     }
     match djur {
         Struts => {}
-        // utan närbilden är m_harm ledig: helbilden hålls tills repliken är slut och nicket kommer sedan
-        Noshorning => if !NALLEN_KLIAR { let d = t.m_handl + r[2].1 + 1.3 - t.k3; skjut(&mut t, d, 7); let d = t.k3 + 0.5 - t.nick; skjut(&mut t, d, 11); let d = t.nick + 1.0 - t.hejda; skjut(&mut t, d, 12); },
+        // harm = nallens wow i helbilden, m_harm = 14 (Sanna 29/12: "add reaction like wow from nalle or a comment")
+        Noshorning => { let d = t.m_handl + r[2].1 + 0.5 - t.harm; skjut(&mut t, d, 7); let d = t.harm + 1.25 - t.m_harm; skjut(&mut t, d, 9); let d = t.m_harm + r[3].1 + 0.6 - t.nick; skjut(&mut t, d, 11); let d = t.nick + 1.0 - t.hejda; skjut(&mut t, d, 12); t.k3 = t.k2; }
         Krokodil => {
             skjut(&mut t, 1.45, 0);   // ögat öppnas och blinkar, 0,6 s, sedan "Oj!"
             let d = t.handl + LIGGER[1] + 0.2 - t.m_handl; skjut(&mut t, d, 6);
             let d = extra(djur, &t, r[2].1)[2] + BLUNDAR + 0.6 - t.k2; skjut(&mut t, d, 7);
+            skjut(&mut t, 0.5, 9);    // nallen gäspar klart före 23
             skjut(&mut t, 0.5, 12);   // öppnar ett öga och blinkar före "Hej då"
         }
         Flodhast => {
@@ -125,6 +124,14 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     }
     t
 }
+
+/// strutsen springer efter tutet: hur långt den kommit (px), farten 0–1 och benens fas. Först jämsides med bussen (300 px/s), sedan ifrån den ut till höger.
+/// Stegljuden räknar med samma tal (ljud/bygg-flod.py)
+fn spring(u: f64) -> (f64, f64) {
+    let i = |v: f64, x: f64| { let w = x.clamp(0., 1.); v * (w.powi(3) - 0.5 * w.powi(4) + (x - 1.).max(0.)) };
+    let vag = 315. * 1.3 * i(1., (u - 0.5) / 1.3) + 480. * 1.2 * i(1., (u - 3.2) / 1.2); (vag, mjuk((u - 0.5) / 0.5))
+}
+const SPRINGSTEG: f64 = 330.;
 
 /// ett steg: fas 0–1 per cykel, första halvan i marken (foten glider bakåt lika fort som kroppen går), andra halvan i luften. Ger vinkeln −1…1 och lyftet 0–1
 fn steg(fas: f64) -> (f64, f64) { let f = fas.rem_euclid(1.); if f < 0.5 { (1. - 4. * f, 0.) } else { let u = (f - 0.5) * 2.; (-1. + 2. * mjuk(u), (PI * u).sin()) } }
@@ -151,7 +158,7 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
         // fritt bakom nallens huvud tills bussen startar (24/12)
         // papyrusen och näckrosorna är bara dekor: aldrig där ett djur gömmer sig eller badar. Flodträdets krona är bred: det står fritt till höger om nallens huvud när delen börjar
         // trädet och vassen längst till vänster syns bara utifrån (`ute_saker`): de står utanför fönstrets vänsterkant när kameran åkt in
-        Struts => &[(T.0, T.1, -3045., 796., 660.), (V.0, V.1, -2700., 690., 330.), (T.0, T.1, -1370., 796., 660.), (B.0, B.1, -1130., 800., 280.), (N.0, N.1, -830., 624., 60.), (S.0, S.1, -790., 804., 80.), (P.0, P.1, -600., 694., 330.), (N.0, N.1, -330., 606., 52.)],
+        Struts => &[(T.0, T.1, -3185., 796., 660.), (V.0, V.1, -2840., 690., 330.), (T.0, T.1, -1510., 796., 660.), (B.0, B.1, -1270., 800., 280.), (N.0, N.1, -970., 624., 60.), (S.0, S.1, -930., 804., 80.), (P.0, P.1, -740., 694., 330.), (N.0, N.1, -470., 606., 52.)],
         Noshorning => &[(N.0, N.1, -1560., 604., 52.), (N.0, N.1, -1040., 630., 64.), (P.0, P.1, -1480., 694., 340.), (S.0, S.1, -1250., 806., 85.), (V.0, V.1, -800., 690., 230.), (V.0, V.1, -690., 694., 200.)],
         Krokodil => &[(P.0, P.1, -1300., 694., 330.), (N.0, N.1, -800., 620., 58.), (N.0, N.1, 1300., 612., 56.), (O.0, O.1, -1560., 640., 100.), (L.0, L.1, -1060., 812., 100.), (V.0, V.1, 700., 690., 240.), (V.0, V.1, 815., 694., 210.), (B.0, B.1, 1750., 800., 290.), (T.0, T.1, 2350., 796., 680.)],
         Flodhast => &[(N.0, N.1, -700., 626., 62.), (N.0, N.1, 1240., 608., 54.), (S.0, S.1, -1330., 806., 85.), (P.0, P.1, -930., 694., 330.), (V.0, V.1, 640., 690., 250.), (V.0, V.1, 750., 694., 220.), (T.0, T.1, 1700., 796., 680.), (S.0, S.1, 2350., 806., 85.)],
@@ -173,17 +180,21 @@ impl StoppFilm {
         let ga = |p: &mut Pose, vag: f64, k: f64, cykel: f64, a: f64, h: f64| for (i, f) in [0., 0.5, 0.5, 0.].iter().enumerate() { let (v, l) = steg(vag / cykel + 0.25 + f); p.ben[i] = (a * v * k, h * l * k); };
         match djur {
             Struts => {
-                let gar = fonster(t, tt.kliv[0], tt.kliv[1], 0.3); let vag = self.stopp.kliv * mjuk(u);
+                let gar = fonster(t, tt.kliv[0], tt.kliv[1], 0.3); let vag = self.stopp.kliv * mjuk(u); let (ut, sp) = spring(t - tt.tut);
                 for i in 0..2 { let (v, l) = steg(vag / 300. + 0.25 + 0.5 * i as f64); p.ben[i] = (17. * v * gar + 26. * l * gar, 0.); p.kna[i] = -52. * l * gar; }
                 // trampar på stället medan Malin pratar om benen
                 let tramp = fonster(t, tt.fakta[0] + 0.1, tt.fakta[1] - 0.3, 0.3);
                 for i in 0..2 { let l = (TAU * 0.95 * (t - tt.fakta[0]) + PI * i as f64).sin().max(0.) * tramp; p.ben[i].0 += 25. * l; p.kna[i] -= 50. * l; }
                 p.kropp[1] = -7. * (TAU * vag / 300.).cos().abs() * gar;
                 p.huvud += 2.5 * (TAU * vag / 300. * 2.).sin() * gar + 3. * (TAU * 0.5 * (t - tt.vem)).sin() * fonster(t, tt.k1, tt.kliv[0], 0.4);
+                // springer: långa steg, knäet högt, kroppen framåtlutad och högst i bytet mellan benen, halsen och stjärten efter
+                for i in 0..2 { let (v, l) = steg(ut / SPRINGSTEG + 0.25 + 0.5 * i as f64); p.ben[i].0 += (28. * v + 26. * l) * sp; p.kna[i] -= (64. * l + 8. * (1. - v.abs())) * sp; }
+                let f = TAU * 2. * ut / SPRINGSTEG; p.kropp[1] -= 13. * (0.5 - 0.5 * f.cos()) * sp;
                 // skakar på fjädrarna: kroppen snabbt i sidled, halsen och stjärten efter
                 let sk = fonster(t, tt.handl, tt.handl + 1.9, 0.25); let f = TAU * 2.6 * (t - tt.handl);
                 p.kropp[2] = 4.2 * f.sin() * sk; p.kropp[0] = 7. * f.sin() * sk; p.huvud += -6.5 * (f - 0.7).sin() * sk; p.svans += 13. * (f - 1.1).sin() * sk;
-                ([self.lag_x + self.stopp.kliv * (1. - mjuk(u)), MARK], rs, p)
+                let f = TAU * 2. * ut / SPRINGSTEG; p.kropp[2] -= 6. * sp; p.huvud += (-3. + 2.5 * (f - 0.9).sin()) * sp; p.svans += (7. + 6. * (f - 1.4).sin()) * sp;
+                ([self.lag_x - self.stopp.kliv * (1. - mjuk(u)) + ut, MARK], rs, p)
             }
             Noshorning => {
                 let gar = fonster(t, tt.kliv[0], tt.kliv[1], 0.3); let vag = self.stopp.kliv * mjuk(u);
@@ -231,7 +242,8 @@ impl StoppFilm {
     /// riggens punkt i bildens px (helbild); huvudets vridning räknas in för nosen (`huvud`)
     pub(crate) fn fl_px(&self, djur: Djur, t: f64, p: [f64; 2]) -> [f64; 2] {
         let (q, rs, _) = self.fl_lage(djur, t);
-        Prov::i_bild([q[0] - self.s(t) + (p[0] - self.stopp.fot[0]) * rs, q[1] + (p[1] - self.stopp.fot[1]) * rs])
+        let sida = if djur == Struts { -1. } else { 1. };
+        Prov::i_bild([q[0] - self.s(t) + sida * (p[0] - self.stopp.fot[0]) * rs, q[1] + (p[1] - self.stopp.fot[1]) * rs])
     }
     fn fl_nos(&self, t: f64) -> [f64; 2] {
         let v = self.fl_lage(Flodhast, t).2.huvud.to_radians(); let h = [self.rv(&["delar", "huvud", "vridpunkt", "0"]), self.rv(&["delar", "huvud", "vridpunkt", "1"])];
@@ -274,6 +286,9 @@ impl StoppFilm {
                 ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-80" y="-80" width="1184" height="1184"><g filter="url(#vitt)">{alla(i)}</g></mask>
                     <g mask={format!("url(#{mid})")}>{bild(d, tr, "url(#lskugga)")}</g></g>)); }
             ut.extend(bild(d, tr, ""));
+            // knät: låret och underbenet en gång till utan vit kant, så att benet är en enda form (Sanna 29/12: "polish struts knees"; lager/klipp-2912.py)
+            if djur == Struts && d.starts_with("fot") { for (d, tr) in &lager[i - 1..=i] { ut.extend(ctx.get_image(&format!("{}-ren-{d}.png", self.stopp.djur)).map(|im|
+                fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x="380" y="530" width="240" height="450" preserveAspectRatio="none" />))); } }
             if self.rigg["ansikte_pa"].as_str().unwrap_or("huvud") == *d { ut.push(if djur == Struts { self.struts_ansikte(l, tr.clone()) } else { self.ansikte(l, tr.clone()) }); }
         }
         fframes::svgr!(<g>{ut}</g>)
@@ -288,7 +303,7 @@ impl StoppFilm {
             <ellipse cx={o[0]} cy={o[1]} rx={o[2]} ry={ry} fill="#2B2523" />{glans}{fr}</g>)
     }
 
-    /// djuret för sig, i slutet och på ön i fikan (`Stopp::djur` = "<djur>liten"). Riggens px, fotpunkten i `Stopp::fot`
+    /// djuret för sig, i slutet (`Stopp::djur` = "<djur>liten"). Riggens px, fotpunkten i `Stopp::fot`
     pub fn fl_fri<'a>(&self, l: Lage2, p: &Pose, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let Handling::Floden(djur) = self.stopp.handling else { return Svgr::empty() };
         self.fl_docka(djur, &Lage { bl: l.bl, lock: 1. - l.bl, gl: 1., gul: l.gul, ..Default::default() }, p, &format!("fri-{}", self.stopp.djur), ctx)
@@ -309,7 +324,7 @@ impl StoppFilm {
         let syns = (-700. ..2400.).contains(&x);
         // djurets skugga på sanden (inte i vattnet); k: 0–1
         let mark = |i: usize, k: f64| skugga(x, q[1], SKUGGA[i] * rs * self.stopp.rigg_h * k);
-        let docka = |id: &str, l: &Lage| if syns { fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4} {:.4}) translate({} {})", q[1], rs * l.skala, rs * l.skala * (1. + l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.fl_docka(djur, l, &p, id, ctx)}</g>) } else { Svgr::empty() };
+        let docka = |id: &str, l: &Lage| if syns { fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4} {:.4}) translate({} {})", q[1], if djur == Struts { -rs } else { rs } * l.skala, rs * l.skala * (1. + l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.fl_docka(djur, l, &p, id, ctx)}</g>) } else { Svgr::empty() };
         // vattenytan där djuret står: krokodilens följer med den mot stranden och når under fötterna när den är uppe
         let yta = if djur == Krokodil { let u = t - tt.handl; VATTEN + (MARK - VATTEN) * krok_gar(u) + 10. * ur_vattnet(u) } else { VATTEN };
         // i vattnet: klippt vid en vågig linje, ett ljust band där vattnet möter djuret, och ringar
@@ -326,11 +341,11 @@ impl StoppFilm {
         };
         let scen = match djur {
             Struts => {
-                let vass = |fram: bool| -> Vec<Svgr<'a>> { VASS.iter().enumerate().filter_map(|(i, &(dx, h, v))| if fram { sak(V, x0 + dx, 806. + 5. * (i % 2) as f64, h, v, vaj(i as f64) + 1.8 * bump(t, tt.kliv[0] + 0.2 + 0.05 * i as f64, 1.6)) } else { sak(V, x0 + dx + 45., 782., 0.95 * h, !v, vaj(i as f64 + 0.5)) }).collect() };
+                let vass = |fram: bool| -> Vec<Svgr<'a>> { VASS.iter().enumerate().filter_map(|(i, &(dx, h, v))| if fram { sak(V, x0 + dx, 806. + 5. * (i % 2) as f64, h, v, vaj(i as f64) + 1.8 * bump(t, tt.kliv[0] + 0.2 + 0.05 * i as f64, 1.6)) } else { sak(V, x0 + dx - 45., 782., 0.95 * h, !v, vaj(i as f64 + 0.5)) }).collect() };
                 // två fjädrar dalar från kroppen och blir liggande på sanden
                 let fj: Vec<Svgr<'a>> = (0..2).filter_map(|i| { let f = i as f64; let u = t - tt.handl - 0.55 - 0.6 * f; if u < 0. { return None; } let v = (u / 2.7).min(1.); let still = 1. - mjuk((v - 0.75) / 0.25);
-                    Some(fjader(x0 + 95. + 110. * f + 46. * (TAU * v * 1.4 + 2.6 * f).sin() * still, 400. + 20. * f + (378. - 20. * f) * v, 104. - 10. * f, 60. + 40. * f + 34. * (TAU * v * 1.4 + 2.6 * f).cos() * still, mjuk(u / 0.15))) }).collect();
-                fframes::svgr!(<g>{skugga(x0 + 595., 800., 360.)}{vass(false)}{mark(0, 1.)}{docka(&id, &l)}{fj}{vass(true)}</g>)
+                    Some(fjader(x0 - 95. - 110. * f + 46. * (TAU * v * 1.4 + 2.6 * f).sin() * still, 400. + 20. * f + (378. - 20. * f) * v, 104. - 10. * f, 60. + 40. * f + 34. * (TAU * v * 1.4 + 2.6 * f).cos() * still, mjuk(u / 0.15))) }).collect();
+                fframes::svgr!(<g>{skugga(x0 - 595., 800., 360.)}{vass(false)}{mark(0, 1.)}{docka(&id, &l)}{fj}{vass(true)}</g>)
             }
             Noshorning => {
                 let (k, _) = self.fl_kliar(t); let (_, f) = self.fl_kliar(t - 0.12); let (tx, th) = (x0 + TRAD[0], TRAD[1]);
@@ -413,6 +428,16 @@ pub fn bubbla<'a>(x: f64, y: f64, r: f64, op: f64) -> Svgr<'a> {
         <path d={b(3.4, 4.5, 0.72)} fill="none" stroke="#FFFFFF" stroke-width={(0.13 * r).max(2.)} stroke-linecap="round" opacity="0.95" />
         <path d={b(0.5, 1.1, 0.74)} fill="none" stroke="#FBC4D2" stroke-width={(0.08 * r).max(1.5)} stroke-linecap="round" opacity="0.9" /></g>)
 }
+/// motorbåten på floden (flod-bat.png, utan vit kant): w bred, mitten på x, vattenlinjen y. Guppar, klippt vid en vågig yta, svallet bakom motorn och en våg vid fören. fart 0–1
+pub fn motorbat<'a>(t: f64, x: f64, y: f64, w: f64, fart: f64, id: &str, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let h = w * 205. / 600.; let gupp = 0.012 * w * (TAU * t / 1.9).sin();
+    let linje: String = (0..=30).map(|i| { let xx = x - 0.6 * w + 1.2 * w * i as f64 / 30.; format!("{}{xx:.1} {:.1}", if i == 0 { "M" } else { " L" }, y + 0.006 * w * (xx / (0.09 * w) + 3.2 * t).sin()) }).collect();
+    let svall: Vec<Svgr<'a>> = (0..5).map(|i| { let u = (0.9 * t + i as f64 / 5.).fract(); let b = w * (0.1 + 0.16 * u);
+        fframes::svgr!(<path d={format!("M{:.1} {:.1} q{:.1} {:.1} {b:.1} 0", x - w * (0.5 + 0.75 * u) - b / 2., y + w * (0.012 + 0.022 * (i % 2) as f64), b / 2., -0.035 * w)} fill="none" stroke="#EEF5DC" stroke-width={0.014 * w} stroke-linecap="round" opacity={0.85 * fart * (PI * u).sin()} />) }).collect();
+    let bild = ctx.get_image("flod-bat.png").map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {:.1}) rotate({:.2})", y + gupp, -1.6 * fart + 1.1 * (TAU * t / 1.9 - 0.8).sin())} href={im.href()} x={-w / 2.} y={-0.74 * h} width={w} height={h} preserveAspectRatio="none" />));
+    fframes::svgr!(<g><clipPath id={id.to_string()}><path d={format!("{linje} L{:.1} {:.1} L{:.1} {:.1} Z", x + 0.6 * w, y - 2. * h, x - 0.6 * w, y - 2. * h)} /></clipPath><ellipse cx={x} cy={y + 0.01 * w} rx={0.47 * w} ry={0.028 * w} fill="#4E7F63" opacity="0.45" />
+        <g clip-path={format!("url(#{id})")}>{Svgr::from(bild)}</g>{svall}<path d={format!("M{:.1} {y:.1} q{:.1} {:.1} {:.1} 0", x + 0.3 * w, 0.07 * w, -0.03 * w, 0.14 * w)} fill="none" stroke="#EEF5DC" stroke-width={0.012 * w} stroke-linecap="round" opacity={0.8 * fart} /></g>)
+}
 /// en vattendroppe i flodens gröna
 fn vdroppe<'a>(x: f64, y: f64, r: f64, op: f64) -> Svgr<'a> { fframes::svgr!(<path d={format!("M{x:.1} {:.1} Q{:.1} {:.1} {x:.1} {:.1} Q{:.1} {:.1} {x:.1} {:.1} Z", y - 1.6 * r, x + 1.5 * r, y + 0.9 * r, y + r, x - 1.5 * r, y + 0.9 * r, y - 1.6 * r)} fill="#C9DDB4" stroke="#8FAE7C" stroke-width="1.6" opacity={op} />) }
 /// ett löv: trädets gröna, spetsigt fram, en mittnerv
@@ -439,7 +464,7 @@ mod tests {
         for (d, s) in [(Struts, STRUTSEN), (Noshorning, NOSHORNINGEN), (Krokodil, KROKODILEN), (Flodhast, FLODHASTEN)] {
             let t = tider(d, &s);
             let rad = [t.k1, t.vem, t.kliv[0], t.kliv[1], t.pop, t.namn, t.handl, t.m_handl, t.k2, t.harm, t.m_harm, t.k3, t.nick, t.hejda, t.tut, t.aker, t.slut];
-            assert!(rad.windows(2).all(|w| w[0] <= w[1] || (d == Noshorning && !NALLEN_KLIAR)), "{} {rad:?}", s.djur);
+            assert!(rad.windows(2).all(|w| w[0] <= w[1] || matches!(d, Struts | Noshorning)), "{} {rad:?}", s.djur);
             assert!(t.pop - t.kliv[1] >= 0.09 && t.namn - t.kliv[1] >= 0.4, "{}", s.djur);
         }
     }

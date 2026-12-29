@@ -52,7 +52,7 @@ o = np.asarray(im['o']).astype(float).copy(); hav = (o[..., 2] > o[..., 0] + 25)
 for k, b in (('buske', im['buske'].width), ('trad', im['trad'].width), ('sten', 500), ('vass', im['vass'].width), ('lerpol', 760)): liten(im[k], b, M / f'flod-{k}.png')
 liten(oflod, 460, M / 'flod-o.png'); liten(im['vass'], 170, M / 'flod-vassliten.png')
 liten(fot_i_mitten(ny['papyrus']), 440, M / 'flod-papyrus.png'); liten(ny['nackros'], 200, M / 'flod-nackros.png')
-for k in ('vass', 'lerpol', 'o'): shutil.copy(H / f'{k}.png', M / f'form-{k}.png')          # fikapausens tre saker
+for k in ('vass', 'lerpol'): shutil.copy(H / f'{k}.png', M / f'form-{k}.png')          # fikapausens saker (motorbåten: klipp-2912.py)
 Image.open(H / 'floden.jpg').save(M / 'floden.jpg', quality=94)
 shutil.copy(H / 'floden-himmel.jpg', M / 'floden-himmel.jpg'); shutil.copy(H / 'moln-bred.png', M / 'flod-moln.png')          # molnen driver för sig: sex olika moln över två bildbredder (moln.py), så att samma moln inte syns två gånger i bild
 for mapp, n in (('struts-tva', 'struts'), ('noshorning-fyra', 'noshorning'), ('flodhast-fyra', 'flodhast'), ('krokodil-fyra', 'krokodil')):

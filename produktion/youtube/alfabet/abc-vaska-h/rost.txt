@@ -1,0 +1,67 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-ut-och-rida  [happy] Älgen ska ut och rida!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ha  [happy] Bokstaven Hå!
+06-bara-saker-pa-ha-far-folja  [warm] Bara saker på Hå får följa med.
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-ar-det-ett-lasso  [curious] Är det ett lasso?
+09-oj-ha-sitter-fast  [surprised] Oj! Hå sitter fast!
+10-det-ar-ju-ett-hopprep  [laughs] Det är ju ett hopprep!
+11-borjar-hopprep-pa-ha  [curious] Börjar hopprep på Hå?
+12-ja-hopprep-borjar-pa-ha  [happy] Ja! Hopprep börjar på Hå.
+13-hopprepet-ligger-i-vaskan  [warm] Hopprepet ligger i väskan.
+
+14-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+15-ho  [happy] Hö!
+16-hoet-kittlas  [laughs] Höet kittlas!
+17-borjar-ho-pa-ha  [curious] Börjar hö på Hå?
+18-ja-ho-borjar-ocksa-pa-ha  [happy] Ja! Hö börjar också på Hå.
+19-hoet-ligger-i-vaskan  [warm] Höet ligger i väskan.
+
+20-vad-ar-det-som-klirrar  [curious] Vad är det som klirrar?
+21-vill-vaskan-ha-den-dar  [curious] Vill väskan ha den där?
+22-nej-det-ville-den-inte  [laughs] Nej, det ville den inte!
+23-en-sadel  [happy] En sadel!
+24-borjar-sadel-pa-ha  [curious] Börjar sadel på Hå?
+25-nej-sadel-borjar-pa-ess  [thoughtful] Nej. Sadel börjar på Ess.
+26-sadeln-far-stanna-hemma  [warm] Sadeln får stanna hemma.
+
+27-vad-fattas-har  [curious] Vad fattas här?
+28-vem-ar-det-som-ropar  [curious] Vem är det som ropar?
+29-en-hink  [happy] En hink!
+30-oj-hinken-svarar  [surprised] Oj! Hinken svarar!
+31-det-var-ju-ha  [laughs] Det var ju Hå!
+32-hink-borjar-pa-ha  [warm] Hink börjar på Hå.
+33-hinken-ligger-i-vaskan  [warm] Hinken ligger i väskan.
+34-och-vad-fattas-har  [curious] Och vad fattas här?
+35-vad-haller-algen-pa-med  [curious] Vad håller älgen på med?
+36-namen-vilket-har  [surprised] Nämen! Vilket hår!
+37-en-harborste  [happy] En hårborste!
+38-harborste-borjar-pa-ha  [warm] Hårborste börjar på Hå.
+39-harborsten-ligger-i-vaskan  [warm] Hårborsten ligger i väskan.
+
+40-vad-ligger-i-vaskan  [curious] Vad ligger i väskan?
+41-hopprep  [happy] Hopprep.
+42-ho  [happy] Hö.
+43-hink  [happy] Hink.
+44-harborste  [happy] Hårborste.
+45-hast  [happy] Häst.
+46-alla-borjar-pa-ha  [happy] Alla börjar på Hå!
+47-titta-vaskan-ar-kittlig  [laughs] Titta! Väskan är kittlig!
+48-nu-ska-algen-ut-och-rida  [happy] Nu ska älgen ut och rida.
+
+49-framme  [happy] Framme!
+50-vad-ska-algen-rida-pa  [curious] Vad ska älgen rida på?
+51-hagen-ar-ju-tom  [warm] Hagen är ju tom.
+52-kritan-ritar-nagot-pa-ha  [warm] Kritan ritar något på Hå.
+53-hmm  [thoughtful] Hmm.
+54-vad-blir-det  [curious] Vad blir det?
+55-en-hast  [happy] En häst!
+56-hast-borjar-pa-ha  [warm] Häst börjar på Hå.
+57-tack-kritan  [happy] Tack, kritan!
+58-och-ett-hopprep  [happy] Och ett hopprep!
+59-nu-rider-algen  [happy] Nu rider älgen!
+60-bokstaven-ha  [warm] Bokstaven Hå.
+61-hej-da-algen  [warm] Hej då, älgen!
+62-hej-da-ha  [happy] Hej då, Hå!

@@ -57,10 +57,18 @@ def cyklar():
     r = np.hypot(x - FRAM[0], y - FRAM[1]); inne = (r < FRAM[2] + 26) & (y > 560); ram = nd.binary_opening(A & (m > .2) & (a[..., 2] > a[..., 0] + 28), iterations=9); ram = nd.binary_dilation(ram, iterations=2) | (r < 27)          # ekrarna är smalare än gaffeln och stänkskärmen
     bl = (x > 962) & (y < 300) | (x > 962) & (y < 372) & A & ((a[..., 1] > a[..., 0]) | (a[..., 2] > .62 * a[..., 0]) | (a[..., 0] > 236)); bl = nd.binary_opening(bl & A, iterations=1); hal = nd.binary_fill_holes(nd.binary_closing(np.pad(bl, 9), iterations=7))[9:-9, 9:-9] & (y < 312)
     b = a.copy(); vit = hal & ((~bl) | (mn > 226)); b[vit, :3] = (112, 146, 96); b[..., 3] = 255 * np.clip(nd.gaussian_filter((bl | hal).astype(float), 1.) * 1.6 - .3, 0, 1); q = np.s_[:376, 955:]; spara(b[q], 'lad-blommor')
-    k = a.copy(); k[..., 3] *= ~((x > 962) & (y < 296)); k[..., 3] *= np.where(inne, nd.gaussian_filter(ram.astype(float), .8), 1); spara(k, 'ladcykel-kropp')
+    k = a.copy(); k[..., 3] *= ~((x > 962) & (y < 296)); k[..., 3] *= np.where(inne, nd.gaussian_filter(ram.astype(float), .8), 1); spara(utan_pedal(k, x, y, m), 'ladcykel-kropp')
     c = oppna('cykel'); rod = np.clip((c[..., 0] - c[..., 1:3].max(2)) / 90, 0, 1) * (c[..., 2] < .6 * c[..., 0]) * (np.abs(c[..., 1] - c[..., 2]) < 26); lj = c[..., :3].max(2, keepdims=True) / 200
     for i, f in enumerate(((200, 62, 48), (236, 178, 66), (92, 148, 104), (86, 132, 178), (222, 132, 150))):
         d = c.copy(); d[..., :3] = c[..., :3] * (1 - rod[..., None]) + np.array(f) * lj * rod[..., None]; spara(d, f'cykel-{i + 1}')
+def utan_pedal(k, x, y, m):          # bakhjulet och veven tas bort ur cykeln: scenen ritar dem själv, så att de kan snurra (Sanna 29/12)
+    r = np.hypot(x - BAK[0], y - BAK[1]); inne = (r < BAK[2] + 14) & (y > 560); ram = nd.binary_opening((k[..., 3] > 100) & (m > .2) & (k[..., 2] > k[..., 0] + 28), iterations=8); lab, n = nd.label(ram); ram = nd.binary_dilation(lab == 1 + int(np.argmax(nd.sum(ram, lab, range(1, n + 1)))), iterations=3) & (k[..., 3] > 0)
+    k = k.copy(); k[..., 3] *= np.where(inne, np.clip(nd.gaussian_filter(ram.astype(float), .9), 0, 1), 1)
+    (vx, vy), (px, py) = VEV; u = np.clip(((x - vx) * (px - vx) + (y - vy) * (py - vy)) / ((px - vx) ** 2 + (py - vy) ** 2), 0, 1); d = np.hypot(x - vx - u * (px - vx), y - vy - u * (py - vy)); vev = (d < 19) | (np.abs(x - px) < 58) & (np.abs(y - py) < 24)
+    ut = vev & (y - 998.5 > (x - 701.7) * -.5)          # nedanför kedjeskyddets kant: genomskinligt
+    lagning = np.roll(k, 46, 1); w = nd.gaussian_filter((vev & ~ut).astype(float), 2.5)[..., None] * ~ut[..., None]; k[..., :3] = k[..., :3] * (1 - w) + lagning[..., :3] * w; w = nd.binary_dilation(vev & ~ut, iterations=2) & ~ut; k[w, :3] = np.where(vev[w][:, None], lagning[w][:, :3], k[w, :3]); k[..., 3] *= 1 - nd.gaussian_filter(ut.astype(float), .8); return k
+BAK = (291.4, 904.2, 290)          # bakhjulet
+VEV = ((671.7, 913.3), (730, 1035.7))          # vevens mitt och pedalens
 FRAM = (1202, 906, 290)          # lådcykelns framhjul i ladcykel.png: mitten och radien
 @ark
 def vass():

@@ -9,7 +9,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, VagenIn, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [85.16666666666667, 799.5000074074028];
+pub const FIKA: [f64; 2] = [88.6, 800.4999925925814];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KOLTRASTEN, None);

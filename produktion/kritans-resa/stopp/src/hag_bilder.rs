@@ -17,8 +17,14 @@ pub const KLOVER_LITEN: Bild = ("hagen-klover-liten.png", 0.9583);
 pub const TUVA_BLOM: Bild = ("hagen-tuva-blom.png", 1.785);
 pub const TUVA_LAG: Bild = ("hagen-tuva-lag.png", 1.833);
 pub const PINNE: Bild = ("hagen-pinne.png", 2.965);
-pub const GRAS_FIKA: Bild = ("hagen-gras-fika.png", 1.387);
-pub const DAMM_FIKA: Bild = ("hagen-damm-fika.png", 1.953);
+pub const MASKROS: Bild = ("hagen-maskros.png", 0.8438);
+pub const MASKROS_KAL: Bild = ("hagen-maskros-kal.png", 0.8438);
+pub const MASKROS_FRO: Bild = ("hagen-maskros-fro.png", 0.4496);
+pub const TRAKTOR: Bild = ("hagen-traktor.png", 2.304);
+pub const TRAKTOR_KAL: Bild = ("hagen-traktor-kal.png", 2.304);
+pub const TRAKTOR_HJUL1: Bild = ("hagen-traktor-hjul1.png", 1.0);
+pub const TRAKTOR_HJUL2: Bild = ("hagen-traktor-hjul2.png", 1.0);
+pub const TRAKTOR_HJUL3: Bild = ("hagen-traktor-hjul3.png", 1.0);
 pub const APPLE: Bild = ("hagen-apple.png", 0.875);
 pub const APPLE_UTAN: Bild = ("hagen-apple-utan.png", 0.875);
 pub const MOLN1: Bild = ("hagen-moln-1.png", 2.346);
@@ -27,3 +33,10 @@ pub const MOLN3: Bild = ("hagen-moln-3.png", 2.146);
 pub const MOLN: [Bild; 3] = [MOLN1, MOLN2, MOLN3];
 pub const TRAD_PX: [f64; 2] = [1191., 900.];
 pub const APPLEN: &[[f64; 3]] = &[[123.4, 487.2, 38.5], [284.8, 416.1, 39.0], [345.1, 217.2, 38.5], [505.6, 430.8, 38.8], [630.3, 115.0, 39.0], [642.8, 321.3, 38.8], [892.5, 244.0, 38.5], [916.7, 466.5, 38.8], [1059.9, 395.4, 38.5]];
+/// maskrosens mitt, fröets fot i sin bild, och fröna som flyger (grader, längd), i bildernas px
+pub const MASKROS_FRON: ([f64; 2], [f64; 2], &[[f64; 2]]) = ([346.6, 251.7], [53.5, 250.2], &[[4.0, 1.0], [26.5, 1.0], [49.0, 1.0], [71.5, 1.0], [94.0, 1.0], [116.5, 1.0], [139.0, 1.0], [229.0, 1.0], [251.5, 1.0], [274.0, 1.0], [296.5, 1.0], [319.0, 1.0], [341.5, 1.0], [15.0, 0.653], [51.0, 0.653], [87.0, 0.653], [123.0, 0.653], [231.0, 0.653], [267.0, 0.653], [303.0, 0.653], [339.0, 0.653]]);
+/// traktorns hjul: mitten och storleken i hagen-traktor.png
+pub const TRAKTOR_HJUL: [[f64; 4]; 3] = [[650.9, 352.9, 294.3, 294.3], [1055.4, 402.7, 193.2, 193.2], [233.1, 416.0, 168.2, 168.2]];
+pub const MASKROS_PX: [f64; 2] = [675., 800.];
+pub const TRAKTOR_PX: [f64; 2] = [1152., 500.];
+pub const MASKROS_FRO_PX: [f64; 2] = [107., 238.];

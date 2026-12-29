@@ -58,4 +58,4 @@ def efter():
     # armen som håller tutan vid munnen: hela armen med sin vita kant, och bara roten tonar in i kroppen
     a = np.asarray(Image.open(M / "ella-arm-l.png").convert("RGBA")).astype(float); y, x = np.mgrid[:a.shape[0], :a.shape[1]]
     a[..., 3] *= np.clip((((x - 300) * -103 + (y - 515) * 118) / 157 - 4) / 46, 0, 1); spara(Image.fromarray(a.round().astype(np.uint8)), "arm-tut.png")
-    im = Image.open(M / "tuta.png"); spara(im.transpose(Image.FLIP_LEFT_RIGHT), "tuta-bak.png")      # bakfram: rullen mot mulen
+    im = Image.open(M / "tuta.png"); spara(im.transpose(Image.FLIP_LEFT_RIGHT), "tuta-bak.png")      # bak och fram: rullen mot mulen

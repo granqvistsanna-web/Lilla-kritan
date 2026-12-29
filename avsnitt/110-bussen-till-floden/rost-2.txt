@@ -2,13 +2,12 @@
 06-en-struts  [happy] En struts!
 06b-strutsens-ben  [warm] Strutsen har långa ben. Den springer fort!
 07-strutsen-skakar  [warm] Strutsen skakar på fjädrarna.
-08-nallen-skakar  [laughs] Nallen skakar också!
 09-hej-da-strutsen  [happy] Hej då, strutsen!
 10-vi-aker-vidare  [cheerful] Vi åker vidare!
 11-ett-horn-vem-ar-det  [curious] Hm … ett horn! Vem är det där?
 12-en-noshorning  [happy] En noshörning!
 12b-tva-horn  [warm] Den har två horn, ett stort och ett litet.
 13-noshorningen-kliar-sig  [warm] Noshörningen kliar sig mot trädet.
-14-nallen-kliar-sig  [laughs] Nallen kliar sig på magen!
+14-den-ar-jattestor  [warm] Ja, den är jättestor! Ett av de största djuren på land.
 15-hej-da-noshorningen  [happy] Hej då, noshörningen!
 16-bussen-rullar-igen  [cheerful] Bussen rullar igen!

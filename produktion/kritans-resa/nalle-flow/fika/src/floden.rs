@@ -1,8 +1,7 @@
-//! Flodens saker (110, PLATS=floden): leran där två fotspår trycks ner, vassen med vattnet som stiger runt stråna, och den lilla ön där krokodilen
-//! kryper upp, lägger sig och blundar. Repliker: avsnitt/110-bussen-till-floden/rost-3-fika.txt. Längderna: ../../stopp/src/flod_rader.rs.
-use crate::{bump, fonster, mjuk, Liv, Sak};
+//! Flodens saker (110, PLATS=floden): leran där två fotspår trycks ner, vassen med vattnet som stiger runt stråna, och motorbåten som
+//! puttrar på floden (Sanna 29/12, förut ön). Repliker: avsnitt/110-bussen-till-floden/rost-3-fika.txt. Längderna: ../../stopp/src/flod_rader.rs.
+use crate::{bump, mjuk, Liv, Sak};
 use fframes::{FFramesContext, Svgr};
-use kresa_stopp::{floden::{Lage2, Pose, KROKODILEN}, StoppFilm};
 use kresa_stopp::flod_rader::*;
 use std::f64::consts::{PI, TAU};
 
@@ -13,8 +12,8 @@ pub const SAKER: [Sak; 3] = [
         botten: "#EE6C5F", platta: "#F48B7E", plr: [570., 372.], linje: "hsl(18 50% 20%)", rit: 4.2, vanta: [330., -270.], liv: Liv::Lera, fraga: R30, namn: R31, fakta: R32 },
     Sak { bild: "form-vass.png", kontur: include_str!("../data/form-vass-kontur.json"), wh: [704., 1193.], s: 0.53, mitt: [1230., 566.],
         botten: "#6CB8EE", platta: "#8CCBF5", plr: [500., 366.], linje: "hsl(110 45% 18%)", rit: 5.6, vanta: [400., -180.], liv: Liv::Vass, fraga: R33, namn: R34, fakta: R35 },
-    Sak { bild: "form-o.png", kontur: include_str!("../data/form-o-kontur.json"), wh: [744., 475.], s: 1.08, mitt: [1230., 540.],
-        botten: "#A78BD9", platta: "#BCA5E6", plr: [570., 392.], linje: "hsl(265 40% 22%)", rit: 4.0, vanta: [380., -220.], liv: Liv::Kryper, fraga: R36, namn: R37, fakta: R38 },
+    Sak { bild: "form-bat.png", kontur: include_str!("../data/form-bat-kontur.json"), wh: [883., 325.], s: 0.93, mitt: [1230., 520.],
+        botten: "#A78BD9", platta: "#BCA5E6", plr: [585., 392.], linje: "hsl(265 40% 22%)", rit: 5.0, vanta: [380., -220.], liv: Liv::Motorbat, fraga: R36, namn: R37, fakta: R38 },
 ];
 
 /// fotspåren: tid efter liv, plats i lerans bild
@@ -45,20 +44,26 @@ pub fn vatten<'a>(t: f64, liv: f64, fram: bool) -> Svgr<'a> {
         <path d={[v(cx - 0.66 * rx, 0.5 * rx, 12.), v(cx + 0.05 * rx, 0.55 * rx, 20.), v(cx - 0.2 * rx, 0.3 * rx, 31.)].join(" ")} fill="none" stroke="#9AD6C6" stroke-width="5" stroke-linecap="round" /></g>)
 }
 
-/// krokodilen går upp på ön (s), och ligger och blundar vid LAGD
-const GAR: f64 = 2.6;
-pub const LAGD: f64 = GAR + 1.1;
-pub fn krokodilen() -> StoppFilm { StoppFilm::new(KROKODILEN, None) }
-pub fn kryper<'a>(f: Option<&StoppFilm>, t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let (Some(f), u) = (f, t - liv) else { return Svgr::empty() }; if u <= 0. { return Svgr::empty(); }
-    let k = &SAKER[2]; let s = 0.52; let g = mjuk(u / GAR); let vag = 900. * g; let gar = fonster(u, 0., GAR, 0.3); let ligg = mjuk((u - GAR + 0.1) / 1.1);
-    let mut p = Pose { ligg, huvud: 1. * (TAU * t / 2.8).sin() * (1. - ligg) - 1.5 * ligg, ..Default::default() };
-    // samma gång som på stoppet: foten i marken glider bakåt lika fort som kroppen går
-    for (i, fas) in [0., 0.5, 0.5, 0.].iter().enumerate() { let q = (vag / 95. + 0.25 + fas).rem_euclid(1.); let (v, l) = if q < 0.5 { (1. - 4. * q, 0.) } else { let w = (q - 0.5) * 2.; (-1. + 2. * mjuk(w), (PI * w).sin()) }; p.ben[i] = (11. * v * gar, 15. * l * gar); }
-    p.kropp[1] = -3. * (TAU * vag / 95.).cos().abs() * gar;
-    // upp på sanden: marken stiger när den kommer in över vattenringen
-    let x = k.mitt[0] + 20. + 900. * (1. - g); let upp = mjuk((k.mitt[0] + 470. - x) / 330.);
-    let y = k.mitt[1] + k.s * (415. - k.wh[1] / 2.) - 62. * upp; let lut = 7. * bump(upp, 0., 1.);
-    let bl = (1. - mjuk((u - LAGD + 0.1) / 0.4)) * (1. - bump(u, 1.3, 0.2)); let andas = 0.012 * (TAU * t / 3.).sin();
-    fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) rotate({lut:.2}) scale({s} {:.4}) translate({} {})", s * (1. + andas), -KROKODILEN.fot[0], -KROKODILEN.fot[1])}>{f.fl_fri(Lage2 { bl, gul: [-1., 12.] }, &p, ctx)}</g>)
+/// motorbåten i fikan: vattnet stiger, vågorna drar bakåt när den kör, och motorn puttrar små puffar. Vattenlinjen ligger 0,72 av bildens höjd ner
+pub const KOR: f64 = 1.1;
+pub fn bat_gung(u: f64) -> (f64, f64) { let g = mjuk(u / 1.2); (g * (-1.2 + 1.3 * (TAU * u / 1.9).sin()), g * (7. * (TAU * u / 1.9 + 0.7).sin() - 1.5 * (TAU * 4. * u).sin())) }
+pub fn bat_vatten<'a>(t: f64, liv: f64, fram: bool) -> Svgr<'a> {
+    let u = t - liv; let g = mjuk(u / 1.1); if g <= 0. { return Svgr::empty(); }
+    let k = &SAKER[2]; let (cx, cy) = (k.mitt[0], k.mitt[1] + k.s * k.wh[1] * 0.22 + 60. * (1. - g)); let (rx, ry) = (540. * (0.6 + 0.4 * g), 118. * (0.3 + 0.7 * g)); let kor = 210. * (u - 0.8).max(0.);
+    if !fram { return fframes::svgr!(<ellipse cx={cx} cy={cy} rx={rx} ry={0.45 * ry} fill="#5FA9A2" opacity={mjuk(u / 0.4)} />); }
+    let kant: String = (0..=54).map(|i| { let x = cx - rx + rx * i as f64 / 27.; format!(" L{x:.1} {:.1}", cy + 4.5 * ((x + kor) / 38.).sin() * (1. - ((x - cx) / rx).powi(2))) }).collect();
+    // vågstreck som drar bakåt, inne i dammen
+    let v: Vec<Svgr<'a>> = (0..9).filter_map(|j| { let j = j as f64; let x = cx + rx - (j * 0.23 * rx + kor).rem_euclid(2. * rx); let y = cy + 24. + (j * 37.) % 72.; let e = 1. - ((x - cx) / rx).powi(2) - ((y - cy) / ry).powi(2); if e <= 0.05 { return None; }
+        Some(fframes::svgr!(<path d={format!("M{:.1} {y:.1} q22 -9 44 0 t44 0", x - 44.)} fill="none" stroke="#9AD6C6" stroke-width="5" stroke-linecap="round" opacity={(4. * e).min(1.)} />)) }).collect();
+    // skum bakom motorn, och puffarna: en per putt
+    let mx = cx - 0.45 * k.s * k.wh[0]; let pa = mjuk((u - 0.8) / 0.5);
+    let skum: Vec<Svgr<'a>> = (0..4).map(|i| { let q = (1.1 * u + i as f64 / 4.).fract(); fframes::svgr!(<ellipse cx={mx - 10. - 100. * q} cy={cy + 6.} rx={16. + 18. * q} ry={7. + 3. * q} fill="#E6F6EE" opacity={0.85 * pa * (PI * q).sin()} />) }).collect();
+    let puff: Vec<Svgr<'a>> = (0..3).map(|i| { let q = (0.75 * u + i as f64 / 3.).fract(); fframes::svgr!(<circle cx={mx - 24. - 70. * q} cy={cy - 0.47 * k.s * k.wh[1] - 85. * q} r={9. + 17. * q} fill="#FFFFFF" opacity={0.6 * pa * (PI * q).sin()} />) }).collect();
+    fframes::svgr!(<g>{puff}<g opacity={mjuk(u / 0.4)}><path d={format!("M{:.1} {cy:.1}{kant} A{rx:.1} {ry:.1} 0 0 1 {:.1} {cy:.1} Z", cx - rx, cx - rx)} fill="#4F9892" />{v}{skum}</g></g>)
+}
+
+/// motorbåten som åker förbi på floden medan bussen vilar (Sanna 29/12: "maybe add boat going by in water"), åt höger och ut ur rutan innan rullgardinen går ner (ner0)
+pub fn bat_forbi<'a>(t: f64, ner0: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let u = (t - 0.3) / 10.; if !(0. ..1.).contains(&u) || t > ner0 { return Svgr::empty(); }
+    kresa_stopp::floden::motorbat(t, 420. + 1780. * u, 652., 330., 1., "bat-forbi", ctx)
 }

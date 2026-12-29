@@ -167,6 +167,55 @@ Sanna 2026-12-26: *"consider what fun and charm can be added to scripts"*. Genom
 
 **Inte:** fler repliker, fler ljud på varandra, snabbare tempo, hopp som studsar, eller skämt som kräver att älgen snurrar eller böjer armen.
 
+## Mer gissa, mindre lära (förslag 29/12, inte godkänt)
+
+Sanna 2026-12-29: *"its a bit too much learning in the älgens väska abc videos, can we insert some more guessing element sometimes, maybe not same in every video. maybe something kritan ritar, maybe something hiding, maybe gissa ljudet some hear a sound. fordon are generally fun. maybe a dog coming with something in mouth"*, *"the älg need to respond more at start and say hello"*, *"maybe älgen has a nalle in one video"*, *"maybe malin comment on älgens hat sometimes"*.
+
+**Det genomgången visade (alla femton manus, filmerna K och S):**
+
+- Alla filmer har exakt samma skelett och **tio repliker med *"börjar på"***. Varje sak får tre meningar om bokstaven i rad (*"Börjar karta på Kå?"*, *"Ja! Karta börjar på Kå."*, *"Kartan ligger i väskan."*), och gisspausen ligger på bokstavsfrågan, som en tvååring inte kan svara på.
+- Orden räknas upp **tre gånger på de sista 90 sekunderna** (full väska, uppackningen, helbilden).
+- Det dröjer **ca 25 s innan något roligt händer**. 13 av dem är bokstavskortet.
+- **Gissfrågorna finns redan, men barnet hinner inte gissa.** Varje manus har fem till åtta inspelade frågor som *"Vad är det som poppar?"*, *"Vem är det som ryter?"*, *"Vad kommer där?"* och *"Vad är det som brummar?"*. Frågan kommer ca 1 s in i ett slag på 2,6–3,4 s, så efter repliken är det under en sekund kvar till svaret (L `4b`, P `2b`, T `4b`, G `4b`). Filmens enda riktiga gisspaus, 3 s, ligger på bokstavsfrågan. För sak 3 och 4 har siluettens närbild (`4r`, `5q`) dessutom just visat saken.
+- **Älgen är tyst i hela öppningen.** Den vinkar i 1,7 s, och första ljudet från älgen kommer vid `1a`, ca 0:26. Plagget nämns bara i P, G och R, och aldrig som en hälsning.
+
+### Älgen hälsar (alla filmer)
+
+Efter *"Hej, älgen!"* vänder sig älgen mot oss, vinkar stort med ett litet skutt och **svarar med ett eget hej-ljud** (nytt i `verktyg/algljud.json`: `hej`, 2–3 varianter, samma djupa röst, inga ord). Ett slag på 1,5 s där älgen ser på oss. Vid *"Vart ska älgen?"* svarar älgen med plagget, som nu, och ett ljud till (`hihi` eller `ooo`). Vid *"Hej då, älgen!"* svarar älgen med samma hej-ljud. Öppningen får alltså två till tre älgljud, utöver filmens 5–8.
+
+**Malin ser plagget i ungefär hälften av filmerna** (Sanna: *"sometimes"*), direkt efter hälsningen: *"Vilken fin hatt, älgen!"* Älgen blir mallig, rättar till hatten och fnissar. En replik, olika i varje film (*"Har älgen simglasögon?"*, *"Oj, vilken lång halsduk!"*). Inte i filmer där plagget redan har ett eget skämt senare (P, G, R).
+
+### Fem sorters gissning
+
+Varje film får **två**, olika sorter, och två filmer intill varandra i en mix har inte samma par. En gissning är alltid: **ledtråden** (ett ljud, en bit som sticker fram, ett streck), **frågan**, **paus 3 s** medan ledtråden upprepas, **svaret i bild**, och sist ordet. Bokstaven vickar nyfiket under pausen men svarar inte.
+
+| Sort | Ledtråden | Frågan |
+|---|---|---|
+| **Gissa ljudet** | saken låter utanför bild (klockan ringer, popcornen poppar, det knaprar) | *"Vad låter så?"* |
+| **Fordonet** | en motor utanför bild, sedan rullar ett litet fordon in med saken på flaket, eller så är saken själv ett fordon (tåget, lastbilen, grävskopan). Leksakstut när det stannar | *"Vad kommer där?"* |
+| **Gömstället** | en bit av saken sticker fram bakom väskan, under en duk eller över väskans kant | *"Vad gömmer sig där?"* |
+| **Hunden** | tassar och ett litet *voff* utanför bild. Hunden travar in med saken i munnen, sätter sig, släpper den när älgen klappar, viftar på svansen och travar ut | *"Vem kommer där?"* |
+| **Kritan ritar** | älgen hittar inte saken, och kritan ritar den hemma: konturen, frågan sent i teckningen | *"Vad blir det?"* |
+
+- **Siluetten** (*"Vad fattas här?"*) är kvar, men **en gång per film** i stället för två. Före en ljud- eller gömgissning stryks siluettens närbild, annars är svaret redan visat.
+- **Hunden** är en vanlig liten hund från sidan på fyra ben ([[abc-djur-vanliga-inte-figurer]]), inte figuren från 016, och kallas *hunden*. Högst tre filmer, och inte H (hunden är med i H:s recept 3-film). Saken ska gå att bära i munnen och får inte vara mat som hunden skulle äta upp.
+- **Fordonen** är de 2D-bilder som finns i `rekvisita/` (traktorn, tippbilen, lastbilen, tåget), med ljuden i `assets/ljud/effekter/gissa-traktor`, `lastbil-leksak`, `tag-tjoff` och `leksakstut`.
+- **Kritan ritar hemma** i högst två till tre filmer. Kritan ritar redan sak 5 framme i alla.
+
+### Nallen (en film)
+
+I **K** (sova i skogen) har älgen en liten nalle: **v2-nallen** (`assets/rekvisita/nalle/cut/nalle-v2-ljus-tunn.png`) med ögon, nos och leende inbakade i bilden (Sanna 2026-12-29: *"använd nalle v2 and add eyes"*; `k/bilder.py`). Förslaget: nallen sitter på golvet bredvid väskan från början. Mitt i packandet är den borta, och **två runda öron sticker upp över väskans kant** (gömstället: *"Vem gömmer sig i väskan?"*, *"Nallen!"*). Älgen lyfter ur den och kramar den. Nallen packas inte, älgen bär den under armen till skogen och sover med den: *"God natt, älgen. God natt, nallen."* Bilden finns (`assets/rekvisita/nalle/cut/nalle-framifran-v1.png`, gjord för att titta upp över en kant). Inte i N: nallen är med i N:s recept 3-film, och där har noshörningen samma roll.
+
+### Det som stryks, så att filmen inte blir längre
+
+1. **Bokstavsfrågan ställs två gånger per film**, för sak 1 och för den som stannar hemma. Det är där ja och nej står mot varandra, och det är leken. För sak 2 svarar bokstaven själv och Malin säger bara *"Ja! Korv börjar också på Kå."* För sak 3 och 4 säger bokstaven sin glada ton när saken landar, och Malin säger ingenting om bokstaven. Tio *"börjar på"* blir sex.
+2. **Uppräkningen i den fulla väskan (`f1`) stryks** ner till *"Väskan är full."* Orden räknas upp vid uppackningen och i helbilden. Det ger ca 9 s till gissningarna.
+3. **Siluettens närbild** stryks där en annan gissning tar över (ca 4 s).
+
+Allt som stryks är redan inspelat, och **ljud-, fordons- och gömgissningarna använder frågorna som redan är inspelade**: pausen flyttas från bokstavsfrågan till dem (slaget med frågan förlängs med ca 2,5 s, och ledtråden hörs eller syns en gång till). Det kostar ingenting. Nytt att spela in för de elva filmerna med röst är bara hundens repliker (*"Vem kommer där?"*, *"En hund!"*, *"Tack, hunden!"*, en gång, för alla hundfilmer), nallens tre i K och en plaggreplik i fyra filmer: ca 12 repliker och 300 tecken. Hej-ljudet: ca 45 krediter. B, N, H och A är inte inspelade och får sina nya repliker i sin första inspelning. Vilken gissning varje bokstav får står i [`abc-vaska-plan.md`](../produktion/youtube/alfabet/abc-vaska-plan.md) under *Gissningar per bokstav*.
+
+**Större, bara om Sanna vill:** flytta bokstavskortet till efter den första saken, så att filmen börjar med hälsningen, *"Vart ska älgen?"* och en gissning inom tio sekunder, och bokstaven kommer som förklaringen (*"Karta börjar på Kå!"*, kritan ritar K:et). Det är ett större ombygge av öppningen i alla filmer.
+
 ## Regler som gäller här
 
 - Inga djurnamn: *älgen*. Inte *du* i berättelsen. Aldrig *"Vad kan det vara?"*.

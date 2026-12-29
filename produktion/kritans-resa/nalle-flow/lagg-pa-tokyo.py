@@ -24,7 +24,10 @@ def vagen_in():
     np.savetxt('plattor/lage-vagen-in-tokyo.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f'); return {**d,'film':'lager/vagen-in-tokyo'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-tokyo-tider.txt'))}; T=tid('glasogonfageln'); l0,l2=F['liv_0'],F['liv_2']
-    d=L.fikan(F,'fika-tokyo',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.4,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); return d
+    d=L.fikan(F,'fika-tokyo',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.4,'av'),(l2+.2,'glad'),(l2+3.4,'av')])
+    # risbollen har tre repliker (30b, 31, 31b): blunda bara åt det mjuka riset, titta på onigirin i de andra och le vid nalle-nojd. Annars blundar nallen i 10 s
+    R={k:float(v) for k,v in re.findall(r'const (R\w+): f64 = ([\d.]+)',open('../stopp/src/tokyo_rader.rs').read())}; r31=F['fakta_0']+R['R30B']+.45; r31b=r31+R['R31']+.45; nojd=r31b+R['R31B']+.05
+    d['blunda']=[(r31,r31+R['R31'])]; d['glad'].append((nojd,nojd+1.7)); d['blink'].append(r31b+1.4); return d
 def slutet():
     T=json.load(open('plattor/slut-tokyo.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-tokyo',ute=1e9,iris=c,

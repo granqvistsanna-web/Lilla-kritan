@@ -41,7 +41,7 @@ impl Oslo {
         let rader: Vec<String> = (0..(tt.slut * 30.) as usize + 2).map(|j| { let t = j as f64 / 30.; if !utifran(self.djur(), tt, t) { return format!("{t:.4} -9000 -9000 10 0"); }
             let k = Vec3::from_array(KAM[n]); let q = u.nalle_px(k, BUSS[n] as f32); format!("{t:.4} {:.2} {:.2} {:.3} 0", q[0], q[1], f / (k.z as f64 - 0.02) * u.nalle_h as f64) }).collect();
         std::fs::write(format!("{fil}-{namn}-lage.txt"), rader.join("\n") + "\n").expect("läget utifrån");
-        let par = if n == 0 { vec![("ut", tt.k2), ("inn", tt.k3)] } else { let l = ljus(tt.namn); vec![("ut", l.ut), ("m42", l.m42), ("m43", l.m43), ("skymmer", l.skymmer), ("tand", l.tand), ("m44", l.m44), ("m45", l.m45), ("inn", l.inn), ("tand_d", TAND_D), ("lampor", LAMPOR as f64)] };
+        let par = if n == 0 { vec![("ut", tt.k2), ("inn", tt.k3)] } else { let l = ljus(tt.namn); vec![("ut", l.ut), ("m42", l.m42), ("m43", l.m43), ("skymmer", l.skymmer), ("tand", l.tand), ("m44", l.m44), ("m45", l.m45), ("inn", l.inn), ("om", OM), ("tand_d", TAND_D), ("lampor", LAMPOR as f64)] };
         std::fs::write(format!("{fil}-{namn}-ute.txt"), par.iter().map(|(a, b)| format!("{a} {b:.3}\n")).collect::<String>()).expect("tiderna utifrån");
     }
     fn utsidan<'a>(&'a self, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -59,8 +59,9 @@ impl Oslo {
             // hela backen, med granarna och bussen små nedanför
             let l = ljus(tt.namn); let (x, y, w) = (1120., 800., 1500.); let (vy, _) = strandvy(t, 580., 300., false, ctx); let k = 580. / HORISONT; let skog = skogsranden("uskog", 300., -900., 2160., 923. * k, 1920., ctx); let sh = 210.; let sw = sh * SKOG_LITEN.1;
             let rad: Vec<Svgr<'a>> = [(-0.1, false), (0.75, true), (11.9, false)].iter().map(|&(k, vand)| fframes::svgr!(<g>{skugga(k * sw, y + 12., 0.46 * sw, 0.8)}{bild(SKOG_LITEN, k * sw, y + 16., sh, vand, ctx)}</g>)).collect();
+            let hu = t - l.m43 + 0.7; let bakom = bakom_tornet(hu);
             // haren åker iväg först, och hoppar när Malin säger "Här hoppar man jättelångt på skidor!", och jublar nedanför backen när lamporna tänds
-            (fframes::svgr!(<g>{vy}{skog}</g>), (fframes::svgr!(<g>{backe(x, y, w, false, ctx)}{haren(t - l.m43 + 0.7, x, y, w, ctx)}{bild(DRIVA_LAG, x - 0.22 * w, y + 34., 70., false, ctx)}{bild(DRIVA_LAG, x + 0.24 * w, y + 32., 66., true, ctx)}{rad}{sak(GRAN3, 0.92, 0.45, 0.17, false)}{sak(BUSKE, 0.5, 0.5, 0.07, false)}</g>), Svgr::empty()), fframes::svgr!(<g>{skymning("usk", skym(&l, t), -20., 1960., 1080., 580.)}{lampor("ul", t - l.tand, x, y, w)}</g>))
+            (fframes::svgr!(<g>{vy}{skog}</g>), (fframes::svgr!(<g>{if bakom { fframes::svgr!(<g><clipPath id="tornet"><rect x="0" y="-20" width="1920" height={y - 0.965 * w / BACKE.1 + 20.} /></clipPath><g clip-path="url(#tornet)">{haren(hu, x, y, w, ctx)}</g></g>) } else { Svgr::empty() }}{backe(x, y, w, false, ctx)}{if bakom { Svgr::empty() } else { haren(hu, x, y, w, ctx) }}{bild(DRIVA_LAG, x - 0.22 * w, y + 34., 70., false, ctx)}{bild(DRIVA_LAG, x + 0.24 * w, y + 32., 66., true, ctx)}{rad}{sak(GRAN3, 0.92, 0.45, 0.17, false)}{sak(BUSKE, 0.5, 0.5, 0.07, false)}</g>), Svgr::empty()), fframes::svgr!(<g>{skymning("usk", skym(&l, t), -20., 1960., 1080., 580.)}{lampor("ul", t - l.tand, x, y, w)}</g>))
         };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">

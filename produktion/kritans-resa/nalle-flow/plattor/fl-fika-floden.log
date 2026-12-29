@@ -1,22 +1,21 @@
-struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.66 k2 20.15 harm 20.45 k3 24.47 nick 24.97 hejda 25.57 tut 27.31 slut 33.86 rull 16.56-24.67
-stoppet före: djurets högerkant i fönstret vid start -238 (ska vara < 0)
-noshorning vem 5.35 kliv 8.65-11.05 pop 11.35 handl 17.48 k2 21.14 harm 21.44 k3 25.79 nick 26.29 hejda 26.89 tut 28.76 slut 35.57 rull 17.38-25.99
+struts vem 5.35 kliv 7.47-9.87 pop 10.17 handl 16.66 k2 19.46 harm 19.46 k3 19.46 nick 20.16 hejda 20.76 tut 22.50 slut 29.05 rull 16.56-19.66
+stoppet före: djurets högerkant i fönstret vid start 41 (ska vara < 0)
+noshorning vem 5.35 kliv 8.65-11.05 pop 11.35 handl 17.48 k2 20.94 harm 20.94 k3 21.99 nick 27.60 hejda 28.60 tut 30.47 slut 37.28 rull 17.38-20.48
 stoppet före: djurets högerkant i fönstret vid start -304 (ska vara < 0)
-krokodil vem 6.80 kliv 10.84-12.04 pop 13.54 handl 16.02 k2 26.59 harm 26.89 k3 30.92 nick 31.42 hejda 32.52 tut 34.34 slut 41.22 rull 14.47-22.43
-stoppet före: djurets högerkant i fönstret vid start -1143 (ska vara < 0)
+krokodil vem 6.80 kliv 10.84-12.04 pop 13.54 handl 16.02 k2 26.59 harm 26.89 k3 31.64 nick 32.14 hejda 33.24 tut 35.06 slut 41.94 rull 14.47-22.65
+stoppet före: djurets högerkant i fönstret vid start -1142 (ska vara < 0)
 flodhast vem 5.35 kliv 8.65-10.95 pop 11.35 handl 14.02 k2 20.81 harm 23.21 k3 27.51 nick 28.01 hejda 28.61 tut 30.45 slut 37.18 rull 13.92-21.97
-krokodil vem 6.80 kliv 10.84-12.04 pop 13.54 handl 16.02 k2 26.59 harm 26.89 k3 30.92 nick 31.42 hejda 32.52 tut 34.34 slut 41.22 rull 14.47-22.43
-rendering 2385 frames
+rendering 2358 frames
 WARN  usvgr::parser::filter: Filter 'vitt' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 239/2385 (10%) 2.1s
-frames 477/2385 (20%) 7.2s
-frames 716/2385 (30%) 10.3s
-frames 954/2385 (40%) 15.1s
-frames 1193/2385 (50%) 17.6s
-frames 1431/2385 (60%) 19.5s
-frames 1670/2385 (70%) 22.6s
-frames 1908/2385 (80%) 25.5s
-frames 2147/2385 (90%) 27.8s
-frames 2385/2385 (100%) 31.1s
-wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 36.4s
-/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2385 (0.00s..79.50s) 1920x1080 in 36.4s
+frames 236/2358 (10%) 2.8s
+frames 472/2358 (20%) 9.5s
+frames 708/2358 (30%) 13.5s
+frames 944/2358 (40%) 19.0s
+frames 1179/2358 (50%) 23.8s
+frames 1415/2358 (60%) 26.0s
+frames 1651/2358 (70%) 29.7s
+frames 1887/2358 (80%) 33.4s
+frames 2123/2358 (90%) 35.7s
+frames 2358/2358 (100%) 43.0s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 in 47.4s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/plattor/fika-floden-utan-nalle.mp4 frames 0..2358 (0.00s..78.60s) 1920x1080 in 47.4s

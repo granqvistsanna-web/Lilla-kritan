@@ -15,7 +15,7 @@ Bilderna görs i Google Flow (Nano Banana 2.1, 0 krediter, två varianter av var
 | 9 | Djur | **ankan** i profil | **ny**, `dockor/anka/` (förlaga 1) | ☑ inte sedd av Sanna |
 | 10 | Djur | **hunden** i profil | **ny**, `dockor/hund/` (förlaga 1) | ☑ inte sedd av Sanna |
 | 11 | Djur | **geten** i profil | **ny**, `dockor/get/` (förlaga 1) | ☑ inte sedd av Sanna |
-| 12 | Fikapausen | grästuvan och dammen, med konturer ur `verktyg/kontur.py` | ur nr 5 och 6: `lager/gras-fika.png`, och `damm-fika.png` är dammen med vassen och näckrosen (`klipp.py fika`) | ☑ inte sedd av Sanna |
+| 12 | Fikapausen | maskrosen (hel, avblåst, ett frö) och traktorn med hövagn (kaross, tre hjul), med konturer i `stopp/klipp-hagen.py` | målade i kod 29/12, `lager/rita.py fikat`. Ersätter grästuvan och dammen (Sanna 29/12) | ☑ inte sedd av Sanna |
 | 13 | Stopp 4, introts ikon (fikapausen ritar äppelträdet, bild 3) | äpplet | finns: `assets/rekvisita/applet-rott/` | ☑ |
 | 14 | Nallen | blåser, vickar, vinkar, fnissar, dricker | seriens klipp i `nalle-flow/klipp/`. Inget nytt Flow-klipp | ☑ |
 | 15 | Miniatyr | geten stor, nallen i bussfönstret | ny, när geten är godkänd | ☐ |

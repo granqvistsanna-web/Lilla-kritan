@@ -1,0 +1,14 @@
+trafikljus-svar  [happy] Ett trafikljus!
+trafikljus-rod  [warm] Röd betyder stanna.
+trafikljus-gron  [happy] Grön betyder gå!
+hogtalare-svar  [happy] En högtalare!
+hogtalare-saga  [happy] Högtalaren spelar musik!
+kok-svar  [happy] Ett kök!
+kok-saga  [warm] Maten kokar i grytan.
+glodlampa-svar  [happy] En glödlampa!
+glodlampa-tand  [happy] Tänd!
+glodlampa-slack  [warm] Släck!
+glodlampa-tand-igen  [happy] Och tänd igen!
+ljus-svar  [happy] Ett ljus!
+ljus-tand  [warm] Kritan tänder ljuset.
+ljus-slack  [warm] Nu blåser vi ut det.

@@ -71,7 +71,7 @@ python3 verktyg/feedback.py video ABC-s4 produktion/youtube/alfabet/abc-vaska/s/
 
 ## Slagen: vad motorn gör själv
 
-Slagen i `motor/mall/film.rs` ska finnas, i den ordningen, utom `b`, `c`, `d`, `4r`, `g2` och `g6`, som får strykas. Egna slag (`1x`, `g5`, `g7` …) läggs emellan: siffran först för en slinga, `g` för framme. Längden bestämmer du, men korta inte under tiden i tabellen.
+Slagen i `motor/mall/film.rs` ska finnas, i den ordningen, utom `b`, `c`, `d`, `4r`, `g2` och `g6`, som får strykas, och sedan 29/12 (P) även `2e`, `2i`, `4q`, `4e`, `4i`, `5q` och `5e`. Utan `e` svarar bokstaven ja 0,25 s efter att saken har landat i väskan. Kroken `siluett` (0–1 per sak) döljer siluetterna i facken: P visar bara pepparkakans, när Malin frågar, så att väskan inte avslöjar gissningarna. Standard är som förut, alla syns. Egna slag (`1x`, `g5`, `g7` …) läggs emellan: siffran först för en slinga, `g` för framme. Längden bestämmer du, men korta inte under tiden i tabellen.
 
 | Slag | Motorn gör | Minst |
 |---|---|---|
@@ -135,9 +135,26 @@ Funktioner i `impl Bokstav`. Bara `film` och `ute_bak` måste skrivas. `t` är s
 
 Det här skriver du själv: **öppningen** med plagget är `a1` och `a2` i kroken `algen`, och *"Vart ska älgen?"* med 2 s paus är två tider i `a2`:s text (gör slaget längre och flytta `Väskan är tom.` efter 1,9 s, då locket börjar öppnas). **Två saker efter varandra** (sandalerna): `kast` flyttar den ena, den andra ritar du i `hemma` och släpper i `i_vaskan` efter halva banan. `k/src/film.rs` visar `kast`, `i_facket`, `landljud` och `kisar` i bruk.
 
+**`f1` får vara något annat än uppräkningen.** Är `f1` från sidan eller kortare än 9 s lägger motorn inte in uppräkningens plopp och ton (`raknar()` i `lib.rs`, 29/12). Uppifrån och minst 9 s är som förut. T låter någon vinka ur väskan i stället (`t/src/film.rs`, `f1`).
+
 **Byggstenar:** `star_fp(riktning, [blick x, y], t)` står · `min(fp, "overraskad", k)` byter uttryck · `springer`, `gang`, `fard` förflyttning · `haller(fp, höjd, 1., vinkel)` saken i vänster hand · `fram_haller(fp, [y, y uppe], upp, båda händerna)` framför magen · `satta_sig`, `lagga_sig`, `gladhopp`, `gladdans`, `mallig`, `klurig`, `fniss`, `vinka`, `ata_del` · `e(s, a, b)` mjukt 0→1, `stund(s, a, b, d)` upp och ner igen, `puls(s, a, b)` en puckel · `bild`, `star_bild` (står på marken), `sakbild`, `vajar`, `m.skugga`. Uttryck: `glad`, `jatteglad`, `overraskad`, `skeptisk`, `ledsen`, `klurig`, `sover`. B:s `src/film.rs` visar alla i bruk.
 
 **Mått:** golvet `MARK` (912), älgen står på `HEMMA` (1250), väskan på `VX` (520), utanför bild `UTE_H` och `UTE_V`. Älgen är 0,85 av riggen (`ES`).
+
+## Slutet: övergång, kritiris och prenumerera-kortet
+
+När scenen är renderad (förhandsvisning eller full) läggs slutet på med ett kommando, från `abc-vaska/`:
+
+```bash
+bash ../../../../verktyg/rendera-plats.sh bash avslut.sh t t/film/scenen.mp4 --mitt 660,610
+```
+
+Det lägger kritövergången (regnbågen, `verktyg/kritovergang`) över klippet till kalaset eller platsen framme (`g1`), en kritiris som stannar runt älgen och sluter sig i slutet av `h2`, och prenumerera-kortet, som är outrot. Ljudet hamnar på −15 LUFS. Resultatet blir `…-klar.mp4` bredvid, originalet rörs inte.
+
+- `--mitt x,y` är älgens mitt i sista bilden (1920 × 1080). `--typ a-f28d3c` byter övergång.
+- Tiderna läses ur programmet, så bygg inte om mellan renderingen och slutet. Stämmer inte längden stannar skriptet.
+- Låt `h2` vara minst ca 6,4 s: irisen tar de sista 2,4 s och ska inte ligga över *"Hej då"*.
+- Låt älgen vara ute ur bild högst 1 s innan `f3` tar slut, annars står rummet tomt före övergången.
 
 ## Fällor
 

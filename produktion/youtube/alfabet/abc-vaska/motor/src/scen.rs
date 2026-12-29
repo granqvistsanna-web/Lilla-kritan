@@ -89,14 +89,14 @@ impl M {
             let (y, b) = if self.f.charm && tg.wh[1] > tg.wh[0] { (y + 8., b * 0.9) } else { (y, b) };      // K:s klocka nådde upp över listen
             let s = t - self.landar(i);
             // siluetten vickar när Malin frågar vad som fattas
-            let fr = match k { 2 => t - self.t0("4q"), 3 => t - self.t0("5q"), _ => -9. };
+            let fr = match k { 2 if self.har("4q") => t - self.t0("4q"), 3 if self.har("5q") => t - self.t0("5q"), _ => -9. };
             let vick = 7. * (2. * PI * 1.1 * fr).sin() * stund(fr, 0.8, if k == 2 { 6.4 } else { 4.4 }, 0.4);
             let andas = 1. + 0.03 * (2. * PI * 0.45 * t + k as f64).sin() + 0.05 * stund(fr, 0.8, 4.4, 0.4);
-            lager.push(bild(ctx, &format!("{}-siluett.png", tg.bild), tg.wh, x, y, b, vick, [andas, andas], 0.5 * (1. - e(s, 0., 0.3))));
+            lager.push(bild(ctx, &format!("{}-siluett.png", tg.bild), tg.wh, x, y, b, vick, [andas, andas], 0.5 * (1. - e(s, 0., 0.3)) * self.b.siluett(self, i, t)));
             if s > -0.7 {
                 let [ex, ey, ev] = self.b.i_facket(self, i, s);
                 let u = kl(0., 1., (s + 0.7) / 0.7); let fall = 1. - u * u;                 // faller bort från oss: fortare och fortare
-                let (duns, p) = (puls(s, 0., 0.32), puls(t - self.pop(k), 0., 0.5));
+                let (duns, p) = (puls(s, 0., 0.32), if self.raknar() { puls(t - self.pop(k), 0., 0.5) } else { 0. });
                 let sk = 1. + 1.5 * fall + 0.16 * p;
                 // skuggan följer sakens höjd: annars hamnar den bakom ordet (tåget) eller mitt på stjälken (tulpanen)
                 let ner = if self.f.charm { 0.4 * b * tg.wh[1] / tg.wh[0] } else { 0.36 * b };
@@ -187,9 +187,11 @@ impl M {
 
     /// textremsan: Malins replik, tills rösten är inspelad
     pub(crate) fn remsa<'a>(&self, t: f64) -> Svgr<'a> {
-        if !self.b.rost().1.is_empty() { return Svgr::empty(); }
+        let filer = self.b.rost().1;
         let (sl, s) = self.slag_vid(t);
-        let Some(&(a, text)) = sl.text.iter().rev().find(|x| x.0 <= s) else { return Svgr::empty() };
+        let Some((k, &(a, text))) = sl.text.iter().enumerate().rev().find(|x| x.1.0 <= s) else { return Svgr::empty() };
+        // med röst: bara replikerna som inte är inspelade än ("" i rost())
+        if !filer.is_empty() && !filer[self.f.slag.iter().take_while(|x| x.id != sl.id).map(|x| x.text.len()).sum::<usize>() + k].is_empty() { return Svgr::empty(); }
         let d = 1.0 + 0.075 * text.chars().count() as f64;
         let k = e(s, a, a + 0.15) * (1. - e(s, a + d - 0.2, a + d));
         if k <= 0. { return Svgr::empty(); }

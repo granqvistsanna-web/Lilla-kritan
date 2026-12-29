@@ -1,11 +1,20 @@
 # ABC väska T – Älgen ska på kalas
 
+**Ändrat efter Sannas sex anteckningar 29/12** (tabellen under *Uppslagen* är uppdaterad):
+
+- **Älgen hälsar:** stor vink, litet skutt och hej-ljud efter *"Hej, älgen!"*, en stolt blick mot hatten och ett fniss efter *"Vart ska älgen?"*, samma hej-ljud vid *"Hej då, älgen!"*.
+- **Tulpanen** hålls om stjälken, både i höjd hand och framför magen.
+- **Fyra gissningar på fyra sätt:** någon vinkar i kanten (tröjan), ett ljud utanför bild (tåget), en siluett (tutan) och någon som vinkar ur väskan (`f1`). Svaret visas aldrig strax innan.
+- **Struket för att ge plats:** *"Börjar tröja på Te?"*, *"Tåg börjar på Te."*, *"Tuta börjar på Te."*, *"Och vad fattas här?"* (nu *"Vad fattas här?"*) och hela uppräkningen i `f1`. Bokstavsfrågan ställs bara för tulpanen och kakan.
+- **"Bakfram" heter "bak och fram".** Repliken väntar på omtagning och visas som textremsa.
+- **Slutet:** kritövergång in i kalaset, kritiris och prenumerera-kortet (`../abc-vaska/avslut.sh`).
+
 Manus 3, 2026-12-26 (charmpasset), ur utkastet från 25/12 och [`abc-vaska-plan.md`](../abc-vaska-plan.md). **Sanna har inte läst det.** Det är granskat av sessionen mot receptet ([`format/abc-recept-4-packa-vaskan.md`](../../../../format/abc-recept-4-packa-vaskan.md)) och minnena, enligt beslutet 26/12 (inga delgodkännanden). Ingen scen är byggd och inget är inspelat. Bilderna står i [`bilder.md`](bilder.md), replikerna i [`rost.txt`](rost.txt) och som ren text i [`att-lasa.md`](att-lasa.md).
 
 **Charmpasset (26/12, receptets *Humor och charm*), det som byttes:**
 
 - **Öppningen:** älgen bromsar men hatten fortsätter, skuttar till och landar på sned. *"Vart ska älgen?"* med 2 s paus är ny, *"Väskan är tom."* är struken.
-- **Det tokiga:** älgen blåser i tutan bakfram, helt säker på sin sak. Inget händer. Paus. *"Men den är ju bakfram!"* Därför rullar remsan inte ut sig utanför bild längre, utan först när älgen har vänt tutan, och då petar den på väskan.
+- **Det tokiga:** älgen blåser i tutan bak och fram, helt säker på sin sak. Inget händer. Paus. *"Men den är ju bak och fram!"* Därför rullar remsan inte ut sig utanför bild längre, utan först när älgen har vänt tutan, och då petar den på väskan.
 - **T:et är otåligt:** det vickar lite extra varje gång en sak landar i väskan. Framme gömmer det sig bakom bordet och tittar fram med hatt på (filmens tittut).
 - **Älgen svarar Malin tre gånger:** med hatten (*"Vart ska älgen?"*), med en stolt nick (*"Vem är det som vinkar?"*) och med en huvudskakning (*"Är det älgen?"*, ny).
 - **Utropen:** ett *"Oj!"* är kvar av fyra, när väskan åker iväg. De andra är *"Nämen!"* och ett skratt.
@@ -65,7 +74,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 
 | Del | Bild | Malin |
 |---|---|---|
-| **Öppning** `a1` | Väskan står stängd. Älgen springer in från höger i kalashatt och bromsar. Hatten fortsätter: den skuttar till och landar på sned, tofsen gungar. Älgen tittar upp på den, knycker på nacken så att den hoppar rätt, och vinkar, mycket nöjd. Paus 2 s efter frågan | [happy] Hej, älgen! · [curious] Vart ska älgen? |
+| **Öppning** `a1` | Väskan står stängd. Älgen springer in från höger i kalashatt och bromsar. Hatten fortsätter: den skuttar till och landar på sned, tofsen gungar. Älgen tittar upp på den och knycker på nacken så att den hoppar rätt. **Hej, älgen!** Älgen hälsar tillbaka: ett litet skutt, en stor vink och sitt hej-ljud. Efter frågan en stolt blick upp mot hatten och ett fniss | [happy] Hej, älgen! · [curious] Vart ska älgen? |
 | `a2` | Älgen blir jätteglad. Locket fälls upp, älgen tittar ner i den tomma väskan | [happy] Älgen ska på kalas! |
 | `a3` | Ett lila pappersark dras ner. Kritan ritar ett stort T. Det fylls i, brickan poppar fram, T:et får ögon och säger sin ton. Märket flyger upp i hörnet medan arket dras upp | [warm] Kritan ritar en bokstav. · [happy] Bokstaven Te! |
 | `a4` | Älgen tittar upp på T:et och nickar | [warm] Bara saker på Te får följa med. |
@@ -74,21 +83,22 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | `1x` | Halvnära. Älgen håller tulpanen framför magen med blomman strax under mulen, blundar och luktar djupt. Nosen rycker. Paus. *Atjo!* Hatten skuttar rakt upp och landar på sned. Älgen blinkar, förvånad, och rättar till sig | [happy] Prosit, älgen! |
 | `1e`–`1i` | Slingan från frågan: ja, kastet, väskan uppifrån, glada dansen | [curious] Börjar tulpan på Te? · [happy] Ja! Tulpan börjar på Te. · [warm] Tulpanen ligger i väskan. |
 | **2 Tröjan** `2a`–`2b` | Ut åt vänster. En garderob knarrar, galgar klirrar, tyg fladdrar | [curious] Vad hämtar älgen nu? |
-| `2c`–`2x` | Älgen kommer in med tröjan fast på hornen: hattens tofs sticker upp ur halsen, och ärmarna hänger på var sin sida. Hela ansiktet syns. Älgen vinkar till T:et. Malin frågar, och älgen nickar stolt: det är jag. Älgen slutar vinka. Då vinkar en ärm, helt själv. Och den andra. Älgen tittar åt sidan | [curious] Vem är det som vinkar? |
-| `2d`–`2i` | Älgen tittar upp, fnissar och tar ner tröjan i handen. Slingan | [happy] En tröja! · [curious] Börjar tröja på Te? · [happy] Ja! Tröja börjar också på Te. · [warm] Tröjan ligger i väskan. |
+| `2y` | **Gissningen.** Bara en turkos ärm sticker in i bildens vänsterkant och vinkar, drar sig undan en bit och vinkar igen. Älgen syns inte. 3 s paus | [curious] Vem är det som vinkar? |
+| `2c`–`2x` | Svaret: älgen kommer in med tröjan fast på hornen, hattens tofs sticker upp ur halsen. Halvnära: en ärm vinkar, helt själv. Och den andra. Älgen tittar upp, kastar av sig tröjan och fångar den på hoven | [happy] En tröja! |
+| `2d`–`2i` | Närbild på tröjan. Slingan, utan frågan | [happy] Ja! Tröja börjar också på Te. · [warm] Tröjan ligger i väskan. |
 | **3 Kakan** `3a`–`3b` | Ut åt höger. Något tungt rullar, närmare och närmare | [curious] Vad är det som rullar? |
 | `3c`–`3x` | En stor kaka rullar in på högkant som ett hjul, stannar mot väskan, *dunk*, och rullar tillbaka mot mitten. Älgen kommer springande efter och bromsar. Kakan vinglar runt, runt och lägger sig, *flopp*. Älgen har följt den med hela huvudet och pustar ut | [happy] En kaka! |
 | `3d`–`3f` | Älgen håller upp kakan, närbild. Frågan, T:et skakar på sig. Närbild: älgen är tveksam och skakar på huvudet | [curious] Börjar kaka på Te? · [thoughtful] Nej. Kaka börjar på Kå. |
 | `3g` | Älgen ställer kakan på högkant, lite ledsen, och ger den en liten knuff. Den rullar ut åt höger. Älgen vinkar efter den | [warm] Kakan får stanna hemma. |
-| **4 Tåget** `4q`–`4r` | Uppifrån: två fack är tomma. Närbild på tågets siluett. Paus 3 s | [curious] Vad fattas här? |
-| `4a`–`4b` | Ut åt vänster. *Tuff, tuff, tuff.* Älgen kommer tillbaka baklänges, med blicken åt vänster | [curious] Vad kommer där? |
+| **4 Tåget** `4q` | **Gissa ljudet.** Från sidan. Det tuffar svagt någonstans till vänster. Älgen lystrar, *oj*, och tittar dit | |
+| `4a`–`4b` | Ut åt vänster, tuffandet närmar sig. Älgen kommer tillbaka baklänges, med blicken åt vänster. Efter frågan tuffar det igen, två gånger, och vita rökpuffar tittar in i kanten. 3 s paus innan tåget syns | [curious] Vad kommer där? |
 | `4x` | Tåget kör in av sig självt från vänster, i lugn fart, och stannar en bit framför älgen. Älgen tar två steg bakåt, tåget kör lika långt. Älgen stannar, tåget stannar. Paus. Älgen tar ett enda litet steg, tåget kör ett enda litet stycke, *tut*. Älgen fnissar | [surprised] Nämen! Tåget följer efter älgen! |
-| `4d`–`4i` | Älgen tar upp tåget, hjulen snurrar i luften. Närbild, påståendet (T:et svarar ja), kastet, väskan uppifrån | [happy] Ett tåg! · [warm] Tåg börjar på Te. · [warm] Tåget ligger i väskan. |
-| **5 Tutan** `5q` | Uppifrån, närbild på tutans siluett. Paus 3 s | [curious] Och vad fattas här? |
+| `4d`–`4i` | Älgen tar upp tåget, hjulen snurrar i luften. Närbild, T:et svarar ja, kastet, väskan uppifrån | [happy] Ett tåg! · [warm] Tåget ligger i väskan. |
+| **5 Tutan** `5q` | **Siluetten.** Uppifrån, närbild på tutans siluett, filmens enda. Paus 3 s | [curious] Vad fattas här? |
 | `5a`–`5b` | Ut åt höger. Det blir tyst. *Pfff.* Tyst. *Pfff*, lite längre. T:et ser sig om | [curious] Vad gör älgen nu? |
-| `5c`–`5x` | **Det tokiga.** Älgen kommer in med tutan bakfram i handen, helt säker på sin sak: den randiga rullen mot mulen, munstycket rakt ut. Tutan lyfts till munnen. Djupt andetag, runda kinder. *Pfff.* Inget händer. Älgen tittar på tutan. Paus 2 s. Malin säger det, och älgen vänder tutan i handen och blåser igen. *Tuut!* Remsan rullar ut sig, petar på väskan och rullar tillbaka. Älgen gör ett litet skutt av sitt eget ljud, och hatten åker på sned | [warm] Men den är ju bakfram! · [laughs] Så högt det lät! |
-| `5d`–`5i` | Närbild, påståendet, kastet, väskan uppifrån, glada dansen | [happy] En tuta! · [warm] Tuta börjar på Te. · [warm] Tutan ligger i väskan. |
-| **Full väska** `f1` | Uppifrån. Varje sak poppar på sitt ord. T:et säger sin ton | [curious] Vad ligger i väskan? · [happy] Tulpan. · [happy] Tröja. · [happy] Tåg. · [happy] Tuta. · [happy] Alla börjar på Te! |
+| `5c`–`5x` | **Det tokiga.** Älgen kommer in med tutan bak och fram i handen, helt säker på sin sak: den randiga rullen mot mulen, munstycket rakt ut. Tutan lyfts till munnen. Djupt andetag, runda kinder. *Pfff.* Inget händer. Älgen tittar på tutan. Paus 2 s. Malin säger det, och älgen vänder tutan i handen och blåser igen. *Tuut!* Remsan rullar ut sig, petar på väskan och rullar tillbaka. Älgen gör ett litet skutt av sitt eget ljud, och hatten åker på sned | [warm] Men den är ju bak och fram! · [laughs] Så högt det lät! |
+| `5d`–`5i` | Närbild, T:et svarar ja, kastet, väskan uppifrån, glada dansen | [happy] En tuta! · [warm] Tutan ligger i väskan. |
+| **Full väska** `f1` | **Gissa vem i väskan.** Från sidan, närmare. Sakerna duckar ner i väskan. En turkos ärm sticker upp över kanten och vinkar. Älgen lutar sig fram och undrar. 3 s paus. Tröjan far upp och vinkar med båda ärmarna, älgen skuttar till och fnissar, och alla kommer upp igen | [curious] Vem är det som vinkar? · [happy] En tröja! |
 | `f2` | Locket fälls ner, *klick*. Tyst. *Tuff, tuff* inifrån väskan. Den börjar rulla av sig själv, bakom älgen och ut åt höger | [warm] Väskan är full. · [surprised] Oj! Väskan åker iväg! |
 | `f3` | Älgen gapar, tittar in i kameran och springer efter | [happy] Nu springer älgen till kalaset! |
 | **Kalaset** `g1`–`g2` | Ett bord med rutig duk till höger och vimplar ovanför. Väskan rullar in från vänster och stannar, älgen efter, andfådd. Älgen tittar på bordet: tomt | [happy] Framme! · [curious] Men bordet är tomt! · [warm] Kakan är ju hemma. |
@@ -97,9 +107,9 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | `g6` | Locket fälls upp. Tulpanen hoppar ur väskan och ställer sig framför T:et. Tröjan far i en båge, lägger sig bredvid och vinkar med ärmen. Tåget landar på bordet och kör fram till T:et. Tutan landar i älgens hand | [happy] Tulpan. · [happy] Tröja. · [happy] Tåg. · [happy] Och en tuta! |
 | `g7`–`g8` | Älgen blåser. *Tuut!* Remsan rullar ut sig ovanför bordet, och sakerna på bordet skuttar till. Den här gången hoppar T:et till och älgen fnissar. Närbild på T:et mellan sakerna, det skuttar två gånger. Helbild: alla gungar | [happy] Nu är det kalas! |
 | **T:et i helbild** `h1` | Arket dras ner. T:et stort i mitten med hatten på. De fem sakerna poppar fram runt det med ordet under | [warm] Bokstaven Te. · [happy] Tulpan. · [happy] Tröja. · [happy] Tåg. · [happy] Tuta. · [happy] Tårta. · [happy] Alla börjar på Te! |
-| **Hej då** `h2` | Kalaset. Älgen står vid bordet med tutan i handen och vinkar, tröjan vinkar också, T:et säger `x-hejda` | [warm] Hej då, älgen! · [happy] Hej då, Te! |
+| **Hej då** `h2` | Kalaset. Älgen står vid bordet med tutan i handen, vinkar och säger sitt hej-ljud, tröjan vinkar också, T:et säger `x-hejda`. Kritirisen stannar en stund runt älgen och sluter sig, sedan prenumerera-kortet | [warm] Hej då, älgen! · [happy] Hej då, Te! |
 
-72 repliker, varav 8 är samma ord igen: 64 att spela in, 1 726 tecken (med taggar, räknat som i B). Scenen är 4:40 (mätt 26/12), före prenumerera-kortet och outrot.
+64 repliker i filmen (mätt med `motor/rost-tider.py t`), 59 olika. Fem inspelningar används inte längre: 16, 28, 30, 35 och 37. Scenen är 4:39, med prenumerera-kortet 4:46.
 
 **I en mix** klipps filmen efter *"Nu är det kalas!"* (slutet av `g8`).
 
@@ -120,7 +130,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 - **Tröjan på hornen:** den sitter ovanför ögonbrynen, framför hatten, och hornen sticker ut genom halsen och ärmhålen eller döljs. Ansiktet är fritt. Ärmarna är egna lager i en bit, inte böjda.
 - **Tåget vänds aldrig** och rör aldrig älgen. Det kör framför väskan, närmare oss, och stannar med luft fram till klövarna.
 - **Älgen vid tåget:** steg `4a`–`4b` är annorlunda, älgen springer ut och kommer tillbaka baklänges före tåget.
-- **Tutan bakfram** är den ihoprullade bilden spegelvänd. När älgen vänder den är det bara tutan som vänds i handen, aldrig älgen.
+- **Tutan bak och fram** är den ihoprullade bilden spegelvänd. När älgen vänder den är det bara tutan som vänds i handen, aldrig älgen.
 - **Remsan** på tutan rullas ut i kod mellan de två bilderna. Den petar på väskans utsida och går inte in i den.
 - **T-märket lämnar hörnet** i `g5`, går ner bakom bordet, kommer upp med hatt och står kvar vid bordet till `h1`. Det är nytt för serien och behöver finnas i motorn.
 - **Kakan** rullar på högkant. Snurren är kakans, aldrig älgens.

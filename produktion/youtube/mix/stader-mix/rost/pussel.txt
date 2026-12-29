@@ -1,0 +1,30 @@
+kikaren-blatt  [curious] Något blått.
+kikaren-band  [curious] Ett rött band.
+kikaren-langt  [curious] Något långt.
+kikaren-glas  [curious] Ett runt glas.
+kikaren-glas-till  [happy] Ett runt glas till!
+en-kikare  [happy] En kikare!
+sparkcykeln-rott  [curious] Något rött.
+sparkcykeln-brada  [curious] En bräda.
+sparkcykeln-hjul  [curious] Ett hjul.
+sparkcykeln-hjul-till  [curious] Ett hjul till.
+sparkcykeln-styre  [happy] Ett styre!
+en-sparkcykel  [happy] En sparkcykel!
+kameran-rott  [curious] Något rött.
+kameran-rand  [curious] En vit rand.
+kameran-knapp  [curious] En gul knapp.
+kameran-fonster  [curious] Ett litet fönster.
+kameran-glas  [happy] Ett stort, runt glas!
+en-kamera  [happy] En kamera!
+solglasogonen-gult  [curious] Något gult.
+solglasogonen-rosa  [curious] Något rosa.
+solglasogonen-morkt  [curious] Något mörkt.
+solglasogonen-runt  [curious] Mörkt och runt …
+solglasogonen-glas-till  [happy] Ett mörkt glas till!
+ett-par-solglasogon  [happy] Ett par solglasögon!
+taxin-gult  [curious] Något gult.
+taxin-hjul  [curious] Ett hjul.
+taxin-hjul-till  [curious] Ett hjul till.
+taxin-rutor  [curious] Svarta och vita rutor.
+taxin-skylt  [happy] En skylt på taket!
+en-taxi  [happy] En taxi!

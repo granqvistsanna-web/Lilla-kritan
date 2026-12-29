@@ -1025,7 +1025,8 @@ impl StoppFilm {
         let fri: Vec<(f64, f64)> = std::iter::once(self.fri()).chain(self.grannar.iter().map(|g| (g.1, 1150.))).chain(fore.iter().chain(efter).map(|g| g.0.fri())).collect();
         let zoom = self.kamera(t);
         let runt = |g: &[(&StoppFilm, f64)]| g.iter().map(|(f, u)| f.landskap(*u, s, ctx)).collect::<Vec<_>>();
-        let landskap = fframes::svgr!(<g>{runt(fore)}{self.landskap(t, s, ctx)}{runt(efter)}</g>);
+        // strutsen springer förbi nästa stopps papyrus och stenar, och är närmare oss än de: de ritas bakom den
+        let landskap = if let Handling::Floden(floden::Djur::Struts) = self.stopp.handling { fframes::svgr!(<g>{runt(fore)}{runt(efter)}{self.landskap(t, s, ctx)}</g>) } else { fframes::svgr!(<g>{runt(fore)}{self.landskap(t, s, ctx)}{runt(efter)}</g>) };
         // krit-gnistor runt djuret när det poppar (kameran är i helbild då)
         let over = fframes::svgr!(<g>{self.vatten(t)}{match self.stopp.handling { Handling::Blaser => self.val_imma(t), Handling::NosMotNos => self.bjorn_imma(t), Handling::Floden(floden::Djur::Flodhast) => self.fl_bubbla(t), _ => Svgr::empty() }}</g>);
         let fart = fart(tt, t);

@@ -3,7 +3,7 @@
 use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
-const TULPAN: SakTal = sak("tulpan.png", 320., 560., (160., 452.), (-30., 440.), 0.56, None, &[]);
+const TULPAN: SakTal = sak("tulpan.png", 320., 560., (160., 522.), (160., 470.), 0.56, None, &[]);
 /// tröjan i handen ritas av trojan_buren(), så att tyget rör sig: bilden här finns inte, men motorn håller armen och ritar klöven ovanpå
 const TROJA: SakTal = sak("troja-ritas-av-filmen", 560., 352., (280., 322.), (280., 322.), 0.60, None, &[]);
 const KAKA: SakTal = sak("kaka.png", 560., 558., (280., 520.), (280., 520.), 0.504, None, &[]);
@@ -11,8 +11,8 @@ const TAG: SakTal = sak("tag.png", 560., 253., (290., 228.), (290., 228.), 0.62,
 const TUTA: SakTal = sak("tuta.png", 560., 320., (398., 262.), (398., 262.), 0.504, None, &[]);
 
 const SLAG: &[Slag] = &[
-    // öppningen: hatten fortsätter när älgen bromsar
-    slag("a1", Sidan, 7.9, &[(3.7, "Hej, älgen!"), (5.7, "Vart ska älgen?")]),
+    // öppningen: hatten fortsätter när älgen bromsar. Älgen hälsar tillbaka med en stor vink och sitt hej-ljud, och svarar med hatten (receptets Älgen hälsar)
+    slag("a1", Sidan, 9.6, &[(3.6, "Hej, älgen!"), (6.6, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska på kalas!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven T!")]),
     slag("a4", Sidan, 5.0, &[(0.5, "Bara saker på T får följa med.")]),
@@ -22,18 +22,19 @@ const SLAG: &[Slag] = &[
     slag("1c", Sidan, 2.5, &[]),
     slag("1d", Sidan, 2.4, &[(0.4, "En tulpan!")]),
     slag("1x", Sidan, 5.8, &[(3.8, "Prosit, älgen!")]),
-    slag("1e", Sidan, 6.2, &[(0.5, "Börjar tulpan på T?")]),
+    slag("1e", Sidan, 5.2, &[(0.5, "Börjar tulpan på T?")]),
     slag("1f", Sidan, 2.6, &[(0.2, "Ja! Tulpan börjar på T.")]),
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.5, &[(1.4, "Tulpanen ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
-    // 2 tröjan: den sitter på hornen, och ärmarna vinkar
+    // 2 tröjan. Gissning 1: bara en ärm tittar in i kanten och vinkar. Sedan sitter tröjan på hornen, och ärmarna vinkar av sig själva
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 3.4, &[(0.8, "Vad hämtar älgen nu?")]),
-    slag("2c", Sidan, 2.5, &[]),
-    slag("2x", Sidan, 7.6, &[(1.0, "Vem är det som vinkar?")]),
-    slag("2d", Sidan, 2.4, &[(0.4, "En tröja!")]),
-    slag("2e", Sidan, 5.2, &[(0.5, "Börjar tröja på T?")]),
+    slag("2b", Sidan, 3.0, &[(0.5, "Vad hämtar älgen nu?")]),
+    slag("2y", Sidan, 5.6, &[(1.0, "Vem är det som vinkar?")]),
+    slag("2c", Sidan, 2.5, &[(1.1, "En tröja!")]),
+    slag("2x", Sidan, 5.6, &[]),
+    slag("2d", Sidan, 1.8, &[]),
+    slag("2e", Sidan, 2.8, &[]),
     slag("2f", Sidan, 3.0, &[(0.2, "Ja! Tröja börjar också på T.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Tröjan ligger i väskan.")]),
@@ -47,31 +48,31 @@ const SLAG: &[Slag] = &[
     slag("3f", Sidan, 3.5, &[(0.3, "Nej. Kaka börjar på K.")]),
     slag("3g", Sidan, 5.4, &[(0.4, "Kakan får stanna hemma.")]),
     // 4 tåget: det följer efter älgen som en valp
-    slag("4q", Uppifran, 2.7, &[(0.5, "Vad fattas här?")]),
-    slag("4r", Uppifran, 3.6, &[]),
+    // gissning 2, ljudet: det tuffar utanför bild, älgen lyssnar, och röken tittar in i kanten före tåget
+    slag("4q", Sidan, 2.2, &[]),
     slag("4a", Sidan, 2.3, &[]),
-    slag("4b", Sidan, 3.4, &[(1.4, "Vad kommer där?")]),
+    slag("4b", Sidan, 6.2, &[(1.4, "Vad kommer där?")]),
     slag("4x", Sidan, 8.4, &[(4.4, "Nämen! Tåget följer efter älgen!")]),
     slag("4d", Sidan, 2.4, &[(0.4, "Ett tåg!")]),
-    slag("4e", Sidan, 3.6, &[(0.4, "Tåg börjar på T.")]),
+    slag("4e", Sidan, 2.6, &[]),
     slag("4g", Sidan, 1.5, &[]),
     slag("4h", Uppifran, 3.5, &[(1.4, "Tåget ligger i väskan.")]),
     slag("4i", Sidan, 2.6, &[]),
-    // 5 tutan: bakfram
-    slag("5q", Uppifran, 4.4, &[(0.4, "Och vad fattas här?")]),
+    // 5 tutan: bak och fram. Siluetten, den enda i filmen
+    slag("5q", Uppifran, 4.4, &[(0.4, "Vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
     slag("5b", Sidan, 3.2, &[(0.4, "Vad gör älgen nu?")]),
     slag("5c", Sidan, 2.3, &[]),
-    slag("5x", Sidan, 9.8, &[(3.0, "Men den är ju bakfram!"), (7.9, "Så högt det lät!")]),
+    slag("5x", Sidan, 9.8, &[(3.0, "Men den är ju bak och fram!"), (7.9, "Så högt det lät!")]),
     slag("5d", Sidan, 2.4, &[(0.4, "En tuta!")]),
-    slag("5e", Sidan, 3.6, &[(0.4, "Tuta börjar på T.")]),
+    slag("5e", Sidan, 2.6, &[]),
     slag("5g", Sidan, 1.5, &[]),
     slag("5h", Uppifran, 3.5, &[(1.4, "Tutan ligger i väskan.")]),
     slag("5i", Sidan, 2.6, &[]),
-    // väskan är full, och tåget kör i väg med den
-    slag("f1", Uppifran, 9.4, &[(0.3, "Vad ligger i väskan?"), (2.4, "Tulpan."), (3.6, "Tröja."), (4.8, "Tåg."), (6.0, "Tuta."), (7.3, "Alla börjar på T!")]),
+    // gissning 3, gömstället: sakerna duckar i väskan och en ärm sticker upp över kanten. Sedan är väskan full, och tåget kör i väg med den
+    slag("f1", Sidan, 8.6, &[(1.3, "Vem är det som vinkar?"), (5.9, "En tröja!")]),
     slag("f2", Sidan, 6.4, &[(1.1, "Väskan är full."), (4.1, "Oj! Väskan åker iväg!")]),
-    slag("f3", Sidan, 4.4, &[(0.6, "Nu springer älgen till kalaset!")]),
+    slag("f3", Sidan, 4.0, &[(0.6, "Nu springer älgen till kalaset!")]),
     // kalaset
     slag("g1", Sidan, 5.4, &[(3.8, "Framme!")]),
     slag("g2", Sidan, 5.3, &[(0.5, "Men bordet är tomt!"), (3.2, "Kakan är ju hemma.")]),
@@ -85,7 +86,7 @@ const SLAG: &[Slag] = &[
     slag("g8", Sidan, 4.2, &[(0.6, "Nu är det kalas!")]),      // här klipps filmen i en mix
     // T:et i helbild och hej då
     slag("h1", Kort, 10.8, &[(0.3, "Bokstaven T."), (2.2, "Tulpan."), (3.4, "Tröja."), (4.6, "Tåg."), (5.8, "Tuta."), (7.0, "Tårta."), (8.6, "Alla börjar på T!")]),
-    slag("h2", Sidan, 6.2, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, T!")]),
+    slag("h2", Sidan, 6.6, &[(0.5, "Hej då, älgen!"), (2.95, "Hej då, T!")]),
 ];
 
 const FILM: Film = Film {
@@ -96,14 +97,14 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [435., 70.5, 150.5, 217.], plagg_under: false,      // hatten ligger ovanpå pannan
     ting: [
-        Ting { bild: "tulpan", wh: [320., 560.], ord: "tulpan", tal: &TULPAN, v: -8., ut: 1., hand: [946., 459.], slapp: [920., 449.] },
+        Ting { bild: "tulpan", wh: [320., 560.], ord: "tulpan", tal: &TULPAN, v: -8., ut: 1., hand: [942., 427.], slapp: [918., 413.] },
         Ting { bild: "troja", wh: [560., 352.], ord: "tröja", tal: &TROJA, v: -10., ut: -1., hand: [960., 620.], slapp: [926., 454.] },
         Ting { bild: "kaka", wh: [560., 558.], ord: "kaka", tal: &KAKA, v: -8., ut: 1., hand: [943., 437.], slapp: [953., 465.] },
         Ting { bild: "tag", wh: [560., 253.], ord: "tåg", tal: &TAG, v: -8., ut: -1., hand: [946., 488.], slapp: [926., 474.] },
         Ting { bild: "tuta", wh: [560., 320.], ord: "tuta", tal: &TUTA, v: -8., ut: 1., hand: [903., 505.], slapp: [883., 501.] },
     ],
     slag: SLAG,
-    ja_s: [5.0, 4.0, 5.0, 2.2, 2.2],
+    ja_s: [4.0, 1.3, 5.0, 1.2, 1.2],
     broms: &[1],
     charm: true, bonk: false, ute_kam: [960., 470., 0.85], vaska_ute: 190., alg_ute: AX,
     ritad: Ritad { bild: "tarta.png", wh: [800., 651.], skala: 0.42, x: TARTA_X, fot: DUK + 34., ord: "tårta", kontur: include_str!("../data/tarta-kontur.json"), vanta: [-60., -330.], farg: "#7A4522" },
@@ -123,8 +124,9 @@ const KAKA_X: f64 = 1130.;                // där kakan lägger sig
 const FLOPP: f64 = 4.6;                   // s in i 3x
 const KNUFF: f64 = 2.1;                   // s in i 3g
 const TAG_B: f64 = 380.;                  // tåget på golvet
+const HEJ: f64 = 5.15;                    // s in i a1 då älgen hälsar tillbaka
 const ATJO: f64 = 2.8;                    // s in i 1x
-const PFFF: f64 = 1.35;                    // s in i 5x: bakfram, vänder, tut
+const PFFF: f64 = 1.35;                    // s in i 5x: bak och fram, vänder, tut
 const VAND: f64 = 5.1;
 const TUT: f64 = 6.6;
 const BLAS_X: f64 = 1275.;                // där älgen står när remsan når väskans lock
@@ -143,9 +145,10 @@ fn ser((mut f, p): Fp, [x, y]: [f64; 2], k: f64) -> Fp { f.titt = [mix(f.titt[0]
 fn hatten(m: &M, t: f64) -> [f64; 2] {
     let skutt = |id: &str, a: f64, d: f64, h: f64, v: f64, ratt: f64| { let s = t - m.t0(id);
         [h * bage(s, a, a + d) + 26. * bage(s, ratt, ratt + 0.3), v * e(s, a + 0.1, a + d) * (1. - e(s, ratt, ratt + 0.25)) + 0.35 * v * sv(s - a - d, 2.2) * stund(s, a + d, a + d + 0.9, 0.05) * (1. - e(s, a + d, a + d + 0.9))] };
-    [skutt("a1", 2.3, 0.5, 78., -17., 3.35), skutt("1x", ATJO, 0.55, 88., 17., 5.0), skutt("2x", TAG_AV + 0.02, 0.3, 12., -9., 7.15), skutt("5x", TUT + 0.05, 0.45, 46., 18., 9.1), skutt("g7", TUT_2 + 0.05, 0.4, 40., 14., 2.7)].iter().fold([0., 0.], |a, b| [a[0] + b[0], a[1] + b[1]])
+    [skutt("a1", 2.3, 0.5, 78., -17., 3.35), skutt("1x", ATJO, 0.55, 88., 17., 5.0), skutt("2x", TAG_AV + 0.02 - X2, 0.3, 12., -9., 7.15 - X2), skutt("5x", TUT + 0.05, 0.45, 46., 18., 9.1), skutt("g7", TUT_2 + 0.05, 0.4, 40., 14., 2.7)].iter().fold([0., 0.], |a, b| [a[0] + b[0], a[1] + b[1]])
 }
 // ---- tröjan (Sanna 2026-12-27: "polish tröja animation and improve"; förr var den en stel bild som bytte från hornen till handen i klippet) ----
+const X2: f64 = 2.0;                      // 2x börjar 2 s in i den tidigare, längre rörelsen: tiderna nedan är den rörelsens
 const TAG_AV: f64 = 6.42;                 // s in i 2x då älgen kastar upp tröjan från hornen, och när handen fångar den
 const FANGAR: f64 = 7.06;
 const KRAGE: [f64; 2] = [450., 45.];      // där tröjan sitter fast, på hatten och i handen (bildens px, 900 bred)
@@ -184,7 +187,7 @@ fn kragen(m: &M, t: f64) -> Option<([f64; 2], f64, f64)> {
     if !matches!(sl.id, "2c" | "2x" | "2d" | "2e" | "2f" | "2g") { return None; }
     let (x, fp, _) = m.algen(t)?;
     let (huvud, hand) = huvud_hand(x, &fp);
-    let s = if sl.id == "2c" { 0. } else if sl.id == "2x" { s } else { 99. };
+    let s = if sl.id == "2c" { 0. } else if sl.id == "2x" { s + X2 } else { 99. };
     let pa = pkt(huvud, [512., 101.]); let luta = huvud[1].atan2(huvud[0]).to_degrees();
     let hanger = 0.8 * (fp.1.sak_v - m.f.ting[1].v);
     if s < TAG_AV { return Some((pa, luta, 0.)); }
@@ -197,7 +200,7 @@ fn kragen(m: &M, t: f64) -> Option<([f64; 2], f64, f64)> {
 /// ärmarna: grader uppåt som de vill till, vänster och höger i bild. En liten ansats nedåt först, sedan upp och en lugn vink
 fn armarna(m: &M, t: f64) -> [f64; 2] {
     let vink = |s: f64, a: f64, b: f64, fas: f64| stund(s, a, b, 0.45) * (62. + 15. * sv(s - a + fas, 1.15)) - 11. * puls(s, a - 0.25, a + 0.1);
-    let x = t - m.t0("2x"); let g = t - m.t0("g6"); let g8 = t - m.t0("g8"); let h = t - m.t0("h2");
+    let x = t - m.t0("2x") + X2; let g = t - m.t0("g6"); let g8 = t - m.t0("g8"); let h = t - m.t0("h2");
     if t < m.t0("f1") { [vink(x, 3.65, 6.1, 0.), vink(x, 4.75, 6.1, 0.35)] }
     else { [vink(h, 1.0, 5.8, 0.), vink(g, 2.9, 4.3, 0.35) + vink(g8, 0.4, 4.2, 0.35) + vink(h, 1.0, 5.8, 0.35)] }
 }
@@ -286,7 +289,7 @@ fn trojan_buren<'a>(m: &M, ctx: &FFramesContext<'a, '_>, t: f64, till: Mat, del:
     svgr!(<g transform={ms(plats)}><clipPath id={id}><path d={d} clip-rule="evenodd" /></clipPath><g clip-path={url}>{trojan(ctx, g)}</g></g>)
 }
 /// älgen håller tröjan i kragen, från fångsten till kastet
-fn i_handen(m: &M, t: f64) -> bool { t >= m.t0("2x") + FANGAR && t < m.t0("2g") + SLAPP - 1e-6 }
+fn i_handen(m: &M, t: f64) -> bool { t >= m.t0("2x") + FANGAR - X2 && t < m.t0("2g") + SLAPP - 1e-6 }
 
 // ---- i älgens rigg (som i s/) ----
 fn i_riggen<'a>(x: f64, inre: Svgr<'a>) -> Svgr<'a> {
@@ -298,7 +301,7 @@ fn figuren((f, p): &Fp) -> String {
     format!("translate({:.2} {:.2}) rotate({:.3} 512 {})", b.x, b.lyft - p.golv.first().copied().unwrap_or(0.), f.luta + b.luta + 2. * b.rikt, ella::FOTTER)
 }
 
-/// tutan vid munnen, med armen som håller i munstycket. vand: −1 bakfram (rullen mot mulen), 1 rätt. ut: hur långt remsan är utrullad, 0–1.
+/// tutan vid munnen, med armen som håller i munstycket. vand: −1 bak och fram (rullen mot mulen), 1 rätt. ut: hur långt remsan är utrullad, 0–1.
 /// at: −1 åt vänster i bild, 1 åt höger. v: vinkeln uppåt. ner: 0 vid munnen, 1 framför magen så att ansiktet syns. kind: runda kinder, 0–1
 #[allow(clippy::too_many_arguments)]
 fn tutan<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, vand: f64, ut: f64, at: f64, v: f64, ner: f64, kind: f64) -> Svgr<'a> {
@@ -350,6 +353,22 @@ fn pa_bordet(m: &M, t: f64, mal: [f64; 2]) -> Tyg {
 /// remsan rullar ut och in igen, tl från tutet
 fn remsan(tl: f64) -> f64 { e(tl, 0., 0.24) * (1. - e(tl, 0.75, 1.15)) }
 
+const ARM_UPP: f64 = 0.7;                 // s in i f1 då ärmen sticker upp ur väskan, och då hela tröjan kommer
+const TROJ_UPP: f64 = 5.35;
+const GISS_S: f64 = 1.35 * TROJ_S;        // tröjan lite större än i handen när bara en bit av den syns
+/// bara höger ärm: axeln i (x, y), hela tröjan vriden v grader och ärmen lyft så många grader. Resten av tröjan göms av kanten (bilden eller väskan)
+fn armen<'a>(ctx: &FFramesContext<'a, '_>, [x, y]: [f64; 2], v: f64, lyft: f64, mudd: f64) -> Svgr<'a> {
+    let plats = [flytt(x, y), vrid(v), skala(GISS_S, GISS_S), flytt(-624., -122.)].into_iter().fold(flytt(0., 0.), mul);
+    svgr!(<g filter="url(#boil-a)"><g transform={ms(plats)}>{trojan(ctx, Tyg { arm: [0., -lyft], mudd: [0., mudd], ..Tyg::default() })}</g></g>)
+}
+/// röken från tåget i kanten till vänster, före tåget: k är hur mycket det tuffar
+fn rok_i_kanten<'a>(t: f64, k: f64) -> Svgr<'a> {
+    if k <= 0.01 { return Svgr::empty(); }
+    // två varv: först alla kanter, sedan alla fyllningar, så att tussarna blir ett moln och inte ringar
+    let varv: Vec<Svgr<'a>> = [(5., "#CDBCE4"), (0., "#FFFFFF")].into_iter().flat_map(|(kant, farg)| (0..5).map(move |i| { let u = (t / 1.44 * 1.3 + i as f64 / 5.).fract();
+        svgr!(<circle cx={-40. + 230. * u} cy={700. - 210. * u + 14. * sv(u + 0.2 * i as f64, 1.)} r={((20. + 40. * u) * k * stund(u, 0., 1., 0.25) + kant).max(0.)} fill={farg} />) })).collect();
+    svgr!(<g>{varv}</g>)
+}
 /// ett blad som singlar ner och lägger sig: a när det kommer, landar 1,9 s senare
 fn blad<'a>(s: f64, a: f64, x0: f64, x1: f64, y1: f64, i: f64, bort: f64) -> Svgr<'a> {
     if s < a { return Svgr::empty(); }
@@ -439,12 +458,15 @@ impl T {
         let (x, fp, sak): Alg = match id {
             // bromsar, och hatten fortsätter. Tittar upp på den, knycker den rätt och vinkar
             "a1" => { if s < 2.6 { let (x, (f, mut p)) = springer(s, UTE_H, HEMMA, 2.6, 0.5, None, t); p.bas.luta += 6. * puls(s, 2.1, 2.75); (x, min((f, p), "overraskad", e(s, 2.35, 2.5)), None) }
-                else { let upp = stund(s, 2.55, 3.6, 0.15);
-                    let fp = ser(min(min(star_fp(0., [0., 0.], t), "overraskad", 1. - e(s, 3.4, 3.55)), "jatteglad", stund(s, 3.5, 5.2, 0.15)), [-3., -15.], upp);
-                    let (f, mut p) = vinka(fp, s - 3.9, stund(s, 3.9, 5.5, 0.3));
-                    p.bas.upp += 0.45 * upp; p.bas.strack += -0.05 * puls(s, 3.1, 3.4) + 0.05 * puls(s, 3.35, 3.7);
-                    // efter frågan: en stolt blick upp mot hatten, så att tofsen gungar
-                    let svar = stund(s, 6.5, 7.6, 0.2); let (f, mut p) = ser(min((f, p), "mallig", svar), [0., -14.], svar); p.bas.upp += 0.4 * svar; p.bas.luta += 2.5 * sv(s, 1.6) * svar;
+                else { let upp = stund(s, 2.55, 3.6, 0.15); let hej = stund(s, HEJ - 0.1, HEJ + 1.45, 0.15);
+                    let fp = ser(min(min(star_fp(0., [0., 0.], t), "overraskad", 1. - e(s, 3.4, 3.55)), "jatteglad", hej + stund(s, 8.75, 9.8, 0.15)), [-3., -15.], upp);
+                    // hälsar: ett litet huk, ett litet skutt och en stor vink
+                    let (f, mut p) = vinka(fp, s - HEJ, stund(s, HEJ, HEJ + 1.6, 0.25));
+                    p.bas.lyft -= 38. * puls(s, HEJ, HEJ + 0.5); p.bas.luta += 3. * sv(s - HEJ, 0.9) * stund(s, HEJ + 0.4, HEJ + 1.6, 0.3);
+                    p.bas.upp += 0.45 * upp; p.bas.strack += -0.05 * puls(s, 3.1, 3.4) + 0.05 * puls(s, 3.35, 3.7) - 0.05 * puls(s, HEJ - 0.25, HEJ + 0.05) - 0.04 * puls(s, HEJ + 0.45, HEJ + 0.85);
+                    // efter frågan: en stolt blick upp mot hatten, så att tofsen gungar, och ett fniss
+                    let svar = stund(s, 7.95, 8.9, 0.2); let (f, mut p) = ser(min((f, p), "mallig", svar), [0., -14.], svar); p.bas.upp += 0.4 * svar; p.bas.luta += 2.5 * sv(s, 1.6) * stund(s, 7.95, 9.6, 0.2);
+                    fniss(&mut p, s, stund(s, 8.8, 9.6, 0.2));
                     (HEMMA, (f, p), None) } }
             // tulpanen: luktar, nosen rycker, och atjo
             "1x" => {
@@ -462,7 +484,7 @@ impl T {
             }
             // tröjan på hornen
             "2c" => { let (x, fp) = if s < 2.0 { springer(s, UTE_V, HEMMA, 2.0, 0.45, None, t) } else { (HEMMA, star_fp(0., [0., 0.], t)) }; (x, min(fp, "jatteglad", 1.), None) }
-            "2x" => {
+            "2x" => { let s = s + X2;
                 let bl = lin(s, &[(4.1, 0.), (4.3, -1.), (4.95, -1.), (5.15, 1.), (5.8, 1.), (6.0, 0.)]); let upp = stund(s, 5.95, 6.75, 0.2);
                 let fp = star_fp(0.4 * bl - 0.3 * stund(s, 0., 1.2, 0.2), [-10. * stund(s, 0., 1.2, 0.2), -6. * stund(s, 0., 1.2, 0.2)], t);
                 let fp = min(min(min(min(fp, "jatteglad", 1. - e(s, 1.3, 1.5)), "mallig", stund(s, 2.0, 3.7, 0.15)), "overraskad", stund(s, 4.1, 6.3, 0.12)), "jatteglad", e(s, 6.3, 6.45));
@@ -499,6 +521,14 @@ impl T {
                 let (f, p) = vinka((f, p), s - 3.2, stund(s, 3.2, 5.2, 0.3));
                 (HEMMA, (f, p), har.then_some(&KAKA))
             }
+            // bara ärmen syns, älgen är utanför bild
+            "2y" => return Some(None),
+            // det tuffar någonstans: älgen lystrar och ser dit
+            "4q" => { let k = e(s, 0.55, 0.8); let (f, mut p) = ser(min(min(star_fp(-0.5 * k, [0., 0.], t), "overraskad", stund(s, 0.5, 1.4, 0.12)), "nyfiken", e(s, 1.4, 1.55)), [-14., 2.], k); p.bas.strack += 0.04 * puls(s, 0.5, 0.95); (HEMMA, (f, p), None) }
+            // vem vinkar ur väskan? Älgen ser på ärmen, hoppar till när tröjan kommer upp och fnissar
+            "f1" => { let k = e(s, ARM_UPP, ARM_UPP + 0.3); let lut = stund(s, 2.9, TROJ_UPP - 0.2, 0.4);
+                let fp = min(min(min(star_fp(-0.45, [0., 0.], t), "nyfiken", k * (1. - e(s, TROJ_UPP, TROJ_UPP + 0.1))), "overraskad", stund(s, TROJ_UPP, TROJ_UPP + 0.9, 0.12)), "jatteglad", e(s, TROJ_UPP + 0.9, TROJ_UPP + 1.05));
+                let (f, mut p) = ser(fp, [-14., 5.], 1.); p.bas.luta -= 5. * lut; p.bas.lyft -= 26. * puls(s, TROJ_UPP + 0.05, TROJ_UPP + 0.45); fniss(&mut p, s, stund(s, 7.0, 8.5, 0.2)); (HEMMA, (f, p), None) }
             // baklänges in, med blicken åt vänster
             "4b" => { if s < 0.7 { return Some(None); }
                 let bl = ([-14., 3.], 1.);
@@ -513,7 +543,7 @@ impl T {
                 p.bas.lyft -= 15. * sv(s - 2.9, 1.25).abs() * steg; p.bas.luta += 2.5 * steg; for i in 0..2 { p.bas.ben[i] += [9., -9.][i] * sv(s - 2.9, 1.25) * steg; }
                 fniss(&mut p, s, stund(s, 7.0, 8.4, 0.2)); (undan(s), (f, p), None)
             }
-            // tutan bakfram: helt säker på sin sak
+            // tutan bak och fram: helt säker på sin sak
             "5c" => { let (x, fp) = if s < 1.9 { let g = gang(s, UTE_H, BLAS_X, 1.9, 0.2, 0.5, 130., 1.); (g.0, g.3) } else { (BLAS_X, star_fp(0., [0., 0.], t)) };
                 let (f, mut p) = min(fp, "mallig", 1.); p.bas.gang = 0.; (x, blashand((f, p), 0), None) }
             "5x" => {
@@ -574,11 +604,11 @@ fn blashand((f, mut p): Fp, i: usize) -> Fp { p.bas.armar[i] = 53. - f.armar[i];
 /// blåser: rund mun och hopknipna ögon
 fn blaser((mut f, p): Fp, k: f64) -> Fp { if k > 0.5 { f.sov = 1.; f.glad = [0.; 2]; } (f, p) }
 
-/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
-const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-pa-kalas", "04-kritan-ritar-en-bokstav", "05-bokstaven-te", "06-bara-saker-pa-te-far-folja", "07-vad-letar-algen-efter", "08-en-tulpan", "09-prosit-algen", "10-borjar-tulpan-pa-te", "11-ja-tulpan-borjar-pa-te", "12-tulpanen-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-vem-ar-det-som-vinkar", "15-en-troja", "16-borjar-troja-pa-te", "17-ja-troja-borjar-ocksa-pa-te", "18-trojan-ligger-i-vaskan", "19-vad-ar-det-som-rullar", "20-en-kaka", "21-borjar-kaka-pa-te", "22-nej-kaka-borjar-pa-ka", "23-kakan-far-stanna-hemma", "24-vad-fattas-har", "25-vad-kommer-dar", "26-namen-taget-foljer-efter-algen", "27-ett-tag", "28-tag-borjar-pa-te", "29-taget-ligger-i-vaskan", "30-och-vad-fattas-har", "31-vad-gor-algen-nu", "32-men-den-ar-ju-bakfram", "33-sa-hogt-det-lat", "34-en-tuta", "35-tuta-borjar-pa-te", "36-tutan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-tulpan", "39-troja", "40-tag", "41-tuta", "43-alla-borjar-pa-te", "44-vaskan-ar-full", "45-oj-vaskan-aker-ivag", "46-nu-springer-algen-till-kalaset", "47-framme", "48-men-bordet-ar-tomt", "49-kakan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-te", "51-hmm", "52-vad-blir-det", "53-en-tarta", "54-tarta-borjar-pa-te", "55-tack-kritan", "56-vem-ar-det-som-fyller-ar", "57-ar-det-algen", "58-det-ar-te", "59-grattis-te", "38-tulpan", "39-troja", "40-tag", "60-och-en-tuta", "61-nu-ar-det-kalas", "62-bokstaven-te", "38-tulpan", "39-troja", "40-tag", "41-tuta", "42-tarta", "43-alla-borjar-pa-te", "63-hej-da-algen", "64-hej-da-te"];
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan).
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-pa-kalas", "04-kritan-ritar-en-bokstav", "05-bokstaven-te", "06-bara-saker-pa-te-far-folja", "07-vad-letar-algen-efter", "08-en-tulpan", "09-prosit-algen", "10-borjar-tulpan-pa-te", "11-ja-tulpan-borjar-pa-te", "12-tulpanen-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-vem-ar-det-som-vinkar", "15-en-troja", "17-ja-troja-borjar-ocksa-pa-te", "18-trojan-ligger-i-vaskan", "19-vad-ar-det-som-rullar", "20-en-kaka", "21-borjar-kaka-pa-te", "22-nej-kaka-borjar-pa-ka", "23-kakan-far-stanna-hemma", "25-vad-kommer-dar", "26-namen-taget-foljer-efter-algen", "27-ett-tag", "29-taget-ligger-i-vaskan", "24-vad-fattas-har", "31-vad-gor-algen-nu", "32-men-den-ar-ju-bak-och-fram", "33-sa-hogt-det-lat", "34-en-tuta", "36-tutan-ligger-i-vaskan", "14-vem-ar-det-som-vinkar", "15-en-troja", "44-vaskan-ar-full", "45-oj-vaskan-aker-ivag", "46-nu-springer-algen-till-kalaset", "47-framme", "48-men-bordet-ar-tomt", "49-kakan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-te", "51-hmm", "52-vad-blir-det", "53-en-tarta", "54-tarta-borjar-pa-te", "55-tack-kritan", "56-vem-ar-det-som-fyller-ar", "57-ar-det-algen", "58-det-ar-te", "59-grattis-te", "38-tulpan", "39-troja", "40-tag", "60-och-en-tuta", "61-nu-ar-det-kalas", "62-bokstaven-te", "38-tulpan", "39-troja", "40-tag", "41-tuta", "42-tarta", "43-alla-borjar-pa-te", "63-hej-da-algen", "64-hej-da-te"];
 
 /// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
-const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("3a", 0.3, "alg-hmm/alg-hmm-2", 1.00), ("3g", 2.4, "alg-hmpf/alg-hmpf-2", 0.69), ("4i", 0.5, "alg-hihi/alg-hihi-3", 1.76)];
+const ALG: &[(&str, f64, &str, f64)] = &[("a1", HEJ + 0.05, "alg-hej/alg-hej-1", 0.62), ("a1", 8.3, "alg-hihi/alg-hihi-1", 1.12), ("a4", 3.1, "alg-aha/alg-aha-1", 0.77), ("1a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("2i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("3a", 0.3, "alg-hmm/alg-hmm-2", 1.00), ("3g", 2.4, "alg-hmpf/alg-hmpf-2", 0.69), ("4q", 0.65, "alg-oj/alg-oj-2", 0.94), ("4i", 0.5, "alg-hihi/alg-hihi-3", 1.76), ("f1", 7.15, "alg-hihi/alg-hihi-1", 1.12), ("h2", 1.72, "alg-hej/alg-hej-1", 0.62)];
 
 impl Bokstav for T {
     fn film(&self) -> Film { FILM }
@@ -592,7 +622,7 @@ impl Bokstav for T {
     fn small(&self, m: &M) -> Vec<f64> { [("3x", 1.5), ("5x", TUT + 0.24)].map(|(id, s)| m.t0(id) + s).to_vec() }
     fn toner(&self, m: &M) -> Vec<(f64, u8, bool)> { let [a, b, c, _] = t_toner(m); vec![(a, 1, false), (b, 1, false), (c, 1, false)] }      // hej då-tonen är motorns
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
-        match id { "1x" => Some([HEMMA, 500., 1.42]), "2x" => Some([HEMMA, 484., 1.34]), "2d" => Some([1045., 560., 2.0]), "5x" => Some([1130., 520., 1.25]), "g5b" => Some([T_X, 420., 2.0]), "g7" => Some([1155., 520., 1.14]), "g7b" => Some([T_X, 430., 2.0]), _ => None }
+        match id { "1x" => Some([HEMMA, 500., 1.42]), "2x" => Some([HEMMA, 484., 1.34]), "2y" => Some([490., 610., 1.6]), "f1" => Some([850., 590., 1.32]), "2d" => Some([1045., 560., 2.0]), "5x" => Some([1130., 520., 1.25]), "g5b" => Some([T_X, 420., 2.0]), "g7" => Some([1155., 520., 1.14]), "g7b" => Some([T_X, 430., 2.0]), _ => None }
     }
     fn market(&self, m: &M, t: f64, id: &str, s: f64) -> Min {
         // på kalaset är märket ute ur hörnet: motorns eget göms ovanför bilden, kommer ner till arket (h1) och åker upp igen
@@ -602,7 +632,7 @@ impl Bokstav for T {
         let landat: f64 = [1, 2, 4, 5].iter().map(|&i| stund(t - m.landar(i), 0.1, 1.0, 0.2)).sum();
         let vantar = if id == "g5" { e(s, 1.0, 6.4) } else { 0. };      // det är ju jag!
         let kalas = if id == "f3" { 30. * puls(s, 1.5, 1.9) + 20. * puls(s, 1.95, 2.3) } else { 0. };
-        Min { hopp: kalas + 26. * sv(s, 1.1).abs() * vantar + 14. * sv(t, 2.2).abs() * landat, vick: (6. * landat + 15. * vantar) * sv(t, 1.9), blick: match id { "5b" => Some(sv(s, 0.45)), "3b" => Some(0.9), "f2" => Some(kl(-1., 1., (T::vaskan_x(self, m, t) - 300.) / 900.)), "g5" => Some(0.6), _ => None }, ..Min::default() }
+        Min { hopp: kalas + 26. * sv(s, 1.1).abs() * vantar + 14. * sv(t, 2.2).abs() * landat, vick: (6. * landat + 15. * vantar) * sv(t, 1.9), blick: match id { "5b" => Some(sv(s, 0.45)), "2y" => Some(-0.5), "4q" | "4b" => Some(-0.9), "3b" => Some(0.9), "f2" => Some(kl(-1., 1., (T::vaskan_x(self, m, t) - 300.) / 900.)), "g5" => Some(0.6), _ => None }, ..Min::default() }
     }
     fn pa_market<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
         // i helbilden sitter hatten på sidan, så att tårtan och ordet får plats ovanför
@@ -629,7 +659,7 @@ impl Bokstav for T {
         let i_luften = m.slag_vid(t).0.id == "2g" && t >= m.t0("2g") + SLAPP;
         let (false, Some(([kx, ky], ..)), Some((x, fp, _))) = (i_luften, kragen(m, t), m.algen(t)) else { return hatt };
         let till = invers(huvud_hand(x, &fp).0); let lyft = pkt(till, [kx, ky])[1] - 101.;
-        let tofsen = (t < m.t0("2x") + FANGAR && lyft > -40.).then(|| svgr!(<g><clipPath id="tofs"><path transform={format!("translate(0 {:.2})", lyft + 4.)} d="M481 92 C483 107 496 119 512 119 C528 119 541 107 543 92 L562 84 V-90 H462 V84Z" /></clipPath><g clip-path="url(#tofs)" transform="translate(0 -4)">{hatt.clone()}</g></g>));
+        let tofsen = (t < m.t0("2x") + FANGAR - X2 && lyft > -40.).then(|| svgr!(<g><clipPath id="tofs"><path transform={format!("translate(0 {:.2})", lyft + 4.)} d="M481 92 C483 107 496 119 512 119 C528 119 541 107 543 92 L562 84 V-90 H462 V84Z" /></clipPath><g clip-path="url(#tofs)" transform="translate(0 -4)">{hatt.clone()}</g></g>));
         svgr!(<g>{hatt}{trojan_buren(m, ctx, t, till, i_handen(m, t).then_some(HALS))}{tofsen}</g>)
     }
 
@@ -640,11 +670,22 @@ impl Bokstav for T {
         let bort = 3400. * kl(0., 1., (t - m.t0("2a") - 0.5) / 1.6).powi(2);      // älgen springer ut åt vänster, och bladen far med
         if b > 0. && t < m.t0("2b") { l.bak.push(blad(b, 0.6, 2050., 1560., GOLVKANT + 40., 0., bort)); l.fram.push(blad(b, 1.1, 2050., 1700., MARK + 80., 1., bort)); }
         // det som redan ligger i väskan syns över kanten, och trycks ner när locket stängs
-        let ner = 110. * e(t - m.t0("f2"), 0.9, 1.2);
-        if ner < 109. { l.i_vaskan.push(i_vaskan([1, 0, 2, 3].into_iter().filter(|&i| t >= m.t0(["1i", "2i", "4i", "5i"][i])).map(|i| topp(ctx, i, VX, ner)).collect())); }
+        // i f1 duckar de, och kommer upp igen när tröjan gör det
+        let f1 = t - m.t0("f1"); let ner = 110. * e(t - m.t0("f2"), 0.9, 1.2) + if id == "f1" { 110. * e(f1, 0.1, 0.45) * (1. - e(f1, TROJ_UPP + 0.05, TROJ_UPP + 0.45)) } else { 0. };
+        if ner < 109. { l.i_vaskan.push(i_vaskan([1, 0, 2, 3].into_iter().filter(|&i| t >= m.t0(["1i", "2i", "4i", "5i"][i]) && !(id == "f1" && i == 1 && f1 > 0.45)).map(|i| topp(ctx, i, VX, ner)).collect())); }
         if i_handen(m, t) { l.fram.push(svgr!(<g filter="url(#boil-a)">{trojan_buren(m, ctx, t, flytt(0., 0.), Some(FRAM))}</g>)); }
         match id {
             "2g" if s >= SLAPP - 1e-6 => { let tr = svgr!(<g filter="url(#boil-a)">{trojan_buren(m, ctx, t, flytt(0., 0.), None)}</g>); if s < SLAPP + 0.5 * FLYG { l.fram.push(tr); } else { l.i_vaskan.push(tr); } }
+            // ärmen in i kanten till vänster, vinkar, drar sig undan en bit, vinkar igen, och försvinner
+            "2y" => { let inne = e(s, 0.3, 0.7) * (1. - 0.45 * stund(s, 2.7, 3.3, 0.2)) * (1. - e(s, 5.0, 5.35)); let vink = stund(s, 0.6, 2.8, 0.25) + stund(s, 3.1, 5.1, 0.25);
+                l.fram.push(armen(ctx, [mix(-340., -126., inne), 660.], 5., 69. + 17. * sv(s, 1.15) * vink, 12. * sv(s - 0.16, 1.15) * vink)); }
+            "4b" => l.fram.push(rok_i_kanten(t, stund(s, 2.4, 3.6, 0.3) + stund(s, 4.2, 6.6, 0.4))),
+            "f1" => { const K: f64 = 768.;      // väskans framkant
+                let arm = stund(s, ARM_UPP, TROJ_UPP - 0.05, 0.3); let vink = stund(s, ARM_UPP + 0.2, 2.7, 0.25) + stund(s, 3.2, TROJ_UPP - 0.2, 0.25);
+                if arm > 0. { l.i_vaskan.push(i_vaskan(vec![armen(ctx, [VX + 10., mix(K + 190., K + 26., arm)], -66., 74. + 17. * sv(s, 1.15) * vink, 12. * sv(s - 0.16, 1.15) * vink)])); }
+                let upp = e(s, TROJ_UPP, TROJ_UPP + 0.35) * (1. - 0.75 * e(s, 8.05, 8.45)) ; if s >= TROJ_UPP { let v = stund(s, TROJ_UPP + 0.3, 8.1, 0.3); let g = |fas: f64| 60. * v + 15. * sv(s + fas, 1.15) * v;
+                    let plats = [flytt(VX + 10., mix(K + 30., K - 190., upp) - 14. * puls(s, TROJ_UPP + 0.3, TROJ_UPP + 0.6)), vrid(3. * sv(s, 0.6) * v), skala(GISS_S, GISS_S), flytt(-450., -14.)].into_iter().fold(flytt(0., 0.), mul);
+                    l.i_vaskan.push(i_vaskan(vec![svgr!(<g filter="url(#boil-a)"><g transform={ms(plats)}>{trojan(ctx, Tyg { arm: [g(0.), -g(0.35)], ..Tyg::default() })}</g></g>)])); } }
             "3x" => if let Some(k) = kakan(s) { l.fram.push(kakbild(m, ctx, k)); },
             "3g" if s >= 1.25 => { let u = kl(0., 1., (s - 1.25) / 0.45); let x = knuffad(s); let y = mix(m.f.ting[2].slapp[1] + KAKA_R, FOT, u * u) - 26. * bage(s, 1.7, 1.95);
                 l.fram.push(kakbild(m, ctx, [x, y, ((x - 985.) / KAKA_R).to_degrees() + m.f.ting[2].v * (1. - u), 1., 0.])); }
@@ -712,18 +753,22 @@ impl Bokstav for T {
         let mut l = vec![];
         // hatten: bromsen, knycken
         l.extend([fx("hopp-mjuk-1", at("a1", 2.3), 0.5), fx("pop-2", at("a1", 2.8), 0.5), fx("pop-1", at("a1", 3.6), 0.5)]);
+        l.push(fx("hopp-mjuk-1", at("a1", HEJ + 0.05), 0.35));
         // tulpanen
         l.extend([matta("effekter/fagelkvitter/fagelkvitter-1-stark.m4a", at("1a", 1.8), at("1c", 0.4), 0.10, 0.5, 0.5), kort("prassel-buske/prassel-buske-1.m4a", at("1b", 0.2), 0.5, 1.4), fx("sax-klipp-1", at("1b", 1.9), 0.5)]);
         l.extend([fx("nos-1", at("1x", 0.35), 0.5), fx("nos-1", at("1x", 1.6), 0.35), fx("nysning-1", at("1x", ATJO - 0.45), 0.6), fx("pop-2", at("1x", ATJO + 0.55), 0.5), fx("pop-1", at("1x", 5.25), 0.45)]);
         // tröjan
         l.extend([fx("garderob-knarr-1", at("2b", 0.1), 0.45), fx("galgar-1", at("2b", 1.3), 0.4), kort("flagg-fladder/flagg-fladder-1.m4a", at("2b", 2.2), 0.35, 1.0)]);
-        l.extend([3.8, 4.9, 5.7].map(|s| kort("flagg-fladder/flagg-fladder-1.m4a", at("2x", s), 0.3, 0.7))); l.push(fx("fniss-4", at("2x", 6.4), 0.6));
+        l.extend([3.8, 4.9, 5.7].map(|s| kort("flagg-fladder/flagg-fladder-1.m4a", at("2x", s - X2), 0.3, 0.7))); l.push(fx("fniss-4", at("2x", 6.4 - X2), 0.6));
+        // ärmen i kanten, och ur väskan
+        l.extend([("2y", 0.7), ("2y", 3.2), ("f1", 0.9), ("f1", 3.3), ("f1", 5.7)].map(|(id, s)| kort("flagg-fladder/flagg-fladder-1.m4a", at(id, s), 0.3, 1.1)));
+        l.extend([fx("pop-2", at("2y", 0.4), 0.4), fx("pop-2", at("f1", ARM_UPP + 0.05), 0.4), fx("boing-2", at("f1", TROJ_UPP), 0.45)]);
         // kakan
         l.extend([matta("effekter/rull/rull-1.m4a", at("3b", 0.2), at("3x", 1.5), 0.5, 1.6, 0.05), fx("dunk-1", at("3x", 1.5), 0.7), kort("rull/rull-1.m4a", at("3x", 1.55), 0.3, 1.0)]);
         l.extend([(2.95, 0.4), (3.45, 0.36), (3.8, 0.32), (4.05, 0.28), (4.25, 0.24), (4.42, 0.2)].map(|(s, v)| fx("dunk-1", at("3x", s), v))); l.push(fx("duns-3", at("3x", FLOPP), 0.7)); l.push(fx("puff-2", at("3x", 5.55), 0.45));
         l.extend([fx("duns-2", at("3g", 1.7), 0.6), kort("rull/rull-1.m4a", at("3g", KNUFF), 0.45, 2.0)]);
         // tåget
-        l.extend([tuff(at("4a", 1.9), at("4x", 2.3), 0.4), fx("leksakstut-4", at("4x", 2.35), 0.5), tuff(at("4x", 3.35), at("4x", 4.15), 0.4), tuff(at("4x", 6.45), at("4x", 6.9), 0.4), fx("leksakstut-4", at("4x", 6.95), 0.5), fx("fniss-6", at("4x", 7.1), 0.6)]);
+        l.extend([tuff(at("4q", 0.2), at("4q", 1.9), 0.2), tuff(at("4a", 1.9), at("4b", 1.3), 0.25), tuff(at("4b", 2.4), at("4b", 3.8), 0.3), tuff(at("4b", 4.2), at("4x", 2.3), 0.4), fx("leksakstut-4", at("4x", 2.35), 0.5), tuff(at("4x", 3.35), at("4x", 4.15), 0.4), tuff(at("4x", 6.45), at("4x", 6.9), 0.4), fx("leksakstut-4", at("4x", 6.95), 0.5), fx("fniss-6", at("4x", 7.1), 0.6)]);
         // tutan
         l.extend([fx("puff-2", at("5b", 1.1), 0.25), fx("puff-3", at("5b", 2.2), 0.3), fx("gasp-1", at("5x", 0.3), 0.5), fx("puff-3", at("5x", PFFF), 0.9), fx("swoosh-3", at("5x", VAND), 0.35), fx("gasp-2", at("5x", TUT - 0.7), 0.5)]);
         l.extend([fx("kalastuta-1", at("5x", TUT), 0.5), fx("papperstuta-rulle-1", at("5x", TUT), 0.3), fx("pop-3", at("5x", TUT + 0.24), 0.6), fx("fniss-5", at("5x", 8.0), 0.6), fx("pop-1", at("5x", 9.35), 0.4)]);

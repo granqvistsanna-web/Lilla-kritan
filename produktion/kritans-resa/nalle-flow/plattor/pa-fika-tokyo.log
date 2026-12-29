@@ -1,20 +1,20 @@
 stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
-rendering 2473 frames
+rendering 2641 frames
 stoppet före: djurets högerkant i fönstret vid start -567 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -649 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1518 (ska vara < 0)
-frames 248/2473 (10%) 5.3s
-frames 495/2473 (20%) 8.5s
-frames 742/2473 (30%) 11.5s
+frames 265/2641 (10%) 6.4s
+frames 529/2641 (20%) 10.1s
+frames 793/2641 (30%) 13.9s
+frames 1057/2641 (40%) 16.9s
+frames 1321/2641 (50%) 20.7s
+frames 1585/2641 (60%) 24.5s
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 990/2473 (40%) 14.3s
-frames 1237/2473 (50%) 17.2s
-frames 1484/2473 (60%) 20.3s
-frames 1732/2473 (70%) 22.6s
-frames 1979/2473 (80%) 24.9s
-frames 2226/2473 (90%) 26.8s
-frames 2473/2473 (100%) 29.7s
-wrote film/tokyo-fika-tokyo-snabb.mp4 in 30.1s
-film/tokyo-fika-tokyo-snabb.mp4 frames 0..2473 (0.00s..82.43s) 960x540 in 30.1s
+frames 1849/2641 (70%) 27.8s
+frames 2113/2641 (80%) 31.2s
+frames 2377/2641 (90%) 34.4s
+frames 2641/2641 (100%) 37.7s
+wrote film/tokyo-fika-tokyo-snabb.mp4 in 39.2s
+film/tokyo-fika-tokyo-snabb.mp4 frames 0..2641 (0.00s..88.03s) 960x540 in 39.2s

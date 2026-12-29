@@ -7,6 +7,12 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 
 **28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Leran har fått stenar, en grästuva och bubblor, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Renderat 28/12 med Malins röst, teckningen och bilden stämmer överens.
 
+## LÄGE 2026-12-29, Sannas tio noter
+
+Allt som Sanna skrev på feedbacksidan 29/12 är inbyggt: träden står på sand i vägen in, strutsens knän har ingen skarv, den har ett nytt läte och springer bredvid bussen (står därför vänd åt höger), närbilderna där nallen skakar och kliar sig är borta, nallen säger wow åt noshörningen och gäspar efter krokodilen, en motorbåt åker förbi i fikapausen och kritan ritar en motorbåt i stället för ön. Bilderna byggs av `lager/klipp-2912.py`, ljuden av `ljud-2912.py`. Raderna 14, 23, 37, 38 och 56 är nya, 08 är borttagen.
+
+Förhandsvisningen är 4:59, −14,3 LUFS, QA utan anmärkningar, och ligger under Att granska. Ingen människa har lyssnat än.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5.02, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-110-forhandsvisning.mp4`, halv storlek). Pilen dyker inte upp längre: den står på samma plats bakom bussen, i fönstret när kameran glider in och när bussen börjar rulla. Bara vägen in är ändrad. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -33,10 +39,10 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på vägen längs floden) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | strutsen, noshörningen, krokodilen, flodhästen |
-| **Fikapausens saker (3)** | leran (hur det känns), vassen (vad som växer), den lilla ön (var djuren är) |
+| **Fikapausens saker (3)** | leran (hur det känns), vassen (vad som växer), motorbåten (vad som åker på floden) |
 | **Stora ögonblicket** | flodhästens bubbla blir jättestor, svävar till rutan och spricker |
 | **Kärna** | Vid floden är inte allt vad det ser ut att vara: stocken blinkar och bubblan bara växer |
-| **Barnet övar på** | fyra djur, tre nya ord (lera, vass, ö), att härma (skaka, klia, blunda) |
+| **Barnet övar på** | fyra djur, tre nya ord (lera, vass, motorbåt) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi A, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Längd** | ca 4:30–4:45, uppskattad från 104, 106 och 108. Räknas ur rösten när den är inspelad |
@@ -77,9 +83,8 @@ Planeten, bussen landar, kritan ritar vägen, **ett knippe hög vass** poppar p�
 | strutsen poppar | 06 *En struts!* | `pop`, strutsen |
 | klipp: närbild på de långa benen, som trampar på stället. Klipp tillbaka till helbild | 06b *Strutsen har långa ben. Den springer fort!* | |
 | **strutsen skakar på kroppen**, tofsen vippar och två fjädrar dalar | 0,6 s in: 07 *Strutsen skakar på fjädrarna.* | fjäderprassel |
-| klipp: närbild på nallen, som gungar i sidled i snabbare takt | 08 *Nallen skakar också!* | `nalle-fniss` |
-| klipp: helbild. Strutsen nickar | 09 *Hej då, strutsen!* | `nalle-hejda` |
-| tut, landskapet glider | 10 *Vi åker vidare!* | `leksakstut-2` |
+| strutsen nickar | 09 *Hej då, strutsen!* | `nalle-hejda` |
+| tut. **Strutsen springer bredvid bussen** och sedan ifrån den, ut till höger | 10 *Vi åker vidare!* | `leksakstut-2`, `struts-steg` |
 
 ### Stopp 2, noshörningen, `rost-2`
 
@@ -91,8 +96,8 @@ Planeten, bussen landar, kritan ritar vägen, **ett knippe hög vass** poppar p�
 | noshörningen poppar | 12 *En noshörning!* | `pop`, noshörningen |
 | klipp: närbild på de två hornen, som vickar. Klipp tillbaka till helbild | 12b *Den har två horn, ett stort och ett litet.* | |
 | **noshörningen backar ett litet steg och kliar rumpan mot trädet**, fram och tillbaka. Kronan vajar och tre löv dalar | 0,6 s in: 13 *Noshörningen kliar sig mot trädet.* | mjukt skrap, `prassel-lov` |
-| klipp: närbild på nallen, som kliar sig på magen i samma takt | 14 *Nallen kliar sig på magen!* | `nalle-fniss` |
-| klipp: helbild. Ett löv landar på noshörningens nos, den nickar och lövet trillar av | 15 *Hej då, noshörningen!* | `nalle-hejda` |
+| nallen blir häpen i helbilden, sedan Malin | 14 *Ja, den är jättestor! Ett av de största djuren på land.* | `nalle-wow-1` |
+| ett löv landar på noshörningens nos, den nickar och lövet trillar av | 15 *Hej då, noshörningen!* | `nalle-hejda` |
 | tut, landskapet glider | 16 *Bussen rullar igen!* | `leksakstut-2` |
 
 ### Stopp 3, krokodilen, `rost-4`
@@ -108,7 +113,7 @@ En liten ö och en lerpöl glider förbi före stoppet utan att Malin säger vad
 | krokodilen poppar | 20 *En krokodil!* | `pop`, mjukt brum |
 | **krokodilen går lugnt upp på stranden och lägger sig** | när magen landat: 21 *Krokodilen lägger sig i solen.* | `plask` (litet) |
 | ögat sluts, svansspetsen lägger sig till ro | 22 *Nu blundar krokodilen.* | |
-| klipp: närbild på nallen, som blundar och ler i det gula ljuset. Paus 1 s | 23 *Nallen blundar också!* | `nalle-nojd` |
+| klipp: närbild på nallen, som gäspar | 23 *Blev du också trött, nallen?* | `nalle-gasp-3` |
 | klipp: helbild. Krokodilen öppnar ett öga och blinkar | 24 *Hej då, krokodilen!* | `nalle-hejda` |
 | tut, landskapet glider | 25 *Då åker vi lite till!* | `leksakstut-2` |
 
@@ -118,7 +123,7 @@ Krokodilen har alltid stängd mun och inga tänder. Den är sömnig, aldrig smyg
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| bussen stannar, nallen vänder sig mot oss | 26 *Nu tar bussen en paus.* | bussen tystnar |
+| bussen stannar, **en orange motorbåt åker förbi på floden** (nämns inte), nallen vänder sig mot oss | 26 *Nu tar bussen en paus.* | bussen tystnar, `bat-forbi-1` svagt |
 | | 27 *Vill du fika och lära dig mer om floden, nallen?* | |
 | nallen blir glad och svarar | 28 *Ja, vad kul!* | `nalle-glad-1` |
 | nallen dricker ur den gula muggen | 28b *Mm! Nallen dricker varm mjölk.* | `slurp-5` |
@@ -129,9 +134,9 @@ Krokodilen har alltid stängd mun och inga tänder. Den är sömnig, aldrig smyg
 | mjukt färgbyte: **ljusblå rullgardin**, kritan ritar vassen, gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar` |
 | vassen fylls i | 34 *Vass!* | `pling`, `pop` |
 | vatten stiger runt stråna och vassen vajar. Nallen tittar upp mot topparna | 35 *Vassen växer i vattnet.* | `prassel-gras` |
-| mjukt färgbyte: **lila rullgardin** (inte gul, då syns inte den gula konturen), kritan ritar ön, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar` |
-| ön fylls i | 37 *En liten ö!* | `pling`, `pop` |
-| den lilla krokodilen kryper upp på ön, lägger sig och blundar | 38 *Här vilar krokodilen.* | `plask` (lågt) |
+| mjukt färgbyte: **lila rullgardin** (inte gul, då syns inte den gula konturen), kritan ritar motorbåten, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar` |
+| båten fylls i | 37 *En motorbåt!* | `pling`, `pop` |
+| vattnet stiger, båten guppar och kör, motorn puttrar små puffar | 38 *Motorn låter putt, putt, putt!* | `bat-motor-1` |
 | | 40 *Tack, kritan!* | |
 | rullgardinen upp, bussen kör | 41 *Nu åker vi!* | `leksakstut-2` |
 
@@ -168,7 +173,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | flodhästen i vattnet | 53 *Flodhästen.* | `blubb-4` |
 | lerpölen vid vägen | 54 *Leran.* | `glimt` |
 | vassen i vattenkanten | 55 *Vassen.* | `glimt` |
-| ön ute i floden | 56 *Och den lilla ön.* | `glimt` |
+| motorbåten ute på floden | 56 *Och motorbåten.* | `bat-motor-1` |
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -184,18 +189,18 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocket i en tagning, dela vid pauserna. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Lyssna särskilt på *vass* (får inte låta som *vas*), *ö* och *ön*.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocket i en tagning, dela vid pauserna. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Lyssna särskilt på *vass* (får inte låta som *vas*). Rad 14, 23, 37, 38 och 56 är från en sjätte tagning 29/12 (`tagning-6-2912.mp3`).
 
 ## Ljud
 
 - **Finns:** `blubb-3` och `-4` (CC0, använd inte `-1` och `-2`), `plopp-1`, `plask`, `lera`, `prassel-gras`, `prassel-lov`, `gissa-flodhast-1` och alla nalleljud.
+- **Nya 29/12** (ElevenLabs Sound Effects, byggda med `ljud-2912.py`): `struts-hoo` (ersätter `struts-bo`), `struts-steg`, `bat-motor` och `bat-forbi`.
 - **Nya 24/12** (CC0, Freesound, byggda med `djurljud.py`, källorna i `assets/ljud/effekter/README.md`): `struts-bo` (en sänkt duva och en riktig emu, ingen mjuk strutsinspelning fanns), `noshorning-puff`, `krokodil-brum` (ett sänkt kattspinn), `fjader-prassel` och `skrap-bark`.
 
 ## Öppet
 
 1. **Leran** behålls: teckningen går att läsa i stillbilderna 24/12. Säger Sanna annat byts den mot en näckros: *"En näckros! Näckrosen flyter på vattnet."*
-2. **Strutsens skak** härmas med klippet `gungar` i 2,2 gångers takt plus en liten huttring i kod. Titta i filmen om det ser ut som att skaka.
-3. **Shorten:** stopp 4, den stora bubblan (förslag).
+2. **Shorten:** stopp 4, den stora bubblan (förslag).
 
 ## När Malins röst kommer
 

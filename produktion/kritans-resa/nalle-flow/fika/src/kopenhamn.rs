@@ -1,4 +1,4 @@
-//! Köpenhamns saker (126, PLATS=kopenhamn): wienerbrödet som smular, prästkragen som får en kompis, och väderkvarnen med vingarna som snurrar.
+//! Köpenhamns saker (126, PLATS=kopenhamn): wienerbrödet som smular, prästkragen som får en kompis och besök av ett bi, och väderkvarnen med vingarna som snurrar.
 //! Repliker: avsnitt/126-bussen-till-kopenhamn/rost-3-fika.txt. Längderna: ../../stopp/src/kopenhamn_rader.rs. Bilderna: ../../stopp/klipp-kopenhamn.py.
 use crate::{bump, mjuk, Liv, Sak};
 use fframes::{FFramesContext, Svgr};
@@ -9,7 +9,7 @@ use std::f64::consts::{PI, TAU};
 pub const LANGD: [f64; 3] = [R24, R25, R39];
 pub const SAKER: [Sak; 3] = [
     Sak { bild: "kopenhamn-wiener-fika.png", kontur: include_str!("../data/form-kopenhamn-wiener-kontur.json"), wh: WIENER_WH, s: 800. / WIENER_WH[0], mitt: [1225., 495.],
-        botten: "#3FB6AC", platta: "#66CBC2", plr: [570., 400.], linje: "hsl(22 60% 24%)", rit: 6.2, vanta: [420., -290.], liv: Liv::Smulor, fraga: R29, namn: R30, fakta: R31 },
+        botten: "#3FB6AC", platta: "#66CBC2", plr: [570., 400.], linje: "hsl(22 60% 24%)", rit: 6.8, vanta: [420., -290.], liv: Liv::Smulor, fraga: R29, namn: R30, fakta: R31 },
     Sak { bild: "kopenhamn-krage-fika.png", kontur: include_str!("../data/form-kopenhamn-krage-kontur.json"), wh: KRAGE_WH, s: 730. / KRAGE_WH[1], mitt: [1250., 505.],
         botten: "#A78BD9", platta: "#BCA5E6", plr: [560., 410.], linje: "hsl(110 35% 20%)", rit: 6.2, vanta: [400., -200.], liv: Liv::Krage, fraga: R32, namn: R33, fakta: R34 },
     Sak { bild: "kopenhamn-kvarn-fika.png", kontur: include_str!("../data/form-kopenhamn-kvarn-kontur.json"), wh: KVARN_WH, s: 790. / KVARN_WH[1], mitt: [1225., 498.],
@@ -37,7 +37,17 @@ pub fn kompis<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let blom = if u <= 0. { Svgr::empty() } else { liten(KRAGE_LITEN, x, y, 455., &format!("skewX({:.2}) scale({:.3} {v:.3})", vaj(u) * 1.2, 0.35 + 0.65 * v), ctx) }; let g = mjuk((t - liv) / 0.4);
     fframes::svgr!(<g>{blom}{if g > 0. { liten(TUVA, x, y + 12., 92. * g, "", ctx) } else { Svgr::empty() }}</g>)
 }
-pub fn gras<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let k = &SAKER[1]; let g = mjuk((t - liv) / 0.4); if g <= 0. { return Svgr::empty(); } liten(TUVA, k.mitt[0] + 12., k.mitt[1] + 0.5 * k.s * k.wh[1] + 14., 104. * g, "", ctx) }
+pub fn gras<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let k = &SAKER[1]; let g = mjuk((t - liv) / 0.4); if g <= 0. { return Svgr::empty(); } let tuva = liten(TUVA, k.mitt[0] + 12., k.mitt[1] + 0.5 * k.s * k.wh[1] + 14., 104. * g, "", ctx); fframes::svgr!(<g>{tuva}{biet(t - liv - BIET[0], ctx)}</g>) }
+/// biet flyger förbi framför prästkragarna, från nallen och ut till höger: (när efter `liv`, hur länge). Malin nämner det inte (Sanna 29/12: "add a bee flyger förbi")
+pub const BIET: [f64; 2] = [1.1, 4.3];
+fn biet<'a>(u: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let p = u / BIET[1]; if !(0. ..1.).contains(&p) { return Svgr::empty(); }
+    let y = |p: f64| 385. - 130. * p + 62. * (TAU * 1.5 * p).sin(); let x = 470. + 1590. * p; let lut = ((y(p + 0.02) - y(p - 0.02)) / (0.04 * 1590.)).atan().to_degrees() * 0.6;
+    // bildernas egen yta är 1152 × 864: vingarna slår runt sina fästen, ansiktet ritas här (gissa-siluett/matt.json)
+    let del = |(fil, _): Bild, g: f64, [vx, vy]: [f64; 2]| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("rotate({g:.1} {vx} {vy})")} x="0" y="0" width="1152" height="864" preserveAspectRatio="none" />)); let slag = 15. * (TAU * 6.4 * u).sin();
+    fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) rotate({lut:.2}) scale(0.25) translate(-576 -432)", y(p))}>{del(BI_VINGE2, -slag, [672., 372.])}{del(BI_KROPP, 0., [0., 0.])}{del(BI_VINGE1, slag, [585., 345.])}
+        <circle cx="842" cy="462" r="25" fill="#FFFDF7" /><circle cx="846" cy="463" r="16" fill="#2B1D1D" /><circle cx="840" cy="456" r="5" fill="#FFFFFF" /><ellipse cx="800" cy="552" rx="26" ry="17" fill="#D9705F" opacity="0.8" /><path d="M838 538 Q862 562 884 536" fill="none" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round" /></g>)
+}
 /// vingarna börjar snurra så här långt före Malins 37
 pub const SNURRAR: f64 = 0.9;
 /// väderkvarnen i två lager efter `liv`, på samma plats som bilden: vingarna kommer mjukt i gång i vinden och snurrar lugnt, ett varv på 9 s

@@ -59,3 +59,9 @@
 59-koja  [happy] Koja.
 60-hej-da-algen  [warm] Hej då, älgen!
 61-hej-da-ka  [happy] Hej då, Kå!
+62-da-maste-vi-packa-vaskan  [happy] Då måste vi packa väskan!
+63-ar-algen-hungrig  [curious] Är älgen hungrig?
+64-en-korv-till  [happy] En korv till!
+65-vem-gommer-sig-i-vaskan  [curious] Vem gömmer sig i väskan?
+66-nallen  [happy] Nallen!
+67-god-natt-nallen  [softly] God natt, nallen.

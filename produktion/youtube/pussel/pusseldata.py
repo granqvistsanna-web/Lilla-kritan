@@ -320,6 +320,48 @@ def _byt_forsta(namn, rid, text):
 
 NYA += [_byt_forsta('flygplanet', 'julklappen-rott', '[curious] Här är något rött.'), _byt_forsta('baten', 'vanten-rott', '[curious] Något rött.')]
 
+# Städmixen (2026-12-29): fem helt nya saker, ett pussel per film. Snitten är rutnät där tomma eller lika rutor slås ihop till fem bitar
+ST = 'assets/rekvisita/stader-mix/cut/'
+NYA += [
+    dict(namn='kikaren', bild=ST + 'kikare.png', bg=(250, 226, 160), hojd=1.0, yfast=0.5,
+         snitt=dict(x=(0.5,), y=(0.31, 0.63), ihop={1: 0}, utan=[(0, 1)], agare={(0, 2): 0, (2, 3): 2, (2, 4): 4, (3, 5): 5}),
+         # 0: remmen  2, 3: rören  4, 5: glasen
+         ordning=[(3, 'kikaren-blatt', '[curious] Något blått.'), (0, 'kikaren-band', '[curious] Ett rött band.'),
+                  (2, 'kikaren-langt', '[curious] Något långt.'), (4, 'kikaren-glas', '[curious] Ett runt glas.'),
+                  (5, 'kikaren-glas-till', '[happy] Ett runt glas till!')],
+         svar=('en-kikare', '[happy] En kikare!'), levande='gunga', ljud='tindra'),
+    dict(namn='sparkcykeln', bild=ST + 'sparkcykel.png', bg=(200, 226, 238), hojd=0.98, yfast=0.5,
+         snitt=dict(x=(0.345, 0.60), y=(0.29, 0.58), ihop={0: 6, 3: 6, 1: 7, 4: 7},
+                    utan=[(0, 3), (3, 6), (1, 4), (4, 7), (3, 4), (1, 2), (5, 8)], agare={(4, 5): 5, (7, 8): 7, (6, 7): 6, (2, 5): 5}),
+         # 5: röda stången  7: brädan  6: bakhjulet  8: framhjulet  2: styret
+         ordning=[(5, 'sparkcykeln-rott', '[curious] Något rött.'), (7, 'sparkcykeln-brada', '[curious] En bräda.'),
+                  (6, 'sparkcykeln-hjul', '[curious] Ett hjul.'), (8, 'sparkcykeln-hjul-till', '[curious] Ett hjul till.'),
+                  (2, 'sparkcykeln-styre', '[happy] Ett styre!')],
+         svar=('en-sparkcykel', '[happy] En sparkcykel!'), levande='kora', ljud='cykelklocka'),
+    dict(namn='kameran', bild=ST + 'kamera.png', bg=(196, 230, 214), hojd=1.0, yfast=0.5,
+         snitt=dict(x=(0.29, 0.71), y=(0.30, 0.80), ihop={1: 0, 5: 2, 7: 6, 8: 6}, utan=[(0, 1), (2, 5), (6, 7), (7, 8)]),
+         # 6: det röda nertill  3: vita randen  0: gula knappen  2: fönstret  4: objektivet
+         ordning=[(6, 'kameran-rott', '[curious] Något rött.'), (3, 'kameran-rand', '[curious] En vit rand.'),
+                  (0, 'kameran-knapp', '[curious] En gul knapp.'), (2, 'kameran-fonster', '[curious] Ett litet fönster.'),
+                  (4, 'kameran-glas', '[happy] Ett stort, runt glas!')],
+         svar=('en-kamera', '[happy] En kamera!'), levande='gunga', ljud='lampa-klick'),
+    dict(namn='solglasogonen', bild=ST + 'solglasogon.png', bg=(204, 230, 200), hojd=1.0, yfast=0.5, bredd=0.96,
+         snitt=dict(x=(0.40, 0.60), y=(0.36, 0.57), ihop={3: 0, 1: 4, 7: 4, 8: 5},
+                    utan=[(1, 4), (4, 7), (0, 3), (5, 8), (3, 4), (4, 5), (2, 5)], agare={(0, 1): 1, (1, 2): 1, (6, 7): 6, (7, 8): 8}),
+         # 2: skalmen  4: bryggan  0: vänstra glasets överdel  6: dess nederdel  5: högra glaset
+         ordning=[(2, 'solglasogonen-gult', '[curious] Något gult.'), (4, 'solglasogonen-rosa', '[curious] Något rosa.'),
+                  (0, 'solglasogonen-morkt', '[curious] Något mörkt.'), (6, 'solglasogonen-runt', '[curious] Mörkt och runt …'),
+                  (5, 'solglasogonen-glas-till', '[happy] Ett mörkt glas till!')],
+         svar=('ett-par-solglasogon', '[happy] Ett par solglasögon!'), levande='skutta', ljud='tindra'),
+    dict(namn='taxin', bild=ST + 'taxi.png', bg=(196, 218, 240), hojd=0.9, yfast=0.5, bredd=0.97,
+         snitt=dict(y=0.50, topp=0.36, botten=(0.36, 0.64), agare=dict(topp=1, h0=0, b1=2, b2=4)),
+         # 0: taket baktill  2: bakhjulet  4: framhjulet  3: rutorna  1: skylten
+         ordning=[(0, 'taxin-gult', '[curious] Något gult.'), (2, 'taxin-hjul', '[curious] Ett hjul.'),
+                  (4, 'taxin-hjul-till', '[curious] Ett hjul till.'), (3, 'taxin-rutor', '[curious] Svarta och vita rutor.'),
+                  (1, 'taxin-skylt', '[happy] En skylt på taket!')],
+         svar=('en-taxi', '[happy] En taxi!'), levande='kora', ljud='leksakstut'),
+]
+
 FILMER = {
     'pussel-vanliga': ['applet', 'bilen', 'kaninen', 'kon', 'grisen', 'katten', 'hunden', 'traktorn', 'flygplanet', 'brandbilen', 'baten'],
     'pussel-jul': ['pepparkakan', 'julgranen', 'tomten', 'tomteluvan', 'snoflingan', 'snogubben', 'julklappen', 'groten', 'julskinkan', 'kalken'],
@@ -340,6 +382,7 @@ FILMER = {
     'pussel-zima-2': ['vanten'],   # samma mix, före 066 (vanten)
     **{f'pussel-fordon-{i + 1}': [n] for i, n in enumerate(['brandbilen', 'ambulansen', 'bilen', 'flygplanet-mix', 'traktorn', 'baten-mix'])},   # fordon-mixen (2026-12-25), som resa-mixen
     **{f'pussel-resa-{i + 1}': [n] for i, n in enumerate(['hunden', 'katten', 'noshorningen', 'strutsen', 'kalken', 'vanten'])},   # resa-mixen (2026-12-23): ett pussel per film, varvas med Gissa ljudet
+    **{f'pussel-stader-{i + 1}': [n] for i, n in enumerate(['kikaren', 'sparkcykeln', 'kameran', 'solglasogonen', 'taxin'])},   # städmixen (2026-12-29), som resa-mixen
     'pussel-svarare-prov': ['ladugarden-16'],   # prov på de svårare pusslen (2026-12-25)
     'pussel-svarare-prov-12': ['ladugarden-12'],   # samma prov med 12 bitar (2026-12-25)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)

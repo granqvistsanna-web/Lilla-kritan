@@ -1,20 +1,20 @@
 stoppet före: djurets högerkant i fönstret vid start -663 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -110 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1249 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -87 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1248 (ska vara < 0)
 rendering 934 frames
 stoppet före: djurets högerkant i fönstret vid start -663 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -110 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1249 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -87 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1248 (ska vara < 0)
+frames 94/934 (10%) 2.8s
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 94/934 (10%) 2.3s
-frames 187/934 (20%) 3.1s
-frames 281/934 (30%) 3.7s
-frames 374/934 (40%) 4.5s
-frames 467/934 (50%) 5.3s
-frames 561/934 (60%) 5.9s
-frames 654/934 (70%) 6.6s
-frames 748/934 (80%) 7.6s
-frames 841/934 (90%) 8.5s
-frames 934/934 (100%) 9.3s
-wrote film/kopenhamn-svanen-snabb.mp4 in 9.9s
-film/kopenhamn-svanen-snabb.mp4 frames 0..934 (0.00s..31.13s) 960x540 in 9.9s
+frames 187/934 (20%) 4.4s
+frames 281/934 (30%) 5.3s
+frames 374/934 (40%) 6.2s
+frames 467/934 (50%) 8.6s
+frames 561/934 (60%) 9.8s
+frames 654/934 (70%) 10.9s
+frames 748/934 (80%) 12.0s
+frames 841/934 (90%) 13.6s
+frames 934/934 (100%) 14.9s
+wrote film/kopenhamn-svanen-snabb.mp4 in 16.0s
+film/kopenhamn-svanen-snabb.mp4 frames 0..934 (0.00s..31.13s) 960x540 in 16.0s

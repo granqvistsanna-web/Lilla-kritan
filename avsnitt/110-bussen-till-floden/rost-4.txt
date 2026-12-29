@@ -4,7 +4,7 @@
 20-en-krokodil  [happy] En krokodil!
 21-krokodilen-lagger-sig  [warm] Krokodilen lägger sig i solen.
 22-krokodilen-blundar  [warm] Nu blundar krokodilen.
-23-nallen-blundar  [laughs] Nallen blundar också!
+23-blev-du-ocksa-trott  [warm] Blev du också trött, nallen?
 24-hej-da-krokodilen  [happy] Hej då, krokodilen!
 25-vi-aker-lite-till  [cheerful] Då åker vi lite till!
 42-tva-oron-vem-ar-det  [curious] Oj, två små öron! Vem är det där?

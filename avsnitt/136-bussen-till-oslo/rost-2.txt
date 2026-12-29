@@ -7,6 +7,6 @@
 12-ett-drakhuvud-av-tra  [curious] Hm … ett drakhuvud av trä! Vad är det där?
 13-ett-skepp  [happy] Ett skepp!
 14-vinden-i-seglet  [warm] Vinden blåser i det randiga seglet.
-15-for-lange-sedan  [amazed] Så kunde ett skepp se ut för länge sedan!
+15-for-lange-sedan  [amazed] Vikingarna seglade i såna skepp för länge sedan!
 16-hej-da-skeppet  [happy] Hej då, skeppet!
 17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

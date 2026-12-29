@@ -7,6 +7,8 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 
 **28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Gräset har fått fler strån och mittlinjer, dammen vågor och stenarnas kanter, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Renderat i förhandsvisningen med röst 28/12, och teckning och bild stämmer överens.
 
+**29/12, Sannas fem kommentarer på förhandsvisningen:** Hästens man sitter fast i halsen när den frustar (0:38, *"mane looks disconnected"*). Fikapausens gräs blev **maskrosen** (2:37, *"gräs is too borig"*) och dammen blev **traktorn med hö** (3:11, *"maybe a fordon"*), hennes val. Äppelträdets teckning har lövklasar, grenar och riktiga äpplen (2:50, *"better drawing"*). Geten tar äpplet i munnen, krasar tre gånger och tuggar, i närbild (3:56, *"imporve eating animation"*). Sex nya repliker, `rost-3-fika` och `rost-5` inspelade igen.
+
 ## Status
 
 | Grind | Status | Underlag |
@@ -28,17 +30,17 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på vägen genom hagen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | hästen, ankan, hunden, geten |
-| **Fikapausens saker (3)** | gräset (hur det känns), äppelträdet (vad som växer), dammen (var djuren är) |
+| **Fikapausens saker (3)** | maskrosen (fröna flyger), äppelträdet (vad som växer), traktorn (kör hö till hästen) |
 | **Stora ögonblicket** | geten smakar på bussen, och får ett äpple i stället |
 | **Kärna** | I hagen gör alla något man kan göra själv: frusta, vicka, vinka. Och en buss är inte mat |
-| **Barnet övar på** | fyra djur, fyra nya ord (hagen, stjärt, horn, damm), att härma (frusta, vicka, vinka) och att säga nej på ett vänligt sätt |
+| **Barnet övar på** | fyra djur, fyra nya ord (hagen, stjärt, horn, maskros), att härma (frusta, vicka, vinka) och att säga nej på ett vänligt sätt |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan landets melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 
 **Det som skiljer den från de andra:** geten är den första som bryr sig om själva bussen, och den gör något man inte får. Nallen blir förvånad, inte arg, och äpplet löser det.
 
-**Inte 108:** inga djur därifrån (ko, gris, höna, kyckling, lamm), ingen lada, ingen traktor och inga åkrar. Hagen är grön och öppen med en gärdsgård av trä, ett äppelträd, en liten damm och högt gräs med blommor.
+**Inte 108:** inga djur därifrån (ko, gris, höna, kyckling, lamm), ingen lada och inga åkrar. En liten blå traktor med hövagn finns bara som teckning i fikapausen och i återblicken (Sanna 29/12). Hagen är grön och öppen med en gärdsgård av trä, ett äppelträd, en liten damm och högt gräs med blommor.
 
 ## Så fungerar hagen
 
@@ -52,7 +54,7 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya saker och introt utan titelkort. Inom seriens recept finns två till:
 
 - **Hunden har två rader efter namnet** (20 och 21). Den ena är pinnen, den andra är den sanna saken om svansen, som också är handlingen.
-- **Ankan nämns i fikapausen** (38), utöver sina fyra gånger. Den simmar förbi i dammen, så ordet hör till bilden.
+- **Hästen nämns i fikapausen** (38), utöver sina gånger: traktorn kör hö till den.
 
 ## Raderna
 
@@ -123,16 +125,16 @@ Inga djur syns här.
 | | 26 *Vill du fika och lära dig mer om hagen, nallen?* | |
 | nallen blir glad | 27 *Ja, vad kul!* | före Malin: `nalle-glad-1` |
 | **nallen dricker ur den gula muggen**, klunken först | 0,6 s in: 28 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` |
-| muggen är borta. Rullgardinen ner, kritan ritar en grästuva | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` |
+| muggen är borta. Rullgardinen ner, kritan ritar en maskros | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` |
 | kritan väntar helt i bild, gisspaus 3 s | 30 *Hm … vad blir det?* | |
-| gräset fylls i | 31 *Gräs!* | `pling`, `pop`, `nalle-ah-1` |
-| **gräset vajar mjukt.** Nallen fnissar | 32 *Gräset är mjukt och kittlar.* | `prassel-gras`, `nalle-fniss-1` |
+| maskrosen fylls i | 31 *En maskros!* | `pling`, `pop`, `nalle-ah-1` |
+| **nallen blåser, och fröna flyger iväg ett och ett** | 0,9 s in: 32 *Titta, fröna flyger iväg!* | `fnys-sot-2`, `nalle-ooo-3` |
 | mjukt färgbyte, kritan ritar äppelträdet (kronan, stammen, två grenar och fyra äpplen), gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` |
 | trädet fylls i | 34 *Ett äppelträd!* | `pling`, `pop`, `nalle-ah-2` |
 | **de röda äpplena poppar ett i taget i kronan** | 35 *På trädet växer röda äpplen.* | `pop` lågt på vartannat äpple, `nalle-mums-1` |
-| mjukt färgbyte, kritan ritar dammen, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` |
-| dammen fylls i | 37 *En damm!* | `pling`, `pop`, `nalle-wow-2` |
-| **ankan, liten, simmar in i dammen** från höger och vickar på stjärten | 38 *Här simmar ankan.* | `kvack` (lågt), `nalle-aaa-3` |
+| mjukt färgbyte, kritan ritar traktorn med vagnen, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` |
+| traktorn fylls i | 37 *En traktor!* | `pling`, `pop`, `nalle-wow-2` |
+| **traktorn kör:** hjulen rullar, marken glider förbi | 0,8 s in: 38 *Den kör hö till hästen.* | `traktor-leksak-1` (lågt) |
 | | 39 *Tack, kritan!* | `nalle-tack-1` |
 | rullgardinen upp, bussen kör | 40 *Nu åker vi!* | `leksakstut-2` |
 
@@ -149,7 +151,7 @@ Geten varken syns eller nämns i pausen, den är hemlig till stopp 4. Äppelträ
 | geten går fram till bussen, nosar och **smakar på träramens utsida.** Klipp: närbild på getens huvud (utan nallen), 3–4 små tuggor med käken och skägget. Sedan helbild, nallen blir häpen | 0,6 s in: 43 *Oj! Den smakar på bussen!* | `gnagg` (lågt), melodin sänks |
 | paus 1 s. Klipp: närbild på nallen, förvånad | 44 *Nej, geten! Bussen är inte mat!* | `nalle-oj-5` |
 | klipp: helbild. Geten släpper och backar till sin plats. **Ett äpple faller från trädet**, duns i gräset. Geten tittar dit | 0,5 s efter dunsen: 45 *Titta, ett äpple!* | `prassel`, `duns` |
-| **geten går dit och äter upp äpplet i tre bett.** Nallen fnissar | 0,6 s in: 46 *Det smakar mycket bättre!* | `bett-saftigt`, `nalle-fniss-4`, melodin tillbaka |
+| **geten går dit. Klipp: närbild. Den gapar, tar äpplet, lyfter huvudet och krasar tre gånger** så att smulorna faller, och tuggar klart. Klipp: helbild, nallen fnissar | 0,8 s efter första kraset: 46 *Det smakar mycket bättre!* | `bett-saftigt`, `nalle-fniss-4`, melodin tillbaka |
 | geten nickar | 47 *Hej då, geten!* | geten, kort, `nalle-hejda-1` |
 | tut, landskapet glider | 48 *Snart är vi framme!* | `leksakstut-2` |
 
@@ -169,9 +171,9 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | ankan i gräset (dammen har ett eget ord) | 51 *Ankan.* | `kvack`, kort |
 | hunden | 52 *Hunden.* | `vov`, kort |
 | geten | 53 *Geten.* | geten, kort |
-| grästuvan | 54 *Gräset.* | `glimt` |
+| maskrosen | 54 *Maskrosen.* | `glimt` |
 | äppelträdet | 55 *Äppelträdet.* | `glimt` |
-| dammen | 56 *Och dammen.* | `glimt` |
+| traktorn | 56 *Och traktorn.* | `glimt` |
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -226,7 +228,7 @@ Lyssna särskilt på *stjärt*, *frustar*, *äppelträdet* och *Nej, geten!* (va
 - Avfärden är olika vid varje stopp: 10, 17, 24, 48. ✅
 - En liten sann sak vid två stopp: änder tippar framåt och letar mat under vattnet med stjärten upp, och hundar viftar på svansen när de är glada. ✅
 - Varje djur nämns högst fyra gånger i stoppen och återblicken. Geten: 42, 44, 47, 53. Därför *"**Den** smakar på bussen!"*. ✅
-- Inget avslöjas före gissningen: gräset, äppelträdet och dammen syns utan namn. Geten nämns inte före stopp 4. ✅
+- Inget avslöjas före gissningen: maskrosen, äppelträdet och traktorn syns utan namn. Geten nämns inte före stopp 4. ✅
 - Inget läskigt: ingen jagar någon, inget går sönder, ingen blir arg. ✅
 
 ## Bildputs 2026-12-26

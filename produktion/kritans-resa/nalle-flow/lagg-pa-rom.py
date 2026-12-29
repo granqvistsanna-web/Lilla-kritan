@@ -24,7 +24,7 @@ def vagen_in():
     np.savetxt('plattor/lage-vagen-in-rom.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f'); return {**d,'film':'lager/vagen-in-rom'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-rom-tider.txt'))}; T=tid('hagern'); l0,l2=F['liv_0'],F['liv_2']
-    d=L.fikan(F,'fika-rom',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.4,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); return d
+    d=L.fikan(F,'fika-rom',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,blunda=[(F['fakta_0'],F['fakta_0']+2.3)],bryn=[(F['fakta_0']+2.7,'glad'),(F['sakslut_0']-.6,'av'),(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.4,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); return d
 def slutet():
     T=json.load(open('plattor/slut-rom.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-rom',ute=1e9,iris=c,

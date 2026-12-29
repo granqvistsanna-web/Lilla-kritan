@@ -10,7 +10,7 @@
 34-vass  [happy] Vass!
 35-vassen-vaxer  [warm] Vassen växer i vattnet.
 36-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-37-en-liten-o  [happy] En liten ö!
-38-har-vilar-krokodilen  [warm] Här vilar krokodilen.
+37-en-motorbat  [happy] En motorbåt!
+38-motorn-later-putt  [playful] Motorn låter putt, putt, putt!
 40-tack-kritan  [warm] Tack, kritan!
 41-nu-aker-vi-2  [cheerful] Nu åker vi!

@@ -169,3 +169,20 @@ Sju bilder, fler än `format/regler.md` tillåter men lika många som K. Prompte
 - I `3g` glider skridskorna ut med tån före, åt höger.
 - I `5x` skuttar pepparkaksgubben upp bakom älgens huvud och landar i handen, så att den inte byter plats i klippet till `5e`.
 - I `f2` syns de fyra sakerna i väskan tills locket är stängt.
+
+## Ändrat 2026-12-29: snabbare och mer att gissa
+
+Efter genomgången [`../abc-vaska-genomgang-2026-12-29.md`](../abc-vaska-genomgang-2026-12-29.md). Tabellen ovan är manus 2; det här gäller i filmen. 4:38 blev 4:16, och inget nytt är inspelat.
+
+| Var | Nu |
+|---|---|
+| `a1` | Älgen hälsar tillbaka: stort vink, ett litet skutt och `alg-hej-1`. Sedan kylan. Hej igen i `h2` |
+| Väskan uppifrån | Facken är tomma tills saken landar. Bara pepparkakans siluett visas, när Malin frågar |
+| `2b` popcornen | Gissa ljudet: *"Vad är det som poppar?"*, 3 s med bara popp utanför bild (väskan och P:et hoppar till), sedan kommer popcornen in i bilden |
+| `2e` | Ingen bokstavsfråga. P:et svarar själv, Malin säger *"Ja! Popcorn börjar också på Pe."* |
+| `3b` | 0,6 s längre innan älgen åker in |
+| `4q`, `4r` | Borta: pottans siluett avslöjade hattskämtet. I stället *"Vad letar älgen efter?"* i `4a`, före skramlet |
+| `4e`, `5e` | Borta. P:et svarar ja när saken landar i väskan, utan *"… börjar på Pe"* och *"… ligger i väskan"* |
+| `5q` | Filmens enda siluettfråga: *"Vad fattas här?"* |
+| `2i`, `4i` | Borta. Dansen kommer efter sak 1 och 5 |
+| `f1` | Bara *"Väskan är full."*, 2,6 s. Orden räknas upp en gång, i helbilden `h1` |

@@ -7,7 +7,7 @@
 11-vi-aker-vidare  [cheerful] Vi åker vidare!
 12-ett-hjul-vad-ar-det  [curious] Hm … ett hjul! Vad är det där?
 13-en-cykel  [happy] En cykel!
-14-hjulet-snurrar  [warm] Hjulet snurrar i vinden.
+14-hjulet-snurrar  [warm] Hjulet snurrar när man trampar.
 15-cyklar-overallt  [amazed] I Köpenhamn finns det cyklar överallt!
 16-hej-da-cykeln  [happy] Hej då, cykeln!
 17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

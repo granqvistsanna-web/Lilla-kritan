@@ -4,6 +4,16 @@ Nionde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 22.
 
+## LÄGE 2026-12-29, eftermiddagen
+
+**Sannas fyra anteckningar på röstversionen är åtgärdade**, och det här gäller före lägena nedan:
+- **1:30, husen:** *"looks a bit ordd that houses are very large and then small next to eachother"*. Den lilla husraden stod på samma marklinje som de stora husen och gled lika fort. Alla hus på gatan har nu en och samma storlek, och den andra raden är en blek stad vid horisonten, bakom träden längst bort, som glider lika sakta som himlen.
+- **2:39, fisk och pommes:** *"polish drawing"*. Kritan ritar fisken först, sedan varje pommes, citronen och fatet, mätta ur bilden.
+- **2:45:** *"kalla det fish and chips också"*. Ny rad 30b, *I London heter det fish and chips!* Fisken lyser till på *fish* och pommesen på *chips*. Resten av fikapausen är flyttad.
+- **2:55, rosen:** *"improve drawing"*. Rosen har fått stjälk och två blad, och teckningen visar kronbladen i tre lager.
+
+Ingen människa har lyssnat på rad 30b eller sett den nya filmen än.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5.02, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-134-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och de nio anteckningarna är åtgärdade: bakgrunden står stilla när kameran åker in, större rosenbuske, ett flygplan i himlen, fish and chips på fat, tydligare ros, röd telefonkiosk i stället för den varma stenen, lugnare övergångar, klocktornet står i staden vid floden, och caféet har en person och mat. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -60,7 +70,7 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan stadsmelodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
-| **Längd** | ca 4:50 med prenumerera-kortet, skattad (se Delarna) |
+| **Längd** | 5:07 med prenumerera-kortet (se Delarna) |
 
 **Det som skiljer den från de andra:** ljudet är händelsen. Vid det stora ögonblicket hör barnet något i stället för att se något växa eller ändra form. Färgerna är tegelrött och krämvitt, parkens gröna, en grå flod och vita moln.
 
@@ -70,19 +80,19 @@ Samma som i de andra stadsresorna: ingen sång, fler än 6 utsnitt, fler än 2 n
 
 ## Delarna i filmen
 
-Skattade ur raderna (94,8 s tal) mot 132. Räknas om när scenerna byggs.
+Mätta i de färdiga delarna 29/12.
 
 | Del | Börjar | Längd |
 |---|---|---|
 | Intro | 0:00 | 10 s |
 | Vägen in | 0:10 | 17 s |
 | Stopp 1, korpen | 0:27 | 31 s |
-| Stopp 2, den röda bussen | 0:58 | 31 s |
-| Stopp 3, pelikanen | 1:29 | 32 s |
-| Fikapausen | 2:01 | 78 s |
-| Stopp 4, klocktornet | 3:19 | 38 s |
-| Återblick och hej då | 3:57 | 46 s |
-| Prenumerera-kortet | 4:43 | 7 s |
+| Stopp 2, den röda bussen | 0:58 | 34 s |
+| Stopp 3, pelikanen | 1:32 | 34 s |
+| Fikapausen | 2:06 | 88 s |
+| Stopp 4, klocktornet | 3:34 | 43 s |
+| Återblick och hej då | 4:17 | 43 s |
+| Prenumerera-kortet | 5:01 | 7 s |
 
 ## Raderna
 
@@ -158,11 +168,12 @@ Den röda telefonkiosken glider förbi efteråt men nämns inte, den är fikapau
 | | 25 *Vill du fika och lära dig mer om London, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
 | **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **turkos rullgardin**, kritan ritar fisk och pommes på ett fat, med en citronklyfta | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **turkos rullgardin**, kritan ritar fisken, sedan pommesen, en citronklyfta och fatet | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | fisken och pommesen fylls i | 30 *Fisk och pommes!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| fisken lyser till med gul kritkontur på *fish*, pommesen på *chips* | 30b *I London heter det fish and chips!* | |
 | vit ånga stiger från pommesen. Nallen fnissar | 31 *Pommesen är varma och krispiga.* | `nalle-fniss-4` (−2,7) |
-| **lila rullgardin**, kritan ritar rosen, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| **lila rullgardin**, kritan ritar rosen: blomman, kronbladen, stjälken och två blad, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | rosen fylls i, röd | 33 *En ros!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | rosen slår ut blad för blad, nallen blundar och luktar | 34 *Rosen luktar gott.* | `nalle-nojd-2` (−18,2) |
 | **ljusblå rullgardin**, kritan ritar telefonkiosken, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
@@ -214,7 +225,7 @@ Bakom allt går tegelhusens rad, fram till floden där klocktornet står. Fisken
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-london/`. 60 rader, 1 838 tecken med taggarna, ungefär 95 s tal. **Spelas inte in utan ett ja från Sanna.**
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-london/`. 61 rader, ungefär 109 s tal. Rad 30b är inspelad för sig 29/12, i en tagning med raderna runt om (30–31); de gamla filerna för 30 och 31 är kvar. **Spelas inte in utan ett ja från Sanna.**
 
 Lyssna särskilt på *London* (svenskt uttal), *Big Ben* (två lika starka ord), *pelikan* (betoning på *-kan*) och *korp*.
 

@@ -4,6 +4,13 @@ Sjunde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm, german huvudstad, brazil huvudstad, sydafrika huvudstad"*, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 20.
 
+## LÄGE 2026-12-29, eftermiddagen: Sannas två noter
+
+- **4:38 *"better integrate sjön"*:** sjön i återblicken stod som ett urklipp på högkant framför husen. Nu ligger den på marken bredvid torget, målad av `lager/sjo-mark.py`, och vassen och gräset växer in över kanten (`sjon` och `stranden` i `stopp/src/slut_brasilia.rs`).
+- **5:01 *"polish bg here"*:** utanför nallens fönster svävade katedralen framför en husvägg. Nu står den på torget mot himlen, med hus bredvid och en blek husrad långt bort. Det gäller båda närbilderna på nallen i slutet (`NARA` i samma fil).
+
+Bara delen `slut-brasilia` är omrenderad. Repliker, ljud och tider är orörda. Ingen ny Flow-bild.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5.10, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-131-forhandsvisning.mp4`, halv storlek). Fikateckningarna är omgjorda: ostbröd med ånga (så att teckningen inte ser ut som en hatt), en fotboll och sjön med palmerna. Sakerna hör till Brasilien och passar Malins inspelade repliker. Lyssna gärna på raden "En tukan!". Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -45,7 +52,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 - **Fågeln är en enda bild** med ögat i kod, kopierad till två. De väntar på ett vasstrå. Den första hoppar ner på ryggen, flyttar sig bakåt och pickar. Den andra hoppar i en enda båge till huvudet, över den första och öronen.
 - **En klunga savannträd döljer katedralen först**, så att bara spetsarna syns när Malin frågar. Den glider undan medan bussen kryper. Solens moln ligger till höger om spetsarna.
 - **Ostbrödet ligger på ett vitt fat med blå rand** i fikapausen, i både teckningen och bilden, som i återblicken. Fatet läggs dit av `stopp/klipp-brasilia.py` (`pa_fat`).
-- **I återblicken ligger vattnet under bron som en platt damm på marken.** Sjön är samma bild som i fikapausen (28/12), och katedralen syns liten långt bort på sitt ord. Den växer sedan tills bussen är framme.
+- **I återblicken ligger vattnet under bron som en platt damm på marken.** Sjön är sedan 29/12 en yta i markens perspektiv (`lager/sjo-mark.py`), med fikasjöns gröna strand, sand, stenar, vass och tuva och den bortre husraden på andra sidan, och katedralen syns liten långt bort på sitt ord. Den växer sedan tills bussen är framme.
 - **Tukanen** hoppar ut ur bladen i två hopp, tar en röd frukt på kvisten framför sig och kastar huvudet bakåt. Näbben är två halvor, och frukten rullar mellan dem.
 - **Bron** är en båge och en brobana. Halva bågen ligger framför brobanan och halva bakom, åt växelvis håll. Vajrar, pelare och spegelbild ritas i kod.
 - **Katedralen och bron har var sitt klipp till utsidan** (rad 14 och 21). Glaset tänds i blått, grönt och vitt på orden i rad 15.

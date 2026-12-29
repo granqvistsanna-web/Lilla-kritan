@@ -6,6 +6,7 @@
 29-vad-blir-det  [curious] Hm … vad blir det?
 30-en-glass  [happy] En glass!
 31-kall-och-god  [playful] Glassen är kall och god.
+31b-heter-gelato  [warm] I Italien heter den gelato!
 32-vad-blir-det-nu  [curious] Vad blir det nu?
 33-en-skoter  [happy] En skoter!
 34-brum-sager-skotern  [playful] Brum, säger skotern.

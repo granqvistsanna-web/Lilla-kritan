@@ -45,6 +45,21 @@ U = L.parent / 'fika/underlag'
 for f, h, ut in ((U / 'snacka.png', 600, 'snacka'), (U / 'snacka.png', 150, 'snacka-liten'), (L / 'sjogras-fika.png', 780, 'sjogras-fika'), (L / 'sjogras-fika.png', 330, 'sjogras-liten'),
                  (L / 'korall-orange.png', 548, 'korall-fika'), (U / 'fisk-gul.png', 200, 'fisk-gul'), (U / 'fisk-bla.png', 180, 'fisk-bla'), (U / 'fisk-gul.png', 60, 'fisk-gul-liten'), (U / 'fisk-bla.png', 55, 'fisk-bla-liten')):
     spara(Image.open(f).convert('RGBA'), h, f'havet-{ut}.png')
+# långt bort (Sanna 29/12: fiskar "in the far back, just like hints" och en ubåt): utan vit kant och i vattnets ton
+def utan_kant(im, px):
+    r = np.asarray(im.convert('RGBA')).copy(); r[..., 3] = np.asarray(Image.fromarray(r[..., 3]).filter(ImageFilter.MinFilter(2 * px + 1)).filter(ImageFilter.GaussianBlur(1.2))); return Image.fromarray(r)
+for f in ('gul', 'bla'): im = utan_kant(Image.open(U / f'fisk-{f}.png'), 14); spara(dis(im.crop(im.getbbox()), .5, (104, 198, 203)), 70, f'havet-fisk-{f}-langt.png')
+from scipy import ndimage as nd
+def ubat():
+    """070:s ubåt: den vita kanten bort, turkost blir gult (syns mot vattnet), de gula ringarna blir korallröda, ljust glas, vänd åt vänster"""
+    r = np.asarray(Image.open(R / 'avsnitt/070-turkosa-ubaten/scener/lager/ubat/original/ubat-gul.png').convert('RGBA')).astype(float); a = r[..., 3]; rgb = r[..., :3]
+    vit = (rgb.min(2) > 150) | (a < 128); lab, _ = nd.label(np.pad(vit, 1, constant_values=True)); ute = (lab == lab[0, 0])[1:-1, 1:-1]; ute = nd.binary_dilation(ute, iterations=1)
+    inne = ~ute; lab, n = nd.label(inne); inne = np.isin(lab, 1 + np.nonzero(nd.sum(inne, lab, range(1, n + 1)) > 900)[0]); hal = nd.binary_fill_holes(inne) & (a < 128); hal = nd.binary_dilation(hal, iterations=5) & nd.binary_fill_holes(inne)
+    h = np.asarray(Image.fromarray(rgb.astype('uint8')).convert('HSV')) / 255.; tur = ((h[..., 0] > .36) & (h[..., 0] < .62))[..., None]; v, m = h[..., 2:], h[..., 1:2]
+    gul = np.array([255, 206, 92.]) * np.clip((v / .8) ** .55, 0, 1.03); gul = gul + (255 - gul) * np.clip(.45 - m, 0, .45)          # ljusstrimman blir ljusgul
+    rod = np.array([240, 116, 98.]) * np.clip(v, 0, 1); ut = np.where(tur, gul, np.where(m > .35, rod, rgb)); ut[hal] = (226, 247, 246)
+    al = nd.gaussian_filter((inne | hal).astype(float), 1.1) * 255; im = Image.fromarray(np.dstack([ut, al]).clip(0, 255).astype('uint8')); return im.crop(im.getbbox()).transpose(Image.FLIP_LEFT_RIGHT)
+spara(dis(ubat(), .16, (104, 198, 203)), 210, 'havet-ubat-langt.png')
 # dockorna: delens ruta i riggens px (1024). Skalan så att de aldrig ritas under halva storleken; -liten till slutet
 rutor = {}
 for djur, sk, sl in (('krabba', .8, .3), ('skoldpadda', 1, .34), ('blackfisk', 1, .36), ('delfin', 1, .44)):

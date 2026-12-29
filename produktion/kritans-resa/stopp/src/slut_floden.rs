@@ -1,7 +1,7 @@
 //! 110 Bussen till floden, slutet (STOPP=slut-floden): återblicken, framme vid den höga vassen och hej då, utsidan. Samma kamera, buss och takt
 //! som slut_isen.rs och slut_djungeln.rs. Strutsen och noshörningen står på stranden, krokodilen ligger i strandkanten och flodhästen tittar upp ur floden.
 //! Ljudet läggs i ../nalle-flow/ljud/bygg-flod.py; tiderna skrivs av TIDER=<mapp> till slut-floden.json. Replikernas längder: flod_rader.rs.
-use crate::{blink, bump, floden::{liv, liv_bak, skugga, vind, Lage2, Pose, BG_FAS, FLODHASTEN, KROKODILEN, NOSHORNINGEN, SKUGGA, STRUTSEN}, gulkrita, mjuk, sl, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, floden::{liv, liv_bak, skugga, vind, motorbat, Lage2, Pose, BG_FAS, FLODHASTEN, KROKODILEN, NOSHORNINGEN, SKUGGA, STRUTSEN}, gulkrita, mjuk, sl, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use crate::flod_rader::*;
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
@@ -20,7 +20,7 @@ const DA: f64 = R60;
 const HEJDA_PLATS: f64 = R61;
 const HEJDA: f64 = R62;
 
-/// strutsen, noshörningen, krokodilen, flodhästen, leran, vassen, ön: 2,15 s emellan
+/// strutsen, noshörningen, krokodilen, flodhästen, leran, vassen, motorbåten: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
 const T_BROMS: f64 = ORD[6] + 2.35;
@@ -67,7 +67,6 @@ const VASS: (&str, f64) = ("flod-vass.png", 704. / 1193.);
 const TUVA: (&str, f64) = ("flod-vassliten.png", 170. / 288.);
 const STEN: (&str, f64) = ("flod-sten.png", 500. / 150.);
 const LERA: (&str, f64) = ("flod-lerpol.png", 760. / 270.);
-const ON: (&str, f64) = ("flod-o.png", 460. / 294.);
 const LANGT: [((&str, f64), f64, f64); 4] = [(TRAD, -0.55, 0.5), (BUSKE, 0.35, 0.17), (TRAD, 1.75, 0.52), (BUSKE, 3.8, 0.18)];
 
 fn buss_x(t: f64) -> f64 {
@@ -176,9 +175,12 @@ impl SlutFloden {
         let lera = { let (x, y, m) = p(4); self.bild_ord(4, t, LERA, x, y + 0.01 * m, 0.13 * m, 0., ctx) };
         let vass = { let (x, y, m) = p(5); let u = t - ORD[5]; let v = 1.5 * vind(t, 0.) + if u > 0. { 5. * (-0.9 * u).exp() * (TAU * u / 1.3).sin() } else { 0. };
             fframes::svgr!(<g>{skugga(x, y, 0.1 * m)}{self.bild_ord(5, t, VASS, x, y, 0.42 * m, v, ctx)}</g>) };
-        // ön ligger i floden
-        let on = { let (x, _, m) = p(6); self.bild_ord(6, t, ON, x, self.strand(k) - 6., 0.21 * m, 0., ctx) };
-        fframes::svgr!(<g>{on}{self.i_floden(t, k, p(3).0, p(3).2, LINJE_VAG, ctx)}{djur}{lera}{vass}</g>)
+        // motorbåten på floden, med bussen (sakta framåt), så att den hinner ses klart på sitt ord
+        let bat = { let (x, _, m) = p(6); let (x, y, w) = (x + 26. * (t - ORD[6]), self.strand(k) - 34., 0.34 * m); let [u, r] = gul(6, t, 1.);
+            if t >= K_NARA || !(-w..1920. + w).contains(&x) { Svgr::empty() } else {
+            let kontur = if u > 0. && t < K_NARA { gulkrita::kontur("ord6", vec![motorbat(t, x, y, w, 0., "bat-gul", ctx)], u, r, [x, y - 0.1 * w], [x - 0.6 * w, y - 0.4 * w, 1.2 * w, 0.6 * w]) } else { Svgr::empty() };
+            fframes::svgr!(<g>{kontur}{motorbat(t, x, y, w, 1., "bat-ord", ctx)}</g>) } };
+        fframes::svgr!(<g>{bat}{self.i_floden(t, k, p(3).0, p(3).2, LINJE_VAG, ctx)}{djur}{lera}{vass}</g>)
     }
     /// vid den höga vassen: strutsen på stranden redan när bussen stannar, i hejdå-bilden också noshörningen (får inte plats hel innan), krokodilen i strandkanten och flodhästen i floden
     fn vassen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

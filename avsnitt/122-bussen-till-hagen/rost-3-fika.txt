@@ -4,13 +4,13 @@
 28-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
 29-kritan-ritar  [warm] Kritan ritar …
 30-vad-blir-det  [curious] Hm … vad blir det?
-31-gras  [happy] Gräs!
-32-graset-kittlar  [playful] Gräset är mjukt och kittlar.
+31-en-maskros  [happy] En maskros!
+32-frona-flyger  [amazed] Titta, fröna flyger iväg!
 33-vad-blir-det-nu  [curious] Vad blir det nu?
 34-ett-appeltrad  [happy] Ett äppelträd!
 35-roda-applen  [warm] På trädet växer röda äpplen.
 36-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-37-en-damm  [happy] En damm!
-38-har-simmar-ankan  [warm] Här simmar ankan.
+37-en-traktor  [happy] En traktor!
+38-ho-till-hasten  [warm] Den kör hö till hästen.
 39-tack-kritan  [warm] Tack, kritan!
 40-nu-aker-vi-2  [cheerful] Nu åker vi!

@@ -13,7 +13,8 @@ const SMORGAS_2: SakTal = sak("smorgas-2.png", 448., 480., (215., 440.), (20., 3
 
 const SLAG: &[Slag] = &[
     // öppningen: älgen simmar in genom luften
-    slag("a1", Sidan, 8.8, &[(3.0, "Hej, älgen!"), (5.3, "Vart ska älgen?")]),
+    // och hälsar tillbaka på Malins hej (Sanna 2026-12-29: "the älg need to respond more at start and say hello")
+    slag("a1", Sidan, 9.9, &[(3.0, "Hej, älgen!"), (6.4, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska till stranden!")]),
     slag("a3", Kort, 8.6, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven S!")]),
     slag("a4", Sidan, 5.4, &[(0.5, "Bara saker på S får följa med.")]),
@@ -85,7 +86,7 @@ const SLAG: &[Slag] = &[
     slag("g7", Sidan, 2.6, &[]),
     slag("g8", Sidan, 6.6, &[(2.2, "En tugga till!")]),      // här klipps filmen i en mix
     slag("h1", Kort, 11.0, &[(0.3, "Bokstaven S."), (2.2, "Spade."), (3.4, "Simring."), (4.6, "Sandaler."), (5.8, "Smörgås."), (7.0, "Sandslott."), (8.8, "Alla börjar på S!")]),
-    slag("h2", Sidan, 6.2, &[(0.5, "Hej då, älgen!"), (2.8, "Hej då, S!")]),
+    slag("h2", Sidan, 6.2, &[(0.3, "Hej då, älgen!"), (2.8, "Hej då, S!")]),
 ];
 
 const FILM: Film = Film {
@@ -114,10 +115,13 @@ const FILM: Film = Film {
 const AX: f64 = 740.;                     // älgen på stranden
 const HOG: [f64; 3] = [1730., 730., 330.];      // sandhögen hemma: mitten, bredden, höjden
 const TORN: f64 = 1190.;                  // tornet av torr sand
-const RING_B: f64 = 640.;                 // simringen runt magen (1000 px bred bild) i världens px
-const RING_P: f64 = 0.62;                 // och hur mycket den trycks ihop på höjden
-const RX: f64 = 1200.;                    // ringen på stranden, där älgen sedan sitter
-const RY: f64 = MARK + 4.;
+const RING_B: f64 = 740.;                 // simringen runt magen i världens px, 354 hög: ett tjockt uppblåst rör (Sanna 2026-12-29: "tjockare när den är runt älgen")
+const RING_WH: [f64; 2] = [1040., 680.];  // ringens bilder: ringen är 1000 px bred, 478 hög runt magen (bilder.py)
+const RING_STEG: f64 = 6.;                // ring-1 … ring-6: hålet krymper från runt magen till ringen i handen
+const RING_Y: f64 = 672.;                 // ringens mitt runt magen: hovarna syns under den
+const RING_G: f64 = MARK - 16.;           // och på golvet: älgen står i hålet
+const RX: f64 = 1185.;                    // ringen på stranden, där älgen sedan sitter
+const RY: f64 = MARK - 4.;
 const SPADE_X: f64 = 480.;                // spaden i sanden framme
 const FOT: [f64; 2] = [435., 606.];       // fötternas mitt i riggen
 const HAND: [[f64; 2]; 2] = [[196., 606.], [820., 606.]];
@@ -201,7 +205,13 @@ fn sand_pa_nosen<'a>(x: f64, fp: &Fp, k: f64) -> Svgr<'a> {
 // ---- sanden, vattnet och ringen ----
 /// simringen kring något: baksidan eller framsidan, med mitten i (x, y)
 fn ring<'a>(ctx: &FFramesContext<'a, '_>, fram: bool, x: f64, y: f64, v: f64, sy: f64) -> Svgr<'a> {
-    bild(ctx, if fram { "ring-fram.png" } else { "ring-bak.png" }, [1000., 620.], x, y, RING_B, v, [1., sy], 1.)
+    bild(ctx, if fram { "ring-fram.png" } else { "ring-bak.png" }, RING_WH, x, y, RING_B * 1.04, v, [1., sy], 1.)
+}
+/// hela ringen i luften, bredden b: k 0 som runt magen, 1 som i handen. Hålet krymper stegvis, så att bilden inte byts på en gång
+fn ring_hel<'a>(ctx: &FFramesContext<'a, '_>, k: f64, x: f64, y: f64, b: f64, v: f64) -> Svgr<'a> {
+    let i = (k * RING_STEG).round() as i64;
+    if i == 0 { let d = |n| bild(ctx, n, RING_WH, x, y, b * 1.04, v, [1., 1.], 1.); return svgr!(<g>{d("ring-bak.png")}{d("ring-fram.png")}</g>); }
+    bild(ctx, &format!("ring-{i}.png"), RING_WH, x, y, b * 1.04, v, [1., 1.], 1.)
 }
 /// en hög av sand med foten i y: vit kant, en mörkare linje i sandens egen färg och några korn
 fn hog<'a>(x: f64, y: f64, b: f64, h: f64) -> Svgr<'a> {
@@ -274,18 +284,20 @@ impl S {
     fn skamt(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {
         let v = slinga(id).map_or(0., |(i, _)| m.f.ting[i - 1].v);
         let (x, fp, sak): Alg = match id {
-            // simmar in genom luften, bromsar, glasögonen snäpper ner. Efter frågan två simtag till
+            // simmar in genom luften, bromsar, glasögonen snäpper ner och åker upp igen. Svarar på hejet (3,0–4,5): ett litet skutt, en stor vink
+            // och ett eget hej. Efter frågan två simtag till
             "a1" => {
                 let kommer = (fard(s, UTE_H, HEMMA, 2.6, 0., 0.7) - HEMMA) / ES;
                 let i_luften = 1. - e(s, 2.2, 2.65);
-                let svar = stund(s, 6.7, 8.8, 0.25);
+                let svar = stund(s, 7.8, 9.9, 0.25);
                 let blick = lin(s, &[(2.2, 1.), (2.6, 0.)]);
-                let (f, mut p) = simtag(star_fp(-0.4 * blick, [-11. * blick, 0.], t), if s < 4. { s } else { s - 6.7 }, i_luften.max(svar));
+                let (f, mut p) = simtag(star_fp(-0.4 * blick, [-11. * blick, 0.], t), if s < 4. { s } else { s - 7.8 }, i_luften.max(svar));
                 p.bas.x = kommer; p.bas.lyft -= (58. + 12. * sv(s, 0.75)) * i_luften + 26. * svar * (0.6 + 0.4 * sv(s, 0.75)); p.bas.luta -= 17. * i_luften;
                 p.bas.ben = [p.bas.ben[0] + 9. * i_luften * sv(s, 1.5), p.bas.ben[1] - 9. * i_luften * sv(s, 1.5)];
-                p.bas.strack -= 0.06 * puls(s, 2.55, 2.95);
-                let fp = min(min((f, p), "overraskad", stund(s, 2.8, 3.8, 0.12)), "jatteglad", stund(s, 4.0, 5.2, 0.2) + stund(s, 6.7, 8.7, 0.2));
-                (HEMMA, vinka(fp, s - 4.1, stund(s, 4.1, 5.8, 0.3)), None)
+                p.bas.strack += 0.04 * puls(s, 4.45, 4.75) - 0.06 * puls(s, 2.55, 2.95) - 0.05 * puls(s, 4.95, 5.35);
+                p.bas.lyft -= 38. * puls(s, 4.5, 5.0); p.bas.luta += 3. * sv(s - 5.0, 0.9) * stund(s, 5.0, 6.4, 0.3);
+                let fp = min(min((f, p), "overraskad", stund(s, 2.8, 3.8, 0.12)), "jatteglad", stund(s, 4.0, 6.3, 0.2) + stund(s, 7.8, 9.8, 0.2));
+                (HEMMA, vinka(fp, s - 4.6, stund(s, 4.6, 6.6, 0.3)), None)
             }
             // spaden: hornen upp bakom högen, sedan ögonen, sedan hela ansiktet med sand på nosen. Ner igen, och upp med spaden
             "1x" => {
@@ -311,7 +323,7 @@ impl S {
                 let fp = star_fp(-0.35 * upp, [-11. * upp, 12. * bl - 8. * upp], t);
                 let fp = min(min(min(fp, "mallig", stund(s, -1., RAMLAR, 0.15)), "overraskad", stund(s, RAMLAR + 0.05, 6.2, 0.12)), "jatteglad", e(s, 6.9, 7.1));
                 let (f, mut p) = armar_ut(fp, 46. + 4. * sv(fas, 1.), 1. - e(s, RAMLAR + 0.9, RAMLAR + 1.3));
-                p.bas.x -= 13. * sv(fas, 1.) * gung; p.bas.luta -= 2.6 * sv(fas, 1.) * gung; p.bas.upp -= 0.4 * bl;
+                p.bas.x -= 4. * sv(fas, 1.) * gung; p.bas.luta -= 1.8 * sv(fas, 1.) * gung; p.bas.upp -= 0.4 * bl;
                 p.bas.lyft -= 24. * puls(s, RAMLAR + 0.38, RAMLAR + 0.8); fniss(&mut p, s, stund(s, 7.1, 8.3, 0.2));
                 p.bas.lyft -= 4. * 120. * lin(s, &[(7.25, 0.), (7.75, 1.)]) * (1. - lin(s, &[(7.25, 0.), (7.75, 1.)]));
                 if s < 7.45 { return Some(Some((HEMMA, (f, p), None))); }
@@ -441,7 +453,7 @@ fn tuggar((mut f, mut p): Fp, t: f64) -> Fp { let k = sv(t, 1.6).abs(); f.streck
 const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-stranden", "04-kritan-ritar-en-bokstav", "05-bokstaven-ess", "06-bara-saker-pa-ess-far", "07-vad-letar-algen-efter", "08-namen-sa-mycket-sand", "09-en-spade", "10-borjar-spade-pa-ess", "11-ja-spade-borjar-pa-ess", "12-spaden-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-titta-den-gungar-runt-magen", "15-hoppsan-dar-ramlade-den", "16-en-simring", "17-borjar-simring-pa-ess", "18-ja-simring-borjar-ocksa-pa", "19-simringen-ligger-i-vaskan", "20-vad-ar-det-som-rinner", "21-oj-algen-duschar", "22-en-vattenkanna", "23-borjar-vattenkanna-pa-ess", "24-nej-vattenkanna-borjar-pa-ve", "25-vattenkannan-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-klapprar", "28-sandaler-pa-handerna", "29-de-ska-ju-sitta-pa", "30-sandaler-borjar-pa-ess", "31-sandalerna-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vem-ar-det-som-smaskar", "34-har-algen-atit-nagot", "35-en-tugga-ar-borta", "36-en-smorgas", "37-smorgas-borjar-pa-ess", "38-smorgasen-ligger-i-vaskan", "39-vad-ligger-i-vaskan", "40-spade", "41-simring", "42-sandaler", "43-smorgas", "44-alla-borjar-pa-ess", "45-vaskan-ar-full", "46-nu-gar-algen-till-stranden", "47-framme", "48-varfor-gar-tornet-sonder", "49-sanden-ar-for-torr", "50-vattenkannan-ar-ju-hemma", "51-kritan-ritar-nagot-pa-ess", "52-hmm", "53-vad-blir-det", "54-ett-sandslott", "55-sandslott-borjar-pa-ess", "56-tack-kritan", "40-spade", "41-simring", "42-sandaler", "57-och-en-smorgas", "58-en-tugga-till", "59-bokstaven-ess", "40-spade", "41-simring", "42-sandaler", "43-smorgas", "60-sandslott", "44-alla-borjar-pa-ess", "61-hej-da-algen", "62-hej-da-ess"];
 
 /// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
-const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.7, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 3.3, "alg-suck/alg-suck-1", 0.87)];
+const ALG: &[(&str, f64, &str, f64)] = &[("a1", 4.8, "alg-hej/alg-hej-1", 0.62), ("a1", 7.95, "alg-hihi/alg-hihi-3", 1.76), ("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.7, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 3.3, "alg-suck/alg-suck-1", 0.87), ("h2", 1.55, "alg-hej/alg-hej-1", 0.62)];
 
 impl Bokstav for S {
     fn film(&self) -> Film { FILM }
@@ -482,7 +494,7 @@ impl Bokstav for S {
         match id {
             "4x" => Some([HEMMA, 610., 1.32]),
             "5x" => Some([HEMMA - 60., 480., 1.45]),
-            "g7" => Some([RX + 60., 600., 1.12]),
+            "g7" => Some([RX + 60., 610., 1.12]),
             "g2" => Some([900., 560., 1.12]),
             "g8" => Some([RX, 545., 1.45]),
             _ => None,
@@ -539,16 +551,18 @@ impl Bokstav for S {
             if s < 3.85 { l.mellan.push(Svgr::empty()); l.fram.insert(0, sand_pa_nosen(x, &fp, 1.)); }
             let u = (s - 3.8) / 0.7; if (0. ..1.).contains(&u) { for i in 0..12 { let (v, r) = (PI * (0.15 + 0.7 * slump(i, 1)), 60. + 150. * slump(i, 2)); l.fram.push(svgr!(<circle cx={x + v.cos() * r * u * 1.6} cy={505. + v.sin() * r * u * 0.5 + 60. * u * u} r={7. * (1. - 0.5 * u)} fill="#E3C288" opacity={1. - u * u} />)); } } } }
         // simringen runt magen: baksidan bakom älgen, framsidan framför
-        if id == "2c" || id == "2x" { if let Some((x, (_, p), _)) = m.algen(t) {
+        if id == "2c" || id == "2x" { if let Some((x, (f, p), _)) = m.algen(t) {
             let faller = if id == "2x" { kl(0., 1., (s - RAMLAR) / 0.4) } else { 0. };
             let gung = if id == "2x" { stund(s, 0.2, RAMLAR + 0.2, 0.4) } else { 0. }; let fas = 0.8 * (s - 0.2);
             let studs = if id == "2x" { 26. * puls(s, RAMLAR + 0.4, RAMLAR + 0.66) } else { 0. };
-            let y = mix(712. + p.bas.lyft * ES * 0.8, MARK + 4., faller * faller) - studs + 8. * (2. * PI * fas).cos() * gung;
-            let (rx, v, sy) = (x + 24. * sv(fas, 1.) * gung, 6. * (2. * PI * fas + 0.7).sin() * gung + 2. * sv(s, 3.) * puls(s, RAMLAR + 0.4, RAMLAR + 1.1), mix(RING_P, 0.66, faller));
-            if faller > 0.5 && s < 7.4 { l.mellan.push(m.skugga(rx, MARK + 10., 0.5 * RING_B, 0.31 * RING_B * sy, 0.10 * faller)); }
+            let y = mix(RING_Y + p.bas.lyft * ES * 0.8, RING_G, faller * faller) - studs + 8. * (2. * PI * fas).cos() * gung;
+            // ringen följer med när kroppen lutar sig, tills den ramlar
+            let lut = (f.luta + p.bas.luta + 2. * p.bas.rikt) * (1. - faller); let kropp = p.bas.x * ES * (1. - faller) + (MARK - RING_Y) * lut.to_radians().tan();
+            let (rx, v, sy) = (x + kropp + 21. * sv(fas, 1.) * gung, 0.6 * lut + 6.5 * (2. * PI * fas + 0.7).sin() * gung + 2. * sv(s, 3.) * puls(s, RAMLAR + 0.4, RAMLAR + 1.1), 1. - 0.12 * puls(s, RAMLAR + 0.36, RAMLAR + 0.6));
+            if faller > 0.5 && s < 7.4 { l.mellan.push(m.skugga(rx, RING_G + 16., 0.5 * RING_B, 0.239 * RING_B, 0.10 * faller)); }
             let u = if id == "2x" { kl(0., 1., (s - 7.4) / 0.55) } else { 0. };
             if u <= 0. { l.mellan.push(ring(ctx, false, rx, y, v, sy)); l.fram.push(ring(ctx, true, rx, y, v, sy)); }
-            else if u < 1. { let tg = &m.f.ting[1]; let k = mjukt(u); l.fram.push(sakbild(ctx, tg, mix(rx, tg.hand[0], (0.5 * PI * u).sin()), mix(y, tg.hand[1], k) - 4. * 40. * u * (1. - u), mix(RING_B, tg.tal.w * tg.tal.skala * ES, k), tg.v * k, [1., mix(0.64, 1., k)])); }
+            else if u < 1. { let tg = &m.f.ting[1]; let k = mjukt(u); l.fram.push(ring_hel(ctx, k, mix(rx, tg.hand[0], (0.5 * PI * u).sin()), mix(y, tg.hand[1], k) - 4. * 40. * u * (1. - u), mix(RING_B, tg.tal.w * tg.tal.skala * ES, k), tg.v * k)); }
         } }
         // vattnet: droppen på nosen, strålarna, dropparna efteråt och när älgen skakar av sig
         if id == "3c" { for (i, a) in [0.7, 1.25, 1.8].iter().enumerate() { let u = (s - a) / 0.5; if (0. ..1.).contains(&u) { let x = m.algen(t).map_or(0., |a| a.0) - 205. + 40. * i as f64; l.fram.push(droppe(x, 560. + (MARK - 560.) * u * u, 11., 1.)); } } }
@@ -613,11 +627,11 @@ impl Bokstav for S {
                 <path d={format!("M{} {ner} q18 -20 40 -11 q22 -14 44 0 q20 -4 34 11Z", SPADE_X - 60.)} fill="#E9CD96" stroke="#D0AC70" stroke-width="4" stroke-linejoin="round" opacity={e(a, -0.04, 0.02)} /></g>)); }
         // simringen: ur väskan i en hög båge över älgen, och platt på sanden framför slottet
         let a = m.t0("g5") + 1.7;
-        if let Some(([_, y], u)) = bage(a, 1.1, [RX, RY], 1250.) { let x = mix(vx, RX, e(u, 0.2, 0.62)); let tr = &m.f.ting[1]; let k = mix(0.42, 1., e(u, 0.22, 0.6));
-            let b = bild(ctx, "simring.png", tr.wh, x, y, RING_B * k, -14. * (PI * u).sin(), [1., mix(1., 0.62, e(u, 0.6, 1.))], 1.); if u < 0.14 { l.i_vaskan.push(b) } else { l.fram.push(b) } }
+        if let Some(([_, y], u)) = bage(a, 1.1, [RX, RY], 1250.) { let x = mix(vx, RX, e(u, 0.2, 0.62)); let k = mix(0.42, 1., e(u, 0.22, 0.6));
+            let b = ring_hel(ctx, 1. - e(u, 0.45, 1.), x, y, RING_B * k, -14. * (PI * u).sin()); if u < 0.14 { l.i_vaskan.push(b) } else if u < 0.45 { l.fram.push(b) } else { l.mellan.push(b) } }      // ner bakom älgen, där den sedan ligger
         if t >= a + 1.1 { let i_ringen = ["g7", "g8", "h2"].contains(&id); let duns = puls(t, a + 1.1, a + 1.4);
-            let (y, sy) = (RY, RING_P * 1.04 * (1. - 0.12 * duns));
-            l.mellan.push(m.skugga(RX, y + 8., 0.5 * RING_B + 8., 0.31 * RING_B * sy + 6., 0.12));
+            let (y, sy) = (RY, 1. - 0.12 * duns);
+            l.mellan.push(m.skugga(RX, y + 14., 0.5 * RING_B + 8., 0.239 * RING_B * sy + 6., 0.12));
             l.mellan.push(ring(ctx, false, RX, y, 0., sy)); if i_ringen { l.fram.push(ring(ctx, true, RX, y, 0., sy)) } else { l.mellan.push(ring(ctx, true, RX, y, 0., sy)) } }
         // sandalerna: en i taget framför älgen, som hoppar i dem
         let g6 = m.t0("g6"); let i_sandalerna = t >= g6 + HOPP_I + 0.5;
@@ -640,7 +654,7 @@ impl Bokstav for S {
         // havet, långt bort
         let mut l = vec![matta("effekter/vagor/vagor-1.m4a", at("g1", 0.), m.langd, 0.5, 1.5, 2.0), matta("effekter/vagor/vagor-4.m4a", at("g1", 2.4), m.langd, 0.4, 1.5, 2.0)];
         // öppningen
-        l.extend([kort("simma/simma-2.m4a", at("a1", 0.1), 0.7, 2.5), snapp(at("a1", 2.8), 1.0), fx("ooh-1", at("a1", 3.0), 0.2), fx("fniss-4", at("a1", 4.2), 0.5), kort("simma/simma-2.m4a", at("a1", 6.7), 0.5, 2.0)]);
+        l.extend([kort("simma/simma-2.m4a", at("a1", 0.1), 0.7, 2.5), snapp(at("a1", 2.8), 1.0), kort("simma/simma-2.m4a", at("a1", 7.8), 0.5, 2.0)]);
         // sanden
         l.extend([fx("grav-1", at("1b", 0.05), 1.6), fx("swoosh-1", at("1b", 0.35), 0.3), fx("sand-1", at("1b", 1.1), 2.2), fx("grav-1", at("1b", 1.5), 1.6), fx("swoosh-1", at("1b", 1.75), 0.3), fx("sand-2", at("1b", 2.5), 2.4)]);
         l.extend([fx("sand-3", at("1x", 0.75), 1.6), fx("pop-2", at("1x", 1.0), 0.3), fx("ooh-2", at("1x", 2.1), 0.25), fx("fnys-sot-1", at("1x", 3.75), 0.7), fx("fniss-6", at("1x", 4.25), 0.5), fx("sand-4", at("1x", 4.9), 1.4), fx("pop-1", at("1x", 5.5), 0.6)]);

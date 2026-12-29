@@ -205,6 +205,24 @@
      "langd": 1.8
     }
    ]
+  },
+  {
+   "namn": "hej",
+   "nar": "älgen hälsar: svarar på Malins hej och hej då (29/12, inte avlyssnat av Sanna än)",
+   "filer": [
+    {
+     "fil": "alg-hej/alg-hej-1",
+     "lufs": -11.4,
+     "db": -11.6,
+     "langd": 1.08
+    },
+    {
+     "fil": "alg-hej/alg-hej-2",
+     "lufs": -11.9,
+     "db": -11.1,
+     "langd": 1.07
+    }
+   ]
   }
  ]
 }

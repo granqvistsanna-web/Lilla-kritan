@@ -105,7 +105,9 @@ FRAGOR_TAGNA.update({f: {f'vad-blir-det-{n}' for n in range(1, i + 1)} for i, f 
 # fordon-mixen (2026-12-25): sex fordonspussel på samma sätt (RESA nedan gäller därför båda mixarna)
 FORDON = [f'pussel-fordon-{n}' for n in range(1, 7)]
 OPPNA.update({f: OPPNA[r] for f, r in zip(FORDON, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(FORDON, RESA)})
-RESA += FORDON
+STADER = [f'pussel-stader-{n}' for n in range(1, 6)]     # städmixen (2026-12-29), likadant
+OPPNA.update({f: OPPNA[r] for f, r in zip(STADER, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(STADER, RESA)})
+RESA += FORDON + STADER
 SVARARE = ('pussel-svarare-prov', 'pussel-svarare-prov-12')       # prov 2026-12-25: ladan i 16 bitar med fina snitt och det raskare tempot (snabb), mix 9:s inställningar
 # tider (s)
 IN, VISA, LAGG, MELLAN = 0.8, 1.3, 0.8, 0.8      # lugnare: biten visas längre, längre paus mellan bitarna
@@ -198,6 +200,7 @@ def rutnat(w, h, snitt):
             a = j * nx + i; cw, ch = X[i + 1] - X[i], Y[j + 1] - Y[j]; jamn = (i + j) % 2 == 0
             for b, cx, cy, dx, dy in ([(a + 1, X[i + 1], Y[j] + (Y[j + 1] - Y[j]) * (0.42 if i % 2 else 0.58), 1, 0)] if i < nx - 1 else []) + \
                                      ([(a + nx, (X[i] + X[i + 1]) / 2, Y[j + 1], 0, 1)] if j < ny - 1 else []):
+                if (a, b) in snitt.get('utan', ()): continue      # rak skarv: ihopslagna rutor, eller där knoppen skulle bita i ledtråden
                 r, vem = h * 0.058, jamn
                 if fin:
                     d, stor, vem = rng.uniform(0.05, 0.12), rng.uniform(0.88, 1.08), rng.random() < 0.5

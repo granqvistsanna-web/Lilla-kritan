@@ -4,6 +4,10 @@ Femte **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 18.
 
+## LÄGE 2026-12-29, onigiri (gäller före texten nedan)
+
+Sanna 29/12: *"lägg till att den heter onigiri"* och *"och typ en vanligt mellanmål i japan"*. Två nya repliker i fikapausen, 30b *Den heter onigiri.* och 31b *Onigiri är ett vanligt mellanmål i Japan.* (`tagning-6-onigiri.mp3`, 75 tecken). Nu 63 repliker, `FIKA` 88,033 s och filmen 5:12. Nallen blundar bara under rad 31, annars blundade den i 10 s (`lagg-pa-tokyo.py`). Förra förhandsvisningen: `film/aldre/avsnitt-129-fore-onigiri.mp4`. **Kvar:** Sanna lyssnar och tittar, sedan slutrendering. Inget är committat.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5.07, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-129-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och anteckningen vid 1:00 är åtgärdad. Molnen driver nu sakta i första bilden, som annars stod helt still. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -103,9 +107,9 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ gjorda 27/12 och sedda i scenerna | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | ✅ **inspelad, delad och kontrollerad 28/12:** 61 av 61 repliker, −3 dBFS, jämförda ord för ord med whisper, även i den färdiga filmen. *"Mm!"* låg i raden före och är flyttat. Ingen har lyssnat än. Omtagningar kräver ett nytt ja från Sanna | `assets/ljud/roster/bussen-till-tokyo/`, `rost-*.txt` |
+| 4 · Röst | ✅ **inspelad, delad och kontrollerad 28/12:** 63 av 63 repliker (30b och 31b inspelade 29/12), −3 dBFS, jämförda ord för ord med whisper, även i den färdiga filmen. *"Mm!"* låg i raden före och är flyttat. Ingen har lyssnat än. Omtagningar kräver ett nytt ja från Sanna | `assets/ljud/roster/bussen-till-tokyo/`, `rost-*.txt` |
 | 5 · Ljud | ⏳ `ljud/bygg-tokyo.py` med Malins röst 28/12: −15,2 LUFS (som 106–110), toppar −2,3 dB, inga repliker krockar, rad 15 kommer 0,1 s efter att sista vagnen är ute. Tåget susar (`ljud/svisch-1`), `tag-tjoff` används inte. **Ingen har lyssnat** | |
-| 6 · Förhandsvisning | ⏳ **med Malins röst, 5:07, `granska` sedan 28/12.** `qa-film.sh` flaggar bara stillbilden vid 0:14. Täta bilder granskade: karpen, tåget, fågeln, blomregnet, fikapausens teckningar, slutplatsen och skarvarna | `film/avsnitt-129-forhandsvisning.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh rost` |
+| 6 · Förhandsvisning | ⏳ **med Malins röst och onigirin, 5:12, `granska` 29/12.** `qa-film.sh` flaggar bara stillbilden vid 0:14. Täta bilder granskade: karpen, tåget, fågeln, blomregnet, fikapausens teckningar, slutplatsen och skarvarna | `film/avsnitt-129-forhandsvisning.mp4`, `nalle-flow/rendera-tokyo.sh`, `satt-ihop-tokyo.sh rost` |
 
 ## Kort
 
@@ -231,7 +235,7 @@ Malin säger inte *körsbär* här, och det är en enda gren, inte ett träd. F�
 | **turkos rullgardin**, kritan ritar risbollen på sitt fat: en rundad trekant med riskorn och en mörk remsa nertill | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | risbollen fylls i | 30 *En risboll!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| risbollen vickar till och står kvar. Nallen slickar sig om munnen | 31 *Riset är mjukt och klibbigt.* | `nalle-nojd-2` (−18,2) |
+| risbollen vickar till och står kvar. Nallen slickar sig om munnen | 30b *Den heter onigiri.* · 31 *Riset är mjukt och klibbigt.* · 31b *Onigiri är ett vanligt mellanmål i Japan.* (risbollen vickar till en gång till) | `nalle-nojd-2` (−18,2) efter 31b |
 | **lila rullgardin**, kritan ritar solfjädern: en halvcirkel med veck, spjälor och tre blommor, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | solfjädern fylls i | 33 *En solfjäder!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | solfjädern vajar lugnt fram och tillbaka, med en liten bris vid kanterna. Nallen tittar upp | 34 *Den fläktar så skönt.* | `nalle-wow-2` (−8,6) |
@@ -283,7 +287,7 @@ Lyktorna är släta och röda, utan tecken eller text.
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-tokyo/`. 61 rader, 1 928 tecken med taggar och radbrytningar enligt inspelningskön (1 877 utan radbrytningarna, ca 1 367 utan taggar), och ungefär 99 s tal.
+Fem tagningar och `tagning-6-onigiri` (30b och 31b, 29/12), en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-tokyo/`. 61 rader, 1 928 tecken med taggar och radbrytningar enligt inspelningskön (1 877 utan radbrytningarna, ca 1 367 utan taggar), och ungefär 99 s tal.
 
 Lyssna särskilt på *Tokyo* (betoning på *To*), *glasögonfågel* (ett långt ord, ska inte hackas), *körsbärsträd* och *risboll*.
 
@@ -299,6 +303,7 @@ Källkollade 2026-12-27 (sidorna öppnade och lästa, om inget annat står).
 | 14, 15 | snabbtågens nos är lång, och en modells nos gjordes efter kungsfiskarens näbb. Tågen hör till världens snabbaste | Trellis om ingenjören bakom nosen, Railway Gazette 2025 (320 km/h) |
 | 19, 20 | fågeln heter glasögonfågel och har en vit ring runt ögat | Wikipedia. Artens hela namn är längre, *glasögonfågel* är släktets namn och räcker för barn |
 | 21 | glasögonfågeln äter nektar | Wikipedia. Att den gör det just i körsbärs- och plommonblommor står bara i sökträffar |
+| 30b, 31b | risbollen heter onigiri och är ett vanligt mellanmål i Japan | Sanna 29/12 |
 | 31 | riset i en risboll är klibbigt, och bollen är ofta en trekant med en remsa sjögräs | Wikipedia om onigiri, Japans jordbruksdepartement |
 | 34 | en solfjäder fläktar svalt | allmänt känt, ingen källa behövs |
 | 37 | trädgårdar i Tokyo har karpdammar med små röda bågbroar | Hotel New Otanis trädgård |

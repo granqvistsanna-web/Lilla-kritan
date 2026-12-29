@@ -14,7 +14,7 @@ H='simma/simma'; m44=rad('delfinen','44')+L['44']; m45=rad('delfinen','45')     
 STOPP=dict(
   krabban=stopp('krabban',lambda t:[(t['kliv']+.2+.24*k,f'tass/tass-{k%3+1}',-22) for k in range(int((t['kliv1']-t['kliv']-.2)/.24))]+[(rad('krabban','7')+.35*k,f'tass/tass-{k%3+1}',-19) for k in range(4)]+[(t['handl']+.1,E+'krabba-klapper-1',-12),(t['handl']+.6+L['8']+.1,E+'krabba-klapper-2',-15)]
     +[(t['k2']+.6+.42*k,f'tass-klapp/tass-klapp-{k%3+1}',-13) for k in range(5)]+[(t['harm']+1.6+L['9']+.05,'nalle-glad/nalle-glad-2',-15),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
-  skoldpaddan=stopp('skoldpaddan',lambda t:[(t['kliv']+.1,H+'-2',-20),(t['k2']+.5,'nalle-hmm/nalle-hmm-1',-11.2),(t['hejda']+L['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
+  skoldpaddan=stopp('skoldpaddan',lambda t:[(t['kliv']+.1,H+'-2',-20),(rad('skoldpaddan','13b')+.2,H+'-1',-22),(rad('skoldpaddan','15b')+.3,H+'-2',-22),(t['hejda']+L['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
   blackfisken=stopp('blackfisken',lambda t:[(rad('blackfisken','18')-.35,'plopp/plopp-1',-14),(t['kliv']+.1,'blubb/blubb-3',-12),(rad('blackfisken','20')+.2,'glimt/glimt-1',-12),(t['handl']+.2,'blubb/blubb-4',-12),(t['harm']+1.6+L['22']+.05,'nalle-hej/nalle-hej-1',-4.4),(t['hejda']+L['23']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   delfinen=stopp('delfinen',lambda t:[(t['kliv']+.1,H+'-3',-18),(t['pop']+.15,E+'delfin-2',-12),(t['handl']+.2,H+'-3',-18),(t['handl']+.6+L['43']+.05,'nalle-ooo/nalle-ooo-2',-16.3),(m44+1.4,E+'delfin-2',-24),(m45-1.8,H+'-3',-18),(m45+L['45']+.05,'nalle-oj/nalle-oj-5',-7.6),
     (rad('delfinen','46')+L['46']+.05,'nalle-fniss/nalle-fniss-4',-2.7),(t['nick']+.1,E+'delfin-2',-14),(t['hejda']+L['47']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]))

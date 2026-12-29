@@ -20,7 +20,8 @@ V = [('hmm', 'älgen funderar: vad ska den hämta, vad blir det?', [l('hmm-3'), 
      ('mums', 'mat', [l('mums-2'), l('mums-4')]),
      ('puh', 'något är tungt, eller allt är klart', [l('puh-1'), l('puh-3')]),
      ('suck', 'nöjd: väskan är full, framme, mysigt', [l('suck-2'), l('suck-1')]),
-     ('gasp', 'sömnig: kväll och god natt', [l('gasp-3'), l('gasp-4')])]
+     ('gasp', 'sömnig: kväll och god natt', [l('gasp-3'), l('gasp-4')]),
+     ('hej', 'älgen hälsar: svarar på Malins hej och hej då', [l('d-hej-2'), l('d-hej-1')])]
 ut = []
 for namn, nar, ljud in V:
     m = f'{U}/alg-{namn}'; os.makedirs(m, exist_ok=True); filer = []

@@ -1,16 +1,16 @@
 stoppet före: djurets högerkant i fönstret vid start -228 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -417 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1319 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1318 (ska vara < 0)
 rendering 877 frames
-frames 88/877 (10%) 3.8s
-frames 176/877 (20%) 4.6s
-frames 264/877 (30%) 5.5s
-frames 351/877 (40%) 6.4s
-frames 439/877 (50%) 7.4s
-frames 527/877 (60%) 8.5s
-frames 614/877 (70%) 9.5s
-frames 702/877 (80%) 10.9s
-frames 790/877 (90%) 12.1s
-frames 877/877 (100%) 13.1s
-wrote film/hage-hasten-snabb.mp4 in 13.7s
-film/hage-hasten-snabb.mp4 frames 0..877 (0.00s..29.23s) 960x540 in 13.7s
+frames 88/877 (10%) 3.2s
+frames 176/877 (20%) 4.1s
+frames 264/877 (30%) 5.9s
+frames 351/877 (40%) 6.9s
+frames 439/877 (50%) 7.9s
+frames 527/877 (60%) 9.4s
+frames 614/877 (70%) 10.9s
+frames 702/877 (80%) 12.0s
+frames 790/877 (90%) 12.9s
+frames 877/877 (100%) 14.6s
+wrote film/hage-hasten-snabb.mp4 in 16.0s
+film/hage-hasten-snabb.mp4 frames 0..877 (0.00s..29.23s) 960x540 in 16.0s

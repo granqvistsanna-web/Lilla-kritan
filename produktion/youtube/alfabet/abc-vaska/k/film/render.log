@@ -1,0 +1,16 @@
+plats 2: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_k render --draft -o /private/tmp/claude-501/s/781488094781/scratchpad/ny.mp4
+rendering 9039 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 904/9039 (10%) 9.6s
+frames 1808/9039 (20%) 18.8s
+frames 2712/9039 (30%) 31.4s
+frames 3616/9039 (40%) 44.4s
+frames 4520/9039 (50%) 59.9s
+frames 5424/9039 (60%) 78.5s
+frames 6328/9039 (70%) 97.3s
+frames 7232/9039 (80%) 114.6s
+frames 8136/9039 (90%) 129.2s
+frames 9039/9039 (100%) 140.6s
+encoding audio
+wrote /private/tmp/claude-501/s/781488094781/scratchpad/ny.mp4 in 150.3s
+/private/tmp/claude-501/s/781488094781/scratchpad/ny.mp4 frames 0..9039 (0.00s..301.30s) 960x540 in 150.3s

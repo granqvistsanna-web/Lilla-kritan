@@ -12,11 +12,11 @@ const KAKA: SakTal = sak("pepparkaka.png", 516., 640., (165., 590.), (60., 420.)
 const POPP: SakTal = sak("popcorn-1.png", 240., 233., (128., 222.), (120., 200.), 0.62, Some((120., 116.)), &[[120., 116., 220.]]);
 
 const SLAG: &[Slag] = &[
-    // öppningen: kylan syns innan Malin säger den
-    slag("a1", Sidan, 6.0, &[(1.9, "Hej, älgen!"), (4.4, "Vart ska älgen?")]),
+    // öppningen: älgen hälsar tillbaka, och kylan syns innan Malin säger den
+    slag("a1", Sidan, 7.3, &[(1.6, "Hej, älgen!"), (5.9, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.2, &[(1.9, "Älgen ska leka i snön!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven P!")]),
-    slag("a4", Sidan, 5.2, &[(0.5, "Bara saker på P får följa med.")]),
+    slag("a4", Sidan, 4.4, &[(0.5, "Bara saker på P får följa med.")]),
     // 1 päronet: det faller mellan hornen på pannbandet
     slag("1a", Sidan, 2.3, &[]),
     slag("1b", Sidan, 3.2, &[(0.4, "Vad letar älgen efter?")]),
@@ -28,52 +28,46 @@ const SLAG: &[Slag] = &[
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.6, &[(1.5, "Päronet ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
-    // 2 popcornen: de hoppar in själva, och ett landar på P:et
+    // 2 popcornen, gissa ljudet: det poppar utanför bild i 3 s innan något syns. Sedan hoppar de in själva, och ett landar på P:et
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 4.2, &[(1.0, "Vad är det som poppar?")]),
+    slag("2b", Sidan, 7.8, &[(0.6, "Vad är det som poppar?")]),
     slag("2x", Sidan, 3.8, &[(1.5, "Titta på P!")]),
     slag("2c", Sidan, 2.5, &[]),
     slag("2d", Sidan, 2.4, &[(0.4, "Popcorn!")]),
-    slag("2e", Sidan, 5.2, &[(0.5, "Börjar popcorn på P?")]),
+    slag("2e", Sidan, 2.8, &[]),
     slag("2f", Sidan, 3.2, &[(0.2, "Ja! Popcorn börjar också på P.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.8, &[(1.7, "Popcornen ligger i väskan.")]),
-    slag("2i", Sidan, 2.6, &[]),
     // 3 skridskorna börjar på S: älgen åker in, och benen glider isär
     slag("3a", Sidan, 2.3, &[]),
-    slag("3b", Sidan, 3.0, &[(0.7, "Vad är det för ljud?")]),
+    slag("3b", Sidan, 3.6, &[(0.7, "Vad är det för ljud?")]),
     slag("3c", Sidan, 3.2, &[]),
     slag("3x", Sidan, 5.0, &[(1.9, "Hoppsan! Så halt det var!")]),
     slag("3d", Sidan, 2.6, &[(0.4, "Skridskor!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar skridskor på P?")]),
     slag("3f", Sidan, 3.4, &[(0.3, "Nej. Skridskor börjar på S.")]),
     slag("3g", Sidan, 5.2, &[(0.5, "Skridskorna får stanna hemma.")]),
-    // 4 pottan: det tokiga
-    slag("4q", Uppifran, 2.4, &[(0.5, "Vad fattas här?")]),
-    slag("4r", Uppifran, 3.8, &[]),
-    slag("4a", Sidan, 2.3, &[]),
+    // 4 pottan: det tokiga. Ingen siluett före: den avslöjade skämtet
+    slag("4a", Sidan, 2.3, &[(0.35, "Vad letar älgen efter?")]),
     slag("4b", Sidan, 2.6, &[]),
     slag("4c", Sidan, 3.6, &[]),
     slag("4x", Sidan, 7.0, &[(0.4, "Har älgen en ny hatt?")]),
     slag("4d", Sidan, 2.8, &[(0.4, "Det är ju en potta!")]),
-    slag("4e", Sidan, 3.6, &[(0.4, "Potta börjar på P.")]),
     slag("4g", Sidan, 1.5, &[]),
-    slag("4h", Uppifran, 3.7, &[(1.5, "Pottan ligger i väskan.")]),
-    slag("4i", Sidan, 2.6, &[]),
-    // 5 pepparkakan: älgen gör likadant
-    slag("5q", Uppifran, 4.5, &[(0.4, "Och vad fattas här?")]),
+    slag("4h", Uppifran, 3.5, &[]),
+    // 5 pepparkakan, gissa siluetten: filmens enda. Älgen gör likadant
+    slag("5q", Uppifran, 4.8, &[(0.4, "Vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
     slag("5b", Sidan, 3.6, &[(1.0, "Vad är det som luktar så gott?")]),
     slag("5c", Sidan, 2.5, &[]),
     slag("5d", Sidan, 2.4, &[(0.4, "En pepparkaka!")]),
     slag("5x", Sidan, 6.4, &[(1.7, "Älgen gör likadant!")]),
-    slag("5e", Sidan, 3.6, &[(0.4, "Pepparkaka börjar på P.")]),
     slag("5g", Sidan, 1.5, &[]),
-    slag("5h", Uppifran, 3.7, &[(1.5, "Pepparkakan ligger i väskan.")]),
+    slag("5h", Uppifran, 3.5, &[]),
     slag("5i", Sidan, 2.6, &[]),
     // full väska, popcornet i smyg, vägen dit
-    slag("f1", Uppifran, 9.3, &[(0.3, "Vad ligger i väskan?"), (2.4, "Päron."), (3.6, "Popcorn."), (4.8, "Potta."), (6.0, "Pepparkaka."), (7.3, "Alla börjar på P!")]),
-    slag("f2", Sidan, 3.9, &[(0.4, "Väskan är full.")]),
+    slag("f1", Uppifran, 2.6, &[(0.4, "Väskan är full.")]),
+    slag("f2", Sidan, 3.9, &[]),
     slag("f2b", Sidan, 4.3, &[]),       // närbild: tittar sig omkring och äter upp popcornet
     slag("f3", Sidan, 4.4, &[(0.9, "Nu går älgen ut i snön.")]),
     // snön: kritan ritar pulkan, backen, drivan
@@ -89,7 +83,7 @@ const SLAG: &[Slag] = &[
     slag("g9", Sidan, 3.2, &[(0.7, "En gång till!")]),      // här klipps filmen i en mix
     // P:et i helbild och hej då
     slag("h1", Kort, 10.8, &[(0.3, "Bokstaven P."), (2.2, "Päron."), (3.4, "Popcorn."), (4.6, "Potta."), (5.8, "Pepparkaka."), (7.0, "Pulka."), (8.6, "Alla börjar på P!")]),
-    slag("h2", Sidan, 6.2, &[(0.5, "Hej då, älgen!"), (2.8, "Hej då, P!")]),
+    slag("h2", Sidan, 6.6, &[(0.3, "Hej då, älgen!"), (2.8, "Hej då, P!")]),
 ];
 
 const FILM: Film = Film {
@@ -107,7 +101,7 @@ const FILM: Film = Film {
         Ting { bild: "pepparkaka", wh: [516., 640.], ord: "pepparkaka", tal: &KAKA, v: -8., ut: 1., hand: [980., 433.], slapp: [952., 420.] },
     ],
     slag: SLAG,
-    ja_s: [5.0, 4.0, 5.0, 2.2, 2.2],
+    ja_s: [5.0, 1.5, 5.0, 2.2, 2.2],
     broms: &[2, 5],
     charm: true, bonk: true, ute_kam: [900., 480., 0.9], vaska_ute: 240., alg_ute: 780.,
     ritad: Ritad { bild: "pulka.png", wh: [1200., 392.], skala: 0.6, x: PX, fot: MARK + 16., ord: "pulka", kontur: include_str!("../data/pulka-kontur.json"), vanta: [-40., -330.], farg: "#1F6FAE" },
@@ -122,6 +116,7 @@ const HB: f64 = 640. * 0.515 * ES;        // pottans bredd i bild, lika stor i h
 const HATT_Y: f64 = 258.;                 // hattens kant på huvudet, i riggens y
 const SB: f64 = 172.;                     // skridskons bredd på klöven
 const SKLYFT: f64 = 41.;                  // så mycket skenan lyfter älgen (riggpx)
+const HEJ: f64 = 1.5;                     // s i a1 då älgen hälsar tillbaka, från 3,0. Resten av öppningen kommer så mycket senare
 const BONKAR: f64 = 0.75;                 // s in i 1x då päronet slår i pannbandet
 const I_HANDEN: f64 = 1.55;               // och landar i handen
 const PA_PET: f64 = 1.1;                  // s in i 2x då popcornet landar på P:et
@@ -213,8 +208,10 @@ fn armar_ut(fp: Fp, h: f64, k: f64) -> Fp {
 /// sitter på pulkan
 fn sitter(t: f64) -> Fp { let (f, mut p) = satta_sig(&param("glad"), &p0(), 9., 0.9, false); p.golv = vec![SITS / ES, SITS / ES - 14., 0.]; (blinka(f, t), p) }
 
+/// det poppar utanför bild (s in i 2b): väskan och P:et hoppar till för varje
+const POPP_UTE: [f64; 6] = [0.25, 2.45, 2.9, 3.5, 4.1, 4.4];
 /// popcornen som hoppar in i den tomma bilden (2b): [s, x på golvet, y under MARK]
-const HOPPAR_IN: [[f64; 3]; 5] = [[0.4, 1010., 24.], [1.7, 330., 74.], [2.3, 700., 30.], [2.7, 1480., 60.], [3.1, 90., 58.]];
+const HOPPAR_IN: [[f64; 3]; 5] = [[5.1, 1010., 24.], [6.0, 330., 74.], [6.4, 700., 30.], [6.7, 1480., 60.], [6.9, 90., 58.]];
 /// popcornen som far ur bägaren i kastet och regnar ner i den i facket: s in i 2h då de landar
 const REGN: [f64; 3] = [1.15, 1.4, 1.65];
 
@@ -235,22 +232,22 @@ fn snomoln<'a>([x, y]: [f64; 2], k: f64) -> Svgr<'a> {
 
 pub struct P;
 /// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
-const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-leka-i-snon", "04-kritan-ritar-en-bokstav", "05-bokstaven-pe-glad", "06-bara-saker-pa-pe-far", "07-vad-letar-algen-efter", "08-hittade-algen-nagot", "09-namen-var-kom-det-ifran", "10-ett-paron", "11-borjar-paron-pa-pe", "12-ja-paron-borjar-pa-pe", "13-paronet-ligger-i-vaskan", "14-vad-ar-det-som-poppar", "15-titta-pa-pe", "16-popcorn-glad", "17-borjar-popcorn-pa-pe", "18-ja-popcorn-borjar-ocksa-pa", "19-popcornen-ligger-i-vaskan", "20-vad-ar-det-for-ljud", "21-hoppsan-sa-halt-det-var", "22-skridskor", "23-borjar-skridskor-pa-pe", "24-nej-skridskor-borjar-pa-ess", "25-skridskorna-far-stanna-hemma", "26-vad-fattas-har", "27-har-algen-en-ny-hatt", "28-det-ar-ju-en-potta", "29-potta-borjar-pa-pe", "30-pottan-ligger-i-vaskan", "31-och-vad-fattas-har", "32-vad-ar-det-som-luktar", "33-en-pepparkaka", "34-algen-gor-likadant", "35-pepparkaka-borjar-pa-pe", "36-pepparkakan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-paron", "39-popcorn", "40-potta", "41-pepparkaka", "43-alla-borjar-pa-pe", "44-vaskan-ar-full", "45-nu-gar-algen-ut-i", "46-framme", "47-men-vad-ska-algen-aka", "48-skridskorna-ar-ju-hemma", "49-kritan-ritar-nagot-pa-pe", "50-hmm", "51-vad-blir-det", "52-en-pulka", "53-pulka-borjar-pa-pe", "54-tack-kritan", "38-paron", "16-popcorn-glad", "41-pepparkaka", "55-och-en-potta", "56-oj-algen-ar-alldeles-vit", "57-en-gang-till", "58-bokstaven-pe", "38-paron", "16-popcorn-glad", "40-potta", "41-pepparkaka", "42-pulka", "43-alla-borjar-pa-pe", "59-hej-da-algen", "60-hej-da-pe"];
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-leka-i-snon", "04-kritan-ritar-en-bokstav", "05-bokstaven-pe-glad", "06-bara-saker-pa-pe-far", "07-vad-letar-algen-efter", "08-hittade-algen-nagot", "09-namen-var-kom-det-ifran", "10-ett-paron", "11-borjar-paron-pa-pe", "12-ja-paron-borjar-pa-pe", "13-paronet-ligger-i-vaskan", "14-vad-ar-det-som-poppar", "15-titta-pa-pe", "16-popcorn-glad", "18-ja-popcorn-borjar-ocksa-pa", "19-popcornen-ligger-i-vaskan", "20-vad-ar-det-for-ljud", "21-hoppsan-sa-halt-det-var", "22-skridskor", "23-borjar-skridskor-pa-pe", "24-nej-skridskor-borjar-pa-ess", "25-skridskorna-far-stanna-hemma", "07-vad-letar-algen-efter", "27-har-algen-en-ny-hatt", "28-det-ar-ju-en-potta", "26-vad-fattas-har", "32-vad-ar-det-som-luktar", "33-en-pepparkaka", "34-algen-gor-likadant", "44-vaskan-ar-full", "45-nu-gar-algen-ut-i", "46-framme", "47-men-vad-ska-algen-aka", "48-skridskorna-ar-ju-hemma", "49-kritan-ritar-nagot-pa-pe", "50-hmm", "51-vad-blir-det", "52-en-pulka", "53-pulka-borjar-pa-pe", "54-tack-kritan", "38-paron", "16-popcorn-glad", "41-pepparkaka", "55-och-en-potta", "56-oj-algen-ar-alldeles-vit", "57-en-gang-till", "58-bokstaven-pe", "38-paron", "16-popcorn-glad", "40-potta", "41-pepparkaka", "42-pulka", "43-alla-borjar-pa-pe", "59-hej-da-algen", "60-hej-da-pe"];
 
 /// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
-const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.7, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 2.2, "alg-suck/alg-suck-2", 1.06)];
+const ALG: &[(&str, f64, &str, f64)] = &[("a1", 3.2, "alg-hej/alg-hej-1", 0.62), ("a2", 0.15, "alg-hihi/alg-hihi-1", 1.12), ("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.7, "alg-hmpf/alg-hmpf-1", 0.62), ("4x", 2.25, "alg-hihi/alg-hihi-2", 1.01), ("f2", 2.2, "alg-suck/alg-suck-2", 1.06), ("h2", 1.55, "alg-hej/alg-hej-1", 0.62)];
 
 impl Bokstav for P {
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-p", ROST) }
     fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
 
-    fn small(&self, m: &M) -> Vec<f64> { [("1b", 1.9), ("3b", 0.3), ("3b", 1.0), ("4b", 1.2)].map(|(id, s)| m.t0(id) + s).to_vec() }
+    fn small(&self, m: &M) -> Vec<f64> { [("1b", 1.9), ("3b", 0.3), ("3b", 1.0), ("4b", 1.2)].into_iter().chain(POPP_UTE.map(|s| ("2b", s))).map(|(id, s)| m.t0(id) + s).collect() }
     fn market(&self, _m: &M, _t: f64, id: &str, s: f64) -> Min {
         match id {
             // popcornet landar, P:et skakar av sig det
             "2x" => Min { blick: Some(-0.5 * stund(s, 2.9, 3.7, 0.2)), hopp: -12. * puls(s, PA_PET, PA_PET + 0.3) + 16. * puls(s, PA_PET + 0.3, PA_PET + 0.7), vick: 13. * skaka(s - 2.2, 3.) * stund(s, 2.2, 3.1, 0.15), ..Min::default() },
-            "2b" => Min { blick: Some(if s < 1.7 { 0.6 } else { -0.7 }), ..Min::default() },
+            "2b" => Min { blick: Some(lin(s, &[(2.4, 0.6), (2.6, -0.7), (3.7, -0.7), (3.9, 0.6), (4.9, 0.6), (5.1, -0.7)])), ..Min::default() },
             "3b" => Min { blick: Some(0.95 * e(s, 0.4, 0.7)), hopp: 12. * puls(s, 0.3, 0.6) + 12. * puls(s, 1.0, 1.3), vick: 9. * e(s, 1.5, 1.9), ..Min::default() },
             "3c" => Min { blick: Some(mix(1., 0.85, s / 3.2)), ..Min::default() },
             // det luktar gott: P:et lutar sig mot kanten för att se
@@ -288,13 +285,15 @@ impl Bokstav for P {
         let ut = |hz: f64, tid: f64| if s > 0. { (2. * PI * hz * s).sin() * (1. - kl(0., 1., s / tid)) } else { 0. };
         match i { 1 => [0., -34. * puls(s, 0.2, 0.62), 6. * puls(s, 0.2, 0.62)], 2 => [0., REGN.iter().map(|a| 7. * puls(s + 0.7, *a, a + 0.2)).sum::<f64>(), 0.], 4 => [0., 0., 11. * ut(1.9, 1.5)], 5 => [16. * ut(0.9, 1.6), 0., 8. * ut(0.9, 1.6)], _ => [0.; 3] }
     }
+    /// facken är tomma tills saken landar, så att väskan inte avslöjar gissningarna. Bara pepparkakan får sin siluett, när Malin frågar
+    fn siluett(&self, m: &M, i: usize, t: f64) -> f64 { if i == 5 { e(t, m.t0("5q"), m.t0("5q") + 0.4) } else { 0. } }
     fn landljud(&self, _m: &M, i: usize) -> Option<(&'static str, f64)> { (i == 4).then_some(("ding-1", 0.35)) }
     fn vaskan(&self, m: &M, t: f64) -> [f64; 2] { let s = t - m.t0("f2") - POPPAR; [1.6 * skaka(s, 8.) * stund(s, -0.5, 0.25, 0.1), 14. * puls(s, -0.05, 0.3)] }
 
     /// pannbandet hoppar i kylan och trycks ihop av päronet, och snön ligger över hela älgen i drivan
     fn plagget<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, plagg: Svgr<'a>) -> Svgr<'a> {
         let (a, x, g8, h) = (t - m.t0("a1"), t - m.t0("1x") - BONKAR, t - m.t0("g8"), t - m.t0("4x"));
-        let y = -9. * puls(a, 3.95, 4.2) + 9. * puls(x, 0., 0.3) + 92. * e(h, NER, NER + 0.25) * (1. - e(h, UPP, UPP + 0.25));
+        let y = -9. * puls(a - HEJ, 3.95, 4.2) + 9. * puls(x, 0., 0.3) + 92. * e(h, NER, NER + 0.25) * (1. - e(h, UPP, UPP + 0.25));
         if !(0. ..SKAKAR + 0.7).contains(&g8) { return svgr!(<g transform={format!("translate(0 {y:.2})")}>{plagg}</g>); }
         let Some(im) = ctx.get_image("alg-sno.png") else { return plagg };
         // under pottan är det torrt: mitten av pannbandet syns, med en vågig snökant runt om. Snön rinner av uppifrån och ner
@@ -316,13 +315,15 @@ impl Bokstav for P {
         let (x, fp, sak): Alg = match id {
             // öppningen: springer in, vinkar, huttrar i hela kroppen och rättar till pannbandet
             "a1" | "a2" => {
-                let s = if id == "a1" { s } else { s + 5.8 };
+                let r = if id == "a1" { s } else { s + 5.8 + HEJ };
+                let s = if r < 3.0 { r } else { (r - HEJ).max(3.0) };      // står kvar medan älgen hälsar
+                let hej = stund(r, 3.05, 4.5, 0.2);
                 if s < 1.7 { let (x, fp) = springer(s, UTE_H, HEMMA, 1.7, 0.45, None, t); return Some(Some((x, fp, None))); }
                 let k = stund(s, 3.15, 4.0, 0.12) + 0.6 * stund(s, 5.6, 6.2, 0.12);
                 let ner = e(s, 8.3, 8.7);
-                let fp = vinka(star_fp(-0.5 * ner, [-13. * ner, 4. * ner], t), s - 1.9, stund(s, 1.9, 3.1, 0.25));
-                let (f, mut p) = min(min(min(fp, "overraskad", stund(s, 3.05, 4.2, 0.12)), "jatteglad", stund(s, 7.0, 8.4, 0.15)), "glad", e(s, 8.4, 8.6));
-                p.bas.x += 5. * skaka(s, 9.) * k; p.bas.bred += 0.02 * k; p.bas.strack += -0.03 * k + 0.05 * puls(s, 6.95, 7.5); p.bas.luta += 1.2 * skaka(s, 9.) * k; p.bas.oron = [8. * skaka(s, 9.) * k; 2]; p.bas.lyft -= 40. * puls(s, 7.0, 7.4);
+                let fp = vinka(star_fp(-0.5 * ner, [-13. * ner, 4. * ner], t), r - 3.05, hej);
+                let (f, mut p) = min(min(min(fp, "overraskad", stund(s, 3.05, 4.2, 0.12)), "jatteglad", stund(s, 7.0, 8.4, 0.15) + hej), "glad", e(s, 8.4, 8.6));
+                p.bas.x += 5. * skaka(s, 9.) * k; p.bas.bred += 0.02 * k; p.bas.strack += -0.03 * k + 0.05 * puls(s, 6.95, 7.5); p.bas.luta += 1.2 * skaka(s, 9.) * k; p.bas.oron = [8. * skaka(s, 9.) * k; 2]; p.bas.lyft -= 40. * puls(s, 7.0, 7.4) + 34. * puls(r, 3.1, 3.5);
                 (HEMMA, (f, p), None)
             }
             // päronet: tillbaka med tomma händer, rycker på sig
@@ -447,7 +448,7 @@ impl Bokstav for P {
         let v5 = m.f.ting[4].v;
         match id {
             // andedräkten: ett litet moln som stiger och löses upp
-            "a1" | "a2" => { let u = (s + if id == "a2" { 5.8 } else { 0. } - 4.1) / 2.0;
+            "a1" | "a2" => { let u = (s + if id == "a2" { 5.8 + HEJ } else { 0. } - 4.1 - HEJ) / 2.0;
                 if (0. ..1.).contains(&u) { let (x, y, r) = (HEMMA + 50. + 300. * e(u, 0., 1.1), 560. - 130. * u, 12. + 40. * e(u, 0., 0.7));
                     l.fram.push(svgr!(<g opacity={0.92 * stund(u, 0., 1., 0.3)} fill="#FFFFFF"><circle cx={x} cy={y} r={r} /><circle cx={x + 1.1 * r} cy={y + 0.2 * r} r={0.8 * r} /><circle cx={x - r} cy={y + 0.25 * r} r={0.7 * r} /><circle cx={x + 0.2 * r} cy={y + 0.45 * r} r={0.85 * r} /></g>)); } }
             // löven singlar in från trädet utanför bild
@@ -573,14 +574,16 @@ impl Bokstav for P {
         let kort = |fil: &str, t: f64, vol: f64, langd: f64| json!({ "fil": format!("assets/ljud/effekter/{fil}"), "t": t, "vol": vol, "langd": langd, "fade": 0.25 });
         let mut l = vec![matta("effekter/vinterljud/vinterljud-2.m4a", at("g1", 0.), m.langd, 0.12, 1.5, 2.0)];
         // kylan
-        l.extend([fx("huttra-1", at("a1", 3.15), 0.6), fx("moln-puff-2", at("a1", 4.1), 0.4), fx("jippi-4", at("a2", 1.2), 0.4)]);
+        l.extend([fx("huttra-1", at("a1", 3.15 + HEJ), 0.6), fx("moln-puff-2", at("a1", 4.1 + HEJ), 0.4), fx("jippi-4", at("a2", 1.2), 0.4)]);
         // trädet och päronet
         l.extend([fx("tra-knarr-1", at("1b", 0.3), 0.5), fx("prassel-krona-1", at("1b", 0.7), 0.7), fx("prassel-krona-2", at("1b", 1.9), 0.7), fx("prassel-lov-1", at("1b", 1.2), 0.4)]);
         l.extend([fx("apple-studs-1", at("1x", BONKAR), 0.8), fx("boing-1", at("1x", BONKAR + 0.03), 0.4), fx("landa-mjuk-1", at("1x", I_HANDEN), 0.7), fx("ooh-1", at("1x", I_HANDEN + 0.25), 0.25), fx("fniss-6", at("1x", 4.0), 0.5)]);
         l.push(fx("apple-studs-2", at("1h", 0.7 + 0.62), 0.5));
         // popcornen
         l.extend(HOPPAR_IN.iter().enumerate().flat_map(|(i, [a, ..])| [fx(&format!("pop-{}", 1 + i % 4), at("2b", *a), 0.8), fx(&format!("pop-{}", 1 + (i + 2) % 4), at("2b", a + 0.75), 0.25)]));
-        l.push(fx("popcorn-1", at("2b", 0.3), 0.35));
+        // först utanför bild: ledtråden
+        l.extend(POPP_UTE.iter().enumerate().map(|(i, a)| fx(&format!("pop-{}", 1 + i % 4), at("2b", *a), 0.6)));
+        l.extend([fx("popcorn-1", at("2b", 2.3), 0.5), fx("popcorn-1", at("2b", 5.0), 0.35)]);
         l.extend([fx("pop-3", at("2x", 0.05), 0.7), fx("pop-2", at("2x", PA_PET), 0.7), fx("boing-1", at("2x", PA_PET + 0.05), 0.35), fx("plopp-1", at("2x", 2.8), 0.4)]);
         l.extend(REGN.iter().enumerate().map(|(k, a)| fx(&format!("pop-{}", k + 1), at("2h", *a), 0.6)));
         // skridskorna

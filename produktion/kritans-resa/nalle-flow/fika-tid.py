@@ -6,7 +6,7 @@ import re,sys,pathlib
 H=pathlib.Path(__file__).resolve().parent; p=sys.argv[1]; S=H.parent/'stopp/src'
 R={a:float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',(S/f'{p}_rader.rs').read_text())}
 k=(H/f'fika/src/{p}.rs').read_text(); m=(H/'fika/src/main.rs').read_text()
-K={}
+K=dict(R)
 for a,b in re.findall(r'const (\w+): (?:f64|\[f64; \d\]) = ([\w. +\-\[\],]+);',k):          # tal och listor av tal, också "IN[1] - 0.15" (136)
     try: K[a]=eval(b,{},K)
     except Exception: pass
@@ -19,7 +19,7 @@ def vantar(liv):      # hur länge saken rör sig innan Malin säger den sanna s
 t=2.9+vill+.35+brum+.15+2.03+3.1+6.6-.35      # rullgardinen är nere
 for i,(rit,liv,fr,na,fa) in enumerate(saker):
     fakta=t+(.15 if i else .55)+.5+float(rit)+.4+R[fr]+3.+.8+.4+.25+R[na]+.3+vantar(liv)
-    t=fakta+R[fa]+.9+(0 if i else 1.7)
+    t=fakta+K[fa]+.9+(0 if i else 1.7)
 tut=t+.7+2.7+.4+aker+.15; slut=int((tut+2.1)*30+.5)/30
 mjuk=lambda x:(lambda x:x*x*(3-2*x))(min(1.,max(0.,x)))
 fart=lambda t:1-mjuk((t-.4)/2.) if t<2.4 else mjuk((t-tut-.1)/1.5)

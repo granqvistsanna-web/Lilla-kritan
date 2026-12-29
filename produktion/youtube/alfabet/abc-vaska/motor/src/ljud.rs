@@ -32,7 +32,7 @@ impl M {
         // en ton per sak, i musikens tonart (C-dur), och alla fyra i följd när väskan är full
         if self.f.charm { l.extend(["c", "d", "e", "g"].iter().enumerate().map(|(k, n)| fx(&format!("xylofon-{n}"), at("f2", 1.85 + 0.2 * k as f64), 0.16))); }
         // uppräkningen, locket, framme: kritan ritar, sakerna hoppar upp ur väskan
-        for k in 0..4 { l.push(fx(&format!("pop-{}", k + 1), self.pop(k), 0.7)); }
+        if self.raknar() { for k in 0..4 { l.push(fx(&format!("pop-{}", k + 1), self.pop(k), 0.7)); } }
         l.extend([fx("lampa-klick-2", at("f2", 1.6), 0.9), fx("jippi-4", at("g1", 3.4), 0.5), fx("ding-2", at("g4", 0.1), 0.6)]);
         l.push(json!({ "fil": "assets/ljud/effekter/krita-ritar/krita-ritar-2.m4a", "t": at("g3", 0.9), "vol": 0.7, "langd": 4.7 }));
         if self.f.bonk { l.push(fx("duns-3", at("g1", BONK), 0.6)); }
@@ -46,7 +46,7 @@ impl M {
         if filer.is_empty() { for x in l.iter_mut() { x["vol"] = json!(x["vol"].as_f64().unwrap() * 2.); } return l; }
         let tider: Vec<f64> = self.f.slag.iter().flat_map(|s| s.text.iter().map(|x| self.t0(s.id) + x.0)).collect();
         assert_eq!(tider.len(), filer.len(), "rösten: {} repliker i slagen men {} filer i rost()", tider.len(), filer.len());
-        l.extend(tider.iter().zip(filer).map(|(t, f)| json!({ "fil": format!("assets/ljud/roster/{mapp}/{f}.m4a"), "t": t, "vol": 2.5 })));
+        l.extend(tider.iter().zip(filer).filter(|(_, f)| !f.is_empty()).map(|(t, f)| json!({ "fil": format!("assets/ljud/roster/{mapp}/{f}.m4a"), "t": t, "vol": 2.5 })));
         l.extend(self.b.algljud().iter().map(|&(id, s, fil, vol)| json!({ "fil": format!("assets/ljud/effekter/{fil}.m4a"), "t": self.t0(id) + s, "vol": vol })));
         l
     }

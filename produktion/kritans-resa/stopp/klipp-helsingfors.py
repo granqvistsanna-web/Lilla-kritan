@@ -17,7 +17,12 @@ def spara(im, h, ut):
     im.save(M / ut, optimize=True); return im
 def lager(namn, im, h, const): im = spara(im, h, f'helsingfors-{namn}.png'); BILD[const] = (f'helsingfors-{namn}.png', im.width / im.height); return im
 def dis(im, t, farg): r = np.asarray(im).astype(float); r[..., :3] = r[..., :3] * (1 - t) + np.array(farg) * t; return Image.fromarray(r.clip(0, 255).astype('uint8'))
-oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
+# lite mer kontrast i resans egna bilder (Sanna 29/12: "a bit more contrast overall"): mellantonerna blir djupare, vitt och svart ligger kvar. Tal över 1 = djupare. Djuren, fikapausens saker och det serien delar är orörda
+KLIPPOR = 1.42; HIMMEL, HAV = 1.18, 1.42
+KONTRAST = {**dict.fromkeys(('husrad', 'litet-hus'), 1.45), **dict.fromkeys(('kyrka', 'trappa'), 1.4), **dict.fromkeys(('klippa', 'kulle', 'klipplag', 'stenar', 'remsa'), KLIPPOR), **dict.fromkeys(('bjork', 'bjork-2', 'bjork-par'), 1.3), **dict.fromkeys(('vass', 'vass-2', 'tuva'), 1.25), 'oarna': 1.35, 'isbrytare': 1.05}
+def kurva(im, g): a = np.asarray(im).astype(float); a[..., :3] = 255 * (a[..., :3] / 255) ** g; return Image.fromarray(a.round().astype('uint8'))
+def bakgrund(): im = Image.open(L / 'helsingfors.jpg').convert('RGB'); y = round(im.height * json.loads((L / 'matt.json').read_text())['HORISONT'] / 923); ut = kurva(im, HIMMEL); ut.paste(kurva(im.crop((0, y, *im.size)), HAV), (0, y)); return ut
+oppna = lambda f: kurva(Image.open(L / f'{f}.png').convert('RGBA'), KONTRAST.get(f, 1))
 DETALJER = json.loads((H / 'helsingfors-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, filens namn, höjden i px, konstanten, höjden på en liten kopia och dess konstant)
 LAGER = (('husrad', 'husrad', 500, 'HUSRAD', 0, ''), ('litet-hus', 'litet-hus', 460, 'LITET_HUS', 0, ''), ('kyrka', 'kyrka', 1370, 'KYRKA', 420, 'KYRKA_LITEN'), ('trappa', 'trappa', 230, 'TRAPPA', 0, ''), ('isbrytare', 'isbrytare', 860, 'BATBILD', 420, 'BAT_LITEN'),
@@ -30,7 +35,7 @@ def main():
         im = oppna(n); lager(fil, im, h, c)
         if liten: lager(f'{fil}-liten', im, liten, c2)
     lager('husrad-langt', dis(oppna('husrad'), .28, (232, 228, 222)), 260, 'HUSRAD_LANGT')
-    matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(60)) if q not in SEDDA); SEDDA.add(matt); PX.append((matt[0] * matt[1] * 4 / 1e6, 'helsingfors.jpg')); Image.open(L / 'helsingfors.jpg').resize(matt, Image.LANCZOS).save(M / 'helsingfors.jpg', quality=93)
+    matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(60)) if q not in SEDDA); SEDDA.add(matt); PX.append((matt[0] * matt[1] * 4 / 1e6, 'helsingfors.jpg')); bakgrund().resize(matt, Image.LANCZOS).save(M / 'helsingfors.jpg', quality=93)
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Bilden sparas så stor som den visas (visas: bredden i bild)
     for n, hojd, c, visas, liten in (('pirogen', 620, 'PIROGEN', 800, 150), ('bastun', 860, 'BASTUN', 960, 420), ('bryggan', 880, 'BRYGGAN', 1080, 0)):
@@ -53,6 +58,7 @@ def main():
     s = sum(v for v, _ in PX); print(f'{len(PX)} bilder, {s:.0f} MB avkodat. Störst:', *(f'{n} {v:.1f}' for v, n in sorted(PX, reverse=True)[:6])); assert s < 90, 'över bildbudgeten'
 def skriv(wh, P):
     X = json.loads((L / 'matt.json').read_text())          # mått som läses av på bilderna och dockorna
+    for n in ('KLIPPA_O', 'KLIPPA_N'): X[n] = '#%02X%02X%02X' % tuple(round(255 * (int(X[n][i:i + 2], 16) / 255) ** KLIPPOR) for i in (1, 3, 5))
     def typ(v): return '&str' if isinstance(v, str) else f'[{typ(v[0])}; {len(v)}]' if isinstance(v, (list, tuple)) else 'f64'
     def tal(v): return f'"{v}"' if isinstance(v, str) else '[' + ', '.join(map(tal, v)) + ']' if isinstance(v, (list, tuple)) else repr(float(v))
     rader = ['//! Måtten på Helsingfors bilder (137), skrivna av ../klipp-helsingfors.py: ändra inte för hand. Talen: avsnitt/137-bussen-till-helsingfors/lager/matt.json', 'use crate::paris_matt::Bild;']

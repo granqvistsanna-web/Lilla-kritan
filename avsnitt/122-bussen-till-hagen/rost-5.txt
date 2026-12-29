@@ -3,9 +3,9 @@
 51-ankan  [warm] Ankan.
 52-hunden  [warm] Hunden.
 53-geten  [warm] Geten.
-54-graset  [warm] Gräset.
+54-maskrosen  [warm] Maskrosen.
 55-appeltradet  [warm] Äppelträdet.
-56-och-dammen  [happy] Och dammen.
+56-och-traktorn  [happy] Och traktorn.
 57-framme-vid-trad  [happy] Nu är bussen framme, vid det stora äppelträdet!
 58-tack-bussen  [cheerful] Tack, bussen!
 59-fin-resa  [warm] Åh, vilken fin resa!

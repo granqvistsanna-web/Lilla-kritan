@@ -1,19 +1,19 @@
 stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1328 (ska vara < 0)
 rendering 1306 frames
 stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
-frames 131/1306 (10%) 4.8s
-frames 262/1306 (20%) 6.7s
-frames 392/1306 (30%) 10.7s
-frames 523/1306 (40%) 14.4s
-frames 653/1306 (50%) 16.9s
-frames 784/1306 (60%) 19.8s
-frames 915/1306 (70%) 22.3s
-frames 1045/1306 (80%) 24.6s
-frames 1176/1306 (90%) 26.0s
-frames 1306/1306 (100%) 27.5s
-wrote film/rom-colosseum-snabb.mp4 in 29.5s
-film/rom-colosseum-snabb.mp4 frames 0..1306 (0.00s..43.53s) 960x540 in 29.5s
+stoppet före: djurets högerkant i fönstret vid start -1328 (ska vara < 0)
+frames 131/1306 (10%) 8.1s
+frames 262/1306 (20%) 10.8s
+frames 392/1306 (30%) 13.9s
+frames 523/1306 (40%) 17.2s
+frames 653/1306 (50%) 20.2s
+frames 784/1306 (60%) 23.2s
+frames 915/1306 (70%) 26.3s
+frames 1045/1306 (80%) 29.3s
+frames 1176/1306 (90%) 32.4s
+frames 1306/1306 (100%) 34.6s
+wrote film/rom-colosseum-snabb.mp4 in 36.1s
+film/rom-colosseum-snabb.mp4 frames 0..1306 (0.00s..43.53s) 960x540 in 36.1s
