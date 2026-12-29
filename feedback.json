@@ -30855,9 +30855,10 @@
   "sec": 166,
   "tags": [],
   "note": "lower rosa a bit, so she doesnt float in the air",
-  "fixed": false,
+  "fixed": true,
   "at": 1798540235037,
-  "render": "2026-12-29 08:38 (Åtta nya repliker inspelade 29/12: rosa dinon i sju, En flygödla. En pteranodon! vid 1:29. Ingen människa har lyssnat.)"
+  "render": "2026-12-29 08:38 (Åtta nya repliker inspelade 29/12: rosa dinon i sju, En flygödla. En pteranodon! vid 1:29. Ingen människa har lyssnat.)",
+  "fixedAt": 1798544333755
  },
  "6qsfahzsihmy8kfyev": {
   "ep": "092-en",
