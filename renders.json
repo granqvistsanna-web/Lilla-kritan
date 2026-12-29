@@ -1,5 +1,5 @@
 {
- "at": 1798548800,
+ "at": 1798549069,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -8,14 +8,6 @@
    "start": 1798546148,
    "slut": 1798547250,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798544841,
-   "start": 1798546300,
-   "slut": 1798546836,
-   "kod": 1
   },
   {
    "text": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning.mp4",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798548300,
-   "start": 1798548767
+   "start": 1798548767,
+   "slut": 1798549068,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
