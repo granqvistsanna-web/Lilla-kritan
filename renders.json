@@ -1,5 +1,5 @@
 {
- "at": 1798539367,
+ "at": 1798539467,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798537288,
    "start": 1798537288,
    "slut": 1798538058,
-   "kod": 0
-  },
-  {
-   "text": "produktion/ljud-original/roster/alfabet/abc-vaska-a/tagning-3.mp3",
-   "vad": "render",
-   "koad": 1798537935,
-   "start": 1798537935,
-   "slut": 1798537990,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798538532,
-   "start": 1798538608
+   "start": 1798538608,
+   "slut": 1798539466,
+   "kod": 0
   },
   {
    "text": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
