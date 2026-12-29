@@ -32,4 +32,4 @@ D/README.md (Omgång 7 and Kommandon), D/manus.md (the top section), D/rost-2026
 - Do not ask questions during the run. When in doubt, choose the careful option and say so in the report.
 
 ## Report
-In Swedish, short: length of the film, characters used, lines that need a retake (with the reason, for Sanna's yes), QA results as they were printed, which lines she should listen to (you measure sound, you do not hear it), new notes from her if any, that nothing is committed, and the link https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#dinoland-3-dal
+In Swedish, short: length of the film, characters used, lines that need a retake (with the reason, for Sanna's yes), QA results as they were printed, which lines she should listen to (you measure sound, you do not hear it), new notes from her if any, that nothing is committed, and the link https://granqvistsanna-web.github.io/lk-verkstad/feedback/#dinoland-3-dal

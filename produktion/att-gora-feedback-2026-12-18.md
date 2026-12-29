@@ -2,7 +2,7 @@
 
 Sannas feedback från 18/12. Det som redan var klart är avbockat på feedbacksidan: alla 14 punkter för 099, plus fyra gamla KOLLA-påminnelser. Fyra sessioner började på resten. Tre av dem stoppades mitt i arbetet, och deras ändringar är committade som de var, så de är inte färdiga. Öppna punkter: `python3 verktyg/feedback.py lista`. Bocka av med `feedback.py fixad <id>`.
 
-Gäller för alla: en session per avsnitt. Rendera förhandsvisningar med `--snabb` genom `bash verktyg/rendera-plats.sh`. Kör sedan `bash verktyg/qa-film.sh`, ladda upp med `python3 verktyg/feedback.py video <EP> <mp4> --not "…"` och avsluta med länken `https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#<EP>`.
+Gäller för alla: en session per avsnitt. Rendera förhandsvisningar med `--snabb` genom `bash verktyg/rendera-plats.sh`. Kör sedan `bash verktyg/qa-film.sh`, ladda upp med `python3 verktyg/feedback.py video <EP> <mp4> --not "…"` och avsluta med länken `https://granqvistsanna-web.github.io/lk-verkstad/feedback/#<EP>`.
 
 ## 091 Hunden bygger en lekplats (klar, uppladdad 18/12 16:01)
 Förhandsvisning 3 (091-1218-1601), byggd om i fframes (Rust) på Sannas begäran, med hunden, gaffeltrucken som bär ramen, sanden i ramen, backpip och två träd färre. QA ren. Rendering och export: `manus.md`, grind 6.

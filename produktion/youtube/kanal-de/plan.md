@@ -161,7 +161,7 @@ Manusen blir ca 2 700 tecken tillsammans. Med taggar (3a: 1,36 gånger manuset) 
 
 ## Omgång 0: gemensamt först
 
-1. **Rösten är avgjord:** Mama och tonen i [077-de](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#077-de) gäller alla avsnitt (Sanna 12 dec).
+1. **Rösten är avgjord:** Mama och tonen i [077-de](https://granqvistsanna-web.github.io/lk-verkstad/feedback/#077-de) gäller alla avsnitt (Sanna 12 dec).
 2. **Kod:** den tyska växeln för `render.mjs`, `uppslag.js` och `rostdata.mjs` är inlagd (13 dec). 077:s egna filer ligger kvar i `avsnitt/077-leoparden-mjolkar-kon-i-boken/de/tyska.patch` och måste läggas in för hand (`rader.mjs` har ändrats sedan dess). Mönstret för nya böcker: `DE`, `ORD_DE` och strukna repliker med längd 0, som i 064 (`rostdata-de.mjs`) och 065 (`rost-de.mjs`, `verktyg/rost-en.py … de`).
 3. **Djurljud:** de engelska ljuden säger "Hi!" och "Bye-bye!". Gör "Hallo!" och "Tschüss!" för mus, kanin, zebra, lamm, räv, katt, björn och groda, i `<familj>-de/`. Grodans *ribbit* blir *quak*. Ordlösa ljud används som de är. Whisper-kolla varje tagning.
 4. **Intro till 2D-böckerna:** samma bokomslag som *Little Animal Stories!*, med tysk titel. Förslag: *Kleine Tiergeschichten!* En rendering per djur (zebran, lammet, räven, katten, björnen) och en inspelad replik.

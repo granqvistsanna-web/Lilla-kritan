@@ -37,4 +37,4 @@ D/efter-inspelningen.md (the steps), D/inspelningslista.md (commands, where each
 - Do not ask questions during the run. When in doubt, choose the careful option and say so in the report.
 
 ## Report
-Length, characters used, retaken lines, QA result as it was printed, the link https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#dinoland-7, which lines and sounds Sanna should listen to (you measure sound, you do not hear it), that nothing is committed, and the next step: when she approves this version, the real film is built in fframes with Dinoland's intro and its own subscribe card.
+Length, characters used, retaken lines, QA result as it was printed, the link https://granqvistsanna-web.github.io/lk-verkstad/feedback/#dinoland-7, which lines and sounds Sanna should listen to (you measure sound, you do not hear it), that nothing is committed, and the next step: when she approves this version, the real film is built in fframes with Dinoland's intro and its own subscribe card.

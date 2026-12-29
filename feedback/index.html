@@ -716,7 +716,7 @@ function renderPub() {
     : `<div class="empty">${loaded ? "Inget godkänt än. Tryck Godkänn på en video när den är klar." : "Laddar…"}</div>`);
 }
 // Renderas: molnet läses direkt ur GitHub Actions, datorns kö ur renders.json (verktyg/renderlage.py).
-const ACT = "https://api.github.com/repos/granqvistsanna-web/Lilla-kritan/actions/";
+const ACT = "https://api.github.com/repos/granqvistsanna-web/lk-verkstad/actions/";
 const rend = { runs: [], jobs: {}, mac: {}, at: 0, err: "", macErr: "", busy: false };
 // "avsnitt/077-…/scener/boken --de" → { id: "077-de", name, sub }
 function rendName(text) {
@@ -1162,8 +1162,8 @@ document.addEventListener("click", e => { if (!e.target.closest("#more")) $("#mo
 
 // Storage: feedback.json and videos.json on the repo's `data` branch. Anyone can read; saving needs a GitHub
 // token (fine-grained, this repo only, Contents read/write) kept in this browser's localStorage.
-const GH = "https://api.github.com/repos/granqvistsanna-web/Lilla-kritan/contents/";
-const RAW = "https://raw.githubusercontent.com/granqvistsanna-web/Lilla-kritan/data/";
+const GH = "https://api.github.com/repos/granqvistsanna-web/lk-verkstad/contents/";
+const RAW = "https://raw.githubusercontent.com/granqvistsanna-web/lk-verkstad/data/";
 let token = ""; try { token = localStorage.getItem("lk-gh-token") || ""; } catch (e) {}
 const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
 const enc = s => { const u = new TextEncoder().encode(s); let r = ""; for (let i = 0; i < u.length; i += 0x8000) r += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(r); };

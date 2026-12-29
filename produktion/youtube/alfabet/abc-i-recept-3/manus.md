@@ -85,7 +85,7 @@ Den här första förhandsvisningen följer det inspelade och godkända I-manuse
 
 Film-QA hittade en stilla bild 2:25–2:32 medan igelkotten var gömd. En långsam kamerarörelse lades in under frågan och väntan. Bara 144–154 s renderades om (150 rutor), och den färdiga ljudströmmen bevarades exakt. Scenen och byggarens berättelsefil innehåller rättningen. Den första gissningens 3,1 s stilla skiss är den avsiktliga gissningspausen, inte en utebliven animation.
 
-Förhandsvisningen uppladdad och metadata verifierad på feedbacksidan 2026-11-30 som `ABC-i3`: https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#ABC-i3
+Förhandsvisningen uppladdad och metadata verifierad på feedbacksidan 2026-11-30 som `ABC-i3`: https://granqvistsanna-web.github.io/lk-verkstad/feedback/#ABC-i3
 
 **Muren och dansen (Sanna 2026-11-30, kväll):** den udda (pottan) landar uppe till höger (`UDDA = 3`), som förut: F, G och H har nu andra platser runt omkring (3, 2, 1). Igelkotten hoppar ur klossen på sångens första slag (`UR = [slag(0), slag(1)]`) och dansar ca 3,8 s före de stora bokstäverna i stället för 2,2. `krock.mjs`: inga krockar. Filmen är renderad om från muren (I: från discot) 2026-11-30 och ligger på feedbacksidan.
 
@@ -102,4 +102,4 @@ Förhandsvisningen uppladdad och metadata verifierad på feedbacksidan 2026-11-3
 - **Muren:** "Iguana, ice, igloo." (klossarna hoppar på 0,05 / 1,12 / 2,03 s), "Uh-oh! What's the crayon doing?", "Ha-ha! The crayon dropped the potty!", "An iguana! Ice! An igloo! A potty?", "Which one doesn't start with I?", Claras `x-nej`, "Potty doesn't start with I.", "Bye, potty!".
 - **Discot:** svenska I har nu sin sång `sager-i.m4a`; engelskan går på instrumentalen `disco-funkig.m4a` med L:s tider (`SANG`, `B`, `B0`, `SLAG` bakom `EN`). Hej då-munnen mätt i Claras `x-hejda` (0,05–0,43 och 0,60–1,05 s).
 - **Kontroll:** täta bilder (6/s) runt nosen vid isen, gömningen, tittut, vägen tillbaka och hoppet ur klossen i discot. Kvar: när klossarna poppar fram i leken står leguanen framför sin kloss (nosen över klossens vänstra hörn) en kort stund innan den hoppar in, och den står lägre på golvet, så den ser ut att stå närmare kameran.
-- **Förhandsvisning (2026-12-06):** `abc-i-recept-3-en.mp4` med prenumerera-kortet, 269,6 s, −15,1 LUFS, topp −1,5 dB, `qa-film.sh` utan anmärkningar. Uppladdad som `ABC-i3-en`: https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#ABC-i3-en
+- **Förhandsvisning (2026-12-06):** `abc-i-recept-3-en.mp4` med prenumerera-kortet, 269,6 s, −15,1 LUFS, topp −1,5 dB, `qa-film.sh` utan anmärkningar. Uppladdad som `ABC-i3-en`: https://granqvistsanna-web.github.io/lk-verkstad/feedback/#ABC-i3-en
