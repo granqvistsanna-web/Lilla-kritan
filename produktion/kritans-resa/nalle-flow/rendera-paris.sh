@@ -2,7 +2,7 @@
 # 124: tiderna, nallens tabeller och filmen → film/paris-<del>.mp4 (bara bild). Nallen ritas i samma rendering (NALLE_TABELL), så delarna renderas en gång.
 #   bash rendera-paris.sh tider                                         tiderna och tabellerna (snabbt, före stillbilder)
 #   bash ../../../verktyg/rendera-plats.sh bash rendera-paris.sh [snabb] [vagen-in-paris duvan katten karusellen fika-paris tornet slut-paris]
-set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
+set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN_NALLE=1 KVINNA=1 B=$PWD/../../../target-rust/release PATH="$HOME/.cargo/bin:$PATH"
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-paris duvan katten karusellen fika-paris tornet slut-paris}"

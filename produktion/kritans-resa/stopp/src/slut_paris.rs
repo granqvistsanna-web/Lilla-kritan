@@ -1,6 +1,6 @@
 //! 124 Bussen till Paris, slutet (STOPP=slut-paris): återblicken, framme vid tornet och hej då, utsidan. Samma kamera, buss och takt som slut_madagaskar.rs.
 //! Tornet står långt bort hela vägen och kommer närmare. Tiderna skrivs av TIDER=<mapp> till slut-paris.json. Replikernas längder: paris_rader.rs.
-use crate::{blink, bump, gulkrita, mjuk, paris::{defs, dis, karusell, sitter, skugga, slag, stall, tornet, varv, vila, Djur, BG_FAS, DUVAN, KATTEN, SITT}, paris_matt::*, paris_rader::*, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, mjuk, paris::{defs, dis, kafeet, karusell, sitter, skugga, slag, stall, tornet, varv, vila, Djur, BG_FAS, DUVAN, KATTEN, SITT}, paris_matt::*, paris_rader::*, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -8,10 +8,10 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// duvan, katten, karusellen, tornet, croissanten, kastanjen, fönstret: 2,15 s emellan
+/// duvan, katten, karusellen, tornet, croissanten, flodbåten, baskern: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
-/// bussen stannar vid tornet strax efter fönstret
+/// bussen stannar vid tornet strax efter baskern
 const T_BROMS: f64 = ORD[6] + 1.6;
 const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
@@ -33,7 +33,7 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 const Z: f32 = -0.22;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs (tornet står i bakgrunden, se `torn_px`)
-const ORD_X: [f64; 7] = [1330., 1330., 1330., 1330., 1130., 1130., 1130.];
+const ORD_X: [f64; 7] = [1330., 1330., 1330., 1330., 1130., 1230., 1130.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen). Bussen är 0,22 m hög
@@ -45,7 +45,17 @@ const LADA_H: f64 = 0.105;
 const JORD: f64 = 0.57;
 const KAR_H: f64 = 0.4;
 /// tornet i bakgrunden: höjden i bild (px) när bussen åker och när den är framme, och foten
-const TORN_PX: [f64; 2] = [250., 640.];
+const TORN_PX: [f64; 2] = [420., 660.];
+/// husraden på andra sidan floden (z, höjd i m), utan avbrott, och öppningen i den där tornet står när bussen är framme (m från bussen). Sannas krav 3, 28/12
+const HUS_VID: (f32, f64) = (-1.1, 0.27);
+const OPPNING: [f64; 2] = [0.31, 0.84];
+/// floden mellan kajerna: bortre och närmare kanten, och var flodbåten ligger
+const FLOD: [f32; 2] = [-0.98, -0.4];
+const Z_BAT: f32 = -0.56;
+/// kaféet i återblicken (m)
+const KAFE_M: f64 = 0.4;
+/// båtens höjd (m)
+const BAT_H: f64 = 0.105;
 /// var horisonten ligger i bild (bakgrundens trädrand)
 const HOR: f64 = 687.;
 
@@ -78,7 +88,7 @@ impl SlutParis {
     /// foten på marken i bild och px per meter där
     fn plats(&self, k: Vec3, x: f64, z: f32) -> (f64, f64, f64) { let p = self.ute.px(k, vec3(x as f32, 0., z)); (p[0], p[1], self.ute.f as f64 / (k.z - z) as f64) }
     /// tornet (x, fot, höjd) i helbildens px: närmar sig med vägen, geometriskt som något man åker mot
-    fn torn_px(t: f64) -> [f64; 3] { let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.); let v = u.powf(1.6); [if t >= K_HEL { 1110. } else { 1660. - 300. * u.powi(4) }, HOR + 4. + 22. * v, TORN_PX[0] * (TORN_PX[1] / TORN_PX[0]).powf(v)] }
+    fn torn_px(t: f64) -> [f64; 3] { let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.); let v = u.powf(1.6); [if t >= K_HEL { 1262. } else { 1660. - 262. * u.powi(4) }, HOR + 4. + 4. * v, TORN_PX[0] * (TORN_PX[1] / TORN_PX[0]).powf(v)] }
     /// himlen och gatan som i vägen in, med tornet, och husen vid horisonten
     fn bakgrund<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (d0, d) = (K0[2] + 14., k.z + 14.); let (s, dy) = ((d0 / d).max(1.) as f64, (self.ute.f * (k.y - K0[1]) / d) as f64);
@@ -86,20 +96,30 @@ impl SlutParis {
         let plattor: Vec<Svgr<'a>> = ctx.get_image("paris.jpg").map(|im| (0..3).map(|i| { let x0 = i as f64 * b - bx;
             let (x, sx) = if i % 2 == 1 { (x0 + b + 1.5, -1) } else { (x0, 1) };
             fframes::svgr!(<image transform={format!("translate({x:.1} 0) scale({sx} 1)")} y="-132" href={im.href()} width={b + 5.} height="1216" preserveAspectRatio="none" />) }).collect()).unwrap_or_default();
-        let langt: Vec<Svgr<'a>> = (0..4).filter_map(|i| { let (h, w) = (150., 150. * GATA_LANGT.1); let x = (300. + 1080. * i as f64 - bx).rem_euclid(4320.) - 500.;
-            ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={HOR + 6. - h} width={w} height={h} preserveAspectRatio="none" />)) }).collect();
+        let w = 4. * b / 14.; let h = w / GATA_LANGT.1;   // utan avbrott, som i fönstret (paris::gata), och samma varv som bakgrunden
+        let langt: Vec<Svgr<'a>> = (0..14).filter_map(|i| { let mut x = (i as f64 * w / 2. - bx).rem_euclid(2. * b); if x > 2. * b - w { x -= 2. * b; } if x > 2020. { return None; } let (w, h) = (w / 2., h / 2.);
+            ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - 0.012 * w} y={HOR + 4. - h} width={1.024 * w} height={h} preserveAspectRatio="none" />)) }).collect();
         let [tx, ty, th] = Self::torn_px(t); let g = gul(3, t, 1.); let pop = 1. + 0.05 * bump(t, ORD[3] - 0.25, 0.45);
         // långt bort ligger det i dis, som husen vid horisonten, och klarnar när bussen kommer närmare
         let u = (buss_x(t) / buss_x(SLUT)).clamp(0., 1.);
         let kontur = if g[0] > 0. && t < T_TUT { gulkrita::kontur("paris-ord3", vec![tornet(tx, ty, th, true, ctx)], g[0], 12., [tx, ty - th / 2.], [tx - 0.4 * th - 30., ty - th - 30., 0.8 * th + 60., th + 60.]) } else { Svgr::empty() };
         fframes::svgr!(<g transform={format!("translate(960 {:.2}) scale({s:.5}) translate(-960 -540)", 540. + dy)}>{dis("tdis", 0.42 * (1. - u) + 0.06)}{plattor}{langt}{slag(tx, ty - 2., [0.2, 0.06], tornet(0., 0., th, true, ctx))}{skugga(tx, ty, 0.3 * th, 0.8)}<g transform={format!("translate({tx:.1} {ty:.1}) scale({pop:.4}) translate({:.1} {:.1})", -tx, -ty)}>{kontur}<g filter="url(#tdis)">{tornet(tx, ty, th, true, ctx)}</g></g></g>)
     }
+    /// husen på andra sidan floden, kajen, och floden med sin kant mot gatan. Husraden har en öppning där tornet står
+    fn staden<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (z, hm) = HUS_VID; let (xb, y, m) = self.plats(k, buss_x(SLUT), z); let h = hm * m; let w = h * GATA.1 * 0.995; let (a, b) = (xb + OPPNING[0] * m, xb + OPPNING[1] * m);
+        let hus: Vec<Svgr<'a>> = (0..14).map(|i| a - w * (i + 1) as f64).chain((0..3).map(|i| b + w * i as f64)).filter(|x| (-w - 20. ..1940.).contains(x)).filter_map(|x| ctx.get_image(GATA.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - h} width={w / 0.995} height={h} preserveAspectRatio="none" filter="url(#pdis)" />))).collect();
+        let (y0, y1) = (self.plats(k, 0., FLOD[0]).1, self.plats(k, 0., FLOD[1]).1); let d = y1 - y0;
+        let strack: Vec<Svgr<'a>> = (0..26).filter_map(|i| { let x = self.plats(k, i as f64 * 0.31 - 0.6, Z_BAT).0 + 7. * (TAU * t / 4.2 + i as f64).sin(); if !(-120. ..2000.).contains(&x) { return None; } Some(fframes::svgr!(<path d={format!("M{x:.1} {:.1} h{}", y0 + d * [0.3, 0.68, 0.48, 0.82][i % 4], [70, 46, 90, 58][i % 4])} stroke="#CFEBFA" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />)) }).collect();
+        fframes::svgr!(<g>{hus}<rect x="-20" y={y - 2.} width="1960" height={y0 - y + 4.} fill="#DDD8CE" /><rect x="-20" y={y - 2.} width="1960" height={0.7 * (y0 - y)} fill="url(#pner)" />
+            <rect x="-20" y={y0} width="1960" height={d} fill="#5FA5D2" /><rect x="-20" y={y0} width="1960" height="7" fill="#A9A79F" /><rect x="-20" y={y0 + 7.} width="1960" height={0.35 * d} fill="url(#pner)" />{strack}<rect x="-20" y={y1 - 1.} width="1960" height="8" fill="#ECE7DC" /><rect x="-20" y={y1 + 7.} width="1960" height="5" fill="#B3B4BA" /></g>)
+    }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
     /// saken med gul kritkontur på sitt ord, `lyft` m över marken. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
     #[allow(clippy::too_many_arguments)]
     fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, bh: f64, sk: f64, lyft: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
-        let (sx, mark, m) = self.plats(k, self.x[i], Z); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
+        let (sx, mark, m) = self.plats(k, self.x[i], if i == 5 { Z_BAT } else { Z }); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
         if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
         let s = 1. + 0.05 * bump(t, ORD[i] - 0.25, 0.45); let b = || fframes::svgr!(<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4})")}>{bild(hp)}</g>);
         let [g, r] = gul(i, t, 1.);
@@ -124,6 +144,14 @@ impl SlutParis {
     fn duvan<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{skugga(sx + 0.05 * HOJD[0] * m, sy, 0.32 * HOJD[0] * m, 1.)}{self.djuret(0, t, sx, sy, m, ctx)}</g>) }
     /// katten sitter i en blomlåda, bakom blommorna, som i stoppet
     fn katten<'a>(&self, t: f64, k: Vec3, x: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, Z); fframes::svgr!(<g>{self.djuret(1, t, sx, sy - JORD * LADA_H * m, m, ctx)}{self.sak(t, k, LADA_LITEN, x, Z, LADA_H, false, ctx)}</g>) }
+    /// kaféet med kvinnan: croissanten på disken står vid sitt ord, hon vinkar en gång
+    fn kafeet<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - (PA_DISKEN[0] - 0.5) * KAFE_M * KAFE.1, Z); kafeet("sl-kafe", t, ORD[4] - 0.9, sx, sy, KAFE_M * m, false, ctx) }
+    /// flodbåten ligger i floden och guppar, bakom allt på gatan
+    fn baten<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let bild = |hp: f64| -> Svgr<'a> { ctx.get_image(FLODBAT_LITEN.0).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * FLODBAT_LITEN.1 / 2.} y={-hp} width={hp * FLODBAT_LITEN.1} height={hp} preserveAspectRatio="none" />)).into() };
+        let (sx, sy, m) = self.plats(k, self.x[5], Z_BAT); let w = BAT_H * m * FLODBAT_LITEN.1; let dy = 1.5 * (TAU * t / 2.6).sin();
+        fframes::svgr!(<g><g transform={format!("translate(0 {dy:.2})")}>{self.sak_ord(5, t, k, BAT_H, FLODBAT_LITEN.1, 0., 0., bild)}</g><rect x={sx - 0.5 * w} y={sy - 0.012 * m} width={w} height={0.02 * m} rx={0.01 * m} fill="#5FA5D2" opacity="0.85" /></g>)
+    }
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx);
@@ -131,9 +159,9 @@ impl SlutParis {
         fframes::svgr!(<g>{runt(LYKTA, 0, -0.3, 0.42)}{runt(LYKTA, 1, 0.3, 0.42)}{runt(PARKTRAD, 2, 0.45, 0.42)}{runt(HACK, 3, -0.1, 0.07)}
             {self.duvan(t, k, self.x[0], Z, ctx)}{self.katten(t, k, self.x[1], ctx)}
             {self.sak_ord(2, t, k, KAR_H, 0.95, 0.46, 0., |hp| karusell(0., 0., hp, varv(t, ORD[2] - 2.6, ORD[2] + 5.), true, ctx))}
-            {runt(STOL2, 4, -0.115, 0.2)}{runt(BORD, 4, 0., 0.22)}{self.sak_ord(4, t, k, 0.092, CROISSANT_LITEN.1, 0., 0.163, |hp| bild(CROISSANT_LITEN, hp))}
-            {runt(KASTANJETRAD, 5, 0.13, 0.42)}{self.sak_ord(5, t, k, 0.1, KASTANJ_LITEN.1, 0.36, 0., |hp| bild(KASTANJ_LITEN, hp))}
-            {runt(HUS, 6, 0., 0.46)}{self.sak_ord(6, t, k, 0.2, FIKAFONSTER_LITEN.1, 0., 0.05, |hp| bild(FIKAFONSTER_LITEN, hp))}</g>)
+            {self.kafeet(t, k, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KAFE_M, CROISSANT_LITEN.1, 0., (1. - PA_DISKEN[1]) * KAFE_M, |hp| bild(CROISSANT_LITEN, hp))}
+            {runt(LYKTA, 5, 0.25, 0.42)}
+            {runt(STOL2, 6, -0.15, 0.2)}{runt(BORD_TOMT, 6, 0., 0.17)}{self.sak_ord(6, t, k, 0.076, BASKER_LITEN.1, 0., 0.163, |hp| bild(BASKER_LITEN, hp))}</g>)
     }
     /// framme: lyktor och träd vid tornet, och i hejdå-bilden djuren och karusellen
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -190,7 +218,7 @@ impl Video for SlutParis {
             </defs>
             <rect width="1920" height="1080" fill="#F6EFE4" />
             {self.bakgrund(t, k, ctx)}
-            <g filter="url(#boil-slut)">{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
+            <g filter="url(#boil-slut)">{self.staden(t, k, ctx)}{if t < K_HEL { self.baten(t, k, ctx) } else { Svgr::empty() }}{if t < K_HEL { self.vagen(t, k, ctx) } else { Svgr::empty() }}{self.framme(t, k, ctx)}</g>
             {buss}
             {iris}
         </svg>)

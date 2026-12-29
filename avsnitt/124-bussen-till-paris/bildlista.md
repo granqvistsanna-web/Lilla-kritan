@@ -23,6 +23,7 @@ Allt som hör till Paris är nytt. Bilderna är gjorda i Flow, Nano Banana 2.1, 
 | 17 | Kod | ångan ur croissanten, skalet som öppnas, solblänket i tornets spets | `fika/src/paris.rs`, `stopp/src/paris_vag.rs` |  |
 | 18 | Nallen | tittar, ler och vinkar (härmningarna togs bort 26/12) | seriens klipp, inget nytt |  |
 | 19 | Miniatyr | ett djur stort, nallen i bussfönstret | ny, görs när Sanna har sett filmen | ☐ |
+| 20 | Lager | flodbåten (Sanna gjorde den i Flow, spegelvänd i `klipp.py`), baskern (vriden 17°), stenbron och kaféhuset. Nano Banana 2.1, 0 krediter | `kritans-resa-paris-6` | ☑ 29/12: båt 1, basker 2, bro 1, kaféhus 1 |
 
 Klippningen: `python3 lager/klipp.py`, `python3 lager/rita.py`, `python3 dockor/bygg.py`, `python3 intro/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-paris.py` till filmens media.
 

@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [81.03333333333333, 798.4999962962985];
+pub const FIKA: [f64; 2] = [80.63333333333334, 798.4999962962959];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(DUVAN, None);

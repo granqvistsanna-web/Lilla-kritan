@@ -9,15 +9,15 @@ stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pvagg' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 87/865 (10%) 3.0s
-frames 173/865 (20%) 3.5s
-frames 260/865 (30%) 4.0s
-frames 346/865 (40%) 4.7s
-frames 433/865 (50%) 5.4s
-frames 519/865 (60%) 6.1s
-frames 606/865 (70%) 6.7s
-frames 692/865 (80%) 7.4s
-frames 779/865 (90%) 8.1s
-frames 865/865 (100%) 8.8s
-wrote film/paris-duvan-snabb.mp4 in 9.4s
-film/paris-duvan-snabb.mp4 frames 0..865 (0.00s..28.83s) 960x540 in 9.4s
+frames 87/865 (10%) 4.1s
+frames 173/865 (20%) 5.5s
+frames 260/865 (30%) 7.4s
+frames 346/865 (40%) 8.8s
+frames 433/865 (50%) 10.3s
+frames 519/865 (60%) 11.8s
+frames 606/865 (70%) 13.3s
+frames 692/865 (80%) 14.9s
+frames 779/865 (90%) 16.5s
+frames 865/865 (100%) 17.9s
+wrote film/paris-duvan-snabb.mp4 in 19.9s
+film/paris-duvan-snabb.mp4 frames 0..865 (0.00s..28.83s) 960x540 in 19.9s

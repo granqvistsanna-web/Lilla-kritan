@@ -6,15 +6,15 @@ stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/510 (10%) 2.2s
-frames 102/510 (20%) 2.5s
-frames 153/510 (30%) 2.7s
-frames 204/510 (40%) 3.0s
-frames 255/510 (50%) 3.3s
-frames 306/510 (60%) 3.8s
-frames 357/510 (70%) 4.1s
-frames 408/510 (80%) 4.4s
-frames 459/510 (90%) 4.8s
-frames 510/510 (100%) 5.2s
-wrote film/paris-vagen-in-paris-snabb.mp4 in 5.8s
-film/paris-vagen-in-paris-snabb.mp4 frames 0..510 (0.00s..17.00s) 960x540 in 5.8s
+frames 51/510 (10%) 3.4s
+frames 102/510 (20%) 3.7s
+frames 153/510 (30%) 4.2s
+frames 204/510 (40%) 4.5s
+frames 255/510 (50%) 5.1s
+frames 306/510 (60%) 5.5s
+frames 357/510 (70%) 5.9s
+frames 408/510 (80%) 6.4s
+frames 459/510 (90%) 6.8s
+frames 510/510 (100%) 7.1s
+wrote film/paris-vagen-in-paris-snabb.mp4 in 7.6s
+film/paris-vagen-in-paris-snabb.mp4 frames 0..510 (0.00s..17.00s) 960x540 in 7.6s

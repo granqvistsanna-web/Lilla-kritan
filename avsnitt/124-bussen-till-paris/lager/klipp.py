@@ -74,4 +74,16 @@ OGA = (.135, .20)
 def torn():
     """hela tornet (2K). Bågen och glipan mellan benen är öppna"""
     K.KONTUR = 5; K.lager('8-torn.jpeg', 30, ['torn'], hal=1500); K.KONTUR = 9
+@ark
+def flodbat():
+    """flodbåten, spegelvänd: Flow ritade den mot vänster, och den åker åt höger under bron i fikapausen"""
+    K.KONTUR = 5; K.lager('10-flodbat.jpeg', 14, ['flodbat'], hal=10 ** 9); K.KONTUR = 9; f = H / 'flodbat.png'; Image.open(f).transpose(Image.FLIP_LEFT_RIGHT).save(f, optimize=True)
+@ark
+def basker():
+    """baskern, vriden 17 grader medurs så att den ligger plant på bordet"""
+    K.KONTUR = 13; K.lager('11-basker.jpeg', 26, ['basker'], hal=10 ** 9); K.KONTUR = 9; f = H / 'basker.png'; im = Image.open(f).rotate(-17, Image.BICUBIC, expand=True); im.crop(im.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox()).save(f, optimize=True)
+@ark
+def bro(): K.KONTUR = 5; K.lager('12-bro.jpeg', 26, ['bro'], hal=10 ** 9); K.KONTUR = 9
+@ark
+def kafehus(): K.KONTUR = 5; K.lager('13-kafehus.jpeg', 26, ['kafehus'], hal=10 ** 9); K.KONTUR = 9
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

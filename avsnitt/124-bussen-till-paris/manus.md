@@ -4,9 +4,9 @@ Första **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../form
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och sedan *"Write Paris script"*. Köpenhamn och Tokyo står som förslag i [planen](../../format/kritans-resa-plan.md).
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Förhandsvisning med Malins röst, 4 min 49 s, ligger under Att granska sedan 29/12** (`film/avsnitt-124-forhandsvisning.mp4`, halv storlek). Med Malins röst. Nytt i bilden: kaféet har en kvinna som säljer croissanten, croissanten ligger på fat, flodbåten åker under bron, baskern i fikapausen och i återblicken, och tätare hus längs floden. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: flodbåten (33, 34, 54) och baskern (36, 37, 55) i stället för kastanjen och fönstret. `rost-*.txt` är redan ändrade (1851 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 
@@ -21,7 +21,7 @@ Nya fikasaker, godkända av Sanna 28/12: flodbåten (33, 34, 54) och baskern (36
 - **Markkontakt:** varje sak har en tät skugga vid foten och en slagskugga i sin egen form, alla åt höger (`skugga`, `slag`, `stall` i `paris.rs`). Träden står i jordplättar.
 - **Gatan:** husen har trottoar med kantsten och ligger i ett svagt dis. I bilden utifrån står de längre bak, så att bussen kör på gatan.
 - **Kattens vägg:** stuprör i hörnet, och luckorna, brädan och blomlådan kastar skugga på putsen. Lådan hänger tätt under brädan.
-- **Återblicken:** croissanten ligger på kafébordet, kastanjen under sitt träd, fönstret sitter på ett hus (`HUS`, byggt av befintliga lager i `klipp-paris.py`), och tornet är disigt tills bussen kommer nära.
+- **Återblicken (ny 29/12):** croissanten ligger på kaféhusets disk och kafékvinnan vinkar, flodbåten ligger på floden bakom gatan, baskern ligger på kafébordet. Husraden på andra sidan floden går utan avbrott, och tornet står i en öppning i den när bussen är framme.
 
 **Sannas feedback på version 2 (26/12, kvällen)**, ordagrant: *"remove the parts similar to nallen smaskar med, it dont add value. improve the bird neck animation"*, *"imporve cat tail sticking out of flower bed"*, *"instead of nallen sträcker på sig, can script mention some fact or something about paris"*, *"or the animal"* och *"say name of tower too"*. Gjort:
 - **Härmningarna är borta** ur alla fyra stoppen: 09, 15, 21 och tornets 45 *Nallen tittar upp, upp, upp!* med dunsen, som var samma sorts närbild. Nallen sitter kvar i helbilden, tittar och ler. Nummer 09 är tomt.
@@ -96,7 +96,7 @@ Sök sedan `plattor/pa-*.log` efter `Compilation took longer` och titta på tät
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på gatan) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | duvan, katten, karusellen, tornet |
-| **Fikapausens saker (3)** | croissanten (hur det känns), kastanjen (vad som växer), fönstret (var djuren är) |
+| **Fikapausens saker (3)** | croissanten (hur det känns), flodbåten (var den åker), baskern (vad det är) |
 | **Stora ögonblicket** | tornet är så högt att det inte får plats i rutan: tre klipp uppåt, tills hela Eiffeltornet syns |
 | **Kärna** | I en stad finns små saker nära och en jättestor sak högt upp |
 | **Barnet övar på** | fyra nya ord, liten och stor, högt, runt runt, och vad tornet heter |
@@ -109,7 +109,7 @@ Sök sedan `plattor/pa-*.log` efter `Compilation took longer` och titta på tät
 
 ## Nytt för en stadsresa
 
-- **Inga människor och inga bilar.** Staden är en leksaksstad: hus, kafébord, en karusell och ett torn, men ingen i dem. Receptet säger redan *inga folk i dräkter*.
+- **En människa: kafékvinnan** (Sannas krav 2, 28/12), i kaféhusets lucka efter duvan och i återblicken. Annars inga människor och inga bilar. Croissanten ligger bara hos henne, aldrig ensam på kafébordet.
 - **Vid en sak frågar Malin *"Vad är det där?"*** i stället för *"Vem är det där?"*. Aldrig *"Vad kan det vara?"*.
 - **Vägen in frågar *"Vad finns det i Paris?"*** i stället för *"Vem bor på …?"*.
 - **En sak kan inte nicka hej då.** Karusellen plingar med klockan och tornet får en solglimt i toppen.
@@ -117,8 +117,7 @@ Sök sedan `plattor/pa-*.log` efter `Compilation took longer` och titta på tät
 
 ## Ändrat mot förslaget i chatten
 
-- **Kastanjen i stället för lavendeln.** Lavendel växer i södra Frankrike, inte i Paris. Kastanjeträden står längs gatorna och i parkerna där, och en kastanj i sitt taggiga skal är lätt att känna igen som teckning.
-- **Fönstret i stället för taket.** Bussrutan är i gatans höjd, så ett tak syns aldrig från nallens plats. Katten ligger i ett öppet fönster med blomlåda, i samma höjd som rutan.
+- **Flodbåten och baskern (Sanna 28/12)** i stället för kastanjen och fönstret.
 - **Ingen härmar.** Receptets närbild där nallen gör som djuret är borttagen i den här resan (Sanna 26/12), och ersatt av en sann sak om katten, karusellen och tornet.
 
 ## Avsteg från `format/regler.md` och receptet
@@ -168,7 +167,7 @@ Inga djur syns här, och inte tornet.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: ett litet runt kafébord och två stolar på trottoaren. På bordet en tallrik med en croissant. **Ett litet grått huvud nickar fram bakom stolsbenet.** Bussen bromsar | – | |
+| helbild: ett litet runt kafébord och två stolar på trottoaren. Bordet är tomt: maten finns bara hos kafékvinnan (krav 2). **Ett litet grått huvud nickar fram bakom stolsbenet.** Bussen bromsar | – | |
 | klipp: detalj på huvudet, som nickar fram och tillbaka | 05 *Oj! Vem är det där?* | |
 | gisspaus 3 s: duvan går ut åt vänster på trottoaren och nickar för varje steg | – | små steg (`tass`, mycket lågt) |
 | duvan poppar | 06 *En duva!* | `pop`, duvans kutter (nytt) |
@@ -177,7 +176,7 @@ Inga djur syns här, och inte tornet.
 | klipp: helbild. Duvan nickar, nallen ler | 10 *Hej då, duvan!* | `nalle-hejda-1` (−6,3) |
 | tut, gatan glider | 11 *Vi åker vidare!* | `leksakstut-2` |
 
-Croissanten ligger på bordet hela stoppet men nämns inte, den är fikapausens första sak. Duvan flyger inte: receptet har inga fåglar över himlen.
+När bussen kör vidare glider kaféhuset förbi: kafékvinnan vinkar och croissanten ligger på disken. Den nämns inte, den är fikapausens första sak. Duvan flyger inte: receptet har inga fåglar över himlen.
 
 ### Stopp 2, katten, `rost-2`
 
@@ -223,12 +222,12 @@ Karusellen har ingen egen melodi, för den skulle krocka med filmens. Trähästa
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | croissanten fylls i | 30 *En croissant!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | en liten strimma ånga stiger från den. Nallen luktar och blundar | 31 *Croissanten är varm och mjuk.* | `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar kastanjen i sitt taggiga skal, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| kastanjen fylls i | 33 *En kastanj!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| skalet öppnar sig lite till och den blanka bruna kastanjen rullar ut. Nallen följer den med blicken | 34 *Kastanjerna växer på träden.* | `dunk` (lågt), `nalle-wow-2` (−8,6) |
-| **turkos rullgardin**, kritan ritar fönstret med luckor och blomlåda, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| fönstret fylls i | 36 *Ett fönster!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla katten ligger på sidan i fönstret**, blundar och andas | 37 *Här sover katten.* | `snark-katt` (mycket lågt) |
+| **lila rullgardin**, kritan ritar flodbåten, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| flodbåten fylls i | 33 *En flodbåt!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| båten blir mindre och lägger sig på vattnet, stenbron glider in från höger, och båten åker under bågen. Nallen följer den med blicken | 34 *Båten åker under broarna.* | `plask` (lågt), `nalle-wow-2` (−8,6) |
+| **turkos rullgardin**, kritan ritar baskern, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| baskern fylls i | 36 *En basker!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| baskern trycks ihop och fjädrar upp igen, två gånger | 37 *Baskern är en mjuk, rund mössa.* | `prassel-tyg` (lågt), `nalle-nojd-1` (−18,2) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -255,7 +254,7 @@ Alla klipp på tornet är raka klipp mellan stillbilder, ingen åkning. Molnet s
 
 Utsidan: bussen åker förbi allt en gång till. Tornet står långt bort i bakgrunden hela vägen och kommer närmare. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Duvan.* · 50 *Katten.* · 51 *Karusellen.* · 52 *Eiffeltornet.* · 53 *Croissanten.* · 54 *Kastanjen.* · 55 *Och fönstret.*
+48 *Oj, vad mycket vi har sett!* · 49 *Duvan.* · 50 *Katten.* · 51 *Karusellen.* · 52 *Eiffeltornet.* · 53 *Croissanten.* · 54 *Flodbåten.* · 55 *Och baskern.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -273,7 +272,7 @@ Utsidan: bussen åker förbi allt en gång till. Tornet står långt bort i bakg
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-paris/`.
 
-Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroasangen*; skriv så i tagningen om rösten läser bokstav för bokstav), *Paris* (betoning på *ris*), *karusell* (på *sell*), *kastanj* (på *tanj*) och *Eiffeltornet* (ska låta *ajfeltornet*).
+Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroasangen*; skriv så i tagningen om rösten läser bokstav för bokstav), *Paris* (betoning på *ris*), *karusell* (på *sell*), *basker* (på *bas*) och *Eiffeltornet* (ska låta *ajfeltornet*).
 
 ## Att göra
 
@@ -291,7 +290,7 @@ Lyssna särskilt på *croissant* och *croissanten* (ska låta *kroasang*, *kroas
 - En liten sann sak vid varje stopp: duvor nickar när de går, katter sover ungefär 12–16 timmar per dygn, Paris har många karuseller, och Eiffeltornet är högst i stan. ✅
 - Tornet avslöjas inte före stopp 4 (bara som ikon i introt). Katten i fikapausen har vi redan träffat. ✅
 - Duvan och katten har inte varit med i någon tidigare resa. Karusellens hästar är saker (hästen är djur i 122). ✅
-- Fikapausens tre saker har glidit förbi utan namn: croissanten på kafébordet, kastanjerna i träden, fönstret hos katten. ✅
+- Fikapausens tre saker har glidit förbi utan namn: croissanten på kaféhusets disk. Flodbåten och baskern syns först i fikapausen och sedan i återblicken. ✅
 - Inga människor, inga flaggor, inga bilar, inga fåglar som flyger. ✅
 - Kattens färg mot kanalens katter: orange är ledigt, de andra är svarta och grå. ✅
 - **Täta bilder, 6 per sekund, 2026-12-26:** duvans näbb når marken och går fritt från stolsbenet, kattens svans ligger över blomlådan och dras upp bakom blommorna, tassarna står på fönsterbrädan (sedan 28/12 i blomlådan), och hästarna håller sig innanför karusellens kant. ✅

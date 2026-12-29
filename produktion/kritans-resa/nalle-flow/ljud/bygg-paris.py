@@ -22,12 +22,12 @@ F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-paris-tider.txt'
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),malin=malin('fika-paris'),
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(F['fakta_0']+L['31']+.15,'nalle-nojd/nalle-nojd-2',-18.2),
-       (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(l1+.5,'pop/pop-2',-9),(l1+1.1,'dunk/dunk-1',-14),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
-       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+.1,'pop/pop-2',-9),(F['fakta_2']+L['37']+.15,'snark-katt/snark-katt-1',-18),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
+       (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(l1+.3,'plask/plask-1',-20),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
+       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+.15,'prassel-tyg/prassel-tyg-1',-14),(l2+1.75,'prassel-tyg/prassel-tyg-1',-16),(F['fakta_2']+L['37']+.15,'nalle-nojd/nalle-nojd-1',-18.2),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-paris.json (../stopp/src/slut_paris.rs)
 Z=json.load(open('plattor/slut-paris.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(49+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,malin=malin('slut-paris'),
-  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),E+'duva-1',-15),(efter(1),'mjau/mjau-1',-15),(efter(2),'ding/ding-1',-15),(efter(3),'glimt/glimt-2',-12),(efter(4),'glimt/glimt-1',-12),(efter(5),'dunk/dunk-1',-18),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),E+'duva-1',-15),(efter(1),'mjau/mjau-1',-15),(efter(2),'ding/ding-1',-15),(efter(3),'glimt/glimt-2',-12),(efter(4),'glimt/glimt-1',-12),(efter(5),'plask/plask-1',-22),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
         (Z['nick'],E+'duva-1',-17),(Z['nick']+.5,'mjau/mjau-1',-17),(Z['nick']+.95,'ding/ding-1',-18),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])

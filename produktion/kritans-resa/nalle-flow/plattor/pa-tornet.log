@@ -3,20 +3,20 @@ stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
 rendering 1088 frames
 stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
 frames 109/1088 (10%) 1.4s
-stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
-frames 218/1088 (20%) 1.8s
 stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
-frames 327/1088 (30%) 2.1s
 stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+frames 218/1088 (20%) 2.1s
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
-frames 436/1088 (40%) 2.5s
-frames 544/1088 (50%) 3.0s
-frames 653/1088 (60%) 3.7s
-frames 762/1088 (70%) 4.4s
-frames 871/1088 (80%) 5.1s
-frames 980/1088 (90%) 6.0s
-frames 1088/1088 (100%) 6.8s
-wrote film/paris-tornet-snabb.mp4 in 7.4s
-film/paris-tornet-snabb.mp4 frames 0..1088 (0.00s..36.27s) 960x540 in 7.4s
+frames 327/1088 (30%) 2.8s
+frames 436/1088 (40%) 3.6s
+frames 544/1088 (50%) 4.2s
+frames 653/1088 (60%) 4.8s
+frames 762/1088 (70%) 5.9s
+frames 871/1088 (80%) 6.9s
+frames 980/1088 (90%) 7.7s
+frames 1088/1088 (100%) 8.6s
+wrote film/paris-tornet-snabb.mp4 in 9.2s
+film/paris-tornet-snabb.mp4 frames 0..1088 (0.00s..36.27s) 960x540 in 9.2s

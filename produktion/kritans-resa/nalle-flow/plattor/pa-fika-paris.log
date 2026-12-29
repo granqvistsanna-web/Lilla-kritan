@@ -1,22 +1,22 @@
 stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
-rendering 2431 frames
+rendering 2419 frames
 stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
-frames 244/2431 (10%) 4.9s
-frames 487/2431 (20%) 7.2s
-frames 730/2431 (30%) 9.4s
-frames 973/2431 (40%) 11.3s
-frames 1216/2431 (50%) 13.4s
-frames 1459/2431 (60%) 15.5s
-frames 1702/2431 (70%) 18.1s
-frames 1945/2431 (80%) 20.3s
-frames 2188/2431 (90%) 22.6s
-frames 2431/2431 (100%) 24.9s
-wrote film/paris-fika-paris-snabb.mp4 in 25.2s
-film/paris-fika-paris-snabb.mp4 frames 0..2431 (0.00s..81.03s) 960x540 in 25.2s
+frames 242/2419 (10%) 8.1s
+frames 484/2419 (20%) 10.9s
+frames 726/2419 (30%) 13.7s
+frames 968/2419 (40%) 17.6s
+frames 1210/2419 (50%) 21.7s
+frames 1452/2419 (60%) 26.2s
+frames 1694/2419 (70%) 29.1s
+frames 1936/2419 (80%) 32.3s
+frames 2178/2419 (90%) 35.3s
+frames 2419/2419 (100%) 38.2s
+wrote film/paris-fika-paris-snabb.mp4 in 38.7s
+film/paris-fika-paris-snabb.mp4 frames 0..2419 (0.00s..80.63s) 960x540 in 38.7s

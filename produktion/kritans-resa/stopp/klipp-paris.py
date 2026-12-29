@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """124: lägger Paris lager, dockorna och fikans saker i media/ som paris-*.png och paris.jpg, och skriver src/paris_matt.rs och src/paris-rutor.json (python3 klipp-paris.py). Som klipp-mada.py:
 varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering."""
-import json, subprocess, tempfile
+import json, math, re, subprocess, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/124-bussen-till-paris'; L = A / 'lager'; M = Path(__file__).parent / 'media'; F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
-SEDDA = {Image.open(f).size for f in M.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('paris')}; BILD = {}
+SEDDA = {Image.open(f).size for m in (M, M.parent / 'media-b', M.parent / 'media-c') for f in m.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('paris')}; BILD = {}
 def spara(im, h, ut):
     if h and h < im.height: im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
     q = next((im.width + a, im.height + b) for a, b in sorted(((a, b) for a in range(12) for b in range(12)), key=sum) if (im.width + a, im.height + b) not in SEDDA); SEDDA.add(q)
@@ -23,39 +23,46 @@ DIS = (206, 224, 236)          # himlens ton vid horisonten
 HORISONT = 622          # där trädranden slutar, i fönstrets 923 px
 BRADA = .895          # fönsterbrädans ovansida där katten står
 TAK_B, GOLV_B, GOLV_OVAN, HAST_H = .95, .93, .82, .285          # karusellen: takets bredd av höjden, golvets av takets, var hästarna står på golvet, hästarnas höjd
-LIGG = (.5, .656, .42)          # där den sovande katten ligger i fikans fönster: x, magens y, bredden
+LUCKA = (.147, .455, .85, .764)          # kaféhusets lucka: vänster, markisens nederkant, höger, disken
+PA_DISKEN = (.3, .80, .16)          # croissanten på disken: x, fatets y, höjden (delar av husets bredd och höjd)
 DETALJER = json.loads((Path(__file__).parent / 'paris-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
-def fikafonster():
-    """fönstret med blomlådan under brädan, i en bild"""
-    f, l = Image.open(L / 'fonster-smalt.png').convert('RGBA'), oppna('blomlada'); l = l.resize((round(f.width * .66), round(l.height * f.width * .66 / l.width)), Image.LANCZOS); y = round(f.height * .93)
-    ut = Image.new('RGBA', (f.width, y + l.height)); ut.alpha_composite(f, (0, 0)); ut.alpha_composite(l, ((f.width - l.width) // 2, y)); return ut
-def fonsterhus():
-    """huset till fönstret i återblicken: första husets tak ur husraden på en slät bit av kattens vägg"""
-    g = oppna('husrad'); b = np.asarray(g.getchannel('A')); W = round(g.width * .2125); tak = g.crop((0, 0, W, round(g.height * .315))); tak = tak.crop(tak.getbbox())
-    n = round(tak.width * .155); tak.paste(tak.crop((0, 0, n, tak.height)).transpose(Image.FLIP_LEFT_RIGHT), (tak.width - n, 0))          # högra takfoten: grannhuset skar den, vänstra speglad
-    v = oppna('vagg'); k = round(v.width * .36); yta = v.crop((round(v.width * .32), round(v.height * .28), round(v.width * .32) + k, round(v.height * .28) + round(k * .98)))
-    w = 640; tak = tak.resize((w, round(tak.height * w / tak.width)), Image.LANCZOS); vb = round(w * .93); yta = yta.resize((vb, round(vb * 1.02)), Image.LANCZOS)
-    fot = v.crop((round(v.width * .3), round(v.height * .936), round(v.width * .7), v.height)); fot = fot.resize((vb, round(vb * .075)), Image.LANCZOS); yta.paste(fot, (0, yta.height - fot.height))
-    ut = Image.new('RGBA', (w, tak.height + yta.height - 14)); ut.alpha_composite(yta, ((w - vb) // 2, tak.height - 14)); ut.alpha_composite(tak, (0, 0)); return ut
+def pa_fat(im, det):
+    """croissanten på ett vitt fat med blå rand som i Brasilia (krav 4: maten på ett fat), sett mer uppifrån, och vriden 9 grader medurs så att båda spetsarna ligger på fatet. 30 px luft runt om.
+    Ger bilden och kritans detaljstreck: croissantens veck, dess underkant mot fatet och fatets rand"""
+    W, H, dx, Y, RX, RY, M, q = 960, 570, 165, 375, 474, 180, 30, 3; cx = W / 2; g = math.radians(9); W0, H0 = im.size
+    im = im.rotate(-9, Image.BICUBIC, expand=True); mitt = im.width / 2, im.height / 2; x0, y0, x1, y1 = im.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox(); im = im.crop((x0, y0, x1, y1)); k = (W - 2 * dx) / im.width
+    vrid = lambda x, y: ((mitt[0] + (x - W0 / 2) * math.cos(g) - (y - H0 / 2) * math.sin(g) - x0) * k + dx + M, (mitt[1] + (x - W0 / 2) * math.sin(g) + (y - H0 / 2) * math.cos(g) - y0) * k + M)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); yy, xx = np.mgrid[0:H * q, 0:W * q] / q; e = lambda rx, ry, y: np.hypot((xx - cx) / rx, (yy - y) / ry); d = e(RX, RY, Y); ut = np.zeros((H * q, W * q, 4)); ut[..., :3] = (255, 253, 246)
+    def pa(m, farg): m = nd.gaussian_filter(m.astype(float), q * .6)[..., None]; ut[..., :3] = ut[..., :3] * (1 - m) + np.array(farg) * m; ut[..., 3:] = np.maximum(ut[..., 3:], m * 255)
+    pa((d < 1) | (e(330, 128, 435) < 1), (222, 214, 198)); pa(d < 1, (255, 253, 246)); pa((d < .86) & (d > .79), (95, 169, 214)); pa(e(.66 * RX, .6 * RY, Y + 6) < 1, (244, 238, 226))
+    ut = np.asarray(Image.fromarray(ut.clip(0, 255).astype('uint8')).resize((W, H), Image.LANCZOS)).astype(float); brod = np.zeros((H, W)); brod[:im.height, dx:dx + im.width] = np.asarray(im)[..., 3] / 255
+    sk = .55 * nd.gaussian_filter(np.roll(brod, (20, 6), (0, 1)), 9)[..., None]; ut[..., :3] = ut[..., :3] * (1 - sk) + np.array((150., 122, 92)) * sk; korn = nd.gaussian_filter(np.random.default_rng(124).standard_normal((H, W)), 1.1); ut[..., :3] += 2.2 * korn[..., None] / korn.std()
+    ut = Image.fromarray(ut.clip(0, 255).astype('uint8')); ut.alpha_composite(im, (dx, 0)); stor = Image.new('RGBA', (W + 2 * M, H + 2 * M)); stor.paste(ut, (M, M))
+    topp = lambda x: Y - RY * np.sqrt(np.clip(1 - ((x - cx) / RX) ** 2, 0, 1)); m = brod > .5; pkt = np.array([(x, np.flatnonzero(m[:, x])[-1]) for x in range(W) if m[:, x].any()], float); pkt = pkt[pkt[:, 1] > topp(pkt[:, 0]) + 4]
+    pkt = np.r_[[(pkt[0, 0], topp(pkt[0, 0]))], pkt, [(pkt[-1, 0], topp(pkt[-1, 0]))]]; l_ = np.r_[0, np.hypot(*np.diff(pkt, axis=0).T).cumsum()]; u = np.linspace(0, l_[-1], 60); v = np.radians(np.linspace(166, 14, 25))
+    strack = lambda p: 'M ' + ' L '.join(f'{x + M:.0f} {y + M:.0f}' for x, y in p); under = strack(np.stack([nd.gaussian_filter1d(np.interp(u, l_, pkt[:, i]), 1.2, mode='nearest') for i in (0, 1)], 1)); rand = strack(np.stack([cx + .825 * RX * np.cos(v), Y + .825 * RY * np.sin(v)], 1))
+    def flytta(d): t = [float(v) for v in re.findall(r'-?[\d.]+', d)]; n = iter([v for i in range(0, len(t), 2) for v in vrid(t[i], t[i + 1])]); return re.sub(r'-?[\d.]+', lambda _: f'{next(n):.0f}', d)
+    return stor, [flytta(d) for d in det] + [under, rand]
 def main():
     for n, h, c, liten in (('husrad', 900, 'GATA', 0), ('gatlykta', 584, 'LYKTA', 0), ('parktrad', 600, 'PARKTRAD', 0), ('kastanjetrad', 660, 'KASTANJETRAD', 0), ('hack', 228, 'HACK', 0), ('stol-1', 402, 'STOL1', 0), ('stol-2', 402, 'STOL2', 0), ('kafebord', 415, 'BORD', 0),
                            ('vagg', 999, 'VAGG', 0), ('fonster', 900, 'FONSTER', 0), ('blomlada', 300, 'LADA', 200), ('mur', 170, 'MUR', 0), ('moln', 215, 'MOLN', 0), ('karusell-tak', 620, 'K_TAK', 190), ('karusell-pelare', 434, 'K_PELARE', 220), ('karusell-golv', 240, 'K_GOLV', 90),
-                           ('hast-1', 320, 'HAST1', 130), ('hast-2', 320, 'HAST2', 130), ('hast-3', 320, 'HAST3', 130), ('torn', 2400, 'TORN', 760), ('kastanj-oppen', 560, 'SKAL', 0), ('kastanj-not', 300, 'NOT', 0)):
+                           ('hast-1', 320, 'HAST1', 130), ('hast-2', 320, 'HAST2', 130), ('hast-3', 320, 'HAST3', 130), ('torn', 2400, 'TORN', 760), ('bord', 300, 'BORD_TOMT', 0), ('kafehus', 640, 'KAFE', 0)):
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')
-    HUS_SIST = fonsterhus()
     lager('husrad-langt', dis(oppna('husrad'), .5, DIS), 200, 'GATA_LANGT')
     Image.open(L / 'paris.jpg').resize((2048, 1152), Image.LANCZOS).save(M / 'paris.jpg', quality=93)
     # fikans saker och deras konturer
     wh = {}
-    for n, im, b, c in (('croissant', oppna('croissant'), (None, 900), 'CROISSANT'), ('kastanj', oppna('kastanj'), (700, None), 'KASTANJ'), ('fonster', fikafonster(), (820, None), 'FIKAFONSTER')):
-        k = min(1, b[0] / im.height if b[0] else b[1] / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); im = spara(im, None, f'paris-{n}-fika.png'); wh[f'{c}_WH'] = im.size
-        lager(f'{n}-fika-liten', im, 230, f'{c}_LITEN'); K = F / f'form-paris-{n}-kontur.json'
+    for n, im, b, c in (('croissant', oppna('croissant'), (None, 900), 'CROISSANT'), ('flodbat', oppna('flodbat'), (None, 1010), 'FLODBAT'), ('basker', oppna('basker'), (None, 900), 'BASKER')):
+        k = min(1, b[0] / im.height if b[0] else b[1] / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); det = DETALJER[n]
+        lager(f'{n}-fika-liten', im, 150 if n == 'flodbat' else 230, f'{c}_LITEN'); K = F / f'form-paris-{n}-kontur.json'          # den lilla croissanten är utan fat: den ligger på disken
+        if n == 'croissant': im, det = pa_fat(im, det)
+        im = spara(im, None, f'paris-{n}-fika.png'); wh[f'{c}_WH'] = im.size
+        if n == 'flodbat': BILD['FLODBAT'] = (f'paris-{n}-fika.png', im.width / im.height)
         with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '4' if n == 'kastanj' else '10'], check=True)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
-    wh['SOVER_WH'] = spara(oppna('katt-sover'), 420, 'paris-katt-sover.png').size
-    lager('hus', HUS_SIST, 560, 'HUS')
+            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '10'], check=True)
+        k = json.loads(K.read_text()); k['detaljer'] = det; K.write_text(json.dumps(k))
+    lager('bro', oppna('bro'), 500, 'BRON')
     # bara blommorna och bladen ur blomlådan (färgen), så att kattens svans kan hänga bakom dem och framför brädorna
     im = Image.open(L / 'blomlada.png').convert('RGBA'); a = np.asarray(im).astype(float); mx, mn = a[..., :3].max(-1), a[..., :3].min(-1)
     m = nd.binary_opening(((mx - mn) / np.maximum(mx, 1) > .3) & (a[..., 2] < np.maximum(a[..., 0], a[..., 1]) * .8) & (a[..., 3] > 60), iterations=2); lab, n = nd.label(m); m = np.isin(lab, 1 + np.where(nd.sum(m, lab, range(1, n + 1)) > 1500)[0])
@@ -81,7 +88,7 @@ def main():
     P = {d: json.loads((A / f'dockor/{d}/punkter.json').read_text()) for d in REMSOR}
     rader = ['//! Måtten på Paris bilder (124), skrivna av ../klipp-paris.py: ändra inte för hand.', '/// fil, bredd/höjd', "pub type Bild = (&'static str, f64);"]
     rader += [f'pub const {c}: Bild = ("{f}", {q:.4f});' for c, (f, q) in BILD.items()] + [f'pub const {c}: [f64; 2] = [{w}., {h}.];' for c, (w, h) in wh.items()]
-    rader += [f'pub const {n}: f64 = {float(v)};' for n, v in (('HORISONT', HORISONT), ('FONSTER_BRADA', BRADA), ('TAK_B', TAK_B), ('GOLV_B', GOLV_B), ('GOLV_OVAN', GOLV_OVAN), ('HAST_H', HAST_H))] + [f'pub const FIKA_LIGG: [f64; 3] = {list(LIGG)};']
+    rader += [f'pub const {n}: f64 = {float(v)};' for n, v in (('HORISONT', HORISONT), ('FONSTER_BRADA', BRADA), ('TAK_B', TAK_B), ('GOLV_B', GOLV_B), ('GOLV_OVAN', GOLV_OVAN), ('HAST_H', HAST_H))] + [f'pub const LUCKA: [f64; 4] = {list(LUCKA)};', f'pub const PA_DISKEN: [f64; 3] = {list(PA_DISKEN)};']
     rader += [f'pub const {d.upper()}_{n.upper()}: [f64; 2] = [{v[0]:.1f}, {v[1]:.1f}];' for d, q in P.items() for n, v in q.items()]
     (Path(__file__).parent / 'src/paris_matt.rs').write_text('\n'.join(rader) + '\n')
 if __name__ == '__main__': main()

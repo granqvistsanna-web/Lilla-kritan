@@ -42,7 +42,7 @@ const HUS_P: f64 = 0.55;
 const HUS_Y: f64 = 716.;
 const HUS_H: f64 = 560.;
 /// husen längst bort vid trädranden
-const LANGT_H: f64 = 92.;
+const LANGT_N: f64 = 14.;
 fn lagen() -> &'static [f64; 4] { static L: std::sync::OnceLock<[f64; 4]> = std::sync::OnceLock::new(); L.get_or_init(|| { let v = crate::paris_vag::stoppen().map(|f| f.lag_x); let s = crate::paris_vag::stoppen().map(|f| f.s(f.t.slut) * 0.15 + BG_FAS); if s[3] > 3280. { eprintln!("gatan: bakgrunden hinner runt ett varv {s:?}"); } v }) }
 /// träden i parken (mitten räknad från karusellen), botten, höjd, kastanjeträd?
 const PARK: [(f64, f64, f64, bool); 9] = [(-1330., 762., 560., true), (-930., 756., 470., false), (-560., 764., 590., true), (560., 760., 600., true), (930., 754., 500., false), (1500., 764., 600., true), (2080., 756., 520., false), (2560., 764., 590., true), (3060., 756., 500., false)];
@@ -51,9 +51,10 @@ fn gatan<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { gata(t
 /// husraden med foten på hus_y
 pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let l = lagen();
-    // husen längst bort: tre gånger per bildpar
-    let langt: Vec<Svgr<'a>> = [(180., 1.), (1290., 0.9), (2380., 1.05)].iter().flat_map(|&(start, k)| { let (h, w) = (LANGT_H * k, LANGT_H * k * GATA_LANGT.1); let x = (start - bx).rem_euclid(3280.); [x, x - 3280.].into_iter().filter(move |x| (-w..1640. + w).contains(x)).map(move |x| (x, w, h)) })
-        .filter_map(|(x, w, h)| ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={HORISONT + 4. - h} width={w} height={h} preserveAspectRatio="none" />))).collect();
+    // husen längst bort: en rad utan avbrott (Sanna 28/12: "sometimes too little city"), 14 bilder per bildpar så att den går ihop i bakgrundens varv
+    let w = 3280. / LANGT_N; let h = w / GATA_LANGT.1;
+    let langt: Vec<Svgr<'a>> = (0..LANGT_N as i64).filter_map(|i| { let mut x = (i as f64 * w - bx).rem_euclid(3280.); if x > 3280. - w { x -= 3280.; } if x > 1640. { return None; }
+        ctx.get_image(GATA_LANGT.0).map(|im| fframes::svgr!(<image href={im.href()} x={x - 0.012 * w} y={HORISONT + 4. - h} width={1.024 * w} height={h} preserveAspectRatio="none" />)) }).collect();
     // husraden: från långt före vägen in till parken. Slutar till vänster om karusellens träd
     let w = HUS_H * GATA.1; let slut = (l[2] - 1500.) * HUS_P + 700.;
     let hus: Vec<Svgr<'a>> = (0..8).filter_map(|i| { let x = slut - w * (i as f64 + 1.) - s * HUS_P; if !(-w - 20. ..1660.).contains(&x) { return None; }
@@ -226,12 +227,26 @@ const UNDAN: f64 = 1060.;
 /// 4: tornet i rutan: så högt att bara benen får plats
 const TORN_H: f64 = 1980.;
 const TORN_Y: f64 = 800.;
+/// kaféet efter duvan (Sannas krav 2, 28/12): kafékvinnan säljer croissanten på sitt fat över disken. x från duvans slutplats, höjd
+const KAFE_X: f64 = 1500.;
+const KAFE_H: f64 = 560.;
+/// kvinnans mitt i luckan (del av bildens bredd) och storlek
+const KVINNA_X: f64 = 0.62;
+const KVINNA_K: f64 = 0.00074;
+/// som tokyo::kiosken: hon är ritad i bageriets fönster (kopenhamn.rs) och klippt mot luckan. vink: när hon vinkar, en enda gång. mat: croissanten på disken; i återblicken ritas den för sig (slut_paris.rs)
+pub(crate) fn kafeet<'a>(id: &str, t: f64, vink: f64, x: f64, y: f64, h: f64, mat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let w = h * KAFE.1; if !(-300. - w..1950. + w).contains(&x) { return Svgr::empty(); } let p = |a: f64, b: f64| (x + (a - 0.5) * w, y - (1. - b) * h); let [v, topp, ho, disk] = LUCKA;
+    let k = KVINNA_K * h; let (mx, dy) = p(KVINNA_X, disk); let ((x0, y0), (x1, _)) = (p(v, topp), p(ho, topp)); let [bx, by, bh] = PA_DISKEN; let (px, py) = p(bx, by); let fh = bh * h; let fw = fh * CROISSANT_LITEN.1;
+    let hon = crate::kopenhamn::i_fonstret_med(id, if (0. ..6.).contains(&(t - vink)) { t - vink } else { t.rem_euclid(9.) + 1800. }, mx + 126. * k, dy + 235. * k, 1341. * k, false, false, ctx);
+    let fat = if mat { fframes::svgr!(<g><ellipse cx={px} cy={py - 2.} rx={0.42 * fw} ry={0.012 * h} fill="#7A4A18" opacity="0.35" />{ctx.get_image(CROISSANT_LITEN.0).map(|im| fframes::svgr!(<image href={im.href()} x={px - fw / 2.} y={py - fh} width={fw} height={fh} preserveAspectRatio="none" />))}</g>) } else { Svgr::empty() };
+    fframes::svgr!(<g>{stall(t, KAFE, x, y, h, false, 0., ctx)}<clipPath id={format!("{id}-lucka")}><rect x={x0} y={y0} width={x1 - x0} height={dy - y0} /></clipPath><g clip-path={format!("url(#{id}-lucka)")}>{hon}</g>{fat}</g>)
+}
 /// det som glider förbi före och efter stoppet, framför husraden: x från djurets slutplats, botten, höjd
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         // samma lyktor och träd som utifrån (`ute_saker`): den första lyktan står precis till vänster om fönstret när kameran åkt in
-        Duva => &[(LYKTA, -2624., 796., 560.), (PARKTRAD, -971., 792., 600.), (LYKTA, -580., 796., 560.)],
+        Duva => &[(LYKTA, -2624., 796., 560.), (PARKTRAD, -971., 792., 600.), (LYKTA, -580., 796., 560.), (KAFE, KAFE_X, 806., KAFE_H)],
         Katt => &[(LYKTA, -1010., 796., 560.)],
         Karusell => &[(LYKTA, -1900., 796., 560.)],
         Torn => &[(LYKTA, -1080., 796., 560.), (LYKTA, 980., 796., 560.), (PARKTRAD, 1420., 792., 600.), (LYKTA, 1900., 796., 560.), (KASTANJETRAD, 2350., 792., 640.)],
@@ -315,14 +330,14 @@ impl StoppFilm {
     pub(crate) fn pa_landskap<'a>(&self, djur: Djur, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (tt, x0) = (&self.t, self.lag_x - s);
         if !(-4600. ..5000.).contains(&x0) { return Svgr::empty(); }
-        let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx)).collect();
+        let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| if v.0.0 == KAFE.0 { kafeet("pa-kafe", t, tt.aker + 1.6, x0 + v.1, v.2, v.3, true, ctx) } else { liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx) }).collect();
         let (q, rs, p) = self.pa_lage(djur, t); let x = q[0] - s;
         let mut l = self.lage(t); l.gul[1] = if djur == Duva { 13. } else { 17. } / rs; if t > tt.fakta[0] - 0.2 { l.gul[0] = -1.; }
         let gomd = t < tt.kliv[0]; let syns = (-900. ..2600.).contains(&x); let id = format!("pa-{}", self.stopp.djur);
         let docka = |bara: &[&str], id: &str, l: &Lage| if !syns { Svgr::empty() } else { let k = rs * l.skala; fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({k:.4} {:.4}) translate({} {})", q[1], k * (1. + 0.5 * l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.pa_docka(l, &p, bara, id, ctx)}</g>) };
         let i = |b: Bild, dx: f64, y: f64, h: f64| stall(t, b, x0 + dx, y, h, false, 0., ctx);
         let scen = match djur {
-            Duva => fframes::svgr!(<g>{skugga(x + 16., MARKEN + 2., 0.32 * rs * 1000., 1.)}{docka(&[], &id, &l)}{i(HACK, HACK_X, 812., 280.)}{i(BORD, 440., 830., 320.)}{i(STOL2, 298., 840., 318.)}</g>),
+            Duva => fframes::svgr!(<g>{skugga(x + 16., MARKEN + 2., 0.32 * rs * 1000., 1.)}{docka(&[], &id, &l)}{i(HACK, HACK_X, 812., 280.)}{i(BORD_TOMT, 440., 830., 245.)}{i(STOL2, 298., 840., 318.)}</g>),
             Katt => {
                 // blundar långsamt till hej då
                 let lang = fonster(t, tt.hejda + 0.1, tt.hejda + 1.3, 0.45); l.bl = l.bl.min(1. - lang).min(1. - fonster(t, tt.handl + 0.5, tt.k2 - SATT - 0.6, 0.4)).min(1. - fonster(t, tt.m_harm + 0.2, tt.k3 - 0.1, 1.1)); l.lock = 1. - l.bl;
