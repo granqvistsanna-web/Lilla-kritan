@@ -1,5 +1,5 @@
 {
- "at": 1798529536,
+ "at": 1798529713,
  "jobb": [
   {
    "text": "avsnitt/104-bussen-till-savannen",
@@ -7,14 +7,6 @@
    "koad": 1798520679,
    "start": 1798520679,
    "slut": 1798521440,
-   "kod": 0
-  },
-  {
-   "text": "kor.sh",
-   "vad": "render",
-   "koad": 1798520750,
-   "start": 1798520750,
-   "slut": 1798520769,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798528742,
-   "start": 1798529465
+   "start": 1798529465,
+   "slut": 1798529712,
+   "kod": 0
   },
   {
    "text": "igen.py",
