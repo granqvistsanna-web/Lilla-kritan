@@ -1,5 +1,5 @@
 {
- "at": 1798565140,
+ "at": 1798565191,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -147,6 +147,11 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798565139
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798565191
   }
  ]
 }
