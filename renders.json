@@ -1,5 +1,5 @@
 {
- "at": 1798586824,
+ "at": 1798586827,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-puts.mp4",
    "vad": "render",
-   "koad": 1798586420
+   "koad": 1798586420,
+   "start": 1798586827
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
