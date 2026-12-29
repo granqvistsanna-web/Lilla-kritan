@@ -237,9 +237,13 @@ pub struct P;
 /// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
 const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-leka-i-snon", "04-kritan-ritar-en-bokstav", "05-bokstaven-pe-glad", "06-bara-saker-pa-pe-far", "07-vad-letar-algen-efter", "08-hittade-algen-nagot", "09-namen-var-kom-det-ifran", "10-ett-paron", "11-borjar-paron-pa-pe", "12-ja-paron-borjar-pa-pe", "13-paronet-ligger-i-vaskan", "14-vad-ar-det-som-poppar", "15-titta-pa-pe", "16-popcorn-glad", "17-borjar-popcorn-pa-pe", "18-ja-popcorn-borjar-ocksa-pa", "19-popcornen-ligger-i-vaskan", "20-vad-ar-det-for-ljud", "21-hoppsan-sa-halt-det-var", "22-skridskor", "23-borjar-skridskor-pa-pe", "24-nej-skridskor-borjar-pa-ess", "25-skridskorna-far-stanna-hemma", "26-vad-fattas-har", "27-har-algen-en-ny-hatt", "28-det-ar-ju-en-potta", "29-potta-borjar-pa-pe", "30-pottan-ligger-i-vaskan", "31-och-vad-fattas-har", "32-vad-ar-det-som-luktar", "33-en-pepparkaka", "34-algen-gor-likadant", "35-pepparkaka-borjar-pa-pe", "36-pepparkakan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-paron", "39-popcorn", "40-potta", "41-pepparkaka", "43-alla-borjar-pa-pe", "44-vaskan-ar-full", "45-nu-gar-algen-ut-i", "46-framme", "47-men-vad-ska-algen-aka", "48-skridskorna-ar-ju-hemma", "49-kritan-ritar-nagot-pa-pe", "50-hmm", "51-vad-blir-det", "52-en-pulka", "53-pulka-borjar-pa-pe", "54-tack-kritan", "38-paron", "16-popcorn-glad", "41-pepparkaka", "55-och-en-potta", "56-oj-algen-ar-alldeles-vit", "57-en-gang-till", "58-bokstaven-pe", "38-paron", "16-popcorn-glad", "40-potta", "41-pepparkaka", "42-pulka", "43-alla-borjar-pa-pe", "59-hej-da-algen", "60-hej-da-pe"];
 
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.7, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 2.2, "alg-suck/alg-suck-2", 1.06)];
+
 impl Bokstav for P {
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-p", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
 
     fn small(&self, m: &M) -> Vec<f64> { [("1b", 1.9), ("3b", 0.3), ("3b", 1.0), ("4b", 1.2)].map(|(id, s)| m.t0(id) + s).to_vec() }
     fn market(&self, _m: &M, _t: f64, id: &str, s: f64) -> Min {

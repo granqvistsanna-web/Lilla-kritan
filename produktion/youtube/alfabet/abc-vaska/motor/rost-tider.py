@@ -50,3 +50,15 @@ print(f"\n{len(rep)} repliker i filmen, {len(anv)} av {len(rader)} rader använd
 for k, (i, _) in enumerate(rader):
     if k not in anv: print("  används inte:", i)
 print("\nconst ROST: &[&str] = &[" + ", ".join(f'"{r[5]}"' for r in rep) + "];")
+
+# älgens stämningsljud (verktyg/algljud.json): där ansiktet visar känslan i alla filmer, minst 0,3 s från Malins röst, annars inget
+import json
+karta = {r["namn"]: r["filer"] for r in json.loads((ROT / "verktyg/algljud.json").read_text())["reaktioner"]}
+rost = [(t0 + s, t0 + s + l) for _, t0, _, s, _, _, l in rep]
+tid = {sid: (t0, d) for sid, t0, d, _ in slag}
+alg, n = [], ord(b) - 97
+for sid, s0, namn, v in (("1a", 0.3, "aha", 0), ("2i", 0.5, "hihi", 0), ("3a", 0.3, "hmm", 0), ("3g", 2.4, "hmpf", 0), ("4i", 0.5, "hihi", 1), ("f2", 2.2, "suck", 0)):
+    f = karta[namn][(n + v) % len(karta[namn])]; t0, d = tid[sid]; s = s0      # v: en annan fil andra gången samma känsla kommer
+    while s + f["langd"] < d - 0.1 and any(a - 0.3 < t0 + s + f["langd"] and t0 + s < c + 0.3 for a, c in rost): s = round(s + 0.1, 1)
+    if s + f["langd"] < d - 0.1: alg.append(f'("{sid}", {s}, "{f["fil"]}", {10 ** (f["db"] / 20) / 0.421:.2f})')
+print("const ALG: &[(&str, f64, &str, f64)] = &[" + ", ".join(alg) + "];")

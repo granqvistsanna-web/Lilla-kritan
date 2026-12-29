@@ -123,6 +123,7 @@ Funktioner i `impl Bokstav`. Bara `film` och `ute_bak` måste skrivas. `t` är s
 | `tyst` | filmens bakgrundsmusik är tyst mellan tiderna, `vec![[från, till]]` i sekunder i filmen (radion i R spelar sin egen musik). Tonas ut 0,15 s och in 0,4 s, och låten börjar om från början, på en taktstart. Tom lista som standard: då är ljudet oförändrat |
 | `landljud` | sakens eget ljud efter landningen i stället för motorns ton: `Some(("ding-1", 0.5))` |
 | `rost` | Malins röst när den är inspelad och delad: `("alfabet/abc-vaska-s", ROST)`, mappen under `assets/ljud/roster/` och en fil per replik i slagens text, i filmens ordning. `python3 motor/rost-tider.py s` skriver listan och visar var rösten inte får plats (under 0,6 s till nästa replik, eller slut efter slaget). Med röst tas textremsan bort och ljudet dubblas inte längre. Tom som standard: då är allt som förut (B) |
+| `algljud` | Älgens stämningsljud bredvid rösten: `(slag, sekunder in, "alg-aha/alg-aha-2", volym)`, filen under `assets/ljud/effekter/`. `motor/rost-tider.py` föreslår listan (`const ALG`) ur `verktyg/algljud.json`, minst 0,3 s från Malins röst och aldrig samma fil två gånger i rad. Läggs bara när `rost` har filer. Tom som standard (B) |
 | `ljud` | egna ljud: `fx("boing-1", tid, styrka)` och `matta("effekter/…/….m4a", från, till, styrka, tona in, tona ut)` |
 
 **Humor och charm (receptets avsnitt), det motorn gör med `charm: true`:**

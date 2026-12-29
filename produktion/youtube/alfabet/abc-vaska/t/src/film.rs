@@ -577,9 +577,13 @@ fn blaser((mut f, p): Fp, k: f64) -> Fp { if k > 0.5 { f.sov = 1.; f.glad = [0.;
 /// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
 const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-pa-kalas", "04-kritan-ritar-en-bokstav", "05-bokstaven-te", "06-bara-saker-pa-te-far-folja", "07-vad-letar-algen-efter", "08-en-tulpan", "09-prosit-algen", "10-borjar-tulpan-pa-te", "11-ja-tulpan-borjar-pa-te", "12-tulpanen-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-vem-ar-det-som-vinkar", "15-en-troja", "16-borjar-troja-pa-te", "17-ja-troja-borjar-ocksa-pa-te", "18-trojan-ligger-i-vaskan", "19-vad-ar-det-som-rullar", "20-en-kaka", "21-borjar-kaka-pa-te", "22-nej-kaka-borjar-pa-ka", "23-kakan-far-stanna-hemma", "24-vad-fattas-har", "25-vad-kommer-dar", "26-namen-taget-foljer-efter-algen", "27-ett-tag", "28-tag-borjar-pa-te", "29-taget-ligger-i-vaskan", "30-och-vad-fattas-har", "31-vad-gor-algen-nu", "32-men-den-ar-ju-bakfram", "33-sa-hogt-det-lat", "34-en-tuta", "35-tuta-borjar-pa-te", "36-tutan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-tulpan", "39-troja", "40-tag", "41-tuta", "43-alla-borjar-pa-te", "44-vaskan-ar-full", "45-oj-vaskan-aker-ivag", "46-nu-springer-algen-till-kalaset", "47-framme", "48-men-bordet-ar-tomt", "49-kakan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-te", "51-hmm", "52-vad-blir-det", "53-en-tarta", "54-tarta-borjar-pa-te", "55-tack-kritan", "56-vem-ar-det-som-fyller-ar", "57-ar-det-algen", "58-det-ar-te", "59-grattis-te", "38-tulpan", "39-troja", "40-tag", "60-och-en-tuta", "61-nu-ar-det-kalas", "62-bokstaven-te", "38-tulpan", "39-troja", "40-tag", "41-tuta", "42-tarta", "43-alla-borjar-pa-te", "63-hej-da-algen", "64-hej-da-te"];
 
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("3a", 0.3, "alg-hmm/alg-hmm-2", 1.00), ("3g", 2.4, "alg-hmpf/alg-hmpf-2", 0.69), ("4i", 0.5, "alg-hihi/alg-hihi-3", 1.76)];
+
 impl Bokstav for T {
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-t", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { T::vaskan_x(self, m, t) }
     fn lock(&self, m: &M, t: f64) -> f64 { if m.ute(t) { e(t, m.t0("g6"), m.t0("g6") + 0.45) } else { m.lock(t) } }

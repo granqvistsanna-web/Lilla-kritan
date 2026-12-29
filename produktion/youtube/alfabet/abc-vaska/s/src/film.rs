@@ -440,9 +440,13 @@ fn tuggar((mut f, mut p): Fp, t: f64) -> Fp { let k = sv(t, 1.6).abs(); f.streck
 /// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
 const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-stranden", "04-kritan-ritar-en-bokstav", "05-bokstaven-ess", "06-bara-saker-pa-ess-far", "07-vad-letar-algen-efter", "08-namen-sa-mycket-sand", "09-en-spade", "10-borjar-spade-pa-ess", "11-ja-spade-borjar-pa-ess", "12-spaden-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-titta-den-gungar-runt-magen", "15-hoppsan-dar-ramlade-den", "16-en-simring", "17-borjar-simring-pa-ess", "18-ja-simring-borjar-ocksa-pa", "19-simringen-ligger-i-vaskan", "20-vad-ar-det-som-rinner", "21-oj-algen-duschar", "22-en-vattenkanna", "23-borjar-vattenkanna-pa-ess", "24-nej-vattenkanna-borjar-pa-ve", "25-vattenkannan-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-klapprar", "28-sandaler-pa-handerna", "29-de-ska-ju-sitta-pa", "30-sandaler-borjar-pa-ess", "31-sandalerna-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vem-ar-det-som-smaskar", "34-har-algen-atit-nagot", "35-en-tugga-ar-borta", "36-en-smorgas", "37-smorgas-borjar-pa-ess", "38-smorgasen-ligger-i-vaskan", "39-vad-ligger-i-vaskan", "40-spade", "41-simring", "42-sandaler", "43-smorgas", "44-alla-borjar-pa-ess", "45-vaskan-ar-full", "46-nu-gar-algen-till-stranden", "47-framme", "48-varfor-gar-tornet-sonder", "49-sanden-ar-for-torr", "50-vattenkannan-ar-ju-hemma", "51-kritan-ritar-nagot-pa-ess", "52-hmm", "53-vad-blir-det", "54-ett-sandslott", "55-sandslott-borjar-pa-ess", "56-tack-kritan", "40-spade", "41-simring", "42-sandaler", "57-och-en-smorgas", "58-en-tugga-till", "59-bokstaven-ess", "40-spade", "41-simring", "42-sandaler", "43-smorgas", "60-sandslott", "44-alla-borjar-pa-ess", "61-hej-da-algen", "62-hej-da-ess"];
 
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.7, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 3.3, "alg-suck/alg-suck-1", 0.87)];
+
 impl Bokstav for S {
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-s", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
 
     /// skämten, och ögonbrynen gömda när glasögonen är för ögonen
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {

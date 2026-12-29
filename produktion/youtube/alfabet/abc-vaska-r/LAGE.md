@@ -74,3 +74,11 @@ Uppdaterad 2026-12-26 kl. 09.15. Förhandsvisningen `ABC-r4` (4:35) ligger under
 **Efter uppladdningen, i koden men inte renderat (26/12): filmen under *Att granska* är äldre än koden.** Följer med när rösten läggs in, kontrollerat med stillbilder:
 - `f2`: *"Väskan är full."* kommer först när locket är stängt (1,8 s in), och robotens svar väntar 1,2 s. Slaget är 8,0 s, filmen blir 4:36.
 - `h1`: raketen är 23 % större i samlingen. Motorn ritar den högst 165 px hög, så den större bilden läggs ovanpå i kroken `pa_market` (`storre`). Större än så får inte plats mellan bildens kant och ordet.
+
+
+## Malins röst och älgens ljud inlagda 2026-12-29
+
+- Rösten (61 filer i `assets/ljud/roster/alfabet/abc-vaska-r/`) ligger i filmen genom motorns krok `rost`, och älgens stämningsljud (`verktyg/algljud.json`) genom kroken `algljud` (`../abc-vaska/MOTORN-KLAR.md`). Textremsan är borta. Repliker flyttade och slag förlängda av `motor/rost-ratta.py` där rösten inte fick plats; `python3 motor/rost-tider.py r` från `../abc-vaska/` visar läget.
+- Ny förhandsvisning `../abc-vaska/r/film/abc-vaska-r-rost-snabb.mp4` (4:41), `qa-film.sh` utan anmärkning, upplagd som `ABC-r4` under Att granska. De förra ligger i `film/aldre/`.
+- Ingen människa har lyssnat på Malins röst i filmen (älgens ljud har Sanna lyssnat på var för sig). Täta bilder (6/s) är inte genomgångna, bara kontaktarket.
+- Kvar: orden i uppräkningarna (`f1`, `h1`, sakerna som hoppar ur väskan) kommer med under 0,6 s paus, de följer motorns takt. Slutrendering i full upplösning är inte gjord. Inte committat.

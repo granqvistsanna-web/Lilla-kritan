@@ -24,15 +24,15 @@ const SLAG: &[Slag] = &[
     slag("1d", Sidan, 2.4, &[(0.4, "Vantar!")]),
     slag("1x", Sidan, 7.4, &[(5.0, "Nu har V händer!")]),
     slag("1e", Sidan, 6.6, &[(0.5, "Börjar vantar på V?")]),
-    slag("1f", Sidan, 2.6, &[(0.2, "Ja! Vantar börjar på V.")]),
+    slag("1f", Sidan, 2.9, &[(0.2, "Ja! Vantar börjar på V.")]),
     slag("1y", Sidan, 1.8, &[]),
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.5, &[(1.4, "Vantarna ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
     // 2 västen är för liten
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 2.8, &[(0.8, "Vad hämtar älgen nu?")]),
-    slag("2x", Sidan, 10.4, &[(3.3, "Är västen för liten?"), (8.4, "Hoppsan! Där flög knappen!")]),
+    slag("2b", Sidan, 3.1, &[(0.8, "Vad hämtar älgen nu?")]),
+    slag("2x", Sidan, 11.1, &[(3.3, "Är västen för liten?"), (8.4, "Hoppsan! Där flög knappen!")]),
     slag("2d", Sidan, 2.4, &[(0.4, "En väst!")]),
     slag("2e", Sidan, 5.2, &[(0.5, "Börjar väst på V?")]),
     slag("2f", Sidan, 2.8, &[(0.2, "Ja! Väst börjar också på V.")]),
@@ -41,11 +41,11 @@ const SLAG: &[Slag] = &[
     slag("2i", Sidan, 2.6, &[]),
     // 3 klöven i korgen
     slag("3a", Sidan, 2.3, &[]),
-    slag("3b", Sidan, 2.8, &[(0.8, "Vad är det som knarrar?")]),
+    slag("3b", Sidan, 2.9, &[(0.8, "Vad är det som knarrar?")]),
     slag("3x", Sidan, 8.4, &[(3.7, "Älgen har klivit i korgen!")]),
     slag("3d", Sidan, 2.4, &[(0.4, "En korg!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar korg på V?")]),
-    slag("3f", Sidan, 3.0, &[(0.2, "Nej. Korg börjar på K.")]),
+    slag("3f", Sidan, 3.1, &[(0.2, "Nej. Korg börjar på K.")]),
     slag("3g", Sidan, 4.8, &[(0.4, "Korgen får stanna hemma.")]),
     // 4 våfflan är en spegel
     slag("4q", Uppifran, 2.6, &[(0.5, "Vad fattas här?")]),
@@ -64,21 +64,21 @@ const SLAG: &[Slag] = &[
     slag("5d", Sidan, 2.4, &[(0.4, "Vindruvor!")]),
     slag("5e", Sidan, 3.6, &[(0.4, "Vindruvor börjar på V.")]),
     slag("5g", Sidan, 1.5, &[]),
-    slag("5h", Uppifran, 3.5, &[(1.4, "Vindruvorna ligger i väskan.")]),
+    slag("5h", Uppifran, 3.6, &[(1.4, "Vindruvorna ligger i väskan.")]),
     slag("5i", Sidan, 2.6, &[]),
     // full väska. En vante pekar på väskan
-    slag("f1", Uppifran, 9.0, &[(0.3, "Vad ligger i väskan?"), (2.4, "Vantar."), (3.6, "Väst."), (4.8, "Våffla."), (6.0, "Vindruvor."), (7.3, "Alla börjar på V!")]),
+    slag("f1", Uppifran, 9.5, &[(0.3, "Vad ligger i väskan?"), (2.4, "Vantar."), (3.6, "Väst."), (4.8, "Våffla."), (6.0, "Vindruvor."), (7.7, "Alla börjar på V!")]),
     slag("f2", Sidan, 10.2, &[(5.2, "Vad pekar vanten på?"), (7.5, "Väska börjar också på V!")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen till äppelträdet.")]),
     // äppelträdet
     slag("g1", Sidan, 5.2, &[(3.7, "Framme!")]),
-    slag("g2", Sidan, 6.6, &[(2.5, "Men var ska äpplena ligga?"), (4.9, "Korgen är ju hemma.")]),
-    slag("g3", Sidan, 7.0, &[(0.4, "Kritan ritar något på V."), (3.2, "Hmm."), (4.6, "Vad blir det?")]),
-    slag("g4", Sidan, 6.0, &[(0.4, "En vagn!"), (1.9, "Vagn börjar på V."), (3.8, "Tack, kritan!")]),
-    slag("g5", Sidan, 5.8, &[(0.4, "Vantar."), (1.6, "Väst."), (2.8, "Våffla."), (4.0, "Och vindruvor!")]),
+    slag("g2", Sidan, 7.0, &[(2.5, "Men var ska äpplena ligga?"), (5.2, "Korgen är ju hemma.")]),
+    slag("g3", Sidan, 7.0, &[(0.4, "Kritan ritar något på V."), (3.2, "Hmm."), (4.8, "Vad blir det?")]),
+    slag("g4", Sidan, 6.0, &[(0.4, "En vagn!"), (2.0, "Vagn börjar på V."), (4.1, "Tack, kritan!")]),
+    slag("g5", Sidan, 5.9, &[(0.4, "Vantar."), (1.6, "Väst."), (2.8, "Våffla."), (4.4, "Och vindruvor!")]),
     slag("g6", Sidan, 8.4, &[(1.2, "Så många äpplen!"), (6.3, "Och ett äpple till V!")]),
     slag("g7", Sidan, 4.0, &[]),      // här klipps filmen i en mix
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven V."), (2.2, "Vantar."), (3.4, "Väst."), (4.6, "Våffla."), (5.8, "Vindruvor."), (7.0, "Vagn."), (8.6, "Alla börjar på V!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven V."), (2.2, "Vantar."), (3.4, "Väst."), (4.6, "Våffla."), (5.8, "Vindruvor."), (7.0, "Vagn."), (8.6, "Alla börjar på V!")]),
     slag("h2", Sidan, 6.0, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, V!")]),
 ];
 
@@ -302,8 +302,16 @@ const STANG: f64 = -58.;                  // vagnens handtag lyft mot klöven
 const DRUV_G5: [f64; 2] = [3.75, 4.6];
 fn tag_x(s: f64) -> f64 { fard(s, B0 + 1330., B0 + 2700., 4.2, 0.5, 0.) }
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-plocka-applen", "04-kritan-ritar-en-bokstav", "05-bokstaven-ve", "06-bara-saker-pa-ve-far-folja", "07-vad-letar-algen-efter", "08-vantar", "09-nu-har-ve-hander", "10-borjar-vantar-pa-ve", "11-ja-vantar-borjar-pa-ve", "12-vantarna-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-ar-vasten-for-liten", "15-hoppsan-dar-flog-knappen", "16-en-vast", "17-borjar-vast-pa-ve", "18-ja-vast-borjar-ocksa-pa-ve", "19-vasten-ligger-i-vaskan", "20-vad-ar-det-som-knarrar", "21-algen-har-klivit-i-korgen", "22-en-korg", "23-borjar-korg-pa-ve", "24-nej-korg-borjar-pa-ka", "25-korgen-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-fraser", "28-speglar-sig-algen", "29-det-ar-ju-en-vaffla", "30-vaffla-borjar-pa-ve", "31-vafflan-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vindruvorna-hanger-sa-hogt", "34-nu-fick-algen-dem", "35-vindruvor", "36-vindruvor-borjar-pa-ve", "37-vindruvorna-ligger-i-vaskan", "38-vad-ligger-i-vaskan", "39-vantar", "40-vast", "41-vaffla", "42-vindruvor", "44-alla-borjar-pa-ve", "45-vad-pekar-vanten-pa", "46-vaska-borjar-ocksa-pa-ve", "47-nu-gar-algen-till", "48-framme", "49-men-var-ska-applena-ligga", "50-korgen-ar-ju-hemma", "51-kritan-ritar-nagot-pa-ve", "52-hmm", "53-vad-blir-det", "54-en-vagn", "55-vagn-borjar-pa-ve", "56-tack-kritan", "08-vantar", "40-vast", "41-vaffla", "57-och-vindruvor", "58-sa-manga-applen", "59-och-ett-apple-till-ve", "60-bokstaven-ve", "08-vantar", "40-vast", "41-vaffla", "35-vindruvor", "43-vagn", "44-alla-borjar-pa-ve", "61-hej-da-algen", "62-hej-da-ve"];
+
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.4, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 2.2, "alg-suck/alg-suck-2", 1.06)];
+
 impl Bokstav for V {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-v", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
         match id { "3x" => Some([1100., 560., 1.1]), "4x" => Some([1130., 520., 1.35]), "5a" | "5x" => Some([1080., 480., 1.12]), "f2" => Some([900., 560., 1.12]), "g7" => Some([B0 + 1100., 540., 1.]), "h2" => Some([B0 + 1000., 520., 0.92]), _ => None }

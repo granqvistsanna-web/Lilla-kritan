@@ -12,7 +12,7 @@ const GLAS: SakTal = sak("glasogon.png", 760., 345., (380., 300.), (380., 300.),
 
 const SLAG: &[Slag] = &[
     // öppningen: hoppar hage in, och kepsen skuttar efter
-    slag("a1", Sidan, 7.0, &[(3.3, "Hej, älgen!"), (5.1, "Vart ska älgen?")]),
+    slag("a1", Sidan, 7.2, &[(3.3, "Hej, älgen!"), (5.3, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska till parken!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven G!")]),
     slag("a4", Sidan, 5.0, &[(0.5, "Bara saker på G får följa med.")]),
@@ -21,26 +21,26 @@ const SLAG: &[Slag] = &[
     slag("1b", Sidan, 3.2, &[(1.1, "Vem pratar älgen med?")]),
     slag("1x", Sidan, 10.6, &[(6.0, "G svarar!"), (8.8, "Det är ju en gurka!")]),
     slag("1e", Sidan, 6.2, &[(0.5, "Börjar gurka på G?")]),
-    slag("1f", Sidan, 2.6, &[(0.2, "Ja! Gurka börjar på G.")]),
+    slag("1f", Sidan, 2.7, &[(0.2, "Ja! Gurka börjar på G.")]),
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.5, &[(1.5, "Gurkan ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
     // 2 gaffeln kliar ryggen
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 3.0, &[(1.0, "Vad är det som krafsar?")]),
+    slag("2b", Sidan, 3.5, &[(1.0, "Vad är det som krafsar?")]),
     slag("2x", Sidan, 7.0, &[(3.0, "Kliar det på ryggen?")]),
     slag("2d", Sidan, 2.4, &[(0.4, "En gaffel!")]),
     slag("2e", Sidan, 5.2, &[(0.5, "Börjar gaffel på G?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Gaffel börjar också på G.")]),
+    slag("2f", Sidan, 3.0, &[(0.2, "Ja! Gaffel börjar också på G.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Gaffeln ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
     // 3 hängmattan sjunker
     slag("3a", Sidan, 2.3, &[]),
-    slag("3b", Sidan, 2.8, &[(0.8, "Vad är det som släpar?")]),
+    slag("3b", Sidan, 3.0, &[(0.8, "Vad är det som släpar?")]),
     slag("3c", Sidan, 2.6, &[]),
     slag("3d", Sidan, 2.4, &[(0.4, "En hängmatta!")]),
-    slag("3x", Sidan, 12.0, &[(3.2, "Är hängmattan skön?"), (9.5, "Hoppsan! Ända ner på golvet!")]),
+    slag("3x", Sidan, 12.4, &[(3.2, "Är hängmattan skön?"), (9.5, "Hoppsan! Ända ner på golvet!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar hängmatta på G?")]),
     slag("3f", Sidan, 3.2, &[(0.2, "Nej. Hängmatta börjar på H.")]),
     slag("3g", Sidan, 5.0, &[(0.4, "Hängmattan får stanna hemma.")]),
@@ -54,33 +54,33 @@ const SLAG: &[Slag] = &[
     slag("4x", Sidan, 7.6, &[(2.5, "Oj! Grävskopan tog kepsen!")]),
     slag("4e", Sidan, 3.6, &[(0.4, "Grävskopa börjar på G.")]),
     slag("4g", Sidan, 1.5, &[]),
-    slag("4h", Uppifran, 3.5, &[(1.4, "Grävskopan ligger i väskan.")]),
+    slag("4h", Uppifran, 3.6, &[(1.4, "Grävskopan ligger i väskan.")]),
     slag("4i", Sidan, 2.6, &[]),
     // 5 glasögonen: jättestora ögon, närmare och närmare
     slag("5q", Uppifran, 4.6, &[(0.4, "Och vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
     slag("5b", Sidan, 4.2, &[(2.0, "Vad var det som dunsade?")]),
-    slag("5x", Sidan, 5.4, &[(3.2, "Titta, vilka stora ögon!")]),
+    slag("5x", Sidan, 5.9, &[(3.2, "Titta, vilka stora ögon!")]),
     slag("5y", Sidan, 1.8, &[]),
     slag("5z", Sidan, 2.4, &[]),
     slag("5d", Sidan, 2.4, &[(0.4, "Glasögon!")]),
     slag("5e", Sidan, 3.6, &[(0.4, "Glasögon börjar på G.")]),
     slag("5g", Sidan, 1.5, &[]),
-    slag("5h", Uppifran, 3.5, &[(1.4, "Glasögonen ligger i väskan.")]),
+    slag("5h", Uppifran, 3.6, &[(1.4, "Glasögonen ligger i väskan.")]),
     slag("5i", Sidan, 2.6, &[]),
     // full väska. Grävskopan stänger den inifrån
-    slag("f1", Uppifran, 9.0, &[(0.3, "Vad ligger i väskan?"), (2.4, "Gurka."), (3.6, "Gaffel."), (4.8, "Grävskopa."), (6.0, "Glasögon."), (7.3, "Alla börjar på G!")]),
+    slag("f1", Uppifran, 9.6, &[(0.3, "Vad ligger i väskan?"), (2.4, "Gurka."), (3.6, "Gaffel."), (4.8, "Grävskopa."), (6.0, "Glasögon."), (7.8, "Alla börjar på G!")]),
     slag("f2", Sidan, 8.2, &[(5.4, "Grävskopan stänger väskan!")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen till parken.")]),
     // parken
     slag("g1", Sidan, 5.2, &[(3.7, "Framme!")]),
     slag("g2", Sidan, 6.4, &[(1.0, "Men vad ska älgen göra här?"), (4.3, "Hängmattan är ju hemma.")]),
-    slag("g3", Sidan, 7.0, &[(0.4, "Kritan ritar något på G."), (3.2, "Hmm."), (4.6, "Vad blir det?")]),
-    slag("g4", Sidan, 5.6, &[(0.4, "En gunga!"), (1.9, "Gunga börjar på G."), (3.8, "Tack, kritan!")]),
+    slag("g3", Sidan, 7.0, &[(0.4, "Kritan ritar något på G."), (3.2, "Hmm."), (4.8, "Vad blir det?")]),
+    slag("g4", Sidan, 5.7, &[(0.4, "En gunga!"), (2.1, "Gunga börjar på G."), (4.2, "Tack, kritan!")]),
     slag("g5", Sidan, 8.4, &[(0.4, "Gurka."), (1.6, "Gaffel."), (2.8, "Grävskopa."), (5.4, "Och glasögon!")]),
     slag("g6", Sidan, 8.0, &[(1.0, "Nu gungar älgen!")]),
     slag("g7", Sidan, 5.2, &[(0.9, "Och G gungar med!")]),      // här klipps filmen i en mix
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven G."), (2.2, "Gurka."), (3.4, "Gaffel."), (4.6, "Grävskopa."), (5.8, "Glasögon."), (7.0, "Gunga."), (8.6, "Alla börjar på G!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven G."), (2.2, "Gurka."), (3.4, "Gaffel."), (4.6, "Grävskopa."), (5.8, "Glasögon."), (7.0, "Gunga."), (8.6, "Alla börjar på G!")]),
     slag("h2", Sidan, 6.0, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, G!")]),
 ];
 
@@ -298,8 +298,16 @@ fn hage(s: f64) -> (f64, f64, f64, usize) {
     let g = kl(0., 1., (u - 0.14) / 0.72); let fot = if i as usize == 4 { 2 } else { i as usize % 2 }; let steg = (UTE_H - HEMMA) / 5.; (UTE_H - steg * (i + g), 4. * 92. * g * (1. - g), [5., -5., 0.][fot] * (PI * u).sin(), fot)
 }
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-parken", "04-kritan-ritar-en-bokstav", "05-bokstaven-ghe", "06-bara-saker-pa-ghe-far-folja", "07-vem-pratar-algen-med", "08-ghe-svarar", "09-det-ar-ju-en-gurka", "10-borjar-gurka-pa-ghe", "11-ja-gurka-borjar-pa-ghe", "12-gurkan-ligger-i-vaskan", "13-vad-ar-det-som-krafsar", "14-kliar-det-pa-ryggen", "15-en-gaffel", "16-borjar-gaffel-pa-ghe", "17-ja-gaffel-borjar-ocksa-pa", "18-gaffeln-ligger-i-vaskan", "19-vad-ar-det-som-slapar", "20-en-hangmatta", "21-ar-hangmattan-skon", "22-hoppsan-anda-ner-pa-golvet", "23-borjar-hangmatta-pa-ghe", "24-nej-hangmatta-borjar-pa-ha", "25-hangmattan-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-brummar", "28-en-gravskopa", "29-oj-gravskopan-tog-kepsen", "30-gravskopa-borjar-pa-ghe", "31-gravskopan-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vad-var-det-som-dunsade", "34-titta-vilka-stora-ogon", "35-glasogon", "36-glasogon-borjar-pa-ghe", "37-glasogonen-ligger-i-vaskan", "38-vad-ligger-i-vaskan", "39-gurka", "40-gaffel", "41-gravskopa", "42-glasogon", "44-alla-borjar-pa-ghe", "45-gravskopan-stanger-vaskan", "46-nu-gar-algen-till-parken", "47-framme", "48-men-vad-ska-algen-gora-har", "49-hangmattan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-ghe", "51-hmm", "52-vad-blir-det", "53-en-gunga", "54-gunga-borjar-pa-ghe", "55-tack-kritan", "39-gurka", "40-gaffel", "41-gravskopa", "56-och-glasogon", "57-nu-gungar-algen", "58-och-ghe-gungar-med", "59-bokstaven-ghe", "39-gurka", "40-gaffel", "41-gravskopa", "35-glasogon", "43-gunga", "44-alla-borjar-pa-ghe", "60-hej-da-algen", "61-hej-da-ghe"];
+
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.5, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 2.2, "alg-suck/alg-suck-1", 0.87)];
+
 impl Bokstav for G {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-g", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
         match id { "1x" => Some([1120., 520., 1.2]), "2x" => Some([1290., 540., 1.15]), "3x" => Some([1130., 565., 1.08]), "4x" => Some([1140., 470., 1.35]), "5y" => Some([HEMMA, 470., 1.75]), "5z" => Some([HEMMA, 432., 3.1]), "f2" => Some([900., 560., 1.12]), "g6" => Some([B0 + GX, 440., 1.0]), "g7" => Some([B0 + 1330., 510., 0.86]), "h2" => Some([B0 + 1360., 470., 0.9]), _ => None }

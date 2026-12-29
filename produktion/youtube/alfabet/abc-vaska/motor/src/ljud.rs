@@ -47,6 +47,7 @@ impl M {
         let tider: Vec<f64> = self.f.slag.iter().flat_map(|s| s.text.iter().map(|x| self.t0(s.id) + x.0)).collect();
         assert_eq!(tider.len(), filer.len(), "rösten: {} repliker i slagen men {} filer i rost()", tider.len(), filer.len());
         l.extend(tider.iter().zip(filer).map(|(t, f)| json!({ "fil": format!("assets/ljud/roster/{mapp}/{f}.m4a"), "t": t, "vol": 2.5 })));
+        l.extend(self.b.algljud().iter().map(|&(id, s, fil, vol)| json!({ "fil": format!("assets/ljud/effekter/{fil}.m4a"), "t": self.t0(id) + s, "vol": vol })));
         l
     }
 }

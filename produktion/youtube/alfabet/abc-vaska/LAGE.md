@@ -23,3 +23,15 @@ Uppdateras efter varje delsteg. Senast 2026-12-26 ca kl. 02.30.
 ## Att säga i slutrapporten
 - `produktion/fframes-bok/src/ella.rs` fick ett tillägg (`rita_plagg`). De gamla funktionerna ger samma bild.
 - B:s film: fågelkvittret (`fagelkvitter-2`) och `fniss-2`/`fniss-3` är nästan ohörbara. Inte rättat i B.
+
+## K: Malins röst inlagd 2026-12-28
+
+- De sex tagningarna spelades in kl. 17.34 av inspelningskön (`produktion/ljud-original/roster/alfabet/abc-vaska-k/`), med dagens `../packa-k/rost.txt`: 61 rader, 1 670 tecken. Det är tre tecken över de 1 667 som Sanna godkände 26/12, eftersom rad 27 ändrades 27/12 (*Oj! Vad var det?* → *Nämen! Vad var det?*). Tabellen i `../packa-k/inspelning.md` säger fortfarande 346 tecken för tagning 4, rätt är 349.
+- Delade till `assets/ljud/roster/alfabet/abc-vaska-k/` (61 filer, −3 dBFS). Whisper hör manuset i alla; ingen har lyssnat. Lyssna särskilt på 58 *Bokstaven Kå.* och 59 *Koja.* (snittet emellan), 54 *Tack, kritan!* och 57 *God morgon, älgen!*.
+- Rösten ligger i filmen genom kroken `rost`, textremsan är borta. Flyttat eller förlängt: `a2`, `3x`, `4b`, `g2`, `g3`, `g4`, `h1` (`python3 motor/rost-tider.py k`).
+- Ny förhandsvisning `k/film/abc-vaska-k-rost-snabb.mp4` (4:49), hela filmen omrenderad med motorns rättade skugga i väskan uppifrån (tittat på `1h`: ingen skugga före saken). `qa-film.sh` utan anmärkning, upplagd som `ABC-k4` under Att granska. De förra filmerna ligger i `k/film/aldre/`.
+- Kvar: orden i uppräkningarna (`f1`, `h1`, `g5`) kommer med 0,3–0,5 s paus, under 0,6 s, i motorns takt. Ca −20 LUFS. Ingen slutrendering. Inte committat.
+
+Motorn fick kroken `rost` 28/12 (`MOTORN-KLAR.md`), `jamfor.py`: 18 av 18 lika.
+
+- 29/12: älgens stämningsljud inlagda (motorns krok `algljud`), ny förhandsvisning `abc-vaska-k-rost-snabb-2.mp4`, samma längd, `qa-film.sh` utan anmärkning, upplagd som `ABC-k4`. Den förra (bara röst) ligger i `film/aldre/`. Ingen människa har lyssnat på Malins röst. Inte committat.

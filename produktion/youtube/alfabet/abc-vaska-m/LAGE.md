@@ -76,3 +76,11 @@ Uppdaterad 2026-12-26 kl. 07.15. Ingen röst, commit eller push.
 **Ändras ett manus:** ändra också `rost.txt`, tabellen *Tagningarna*, läsfilen och raden i planen.
 
 **Modellen i Flow:** M:s fem bilder beställdes utan `model`, så det är okänt om de gjordes med Nano Banana 2.1 eller 3. Nya bilder görs med `Nano Banana 2.1` (Sanna 26/12).
+
+
+## Malins röst och älgens ljud inlagda 2026-12-29
+
+- Rösten (61 filer i `assets/ljud/roster/alfabet/abc-vaska-m/`) ligger i filmen genom motorns krok `rost`, och älgens stämningsljud (`verktyg/algljud.json`) genom kroken `algljud` (`../abc-vaska/MOTORN-KLAR.md`). Textremsan är borta. Repliker flyttade och slag förlängda av `motor/rost-ratta.py` där rösten inte fick plats; `python3 motor/rost-tider.py m` från `../abc-vaska/` visar läget. M har inget ljud i `4i` (ingen plats bredvid Malins röst).
+- Ny förhandsvisning `../abc-vaska/m/film/abc-vaska-m-rost-snabb.mp4` (4:31), `qa-film.sh` utan anmärkning, upplagd som `ABC-m4` under Att granska. De förra ligger i `film/aldre/`.
+- Ingen människa har lyssnat på Malins röst i filmen (älgens ljud har Sanna lyssnat på var för sig). Täta bilder (6/s) är inte genomgångna, bara kontaktarket.
+- Kvar: orden i uppräkningarna (`f1`, `h1`, sakerna som hoppar ur väskan) kommer med under 0,6 s paus, de följer motorns takt. Slutrendering i full upplösning är inte gjord. Inte committat.

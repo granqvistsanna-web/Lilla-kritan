@@ -59,3 +59,11 @@ Uppdaterad 2026-12-26 kl. 11.50. 77 stillbilder granskade och rättade (gurkan, 
 - [ ] förhandsvisning
 - [ ] `qa-film.sh`, granskning, rättningar, `ABC-g4` på feedbacksidan
 
+
+
+## Malins röst och älgens ljud inlagda 2026-12-29
+
+- Rösten (61 filer i `assets/ljud/roster/alfabet/abc-vaska-g/`) ligger i filmen genom motorns krok `rost`, och älgens stämningsljud (`verktyg/algljud.json`) genom kroken `algljud` (`../abc-vaska/MOTORN-KLAR.md`). Textremsan är borta. Repliker flyttade och slag förlängda av `motor/rost-ratta.py` där rösten inte fick plats; `python3 motor/rost-tider.py g` från `../abc-vaska/` visar läget. I G hör whisper *Jaffel* för *Gaffel*: lyssna på den.
+- Ny förhandsvisning `../abc-vaska/g/film/abc-vaska-g-rost-snabb.mp4` (4:41), `qa-film.sh` utan anmärkning, upplagd som `ABC-g4` under Att granska. De förra ligger i `film/aldre/`.
+- Ingen människa har lyssnat på Malins röst i filmen (älgens ljud har Sanna lyssnat på var för sig). Täta bilder (6/s) är inte genomgångna, bara kontaktarket.
+- Kvar: orden i uppräkningarna (`f1`, `h1`, sakerna som hoppar ur väskan) kommer med under 0,6 s paus, de följer motorns takt. Slutrendering i full upplösning är inte gjord. Inte committat.

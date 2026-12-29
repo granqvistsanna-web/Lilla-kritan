@@ -1,0 +1,210 @@
+{
+ "mal_lufs": -23,
+ "om": "Älgens stämningsljud (Sanna 2026-12-28). db = höjning till −23 LUFS i mixen. 5–8 per film, aldrig över Malins röst, aldrig samma fil två gånger i rad. Godkända av Sanna 2026-12-28 (sounds good).",
+ "reaktioner": [
+  {
+   "namn": "hmm",
+   "nar": "älgen funderar: vad ska den hämta, vad blir det?",
+   "filer": [
+    {
+     "fil": "alg-hmm/alg-hmm-1",
+     "lufs": -14.8,
+     "db": -8.2,
+     "langd": 1.05
+    },
+    {
+     "fil": "alg-hmm/alg-hmm-2",
+     "lufs": -15.5,
+     "db": -7.5,
+     "langd": 1.13
+    },
+    {
+     "fil": "alg-hmm/alg-hmm-3",
+     "lufs": -15.8,
+     "db": -7.2,
+     "langd": 1.1
+    }
+   ]
+  },
+  {
+   "namn": "hihi",
+   "nar": "något är roligt eller kittlas",
+   "filer": [
+    {
+     "fil": "alg-hihi/alg-hihi-1",
+     "lufs": -16.5,
+     "db": -6.5,
+     "langd": 1.16
+    },
+    {
+     "fil": "alg-hihi/alg-hihi-2",
+     "lufs": -15.6,
+     "db": -7.4,
+     "langd": 1.15
+    },
+    {
+     "fil": "alg-hihi/alg-hihi-3",
+     "lufs": -20.4,
+     "db": -2.6,
+     "langd": 1.04
+    }
+   ]
+  },
+  {
+   "namn": "ooo",
+   "nar": "älgen förundras: kritan ritar, något stort eller fint syns",
+   "filer": [
+    {
+     "fil": "alg-ooo/alg-ooo-1",
+     "lufs": -11.8,
+     "db": -11.2,
+     "langd": 1.28
+    },
+    {
+     "fil": "alg-ooo/alg-ooo-2",
+     "lufs": -16.9,
+     "db": -6.1,
+     "langd": 1.17
+    },
+    {
+     "fil": "alg-ooo/alg-ooo-3",
+     "lufs": -12.4,
+     "db": -10.6,
+     "langd": 1.24
+    }
+   ]
+  },
+  {
+   "namn": "hmpf",
+   "nar": "missnöjd: fel sak, den får inte plats, något går snett",
+   "filer": [
+    {
+     "fil": "alg-hmpf/alg-hmpf-1",
+     "lufs": -11.3,
+     "db": -11.7,
+     "langd": 0.78
+    },
+    {
+     "fil": "alg-hmpf/alg-hmpf-2",
+     "lufs": -12.2,
+     "db": -10.8,
+     "langd": 0.8
+    },
+    {
+     "fil": "alg-hmpf/alg-hmpf-3",
+     "lufs": -13.0,
+     "db": -10.0,
+     "langd": 0.79
+    }
+   ]
+  },
+  {
+   "namn": "oj",
+   "nar": "överraskad: något faller, låter eller dyker upp",
+   "filer": [
+    {
+     "fil": "alg-oj/alg-oj-1",
+     "lufs": -11.0,
+     "db": -12.0,
+     "langd": 0.87
+    },
+    {
+     "fil": "alg-oj/alg-oj-2",
+     "lufs": -15.0,
+     "db": -8.0,
+     "langd": 0.72
+    }
+   ]
+  },
+  {
+   "namn": "aha",
+   "nar": "älgen kommer på det, saken hittas",
+   "filer": [
+    {
+     "fil": "alg-aha/alg-aha-1",
+     "lufs": -13.2,
+     "db": -9.8,
+     "langd": 1.22
+    },
+    {
+     "fil": "alg-aha/alg-aha-2",
+     "lufs": -16.4,
+     "db": -6.6,
+     "langd": 1.49
+    }
+   ]
+  },
+  {
+   "namn": "mums",
+   "nar": "mat",
+   "filer": [
+    {
+     "fil": "alg-mums/alg-mums-1",
+     "lufs": -15.0,
+     "db": -8.0,
+     "langd": 1.27
+    },
+    {
+     "fil": "alg-mums/alg-mums-2",
+     "lufs": -11.4,
+     "db": -11.6,
+     "langd": 1.23
+    }
+   ]
+  },
+  {
+   "namn": "puh",
+   "nar": "något är tungt, eller allt är klart",
+   "filer": [
+    {
+     "fil": "alg-puh/alg-puh-1",
+     "lufs": -12.6,
+     "db": -10.4,
+     "langd": 1.01
+    },
+    {
+     "fil": "alg-puh/alg-puh-2",
+     "lufs": -12.8,
+     "db": -10.2,
+     "langd": 0.96
+    }
+   ]
+  },
+  {
+   "namn": "suck",
+   "nar": "nöjd: väskan är full, framme, mysigt",
+   "filer": [
+    {
+     "fil": "alg-suck/alg-suck-1",
+     "lufs": -14.3,
+     "db": -8.7,
+     "langd": 1.45
+    },
+    {
+     "fil": "alg-suck/alg-suck-2",
+     "lufs": -16.0,
+     "db": -7.0,
+     "langd": 1.47
+    }
+   ]
+  },
+  {
+   "namn": "gasp",
+   "nar": "sömnig: kväll och god natt",
+   "filer": [
+    {
+     "fil": "alg-gasp/alg-gasp-1",
+     "lufs": -12.2,
+     "db": -10.8,
+     "langd": 1.71
+    },
+    {
+     "fil": "alg-gasp/alg-gasp-2",
+     "lufs": -13.6,
+     "db": -9.4,
+     "langd": 1.8
+    }
+   ]
+  }
+ ]
+}

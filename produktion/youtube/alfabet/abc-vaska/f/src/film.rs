@@ -13,33 +13,33 @@ const FLASKA_BREV: SakTal = flaska("flaska-brev.png");
 const FLASKA_UK: SakTal = flaska("flaska-utan-kork.png");
 
 const SLAG: &[Slag] = &[
-    slag("a1", Sidan, 6.6, &[(3.6, "Hej, älgen!"), (5.0, "Vart ska älgen?")]),
+    slag("a1", Sidan, 7.2, &[(3.6, "Hej, älgen!"), (5.6, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska till sjön!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven F!")]),
     slag("a4", Sidan, 5.0, &[(0.5, "Bara saker på F får följa med.")]),
     // 1 fiskespöet: det nappar
     slag("1a", Sidan, 2.3, &[]),
-    slag("1b", Sidan, 2.4, &[(0.7, "Vad letar älgen efter?")]),
-    slag("1x", Sidan, 10.6, &[(2.3, "Oj! Det nappar!"), (4.0, "Är det en fisk?"), (7.4, "Nej, en stövel!")]),
+    slag("1b", Sidan, 2.6, &[(0.7, "Vad letar älgen efter?")]),
+    slag("1x", Sidan, 10.6, &[(2.3, "Oj! Det nappar!"), (4.5, "Är det en fisk?"), (7.4, "Nej, en stövel!")]),
     slag("1d", Sidan, 2.4, &[(0.4, "Ett fiskespö!")]),
     slag("1e", Sidan, 6.0, &[(0.5, "Börjar fiskespö på F?")]),
-    slag("1f", Sidan, 2.6, &[(0.2, "Ja! Fiskespö börjar på F.")]),
+    slag("1f", Sidan, 3.0, &[(0.2, "Ja! Fiskespö börjar på F.")]),
     slag("1g", Sidan, 1.5, &[]),
-    slag("1h", Uppifran, 3.5, &[(1.4, "Fiskespöet ligger i väskan.")]),
+    slag("1h", Uppifran, 3.8, &[(1.4, "Fiskespöet ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
     // 2 flytvästen studsar mot väskan
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 2.4, &[(0.9, "Vad hämtar älgen nu?")]),
+    slag("2b", Sidan, 2.9, &[(0.9, "Vad hämtar älgen nu?")]),
     slag("2x", Sidan, 9.4, &[(4.0, "Hoppsan! Älgen studsar!")]),
     slag("2d", Sidan, 2.4, &[(0.4, "En flytväst!")]),
     slag("2e", Sidan, 5.2, &[(0.4, "Börjar flytväst på F?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Flytväst börjar också på F.")]),
+    slag("2f", Sidan, 3.1, &[(0.2, "Ja! Flytväst börjar också på F.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Flytvästen ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
     // 3 båten går på golvet
     slag("3a", Sidan, 2.3, &[]),
-    slag("3b", Sidan, 2.6, &[(1.0, "Vad är det som dunkar?")]),
+    slag("3b", Sidan, 3.4, &[(1.0, "Vad är det som dunkar?")]),
     slag("3x", Sidan, 9.6, &[(4.3, "Går det fort, älgen?")]),
     slag("3d", Sidan, 2.4, &[(0.4, "En båt!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar båt på F?")]),
@@ -49,7 +49,7 @@ const SLAG: &[Slag] = &[
     slag("4q", Uppifran, 2.4, &[(0.5, "Vad fattas här?")]),
     slag("4r", Uppifran, 3.4, &[]),
     slag("4a", Sidan, 2.3, &[]),
-    slag("4b", Sidan, 3.2, &[(1.3, "Var kommer ljuset ifrån?")]),
+    slag("4b", Sidan, 3.3, &[(1.3, "Var kommer ljuset ifrån?")]),
     slag("4x", Sidan, 9.4, &[(3.2, "Nämen! Ljuset flyttar på sig!")]),
     slag("4d", Sidan, 2.4, &[(0.4, "En ficklampa!")]),
     slag("4e", Sidan, 3.6, &[(0.4, "Ficklampa börjar på F.")]),
@@ -67,18 +67,18 @@ const SLAG: &[Slag] = &[
     slag("5h", Uppifran, 3.5, &[(1.4, "Flaskan ligger i väskan.")]),
     slag("5i", Sidan, 2.6, &[]),
     // full väska: linan hänger utanför, och stöveln följer med
-    slag("f1", Uppifran, 9.2, &[(0.3, "Vad ligger i väskan?"), (2.4, "Fiskespö."), (3.6, "Flytväst."), (4.8, "Ficklampa."), (6.0, "Flaska."), (7.3, "Alla börjar på F!")]),
+    slag("f1", Uppifran, 9.4, &[(0.3, "Vad ligger i väskan?"), (2.4, "Fiskespö."), (3.6, "Flytväst."), (4.8, "Ficklampa."), (6.0, "Flaska."), (7.6, "Alla börjar på F!")]),
     slag("f2", Sidan, 4.0, &[]),
     slag("f3", Sidan, 7.8, &[(0.6, "Nu går älgen till sjön."), (4.45, "Titta! Stöveln följer med!")]),
     // sjön
     slag("g1", Sidan, 5.6, &[(4.0, "Framme!")]),
-    slag("g2", Sidan, 6.2, &[(1.7, "Hur ska älgen komma ut på vattnet?"), (4.4, "Båten är ju hemma.")]),
-    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på F."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.6, &[(0.5, "En flotte!"), (2.1, "Flotte börjar på F."), (4.0, "Tack, kritan!")]),
-    slag("g5", Sidan, 7.6, &[(0.8, "Ficklampa."), (2.2, "Flaska."), (3.6, "Fiskespö."), (5.0, "Och en flytväst!")]),
+    slag("g2", Sidan, 6.4, &[(1.7, "Hur ska älgen komma ut på vattnet?"), (4.6, "Båten är ju hemma.")]),
+    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på F."), (3.4, "Hmm."), (5.1, "Vad blir det?")]),
+    slag("g4", Sidan, 6.2, &[(0.5, "En flotte!"), (2.2, "Flotte börjar på F."), (4.6, "Tack, kritan!")]),
+    slag("g5", Sidan, 7.6, &[(0.8, "Ficklampa."), (2.2, "Flaska."), (3.6, "Fiskespö."), (5.4, "Och en flytväst!")]),
     slag("g6", Sidan, 5.8, &[(3.2, "Oj! Det nappar!")]),
     slag("g7", Sidan, 7.6, &[(2.7, "Där är den andra stöveln!"), (5.0, "Nu har älgen två!")]),      // här klipps filmen i en mix
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven F."), (2.2, "Fiskespö."), (3.4, "Flytväst."), (4.6, "Ficklampa."), (5.8, "Flaska."), (7.0, "Flotte."), (8.6, "Alla börjar på F!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven F."), (2.2, "Fiskespö."), (3.4, "Flytväst."), (4.6, "Ficklampa."), (5.8, "Flaska."), (7.0, "Flotte."), (8.6, "Alla börjar på F!")]),
     slag("h2", Sidan, 6.0, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, F!")]),
 ];
 
@@ -327,8 +327,16 @@ impl F {
 }
 const LINA: f64 = 262.;                   // från väskans mitt till linan
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-sjon", "04-kritan-ritar-en-bokstav", "05-bokstaven-eff", "06-bara-saker-pa-eff-far-folja", "07-vad-letar-algen-efter", "08-oj-det-nappar", "09-ar-det-en-fisk", "10-nej-en-stovel", "11-ett-fiskespo", "12-borjar-fiskespo-pa-eff", "13-ja-fiskespo-borjar-pa-eff", "14-fiskespoet-ligger-i-vaskan", "15-vad-hamtar-algen-nu", "16-hoppsan-algen-studsar", "17-en-flytvast", "18-borjar-flytvast-pa-eff", "19-ja-flytvast-borjar-ocksa-pa", "20-flytvasten-ligger-i-vaskan", "21-vad-ar-det-som-dunkar", "22-gar-det-fort-algen", "23-en-bat", "24-borjar-bat-pa-eff", "25-nej-bat-borjar-pa-be", "26-baten-far-stanna-hemma", "27-vad-fattas-har", "28-var-kommer-ljuset-ifran", "29-namen-ljuset-flyttar-pa-sig", "30-en-ficklampa", "31-ficklampa-borjar-pa-eff", "32-ficklampan-ligger-i-vaskan", "33-och-vad-fattas-har", "34-ar-det-en-kikare", "35-det-ar-ju-en-flaska", "36-ett-brev-till-eff", "37-flaska-borjar-pa-eff", "38-flaskan-ligger-i-vaskan", "39-vad-ligger-i-vaskan", "40-fiskespo", "41-flytvast", "42-ficklampa", "43-flaska", "45-alla-borjar-pa-eff", "46-nu-gar-algen-till-sjon", "47-titta-stoveln-foljer-med", "48-framme", "49-hur-ska-algen-komma-ut-pa", "50-baten-ar-ju-hemma", "51-kritan-ritar-nagot-pa-eff", "52-hmm", "53-vad-blir-det", "54-en-flotte", "55-flotte-borjar-pa-eff", "56-tack-kritan", "42-ficklampa", "43-flaska", "40-fiskespo", "57-och-en-flytvast", "08-oj-det-nappar", "58-dar-ar-den-andra-stoveln", "59-nu-har-algen-tva", "60-bokstaven-eff", "40-fiskespo", "41-flytvast", "42-ficklampa", "43-flaska", "44-flotte", "45-alla-borjar-pa-eff", "61-hej-da-algen", "62-hej-da-eff"];
+
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-3", 1.76), ("3a", 0.3, "alg-hmm/alg-hmm-3", 1.04), ("3g", 3.1, "alg-hmpf/alg-hmpf-3", 0.75), ("4i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("f2", 2.2, "alg-suck/alg-suck-2", 1.06)];
+
 impl Bokstav for F {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-f", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> { match id { "3d" => Some([1380., 605., 1.3]), "5q" => Some([1350., 770., 2.3]), "1f" | "2f" => Some([1130., 490., 1.4]), "3f" => Some([VID, 480., 1.8]), "g6" | "g7" | "h2" => Some([B0 + 960., 560., 0.9]), _ => None } }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { let (sl, s) = m.slag_vid(t); match sl.id { "f3" => if s < 0.8 { VX } else { fard(s - 0.8, VX, 2700., 4.8, 0.4, 0.) }, "g6" | "g7" | "h2" => B0 - 3000., _ => m.vaskan_x(t) } }

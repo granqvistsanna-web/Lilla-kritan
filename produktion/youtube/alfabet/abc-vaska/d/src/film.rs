@@ -17,13 +17,13 @@ const RATT_R: f64 = 326. * 0.42;
 
 const SLAG: &[Slag] = &[
     // öppningen: kämpar sig in mot en blåst som den gör själv
-    slag("a1", Sidan, 6.6, &[(3.7, "Hej, älgen!"), (5.0, "Vart ska älgen?")]),
+    slag("a1", Sidan, 7.3, &[(3.7, "Hej, älgen!"), (5.7, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska ut i blåsten!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven D!")]),
     slag("a4", Sidan, 5.0, &[(0.5, "Bara saker på D får följa med.")]),
     // 1 duken är en mantel, och så täcker den bokstaven
     slag("1a", Sidan, 2.3, &[]),
-    slag("1b", Sidan, 2.4, &[(0.7, "Vad är det som fladdrar?")]),
+    slag("1b", Sidan, 2.6, &[(0.7, "Vad är det som fladdrar?")]),
     slag("1x", Sidan, 8.8, &[(4.4, "Var är D?"), (6.5, "Tittut, D!")]),
     slag("1d", Sidan, 2.4, &[(0.4, "En duk!")]),
     slag("1e", Sidan, 6.2, &[(0.5, "Börjar duk på D?")]),
@@ -33,22 +33,22 @@ const SLAG: &[Slag] = &[
     slag("1i", Sidan, 2.6, &[]),
     // 2 dominobrickorna ramlar hela vägen till väskan
     slag("2a", Sidan, 2.3, &[]),
-    slag("2b", Sidan, 2.8, &[(0.9, "Vad hämtar älgen nu?")]),
+    slag("2b", Sidan, 2.9, &[(0.9, "Vad hämtar älgen nu?")]),
     slag("2x", Sidan, 7.0, &[(3.3, "Titta, alla brickor ramlar!")]),
     slag("2d", Sidan, 2.4, &[(0.4, "Ett domino!")]),
     slag("2e", Sidan, 5.2, &[(0.4, "Börjar domino på D?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Domino börjar också på D.")]),
+    slag("2f", Sidan, 2.9, &[(0.2, "Ja! Domino börjar också på D.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Dominot ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
     // 3 vindsnurran blåser tillbaka
     slag("3a", Sidan, 2.3, &[]),
-    slag("3b", Sidan, 2.4, &[(0.7, "Var blåser det ifrån?")]),
+    slag("3b", Sidan, 2.7, &[(0.7, "Var blåser det ifrån?")]),
     slag("3c", Sidan, 2.5, &[]),
     slag("3d", Sidan, 2.4, &[(0.4, "En vindsnurra!")]),
     slag("3x", Sidan, 8.2, &[(4.7, "Oj! Nu blåser det på älgen!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar vindsnurra på D?")]),
-    slag("3f", Sidan, 3.2, &[(0.3, "Nej. Vindsnurra börjar på V.")]),
+    slag("3f", Sidan, 3.7, &[(0.3, "Nej. Vindsnurra börjar på V.")]),
     slag("3g", Sidan, 5.8, &[(1.2, "Vindsnurran får stanna hemma.")]),
     // 4 diademet: är de stilla nu?
     slag("4q", Uppifran, 2.4, &[(0.5, "Vad fattas här?")]),
@@ -59,31 +59,31 @@ const SLAG: &[Slag] = &[
     slag("4d", Sidan, 2.4, &[(0.4, "Ett diadem!")]),
     slag("4e", Sidan, 3.6, &[(0.4, "Diadem börjar på D.")]),
     slag("4g", Sidan, 1.5, &[]),
-    slag("4h", Uppifran, 3.5, &[(1.4, "Diademet ligger i väskan.")]),
+    slag("4h", Uppifran, 3.8, &[(1.4, "Diademet ligger i väskan.")]),
     slag("4i", Sidan, 2.6, &[]),
     // 5 dynan är en ratt
     slag("5q", Uppifran, 4.4, &[(0.4, "Och vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
-    slag("5b", Sidan, 2.8, &[(1.4, "Vad är det som piper?")]),
+    slag("5b", Sidan, 3.1, &[(1.4, "Vad är det som piper?")]),
     slag("5x", Sidan, 9.6, &[(4.9, "Kör älgen bil?")]),
     slag("5d", Sidan, 2.6, &[(0.4, "Det är ju en dyna!")]),
     slag("5e", Sidan, 3.6, &[(0.4, "Dyna börjar på D.")]),
     slag("5g", Sidan, 1.5, &[]),
-    slag("5h", Uppifran, 3.5, &[(1.4, "Dynan ligger i väskan.")]),
+    slag("5h", Uppifran, 3.6, &[(1.4, "Dynan ligger i väskan.")]),
     slag("5i", Sidan, 2.6, &[]),
     // full väska: dukens hörn vill ut
-    slag("f1", Uppifran, 9.2, &[(0.3, "Vad ligger i väskan?"), (2.4, "Duk."), (3.6, "Domino."), (4.8, "Diadem."), (6.0, "Dyna."), (7.3, "Alla börjar på D!")]),
+    slag("f1", Uppifran, 9.4, &[(0.3, "Vad ligger i väskan?"), (2.4, "Duk."), (3.6, "Domino."), (4.8, "Diadem."), (6.0, "Dyna."), (7.5, "Alla börjar på D!")]),
     slag("f2", Sidan, 7.2, &[(1.8, "Väskan är full.")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen upp på kullen.")]),
     // kullen
     slag("g1", Sidan, 5.2, &[(3.8, "Framme!")]),
-    slag("g2", Sidan, 6.6, &[(0.4, "Här blåser det!"), (2.3, "Men vad ska älgen leka med?"), (4.9, "Vindsnurran är ju hemma.")]),
-    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på D."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.6, &[(0.5, "En drake!"), (2.1, "Drake börjar på D."), (4.0, "Tack, kritan!")]),
-    slag("g5", Sidan, 7.0, &[(1.0, "Duk."), (2.6, "Domino."), (3.9, "Diadem."), (5.3, "Och en dyna!")]),
+    slag("g2", Sidan, 7.3, &[(0.4, "Här blåser det!"), (2.5, "Men vad ska älgen leka med?"), (5.3, "Vindsnurran är ju hemma.")]),
+    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på D."), (3.4, "Hmm."), (4.9, "Vad blir det?")]),
+    slag("g4", Sidan, 5.9, &[(0.5, "En drake!"), (2.3, "Drake börjar på D."), (4.4, "Tack, kritan!")]),
+    slag("g5", Sidan, 7.0, &[(1.0, "Duk."), (2.6, "Domino."), (3.9, "Diadem."), (5.6, "Och en dyna!")]),
     slag("g6", Sidan, 5.6, &[(3.0, "Så högt draken flyger!")]),
     slag("g7", Sidan, 7.0, &[(1.5, "Oj! Älgen flög också!")]),      // här klipps filmen i en mix
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven D."), (2.2, "Duk."), (3.4, "Domino."), (4.6, "Diadem."), (5.8, "Dyna."), (7.0, "Drake."), (8.6, "Alla börjar på D!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven D."), (2.2, "Duk."), (3.4, "Domino."), (4.6, "Diadem."), (5.8, "Dyna."), (7.0, "Drake."), (8.6, "Alla börjar på D!")]),
     slag("h2", Sidan, 6.0, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, D!")]),
 ];
 
@@ -342,8 +342,16 @@ const PA_MAGEN: f64 = 50.;                // rattens höjd framför magen
 const SNORE_H: f64 = 60.;                 // handen med snöret
 const SKARV_Y: f64 = V_MARK - (V_FOT - SKARV) * VS;
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-ut-i-blasten", "04-kritan-ritar-en-bokstav", "05-bokstaven-de", "06-bara-saker-pa-de-far-folja", "07-vad-ar-det-som-fladdrar", "08-var-ar-de", "09-tittut-de", "10-en-duk", "11-borjar-duk-pa-de", "12-ja-duk-borjar-pa-de", "13-duken-ligger-i-vaskan", "14-vad-hamtar-algen-nu", "15-titta-alla-brickor-ramlar", "16-ett-domino", "17-borjar-domino-pa-de", "18-ja-domino-borjar-ocksa-pa", "19-dominot-ligger-i-vaskan", "20-var-blaser-det-ifran", "21-en-vindsnurra", "22-oj-nu-blaser-det-pa-algen", "23-borjar-vindsnurra-pa-de", "24-nej-vindsnurra-borjar-pa-ve", "25-vindsnurran-far-stanna", "26-vad-fattas-har", "27-ar-de-stilla-nu", "28-ett-diadem", "29-diadem-borjar-pa-de", "30-diademet-ligger-i-vaskan", "31-och-vad-fattas-har", "32-vad-ar-det-som-piper", "33-kor-algen-bil", "34-det-ar-ju-en-dyna", "35-dyna-borjar-pa-de", "36-dynan-ligger-i-vaskan", "37-vad-ligger-i-vaskan", "38-duk", "39-domino", "40-diadem", "41-dyna", "43-alla-borjar-pa-de", "44-vaskan-ar-full", "45-nu-gar-algen-upp-pa-kullen", "46-framme", "47-har-blaser-det", "48-men-vad-ska-algen-leka-med", "49-vindsnurran-ar-ju-hemma", "50-kritan-ritar-nagot-pa-de", "51-hmm", "52-vad-blir-det", "53-en-drake", "54-drake-borjar-pa-de", "55-tack-kritan", "38-duk", "39-domino", "40-diadem", "56-och-en-dyna", "57-sa-hogt-draken-flyger", "58-oj-algen-flog-ocksa", "59-bokstaven-de", "38-duk", "39-domino", "40-diadem", "41-dyna", "42-drake", "43-alla-borjar-pa-de", "60-hej-da-algen", "61-hej-da-de"];
+
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 3.4, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 3.6, "alg-suck/alg-suck-2", 1.06)];
+
 impl Bokstav for D {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-d", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
         match id { "1f" => Some([1120., 500., 1.35]), "2f" => Some([1150., 480., 1.5]), "2b" => Some([760., 560., 1.3]), "3f" => Some([1150., 480., 1.5]), "4x" | "5x" => Some([1200., 560., 1.3]), "f2" => Some([800., 590., 1.2]), "g5" => Some([B0 + 960., 545., 0.8]), "g6" | "g7" | "h2" => Some([B0 + 1440., 475., 0.74]), _ => None }

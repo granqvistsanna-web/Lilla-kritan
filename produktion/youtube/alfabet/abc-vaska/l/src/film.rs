@@ -19,7 +19,7 @@ const BIL: [SakTal; 4] = [bil("lastbil.png"), bil("lastbil-0.png"), bil("lastbil
 
 const SLAG: &[Slag] = &[
     // öppningen: flyger in med armarna som vingar
-    slag("a1", Sidan, 6.6, &[(3.0, "Hej, älgen!"), (4.4, "Vart ska älgen?")]),
+    slag("a1", Sidan, 7.3, &[(3.0, "Hej, älgen!"), (5.1, "Vart ska älgen?")]),
     slag("a2", Sidan, 5.0, &[(0.5, "Älgen ska ut och flyga!")]),
     slag("a3", Kort, 8.2, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven L!")]),
     slag("a4", Sidan, 5.0, &[(0.5, "Bara saker på L får följa med.")]),
@@ -30,7 +30,7 @@ const SLAG: &[Slag] = &[
     slag("1d", Sidan, 2.4, &[(0.4, "En lykta!")]),
     slag("1x", Sidan, 9.8, &[(2.0, "Är den släckt nu?"), (4.2, "Nej! Den tänds igen!")]),
     slag("1e", Sidan, 6.2, &[(0.5, "Börjar lykta på L?")]),
-    slag("1f", Sidan, 2.6, &[(0.2, "Ja! Lykta börjar på L.")]),
+    slag("1f", Sidan, 2.7, &[(0.2, "Ja! Lykta börjar på L.")]),
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.5, &[(1.4, "Lyktan ligger i väskan.")]),
     slag("1i", Sidan, 2.6, &[]),
@@ -41,23 +41,23 @@ const SLAG: &[Slag] = &[
     slag("2x", Sidan, 6.8, &[(1.2, "Är det ett äpple?"), (5.0, "Det är ju en lök!")]),
     slag("2d", Sidan, 4.2, &[(1.9, "Nu rinner ögonen!")]),
     slag("2e", Sidan, 5.2, &[(0.4, "Börjar lök på L?")]),
-    slag("2f", Sidan, 2.8, &[(0.2, "Ja! Lök börjar också på L.")]),
+    slag("2f", Sidan, 3.1, &[(0.2, "Ja! Lök börjar också på L.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Löken ligger i väskan.")]),
     slag("2i", Sidan, 2.6, &[]),
     // 3 flygplanet flyger lägre och lägre
     slag("3a", Sidan, 2.3, &[]),
-    slag("3b", Sidan, 2.4, &[(0.7, "Vad är det som surrar?")]),
+    slag("3b", Sidan, 2.9, &[(0.7, "Vad är det som surrar?")]),
     slag("3x", Sidan, 8.8, &[(4.9, "Hoppsan! Vad lågt det flyger!")]),
     slag("3d", Sidan, 2.4, &[(0.4, "Ett flygplan!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar flygplan på L?")]),
-    slag("3f", Sidan, 3.2, &[(0.3, "Nej. Flygplan börjar på F.")]),
+    slag("3f", Sidan, 3.7, &[(0.3, "Nej. Flygplan börjar på F.")]),
     slag("3g", Sidan, 6.4, &[(1.4, "Flygplanet får stanna hemma.")]),
     // 4 lejonet: vem är det som ryter?
     slag("4q", Uppifran, 2.4, &[(0.5, "Vad fattas här?")]),
     slag("4r", Uppifran, 3.4, &[]),
     slag("4a", Sidan, 2.3, &[]),
-    slag("4b", Sidan, 2.8, &[(1.2, "Vem är det som ryter?")]),
+    slag("4b", Sidan, 2.9, &[(1.2, "Vem är det som ryter?")]),
     slag("4x", Sidan, 6.6, &[(4.6, "Det är ju älgen!")]),
     slag("4d", Sidan, 2.4, &[(0.4, "Ett lejon!")]),
     slag("4e", Sidan, 3.6, &[(0.4, "Lejon börjar på L.")]),
@@ -67,29 +67,29 @@ const SLAG: &[Slag] = &[
     // 5 lastbilen låter jättestor
     slag("5q", Uppifran, 4.4, &[(0.4, "Och vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
-    slag("5b", Sidan, 2.8, &[(1.0, "Oj! Den låter jättestor!")]),
+    slag("5b", Sidan, 3.8, &[(1.0, "Oj! Den låter jättestor!")]),
     slag("5x", Sidan, 5.2, &[]),
-    slag("5y", Sidan, 2.8, &[(0.5, "En liten, liten lastbil!")]),
+    slag("5y", Sidan, 2.9, &[(0.5, "En liten, liten lastbil!")]),
     slag("5d", Sidan, 2.4, &[(0.4, "En lastbil!")]),
     slag("5e", Sidan, 3.6, &[(0.4, "Lastbil börjar på L.")]),
     slag("5g", Sidan, 1.5, &[]),
     slag("5h", Uppifran, 3.5, &[(1.4, "Lastbilen ligger i väskan.")]),
     slag("5i", Sidan, 2.6, &[]),
     // full väska: det lyser ur springan
-    slag("f1", Uppifran, 9.4, &[(0.3, "Vad ligger i väskan?"), (2.4, "Lykta."), (3.6, "Lök."), (4.8, "Lejon."), (6.0, "Lastbil."), (7.3, "Alla börjar på L!")]),
+    slag("f1", Uppifran, 9.6, &[(0.3, "Vad ligger i väskan?"), (2.4, "Lykta."), (3.6, "Lök."), (4.8, "Lejon."), (6.0, "Lastbil."), (7.7, "Alla börjar på L!")]),
     slag("f2", Sidan, 7.6, &[(1.8, "Väskan är full.")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen upp på kullen.")]),
     // kullen
     slag("g1", Sidan, 5.2, &[(3.8, "Framme!")]),
-    slag("g2", Sidan, 5.8, &[(0.4, "Men hur ska älgen flyga?"), (4.1, "Flygplanet är ju hemma.")]),
-    slag("g3", Sidan, 7.6, &[(0.6, "Kritan ritar något på L."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.6, &[(0.5, "En luftballong!"), (2.2, "Luftballong börjar på L."), (4.2, "Tack, kritan!")]),
-    slag("g5", Sidan, 6.4, &[(0.9, "Lykta."), (2.1, "Lejon."), (3.3, "Lastbil."), (4.7, "Och en lök!")]),
+    slag("g2", Sidan, 6.2, &[(0.4, "Men hur ska älgen flyga?"), (4.1, "Flygplanet är ju hemma.")]),
+    slag("g3", Sidan, 7.6, &[(0.6, "Kritan ritar något på L."), (3.4, "Hmm."), (5.1, "Vad blir det?")]),
+    slag("g4", Sidan, 6.5, &[(0.5, "En luftballong!"), (2.4, "Luftballong börjar på L."), (5.0, "Tack, kritan!")]),
+    slag("g5", Sidan, 6.4, &[(0.9, "Lykta."), (2.1, "Lejon."), (3.3, "Lastbil."), (5.0, "Och en lök!")]),
     slag("g6", Sidan, 3.6, &[(0.8, "Nu rinner ögonen igen!")]),
     slag("g7", Sidan, 2.8, &[]),
     // över molnen
     slag("g8", Sidan, 7.6, &[(0.6, "Nu flyger älgen!")]),      // här klipps filmen i en mix
-    slag("h1", Kort, 10.8, &[(0.5, "Bokstaven L."), (2.2, "Lykta."), (3.4, "Lök."), (4.6, "Lejon."), (5.8, "Lastbil."), (7.0, "Luftballong."), (8.6, "Alla börjar på L!")]),
+    slag("h1", Kort, 10.8, &[(0.3, "Bokstaven L."), (2.2, "Lykta."), (3.4, "Lök."), (4.6, "Lejon."), (5.8, "Lastbil."), (7.0, "Luftballong."), (8.6, "Alla börjar på L!")]),
     slag("h2", Sidan, 6.0, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, L!")]),
 ];
 
@@ -349,8 +349,16 @@ impl L {
     }
 }
 
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-ut-och-flyga", "04-kritan-ritar-en-bokstav", "05-bokstaven-ell", "06-bara-saker-pa-ell-far-folja", "07-vad-letar-algen-efter", "08-en-lykta", "09-ar-den-slackt-nu", "10-nej-den-tands-igen", "11-borjar-lykta-pa-ell", "12-ja-lykta-borjar-pa-ell", "13-lyktan-ligger-i-vaskan", "14-varfor-ar-det-sa-tyst", "15-ar-det-ett-apple", "16-det-ar-ju-en-lok", "17-nu-rinner-ogonen", "18-borjar-lok-pa-ell", "19-ja-lok-borjar-ocksa-pa-ell", "20-loken-ligger-i-vaskan", "21-vad-ar-det-som-surrar", "22-hoppsan-vad-lagt-det-flyger", "23-ett-flygplan", "24-borjar-flygplan-pa-ell", "25-nej-flygplan-borjar-pa-eff", "26-flygplanet-far-stanna-hemma", "27-vad-fattas-har", "28-vem-ar-det-som-ryter", "29-det-ar-ju-algen", "30-ett-lejon", "31-lejon-borjar-pa-ell", "32-lejonet-ligger-i-vaskan", "33-och-vad-fattas-har", "34-oj-den-later-jattestor", "35-en-liten-liten-lastbil", "36-en-lastbil", "37-lastbil-borjar-pa-ell", "38-lastbilen-ligger-i-vaskan", "39-vad-ligger-i-vaskan", "40-lykta", "41-lok", "42-lejon", "43-lastbil", "45-alla-borjar-pa-ell", "46-vaskan-ar-full", "47-nu-gar-algen-upp-pa-kullen", "48-framme", "49-men-hur-ska-algen-flyga", "50-flygplanet-ar-ju-hemma", "51-kritan-ritar-nagot-pa-ell", "52-hmm", "53-vad-blir-det", "54-en-luftballong", "55-luftballong-borjar-pa-ell", "56-tack-kritan", "40-lykta", "42-lejon", "43-lastbil", "57-och-en-lok", "58-nu-rinner-ogonen-igen", "59-nu-flyger-algen", "60-bokstaven-ell", "40-lykta", "41-lok", "42-lejon", "43-lastbil", "44-luftballong", "45-alla-borjar-pa-ell", "61-hej-da-algen", "62-hej-da-ell"];
+
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11), ("2i", 0.5, "alg-hihi/alg-hihi-3", 1.76), ("3a", 0.3, "alg-hmm/alg-hmm-3", 1.04), ("3g", 3.5, "alg-hmpf/alg-hmpf-3", 0.75), ("4i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("f2", 3.6, "alg-suck/alg-suck-2", 1.06)];
+
 impl Bokstav for L {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-l", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> { self.skamt(m, t, id, s) }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> {
         match id { "2x" => Some([HEMMA - 20., 560., 1.35]), "2d" => Some([HEMMA - 110., 470., 1.5]), "3x" | "3g" => Some([960., 455., 0.87]), "5y" => Some([1050., 700., 1.55]),

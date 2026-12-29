@@ -14,7 +14,7 @@ const KUDDE: SakTal = sak("kudde.png", 700., 540., (350., 505.), (20., 360.), 0.
 const SLAG: &[Slag] = &[
     // öppningen
     slag("a1", Sidan, 5.2, &[(3.0, "Hej, älgen!")]),
-    slag("a2", Sidan, 5.4, &[(0.4, "Älgen ska sova i skogen!"), (3.0, "Väskan är tom.")]),
+    slag("a2", Sidan, 5.4, &[(0.4, "Älgen ska sova i skogen!"), (3.1, "Väskan är tom.")]),
     slag("a3", Kort, 8.6, &[(0.5, "Kritan ritar en bokstav."), (6.3, "Bokstaven K!")]),
     slag("a4", Sidan, 5.4, &[(0.5, "Bara saker på K får följa med.")]),
     // 1 kartan: älgen går med näsan i kartan rakt förbi väskan, och kartan är upp och ner
@@ -43,7 +43,7 @@ const SLAG: &[Slag] = &[
     slag("3a", Sidan, 2.3, &[]),
     slag("3b", Sidan, 4.0, &[(0.5, "Vad är det som prasslar?")]),
     slag("3c", Sidan, 2.8, &[]),
-    slag("3x", Sidan, 7.0, &[(4.7, "Oj! Vad stort det blev!")]),
+    slag("3x", Sidan, 7.2, &[(4.7, "Oj! Vad stort det blev!")]),
     slag("3d", Sidan, 2.6, &[(0.4, "Ett tält!")]),
     slag("3e", Sidan, 6.2, &[(0.5, "Börjar tält på K?")]),
     slag("3f", Sidan, 3.4, &[(0.3, "Nej. Tält börjar på T.")]),
@@ -52,7 +52,7 @@ const SLAG: &[Slag] = &[
     slag("4q", Uppifran, 2.6, &[(0.5, "Vad fattas här?")]),
     slag("4r", Uppifran, 4.0, &[]),
     slag("4a", Sidan, 2.3, &[]),
-    slag("4b", Sidan, 4.0, &[(2.4, "Nämen! Vad var det?")]),
+    slag("4b", Sidan, 4.4, &[(2.4, "Nämen! Vad var det?")]),
     slag("4c", Sidan, 2.8, &[]),
     slag("4x", Sidan, 4.0, &[(1.5, "Nu är den tyst.")]),
     slag("4d", Sidan, 2.6, &[(0.4, "En klocka!")]),
@@ -77,16 +77,16 @@ const SLAG: &[Slag] = &[
     slag("f3", Sidan, 4.4, &[(1.2, "Nu går älgen till skogen.")]),
     // skogen: kväll, kritan ritar kojan, natt och morgon
     slag("g1", Sidan, 5.4, &[(3.9, "Framme!")]),
-    slag("g2", Sidan, 5.8, &[(0.5, "Men var ska älgen sova?"), (3.0, "Tältet är ju hemma.")]),
-    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på K."), (3.4, "Hmm."), (4.8, "Vad blir det?")]),
-    slag("g4", Sidan, 5.6, &[(0.5, "En koja!"), (2.2, "Koja börjar på K."), (4.0, "Tack, kritan!")]),
+    slag("g2", Sidan, 6.2, &[(0.5, "Men var ska älgen sova?"), (3.6, "Tältet är ju hemma.")]),
+    slag("g3", Sidan, 7.4, &[(0.6, "Kritan ritar något på K."), (3.4, "Hmm."), (4.9, "Vad blir det?")]),
+    slag("g4", Sidan, 6.1, &[(0.5, "En koja!"), (2.3, "Koja börjar på K."), (4.4, "Tack, kritan!")]),
     slag("g5", Sidan, 5.6, &[(0.9, "Karta."), (2.2, "Korv."), (3.5, "Klocka.")]),
     slag("g6", Sidan, 3.0, &[(0.6, "Och en kudde!")]),
     slag("g7", Sidan, 7.0, &[]),
     slag("n1", Sidan, 4.0, &[(0.7, "God natt, älgen.")]),
     slag("g8", Sidan, 7.4, &[(2.6, "God morgon, älgen!")]),      // här klipps filmen i en mix
     // K:et i helbild och hej då
-    slag("h1", Kort, 11.0, &[(0.5, "Bokstaven K."), (2.2, "Karta."), (3.4, "Korv."), (4.6, "Klocka."), (5.8, "Kudde."), (7.0, "Koja."), (8.6, "Alla börjar på K!")]),
+    slag("h1", Kort, 11.0, &[(0.3, "Bokstaven K."), (2.2, "Karta."), (3.4, "Korv."), (4.6, "Klocka."), (5.8, "Kudde."), (7.0, "Koja."), (8.6, "Alla börjar på K!")]),
     slag("h2", Sidan, 6.2, &[(0.5, "Hej då, älgen!"), (2.8, "Hej då, K!")]),
 ];
 
@@ -172,8 +172,16 @@ fn fjader(m: &M, t: f64) -> Option<[f64; 3]> {
 fn fjaderbild<'a>(ctx: &FFramesContext<'a, '_>, [x, y, v]: [f64; 3], b: f64) -> Svgr<'a> { bild(ctx, "fjader.png", [300., 252.], x, y, b, v, [1., 1.], 1.) }
 
 pub struct K;
+/// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
+const ROST: &[&str] = &["01-hej-algen", "02-algen-ska-sova-i-skogen", "03-vaskan-ar-tom", "04-kritan-ritar-en-bokstav", "05-bokstaven-ka", "06-bara-saker-pa-ka-far-folja", "07-vad-letar-algen-efter", "08-oj-algen-gar-at-fel-hall", "09-en-karta", "10-borjar-karta-pa-ka", "11-ja-karta-borjar-pa-ka", "12-kartan-ligger-i-vaskan", "13-vad-hamtar-algen-nu", "14-en-korv", "15-vad-later-sa", "16-det-ar-algens-mage", "17-borjar-korv-pa-ka", "18-ja-korv-borjar-ocksa-pa-ka", "19-korven-ligger-i-vaskan", "20-vad-ar-det-som-prasslar", "21-oj-vad-stort-det-blev", "22-ett-talt", "23-borjar-talt-pa-ka", "24-nej-talt-borjar-pa-te", "25-taltet-far-stanna-hemma", "26-vad-fattas-har", "27-namen-vad-var-det", "28-nu-ar-den-tyst", "29-en-klocka", "30-klocka-borjar-pa-ka", "31-klockan-ligger-i-vaskan", "32-och-vad-fattas-har", "33-var-kommer-alla-fjadrar-ifran", "34-en-fjader-pa-nosen", "35-en-kudde", "36-kudde-borjar-pa-ka", "37-kudden-ligger-i-vaskan", "38-vad-ligger-i-vaskan", "39-karta", "40-korv", "41-klocka", "42-kudde", "43-alla-borjar-pa-ka", "44-vaskan-ar-full", "45-nu-gar-algen-till-skogen", "46-framme", "47-men-var-ska-algen-sova", "48-taltet-ar-ju-hemma", "49-kritan-ritar-nagot-pa-ka", "50-hmm", "51-vad-blir-det", "52-en-koja", "53-koja-borjar-pa-ka", "54-tack-kritan", "39-karta", "40-korv", "41-klocka", "55-och-en-kudde", "56-god-natt-algen", "57-god-morgon-algen", "58-bokstaven-ka", "39-karta", "40-korv", "41-klocka", "42-kudde", "59-koja", "43-alla-borjar-pa-ka", "60-hej-da-algen", "61-hej-da-ka"];
+
+/// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("3a", 0.3, "alg-hmm/alg-hmm-2", 1.00), ("3g", 2.4, "alg-hmpf/alg-hmpf-2", 0.69), ("4i", 0.5, "alg-hihi/alg-hihi-3", 1.76), ("f2", 3.0, "alg-suck/alg-suck-1", 0.87)];
+
 impl Bokstav for K {
     fn film(&self) -> Film { FILM }
+    fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-k", ROST) }
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
 
     fn small(&self, m: &M) -> Vec<f64> { [("1b", 2.6), ("2b", 1.2), ("3x", SLAR_UPP), ("4b", 1.5), ("f2", 2.8)].map(|(id, s)| m.t0(id) + s).to_vec() }
     fn market(&self, m: &M, t: f64, id: &str, s: f64) -> Min {

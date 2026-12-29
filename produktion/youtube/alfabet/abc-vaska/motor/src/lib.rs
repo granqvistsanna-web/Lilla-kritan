@@ -171,6 +171,9 @@ pub trait Bokstav: Send + Sync {
     /// Malins röst: mappen under assets/ljud/roster/ och en fil (utan .m4a) per replik i slagens text, i filmens ordning (motor/rost-tider.py
     /// skriver listan). Tom lista som standard: textremsa i stället för röst, och ljudet som förut
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("", &[]) }
+    /// älgens stämningsljud (verktyg/algljud.json) när rösten är i: (slag, s in i slaget, fil under assets/ljud/effekter/ utan .m4a, styrka).
+    /// motor/rost-tider.py föreslår listan: aldrig över Malins röst. Tom som standard
+    fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { &[] }
     /// ljuden till letandet, skämten och platsen (fx, matta)
     fn ljud(&self, _m: &M) -> Vec<Value> { vec![] }
 }

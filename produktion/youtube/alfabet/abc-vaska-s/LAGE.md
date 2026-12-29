@@ -33,3 +33,13 @@ Uppdaterad 2026-12-26 kl. 02.15. **Förhandsvisningen är klar och ligger som `A
 ## Inte kontrollerat
 
 Ingen har lyssnat på ljuden, bara mätt nivåerna (även *klipp, klapp*). Replikernas tider är uppskattade tills Malins inspelning finns. Filmen är bara renderad som `--snabb` i 960×540.
+
+
+## Malins röst inlagd 2026-12-28
+
+- Sex tagningar inspelade (`produktion/ljud-original/roster/alfabet/abc-vaska-s/`), delade till `assets/ljud/roster/alfabet/abc-vaska-s/`, varje fil −3 dBFS. Whisper hör manuset i alla filer; ingen har lyssnat.
+- Rösten ligger i filmen genom motorns nya krok `rost` (`../abc-vaska/MOTORN-KLAR.md`), textremsan är borta och ljudet dubblas inte längre. Tider flyttade och slag förlängda där rösten inte fick plats (`python3 motor/rost-tider.py s` från `../abc-vaska/` visar läget).
+- Ny förhandsvisning `../abc-vaska/s/film/abc-vaska-s-rost-snabb.mp4` (5:03), `qa-film.sh` utan anmärkning, upplagd som `ABC-s4` under Att granska. Den förra ligger i `film/aldre/`.
+- Kvar: orden i uppräkningarna (`f1`, `h1`, sakerna som hoppar ur väskan framme) kommer med 0,1–0,5 s paus, under 0,6 s. De följer motorns takt (1,2 s mellan sakerna), som inte får ändras utan att säga till. Ljudet ligger på ca −20 LUFS. Slutrendering i full upplösning är inte gjord. Inte committat.
+
+- 29/12: älgens stämningsljud inlagda (motorns krok `algljud`), ny förhandsvisning `abc-vaska-s-rost-snabb-2.mp4`, samma längd, `qa-film.sh` utan anmärkning, upplagd som `ABC-s4`. Den förra (bara röst) ligger i `film/aldre/`. Ingen människa har lyssnat på Malins röst. Inte committat.
