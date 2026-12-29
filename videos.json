@@ -26889,5 +26889,13 @@
   "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-de.mp4",
   "status": "pagar",
   "name": "092 Farben lernen mit dem Malstift (tyska)"
+ },
+ "092-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/092-pl-1229-0332.mp4",
+  "duration": 403.3,
+  "rendered": "2026-12-29 03:33 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-pl.mp4",
+  "status": "pagar",
+  "name": "092 Nauka kolorów z kredką (polska)"
  }
 }
