@@ -1,5 +1,5 @@
 {
- "at": 1798580706,
+ "at": 1798580707,
  "jobb": [
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
@@ -120,6 +120,12 @@
    "start": 1798580328,
    "slut": 1798580705,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
+   "vad": "render",
+   "koad": 1798580705,
+   "start": 1798580705
   }
  ]
 }
