@@ -30638,9 +30638,10 @@
   "sec": 164,
   "tags": [],
   "note": "lägg till att den heter onigiri",
-  "fixed": false,
+  "fixed": true,
   "at": 1798539646983,
-  "render": "2026-12-29 10:06 (Ny melodi 29/12: Tokyos egen (koto och bambuflöjt). Bara musiken är bytt, bilden och rösten är som förut. Malins röst är inlagd och anteckningen vid 1:00 är åtgärdad. Molnen driver nu sakta i första bilden, som annars stod helt still. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:06 (Ny melodi 29/12: Tokyos egen (koto och bambuflöjt). Bara musiken är bytt, bilden och rösten är som förut. Malins röst är inlagd och anteckningen vid 1:00 är åtgärdad. Molnen driver nu sakta i första bilden, som annars stod helt still. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798549399527
  },
  "sszhng6buemy8k2txz": {
   "ep": "129",
@@ -30648,9 +30649,10 @@
   "sec": 167,
   "tags": [],
   "note": "och typ en vanligt mellanmål i japan",
-  "fixed": false,
+  "fixed": true,
   "at": 1798539663383,
-  "render": "2026-12-29 10:06 (Ny melodi 29/12: Tokyos egen (koto och bambuflöjt). Bara musiken är bytt, bilden och rösten är som förut. Malins röst är inlagd och anteckningen vid 1:00 är åtgärdad. Molnen driver nu sakta i första bilden, som annars stod helt still. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:06 (Ny melodi 29/12: Tokyos egen (koto och bambuflöjt). Bara musiken är bytt, bilden och rösten är som förut. Malins röst är inlagd och anteckningen vid 1:00 är åtgärdad. Molnen driver nu sakta i första bilden, som annars stod helt still. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798549399527
  },
  "hf9jqjfa62my8jyr5e": {
   "ep": "126",
