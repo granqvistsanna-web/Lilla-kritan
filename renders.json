@@ -1,14 +1,6 @@
 {
- "at": 1798530356,
+ "at": 1798530386,
  "jobb": [
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798521534,
-   "start": 1798521535,
-   "slut": 1798521568,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -61,7 +53,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798526993,
-   "start": 1798530347
+   "start": 1798530347,
+   "slut": 1798530386,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
