@@ -1,5 +1,5 @@
 {
- "at": 1798521440,
+ "at": 1798521535,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-pl.mp4",
@@ -120,6 +120,11 @@
    "start": 1798521021,
    "slut": 1798521041,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798521534
   }
  ]
 }
