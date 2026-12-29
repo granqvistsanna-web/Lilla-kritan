@@ -1,5 +1,5 @@
 {
- "at": 1798558585,
+ "at": 1798558703,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -7,14 +7,6 @@
    "koad": 1798552533,
    "start": 1798553785,
    "slut": 1798557230,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798552594,
-   "start": 1798554863,
-   "slut": 1798555115,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798557952,
-   "start": 1798558585
+   "start": 1798558585,
+   "slut": 1798558702,
+   "kod": 0
   }
  ]
 }
