@@ -1,5 +1,5 @@
 {
- "at": 1798567594,
+ "at": 1798567705,
  "jobb": [
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
@@ -8,14 +8,6 @@
    "start": 1798564707,
    "slut": 1798565094,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798564091,
-   "start": 1798564768,
-   "slut": 1798564768,
-   "kod": 134
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -117,7 +109,9 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798567276,
-   "start": 1798567351
+   "start": 1798567351,
+   "slut": 1798567705,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
