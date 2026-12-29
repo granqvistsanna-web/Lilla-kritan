@@ -1,5 +1,5 @@
 {
- "at": 1798530792,
+ "at": 1798530802,
  "jobb": [
   {
    "text": "kor.py",
@@ -132,6 +132,11 @@
    "vad": "render",
    "koad": 1798530790,
    "start": 1798530790
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-vaska-h/skript/bygg-stillar.sh",
+   "vad": "render",
+   "koad": 1798530801
   }
  ]
 }
