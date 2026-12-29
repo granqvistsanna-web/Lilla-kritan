@@ -1,14 +1,6 @@
 {
- "at": 1798526140,
+ "at": 1798526141,
  "jobb": [
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger",
-   "vad": "render",
-   "koad": 1798512011,
-   "start": 1798512011,
-   "slut": 1798513766,
-   "kod": 0
-  },
   {
    "text": "avsnitt/106-bussen-till-isen",
    "vad": "render",
@@ -124,7 +116,10 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798526140
+   "koad": 1798526140,
+   "start": 1798526140,
+   "slut": 1798526140,
+   "kod": 0
   }
  ]
 }
