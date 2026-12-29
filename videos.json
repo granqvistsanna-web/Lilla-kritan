@@ -27088,5 +27088,13 @@
   "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/03-vem-graver-staende.mp4",
   "status": "granska",
   "name": "Short 068-3: Vem gräver?"
+ },
+ "short-068-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-068-2-staende-1229-1905.mp4",
+  "duration": 16.5,
+  "rendered": "2026-12-29 19:05 (ny, stående helskärm, 17 s)",
+  "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/02-ett-fro-vaknar-staende.mp4",
+  "status": "granska",
+  "name": "Short 068-2: Ett frö vaknar"
  }
 }
