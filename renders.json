@@ -1,14 +1,6 @@
 {
- "at": 1798527793,
+ "at": 1798527934,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten",
-   "vad": "render",
-   "koad": 1798514571,
-   "start": 1798514571,
-   "slut": 1798515472,
-   "kod": 2
-  },
   {
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4",
    "vad": "render",
@@ -146,7 +138,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798527190,
-   "start": 1798527355
+   "start": 1798527355,
+   "slut": 1798527934,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
