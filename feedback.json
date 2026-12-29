@@ -30308,9 +30308,10 @@
   "sec": 8,
   "tags": [],
   "note": "need elk sayig hej, and reply more to malin in the beginning.",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528871413,
-  "render": "2026-12-29 03:06 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:06 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537701452
  },
  "ak8nlkowo5my8dpe2y": {
   "ep": "ABC-k4",
@@ -30318,9 +30319,10 @@
   "sec": 83,
   "tags": [],
   "note": "älgen kanske får äta en korv om den är hungrig, och lägga ner en till korv tll väskan",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528958602,
-  "render": "2026-12-29 03:06 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:06 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537701452
  },
  "a430nikq1cmy8ehjfv": {
   "ep": "ABC-s4",
