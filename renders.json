@@ -1,5 +1,5 @@
 {
- "at": 1798543896,
+ "at": 1798543906,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "kort bit",
-   "koad": 1798541211
+   "koad": 1798541211,
+   "start": 1798543906
   },
   {
    "text": "rendera-tokyo.sh",
