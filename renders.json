@@ -1,5 +1,5 @@
 {
- "at": 1798564709,
+ "at": 1798564761,
  "jobb": [
   {
    "text": "avsnitt/107-bussen-till-djungeln",
@@ -7,14 +7,6 @@
    "koad": 1798557861,
    "start": 1798558387,
    "slut": 1798559034,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798558708,
-   "start": 1798558709,
-   "slut": 1798558710,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798563175,
-   "start": 1798564650
+   "start": 1798564650,
+   "slut": 1798564760,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
