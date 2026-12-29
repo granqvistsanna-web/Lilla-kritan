@@ -1,14 +1,6 @@
 {
- "at": 1798528746,
+ "at": 1798528756,
  "jobb": [
-  {
-   "text": "avsnitt/104-bussen-till-savannen",
-   "vad": "render",
-   "koad": 1798519925,
-   "start": 1798519925,
-   "slut": 1798520679,
-   "kod": 0
-  },
   {
    "text": "avsnitt/104-bussen-till-savannen",
    "vad": "render",
@@ -132,7 +124,9 @@
    "text": "kor.py",
    "vad": "render",
    "koad": 1798528012,
-   "start": 1798528088
+   "start": 1798528088,
+   "slut": 1798528756,
+   "kod": 0
   },
   {
    "text": "produktion/da2/intro/rendera.mjs",
