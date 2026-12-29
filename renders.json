@@ -1,5 +1,5 @@
 {
- "at": 1798542935,
+ "at": 1798543152,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -182,6 +182,11 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-flod.sh",
    "vad": "sätter ihop",
    "koad": 1798542762
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798543151
   }
  ]
 }
