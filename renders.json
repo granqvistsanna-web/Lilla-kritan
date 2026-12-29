@@ -1,5 +1,5 @@
 {
- "at": 1798507726,
+ "at": 1798507903,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798494634,
    "start": 1798506408,
    "slut": 1798506502,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798503220,
-   "start": 1798504379,
-   "slut": 1798504984,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798507696,
-   "start": 1798507696
+   "start": 1798507696,
+   "slut": 1798507902,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken",
