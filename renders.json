@@ -1,14 +1,6 @@
 {
- "at": 1798580331,
+ "at": 1798580706,
  "jobb": [
-  {
-   "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798572287,
-   "start": 1798572287,
-   "slut": 1798572731,
-   "kod": 0
-  },
   {
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798580327,
-   "start": 1798580328
+   "start": 1798580328,
+   "slut": 1798580705,
+   "kod": 0
   }
  ]
 }
