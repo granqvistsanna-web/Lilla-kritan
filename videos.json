@@ -25972,11 +25972,11 @@
   "name": "ABC väska F"
  },
  "ABC-g4": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-g4-1228-0042.mp4",
-  "duration": 278.1,
-  "rendered": "2026-12-28 00:42 (textremsa i stället för röst, väntar på Malins repliker)",
-  "file": "produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-snabb.mp4",
-  "status": "pagar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-g4-1229-0242.mp4",
+  "duration": 281.1,
+  "rendered": "2026-12-29 02:43 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "file": "produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-rost-snabb.mp4",
+  "status": "granska",
   "name": "ABC väska G"
  },
  "JP-short-055-1-de": {
