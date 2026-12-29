@@ -1,5 +1,5 @@
 {
- "at": 1798563551,
+ "at": 1798563552,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
@@ -116,7 +116,8 @@
   {
    "text": "rendera-berlin.sh",
    "vad": "render",
-   "koad": 1798562872
+   "koad": 1798562872,
+   "start": 1798563551
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
