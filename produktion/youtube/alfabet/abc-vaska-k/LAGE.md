@@ -10,7 +10,9 @@ Filmen: `film/abc-vaska-k-rost-snabb-4.mp4` (5:01, förut 5:28). Den förra ligg
 - **0:10** (förut 0:20 i anteckningen): *"Då måste vi packa väskan!"* i stället för *"Väskan är tom."* Älgen svarar med *aha* och en nick i stället för *oj* och en huvudskakning.
 - **Prasslet** (`3b`, nu 1:46): `prassel-tyg.mp3` låg där men var nästan tyst (topp −25 dB). Nu `prassel-tyg-1`, starkare, i `3b`, `3x` och `3g`. Det prasslar först, sedan frågar Malin, och så prasslar det igen. B (`3c`) och P (`g8`) använder fortfarande den svaga filen.
 
-**Sex repliker väntar på Sannas ja till inspelning:** de fem i tabellen nedan och `a2` [happy] Då måste vi packa väskan! De står som textremsa.
+**De sex sista replikerna är inspelade 29/12** (Sanna: *"ja"*): de fem i tabellen nedan och `a2` [happy] Då måste vi packa väskan! En tagning på 166 tecken, Malin, v4, delad med `verktyg/dela-tagning.py` till fil 62 till 67, tillagda sist i `rost.txt`. Ingen textremsa är kvar. Tiderna i `a2`, `2x`, `2z`, `x2` och `n1` är flyttade efter de riktiga längderna: älgens *aha*, magens *kurr* och snarkningen kommer efter Malins ord. Filmen: `film/abc-vaska-k-rost-snabb-5.mp4` (5:02).
+
+**Kopiera inte `ROST`-listan ur `rost-tider.py` rakt av:** den föreslår 05 i stället för 58 och *"Hej då, älgen!"* i stället för *"Hej då, K!"* (61) i `h1`/`h2`.
 
 ## Sannas anteckningar 29/12 rättade
 
@@ -21,7 +23,7 @@ Bygger på provet från samma dag (älgens hej, nallen i väskan, klockan som gi
 - **Nallens tråd:** bredvid väskan från början, borta (`4q`), i väskan (`x1`), i famnen och ner igen (`x2`), upp i famnen före avfärden (`p1`), i famnen i skogen, i sömnen, på morgonen och vid hej då. När älgen ligger hålls den av höger arm (`NALLE_LIGG`): vänster är riggens sovarm.
 - **Struket ur filmen, inspelat och kvar på disk:** 17 *Börjar korv på Kå?* (K:et svarar själv, receptets *Mer gissa, mindre lära*, så att slingan inte blir för lång) och 26 *Vad fattas här?* (redan i provet).
 
-**Fem repliker väntar på Sannas ja till inspelning** (textremsa i filmen, `""` i `ROST`), 123 tecken med taggar:
+**Fem nya repliker** (inspelade senare samma dag, se ovan):
 
 | Slag | Replik |
 |---|---|
@@ -30,8 +32,6 @@ Bygger på provet från samma dag (älgens hej, nallen i väskan, klockan som gi
 | `x1` | [curious] Vem gömmer sig i väskan? |
 | `x2` | [happy] Nallen! |
 | `n1` | [softly] God natt, nallen. |
-
-De står inte i `rost.txt` än, så `motor/rost-tider.py k` stannar på dem tills de är tillagda.
 
 **Filmen:** `film/abc-vaska-k-rost-snabb-3.mp4` (5:28, förut 4:49), upplagd som `ABC-k4` under *Att granska* 29/12, båda anteckningarna avbockade. `qa-film.sh` utan anmärkning, 0 `Compilation took longer`, täta bilder (6/s) runt varje ändrad rörelse. Den förra ligger i `film/aldre/`.
 

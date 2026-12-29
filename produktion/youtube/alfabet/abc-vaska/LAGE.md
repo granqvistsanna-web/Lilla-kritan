@@ -36,3 +36,4 @@ Motorn fick kroken `rost` 28/12 (`MOTORN-KLAR.md`), `jamfor.py`: 18 av 18 lika.
 
 - 29/12: älgens stämningsljud inlagda (motorns krok `algljud`), ny förhandsvisning `abc-vaska-k-rost-snabb-2.mp4`, samma längd, `qa-film.sh` utan anmärkning, upplagd som `ABC-k4`. Den förra (bara röst) ligger i `film/aldre/`. Ingen människa har lyssnat på Malins röst. Inte committat.
 - 29/12, senare: Sannas två anteckningar rättade i K (älgens hej och svar, korven äts och en till hämtas) och provets nalle och klockgissning inlagda. Ny film `abc-vaska-k-rost-snabb-3.mp4` (5:28), fem repliker som textremsa. Läget står i [`../abc-vaska-k/LAGE.md`](../abc-vaska-k/LAGE.md). Motorn är inte rörd. Inte committat.
+- 29/12: **B omgjord, snabbare och mer att gissa** (3:56), upplagd som `ABC-b4`. Rösten är inlagd, två repliker saknas. Ändringarna står sist i `../packa-b/manus.md`. Motorns facit är nu `b-facit/` (`jamfor.py`); motorns källkod är inte ändrad. Inte committat.

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – trafikljus</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, oval, ruta, klamp, mjukt, ROST, effekt } from '../stad.js';
+// Lamporna är släckta i bilden. Röd lyser, släcks, och grön lyser. Skenet tonas på 0,35 s, aldrig någon blinkning.
+const LAMPA = { rod: [512, 279], gron: [512, 535] }, r = 108;
+const TANDS = { rod: [0.2, 3.2], gron: [3.8, 99] };
+const niva = (n, u) => mjukt((u - TANDS[n][0]) / 0.35) * (1 - mjukt((u - TANDS[n][1]) / 0.35));
+stad('trafikljus', {
+  fil: 'assets/rekvisita/trafikljus-v2/cut/trafikljus-v2.png', w: 1024, h: 1024,
+  former: { stolpe: ruta(452, 690, 578, 922, 14), lada: ruta(319, 104, 704, 697, 95), rod: oval(...LAMPA.rod, 114), gron: oval(...LAMPA.gron, 114) },
+  g: ({ kontur, fyll }) => {
+    const lager = {};
+    return {
+      rost: 1, svar: 'Ett trafikljus!', fragaFore: 'rod', under: ['stolpe'],
+      streck: [kontur('stolpe', 0.9, '#7E828B'), fyll('gra', 'stolpe', '#A9ACB4', 0.7), kontur('lada', 2.0, '#22262B'), fyll('mork', 'lada', '#3A4148', 2.4),
+        kontur('rod', 1.0, '#4E1512'), fyll('rodyta', 'rod', '#7E2320', 1.1), kontur('gron', 1.0, '#1E3B17'), fyll('gronyta', 'gron', '#3C6A29', 1.1)],
+      liv: {
+        sek: 6.6,
+        lager: ({ inne, fram, el }) => {
+          for (const [n, farg, kant] of [['rod', '#FF4433', '#FFC2B0'], ['gron', '#4FD94A', '#D6FFC4']]) {
+            const [cx, cy] = LAMPA[n];
+            document.querySelector('defs').insertAdjacentHTML('beforeend', `<radialGradient id="sken-${n}"><stop offset=".38" stop-color="${farg}" stop-opacity=".62"/><stop offset="1" stop-color="${farg}" stop-opacity="0"/></radialGradient>`);
+            const a = el('g', {}, inne);
+            el('circle', { cx, cy, r, fill: farg }, a); el('circle', { cx: cx - 30, cy: cy - 32, r: 44, fill: kant, opacity: 0.55 }, a);
+            lager[n] = [a, el('circle', { cx, cy, r: 250, fill: `url(#sken-${n})` }, fram)];
+          }
+        },
+        rita: u => { for (const n in lager) for (const e of lager[n]) e.setAttribute('opacity', niva(n, u).toFixed(3)); },
+        klipp: [[0.2, effekt('lampa-klick', 2)], [0.7, ROST + 'trafikljus-rod.m4a', { vol: 2.5, tal: 'Röd betyder stanna.' }],
+          [3.8, effekt('lampa-klick', 2)], [4.2, ROST + 'trafikljus-gron.m4a', { vol: 2.5, tal: 'Grön betyder gå!' }]],
+      },
+    };
+  },
+});
+</script>
+</html>

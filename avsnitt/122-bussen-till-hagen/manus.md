@@ -18,7 +18,7 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | – |
 | 4 · Röst | ✅ **inspelad, delad och kontrollerad 28/12:** 62 av 62 repliker, −3 dBFS, jämförda ord för ord med whisper, även i den färdiga filmen. *"Mm!"* låg i raden före och slutet av *"En get!"* i raden efter, båda rättade. Ingen har lyssnat än. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-hagen/`, `rost-*.txt` |
 | 5 · Ljud | ⏳ klart med Malins röst 28/12: −15,3 LUFS (som 106–110), toppar −3,0 dB, inga repliker krockar. **Inte hört av Sanna än** | under **Ljud**, `nalle-flow/ljud/hagen-lista.txt` |
-| 6 · Förhandsvisning | ⏳ **med Malins röst, 4:56, ligger under Att granska sedan 28/12 kl. 20:25.** `qa-film.sh` utan anmärkning (två flaggor vid bildklipp är ordpauser i hela repliker, 1:47 och 3:39). Täta bilder granskade: hästen, hunden, geten, dammen, början och skarvarna. Fikapausens tre teckningar stämmer med bilderna. Rusttesterna är inte körda (disken) | `film/avsnitt-122-forhandsvisning.mp4`, `nalle-flow/satt-ihop-hagen.sh rost`, [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#122) |
+| 6 · Förhandsvisning | ⏳ **med Malins röst och Sannas fem ändringar, 5:02, ligger under Att granska sedan 29/12.** Hästen, maskrosen, traktorn, geten, återblicken och skarvarna är granskade i täta bilder. Förra versionen (4:56, 28/12): `qa-film.sh` utan anmärkning (två flaggor vid bildklipp är ordpauser i hela repliker, 1:47 och 3:39). Täta bilder granskade: hästen, hunden, geten, dammen, början och skarvarna. Fikapausens tre teckningar stämmer med bilderna. Rusttesterna är inte körda (disken) | `film/avsnitt-122-forhandsvisning.mp4`, `nalle-flow/satt-ihop-hagen.sh rost`, [feedbacksidan](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#122) |
 
 ## Kort
 
@@ -195,13 +195,13 @@ Tiderna kommer ur koden 2026-12-26. Raderna som finns inspelade i 104, 106, 107,
 |---|---|---|
 | Introt | 10 s | 0:00–0:10 |
 | Vägen in | 15 s | 0:10–0:25 |
-| Stopp 1, hästen | 28 s | 0:25–0:53 |
-| Stopp 2, ankan | 35 s | 0:53–1:27 |
-| Stopp 3, hunden | 34 s | 1:27–2:01 |
-| Fikapausen | 80 s | 2:01–3:21 |
-| Stopp 4, geten | 41 s | 3:21–4:01 |
-| Återblicken och hej då | 44 s | 4:01–4:45 |
-| Prenumerera-kortet | 7 s | 4:45–4:52 |
+| Stopp 1, hästen | 29 s | 0:25–0:54 |
+| Stopp 2, ankan | 36 s | 0:54–1:30 |
+| Stopp 3, hunden | 33 s | 1:30–2:03 |
+| Fikapausen | 86 s | 2:03–3:28 |
+| Stopp 4, geten | 44 s | 3:28–4:12 |
+| Återblicken och hej då | 44 s | 4:12–4:56 |
+| Prenumerera-kortet | 7 s | 4:56–5:02 |
 
 Ska den kortas, ta 20 (pinnen) och 13 (dyker efter mat), i den ordningen.
 

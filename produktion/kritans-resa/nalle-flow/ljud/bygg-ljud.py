@@ -2,7 +2,7 @@
 python3 ljud/bygg-ljud.py ljud/ny-mix.wav   → mastrad −14 LUFS. Sedan LJUD=ljud/ny-mix.wav bash satt-ihop.sh ljud   (från nalle-flow/)"""
 import re,subprocess,sys,json,glob,os,numpy as np
 from scipy.signal import butter,sosfiltfilt
-SR=48000; R='../../..'; BUSS,MEL=-13.,-15.4; TOT=8051/30
+SR=48000; R='../../..'; BUSS,MEL=-13.,-19.4; TOT=8051/30      # MEL 4 dB lägre 29/12 (Sanna: "lower music in all kritans resa")
 # EN=en|de|pl: språkversionen (../en-karta.mjs): språkets repliker, alla tider omräknade, kortet på språket, och nallens ljud som säger ett svenskt ord utbytta
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta.json')) if SPR else None; fram=till=lambda t:t
 if EN: TOT=EN['rutor']/30; KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS)

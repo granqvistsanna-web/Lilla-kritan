@@ -16,6 +16,8 @@ Sakernas namn (*Tulpan. Tröja. Tåg. Tuta. Tårta.*) och *"Alla börjar på Te!
 | 6 · Kalaset och hej då | 47 till 64 | 18 | 439 |
 | **Summa** | | **64** | **1726** |
 
+**Tagning 7, 29/12:** raderna 31 till 33 i ett anrop (90 tecken), för den ändrade rad 32, *"Men den är ju bak och fram!"*. Bara rad 32 används. Sannas ja gällde en gång, en omtagning kräver ett nytt.
+
 ### Tagning 1 · Öppningen och tulpanen (12 repliker, 349 tecken)
 
 ```text

@@ -253,7 +253,7 @@ async function kor(g) {
   if (RAD) T.rad = T.bokSag + dBok + 0.4;
   T.lat = RAD ? T.rad + dRad + 0.5 : g.bokstav ? T.bokSag + dBok + 0.5 : efterSaga;
   T.liv = [T.lat + 0.5, T.lat + 0.5 + (BANA.at(-1)?.t1 ?? g.liv?.sek ?? 3.5)];
-  T.ut = g.liv ? [T.liv[1], T.liv[1] + (['gunga', 'yra', 'glida', 'blinka'].includes(g.liv.typ) ? 1 : 0)] : [T.lat + 1.5, T.lat + 2.5];   // det som stannar i bild tonar bort
+  T.ut = g.liv ? [T.liv[1], T.liv[1] + (['gunga', 'yra', 'glida', 'blinka', 'egen'].includes(g.liv.typ) ? 1 : 0)] : [T.lat + 1.5, T.lat + 2.5];   // det som stannar i bild tonar bort
   T.hejda = T.ut[1] - 0.8;   // "Hej då!" medan saken försvinner
   const SLUT = MIX ? Math.max(T.ut[1] + MIX_SLUT, HEJ ? T.hejda + dHejda + 0.4 : 0) : Math.max(T.ut[1] + 0.5, T.hejda + dHejda + 0.4);
   // kalendern: luckan stängs över det tomma papperet; kritan poppar fram bakom luckan när den öppnas
@@ -267,7 +267,7 @@ async function kor(g) {
   }
   const drag = {};
   for (const [id, d, farg, bredd, , k] of S) drag[id] = (g.mjuk ? mjuktStreck : streck)(k ? klipp[k] : vax, d, farg, bredd);
-  for (const id in klipp) g.under?.includes(id) ? klipp[id].after(drag[id]) : vax.appendChild(drag[id]);   // konturerna överst; under: ['skal'] = bakom det som fylls senare
+  for (const id in klipp) if (drag[id]) g.under?.includes(id) ? klipp[id].after(drag[id]) : vax.appendChild(drag[id]);   // konturerna överst; under: ['skal'] = bakom det som fylls senare
   // bilden teckningen blir på svaret: kropp och hjul, laddade innan render.mjs börjar
   const B = g.bild, bildG = B && el('g', { opacity: 0, transform: `translate(${B.x} ${B.y}) scale(${B.skala})` }, ritning);
   const bildHjul = [...(B?.hjul ?? []), ...(B?.sving ? [B.sving] : [])].map(([fil, p, r]) => [p, fil, r ?? B.radie]);
@@ -288,6 +288,15 @@ async function kor(g) {
      B.glans && el('circle', { cx: cx + r * 0.3, cy: cy - r * 0.35, r: r * 0.3, fill: '#fff' }, bildG)]);   // glans: vit prick i ögat, borta när det blinkar
   if (B?.ansikte) bildG.insertAdjacentHTML('beforeend', B.ansikte);   // ansikte: nos, mun, kind (SVG i bildens 1024-ruta), ovanpå bilden
   const VATTEN = g.liv?.vatten, vattenG = VATTEN && el("g", { opacity: 0, "pointer-events": "none" }, ritning);
+  // egen (städmixen, 2026-12-29): saken gör något eget och tonar bort. liv.lager({ bak, inne, fram, el }) ritar en gång i bildens px (liv.px = ruta),
+  // liv.rita(u) varje bildruta (u = sekunder sedan livet började, negativ före), liv.ror(u) flyttar saken, liv.krita(u) styr kritan
+  let egna;
+  if (g.liv?.typ === 'egen') {
+    const [x0, y0] = g.liv.px.P(0, 0), nytt = () => el('g', { transform: `translate(${x0} ${y0}) scale(${g.liv.px.f})`, opacity: 0 });
+    egna = { bak: nytt(), inne: nytt(), fram: nytt(), el };
+    ritning.append(egna.inne); ritning.parentNode.before(egna.bak); ritning.parentNode.after(egna.fram);
+    g.liv.lager?.(egna);
+  }
   let skugga;   // mjuk: en svag skugga på papperet under saken, från svaret
   if (g.mjuk) {
     defs.insertAdjacentHTML('beforeend', '<radialGradient id="markskugga"><stop stop-color="#5B4A36" stop-opacity=".26"/><stop offset="1" stop-color="#5B4A36" stop-opacity="0"/></radialGradient>');
@@ -321,6 +330,7 @@ async function kor(g) {
   const VANTA = LIGG ? [1150, 820] : [930, 560], UT = [1250, 300];   // 16:9: kritan väntar till höger om teckningen (ovanför klipps den)
 
   function kritan(t) {
+    const egen = t >= T.liv[0] && g.liv?.krita?.(t - T.liv[0]); if (egen) return egen;
     const i = S.findIndex(s => t < T[s[0]][1]);
     if (t < T[id0][0]) { const [x, y] = drag[id0].spets(0), t0 = KRITA_IN; return { p: [x, y - 10 * Math.sin(t * 4)], syns: t > t0 + 0.05, sk: pop((t - t0) / 0.5), farg: S[0][2] }; }   // väntar och gungar lätt under introt
     if (i >= 0) {
@@ -350,6 +360,7 @@ async function kor(g) {
   function liv(t) {
     const L = g.liv, k = del(T.liv, t), r = L?.riktning ?? 1;
     if (!L || k <= 0) return { dx: 0, dy: 0, vrid: 0, ben: 0 };
+    if (L.typ === 'egen') return { dx: 0, dy: 0, vrid: 0, ben: 0, ...L.ror?.(t - T.liv[0]) };
     // takt = steg i sekunden (2,4), studs = px upp i varje steg (9), pick = så många gånger den först pickar (hönan; 0,6 s
     // styck, hela teckningen lutar fram kring fötterna) innan den går.
     if (L.typ === 'ga') {
@@ -506,7 +517,7 @@ async function kor(g) {
     for (const [id] of S) drag[id].rita(inUt(del(T[id], t)));
     // svaret: teckningen poppar och får den vita kanten; på lätet ett litet hopp, sedan blir den levande
     const p = t > T.svar ? 1 + 0.08 * Math.sin(Math.PI * clamp((t - T.svar) / 0.5)) : 1;
-    const hopp = -28 * Math.sin(Math.PI * del([T.lat, T.lat + 0.45], t)), [mx, my] = g.mitt ?? [603, 950], L = liv(t);
+    const hopp = (g.lat ? -28 : 0) * Math.sin(Math.PI * del([T.lat, T.lat + 0.45], t)), [mx, my] = g.mitt ?? [603, 950], L = liv(t);
     // mjuk: teckningen vaggar svagt kring foten medan barnet gissar, och stilla igen till svaret
     if (g.mjuk) L.vrid += 1.1 * Math.sin(2 * Math.PI * 0.45 * (t - T.tyst)) * clamp((t - T.tyst) / 0.6) * clamp((T.svar - t) / 0.6);
     if (skugga) {
@@ -517,6 +528,10 @@ async function kor(g) {
     t >= T.svar ? kantG.setAttribute('filter', KANT) : kantG.removeAttribute('filter');
     ritning.setAttribute('transform', `translate(${mx + L.dx} ${my + 290 + hopp + L.dy}) rotate(${L.vrid}) scale(${p * (L.skala ?? 1) * (L.sx ?? 1)} ${p * (L.skala ?? 1) * (L.sy ?? 1)}) translate(${-mx} ${-my - 290})`);
     KAL?.rita(t);
+    if (egna) {
+      g.liv.rita?.(t - T.liv[0]);
+      const syns = 1 - del(T.ut, t); egna.inne.setAttribute('opacity', del([T.svar, T.svar + 0.35], t)); for (const n of ['bak', 'fram']) egna[n].setAttribute('opacity', syns);
+    }
     if (FG) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 230 : 210, y: LIGG ? 230 : 330, d: LIGG ? 250 : 260,   // vänster hörn: kritan väntar till höger
       t0: T.farg + 0.3, t1: T.ut[1], skiva: FG, tilt: -5 });
     if (g.bokstav) document.getElementById('marke').innerHTML = klistermarke(t, { x: LIGG ? 1720 : 210, y: LIGG ? 210 : 330, d: LIGG ? 230 : 260,
@@ -591,7 +606,7 @@ async function kor(g) {
   // Musiken sänks under pausen så att barnet hör tystnaden. Filer som saknas hoppas över; i förhandsvisningen läser
   // talsyntesen repliken i stället.
   // musiken ligger lågt och jämnt hela vägen, så att rösten alltid hörs; den tonas bara ut på slutet
-  const musik = [{ t: 0, fil: BAD, musik: true, vol: UTL ? 0.4 : 0.55, langd: DURATION, fade: 0.8 }];
+  const musik = [{ t: 0, fil: BAD, musik: true, vol: UTL ? 0.4 : 0.55, langd: g.liv?.egenMusik ? T.liv[0] + 0.4 : DURATION, fade: 0.8 }];
   const ljud = [
     ...musik,
     { t: KRITA_IN + 0.05, fil: effekt('pop'), vol: 0.6 },
@@ -610,7 +625,8 @@ async function kor(g) {
     ...(g.saga ? [{ t: T.saga, fil: `${rmapp}saga.m4a`, vol: 2.5, tal: g.saga }] : []),
     ...(g.bokstav ? [{ t: T.bokstav, fil: effekt('pop'), vol: 0.6 }, { t: T.bokSag, fil: g.bokstav.ljud, vol: 2.5, tal: g.bokstav.tecken }] : []),
     ...(RAD ? [{ t: T.rad, fil: `${rmapp}rad.m4a`, vol: 2.5, tal: g.bokstav.rad }] : []),
-    { t: T.lat, fil: effekt(g.lat), vol: 1.5, tal: g.latText },
+    ...(g.lat ? [{ t: T.lat, fil: effekt(g.lat), vol: 1.5, tal: g.latText }] : []),
+    ...(g.liv?.klipp ?? []).map(([u, fil, mer]) => ({ t: T.liv[0] + u, fil, vol: 1.5, ...mer })),   // egen: [sekund i livet, fil, { vol, langd, fade, loop, tal }]
     ...(g.liv?.typ === 'skuttaut' ? Array.from({ length: (g.liv.hopp ?? 5) - 1 }, (_, i) => ({   // varje skutt, svagare ju längre bort
       t: T.liv[0] + (i + 0.32) * (T.liv[1] - T.liv[0]) / (g.liv.hopp ?? 5), fil: effekt('hopp-mjuk'), vol: 0.9 - 0.12 * i })) : []),
     ...[g.liv?.ljud ?? []].flat().map(l => ({ t: T.liv[0] + (g.liv.pick ?? 0) * 0.6, fil: effekt(l), loop: true, langd: T.liv[1] - T.liv[0] - (g.liv.pick ?? 0) * 0.6, vol: 1.5, fade: 0.6 })),   // ljud: en effekt eller flera samtidigt

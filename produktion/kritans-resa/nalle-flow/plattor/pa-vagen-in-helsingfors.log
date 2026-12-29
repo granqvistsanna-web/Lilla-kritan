@@ -3,15 +3,15 @@ stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 52/519 (10%) 1.5s
-frames 104/519 (20%) 1.8s
-frames 156/519 (30%) 2.1s
-frames 208/519 (40%) 2.4s
-frames 260/519 (50%) 2.9s
-frames 312/519 (60%) 3.3s
-frames 364/519 (70%) 4.1s
-frames 416/519 (80%) 5.7s
-frames 468/519 (90%) 8.1s
-frames 519/519 (100%) 10.1s
-wrote film/helsingfors-vagen-in-helsingfors-snabb.mp4 in 10.5s
-film/helsingfors-vagen-in-helsingfors-snabb.mp4 frames 0..519 (0.00s..17.30s) 960x540 in 10.5s
+frames 52/519 (10%) 9.1s
+frames 104/519 (20%) 10.8s
+frames 156/519 (30%) 17.1s
+frames 208/519 (40%) 18.7s
+frames 260/519 (50%) 20.7s
+frames 312/519 (60%) 23.5s
+frames 364/519 (70%) 25.1s
+frames 416/519 (80%) 29.0s
+frames 468/519 (90%) 35.2s
+frames 519/519 (100%) 42.4s
+wrote film/helsingfors-vagen-in-helsingfors-snabb.mp4 in 43.7s
+film/helsingfors-vagen-in-helsingfors-snabb.mp4 frames 0..519 (0.00s..17.30s) 960x540 in 43.7s

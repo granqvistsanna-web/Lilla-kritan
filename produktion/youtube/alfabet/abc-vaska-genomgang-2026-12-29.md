@@ -41,7 +41,7 @@ Kapa väntan, inte rörelser eller Malins röst.
 
 | | Nu | Efter | Bästa gissningen | Överraskningen, och det som är särskilt för filmen |
 |---|---|---|---|---|
-| **B** | 4:19 | 3:57 | klumpen under filten | Tippbilen med blåbär. Äldst: älgen hälsar inte, *"Vart ska älgen?"* saknas och 13 s är tysta efter `4q`. Skriv om före inspelning |
+| **B** | 4:19 | 3:57 | klumpen under filten | Tippbilen med blåbär. Äldst: älgen hälsar inte, *"Vart ska älgen?"* saknas och 13 s är tysta efter `4q`. **Byggd 29/12** (3:56), se `packa-b/manus.md` |
 | **K** | 5:27 | 5:15, mål 4:45 | klockan som ringer | Nallen i väskan. Längst: korven tar 24 s (`2x`–`2z`) och tältet 9 s innan något sägs. Korta dem till ca 14 och 5 s |
 | **S** | 5:04 | 4:42 | smasket | Hornen bakom sandhögen. Smörgåsens siluett avslöjar smasket. Stranden är 53 s, korta uppackningen |
 | **P** | 4:38 | 4:18 | poppandet | Pottan som hatt är seriens bästa skämt, men siluetten i närbild avslöjar den precis före. Stryk den först |
@@ -59,7 +59,7 @@ Kapa väntan, inte rörelser eller Malins röst.
 
 ## Ordningen
 
-1. **B, N, H och A före inspelning.** Rösten finns inte, så repliker kan strykas och bytas utan omtagningar.
+1. **N, H och A före inspelning.** (Rättat 29/12: B:s röst spelades in 28/12, 57 repliker i `packa-b`.) Rösten finns inte, så repliker kan strykas och bytas utan omtagningar.
 2. **Motorändringarna**, prövade i P: där syns skillnaden tydligast (pottan). P behöver inga nya repliker.
 3. När P är godkänd: **S, R, M, L, G** (inga nya repliker), sedan **F, D, V** (en till fyra nya var) och skarvarna i **T**.
 4. **K** har redan en egen session med Sannas tempoanteckning. Den bör få punkt 1 och 3 ovan.

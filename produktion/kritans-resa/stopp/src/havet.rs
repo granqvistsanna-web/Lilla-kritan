@@ -356,7 +356,9 @@ impl StoppFilm {
         // bläckfisken svävar över stenen och landar framför den
         let framfor = djur == Blackfisk && t > 0.5 * (tt.kliv[0] + tt.kliv[1]);
         let (kropp, kropp2) = if framfor { (Svgr::empty(), kropp) } else { (kropp, Svgr::empty()) };
-        fframes::svgr!(<g>{langt_bort(djur, tt, t, ctx)}{vag}{bak}{luft}{mark}{sticker}{kropp}{fram}{kropp2}{sma}{nara}{gras}</g>)
+        // tången på vägen står på sanden framför bläckfiskens rev (Sanna 29/12)
+        let (bakre, framre) = if djur == Blackfisk { (bak, vag) } else { (vag, bak) };
+        fframes::svgr!(<g>{langt_bort(djur, tt, t, ctx)}{bakre}{framre}{luft}{mark}{sticker}{kropp}{fram}{kropp2}{sma}{nara}{gras}</g>)
     }
 }
 thread_local!(static RUTOR: serde_json::Value = serde_json::from_str(include_str!("hav-rutor.json")).expect("hav-rutor.json"));

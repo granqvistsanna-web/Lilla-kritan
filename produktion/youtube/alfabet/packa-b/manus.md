@@ -96,3 +96,23 @@ Rörelsen först, Malin 0,4–0,8 s efter. Taggen gäller hela repliken. Slagens
 2. **Väntar på Sanna:** filmen, halmhatten och tecknen till inspelningen.
 3. Malins tagningar när tecknen är godkända (ElevenLabs har krediter igen 28/12 ca 16.07). Sedan mäts tiderna i `SLAG` om mot rösten och textremsan tas bort.
 4. Kvar att välja: en riktig bild av den **öppna väskan** från sidan (nu byggd av den stängda bildens delar, locket blir en slät gräddvit yta). Filten sedd uppifrån och skämtet *"filten får inte plats"* är struket.
+
+## Ändrat 2026-12-29: snabbare och mer att gissa
+
+Gäller filmen i [`../abc-vaska/b/`](../abc-vaska/b/) (på motorn). Tabellen ovan är manus 2, och `fframes/` här är facit och orört. Samma grepp som i P ([`../abc-vaska-p/manus.md`](../abc-vaska-p/manus.md)). 4:19 blev 3:56.
+
+| Var | Nu |
+|---|---|
+| `a1`, `a2` | Älgen hälsar tillbaka med vink, skutt och hej-ljud. *"Vilken fin hatt, älgen!"*: älgen sträcker på sig och är mallig. *"Vart ska älgen?"*, 1,6 s, och *"Älgen ska på picknick!"* |
+| Väskan uppifrån | Facken är tomma tills saken landar. Ingen siluett i filmen |
+| `2e` | Ingen bokstavsfråga. B:et svarar själv, Malin säger *"Ja! Bulle börjar också på B."* |
+| `3c`, `3x` filten | **Gissning 1, gömstället.** *"Vem är det där?"* kommer när klumpen närmar sig, 3 s innan filten far av |
+| `4b`–`4y` blåbären | **Gissning 2, fordonet.** *"Vad är det som brummar?"*, motorn och en leksakstut utanför bild. Älgen springer in, och efter den rullar tippbilen: *"En tippbil!"* Den slungar blåbären från flaket till älgens hand. Ett bär blir kvar, trillar ner, rullar iväg och hoppar upp till de andra |
+| `5b` boken | *"Var är älgen?"*, 2,7 s med bara blad som vänds |
+| `4q`, `4r`, `4e`, `5q`, `5e`, `2i`, `4i` | Borta, liksom *"… ligger i väskan"* för blåbären och boken |
+| `f1` | Bara *"Väskan är full."* Orden räknas upp en gång, i helbilden `h1` |
+| `g1`, `g2` | Väskan rullar in i älgen. *"Filten är ju hemma."* efter *"Men var ska älgen sitta?"* |
+
+**Rösten:** Malins 57 repliker spelades in 28/12 (`assets/ljud/roster/alfabet/packa-b/`) och ligger i filmen. Tre är lånade ur andra filmer: 58 (ABC väska P), 59 (ABC väska G) och 60 (091). **Två är inte inspelade** och visas som text: 61 *"Vilken fin hatt, älgen!"* och 62 *"Filten är ju hemma."* De väntar på Sannas ja.
+
+**Läget 29/12:** förhandsvisning `../abc-vaska/b/film/abc-vaska-b-rost-snabb.mp4` (3:56, 960 × 540), upplagd som `ABC-b4` under Att granska. `qa-film.sh` utan anmärkning, täta bilder runt de nya rörelserna granskade. Ingen har lyssnat på ljudet. Ingen slutrendering, inget slut (iris och prenumerera-kort). Inte committat.

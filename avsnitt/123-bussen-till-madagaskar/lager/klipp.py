@@ -29,7 +29,7 @@ def fikagren(): K.lager('6-fikagren.jpeg', 34, ['fikagren'])
 @ark
 def vanilj(): K.lager('7-vanilj.jpeg', 34, ['vanilj-fika'], hal=4000)
 @ark
-def bat(): K.lager('8-bat.jpeg', 34, ['bat-fika'], hal=4000)
+def bat(): K.lager('14-bat.jpeg', 34, ['bat-fika'], hal=4000)   # 14: utan utriggare, så att kritans teckning blir tydlig (Sanna 29/12: "improve drawing of boat, more clear"). 8-bat var den med utriggare
 @ark
 def kakao(): K.lager('9-kakao.jpeg', 34, ['kakao-fika', 'choklad'], hal=4000)
 @ark

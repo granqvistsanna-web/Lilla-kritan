@@ -80,6 +80,7 @@ fn torn_x(x0: f64) -> f64 { TORN_X + (x0 - KLOCKTORNET.x) * TORN_P }
 /// staden vid floden glider som tornet. Dess vänsterkant är alltid gömd bakom de nära husen
 fn tornet_langt<'a>(t: f64, x0: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let vk = x0 - 1100.; if !(-8000. ..1700.).contains(&vk) { return Svgr::empty(); } let tt = tiden(); vid_floden("lo-flod", t, torn_x(x0), TORN_Y, TORN_H, [vk, vk, KAJ_Y + 2.], minut(tt, t - tt.t0), ctx) }
 /// platsen vid klocktornet, samma i fönstret, utifrån och i slutet: floden, husen på andra sidan, tornet på stenkajen och bron därifrån åt höger. (x, y): tornets fot, h: tornets höjd.
+/// I fönstret (lo-flod) är de halvstora husen vid kajen lika disiga som de på andra sidan, så att de syns stå längre bort än gatans stora hus (Sanna 29/12).
 /// `ner`: flodens vänsterkant upptill och nedtill, och hur långt ner i bild vattnet går
 #[allow(clippy::too_many_arguments)]
 pub fn vid_floden<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, ner: [f64; 3], min: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -90,7 +91,7 @@ pub fn vid_floden<'a>(id: &str, t: f64, x: f64, y: f64, h: f64, ner: [f64; 3], m
     let nara_hus: Vec<Svgr<'a>> = (1..8).map(|i| hus(rad, x - 104. * k - i as f64 * wn * OMLOTT, y - 8. * k, hn)).collect();
     let bro: Vec<Svgr<'a>> = (0..5).map(|i| bild(BRO, x + 58. * k + wb * (i as f64 + 0.5) - 3. * k * i as f64, y + 2. * k, hb, false, ctx)).collect();
     let kl = format!("{id}-klipp"); let (kv, kh) = (x - 6000. * k, x + 76. * k);
-    fframes::svgr!(<g>{dis("lo-dis", 0.42)}{dis("lo-dis2", 0.16)}<clipPath id={kl.clone()}><path d={format!("M{v0:.1} -900 L4000 -900 L4000 {yn:.1} L{v1:.1} {yn:.1} L{v0:.1} {y0:.1} Z")} /></clipPath>
+    fframes::svgr!(<g>{dis("lo-dis", 0.42)}{dis("lo-dis2", if id == "lo-flod" { 0.42 } else { 0.16 })}<clipPath id={kl.clone()}><path d={format!("M{v0:.1} -900 L4000 -900 L4000 {yn:.1} L{v1:.1} {yn:.1} L{v0:.1} {y0:.1} Z")} /></clipPath>
         <g clip-path={format!("url(#{kl})")}><rect x="-300" y={y0} width="4300" height={yn - y0} fill="#8FBFD6" /><rect x="-300" y={y0} width="4300" height={7. * k} fill="#6FA3BC" opacity="0.5" /><g filter="url(#lo-dis)">{langt}</g>
             {krus(t, 0.6 * (x - 820.) + 4000., y0 + 14. * k, yn - 4., 1920., 0.62 * k)}{bro}
             <rect x={kv} y={y - 14. * k} width={kh - kv} height={36. * k} fill="#BFB5A3" /><rect x={kv} y={y - 14. * k} width={kh - kv} height={9. * k} fill="#DAD2C3" /><rect x={kv} y={y + 18. * k} width={kh - kv} height={6. * k} fill="#5F8FA8" opacity="0.55" /><g filter="url(#lo-dis2)">{nara_hus}</g></g>

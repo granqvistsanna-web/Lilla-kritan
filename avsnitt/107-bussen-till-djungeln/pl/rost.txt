@@ -1,0 +1,60 @@
+01-bussen-i-djungeln  [happy] Zobacz! Autobus dojechał do dżungli!
+02-hej-nallen  [warm] A tu jest miś! Cześć, misiu!
+03-vem-bor-i-djungeln  [curious] Kto mieszka w dżungli?
+04-nu-aker-vi  [cheerful] Jedziemy!
+05-vem-ar-det  [curious] Oj! A kto to?
+06-en-groda  [happy] Żabka!
+07-grodan-hoppar  [surprised] Och, jak wysoko skacze żabka!
+08-nallen-hoppar  [laughs] A miś aż podskoczył!
+09-hej-da-grodan  [happy] Pa, pa, żabko!
+10-nu-aker-vi-2  [cheerful] Jedziemy dalej!
+11-en-svans-vem-ar-det  [curious] Hmm… ogonek! A kto to?
+12-en-apa  [happy] Małpka!
+13-apan-gungar  [warm] Małpka huśta się na lianie.
+14-nallen-gungar-med  [laughs] Miś też się huśta!
+15-hej-da-apan  [happy] Pa, pa, małpko!
+16-nu-aker-vi-3  [cheerful] Autobus znowu rusza!
+33-dar-ar-floden  [happy] Patrz! Rzeka!
+34-en-arm-vem-ar-det  [curious] Oj, jaka długa łapka! A kto to?
+35-en-sengangare  [happy] Leniwiec!
+36-sengangaren-vinkar  [warm] Leniwiec macha… bardzo, bardzo powoli.
+37-nallen-vinkar-sakta  [chuckles] A miś mu odmachuje… bardzo, bardzo powoli!
+38-hej-da-sengangaren  [happy] Pa, pa, leniwcu!
+39-nu-aker-vi-5  [cheerful] Jedziemy jeszcze kawałek!
+17-bussen-tar-paus  [warm] Teraz autobus robi przerwę.
+18-vill-du-fika  [curious] Napijesz się czegoś, misiu? A potem zobaczymy, co jeszcze jest w dżungli!
+19-ja-vad-kul  [happy] O tak, ale fajnie!
+30-nallen-dricker-varm-mjolk  [warm] Mmm! Miś pije ciepłe mleczko.
+20-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+21-vad-blir-det  [curious] Hmm… co to będzie?
+22-ett-regnmoln  [happy] Deszczowa chmurka!
+23-regnet-ar-varmt  [warm] W dżungli deszczyk jest ciepły.
+24-vad-blir-det-nu  [curious] A teraz? Co to będzie?
+25-en-banan  [happy] Banan!
+26-bananerna-vaxer  [warm] Banany rosną bardzo wysoko.
+27-och-vad-blir-det-nu  [curious] I jeszcze jeden rysunek! Co to będzie?
+28-ett-stort-blad  [happy] Duży liść!
+29-har-sitter-grodan  [warm] Tu lubi siedzieć żabka.
+31-tack-kritan  [warm] Dziękujemy, kredko!
+32-nu-aker-vi-4  [cheerful] Koniec przerwy! Jedziemy!
+40-nu-regnar-det  [happy] Zobacz! Pada deszczyk!
+41-en-fjader-vem-ar-det  [curious] Czerwone piórko! A kto to?
+42-en-papegoja  [happy] Papuga!
+43-papegojan-tutar  [surprised] Ojej! Papuga trąbi jak autobus!
+44-nallen-skrattar  [laughs] Ale miś się śmieje!
+45-hej-da-papegojan  [happy] Pa, pa, papugo!
+46-nu-aker-vi-6  [cheerful] Już prawie jesteśmy!
+47-vad-mycket-vi-sett  [happy] Ale dużo widzieliśmy!
+48-grodan  [happy] Żabka.
+49-apan  [happy] Małpka.
+50-sengangaren  [happy] Leniwiec.
+51-papegojan  [happy] Papuga.
+52-regnet  [warm] Deszczyk.
+53-bananerna  [warm] Banany.
+54-och-bladet  [warm] I duży liść.
+55-framme  [happy] Jesteśmy na miejscu, przy wysokiej palmie!
+56-tack-bussen  [warm] Dziękujemy, autobusie!
+57-vilken-fin-resa  [happy] Och, jaka fajna wycieczka!
+58-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+59-hej-da-djungeln  [happy] Pa, pa, dżunglo!
+60-hej-da-nallen  [happy] Pa, pa, misiu! Do zobaczenia!

@@ -206,7 +206,7 @@ impl SlutBrasilia {
             {self.kapybaran(t, k, self.x[3], ctx)}
             {kiosken("br-slutkiosk", (t - 9.6).clamp(0., 5.99), hx, hy, KIOSK_M * hm, false, ctx)}{self.sak_ord(4, t, k, 0.082, BROD_LITEN.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| fframes::svgr!(<g><ellipse cx="0" cy={-0.02 * hp} rx={0.78 * hp} ry={0.13 * hp} fill="#5FA9D6" /><ellipse cx="0" cy={-0.06 * hp} rx={0.72 * hp} ry={0.1 * hp} fill="#FFFDF6" /><g transform={format!("translate(0 {:.2})", -0.05 * hp)}>{b0(BROD_LITEN, hp)}</g></g>))}
             {gras}{self.sak_ord(5, t, k, 0.115, BOLL_LITEN.1, 0.4, 0., |hp| b0(BOLL_LITEN, hp))}
-            {self.sak(t, k, PALM2, 4.33, -0.5, 0.33, false, ctx)}{self.sak(t, k, PALM, 5.22, -0.36, 0.44, false, ctx)}</g>)
+            {self.sak(t, k, PALM2, 4.33, -0.5, 0.33, false, ctx)}</g>)
     }
     /// framme: låga träd vid katedralen, och i hejdå-bilden tukanen i sitt träd och kapybaran med fåglarna
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

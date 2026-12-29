@@ -55,3 +55,8 @@
 55-bokstaven-b  [warm] Bokstaven B.
 56-hej-da-algen  [warm] Hej då, älgen!
 57-hej-da-b  [happy] Hej då, B!
+58-vart-ska-algen  [curious] Vart ska älgen?
+59-vad-ar-det-som-brummar  [curious] Vad är det som brummar?
+60-en-tippbil  [happy] En tippbil!
+61-vilken-fin-hatt-algen  [happy] Vilken fin hatt, älgen!
+62-filten-ar-ju-hemma  [thoughtful] Filten är ju hemma.

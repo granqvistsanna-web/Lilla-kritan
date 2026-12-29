@@ -3,17 +3,17 @@ stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
 rendering 1080 frames
 stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
-frames 108/1080 (10%) 3.5s
 stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
+frames 108/1080 (10%) 2.4s
 stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
-frames 216/1080 (20%) 5.8s
-frames 324/1080 (30%) 6.8s
-frames 432/1080 (40%) 7.7s
-frames 540/1080 (50%) 8.8s
-frames 648/1080 (60%) 10.3s
-frames 756/1080 (70%) 11.9s
-frames 864/1080 (80%) 13.9s
-frames 972/1080 (90%) 16.1s
-frames 1080/1080 (100%) 17.4s
-wrote film/helsingfors-domkyrkan-snabb.mp4 in 18.4s
-film/helsingfors-domkyrkan-snabb.mp4 frames 0..1080 (0.00s..36.00s) 960x540 in 18.4s
+frames 216/1080 (20%) 4.5s
+frames 324/1080 (30%) 6.4s
+frames 432/1080 (40%) 10.1s
+frames 540/1080 (50%) 13.8s
+frames 648/1080 (60%) 15.8s
+frames 756/1080 (70%) 19.5s
+frames 864/1080 (80%) 22.1s
+frames 972/1080 (90%) 24.7s
+frames 1080/1080 (100%) 28.3s
+wrote film/helsingfors-domkyrkan-snabb.mp4 in 31.9s
+film/helsingfors-domkyrkan-snabb.mp4 frames 0..1080 (0.00s..36.00s) 960x540 in 31.9s

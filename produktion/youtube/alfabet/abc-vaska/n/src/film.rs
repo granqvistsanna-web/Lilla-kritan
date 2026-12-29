@@ -3,10 +3,12 @@
 use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
+// Greppet ligger i sakens kant, så att armen syns hela vägen från kroppen och bara klöven ligger på saken. Längre in tonas armen ut mitt på saken
+// och ser ut att gå igenom den (Sanna 2026-12-29: "arm goes through item")
 const NAPP: SakTal = sak("napp.png", 460., 351., (368., 193.), (368., 193.), 0.42, None, &[]);
-const DUK: SakTal = sak("nasduk.png", 556., 560., (411., 190.), (411., 190.), 0.5, None, &[]);
-const LAMPA: SakTal = sak("ficklampa.png", 640., 415., (499., 270.), (499., 270.), 0.48, None, &[]);
-const NOSH: SakTal = sak("noshorning.png", 586., 700., (469., 434.), (469., 434.), 0.42, None, &[]);
+const DUK: SakTal = sak("nasduk.png", 556., 560., (525., 330.), (525., 330.), 0.5, None, &[]);
+const LAMPA: SakTal = sak("ficklampa.png", 640., 415., (520., 305.), (520., 305.), 0.48, None, &[]);
+const NOSH: SakTal = sak("noshorning.png", 586., 700., (500., 655.), (500., 655.), 0.42, None, &[]);
 const SKAL: SakTal = sak("nudlar.png", 696., 700., (585., 546.), (585., 546.), 0.44, None, &[]);
 
 const SLAG: &[Slag] = &[
@@ -92,9 +94,9 @@ const FILM: Film = Film {
     plagg: [332.7, 59.4, 512.5, 291.1], plagg_under: true,
     ting: [
         Ting { bild: "napp", wh: [460., 351.], ord: "napp", tal: &NAPP, v: 0., ut: 1., hand: [910., 536.], slapp: [892., 528.] },
-        Ting { bild: "nasduk", wh: [556., 560.], ord: "näsduk", tal: &DUK, v: 0., ut: -1., hand: [866., 570.], slapp: [852., 569.] },
-        Ting { bild: "ficklampa", wh: [640., 415.], ord: "ficklampa", tal: &LAMPA, v: 12., ut: 1., hand: [893., 502.], slapp: [840., 430.] },
-        Ting { bild: "noshorning", wh: [586., 700.], ord: "noshörning", tal: &NOSH, v: -4., ut: 1., hand: [884., 530.], slapp: [865., 523.] },
+        Ting { bild: "nasduk", wh: [556., 560.], ord: "näsduk", tal: &DUK, v: 0., ut: -1., hand: [818., 510.], slapp: [804., 510.] },
+        Ting { bild: "ficklampa", wh: [640., 415.], ord: "ficklampa", tal: &LAMPA, v: 12., ut: 1., hand: [888., 486.], slapp: [835., 414.] },
+        Ting { bild: "noshorning", wh: [586., 700.], ord: "noshörning", tal: &NOSH, v: -4., ut: 1., hand: [867., 452.], slapp: [848., 445.] },
         Ting { bild: "nudlar", wh: [696., 700.], ord: "nudlar", tal: &SKAL, v: 0., ut: 1., hand: [870., 468.], slapp: [846., 459.] },
     ],
     slag: SLAG,

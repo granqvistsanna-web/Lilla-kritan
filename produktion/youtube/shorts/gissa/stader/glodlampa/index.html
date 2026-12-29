@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – glodlampa</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, oval, ruta, klamp, mjukt, ROST, effekt } from '../stad.js';
+// "Tänd!" – "Släck!" – "Och tänd igen!": Malin säger det och lampan följer 0,1 s efter ordet. Skenet tonas på 0,4 s.
+const SKEDEN = [[0.75, 2.6 + 0.75], [5.55, 99]];   // [tänds, släcks]
+const niva = u => SKEDEN.reduce((s, [a, b]) => Math.max(s, mjukt((u - a) / 0.4) * (1 - mjukt((u - b) / 0.4))), 0);
+const TRAD = linje([[430, 914], [438, 800], [425, 680], [395, 580], [350, 512], [316, 530], [330, 592], [410, 636], [480, 600], [524, 510], [490, 440], [452, 505], [482, 598], [548, 625], [620, 595], [656, 520], [622, 478], [575, 570], [545, 690], [535, 790], [546, 914]]);
+stad('glodlampa', {
+  fil: 'assets/rekvisita/stader-mix/cut/glodlampa.png', w: 971, h: 1308, hojd: 590,
+  former: {
+    sockel: kurva([[320, 922], [308, 965], [322, 1012], [304, 1060], [326, 1100], [322, 1150], [400, 1170], [486, 1174], [580, 1170], [650, 1150], [650, 1100], [670, 1060], [650, 1012], [668, 965], [652, 922], [486, 926]]),
+    spets: kurva([[390, 1172], [430, 1215], [488, 1232], [550, 1215], [596, 1172], [490, 1176]]),
+    kupa: kurva([[330, 914], [300, 868], [210, 805], [110, 680], [72, 500], [108, 320], [225, 160], [400, 82], [486, 74], [600, 88], [755, 168], [865, 320], [902, 490], [865, 680], [765, 805], [675, 868], [648, 914], [488, 922]]),
+  },
+  g: ({ kontur, fyll, drag }) => {
+    let ljus = [], stralar;
+    return {
+      rost: 1, svar: 'En glödlampa!', fragaFore: 'kupa', ton: 0.66,
+      streck: [kontur('spets', 0.4, '#4E4E50'), fyll('gra1', 'spets', '#6C6C6E', 0.3), kontur('sockel', 1.1, '#5B5B5E'), fyll('gra2', 'sockel', '#97979A', 1.0), drag('gang', 'M325 1012 L650 1006 M328 1100 L650 1084', '#5B5B5E', 14, 0.6),
+        kontur('kupa', 2.0, '#A99B80'), fyll('graddvit', 'kupa', '#EBE1CB', 2.6), drag('trad', TRAD, '#BE4A1C', 15, 1.9)],
+      liv: {
+        sek: 8.0,
+        lager: ({ bak, inne, el }) => {
+          document.querySelector('defs').insertAdjacentHTML('beforeend', `<radialGradient id="glod"><stop stop-color="#FFF3B0"/><stop offset=".6" stop-color="#FFDC5E"/><stop offset="1" stop-color="#FBC63C"/></radialGradient>
+            <radialGradient id="sken"><stop offset=".45" stop-color="#FFD452" stop-opacity=".75"/><stop offset="1" stop-color="#FFDF80" stop-opacity="0"/></radialGradient>`);
+          const kupa = kurva([[330, 914], [300, 868], [210, 805], [110, 680], [72, 500], [108, 320], [225, 160], [400, 82], [486, 74], [600, 88], [755, 168], [865, 320], [902, 490], [865, 680], [765, 805], [675, 868], [648, 914], [488, 922]]);
+          const I = el('g', {}, inne); el('path', { d: kupa, fill: 'url(#glod)', opacity: 0.86 }, I);
+          el('path', { d: TRAD, fill: 'none', stroke: '#FF9A2E', 'stroke-width': 26, 'stroke-linecap': 'round' }, I); el('path', { d: TRAD, fill: 'none', stroke: '#FFFBE6', 'stroke-width': 12, 'stroke-linecap': 'round' }, I);
+          ljus = [I, el('circle', { cx: 486, cy: 490, r: 760, fill: 'url(#sken)' }, bak)];
+          stralar = [...Array(9)].map((_, i) => { const a = (-90 + (i - 4) * 27) * Math.PI / 180;
+            return [el('path', { fill: 'none', stroke: '#F2B632', 'stroke-width': 26, 'stroke-linecap': 'round', filter: 'url(#vax)' }, bak), Math.cos(a), Math.sin(a), i]; });
+        },
+        rita: u => {
+          const n = niva(u); for (const e of ljus) e.setAttribute('opacity', n.toFixed(3));
+          for (const [p, c, s, i] of stralar) {   // kritstrålar växer ut runt kupan
+            const a = 500, b = a + 18 + (i % 2 ? 80 : 125) * n * (1 + 0.06 * Math.sin(u * 3 + i));
+            p.setAttribute('d', `M${(486 + a * c).toFixed(1)} ${(490 + a * s).toFixed(1)} L${(486 + b * c).toFixed(1)} ${(490 + b * s).toFixed(1)}`); p.setAttribute('opacity', n.toFixed(3));
+          }
+        },
+        klipp: [[0.1, ROST + 'glodlampa-tand.m4a', { vol: 2.5, tal: 'Tänd!' }], [0.75, effekt('lampa-klick', 2)], [2.55, ROST + 'glodlampa-slack.m4a', { vol: 2.5, tal: 'Släck!' }], [3.35, effekt('lampa-klick', 2)],
+          [4.5, ROST + 'glodlampa-tand-igen.m4a', { vol: 2.5, tal: 'Och tänd igen!' }], [5.55, effekt('lampa-klick', 2)], [5.7, effekt('tindra', 4), { vol: 0.7 }]],
+      },
+    };
+  },
+});
+</script>
+</html>

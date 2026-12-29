@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – hogtalare</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, oval, ruta, klamp, mjukt, ROST, effekt } from '../stad.js';
+// Ringarna pumpar i takt med disco-funkig (98,35 BPM, första slaget 0,10 s) och högtalaren gungar med.
+const SLAG = 60 / 98.35, SEK = 7.4, STOR = [470, 818], LITEN = [468, 324];
+const igang = u => mjukt(u / 0.4) * (1 - mjukt((u - SEK + 0.6) / 0.6));
+const puls = u => { const f = ((u - 0.1) / SLAG % 1 + 1) % 1; return Math.exp(-4.5 * f) * klamp(f / 0.08) * igang(u); };
+stad('hogtalare', {
+  fil: 'assets/rekvisita/stader-mix/cut/hogtalare.png', w: 940, h: 1339,
+  former: {
+    lada: kurva([[470, 72], [700, 90], [815, 180], [852, 400], [868, 700], [862, 1000], [800, 1140], [640, 1190], [470, 1202], [300, 1190], [150, 1140], [85, 1000], [72, 700], [84, 400], [118, 190], [230, 92]]),
+    fot1: kurva([[190, 1160], [198, 1230], [225, 1264], [290, 1262], [318, 1225], [330, 1170]]), fot2: kurva([[610, 1170], [625, 1235], [655, 1264], [715, 1264], [745, 1230], [756, 1160]]),
+    liten: oval(...LITEN, 142), litenin: oval(...LITEN, 104), stor: oval(...STOR, 292), storin: oval(...STOR, 236), knopp1: oval(...LITEN, 30), knopp2: oval(...STOR, 68),
+  },
+  g: ({ kontur, fyll }) => {
+    let ringar, noter;
+    const K = '#5B2A86', G = '#B87A1C';
+    return {
+      rost: 3, svar: 'En högtalare!', fragaFore: 'stor', under: ['fot1', 'fot2', 'lada'],
+      streck: [kontur('fot1', 0.35, K), fyll('f1', 'fot1', '#8347AE', 0.3), kontur('fot2', 0.35, K), fyll('f2', 'fot2', '#8347AE', 0.3), kontur('lada', 1.9, K), fyll('lila', 'lada', '#9B63C4', 2.6),
+        kontur('liten', 0.7, G), fyll('gul1', 'liten', '#F6CB4E', 0.7), fyll('svart1', 'litenin', '#46384A', 0.5), fyll('prick1', 'knopp1', '#F6CB4E', 0.2),
+        kontur('stor', 1.1, G), fyll('gul2', 'stor', '#F6CB4E', 1.1), fyll('svart2', 'storin', '#46384A', 0.9), fyll('prick2', 'knopp2', '#F6CB4E', 0.3)],
+      liv: {
+        sek: SEK, egenMusik: true,
+        lager: ({ inne, fram, el }) => {
+          // ringarna är bilden själv, klippt till ringen, så att bara de sväller
+          ringar = [[...STOR, 293, 0.055], [...LITEN, 143, 0.075]].map(([cx, cy, r, m], i) => {
+            el('circle', { cx, cy, r }, el('clipPath', { id: 'ring' + i }, document.querySelector('defs')));
+            const G = el('g', {}, inne); el('image', { href: '/assets/rekvisita/stader-mix/cut/hogtalare.png', width: 940, height: 1339, 'clip-path': `url(#ring${i})` }, G);
+            return [G, cx, cy, m];
+          });
+          noter = [[-150, 640, '#E8743B', 0], [1050, 560, '#2F8FA3', 1.5], [-110, 420, '#D94F70', 3], [1090, 760, '#E0A21B', 4.4]].map(([x, y, farg, t0]) => {
+            const G = el('g', {}, fram);
+            el('path', { d: 'M0 0 L0 -130 Q45 -112 58 -62', fill: 'none', stroke: farg, 'stroke-width': 20, 'stroke-linecap': 'round' }, G);
+            el('ellipse', { cx: -24, cy: 4, rx: 36, ry: 27, fill: farg, transform: 'rotate(-18 -24 4)' }, G);
+            G.setAttribute('filter', 'url(#vax)');
+            return [G, x, y, t0];
+          });
+        },
+        rita: u => {
+          const p = puls(u);
+          for (const [G, cx, cy, m] of ringar) G.setAttribute('transform', `translate(${cx} ${cy}) scale(${(1 + m * p).toFixed(4)}) translate(${-cx} ${-cy})`);
+          for (const [G, x, y, t0] of noter) {   // noterna stiger lugnt och tonar bort
+            const k = (u - t0) / 2.8, syns = u > 0 && k > 0 && k < 1 ? mjukt(k / 0.2) * (1 - mjukt((k - 0.65) / 0.35)) : 0;
+            G.setAttribute('opacity', syns.toFixed(3)); G.setAttribute('transform', `translate(${(x + 26 * Math.sin(u * 2.4 + t0)).toFixed(1)} ${(y - 260 * k).toFixed(1)}) rotate(${(8 * Math.sin(u * 2.4 + t0)).toFixed(1)}) scale(1.25)`);
+          }
+        },
+        ror: u => ({ vrid: 2.4 * Math.sin(Math.PI * (u - 0.1) / SLAG) * igang(u), sy: 1 - 0.012 * puls(u), sx: 1 + 0.008 * puls(u) }),
+        klipp: [[0, 'assets/ljud/musik/disco-funkig.m4a', { vol: 1.0, langd: SEK, fade: 0.9 }], [1.32, ROST + 'hogtalare-saga.m4a', { vol: 2.5, tal: 'Högtalaren spelar musik!' }]],
+      },
+    };
+  },
+});
+</script>
+</html>

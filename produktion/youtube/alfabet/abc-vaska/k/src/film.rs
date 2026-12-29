@@ -103,7 +103,7 @@ const SLAG: &[Slag] = &[
     slag("g8", Sidan, 7.1, &[(2.6, "God morgon, älgen!")]),      // här klipps filmen i en mix
     // K:et i helbild och hej då
     slag("h1", Kort, 10.6, &[(0.3, "Bokstaven K."), (2.2, "Karta."), (3.4, "Korv."), (4.6, "Klocka."), (5.8, "Kudde."), (7.0, "Koja."), (8.6, "Alla börjar på K!")]),
-    slag("h2", Sidan, 5.8, &[(0.2, "Hej då, älgen!"), (2.8, "Hej då, K!")]),
+    slag("h2", Sidan, 6.6, &[(0.2, "Hej då, älgen!"), (2.8, "Hej då, K!")]),
 ];
 
 const FILM: Film = Film {

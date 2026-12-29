@@ -5,15 +5,15 @@ rendering 2424 frames
 stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
-frames 243/2424 (10%) 4.8s
-frames 485/2424 (20%) 7.1s
-frames 728/2424 (30%) 9.8s
-frames 970/2424 (40%) 12.6s
-frames 1212/2424 (50%) 14.9s
-frames 1455/2424 (60%) 17.1s
-frames 1697/2424 (70%) 20.4s
-frames 1940/2424 (80%) 23.6s
-frames 2182/2424 (90%) 25.9s
-frames 2424/2424 (100%) 28.2s
-wrote film/helsingfors-fika-helsingfors-snabb.mp4 in 28.9s
-film/helsingfors-fika-helsingfors-snabb.mp4 frames 0..2424 (0.00s..80.80s) 960x540 in 28.9s
+frames 243/2424 (10%) 13.1s
+frames 485/2424 (20%) 22.6s
+frames 728/2424 (30%) 36.1s
+frames 970/2424 (40%) 62.4s
+frames 1212/2424 (50%) 75.4s
+frames 1455/2424 (60%) 82.4s
+frames 1697/2424 (70%) 90.0s
+frames 1940/2424 (80%) 96.4s
+frames 2182/2424 (90%) 102.8s
+frames 2424/2424 (100%) 109.0s
+wrote film/helsingfors-fika-helsingfors-snabb.mp4 in 112.3s
+film/helsingfors-fika-helsingfors-snabb.mp4 frames 0..2424 (0.00s..80.80s) 960x540 in 112.3s

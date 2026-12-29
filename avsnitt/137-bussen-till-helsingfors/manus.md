@@ -4,6 +4,10 @@ Stadsresa i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-re
 
 ## LÄGE 2026-12-29
 
+**29/12, Sannas två anteckningar rättade, ny förhandsvisning uppe:**
+- *"a bit more contrast overall"*: mellantonerna är djupare i resans egna bilder (hus, kyrka, klippor, vatten, himmel, träd). Allt styrs av `KONTRAST`, `KLIPPOR`, `HIMMEL` och `HAV` i `produktion/kritans-resa/stopp/klipp-helsingfors.py`. Originalen i `lager/` är orörda, och djuren, fikasakerna och det serien delar är som förut.
+- *"polish eye placement of utter"*: ögat sitter lägre och lite längre bak, precis ovanför den ljusa nosen (`oga` i `dockor/bygg.py`). Ljudet är identiskt med förra filmen.
+
 **Förhandsvisning med Malins röst, 5 min 5 s, ligger under Att granska sedan 29/12** (`film/avsnitt-137-forhandsvisning.mp4`, halv storlek). Helsingfors med Malins röst och den nya melodin (Stockholms). Nya bilder: bastun och bryggan i fikapausen och återblicken (Sanna har sett stillbilderna, inte filmen). Också nytt och inte sett: staden syns bakom vattnet i återblicken och vid slutet, och huset i första bilden har vanliga fönster i stället för bakverk utan försäljare. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: bastun (33, 34, 54) i stället för björken; bryggan är kvar men ritas om. `rost-*.txt` är redan ändrade (1992 tecken) och gäller före äldre text i manuset, `langder.py` och koden.

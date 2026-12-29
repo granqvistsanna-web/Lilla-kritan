@@ -35,22 +35,22 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | Del | Bild | Malin |
 |---|---|---|
 | **Öppning** `a1` | Väskan står stängd och nallen sitter bredvid. Älgen springer in från höger i pannlampa och bromsar. Efter Malins hej: ett litet skutt, en stor vink och ett eget *hej* (29/12) | [happy] Hej, älgen! · [happy] Älgen ska sova i skogen! |
-| `a2` | Älgen svarar: lampan blinkar två gånger, älgen nickar, *ooo*. Locket fälls upp, älgen tittar ner i väskan, *aha!*, och nickar (29/12) | [happy] Då måste vi packa väskan! (Sanna 29/12, ersätter *Väskan är tom.*, inte inspelad) |
+| `a2` | Älgen svarar: lampan blinkar två gånger, älgen nickar, *ooo*. Locket fälls upp, älgen tittar ner i väskan, *aha!*, och nickar (29/12) | [happy] Då måste vi packa väskan! (Sanna 29/12, ersätter *Väskan är tom.*, inspelad) |
 | `a3` | Ren ljusgul bild. Kritan ritar ett stort K. Det fylls i, får ögon och säger sin ton. Märket flyger upp i hörnet | [warm] Kritan ritar en bokstav. · [happy] Bokstaven Kå! |
 | `a4` | Älgen tittar upp på K:et och nickar: *aha* | [warm] Bara saker på Kå får följa med. |
 | **1 Kartan** `1a`–`1b` | *Klick*, lampan tänds. Älgen springer ut åt höger. Ljuskäglan sveper över väggen, papper prasslar, något välter | [curious] Vad letar älgen efter? |
 | `1c`–`1x` | Älgen kommer in med näsan i kartan, går **rakt förbi väskan** och ut på andra sidan. Tom bild. Hornen tittar fram i kanten. Älgen vänder kartan rätt och kommer tillbaka, lite generad | [surprised] Oj! Älgen går åt fel håll. |
 | `1d`–`1i` | Slingan: närbild, frågan, ja, kastet, väskan uppifrån, glatt hopp | [happy] En karta! · [curious] Börjar karta på Kå? · [happy] Ja! Karta börjar på Kå. · [warm] Kartan ligger i väskan. |
 | **2 Korven** `2a`–`2d` | Ut åt vänster. En låda dras ut, det klirrar. In med korven | [curious] Vad hämtar älgen nu? · [happy] En korv! |
-| `2x` | Halvnära. *Kurr!* Älgen stelnar till och tittar åt båda håll. *Kurr!* igen, magen skakar. Älgen tittar ner på magen, fnissar, ser längtansfullt på korven och tar ner den framför magen. Magen svarar *kurr*, älgen nickar | [curious] Vad låter så? · [happy] Det är älgens mage! · **[curious] Är älgen hungrig?** (inte inspelad) |
+| `2x` | Halvnära. *Kurr!* Älgen stelnar till och tittar åt båda håll. *Kurr!* igen, magen skakar. Älgen tittar ner på magen, fnissar, ser längtansfullt på korven och tar ner den framför magen. Magen svarar *kurr*, älgen nickar | [curious] Vad låter så? · [happy] Det är älgens mage! · **[curious] Är älgen hungrig?** (inspelad 29/12) |
 | `2y` | Närbild. Älgen äter upp korven i tre tuggor, den blir kortare för varje. *Mums!* (Sanna 29/12: *"älgen kanske får äta en korv om den är hungrig, och lägga ner en till korv till väskan"*) | |
-| `2z` | Älgen ser på väskan: *oj*, ingen korv där. Ut åt vänster, lådan dras ut, och in med en till | **[happy] En korv till!** (inte inspelad) |
+| `2z` | Älgen ser på väskan: *oj*, ingen korv där. Ut åt vänster, lådan dras ut, och in med en till | **[happy] En korv till!** (inspelad 29/12) |
 | `2e`–`2i` | Älgen visar korven för K:et, som svarar själv. Frågan är struken sedan 29/12 (17 *Börjar korv på Kå?* används inte). Kastet, väskan uppifrån, glad dans | [happy] Ja! Korv börjar också på Kå. · [warm] Korven ligger i väskan. |
 | **3 Tältet** `3a`–`3c` | Ut åt höger. Det prasslar länge. In med en liten rund påse | [curious] Vad är det som prasslar? |
 | `3x` | Älgen ställer påsen på golvet och backar. Påsen vickar. Paus. **BOING**, tältet slår upp sig, nästan lika stort som älgen. Älgen skuttar till med stora ögon | [surprised] Oj! Vad stort det blev! |
 | `3d`–`3f` | Närbild på tältet med älgen i kanten. Frågan, K:et skakar på sig. Närbild: älgen är tveksam och skakar på huvudet | [happy] Ett tält! · [curious] Börjar tält på Kå? · [thoughtful] Nej. Tält börjar på Te. |
 | `3g` | Älgen tittar på tältet och på väskan, lite ledsen, och skjuter tältet framför sig ut åt höger. Älgen kommer tillbaka och rycker på sig | [warm] Tältet får stanna hemma. |
-| **Nallen** `4q`, `x1`, `x2` | Nallen är borta. Närbild på väskan: två öron över kanten. Nallen kommer fram, hoppar upp i famnen, får en kram och sätter sig på golvet igen (29/12) | **[curious] Vem gömmer sig i väskan?** · **[happy] Nallen!** (inte inspelade) |
+| **Nallen** `4q`, `x1`, `x2` | Nallen är borta. Närbild på väskan: två öron över kanten. Nallen kommer fram, hoppar upp i famnen, får en kram och sätter sig på golvet igen (29/12) | **[curious] Vem gömmer sig i väskan?** · **[happy] Nallen!** (inspelade 29/12) |
 | **4 Klockan** | *Vad fattas här?* och siluettens närbild är strukna sedan 29/12 (ljudet är gissningen) | |
 | `4a`–`4b` | Ut åt vänster. Det blir **tyst**. Sedan **RIIING!** K:et hoppar till, väskan skakar. Efter frågan ringer det en gång till medan barnet gissar | [surprised] Nämen! Vad var det? |
 | `4c`–`4x` | In med klockan. Den ringer så att hela älgen skakar. Älgen trycker den mot magen, och den tystnar. Älgen pustar ut | [warm] Nu är den tyst. |
@@ -66,7 +66,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | **Skogen** `g1`–`g2` | Kväll, en gran, en stubbe. Älgen och väskan kommer in från vänster. Älgen ser sig om åt båda håll: inget att sova i | [happy] Framme! · [curious] Men var ska älgen sova? · [warm] Tältet är ju hemma. |
 | `g3`–`g4` | Kritan ritar kojan: bågen, öppningen, löven sist (frågan på löven). Kojan fylls i, K:et svarar ja | [warm] Kritan ritar något på Kå. · [thoughtful] Hmm. · [curious] Vad blir det? · [happy] En koja! · [warm] Koja börjar på Kå. · [happy] Tack, kritan! |
 | `g5`–`g6` | Locket fälls upp. Kartan, korven och klockan hoppar ur väskan och ställer sig vid stubben, en i taget. Kudden far i en båge och landar framför kojan, *poff* | [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Och en kudde! |
-| `g7`, `n1` | Älgen hoppar upp på kudden med nallen i famnen, sätter sig, blundar och lägger sig på sidan. *Klick*, lampan släcks. Rakt klipp till natt: lila himmel, måne. Älgen andas, en liten snarkning, K:et blundar | [softly] God natt, älgen. · **[softly] God natt, nallen.** (inte inspelad) |
+| `g7`, `n1` | Älgen hoppar upp på kudden med nallen i famnen, sätter sig, blundar och lägger sig på sidan. *Klick*, lampan släcks. Rakt klipp till natt: lila himmel, måne. Älgen andas, en liten snarkning, K:et blundar | [softly] God natt, älgen. · **[softly] God natt, nallen.** (inspelad 29/12) |
 | `g8` | Rakt klipp till morgon. **RIIING!** Klockan skuttar på stubben. Älgen sätter sig upp med stora ögon och blir glad. *Kurr!* säger magen, älgen tittar på korven och fnissar | [happy] God morgon, älgen! |
 | **K:et i helbild** `h1` | Ren ljusgul bild, K:et stort i mitten. De fem sakerna poppar fram runt det med ordet under | [warm] Bokstaven Kå. · [happy] Karta. · [happy] Korv. · [happy] Klocka. · [happy] Kudde. · [happy] Koja. · [happy] Alla börjar på Kå! |
 | **Hej då** `h2` | Morgon i skogen. Älgen sitter på kudden framför kojan med nallen, vinkar och svarar med samma *hej* som i början. K:et säger `x-hejda` | [warm] Hej då, älgen! · [happy] Hej då, Kå! |

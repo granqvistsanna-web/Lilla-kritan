@@ -12,8 +12,8 @@ from pathlib import Path
 HAR = Path(__file__).resolve().parents[1]
 ROT = HAR.parents[3]
 b = sys.argv[1]
-manus = HAR.parent / ("packa-k" if b == "k" else f"abc-vaska-{b}") / "rost.txt"
-mapp = ROT / f"assets/ljud/roster/alfabet/abc-vaska-{b}"
+manus = HAR.parent / (f"packa-{b}" if b in "bk" else f"abc-vaska-{b}") / "rost.txt"
+mapp = ROT / f"assets/ljud/roster/alfabet/{'packa' if b == 'b' else 'abc-vaska'}-{b}"
 ordl = lambda s: [w for w in (re.sub(r"[^\wåäöÅÄÖ]", "", x) for x in s.split()) if w]
 rader = [(l.split()[0], ordl(re.sub(r"^\S+\s+(\[[^\]]*\]\s*)?", "", l.strip()))) for l in manus.read_text().splitlines() if l.strip()]
 
@@ -35,7 +35,7 @@ for sid, t0, d, text in slag:
         k = next((i for i in range(nasta, len(rader)) if lika(ordl(x), rader[i][1])), None)
         if k is None: k = next((i for i in range(len(rader)) if lika(ordl(x), rader[i][1])), None)
         if k is None: sys.exit(f"{sid}: ingen rad i rost.txt för {x!r}")
-        if k >= nasta: nasta = k + 1
+        if nasta <= k < nasta + 12: nasta = k + 1      # en replik som lagts till sist i rost.txt (B) flyttar inte fram listan
         anv.add(k)
         rep.append((sid, t0, d, s, x, rader[k][0], langd(rader[k][0])))
 fel = 0
@@ -49,7 +49,7 @@ for n, (sid, t0, d, s, x, i, l) in enumerate(rep):
 print(f"\n{len(rep)} repliker i filmen, {len(anv)} av {len(rader)} rader använda, {fel} att rätta, filmen {t:.1f} s")
 for k, (i, _) in enumerate(rader):
     if k not in anv: print("  används inte:", i)
-print("\nconst ROST: &[&str] = &[" + ", ".join(f'"{r[5]}"' for r in rep) + "];")
+print("\nconst ROST: &[&str] = &[" + ", ".join(f'"{r[5] if r[6] else ""}"' for r in rep) + "];")
 
 # älgens stämningsljud (verktyg/algljud.json): där ansiktet visar känslan i alla filmer, minst 0,3 s från Malins röst, annars inget
 import json

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – kok</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, oval, ruta, klamp, mjukt, ROST, effekt } from '../stad.js';
+// Grytan kokar: ånga stiger och locket (egen bild) hoppar lite. Locket lyfter aldrig helt, så grytan syns alltid stängd eller på glänt.
+const SEK = 6.2, HOPP = [0.5, 1.15, 1.6, 2.5, 3.1, 3.5, 4.4, 5.0];   // när locket hoppar
+const igang = u => mjukt(u / 0.6) * (1 - mjukt((u - SEK + 0.8) / 0.8));
+stad('kok', {
+  fil: 'produktion/youtube/shorts/gissa/stader/bilder/kok-bas.png', w: 1181, h: 1054, hojd: 530,
+  former: {
+    skap: ruta(101, 400, 1092, 990, 50), bank: ruta(60, 350, 1121, 419, 22), ugn: ruta(150, 540, 613, 935, 60), glas: ruta(212, 648, 547, 870, 55), lucka: ruta(662, 466, 1035, 935, 35),
+    gryta: kurva([[208, 175], [204, 240], [220, 315], [270, 344], [380, 346], [500, 344], [545, 315], [556, 240], [552, 175], [380, 182]]),
+    lock: kurva([[202, 158], [260, 118], [380, 95], [500, 118], [558, 158], [552, 176], [380, 184], [208, 176]]),
+  },
+  g: ({ kontur, fyll, drag, R }) => {
+    let lock, anga;
+    const M = '#4E8571', G = '#B87A1C', Rm = '#7E2B27', RD = '#C4524A';
+    const hopp = u => HOPP.reduce((s, t, i) => { const k = (u - t) / 0.3; return k > 0 && k < 1 ? [Math.sin(Math.PI * k) * (i % 2 ? 9 : 14), Math.sin(Math.PI * k) * (i % 2 ? -1.6 : 2)] : s; }, [0, 0]);
+    return {
+      rost: 4, svar: 'Ett kök!', fragaFore: 'handtag', under: ['skap', 'bank'],
+      streck: [kontur('skap', 1.5, M), fyll('mint', 'skap', '#9AD3B7', 1.7), kontur('bank', 0.8, '#A98A5C'), fyll('graddvit', 'bank', '#F2E4C6', 0.5),
+        kontur('lucka', 0.7, M), kontur('ugn', 0.7, M), kontur('glas', 0.5, '#27332C'), fyll('morkt', 'glas', '#435046', 0.5),
+        drag('ugnshandtag', linje([[242, 597], [380, 594], [515, 594]]), '#F0BE4A', 32, 0.3), drag('rattar', 'M252 483 L262 483 M492 482 L502 482', '#F0BE4A', 66, 0.35), drag('knapp', 'M712 700 L718 700', '#F0BE4A', 46, 0.1),
+        drag('kran', linje([[822, 232], [826, 195], [858, 158], [900, 158], [930, 195], [938, 260], [938, 330]]), '#9B9DA2', 44, 0.8), drag('kranfot', linje([[902, 328], [970, 328]]), '#85878D', 32, 0.2),
+        drag('handtag', 'M160 190 L212 206 M600 188 L548 206', RD, 34, 0.5), kontur('gryta', 0.9, Rm), fyll('rod', 'gryta', RD, 0.8), kontur('lock', 0.7, Rm), fyll('rod2', 'lock', '#CF6157', 0.5), drag('knopp', 'M366 77 L394 77', RD, 40, 0.2)],
+      liv: {
+        sek: SEK,
+        lager: ({ inne, fram, el }) => {
+          el('ellipse', { cx: 380, cy: 176, rx: 168, ry: 15, fill: '#5A201D' }, inne);   // grytans öppning, syns bara på glänt
+          lock = el('g', {}, inne); el('image', { href: '/produktion/youtube/shorts/gissa/stader/bilder/kok-lock.png', width: 1181, height: 1054, 'clip-path': 'url(#koksiluett)' }, lock);
+          fetch('/produktion/youtube/shorts/gissa/stader/bilder/kok.json').then(r => r.json()).then(K => el('path', { d: K.d }, el('clipPath', { id: 'koksiluett' }, document.querySelector('defs'))));
+          anga = [[285, 0], [385, 0.75], [480, 1.5], [330, 2.25], [440, 2.9]].map(([x, t0]) => [el('path', { fill: 'none', stroke: '#8FA9B8', 'stroke-width': 30, 'stroke-linecap': 'round', filter: 'url(#vax)' }, fram), x, t0]);
+        },
+        rita: u => {
+          const [dy, v] = hopp(u); lock.setAttribute('transform', `translate(0 ${(-dy).toFixed(1)}) rotate(${v.toFixed(2)} 380 170)`);
+          for (const [p, x, t0] of anga) {
+            const w = u - 0.3 - t0, k = w / 3 % 1, syns = w > 0 ? mjukt(k / 0.25) * (1 - mjukt((k - 0.55) / 0.45)) * igang(u) : 0, y = 40 - 150 * k;
+            p.setAttribute('d', linje([0, 1, 2, 3, 4, 5].map(i => [x + (8 + 5 * i) * Math.sin(i * 1.15 + u * 2 + t0), y - i * 27 * (0.6 + 0.5 * k)])));
+            p.setAttribute('opacity', syns.toFixed(3));
+          }
+        },
+        klipp: [[0.15, effekt('blubb', 1), { vol: 1.3 }], [1.5, effekt('blubb', 2), { vol: 1.0 }], [3.0, effekt('blubb', 1), { vol: 1.2 }], [4.5, effekt('blubb', 2), { vol: 1.0 }],
+          [0.55, effekt('skrammel', 1), { vol: 0.25 }], [2.55, effekt('skrammel', 2), { vol: 0.25 }], [4.45, effekt('skrammel', 1), { vol: 0.22 }],
+          [1.1, ROST + 'kok-saga.m4a', { vol: 2.5, tal: 'Maten kokar i grytan.' }]],
+      },
+    };
+  },
+});
+</script>
+</html>

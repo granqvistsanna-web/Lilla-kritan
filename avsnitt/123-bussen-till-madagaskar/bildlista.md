@@ -19,12 +19,13 @@ Allt som hör till Madagaskar är nytt. Bilderna är gjorda i Flow, Nano Banana 
 | 18 | Nallen | armarna ut (`gungar`), klappar (`klappar`), huvudet på sned (hela nallen lutar i kod) | seriens klipp, inget nytt | |
 | 19 | Miniatyr | kameleonten i tre färger, nallen i bussfönstret | ny, görs när Sanna har sett djuren | ☐ |
 | 20 | Fikapausen | vaniljen: en ranka med blad, en gul blomma och fem bruna skidor | `kritans-resa-madagaskar-v2` 1 | v2, jämn båge och tydliga skidor (`lager/original/7-vanilj.jpeg`) |
-| 21 | Fikapausen | segelbåten: en kanot med utriggare och aprikosfärgat segel på en strimma vatten | `…-v2` 2 | v1 (`8-bat.jpeg`) |
+| 21 | Fikapausen, **ersatt av 27** | segelbåten med utriggare på en strimma vatten | `…-v2` 2 | v1 (`8-bat.jpeg`) |
 | 22 | Fikapausen | kakaofrukten med en öppning där bönorna syns, och en chokladkaka som poppar fram på ordet | `…-v2` 3 | v1 (`9-kakao.jpeg`) |
 | 23 | Lager | kameleontens nya träd: låg stam, krona och EN tjock, rak gren åt vänster. Stammen står på marken i bild och fötterna griper om grenen | `…-v2` 4 | v1, tjockare gren (`10-trad.jpeg`) |
 | 24 | Bakgrund | samma landskap, rikare: solnedgång med tunna moln, tre rader kullar, band i jorden och blomprickar. Ersätter 10 | `…-v2` 5 | v1, lugnare och närmast den gamla (`11-bakgrund.jpeg`) |
 | 25 | Lager | solfjäderspalmen, de rosa blommorna och blombusken, i stället för stenen. Flaskväxten på samma ark används inte, den ser ut som en vas | `…-v2` 6 | v1 (`12-vaxter.jpeg`) |
 | 26 | Lager | allén av baobabträd långt bort, i färg, i två grupper. Ersätter de bleka siluetterna i 14 | `…-v2` 7 | v1 (`13-fjarran.jpeg`) |
+| 27 | Fikapausen | segelbåten på nytt, **utan utriggare**: skrov, mast och randigt segel, så att kritans teckning blir tydlig (Sanna 29/12: *"improve drawing of boat, more clear"*). Samma bild som 21 i övrigt, gjord med 21 som referens | `…-v2` 8 | v1 (`lager/original/14-bat.jpeg`) |
 
 Sanna 2026-12-29: *"sten is very boring, change"*, *"träd har vi haft innan, finns inget mer unikt för platsen"*, *"polish assets and make video more stunning"*, *"place kameloint better on gren"*. Raderna 20–26 är gjorda samma dag, Nano Banana 2.1, 0 krediter, två varianter av varje.
 
@@ -102,6 +103,14 @@ Use the references only for the drawing technique: soft wax crayon and oil paste
 
 ```prompt
 Use the references only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape with a soft lighter sunny side and a soft darker side, subtle paper grain, plain white background. Draw one single object for a toddler picture book, large, filling most of the picture: a small traditional wooden fishing sailboat from Madagascar, an outrigger canoe, seen exactly from the side. One long, low, narrow canoe hull in warm honey brown wood with both ends rising to soft rounded points, a slightly darker brown band along the top edge. One straight thin wooden mast in the middle. On the mast one single big, simple, almost square sail that bulges softly with the wind, in warm apricot orange with one wide horizontal band in sunny golden yellow across the middle. Two short thin wooden poles reach out from the hull to one small, long, thin wooden float that lies in the water in front of the hull. The boat sits on one short, low strip of calm turquoise sea, only a little wider than the boat, with a softly wavy top edge, two lighter wave strokes and softly rounded ends. Large simple shapes, few details, clear and easy to recognise. NO outlines, no dark contour lines, no white rims, no white parts, no people, no fish, no flag, no birds, no sky, no faces, no text.
+```
+
+### Segelbåten utan utriggare (fikapausen, 29/12 kväll)
+
+Referens: `lager/original/8-bat.jpeg`. Nano Banana 2.1, 0 krediter, två varianter.
+
+```prompt
+Redraw the sailboat from the reference picture in exactly the same drawing technique, colours and size: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape, subtle paper grain, plain white background. Make it simpler and instantly readable as a sailboat for a toddler picture book, seen exactly from the side. Keep the long, low honey brown wooden canoe hull with both ends rising to soft rounded points and the slightly darker band along its top edge. Keep one straight wooden mast standing in the middle of the hull. Keep the one big, almost square sail in warm apricot orange with one wide sunny golden yellow band across the middle; the sail hangs from one short wooden yard at the top and its bottom edge ends clearly above the hull, so that a piece of the mast is visible between the sail and the hull. REMOVE the outrigger completely: no float in the water, no poles or sticks reaching out from the hull, no ropes, no oars, nothing in front of the hull. The hull is one clean, unbroken shape. Under the boat one short, low strip of calm turquoise sea, only a little wider than the hull, with a smooth, almost straight top edge, softly rounded ends and just three short lighter wave strokes; the water covers only the very bottom of the hull. Large simple shapes, few details, clean silhouette, the whole boat and the water completely inside the picture with white space all around. No people, no text, no border, no shadow on the background.
 ```
 
 ### Kakaofrukten och chokladkakan (fikapausen, 29/12)

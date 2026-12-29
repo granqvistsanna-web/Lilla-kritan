@@ -1,6 +1,6 @@
 # Läge: ABC väska T
 
-Uppdaterat 2026-12-29. **Förhandsvisningen `abc-vaska-t-rost-snabb-3.mp4` ligger under Att granska som `ABC-t4`** (4:46 med prenumerera-kortet). Sannas sex anteckningar från 29/12 är åtgärdade, se sist i filen. Det som står direkt här under är läget före dem.
+Uppdaterat 2026-12-29. **Förhandsvisningen `abc-vaska-t-rost-snabb-4.mp4` ligger under Att granska som `ABC-t4`** (4:46 med prenumerera-kortet). Sannas sex anteckningar från 29/12 är åtgärdade, se sist i filen. Det som står direkt här under är läget före dem.
 
 ## Klart
 - **Texten:** manus 3 med charmpasset, `rost.txt` (64 repliker, 1 726 tecken), `att-lasa.md`, `inspelning.md`.
@@ -37,9 +37,11 @@ Uppdaterat 2026-12-29. **Förhandsvisningen `abc-vaska-t-rost-snabb-3.mp4` ligge
 - **Tulpanen (0:45):** greppet flyttat från bladen till stjälkens bas, både i höjd hand (`1c`–`1g`) och framför magen (`1x`). Handläget mätt om med `motor/mat-hand.py`. Granskat i täta bilder, 6 per sekund.
 - **Älgen hälsar:** stor vink, litet skutt och `alg-hej-1` efter *"Hej, älgen!"*, stolt blick mot hatten och `alg-hihi-1` efter *"Vart ska älgen?"*, hej-ljudet igen i `h2`. Också ljud i `a4`, `4q` och `f1`. Inget ligger över Malins röst (mätt på tiderna).
 - **Gissningar (2:10):** fyra på fyra sätt: ärmen i kanten (`2y`, nytt slag), ljudet och röken (`4q`, `4b`), siluetten (`5q`) och ärmen ur väskan (`f1`). Struket: tre bokstavsfrågor eller påståenden och uppräkningen i `f1`, så längden är 4:39 utan kortet mot 4:42 förut. `4r` är borta.
-- **"Bak och fram" (3:00):** ändrat i `rost.txt`, `manus.md`, `att-lasa.md`, `inspelning.md` och scenen. **Väntar på omtagning:** rad 32, *"[warm] Men den är ju bak och fram!"* (34 tecken med tagg). Tills dess `""` i `ROST` och textremsa. När filen finns: skriv `"32-men-den-ar-ju-bak-och-fram"` i `ROST`.
+- **"Bak och fram" (3:00):** ändrat i `rost.txt`, `manus.md`, `att-lasa.md`, `inspelning.md` och scenen. Repliken är inspelad 29/12 kl. 14.19 (Sannas *"Ja, spela in"*): `tagning-7.mp3`, 90 tecken med grannreplikerna 31 och 33 som sammanhang, bara rad 32 används. Whisper hör *"Men den är ju bak och fram!"*, inga grannar och inget avklippt ord. Den gamla `32-men-den-ar-ju-bakfram.m4a` ligger kvar i röstmappen men används inte.
 - **Övergången (3:35):** regnbågsövergången in i kalaset, och den tomma stunden före kortad.
 - **Slutet (4:42):** kritiris och prenumerera-kortet. Kommandot, från `../abc-vaska/`: `bash ../../../../verktyg/rendera-plats.sh bash avslut.sh t <film.mp4> --mitt 660,610`.
 - **Motorn (delad):** `f1` får vara något annat än uppräkningen (`raknar()`). `jamfor.py`: 18 av 18 lika.
 
 **Inte gjort eller kontrollerat:** ingen människa har lyssnat, varken på rösten, älgljuden, tuffandet i gissningen eller mixen. Slutrendering i full upplösning är inte gjord. Inte committat.
+
+- 29/12 eftermiddag: hela filmen omrenderad med den nya repliken, `abc-vaska-t-rost-snabb-4.mp4` (4:46), `qa-film.sh` utan anmärkning, upplagd som `ABC-t4`. Inga tider ändrade. Den förra (textremsa) ligger i `film/aldre/`.

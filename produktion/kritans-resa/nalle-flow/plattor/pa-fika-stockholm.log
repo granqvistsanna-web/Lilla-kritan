@@ -1,20 +1,20 @@
 stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
-rendering 2555 frames
+stoppet före: djurets högerkant i fönstret vid start -1187 (ska vara < 0)
+rendering 2658 frames
 stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
-frames 256/2555 (10%) 3.9s
-frames 511/2555 (20%) 6.3s
-frames 767/2555 (30%) 9.2s
-frames 1022/2555 (40%) 11.3s
-frames 1278/2555 (50%) 13.8s
+stoppet före: djurets högerkant i fönstret vid start -1187 (ska vara < 0)
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 1533/2555 (60%) 16.1s
-frames 1789/2555 (70%) 18.6s
-frames 2044/2555 (80%) 20.8s
-frames 2300/2555 (90%) 23.2s
-frames 2555/2555 (100%) 25.5s
-wrote film/stockholm-fika-stockholm-snabb.mp4 in 26.0s
-film/stockholm-fika-stockholm-snabb.mp4 frames 0..2555 (0.00s..85.17s) 960x540 in 26.0s
+frames 266/2658 (10%) 13.5s
+frames 532/2658 (20%) 19.8s
+frames 798/2658 (30%) 24.4s
+frames 1064/2658 (40%) 32.6s
+frames 1329/2658 (50%) 42.4s
+frames 1595/2658 (60%) 65.9s
+frames 1861/2658 (70%) 82.7s
+frames 2127/2658 (80%) 93.9s
+frames 2393/2658 (90%) 101.0s
+frames 2658/2658 (100%) 108.8s
+wrote film/stockholm-fika-stockholm-snabb.mp4 in 112.3s
+film/stockholm-fika-stockholm-snabb.mp4 frames 0..2658 (0.00s..88.60s) 960x540 in 112.3s

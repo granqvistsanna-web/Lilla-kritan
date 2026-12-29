@@ -31,10 +31,10 @@ HORISONT = 630          # där kullarna börjar, i fönstrets 923 px
 # (29/12: vaniljen, båten och kakaofrukten i stället för stenen, trädet och grenen.) Strecken är mätta i urklippets egna px och skalas med bilden.
 DETALJER = {'vanilj': ['M 60 1090 C 300 860 700 600 1180 480', 'M 1640 480 C 2000 520 2400 700 2680 1000', 'M 150 260 C 150 450 170 650 210 820', 'M 500 100 C 680 180 860 290 990 410', 'M 840 650 C 790 850 700 1050 610 1230', 'M 2630 70 C 2480 200 2330 380 2230 550',
                        'M 1280 420 C 1300 340 1500 330 1530 420 C 1540 520 1440 600 1360 580 C 1290 560 1260 480 1280 420', 'M 1400 640 C 1380 900 1340 1200 1290 1440', 'M 1440 640 C 1440 900 1430 1200 1420 1480', 'M 1480 640 C 1510 900 1540 1200 1580 1460'],
-            'bat': ['M 300 950 C 700 1080 1900 1100 2480 900', 'M 1110 420 C 1350 400 1600 340 1850 250', 'M 1140 700 C 1400 680 1650 620 1890 540', 'M 1060 1050 L 850 1370', 'M 1840 1040 L 1640 1370', 'M 670 1400 C 1000 1380 1500 1380 1840 1400',
-                    'M 330 1150 C 500 1290 1900 1330 2250 1230', 'M 290 1330 C 400 1290 520 1340 640 1310', 'M 1750 1330 C 1900 1290 2050 1340 2300 1290'],
-            'kakao': ['M 300 1195 C 420 950 760 560 1095 450', 'M 1095 450 C 1080 700 800 1080 300 1195', 'M 580 830 C 580 750 720 750 720 830 C 720 910 580 910 580 830', 'M 780 650 C 780 570 920 570 920 650 C 920 730 780 730 780 650',
-                      'M 690 940 C 690 870 820 870 820 940 C 820 1010 690 1010 690 940', 'M 230 500 C 480 330 800 230 1150 260', 'M 420 1300 C 800 1250 1150 900 1290 500', 'M 160 280 C 450 250 800 150 1200 110']}
+            # båten (14-bat, utan utriggare): seglets två ränder, relingen och tre vågstreck. Vattnet är inte med i konturen, så kritan ritar en ren båt (Sanna 29/12)
+            'bat': ['M 1125 420 C 1380 400 1640 330 1860 250', 'M 1140 700 C 1400 680 1660 620 1890 550', 'M 380 1010 C 850 1160 1950 1160 2400 990', 'M 190 1430 C 300 1390 420 1450 540 1410', 'M 1180 1440 C 1320 1400 1460 1460 1600 1420', 'M 2050 1420 C 2180 1380 2310 1440 2450 1390'],
+            # kakaofrukten: kanten mot bladet, bladets nerv, tre fåror längs frukten, öppningens två bågar och sex bönor i rad i ETT streck (Sanna 29/12: "better drawing")
+            'kakao': ['M 480 362 C 600 250 820 170 1150 240', 'M 170 278 C 480 240 820 150 1180 105', 'M 90 1180 C 150 800 500 380 1040 255', 'M 170 1230 C 300 880 620 500 1090 330', 'M 420 1300 C 800 1250 1150 900 1290 500', 'M 300 1195 C 420 950 760 560 1095 450', 'M 1095 450 C 1080 700 800 1080 300 1195', 'M 972 592 C 994 616 993 652 970 674 C 946 696 910 695 888 672 C 910 695 908 732 885 754 C 862 775 825 774 803 751 C 825 774 824 811 800 833 C 777 855 740 854 718 830 C 740 854 739 890 716 912 C 692 934 655 933 634 909 C 655 933 654 969 631 991 C 607 1013 571 1012 549 989 C 571 1012 569 1049 546 1071 C 523 1092 486 1091 464 1068 C 442 1044 443 1008 467 986 C 490 964 527 965 549 989 C 527 965 528 929 552 907 C 575 885 612 886 634 909 C 612 886 613 849 636 827 C 660 806 696 807 718 830 C 696 807 698 770 721 748 C 744 726 781 727 803 751 C 781 727 782 691 806 669 C 829 647 866 648 888 672 C 866 648 867 612 890 590 C 914 568 950 569 972 592']}
 SKALA = lambda bana, k: re.sub(r'-?\d+(?:\.\d+)?', lambda m: f'{float(m.group()) * k:.0f}', bana)
 def prickfri(im):
     """de vita kornen mellan vassens och gräsets blad blir bladens färg"""
@@ -67,7 +67,10 @@ def main():
         im = oppna(L / f'{f}.png'); k = min(1, b[0] / im.height if b[0] else b[1] / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); im = spara(im, None, f'mada-{n}-fika.png'); wh[c] = im.size
         K = F / f'form-mada-{n}-kontur.json'          # konturen ritas runt hela formen. Smala delar (rankan, masten, stagen) görs tjockare först, annars rundas de bort
         with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); m = nd.binary_fill_holes(a[..., 3] > 100)
+            a = np.asarray(im).copy(); m = a[..., 3] > 100
+            if n == 'bat':          # vattnet (turkost) hör inte till konturen: bara båten, det största sammanhängande stycket
+                r_, g_, b_ = (a[..., i].astype(int) for i in range(3)); m &= ~((g_ > r_ + 25) & (b_ > r_ + 25)); m = nd.binary_opening(m, iterations=2); lab, _ = nd.label(m); m = lab == np.bincount(lab[lab > 0]).argmax()
+            m = nd.binary_fill_holes(m)
             if tjock: m = nd.binary_fill_holes(nd.binary_dilation(m, iterations=tjock))
             a[..., 3] = m * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', str(rund)], check=True)
         kk = json.loads(K.read_text()); kk['detaljer'] = [SKALA(d, k) for d in DETALJER[n]]; K.write_text(json.dumps(kk))

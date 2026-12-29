@@ -101,7 +101,8 @@ buss=(np.interp(np.cumsum(varv)%(len(diesel)-1),np.arange(len(diesel)),diesel)*(
 luft=bp(mono(o+'broms-801435.mp3',1.5),300,4500); luft/=abs(luft).max()
 for a in BR: i=int((fram(a)-.4)*SR); buss[i:i+len(luft)]+=luft*.24
 buss=np.repeat(buss[:,None],2,1)*db(-13)
-if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((fram(IR)-fram(9.9))*SR/len(m)))); lagg(mel,m[:int((fram(jt)+.5-fram(9.9))*SR)],9.9,float(sys.argv[3]),1.2,3.5)
+MUSIK=-4.   # hela serien: melodin 4 dB lägre än nivåerna i satt-ihop-*.sh (Sanna 2026-12-29: "lower music in all kritans resa")
+if len(sys.argv)>2: m=las(sys.argv[2]); m=np.concatenate([m]*int(np.ceil((fram(IR)-fram(9.9))*SR/len(m)))); lagg(mel,m[:int((fram(jt)+.5-fram(9.9))*SR)],9.9,float(sys.argv[3])+MUSIK,1.2,3.5)
 for d in DELAR:      # melodin sänks från a till b (svensk deltid), valfritt per stopp: 110:s bubbla mot rutan
     if 'dampa' in J[d]: a,b,g=J[d]['dampa']; mel*=db(np.interp(T,(ST[d]+a-.6,ST[d]+a,ST[d]+b,ST[d]+b+1.2),(0,g,g,0)))[:,None]
 for d in DELAR:      # sanka: melodin och bussen g dB lägre från a till b, flera gånger om det behövs (127: koltrasten sjunger)

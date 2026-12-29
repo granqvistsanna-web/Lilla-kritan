@@ -2,6 +2,8 @@
 
 **Status:** godkänd av Sanna 2026-12-29 (*"Ja, kör planen"*). Pusslens och teckningarnas saker är bytta samma dag på hennes ord. [Manuset](manus.md) och de nya bilderna väntar på hennes ja.
 
+**Före ihopsättningen (29/12):** ta resorna med den nya, 4 dB lägre musiken (`MUSIK=-4` i `produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py`), inte de äldre filmerna. Enligt sessionen "Kritans resa musik justering" är 127 klar 29/12 kl. 14:53, 124, 129, 130 och 132 står i renderkön, och 134 får det när dess egen session bygger klart. Kontrollera filernas tid och ljudnivå före bygget.
+
 **Sannas önskemål 29/12:** *"planera en mix av kritans resa städer"*, *"mellan resorna ska vi ha gissa ljudet och pussel och gissa teckningen, nya i alla videor"*, *"gissa ljduet kan vi återanvända intrument eller hemma"*.
 
 Tolkat så här: varje mellanrum har ett pussel, ett Gissa ljudet och en Gissa teckningen. Pusslen och teckningarna är nya och har inte varit med i någon film. Gissa ljudet tas färdigt ur instrumenten och hemma. Inget återkommer i mixen.

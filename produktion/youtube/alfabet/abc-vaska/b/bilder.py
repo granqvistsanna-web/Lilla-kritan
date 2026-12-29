@@ -30,3 +30,8 @@ def efter():
     bar[..., :3] = bar[..., :3] * linje + 255 * (1 - linje)
     bar[..., 3] = 255 * np.clip(r + k - 1 - d + 0.5, 0, 1)
     spara(Image.fromarray(bar.round().astype(np.uint8)), "bar.png")
+
+# tippbilen som kommer med blåbären (slinga 4). Delarna beskurna, i halv storlek; platserna i 2048-rutan står i TIPPBIL i src/film.rs
+for del_ in ["kaross", "flak", "hjul-1"]:
+    im = Image.open(R / f"tippbil/cut/{del_}.png").convert("RGBA"); im = im.crop(im.getbbox())
+    spara(im.resize((round(im.width / 2), round(im.height / 2)), Image.LANCZOS), f"tippbil-{del_.split('-')[0]}.png")

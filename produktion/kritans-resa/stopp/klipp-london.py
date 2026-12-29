@@ -18,7 +18,7 @@ def spara(im, h, ut):
 def lager(namn, im, h, const): im = spara(im, h, f'london-{namn}.png'); BILD[const] = (f'london-{namn}.png', im.width / im.height); return im
 oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
 STJART = [[(712, 128), (722, 90), (738, 56)], [(766, 138), (812, 118), (858, 104)]]          # som i lager/fika-teckningar.py
-EXTRA = {'fisk': {'hornradie': 12, 'detalj_bred': .8, 'mitt': [700, 370]}, 'ros': {'hornradie': 12, 'detalj_bred': .8, 'mitt': [450, 600]}}          # 'mitt': fyllningen växer från hela sakens mitt
+EXTRA = {'fisk': {'hornradie': .006, 'detalj_bred': .8, 'mitt': [700, 370]}, 'ros': {'hornradie': .006, 'detalj_bred': .8, 'mitt': [450, 600]}}          # hornradie: andel av bilden, inte px (12 gjorde alla kurvor till raka streck). 'mitt': fyllningen växer från hela sakens mitt
 DETALJER = json.loads((H / 'london-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, höjden i px, konstanten, höjden på en liten kopia). Höjden är så stor som bilden visas som mest, med inzoomningen
 LAGER = (('husrad', 760, 'RAD', 350), ('husrad', 238, 'RAD_LANGT', 0), ('flygplan', 84, 'FLYGPLAN', 0), ('moln', 110, 'MOLN', 0), ('trad', 720, 'TRAD', 0), ('trad-ungt', 560, 'TRAD_UNGT', 0), ('rosbuske', 370, 'ROSBUSKE', 0), ('grind', 480, 'GRIND', 0), ('gras', 100, 'GRAS', 0),

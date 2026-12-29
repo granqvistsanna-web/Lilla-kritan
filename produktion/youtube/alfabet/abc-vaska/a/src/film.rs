@@ -282,6 +282,14 @@ fn band_ut(s: f64, j: usize) -> f64 { mix([128., 92., 56.][j], [100., 62., 24.][
 const BANDB: f64 = 140.;
 const HANG: f64 = 26.;                    // så långt ner armbandet hänger på armen                  // armbandet på armen, bredden i världen
 
+/// älgens vanliga ben när den sitter på ankan: raka, bakom kroppen och framför ankans sida, så att bara nedre delen och klövarna sticker fram. De dinglar i otakt
+fn benen<'a>(m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
+    let Some((x, (f, p), _)) = m.algen(t) else { return Svgr::empty() }; let b = &p.bas; let [v, isar, ner] = prov();
+    let ben: Vec<Svgr<'a>> = [("ella-leg-l.png", 434., 1.), ("ella-leg-r.png", 604., -1.)].into_iter().enumerate().filter_map(|(i, (n, px, sg))| ctx.get_image(n).map(|im| svgr!(<g transform={format!("translate({:.2} {:.2}) rotate({:.3} {px} 730)", -sg * isar, b.sank + ner, sg * v + 4. * sv(t + 0.8 * i as f64, 0.45))}><image href={im.href()} width="1024" height="1024" /></g>))).collect();
+    svgr!(<g transform={format!("translate({x:.2} {MARK}) translate(-960 -1000)")} filter="url(#boil-a)"><g transform={format!("translate(960 1000) scale({ES}) translate({:.3} {:.3}) rotate({:.3} 512 {})", b.x - 512., b.lyft - p.golv.first().unwrap_or(&0.) - ella::FOTTER, f.luta + b.luta + 2. * b.rikt, ella::FOTTER)}>{ben}</g></g>)
+}
+fn prov() -> [f64; 3] { let v: Vec<f64> = std::env::var("BEN").unwrap_or("12,6,-10".into()).split(',').map(|a| a.parse().unwrap()).collect(); [v[0], v[1], v[2]] }
+fn sits() -> [f64; 2] { [SITS[0], std::env::var("SITS").map_or(SITS[1], |a| a.parse().unwrap())] }
 /// älgens hej, svar och hej då: (slag, s, fil, styrka) med styrkan mot Malins röst, som i K
 const ALG: &[(&str, f64, &str, f64)] = &[("a1", 4.25, "alg-hej/alg-hej-1", 0.62), ("a1", 7.2, "alg-hihi/alg-hihi-2", 1.01), ("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 0.2, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("h2", 1.7, "alg-hej/alg-hej-2", 0.66)];
 
@@ -347,7 +355,7 @@ impl A {
             "g5" => { let har = s >= UPP[1] + SVAV; let ryck = puls(s, UPP[3] + SVAV - 0.03, UPP[3] + SVAV + 0.35) + puls(s, UPP[4] + SVAV - 0.03, UPP[4] + SVAV + 0.35); let fp = ser(min(star_fp(0.3 * stund(s, 0.4, 1.7, 0.25) + 0.3 * stund(s, 3.6, 4.9, 0.25), [0., 0.], t), "jatteglad", 1.), [lin(s, &[(0.4, -12.), (1.2, 12.), (1.8, -12.), (2.6, -12.), (3.2, -12.), (4.0, 12.), (4.8, -12.), (5.6, -10.), (6.2, 12.), (6.6, 0.)]), lin(s, &[(0.4, -5.), (1.3, 9.), (1.9, -5.), (6.6, 0.)])], 1.);
                 let fp = arm(fp, 0, 50., e(s, UPP[1] + 0.3, UPP[1] + SVAV)); let (f, mut p) = if har { haller(fp, 50. + 9. * guppar(s - UPP[3] - SVAV), 1., m.f.ting[1].v) } else { fp }; p.bas.strack -= 0.04 * ryck; let a = s - UPP[4] - SVAV; let (f, p) = if a >= 0. { puffarm((f, p), 1, -30. * (1. - e(a, 0., 0.15)) + 12. * e(a, 0., 0.15) + 34. * guppar(a)) } else { (f, p) }; (AX, (f, p), har.then_some(&AVOKADO)) }
             // på ankan, med klövarna över kanten
-            "g6" | "g7" | "h2" => { let [gy, gv] = self.gung(t); let (f, p) = satta_sig(&param("glad"), &p0(), 9., 1., false); let mut fp = (blinka(f, t), p); let mut h1 = -24. + 2. * sv(t, 0.5); let mut vink = 0.; let sx = B0 + A2[0] + self.skjuts(id, s); let [x, y] = i_bilden(SITS, FILM.ritad.wh, sx, A2[1], A2[2]);
+            "g6" | "g7" | "h2" => { let [gy, gv] = self.gung(t); let (f, mut p) = satta_sig(&param("glad"), &p0(), 9., 1., false); for i in 0..2 { p.bas.ben[i] = 0.; p.bas.ben_y[i] = -90.; p.bas.ben_s[i] = -0.95; } let mut fp = (blinka(f, t), p); let mut h1 = -24. + 2. * sv(t, 0.5); let mut vink = 0.; let sx = B0 + A2[0] + self.skjuts(id, s); let [x, y] = i_bilden(sits(), FILM.ritad.wh, sx, A2[1], A2[2]);
                 match id { "g6" => { let vick = stund(s, 3.5, 5.0, 0.15); fp = min(min(fp, "jatteglad", 1. - e(s, 1.4, 1.55)), "bestamd", vick); fp = ser(ser(fp, [13., 0.], stund(s, 0.6, 3.4, 0.2)), [0., 9.], vick); fp.1.bas.luta += 6. * sv(s - 3.5, 1.4) * vick; }
                     "g7" => { let oj = stund(s, SKJUTS, 2.9, 0.06); fp = min(min(fp, "overraskad", oj), "jatteglad", e(s, 2.9, 3.05)); fp = ser(ser(fp, [-13., 5.], stund(s, 0.5, SKJUTS, 0.12)), [-13., 6.], stund(s, 3.2, 4.8, 0.15)); fp.1.bas.luta -= 7. * puls(s, SKJUTS, SKJUTS + 0.9); h1 += 14. * guppar(s - SKJUTS); vink = (18. + 14. * sv(s, 1.3)) * stund(s, 5.4, 8.3, 0.25); fniss(&mut fp.1, s, stund(s, 5.8, 8., 0.2)); }
                     _ => { fp = min(fp, "jatteglad", 1.); vink = (22. + 21. * sv(s, 1.3)) * stund(s, 1.4, 5.9, 0.25); fniss(&mut fp.1, s, stund(s, 4.4, 6.2, 0.2)); if (4.0..4.9).contains(&s) { fp.0.glad = [1.; 2]; } } }
@@ -386,11 +394,6 @@ impl Bokstav for A {
     fn kast(&self, _m: &M, i: usize, u: f64) -> [f64; 3] { let k = (PI * u).sin(); match i { 1 => [18. * (3. * PI * u).sin() * k, -110. * k, 150. * u + 14. * (5. * PI * u).sin() * k], 2 => [0., 30. * k, 120. * u], 4 => [0., -30. * k, -380. * u], _ => [0., -50. * k, 165. * u + 14. * (6. * PI * u).sin() * k] } }
     fn i_facket(&self, _m: &M, i: usize, s: f64) -> [f64; 3] { if s <= 0. { return [0.; 3]; } let ut = |hz: f64, tid: f64| sv(s, hz) * (1. - kl(0., 1., s / tid)); match i { 1 => [0., -12. * ut(2.4, 1.0).abs(), 0.], 2 => [0., 0., 13. * ut(1.1, 1.8)], 4 => [5. * ut(2.6, 1.3), 0., 11. * ut(2.1, 1.4)], _ => [0., 0., 4. * ut(3., 0.6)] } }
 
-    /// klövarna över ankans sida
-    fn plagget<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, plagg: Svgr<'a>) -> Svgr<'a> {
-        let (sl, _) = m.slag_vid(t); if !matches!(sl.id, "g6" | "g7" | "h2") { return plagg; }
-        let klovar: Vec<Svgr<'a>> = [("ella-leg-l.png", 434., -52., 6.), ("ella-leg-r.png", 604., 52., -6.)].into_iter().filter_map(|(n, px, dx, v)| ctx.get_image(n).map(|im| svgr!(<g transform={format!("translate({} 852) rotate({:.2}) translate({} -806)", px + dx, v + 6. * sv(t, 0.45), -px)}><image href={im.href()} width="1024" height="1024" /></g>))).collect(); svgr!(<g>{klovar}{plagg}</g>)
-    }
     // med Malins röst lägger motorn älgljuden själv, utan röst läggs de i ljud()
     fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn pa_market<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> { storre(m, ctx, t, "anka.png", FILM.ritad.wh, 206., 108.) }
@@ -442,14 +445,14 @@ impl Bokstav for A {
         // ute i bassängen: ankan gungar med älgen och armbandet, alligatorn bakom
         let [gy, gv] = self.gung(t); let [ax, af, ab, ay] = A2; let ax = ax + self.skjuts(id, s); let grupp = |v: Vec<Svgr<'a>>| svgr!(<g transform={format!("translate({B0} {gy:.2}) rotate({gv:.3} {ax} {ay})")}>{v}</g>); let h = halsen(ax, af, ab); let b = HALS[2] * ab;
         l.bak.push(grupp(vec![ring(ctx, "hb2", true, h, b, HALS[3], 0.36), star_bild(ctx, "anka.png", wh, ax, af, ab), ring(ctx, "hf2", false, h, b, HALS[3], 0.36)]));
-        l.bak.push(svgr!(<g transform={format!("translate({B0} 0)")}>{framvatten("fram2", -1000., 3400., ay, t, false, 1.)}{ringar([ax, ay + 8.], 0.6 * ab, 0.6 * t, 0.7)}</g>));
+        l.bak.push(svgr!(<g transform={format!("translate({B0} 0)")}>{framvatten("fram2", -1000., 3400., ay, t, false, 1.)}{ringar([ax, ay + 8.], 0.6 * ab, 0.6 * t, 0.7)}</g>)); l.mellan.push(benen(m, ctx, t));
         // vågorna efter ankan när den åker
         let fart = if id == "g7" { e(s, SKJUTS, SKJUTS + 1.) } else if id == "h2" { 0.6 } else { 0. }; if fart > 0. { let v: Vec<Svgr<'a>> = (0..5).map(|i| { let u = (0.9 * t + 0.2 * i as f64).fract(); let x = ax - 0.42 * ab - 560. * u; svgr!(<path d={format!("M{:.0} {:.0} q-46 -22 -92 0", x, ay + 30. + 46. * u)} fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity={0.8 * fart * (1. - u) * e(u, 0., 0.12)} />) }).collect(); l.bak.push(svgr!(<g transform={format!("translate({B0} 0)")}>{v}</g>)); }
         let gx = G2[0] - if id == "g7" { 240. * (1. - e(s, 0., 1.0)) } else if id == "g6" { 240. } else { 0. } + 0.5 * self.skjuts(id, s); let g = [B0 + gx, G2[1] + 5. * sv(t, 0.45)]; let n = nosen(g, G2[2]);
         let klam = if id == "g7" { puls(s, 1.25, 1.65) } else if id == "h2" { puls(s, 2.9, 3.3) } else { 0. };
         if id == "g7" { let m_ = i_bilden(STJART, wh, B0 + ax, af + gy, ab); let u0 = (s - 7.9) / 0.4; let u1 = (s - 1.45) / 0.3; l.fram.push(strale(n, m_, 26., u0, u1, 22.)); if s > SKJUTS && s < 7.9 { for i in 0..3 { l.fram.push(stank(m_, ((s - SKJUTS) / 0.4 + 0.33 * i as f64).fract(), 60.)); } } }
         l.fram.push(flyter(ctx, "ute", g, G2[2], 4. * sv(t, 0.4) - if id == "h2" { 14. * stund(s, 2.8, 5.4, 0.25) } else { 0. }, klam, t));
-        if id == "h2" { let [x, y] = i_bilden(SITS, wh, B0 + ax, af, ab); let mossa = [x, y + (175. - ella::FOTTER) * ES + 88.]; l.fram.insert(0, sprut(s, [3.2, 5.0], n, [mossa[0] - 6., mossa[1]], 380., 20.)); l.fram.push(stank([mossa[0], mossa[1] + 4.], ((s - 3.6) / 0.4).rem_euclid(1.) * f64::from((3.6..5.4).contains(&s)) - f64::from(!(3.6..5.4).contains(&s)), 70.)); for i in 0..9 { let a = 3.62 + 0.17 * i as f64; let u = (s - a) / 0.45; let px = mossa[0] + 58. * sv(i as f64, 0.37); if (0. ..1.).contains(&u) { l.fram.push(droppe(px + [-1., 1.][i % 2] * 190. * u, mossa[1] - 120. * u * (1. - u) * 2. + 190. * u * u, 13., 1. - e(u, 0.7, 1.))); } } }
+        if id == "h2" { let [x, y] = i_bilden(sits(), wh, B0 + ax, af, ab); let mossa = [x, y + (175. - ella::FOTTER) * ES + 88.]; l.fram.insert(0, sprut(s, [3.2, 5.0], n, [mossa[0] - 6., mossa[1]], 380., 20.)); l.fram.push(stank([mossa[0], mossa[1] + 4.], ((s - 3.6) / 0.4).rem_euclid(1.) * f64::from((3.6..5.4).contains(&s)) - f64::from(!(3.6..5.4).contains(&s)), 70.)); for i in 0..9 { let a = 3.62 + 0.17 * i as f64; let u = (s - a) / 0.45; let px = mossa[0] + 58. * sv(i as f64, 0.37); if (0. ..1.).contains(&u) { l.fram.push(droppe(px + [-1., 1.][i % 2] * 190. * u, mossa[1] - 120. * u * (1. - u) * 2. + 190. * u * u, 13., 1. - e(u, 0.7, 1.))); } } }
         l
     }
 

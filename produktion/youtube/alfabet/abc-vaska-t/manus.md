@@ -6,7 +6,7 @@
 - **Tulpanen** hålls om stjälken, både i höjd hand och framför magen.
 - **Fyra gissningar på fyra sätt:** någon vinkar i kanten (tröjan), ett ljud utanför bild (tåget), en siluett (tutan) och någon som vinkar ur väskan (`f1`). Svaret visas aldrig strax innan.
 - **Struket för att ge plats:** *"Börjar tröja på Te?"*, *"Tåg börjar på Te."*, *"Tuta börjar på Te."*, *"Och vad fattas här?"* (nu *"Vad fattas här?"*) och hela uppräkningen i `f1`. Bokstavsfrågan ställs bara för tulpanen och kakan.
-- **"Bakfram" heter "bak och fram".** Repliken väntar på omtagning och visas som textremsa.
+- **"Bakfram" heter "bak och fram".** Repliken är inspelad på nytt 29/12.
 - **Slutet:** kritövergång in i kalaset, kritiris och prenumerera-kortet (`../abc-vaska/avslut.sh`).
 
 Manus 3, 2026-12-26 (charmpasset), ur utkastet från 25/12 och [`abc-vaska-plan.md`](../abc-vaska-plan.md). **Sanna har inte läst det.** Det är granskat av sessionen mot receptet ([`format/abc-recept-4-packa-vaskan.md`](../../../../format/abc-recept-4-packa-vaskan.md)) och minnena, enligt beslutet 26/12 (inga delgodkännanden). Ingen scen är byggd och inget är inspelat. Bilderna står i [`bilder.md`](bilder.md), replikerna i [`rost.txt`](rost.txt) och som ren text i [`att-lasa.md`](att-lasa.md).

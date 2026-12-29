@@ -51,3 +51,5 @@ Ingen har lyssnat på ljuden, bara mätt nivåerna (även *klipp, klapp*). Repli
 - Filmen är 5:04. Inga nya repliker, inget ändrat i motorn. Gissningarna är inte rörda.
 - Förhandsvisningen `../abc-vaska/s/film/abc-vaska-s-rost-snabb-3.mp4` ligger som `ABC-s4` under Att granska, anteckningen är avbockad, `qa-film.sh` utan anmärkning, täta bilder granskade runt hälsningen, ringen och stranden. Den förra ligger i `film/aldre/`.
 - Kvar: ingen har lyssnat på hej-ljuden i filmen (bara mätt nivåerna) eller på Malins röst. När ringen hoppar från golvet till handen skymmer den hovarna i ca 0,2 s, som förut. Ringen i handen och i facket är samma bild som förut. Inte committat.
+
+- 29/12 kl. 15: slutet pålagt med `../abc-vaska/avslut.sh` (`--mitt 1150,720`): regnbågsövergång vid `g1`, kritiris i slutet av `h2`, prenumerera-kortet. Filmen `../abc-vaska/s/film/abc-vaska-s-rost-snabb-3-klar.mp4` (5:11) är upplagd som `ABC-s4`. `qa-film.sh`: bara det svarta före och efter kortet. `h2` är 6,2 s (rådet är 6,4): irisen börjar 3,8 s in, ungefär när *"Hej då, S!"* tar slut. Rummet står tomt ca 1 s före övergången. Ingen har lyssnat. Inte committat.

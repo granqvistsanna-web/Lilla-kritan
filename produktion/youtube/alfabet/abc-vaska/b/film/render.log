@@ -1,0 +1,16 @@
+plats 2: ../../../../../target-rust/release/abc_vaska_b render --draft -o film/abc-vaska-b-rost-snabb.mp4
+rendering 7074 frames
+frames 708/7074 (10%) 17.7s
+frames 1415/7074 (20%) 29.9s
+frames 2123/7074 (30%) 40.6s
+frames 2830/7074 (40%) 52.0s
+frames 3537/7074 (50%) 71.8s
+frames 4245/7074 (60%) 85.3s
+frames 4952/7074 (70%) 97.4s
+frames 5660/7074 (80%) 103.7s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 6367/7074 (90%) 112.4s
+frames 7074/7074 (100%) 121.6s
+encoding audio
+wrote film/abc-vaska-b-rost-snabb.mp4 in 130.1s
+film/abc-vaska-b-rost-snabb.mp4 frames 0..7074 (0.00s..235.80s) 960x540 in 130.1s

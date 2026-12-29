@@ -9,6 +9,8 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 - **4:38 *"better integrate sjön"*:** sjön i återblicken stod som ett urklipp på högkant framför husen. Nu ligger den på marken bredvid torget, målad av `lager/sjo-mark.py`, och vassen och gräset växer in över kanten (`sjon` och `stranden` i `stopp/src/slut_brasilia.rs`).
 - **5:01 *"polish bg here"*:** utanför nallens fönster svävade katedralen framför en husvägg. Nu står den på torget mot himlen, med hus bredvid och en blek husrad långt bort. Det gäller båda närbilderna på nallen i slutet (`NARA` i samma fil).
 
+- **Senare samma dag, *"flytta palmen i Brasilia så katedralen syns"*:** den högra palmen vid sjön är borttagen. Överallt vid vägen hade den korsat katedralen under åkningen, utom vid savannträdet, där de två träden trasslade ihop sig.
+
 Bara delen `slut-brasilia` är omrenderad. Repliker, ljud och tider är orörda. Ingen ny Flow-bild.
 
 ## LÄGE 2026-12-29, natten

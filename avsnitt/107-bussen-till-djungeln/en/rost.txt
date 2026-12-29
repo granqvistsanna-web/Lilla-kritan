@@ -1,0 +1,60 @@
+01-bussen-i-djungeln  [happy] Look! The bus made it to the jungle!
+02-hej-nallen  [warm] And there's the teddy bear! Hello, teddy bear!
+03-vem-bor-i-djungeln  [curious] Who lives in the jungle?
+04-nu-aker-vi  [cheerful] Here we go!
+05-vem-ar-det  [curious] Oh! Who's that?
+06-en-groda  [happy] A frog!
+07-grodan-hoppar  [surprised] Whoa! What a great big jump!
+08-nallen-hoppar  [laughs] Ha-ha! That made the teddy bear hop!
+09-hej-da-grodan  [happy] Bye, frog!
+10-nu-aker-vi-2  [cheerful] Off we go again!
+11-en-svans-vem-ar-det  [curious] Hmm… a tail! Who's that?
+12-en-apa  [happy] A monkey!
+13-apan-gungar  [warm] Look at the monkey swing on the vine!
+14-nallen-gungar-med  [laughs] And the teddy bear is swinging along!
+15-hej-da-apan  [happy] Bye, monkey!
+16-nu-aker-vi-3  [cheerful] Roll along, little bus!
+33-dar-ar-floden  [happy] Look! There's the river!
+34-en-arm-vem-ar-det  [curious] Oh, a long arm! Who's that?
+35-en-sengangare  [happy] A sloth!
+36-sengangaren-vinkar  [warm] The sloth is waving… very, very slowly.
+37-nallen-vinkar-sakta  [chuckles] And the teddy bear waves back… very, very slowly!
+38-hej-da-sengangaren  [happy] Bye, sloth!
+39-nu-aker-vi-5  [cheerful] Let's go a little farther!
+17-bussen-tar-paus  [warm] Time for a little break.
+18-vill-du-fika  [curious] Let's find out more about the jungle! And how about a snack, teddy bear?
+19-ja-vad-kul  [happy] Yay, snack time!
+30-nallen-dricker-varm-mjolk  [warm] Mmm! The teddy bear is drinking warm milk.
+20-kritan-ritar  [warm] Look, the crayon is drawing something.
+21-vad-blir-det  [curious] Hmm… what's it going to be?
+22-ett-regnmoln  [happy] A rain cloud!
+23-regnet-ar-varmt  [warm] Pitter-patter! Jungle rain is nice and warm.
+24-vad-blir-det-nu  [curious] And what's this one going to be?
+25-en-banan  [happy] A banana!
+26-bananerna-vaxer  [warm] Bananas grow way up high.
+27-och-vad-blir-det-nu  [curious] One more! Can you guess?
+28-ett-stort-blad  [happy] A great big leaf!
+29-har-sitter-grodan  [warm] This is where the frog likes to sit.
+31-tack-kritan  [warm] Thank you, crayon!
+32-nu-aker-vi-4  [cheerful] All aboard! Here we go!
+40-nu-regnar-det  [happy] Look! It's raining!
+41-en-fjader-vem-ar-det  [curious] A red feather! Who's that?
+42-en-papegoja  [happy] A parrot!
+43-papegojan-tutar  [surprised] Whoa! The parrot sounds just like the bus!
+44-nallen-skrattar  [laughs] Now the teddy bear has the giggles!
+45-hej-da-papegojan  [happy] Bye, parrot!
+46-nu-aker-vi-6  [cheerful] We're almost there!
+47-vad-mycket-vi-sett  [happy] Wow, look at everything we saw!
+48-grodan  [happy] The frog.
+49-apan  [happy] The monkey.
+50-sengangaren  [happy] The sloth.
+51-papegojan  [happy] The parrot.
+52-regnet  [warm] The rain.
+53-bananerna  [warm] The bananas.
+54-och-bladet  [warm] And the great big leaf.
+55-framme  [happy] We're here! At the tall palm tree!
+56-tack-bussen  [warm] Thank you, bus!
+57-vilken-fin-resa  [happy] Oh, what a fun ride!
+58-da-sager-vi-hej-da  [warm] Let's say goodbye.
+59-hej-da-djungeln  [happy] Bye, jungle!
+60-hej-da-nallen  [happy] And bye-bye, teddy bear! See you soon!

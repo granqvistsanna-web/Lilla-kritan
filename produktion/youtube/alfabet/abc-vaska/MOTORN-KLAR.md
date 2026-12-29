@@ -175,7 +175,7 @@ Det lägger kritövergången (regnbågen, `verktyg/kritovergang`) över klippet 
 ## Det här får inte ändras utan att säga till
 
 - **`motor/src/`, tabellens tider och motorns mått.** De gäller alla filmer.
-- **`../packa-b/`**, som är facit, och `b/`.
+- **`../packa-b/fframes`**, som är facit, och `b-facit/` (B på motorn som den var till 29/12, bara för `jamfor.py`; delar bilder med `b/`). Själva filmen `b/` är sedan dess omgjord och får ändras.
 - **`produktion/fframes-bok/`** (älgens rigg) delas med många andra filmer.
 
 **Räcker krokarna inte?** Lägg till en ny krok i `trait Bokstav` med ett standardvärde som inte gör någonting, eller ett nytt uttryckligt fält i `Film`, och anropa den på ett ställe. Ändra inget som finns. Kör sedan kontrollen, som ska sluta med *18 av 18 lika* (ca 2 min på en lugn dator), och skriv i din rapport vad du lade till:

@@ -10,7 +10,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 Nya fikasaker, godkända av Sanna 28/12: dalahästen (33, 34, 54) i stället för smultronen. `rost-*.txt` är redan ändrade (1900 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 
-**Sannas not 29/12, 3:21 (*"mention tunnelbana"*):** ny replik 37b *"Det heter tunnelbana!"* efter *"Tåget kör under marken."* (`rost-3-fika.txt`, inspelad för sig med `verktyg/eleven-repliker.py`, Eleven v4). När första tåget är borta i tunneln rullar ett tåg ut igen, så att det syns när ordet sägs (`HETER` och `UT` i `fika/src/stockholm.rs`). Fikapausen är 3,4 s längre. Återblicken säger fortfarande *"Och tåget."* (55). Det är nu 63 rader, även i stegen nedan där det står 62.
+**Sannas not 29/12, 3:21 (*"mention tunnelbana"*):** ny replik 37b *"Det heter tunnelbana!"* efter *"Tåget kör under marken."* (`rost-3-fika.txt`, inspelad för sig med `verktyg/eleven-repliker.py`, Eleven v4). När första tåget är borta i tunneln rullar ett tåg ut igen, så att det syns när ordet sägs (`HETER` och `UT` i `fika/src/stockholm.rs`). Fikapausen är 3,4 s längre. Återblicken säger fortfarande *"Och tåget."* (55). Fikan och färjan är omrenderade, filmen är 5:16 och ligger på feedbacksidan. Ingen människa har lyssnat på repliken än. Det är nu 63 rader, även i stegen nedan där det står 62.
 
 ## LÄGE 2026-12-27 (för en ny session)
 

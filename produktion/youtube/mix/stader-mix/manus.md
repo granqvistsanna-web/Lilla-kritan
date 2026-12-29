@@ -1,6 +1,6 @@
 # Städmixen: manus till de tio nya spelen
 
-**Status:** godkänt av Sanna 2026-12-29 (*"Ja, manuset är bra"*), även att kritan tänder ljuset i stället för en tändsticka. Alla 44 repliker är inspelade 29/12 (`rost/`, `assets/ljud/roster/stader-mix/` och `roster/pussel/`). Bilderna: `assets/rekvisita/stader-mix/`, väntar på Sannas ja.
+**Status:** godkänt av Sanna 2026-12-29 (*"Ja, manuset är bra"*), även att kritan tänder ljuset i stället för en tändsticka. Alla 44 repliker är inspelade 29/12 (`rost/`, `assets/ljud/roster/stader-mix/` och `roster/pussel/`). Bilderna (`assets/rekvisita/stader-mix/`) godkända 29/12 (*"bygg"*). Spelen byggda samma dag: `pussel-stader-1` till `-5` (`pusseldata.py`) och teckningarna i `shorts/gissa/stader/`, väntar på Sannas ja.
 
 Sannas önskemål 29/12: nya saker till pusslen, trafikljuset med *"röd är stanna grön är gå"*, *"tändstickor tänder ljus"*, *"en glödlampa som tänds och släcks"*, *"en högtalare som spelar musik"* och *"ett kök där man kan laga mat"*.
 
@@ -25,7 +25,7 @@ När svaret är sagt blir teckningen levande.
 | Efter | Sak | Ritas i ordningen, frågan före | Svar | Det händer | Malin | Ljud |
 |---|---|---|---|---|---|---|
 | Stockholm | trafikljuset | stolpen, lådan, **frågan**, de två lamporna | *Ett trafikljus!* | Den röda lampan lyser i 2 s. Den släcks och den gröna tänds. | *Röd betyder stanna.* … *Grön betyder gå!* | `lampa-klick` vid varje byte |
-| London | högtalaren | lådan, fötterna, den lilla ringen, **frågan**, den stora ringen | *En högtalare!* | Ringarna pumpar i takt och högtalaren gungar med. | *Högtalaren spelar musik!* | cirka 6 s av `disco-funkig`, som mixen redan får använda. Mellanrummets musik tonas ner så länge |
+| London | högtalaren | lådan, fötterna, den lilla ringen, **frågan**, den stora ringen | *En högtalare!* | Ringarna pumpar i takt och högtalaren gungar med. | *Högtalaren spelar musik!* | cirka 6 s av `disco-funkig`, godkänd för danserna i Kritans ABC. Mellanrummets musik tonas ner så länge |
 | Paris | köket | skåpet, luckorna, kranen, **frågan**, grytan | *Ett kök!* | Grytan kokar, ånga stiger och locket hoppar. | *Maten kokar i grytan.* | `blubb`, `skrammel` lågt |
 | Kapstaden | glödlampan | sockeln, **frågan**, den runda glaskupan, tråden | *En glödlampa!* | Lampan tänds med ett varmt sken, släcks och tänds igen. | *Tänd!* … *Släck!* … *Och tänd igen!* | `lampa-klick` |
 | Washington | ljuset | fatet, det röda ljuset, **frågan**, veken | *Ett ljus!* | Kritan ritar en låga på veken. Den fladdrar mjukt, sedan släcks den med en rökslinga. | *Kritan tänder ljuset.* … *Nu blåser vi ut det.* | `flamt` lågt, `puff` |

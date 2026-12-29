@@ -169,6 +169,8 @@ Sanna 2026-12-29: resorna har olika melodier, den som passar platsen bäst, och 
 | **Landet** (akustisk gitarr, cello, filtpiano, 76 slag/min) | `landet/landet-badd-a-lang.m4a` | −14,8 dB | 108 Bondgården, 122 Hagen, 130 Washington; förslag 111 Skogen |
 | **Staden** (klarinett, pizzicato, piano, harpa, 84 slag/min) | `staden/staden-badd-a-lang.m4a` | −14,5 dB | 128 Berlin, 134 London |
 
+**4 dB lägre sedan 2026-12-29** (Sanna: *"lower music in all kritans resa"*): nivåerna i tabellen är grundnivån, och `MUSIK=-4` i `nalle-flow/ljud/bygg-gard.py` läggs till i alla resor. Ändra den raden om hela serien ska upp eller ner, inte siffrorna i `satt-ihop-*.sh`. 104 har sin egen nivå i `ljud/bygg-ljud.py` (`MEL`, redan sänkt).
+
 138 Australien och 139 Indien har ingen melodi än: välj den som passar bäst när de byggs, eller föreslå en ny. Savannens B (`savannen/savann-badd-b-lang.m4a`, −13,9 dB) och isens B används inte i nya byggen. **Publicerat får vara:** 108 är live och 104, 106 och 107 är schemalagda på YouTube med savannens B; skripten är bytta, filmerna på YouTube inte.
 
 **De sex långa melodierna** (Paris, Tokyo, Stockholm, varm, landet, staden) är gjorda 2026-12-29 med `python3 gor-stad.py <namn>` (ElevenLabs Music, 4:00 i åtta delar à 30 s, G-dur, bara instrument; prompterna står i skriptet, ca 3 600 krediter per tagning, högst två åt gången på kontot). Sedan `python3 korta-tystnad.py` om tagningen har ett tyst hål, och `SKARV=slut python3 savannen/slinga.py a ../<namn>/<namn>-badd <slag/min>`, som jämnar nivån och gör 5:00: tagningen klingar ut, vilar 1,2 s och börjar om från början (ingen taktskarv). Sanna har inte lyssnat på dem i filmerna än.
@@ -178,6 +180,6 @@ Sanna 2026-12-29: resorna har olika melodier, den som passar platsen bäst, och 
 | `paris/paris-badd-a.mp3` | `KJbbYprsdgP1bJz62Mbu` | tagningen hade 29,6 s tystnad vid 2:38 (delen *Resting* blev tyst), kortad till en takt; originalet är `-original.mp3`. Börjar om vid 3:28 |
 | `tokyo/tokyo-badd-a.mp3` | `dBWz984oHABf2xINtvZ2` | två hål (6 s vid 2:49, 4 s vid 3:50) kortade till 1,5 s; originalet är `-original.mp3`. Börjar om vid 3:52 |
 | `stockholm/stockholm-badd-a.mp3` | `Xg4qy4cLFXVjP15DwE71` | inga hål, börjar om vid 3:57 |
-| `varm/varm-badd-a.mp3` | `2HoOhDiXfLWR0FaMziQX` | inga hål, börjar om vid 3:59 |
+| `varm/varm-badd-a.mp3` | `2HoOhDiXfLWR0FaMziQX` | två brusskurar i ett hål vid 2:58 (hördes som "brrr brr" i 123 vid 3:09), bortklippta 29/12 i exakt fyra slag; originalet är `-original.mp3`. Börjar om vid 3:56 |
 | `landet/landet-badd-a.mp3` | `OQMGVkx4YaU8iryHHuzG` | inga hål, börjar om vid 3:58 |
 | `staden/staden-badd-a.mp3` | `v2uxuO6xmOYTd6Y58cZS` | inga hål, börjar om vid 3:55 |
