@@ -30323,9 +30323,10 @@
   "sec": 77,
   "tags": [],
   "note": "tjockare när den är runt älgen",
-  "fixed": false,
+  "fixed": true,
   "at": 1798530271915,
-  "render": "2026-12-29 03:06 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:06 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798536816429
  },
  "yuumlymjr3my8h8nyg": {
   "ep": "ABC-a4",
