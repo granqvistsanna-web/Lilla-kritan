@@ -1,14 +1,6 @@
 {
- "at": 1798539568,
+ "at": 1798539570,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798538035,
-   "start": 1798538065,
-   "slut": 1798538082,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-a/tagning-6.mp3",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798539025,
-   "start": 1798539553
+   "start": 1798539553,
+   "slut": 1798539569,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
