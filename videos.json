@@ -27200,5 +27200,12 @@
   "file": "avsnitt/072-kaninen-och-isen-i-boken/shorts/02-rakt-in-i-snon-staende.mp4",
   "status": "granska",
   "name": "Short 072-2: Rakt in i snön"
+ },
+ "ABC-": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC--1229-2309.mp4",
+  "duration": 309.5,
+  "rendered": "2026-12-29 23:10 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 29/12)",
+  "file": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-klar.mp4",
+  "status": "granska"
  }
 }
