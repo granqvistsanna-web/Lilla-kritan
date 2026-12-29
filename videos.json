@@ -26864,5 +26864,13 @@
   "file": "avsnitt/058-pandan-leker-ute/film/avsnitt-058-de.mp4",
   "status": "pagar",
   "name": "058 Der Panda spielt draußen (tyska)"
+ },
+ "098-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-pl-1229-0236.mp4",
+  "duration": 141.3,
+  "rendered": "2026-12-29 02:36 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-pl.mp4",
+  "status": "pagar",
+  "name": "098 Traktor pomaga konikowi (polska)"
  }
 }
