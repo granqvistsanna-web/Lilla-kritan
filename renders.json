@@ -1,5 +1,5 @@
 {
- "at": 1798535331,
+ "at": 1798535342,
  "jobb": [
   {
    "text": "jamfor.py",
@@ -7,14 +7,6 @@
    "koad": 1798533280,
    "start": 1798533431,
    "slut": 1798535180,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798533389,
-   "start": 1798533494,
-   "slut": 1798533547,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798535314,
-   "start": 1798535329
+   "start": 1798535329,
+   "slut": 1798535341,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
