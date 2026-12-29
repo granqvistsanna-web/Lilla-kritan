@@ -1,5 +1,5 @@
 {
- "at": 1798558292,
+ "at": 1798558375,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -7,14 +7,6 @@
    "koad": 1798552533,
    "start": 1798553785,
    "slut": 1798557230,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798552543,
-   "start": 1798553914,
-   "slut": 1798554479,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/a",
    "vad": "render",
    "koad": 1798557253,
-   "start": 1798558291
+   "start": 1798558291,
+   "slut": 1798558374,
+   "kod": 0
   },
   {
    "text": "avsnitt/107-bussen-till-djungeln",
