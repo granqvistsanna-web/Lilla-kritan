@@ -30812,9 +30812,10 @@
   "sec": 81,
   "tags": [],
   "note": "better fontän sound",
-  "fixed": false,
+  "fixed": true,
   "at": 1798539768909,
-  "render": "2026-12-29 10:03 (Rom med Malins röst. Ny melodi 29/12 (Paris-melodin), bilden är den Sanna godkände. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:03 (Rom med Malins röst. Ny melodi 29/12 (Paris-melodin), bilden är den Sanna godkände. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798548027821
  },
  "z0xxetzltemy8k5jia": {
   "ep": "135",
@@ -30822,9 +30823,10 @@
   "sec": 163,
   "tags": [],
   "note": "säg att den heter gelato i italien",
-  "fixed": false,
+  "fixed": true,
   "at": 1798539789826,
-  "render": "2026-12-29 10:03 (Rom med Malins röst. Ny melodi 29/12 (Paris-melodin), bilden är den Sanna godkände. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:03 (Rom med Malins röst. Ny melodi 29/12 (Paris-melodin), bilden är den Sanna godkände. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798548027821
  },
  "rs3y91yw0kmy8k88er": {
   "ep": "136",
