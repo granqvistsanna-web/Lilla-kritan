@@ -26826,8 +26826,9 @@
   "duration": 322.6,
   "rendered": "2026-12-29 01:13 (Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-pl.mp4",
-  "status": "pagar",
-  "name": "078 Lisek i parasol (polska)"
+  "status": "klar",
+  "name": "078 Lisek i parasol (polska)",
+  "approved": 1798503809565
  },
  "106-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/106-de-1229-0119.mp4",
