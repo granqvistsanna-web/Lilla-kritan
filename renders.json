@@ -1,14 +1,6 @@
 {
- "at": 1798540232,
+ "at": 1798540246,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/a/film/abc-vaska-a-snabb.mp4",
-   "vad": "render",
-   "koad": 1798538485,
-   "start": 1798538485,
-   "slut": 1798538962,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798539655,
-   "start": 1798540065
+   "start": 1798540065,
+   "slut": 1798540244,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
