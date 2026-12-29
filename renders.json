@@ -1,5 +1,5 @@
 {
- "at": 1798544650,
+ "at": 1798544652,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -162,6 +162,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798544527
+  },
+  {
+   "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --en",
+   "vad": "sätter ihop",
+   "koad": 1798544651
   }
  ]
 }
