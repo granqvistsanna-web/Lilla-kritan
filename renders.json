@@ -1,5 +1,5 @@
 {
- "at": 1798528744,
+ "at": 1798528746,
  "jobb": [
   {
    "text": "avsnitt/104-bussen-till-savannen",
@@ -145,7 +145,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798528220
+   "koad": 1798528220,
+   "start": 1798528746
   },
   {
    "text": "kor.py",
