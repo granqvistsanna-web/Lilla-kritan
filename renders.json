@@ -1,5 +1,5 @@
 {
- "at": 1798514571,
+ "at": 1798514573,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-en.mp4",
@@ -120,6 +120,12 @@
    "start": 1798514536,
    "slut": 1798514571,
    "kod": 0
+  },
+  {
+   "text": "produktion/da2/stenar-till-frukten",
+   "vad": "render",
+   "koad": 1798514571,
+   "start": 1798514571
   }
  ]
 }
