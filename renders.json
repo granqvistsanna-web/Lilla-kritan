@@ -1,5 +1,5 @@
 {
- "at": 1798570835,
+ "at": 1798570842,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798570526
+   "koad": 1798570526,
+   "start": 1798570842
   }
  ]
 }
