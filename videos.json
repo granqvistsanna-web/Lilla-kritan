@@ -27064,5 +27064,13 @@
   "file": "avsnitt/069-raven-och-applena-i-boken/shorts/01-applet-pa-huvudet-staende.mp4",
   "status": "granska",
   "name": "Short 069-1: Äpplet på huvudet"
+ },
+ "short-068-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-068-1-staende-1229-1854.mp4",
+  "duration": 22.8,
+  "rendered": "2026-12-29 18:54 (ny, stående helskärm, 23 s)",
+  "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/01-kritan-ritar-regn-staende.mp4",
+  "status": "granska",
+  "name": "Short 068-1: Kritan ritar regn"
  }
 }
