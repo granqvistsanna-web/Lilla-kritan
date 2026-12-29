@@ -1,5 +1,5 @@
 {
- "at": 1798509646,
+ "at": 1798509735,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken",
@@ -7,14 +7,6 @@
    "koad": 1798507724,
    "start": 1798507724,
    "slut": 1798508262,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798507902,
-   "start": 1798507903,
-   "slut": 1798508014,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798509644,
-   "start": 1798509644
+   "start": 1798509644,
+   "slut": 1798509735,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-de.mp4",
