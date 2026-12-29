@@ -1,5 +1,5 @@
 {
- "at": 1798566511,
+ "at": 1798566515,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -15,14 +15,6 @@
    "koad": 1798562872,
    "start": 1798563551,
    "slut": 1798564091,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "kort bit",
-   "koad": 1798562892,
-   "start": 1798562937,
-   "slut": 1798563536,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798565191,
-   "start": 1798565959
+   "start": 1798565959,
+   "slut": 1798566515,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
