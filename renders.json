@@ -1,5 +1,5 @@
 {
- "at": 1798516975,
+ "at": 1798518146,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-en.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798508262,
    "start": 1798508263,
    "slut": 1798509277,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798509043,
-   "start": 1798509043,
-   "slut": 1798509133,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4",
    "vad": "render",
    "koad": 1798516973,
-   "start": 1798516973
+   "start": 1798516973,
+   "slut": 1798518145,
+   "kod": 0
   }
  ]
 }
