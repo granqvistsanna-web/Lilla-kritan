@@ -1,5 +1,5 @@
 {
- "at": 1798552944,
+ "at": 1798553572,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798549991,
    "start": 1798550763,
    "slut": 1798552341,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
-   "vad": "sätter ihop",
-   "koad": 1798550000,
-   "start": 1798551073,
-   "slut": 1798551370,
    "kod": 0
   },
   {
@@ -93,7 +85,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "sätter ihop",
    "koad": 1798551905,
-   "start": 1798552523
+   "start": 1798552523,
+   "slut": 1798553572,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel/pussel-stader-1-hd-rust.mp4",
