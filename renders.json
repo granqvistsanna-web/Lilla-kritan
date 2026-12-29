@@ -1,14 +1,6 @@
 {
- "at": 1798564353,
+ "at": 1798564642,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798556752,
-   "start": 1798558167,
-   "slut": 1798558583,
-   "kod": 0
-  },
   {
    "text": "avsnitt/107-bussen-till-djungeln",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798563115,
-   "start": 1798564095
+   "start": 1798564095,
+   "slut": 1798564641,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
