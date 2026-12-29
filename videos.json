@@ -26835,8 +26835,9 @@
   "duration": 292.1,
   "rendered": "2026-12-29 01:20 (Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-de.mp4",
-  "status": "pagar",
-  "name": "106 Mit dem Bus zum Nordpol (tyska)"
+  "status": "klar",
+  "name": "106 Mit dem Bus zum Nordpol (tyska)",
+  "approved": 1798506139645
  },
  "078-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/078-de-1229-0134.mp4",
