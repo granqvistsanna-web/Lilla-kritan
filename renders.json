@@ -1,5 +1,5 @@
 {
- "at": 1798562601,
+ "at": 1798562643,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/bussen-till-djungeln-",
@@ -7,14 +7,6 @@
    "koad": 1798554238,
    "start": 1798557235,
    "slut": 1798557845,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798554652,
-   "start": 1798557241,
-   "slut": 1798557680,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1798562012,
-   "start": 1798562016
+   "start": 1798562016,
+   "slut": 1798562642,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
