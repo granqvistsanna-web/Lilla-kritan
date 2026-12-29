@@ -1,5 +1,5 @@
 {
- "at": 1798543867,
+ "at": 1798543874,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "kort bit",
-   "koad": 1798541209
+   "koad": 1798541209,
+   "start": 1798543873
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
