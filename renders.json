@@ -1,14 +1,6 @@
 {
- "at": 1798562375,
+ "at": 1798562593,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/a",
-   "vad": "render",
-   "koad": 1798553783,
-   "start": 1798557147,
-   "slut": 1798557234,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/bussen-till-djungeln-",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798561138,
-   "start": 1798561138
+   "start": 1798561138,
+   "slut": 1798562592,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
