@@ -26940,5 +26940,13 @@
   "status": "klar",
   "name": "104 Autobusem na sawannę (polska)",
   "approved": 1798521686705
+ },
+ "ABC-k4-gissa": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-k4-gissa-1229-0939.mp4",
+  "duration": 51.2,
+  "rendered": "2026-12-29 09:40 (prov 51 s: öppningen + nallen och klockan. Nalle v2 med ögon. Nya repliker som textremsa. Ingen människa har lyssnat på älgens hej-ljud än.)",
+  "file": "produktion/youtube/alfabet/abc-vaska/k/film/prov/abc-vaska-k-prov-gissa.mp4",
+  "status": "granska",
+  "name": "ABC väska K, prov: älgen hälsar, nallen gömmer sig, gissa ljudet"
  }
 }
