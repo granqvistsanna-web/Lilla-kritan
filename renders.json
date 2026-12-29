@@ -1,5 +1,5 @@
 {
- "at": 1798558709,
+ "at": 1798558711,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -7,14 +7,6 @@
    "koad": 1798552533,
    "start": 1798553785,
    "slut": 1798557230,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel",
-   "vad": "render",
-   "koad": 1798552636,
-   "start": 1798555128,
-   "slut": 1798555192,
    "kod": 0
   },
   {
@@ -130,7 +122,10 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798558708
+   "koad": 1798558708,
+   "start": 1798558709,
+   "slut": 1798558710,
+   "kod": 0
   }
  ]
 }
