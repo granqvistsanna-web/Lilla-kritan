@@ -27120,5 +27120,13 @@
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/shorts/02-vem-kommer-i-vassen-staende.mp4",
   "status": "granska",
   "name": "Short 067-2: Vem kommer i vassen"
+ },
+ "short-067-3-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-067-3-staende-1229-1951.mp4",
+  "duration": 26.6,
+  "rendered": "2026-12-29 19:51 (ny, stående helskärm, 27 s)",
+  "file": "avsnitt/067-grodan-och-badbollen-i-boken/shorts/03-smultron-pa-stra-staende.mp4",
+  "status": "granska",
+  "name": "Short 067-3: Smultron på strå"
  }
 }
