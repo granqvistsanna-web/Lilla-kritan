@@ -1,5 +1,5 @@
 {
- "at": 1798531864,
+ "at": 1798531871,
  "jobb": [
   {
    "text": "sprak.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798529858,
    "start": 1798530399,
    "slut": 1798531386,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798531069,
-   "start": 1798531159,
-   "slut": 1798531169,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798531782,
-   "start": 1798531842
+   "start": 1798531842,
+   "slut": 1798531870,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
