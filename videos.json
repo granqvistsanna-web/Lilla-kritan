@@ -26897,5 +26897,13 @@
   "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-pl.mp4",
   "status": "pagar",
   "name": "092 Nauka kolorów z kredką (polska)"
+ },
+ "106-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/106-pl-1229-0414.mp4",
+  "duration": 289.8,
+  "rendered": "2026-12-29 04:14 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-pl.mp4",
+  "status": "pagar",
+  "name": "106 Autobusem na biegun północny (polska)"
  }
 }
