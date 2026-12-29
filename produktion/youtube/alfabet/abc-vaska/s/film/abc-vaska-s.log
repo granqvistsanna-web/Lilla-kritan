@@ -1,0 +1,16 @@
+plats 1: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_s render -o film/abc-vaska-s.mp4
+rendering 9126 frames
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 913/9126 (10%) 11.5s
+frames 1826/9126 (20%) 22.5s
+frames 2738/9126 (30%) 32.6s
+frames 3651/9126 (40%) 42.8s
+frames 4563/9126 (50%) 53.5s
+frames 5476/9126 (60%) 69.0s
+frames 6389/9126 (70%) 82.3s
+frames 7301/9126 (80%) 99.7s
+frames 8214/9126 (90%) 117.7s
+frames 9126/9126 (100%) 133.8s
+encoding audio
+wrote film/abc-vaska-s.mp4 in 146.6s
+film/abc-vaska-s.mp4 frames 0..9126 (0.00s..304.20s) 1920x1080 in 146.7s

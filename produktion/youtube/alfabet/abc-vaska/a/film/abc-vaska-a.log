@@ -1,0 +1,16 @@
+plats 1: ../../../../target-rust/release/abc_vaska_a render -o film/abc-vaska-a.mp4
+rendering 8895 frames
+frames 890/8895 (10%) 13.6s
+frames 1779/8895 (20%) 27.6s
+frames 2669/8895 (30%) 40.3s
+frames 3558/8895 (40%) 51.8s
+frames 4448/8895 (50%) 64.2s
+WARN  usvgr::parser::image: Image has an invalid size. Skipped.
+frames 5337/8895 (60%) 74.4s
+frames 6227/8895 (70%) 86.0s
+frames 7116/8895 (80%) 100.1s
+frames 8006/8895 (90%) 113.0s
+frames 8895/8895 (100%) 125.5s
+encoding audio
+wrote film/abc-vaska-a.mp4 in 134.8s
+film/abc-vaska-a.mp4 frames 0..8895 (0.00s..296.50s) 1920x1080 in 134.8s

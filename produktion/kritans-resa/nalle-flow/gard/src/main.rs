@@ -29,8 +29,10 @@ pub fn skriv_json(mapp: &str, namn: &str, slut: f64, broms: [f64; 2], tut: f64, 
 fn kor<V: Video + Send + Sync>(v: &V) -> ExitCode {
     let bilder = Bilder::new().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
+    let v = &kresa_savann::en::EnTid(v);   // EN_TID: språkversioner
+    let v = &kresa_savann::nalle_flow::MedNalle(v);   // NALLE_TABELL: nallen ur Flow i samma rendering
     cli::new(v, RenderOptions { media: Some(&bilder), video_encoder_options: EncoderOptions { preferred_encoder: Some("libx264"),
-        codec_params: Some(&[("crf", "16"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
+        codec_params: kresa_savann::nalle_flow::kodning(&[("crf", "16"), ("preset", "medium"), ("tune", "animation")]), ..Default::default() }, ..Default::default() })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, /* MaxPerformance ger enstaka fel bildrutor, se format/fframes.md */ ..Default::default() }).expect("skia renderer"))
     .preview(fframes_native_player::cli_preview)
     .run()

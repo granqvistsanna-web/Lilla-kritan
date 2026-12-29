@@ -937,11 +937,70 @@ Sanna 27/12: *"lets make plan for kuba, india, australia"*. Samma kväll: *"Skri
 ### Ordning, bygge och frågor (tre länder)
 
 - **Ordning: Australien, Indien, Kuba.** Kängurun och koalan är lättast att känna igen, Indien kräver att solfjädern provas först, och Kuba är mest ny i formen.
-- **De blir en egen mix med en fjärde resa**, till exempel Madagaskar (123).
+- **De blir en egen mix med en fjärde resa**, till exempel Madagaskar (123) eller Polen (141). Mellan resorna får länder-mixen **kartan med landets flagga** och **Gissa flaggan** (Sanna 30/12), recept i [`kritans-resa-kartan.md`](kritans-resa-kartan.md) (utkast). Flaggorna finns bara där, inte inne i resorna.
 - **Kostar:** åtta dockor, en ny bildvariant `d` i bygget (a–c är fulla eller tagna), och Malin ca 1 850 tecken per film. Ingen ny musik.
 - **Börja inte bygga förrän** 134–137 är ur kön: Flow, programbygget och datorns två renderingsplatser är redan delade på fyra.
 
 Avgjort med manusen (Sanna 27/12): Kuba har en bil, Taj Mahal är med vid namn, och ordet är *pung*.
+
+### 29 · Bussen till Polen (141)
+
+Sanna 30/12: *"plan kritans resa to poland"*, och sedan *"Ja, skriv manuset"* med draken som stort ögonblick. **Manuset är godkänt av Sanna 30/12: [`avsnitt/141-bussen-till-polen/manus.md`](../avsnitt/141-bussen-till-polen/manus.md). Raderna där gäller före tabellerna här.** En landsresa som 138–140: landet är titeln och bussen åker genom flera landskap.
+
+*"Polen är ett land på andra sidan havet!"* Försommar: gamla stan med smala gavlar i ockra, rosa och ljusgrönt, sedan gröna ängar med röda vallmor, en by, en stor skog och till sist slottet vid floden i Kraków. Snurran i vallmorött.
+
+| | |
+|---|---|
+| **YouTube-titel** | *Bussen till Polen \| Stork, visent och draken som sprutar eld \| Lugn film för små barn \| Lilla Kritan* |
+| **Ikon i introt, och framme** | slottet på kullen (Wawel), utan draken, så att den inte avslöjas |
+| **Miniatyr** | storken stor, bussen liten bakom, *Polen* i märket |
+| **Melodi** | Landet (gitarr, cello, piano) |
+| **Kärna** | Det som ser farligt ut kan vara snällt |
+
+| Stopp | Delen som syns först | Det som händer | Malin |
+|---|---|---|---|
+| 1 **storken** | en lång röd näbb över det höga gräset | kliver fram på långa röda ben, lyfter näbben och klapprar | *Oj, en lång röd näbb! Vem är det där?* / *En stork!* / *Storken klapprar med näbben.* |
+| 2 **det målade huset** (sak) | en målad blomma på en vit vägg bakom ett träd | bussen kryper fram och hela huset syns. Fönsterluckorna öppnas, och där är det också blommor | *En blomma på en vägg! Vad är det där?* / *Ett hus med målade blommor!* / *I den här byn målar de blommor på husen.* |
+| 3 **visenten** | en lurvig brun rygg bakom granarna | kliver fram, ruskar på pälsen så att det dammar, och äter gräs | *Oj, en lurvig rygg! Vem är det där?* / *En visent!* / *Visenten är störst av alla djur i skogen.* |
+| 4 **draken** ★ (sak) | en taggig svans bakom en mur vid floden | klipp till utsidan: en drake av metall nedanför slottet, bussen liten bredvid. Draken står helt still. Paus. En liten varm låga, *fffuh*. Nallen hoppar till och fnissar. En låga till | *En taggig svans! Vad är det där?* / *En drake! Den är av metall.* / *Vänta …* / *Oj! Draken sprutar eld!* |
+
+**Ny sorts händelse:** eld. Alla andra resor har vatten, ljud, ljus eller något som växer. **Den får inte bli läskig:** draken ler, lågan är kort och rund, går uppåt åt sidan och aldrig mot bussen eller nallen, ljudet är en mjuk pust och inget vrål. Malin säger direkt att den är av metall. Barnet får en låga att bli förvånad av och en att vänta på.
+
+| Fikasak | Malin | Rörelse |
+|---|---|---|
+| pierogi, på ett fat med blå prickar | *Pierogi! Små, mjuka knyten.* | ånga stiger, nallen luktar |
+| papperstuppen (klippt ur färgat papper, i lager) | *En tupp av papper! Den är klippt med sax.* | lagren läggs på ett i taget, färg för färg |
+| storkboet på en stolpe | *Ett bo, högt uppe på en stolpe! Här bor storken.* | den lilla storken i boet klapprar |
+
+- **Pierogi säljs i en kiosk av en kafékvinna eller kaféman** (krav 2). Kolla vem de närmaste resorna har och ta den andra.
+- **Storken möts på ängen, inte vid boet**, annars är fikagissningen avslöjad.
+- **Staden** (krav 3): husraden på två djup i första bilden, och en husrad på kajen under slottet i återblicken och på slutplatsen.
+- **Fordon i bakgrunden:** ett litet tåg bland vallmofälten mellan huset och visenten (Gissa siluettens tåg, `tag-tjoff` lågt). Inte om resan hamnar i mix med en annan tågresa.
+- **Inga flaggor, inga dräkter, inga kyrkor med namn.** Flygande storkar är inte med (inga fåglar på himlen).
+
+**Avsteg och risker**
+- Fikapausens saker ska inte vara djur. Papperstuppen är en sak, men föreställer ett djur. Reserv: ett pepparkakshjärta (Toruń).
+- *Ett bo* står bland de för vanliga sakerna i krav 4. Ett jättestort risbo på en stolpe är något annat, men stolpen måste synas redan i teckningen.
+- *Pierogi* liknar *pirogen* i Helsingfors (137). Lägg inte de två resorna i samma mix.
+- Draken är en sak som ser ut som ett djur, som stenbjörnen i Berlin (128). Inte i samma mix.
+- Statyn i Kraków är ett konstverk av Bronisław Chromy. **Rita en egen drake**, använd inget foto av statyn som referens i Flow.
+
+**Sanna saker, kollade 30/12**
+
+| Sak | Läge |
+|---|---|
+| Storken är nästan stum och klapprar med näbben | kollad ([Countryfile](https://www.countryfile.com/msn-feed/white-storks-are-almost-voiceless)) |
+| Storkar bygger bo på stolpar i Polen. De är där från våren till slutet av augusti | kollad ([Springer](https://link.springer.com/article/10.1007/s10336-023-02143-y), [phys.org](https://phys.org/news/2013-08-poland-stork-friend.pdf)), bara sökträffarna lästa |
+| Byn Zalipie målar blommor på husen. Inte alla hus är målade | kollad ([Atlas Obscura](https://atlasobscura.com/places/the-painted-village-of-zalipie-zalipie-poland)) |
+| Visenten är Europas tyngsta vilda landdjur | kollad ([Wikipedia](https://en.wikipedia.org/wiki/European_bison)). Därför *störst i skogen*, inte *störst i världen* |
+| Drakstatyn i Kraków sprutar riktig eld med några minuters mellanrum | kollad ([Wikipedia](https://en.wikipedia.org/wiki/Wawel_Dragon_(statue))), källorna är oense om hur ofta. Säg inget tal |
+| Papperstuppar i färgade lager är typiska för Łowicz | kollad ([MSU](https://www.canr.msu.edu/resources/crafts-around-the-world-series-polish-wycinanki-traditional-cut-paper)) |
+
+**Att göra:** två dockor i profil (storken, visenten), draken som egen bild med lågan i kod, det målade huset med luckor, slottet på kullen, stadens husrad, äng med vallmo, granskog, flod med kaj, tre fikasaker och ikonen. Ljud: `albatross-klapper` provas till storken, elden och visentens frustande söks på Openverse. Malin ca 1 850 tecken. Ingen ny musik och inga nya Flow-klipp på nallen.
+
+**Ordning:** efter 138–140, som har inspelad röst men inga bilder. **Prova draken först:** en stillbild och lågan i 5 s, för hela resan hänger på att den är rolig och inte läskig. Den svenska filmen görs först, sedan blir den en självklar resa på Mała Kredka (*Autobusem do Polski*). Där behöver Malins rad om *ett land på andra sidan havet* skrivas om, för barnen bor i landet.
+
+**Avgjort:** draken är det stora ögonblicket (Sanna 30/12). Reserv om lågan blir läskig: storkboet, där ungarna tittar upp en efter en.
 
 ### Ordning, mixar och vad det kostar
 

@@ -15,10 +15,11 @@ const ordet = (s, fil) => { if (!/^Jag vet/.test(s)) return 0; if (!fil) return 
 const ROST = Object.fromEntries(readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => { const [, n, s] = /^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/.exec(l);
   const fil = existsSync(`${ROT}${MAPP}${n}.m4a`) ? `${MAPP}${n}.m4a` : null;
   return [n.split('-')[0], { text: s, fil, l: fil ? probe(fil) : 0.726 + 0.0405 * s.length + 0.254 * (s.match(/[!.,?…]+ (?=\S)/g) || []).length, ord: ordet(s, fil) }]; }));
-const MUSIK = 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', MUSIKVOL = 0.2, FRAGA = 2.5;
+// musiken: den långa melodin Landet (gitarr, cello, filtpiano; 5:00, -17,8 LUFS) lågt, ca -35,5 LUFS i filmen (Sanna 2026-12-30: "new music bg long soundtrack on low")
+const MUSIK = 'assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a', MUSIKVOL = 0.13, MUSIKLANGD = 300, FRAGA = 2.5;
 // [rad, Malin börjar (s in, efter handlingen), paus efter repliken, radens minsta längd för rörelsen]
 const RADER = [
-  ['00', null, 0, 3.2], ['01', 2.7, 1.0, 6.2], ['02', 0.5, 0.8, 0], ['02s', null, 0, 3.6],
+  ['00', null, 0, 0.8], ['01', 2.3, 1.0, 6.4], ['02', 0.5, 0.8, 0], ['02s', null, 0, 3.6],
   ['03', 2.2, FRAGA, 0], ['04', 0.2, 0.9, 0], ['05', 0.4, 0.9, 0], ['06', 1.0, 0.9, 3.9], ['06s', null, 0, 4.8],
   ['07', 2.5, FRAGA, 0], ['08', 0.2, 0.9, 0], ['09', 0.4, 0.9, 0], ['10', 1.0, 0.9, 3.2], ['10s', null, 0, 4.0],
   ['11', 2.7, FRAGA, 0], ['12', 0.3, 0.8, 0], ['13', 0.4, 0.3, 1.7], ['14', 1.3, 1.1, 3.0], ['15', 0.4, 0.9, 0], ['16', 0.7, 0.9, 3.0],
@@ -40,8 +41,8 @@ for (const [id, malin, efter, min] of RADER) {
   t += d; }
 if (ut.filter(r => r.text).length !== Object.keys(ROST).length) throw new Error('rader utan replik eller repliker utan rad');
 const LANGD = +t.toFixed(3), tid = id => ut.find(r => r.id === id).t;
-// musiken från 0, halverad från sängen (samma ställe i filen); bitarna går 0,6 s i varandra. Filen är 252 s: är filmen längre börjar den om vid arket
-const ark = tid('48'), lang = LANGD > 252;
+// musiken från 0, halverad från sängen (samma ställe i filen); bitarna går 0,6 s i varandra. Är filmen längre än filen börjar den om vid arket
+const ark = tid('48'), lang = LANGD > MUSIKLANGD;
 for (const [a, b, k, ss, sist] of [[0, tid('44'), 1, 0, false], ...(lang ? [[tid('44'), ark, 0.5, tid('44'), false], [ark, LANGD, 0.5, 0, true]] : [[tid('44'), LANGD, 0.5, tid('44'), true]])])
   LJUD.push({ fil: MUSIK, t: a, ss, langd: +(b - a + (sist ? 0 : 0.6)).toFixed(3), vol: +(MUSIKVOL * k / 0.4).toFixed(3), fadeIn: a ? 0.6 : 1.5, fade: sist ? 2.5 : 0.6 });
 writeFileSync(HAR + 'src/rader.json', JSON.stringify({ LANGD, RADER: ut, LJUD }, null, 1));

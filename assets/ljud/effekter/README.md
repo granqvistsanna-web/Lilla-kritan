@@ -109,6 +109,7 @@ Lägger du till ett ljud: ny mapp med filerna numrerade från 1, en rad i tabell
 
 | Ljud | Tagningar | Längd | Används när |
 |---|---|---|---|
+| `slang-spruta` | 3 | 3 s | en vattenstråle ur en slang: elefantens snabel (096, 118), alligatorn (ABC väska A). ElevenLabs 2026-11-08 (originalet av nr 3 i iCloud, `Bildbank/sorterat/ljud/`, med elevenlabs.io som källa) |
 | `plask` | 4 | 0,3–1 s | ett litet plask |
 | `lera` | 3 | 0,9 s | lera, mjuka och mörka (lågpass 5 kHz): 1 ett hjul sjunker ner i lerpölen (långt, mjukt), 2 något lossnar ur leran med ett sugande plopp, 3 en liten lerklick landar (på kaninens nos). 1 och 3 ur [Mud squelches from child walking along woodland path](https://freesound.org/people/chris_dagorne/sounds/563155), chris_dagorne, 2 ur [squelching](https://freesound.org/people/tiddles451/sounds/547446), tiddles451, alla CC0 (098, Openverse 2026-12-17). Topp −6 dBFS |
 | `plask-stor` | 4 | 2 s | ett stort plask, någon hoppar i sjön |

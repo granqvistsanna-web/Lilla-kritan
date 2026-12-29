@@ -5,7 +5,10 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tidskarta } from '../../../verktyg/en-tid.mjs';
 // resorna med utskrift från bygg-gard.py. del: delarnas svenska rutor; saknas de räknas de ur utskriftens första rad (delar {…} slut … film …)
 const RESOR = { isen: { mapp: '106-bussen-till-isen', lista: 'is-lista.txt', karta: '-is' },
-  djungeln: { mapp: '107-bussen-till-djungeln', lista: 'djungel-lista.txt', karta: '-djungeln', namn: { fika: 'fika-djungeln', slut: 'slut-djungeln' }, vagen: 'vagen-in-djungeln' } };
+  djungeln: { mapp: '107-bussen-till-djungeln', lista: 'djungel-lista.txt', karta: '-djungeln', namn: { fika: 'fika-djungeln', slut: 'slut-djungeln' }, vagen: 'vagen-in-djungeln' },
+  berlin: { mapp: '128-bussen-till-berlin', lista: 'berlin-lista.txt', karta: '-berlin', namn: { fika: 'fika-berlin', slut: 'slut-berlin' }, vagen: 'vagen-in-berlin' },
+  washington: { mapp: '130-bussen-till-washington', lista: 'washington-lista.txt', karta: '-washington', namn: { fika: 'fika-washington', slut: 'slut-washington' }, vagen: 'vagen-in-washington' },
+  bondgarden: { mapp: '108-bussen-till-bondgarden', lista: 'gard-lista.txt', karta: '-bondgarden', namn: { fika: 'gard-fika', slut: 'gard-slut' }, vagen: 'gard-vagen-in' } };
 const urListan = r => { const m = readFileSync(`ljud/${r.lista}`, 'utf8').match(/^delar \{(.*)\} slut ([\d.]+) film ([\d.]+)/), d = [...m[1].matchAll(/'([^']+)': ([\d.]+)/g)].map(x => [r.namn[x[1]] ?? x[1], Math.round(x[2] * 30)]);
   const g = [['intro', 0], [r.vagen, 300], ...d, ['kort', Math.round(m[2] * 30)], ['', Math.round(m[3] * 30)]]; return g.slice(0, -1).map(([n, a], i) => [n, g[i + 1][1] - a]); };
 const SPR = process.argv[2] ?? 'en', PLATS = process.argv[3], IS = !!PLATS, R = PLATS && RESOR[PLATS], L = JSON.parse(readFileSync(`../../../avsnitt/${R ? R.mapp : '104-bussen-till-savannen'}/${SPR}/langder.json`)), FPS = 30;
@@ -28,7 +31,10 @@ mkdirSync(`plattor/${SPR}`, { recursive: true });
 // kapningarna i kameran (kamera-*.txt, lage-*.txt): hamnar en engelsk bildruta mellan rutan före och efter klippet flyttas den till rutan efter, så att Rust och lagg-pa.py klipper på samma ruta
 const KAM = { giraffen: 'kamera-giraff', lejonet: 'kamera-lejon', zebran: 'kamera-zebra', elefanten: 'kamera-elefant', fika: 'kamera-fika', slut: 'lage-slut', 'vagen-in': 'lage-vagen-in',
   salen: 'kamera-sal', raven: 'kamera-rav', valen: 'kamera-val', isbjornen: 'kamera-isbjorn', 'fika-is': 'kamera-fika-is', 'slut-is': 'lage-slut-is', 'vagen-in-is': 'lage-vagen-in-is',
-  grodan: 'kamera-groda', apan: 'kamera-apa', sengangaren: 'kamera-sengangare', papegojan: 'kamera-papegoja', 'fika-djungeln': 'kamera-fika-djungeln', 'slut-djungeln': 'lage-slut-djungeln', 'vagen-in-djungeln': 'lage-vagen-in-djungeln' };
+  grodan: 'kamera-groda', apan: 'kamera-apa', sengangaren: 'kamera-sengangare', papegojan: 'kamera-papegoja', 'fika-djungeln': 'kamera-fika-djungeln', 'slut-djungeln': 'lage-slut-djungeln', 'vagen-in-djungeln': 'lage-vagen-in-djungeln',
+  sparven: 'kamera-sparv', sparvagnen: 'kamera-sparvagn', vildsvinet: 'kamera-vildsvin', stenbjornen: 'kamera-stenbjorn', 'fika-berlin': 'kamera-fika-berlin', 'slut-berlin': 'lage-slut-berlin', 'vagen-in-berlin': 'lage-vagen-in-berlin',
+  tvattbjornen: 'washington-kamera-tvatt', vitahuset: 'washington-kamera-hus', gasen: 'washington-kamera-gas', washingtontornet: 'washington-kamera-torn', 'fika-washington': 'kamera-fika-washington', 'slut-washington': 'lage-slut-washington', 'vagen-in-washington': 'lage-vagen-in-washington',
+  kon: 'kamera-gard-kon', grisen: 'kamera-gard-grisen', honan: 'kamera-gard-honan', 'gard-fika': 'kamera-gard-fika', 'lamm-a': 'kamera-gard-lamm-a', 'lamm-ute': 'lage-gard-lamm-ute', 'lamm-b': 'kamera-gard-lamm-b', 'gard-slut': 'lage-gard-slut', 'gard-vagen-in': 'lage-gard-vagen-in' };
 const klippen = n => { const k = readFileSync(`plattor/${KAM[n]}.txt`, 'utf8').trim().split('\n').map(r => r.split(' ').map(Number)); return k.flatMap((r, i) => i && (Math.abs(Math.log(r[3] / k[i - 1][3])) > 0.1 || Math.hypot(r[1] - k[i - 1][1], r[2] - k[i - 1][2]) > 60) ? [r[0]] : []); };
 const delar = G.map(([n, t0, r], i) => { const e0 = Math.round(fram(gr[i]) * FPS), e1 = Math.round(fram(gr[i + 1]) * FPS);
   if (KAM[n]) { const C = klippen(n), hopp = t => { const c = C.find(c => t > c - 1 / FPS + 1e-4 && t < c); return c == null ? t : Math.round(c * FPS) / FPS; }; 

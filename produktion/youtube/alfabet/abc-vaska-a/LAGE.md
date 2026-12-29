@@ -2,7 +2,7 @@
 
 ## Börja här (29/12)
 
-**Läge:** tredje utkastet, med Malins röst, 4:56 (296,5 s), ligger på feedbacksidan som `ABC-a4` under *Att granska*. Väntar på Sanna. Inget är committat.
+**Läge: slutrenderad.** Sanna godkände A 29/12 (*"Ja, slutrendera A"*). Filmen: `../abc-vaska/a/film/abc-vaska-a-klar.mp4`, 1920 × 1080, 5:03 (303,2 s), −15,1 LUFS, på feedbacksidan som `ABC-a4` (klar). Samma bild som den godkända förhandsvisningen (jämförd ruta för ruta). Miniatyren (`thumbnail/miniatyr-strimma.png`, hjälten med `thumbnail/hjalte.sh`) och `youtube.md` är godkända av Sanna 29/12. Kvar: uppladdning på YouTube. Inget är committat.
 
 - [x] `manus.md`, `rost.txt` (62 repliker, 1 830 tecken), `bilder.md`, `ljud.md`
 - [x] nya ljud (`gor-ljud.py`). **Ingen har lyssnat på dem**
@@ -10,11 +10,12 @@
 - [x] scenen `../abc-vaska/a/src/film.rs`, handmått, stillbilder, utkast, täta bilder (6/s)
 - [x] `qa-film.sh` på det rättade utkastet: tomma rader
 - [x] oberoende granskning av första utkastet, rättningarna kontrollerade i nya filmen
-- [ ] Sannas anteckning på `ABC-a4` (4:26 *"polish legs sitting"*): fyra varianter att välja mellan, se nedan
+- [x] Sannas anteckning på `ABC-a4` (4:26 *"polish legs sitting"*): variant 2, inlagd 29/12
+- [x] slutet på (29/12): övergången, kritcirkeln runt älgen och ankan, prenumerera-kortet
 - [x] älgen hälsar (29/12): `a1` och `h2`, ljuden i `ALG` i `film.rs`. **Ingen har lyssnat på dem i filmen**
 - [x] Malins röst (Sannas ja 29/12) och tiderna efter den, se nedan. **Ingen människa har lyssnat på den**
-- [ ] Sannas ja till utkastet med röst
-- [ ] slutrendering
+- [x] Sannas ja till utkastet med röst (29/12)
+- [x] slutrendering (29/12). `qa-film.sh` flaggar fyra stilla bilder på ca 3,5 s (`2b`, `3b`, `4b`, `5b`: älgen är borta och letar), likadana i den godkända
 
 ## Malins röst inlagd 2026-12-29
 
@@ -25,7 +26,7 @@
 - Whisper hör *"Hej då, Alien"* i sista hejdået när filen spelas för sig, som i S, G och T, men rätt i hela tagningen och i filmen. Lyssna gärna på *"Armarna åker upp"* (0:38, hörs som "arman") och *"Alligator börjar på A"* (3:19, hörs som "börjar gå A"): orden är lite hopdragna. `qa-film.sh` på filmen: tomma rader.
 - Förra utkastet utan röst: `../abc-vaska/a/film/aldre/abc-vaska-a-snabb-2-utan-rost.mp4`.
 
-## Benen på ankan: väntar på Sannas val (29/12)
+## Benen på ankan: variant 2 (Sannas val 29/12)
 
 Sanna efter tredje utkastet: *"legs on duck still look wonky"*, *"do you have to draw new legs?"*, *"show me the four leg variants"*. Inga nya ben ritas: älgens vanliga benbilder ligger nu bakom kroppen och framför ankan (`benen()` i `film.rs`, i stället för `plagget`), och älgen sitter lägre.
 
@@ -38,7 +39,7 @@ Fyra varianter: `ben-varianter.jpg` och `ben-varianter-rorelse.jpg` (två lägen
 | 3 | 12,18,-48 | 0.56 |
 | 4 | 38,44,4 | 0.56 |
 
-**Kvar:** `film.rs` läser talen ur miljövariablerna `BEN` och `SITS` (`prov()` och `sits()`), bara för provet. Skriv in den valda varianten som konstanter innan filmen renderas. Filmen på `ABC-a4` har fortfarande de gamla benen. Därefter: täta bilder av `g6`, `g7`, `h2`, hela förhandsvisningen, `avslut.sh`, `qa-film.sh`, uppladdning.
+Sanna: *"ta variant 2 för benen på ankan, rendera A och lägg på slutet älgen ankan"*. Talen är konstanterna `BEN` och `SITS` i `film.rs`. Slutet, från `../abc-vaska/`: `bash ../../../../verktyg/rendera-plats.sh bash avslut.sh a a/film/abc-vaska-a-snabb.mp4 --mitt 1065,550 --ring 500` (`--ring` är nytt: kritcirkeln rymmer både älgen och ankan). Filmen: `../abc-vaska/a/film/abc-vaska-a-snabb-klar.mp4`, `qa-film.sh`: bara det svarta före och efter kortet, −15,1 LUFS. `g6`, `g7` och `h2` är kontrollerade i täta bilder. Förra versionen: `film/aldre/abc-vaska-a-snabb-3-gamla-benen*.mp4`.
 
 Tidigare samma dag provades ben med böjda knän och ett hopp upp på ankan. De är borttagna.
 
@@ -73,5 +74,7 @@ Lämnat: luftmadrassen blir en randig pelare när den växer (det är skämtet),
 4. Måtten i `film.rs` (`sak(…)`, `Ting.wh`, `Ritad.wh`, `BANDWH`, `PUFF`, `SKIVOR`, `FILM.plagg`) ska vara lika med `a/data/matt.json`.
 
 ## Att rendera
+
+Full upplösning, från `abc-vaska/a/`: `bash ../../../../../verktyg/rendera-plats.sh ../../../../../target-rust/release/abc_vaska_a render -o film/abc-vaska-a.mp4` (ca 2,5 min), sedan `avslut.sh` som ovan.
 
 Från `abc-vaska/`: `bash a/utkast.sh` (bygger och renderar genom kön, sparar loggen, renderar om en gång om `Compilation took longer` finns där).

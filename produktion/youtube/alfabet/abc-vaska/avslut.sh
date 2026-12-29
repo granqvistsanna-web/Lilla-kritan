@@ -1,12 +1,12 @@
 #!/bin/bash
 # Lägger slutet på en färdig ABC väska-film: kritövergången in i rummet framme (g1), kritirisen i slutet och prenumerera-kortet.
-#   bash ../../../../verktyg/rendera-plats.sh bash avslut.sh <bokstav> <film.mp4> [--mitt x,y] [--typ c-000000] [--ut ut.mp4]
-# --mitt: där irisen stannar och sluter sig (1920 × 1080), älgens mitt (magen) i sista slaget. --typ: övergången ur verktyg/kritovergang (c = regnbåge).
+#   bash ../../../../verktyg/rendera-plats.sh bash avslut.sh <bokstav> <film.mp4> [--mitt x,y] [--ring r] [--typ c-000000] [--ut ut.mp4]
+# --mitt: där irisen stannar och sluter sig (1920 × 1080), älgens mitt (magen) i sista slaget. --ring: ringens radie (350 rymmer älgen). --typ: övergången ur verktyg/kritovergang (c = regnbåge).
 # Filmen läses bara: resultatet blir <film>-klar.mp4 bredvid. Samma upplösning, så både förhandsvisning och full. Rendera om filmen? Kör om skriptet.
 set -euo pipefail
 [ $# -ge 2 ] || { sed -n 2,5p "$0"; exit 1; }
-B=$1; FILM=$2; UT=${2%.mp4}-klar.mp4; MITT=960,610; TYP=c-000000; shift 2
-while [ $# -gt 1 ]; do case $1 in --mitt) MITT=$2;; --typ) TYP=$2;; --ut) UT=$2;; *) echo "okänt: $1"; exit 1;; esac; shift 2; done
+B=$1; FILM=$2; UT=${2%.mp4}-klar.mp4; MITT=960,610; RING=350; TYP=c-000000; shift 2
+while [ $# -gt 1 ]; do case $1 in --mitt) MITT=$2;; --ring) RING=$2;; --typ) TYP=$2;; --ut) UT=$2;; *) echo "okänt: $1"; exit 1;; esac; shift 2; done
 ROT=$(cd "$(dirname "$0")/../../../.." && pwd); KO=$ROT/verktyg/kritovergang; E=$ROT/assets/ljud/effekter; KORT=$ROT/produktion/youtube/prenumerera/prenumerera.mp4
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 pr() { ffprobe -v error -select_streams v:0 -show_entries "stream=$1" -of csv=p=0 "$2" | tr -d ','; }
@@ -16,10 +16,10 @@ W=$(pr width "$FILM"); H=$(pr height "$FILM"); L=$(pr duration "$FILM"); G1=$(ti
 awk "BEGIN{d=$L-$SLUT; exit !(d<0.1 && d>-0.1)}" || { echo "filmen är $L s men abc_vaska_$B säger $SLUT s: rendera om filmen eller bygg om"; exit 1; }
 [ -f "$KO/bilder/$TYP.mov" ] || node "$KO/render.mjs" "$TYP" >&2
 # kritirisen: som i recept 3 (kort.rs): krymper till en ring på 1,1 s, står 0,35 s, sluter sig på 0,5 s, svart 0,4 s
-uv run -q --with pillow python - "$MITT" <<'P' | ffmpeg -v error -y -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 -i - -c:v qtrle "$T/iris.mov"
+uv run -q --with pillow python - "$MITT" "$RING" <<'P' | ffmpeg -v error -y -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 -i - -c:v qtrle "$T/iris.mov"
 import sys, math
 from PIL import Image, ImageDraw
-x, y = map(float, sys.argv[1].split(',')); R = 350   # ringen rymmer hela älgen med hornen
+x, y = map(float, sys.argv[1].split(',')); R = float(sys.argv[2])   # 350 rymmer hela älgen med hornen
 mj = lambda u: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, u)))
 for i in range(71):
     s = i / 30; r = 1400 + (R - 1400) * mj(s / 1.1) if s < 1.45 else R * (1 - mj((s - 1.45) / 0.5))

@@ -1,0 +1,62 @@
+01-bussen-till-berlin  [happy] Zobacz! Autobus dojechał do Berlina!
+01b-en-stor-stad  [surprised] Berlin to duże miasto w Niemczech!
+02-hej-nallen  [warm] A tu jest miś! Cześć, misiu!
+03-vad-finns-i-berlin  [curious] Co zobaczymy w Berlinie?
+04-nu-aker-vi  [cheerful] Jedziemy!
+05-vem-ar-det  [curious] Oj! A kto to?
+06-en-sparv  [happy] Wróbelek!
+07-sparven-badar-i-sand  [playful] Wróbelek kąpie się w piasku!
+08-fjadrarna-rena  [warm] Piasek czyści mu piórka.
+10-hej-da-sparven  [happy] Pa, pa, wróbelku!
+11-vi-aker-vidare  [cheerful] Jedziemy dalej!
+12-skenor-i-gatan  [curious] Hmm… tory na ulicy! A co tu jeździ?
+13-en-sparvagn  [happy] Tramwaj!
+14-sparvagnen-plingar  [playful] Tramwaj dzwoni.
+15-sparvagnarna-ar-gula  [surprised] W Berlinie tramwaje są żółte!
+16-hej-da-sparvagnen  [happy] Pa, pa, tramwaju!
+17-bussen-rullar-igen  [cheerful] Autobus znowu rusza!
+24-bussen-tar-paus  [warm] Teraz autobus robi przerwę.
+25-vill-du-fika  [curious] Napijesz się czegoś, misiu? A potem zobaczymy, co jeszcze jest w Berlinie!
+26-ja-vad-kul  [happy] O tak, ale fajnie!
+27-nallen-dricker-varm-mjolk  [warm] Mmm! Miś pije ciepłe mleczko.
+28-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+29-vad-blir-det  [curious] Hmm… co to będzie?
+30-en-munk  [happy] Pączek!
+31-mjuk-och-full-av-sylt  [warm] Pączek jest mięciutki i pełen dżemu.
+32-vad-blir-det-nu  [curious] A teraz? Co to będzie?
+33-ett-hogt-torn  [happy] Wysoka wieża!
+34-kulan-glittrar  [surprised] Kula błyszczy w słoneczku.
+35-och-vad-blir-det-nu  [curious] I jeszcze jeden rysunek! Co to będzie?
+36-en-kringla  [happy] Precel!
+37-sparven-far-en-smula  [warm] Okruszek dla wróbelka!
+38-tack-kritan  [warm] Dziękujemy, kredko!
+39-nu-aker-vi  [cheerful] Koniec przerwy! Jedziemy!
+18-en-borstig-rygg  [curious] Oj, jaki włochaty grzbiet! A kto to?
+19-ett-vildsvin  [happy] Dzik!
+20-letar-mat-med-trynet  [playful] Dzik szuka ryjkiem jedzenia.
+21-i-berlin-bor-vildsvin  [surprised] W Berlinie mieszkają dziki!
+22-hej-da-vildsvinet  [happy] Pa, pa, dziku!
+23-da-aker-vi-lite-till  [cheerful] Jedziemy jeszcze kawałek!
+40-tva-runda-oron  [curious] Dwa okrągłe uszka! A kto to?
+41-en-bjorn  [happy] Niedźwiedź!
+42-nallen-vinkar  [warm] Miś do niego macha.
+43-bjornen-vinkar-inte  [curious] Ale niedźwiedź nie macha.
+44-den-ar-av-sten  [surprised] Ojej, on jest z kamienia!
+45-berlins-eget-djur  [warm] Niedźwiedź to symbol Berlina.
+46-hej-da-stenbjornen  [happy] Pa, pa, kamienny niedźwiedziu!
+47-snart-framme  [cheerful] Już prawie jesteśmy!
+48-vad-mycket-vi-har-sett  [happy] Ale dużo widzieliśmy!
+49-sparven  [warm] Wróbelek.
+50-sparvagnen  [warm] Tramwaj.
+51-vildsvinet  [warm] Dzik.
+52-stenbjornen  [warm] Kamienny niedźwiedź.
+53-munken  [warm] Pączek.
+54-tornet  [warm] Wieża.
+55-och-kringlan  [warm] I precel.
+56-bussen-ar-framme  [happy] Jesteśmy na miejscu, przy Bramie Brandenburskiej!
+56b-fyra-hastar  [surprised] Na samej górze stoją cztery konie.
+57-tack-bussen  [warm] Dziękujemy, autobusie!
+58-vilken-fin-resa  [happy] Och, jaka fajna wycieczka!
+59-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+60-hej-da-berlin  [happy] Pa, pa, Berlinie!
+61-hej-da-nallen  [happy] Pa, pa, misiu! Do zobaczenia!

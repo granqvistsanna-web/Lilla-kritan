@@ -8,7 +8,7 @@ Fyll i avsnittsnumret när en sak har varit med (B = bara i bakgrunden, S = stat
 |---|---|---|
 | 🦋 Fjäril | Fjärilen Fia | 001 (B), 003 (B), 004 (B), 005 (B), 006 (S, plan), 007 (B, plan), 008 (S, plan), 011 (B, plan), 014 (S) |
 | 🐝 Humla | Humlan Humle | 001 (B), 005 (S), 008 (S, plan), 009 (S, plan), 010 (S, plan), 011 (S, plan) |
-| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan), 119 (träbussen, plan), 120 (träbussen, plan), 122 (träbussen, plan), 123 (träbussen, plan), 124 (träbussen, plan) |
+| 🚌 Buss | Bussen Bettan | 001, 002, 003, 004, 013 (S, plan), 104 (träbussen, plan), 106 (träbussen, plan), 107 (träbussen, plan), 110 (träbussen, plan), 111 (träbussen, plan), 119 (träbussen, plan), 120 (träbussen, plan), 122 (träbussen, plan), 123 (träbussen, plan), 124 (träbussen, plan), 141 (träbussen, plan) |
 | ✈️ Flygplan | Flygplanet Pella | 003 (B), 004 (B), 009 (B, plan), 010 (B, plan), 011 (B, plan), 012 (S, plan), 013 (B, plan), 014 (B), 087 (plan) |
 | 🚜 Traktor | Traktorn Tuff, Gröna traktorn (sak) | 002 (S), 003 (S), 004 (S), 008 (B, plan), 012 (S, plan), 014 (Gröna traktorn), 093 (sak, plan) |
 | 🐭 Mus | Musen Mille | 001, 002, 005, 006 (S, plan), 007 (S, plan), 009 (S, plan), 019 (plan), 083 (plan), 095 (plan) |

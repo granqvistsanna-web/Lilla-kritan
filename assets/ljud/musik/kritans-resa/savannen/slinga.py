@@ -2,7 +2,7 @@
 import subprocess,os,sys,numpy as np
 from scipy.ndimage import gaussian_filter1d
 os.chdir(os.path.dirname(os.path.abspath(__file__))); SR=44100; X=sys.argv[1]; SLAG=60/float(sys.argv[3]) if len(sys.argv)>3 else {'a':60/80,'b':60/84}[X]; NAMN=sys.argv[2] if len(sys.argv)>2 else 'savann-badd';      # ../isen/isen-badd för 106
-LANGD=300
+LANGD=int(os.environ.get('LANGD',300)); UT='-lang' if LANGD==300 else f'-lang-{LANGD}'      # LANGD=360: sex minuter, till <namn>-lang-360.m4a
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{NAMN}-{X}.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
 SLUT=os.environ.get('SKARV')=='slut'      # SKARV=slut: ingen taktskarv, tagningen klingar ut, vilar 1,2 s och börjar om från början (långa tagningar som slutar i tystnad)
 if SLUT: x=np.vstack([x,np.zeros((3*SR,2))])
@@ -27,7 +27,7 @@ skarvar=[]
 while len(ut)<LANGD*SR+n:
     s=len(ut)-n; skarvar.append(round(s/SR,2)); ny=y[ib:ia+n].copy(); ut[s:]=ut[s:]*np.cos(w)+ny[:n]*np.sin(w); ut=np.vstack([ut,ny[n:]])
 ut=ut[:LANGD*SR]; ut*=.8/abs(ut).max(); print('skarvar vid',skarvar)
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','aac','-b:a','256k',f'{NAMN}-{X}-lang.m4a'],input=ut.astype(np.float32).tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','aac','-b:a','256k',f'{NAMN}-{X}{UT}.m4a'],input=ut.astype(np.float32).tobytes(),check=True)
 u=ut.mean(1); k=len(u)//(3*SR); print('dB per 3 s',*(20*np.log10(np.sqrt((u[:k*3*SR].reshape(k,-1)**2).mean(1))+1e-6)).round().astype(int))
 e=np.sqrt((u[:len(u)//4410*4410].reshape(-1,4410)**2).mean(1)); 
 for s in skarvar: i=int(s*10); print('runt',s,(20*np.log10(e[i-8:i+12])).round().astype(int))

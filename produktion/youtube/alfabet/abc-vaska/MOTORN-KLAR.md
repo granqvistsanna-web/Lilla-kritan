@@ -151,7 +151,7 @@ bash ../../../../verktyg/rendera-plats.sh bash avslut.sh t t/film/scenen.mp4 --m
 
 Det lägger kritövergången (regnbågen, `verktyg/kritovergang`) över klippet till kalaset eller platsen framme (`g1`), en kritiris som stannar runt älgen och sluter sig i slutet av `h2`, och prenumerera-kortet, som är outrot. Ljudet hamnar på −15 LUFS. Resultatet blir `…-klar.mp4` bredvid, originalet rörs inte.
 
-- `--mitt x,y` är älgens mitt i sista bilden (1920 × 1080). `--typ a-f28d3c` byter övergång.
+- `--mitt x,y` är älgens mitt i sista bilden (1920 × 1080). `--typ a-f28d3c` byter övergång. `--ring 500` gör kritcirkeln större (350 som standard), när älgen sitter på något som ska synas (ankan i A).
 - Tiderna läses ur programmet, så bygg inte om mellan renderingen och slutet. Stämmer inte längden stannar skriptet.
 - Låt `h2` vara minst ca 6,4 s: irisen tar de sista 2,4 s och ska inte ligga över *"Hej då"*.
 - Låt älgen vara ute ur bild högst 1 s innan `f3` tar slut, annars står rummet tomt före övergången.

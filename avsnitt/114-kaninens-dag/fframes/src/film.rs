@@ -35,7 +35,7 @@ const FR: [f64; 7] = [2.05, 2.35, 2.05, 2.35, 2.05, 2.05, 2.05];
 /// vandringarna börjar så här långt till vänster om saken
 const GX: f64 = -600.;
 pub static RADER: LazyLock<Vec<Rad>> = LazyLock::new(|| { use Klipp::*; vec![
-    rad("00", "", Titel, [0., 3.3], 0., [3.3, 0.], 0.),
+    rad("00", "", Titel, [0., INTRO], 0., [INTRO, 0.], 0.),
     rad("01-titta-en-kanin", "Titta! En kanin.", Sover, [0., 2.2], 1.9, [0., 0.], 0.7),
     rad("02-kaninen-sover", "Schh … Kaninen sover.", Sover, [0., 1.], 1.2, [0., 0.], 0.8),
     rad("03-var-ar-klockan", "Men var är klockan?", Tomt, [0., 1.], 1.2, [0., 0.], 0.2),
@@ -169,6 +169,24 @@ pub fn lager(t: f64) -> (Option<Nu>, Option<Nu>, f64) {
     let q = if k == 0 { 1. } else { e(t, START[k], START[k] + GLIDER) };
     let (denna, forra) = (Some(nu(i, t)), if q < 1. { Some(nu(k - 1, t)) } else { None });
     if upp { (forra, denna, q) } else { (denna, forra, 1. - q) }
+}
+
+// ---- introt: dagen i en blick ----
+/// Introt (Sanna 2026-12-30, *"more engaging intro"*): titeln slås upp, solen går sin båge över den, väggen byter till varje klockslags färg
+/// och dagens sju märken slås upp ett i taget under titeln. Sist kommer månen, och allt lämnar bilden innan sängen glider in.
+pub const INTRO: f64 = 7.0;
+/// när allt börjar lämna bilden
+pub const INTRO_UT: f64 = 6.2;
+/// märke i slås upp, 0,52 s mellan
+pub fn intro_marke(i: usize) -> f64 { 1.5 + 0.52 * i as f64 }
+/// solens väg över titeln: 0 nere till vänster, 1 nere till höger
+pub fn intro_sol(t: f64) -> f64 { ((t - 0.9) / 4.0).clamp(0., 1.) }
+/// väggen: natten, sedan varje klockslags färg just när dess märke slås upp, och natten igen med det sista
+pub fn intro_vagg(t: f64) -> [f64; 3] {
+    let c = ((t - intro_marke(0)) / 0.52 + 1.).clamp(0., 7.);
+    let i = (c as usize).min(6);
+    // färgen står still och byter först strax före nästa märke: två ljusa färger blandade blir grå
+    std::array::from_fn(|j| mix(VAGG[i][j], VAGG[i + 1][j], e(c, i as f64 + 0.55, i as f64 + 1.)))
 }
 
 // ---- klockan, alltid i bild ----

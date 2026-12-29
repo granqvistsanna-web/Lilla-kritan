@@ -1,4 +1,13 @@
-# 112 Vad gör kaninen? – läget 2026-12-28
+# 112 Vad gör kaninen? – läget 2026-12-30
+
+**Putsad bild, nytt intro och ny musik** (Sanna 2026-12-30: *"polish design and more engaging intro"*, *"more visually stunning and engaging"*, *"use more new music bg long soundtrack on low"*). Allt är Claudes förslag och inget av det är godkänt. Rösten, replikerna och rörelserna vid sakerna är orörda.
+
+- **Introt:** förut stod titeln ensam i 3,2 s på tom vägg och Malin kom in efter 5,9 s. Nu poppar titeln in ord för ord under den första sekunden (*kaninen?* i gult, mörklila skugga, fyra glimtar), kaninen går in under den från 0,8 s och ser upp på den, och Malin säger *"Titta!"* efter 2,7 s. Titeln sitter på väggen, svävar svagt och flyger upp som klistermärkena före närbilden; kaninen följer den med blicken. Kameran sjunker mjukt in under de första fyra sekunderna. Filmen blev 2,4 s kortare (4:08).
+- **Ljuset:** varmt ljus mitt i bilden mellan väggen och figurerna, mörklila vinjett i hörnen, väggens ton faller ut på golvet under kritstrecket, golvskuggorna är mörklila i stället för grå (`ljuset()`, `vaggen()`, `skuggorna()` i `video.rs`).
+- **Natten:** medan kaninen lägger sig (rad 47, före *"God natt, kaninen"*) mörknar rummet till skymningsblått med ljuset kvar som en nattlampa över kudden. Det är ljust igen vid klistermärkesarket och mörkt när kameran kommer ner till *"Hej då, kaninen"* (`film::natt`, `natten()`). Vill Sanna inte ha det: låt `natt()` ge 0.
+- **Musiken:** `kritans-resa/landet/landet-badd-a-lang.m4a` (gitarr, cello, filtpiano, 5:00) i stället för `gissa-glad-plockig`, på 0,13 (ca −35,5 LUFS i filmen, förut −34), halverad från sängen som förut. Tagningen klingar ut vid 3:58 och börjar om lågt under *hej då*.
+
+## Läget 2026-12-28
 
 **Malins röst ligger i filmen.** Ny förhandsvisning i halv storlek: `film/vad-gor-kaninen-rost.mp4` (4:11, 7 522 bildrutor), på kortet `112` under Att granska. Ingen människa har lyssnat på den än. Inget är committat.
 

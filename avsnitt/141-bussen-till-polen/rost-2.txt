@@ -1,0 +1,12 @@
+05-en-lang-rod-nabb  [curious] Oj, en lång, röd näbb! Vem är det där?
+06-en-stork  [happy] En stork!
+07-klapprar-med-nabben  [warm] Storken klapprar med näbben.
+08-sa-pratar-storken  [playful] Så pratar storken!
+10-hej-da-storken  [happy] Hej då, storken!
+11-vi-aker-vidare  [cheerful] Vi åker vidare!
+12-en-blomma-pa-en-vagg  [curious] Hm … en blomma på en vägg! Vad är det där?
+13-ett-hus-med-blommor  [happy] Ett hus med målade blommor!
+14-i-den-har-byn  [warm] I den här byn målar de blommor på husen.
+15-runt-fonstret-ocksa  [amazed] Titta, runt fönstret också!
+16-hej-da-huset  [happy] Hej då, huset!
+17-bussen-rullar-igen  [cheerful] Bussen rullar igen!

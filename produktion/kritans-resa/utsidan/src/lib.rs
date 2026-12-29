@@ -225,7 +225,8 @@ impl VagenIn {
             if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(fil) { let _ = f.write_all(format!("{t:.4} {:.2} {:.2} {huvud:.3} {:.3}\n", mal[0], mal[1], -(nos as f64).to_degrees()).as_bytes()); }
         }
         // NALLE_TABELL: Flow-nallen direkt på fönstrets plats. Under glidet ligger den framför ramen i stället (glider())
-        let flow = if glid() && t >= GLID[0] - 1e-3 { Svgr::empty() } else { kresa_savann::nalle_flow::i_rutan() };
+        let flow = if glid() && std::env::var("GLID").as_deref() != Ok("skugga") && t >= GLID[0] - 1e-3 {   // GLID=skugga: bara glidets skugga (108 lamm-ute och slut, som inte glider in)
+             Svgr::empty() } else { kresa_savann::nalle_flow::i_rutan() };
         // ryggsäcken i det främre fönstret, botten under listen (den står på sätet)
         let [sh_, sack_x, sack_y] = self.sack_matt; let sw = sh_ * 645. / 721.;
         let sm_ = lok(vec3(FONSTER[SACK_F].0 - FONSTER[SACK_F].1 + sack_x, FONSTER_Y - FONSTER_HH - sack_y, Z_INNE));   // ryggsäckens fot, mitt

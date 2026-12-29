@@ -73,4 +73,6 @@ Samma recept som [`resa-mix`](../resa-mix/plan.md): `spel.sh` gör mellanrummen,
 
 ## Mix 2 sedan
 
+> **30/12:** förslag på ordning, ljud och nya saker står i [`resa-mixar-plan.md`](../resa-mixar-plan.md).
+
 De andra sex: Köpenhamn (126), Berlin (128), Rom (135), Brasilia (131), Oslo (136) och Helsingfors (137). Köpenhamn och Helsingfors har samma melodi och läggs långt ifrån varandra. Den mixen får egna nya pussel och teckningar.

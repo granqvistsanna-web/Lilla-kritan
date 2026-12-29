@@ -1,0 +1,12 @@
+karta-1  [warm] Titta, kartan!
+karta-2  [curious] Här ligger Indien.
+karta-3  [happy] Indiens flagga!
+karta-4  [calm] Orange …
+karta-5  [calm] vit …
+karta-6  [calm] och grön.
+karta-7  [excited] Nu åker vi till Indien!
+flagga-1  [curious] En flagga!
+flagga-2  [curious] Vilken färg fattas?
+flagga-3  [happy] Grön!
+flagga-4  [warm] Orange, vit och grön.
+flagga-5  [happy] Det är Indiens flagga!

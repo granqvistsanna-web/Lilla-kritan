@@ -446,6 +446,7 @@ impl Video for Filmen {
         }
         let t = (i + 0.01) / FPS as f64;
         let c = film::kam(t);
+        let (vagg, kant) = vaggen(ctx, c);
         let marken: Vec<S<'a>> = film::marken(t).into_iter().map(|m| { let (fil, _, _, farg, tilt, _) = film::ORD[m.nr]; let [x, y, d] = m.plats;
             svgr!(<g transform={format!("translate(0 {:.1})", m.dy)}>{klistermarke::skiva_bild(m.tid, x, y, d, m.t0, m.t1, farg, tilt, m.gnistor, ctx.get_image(&format!("marke-{fil}.png")).map(|im| (im, 0.98)))}</g>) }).collect();
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
@@ -455,14 +456,17 @@ impl Video for Filmen {
                 <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" /><feComposite in="d" in2="m" operator="in" /></filter></defs>
             <rect width="1920" height="1080" fill={PAPPER} />
             {ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />))}
-            <g transform={kamera(c)}>{vaggen(ctx, c)}{skuggorna(t, c)}{remsan(ctx, t, c, false)}</g>
-            {if t < T("01") { svgr!(<text x="960" y="560" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="170" fill={PAPPER} filter="url(#krita)" opacity={film::titel(t)}>"Vad gör kaninen?"</text>) } else { Svgr::empty() }}
+            <g transform={kamera(c)}>{vagg}</g>
+            {ljuset(c)}
+            <g transform={kamera(c)}>{kant}{skuggorna(t, c)}{titeln(t)}{remsan(ctx, t, c, false)}</g>
+            {natten(t, c)}
             {marken}
         </svg>)
     }
 }
-/// Väggen och kritstrecket (vaggen.py), lagda efter varandra så långt kameran ser. Väggen slutar 70 px ovanför MARK, golvet är papperet
-fn vaggen<'a>(c: C<'_, 'a, '_>, [cx, cy, z]: [f64; 3]) -> S<'a> {
+/// Väggen och kritstrecket (vaggen.py), lagda efter varandra så långt kameran ser. Väggen slutar 70 px ovanför MARK, golvet är papperet.
+/// Två lager: väggen, och kanten mot golvet (ljuset läggs emellan, så att golvet förblir benvitt)
+fn vaggen<'a>(c: C<'_, 'a, '_>, [cx, cy, z]: [f64; 3]) -> (S<'a>, S<'a>) {
     const W: f64 = 2664.;
     const H: f64 = 1888.;
     let (im, st) = (c.get_image("vagg-lila.png").expect("väggen"), c.get_image("streck-lila.png").expect("strecket"));
@@ -470,8 +474,12 @@ fn vaggen<'a>(c: C<'_, 'a, '_>, [cx, cy, z]: [f64; 3]) -> S<'a> {
     let j = (((MARK - 70. - (cy - 540. / z)) / H).ceil() as i32).max(1);
     let mut l: Vec<S<'a>> = vec![];
     for i in i.clone() { for j in (1..=j).rev() { l.push(svgr!(<image href={im.href()} x={i as f64 * W} y={MARK - 70. - j as f64 * H} width={im.metadata.width as f64} height={im.metadata.height as f64} />)); } }
+    let vagg = svgr!(<g>{l}</g>);
+    // väggens ton faller mjukt ut på golvet under kritstrecket, så att väggen står på golvet
+    let mut l = vec![svgr!(<g><linearGradient id="golvton" gradientUnits="userSpaceOnUse" x1="0" y1={MARK - 70.} x2="0" y2={MARK - 14.}><stop offset="0" stop-color="#6E5A9A" stop-opacity="0.22" /><stop offset="1" stop-color="#6E5A9A" stop-opacity="0" /></linearGradient>
+        <rect x={f1(cx - 960. / z - 10.)} y={MARK - 70.} width={f1(1920. / z + 20.)} height="56" fill="url(#golvton)" /></g>)];
     for i in i { l.push(svgr!(<image href={st.href()} x={i as f64 * W} y={MARK - 128.} width={st.metadata.width as f64} height={st.metadata.height as f64} />)); }
-    svgr!(<g>{l}</g>)
+    (vagg, svgr!(<g>{l}</g>))
 }
 /// Skuggorna på golvet, samma som i 117 och 118. En figur eller nalle som lyfter tappar sin skugga, och i badet ligger bara badkarets
 fn skuggorna<'a>(t: f64, [cx, _, z]: [f64; 3]) -> S<'a> {
@@ -481,8 +489,45 @@ fn skuggorna<'a>(t: f64, [cx, _, z]: [f64; 3]) -> S<'a> {
     if !matches!(film::DELAR[i].2, Del::Klipp(9)) { let a = nara(q.y) * (1. - e(q.x, OX[2] + TX - 420., OX[2] + TX - 330.) * (1. - e(q.x, OX[2] + 900., OX[2] + 901.))); l.push((q.x, 165. * (0.6 + 0.4 * a), a)); }
     let p = q.nalle.map_or_else(|| { let (p, _) = r::nallen(&r::fig(6, 0., t), 0.); [OX[3] + p[0], p[1]] }, |n| n.0);
     let a = nara(p[1] + 0.5 * 777. * NS * K); l.push((p[0], 95. * (0.6 + 0.4 * a), a));
-    svgr!(<g opacity="0.09">{l.into_iter().filter(|p| p.2 > 0. && (p.0 - cx).abs() < 960. / z + p.1).map(|(x, rx, a)| svgr!(<ellipse cx={f1(x)} cy={if x > OX[4] - 700. && x < OX[4] + 700. { MARK + 3. } else { MARK - 3. }} rx={f1(rx)} ry={f1((rx * 0.11).clamp(10., 26.))} fill="#000" opacity={format!("{a:.3}")} />)).collect::<Vec<_>>()}</g>)
+    svgr!(<g opacity="0.15">{l.into_iter().filter(|p| p.2 > 0. && (p.0 - cx).abs() < 960. / z + p.1).map(|(x, rx, a)| svgr!(<ellipse cx={f1(x)} cy={if x > OX[4] - 700. && x < OX[4] + 700. { MARK + 3. } else { MARK - 3. }} rx={f1(rx)} ry={f1((rx * 0.11).clamp(10., 26.))} fill="#2E2150" opacity={format!("{a:.3}")} />)).collect::<Vec<_>>()}</g>)
 }
+
+// ---- ljuset och titeln (2026-12-30) ----
+/// Varmt ljus mitt i bilden och en mörklila vinjett i hörnen, bara på väggen (mellan väggen och kritstrecket): väggen får djup, den som bilden
+/// handlar om står i ljuset, och golvet förblir benvitt
+fn ljuset<'a>([_, cy, z]: [f64; 3]) -> S<'a> {
+    let golv = ((MARK - 70. - cy) * z + 540.).clamp(0., 1080.);
+    svgr!(<g><clipPath id="ovan-golvet"><rect width="1920" height={f1(golv)} /></clipPath><radialGradient id="lampa" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#FFEFD2" stop-opacity="0.24" /><stop offset="0.55" stop-color="#FFEFD2" stop-opacity="0.07" /><stop offset="1" stop-color="#FFEFD2" stop-opacity="0" /></radialGradient>
+        <radialGradient id="vinjett" cx="50%" cy="46%" r="75%"><stop offset="0.58" stop-color="#2A1F4A" stop-opacity="0" /><stop offset="1" stop-color="#2A1F4A" stop-opacity="0.2" /></radialGradient>
+        <g clip-path="url(#ovan-golvet)"><rect width="1920" height="1080" fill="url(#lampa)" /><rect width="1920" height="1080" fill="url(#vinjett)" /></g></g>)
+}
+/// Natten: rummet mörknar till skymningsblått när kaninen blundar, med ljuset kvar som en nattlampa över kudden (film::natt)
+fn natten<'a>(t: f64, [cx, cy, z]: [f64; 3]) -> S<'a> {
+    let n = film::natt(t);
+    if n <= 0. { return Svgr::empty(); }
+    let (x, y) = ((OX[5] - 90. - cx) * z + 960., (MARK - 330. - cy) * z + 540.);
+    svgr!(<g><radialGradient id="natt" gradientUnits="userSpaceOnUse" cx={f1(x)} cy={f1(y)} r={f1(1050. * z)}><stop offset="0" stop-color="#F6EEF4" /><stop offset="0.4" stop-color="#C3BCE4" /><stop offset="1" stop-color="#7A74B6" /></radialGradient>
+        <rect width="1920" height="1080" fill="url(#natt)" opacity={format!("{n:.3}")} style="mix-blend-mode:multiply" /></g>)
+}
+/// Titeln på väggen ovanför kaninen (världens px): orden poppar in ett i taget, svävar svagt, glimtar, och flyger upp som klistermärkena före närbilden
+fn titeln<'a>(t: f64) -> S<'a> {
+    let ut = *film::TITEL_UT;
+    if t > ut + 0.8 { return Svgr::empty(); }
+    const X: f64 = film::HEJ;   // där kaninen stannar
+    let lyft = |i: usize| { let k = e(t, ut + 0.07 * i as f64, ut + 0.07 * i as f64 + 0.5); 700. * k * k };
+    let ord: Vec<S<'a>> = [("Vad", -507., PAPPER, -2.), ("gör", -181., PAPPER, 1.5), ("kaninen?", 328., "#FFD978", -1.)].into_iter().enumerate().map(|(i, (o, x, farg, v))| {
+        let a = film::TITEL_IN[0] + film::TITEL_IN[1] * i as f64; let k = e(t, a, a + 0.16);
+        if k <= 0. { return Svgr::empty(); }
+        let s = k * (1. + 0.07 * stund(t, a + 0.06, a + 0.44, 0.15));
+        let tr = format!("translate({} {}) rotate({}) scale({s:.3})", f1(X + x), f1(150. + 3. * sv(0.3, t + 0.9 * i as f64) - lyft(i)), f1(v - 7. * (1. - k)));
+        svgr!(<g transform={tr} font-family="Fredoka" font-weight="600" font-size="165" text-anchor="middle">
+            <text x="0" y="9" fill="#4F3D7E" opacity="0.55">{o}</text><text x="0" y="0" fill={farg}>{o}</text></g>) }).collect();
+    let a = film::TITEL_IN[0] + 2. * film::TITEL_IN[1] + 0.1;
+    let glimtar: Vec<S<'a>> = [(-680., 62., 30., 0.), (718., 38., 34., 0.12), (595., 205., 18., 0.24), (-572., 200., 16., 0.3)].into_iter().enumerate().map(|(i, (x, y, r, d))| {
+        let q = i as f64; glimt(X + x, y - lyft(i % 3), r * e(t, a + d, a + d + 0.18) * (0.78 + 0.22 * sv(0.55, t + 0.4 * q)) * (1. - e(t, ut, ut + 0.3)), 10. * sv(0.35, t + q)) }).collect();
+    svgr!(<g>{ord}{glimtar}</g>)
+}
+
 /// Den öppna boken sedd utifrån, som när grisen läser (Sanna 2026-12-25: "you should see outside of book"): pärmarna mot oss (parmarna.png, boken.py)
 /// och sidorna mot grisen, så att bara deras överkant syns. 1100 × 760 px med ryggen på x 550, bokens mitt på y 400.
 /// vand 0–1: bladet vänds bakom pärmarna, från grisens högra sida till den vänstra (vänster till höger för oss)

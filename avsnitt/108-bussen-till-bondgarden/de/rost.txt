@@ -1,0 +1,71 @@
+01-bussen-till-bondgarden  [happy] Schau mal! Der Bus ist auf dem Bauernhof!
+02-hej-nallen  [warm] Und da ist der Teddy! Hallo, Teddy!
+03-vem-bor-pa-bondgarden  [curious] Wer wohnt denn auf dem Bauernhof?
+04-nu-aker-vi  [cheerful] Los geht's!
+05-vem-ar-det  [curious] Oh! Wer ist denn das?
+06-en-ko  [happy] Eine Kuh!
+06b-kon-horn  [warm] Sie hat zwei Hörner und große, weiche Ohren.
+07-kon-tuggar  [warm] Die Kuh frisst Gras.
+08-nallen-tuggar  [laughs] Und der Teddy kaut mit!
+09-hej-da-kon  [happy] Tschüss, liebe Kuh!
+10-nu-aker-vi-2  [cheerful] Weiter geht's!
+11-vem-ar-det-2  [curious] Hm… und wer ist das?
+12-en-gris  [happy] Ein Schwein!
+12b-grisens-tryne  [warm] Das Schwein hat einen runden Rüssel. Damit kann es gut riechen!
+13-grisen-hoppar  [surprised] Huch! Das Schwein hüpft in den Matsch.
+14-nallen-hoppar  [laughs] Hopp! Da macht der Teddy einen Hüpfer!
+15-hej-da-grisen  [happy] Tschüss, kleines Schwein!
+16-nu-aker-vi-3  [cheerful] Und der Bus rollt weiter!
+33-vem-ar-det-3  [curious] Wer ist denn da hinterm Korb?
+34-en-hona  [happy] Ein Huhn!
+34b-honans-kam  [warm] Das Huhn hat einen roten Kamm auf dem Kopf.
+35-honan-pickar  [warm] Pick, pick! Das Huhn sucht Körner.
+36-en-kyckling  [surprised] Oh, und ein kleines Küken!
+36b-honan-mamma  [warm] Das Huhn ist die Mama vom Küken.
+38-hej-da-honan  [happy] Tschüss, liebes Huhn!
+39-nu-aker-vi-4  [cheerful] Wir fahren noch ein Stück!
+17-bussen-tar-en-paus  [warm] Jetzt macht der Bus eine Pause.
+18-vill-du-fika  [curious] Magst du was trinken, Teddy? Und noch mehr vom Bauernhof sehen?
+19-ja-vad-kul  [happy] Au ja, das wird schön!
+20-kritan-ritar  [warm] Schau mal, der Malstift malt was!
+21-vad-blir-det  [curious] Hm… was wird das wohl?
+22-en-hostack  [happy] Ein Heuhaufen!
+23-hoet-ar-mjukt  [warm] Das Heu ist schön weich.
+23b-ho-ar-gras  [warm] Heu ist trockenes Gras. Das frisst die Kuh gern!
+24-vad-blir-det-nu  [curious] Und was malt er jetzt?
+25-en-morot  [happy] Eine Karotte!
+26-moroten-vaxer  [warm] Die Karotte wächst in der Erde.
+26b-blasten  [curious] Nur das Grüne schaut raus.
+26c-moroten-ar-en-rot  [happy] Die Karotte ist eine Wurzel. Die kann man essen!
+27-och-vad-blir-det-nu  [curious] Und jetzt? Was wird das wohl?
+28-en-lada  [happy] Eine Scheune!
+28b-stor-dorr  [warm] Das Tor ist groß. Da passt sogar die Kuh durch!
+29-har-sover-djuren  [warm] Hier schläft das Küken.
+30-varm-mjolk  [warm] Mmm! Der Teddy trinkt warme Milch.
+30b-mjolken-fran-kon  [happy] Und die Milch kommt von der Kuh!
+31-tack-kritan  [warm] Danke, lieber Malstift!
+32-nu-aker-vi-5  [cheerful] Pause vorbei! Los geht's!
+40-bussen-stannar  [surprised] Huch! Der Bus hält an.
+41-vem-star-dar  [curious] Wer ist denn da im Busch?
+42-ett-lamm  [happy] Ein Lamm!
+42b-lammets-ull  [warm] Das Lamm hat lockige Wolle. Schön warm und weich!
+43-mitt-pa-vagen  [surprised] Oh, mitten auf dem Weg!
+44-vill-lammet-aka-med  [curious] Will das Lamm mitfahren?
+45-lammet-bredvid-nallen  [happy] Jetzt sitzt das Lamm neben dem Teddy.
+46-nallen-blir-glad  [laughs] Da freut sich der Teddy!
+48-nu-aker-vi-6  [cheerful] Und los!
+47-de-aker-tillsammans  [warm] Jetzt fahren sie zusammen.
+49-vad-mycket-vi-har-sett  [happy] Oh, was wir alles gesehen haben!
+50-kon  [warm] Die Kuh.
+51-grisen  [warm] Das Schwein.
+52-honan  [warm] Das Huhn.
+53-lammet  [warm] Das Lamm.
+54-hostacken  [warm] Der Heuhaufen.
+55-moroten  [warm] Die Karotte.
+56-och-ladan  [happy] Und die Scheune.
+57-framme-vid-ladan  [happy] Jetzt sind wir da, an der roten Scheune!
+58-tack-bussen  [warm] Danke, lieber Bus!
+59-fin-resa  [happy] Ach, war das eine schöne Fahrt!
+60-da-sager-vi-hej-da  [warm] Jetzt sagen wir Tschüss.
+61-hej-da-bondgarden  [happy] Tschüss, Bauernhof!
+62-hej-da-nallen  [happy] Tschüss, Teddy! Bis bald!

@@ -54,7 +54,7 @@ Sannas noter på 106, godkända för hela serien. De går före det som står i 
 8. **Resans eget prenumerera-kort, alltid** (`nalle-flow/kort/kort-resa.mp4`, engelska `kort-resa-en.mp4`: bussen på jordklotet) och hela jingeln till slut. Aldrig det vanliga kortet med fjärilen, inte heller när en äldre resa byggs om eller i en mix med bara resor (Sanna 2026-12-27: *"update recept to always use kort resa"*).
 9. **Kritan väntar helt i bild** i fikapausen, inte halvt utanför kanten.
 
-**Mål:** ordförråd och en första känsla för att världen ser olika ut. Inga faktagenomgångar (en liten sann sak om ett djur går bra, regel 2), inga flaggor, inga folk i dräkter (inga stereotyper): bara natur, djur, mat och ett eller två kända byggen.
+**Mål:** ordförråd och en första känsla för att världen ser olika ut. Inga faktagenomgångar (en liten sann sak om ett djur går bra, regel 2), inga flaggor (undantag sedan 30/12: kartan och Gissa flaggan mellan resorna i länder-mixen, [`kritans-resa-kartan.md`](kritans-resa-kartan.md), utkast), inga folk i dräkter (inga stereotyper): bara natur, djur, mat och ett eller två kända byggen.
 
 ## Titlar (förslag)
 
@@ -340,6 +340,7 @@ Fyra djur vid stoppen och tre saker i fikapausen (inte djur). I naturresorna är
 | Australien (138, manus godkänt 27/12) | stoppen: koala, Operahuset, näbbdjur, känguru med unge · fikapausen: kokoskakan, den gula blomman, hålet vid vattnet |
 | Indien (139, manus godkänt 27/12) | stoppen: hjort, Taj Mahal, tiger, påfågel · fikapausen: brödet, trädet med hängande rötter, dammen |
 | Kuba (140, manus godkänt 27/12) | stoppen: sjöko, rosa bil, runda berg, kolibri · fikapausen: bananchipsen, palmen, sjögräset |
+| Polen (141, manus godkänt 30/12) | stoppen: stork, målat hus, visent, drake av metall som sprutar eld · fikapausen: pierogi, papperstuppen, storkboet på en stolpe |
 | Isen (106, 4:35; introts bricka säger *Nordpolen*) | stoppen: säl, vit räv, val, isbjörn · fikapausen: snöflingan, isberget, isflaket. Havsisen i Arktis: inga pingviner, inget från tundran |
 | Bondgården (108, manus godkänt 22/12) | stoppen: ko, gris, höna med kyckling, lamm som får åka med · fikapausen: höstacken, moroten, ladan |
 | Floden (110, manus godkänt 23/12) | stoppen: struts, noshörning, krokodil, flodhäst · fikapausen: leran, vassen, den lilla ön |

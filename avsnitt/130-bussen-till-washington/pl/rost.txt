@@ -1,0 +1,61 @@
+01-bussen-till-washington  [happy] Zobacz! Autobus dojechał do Waszyngtonu!
+01b-en-stor-stad-i-usa  [surprised] Waszyngton to duże miasto w Ameryce!
+02-hej-nallen  [warm] A tu jest miś! Cześć, misiu!
+03-vad-finns-i-washington  [curious] Co zobaczymy w Waszyngtonie?
+04-nu-aker-vi  [cheerful] Jedziemy!
+05-en-randig-svans  [curious] Oj, ogonek w paski! A kto to?
+06-en-tvattbjorn  [happy] Szop pracz!
+07-doppar-tassarna  [playful] Szop moczy łapki w wodzie.
+08-kanner-efter-mat  [surprised] Szuka łapkami jedzenia!
+10-hej-da-tvattbjornen  [happy] Pa, pa, szopie!
+11-vi-aker-vidare  [cheerful] Jedziemy dalej!
+12-hoga-vita-pelare  [curious] Hmm… wysokie, białe kolumny! A co to?
+13-ett-stort-vitt-hus  [happy] Duży, biały dom!
+14-vita-huset  [warm] I tak się nazywa: Biały Dom.
+15-over-hundra-rum  [surprised] Ma ponad sto pokoi!
+16-hej-da-vita-huset  [happy] Pa, pa, Biały Domu!
+17-bussen-rullar-igen  [cheerful] Autobus znowu rusza!
+24-bussen-tar-paus  [warm] Teraz autobus robi przerwę.
+25-vill-du-fika  [curious] Napijesz się czegoś, misiu? A potem zobaczymy, co jeszcze jest w Waszyngtonie!
+26-ja-vad-kul  [happy] O tak, ale fajnie!
+27-nallen-dricker-varm-mjolk  [warm] Mmm! Miś pije ciepłe mleczko.
+28-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+29-vad-blir-det  [curious] Hmm… co to będzie?
+30-en-pannkaka  [happy] Placuszki!
+31-varm-med-sot-sirap  [warm] Cieplutkie, ze słodkim syropem.
+32-vad-blir-det-nu  [curious] A teraz? Co to będzie?
+33-en-skolbuss  [happy] Żółty autobus szkolny!
+34-kor-barnen-till-skolan  [warm] Wozi dzieci do szkoły.
+35-och-vad-blir-det-nu  [curious] I jeszcze jeden rysunek! Co to będzie?
+36-en-raket  [happy] Rakieta!
+37-flyga-till-manen  [surprised] Rakietą można polecieć aż na księżyc!
+38-tack-kritan  [warm] Dziękujemy, kredko!
+39-nu-aker-vi  [cheerful] Koniec przerwy! Jedziemy!
+18-en-lang-svart-hals  [curious] Długa, czarna szyja! A kto to?
+19-en-gas  [happy] Gąska!
+20-ungarna-gar-pa-rad  [warm] Małe gąski idą gęsiego.
+21-ungarna-kan-simma  [playful] Chlup! Małe gąski już umieją pływać.
+22-hej-da-gasen  [happy] Pa, pa, gąsko!
+23-da-aker-vi-lite-till  [cheerful] Jedziemy jeszcze kawałek!
+40-i-vattnet  [curious] Oj! A co to jest, tam w wodzie?
+41-ett-hogt-torn  [happy] Wysoka wieża!
+42-washingtonmonumentet  [warm] To pomnik Waszyngtona.
+43-upp-och-ner  [surprised] W wodzie widać drugą wieżę. Do góry nogami!
+44-vinden-blaser-bort-bilden  [surprised] Oj! Wiatr dmuchnął i wieża w wodzie zniknęła!
+45-som-en-spegel  [warm] Wieża wróciła! Woda jest jak lusterko.
+46-hej-da-tornet  [happy] Pa, pa, wieżo!
+47-snart-framme  [cheerful] Już prawie jesteśmy!
+48-vad-mycket-vi-har-sett  [happy] Ale dużo widzieliśmy!
+49-tvattbjornen  [warm] Szop pracz.
+50-vita-huset  [warm] Biały Dom.
+51-gasen  [warm] Gąska.
+52-tornet  [warm] Wieża.
+53-pannkakan  [warm] Placuszki.
+54-skolbussen  [warm] Autobus szkolny.
+55-och-raketen  [warm] I rakieta.
+56-bussen-ar-framme  [happy] Jesteśmy na miejscu, przy Białym Domu!
+57-tack-bussen  [warm] Dziękujemy, autobusie!
+58-vilken-fin-resa  [happy] Och, jaka fajna wycieczka!
+59-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+60-hej-da-washington  [happy] Pa, pa, Waszyngtonie!
+61-hej-da-nallen  [happy] Pa, pa, misiu! Do zobaczenia!

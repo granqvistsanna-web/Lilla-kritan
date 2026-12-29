@@ -55,7 +55,7 @@ Som i [kritans-ord-pa-papperet.md](kritans-ord-pa-papperet.md), *Bilden*:
 
 | Del | Vad som händer | Ca |
 |---|---|---|
-| Titeln | *Kaninens dag* står på papperet i 3 s. Inget långt intro | 3 s |
+| Titeln | *Kaninens dag* står på papperet i 3 s. Inget långt intro. **Förslag i 114 sedan 2026-12-30, inte sett av Sanna:** introt *dagen i en blick* (7 s): titeln slås upp, solen går över den, väggen byter färg för varje klockslag och dagens märken slås upp i en rad under titeln | 3 s (7 s) |
 | Djuret sover | sängen på papperet, djuret ligger på sidan och blundar | 8 s |
 | Klockan saknas | kameran glider upp till tomt papper. Kritan ritar klockan, gisspaus, *"En klocka!"*, *"Klockan säger tick, tack."* | 18 s |
 | Fem till sju klockslag | klockslingan en gång per klockslag (se nedan). 114 har sju | 25–40 s var |
@@ -159,7 +159,7 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 
 - **Ticket** (`tick`) högst 0,3, och bara när visaren går.
 - **Dinget** är samma ljud i alla filmer. Prova `ding`, `pling` och `godnatt-pling` ur banken först. Ett nytt görs bara om inget passar, och då utan ord i prompten.
-- **Ingen ny musik.** `gissa-glad-plockig` på 0,2 under, som i 109 och 112, halverad från sista klockslaget.
+- **Ingen ny musik.** `gissa-glad-plockig` på 0,2 under, som i 109 och 112, halverad från sista klockslaget. **114 har sedan 2026-12-30 Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`, sex minuter, lägre: ca 20 dB under rösten), efter Sannas *"use more new music bg long soundtrack on low"*. Hon har inte lyssnat på den i filmen än.
 - Djurets ljud ett i taget och aldrig under Malin.
 
 ## Det som byts per film

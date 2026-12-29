@@ -15,6 +15,7 @@ def vilar(t0):
     """från hönans hej då till rullgardinen: ett enda lugnt andetag framifrån över klippet, i exakt vila i båda ändar. t0: delens start på hönans klocka"""
     g=andas(J('honan')['tid']['k3']+4.15,J('honan')['slut']+J('fika')['tid']['ner0']-.1); return lambda t:g(t+t0)
 def delen(n):
+    n=n.removeprefix('gard-')      # språkversionernas namn (en-karta.mjs)
     if n=='vagen-in': return {**L.DELAR['vagen_in'],'film':'lager/gard-vagen-in'}
     nasta=lambda f:J(f)['tid']['k3']+5.45-J(f)['slut']
     if n=='kon':        # nallen tuggar också: Flow-klippet tuggar (huvudet vickar), och munnen mal och kinderna putar ut i kod

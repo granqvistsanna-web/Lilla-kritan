@@ -29,7 +29,7 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 | **Utbyggnaderna** | tassarna, välling, i badkaret, med ankan, öronen, tänderna, nallen, en bok |
 | **Felgissningar (3)** | *Dricker kaninen?* (badar), *Badar kaninen?* (borstar), *Plaskar grisen?* (läser). Varje felord har filmen redan lärt ut |
 | **Klistermärken (9)** | djuret i handlingen, en stillbild ur riggen per ord |
-| **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109, halverad från sängen |
+| **Musik** | den långa melodin Landet (`kritans-resa/landet/landet-badd-a-lang.m4a`) på 0,13, halverad från sängen (Sanna 2026-12-30: *"new music bg long soundtrack on low"*). Förut `gissa-glad-plockig` på 0,2 som i 109 |
 | **Längd** | ca 3:50 före prenumerera-kortet (58 repliker mot 109:s 59). Räknas om ur röstfilerna |
 
 ## Saker på papperet

@@ -166,7 +166,7 @@ Sanna 2026-12-29: resorna har olika melodier, den som passar platsen bäst, och 
 | **Tokyo** (koto, bambuflöjt, marimba, 80 slag/min) | `tokyo/tokyo-badd-a-lang.m4a` | −12,8 dB | 129 Tokyo |
 | **Stockholm** (fiol, stålsträngad gitarr, träflöjt, 84 slag/min) | `stockholm/stockholm-badd-a-lang.m4a` | −14,7 dB | Norden på sommaren: 127 Stockholm, 126 Köpenhamn, 137 Helsingfors |
 | **Varm** (nylongitarr i lugn bossa, träflöjt, 88 slag/min) | `varm/varm-badd-a-lang.m4a` | −17,4 dB | varm natur: 107 Djungeln, 120 Havet, 123 Madagaskar, 131 Brasilia; förslag 140 Kuba |
-| **Landet** (akustisk gitarr, cello, filtpiano, 76 slag/min) | `landet/landet-badd-a-lang.m4a` | −14,8 dB | 108 Bondgården, 122 Hagen, 130 Washington; förslag 111 Skogen |
+| **Landet** (akustisk gitarr, cello, filtpiano, 76 slag/min) | `landet/landet-badd-a-lang.m4a` | −14,8 dB | 108 Bondgården, 122 Hagen, 130 Washington; förslag 111 Skogen, 141 Polen |
 | **Staden** (klarinett, pizzicato, piano, harpa, 84 slag/min) | `staden/staden-badd-a-lang.m4a` | −14,5 dB | 128 Berlin, 134 London |
 
 **4 dB lägre sedan 2026-12-29** (Sanna: *"lower music in all kritans resa"*): nivåerna i tabellen är grundnivån, och `MUSIK=-4` i `nalle-flow/ljud/bygg-gard.py` läggs till i alla resor. Ändra den raden om hela serien ska upp eller ner, inte siffrorna i `satt-ihop-*.sh`. 104 har sin egen nivå i `ljud/bygg-ljud.py` (`MEL`, redan sänkt).
@@ -181,5 +181,5 @@ Sanna 2026-12-29: resorna har olika melodier, den som passar platsen bäst, och 
 | `tokyo/tokyo-badd-a.mp3` | `dBWz984oHABf2xINtvZ2` | två hål (6 s vid 2:49, 4 s vid 3:50) kortade till 1,5 s; originalet är `-original.mp3`. Börjar om vid 3:52 |
 | `stockholm/stockholm-badd-a.mp3` | `Xg4qy4cLFXVjP15DwE71` | inga hål, börjar om vid 3:57 |
 | `varm/varm-badd-a.mp3` | `2HoOhDiXfLWR0FaMziQX` | två brusskurar i ett hål vid 2:58 (hördes som "brrr brr" i 123 vid 3:09), bortklippta 29/12 i exakt fyra slag; originalet är `-original.mp3`. Börjar om vid 3:56 |
-| `landet/landet-badd-a.mp3` | `OQMGVkx4YaU8iryHHuzG` | inga hål, börjar om vid 3:58 |
+| `landet/landet-badd-a.mp3` | `OQMGVkx4YaU8iryHHuzG` | inga hål, börjar om vid 3:58. `landet-badd-a-lang-360.m4a` är samma slinga i sex minuter (`SKARV=slut LANGD=360 python3 savannen/slinga.py a ../landet/landet-badd 76`), gjord 2026-12-30 till 114 Kaninens dag, som är 5:41 |
 | `staden/staden-badd-a.mp3` | `v2uxuO6xmOYTd6Y58cZS` | inga hål, börjar om vid 3:55 |

@@ -42,7 +42,9 @@ pub const VARVET: [usize; 6] = [7, 10, 12, 3, 5, 6];
 /// färgen för varje klockslag (Sanna 2026-12-24), i klockbildernas ordning: sju gul, tio grön, tolv orange, tre turkos, fem rosa, sex blå, sju på kvällen lila
 pub const FARG: [&str; 7] = ["#FFD84D", "#9AD47A", "#FFAC52", "#6FCFC0", "#F59DB1", "#8CC9EE", "#C6B4F0"];
 /// väggens ljusa färg före klockbild 0 (natten) och efter klockbild n (n + 1): samma färg som plattan, ljus
-pub const VAGG: [[f64; 3]; 8] = [[231., 224., 248.], [255., 243., 196.], [223., 241., 211.], [255., 227., 199.], [213., 241., 236.], [252., 225., 230.], [216., 236., 249.], [231., 224., 248.]];
+/// En knapp femtedel närmare plattans färg sedan 2026-12-30 (*"polish design"*): ljuset mitt på väggen (video.rs, `ljus`) lyfter mitten tillbaka,
+/// så väggen är lika ljus runt kaninen som förut och djupare ut mot kanterna. Före: 231 224 248, 255 243 196, 223 241 211, 255 227 199, 213 241 236, 252 225 230, 216 236 249
+pub const VAGG: [[f64; 3]; 8] = [[224., 214., 246.], [255., 237., 170.], [208., 235., 191.], [255., 215., 173.], [191., 234., 226.], [250., 210., 218.], [199., 228., 247.], [224., 214., 246.]];
 /// väggens färg följer visaren: den tonar från förra klockslagets till nästas medan visaren glider
 pub fn vagg(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s); format!("rgb({r:.0},{g:.0},{b:.0})") }
 /// väggens färg gånger sig själv: samma färg, en ton mörkare (mönstret på väggen)

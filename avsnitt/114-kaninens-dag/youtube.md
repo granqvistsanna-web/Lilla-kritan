@@ -44,16 +44,18 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 
 ```
 0:00 Titta! En kanin
-0:15 Kritan ritar en klocka
-0:37 Klockan är sju: vakna
-1:05 Klockan är tio: leka
-1:46 Klockan är tolv: äta
-2:38 Klockan är tre: dricka
-3:08 Klockan är fem: bada
-3:37 Klockan är sex: borsta tänderna
-4:13 Klockan är sju igen: sova
-5:00 En gång till! Hela dagen i sju bilder
+0:19 Kritan ritar en klocka
+0:41 Klockan är sju: vakna
+1:09 Klockan är tio: leka
+1:49 Klockan är tolv: äta
+2:42 Klockan är tre: dricka
+3:11 Klockan är fem: bada
+3:41 Klockan är sex: borsta tänderna
+4:17 Klockan är sju igen: sova
+5:04 En gång till! Hela dagen i sju bilder
 ```
+
+Tiderna är ur filmen med det nya introt (2026-12-30, 3,7 s längre). Före: 0:15, 0:37, 1:05, 1:46, 2:38, 3:08, 3:37, 4:13, 5:00.
 
 ## Taggar
 

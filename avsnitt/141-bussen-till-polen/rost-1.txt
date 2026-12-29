@@ -1,0 +1,5 @@
+01-bussen-till-polen  [happy] Titta! Bussen har kommit till Polen.
+01b-andra-sidan-havet  [amazed] Polen ligger på andra sidan havet!
+02-hej-nallen  [warm] Och där är nallen! Hej, nallen!
+03-vad-finns-i-polen  [curious] Vad finns det i Polen?
+04-nu-aker-vi  [cheerful] Nu åker vi!

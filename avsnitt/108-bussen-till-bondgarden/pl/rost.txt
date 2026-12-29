@@ -1,0 +1,71 @@
+01-bussen-till-bondgarden  [happy] Zobacz! Autobus dojechał na wieś!
+02-hej-nallen  [warm] A tu jest miś! Cześć, misiu!
+03-vem-bor-pa-bondgarden  [curious] Kto mieszka na wsi?
+04-nu-aker-vi  [cheerful] Jedziemy!
+05-vem-ar-det  [curious] Oj! A kto to?
+06-en-ko  [happy] Krówka!
+06b-kon-horn  [warm] Ma dwa rogi i duże, miękkie uszka.
+07-kon-tuggar  [warm] Krówka je trawkę.
+08-nallen-tuggar  [laughs] Miś też tak robi!
+09-hej-da-kon  [happy] Pa, pa, krówko!
+10-nu-aker-vi-2  [cheerful] Jedziemy dalej!
+11-vem-ar-det-2  [curious] Hmm… kto się tam schował?
+12-en-gris  [happy] Świnka!
+12b-grisens-tryne  [warm] Świnka ma okrągły ryjek. Ryjkiem wącha!
+13-grisen-hoppar  [surprised] Oj! Świnka skacze w błotku.
+14-nallen-hoppar  [laughs] A miś aż podskoczył!
+15-hej-da-grisen  [happy] Pa, pa, świnko!
+16-nu-aker-vi-3  [cheerful] Autobus znowu rusza!
+33-vem-ar-det-3  [curious] A kto to jest za koszykiem?
+34-en-hona  [happy] Kurka!
+34b-honans-kam  [warm] Kurka ma na główce czerwony grzebień.
+35-honan-pickar  [warm] Stuk, stuk! Kurka dziobie i szuka ziarenek.
+36-en-kyckling  [surprised] Och, i mały kurczaczek!
+36b-honan-mamma  [warm] Kurka to mama kurczaczka.
+38-hej-da-honan  [happy] Pa, pa, kurko!
+39-nu-aker-vi-4  [cheerful] Jedziemy jeszcze kawałek!
+17-bussen-tar-en-paus  [warm] Teraz autobus robi przerwę.
+18-vill-du-fika  [curious] Napijesz się czegoś, misiu? A potem zobaczymy, co jeszcze jest na wsi!
+19-ja-vad-kul  [happy] O tak, ale fajnie!
+20-kritan-ritar  [warm] Patrz, kredka coś rysuje!
+21-vad-blir-det  [curious] Hmm… co to będzie?
+22-en-hostack  [happy] Stóg siana!
+23-hoet-ar-mjukt  [warm] Sianko jest mięciutkie.
+23b-ho-ar-gras  [warm] Sianko to suszona trawa. Krówka ją lubi!
+24-vad-blir-det-nu  [curious] A teraz? Co to będzie?
+25-en-morot  [happy] Marchewka!
+26-moroten-vaxer  [warm] Marchewka rośnie w ziemi.
+26b-blasten  [curious] Widać tylko zielone listki.
+26c-moroten-ar-en-rot  [happy] Marchewka to korzeń, który można zjeść!
+27-och-vad-blir-det-nu  [curious] I jeszcze jeden rysunek! Co to będzie?
+28-en-lada  [happy] Stodoła!
+28b-stor-dorr  [warm] Drzwi są duże. Nawet krówka się zmieści!
+29-har-sover-djuren  [warm] Tu śpią zwierzątka.
+30-varm-mjolk  [warm] Mmm! Miś pije ciepłe mleczko.
+30b-mjolken-fran-kon  [happy] A mleczko daje krówka!
+31-tack-kritan  [warm] Dziękujemy, kredko!
+32-nu-aker-vi-5  [cheerful] Koniec przerwy! Jedziemy!
+40-bussen-stannar  [surprised] Oj! Autobus się zatrzymuje!
+41-vem-star-dar  [curious] A kto to jest w krzaczku?
+42-ett-lamm  [happy] Baranek!
+42b-lammets-ull  [warm] Baranek ma kręconą wełnę. Ciepłą i mięciutką!
+43-mitt-pa-vagen  [surprised] Ojej, na środku drogi!
+44-vill-lammet-aka-med  [curious] Baranku, jedziesz z nami?
+45-lammet-bredvid-nallen  [happy] Teraz baranek siedzi obok misia.
+46-nallen-blir-glad  [laughs] Ale miś się cieszy!
+48-nu-aker-vi-6  [cheerful] No to jedziemy!
+47-de-aker-tillsammans  [warm] Teraz jadą razem.
+49-vad-mycket-vi-har-sett  [happy] Ale dużo widzieliśmy!
+50-kon  [warm] Krówka.
+51-grisen  [warm] Świnka.
+52-honan  [warm] Kurka.
+53-lammet  [warm] Baranek.
+54-hostacken  [warm] Stóg siana.
+55-moroten  [warm] Marchewka.
+56-och-ladan  [happy] I stodoła.
+57-framme-vid-ladan  [happy] Jesteśmy na miejscu, przy czerwonej stodole!
+58-tack-bussen  [warm] Dziękujemy, autobusie!
+59-fin-resa  [happy] Och, jaka fajna wycieczka!
+60-da-sager-vi-hej-da  [warm] No to robimy pa, pa!
+61-hej-da-bondgarden  [happy] Pa, pa, zwierzątka!
+62-hej-da-nallen  [happy] Pa, pa, misiu! Do zobaczenia!

@@ -1,0 +1,171 @@
+delar {'sparven': 27.1, 'sparvagnen': 56.3, 'vildsvinet': 89.0, 'fika': 122.22, 'stenbjornen': 203.82, 'slut': 241.4} slut 289.56 film 296.26
+0:00.40   resa-jingel-f.m4a
+0:00.46   leksakstut-2.m4a
+0:00.46   pop-2.m4a
+0:00.96   krita-ritar-1.m4a
+0:03.16   krita-ritar-1.m4a
+0:07.66   pop-2.m4a
+0:07.92   leksakstut-2.m4a
+0:08.27   swoosh-1.m4a
+0:11.90   leksakstut-2.m4a
+0:12.20 MALIN 01-bussen-till-berlin.m4a
+0:15.18 MALIN 01b-en-stor-stad.m4a
+0:17.45   swoosh-1.m4a
+0:18.40 MALIN 02-hej-nallen.m4a
+0:20.95   brum-hej-2.m4a
+0:22.45   swoosh-1.m4a
+0:23.60 MALIN 03-vad-finns-i-berlin.m4a
+0:25.40   leksakstut-2.m4a
+0:25.70 MALIN 04-nu-aker-vi.m4a
+0:32.45 MALIN 05-vem-ar-det.m4a
+0:34.67   tass/tass-1
+0:35.52   tass/tass-1
+0:37.29   pop/pop-2
+0:37.34   glimt/glimt-1
+0:37.49   fagel-pip/fagel-pip-1
+0:37.99 MALIN 06-en-sparv.m4a
+0:39.73   fjader-prassel/fjader-prassel-1
+0:40.18 MALIN 07-sparven-badar-i-sand.m4a
+0:40.30   fjader-prassel/fjader-prassel-1
+0:41.33   fjader-prassel/fjader-prassel-1
+0:41.90   fjader-prassel/fjader-prassel-1
+0:42.91   fjader-prassel/fjader-prassel-2
+0:43.41 MALIN 08-fjadrarna-rena.m4a
+0:45.75   nalle-fniss/nalle-fniss-4
+0:47.60   fagel-pip/fagel-pip-1
+0:48.10 MALIN 10-hej-da-sparven.m4a
+0:49.33   nalle-hejda/nalle-hejda-1
+0:49.73   leksakstut/leksakstut-2
+0:50.43 MALIN 11-vi-aker-vidare.m4a
+1:01.65 MALIN 12-skenor-i-gatan.m4a
+1:04.60   ../../../avsnitt/128-bussen-till-berlin/ljud/klocka-1
+1:05.50   vagn-rull/vagn-rull-1
+1:08.60   pop/pop-2
+1:08.65   glimt/glimt-1
+1:09.30 MALIN 13-en-sparvagn.m4a
+1:10.73   nalle-wow/nalle-wow-2
+1:11.13   ../../../avsnitt/128-bussen-till-berlin/ljud/klocka-1
+1:11.73 MALIN 14-sparvagnen-plingar.m4a
+1:12.33   glimt/glimt-2
+1:14.16   vagn-rull/vagn-rull-1
+1:14.56 MALIN 15-sparvagnarna-ar-gula.m4a
+1:18.58   ../../../avsnitt/128-bussen-till-berlin/ljud/klocka-1
+1:18.63 MALIN 16-hej-da-sparvagnen.m4a
+1:18.73   vagn-rull/vagn-rull-1
+1:20.01   nalle-hejda/nalle-hejda-2
+1:22.01   leksakstut/leksakstut-2
+1:22.71 MALIN 17-bussen-rullar-igen.m4a
+1:34.35 MALIN 18-en-borstig-rygg.m4a
+1:37.70   prassel-buske/prassel-buske-1
+1:40.60   pop/pop-2
+1:40.65   glimt/glimt-1
+1:40.75   ../../../avsnitt/128-bussen-till-berlin/ljud/grymt-1
+1:41.30 MALIN 19-ett-vildsvin.m4a
+1:43.55   prassel-lov/prassel-lov-1
+1:43.85 MALIN 20-letar-mat-med-trynet.m4a
+1:46.86   knaper-morot/knaper-morot-1
+1:48.41   nalle-oj/nalle-oj-5
+1:49.41 MALIN 21-i-berlin-bor-vildsvin.m4a
+1:52.84   ../../../avsnitt/128-bussen-till-berlin/ljud/grymt-2
+1:53.39 MALIN 22-hej-da-vildsvinet.m4a
+1:54.97   nalle-hejda/nalle-hejda-3
+1:55.37   leksakstut/leksakstut-2
+1:56.07 MALIN 23-da-aker-vi-lite-till.m4a
+2:05.12 MALIN 24-bussen-tar-paus.m4a
+2:07.15 MALIN 25-vill-du-fika.m4a
+2:10.13   nalle-glad/nalle-glad-1
+2:12.16 MALIN 26-ja-vad-kul.m4a
+2:15.26   slurp/slurp-5
+2:15.86 MALIN 27-nallen-dricker-varm-mjolk.m4a
+2:18.80   nalle-mums/nalle-mums-1
+2:20.36   prassel-tyg/prassel-tyg-1
+2:22.46 MALIN 28-kritan-ritar.m4a
+2:22.56   krita-ritar/krita-ritar-1
+2:24.17   nalle-ooo/nalle-ooo-1
+2:27.76 MALIN 29-vad-blir-det.m4a
+2:32.48   pling/pling-1
+2:33.68   pop/pop-2
+2:33.93 MALIN 30-en-munk.m4a
+2:35.00   nalle-ah/nalle-ah-1
+2:35.88 MALIN 31-mjuk-och-full-av-sylt.m4a
+2:38.78   nalle-nojd/nalle-nojd-2
+2:41.88   krita-ritar/krita-ritar-2
+2:47.08 MALIN 32-vad-blir-det-nu.m4a
+2:48.56   nalle-hmm/nalle-hmm-2
+2:51.11   pling/pling-1
+2:52.31   pop/pop-2
+2:52.56 MALIN 33-ett-hogt-torn.m4a
+2:53.94   nalle-ah/nalle-ah-2
+2:54.47   glimt/glimt-2
+2:54.92 MALIN 34-kulan-glittrar.m4a
+2:55.97   glimt/glimt-1
+2:57.21   nalle-wow/nalle-wow-2
+2:58.66   krita-ritar/krita-ritar-3
+3:05.06 MALIN 35-och-vad-blir-det-nu.m4a
+3:06.56   nalle-ooo/nalle-ooo-3
+3:09.11   pling/pling-1
+3:10.31   pop/pop-2
+3:10.56 MALIN 36-en-kringla.m4a
+3:11.69   nalle-aaa/nalle-aaa-3
+3:12.65   tass/tass-1
+3:13.10   tass/tass-1
+3:13.55   tass/tass-1
+3:14.17 MALIN 37-sparven-far-en-smula.m4a
+3:16.11   fagel-pip/fagel-pip-1
+3:17.56 MALIN 38-tack-kritan.m4a
+3:18.75   nalle-tack/nalle-tack-1
+3:18.96   prassel-tyg/prassel-tyg-1
+3:20.66 MALIN 39-nu-aker-vi.m4a
+3:21.72   leksakstut/leksakstut-2
+3:28.22   nalle-hmm/nalle-hmm-1
+3:29.17 MALIN 40-tva-runda-oron.m4a
+3:35.29   pop/pop-2
+3:35.34   glimt/glimt-1
+3:35.99 MALIN 41-en-bjorn.m4a
+3:37.27   nalle-ah/nalle-ah-1
+3:38.32 MALIN 42-nallen-vinkar.m4a
+3:39.57   nalle-hej/nalle-hej-1
+3:41.42 MALIN 43-bjornen-vinkar-inte.m4a
+3:44.91 MALIN 44-den-ar-av-sten.m4a
+3:46.71   nalle-fniss/nalle-fniss-4
+3:49.06 MALIN 45-berlins-eget-djur.m4a
+3:52.83 MALIN 46-hej-da-stenbjornen.m4a
+3:54.28   nalle-hejda/nalle-hejda-1
+3:54.73   leksakstut/leksakstut-2
+3:55.43 MALIN 47-snart-framme.m4a
+4:02.00 MALIN 48-vad-mycket-vi-har-sett.m4a
+4:04.65   pop/pop-2
+4:04.90 MALIN 49-sparven.m4a
+4:06.03   fagel-pip/fagel-pip-1
+4:06.80   pop/pop-2
+4:07.05 MALIN 50-sparvagnen.m4a
+4:08.38   ../../../avsnitt/128-bussen-till-berlin/ljud/klocka-1
+4:08.95   pop/pop-2
+4:09.20 MALIN 51-vildsvinet.m4a
+4:10.50   ../../../avsnitt/128-bussen-till-berlin/ljud/grymt-2
+4:11.10   pop/pop-2
+4:11.35 MALIN 52-stenbjornen.m4a
+4:13.25   pop/pop-2
+4:13.50 MALIN 53-munken.m4a
+4:14.43   glimt/glimt-1
+4:15.40   pop/pop-2
+4:15.65 MALIN 54-tornet.m4a
+4:16.16   glimt/glimt-2
+4:17.55   pop/pop-2
+4:17.80 MALIN 55-och-kringlan.m4a
+4:22.95   pschhh/pschhh-2
+4:23.00 MALIN 56-bussen-ar-framme.m4a
+4:26.72 MALIN 56b-fyra-hastar.m4a
+4:27.32   glimt/glimt-1
+4:30.45 MALIN 57-tack-bussen.m4a
+4:31.82   leksakstut/leksakstut-2
+4:33.92 MALIN 58-vilken-fin-resa.m4a
+4:36.00   nalle-nojd/nalle-nojd-2
+4:37.90 MALIN 59-da-sager-vi-hej-da.m4a
+4:40.36 MALIN 60-hej-da-berlin.m4a
+4:41.74   fagel-pip/fagel-pip-1
+4:42.24   ../../../avsnitt/128-bussen-till-berlin/ljud/grymt-2
+4:42.79   ../../../avsnitt/128-bussen-till-berlin/ljud/klocka-1
+4:44.44 MALIN 61-hej-da-nallen.m4a
+4:46.51   nalle-hejda/nalle-hejda-2
+4:47.01   ../musik/kritans-resa/resa-jingel-f

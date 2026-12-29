@@ -12,6 +12,7 @@ import json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 ROST = dict(en='qlnUbSLa6XkXV9pK52QP', de='HSG0fTfxbcVZzohDGXwb', pl='3U1eLgixPqHuRDH10Wyb')      # Shanny, Mama, Julia
 FILM = {'104': ('avsnitt/104-bussen-till-savannen', 'bussen-till-savannen'), '106': ('avsnitt/106-bussen-till-isen', 'bussen-till-isen'),
+        '108': ('avsnitt/108-bussen-till-bondgarden', 'bussen-till-bondgarden'), '128': ('avsnitt/128-bussen-till-berlin', 'bussen-till-berlin'), '130': ('avsnitt/130-bussen-till-washington', 'bussen-till-washington'),
         'dino1': ('produktion/da2/stenar-till-frukten', 'stenar-till-frukten')}
 ORD = {('dino1', 'm15-raknar'): ([1.18, 1.99, 2.80], dict(en=['one', 'two', 'three'], de=['eins', 'zwei', 'drei'], pl=['jeden', 'dwa', 'trzy'])),
        ('106', '31-valen-blaser-fakta'): ([3.88], dict(en=['hole'], de=['loch'], pl=['dziurk']))}      # orden i den svenska repliken (s in), och början på ordet i språkets

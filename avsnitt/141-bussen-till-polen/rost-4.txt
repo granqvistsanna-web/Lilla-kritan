@@ -1,0 +1,14 @@
+18-en-lurvig-brun-rygg  [curious] Oj, en lurvig, brun rygg! Vem är det där?
+19-en-visent  [happy] En visent!
+20-skakar-pa-palsen  [warm] Visenten skakar på pälsen.
+21-storst-i-skogen  [amazed] Visenten är störst av alla djur i skogen!
+22-hej-da-visenten  [happy] Hej då, visenten!
+23-da-aker-vi-lite-till  [cheerful] Då åker vi lite till!
+40-en-taggig-svans  [curious] Oj, en taggig svans! Vem är det där?
+41-en-drake  [happy] En drake!
+42-av-metall  [warm] Draken är av metall.
+43-titta-pa-munnen  [curious] Titta på munnen …
+44-draken-sprutar-eld  [amazed] Oj! Draken sprutar eld!
+45-en-laga-till  [playful] Och där kom en låga till!
+46-hej-da-draken  [happy] Hej då, draken!
+47-snart-framme  [cheerful] Snart är vi framme!

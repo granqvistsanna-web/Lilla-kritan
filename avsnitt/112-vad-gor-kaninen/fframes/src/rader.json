@@ -1,10 +1,10 @@
 {
- "LANGD": 250.762,
+ "LANGD": 248.184,
  "RADER": [
   {
    "id": "00",
    "t": 0,
-   "d": 3.2,
+   "d": 0.8,
    "malin": null,
    "l": 0,
    "ord": 0,
@@ -13,17 +13,17 @@
   },
   {
    "id": "01",
-   "t": 3.2,
-   "d": 6.578,
-   "malin": 2.7,
+   "t": 0.8,
+   "d": 6.4,
+   "malin": 2.3,
    "l": 2.878,
-   "ord": 2.7,
+   "ord": 2.3,
    "text": "Titta! En kanin. Hej, kaninen!",
    "tyst": false
   },
   {
    "id": "02",
-   "t": 9.778,
+   "t": 7.2,
    "d": 3,
    "malin": 0.5,
    "l": 1.7,
@@ -33,7 +33,7 @@
   },
   {
    "id": "02s",
-   "t": 12.778,
+   "t": 10.2,
    "d": 3.6,
    "malin": null,
    "l": 0,
@@ -43,7 +43,7 @@
   },
   {
    "id": "03",
-   "t": 16.378,
+   "t": 13.8,
    "d": 5.891,
    "malin": 2.2,
    "l": 1.191,
@@ -53,7 +53,7 @@
   },
   {
    "id": "04",
-   "t": 22.269,
+   "t": 19.691,
    "d": 3.099,
    "malin": 0.2,
    "l": 1.999,
@@ -63,7 +63,7 @@
   },
   {
    "id": "05",
-   "t": 25.368,
+   "t": 22.79,
    "d": 2.93,
    "malin": 0.4,
    "l": 1.63,
@@ -73,7 +73,7 @@
   },
   {
    "id": "06",
-   "t": 28.298,
+   "t": 25.72,
    "d": 3.9,
    "malin": 1,
    "l": 1.645,
@@ -83,7 +83,7 @@
   },
   {
    "id": "06s",
-   "t": 32.198,
+   "t": 29.62,
    "d": 4.8,
    "malin": null,
    "l": 0,
@@ -93,7 +93,7 @@
   },
   {
    "id": "07",
-   "t": 36.998,
+   "t": 34.42,
    "d": 6.111,
    "malin": 2.5,
    "l": 1.111,
@@ -103,7 +103,7 @@
   },
   {
    "id": "08",
-   "t": 43.109,
+   "t": 40.531,
    "d": 2.994,
    "malin": 0.2,
    "l": 1.894,
@@ -113,7 +113,7 @@
   },
   {
    "id": "09",
-   "t": 46.103,
+   "t": 43.525,
    "d": 2.643,
    "malin": 0.4,
    "l": 1.343,
@@ -123,7 +123,7 @@
   },
   {
    "id": "10",
-   "t": 48.746,
+   "t": 46.168,
    "d": 3.556,
    "malin": 1,
    "l": 1.656,
@@ -133,7 +133,7 @@
   },
   {
    "id": "10s",
-   "t": 52.302,
+   "t": 49.724,
    "d": 4,
    "malin": null,
    "l": 0,
@@ -143,7 +143,7 @@
   },
   {
    "id": "11",
-   "t": 56.302,
+   "t": 53.724,
    "d": 6.34,
    "malin": 2.7,
    "l": 1.14,
@@ -153,7 +153,7 @@
   },
   {
    "id": "12",
-   "t": 62.642,
+   "t": 60.064,
    "d": 2.5,
    "malin": 0.3,
    "l": 1.4,
@@ -163,7 +163,7 @@
   },
   {
    "id": "13",
-   "t": 65.142,
+   "t": 62.564,
    "d": 1.7,
    "malin": 0.4,
    "l": 0.837,
@@ -173,7 +173,7 @@
   },
   {
    "id": "14",
-   "t": 66.842,
+   "t": 64.264,
    "d": 3.406,
    "malin": 1.3,
    "l": 1.006,
@@ -183,7 +183,7 @@
   },
   {
    "id": "15",
-   "t": 70.248,
+   "t": 67.67,
    "d": 2.724,
    "malin": 0.4,
    "l": 1.424,
@@ -193,7 +193,7 @@
   },
   {
    "id": "16",
-   "t": 72.972,
+   "t": 70.394,
    "d": 3.578,
    "malin": 0.7,
    "l": 1.978,
@@ -203,7 +203,7 @@
   },
   {
    "id": "17",
-   "t": 76.55,
+   "t": 73.972,
    "d": 5.359,
    "malin": 1.8,
    "l": 1.059,
@@ -213,7 +213,7 @@
   },
   {
    "id": "18",
-   "t": 81.909,
+   "t": 79.331,
    "d": 3.118,
    "malin": 0.2,
    "l": 2.018,
@@ -223,7 +223,7 @@
   },
   {
    "id": "19",
-   "t": 85.027,
+   "t": 82.449,
    "d": 2.825,
    "malin": 0.5,
    "l": 1.425,
@@ -233,7 +233,7 @@
   },
   {
    "id": "20",
-   "t": 87.852,
+   "t": 85.274,
    "d": 4.274,
    "malin": 1.4,
    "l": 1.774,
@@ -243,7 +243,7 @@
   },
   {
    "id": "20s",
-   "t": 92.126,
+   "t": 89.548,
    "d": 4.5,
    "malin": null,
    "l": 0,
@@ -253,7 +253,7 @@
   },
   {
    "id": "21",
-   "t": 96.626,
+   "t": 94.048,
    "d": 6.016,
    "malin": 2.2,
    "l": 1.316,
@@ -263,7 +263,7 @@
   },
   {
    "id": "22",
-   "t": 102.642,
+   "t": 100.064,
    "d": 2.937,
    "malin": 0.2,
    "l": 1.837,
@@ -273,7 +273,7 @@
   },
   {
    "id": "23",
-   "t": 105.579,
+   "t": 103.001,
    "d": 3.078,
    "malin": 0.7,
    "l": 1.478,
@@ -283,7 +283,7 @@
   },
   {
    "id": "24",
-   "t": 108.657,
+   "t": 106.079,
    "d": 5.2,
    "malin": 0.9,
    "l": 1.757,
@@ -293,7 +293,7 @@
   },
   {
    "id": "24s",
-   "t": 113.857,
+   "t": 111.279,
    "d": 7,
    "malin": null,
    "l": 0,
@@ -303,7 +303,7 @@
   },
   {
    "id": "25",
-   "t": 120.857,
+   "t": 118.279,
    "d": 5.799,
    "malin": 2.2,
    "l": 1.099,
@@ -313,7 +313,7 @@
   },
   {
    "id": "26",
-   "t": 126.656,
+   "t": 124.078,
    "d": 2.89,
    "malin": 0.5,
    "l": 1.49,
@@ -323,7 +323,7 @@
   },
   {
    "id": "27",
-   "t": 129.546,
+   "t": 126.968,
    "d": 1.6,
    "malin": 0.4,
    "l": 0.867,
@@ -333,7 +333,7 @@
   },
   {
    "id": "28",
-   "t": 131.146,
+   "t": 128.568,
    "d": 2.6,
    "malin": 0.5,
    "l": 0.986,
@@ -343,7 +343,7 @@
   },
   {
    "id": "29",
-   "t": 133.746,
+   "t": 131.168,
    "d": 2.611,
    "malin": 0.4,
    "l": 1.311,
@@ -353,7 +353,7 @@
   },
   {
    "id": "30",
-   "t": 136.357,
+   "t": 133.779,
    "d": 3.038,
    "malin": 0.6,
    "l": 1.538,
@@ -363,7 +363,7 @@
   },
   {
    "id": "30s",
-   "t": 139.395,
+   "t": 136.817,
    "d": 2.7,
    "malin": null,
    "l": 0,
@@ -373,7 +373,7 @@
   },
   {
    "id": "31",
-   "t": 142.095,
+   "t": 139.517,
    "d": 8.993,
    "malin": 5.4,
    "l": 1.093,
@@ -383,7 +383,7 @@
   },
   {
    "id": "32",
-   "t": 151.088,
+   "t": 148.51,
    "d": 3.143,
    "malin": 0.2,
    "l": 2.043,
@@ -393,7 +393,7 @@
   },
   {
    "id": "33",
-   "t": 154.231,
+   "t": 151.653,
    "d": 2.85,
    "malin": 0.5,
    "l": 1.45,
@@ -403,7 +403,7 @@
   },
   {
    "id": "34",
-   "t": 157.081,
+   "t": 154.503,
    "d": 3.068,
    "malin": 0.5,
    "l": 1.668,
@@ -413,7 +413,7 @@
   },
   {
    "id": "34s",
-   "t": 160.149,
+   "t": 157.571,
    "d": 4.6,
    "malin": null,
    "l": 0,
@@ -423,7 +423,7 @@
   },
   {
    "id": "35",
-   "t": 164.749,
+   "t": 162.171,
    "d": 4.079,
    "malin": 0.6,
    "l": 2.579,
@@ -433,7 +433,7 @@
   },
   {
    "id": "36",
-   "t": 168.828,
+   "t": 166.25,
    "d": 4.766,
    "malin": 1.2,
    "l": 1.066,
@@ -443,7 +443,7 @@
   },
   {
    "id": "37",
-   "t": 173.594,
+   "t": 171.016,
    "d": 2.819,
    "malin": 0.5,
    "l": 1.519,
@@ -453,7 +453,7 @@
   },
   {
    "id": "38",
-   "t": 176.413,
+   "t": 173.835,
    "d": 1.9,
    "malin": 0.4,
    "l": 0.834,
@@ -463,7 +463,7 @@
   },
   {
    "id": "39",
-   "t": 178.313,
+   "t": 175.735,
    "d": 2.6,
    "malin": 0.5,
    "l": 0.871,
@@ -473,7 +473,7 @@
   },
   {
    "id": "40",
-   "t": 180.913,
+   "t": 178.335,
    "d": 2.695,
    "malin": 0.5,
    "l": 1.295,
@@ -483,7 +483,7 @@
   },
   {
    "id": "41",
-   "t": 183.608,
+   "t": 181.03,
    "d": 5.781,
    "malin": 3.3,
    "l": 1.481,
@@ -493,7 +493,7 @@
   },
   {
    "id": "42",
-   "t": 189.389,
+   "t": 186.811,
    "d": 3.071,
    "malin": 0.6,
    "l": 1.271,
@@ -503,7 +503,7 @@
   },
   {
    "id": "43",
-   "t": 192.46,
+   "t": 189.882,
    "d": 7.2,
    "malin": 4.6,
    "l": 1.095,
@@ -513,7 +513,7 @@
   },
   {
    "id": "44",
-   "t": 199.66,
+   "t": 197.082,
    "d": 5.493,
    "malin": 1.5,
    "l": 1.093,
@@ -523,7 +523,7 @@
   },
   {
    "id": "45",
-   "t": 205.153,
+   "t": 202.575,
    "d": 3.401,
    "malin": 0.3,
    "l": 2.001,
@@ -533,7 +533,7 @@
   },
   {
    "id": "46",
-   "t": 208.554,
+   "t": 205.976,
    "d": 3.05,
    "malin": 0.6,
    "l": 1.35,
@@ -543,7 +543,7 @@
   },
   {
    "id": "47",
-   "t": 211.604,
+   "t": 209.026,
    "d": 6.286,
    "malin": 3.7,
    "l": 1.186,
@@ -553,7 +553,7 @@
   },
   {
    "id": "48",
-   "t": 217.89,
+   "t": 215.312,
    "d": 4.2,
    "malin": 1.6,
    "l": 1.064,
@@ -563,7 +563,7 @@
   },
   {
    "id": "49",
-   "t": 222.09,
+   "t": 219.512,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.077,
@@ -573,7 +573,7 @@
   },
   {
    "id": "50",
-   "t": 224.49,
+   "t": 221.912,
    "d": 2.4,
    "malin": 0.35,
    "l": 0.968,
@@ -583,7 +583,7 @@
   },
   {
    "id": "51",
-   "t": 226.89,
+   "t": 224.312,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.031,
@@ -593,7 +593,7 @@
   },
   {
    "id": "52",
-   "t": 229.29,
+   "t": 226.712,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.008,
@@ -603,7 +603,7 @@
   },
   {
    "id": "53",
-   "t": 231.69,
+   "t": 229.112,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.01,
@@ -613,7 +613,7 @@
   },
   {
    "id": "54",
-   "t": 234.09,
+   "t": 231.512,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.014,
@@ -623,7 +623,7 @@
   },
   {
    "id": "55",
-   "t": 236.49,
+   "t": 233.912,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.027,
@@ -633,7 +633,7 @@
   },
   {
    "id": "56",
-   "t": 238.89,
+   "t": 236.312,
    "d": 2.5,
    "malin": 0.4,
    "l": 0.904,
@@ -643,7 +643,7 @@
   },
   {
    "id": "57",
-   "t": 241.39,
+   "t": 238.812,
    "d": 2.7,
    "malin": 0.4,
    "l": 0.846,
@@ -653,7 +653,7 @@
   },
   {
    "id": "58",
-   "t": 244.09,
+   "t": 241.512,
    "d": 6.672,
    "malin": 2.5,
    "l": 1.972,
@@ -665,309 +665,309 @@
  "LJUD": [
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/01-hej-kaninen.m4a",
-   "t": 5.9,
+   "t": 3.1,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/02-vad-gor-kaninen-i-kvall.m4a",
-   "t": 10.278,
+   "t": 7.7,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/03-vad-gor-kaninen-1.m4a",
-   "t": 18.578,
+   "t": 16,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/04-tvattar-sig.m4a",
-   "t": 22.469,
+   "t": 19.891,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/05-kaninen-tvattar-sig.m4a",
-   "t": 25.768,
+   "t": 23.19,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/06-tvattar-tassarna.m4a",
-   "t": 29.298,
+   "t": 26.72,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/07-vad-gor-kaninen-2.m4a",
-   "t": 39.498,
+   "t": 36.92,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/08-dricker.m4a",
-   "t": 43.309,
+   "t": 40.731,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/09-kaninen-dricker.m4a",
-   "t": 46.503,
+   "t": 43.925,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/10-dricker-valling.m4a",
-   "t": 49.746,
+   "t": 47.168,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/11-vad-gor-kaninen-3.m4a",
-   "t": 59.002,
+   "t": 56.424,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/12-dricker-kaninen.m4a",
-   "t": 62.942,
+   "t": 60.364,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/13-nej-1.m4a",
-   "t": 65.542,
+   "t": 62.964,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/14-badar.m4a",
-   "t": 68.142,
+   "t": 65.564,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/15-kaninen-badar.m4a",
-   "t": 70.648,
+   "t": 68.07,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/16-badar-i-badkaret.m4a",
-   "t": 73.672,
+   "t": 71.094,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/17-vad-gor-kaninen-4.m4a",
-   "t": 78.35,
+   "t": 75.772,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/18-plaskar.m4a",
-   "t": 82.109,
+   "t": 79.531,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/19-kaninen-plaskar.m4a",
-   "t": 85.527,
+   "t": 82.949,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/20-plaskar-med-ankan.m4a",
-   "t": 89.252,
+   "t": 86.674,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/21-vad-gor-kaninen-5.m4a",
-   "t": 98.826,
+   "t": 96.248,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/22-torkar-sig.m4a",
-   "t": 102.842,
+   "t": 100.264,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/23-kaninen-torkar-sig.m4a",
-   "t": 106.279,
+   "t": 103.701,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/24-torkar-oronen.m4a",
-   "t": 109.557,
+   "t": 106.979,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/25-vad-gor-kaninen-6.m4a",
-   "t": 123.057,
+   "t": 120.479,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/26-badar-kaninen.m4a",
-   "t": 127.156,
+   "t": 124.578,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/27-nej-2.m4a",
-   "t": 129.946,
+   "t": 127.368,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/28-borstar.m4a",
-   "t": 131.646,
+   "t": 129.068,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/29-kaninen-borstar.m4a",
-   "t": 134.146,
+   "t": 131.568,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/30-borstar-tanderna.m4a",
-   "t": 136.957,
+   "t": 134.379,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/31-vad-gor-kaninen-7.m4a",
-   "t": 147.495,
+   "t": 144.917,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/32-kramar.m4a",
-   "t": 151.288,
+   "t": 148.71,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/33-kaninen-kramar.m4a",
-   "t": 154.731,
+   "t": 152.153,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/34-kramar-nallen.m4a",
-   "t": 157.581,
+   "t": 155.003,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/35-titta-grisen.m4a",
-   "t": 165.349,
+   "t": 162.771,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/36-vad-gor-grisen.m4a",
-   "t": 170.028,
+   "t": 167.45,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/37-plaskar-grisen.m4a",
-   "t": 174.094,
+   "t": 171.516,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/38-nej-3.m4a",
-   "t": 176.813,
+   "t": 174.235,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/39-laser.m4a",
-   "t": 178.813,
+   "t": 176.235,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/40-grisen-laser.m4a",
-   "t": 181.413,
+   "t": 178.835,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/41-kaninen-laser-ocksa.m4a",
-   "t": 186.908,
+   "t": 184.33,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/42-laser-en-bok.m4a",
-   "t": 189.989,
+   "t": 187.411,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/43-god-natt-grisen.m4a",
-   "t": 197.06,
+   "t": 194.482,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/44-vad-gor-kaninen-8.m4a",
-   "t": 201.16,
+   "t": 198.582,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/45-blundar.m4a",
-   "t": 205.453,
+   "t": 202.875,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/46-kaninen-blundar.m4a",
-   "t": 209.154,
+   "t": 206.576,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/47-god-natt-kaninen.m4a",
-   "t": 215.304,
+   "t": 212.726,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/48-en-gang-till.m4a",
-   "t": 219.49,
+   "t": 216.912,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/49-m-tvattar-sig.m4a",
-   "t": 222.44,
+   "t": 219.862,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/50-m-dricker.m4a",
-   "t": 224.84,
+   "t": 222.262,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/51-m-badar.m4a",
-   "t": 227.24,
+   "t": 224.662,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/52-m-plaskar.m4a",
-   "t": 229.64,
+   "t": 227.062,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/53-m-torkar-sig.m4a",
-   "t": 232.04,
+   "t": 229.462,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/54-m-borstar.m4a",
-   "t": 234.44,
+   "t": 231.862,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/55-m-kramar.m4a",
-   "t": 236.84,
+   "t": 234.262,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/56-m-laser.m4a",
-   "t": 239.29,
+   "t": 236.712,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/57-m-blundar.m4a",
-   "t": 241.79,
+   "t": 239.212,
    "vol": 2.5
   },
   {
    "fil": "assets/ljud/roster/vad-gor-kaninen/58-hej-da.m4a",
-   "t": 246.59,
+   "t": 244.012,
    "vol": 2.5
   },
   {
-   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
+   "fil": "assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a",
    "t": 0,
    "ss": 0,
-   "langd": 200.26,
-   "vol": 0.5,
+   "langd": 197.682,
+   "vol": 0.325,
    "fadeIn": 1.5,
    "fade": 0.6
   },
   {
-   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
-   "t": 199.66,
-   "ss": 199.66,
+   "fil": "assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a",
+   "t": 197.082,
+   "ss": 197.082,
    "langd": 51.102,
-   "vol": 0.25,
+   "vol": 0.163,
    "fadeIn": 0.6,
    "fade": 2.5
   }

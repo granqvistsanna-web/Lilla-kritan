@@ -1,0 +1,17 @@
+plats 1: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/abc_vaska_t render -o film/abc-vaska-t.mp4
+rendering 8379 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 838/8379 (10%) 43.1s
+frames 1676/8379 (20%) 96.1s
+frames 2514/8379 (30%) 128.1s
+frames 3352/8379 (40%) 175.2s
+frames 4190/8379 (50%) 214.8s
+frames 5028/8379 (60%) 234.6s
+frames 5866/8379 (70%) 267.5s
+frames 6704/8379 (80%) 291.0s
+frames 7542/8379 (90%) 311.4s
+frames 8379/8379 (100%) 328.1s
+encoding audio
+wrote film/abc-vaska-t.mp4 in 337.3s
+warning: Image "troja-ritas-av-filmen" was requested by render_frame but is not in the media provider
+film/abc-vaska-t.mp4 frames 0..8379 (0.00s..279.30s) 1920x1080 in 337.3s

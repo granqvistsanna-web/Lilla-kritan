@@ -20,6 +20,23 @@ Sanna om förhandsvisningen utan röst: *"I like the transitions but i would lik
 
 **✅ Godkänt av Sanna 2026-12-25 (*"Approve the lines"*):** de 23 nya raderna och den ändrade rad 08 och 40 (märkta **ny** och **ändrad** i tabellen). Manuset som godkändes 2026-12-24 hade 48 repliker, nu är det 71. Raderna 60–74 ligger mellan 31 och 32 (numren är bara namn på röstfilerna). Hon valde inte *pekaren*, så raderna säger *visaren*.
 
+## Putsen 2026-12-30 (inte sedd av Sanna)
+
+Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consider how to make more visually stunning and egaging. use more new music bg long soundtrack on low"*. Allt nedan är Claudes förslag. Replikerna, rörelserna och klippen är orörda, filmen är 3,7 s längre (5:40,6 före kortet).
+
+| Vad | Gjort |
+|---|---|
+| **Introt: dagen i en blick** (7,0 s, före 3,3 s) | Titelns två ord slås upp som klistermärken (vit kant och skugga under kritan). Solen går sin båge över titeln, väggen byter till varje klockslags färg, och dagens sju märken slås upp ett i taget under titeln (0,52 s mellan, ett pop var), på samma platser som i raden på dagsarket. Sist kommer månen, väggen är nattens lila igen, märkena tonar bort och titeln krymper. Sedan glider sängen in som förut. `introt` i `video.rs`, tiderna i `film.rs` (`INTRO`, `intro_marke`, `intro_sol`, `intro_vagg`) |
+| **Ljuset på väggen** | Väggen är ljusast mitt i bilden och djupare ut mot kanterna (`#ljus`, vitt 0,5 i mitten till 0 vid kanten). Väggfärgerna är en knapp femtedel närmare plattans färg (`VAGG` i `rorelser.rs`, de gamla talen står i kommentaren), så mitten är lika ljus som förut. Golvet är vitt som förut. I klockbilden blir ljuset ett sken runt klockan |
+| **Skuggor på golvet** | En mjuk skugga under kaninen och under varje sak som står på golvet (sängen, klossarna, bordet, pallen, badkaret, handfatet). Kaninens skugga krymper och ljusnar i hoppen och är borta på pallen, i sängen och i badet. `golvskugga`, `under`, `figskugga` |
+| **Siffran tänds** | Fem krit-gnistor far ut från plattan när siffran tänds (0,8 s), två in mot mitten och tre ut på den röda ramen, ingen över grannsiffrorna. Också på dagsarket |
+| **Solen** | Strålarna snurrar sakta (7 grader i sekunden) vid den stora klockan |
+| **Musiken** | **Landet** (`assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang-360.m4a`), en av de långa melodierna från 29/12: akustisk gitarr, cello och filtpiano, 76 slag/min. Sex minuter, så den börjar aldrig om i filmen (tagningen är 3:58 och går ett varv till). Nivån är 0,2 under Malin (ca 20 dB under rösten, 6 dB lägre än `gissa-glad-plockig` låg), 0,4 i introt där ingen pratar och 0,1 från kvällen (rad 38). `MUSIK` och `MUSIKVOL` i `video.rs` |
+
+**Inte gjort, med flit:** inga moln eller stjärnor på väggen (Sanna tog bort solen och månen ur hörnet och dagsarket 25/12), ingen ny röstrad i introt och ingen ny musik gjord.
+
+**Tillbaka till det gamla:** `INTRO` till 3.3 och `titeln` ur git ger den gamla titeln, `VAGG`-talen står i kommentaren, och `MUSIK` pekar på den gamla filen med `MUSIKVOL` [0.5, 0.5, 0.25].
+
 ## Status
 
 | Grind | Status | Underlag |
@@ -44,7 +61,7 @@ Sanna om förhandsvisningen utan röst: *"I like the transitions but i would lik
 | **Kritans teckningar** | **klockan** (den saknas på papperet) och **moroten** (tallriken är tom) |
 | **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, dricker, badar, borstar tänderna, sover. På dagsarket ett i taget stort bredvid klockan, sedan i en rad med klockslaget som siffra över varje |
 | **Kärna** | Klockan visar ett klockslag, kaninen går till nästa sak och gör det som hör dit, och solen går i en båge över klockan. När visaren har gått hela varvet är kaninen tillbaka vid sängen |
-| **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109 och 112, halverad från sista klockslaget. Spåret är 4:12 och börjar om med en övertoning |
+| **Musik** | sedan 2026-12-30 **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,4 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
 | **Längd** | ca 5:30 före prenumerera-kortet med sju klockslag |
 
 ## Ändrat från bokversionen
@@ -98,7 +115,7 @@ Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken 
 
 | # | Bild | Malin säger | Ljud (förslag) |
 |---|---|---|---|
-| – | Tomt papper. Titeln *Kaninens dag* står på papperet i 3 s och tonas bort | – | `glimt` |
+| – | **Introt (7 s, sedan 2026-12-30):** titeln *Kaninens dag* slås upp, solen går över den, väggen byter färg för varje klockslag och dagens sju märken slås upp under titeln. Månen kommer, allt lämnar bilden | – | `glimt`, `pop` × 7, `glimt` |
 | **Kaninen sover** | | | |
 | 01 | Sängen glider in. Kaninen ligger på sidan under täcket och blundar, tassarna över täckets kant | Titta! En kanin. | – |
 | 02 | Halvnära. Täcket häver sig lugnt, ett öra rycker till | Schh … Kaninen sover. | `snark-pip` lågt |

@@ -12,7 +12,7 @@ pub const OX: [f64; 6] = [0., 1245., 2145., 4600., 6000., 9000.];
 pub fn station(n: usize) -> usize { match n { 0 | 5 => 0, 1 => 1, 2..=4 => 2, 6 => 3, 8 => 4, _ => 5 } }
 /// vinkningen i riggen lyfter armen 100 ± 14 grader: här lägre, så att axeln inte glider ut från kroppen
 const VINK: f64 = 0.76;
-const HEJ: f64 = -1130.;              // där kaninen stannar och vinkar i början
+pub const HEJ: f64 = -1130.;              // där kaninen stannar och vinkar i början
 const VID_FAT: f64 = r::VID_HF;
 const VID_PALL: f64 = OX[1] + r::DX;
 const VID_KAR: f64 = OX[2] + r::BREDVID[0];
@@ -73,15 +73,18 @@ fn med(mut f: Fig, uttryck: &str, k: f64) -> Fig { let titt = f.f.titt; f.f = bl
 fn del(i: usize, t: f64) -> Fig {
     let (t0, _, d) = DELAR[i]; let tl = t - t0;
     match d {
-        Del::Ga(a, b, d, nalle) => { let start = if i == 0 { T("01") } else { t0 }; let f = gar(t - start, a, b, d, t); if nalle { bar(f, 0.) } else { f } }
+        Del::Ga(a, b, d, nalle) => { let start = if i == 0 { T("01") } else { t0 }; let mut f = gar(t - start, a, b, d, t);
+            if i == 0 { f.f.titt = mix2(f.f.titt, [5., -9.], stund(t - start, 0.9, 2.9, 0.3)); }   // ser upp på titeln
+            if nalle { bar(f, 0.) } else { f } }
         Del::Hej => {
             let (s2, slut) = (t - T("02"), rad("02").d);
-            let mut f = bl(&utt("glad"), &utt("jatteglad"), stund(tl, 0.1, 2.6, 0.15));
+            let mut f = bl(&utt("glad"), &utt("jatteglad"), stund(tl, 0.1, 2.05, 0.15));   // ögonen är öppna igen när titeln flyger
             f = bl(&f, &utt("nyfiken"), e(s2, 0., 0.15));
             let mut p = kritan::rigg::liv(&f, &KANIN.pose0(), t);
             let a0 = p.armar[0]; (f, p) = vink(&f, &p, tl - 0.25, 2.2, false); p.armar[0] = a0 + VINK * (p.armar[0] - a0);
             let ser = e(s2, slut - 0.9, slut - 0.5);
             f.titt = mix2(f.titt, [11., 2.], ser); p.rikt = 0.35 * ser; p.oron[1] += 7. * e(s2, 0.5, 0.8) * (1. - ser);
+            f.titt = mix2(f.titt, [2., -10.], stund(t, *TITEL_UT - 0.1, T("02") + 0.05, 0.2));   // följer titeln när den flyger upp
             Fig::ny(f, p, HEJ, MARK) }
         Del::VidKudden => {
             let fniss = stund(t, T("38") + 0.4, T("39") + 0.2, 0.15);
@@ -136,8 +139,9 @@ pub fn kam(t: f64) -> [f64; 3] {
     let rd = rad_vid(t); let q = t - rd.t;
     // kameran följer med i samma fart som kaninen går: från a till b under radens sista del
     let ga = |a, b, fran: f64| { let (d, m) = (rd.d - fran, (0.4 * (rd.d - fran)).min(0.9)); glid(a, b, fard(q - fran, 0., 1., d, m, m)) };
+    // i början går kameran mjukt in mot titeln och kaninen (handfatet är strax utanför bild vid zoom 1)
     match rd.id.as_str() {
-        "00" | "01" => [HEJ, 500., 1.], "02" => [HEJ, 520., 1.7], "02s" => ga([HEJ, 520., 1.15], fat, 0.),
+        "00" | "01" => glid([HEJ, 450., 1.], [HEJ, 470., 1.06], e(t, 0., 4.4)), "02" => [HEJ, 520., 1.7], "02s" => ga([HEJ, 520., 1.15], fat, 0.),
         "03" => fat, "04" => vid(0, 20., 545., 1.5), "05" => vid(0, 10., 560., 2.1), "06" => vid(0, 20., 545., 1.5), "06s" => ga(fat, pall, 0.6),
         "07" => pall, "08" => vid(1, 35., 545., 1.5), "09" => vid(1, 60., 565., 2.1), "10" => pall, "10s" => ga(pall, hopp, 2.3),
         "11" => if s(2, t) < NARA[0] { hopp } else { nara }, "12" | "13" | "14" => nara, "15" => vid(2, 95., 440., 2.1), "16" => vid(2, 90., 490., 1.25),
@@ -154,7 +158,11 @@ pub fn kam(t: f64) -> [f64; 3] {
 pub const ARK: f64 = 1500.;
 
 // ---- titeln och märkena ----
-pub fn titel(t: f64) -> f64 { e(t, 0.3, 0.7) * (1. - e(t, 2.6, 3.0)) }
+/// titelns ord poppar in från 0,12 s med 0,2 s emellan; hela titeln flyger upp ur bild före närbilden (rad 02)
+pub const TITEL_IN: [f64; 2] = [0.12, 0.2];
+pub static TITEL_UT: LazyLock<f64> = LazyLock::new(|| T("02") - 0.95);
+/// Natten: ljuset dämpas medan kaninen lägger sig (i helbilden, före "God natt, kaninen"), och är uppe igen vid klistermärkesarket (kameran högt på väggen). 0–1
+pub fn natt(t: f64) -> f64 { let upp = ((kam(T("47"))[1] - kam(t)[1] - 150.) / (ARK - 150.)).clamp(0., 1.); e(t, T("47") + 0.4, T("47") + 3.2) * (1. - upp) }
 /// orden: (bildfil, raden där märket landar på ordet, [x, y, bredd], plattans färg, lutning, raden på arket)
 pub const ORD: [(&str, &str, [f64; 3], &str, f64, &str); 9] = [
     ("tvattar", "04", [1480., 235., 340.], "#F7C9B8", -4., "49"), ("dricker", "08", [1560., 235., 340.], "#BFD9EE", 4., "50"), ("badar", "14", [1530., 235., 340.], "#F6DC94", -3., "51"),
@@ -188,7 +196,7 @@ const LJUD: &[(usize, f64, &str, f64, Option<f64>)] = &[
     (9, 2.2, "pop/pop-2", 0.25, None), (9, 5.6, "prassel-tyg/prassel-tyg-1", 0.7, None), (9, 7.5, "prassel-tyg/prassel-tyg-1", 0.5, None)];
 /// (rad, s in i raden, fil, nivå, längd)
 const LJUD_RAD: &[(&str, f64, &str, f64, Option<f64>)] = &[
-    ("00", 0.3, "glimt/glimt-1", 0.6, None), ("01", 3.2, "kanin-gullig/kanin-gullig-2", 0.6, None),
+    ("00", 0.12, "pop/pop-1", 0.35, None), ("00", 0.32, "pop/pop-2", 0.35, None), ("00", 0.52, "pop/pop-1", 0.4, None), ("00", 0.62, "glimt/glimt-1", 0.5, None), ("01", 3.2, "kanin-gullig/kanin-gullig-2", 0.6, None),
     ("35", 1.0, "noff-gullig/noff-gullig-2", 0.7, None), ("38", 1.0, "noff-fniss/noff-fniss-1", 0.5, None), ("43", 0.2, "gaspning/gaspning-2", 0.6, None), ("43", 5.0, "noff-gullig/noff-gullig-4", 0.7, None),
     ("43", 2.5, "hopp-mjuk/hopp-mjuk-4", 0.6, None), ("43", 4.2, "landa-mjuk/landa-mjuk-3", 0.6, None), ("44", 0.0, "prassel-tyg/prassel-tyg-1", 0.5, None),
     ("48", 1.7, "glimt/glimt-2", 0.5, None), ("58", 0.7, "snark-pip/snark-pip-1", 0.45, None),
