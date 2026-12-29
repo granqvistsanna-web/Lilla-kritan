@@ -1,5 +1,5 @@
 {
- "at": 1798512013,
+ "at": 1798513767,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-en.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798508262,
    "start": 1798508263,
    "slut": 1798509277,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798508319,
-   "start": 1798508320,
-   "slut": 1798508522,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger",
    "vad": "render",
    "koad": 1798512011,
-   "start": 1798512011
+   "start": 1798512011,
+   "slut": 1798513766,
+   "kod": 0
   }
  ]
 }
