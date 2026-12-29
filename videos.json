@@ -26976,5 +26976,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/n/film/abc-vaska-n-rost-snabb.mp4",
   "status": "granska",
   "name": "ABC väska N"
+ },
+ "stader-mix-spel": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/stader-mix-spel-1229-1540.mp4",
+  "duration": 329.8,
+  "rendered": "2026-12-29 15:41 (Nya spel till städmixen: kikaren, trafikljuset, högtalaren, sparkcykeln, kameran, köket, solglasögonen, glödlampan, ljuset, taxin. Lyssna på 3:39 (Mörkt och runt) och 4:46 (Nu blåser vi ut det).)",
+  "file": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "Städmixen: fem pussel och fem teckningar"
  }
 }
