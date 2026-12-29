@@ -1,5 +1,5 @@
 {
- "at": 1798557693,
+ "at": 1798557846,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798551905,
    "start": 1798552523,
    "slut": 1798553572,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798552129,
-   "start": 1798552597,
-   "slut": 1798552754,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/ljud-original/roster/bussen-till-djungeln-",
    "vad": "render",
    "koad": 1798554238,
-   "start": 1798557235
+   "start": 1798557235,
+   "slut": 1798557845,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
