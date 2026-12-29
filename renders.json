@@ -1,14 +1,6 @@
 {
- "at": 1798528662,
+ "at": 1798528742,
  "jobb": [
-  {
-   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
-   "vad": "sätter ihop",
-   "koad": 1798518145,
-   "start": 1798518146,
-   "slut": 1798519925,
-   "kod": 0
-  },
   {
    "text": "avsnitt/104-bussen-till-savannen",
    "vad": "render",
@@ -146,7 +138,9 @@
    "text": "produktion/da2/intro/rendera.mjs",
    "vad": "render",
    "koad": 1798528090,
-   "start": 1798528661
+   "start": 1798528661,
+   "slut": 1798528742,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
