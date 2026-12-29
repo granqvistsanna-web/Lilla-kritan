@@ -1,5 +1,5 @@
 {
- "at": 1798564018,
+ "at": 1798564020,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -140,7 +140,8 @@
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
-   "koad": 1798563929
+   "koad": 1798563929,
+   "start": 1798564020
   }
  ]
 }
