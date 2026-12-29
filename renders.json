@@ -1,14 +1,6 @@
 {
- "at": 1798528220,
+ "at": 1798528650,
  "jobb": [
-  {
-   "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4",
-   "vad": "render",
-   "koad": 1798516973,
-   "start": 1798516973,
-   "slut": 1798518145,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
@@ -101,7 +93,9 @@
    "text": "kor.py",
    "vad": "render",
    "koad": 1798526423,
-   "start": 1798526423
+   "start": 1798526423,
+   "slut": 1798528649,
+   "kod": 0
   },
   {
    "text": "kor.py",
