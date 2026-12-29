@@ -1,5 +1,5 @@
 {
- "at": 1798544636,
+ "at": 1798544650,
  "jobb": [
   {
    "text": "produktion/kritans-resa",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa",
    "vad": "sätter ihop",
-   "koad": 1798543341
+   "koad": 1798543341,
+   "start": 1798544650
   },
   {
    "text": "rendera-mada.sh",
