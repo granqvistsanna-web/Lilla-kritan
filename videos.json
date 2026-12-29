@@ -27072,5 +27072,13 @@
   "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/01-kritan-ritar-regn-staende.mp4",
   "status": "granska",
   "name": "Short 068-1: Kritan ritar regn"
+ },
+ "short-069-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-069-2-staende-1229-1854.mp4",
+  "duration": 34.4,
+  "rendered": "2026-12-29 18:54 (ny, stående helskärm, 34 s)",
+  "file": "avsnitt/069-raven-och-applena-i-boken/shorts/02-lovhogen-snarkar-staende.mp4",
+  "status": "granska",
+  "name": "Short 069-2: Lövhögen snarkar"
  }
 }
