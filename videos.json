@@ -27136,5 +27136,13 @@
   "file": "avsnitt/063-hosten-i-boken/shorts/01-en-varm-halsduk-staende.mp4",
   "status": "granska",
   "name": "Short 063-1: En varm halsduk"
+ },
+ "short-063-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-063-2-staende-1229-2019.mp4",
+  "duration": 25.5,
+  "rendered": "2026-12-29 20:20 (ny, stående helskärm, 26 s)",
+  "file": "avsnitt/063-hosten-i-boken/shorts/02-hopp-plask-staende.mp4",
+  "status": "granska",
+  "name": "Short 063-2: Hopp … plask"
  }
 }
