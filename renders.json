@@ -1,14 +1,6 @@
 {
- "at": 1798538536,
+ "at": 1798538538,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798536971,
-   "start": 1798536971,
-   "slut": 1798537128,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "rendera-hav.sh",
    "vad": "render",
    "koad": 1798538297,
-   "start": 1798538297
+   "start": 1798538297,
+   "slut": 1798538537,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -142,6 +136,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798538532
+  },
+  {
+   "text": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798538538
   }
  ]
 }
