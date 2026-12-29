@@ -1,14 +1,6 @@
 {
- "at": 1798563176,
+ "at": 1798563537,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798555131,
-   "start": 1798557848,
-   "slut": 1798557929,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -136,7 +128,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1798562892,
-   "start": 1798562937
+   "start": 1798562937,
+   "slut": 1798563536,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
