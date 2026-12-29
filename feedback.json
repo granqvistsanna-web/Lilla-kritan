@@ -30226,8 +30226,9 @@
   "sec": 60,
   "tags": [],
   "note": "polish contrasts a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798486525317,
-  "render": "2026-12-28 20:32 (Med Malins röst)"
+  "render": "2026-12-28 20:32 (Med Malins röst)",
+  "fixedAt": 1798504009040
  }
 }
