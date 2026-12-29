@@ -1,14 +1,6 @@
 {
- "at": 1798536606,
+ "at": 1798536631,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798535956,
-   "start": 1798536077,
-   "slut": 1798536093,
-   "kod": 0
-  },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798536417,
-   "start": 1798536598
+   "start": 1798536598,
+   "slut": 1798536629,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
