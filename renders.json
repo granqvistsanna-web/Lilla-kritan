@@ -1,5 +1,5 @@
 {
- "at": 1798509279,
+ "at": 1798509360,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken",
@@ -7,14 +7,6 @@
    "koad": 1798506024,
    "start": 1798506024,
    "slut": 1798507724,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798507407,
-   "start": 1798507407,
-   "slut": 1798507606,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/s/film/abc-vaska-s-rost-snabb-2.mp4",
    "vad": "render",
    "koad": 1798509133,
-   "start": 1798509134
+   "start": 1798509134,
+   "slut": 1798509360,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
