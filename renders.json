@@ -1,5 +1,5 @@
 {
- "at": 1798515474,
+ "at": 1798516973,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-en.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798508262,
    "start": 1798508263,
    "slut": 1798509277,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-rost-snabb-2.mp4",
-   "vad": "render",
-   "koad": 1798508837,
-   "start": 1798508837,
-   "slut": 1798509043,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4",
    "vad": "render",
    "koad": 1798515472,
-   "start": 1798515472
+   "start": 1798515472,
+   "slut": 1798516973,
+   "kod": 2
   }
  ]
 }
