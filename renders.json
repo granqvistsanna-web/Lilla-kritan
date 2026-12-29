@@ -1,5 +1,5 @@
 {
- "at": 1798537288,
+ "at": 1798537290,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798537288
+   "koad": 1798537288,
+   "start": 1798537288
   }
  ]
 }
