@@ -27104,5 +27104,13 @@
   "file": "avsnitt/069-raven-och-applena-i-boken/shorts/03-vad-ritar-kritan-staende.mp4",
   "status": "granska",
   "name": "Short 069-3: Vad ritar kritan"
+ },
+ "short-067-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-067-1-staende-1229-1950.mp4",
+  "duration": 32.3,
+  "rendered": "2026-12-29 19:50 (ny, stående helskärm, 32 s)",
+  "file": "avsnitt/067-grodan-och-badbollen-i-boken/shorts/01-blas-upp-badbollen-staende.mp4",
+  "status": "granska",
+  "name": "Short 067-1: Grodan blåser upp badbollen"
  }
 }
