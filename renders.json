@@ -1,5 +1,5 @@
 {
- "at": 1798569319,
+ "at": 1798570175,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798564353,
    "start": 1798564774,
    "slut": 1798565923,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798564949,
-   "start": 1798565461,
-   "slut": 1798565472,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798569317,
-   "start": 1798569318
+   "start": 1798569318,
+   "slut": 1798570175,
+   "kod": 0
   }
  ]
 }
