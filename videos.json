@@ -26828,5 +26828,13 @@
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-pl.mp4",
   "status": "pagar",
   "name": "078 Lisek i parasol (polska)"
+ },
+ "106-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/106-de-1229-0119.mp4",
+  "duration": 292.1,
+  "rendered": "2026-12-29 01:20 (Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-de.mp4",
+  "status": "pagar",
+  "name": "106 Mit dem Bus zum Nordpol (tyska)"
  }
 }
