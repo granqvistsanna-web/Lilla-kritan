@@ -1,14 +1,6 @@
 {
- "at": 1798548571,
+ "at": 1798548762,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798544527,
-   "start": 1798545956,
-   "slut": 1798546133,
-   "kod": 0
-  },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798547873,
-   "start": 1798548551
+   "start": 1798548551,
+   "slut": 1798548761,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
