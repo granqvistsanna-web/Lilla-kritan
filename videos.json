@@ -27008,5 +27008,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-pl.mp4",
   "status": "pagar",
   "name": "107 Autobusem do dżungli (polska)"
+ },
+ "short-093-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-093-1-staende-1229-1754.mp4",
+  "duration": 23.9,
+  "rendered": "2026-12-29 17:55 (ny, stående helskärm, 24 s)",
+  "file": "avsnitt/093-god-natt-bondgarden-i-boken/shorts/01-god-natt-kon-staende.mp4",
+  "status": "granska",
+  "name": "Short 093-1: God natt, kon"
  }
 }
