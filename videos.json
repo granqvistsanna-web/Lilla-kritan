@@ -26847,5 +26847,13 @@
   "status": "klar",
   "name": "078 Der Fuchs und der Regenschirm (tyska)",
   "approved": 1798506623726
+ },
+ "098-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-de-1229-0213.mp4",
+  "duration": 141.5,
+  "rendered": "2026-12-29 02:13 (Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-de.mp4",
+  "status": "pagar",
+  "name": "098 Der Traktor hilft dem Pferd (tyska)"
  }
 }
