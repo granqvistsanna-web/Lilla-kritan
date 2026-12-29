@@ -1,5 +1,5 @@
 {
- "at": 1798535165,
+ "at": 1798535167,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798533664
+   "koad": 1798533664,
+   "start": 1798535167
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska-h/skript/bygg-stillar.sh",
