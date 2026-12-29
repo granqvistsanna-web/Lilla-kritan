@@ -27080,5 +27080,13 @@
   "file": "avsnitt/069-raven-och-applena-i-boken/shorts/02-lovhogen-snarkar-staende.mp4",
   "status": "granska",
   "name": "Short 069-2: Lövhögen snarkar"
+ },
+ "short-068-3-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-068-3-staende-1229-1903.mp4",
+  "duration": 35.7,
+  "rendered": "2026-12-29 19:03 (ny, stående helskärm, 36 s)",
+  "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/03-vem-graver-staende.mp4",
+  "status": "granska",
+  "name": "Short 068-3: Vem gräver?"
  }
 }
