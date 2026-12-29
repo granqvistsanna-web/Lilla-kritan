@@ -1,5 +1,5 @@
 {
- "at": 1798531623,
+ "at": 1798531627,
  "jobb": [
   {
    "text": "sprak.sh --de",
@@ -7,14 +7,6 @@
    "koad": 1798529858,
    "start": 1798530399,
    "slut": 1798531386,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798530790,
-   "start": 1798530790,
-   "slut": 1798530820,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798531259,
-   "start": 1798531454
+   "start": 1798531454,
+   "slut": 1798531626,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
