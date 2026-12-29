@@ -1,5 +1,5 @@
 {
- "at": 1798508264,
+ "at": 1798508320,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798494634,
    "start": 1798506408,
    "slut": 1798506502,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798505420,
-   "start": 1798505902,
-   "slut": 1798506394,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798508227,
-   "start": 1798508227
+   "start": 1798508227,
+   "slut": 1798508319,
+   "kod": 0
   },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-en.mp4",
