@@ -26820,5 +26820,13 @@
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-pl.mp4",
   "status": "klar",
   "name": "091 Piesek buduje plac zabaw (polska)"
+ },
+ "078-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/078-pl-1229-0112.mp4",
+  "duration": 322.6,
+  "rendered": "2026-12-29 01:13 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-pl.mp4",
+  "status": "pagar",
+  "name": "078 Lisek i parasol (polska)"
  }
 }
