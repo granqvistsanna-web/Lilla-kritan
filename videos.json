@@ -27144,5 +27144,13 @@
   "file": "avsnitt/063-hosten-i-boken/shorts/02-hopp-plask-staende.mp4",
   "status": "granska",
   "name": "Short 063-2: Hopp … plask"
+ },
+ "short-065-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-065-1-staende-1229-2020.mp4",
+  "duration": 26.9,
+  "rendered": "2026-12-29 20:20 (ny, stående helskärm, 27 s)",
+  "file": "avsnitt/065-varen-i-boken/shorts/01-aggen-ror-sig-staende.mp4",
+  "status": "granska",
+  "name": "Short 065-1: Äggen rör sig"
  }
 }
