@@ -31,12 +31,12 @@ const ROST = 'assets/ljud/roster/alfabet/abc-h-recept-3';   // Malin och G-märk
 const EN = new URLSearchParams(location.search).has('en');
 const EN_FAST = new Set(['p-hej-hej', 'p-kritan-ritar', 'n-ja-vad-kul', 'n-vad-ritar-nu', 'p-hmm', 'p-vem', 'p-vad-blir', 'n-kan-du-kritan', 'n-nu-ritar', 'n-busiga',
   'p-engang', 'p-nuleker', 'n-titta-noga-1', 'n-dar-ar-den', 'p-entill', 'p-vilken', 'p-nu-dansar', 'p-hej-da-slut']);   // = abc-en-fast/rost.txt
-const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // H:s namn → abc-en-fast
+const EN_SOM = { 'p-hej-hej-kort': 'p-hej-hej' };   // H:s namn → abc-en-fast och abc-de-fast
 // Tyska versionen (Kleine Kreide, 2026-12-25): index.html?de (render.mjs --de → abc-h-recept-3-de.mp4). Hunden är kvar. Mama (eleven_v4) i abc-h-recept-3-de/,
 // raderna som är lika i alla bokstäver i abc-de-fast/, båda ur abc-de/manus.py. Märket säger ingen bokstav: x-* är fem flöjttoner (effekter/abc-flojt). En replik som
 // saknas i de tyska rost-filerna är tom och tar ingen tid. Discot går på instrumentalen disco-funkig, inte på den svenska sången.
 const DE = new URLSearchParams(location.search).has('de'), DE_FAST = new Set();
-const fil = n => { if (DE) return n.startsWith('x-') ? `assets/ljud/effekter/abc-flojt/${n}.m4a` : `assets/ljud/roster/alfabet/${DE_FAST.has(n) ? 'abc-de-fast' : 'abc-h-recept-3-de'}/${n}.m4a`;
+const fil = n => { if (DE) n = EN_SOM[n] ?? n; if (DE) return n.startsWith('x-') ? `assets/ljud/effekter/abc-flojt/${n}.m4a` : `assets/ljud/roster/alfabet/${DE_FAST.has(n) ? 'abc-de-fast' : 'abc-h-recept-3-de'}/${n}.m4a`;
   if (!EN) return `${ROST}/${n}.m4a`; const f = EN_SOM[n] ?? n; return `assets/ljud/roster/alfabet/${EN_FAST.has(f) ? 'abc-en-fast' : 'abc-h-recept-3-en'}/${f}.m4a`; };
 const effekt = n => `assets/ljud/effekter/${n}/${n}-${n === 'jippi' ? 4 : 1}.m4a`;   // jippi-1 börjar mitt i ordet (hördes avklippt, Sanna 2026-11-30), jippi-4 är hel
 const langd = async (f, reserv) => {   // m4a-längden ur mvhd, som i gissa.js
@@ -305,9 +305,9 @@ if (EN) for (const f of ['abc-en-fast/rost.txt', 'abc-h-recept-3/en/rost.txt']) 
     for (const k of [n, ...Object.keys(EN_SOM).filter(k => EN_SOM[k] === n)]) if (k in TAL) TAL[k] = x;
 if (DE) { for (const n in TAL) if (!n.startsWith('x-')) TAL[n] = '';
   for (const f of ['abc-de-fast/rost.txt', 'abc-h-recept-3/de/rost.txt'])
-    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm)) { TAL[n] = x; if (f.startsWith('abc-de-fast')) DE_FAST.add(n); } }
+    for (const [, n, x] of (await (await fetch(`/produktion/youtube/alfabet/${f}`)).text()).matchAll(/^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/gm)) { TAL[n] = x; for (const k in EN_SOM) if (EN_SOM[k] === n) TAL[k] = x; if (f.startsWith('abc-de-fast')) DE_FAST.add(n); } }
 const D = Object.fromEntries(await Promise.all(Object.keys(TAL).map(async n => [n, TAL[n] ? await langd(fil(n), 1.5) : 0])));
-const TRE_EN = DE ? [0.03, 0.58, 1.17] /* platshållarrösten, mät om när Mama är inspelad */ : [0.05, 1.09, 1.97];   // engelska n-tre-pa-h (Shanny), orden mätta med silencedetect
+const TRE_EN = DE ? [0.08, 0.84, 1.64] /* Mama, mätt med silencedetect 2026-12-28 */ : [0.05, 1.09, 1.97];   // engelska n-tre-pa-h (Shanny), orden mätta med silencedetect
 const LJUD = [], TON = n => DE && n.startsWith('x-'), sag = (t, n) => (TAL[n] && LJUD.push({ t, fil: fil(n), vol: TON(n) ? 0.5 : 2.5, tal: TON(n) ? undefined : TAL[n] }), t + D[n]);
 const sagE = (u, n, paus = 0.3) => { A.mun.push([u, u + D[n]]); sag(u, n); return u + D[n] + paus; };   // E-märket säger något: munnen rör sig
 const fx = (t, n, vol = 0.8, mer = {}) => LJUD.push({ t, fil: effekt(n), vol, ...mer });

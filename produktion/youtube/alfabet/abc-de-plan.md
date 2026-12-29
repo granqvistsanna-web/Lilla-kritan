@@ -1,6 +1,6 @@
 # Tyska ABC (Kleine Kreide) – plan
 
-**Status 2026-12-25:** manus för alla bokstäver, piloten H pågår.
+**Status 2026-12-28:** manus för alla bokstäver. Piloten H är inspelad med Mama (2 596 tecken) och förhandsvisningen är byggd och kontrollerad, se `abc-de/inspelning.md`. B, K, M, P och Z väntar på Sannas ja.
 
 ## Bokstavsljuden: tre regler
 
@@ -8,7 +8,7 @@ Sanna kan inte bedöma tyskan, och datorn kan inte bedöma en ensam bokstav. Dä
 
 1. **Märket säger ingen bokstav på tyska.** I stället för *"H! H-h!"* spelar det fem korta toner på en mjuk leksaksflöjt: glad, hälsar, ja, undrar, nej. Samma fem i alla bokstäver. De har inget språk, så Sanna kan godkänna dem med örat, en gång.
 2. **Mama säger bokstaven, alltid i en hel mening**, aldrig ensam. Hon säger bokstavens namn (*Ha, Ka, Zett*), inte ljudet (*hhh*).
-3. **En fast huvudmening per bokstav:** *"Das ist der Buchstabe H!"* Den måste klara kontrollen, annars spelas den in igen.
+3. **En fast huvudmening per bokstav:** *"Schau mal! Das ist der Buchstabe H!"*, taggen `[warm]` (28/12: utan *Schau mal!* och med `[happy]` hamnade betoningen fel i alla Mamas tagningar). Den måste klara kontrollen, annars spelas den in igen.
 
 Avsteg från svenska och engelska ABC, där märket säger sin bokstav. De filmerna ändras inte.
 
@@ -42,7 +42,7 @@ Ingen tysktalande har lyssnat. Vill vi ha det räcker det att en person hör huv
 
 | Tyska | Betyder |
 |---|---|
-| Das ist der Buchstabe H! | Det här är bokstaven H! |
+| Schau mal! Das ist der Buchstabe H! | Titta! Det här är bokstaven H! |
 | Hallo, H! | Hej, H! |
 | Hund fängt mit H an! | Hund börjar på H! |
 | Hut fängt auch mit H an! | Hatt börjar också på H! |
@@ -67,10 +67,10 @@ Manus för alla 30 filmerna, med svensk betydelse, bytta ord och de nya bilder s
 1. ✅ Lägg in uttalslistan i `verktyg/uttal-de.json`.
 2. ✅ Gör de fem flöjttonerna (`assets/ljud/effekter/abc-flojt/`). **Sanna lyssnar och godkänner.**
 3. Skriv alla manus på tyska, putsa med `tysk-putsning`.
-4. ⏳ 28/12 när krediterna är tillbaka, godkänt av Sanna, högst 3 000 tecken (`abc-de/inspelning.md`): Spela in med Mama (`HSG0fTfxbcVZzohDGXwb`, v4). Repliker som är lika i alla bokstäver hamnar i `abc-de-fast/`, som på engelska.
-5. Kör `tysk-ljudkoll` på röstfilerna och gör om det som larmar.
-6. Lägg till tyskt läge i H-scenen bredvid det engelska. Discot går på `disco-funkig`, utan sång.
-7. Förhandsvisning, `tysk-ljudkoll` på filmen, `qa-film.sh`.
+4. ✅ 28/12, 2 596 av 3 000 tecken (`abc-de/inspelning.md`): Spela in med Mama (`HSG0fTfxbcVZzohDGXwb`, v4). Repliker som är lika i alla bokstäver hamnar i `abc-de-fast/`, som på engelska.
+5. ✅ Kör `tysk-ljudkoll` på röstfilerna och gör om det som larmar.
+6. ✅ Lägg till tyskt läge i H-scenen bredvid det engelska. Discot går på `disco-funkig`, utan sång.
+7. ✅ Förhandsvisning, `tysk-ljudkoll` på filmen, `qa-film.sh`.
 8. Extra kontroll av en ny Claude-subagent. Inga flaggor → `klar`. Uppladdning på Sannas ord.
 9. Håller piloten: B, K, M, P och Z på samma sätt, på natten.
 
