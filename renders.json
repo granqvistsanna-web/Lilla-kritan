@@ -1,5 +1,5 @@
 {
- "at": 1798551626,
+ "at": 1798551635,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/stader/",
    "vad": "render",
-   "koad": 1798550731
+   "koad": 1798550731,
+   "start": 1798551635
   },
   {
    "text": "okänt jobb",
