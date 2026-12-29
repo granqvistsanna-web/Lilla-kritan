@@ -1,5 +1,5 @@
 {
- "at": 1798564707,
+ "at": 1798564709,
  "jobb": [
   {
    "text": "avsnitt/107-bussen-till-djungeln",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798564090
+   "koad": 1798564090,
+   "start": 1798564707
   },
   {
    "text": "okänt jobb",
