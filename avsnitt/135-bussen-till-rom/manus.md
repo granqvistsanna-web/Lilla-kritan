@@ -4,9 +4,13 @@ Tionde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor* (134–137). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 23. Hon har sagt *"Don't ask for approval, just go"*: manus, lager och dockor byggs utan delgodkännanden och visas samlat.
 
+## LÄGE 2026-12-29
+
+**Förhandsvisning med Malins röst, 5 min 2 s, ligger under Att granska sedan 29/12** (`film/avsnitt-135-forhandsvisning.mp4`, halv storlek). Rom med Malins röst. Bilden är den Sanna godkände, bara tiderna är omräknade efter rösten. Mixad om 29/12 med Paris-melodin. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
 ## LÄGE 2026-12-29, natten
 
-**Förhandsvisning utan röst, 4.55, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-135-forhandsvisning-text.mp4`, halv storlek). Texten på skärmen visar Malins repliker, rösten är inte inspelad. Alla nio anteckningarna är åtgärdade: starkare kontraster, en hel husrad med kupoler på två djup i alla bilder, svalan sitter i boet, större träd, samma stad inifrån och utifrån bussen och mjuka övergångar vid fontänen. Himlen är blå på morgonen och går mot gyllene kväll i slutet, ett medvetet val. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+**Förhandsvisning utan röst, 4.55, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-135-forhandsvisning-text.mp4`, halv storlek). Texten på skärmen visar Malins repliker, rösten är inspelad 29/12 men inte inlagd i filmen än. Bilden är godkänd (Sanna 29/12: *"Bilderna i 135 Rom, 136 Oslo och 137 Helsingfors är godkända, spela in Malins röst till dem och dela tagningarna"*). Alla nio anteckningarna är åtgärdade: starkare kontraster, en hel husrad med kupoler på två djup i alla bilder, svalan sitter i boet, större träd, samma stad inifrån och utifrån bussen och mjuka övergångar vid fontänen. Himlen är blå på morgonen och går mot gyllene kväll i slutet, ett medvetet val. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: skotern (33, 34, 54) och pelaren (36, 37, 55) i stället för apelsinen och taket. `rost-*.txt` är redan ändrade (1956 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 
@@ -36,7 +40,7 @@ Manuset är skrivet. Alla lager och de två dockorna är klara (`kontaktark.jpg`
 | 1 · Manus | skrivet 27/12, visas samlat med förhandsvisningen | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klart 27/12, 64 MB avkodat, visas samlat | `kontaktark.jpg`, `bildlista.md` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte beställd | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad av maskin 29/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före och är flyttat till 27. Ingen människa har lyssnat. Omtagningar kräver ett nytt ja | `rost-*.txt`, `assets/ljud/roster/bussen-till-rom/` |
 | 5 · Ljud | byggda ur eget bibliotek, inte lyssnade på. Riktigt svalläte väntar på Openverse | `ljud/README.md` |
 | 6 · Förhandsvisning | klar 27/12 utan röst (textrader), väntar på Malins röst | `film/avsnitt-135-forhandsvisning-text.mp4` |
 
@@ -55,7 +59,7 @@ Manuset är skrivet. Alla lager och de två dockorna är klara (`kontaktark.jpg`
 | **Kärna** | Många små blir något stort tillsammans |
 | **Barnet övar på** | fyra nya ord, två spetsar, långa ben, stilla, runt, och kall och god |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan Paris melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 och 132 (se Delarna) |
 
@@ -209,7 +213,7 @@ Utsidan i kvällsljus: bussen åker förbi allt en gång till. Varje sak poppar 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-rom/`. 61 rader. **Inget är inspelat eller beställt.**
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-rom/`. 61 rader. **Inspelat och delat 29/12.**
 
 Lyssna särskilt på *Colosseum* (betoning på *se*), *fontänen* (betoning på *tä*) och *häger*.
 
@@ -235,7 +239,7 @@ Kollade 2026-12-27. *Läst* = sidan öppnad och läst. *Sökträff* = bara läst
 1. **Bilder:** `bildlista.md`, lagren, svalan och hägern, kontaktark.
 2. **Bygget:** `rom.rs`, `rom_vag.rs`, `slut_rom.rs`, fikans `rom.rs`, introts plats och `koppla-in.py` med `--ur`. Flocken och svalans flykt provas först som korta bitar, för de är nya i serien.
 3. **Ljud:** svalans kvitter, fontänen och vingsuset på Openverse (CC0 eller BY).
-4. **Röst:** när Sanna beställer den.
+4. ~~**Röst**~~ Klar 29/12. Kvar: lägg in den i filmen.
 
 ## Regelkoll
 

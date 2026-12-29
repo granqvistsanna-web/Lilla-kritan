@@ -14,6 +14,6 @@ if [ "$1" != ljud ]; then
   ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset fast -crf 17 film/bild-rom$X.mp4
 fi
 # utan Malins röst drar mastringen upp musiken: textversionen sänks 5 dB
-AVSNITT=rom python3 ljud/bygg-gard.py ljud/rom-mix.wav $R/assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9
+AVSNITT=rom python3 ljud/bygg-gard.py ljud/rom-mix.wav $R/assets/ljud/musik/kritans-resa/paris/paris-badd-a-lang.m4a -20.7
 ffmpeg -v error -y -i film/bild-rom$X.mp4 -i ljud/rom-mix.wav -map 0:v -map 1:a -af volume=$([ -n "$X" ] && echo -5dB || echo 0dB) -c:v copy -c:a aac -b:a 192k -movflags +faststart $U/avsnitt-135-forhandsvisning$X.mp4
 ffprobe -v error -show_entries stream=codec_type,duration,nb_frames -of csv=p=0 $U/avsnitt-135-forhandsvisning$X.mp4

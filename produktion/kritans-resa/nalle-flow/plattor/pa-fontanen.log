@@ -1,20 +1,20 @@
-stoppet före: djurets högerkant i fönstret vid start -490 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -77 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1357 (ska vara < 0)
-rendering 958 frames
-stoppet före: djurets högerkant i fönstret vid start -490 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -77 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1357 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
+rendering 1034 frames
+stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 96/958 (10%) 2.3s
-frames 192/958 (20%) 2.9s
-frames 288/958 (30%) 3.7s
-frames 384/958 (40%) 4.4s
-frames 479/958 (50%) 5.4s
-frames 575/958 (60%) 6.2s
-frames 671/958 (70%) 6.8s
-frames 767/958 (80%) 7.5s
-frames 863/958 (90%) 8.2s
-frames 958/958 (100%) 9.0s
-wrote film/rom-fontanen-snabb.mp4 in 9.6s
-film/rom-fontanen-snabb.mp4 frames 0..958 (0.00s..31.93s) 960x540 in 9.6s
+frames 104/1034 (10%) 4.6s
+frames 207/1034 (20%) 5.6s
+frames 311/1034 (30%) 6.8s
+frames 414/1034 (40%) 8.8s
+frames 517/1034 (50%) 11.4s
+frames 621/1034 (60%) 14.4s
+frames 724/1034 (70%) 15.8s
+frames 828/1034 (80%) 17.5s
+frames 931/1034 (90%) 19.2s
+frames 1034/1034 (100%) 21.1s
+wrote film/rom-fontanen-snabb.mp4 in 22.8s
+film/rom-fontanen-snabb.mp4 frames 0..1034 (0.00s..34.47s) 960x540 in 22.8s

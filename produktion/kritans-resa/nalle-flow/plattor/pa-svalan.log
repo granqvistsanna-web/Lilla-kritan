@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -490 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -77 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1357 (ska vara < 0)
-rendering 969 frames
-stoppet före: djurets högerkant i fönstret vid start -490 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -77 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1357 (ska vara < 0)
-frames 97/969 (10%) 2.2s
-frames 194/969 (20%) 2.9s
-frames 291/969 (30%) 3.6s
-frames 388/969 (40%) 4.3s
-frames 485/969 (50%) 5.3s
-frames 582/969 (60%) 6.1s
-frames 679/969 (70%) 7.0s
-frames 776/969 (80%) 7.8s
-frames 873/969 (90%) 8.7s
-frames 969/969 (100%) 9.5s
-wrote film/rom-svalan-snabb.mp4 in 10.0s
-film/rom-svalan-snabb.mp4 frames 0..969 (0.00s..32.30s) 960x540 in 10.0s
+stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
+rendering 1005 frames
+stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
+frames 101/1005 (10%) 4.0s
+frames 201/1005 (20%) 5.0s
+frames 302/1005 (30%) 6.2s
+frames 402/1005 (40%) 7.2s
+frames 503/1005 (50%) 8.8s
+frames 603/1005 (60%) 9.9s
+frames 704/1005 (70%) 11.6s
+frames 804/1005 (80%) 12.9s
+frames 905/1005 (90%) 14.1s
+frames 1005/1005 (100%) 15.5s
+wrote film/rom-svalan-snabb.mp4 in 17.2s
+film/rom-svalan-snabb.mp4 frames 0..1005 (0.00s..33.50s) 960x540 in 17.2s

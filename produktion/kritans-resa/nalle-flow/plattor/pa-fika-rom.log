@@ -1,21 +1,20 @@
-stoppet före: djurets högerkant i fönstret vid start -490 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -77 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1357 (ska vara < 0)
-rendering 2430 frames
-stoppet före: djurets högerkant i fönstret vid start -490 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -77 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1357 (ska vara < 0)
-frames 243/2430 (10%) 6.4s
-frames 486/2430 (20%) 10.6s
+stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
+rendering 2467 frames
+stoppet före: djurets högerkant i fönstret vid start -486 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1325 (ska vara < 0)
+frames 247/2467 (10%) 16.8s
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 729/2430 (30%) 14.5s
-WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 972/2430 (40%) 17.9s
-frames 1215/2430 (50%) 22.0s
-frames 1458/2430 (60%) 25.3s
-frames 1701/2430 (70%) 28.8s
-frames 1944/2430 (80%) 32.6s
-frames 2187/2430 (90%) 35.3s
-frames 2430/2430 (100%) 38.1s
-wrote film/rom-fika-rom-snabb.mp4 in 38.7s
-film/rom-fika-rom-snabb.mp4 frames 0..2430 (0.00s..81.00s) 960x540 in 38.7s
+frames 494/2467 (20%) 25.9s
+frames 741/2467 (30%) 30.8s
+frames 987/2467 (40%) 37.0s
+frames 1234/2467 (50%) 42.3s
+frames 1481/2467 (60%) 48.1s
+frames 1727/2467 (70%) 52.4s
+frames 1974/2467 (80%) 58.3s
+frames 2221/2467 (90%) 64.8s
+frames 2467/2467 (100%) 68.9s
+wrote film/rom-fika-rom-snabb.mp4 in 73.0s
+film/rom-fika-rom-snabb.mp4 frames 0..2467 (0.00s..82.23s) 960x540 in 73.0s
