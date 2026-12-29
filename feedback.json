@@ -30878,8 +30878,9 @@
   "sec": 7,
   "tags": [],
   "note": "make intro english just instrumental",
-  "fixed": false,
+  "fixed": true,
   "at": 1798540275703,
-  "render": "2026-12-29 04:10 (Shannys röst. Ingen människa har lyssnat. Engelsk miniatyr saknas.)"
+  "render": "2026-12-29 04:10 (Shannys röst. Ingen människa har lyssnat. Engelsk miniatyr saknas.)",
+  "fixedAt": 1798547174087
  }
 }
