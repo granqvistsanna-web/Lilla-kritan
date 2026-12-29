@@ -1,14 +1,6 @@
 {
- "at": 1798565486,
+ "at": 1798565924,
  "jobb": [
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
-   "vad": "kort bit",
-   "koad": 1798562012,
-   "start": 1798562016,
-   "slut": 1798562642,
-   "kod": 0
-  },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "kort bit",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798564353,
-   "start": 1798564774
+   "start": 1798564774,
+   "slut": 1798565923,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
