@@ -1,5 +1,5 @@
 {
- "at": 1798526141,
+ "at": 1798526227,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen",
@@ -120,6 +120,11 @@
    "start": 1798526140,
    "slut": 1798526140,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798526227
   }
  ]
 }
