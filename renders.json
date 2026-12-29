@@ -1,5 +1,5 @@
 {
- "at": 1798502108,
+ "at": 1798502551,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -12,14 +12,6 @@
    "koad": 1798497489,
    "start": 1798498272,
    "slut": 1798499609,
-   "kod": 0
-  },
-  {
-   "text": "kor.sh",
-   "vad": "render",
-   "koad": 1798497685,
-   "start": 1798499415,
-   "slut": 1798499432,
    "kod": 0
   },
   {
@@ -114,7 +106,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798500715,
-   "start": 1798502054
+   "start": 1798502054,
+   "slut": 1798502551,
+   "kod": 0
   },
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken",
