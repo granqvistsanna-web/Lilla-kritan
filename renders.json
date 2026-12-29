@@ -1,5 +1,5 @@
 {
- "at": 1798539584,
+ "at": 1798539595,
  "jobb": [
   {
    "text": "produktion/ljud-original/roster/alfabet/abc-vaska-a/tagning-6.mp3",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798539112
+   "koad": 1798539112,
+   "start": 1798539594
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
