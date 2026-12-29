@@ -1,14 +1,6 @@
 {
- "at": 1798557231,
+ "at": 1798557234,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798551391,
-   "start": 1798552385,
-   "slut": 1798552545,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/a",
    "vad": "render",
    "koad": 1798553783,
-   "start": 1798557147
+   "start": 1798557147,
+   "slut": 1798557234,
+   "kod": 0
   },
   {
    "text": "produktion/ljud-original/roster/bussen-till-djungeln-",
