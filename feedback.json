@@ -30931,9 +30931,10 @@
   "sec": -1,
   "tags": [],
   "note": "lower music a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798550457626,
-  "render": "2026-12-29 14:03 (Onigiri: två nya repliker vid 2:44 och 2:49. Filmen är 5:12.)"
+  "render": "2026-12-29 14:03 (Onigiri: två nya repliker vid 2:44 och 2:49. Filmen är 5:12.)",
+  "fixedAt": 1798558076522
  },
  "7c3srr2ob7my8qocbx": {
   "ep": "126",
@@ -30941,9 +30942,10 @@
   "sec": -1,
   "tags": [],
   "note": "lower music a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798550744685,
-  "render": "2026-12-29 13:35 (Dina fyra kommentarer 29/12: Malin säger att hjulet snurrar när man trampar och pedalerna går runt, tydligare wienerbröd, ny rad om prästkragen och ett bi, och bron har ett eget horn. Rad 12–17 och 32–34 är nyinspelade. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 13:35 (Dina fyra kommentarer 29/12: Malin säger att hjulet snurrar när man trampar och pedalerna går runt, tydligare wienerbröd, ny rad om prästkragen och ett bi, och bron har ett eget horn. Rad 12–17 och 32–34 är nyinspelade. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798558076522
  },
  "frtus0xugpmy8qsdcf": {
   "ep": "123",
