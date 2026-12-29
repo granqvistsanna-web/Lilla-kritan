@@ -30505,5 +30505,35 @@
   "fixed": false,
   "at": 1798537841584,
   "render": "2026-12-29 10:32 (Ny melodi 29/12: savannens A (kalimba och gitarr). Bara musiken är bytt, bilden och rösten är som förut. Pilen dyker inte upp längre: den står på samma plats bakom bussen, i fönstret när kameran glider in och när bussen börjar rulla. Bara vägen in är ändrad. Ingen människa har lyssnat än.)"
+ },
+ "d981eyqtscmy8j58a0": {
+  "ep": "ABC-k4",
+  "time": "0:20",
+  "sec": 20,
+  "tags": [],
+  "note": "maybe instead of väskan är tom, då måste vi packa väskan",
+  "fixed": false,
+  "at": 1798538095655,
+  "render": "2026-12-29 10:48"
+ },
+ "q4my54if5omy8j6q6m": {
+  "ep": "ABC-k4",
+  "time": "",
+  "sec": -1,
+  "tags": [],
+  "note": "add a bit more faster pacing overall",
+  "fixed": false,
+  "at": 1798538165518,
+  "render": "2026-12-29 10:48"
+ },
+ "4t0amoeuqwmy8j7bns": {
+  "ep": "ABC-k4",
+  "time": "1:57",
+  "sec": 117,
+  "tags": [],
+  "note": "add prassel sound",
+  "fixed": false,
+  "at": 1798538193352,
+  "render": "2026-12-29 10:48"
  }
 }
