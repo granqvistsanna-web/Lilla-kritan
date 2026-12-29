@@ -1,14 +1,6 @@
 {
- "at": 1798563930,
+ "at": 1798564018,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798556456,
-   "start": 1798558082,
-   "slut": 1798558281,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
@@ -141,7 +133,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1798563595,
-   "start": 1798563716
+   "start": 1798563716,
+   "slut": 1798564018,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
