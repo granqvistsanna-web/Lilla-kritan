@@ -2,6 +2,8 @@
 
 Rosa dinon hittar ett bo med tre ägg. Ett hoppar ur när en jättedino går förbi, och rosa dinon blir själv ett bo åt det tills äggens mamma, en stor flygödla, kommer hem. Till sist kläcks ägget. Handlingen, replikerna och Sannas ord står i [`manus.md`](manus.md).
 
+**Läget 29/12 morgon: alla fem anteckningarna är gjorda.** Sanna 29/12: *"byt till "rosa dinon" i alla sju repliker, ta "En flygödla. En pteranodon!" vid 1:25 och spela in dem med Malin"*. De åtta replikerna är inspelade en gång var (343 tecken, filmen har använt 1 530 av 2 000), nivån jämnad mot första tagningen, tempot orört. `dinon-och-flygdinon-grov.mp4` är 3:25 med introt, QA utan anmärkning, −15,1 LUFS. I scenen med `c15` vänder ungen sig mot rosa dinon 0,25 s tidigare (`c15b` 1,5) och rosa dinons glada läte kommer efter repliken. Första tagningens åtta filer: `aldre/rost-tagning-1/`, förra filmen: `aldre/dinon-och-flygdinon-grov-rost-2.mp4`, koden före: `aldre/film-9-fore-rosa-dinon-replikerna.js`. Ingen människa har lyssnat. Väntar på Sannas ja; sedan byggs den riktiga filmen i fframes.
+
 **Läget natten 28–29/12: tre av Sannas fem anteckningar på filmen med röst är gjorda i bilden.** `dinon-och-flygdinon-grov.mp4`, 3:18 med introt, samma 28 inspelade repliker. Hela listan med hennes ord står i [`manus.md`](manus.md).
 
 - **Ny öppning (0:07):** scen 1 börjar i en närmare bild (`GA`) där rosa dinon går på ängen, hör ett pip (`p1`), stannar och lyssnar, hör ett till (`p2`) och går vidare; klippet till helbilden med boet ligger mitt i ett steg (`kl2`). Rattar: `gp1`, `gkl`, `gz0`, `gz1`, `gy`, `gz`, `gh`.
