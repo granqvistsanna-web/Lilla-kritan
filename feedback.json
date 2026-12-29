@@ -30887,9 +30887,10 @@
   "sec": 201,
   "tags": [],
   "note": "mention tunnelbana",
-  "fixed": false,
+  "fixed": true,
   "at": 1798540146282,
-  "render": "2026-12-29 09:39 (Ny melodi 29/12: Stockholms egen (fiol, gitarr, träflöjt). Bara musiken är bytt, bilden och rösten är som förut. Sannas fyra krav är kontrollerade i bild: samma hus, björk och lyktor före, under och efter glidet in genom fönstret, bullen ligger på fat hos en person i en kiosk, staden går på två djup på kajen, och kanelbullen, dalahästen och tunnelbanan går att gissa på bara teckningen. Lyssna gärna på ordet \"Bävern.\" (rad 51), det är kort. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 09:39 (Ny melodi 29/12: Stockholms egen (fiol, gitarr, träflöjt). Bara musiken är bytt, bilden och rösten är som förut. Sannas fyra krav är kontrollerade i bild: samma hus, björk och lyktor före, under och efter glidet in genom fönstret, bullen ligger på fat hos en person i en kiosk, staden går på två djup på kajen, och kanelbullen, dalahästen och tunnelbanan går att gissa på bara teckningen. Lyssna gärna på ordet \"Bävern.\" (rad 51), det är kort. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798553138732
  },
  "0714ypocnbmy8kf319": {
   "ep": "dinoland-7",
