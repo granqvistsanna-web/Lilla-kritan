@@ -26914,5 +26914,13 @@
   "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4",
   "status": "pagar",
   "name": "Dinoland 1 Der Dino will Früchte (tyska)"
+ },
+ "dinoland-1-pl": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-1-pl-1229-0505.mp4",
+  "duration": 235.3,
+  "rendered": "2026-12-29 05:05 (Språket är kollat av maskin, inte av en polsktalande.)",
+  "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-pl.mp4",
+  "status": "klar",
+  "name": "Dinoland 1 Dinozaur chce owoce (polska)"
  }
 }
