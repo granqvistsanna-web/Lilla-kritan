@@ -1,5 +1,5 @@
 {
- "at": 1798573308,
+ "at": 1798573441,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1798572697,
    "slut": 1798573307,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798573440
   }
  ]
 }
