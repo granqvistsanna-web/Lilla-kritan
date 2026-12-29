@@ -30142,9 +30142,10 @@
   "sec": 55,
   "tags": [],
   "note": "in kiosk make the cakes and kringla lay on plates and not stand up",
-  "fixed": false,
+  "fixed": true,
   "at": 1798461393085,
-  "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)"
+  "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)",
+  "fixedAt": 1798504409602
  },
  "pbj3amohb5my79k1bb": {
   "ep": "128",
@@ -30152,9 +30153,10 @@
   "sec": 70,
   "tags": [],
   "note": "make top lines more faint",
-  "fixed": false,
+  "fixed": true,
   "at": 1798461524135,
-  "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)"
+  "render": "2026-12-28 13:05 (Alla fem punkterna rättade, Malins rader är fortfarande text: 0:22 bakgrunden hoppar inte när bussen glider in, 0:34 kafékvinnan i boden med munk och kringla, 1:03 kontaktledning och stolpar vid spårvagnen, 2:18 ny munk med sylt och florsocker, 2:54 kringla i stället för häcken och sparven får en smula. Nytt också: tv-tornet 2:37 i stället för lindbladet, det syns bakom parken från 1:28, och hela staden i återblicken från 3:56.)",
+  "fixedAt": 1798504409602
  },
  "qg24ka8ipsmy7ndr3q": {
   "ep": "110",
