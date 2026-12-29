@@ -379,7 +379,7 @@ pub fn torkar(s: f64, u: f64) -> Fig {
     let rh = mix(mix(mix(mix(-160., -19., to(s, 0)), 80., e(s, 6.75, 7.2)), 112., to(s, 4)), fig.fran_axeln(1, pa[1]).rem_euclid(360.).max(112.), e(s, TO[5][0] - 0.25, TO[5][0]));
     // höger arm har gått ett helt varv när handduken hänger igen, bytet syns inte
     let rh = if s >= TO[5][1] + 0.1 { rh - 360. } else { rh };
-    let (kv, kh) = (e(s, 1.3, 1.8) * (1. - e(s, 9.5, 10.1)), e(s, 0.3, 0.95) * (1. - e(s, 10.5, 10.9)));
+    let (kv, kh) = (e(s, 1.2, 1.85) * (1. - e(s, 9.5, 10.1)), e(s, 0.3, 0.95) * (1. - e(s, 10.5, 10.9)));
     fig.hand = [sving(&fig, 0, Hand { mal: mix2(vila(-1.), pa[0], v), rikt: rv, k: 1. }, kv), Hand { mal: mix2(vila(1.), pa[1], hg), rikt: rh, k: kh }];
     fig
 }

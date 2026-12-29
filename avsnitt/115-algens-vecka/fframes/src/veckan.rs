@@ -460,7 +460,7 @@ fn fredag(x: f64, t: f64) -> Lage {
     let n0 = radioslag(T("28") + RADIO_PA + 0.8).ceil();
     l.x += FILTX / 3. * (0..3).map(|i| e(n, n0 + i as f64 + 0.15, n0 + i as f64 + 0.85)).sum::<f64>();
     let styrka = e(n, n0 - 0.8, n0 + 0.6);
-    let uppe = e((n - n0).rem_euclid(8.), 3.6, 4.4) * (1. - e((n - n0).rem_euclid(8.), 7.6, 8.));
+    let uppe = if n < n0 { 0. } else { e((n - n0).rem_euclid(8.), 3.6, 4.4) * (1. - e((n - n0).rem_euclid(8.), 7.6, 8.)) };   // före första slaget är armarna nere
     l.fp.0 = byt(l.fp.0, "jatteglad", e(n, n0 - 0.4, n0)); l.fp.0.titt = [0., 0.];
     gunga(&mut l.fp.1, &b, 1.1 * styrka, 30. * styrka, [uppe * styrka; 2]);
     l.fp.1.bas.rikt += -0.12 * styrka * (PI * b(0.12)).cos();
@@ -755,7 +755,9 @@ const EFFEKTER: &[(&str, f64, &str, f64)] = &[("00", 0.3, "glimt/glimt-1", 0.2),
     ("28", RADIO_PA, "lampa-klick/lampa-klick-2", 0.3), ("28", RADIO_PA + 1.0, "brum-glad/brum-glad-2", 0.2), ("30m", 0.15, "prassel-tyg/prassel-tyg-1", 0.28), ("30m", 1.5, "brum-gullig/brum-gullig-2b", 0.24), ("30s", 0.3, "prassel-tyg/prassel-tyg-1", 0.14), ("30s", 0.7, "brum-gullig/brum-gullig-4", 0.28), ("31", 0.1, "prassel-tyg/prassel-tyg-1", 0.22),
     ("33", 2.65, "hopp-mjuk/hopp-mjuk-1", 0.2), ("33", 3.3, "landa-mjuk/landa-mjuk-4", 0.15), ("33", 4.1, "plask/plask-1", 0.3), ("33", 5.9, "badanka-pip/badanka-pip-1", 0.2), ("35", 1.2, "brum-fniss/brum-fniss-1", 0.28), ("37", 1.05, "badanka-pip/badanka-pip-2", 0.25), ("37", 2.6, "plask/plask-3", 0.12), ("37s", 0.5, "hopp-mjuk/hopp-mjuk-1", 0.2), ("37s", 1.05, "landa-mjuk/landa-mjuk-4", 0.15), ("37s", 1.98, "landa-mjuk/landa-mjuk-4", 0.25), ("37s", 2.2, "skaka-vatten/skaka-vatten-1", 0.28), ("37s", 3.3, "brum-glad/brum-glad-2", 0.26),
     ("39", ANK[6] + 0.1, "gaspning/gaspning-2", 0.3), ("40", LAGG + 0.2, "hopp-mjuk/hopp-mjuk-1", 0.14), ("40", LAGG + 0.9, "lagga-sig/lagga-sig-1", 0.25), ("42", 0.3, "brum-gullig/brum-gullig-4b", 0.22), ("57", 1.6, "brum-glad/brum-glad-2", 0.26),   // (sången har inga effekter)
-    ("44", 0.3, "glimt/glimt-1", 0.2), ("46", 0.7, "pensel/pensel-1", 0.1), ("47", 0.7, "sand/sand-1", 0.1), ("48", 0.7, "mums/mums-5", 0.1), ("50", 0.7, "plask/plask-1", 0.08), ("53", 0.6, "mums/mums-5", 0.14), ("55", 0.6, "plask/plask-1", 0.12), ("56", 0.5, "glimt/glimt-2", 0.22)];
+    ("44", 0.3, "glimt/glimt-1", 0.2), ("46", 0.7, "pensel/pensel-1", 0.1), ("47", 0.7, "sand/sand-1", 0.1), ("48", 0.7, "mums/mums-5", 0.1), ("50", 0.7, "plask/plask-1", 0.08), ("53", 0.6, "mums/mums-5", 0.14), ("55", 0.6, "plask/plask-1", 0.12), ("56", 0.5, "glimt/glimt-2", 0.22),
+    // älgens stämningsljud (verktyg/algljud.json), bara där inget läte redan ligger och Malin är tyst: på −27 LUFS i mixen, nära filmens andra läten (−31) och under Malin (−21)
+    ("02", 2.35, "alg-hmm/alg-hmm-2", 0.50), ("28", 2.85, "alg-hmm/alg-hmm-1", 0.46), ("33", 7.4, "alg-hihi/alg-hihi-3", 0.89), ("40", LAGG + 0.8, "alg-suck/alg-suck-1", 0.44)];
 /// hela ljudlistan: rösten, sången, musiken, effekterna, stegen (när en klöv sätts ner), kritan, penseln, märkena och plasket
 pub fn ljud() -> Vec<serde_json::Value> {
     let mut ut: Vec<serde_json::Value> = rader::LJUD.to_vec();

@@ -1,6 +1,17 @@
 # 115 Älgens vecka: läget
 
-**2026-12-28:** Sannas fyra punkter på sjunde förhandsvisningen är rättade och renderade i **åttonde förhandsvisningen**, `film/algens-vecka-snabb-8.mp4` (med Malins rader som text: `algens-vecka-snabb-text-8.mp4`). Den väntar på Sanna. Inget är committat.
+**2026-12-28 natt: Malins röst ligger i filmen.** Tionde förhandsvisningen i halv storlek: `film/algens-vecka-snabb-10.mp4` (5:27, 9 821 bildrutor), på kortet `115` under Att granska. Ingen människa har lyssnat på den än. Inget är committat.
+
+- Alla 71 rader har röst, och tiderna är omräknade ur filernas längd (`bygg-rader.mjs`). Rösten är inte klippt och tempot är orört. Sången är oförändrad och börjar 4:43.
+- Rättat: älgens arm ryckte till när dansen började i rad 28 med de nya tiderna. Armarna är nere före första slaget (`fredag` i `veckan.rs`).
+- **Fyra nya älgljud** ur `verktyg/algljud.json`, bara där inget läte låg förut och Malin är tyst: `hmm` före måndagen (0:12) och vid radion (2:34), `hihi` i badet (3:13) och en nöjd suck på kudden (3:47). De ligger på −27 LUFS, nära filmens gamla älgläten. Version 9 är samma film utan dem.
+- Kapitlen i `youtube.md` är omräknade. Prenumerera-kortet och introt är inte med i dem.
+- Kontroll: `cargo test --release --lib` 5 av 5, `qa-film.sh` utan anmärkningar (−20,9 LUFS, omastrad). Täta bilder på krokarna, pannkakan, dansen, filten och kudden (6/s) och sången (2/s): inget går genom något. Bilderna är tittade på i version 9; bilden i version 10 är densamma (bara ljudet skiljer). `kolla-rutor.py`: 157 korta följder, de 80 sparade och de starkaste är vanlig rörelse och märken som studsar.
+- Kvar: Sanna granskar och lyssnar, sedan `bash avsnitt/115-algens-vecka/slutfilm.sh`.
+
+## Läget före rösten
+
+**2026-12-28:** Sannas fyra punkter på sjunde förhandsvisningen är rättade och renderade i **åttonde förhandsvisningen**, `film/aldre/algens-vecka-snabb-8.mp4` (med Malins rader som text: `algens-vecka-snabb-text-8.mp4`). Inget är committat.
 
 ## Ändrat 2026-12-28
 
@@ -35,5 +46,5 @@ Kontrollerat i den färdiga filmen: täta bilder 6/s på pannkakan, fredagen och
 Från repots rot. Skriver nästa förhandsvisning bredvid de gamla (ändra numret):
 
 ```bash
-cd avsnitt/115-algens-vecka/fframes && export PATH="$HOME/.cargo/bin:$PATH" && cargo build --release && bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/veckan115 render -o ../film/algens-vecka-snabb-9.mp4 && python3 textad.py ../film/algens-vecka-snabb-9.mp4 ../film/algens-vecka-snabb-text-9.mp4
+cd avsnitt/115-algens-vecka/fframes && export PATH="$HOME/.cargo/bin:$PATH" && cargo build --release && bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/veckan115 render -o ../film/algens-vecka-snabb-11.mp4 && python3 textad.py ../film/algens-vecka-snabb-11.mp4 ../film/algens-vecka-snabb-text-11.mp4
 ```

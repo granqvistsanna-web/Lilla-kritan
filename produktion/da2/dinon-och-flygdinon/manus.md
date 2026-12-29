@@ -6,6 +6,41 @@
 
 **Godkänt av Sanna 25/12, efter grovfilmen:** ungens utseende (*"Ja, behåll ungen"*), handlingen och replikerna (*"Ja, godkända"*). Malin berättar och spelas in 28/12, högst 2 000 tecken (*"Ja, med Malin"*, *"den 28e"*). Platsen Sandbacken har hon inte sagt något särskilt om. **Inspelat 28/12:** en tagning med alla 28 replikerna, 1 187 tecken av de 2 000, inga omtagningar; filerna ligger i `rost/` och grovfilmen har Malins röst. Följer [format/dinoland.md](../../../format/dinoland.md).
 
+## Sannas fem anteckningar 28/12 kväll, på filmen med Malins röst
+
+**Gjort i bilden (natten 28–29/12), inga nya repliker:**
+
+- 0:07 *"maybe it should start with dino just walking and then hearing a pip so its a bit more discovery and anticipation"*: filmen börjar med bara rosa dinon som går på ängen. Ett pip hörs långt bortifrån, hon stannar och lyssnar, ett pip till, hon vänder nosen dit och går vidare. Först då kommer helbilden med boet högt uppe på kullen, och sedan närbilden med Malins första replik. Öppningen är 5,3 s längre.
+- 2:41 *"polish rosas feet on this scene"*: uppe vid boet lyfts rosa dinon 9 cm, till kullens målade kant, så att fötterna står på sanden i stället för att hänga över kanten. När marken skakar följer fötterna med i det lilla hoppet; förr släppte benen till viloställningen i varje hopp.
+- 3:06 *"have the top egg shell shake off too"*: efter *"Och där är Rosa"* ruskar ungen på huvudet, och i hoppet flyger skaltoppen av och landar bredvid den andra skalbiten vid bokanten. Där ligger den till slutet.
+
+**Förslag som väntar på Sannas ja (inte inspelade, står inte i `rost.txt`, filmen har kvar de gamla replikerna):**
+
+1:05 *"call her rosa dinon"*. Den 25/12 valde Sanna *Rosa* (*"kalla dom rosa och lilla istället"*), så det här är ett byte tillbaka. Sju repliker säger *Rosa*. Tecknen är det som skickas, med taggen:
+
+| Fil | Nu | Förslag | Tecken |
+|---|---|---|---|
+| `b01-rakt-ner` | Hoppsan! Rakt ner till Rosa! | Hoppsan! Rakt ner till rosa dinon! | 46 |
+| `b03-ett-bo` | Då blir Rosa ett bo. | Då blir rosa dinon ett bo. | 33 |
+| `c05-dar` | Där! Hos Rosa. | Där! Hos rosa dinon. | 28 |
+| `d02-visar-vagen` | Rosa visar vägen hem. Ett steg i taget. | Rosa dinon visar vägen hem. Ett steg i taget. | 52 |
+| `c09-tack-hjalpen` | Tack för hjälpen, Rosa! | Tack för hjälpen, rosa dinon! | 36 |
+| `c15-tittar` | Där är mamma. Och där är Rosa. | Där är mamma. Och där är rosa dinon. | 43 |
+| `c16-hej-da` | Hej då, Rosa! Hej då, lilla unge! | Hej då, rosa dinon! Hej då, lilla unge! | 46 |
+
+Alla sju: 284 tecken (296 i en tagning med radbrytningarna). Bara repliken vid 1:05 (`b01`): 46. Sanna väljer om det gäller alla sju eller bara den. Blir det alla sju gäller samma sak i Dinoland 8 och framåt, och raden om namn i `format/dinoland.md` och i CLAUDE.md ändras.
+
+1:25 *"en flygande dinosauie och säg arten"*. Figuren liknar mest en **pteranodon**: lång kam bakåt, lång tandlös näbb, stora vingar, ingen lång svans. Flygödlor är strikt sett inte dinosaurier utan nära släktingar till dem, så ordet är Sannas val:
+
+| | Förslag till `c02-mamma` | Tecken |
+|---|---|---|
+| A, Sannas ord | Där kommer äggens mamma! En flygande dinosaurie. En pteranodon! | 71 |
+| B, sakligt rätt | Där kommer äggens mamma! En flygödla. En pteranodon! | 60 |
+
+*Pteranodon* uttalas utan p (*teranodon*). Säger Malin p:et skrivs ordet som det låter i `rost.txt`. Med A sägs *flygande dinosaurie* i det som hörs, vilket minnet *Inte "flygdinon"* (24/12) valde bort till förmån för *flygödla*; A är alltså ett byte av det beslutet.
+
+Tecken kvar av taket på 2 000 för den här filmen: 813. Alla sju plus A är 367, plus eventuella omtagningar. Huvudsessionens fråga till Sanna gäller högst 300, så taket för de nya raderna är också hennes val.
+
 Sannas ord som manuset bygger på:
 
 - 24/12: *"flying dino should be larger. maybe rosa finds nest with eggs and rolls lost egg back to nest and the big flying dino mama comes home"*

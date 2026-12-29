@@ -1,5 +1,5 @@
 {
- "LANGD": 251.449,
+ "LANGD": 250.762,
  "RADER": [
   {
    "id": "00",
@@ -14,26 +14,26 @@
   {
    "id": "01",
    "t": 3.2,
-   "d": 6.403,
+   "d": 6.578,
    "malin": 2.7,
-   "l": 2.703,
+   "l": 2.878,
    "ord": 2.7,
    "text": "Titta! En kanin. Hej, kaninen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "02",
-   "t": 9.603,
-   "d": 2.998,
+   "t": 9.778,
+   "d": 3,
    "malin": 0.5,
-   "l": 1.698,
+   "l": 1.7,
    "ord": 0.5,
    "text": "Vad gör kaninen i kväll?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "02s",
-   "t": 12.601,
+   "t": 12.778,
    "d": 3.6,
    "malin": null,
    "l": 0,
@@ -43,47 +43,47 @@
   },
   {
    "id": "03",
-   "t": 16.201,
-   "d": 6.074,
+   "t": 16.378,
+   "d": 5.891,
    "malin": 2.2,
-   "l": 1.374,
+   "l": 1.191,
    "ord": 2.2,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "04",
-   "t": 22.275,
-   "d": 2.93,
+   "t": 22.269,
+   "d": 3.099,
    "malin": 0.2,
-   "l": 1.831,
-   "ord": 1.06,
+   "l": 1.999,
+   "ord": 1.149,
    "text": "Jag vet! Tvättar sig!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "05",
-   "t": 25.205,
-   "d": 2.836,
+   "t": 25.368,
+   "d": 2.93,
    "malin": 0.4,
-   "l": 1.536,
+   "l": 1.63,
    "ord": 0.4,
    "text": "Kaninen tvättar sig.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "06",
-   "t": 28.041,
+   "t": 28.298,
    "d": 3.9,
    "malin": 1,
-   "l": 1.738,
+   "l": 1.645,
    "ord": 1,
    "text": "Kaninen tvättar tassarna!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "06s",
-   "t": 31.941,
+   "t": 32.198,
    "d": 4.8,
    "malin": null,
    "l": 0,
@@ -93,47 +93,47 @@
   },
   {
    "id": "07",
-   "t": 36.741,
-   "d": 6.374,
+   "t": 36.998,
+   "d": 6.111,
    "malin": 2.5,
-   "l": 1.374,
+   "l": 1.111,
    "ord": 2.5,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "08",
-   "t": 43.115,
-   "d": 2.768,
+   "t": 43.109,
+   "d": 2.994,
    "malin": 0.2,
-   "l": 1.668,
-   "ord": 1.06,
+   "l": 1.894,
+   "ord": 1.267,
    "text": "Jag vet! Dricker!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "09",
-   "t": 45.883,
-   "d": 2.674,
+   "t": 46.103,
+   "d": 2.643,
    "malin": 0.4,
-   "l": 1.374,
+   "l": 1.343,
    "ord": 0.4,
    "text": "Kaninen dricker.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "10",
-   "t": 48.557,
-   "d": 3.598,
+   "t": 48.746,
+   "d": 3.556,
    "malin": 1,
-   "l": 1.698,
+   "l": 1.656,
    "ord": 1,
    "text": "Kaninen dricker välling!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "10s",
-   "t": 52.155,
+   "t": 52.302,
    "d": 4,
    "malin": null,
    "l": 0,
@@ -143,107 +143,107 @@
   },
   {
    "id": "11",
-   "t": 56.155,
-   "d": 6.574,
+   "t": 56.302,
+   "d": 6.34,
    "malin": 2.7,
-   "l": 1.374,
+   "l": 1.14,
    "ord": 2.7,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "12",
-   "t": 62.729,
-   "d": 2.474,
+   "t": 62.642,
+   "d": 2.5,
    "malin": 0.3,
-   "l": 1.374,
+   "l": 1.4,
    "ord": 0.3,
    "text": "Dricker kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "13",
-   "t": 65.203,
+   "t": 65.142,
    "d": 1.7,
    "malin": 0.4,
-   "l": 0.888,
+   "l": 0.837,
    "ord": 0.4,
    "text": "Nej!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "14",
-   "t": 66.903,
-   "d": 3.369,
+   "t": 66.842,
+   "d": 3.406,
    "malin": 1.3,
-   "l": 0.969,
+   "l": 1.006,
    "ord": 1.3,
    "text": "Badar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "15",
-   "t": 70.272,
-   "d": 2.593,
+   "t": 70.248,
+   "d": 2.724,
    "malin": 0.4,
-   "l": 1.293,
+   "l": 1.424,
    "ord": 0.4,
    "text": "Kaninen badar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "16",
-   "t": 72.865,
-   "d": 3.338,
+   "t": 72.972,
+   "d": 3.578,
    "malin": 0.7,
-   "l": 1.738,
+   "l": 1.978,
    "ord": 0.7,
    "text": "Kaninen badar i badkaret!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "17",
-   "t": 76.203,
-   "d": 5.674,
+   "t": 76.55,
+   "d": 5.359,
    "malin": 1.8,
-   "l": 1.374,
+   "l": 1.059,
    "ord": 1.8,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "18",
-   "t": 81.877,
-   "d": 2.768,
+   "t": 81.909,
+   "d": 3.118,
    "malin": 0.2,
-   "l": 1.668,
-   "ord": 1.06,
+   "l": 2.018,
+   "ord": 1.333,
    "text": "Jag vet! Plaskar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "19",
-   "t": 84.645,
-   "d": 2.774,
+   "t": 85.027,
+   "d": 2.825,
    "malin": 0.5,
-   "l": 1.374,
+   "l": 1.425,
    "ord": 0.5,
    "text": "Kaninen plaskar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "20",
-   "t": 87.419,
-   "d": 4.279,
+   "t": 87.852,
+   "d": 4.274,
    "malin": 1.4,
-   "l": 1.779,
+   "l": 1.774,
    "ord": 1.4,
    "text": "Kaninen plaskar med ankan!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "20s",
-   "t": 91.698,
+   "t": 92.126,
    "d": 4.5,
    "malin": null,
    "l": 0,
@@ -253,47 +253,47 @@
   },
   {
    "id": "21",
-   "t": 96.198,
-   "d": 6.074,
+   "t": 96.626,
+   "d": 6.016,
    "malin": 2.2,
-   "l": 1.374,
+   "l": 1.316,
    "ord": 2.2,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "22",
-   "t": 102.272,
-   "d": 2.89,
+   "t": 102.642,
+   "d": 2.937,
    "malin": 0.2,
-   "l": 1.79,
-   "ord": 1.06,
+   "l": 1.837,
+   "ord": 1.08,
    "text": "Jag vet! Torkar sig!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "23",
-   "t": 105.162,
-   "d": 3.095,
+   "t": 105.579,
+   "d": 3.078,
    "malin": 0.7,
-   "l": 1.496,
+   "l": 1.478,
    "ord": 0.7,
    "text": "Kaninen torkar sig.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "24",
-   "t": 108.257,
+   "t": 108.657,
    "d": 5.2,
    "malin": 0.9,
-   "l": 1.617,
+   "l": 1.757,
    "ord": 0.9,
    "text": "Kaninen torkar öronen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "24s",
-   "t": 113.457,
+   "t": 113.857,
    "d": 7,
    "malin": null,
    "l": 0,
@@ -303,67 +303,67 @@
   },
   {
    "id": "25",
-   "t": 120.457,
-   "d": 6.074,
+   "t": 120.857,
+   "d": 5.799,
    "malin": 2.2,
-   "l": 1.374,
+   "l": 1.099,
    "ord": 2.2,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "26",
-   "t": 126.531,
-   "d": 2.693,
+   "t": 126.656,
+   "d": 2.89,
    "malin": 0.5,
-   "l": 1.293,
+   "l": 1.49,
    "ord": 0.5,
    "text": "Badar kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "27",
-   "t": 129.224,
+   "t": 129.546,
    "d": 1.6,
    "malin": 0.4,
-   "l": 0.888,
+   "l": 0.867,
    "ord": 0.4,
    "text": "Nej!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "28",
-   "t": 130.824,
-   "d": 2.65,
+   "t": 131.146,
+   "d": 2.6,
    "malin": 0.5,
-   "l": 1.05,
+   "l": 0.986,
    "ord": 0.5,
    "text": "Borstar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "29",
-   "t": 133.474,
-   "d": 2.674,
+   "t": 133.746,
+   "d": 2.611,
    "malin": 0.4,
-   "l": 1.374,
+   "l": 1.311,
    "ord": 0.4,
    "text": "Kaninen borstar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "30",
-   "t": 136.148,
-   "d": 3.238,
+   "t": 136.357,
+   "d": 3.038,
    "malin": 0.6,
-   "l": 1.738,
+   "l": 1.538,
    "ord": 0.6,
    "text": "Kaninen borstar tänderna!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "30s",
-   "t": 139.386,
+   "t": 139.395,
    "d": 2.7,
    "malin": null,
    "l": 0,
@@ -373,47 +373,47 @@
   },
   {
    "id": "31",
-   "t": 142.086,
-   "d": 9.274,
+   "t": 142.095,
+   "d": 8.993,
    "malin": 5.4,
-   "l": 1.374,
+   "l": 1.093,
    "ord": 5.4,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "32",
-   "t": 151.36,
-   "d": 2.728,
+   "t": 151.088,
+   "d": 3.143,
    "malin": 0.2,
-   "l": 1.628,
-   "ord": 1.06,
+   "l": 2.043,
+   "ord": 1.283,
    "text": "Jag vet! Kramar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "33",
-   "t": 154.088,
-   "d": 2.733,
+   "t": 154.231,
+   "d": 2.85,
    "malin": 0.5,
-   "l": 1.333,
+   "l": 1.45,
    "ord": 0.5,
    "text": "Kaninen kramar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "34",
-   "t": 156.821,
-   "d": 3.017,
+   "t": 157.081,
+   "d": 3.068,
    "malin": 0.5,
-   "l": 1.617,
+   "l": 1.668,
    "ord": 0.5,
    "text": "Kaninen kramar nallen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "34s",
-   "t": 159.838,
+   "t": 160.149,
    "d": 4.6,
    "malin": null,
    "l": 0,
@@ -423,260 +423,550 @@
   },
   {
    "id": "35",
-   "t": 164.438,
-   "d": 4.082,
+   "t": 164.749,
+   "d": 4.079,
    "malin": 0.6,
-   "l": 2.582,
+   "l": 2.579,
    "ord": 0.6,
    "text": "Titta, grisen! Hej, grisen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "36",
-   "t": 168.52,
-   "d": 5.034,
+   "t": 168.828,
+   "d": 4.766,
    "malin": 1.2,
-   "l": 1.333,
+   "l": 1.066,
    "ord": 1.2,
    "text": "Vad gör grisen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "37",
-   "t": 173.554,
-   "d": 2.633,
+   "t": 173.594,
+   "d": 2.819,
    "malin": 0.5,
-   "l": 1.333,
+   "l": 1.519,
    "ord": 0.5,
    "text": "Plaskar grisen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "38",
-   "t": 176.187,
+   "t": 176.413,
    "d": 1.9,
    "malin": 0.4,
-   "l": 0.888,
+   "l": 0.834,
    "ord": 0.4,
    "text": "Nej!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "39",
-   "t": 178.087,
+   "t": 178.313,
    "d": 2.6,
    "malin": 0.5,
-   "l": 0.969,
+   "l": 0.871,
    "ord": 0.5,
    "text": "Läser!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "40",
-   "t": 180.687,
-   "d": 2.652,
+   "t": 180.913,
+   "d": 2.695,
    "malin": 0.5,
-   "l": 1.252,
+   "l": 1.295,
    "ord": 0.5,
    "text": "Grisen läser.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "41",
-   "t": 183.339,
-   "d": 5.836,
+   "t": 183.608,
+   "d": 5.781,
    "malin": 3.3,
-   "l": 1.536,
+   "l": 1.481,
    "ord": 3.3,
    "text": "Kaninen läser också!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "42",
-   "t": 189.175,
-   "d": 3.174,
+   "t": 189.389,
+   "d": 3.071,
    "malin": 0.6,
-   "l": 1.374,
+   "l": 1.271,
    "ord": 0.6,
    "text": "De läser en bok.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "43",
-   "t": 192.349,
-   "d": 7.268,
+   "t": 192.46,
+   "d": 7.2,
    "malin": 4.6,
-   "l": 1.668,
+   "l": 1.095,
    "ord": 4.6,
    "text": "God natt, grisen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "44",
-   "t": 199.617,
-   "d": 5.774,
+   "t": 199.66,
+   "d": 5.493,
    "malin": 1.5,
-   "l": 1.374,
+   "l": 1.093,
    "ord": 1.5,
    "text": "Vad gör kaninen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "45",
-   "t": 205.391,
-   "d": 3.069,
+   "t": 205.153,
+   "d": 3.401,
    "malin": 0.3,
-   "l": 1.668,
-   "ord": 1.16,
+   "l": 2.001,
+   "ord": 1.419,
    "text": "Jag vet. Blundar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "46",
-   "t": 208.46,
-   "d": 3.074,
+   "t": 208.554,
+   "d": 3.05,
    "malin": 0.6,
-   "l": 1.374,
+   "l": 1.35,
    "ord": 0.6,
    "text": "Kaninen blundar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "47",
-   "t": 211.534,
-   "d": 6.809,
+   "t": 211.604,
+   "d": 6.286,
    "malin": 3.7,
-   "l": 1.709,
+   "l": 1.186,
    "ord": 3.7,
    "text": "God natt, kaninen.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "48",
-   "t": 218.343,
+   "t": 217.89,
    "d": 4.2,
    "malin": 1.6,
-   "l": 1.252,
+   "l": 1.064,
    "ord": 1.6,
    "text": "En gång till!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "49",
-   "t": 222.543,
+   "t": 222.09,
    "d": 2.4,
    "malin": 0.35,
-   "l": 1.212,
+   "l": 1.077,
    "ord": 0.35,
    "text": "Tvättar sig!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "50",
-   "t": 224.943,
+   "t": 224.49,
    "d": 2.4,
    "malin": 0.35,
-   "l": 1.05,
+   "l": 0.968,
    "ord": 0.35,
    "text": "Dricker!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "51",
-   "t": 227.343,
+   "t": 226.89,
    "d": 2.4,
    "malin": 0.35,
-   "l": 0.969,
+   "l": 1.031,
    "ord": 0.35,
    "text": "Badar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "52",
-   "t": 229.743,
+   "t": 229.29,
    "d": 2.4,
    "malin": 0.35,
-   "l": 1.05,
+   "l": 1.008,
    "ord": 0.35,
    "text": "Plaskar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "53",
-   "t": 232.143,
-   "d": 2.4,
-   "malin": 0.35,
-   "l": 1.171,
-   "ord": 0.35,
-   "text": "Torkar sig!",
-   "tyst": true
-  },
-  {
-   "id": "54",
-   "t": 234.543,
-   "d": 2.4,
-   "malin": 0.35,
-   "l": 1.05,
-   "ord": 0.35,
-   "text": "Borstar!",
-   "tyst": true
-  },
-  {
-   "id": "55",
-   "t": 236.943,
+   "t": 231.69,
    "d": 2.4,
    "malin": 0.35,
    "l": 1.01,
    "ord": 0.35,
+   "text": "Torkar sig!",
+   "tyst": false
+  },
+  {
+   "id": "54",
+   "t": 234.09,
+   "d": 2.4,
+   "malin": 0.35,
+   "l": 1.014,
+   "ord": 0.35,
+   "text": "Borstar!",
+   "tyst": false
+  },
+  {
+   "id": "55",
+   "t": 236.49,
+   "d": 2.4,
+   "malin": 0.35,
+   "l": 1.027,
+   "ord": 0.35,
    "text": "Kramar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "56",
-   "t": 239.343,
+   "t": 238.89,
    "d": 2.5,
    "malin": 0.4,
-   "l": 0.969,
+   "l": 0.904,
    "ord": 0.4,
    "text": "Läser.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "57",
-   "t": 241.843,
+   "t": 241.39,
    "d": 2.7,
    "malin": 0.4,
-   "l": 1.05,
+   "l": 0.846,
    "ord": 0.4,
    "text": "Blundar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "58",
-   "t": 244.543,
-   "d": 6.906,
+   "t": 244.09,
+   "d": 6.672,
    "malin": 2.5,
-   "l": 2.206,
+   "l": 1.972,
    "ord": 2.5,
    "text": "Hej då, kaninen. Vi ses!",
-   "tyst": true
+   "tyst": false
   }
  ],
  "LJUD": [
   {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/01-hej-kaninen.m4a",
+   "t": 5.9,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/02-vad-gor-kaninen-i-kvall.m4a",
+   "t": 10.278,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/03-vad-gor-kaninen-1.m4a",
+   "t": 18.578,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/04-tvattar-sig.m4a",
+   "t": 22.469,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/05-kaninen-tvattar-sig.m4a",
+   "t": 25.768,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/06-tvattar-tassarna.m4a",
+   "t": 29.298,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/07-vad-gor-kaninen-2.m4a",
+   "t": 39.498,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/08-dricker.m4a",
+   "t": 43.309,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/09-kaninen-dricker.m4a",
+   "t": 46.503,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/10-dricker-valling.m4a",
+   "t": 49.746,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/11-vad-gor-kaninen-3.m4a",
+   "t": 59.002,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/12-dricker-kaninen.m4a",
+   "t": 62.942,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/13-nej-1.m4a",
+   "t": 65.542,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/14-badar.m4a",
+   "t": 68.142,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/15-kaninen-badar.m4a",
+   "t": 70.648,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/16-badar-i-badkaret.m4a",
+   "t": 73.672,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/17-vad-gor-kaninen-4.m4a",
+   "t": 78.35,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/18-plaskar.m4a",
+   "t": 82.109,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/19-kaninen-plaskar.m4a",
+   "t": 85.527,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/20-plaskar-med-ankan.m4a",
+   "t": 89.252,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/21-vad-gor-kaninen-5.m4a",
+   "t": 98.826,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/22-torkar-sig.m4a",
+   "t": 102.842,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/23-kaninen-torkar-sig.m4a",
+   "t": 106.279,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/24-torkar-oronen.m4a",
+   "t": 109.557,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/25-vad-gor-kaninen-6.m4a",
+   "t": 123.057,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/26-badar-kaninen.m4a",
+   "t": 127.156,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/27-nej-2.m4a",
+   "t": 129.946,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/28-borstar.m4a",
+   "t": 131.646,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/29-kaninen-borstar.m4a",
+   "t": 134.146,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/30-borstar-tanderna.m4a",
+   "t": 136.957,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/31-vad-gor-kaninen-7.m4a",
+   "t": 147.495,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/32-kramar.m4a",
+   "t": 151.288,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/33-kaninen-kramar.m4a",
+   "t": 154.731,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/34-kramar-nallen.m4a",
+   "t": 157.581,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/35-titta-grisen.m4a",
+   "t": 165.349,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/36-vad-gor-grisen.m4a",
+   "t": 170.028,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/37-plaskar-grisen.m4a",
+   "t": 174.094,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/38-nej-3.m4a",
+   "t": 176.813,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/39-laser.m4a",
+   "t": 178.813,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/40-grisen-laser.m4a",
+   "t": 181.413,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/41-kaninen-laser-ocksa.m4a",
+   "t": 186.908,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/42-laser-en-bok.m4a",
+   "t": 189.989,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/43-god-natt-grisen.m4a",
+   "t": 197.06,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/44-vad-gor-kaninen-8.m4a",
+   "t": 201.16,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/45-blundar.m4a",
+   "t": 205.453,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/46-kaninen-blundar.m4a",
+   "t": 209.154,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/47-god-natt-kaninen.m4a",
+   "t": 215.304,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/48-en-gang-till.m4a",
+   "t": 219.49,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/49-m-tvattar-sig.m4a",
+   "t": 222.44,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/50-m-dricker.m4a",
+   "t": 224.84,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/51-m-badar.m4a",
+   "t": 227.24,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/52-m-plaskar.m4a",
+   "t": 229.64,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/53-m-torkar-sig.m4a",
+   "t": 232.04,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/54-m-borstar.m4a",
+   "t": 234.44,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/55-m-kramar.m4a",
+   "t": 236.84,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/56-m-laser.m4a",
+   "t": 239.29,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/57-m-blundar.m4a",
+   "t": 241.79,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/vad-gor-kaninen/58-hej-da.m4a",
+   "t": 246.59,
+   "vol": 2.5
+  },
+  {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
    "t": 0,
    "ss": 0,
-   "langd": 200.217,
+   "langd": 200.26,
    "vol": 0.5,
    "fadeIn": 1.5,
    "fade": 0.6
   },
   {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
-   "t": 199.617,
-   "ss": 199.617,
-   "langd": 51.832,
+   "t": 199.66,
+   "ss": 199.66,
+   "langd": 51.102,
    "vol": 0.25,
    "fadeIn": 0.6,
    "fade": 2.5

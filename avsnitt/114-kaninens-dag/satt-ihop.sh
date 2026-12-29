@@ -23,7 +23,7 @@ v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
 
 V="scale=1920:1080:out_range=tv,fps=30,format=yuv420p,setsar=1"
 ffmpeg -loglevel error -y -i "$SCEN" -i "$PREN/prenumerera.mp4" -i "$T/mix.wav" -filter_complex \
-  "[0:v]$V,fade=t=out:st=$TON:d=0.5[s];[1:v]$V[p];[s][p]concat=n=2:v=1:a=0[v];[2:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,aresample=48000,alimiter=limit=0.68:level=false[a]" \
+  "[0:v]$V,fade=t=out:st=$TON:d=0.5[s];[1:v]$V[p];[s][p]concat=n=2:v=1:a=0[v];[2:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,volume=1.9dB,aresample=48000,alimiter=limit=0.76:attack=5:release=50:level=false[a]" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -color_range tv -c:a aac -b:a 192k -movflags +faststart "$T/ut.mp4"
 
 mkdir -p "$(dirname "$UT")"

@@ -1,4 +1,14 @@
-# 112 Vad gör kaninen? – läget 2026-12-26
+# 112 Vad gör kaninen? – läget 2026-12-28
+
+**Malins röst ligger i filmen.** Ny förhandsvisning i halv storlek: `film/vad-gor-kaninen-rost.mp4` (4:11, 7 522 bildrutor), på kortet `112` under Att granska. Ingen människa har lyssnat på den än. Inget är committat.
+
+- Alla tider är omräknade ur röstfilernas längd (`bygg-rader.mjs`). Rösten är inte klippt, och tempot är orört.
+- **Sanna lyssnar extra på ”kaninen”:** maskinen hör ”kaminen” i sju rader: 05 (0:26), 09 (0:47), 11 (0:59), 19 (1:26), 21 (1:39), 25 (2:03) och 31 (2:28).
+- Rättat: klistermärket kom före ordet i rad 04 och 18, eftersom en kort blipp delade pausen (`ordet` i `bygg-rader.mjs`). Kaninens vänstra tass ryckte till efter handduken i rad 21 med de nya tiderna; armen får 0,65 s i stället för 0,5 (`rorelser.rs`).
+- Kontroll: `cargo test --release` går igenom, `qa-film.sh` utan anmärkningar (−20,9 LUFS, omastrad). Täta bilder (4–6/s) kring handfatet, handduken och sängen: inget går genom något. `kolla-rutor.py`: 105 korta följder, alla är vanlig rörelse, märken som landar och gnistor.
+- Kvar: Sanna granskar och lyssnar. Sedan slutfilmen i full storlek med prenumerera-kortet och mastringen.
+
+## Läget 2026-12-26
 
 Sannas fem punkter på filmen från 26/12 kl. 00.17 är rättade i koden och kollade i stillbilder. **Ingen ny film är renderad**, så rörelsen är inte sedd i full fart. Före/efter: `rorelser/fore-efter-2026-12-26.jpg`. Repliker, rad-id och tider (`rader.json`, `rost.txt`) är orörda.
 
@@ -43,16 +53,16 @@ Klistermärkenas bilder är omgjorda efter ändringarna (`marken.py`, ark i `ror
 - `python3 verktyg/qa-scen.py avsnitt/112-vad-gor-kaninen`: inga fel. Den läser bara js och html och säger därför lite om Rust-koden. Den färdiga filmen måste kollas.
 
 ## Kvar
-1. Malins röst spelas in 28/12 till `assets/ljud/roster/vad-gor-kaninen/<NN-namn>.m4a`.
+1. ~~Malins röst spelas in 28/12~~ Klart, se överst.
 2. Rendera när pausen är släppt (nedan), kör `bash verktyg/qa-film.sh` på filmen och titta på den i full fart, mest på flaskan, handduken och täcket.
 3. Sanna granskar.
 
 ## Rendera (när pausen är släppt)
 
-Från repots rot. Med röst: kör först `node avsnitt/112-vad-gor-kaninen/fframes/bygg-rader.mjs`, då räknas tiderna om, och byt filnamnet `-utan-rost`.
+Från repots rot. Tiderna räknas om med `node avsnitt/112-vad-gor-kaninen/fframes/bygg-rader.mjs` om en röstfil byts. Utan `--scale 0.5` blir det full storlek.
 
 ```bash
-cd avsnitt/112-vad-gor-kaninen/fframes && bash bygg.sh && mv ../film/vad-gor-kaninen-utan-rost.mp4 ../film/aldre/ && bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/ord112 render -o ../film/vad-gor-kaninen-utan-rost.mp4 && python3 textad.py ../film/vad-gor-kaninen-utan-rost.mp4 ../film/vad-gor-kaninen-text.mp4
+cd avsnitt/112-vad-gor-kaninen/fframes && bash bygg.sh && bash ../../../verktyg/rendera-plats.sh ../../../target-rust/release/ord112 render --scale 0.5 -o ../film/vad-gor-kaninen-rost.mp4
 ```
 
 Ändras armarnas bilder i `media/` körs `python3 tassar.py` före `egna-matt.py` (gör `kanel-tass-*.png`, armen med mjuk rot).

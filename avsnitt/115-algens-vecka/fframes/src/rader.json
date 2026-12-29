@@ -1,5 +1,5 @@
 {
- "LANGD": 326.084,
+ "LANGD": 327.371,
  "RADER": [
   {
    "id": "00",
@@ -15,22 +15,22 @@
    "t": 3.2,
    "d": 6.3,
    "malin": 3.4,
-   "l": 1.425,
+   "l": 1.367,
    "text": "Hej, älgen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "02",
    "t": 9.5,
-   "d": 3.2,
+   "d": 3.185,
    "malin": 0.4,
-   "l": 1.901,
+   "l": 1.885,
    "text": "Vad gör älgen den här veckan?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "02s",
-   "t": 12.7,
+   "t": 12.685,
    "d": 1.6,
    "malin": null,
    "l": 0,
@@ -39,49 +39,49 @@
   },
   {
    "id": "03",
-   "t": 14.3,
+   "t": 14.285,
    "d": 5.2,
    "malin": 1.4,
-   "l": 1.01,
+   "l": 0.797,
    "text": "Måndag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "04",
-   "t": 19.5,
-   "d": 6.898,
+   "t": 19.485,
+   "d": 6.829,
    "malin": 2.7,
-   "l": 1.698,
+   "l": 1.629,
    "text": "Vad gör älgen på måndag?",
-   "tyst": true,
+   "tyst": false,
    "ser": {
-    "t": 19.8,
-    "l": 1.75,
+    "t": 19.785,
+    "l": 1.742,
     "text": "Titta, en ryggsäck!",
-    "tyst": true
+    "tyst": false
    }
   },
   {
    "id": "05",
-   "t": 26.398,
-   "d": 2.607,
+   "t": 26.314,
+   "d": 2.751,
    "malin": 0.2,
-   "l": 1.506,
+   "l": 1.651,
    "text": "Jag vet! Går!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "06",
-   "t": 29.005,
-   "d": 5.843,
+   "t": 29.065,
+   "d": 6.183,
    "malin": 3,
-   "l": 2.143,
+   "l": 2.483,
    "text": "På måndag går älgen till förskolan.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "06s",
-   "t": 34.848,
+   "t": 35.248,
    "d": 2,
    "malin": null,
    "l": 0,
@@ -90,559 +90,559 @@
   },
   {
    "id": "06k",
-   "t": 36.848,
-   "d": 4.183,
+   "t": 37.248,
+   "d": 4.455,
    "malin": 0.7,
-   "l": 2.884,
+   "l": 3.155,
    "text": "Helgen är slut. Nu får älgen träffa kompisarna!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "06h",
-   "t": 41.031,
-   "d": 3.941,
+   "t": 41.703,
+   "d": 3.604,
    "malin": 0.5,
-   "l": 2.541,
+   "l": 2.204,
    "text": "Hej, kaninen! Hej, lammet!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "07",
-   "t": 44.972,
+   "t": 45.307,
    "d": 4.6,
    "malin": 0.5,
-   "l": 1.587,
+   "l": 1.162,
    "text": "Hej då, måndag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "08",
-   "t": 49.572,
+   "t": 49.907,
    "d": 3.5,
    "malin": 1,
-   "l": 1.01,
+   "l": 0.792,
    "text": "Tisdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "09",
-   "t": 53.072,
-   "d": 9.398,
+   "t": 53.407,
+   "d": 9.434,
    "malin": 5.2,
-   "l": 1.698,
+   "l": 1.734,
    "text": "Vad gör älgen på tisdag?",
-   "tyst": true,
+   "tyst": false,
    "ser": {
-    "t": 53.872,
-    "l": 1.668,
+    "t": 54.207,
+    "l": 1.812,
     "text": "Titta, en pensel!",
-    "tyst": true
+    "tyst": false
    }
   },
   {
    "id": "10",
-   "t": 62.47,
-   "d": 2.688,
+   "t": 62.841,
+   "d": 2.872,
    "malin": 0.2,
-   "l": 1.587,
+   "l": 1.772,
    "text": "Jag vet! Målar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "11",
-   "t": 65.158,
+   "t": 65.713,
    "d": 5.4,
    "malin": 1.7,
-   "l": 2.063,
+   "l": 2.325,
    "text": "På tisdag målar älgen ett hjärta.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "11s",
-   "t": 70.558,
+   "t": 71.113,
    "d": 4,
    "malin": 0.15,
-   "l": 1.709,
+   "l": 1.911,
    "text": "Oj! Färg på mulen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "12",
-   "t": 74.558,
+   "t": 75.113,
    "d": 5,
    "malin": 1.5,
-   "l": 1.587,
+   "l": 1.177,
    "text": "Hej då, tisdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "13",
-   "t": 79.558,
+   "t": 80.113,
    "d": 4.2,
    "malin": 1.7,
-   "l": 1.01,
+   "l": 0.753,
    "text": "Onsdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "14",
-   "t": 83.758,
-   "d": 7.063,
+   "t": 84.313,
+   "d": 6.957,
    "malin": 3.4,
-   "l": 2.663,
+   "l": 2.557,
    "text": "Titta, kaninen! Hej, kaninen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "15",
-   "t": 90.821,
-   "d": 5.298,
+   "t": 91.27,
+   "d": 5.349,
    "malin": 1.1,
-   "l": 1.698,
+   "l": 1.749,
    "text": "Vad gör älgen på onsdag?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "16",
-   "t": 96.119,
-   "d": 2.512,
+   "t": 96.619,
+   "d": 2.41,
    "malin": 0.6,
-   "l": 1.212,
+   "l": 1.11,
    "text": "Målar älgen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "17",
-   "t": 98.631,
-   "d": 2.9,
+   "t": 99.029,
+   "d": 2.911,
    "malin": 0.9,
-   "l": 0.888,
+   "l": 1.011,
    "text": "Nej!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "18",
-   "t": 101.531,
-   "d": 2.51,
+   "t": 101.94,
+   "d": 2.397,
    "malin": 0.4,
-   "l": 1.01,
+   "l": 0.897,
    "text": "Gräver!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "19",
-   "t": 104.041,
+   "t": 104.337,
    "d": 4.6,
    "malin": 0.7,
-   "l": 2.022,
+   "l": 2.412,
    "text": "På onsdag gräver älgen i sanden.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "19s",
-   "t": 108.641,
-   "d": 3.624,
+   "t": 108.937,
+   "d": 3.594,
    "malin": 0.8,
-   "l": 2.224,
+   "l": 2.194,
    "text": "Det är roligt att leka med en kompis.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "20",
-   "t": 112.265,
-   "d": 3.428,
+   "t": 112.531,
+   "d": 3,
    "malin": 0.7,
-   "l": 1.628,
+   "l": 1.156,
    "text": "Hej då, kaninen!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "21",
-   "t": 115.693,
-   "d": 4.277,
+   "t": 115.531,
+   "d": 4.341,
    "malin": 0.7,
-   "l": 1.577,
+   "l": 1.641,
    "text": "Efter onsdag kommer …",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "22",
-   "t": 119.97,
+   "t": 119.872,
    "d": 2.8,
    "malin": 0.3,
-   "l": 1.05,
+   "l": 0.822,
    "text": "Torsdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "23",
-   "t": 122.77,
-   "d": 9.439,
+   "t": 122.672,
+   "d": 9.423,
    "malin": 5.2,
-   "l": 1.738,
+   "l": 1.723,
    "text": "Vad gör älgen på torsdag?",
-   "tyst": true,
+   "tyst": false,
    "ser": {
-    "t": 123.77,
-    "l": 1.587,
+    "t": 123.672,
+    "l": 1.869,
     "text": "Mmm, pannkakor!",
-    "tyst": true
+    "tyst": false
    }
   },
   {
    "id": "24",
-   "t": 132.209,
-   "d": 2.647,
+   "t": 132.095,
+   "d": 2.74,
    "malin": 0.2,
-   "l": 1.547,
+   "l": 1.64,
    "text": "Jag vet! Äter!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "25",
-   "t": 134.856,
+   "t": 134.835,
    "d": 5.6,
    "malin": 1.6,
-   "l": 2.022,
+   "l": 2.426,
    "text": "På torsdag äter älgen pannkakor.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "25s",
-   "t": 140.456,
-   "d": 3.139,
+   "t": 140.435,
+   "d": 3.44,
    "malin": 0.8,
-   "l": 1.738,
+   "l": 2.04,
    "text": "Nu är älgen mätt i magen.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "26",
-   "t": 143.595,
-   "d": 4.317,
+   "t": 143.875,
+   "d": 4.351,
    "malin": 0.7,
-   "l": 1.617,
+   "l": 1.651,
    "text": "Efter torsdag kommer …",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "27",
-   "t": 147.912,
+   "t": 148.226,
    "d": 3,
    "malin": 0.5,
-   "l": 1.01,
+   "l": 0.86,
    "text": "Fredag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "28",
-   "t": 150.912,
-   "d": 9.198,
+   "t": 151.226,
+   "d": 9.184,
    "malin": 5,
-   "l": 1.698,
+   "l": 1.684,
    "text": "Vad gör älgen på fredag?",
-   "tyst": true,
+   "tyst": false,
    "ser": {
-    "t": 152.012,
-    "l": 1.628,
+    "t": 152.326,
+    "l": 1.682,
     "text": "Titta, en radio!",
-    "tyst": true
+    "tyst": false
    }
   },
   {
    "id": "29",
-   "t": 160.11,
-   "d": 2.728,
+   "t": 160.41,
+   "d": 2.874,
    "malin": 0.2,
-   "l": 1.628,
+   "l": 1.774,
    "text": "Jag vet! Dansar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "30",
-   "t": 162.838,
+   "t": 163.284,
    "d": 4,
    "malin": 0.5,
-   "l": 2.184,
+   "l": 2.538,
    "text": "På fredag dansar älgen till musiken.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "30m",
-   "t": 166.838,
-   "d": 4.582,
+   "t": 167.284,
+   "d": 4.896,
    "malin": 1.7,
-   "l": 1.982,
+   "l": 2.296,
    "text": "Sedan myser älgen under filten.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "30s",
-   "t": 171.42,
-   "d": 4.462,
+   "t": 172.18,
+   "d": 4.865,
    "malin": 1.1,
-   "l": 2.762,
+   "l": 3.165,
    "text": "Veckan på förskolan är slut. Nu är det helg!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "31",
-   "t": 175.882,
-   "d": 5.877,
+   "t": 177.045,
+   "d": 5.948,
    "malin": 2.3,
-   "l": 1.577,
+   "l": 1.648,
    "text": "Efter fredag kommer …",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "32",
-   "t": 181.759,
+   "t": 182.993,
    "d": 2.8,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.758,
    "text": "Lördag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "33",
-   "t": 184.559,
-   "d": 8.598,
+   "t": 185.793,
+   "d": 8.532,
    "malin": 4.4,
-   "l": 1.698,
+   "l": 1.632,
    "text": "Vad gör älgen på lördag?",
-   "tyst": true,
+   "tyst": false,
    "ser": {
-    "t": 185.359,
-    "l": 1.709,
+    "t": 186.593,
+    "l": 1.824,
     "text": "Titta, ett badkar!",
-    "tyst": true
+    "tyst": false
    }
   },
   {
    "id": "34",
-   "t": 193.157,
-   "d": 2.471,
+   "t": 194.325,
+   "d": 2.35,
    "malin": 0.6,
-   "l": 1.171,
+   "l": 1.05,
    "text": "Äter älgen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "35",
-   "t": 195.628,
+   "t": 196.675,
    "d": 2.9,
    "malin": 0.9,
-   "l": 0.888,
+   "l": 0.83,
    "text": "Nej!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "36",
-   "t": 198.528,
-   "d": 2.469,
+   "t": 199.575,
+   "d": 2.437,
    "malin": 0.4,
-   "l": 0.969,
+   "l": 0.937,
    "text": "Badar!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "37",
-   "t": 200.997,
+   "t": 202.012,
    "d": 5,
    "malin": 1.5,
-   "l": 2.022,
+   "l": 2.38,
    "text": "På lördag badar älgen med ankan.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "37s",
-   "t": 205.997,
-   "d": 5.957,
+   "t": 207.012,
+   "d": 6.134,
    "malin": 3,
-   "l": 2.357,
+   "l": 2.534,
    "text": "Det är helg. Ingen förskola i dag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "38",
-   "t": 211.954,
-   "d": 4.277,
+   "t": 213.146,
+   "d": 4.294,
    "malin": 0.7,
-   "l": 1.577,
+   "l": 1.594,
    "text": "Efter lördag kommer …",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "39",
-   "t": 216.231,
+   "t": 217.44,
    "d": 4.3,
    "malin": 0.6,
-   "l": 1.01,
+   "l": 0.896,
    "text": "Söndag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "40",
-   "t": 220.531,
-   "d": 11.398,
+   "t": 221.74,
+   "d": 11.36,
    "malin": 7.2,
-   "l": 1.698,
+   "l": 1.66,
    "text": "Vad gör älgen på söndag?",
-   "tyst": true,
+   "tyst": false,
    "ser": {
-    "t": 222.131,
-    "l": 1.506,
+    "t": 223.34,
+    "l": 1.639,
     "text": "Åh, en kudde.",
-    "tyst": true
+    "tyst": false
    }
   },
   {
    "id": "41",
-   "t": 231.929,
-   "d": 3.087,
+   "t": 233.1,
+   "d": 3.242,
    "malin": 0.3,
-   "l": 1.587,
+   "l": 1.742,
    "text": "Jag vet! Vilar.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "42",
-   "t": 235.016,
-   "d": 3.417,
+   "t": 236.342,
+   "d": 3.655,
    "malin": 0.6,
-   "l": 1.617,
+   "l": 1.855,
    "text": "På söndag vilar älgen.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "43",
-   "t": 238.433,
-   "d": 5.138,
+   "t": 239.997,
+   "d": 5.004,
    "malin": 0.8,
-   "l": 3.138,
+   "l": 3.004,
    "text": "Vila skönt, älgen. I morgon är det måndag igen.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "44",
-   "t": 243.571,
-   "d": 4.152,
+   "t": 245.001,
+   "d": 3.921,
    "malin": 2.4,
-   "l": 1.252,
+   "l": 1.021,
    "text": "En gång till!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "45",
-   "t": 247.723,
+   "t": 248.922,
    "d": 2.4,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.822,
    "text": "Måndag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "46",
-   "t": 250.123,
+   "t": 251.322,
    "d": 2.4,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.827,
    "text": "Tisdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "47",
-   "t": 252.523,
+   "t": 253.722,
    "d": 2.4,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.816,
    "text": "Onsdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "48",
-   "t": 254.923,
+   "t": 256.122,
    "d": 2.4,
    "malin": 0.3,
-   "l": 1.05,
+   "l": 0.831,
    "text": "Torsdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "49",
-   "t": 257.323,
+   "t": 258.522,
    "d": 2.4,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.894,
    "text": "Fredag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "50",
-   "t": 259.723,
+   "t": 260.922,
    "d": 2.7,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.859,
    "text": "Lördag.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "51",
-   "t": 262.423,
+   "t": 263.622,
    "d": 2.9,
    "malin": 0.3,
-   "l": 1.01,
+   "l": 0.862,
    "text": "Söndag.",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "52",
-   "t": 265.323,
-   "d": 4.922,
+   "t": 266.522,
+   "d": 5.371,
    "malin": 0.4,
-   "l": 2.022,
+   "l": 2.471,
    "text": "Vilken dag äter älgen pannkakor?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "53",
-   "t": 270.245,
-   "d": 2.372,
+   "t": 271.893,
+   "d": 2.106,
    "malin": 0.2,
-   "l": 1.171,
+   "l": 0.906,
    "text": "På torsdag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "54",
-   "t": 272.617,
-   "d": 4.558,
+   "t": 273.999,
+   "d": 4.779,
    "malin": 0.4,
-   "l": 1.657,
+   "l": 1.879,
    "text": "Vilken dag badar älgen?",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "55",
-   "t": 277.175,
-   "d": 2.331,
+   "t": 278.778,
+   "d": 2.095,
    "malin": 0.2,
-   "l": 1.131,
+   "l": 0.895,
    "text": "På lördag!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "56",
-   "t": 279.506,
-   "d": 2.353,
+   "t": 280.873,
+   "d": 2.584,
    "malin": 0.3,
-   "l": 1.252,
+   "l": 1.484,
    "text": "En hel vecka!",
-   "tyst": true
+   "tyst": false
   },
   {
    "id": "56s",
-   "t": 281.859,
+   "t": 283.457,
    "d": 38.4,
    "malin": null,
    "l": 0,
@@ -651,79 +651,434 @@
   },
   {
    "id": "57",
-   "t": 320.259,
-   "d": 5.825,
+   "t": 321.857,
+   "d": 5.514,
    "malin": 1.3,
-   "l": 2.125,
+   "l": 1.814,
    "text": "Hej då, älgen. Vi ses!",
-   "tyst": true
+   "tyst": false
   }
  ],
  "LJUD": [
   {
+   "fil": "assets/ljud/roster/algens-vecka/01-hej-algen.m4a",
+   "t": 6.6,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/02-den-har-veckan.m4a",
+   "t": 9.9,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/03-mandag.m4a",
+   "t": 15.685,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/04-vad-gor-algen-pa-mandag.m4a",
+   "t": 22.185,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/03t-titta-en-ryggsack.m4a",
+   "t": 19.785,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/05-gar.m4a",
+   "t": 26.514,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/06-pa-mandag-gar.m4a",
+   "t": 32.065,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/06k-helgen-ar-slut.m4a",
+   "t": 37.948,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/06h-hej-kaninen-hej-lammet.m4a",
+   "t": 42.203,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/07-hej-da-mandag.m4a",
+   "t": 45.807,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/08-tisdag.m4a",
+   "t": 50.907,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/09-vad-gor-algen-pa-tisdag.m4a",
+   "t": 58.607,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/08t-titta-en-pensel.m4a",
+   "t": 54.207,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/10-malar.m4a",
+   "t": 63.041,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/11-pa-tisdag-malar.m4a",
+   "t": 67.413,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/11s-farg-pa-mulen.m4a",
+   "t": 71.263,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/12-hej-da-tisdag.m4a",
+   "t": 76.613,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/13-onsdag.m4a",
+   "t": 81.813,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/14-titta-kaninen.m4a",
+   "t": 87.713,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/15-vad-gor-algen-pa-onsdag.m4a",
+   "t": 92.37,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/16-malar-algen.m4a",
+   "t": 97.219,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/17-nej-1.m4a",
+   "t": 99.929,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/18-graver.m4a",
+   "t": 102.34,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/19-pa-onsdag-graver.m4a",
+   "t": 105.037,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/19s-leka-med-en-kompis.m4a",
+   "t": 109.737,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/20-hej-da-kaninen.m4a",
+   "t": 113.231,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/21-efter-onsdag.m4a",
+   "t": 116.231,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/22-torsdag.m4a",
+   "t": 120.172,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/23-vad-gor-algen-pa-torsdag.m4a",
+   "t": 127.872,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/22t-mmm-pannkakor.m4a",
+   "t": 123.672,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/24-ater.m4a",
+   "t": 132.295,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/25-pa-torsdag-ater.m4a",
+   "t": 136.435,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/25s-matt-i-magen.m4a",
+   "t": 141.235,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/26-efter-torsdag.m4a",
+   "t": 144.575,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/27-fredag.m4a",
+   "t": 148.726,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/28-vad-gor-algen-pa-fredag.m4a",
+   "t": 156.226,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/27t-titta-en-radio.m4a",
+   "t": 152.326,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/29-dansar.m4a",
+   "t": 160.61,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/30-pa-fredag-dansar.m4a",
+   "t": 163.784,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/30m-sedan-under-filten.m4a",
+   "t": 168.984,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/30s-veckan-ar-slut.m4a",
+   "t": 173.28,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/31-efter-fredag.m4a",
+   "t": 179.345,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/32-lordag.m4a",
+   "t": 183.293,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/33-vad-gor-algen-pa-lordag.m4a",
+   "t": 190.193,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/32t-titta-ett-badkar.m4a",
+   "t": 186.593,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/34-ater-algen.m4a",
+   "t": 194.925,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/35-nej-2.m4a",
+   "t": 197.575,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/36-badar.m4a",
+   "t": 199.975,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/37-pa-lordag-badar.m4a",
+   "t": 203.512,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/37s-ingen-forskola.m4a",
+   "t": 210.012,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/38-efter-lordag.m4a",
+   "t": 213.846,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/39-sondag.m4a",
+   "t": 218.04,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/40-vad-gor-algen-pa-sondag.m4a",
+   "t": 228.94,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/39t-ah-en-kudde.m4a",
+   "t": 223.34,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/41-vilar.m4a",
+   "t": 233.4,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/42-pa-sondag-vilar.m4a",
+   "t": 236.942,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/43-vila-skont.m4a",
+   "t": 240.797,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/44-en-gang-till.m4a",
+   "t": 247.401,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/45-m-mandag.m4a",
+   "t": 249.222,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/46-m-tisdag.m4a",
+   "t": 251.622,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/47-m-onsdag.m4a",
+   "t": 254.022,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/48-m-torsdag.m4a",
+   "t": 256.422,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/49-m-fredag.m4a",
+   "t": 258.822,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/50-m-lordag.m4a",
+   "t": 261.222,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/51-m-sondag.m4a",
+   "t": 263.922,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/52-vilken-dag-pannkakor.m4a",
+   "t": 266.922,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/53-pa-torsdag.m4a",
+   "t": 272.093,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/54-vilken-dag-badar.m4a",
+   "t": 274.399,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/55-pa-lordag.m4a",
+   "t": 278.978,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/56-en-hel-vecka.m4a",
+   "t": 281.173,
+   "vol": 2.5
+  },
+  {
+   "fil": "assets/ljud/roster/algens-vecka/57-hej-da.m4a",
+   "t": 323.157,
+   "vol": 2.5
+  },
+  {
    "fil": "assets/ljud/musik/veckodagar/det-blir-sju.m4a",
-   "t": 281.859,
+   "t": 283.457,
    "vol": 1.25
   },
   {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
    "t": 0,
    "ss": 0,
-   "langd": 154.662,
+   "langd": 154.976,
    "vol": 0.5,
    "fadeIn": 1.5,
    "fade": 0.3
   },
   {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
-   "t": 175.582,
-   "ss": 175.582,
-   "langd": 41.249,
+   "t": 176.74499999999998,
+   "ss": 176.74499999999998,
+   "langd": 41.295,
    "vol": 0.5,
    "fadeIn": 0.6,
    "fade": 0.6
   },
   {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
-   "t": 216.231,
-   "ss": 216.231,
-   "langd": 27.94,
+   "t": 217.44,
+   "ss": 217.44,
+   "langd": 28.161,
    "vol": 0.25,
    "fadeIn": 0.6,
    "fade": 0.6
   },
   {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
-   "t": 243.571,
+   "t": 245.001,
    "ss": 0,
-   "langd": 38.288,
+   "langd": 38.456,
    "vol": 0.5,
    "fadeIn": 0.6,
    "fade": 0.8
   },
   {
    "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a",
-   "t": 320.25899999999996,
+   "t": 321.85699999999997,
    "ss": 0,
-   "langd": 5.825,
+   "langd": 5.514,
    "vol": 0.25,
    "fadeIn": 0.6,
    "fade": 2.5
   },
   {
    "fil": "assets/ljud/musik/stada-radion.m4a",
-   "t": 154.662,
+   "t": 154.976,
    "ss": 0,
-   "langd": 12.776,
+   "langd": 12.908,
    "vol": 0.525,
    "fadeIn": 0.05,
    "fade": 0.6
   },
   {
    "fil": "assets/ljud/musik/stada-radion.m4a",
-   "t": 166.838,
-   "ss": 12.176,
-   "langd": 9.044,
+   "t": 167.284,
+   "ss": 12.308,
+   "langd": 9.761,
    "vol": 0.236,
    "fadeIn": 0.6,
    "fade": 0.8
@@ -867,6 +1222,14 @@
   "lampa-klick/lampa-klick-2": 1.4289,
   "lampa-klick/lampa-klick-3": 1.4791,
   "lampa-klick/lampa-klick-4": 1.4622,
-  "lampa-klick/lampa-klick-5": 1.3804
+  "lampa-klick/lampa-klick-5": 1.3804,
+  "alg-hmm/alg-hmm-1": 0.7161,
+  "alg-hmm/alg-hmm-2": 0.7161,
+  "alg-hmm/alg-hmm-3": 0.7161,
+  "alg-hihi/alg-hihi-1": 0.7161,
+  "alg-hihi/alg-hihi-2": 0.7161,
+  "alg-hihi/alg-hihi-3": 0.7161,
+  "alg-suck/alg-suck-1": 0.7161,
+  "alg-suck/alg-suck-2": 0.7161
  }
 }

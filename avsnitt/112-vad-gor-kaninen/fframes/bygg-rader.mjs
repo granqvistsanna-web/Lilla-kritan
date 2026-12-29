@@ -7,8 +7,11 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const HAR = new URL('./', import.meta.url).pathname, ROT = new URL('../../../', import.meta.url).pathname, MAPP = 'assets/ljud/roster/vad-gor-kaninen/';
 const probe = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', ROT + f], { encoding: 'utf8' }).stdout;
-// när ordet börjar i "Jag vet! Tvättar sig!": slutet på filens första paus, annars 0,86 s (109:s medel)
-const ordet = (s, fil) => !/^Jag vet/.test(s) ? 0 : fil ? +(/silence_end: ([\d.]+)/g.exec(spawnSync('ffmpeg', ['-hide_banner', '-ss', '0.25', '-i', ROT + fil, '-af', 'silencedetect=n=-35dB:d=0.12', '-f', 'null', '-'], { encoding: 'utf8' }).stderr)?.[1] ?? 0.61) + 0.25 : 0.86;
+// när ordet börjar i "Jag vet! Tvättar sig!": slutet på filens första paus (ett knäpp under 60 ms mitt i pausen räknas inte som ord), annars 0,86 s (109:s medel)
+const ordet = (s, fil) => { if (!/^Jag vet/.test(s)) return 0; if (!fil) return 0.86;
+  const p = [...spawnSync('ffmpeg', ['-hide_banner', '-ss', '0.25', '-i', ROT + fil, '-af', 'silencedetect=n=-35dB:d=0.12', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.matchAll(/silence_start: ([-\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)].map(m => [+m[1], +m[2]]).filter(m => m[0] > 0.05);
+  let k = 0; while (p[k + 1] && p[k + 1][0] - p[k][1] < 0.06) k++;
+  return (p[k]?.[1] ?? 0.61) + 0.25; };
 const ROST = Object.fromEntries(readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => { const [, n, s] = /^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/.exec(l);
   const fil = existsSync(`${ROT}${MAPP}${n}.m4a`) ? `${MAPP}${n}.m4a` : null;
   return [n.split('-')[0], { text: s, fil, l: fil ? probe(fil) : 0.726 + 0.0405 * s.length + 0.254 * (s.match(/[!.,?…]+ (?=\S)/g) || []).length, ord: ordet(s, fil) }]; }));

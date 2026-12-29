@@ -10,12 +10,12 @@ Idé: Sanna 2026-12-24 (*"plan more vad gör älgen episodes"*, *"Kaninen first"
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-24 (*"Approve script"*). Förslagen under *Öppet* gäller tills Sanna säger annat: *tvättar sig* och *torkar sig*, *blundar* sist, *"God natt, grisen!"* | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Rekvisita | ✅ **alla fjorton sakerna har urklipp** i `assets/rekvisita/<sak>/cut/`, inga nya saker. Sanna valde 2026-12-24 **blått badkar med kran** (`badkar-bla-kran`) och **rutig handduk** (`handduk-rutig`), samma som i riggprovet | *Saker på papperet* nedan, [valbilden](rorelser/val-badkar-och-handduk.png) |
-| 3 · Röst | ✅ **godkänd för inspelning 2026-12-28** (Sanna 2026-12-25: *"ja spela in sen 28"*), 58 rader, 1 502 tecken, ligger i kön efter 117. Till dess görs det som inte behöver rösten: grind 2 och 4 | [`rost.txt`](rost.txt) |
+| 3 · Röst | 🟡 **inspelad 2026-12-28** (godkänd av Sanna 2026-12-25: *"ja spela in sen 28"*), 58 rader, ligger i filmen. **Sanna lyssnar:** maskinen hör ”kaminen” i rad 05, 09, 11, 19, 21, 25 och 31 | [`rost.txt`](rost.txt) |
 | 4 · Ljud | genomgången mot ljudbankens anteckningar 2026-12-24: **allt finns, inga nya ljud**. Bytt ur första förslaget: `klunk` (är mjölk som hälls) → `slurp-3`–`6` (`slurp-1` och `-2` är tysta), `noff-gullig` → bara `-2` och `-4`. Ingen har lyssnat för den här filmen, se *Ljuden* nedan | kolumnen *Ljud* under Rader |
 | Rörelserna (före 5) | ✅ **riggprovet godkänt av Sanna 2026-12-25** (*"Godkänn provet"*), med lila vägg och de sex punkterna från 24/12 rättade: alla nio rörelserna och grisen som läser, i manusordning med ljudeffekter, utan röst | *Rörelserna* nedan |
 | Väggen (före 5) | ✅ **lila** `#9A86BE`, vald av Sanna 2026-12-25 (*"Lila"*; kvällsblå och teal provades), med svagt mönster och kritstreck enligt receptet. Samtidigt: golvskuggor som i 117 och 118, och en jämn vit kant på täcket | [vaggfarger.jpg](rorelser/vaggfarger.jpg), `fframes/vaggen.py`, `vaggen()` och `skuggorna()` i `src/video.rs` |
 | 5 · Animatik | hoppades över som eget steg: hela filmen byggdes direkt med uppskattade röstlängder (4:11), repliken står som text | `fframes/src/rader.json` |
-| 6 · Scenen | 🟡 **hela filmen utan röst byggd 2026-12-25**, ligger under *Att granska* (kortet `112`): alla 58 rader, nio ord med klistermärken, tre felgissningar, arket och hej då. **Väntar på Sannas granskning och på rösten 28/12.** Prenumerera-kortet och mastringen läggs på i slutfilmen | [`film/`](film/), [`fframes/`](fframes/), *Filmen* nedan |
+| 6 · Scenen | 🟡 **förhandsvisning med Malins röst 2026-12-28** (`film/vad-gor-kaninen-rost.mp4`, 4:11, halv storlek), på kortet `112` under *Att granska*: alla 58 rader, nio ord med klistermärken, tre felgissningar, arket och hej då. **Väntar på Sannas granskning.** Prenumerera-kortet och mastringen läggs på i slutfilmen | [`film/`](film/), [`fframes/`](fframes/), *Filmen* nedan |
 
 ## Kort
 
@@ -92,7 +92,7 @@ Körs från `fframes/`. När Malins filer ligger i `assets/ljud/roster/vad-gor-k
 Ändras något i `media/`: `python3 marken.py`, sedan `python3 ../../../verktyg/egna-matt.py media --forst vagg-lila.png streck-lila.png` och bygg om. `prov.py` gör stillbilder på en rad (`43+5.2`).
 
 **Val som inte är sedda av Sanna än:**
-- Längden blev 4:11 (kortet ovan säger ca 3:50), med uppskattad röst.
+- Längden är 4:11 (kortet ovan säger ca 3:50), räknad ur den inspelade rösten.
 - Från golvkudden **klipper** filmen till sängen, där kaninen redan sitter. Ingen gång dit visas.
 - Kaninen bär nallen under armen till golvkudden och tar den i famnen där.
 - Muggen med tandborsten står på handfatet först när kaninen kommer tillbaka för att borsta.

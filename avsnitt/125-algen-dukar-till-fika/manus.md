@@ -13,8 +13,8 @@ Idé: Sanna 2026-12-26 (*"very simple math … concept ett till ett also"*, *"ne
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-26 (*"Approve, build stills"*). Förslagen under *Öppet* gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Stillbilder | ✅ godkända av Sanna 2026-12-26 (*"Approve, build animatic"*). Tolv bilder i fframes. I bilden sitter två muggar på hornen och en på huvudet. Fågeln har ingen ledsen min än, den lutar bara | [stillbilder.jpg](stillbilder.jpg), `fframes/` (`bash fframes/prov.sh`) |
 | 3 · Animatik | ✅ godkänd av Sanna 2026-12-26 (*"Approve, queue the voice"*): hela filmen i tid (4:04), utan röst, replikerna som textremsa, ljud ur ljudbanken och `gissa-glad-plockig` lågt. Slagets namn och tiden står uppe till höger. **Rättad igen samma kväll efter Claudes granskning** (Sanna: *"fix all"*), 4:10. **Rättad 2026-12-27 efter Sannas fyra kommentarer** (bära tallrikarna, lågt bord och underlägg i en färg, muggarna på hornen, ätandet), nu 4:14. Se *Animatiken* nedan | [film/animatik.mp4](film/animatik.mp4), [animatik-slag.jpg](animatik-slag.jpg), `fframes/` (`bash fframes/animatik.sh`, stillbilder ur slagen `bash fframes/prov.sh`) |
-| 4 · Röst | i inspelningskön till 28/12 (Sanna 2026-12-26: *"Approve, queue the voice"*): en tagning, 44 rader, ca 1 340 tecken, sist i kön (rad 44, *"Hej då, lilla fågeln!"*, kom till efter granskningen, Sanna 27/12: *"Keep the line"*). Räkneorden tas ur röstbanken. Inget inspelat, ingen kredit använd. Omtagningar kräver ett nytt ja | [`rost.txt`](rost.txt), `produktion/youtube/inspelning-2026-12-28/alla.py` → `produktion/ljud-original/roster/algen-dukar-till-fika/tagning-1.mp3`, delas till `assets/ljud/roster/algen-dukar-till-fika/` |
-| 5 · Filmen | – (fframes) | – |
+| 4 · Röst | 🟡 **inspelad 2026-12-28** (Sanna 2026-12-26: *"Approve, queue the voice"*): en tagning, 44 rader, delad vid pauserna och ligger i filmen. Räkneorden är röstbankens. **Sanna lyssnar:** maskinen hör rad 30 (*"En liten fågel!"*) som ”Det är en liten fågel” och rad 06 (*"Tre djur!"*) som ”Tringa djur!”. Omtagningar kräver ett nytt ja | [`rost.txt`](rost.txt), `assets/ljud/roster/algen-dukar-till-fika/` |
+| 5 · Filmen | 🟡 **förhandsvisning med Malins röst 2026-12-28** (4:07, halv storlek), på kortet `125` under *Att granska*. **Väntar på Sannas granskning.** Se *Filmen* nedan | `film/algen-dukar-till-fika-snabb.mp4`, `fframes/` (`bash fframes/film.sh`) |
 
 ## Kort
 
@@ -141,6 +141,19 @@ Det som skiljer sig från uppslagen ovan, eller som bestämdes först i bygget (
   - **1:49 *"improve positions of muggar på hornen"*:** en mugg sitter upp och ner som en mössa på var och en av tre hornspetsar (`HORN`), ingen täcker ansiktet. Handtagen hänger inte på hornen: spetsarna är bredare än hålet i handtaget. I `2e` lyfts de rakt upp, vänder sig rätt i luften och landar i luckan mellan grisen och älgen.
   - **3:42 *"improve eating animaiton"*:** `ater`: djuret ser på bullen, lyfter den till munnen, gapar, biter och tuggar med stängda ögon. Bullen får riktiga bett och smulor. Fågeln pickar med stilla ben och gör tre hack. Samma runda gap i `v1`–`v2`.
   - **Kontrollerat:** bilder ur koden (6/s) kring varje ändring och bilder ur den färdiga filmen: inget går genom något. Omrenderad: 7 617 bildrutor, 253,9 s, ingen shadervarning, `ljudkrock.py` tom, `qa-film.sh` tom på alla rader (−30,2 LUFS, topp −5,5 dBFS, line boil median 1,5 px/s). Uppladdad på feedbacksidan under Att granska (15:45). Den förra filmen ligger i `film/aldre/animatik-fore-bordet.mp4`. Ingen har lyssnat på ljudet.
+
+## Filmen
+
+Byggd 2026-12-28 ur den godkända animatiken, samma kod (`fframes/src/main.rs`). Ingen människa har lyssnat på den än.
+
+- **Tiderna följer rösten.** Slagen är omräknade efter röstfilernas längd: 4:07 (animatiken 4:14). Rösten är inte klippt och tempot är orört. Gisspauserna är kvar: 3 s, bullarna 4 s, arket 2,5 s.
+- **Räkneorden** kommer med 1 s mellan i varv 1 och 0,9 s i varv 2 och 3. Hoppen, siffran i hörnet och märkena på arket landar på Malins ord.
+- **`v5`:** *"Kritan ritar en plats till fågeln"* sägs medan kritan ritar.
+- **Älgens egna ljud** ur `verktyg/algljud.json`, sju i filmen, ca 2 dB under Malins vanliga nivå och aldrig under en replik: `ooo` när den ser bordet (`a3`), `hmm` när den blir klurig (`1a`), `hihi` när den ser upp (`1x`), `mums` åt den sista bullen (`v1`), `oj` när fågeln landar (`v2`), `aha` när den kommer på att ge bort bullen (`v4`) och `mums` i närbilden (`v7`). De ersätter `ooh`, `fniss` och `mmm`. Sanna har lyssnat på ljuden för sig och tycker att de låter bra (28/12, via huvudsessionen), men inte i filmen.
+- **Musiken** räcker hela filmen (252,6 s), så den loopas inte.
+- **Textremsan** och slagets namn är borta. `animatik.sh` är spärrad så att den godkända `film/animatik.mp4` inte skrivs över; `film.sh` gör filmen.
+- **Kontrollerat:** `ljudkrock.py` tom, `qa-film.sh` utan anmärkningar (−20,7 LUFS, omastrad). Täta bilder (6/s) från 0:34 till 0:50 och 0:56 till 3:45, början (2/s) och slutet (4/s): inget går genom något. `kolla-rutor.py`: 58 korta följder, alla är vanlig rörelse.
+- **Kvar till slutfilmen:** full storlek, prenumerera-kortet och mastringen (se *Ljudnivån*).
 
 ## Räkningen i filmen
 

@@ -4,7 +4,7 @@
 
 Första filmen om veckodagarna: sju väggar i sju färger, en syssla per dag, klistermärkesarket och veckosången sist.
 
-**Kapiteltiderna är preliminära.** De kommer ur `fframes/src/rader.json`, där replikernas längder är uppskattade tills rösten finns. Mät om på slutfilmen.
+**Kapiteltiderna är omräknade 2026-12-28** ur `fframes/src/rader.json` med Malins inspelade röst. Kolla dem en gång till på slutfilmen.
 
 **Krediten för penselljudet (CC BY 4.0) måste stå i beskrivningen.**
 
@@ -32,14 +32,14 @@ En film om veckodagarna för de minsta, ungefär 1–4 år. Till er vuxna: vilke
 0:00 Hej, älgen!
 0:14 Måndag: älgen går till förskolan
 0:49 Tisdag: älgen målar
-1:19 Onsdag: älgen gräver i sanden
+1:20 Onsdag: älgen gräver i sanden
 1:59 Torsdag: älgen äter pannkakor
-2:27 Fredag: älgen dansar till radion
-3:01 Lördag: älgen badar
-3:36 Söndag: älgen vilar
-4:03 Alla dagarna en gång till
-4:41 Veckosången: Det blir sju
-5:20 Hej då, älgen!
+2:28 Fredag: älgen dansar till radion
+3:02 Lördag: älgen badar
+3:37 Söndag: älgen vilar
+4:05 Alla dagarna en gång till
+4:43 Veckosången: Det blir sju
+5:21 Hej då, älgen!
 
 Lilla Kritan är tecknade sånger och berättelser i vaxkrita för små barn: en sak i taget och mycket upprepning.
 

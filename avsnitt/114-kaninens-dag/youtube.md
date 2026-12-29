@@ -1,6 +1,6 @@
 # YouTube – Avsnitt 114 Kaninens dag
 
-**Utkast 2026-12-25 (natten), skrivet om samma dag för sju klockslag, inte sett av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: slutfilmen finns inte än. Rösten kan spelas in tidigast 2026-12-28, så det som finns är en förhandsvisning utan röst (`film/114-forhandsvisning-utan-rost.mp4`). Miniatyr: två förslag i `miniatyr/` (gjorda före ombygget, med pappersvit bakgrund och fem klockslag i tanken). Dagsarket (sju märken med en klocka över varje) är motivet enligt `format/kritans-klocka.md`.
+**Utkast 2026-12-25 (natten), skrivet om samma dag för sju klockslag, inte sett av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: `film/114-kaninens-dag.mp4` (5:44, 2026-12-28, under granskning). Rösten kan spelas in tidigast 2026-12-28, så det som finns är en förhandsvisning utan röst (`film/114-forhandsvisning-utan-rost.mp4`). Miniatyr: två förslag i `miniatyr/` (gjorda före ombygget, med pappersvit bakgrund och fem klockslag i tanken). Dagsarket (sju märken med en klocka över varje) är motivet enligt `format/kritans-klocka.md`.
 
 Den första filmen i Kritans klocka. Malin berättar, ingen sång.
 
@@ -40,19 +40,19 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 #klockan #förstaorden #lillakritan
 ```
 
-`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. **Preliminära tider** ur filmen utan röst (2026-12-25 efter feedbacken kl. 13, 5:49), de flyttar sig några sekunder med rösten:
+`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. Tiderna är sedan 2026-12-28 ur filmen med röst; tidigare preliminära ur filmen utan röst (2026-12-25 efter feedbacken kl. 13, 5:49), de flyttar sig några sekunder med rösten:
 
 ```
 0:00 Titta! En kanin
 0:15 Kritan ritar en klocka
-0:38 Klockan är sju: vakna
-1:09 Klockan är tio: leka
-1:50 Klockan är tolv: äta
-2:43 Klockan är tre: dricka
-3:14 Klockan är fem: bada
-3:44 Klockan är sex: borsta tänderna
-4:23 Klockan är sju igen: sova
-5:12 En gång till! Hela dagen i sju bilder
+0:37 Klockan är sju: vakna
+1:05 Klockan är tio: leka
+1:46 Klockan är tolv: äta
+2:38 Klockan är tre: dricka
+3:08 Klockan är fem: bada
+3:37 Klockan är sex: borsta tänderna
+4:13 Klockan är sju igen: sova
+5:00 En gång till! Hela dagen i sju bilder
 ```
 
 ## Taggar
@@ -74,4 +74,4 @@ klockan, lär dig klockan, klockan för barn, lära sig klockan, vad är klockan
 - Titeln är manusets förslag. Alternativet har sökordet "Lär dig klockan" först och "Tecknat för barn på svenska", som i titeltestet från 6/12.
 - Beskrivningen har raden till de vuxna från receptet (*"Titta på klockan tillsammans …"*) före Lilla Kritan-stycket.
 - Den kallar inte filmen lugn, säger "små barn" och har inga djurnamn.
-- Kapitlen har inga tider än. De sätts ur slutfilmen, när rösten finns.
+- Kapitlen är satta 2026-12-28 ur filmen med Malins röst (5:37 utan prenumerera-kortet).

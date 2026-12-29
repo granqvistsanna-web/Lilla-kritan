@@ -1,7 +1,7 @@
-//! 125 Älgen dukar till fika. Animatiken (grind 3): hela filmen i tid, utan röst, med Malins repliker som textremsa.
+//! 125 Älgen dukar till fika. Hela filmen med Malins röst (28/12). Animatiken (grind 3, godkänd) var samma bild med replikerna som textremsa.
 //! Från sidan är världen i älgens riggpx, marken på y 0 och y uppåt negativt. Uppifrån och arket är skärmens px.
 //! Slagen står i SLAG med sina längder; `cargo run --release -- slag` skriver ut när vart och ett börjar.
-//! Rendera: bash animatik.sh. Stillbilder ur slagen: bash prov.sh
+//! Rendera förhandsvisningen: bash film.sh. Stillbilder ur slagen: bash prov.sh
 #[cfg(all(not(test), feature = "dynamic-linking", any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))]
 use fframes_dylib as _;
 use fframes::{AudioMap, Color, CombinedMediaProvider, Duration, EncoderOptions, FFramesContext, Frame, MediaDirectory, MediaProvider, RenderOptions, Svgr, Video, cli, include_media_dir, svgr};
@@ -268,34 +268,39 @@ fn fraga<'a>(t: f64, x: f64, y: f64, d: f64, t0: f64, t1: f64) -> S<'a> {
 const ALLTID: (f64, f64) = (-10., 1e6);
 
 // ---- filmen i tid ----
-/// Slagen ur manuset i ordning: (namn, längd i s). Tiderna räknas om ur rösten vid grind 4.
+/// Slagen ur manuset i ordning: (namn, längd i s). Lagda efter röstens längder (ROST): 0,4–0,6 s mellan replikerna, gisspauserna 3 s (bullarna 4 s, arket 2,5 s).
 const SLAG: &[(&str, f64)] = &[
-    ("a1", 4.5), ("a2", 5.5), ("a3", 6.0), ("a4", 8.5),
-    ("1a", 5.0), ("1b", 3.5), ("1c", 4.8), ("1d", 2.5), ("1e", 8.7), ("1q", 7.0), ("1r", 10.5), ("1x", 8.4), ("1y", 6.6), ("1z", 7.5), ("1f", 4.0),
-    ("2a", 7.0), ("2b", 3.0), ("2c", 5.0), ("2d", 2.5), ("2e", 7.0), ("2q", 6.0), ("2r", 11.5), ("2f", 4.0),
-    ("3a", 5.5), ("3b", 3.0), ("3c", 4.8), ("3d", 2.5), ("3q", 7.5), ("3r", 14.0),
-    ("v1", 5.8), ("v2", 4.5), ("v3", 7.0), ("v4", 7.2), ("v5", 7.8), ("v6", 8.5), ("v7", 9.6),
-    ("s1", 11.0), ("s2", 8.0), ("h1", 8.2),
+    ("a1", 4.5), ("a2", 6.7), ("a3", 6.0), ("a4", 8.2),
+    ("1a", 5.0), ("1b", 3.5), ("1c", 4.8), ("1d", 2.5), ("1e", 8.7), ("1q", 5.8), ("1r", 10.5), ("1x", 8.4), ("1y", 7.0), ("1z", 7.6), ("1f", 4.0),
+    ("2a", 5.9), ("2b", 3.0), ("2c", 5.0), ("2d", 2.5), ("2e", 7.0), ("2q", 4.6), ("2r", 12.0), ("2f", 4.0),
+    ("3a", 5.5), ("3b", 3.0), ("3c", 4.8), ("3d", 2.5), ("3q", 5.6), ("3r", 14.2),
+    ("v1", 5.8), ("v2", 4.5), ("v3", 7.0), ("v4", 7.2), ("v5", 7.8), ("v6", 8.4), ("v7", 9.6),
+    ("s1", 8.6), ("s2", 7.5), ("h1", 8.2),
 ];
-/// Malins repliker som textremsa: (slag, s in i slaget, texten). Rörelsen först, repliken 0,4–0,8 s efter.
-const TEXT: &[(&str, f64, &str)] = &[
-    ("a1", 2.2, "Hej, älgen!"), ("a2", 3.75, "Hej, räven! Hej, grisen!"), ("a3", 2.0, "Nu blir det fika!"), ("a3", 4.0, "Älgen ska duka."),
-    ("a4", 0.4, "Hur många ska fika?"), ("a4", 3.0, "Ett."), ("a4", 4.0, "Två."), ("a4", 5.0, "Tre."), ("a4", 6.4, "Tre djur!"),
-    ("1a", 3.3, "Vad hämtar älgen?"), ("1c", 3.0, "Tallrikar!"), ("1e", 2.8, "En tallrik till räven."), ("1e", 4.75, "En tallrik till grisen."),
-    ("1q", 0.6, "Tre djur. Räcker tallrikarna?"),
-    ("1r", 0.5, "Ett."), ("1r", 1.5, "Två."), ("1r", 2.9, "Två tallrikar."), ("1r", 7.8, "Nej! Det räcker inte."),
-    ("1x", 1.4, "Oj! Älgen har ingen tallrik."), ("1x", 5.6, "Älgen glömde sig själv!"),
-    ("1y", 5.2, "En tallrik till!"), ("1z", 3.0, "Tre djur. Tre tallrikar."), ("1z", 5.4, "Lika många!"),
-    ("2a", 0.6, "Räven, grisen … och älgen!"), ("2a", 4.6, "Vad hämtar älgen nu?"), ("2c", 2.4, "Muggar! På hornen!"),
-    ("2q", 0.6, "Räcker muggarna?"), ("2r", 0.5, "Ett."), ("2r", 1.3, "Två."), ("2r", 2.1, "Tre."), ("2r", 3.4, "Tre muggar!"), ("2r", 9.4, "Ja! En till var och en!"),
-    ("3a", 1.0, "Mmm. Vad luktar så gott?"), ("3c", 3.0, "Bullar!"), ("3q", 0.6, "Räcker bullarna?"),
-    ("3r", 0.5, "Ett."), ("3r", 1.3, "Två."), ("3r", 2.1, "Tre."), ("3r", 2.9, "Fyra."), ("3r", 4.2, "Fyra bullar!"), ("3r", 9.7, "Ja! En till var och en!"), ("3r", 11.8, "Och en över!"),
-    ("v1", 1.7, "Vem ska ha den sista bullen?"), ("v2", 1.7, "En liten fågel!"), ("v3", 1.7, "Fågeln har ingen bulle."), ("v3", 4.3, "Fågeln blir lite ledsen."),
-    ("v4", 4.5, "Älgen ger bullen till fågeln."), ("v5", 2.6, "Kritan ritar en plats till fågeln."), ("v5", 6.2, "Tack, kritan!"),
-    ("v6", 3.0, "Fyra bullar. Fyra som fikar."), ("v6", 5.8, "Lika många!"), ("v7", 5.55, "Mums!"),
-    ("s1", 1.0, "En gång till!"), ("s1", 4.0, "Tre tallrikar."), ("s1", 5.6, "Tre muggar."), ("s1", 7.2, "Fyra bullar."), ("s2", 0.4, "Var är det fyra?"), ("s2", 4.8, "Där! Fyra bullar."),
-    ("h1", 0.8, "Hej då, älgen!"), ("h1", 2.6, "Hej då, räven och grisen!"), ("h1", 5.5, "Hej då, lilla fågeln!"),
+/// Malins repliker: (slag, s in i slaget, filen i assets/ljud/roster/algen-dukar-till-fika/). Rörelsen först, repliken 0,4–0,8 s efter.
+/// Räkneorden är röstbankens (rakna-snogubbens-knappar/). `python3 ljudkrock.py` kollar att ingen replik går in i nästa eller hamnar under ett djurljud
+const ROST: &[(&str, f64, &str)] = &[
+    ("a1", 2.2, "01-hej-algen"), ("a2", 3.9, "02-hej-raven-hej-grisen"), ("a3", 2.0, "03-nu-blir-det-fika"), ("a3", 4.0, "04-algen-ska-duka"),
+    ("a4", 0.4, "05-hur-manga-ska-fika"), ("a4", 3.0, "02-ett"), ("a4", 4.0, "03-tva"), ("a4", 5.0, "04-tre"), ("a4", 6.4, "06-tre-djur"),
+    ("1a", 3.3, "07-vad-hamtar-algen"), ("1c", 3.0, "08-tallrikar"), ("1e", 2.8, "09-en-tallrik-till-raven-och-grisen"), ("1q", 0.6, "10-racker-tallrikarna"),
+    ("1r", 0.5, "02-ett"), ("1r", 1.5, "03-tva"), ("1r", 2.9, "11-tva-tallrikar"), ("1r", 7.8, "12-det-racker-inte"),
+    ("1x", 1.4, "13-algen-har-ingen-tallrik"), ("1x", 5.6, "14-algen-glomde-sig-sjalv"),
+    ("1y", 5.3, "15-en-tallrik-till"), ("1z", 3.0, "16-tre-djur-tre-tallrikar"), ("1z", 5.7, "17-lika-manga"),
+    ("2a", 0.6, "18-raven-grisen-och-algen"), ("2a", 3.9, "19-vad-hamtar-algen-nu"), ("2c", 2.4, "20-muggar-pa-hornen"),
+    ("2q", 0.6, "21-racker-muggarna"), ("2r", 0.5, "02-ett"), ("2r", 1.4, "03-tva"), ("2r", 2.3, "04-tre"), ("2r", 3.6, "22-tre-muggar"), ("2r", 9.4, "23-en-till-var-och-en"),
+    ("3a", 1.0, "24-vad-luktar-sa-gott"), ("3c", 3.0, "25-bullar"), ("3q", 0.6, "26-racker-bullarna"),
+    ("3r", 0.5, "02-ett"), ("3r", 1.4, "03-tva"), ("3r", 2.3, "04-tre"), ("3r", 3.2, "05-fyra"), ("3r", 4.5, "27-fyra-bullar"), ("3r", 9.7, "23-en-till-var-och-en"), ("3r", 12.2, "28-och-en-over"),
+    ("v1", 1.7, "29-vem-ska-ha-den-sista-bullen"), ("v2", 1.7, "30-en-liten-fagel"), ("v3", 1.7, "31-fageln-har-ingen-bulle"), ("v3", 4.3, "32-fageln-blir-lite-ledsen"),
+    ("v4", 4.5, "33-algen-ger-bullen-till-fageln"), ("v5", 1.2, "34-kritan-ritar-en-plats"), ("v5", 6.2, "35-tack-kritan"),
+    ("v6", 3.0, "36-fyra-bullar-fyra-som-fikar"), ("v6", 6.1, "17-lika-manga"), ("v7", 5.55, "37-mums"),
+    ("s1", 1.0, "38-en-gang-till"), ("s1", 4.0, "39-tre-tallrikar-tre-muggar-fyra-bullar"), ("s2", 0.4, "40-var-ar-det-fyra"), ("s2", 4.7, "41-dar-fyra-bullar"),
+    ("h1", 0.8, "42-hej-da-algen"), ("h1", 2.6, "43-hej-da-raven-och-grisen"), ("h1", 5.5, "44-hej-da-lilla-fageln"),
 ];
+/// Malins nivå mot bäddens (manuset, Ljudnivån): samma som 2,5 i ljud::las för en monofil
+const ROSTVOL: f32 = 0.74;
+/// räkneordens takt uppifrån i varv 2 och 3 (s mellan orden), och när arkets tre meningar börjar i rad 39 (s in i filen)
+const TAKT: f64 = 0.9;
+const ARKORD: [f64; 3] = [0., 1.30, 2.34];
 /// Ljuden ur ljudbanken (assets/ljud/effekter/): (slag, s, fil, volym, längd i s eller 0 för hela).
 /// Ett djurljud i taget, och aldrig under Malins replik: `python3 ljudkrock.py` skriver ut de ljud som krockar
 const LJUDEN: &[(&str, f64, &str, f32, f64)] = &[
@@ -315,17 +320,17 @@ const LJUDEN: &[(&str, f64, &str, f32, f64)] = &[
     ("v5", 0.6, "krita-ritar/krita-ritar-4", 0.3, 1.6), ("v5", 5.6, "fagel-pip/fagel-pip-3", 0.35, 0.), ("v6", 0.6, "krita-ritar/krita-ritar-1", 0.3, 1.2),
     ("v7", 2.0, "noff-mums/noff-mums-1", 0.3, 0.), ("v7", 9.0, "fagel-pip/fagel-pip-2", 0.3, 0.), ("h1", 4.8, "fagel-pip/fagel-pip-1", 0.3, 0.),
 ];
-/// älgens ljud, som i ABC väska B (fniss, ooh, mmm, bett). `gasp-1` och `gasp-2` i ljudbanken är tysta filer och `fniss-1`–`3` är platshållare:
-/// älgen har inget ljud när den blir förvånad i 1x (Malin säger "Oj!"), och fnisset är `fniss-6` och `fniss-8`
+/// älgens egna stämningsljud (verktyg/algljud.json, 2026-12-28), sju i filmen, aldrig samma fil två gånger. Volymen lägger dem på −24 LUFS efter FX,
+/// ca 2 dB under Malins vanliga nivå (−24 minus filens lufs i algljud.json, delat med FX). Bettet är ljudbankens.
 const ALGEN: &[(&str, f64, &str, f32, f64)] = &[
-    ("a3", 1.0, "ooh/ooh-1", 0.18, 0.9), ("1x", 4.3, "fniss/fniss-6", 0.4, 0.),
-    ("v1", 0.3, "ooh/ooh-2", 0.18, 0.9), ("v4", 1.7, "fniss/fniss-8", 0.4, 0.),
-    ("v7", 1.6, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 4.2, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 4.75, "mmm/mmm-3", 0.6, 0.),
+    ("a3", 0.7, "alg-ooo/alg-ooo-2", 0.28, 0.), ("1a", 1.95, "alg-hmm/alg-hmm-1", 0.22, 0.), ("1x", 4.3, "alg-hihi/alg-hihi-1", 0.26, 0.),
+    ("v1", 0.3, "alg-mums/alg-mums-1", 0.22, 0.), ("v2", 0.85, "alg-oj/alg-oj-2", 0.22, 0.), ("v4", 1.6, "alg-aha/alg-aha-2", 0.26, 0.),
+    ("v7", 1.6, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 4.2, "bett-saftigt/bett-saftigt-1", 0.45, 0.), ("v7", 4.3, "alg-mums/alg-mums-2", 0.15, 0.),
 ];
 /// stegen när någon går eller springer: (slag, från, till, s mellan stegen)
 const STEG: &[(&str, f64, f64, f64)] = &[
     ("a1", 0.3, 1.8, 0.22), ("a2", 0.3, 2.7, 0.24), ("1a", 3.0, 4.2, 0.2), ("1c", 0.4, 2.7, 0.26), ("1y", 0.2, 1.3, 0.2), ("1y", 2.1, 3.9, 0.24),
-    ("2a", 4.5, 5.7, 0.2), ("2c", 0.4, 3.3, 0.35), ("3a", 3.7, 4.9, 0.2), ("3c", 0.4, 2.7, 0.26),
+    ("2a", 3.8, 5.0, 0.2), ("2c", 0.4, 3.3, 0.35), ("3a", 3.7, 4.9, 0.2), ("3c", 0.4, 2.7, 0.26),
 ];
 /// effekterna i LJUDEN är satta mot en svag musik: allt höjs lika mycket, till nivåerna i ABC väska B (musik 0,24, effekter 0,5–0,8)
 const FX: f32 = 1.6;
@@ -370,7 +375,7 @@ enum Bak { Rum([f64; 3]), Bord, Papper }
 /// från sidan: kameran, de tre (None = inte i bild), det som ligger dukat och lagren bakom och framför djuren
 struct Sida<'a> { kam: [f64; 3], fig: [Option<Fig>; 3], lagt: [usize; 3], bulle_w: f64, fat: Option<usize>, plats4: f64, fagel: Option<S<'a>>, fbulle: f64, bak: Vec<S<'a>>, fram: Vec<S<'a>>, skarm: Vec<S<'a>> }
 
-struct Film { r: [Rigg; 3], ljud: Vec<Ljud>, text: Vec<(f64, f64, &'static str)> }
+struct Film { r: [Rigg; 3], ljud: Vec<Ljud> }
 impl Film {
     fn new() -> Self {
         let r = [v2::rigg("raven-rut").expect("rävens rigg"), v2::rigg("grisen-greta").expect("grisens rigg"), Rigg::ella()];
@@ -380,10 +385,9 @@ impl Film {
         for (n, a, b, d) in STEG { let mut u = *a; while u < *b { k += 1; let nr = 1 + k % 4;
             ljud.push(Ljud { namn: format!("steg-{nr}.m4a"), fil: format!("assets/ljud/effekter/steg/steg-{nr}.m4a"), t0: at(n, u) as f32, t1: None, vol: 0.4, fin: 0.01, fut: 0. }); u += d; } }
         ljud.push(Ljud { namn: "musik.m4a".into(), fil: MUSIK.0.into(), t0: 0., t1: Some(langd() as f32), vol: MUSIK.1, fin: 0.5, fut: 2. });
-        // remsan står kvar 0,6 s + 0,07 s per tecken, eller tills nästa replik
-        let start: Vec<f64> = TEXT.iter().map(|(n, s, _)| at(n, *s)).collect();
-        let text = TEXT.iter().enumerate().map(|(i, (_, _, x))| (start[i], (start[i] + 0.6 + 0.07 * x.chars().count() as f64).min(*start.get(i + 1).unwrap_or(&1e9) - 0.05), *x)).collect();
-        Film { r, ljud, text }
+        ljud.extend(ROST.iter().map(|(n, s, fil)| { let mapp = if ["02-ett", "03-tva", "04-tre", "05-fyra"].contains(fil) { "rakna-snogubbens-knappar" } else { "algen-dukar-till-fika" };
+            Ljud { namn: format!("{fil}.m4a"), fil: format!("assets/ljud/roster/{mapp}/{fil}.m4a"), t0: at(n, *s) as f32, t1: None, vol: ROSTVOL, fin: 0.01, fut: 0. } }));
+        Film { r, ljud }
     }
     fn ljudmapp(&self) -> std::path::PathBuf { ljud::ljudmapp(&self.ljud, ROT, "matte125") }
 
@@ -521,9 +525,9 @@ impl Film {
                 for (n, (t0, t1)) in [(3., 4.), (4., 5.), (5., 1e6)].into_iter().enumerate() { sc.skarm.push(marke(t, n as u8 + 1, 190., 175., 230., -5., at("a4", t0), at("a4", t1))); }
             }
             "1a" | "2a" => {   // älgen nickar mot räven, mot grisen (och i 2a mot sig själv), blir klurig och springer ut åt höger
-                let egen = namn == "2a"; let (n1, n2, n3, ut0) = if egen { (0.5, 1.5, 3.0, 4.4) } else { (0.35, 1.35, 99., 2.9) };
+                let egen = namn == "2a"; let (n1, n2, n3, ut0) = if egen { (0.5, 1.36, 2.2, 3.7) } else { (0.35, 1.35, 99., 2.9) };
                 let mut e = sta(Alg, "glad", [0., 0.]);
-                let (k1, k2, k3) = (stund(s, n1 - 0.2, n1 + 0.8, 0.25), stund(s, n2 - 0.2, n2 + 0.8, 0.25), stund(s, n3 - 0.6, n3 + 1., 0.25));
+                let (k1, k2, k3) = (stund(s, n1 - 0.2, n1 + 0.8, 0.25), stund(s, n2 - 0.2, n2 + 0.8, 0.25), stund(s, n3 - 0.3, n3 + 0.8, 0.25));
                 e.f.titt = [-12. * k1 - 8. * k2, 2. * k2 + 12. * k3];
                 for n0 in [n1, n2, n3] { (e.f, e.p) = ra.nicka(&e.f, &e.p, s - n0, 0.6, 1.); }
                 e.f = self.bl(Alg, &e.f, "klurig", stund(s, ut0 - 0.9, ut0, 0.25));
@@ -802,7 +806,7 @@ impl Film {
             let (t0, t1) = (at("2r", 5. + 1.4 * n as f64), at("2r", 5.7 + 1.4 * n as f64)); let g = ut(t, t1, t1 + 0.6);
             let (a, b) = ([o[n] + 82., RY], [o[n] + 108., UY - 112.]);
             if varv == b'2' { let (bild, spets) = streck(&format!("sm{n}"), [a[0] + 8., a[1] - 62.], [b[0], b[1] + 50.], lin(t, t0, t1), t, 1. - g); l.push(bild); if namn == "2r" { drag.push((t0, t1, [a[0] + 8., a[1] - 62.], [b[0], b[1] + 50.], spets)); } }
-            let (p, (dy, sk)) = (mix2(a, b, g), skutt(t, at("2r", 0.5 + 0.8 * n as f64), ORD));
+            let (p, (dy, sk)) = (mix2(a, b, g), skutt(t, at("2r", 0.5 + TAKT * n as f64), ORD));
             l.push(mugg_ovan(p[0], p[1] + dy, mix(52., 46., g) * sk));
         } }
         // bullarna: fyra på fatet i varv 3, tre glider till var sin tallrik och får ett streck till sitt djur; den fjärde blir över
@@ -812,14 +816,14 @@ impl Film {
             for n in 0..4 {
                 let a = [fx - 225. + 150. * n as f64, RY];
                 let (t0, t1) = (at("3r", 5.8 + 1.25 * n as f64), at("3r", 6.4 + 1.25 * n as f64));
-                let (dy, sk) = skutt(t, at("3r", 0.5 + 0.8 * n as f64), ORD);
+                let (dy, sk) = skutt(t, at("3r", 0.5 + TAKT * n as f64), ORD);
                 if n == 3 {
                     if fyra {   // fågelns bulle, och det fjärde strecket
                         let (a, b) = ([o[3], UY - 68.], [o[3], topp]); let (t0, t1) = (at("v6", 0.6), at("v6", 1.8));
                         l.push(bulle_ovan(c, "b3", o[3], UY + 10., 150.));
                         let (bild, spets) = streck("sb3", a, b, lin(t, t0, t1), t, 1.); l.push(bild); drag.push((t0, t1, a, b, spets));
                     } else {
-                        let vk = ut(t, at("3r", 11.2), at("3r", 11.6));
+                        let vk = ut(t, at("3r", 11.7), at("3r", 12.1));
                         l.push(svgr!(<g transform={format!("rotate({:.2} {} {RY})", 7. * vk * (2. * PI * 1.4 * t).sin(), a[0])}>{bulle_ovan(c, "b3", a[0], RY + dy, 150. * sk)}</g>));
                         if vk > 0.5 { l.push(svgr!(<path d={format!("M{} {} q-14 30 0 60 M{} {} q14 30 0 60", a[0] - 100., RY - 30., a[0] + 100., RY - 30.)} fill="none" stroke="#8A6A3A" stroke-width="6" stroke-linecap="round" opacity="0.75" />)); }
                     }
@@ -840,7 +844,7 @@ impl Film {
         else {
             l.push(marke(t, 3, 190., BY, 210., -5., ALLTID.0, 1e6));
             // det vända märket slås upp på första räkneordet och räknar med: 1, 2 (3, 4), ett tal per ord. Varje tal sitter kvar tills nästa har landat ovanpå, det sista sitter kvar
-            let (q, rr, steg, tal): (&str, &str, f64, u8) = match varv { b'1' => ("1q", "1r", 1.0, 2), b'2' => ("2q", "2r", 0.8, 3), _ => ("3q", "3r", 0.8, 4) };
+            let (q, rr, steg, tal): (&str, &str, f64, u8) = match varv { b'1' => ("1q", "1r", 1.0, 2), b'2' => ("2q", "2r", TAKT, 3), _ => ("3q", "3r", TAKT, 4) };
             l.push(fraga(t, 190., UY, 210., at(q, 0.3), at(rr, 0.5)));
             for n in 1..=tal { l.push(marke(t, n, 190., UY, 210., 4., at(rr, 0.5 + steg * (n - 1) as f64), if n < tal { at(rr, 0.8 + steg * n as f64) } else if varv == b'1' { at("1z", 2.3) } else { 1e6 })); }
             if varv == b'1' { l.push(marke(t, 3, 190., UY, 210., 4., at("1z", 2.5), 1e6)); }
@@ -855,7 +859,7 @@ impl Film {
     fn arket<'a>(&self, c: C<'_, 'a, '_>, t: f64) -> (Bak, Vec<S<'a>>, Vec<S<'a>>) {
         let mut l: Vec<S<'a>> = vec![];
         for (n, x) in [410., 960., 1510.].into_iter().enumerate() {
-            let (t0, ord) = (at("s1", 2. + 0.6 * n as f64), at("s1", 4. + 1.6 * n as f64));
+            let (t0, ord) = (at("s1", 2. + 0.6 * n as f64), at("s1", 4. + ARKORD[n]));
             let (mut dy, mut sk) = skutt(t, ord, 1.);
             if n == 2 { for h in [4.4, 4.95] { let (a, b) = skutt(t, at("s2", h), 1.); dy += a; sk *= b; } }
             let inne = ut(t, t0 + 0.1, t0 + 0.35);
@@ -897,14 +901,9 @@ impl Video for Film {
         // arket glider ner över fikat de första 0,8 s
         let lager = if namn == "s1" && s < 0.8 { svgr!(<g>{rita(bild("v7", SLAG[ix("v7")].1, t))}<g transform={format!("translate(0 {:.1})", -1080. * (1. - ut(s, 0., 0.8)))}>{rita(bild(namn, s, t))}</g></g>) } else { rita(bild(namn, s, t)) };
         let textur = ctx.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />));
-        // textremsan (Malins replik) och slagets namn med tiden, för granskningen
-        let remsa = self.text.iter().find(|(a, b, _)| t >= *a && t < *b).map(|(_, _, x)| { let w = x.chars().count() as f64 * 23. + 90.;
-            svgr!(<g><rect x={960. - w / 2.} y="988" width={w} height="72" rx="36" fill="#fff" opacity="0.94" /><text x="960" y="1038" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="42" fill="#4A2F1D">{*x}</text></g>) });
-        let skylt = format!("{namn}  {}:{:02}", t as usize / 60, t as usize % 60);
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             <defs><filter id="rugg" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="5000"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" /><feDisplacementMap in="SourceGraphic" scale="4" /></filter></defs>
-            <rect width="1920" height="1080" fill="#FAF8F2" />{lager}{textur}{remsa}
-            <rect x="1716" y="24" width="180" height="50" rx="25" fill="#4A2F1D" opacity="0.5" /><text x="1806" y="60" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="30" fill="#fff">{skylt}</text>
+            <rect width="1920" height="1080" fill="#FAF8F2" />{lager}{textur}
         </svg>)
     }
 }

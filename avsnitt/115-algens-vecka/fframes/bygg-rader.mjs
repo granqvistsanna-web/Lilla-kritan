@@ -57,7 +57,7 @@ for (const [a, b, k, ut_, ss] of [[0, tid('28') + RADIO_PA, 1, 0.3, 0], [tid('31
 for (const [a, b, k, ut_] of [[tid('28') + RADIO_PA, tid('30m'), 1, 0.6], [tid('30m'), tid('31'), 0.45, 0.8]])
   LJUD.push({ fil: RADIO, t: a, ss: +(a - tid('28') - RADIO_PA).toFixed(3), langd: +(b - a + (ut_ === 0.6 ? 0.6 : 0)).toFixed(3), vol: +(RADIOVOL * k / 0.4).toFixed(3), fadeIn: k === 1 ? 0.05 : 0.6, fade: ut_ });
 // effekternas förstärkning: toppen till −6 dBFS, som i 109
-const TOPP = {}; for (const m of ['steg', 'landa-mjuk', 'hopp-mjuk', 'pop', 'glimt', 'krita-ritar', 'pensel', 'brum-glad', 'brum-fniss', 'brum-gullig', 'kanin-gullig', 'ba-gullig', 'sand', 'grav', 'mums', 'bett-mjukt', 'prassel-tyg', 'plask', 'badanka-pip', 'skaka-vatten', 'gaspning', 'lagga-sig', 'lampa-klick'])
+const TOPP = {}; for (const m of ['steg', 'landa-mjuk', 'hopp-mjuk', 'pop', 'glimt', 'krita-ritar', 'pensel', 'brum-glad', 'brum-fniss', 'brum-gullig', 'kanin-gullig', 'ba-gullig', 'sand', 'grav', 'mums', 'bett-mjukt', 'prassel-tyg', 'plask', 'badanka-pip', 'skaka-vatten', 'gaspning', 'lagga-sig', 'lampa-klick', 'alg-hmm', 'alg-hihi', 'alg-suck'])
   if (existsSync(`${ROT}${EFF}${m}`)) for (const f of readdirSync(`${ROT}${EFF}${m}`)) if (f.endsWith('.m4a')) TOPP[`${m}/${f.slice(0, -4)}`] = f;
 await Promise.all(Object.keys(TOPP).map(async k => { const { stderr } = spawnSync('ffmpeg', ['-hide_banner', '-i', `${ROT}${EFF}${k}.m4a`, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' }); TOPP[k] = +(10 ** ((-6 - parseFloat(/max_volume: ([-0-9.]+)/.exec(stderr)[1])) / 20)).toFixed(4); }));
 writeFileSync(HAR + 'src/rader.json', JSON.stringify({ LANGD, RADER: ut, LJUD, TOPP }, null, 1));

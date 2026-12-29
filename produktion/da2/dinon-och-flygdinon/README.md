@@ -2,6 +2,14 @@
 
 Rosa dinon hittar ett bo med tre ägg. Ett hoppar ur när en jättedino går förbi, och rosa dinon blir själv ett bo åt det tills äggens mamma, en stor flygödla, kommer hem. Till sist kläcks ägget. Handlingen, replikerna och Sannas ord står i [`manus.md`](manus.md).
 
+**Läget natten 28–29/12: tre av Sannas fem anteckningar på filmen med röst är gjorda i bilden.** `dinon-och-flygdinon-grov.mp4`, 3:18 med introt, samma 28 inspelade repliker. Hela listan med hennes ord står i [`manus.md`](manus.md).
+
+- **Ny öppning (0:07):** scen 1 börjar i en närmare bild (`GA`) där rosa dinon går på ängen, hör ett pip (`p1`), stannar och lyssnar, hör ett till (`p2`) och går vidare; klippet till helbilden med boet ligger mitt i ett steg (`kl2`). Rattar: `gp1`, `gkl`, `gz0`, `gz1`, `gy`, `gz`, `gh`.
+- **Rosas fötter vid boet (2:41):** `rosaP` har fått `upp` (meter): kroppen och fötternas mål lyfts lika mycket. `UPPV` (ratten `ru`, 0,09) används i alla bilder där hon står uppe vid boet, eftersom kullens målade kant ligger högre än marken i 3D. Det lilla hoppet när marken skakar lyfter nu fötterna med kroppen (`gaRosa` har fått `lyft`); förr hoppades `gaRosa` över i hoppet, så att benen släppte till viloställningen. Det gäller hela filmen.
+- **Skaltoppen (3:06):** `hatt(t, rz)` ersätter `hattPa` i de två sista scenerna. Ungen ruskar på huvudet (`rusk`), och vid `HATT_AV` flyger toppen av och landar vid bokanten (`HAV`, rattarna `haz`, `hay`, `har`; `hsk` är hur länge ungen ruskar före hoppet).
+- **Väntar på Sannas ja:** *rosa dinon* i stället för *Rosa* (1:05) och arten vid 1:25. Förslagen med antal tecken står i `manus.md`, inget är inspelat och `rost.txt` är orörd.
+- Förra filmen: `aldre/dinon-och-flygdinon-grov-rost-1.mp4`, koden före: `aldre/film-8-fore-sannas-fem-punkter.js`.
+
 **Läget 28/12 kväll: Malins röst är inspelad och ligger i grovfilmen.** `dinon-och-flygdinon-grov.mp4`, 3:12 med introt (14 s kortare än utan röst, replikerna blev kortare än uppskattat). En tagning, 1 187 tecken av de 2 000, inga omtagningar; filerna i `rost/`, uppmätta längder i `rost-langd.json`. Räkneorden i `film.js` (`ord`) ligger på de uppmätta tiderna, och äggets pip kommer efter ordet. −15,3 LUFS (Dinoland 1: −14,8). Vad som är kontrollerat och vad Sanna bör lyssna på står överst i [`efter-inspelningen.md`](efter-inspelningen.md). Filmen utan röst ligger i `aldre/dinon-och-flygdinon-grov-utan-rost.mp4`, koden före i `aldre/film-7-fore-malins-rost.js`. Väntar på Sannas ja; sedan byggs den riktiga filmen i fframes.
 
 **Läget 28/12 på dagen: Sannas fyra anteckningar på grovfilmen från 27/12.** Ny grovfilm `dinon-och-flygdinon-grov.mp4`, 3:26 med introt, utan röst. Samma 28 repliker. Den kommenterade filmen är `dinon-och-flygdinon-fotter.mp4`, koden till den `aldre/film-6-fore-sannas-fyra-punkter.js`.

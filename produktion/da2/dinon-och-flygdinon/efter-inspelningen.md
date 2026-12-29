@@ -12,6 +12,8 @@
 > - Den gamla grovfilmen utan röst: `aldre/dinon-och-flygdinon-grov-utan-rost.mp4`.
 > - **Nästa steg:** Sannas ja till den här versionen. Sedan byggs den riktiga filmen i fframes med Dinolands intro och eget prenumerera-kort.
 
+> **Natten 28–29/12:** Sannas fem anteckningar på den här filmen. Tre är gjorda i bilden (ny öppning, Rosas fötter vid boet, skaltoppen), filmen är 3:18 och ligger på kortet. Två kräver nya repliker och väntar på hennes ja: förslagen står i `manus.md`. Filmtiderna ovan gäller filmen från kl. 18.30: allt ligger nu 5,3 s senare, och slutet ytterligare 0,6 s.
+
 Det som står nedanför är stegen som de skrevs före inspelningen.
 
 > **Raderna är ändrade 27/12 och godkända av Sanna.** Tre nya: `d01-ser-inget`, `d02-visar-vagen`, `d03-titta-ut`, i Sannas egna ord 27/12: *"ja, alla tre replikerna är godkända"*. `c12` och `c13` är bara flyttade, till direkt efter `c02`. `rost.txt` har nu 28 rader, 1 187 tecken i en tagning. Taket är fortfarande 2 000 tecken med omtagningar: ta bara om enstaka rader. Inspelningen 28/12 är fri att göra.
