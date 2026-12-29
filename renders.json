@@ -1,14 +1,6 @@
 {
- "at": 1798521041,
+ "at": 1798521440,
  "jobb": [
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-de.mp4",
-   "vad": "render",
-   "koad": 1798509645,
-   "start": 1798509645,
-   "slut": 1798510877,
-   "kod": 0
-  },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-pl.mp4",
    "vad": "render",
@@ -85,7 +77,9 @@
    "text": "avsnitt/104-bussen-till-savannen",
    "vad": "render",
    "koad": 1798520679,
-   "start": 1798520679
+   "start": 1798520679,
+   "slut": 1798521440,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
