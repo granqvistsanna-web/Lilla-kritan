@@ -27024,5 +27024,13 @@
   "file": "avsnitt/093-god-natt-bondgarden-i-boken/shorts/02-grisen-som-en-boll-staende.mp4",
   "status": "granska",
   "name": "Short 093-2: Grisen sover som en boll"
+ },
+ "short-098-2-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-098-2-staende-1229-1803.mp4",
+  "duration": 19.9,
+  "rendered": "2026-12-29 18:03 (ny, stående helskärm med närbild på äpplet, 20 s)",
+  "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/02-var-ar-applet-staende.mp4",
+  "status": "granska",
+  "name": "Short 098-2: Var är äpplet?"
  }
 }
