@@ -27096,5 +27096,13 @@
   "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/02-ett-fro-vaknar-staende.mp4",
   "status": "granska",
   "name": "Short 068-2: Ett frö vaknar"
+ },
+ "short-069-3-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-069-3-staende-1229-1910.mp4",
+  "duration": 19.9,
+  "rendered": "2026-12-29 19:10 (ny, stående helskärm, 20 s)",
+  "file": "avsnitt/069-raven-och-applena-i-boken/shorts/03-vad-ritar-kritan-staende.mp4",
+  "status": "granska",
+  "name": "Short 069-3: Vad ritar kritan"
  }
 }
