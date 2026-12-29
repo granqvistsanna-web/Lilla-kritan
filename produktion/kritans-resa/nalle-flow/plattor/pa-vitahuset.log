@@ -2,15 +2,15 @@ stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
 rendering 1023 frames
-frames 103/1023 (10%) 2.1s
-frames 205/1023 (20%) 2.9s
-frames 307/1023 (30%) 3.7s
-frames 410/1023 (40%) 4.7s
-frames 512/1023 (50%) 5.7s
-frames 614/1023 (60%) 6.4s
-frames 717/1023 (70%) 6.9s
-frames 819/1023 (80%) 7.5s
-frames 921/1023 (90%) 8.5s
-frames 1023/1023 (100%) 9.7s
-wrote film/washington-vitahuset-snabb.mp4 in 10.6s
-film/washington-vitahuset-snabb.mp4 frames 0..1023 (0.00s..34.10s) 960x540 in 10.6s
+frames 103/1023 (10%) 3.6s
+frames 205/1023 (20%) 4.9s
+frames 307/1023 (30%) 6.5s
+frames 410/1023 (40%) 8.1s
+frames 512/1023 (50%) 10.0s
+frames 614/1023 (60%) 15.0s
+frames 717/1023 (70%) 17.7s
+frames 819/1023 (80%) 20.0s
+frames 921/1023 (90%) 23.8s
+frames 1023/1023 (100%) 30.1s
+wrote film/washington-vitahuset.mp4 in 40.8s
+film/washington-vitahuset.mp4 frames 0..1023 (0.00s..34.10s) 1920x1080 in 40.8s

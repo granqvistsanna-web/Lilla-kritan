@@ -24,6 +24,15 @@ SHORTS = {
     '073': [(1, 'var-ar-manen', 7.5, 38.4), (2, 'hopp-hopp-blink', 69.9, 97.2),
             (3, 'vems-spar-ar-det', 116.6, 157.5), (4, 'ett-tacke', 190.9, 222.3)],
     # Bondgården i boken 075–080 (bilderböcker), 2026-12-17. 075–077 fick sin .sv.srt ur röstfilerna (korrelerade mot filmens ljud), 078 och 080 hade en.
+    # årstidsböckerna (2026-12-29): bara stående, sikten i scenen
+    '062': [(1, 'glass-pa-nasan', 71.1, 91.8), (2, 'ett-sandslott', 186.5, 207.3)],
+    '063': [(1, 'en-varm-halsduk', 59.4, 92.6), (2, 'hopp-plask', 242.2, 267.7)],
+    '065': [(1, 'aggen-ror-sig', 198.6, 225.5), (2, 'fjarilen-pa-huvudet', 167.95, 188.2)],
+    '072': [(1, 'kaninen-halkar', 24.1, 45.0), (2, 'rakt-in-i-snon', 76.3, 94.2), (3, 'sma-skridskor', 120.6, 150.1)],
+    '067': [(1, 'blas-upp-badbollen', 55.9, 88.2), (2, 'vem-kommer-i-vassen', 101.3, 125.6), (3, 'smultron-pa-stra', 196.3, 222.9)],   # bara stående, sikten i scenen
+    '068': [(1, 'kritan-ritar-regn', 102.4, 125.2), (2, 'ett-fro-vaknar', 126.7, 143.2), (3, 'vem-graver', 212.6, 248.3)],   # bara stående, sikten i scenen
+    # 069 (2026-12-29): bara stående, sikten i scenen
+    '069': [(1, 'applet-pa-huvudet', 69.3, 90.05), (2, 'lovhogen-snarkar', 101.0, 135.4), (3, 'vad-ritar-kritan', 154.3, 174.2)],
     '075': [(1, 'en-rod-lada', 6.5, 30.0), (2, 'vem-sager-mu', 69.64, 91.08), (3, 'vem-sager-noff', 111.93, 133.4)],
     '076': [(1, 'tre-kattungar', 91.68, 126.7), (2, 'vad-ska-hunden-leka-med', 167.1, 193.35)],
     '077': [(1, 'skalen-ar-tom', 23.95, 61.6), (2, 'kon-vill-ata-forst', 73.28, 110.3)],
@@ -31,6 +40,9 @@ SHORTS = {
     '080': [(1, 'vattna-vattna', 23.7, 62.3), (2, 'en-bla-och-en-rod-fagel', 64.3, 102.0)],
     # 090 bara i helskärm (--staende boken), 2026-12-25; .sv.srt ur rader.json, korrelerad mot filmens ljud.
     '090': [(1, 'asnan-ater-det-gamla-hoet', 70.1, 92.4)],
+    # 093 (--staende garden) och 098 (--staende hagen) bara i helskärm, 2026-12-29; .sv.srt ur rader.json. Kvällsshorts ur 093 börjar när kameran är framme hos djuret.
+    '093': [(1, 'god-natt-kon', 42.9, 66.8), (2, 'grisen-som-en-boll', 69.2, 89.6), (3, 'under-honans-vinge', 120.9, 146.8)],
+    '098': [(1, 'dra-dra-loss', 56.0, 79.15), (2, 'var-ar-applet', 79.18, 99.05), (3, 'vem-puffar', 16.6, 46.6)],
     # Kritans musik 081–089 (musikvideor), 2026-12-17: en short per sång, vers + refräng (klippt på radens början/slut). .sv.srt = sångtexten, tider ur takt.mjs.
     '081': [(1, 'refrangen', 10.2, 48.8)],
     '082': [(1, 'refrangen', 12.2, 38.9)],
@@ -54,7 +66,7 @@ STAENDE = sys.argv.pop(sys.argv.index('--staende') + 1) if '--staende' in sys.ar
 if STAENDE: sys.argv.remove('--staende')
 avs = sys.argv[1]
 mapp = next(AVS.glob(f'{avs}-*'))
-film = mapp / f'film/avsnitt-{avs}.mp4'
+film = mapp / f"film/avsnitt-{avs}{'-qa' if avs in ('093', '098') else ''}.mp4"   # 093 och 098: den rättade filmen som ska upp
 srt = (mapp / f'film/avsnitt-{avs}.sv.srt').read_text().replace('\r', '')
 rader = [(tid(m[2]), tid(m[3]), m[4].strip()) for m in re.finditer(r'(\d+)\n(\S+) --> (\S+)\n(.+?)(?:\n\n|\Z)', srt, re.S)]
 (mapp / 'shorts').mkdir(exist_ok=True)

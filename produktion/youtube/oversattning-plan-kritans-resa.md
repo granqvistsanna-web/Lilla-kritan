@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 104 Savannen | schemalagd | schemalagd 14/1 | klar | klar |
 | 106 Nordpolen | schemalagd | **väntar på Sannas granskning** | klar | klar |
-| 107 Djungeln | schemalagd 26/1 | saknas | saknas | saknas |
+| 107 Djungeln | schemalagd 26/1 | granska (29/12) | färdig, extrakontrollerad (29/12) | färdig, extrakontrollerad (29/12) |
 | 108 Bondgården | schemalagd 30/1, rättad film klar | saknas | saknas | saknas |
 | 128 Berlin | godkänd 29/12 | saknas | saknas | saknas |
 | 130 Washington | godkänd 29/12 | saknas | saknas | saknas |

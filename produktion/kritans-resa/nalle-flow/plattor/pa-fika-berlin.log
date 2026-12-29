@@ -6,15 +6,15 @@ stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 245/2448 (10%) 3.9s
-frames 490/2448 (20%) 7.6s
-frames 735/2448 (30%) 12.0s
-frames 980/2448 (40%) 16.3s
-frames 1224/2448 (50%) 20.6s
-frames 1469/2448 (60%) 24.8s
-frames 1714/2448 (70%) 29.1s
-frames 1959/2448 (80%) 33.3s
-frames 2204/2448 (90%) 37.1s
-frames 2448/2448 (100%) 40.2s
-wrote film/berlin-fika-berlin-snabb.mp4 in 40.8s
-film/berlin-fika-berlin-snabb.mp4 frames 0..2448 (0.00s..81.60s) 960x540 in 40.8s
+frames 245/2448 (10%) 11.5s
+frames 490/2448 (20%) 23.4s
+frames 735/2448 (30%) 30.6s
+frames 980/2448 (40%) 41.3s
+frames 1224/2448 (50%) 49.1s
+frames 1469/2448 (60%) 54.4s
+frames 1714/2448 (70%) 62.1s
+frames 1959/2448 (80%) 66.9s
+frames 2204/2448 (90%) 75.7s
+frames 2448/2448 (100%) 83.7s
+wrote film/berlin-fika-berlin.mp4 in 91.2s
+film/berlin-fika-berlin.mp4 frames 0..2448 (0.00s..81.60s) 1920x1080 in 91.3s

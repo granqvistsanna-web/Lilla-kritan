@@ -11,7 +11,7 @@ Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm
 
 - **Senare samma dag, *"flytta palmen i Brasilia så katedralen syns"*:** den högra palmen vid sjön är borttagen. Överallt vid vägen hade den korsat katedralen under åkningen, utom vid savannträdet, där de två träden trasslade ihop sig.
 
-Bara delen `slut-brasilia` är omrenderad. Repliker, ljud och tider är orörda. Ingen ny Flow-bild.
+Bara delen `slut-brasilia` är omrenderad. Repliker och tider är orörda. Musiken är 4 dB lägre, som i hela Kritans resa (*"lower music"*, `MUSIK` i `ljud/bygg-gard.py`). Ingen ny Flow-bild.
 
 ## LÄGE 2026-12-29, natten
 

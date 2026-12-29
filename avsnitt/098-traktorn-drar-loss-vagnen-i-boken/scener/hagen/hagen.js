@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { engelska } from '/verktyg/en-tid.mjs';
-import { $, k01, lerp, mjuk, bump, v3, rader, scenen, bild, urklipp, djup, figurKort, renaOgon, djupskarpa, starta, VB } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, v3, rader, scenen, bild, urklipp, djup, figurKort, renaOgon, djupskarpa, starta, VB, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { byggVarlden } from '../../storyboard/varlden.js';
 import * as RM from '../../storyboard/rader.mjs';
 import { VAGN, HAST as HASTP, HASTSIDA, TRAK, TRAKIN, PUFF } from '../../storyboard/platser.mjs';
@@ -258,6 +258,16 @@ function kameran(i, o) {
   if (i && !r.klipp) { const u = mjuk(o / (r.glid ?? 1.3)); if (u < 1) { const f = vy(i - 1, 1); f.p.lerpVectors(f.m, f.p, f.d); till.p.lerpVectors(f.p, till.p, u); till.m.lerpVectors(f.m, till.m, u); till.f = lerp(f.f, till.f, u); } }
   return till;
 }
+// shortsen i helskärm (bara ?short): [filmtid, x, bak, upp] som sikte i uppslag.js (scenen har egen kamera). x = andel av 16:9-bildens bredd som står mitt i bilden,
+// bak × längre bort (bilden visar 0,316 × bak av bredden), upp = andel av höjden uppåt. Klippen: avsnitt/gor-shorts-ur-srt.py
+const SIKTE = [[16.5,0.48,1.8,-0.06], [21.52,0.48,1.8,-0.06], [22.8,0.47,2.35,-0.1], [28.99,0.47,2.35,-0.1], [30.3,0.23,1.15,0], [38.9,0.23,1.15,0], [40.2,0.57,1.85,-0.08], [43.13,0.57,1.85,-0.08], [44.4,0.57,1.55,-0.02], [46.65,0.57,1.55,-0.02],
+  [55.9,0.68,1.7,0], [57.2,0.62,1.55,0], [60.2,0.62,1.55,0], [61.4,0.32,1.5,0], [63.2,0.32,1.5,0], [64.4,0.62,1.55,0], [65.9,0.62,1.55,0], [67,0.33,1.6,0], [69.9,0.36,1.7,0], [71.0,0.58,2,-0.04], [72.0,0.5,1.35,0.02], [76.1,0.5,1.35,0.02], [77.4,0.44,2.5,-0.12], [79.16,0.44,2.5,-0.12],
+  [79.17,0.68,2.2,-0.1], [79.8,0.68,2.2,-0.1], [81.1,0.42,2.05,-0.1], [83.92,0.42,2.05,-0.1], [85.2,0.46,2.2,-0.1], [89.2,0.465,2.2,-0.1], [90.3,0.355,1.0,0.22], [91.7,0.355,1.0,0.22], [93.2,0.33,1.65,-0.08], [94.2,0.33,1.65,-0.08], [96,0.76,1.65,-0.08], [99.07,0.76,1.65,-0.08]];
+function sikta(t, k) {
+  const i = Math.max(0, SIKTE.findLastIndex(r => r[0] <= t)), a = SIKTE[i], b = SIKTE[i + 1] ?? a, e = b[0] - a[0] < 0.02 ? 0 : mjuk((t - a[0]) / (b[0] - a[0])), [, x, bak, upp] = a.map((v, j) => lerp(v, b[j], e));
+  const h = Math.tan(k.f * GR / 2), dir = cam.getWorldDirection(v3()), d = k.m.clone().sub(cam.position).dot(dir), ax = n => v3().setFromMatrixColumn(cam.matrixWorld, n);
+  cam.position.addScaledVector(ax(0), (x - 0.5) * 2 * d * h * 16 / 9).addScaledVector(dir, d * (1 - bak)).addScaledVector(ax(1), -upp * 2 * d * bak * h);
+}
 const BANA = FIA.map(b => b.map(([id, o, ...p]) => [S(id) + o, ...p]));
 function fiaVid(t) { for (const b of BANA) if (t >= b[0][0] && t < b.at(-1)[0]) { const i = b.findLastIndex(p => p[0] <= t), u = (t - b[i][0]) / (b[i + 1][0] - b[i][0]), q = n => b[Math.max(0, Math.min(b.length - 1, i + n))];
   return [1, 2, 3, 4, 5].map(k => { const [a, c, d, e] = [-1, 0, 1, 2].map(n => q(n)[k]); return k > 3 ? lerp(c, d, u) : 0.5 * (2 * c + (d - a) * u + (2 * a - 5 * c + 4 * d - e) * u * u + (3 * c - a - 3 * d + e) * u ** 3); }); } return null; }
@@ -333,7 +343,7 @@ async function bildruta(t) {
   for (; n < PUFFAR.length; n++) PUFFAR[n].visible = false;
   // Fia, kameran, kaninens bild, skärpan, kritringen
   const fa = fiaVid(t), fb = fa && (fiaVid(t + 0.08) || fa); O.fia(t, fa && v3(...fa), fb && v3(...fb), fa?.[3], fa?.[4]);
-  const k = kameran(i, o); cam.position.copy(k.p); cam.fov = k.f; cam.updateProjectionMatrix(); cam.lookAt(k.m); scen.updateMatrixWorld(true);
+  const k = kameran(i, o); cam.position.copy(k.p); cam.fov = k.f; cam.updateProjectionMatrix(); cam.lookAt(k.m); if (SHORT) { cam.updateMatrixWorld(true); sikta(t, k); } scen.updateMatrixWorld(true);
   for (const m of [...PUFFAR, ...STANK.map(s => s.m), ...TLERA.map(l => l.f), KLICK, RUND, TRILL]) m.quaternion.copy(cam.quaternion);
   TRILL.rotateZ(TRILL.userData.rz);
   if (KAN.visible) await FIG.textur(t);

@@ -33,6 +33,10 @@ Granskarens omdöme: svagaste skämtet utan ljud är näsduken som täcke (`2x`)
 - N vaknar i `1y` först när Malin har sagt klart, och glipan i `f2` stängs efter *"nappen"*.
 - Uppräkningarna i `f1` och `h1` följer motorns takt, 1,2 s per ord, så pausen är under 0,6 s.
 
+## Sannas not 29/12, "arm goes through item" (1:31)
+
+Näsduken hölls mitt på tyget, så motorns kopia av armen tonades ut ovanpå den och armen såg ut att gå igenom. Greppet i `sak()` ligger nu i kanten på näsduken, noshörningen och ficklampan, och en aning längre ut på nappen. Nudelskålen var redan rätt. `hand` och `slapp` är omräknade efter greppen. Näsduken byter inte längre storlek med ett ryck när den släpps och fångas i `2x`. Alla grepp sedda i täta rutor i den färdiga filmen.
+
 ## Inte kontrollerat
 
 Ingen människa har lyssnat på rösten eller ljuden. Whisper har hört alla 70 repliker i den färdiga filmen. Rörelsen är bedömd ur bildark, och filmen är bara renderad i 960x540. Slutet är inte jämfört med K:s film bild för bild.

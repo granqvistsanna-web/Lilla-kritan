@@ -1,0 +1,16 @@
+1
+00:00:00,230 --> 00:00:02,930
+Titta! Kaninen åker skridskor!
+
+2
+00:00:04,230 --> 00:00:06,220
+Oj, oj, det går fort!
+
+3
+00:00:08,420 --> 00:00:10,790
+Oj! Rakt in i snön!
+
+4
+00:00:12,490 --> 00:00:15,490
+Ha ha! Kaninen har snö på öronen.
+

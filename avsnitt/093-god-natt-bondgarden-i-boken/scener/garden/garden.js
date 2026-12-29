@@ -7,7 +7,7 @@
 //   node avsnitt/093-god-natt-bondgarden-i-boken/scener/render.mjs avsnitt/093-god-natt-bondgarden-i-boken/scener/garden 3 12 40
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, ruta, urklipp, djup, mat, kortmotor, kritan, djupskarpa, kamera, starta } from '/produktion/three-rum/popupbok/uppslag.js';
+import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, ruta, urklipp, djup, mat, kortmotor, kritan, djupskarpa, kamera, starta, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { djuret } from './djuren.js';
 
@@ -84,6 +84,8 @@ const LADH = 1.65, LADZ = -1.15, SAKER = [
   ['stack', 0.62, -0.5, -0.8], ['lada', LADH, X.lada, LADZ], ['solros', 0.6, 2.08, -0.95, 2],
   ['trag', 0.17, 2.28, -0.22], ['staket', 0.32, 2.72, -0.74], ['staket', 0.32, 3.28, -0.75], ['hons', 0.7, 3.95, -0.85], ['t2', 1.3, 4.85, -1.0, 1], ['t3', 1.15, -6.0, -1.2, 1], ['t1', 1.2, 5.9, -1.1, 1],
   ['tuva', 0.07, -3.9, 0.62, 2], ['tuva', 0.06, -1.1, 0.5, 2], ['tuva', 0.07, 1.5, 0.35, 2], ['tuva', 0.06, 3.3, 0.5, 2],
+  // bara ?short: glesa gula blommor och tuvor i förgrunden, så att nedre delen av den stående bilden inte är tomt gräs
+  ...(SHORT ? Array.from({ length: 13 }, (_, i) => [i % 3 === 1 ? 'tuva' : 'vit', i % 3 === 1 ? 0.07 : 0.13, -1.7 + 0.52 * i, [0.85, 1.15, 1.45][i % 3], 2]) : []),
 ].map(([n, h, x, z, vaj], i) => ({ ...kort(B[n], h, x, z, { y: SIDA - 0.012 * h }), vajar: vaj === 1 ? 0.008 : vaj ? 0.03 : 0, fas: i * 1.7 }));
 // halmen: tussar framför och bakom där kon, lammet och grisen lägger sig
 // en sammanhängande bädd: tätt lagda tussar nedsänkta i gräset, så att bara topparna syns (lösa tussar såg ut som bollar)
@@ -257,7 +259,11 @@ const halv = (x, d = 1.75, y = 0.3) => () => [v3(x, y + 0.2, d), v3(x, y, 0), 32
 const VY = { titel: () => [v3(-0.2, 2.3, 2.4), v3(-0.2, 2.8, -3.9), 32], hel: () => [v3(-0.08, 1.2, 6.5), v3(-0.08, 1.32, -0.6), 34], alla: () => [v3(0.4, 1.2, 7.6), v3(0.4, 1.32, -0.6), 34], himlen: () => [v3(0, 2.35, 2.2), v3(0, 3.02, -3.9), 32],
   trakt: () => [v3(-2.95, 0.62, 2.1), v3(-2.95, 0.5, -0.3), 32], traktnara: () => [v3(-2.6, 0.5, 1.35), v3(-2.73, 0.42, -0.3), 32], ko: halv(X.ko, 1.75, 0.33), konara: nara(X.ko - 0.1, 0.4, 1.15), gris: halv(X.gris - 0.11, 1.65), grisnara: nara(X.gris - 0.02, 0.27, 1.1), lamm: halv(X.lamm + 0.06, 1.65), lammnara: nara(X.lamm + 0.06, 0.4, 1.05), hona: halv(X.hona + 0.12, 1.6, 0.26), honanara: nara(X.hona + 0.26, 0.24, 1.25), honasover: nara(X.hona - 0.02, 0.2, 0.95),
   par: halv(-0.58, 1.75, 0.3), lyktan: halv(-1.09, 2.5, 0.42), parnara: () => [v3(-0.6, 0.42, 1.3), v3(-0.6, 0.27, 0), 32], lada: () => [v3(0.94, 1.1, 4.3), v3(0.94, 1.28, LADZ), 34] };   // alla: som hel, men med hönan och kycklingarna (stjärnorna 5–8 är deras). lada: kon, lammet och grisen hela, stjärnorna i bild
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara/.test(n) ? 0.006 : /ko|gris|lamm|par/.test(n) ? 0.005 : 0.0025 });
+// shortsen i helskärm (bara ?short): vad som står mitt i den stående bilden, se sikte i uppslag.js. Klippen: avsnitt/gor-shorts-ur-srt.py
+const SIKTE = [[42.9,0.535,1.7,-0.06], [46.2,0.535,1.7,-0.06], [47.4,0.47,1.35,0.02], [51.55,0.47,1.35,0.02], [52.65,0.535,1.7,-0.06], [54.6,0.535,1.7,-0.06], [55.8,0.57,1.9,-0.06], [60.5,0.57,1.9,-0.06], [62.5,0.535,1.7,-0.06], [63.7,0.47,1.35,0.02], [66.84,0.47,1.35,0.02],
+  [69.2,0.61,1.75,-0.06], [72.95,0.61,1.75,-0.06], [74.15,0.495,1.58,-0.04], [77.47,0.495,1.58,-0.04], [78.47,0.65,1.9,-0.06], [83,0.65,1.9,-0.06], [85.1,0.6,1.75,-0.06], [86.2,0.495,1.58,-0.04], [89.61,0.495,1.58,-0.04],
+  [120.9,0.59,2.1,-0.1], [124.81,0.59,2.1,-0.1], [125.91,0.52,2.6,-0.1], [129.11,0.52,2.6,-0.1], [130.31,0.58,2.05,-0.1], [131.5,0.58,2.05,-0.1], [133.2,0.54,1.75,-0.06], [134.3,0.54,1.75,-0.06], [135.4,0.6,1.95,-0.08], [141,0.6,1.95,-0.08], [143.1,0.55,1.65,-0.04], [144.3,0.53,1.5,-0.02], [146.8,0.53,1.5,-0.02]];
+const KAM = kamera(cam, VY, { fovGlid: true, sikte: SIKTE, blur: n => /nara/.test(n) ? 0.006 : /ko|gris|lamm|par/.test(n) ? 0.005 : 0.0025 });
 KAM.vy(0, 'titel');
 for (const [id, o, d, n] of [['02', -0.3, 2.6, 'hel'], ['05', 0, 2.4, 'trakt'], ['07', 0.9, 1.4, 'traktnara'], ['09', 0.1, 1.4, 'trakt'], ['10', 0, 2.4, 'ko'], ['11', -0.5, 1.2, 'konara'], ['12', -0.4, 1.1, 'ko'], ['13v', -0.1, 1.2, 'konara'],
   ['14', 0, 2.5, 'gris'], ['15', 0.1, 1.2, 'grisnara'], ['16a', -0.9, 1.0, 'gris'], ['16v', -0.1, 1.1, 'grisnara'], ['17', 0, 2.8, 'lamm'], ['18', -0.4, 1.0, 'lammnara'], ['19', -0.3, 2.9, 'par'], ['20a', -1.0, 1.2, 'lyktan'], ['20', 1.2, 1.5, 'parnara'], ['41', 0, 2.6, 'hona'], ['42', 0.1, 1.1, 'honanara'], ['43', 0.2, 1.2, 'hona'], ['44v', -0.1, 1.2, 'honasover'],

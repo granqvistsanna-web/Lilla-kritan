@@ -3,7 +3,7 @@
 // till vänster (där vagnen kommer ifrån), vägen i en båge förbi hagen, lerpölen, det vita staketet och stallet längst till höger.
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { v3, bild, lad, urklipp, djup, mat, kortmotor, lerp, mjuk, bump, k01, reser, DAGSLJUS } from '/produktion/three-rum/popupbok/uppslag.js';
+import { v3, bild, lad, urklipp, djup, mat, kortmotor, lerp, mjuk, bump, k01, reser, DAGSLJUS, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { titeln } from '/avsnitt/081-lilla-morot-i-boken/storyboard/flykt.js';
 import { POL, STALL } from './platser.mjs';
 const PI = Math.PI, C3 = h => new THREE.Color(h), P = '/produktion/three-rum/popupbok/bilder/', RQ = '/assets/rekvisita/';
@@ -62,6 +62,8 @@ export async function byggVarlden({ scen, cam, R }) {
     ...[-1.28, 0.49].map(x => ['staket', 0.113, x, -0.46]),
     // blommor i små grupper, få och tydliga: vid staketet bak och vid vägkanten fram, aldrig framför ekipaget
     ...[[-1.62, -0.3, 'rod', 0.12], [-1.53, -0.26, 'gul', 0.1], [0.98, -0.28, 'rod', 0.12], [1.07, -0.24, 'vit', 0.09], [1.16, -0.29, 'gul', 0.12], [-2.05, 0.42, 'vit', 0.11], [-1.93, 0.46, 'vit', 0.085], [1.1, 0.7, 'vit', 0.095], [1.2, 0.73, 'vit', 0.075], [2.3, 0.42, 'rod', 0.11], [2.4, 0.45, 'gul', 0.1], [-1.27, 0.4, 'vit', 0.08], [-1.2, 0.445, 'vit', 0.07], [-1.14, 0.38, 'vit', 0.09], [-1.07, 0.45, 'vit', 0.075], [-0.99, 0.41, 'vit', 0.085]]   /* de fem sista: en grupp likadana vita blommor där det röda äpplet trillar (rad 19b–19e, APP i rader.mjs; Sanna 2026-12-18: "more similar flowers") */.map(([x, z, n, h]) => [n, h, x, z, 3]),
+    // bara ?short: glesa blommor i förgrunden, så att nedre delen av den stående bilden inte är tomt gräs (vita och gula, aldrig röda: äpplet ska hittas)
+    ...(SHORT ? Array.from({ length: 11 }, (_, i) => [[0, 0, 'vit', 0.1], [0.11, 0.05, 'vit', 0.08], [0.03, 0.12, i % 2 ? 'gul' : 'vit', 0.1]].map(([dx, dz, n, h]) => [n, h, -2 + 0.47 * i + dx, [0.95, 1.4, 1.12][i % 3] + dz, 3])).flat() : []),
   ].map(([n, h, x, z, vaj], i) => ({ n, ...kort(B[n], h, x, z, { y: SIDA - 0.012 * h }), vajar: [0, 0.008, 0.03, 0.05][vaj ?? 0], fas: i * 1.7 }));
   // två små träd långt bort på den närmaste kullen: djup bakom ekipaget, aldrig skarpa
   for (const [m, h, x, y] of [[B.t3, 0.5, -0.92, 0.2], [B.t2, 0.4, -0.56, 0.17], [B.t3, 0.42, 2.0, 0.25]]) SAKER.push({ n: 'langt', ...kort(m, h, x, -2.12, { y: SIDA + y, flik: false }), vajar: 0.006, fas: x * 3 });

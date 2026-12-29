@@ -6,12 +6,15 @@ pub fn fx(namn: &str, t: f64, vol: f64) -> Value { json!({ "fil": format!("asset
 /// ett längre ljud från t0 till t1 (om och om igen när filen tar slut), med toningar. fil: under assets/ljud/, med ändelse
 pub fn matta(fil: &str, t0: f64, t1: f64, vol: f64, inn: f64, ut: f64) -> Value { json!({ "fil": format!("assets/ljud/{fil}"), "t": t0, "vol": vol, "langd": t1 - t0, "loop": true, "fadeIn": inn, "fade": ut }) }
 
+/// bakgrundsmusikens styrka (0,24 till 2026-12-29, Sanna: "lower music in all abc väskan")
+const MUSIK: f64 = 0.12;
+
 impl M {
     pub(crate) fn ljudlista(&self) -> Vec<Value> {
-        let mut l = vec![json!({ "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a", "t": 0., "vol": 0.24, "langd": self.langd, "loop": true, "fade": 2.0 })];
+        let mut l = vec![json!({ "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a", "t": 0., "vol": MUSIK, "langd": self.langd, "loop": true, "fade": 2.0 })];
         for [fran, till] in self.b.tyst(self) {
             let sista = l.last_mut().unwrap(); sista["langd"] = json!(fran - sista["t"].as_f64().unwrap()); sista["fade"] = json!(0.15);
-            let nasta = json!({ "fil": sista["fil"], "t": till, "vol": 0.24, "langd": self.langd - till, "loop": true, "fadeIn": 0.4, "fade": 2.0 });
+            let nasta = json!({ "fil": sista["fil"], "t": till, "vol": MUSIK, "langd": self.langd - till, "loop": true, "fadeIn": 0.4, "fade": 2.0 });
             l.push(nasta);
         }
         // stegen: snabba när älgen springer, vartannat när den går

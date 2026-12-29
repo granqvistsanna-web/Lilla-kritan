@@ -301,7 +301,11 @@ function kritanHej(t) { if (RD.PL) return ''; const a = S('44') + 0.1, b = S('45
 
 // ---- kameran ----
 satt(PARM[1]); scen.updateMatrixWorld(true);
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|pase|fron/.test(n) ? 0.005 : /mus|hal|mull|tre|under/.test(n) ? 0.0035 : 0.002 }), KLIPPS = new Set(['24', '30', '32', '39', '39b', '40', '43']);
+// bara ?short (stående, 2026-12-29): [filmtid, x, bak, upp], se sikte i uppslag.js
+const SIKTE = [[102.3, 0.5, 2, 0.01], [103.9, 0.515, 2.1, 0.08], [110.3, 0.51, 2.1, 0.08], [110.9, 0.53, 1.65, 0.02], [119.5, 0.53, 1.65, 0.02], [121.5, 0.5, 1.55], [125.5, 0.5, 1.55],
+  [126.5, 0.33, 1.7], [128.3, 0.18, 1.7], [130.5, 0.18, 1.7], [131.8, 0.5, 2.1, -0.03], [132.6, 0.5, 1.9], [133.8, 0.5, 0.85], [136, 0.5, 0.85], [137.8, 0.5, 1.2], [145, 0.5, 1.2],
+  [212, 0.58, 1.6], [226, 0.58, 1.6], [227.2, 0.5, 1.2], [229.8, 0.5, 1.2], [231, 0.6, 1.6], [241.8, 0.6, 1.6], [243, 0.47, 1.6], [249, 0.47, 1.6]];
+const KAM = kamera(cam, VY, { fovGlid: true, sikte: SIKTE, blur: n => /nara|pase|fron/.test(n) ? 0.005 : /mus|hal|mull|tre|under/.test(n) ? 0.0035 : 0.002 }), KLIPPS = new Set(['24', '30', '32', '39', '39b', '40', '43']);
 KAM.oppning(0, OPPNA + 0.9, 'bred'); let forra = 'bred';
 for (const r of RAD.slice(2)) { if (r.id === '47') { KAM.slutet(r.s, insida); continue; } const q = musPos(r.s + r.d * 0.6), g = v3(q.x, SIDA + H, q.z), key = r.st.vy + (/^(mus|nara)$/.test(r.st.vy) ? q.x.toFixed(2) : ''); if (key === forra) { if (r.id === '20') { KAM.glid(r.s + 1.5, 1.3, 'froer', g); forra = 'froer'; } continue; } forra = key;
   if (r.id === '35') { KAM.glid(r.s + 1.4, 1.2, 'mullzoom', g); KAM.glid(E('35') + 0.5, 1.2, 'mull', g); forra = 'mull'; continue; }

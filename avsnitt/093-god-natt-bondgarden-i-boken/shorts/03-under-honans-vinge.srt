@@ -1,0 +1,16 @@
+1
+00:00:00,510 --> 00:00:03,310
+Och där är hönan. Hej, hönan.
+
+2
+00:00:05,310 --> 00:00:07,510
+Och där är kycklingarna. Pip, pip!
+
+3
+00:00:10,010 --> 00:00:13,980
+Kycklingarna kryper in under hönans vinge. Så varmt.
+
+4
+00:00:18,680 --> 00:00:21,200
+God natt, hönan. God natt, kycklingarna.
+

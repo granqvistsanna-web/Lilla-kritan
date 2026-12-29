@@ -37,6 +37,12 @@
 ],
 "ljud": "De-acht.ogg"
 },
+"Affe": {
+"ipa": [
+"ˈafə"
+],
+"ljud": "De-Affe.ogg"
+},
 "Aha": {
 "ipa": [
 "aˈha",
@@ -716,6 +722,12 @@
 ],
 "ljud": "De-drüben.ogg"
 },
+"Dschungel": {
+"ipa": [
+"ˈd͡ʒʊŋl̩"
+],
+"ljud": "De-Dschungel.ogg"
+},
 "Du": {
 "ipa": [
 "duː",
@@ -970,6 +982,18 @@
 ],
 "ljud": "De-fast.ogg"
 },
+"Faultier": {
+"ipa": [
+"ˈfaʊ̯lˌtiːɐ̯"
+],
+"ljud": "De-Faultier.ogg"
+},
+"Feder": {
+"ipa": [
+"ˈfeːdɐ"
+],
+"ljud": "De-feder.ogg"
+},
 "Federn": {
 "ipa": [
 "ˈfeːdɐn"
@@ -1029,6 +1053,12 @@
 "ˈfluːkˌt͡sɔɪ̯k"
 ],
 "ljud": "De-Flugzeug.ogg"
+},
+"Fluss": {
+"ipa": [
+"flʊs"
+],
+"ljud": "De-Fluss.ogg"
 },
 "Flügel": {
 "ipa": [
@@ -2202,6 +2232,12 @@
 ],
 "ljud": "De-Leoparden.ogg"
 },
+"Liane": {
+"ipa": [
+"liˈaːnə"
+],
+"ljud": "De-Liane.ogg"
+},
 "Libelle": {
 "ipa": [
 "liˈbɛlə"
@@ -2643,11 +2679,21 @@
 ],
 "ljud": ""
 },
+"Palme": {
+"ipa": [
+"ˈpalmə"
+],
+"ljud": "De-Palme.ogg"
+},
 "Panda": {
 "ipa": [
 "ˈpanda"
 ],
 "ljud": "De-Panda.ogg"
+},
+"Papagei": {
+"ipa": [],
+"ljud": "De-Papagei.ogg"
 },
 "Passt": {
 "ipa": [
@@ -2929,6 +2975,12 @@
 "ˈʁeːɡn̩ˌʃɪʁm"
 ],
 "ljud": "De-Regenschirm.ogg"
+},
+"Regenwolke": {
+"ipa": [
+"ˈʁeːɡn̩ˌvɔlkə"
+],
+"ljud": "De-Regenwolke.ogg"
 },
 "Rein": {
 "ipa": [
@@ -5662,6 +5714,12 @@
 ],
 "ljud": "De-geputzt.ogg"
 },
+"gern": {
+"ipa": [
+"ɡɛʁn"
+],
+"ljud": "De-gern.ogg"
+},
 "geschlafen": {
 "ipa": [
 "ɡəˈʃlaːfn̩"
@@ -6021,6 +6079,12 @@
 "hoːx"
 ],
 "ljud": "De-hoch.ogg"
+},
+"hohen": {
+"ipa": [
+"ˈhoːən"
+],
+"ljud": "De-hohen.ogg"
 },
 "holen": {
 "ipa": [
@@ -6495,6 +6559,12 @@
 ],
 "ljud": "De-kühl.ogg"
 },
+"lachen": {
+"ipa": [
+"ˈlaxn̩"
+],
+"ljud": "De-lachen.ogg"
+},
 "lachender": {
 "ipa": [
 "ˈlaxn̩dɐ"
@@ -6518,6 +6588,12 @@
 "ˈlaŋən"
 ],
 "ljud": "De-langen.ogg"
+},
+"langer": {
+"ipa": [
+"ˈlaŋɐ"
+],
+"ljud": "De-langer.ogg"
 },
 "langsam": {
 "ipa": [
@@ -6775,6 +6851,12 @@
 "muː"
 ],
 "ljud": "De-muh.ogg"
+},
+"muss": {
+"ipa": [
+"mʊs"
+],
+"ljud": "De-muss.ogg"
 },
 "musst": {
 "ipa": [
@@ -7761,6 +7843,12 @@
 ],
 "ljud": "De-springst.ogg"
 },
+"springt": {
+"ipa": [
+"ʃpʁɪŋt"
+],
+"ljud": "De-springt.ogg"
+},
 "spritz": {
 "ipa": [
 "ʃpʁɪt͡s"
@@ -7986,6 +8074,12 @@
 "tuːt"
 ],
 "ljud": "De-tut.ogg"
+},
+"tutet": {
+"ipa": [
+"ˈtuːtət"
+],
+"ljud": "De-tutet.ogg"
 },
 "um": {
 "ipa": [

@@ -5,15 +5,15 @@ rendering 981 frames
 stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
-frames 99/981 (10%) 2.7s
-frames 197/981 (20%) 3.4s
-frames 295/981 (30%) 4.1s
-frames 393/981 (40%) 4.7s
-frames 491/981 (50%) 5.4s
-frames 589/981 (60%) 6.2s
-frames 687/981 (70%) 7.1s
-frames 785/981 (80%) 8.4s
-frames 883/981 (90%) 9.4s
-frames 981/981 (100%) 10.1s
-wrote film/berlin-sparvagnen-snabb.mp4 in 10.8s
-film/berlin-sparvagnen-snabb.mp4 frames 0..981 (0.00s..32.70s) 960x540 in 10.8s
+frames 99/981 (10%) 5.5s
+frames 197/981 (20%) 7.2s
+frames 295/981 (30%) 9.2s
+frames 393/981 (40%) 13.2s
+frames 491/981 (50%) 18.6s
+frames 589/981 (60%) 22.0s
+frames 687/981 (70%) 25.4s
+frames 785/981 (80%) 28.7s
+frames 883/981 (90%) 31.7s
+frames 981/981 (100%) 35.4s
+wrote film/berlin-sparvagnen.mp4 in 45.2s
+film/berlin-sparvagnen.mp4 frames 0..981 (0.00s..32.70s) 1920x1080 in 45.2s

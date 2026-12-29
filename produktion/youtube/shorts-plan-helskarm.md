@@ -10,15 +10,15 @@ Samma klipp, samma ljud och undertexter som i [`uppladdning-2026-12-22.md`](uppl
 
 | Short | Ut | Klar |
 |---|---|---|
-| 075-1 röd lada | 31 dec | |
-| 076-1 kattungar | 2 jan | |
-| 078-1 dropp, dropp | 4 jan | |
-| 077-1 skålen är tom | 5 jan | |
-| 075-2 vem säger mu | 7 jan | |
-| 078-2 ett löv som går | 9 jan | |
-| 076-2 hunden | 12 jan | |
-| 077-2 kon vill äta först | 14 jan | |
-| 075-3 vem säger nöff | 16 jan | |
+| 075-1 röd lada | 31 dec | ✅ schemalagd |
+| 076-1 kattungar | 2 jan | ✅ schemalagd |
+| 078-1 dropp, dropp | 4 jan | ✅ schemalagd |
+| 077-1 skålen är tom | 5 jan | ✅ schemalagd |
+| 075-2 vem säger mu | 7 jan | ✅ schemalagd |
+| 078-2 ett löv som går | 9 jan | ✅ schemalagd |
+| 076-2 hunden | 12 jan | ✅ schemalagd |
+| 077-2 kon vill äta först | 14 jan | ✅ schemalagd |
+| 075-3 vem säger nöff | 16 jan | ✅ schemalagd |
 
 ## 2. Nya, ur godkända filmer utan shorts
 
@@ -34,6 +34,39 @@ Går ut efter sitt avsnitt, från 18 jan när dagens schema är slut. Klippen ä
 | **093 God natt, bondgården** (16 jan) | kon och lammet · de fem stjärnorna | kvällsshort 19:00 |
 | **099 Dinon och ägget** (18 jan) | ägget kläcks | *vad finns i ägget?* |
 | **109 Vad gör älgen?** | rutschkanan ✅ ([plan](shorts/algen-rutschkana/plan.md)) · gungan · sandlådan · god natt | felgissningen *"Äter älgen?"* |
+
+### Gjorda 2026-12-29 (kväll)
+
+Alla i helskärm, −14 LUFS, ljudet jämfört med filmen. Texterna till YouTube ligger i varje `shorts/texter.md`. Status på feedbacksidan (`short-NNN-N-staende`) gäller före den här tabellen.
+
+| Short | Längd | Läge 29/12 | Tidigast ut |
+|---|---|---|---|
+| 093-1 god natt, kon | 24 s | Att granska | efter 16 jan, kväll |
+| 093-2 grisen sover som en boll | 20 s | Att granska | efter 16 jan, kväll |
+| 093-3 under hönans vinge | 26 s | Att granska | efter 16 jan, kväll |
+| 098-1 dra, dra … loss | 23 s | Att granska | när 098 är publicerad (LÄNK i texten fylls i då) |
+| 098-2 var är äpplet | 20 s | Att granska | när 098 är publicerad |
+| 098-3 vem puffar | 30 s | Att granska | när 098 är publicerad |
+| 069-1 äpplet på huvudet | 21 s | Att granska | efter 2 jan 2027 kl. 12 |
+| 069-2 lövhögen snarkar | 34 s | Att granska | efter 2 jan 2027 kl. 12 |
+| 069-3 vad ritar kritan | 20 s | Att granska | efter 2 jan 2027 kl. 12 |
+| 062-1 glass på näsan | 21 s | Att granska | |
+| 062-2 ett sandslott | 21 s | Att granska | |
+| 063-1 en varm halsduk | 33 s | Att granska | |
+| 063-2 hopp plask | 26 s | Att granska | |
+| 065-1 äggen rör sig | 27 s | Att granska | |
+| 065-2 fjärilen på huvudet | 20 s | Att granska | |
+| 072-1 kaninen halkar | 21 s | Att granska | |
+| 072-2 rakt in i snön | 18 s | Att granska | |
+| 072-3 små skridskor | 30 s | Att granska | |
+| 067-1 blås upp badbollen | 32 s | Att granska | |
+| 067-2 vem kommer i vassen | 24 s | Att granska | |
+| 067-3 smultron på strå | 27 s | Att granska | |
+| 068-1 kritan ritar regn | 23 s | Att granska | |
+| 068-2 ett frö vaknar | 17 s | Att granska | |
+| 068-3 vem gräver | 36 s | Att granska | |
+
+Att tänka på nästa gång: titta på bilderna 1–2 per sekund genom hela shorten. Mätningarna ser inte en figur som kapas i kanten, en för liten sak eller ett klipp i de sista rutorna.
 
 ## 3. När avsnitten är helt klara
 

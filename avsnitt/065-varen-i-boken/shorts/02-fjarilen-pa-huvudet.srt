@@ -1,0 +1,16 @@
+1
+00:00:00,310 --> 00:00:01,380
+En fjäril!
+
+2
+00:00:03,680 --> 00:00:07,490
+Och en nyckelpiga. Röd med svarta prickar.
+
+3
+00:00:11,590 --> 00:00:13,880
+Fjärilen sitter på huvudet!
+
+4
+00:00:16,580 --> 00:00:18,610
+Ha ha, det kittlas!
+

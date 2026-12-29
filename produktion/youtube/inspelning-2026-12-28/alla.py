@@ -70,6 +70,7 @@ for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'122 hagen {k}/5'
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'123 madagaskar {k}/5', 'sv', f'avsnitt/123-bussen-till-madagaskar/rost-{f}.txt', f'bussen-till-madagaskar/tagning-{k}.mp3', 'bussen-till-madagaskar')
 for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'111 skogen {k}/5', 'sv', f'{SKOG}/rost-{f}.txt', f'bussen-till-skogen/tagning-{k}.mp3', 'bussen-till-skogen')
 for k, r in enumerate(((1, 11), (12, 17), (18, 24), (25, 35), (36, 44), (45, 57)), 1): tag(f'packa-b {k}/6', 'sv', 'produktion/youtube/alfabet/packa-b/rost.txt', f'alfabet/packa-b/tagning-{k}.mp3', 'alfabet/packa-b', r)
+tag('packa-b 7 tillägg', 'sv', 'produktion/youtube/alfabet/packa-b/rost.txt', 'alfabet/packa-b/tagning-7.mp3', 'alfabet/packa-b', (61, 62))   # Sanna 29/12: "Yes, record them"; två nya repliker (hatten, filten), en tagning. Omtagningar kräver ett nytt ja
 for b, delar in (('M', ((1, 13), (14, 19), (20, 25), (26, 36), (37, 45), (46, 61))), ('R', ((1, 12), (13, 18), (19, 23), (24, 35), (36, 45), (46, 61))),
                  ('L', ((1, 13), (14, 20), (21, 26), (27, 38), (39, 47), (48, 62)))):
     for k, r in enumerate(delar, 1): tag(f'ABC väska {b} {k}/6', 'sv', f'produktion/youtube/alfabet/abc-vaska-{b.lower()}/rost.txt', f'alfabet/abc-vaska-{b.lower()}/tagning-{k}.mp3', f'alfabet/abc-vaska-{b.lower()}', r)

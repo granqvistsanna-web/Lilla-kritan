@@ -1,0 +1,24 @@
+1
+00:00:00,270 --> 00:00:02,090
+Var är äpplet nu? Ser du det?
+
+2
+00:00:05,590 --> 00:00:07,870
+Där! Äpplet ligger vid lövhögen.
+
+3
+00:00:12,470 --> 00:00:14,800
+Men … lövhögen snarkar!
+
+4
+00:00:16,000 --> 00:00:17,340
+Vem är det som snarkar?
+
+5
+00:00:22,140 --> 00:00:24,650
+En igelkott! Hej, igelkotten!
+
+6
+00:00:28,250 --> 00:00:31,740
+Igelkotten smakar på äpplet. Mums!
+

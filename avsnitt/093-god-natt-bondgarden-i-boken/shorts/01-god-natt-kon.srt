@@ -1,0 +1,16 @@
+1
+00:00:01,290 --> 00:00:03,170
+Där är kon. Hej, kon.
+
+2
+00:00:05,370 --> 00:00:08,550
+Oj, vad kon gäspar. Kon är trött.
+
+3
+00:00:10,750 --> 00:00:12,420
+Kon lägger sig i halmen.
+
+4
+00:00:17,020 --> 00:00:18,940
+God natt, kon. Sov gott.
+

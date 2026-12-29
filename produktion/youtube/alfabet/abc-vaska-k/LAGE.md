@@ -10,7 +10,9 @@ Filmen: `film/abc-vaska-k-rost-snabb-4.mp4` (5:01, förut 5:28). Den förra ligg
 - **0:10** (förut 0:20 i anteckningen): *"Då måste vi packa väskan!"* i stället för *"Väskan är tom."* Älgen svarar med *aha* och en nick i stället för *oj* och en huvudskakning.
 - **Prasslet** (`3b`, nu 1:46): `prassel-tyg.mp3` låg där men var nästan tyst (topp −25 dB). Nu `prassel-tyg-1`, starkare, i `3b`, `3x` och `3g`. Det prasslar först, sedan frågar Malin, och så prasslar det igen. B (`3c`) och P (`g8`) använder fortfarande den svaga filen.
 
-**De sex sista replikerna är inspelade 29/12** (Sanna: *"ja"*): de fem i tabellen nedan och `a2` [happy] Då måste vi packa väskan! En tagning på 166 tecken, Malin, v4, delad med `verktyg/dela-tagning.py` till fil 62 till 67, tillagda sist i `rost.txt`. Ingen textremsa är kvar. Tiderna i `a2`, `2x`, `2z`, `x2` och `n1` är flyttade efter de riktiga längderna: älgens *aha*, magens *kurr* och snarkningen kommer efter Malins ord. Filmen: `film/abc-vaska-k-rost-snabb-5.mp4` (5:02).
+**De sex sista replikerna är inspelade 29/12** (Sanna: *"ja"*): de fem i tabellen nedan och `a2` [happy] Då måste vi packa väskan! En tagning på 166 tecken, Malin, v4, delad med `verktyg/dela-tagning.py` till fil 62 till 67, tillagda sist i `rost.txt`. Ingen textremsa är kvar. Tiderna i `a2`, `2x`, `2z`, `x2` och `n1` är flyttade efter de riktiga längderna: älgens *aha*, magens *kurr* och snarkningen kommer efter Malins ord. 
+
+**Slutet är på** (Sanna 29/12: *"lägg samma slut på K också"*, som T): `h2` är 6,6 s (förut 5,8), och `avslut.sh k … --mitt 1244,575` lägger kritövergången till skogen (3:55), kritcirkeln och prenumerera-kortet. Filmen: `film/abc-vaska-k-rost-snabb-5-klar.mp4` (5:10 med kortet). `qa-film.sh` utan anmärkning, −15,1 LUFS. Ingen har lyssnat. Förhandsvisning, inte slutrenderad. Reservtagningar av fem repliker: `produktion/ljud-original/roster/alfabet/abc-vaska-k/reserv-*.mp3`.
 
 **Kopiera inte `ROST`-listan ur `rost-tider.py` rakt av:** den föreslår 05 i stället för 58 och *"Hej då, älgen!"* i stället för *"Hej då, K!"* (61) i `h1`/`h2`.
 
@@ -35,7 +37,7 @@ Bygger på provet från samma dag (älgens hej, nallen i väskan, klockan som gi
 
 **Filmen:** `film/abc-vaska-k-rost-snabb-3.mp4` (5:28, förut 4:49), upplagd som `ABC-k4` under *Att granska* 29/12, båda anteckningarna avbockade. `qa-film.sh` utan anmärkning, 0 `Compilation took longer`, täta bilder (6/s) runt varje ändrad rörelse. Den förra ligger i `film/aldre/`.
 
-**Inte kontrollerat:** ingen har lyssnat på ljudet. Tightast är `h2`: hej-ljudet börjar 0,25 s efter *"Hej då, älgen!"* och slutar 0,22 s före *"Hej då, K!"*. Pauserna vid de fem oinspelade replikerna är uppskattade. Slutet (kritiris och prenumerera-kort, T:s `avslut.sh`) är inte med. Inte committat.
+**Inte kontrollerat:** ingen har lyssnat på ljudet. Tightast är `h2`: hej-ljudet börjar 0,25 s efter *"Hej då, älgen!"* och slutar 0,22 s före *"Hej då, K!"*. Inte committat.
 
 ## Sannas punkt 26/12 rättad i koden (kl. 13)
 

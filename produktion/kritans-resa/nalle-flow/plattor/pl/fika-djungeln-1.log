@@ -1,0 +1,17 @@
+stoppet före: djurets högerkant i fönstret vid start -6 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1282 (ska vara < 0)
+rendering 2418 frames
+frames 242/2418 (10%) 4.0s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 484/2418 (20%) 9.7s
+frames 726/2418 (30%) 12.5s
+frames 968/2418 (40%) 18.8s
+frames 1209/2418 (50%) 24.0s
+frames 1451/2418 (60%) 33.5s
+frames 1693/2418 (70%) 41.2s
+frames 1935/2418 (80%) 48.3s
+frames 2177/2418 (90%) 57.7s
+frames 2418/2418 (100%) 63.2s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/pl/del-fika-djungeln.mp4 in 67.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/pl/del-fika-djungeln.mp4 frames 0..2418 (0.00s..80.60s) 1920x1080 in 67.8s

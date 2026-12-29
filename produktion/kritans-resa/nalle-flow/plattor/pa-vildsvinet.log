@@ -5,15 +5,15 @@ rendering 996 frames
 stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
-frames 100/996 (10%) 3.0s
-frames 200/996 (20%) 4.2s
-frames 299/996 (30%) 5.1s
-frames 399/996 (40%) 6.2s
-frames 498/996 (50%) 7.2s
-frames 598/996 (60%) 8.2s
-frames 698/996 (70%) 9.6s
-frames 797/996 (80%) 10.6s
-frames 897/996 (90%) 11.5s
-frames 996/996 (100%) 12.6s
-wrote film/berlin-vildsvinet-snabb.mp4 in 13.1s
-film/berlin-vildsvinet-snabb.mp4 frames 0..996 (0.00s..33.20s) 960x540 in 13.1s
+frames 100/996 (10%) 5.7s
+frames 200/996 (20%) 8.2s
+frames 299/996 (30%) 10.7s
+frames 399/996 (40%) 14.3s
+frames 498/996 (50%) 23.0s
+frames 598/996 (60%) 26.9s
+frames 698/996 (70%) 31.6s
+frames 797/996 (80%) 35.9s
+frames 897/996 (90%) 40.9s
+frames 996/996 (100%) 44.2s
+wrote film/berlin-vildsvinet.mp4 in 56.4s
+film/berlin-vildsvinet.mp4 frames 0..996 (0.00s..33.20s) 1920x1080 in 56.4s

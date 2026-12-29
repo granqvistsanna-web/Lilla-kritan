@@ -8,6 +8,8 @@ Sanna valde havet 2026-12-25 ur [planen för nästa resor](../../format/kritans-
 
 **Förhandsvisning med Sannas sex noter inlagda, 4.57, ligger under Att granska sedan 29/12** (`film/avsnitt-120-forhandsvisning.mp4`, halv storlek, varma melodin). Den förra versionen ligger i `film/aldre/`. De tre nya replikerna är kontrollerade med whisper, men ingen människa har lyssnat på dem än. Den här raden gäller före äldre lägen nedan.
 
+**Senare 29/12, två noter till:** tången efter bläckfisken (2:12) står framför revet, och musiken är sänkt 4 dB i mixen (`MUSIK` i `bygg-gard.py`, hela serien).
+
 ## Ändrat 2026-12-29, Sannas sex noter
 
 | Not | Ändring |

@@ -2,16 +2,16 @@ stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
 rendering 2451 frames
-frames 246/2451 (10%) 5.1s
-frames 491/2451 (20%) 7.5s
-frames 736/2451 (30%) 9.3s
-frames 981/2451 (40%) 11.1s
-frames 1226/2451 (50%) 13.1s
+frames 246/2451 (10%) 6.2s
+frames 491/2451 (20%) 12.2s
+frames 736/2451 (30%) 16.9s
+frames 981/2451 (40%) 23.8s
+frames 1226/2451 (50%) 30.3s
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 1471/2451 (60%) 15.0s
-frames 1716/2451 (70%) 17.3s
-frames 1961/2451 (80%) 19.2s
-frames 2206/2451 (90%) 21.2s
-frames 2451/2451 (100%) 23.3s
-wrote film/washington-fika-washington-snabb.mp4 in 24.0s
-film/washington-fika-washington-snabb.mp4 frames 0..2451 (0.00s..81.70s) 960x540 in 24.0s
+frames 1471/2451 (60%) 34.9s
+frames 1716/2451 (70%) 40.0s
+frames 1961/2451 (80%) 45.4s
+frames 2206/2451 (90%) 49.8s
+frames 2451/2451 (100%) 54.9s
+wrote film/washington-fika-washington.mp4 in 58.8s
+film/washington-fika-washington.mp4 frames 0..2451 (0.00s..81.70s) 1920x1080 in 58.8s

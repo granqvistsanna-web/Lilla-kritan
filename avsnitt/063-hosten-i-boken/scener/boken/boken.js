@@ -751,7 +751,10 @@ const VY = {
 if (LUFT) for (const [n, f] of Object.entries(VY)) if (!['in', 'bord', 'slut', 'bred', 'uppslag', 'gren', 'ek', 'stam', 'stubbe', 'rav-svamp', 'ekmark', 'hog', 'sol', 'ekorrhej', 'svamphej'].includes(n))
   VY[n] = g => { const [pos, mal, fov] = f(g); return [mal.clone().add(pos.clone().sub(mal).multiplyScalar(KDRAG)), mal, fov]; };
 satt(PARM[1]); scen.updateMatrixWorld(true);
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|ekollon|gren/.test(n) ? 0.008 : /halv|halsduk|hog|stam|stubbe|svamp|ekmark|pol|droppe/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+// bara i ?short (stående): [filmtid, x (andel av 16:9-bredden i mitten), bak, upp]
+const SIKTE = [[59.3, 0.5, 2.1, -0.1], [74.55, 0.5, 2.1, -0.1], [74.65, 0.53, 1.6], [77.8, 0.53, 1.6], [79.2, 0.5, 1.4], [83, 0.5, 1.4], [84.2, 0.56, 1.7], [93.6, 0.56, 1.7],
+  [241.8, 0.52, 1.85, -0.09], [255.3, 0.52, 1.85, -0.09], [256.3, 0.47, 1.4, -0.05], [263.42, 0.47, 1.4, -0.05], [263.52, 0.54, 1.7], [267.8, 0.54, 1.7]];
+const KAM = kamera(cam, VY, { sikte: SIKTE, fovGlid: true, blur: n => /nara|ekollon|gren/.test(n) ? 0.008 : /halv|halsduk|hog|stam|stubbe|svamp|ekmark|pol|droppe/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 const GLID = { '02': [0, 1.6], '03': [0, 1.2], '05': [0.1, 1.3], '21c': [0, 1.2],
   // QA 29/11 fynd 9: glid i stället för att klippa inom samma plats. Halsduken: ut till räven och in igen; ekollonen: ner från hela uppslaget
   // under frågan, in på "Där är ekollonen", ut när räven går dit, in till nosen; hej då som en åkning över uppslaget (en glidning per replik,

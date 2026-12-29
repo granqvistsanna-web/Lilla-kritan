@@ -1,0 +1,16 @@
+1
+00:00:00,990 --> 00:00:03,640
+Hoppsan! Ett äpple trillade av.
+
+2
+00:00:05,540 --> 00:00:06,680
+Var är äpplet?
+
+3
+00:00:10,180 --> 00:00:11,900
+Där! Bland blommorna.
+
+4
+00:00:16,900 --> 00:00:18,790
+Hästen lägger tillbaka äpplet.
+

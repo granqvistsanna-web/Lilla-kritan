@@ -1,0 +1,20 @@
+1
+00:00:00,090 --> 00:00:02,190
+Vill du leka på dammen, kaninen?
+
+2
+00:00:06,490 --> 00:00:08,830
+Oj! Kaninen halkade!
+
+3
+00:00:10,030 --> 00:00:12,930
+Dammen har frusit. Det är is.
+
+4
+00:00:14,630 --> 00:00:16,910
+Knack, knack. Isen är hård.
+
+5
+00:00:18,310 --> 00:00:20,320
+Och den är kall och hal.
+

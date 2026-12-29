@@ -3,15 +3,15 @@ stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 52/513 (10%) 2.2s
-frames 103/513 (20%) 2.5s
-frames 154/513 (30%) 2.8s
-frames 206/513 (40%) 3.7s
-frames 257/513 (50%) 4.0s
-frames 308/513 (60%) 4.5s
-frames 360/513 (70%) 5.1s
-frames 411/513 (80%) 5.7s
-frames 462/513 (90%) 6.1s
-frames 513/513 (100%) 6.5s
-wrote film/berlin-vagen-in-berlin-snabb.mp4 in 7.0s
-film/berlin-vagen-in-berlin-snabb.mp4 frames 0..513 (0.00s..17.10s) 960x540 in 7.0s
+frames 52/513 (10%) 3.3s
+frames 103/513 (20%) 3.9s
+frames 154/513 (30%) 5.6s
+frames 206/513 (40%) 6.4s
+frames 257/513 (50%) 7.8s
+frames 308/513 (60%) 8.9s
+frames 360/513 (70%) 9.7s
+frames 411/513 (80%) 10.6s
+frames 462/513 (90%) 12.0s
+frames 513/513 (100%) 14.2s
+wrote film/berlin-vagen-in-berlin.mp4 in 29.0s
+film/berlin-vagen-in-berlin.mp4 frames 0..513 (0.00s..17.10s) 1920x1080 in 29.0s

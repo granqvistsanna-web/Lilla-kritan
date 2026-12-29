@@ -183,9 +183,9 @@ Räkna med högst 2200 tecken med en omtagning av hälften.
 2. Mät längderna och sätt replikernas tider i `SLAG` i `fframes/src/video.rs` (Malin 0,4–0,8 s efter rörelsen); ta bort textremsan (`remsa`).
 3. Rendera med `OnePipeline`, kör `verktyg/qa-film.sh` och `verktyg/qa-blixt.py`.
 
-## Tillägg 2026-12-29: två nya repliker, väntar på Sannas ja
+## Tillägg 2026-12-29: två nya repliker, inspelade
 
-Tagningarna ovan spelades in 28/12. Omskrivningen (`manus.md`, *Ändrat 2026-12-29*) behöver två repliker till, rad 61 och 62 i `rost.txt`. Tills dess visas de som text.
+Tagningarna ovan spelades in 28/12. Omskrivningen (`manus.md`, *Ändrat 2026-12-29*) behöver två repliker till, rad 61 och 62 i `rost.txt`. Inspelade 29/12 som `tagning-7.mp3` (posten `packa-b 7` i `alla.py`), delade och inlagda. Omtagningar kräver ett nytt ja.
 
 ```
 [happy] Vilken fin hatt, älgen!

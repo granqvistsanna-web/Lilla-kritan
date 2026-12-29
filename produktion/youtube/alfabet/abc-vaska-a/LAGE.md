@@ -10,7 +10,7 @@
 - [x] scenen `../abc-vaska/a/src/film.rs`, handmått, stillbilder, utkast, täta bilder (6/s)
 - [x] `qa-film.sh` på det rättade utkastet: tomma rader
 - [x] oberoende granskning av första utkastet, rättningarna kontrollerade i nya filmen
-- [x] Sannas anteckning på `ABC-a4` (4:26 *"polish legs sitting"*): benen är **orörda**, se nedan
+- [ ] Sannas anteckning på `ABC-a4` (4:26 *"polish legs sitting"*): fyra varianter att välja mellan, se nedan
 - [x] älgen hälsar (29/12): `a1` och `h2`, ljuden i `ALG` i `film.rs`. **Ingen har lyssnat på dem i filmen**
 - [x] Malins röst (Sannas ja 29/12) och tiderna efter den, se nedan. **Ingen människa har lyssnat på den**
 - [ ] Sannas ja till utkastet med röst
@@ -25,9 +25,22 @@
 - Whisper hör *"Hej då, Alien"* i sista hejdået när filen spelas för sig, som i S, G och T, men rätt i hela tagningen och i filmen. Lyssna gärna på *"Armarna åker upp"* (0:38, hörs som "arman") och *"Alligator börjar på A"* (3:19, hörs som "börjar gå A"): orden är lite hopdragna. `qa-film.sh` på filmen: tomma rader.
 - Förra utkastet utan röst: `../abc-vaska/a/film/aldre/abc-vaska-a-snabb-2-utan-rost.mp4`.
 
-## Benen på ankan: rör dem inte (Sanna 29/12)
+## Benen på ankan: väntar på Sannas val (29/12)
 
-Nya ben bakom kroppen, med böjda knän, provades i fyra varianter samma dag, och ett hopp upp på ankan. Sanna mitt i arbetet: *"maybe skip legs"*, *"and keep the legs we have"*. Allt om benen är tillbakalagt som i första utkastet: klövarna ligger framför magen (`plagget` i `film.rs`), och filmen klipper till älgen på ankan i `g6`.
+Sanna efter tredje utkastet: *"legs on duck still look wonky"*, *"do you have to draw new legs?"*, *"show me the four leg variants"*. Inga nya ben ritas: älgens vanliga benbilder ligger nu bakom kroppen och framför ankan (`benen()` i `film.rs`, i stället för `plagget`), och älgen sitter lägre.
+
+Fyra varianter: `ben-varianter.jpg` och `ben-varianter-rorelse.jpg` (två lägen i dinglingen). `BEN` = vinkel, isär, ner. `SITS` = hur lågt älgen sitter.
+
+| Nr | `BEN` | `SITS` |
+|---|---|---|
+| 1 | 12,6,-10 | 0.545 |
+| 2 | 27,30,-8 | 0.56 |
+| 3 | 12,18,-48 | 0.56 |
+| 4 | 38,44,4 | 0.56 |
+
+**Kvar:** `film.rs` läser talen ur miljövariablerna `BEN` och `SITS` (`prov()` och `sits()`), bara för provet. Skriv in den valda varianten som konstanter innan filmen renderas. Filmen på `ABC-a4` har fortfarande de gamla benen. Därefter: täta bilder av `g6`, `g7`, `h2`, hela förhandsvisningen, `avslut.sh`, `qa-film.sh`, uppladdning.
+
+Tidigare samma dag provades ben med böjda knän och ett hopp upp på ankan. De är borttagna.
 
 ## Älgen hälsar (29/12)
 

@@ -142,7 +142,7 @@ Tiderna mäts om mot Malins röst. En tom bild står högst ca 3 s utan att någ
 
 Före och efter: en kort titelbild i stället för hela introt (hela introt bara på långa mixar), prenumerera-kortet och outrot som vanligt.
 
-**Musiken:** ett enda spår lågt under hela filmen, `gissa-ljudet/glad/gissa-glad-plockig.m4a`, som i de nya ABC-filmerna. Ingen ny musik, ingen dans. Utan röst låg B:s första förhandsvisning på −34 LUFS, så ljuden är dubblade tills vidare. De vägs om när rösten finns.
+**Musiken:** ett enda spår lågt under hela filmen, `gissa-ljudet/glad/gissa-glad-plockig.m4a`, som i de nya ABC-filmerna. Styrkan är `MUSIK` 0,12 i `motor/src/ljud.rs`, halverad från 0,24 den 29/12 (Sanna: *"lower music in all abc väskan"*). Ingen ny musik, ingen dans. Utan röst låg B:s första förhandsvisning på −34 LUFS, så ljuden är dubblade tills vidare. De vägs om när rösten finns.
 
 ## Humor och charm (26/12)
 

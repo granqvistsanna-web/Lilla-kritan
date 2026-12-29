@@ -113,6 +113,6 @@ Gäller filmen i [`../abc-vaska/b/`](../abc-vaska/b/) (på motorn). Tabellen ova
 | `f1` | Bara *"Väskan är full."* Orden räknas upp en gång, i helbilden `h1` |
 | `g1`, `g2` | Väskan rullar in i älgen. *"Filten är ju hemma."* efter *"Men var ska älgen sitta?"* |
 
-**Rösten:** Malins 57 repliker spelades in 28/12 (`assets/ljud/roster/alfabet/packa-b/`) och ligger i filmen. Tre är lånade ur andra filmer: 58 (ABC väska P), 59 (ABC väska G) och 60 (091). **Två är inte inspelade** och visas som text: 61 *"Vilken fin hatt, älgen!"* och 62 *"Filten är ju hemma."* De väntar på Sannas ja.
+**Rösten:** Malins 57 repliker spelades in 28/12 (`assets/ljud/roster/alfabet/packa-b/`) och ligger i filmen. Tre är lånade ur andra filmer: 58 (ABC väska P), 59 (ABC väska G) och 60 (091). 61 *"Vilken fin hatt, älgen!"* och 62 *"Filten är ju hemma."* spelades in 29/12 (Sanna: "Yes, record them"), en tagning. Whisper hör "Filtern" i 62, precis som i 24: lyssna.
 
-**Läget 29/12:** förhandsvisning `../abc-vaska/b/film/abc-vaska-b-rost-snabb.mp4` (3:56, 960 × 540), upplagd som `ABC-b4` under Att granska. `qa-film.sh` utan anmärkning, täta bilder runt de nya rörelserna granskade. Ingen har lyssnat på ljudet. Ingen slutrendering, inget slut (iris och prenumerera-kort). Inte committat.
+**Läget 29/12:** förhandsvisning `../abc-vaska/b/film/abc-vaska-b-rost-snabb-2.mp4` (3:56, 960 × 540), upplagd som `ABC-b4` under Att granska. `qa-film.sh` utan anmärkning, täta bilder runt de nya rörelserna granskade. Ingen har lyssnat på ljudet. Ingen slutrendering, inget slut (iris och prenumerera-kort). Inte committat.

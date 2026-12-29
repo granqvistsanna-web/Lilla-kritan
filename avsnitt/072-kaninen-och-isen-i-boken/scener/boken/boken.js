@@ -4,7 +4,7 @@
 // Glidturerna följer en ellips i isen, så att spåren blir ringen (rad 33). Kritan ritar två gånger genom verktyg/kritan-ritar.js.
 import * as THREE from 'three';
 import { SIDA, duk, tex } from '/produktion/three-rum/popupbok/bok-parm.js';
-import { $, v3, rader, scenen, kontur, ruta, bild, lad, vik, stall, PARM, SLUTET, fallning, figurKort, vink, kritan, ljuset, djupskarpa, kamera,
+import { $, v3, rader, scenen, SHORT, kontur, ruta, bild, lad, vik, stall, PARM, SLUTET, fallning, figurKort, vink, kritan, ljuset, djupskarpa, kamera,
   starta, renaOgon, mjuk, bump, lerp, dataUrl, djup, lage, paZ } from '/produktion/three-rum/popupbok/uppslag.js';
 import { FH, SKRIDSKOR, SKRPOS, SKRH, ANKSKRPOS, ANKSKRH, DRIVA, byggUppslaget } from '../../storyboard/uppslaget.js';
 import { sittplats } from '/avsnitt/064-vintern-i-boken/prov/trad/trad.js';
@@ -470,7 +470,7 @@ async function bildruta(t) {
   }
   // kaninen
   const kp = kaninPos(t); for (const id of JIPPI) kp.y += 0.026 * jippi(t, id);
-  kanin.position.copy(kp); FIG.y = kp.y; vik(FIG, FALL.e(FIG, t)); kanin.visible = t >= FIG.upp;
+  kanin.position.copy(kp); FIG.y = kp.y; vik(FIG, FALL.e(FIG, t)); kanin.visible = t >= FIG.upp && !(SHORT && t > 120.4 && t < 139.8);   // i ?short: utanför bild i filmen, men vanten stack in i vänsterkanten
   { const h = Math.max(0, kp.y - IS_Y - LYFT * (skr(t).l || skr(t).r ? 1 - sitt34(t) : 0)), dold = kp.y < IS_Y - 0.05;
     kskugga.visible = kanin.visible && !dold && t < STANG - 0.3; kskugga.position.set(kp.x, SIDA + 0.0024, kp.z + 0.012); kskugga.scale.setScalar(Math.max(0.5, 1 - 4 * h)); kskugga.material.opacity = Math.max(0.3, 1 - 5 * h); }
   kanin.rotation.z = -(0.4 * bump(DRIVTID[1] - 0.3, DRIVTID[1] + 0.12, t, 0.14) + 0.16 * (e(t, DRIVTID[1], DRIVTID[1] + 0.2) - e(t, ORAUPP + 0.22, ORAUPP + 0.5)) + 0.05 * Math.sin(2 * Math.PI * 0.55 * (t - ORAUPP - 0.75)) * gate(t, ORAUPP + 0.75, DUCK + 0.1, 0.3));   // dyker framåt in i drivan; lutar i snön så att ena örat kommer först
@@ -550,7 +550,11 @@ VY.tva3ut = () => tvabild(fot(s('36')), fpos(s('36')), 1.25);
 VY.fhej = () => tvabild(fot(s('39')), fpos(s('39')), 0.78, 0.12, 0.62);   // "Hej då, fågeln!": fågeln bredvid kaninen, lite närmare fågeln
 VY.gren = () => [PERCH.clone().add(v3(0.10, 0.04, 0.55)), PERCH.clone().add(v3(-0.05, 0.0, 0)), 30];   // gisspausen: grenen med fågeln nära
 VY.drivnara = () => [v3(0.90, 0.36, 0.95), v3(0.95, 0.14, 0.17), 30];
-const KAM = kamera(cam, VY, { fovGlid: true, blur: n => /nara|fagel$|fglid/.test(n) ? 0.005 : /halv|hejda|tva|skr|fhej|hel/.test(n) ? 0.004 : 0.002 }), { vy, glid } = KAM;
+// bara i ?short (stående): [filmtid, x (andel av 16:9-bredden i mitten), bak, upp]
+const SIKTE = [[24, 0.47, 1.6], [26.5, 0.47, 1.6], [28.35, 0.47, 1.6], [28.45, 0.38, 1.6], [28.6, 0.375, 1.6], [28.8, 0.4, 1.6], [28.9, 0.455, 1.6], [29.2, 0.59, 1.6], [29.42, 0.62, 1.6], [29.52, 0.49, 2.1], [37.7, 0.49, 2.1], [37.8, 0.49, 1.6], [45.1, 0.49, 1.6],
+  [76, 0.5, 1.6], [82.9, 0.5, 1.6], [83, 0.52, 1.9], [87, 0.52, 1.9], [88.2, 0.71, 1.7], [89.5, 0.69, 1.7], [91.65, 0.67, 1.7], [91.75, 0.67, 1.6], [92.45, 0.7, 1.6], [92.52, 0.78, 1.6], [92.62, 0.75, 1.6], [92.8, 0.61, 1.6], [92.9, 0.51, 1.6], [93.05, 0.48, 1.6], [93.3, 0.5, 1.6], [93.6, 0.52, 1.6], [94.3, 0.52, 1.6],
+  [120.4, 0.52, 2.45], [139.8, 0.52, 2.45], [139.9, 0.45, 2.1], [142.75, 0.45, 2.1], [142.85, 0.5, 1.6], [146.1, 0.5, 1.6], [146.2, 0.39, 1.6], [148, 0.4, 1.6], [150.2, 0.42, 1.6]];
+const KAM = kamera(cam, VY, { fovGlid: true, sikte: SIKTE, blur: n => /nara|fagel$|fglid/.test(n) ? 0.005 : /halv|hejda|tva|skr|fhej|hel/.test(n) ? 0.004 : 0.002 }), { vy, glid } = KAM;
 // följer en figur (pos: t → fotpunkt) i n jämna bitar från t0 till t1, så att kameran glider med utan att stanna i varje bit
 const PF = [0, 0, 0.1];
 function folj(t0, t1, namn, pos = fot, n = 4) {

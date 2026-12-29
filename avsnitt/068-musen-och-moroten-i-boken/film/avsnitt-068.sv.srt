@@ -1,0 +1,211 @@
+1
+00:00:00,400 --> 00:00:01,940
+Titta! En bok.
+
+2
+00:00:03,440 --> 00:00:05,280
+Det är vår i boken.
+
+3
+00:00:06,680 --> 00:00:10,630
+Det här är en odlingslåda. I jorden kan man odla.
+
+4
+00:00:12,330 --> 00:00:15,340
+Odlingslådan är tom. Vad ska växa här?
+
+5
+00:00:21,740 --> 00:00:23,490
+Hm … vad blir det nu?
+
+6
+00:00:27,290 --> 00:00:30,280
+En morot! En påse med morotsfrön.
+
+7
+00:00:34,080 --> 00:00:35,630
+Hej, musen! Hej, hej!
+
+8
+00:00:37,530 --> 00:00:39,000
+Ska du odla morötter?
+
+9
+00:00:43,200 --> 00:00:45,210
+Varsågod, musen. Här är fröna.
+
+10
+00:00:46,910 --> 00:00:47,980
+Tack, kritan!
+
+11
+00:00:50,980 --> 00:00:53,660
+Titta, en spade! Ska du gräva?
+
+12
+00:00:58,260 --> 00:01:00,440
+Gräv, gräv … ett hål!
+
+13
+00:01:03,240 --> 00:01:05,330
+Gräv, gräv … två hål!
+
+14
+00:01:08,130 --> 00:01:10,280
+Gräv, gräv … tre hål!
+
+15
+00:01:17,980 --> 00:01:19,400
+Ett frö … plopp!
+
+16
+00:01:22,500 --> 00:01:23,920
+Ett frö … plopp!
+
+17
+00:01:28,320 --> 00:01:29,800
+Ett frö … plopp!
+
+18
+00:01:32,300 --> 00:01:34,740
+Klapp, klapp. Nu ligger fröna i jorden.
+
+19
+00:01:38,040 --> 00:01:40,620
+Inget växer än. Fröna är törstiga.
+
+20
+00:01:42,820 --> 00:01:44,900
+Titta. Kritan ritar igen.
+
+21
+00:01:50,900 --> 00:01:51,940
+Ett moln!
+
+22
+00:01:55,940 --> 00:01:57,520
+Regnet vattnar fröna.
+
+23
+00:02:02,360 --> 00:02:04,390
+Nu blev nosen blöt!
+
+24
+00:02:07,190 --> 00:02:08,670
+Ska vi titta under jorden?
+
+25
+00:02:12,670 --> 00:02:14,220
+Där ligger fröna och sover.
+
+26
+00:02:18,220 --> 00:02:21,040
+Ett frö vaknar. En liten rot växer.
+
+27
+00:02:27,840 --> 00:02:30,060
+Solen går ner. God natt, musen.
+
+28
+00:02:39,460 --> 00:02:41,740
+Solen går upp. God morgon, musen!
+
+29
+00:02:48,740 --> 00:02:51,620
+Titta, det växer! Grön blast.
+
+30
+00:02:53,820 --> 00:02:54,930
+Vilken är störst?
+
+31
+00:02:59,330 --> 00:03:02,600
+Ja, den! Liten, mellan, stor.
+
+32
+00:03:04,400 --> 00:03:05,870
+Ska du dra upp en morot?
+
+33
+00:03:09,070 --> 00:03:10,770
+Dra, dra … upp!
+
+34
+00:03:12,970 --> 00:03:15,360
+En liten, liten morot.
+
+35
+00:03:19,160 --> 00:03:20,830
+Dra, dra … upp!
+
+36
+00:03:22,530 --> 00:03:24,040
+En större morot!
+
+37
+00:03:27,940 --> 00:03:29,730
+Dra, dra …
+
+38
+00:03:33,130 --> 00:03:35,660
+Hoppsan! Moroten sitter fast.
+
+39
+00:03:39,860 --> 00:03:41,050
+Vem är det som gräver?
+
+40
+00:03:47,650 --> 00:03:49,920
+En mullvad! Hej, mullvaden!
+
+41
+00:03:53,320 --> 00:03:55,700
+Musen drar. Mullvaden knuffar.
+
+42
+00:03:59,900 --> 00:04:01,350
+Dra, dra … upp!
+
+43
+00:04:04,550 --> 00:04:07,480
+Oj! En stor, stor morot!
+
+44
+00:04:10,480 --> 00:04:12,670
+Knäck! Två bitar.
+
+45
+00:04:15,070 --> 00:04:17,480
+Tack, mullvaden! En bit till dig.
+
+46
+00:04:21,980 --> 00:04:24,110
+Knapra, knapra … mums!
+
+47
+00:04:27,710 --> 00:04:28,930
+Vad kul det var!
+
+48
+00:04:30,930 --> 00:04:32,320
+Det är dags att säga hej då.
+
+49
+00:04:34,720 --> 00:04:36,970
+Hej då, molnet! Hej då, solen!
+
+50
+00:04:38,770 --> 00:04:41,400
+Hej då, moroten! Hej då, mullvaden!
+
+51
+00:04:43,000 --> 00:04:46,170
+Hej då, kritan. Tack för hjälpen.
+
+52
+00:04:47,670 --> 00:04:48,680
+Hej då, musen!
+
+53
+00:04:50,780 --> 00:04:52,430
+Hej då! Vi ses snart!

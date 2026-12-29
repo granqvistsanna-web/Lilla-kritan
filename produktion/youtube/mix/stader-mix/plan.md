@@ -1,6 +1,6 @@
 # Resa med nallen: städer (mix av stadsresorna i Kritans resa)
 
-**Status:** godkänd av Sanna 2026-12-29 (*"Ja, kör planen"*). Pusslens och teckningarnas saker är bytta samma dag på hennes ord. [Manuset](manus.md) och de nya bilderna väntar på hennes ja.
+**Status:** godkänd av Sanna 2026-12-29 (*"Ja, kör planen"*). Pusslens och teckningarnas saker är bytta samma dag på hennes ord. [Manuset](manus.md) och bilderna är godkända 29/12. De tio spelen är byggda och väntar på hennes ja (`stader-mix-spel` på feedbacksidan).
 
 **Före ihopsättningen (29/12):** ta resorna med den nya, 4 dB lägre musiken (`MUSIK=-4` i `produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py`), inte de äldre filmerna. Enligt sessionen "Kritans resa musik justering" är 127 klar 29/12 kl. 14:53, 124, 129, 130 och 132 står i renderkön, och 134 får det när dess egen session bygger klart. Kontrollera filernas tid och ljudnivå före bygget.
 

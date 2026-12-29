@@ -43,10 +43,12 @@ if os.environ.get('AVSNITT')=='helsingfors':      # 137 ur bygg-helsingfors.py, 
 if os.environ.get('AVSNITT')=='oslo':      # 136 ur bygg-oslo.py, som 124
     q={'__name__':'oslo'}; exec(open('ljud/bygg-oslo.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['domherren','skeppet','radjuret','fika','hoppbacken','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if MADA: V=float(re.search(r'VILA: f64 = ([\d.]+)',open(f"../stopp/src/{dict(madagaskar='mada',havet='hav').get(os.environ['AVSNITT'],os.environ['AVSNITT']+'_vag')}.rs").read())[1])      # vilan i vägen in står bara i Rust
-SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
+SPR=os.environ.get('EN'); EN=json.load(open('plattor/%s/karta-%s.json'%(SPR,dict(isen='is').get(os.environ['AVSNITT'],os.environ['AVSNITT'])))) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
-HEJ=(ef+'brum-gullig/brum-gullig-1.m4a','-6,4') if SPR=='en' else (ef+'nalle-glad/nalle-glad-2.m4a','-11,5'); OJ={'nalle-oj/nalle-oj-5':('nalle-ah/nalle-ah-1',.8)} if SPR in ('en','de') else {}      # nallens "hej" och "oj" på språket (som i bygg-ljud.py), lika starka i röst A
+HEJ=(ef+'brum-gullig/brum-gullig-1.m4a','-6,4') if SPR=='en' else (ef+'nalle-glad/nalle-glad-2.m4a','-11,5'); OJ={'nalle-oj/nalle-oj-5':('nalle-ah/nalle-ah-1',.8)} if SPR in ('en','de') else {}
+if SPR: OJ|={'nalle-hejda/nalle-hejda-1':('nalle-glad/nalle-glad-2',-7.3),'nalle-mums/nalle-mums-1':('nalle-nojd/nalle-nojd-1',.4),'nalle-tack/nalle-tack-1':('nalle-glad/nalle-glad-1',-11.9)}      # svenska ord (hej då, mums, tack i 107) blir ordlösa på andra språk, lika starka
+# HEJ och OJ: nallens "hej" och "oj" på språket (som i bygg-ljud.py), lika starka i röst A
 db=lambda x:10**(x/20); tid=lambda s:int(s.split(':')[0])*60+float(s.split(':')[1]); tal=lambda s:float(s.replace('−','-').replace(',','.'))
 def las(f,a=0,d=None):
     g=glob.glob(f'{ef}nallerost-a/*/{os.path.basename(f)}'); f=g[0] if g else f   # nallens ljud alltid i röst A (ljud/nallerost.py, Sanna 23/12)

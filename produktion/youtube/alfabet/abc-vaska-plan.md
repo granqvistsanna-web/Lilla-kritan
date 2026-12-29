@@ -290,7 +290,7 @@ Sanna 2026-12-29: för mycket lärande, fler gissningar som inte är likadana i 
 
 | Bokstav | Gissning 1 | Gissning 2 | Malin ser plagget | Nytt att spela in |
 |---|---|---|---|---|
-| B | gömstället: klumpen under filten (*"Vem är det där?"*, finns) | fordonet: en liten tippbil kommer med blåbären och tippar dem i en hög (ny) | *"Vilken fin hatt, älgen!"* | **byggd 29/12.** 2: hatten och *"Filten är ju hemma."* |
+| B | gömstället: klumpen under filten (*"Vem är det där?"*, finns) | fordonet: en liten tippbil kommer med blåbären och tippar dem i en hög (ny) | *"Vilken fin hatt, älgen!"* | **byggd 29/12.** 2: hatten och *"Filten är ju hemma."*, inspelade |
 | K | gissa ljudet: klockan ringer (*"Nämen! Vad var det?"*, finns; `4r` stryks) | **nallen** gömmer sig i väskan, öronen över kanten (ny) | – (pannlampan har sitt eget) | 3: *"Vem gömmer sig i väskan?"*, *"Nallen!"*, *"God natt, nallen."* |
 | S | gissa ljudet: *"Vem är det som smaskar?"* (finns) | gömstället: hornen bakom sandhögen (*"Vad letar älgen efter?"*, finns) | – (glasögonen snäpper redan ner) | 0 |
 | P | gissa ljudet: *"Vad är det som poppar?"* (finns) | gömstället: *"Nämen! Var kom det ifrån?"* (päronet, finns) | – (pottan är redan *"en ny hatt"*) | 0 |

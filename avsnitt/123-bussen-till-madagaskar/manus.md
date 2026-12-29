@@ -13,6 +13,8 @@ Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2
 - **Stopp 4:** kameleonten har ett nytt, lågt träd med en tjock gren och står med fötterna på grenen. Svansen sticker upp ur kronan när Malin frågar vem som bor här.
 - **Bilden:** ny bakgrund (solnedgång, tunna moln, blomprickar), baobaballén långt bort i färg, och en solfjäderspalm, rosa blommor och en blombuske längs vägen i stället för stenen.
 
+**Kvällen 29/12, efter fyra nya anteckningar:** kritans teckningar av båten och kakaofrukten är omgjorda. Båten har fått en ny bild utan utriggare (`lager/original/14-bat.jpeg`), konturen går runt bara båten och vågorna är tre streck. Kakaofrukten har fåror längs frukten, öppningen och sex bönor i rad i ett streck. Musiken är sänkt 4 dB i hela serien och bruset i melodin är lagat (gjort i sessionen för musiken).
+
 Malins nya rader (12–17, 25–40, 49–56) är inspelade 29/12 i tre tagningar. **Ingen människa har lyssnat än.** Lyssna särskilt på 12 (*Hm* i början kan saknas, som förut), 29 (*Kritan*), 52 (*Geckon*) och skarven mellan 55 och 56. Den här raden gäller före äldre lägen nedan.
 
 ## Status
@@ -156,7 +158,7 @@ Ingen närbild på nallen här.
 | kritan väntar helt i bild, gisspaus 3 s | 30 *Hm … vad blir det?* | |
 | vaniljen fylls i | 31 *Vanilj!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | mjuka doftslingor stiger ur blomman. Nallen blundar och luktar | 32 *Vaniljen luktar så gott.* | `glimt` (lågt), `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar båten med segel och utriggare, gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| **lila rullgardin**, kritan ritar båten: skrov, randigt segel och tre vågstreck (utan utriggare sedan 29/12 kväll), gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | båten fylls i | 34 *En båt!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | båten gungar och vågstreck glider förbi under den | 35 *Båten seglar runt hela ön.* | `plask-2` (lågt), `nalle-wow-2` (−8,6) |
 | **turkos rullgardin**, kritan ritar kakaofrukten med bönorna, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
@@ -216,7 +218,7 @@ Lyssna särskilt på *Madagaskar* (betoning på *gas*), *lemur* och *lemuren* (b
 - Mjölken direkt efter fikafrågan (utan replik, bara i 123), inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 24, 48. ✅
 - En liten sann sak vid tre stopp: ringsvansade lemurer har lång, randig svans, flamingon är en stor rosa fågel med långa ben och lång hals, och geckons tår fäster mot stammen. ✅
-- Fikapausens saker är sanna för platsen: vanilj och kakao odlas på Madagaskar, och fiskarna seglar i kanoter med utriggare längs kusten. ✅
+- Fikapausens saker är sanna för platsen: vanilj och kakao odlas på Madagaskar, och fiskarna seglar i träkanoter längs kusten (utriggaren är struken ur bilden 29/12, för att teckningen ska bli tydlig). ✅
 - Kameleonten avslöjas inte före stopp 4. ✅
 - Alla fyra djuren finns på Madagaskar, och inget av dem har varit med i en tidigare resa. ✅
 - **Kolla i täta bilder:** lemurens rumpa mot marken, flamingons näbb mot benen och vattnet, geckons fötter mot stammen, kameleontens fötter mot grenen, svansen mot bladen.

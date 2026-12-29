@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { duk, kritYta, tex, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, kl, k01, lerp, mjuk, bump, reser, v3, bild, rader, scenen, dataUrl, kontur, mat, djup, vik, stall, PARM, fallning, figurKort,
-  renaOgon, kritan, ljuset, djupskarpa, kamera, starta, SLUTET } from '/produktion/three-rum/popupbok/uppslag.js';
+  renaOgon, kritan, ljuset, djupskarpa, kamera, starta, SLUTET, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 import { RQ, KH, BO_OFF, MH, TH, MUSPOS, LUFT, INSEKTER, byggUppslaget } from '/avsnitt/065-varen-i-boken/storyboard/uppslaget.js';
 import { fagelBo, maskDuk, RAM, UNGE_X, MUN } from './fagelungar.js';
 
@@ -766,7 +766,9 @@ satt(PARM[1]); scen.updateMatrixWorld(true);
   VY.hejda = g => B(g) ? [g.clone().add(v3(-0.24, 0.28, 0.8)), g.clone().add(v3(-0.2, 0.15, -0.1)), 32] : hejda(g);
   VY.nara = g => B(g) ? [g.clone().add(v3(0, 0.22, 0.62)), g.clone().add(v3(-0.02, 0.17, 0)), 30] : nara(g);
   if (INSEKTER === 'tulpan') VY.fjaril = () => [v3(0.52, 0.4, 0.88), v3(0.52, 0.21, 0.06), 26]; }
-const KAM = kamera(cam, VY, { lyft: () => 0.06, blur: n => /nara|rita|nyckelpiga|fjaril/.test(n) ? 0.008 : /halv|kanna|bo|hejda|insekter/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
+// bara i ?short (stående): [filmtid, x (andel av 16:9-bredden i mitten), bak, upp]
+const SIKTE = [[167.85, 0.565, 2.3], [171.3, 0.57, 2.2], [171.45, 0.57, 1.5], [177, 0.57, 1.5], [177.1, 0.53, 2], [188.2, 0.53, 2], [198.5, 0.55, 1.9], [225.6, 0.55, 1.9]];
+const KAM = kamera(cam, VY, { fovGlid: SHORT, sikte: SIKTE, lyft: () => 0.06, blur: n => /nara|rita|nyckelpiga|fjaril/.test(n) ? 0.008 : /halv|kanna|bo|hejda|insekter/.test(n) ? 0.006 : 0.003 }), { vy, glid } = KAM;
 // 05 klipps när den gula reser sig (se slingan). 21 glider med musen till blommorna (GA[3]), som rad 13.
 // QA 29/11 (fynd 12): 18 en lugn push in från helbilden mot den lila, 22b glider i sidled från fjärilen till nyckelpigan, 26c glider in mot
 // djuren. 15 följer musen till den gula, 20b tiltar från solen ner till uppslaget och 24 åker upp till trädet (se slingan)
@@ -785,7 +787,7 @@ const ZOOM = {
 const narmare = (l, k) => [l[0], l[1] * k, l[4] + (l[2] - l[4]) * k, l[3], l[4]];
 function tryck(t, k, r) {   // pushen hinner klart före nästa rad (nästa vy kan börja där)
   const V = KAM.VYER, f = V.at(-1), d = Math.min(2.5, r.s + r.d - t - 0.05);
-  if (t - f.t < 0.05) { f.till = narmare(f.fran, k); f.rorelse = 'glid'; }   // vyn börjar med pushen
+  if (t - f.t < 0.05) { f.till = narmare(f.fran, k); f.rorelse = SHORT ? 'push' : 'glid'; }   // vyn börjar med pushen
   else { f.till = f.fran; V.push({ ...f, t, till: narmare(f.fran, k), rorelse: 'glid', fovTill: undefined }); }   // står still till ögonblicket
   const z = V.at(-1); V.push({ ...z, t: t + d, fran: z.till, till: [z.till[0] + 0.4, z.till[1] * 0.985, z.till[2], z.till[3], z.till[4]], rorelse: 'push' });
 }

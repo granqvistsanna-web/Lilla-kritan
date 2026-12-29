@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { duk, kritYta, tex, trim, skrivbord, skapaBok, SIDA } from '/produktion/three-rum/popupbok/bok-parm.js';
 import { $, k01, lerp, mjuk, bump, reser, v3, rader, scenen, bild, lad, ruta, dataUrl, kontur, bredare, mat, urklipp, djup, skugga, mark, vik, stall, kortmotor,
-  PARM, SLUTET, fallning, figurKort, vink as vinkU, kritan, ljuset, djupskarpa, kamera, skjut, lage, fran3, paZ, starta } from '/produktion/three-rum/popupbok/uppslag.js';
+  PARM, SLUTET, fallning, figurKort, vink as vinkU, kritan, ljuset, djupskarpa, kamera, skjut, lage, fran3, paZ, starta, SHORT } from '/produktion/three-rum/popupbok/uppslag.js';
 
 
 // Stillbildsprov runda 4 (Sanna 27/11): ?prov=s mindre saker och bredare bild ("bigger scene and smaller objects"), t lövträd
@@ -945,7 +945,10 @@ const ALIAS = { halv2: 'halv', nara2: 'nara', nara3: 'nara-vila', logga: 'bord',
 satt(PARM[1]); scen.updateMatrixWorld(true);   // himlens vy mäts med pärmen uppe
 // kameran 0,09 högre än vyns plats (Sanna 27/11), utom i klippet till himlen
 const blurFor = n => /nara/.test(n) ? 0.008 : /halv|glass|blommor/.test(n) ? 0.006 : 0.003;
-const KAM = kamera(cam, VY, { lyft: n => n !== 'himmel' ? 0.09 : 0, blur: blurFor }), { vy, glid } = KAM;
+// bara i ?short (stående): [filmtid, x (andel av 16:9-bredden i mitten), bak, upp]
+const SIKTE = [[70.7, 0.47, 1.6], [75.7, 0.47, 1.6], [75.9, 0.53, 1.7], [83.4, 0.53, 1.7], [83.6, 0.54, 1.75], [87.9, 0.54, 1.75], [88, 0.56, 1.8], [91.9, 0.56, 1.8],
+  [186, 0.43, 2.15, -0.12], [203.7, 0.43, 2.15, -0.12], [203.8, 0.5, 1.2], [207.4, 0.5, 1.2]];
+const KAM = kamera(cam, VY, { fovGlid: SHORT, sikte: SIKTE, lyft: n => n !== 'himmel' ? 0.09 : 0, blur: blurFor }), { vy, glid } = KAM;
 // mjuka byten (Sanna 27/11 "more smooth camera shots"): i stället för ett klipp glider kameran från förra vyns läge till nästa vy
 const GLID = { '06': [0, 1.0], '07': [0, 1.1] };   // 05: klipp från solen till grodan (glidningen svängde ut förbi den större pärmen, runda 5)   // [start rel. radens början, längd]
 let forra = '';

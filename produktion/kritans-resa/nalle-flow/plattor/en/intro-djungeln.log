@@ -1,0 +1,14 @@
+rendering 300 frames
+frames 30/300 (10%) 1.8s
+frames 60/300 (20%) 2.0s
+frames 90/300 (30%) 2.2s
+frames 120/300 (40%) 2.4s
+frames 150/300 (50%) 2.7s
+frames 180/300 (60%) 2.9s
+frames 210/300 (70%) 3.1s
+frames 240/300 (80%) 3.3s
+frames 270/300 (90%) 3.7s
+frames 300/300 (100%) 3.9s
+encoding audio
+wrote ../film/en/del-intro-djungeln.mp4 in 8.9s
+../film/en/del-intro-djungeln.mp4 frames 0..300 (0.00s..10.00s) 1920x1080 in 8.9s

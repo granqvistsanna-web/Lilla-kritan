@@ -5,8 +5,8 @@ use fframes::{FFramesContext, Svgr, svgr};
 
 // Greppet ligger i sakens kant, så att armen syns hela vägen från kroppen och bara klöven ligger på saken. Längre in tonas armen ut mitt på saken
 // och ser ut att gå igenom den (Sanna 2026-12-29: "arm goes through item")
-const NAPP: SakTal = sak("napp.png", 460., 351., (368., 193.), (368., 193.), 0.42, None, &[]);
-const DUK: SakTal = sak("nasduk.png", 556., 560., (525., 330.), (525., 330.), 0.5, None, &[]);
+const NAPP: SakTal = sak("napp.png", 460., 351., (398., 200.), (398., 200.), 0.42, None, &[]);
+const DUK: SakTal = sak("nasduk.png", 556., 560., (550., 335.), (550., 335.), 0.5, None, &[]);
 const LAMPA: SakTal = sak("ficklampa.png", 640., 415., (520., 305.), (520., 305.), 0.48, None, &[]);
 const NOSH: SakTal = sak("noshorning.png", 586., 700., (500., 655.), (500., 655.), 0.42, None, &[]);
 const SKAL: SakTal = sak("nudlar.png", 696., 700., (585., 546.), (585., 546.), 0.44, None, &[]);
@@ -93,8 +93,8 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [332.7, 59.4, 512.5, 291.1], plagg_under: true,
     ting: [
-        Ting { bild: "napp", wh: [460., 351.], ord: "napp", tal: &NAPP, v: 0., ut: 1., hand: [910., 536.], slapp: [892., 528.] },
-        Ting { bild: "nasduk", wh: [556., 560.], ord: "näsduk", tal: &DUK, v: 0., ut: -1., hand: [818., 510.], slapp: [804., 510.] },
+        Ting { bild: "napp", wh: [460., 351.], ord: "napp", tal: &NAPP, v: 0., ut: 1., hand: [899., 534.], slapp: [881., 526.] },
+        Ting { bild: "nasduk", wh: [556., 560.], ord: "näsduk", tal: &DUK, v: 0., ut: -1., hand: [807., 508.], slapp: [793., 508.] },
         Ting { bild: "ficklampa", wh: [640., 415.], ord: "ficklampa", tal: &LAMPA, v: 12., ut: 1., hand: [888., 486.], slapp: [835., 414.] },
         Ting { bild: "noshorning", wh: [586., 700.], ord: "noshörning", tal: &NOSH, v: -4., ut: 1., hand: [867., 452.], slapp: [848., 445.] },
         Ting { bild: "nudlar", wh: [696., 700.], ord: "nudlar", tal: &SKAL, v: 0., ut: 1., hand: [870., 468.], slapp: [846., 459.] },
@@ -111,7 +111,7 @@ const FILM: Film = Film {
 const LIGGX: f64 = 1420.;                 // 2x: där älgen lägger sig
 const PA_MAGEN: [f64; 2] = [1585., 650.]; // näsduken på magen och på fötterna: mitten
 const PA_FOTTERNA: [f64; 2] = [1760., 700.];
-const DUK_B: f64 = 178.;                  // näsdukens bredd, i handen och på magen
+const DUK_B: f64 = 178.;                  // näsdukens bredd på magen; i handen är den större, och bredden glider däremellan
 const SLAPPT: f64 = 2.9;                  // s in i 2x: näsduken släpps, älgen börjar lägga sig, den landar på magen, hoppar till fötterna, sparkas upp i handen
 const LANDAT: f64 = 5.7;
 const PUFF: [f64; 2] = [7.5, 8.3];
@@ -374,7 +374,7 @@ impl Bokstav for N {
         match id {
             "1x" if s >= 3.2 => { let u = (s - 3.2) / 0.75; let p = kurva(m.f.ting[0].slapp, [150., -90.], u, 120.); l.fram.push(sakbild(ctx, &m.f.ting[0], p[0], p[1], NAPP.w * NAPP.skala * ES, -300. * u, [1., 1.])); }
             "1z" if s < 0.7 => { let u = s / 0.7; let p = kurva([330., -60.], hand(1), u, 150.); l.fram.push(sakbild(ctx, &m.f.ting[0], p[0], p[1], NAPP.w * NAPP.skala * ES, -260. * (1. - u), [1., 1.])); }
-            "2x" => if let Some((p, v, k)) = duken(m, s) { l.fram.push(bild(ctx, "nasduk.png", m.f.ting[1].wh, p[0], p[1], DUK_B, v, [1., k], 1.)); }
+            "2x" => if let Some((p, v, k)) = duken(m, s) { l.fram.push(bild(ctx, "nasduk.png", m.f.ting[1].wh, p[0], p[1], mix(DUK.w * DUK.skala * ES, DUK_B, e(s, SLAPPT, SLAPPT + 0.7) * (1. - e(s, SPARK[0], SPARK[1]))), v, [1., k], 1.)); }
             "4b" | "4x" => { let h = NB * m.f.ting[3].wh[1] / m.f.ting[3].wh[0]; let k = kikar(id, s);
                 if id == "4x" && s >= HOPPAR[0] { let u = kl(0., 1., (s - HOPPAR[0]) / (HOPPAR[1] - HOPPAR[0])); if u < 1. { let p = kurva([VX, LOCK_Y - k + h / 2.], hand(4), u, 190.); let b = nosh(ctx, m, "-h", p[0], p[1] + h / 2., mix(NB, NOSH.w * NOSH.skala * ES, u), m.f.ting[3].v * u, 1. + 0.05 * (PI * u).sin()); if u < 0.22 { l.bak.push(b); } else { l.fram.push(b); } } }
                 else if k > 0.5 { l.bak.push(nosh(ctx, m, "-h", VX, LOCK_Y - k + h, NB, 4. * sv(s, 0.7), 1. - 0.05 * puls(s, HOPPAR[0] - 0.3, HOPPAR[0]) * f64::from(id == "4x"))); } }

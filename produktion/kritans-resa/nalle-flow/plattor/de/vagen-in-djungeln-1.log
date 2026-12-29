@@ -1,0 +1,14 @@
+rendering 453 frames
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 46/453 (10%) 2.1s
+frames 91/453 (20%) 2.4s
+frames 136/453 (30%) 2.7s
+frames 182/453 (40%) 3.0s
+frames 227/453 (50%) 3.3s
+frames 272/453 (60%) 3.8s
+frames 318/453 (70%) 4.4s
+frames 363/453 (80%) 4.9s
+frames 408/453 (90%) 5.5s
+frames 453/453 (100%) 6.9s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/de/del-vagen-in-djungeln.mp4 in 16.8s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/de/del-vagen-in-djungeln.mp4 frames 0..453 (0.00s..15.10s) 1920x1080 in 16.8s
