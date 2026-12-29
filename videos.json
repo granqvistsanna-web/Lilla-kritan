@@ -26903,7 +26903,8 @@
   "duration": 289.8,
   "rendered": "2026-12-29 04:23 (Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-pl.mp4",
-  "status": "pagar",
-  "name": "106 Autobusem na biegun północny (polska)"
+  "status": "klar",
+  "name": "106 Autobusem na biegun północny (polska)",
+  "approved": 1798514693014
  }
 }
