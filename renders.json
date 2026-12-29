@@ -1,5 +1,5 @@
 {
- "at": 1798528085,
+ "at": 1798528088,
  "jobb": [
   {
    "text": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-de.mp4",
@@ -145,7 +145,8 @@
   {
    "text": "kor.py",
    "vad": "render",
-   "koad": 1798528012
+   "koad": 1798528012,
+   "start": 1798528088
   }
  ]
 }
