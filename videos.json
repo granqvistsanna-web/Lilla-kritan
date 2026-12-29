@@ -27056,5 +27056,13 @@
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/shorts/01-dra-dra-loss-staende.mp4",
   "status": "granska",
   "name": "Short 098-1: Dra, dra … loss!"
+ },
+ "short-069-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-069-1-staende-1229-1826.mp4",
+  "duration": 20.8,
+  "rendered": "2026-12-29 18:27 (ny, stående helskärm, 21 s)",
+  "file": "avsnitt/069-raven-och-applena-i-boken/shorts/01-applet-pa-huvudet-staende.mp4",
+  "status": "granska",
+  "name": "Short 069-1: Äpplet på huvudet"
  }
 }
