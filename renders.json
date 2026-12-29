@@ -1,5 +1,5 @@
 {
- "at": 1798565924,
+ "at": 1798565938,
  "jobb": [
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798565139
+   "koad": 1798565139,
+   "start": 1798565937
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
