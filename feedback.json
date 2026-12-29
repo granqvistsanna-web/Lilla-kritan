@@ -30594,9 +30594,10 @@
   "sec": 140,
   "tags": [],
   "note": "skip part about nallen dricker mjölk and just start but keep the animation with cup",
-  "fixed": false,
+  "fixed": true,
   "at": 1798536450671,
-  "render": "2026-12-29 10:19 (Ny melodi 29/12: den varma (nylongitarr, lugn bossa). Bara musiken är bytt, bilden och rösten är som förut. Första versionen med rösten. Träden och tuvorna står på samma plats utifrån och i fönstret, så inget hoppar när kameran åker in. Fråga: första teckningen är en varm sten. I 132 tyckte du att den saken var konstig, vill du byta den här också? Det kräver tre nya repliker. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:19 (Ny melodi 29/12: den varma (nylongitarr, lugn bossa). Bara musiken är bytt, bilden och rösten är som förut. Första versionen med rösten. Träden och tuvorna står på samma plats utifrån och i fönstret, så inget hoppar när kameran åker in. Fråga: första teckningen är en varm sten. I 132 tyckte du att den saken var konstig, vill du byta den här också? Det kräver tre nya repliker. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798547707180
  },
  "pzzk3zfhf9my8i6cd3": {
   "ep": "123",
