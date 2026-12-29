@@ -1,5 +1,5 @@
 {
- "at": 1798504378,
+ "at": 1798504380,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -135,7 +135,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798503220
+   "koad": 1798503220,
+   "start": 1798504379
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
