@@ -1,14 +1,6 @@
 {
- "at": 1798571185,
+ "at": 1798571454,
  "jobb": [
-  {
-   "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798565191,
-   "start": 1798565959,
-   "slut": 1798566515,
-   "kod": 0
-  },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798570847,
-   "start": 1798571102
+   "start": 1798571102,
+   "slut": 1798571453,
+   "kod": 0
   },
   {
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
