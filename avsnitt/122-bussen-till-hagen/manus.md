@@ -33,7 +33,7 @@ Resan kommer ur avsnitt 10 i [planen för nästa resor](../../format/kritans-res
 | **Kärna** | I hagen gör alla något man kan göra själv: frusta, vicka, vinka. Och en buss är inte mat |
 | **Barnet övar på** | fyra djur, fyra nya ord (hagen, stjärt, horn, damm), att härma (frusta, vicka, vinka) och att säga nej på ett vänligt sätt |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi som i alla resor |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan landets melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 
 **Det som skiljer den från de andra:** geten är den första som bryr sig om själva bussen, och den gör något man inte får. Nallen blir förvånad, inte arg, och äpplet löser det.

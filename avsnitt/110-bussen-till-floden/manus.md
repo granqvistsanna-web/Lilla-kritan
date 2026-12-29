@@ -38,7 +38,7 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 | **Kärna** | Vid floden är inte allt vad det ser ut att vara: stocken blinkar och bubblan bara växer |
 | **Barnet övar på** | fyra djur, tre nya ord (lera, vass, ö), att härma (skaka, klia, blunda) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi som i alla resor |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi A, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Längd** | ca 4:30–4:45, uppskattad från 104, 106 och 108. Räknas ur rösten när den är inspelad |
 
 **Var:** en flod i södra Afrika, med Zambezi som förebild. Namnet sägs aldrig, Malin säger *floden*.

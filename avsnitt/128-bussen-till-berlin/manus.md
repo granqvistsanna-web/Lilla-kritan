@@ -198,7 +198,7 @@ Slutrenderingen, commit och uppladdning kräver ett eget ja från Sanna. Till sl
 | **Kärna** | Allt som ser levande ut är inte det, och det får man skratta åt |
 | **Barnet övar på** | fyra nya ord, levande och av sten, gult, och att vinka |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan stadsmelodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor. **Spårvagnen är gul**, så konturen runt den provas först, som färjan i 127 |
 | **Längd** | 4:49 med prenumerera-kortet i förhandsvisningen utan röst (skattat 4:55). Ändras lite när Malins röst är inlagd |
 

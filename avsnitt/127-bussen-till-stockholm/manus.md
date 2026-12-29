@@ -201,7 +201,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | **Kärna** | Stockholm ligger på öar, så ibland får bussen åka båt |
 | **Barnet övar på** | fyra nya ord, runt (klotet), platt (svansen), och att en stad kan ligga på öar |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan Stockholms egen melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor. **Färjan är gul**, så konturen runt den provas först, och blir vit eller mörkblå om den inte syns |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 

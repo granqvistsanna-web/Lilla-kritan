@@ -1,6 +1,6 @@
 # Savannens melodi (avsnitt 104, och fast melodi i alla resor)
 
-**B är melodin i alla avsnitt av Kritans resa** (Sanna 2026-12-23).
+**A är savannens melodi** (Sanna 2026-12-29: *"use this for savanna savann-badd-a.mp3"*), `savann-badd-a-lang.m4a` på −15,4 dB (lika starkt som B på −13,9). B var melodin i alla resor 23–29/12 och ligger kvar i resorna som inte fått en egen, se [`../README.md`](../README.md#melodier-per-plats).
 
 Egen mjuk bädd till *Bussen till savannen*, inte byggd på jingeln (Sanna 22/12: *"but create new tune for this video"*). ElevenLabs Music via API:t, 2 tagningar à 90 s, G-dur som jingeln, bara instrument. Prompterna ligger i `gor.py`.
 

@@ -182,7 +182,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte.**
 | **Kärna** | Vattnet kan visa en sak en gång till |
 | **Barnet övar på** | fyra nya ord, upp och ner, borta och tillbaka, och vitt |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan landets melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 

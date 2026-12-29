@@ -109,7 +109,7 @@ Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för 
 | **Kärna** | Den som sitter stilla får kompisar |
 | **Barnet övar på** | fyra nya ord, stor och lätt, på ryggen och på huvudet, och att sitta still |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan den varma melodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:50 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 

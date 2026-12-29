@@ -30,7 +30,7 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | **Kärna** | Man ser först en vinge, sedan en nos och en fena. Till sist syns bara bubblor |
 | **Barnet övar på** | fyra nya djur, tre nya ord (istapp, isgrotta, våg), att vänta, att härma (breda ut armarna, brumma, sträcka på sig) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi som i alla resor |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan isens melodi A som i vinterresorna (`isen-badd-a-lang.m4a`, −15,9 dB, Sanna 2026-12-29) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:50 med prenumerera-kortet (se **Längden**) |
 

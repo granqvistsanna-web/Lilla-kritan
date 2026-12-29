@@ -58,7 +58,7 @@ Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhan
 | **Kärna** | Klockan berättar hur mycket den är |
 | **Barnet övar på** | sju nya ord, hög, lång och spetsig, två våningar, öppnas och stängs, varma och krispiga |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan stadsmelodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:50 med prenumerera-kortet, skattad (se Delarna) |
 

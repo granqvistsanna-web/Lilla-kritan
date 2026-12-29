@@ -34,7 +34,7 @@ Sanna valde havet 2026-12-25 ur [planen för nästa resor](../../format/kritans-
 | **Kärna** | På havets botten går, simmar och vinkar alla på sitt eget sätt. Den som simmar iväg kommer tillbaka |
 | **Barnet övar på** | fyra djur, fyra nya ord (botten, snäcka, sjögräs, korall), att härma (klappa, sträcka på halsen, vinka) och att vänta på någon som kommer tillbaka |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi som i alla resor |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan den varma melodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 5:00 med prenumerera-kortet (se **Längden**) |
 

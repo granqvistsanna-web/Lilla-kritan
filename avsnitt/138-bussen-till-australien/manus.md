@@ -42,7 +42,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | **Kärna** | Det finns många sätt att bo och sova: i ett träd, i ett hål och i en varm ficka |
 | **Barnet övar på** | sju ord, luddig, platt och lång, och att gissa på en del i taget |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan en melodi som passar platsen (inte vald än), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:46 med prenumerera-kortet, skattad mot 136 (se Delarna) |
 

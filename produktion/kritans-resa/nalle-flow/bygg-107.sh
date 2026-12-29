@@ -6,7 +6,7 @@ if [ -z "$BARA_LJUD" ]; then
   if [ $# = 0 ]; then steg intro; (cd intro && PATH="$HOME/.cargo/bin:$PATH" PLATS=djungeln cargo run --release -q -- render -o ../film/intro-djungeln.mp4 >../plattor/dj-intro.log 2>&1); fi
   steg delar; bash rendera-djungel.sh "$@"
 fi
-steg ljud; AVSNITT=djungeln python3 ljud/bygg-gard.py ljud/djungel-mix.wav ../../../assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9 > ljud/djungel-lista.txt; head -1 ljud/djungel-lista.txt
+steg ljud; AVSNITT=djungeln python3 ljud/bygg-gard.py ljud/djungel-mix.wav ../../../assets/ljud/musik/kritans-resa/varm/varm-badd-a-lang.m4a -17.4 > ljud/djungel-lista.txt; head -1 ljud/djungel-lista.txt
 steg film; bash satt-ihop-djungel.sh ${BARA_LJUD:+ljud}
 steg qa; cd ../../..; bash verktyg/qa-film.sh $F 2>&1 | tail -60
 steg klart

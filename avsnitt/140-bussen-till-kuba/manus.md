@@ -42,7 +42,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | **Kärna** | Det minsta kan vara det finaste, om man tittar noga |
 | **Barnet övar på** | sju ord, rund, blank och tunn, och att titta närmare |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan den varma melodin (förslag), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:37 med prenumerera-kortet, skattad mot 136 (se Delarna) |
 

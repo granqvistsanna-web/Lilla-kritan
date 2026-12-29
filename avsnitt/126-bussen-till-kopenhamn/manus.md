@@ -182,7 +182,7 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | **Kärna** | I Köpenhamn finns vattnet mitt i staden, och båtarna ska också fram |
 | **Barnet övar på** | fyra nya ord, upp och ner, stor och liten (svanen och ungarna), och att vänta på sin tur |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan den nordiska melodin (Stockholms), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:50 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 

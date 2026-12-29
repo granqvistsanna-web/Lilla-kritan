@@ -34,7 +34,7 @@ Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2
 | **Kärna** | Alla gör på sitt eget sätt: en solar, en äter upp och ner, en går rakt upp och en byter färg |
 | **Barnet övar på** | fyra nya djur, tre färger, upp och ner, att härma (breda ut armarna, luta på huvudet, klappa) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan den varma melodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | 4:43 med prenumerera-kortet (skattad röst) |
 

@@ -42,7 +42,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | **Kärna** | Det som ser ut som en sak kan bli något annat: grenar blir horn, ett bröd blir en ballong och ett släp blir en solfjäder |
 | **Barnet övar på** | sju ord, randig och prickig, och att vänta på något som vecklar ut sig |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan en melodi som passar platsen (inte vald än), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:37 med prenumerera-kortet, skattad mot 136 (se Delarna) |
 

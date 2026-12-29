@@ -101,7 +101,7 @@ Sök sedan `plattor/pa-*.log` efter `Compilation took longer` och titta på tät
 | **Kärna** | I en stad finns små saker nära och en jättestor sak högt upp |
 | **Barnet övar på** | fyra nya ord, liten och stor, högt, runt runt, och vad tornet heter |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan Paris egen melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:45 med prenumerera-kortet, räknad ur scenernas tider. Rösten är skattad (`langder.py`) tills den är inspelad |
 

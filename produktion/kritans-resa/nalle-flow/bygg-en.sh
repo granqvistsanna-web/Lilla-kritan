@@ -30,7 +30,7 @@ ihop) T=$(mktemp -d); bash $R/verktyg/kritovergang/skarv.sh film/$L/del-intro$PL
   for f in $T/a.mp4 $(for d in ${DEL#* }; do echo film/$L/del-$d.mp4; done) kort/kort-resa-$L.mp4; do I="$I -i $f"; G="$G[$n:v]$F[v$n];"; n=$((n+1)); done
   for ((i=0;i<n;i++)); do G="$G[v$i]"; done
   ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset medium -crf 17 film/$L/bild$PL.mp4; rm -r $T;;
-ljud) if [ $A = 104 ]; then EN=$L python3 ljud/bygg-ljud.py film/$L/ljud.wav; else AVSNITT=isen EN=$L python3 ljud/bygg-gard.py film/$L/ljud-is.wav $R/assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a -13.9 > $P/ljud-is.log; fi
+ljud) if [ $A = 104 ]; then EN=$L python3 ljud/bygg-ljud.py film/$L/ljud.wav; else AVSNITT=isen EN=$L python3 ljud/bygg-gard.py film/$L/ljud-is.wav $R/assets/ljud/musik/kritans-resa/isen/isen-badd-a-lang.m4a -15.9 > $P/ljud-is.log; fi
   ffmpeg -v error -y -i film/$L/bild$PL.mp4 -i film/$L/ljud$PL.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart film/avsnitt-$A-$L.mp4
   echo "rutor $(rutor film/avsnitt-$A-$L.mp4), kartan $(node -p "require('./plattor/$L/karta$PL.json').rutor")";;
 esac; done

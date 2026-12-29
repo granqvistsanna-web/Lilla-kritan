@@ -153,3 +153,31 @@ Slagrutnätet är mätt på basens anslag, ta-da och sista ackordet med spektral
 | LRA | 3,9 LU | 6,0 LU | 2,6 LU |
 
 C som jämförelse (samma mätning): rutnät 0,07 s, ta-da 7,55 s, sista ackordet 8,05 s, klingar till ca 10,1 s.
+
+## Melodier per plats
+
+Sanna 2026-12-29: resorna har olika melodier, den som passar platsen bäst, och de varieras (*"use them for kritans resa videos and vary them, using the one that fit best"*). Förut savannens B i alla resor, som hon tröttnade på: för kort och för ofta. Alla ligger lika starkt i mixen: nivån är −32,6 minus filens LUFS. Melodin och nivån står på `bygg-gard.py`-raden i varje resas `satt-ihop-<plats>.sh` (104: `ljud/bygg-ljud.py`).
+
+| Melodi | Fil | Nivå | Resor |
+|---|---|---|---|
+| **Isen A** (vibrafon, nylongitarr; 90 s i slinga) | `isen/isen-badd-a-lang.m4a` | −15,9 dB | vinter: 106 Nordpolen, 119 Sydpolen, 136 Oslo (✅ Sanna 29/12) |
+| **Savannen A** (kalimba, nylongitarr; 90 s i slinga) | `savannen/savann-badd-a-lang.m4a` | −15,4 dB | Afrika: 104 Savannen (✅ Sanna 29/12), 110 Floden, 132 Kapstaden |
+| **Paris** (dragspel i lugn vals, klarinett, 96 slag/min) | `paris/paris-badd-a-lang.m4a` | −20,7 dB | 124 Paris, 135 Rom |
+| **Tokyo** (koto, bambuflöjt, marimba, 80 slag/min) | `tokyo/tokyo-badd-a-lang.m4a` | −12,8 dB | 129 Tokyo |
+| **Stockholm** (fiol, stålsträngad gitarr, träflöjt, 84 slag/min) | `stockholm/stockholm-badd-a-lang.m4a` | −14,7 dB | Norden på sommaren: 127 Stockholm, 126 Köpenhamn, 137 Helsingfors |
+| **Varm** (nylongitarr i lugn bossa, träflöjt, 88 slag/min) | `varm/varm-badd-a-lang.m4a` | −17,4 dB | varm natur: 107 Djungeln, 120 Havet, 123 Madagaskar, 131 Brasilia; förslag 140 Kuba |
+| **Landet** (akustisk gitarr, cello, filtpiano, 76 slag/min) | `landet/landet-badd-a-lang.m4a` | −14,8 dB | 108 Bondgården, 122 Hagen, 130 Washington; förslag 111 Skogen |
+| **Staden** (klarinett, pizzicato, piano, harpa, 84 slag/min) | `staden/staden-badd-a-lang.m4a` | −14,5 dB | 128 Berlin, 134 London |
+
+138 Australien och 139 Indien har ingen melodi än: välj den som passar bäst när de byggs, eller föreslå en ny. Savannens B (`savannen/savann-badd-b-lang.m4a`, −13,9 dB) och isens B används inte i nya byggen. **Publicerat får vara:** 108 är live och 104, 106 och 107 är schemalagda på YouTube med savannens B; skripten är bytta, filmerna på YouTube inte.
+
+**De sex långa melodierna** (Paris, Tokyo, Stockholm, varm, landet, staden) är gjorda 2026-12-29 med `python3 gor-stad.py <namn>` (ElevenLabs Music, 4:00 i åtta delar à 30 s, G-dur, bara instrument; prompterna står i skriptet, ca 3 600 krediter per tagning, högst två åt gången på kontot). Sedan `python3 korta-tystnad.py` om tagningen har ett tyst hål, och `SKARV=slut python3 savannen/slinga.py a ../<namn>/<namn>-badd <slag/min>`, som jämnar nivån och gör 5:00: tagningen klingar ut, vilar 1,2 s och börjar om från början (ingen taktskarv). Sanna har inte lyssnat på dem i filmerna än.
+
+| Fil | Song-id | Att veta |
+|---|---|---|
+| `paris/paris-badd-a.mp3` | `KJbbYprsdgP1bJz62Mbu` | tagningen hade 29,6 s tystnad vid 2:38 (delen *Resting* blev tyst), kortad till en takt; originalet är `-original.mp3`. Börjar om vid 3:28 |
+| `tokyo/tokyo-badd-a.mp3` | `dBWz984oHABf2xINtvZ2` | två hål (6 s vid 2:49, 4 s vid 3:50) kortade till 1,5 s; originalet är `-original.mp3`. Börjar om vid 3:52 |
+| `stockholm/stockholm-badd-a.mp3` | `Xg4qy4cLFXVjP15DwE71` | inga hål, börjar om vid 3:57 |
+| `varm/varm-badd-a.mp3` | `2HoOhDiXfLWR0FaMziQX` | inga hål, börjar om vid 3:59 |
+| `landet/landet-badd-a.mp3` | `OQMGVkx4YaU8iryHHuzG` | inga hål, börjar om vid 3:58 |
+| `staden/staden-badd-a.mp3` | `v2uxuO6xmOYTd6Y58cZS` | inga hål, börjar om vid 3:55 |

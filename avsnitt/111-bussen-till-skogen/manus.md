@@ -31,7 +31,7 @@ Sanna 2026-12-24: *"let's build more kritans resa"*. Skogen står näst efter fl
 | **Kärna** | I skogen gömmer sig alla. Ett horn, några taggar, två ögon och till sist bara ett ljud |
 | **Barnet övar på** | fem djur, stor och liten, fyra nya ord (stubbe, mossa, lövhög, kotte), att lyssna, att härma (skaka på huvudet, kura ihop sig, blinka) |
 | **Vardag och tack** | *"Tack, kritan!"*, *"Tack för kotten!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi som i alla resor |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan landets melodi (förslag), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 5:05 med prenumerera-kortet (se **Längden**) |
 

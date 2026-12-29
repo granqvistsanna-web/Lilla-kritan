@@ -2,7 +2,7 @@
 python3 ljud/bygg-ljud.py ljud/ny-mix.wav   → mastrad −14 LUFS. Sedan LJUD=ljud/ny-mix.wav bash satt-ihop.sh ljud   (från nalle-flow/)"""
 import re,subprocess,sys,json,glob,os,numpy as np
 from scipy.signal import butter,sosfiltfilt
-SR=48000; R='../../..'; BUSS,MEL=-13.,-13.9; TOT=8051/30
+SR=48000; R='../../..'; BUSS,MEL=-13.,-15.4; TOT=8051/30
 # EN=en|de|pl: språkversionen (../en-karta.mjs): språkets repliker, alla tider omräknade, kortet på språket, och nallens ljud som säger ett svenskt ord utbytta
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta.json')) if SPR else None; fram=till=lambda t:t
 if EN: TOT=EN['rutor']/30; KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS)
@@ -75,7 +75,7 @@ p=np.cumsum(varv)%(len(diesel)-1); buss=np.interp(p,np.arange(len(diesel)),diese
 luft=bp(mono(o+'broms-801435.mp3',1.5),300,4500); luft/=abs(luft).max()
 for t in map(ny,(11.5,28.2,57.4,84.73,159.363,189.963,237.233)): a=int(fram(t)*SR); buss[a:a+len(luft)]+=luft*.24
 buss=np.repeat(buss[:,None],2,1)*db(BUSS)
-mel=np.zeros((n,2)); m=las(R+'/assets/ljud/musik/kritans-resa/savannen/savann-badd-b-lang.m4a',0,250.+TOT-8051/30); lagg(mel,m,9.9,MEL,1.2,3.5)    # efter introjingeln, ut före slutjingeln (4:17)
+mel=np.zeros((n,2)); m=las(R+'/assets/ljud/musik/kritans-resa/savannen/savann-badd-a-lang.m4a',0,250.+TOT-8051/30); lagg(mel,m,9.9,MEL,1.2,3.5)    # efter introjingeln, ut före slutjingeln (4:17)
 # bussen och melodin ger plats åt Malin
 h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
 for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y

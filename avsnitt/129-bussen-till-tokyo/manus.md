@@ -122,7 +122,7 @@ Stegen är skrivna 27/12, innan något av dem har körts för den här filmen.
 | **Kärna** | Något vackert kan vara över på en liten stund, och då tittar man noga |
 | **Barnet övar på** | fyra nya ord, snabbt och sakta, rosa, och att titta nära (ringarna runt ögonen, mönstret på karpen) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan Tokyos egen melodi, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 

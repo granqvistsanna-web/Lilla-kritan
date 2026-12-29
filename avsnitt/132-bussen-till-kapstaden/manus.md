@@ -90,7 +90,7 @@ Nya fikasaker, godkända av Sanna 28/12: den flätade kakan, koeksister (30, 31,
 | **Kärna** | Vädret kan klä på ett berg |
 | **Barnet övar på** | fyra nya ord, prickig och randig, platt, och söt och klibbig |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi A, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:55 med prenumerera-kortet, skattad mot 124 (se Delarna) |
 
