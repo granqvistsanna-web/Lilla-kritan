@@ -1,5 +1,5 @@
 {
- "at": 1798557862,
+ "at": 1798557872,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798555331
+   "koad": 1798555331,
+   "start": 1798557871
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
