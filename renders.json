@@ -1,5 +1,5 @@
 {
- "at": 1798541212,
+ "at": 1798541894,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798538532,
    "start": 1798538608,
    "slut": 1798539466,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798538538,
-   "start": 1798538975,
-   "slut": 1798539160,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798539838,
-   "start": 1798540217
+   "start": 1798540217,
+   "slut": 1798541893,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa",
