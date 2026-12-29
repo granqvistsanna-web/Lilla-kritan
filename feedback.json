@@ -30815,9 +30815,10 @@
   "sec": 83,
   "tags": [],
   "note": "mention vikingar",
-  "fixed": false,
+  "fixed": true,
   "at": 1798539915411,
-  "render": "2026-12-29 10:03 (Oslo med Malins röst. Ny melodi 29/12 (isens melodi), bilden är den Sanna godkände. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:03 (Oslo med Malins röst. Ny melodi 29/12 (isens melodi), bilden är den Sanna godkände. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798546622288
  },
  "ygcia7nqfomy8k9pe9": {
   "ep": "136",
@@ -30825,9 +30826,10 @@
   "sec": 234,
   "tags": [],
   "note": "jump one more time",
-  "fixed": false,
+  "fixed": true,
   "at": 1798539984081,
-  "render": "2026-12-29 10:03 (Oslo med Malins röst. Ny melodi 29/12 (isens melodi), bilden är den Sanna godkände. Ingen människa har lyssnat än.)"
+  "render": "2026-12-29 10:03 (Oslo med Malins röst. Ny melodi 29/12 (isens melodi), bilden är den Sanna godkände. Ingen människa har lyssnat än.)",
+  "fixedAt": 1798546622288
  },
  "hw1utvygqqmy8kadqb": {
   "ep": "137",
