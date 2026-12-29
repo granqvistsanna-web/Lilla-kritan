@@ -1,5 +1,5 @@
 {
- "at": 1798536631,
+ "at": 1798536651,
  "jobb": [
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798535983,
    "start": 1798536104,
    "slut": 1798536148,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798536015,
-   "start": 1798536106,
-   "slut": 1798536135,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798536438,
-   "start": 1798536605
+   "start": 1798536605,
+   "slut": 1798536650,
+   "kod": 0
   }
  ]
 }
