@@ -1,5 +1,5 @@
 {
- "at": 1798567705,
+ "at": 1798567987,
  "jobb": [
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
@@ -120,6 +120,11 @@
    "start": 1798567471,
    "slut": 1798567594,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/067-grodan-och-badbollen-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798567987
   }
  ]
 }
