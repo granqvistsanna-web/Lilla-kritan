@@ -24684,7 +24684,8 @@
   "rendered": "2026-12-29 10:19 (Ny melodi 29/12: den varma (nylongitarr, lugn bossa). Bara musiken är bytt, bilden och rösten är som förut. Första versionen med rösten. Träden och tuvorna står på samma plats utifrån och i fönstret, så inget hoppar när kameran åker in. Fråga: första teckningen är en varm sten. I 132 tyckte du att den saken var konstig, vill du byta den här också? Det kräver tre nya repliker. Ingen människa har lyssnat än.)",
   "file": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning.mp4",
   "status": "granska",
-  "name": "123 Bussen till Madagaskar"
+  "name": "123 Bussen till Madagaskar",
+  "approved": null
  },
  "JP-short-064-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-en-1226-0942.mp4",
@@ -25651,8 +25652,9 @@
   "duration": 296.3,
   "rendered": "2026-12-29 10:09 (Ny melodi 29/12: stadsmelodin (klarinett, pizzicato, harpa). Bara musiken är bytt, bilden och rösten är som förut. Malins röst är inlagd och båda anteckningarna är åtgärdade: bakverken ligger ner på faten i kiosken och ledningarna över spårvagnen är svagare. I fikateckningen visas kringlan fortfarande framifrån ovanför fatet, så att den går att gissa. Säg till om den också ska ligga ner. Ingen människa har lyssnat än.)",
   "file": "avsnitt/128-bussen-till-berlin/film/avsnitt-128-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "Bussen till Berlin"
+  "status": "klar",
+  "name": "Bussen till Berlin",
+  "approved": 1798539213801
  },
  "080-en-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/080-en-ny-1227-1842.mp4",
@@ -25677,8 +25679,9 @@
   "duration": 307.6,
   "rendered": "2026-12-29 10:12 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Alla sju anteckningarna är åtgärdade: pannkakskiosken är borta ur första bilden och kommer vid fikat, där mannen vinkar en gång. Husraden är hel utan skarvar, med en blekare rad bakom. Bäcken låter 8 dB lägre, fontänens skål är större, det är färre träd på högst två djup, och inget träd försvinner plötsligt. Ingen människa har lyssnat än.)",
   "file": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "130 Bussen till Washington"
+  "status": "klar",
+  "name": "130 Bussen till Washington",
+  "approved": 1798538855453
  },
  "132": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/132-1229-1025.mp4",
@@ -26946,8 +26949,9 @@
   "duration": 51.2,
   "rendered": "2026-12-29 09:40 (prov 51 s: öppningen + nallen och klockan. Nalle v2 med ögon. Nya repliker som textremsa. Ingen människa har lyssnat på älgens hej-ljud än.)",
   "file": "produktion/youtube/alfabet/abc-vaska/k/film/prov/abc-vaska-k-prov-gissa.mp4",
-  "status": "granska",
-  "name": "ABC väska K, prov: älgen hälsar, nallen gömmer sig, gissa ljudet"
+  "status": "arkiv",
+  "name": "ABC väska K, prov: älgen hälsar, nallen gömmer sig, gissa ljudet",
+  "approved": 1798540067992
  },
  "ABC-a4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-a4-1229-1119.mp4",
