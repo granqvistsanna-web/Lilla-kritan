@@ -1,14 +1,6 @@
 {
- "at": 1798565191,
+ "at": 1798565453,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798559537,
-   "start": 1798559537,
-   "slut": 1798560313,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798564666,
-   "start": 1798565103
+   "start": 1798565103,
+   "slut": 1798565452,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
