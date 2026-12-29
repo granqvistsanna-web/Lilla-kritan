@@ -1,5 +1,5 @@
 {
- "at": 1798535121,
+ "at": 1798535165,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -8,14 +8,6 @@
    "start": 1798533040,
    "slut": 1798533391,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798532861,
-   "start": 1798533252,
-   "slut": 1798533337,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -131,7 +123,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798533587,
-   "start": 1798535119
+   "start": 1798535119,
+   "slut": 1798535164,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
