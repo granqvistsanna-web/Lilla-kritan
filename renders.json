@@ -1,14 +1,6 @@
 {
- "at": 1798580172,
+ "at": 1798580190,
  "jobb": [
-  {
-   "text": "avsnitt/063-hosten-i-boken/scener/boken",
-   "vad": "kort bit",
-   "koad": 1798571113,
-   "start": 1798571174,
-   "slut": 1798571620,
-   "kod": 0
-  },
   {
    "text": "avsnitt/062-sommaren-i-boken/scener/boken",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798580162,
-   "start": 1798580163
+   "start": 1798580163,
+   "slut": 1798580190,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
