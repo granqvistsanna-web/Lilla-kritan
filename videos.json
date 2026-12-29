@@ -26870,7 +26870,8 @@
   "duration": 141.3,
   "rendered": "2026-12-29 02:36 (Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-pl.mp4",
-  "status": "pagar",
-  "name": "098 Traktor pomaga konikowi (polska)"
+  "status": "klar",
+  "name": "098 Traktor pomaga konikowi (polska)",
+  "approved": 1798508450913
  }
 }
