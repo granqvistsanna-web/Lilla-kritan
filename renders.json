@@ -1,14 +1,6 @@
 {
- "at": 1798539841,
+ "at": 1798539885,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798538274,
-   "start": 1798538274,
-   "slut": 1798538300,
-   "kod": 0
-  },
   {
    "text": "rendera-hav.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "rutor.sh",
    "vad": "render",
    "koad": 1798539492,
-   "start": 1798539809
+   "start": 1798539809,
+   "slut": 1798539881,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
