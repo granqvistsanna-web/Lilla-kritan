@@ -1,14 +1,6 @@
 {
- "at": 1798557955,
+ "at": 1798558079,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "sätter ihop",
-   "koad": 1798551905,
-   "start": 1798552523,
-   "slut": 1798553572,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798555331,
-   "start": 1798557871
+   "start": 1798557871,
+   "slut": 1798558078,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
