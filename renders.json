@@ -1,5 +1,5 @@
 {
- "at": 1798565474,
+ "at": 1798565486,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798564989
+   "koad": 1798564989,
+   "start": 1798565486
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
