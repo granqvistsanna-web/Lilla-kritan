@@ -1,14 +1,6 @@
 {
- "at": 1798586630,
+ "at": 1798586822,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798580327,
-   "start": 1798580328,
-   "slut": 1798580705,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/141-bussen-till-polen/prov/lagan.py",
    "vad": "render",
    "koad": 1798586311,
-   "start": 1798586312
+   "start": 1798586312,
+   "slut": 1798586821,
+   "kod": 143
   },
   {
    "text": "okänt jobb",
