@@ -1,5 +1,5 @@
 {
- "at": 1798530079,
+ "at": 1798530306,
  "jobb": [
   {
    "text": "avsnitt/104-bussen-till-savannen",
@@ -7,14 +7,6 @@
    "koad": 1798520679,
    "start": 1798520679,
    "slut": 1798521440,
-   "kod": 0
-  },
-  {
-   "text": "kor2.sh",
-   "vad": "render",
-   "koad": 1798520829,
-   "start": 1798520829,
-   "slut": 1798520915,
    "kod": 0
   },
   {
@@ -146,7 +138,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
    "koad": 1798529536,
-   "start": 1798529731
+   "start": 1798529731,
+   "slut": 1798530306,
+   "kod": 0
   },
   {
    "text": "sprak.sh --de",
