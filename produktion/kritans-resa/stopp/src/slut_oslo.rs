@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// domherren, skeppet, rådjuret, hoppbacken, våfflan, granen, fågelbordet: 2,15 s emellan
+/// domherren, skeppet, rådjuret, hoppbacken, våfflan, tröjan, skidorna: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.31;
 /// bussen stannar strax efter fågelbordet, med hoppbacken bakom
@@ -33,7 +33,7 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 const Z: f32 = -0.22;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
-const ORD_X: [f64; 7] = [1330., 1240., 1330., 1210., 1190., 1130., 1130.];
+const ORD_X: [f64; 7] = [1330., 1240., 1330., 1210., 1190., 1195., 1160.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// så långt bort börjar skogen
@@ -42,6 +42,7 @@ const KANT_Z: f32 = -0.75;
 const HOJD: [f64; 2] = [0.17, 0.33];
 /// staketet domherren sitter på (m)
 const STAKET_M: f64 = 0.10;
+const LINA: [f64; 2] = [0.29, 0.40]; const TROJA_M: [f64; 2] = [0.30, 0.09]; const NYPA: f64 = 0.075;   // tröjan på torklinan: halva linan och dess höjd, tröjans höjd och luften under den, nypornas plats (m)
 /// kiosken med kafékvinnan och våfflorna på disken (Sanna 28/12: "place waffles in kiosk with cafekvinna"): 129:s kiosk och 126:s kvinna. Höjden (m), och i kioskens px (490 × 520): fönstret (vänster, topp, höger, disken), kvinnan (vänster, topp, skala), fatet (mitten, foten, höjden)
 const KIOSK_M: f64 = 0.50; const RUTA: [f64; 4] = [104., 238., 386., 372.]; const HON: [f64; 3] = [222., 243., 0.145]; const FATET: [f64; 3] = [178., 389., 92.];
 /// skeppets skrov i återblicken och när vi säger hej då (bildens px), och hur långt ut skeppet ligger (z)
@@ -128,6 +129,19 @@ impl SlutOslo {
     }
     /// domherren på ett staket med snö. x: staketets mitt
     fn domherren<'a>(&self, t: f64, k: Vec3, x: f64, z: f32, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); fframes::svgr!(<g>{self.sak(t, k, STAKET, x - 0.93 * STAKET_M * STAKET.1, z, STAKET_M, false, ctx)}{self.sak(t, k, STAKET, x, z, STAKET_M, false, ctx)}{self.djuret(0, t, sx, sy - STAKET_M * STAKET_YTA * m, m, ctx)}</g>) }
+    /// tröjans torklina: två stolpar i snön och en lina som hänger lite. Ett mått för båda: linans höjd vid x från mitten (m)
+    fn lina_y(x: f64) -> f64 { LINA[1] - 0.022 * (1. - (x / LINA[0]).powi(2)) }
+    fn linan<'a>(&self, t: f64, k: Vec3) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, self.x[5], Z - 0.01); if !(-0.5 * m..1920. + 0.5 * m).contains(&sx) { return Svgr::empty(); } let _ = t;
+        let stolpe = |v: f64| { let (x, b, h) = (sx + v * LINA[0] * m, 0.02 * m, (LINA[1] + 0.03) * m); fframes::svgr!(<g>{skugga(x, sy, 0.05 * m, 1.)}<rect x={x - b / 2.} y={sy - h} width={b} height={h + 2.} rx={0.25 * b} fill="#9A6A42" /><rect x={x + 0.08 * b} y={sy - h} width={0.42 * b} height={h + 2.} rx={0.2 * b} fill="#855A37" />
+            <ellipse cx={x} cy={sy - h} rx={0.95 * b} ry={0.55 * b} fill="#F4FAFE" /><ellipse cx={x} cy={sy + 0.1 * b} rx={1.7 * b} ry={0.5 * b} fill="#F4FAFE" /></g>) };
+        fframes::svgr!(<g>{stolpe(-1.)}{stolpe(1.)}<path d={format!("M{:.1} {:.1} Q{sx:.1} {:.1} {:.1} {:.1}", sx - LINA[0] * m, sy - LINA[1] * m, sy - (LINA[1] - 0.044) * m, sx + LINA[0] * m, sy - LINA[1] * m)} fill="none" stroke="#F3E7CF" stroke-width={0.0075 * m} stroke-linecap="round" /></g>)
+    }
+    /// klädnyporna framför tröjan, på axlarna
+    fn nyporna<'a>(&self, t: f64, k: Vec3) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, self.x[5], Z); if !(-0.5 * m..1920. + 0.5 * m).contains(&sx) { return Svgr::empty(); } let _ = t;
+        let r: Vec<Svgr<'a>> = [-NYPA, NYPA].iter().map(|&v| { let (x, y, b, h) = (sx + v * m, sy - Self::lina_y(v) * m, 0.013 * m, 0.042 * m); fframes::svgr!(<g><rect x={x - b / 2.} y={y - 0.35 * h} width={b} height={h} rx={0.3 * b} fill="#F2B84B" /><rect x={x + 0.05 * b} y={y - 0.35 * h} width={0.4 * b} height={h} rx={0.2 * b} fill="#D99A33" /></g>) }).collect(); fframes::svgr!(<g>{r}</g>)
+    }
     /// kiosken med snö på taket, ställd så att fatet på disken hamnar på ordets plats
     fn kiosken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (sx, sy, m) = self.plats(k, self.x[4] + (245. - FATET[0]) * KIOSK_M / 520., Z - 0.02); let h = KIOSK_M * m; if !(-h..1920. + h).contains(&sx) { return Svgr::empty(); }
@@ -159,8 +173,8 @@ impl SlutOslo {
             {runt(LYKTA, 0, 0.27, 0.27)}{runt(GRAN3, 0, 0.42, 0.20)}{self.domherren(t, k, self.x[0], Z, ctx)}
             {runt(GRAN1, 2, 0.36, 0.52)}{runt(GRAN2, 2, -0.36, 0.40)}{runt(BUSKE, 2, -0.30, 0.06)}{self.djuret(1, t, hx, hy, hm, ctx)}
             {self.kiosken(t, k, ctx)}{self.sak_ord(4, t, k, FATET[2] * KIOSK_M / 520., FAT_VAFFLOR.1, 0., (520. - FATET[1]) * KIOSK_M / 520., |hp| bild(FAT_VAFFLOR, hp))}
-            {self.sak_ord(5, t, k, 0.36, GRANEN_LITEN.1, 0.4, 0., |hp| bild(GRANEN_LITEN, hp))}
-            {self.sak_ord(6, t, k, 0.24, FAGELBORD.1, 0.34, 0., |hp| bild(FAGELBORD, hp))}{runt(BUSKE, 6, 0.3, 0.06)}</g>)
+            {self.linan(t, k)}{self.sak_ord(5, t, k, TROJA_M[0], TROJAN_LITEN.1, 0., TROJA_M[1], |hp| bild(TROJAN_LITEN, hp))}{self.nyporna(t, k)}
+            {self.sak_ord(6, t, k, 0.32, SKIDORNA_LITEN.1, 0., 0.016, |hp| bild(SKIDORNA_LITEN, hp))}{self.sak(t, k, DRIVA_LAG, self.x[6], Z + 0.01, 0.062, false, ctx)}{runt(BUSKE, 6, 0.3, 0.06)}</g>)
     }
     /// framme: hoppbacken bakom bussen, och i hejdå-bilden djuren och skeppet. (backen, det som ligger ovanpå skymningen)
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> (Svgr<'a>, Svgr<'a>) {
