@@ -1,14 +1,6 @@
 {
- "at": 1798565938,
+ "at": 1798565959,
  "jobb": [
-  {
-   "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
-   "vad": "kort bit",
-   "koad": 1798562369,
-   "start": 1798562600,
-   "slut": 1798562753,
-   "kod": 0
-  },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798564989,
-   "start": 1798565486
+   "start": 1798565486,
+   "slut": 1798565958,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
