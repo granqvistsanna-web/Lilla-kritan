@@ -1,5 +1,5 @@
 {
- "at": 1798529722,
+ "at": 1798529732,
  "jobb": [
   {
    "text": "avsnitt/104-bussen-till-savannen",
@@ -145,7 +145,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798529536
+   "koad": 1798529536,
+   "start": 1798529731
   }
  ]
 }
