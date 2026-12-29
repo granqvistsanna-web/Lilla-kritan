@@ -1,5 +1,5 @@
 {
- "at": 1798557148,
+ "at": 1798557231,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798551391,
    "start": 1798552385,
    "slut": 1798552545,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
-   "vad": "render",
-   "koad": 1798551624,
-   "start": 1798552469,
-   "slut": 1798552508,
    "kod": 0
   },
   {
@@ -77,7 +69,9 @@
    "text": "produktion/kritans-resa",
    "vad": "sätter ihop",
    "koad": 1798552533,
-   "start": 1798553785
+   "start": 1798553785,
+   "slut": 1798557230,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
