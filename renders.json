@@ -1,5 +1,5 @@
 {
- "at": 1798564091,
+ "at": 1798564093,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798556752,
    "start": 1798558167,
    "slut": 1798558583,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/a",
-   "vad": "render",
-   "koad": 1798557253,
-   "start": 1798558291,
-   "slut": 1798558374,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "rendera-berlin.sh",
    "vad": "render",
    "koad": 1798562872,
-   "start": 1798563551
+   "start": 1798563551,
+   "slut": 1798564091,
+   "kod": 0
   },
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
@@ -147,6 +141,11 @@
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798564090
+  },
+  {
+   "text": "okänt jobb",
+   "vad": "render",
+   "koad": 1798564091
   }
  ]
 }
