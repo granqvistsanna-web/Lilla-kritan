@@ -1,5 +1,5 @@
 {
- "at": 1798551060,
+ "at": 1798551073,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hagen.sh",
    "vad": "sätter ihop",
-   "koad": 1798550000
+   "koad": 1798550000,
+   "start": 1798551073
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
