@@ -1,14 +1,6 @@
 {
- "at": 1798509948,
+ "at": 1798510877,
  "jobb": [
-  {
-   "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken",
-   "vad": "render",
-   "koad": 1798507724,
-   "start": 1798507724,
-   "slut": 1798508262,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-de.mp4",
    "vad": "render",
    "koad": 1798509645,
-   "start": 1798509645
+   "start": 1798509645,
+   "slut": 1798510877,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/t/film/abc-vaska-t-rost-snabb-2.mp4",
