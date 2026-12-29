@@ -1,5 +1,5 @@
 {
- "at": 1798572731,
+ "at": 1798573308,
  "jobb": [
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
@@ -7,14 +7,6 @@
    "koad": 1798566709,
    "start": 1798567130,
    "slut": 1798567459,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798566773,
-   "start": 1798567344,
-   "slut": 1798567351,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/072-kaninen-och-isen-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798572291,
-   "start": 1798572697
+   "start": 1798572697,
+   "slut": 1798573307,
+   "kod": 0
   }
  ]
 }
