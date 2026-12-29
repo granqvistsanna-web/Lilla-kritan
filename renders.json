@@ -1,5 +1,5 @@
 {
- "at": 1798546302,
+ "at": 1798546837,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798541112,
    "start": 1798543822,
    "slut": 1798544382,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "kort bit",
-   "koad": 1798541211,
-   "start": 1798543906,
-   "slut": 1798543943,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798544841,
-   "start": 1798546300
+   "start": 1798546300,
+   "slut": 1798546836,
+   "kod": 1
   },
   {
    "text": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning.mp4",
