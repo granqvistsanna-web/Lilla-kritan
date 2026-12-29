@@ -30187,9 +30187,10 @@
   "sec": 65,
   "tags": [],
   "note": "call her rosa dinon",
-  "fixed": false,
+  "fixed": true,
   "at": 1798484932513,
-  "render": "2026-12-28 19:40 (Med Malins röst.)"
+  "render": "2026-12-28 19:40 (Med Malins röst.)",
+  "fixedAt": 1798529896133
  },
  "o6870zfqbzmy7nijiu": {
   "ep": "dinoland-7",
@@ -30208,9 +30209,10 @@
   "sec": 85,
   "tags": [],
   "note": "en flygande dinosauie och säg arten",
-  "fixed": false,
+  "fixed": true,
   "at": 1798485004041,
-  "render": "2026-12-28 19:40 (Med Malins röst.)"
+  "render": "2026-12-28 19:40 (Med Malins röst.)",
+  "fixedAt": 1798529896133
  },
  "5wxzmczbt1my7nknfw": {
   "ep": "dinoland-7",
