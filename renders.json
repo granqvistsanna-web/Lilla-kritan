@@ -1,5 +1,5 @@
 {
- "at": 1798546300,
+ "at": 1798546302,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798544841
+   "koad": 1798544841,
+   "start": 1798546300
   },
   {
    "text": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning.mp4",
