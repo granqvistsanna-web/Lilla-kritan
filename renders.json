@@ -1,5 +1,5 @@
 {
- "at": 1798535181,
+ "at": 1798535183,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-vaska-h/skript/bygg-stillar.sh",
    "vad": "render",
-   "koad": 1798535062
+   "koad": 1798535062,
+   "start": 1798535182
   }
  ]
 }
