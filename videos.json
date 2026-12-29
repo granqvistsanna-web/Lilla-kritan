@@ -24438,11 +24438,11 @@
   "name": "120 Bussen till havet: stillbilder"
  },
  "120": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/120-1225-2000.mp4",
-  "duration": 270.7,
-  "rendered": "2026-12-25 20:00 (grov förhandsvisning utan ljud, raderna som text)",
-  "file": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning-text.mp4",
-  "status": "klar",
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/120-1229-0206.mp4",
+  "duration": 291.6,
+  "rendered": "2026-12-29 02:06 (Första versionen med Malins röst. Klippan i första bilden står längre åt höger, så att den inte skymtar i fönstret och sedan försvinner när kameran åker in. Lyssna gärna på raderna 10, 22, 27, 30 och 46, där pauserna vid klippen är korta. Ingen människa har lyssnat än.)",
+  "file": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
+  "status": "granska",
   "name": "120 Bussen till havet",
   "approved": 1798278886446
  },
