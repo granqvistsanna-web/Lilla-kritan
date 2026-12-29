@@ -1,5 +1,5 @@
 {
- "at": 1798546271,
+ "at": 1798546300,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798541112,
    "start": 1798543822,
    "slut": 1798544382,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "kort bit",
-   "koad": 1798541209,
-   "start": 1798543873,
-   "slut": 1798543895,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --en",
    "vad": "sätter ihop",
    "koad": 1798544651,
-   "start": 1798546035
+   "start": 1798546035,
+   "slut": 1798546300,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa",
