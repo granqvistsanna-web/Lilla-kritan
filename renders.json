@@ -1,5 +1,5 @@
 {
- "at": 1798548762,
+ "at": 1798548768,
  "jobb": [
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --en",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
-   "koad": 1798548300
+   "koad": 1798548300,
+   "start": 1798548767
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
