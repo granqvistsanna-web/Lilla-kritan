@@ -1,5 +1,5 @@
 {
- "at": 1798537128,
+ "at": 1798537129,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798536106,
    "start": 1798536271,
    "slut": 1798536375,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798536144,
-   "start": 1798536295,
-   "slut": 1798536295,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798536971,
-   "start": 1798536971
+   "start": 1798536971,
+   "slut": 1798537128,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
