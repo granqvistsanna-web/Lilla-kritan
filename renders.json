@@ -1,14 +1,6 @@
 {
- "at": 1798563596,
+ "at": 1798563704,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798555382,
-   "start": 1798557935,
-   "slut": 1798558157,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
    "vad": "kort bit",
    "koad": 1798562967,
-   "start": 1798563540
+   "start": 1798563540,
+   "slut": 1798563703,
+   "kod": 0
   },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
