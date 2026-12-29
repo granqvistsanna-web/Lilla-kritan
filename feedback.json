@@ -30253,9 +30253,10 @@
   "sec": 45,
   "tags": [],
   "note": "polish hold of flower. add more eply sounds of elk in the beginning too",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528620944,
-  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537646496
  },
  "vwvdcy7oxomy8dk68a": {
   "ep": "ABC-t4",
@@ -30263,9 +30264,10 @@
   "sec": 130,
   "tags": [],
   "note": "maybe some more elemens of gissa ljudet vem showing image in bag so there will be some guessing elements when it works",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528715146,
-  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537646496
  },
  "7mr04ali18my8dkv8f": {
   "ep": "ABC-t4",
@@ -30273,9 +30275,10 @@
   "sec": 180,
   "tags": [],
   "note": "change bakfram till bak och fram eller bakvänd",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528747551,
-  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537646496
  },
  "eib70lk9zfmy8dlht9": {
   "ep": "ABC-t4",
@@ -30283,9 +30286,10 @@
   "sec": 215,
   "tags": [],
   "note": "polish transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528776813,
-  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537646496
  },
  "pgfptx49e4my8dmwsd": {
   "ep": "ABC-t4",
@@ -30293,9 +30297,10 @@
   "sec": 282,
   "tags": [],
   "note": "need outro",
-  "fixed": false,
+  "fixed": true,
   "at": 1798528842877,
-  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)"
+  "render": "2026-12-29 03:07 (Malins röst och älgens ljud inlagda, textremsan borta. Ingen människa har lyssnat på Malins röst än.)",
+  "fixedAt": 1798537646496
  },
  "r3vft4er02my8dnit1": {
   "ep": "ABC-k4",
