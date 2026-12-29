@@ -26922,5 +26922,13 @@
   "file": "produktion/da2/stenar-till-frukten/kritig/dinoland-stenar-till-frukten-pl.mp4",
   "status": "klar",
   "name": "Dinoland 1 Dinozaur chce owoce (polska)"
+ },
+ "104-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-de-1229-0602.mp4",
+  "duration": 273.1,
+  "rendered": "2026-12-29 06:03 (Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-de.mp4",
+  "status": "pagar",
+  "name": "104 Mit dem Bus in die Savanne (tyska)"
  }
 }
