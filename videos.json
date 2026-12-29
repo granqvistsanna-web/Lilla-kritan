@@ -26928,7 +26928,8 @@
   "duration": 273.1,
   "rendered": "2026-12-29 06:03 (Språket är kollat av maskin, inte av en tysktalande.)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-de.mp4",
-  "status": "pagar",
-  "name": "104 Mit dem Bus in die Savanne (tyska)"
+  "status": "klar",
+  "name": "104 Mit dem Bus in die Savanne (tyska)",
+  "approved": 1798520952472
  }
 }
