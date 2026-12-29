@@ -1,5 +1,5 @@
 {
- "at": 1798535884,
+ "at": 1798535886,
  "jobb": [
   {
    "text": "avsnitt/130-bussen-till-washington/film/avsnitt-130-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798535474,
    "start": 1798535474,
    "slut": 1798535534,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798535485,
-   "start": 1798535485,
-   "slut": 1798535503,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798535747,
-   "start": 1798535823
+   "start": 1798535823,
+   "slut": 1798535886,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
