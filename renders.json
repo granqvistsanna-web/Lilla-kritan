@@ -1,5 +1,5 @@
 {
- "at": 1798530707,
+ "at": 1798530775,
  "jobb": [
   {
    "text": "kor.py",
@@ -31,14 +31,6 @@
    "koad": 1798526993,
    "start": 1798530347,
    "slut": 1798530386,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "förhandsvisning",
-   "koad": 1798527793,
-   "start": 1798527944,
-   "slut": 1798528085,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/a",
    "vad": "render",
    "koad": 1798530406,
-   "start": 1798530707
+   "start": 1798530707,
+   "slut": 1798530775,
+   "kod": 0
   }
  ]
 }
