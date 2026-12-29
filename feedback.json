@@ -30991,9 +30991,10 @@
   "sec": 132,
   "tags": [],
   "note": "plce tång in front of stone",
-  "fixed": false,
+  "fixed": true,
   "at": 1798551022437,
-  "render": "2026-12-29 13:28 (förhandsvisning, sex noter inlagda)"
+  "render": "2026-12-29 13:28 (förhandsvisning, sex noter inlagda)",
+  "fixedAt": 1798557288275
  },
  "aam4fewp3pmy8quyaw": {
   "ep": "120",
@@ -31001,9 +31002,10 @@
   "sec": -1,
   "tags": [],
   "note": "lower music a bit",
-  "fixed": false,
+  "fixed": true,
   "at": 1798551053096,
-  "render": "2026-12-29 13:28 (förhandsvisning, sex noter inlagda)"
+  "render": "2026-12-29 13:28 (förhandsvisning, sex noter inlagda)",
+  "fixedAt": 1798557288275
  },
  "h2pub43b7rmy8qznyx": {
   "ep": "ABC-n4",
