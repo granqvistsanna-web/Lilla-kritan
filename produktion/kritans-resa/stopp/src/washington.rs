@@ -1,7 +1,7 @@
 //! 130 Bussen till Washington: de fyra stoppen (tvättbjörnen, Vita huset, gåsen, Washingtonmonumentet). Som paris.rs: egen plats bredvid, inget i de andra resorna ändras.
 //! Dockorna: avsnitt/130-bussen-till-washington/dockor/bygg.py, lagren och måtten: ../klipp-washington.py. Alla mått i fönstrets px (1640 × 923, ca 830 syns). Grader som i SVG: + = medurs.
 //! Nallen sitter över x < 470. Klippen utifrån vid stopp 2 och 4 ritas av washington_vag.rs, i samma stopp. Tornet och den långa dammen syns inte före stopp 4.
-use crate::{bump, fonster, gulkrita, kopenhamn::{bild, flyter, krus, ringar}, mjuk, paris::{defs, liv_sak, mul, narbild, pa, skugga, stall, steg, vind, vrid, Pose}, paris_matt::Bild, washington_matt::*, washington_rader::*, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
+use crate::{bump, fonster, gulkrita, kopenhamn::{bild, flyter, krus, ringar}, mjuk, paris::{defs, dis, liv_sak, mul, narbild, pa, skugga, stall, steg, vind, vrid, Pose}, paris_matt::Bild, washington_matt::*, washington_rader::*, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
 use fframes::{FFramesContext, Svgr};
 use kresa_savann::{Land, Prov};
 use std::f64::consts::{PI, TAU};
@@ -28,17 +28,20 @@ fn lag1() -> f64 { static L: std::sync::OnceLock<f64> = std::sync::OnceLock::new
 const KVARTER: [(f64, f64, i32, f64, f64, f64); 2] = [(5113.75, GATSLUT[1] - 0.026 * HUS_H * HUSRAD.1, 2, HUS_Y, HUS_H, HUS_P), (13850., -944., 3, 694., 320., 0.7)];
 /// så tätt sitter husraderna: bilden har luft utanför väggarna, här möts vägg och vägg
 const HUSSTEG: f64 = 0.974;
-/// en husrad med klippt häck framför, från x = a, i fönstrets px (eller bildens, i återblicken)
-pub(crate) fn kvarter<'a>(a: f64, n: i32, y: f64, h: f64, till: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+/// taken på kvarteret bakom (krav 3, 28/12: husrad på två djup): så långt upp och åt vänster, i delar av husradens höjd och bredd. Samma fart som raden framför, så att inget rör sig för sig
+const BAKOM: [f64; 2] = [0.15, 0.37];
+/// en husrad med klippt häck framför, från x = a, i fönstrets px (eller bildens, i återblicken). skarv: raden fortsätter en rad till vänster, så taken bakom går över skarven
+pub(crate) fn kvarter<'a>(skarv: bool, a: f64, n: i32, y: f64, h: f64, till: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let w = h * HUSRAD.1; let sw = HUSSTEG * w; let bred = w + sw * (n - 1) as f64; let hh = 42.0_f64.min(0.14 * h); let hw = hh * HACK.1 * 0.93; let syns = |x: f64, w: f64| x + w > -600. && x < till;
     let hus: Vec<Svgr<'a>> = (0..n).map(|i| a + sw * i as f64).filter(|x| syns(*x, w)).map(|x| ctx.get_image(HUSRAD.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - h} width={w + 1.} height={h} preserveAspectRatio="none" filter="url(#pdis)" />)).into()).collect();
+    let bak: Vec<Svgr<'a>> = (if skarv { 0 } else { 1 }..n).map(|i| a + sw * i as f64 - BAKOM[1] * w).filter(|x| syns(*x, w)).map(|x| ctx.get_image(HUSRAD.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - (1. + BAKOM[0]) * h} width={w + 1.} height={h} preserveAspectRatio="none" filter="url(#wbort)" />)).into()).collect();
     let antal = (bred / hw).round(); let steg = bred / antal;
     let hack: Vec<Svgr<'a>> = (0..antal as i32).map(|i| a + steg * (i as f64 + 0.5)).filter(|x| syns(*x - steg, 2. * steg)).map(|x| bild(HACK, x, y + 0.3 * hh, 1.05 * hh, (x - a) / steg % 2. > 1., ctx)).collect();
     if hus.is_empty() { return Svgr::empty(); }
-    fframes::svgr!(<g>{hus}{hack}<rect x={a} y={y + 0.27 * hh} width={bred} height={0.35 * hh} fill="url(#pner)" opacity="0.6" /></g>)
+    fframes::svgr!(<g>{bak}{hus}{hack}<rect x={a} y={y + 0.27 * hh} width={bred} height={0.35 * hh} fill="url(#pner)" opacity="0.6" /></g>)
 }
 pub(crate) fn staden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let s = (bx - BG_FAS) / 0.15; let langre_bort: Vec<Svgr<'a>> = KVARTER.iter().map(|&(s0, x, n, y, h, p)| kvarter(x + (s0 - s) * p, n, y, h, 2500., ctx)).collect();
+    let s = (bx - BG_FAS) / 0.15; let langre_bort: Vec<Svgr<'a>> = KVARTER.iter().enumerate().map(|(i, &(s0, x, n, y, h, p))| kvarter(i == 0, x + (s0 - s) * p, n, y, h, 2500., ctx)).collect();
     fframes::svgr!(<g>{langre_bort}{stad(t, bx, HUS_Y, ctx)}{tuvorna(s, ctx)}</g>)
 }
 /// små tuvor och maskrosor i gräset hela vägen: marken syns glida lika fort som träden som står på den (Sanna 28/12: "tree suddenly go away to the left")
@@ -50,13 +53,14 @@ fn tuvorna<'a>(s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 /// allt bakom djuren, i bildens px (1640 × 923), bx: hur långt bakgrunden glidit. Husraden har foten på hus_y
 pub fn stad<'a>(_t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let w = HUS_H * HUSRAD.1; let [slut, e] = [lag1() + GATSLUT[0], GATSLUT[1]];
-    let hog = e + (slut - e) * HUS_P - s * HUS_P; let nere = slut - s; if hog < -300. && nere < -300. { return fframes::svgr!(<g>{defs()}</g>); }
+    let hog = e + (slut - e) * HUS_P - s * HUS_P; let nere = slut - s; if hog < -300. && nere < -300. { return fframes::svgr!(<g>{defs()}{dis("wbort", 0.3)}</g>); }
     let hus: Vec<Svgr<'a>> = (0..9).map(|i| hog - w - HUSSTEG * w * i as f64).filter(|x| (-w - 560. ..1660.).contains(x)).map(|x| ctx.get_image(HUSRAD.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hus_y - HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#pdis)" />)).into()).collect();
+    let bak: Vec<Svgr<'a>> = (0..9).map(|i| hog - w - HUSSTEG * w * i as f64 - BAKOM[1] * w).filter(|x| (-w - 560. ..1660.).contains(x)).map(|x| ctx.get_image(HUSRAD.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={hus_y - (1. + BAKOM[0]) * HUS_H} width={w + 1.} height={HUS_H} preserveAspectRatio="none" filter="url(#wbort)" />)).into()).collect();
     // gatan slutar med en mjukt rundad kant mot gräset; överkanten glider med husen, underkanten med djuren
     let (a, b, y) = ((hog + 26.).min(2600.), (nere + 150.).min(3400.), hus_y + 26.);
-    fframes::svgr!(<g>{defs()}<path d={format!("M-900 {y} L{:.1} {y} Q{:.1} {y} {:.1} {:.1} L{:.1} 1000 L-900 1000 Z", a, a + 40., a + 52. + 0.12 * (b - a), y + 26., b)} fill="#B9BBBD" />
+    fframes::svgr!(<g>{defs()}{dis("wbort", 0.3)}<path d={format!("M-900 {y} L{:.1} {y} Q{:.1} {y} {:.1} {:.1} L{:.1} 1000 L-900 1000 Z", a, a + 40., a + 52. + 0.12 * (b - a), y + 26., b)} fill="#B9BBBD" />
         <path d={format!("M-900 {y} L{:.1} {y} Q{:.1} {y} {:.1} {:.1} L{:.1} 1000 L-900 1000 Z", a - 16., a + 24., a + 34. + 0.12 * (b - a), y + 26., b - 24.)} fill="#D3D3D0" />
-        {hus}<rect x="-900" y={hus_y - 3.} width={(hog + 926.).max(0.)} height="27" rx="5" fill="#E2DED5" /><rect x="-900" y={hus_y + 19.} width={(hog + 926.).max(0.)} height="7" rx="3" fill="#B3B1AC" />
+        {bak}{hus}<rect x="-900" y={hus_y - 3.} width={(hog + 926.).max(0.)} height="27" rx="5" fill="#E2DED5" /><rect x="-900" y={hus_y + 19.} width={(hog + 926.).max(0.)} height="7" rx="3" fill="#B3B1AC" />
         <rect x="-900" y={hus_y - 2.} width={(hog + 910.).max(0.)} height="20" fill="url(#pner)" /><rect x="-900" y={hus_y + 26.} width={(hog + 920.).max(0.)} height="14" fill="url(#pner)" opacity="0.7" /></g>)
 }
 

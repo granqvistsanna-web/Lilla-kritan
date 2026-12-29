@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [81.8, 800.4999925925974];
+pub const FIKA: [f64; 2] = [82.7, 800.4999925926003];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KORPEN, None);
@@ -93,7 +93,7 @@ fn ute_saker() -> &'static [Sak] {
 /// utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i helsingfors_vag.rs
 const BX_UTE: f64 = BG_FAS + 540.;
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.5;
 pub struct VagenInLondon(VagenIn);
 /// i helbilden utifrån står husen längre bak, så att bussen kör på gatan; de glider ner på plats medan kameran går in mot fönstret (provets klocka)
 fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let y = HUS_Y - 18. * (1. - mjuk((t - 11.45) / 1.5)); if bx != 0. { return gata(t, bx, y, ctx); } fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{gata(t, BX_UTE, y, ctx)}</g>) }

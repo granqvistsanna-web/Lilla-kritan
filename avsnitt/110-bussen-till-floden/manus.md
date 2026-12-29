@@ -7,6 +7,10 @@ Sanna valde floden 2026-12-23 (*"Floden"*) ur [planen för nästa resor](../../f
 
 **28/12, fikapausens teckningar (Sanna: "Ja, rita om dem"):** Leran har fått stenar, en grästuva och bubblor, i bilden och i kritans teckning (`nalle-flow/fika/data/`, `stopp/media/`). Renderat 28/12 med Malins röst, teckningen och bilden stämmer överens.
 
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 5.02, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-110-forhandsvisning.mp4`, halv storlek). Pilen dyker inte upp längre: den står på samma plats bakom bussen, i fönstret när kameran glider in och när bussen börjar rulla. Bara vägen in är ändrad. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
 ## Status
 
 | Grind | Status | Underlag |

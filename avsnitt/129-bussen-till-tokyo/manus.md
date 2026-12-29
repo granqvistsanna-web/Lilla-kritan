@@ -4,6 +4,10 @@ Femte **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../format
 
 Sanna 2026-12-26: *"kritan reser länder maybe like paris in france, copenhagen in denmark, tokyo in japan"*, och 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 18.
 
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 5.07, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-129-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och anteckningen vid 1:00 är åtgärdad. Molnen driver nu sakta i första bilden, som annars stod helt still. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
 ## LÄGE 2026-12-28 (för en ny session)
 
 **Bilden är ombyggd efter Sannas krav på alla resor (28/12)** och hennes noter på 128 och 130. Granskad med 6 bilder per sekund i den färdiga förhandsvisningen:

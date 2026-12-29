@@ -4,7 +4,9 @@ Sjätte **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../form
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm, german huvudstad, brazil huvudstad, sydafrika huvudstad"*, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 19.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 5.08, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-130-forhandsvisning.mp4`, halv storlek). Alla sju anteckningarna är åtgärdade: pannkakskiosken är borta ur första bilden och kommer vid fikat, där mannen vinkar en gång. Husraden är hel utan skarvar, med en blekare rad bakom. Bäcken låter 8 dB lägre, fontänens skål är större, det är färre träd på högst två djup, och inget träd försvinner plötsligt. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 **Bilden rättas efter Sannas sju punkter 28/12 och är inte kontrollerad än.** Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
 

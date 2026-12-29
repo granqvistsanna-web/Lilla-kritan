@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [80.0, 800.4999925925949];
+pub const FIKA: [f64; 2] = [81.4, 800.499992592591];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(PARLAN, None);
@@ -104,7 +104,7 @@ fn ute_saker() -> &'static [Sak] {
     Box::leak(v.into_boxed_slice())
 }
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 3.0;
 pub struct VagenInKapstaden(VagenIn);
 /// i helbilden utifrån står husen längre bak, så att bussen kör på vägen; de glider ner på plats medan kameran går in mot fönstret (provets klocka).
 /// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i helsingfors_vag.rs: annars hoppar staden när kameran går in

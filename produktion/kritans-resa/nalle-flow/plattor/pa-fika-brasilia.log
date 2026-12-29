@@ -1,21 +1,22 @@
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
-rendering 2448 frames
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
+rendering 2465 frames
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 245/2448 (10%) 4.2s
-frames 490/2448 (20%) 6.7s
-frames 735/2448 (30%) 9.2s
-frames 980/2448 (40%) 11.4s
-frames 1224/2448 (50%) 13.8s
-frames 1469/2448 (60%) 16.0s
-frames 1714/2448 (70%) 18.3s
-frames 1959/2448 (80%) 20.8s
-frames 2204/2448 (90%) 23.7s
-frames 2448/2448 (100%) 26.1s
-wrote film/brasilia-fika-brasilia-snabb.mp4 in 26.7s
+frames 247/2465 (10%) 3.7s
+frames 493/2465 (20%) 6.6s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 740/2465 (30%) 9.7s
+frames 986/2465 (40%) 13.0s
+frames 1233/2465 (50%) 16.1s
+frames 1479/2465 (60%) 18.5s
+frames 1726/2465 (70%) 21.2s
+frames 1972/2465 (80%) 24.3s
+frames 2219/2465 (90%) 27.5s
+frames 2465/2465 (100%) 30.8s
+wrote film/brasilia-fika-brasilia-snabb.mp4 in 31.3s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-fika-brasilia-snabb.mp4 frames 0..2448 (0.00s..81.60s) 960x540 in 26.7s
+film/brasilia-fika-brasilia-snabb.mp4 frames 0..2465 (0.00s..82.17s) 960x540 in 31.3s

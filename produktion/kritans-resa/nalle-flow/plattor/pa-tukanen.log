@@ -1,21 +1,21 @@
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
-rendering 988 frames
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
+rendering 1048 frames
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 99/988 (10%) 3.2s
-frames 198/988 (20%) 4.1s
-frames 297/988 (30%) 5.3s
-frames 396/988 (40%) 7.4s
-frames 494/988 (50%) 9.1s
-frames 593/988 (60%) 10.1s
-frames 692/988 (70%) 11.3s
-frames 791/988 (80%) 12.8s
-frames 890/988 (90%) 15.6s
-frames 988/988 (100%) 17.4s
-wrote film/brasilia-tukanen-snabb.mp4 in 19.4s
+frames 105/1048 (10%) 2.3s
+frames 210/1048 (20%) 3.1s
+frames 315/1048 (30%) 4.0s
+frames 420/1048 (40%) 4.8s
+frames 524/1048 (50%) 5.8s
+frames 629/1048 (60%) 6.9s
+frames 734/1048 (70%) 7.7s
+frames 839/1048 (80%) 8.6s
+frames 944/1048 (90%) 9.6s
+frames 1048/1048 (100%) 10.5s
+wrote film/brasilia-tukanen-snabb.mp4 in 11.1s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-tukanen-snabb.mp4 frames 0..988 (0.00s..32.93s) 960x540 in 19.4s
+film/brasilia-tukanen-snabb.mp4 frames 0..1048 (0.00s..34.93s) 960x540 in 11.1s

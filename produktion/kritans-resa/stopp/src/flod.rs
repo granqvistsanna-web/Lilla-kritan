@@ -2,7 +2,8 @@
 //! fikapausen (../../nalle-flow/fika, PLATS=floden). Vägen in: STOPP=vagen-in-floden, GLID=1.
 use crate::{floden::{Djur, BG_FAS, FLODEN, FLODHASTEN, KROKODILEN, NOSHORNINGEN, STRUTSEN}, StoppFilm, HEIGHT, WIDTH};
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
-use kresa_utsidan::{Lager, Sak, VagenIn};
+use crate::{floden::liv_sak, paris_vag::{ute_saker, ute_tid}};
+use kresa_utsidan::{Lager, VagenIn};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
 pub const FIKA: [f64; 2] = [79.5, 794.5];
@@ -33,18 +34,15 @@ impl Video for Flod {
     }
 }
 
-/// vägen in utifrån: samma strand som i fönstret, träd, buske och vass bakom bussen
-const UTE: Lager = Lager { bakgrund: "floden-himmel.jpg",
-    saker: &[Sak { fil: "flod-trad.png", bh: 1606. / 1232., x: 215., y: 842., h: 600. }, Sak { fil: "flod-sten.png", bh: 500. / 150., x: 520., y: 850., h: 62. },
-        Sak { fil: "flod-buske.png", bh: 1050. / 747., x: 1300., y: 846., h: 210. }, Sak { fil: "flod-nackros.png", bh: 200. / 119., x: 420., y: 772., h: 70. },
-        Sak { fil: "flod-papyrus.png", bh: 440. / 616., x: 1510., y: 836., h: 370. }, Sak { fil: "flod-vass.png", bh: 704. / 1193., x: 1660., y: 838., h: 420. }, Sak { fil: "flod-vass.png", bh: 704. / 1193., x: 1780., y: 844., h: 470. }],
-    tuvor: &[], tuvfarg: ["#7FA04C", "#7FA04C"] };
+/// vägen in utifrån: strandens träd, buske, vass och sten är fönstrets egna (`ute_saker` i paris_vag.rs), så att inget dyker upp när kameran går in i bussen (Sanna 28/12: "polish transition the tree appear suddenly")
+const UTE: Lager = Lager { bakgrund: "floden-himmel.jpg", saker: &[], tuvor: &[], tuvfarg: ["#7FA04C", "#7FA04C"] };
+fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { liv_sak(if b.0 == "flod-vassliten.png" { t } else { ute_tid(t) }, b, l, ctx) }   // vassen i förgrunden går på landskapets egen klocka
 pub struct VagenInFloden(VagenIn);
 impl VagenInFloden {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
-        v.prov.land = FLODEN; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(STRUTSEN, None).fl_vag(Djur::Struts);   // samma träd före och efter klippet till strutsens stopp
+        let vag = StoppFilm::new(STRUTSEN, None).fl_vag(Djur::Struts); let mut v = VagenIn::new(Lager { saker: ute_saker(&vag), ..UTE });
+        v.prov.land = kresa_savann::Land { liv: FLODEN.liv.map(|(bak, _)| (bak, vag_sak as _)), ..FLODEN }; v.prov.bg_fas = BG_FAS;
+        v.prov.extra = vag;   // samma träd före och efter klippet till strutsens stopp
         VagenInFloden(v)
     }
 }

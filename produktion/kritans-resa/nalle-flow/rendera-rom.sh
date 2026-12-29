@@ -15,7 +15,7 @@ for u in fontan colosseum; do cp $P/kamera-$u-ute.txt $P/rom-$u-ute.txt; done
 STOPP=slut-rom TIDER=$P $B/kresa-stopp-c timeline >/dev/null 2>&1; PLATS=rom TIDER=$P $B/kresa-fika-c timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-rom':lambda:16.8,'slut-rom':lambda:json.load(open('plattor/slut-rom.json'))['slut'],'fika-rom':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-rom-tider.txt').read(),re.M)[1])}
+s={'vagen-in-rom':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/rom_vag.rs').read())[1]),'slut-rom':lambda:json.load(open('plattor/slut-rom.json'))['slut'],'fika-rom':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-rom-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/rom-{n}.txt').read())[1]))*30)+2)
 P
 }

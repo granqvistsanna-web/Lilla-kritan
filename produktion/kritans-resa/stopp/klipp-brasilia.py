@@ -51,7 +51,7 @@ def pa_fat(im):
 def flytta(d, dx): i = iter(range(10 ** 6)); return re.sub(r'-?[\d.]+', lambda q: f'{float(q[0]) + (dx if next(i) % 2 == 0 else 0):g}', d)
 def fikasak(n, b, c, wh):
     im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS); lager(f'{n}-fika-liten', im, 240, f'{c}_LITEN'); det = DETALJER[n]          # den lilla är brödet utan fat: slutet ritar sitt eget
-    if n == 'ostbrod': im, nya = pa_fat(im); det = [flytta(d, FAT['dx']) for d in det] + nya
+    if n == 'ostbrod': im, nya = pa_fat(im); det = [flytta(d, FAT['dx']) for d in det] + nya; det += ['M 300 2 C 348 -50 252 -108 300 -160', 'M 463 -28 C 511 -80 415 -138 463 -190', 'M 626 2 C 674 -50 578 -108 626 -160']          # ångan: utan den ser brödet på fatet ut som en hatt (krav 4, 29/12)
     M = 30; im = spara(im, None, f'brasilia-{n}-fika.png'); wh[f'{c}_WH'] = im.size; K = F / f'form-brasilia-{n}-kontur.json'          # M: luft runt saken när konturen mäts, annars får den en buckla där bilden slutar
     with tempfile.TemporaryDirectory() as t:
         a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(np.pad(a, ((M, M), (M, M), (0, 0)))).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)

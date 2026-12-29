@@ -4,6 +4,10 @@ Nionde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 22.
 
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 5.02, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-134-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och de nio anteckningarna är åtgärdade: bakgrunden står stilla när kameran åker in, större rosenbuske, ett flygplan i himlen, fish and chips på fat, tydligare ros, röd telefonkiosk i stället för den varma stenen, lugnare övergångar, klocktornet står i staden vid floden, och caféet har en person och mat. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
 ## LÄGE 2026-12-27 (för en ny session)
 
 Manuset är skrivet men **inte godkänt av Sanna**: det visas samlat med förhandsvisningen (*"don't ask for approval, just go"*). Filmen byggs fram till en förhandsvisning **utan röst**, med längderna skattade i [`langder.py`](langder.py). Ingen röst spelas in och inga krediter används.

@@ -59,7 +59,10 @@ fn stranden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { str
 pub fn strand<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let vila = l[0] - PARLAN.x;
     let hus: Vec<Svgr<'a>> = RADER.iter().map(|&(e, n)| husraden(e + (vila - s) * HUS_P, hus_y, STAD_H, n, false, 794., "url(#pdis)", ctx)).collect();
-    fframes::svgr!(<g>{defs()}{havet(t, bx, HORISONT, STRAND, 1640.)}{hus}{staden(l[3] - s, ctx)}</g>)
+    // molnen glider sakta bakom husen, som i london.rs, så att första bilden aldrig står stilla. Borta när berget kommer: där är molnduken det enda molnet
+    let syns = mjuk((l[3] - s - 1900.) / 900.);
+    let moln = if syns <= 0. { Svgr::empty() } else { crate::kopenhamn::molnen(t, bx, crate::brasilia_matt::MOLN1, &[(300., 96., 58.), (1130., 66., 48.), (1980., 104., 62.), (2760., 72., 52.)], ctx) };
+    fframes::svgr!(<g>{defs()}<g opacity={syns}>{moln}</g>{havet(t, bx, HORISONT, STRAND, 1640.)}{hus}{staden(l[3] - s, ctx)}</g>)
 }
 /// lugna krusningar på havet och skummet längst in, som drar sig upp på sanden och tillbaka. o: horisonten, n: vattenlinjen
 pub fn havet<'a>(t: f64, bx: f64, o: f64, n: f64, b: f64) -> Svgr<'a> { let k = (n - o) / 150.; fframes::svgr!(<g>{krus(t, bx, o + 14. * k, n - 10. * k, b, 0.55 * k)}{skum(t, bx, n, b, k, 0.9)}</g>) }
@@ -275,7 +278,7 @@ impl StoppFilm {
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Parla => [x + self.stopp.kliv + 10., 640.], Fyr => [x + 0.25 * self.stopp.kryp, 330.], Klipp => [x, LIGG_Y - 70.], Berg => [900., KANT_Y + 60.] });
-            return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], if djur == Klipp { 2.8_f64 } else { 2.2 }.powf(1. - u));
+            return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], match djur { Klipp => 2.8_f64, Berg => 2.2 + 0.09 * ((t - tt.k1) / 3.5).clamp(0., 1.), _ => 2.2 }.powf(1. - u));   // berget står still: kameran kryper in 4 % under frågan, som på tåget i 129
         }
         match djur { Parla => (Prov::i_bild([x + 45., 640.]), 3.4), Klipp => (Prov::i_bild([x - 95., LIGG_Y - 62.]), 3.6), _ => hel }
     }

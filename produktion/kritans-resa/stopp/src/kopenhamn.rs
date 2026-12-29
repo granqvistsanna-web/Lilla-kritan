@@ -36,6 +36,11 @@ const BRO_FRAN: f64 = 640.;
 /// gräsbackarna ner mot vattnet på båda sidor om svanen
 const BACKAR: [[f64; 2]; 2] = [[-2050., -1050.], [860., 2300.]];
 fn staden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stad(t, bx, 0., 1640., ctx) }
+/// molnen som glider sakta på himlen (129, 132, 134): x i bakgrundens varv, y, höjd. Ritas också långt till vänster om fönstret, för utifrån är bilden flyttad ca 1000 px och annars dyker ett moln upp mitt på himlen
+pub fn molnen<'a>(t: f64, bx: f64, (fil, bh): Bild, lista: &[(f64, f64, f64)], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let v: Vec<Svgr<'a>> = lista.iter().flat_map(|&(x, y, h)| { let x = (x - 0.6 * bx + 12. * t).rem_euclid(3280.); let w = h * bh; [x, x - 3280.].into_iter().filter(move |x| (-1500. ..2700.).contains(x)).filter_map(move |x| ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={x - w / 2.} y={y - h} width={w} height={h} preserveAspectRatio="none" />))) }).collect();
+    fframes::svgr!(<g>{v}</g>)
+}
 /// en bild med mitten nertill på (x, y)
 pub fn bild<'a>((fil, bh): Bild, x: f64, y: f64, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let w = h * bh; if h < 2. || !(-w..2400. + w).contains(&x) { return Svgr::empty(); }
     ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {y:.1}) scale({} 1)", if vand { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)).into() }

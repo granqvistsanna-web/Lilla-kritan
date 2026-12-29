@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [81.6, 800.5];
+pub const FIKA: [f64; 2] = [82.16666666666667, 793.4999962962927];
 pub(crate) const DJUREN: [Djur; 4] = [Djur::Tukan, Djur::Katedral, Djur::Bro, Djur::Kapybara];
 
 pub fn stoppen() -> [StoppFilm; 4] {
@@ -131,7 +131,7 @@ fn ute_saker() -> &'static [Sak] {
 /// vinden på sakernas klocka, som i berlin_vag.rs: utsidans tid är delens egen, fönstrets är provets
 fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { liv_sak(if t < 13. { t + UTE_KLOCKA } else { t } - KLIPP, b, l, ctx) }
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.8;
 pub struct VagenInBrasilia(VagenIn);
 /// som paris_vag.rs: husen står längre bak i helbilden utifrån, och glider ner på plats medan kameran går in mot fönstret (provets klocka).
 /// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i berlin_vag.rs. Molnen, vinden och kafékvinnan går på tukanens klocka, så att de inte hoppar i klippet dit

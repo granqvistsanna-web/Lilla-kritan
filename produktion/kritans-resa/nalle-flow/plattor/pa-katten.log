@@ -1,22 +1,22 @@
-stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
-rendering 970 frames
-stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
-frames 97/970 (10%) 3.5s
-frames 194/970 (20%) 4.3s
-frames 291/970 (30%) 5.1s
-frames 388/970 (40%) 5.8s
-frames 485/970 (50%) 6.7s
-frames 582/970 (60%) 7.5s
-frames 679/970 (70%) 8.3s
-frames 776/970 (80%) 9.5s
-frames 873/970 (90%) 10.6s
-frames 970/970 (100%) 11.5s
+stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
+rendering 1010 frames
+stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
+frames 101/1010 (10%) 3.3s
+frames 202/1010 (20%) 4.0s
+frames 303/1010 (30%) 4.8s
+frames 404/1010 (40%) 5.6s
+frames 505/1010 (50%) 6.6s
+frames 606/1010 (60%) 7.5s
+frames 707/1010 (70%) 8.4s
+frames 808/1010 (80%) 9.4s
+frames 909/1010 (90%) 10.4s
+frames 1010/1010 (100%) 11.4s
 wrote film/paris-katten-snabb.mp4 in 12.1s
-film/paris-katten-snabb.mp4 frames 0..970 (0.00s..32.33s) 960x540 in 12.1s
+film/paris-katten-snabb.mp4 frames 0..1010 (0.00s..33.67s) 960x540 in 12.1s

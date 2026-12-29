@@ -4,9 +4,9 @@
 
 Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 21.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29, natten
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Förhandsvisning med Malins röst, 5.00, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-132-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och de tre anteckningarna är åtgärdade: husen är större och står på två djup, blomman är en detaljerad protea, och den varma stenen är utbytt mot stranden med pingvinen (Malins inspelade repliker passar). Moln driver i himlen, och det bakas fläta i en kiosk med en person. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: den flätade kakan, koeksister (30, 31, 53) i stället för skorpan; stranden är kvar, blomman ritas om. `rost-*.txt` är redan ändrade (1988 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 

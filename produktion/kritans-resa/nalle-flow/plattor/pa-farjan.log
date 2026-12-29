@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
-rendering 1488 frames
-stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
-frames 149/1488 (10%) 3.4s
-frames 298/1488 (20%) 7.6s
-frames 447/1488 (30%) 10.4s
-frames 596/1488 (40%) 12.7s
-frames 744/1488 (50%) 15.6s
-frames 893/1488 (60%) 19.4s
-frames 1042/1488 (70%) 21.7s
-frames 1191/1488 (80%) 24.0s
-frames 1340/1488 (90%) 27.4s
-frames 1488/1488 (100%) 30.0s
-wrote film/stockholm-farjan-snabb.mp4 in 32.9s
-film/stockholm-farjan-snabb.mp4 frames 0..1488 (0.00s..49.60s) 960x540 in 32.9s
+stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
+rendering 1491 frames
+stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
+frames 150/1491 (10%) 1.6s
+frames 299/1491 (20%) 2.4s
+frames 448/1491 (30%) 3.3s
+frames 597/1491 (40%) 4.1s
+frames 746/1491 (50%) 5.1s
+frames 895/1491 (60%) 6.0s
+frames 1044/1491 (70%) 7.1s
+frames 1193/1491 (80%) 8.3s
+frames 1342/1491 (90%) 9.3s
+frames 1491/1491 (100%) 10.6s
+wrote film/stockholm-farjan-snabb.mp4 in 11.2s
+film/stockholm-farjan-snabb.mp4 frames 0..1491 (0.00s..49.70s) 960x540 in 11.2s

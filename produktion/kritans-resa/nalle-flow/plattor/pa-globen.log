@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
-rendering 919 frames
-stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
-frames 92/919 (10%) 3.2s
-frames 184/919 (20%) 4.7s
-frames 276/919 (30%) 5.5s
-frames 368/919 (40%) 6.2s
-frames 460/919 (50%) 8.2s
-frames 552/919 (60%) 9.5s
-frames 644/919 (70%) 10.6s
-frames 736/919 (80%) 11.8s
-frames 828/919 (90%) 13.0s
-frames 919/919 (100%) 15.6s
-wrote film/stockholm-globen-snabb.mp4 in 18.9s
-film/stockholm-globen-snabb.mp4 frames 0..919 (0.00s..30.63s) 960x540 in 18.9s
+stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
+rendering 934 frames
+stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
+frames 94/934 (10%) 2.1s
+frames 187/934 (20%) 3.0s
+frames 281/934 (30%) 3.8s
+frames 374/934 (40%) 4.6s
+frames 467/934 (50%) 5.6s
+frames 561/934 (60%) 6.5s
+frames 654/934 (70%) 7.3s
+frames 748/934 (80%) 8.1s
+frames 841/934 (90%) 8.7s
+frames 934/934 (100%) 9.6s
+wrote film/stockholm-globen-snabb.mp4 in 10.6s
+film/stockholm-globen-snabb.mp4 frames 0..934 (0.00s..31.13s) 960x540 in 10.6s

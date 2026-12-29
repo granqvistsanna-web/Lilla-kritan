@@ -162,7 +162,7 @@ impl SlutRom {
     /// framme: Colosseum på andra sidan torget, och i hejdå-bilden djuren, fontänen och pelaren
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let (z, b) = COL_BORTA; let (sx, sy, m) = self.plats(k, xb + VID[3], z); let w = b * m;
-        let huset = if sx - w / 2. > 1960. { Svgr::empty() } else { fframes::svgr!(<g>{skugga(sx, sy - 2., 0.54 * w, 1.)}{valven(sx, sy, w, w / COLOS.1)}{crate::kopenhamn::bild(COLOS, sx, sy, w / COLOS.1, false, ctx)}{self.sak(t, k, TRAD1, xb + VID[3] - 0.98, z + 0.2, 0.92, false, ctx)}{self.sak(t, k, TRAD2, xb + VID[3] + 1.04, z + 0.2, 0.84, false, ctx)}</g>) };
+        let huset = if sx - w / 2. > 1960. { Svgr::empty() } else { fframes::svgr!(<g>{skugga(sx, sy - 2., 0.54 * w, 1.)}{valven(sx, sy, w, w / COLOS.1)}{crate::kopenhamn::bild(COLOS, sx, sy, w / COLOS.1, false, ctx)}{self.sak(t, k, TRAD1, xb + VID[3] - 0.98, z + 0.2, 0.62, false, ctx)}{self.sak(t, k, TRAD2, xb + VID[3] + 1.04, z + 0.2, 0.60, false, ctx)}</g>) };
         if !(K_HEL..K_NALLE).contains(&t) { return huset; }
         // svalan sitter högst upp på pelaren, som i fikapausen
         let (hx, hy, hm) = self.plats(k, xb + VID[0], Z + 0.42); let (tx, ty, tm) = self.plats(k, xb + VID[1], Z + 0.1); let h = PELARE_M * tm; let pel = |x: f64, y: f64| crate::kopenhamn::bild(PELAREN_LITEN, x, y, h, false, ctx);

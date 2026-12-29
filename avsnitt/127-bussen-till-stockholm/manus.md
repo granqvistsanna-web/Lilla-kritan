@@ -4,9 +4,9 @@ Tredje **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm …"* och sedan *"Skriv manusen"* (Köpenhamn och Stockholm). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 16.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29, natten
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Förhandsvisning med Malins röst, 5.12, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-127-forhandsvisning.mp4`, halv storlek). Sannas fyra krav är kontrollerade i bild: samma hus, björk och lyktor före, under och efter glidet in genom fönstret, bullen ligger på fat hos en person i en kiosk, staden går på två djup på kajen, och kanelbullen, dalahästen och tunnelbanan går att gissa på bara teckningen. Lyssna gärna på ordet "Bävern." (rad 51), det är kort. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: dalahästen (33, 34, 54) i stället för smultronen. `rost-*.txt` är redan ändrade (1900 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 

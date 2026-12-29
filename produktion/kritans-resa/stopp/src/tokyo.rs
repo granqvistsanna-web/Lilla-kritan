@@ -1,7 +1,7 @@
 //! 129 Bussen till Tokyo: de fyra stoppen (karpen, tåget, glasögonfågeln, körsbärsträden). Som paris.rs: egen plats bredvid, inget i de andra resorna ändras.
 //! Dockorna: avsnitt/129-bussen-till-tokyo/dockor/bygg.py, lagren och måtten: ../klipp-tokyo.py. Alla mått i fönstrets px (1640 × 923, ca 830 syns). Grader som i SVG: + = medurs.
 //! Nallen sitter över x < 470. Körsbärsträdens två klipp utifrån ritas av tokyo_vag.rs, i samma stopp. Det rosa sparas: bara grenen vid stopp 3 före stopp 4.
-use crate::{blink, bump, fonster, gulkrita, kopenhamn::{bild, krus, ringar}, mjuk, paris::{defs, dis, liv_sak, narbild, skugga, stall, vind, Pose}, paris_matt::Bild, tokyo_matt::*, tokyo_rader::*, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
+use crate::{blink, bump, fonster, gulkrita, kopenhamn::{bild, krus, ringar}, mjuk, paris::{defs, liv_sak, narbild, skugga, stall, vind, Pose}, paris_matt::Bild, tokyo_matt::*, tokyo_rader::*, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
 use fframes::{FFramesContext, Svgr};
 use kresa_savann::{Land, Prov};
 use std::f64::consts::{PI, TAU};
@@ -29,15 +29,22 @@ pub(crate) fn raden<'a>((fil, bh): Bild, x0: f64, y: f64, h: f64, a: f64, b: f64
     let (w, hel) = (h * bh * 0.944, h * bh); ((((a - x0) / w).floor() as i64)..(((b - x0) / w).ceil() as i64)).map(|i| { let x = x0 + w * i as f64; let tr = if i.rem_euclid(2) == 1 { format!("translate({:.2} 0) scale(-1 1)", x + hel) } else { format!("translate({x:.2} 0)") };
         ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={tr} href={im.href()} x="0" y={y - h} width={hel} height={h} preserveAspectRatio="none" filter={dis.to_string()} />)).into() }).collect()
 }
+/// husens färg: mättnad s, kontrast k, ljus l och sedan dis d (paris::dis). Trähusen var gråbruna och höghusen syntes knappt mot himlen (Sanna 28/12, 1:00: "polish contrasts a bit")
+pub(crate) fn klar<'a>(id: &str, s: f64, k: f64, l: f64, d: f64) -> Svgr<'a> {
+    let v = [0.82, 0.89, 0.93].iter().enumerate().map(|(i, h)| { let m = |j: usize| k * (1. - d) * ((1. - s) * [0.2126, 0.7152, 0.0722][j] + if i == j { s } else { 0. }); format!("{:.4} {:.4} {:.4} 0 {:.4}", m(0), m(1), m(2), (0.5 - 0.5 * k + l) * (1. - d) + h * d) }).collect::<Vec<_>>().join("  ");
+    fframes::svgr!(<filter id={id.to_string()} x="-0.05" y="-0.05" width="1.1" height="1.1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={format!("{v}  0 0 0 1 0")} /></filter>)
+}
 /// trottoaren längs husen: kantsten, och husens skugga på den. k: skalan
 pub(crate) fn trottoaren<'a>(a: f64, b: f64, y: f64, k: f64) -> Svgr<'a> { if b - a < 10. { return Svgr::empty(); } let w = b - a; fframes::svgr!(<g><rect x={a} y={y - 3. * k} width={w} height={27. * k} rx={5. * k} fill="#D9D6CF" /><rect x={a} y={y + 19. * k} width={w} height={7. * k} rx={3. * k} fill="#B0B2B8" /><rect x={a} y={y - 2. * k} width={w} height={20. * k} fill="url(#pner)" /><rect x={a} y={y + 26. * k} width={w} height={14. * k} fill="url(#pner)" opacity="0.7" /></g>) }
 /// allt bakom djuren, i bildens px (1640 × 923), bx: hur långt bakgrunden glidit. Trähusen går utan avbrott, också bakom dammen, vallen och muren, till parken med körsbärsträden; höghusen går hela vägen
-pub fn stad<'a>(_t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+pub fn stad<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let [lp, ly, lh] = LANGT;
     // raden slutar där parkens gräs kommer in från höger (dess kant är 1200 px till vänster om trädens plats)
     let slut = 1720. - (s - (l[3] - 2840.)) * HUS_P; let till = slut.min(2800.);
-    let hus = if till < -900. { vec![] } else { raden(HUSRAD, slut, HUS_Y, HUS_H, -900., till, "url(#pdis)", ctx) };
-    fframes::svgr!(<g>{defs()}{dis("tdis", 0.42)}{raden(LANGHUS, -s * lp, ly, lh, -900., 2800., "url(#tdis)", ctx)}<rect x="-900" y={ly - 4.} width="3700" height="26" fill="url(#pner)" opacity="0.7" />{hus}{trottoaren(-900., (slut + 20.).min(2800.), HUS_Y, 1.)}</g>)
+    let hus = if till < -900. { vec![] } else { raden(HUSRAD, slut, HUS_Y, HUS_H, -900., till, "url(#tohus)", ctx) };
+    // molnen glider sakta bakom höghusen, som i london.rs, så att första bilden aldrig står stilla
+    let moln = crate::kopenhamn::molnen(t, bx, crate::paris_matt::MOLN, &[(300., 132., 62.), (1130., 84., 50.), (1980., 150., 66.), (2760., 96., 54.)], ctx);
+    fframes::svgr!(<g>{defs()}{moln}{klar("tdis", 1.15, 1., -0.01, 0.26)}{klar("tohus", 1.28, 1.06, 0.03, 0.1)}{raden(LANGHUS, -s * lp, ly, lh, -900., 2800., "url(#tdis)", ctx)}<rect x="-900" y={ly - 4.} width="3700" height="26" fill="url(#pner)" opacity="0.7" />{hus}{trottoaren(-900., (slut + 20.).min(2800.), HUS_Y, 1.)}</g>)
 }
 
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 30.,

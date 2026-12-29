@@ -1,10 +1,10 @@
 # YouTube (engelska) – Avsnitt 106 The Bus to the North Pole
 
-Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4` (inte färdig 2026-12-25, rösten spelas in 28 december, fyll i längden). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *North Pole*, etikett *Learn Words*, 5 min. Inte uppladdad.
+Kanal: **Tiny Crayon TV** (`@TinyCrayonTV`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4` (färdig 2026-12-28, 4:56). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-en.png`. Text: *Bus to the*, märket *North Pole*, etikett *Learn Words*, 5 min. Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen, natten till 2026-12-25) ur `en/rost.txt`. **Titeln *The Bus to the North Pole* är beslutad av Sanna 2026-12-25** (*"raise the books cap to 20,700 and use the first title proposals"*). Texten är inte sedd av Sanna än. Ingen sång, så texten kallar den aldrig en sång.
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`en/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`en/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 Inga ljud med krediträtt hittades i ljudlistan. Kontrollera mot slutfilmen.
 
@@ -24,21 +24,23 @@ On the way, the bus stops for a little break. The teddy bear drinks warm milk an
 A little trip for toddlers, about 1–3 years old, with arctic animals to learn and things to guess.
 
 0:00 The bus to the North Pole
-[rad 05] Who's sliding on its tummy? A seal!
-[rad 11] Who's hiding over there? A white fox!
-[rad 28] Who's in the ocean? A whale!
-[rad 17a] Snack time with the teddy bear
-[rad 18] The crayon draws a snowflake
-[rad 21] The crayon draws an iceberg
-[rad 24] The crayon draws floating ice
-[rad 35] It's snowing! Whose nose is that? A polar bear!
-[rad 43] Everything we saw
-[rad 51] We're here! Thank you, bus!
-[rad 54] Bye-bye, North Pole!
+0:30 Who's sliding on its tummy? A seal!
+1:01 Who's hiding over there? A white fox!
+1:34 Who's in the ocean? A whale!
+2:10 Snack time with the teddy bear
+2:34 The crayon draws a snowflake
+2:50 The crayon draws an iceberg
+3:06 The crayon draws floating ice
+3:28 It's snowing! Whose nose is that? A polar bear!
+4:04 Everything we saw
+4:26 We're here! Thank you, bus!
+4:37 Bye-bye, North Pole!
 
 Tiny Crayon TV is crayon cartoon songs and little stories for little kids: one thing at a time and lots of repetition.
 
 Subscribe to tiny crayon tv to find new songs and little stories for the youngest ones.
+
+Sound: Underwater Blub by Department64 (freesound.org), CC BY 4.0. Cotton Thud by rainial.co (freesound.org), CC BY 4.0.
 
 #animalsforkids #toddlers #tinycrayontv
 ```

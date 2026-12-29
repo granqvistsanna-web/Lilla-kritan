@@ -15,7 +15,7 @@ for u in fyr berg; do cp $P/kamera-$u-ute.txt $P/kapstaden-$u-ute.txt; done
 STOPP=slut-kapstaden TIDER=$P $B/kresa-stopp-b timeline >/dev/null 2>&1; PLATS=kapstaden TIDER=$P $B/kresa-fika-b timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-kapstaden':lambda:16.8,'slut-kapstaden':lambda:json.load(open('plattor/slut-kapstaden.json'))['slut'],'fika-kapstaden':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-kapstaden-tider.txt').read(),re.M)[1])}
+s={'vagen-in-kapstaden':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/kapstaden_vag.rs').read())[1]),'slut-kapstaden':lambda:json.load(open('plattor/slut-kapstaden.json'))['slut'],'fika-kapstaden':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-kapstaden-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/kapstaden-{n}.txt').read())[1]))*30)+2)
 P
 }

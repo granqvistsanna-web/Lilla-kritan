@@ -4,11 +4,12 @@ use crate::{bump, gulkrita, mjuk, paris::{defs, skugga}, stockholm::*, stockholm
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
-use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
+use crate::paris_vag::{ute_saker, ute_tid};
+use kresa_utsidan::{Lage as Bussen, Lager, VagenIn, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [84.03333333333333, 795.4999925925895];
+pub const FIKA: [f64; 2] = [85.16666666666667, 799.5000074074028];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KOLTRASTEN, None);
@@ -147,12 +148,11 @@ impl Video for Stockholm {
     }
 }
 
-/// vägen in utifrån: två gatlyktor och en björk på kajen; vattnet, öarna och husen ligger redan i landskapet (`staden`). Inga djur, ingen färja och inget Stadshus
+/// vägen in utifrån: lyktorna och björken är fönstrets egna (`ute_saker` i paris_vag.rs); vattnet, öarna och husen ligger redan i landskapet (`staden`). Inga djur, ingen färja och inget Stadshus
 const UTE: Lager = Lager { bakgrund: "stockholm.jpg",
-    saker: &[Sak { fil: LYKTA.0, bh: LYKTA.1, x: 330., y: 806., h: 450. }, Sak { fil: LYKTA.0, bh: LYKTA.1, x: 1660., y: 806., h: 450. }, Sak { fil: BJORK.0, bh: BJORK.1, x: 1390., y: 802., h: 440. }],
-    tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
+    saker: &[], tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.5;
 pub struct VagenInStockholm(VagenIn);
 /// i helbilden utifrån ligger kajen högre, så att bussen kör på den; den glider ner på plats medan kameran går in mot fönstret (provets klocka)
 /// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet (3600 px × 0,15): husen ritas därför på samma ställe som inifrån, annars hoppar de när kameran går in (Sanna 27/12)
@@ -161,11 +161,12 @@ fn staden_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let ner = -128. * (1. - mjuk((t - 11.45) / 1.5)); if bx != 0. { return stad(t, bx, ner, ctx); }
     fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{stad(t, BX_UTE, ner, ctx)}</g>)
 }
+fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { liv_sak(ute_tid(t), b, l, ctx) }
 impl VagenInStockholm {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
-        v.prov.land = kresa_savann::Land { liv: Some((staden_ute, liv_sak)), ..STOCKHOLM }; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(KOLTRASTEN, None).sth_vag(Djur::Koltrast);   // samma lyktor och träd före och efter klippet till koltrastens stopp
+        let vag = StoppFilm::new(KOLTRASTEN, None).sth_vag(Djur::Koltrast); let mut v = VagenIn::new(Lager { saker: ute_saker(&vag), ..UTE });
+        v.prov.land = kresa_savann::Land { liv: Some((staden_ute, vag_sak)), ..STOCKHOLM }; v.prov.bg_fas = BG_FAS;
+        v.prov.extra = vag;   // samma lyktor och träd före och efter klippet till koltrastens stopp
         v.vila = VILA;
         VagenInStockholm(v)
     }

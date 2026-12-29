@@ -3,7 +3,7 @@ python3 nalle-tabell.py <del> <ut.txt> <antal rutor> lagg-pa-rom.py      del: va
 Tiderna: plattor/rom-<del>.txt, kamera-<djur>.txt, kamera-fontan-lage.txt, kamera-colosseum-lage.txt, rom-fontan-ute.txt, rom-colosseum-ute.txt, fika-rom-tider.txt och slut-rom.json, skrivs av rendera-rom.sh."""
 import re,json,importlib.util,numpy as np
 sp=importlib.util.spec_from_file_location('H','lagg-pa-hav.py'); H=importlib.util.module_from_spec(sp); sp.loader.exec_module(H)      # LUT, laget, skutt och vägen in är havets
-L,LUT,VILA=H.L,H.LUT,H.VILA; titta,lugn,bortat=L.titta,L.lugn,L.bortat
+H.VILA=VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/rom_vag.rs').read())[1]); L,LUT=H.L,H.LUT; titta,lugn,bortat=L.titta,L.lugn,L.bortat
 def laget(d,namn,kt,t):
     """havets lutning med luft runt om: utan den kapas örat vid bildens överkant innan nallen vrids"""
     g=H.laget(d,namn,kt,t)

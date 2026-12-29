@@ -10,14 +10,14 @@ en() { d=${1%:*}; m=${1#*:}; export EN_TID=$P/tid-$d.txt U=$P/$d-utan-nalle.mp4;
   if [ "$NALLE" = fframes ]; then U=$PWD/film/$L/del-$d.mp4; export NALLE_TABELL=$P/nalle-$d.txt EN_KONTEXT=1; EN=$L python3 nalle-tabell.py $d $NALLE_TABELL || return 1; fi
   case $d in
   giraffen|lejonet|zebran|elefanten) i=1; for x in giraffen lejonet zebran elefanten; do [ $x = $d ] && break; i=$((i+1)); done
-    cd ../stopp; UTAN_NALLE=1 STOPP=$i cargo run --release -q -- render -o $U;;
-  salen|raven|valen|isbjornen) cd ../stopp; UTAN_NALLE=1 STOPP=$d cargo run --release -q -- render -o $U;;
-  fika-is) cd fika; UTAN_NALLE=1 PLATS=isen cargo run --release -q -- render -o $U;;
-  vagen-in-is) cd ../stopp; UTAN_NALLE=$m GLID=1 STOPP=vagen-in-isen cargo run --release -q -- render -o $U;;
-  slut-is) cd ../stopp; UTAN_NALLE=$m STOPP=slut-isen cargo run --release -q -- render -o $U;;
-  fika) cd fika; UTAN_NALLE=1 cargo run --release -q -- render -o $U;;
+    cd ../stopp; UTAN_NALLE=1 STOPP=$i cargo run --release -q --bin kresa-stopp -- render -o $U;;
+  salen|raven|valen|isbjornen) cd ../stopp; UTAN_NALLE=1 STOPP=$d cargo run --release -q --bin kresa-stopp -- render -o $U;;
+  fika-is) cd fika; UTAN_NALLE=1 PLATS=isen cargo run --release -q --bin kresa-fika -- render -o $U;;
+  vagen-in-is) cd ../stopp; UTAN_NALLE=$m GLID=1 STOPP=vagen-in-isen cargo run --release -q --bin kresa-stopp -- render -o $U;;
+  slut-is) cd ../stopp; UTAN_NALLE=$m STOPP=slut-isen cargo run --release -q --bin kresa-stopp -- render -o $U;;
+  fika) cd fika; UTAN_NALLE=1 cargo run --release -q --bin kresa-fika -- render -o $U;;
   vagen-in) cd ../utsidan; GLID=1 UTAN_NALLE=$m cargo run --release -q -- render -o $U;;
-  slut) cd ../stopp; UTAN_NALLE=$m STOPP=slut cargo run --release -q -- render -o $U;; esac >$P/$d-$m.log 2>&1 && echo "platta $1 klar $(date +%T)"; }
+  slut) cd ../stopp; UTAN_NALLE=$m STOPP=slut cargo run --release -q --bin kresa-stopp -- render -o $U;; esac >$P/$d-$m.log 2>&1 && echo "platta $1 klar $(date +%T)"; }
 export -f en; rutor() { ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$1" | tr -d ,; }
 for steg in ${*:-plattor nalle ihop ljud}; do case $steg in
 plattor) for d in ${BARA:-$DEL}; do case $NALLE$d in vagen-in*|slut*) printf '%s\n' $d:1 $d:svart $d:vitt;; *) echo $d:1;; esac; done | xargs -P 2 -I{} bash -c 'en {}'

@@ -1,23 +1,23 @@
-stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
-rendering 855 frames
-stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -518 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -370 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -852 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
+rendering 865 frames
+stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -559 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -477 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -875 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pvagg' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 86/855 (10%) 3.0s
-frames 171/855 (20%) 3.6s
-frames 257/855 (30%) 4.1s
-frames 342/855 (40%) 4.8s
-frames 428/855 (50%) 5.5s
-frames 513/855 (60%) 6.1s
-frames 599/855 (70%) 6.7s
-frames 684/855 (80%) 7.2s
-frames 770/855 (90%) 7.8s
-frames 855/855 (100%) 8.3s
-wrote film/paris-duvan-snabb.mp4 in 9.1s
-film/paris-duvan-snabb.mp4 frames 0..855 (0.00s..28.50s) 960x540 in 9.1s
+frames 87/865 (10%) 3.0s
+frames 173/865 (20%) 3.5s
+frames 260/865 (30%) 4.0s
+frames 346/865 (40%) 4.7s
+frames 433/865 (50%) 5.4s
+frames 519/865 (60%) 6.1s
+frames 606/865 (70%) 6.7s
+frames 692/865 (80%) 7.4s
+frames 779/865 (90%) 8.1s
+frames 865/865 (100%) 8.8s
+wrote film/paris-duvan-snabb.mp4 in 9.4s
+film/paris-duvan-snabb.mp4 frames 0..865 (0.00s..28.83s) 960x540 in 9.4s

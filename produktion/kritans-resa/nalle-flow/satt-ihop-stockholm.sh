@@ -3,7 +3,7 @@
 # → avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4       ljud: bara nytt ljud på samma bild (också efter `text`: ljud text)
 # text: förhandsvisningen utan röst, av de snabba delarna med Malins rader som text → avsnitt-127-forhandsvisning-text.mp4
 # snabb: förhandsvisningen med röst, av de snabba delarna
-set -e; cd "$(dirname "$0")"; R=../../..; U=$R/avsnitt/127-bussen-till-stockholm/film; mkdir -p $U; X=; N=; [ "${*: -1}" = text ] && { X=-text; N=-snabb; }; [ "${*: -1}" = snabb ] && N=-snabb
+set -e; cd "$(dirname "$0")"; R=../../..; U=$R/avsnitt/127-bussen-till-stockholm/film; mkdir -p $U; X=; N=; [ "${*: -1}" = text ] && { X=-text; N=-snabb; }; [ "${*: -1}" = snabb ] || [ "${*: -1}" = rost ] && N=-snabb
 if [ "$1" != ljud ]; then
   T=$(mktemp -d); trap 'rm -rf $T' EXIT; F=scale=1920:1080:out_range=tv:out_color_matrix=smpte170m,fps=30,setsar=1,format=yuv420p; D="koltrasten globen bavern fika-stockholm farjan slut-stockholm"; V=film/stockholm-vagen-in-stockholm$N.mp4; I=; G=; n=1
   if [ -n "$X" ]; then python3 ljud/text-stockholm.py $T/text.mp4; V=$T/text.mp4; D=; fi

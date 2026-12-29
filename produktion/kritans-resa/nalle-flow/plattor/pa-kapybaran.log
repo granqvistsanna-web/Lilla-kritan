@@ -1,21 +1,21 @@
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
-rendering 1249 frames
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
+rendering 1298 frames
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 125/1249 (10%) 2.5s
-frames 250/1249 (20%) 3.6s
-frames 375/1249 (30%) 4.7s
-frames 500/1249 (40%) 5.8s
-frames 625/1249 (50%) 6.9s
-frames 750/1249 (60%) 7.9s
-frames 875/1249 (70%) 9.2s
-frames 1000/1249 (80%) 10.4s
-frames 1125/1249 (90%) 11.5s
-frames 1249/1249 (100%) 12.6s
-wrote film/brasilia-kapybaran-snabb.mp4 in 13.4s
+frames 130/1298 (10%) 2.7s
+frames 260/1298 (20%) 3.8s
+frames 390/1298 (30%) 5.0s
+frames 520/1298 (40%) 6.5s
+frames 649/1298 (50%) 7.6s
+frames 779/1298 (60%) 8.7s
+frames 909/1298 (70%) 9.9s
+frames 1039/1298 (80%) 11.1s
+frames 1169/1298 (90%) 12.3s
+frames 1298/1298 (100%) 13.5s
+wrote film/brasilia-kapybaran-snabb.mp4 in 14.2s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-kapybaran-snabb.mp4 frames 0..1249 (0.00s..41.63s) 960x540 in 13.4s
+film/brasilia-kapybaran-snabb.mp4 frames 0..1298 (0.00s..43.27s) 960x540 in 14.2s

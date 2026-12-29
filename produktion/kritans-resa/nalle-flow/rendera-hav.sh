@@ -6,14 +6,14 @@ set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-havet krabban skoldpaddan blackfisken fika-havet delfinen slut-havet}"
-bash ../bygg-resor.sh a
+[ -n "$BYGGT" ] || bash ../bygg-resor.sh a   # BYGGT=1: rendera med binärerna som de är
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 STOPP=krabban TIDER=1 KAMERA=$P/kamera $B/kresa-stopp frame 0s --scale 0.1 -o $T >$T/logg 2>&1
 for d in krabban:krabba skoldpaddan:skoldpadda blackfisken:blackfisk delfinen:delfin; do grep -m1 "^${d#*:}[: ].*vem" $T/logg > $P/hav-${d%:*}.txt; done
 STOPP=slut-havet TIDER=$P $B/kresa-stopp timeline >/dev/null 2>&1; PLATS=havet TIDER=$P $B/kresa-fika timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-havet':lambda:16.8,'slut-havet':lambda:json.load(open('plattor/slut-havet.json'))['slut'],'fika-havet':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-havet-tider.txt').read(),re.M)[1])}
+s={'vagen-in-havet':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/hav.rs').read())[1]),'slut-havet':lambda:json.load(open('plattor/slut-havet.json'))['slut'],'fika-havet':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-havet-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/hav-{n}.txt').read())[1]))*30)+2)
 P
 }

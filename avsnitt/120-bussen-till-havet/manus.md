@@ -4,6 +4,10 @@
 
 Sanna valde havet 2026-12-25 ur [planen för nästa resor](../../format/kritans-resa-plan.md). Stopptabellen, berättelsen och raderna är Claudes förslag, godkända av Sanna 2026-12-25 (*"Godkänn manuset"*).
 
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 4.51, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-120-forhandsvisning.mp4`, halv storlek). Första versionen med Malins röst. Klippan i första bilden står längre åt höger, så att den inte skymtar i fönstret och sedan försvinner när kameran åker in. Lyssna gärna på raderna 10, 22, 27, 30 och 46, där pauserna vid klippen är korta. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
 ## Status
 
 | Grind | Status | Underlag |

@@ -5,7 +5,7 @@ import re,json,importlib.util,numpy as np
 sp=importlib.util.spec_from_file_location('L','lagg-pa.py'); L=importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
 titta,lugn,bortat=L.titta,L.lugn,L.bortat; DJUR=dict(krabban='krabba',skoldpaddan='skoldpadda',blackfisken='blackfisk',delfinen='delfin'); FORE=dict(skoldpaddan='krabban',blackfisken='skoldpaddan')
 skutt=lambda t,a,h=38:-h*np.sin(np.pi*np.clip((t-a)/.46,0,1))+h*.18*np.sin(np.pi*np.clip((t-a-.46)/.24,0,1))
-VILA=2.2                                                            # VILA i ../stopp/src/hav.rs: rad 01b, innan kameran åker in
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/hav.rs').read())[1])                                                            # VILA i ../stopp/src/hav.rs: rad 01b, innan kameran åker in
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/hav-{n}.txt').read())}
 vand=lambda T:T['tut']+2.5
 LUT=[]                                                              # (från, till, grader, period eller None): hela nallen lutar sig kring magen, mjukt in och ut

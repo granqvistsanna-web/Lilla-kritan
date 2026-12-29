@@ -15,7 +15,7 @@ for u in kyrka bat; do cp $P/kamera-$u-ute.txt $P/helsingfors-$u-ute.txt; done
 STOPP=slut-helsingfors TIDER=$P $B/kresa-stopp-c timeline >/dev/null 2>&1; PLATS=helsingfors TIDER=$P $B/kresa-fika-c timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-helsingfors':lambda:16.8,'slut-helsingfors':lambda:json.load(open('plattor/slut-helsingfors.json'))['slut'],'fika-helsingfors':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-helsingfors-tider.txt').read(),re.M)[1])}
+s={'vagen-in-helsingfors':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/helsingfors_vag.rs').read())[1]),'slut-helsingfors':lambda:json.load(open('plattor/slut-helsingfors.json'))['slut'],'fika-helsingfors':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-helsingfors-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/helsingfors-{n}.txt').read())[1]))*30)+2)
 P
 }

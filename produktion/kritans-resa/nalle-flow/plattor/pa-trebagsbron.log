@@ -1,21 +1,21 @@
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
-rendering 1069 frames
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
+rendering 1124 frames
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 107/1069 (10%) 1.9s
-frames 214/1069 (20%) 2.9s
-frames 321/1069 (30%) 3.8s
-frames 428/1069 (40%) 4.7s
-frames 535/1069 (50%) 5.7s
-frames 642/1069 (60%) 6.8s
-frames 749/1069 (70%) 7.7s
-frames 856/1069 (80%) 8.5s
-frames 963/1069 (90%) 9.6s
-frames 1069/1069 (100%) 10.4s
-wrote film/brasilia-trebagsbron-snabb.mp4 in 11.1s
+frames 113/1124 (10%) 1.5s
+frames 225/1124 (20%) 2.5s
+frames 338/1124 (30%) 3.3s
+frames 450/1124 (40%) 4.5s
+frames 562/1124 (50%) 5.5s
+frames 675/1124 (60%) 6.4s
+frames 787/1124 (70%) 7.2s
+frames 900/1124 (80%) 8.1s
+frames 1012/1124 (90%) 9.2s
+frames 1124/1124 (100%) 10.1s
+wrote film/brasilia-trebagsbron-snabb.mp4 in 10.6s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-trebagsbron-snabb.mp4 frames 0..1069 (0.00s..35.63s) 960x540 in 11.1s
+film/brasilia-trebagsbron-snabb.mp4 frames 0..1124 (0.00s..37.47s) 960x540 in 10.6s

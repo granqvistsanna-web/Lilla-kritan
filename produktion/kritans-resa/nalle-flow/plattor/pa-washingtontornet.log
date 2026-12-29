@@ -1,16 +1,16 @@
-stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
-rendering 1255 frames
-frames 126/1255 (10%) 2.8s
-frames 251/1255 (20%) 4.0s
-frames 377/1255 (30%) 5.4s
-frames 502/1255 (40%) 6.4s
-frames 628/1255 (50%) 7.5s
-frames 753/1255 (60%) 8.4s
-frames 879/1255 (70%) 9.4s
-frames 1004/1255 (80%) 10.3s
-frames 1130/1255 (90%) 11.3s
-frames 1255/1255 (100%) 12.3s
-wrote film/washington-washingtontornet-snabb.mp4 in 12.9s
-film/washington-washingtontornet-snabb.mp4 frames 0..1255 (0.00s..41.83s) 960x540 in 12.9s
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1318 frames
+frames 132/1318 (10%) 1.4s
+frames 264/1318 (20%) 2.1s
+frames 396/1318 (30%) 2.8s
+frames 528/1318 (40%) 3.9s
+frames 659/1318 (50%) 4.5s
+frames 791/1318 (60%) 5.2s
+frames 923/1318 (70%) 6.5s
+frames 1055/1318 (80%) 7.4s
+frames 1187/1318 (90%) 8.2s
+frames 1318/1318 (100%) 9.0s
+wrote film/washington-washingtontornet-snabb.mp4 in 9.5s
+film/washington-washingtontornet-snabb.mp4 frames 0..1318 (0.00s..43.93s) 960x540 in 9.5s

@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -402 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -262 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1252 (ska vara < 0)
-rendering 897 frames
-stoppet före: djurets högerkant i fönstret vid start -402 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -262 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1252 (ska vara < 0)
-frames 90/897 (10%) 1.9s
-frames 180/897 (20%) 2.4s
-frames 270/897 (30%) 3.2s
-frames 359/897 (40%) 4.0s
-frames 449/897 (50%) 4.9s
-frames 539/897 (60%) 5.8s
-frames 628/897 (70%) 6.5s
-frames 718/897 (80%) 7.4s
-frames 808/897 (90%) 8.3s
-frames 897/897 (100%) 9.0s
-wrote film/mada-geckon-snabb.mp4 in 9.6s
-film/mada-geckon-snabb.mp4 frames 0..897 (0.00s..29.90s) 960x540 in 9.6s
+stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
+rendering 920 frames
+stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
+frames 92/920 (10%) 2.6s
+frames 184/920 (20%) 3.6s
+frames 276/920 (30%) 4.3s
+frames 368/920 (40%) 5.2s
+frames 460/920 (50%) 6.2s
+frames 552/920 (60%) 6.8s
+frames 644/920 (70%) 7.4s
+frames 736/920 (80%) 8.2s
+frames 828/920 (90%) 9.0s
+frames 920/920 (100%) 9.9s
+wrote film/mada-geckon-snabb.mp4 in 10.5s
+film/mada-geckon-snabb.mp4 frames 0..920 (0.00s..30.67s) 960x540 in 10.5s

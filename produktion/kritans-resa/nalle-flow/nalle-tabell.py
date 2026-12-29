@@ -4,6 +4,7 @@ Räknas av samma skript som lägger på nallen i Python, så klippen, minerna oc
 import sys,os,subprocess,importlib.util,functools,numpy as np
 del_,ut=sys.argv[1:3]; antal=int(sys.argv[3]) if len(sys.argv)>3 else 0; skript=sys.argv[4] if len(sys.argv)>4 else 'lagg-pa.py'
 sp=importlib.util.spec_from_file_location('N',skript); N=importlib.util.module_from_spec(sp); sp.loader.exec_module(N); L=getattr(N,'L',N)
+if L is N and L.EN: import ogon_mjuka; ogon_mjuka.pa(L)      # 104 och 106 på andra språk: de mjukare ögonen som de svenska filmerna har sedan 27/12 (de andra resornas skript slår på dem själva)
 d=L.klart(N.delen(del_) if L is not N else L.DELAR[del_.replace('-','_')])
 TID=[float(x) for x in open(f"plattor/{L.EN}/tid-{del_}.txt")] if L.EN else None
 @functools.lru_cache(None)

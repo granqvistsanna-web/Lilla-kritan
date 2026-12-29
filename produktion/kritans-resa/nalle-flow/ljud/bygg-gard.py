@@ -16,6 +16,8 @@ if os.environ.get('AVSNITT')=='hagen':      # 122 ur bygg-hagen.py
 V=0.; MADA=os.environ.get('AVSNITT')=='madagaskar'      # 123 ur bygg-mada.py. V: rad 01b före åkningen in, allt efter den kommer V senare. Före inspelningen hoppas Malins filer över
 if MADA:
     q={'__name__':'madagaskar'}; exec(open('ljud/bygg-mada.py').read(),q); ro=q['ro']; V=2.2; DELAR=['lemuren','flamingon','geckon','fika','kameleonten','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if os.environ.get('AVSNITT')=='havet':      # 120 ur bygg-hav.py, som 124
+    q={'__name__':'havet'}; exec(open('ljud/bygg-hav.py').read(),q); ro=q['ro']; MADA=True; DELAR=['krabban','skoldpaddan','blackfisken','fika','delfinen','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if os.environ.get('AVSNITT')=='paris':      # 124 ur bygg-paris.py, med rad 01b och utan Malins filer som 123
     q={'__name__':'paris'}; exec(open('ljud/bygg-paris.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['duvan','katten','karusellen','fika','tornet','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if os.environ.get('AVSNITT')=='kopenhamn':      # 126 ur bygg-kopenhamn.py, som 124
@@ -40,6 +42,7 @@ if os.environ.get('AVSNITT')=='helsingfors':      # 137 ur bygg-helsingfors.py, 
     q={'__name__':'helsingfors'}; exec(open('ljud/bygg-helsingfors.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['doppingen','domkyrkan','uttern','fika','isbrytaren','slut']; J={d:q['STOPP'][d] for d in DELAR}
 if os.environ.get('AVSNITT')=='oslo':      # 136 ur bygg-oslo.py, som 124
     q={'__name__':'oslo'}; exec(open('ljud/bygg-oslo.py').read(),q); ro=q['ro']; V=2.2; MADA=True; DELAR=['domherren','skeppet','radjuret','fika','hoppbacken','slut']; J={d:q['STOPP'][d] for d in DELAR}
+if MADA: V=float(re.search(r'VILA: f64 = ([\d.]+)',open(f"../stopp/src/{dict(madagaskar='mada',havet='hav').get(os.environ['AVSNITT'],os.environ['AVSNITT']+'_vag')}.rs").read())[1])      # vilan i vägen in står bara i Rust
 SPR=os.environ.get('EN'); EN=json.load(open(f'plattor/{SPR}/karta-is.json')) if SPR else None; fram=till=lambda t:t      # svensk filmtid -> språkets, och tillbaka
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
@@ -72,7 +75,7 @@ import glob
 def malin(f,a,g=0.):
     if MADA and not os.path.exists(f): return
     lagg(rost,las(f),a,g); tidslista.append((a,'MALIN '+os.path.basename(f)))
-for a,f in q['malin']('vagen-in-'+os.environ['AVSNITT'] if os.environ['AVSNITT'] in ('oslo','rom','helsingfors','london','kapstaden','brasilia','washington','berlin','paris','stockholm','tokyo','kopenhamn') else 'vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
+for a,f in q['malin']('vagen-in-'+os.environ['AVSNITT'] if os.environ['AVSNITT'] in ('havet','oslo','rom','helsingfors','london','kapstaden','brasilia','washington','berlin','paris','stockholm','tokyo','kopenhamn') else 'vagen-in-madagaskar') if MADA else [(a,os.path.basename(glob.glob(ro+nr+'-*.m4a')[0])[:-4]) for a,nr in ((2.2,'01'),(5.9,'02'),(11.1,'03'),(13.2,'04'))]: malin(f'{ro}{f}.m4a',VI+a)
 for d in DELAR:
     for a,f,*g in J[d]['malin']: malin(f'{ro}{f}.m4a',ST[d]+a,*g)
     for a,f,g,*l in J[d]['eff']: f,g=(OJ[f][0],g+OJ[f][1]) if f in OJ else (f,g); l=[lang(ST[d]+a,x) for x in l]; 'jingel' in f or lagg(ovr,las(f'{ef}{f}.m4a',0,*l),ST[d]+a,g,0.,.4 if l else 0.); tidslista.append((ST[d]+a,'  '+f))

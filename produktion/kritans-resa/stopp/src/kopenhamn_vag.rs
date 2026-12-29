@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [84.4, 800.4999925925864];
+pub const FIKA: [f64; 2] = [86.13333333333334, 801.5000037037047];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(MASEN, None);
@@ -137,7 +137,7 @@ impl Video for Kopenhamn {
 const UTE: Lager = Lager { bakgrund: "kopenhamn.jpg",
     saker: &[], tuvor: &[], tuvfarg: ["#9FB58A", "#9FB58A"] };
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.8;
 pub struct VagenInKopenhamn(VagenIn);
 /// i helbilden utifrån ligger kajkanten högre, så att bussen kör på kajen; den glider ner på plats medan kameran går in mot fönstret (provets klocka)
 /// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i berlin_vag.rs: samma hus på samma plats före, under och efter glidet (Sanna 28/12: "the bg change suddently")

@@ -13,7 +13,7 @@ for d in tukanen:tukan katedralen:katedral trebagsbron:bro kapybaran:kapybara; d
 STOPP=slut-brasilia TIDER=$P kor $B/kresa-stopp$V timeline >/dev/null 2>&1; PLATS=brasilia TIDER=$P kor $B/kresa-fika$V timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-brasilia':lambda:16.8,'slut-brasilia':lambda:json.load(open('plattor/slut-brasilia.json'))['slut'],'fika-brasilia':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-brasilia-tider.txt').read(),re.M)[1])}
+s={'vagen-in-brasilia':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/brasilia_vag.rs').read())[1]),'slut-brasilia':lambda:json.load(open('plattor/slut-brasilia.json'))['slut'],'fika-brasilia':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-brasilia-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/brasilia-{n}.txt').read())[1]))*30)+2)
 P
 }

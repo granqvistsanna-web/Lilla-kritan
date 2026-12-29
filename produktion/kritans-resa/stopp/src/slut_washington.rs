@@ -1,6 +1,6 @@
 //! 130 Bussen till Washington, slutet (STOPP=slut-washington): återblicken, framme vid Vita huset och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
 //! Tornet med sin spegelbild och Vita huset ligger längre bort än djuren. Tiderna skrivs av TIDER=<mapp> till slut-washington.json. Replikernas längder: washington_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::{bild, flyter, krus}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tona_in, washington::{fontan, kiosken, kvarter, sitter, spegelbild, ungbild, vatten, vila, Djur, PA_DISKEN, BG_FAS, GASEN, TVATTEN}, washington_matt::*, washington_rader::*, washington_vag::vagbana, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{bild, flyter, krus}, mjuk, paris::{defs, dis, skugga, slag, stall}, paris_matt::Bild, tona_in, washington::{fontan, kiosken, kvarter, sitter, spegelbild, ungbild, vatten, vila, Djur, PA_DISKEN, BG_FAS, GASEN, TVATTEN}, washington_matt::*, washington_rader::*, washington_vag::vagbana, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -42,6 +42,9 @@ const DAMM_FRAM: f32 = -0.42;
 /// husraderna bakom återblicken: djup och höjd
 const STAD_Z: f32 = -1.7;
 const STAD_H: f64 = 0.52;
+/// staden längst bort: djup och höjd
+const LANGT_Z: f32 = -3.1;
+const LANGT_H: f64 = 0.5;
 /// pannkakskioskens höjd
 const KIOSK_M: f64 = 0.50;
 /// skolbussen står på gatans bortre kant, bakom nallens buss: z och höjd
@@ -163,7 +166,13 @@ impl SlutWashington {
     }
     /// husraderna bakom allt, i två bitar runt Vita huset och tornet: staden tar aldrig slut (Sanna 28/12). a, b: från och till (m), raden slutar alltid med ett helt hus
     fn stad<'a>(&self, k: Vec3, a: f64, b: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let (h, (sa, y, m)) = (STAD_H, self.plats(k, a, STAD_Z)); let n = ((b - a) / (h * HUSRAD.1)).round().max(1.); kvarter(sa, n as i32, y, h * m, 2100., ctx)
+        let (h, (sa, y, m)) = (STAD_H, self.plats(k, a, STAD_Z)); let n = ((b - a) / (h * HUSRAD.1)).round().max(1.); kvarter(false, sa, n as i32, y, h * m, 2100., ctx)
+    }
+    /// staden längst bort, i dis: en rad utan avbrott från återblickens början till förbi slutplatsen, som syns i öppningarna mellan husen, runt Vita huset och bakom tornet (krav 3, Sanna 28/12)
+    fn langt_bort<'a>(&self, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (x0, y, m) = self.plats(k, self.x[0] - 6., LANGT_Z); let h = LANGT_H * m; let w = h * HUSRAD.1; let steg = 0.974 * w; let i0 = ((-60. - x0) / steg).floor() as i32; let i1 = ((1980. - x0) / steg).ceil() as i32;
+        let hus: Vec<Svgr<'a>> = (i0..i1).map(|i| x0 + steg * i as f64).filter_map(|x| ctx.get_image(HUSRAD.0).map(|im| fframes::svgr!(<image href={im.href()} x={x} y={y - h} width={w + 1.} height={h} preserveAspectRatio="none" filter="url(#wlangt)" />))).collect();
+        fframes::svgr!(<g>{hus}<rect x="-20" y={y - 3.} width="1960" height="14" fill="url(#pner)" opacity="0.6" /></g>)
     }
     /// kiosken där kafémannen säljer pannkakorna. Pannkakorna på disken ritas av sak_ord, med gul kontur på sitt ord
     fn kiosk<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] - (PA_DISKEN[0] - 0.5) * KIOSK_M * KIOSK.1, Z); kiosken("sl-kiosk", t, ORD[4] - 0.5, sx, sy, KIOSK_M * m, false, ctx) }
@@ -174,7 +183,7 @@ impl SlutWashington {
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, false, ctx); let x = |i: usize| self.x[i];
         let en = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
-        fframes::svgr!(<g>{self.stad(k, x(0) - 4.0, x(1) - 0.5, ctx)}{self.stad(k, x(1) + 0.55, x(3) - 0.55, ctx)}{self.stad(k, x(3) + 0.75, buss_x(SLUT) + 4.5, ctx)}{self.huset(t, k, x(1), HUS.0, HUS.1, 0.05 + 0.05 * mjuk((t - ORD[1]) / 0.5), true, ctx)}{self.tornet(t, k, x(3), [-0.24, 0.95], TORN_LANGT.1, true, ctx)}
+        fframes::svgr!(<g>{self.langt_bort(k, ctx)}{self.stad(k, x(0) - 4.0, x(1) - 0.5, ctx)}{self.stad(k, x(1) + 0.55, x(3) - 0.55, ctx)}{self.stad(k, x(3) + 0.75, buss_x(SLUT) + 4.5, ctx)}{self.huset(t, k, x(1), HUS.0, HUS.1, 0.05 + 0.05 * mjuk((t - ORD[1]) / 0.5), true, ctx)}{self.tornet(t, k, x(3), [-0.24, 0.95], TORN_LANGT.1, true, ctx)}
             {self.sak(t, k, SKOGTRAD, x(0) + 0.24, Z - 0.3, 0.46, false, ctx)}{self.tvatten(t, k, x(0), Z, ctx)}{self.gasen(t, k, x(2), GAS_Z, false, ctx)}
             {self.kiosk(t, k, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KIOSK_M, PANNKAKA_LITEN.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| en(PANNKAKA_LITEN, hp))}
             {runt(LONN, 5, 0.42, 0.46)}{self.sak_ord(5, t, k, SKOLBUSS_M, SKOLBUSS_LITEN.1, 0.45, 0., |hp| en(SKOLBUSS_LITEN, hp))}
@@ -186,7 +195,7 @@ impl SlutWashington {
         let hus = self.huset(t, k, xb + dx, z, h, st, false, ctx); let trad = |x: f64, h: f64| self.sak(t, k, PARKTRAD, xb + x, z + 0.12, h, x > 0., ctx);
         if !hel { return fframes::svgr!(<g>{hus}{trad(1.36, 0.42)}</g>); }
         let [tv, ga, to] = VID;
-        fframes::svgr!(<g>{self.stad(k, xb - 5.0, xb + to.0 - 0.45, ctx)}{self.stad(k, xb + to.0 + 0.45, xb + 4.5, ctx)}{self.tornet(t, k, xb + to.0, [-0.9, 0.26], 0.88, false, ctx)}{hus}{self.sak(t, k, SKOGTRAD, xb + tv.0 + 0.26, tv.1 - 0.2, 0.46, false, ctx)}{self.tvatten(t, k, xb + tv.0, tv.1, ctx)}{self.gasen(t, k, xb + ga.0, ga.1, true, ctx)}</g>)
+        fframes::svgr!(<g>{self.langt_bort(k, ctx)}{self.stad(k, xb - 5.0, xb + to.0 - 0.45, ctx)}{self.stad(k, xb + to.0 + 0.45, xb + 4.5, ctx)}{self.tornet(t, k, xb + to.0, [-0.9, 0.26], 0.88, false, ctx)}{hus}{self.sak(t, k, SKOGTRAD, xb + tv.0 + 0.26, tv.1 - 0.2, 0.46, false, ctx)}{self.tvatten(t, k, xb + tv.0, tv.1, ctx)}{self.gasen(t, k, xb + ga.0, ga.1, true, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }
     /// tiderna till nallen (lagg-pa-washington.py) och ljudet
@@ -228,7 +237,7 @@ impl Video for SlutWashington {
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
-            <defs>{tona_in()}{defs()}{vatten("wa-damm")}
+            <defs>{tona_in()}{defs()}{dis("wbort", 0.3)}{dis("wlangt", 0.32)}{vatten("wa-damm")}
                 <filter id="boil-slut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120">
                     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
                     <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />

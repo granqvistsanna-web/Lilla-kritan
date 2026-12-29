@@ -4,9 +4,9 @@ Sjunde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm, german huvudstad, brazil huvudstad, sydafrika huvudstad"*, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 20.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29, natten
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Förhandsvisning med Malins röst, 5.10, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-131-forhandsvisning.mp4`, halv storlek). Fikateckningarna är omgjorda: ostbröd med ånga (så att teckningen inte ser ut som en hatt), en fotboll och sjön med palmerna. Sakerna hör till Brasilien och passar Malins inspelade repliker. Lyssna gärna på raden "En tukan!". Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: fotbollen (33, 34, 54) i stället för mangon; sjön är kvar. `rost-*.txt` är redan ändrade (1993 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
 

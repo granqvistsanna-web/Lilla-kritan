@@ -16,7 +16,7 @@ STOPP=slut-london TIDER=$P $B/kresa-stopp-c timeline >/dev/null 2>&1
 case " $D " in *" fika-london "*) PLATS=london TIDER=$P $B/kresa-fika-c timeline >/dev/null 2>&1 || { echo 'FEL: fikans tider, kör PLATS=london kresa-fika-c timeline (FIKA i london_vag.rs?)'; exit 1; };; esac
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-london':lambda:16.8,'slut-london':lambda:json.load(open('plattor/slut-london.json'))['slut'],'fika-london':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-london-tider.txt').read(),re.M)[1])}
+s={'vagen-in-london':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/london_vag.rs').read())[1]),'slut-london':lambda:json.load(open('plattor/slut-london.json'))['slut'],'fika-london':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-london-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/london-{n}.txt').read())[1]))*30)+2)
 P
 }

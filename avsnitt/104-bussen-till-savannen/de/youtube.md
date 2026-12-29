@@ -1,10 +1,10 @@
 # YouTube (tyska) – Avsnitt 104 Mit dem Bus in die Savanne
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-104-de.mp4` (inte färdig 2026-12-24, fyll i längden). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-de.png`, miniatyrtext: "Mit dem Bus / in die Savanne / Wörter lernen". Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-104-de.mp4` (färdig 2026-12-29, 4:33). Miniatyr: `thumbnail/elevenlabs/miniatyr-strimma-de.png`, miniatyrtext: "Mit dem Bus / in die Savanne / Wörter lernen". Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur den svenska YouTube-texten och `de/rost.txt`. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 
-**Kapitlen saknar tider:** byt `[rad NN]` mot tiden då repliken NN (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
+**Kapitlen är uppmätta 2026-12-28:** tiden är när repliken (`de/rost.txt`) börjar i den färdiga filmen, avrundat nedåt. Minst 10 s per kapitel, slå annars ihop två.
 
 **Krediten (CC BY) måste stå i beskrivningen.** Samma ljud som i den svenska filmen.
 
@@ -26,17 +26,17 @@ Unterwegs macht der Bus eine Pause. Der Teddy trinkt warme Milch, und der Malsti
 Eine kleine Reise für kleine Kinder, mit Tieren zum Kennenlernen und viel zum Mitraten.
 
 0:00 Der Bus ist in der Savanne
-[rad 05] Wer frisst Blätter? Die Giraffe!
-[rad 11] Wer gähnt denn da? Der Löwe!
-[rad 28] Wer hat Streifen? Das Zebra!
-[rad 17a] Der Bus macht eine Pause
-[rad 17] Der Malstift malt eine Sonne
-[rad 21] Der Malstift malt einen Baum
-[rad 24] Der Malstift malt Wasser
-[rad 35] Wer spritzt mit Wasser? Der Elefant!
-[rad 42] Was wir alles gesehen haben
-[rad 50] Wir sind da! Danke, lieber Bus!
-[rad 53] Tschüss, Savanne!
+0:30 Wer frisst Blätter? Die Giraffe!
+0:59 Wer gähnt denn da? Der Löwe!
+1:26 Wer hat Streifen? Das Zebra!
+1:58 Der Bus macht eine Pause
+2:10 Der Malstift malt eine Sonne
+2:32 Der Malstift malt einen Baum
+2:47 Der Malstift malt Wasser
+3:13 Wer spritzt mit Wasser? Der Elefant!
+3:45 Was wir alles gesehen haben
+4:04 Wir sind da! Danke, lieber Bus!
+4:15 Tschüss, Savanne!
 
 Kleine Kreide: gezeichnete Geschichten für kleine Kinder. Es passiert immer nur eine Sache auf einmal, mit vielen Wiederholungen.
 

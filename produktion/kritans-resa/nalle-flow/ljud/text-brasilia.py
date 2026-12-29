@@ -9,8 +9,9 @@ for f in sorted(A.glob('rost-*.txt')):
     for r in f.read_text().splitlines():
         if m:=re.match(r'(\d+b?)-\S+\s+(?:\[[^]]*\]\s*)*(.+)',r): TEXT[m[1].lstrip('0')]=m[2]
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/brasilia-{n}.txt').read())}
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/brasilia_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
 def rader():
-    D={}; V=2.2
+    D={}; V=VILA
     D['vagen-in-brasilia']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i brasilia_vag.rs)
     # tider() i brasilia.rs: 14 kommer i klippet utifrån, 08, 15 och 21 i nästa klipp (m_harm)
     def ute(d): return {a:float(b) for a,b in (r.split() for r in open(f'plattor/kamera-brasilia-{d}-ute.txt'))}

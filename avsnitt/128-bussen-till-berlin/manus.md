@@ -4,7 +4,9 @@ Fjärde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../form
 
 Sanna 2026-12-27: *"Skriv manusen för Berlin och Tokyo"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 17.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 4.56, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-128-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och båda anteckningarna är åtgärdade: bakverken ligger ner på faten i kiosken och ledningarna över spårvagnen är svagare. I fikateckningen visas kringlan fortfarande framifrån ovanför fatet, så att den går att gissa. Säg till om den också ska ligga ner. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 **Två punkter från Sanna rättas:** munken och kringlan ska ligga ner på faten i kiosken, och spårvagnens luftledningar ska vara svagare och gå mellan stolpar. Röstjobbet kl. 22.30 gör bara delningen och kontrollen av tagningarna (steg 1–4) så länge den här rutan står här. Avsnittets session tar bort den när filmen är klar.
 

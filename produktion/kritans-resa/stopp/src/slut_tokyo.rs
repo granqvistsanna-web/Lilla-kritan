@@ -1,6 +1,6 @@
 //! 129 Bussen till Tokyo, slutet (STOPP=slut-tokyo): återblicken, framme vid de röda lyktorna och hej då, utsidan. Samma kamera, buss och takt som slut_paris.rs.
 //! De röda lyktorna syns först när bussen är nästan framme. Kronbladet från blomregnet ligger kvar på fönsterbrädan. Tiderna skrivs av TIDER=<mapp> till slut-tokyo.json. Replikernas längder: tokyo_rader.rs.
-use crate::{blink, bump, gulkrita, kopenhamn::{krus, ringar}, mjuk, paris::{defs, dis, skugga, slag, stall}, paris_matt::Bild, tokyo::{kiosken, kronblad, perrongen, raden, taget, trottoaren, vall, vila, Djur, BG_FAS, FAGELN, KARPEN}, tokyo_matt::*, tokyo_rader::*, tokyo_vag::LANDAT, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, kopenhamn::{krus, ringar}, mjuk, paris::{defs, skugga, slag, stall}, paris_matt::Bild, tokyo::{kiosken, klar, kronblad, perrongen, raden, taget, trottoaren, vall, vila, Djur, BG_FAS, FAGELN, KARPEN}, tokyo_matt::*, tokyo_rader::*, tokyo_vag::LANDAT, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -224,7 +224,7 @@ impl Video for SlutTokyo {
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {self.ute.defs(t)}
-            <defs>{tona_in()}{defs()}{dis("tdis", 0.42)}{dis("hdis", 0.28)}
+            <defs>{tona_in()}{defs()}{klar("tdis", 1.15, 1., -0.01, 0.26)}{klar("hdis", 1.28, 1.06, 0.03, 0.16)}
                 <filter id="boil-slut" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1960" height="1120">
                     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed={fro} result="brus" />
                     <feDisplacementMap in="SourceGraphic" in2="brus" scale="2.5" xChannelSelector="R" yChannelSelector="G" />

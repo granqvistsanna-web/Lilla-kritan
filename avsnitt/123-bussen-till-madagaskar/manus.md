@@ -4,6 +4,10 @@ Nästa avsnitt i **Kritans resa** ([`format/kritans-resa.md`](../../format/krita
 
 Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2026-12-26: *"start building 2 plans in subsessions - dont ask for approoval just go, dont stop"*. Manus, djur, lager och stillbilder är därför inte godkända var för sig, utan visas samlat i förhandsvisningen.
 
+## LÄGE 2026-12-29, natten
+
+**Förhandsvisning med Malins röst, 4.48, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-123-forhandsvisning.mp4`, halv storlek). Första versionen med rösten. Träden och tuvorna står på samma plats utifrån och i fönstret, så inget hoppar när kameran åker in. Fråga: första teckningen är en varm sten. I 132 tyckte du att den saken var konstig, vill du byta den här också? Det kräver tre nya repliker. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+
 ## Status
 
 | Grind | Status | Underlag |

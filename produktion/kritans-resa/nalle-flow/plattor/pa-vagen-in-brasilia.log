@@ -1,19 +1,19 @@
-rendering 504 frames
-stoppet före: djurets högerkant i fönstret vid start -465 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -82 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -807 (ska vara < 0)
+rendering 522 frames
+stoppet före: djurets högerkant i fönstret vid start -459 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -150 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -804 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'pslag' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 1.7s
-frames 101/504 (20%) 2.0s
-frames 152/504 (30%) 2.3s
-frames 202/504 (40%) 2.6s
-frames 252/504 (50%) 2.9s
-frames 303/504 (60%) 3.3s
-frames 353/504 (70%) 3.8s
-frames 404/504 (80%) 4.2s
-frames 454/504 (90%) 4.7s
-frames 504/504 (100%) 5.1s
-wrote film/brasilia-vagen-in-brasilia-snabb.mp4 in 5.6s
+frames 53/522 (10%) 1.7s
+frames 105/522 (20%) 2.0s
+frames 157/522 (30%) 2.2s
+frames 209/522 (40%) 2.5s
+frames 261/522 (50%) 2.8s
+frames 314/522 (60%) 3.6s
+frames 366/522 (70%) 4.0s
+frames 418/522 (80%) 4.4s
+frames 470/522 (90%) 4.8s
+frames 522/522 (100%) 5.2s
+wrote film/brasilia-vagen-in-brasilia-snabb.mp4 in 5.7s
 warning: Image "" was requested by render_frame but is not in the media provider
-film/brasilia-vagen-in-brasilia-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 5.6s
+film/brasilia-vagen-in-brasilia-snabb.mp4 frames 0..522 (0.00s..17.40s) 960x540 in 5.7s

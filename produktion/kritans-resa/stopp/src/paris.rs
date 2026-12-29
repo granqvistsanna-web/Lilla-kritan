@@ -230,7 +230,8 @@ const TORN_Y: f64 = 800.;
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Duva => &[(LYKTA, -1500., 796., 560.), (PARKTRAD, -1020., 792., 600.), (LYKTA, -480., 796., 560.)],
+        // samma lyktor och träd som utifrån (`ute_saker`): den första lyktan står precis till vänster om fönstret när kameran åkt in
+        Duva => &[(LYKTA, -2624., 796., 560.), (PARKTRAD, -971., 792., 600.), (LYKTA, -580., 796., 560.)],
         Katt => &[(LYKTA, -1010., 796., 560.)],
         Karusell => &[(LYKTA, -1900., 796., 560.)],
         Torn => &[(LYKTA, -1080., 796., 560.), (LYKTA, 980., 796., 560.), (PARKTRAD, 1420., 792., 600.), (LYKTA, 1900., 796., 560.), (KASTANJETRAD, 2350., 792., 640.)],

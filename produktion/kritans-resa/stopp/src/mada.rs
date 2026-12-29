@@ -2,10 +2,11 @@
 //! fikapausen (../../nalle-flow/fika, PLATS=madagaskar). Vägen in: STOPP=vagen-in-madagaskar, GLID=1.
 use crate::{mada_matt::*, madagaskar::*, StoppFilm, HEIGHT, WIDTH};
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
-use kresa_utsidan::{Lager, Sak, VagenIn};
+use crate::paris_vag::{ute_saker, ute_tid};
+use kresa_utsidan::{Lager, VagenIn};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [76.833333, 795.499993];
+pub const FIKA: [f64; 2] = [78.53333333333333, 792.5000000000036];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(LEMUREN, None);
@@ -33,23 +34,23 @@ impl Video for Mada {
     }
 }
 
-/// vägen in utifrån: höga baobabträd, torrt gräs och röd jord. Bakom rutan är det tomt, så att inget byter plats i glidet
+/// vägen in utifrån: höga baobabträd, torrt gräs och röd jord. Träden och gräset är fönstrets egna (`ute_saker` i paris_vag.rs), så att inget dyker upp när kameran går in i bussen (krav 1)
 const UTE: Lager = Lager { bakgrund: "madagaskar.jpg",
-    saker: &[Sak { fil: BAOBAB1.0, bh: BAOBAB1.1, x: 250., y: 842., h: 760. }, Sak { fil: BAOBAB2.0, bh: BAOBAB2.1, x: 1640., y: 844., h: 640. }, Sak { fil: GRAS1.0, bh: GRAS1.1, x: 440., y: 850., h: 230. },
-        Sak { fil: GRAS2.0, bh: GRAS2.1, x: 1385., y: 850., h: 200. }, Sak { fil: BUSKE.0, bh: BUSKE.1, x: 1830., y: 850., h: 150. }, Sak { fil: STEN.0, bh: STEN.1, x: 110., y: 856., h: 84. }],
+    saker: &[],
     tuvor: &[], tuvfarg: ["#B9C07A", "#B9C07A"] };
+fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { MADAGASKAR.liv.map(|(_, sak)| sak(ute_tid(t), b, l, ctx)).into() }
 /// framför bussen: några tuvor och en sten på den röda jorden
 fn ute_fram<'a>(t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     fframes::svgr!(<g>{stall(t, TUVA, 330., 985., 96., false, 0., ctx)}{stall(t, STEN, 1330., 975., 62., true, 0., ctx)}{stall(t, TUVA, 1500., 1000., 116., true, 0., ctx)}{stall(t, GRAS2, 60., 1120., 300., false, 0., ctx)}{stall(t, GRAS1, 1880., 1130., 330., true, 0., ctx)}</g>)
 }
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.4;
 pub struct VagenInMadagaskar(VagenIn);
 impl VagenInMadagaskar {
     pub fn new() -> Self {
-        let mut v = VagenIn::new(UTE);
-        v.prov.land = MADAGASKAR; v.prov.bg_fas = BG_FAS;
-        v.prov.extra = StoppFilm::new(LEMUREN, None).md_vag(Djur::Lemur);   // samma saker före och efter klippet till lemurens stopp
+        let vag = StoppFilm::new(LEMUREN, None).md_vag(Djur::Lemur); let mut v = VagenIn::new(Lager { saker: ute_saker(&vag), ..UTE });
+        v.prov.land = kresa_savann::Land { liv: MADAGASKAR.liv.map(|(bak, _)| (bak, vag_sak as _)), ..MADAGASKAR }; v.prov.bg_fas = BG_FAS;
+        v.prov.extra = vag;   // samma saker före och efter klippet till lemurens stopp
         v.fram = Some(ute_fram); v.vila = VILA;
         VagenInMadagaskar(v)
     }

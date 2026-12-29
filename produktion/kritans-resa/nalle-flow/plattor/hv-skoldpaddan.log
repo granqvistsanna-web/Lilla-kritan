@@ -1,18 +1,18 @@
-stoppet före: djurets högerkant i fönstret vid start -491 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -413 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1316 (ska vara < 0)
-rendering 927 frames
+stoppet före: djurets högerkant i fönstret vid start -498 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -507 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1351 (ska vara < 0)
+rendering 954 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 93/927 (10%) 1.2s
-frames 186/927 (20%) 1.9s
-frames 279/927 (30%) 2.6s
-frames 371/927 (40%) 3.2s
-frames 464/927 (50%) 3.9s
-frames 557/927 (60%) 4.5s
-frames 649/927 (70%) 5.2s
-frames 742/927 (80%) 5.9s
-frames 835/927 (90%) 6.8s
-frames 927/927 (100%) 7.4s
-wrote film/hav-skoldpaddan-snabb.mp4 in 7.9s
-film/hav-skoldpaddan-snabb.mp4 frames 0..927 (0.00s..30.90s) 960x540 in 7.9s
+frames 96/954 (10%) 1.5s
+frames 191/954 (20%) 2.1s
+frames 287/954 (30%) 2.7s
+frames 382/954 (40%) 3.2s
+frames 477/954 (50%) 4.1s
+frames 573/954 (60%) 4.9s
+frames 668/954 (70%) 5.7s
+frames 764/954 (80%) 6.5s
+frames 859/954 (90%) 7.4s
+frames 954/954 (100%) 8.2s
+wrote film/hav-skoldpaddan-snabb.mp4 in 8.7s
+film/hav-skoldpaddan-snabb.mp4 frames 0..954 (0.00s..31.80s) 960x540 in 8.7s

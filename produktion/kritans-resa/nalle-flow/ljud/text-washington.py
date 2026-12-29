@@ -12,8 +12,9 @@ def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'pl
 def stopp(n,vem,namn,handl,harm,hej,tut,fakta=None):
     T=tid(n); r=[(T['vem'],vem),(T['pop']+.7,namn),(T['handl']+.6,handl),*([(T['k2']+.35,harm)] if harm else []),(T['hejda'],hej),(T['tut']+.7,tut)]
     return r+([(T['pop']+.7+L[namn]+.4,fakta)] if fakta else [])
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/washington_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
 def rader():
-    D={}; V=2.2
+    D={}; V=VILA
     D['vagen-in-washington']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i washington_vag.rs)
     t=tid('tvattbjornen'); D['tvattbjornen']=[(t['vem'],'5'),(t['pop']+.7,'6'),(t['handl']+.6,'7'),(t['k2']+1.5,'8'),(t['hejda'],'10'),(t['tut']+.7,'11')]      # 8 när nöten är uppe
     t=tid('vitahuset'); u=tid('hus-ute'); D['vitahuset']=[(t['vem'],'12'),(t['pop']+.4,'13'),(u['ut1']+.5,'14'),(u['m15'],'15'),(t['hejda'],'16'),(t['tut']+.7,'17')]      # klipp() i washington.rs

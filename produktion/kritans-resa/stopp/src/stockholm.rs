@@ -228,7 +228,7 @@ pub const DACK_SLUT: f64 = 1760.;
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Koltrast => &[(LYKTA, -700., 796., 540.)],   // inget närmare: det skulle dyka upp i rutan när kameran går in i bussen (Sanna 27/12: "bg moved sudden")
+        Koltrast => &[(LYKTA, -2594., 796., 540.), (BJORK, -956., 792., 610.), (LYKTA, -550., 796., 540.)],   // samma som utifrån (`ute_saker`), så att inget dyker upp eller försvinner när kameran går in i bussen (Sanna 27/12: "bg moved sudden")
         Glob => &[(BJORK, 640., 792., 610.), (LYKTA, 980., 796., 540.)],
         Baver => &[(LYKTA, -1420., 796., 540.)],
         Farja => &[(LYKTA, -8150., 796., 540.), (TALL, -7760., 792., 610.), (LYKTA, -7180., 796., 540.), (LYKTA, 1080., 796., 540.), (BJORK, 1480., 792., 600.), (LYKTA, 2020., 796., 540.), (TALL, 2420., 792., 610.)],

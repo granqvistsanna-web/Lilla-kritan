@@ -5,7 +5,7 @@ use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_utsidan::{Lager, Sak, VagenIn, K0, K1};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [80.33333333333333, 795.4999925926003];
+pub const FIKA: [f64; 2] = [81.6, 797.5000000000002];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(SPARVEN, None);
@@ -61,7 +61,7 @@ fn ute_saker() -> &'static [Sak] {
 /// vinden på sakernas klocka: utsidans tid är delens egen, fönstrets är provets
 fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { crate::paris::liv_sak(if t < 13. { t + UTE_KLOCKA } else { t } - KLIPP, b, l, ctx) }
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 2.5;
 pub struct VagenInBerlin(VagenIn);
 /// som paris_vag.rs: husen står längre bak i helbilden utifrån, och glider ner på plats medan kameran går in mot fönstret
 /// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i helsingfors_vag.rs

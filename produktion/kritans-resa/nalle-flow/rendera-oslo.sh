@@ -16,7 +16,7 @@ for u in skepp backe; do cp $P/kamera-$u-ute.txt $P/oslo-$u-ute.txt; done
 STOPP=slut-oslo TIDER=$P kor $B/kresa-stopp-c timeline >/dev/null 2>&1; PLATS=oslo TIDER=$P kor $B/kresa-fika-c timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-oslo':lambda:16.8,'slut-oslo':lambda:json.load(open('plattor/slut-oslo.json'))['slut'],'fika-oslo':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-oslo-tider.txt').read(),re.M)[1])}
+s={'vagen-in-oslo':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/oslo_vag.rs').read())[1]),'slut-oslo':lambda:json.load(open('plattor/slut-oslo.json'))['slut'],'fika-oslo':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-oslo-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/oslo-{n}.txt').read())[1]))*30)+2)
 P
 }

@@ -3,7 +3,7 @@ python3 nalle-tabell.py <del> <ut.txt> <antal rutor> lagg-pa-mada.py      del: v
 Tiderna: plattor/mada-<del>.txt, kamera-<djur>.txt, fika-madagaskar-tider.txt och slut-madagaskar.json, skrivs av rendera-mada.sh."""
 import re,json,importlib.util,numpy as np
 sp=importlib.util.spec_from_file_location('H','lagg-pa-hav.py'); H=importlib.util.module_from_spec(sp); sp.loader.exec_module(H)      # LUT, laget, skutt och vägen in är havets
-L,LUT,skutt,VILA=H.L,H.LUT,H.skutt,H.VILA; titta,lugn,bortat=L.titta,L.lugn,L.bortat; laget=H.laget
+H.VILA=VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/mada.rs').read())[1]); L,LUT,skutt=H.L,H.LUT,H.skutt; titta,lugn,bortat=L.titta,L.lugn,L.bortat; laget=H.laget
 import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 DJUR=dict(lemuren='lemur',flamingon='flamingo',geckon='gecko',kameleonten='kameleont'); FORE=dict(flamingon='lemuren',geckon='flamingon')          # kameleonten kommer efter fikapausen
 R={a:float(b) for a,b in re.findall(r'R(\d+): f64 = ([\d.]+)',open('../stopp/src/mada_rader.rs').read())}

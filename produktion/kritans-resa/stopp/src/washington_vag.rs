@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [80.73333333333333, 795.4999925925882];
+pub const FIKA: [f64; 2] = [81.7, 797.4999999999972];
 const DJUR: [Djur; 4] = [Djur::Tvatt, Djur::Hus, Djur::Gas, Djur::Torn];
 
 pub fn stoppen() -> [StoppFilm; 4] {
@@ -116,7 +116,7 @@ impl Video for Washington {
 const UTE_STAD: &str = "staden utifrån";
 const UTE: Lager = Lager { bakgrund: "washington.jpg", saker: &[Sak { fil: UTE_STAD, bh: 1., x: 0., y: 0., h: 1. }], tuvor: &[], tuvfarg: ["#8DB765", "#8DB765"] };
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+pub const VILA: f64 = 3.0;
 pub struct VagenInWashington(VagenIn);
 /// fönsterbildens klocka = delens + UTE_KLOCKA under glidet (utsidan: PROV_T - GLID_D)
 const UTE_KLOCKA: f64 = 6.6;

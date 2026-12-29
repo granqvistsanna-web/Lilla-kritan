@@ -1,16 +1,16 @@
-stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
-rendering 972 frames
-frames 98/972 (10%) 1.6s
-frames 195/972 (20%) 2.1s
-frames 292/972 (30%) 2.8s
-frames 389/972 (40%) 3.4s
-frames 486/972 (50%) 4.4s
-frames 584/972 (60%) 5.1s
-frames 681/972 (70%) 5.7s
-frames 778/972 (80%) 6.5s
-frames 875/972 (90%) 7.2s
-frames 972/972 (100%) 7.9s
-wrote film/washington-vitahuset-snabb.mp4 in 8.7s
-film/washington-vitahuset-snabb.mp4 frames 0..972 (0.00s..32.40s) 960x540 in 8.7s
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1023 frames
+frames 103/1023 (10%) 2.1s
+frames 205/1023 (20%) 2.9s
+frames 307/1023 (30%) 3.7s
+frames 410/1023 (40%) 4.7s
+frames 512/1023 (50%) 5.7s
+frames 614/1023 (60%) 6.4s
+frames 717/1023 (70%) 6.9s
+frames 819/1023 (80%) 7.5s
+frames 921/1023 (90%) 8.5s
+frames 1023/1023 (100%) 9.7s
+wrote film/washington-vitahuset-snabb.mp4 in 10.6s
+film/washington-vitahuset-snabb.mp4 frames 0..1023 (0.00s..34.10s) 960x540 in 10.6s

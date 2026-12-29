@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-rendering 1207 frames
-stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
-frames 121/1207 (10%) 2.1s
-stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
+rendering 1260 frames
+stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 242/1207 (20%) 3.3s
-frames 363/1207 (30%) 4.3s
-frames 483/1207 (40%) 5.1s
-frames 604/1207 (50%) 5.7s
-frames 725/1207 (60%) 7.0s
-frames 845/1207 (70%) 7.8s
-frames 966/1207 (80%) 8.6s
-frames 1087/1207 (90%) 9.3s
-frames 1207/1207 (100%) 10.0s
-wrote film/kapstaden-taffelberget-snabb.mp4 in 10.7s
-film/kapstaden-taffelberget-snabb.mp4 frames 0..1207 (0.00s..40.23s) 960x540 in 10.7s
+frames 126/1260 (10%) 1.8s
+frames 252/1260 (20%) 2.5s
+frames 378/1260 (30%) 3.3s
+frames 504/1260 (40%) 4.2s
+frames 630/1260 (50%) 5.2s
+frames 756/1260 (60%) 5.9s
+frames 882/1260 (70%) 6.6s
+frames 1008/1260 (80%) 7.3s
+frames 1134/1260 (90%) 8.3s
+frames 1260/1260 (100%) 9.1s
+wrote film/kapstaden-taffelberget-snabb.mp4 in 9.8s
+film/kapstaden-taffelberget-snabb.mp4 frames 0..1260 (0.00s..42.00s) 960x540 in 9.8s

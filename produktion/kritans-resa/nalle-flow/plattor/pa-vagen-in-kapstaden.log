@@ -1,17 +1,17 @@
-rendering 504 frames
-stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
+rendering 528 frames
+stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 51/504 (10%) 4.7s
-frames 101/504 (20%) 6.1s
-frames 152/504 (30%) 6.8s
-frames 202/504 (40%) 8.2s
-frames 252/504 (50%) 9.1s
-frames 303/504 (60%) 10.6s
-frames 353/504 (70%) 12.6s
-frames 404/504 (80%) 15.8s
-frames 454/504 (90%) 19.9s
-frames 504/504 (100%) 24.2s
-wrote film/kapstaden-vagen-in-kapstaden-snabb.mp4 in 24.8s
-film/kapstaden-vagen-in-kapstaden-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 24.8s
+frames 53/528 (10%) 5.5s
+frames 106/528 (20%) 6.1s
+frames 159/528 (30%) 6.7s
+frames 212/528 (40%) 7.3s
+frames 264/528 (50%) 8.3s
+frames 317/528 (60%) 9.4s
+frames 370/528 (70%) 10.2s
+frames 423/528 (80%) 12.1s
+frames 476/528 (90%) 14.7s
+frames 528/528 (100%) 17.3s
+wrote film/kapstaden-vagen-in-kapstaden-snabb.mp4 in 17.8s
+film/kapstaden-vagen-in-kapstaden-snabb.mp4 frames 0..528 (0.00s..17.60s) 960x540 in 17.8s

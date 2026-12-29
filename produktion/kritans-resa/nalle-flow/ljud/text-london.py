@@ -12,8 +12,9 @@ def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'pl
 def stopp(n,nr,harm,handl=.6):
     """nr: radernas nummer i ordning. harm: så långt efter klippet till närbilden kommer den fjärde (tider() i london.rs)"""
     T=tid(n); return list(zip((T['vem'],T['pop']+.7,T['handl']+handl,T['k2']+harm,T['hejda'],T['tut']+.7),nr))
+VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/london_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
 def rader():
-    D={}; V=2.2
+    D={}; V=VILA
     D['vagen-in-london']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i london_vag.rs)
     D['korpen']=stopp('korpen',('5','6','7','8','10','11'),.7); D['roda-bussen']=stopp('roda-bussen',[str(i) for i in range(12,18)],1.2); D['pelikanen']=stopp('pelikanen',[str(i) for i in range(18,24)],.6,2.45)          # DOPP[2] + 0,45
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-london-tider.txt'))}

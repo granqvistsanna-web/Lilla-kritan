@@ -36,7 +36,7 @@ fn gatan<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { gata(t
 /// allt bakom djuren, i bildens px (1640 × 923), bx: hur långt bakgrunden glidit. hus_y: husens fot (lägre tal = längre bort, i helbilden utifrån)
 pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let s = (bx - BG_FAS) / 0.15; let l = lagen(); let upp = 14. / 18. * (HUS_Y - hus_y);
-    let moln: Vec<Svgr<'a>> = MOLNEN.iter().flat_map(|&(x, y, h)| { let x = (x - 0.6 * bx + 2.2 * t).rem_euclid(3280.); [x, x - 3280.].map(|x| bild(MOLN, x, y, h, false, ctx)) }).collect();
+    let moln = crate::kopenhamn::molnen(t, bx, MOLN, &MOLNEN, ctx);
     let w = HUS_H * RAD.1; let steg = w * OMLOTT;
     let gator: Vec<Svgr<'a>> = gatorna().iter().map(|&[a, b, hus_slut]| {
         let (g0, g1) = (if hus_slut == 0. { KAJ_Y } else { hus_y + 20. }, 1100.); let kant = |xw: f64, y: f64| mark_x(xw, y, s).clamp(-1200., 3400.); if kant(a, g0) >= 3399. && kant(a, g1) >= 3399. || kant(b, g1) <= -1199. && kant(b, g0) <= -1199. { return Svgr::empty(); }

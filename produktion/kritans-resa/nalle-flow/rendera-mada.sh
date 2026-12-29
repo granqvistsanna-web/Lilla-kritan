@@ -6,14 +6,14 @@ set -e; cd "$(dirname "$0")"; export P=$PWD/plattor GULKRITA=1 EN_KONTEXT=1 UTAN
 export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; mkdir -p film
 SNABB=; [ "$1" = snabb ] && { SNABB="--scale 0.5"; shift; }; TIDER_BARA=; [ "$1" = tider ] && { TIDER_BARA=1; shift; }
 D="${*:-vagen-in-madagaskar lemuren flamingon geckon fika-madagaskar kameleonten slut-madagaskar}"
-bash ../bygg-resor.sh a
+[ -n "$BYGGT" ] || bash ../bygg-resor.sh a   # BYGGT=1: rendera med binärerna som de är
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 STOPP=lemuren TIDER=1 KAMERA=$P/kamera $B/kresa-stopp frame 0s --scale 0.1 -o $T >$T/logg 2>&1
 for d in lemuren:lemur flamingon:flamingo geckon:gecko kameleonten:kameleont; do grep -m1 "^${d#*:}[: ].*vem" $T/logg > $P/mada-${d%:*}.txt; done
 STOPP=slut-madagaskar TIDER=$P $B/kresa-stopp timeline >/dev/null 2>&1; PLATS=madagaskar TIDER=$P $B/kresa-fika timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-madagaskar':lambda:16.8,'slut-madagaskar':lambda:json.load(open('plattor/slut-madagaskar.json'))['slut'],'fika-madagaskar':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-madagaskar-tider.txt').read(),re.M)[1])}
+s={'vagen-in-madagaskar':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/mada.rs').read())[1]),'slut-madagaskar':lambda:json.load(open('plattor/slut-madagaskar.json'))['slut'],'fika-madagaskar':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-madagaskar-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/mada-{n}.txt').read())[1]))*30)+2)
 P
 }

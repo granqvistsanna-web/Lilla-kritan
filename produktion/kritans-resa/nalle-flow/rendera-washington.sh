@@ -15,7 +15,7 @@ for d in hus torn; do cp $P/washington-kamera-$d-ute.txt $P/washington-$d-ute.tx
 STOPP=slut-washington TIDER=$P $B/kresa-stopp-b timeline >/dev/null 2>&1; PLATS=washington TIDER=$P $B/kresa-fika-b timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-washington':lambda:16.8,'slut-washington':lambda:json.load(open('plattor/slut-washington.json'))['slut'],'fika-washington':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-washington-tider.txt').read(),re.M)[1])}
+s={'vagen-in-washington':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/washington_vag.rs').read())[1]),'slut-washington':lambda:json.load(open('plattor/slut-washington.json'))['slut'],'fika-washington':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-washington-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/washington-{n}.txt').read())[1]))*30)+2)
 P
 }

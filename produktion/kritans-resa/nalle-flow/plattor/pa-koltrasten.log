@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
-rendering 966 frames
-stoppet före: djurets högerkant i fönstret vid start -551 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -137 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1192 (ska vara < 0)
-frames 97/966 (10%) 9.5s
-frames 194/966 (20%) 11.9s
-frames 290/966 (30%) 14.2s
-frames 387/966 (40%) 16.1s
-frames 483/966 (50%) 19.9s
-frames 580/966 (60%) 23.2s
-frames 677/966 (70%) 24.5s
-frames 773/966 (80%) 26.0s
-frames 870/966 (90%) 28.8s
-frames 966/966 (100%) 30.9s
-wrote film/stockholm-koltrasten-snabb.mp4 in 33.5s
-film/stockholm-koltrasten-snabb.mp4 frames 0..966 (0.00s..32.20s) 960x540 in 33.5s
+stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
+rendering 1000 frames
+stoppet före: djurets högerkant i fönstret vid start -570 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -122 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1186 (ska vara < 0)
+frames 100/1000 (10%) 2.4s
+frames 200/1000 (20%) 3.2s
+frames 300/1000 (30%) 4.0s
+frames 400/1000 (40%) 5.1s
+frames 500/1000 (50%) 6.2s
+frames 600/1000 (60%) 6.9s
+frames 700/1000 (70%) 7.7s
+frames 800/1000 (80%) 8.6s
+frames 900/1000 (90%) 9.6s
+frames 1000/1000 (100%) 10.6s
+wrote film/stockholm-koltrasten-snabb.mp4 in 11.2s
+film/stockholm-koltrasten-snabb.mp4 frames 0..1000 (0.00s..33.33s) 960x540 in 11.2s

@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-rendering 940 frames
-stoppet före: djurets högerkant i fönstret vid start -671 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -27 (ska vara < 0)
+rendering 990 frames
+stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 94/940 (10%) 2.6s
-frames 188/940 (20%) 3.2s
-frames 282/940 (30%) 3.8s
-frames 376/940 (40%) 4.5s
-frames 470/940 (50%) 5.4s
-frames 564/940 (60%) 6.2s
-frames 658/940 (70%) 6.9s
-frames 752/940 (80%) 8.0s
-frames 846/940 (90%) 10.1s
-frames 940/940 (100%) 11.2s
-wrote film/kapstaden-klippgravlingen-snabb.mp4 in 11.8s
-film/kapstaden-klippgravlingen-snabb.mp4 frames 0..940 (0.00s..31.33s) 960x540 in 11.8s
+frames 99/990 (10%) 3.5s
+frames 198/990 (20%) 4.2s
+frames 297/990 (30%) 4.9s
+frames 396/990 (40%) 5.6s
+frames 495/990 (50%) 6.5s
+frames 594/990 (60%) 7.2s
+frames 693/990 (70%) 8.0s
+frames 792/990 (80%) 8.7s
+frames 891/990 (90%) 9.6s
+frames 990/990 (100%) 10.4s
+wrote film/kapstaden-klippgravlingen-snabb.mp4 in 11.0s
+film/kapstaden-klippgravlingen-snabb.mp4 frames 0..990 (0.00s..33.00s) 960x540 in 11.0s

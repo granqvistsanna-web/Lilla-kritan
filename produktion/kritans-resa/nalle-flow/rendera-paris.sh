@@ -14,7 +14,7 @@ cp $P/kamera-torn-ute.txt $P/paris-torn-ute.txt
 STOPP=slut-paris TIDER=$P $B/kresa-stopp timeline >/dev/null 2>&1; PLATS=paris TIDER=$P $B/kresa-fika timeline >/dev/null 2>&1
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
-s={'vagen-in-paris':lambda:16.8,'slut-paris':lambda:json.load(open('plattor/slut-paris.json'))['slut'],'fika-paris':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-paris-tider.txt').read(),re.M)[1])}
+s={'vagen-in-paris':lambda:14.6+float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/paris_vag.rs').read())[1]),'slut-paris':lambda:json.load(open('plattor/slut-paris.json'))['slut'],'fika-paris':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-paris-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/paris-{n}.txt').read())[1]))*30)+2)
 P
 }

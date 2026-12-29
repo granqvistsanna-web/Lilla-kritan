@@ -1,2 +1,2 @@
-frukt 14.000
-nere 15.750
+frukt 15.200
+nere 16.950

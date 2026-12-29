@@ -151,7 +151,8 @@ fn platser(djur: Djur) -> [&'static [Plats]; 2] {
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Lemur => &[(BAOBAB1, -1400., 794., 720.), (GRAS1, -1130., 806., 210.), (BUSKE, -860., 800., 130.), (STEN, -640., 806., 80.), (GRAS2, 900., 800., 190.)],
+        // samma saker utifrån (`ute_saker`): det höga trädet och gräset till vänster står utanför fönstrets vänsterkant eller bakom nallen när kameran åkt in
+        Lemur => &[(BAOBAB1, -2771., 794., 980.), (GRAS1, -2381., 806., 230.), (BAOBAB2, -1050., 794., 800.), (BUSKE, -860., 800., 130.), (STEN, -640., 806., 80.), (GRAS2, 900., 800., 190.)],
         Flamingo => &[(BAOBAB2, -1230., 794., 560.), (TUVA, -1010., 812., 84.), (GRAS1, -760., 800., 200.), (BUSKE, 900., 800., 140.)],
         Gecko => &[(STEN, -1240., 808., 150.), (GRAS2, -1010., 800., 210.), (BUSKE, -700., 798., 120.), (GRAS1, 700., 800., 230.), (BAOBAB1, 1060., 794., 700.)],
         Kameleont => &[(BAOBAB1, -1330., 794., 700.), (GRAS1, -1060., 800., 210.), (STEN, -760., 806., 90.), (GRAS1, 1100., 800., 220.), (BAOBAB2, 1480., 794., 560.), (BUSKE, 1900., 800., 140.), (BAOBAB1, 2350., 794., 700.)],
