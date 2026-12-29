@@ -1,5 +1,5 @@
 {
- "at": 1798552509,
+ "at": 1798552524,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "sätter ihop",
-   "koad": 1798551905
+   "koad": 1798551905,
+   "start": 1798552523
   },
   {
    "text": "produktion/youtube/pussel/pussel-stader-1-hd-rust.mp4",
