@@ -1,14 +1,6 @@
 {
- "at": 1798555080,
+ "at": 1798555116,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798549991,
-   "start": 1798550763,
-   "slut": 1798552341,
-   "kod": 0
-  },
   {
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798552594,
-   "start": 1798554863
+   "start": 1798554863,
+   "slut": 1798555115,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/pussel",
