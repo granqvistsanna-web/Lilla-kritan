@@ -1,14 +1,6 @@
 {
- "at": 1798530407,
+ "at": 1798530606,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798526140,
-   "start": 1798526140,
-   "slut": 1798526140,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "kor.py",
    "vad": "render",
    "koad": 1798528655,
-   "start": 1798528761
+   "start": 1798528761,
+   "slut": 1798530605,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
