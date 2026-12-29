@@ -26837,5 +26837,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-de.mp4",
   "status": "pagar",
   "name": "106 Mit dem Bus zum Nordpol (tyska)"
+ },
+ "078-de": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/078-de-1229-0134.mp4",
+  "duration": 335.5,
+  "rendered": "2026-12-29 01:34 (Språket är kollat av maskin, inte av en tysktalande.)",
+  "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-de.mp4",
+  "status": "pagar",
+  "name": "078 Der Fuchs und der Regenschirm (tyska)"
  }
 }
