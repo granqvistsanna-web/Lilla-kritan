@@ -1,5 +1,5 @@
 {
- "at": 1798549992,
+ "at": 1798550000,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798545419,
    "start": 1798547119,
    "slut": 1798547562,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798546133,
-   "start": 1798547261,
-   "slut": 1798547476,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-hagen.sh",
    "vad": "render",
    "koad": 1798549349,
-   "start": 1798549907
+   "start": 1798549907,
+   "slut": 1798550000,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
