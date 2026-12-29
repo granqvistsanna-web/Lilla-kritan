@@ -29505,9 +29505,10 @@
   "sec": 55,
   "tags": [],
   "note": "biggger houses",
-  "fixed": false,
+  "fixed": true,
   "at": 1798404708428,
-  "render": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)"
+  "render": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)",
+  "fixedAt": 1798505040670
  },
  "fdgvbnzyprmy6bt45c": {
   "ep": "132",
@@ -29515,9 +29516,10 @@
   "sec": 174,
   "tags": [],
   "note": "blomma is too simple change",
-  "fixed": false,
+  "fixed": true,
   "at": 1798404840768,
-  "render": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)"
+  "render": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)",
+  "fixedAt": 1798505040670
  },
  "ffpkm6ciupmy6bty18": {
   "ep": "132",
@@ -29525,9 +29527,10 @@
   "sec": 192,
   "tags": [],
   "note": "varm sren is odd some thig moe abot kapstaden",
-  "fixed": false,
+  "fixed": true,
   "at": 1798404879500,
-  "render": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)"
+  "render": "2026-12-27 21:40 (förhandsvisning utan röst, Malins rader som text; fatet under skorpan kommer i nästa film)",
+  "fixedAt": 1798505040670
  },
  "hh1ucdkzc9my6cgomh": {
   "ep": "131",
