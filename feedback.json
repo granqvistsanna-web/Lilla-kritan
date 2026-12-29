@@ -30726,9 +30726,10 @@
   "sec": 38,
   "tags": [],
   "note": "polish anmation of horse, mane looks disconnected on frust",
-  "fixed": false,
+  "fixed": true,
   "at": 1798538629961,
-  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)"
+  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)",
+  "fixedAt": 1798552024627
  },
  "nyi6e2rf6amy8jhp6o": {
   "ep": "122",
@@ -30736,9 +30737,10 @@
   "sec": 157,
   "tags": [],
   "note": "gräs is too borig, change to something mre specific",
-  "fixed": false,
+  "fixed": true,
   "at": 1798538677440,
-  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)"
+  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)",
+  "fixedAt": 1798552024627
  },
  "izypwz7iwqmy8jhta0": {
   "ep": "122",
@@ -30746,9 +30748,10 @@
   "sec": 170,
   "tags": [],
   "note": "better drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1798538682744,
-  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)"
+  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)",
+  "fixedAt": 1798552024627
  },
  "ptj2l17aw6my8ji93c": {
   "ep": "122",
@@ -30756,9 +30759,10 @@
   "sec": 191,
   "tags": [],
   "note": "change damm to something else, maybe a fordon or specific flower",
-  "fixed": false,
+  "fixed": true,
   "at": 1798538703240,
-  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)"
+  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)",
+  "fixedAt": 1798552024627
  },
  "nbxa0zrnb5my8jipqn": {
   "ep": "122",
@@ -30766,9 +30770,10 @@
   "sec": 236,
   "tags": [],
   "note": "imporve eating animation",
-  "fixed": false,
+  "fixed": true,
   "at": 1798538724815,
-  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)"
+  "render": "2026-12-29 10:14 (Ny melodi 29/12: landet (akustisk gitarr och cello). Bara musiken är bytt, bilden och rösten är som förut. Med Malins röst)",
+  "fixedAt": 1798552024627
  },
  "4b2kp5l7jrmy8jpmad": {
   "ep": "134",
