@@ -1,5 +1,5 @@
 {
- "at": 1798564651,
+ "at": 1798564666,
  "jobb": [
   {
    "text": "avsnitt/107-bussen-till-djungeln",
@@ -147,6 +147,11 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798564353
+  },
+  {
+   "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
+   "vad": "kort bit",
+   "koad": 1798564666
   }
  ]
 }
