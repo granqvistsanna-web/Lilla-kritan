@@ -1,14 +1,6 @@
 {
- "at": 1798535245,
+ "at": 1798535258,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska-h/skript/bygg-stillar.sh",
-   "vad": "render",
-   "koad": 1798533268,
-   "start": 1798533419,
-   "slut": 1798533447,
-   "kod": 0
-  },
   {
    "text": "jamfor.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798535197,
-   "start": 1798535197
+   "start": 1798535197,
+   "slut": 1798535257,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
