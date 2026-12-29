@@ -1,14 +1,6 @@
 {
- "at": 1798526767,
+ "at": 1798526859,
  "jobb": [
-  {
-   "text": "avsnitt/106-bussen-till-isen",
-   "vad": "render",
-   "koad": 1798513766,
-   "start": 1798513766,
-   "slut": 1798514535,
-   "kod": 2
-  },
   {
    "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798526227,
-   "start": 1798526227
+   "start": 1798526227,
+   "slut": 1798526858,
+   "kod": 0
   },
   {
    "text": "kor.py",
