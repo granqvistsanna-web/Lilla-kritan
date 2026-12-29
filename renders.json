@@ -1,5 +1,5 @@
 {
- "at": 1798551371,
+ "at": 1798551381,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
-   "koad": 1798550461
+   "koad": 1798550461,
+   "start": 1798551380
   },
   {
    "text": "okänt jobb",
