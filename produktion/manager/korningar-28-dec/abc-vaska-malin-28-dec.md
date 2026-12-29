@@ -36,4 +36,4 @@ Lägg Malins röst i de fyra ABC väska-filmerna K, S, P och T: kontrollera att 
 Andra sessioner arbetar i samma mapp. Rör bara de här filmernas filer. Ingen commit, push, radering av andras filer eller uppladdning till YouTube. Inga djurnamn i det som sägs.
 
 ## Slutrapport
-Kort: antal tagningar och tecken, ny längd och länk per film (https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#ABC-k4, #ABC-s4, #ABC-p4, #ABC-t4), repliker som behöver en omtagning med antal tecken, vilka repliker Sanna bör lyssna på (du kan mäta ljudet men inte höra det), och vad som inte är gjort. Säg att inget är committat.
+Kort: antal tagningar och tecken, ny längd och länk per film (https://granqvistsanna-web.github.io/lk-verkstad/feedback/#ABC-k4, #ABC-s4, #ABC-p4, #ABC-t4), repliker som behöver en omtagning med antal tecken, vilka repliker Sanna bör lyssna på (du kan mäta ljudet men inte höra det), och vad som inte är gjort. Säg att inget är committat.

@@ -25,4 +25,4 @@ The preview `avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4
 - Apply any feedback notes on 110 that are quick picture or sound fixes in the same rebuild; list the ones you leave.
 
 ## Report
-End with: the film path and new length, the link https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#110, how many takes were recorded, any line that needed a retake, what you could not verify (you can measure sound but not hear it, so say which lines and animal sounds Sanna should listen to), and that nothing is committed.
+End with: the film path and new length, the link https://granqvistsanna-web.github.io/lk-verkstad/feedback/#110, how many takes were recorded, any line that needed a retake, what you could not verify (you can measure sound but not hear it, so say which lines and animal sounds Sanna should listen to), and that nothing is committed.

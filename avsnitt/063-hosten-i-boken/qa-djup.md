@@ -8,7 +8,7 @@ Endast 58–80 s renderades om (330 bildrutor). Den nya delen fogades in förlus
 
 [Kontrollbilder ur den nya filmen](prov/halsduk-staende-29/film-kontroll.jpg) visar ritning, fyllning, väntan och påtagning. `qa-film.sh` är ren för svarta/frysta/tysta partier, färgomfång och röstklipp. Ljud: −18,0 LUFS, peak −2,0 dBFS, samma som föregående förhandsvisning. Syntax- och diffkontroller är rena.
 
-Ny förhandsvisning **29/11 09:20** är uppladdad till [feedbacksidan för 063](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#063), status `granska`. Förtydligandet är sparat i feedbacken och KOLLA-posten pekar på 09:20-versionen.
+Ny förhandsvisning **29/11 09:20** är uppladdad till [feedbacksidan för 063](https://granqvistsanna-web.github.io/lk-verkstad/feedback/#063), status `granska`. Förtydligandet är sparat i feedbacken och KOLLA-posten pekar på 09:20-versionen.
 
 ## Feedback 29/11 – föregående runda (09:05)
 
@@ -33,7 +33,7 @@ Kontrollbilder: [före](prov/feedback-29/fore.jpg), [efter](prov/feedback-29/eft
 
 Visuellt granskat: [sex tider ur den färdiga filmen](prov/feedback-29/film.jpg), [6 bilder/s runt påtagning, lövlandning och ekollon](prov/feedback-29/film-rorelse.jpg) samt hela filmens 20-bilders kontaktark (`prov/feedback-29/boken-qa.jpg`). Ingen markgenomskärning i lövlandningen, inget hopp i halsdukens byte och ekorrens ansikte syns med ekollonet i famnen.
 
-**Leverans:** uppladdad till [feedbacksidan för 063](https://granqvistsanna-web.github.io/Lilla-kritan/feedback/#063), status `granska`. De sex tidsmarkerade feedbackposterna är markerade som åtgärdade; KOLLA-posten pekar på den nya förhandsvisningen. Sannas Godkänn krävs innan slutrendering, YouTube-text och miniatyr.
+**Leverans:** uppladdad till [feedbacksidan för 063](https://granqvistsanna-web.github.io/lk-verkstad/feedback/#063), status `granska`. De sex tidsmarkerade feedbackposterna är markerade som åtgärdade; KOLLA-posten pekar på den nya förhandsvisningen. Sannas Godkänn krävs innan slutrendering, YouTube-text och miniatyr.
 
 ---
 

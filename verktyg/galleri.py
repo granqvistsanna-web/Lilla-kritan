@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROT = Path(__file__).resolve().parent.parent
-REPO = "https://github.com/granqvistsanna-web/Lilla-kritan/blob/HEAD/"
+REPO = "https://github.com/granqvistsanna-web/lk-verkstad/blob/HEAD/"
 BILD = (".png", ".jpg", ".webp")
 
 

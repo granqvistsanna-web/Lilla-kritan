@@ -15,7 +15,7 @@ Molnet renderar **bara bilden** (som `rendera.sh`, `-an`). Ljudet läggs som fö
 
 ## Läget (2026-11-12)
 
-- Repot `granqvistsanna-web/Lilla-kritan` är **redan publikt**, 3,15 GB historik, 795 MB filer.
+- Repot `granqvistsanna-web/lk-verkstad` är **redan publikt**, 3,15 GB historik, 795 MB filer.
 - Scenerna hämtar allt från repot. Inget i `avsnitt/*/scener`, `verktyg/` eller riggarna pekar till iCloud. 030 använder ca 14 MB filer.
 - `render.mjs` hämtar Playwright 1.49.1 från `~/.claude/skills/launch-video/...`, som inte finns i molnet.
 - `verktyg/render-delat.mjs` finns redan: bitar, kontroll av bildrutor och `aldre/`. Alla `render.mjs` har `--langd` och `--ut`.
@@ -52,7 +52,7 @@ Piloten mäter:
 
 **Klart när:** SSIM mot lokal rendering är minst 0,98, inga skarvar syns och tiden är kortare än lokalt med en upptagen dator.
 
-### Pilotresultat ✅ 2026-11-12 ([run 43177051542](https://github.com/granqvistsanna-web/Lilla-kritan/actions/runs/43177051542))
+### Pilotresultat ✅ 2026-11-12 ([run 43177051542](https://github.com/granqvistsanna-web/lk-verkstad/actions/runs/43177051542))
 
 004 korscen-1, 63,3 s, full kvalitet (1920×1080, 30 fps), 8 bitar:
 

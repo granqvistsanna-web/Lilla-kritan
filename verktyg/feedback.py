@@ -17,7 +17,7 @@ import time, glob
 import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = "granqvistsanna-web/Lilla-kritan"
+REPO = "granqvistsanna-web/lk-verkstad"
 RELEASE = "forhandsvisningar-3"
 REL = f"https://github.com/{REPO}/releases/download/{RELEASE}/"
 
