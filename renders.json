@@ -1,5 +1,5 @@
 {
- "at": 1798551471,
+ "at": 1798551477,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798546909,
    "start": 1798547587,
    "slut": 1798548778,
-   "kod": 0
-  },
-  {
-   "text": "rendera-tokyo.sh",
-   "vad": "render",
-   "koad": 1798547110,
-   "start": 1798547817,
-   "slut": 1798547873,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798550461,
-   "start": 1798551380
+   "start": 1798551380,
+   "slut": 1798551476,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
