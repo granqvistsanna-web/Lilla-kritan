@@ -31019,9 +31019,10 @@
   "sec": 91,
   "tags": [],
   "note": "arm goes through item please fix",
-  "fixed": false,
+  "fixed": true,
   "at": 1798551272985,
-  "render": "2026-12-29 13:16 (nytt: Malins röst med ny rad om nappen, förhandsvisning)"
+  "render": "2026-12-29 13:16 (nytt: Malins röst med ny rad om nappen, förhandsvisning)",
+  "fixedAt": 1798559385082
  },
  "n47s6vn3u1my8rh9op": {
   "ep": "122",
