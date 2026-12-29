@@ -16,10 +16,10 @@ VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/mada.rs').read()
 def rader():
     D={}; V=VILA
     D['vagen-in-madagaskar']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i mada.rs)
-    D['lemuren']=stopp('lemuren','5','6','8','9','10','11','7'); D['flamingon']=stopp('flamingon',*map(str,range(12,18)))
+    D['lemuren']=stopp('lemuren','5','6','8','9','10','11','7'); T=tid('flamingon'); f=T['pop']+.7+L['13']+.4; D['flamingon']=[(T['vem'],'12'),(T['pop']+.7,'13'),(f,'13b'),(f+L['13b']+.55,'14'),(T['handl']+.6,'15'),(T['hejda'],'16'),(T['tut']+.7,'17')]      # 13b och 14: fakta i närbild på fågeln (FAKTA_PAUS i madagaskar.rs)
     T=tid('geckon'); m=T['handl']+.6; D['geckon']=[(T['vem'],'18'),(T['pop']+.7,'19'),(T['pop']+.7+L['19']+.4,'20'),(m,'21'),(T['k3']+.2,'22'),(T['hejda'],'23'),(T['tut']+.7,'24')]
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-madagaskar-tider.txt'))}
-    D['fika-madagaskar']=[(F['paus'],'25'),(F['vill'],'26'),(F['kul'],'27'),(F['dricker'],'28'),(F['rit0_0']-.1,'29')]+[(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'39'),(F['aker'],'40')]
+    D['fika-madagaskar']=[(F['paus'],'25'),(F['vill'],'26'),(F['kul'],'27'),(F['rit0_0']-.1,'29')]+[(F[f'{a}_{i}'],str(30+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'39'),(F['aker'],'40')]
     T=tid('kameleonten'); g=T['handl']; gul=max(g+1.6,g+.5+L['43']+.3); rod=gul+L['44']+1.5      # extra() i madagaskar.rs
     D['kameleonten']=[(T['vem'],'41'),(T['pop']+.7,'42'),(g+.5,'43'),(gul,'44'),(rod+1.6,'45'),(T['k2']+.6,'46'),(T['hejda'],'47'),(T['tut']+.7,'48')]
     Z=json.load(open('plattor/slut-madagaskar.json')); D['slut-madagaskar']=[(Z['sett'],'49')]+[(t,str(50+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','57'),('tack','58'),('fin','59'),('da','60'),('plats','61'),('hejda','62'))]

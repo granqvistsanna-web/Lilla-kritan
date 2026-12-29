@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """123: lägger Madagaskars lager, dockorna och fikans saker i media/ som mada-*.png och madagaskar.jpg, och skriver src/mada_matt.rs och src/mada-rutor.json (python3 klipp-mada.py). Som klipp-havet.py:
 varje fil får ett eget mått, och det som också ritas litet får en liten kopia (-liten), eftersom lika stora eller mycket nedskalade bilder kan byta plats i en rendering."""
-import json, subprocess, tempfile
+import json, re, subprocess, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -20,29 +20,33 @@ def dis(im, t, farg):
 oppna = lambda f: Image.open(f).convert('RGBA')
 DIS = (244, 178, 168)          # himlens ton vid horisonten
 # ---- måtten som läses av på bilderna (delar av bildens bredd och höjd) ----
-GREN_OVAN = .395          # grenens ovansida
-GREN_ROT = .8          # mitten av lövruskan där grenen går ut
-GREN_STAM = .867          # stammens mitt vid marken
-GREN_SITTER = .32          # där kameleonten sitter i slutet
-FRAM = (.595, 0., 1., 1.)          # lövruskan (och stammen) som ritas framför djuret: x0, y0, x1, y1
+# 29/12: nytt träd (lager/original/10-trad.jpeg): låg stam till höger, krona över den och EN tjock, rak gren åt vänster
+GREN_OVAN = .626          # grenens ovansida, där kameleonten står
+GREN_ROT = .888          # där kameleonten är gömd bakom kronan och stammen innan den går ut
+GREN_STAM = .80          # stammens mitt vid marken
+GREN_SITTER = .366          # där kameleonten står i slutet
+FRAM = ((.70, 0., 1., 1.), (.5, 0., 1., .60))          # det som ritas framför djuret: stammen, och kronan över grenen. x0, y0, x1, y1
 HORISONT = 630          # där kullarna börjar, i fönstrets 923 px
-LIGG = (.5, .7)          # där lemuren ligger på fikagrenen
-MAGE = .93          # lemurens mage i sovbilden
 # kritans detaljstreck i fikapausens saker, i bildens px (av bilderna)
-DETALJER = {'sten': ['M 76 158 C 108 190 140 200 185 190 C 250 182 320 188 378 180 C 430 150 490 120 512 85 C 520 60 510 40 500 26', 'M 392 182 C 405 222 418 262 438 300', 'M 92 292 C 170 288 260 284 350 288'],
-            'trad': ['M 30 172 C 110 165 190 138 262 142 C 340 150 420 122 500 108 C 545 102 590 100 622 106 C 640 135 700 140 750 134 C 800 142 850 156 905 156', 'M 362 150 C 392 180 408 212 396 244', 'M 392 180 C 420 226 470 252 505 206 C 520 176 530 150 532 126', 'M 566 122 C 548 160 524 200 542 242 C 580 214 640 214 690 156', 'M 372 330 C 330 400 316 500 346 636', 'M 566 318 C 622 390 640 480 612 560'],
-            'gren': ['M 84 412 C 170 408 270 398 350 396', 'M 486 406 C 550 412 612 424 672 432', 'M 882 408 C 960 392 1040 376 1110 366', 'M 66 78 C 84 106 102 134 120 162', 'M 1134 36 C 1112 64 1092 92 1074 120']}
+# (29/12: vaniljen, båten och kakaofrukten i stället för stenen, trädet och grenen.) Strecken är mätta i urklippets egna px och skalas med bilden.
+DETALJER = {'vanilj': ['M 60 1090 C 300 860 700 600 1180 480', 'M 1640 480 C 2000 520 2400 700 2680 1000', 'M 150 260 C 150 450 170 650 210 820', 'M 500 100 C 680 180 860 290 990 410', 'M 840 650 C 790 850 700 1050 610 1230', 'M 2630 70 C 2480 200 2330 380 2230 550',
+                       'M 1280 420 C 1300 340 1500 330 1530 420 C 1540 520 1440 600 1360 580 C 1290 560 1260 480 1280 420', 'M 1400 640 C 1380 900 1340 1200 1290 1440', 'M 1440 640 C 1440 900 1430 1200 1420 1480', 'M 1480 640 C 1510 900 1540 1200 1580 1460'],
+            'bat': ['M 300 950 C 700 1080 1900 1100 2480 900', 'M 1110 420 C 1350 400 1600 340 1850 250', 'M 1140 700 C 1400 680 1650 620 1890 540', 'M 1060 1050 L 850 1370', 'M 1840 1040 L 1640 1370', 'M 670 1400 C 1000 1380 1500 1380 1840 1400',
+                    'M 330 1150 C 500 1290 1900 1330 2250 1230', 'M 290 1330 C 400 1290 520 1340 640 1310', 'M 1750 1330 C 1900 1290 2050 1340 2300 1290'],
+            'kakao': ['M 300 1195 C 420 950 760 560 1095 450', 'M 1095 450 C 1080 700 800 1080 300 1195', 'M 580 830 C 580 750 720 750 720 830 C 720 910 580 910 580 830', 'M 780 650 C 780 570 920 570 920 650 C 920 730 780 730 780 650',
+                      'M 690 940 C 690 870 820 870 820 940 C 820 1010 690 1010 690 940', 'M 230 500 C 480 330 800 230 1150 260', 'M 420 1300 C 800 1250 1150 900 1290 500', 'M 160 280 C 450 250 800 150 1200 110']}
+SKALA = lambda bana, k: re.sub(r'-?\d+(?:\.\d+)?', lambda m: f'{float(m.group()) * k:.0f}', bana)
 def prickfri(im):
     """de vita kornen mellan vassens och gräsets blad blir bladens färg"""
     a = np.asarray(im).copy(); g = a[..., :3].astype(float); med = np.stack([nd.median_filter(g[..., k], 21) for k in range(3)], -1); p = nd.binary_dilation((g.min(2) - med.min(2) > 22) & (a[..., 3] > 0), iterations=1)
     a[..., :3][p] = med[p]; return Image.fromarray(a)
 def main():
     stammar, kanter = [], []
-    for n, h, c, liten in (('gras-1', 400, 'GRAS1', 0), ('gras-2', 400, 'GRAS2', 0), ('vass', 640, 'VASS', 0), ('tuva', 130, 'TUVA', 0), ('sten', 190, 'STEN', 0), ('buske', 230, 'BUSKE', 110), ('baobab-1', 1240, 'BAOBAB1', 420), ('baobab-2', 700, 'BAOBAB2', 330), ('lagun', 190, 'LAGUN', 0)):
-        im = oppna(L / f'{n}.png'); im = lager(n, prickfri(im) if n in ('vass', 'gras-1', 'gras-2') else im, h, c)
-        if liten: lager(f'{n}-liten', dis(oppna(L / f'{n}.png'), .38, DIS), liten, f'{c}_LITEN')
+    for n, h, c, liten in (('gras-1', 400, 'GRAS1', 0), ('gras-2', 400, 'GRAS2', 0), ('vass', 640, 'VASS', 0), ('tuva', 130, 'TUVA', 0), ('buske', 230, 'BUSKE', 110), ('palm', 620, 'PALM', 300), ('blommor', 200, 'BLOMMOR', 84), ('blombuske', 300, 'BLOMBUSKE', 0), ('baobab-1', 1240, 'BAOBAB1', 420), ('baobab-2', 700, 'BAOBAB2', 330), ('lagun', 190, 'LAGUN', 0)):
+        im = oppna(L / f'{n}.png'); im = lager(n, prickfri(im) if n in ('vass', 'gras-1', 'gras-2', 'palm') else im, h, c)
+        if liten: lager(f'{n}-liten', dis(oppna(L / f'{n}.png'), 0 if n in ('palm', 'blommor') else .38, DIS), liten, f'{c}_LITEN')          # palmen och blommorna står nära också i slutet: ingen dis
         if n.startswith('baobab'): stammar.append(np.asarray(im)[..., 3] > 128)
-    for i in (1, 2): lager(f'fjarran-{i}', dis(oppna(L / f'fjarran-{i}.png'), .5, DIS), 240 + i, f'FJARRAN{i}')
+    for i in (1, 2): lager(f'fjarran-{i}', dis(oppna(L / f'fjarran-{i}.png'), .34, DIS), 240 + i, f'FJARRAN{i}')          # 29/12: allén i färg, lite dis
     # stammarnas högra kant uppifrån och ner, i delar av höjden från bildens mitt: geckons tår följer den
     for stam in stammar:
         h, w = stam.shape; kant = []
@@ -52,24 +56,23 @@ def main():
             kant.append((x - w / 2) / h)
         kanter.append(kant)
     # grenen: hela trädet, och det som ska framför djuret
-    g = oppna(L / 'gren.png'); a = np.asarray(g).copy(); hh, ww = a.shape[:2]; yy, xx = np.mgrid[:hh, :ww]; x0, y0, x1, y1 = FRAM
-    a[..., 3] = np.where((xx >= x0 * ww) & (xx <= x1 * ww) & (yy >= y0 * hh) & (yy <= y1 * hh), a[..., 3], 0); fram = Image.fromarray(a)
-    g2 = lager('gren', g, 1000, 'GREN'); lager('gren-fram', fram.resize(g2.size, Image.LANCZOS), None, 'GREN_FRAM'); g3 = lager('gren-liten', g, 460, 'GREN_LITEN'); lager('gren-fram-liten', fram.resize(g3.size, Image.LANCZOS), None, 'GREN_FRAM_LITEN')
+    g = oppna(L / 'gren.png'); a = np.asarray(g).copy(); hh, ww = a.shape[:2]; yy, xx = np.mgrid[:hh, :ww]
+    a[..., 3] = np.where(np.any([(xx >= x0 * ww) & (xx <= x1 * ww) & (yy >= y0 * hh) & (yy <= y1 * hh) for x0, y0, x1, y1 in FRAM], 0), a[..., 3], 0); fram = Image.fromarray(a)
+    g2 = lager('gren', g, 900, 'GREN'); lager('gren-fram', fram.resize(g2.size, Image.LANCZOS), None, 'GREN_FRAM'); g3 = lager('gren-liten', g, 400, 'GREN_LITEN'); lager('gren-fram-liten', fram.resize(g3.size, Image.LANCZOS), None, 'GREN_FRAM_LITEN')
     Image.open(L / 'madagaskar.jpg').resize((2048, 1152), Image.LANCZOS).save(M / 'madagaskar.jpg', quality=93)
     # fikans saker och deras konturer
     wh = {}; KLART = lambda *f: all((A / x).exists() for x in f)          # det som inte är klippt än hoppas över, och måtten behåller sina gamla värden
-    for n, f, b, c in (('sten', 'sten', (None, 700), 'STEN_WH'), ('trad', 'baobab-2', (720, None), 'TRAD_WH'), ('gren', 'fikagren', (None, 1200), 'GREN_WH')):
+    for n, f, b, c, tjock, rund in (('vanilj', 'vanilj-fika', (None, 1040), 'VANILJ_WH', 5, 4), ('bat', 'bat-fika', (None, 1040), 'BAT_WH', 5, 4), ('kakao', 'kakao-fika', (640, None), 'KAKAO_WH', 0, 10)):
         if not (L / f'{f}.png').exists(): continue
         im = oppna(L / f'{f}.png'); k = min(1, b[0] / im.height if b[0] else b[1] / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); im = spara(im, None, f'mada-{n}-fika.png'); wh[c] = im.size
-        K = F / f'form-mada-{n}-kontur.json'          # konturen ritas runt hela formen: hålen mellan grenarna fylls först
+        K = F / f'form-mada-{n}-kontur.json'          # konturen ritas runt hela formen. Smala delar (rankan, masten, stagen) görs tjockare först, annars rundas de bort
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); m = nd.binary_fill_holes(a[..., 3] > 100)
-            if n == 'gren':          # bladskaften (y 120-265) är för smala för konturens rundning: de görs bredare först
-                D = nd.distance_transform_edt; smalt = m & (D(~(D(m) > 13)) > 13); smalt[:120] = smalt[265:] = False; m |= D(~smalt) < 9
-            a[..., 3] = m * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '4' if n == 'gren' else '10'], check=True)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
-    if KLART('lager/fikagren.png'): lager('gren-fika-liten', oppna(L / 'fikagren.png'), 170, 'GREN_FIKA_LITEN')
-    if KLART('lager/lemur-sover.png'): wh['SOVER_WH'] = spara(oppna(L / 'lemur-sover.png'), 420, 'mada-lemur-sover.png').size
+            if tjock: m = nd.binary_fill_holes(nd.binary_dilation(m, iterations=tjock))
+            a[..., 3] = m * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', str(rund)], check=True)
+        kk = json.loads(K.read_text()); kk['detaljer'] = [SKALA(d, k) for d in DETALJER[n]]; K.write_text(json.dumps(kk))
+        lager(f'{n}-liten', oppna(L / f'{f}.png'), 200, f'{n.upper()}_LITEN')          # återblickens lilla kopia
+    if KLART('lager/choklad.png'): wh['CHOKLAD_WH'] = spara(oppna(L / 'choklad.png'), 330, 'mada-choklad.png').size
     # dockorna: delens ruta i riggens px (1024), -liten till slutet. Kameleonten i tre färger med samma rutor
     RF = Path(__file__).parent / 'src/mada-rutor.json'; rutor = json.loads(RF.read_text())
     for djur, sk, sl in (('lemur', 1, .42), ('flamingo', 1, .42), ('gecko', 1, .34), ('kameleont', 1, .42)):
@@ -88,7 +91,6 @@ def main():
     rader += [f'pub const {c}: Bild = ("{f}", {q:.4f});' for c, (f, q) in BILD.items()]
     rader += [f'pub const {c}: [f64; 2] = [{w}., {h}.];' for c, (w, h) in wh.items()]
     rader += [f'pub const GREN_MATT: [f64; 3] = [{GREN_OVAN}, {GREN_ROT}, {GREN_STAM}];', f'pub const GREN_SITTER: f64 = {GREN_SITTER};', f'pub const HORISONT: f64 = {HORISONT}.;',
-              f'pub const GREN_LIGG: [f64; 2] = [{LIGG[0]}, {LIGG[1]}];', f'pub const SOVER_MAGE: f64 = {MAGE};',
               '/// stammens högra kant på baobab-1 och baobab-2, jämnt från 30 % till 97 % av höjden', 'pub const STAM_KANTER: [[f64; 24]; 2] = [' + ', '.join('[' + ', '.join(f'{k:.4f}' for k in v) + ']' for v in kanter) + '];']
     rader += [f'pub const {d.upper()}_{n.upper()}: [f64; 2] = {p2(v)};' for d, q in P.items() for n, v in q.items()]
     MF = Path(__file__).parent / 'src/mada_matt.rs'; nya = {x.split('const ')[1].split(':')[0] for x in rader if 'const ' in x}

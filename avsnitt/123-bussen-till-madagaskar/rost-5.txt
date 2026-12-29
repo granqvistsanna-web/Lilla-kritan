@@ -3,9 +3,9 @@
 51-flamingon  [warm] Flamingon.
 52-geckon  [warm] Geckon.
 53-kameleonten  [warm] Kameleonten.
-54-stenen  [warm] Stenen.
-55-tradet  [warm] Trädet.
-56-och-grenen  [happy] Och grenen.
+54-vaniljen  [warm] Vaniljen.
+55-baten  [warm] Båten.
+56-och-kakaofrukten  [happy] Och kakaofrukten.
 57-framme-vid-tradet  [happy] Nu är bussen framme, vid det stora trädet!
 58-tack-bussen  [cheerful] Tack, bussen!
 59-fin-resa  [warm] Åh, vilken fin resa!

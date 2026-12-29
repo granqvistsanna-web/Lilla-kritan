@@ -4,20 +4,27 @@ Nästa avsnitt i **Kritans resa** ([`format/kritans-resa.md`](../../format/krita
 
 Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2026-12-26: *"start building 2 plans in subsessions - dont ask for approoval just go, dont stop"*. Manus, djur, lager och stillbilder är därför inte godkända var för sig, utan visas samlat i förhandsvisningen.
 
-## LÄGE 2026-12-29, natten
+## LÄGE 2026-12-29, eftermiddag
 
-**Förhandsvisning med Malins röst, 4.48, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-123-forhandsvisning.mp4`, halv storlek). Första versionen med rösten. Träden och tuvorna står på samma plats utifrån och i fönstret, så inget hoppar när kameran åker in. Fråga: första teckningen är en varm sten. I 132 tyckte du att den saken var konstig, vill du byta den här också? Det kräver tre nya repliker. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
+**Ny förhandsvisning efter Sannas sju anteckningar 29/12, 4.53, ligger under Att granska** (`film/avsnitt-123-forhandsvisning.mp4`, halv storlek; den förra ligger i `film/aldre/`). Ändrat:
+
+- **Stopp 2:** nallen lägger inte längre huvudet på sned. I stället två sanna saker om flamingon i närbild på fågeln (13b *Flamingon är en stor, rosa fågel.*, 14 *Den har långa ben och en lång, lång hals!*).
+- **Fikapausen:** Malins rad om mjölken (28) är struken, bara här och inte i receptet. Nallen dricker som förut. De tre teckningarna är nya: **vaniljen** (doften stiger, nallen blundar), **segelbåten** (guppar på vågorna) och **kakaofrukten** (en chokladkaka poppar fram på ordet choklad). Stenen, trädet och den sovande lemuren är borta.
+- **Stopp 4:** kameleonten har ett nytt, lågt träd med en tjock gren och står med fötterna på grenen. Svansen sticker upp ur kronan när Malin frågar vem som bor här.
+- **Bilden:** ny bakgrund (solnedgång, tunna moln, blomprickar), baobaballén långt bort i färg, och en solfjäderspalm, rosa blommor och en blombuske längs vägen i stället för stenen.
+
+Malins nya rader (12–17, 25–40, 49–56) är inspelade 29/12 i tre tagningar. **Ingen människa har lyssnat än.** Lyssna särskilt på 12 (*Hm* i början kan saknas, som förut), 29 (*Kritan*), 52 (*Geckon*) och skarven mellan 55 och 56. Den här raden gäller före äldre lägen nedan.
 
 ## Status
 
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✍️ skrivet av Claude 2026-12-26, inte sett av Sanna | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager och djur | ✅ klart 2026-12-26, **inte sett av Sanna**. Fyra dockor (kameleonten i tre färger), den sovande lemuren och alla lager. Kvar: miniatyren | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
+| 2 · Lager och djur | ✅ klart 2026-12-26, nya bilder 29/12 (fikapausens tre saker, kameleontens träd, bakgrunden, växterna, baobaballén). Kvar: miniatyren | [`bildlista.md`](bildlista.md), [`kontaktark.jpg`](kontaktark.jpg) |
 | 3 · Flow-klipp på nallen | behövs inte, alla härmningar finns | |
-| 4 · Röst | ⏳ inte inspelad. Fem tagningar (ca 1 880 tecken) ligger i [kön till 2026-12-28](../../produktion/youtube/inspelning-2026-12-28/alla.py) och är godkända för inspelning av Sanna 26/12 (*"ja"*) | `rost-*.txt` |
+| 4 · Röst | ✅ inspelad 28/12, och raderna 12–17, 25–40 och 49–56 på nytt 29/12 (tre tagningar, 864 tecken, godkänt av Sanna 29/12). **Ingen människa har lyssnat** | `rost-*.txt`, `produktion/ljud-original/roster/bussen-till-madagaskar/` |
 | 5 · Ljud | ✅ mixen utan röst är byggd 2026-12-26: savannens melodi, bussen, tutan, djurens läten, nallens ljud. **Ingen har lyssnat på den än** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-mada.py` |
-| 6 · Förhandsvisning | ✅ version 3, 2026-12-26 kl. 05.00, 4 min 43 s, halv upplösning, Malins rader som text, QA ren. Ny i version 2: raderna 07 och 15, lemurens ljusa mage och svans, flamingons ben, kameleonten i närmare bild, himlen skiftar. Ny i version 3: hela lemuren och geckons hela huvud i närbilderna, och trädet i fikapausen lägre så att hela kritan syns. Ligger under Att granska, kortet `123`. Tiderna är skattade tills rösten är inspelad (`langder.py`) | `film/avsnitt-123-forhandsvisning-text.mp4` |
+| 6 · Förhandsvisning | ✅ med Malins röst, 2026-12-29 eftermiddag, 4 min 53 s, halv upplösning. Se LÄGE överst. Ligger under Att granska, kortet `123` | `film/avsnitt-123-forhandsvisning.mp4` |
 
 ## Kort
 
@@ -29,10 +36,10 @@ Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på den röda vägen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4)** | lemuren, flamingon, geckon, kameleonten |
-| **Fikapausens saker (3)** | stenen (hur det känns), trädet (vad som växer), grenen (var djuren är) |
+| **Fikapausens saker (3)** | vaniljen (hur det luktar), segelbåten (hur man tar sig runt ön), kakaofrukten (vad som växer, och blir choklad). Bytta 29/12: stenen var tråkig och träd har vi haft (Sanna) |
 | **Stora ögonblicket** | kameleonten byter färg: grön, gul, röd |
 | **Kärna** | Alla gör på sitt eget sätt: en solar, en äter upp och ner, en går rakt upp och en byter färg |
-| **Barnet övar på** | fyra nya djur, tre färger, upp och ner, att härma (breda ut armarna, luta på huvudet, klappa) |
+| **Barnet övar på** | fyra nya djur, tre färger, upp och ner, långa ben och lång hals, vad choklad görs av, att härma (breda ut armarna, klappa) |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan den varma melodin, se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
@@ -46,8 +53,9 @@ Ur [planen för nästa resor](../../format/kritans-resa-plan.md), nr 11. Sanna 2
 - **Stopp 4: *"Och röd! Som bussen!"* är nu *"Och röd!"* och *"Röd som nallens tröja!"*.** Bussen är gul utifrån, bara röd inuti. Nallens tröja är röd och syns i samma bild som kameleonten, så barnet kan se att det stämmer.
 - **Stopp 3 har en rad till, *"Nallen tittar högt upp!"*.** Den sägs i helbild medan geckon är på väg upp. Planen hade ingen rad om nallen där.
 - **En extra rad i vägen in (01b), *"Det är en stor, varm ö!"*.** Madagaskar är ett ord som barnet inte har hört.
-- **Lemuren nämns i fikapausen** (38), utöver sina fyra gånger (06, 08, 10, 50). Därför *"**Den** har en lång, randig svans"* i 07. Avsteg från receptets högst fyra gånger, som ankan i 122.
-- **Fikapausens *"Ett träd!"*** visar baobaben, men Malin säger bara träd.
+- ***"Den har en lång, randig svans"*** i 07, så att lemuren sägs högst fyra gånger (06, 08, 10, 50).
+- **Flamingon sägs fem gånger** (13, 13b, 15, 16, 51) sedan faktaraden kom till 29/12. Avsteg från receptets högst fyra gånger; 14 säger därför *"Den"*.
+- **Mjölkraden (28) är struken bara här** (Sanna 29/12). Nallen dricker som förut, med slurp och mums, men Malin säger inget. Receptet är oförändrat.
 
 ## Avsteg från `format/regler.md`
 
@@ -58,14 +66,14 @@ Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya sa
 | Del | Börjar | Längd |
 |---|---|---|
 | Intro | 0:00 | 10,0 s |
-| Vägen in | 0:10 | 16,8 s |
-| Stopp 1, lemuren | 0:26 | 32,4 s |
-| Stopp 2, flamingon | 0:59 | 31,3 s |
-| Stopp 3, geckon | 1:30 | 29,9 s |
-| Fikapausen | 2:00 | 76,8 s |
-| Stopp 4, kameleonten | 3:17 | 36,6 s |
-| Återblick och hej då | 3:53 | 42,1 s |
-| Prenumerera-kortet | 4:35 | 6,7 s |
+| Vägen in | 0:10 | 17,0 s |
+| Stopp 1, lemuren | 0:27 | 33,2 s |
+| Stopp 2, flamingon | 1:00 | 35,5 s |
+| Stopp 3, geckon | 1:36 | 30,7 s |
+| Fikapausen | 2:06 | 80,5 s |
+| Stopp 4, kameleonten | 3:27 | 38,0 s |
+| Återblick och hej då | 4:05 | 41,5 s |
+| Prenumerera-kortet | 4:46 | 6,7 s |
 
 ## Raderna
 
@@ -112,14 +120,15 @@ Lemuren är ett vanligt djur från sidan. Den dansar inte och har inget på huvu
 | klipp: detalj på hela benet, från knät till foten i vattnet, som lyfter foten lite | 12 *Hm … ett långt ben! Vem är det där?* | |
 | gisspaus 3 s: flamingon kliver ut i det grunda vattnet åt vänster | – | `plask-1` (mycket lågt), en gång per steg |
 | flamingon poppar | 13 *En flamingo!* | `pop`, flamingons läte (mjukt) |
-| **flamingon sänker halsen och äter med näbben upp och ner i vattnet.** Små ringar | 0,6 s in: 14 *Flamingon äter upp och ner!* | `blubb-3` (lågt) |
-| klipp: närbild på nallen, som lägger huvudet på sned | 15 *Nallen lägger huvudet på sned!* | `nalle-hmm-1` (−11,2) |
-| klipp: helbild. Flamingon lyfter huvudet och nickar | 16 *Hej då, flamingon!* | `nalle-hejda-2` (−5,2) |
+| **klipp: flamingon i närbild**, hela fågeln. Den burrar till med vingen | 13b *Flamingon är en stor, rosa fågel.* | |
+| samma bild: den lyfter ett ben och sträcker på halsen | 14 *Den har långa ben och en lång, lång hals!* | |
+| klipp: helbild. **Flamingon sänker halsen och äter med näbben upp och ner i vattnet.** Små ringar | 0,6 s in: 15 *Flamingon äter upp och ner!* | `blubb-3` (lågt) |
+| flamingon lyfter huvudet och nickar. Ingen närbild på nallen (Sanna 29/12: *"remove nallen lägger huvudet på sne"*) | 16 *Hej då, flamingon!* | `nalle-hejda-2` (−5,2) |
 | tut, landskapet glider | 17 *Bussen rullar igen!* | `leksakstut-2` |
 
 ### Stopp 3, geckon, `rost-4`
 
-En sten vid vägen och en baobab med en låg gren glider förbi före stoppet utan att Malin säger vad de är.
+Solfjäderspalmen och de rosa blommorna glider förbi före stoppet. Fikapausens saker syns inte längs vägen.
 
 | Bild | Malin | Ljud |
 |---|---|---|
@@ -142,17 +151,17 @@ Ingen närbild på nallen här.
 | bussen stannar, nallen vänder sig mot oss | 25 *Nu tar bussen en paus.* | bussen tystnar |
 | | 26 *Vill du fika och lära dig mer om Madagaskar, nallen?* | |
 | nallen blir glad | 27 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
-| **nallen dricker ur muggen**, klunken först | 0,6 s in: 28 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| **ljusblå rullgardin**, kritan ritar stenen | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **nallen dricker ur muggen**, klunken först. Malin säger inget (Sanna 29/12: *"skip part about nallen dricker mjölk … keep the animation with cup"*) | – | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **ljusblå rullgardin**, kritan ritar vaniljen: rankan med blad, blomman och de fem bruna skidorna | 29 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 30 *Hm … vad blir det?* | |
-| stenen fylls i | 31 *En sten!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| ett varmt solsken glider över stenen. Nallen blundar och har det skönt | 32 *Stenen är varm av solen.* | `glimt`, `nalle-nojd-2` (−18,2) |
-| **lila rullgardin**, kritan ritar trädet, gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| trädet fylls i | 34 *Ett träd!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| nallen tittar upp mot kronan | 35 *Stammen är jättetjock.* | `nalle-wow-2` (−8,6) |
-| **korallröd rullgardin**, kritan ritar grenen, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| grenen fylls i | 37 *En gren!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla lemuren ligger på grenen** med svansen om sig, blundar och andas | 38 *Här sover lemuren.* | lemurens lilla suck |
+| vaniljen fylls i | 31 *Vanilj!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| mjuka doftslingor stiger ur blomman. Nallen blundar och luktar | 32 *Vaniljen luktar så gott.* | `glimt` (lågt), `nalle-nojd-2` (−18,2) |
+| **lila rullgardin**, kritan ritar båten med segel och utriggare, gisspaus 3 s | 33 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| båten fylls i | 34 *En båt!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| båten gungar och vågstreck glider förbi under den | 35 *Båten seglar runt hela ön.* | `plask-2` (lågt), `nalle-wow-2` (−8,6) |
+| **turkos rullgardin**, kritan ritar kakaofrukten med bönorna, gisspaus 3 s | 36 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| kakaofrukten fylls i | 37 *En kakaofrukt!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **en chokladkaka poppar fram bredvid frukten** på ordet choklad | 38 *Av den blir det choklad!* | `pop`, `nalle-mums-1` (−12,7) |
 | | 39 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 40 *Nu åker vi!* | `leksakstut-2` |
 
@@ -162,9 +171,9 @@ Kameleonten varken syns eller nämns i pausen, den är hemlig till stopp 4.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en lång gren med blad. **En grön svans, rullad som en snäcka, sticker ut ur bladen.** Bussen bromsar | – | |
+| helbild: ett lågt träd med en tjock, rak gren. **En grön svans, rullad som en snäcka, hänger ner ur kronan.** Bussen bromsar | – | |
 | klipp: detalj på svansen, som rullar till | 41 *Oj, en rullad svans! Vem är det där?* | |
-| gisspaus: kameleonten går sakta och gungande fram på grenen åt vänster | – | `prassel-lov-1` (lågt) |
+| gisspaus: kameleonten kommer fram ur kronan och går sakta och gungande ut på den tjocka grenen åt vänster. Fötterna griper om grenen | – | `prassel-lov-1` (lågt) |
 | kameleonten poppar | 42 *En kameleont!* | `pop` |
 | den tittar på nallen med ett öga. Paus. **Den blir gul, mjukt på 1,5 s, och står helt still** | 0,5 s in: 43 *Oj, kameleonten byter färg!* | `glimt` (lågt) |
 | den är helt gul | 44 *Gul!* | `nalle-oj-5` (−7,6) |
@@ -180,7 +189,7 @@ Kameleonten byter färg för att den ser något nytt. Malin säger aldrig att de
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-49 *Oj, vad mycket vi har sett!* · 50 *Lemuren.* · 51 *Flamingon.* · 52 *Geckon.* · 53 *Kameleonten.* · 54 *Stenen.* · 55 *Trädet.* · 56 *Och grenen.*
+49 *Oj, vad mycket vi har sett!* · 50 *Lemuren.* · 51 *Flamingon.* · 52 *Geckon.* · 53 *Kameleonten.* · 54 *Vaniljen.* · 55 *Båten.* · 56 *Och kakaofrukten.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -203,10 +212,11 @@ Lyssna särskilt på *Madagaskar* (betoning på *gas*), *lemur* och *lemuren* (b
 ## Regelkoll
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
-- Varje närbild på nallen har en replik (09, 15, 46). Stopp 3 har ingen närbild på nallen. ✅
-- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
+- Varje närbild på nallen har en replik (09, 46). Stopp 2 och 3 har ingen närbild på nallen. ✅
+- Mjölken direkt efter fikafrågan (utan replik, bara i 123), inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 24, 48. ✅
-- En liten sann sak vid två stopp: ringsvansade lemurer har lång, randig svans, och geckons tår fäster mot stammen. ✅
-- Kameleonten avslöjas inte före stopp 4. Lemuren i fikapausen har vi redan träffat. ✅
+- En liten sann sak vid tre stopp: ringsvansade lemurer har lång, randig svans, flamingon är en stor rosa fågel med långa ben och lång hals, och geckons tår fäster mot stammen. ✅
+- Fikapausens saker är sanna för platsen: vanilj och kakao odlas på Madagaskar, och fiskarna seglar i kanoter med utriggare längs kusten. ✅
+- Kameleonten avslöjas inte före stopp 4. ✅
 - Alla fyra djuren finns på Madagaskar, och inget av dem har varit med i en tidigare resa. ✅
 - **Kolla i täta bilder:** lemurens rumpa mot marken, flamingons näbb mot benen och vattnet, geckons fötter mot stammen, kameleontens fötter mot grenen, svansen mot bladen.

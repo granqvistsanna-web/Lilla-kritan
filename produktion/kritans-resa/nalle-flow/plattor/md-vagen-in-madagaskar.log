@@ -1,16 +1,16 @@
 rendering 510 frames
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
-frames 51/510 (10%) 1.3s
-frames 102/510 (20%) 1.5s
-frames 153/510 (30%) 1.7s
-frames 204/510 (40%) 1.9s
-frames 255/510 (50%) 2.1s
-frames 306/510 (60%) 2.4s
-frames 357/510 (70%) 2.7s
-frames 408/510 (80%) 3.0s
-frames 459/510 (90%) 3.4s
-frames 510/510 (100%) 3.7s
-wrote film/mada-vagen-in-madagaskar-snabb.mp4 in 4.2s
-film/mada-vagen-in-madagaskar-snabb.mp4 frames 0..510 (0.00s..17.00s) 960x540 in 4.2s
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+frames 51/510 (10%) 2.2s
+frames 102/510 (20%) 2.6s
+frames 153/510 (30%) 2.8s
+frames 204/510 (40%) 3.2s
+frames 255/510 (50%) 3.6s
+frames 306/510 (60%) 4.0s
+frames 357/510 (70%) 4.3s
+frames 408/510 (80%) 5.1s
+frames 459/510 (90%) 5.7s
+frames 510/510 (100%) 6.3s
+wrote film/mada-vagen-in-madagaskar-snabb.mp4 in 6.9s
+film/mada-vagen-in-madagaskar-snabb.mp4 frames 0..510 (0.00s..17.00s) 960x540 in 7.0s

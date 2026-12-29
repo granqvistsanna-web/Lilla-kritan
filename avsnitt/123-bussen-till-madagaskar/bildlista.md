@@ -6,18 +6,27 @@ Allt som hör till Madagaskar är nytt. Bilderna är gjorda i Flow, Nano Banana 
 |---|---|---|---|---|
 | 1–4 | Djur, förlagor | kameleonten, lemuren, flamingon, geckon i profil åt vänster | `kritans-resa-madagaskar-djur` 1–4 | v1 av alla fyra (`dockor/<djur>/original/forlaga-a.jpeg`, v2 är `forlaga-b`) |
 | 5–8 | Djur, dockark | samma fyra i delar | `kritans-resa-madagaskar-dockor` 6–9 | kameleont v2, lemur v2, flamingo v1, gecko v1 |
-| 9 | Fikapausen | lemuren som sover, till grenen | `kritans-resa-madagaskar-dockor` 10 | v1 |
+| 9 | Fikapausen, **utgår 29/12** | lemuren som sover, till grenen | `kritans-resa-madagaskar-dockor` 10 | v1 |
 | 10 | Bakgrund | rosa och aprikos himmel, låga lila kullar, röd jord. Speglas skarvfritt | `kritans-resa-madagaskar-lager` 1 | v2, horisonten högre upp |
 | 11 | Lager | två baobabträd. Det höga är geckons stam, det tjocka är det stora trädet i slutet, ikonen i introt och fikapausens träd | `…-lager` 2 | v2, mörkare stam och en hel krona |
 | 12 | Lager | två gräs, vass, tuva, sten (också fikapausens) och buske | `…-lager` 3 | v2 |
-| 13 | Lager | trädet med den vågräta grenen (kameleonten) | `…-lager` 4 | v1, längre och rakare gren |
+| 13 | Lager, **ersatt av 23** | trädet med den vågräta grenen (kameleonten) | `…-lager` 4 | v1, längre och rakare gren |
 | 14 | Lager | lagunen, och baobaberna långt bort | `…-lager` 5 | lagunen v2, träden v1 |
-| 15 | Fikapausen | grenen för sig | `kritans-resa-madagaskar-gren` 1 | v2 |
+| 15 | Fikapausen, **utgår 29/12** | grenen för sig | `kritans-resa-madagaskar-gren` 1 | v2 |
 | 16 | Kod | kameleontens tre färger: samma delar i tre uppsättningar, med samma krita och kant ([`farger.py`](dockor/farger.py)). Den nya färgen tonas in över den gamla på 1,5 s | `stopp/src/madagaskar.rs` | |
 | 17 | Kod | vinden i gräset, ringarna i lagunen, djurens ansikten, solskenet på stenen | `stopp/src/madagaskar.rs`, `fika/src/madagaskar.rs` | |
 | 17b | Intro | ön Madagaskar i en egen kopia av världskartan, i kartans egen kritfärg | [`intro/bygg.py`](intro/bygg.py) | |
 | 18 | Nallen | armarna ut (`gungar`), klappar (`klappar`), huvudet på sned (hela nallen lutar i kod) | seriens klipp, inget nytt | |
 | 19 | Miniatyr | kameleonten i tre färger, nallen i bussfönstret | ny, görs när Sanna har sett djuren | ☐ |
+| 20 | Fikapausen | vaniljen: en ranka med blad, en gul blomma och fem bruna skidor | `kritans-resa-madagaskar-v2` 1 | v2, jämn båge och tydliga skidor (`lager/original/7-vanilj.jpeg`) |
+| 21 | Fikapausen | segelbåten: en kanot med utriggare och aprikosfärgat segel på en strimma vatten | `…-v2` 2 | v1 (`8-bat.jpeg`) |
+| 22 | Fikapausen | kakaofrukten med en öppning där bönorna syns, och en chokladkaka som poppar fram på ordet | `…-v2` 3 | v1 (`9-kakao.jpeg`) |
+| 23 | Lager | kameleontens nya träd: låg stam, krona och EN tjock, rak gren åt vänster. Stammen står på marken i bild och fötterna griper om grenen | `…-v2` 4 | v1, tjockare gren (`10-trad.jpeg`) |
+| 24 | Bakgrund | samma landskap, rikare: solnedgång med tunna moln, tre rader kullar, band i jorden och blomprickar. Ersätter 10 | `…-v2` 5 | v1, lugnare och närmast den gamla (`11-bakgrund.jpeg`) |
+| 25 | Lager | solfjäderspalmen, de rosa blommorna och blombusken, i stället för stenen. Flaskväxten på samma ark används inte, den ser ut som en vas | `…-v2` 6 | v1 (`12-vaxter.jpeg`) |
+| 26 | Lager | allén av baobabträd långt bort, i färg, i två grupper. Ersätter de bleka siluetterna i 14 | `…-v2` 7 | v1 (`13-fjarran.jpeg`) |
+
+Sanna 2026-12-29: *"sten is very boring, change"*, *"träd har vi haft innan, finns inget mer unikt för platsen"*, *"polish assets and make video more stunning"*, *"place kameloint better on gren"*. Raderna 20–26 är gjorda samma dag, Nano Banana 2.1, 0 krediter, två varianter av varje.
 
 Klippningen: `python3 lager/klipp.py`, `python3 dockor/bygg.py`, sedan `python3 produktion/kritans-resa/stopp/klipp-mada.py` till filmens media.
 
@@ -81,6 +90,48 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, plain white background. Draw one single object for a toddler picture book: one long, thick, friendly tree branch lying almost perfectly horizontal, seen straight from the side, in warm grey brown, thicker at the right end and thinner towards the left end, both ends soft and rounded, with a smooth, bare, level upper side in the middle so that a small animal can lie on it. One short side twig near each end, with three or four big, soft, rounded, fresh green leaves on each twig, the leaves pointing up and out at the two ends only, none in the middle. The whole branch is inside the picture with space all around it. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no trunk, no ground, no shadow, no animals, no faces, no flowers, no fruit, no text.
+```
+
+### Vaniljen (fikapausen, 29/12)
+
+```prompt
+Use the references only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape with a soft lighter sunny side and a soft darker side, subtle paper grain, plain white background. Draw one single object for a toddler picture book, large, filling most of the picture: one sprig of a vanilla plant from Madagascar, seen straight from the side. A thick, smooth, fresh green stem that curves gently across the top like a soft arch. On the stem three big, smooth, thick, oval, glossy green leaves. In the middle one big open vanilla orchid flower in soft butter yellow with a deeper golden yellow frilly trumpet in its centre, five simple rounded petals. Under the stem hangs one neat bunch of exactly five long, thin, smooth vanilla pods like long slim beans, in dark warm chocolate brown with a soft lighter stripe of light along each pod, all hanging straight down side by side, clearly separated, with rounded tips. Large simple shapes, few details, clear and easy to recognise. NO outlines, no dark contour lines, no white rims, no ground, no shadow, no pot, no faces, no text.
+```
+
+### Segelbåten (fikapausen, 29/12)
+
+```prompt
+Use the references only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape with a soft lighter sunny side and a soft darker side, subtle paper grain, plain white background. Draw one single object for a toddler picture book, large, filling most of the picture: a small traditional wooden fishing sailboat from Madagascar, an outrigger canoe, seen exactly from the side. One long, low, narrow canoe hull in warm honey brown wood with both ends rising to soft rounded points, a slightly darker brown band along the top edge. One straight thin wooden mast in the middle. On the mast one single big, simple, almost square sail that bulges softly with the wind, in warm apricot orange with one wide horizontal band in sunny golden yellow across the middle. Two short thin wooden poles reach out from the hull to one small, long, thin wooden float that lies in the water in front of the hull. The boat sits on one short, low strip of calm turquoise sea, only a little wider than the boat, with a softly wavy top edge, two lighter wave strokes and softly rounded ends. Large simple shapes, few details, clear and easy to recognise. NO outlines, no dark contour lines, no white rims, no white parts, no people, no fish, no flag, no birds, no sky, no faces, no text.
+```
+
+### Kakaofrukten och chokladkakan (fikapausen, 29/12)
+
+```prompt
+Use the references only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape with a soft lighter sunny side and a soft darker side, subtle paper grain, plain white background. Draw a sheet with exactly two separate things for a toddler picture book, side by side, well apart, not touching, both completely inside the picture. Left, very large, about two thirds of the picture: one cocoa fruit lying at a slight angle, a big, plump, long oval cocoa pod like a small rugby ball with a softly pointed tip, with five soft rounded ridges running along its length, in warm golden yellow that turns to glowing orange and a little red on the shaded side, a short thick brown stalk at the top with one big smooth green leaf. A wide wedge is cut out of the side of the pod, so that we see two neat rows of big, round, cream coloured cocoa beans inside. Right, smaller: one bar of milk chocolate seen from the front, a simple rounded rectangle in warm chocolate brown with six raised square pieces in two rows of three, each square with a soft lighter top edge. Large simple shapes, few details, clear and easy to recognise. NO outlines, no dark contour lines, no white rims, no wrapper, no plate, no ground, no shadow, no faces, no text.
+```
+
+### Trädet med den tjocka grenen (kameleonten, 29/12)
+
+```prompt
+Use the references only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape, subtle paper grain, plain white background. Draw one single object for layering in a toddler picture book: a low, wide, sturdy, friendly old tree seen straight from the side. Its short, very thick trunk in warm grey brown stands at the far right of the picture, flat at the bottom, with a softer lighter left side. Low on the trunk, only about one third of the way up from the ground, ONE very thick, heavy, strong branch grows out to the left, perfectly horizontal, across nearly the whole width of the picture. The branch is as thick as a log, almost as thick as the trunk, the same thickness all the way and only a little thinner at its softly rounded left tip. Its upper side is smooth, bare, straight and level, with a soft lighter stripe of light along the top and a darker underside, so that an animal can walk along it. Above the branch, on the right half only, the trunk carries one big, dense, round crown of large soft rounded leaf clumps in fresh greens, well above the branch, leaving clear open air over the left two thirds of the branch. Two small twigs with three big rounded green leaves each hang under the branch near the left tip. The whole tree is inside the picture. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no ground, no grass, no shadow, no animals, no faces, no flowers, no fruit, no text.
+```
+
+### Bakgrunden, rikare (29/12)
+
+```prompt
+Redraw the reference picture as a richer, more beautiful version of the same empty landscape background plate for a toddler picture book, in the same drawing technique: soft wax crayon and oil pastel, smooth simple shapes with no outlines, subtle paper grain. Keep the same layout and the same warm palette: the upper two thirds is sky, the lowest third is flat brick red earth, and the horizon stays at the same height and perfectly level. Make it more stunning and deep: the sky is a glowing smooth sunset gradient from soft rose pink at the top through warm peach to bright golden apricot at the horizon, with four or five long, thin, soft, horizontal clouds in lighter peach and pale gold, lit from below, spread across the upper sky. On the horizon three overlapping rows of low, softly rounded far hills, the farthest in pale lilac, the middle in dusty mauve pink, the nearest in warm rose brown, each row low and gentle. The red earth has more life: long soft bands of lighter orange and deeper red, a few long low patches of pale sage green dry grass far away near the hills, and scattered loose groups of tiny soft pink and cream flower dots in the middle distance, all very simple and calm. Nothing distinctive near the left and right edges, and hills, clouds and ground perfectly level and plain at both edges, so that the picture can be mirrored and repeated side by side. No sun disc, no trees, no bushes, no stones, no water, no path, no animals, no people, no birds, no text. Fills the whole picture edge to edge.
+```
+
+### Palmen, blommorna och blombusken (29/12)
+
+```prompt
+Use the references only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, two or three close tones per shape with a soft lighter sunny side, subtle paper grain, plain white background. Draw a sheet with exactly four separate plants from Madagascar for layering in a toddler picture book, in one row, well apart, not touching, all completely inside the picture, all flat at the bottom, seen straight from the side. 1) far left, the tallest: one traveller's palm, a straight smooth grey brown trunk with one huge flat fan of about nine long, wide, paddle shaped green leaves on long stalks, spread out evenly like an open hand fan. 2) one low, wide, round, dense clump of Madagascar periwinkle: soft rounded fresh green leaves covered with many simple five-petal flowers in bright rose pink with darker pink centres. 3) one funny bottle shaped plant, a short fat smooth silvery grey trunk like a round bottle, with a tuft of long narrow green leaves at the top and three small sunny yellow flowers. 4) far right: one lush, round, soft bush in fresh and deep greens with a few coral red blossoms. Large simple shapes, few details. NO outlines, no dark contour lines, no white rims, no white flowers, no ground, no shadow, no pots, no animals, no faces, no text.
+```
+
+### Allén av baobabträd långt bort (29/12)
+
+```prompt
+Use the references for the drawing technique and for the shape of the trees: soft wax crayon and oil pastel shapes with NO outlines, two close tones per shape, subtle paper grain, plain white background. Draw one long row of exactly seven giant baobab trees of Madagascar, like the famous avenue of the baobabs seen from far away, straight from the side, all standing on one common invisible straight ground line with flat bottoms, all completely inside the picture with white space above. Tall, thick, smooth column trunks in soft dusty rose brown with a lighter left side, and small, flat, wide crowns of a few short branches with soft rounded clumps in muted sage green. Clearly different heights and thicknesses, unevenly spaced in two loose groups of four and three with an open gap between the groups, the trees inside a group close together and partly overlapping. Soft, calm, slightly pale colours, as if seen through warm evening haze. Large simple shapes, very few details. NO outlines, no dark contour lines, no white rims, no ground, no grass, no shadow, no animals, no text.
 ```
 
 ## Dockarken

@@ -10,7 +10,7 @@ pub enum Djur { Lemur, Flamingo, Gecko, Kameleont }
 use Djur::*;
 
 pub const MADAGASKAR: Land = Land { bakgrund: "madagaskar.jpg", nara: Some(("", 1.)),   // de små tuvorna längst fram ställs av stoppen, så att de aldrig står framför djurets fötter
-    saker: &[(STEN.0, STEN.1, 0.001, 0.)], liv: Some((liv_bak, liv_sak)) };   // mellanlagrets saker görs osynligt små, stoppen ställer ut sina egna (som floden)
+    saker: &[(TUVA.0, TUVA.1, 0.001, 0.)], liv: Some((liv_bak, liv_sak)) };   // mellanlagrets saker görs osynligt små, stoppen ställer ut sina egna (som floden)
 /// bakgrundens skarv: 250 px eller mer från fönstrets mitt vid stoppen (testet räknar)
 pub const BG_FAS: f64 = 522.;
 
@@ -41,14 +41,14 @@ pub fn himmel<'a>((f, op): ([f64; 3], f64)) -> Svgr<'a> {
 pub fn liv_bak<'a>(_t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { fframes::svgr!(<g>{himmel(himlens_farg(bx))}{fjarran(bx, ctx)}</g>) }
 pub fn fjarran<'a>(bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let bas = HORISONT;
-    let rad: Vec<Svgr<'a>> = [(FJARRAN1, 560., 150.), (FJARRAN2, 1500., 128.), (FJARRAN1, 2600., 118.)].into_iter().filter_map(|(b, start, h)| ctx.get_image(b.0).map(|im| { let (w, x) = (h * b.1, (start - bx).rem_euclid(3280.));
+    let rad: Vec<Svgr<'a>> = [(FJARRAN1, 560., 150.), (FJARRAN2, 1500., 132.), (FJARRAN1, 2600., 122.)].into_iter().filter_map(|(b, start, h)| ctx.get_image(b.0).map(|im| { let (w, x) = (h * b.1, (start - bx).rem_euclid(3280.));
         [x, x - 3280.].map(|x| if (-w..1640. + w).contains(&x) { fframes::svgr!(<image transform={format!("translate({x:.1} {bas})")} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />) } else { Svgr::empty() }) })).flatten().collect();
     fframes::svgr!(<g><radialGradient id="jordskugga"><stop offset="0.25" stop-color="#7A2F1C" stop-opacity="0.36" /><stop offset="1" stop-color="#7A2F1C" stop-opacity="0" /></radialGradient>{rad}</g>)
 }
 /// (graderna i vinden, markskuggans halva bredd i delar av bildens bredd)
 fn liv(fil: &str) -> (f64, f64) {
     if fil.contains("gras") || fil.contains("tuva") { (2.2, 0.4) } else if fil.contains("vass") { (1.3, 0.36) } else if fil.contains("buske") { (0.8, 0.46) }
-    else if fil.contains("lagun") { (0., 0.) } else if fil.contains("baobab") { (0., 0.24) } else if fil.contains("gren") { (0., 0.) } else { (0., 0.5) }
+    else if fil.contains("lagun") { (0., 0.) } else if fil.contains("palm") { (0.5, 0.2) } else if fil.contains("blommor") { (1.0, 0.45) } else if fil.contains("baobab") { (0., 0.24) } else if fil.contains("gren") { (0., 0.) } else { (0., 0.5) }
 }
 /// en sak med mitten nertill på (x, botten): kontaktskugga, vajar kring foten. Negativ bredd/höjd = spegelvänd
 pub fn liv_sak<'a>(t: f64, bild: (&'static str, f64), [x, botten, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, (bild.0, bild.1.abs()), x, botten, h, bild.1 < 0., 0., ctx) }
@@ -66,14 +66,16 @@ const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "", rigg_h: 1000., f
 pub const LEMUREN: Stopp = Stopp { djur: "lemur", rigg: include_str!("../../../../avsnitt/123-bussen-till-madagaskar/dockor/lemur/lemur-rigg.json"), hojd: 600., fot: LEMUR_FOT, nos_x: 60., x: 1020.,
     kliv: 282., kliv_d: 3., repliker: [("", R05), ("", R06), ("", R08), ("", R09), ("", R10), ("", R11)], ..GRUND };
 pub const FLAMINGON: Stopp = Stopp { djur: "flamingo", rigg: include_str!("../../../../avsnitt/123-bussen-till-madagaskar/dockor/flamingo/flamingo-rigg.json"), hojd: 640., fot: FLAMINGO_FOT, nos_x: 60., x: 1130.,
-    kliv: 330., kliv_d: 2.4, handling: Handling::Madagaskar(Flamingo), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
+    kliv: 330., kliv_d: 2.4, handling: Handling::Madagaskar(Flamingo), repliker: [("", R12), ("", R13), ("", R15), ("", 0.), ("", R16), ("", R17)], ..GRUND };   // 13b och 14 är fakta i närbild på fågeln, ingen närbild på nallen (Sanna 29/12)
 pub const GECKON: Stopp = Stopp { djur: "gecko", rigg: include_str!("../../../../avsnitt/123-bussen-till-madagaskar/dockor/gecko/gecko-rigg.json"), hojd: 470., fot: GECKO_FOT, nos_x: 60., x: 1120.,
     kliv: 0., kliv_d: 1.9, handling: Handling::Madagaskar(Gecko), repliker: [("", R18), ("", R19), ("", R21), ("", R22), ("", R23), ("", R24)], ..GRUND };
 /// repliker: 41, 42, 43, 46, 47, 48 (44 och 45 när färgen är framme, se `extra`)
 pub const KAMELEONTEN: Stopp = Stopp { djur: "kameleont", rigg: include_str!("../../../../avsnitt/123-bussen-till-madagaskar/dockor/kameleont/kameleont-rigg.json"), hojd: 640., fot: KAMELEONT_FOT, nos_x: 60., x: 1080.,
-    kliv: 560., kliv_d: 2.6, handling: Handling::Madagaskar(Kameleont), repliker: [("", R41), ("", R42), ("", R43), ("", R46), ("", R47), ("", R48)], ..GRUND };
-/// faktaraderna i närbild på djuret: 07 svansen, 20 tårna
-const FAKTA: [f64; 2] = [R07 + 0.5, R20 + 0.5];
+    kliv: 600., kliv_d: 2.6, handling: Handling::Madagaskar(Kameleont), repliker: [("", R41), ("", R42), ("", R43), ("", R46), ("", R47), ("", R48)], ..GRUND };
+/// faktaraderna i närbild på djuret: 07 svansen, 20 tårna, och flamingons två (13b rosa fågel, 14 långa ben och lång hals, Sanna 29/12)
+const FAKTA: [f64; 3] = [R07 + 0.5, R20 + 0.5, R13B + FAKTA_PAUS + R14 + 0.5];
+/// mellan flamingons två faktarader
+pub const FAKTA_PAUS: f64 = 0.55;
 /// marken där djuren går, lagunens vattenyta där flamingon står, och grenens ovansida
 pub const MARKEN: f64 = 806.;
 const YTAN: f64 = 792.;
@@ -84,7 +86,7 @@ pub const BYTE: f64 = 1.5;
 pub(crate) fn extra(t: &Tider, r: &[(&'static str, f64); 6]) -> [f64; 4] { let g = t.handl; let gul = (g + BYTE + 0.1).max(t.m_handl + r[2].1 + 0.3); let rod = gul + R44 + 1.5; [g, gul, rod, rod + BYTE + 0.1] }
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker;
-    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, djur == Gecko, match djur { Lemur => FAKTA[0], Gecko => FAKTA[1], _ => 0. });
+    let mut t = Tider::ny(r, stopp.kliv_d, 0., false, djur == Gecko || djur == Flamingo, match djur { Lemur => FAKTA[0], Gecko => FAKTA[1], Flamingo => FAKTA[2], _ => 0. });
     // skjuter allt från och med ett fält (som floden.rs)
     fn skjut(t: &mut Tider, d: f64, n: usize) {
         let [a, b] = &mut t.kliv; let [g, h] = &mut t.gas;
@@ -144,18 +146,19 @@ fn platser(djur: Djur) -> [&'static [Plats]; 2] {
         Lemur => [&[(GRAS2, 1690., 780., 330., true)], &[(GRAS2, 1385., 818., 250., true), (GRAS1, 1530., 822., 330., false), (GRAS2, 1690., 834., 300., false)]],
         Flamingo => [&[(LAGUN, 1240., 846., 128., false), (VASS, 1660., 792., 470., true)], &[(VASS, 1500., 812., 520., false), (VASS, 1640., 824., 450., false)]],
         Gecko => [&[(BUSKE, 1560., 792., 150., false)], &[(TUVA, 870., 822., 70., false)]],
-        Kameleont => [&[(GRAS2, 820., 786., 190., true)], &[]],
+        Kameleont => [&[(GRAS2, 820., 786., 190., true)], &[(BLOMMOR, 965., 840., 96., false)]],
     }
 }
-/// det som glider förbi före och efter stoppen: x från djurets slutplats, botten, höjd. Stenen och baobaben med lågt grenverk före geckon är fikans saker, utan replik
+/// det som glider förbi före och efter stoppen: x från djurets slutplats, botten, höjd. 29/12: solfjäderspalmen, de rosa blommorna, flaskväxten och blombusken i stället för stenen
+/// (Sanna: "polish assets and make video more stunning"). De står mellan stoppen eller lågt vid marken, aldrig bakom djuret
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         // samma saker utifrån (`ute_saker`): det höga trädet och gräset till vänster står utanför fönstrets vänsterkant eller bakom nallen när kameran åkt in
-        Lemur => &[(BAOBAB1, -2771., 794., 980.), (GRAS1, -2381., 806., 230.), (BAOBAB2, -1050., 794., 800.), (BUSKE, -860., 800., 130.), (STEN, -640., 806., 80.), (GRAS2, 900., 800., 190.)],
-        Flamingo => &[(BAOBAB2, -1230., 794., 560.), (TUVA, -1010., 812., 84.), (GRAS1, -760., 800., 200.), (BUSKE, 900., 800., 140.)],
-        Gecko => &[(STEN, -1240., 808., 150.), (GRAS2, -1010., 800., 210.), (BUSKE, -700., 798., 120.), (GRAS1, 700., 800., 230.), (BAOBAB1, 1060., 794., 700.)],
-        Kameleont => &[(BAOBAB1, -1330., 794., 700.), (GRAS1, -1060., 800., 210.), (STEN, -760., 806., 90.), (GRAS1, 1100., 800., 220.), (BAOBAB2, 1480., 794., 560.), (BUSKE, 1900., 800., 140.), (BAOBAB1, 2350., 794., 700.)],
+        Lemur => &[(BAOBAB1, -2771., 794., 980.), (GRAS1, -2381., 806., 230.), (BAOBAB2, -1050., 794., 800.), (BUSKE, -860., 800., 130.), (PALM, -1800., 796., 600.), (BLOMMOR, -640., 810., 100.), (GRAS2, 900., 800., 190.), (BLOMBUSKE, 1500., 800., 180.)],
+        Flamingo => &[(BAOBAB2, -1230., 794., 560.), (TUVA, -1010., 812., 84.), (GRAS1, -760., 800., 200.), (BUSKE, 900., 800., 140.), (PALM, 1350., 796., 560.)],
+        Gecko => &[(BLOMBUSKE, -1240., 802., 190.), (GRAS2, -1010., 800., 210.), (BUSKE, -700., 798., 120.), (BLOMMOR, -430., 812., 96.), (GRAS1, 700., 800., 230.), (BAOBAB1, 1060., 794., 700.)],
+        Kameleont => &[(BAOBAB1, -1330., 794., 700.), (PALM, -1750., 796., 580.), (GRAS1, -1060., 800., 210.), (BLOMBUSKE, -520., 802., 170.), (GRAS1, 1100., 800., 220.), (BAOBAB2, 1480., 794., 560.), (BUSKE, 1900., 800., 140.), (BAOBAB1, 2350., 794., 700.)],
     }
 }
 /// geckons stam: mitten från djurets slutplats (kanten är där `fot` är), höjden, botten
@@ -169,8 +172,10 @@ const NABB: f64 = 309.;
 const KLATTER: f64 = 200.;
 const GECKO_Y: f64 = 560.;
 /// kameleontens träd: grenens ovansida i fönstret, trädets höjd; platsen räknas ur GREN_MATT (var grenens ovansida och lövruskan är i bilden)
-const GREN_Y: f64 = 560.;
-const GREN_H: f64 = 760.;
+const GREN_Y: f64 = 564.;
+const GREN_H: f64 = 640.;
+/// så djupt fötterna sjunker in över grenens kant: tårna griper om den (Sanna 29/12: "place kameloint better on gren")
+const GREPP: f64 = 6.;
 
 impl StoppFilm {
     pub fn md_vag(&self, djur: Djur) -> Vec<(&'static str, f64, f64, f64, f64)> {
@@ -196,6 +201,8 @@ impl StoppFilm {
             Flamingo => {
                 for (d, f) in [("ben", 0.), ("ben-bort", 0.5)] { p.v.push((d, 15. * gar * steg(vag / 230. + 0.25 + f))); }
                 let a = fonster(t, tt.handl, tt.k3 + 0.2, 1.0); ater(&mut p, a);
+                let f2 = tt.fakta[0] + R13B + FAKTA_PAUS;   // 14 börjar
+                p.v.push(("vinge", 7. * bump(t, tt.fakta[0] + 0.9, 1.5) * s(0.5, 0.))); p.v.push(("ben", 20. * bump(t, f2 + 0.15, 1.3))); p.v.push(("hals", 9. * bump(t, f2 + 1.3, 1.9)));
                 p.v.push(("hals", -7. * nick + 3. * a * s(1.3, 0.) + 3. * gar * (TAU * vag / 115.).sin()));
                 ([x, MARKEN - 6. * (TAU * vag / 230.).cos().abs() * gar], rs, p)
             }
@@ -212,7 +219,7 @@ impl StoppFilm {
                 let e = extra(tt, &self.stopp.repliker); p.farg = mjuk((t - e[0]) / BYTE) + mjuk((t - e[2]) / BYTE);
                 if t > tt.fakta[0].min(e[0]) - 0.1 && t < e[3] { p.v.iter_mut().for_each(|v| v.1 *= 0.35); }   // står still medan färgen kommer
                 p.v.push(("huvud", -8. * nick + 4. * fonster(t, tt.handl - 0.9, tt.nick, 0.4)));
-                ([x + gung, GREN_Y], rs, p)
+                ([x + gung, GREN_Y + GREPP], rs, p)
             }
         }
     }
@@ -223,12 +230,12 @@ impl StoppFilm {
         Prov::i_bild([q[0] - self.s(t) + (r[0] - self.stopp.fot[0]) * rs, q[1] + (r[1] - self.stopp.fot[1]) * rs])
     }
     /// delen som sticker fram före gissningen: var i fönstret (x, y) dess mitt är
-    fn md_kik(djur: Djur) -> [f64; 2] { match djur { Lemur => [1600., 440.], Flamingo => [1215., 720.], Gecko => [1200., 640.], Kameleont => [1440., 650.] } }
+    fn md_kik(djur: Djur) -> [f64; 2] { match djur { Lemur => [1600., 440.], Flamingo => [1215., 720.], Gecko => [1200., 640.], Kameleont => [1480., 260.] } }
     /// kameran: (punkt, zoom); kamera() håller den inom plattan
     pub(crate) fn md_kamera(&self, djur: Djur, t: f64) -> ([f64; 2], f64) {
         let tt = &self.t;
         // hela lemuren från nos till svans; geckons hela huvud och framtårna mot barken
-        if (tt.fakta[0] - 0.2..tt.fakta[1] + 0.2).contains(&t) { return if djur == Lemur { (self.md_px(djur, tt.fakta[0], [585., 450.]), 2.05) } else { (self.md_px(djur, tt.fakta[0], [340., 571.]), 2.7) }; }
+        if (tt.fakta[0] - 0.2..tt.fakta[1] + 0.2).contains(&t) { return match djur { Lemur => (self.md_px(djur, tt.fakta[0], [585., 450.]), 2.05), Flamingo => (self.md_px(djur, tt.fakta[0], [455., 470.]), 1.5), _ => (self.md_px(djur, tt.fakta[0], [340., 571.]), 2.7) }; }
         // färgen byts från gult till rött i närmare bild, sedan helbild igen med nallens tröja
         if djur == Kameleont { let e = extra(tt, &self.stopp.repliker); if (e[2] - 0.7..e[3] + R45 + 0.3).contains(&t) { return (self.md_px(djur, e[2], [self.stopp.fot[0] + 45., self.stopp.fot[1] - 215.]), 1.75); } }
         if t < tt.k1 || t >= tt.k3 { return ([960., 540.], 1.); }
@@ -313,9 +320,14 @@ impl StoppFilm {
                 let tradet = |b: Bild| ctx.get_image(b.0).map(|im| fframes::svgr!(<image href={im.href()} x={gx - w / 2.} y={gb - GREN_H} width={w} height={GREN_H} preserveAspectRatio="none" />));
                 let kropp = if gomd {
                     let k = Self::md_kik(djur); let v = self.rv(&["delar", "svans", "vridpunkt", "0"]); let y = self.rv(&["delar", "svans", "vridpunkt", "1"]); let ner = mjuk((t - tt.kliv[0] + 0.45) / 0.4); let r = 7. * (TAU * t / 1.9).sin();
-                    fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({rs:.4}) rotate({:.2}) translate({} {})", k[0] + dx, k[1] - 95. - 150. * ner, 62. + r, -v, -y)}>{self.md_docka(&l, &Pose::default(), &["svans"], &id, ctx)}</g>)
-                } else { docka(&[], &id, &p, &l, 0., 0.) };
-                fframes::svgr!(<g>{bak}{skugga(gx + (GREN_MATT[2] - 0.5) * w, gb - 2., 90., 1.)}{tradet(GREN)}{kropp}{tradet(GREN_FRAM)}{fram}</g>)
+                    // svansen sticker upp ur kronan mot himlen, och dras ner i löven just innan kameleonten kommer fram på grenen
+                    fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({rs:.4}) rotate({:.2}) translate({} {})", k[0] + dx - 20., k[1] + 5. + 175. * ner, -128. + r, -v, -y)}>{self.md_docka(&l, &Pose::default(), &["svans"], &id, ctx)}</g>)
+                } else {
+                    // bakom stammens mitt ritas ingenting: där är kameleonten gömd bakom stammen och kronan. Under den en mjuk skugga på grenen
+                    let sx = gx + (GREN_MATT[2] - 0.5) * w;
+                    fframes::svgr!(<g><clipPath id="mada-bakom-stammen"><rect x="-3000" y="-3000" width={sx + 3000.} height="9000" /></clipPath><g clip-path="url(#mada-bakom-stammen)"><ellipse cx={x - 20.} cy={GREN_Y + 13.} rx="185" ry="9" fill="#4A2E1C" opacity="0.2" />{docka(&[], &id, &p, &l, 0., 0.)}</g></g>)
+                };
+                fframes::svgr!(<g>{bak}{skugga(gx + (GREN_MATT[2] - 0.5) * w, gb - 4., 150., 1.)}{tradet(GREN)}{kropp}{tradet(GREN_FRAM)}{fram}</g>)
             }
         };
         // de små tuvorna längst fram glider fortare; vid stoppet står de bakom nallen och till höger

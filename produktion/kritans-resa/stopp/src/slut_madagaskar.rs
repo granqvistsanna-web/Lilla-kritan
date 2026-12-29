@@ -8,10 +8,10 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// lemuren, flamingon, geckon, kameleonten, stenen, trädet, grenen: 2,15 s emellan
+/// lemuren, flamingon, geckon, kameleonten, vaniljen, båten, kakaofrukten (29/12, förr stenen, trädet, grenen): 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.26;
-/// bussen stannar vid det stora trädet strax efter grenen
+/// bussen stannar vid det stora trädet strax efter kakaofrukten
 const T_BROMS: f64 = ORD[6] + 0.7;
 const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
@@ -40,12 +40,12 @@ const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): samma inbördes storlek som i fönstret. Bussen är 0,22 m hög
 const HOJD: [f64; 4] = [0.27, 0.3, 0.2, 0.27];
 /// hejdå-bilden: x från bussen (m): lemuren framför stammen, flamingon, geckon på stammens kant, mitten på trädet med grenen (h HEL_GREN)
-const VID: [f64; 4] = [0.33, 0.95, 0.68, -0.474];
-const HEL_GREN: f64 = 0.34;
+const VID: [f64; 4] = [0.33, 0.95, 0.68, -0.5];
+const HEL_GREN: f64 = 0.29;
 /// geckon på sin stam och kameleonten på sin gren: trädets höjd (m) och hur högt fötterna är (delar av höjden)
 const STAM_H: f64 = 0.62;
 const GECKO_UPPE: f64 = 0.3;
-const GREN_TRAD: f64 = 0.4;
+const GREN_TRAD: f64 = 0.29;   // 29/12: det nya låga trädet är lika högt som kameleontens rigg, som i fönstret
 /// det stora trädet: höjd (m), och var bussen stannar bredvid det (x från bussen, m)
 const TRAD_H: f64 = 0.52;
 const TRAD_X: f64 = 0.52;
@@ -139,10 +139,10 @@ impl SlutMadagaskar {
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, h: f64, v: bool| self.sak(t, k, b, self.x[i] + dx, Z - 0.05, h, v, ctx);
         let lemur = { let (x, y, m) = self.plats(k, self.x[0], Z); fframes::svgr!(<g>{skugga(x, y, 0.3 * HOJD[0] * m, 1.)}{self.djuret(0, t, x, y, m, ctx)}</g>) };
-        fframes::svgr!(<g>{runt(GRAS1, 0, 0.17, 0.13, false)}{runt(GRAS2, 0, 0.26, 0.11, true)}{runt(VASS, 1, 0.15, 0.2, false)}{runt(BUSKE, 2, 0.24, 0.06, false)}{runt(GRAS1, 4, 0.2, 0.09, true)}
+        fframes::svgr!(<g>{runt(GRAS1, 0, 0.17, 0.13, false)}{runt(GRAS2, 0, 0.26, 0.11, true)}{runt(VASS, 1, 0.15, 0.2, false)}{runt(BUSKE, 2, 0.24, 0.06, false)}{runt(GRAS1, 4, 0.2, 0.09, true)}{runt(PALM_LITEN, 1, 0.31, 0.3, false)}{runt(BLOMMOR_LITEN, 3, 0.3, 0.05, false)}{runt(BLOMMOR_LITEN, 5, 0.26, 0.045, true)}
             {self.lagunen(t, k, self.x[1], ctx)}{self.sak(t, k, BAOBAB1, self.x[2] - stam_kant(0, GECKO_UPPE) * STAM_H, Z, STAM_H, false, ctx)}{self.gecko(t, k, 0, self.x[2] - stam_kant(0, GECKO_UPPE) * STAM_H, STAM_H, GECKO_UPPE, ctx)}
             {self.pa_gren(t, k, self.x[3] - (GREN_SITTER - 0.5) * GREN_TRAD * GREN.1, GREN_TRAD, ctx)}{lemur}
-            {self.sak_ord(4, t, k, STEN, self.x[4], 0.1, 0., 0.5, ctx)}{self.sak_ord(5, t, k, BAOBAB2, self.x[5], 0.36, 0., 0.24, ctx)}{self.sak_ord(6, t, k, GREN_FIKA_LITEN, self.x[6], 0.12, 0., 0.4, ctx)}</g>)
+            {self.sak_ord(4, t, k, VANILJ_LITEN, self.x[4], 0.115, 0., 0.3, ctx)}{self.sak_ord(5, t, k, BAT_LITEN, self.x[5], 0.13, 0., 0., ctx)}{self.sak_ord(6, t, k, KAKAO_LITEN, self.x[6], 0.12, 0., 0.4, ctx)}</g>)
     }
     /// det stora baobabträdet där bussen stannar, och i hejdå-bilden alla djuren
     fn tradet<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

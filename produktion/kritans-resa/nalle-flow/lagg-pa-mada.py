@@ -17,7 +17,7 @@ def vagen_in():
     np.savetxt('plattor/lage-vagen-in-madagaskar.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f'); return {**d,'film':'lager/vagen-in-madagaskar'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-madagaskar-tider.txt'))}; T=tid('geckon'); l0,l1,l2=(F[f'liv_{i}'] for i in range(3)); b=F['sakslut_0']-.1
-    # blundar och har det skönt vid den varma stenen, tittar upp mot trädets krona (stracker), viskande lugn när lemuren sover
+    # blundar och luktar på vaniljen, glad när chokladen poppar fram (29/12; förr den varma stenen, trädets krona och lemuren som sov)
     LUT[:]=[(l0+.5,b,5,None)]
     d=L.fikan(F,'fika-madagaskar',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); d['blunda']=[(l0+.9,b-.2)]; return d
 def slutet():
@@ -37,7 +37,7 @@ def delen(n):
       klipp=[(0,bortat(vand(f)-f['slut'] if f else -2.3),'klipp'),(T['vem']+1.15,titta('buss-1',T['pop']-2.6,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,u-1.45,4.9),'klipp'),(u,lugn(u),'mjuk'),(v,bortat(v),'mjuk')],
       nara=(a,b),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,u+.3])
     if n=='lemuren': d['klipp'][2]=(a,solar(a),'klipp'); d['blunda']=[(a+1.4,b-.6)]; d['glad']+=[(a+.4,b)]; d['blink']=[T['pop']-2.8,T['pop']-.8,h+.2,u+.3]
-    if n=='flamingon': LUT[:]=[(a+.35,b+.4,13,None)]; d['glad']+=[(a+1.,b)]      # huvudet på sned: hela nallen lutar sig
+    if n=='flamingon': d.pop('nara'); d['nara']=(1e9,1e9); d['klipp']=[x for x in d['klipp'] if x[0]!=a]      # ingen närbild på nallen (Sanna 29/12: "remove nallen lägger huvudet på sne"), som geckon
     if n=='geckon': d.pop('nara'); d['nara']=(1e9,1e9); d['klipp']=[x for x in d['klipp'] if x[0]!=a]; d.update(bryn=[(h+1.8,'hapen'),(T['nick']-.3,'av')])
     if n=='kameleonten':
         g,gul,rod,rot=farger(T); c=[a+.75+.42*i for i in range(5)]

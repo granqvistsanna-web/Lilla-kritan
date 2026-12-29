@@ -6,7 +6,7 @@ use crate::paris_vag::{ute_saker, ute_tid};
 use kresa_utsidan::{Lager, VagenIn};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [78.53333333333333, 792.5000000000036];
+pub const FIKA: [f64; 2] = [80.46666666666667, 793.4999962963017];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(LEMUREN, None);
@@ -39,9 +39,9 @@ const UTE: Lager = Lager { bakgrund: "madagaskar.jpg",
     saker: &[],
     tuvor: &[], tuvfarg: ["#B9C07A", "#B9C07A"] };
 fn vag_sak<'a>(t: f64, b: (&'static str, f64), l: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { MADAGASKAR.liv.map(|(_, sak)| sak(ute_tid(t), b, l, ctx)).into() }
-/// framför bussen: några tuvor och en sten på den röda jorden
+/// framför bussen: några tuvor och rosa blommor på den röda jorden
 fn ute_fram<'a>(t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    fframes::svgr!(<g>{stall(t, TUVA, 330., 985., 96., false, 0., ctx)}{stall(t, STEN, 1330., 975., 62., true, 0., ctx)}{stall(t, TUVA, 1500., 1000., 116., true, 0., ctx)}{stall(t, GRAS2, 60., 1120., 300., false, 0., ctx)}{stall(t, GRAS1, 1880., 1130., 330., true, 0., ctx)}</g>)
+    fframes::svgr!(<g>{stall(t, TUVA, 330., 985., 96., false, 0., ctx)}{stall(t, BLOMMOR, 1330., 982., 84., true, 0., ctx)}{stall(t, TUVA, 1500., 1000., 116., true, 0., ctx)}{stall(t, GRAS2, 60., 1120., 300., false, 0., ctx)}{stall(t, GRAS1, 1880., 1130., 330., true, 0., ctx)}</g>)
 }
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.4;

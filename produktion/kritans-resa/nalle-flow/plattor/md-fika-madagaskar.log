@@ -1,20 +1,19 @@
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
-rendering 2356 frames
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+rendering 2414 frames
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -383 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1254 (ska vara < 0)
-frames 236/2356 (10%) 5.3s
-frames 472/2356 (20%) 7.8s
-frames 707/2356 (30%) 9.9s
-frames 943/2356 (40%) 11.6s
-frames 1178/2356 (50%) 13.5s
-frames 1414/2356 (60%) 15.0s
-frames 1650/2356 (70%) 16.6s
-frames 1885/2356 (80%) 18.2s
-WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 2121/2356 (90%) 19.7s
-frames 2356/2356 (100%) 21.4s
-wrote film/mada-fika-madagaskar-snabb.mp4 in 22.1s
-film/mada-fika-madagaskar-snabb.mp4 frames 0..2356 (0.00s..78.53s) 960x540 in 22.1s
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+frames 242/2414 (10%) 6.2s
+frames 483/2414 (20%) 11.9s
+frames 725/2414 (30%) 15.9s
+frames 966/2414 (40%) 20.0s
+frames 1207/2414 (50%) 22.9s
+frames 1449/2414 (60%) 26.2s
+frames 1690/2414 (70%) 30.8s
+frames 1932/2414 (80%) 34.1s
+frames 2173/2414 (90%) 37.8s
+frames 2414/2414 (100%) 41.4s
+wrote film/mada-fika-madagaskar-snabb.mp4 in 42.2s
+film/mada-fika-madagaskar-snabb.mp4 frames 0..2414 (0.00s..80.47s) 960x540 in 42.2s
