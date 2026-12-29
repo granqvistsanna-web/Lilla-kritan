@@ -1,14 +1,6 @@
 {
- "at": 1798548768,
+ "at": 1798548779,
  "jobb": [
-  {
-   "text": "avsnitt/092-kritan-overraskar-med-farger/film/satt-ihop.sh --en",
-   "vad": "sätter ihop",
-   "koad": 1798544651,
-   "start": 1798546035,
-   "slut": 1798546300,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa",
    "vad": "sätter ihop",
@@ -77,7 +69,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798546909,
-   "start": 1798547587
+   "start": 1798547587,
+   "slut": 1798548778,
+   "kod": 0
   },
   {
    "text": "rendera-tokyo.sh",
