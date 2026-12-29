@@ -1,14 +1,6 @@
 {
- "at": 1798533587,
+ "at": 1798533642,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798531864,
-   "start": 1798531970,
-   "slut": 1798533040,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798533406,
-   "start": 1798533557
+   "start": 1798533557,
+   "slut": 1798533641,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
