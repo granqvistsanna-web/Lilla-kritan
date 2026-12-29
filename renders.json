@@ -1,5 +1,5 @@
 {
- "at": 1798554240,
+ "at": 1798554480,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798549991,
    "start": 1798550763,
    "slut": 1798552341,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/stader/",
-   "vad": "render",
-   "koad": 1798550731,
-   "start": 1798551635,
-   "slut": 1798551964,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798552543,
-   "start": 1798553914
+   "start": 1798553914,
+   "slut": 1798554479,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
