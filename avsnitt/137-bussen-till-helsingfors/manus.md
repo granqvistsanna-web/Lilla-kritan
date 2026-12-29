@@ -2,11 +2,16 @@
 
 Stadsresa i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), skriven efter [132 Bussen till Kapstaden](../132-bussen-till-kapstaden/manus.md): nallen åker buss genom Helsingfors en ljus sommarkväll och tittar ut genom fönstret. Två djur och två saker vid stoppen, tre saker i fikapausen, ingen sång. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 25.
 
-## BILDEN BYGGS OM 28/12 – läs det här först
+## LÄGE 2026-12-29
 
-**Bilden byggs om efter Sannas fyra krav på alla resor (28/12) och är inte kontrollerad än.** Kraven står först i [`format/kritans-resa.md`](../../format/kritans-resa.md). Röstjobbet i kväll gör bara delningen och kontrollen av tagningarna tills den här rutan är borttagen. Den session som bygger filmen tar bort rutan när bilden är klar och kontrollerad.
+**Förhandsvisning med Malins röst, 5 min 5 s, ligger under Att granska sedan 29/12** (`film/avsnitt-137-forhandsvisning.mp4`, halv storlek). Helsingfors med Malins röst och den nya melodin (Stockholms). Nya bilder: bastun och bryggan i fikapausen och återblicken (Sanna har sett stillbilderna, inte filmen). Också nytt och inte sett: staden syns bakom vattnet i återblicken och vid slutet, och huset i första bilden har vanliga fönster i stället för bakverk utan försäljare. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
 
 Nya fikasaker, godkända av Sanna 28/12: bastun (33, 34, 54) i stället för björken; bryggan är kvar men ritas om. `rost-*.txt` är redan ändrade (1992 tecken) och gäller före äldre text i manuset, `langder.py` och koden.
+
+**29/12:** Sanna 29/12: *"Bilderna i 135 Rom, 136 Oslo och 137 Helsingfors är godkända, spela in Malins röst till dem och dela tagningarna"*. Filmen hon såg hade björken i fikapausen. Nytt sedan dess, som hon inte har sett:
+- **Bastun** i fikapausen och återblicken i stället för björken, och **bryggan** omritad. Båda är nya bilder i Flow (Nano Banana 2.1).
+- **Krav 2:** pirogerna låg i ett fönster utan person i första bilden. Fönstret är nu ett vanligt fönster (`hus()` i `lager/klipp.py`).
+- **Krav 3:** återblicken och slutplatsen hade nästan ingen stad. Nu ligger två husrader på en kaj på andra sidan vattnet, utan avbrott (`staden()` i `slut_helsingfors.rs`).
 
 ## LÄGE 2026-12-27 (för en ny session)
 
@@ -51,7 +56,7 @@ Nya fikasaker, godkända av Sanna 28/12: bastun (33, 34, 54) i stället för bj�
 | 1 · Manus | skrivet 2026-12-27, inte godkänt | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | klart 27/12: alla bilder gjorda i Flow (modell 2.1), klippta och inmätta, doppingen med ungarna och uttern byggda som dockor, [`kontaktark.jpg`](kontaktark.jpg). Inte granskat av Sanna | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte beställd | `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad av maskin 29/12:** 62 av 62 repliker, −3 dBFS. *"Mm!"* låg i raden före och är flyttat till 27. Ingen människa har lyssnat. Omtagningar kräver ett nytt ja | `rost-*.txt`, `assets/ljud/roster/bussen-till-helsingfors/` |
 | 5 · Ljud | klara i [`ljud/`](ljud/README.md), ingen har lyssnat. Doppingens läte är tills vidare ett eget ljud, ett riktigt söks på Openverse från 28/12 | |
 | 6 · Förhandsvisning | utan röst uppe för granskning 28/12, 4 min 52 s. QA flaggar bara stilla bild i 3 s vid 1:03: kupolen under Malins fråga, där bara en liten glimt på kulan rör sig. Ingen har lyssnat på ljudet | [`film/avsnitt-137-forhandsvisning-text.mp4`](film/avsnitt-137-forhandsvisning-text.mp4) |
 
@@ -65,12 +70,12 @@ Nya fikasaker, godkända av Sanna 28/12: bastun (33, 34, 54) i stället för bj�
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på strandvägen, och hamnen) och bussen (fönsterbilden, även fikapausen) |
 | **Stoppen (4)** | doppingen, kyrkan, uttern, isbrytaren |
-| **Fikapausens saker (3)** | pirogen (hur det känns), björken (vad som växer), bryggan (var djuren är) |
+| **Fikapausens saker (3)** | pirogen (hur det känns), bastun (en stuga som är varm inuti, Sanna 28/12), bryggan (var djuren är) |
 | **Stora ögonblicket** | ett jättestort fartyg tutar djupt, och den lilla bussen svarar |
 | **Kärna** | Stora och små kan säga hej till varandra |
 | **Barnet övar på** | fyra nya ord, randig, rund och grön, stor och liten |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
-| **Musik** | `resa-jingel-f` i introt och slutet, däremellan savannens melodi |
+| **Musik** | `resa-jingel-f` i introt och slutet, däremellan den nordiska melodin (Stockholms), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 5 min med prenumerera-kortet (se Delarna) |
 
@@ -111,9 +116,9 @@ Planeten, bussen landar, kritan ritar vägen till Finland, **isbrytaren** poppar
 | samma bild | 01b *Helsingfors är en stor stad i Finland!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Helsingfors?* | svagt swoosh |
-| bussen startar. I ett husfönster står ett fat med piroger | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar, husen längs kajen glider förbi | 04 *Nu åker vi!* | `leksakstut-2` |
 
-Inga djur syns här, ingen kupol, ingen skorsten och inget fartyg. Björkarna och pirogerna glider förbi utan namn.
+Inga djur syns här, ingen kupol, ingen skorsten och inget fartyg. Björkarna glider förbi utan namn. Inga piroger i fönstret: maten syns bara där någon säljer den (Sannas krav 2, ändrat 29/12).
 
 ### Stopp 1, doppingen, `rost-2`
 
@@ -172,9 +177,9 @@ Uttern ligger på klippan hela vägen ner, aldrig inne i den, och är alltid vä
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | pirogen fylls i | 30 *En pirog!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
 | lite ånga stiger från gröten | 0,6 s in: 31 *Den är full av varm, mjuk gröt!* | `nalle-fniss-4` (−2,7) |
-| **persikofärgad rullgardin**, kritan ritar björken, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
-| björken fylls i | 33 *En björk!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| löven darrar i vinden | 34 *Björken har vit stam.* | `nalle-wow-2` (−8,6) |
+| **persikofärgad rullgardin**, kritan ritar bastun, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
+| bastun fylls i | 33 *En bastu!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| röken stiger ur skorstenen och det lyser varmt i fönstret | 34 *Där är det varmt och skönt.* | `nalle-wow-2` (−8,6) |
 | **ljusgrön rullgardin**, kritan ritar bryggan, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | bryggan fylls i | 36 *En brygga!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
 | **den lilla uttern ligger hoprullad på bryggan** och blundar | 37 *Här vilar uttern.* | pipet (lågt) |
@@ -203,7 +208,7 @@ Fartyget varken syns eller nämns i pausen. Ingen gul rullgardin.
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Doppingen.* · 50 *Kyrkan.* · 51 *Uttern.* · 52 *Isbrytaren.* · 53 *Pirogen.* · 54 *Björken.* · 55 *Och bryggan.*
+48 *Oj, vad mycket vi har sett!* · 49 *Doppingen.* · 50 *Kyrkan.* · 51 *Uttern.* · 52 *Isbrytaren.* · 53 *Pirogen.* · 54 *Bastun.* · 55 *Och bryggan.*
 
 ### Framme och hej då ⚓, `rost-5`
 
@@ -237,7 +242,7 @@ Källkollade 2026-12-27 av en egen faktakoll. Kyrkans stjärnor och båtarnas f�
 | 20, 21 | uttern skakar pälsen efter badet och kanar på magen | Mammalian Species, Högholmens djurpark. Källorna säger snöbackar, här är det en klippa |
 | 40–43b | isbrytarna ligger i Helsingfors på sommaren och bryter is åt andra fartyg på vintern | Karavan, Wikipedia, tre foton |
 | 31 | karelska piroger har tunt rågskal och risgrynsgröt och äts varma | svenska Wikipedia |
-| 34 | vårtbjörken har vit bark och är Finlands nationalträd | Wikipedia |
+| 34 | i Finland badar man bastu, och bastun är varm inuti | allmänt känt, inte slaget upp |
 
 ## Att göra
 
@@ -254,7 +259,7 @@ Källkollade 2026-12-27 av en egen faktakoll. Kyrkans stjärnor och båtarnas f�
 - En sann sak vid varje stopp, se tabellen. ✅
 - Fartyget syns bara i introt, vid stopp 4 och i slutet. ✅
 - Doppingen och uttern har inte varit med i någon tidigare resa. ✅
-- Fikapausens tre saker har glidit förbi utan namn: pirogerna i ett fönster, björkarna, bryggan vid stopp 3. ✅
+- Fikapausens saker: pirogen, bastun och bryggan syns först i fikapausen och sedan i återblicken, pirogen i kiosken med kafékvinnan. ✅
 - Inga människor, inga flaggor, ingen text på hus eller båt. Pirogerna ligger på fat. ✅
 - Malin efter handlingen: 07, 14, 20, 21, 31, 44 och 45. ✅
 - Sover liggande: uttern på bryggan. ✅

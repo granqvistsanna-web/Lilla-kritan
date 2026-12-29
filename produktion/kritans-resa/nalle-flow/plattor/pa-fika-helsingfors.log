@@ -1,20 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
-rendering 2259 frames
-stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
-frames 226/2259 (10%) 5.8s
-WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 452/2259 (20%) 8.7s
-frames 678/2259 (30%) 11.7s
-frames 904/2259 (40%) 15.0s
-frames 1130/2259 (50%) 19.8s
-frames 1356/2259 (60%) 24.0s
-frames 1582/2259 (70%) 26.0s
-frames 1808/2259 (80%) 28.3s
-frames 2034/2259 (90%) 33.4s
-frames 2259/2259 (100%) 36.0s
-wrote film/helsingfors-fika-helsingfors-snabb.mp4 in 36.9s
-film/helsingfors-fika-helsingfors-snabb.mp4 frames 0..2259 (0.00s..75.30s) 960x540 in 36.9s
+stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
+rendering 2424 frames
+stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
+frames 243/2424 (10%) 4.8s
+frames 485/2424 (20%) 7.1s
+frames 728/2424 (30%) 9.8s
+frames 970/2424 (40%) 12.6s
+frames 1212/2424 (50%) 14.9s
+frames 1455/2424 (60%) 17.1s
+frames 1697/2424 (70%) 20.4s
+frames 1940/2424 (80%) 23.6s
+frames 2182/2424 (90%) 25.9s
+frames 2424/2424 (100%) 28.2s
+wrote film/helsingfors-fika-helsingfors-snabb.mp4 in 28.9s
+film/helsingfors-fika-helsingfors-snabb.mp4 frames 0..2424 (0.00s..80.80s) 960x540 in 28.9s

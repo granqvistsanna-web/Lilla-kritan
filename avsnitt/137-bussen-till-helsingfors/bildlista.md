@@ -8,13 +8,15 @@ Alla bilder görs i Google Flow med `model: "Nano Banana 2.1"` och `max_credits:
 | `utter` | utterns förlaga (dockan) | stopp 3, fikan, slutet | klar 27/12 |
 | `bakgrund` | himmel i kvällsljus och blått vatten | alla stopp, utsidan | klar 27/12 |
 | `husrad` | fem låga hus i ljusgult och vitt | vägen in, stopp 2 och 4, slutet | klar 27/12 |
-| `litet-hus` | gult trähus med fat med piroger i fönstret | vägen in | klar 27/12 |
+| `litet-hus` | gult trähus (pirogerna i fönstret är bortklippta 29/12) | vägen in | klar 27/12 |
 | `kyrka` | domkyrkan rakt framifrån | stopp 2, återblicken, slutet | klar 27/12 |
 | `trappa` | kyrkans trappa, och en liten kupol med stjärnor till närbilden | stopp 2 | klar 27/12 |
 | `isbrytare` | isbrytaren från sidan | introts ikon, stopp 4, slutet | klar 27/12 |
 | `klippor` | utterns klippa, runda klippor, stenar, markremsa | alla stopp | klar 27/12 |
-| `bjorkar` | björkar, vass och grästuva | alla stopp, fikan (björken) | klar 27/12 |
-| `brygga` | bryggan, och låga öar långt bort | stopp 3, fikan (bryggan) | klar 27/12 |
+| `bjorkar` | björkar, vass och grästuva | alla stopp | klar 27/12 |
+| `brygga` | låga öar långt bort (bryggan ersatt av `badbrygga`) | alla stopp | klar 27/12 |
+| `bastu` | timmerbastun rakt framifrån | fikan, återblicken | ny 29/12, inte sedd av Sanna |
+| `badbrygga` | bryggan med stege och pollare, två plankor kortare än i Flow (`lager/klipp.py`) | fikan, återblicken | ny 29/12, inte sedd av Sanna |
 | `pirog` | pirogen på fat | fikan, återblicken | klar 27/12 |
 | `dopping-ark`, `ungar` | doppingens lösa delar och de två ungarna | dockan | klar 27/12 |
 | `utter-ark`, `utter-rullad` | utterns lösa delar, och uttern hoprullad | dockan, fikan | klar 27/12 |
@@ -99,4 +101,16 @@ Use the reference only for the drawing technique: soft wax crayon and oil pastel
 
 ```prompt
 Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw one single object, very large, in the middle of the picture, completely inside the picture: one big oval pasty lying on one wide, simple, round light blue plate, seen a little from above. The pasty is a flat, open, oval boat of thin brown rye crust with a pinched, wavy, evenly pleated edge of about fourteen big soft folds all the way around, filled with smooth, thick, creamy white rice porridge with a few very soft golden baked spots. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no butter, no egg, no cutlery, no napkin, no steam, no table, no hands, no shadow, no animals, no people, no faces, no text.
+```
+
+`bastu`, referens `lager/original/brygga.jpeg`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw one single object, very large, in the middle of the picture, completely inside the picture: one small, cosy, friendly Finnish log sauna cabin seen exactly straight from the front, a little wider than it is tall, with a level flat bottom. The wall is built of seven big, thick, round, horizontal logs in warm honey brown and slightly darker brown, and at both corners the round log ends stick out in a neat stack. A simple gabled roof in soft dark grey green with a wide overhang, and one short, thick chimney in warm grey stone on the right side of the roof. In the wall on the left: one plank door in darker warm brown with a simple round wooden handle. On the right: one square window with a white frame and a white cross, glowing in soft warm yellow. Below the window stands one round wooden bucket with a wooden ladle in it, and beside the door hangs one small green bundle of birch leaves. The cabin stands on one low, level row of rounded grey stones. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no smoke, no steam, no water, no grass, no soil, no snow, no trees, no sky, no shadow on the background, no animals, no people, no faces, no text, no letters.
+```
+
+`badbrygga`, referens `lager/original/brygga.jpeg`
+
+```prompt
+Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw one single object, very large, in the middle of the picture, completely inside the picture: one friendly wooden bathing jetty seen from the side and a little from above, about three times as wide as it is tall. One long, straight, perfectly level, thick deck of warm honey coloured wood with nine wide, clearly separated planks lying across it, and a thick front edge. It stands on four thick, straight, round wooden posts along the front, all with level flat bottoms on the same line. At the right end of the deck one simple wooden swimming ladder goes straight down along the front, with two tall rounded side poles that stick up above the deck and curve softly, and four round rungs. At the left end one short, thick mooring post stands up from the deck with a few soft loops of light cream rope around it. The middle of the deck is completely empty. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no railing, no towel, no boats, no houses, no water, no sky, no shadow on the background, no animals, no people, no faces, no text, no letters.
 ```

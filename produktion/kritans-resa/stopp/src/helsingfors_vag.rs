@@ -8,7 +8,7 @@ use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, K0, K1, SAVANNEN};
 use std::f64::consts::TAU;
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [75.3, 800.4999925925974];
+pub const FIKA: [f64; 2] = [80.8, 800.4999925925895];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(DOPPINGEN, None);
@@ -109,8 +109,8 @@ fn ute_saker() -> &'static [Sak] {
     let v: Vec<Sak> = vagen(Djur::Dopping).iter().map(|&((fil, bh), x, y, h)| Sak { fil, bh, x: 960. + (960. * (1. - r) + r * (36. + c * (x0 + x)) - 960. - dx) / z, y: 540. + (-47.7 + r * (30. + c * y) - 540. - dy) / z, h: h * r * c / z }).collect();
     Box::leak(v.into_boxed_slice())
 }
-/// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.2;
+/// så länge väntar åkningen in på rad 01b (Malins är 3,0 s)
+pub const VILA: f64 = 2.7;
 pub struct VagenInHelsingfors(VagenIn);
 /// i helbilden utifrån ligger klippan högre, så att bussen kör på den; den glider ner på plats medan kameran går in mot fönstret (provets klocka).
 /// Utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i stockholm_vag.rs: annars hoppar öarna när kameran går in

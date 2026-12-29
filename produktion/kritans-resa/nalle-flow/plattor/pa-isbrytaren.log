@@ -1,19 +1,19 @@
-stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
-rendering 1291 frames
-stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
-frames 130/1291 (10%) 6.1s
-frames 259/1291 (20%) 6.8s
-frames 388/1291 (30%) 7.7s
-frames 517/1291 (40%) 8.8s
-frames 646/1291 (50%) 9.9s
-frames 775/1291 (60%) 10.6s
-frames 904/1291 (70%) 12.1s
-frames 1033/1291 (80%) 14.1s
-frames 1162/1291 (90%) 15.2s
-frames 1291/1291 (100%) 16.2s
-wrote film/helsingfors-isbrytaren-snabb.mp4 in 17.0s
-film/helsingfors-isbrytaren-snabb.mp4 frames 0..1291 (0.00s..43.03s) 960x540 in 17.0s
+stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
+rendering 1341 frames
+stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
+frames 135/1341 (10%) 2.4s
+frames 269/1341 (20%) 3.1s
+frames 403/1341 (30%) 3.8s
+frames 537/1341 (40%) 4.7s
+frames 671/1341 (50%) 5.3s
+frames 805/1341 (60%) 5.9s
+frames 939/1341 (70%) 6.8s
+frames 1073/1341 (80%) 8.0s
+frames 1207/1341 (90%) 9.1s
+frames 1341/1341 (100%) 10.4s
+wrote film/helsingfors-isbrytaren-snabb.mp4 in 11.1s
+film/helsingfors-isbrytaren-snabb.mp4 frames 0..1341 (0.00s..44.70s) 960x540 in 11.1s

@@ -83,3 +83,7 @@ Bokstavsnamn som hörs som själva bokstaven (Ghé → G, Eff → F, Dé → D e
 ## 138, 139 och 140 (tillagt 28/12 kväll)
 
 Sanna: "Ja, spela in". 15 tagningar, 5 886 tecken i kön (raderna är desamma som de 5 733 hon sa ja till, kön räknar även tomraderna). 61 av 61 repliker i varje, −3 dBFS. Omklippt för hand: *"Mm!"* (26 och 27) i alla tre, och i 140 även 24, 25, 34 och 35, där skriptets egen flytt av snittet blev fel. Lyssna på 138 rad 52, 139 rad 53 och 140 rad 61.
+
+## 135, 136 och 137 (tillagt 29/12)
+
+Sanna 29/12: *"Bilderna i 135 Rom, 136 Oslo och 137 Helsingfors är godkända, spela in Malins röst till dem och dela tagningarna"*. 15 tagningar, 5 889 tecken, en gång var. 61, 61 och 62 repliker, −3 dBFS, `--kolla` utan kvarvarande fel. Omklippt ur tagningen i alla tre: *"Mm!"* (26 och 27). 135 rad 61: maskinen hör inte alltid "och", men det finns där. Ingen människa har lyssnat.

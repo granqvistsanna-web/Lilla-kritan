@@ -101,6 +101,10 @@ for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'134 london {k}/5
 for n, l in ((138, 'australien'), (139, 'indien'), (140, 'kuba')):
     for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'{n} {l} {k}/5', 'sv', f'avsnitt/{n}-bussen-till-{l}/rost-{f}.txt', f'bussen-till-{l}/tagning-{k}.mp3', f'bussen-till-{l}')
 
+# 135 Rom, 136 Oslo och 137 Helsingfors. Sanna 29/12: "Bilderna i 135 Rom, 136 Oslo och 137 Helsingfors är godkända, spela in Malins röst till dem och dela tagningarna"; en tagning per del, en gång. Omtagningar kräver ett nytt ja
+for n, l in ((135, 'rom'), (136, 'oslo'), (137, 'helsingfors')):
+    for k, f in enumerate(('1', '2', '3-fika', '4', '5'), 1): tag(f'{n} {l} {k}/5', 'sv', f'avsnitt/{n}-bussen-till-{l}/rost-{f}.txt', f'bussen-till-{l}/tagning-{k}.mp3', f'bussen-till-{l}')
+
 
 def las(p):
     namn, spr, manus, rader, ut, klar, id_, ja = p
