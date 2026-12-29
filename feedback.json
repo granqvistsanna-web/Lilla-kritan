@@ -29725,9 +29725,10 @@
   "sec": 23,
   "tags": [],
   "note": "polish tranistion the bg changes suddenlt",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445074585,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "jr92baj46zmy6ztb04": {
   "ep": "134",
@@ -29735,9 +29736,10 @@
   "sec": 56,
   "tags": [],
   "note": "bigger bush",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445160436,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "g140uryhosmy6zwg2v": {
   "ep": "134",
@@ -29745,9 +29747,10 @@
   "sec": 159,
   "tags": [],
   "note": "something more british food",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445306983,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "ob490zfjpemy6zwmzl": {
   "ep": "134",
@@ -29755,9 +29758,10 @@
   "sec": 174,
   "tags": [],
   "note": "improve drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445315937,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "lms9en9pldmy6zwyyd": {
   "ep": "134",
@@ -29765,9 +29769,10 @@
   "sec": 190,
   "tags": [],
   "note": "something more british",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445331445,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "ndl1ynchm5my6zx9ad": {
   "ep": "134",
@@ -29775,9 +29780,10 @@
   "sec": 216,
   "tags": [],
   "note": "improve transition",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445344837,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "csyxu8xaymmy6zxwdv": {
   "ep": "134",
@@ -29785,9 +29791,10 @@
   "sec": 233,
   "tags": [],
   "note": "improve transition, consider how the bg ca change better and integrate big ben more in city view",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445374771,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "t0r05byujemy6zyax9": {
   "ep": "134",
@@ -29795,9 +29802,10 @@
   "sec": 256,
   "tags": [],
   "note": "integrate kiosk with cafe kvinna with food",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445393613,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "bzb0pszcormy6zysld": {
   "ep": "134",
@@ -29805,9 +29813,10 @@
   "sec": 92,
   "tags": [],
   "note": "integrate a plane flying in the sky or something else fordon fitting",
-  "fixed": false,
+  "fixed": true,
   "at": 1798445416512,
-  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)"
+  "render": "2026-12-28 00:41 (förhandsvisning utan röst, Malins rader som text)",
+  "fixedAt": 1798505954873
  },
  "ka3c4ejxplmy70feie": {
   "ep": "130",
