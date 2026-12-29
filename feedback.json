@@ -29535,9 +29535,10 @@
   "sec": 180,
   "tags": [],
   "note": "better drawing",
-  "fixed": false,
+  "fixed": true,
   "at": 1798405940393,
-  "render": "2026-12-27 21:51 (förhandsvisning utan Malins röst, replikerna som text. Nytt: ostbrödet ligger på ett fat)"
+  "render": "2026-12-27 21:51 (förhandsvisning utan Malins röst, replikerna som text. Nytt: ostbrödet ligger på ett fat)",
+  "fixedAt": 1798503004909
  },
  "iz47fsm510my6ch2mz": {
   "ep": "131",
@@ -29545,9 +29546,10 @@
   "sec": 197,
   "tags": [],
   "note": "change this",
-  "fixed": false,
+  "fixed": true,
   "at": 1798405958555,
-  "render": "2026-12-27 21:51 (förhandsvisning utan Malins röst, replikerna som text. Nytt: ostbrödet ligger på ett fat)"
+  "render": "2026-12-27 21:51 (förhandsvisning utan Malins röst, replikerna som text. Nytt: ostbrödet ligger på ett fat)",
+  "fixedAt": 1798503004910
  },
  "tes34tohuemy6cidaa": {
   "ep": "130",
