@@ -1,14 +1,6 @@
 {
- "at": 1798567277,
+ "at": 1798567331,
  "jobb": [
-  {
-   "text": "rendera-berlin.sh",
-   "vad": "render",
-   "koad": 1798562872,
-   "start": 1798563551,
-   "slut": 1798564091,
-   "kod": 0
-  },
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
@@ -101,7 +93,9 @@
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798565471,
-   "start": 1798566510
+   "start": 1798566510,
+   "slut": 1798567331,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
