@@ -1,18 +1,10 @@
 {
- "at": 1798505112,
+ "at": 1798505417,
  "jobb": [
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798494634
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "sätter ihop",
-   "koad": 1798500684,
-   "start": 1798501633,
-   "slut": 1798502059,
-   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -136,7 +128,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798503925,
-   "start": 1798504994
+   "start": 1798504994,
+   "slut": 1798505417,
+   "kod": 0
   },
   {
    "text": "avsnitt/106-bussen-till-isen",
