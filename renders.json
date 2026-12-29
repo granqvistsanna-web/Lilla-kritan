@@ -1,5 +1,5 @@
 {
- "at": 1798509277,
+ "at": 1798509279,
  "jobb": [
   {
    "text": "avsnitt/078-raven-och-paraplyet-i-boken",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1798509133,
    "start": 1798509134
+  },
+  {
+   "text": "produktion/youtube/inspelning-2026-12-28/namn.sh --de",
+   "vad": "sätter ihop",
+   "koad": 1798509277,
+   "start": 1798509277
   }
  ]
 }
