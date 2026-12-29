@@ -1,5 +1,5 @@
 {
- "at": 1798509737,
+ "at": 1798509948,
  "jobb": [
   {
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken",
@@ -7,14 +7,6 @@
    "koad": 1798507724,
    "start": 1798507724,
    "slut": 1798508262,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798508014,
-   "start": 1798508014,
-   "slut": 1798508227,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/t/film/abc-vaska-t-rost-snabb-2.mp4",
    "vad": "render",
    "koad": 1798509735,
-   "start": 1798509735
+   "start": 1798509735,
+   "slut": 1798509947,
+   "kod": 0
   }
  ]
 }
