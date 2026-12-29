@@ -1,5 +1,5 @@
 {
- "at": 1798533495,
+ "at": 1798533547,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798531830,
    "start": 1798531860,
    "slut": 1798532024,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska-h/skript/bygg-stillar.sh",
-   "vad": "render",
-   "koad": 1798531853,
-   "start": 1798531883,
-   "slut": 1798531962,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798533389,
-   "start": 1798533494
+   "start": 1798533494,
+   "slut": 1798533547,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
