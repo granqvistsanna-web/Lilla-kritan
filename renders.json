@@ -1,5 +1,5 @@
 {
- "at": 1798535446,
+ "at": 1798535448,
  "jobb": [
   {
    "text": "jamfor.py",
@@ -7,14 +7,6 @@
    "koad": 1798533280,
    "start": 1798533431,
    "slut": 1798535180,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "sätter ihop",
-   "koad": 1798533445,
-   "start": 1798533671,
-   "slut": 1798534424,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798535327,
-   "start": 1798535343
+   "start": 1798535343,
+   "slut": 1798535448,
+   "kod": 0
   },
   {
    "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning.mp4",
