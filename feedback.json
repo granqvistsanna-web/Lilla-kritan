@@ -30334,9 +30334,10 @@
   "sec": 266,
   "tags": [],
   "note": "polish legs sitting",
-  "fixed": false,
+  "fixed": true,
   "at": 1798534896712,
-  "render": "2026-12-29 09:45"
+  "render": "2026-12-29 09:45",
+  "fixedAt": 1798537097373
  },
  "wsrvuih1itmy8i9ouv": {
   "ep": "120",
