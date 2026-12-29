@@ -1,5 +1,5 @@
 {
- "at": 1798535812,
+ "at": 1798535817,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798535327,
    "start": 1798535343,
    "slut": 1798535448,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798535397,
-   "start": 1798535427,
-   "slut": 1798535446,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798535692,
-   "start": 1798535737
+   "start": 1798535737,
+   "slut": 1798535816,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
