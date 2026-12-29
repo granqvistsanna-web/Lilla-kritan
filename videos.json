@@ -27160,5 +27160,13 @@
   "file": "avsnitt/065-varen-i-boken/shorts/02-fjarilen-pa-huvudet-staende.mp4",
   "status": "granska",
   "name": "Short 065-2: Fjärilen på huvudet"
+ },
+ "short-062-1-staende": {
+  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-062-1-staende-1229-2021.mp4",
+  "duration": 20.7,
+  "rendered": "2026-12-29 20:21 (ny, stående helskärm, 21 s)",
+  "file": "avsnitt/062-sommaren-i-boken/shorts/01-glass-pa-nasan-staende.mp4",
+  "status": "granska",
+  "name": "Short 062-1: Glass på näsan"
  }
 }
