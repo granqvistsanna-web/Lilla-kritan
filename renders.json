@@ -1,5 +1,5 @@
 {
- "at": 1798538600,
+ "at": 1798538609,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798538532
+   "koad": 1798538532,
+   "start": 1798538608
   },
   {
    "text": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
