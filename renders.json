@@ -1,5 +1,5 @@
 {
- "at": 1798553572,
+ "at": 1798553574,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/alfabet/abc-vaska/a",
    "vad": "render",
-   "koad": 1798552458
+   "koad": 1798552458,
+   "start": 1798553573
   },
   {
    "text": "produktion/kritans-resa",
