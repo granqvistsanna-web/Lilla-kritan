@@ -1,5 +1,5 @@
 {
- "at": 1798564666,
+ "at": 1798564707,
  "jobb": [
   {
    "text": "avsnitt/107-bussen-till-djungeln",
@@ -7,14 +7,6 @@
    "koad": 1798557861,
    "start": 1798558387,
    "slut": 1798559034,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798557952,
-   "start": 1798558585,
-   "slut": 1798558702,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1798563929,
-   "start": 1798564020
+   "start": 1798564020,
+   "slut": 1798564706,
+   "kod": 0
   },
   {
    "text": "avsnitt/069-raven-och-applena-i-boken/scener/boken",
