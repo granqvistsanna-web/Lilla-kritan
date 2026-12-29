@@ -1,5 +1,5 @@
 {
- "at": 1798526424,
+ "at": 1798526425,
  "jobb": [
   {
    "text": "avsnitt/106-bussen-till-isen",
@@ -130,7 +130,8 @@
   {
    "text": "kor.py",
    "vad": "render",
-   "koad": 1798526423
+   "koad": 1798526423,
+   "start": 1798526423
   }
  ]
 }
