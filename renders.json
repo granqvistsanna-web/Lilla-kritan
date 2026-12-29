@@ -1,14 +1,6 @@
 {
- "at": 1798563541,
+ "at": 1798563551,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798555331,
-   "start": 1798557871,
-   "slut": 1798558078,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -109,7 +101,9 @@
    "text": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/scener/hagen",
    "vad": "kort bit",
    "koad": 1798562715,
-   "start": 1798562715
+   "start": 1798562715,
+   "slut": 1798563550,
+   "kod": 0
   },
   {
    "text": "avsnitt/093-god-natt-bondgarden-i-boken/scener/garden",
