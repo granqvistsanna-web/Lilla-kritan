@@ -1,5 +1,5 @@
 {
- "at": 1798567126,
+ "at": 1798567130,
  "jobb": [
   {
    "text": "rendera-berlin.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/068-musen-och-moroten-i-boken/scener/boken",
    "vad": "kort bit",
-   "koad": 1798566709
+   "koad": 1798566709,
+   "start": 1798567130
   },
   {
    "text": "okänt jobb",
