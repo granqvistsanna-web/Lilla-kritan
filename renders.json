@@ -1,14 +1,6 @@
 {
- "at": 1798510879,
+ "at": 1798512011,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798508227,
-   "start": 1798508227,
-   "slut": 1798508319,
-   "kod": 0
-  },
   {
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-en.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/092-kritan-overraskar-med-farger/scener/rummet/rummet-pl.mp4",
    "vad": "render",
    "koad": 1798510877,
-   "start": 1798510877
+   "start": 1798510877,
+   "slut": 1798512011,
+   "kod": 2
   }
  ]
 }
