@@ -1,5 +1,5 @@
 {
- "at": 1798587556,
+ "at": 1798587564,
  "jobb": [
   {
    "text": "produktion/da2/hel.py",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/141-bussen-till-polen/prov/lagan.py",
    "vad": "render",
-   "koad": 1798586823
+   "koad": 1798586823,
+   "start": 1798587563
   },
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
