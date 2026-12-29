@@ -1,14 +1,6 @@
 {
- "at": 1798570527,
+ "at": 1798570835,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798564353,
-   "start": 1798564774,
-   "slut": 1798565923,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/065-varen-i-boken/scener/boken",
    "vad": "kort bit",
    "koad": 1798570522,
-   "start": 1798570522
+   "start": 1798570522,
+   "slut": 1798570835,
+   "kod": 0
   },
   {
    "text": "avsnitt/063-hosten-i-boken/scener/boken",
