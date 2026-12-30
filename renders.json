@@ -1,5 +1,5 @@
 {
- "at": 1798644153,
+ "at": 1798644154,
  "jobb": [
   {
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
@@ -124,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798644152
+   "koad": 1798644152,
+   "start": 1798644152
   }
  ]
 }
