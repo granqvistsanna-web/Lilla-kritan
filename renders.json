@@ -1,14 +1,6 @@
 {
- "at": 1798655088,
+ "at": 1798655149,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-sydpolen.sh",
-   "vad": "sätter ihop",
-   "koad": 1798636703,
-   "start": 1798636703,
-   "slut": 1798636821,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/abc-a-mix/intro/intro-a.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798654211,
-   "start": 1798655086
+   "start": 1798655086,
+   "slut": 1798655145,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
