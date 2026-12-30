@@ -26840,7 +26840,9 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-de.mp4",
   "status": "schemalagd",
   "name": "106 Mit dem Bus zum Nordpol (tyska)",
-  "approved": 1798506139645
+  "approved": 1798506139645,
+  "publish": "2027-02-20 09:00",
+  "youtube": "https://youtu.be/OJtJmaY9Q_I"
  },
  "078-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/078-de-1229-0208.mp4",
