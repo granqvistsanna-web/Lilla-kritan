@@ -26376,9 +26376,11 @@
   "duration": 21.2,
   "rendered": "2026-12-28 01:45 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/de/lammet-klar-2-tittut-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-2 stående: Kuckuck! Wo ist das Lamm? 🐑 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-23 12:00",
+  "youtube": "https://youtube.com/shorts/sTzBxDOTjss"
  },
  "JP-short-024-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-3-de-1228-0145.mp4",
