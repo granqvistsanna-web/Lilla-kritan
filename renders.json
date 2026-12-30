@@ -1,5 +1,5 @@
 {
- "at": 1798630220,
+ "at": 1798630234,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -120,6 +120,11 @@
    "start": 1798630216,
    "slut": 1798630216,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798630231
   }
  ]
 }
