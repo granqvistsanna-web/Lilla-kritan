@@ -24930,9 +24930,11 @@
   "duration": 41.1,
   "rendered": "2026-12-27 23:02 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/de/02-en-bla-och-en-rod-fagel-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 080-2 stående: Ein blauer und ein roter Vogel 🐦 (tyska)",
-  "approved": 1798264229557
+  "approved": 1798264229557,
+  "publish": "2027-02-08 12:00",
+  "youtube": "https://youtube.com/shorts/OHgnozaN41M"
  },
  "JP-short-080-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-2-pl-1227-2302.mp4",
