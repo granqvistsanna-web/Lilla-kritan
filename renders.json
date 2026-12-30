@@ -1,5 +1,5 @@
 {
- "at": 1798672622,
+ "at": 1798672809,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798660801,
    "start": 1798661646,
    "slut": 1798663964,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798661466,
-   "start": 1798662041,
-   "slut": 1798662622,
    "kod": 0
   },
   {
@@ -131,12 +123,19 @@
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
    "koad": 1798672048,
-   "start": 1798672622
+   "start": 1798672622,
+   "slut": 1798672808,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798672170
+  },
+  {
+   "text": "produktion/youtube/prenumerera/prenumerera.mp4",
+   "vad": "render",
+   "koad": 1798672809
   }
  ]
 }
