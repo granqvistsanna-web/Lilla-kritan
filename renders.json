@@ -1,5 +1,5 @@
 {
- "at": 1798620615,
+ "at": 1798620620,
  "jobb": [
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798620214
+   "koad": 1798620214,
+   "start": 1798620620
   },
   {
    "text": "bygg-sprak.sh",
