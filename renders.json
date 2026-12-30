@@ -1,14 +1,6 @@
 {
- "at": 1798673270,
+ "at": 1798673304,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/film/114-kaninens-dag-scen.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798662429,
-   "start": 1798665885,
-   "slut": 1798666925,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
    "koad": 1798672972,
-   "start": 1798673169
+   "start": 1798673169,
+   "slut": 1798673303,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
