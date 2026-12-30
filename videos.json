@@ -25777,8 +25777,9 @@
    }
   ],
   "rendered": "2026-12-27 22:25",
-  "status": "granska",
-  "name": "098 Traktorn drar loss vagnen: miniatyr, förslag"
+  "status": "klar",
+  "name": "098 Traktorn drar loss vagnen: miniatyr, förslag",
+  "approved": 1798631932196
  },
  "gissa-hemma-miniatyr": {
   "stills": [
@@ -25792,8 +25793,9 @@
    }
   ],
   "rendered": "2026-12-27 22:25",
-  "status": "granska",
-  "name": "Gissa ljudet hemma: miniatyr, förslag"
+  "status": "klar",
+  "name": "Gissa ljudet hemma: miniatyr, förslag",
+  "approved": 1798631932196
  },
  "ABC-d4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-d4-1229-1539.mp4",
