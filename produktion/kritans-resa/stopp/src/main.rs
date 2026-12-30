@@ -65,6 +65,8 @@ fn main() -> ExitCode {
     if let Some(i) = ["storken", "malade-huset", "visenten", "draken"].iter().position(|n| *n == val) { return kor(&kresa_stopp::polen_vag::Polen::new(i)); }
     if val == "vagen-in-polen" { return kor(&kresa_stopp::polen_vag::VagenInPolen::new()); }
     if val == "slut-polen" { let f = kresa_stopp::slut_polen::SlutPolen::new(); if let Ok(m) = std::env::var("TIDER") { f.skriv(&m); } return kor(&f); }
+    // 138, src/australien_vag.rs
+    if let Some(i) = ["koalan", "nabbdjuret", "kangurun"].iter().position(|n| *n == val) { return kor(&kresa_stopp::australien_vag::Australien::new(i)); }
     // 119, src/sydpolen_vag.rs
     if let Some(i) = ["albatrossen", "sjoelefanten", "spackhuggaren", "pingvinerna"].iter().position(|n| *n == val) { return kor(&kresa_stopp::sydpolen_vag::Sydpolen::new(i)); }
     if val == "vagen-in-sydpolen" { return kor(&kresa_stopp::sydpolen_vag::VagenInSydpolen::new()); }

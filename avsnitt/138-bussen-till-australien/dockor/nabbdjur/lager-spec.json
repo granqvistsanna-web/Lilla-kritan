@@ -1,0 +1,192 @@
+{
+ "ark": "dockark.png",
+ "bitar": {
+  "svans": [
+   0.7621052631578947,
+   0.7908834586466166
+  ],
+  "ben-bort": [
+   0.4347368421052632,
+   0.7753759398496242
+  ],
+  "kropp": [
+   0.30105263157894735,
+   0.3411654135338346
+  ],
+  "ben": [
+   0.17157894736842105,
+   0.7810150375939849
+  ],
+  "huvud": [
+   0.7726315789473684,
+   0.26221804511278196
+  ]
+ },
+ "delar": {
+  "svans": {
+   "bit": "svans",
+   "hojd": 130.8,
+   "fast": [
+    0.2305,
+    0.4205
+   ],
+   "plats": [
+    732.6,
+    508.6
+   ],
+   "vrid": -14
+  },
+  "ben-fram-bort": {
+   "bit": "ben-bort",
+   "hojd": 205.3,
+   "fast": [
+    0.4637,
+    0.2185
+   ],
+   "plats": [
+    342.9,
+    562.4
+   ]
+  },
+  "ben-bak-bort": {
+   "bit": "ben-bort",
+   "hojd": 205.3,
+   "fast": [
+    0.4637,
+    0.2185
+   ],
+   "plats": [
+    629.6,
+    560.2
+   ]
+  },
+  "kropp": {
+   "bit": "kropp",
+   "hojd": 368.0,
+   "fast": [
+    0.5085,
+    0.4919
+   ],
+   "plats": [
+    543.4,
+    452.6
+   ]
+  },
+  "ben-bak": {
+   "bit": "ben",
+   "hojd": 201.3,
+   "fast": [
+    0.6644,
+    0.1942
+   ],
+   "plats": [
+    729.3,
+    573.6
+   ]
+  },
+  "ben-fram": {
+   "bit": "ben",
+   "hojd": 201.3,
+   "fast": [
+    0.6644,
+    0.1942
+   ],
+   "plats": [
+    493.0,
+    587.0
+   ]
+  },
+  "huvud": {
+   "bit": "huvud",
+   "hojd": 312.7,
+   "fast": [
+    0.7487,
+    0.4713
+   ],
+   "plats": [
+    344.0,
+    431.4
+   ]
+  }
+ },
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "huvud"
+ ],
+ "sjalvkant": {
+  "svans": [
+   "kropp"
+  ],
+  "ben-fram-bort": [
+   "kropp"
+  ],
+  "ben-bak-bort": [
+   "kropp"
+  ],
+  "ben-bak": [
+   "kropp"
+  ],
+  "ben-fram": [
+   "kropp"
+  ],
+  "huvud": [
+   "kropp"
+  ],
+  "kropp": [
+   "huvud",
+   "ben-bak",
+   "ben-fram"
+  ]
+ },
+ "tona": {
+  "ben-bak": [
+   0,
+   0.14
+  ],
+  "ben-fram": [
+   0,
+   0.14
+  ]
+ },
+ "ansikte": {
+  "pa": "huvud",
+  "oga": [
+   [
+    0.617,
+    0.24,
+    0.038
+   ],
+   [
+    0.437,
+    0.187,
+    0.028
+   ]
+  ],
+  "kind": [
+   0.8,
+   0.52,
+   0.05
+  ]
+ },
+ "poser": [
+  {},
+  {
+   "huvud": 7,
+   "svans": 10,
+   "ben-fram": 12,
+   "ben-bak": -12,
+   "ben-fram-bort": -12,
+   "ben-bak-bort": 12
+  },
+  {
+   "huvud": -8,
+   "svans": -10,
+   "bl": 0
+  }
+ ]
+}

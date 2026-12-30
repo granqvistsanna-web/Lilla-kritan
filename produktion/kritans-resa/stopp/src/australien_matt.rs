@@ -1,0 +1,28 @@
+//! Måtten på Australiens bilder (138), skrivna av ../klipp-australien.py: ändra inte för hand.
+use crate::paris_matt::Bild;
+pub const EUKALYPTUS_1: Bild = ("australien-eukalyptus-1.png", 0.5344);
+pub const EUKALYPTUS_2: Bild = ("australien-eukalyptus-2.png", 0.4632);
+pub const EUKALYPTUS_FJARRAN: Bild = ("australien-eukalyptus-fjarran.png", 1.9800);
+pub const BUSKE: Bild = ("australien-buske.png", 2.1957);
+pub const GRAS_REMSA: Bild = ("australien-gras-remsa.png", 8.3300);
+pub const STAM: Bild = ("australien-stam.png", 0.2592);
+pub const STAM_LANG: Bild = ("australien-stam-lang.png", 0.1313);
+pub const GREN: Bild = ("australien-gren.png", 1.1768);
+pub const BLAD: Bild = ("australien-blad.png", 2.4600);
+pub const STRAND_START: Bild = ("australien-strand-start.png", 5.1136);
+pub const STRAND: Bild = ("australien-strand.png", 8.1818);
+pub const BACK: Bild = ("australien-back.png", 17.4377);
+pub const VASS: Bild = ("australien-vass.png", 2.5545);
+pub const STENAR: Bild = ("australien-stenar.png", 2.0385);
+pub const GRAS_HOGT: Bild = ("australien-gras-hogt.png", 1.8412);
+pub const GRAS_GUL_REMSA: Bild = ("australien-gras-gul-remsa.png", 7.2308);
+pub const TORR_BUSKE: Bild = ("australien-torr-buske.png", 2.4385);
+pub const RODA_STENAR: Bild = ("australien-roda-stenar.png", 3.3529);
+pub const KOALA_MUN: [f64; 2] = [354.5, 407.0];
+pub const KOALA_STAM_V: [f64; 2] = [125.0, 512.0];
+pub const KOALA_STAM_H: [f64; 2] = [260.0, 512.0];
+pub const NABBDJUR_FOT: [f64; 2] = [514.2, 741.6];
+pub const NABBDJUR_NABB: [f64; 2] = [43.8, 540.0];
+pub const KANGURU_FOT: [f64; 2] = [270.2, 935.8];
+pub const KANGURU_UNGOGA: [f64; 2] = [106.4, 587.4];
+pub const KANGURU_PUNGKANT: [f64; 2] = [140.2, 658.9];

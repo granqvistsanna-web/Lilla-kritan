@@ -1,0 +1,91 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "arm-bort",
+  "ben-bort",
+  "ora-bort",
+  "kropp",
+  "ben",
+  "huvud",
+  "arm"
+ ],
+ "kopplad": {
+  "ora-bort": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "arm-bort": {
+   "fil": "cut/koala-arm-bort.png",
+   "vridpunkt": [
+    429.5,
+    447.5
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/koala-ben-bort.png",
+   "vridpunkt": [
+    332.0,
+    696.5
+   ]
+  },
+  "ora-bort": {
+   "fil": "cut/koala-ora-bort.png",
+   "vridpunkt": [
+    654.5,
+    288.5
+   ]
+  },
+  "kropp": {
+   "fil": "cut/koala-kropp.png",
+   "vridpunkt": [
+    564.5,
+    957.5
+   ]
+  },
+  "ben": {
+   "fil": "cut/koala-ben.png",
+   "vridpunkt": [
+    452.0,
+    804.5
+   ]
+  },
+  "huvud": {
+   "fil": "cut/koala-huvud.png",
+   "vridpunkt": [
+    539.0,
+    444.5
+   ]
+  },
+  "arm": {
+   "fil": "cut/koala-arm.png",
+   "vridpunkt": [
+    497.0,
+    557.0
+   ]
+  }
+ },
+ "oga": [
+  [
+   465,
+   289,
+   24
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   506,
+   352,
+   31
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

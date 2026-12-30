@@ -1,0 +1,15 @@
+stoppet före: djurets högerkant i fönstret vid start -409 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1269 (ska vara < 0)
+rendering 972 frames
+frames 98/972 (10%) 10.8s
+frames 195/972 (20%) 13.1s
+frames 292/972 (30%) 20.5s
+frames 389/972 (40%) 29.1s
+frames 486/972 (50%) 41.0s
+frames 584/972 (60%) 53.8s
+frames 681/972 (70%) 65.1s
+frames 778/972 (80%) 79.5s
+frames 875/972 (90%) 93.7s
+frames 972/972 (100%) 103.9s
+wrote film/australien-nabbdjuret-snabb.mp4 in 112.0s
+film/australien-nabbdjuret-snabb.mp4 frames 0..972 (0.00s..32.40s) 960x540 in 112.0s

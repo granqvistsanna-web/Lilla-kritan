@@ -12,7 +12,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 - **Det heter *pung*** (45), och raden förklarar det: *"Det är en varm ficka!"*.
 - **Näbbdjuret lurar oss** (18, 19): *"Är det en anka?"* i stället för *"Vem är det där?"*. Det är enda stoppet där frågan byts.
 - **Koalan får *"Sov gott"*** i stället för *"Hej då"* (10), för den har somnat.
-- **Bussen är framme vid Operahuset**, samma hus som i stopp 2 och i introts ikon. Vägen går tillbaka till hamnen i återblicken.
+- **Bussen är framme vid den rosa sjön**, samma sjö som i stopp 2 och i introts ikon. Vägen går tillbaka dit i återblicken. (Ersätter Operahuset, Sanna 30/12.)
 - **Den stora röda klippan är inte med.** Den är en helig plats.
 - **Kängurun gör tre lugna hopp, ett skutt till på raden om benen (42)** och står sedan helt still, så att blicken går till magen.
 
@@ -21,11 +21,11 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | inte börjat | |
+| 2 · Lager, djur och saker | ⏳ 30/12: lagren och djurens förlagor (två av varje) gjorda i Flow, 0 krediter, ✅ **godkända av Sanna 30/12** (*"Yes, approve both"*): B för alla tre djuren, och platserna. **Dockorna är byggda 30/12** (`dockor/bygg.py`, prov `dockor/riggtest.mp4` och `poser.jpg`), väntar på Sannas ja. Näbbdjuret har två ögon (Sanna 30/12: *"platypus might need 2 eyes"*), det bortre lite mindre. I filmen: koalans `arm-bort` och `ben-bort` ritas bakom stammen, siluetterna följer `kopplad`, och ungen klipps vid `pungkant` och åker 170 px upp ur pungen. **Operahuset byts ut (Sanna 30/12:** *"Replace the Opera House in 138 with another Australian stop"*), för det kan kräva tillstånd. Sanna valde **den rosa sjön** 30/12. Sju rader är nya (12–16, 50 och 56) och inte godkända eller inspelade än. Den gamla rösten för dem i `assets/ljud/roster/bussen-till-australien/` ska bytas. Kokoskakorna säljs i en kiosk av kafékvinnan från 126 (regeln från 28/12), inte från ett fönster som i *Vägen in* | `prov/djur.jpg`, `prov/platser.jpg`, `lager/prompter.py`, `lager/klipp.py`, `prov/platser.py` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | **inspelad, delad och kontrollerad av maskin 28/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till 27. Lyssna på 52 *Kängurun.* (maskinen hör "Schengren"). Ingen människa har lyssnat än | `rost-*.txt`, `assets/ljud/roster/bussen-till-australien/` |
-| 5 · Ljud | inte börjat | |
-| 6 · Förhandsvisning | inte börjat | |
+| 5 · Ljud | ⏳ stopp 1, 3 och 4 mixade med Malin och effekter i provet 30/12. Melodi: `varm/` (Claudes förslag), inte vald av Sanna | `nalle-flow/ljud/bygg-australien.py` |
+| 6 · Förhandsvisning | ⏳ 30/12: koalan, näbbdjuret och kängurun byggda i fframes (`stopp/src/australien.rs`, program d). Provet väntar på Sanna. Kvar att rendera om: koalan (stammen döljer den redan när bussen rullar in, ändrat i koden) | `nalle-flow/film/australien-prov.mp4`, `rendera-australien.sh` |
 
 ## Kort
 
@@ -36,7 +36,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | **Miniatyr** | kängurun stor med ungen i pungen, nallen i bussfönstret, *Australien* i märket (långt ord, prova bredden) |
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på vägen) och bussen (fönsterbilden, även fikapausen) |
-| **Stoppen (4)** | koalan, Operahuset, näbbdjuret, kängurun |
+| **Stoppen (4)** | koalan, den rosa sjön, näbbdjuret, kängurun |
 | **Fikapausens saker (3)** | kokoskakan (landets fika), den gula blomman (vad som växer), hålet vid vattnet (var djuren är) |
 | **Stora ögonblicket** | något rör sig på kängurumammans mage, och en unge tittar upp ur pungen |
 | **Kärna** | Det finns många sätt att bo och sova: i ett träd, i ett hål och i en varm ficka |
@@ -46,7 +46,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
 | **Längd** | ca 4:46 med prenumerera-kortet, skattad mot 136 (se Delarna) |
 
-**Det som skiljer den från de andra:** tre landskap i samma film. Först ljus eukalyptusskog, sedan den blå hamnen, och efter fikapausen röd jord med torrt, gult gräs. Bytet till röd jord sker medan rullgardinen är nere, så att inget landskap behöver tona om i bild.
+**Det som skiljer den från de andra:** tre landskap i samma film. Först ljus eukalyptusskog, sedan den rosa sjön, och efter fikapausen röd jord med torrt, gult gräs. Bytet till röd jord sker medan rullgardinen är nere, så att inget landskap behöver tona om i bild.
 
 ## Avsteg från `format/regler.md` och receptet
 
@@ -61,7 +61,7 @@ Skattade mot 136 ur stavelserna. Räknas om när scenerna byggs.
 | Intro | 0:00 | 10 s |
 | Vägen in | 0:10 | 18 s |
 | Stopp 1, koalan | 0:28 | 30 s |
-| Stopp 2, Operahuset | 0:58 | 30 s |
+| Stopp 2, den rosa sjön | 0:58 | 30 s |
 | Stopp 3, näbbdjuret | 1:28 | 30 s |
 | Fikapausen | 1:58 | 75 s |
 | Stopp 4, kängurun | 3:13 | 44 s |
@@ -74,20 +74,20 @@ Skattade mot 136 ur stavelserna. Räknas om när scenerna byggs.
 
 ### Intro ⚓, 10 s
 
-Planeten, bussen landar, kritan ritar vägen till Australien, **Operahuset** poppar på ta-da:t med brickan *Australien*. Kritövergången i tegelrött. Ingen röst.
+Planeten, bussen landar, kritan ritar vägen till Australien, **den rosa sjön** poppar på ta-da:t med brickan *Australien*. Kritövergången i tegelrött. Ingen röst.
 
 ### Vägen in ⚓, `rost-1`
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| utsidan, helbild: en väg genom ljus eukalyptusskog med släta, gråvita stammar, den blå hamnen långt bort. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2` |
+| utsidan, helbild: en väg genom ljus eukalyptusskog med släta, gråvita stammar, låga kullar långt bort. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2` |
 | vägen syns helt | 01 *Titta! Bussen har kommit till Australien.* |  |
 | samma bild | 01b *Australien är ett stort land, långt, långt bort!* |  |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Australien?* | svagt swoosh |
 | bussen startar. I ett fönster vid vägen står ett fat med kokoskakor, och gula blommor hänger vid vägkanten | 04 *Nu åker vi!* | `leksakstut-2` |
 
-Inga djur syns här, och Operahusets tak är dolt bakom träden. Fikasakerna glider förbi utan namn.
+Inga djur syns här, och ingenting rosa. Fikasakerna glider förbi utan namn.
 
 ### Stopp 1, koalan, `rost-2`
 
@@ -100,24 +100,24 @@ Inga djur syns här, och Operahusets tak är dolt bakom träden. Fikasakerna gli
 | klipp: halvbild. **Koalan tuggar på ett blad, långsammare och långsammare.** Ögonen faller ihop i pausen mitt i raden, före ordet *somnar* | 1,2 s in: 07 *Koalan äter ett blad … och somnar.* | mums, sedan `nalle-fniss-4` (−2,7) |
 | klipp: närbild på koalan, som sover med kinden mot stammen | 08 *Koalan sover nästan hela dagen.* | `nalle-ooo-2` (−16,3) |
 | klipp: helbild. Koalan sover vidare, nallen ler | 10 *Sov gott, koalan!* | `nalle-hejda-1` (−6,3) |
-| tut, skogen glider och hamnen öppnar sig | 11 *Vi åker vidare!* | `leksakstut-2` |
+| tut, skogen glider och tätnar | 11 *Vi åker vidare!* | `leksakstut-2` |
 
 Koalan håller i stammen med alla fyra tassarna hela tiden. Bladet är kvar i munnen när den somnar.
 
-### Stopp 2, Operahuset, `rost-2`
+### Stopp 2, den rosa sjön, `rost-2`
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: blått vatten bakom träden. **En vit, böjd spets sticker upp över trädtopparna.** Bussen bromsar | – | vatten, lågt |
-| klipp: detalj på spetsen mot himlen | 12 *Hm … en vit spets vid vattnet! Vad är det där?* |  |
-| gisspaus 3 s: bussen rullar sakta, träden tar slut och hela huset syns | – | bussen, lågt |
-| huset poppar | 13 *Ett hus vid vattnet!* | `pop`, `nalle-wow-1` (−15,9) |
-| samma bild | 14 *Det heter Operahuset.* |  |
-| klipp till utsidan, helbild: huset på sin udde, bussen liten nedanför. **En solglimt glider över taket, från spets till spets** | 0,6 s in: 15 *Taket ser ut som stora segel!* | ett svagt pling, `nalle-ooo-2` (−16,3) efter raden |
-| klipp: helbild i bussen. Huset glider bort åt vänster | 16 *Hej då, Operahuset!* | `nalle-hejda-2` (−5,2) |
-| tut, hamnen glider och en bäck börjar | 17 *Bussen rullar igen!* | `leksakstut-2` |
+| helbild: skogen tätnar. **Något rosa lyser mellan stammarna.** Bussen bromsar | – | vatten, lågt |
+| klipp: detalj på det rosa mellan två stammar | 12 *Hm … något rosa bakom träden! Vad är det där?* |  |
+| gisspaus 3 s: bussen rullar sakta, träden tar slut och hela sjön syns | – | bussen, lågt |
+| sjön poppar | 13 *En rosa sjö!* | `pop`, `nalle-wow-1` (−15,9) |
+| samma bild | 14 *Den är rosa på riktigt.* |  |
+| klipp till utsidan, helbild: den stora sjön med vit saltstrand, bussen liten vid stranden. **En solglimt glider över vattnet** | 0,6 s in: 15 *Rosa som jordgubbsglass!* | ett svagt pling, `nalle-ooo-2` (−16,3) efter raden |
+| klipp: helbild i bussen. Sjön glider bort åt vänster | 16 *Hej då, rosa sjön!* | `nalle-hejda-2` (−5,2) |
+| tut, sjön tar slut och en bäck börjar | 17 *Bussen rullar igen!* | `leksakstut-2` |
 
-Huset står på en fast udde av sten, aldrig i vattnet. Inga riktiga segelbåtar i bilden, för då blir raden om seglen oklar.
+Vattnet är rosa hela tiden, även mellan stammarna, och stranden är vit av salt. Inga fåglar och ingen glass i bild. Sjön och bäcken möts aldrig: det är skog emellan.
 
 ### Stopp 3, näbbdjuret, `rost-4`
 
@@ -179,17 +179,17 @@ Ungen ligger bakom pungens framkant i alla lägen och går aldrig igenom den. Ka
 
 Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 2,15 s mellan orden.
 
-48 *Oj, vad mycket vi har sett!* · 49 *Koalan.* · 50 *Operahuset.* · 51 *Näbbdjuret.* · 52 *Kängurun.* · 53 *Kakan.* · 54 *Blomman.* · 55 *Och hålet.*
+48 *Oj, vad mycket vi har sett!* · 49 *Koalan.* · 50 *Den rosa sjön.* · 51 *Näbbdjuret.* · 52 *Kängurun.* · 53 *Kakan.* · 54 *Blomman.* · 55 *Och hålet.*
 
 ### Framme och hej då ⚓, `rost-5`
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| bussen stannar med **Operahuset** bakom, samma hus som i introt | 56 *Nu är bussen framme, vid Operahuset!* | `pschhh` |
+| bussen stannar med **den rosa sjön** bakom, samma sjö som i introt | 56 *Nu är bussen framme, vid den rosa sjön!* | `pschhh` |
 | bussen tutar tillbaka | 57 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler | 58 *Åh, vilken fin resa!* | `nalle-nojd-2` |
 |  | 59 *Då säger vi hej då.* |  |
-| klipp: helbild. Koalan i sitt träd öppnar ett öga, näbbdjuret vid strandkanten vickar på näbben, kängurun nickar och ungen tittar upp. Operahuset bakom | 60 *Hej då, Australien!* | ett litet pip, lågt |
+| klipp: helbild. Koalan i sitt träd öppnar ett öga, näbbdjuret vid strandkanten vickar på näbben, kängurun nickar och ungen tittar upp. Sjön bakom | 60 *Hej då, Australien!* | ett litet pip, lågt |
 | klipp: närbild på nallen, som vinkar | 61 *Och hej då, nallen! Vi ses!* | `nalle-hejda-2` (−5,2) |
 | kritirisen, prenumerera-kortet för resorna | – | `resa-jingel-f`, hela vägen ut |
 
@@ -197,7 +197,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-australien/`. 61 rader, ca 1900 tecken med taggarna, och ungefär 87 s tal.
 
-Lyssna särskilt på *Australien*, *koala* (betoning på *a*), *Operahuset*, *näbbdjur* och *känguru*. Raderna 20 och 21 ska låta som en mening.
+Lyssna särskilt på *Australien*, *koala* (betoning på *a*), *den rosa sjön*, *näbbdjur* och *känguru*. Raderna 20 och 21 ska låta som en mening.
 
 ## De sanna sakerna
 
@@ -206,7 +206,7 @@ Kollade 2026-12-27 mot sökträffar på webben, om inget annat står. Sidorna ä
 | Rad | Påstående | Källa |
 |---|---|---|
 | 08 | koalan sover nästan hela dagen | [Tourism Australia](https://www.australia.com/en-nz/things-to-do/wildlife/facts-about-koalas.html): 18–22 timmar om dygnet. Talen varierar mellan källor |
-| 14, 15 | Operahuset har ett tak som ser ut som segel | [Sydney Opera House](https://sydneyoperahouse.com/our-story/the-spherical-solution): takets skal kallas ofta segel. Raden säger bara att det *ser ut som* segel |
+| 13, 14 | det finns rosa sjöar i Australien | [Wikipedia, Pink lake](https://www.wikipedia.com/wiki/Pink_lake) och [National Geographic](https://www.nationalgeographic.com/environment/article/western-australia-pink-lakes-travel), sökträffar 30/12. Färgen kommer av pyttesmå, saltälskande organismer. Forskarna är oense om vilken som gör mest, så raden förklarar inte varför. Flera av sjöarna har bleknat efter mycket regn |
 | 20, 21 | näbbdjuret har näbb och päls | [Wikipedia](https://www.Wikipedia.org/wiki/Platypus) |
 | 31 | kakan (lamington) är en australisk kaka med choklad och kokos | [Wikipedia](https://wikipedia.com/wiki/Lamington) |
 | 33, 34 | akacian har stora, luddiga, gula blommor. Den är landets blomma | [Australiens regering](https://pmc.gov.au/government/australian-national-symbols/australian-floral-emblem) |
@@ -216,7 +216,7 @@ Kollade 2026-12-27 mot sökträffar på webben, om inget annat står. Sidorna ä
 ## Att göra
 
 1. ~~Sannas ja till manuset.~~ Klart 27/12.
-2. **Bilder:** Dockor: koalan, näbbdjuret och kängurun i profil, och ungen som egen bit bakom pungens kant. Lager: eukalyptusträd, hamnen, Operahuset i ett lager, bäcken med strandkanter, röd mark, torrt gräs, den gula blomman och hålet. Prompterna skrivs i en `bildlista.md`, när 134–137 är ur kön.
+2. **Bilder:** Dockor: koalan, näbbdjuret och kängurun i profil, och ungen som egen bit bakom pungens kant. Lager: eukalyptusträd, den rosa sjön, bäcken med strandkanter, röd mark, torrt gräs, den gula blomman och hålet. Prompterna skrivs i en `bildlista.md`, när 134–137 är ur kön.
 3. **Bygget:** en ny bildvariant `d`, efter 134–137.
 4. ~~**Röst:** kräver Sannas ja till krediterna.~~ Klart 28/12.
 

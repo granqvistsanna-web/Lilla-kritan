@@ -1,0 +1,97 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-bort",
+  "kropp",
+  "unge",
+  "pung",
+  "ben",
+  "arm",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/kanguru-svans.png",
+   "vridpunkt": [
+    410.6,
+    755.1
+   ]
+  },
+  "ben-bort": {
+   "fil": "cut/kanguru-ben-bort.png",
+   "vridpunkt": [
+    272.8,
+    686.2
+   ]
+  },
+  "kropp": {
+   "fil": "cut/kanguru-kropp.png",
+   "vridpunkt": [
+    330.0,
+    670.6
+   ]
+  },
+  "unge": {
+   "fil": "cut/kanguru-unge.png",
+   "vridpunkt": [
+    102.5,
+    626.4
+   ]
+  },
+  "pung": {
+   "fil": "cut/kanguru-pung.png",
+   "vridpunkt": [
+    146.7,
+    707.0
+   ]
+  },
+  "ben": {
+   "fil": "cut/kanguru-ben.png",
+   "vridpunkt": [
+    330.0,
+    712.2
+   ]
+  },
+  "arm": {
+   "fil": "cut/kanguru-arm.png",
+   "vridpunkt": [
+    261.1,
+    469.1
+   ]
+  },
+  "huvud": {
+   "fil": "cut/kanguru-huvud.png",
+   "vridpunkt": [
+    233.8,
+    359.9
+   ]
+  }
+ },
+ "oga": [
+  [
+   192,
+   310,
+   14
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   221,
+   350,
+   13
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

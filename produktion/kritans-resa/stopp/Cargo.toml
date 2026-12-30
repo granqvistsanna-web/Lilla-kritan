@@ -26,6 +26,7 @@ dynamic-linking = ["dep:fframes-dylib"]
 # och macOS startar inte program över ca 2,0 GB (27/12). Bygg alltid med ../bygg-resor.sh, se README.
 b = []
 c = []   # 134–137, bildmappen media-c
+d = []   # 138, bildmappen media-d
 
 [[bin]]
 name = "kresa-stopp"
@@ -40,6 +41,11 @@ required-features = ["b"]
 name = "kresa-stopp-c"
 path = "src/main.rs"
 required-features = ["c"]
+
+[[bin]]
+name = "kresa-stopp-d"
+path = "src/main.rs"
+required-features = ["d"]
 
 
 [patch.crates-io]

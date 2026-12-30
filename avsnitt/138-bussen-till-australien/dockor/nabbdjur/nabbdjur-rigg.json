@@ -1,0 +1,94 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-fram-bort",
+  "ben-bak-bort",
+  "kropp",
+  "ben-bak",
+  "ben-fram",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/nabbdjur-svans.png",
+   "vridpunkt": [
+    732.6,
+    508.6
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/nabbdjur-ben-fram-bort.png",
+   "vridpunkt": [
+    342.9,
+    562.4
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/nabbdjur-ben-bak-bort.png",
+   "vridpunkt": [
+    629.6,
+    560.2
+   ]
+  },
+  "kropp": {
+   "fil": "cut/nabbdjur-kropp.png",
+   "vridpunkt": [
+    543.4,
+    452.6
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/nabbdjur-ben-bak.png",
+   "vridpunkt": [
+    729.3,
+    573.6
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/nabbdjur-ben-fram.png",
+   "vridpunkt": [
+    493.0,
+    587.0
+   ]
+  },
+  "huvud": {
+   "fil": "cut/nabbdjur-huvud.png",
+   "vridpunkt": [
+    344.0,
+    431.4
+   ]
+  }
+ },
+ "oga": [
+  [
+   289,
+   359,
+   16
+  ],
+  [
+   214,
+   342,
+   12
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   365,
+   446,
+   21
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

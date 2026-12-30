@@ -246,7 +246,7 @@ impl StoppFilm {
         }
     }
     /// kroppen skakar kring fötterna, men benen står kvar lodrätt på samma ställe
-    fn pl_ben_kvar(&self, p: &mut Pose) { for d in ["ben-fram", "ben-fram-bort", "ben-bak", "ben-bak-bort"] { let c = [self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])]; let g = pa(vrid(-p.hel, p.kring), c[0], c[1]); p.v.push((d, -p.hel)); p.glid.push((d, [g[0] - c[0], g[1] - c[1]])); } }
+    pub(crate) fn pl_ben_kvar(&self, p: &mut Pose) { for d in ["ben-fram", "ben-fram-bort", "ben-bak", "ben-bak-bort"] { let c = [self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])]; let g = pa(vrid(-p.hel, p.kring), c[0], c[1]); p.v.push((d, -p.hel)); p.glid.push((d, [g[0] - c[0], g[1] - c[1]])); } }
     /// riggens punkt i bildens px (helbild), utan delarnas egna vridningar
     pub(crate) fn pl_px(&self, djur: Djur, t: f64, p: [f64; 2]) -> [f64; 2] {
         let (q, rs, _) = self.pl_lage(djur, t); if matches!(djur, Hus | Drake) { return Prov::i_bild([q[0] - self.s(t) + p[0], p[1]]); }
