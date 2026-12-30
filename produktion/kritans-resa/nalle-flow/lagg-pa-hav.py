@@ -22,9 +22,9 @@ if __name__!='H': import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vä
 def letar(a,b):
     """åt vänster, mot oss, åt höger. Inget av Flow-klippen tittar åt vänster (alla vänder sig mot rutan till höger), så där lutar hela nallen sig åt vänster"""
     LUT[:]=[(a-.3,a+1.75,-7,None)]; return L.tidkarta('buss-1',(a,0),(a+1.75,0),(b,(b-a-1.75)*24))
-def vagen_in():
+def vagen_in(ut='vagen-in-havet'):
     v=VILA; d=L.DELAR['vagen_in']; l=np.loadtxt('plattor/lage-vagen-in.txt'); u=lambda t:max(t-v,4.85) if t>4.85 else t      # samma buss och kamera, åkningen in v s senare
-    np.savetxt('plattor/lage-vagen-in-havet.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f')
+    np.savetxt(f'plattor/lage-{ut}.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f')
     return {**d,'film':'lager/vagen-in-havet','ute':d['ute']+v,'glid':tuple(x+v for x in d['glid']),'kam':lambda t:d['kam'](t-v),
       'klipp':[(0,titta('buss-3',0,2.4,3.7,4.7+v,4.4),'klipp'),(6.5+v,L.vinka_klart(6.5+v),'mjuk'),(9.75+v,lugn(9.75+v),'mjuk'),(12.3+v,bortat(12.3+v),'mjuk')],'glad':[(a+v,b+v) for a,b in d['glad']],'blink':[1.2,3.6,6.9+v,11.6+v]}
 def fikan():

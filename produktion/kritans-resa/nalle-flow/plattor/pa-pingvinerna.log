@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
+rendering 1261 frames
+stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 127/1261 (10%) 4.4s
+frames 253/1261 (20%) 8.0s
+frames 379/1261 (30%) 9.7s
+frames 505/1261 (40%) 11.4s
+frames 631/1261 (50%) 12.8s
+frames 757/1261 (60%) 14.1s
+frames 883/1261 (70%) 15.7s
+frames 1009/1261 (80%) 17.3s
+frames 1135/1261 (90%) 18.7s
+frames 1261/1261 (100%) 20.6s
+wrote film/sydpolen-pingvinerna-snabb.mp4 in 21.9s
+film/sydpolen-pingvinerna-snabb.mp4 frames 0..1261 (0.00s..42.03s) 960x540 in 21.9s

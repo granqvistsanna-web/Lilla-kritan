@@ -1,0 +1,21 @@
+rendering 513 frames
+stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'boil-sak' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 52/513 (10%) 4.0s
+frames 103/513 (20%) 4.7s
+frames 154/513 (30%) 4.9s
+frames 206/513 (40%) 5.4s
+frames 257/513 (50%) 6.7s
+frames 308/513 (60%) 7.7s
+frames 360/513 (70%) 10.4s
+frames 411/513 (80%) 13.0s
+frames 462/513 (90%) 16.1s
+frames 513/513 (100%) 19.3s
+wrote film/polen-vagen-in-polen-snabb.mp4 in 21.1s
+film/polen-vagen-in-polen-snabb.mp4 frames 0..513 (0.00s..17.10s) 960x540 in 21.1s

@@ -13,7 +13,7 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 | 7 | Lager | istappar under ett isblocks kant | ny, samma bild som nr 13 | ☑ |
 | 8 | Djur | **albatrossen** i profil, med infälld vinge och två utfällda | ny docka, prompt nedan | ☑ |
 | 9 | Djur | **sjöelefanten** i profil, på magen | ny docka, prompt nedan. Riggas som sälen (`assets/rekvisita/sal-gra/bygg.py`), som också saknar ben | ☑ |
-| 10 | Djur | **späckhuggaren**, upprätt i vattnet | ny docka, prompt nedan. Ryggfenan är en egen bit, för den syns ensam först | ☑ |
+| 10 | Djur | **späckhuggaren**, upprätt i vattnet | ny docka i ett stycke 2026-12-30, prompt i [`rekvisita/spackhuggare.md`](../../rekvisita/spackhuggare.md) | ☑ |
 | 11 | Djur | **pingvinen** i tre storlekar | bilden finns, men behöver bli docka, prompt nedan | ☑ |
 | 12 | Liten kopia | djuren i återblicken och på gruppbilden (`…liten`) | görs ur dockorna | ☐ |
 | 13 | Fikapausen | istappen som hänger från en snökant, med två små bredvid | ny, och kontur med `verktyg/kontur.py`. Droppen ritas i kod. ✅ gjord 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/`, [`fika-prov.jpg`](fika-prov.jpg) | ☑ |

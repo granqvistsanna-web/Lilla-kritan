@@ -1,5 +1,5 @@
 {
- "storlek": 1024,
+ "storlek": 1536,
  "skugga": [
   7,
   3,
@@ -7,56 +7,40 @@
   0.35
  ],
  "lager": [
-  "ryggfena",
-  "fena-1",
+  "fena-bort",
   "body",
-  "fena-2",
-  "huvud"
+  "fena"
  ],
  "kopplad": {},
- "ansikte_pa": "huvud",
+ "ansikte_pa": "body",
  "delar": {
-  "ryggfena": {
-   "fil": "cut/spackhuggare-ryggfena.png",
+  "fena-bort": {
+   "fil": "cut/spackhuggare-fena-bort.png",
    "vridpunkt": [
-    668,
-    640
-   ]
-  },
-  "fena-1": {
-   "fil": "cut/spackhuggare-fena-1.png",
-   "vridpunkt": [
-    388,
-    600
+    560,
+    880
    ]
   },
   "body": {
    "fil": "cut/spackhuggare-body.png",
    "vridpunkt": [
-    540,
-    1000
+    768,
+    768
    ]
   },
-  "fena-2": {
-   "fil": "cut/spackhuggare-fena-2.png",
+  "fena": {
+   "fil": "cut/spackhuggare-fena.png",
    "vridpunkt": [
-    545,
-    600
-   ]
-  },
-  "huvud": {
-   "fil": "cut/spackhuggare-huvud.png",
-   "vridpunkt": [
-    560,
-    475
+    655,
+    842
    ]
   }
  },
  "oga": [
   [
-   446,
-   334,
-   14
+   315,
+   783,
+   23
   ]
  ],
  "oga_hojd": 1.2,

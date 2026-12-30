@@ -50,10 +50,15 @@ pub mod tokyo_vag;
 pub mod slut_tokyo;
 pub mod london;
 pub mod polen;
+pub mod sydpolen;
 pub mod polen_matt;
+pub mod sydpolen_matt;
 pub mod polen_rader;
+pub mod sydpolen_rader;
 pub mod polen_vag;
+pub mod sydpolen_vag;
 pub mod slut_polen;
+pub mod slut_sydpolen;
 pub mod london_matt;
 pub mod london_rader;
 pub mod london_vag;
@@ -162,6 +167,8 @@ pub enum Handling {
     London(london::Djur),
     /// 141: storken, det målade huset, visenten eller draken (src/polen.rs)
     Polen(polen::Djur),
+    /// 119: albatrossen, sjöelefanten, späckhuggaren eller pingvinerna (src/sydpolen.rs)
+    Sydpolen(sydpolen::Djur),
     /// 136: domherren, skeppet, rådjuret eller hoppbacken (src/oslo.rs)
     Oslo(oslo::Djur),
     /// 135: svalan, fontänen, hägern eller Colosseum (src/rom.rs)
@@ -416,6 +423,7 @@ impl StoppFilm {
         let t = if let Handling::Tokyo(d) = stopp.handling { tokyo::tider(d, &stopp) } else { t };
         let t = if let Handling::London(d) = stopp.handling { london::tider(d, &stopp) } else { t };
         let t = if let Handling::Polen(d) = stopp.handling { polen::tider(d, &stopp) } else { t };
+        let t = if let Handling::Sydpolen(d) = stopp.handling { sydpolen::tider(d, &stopp) } else { t };
         let t = if let Handling::Oslo(d) = stopp.handling { oslo::tider(d, &stopp) } else { t };
         let t = if let Handling::Rom(d) = stopp.handling { rom::tider(d, &stopp) } else { t };
         let t = if let Handling::Kapstaden(d) = stopp.handling { kapstaden::tider(d, &stopp) } else { t };
@@ -437,6 +445,7 @@ impl StoppFilm {
         if let Handling::Tokyo(_) = stopp.handling { prov.land = tokyo::TOKYO; prov.bg_fas = tokyo::BG_FAS; }
         if let Handling::London(_) = stopp.handling { prov.land = london::LONDON; prov.bg_fas = london::BG_FAS; }
         if let Handling::Polen(_) = stopp.handling { prov.land = polen::POLEN; prov.bg_fas = polen::BG_FAS; }
+        if let Handling::Sydpolen(_) = stopp.handling { prov.land = sydpolen::SYDPOLEN; prov.bg_fas = sydpolen::BG_FAS; }
         if let Handling::Oslo(_) = stopp.handling { prov.land = oslo::OSLO; prov.bg_fas = oslo::BG_FAS; }
         if let Handling::Rom(_) = stopp.handling { prov.land = rom::ROM; prov.bg_fas = rom::BG_FAS; }
         if let Handling::Kapstaden(_) = stopp.handling { prov.land = kapstaden::KAPSTADEN; prov.bg_fas = kapstaden::BG_FAS; }
@@ -549,6 +558,7 @@ impl StoppFilm {
             Handling::Tokyo(_) => {}   // src/tokyo.rs
             Handling::London(_) => {}   // src/london.rs
             Handling::Polen(_) => {}   // src/polen.rs
+            Handling::Sydpolen(_) => {}   // src/sydpolen.rs
             Handling::Oslo(_) => {}   // src/oslo.rs
             Handling::Rom(_) => {}   // src/rom.rs
             Handling::Kapstaden(_) => {}   // src/kapstaden.rs
@@ -721,6 +731,7 @@ impl StoppFilm {
         if let Handling::Tokyo(d) = self.stopp.handling { return self.to_landskap(d, t, s, ctx); }
         if let Handling::London(d) = self.stopp.handling { return self.lo_landskap(d, t, s, ctx); }
         if let Handling::Polen(d) = self.stopp.handling { return self.pl_landskap(d, t, s, ctx); }
+        if let Handling::Sydpolen(d) = self.stopp.handling { return self.sy_landskap(d, t, s, ctx); }
         if let Handling::Oslo(d) = self.stopp.handling { return self.os_landskap(d, t, s, ctx); }
         if let Handling::Rom(d) = self.stopp.handling { return self.ro_landskap(d, t, s, ctx); }
         if let Handling::Kapstaden(d) = self.stopp.handling { return self.ka_landskap(d, t, s, ctx); }
@@ -761,6 +772,7 @@ impl StoppFilm {
         if let Handling::Tokyo(d) = self.stopp.handling { return self.to_px(d, t, p); }
         if let Handling::London(d) = self.stopp.handling { return self.lo_px(d, t, p); }
         if let Handling::Polen(d) = self.stopp.handling { return self.pl_px(d, t, p); }
+        if let Handling::Sydpolen(d) = self.stopp.handling { return self.sy_px(d, t, p); }
         if let Handling::Oslo(d) = self.stopp.handling { return self.os_px(d, t, p); }
         if let Handling::Rom(d) = self.stopp.handling { return self.ro_px(d, t, p); }
         if let Handling::Kapstaden(d) = self.stopp.handling { return self.ka_px(d, t, p); }
@@ -810,6 +822,7 @@ impl StoppFilm {
         let (c, z) = if let Handling::Tokyo(d) = self.stopp.handling { self.to_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::London(d) = self.stopp.handling { self.lo_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Polen(d) = self.stopp.handling { self.pl_kamera(d, t) } else { (c, z) };
+        let (c, z) = if let Handling::Sydpolen(d) = self.stopp.handling { self.sy_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Oslo(d) = self.stopp.handling { self.os_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Rom(d) = self.stopp.handling { self.ro_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Kapstaden(d) = self.stopp.handling { self.ka_kamera(d, t) } else { (c, z) };
@@ -952,6 +965,7 @@ impl Video for StoppFilm {
         if let Handling::Tokyo(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::London(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Polen(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::Sydpolen(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Oslo(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Rom(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Kapstaden(_) = self.stopp.handling { return AudioMap::from(vec![]); }

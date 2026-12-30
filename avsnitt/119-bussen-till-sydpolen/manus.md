@@ -11,9 +11,9 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-25 (*"Godkänn manuset"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-25 ([`djur-prov-ogon.jpg`](djur-prov-ogon.jpg)), ✅ Sanna valde A, A, A och B (*"A, A, A och B"*). Dockorna godkända, putsade och riggade ([`rorelseprov/alla-fyra.mp4`](rorelseprov/alla-fyra.mp4)), ✅ djuren och rörelserna godkända 2026-12-25 (*"Godkänn djuren"*). Bakgrund B vald (*"B"*). Lagren gjorda ([`lager-prov.jpg`](lager-prov.jpg)), ✅ godkända av Sanna 2026-12-25 (*"Godkänn landskapet"*). Introt ([`film/del-intro.mp4`](film/del-intro.mp4)) och fikapausens tre teckningar ([`fika-prov.jpg`](fika-prov.jpg)) ✅ godkända av Sanna 2026-12-25 (*"Godkänn båda"*). Fyra dockor (albatrossen, sjöelefanten, späckhuggaren och pingvinen som docka) | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | behövs inte, nallens klipp finns | [`bildlista.md`](bildlista.md) |
-| 4 · Röst | ✅ inspelningen godkänd av Sanna 2026-12-25 (*"Ja, spela in"*), 1 966 tecken, en tagning per del. Ligger sist i kön den 28 december (`produktion/youtube/inspelning-2026-12-28/alla.py`), inte inspelad än. 63 repliker, fem tagningar | `rost-*.txt` |
+| 4 · Röst | ✅ inspelningen godkänd av Sanna 2026-12-25 (*"Ja, spela in"*), 1 966 tecken, en tagning per del. Inspelad, 63 filer i `assets/ljud/roster/bussen-till-sydpolen/`. 63 repliker, fem tagningar | `rost-*.txt` |
 | 5 · Ljud | ✅ djurlätena valda av Sanna 2026-12-25 (*"A, A och A"*): `albatross-klapper-1`, `sjoelefant-moo-1` och `pingvin-trut-1`, i ljudbanken med källor. Ljudspåret görs med scenerna | [`ljud/lyssna.mp4`](ljud/lyssna.mp4), `ljud/djurljud.py`, listan under **Ljud** |
-| 6 · Stillbilder, sedan förhandsvisning | inte börjat | |
+| 6 · Stillbilder, sedan förhandsvisning | ⏳ förhandsvisningen (4:59) ligger på kort 119 sedan 2026-12-30 och väntar på Sanna. Späckhuggaren är ny och albatrossens vingar mörkare | `film/avsnitt-119-forhandsvisning.mp4`, `rendera-sydpolen.sh` och `satt-ihop-sydpolen.sh` i `produktion/kritans-resa/nalle-flow/` |
 
 ## Kort
 
@@ -28,7 +28,7 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | **Fikapausens saker (3)** | istappen (hur det känns), isgrottan (hur det ser ut, för på isen växer inget), vågen (var djuren är) |
 | **Stora ögonblicket** | stilla vatten, bubblor, och så hoppar pingvinerna upp på isen, en efter en. Den minsta kommer sist |
 | **Kärna** | Man ser först en vinge, sedan en nos och en fena. Till sist syns bara bubblor |
-| **Barnet övar på** | fyra nya djur, tre nya ord (istapp, isgrotta, våg), att vänta, att härma (breda ut armarna, brumma, sträcka på sig) |
+| **Barnet övar på** | fyra nya djur, tre nya ord (istapp, isgrotta, våg), att vänta och att gissa på en liten del |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan isens melodi A som i vinterresorna (`isen-badd-a-lang.m4a`, −15,9 dB, Sanna 2026-12-29) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
@@ -59,6 +59,8 @@ Samma som i 104, 106, 108, 110 och 111: ingen sång, fler än 6 utsnitt, fler ä
 
 ## Raderna
 
+**Nallen härmar inte (Sanna 2026-12-30: *"No copying"*).** 09 *Nallen breder ut armarna!* och 16 *Nallen brummar tillbaka!* är strukna med sina närbilder, och kameran stannar hos djuret. Raderna är inspelade men används inte. 22 *Nallen sträcker på sig!* är kvar: nallen gör det för att se bättre.
+
 ⚓ = samma i varje avsnitt. Numren följer filmens ordning. Nallens ljud är valda ur [nallens ljudkarta](../../assets/ljud/effekter/nalle-brum/README.md) med kartans dB, och aldrig samma fil två gånger i rad.
 
 ### Intro ⚓, 10 s
@@ -87,7 +89,6 @@ Ingen pingvin syns eller nämns före stopp 4, inte heller långt bort.
 | albatrossen poppar | 06 *En albatross!* | `pop`, albatrossen (nytt, mjukt) |
 | klipp: närbild på vingen, som ligger hopvikt längs ryggen och lyfter en aning. Klipp tillbaka till helbild | 07 *Den har längst vingar av alla fåglar!* | |
 | **albatrossen fäller ut vingarna**, lugnt, uppåt och bakåt, tills de är mycket längre än kroppen. Den håller dem stilla i 1 s | 0,6 s in: 08 *Oj! Albatrossen fäller ut vingarna.* | `fjader-prassel`, `swoosh-1` (mycket lågt) |
-| klipp: närbild på nallen, som breder ut armarna och gungar som om den flög | 09 *Nallen breder ut armarna!* | `nalle-fniss-4` (−2,7) |
 | klipp: helbild. Albatrossen har fällt in vingarna och nickar | 10 *Hej då, albatrossen!* | `nalle-hejda-1` (−6,3) |
 | tut, landskapet glider | 11 *Vi åker vidare!* | `leksakstut-2` |
 
@@ -103,8 +104,7 @@ Vingarna fälls uppåt och bakåt, bort från nallen och bussen. De går inte ge
 | sjöelefanten poppar | 13 *En sjöelefant!* | `pop` |
 | klipp: närbild på huvudet. **Nosen dinglar** från sida till sida, två gånger. Klipp tillbaka till helbild | 14 *Det är en jättestor säl. Och nosen dinglar!* | |
 | **sjöelefanten lyfter huvudet och brölar**, mjukt och djupt, ca 1,2 s | när bröllet har klingat ut: 15 *Sjöelefanten brölar!* | sjöelefanten (nytt, mjukt) |
-| klipp: närbild på nallen, som lyfter hakan och **brummar tillbaka** | när brummet har klingat ut: 16 *Nallen brummar tillbaka!* | `nalle-brum-3` (−7,6) |
-| klipp: helbild. Sjöelefanten svarar med ett kort, lågt brum och nickar | 17 *Hej då, sjöelefanten!* | sjöelefanten, kort. `nalle-hejda-2` (−5,2) |
+| klipp: helbild. Sjöelefanten nickar | 17 *Hej då, sjöelefanten!* | `nalle-hejda-2` (−5,2) |
 | tut, landskapet glider | 18 *Bussen rullar igen!* | `leksakstut-2` |
 
 - Sjöelefanten är sömnig och snäll. Munnen öppnas som ett litet runt O i kod, utan tänder, och bröllet låter som ett långt, lågt *mööö*.
@@ -241,7 +241,7 @@ Lyssna särskilt på *albatross* (betoningen först, **al**batross), *sjöelefan
 ## Regelkoll
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling (*"Vill du fika …"* sägs till nallen), ingen räkning. ✅
-- En närbild på nallen vid varje stopp (09, 16, 22, 47), och alla fyra har en replik. ✅
+- En närbild på nallen bara vid stopp 3 och 4 (22, 47). Nallen härmar inte (Sanna 30/12). ✅
 - Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 18, 25, 49. ✅
 - Två små sanna saker: albatrossen har störst vingspann av alla fåglar (vandringsalbatrossen, upp till ca 3,5 m), och sjöelefanten är den största sälen. I fikapausen: is som är tjock är blå inuti, och albatrosser seglar lågt över vågorna. ✅

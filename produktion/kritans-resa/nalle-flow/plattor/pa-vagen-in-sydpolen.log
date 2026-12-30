@@ -1,0 +1,18 @@
+rendering 438 frames
+stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'boil-sak' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 44/438 (10%) 4.1s
+frames 88/438 (20%) 4.5s
+frames 132/438 (30%) 4.9s
+frames 176/438 (40%) 5.5s
+frames 219/438 (50%) 6.4s
+frames 263/438 (60%) 7.2s
+frames 307/438 (70%) 9.1s
+frames 351/438 (80%) 11.9s
+frames 395/438 (90%) 15.1s
+frames 438/438 (100%) 19.8s
+wrote film/sydpolen-vagen-in-sydpolen-snabb.mp4 in 21.0s
+film/sydpolen-vagen-in-sydpolen-snabb.mp4 frames 0..438 (0.00s..14.60s) 960x540 in 21.0s

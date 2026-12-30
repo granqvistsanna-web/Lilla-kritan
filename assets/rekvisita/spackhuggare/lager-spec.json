@@ -1,113 +1,78 @@
 {
  "ark": "dockark.jpeg",
+ "N": 1536,
  "bitar": {
-  "huvud": [
-   0.69,
-   0.296
-  ],
   "body": [
-   0.272,
-   0.535
+   0.52,
+   0.44
   ],
-  "fena-1": [
-   0.689,
-   0.73
-  ],
-  "fena-2": [
-   0.525,
-   0.735
-  ],
-  "ryggfena": [
-   0.866,
-   0.771
+  "fena": [
+   0.134,
+   0.82
   ]
  },
  "lager": [
-  "ryggfena",
-  "fena-1",
+  "fena-bort",
   "body",
-  "fena-2",
-  "huvud"
+  "fena"
  ],
  "delar": {
-  "ryggfena": {
-   "hojd": 205,
+  "fena-bort": {
+   "bit": "fena",
+   "hojd": 235,
    "fast": [
-    0.5,
-    0.95
-   ],
-   "plats": [
-    668,
-    640
-   ],
-   "vrid": -72
-  },
-  "fena-1": {
-   "bit": "fena-2",
-   "hojd": 215,
-   "fast": [
-    0.6,
-    0.1
-   ],
-   "plats": [
-    388,
-    600
-   ],
-   "vrid": -14,
-   "mork": 0.85
-  },
-  "body": {
-   "hojd": 600,
-   "fast": [
-    0.5,
-    1
-   ],
-   "plats": [
-    540,
-    1000
-   ]
-  },
-  "fena-2": {
-   "hojd": 232,
-   "fast": [
-    0.6,
-    0.1
-   ],
-   "plats": [
-    545,
-    600
-   ]
-  },
-  "huvud": {
-   "hojd": 335,
-   "fast": [
-    0.72,
-    0.82
+    0.35,
+    0.12
    ],
    "plats": [
     560,
-    475
+    880
+   ],
+   "vrid": 4,
+   "mork": 0.8
+  },
+  "body": {
+   "hojd": 620,
+   "fast": [
+    0.5,
+    0.55
+   ],
+   "plats": [
+    768,
+    768
+   ]
+  },
+  "fena": {
+   "hojd": 262,
+   "fast": [
+    0.4,
+    0.12
+   ],
+   "plats": [
+    655,
+    842
    ]
   }
  },
  "ansikte": {
-  "pa": "huvud",
+  "pa": "body",
   "oga": [
-   0.45,
-   0.4,
-   0.034
+   0.155,
+   0.575,
+   0.0175
   ]
  },
+ "ring": "#9a9da3",
  "poser": [
   {},
   {
-   "huvud": 9
+   "fena": 14,
+   "fena-bort": 10
   },
   {
-   "huvud": -8,
    "bl": 0,
-   "fena-2": -12
+   "fena": -12,
+   "fena-bort": -8
   }
- ],
- "ring": "#9a9da3"
+ ]
 }

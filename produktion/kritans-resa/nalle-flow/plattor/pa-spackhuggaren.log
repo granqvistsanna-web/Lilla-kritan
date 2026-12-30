@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
+rendering 976 frames
+stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
+frames 98/976 (10%) 3.1s
+frames 196/976 (20%) 4.0s
+frames 293/976 (30%) 5.1s
+frames 391/976 (40%) 6.1s
+frames 488/976 (50%) 8.5s
+WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
+frames 586/976 (60%) 9.6s
+frames 684/976 (70%) 11.3s
+frames 781/976 (80%) 12.6s
+frames 879/976 (90%) 13.8s
+frames 976/976 (100%) 14.9s
+wrote film/sydpolen-spackhuggaren-snabb.mp4 in 15.4s
+film/sydpolen-spackhuggaren-snabb.mp4 frames 0..976 (0.00s..32.53s) 960x540 in 15.4s

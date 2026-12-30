@@ -25,8 +25,8 @@ Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken god
 | 2 · Lager, djur och saker | draken godkänd 30/12 (`lager/drake.png`, lågan i `prov/lagan-2.py`, valt 30/12). Resten gjort och godkänt 30/12 | `prov/platser.jpg`, `lager/klipp.py`, `lager/prompter.py`, `dockor/bygg.py`, `dockor/stork/prov.jpg`, `dockor/visent/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inspelad 30/12 och delad i 61 filer, **godkänd av Sanna 30/12** | `assets/ljud/roster/bussen-till-polen/`, `prov/rost-att-lyssna-pa.m4a` (06, 07, 19, 26, 27, 30, 41, 42, 44, 45, 51–55) |
-| 5 · Ljud | ljuden valda av Sanna 30/12, läggs i bygget | `ljud/gor-ljud.py`, `prov/ljud-att-lyssna-pa.m4a` |
-| 6 · Förhandsvisning | inte börjat | |
+| 5 · Ljud | ljuden valda av Sanna 30/12, inlagda i förhandsvisningen (`ljud/bygg-polen.py`) | `ljud/gor-ljud.py`, `prov/ljud-att-lyssna-pa.m4a` |
+| 6 · Förhandsvisning | ⏳ 30/12: hela filmen med Malins röst och ljuden, 5:08 i halv upplösning, väntar på Sanna på kort 141. `qa-film.sh` ren; bussen står stilla ca 4 s vid 0:12 medan 01b sägs, som i 134 | `film/avsnitt-141-forhandsvisning.mp4` |
 
 ## Kort
 

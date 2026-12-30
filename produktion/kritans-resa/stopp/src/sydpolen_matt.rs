@@ -1,0 +1,24 @@
+//! Måtten på Sydpolens bilder (119), skrivna av ../klipp-sydpolen.py: ändra inte för hand.
+use crate::paris_matt::Bild;
+pub const BLOCK_1: Bild = ("sydpolen-block-1.png", 1.4946);
+pub const BLOCK_1_LITEN: Bild = ("sydpolen-block-1-liten.png", 1.5000);
+pub const BLOCK_2: Bild = ("sydpolen-block-2.png", 1.3709);
+pub const BLOCK_2_LITEN: Bild = ("sydpolen-block-2-liten.png", 1.3778);
+pub const ISTAPPAR: Bild = ("sydpolen-istappar.png", 1.5128);
+pub const ISTAPPAR_LITEN: Bild = ("sydpolen-istappar-liten.png", 1.5118);
+pub const DRIVA_HOG: Bild = ("sydpolen-driva-hog.png", 1.2345);
+pub const DRIVA_LAG: Bild = ("sydpolen-driva-lag.png", 2.8216);
+pub const DRIVA_LAG_LITEN: Bild = ("sydpolen-driva-lag-liten.png", 2.8333);
+pub const HOG: Bild = ("sydpolen-hog.png", 2.0516);
+pub const HOG_LITEN: Bild = ("sydpolen-hog-liten.png", 2.0714);
+pub const GROTTA: Bild = ("sydpolen-grotta.png", 1.6871);
+pub const GROTTA_LITEN: Bild = ("sydpolen-grotta-liten.png", 1.6885);
+pub const HAV: Bild = ("sydpolen-hav.png", 2.9768);
+pub const VIK: Bild = ("sydpolen-vik.png", 5.2414);
+pub const VIK_LITEN: Bild = ("sydpolen-vik-liten.png", 5.2455);
+pub const ISKANT: Bild = ("sydpolen-iskant.png", 6.4625);
+pub const ISKANT_LITEN: Bild = ("sydpolen-iskant-liten.png", 6.4600);
+pub const VAG_LITEN: Bild = ("sydpolen-vag.png", 1.9606);
+pub const ISTAPP_WH: [f64; 2] = [670.0, 656.0];
+pub const ISGROTTA_WH: [f64; 2] = [1050.0, 622.0];
+pub const VAG_WH: [f64; 2] = [1050.0, 536.0];

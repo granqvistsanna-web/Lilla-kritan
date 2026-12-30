@@ -12,7 +12,7 @@ Sanna 2026-12-27: *"börja bygga fler videor"*, och valet *fyra nya bussresor*. 
 - **2:45:** *"kalla det fish and chips också"*. Ny rad 30b, *I London heter det fish and chips!* Fisken lyser till på *fish* och pommesen på *chips*. Resten av fikapausen är flyttad.
 - **2:55, rosen:** *"improve drawing"*. Rosen har fått stjälk och två blad, och teckningen visar kronbladen i tre lager.
 
-Ingen människa har lyssnat på rad 30b eller sett den nya filmen än.
+**30/12 kl. 13: den nya filmen (5:07) ligger på kortet `134` under Att granska**, de fyra anteckningarna är avbockade och `qa-film.sh` är utan anmärkning. Rad 30b är kontrollerad med whisper, men ingen människa har lyssnat på den.
 
 ## LÄGE 2026-12-29, natten
 

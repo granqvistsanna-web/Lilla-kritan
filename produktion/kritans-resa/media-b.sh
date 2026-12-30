@@ -1,6 +1,6 @@
 #!/bin/bash
 # Bygger om länkarna i stopp/media-b eller stopp/media-c, bildmapparna till programmen kresa-stopp-b/-c och kresa-fika-b/-c.
-#   bash produktion/kritans-resa/media-b.sh [b|c]     (b = 130–132, c = 134–137; utan argument b)
+#   bash produktion/kritans-resa/media-b.sh [b|c]     (b = 130–132, c = 119, 134–137 och 141; utan argument b)
 # Mappen = länkar till allt i stopp/media utom naturresornas dockor (som stadsresorna aldrig ritar)
 #          + de städernas egna bilder, som ligger som riktiga filer i mappen (media-b: washington*, brasilia*, kapstaden*).
 # Kör efter att något lagts till i eller tagits bort ur stopp/media. bygg-resor.sh kör den före varje bygge.

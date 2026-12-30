@@ -4,6 +4,8 @@ En rund, gräddvit albatross från sidan, vänd åt vänster, med stor rosa näb
 
 **Status:** förlagan och dockan godkända av Sanna 2026-12-25 (*"A, A, A och B"*, *"Godkänn dockorna"*). Putsad och riggad efter det, ✅ godkänd med rörelserna samma dag (*"Godkänn djuren"*, [`prov.jpg`](../assets/rekvisita/albatross/prov.jpg), [`albatross.mp4`](../avsnitt/119-bussen-till-sydpolen/rorelseprov/albatross.mp4)).
 
+**Mörkare vingar 2026-12-30:** Sanna frågade om det var en fiskmås. Det är en albatross, som lever runt Antarktis, men de ljusgrå vingarna läste som en mås. Vingarna mörkas nu i riggen (`mork` i `lager-spec.json`), bilderna är desamma. Väntar på Sannas godkännande i filmen.
+
 **I Kritans resa:** stopp 1 i [119 Bussen till Sydpolen](../avsnitt/119-bussen-till-sydpolen/manus.md).
 
 **Riggen (`assets/rekvisita/albatross/`):** `python3 avsnitt/119-bussen-till-sydpolen/rigg.py albatross` läser `lager-spec.json` och skriver `cut/`, `albatross-rigg.json` och `prov.jpg`. Skriptet bygger på `verktyg/djur_lager.py` men har svagare vita kanter: 4 px utåt i stället för 7, och 22 % styrka där delarna ligger på varandra (Sanna 2026-12-25: *"make white lines less noticleble"*). Kör inte `djur_lager.py` direkt på mappen, då kommer de tjocka kanterna tillbaka. Rörelserna står i [`riggtest.py`](../avsnitt/119-bussen-till-sydpolen/riggtest.py).
