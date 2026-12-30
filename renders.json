@@ -1,5 +1,5 @@
 {
- "at": 1798620709,
+ "at": 1798620712,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
-   "koad": 1798620215
+   "koad": 1798620215,
+   "start": 1798620711
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
