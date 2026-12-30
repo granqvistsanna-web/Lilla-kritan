@@ -1,5 +1,5 @@
 {
- "at": 1798619411,
+ "at": 1798619425,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/bygg-sprak.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
-   "koad": 1798619409
+   "koad": 1798619409,
+   "start": 1798619424
   }
  ]
 }
