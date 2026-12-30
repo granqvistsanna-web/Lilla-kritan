@@ -26389,9 +26389,11 @@
   "duration": 28.3,
   "rendered": "2026-12-28 01:45 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/lammet-klar/de/lammet-klar-3-var-ar-stovlarna-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 024-3 stående: Wo sind die Stiefel? 🐑👢 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-27 12:00",
+  "youtube": "https://youtube.com/shorts/M3VHNGrkNno"
  },
  "JP-short-024-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-4-de-1228-0145.mp4",
