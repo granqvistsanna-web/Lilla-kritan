@@ -27200,5 +27200,13 @@
   "file": "avsnitt/072-kaninen-och-isen-i-boken/shorts/02-rakt-in-i-snon-staende.mp4",
   "status": "granska",
   "name": "Short 072-2: Rakt in i snön"
+ },
+ "lander-karta-prov": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-prov-1230-0117.mp4",
+  "duration": 48.9,
+  "rendered": "2026-12-30 01:17 (Prov till länder-mixen: först Kartan (ca 21 s), sedan Gissa flaggan (ca 28 s). Receptet: format/kritans-resa-kartan.md)",
+  "file": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
+  "status": "granska",
+  "name": "Kartan och Gissa flaggan: prov med Indien"
  }
 }
