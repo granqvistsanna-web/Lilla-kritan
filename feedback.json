@@ -31122,9 +31122,10 @@
   "sec": 45,
   "tags": [],
   "note": "improve animatio. polish assets and look and make it more cohesve and nice llooking. in the script andra sdan havet, remove as this is releative. remove comment om nallen dricker mjölk and just have nalle fika. improve the drawings in guessing sections. no nest looks odd. improve the bird nest on pole, looks odd.",
-  "fixed": false,
+  "fixed": true,
   "at": 1798642832031,
-  "render": "2026-12-30 13:24 (Förhandsvisning med Malins röst, 5:08 (halv upplösning). Titta gärna på draken (3:50–4:07, två lågor), fönsterluckorna (1:18) och tåget efter huset (1:29). Bussen står stilla ca 4 s vid 0:12 medan Malin berättar var Polen ligger, som i London.)"
+  "render": "2026-12-30 13:24 (Förhandsvisning med Malins röst, 5:08 (halv upplösning). Titta gärna på draken (3:50–4:07, två lågor), fönsterluckorna (1:18) och tåget efter huset (1:29). Bussen står stilla ca 4 s vid 0:12 medan Malin berättar var Polen ligger, som i London.)",
+  "fixedAt": 1798663934190
  },
  "2gp0h3mno0mya9ier8": {
   "ep": "141",
@@ -31132,9 +31133,10 @@
   "sec": 217,
   "tags": [],
   "note": "polidsh transitions",
-  "fixed": false,
+  "fixed": true,
   "at": 1798642846772,
-  "render": "2026-12-30 13:24 (Förhandsvisning med Malins röst, 5:08 (halv upplösning). Titta gärna på draken (3:50–4:07, två lågor), fönsterluckorna (1:18) och tåget efter huset (1:29). Bussen står stilla ca 4 s vid 0:12 medan Malin berättar var Polen ligger, som i London.)"
+  "render": "2026-12-30 13:24 (Förhandsvisning med Malins röst, 5:08 (halv upplösning). Titta gärna på draken (3:50–4:07, två lågor), fönsterluckorna (1:18) och tåget efter huset (1:29). Bussen står stilla ca 4 s vid 0:12 medan Malin berättar var Polen ligger, som i London.)",
+  "fixedAt": 1798663934190
  },
  "8t38wx294smya9nabl": {
   "ep": "114",
