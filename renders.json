@@ -1,14 +1,6 @@
 {
- "at": 1798588724,
+ "at": 1798589370,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "render",
-   "koad": 1798583127,
-   "start": 1798583127,
-   "slut": 1798583520,
-   "kod": 0
-  },
   {
    "text": "produktion/da2/hel.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798587043,
-   "start": 1798587980
+   "start": 1798587980,
+   "slut": 1798589368,
+   "kod": 0
   },
   {
    "text": "avsnitt/141-bussen-till-polen/prov/lagan.py",
