@@ -1,5 +1,5 @@
 {
- "at": 1798623011,
+ "at": 1798623016,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798622698
+   "koad": 1798622698,
+   "start": 1798623015
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/sapbubblor",
