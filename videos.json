@@ -27272,8 +27272,10 @@
   "duration": 320.5,
   "rendered": "2026-12-30 11:07 (Rättad 30/12: nallens vridning vid 3:48 är mjuk. Julias röst, samma ljud som förut. Språket är kollat av maskin, inte av en polsktalande)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-pl.mp4",
-  "status": "klar",
-  "name": "108 Autobusem na wieś (polska)"
+  "status": "schemalagd",
+  "name": "108 Autobusem na wieś (polska)",
+  "publish": "2027-02-28 17:00",
+  "youtube": "https://youtu.be/aZ5FtpMQEVI"
  },
  "lander-karta-australien": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-australien-1230-1024.mp4",
