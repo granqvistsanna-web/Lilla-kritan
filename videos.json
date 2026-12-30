@@ -26358,9 +26358,11 @@
   "duration": 44.8,
   "rendered": "2026-12-28 01:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/de/bjornen-hander-4-klapp-klapp-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-4 stående: Klatsch, klatsch, klatsch! 👏🐻 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-29 12:00",
+  "youtube": "https://youtube.com/shorts/p_qoaY6m0GA"
  },
  "JP-short-024-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-024-1-de-1228-0145.mp4",
