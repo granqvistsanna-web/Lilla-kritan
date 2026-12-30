@@ -27208,5 +27208,13 @@
   "file": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
   "status": "granska",
   "name": "Kartan och Gissa flaggan: prov med Indien"
+ },
+ "128-de": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-de-1230-0159.mp4",
+  "duration": 302.1,
+  "rendered": "2026-12-30 02:00 (Mamas röst. Extrakontrollen klar, nallens hej då på svenska borttaget. Språket är kollat av maskin, inte av en tysktalande)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-de.mp4",
+  "status": "klar",
+  "name": "128 Mit dem Bus nach Berlin (tyska)"
  }
 }
