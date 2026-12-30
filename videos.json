@@ -26347,9 +26347,11 @@
   "duration": 18.9,
   "rendered": "2026-12-28 01:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/de/bjornen-hander-3-gnugga-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-2 stående: Rubbel, rubbel… sauber! 🍯🐻 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-25 12:00",
+  "youtube": "https://youtube.com/shorts/KbHJs5ry444"
  },
  "JP-short-023-4-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-4-de-1228-0144.mp4",
