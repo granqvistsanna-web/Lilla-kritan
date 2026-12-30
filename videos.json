@@ -27280,5 +27280,13 @@
   "file": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
   "status": "granska",
   "name": "Kartan och Gissa flaggan: Polen"
+ },
+ "stader-mix-2-spel": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/stader-mix-2-spel-1230-1110.mp4",
+  "duration": 320.5,
+  "rendered": "2026-12-30 11:11 (Fem pussel (barnvagnen, brevlådan, linbanan, rullskridskon, termosen) och fem teckningar (brödrosten, kylskåpet, tekannan, speldosan, såpbubblorna) i mixens ordning. Mixen byggs när spelen och resorna är godkända.)",
+  "file": "produktion/youtube/mix/stader-mix-2/kallor/spelen-forhandsvisning.mp4",
+  "status": "granska",
+  "name": "Städer 2: de tio spelen"
  }
 }
