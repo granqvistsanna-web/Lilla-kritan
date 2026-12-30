@@ -28,7 +28,7 @@ fn main() -> ExitCode {
         ..Default::default()
     })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, ..Default::default() }).expect("skia renderer"))
-    // --renderer skia-cpu: när datorn är överlastad tappar GPU:n bilder (magen, kroppen) utan fel i loggen (114, 2026-12-30)
+    // --renderer skia-cpu: när datorn är överlastad tappar GPU:n bilder (magen, kroppen) utan fel i loggen (114, 2026-12-30). Långsam: bara för enstaka rutor, se forhand.sh
     .renderers(SkiaRenderers::default())
     .preview(fframes_native_player::cli_preview)
     .run()

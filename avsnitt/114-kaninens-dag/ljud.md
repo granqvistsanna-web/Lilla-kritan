@@ -17,6 +17,7 @@ Dagsarket, klockans hörn och klistermärkena är borta ur filmen, och deras lju
 | tittut i skummet (75t) | `plopp-1`, `kanin-ny-fniss-2`, `plask-2`, `kanin-ny-fortjust-1` | 0,5–0,8 |
 | **gäspningen före vällingen (90)** | `gaspning-2`, samma som på morgonen | 0,6 |
 | ögat som kikar (47) | `kanin-gullig-2` | 0,35 |
+| **rumston inne** (0:08–2:20 och 2:57–slutet) | `rumston-1`, brus utan klocka och utan musik, så att pauserna inte blir helt döda | 0,15 |
 
 ## Per användning
 

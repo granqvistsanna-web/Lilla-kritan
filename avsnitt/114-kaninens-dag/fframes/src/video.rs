@@ -32,9 +32,10 @@ fn ram<'a>(id: &str, m: M, s: f64, k: Tz, w: f64, h: f64, inne: S<'a>) -> S<'a> 
     svgr!(<g transform={svg(mul(m, fl(vb.0, vb.1)))}>{v2::ram(id, vb, s * k.z, k.t, inne)}</g>)
 }
 fn bild<'a>(ctx: C<'_, 'a, '_>, fil: &str) -> S<'a> {
-    match ctx.get_image(fil) { Some(im) => svgr!(<image href={im.href()} width={im.metadata.width as f64} height={im.metadata.height as f64} />), None => { eprintln!("bilden saknas: {fil}"); Svgr::empty() } }
+    match ctx.get_image(fil) { Some(im) => { let [w, h] = matt(ctx, fil); svgr!(<image href={im.href()} width={w} height={h} />) }, None => { eprintln!("bilden saknas: {fil}"); Svgr::empty() } }
 }
-fn matt(ctx: C<'_, '_, '_>, fil: &str) -> P2 { ctx.get_image(fil).map_or([100., 100.], |im| [im.metadata.width as f64, im.metadata.height as f64]) }
+/// kaninens delar är alltid 1024 rutor breda, även när förhandsvisningen byggs med bilder i halv storlek (forhand.sh)
+fn matt(ctx: C<'_, '_, '_>, fil: &str) -> P2 { if fil.starts_with("kanel-") { [1024.; 2] } else { ctx.get_image(fil).map_or([100., 100.], |im| [im.metadata.width as f64, im.metadata.height as f64]) } }
 /// en sak ur media/: matrisen m från bildens px till världen
 fn sak<'a>(ctx: C<'_, 'a, '_>, fil: &str, m: M, s: f64, k: Tz) -> S<'a> { let [w, h] = matt(ctx, fil); ram(fil.trim_end_matches(".png"), m, s, k, w, h, bild(ctx, fil)) }
 /// bildens punkt p i världens q, vriden v grader
@@ -519,10 +520,10 @@ fn klocka<'a>(ctx: C<'_, 'a, '_>, t: f64) -> S<'a> {
     let Some((n, s)) = film::klockan(t) else { return Svgr::empty() };
     let (i, f0) = (film::rad_vid(t), film::start("05") + 0.1);
     let (rad, r, v) = (film::RADER[i].nr(), t - film::START[i], t - f0);
-    // klockan vickar till två gånger, en gång per tick: när den tickar (rad 06), och som svar på "God natt, klockan!"
+    // klockan vickar till två gånger, en gång per tick: när den tickar (rad 06), efter "Klockan är sju igen." och som svar på "God natt, klockan!"
     let vick = |a: f64| 2.6 * stund(r, a, a + 1.2, 0.15) * (2. * PI * (r - a) / 0.8).sin();
     let x = Kl { fyll: kl(0., 1., v / 0.7), himmel: e(v, 1.0, 1.9), stuns: 1. + 0.05 * (PI * kl(0., 1., (v - 0.6) / 0.5)).sin(),
-        vick: match rad { "06" => vick(0.2), "45" => vick(film::malin("45")[1] - film::start("45") + 0.1), _ => 0. },
+        vick: match rad { "06" => vick(0.2), "39" => vick(film::malin("39")[1] - film::start("39") + 0.1), "45" => vick(film::malin("45")[1] - film::start("45") + 0.1), _ => 0. },
         puls: if rad == "46" { 1. + 0.12 * (PI * kl(0., 1., (r - 0.1) / 0.8)).sin() } else { 1. },
         gnista: ((GLID[n][1] as usize + 11) % 12 + 1, t - tands(n)), ..HEL };
     let (h, p, f) = tavla(n, s);
@@ -697,6 +698,8 @@ impl Filmen {
             // fåglarna från att kaninen skuttar ut till att den är inne igen, i bitar på 24 s med 1,5 s övertoning (filen är 25 s)
             let (a, b) = (film::start("r2") + 1.5, film::start("r3") + 2.5);
             l.extend((0..((b - a) / 22.5).ceil() as usize).map(|i| a + 22.5 * i as f64).map(|t| badd(t, (t + 24.).min(b), FAGLAR, FAGELVOL, 1.5, 1.5)));
+            // rumston inne, knappt hörbar: utan musik blir pauserna mellan replikerna annars helt döda. Ute är det fåglarna
+            l.extend([[musik_slut() - 1., a + 1.], [b - 1., film::filmlangd()]].map(|[p, q]| badd(p, q, "assets/ljud/effekter/rumston/rumston-1.m4a", 0.15, 1., 1.)));
             return Filmen { ljud: ljud::las(&serde_json::Value::from(l).to_string(), ROT), kritor, lage, text };
         }
         let mut alla: Vec<(Klipp, f64, &str, f64, Option<f64>)> = LJUD.to_vec();

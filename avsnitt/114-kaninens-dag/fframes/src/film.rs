@@ -424,6 +424,8 @@ fn kanin_i(n: &Nu, t: f64) -> Option<Fig> {
     }
     // rad 81: svaret på "Vill du gunga, kaninen?" är två glädjeskutt
     if rad == "81" { for t0 in glada_skutt() { let y = r::hopp(n.r, t0, 0.42, [fig.x, fig.y], [fig.x, fig.y], 70., &mut fig.p)[1]; if n.r > t0 && n.r < t0 + 0.42 { fig.y = y; } } }
+    // rad 54: örat som ligger överst vinkar hej då i sömnen, två gånger, när Malin har pratat klart
+    if rad == "54" { let q = n.r - (malin("54")[1] - start("54")) - 0.2; fig.p.oron[1] += 11. * e(q, 0., 0.25) * (1. - e(q, 1.15, 1.4)) * (2. * PI * q / 0.7).sin(); }
     if rad == "75t" { fig.y += dyk(n.r); fig.f = bl(&fig.f, &u(if n.r < DYK[2] { "nyfiken" } else { "jatteglad" }), e(n.r, 0.1, 0.25)); }
     if n.vila[1] > 0. { fig.p = KANIN.blanda_rak(&fig.p, &liv(&fig.f, &fig.p, n.vila[0]), in_ut(n.vila[0], n.vila[1], 0.4)); }
     Some(fig)
