@@ -26256,9 +26256,11 @@
   "duration": 25.5,
   "rendered": "2026-12-28 01:43 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/grisen-badar/de/grisen-badar-2-var-ar-leran-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 020-2 stående: Wo ist noch Matsch? 🐷 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-07 12:00",
+  "youtube": "https://youtube.com/shorts/tZaKfkWjZpc"
  },
  "JP-short-021-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-021-2-de-1228-0143.mp4",
