@@ -1,5 +1,5 @@
 {
- "at": 1798633004,
+ "at": 1798633021,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798624532,
    "slut": 1798625516,
    "kod": 1
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-stader2-1-hd-rust.mp4",
-   "vad": "render",
-   "koad": 1798625392,
-   "start": 1798625393,
-   "slut": 1798625424,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798632867,
-   "start": 1798633003
+   "start": 1798633003,
+   "slut": 1798633021,
+   "kod": 0
   },
   {
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
