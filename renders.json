@@ -1,14 +1,6 @@
 {
- "at": 1798620021,
+ "at": 1798620041,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798618935,
-   "start": 1798618935,
-   "slut": 1798619371,
-   "kod": 0
-  },
   {
    "text": "produktion/ljud-original/roster/kaninens-dag/1230",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798620019,
-   "start": 1798620019
+   "start": 1798620019,
+   "slut": 1798620040,
+   "kod": 0
   }
  ]
 }
