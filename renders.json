@@ -1,14 +1,6 @@
 {
- "at": 1798642848,
+ "at": 1798643087,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798632804,
-   "start": 1798632879,
-   "slut": 1798633137,
-   "kod": 0
-  },
   {
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798642847,
-   "start": 1798642847
+   "start": 1798642847,
+   "slut": 1798643087,
+   "kod": 0
   }
  ]
 }
