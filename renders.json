@@ -1,5 +1,5 @@
 {
- "at": 1798623126,
+ "at": 1798623132,
  "jobb": [
   {
    "text": "bygg-sprak.sh",
@@ -8,14 +8,6 @@
    "start": 1798621241,
    "slut": 1798622683,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798620847,
-   "start": 1798622189,
-   "slut": 1798622190,
-   "kod": 2
   },
   {
    "text": "okänt jobb",
@@ -101,7 +93,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798622672,
-   "start": 1798623004
+   "start": 1798623004,
+   "slut": 1798623131,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
