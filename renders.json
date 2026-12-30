@@ -1,14 +1,6 @@
 {
- "at": 1798652624,
+ "at": 1798653064,
  "jobb": [
-  {
-   "text": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798633345,
-   "start": 1798633345,
-   "slut": 1798633608,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798651946,
-   "start": 1798651946
+   "start": 1798651946,
+   "slut": 1798653063,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
