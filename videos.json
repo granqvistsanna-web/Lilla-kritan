@@ -26307,9 +26307,11 @@
   "duration": 40.0,
   "rendered": "2026-12-28 01:44 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/de/bjornen-hander-1-hal-tval-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-1 stående: Hui, ist die Seife rutschig! 🧼🐻 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-17 12:00",
+  "youtube": "https://youtube.com/shorts/AwZgnyoth4w"
  },
  "JP-short-023-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-023-3-de-1228-0216.mp4",
