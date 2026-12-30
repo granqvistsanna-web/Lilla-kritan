@@ -1,14 +1,6 @@
 {
- "at": 1798654369,
+ "at": 1798654396,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-sydpolen.sh",
-   "vad": "render",
-   "koad": 1798636554,
-   "start": 1798636555,
-   "slut": 1798636592,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-sydpolen.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798653955,
-   "start": 1798654364
+   "start": 1798654364,
+   "slut": 1798654395,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
