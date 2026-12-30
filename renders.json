@@ -1,14 +1,6 @@
 {
- "at": 1798589584,
+ "at": 1798589586,
  "jobb": [
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-puts.mp4",
-   "vad": "render",
-   "koad": 1798586420,
-   "start": 1798586827,
-   "slut": 1798587555,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -16,22 +8,6 @@
    "start": 1798587007,
    "slut": 1798589519,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/141-bussen-till-polen/prov/lagan.py",
-   "vad": "render",
-   "koad": 1798586823,
-   "start": 1798587563,
-   "slut": 1798587581,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798587013,
-   "start": 1798587587,
-   "slut": 1798587966,
-   "kod": 0
   },
   {
    "text": "okänt jobb",
@@ -130,7 +106,31 @@
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
-   "koad": 1798589583
+   "koad": 1798589583,
+   "start": 1798589584,
+   "slut": 1798589584,
+   "kod": 2
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-vaska",
+   "vad": "render",
+   "koad": 1798589584,
+   "start": 1798589584,
+   "slut": 1798589584,
+   "kod": 2
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-vaska",
+   "vad": "render",
+   "koad": 1798589584,
+   "start": 1798589585,
+   "slut": 1798589585,
+   "kod": 2
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-vaska",
+   "vad": "render",
+   "koad": 1798589585
   }
  ]
 }
