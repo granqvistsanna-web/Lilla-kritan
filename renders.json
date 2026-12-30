@@ -1,5 +1,5 @@
 {
- "at": 1798671450,
+ "at": 1798671643,
  "jobb": [
   {
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
@@ -8,14 +8,6 @@
    "start": 1798660860,
    "slut": 1798661644,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798659936,
-   "start": 1798661386,
-   "slut": 1798661434,
-   "kod": 1
   },
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
@@ -85,7 +77,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "sätter ihop",
    "koad": 1798663657,
-   "start": 1798666046
+   "start": 1798666046,
+   "slut": 1798671640,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
