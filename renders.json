@@ -1,14 +1,6 @@
 {
- "at": 1798623661,
+ "at": 1798623807,
  "jobb": [
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798622560,
-   "start": 1798622832,
-   "slut": 1798622859,
-   "kod": 0
-  },
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-stader2-1-hd-rust.mp4",
    "vad": "render",
    "koad": 1798623659,
-   "start": 1798623659
+   "start": 1798623659,
+   "slut": 1798623804,
+   "kod": 0
   }
  ]
 }
