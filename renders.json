@@ -1,14 +1,6 @@
 {
- "at": 1798673014,
+ "at": 1798673168,
  "jobb": [
-  {
-   "text": "produktion/da2/hel.py",
-   "vad": "förhandsvisning",
-   "koad": 1798662274,
-   "start": 1798665395,
-   "slut": 1798666042,
-   "kod": 0
-  },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-kaninens-dag-scen.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798672922,
-   "start": 1798673013
+   "start": 1798673013,
+   "slut": 1798673168,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
