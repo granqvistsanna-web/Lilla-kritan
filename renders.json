@@ -1,5 +1,5 @@
 {
- "at": 1798620268,
+ "at": 1798620269,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/stader/brodrost",
    "vad": "render",
-   "koad": 1798620177
+   "koad": 1798620177,
+   "start": 1798620268
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -156,6 +157,11 @@
    "text": "bygg-sprak.sh",
    "vad": "render",
    "koad": 1798620215
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1798620267
   }
  ]
 }
