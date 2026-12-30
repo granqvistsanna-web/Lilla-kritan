@@ -1,5 +1,5 @@
 {
- "at": 1798617871,
+ "at": 1798618344,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798589368,
    "start": 1798589459,
    "slut": 1798589747,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798589588,
-   "start": 1798589589,
-   "slut": 1798589723,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798617868,
-   "start": 1798617869
+   "start": 1798617869,
+   "slut": 1798618344,
+   "kod": 0
   }
  ]
 }
