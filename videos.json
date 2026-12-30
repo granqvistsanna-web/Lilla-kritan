@@ -26956,9 +26956,11 @@
   "duration": 272.9,
   "rendered": "2026-12-29 16:12 (musiken 4 dB lägre 29/12 och resans egen melodi, bilden och rösten som förut. Språket är kollat av maskin, inte av en modersmålstalare)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "104 Autobusem na sawannę (polska)",
-  "approved": 1798521686705
+  "approved": 1798521686705,
+  "publish": "2027-03-04 17:00",
+  "youtube": "https://youtu.be/dafizUl9bWU"
  },
  "ABC-k4-gissa": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-k4-gissa-1229-0939.mp4",
