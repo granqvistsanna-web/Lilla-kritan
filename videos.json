@@ -26032,9 +26032,11 @@
   "duration": 37.3,
   "rendered": "2026-12-28 03:19 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/katten-hander/de/katten-hander-2-bla-flacken-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 057-2 stående: Wo ist noch blaue Farbe? 💙🐱 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-11 12:00",
+  "youtube": "https://youtube.com/shorts/FtlXoPrdn_8"
  },
  "JP-short-059-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-059-1-de-1228-0138.mp4",
