@@ -26937,7 +26937,9 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-104-de.mp4",
   "status": "schemalagd",
   "name": "104 Mit dem Bus in die Savanne (tyska)",
-  "approved": 1798520952472
+  "approved": 1798520952472,
+  "publish": "2027-02-18 09:00",
+  "youtube": "https://youtu.be/zACavpKdWVM"
  },
  "104-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/104-pl-1229-1612.mp4",
