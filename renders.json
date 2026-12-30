@@ -1,5 +1,5 @@
 {
- "at": 1798620809,
+ "at": 1798620835,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -8,14 +8,6 @@
    "start": 1798619877,
    "slut": 1798620454,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798620081,
-   "start": 1798620084,
-   "slut": 1798620095,
-   "kod": 101
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/shorts/gissa/stader/kylskap",
    "vad": "render",
    "koad": 1798620317,
-   "start": 1798620784
+   "start": 1798620784,
+   "slut": 1798620835,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
