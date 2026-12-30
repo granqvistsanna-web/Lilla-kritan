@@ -27472,13 +27472,14 @@
   "duration": 612.9,
   "rendered": "2026-12-30 16:18 (utkast 1: älgen till simhallen, ambulanspusslet, gissa ankungen, apan är hungrig)",
   "file": "produktion/youtube/mix/abc-a-mix/abc-a-mix.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "A-mixen: Bokstaven A",
   "stills": [
    {
     "label": "Miniatyren (förslag)",
     "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/mix-abc-a-miniatyr-1.png"
    }
-  ]
+  ],
+  "approved": 1798645059819
  }
 }
