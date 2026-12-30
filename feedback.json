@@ -31212,9 +31212,10 @@
   "sec": 100,
   "tags": [],
   "note": "arm go through item",
-  "fixed": false,
+  "fixed": true,
   "at": 1798643406339,
-  "render": "2026-12-30 13:24"
+  "render": "2026-12-30 13:24",
+  "fixedAt": 1798663402258
  },
  "txvzkvsxuimya9wiwl": {
   "ep": "133",
@@ -31222,9 +31223,10 @@
   "sec": 203,
   "tags": [],
   "note": "polish lamm svans",
-  "fixed": false,
+  "fixed": true,
   "at": 1798643505333,
-  "render": "2026-12-30 13:24"
+  "render": "2026-12-30 13:24",
+  "fixedAt": 1798663402258
  },
  "b7uk470gc6mya9y9br": {
   "ep": "ABC-f4",
