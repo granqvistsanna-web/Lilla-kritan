@@ -27466,5 +27466,13 @@
   "rendered": "2026-12-30 14:25 (Första förhandsvisningen, 4:59. Att bedöma: späckhuggaren är ny, i ett stycke som delfinen och valen (1:33–2:02), och albatrossens vingar är mörkare så att den inte läses som en fiskmås (0:25). Nallen härmar inte: 09 och 16 är borta med sina närbilder.)",
   "file": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
   "status": "granska"
+ },
+ "mix-abc-a": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/mix-abc-a-1230-1617.mp4",
+  "duration": 612.9,
+  "rendered": "2026-12-30 16:18 (utkast 1: älgen till simhallen, ambulanspusslet, gissa ankungen, apan är hungrig)",
+  "file": "produktion/youtube/mix/abc-a-mix/abc-a-mix.mp4",
+  "status": "granska",
+  "name": "A-mixen: Bokstaven A"
  }
 }
