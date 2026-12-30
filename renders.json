@@ -1,5 +1,5 @@
 {
- "at": 1798626036,
+ "at": 1798626196,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -8,14 +8,6 @@
    "start": 1798623124,
    "slut": 1798623972,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798623329,
-   "start": 1798623526,
-   "slut": 1798623526,
-   "kod": 2
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/sapbubblor",
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798626034,
-   "start": 1798626034
+   "start": 1798626034,
+   "slut": 1798626195,
+   "kod": 0
   }
  ]
 }
