@@ -1,5 +1,5 @@
 {
- "at": 1798654396,
+ "at": 1798654400,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-sydpolen.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798654143
+   "koad": 1798654143,
+   "start": 1798654400
   },
   {
    "text": "okänt jobb",
