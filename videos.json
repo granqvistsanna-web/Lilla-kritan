@@ -25999,9 +25999,11 @@
   "duration": 41.4,
   "rendered": "2026-12-28 01:37 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/raven-tander/de/raven-tander-1-lagom-tandborste-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 055-1 stående: Eine Riesenzahnbürste! 🪥🦊 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-03 12:00",
+  "youtube": "https://youtube.com/shorts/rr8w72jSzwE"
  },
  "JP-short-055-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-055-2-de-1228-0137.mp4",
