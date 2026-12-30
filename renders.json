@@ -1,5 +1,5 @@
 {
- "at": 1798660861,
+ "at": 1798661384,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798657984,
    "slut": 1798658794,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-stopp-c",
-   "vad": "render",
-   "koad": 1798656795,
-   "start": 1798658063,
-   "slut": 1798658063,
-   "kod": 134
   },
   {
    "text": "okänt jobb",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798659097,
-   "start": 1798660830
+   "start": 1798660830,
+   "slut": 1798661383,
+   "kod": 0
   },
   {
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
