@@ -27317,5 +27317,24 @@
   "rendered": "2026-12-30 12:05 (förslag 30/12)",
   "status": "granska",
   "name": "098 Traktorn drar loss vagnen: miniatyr på tyska och polska"
+ },
+ "128-miniatyr": {
+  "stills": [
+   {
+    "label": "svensk",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-miniatyr-1230-1206-1.png"
+   },
+   {
+    "label": "tysk",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-miniatyr-1230-1206-2.png"
+   },
+   {
+    "label": "polsk",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-miniatyr-1230-1206-3.png"
+   }
+  ],
+  "rendered": "2026-12-30 12:06 (förslag 30/12, Flow-hjälte)",
+  "status": "granska",
+  "name": "128 Bussen till Berlin: miniatyr, förslag"
  }
 }
