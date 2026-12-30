@@ -27302,5 +27302,20 @@
   "file": "produktion/youtube/mix/stader-mix-2/kallor/spelen-forhandsvisning.mp4",
   "status": "granska",
   "name": "Städer 2: de tio spelen"
+ },
+ "098-miniatyr-de-pl": {
+  "stills": [
+   {
+    "label": "tysk",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/098-miniatyr-de-pl-1230-1205-1.png"
+   },
+   {
+    "label": "polsk",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/098-miniatyr-de-pl-1230-1205-2.png"
+   }
+  ],
+  "rendered": "2026-12-30 12:05 (förslag 30/12)",
+  "status": "granska",
+  "name": "098 Traktorn drar loss vagnen: miniatyr på tyska och polska"
  }
 }
