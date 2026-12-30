@@ -1,5 +1,5 @@
 {
- "at": 1798660120,
+ "at": 1798660122,
  "jobb": [
   {
    "text": "rest.sh",
@@ -7,14 +7,6 @@
    "koad": 1798655755,
    "start": 1798657659,
    "slut": 1798657958,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798655993,
-   "start": 1798657867,
-   "slut": 1798657882,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798658372,
-   "start": 1798659901
+   "start": 1798659901,
+   "slut": 1798660120,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
