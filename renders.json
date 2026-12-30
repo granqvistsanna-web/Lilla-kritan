@@ -1,5 +1,5 @@
 {
- "at": 1798589667,
+ "at": 1798589724,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798587007,
    "slut": 1798589519,
    "kod": 1
-  },
-  {
-   "text": "avsnitt/141-bussen-till-polen/prov/lagan.py",
-   "vad": "render",
-   "koad": 1798587601,
-   "start": 1798589374,
-   "slut": 1798589438,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798589588,
-   "start": 1798589589
+   "start": 1798589589,
+   "slut": 1798589723,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
