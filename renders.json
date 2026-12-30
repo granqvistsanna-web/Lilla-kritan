@@ -1,5 +1,5 @@
 {
- "at": 1798631623,
+ "at": 1798631840,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -7,14 +7,6 @@
    "koad": 1798622912,
    "start": 1798623124,
    "slut": 1798623972,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-stader2-1-hd-rust.mp4",
-   "vad": "render",
-   "koad": 1798623659,
-   "start": 1798623659,
-   "slut": 1798623804,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798631620,
-   "start": 1798631620
+   "start": 1798631620,
+   "slut": 1798631840,
+   "kod": 0
   }
  ]
 }
