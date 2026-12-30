@@ -1,5 +1,5 @@
 {
- "at": 1798632804,
+ "at": 1798632868,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798624532,
    "slut": 1798625516,
    "kod": 1
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798624566,
-   "start": 1798625232,
-   "slut": 1798625232,
-   "kod": 2
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/kylskap",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798632791,
-   "start": 1798632791
+   "start": 1798632791,
+   "slut": 1798632867,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
