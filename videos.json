@@ -27256,5 +27256,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-pl.mp4",
   "status": "klar",
   "name": "108 Autobusem na wieś (polska)"
+ },
+ "lander-karta-australien": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-australien-1230-1024.mp4",
+  "duration": 52.9,
+  "rendered": "2026-12-30 10:24 (Nytt 30/12. Kartan 0:00–0:22, Gissa flaggan 0:22–0:53. Det blå fattas, stjärnorna kommer fram när kritan fyller)",
+  "file": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
+  "status": "granska",
+  "name": "Kartan och Gissa flaggan: Australien"
  }
 }
