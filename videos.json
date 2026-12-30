@@ -26849,7 +26849,9 @@
   "file": "avsnitt/078-raven-och-paraplyet-i-boken/film/avsnitt-078-de.mp4",
   "status": "schemalagd",
   "name": "078 Der Fuchs und der Regenschirm (tyska)",
-  "approved": 1798506623726
+  "approved": 1798506623726,
+  "publish": "2027-02-10 09:00",
+  "youtube": "https://youtu.be/qsBn4PSyoJQ"
  },
  "098-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-de-1229-0232.mp4",
