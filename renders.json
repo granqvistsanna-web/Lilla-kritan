@@ -1,14 +1,6 @@
 {
- "at": 1798622833,
+ "at": 1798622858,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798620402,
-   "start": 1798620809,
-   "slut": 1798620900,
-   "kod": 0
-  },
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798621285,
-   "start": 1798622607
+   "start": 1798622607,
+   "slut": 1798622856,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/speldosa",
