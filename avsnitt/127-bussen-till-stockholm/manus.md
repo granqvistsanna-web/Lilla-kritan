@@ -184,9 +184,9 @@ Uppdatera LÄGE och Status här. **Slutrendera inte**, det kräver att Sanna har
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27. Mina val i LÄGE gäller tills hon säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager, djur och saker | ✅ klara 2026-12-27 (Google Flow, 0 krediter) | [`bildlista.md`](bildlista.md), `kontaktark.jpg`, `dockor/*/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte. Nallen gungar på färjan med klippet `gungar`, som finns | |
-| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 62 av 62 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Slutet av 42 låg i 43, rättat. **Lyssna på 51** *Bävern.* (whisper hör "Bavin", 15 tecken med taggen). Ingen har lyssnat på ljudet än. **Kvar:** `langder.py`, bygget, `FIKA` (båda talen, även sträckan) och förhandsvisningen med röst, när bilden är klar. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-stockholm/`, `rost-*.txt` |
+| 4 · Röst | **inspelad, delad och kontrollerad 28/12:** 62 av 62 repliker, −3 dBFS, jämförda ord för ord med whisper och varje snitt mätt mot originaltagningen. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till rätt rad. Slutet av 42 låg i 43, rättat. **Lyssna på 51** *Bävern.* (whisper hör "Bavin", 15 tecken med taggen). Ingen har lyssnat på ljudet än. `langder.py`, bygget, `FIKA` och förhandsvisningen med röst är gjorda (natten till 29/12). Ny rad 37b *"Det heter tunnelbana!"* 29/12, 63 rader. Omtagningar kräver ett nytt ja | `assets/ljud/roster/bussen-till-stockholm/`, `rost-*.txt` |
 | 5 · Ljud | ✅ mixen utan röst är gjord. **Ingen har lyssnat** | [`ljud/README.md`](ljud/README.md), `nalle-flow/ljud/bygg-stockholm.py` |
-| 6 · Förhandsvisning | ⏳ version 2 utan röst klar 2026-12-27, på kortet `127` med status `pagar`. Sannas åtta punkter är rättade och avbockade. Version 3 med Malins röst efter inspelningen 28/12, sedan granskar Sanna | kommandona i LÄGE |
+| 6 · Förhandsvisning | ⏳ **med Malins röst, 5:16, på kortet `127` under Att granska sedan 29/12** (`film/avsnitt-127-forhandsvisning.mp4`). Kontrollerat 30/12: inga öppna kommentarer, ingen rad är uppskattad, bild och ljud lika långa. Ingen människa har lyssnat. Väntar på Sanna | kommandona i LÄGE |
 
 ## Kort
 

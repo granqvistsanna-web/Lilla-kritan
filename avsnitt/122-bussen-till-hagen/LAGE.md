@@ -1,5 +1,7 @@
 # 122 Bussen till hagen: läget 2026-12-28
 
+**30/12 kl. 11:40 (schemalagd körning):** inget nytt byggt, allt var redan gjort. Förhandsvisningen med Malins röst (5:02, från 29/12 kl. 15:27, musiken 4 dB lägre) ligger under Att granska och ingen öppen feedback finns. `qa-film.sh` på den filmen: −15,4 LUFS, topp −2,8 dB, bild och ljud lika långa, svart bara vid kritirisen (4:55) och sista halvsekunden, en flagga vid 3:44 som är pausen i *"Oj! Den smakar på bussen!"* över klippet till närbilden. 62 av 62 repliker, ingen "uppskattad" i `hagen_rader.rs`. **Rusttesterna är fortfarande inte körda:** disken hade 11–13 GB ledigt (gränsen är 20) och testbygget tar ett par GB till. **Kvar:** Sanna lyssnar och tittar, testerna, slutrendering.
+
 **Nytt 29/12:** Sannas fem kommentarer är åtgärdade och den nya förhandsvisningen (5:02) ligger under Att granska: hästens man sitter fast, maskrosen ersätter gräset, traktorn med hö ersätter dammen, äppelträdet har ny teckning och geten äter äpplet med riktig käke (`gap` i `stopp/src/hagen.rs`). `FIKA` är 85,533 s. **Kvar:** Sanna tittar, sedan slutrendering. Rusttesterna är inte körda.
 
 **28/12 kl. 20:25:** Malins röst är inlagd och förhandsvisningen med röst (4:56) ligger under Att granska. Den görs med `rendera-hagen.sh snabb` och sedan `satt-ihop-hagen.sh rost`. `FIKA` i `stopp/src/hage.rs` är 80,667 s med de riktiga replikerna. **Kvar:** Sanna lyssnar och tittar, sedan slutrendering. Rusttesterna är fortfarande inte körda. Allt nedanför är äldre.
