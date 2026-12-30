@@ -27224,5 +27224,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-pl.mp4",
   "status": "klar",
   "name": "128 Autobusem do Berlina (polska)"
+ },
+ "130-de": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/130-de-1230-0222.mp4",
+  "duration": 314.4,
+  "rendered": "2026-12-30 02:23 (Mamas röst. Extrakontrollen klar. Språket är kollat av maskin, inte av en tysktalande)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-de.mp4",
+  "status": "klar",
+  "name": "130 Mit dem Bus nach Washington (tyska)"
  }
 }
