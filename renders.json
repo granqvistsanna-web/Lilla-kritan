@@ -1,5 +1,5 @@
 {
- "at": 1798665391,
+ "at": 1798665398,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
-   "koad": 1798662274
+   "koad": 1798662274,
+   "start": 1798665395
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-kaninens-dag-scen.mp4",
