@@ -1,5 +1,5 @@
 {
- "at": 1798630236,
+ "at": 1798631621,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -8,14 +8,6 @@
    "start": 1798623124,
    "slut": 1798623972,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798623526,
-   "start": 1798623648,
-   "slut": 1798623649,
-   "kod": 2
   },
   {
    "text": "produktion/youtube/pussel/pussel-stader2-1-hd-rust.mp4",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798630231,
-   "start": 1798630233
+   "start": 1798630233,
+   "slut": 1798631620,
+   "kod": 0
   }
  ]
 }
