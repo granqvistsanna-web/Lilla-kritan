@@ -1,5 +1,5 @@
 {
- "at": 1798619373,
+ "at": 1798619385,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798589622,
    "start": 1798589727,
    "slut": 1798590317,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798589771,
-   "start": 1798589772,
-   "slut": 1798589783,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/ljud-original/roster/kaninens-dag/1230",
    "vad": "render",
    "koad": 1798619266,
-   "start": 1798619266
+   "start": 1798619266,
+   "slut": 1798619384,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
