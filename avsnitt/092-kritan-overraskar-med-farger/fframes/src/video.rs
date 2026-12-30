@@ -27,6 +27,12 @@
 //! QA 2026-12-23: 3:38 och 4:47 kaninen blundar glatt i stället för halvt; 4:47 armarna runt nallen (kram_armar);
 //!   5:09 ägget vitt med grå skugga (vitt-agg.py).
 //!
+//! 2026-12-28 på slutfilmen ("more face expressions and updated rigs to bunny", "better animation to frog"):
+//!   kaninen: minerna ligger som tidslinjer med mjuka byten (`miner`), egna per sak (`min_for`); blicken följer kritan och sakerna som
+//!   flyger; motorns vinkning, vila, huvudlutning och nickar; raderna glider ihop (`kanin_lage`); "fyll" är en tvåbild så att minen syns.
+//!   grodan: delad i kropp, framben, lår och fot (dela-groda.py) med egen rörelse (`grod`): sats, språng med benen, landning på ljudet,
+//!   kväk med strupsäck, andning, blick och blinkningar.
+//!
 //! Rendera (härifrån): bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../scener/rummet/rummet.mp4
 //!   och cargo run --release -- audio render -o ../scener/rummet/rummet-effekter.wav   (samma filnamn som Playwright-scenen)
 //!   Språken: -- --sprak en|de|pl före render/audio, data/rader-<språk>.json (hamta.mjs --sprak), filerna rummet-<språk>.mp4 och -effekter.wav
@@ -36,6 +42,7 @@ use kritan::klistermarke;
 use kritan::kritan_ritar::{self as kr, Drag, Tider};
 use kritan::ljud::{self, Ljud};
 use kritan::rigg::{Ansikte, Blinka, Pose, Rigg};
+use kritan::ror::Ror;
 use kritan::sak::{Innehall, Sak};
 use serde_json::{Value, json};
 use std::f64::consts::PI;
@@ -71,6 +78,9 @@ const SVART: f64 = 0.6;
 const PAP: (f64, f64, f64, f64) = (760., 110., 900., 580.);
 const PAP_MITT: P = [PAP.0 + PAP.2 / 2., PAP.1 + PAP.3 * 0.52];
 const SAK_STOR: f64 = 440.;
+/// grodans språng till korgkanten: satsen (s efter att flytten börjat) och bågens höjd
+const GROD_SATS: f64 = 0.6;
+const GROD_H: f64 = 150.;
 const VANT: P = [PAP.0 + PAP.2 - 60., PAP.1 + 80.];
 const RAD_Y: f64 = 64.;
 const RAD_D: f64 = 70.;
@@ -122,7 +132,7 @@ fn drag(j: &Value, n: &str) -> Vec<(String, f64)> {
 /// detaljernas och kritskuggans tjocklek mot konturen (som i teckningar.py)
 const DETALJ: f64 = 0.72;
 /// var i korgen sakerna ligger: [dx från korgens mitt, storlek, rot]; feedback 0:54: helt nere i korgen (toppen under framkanten)
-const I_KORG: [(&str, f64, f64, f64); 6] = [("druvor", -80., 128., 8.), ("applet", 60., 116., -10.), ("glass", -10., 150., 16.), ("banan", 20., 190., -24.), ("agg", 90., 96., 12.), ("bar", -20., 110., 0.)];
+const I_KORG: [(&str, f64, f64, f64); 6] = [("druvor", -80., 128., 8.), ("applet", 30., 116., -10.), ("glass", -10., 150., 16.), ("banan", 20., 190., -24.), ("agg", 10., 96., 12.), ("bar", -20., 110., 0.)];
 const I_ORDNING: [&str; 6] = ["bar", "druvor", "applet", "glass", "banan", "agg"];
 const GLADA: [&str; 7] = ["glad", "jatteglad", "fnissig", "stolt", "kawaii", "skrattar", "ivrig"];
 
@@ -176,6 +186,10 @@ const OPT: SakOpt = SakOpt { rot: 0., sx: 1., sy: 1., linje: false, klipp: None 
 
 /// sakens läge: mitt, storlek, rot, var (plats eller "luft"), förloppet i luften, flygningens start- och målplats
 struct Lage { x: f64, y: f64, stor: f64, rot: f64, var: String, u: f64, fran: String, dit: String }
+
+/// grodans läge: bak/fram = bakbenet sträckt / frambenen framåt (0–1), v = nosen upp (grader), sx/sy = tryck, lyft = skutt på kanten (scenens px)
+#[derive(Default)]
+struct Grod { bak: f64, fram: f64, v: f64, sx: f64, sy: f64, lyft: f64, strupe: f64, mun: f64, titt: P, glad: f64 }
 
 struct Skutt { pos: P, luft: bool, u: f64, strack: f64 }
 
@@ -331,12 +345,18 @@ impl Rummet {
         for (a, d, dit, h) in self.ev(n).map_or(&[][..], |e| &e.flytt[..]) {
             if t < *a { break; }
             let mal = self.plats(dit, n);
+            if n == "groda" && t < a + d {   // språnget: sitter kvar och tar sats, lyfter när hopp-ljudet hörs och landar på landa-ljudet
+                let w = kl((t - a - GROD_SATS) / (d - GROD_SATS));
+                if w <= 0. { return Lage { x: fran[0], y: fran[1], stor: fran[2], rot: 0., var: "luft".into(), u: 0., fran: var, dit: dit.clone() }; }
+                return Lage { x: lerp(fran[0], mal[0], w), y: lerp(fran[1], mal[1], w) - 4. * GROD_H * w * (1. - w), stor: lerp(fran[2], mal[2], mjuk(w)), rot: 0., var: "luft".into(), u: 0.5 * bump(0., 1., w), fran: var, dit: dit.clone() };
+            }
             if t < a + d {   // lyfter (en femtedel av tiden: större) och flyger i en båge
                 let u = (t - a) / d;
                 let lyft = (u / 0.25).min(1.);
                 let [x, y, s, r] = if u < 0.2 { [fran[0], fran[1] - 14. * lyft, fran[2] * (1. + 0.06 * lyft), fran[3] - 4. * lyft] } else {
                     let w = kl((u - 0.2) / 0.8); let m = 0.75 * w + 0.25 * mjuk(w);
-                    [lerp(fran[0], mal[0], m), lerp(fran[1], mal[1], m) - h * (PI * w).sin(), lerp(fran[2], mal[2], m), lerp(fran[3], mal[3], m)] };
+                    let mx = if dit == "korg" { 1. - (1. - m).powi(2) } else { m };   // in över korgen först, sedan ner: grodan sitter på högra kanten
+                    [lerp(fran[0], mal[0], mx), lerp(fran[1], mal[1], m) - h * (PI * w).sin(), lerp(fran[2], mal[2], m), lerp(fran[3], mal[3], m)] };
                 return Lage { x, y, stor: s, rot: r, var: "luft".into(), u, fran: var, dit: dit.clone() };
             }
             var = dit.clone(); fran = mal;
@@ -349,15 +369,150 @@ impl Rummet {
     fn ff(&self, n: &str) -> Ansikte { let mut f = kanel::ny_uttryck(&self.rigg, n); if GLADA.contains(&n) { f.glad = [0., 0.]; } f }
     /// kaninen vid t: (fötterna, ansiktet, posen, i luften), med andningen (liv) när den står
     fn kanin_lage(&self, t: f64) -> (P, Ansikte, Pose, bool) {
-        let r = &self.rader[self.rader.iter().rposition(|x| x.s <= t).unwrap_or(0)];
-        let (pos, f, p, luft) = self.kanin_vy(r, t - r.s, t, KAN0);
-        (pos, f, if luft { p } else { liv(&p, t) }, luft)
+        let i = self.rader.iter().rposition(|x| x.s <= t).unwrap_or(0);
+        let r = &self.rader[i];
+        let (pos, mut f, mut p, luft) = self.kanin_vy(r, t - r.s, t, KAN0);
+        // raderna glider ihop i stället för att byta ställning på en bildruta (inte när armarna håller i något)
+        let k = del(0., 0.3, t - r.s);
+        let haller = |v: &str| matches!(v, "ata" | "kram" | "smaka");
+        if i > 0 && k < 1. && !luft && !haller(&r.vy) && !haller(&self.rader[i - 1].vy) {
+            let q = &self.rader[i - 1];
+            let (_, f0, p0, luft0) = self.kanin_vy(q, q.d - 0.001, r.s - 0.001, KAN0);
+            if !luft0 { f = self.rigg.blanda(&f0, &f, k); p = self.rigg.blanda_pose(&p0, &p, k); }
+        }
+        if luft { return (pos, f, p, luft); }
+        let (f, p) = self.rigg.vila(&f, &p, t);   // blickar åt sidan och örat som vippar, bara när kaninen inte tittar på något
+        (pos, f, liv(&p, t), luft)
+    }
+    /// en tidslinje av miner: [(från s, uttrycket, blicken)], mjukt byte. "!" efter namnet: med glada bågögon (GLADA har dem annars öppna).
+    /// Bytet till och från slutna ögon går på 0,15 s, så att inget halvt öga hinner synas.
+    fn miner(&self, tl: f64, l: &[(f64, &str, P)]) -> Ansikte {
+        let en = |&(_, n, titt): &(f64, &str, P)| { let mut f = match n.strip_suffix('!') { Some(n) => self.rigg.uttryck(n), None => self.ff(n) }; f.titt = titt; f };
+        let mut f = en(&l[0]);
+        for x in &l[1..] {
+            if tl <= x.0 { break; }
+            let g = en(x);
+            let blundar = f.glad[0].max(f.glad[1]) != g.glad[0].max(g.glad[1]);
+            f = self.rigg.blanda(&f, &g, del(0., if blundar { 0.15 } else { 0.28 }, tl - x.0));
+        }
+        f
+    }
+    /// kaninens egen min per sak, så att de nio varven inte ser likadana ut: (när den får veta vad det är, rätt färg, i korgen)
+    fn min_for(n: &str) -> (&'static str, &'static str, &'static str) {
+        match n {
+            "applet" => ("kawaii", "jatteglad", "fnissig!"),
+            "banan" => ("jatteglad", "skrattar!", "stolt"),
+            "groda" => ("skrattar!", "kawaii", "skrattar!"),
+            "morot" => ("busig", "ivrig", "glad"),
+            "bar" => ("kawaii", "jatteglad", "blinkar"),
+            "glass" => ("busig", "kawaii", "klurig"),
+            "druvor" => ("fnissig!", "stolt", "mallig"),
+            "nalle" => ("kawaii", "jatteglad!", "glad"),
+            _ => ("blinkar", "glad", "glad"),
+        }
+    }
+    /// blicken från kaninens ögon mot en punkt i scenen (kritans spets, saken som flyger)
+    fn blick_mot(&self, m: P) -> P {
+        let o = self.i_fig(KAN0, [510., 400.]);
+        let (dx, dy) = (m[0] - o[0], m[1] - o[1]);
+        [(dx / 45.).clamp(-14., 14.), (dy / 22.).clamp(-13., 13.)]
+    }
+    /// grodan vid t. Rörlig först när den är färdigfärgad; på papperet före det är den exakt teckningens form.
+    fn grod(&self, t: f64) -> Grod {
+        let Some(e) = self.ev("groda") else { return Grod::default() };
+        let Some(&(tf, _)) = e.fyll.last() else { return Grod::default() };
+        let lever = del(tf + 0.9, tf + 1.3, t);
+        if lever <= 0. { return Grod::default(); }
+        let (a, d) = (e.flytt[0].0, e.flytt[0].1);
+        let (upp, ner) = (a + GROD_SATS, a + d);
+        let (hopp, gron, r3) = (self.rr("groda-hopp").s, self.rr("p-gron").s, self.rr("r3").s);
+        let glad3 = r3 + 1.1 + self.ln(69) + self.ln(70) - 0.1;   // hoppar med kaninen när regnbågen är klar
+        let mut g = Grod { sx: 1., sy: 1., ..Default::default() };
+        // andas, och strupen fladdrar lite i omgångar som på en riktig groda
+        let andas = (1. - (2. * PI * t / 2.8).cos()) / 2.;
+        g.sy += 0.014 * andas * lever; g.sx -= 0.006 * andas * lever;
+        g.strupe = 0.13 * lever * (0.5 - 0.5 * (2. * PI * 2.6 * t).cos()) * del(0.1, 0.5, (t * 0.27).sin());
+        // språnget
+        let w = kl((t - upp) / (ner - upp));
+        let sats = del(upp - 0.42, upp - 0.1, t) * (1. - del(upp - 0.03, upp + 0.07, t));
+        let land = if t > ner { let u = t - ner; (-u / 0.16).exp() * (2. * PI * u / 0.5).cos() * del(0., 0.05, u) } else { 0. };
+        if w > 0. && w < 1. {
+            g.bak = del(0., 0.14, w) * (1. - del(0.5, 0.88, w)); g.fram = del(0.38, 0.8, w);
+            g.v = 20. * del(0., 0.16, w) * (1. - del(0.25, 0.62, w)) - 13. * del(0.5, 0.78, w) * (1. - del(0.88, 1., w));
+            let st = 0.07 * bump(0., 0.5, w); g.sy += st; g.sx -= 0.5 * st;
+        } else if t >= ner { g.fram = 1. - del(ner, ner + 0.14, t); }
+        // små skutt på kanten: (lyfter, luftens längd, höjd i bild)
+        for (h0, dd, h) in [(gron + 4.5, 0.36, 26.), (glad3 - 0.2, 0.4, 34.), (glad3 + 0.4, 0.4, 28.)] {
+            let u = (t - h0) / dd;
+            g.sy -= 0.09 * bump(-0.5, 0.05, u) + 0.08 * bump(0.98, 1.6, u); g.sx += 0.06 * bump(-0.5, 0.05, u) + 0.05 * bump(0.98, 1.6, u);
+            if u > 0. && u < 1. { g.lyft += 4. * h * u * (1. - u); g.bak += 0.5 * bump(0., 0.8, u); g.fram += 0.4 * bump(0.4, 1., u); g.v += 5. * bump(0., 0.6, u) - 3. * bump(0.5, 1., u); }
+        }
+        g.sy -= 0.13 * sats + 0.13 * land; g.sx += 0.09 * sats + 0.09 * land;
+        // kväk: strupsäcken blåses upp, munnen öppnas och kroppen lyfter lite, på ljuden kvak-1 och kvak-2
+        for k in [hopp + 0.1, gron + 0.15, gron + 4.58] {
+            let u = t - k;
+            let b = del(-0.12, 0.08, u) * (1. - del(0.3, 0.62, u));
+            g.strupe = g.strupe.max(b); g.mun = g.mun.max(del(-0.03, 0.05, u) * (1. - del(0.24, 0.4, u))); g.v += 2.5 * b;
+        }
+        // blicken: ner mot korgen före språnget, sedan på kaninen; följer saker som åker ner i korgen och kritan som ritar regnbågen
+        let mal = |n: P, b: P| -> P { let l = ((n[0] - b[0]).hypot(n[1] - b[1])).max(1.); [7. * (n[0] - b[0]) / l, 8. * (n[1] - b[1]) / l] };
+        let kanin = [-7., -4.];
+        g.titt = if t < upp { let k = del(hopp + 0.45, hopp + 0.6, t); [lerp(-7., -3., k), lerp(0., 9., k)] } else if t < ner { [-4., 8.] } else { let k = del(ner + 0.35, ner + 0.5, t); [lerp(-4., kanin[0], k), lerp(8., kanin[1], k)] };
+        if t > ner + 1. {
+            let b = self.plats("kant", "groda");
+            for n in I_ORDNING {
+                for (a, d, _, _) in self.ev(n).map_or(&[][..], |e| &e.flytt[..]) {
+                    let k = del(a - 0.05, a + 0.1, t) * (1. - del(a + d + 0.4, a + d + 0.6, t));
+                    if k > 0. { let q = self.sak_lage(n, t); let m = mal([q.x, q.y], [b[0], b[1]]); g.titt = [lerp(g.titt[0], m[0], k), lerp(g.titt[1], m[1], k)]; g.v += 1.5 * k; }
+                    let u = t - a - d; if u > 0. && u < 0.35 { g.sy -= 0.04 * bump(0., 0.35, u); }   // korgen gungar till under den
+                }
+            }
+            let k = del(self.rr("r1").s + 0.4, self.rr("r1").s + 0.7, t) * (1. - del(self.rr("h1").s, self.rr("h1").s + 0.3, t));
+            g.titt = [lerp(g.titt[0], 3., k), lerp(g.titt[1], -9., k)];
+        }
+        g.glad = [(ner + 1.6, ner + 2.9), (gron + 2.2, gron + 3.6), (glad3 - 0.2, glad3 + 1.4)].iter().fold(0., |m: f64, &(a, b)| m.max(del(a, a + 0.12, t) * (1. - del(b - 0.12, b, t))));
+        g
+    }
+    /// grodans bild ur delarna, i groda-abc.png:s px: frambenen bakom kroppen, foten och låret framför (ordningen och lederna ur ABC G)
+    fn groda_svg<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
+        let g = self.grod(t);
+        let bild = |n: &str, w: f64, tr: String| match ctx.get_image(n) { Some(im) => svgr!(<image href={im.href()} width={w} height="682" transform={tr} />), None => Svgr::empty() };
+        let (e, r) = (g.bak, g.fram);
+        // strupsäcken: en gul bubbla under hakan, över kroppens kant, med linjen bara utåt
+        let k = g.strupe;
+        let sack = if k > 0.01 {
+            let (rx, ry) = (34. + 52. * k, 40. + 42. * k);
+            Some(svgr!(<g transform="rotate(-28 92 292)"><ellipse cx={f1(112. - 34. * k)} cy="292" rx={f1(rx)} ry={f1(ry)} fill="#F6E79A" stroke="#D9C46E" stroke-width={f1(7. * del(0.2, 0.5, k))} />
+                <ellipse cx="136" cy="286" rx={f1(rx)} ry={f1(ry * 0.98)} fill="#F6E79A" />
+                <ellipse cx={f1(98. - 42. * k)} cy={f1(292. - 0.4 * ry)} rx={f1(12. * k)} ry={f1(8. * k)} fill="#fff" opacity="0.55" /></g>))
+        } else { None };
+        // sträckt bakben: vaden ritas i kod mellan låret och hälen, och lårets raka underkant rundas av, så att knät inte får någon skarv
+        let hel = 1. - del(0.02, 0.25, e);
+        let fot = format!("translate({:.1} {:.1}) rotate({:.2} 700 625)", 10. * e, 56. * e, -26. * e);
+        let vad = (e > 0.02).then(|| { let d = format!("M650 530 L{} {}", f1(672. + 6. * e), f1(606. + 50. * e));
+            svgr!(<g stroke-linecap="round" fill="none"><path d={d.clone()} stroke="#557F38" stroke-width="86" /><path d={d} stroke="#6C9849" stroke-width="72" /></g>) });
+        // lutningen kring magens mitt, trycket kring fötterna
+        let tr = format!("translate(392 662) scale({:.4} {:.4}) translate(-392 -662) rotate({:.2} 400 420)", if g.sx == 0. { 1. } else { g.sx }, if g.sy == 0. { 1. } else { g.sy }, g.v);
+        svgr!(<g transform={tr}>
+            {bild("groda-fram.png", 786., format!("rotate({:.2} 300 545)", -16. * e + 26. * r))}
+            {bild("groda-body.png", 787., String::new())}
+            {sack}
+            {vad}
+            {bild("groda-fot.png", 788., fot)}
+            <clipPath id="grodlar"><ellipse cx="586" cy="470" rx={f1(156. + 90. * hel)} ry={f1(138. + 90. * hel)} /></clipPath>
+            <g transform={format!("translate(0 {:.1}) rotate({:.2} 610 415)", 12. * e, -16. * e)}>
+                <g clip-path="url(#grodlar)">{bild("groda-lar.png", 789., String::new())}</g>
+                <path d="M442 512 Q480 606 586 606 Q690 602 728 512" fill="none" stroke="#557F38" stroke-width="8" stroke-linecap="round" opacity={f3(1. - hel)} />
+            </g>
+            {grod_ansikte(&g, blink_sak(t, 5.))}
+        </g>)
     }
     /// när rätt färg börjar fyllas i raden (s in i raden), eller när fel färg gör det
     fn fyll_tl(&self, r: &Rad, fel: bool) -> f64 { self.ev(&r.sak).and_then(|e| e.fyll.iter().find(|x| x.1.is_some() == fel && x.0 >= r.s - 0.01)).map_or(0., |x| x.0 - r.s) }
     fn fft(&self, n: &str, titt: P) -> Ansikte { let mut f = self.ff(n); f.titt = titt; f }
     fn pp(&self) -> Pose { self.rigg.pose0() }
-    fn vink(&self, tl: f64, rikt: f64) -> Pose { let mut p = self.pp(); p.luta = -3.; p.rikt = rikt; p.armar = [0., 86. + 14. * (2. * PI * 1.1 * tl).sin()]; p }
+    /// motorns vinkning (armen bakom kroppen, kroppen vaggar med); k: 0–1 in och ut
+    fn vink(&self, f: &Ansikte, tl: f64, k: f64, rikt: f64) -> (Ansikte, Pose) { let mut p = self.pp(); p.rikt = rikt; Ror::ny(&self.rigg, "kaninen-kanel").vinka(f, &p, tl, k, 1) }
 
     // ---- bilden ----
     fn rita<'a>(&'a self, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
@@ -378,14 +533,14 @@ impl Rummet {
             "tom" => [1.55, kan[0] + 260., GOLV - 330.],
             "kritan-kommer" | "in" => [1.04, 1000., 520.],
             "ritar" | "boll" | "vet-redan" => [1.08, 1010., 530.],
-            "ritar-nara" | "fyll" => pz(1.42),
-            "fel" => [1.18, 900., 458.],   // tvåbild: kaninens min syns när fel färg kommer (rycker till, blir skeptisk)
+            "ritar-nara" => pz(1.42),
+            "fel" | "fyll" => [1.18, 900., 458.],   // tvåbild: kaninens min syns när färgen kommer
             "vanta" => pz(lerp(1.42, 1.55, del(0., r.d, tl))),
             "fraga" => pz(lerp(1.42, 1.52, del(0., r.d, tl))),
             "namn" | "mmm" | "hejda-nara" => nara,
             "groda-hopp" => [1.04, 1000., 560.],
             "tillkorg" => [1.04, 990., 560.],
-            "plocka-groda" => [1.6, KORG[0] + 0.3 * KORG_W, KORG_TOPP - 40.],
+            "plocka-groda" => [2.3, KORG[0] + 0.36 * KORG_W + 40., KORG_TOPP - 50.],   // nära: grodan kväker
             "regn-tack" => [1.12, 1010., 560.],   // regnbågen flyttad åt höger (1:53 i v3): hela bågen och kaninen i bild
             _ => hel,
         };
@@ -447,7 +602,7 @@ impl Rummet {
 
         // kritan i introt: kommer in, nickar (ja!), står kvar tills äpplet börjar ritas
         let i4 = self.rr("i4").s;
-        if r.vy == "kritan-kommer" || self.ev("applet").is_some_and(|e| t < e.rit[0].0 && t >= i4) {
+        if self.ev("applet").is_some_and(|e| t < e.rit[0].0 - 0.7 && t >= i4) {
             let a = i4 + 0.3 + self.ln(4) - 0.4;
             let nk = 16. * (bump(self.t_nick, self.t_nick + 0.35, t) + bump(self.t_nick + 0.4, self.t_nick + 0.75, t));
             let tt = Tider { inn: [a, a + 0.8], rit: [a + 0.8, a + 0.8], vanta: [a + 0.8, a + 0.81], ut: [1e9, 1e9] };
@@ -455,6 +610,13 @@ impl Rummet {
         }
 
         // saken på papperet (teckningen och färgen) och kritan; i famnen; i luften
+        let mut blick: Option<P> = None;
+        // grodan på korgkanten (rörelsen i grod()), före sakerna: det som flyger går framför grodan
+        { let q = self.sak_lage("groda", t); if q.var == "kant" {
+            let g = self.grod(t);
+            // följer korgkanten när korgen trycks ihop
+            self.sak(ctx, &mut l, Lag::Saker, "groda", q.x, q.y - g.lyft + (1. - gung[1]) * KORG_H, q.stor, OPT, t, zoom);
+        } }
         for s in &self.saker {
             let n = s.namn;
             let Some(e) = self.ev(n) else { continue };
@@ -467,6 +629,7 @@ impl Rummet {
                     let fran = if n == "applet" { Some(VANT) } else { None };
                     if t < tt.ut[1] {
                         let [st, sp, sl] = pts.unwrap_or([VANT, VANT, VANT]);
+                        if t > tt.rit[0] && t < tt.rit[1] { blick = Some(sp); }
                         self.krita(ctx, &mut l, t, &tt, st, sp, sl, VANT, fran, ks, 0.);
                     }
                     if let Some(tf) = e.fyll.iter().filter(|x| t >= x.0).last() { if t < tf.0 + 1.8 { l.krita.push(kr::gnistor(q.x, q.y, SAK_STOR * 0.55, t - tf.0, 5, 44.)); } }
@@ -476,6 +639,7 @@ impl Rummet {
                     l.saker.push(svgr!(<g transform={format!("rotate({:.3} {} {GOLV})", self.kram(t)[1], KAN0[0])}>{f.saker}</g>));
                 }
                 "luft" => {
+                    blick = Some([q.x, q.y]);
                     // feedback 0:54: på väg ner i korgen (eller upp ur den) ritas saken bakom korgens framsida när den är under kanten,
                     // så att den åker över kanten och ner, aldrig genom sidan
                     let vid_korg = (q.dit == "korg" || q.fran == "korg") && (q.x - KORG[0]).abs() < KORG_W / 2. && q.y + q.stor / 2. > KORG_TOPP + KORG_RY;
@@ -491,12 +655,7 @@ impl Rummet {
         if r.vy == "kram" { let [k, luta] = self.kram(t); if k > 0. {
             l.saker.push(svgr!(<g transform={format!("rotate({luta:.3} {} {GOLV})", KAN0[0])}>{self.kram_armar(ctx, k)}</g>));
         } }
-        // grodan på korgkanten (studsar när den kväkar i picknicken), nallen på filten, moroten i handen
-        { let q = self.sak_lage("groda", t); if q.var == "kant" {
-            let b = if r.vy == "plocka-groda" { bump(0.1, 0.5, tl) + bump(0.75, 1.15, tl) } else { 0. };
-            let ld = self.landat("groda", t); let s2 = if ld > 0. { bump(ld, ld + 0.3, t) } else { 0. };
-            self.sak(ctx, &mut l, Lag::Saker, "groda", q.x, q.y - 50. * b, q.stor, SakOpt { sx: 1. + 0.06 * s2, sy: 1. - 0.08 * s2 + 0.05 * b, ..OPT }, t, zoom);
-        } }
+        // nallen på filten, moroten i handen
         { let q = self.sak_lage("nalle", t); if q.var == "golv" {
             l.golv.push(skugga(q.x, q.y + q.stor / 2. - 4., q.stor * 0.4, 0.12));
             self.sak(ctx, &mut l, Lag::Saker, "nalle", q.x, q.y, q.stor, OPT, t, zoom);
@@ -506,7 +665,9 @@ impl Rummet {
         } }
 
         // kaninen
-        let (pos, f, p, luft) = self.kanin_lage(t);
+        let (pos, mut f, p, luft) = self.kanin_lage(t);
+        // blicken följer kritans spets medan den ritar, och saken som flyger
+        if let Some(m) = blick.filter(|_| matches!(r.vy.as_str(), "ritar" | "ritar-nara" | "boll" | "vet-redan" | "tillkorg" | "groda-hopp" | "ge" | "plocka")) { f.titt = self.blick_mot(m); }
         // nya stilen (Sanna 2026-12-23, "update to latest kanel"): öronens och svansens spetsar följer efter rörelsen, hoppen räknas med
         let ny = kanel::folj(&|u| { let (q, f, p, _) = self.kanin_lage(u); (f, p, [(q[0] - KAN0[0]) / DS, (q[1] - GOLV) / DS]) }, t);
         l.platta.push(svgr!(<ellipse cx={f1(pos[0] + 46.)} cy={f1(pos[1] - 372.)} rx="262" ry="330" fill="#1f4a78" opacity="0.13" filter="url(#vaggskugga)" clip-path="url(#vaggklipp)" />));
@@ -700,6 +861,7 @@ impl Rummet {
         let fl = self.farg_lage(n, t);
         let im = ctx.get_image(if n == "bar" && t >= self.rr("bar-smaka").s { "bar-2.png" } else { s.bild });   // två bär kvar när kaninen tagit ett
         let bild = |farg: &str| -> Svgr<'a> {
+            if n == "groda" { return self.groda_svg(ctx, t); }
             let Some(im) = im.as_ref() else { return Svgr::empty() };
             let ansikte = ansikte(n, blink_sak(t, n.len() as f64));
             if farg == "ratt" { svgr!(<g><image href={im.href()} width={w} height={h} />{ansikte}</g>) }
@@ -853,53 +1015,101 @@ impl Rummet {
         let pp = |rikt: f64| { let mut p = self.pp(); p.rikt = rikt; p };
         let titt_pap = [14., -8.];
         let ln = |n: usize| self.ln(n);
+        let (mn, mf, mk) = Self::min_for(&r.sak);
+        // huvudet på sned (graderna ur posens boj, örat på den sidan släpar) och en lugn vaggning
+        let sned = |p: &mut Pose, v: f64| { p.boj += v; p.oron = [p.oron[0] - 0.8 * v, p.oron[1] + 0.8 * v]; };
         match r.vy.as_str() {
             "hej" => {
                 let s = hoppa(tl, &[[-300., GOLV], [-40., GOLV], [200., GOLV], KAN0], &[0.6, 1.05, 1.5], 0.42, 55.);
-                let p = if tl > 1.9 { self.vink(tl - 1.9, 0.) } else { let mut p = pp(0.6); p.strack = s.strack; p.armar = [0., 30.]; hopp(&s, p) };
-                (if tl > 1.5 { KAN0 } else { s.pos }, self.ff("jatteglad"), p, s.luft)
+                let f = self.miner(tl, &[(0., "ivrig", [8., 0.]), (1.6, "jatteglad", [0., 0.]), (3., "blinkar", [0., 0.]), (3.7, "kawaii", [0., 0.]), (4.4, "jatteglad", [0., 0.])]);
+                if tl > 1.9 { let (f, p) = self.vink(&f, tl - 1.9, del(1.9, 2.3, tl), 0.); return (KAN0, f, p, false); }
+                let mut p = pp(0.6 * (1. - del(1.5, 1.9, tl))); p.strack = s.strack; p.armar = [0., 30. * (1. - del(1.5, 1.9, tl))];
+                (if tl > 1.5 { KAN0 } else { s.pos }, f, hopp(&s, p), s.luft)
             }
-            "korg" => { let k = mjuk(tl / 0.4) * (1. - del(r.d - 0.9, r.d - 0.4, tl)); let (f, p) = self.rigg.peka(&self.ff("stolt"), &self.pp(), [1000., 900.], k); (kan, f, p, false) }
-            "tom" => {
-                let f = if tl > 0.3 + ln(3) * 0.6 { self.fft("tanker", [12., 10.]) } else { self.fft("nyfiken", [12., 10.]) };
-                let mut p = pp(0.5); p.luta = -4. * del(0., 0.6, tl); let o = 10. * del(1.5, 2.4, tl); p.oron = [o, o];
+            "korg" => {
+                let k = mjuk(tl / 0.4) * (1. - del(r.d - 0.9, r.d - 0.4, tl));
+                let f = self.miner(tl, &[(0., "glad", [0., 0.]), (0.5, "stolt", [0., 0.]), (0.3 + ln(2), "jatteglad", [0., 0.])]);
+                let mut p = self.pp(); p.strack = 0.03 * bump(0.2 + ln(2), 0.9 + ln(2), tl);
+                let (f, p) = self.rigg.peka(&f, &p, [1000., 900.], k); (kan, f, p, false)
+            }
+            "tom" => {   // tittar ner i korgen, stora ögon: den är tom! och blir lite ledsen
+                let tom = 0.3 + ln(3) * 0.62;
+                let f = self.miner(tl, &[(0., "glad", [8., 6.]), (0.5, "nyfiken", [13., 11.]), (tom, "forvanad", [13., 11.]), (tom + 1.1, "ledsen", [6., 5.])]);
+                let ner = del(0.4, 1., tl) * (1. - del(tom + 1., tom + 1.5, tl));
+                let mut p = pp(0.5); p.boj = 3.5 * ner; p.upp = -0.7 * ner; p.strack = -0.02 * ner; p.nick = [0.5 * ner; 2];
                 (kan, f, p, false)
             }
             "kritan-kommer" => {
-                let t5 = 0.3 + ln(4) + 1.4 + ln(5); let s = hippa(kan, tl, t5 + 0.5, 60.);
-                let f = if tl > 0.3 + ln(4) + 0.6 { self.fft("jatteglad", [14., -14.]) } else { self.fft("nyfiken", [14., -14.]) };
-                let mut p = pp(0.45); p.strack = s.strack;
+                let (a, t5) = (0.3 + ln(4), 0.3 + ln(4) + 1.4 + ln(5)); let s = hippa(kan, tl, t5 + 0.5, 60.);
+                let f = self.miner(tl, &[(0., "ledsen", [12., -10.]), (0.6, "nyfiken", [14., -14.]), (a - 0.1, "overraskad", [14., -14.]), (a + 0.9, "ivrig", [14., -14.]), (t5 + 0.1, "skrattar!", [0., 0.])]);
+                let mut p = pp(0.45); p.strack = s.strack; p.upp = 0.5 * del(0.5, 1., tl); let u = del(t5 - 0.1, t5 + 0.2, tl); p.armar = [34. * u; 2];
                 (s.pos, f, hopp(&s, p), s.luft)
             }
-            "ritar" | "in" => {
+            "ritar" | "in" | "ritar-nara" => {   // följer kritan med blicken, funderar, och blir ivrig när den börjar ana
+                let l: &[(f64, &str, P)] = match r.sak.as_str() {
+                    "applet" => &[(0., "nyfiken", [14., -8.]), (2.6, "tanker", [14., -8.]), (4.6, "ivrig", [14., -8.])],
+                    "banan" => &[(0., "nyfiken", [14., -8.]), (1.4, "klurig", [14., -8.]), (3.8, "glad", [14., -8.])],
+                    "groda" => &[(0., "tanker", [14., -8.]), (1.6, "nyfiken", [14., -8.]), (4., "overraskad", [14., -8.])],
+                    "morot" => &[(0., "ivrig", [14., -8.]), (2., "busig", [14., -8.]), (3.4, "jatteglad", [14., -8.])],
+                    "bar" => &[(0., "forvanad", [14., -8.]), (1.8, "nyfiken", [14., -8.]), (4.2, "klurig", [14., -8.])],
+                    "nalle" => &[(0., "nyfiken", [14., -8.]), (2.4, "skeptisk", [14., -8.]), (4.6, "tanker", [14., -8.]), (6.6, "ivrig", [14., -8.])],
+                    "agg" => &[(0., "glad", [14., -8.]), (1.5, "tanker", [14., -8.]), (3.5, "klurig", [14., -8.])],
+                    _ => &[(0., "nyfiken", [14., -8.]), (2.5, "glad", [14., -8.])],
+                };
                 let perk = del(1.2, 1.8, tl);
-                let mut p = pp(0.5); p.luta = 3. * (tl * 1.4).sin(); p.oron = [-8. * perk, -8. * perk];
-                (kan, self.fft(if perk > 0.5 { "ivrig" } else { "nyfiken" }, titt_pap), p, false)
+                let mut p = pp(0.5); p.luta = 1.5 * (tl * 1.1).sin(); p.oron = [-6. * perk; 2]; p.upp = 0.25;
+                sned(&mut p, 3.2 * (tl * 0.8).sin() * del(0., 0.8, tl));
+                (kan, self.miner(tl, l), p, false)
             }
-            "boll" => { let mut p = pp(0.45); p.luta = 6. * (tl * 1.1).sin(); let a = 24. * del(0.3, 0.8, tl); p.armar = [a, a]; (kan, self.fft(if tl > 1.6 { "klurig" } else { "tanker" }, [14., -8.]), p, false) }
+            "boll" => {   // "Kaninen tror att det är en boll": funderar, är säker på sin sak, och tvekar när Malin frågar
+                let tror = 1.2 + 0.55 * ln(21);
+                let f = self.miner(tl, &[(0., "tanker", titt_pap), (1.3, "klurig", titt_pap), (tror, "stolt", titt_pap), (1.2 + ln(21) + 0.3, "skeptisk", titt_pap), (r.d - 1., "nyfiken", titt_pap)]);
+                let mut p = pp(0.45); let u = del(0.3, 0.8, tl) * (1. - del(1.2 + ln(21), 1.6 + ln(21), tl)); p.armar = [20. * u; 2];
+                p.strack = 0.03 * bump(tror, tror + 0.8, tl);
+                sned(&mut p, -3.5 * del(0.2, 0.9, tl) * (1. - del(tror - 0.1, tror + 0.2, tl)) + 4. * del(1.5 + ln(21), 2. + ln(21), tl));
+                (kan, f, p, false)
+            }
             "vet-redan" => {
                 let s = hoppa(tl, &[kan, kan, kan], &[2.35, 2.85], 0.38, 45.); let perk = del(1.5, 1.8, tl);
-                // efter hoppet är kaninen mallig en stund (den visste!), sedan tittar den på när blasten ritas
-                let f = if tl > 3.3 && tl < 5.1 { self.ff("mallig") } else if tl > 2.0 { self.fft("jatteglad", titt_pap) } else { self.fft(if perk > 0. { "ivrig" } else { "nyfiken" }, titt_pap) };
-                let mut p = pp(0.5); p.strack = s.strack + 0.04 * del(3.3, 3.7, tl) * (1. - del(4.8, 5.2, tl)); p.oron = [-12. * perk, -12. * perk];
+                // efter hoppet är kaninen mallig en stund (den visste!), sedan busig: "Vet du också?"
+                let f = self.miner(tl, &[(0., "nyfiken", titt_pap), (1.5, "ivrig", titt_pap), (2., "jatteglad", titt_pap), (3.3, "mallig", titt_pap), (5.1, "blinkar", [0., 0.]), (6.1, "ivrig", titt_pap)]);
+                let stolt = del(3.3, 3.7, tl) * (1. - del(4.8, 5.2, tl));
+                let mut p = pp(0.5); p.strack = s.strack + 0.04 * stolt; p.upp = 0.5 * stolt; p.oron = [-12. * perk; 2];
                 (s.pos, f, hopp(&s, p), s.luft)
             }
             "namn" => {
-                let s = hippa(kan, tl, 0.2 + ln(r.malin[0].0) + 0.5, 42.);
-                let mut p = pp(0.35); p.strack = s.strack;
-                (s.pos, self.fft(if r.sak.len() % 2 == 1 { "kawaii" } else { "jatteglad" }, [14., -4.]), hopp(&s, p), s.luft)
+                let t0 = 0.2 + ln(r.malin[0].0);
+                let s = hippa(kan, tl, t0 + 0.5, 42.);
+                let f = self.miner(tl, &[(0., "overraskad", [14., -4.]), (t0 * 0.7, mn, if matches!(mn, "blinkar" | "kawaii" | "busig") { [0., 0.] } else { [14., -4.] })]);
+                let mut p = pp(0.35 * (1. - del(t0, t0 + 0.4, tl))); p.strack = s.strack; let u = del(t0 + 0.05, t0 + 0.3, tl); p.armar = [22. * u; 2];
+                sned(&mut p, if r.sak.len() % 2 == 1 { 3. } else { -3. } * del(t0 + 0.6, t0 + 1.1, tl));
+                (s.pos, f, hopp(&s, p), s.luft)
             }
-            "nej" => { let (f, p) = self.rigg.skaka_huvud(&self.fft("fnissig", [10., -4.]), &pp(0.3), tl - 0.2, 2.6, 2.5); (kan, f, p, false) }
-            "pekar" => { let k = mjuk(tl / 0.5) * (1. - del(r.d - 1.2, r.d - 0.7, tl)); let (f, p) = self.rigg.peka(&self.fft("stolt", [4., 10.]), &self.pp(), [470., 700.], k); (kan, f, p, false) }
-            "groda-hopp" => {
-                let ld = self.landat("groda", t);
-                let s = if ld > 0. { hippa(kan, t - ld, 0.55, 40.) } else { Skutt { pos: kan, luft: false, u: 0., strack: 0. } };
-                let mut p = pp(0.4); p.strack = s.strack;
-                (s.pos, self.fft(if ld > 0. { "skrattar" } else { "forvanad" }, [14., if ld > 0. { 4. } else { -4. }]), hopp(&s, p), s.luft)
+            "nej" => {   // tjurig, skakar på huvudet, och fnissar åt det
+                let f = self.miner(tl, &[(0., "skeptisk", [12., -3.]), (0.5, "uttrakad", [4., 0.]), (2.9, "fnissig!", [0., 0.]), (4.4, "blinkar", [0., 0.]), (5.3, "glad", titt_pap)]);
+                let (f, mut p) = self.rigg.skaka_huvud(&f, &pp(0.3), tl - 0.3, 2.6, 2.5);
+                sned(&mut p, 3. * del(3., 3.5, tl) * (1. - del(5., 5.5, tl)));
+                (kan, f, p, false)
+            }
+            "pekar" => {
+                let f = self.miner(tl, &[(0., "skeptisk", [12., -4.]), (0.7, "busig", [0., 0.]), (0.6 + ln(50) * 0.55, "stolt", [4., 10.]), (0.6 + ln(50) + 0.2, "klurig", titt_pap), (r.d - 1., "ivrig", titt_pap)]);
+                let k = mjuk(tl / 0.5) * (1. - del(r.d - 1.2, r.d - 0.7, tl));
+                let (f, mut p) = self.rigg.peka(&f, &self.pp(), [470., 700.], k);
+                p.nick = [0.6 * bump(1., 1.6, tl) + 0.6 * bump(1.8, 2.4, tl); 2];
+                (kan, f, p, false)
+            }
+            "groda-hopp" => {   // ögonen följer grodan ner, kaninen baxnar och skrattar, böjer sig mot den och fnissar
+                let ld = self.ev("groda").map_or(1e9, |e| e.flytt[0].0 + e.flytt[0].1) - r.s;
+                let s = hippa(kan, tl - ld, 0.75, 40.);
+                let g = [14., 9.];
+                let f = self.miner(tl, &[(0., "nyfiken", [14., -4.]), (0.3, "forvanad", [14., -4.]), (ld - 0.6, "overraskad", [14., 2.]), (ld + 0.3, "skrattar!", g), (ld + 1.7, "jatteglad", g), (ld + 2.7, "kawaii", g), (5.1, "fnissig!", g)]);
+                let mut p = pp(0.4); p.strack = s.strack + 0.03 * bump(ld - 0.6, ld + 0.1, tl); let mot = del(ld + 1.3, ld + 1.9, tl); p.upp = -0.5 * mot; p.boj = 3. * mot;
+                p.nick = [0.5 * mot * bump(ld + 2., ld + 2.6, tl); 2];
+                (s.pos, f, hopp(&s, p), s.luft)
             }
             "ge" => {
-                let f = if tl > 0.9 { self.fft("jatteglad", [12., 4.]) } else { self.fft("ivrig", [14., -4.]) };
-                let mut p = pp(0.3); p.armar = [6., if tl > 0.8 { 62. } else { 10. }];
+                let f = self.miner(tl, &[(0., "ivrig", [14., -4.]), (0.9, "jatteglad", [12., 4.]), (1.7, "kawaii", [0., 0.])]);
+                let mut p = pp(0.3); p.armar = [6., lerp(10., 62., del(0.5, 0.9, tl))]; let (f, p) = if tl > 1.7 { self.rigg.nicka(&f, &p, tl - 1.7, 0.7, 1.) } else { (f, p) };
                 (kan, f, p, false)
             }
             "smaka" => { let (f, p) = self.smakar(tl); (kan, f, p, false) }
@@ -907,56 +1117,90 @@ impl Rummet {
                 let (f, p) = self.ater(tl);
                 (kan, f, p, false)
             }
-            "mmm" => { let mut f = self.ff("glad"); f.glad = [1., 1.]; let mut p = self.pp(); p.luta = 3. * (tl * 1.2).sin(); (kan, f, p, false) }
+            "mmm" => {   // blundar och njuter, slickar sig om munnen och kikar mot glassen
+                let f = self.miner(tl, &[(0., "glad", titt_pap), (0.3, "jatteglad!", [0., 0.]), (0.9, "mallig", [0., 0.]), (2.6, "busig", [0., 0.])]);
+                let mut p = self.pp(); p.luta = 2. * (tl * 1.2).sin(); sned(&mut p, 3. * (tl * 1.5).sin() * del(0., 0.5, tl)); p.bred = 0.015 * bump(0.3, 1.9, tl);
+                (kan, f, p, false)
+            }
             "tillkorg" => {
-                let ld = self.landat(&r.sak, t);
-                let s = if ld > 0. { hippa(kan, t - ld, 0.5, 34.) } else { Skutt { pos: kan, luft: false, u: 0., strack: 0. } };
-                let mut p = pp(0.4); p.strack = s.strack;
-                (s.pos, self.fft(if ld > 0. { "fnissig" } else { "nyfiken" }, [14., if ld > 0. { 8. } else { -6. }]), hopp(&s, p), s.luft)
+                let e = self.ev(&r.sak).and_then(|e| e.flytt.first()).map_or((1e9, 0.), |x| (x.0 - r.s, x.1));
+                let (a, ld) = (e.0, e.0 + e.1);
+                let s = if r.sak == "agg" { Skutt { pos: kan, luft: false, u: 0., strack: 0. } } else { hippa(kan, tl - ld, 0.5, 34.) };
+                let f = if r.sak == "agg" {   // "Försiktigt, försiktigt": håller andan, sedan en lättad blinkning
+                    self.miner(tl, &[(0., "forvanad", [14., -6.]), (a + 0.3, "overraskad", [14., 0.]), (ld + 0.15, "jatteglad!", [0., 0.]), (ld + 1.1, "glad", [14., 8.])])
+                } else { self.miner(tl, &[(0., "nyfiken", [14., -6.]), (a + 0.15, "ivrig", [14., -2.]), (ld + 0.1, mk, if mk == "stolt" { [4., 4.] } else { [10., 7.] })]) };
+                let mut p = pp(0.4); p.strack = s.strack - 0.025 * bump(a + 0.4, ld + 0.5, tl); let mot = bump(a, ld + 0.6, tl); p.upp = -0.5 * mot; p.boj = 2.5 * mot;
+                (s.pos, f, hopp(&s, p), s.luft)
             }
             "kram" => {
                 let ([k, luta], e) = (self.kram(t), self.ev("nalle").unwrap());
                 let (a, b) = (e.flytt[0].0 + e.flytt[0].1, e.flytt[1].0);
-                let mut f = self.ff("jatteglad"); f.glad = [del(a, a + 0.15, t) * (1. - del(b - 0.15, b, t)); 2];   // blundar glatt, helt (inte halvt)
+                let mut f = self.miner(t - a, &[(-9., "ivrig", [12., 0.]), (0., "jatteglad", [0., 6.]), (b - a, "kawaii", [12., 8.])]); f.glad = [del(a, a + 0.15, t) * (1. - del(b - 0.15, b, t)); 2];   // blundar glatt, helt (inte halvt)
                 let mut p = self.pp(); p.gom = [k; 2]; p.luta = luta;   // riggens armar in bakom kroppen; kramens armar ritas framför nallen
                 (kan, f, p, false)
             }
-            "picknick" => { let s = hippa(kan, tl, 0.5 + ln(57) + 0.3, 60.); let mut p = self.pp(); p.strack = s.strack; (s.pos, self.ff("jatteglad"), hopp(&s, p), s.luft) }
-            "plocka" => {
-                let a = self.ev(&r.sak).and_then(|e| e.flytt.iter().find(|x| x.2 == "visa" && x.0 >= r.s)).map_or(1e9, |x| x.0);
-                let vis = t >= a + 0.4;
-                let mut p = pp(0.35); p.armar = [6., if vis { 64. } else { 10. }];
-                (kan, if vis { self.fft("jatteglad", [14., -2.]) } else { self.fft("nyfiken", [14., 8.]) }, p, false)
+            "picknick" => {
+                let t1 = 0.5 + ln(57); let s = hippa(kan, tl, t1 + 0.3, 60.);
+                let f = self.miner(tl, &[(0., "stolt", [6., 6.]), (1.4, "glad", [12., 8.]), (t1 - 0.1, "jatteglad", [0., 0.]), (t1 + 0.7, "skrattar!", [0., 0.])]);
+                let mut p = self.pp(); p.strack = s.strack; p.armar = [36. * del(t1 - 0.2, t1 + 0.1, tl) * (1. - del(r.d - 0.5, r.d - 0.1, tl)); 2];
+                (s.pos, f, hopp(&s, p), s.luft)
             }
-            "plocka-groda" => (kan, self.fft("skrattar", [14., 4.]), pp(0.45), false),
-            "regn-ritar" | "regn-vanta" => (kan, self.fft("nyfiken", [8., -14.]), pp(0.2), false),
+            "plocka" => {   // tittar ner i korgen och håller hemligheten, sträcker sig efter saken, visar upp den med sakens egen min
+                let e = self.ev(&r.sak);
+                let a = e.and_then(|e| e.flytt.iter().find(|x| x.2 == "visa" && x.0 >= r.s)).map_or(1e9, |x| x.0) - r.s;
+                let ner = e.and_then(|e| e.flytt.iter().find(|x| x.2 == "korg" && x.0 >= r.s)).map_or(1e9, |x| x.0) - r.s;
+                let (gissa, visa): (&str, &str) = match r.sak.as_str() { "applet" => ("klurig", "jatteglad"), "banan" => ("busig", "fnissig!"), "druvor" => ("mallig", "kawaii"), _ => ("klurig", "busig") };
+                let f = self.miner(tl, &[(0., "nyfiken", [14., 9.]), (0.4 * a, gissa, [0., 0.]), (a - 0.5, "ivrig", [14., 8.]), (a + 0.5, visa, if visa == "jatteglad" { [14., -2.] } else { [0., 0.] }), (ner - 0.2, "glad", [14., 6.])]);
+                let titta = del(0., 0.4, tl) * (1. - del(0.4 * a - 0.2, 0.4 * a + 0.1, tl)) + bump(a - 0.6, a + 0.5, tl);
+                let mut p = pp(0.35); p.armar = [6., lerp(10., 64., del(a + 0.15, a + 0.5, tl) * (1. - del(ner + 0.1, ner + 0.5, tl)))];
+                p.upp = -0.5 * titta; p.boj = 3. * titta; p.strack = 0.03 * bump(a + 0.5, a + 1.1, tl);
+                (kan, f, p, false)
+            }
+            "plocka-groda" => (kan, self.miner(tl, &[(0., "overraskad", [14., 4.]), (1.2, "skrattar!", [14., 4.])]), pp(0.45), false),
+            "regn-ritar" => {
+                let f = self.miner(tl, &[(0., "nyfiken", titt_pap), (2., "forvanad", titt_pap), (4., "overraskad", titt_pap), (5.6, "ivrig", titt_pap)]);
+                let mut p = pp(0.3); p.upp = 0.6 * del(0.5, 2.5, tl); p.boj = -2.5 * del(1.5, 3.5, tl);   // lutar sig bakåt för att se hela bågen
+                (kan, f, p, false)
+            }
+            "regn-vanta" => {
+                let mut p = pp(0.3); p.upp = 0.5; sned(&mut p, 3.5 * del(1.4, 2., tl) - 7. * del(3.2, 3.9, tl));
+                (kan, self.miner(tl, &[(0., "ivrig", titt_pap), (1.4, "tanker", titt_pap), (3.2, "klurig", titt_pap)]), p, false)
+            }
             "regn-fyll" => {
                 let t1 = 1.1 + ln(69) + ln(70); let s = hoppa(tl, &[kan, kan, kan], &[t1 - 0.1, t1 + 0.4], 0.42, 70.);
-                let mut p = pp(0.2); p.strack = s.strack;
-                (s.pos, self.fft(if tl > 0.8 { "jatteglad" } else { "nyfiken" }, [8., -14.]), hopp(&s, p), s.luft)
+                let f = self.miner(tl, &[(0., "nyfiken", titt_pap), (0.9, "overraskad", titt_pap), (2., "jatteglad", titt_pap), (t1 - 0.5, "skrattar!", [0., 0.])]);
+                let mut p = pp(0.2); p.strack = s.strack; p.armar = [38. * del(t1 - 0.7, t1 - 0.4, tl) * (1. - del(r.d - 0.4, r.d, tl)); 2];
+                (s.pos, f, hopp(&s, p), s.luft)
             }
-            "regn-tack" => (kan, self.fft("glad", [12., -12.]), self.vink(tl, 0.3), false),
-            "hejda-nara" => {
+            "regn-tack" => { let (f, p) = self.vink(&self.miner(tl, &[(0., "glad", [12., -12.]), (0.9, "kawaii", [0., 0.])]), tl, del(0., 0.4, tl), 0.3 * (1. - del(0.7, 1.1, tl))); (kan, f, p, false) }
+            "hejda-nara" => {   // "Vad sa du, kaninen?": viskar något busigt, väntar, nickar ja
                 let n0 = 0.4 + ln(72);
-                let (f, p) = if tl > n0 && tl < n0 + 1.2 { self.rigg.nicka(&self.ff("glad"), &self.pp(), tl - n0, 1.2, 2.) } else { (self.ff("glad"), self.pp()) };
+                let f = self.miner(tl, &[(0., "glad", [12., -6.]), (0.5, "klurig", [0., 0.]), (1.5, "ivrig", [0., 0.]), (n0 - 0.7, "nyfiken", [0., -2.]), (n0 + 0.1, "jatteglad!", [0., 0.]), (n0 + 1.4, "kawaii", [0., 0.]), (r.d - 0.9, "blinkar", [0., 0.])]);
+                let mut p = self.pp(); sned(&mut p, 4. * del(0.4, 0.9, tl) * (1. - del(n0 - 0.4, n0, tl)));
+                let (f, p) = if tl > n0 && tl < n0 + 1.2 { self.rigg.nicka(&f, &p, tl - n0, 1.2, 2.) } else { (f, p) };
                 (kan, f, p, false)
             }
-            "hejda" => (kan, self.ff("jatteglad"), if tl > 0.3 { self.vink(tl - 0.3, 0.) } else { self.pp() }, false),
+            "hejda" => {
+                let f = self.miner(tl, &[(0., "jatteglad", [0., 0.]), (1.6, "glad", [0., 0.]), (2.8, "blinkar", [0., 0.]), (3.6, "jatteglad", [0., 0.]), (5., "kawaii", [0., 0.])]);
+                let (f, p) = self.vink(&f, tl - 0.3, del(0.3, 0.7, tl), 0.); (kan, f, p, false)
+            }
             "fel" => {   // fel färg: kaninen rycker till (överraskad) och blir sedan skeptisk, med ett ögonbryn uppe
                 let tf = self.fyll_tl(r, true);
-                let (a, b) = (del(tf + 0.2, tf + 0.4, tl), del(tf + 1.5, tf + 1.9, tl));
-                let f = self.rigg.blanda(&self.rigg.blanda(&self.fft("nyfiken", titt_pap), &self.fft("overraskad", titt_pap), a), &self.fft("skeptisk", [12., -3.]), b);
-                let mut p = pp(0.45); p.strack = 0.035 * bump(tf + 0.2, tf + 0.8, tl); p.luta = -3.5 * b;
+                let f = self.miner(tl, &[(0., "nyfiken", titt_pap), (tf + 0.2, "overraskad", titt_pap), (tf + 1.5, "skeptisk", [12., -3.])]);
+                let mut p = pp(0.45); p.strack = 0.035 * bump(tf + 0.2, tf + 0.8, tl); sned(&mut p, -4. * del(tf + 1.5, tf + 2., tl));
                 (kan, f, p, false)
             }
-            "fyll" => {   // rätt färg: öronen upp och stora ögon, sedan jätteglad med armarna lite upp
+            "fyll" => {   // rätt färg: öronen upp och stora ögon, sedan sakens egen min med armarna lite upp
                 let tf = self.fyll_tl(r, false);
-                let (a, b) = (del(tf + 0.15, tf + 0.35, tl), del(tf + 0.9, tf + 1.2, tl));
-                let f = self.rigg.blanda(&self.rigg.blanda(&self.fft("nyfiken", titt_pap), &self.fft("overraskad", titt_pap), a), &self.fft("jatteglad", titt_pap), b);
-                let mut p = pp(0.45); p.strack = 0.03 * bump(tf + 0.15, tf + 0.7, tl); p.armar = [18. * b, 18. * b]; p.luta = 2.5 * b * ((tl - tf) * 2.2).sin();
+                let b = del(tf + 0.9, tf + 1.2, tl);
+                let f = self.miner(tl, &[(0., "nyfiken", titt_pap), (tf + 0.15, "overraskad", titt_pap), (tf + 0.95, mf, if mf == "kawaii" { [0., 0.] } else { titt_pap })]);
+                let mut p = pp(0.45); p.strack = 0.03 * bump(tf + 0.15, tf + 0.7, tl) + 0.02 * bump(tf + 0.9, tf + 1.5, tl); p.armar = [22. * b; 2]; p.luta = 1.5 * b * ((tl - tf) * 2.2).sin(); sned(&mut p, 2. * b * ((tl - tf) * 2.2).sin());
                 (kan, f, p, false)
             }
-            "vanta" | "fraga" => (kan, self.fft("nyfiken", titt_pap), pp(0.45), false),
+            "vanta" | "fraga" => {
+                let mut p = pp(0.45); sned(&mut p, 3. * (tl * 1.1).sin());
+                (kan, self.miner(tl, &[(0., "nyfiken", titt_pap), (r.d * 0.45, "tanker", titt_pap)]), p, false)
+            }
             _ => (kan, self.fft("glad", [14., -6.]), pp(0.45), false),
         }
     }
@@ -1025,9 +1269,16 @@ fn oga<'a>(x: f64, y: f64, rx: f64, ry: f64, b: f64, s: f64) -> Svgr<'a> {
     let glans = if b < 0.5 { Some(svgr!(<circle cx={-rx / 3.} cy={-ry / 2.6} r={rx / 2.8} fill="#fff" />)) } else { None };
     svgr!(<g transform={format!("translate({x} {y}) scale({s} {:.2})", 1. - 0.9 * b)}><ellipse rx={rx} ry={ry} fill="#140c08" stroke="#f3e6d6" stroke-width={rx / 5.} />{glans}</g>)
 }
+/// grodans öga (blicken, blinkningen, glad båge) och mun (stängd som i teckningen, öppen när den kväker)
+fn grod_ansikte<'a>(g: &Grod, b: f64) -> Svgr<'a> {
+    let (x, y) = (281. + g.titt[0], 88. + g.titt[1] * 0.8);
+    let oga = if g.glad > 0.5 { svgr!(<path d="M256 94 Q281 62 306 94" fill="none" stroke="#140c08" stroke-width="9" stroke-linecap="round" />) } else { oga(x, y, 24., 28., b.max(g.glad), 1.) };
+    let m = g.mun;
+    let mun = if m > 0.02 { Some(svgr!(<path d={format!("M24 197 Q72 190 118 202 Q150 210 166 188 Q150 {} 112 {} Q62 {} 24 197 Z", f1(210. + 26. * m), f1(204. + 40. * m), f1(196. + 34. * m))} fill="#7a2a1c" stroke="#3E6B2E" stroke-width="6" stroke-linejoin="round" />)) } else { None };
+    svgr!(<g>{oga}{mun}<path d={if g.glad > 0.5 { "M24 197 Q72 194 118 208 Q154 212 172 178" } else { "M24 197 Q72 190 118 202 Q150 210 166 188" }} fill="none" stroke="#3E6B2E" stroke-width="8" stroke-linecap="round" /></g>)
+}
 fn ansikte<'a>(n: &str, b: f64) -> Svgr<'a> {
     match n {
-        "groda" => svgr!(<g>{oga(281., 88., 24., 28., b, 1.)}<path d="M24 197 Q72 190 118 202 Q150 210 166 188" fill="none" stroke="#3E6B2E" stroke-width="8" stroke-linecap="round" /></g>),
         "nalle" => svgr!(<g>
             <ellipse cx="425" cy="314" rx="70" ry="52" fill="#F1DFC1" /><ellipse cx="425" cy="300" rx="20" ry="14" fill="#3a1d12" />
             <path d="M425 312 L425 326" stroke="#3a2a22" stroke-width="5" stroke-linecap="round" />

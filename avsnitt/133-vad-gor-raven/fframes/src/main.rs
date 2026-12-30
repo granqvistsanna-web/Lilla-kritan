@@ -24,7 +24,7 @@ const RADER: &[(&str, f64, f64)] = &[("00", 3.6, 0.), ("01", 2.6, 1.0), ("02", 0
     ("15", 2.6, 2.8), ("16", 0.9, 1.0), ("17", 0.3, 0.8), ("18", 0.3, 1.0), ("19", 5.4, 2.4), ("19s", 3.4, 0.),
     ("20", 1.9, 2.6), ("21", 0.3, 0.6), ("22", 0.2, 0.8), ("23", 0.9, 0.9), ("24", 0.4, 0.8), ("25", 0.5, 1.7), ("25s", 2.4, 0.),
     ("26", 1.6, 2.5), ("27", 1.3, 0.8), ("28", 0.3, 0.8), ("29", 1.6, 0.9), ("30", 0.8, 2.6),
-    ("31", 1.6, 1.7), ("32", 1.0, 2.5), ("33", 0.3, 0.6), ("34", 0.2, 0.8), ("35", 0.3, 1.0), ("36", 0.3, 0.9), ("37", 1.5, 2.8), ("38", 1.3, 1.6), ("38s", 2.4, 0.),
+    ("31", 1.8, 1.8), ("32", 1.0, 2.5), ("33", 0.3, 0.6), ("34", 0.2, 0.8), ("35", 0.3, 1.0), ("36", 0.3, 0.9), ("37", 1.5, 2.8), ("38", 1.3, 1.6), ("38s", 2.4, 0.),
     ("39", 1.6, 2.5), ("40", 0.3, 0.9), ("41", 0.3, 0.9), ("42", 0.4, 1.4), ("42s", 3.0, 0.),
     ("43", 1.4, 2.5), ("44", 0.3, 0.6), ("45", 0.2, 0.8), ("46", 0.3, 1.0), ("47", 0.3, 0.9), ("48", 0.3, 1.0), ("49", 1.7, 1.8),
     ("50", 3.4, 0.6), ("51", 0.3, 1.2), ("52", 0.3, 1.2), ("53", 0.3, 1.2), ("54", 0.3, 1.2), ("55", 0.3, 1.2), ("56", 0.3, 1.2), ("57", 0.3, 1.2), ("58", 0.3, 1.2), ("59", 0.3, 1.4), ("60", 1.4, 1.6)];
@@ -59,8 +59,9 @@ const UPPE: [f64; 2] = [2390., 2680.];
 const RUMPAN: f64 = 3340.;
 /// räven när den kastar, och kullens mitt
 const F: f64 = 3950.;
-const KULLE: f64 = 6260.;
-const KULLE_B: f64 = 2949.;
+const KULLE: f64 = 6815.;
+/// 4150: valven är höga nog för räven utan att den duckar (Sanna 2026-12-27: "make the opening of cave larger"; förut 2949)
+const KULLE_B: f64 = 4150.;
 /// kottarna på golvet före kastet, och där räven lägger dem när den har fångat dem
 const KAST_K: [f64; 3] = [4400., 4560., 4720.];
 const FANGAD: [f64; 3] = [3290., 3125., 3455.];
@@ -142,8 +143,8 @@ const FLYKT: f64 = 1.5;
 /// tassens plats när armen är sträckt framåt
 const TASS: [f64; 2] = [352., -440.];
 fn kast_punkt(i: usize, k: f64, tillbaka: bool) -> [f64; 2] {
-    let (a, b) = if tillbaka { ([KULLE - 100., -450.], [F, MAGE]) } else { ([F + TASS[0], TASS[1]], [KULLE + 100., -450.]) };
-    let h = -2350. - 130. * i as f64; let j = 1. - k;
+    let (a, b) = if tillbaka { ([KULLE - 655., -450.], [F, MAGE]) } else { ([F + TASS[0], TASS[1]], [KULLE - 455., -450.]) };
+    let h = -2950. - 40. * i as f64; let j = 1. - k;
     [j * j * a[0] + 2. * j * k * (a[0] + b[0]) / 2. + k * k * b[0], j * j * a[1] + 2. * j * k * h + k * k * b[1]]
 }
 /// alla tre kottarna på tiden t. q: räven, så att kotten i tassen och mot magen följer med
@@ -210,13 +211,12 @@ impl Film {
         q
     }
     fn sitt(&self) -> Pose { let mut p = self.r.pose("sitter"); p.ben = [46., 46.]; p.ben_y = [-36., -36.]; p.ben_s = [0.3, 0.3]; p.armar = [14., 14.]; p }
-    /// springer: täta, höga steg och kroppen framåt. dir −1 åt vänster, 1 åt höger, k 0 stannat. Inne i valven duckar den
+    /// springer: täta, höga steg och kroppen framåt. dir −1 åt vänster, 1 åt höger, k 0 stannat.
     fn spring(&self, d: Djur, min: &str, x: f64, dir: f64, k: f64, t: f64) -> Q {
         let mut q = self.sta(d, min, [6. * dir * k, 0.], x, t);
         let (_, mut p) = self.rig(d).steg(x.abs() / 190. / 2.4, 1., dir, 0., &StegTal { luta: 3., boj: false });
         p.luta += 7. * dir; p.lyft *= 1.8; for n in 0..2 { p.ben[n] *= 1.6; p.ben_y[n] *= 1.35; } if d == Rav { p.svans = -8.; }
         self.pose(d, &mut q, &p, k);
-        let i = 1. - ut(((x - KULLE).abs() - 1060.).abs(), 170., 420.); q.p.strack -= 0.13 * i; q.p.oron = [q.p.oron[0] + 14. * i, q.p.oron[1] + 14. * i];
         q
     }
     /// ett lopp från x0 till x1 mellan s0 och s1, mjukt i starten och slutet
@@ -343,27 +343,27 @@ impl Film {
                 // lammet springer ut ur tunneln, in igen, ut på andra sidan och bort längs väggen, stannar på "Nej!" och springer tillbaka
                 let (a, b, c, e) = (rad("32").t0 + 0.1, rad("34").t0 + 0.1, rad("35").t0, rad("36").slut);
                 let mut l = match nr {
-                    31 if s < ts + 0.6 => { let mut l = self.lopp(Lamm, "jatteglad", 5700., SLUT[1], 0.1, 1.4, s, t); if s > 1.4 { let (f, p) = self.l.vinka(&l.f, &l.p, s - 1.4, stund(s, 1.4, ts + 0.5, 0.3), 1); l.f = f; l.p = p; } l }
-                    31 => self.lopp(Lamm, "jatteglad", SLUT[1], 5900., ts + 0.6, d + 0.05, s, t),
-                    32 | 33 => self.lopp(Lamm, "jatteglad", 7000., 10500., a, b, t, t),
-                    34 => self.lopp(Lamm, "jatteglad", 7000., 10500., a, b, t, t),
-                    _ => self.lopp(Lamm, "jatteglad", 10500., 8860., c, e, t, t),
+                    31 if s < ts + 0.6 => { let mut l = self.lopp(Lamm, "jatteglad", 6050., SLUT[1], 0.1, 1.6, s, t); if s > 1.6 { let (f, p) = self.l.vinka(&l.f, &l.p, s - 1.6, stund(s, 1.6, ts + 0.5, 0.3), 1); l.f = f; l.p = p; } l }
+                    31 => self.lopp(Lamm, "jatteglad", SLUT[1], 6100., ts + 0.6, d + 0.05, s, t),
+                    32 | 33 => self.lopp(Lamm, "jatteglad", 8000., 11600., a, b, t, t),
+                    34 => self.lopp(Lamm, "jatteglad", 8000., 11600., a, b, t, t),
+                    _ => self.lopp(Lamm, "jatteglad", 11600., 9970., c, e, t, t),
                 };
                 if nr == 34 { let k = ut(s, 0.1, 0.4); l.f.titt = [0., 0.]; self.min(Lamm, &mut l, "fnissig", k); let (f, p) = self.l.skaka_huvud(&l.f, &l.p, s - 0.1, 1.2, 2.); l.f = f; l.p = p; }
-                sc.kam = match nr { 31 => hel(4720., 0.62), 32 => hel((l.x + 180.).max(7500.), 0.72), 33 | 34 => hel(l.x + 60., 1.0), 35 => hel(l.x - 180., 0.72), _ => [l.x - 40., -170., 1.7] };
+                sc.kam = match nr { 31 => hel(4720., 0.62), 32 => hel((l.x + 180.).max(8620.), 0.72), 33 | 34 => hel(l.x + 60., 1.0), 35 => hel(l.x - 180., 0.72), _ => [l.x - 40., -170., 1.7] };
                 sc.lamm = Some(l);
             }
             (37, _) => {   // räven kommer också springande ur kullen. De skrattar, och springer in tillsammans
-                sc.kam = hel(7900., 0.62); sc.lager = Lager::Tunneln; let v = d - 2.0;
-                sc.rav = Some(if s < v { self.lopp(Rav, "jatteglad", 6900., 8020., 0.1, 1.7, s, t) } else { self.lopp(Rav, "jatteglad", 8020., 6700., v, d - 0.1, s, t) });
-                let mut l = if s < v { self.sta(Lamm, "glad", [-9., 3.], 8860., t) } else { self.lopp(Lamm, "jatteglad", 8860., 7000., v + 0.1, d + 0.3, s, t) };
+                sc.kam = hel(9010., 0.62); sc.lager = Lager::Tunneln; let v = d - 2.0;
+                sc.rav = Some(if s < v { self.lopp(Rav, "jatteglad", 7750., 9130., 0.1, 1.7, s, t) } else { self.lopp(Rav, "jatteglad", 9130., 7500., v, d - 0.1, s, t) });
+                let mut l = if s < v { self.sta(Lamm, "glad", [-9., 3.], 9970., t) } else { self.lopp(Lamm, "jatteglad", 9970., 8050., v + 0.1, d + 0.3, s, t) };
                 if s < v { l.p.rikt = -0.4 * (1. - ut(s, v - 0.3, v)); self.min(Lamm, &mut l, "jatteglad", ut(s, 0.8, 1.1)); }
                 sc.lamm = Some(l);
             }
             (38, false) => {   // ut ur det vänstra valvet, räven först
                 sc.kam = hel(4650., 0.62); sc.lager = Lager::Tunneln;
-                sc.rav = Some(self.lopp(Rav, "jatteglad", 5700., SLUT[0], 0.1, 2.3, s, t));
-                sc.lamm = Some(self.lopp(Lamm, "jatteglad", 5900., SLUT[1], 1.3, 3.0, s, t));
+                sc.rav = Some(self.lopp(Rav, "jatteglad", 6050., SLUT[0], 0.1, 2.5, s, t));
+                sc.lamm = Some(self.lopp(Lamm, "jatteglad", 6100., SLUT[1], 1.4, 3.2, s, t));
             }
             (38, true) => {   // de stannar och ser gräset
                 sc.kam = hel(BADA[0], BADA[1]); sc.lager = Lager::Tunneln;
@@ -448,7 +448,7 @@ const LJUDEN: &[(&str, char, f64, &str, f32)] = &[("00", 'b', 0.4, "glimt/glimt-
     ("43", 'b', 0.3, "svansvift/svansvift-1", 0.35), ("45", 'e', 0., "rav-gullig/rav-gullig-3d", 0.35), ("46", 'e', 0.2, "svansvift/svansvift-2", 0.35), ("47", 'e', 0., "svansvift/svansvift-3", 0.35), ("48", 'e', 0., "svansvift/svansvift-1", 0.35), ("49", 'b', 0.2, "svansvift/svansvift-4", 0.35), ("49", 'e', 0.2, "ba-gullig/ba-gullig-2", 0.35),
     ("50", 'b', 0.2, "glimt/glimt-2", 0.35), ("60", 't', 0.9, "rav-gullig/rav-gullig-8", 0.35), ("60", 't', 2.2, "ba-gullig/ba-gullig-8", 0.35)];
 /// steg: (rad, s från, s till, s mellan stegen, mapp, antal filer, volym)
-const STEG: &[(&str, f64, f64, f64, &str, usize, f32)] = &[("01", 0., 2.2, 0.3, "steg", 4, 0.25), ("03", 0.3, 99., 1.5, "smyg", 5, 0.4), ("04", 0.3, 99., 1.5, "smyg", 5, 0.4), ("05", 0.3, 99., 1.5, "smyg", 5, 0.45), ("06", 0.3, 99., 1.5, "smyg", 5, 0.25), ("06s", 1., 3., 0.6, "smyg", 5, 0.3), ("10s", 1., 1.7, 0.35, "steg", 4, 0.25), ("19", 0.7, 3.9, 0.35, "steg", 4, 0.25), ("19s", 1.6, 3.1, 0.35, "steg", 4, 0.25), ("31", 0.2, 1.4, 0.2, "smasteg", 2, 0.3), ("32", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("33", 0., 99., 0.2, "smasteg", 2, 0.25), ("35", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("36", 0., 99., 0.2, "smasteg", 2, 0.4), ("37", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("37", 4., 99., 0.2, "smasteg", 2, 0.3), ("38", 0.2, 3., 0.2, "smasteg", 2, 0.3)];
+const STEG: &[(&str, f64, f64, f64, &str, usize, f32)] = &[("01", 0., 2.2, 0.3, "steg", 4, 0.25), ("03", 0.3, 99., 1.5, "smyg", 5, 0.4), ("04", 0.3, 99., 1.5, "smyg", 5, 0.4), ("05", 0.3, 99., 1.5, "smyg", 5, 0.45), ("06", 0.3, 99., 1.5, "smyg", 5, 0.25), ("06s", 1., 3., 0.6, "smyg", 5, 0.3), ("10s", 1., 1.7, 0.35, "steg", 4, 0.25), ("19", 0.7, 3.9, 0.35, "steg", 4, 0.25), ("19s", 1.6, 3.1, 0.35, "steg", 4, 0.25), ("31", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("32", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("33", 0., 99., 0.2, "smasteg", 2, 0.25), ("35", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("36", 0., 99., 0.2, "smasteg", 2, 0.4), ("37", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("37", 4., 99., 0.2, "smasteg", 2, 0.3), ("38", 0.2, 3., 0.2, "smasteg", 2, 0.3)];
 const FX: f32 = 1.6;
 fn ljuden() -> Vec<Ljud> {
     let bit = |t0: f64, fil: String, vol: f32| Ljud { namn: fil.rsplit('/').next().unwrap().into(), fil, t0: t0 as f32, t1: None, vol, fin: 0.01, fut: 0. };

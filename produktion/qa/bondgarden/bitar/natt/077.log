@@ -1,0 +1,24 @@
+plats 1: bash avsnitt/077-leoparden-mjolkar-kon-i-boken/fframes/film.sh
+ 8:07  up 31 days, 13:11, 1 user, load averages: 31.23 43.44 43.11
+warning: linker stderr: ld: ignoring file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/QTKit.framework/QTKit.tbd': tapi error: missing required architecture arm64 in file /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/QTKit.framework/Versions/A/QTKit.tbd
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+del 0: ruta 0/1944, 8 s
+del 2: ruta 0/1944, 10 s
+del 1: ruta 0/1945, 13 s
+del 3: ruta 0/1944, 21 s
+del 0: ruta 900/1944, 85 s
+del 2: ruta 900/1944, 101 s
+del 1: ruta 900/1945, 105 s
+del 0: ruta 1800/1944, 177 s
+del 0: 1944 rutor på 185 s, 52 MB lägen, 74 noder, 60 geometrier, 52 material, 41 texturer, 64 bilder, skevhet 0.00000
+del 1: ruta 1800/1945, 194 s
+del 1: 1945 rutor på 202 s, 61 MB lägen, 129 noder, 159 geometrier, 84 material, 73 texturer, 95 bilder, skevhet 0.00000
+del 3: ruta 900/1944, 209 s
+del 2: ruta 1800/1944, 258 s
+del 2: 1944 rutor på 277 s, 63 MB lägen, 145 noder, 169 geometrier, 93 material, 80 texturer, 122 bilder, skevhet 0.00000
+del 3: ruta 1800/1944, 443 s
+del 3: 1944 rutor på 465 s, 77 MB lägen, 102 noder, 80 geometrier, 73 material, 60 texturer, 112 bilder, skevhet 0.00000
+klart på 476 s
+verktyg/rendera-plats.sh: line 13: 14537 Terminated: 15          "$@"

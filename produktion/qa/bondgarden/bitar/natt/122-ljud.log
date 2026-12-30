@@ -1,0 +1,17 @@
+plats 1: bash -c set -e; cd produktion/kritans-resa/nalle-flow; bash satt-ihop-hagen.sh ljud; cd ../../..; python3 verktyg/qa-blixt.py avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4; bash verktyg/qa-film.sh avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4; echo QA FARDIG
+video,292.000000,8760
+audio,292.029979,13690
+8760 rutor, 5 misstänkta: [(1203, 40.1, 2.55), (1210, 40.33, 2.62), (1226, 40.87, 2.56), (1233, 41.1, 3.1), (1240, 41.33, 2.53)]
+avsnitt-122-forhandsvisning-text längd 292.029979   I: -20.9 LUFS  Peak: -8.4 dBFS 
+ svart: black_start:284.6 black_end:285.433333;black_start:291.533333 black_end:291.966667;
+ fryst >3s: 
+ tyst >3s: 
+ färgomfång: 
+ boil kod (0 filer): 
+ krita kod: 
+ ljus kod: 
+ boil film (median 0.1 px/s, gräns 4.0): 
+ röst tvärt vid klipp (18 klipp): 
+ kontaktark: avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)
+QA FARDIG
