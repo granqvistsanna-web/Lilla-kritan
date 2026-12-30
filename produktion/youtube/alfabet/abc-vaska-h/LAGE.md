@@ -1,6 +1,15 @@
 # Läget för ABC väska H
 
-## Sannas feedback 30/12, rättad (börja här)
+## Slutrenderad 31/12 (börja här)
+
+Sanna godkände H 30/12 och sa ja till lokal rendering (molnet klarar inte fframes). Filmen: `../abc-vaska/h/film/abc-vaska-h-klar.mp4`, 1920 × 1080, 304,9 s, 5:05, −15,1 LUFS, på feedbacksidan som `ABC-h4` (klar).
+
+- Alla bildrutor jämförda med den godkända förhandsvisningen, inga fel.
+- Slutet, från `../abc-vaska/`: `bash ../../../../verktyg/rendera-plats.sh bash avslut.sh h h/film/abc-vaska-h.mp4 --mitt 1325,540 --ring 500`. Sanna har inte sett slutet på H.
+- Miniatyren: `thumbnail/miniatyr-strimma.png`, raden `abc-vaska-h` i `verktyg/miniatyr.html`, hjälten ur slutfilmen med `thumbnail/hjalte.sh`. Väntar på Sannas ja.
+- Ingen har lyssnat på slutfilmen. Kvar: `youtube.md` och uppladdning på YouTube.
+
+## Sannas feedback 30/12, rättad
 
 **Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
 

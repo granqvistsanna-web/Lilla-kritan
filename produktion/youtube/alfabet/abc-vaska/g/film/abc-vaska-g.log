@@ -1,14 +1,142 @@
-rendering 8451 frames
-frames 846/8451 (10%) 9.6s
-frames 1691/8451 (20%) 20.2s
-frames 2536/8451 (30%) 30.5s
-frames 3381/8451 (40%) 43.3s
-frames 4226/8451 (50%) 54.2s
-frames 5071/8451 (60%) 64.8s
-frames 5916/8451 (70%) 76.6s
-frames 6761/8451 (80%) 89.9s
-frames 7606/8451 (90%) 100.5s
-frames 8451/8451 (100%) 112.7s
+rendering 8181 frames
+frames 819/8181 (10%) 158.4s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float2 vTransformedCoords_2_S0 [[user(locn1)]];
+  10	};
+  11	struct Outputs {
+  12	    half4 sk_FragColor [[color(0)]];
+  13	};
+  14	struct uniformBuffer {
+  15	float4 sk_RTAdjust;
+  16	float4 uclamp_S1_c0_c0_c0;
+  17	float3x3 umatrix_S1_c0_c0;
+  18	half2 uoffset_S1_c0;
+  19	half uflip_S1_c0;
+  20	char pad0[2];
+  21	int uradius_S1_c0;
+  22	char pad1[4];
+  23	float3x3 umatrix_S1;
+  24	};
+  25	struct Globals {
+  26	    half4 inColor_S1_c0;
+  27	    sampler2D uTextureSampler_0_S1;
+  28	    constant uniformBuffer* _anonInterface0;
+  29	};
+  30	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  31	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  32	}
+  33	half4 sk_linear_morphology_child_S1_c0_h4f2h2hi(float2 b, half2 c, half d, int e);
+  34	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(0)]], sampler uTextureSampler_0_S1_Smplr [[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  35	Globals _globals{{}, {uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, &_anonInterface0};
+  36	(void)_globals;
+  37	Outputs _out;
+  38	(void)_out;
+  39	half4 outputColor_S0 = _in.vcolor_S0;
+  40	_globals.inColor_S1_c0 = outputColor_S0;
+  41	float2 _47_tmp_0_coords = _in.vTransformedCoords_2_S0;
+  42	float2 _48_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_47_tmp_0_coords, 1.0);
+  43	float2 _49_subsetCoord;
+  44	_49_subsetCoord.x = _48_inCoord.x;
+  45	_49_subsetCoord.y = _48_inCoord.y;
+  46	float2 _50_clampedCoord;
+  47	_50_clampedCoord.x = clamp(_49_subsetCoord.x, _globals._anonInterface0->uclamp_S1_c0_c0_c0.x, _globals._anonInterface0->uclamp_S1_c0_c0_c0.z);
+  48	_50_clampedCoord.y = _49_subsetCoord.y;
+  49	half4 _51_textureColor = sample(_globals.uTextureSampler_0_S1, _50_clampedCoord);
+  50	half4 _52_g = _globals._anonInterface0->uflip_S1_c0 * _51_textureColor;
+  51	half2 _53_h = _globals._anonInterface0->uoffset_S1_c0;
+  52	for (int _54_j = 1;_54_j <= 14; ++_54_j) {
+  53	if (_54_j > _globals._anonInterface0->uradius_S1_c0) break;
+  54	float2 _55_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_47_tmp_0_coords + float2(_53_h), 1.0);
+  55	float2 _56_subsetCoord;
+  56	_56_subsetCoord.x = _55_inCoord.x;
+  57	_56_subsetCoord.y = _55_inCoord.y;
+  58	float2 _57_clampedCoord;
+  59	_57_clampedCoord.x = clamp(_56_subsetCoord.x, _globals._anonInterface0->uclamp_S1_c0_c0_c0.x, _globals._anonInterface0->uclamp_S1_c0_c0_c0.z);
+  60	_57_clampedCoord.y = _56_subsetCoord.y;
+  61	half4 _58_textureColor = sample(_globals.uTextureSampler_0_S1, _57_clampedCoord);
+  62	float2 _59_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_47_tmp_0_coords - float2(_53_h), 1.0);
+  63	float2 _60_subsetCoord;
+  64	_60_subsetCoord.x = _59_inCoord.x;
+  65	_60_subsetCoord.y = _59_inCoord.y;
+  66	float2 _61_clampedCoord;
+  67	_61_clampedCoord.x = clamp(_60_subsetCoord.x, _globals._anonInterface0->uclamp_S1_c0_c0_c0.x, _globals._anonInterface0->uclamp_S1_c0_c0_c0.z);
+  68	_61_clampedCoord.y = _60_subsetCoord.y;
+  69	half4 _62_textureColor = sample(_globals.uTextureSampler_0_S1, _61_clampedCoord);
+  70	_52_g = max(_52_g, max(_globals._anonInterface0->uflip_S1_c0 * _58_textureColor, _globals._anonInterface0->uflip_S1_c0 * _62_textureColor));
+  71	_53_h += _globals._anonInterface0->uoffset_S1_c0;
+  72	}
+  73	half4 output_S1 = _globals._anonInterface0->uflip_S1_c0 * _52_g;
+  74	{
+  75	_out.sk_FragColor = output_S1;
+  76	}
+  77	return _out;
+  78	}
+  79	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 1637/8181 (20%) 362.2s
+frames 2455/8181 (30%) 553.4s
+frames 3273/8181 (40%) 693.7s
+frames 4091/8181 (50%) 798.3s
+frames 4909/8181 (60%) 891.1s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    float2 position  [[attribute(0)]];
+   9	    float2 localCoord  [[attribute(1)]];
+  10	};
+  11	struct Outputs {
+  12	    float4 sk_Position [[position]];
+  13	    float2 vlocalCoord_S0 [[user(locn0)]];
+  14	    float2 vTransformedCoords_4_S0 [[user(locn1)]];
+  15	    float sk_PointSize [[point_size]];
+  16	};
+  17	struct uniformBuffer {
+  18	float4 sk_RTAdjust;
+  19	float3x3 umatrix_S1_c0_c0;
+  20	float4 urectUniform_S1_c1_c0;
+  21	};
+  22	struct Globals {
+  23	    constant uniformBuffer* _anonInterface0;
+  24	};
+  25	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  26	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  27	}
+  28	vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+  29	Globals _globals{&_anonInterface0};
+  30	(void)_globals;
+  31	Outputs _out;
+  32	(void)_out;
+  33	_out.vlocalCoord_S0 = _in.localCoord;
+  34	_out.sk_Position = float4(_in.position, 0.0, 1.0);
+  35	{
+  36	_out.vTransformedCoords_4_S0 = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_in.position, 1.0);
+  37	}
+  38	_out.sk_Position = float4(_out.sk_Position.xy * _globals._anonInterface0->sk_RTAdjust.xz + _out.sk_Position.ww * _globals._anonInterface0->sk_RTAdjust.yw, 0.0, _out.sk_Position.w);
+  39	return _out;
+  40	}
+  41	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 5727/8181 (70%) 1002.1s
+frames 6545/8181 (80%) 1090.7s
+frames 7363/8181 (90%) 1147.9s
+frames 8181/8181 (100%) 1194.1s
 encoding audio
-wrote film/abc-vaska-g.mp4 in 122.2s
-film/abc-vaska-g.mp4 frames 0..8451 (0.00s..281.70s) 1920x1080 in 122.2s
+wrote film/abc-vaska-g.mp4 in 1213.7s
+film/abc-vaska-g.mp4 frames 0..8181 (0.00s..272.70s) 1920x1080 in 1213.7s
