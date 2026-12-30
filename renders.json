@@ -1,14 +1,6 @@
 {
- "at": 1798636189,
+ "at": 1798636299,
  "jobb": [
-  {
-   "text": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798631620,
-   "start": 1798631620,
-   "slut": 1798631840,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-sydpolen.sh",
    "vad": "render",
    "koad": 1798636187,
-   "start": 1798636188
+   "start": 1798636188,
+   "slut": 1798636298,
+   "kod": 0
   }
  ]
 }
