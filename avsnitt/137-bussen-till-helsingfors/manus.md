@@ -2,6 +2,13 @@
 
 Stadsresa i **Kritans resa** ([`format/kritans-resa.md`](../../format/kritans-resa.md)), skriven efter [132 Bussen till Kapstaden](../132-bussen-till-kapstaden/manus.md): nallen åker buss genom Helsingfors en ljus sommarkväll och tittar ut genom fönstret. Två djur och två saker vid stoppen, tre saker i fikapausen, ingen sång. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 25.
 
+## LÄGE 2026-12-30
+
+**Sannas tre anteckningar rättade, ny förhandsvisning under Att granska:**
+- *"almost not vsable, make rygg more visable"*: ryggen låg bakom fönstrets hörn. Klippan och uttern ligger nu 190 px längre åt vänster, ryggen är helt i bild i öppet vatten. Uttern lutar framåt med huvudet under ytan, så att bara den runda, bruna ryggen syns, och sedan kommer huvudet upp. Stenarna är flyttade ur vägen (`UTTERN`, `SIM` och `RYGGEN` i `helsingfors.rs`).
+- *"polish nalle transition"*: Nallen vänder sig vidare i ett drag. Förut svängde den snabbt fram mot oss när bussen tutade, stod stilla 1,3 s och svängde tillbaka åt samma håll med armarna ut. Nu tittar den på djuret och vänder sig därifrån mjukt mot fönstret, vid alla fyra stoppen (`titta_vidare` i `lagg-pa.py`).
+- *"dont comment nallen dricker varm mjök"*: rad 27 är borta och pausen är 1,5 s kortare. Gäller hela serien från och med nu (`format/kritans-resa.md`).
+
 ## LÄGE 2026-12-29
 
 **29/12, Sannas två anteckningar rättade, ny förhandsvisning uppe:**
@@ -158,7 +165,7 @@ Trappan är tom, inga människor. Kyrkan står på land med hus på båda sidor 
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en vik med en slät, rundad klippa, björkar bredvid och en brygga längre bort. **En blank brun rygg syns i vattnet till höger om klippan.** Bussen bromsar | – | |
+| helbild: en vik med en slät, rundad klippa, björkar bredvid och en brygga längre bort. **En blank brun rygg syns helt i öppet vatten till höger om klippan.** Bussen bromsar | – | |
 | klipp: detalj på ryggen, med ringar runt | 18 *Oj, en brun rygg i vattnet! Vem är det där?* | vatten (lågt) |
 | gisspaus 3 s: huvudet kommer upp, uttern simmar fram till klippan och kliver upp på den, vänd åt vänster | – | `simma` (lågt) |
 | uttern poppar | 19 *En utter!* | `pop`, ett litet pip |
@@ -176,7 +183,7 @@ Uttern ligger på klippan hela vägen ner, aldrig inne i den, och är alltid vä
 | bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
 | | 25 *Vill du fika och lära dig mer om Helsingfors, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
-| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **nallen dricker ur muggen** | – (rad 27 togs bort 30/12) | `slurp-5` på klunken, `nalle-mums-1` (−12,7) 1,75 s senare |
 | **havsblå rullgardin**, kritan ritar pirogen på ett fat: oval, med veckad kant | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | pirogen fylls i | 30 *En pirog!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
@@ -228,7 +235,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-helsingfors/`. 62 rader, 1873 tecken med taggarna (1348 utan).
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-helsingfors/`. 61 rader (rad 27 togs bort 30/12, filen ligger kvar oanvänd).
 
 Lyssna särskilt på *Helsingfors* (betoning på *fors*), *dopping* (inte *doping*), *isbrytare* och *pirog* (betoning på *rog*).
 
@@ -258,7 +265,7 @@ Källkollade 2026-12-27 av en egen faktakoll. Kyrkans stjärnor och båtarnas f�
 ## Regelkoll (manuset)
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
-- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
+- Mjölken direkt efter fikafrågan och utan replik, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - En sann sak vid varje stopp, se tabellen. ✅
 - Fartyget syns bara i introt, vid stopp 4 och i slutet. ✅

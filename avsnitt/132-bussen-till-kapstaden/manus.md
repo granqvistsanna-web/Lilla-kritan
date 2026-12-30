@@ -4,6 +4,13 @@
 
 Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 21.
 
+## LÄGE 2026-12-30
+
+**Sannas två anteckningar rättade, ny förhandsvisning under Att granska:**
+- *"polish contrast overall, such as flowers"*: varje lager har fått en egen färgkurva (`KONTRAST`, `SAND`, `blad` och `bakgrund` i `produktion/kritans-resa/stopp/klipp-kapstaden.py`): riktigt gröna blad, starkare rosa blommor, varmare sand, djupare hav och himmel, mörkare stenar och tydligare hus. Trottoaren är också mörkare. Originalen i `lager/` är orörda, och dockorna, fikasakerna och det serien delar är som förut.
+- *"the fyr moves oddly in coming in to view"*: fyren gled i en fjärdedel av markens fart och krympte från 1,72 till 1 medan kameran backade. Nu står den på marken: samma storlek hela tiden och samma fart som sanden. När bussen stannat syns bara den randiga kanten till höger, resten rullar in i gisspausen (`kryp` 440 i `kapstaden.rs`).
+- Också med, samma som i 137: mjölkrepliken (27) är borta och fikapausen 1,5 s kortare, och nallen vänder sig från djuret mot fönstret i ett drag.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5.00, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-132-forhandsvisning.mp4`, halv storlek). Malins röst är inlagd och de tre anteckningarna är åtgärdade: husen är större och står på två djup, blomman är en detaljerad protea, och den varma stenen är utbytt mot stranden med pingvinen (Malins inspelade repliker passar). Moln driver i himlen, och det bakas fläta i en kiosk med en person. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -147,7 +154,7 @@ Inga djur syns här, ingen fyr och inget berg: himlen ovanför hustaken är tom.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: sand och låga grågröna buskar med rosa blommor, havet bakom. **En rund, mörk rygg med vita prickar sticker upp bakom en buske.** Bussen bromsar | – | |
+| helbild: sand och låga gröna buskar med rosa blommor, havet bakom. **En rund, mörk rygg med vita prickar sticker upp bakom en buske.** Bussen bromsar | – | |
 | klipp: detalj på den prickiga ryggen | 05 *Oj, en prickig rygg! Vem är det där?* | |
 | gisspaus 3 s: pärlhönan springer fram ur busken åt vänster, med små snabba steg, och stannar. Litet blått huvud, rund kropp | – | pärlhönans läte (lågt) |
 | pärlhönan poppar | 06 *En pärlhöna!* | `pop`, pärlhönans läte |
@@ -162,9 +169,9 @@ Pärlhönan springer men flyger inte. Blommorna i buskarna är stora och rosa oc
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en sanddyn med strandgräs, havet bakom. **Röda och vita ränder sticker upp bakom dynen.** Bussen bromsar | – | vågor (lågt) |
+| helbild: en sanddyn med strandgräs, havet bakom. **En kant med röda och vita ränder syns längst till höger i fönstret.** Bussen bromsar | – | vågor (lågt) |
 | klipp: detalj på ränderna, som står still | 12 *Hm … röda och vita ränder! Vad är det där?* | |
-| gisspaus 3 s: bussen rullar sakta några meter till, dynen glider undan och hela fyren syns, med lyktan högst upp | – | bussen, lågt |
+| gisspaus 3 s: bussen rullar sakta några meter till, och hela fyren kommer in från höger tillsammans med stranden, i samma fart och samma storlek hela tiden | – | bussen, lågt |
 | fyren poppar | 13 *En fyr!* | `pop`, `nalle-wow-1` (−15,9) |
 | klipp: närbild på lyktan högst upp. **Solen blänker till i glaset** | 0,6 s in: 14 *Högst upp sitter en stor lampa.* | `pling` (lågt) |
 | klipp till utsidan, helbild: fyren vid havet, bussen liten på vägen. Långt ute på vattnet glider en liten båt | 15 *Fyren lyser för båtarna när det är mörkt.* | `nalle-ooo-2` (−16,3) före raden |
@@ -195,7 +202,7 @@ Klippgrävlingen ligger på stenen, inte i den, och tassarna syns hela tiden. De
 | bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
 | | 25 *Vill du fika och lära dig mer om Kapstaden, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
-| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **nallen dricker ur muggen** | – (rad 27 togs bort 30/12) | `slurp-5` på klunken, `nalle-mums-1` (−12,7) 1,75 s senare |
 | **turkos rullgardin**, kritan ritar kakan på sitt fat: en tjock fläta med tydliga varv | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | kakan fylls i, gyllenbrun och blank | 30 *En flätad kaka!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
@@ -251,7 +258,7 @@ Staden går längs hela vägen, ljusare i diset än djuren. Kakan ligger på dis
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-kapstaden/`. 61 rader, 1 988 tecken med taggarna (28/12), och ungefär 99 s tal.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-kapstaden/`. 60 rader (rad 27 togs bort 30/12, filen ligger kvar oanvänd).
 
 Lyssna särskilt på *Kapstaden* (betoning på *Kap*), *Taffelberget* (betoning på *Taf*), *klippgrävling* (ett långt ord, ska inte hackas) och *pärlhöna*.
 
@@ -282,7 +289,7 @@ Källkollade 2026-12-27 av en egen faktakoll (sidorna öppnade och lästa, om in
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
 - Ingen närbild där nallen härmar, och ingen närbild på nallen alls utanför fikapausen och slutet. ✅
-- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
+- Mjölken direkt efter fikafrågan och utan replik, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - En sann sak vid varje stopp, se tabellen. ✅
 - Berget avslöjas inte före stopp 4, inte heller från utsidan. Det syns i introt, vid stopp 4 och i slutet. ✅

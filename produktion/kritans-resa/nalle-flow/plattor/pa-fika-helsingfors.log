@@ -1,19 +1,63 @@
 stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
-rendering 2424 frames
+stoppet före: djurets högerkant i fönstret vid start -1259 (ska vara < 0)
+rendering 2379 frames
 stoppet före: djurets högerkant i fönstret vid start -595 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -2 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1069 (ska vara < 0)
-frames 243/2424 (10%) 13.1s
-frames 485/2424 (20%) 22.6s
-frames 728/2424 (30%) 36.1s
-frames 970/2424 (40%) 62.4s
-frames 1212/2424 (50%) 75.4s
-frames 1455/2424 (60%) 82.4s
-frames 1697/2424 (70%) 90.0s
-frames 1940/2424 (80%) 96.4s
-frames 2182/2424 (90%) 102.8s
-frames 2424/2424 (100%) 109.0s
-wrote film/helsingfors-fika-helsingfors-snabb.mp4 in 112.3s
-film/helsingfors-fika-helsingfors-snabb.mp4 frames 0..2424 (0.00s..80.80s) 960x540 in 112.3s
+stoppet före: djurets högerkant i fönstret vid start -1259 (ska vara < 0)
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    float2 position  [[attribute(0)]];
+   9	    half4 color  [[attribute(1)]];
+  10	};
+  11	struct Outputs {
+  12	    float4 sk_Position [[position]];
+  13	    half4 vcolor_S0 [[user(locn0) flat]];
+  14	    float2 vTransformedCoords_4_S0 [[user(locn1)]];
+  15	    float sk_PointSize [[point_size]];
+  16	};
+  17	struct uniformBuffer {
+  18	float4 sk_RTAdjust;
+  19	float3x3 umatrix_S1_c0_c0;
+  20	};
+  21	struct Globals {
+  22	    constant uniformBuffer* _anonInterface0;
+  23	};
+  24	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  25	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  26	}
+  27	vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+  28	Globals _globals{&_anonInterface0};
+  29	(void)_globals;
+  30	Outputs _out;
+  31	(void)_out;
+  32	_out.vcolor_S0 = _in.color;
+  33	_out.sk_Position = float4(_in.position, 0.0, 1.0);
+  34	{
+  35	_out.vTransformedCoords_4_S0 = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_in.position, 1.0);
+  36	}
+  37	_out.sk_Position = float4(_out.sk_Position.xy * _globals._anonInterface0->sk_RTAdjust.xz + _out.sk_Position.ww * _globals._anonInterface0->sk_RTAdjust.yw, 0.0, _out.sk_Position.w);
+  38	return _out;
+  39	}
+  40	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 238/2379 (10%) 36.1s
+frames 476/2379 (20%) 42.7s
+frames 714/2379 (30%) 50.1s
+frames 952/2379 (40%) 56.8s
+frames 1190/2379 (50%) 61.4s
+frames 1428/2379 (60%) 67.9s
+frames 1666/2379 (70%) 71.7s
+frames 1904/2379 (80%) 79.1s
+frames 2142/2379 (90%) 87.2s
+frames 2379/2379 (100%) 90.4s
+wrote film/helsingfors-fika-helsingfors-snabb.mp4 in 91.9s
+film/helsingfors-fika-helsingfors-snabb.mp4 frames 0..2379 (0.00s..79.30s) 960x540 in 91.9s

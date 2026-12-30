@@ -78,7 +78,7 @@ impl Fika {
         let paus = 2.9; let vill = paus + l[0] + 0.35; let brum = vill + l[1] + 0.15; let kul = brum + 1.83 + 0.2;
         // 106: mjölken kommer direkt efter fikafrågan (Sanna 23/12: "nalle should take a zip earlier"), muggen är nere igen innan rullgardinen går ner
         let (mut klunk, mut dricker, mut tack) = (kul + 3.1, kul + 3.7, 0.);
-        let ner = if is { [klunk + 5.1, klunk + 6.6] } else { [kul + 1.45 + 0.2, kul + 1.45 + 1.7] };
+        let ner = if helf || kap { [klunk + 3.6, klunk + 5.1] } /* 132 och 137: Malin säger inget om mjölken (Sanna 30/12) */ else if is { [klunk + 5.1, klunk + 6.6] } else { [kul + 1.45 + 0.2, kul + 1.45 + 1.7] };
         let (mut t0, mut tid, mut kritan) = (ner[1] - 0.35, vec![], Kritan::new());
         for (i, k) in saker.iter().enumerate() {
             let inn = t0 + if i == 0 { 0.55 } else { 0.15 };

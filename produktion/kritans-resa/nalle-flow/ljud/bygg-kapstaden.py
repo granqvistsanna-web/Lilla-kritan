@@ -19,7 +19,7 @@ STOPP=dict(
 # fikapausen: plattor/fika-kapstaden-tider.txt (fika/src/kapstaden.rs)
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-kapstaden-tider.txt'))}; l1,l2=F['liv_1'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),malin=malin('fika-kapstaden'),
-  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
+  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['klunk']+1.75,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(F['liv_0']+.1,'deg-kladd/deg-kladd-2',-14),(F['liv_0']+1.05,'droppar/droppar-1',-17,.6),(F['fakta_0']+L['31']+.15,'nalle-fniss/nalle-fniss-4',-2.7),
        (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
        (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(F['pop_2']+.2,E+'vagor-lugn',-25,4.5),(l2+.15,'plask/plask-1',-20),(l2+1.45,'plask/plask-2',-25),(l2+2.,'plask/plask-3',-25),(l2+2.55,'plask/plask-2',-25),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]

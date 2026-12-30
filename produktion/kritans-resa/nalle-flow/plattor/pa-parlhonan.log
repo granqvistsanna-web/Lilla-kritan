@@ -5,15 +5,15 @@ rendering 967 frames
 stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 97/967 (10%) 4.0s
-frames 194/967 (20%) 5.8s
-frames 291/967 (30%) 7.0s
-frames 387/967 (40%) 8.6s
-frames 484/967 (50%) 9.4s
-frames 581/967 (60%) 10.3s
-frames 677/967 (70%) 11.3s
-frames 774/967 (80%) 13.0s
-frames 871/967 (90%) 14.5s
-frames 967/967 (100%) 15.5s
-wrote film/kapstaden-parlhonan-snabb.mp4 in 16.3s
-film/kapstaden-parlhonan-snabb.mp4 frames 0..967 (0.00s..32.23s) 960x540 in 16.3s
+frames 97/967 (10%) 6.8s
+frames 194/967 (20%) 12.4s
+frames 291/967 (30%) 13.8s
+frames 387/967 (40%) 18.0s
+frames 484/967 (50%) 24.0s
+frames 581/967 (60%) 26.4s
+frames 677/967 (70%) 32.4s
+frames 774/967 (80%) 33.9s
+frames 871/967 (90%) 36.4s
+frames 967/967 (100%) 43.6s
+wrote film/kapstaden-parlhonan-snabb.mp4 in 54.6s
+film/kapstaden-parlhonan-snabb.mp4 frames 0..967 (0.00s..32.23s) 960x540 in 54.6s

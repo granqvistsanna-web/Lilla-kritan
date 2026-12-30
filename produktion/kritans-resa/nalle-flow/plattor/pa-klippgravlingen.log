@@ -5,15 +5,183 @@ rendering 990 frames
 stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 99/990 (10%) 3.5s
-frames 198/990 (20%) 4.2s
-frames 297/990 (30%) 4.9s
-frames 396/990 (40%) 5.6s
-frames 495/990 (50%) 6.5s
-frames 594/990 (60%) 7.2s
-frames 693/990 (70%) 8.0s
-frames 792/990 (80%) 8.7s
-frames 891/990 (90%) 9.6s
-frames 990/990 (100%) 10.4s
-wrote film/kapstaden-klippgravlingen-snabb.mp4 in 11.0s
-film/kapstaden-klippgravlingen-snabb.mp4 frames 0..990 (0.00s..33.00s) 960x540 in 11.0s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    float4 radii_selector  [[attribute(0)]];
+   9	    float4 corner_and_radius_outsets  [[attribute(1)]];
+  10	    float4 aa_bloat_and_coverage  [[attribute(2)]];
+  11	    float4 radii_x  [[attribute(3)]];
+  12	    float4 radii_y  [[attribute(4)]];
+  13	    float4 skew  [[attribute(5)]];
+  14	    float4 translate_and_localrotate  [[attribute(6)]];
+  15	    float4 localrect  [[attribute(7)]];
+  16	    half4 color  [[attribute(8)]];
+  17	};
+  18	struct Outputs {
+  19	    float4 sk_Position [[position]];
+  20	    half4 vcolor_S0 [[user(locn0) flat]];
+  21	    float2 varccoord_S0 [[user(locn1)]];
+  22	    float2 vTransformedCoords_6_S0 [[user(locn2)]];
+  23	    float sk_PointSize [[point_size]];
+  24	};
+  25	struct uniformBuffer {
+  26	float4 sk_RTAdjust;
+  27	half4 ustart_S1_c0_c0_c0;
+  28	half4 uend_S1_c0_c0_c0;
+  29	float3x3 umatrix_S1_c0_c1;
+  30	half4 uleftBorderColor_S1_c0;
+  31	half4 urightBorderColor_S1_c0;
+  32	};
+  33	struct Globals {
+  34	    constant uniformBuffer* _anonInterface0;
+  35	};
+  36	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  37	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  38	}
+  39	vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+  40	Globals _globals{&_anonInterface0};
+  41	(void)_globals;
+  42	Outputs _out;
+  43	(void)_out;
+  44	_out.vcolor_S0 = _in.color;
+  45	float aa_bloat_multiplier = 1.0;
+  46	float2 corner = _in.corner_and_radius_outsets.xy;
+  47	float2 radius_outset = _in.corner_and_radius_outsets.zw;
+  48	float2 aa_bloat_direction = _in.aa_bloat_and_coverage.xy;
+  49	float is_linear_coverage = _in.aa_bloat_and_coverage.w;
+  50	float2 pixellength = rsqrt(float2(dot(_in.skew.xz, _in.skew.xz), dot(_in.skew.yw, _in.skew.yw)));
+  51	float4 normalized_axis_dirs = _in.skew * pixellength.xyxy;
+  52	float2 axiswidths = abs(normalized_axis_dirs.xy) + abs(normalized_axis_dirs.zw);
+  53	float2 aa_bloatradius = (axiswidths * pixellength) * 0.5;
+  54	float4 radii_and_neighbors = _in.radii_selector * float4x4(_in.radii_x, _in.radii_y, _in.radii_x.yxwz, _in.radii_y.wzyx);
+  55	float2 radii = radii_and_neighbors.xy;
+  56	float2 neighbor_radii = radii_and_neighbors.zw;
+  57	float coverage_multiplier = 1.0;
+  58	if (any((aa_bloatradius > float2(1.0)))) {
+  59	corner = max(abs(corner), aa_bloatradius) * sign(corner);
+  60	coverage_multiplier = 1.0 / (max(aa_bloatradius.x, 1.0) * max(aa_bloatradius.y, 1.0));
+  61	radii = float2(0.0);
+  62	}
+  63	float coverage = _in.aa_bloat_and_coverage.z;
+  64	if (any((radii < aa_bloatradius * 1.5))) {
+  65	radii = float2(0.0);
+  66	aa_bloat_direction = sign(corner);
+  67	if (coverage > 0.5) {
+  68	aa_bloat_direction = -aa_bloat_direction;
+  69	}
+  70	is_linear_coverage = 1.0;
+  71	} else {
+  72	radii = clamp(radii, pixellength * 1.5, 2.0 - pixellength * 1.5);
+  73	neighbor_radii = clamp(neighbor_radii, pixellength * 1.5, 2.0 - pixellength * 1.5);
+  74	float2 spacing = (2.0 - radii) - neighbor_radii;
+  75	float2 extra_pad = max(pixellength * 0.0625 - spacing, float2(0.0));
+  76	radii -= extra_pad * 0.5;
+  77	}
+  78	float2 aa_outset = (aa_bloat_direction * aa_bloatradius) * aa_bloat_multiplier;
+  79	float2 vertexpos = (corner + radius_outset * radii) + aa_outset;
+  80	if (coverage > 0.5) {
+  81	if (aa_bloat_direction.x != 0.0 && vertexpos.x * corner.x < 0.0) {
+  82	float backset = abs(vertexpos.x);
+  83	vertexpos.x = 0.0;
+  84	vertexpos.y = vertexpos.y + ((backset * sign(corner.y)) * pixellength.y) / pixellength.x;
+  85	coverage = ((coverage - 0.5) * abs(corner.x)) / (abs(corner.x) + backset) + 0.5;
+  86	}
+  87	if (aa_bloat_direction.y != 0.0 && vertexpos.y * corner.y < 0.0) {
+  88	float backset = abs(vertexpos.y);
+  89	vertexpos.y = 0.0;
+  90	vertexpos.x = vertexpos.x + ((backset * sign(corner.x)) * pixellength.x) / pixellength.y;
+  91	coverage = ((coverage - 0.5) * abs(corner.y)) / (abs(corner.y) + backset) + 0.5;
+  92	}
+  93	}
+  94	float2x2 skewmatrix = float2x2(_in.skew.xy, _in.skew.zw);
+  95	float2 devcoord = vertexpos * skewmatrix + _in.translate_and_localrotate.xy;
+  96	float2 T = vertexpos * 0.5 + 0.5;
+  97	float2 localcoord = (_in.localrect.xy * (1.0 - T) + _in.localrect.zw * T) + _in.translate_and_localrotate.zw * T.yx;
+  98	if (0.0 != is_linear_coverage) {
+  99	_out.varccoord_S0 = float2(0.0, coverage * coverage_multiplier);
+ 100	} else {
+ 101	float2 arccoord = (1.0 - abs(radius_outset)) + (aa_outset / radii) * corner;
+ 102	_out.varccoord_S0 = float2(arccoord.x + 1.0, arccoord.y);
+ 103	}
+ 104	_out.sk_Position = float4(devcoord, 0.0, 1.0);
+ 105	{
+ 106	_out.vTransformedCoords_6_S0 = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c1) * float3(localcoord, 1.0);
+ 107	}
+ 108	_out.sk_Position = float4(_out.sk_Position.xy * _globals._anonInterface0->sk_RTAdjust.xz + _out.sk_Position.ww * _globals._anonInterface0->sk_RTAdjust.yw, 0.0, _out.sk_Position.w);
+ 109	return _out;
+ 110	}
+ 111	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 99/990 (10%) 16.0s
+frames 198/990 (20%) 25.0s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct Inputs {
+   8	    float2 position  [[attribute(0)]];
+   9	    float coverage  [[attribute(1)]];
+  10	    half4 color  [[attribute(2)]];
+  11	    float2 localCoord  [[attribute(3)]];
+  12	    float4 geomSubset  [[attribute(4)]];
+  13	};
+  14	struct Outputs {
+  15	    float4 sk_Position [[position]];
+  16	    half4 vcolor_S0 [[user(locn0) flat]];
+  17	    float vcoverage_S0 [[user(locn1)]];
+  18	    float4 vgeomSubset_S0 [[user(locn2) flat]];
+  19	    float2 vTransformedCoords_4_S0 [[user(locn3)]];
+  20	    float sk_PointSize [[point_size]];
+  21	};
+  22	struct uniformBuffer {
+  23	float4 sk_RTAdjust;
+  24	float3x3 umatrix_S1_c0_c0;
+  25	array<float, 7> uDstTF_S1;
+  26	};
+  27	struct Globals {
+  28	    constant uniformBuffer* _anonInterface0;
+  29	};
+  30	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  31	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  32	}
+  33	vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+  34	Globals _globals{&_anonInterface0};
+  35	(void)_globals;
+  36	Outputs _out;
+  37	(void)_out;
+  38	float2 position = _in.position;
+  39	_out.vcolor_S0 = _in.color;
+  40	_out.vcoverage_S0 = _in.coverage;
+  41	_out.vgeomSubset_S0 = _in.geomSubset;
+  42	_out.sk_Position = float4(position, 0.0, 1.0);
+  43	{
+  44	_out.vTransformedCoords_4_S0 = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_in.localCoord, 1.0);
+  45	}
+  46	_out.sk_Position = float4(_out.sk_Position.xy * _globals._anonInterface0->sk_RTAdjust.xz + _out.sk_Position.ww * _globals._anonInterface0->sk_RTAdjust.yw, 0.0, _out.sk_Position.w);
+  47	return _out;
+  48	}
+  49	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 297/990 (30%) 32.2s
+frames 396/990 (40%) 34.9s
+frames 495/990 (50%) 40.5s
+frames 594/990 (60%) 42.4s
+frames 693/990 (70%) 44.8s
+frames 792/990 (80%) 50.7s
+frames 891/990 (90%) 54.5s
+frames 990/990 (100%) 61.0s
+wrote film/kapstaden-klippgravlingen-snabb.mp4 in 64.9s
+film/kapstaden-klippgravlingen-snabb.mp4 frames 0..990 (0.00s..33.00s) 960x540 in 64.9s
