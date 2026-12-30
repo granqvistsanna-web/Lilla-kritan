@@ -1,5 +1,5 @@
 {
- "at": 1798625585,
+ "at": 1798625594,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -8,14 +8,6 @@
    "start": 1798623124,
    "slut": 1798623972,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798623151,
-   "start": 1798623332,
-   "slut": 1798623363,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/tekanna",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798625563,
-   "start": 1798625563
+   "start": 1798625563,
+   "slut": 1798625588,
+   "kod": 0
   }
  ]
 }
