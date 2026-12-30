@@ -1,14 +1,6 @@
 {
- "at": 1798624589,
+ "at": 1798625197,
  "jobb": [
-  {
-   "text": "bygg-sprak.sh",
-   "vad": "render",
-   "koad": 1798622603,
-   "start": 1798622868,
-   "slut": 1798622991,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798624041,
-   "start": 1798624042
+   "start": 1798624042,
+   "slut": 1798625191,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
