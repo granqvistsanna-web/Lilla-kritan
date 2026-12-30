@@ -25302,9 +25302,11 @@
   "duration": 23.4,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/de/03-vem-sager-noff-staende-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-3 stående: Wer macht denn da grunz? 🐷 (tyska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-02-02 12:00",
+  "youtube": "https://youtube.com/shorts/4VQtMp_99UQ"
  },
  "090-nyrigg-prov": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/090-nyrigg-prov-1226-1051.mp4",
