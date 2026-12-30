@@ -1,5 +1,5 @@
 {
- "at": 1798661887,
+ "at": 1798662034,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798656672,
    "start": 1798657984,
    "slut": 1798658794,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798657971,
-   "start": 1798658529,
-   "slut": 1798658792,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
    "koad": 1798660503,
-   "start": 1798661453
+   "start": 1798661453,
+   "slut": 1798662033,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
