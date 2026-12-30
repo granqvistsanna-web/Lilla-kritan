@@ -1,14 +1,6 @@
 {
- "at": 1798619475,
+ "at": 1798619508,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798617572,
-   "start": 1798617572,
-   "slut": 1798617584,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/prenumerera/prenumerera.mp4",
    "vad": "render",
    "koad": 1798619473,
-   "start": 1798619473
+   "start": 1798619473,
+   "slut": 1798619507,
+   "kod": 0
   }
  ]
 }
