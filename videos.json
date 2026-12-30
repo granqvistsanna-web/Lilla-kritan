@@ -26920,9 +26920,11 @@
   "duration": 289.8,
   "rendered": "2026-12-29 16:13 (musiken 4 dB lägre 29/12 och resans egen melodi, bilden och rösten som förut. Språket är kollat av maskin, inte av en modersmålstalare)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "106 Autobusem na biegun północny (polska)",
-  "approved": 1798514693014
+  "approved": 1798514693014,
+  "publish": "2027-03-10 17:00",
+  "youtube": "https://youtu.be/tbjSrC_xpvU"
  },
  "dinoland-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-1-de-1229-0522.mp4",
