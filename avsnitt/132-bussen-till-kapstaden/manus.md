@@ -7,7 +7,7 @@ Sanna 2026-12-26: *"Kapstaden"*, på frågan Pretoria eller Kapstaden, och 2026-
 ## LÄGE 2026-12-30
 
 **Sannas två anteckningar rättade, ny förhandsvisning under Att granska:**
-- *"polish contrast overall, such as flowers"*: varje lager har fått en egen färgkurva (`KONTRAST`, `SAND`, `blad` och `bakgrund` i `produktion/kritans-resa/stopp/klipp-kapstaden.py`): riktigt gröna blad, starkare rosa blommor, varmare sand, djupare hav och himmel, mörkare stenar och tydligare hus. Trottoaren är också mörkare. Originalen i `lager/` är orörda, och dockorna, fikasakerna och det serien delar är som förut.
+- *"polish contrast overall, such as flowers"*: varje lager har fått en egen färgkurva (`KONTRAST`, `SAND`, `blad` och `bakgrund` i `produktion/kritans-resa/stopp/klipp-kapstaden.py`): riktigt gröna blad, starkare rosa blommor, varmare sand, djupare hav och himmel, mörkare stenar och tydligare hus. Trottoaren är också mörkare. Originalen i `lager/` är orörda, och fikasakerna, de andra dockorna och det serien delar är som förut. Klippgrävlingen har fått varmare brun päls, eftersom den var lika grå som stenarna.
 - *"the fyr moves oddly in coming in to view"*: fyren gled i en fjärdedel av markens fart och krympte från 1,72 till 1 medan kameran backade. Nu står den på marken: samma storlek hela tiden och samma fart som sanden. När bussen stannat syns bara den randiga kanten till höger, resten rullar in i gisspausen (`kryp` 440 i `kapstaden.rs`).
 - Också med, samma som i 137: mjölkrepliken (27) är borta och fikapausen 1,5 s kortare, och nallen vänder sig från djuret mot fönstret i ett drag.
 
@@ -46,7 +46,7 @@ Nya fikasaker, godkända av Sanna 28/12: den flätade kakan, koeksister (30, 31,
 - **Bussen är framme vid Taffelberget**, samma berg som vid stopp 4 och i introts ikon, som planen säger. Molnduken ligger kvar.
 - **Klippgrävlingen vänder sig inte om mot solen.** 2D-figurerna vänds aldrig runt. Den sträcker på sig med nosen upp och lägger sig platt.
 - **Bollen (stenen som är ett djur) är spegelvänd** jämfört med arket, så att den tittar åt samma håll som djuret den blir.
-- **Stenarna är svalare grå än Flow gjorde dem**, så att den bruna klippgrävlingen skiljer sig från dem.
+- **Stenarna är svalare grå än Flow gjorde dem**, så att den bruna klippgrävlingen skiljer sig från dem. Sedan 30/12 är pälsen också varmare i filmen (`PALS` i `klipp-kapstaden.py`), dockans former är orörda.
 - **Blomman har inget namn.** Det är Sydafrikas stora rosa blomma (protean), men ordet säger inte ett barn något.
 - **Slutet har ett enda berg.** Det glider in bakom återblickens saker, får sin gula kontur på ordet och är samma berg som bussen står vid på slutet. Ett eget berg i återblicken gav två berg i bild.
 - **Busken är borttagen i hej då-bilden.** Den stod som en rosa buske bakom pärlhönan.
