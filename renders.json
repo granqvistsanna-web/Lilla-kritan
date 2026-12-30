@@ -1,14 +1,6 @@
 {
- "at": 1798623051,
+ "at": 1798623111,
  "jobb": [
-  {
-   "text": "bygg-sprak.sh",
-   "vad": "render",
-   "koad": 1798620804,
-   "start": 1798620954,
-   "slut": 1798621920,
-   "kod": 0
-  },
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/gissa/stader/sapbubblor",
    "vad": "render",
    "koad": 1798622763,
-   "start": 1798623050
+   "start": 1798623050,
+   "slut": 1798623110,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
