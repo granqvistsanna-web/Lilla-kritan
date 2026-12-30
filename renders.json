@@ -1,5 +1,5 @@
 {
- "at": 1798625346,
+ "at": 1798625371,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -8,14 +8,6 @@
    "start": 1798623004,
    "slut": 1798623131,
    "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798622773,
-   "start": 1798623121,
-   "slut": 1798623121,
-   "kod": 2
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/shorts/gissa/stader/kylskap",
    "vad": "render",
    "koad": 1798625322,
-   "start": 1798625322
+   "start": 1798625322,
+   "slut": 1798625369,
+   "kod": 0
   }
  ]
 }
