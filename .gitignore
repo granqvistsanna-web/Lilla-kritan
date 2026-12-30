@@ -56,3 +56,5 @@ avsnitt/*/.qa-fore/
 # Kritans resa: färdigmixat ljud, ca 80 MB styck (satt-ihop-*.sh gör om det)
 produktion/kritans-resa/nalle-flow/ljud/*-mix.wav
 produktion/kritans-resa/nalle-flow/film/**/ljud.wav
+# Språkversionernas mixar (bygg-sprak.sh ljud gör om dem)
+produktion/kritans-resa/nalle-flow/film/**/ljud-*.wav
