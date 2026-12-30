@@ -1,5 +1,5 @@
 {
- "at": 1798621921,
+ "at": 1798621927,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/shorts/gissa/stader/tekanna",
    "vad": "render",
-   "koad": 1798620835
+   "koad": 1798620835,
+   "start": 1798621926
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
