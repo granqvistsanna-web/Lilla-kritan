@@ -1,5 +1,5 @@
 {
- "at": 1798620901,
+ "at": 1798620903,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -130,7 +130,8 @@
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
-   "koad": 1798620675
+   "koad": 1798620675,
+   "start": 1798620901
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
