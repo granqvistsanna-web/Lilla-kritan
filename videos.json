@@ -27034,8 +27034,10 @@
   "duration": 286.4,
   "rendered": "2026-12-30 02:02 (Den slutliga filmen från 29/12, extrakontrollen klar. Språket är kollat av maskin, inte av en polsktalande)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-pl.mp4",
-  "status": "klar",
-  "name": "107 Autobusem do dżungli (polska)"
+  "status": "schemalagd",
+  "name": "107 Autobusem do dżungli (polska)",
+  "publish": "2027-03-14 17:00",
+  "youtube": "https://youtu.be/PB2RSeXtNJw"
  },
  "short-093-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-093-1-staende-1229-1754.mp4",
