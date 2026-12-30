@@ -22497,7 +22497,7 @@
   "duration": 310.8,
   "rendered": "2026-12-28 21:08 (Rad 10d (1:22) omtagen 28/12. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/099-dinon-och-agget-i-boken/film/avsnitt-099-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "099 Dinozaur i jajko (polska)",
   "manus": [
    [
@@ -22776,7 +22776,9 @@
     "[happy] Pa, pa, fioletowy dinozaurku! Do zobaczenia!"
    ]
   ],
-  "manusAt": "2026-12-24 16:39"
+  "manusAt": "2026-12-24 16:39",
+  "publish": "2027-03-08 17:00",
+  "youtube": "https://youtu.be/aS0uele7H6k"
  },
  "dinoland-dal": {
   "stills": [
