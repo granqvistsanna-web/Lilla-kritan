@@ -1,5 +1,5 @@
 {
- "at": 1798636594,
+ "at": 1798636680,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798632713,
    "start": 1798632713,
    "slut": 1798632997,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798632791,
-   "start": 1798632791,
-   "slut": 1798632867,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-sydpolen.sh",
    "vad": "sätter ihop",
    "koad": 1798636592,
-   "start": 1798636592
+   "start": 1798636592,
+   "slut": 1798636679,
+   "kod": 2
   }
  ]
 }
