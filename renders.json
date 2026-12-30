@@ -1,14 +1,6 @@
 {
- "at": 1798658793,
+ "at": 1798658795,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798655070,
-   "start": 1798656808,
-   "slut": 1798657153,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
@@ -85,7 +77,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798656672,
-   "start": 1798657984
+   "start": 1798657984,
+   "slut": 1798658794,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-stopp-c",
@@ -130,7 +124,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798657979
+   "koad": 1798657979,
+   "start": 1798658793
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
