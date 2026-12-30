@@ -47,9 +47,6 @@ pub const FARG: [&str; 7] = ["#FFD84D", "#9AD47A", "#FFAC52", "#6FCFC0", "#F59DB
 /// så väggen är lika ljus runt kaninen som förut och djupare ut mot kanterna. Före: 231 224 248, 255 243 196, 223 241 211, 255 227 199, 213 241 236, 252 225 230, 216 236 249
 pub const VAGG: [[f64; 3]; 8] = [[224., 214., 246.], [255., 237., 170.], [208., 235., 191.], [255., 215., 173.], [191., 234., 226.], [250., 210., 218.], [199., 228., 247.], [224., 214., 246.]];
 /// väggens färg följer visaren: den tonar från förra klockslagets till nästas medan visaren glider
-pub fn vagg(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s); format!("rgb({r:.0},{g:.0},{b:.0})") }
-/// väggens färg gånger sig själv: samma färg, en ton mörkare (mönstret på väggen)
-pub fn vaggton(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s).map(|c| c * c / 255.); format!("rgb({r:.0},{g:.0},{b:.0})") }
 pub fn vaggfarg(n: usize, s: f64) -> [f64; 3] { let ([a, b], h) = (GLID[n], klockslag(n, s)); let k = (h - a) / (b - a);
     std::array::from_fn(|i| mix(VAGG[n][i], VAGG[n + 1][i], k)) }
 /// plattans färg bakom siffran i klockbild n

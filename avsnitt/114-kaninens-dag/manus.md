@@ -26,8 +26,8 @@ Sju punkter. Lösningarna är Claudes förslag och är inte sedda av Sanna förr
 
 | Tid | Hon sa | Gjort |
 |---|---|---|
-| 1:13 | *"missing floor in the bed scene. less stickers. clock is too often we need more fin and charm"* | se planen |
-| 2:39 | *"overall too much learning and need better flow and more fun with bunny"* | se planen |
+| 1:13 | *"missing floor in the bed scene. less stickers. clock is too often we need more fin and charm"* | Golvet är målat från kant till kant vid sängen. Märkena i scenerna och dagsarket är borta, klockan syns bara morgon och kväll. Mer lek, se planen |
+| 2:39 | *"overall too much learning and need better flow and more fun with bunny"* | 27 repliker om klockan och frågorna är borta. Kaninen skuttar själv mellan ställena och hittar på fem nya upptåg, se planen |
 | 3:55 | *"eye duck"* | Ankan hade inget öga alls: bilden är gjord utan, och filmen ritade det aldrig. Nu ritas det i kod |
 | 4:19 | *"sound effect yawn"* | `gaspning-2`, samma som på morgonen, på kaninens gäspning i rad 90 |
 | 4:54 | *"arm behund cup"* | Muggen står framför armen. Den är också lite mindre, så att tassen med borsten syns bredvid den |
@@ -47,7 +47,7 @@ Sju punkter. Lösningarna är Claudes förslag och är inte sedda av Sanna förr
 | sängen → klossarna | skuttar, tar sats och hoppar över hela raden med klossar, landar, tittar tillbaka på dem: *"Vad ska kaninen göra nu?"* |
 | efter *"Vilket högt torn!"* | glädjehopp, dunsen får trekanten att fara upp ur tornet och landa på huvudet som en hatt. Kaninen tittar upp, fnissar, nickar, och hatten glider av |
 | gungan → badet | hoppar av i farten, gungan svänger kvar |
-| badet, efter stänket | tittut: dyker under skummet, borta, ögonen kikar upp över kanten, upp med skägg av skum. Skägget sitter kvar tills den skakar av sig |
+| badet, efter stänket | tittut: dyker under skummet, borta, ögonen kikar upp över kanten, upp med skägg av skum. Ankan guppar åt sidan så att näbben inte täcker ögat. Skägget sitter kvar tills den skakar av sig |
 | gungan | svaret på *"Vill du gunga, kaninen?"* är två glädjeskutt |
 | kvällen | skuttar fram från handfatet, så att borsten inte döljer ögat, och sedan trötta små skutt till sängen |
 | sängen | nallen sitter och väntar och kommer upp i famnen. Efter *"God natt, kaninen."* öppnas ett öga och kikar |
@@ -111,7 +111,7 @@ Scenfilmen är 6:28,5 (388,5 s) före prenumerera-kortet, 48 s längre än den f
 | 4 · Ljud | förslag i kolumnen *Ljud*, allt ur banken. Dinget väljs bland `ding`, `pling` och `godnatt-pling`. Ingen har lyssnat för den här filmen. Natten 2026-12-25: alla ljud är mätta (inte avlyssnade) och fyra tysta filer är utbytta, se `ljud.md`. Bara `borsta` kräver en rad i beskrivningen (CC BY 4.0) | [`ljud.md`](ljud.md) |
 | Rörelserna (före 5) | **riggprov klart 2026-12-24, väntar på Sanna** under *Att granska* (`114-rorelser`): klockbilden med alla fem glidningarna, vaknar, bygger tornet, äter moroten, borstar (112) och somnar, med ljudeffekter, utan röst. **En färg per klockslag** (Sanna 2026-12-24: *"lets add a color to each time"*) | *Rörelserna (riggprov)* nedan |
 | 5 · Animatik | hoppas över, rösten ligger direkt i filmen (2026-12-28) | – |
-| 6 · Scenen | **2026-12-30 kväll: ombyggd efter de sju punkterna (se ovan), 5:06 före kortet, under Att granska.** Före: **2026-12-30: byggd om efter feedbacken kl. 9 (gungan klockan tre, vällingen klockan sex, musik bara i introt, solen, flaskan, klossarnas håll), 6:28 före kortet, under Att granska.** Före: 2026-12-28 renderad med Malins röst och prenumerera-kortet, `film/114-kaninens-dag.mp4`. Orden på dagsarket är mätta (`ARK_ORD` i `film.rs`). i fframes. Hela filmen som förhandsvisning utan röst, väntar på Sanna. Rösten återstår (se *Scenen* nedan) | `fframes/` |
+| 6 · Scenen | **2026-12-30 kväll: ombyggd efter de sju punkterna (se ovan), 5:05 före kortet, under Att granska.** Före: **2026-12-30: byggd om efter feedbacken kl. 9 (gungan klockan tre, vällingen klockan sex, musik bara i introt, solen, flaskan, klossarnas håll), 6:28 före kortet, under Att granska.** Före: 2026-12-28 renderad med Malins röst och prenumerera-kortet, `film/114-kaninens-dag.mp4`. Orden på dagsarket är mätta (`ARK_ORD` i `film.rs`). i fframes. Hela filmen som förhandsvisning utan röst, väntar på Sanna. Rösten återstår (se *Scenen* nedan) | `fframes/` |
 
 ## Kort
 
@@ -126,7 +126,7 @@ Scenfilmen är 6:28,5 (388,5 s) före prenumerera-kortet, 48 s längre än den f
 | **Klistermärken (7)** | bara i introt sedan 2026-12-30 kväll |
 | **Kärna** | Kaninens dag från god morgon till god natt. Kaninen skuttar själv från det ena till det andra och hittar på något roligt på varje ställe |
 | **Musik** | **bara i introt** sedan feedbacken 2026-12-30 kl. 9 (Landet, 0,65, tonar bort före Malin). Natten före: **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,65 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
-| **Längd** | 5:06 före prenumerera-kortet (2026-12-30 kväll; 6:28 samma förmiddag) |
+| **Längd** | 5:05 före prenumerera-kortet (2026-12-30 kväll; 6:28 samma förmiddag) |
 
 ## Ändrat från bokversionen
 
@@ -301,7 +301,7 @@ Hela filmen är byggd i fframes, alla 54 rader, med effekter och musik men **uta
 
 - **Film:** `film/114-forhandsvisning-utan-rost.mp4` (5:49, 348,5 s, sedan feedbacken 2026-12-25 kl. 13; 5:43 före), kontaktark `film/114-forhandsvisning-utan-rost-ark.png`. Den förra versionen ligger i `film/aldre/`.
 - **Kod:** `fframes/src/film.rs` (raderna, tiderna, kameran, kaninen mellan klippen), `video.rs` (bilden, kritan, märkena, ljudet), `rorelser.rs` (rörelserna från riggprovet).
-- **Rendera:** i `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../film/114-forhandsvisning-utan-rost.mp4`. Rendera med `OnePipeline` (står i `main.rs`), annars blir enstaka rutor fel. `TEXT=0` tar bort textremsan. `LAGE=prov` ger riggprovet, `LAGE=marke` de fem bilderna till märkena (`frame 0,1,2,3,4`, beskurna till 1080 × 1080 i `fframes/media/marke-*.png`).
+- **Rendera:** i `fframes/`: `bash ../../../verktyg/rendera-plats.sh cargo run --release -- render -o ../film/114-forhandsvisning-utan-rost.mp4`. Rendera med `OnePipeline` (står i `main.rs`), annars blir enstaka rutor fel. **När datorn är hårt belastad räcker inte det:** 2026-12-30 kväll tappade GPU:n magen, kroppen eller armarna i var femte ruta utan fel i loggen. Lägg till `--renderer skia-cpu` efter `render`. `TEXT=0` tar bort textremsan. `LAGE=prov` ger riggprovet, `LAGE=marke` de fem bilderna till märkena (`frame 0,1,2,3,4`, beskurna till 1080 × 1080 i `fframes/media/marke-*.png`).
 - **När rösten är inspelad:** lägg Malins filer i `assets/ljud/roster/kaninens-dag/<id>.m4a` (id som i `rost.txt`). Filmen mäter dem själv när den startar: raderna, bilden, ljuden och märkena räknas om, rösten läggs på och textremsan slås av. Ingen kod ändras. Hela dagen står steg för steg i [`inspelning.md`](inspelning.md), och sista steget är `satt-ihop.sh` (scenen + prenumerera-kortet, ett kommando).
 - **Tiderna:** `cargo test --release -- --nocapture tider` (i `fframes/`, genom `rendera-plats.sh`) skriver när varje replik börjar och slutar, filmens längd, om musiken räcker och kapitlen till YouTube.
 - **Längden:** raderna med repliker är uppskattade (0,35 s + 0,075 s per tecken). Musiken är 4:12 och börjar om vid 4:10,6 med 2 s övertoning.
@@ -390,7 +390,7 @@ Granskaren gick igenom sina 14 fynd en gång till i den nya filmen: inget måste
 
 ## Längden
 
-5:06 före kortet, räknad ur röstfilerna i `film.rs` (`tider`).
+5:05 före kortet, räknad ur röstfilerna i `film.rs` (`tider`).
 
 ## Gissa, lära, lugnt
 

@@ -415,7 +415,9 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
                 if x.fran > 0. && (0. ..0.9).contains(&u) { stank = [(-105., -560., -760.), (-85., -330., -900.), (-120., -780., -560.), (90., 560., -800.), (75., 300., -930.), (110., 800., -520.)].iter().enumerate()
                     .map(|(i, (dx, vx, vy))| { let u = (u - 0.025 * i as f64).max(0.); droppe(90. + I_BADET[0] + dx + vx * u * (1. + 0.6 * u), KANT - 22. + vy * u * (1. + 0.3 * u), 1.6 + 9. * u, kl(0., 1., u / 0.06)) }).collect(); }
                 // Ankan guppar framför tassen, nersänkt i skummet: det som är under kanten syns inte, och skummet närmast ligger framför den
-                let (p, v, b, pa_huvudet) = ankan(gupp);
+                let (mut p, v, b, pa_huvudet) = ankan(gupp);
+                // tittut: ankan guppar åt höger medan kaninen är under skummet, annars täcker näbben ögat när den tittar upp, och sedan tillbaka
+                if let Some(r) = x.dyk { p[0] += 50. * (e(r, film::DYK[0] + 0.65, film::DYK[1]) - e(r, film::DYK[2] + 0.5, film::TITTUT)); }
                 if pa_huvudet { l.push(anka(ctx, p, v, b, k)); } else {
                     l.push(svgr!(<g><clipPath id="ankvatten"><rect x="-1200" y="-900" width="2600" height={KANT + 6. + 900.} /></clipPath><g clip-path="url(#ankvatten)">{anka(ctx, p, v, b, k)}</g></g>));
                     l.extend(kantskum(m, gupp, vag, true).into_iter().enumerate().filter(|(i, _)| (skum_x(*i) - p[0]).abs() < 85.).map(|(_, t)| t));

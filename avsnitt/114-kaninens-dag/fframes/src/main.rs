@@ -5,7 +5,7 @@
 ))]
 use fframes_dylib as _;
 use fframes::{CombinedMediaProvider, EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, cli};
-use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, metal::SkiaMetalCtx};
+use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, cli::SkiaRenderers, metal::SkiaMetalCtx};
 use klocka114::video::{Bilder, Filmen, HEIGHT, WIDTH};
 use std::process::ExitCode;
 
@@ -28,6 +28,8 @@ fn main() -> ExitCode {
         ..Default::default()
     })
     .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::OnePipeline, ..Default::default() }).expect("skia renderer"))
+    // --renderer skia-cpu: när datorn är överlastad tappar GPU:n bilder (magen, kroppen) utan fel i loggen (114, 2026-12-30)
+    .renderers(SkiaRenderers::default())
     .preview(fframes_native_player::cli_preview)
     .run()
 }

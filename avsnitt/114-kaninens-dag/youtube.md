@@ -41,7 +41,16 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 `KAPITEL` byts mot tiderna ur slutfilmen. `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. Ur förhandsvisningen 2026-12-30 kväll:
 
 ```
-KAPITLEN
+0:00 Titta! En kanin
+0:19 Kritan ritar en klocka
+0:37 Kaninen vaknar
+0:54 Kaninen bygger ett torn
+1:31 Kaninen äter en morot
+2:19 Kaninen gungar
+2:56 Kaninen badar
+3:29 Välling
+3:51 Kaninen borstar tänderna
+4:33 God natt, kaninen
 ```
 
 ## Taggar

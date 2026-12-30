@@ -313,7 +313,7 @@ const BAD: f64 = NARA[0]; const PLASK: f64 = NARA[1];
 /// före det stora stänket i badet: tassarna är på väg upp
 const STANK: f64 = 2.95;
 /// tittut i badet: klippets sekund, och hur länge det varar
-const TITT: f64 = PLASK - 0.02; const TITTUT: f64 = 4.7;
+const TITT: f64 = PLASK - 0.02; pub const TITTUT: f64 = 4.7;
 /// när kaninen är nere under skummet, kikar upp och hoppar upp (s i raden)
 pub const DYK: [f64; 3] = [0.45, 1.95, 3.15];
 /// så långt under sin plats är kaninen: hela vägen ner, upp till ögonen, och upp igen
