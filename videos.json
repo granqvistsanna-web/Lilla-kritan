@@ -25486,9 +25486,11 @@
   "duration": 140.0,
   "rendered": "2026-12-27 07:14 (Repet är gult och linan röd i hela filmen, förut var de svarta. 0:47 linan faller till marken när hästen backar. 0:52 och 0:56 kaninen hoppar in och ut utan att gå genom taket. 1:32 bara hästen, blommorna och vagnen i bild. Ljudet är oförändrat.)",
   "file": "avsnitt/098-traktorn-drar-loss-vagnen-i-boken/film/avsnitt-098-qa.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "098 Traktorn drar loss vagnen, rättad",
-  "approved": 1798361175684
+  "approved": 1798361175684,
+  "publish": "2027-02-01 12:00",
+  "youtube": "https://youtu.be/J3q9pfXt3cQ"
  },
  "098-en-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/098-en-ny-1227-0714.mp4",
