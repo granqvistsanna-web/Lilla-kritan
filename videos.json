@@ -24659,16 +24659,18 @@
   "duration": 309.5,
   "rendered": "2026-12-29 23:12 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 29/12)",
   "file": "produktion/youtube/alfabet/abc-vaska/k/film/abc-vaska-k-klar.mp4",
-  "status": "granska",
-  "name": "ABC väska K"
+  "status": "klar",
+  "name": "ABC väska K",
+  "approved": 1798583108195
  },
  "ABC-s4": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC-s4-1229-2311.mp4",
   "duration": 310.9,
   "rendered": "2026-12-29 23:11 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 29/12)",
   "file": "produktion/youtube/alfabet/abc-vaska/s/film/abc-vaska-s-klar.mp4",
-  "status": "granska",
-  "name": "ABC väska S"
+  "status": "klar",
+  "name": "ABC väska S",
+  "approved": 1798583310798
  },
  "dinoland-intro-h": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/dinoland-intro-h-1226-0329.mp4",
@@ -24699,9 +24701,9 @@
   "duration": 293.2,
   "rendered": "2026-12-29 16:48 (Kväll 29/12: kritans teckning av båten är ny (ny bild utan utriggare: skrov, randigt segel, tre vågstreck) och kakaofrukten har fåror och sex bönor i rad. Musiken är 4 dB lägre och bruset vid 3:09 är lagat. Samma röst som förut.)",
   "file": "avsnitt/123-bussen-till-madagaskar/film/avsnitt-123-forhandsvisning.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "123 Bussen till Madagaskar",
-  "approved": null
+  "approved": 1798620112922
  },
  "JP-short-064-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-064-2-en-1226-0942.mp4",
