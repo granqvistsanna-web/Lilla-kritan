@@ -31034,5 +31034,75 @@
   "at": 1798552094281,
   "render": "2026-12-29 14:47 (29/12: hästens man sitter fast när den frustar (0:37), maskrosen i stället för gräset (2:36), ny teckning av äppelträdet (2:50), traktorn med hö i stället för dammen (3:13), geten äter äpplet på riktigt (3:56))",
   "fixedAt": 1798554981113
+ },
+ "zn5bef50agmy9ub91w": {
+  "ep": "114",
+  "time": "1:19",
+  "sec": 79,
+  "tags": [],
+  "note": "makes to the right but toys enter to left, fix please.",
+  "fixed": false,
+  "at": 1798617318548,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
+ },
+ "ta4etx9no7my9uc64o": {
+  "ep": "114",
+  "time": "1:51",
+  "sec": 111,
+  "tags": [],
+  "note": "remove bg music",
+  "fixed": false,
+  "at": 1798617361416,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
+ },
+ "m9nrfsnruimy9ucgrf": {
+  "ep": "114",
+  "time": "1:56",
+  "sec": 116,
+  "tags": [],
+  "note": "su n is clipped",
+  "fixed": false,
+  "at": 1798617375195,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
+ },
+ "r9232b7bkbmy9udq4z": {
+  "ep": "114",
+  "time": "2:43",
+  "sec": 163,
+  "tags": [],
+  "note": "maybe a bit more fun and playful script and interaction betweeen bunny and malin to make it more engagng",
+  "fixed": false,
+  "at": 1798617434003,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
+ },
+ "i5zs6ohayemy9udzkp": {
+  "ep": "114",
+  "time": "3:11",
+  "sec": 191,
+  "tags": [],
+  "note": "better contrast of bottle",
+  "fixed": false,
+  "at": 1798617446233,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
+ },
+ "nfebpcj148my9uebz4": {
+  "ep": "114",
+  "time": "3:08",
+  "sec": 188,
+  "tags": [],
+  "note": "kl 3 är lite tidigt för välling",
+  "fixed": false,
+  "at": 1798617462304,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
+ },
+ "rdxd2oj4q5my9uf7zn": {
+  "ep": "114",
+  "time": "2:58",
+  "sec": 178,
+  "tags": [],
+  "note": "kl 3 kanske kan vara leker ute på lekplatsen typ gungar",
+  "fixed": false,
+  "at": 1798617503795,
+  "render": "2026-12-30 01:21 (putsad: nytt intro, ljus och skuggor, ny lång musik lågt)"
  }
 }
