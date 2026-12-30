@@ -363,7 +363,7 @@ impl Bokstav for G {
                 let fot = if sitter { kant + (ella::FOTTER - 614.) * ES + ner } else { MARK - 150. * hopp + mix(0., kant + (ella::FOTTER - 614.) * ES - MARK, e(s, 2.3, 2.55)) }; let ax = if sitter { mitt } else { mix(HEMMA, mitt, e(s, 2.05, 2.55)) };
                 let plagg = { let [px, py, pb, ph] = FILM.plagg; ctx.get_image("plagg.png").map(|im| svgr!(<image href={im.href()} x={px} y={py} width={pb} height={ph} />)).unwrap_or_else(Svgr::empty) };
                 let alg = svgr!(<g transform={format!("translate({ax:.2} {fot:.2}) translate(-960 -1000)")} filter="url(#boil-a)"><g transform={format!("translate(960 1000) scale({ES}) translate(-512 {})", -ella::FOTTER)}>{ella::rita_plagg(ctx, &f, &p, ella::Sak::Ingen, Svgr::empty(), plagg)}</g></g>);
-                l.mellan.push(svgr!(<g><clipPath id="i-tyget"><rect x="-500" y="-900" width="3500" height={900. + if sitter { kant + 0.42 * (y + h - kant) } else { 1100. }} /></clipPath><g clip-path="url(#i-tyget)">{alg}</g></g>)); l.mellan.push(fram);
+                l.mellan.push(svgr!(<g><clipPath id="i-tyget"><rect x="-500" y="-900" width="3500" height={900. + if s >= 2.3 { kant + 0.42 * (y + h - kant) } else { 1100. }} /></clipPath><g clip-path="url(#i-tyget)">{alg}</g></g>)); l.mellan.push(fram);
             }
             // hängmattan faller och glider ut åt höger
             "3g" => if s >= 1.4 && s < 2.7 { let tg = &m.f.ting[2]; let u = kl(0., 1., (s - 1.4) / 0.35); let ut = ((s - 1.75).max(0.) / 0.9).powi(2); let b = 1000. * MATTA.skala * ES; l.fram.push(sakbild(ctx, tg, tg.hand[0] + 40. * u + 1500. * ut, mix(tg.hand[1], MARK + 40. - b * 0.3, u * u), b, tg.v * (1. - u) + 6. * (ut).min(1.), [1. + 0.12 * ut.min(1.), 1. - 0.12 * ut.min(1.)])); },

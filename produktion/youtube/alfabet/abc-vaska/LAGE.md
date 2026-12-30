@@ -10,7 +10,7 @@ Uppdateras efter varje delsteg. Senast 2026-12-30 kväll.
 
 - **T, tröjan (Sannas *"polish tröja animation and improve"* vid 1:12), 27/12:** rörelsen omgjord i `t/src/film.rs`: ärmar och mage böjs som tyg, älgen kastar av sig tröjan (6,42 s in i 2x), fångar den på hoven (7,06 s) och kastar den i väskan. Ny film `t/film/abc-vaska-t-snabb-2.mp4`, uppladdad som `ABC-t4`, punkten avbockad, `qa-film.sh` utan anmärkning. Före/efter: `t/troja-fore-efter.jpg`. Repliker och tider är orörda. Fallet uppifrån i väskbilden (2h) ritas av motorn och är som förut. Inte committat.
 
-- **F, G och H, Sannas tio noteringar 30/12:** nytt grepp i motorn, valbart per bokstav: haken `hel_arm` (`motor/src/lib.rs`) lägger hela armen över saken och klipper den vid kroppens kant (`KROPPSKANT`, `ella-utanfor` i `produktion/fframes-bok/src/ella.rs`). Bara F, G och H slår på den; övriga bokstäver ritas som förut. Resten står överst i `../abc-vaska-{f,g,h}/LAGE.md`.
+- **F, G och H, Sannas tio noteringar 30/12:** nytt grepp i motorn, valbart per bokstav: haken `hel_arm` (`motor/src/lib.rs`) lägger hela armen över saken och klipper den vid kroppens kant (`KROPPSKANT`, `ella-utanfor` i `produktion/fframes-bok/src/ella.rs`). Bara F, G och H slår på den; övriga bokstäver ritas som förut (`jamfor.py` 30/12: 18 av 18 lika). Resten står överst i `../abc-vaska-{f,g,h}/LAGE.md`.
 
 ## Nästa
 1. Sannas feedback på `ABC-k4`.

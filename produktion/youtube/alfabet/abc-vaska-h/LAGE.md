@@ -4,6 +4,7 @@
 
 **Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
 
+- **Uppladdad 30/12 kl. 20.23** som `ABC-h4` (*Att granska*, halv upplösning, 298,2 s), Sannas punkter avbockade. `qa-film.sh` tom efter kolonen. Alla saker älgen håller i granskade i 6 bilder/s, och uppsittningen på hästen i 12. Ingen har lyssnat på filmen.
 - **3:36, hårborsten:** ny bild ur Flow från sidan, med riktiga borst (`bilder.md`, sist).
 - **4:36, benen:** samma ben som på ankan i A (benvariant 2): `benen()` ritar dem bakom kroppen och framför hästens sida, och älgen sitter lägre på ryggen (`SITS_R`).
 

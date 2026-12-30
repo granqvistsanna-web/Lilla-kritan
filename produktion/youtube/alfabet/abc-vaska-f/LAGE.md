@@ -4,6 +4,7 @@
 
 **Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
 
+- **Uppladdad 30/12 kl. 20.22** som `ABC-f4` (*Att granska*, halv upplösning, 283,1 s), Sannas punkter avbockade. `qa-film.sh` tom efter kolonen. Alla saker älgen håller i granskade i 6 bilder/s. Västen kläms högst 5 % i hoppen (`tryck`), annars syns kroppen utanför den. Ingen har lyssnat på filmen.
 - **0:15, mössan:** `plagg_under: false`, så att mössan och banden ligger framför kinderna.
 - **1:16, flytvästen:** ny bild ur Flow, älgen med västen på (`bilder.md`, 8). Västen är urklippt till `vast-pa.png` i riggens ruta (`skript/vast.py`), och `vasten()` lägger den rakt på kroppen. Den gäller `2x`, `g5`, `g6`, `g7` och `h2`. Saken som ligger i väskan är den gamla bilden.
 - **1:45, båten:** inga ben syns i båten. Benen över flottens kant (`g6`, `g7`, `h2`) är spretade som på ankan i A.

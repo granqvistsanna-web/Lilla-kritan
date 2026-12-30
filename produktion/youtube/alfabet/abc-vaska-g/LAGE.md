@@ -4,6 +4,7 @@
 
 **Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
 
+- **Uppladdad 30/12 kl. 20.34** som `ABC-g4` (*Att granska*, halv upplösning, 272,7 s mot 281,1 förut), Sannas punkter avbockade. `qa-film.sh` tom efter kolonen. Alla saker älgen håller i granskade i 6 bilder/s. Älgen klipps vid tyget från hoppets topp (`s >= 2.3` i `3x`), annars syntes klövarna i två bildrutor när den landar. När den står bakom hängmattan före hoppet syns klövarna, det är meningen. Pauserna i uppräkningarna (`f1`, `g5`, `h1`) är kortare än 0,6 s, som förut.
 - **0:13, hornen:** mörkare linje i egen färg, gjord i `g/bilder.py`. Riggens bilder är orörda, så det gäller bara G.
 - **1:53, hängmattan:** inga ben utanför tyget.
 - **2:25, grävskopan:** klargul (`gul()` i `g/bilder.py`). Repliken i `4d` är ny: *"En gul grävskopa!"*, inspelad en gång med Malin (eleven_v4, `[happy]`, 17 tecken, 25 med taggen, grannraderna som sammanhang). Sannas ja 30/12, via samordningssessionen: *"Ja, spela in "En gul grävskopa!" för ABC väska G och säg det till sessionen."* Whisper hör rätt ord, **ingen har lyssnat**. Filen `28-en-gul-gravskopa.m4a` (−3 dBFS), originalet i `produktion/ljud-original/roster/alfabet/abc-vaska-g/`. Den gamla `28-en-gravskopa.m4a` är kvar men används inte.
