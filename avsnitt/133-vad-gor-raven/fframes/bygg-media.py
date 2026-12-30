@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 from PIL import Image, ImageDraw
 H = Path(__file__).parent; R = H / "../../.."; A = R / "assets"; ut = H / "media"; ut.mkdir(exist_ok=True)
-UTAN = ("-faceless.png", "rut-body.png", "-sover.png", "-utan-nasa.png", "-kropp-mask.png")
+UTAN = ("-faceless.png", "rut-body.png", "-sover.png", "-utan-nasa.png", "-kropp-mask.png", "ludde-tail.png")   # lammets svans görs av svans.py
 bilder = [(f.name, f) for m in ("raven-rut", "lammet-ludde") for f in sorted((A / f"karaktarer/{m}/premium/cut-krita").glob("*.png")) if not f.name.endswith(UTAN)]
 bilder += [(Path(f).name, A / "rekvisita" / f) for f in ("stubbe/cut/stubbe.png", "stock-abc/cut/stock-abc.png", "kotte/cut/kotte-v2-premium.png", "tunnelkulle/cut/tunnel-bak.png", "tunnelkulle/cut/tunnel-fram.png")]
 bilder += [("papper-textur.png", R / "verktyg/papper-textur.png")] + [(f"marke-{i}.png", H / f"marke-{i}.png") for i in range(1, 10)]
