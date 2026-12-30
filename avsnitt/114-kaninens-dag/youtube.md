@@ -1,33 +1,31 @@
 # YouTube – Avsnitt 114 Kaninens dag
 
-**Utkast 2026-12-25 (natten), skrivet om samma dag för sju klockslag, inte sett av Sanna än.** Inget är uppladdat. Kanal: **lilla kritan**. Fil: `film/114-kaninens-dag.mp4` (5:44, 2026-12-28, under granskning). Rösten kan spelas in tidigast 2026-12-28, så det som finns är en förhandsvisning utan röst (`film/114-forhandsvisning-utan-rost.mp4`). Miniatyr: två förslag i `miniatyr/` (gjorda före ombygget, med pappersvit bakgrund och fem klockslag i tanken). Dagsarket (sju märken med en klocka över varje) är motivet enligt `format/kritans-klocka.md`.
+**Utkast, omskrivet 2026-12-30 kväll** efter Sannas feedback (*"overall too much learning"*, klockan för ofta), inte sett av Sanna än. Inget är uppladdat. Kanal: **lilla kritan**. Fil: `film/114-kaninens-dag.mp4` (förhandsvisning i halv upplösning tills hon har godkänt). Miniatyr: två förslag i `miniatyr/`, gjorda när filmen handlade om klockan. Dagsarket finns inte längre i filmen, så de behöver ses över.
 
-Den första filmen i Kritans klocka. Malin berättar, ingen sång.
+Malin berättar, ingen sång. Klockan är med på morgonen och på kvällen, men filmen lär inte ut klockan längre: därför inget *"Lär dig klockan"* i titeln.
 
-**Krediten för `borsta` (CC BY 4.0) måste stå i beskrivningen** så länge borstljudet är med (rad 36 och 52). De övriga ljuden i `ljud.md` har ingen CC BY-not i effektlistan (`assets/ljud/effekter/README.md`, kontrollerat per ljud 2026-12-25). Ljuden som kom med ombygget (`slurp-3`–`5`, `plask`, `plask-stor`, `badanka-pip`, `kanin-ny-fniss`, `skaka-vatten`) är också kontrollerade: ElevenLabs, egna eller CC0, ingen ny kreditrad.
+**Krediten för `borsta` (CC BY 4.0) måste stå i beskrivningen** så länge borstljudet är med (rad 36). De övriga ljuden i `ljud.md` har ingen CC BY-not i effektlistan (`assets/ljud/effekter/README.md`, kontrollerat per ljud 2026-12-25). Ljuden som kom med ombygget (`slurp-3`–`5`, `plask`, `plask-stor`, `badanka-pip`, `kanin-ny-fniss`, `skaka-vatten`) är också kontrollerade: ElevenLabs, egna eller CC0, ingen ny kreditrad.
 
 ## Titel
 
 ```
-Kaninens dag 🕖 Lär dig klockan | Första orden för små barn | Lilla Kritan
+Kaninens dag 🐰 Leka, gunga, bada och sova | Tecknat för små barn | Lilla Kritan
 ```
 
-Alternativ med sökordet först:
+Alternativ:
 
 ```
-Lär dig klockan med kaninen 🕖 Kaninens dag | Tecknat för barn på svenska | Lilla Kritan
+Kaninens dag 🐰 Från god morgon till god natt | Tecknat för barn på svenska | Lilla Kritan
 ```
 
 ## Beskrivning
 
 ```
-Vad gör kaninen i dag? Först saknas klockan, så kritan ritar en. Tick, tack! Klockan har två visare, en liten och en stor. Nu går lilla visaren runt, och kaninens dag börjar.
+God morgon, kaninen! Vad ska kaninen göra i dag? Bygga ett högt torn av klossar, förstås. Oj, nu fick kaninen en hatt!
 
-Klockan är sju: dags att vakna. Klockan är tio: dags att leka, och kaninen bygger ett högt torn. Klockan är tolv: dags att äta, men tallriken är tom. Vad ritar kritan då? Klockan är tre: kaninen är ute, och det är dags att gunga. Oj, vad högt! Klockan är fem: dags att bada, med ankan. Klockan är sex: först välling, och sedan är det dags att borsta tänderna. Och när klockan är sju igen har lilla visaren gått hela varvet runt. God natt, kaninen!
+Sedan kurrar det i magen, men tallriken är tom. Vad ritar kritan då? Kaninen gungar högt så att det kittlar ända ner i tassarna, badar med ankan och leker tittut i skummet. På kvällen blir det välling, tandborstning och en mjuk nalle i sängen. God natt, klockan! God natt, månen! God natt, kaninen.
 
-En berättelse om klockan för små barn, ungefär 1–4 år. Bara hela klockslag. Lilla visaren pekar på en siffra som lyser, stora visaren pekar rakt upp, och solen går över klockan. På kvällen kommer månen. Sex gånger får barnet gissa innan svaret kommer, och sist kommer hela dagen en gång till i sju bilder.
-
-Titta på klockan tillsammans: när vaknar ni, när äter ni, när sover ni?
+En berättelse om en vanlig dag för små barn, ungefär 1–4 år, från att kaninen vaknar tills den somnar.
 
 KAPITEL
 
@@ -37,30 +35,19 @@ Ljud: Toothbrush av DjDust (freesound.org), CC BY 4.0.
 
 Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berättelser för de minsta.
 
-#klockan #förstaorden #lillakritan
+#kaninen #förstaorden #lillakritan
 ```
 
-`KAPITEL` byts mot tiderna ur slutfilmen (med rösten). `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. Tiderna är sedan 2026-12-28 ur filmen med röst; tidigare preliminära ur filmen utan röst (2026-12-25 efter feedbacken kl. 13, 5:49), de flyttar sig några sekunder med rösten:
+`KAPITEL` byts mot tiderna ur slutfilmen. `cargo test --release -- --nocapture tider` i `fframes/` skriver dem. Ur förhandsvisningen 2026-12-30 kväll:
 
 ```
-0:00 Titta! En kanin
-0:19 Kritan ritar en klocka
-0:41 Klockan är sju: vakna
-1:09 Klockan är tio: leka
-1:49 Klockan är tolv: äta
-2:42 Klockan är tre: gunga
-3:32 Klockan är fem: bada
-4:04 Klockan är sex: välling och borsta tänderna
-5:05 Klockan är sju igen: sova
-5:52 En gång till! Hela dagen i sju bilder
+KAPITLEN
 ```
-
-Tiderna är ur filmen från 2026-12-30 efter feedbacken kl. 9 (gungan klockan tre, vällingen klockan sex, 6:28 före kortet). Före: 2:42, 3:11, 3:41, 4:17, 5:04.
 
 ## Taggar
 
 ```
-klockan, lär dig klockan, klockan för barn, lära sig klockan, vad är klockan, hela klockslag, klockslag, lilla visaren, stora visaren, visare, dagens rutiner, rutiner för barn, morgonrutin, kvällsrutin, vakna, leka, äta, gunga, gungan, lekplats, bada, välling, borsta tänderna, sova, god natt, första orden, första orden för barn, ord för barn, lär dig ord, kanin, kaninen, morot, klossar, tecknat för barn, tecknat för barn på svenska, barnprogram på svenska, berättelse för barn, för de minsta, småbarn, små barn, 1 år, 2 år, 3 år, 4 år, lilla kritan
+kaninens dag, kaninen, god morgon, god natt, godnattsaga, dagens rutiner, rutiner för barn, morgonrutin, kvällsrutin, vakna, leka, äta, gunga, gungan, lekplats, bada, välling, borsta tänderna, sova, god natt, första orden, första orden för barn, ord för barn, lär dig ord, kanin, morot, klossar, tittut, nalle, badanka, tecknat för barn, tecknat för barn på svenska, barnprogram på svenska, berättelse för barn, för de minsta, småbarn, små barn, 1 år, 2 år, 3 år, 4 år, lilla kritan
 ```
 
 ## Inställningar
@@ -71,9 +58,7 @@ klockan, lär dig klockan, klockan för barn, lära sig klockan, vad är klockan
 - Spellistor: **lilla kritan – alla avsnitt** och berättelsernas lista
 - Synlighet: Sanna väljer
 
-## Val gjorda utan Sanna (2026-12-25, natten)
+## Val gjorda utan Sanna (2026-12-30, kvällen)
 
-- Titeln är manusets förslag. Alternativet har sökordet "Lär dig klockan" först och "Tecknat för barn på svenska", som i titeltestet från 6/12.
-- Beskrivningen har raden till de vuxna från receptet (*"Titta på klockan tillsammans …"*) före Lilla Kritan-stycket.
-- Den kallar inte filmen lugn, säger "små barn" och har inga djurnamn.
-- Kapitlen är satta 2026-12-28 ur filmen med Malins röst (5:37 utan prenumerera-kortet).
+- Titeln säger vad kaninen gör i stället för *"Lär dig klockan"*. De gamla förslagen finns i git.
+- Beskrivningen kallar inte filmen lugn, säger "små barn" och har inga djurnamn.

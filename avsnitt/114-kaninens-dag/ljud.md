@@ -6,6 +6,18 @@
 
 `ljud::las` kan inte hoppa in i en fil. Tyst början klaras genom att lägga starten motsvarande tid tidigare.
 
+## Ändrat 2026-12-30 kväll
+
+Dagsarket, klockans hörn och klistermärkena är borta ur filmen, och deras ljud med dem (rader i tabellen nedan som nämner rad 13, 14, 20–21, 32–33, 38, 40, 48–53, 60–62, 66 och 69–71 gäller inte längre). Nytt, allt ur banken och inget avlyssnat:
+
+| var | ljud | nivå |
+|---|---|---|
+| skutten mellan scenerna | `hopp-mjuk` 1–3, `landa-mjuk` 1–2 | 0,35 (0,6 i det stora hoppet), sedan `kanin-ny-fortjust-2` 0,6 |
+| hatten (19h) | `hopp-mjuk-1`, `landa-mjuk-1`, `boing-1`, `plopp-1`, `kanin-ny-fniss-4`, `plopp-1` | 0,4–0,7 |
+| tittut i skummet (75t) | `plopp-1`, `kanin-ny-fniss-2`, `plask-2`, `kanin-ny-fortjust-1` | 0,5–0,8 |
+| **gäspningen före vällingen (90)** | `gaspning-2`, samma som på morgonen | 0,6 |
+| ögat som kikar (47) | `kanin-gullig-2` | 0,35 |
+
 ## Per användning
 
 | ljud i manus | rader | fil att använda | nivå | längd s | anmärkning |

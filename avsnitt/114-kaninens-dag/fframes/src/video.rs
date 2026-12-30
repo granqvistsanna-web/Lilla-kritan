@@ -19,6 +19,8 @@ const LINJE: &str = "#D9CDB6";
 
 type S<'a> = Svgr<'a>;
 type C<'c, 'a, 'm> = &'c FFramesContext<'a, 'm>;
+/// en kanin så här långt bort ritas inte alls: scenens saker utan kaninen (`resan`)
+const BORTA: f64 = -9e4;
 /// tiden (brusbilden) och kamerans zoom, som kant och line boil räknas mot
 #[derive(Clone, Copy)] struct Tz { t: f64, z: f64 }
 
@@ -38,6 +40,7 @@ fn sak<'a>(ctx: C<'_, 'a, '_>, fil: &str, m: M, s: f64, k: Tz) -> S<'a> { let [w
 /// bildens punkt p i världens q, vriden v grader
 fn vid(p: P2, q: P2, v: f64, s: f64) -> M { mul(mul(mul(fl(q[0], q[1]), vr(v)), sk(s, s)), fl(-p[0], -p[1])) }
 fn figur<'a>(ctx: C<'_, 'a, '_>, q: &Fig, folj: kanel::Ny, saker: &Saker, k: Tz) -> S<'a> {
+    if q.x <= BORTA { return Svgr::empty(); }
     let mut p = q.p.clone();
     // en tass som scenen ritar: riggens egen arm göms (hand 1 och fram 1 utan -klapp-bild i media/)
     p.hand = 1.;
@@ -50,6 +53,7 @@ fn figur<'a>(ctx: C<'_, 'a, '_>, q: &Fig, folj: kanel::Ny, saker: &Saker, k: Tz)
 /// Armarna som scenen styr, en hel arm i taget. Bakom kroppen ligger armen med hel rot, framför samma arm på samma plats (-fram) med roten
 /// tonad i en mask. Var den tonas, eller om den slutar vid kroppens kant, räknas i `r::rot`. syns: vilka armar som ritas.
 fn armar<'a>(ctx: C<'_, 'a, '_>, q: &Fig, k: Tz, fram: bool, syns: [bool; 2], saker: &Saker) -> S<'a> {
+    if q.x <= BORTA { return Svgr::empty(); }
     let h = &q.rigg().d["HAND"];
     let delar: Vec<S<'a>> = (0..2).filter(|i| syns[*i] && q.hand[*i].k > 0.).map(|i| {
         let (n, pos) = (if i == 1 { "r" } else { "l" }, q.tass(i));
@@ -67,12 +71,6 @@ fn armar<'a>(ctx: C<'_, 'a, '_>, q: &Fig, k: Tz, fram: bool, syns: [bool; 2], sa
         let (x, y, g) = (0.76 * sg, -0.65, z.drag - 1.);
         let m = mul(vid(hp, [pos.0[0] + in_, pos.0[1]], pos.1, 1.), kring([1. + g * x * x, g * x * y, g * x * y, 1. + g * y * y, 0., 0.], hp));
         let arm = svgr!(<g transform={svg(m)}>{match z.ton { Some(t) if fram => rot(n, hp, sg, t.map(|d| d / z.drag), bild(ctx, &format!("kanel-arm-{n}-fram.png")), hel), _ => hel }}</g>);
-        // tandborstmuggen: armens vita kant går skarp ända till muggens kant och tonas bara över pälsen
-        let arm = if !fram || i == 1 || !matches!(saker.first(), Some((_, true))) { arm } else {
-            let hel = bild(ctx, &format!("kanel-arm-{n}.png"));
-            let form = [(-37., -76.), (37., -76.), (31., 0.), (-31., 0.)].map(|(x, y)| { let [x, y] = q.nar([MUGG[0] + x, MUGG[1] + y]); format!("{x:.1} {y:.1}") }).join(" L");
-            svgr!(<g><clipPath id="muggkant"><path d={format!("M{form}Z")} /></clipPath><g clip-path="url(#muggkant)"><g transform={svg(m)}>{hel}</g></g>{arm}</g>)
-        };
         let smal = z.ton.is_some_and(|t| t[1] - t[0] < 24.);
         if !fram || z.ton.is_some() && !smal { return arm; }
         // den korta toningen vid kroppens kant (klossen lyfts): armens hörn klipps innanför den vita kanten, men tassen får nå utanför
@@ -133,15 +131,29 @@ fn kran<'a>(k: Tz, id: &str) -> S<'a> {
         <circle cx="654" cy="152" r="25" fill="#e8705a" stroke="none" /><circle cx="742" cy="152" r="25" fill="#8fc4e6" stroke="none" /><rect x="666" y="160" width="64" height="22" rx="9" fill="#a9b4ba" stroke="none" /></g>))
 }
 fn handfat<'a>(ctx: C<'_, 'a, '_>, k: Tz) -> S<'a> { sak(ctx, "handfatet-utan-kran.png", vid_hf(), HF, k) }
-/// tänderna i den öppna munnen: en vit rad uppe och en nere, klippta av munnens form (samma bana som i kanel.rs)
+/// tänderna i den öppna munnen, klippta av munnens form (samma bana som i kanel.rs): en kort vit rad uppe och mitt i den kaninens två långa
+/// framtänder (30/12 kväll, *"longer front teeth"*)
 fn tander<'a>(q: &Fig) -> S<'a> {
     let [rx, ry, d, my] = q.f.mun;
     let (cx, h) = (512. + q.f.le_x, ry * 4. / 3.);
     let topp = h * (1. - d);
     let bana = format!("M{} {my} C{} {} {} {} {} {my} C{} {} {} {} {} {my}Z", f1(cx - rx), f1(cx - rx), f1(my - topp), f1(cx + rx), f1(my - topp), f1(cx + rx), f1(cx + rx), f1(my + h), f1(cx - rx), f1(my + h), f1(cx - rx));
-    let streck: String = (-3..=3).map(|i| format!("M{} {} V{} ", f1(cx + rx * i as f64 / 3.6), f1(my - 4.), f1(my + 0.44 * h))).collect();
-    svgr!(<g><clipPath id="munnen"><path d={bana.clone()} /></clipPath><g clip-path="url(#munnen)"><rect x={cx - rx} y={my - 6.} width={2. * rx} height={0.46 * h + 6.} fill="#fff" /><path d={streck} stroke="#dfe3e6" stroke-width="1.6" /></g>
+    let streck: String = [-2.6, -1.8, 1.8, 2.6].iter().map(|i| format!("M{} {} V{} ", f1(cx + rx * i / 3.6), f1(my - 4.), f1(my + 0.26 * h))).collect();
+    // framtänderna: var sin rundad tand, från läppen och nästan ner till munnens botten
+    let (b, l) = (0.27 * rx, 0.66 * h);
+    let fram: Vec<S<'a>> = [cx - b - 0.6, cx + 0.6].iter().map(|x| svgr!(<path d={format!("M{} {} h{} v{} q0 {} {} {} h{} q{} 0 {} {}Z", f1(*x), f1(my - 8.), f1(b), f1(l + 8. - 5.), 5., -5., 5., f1(10. - b), -5., -5., -5.)} fill="#fff" stroke="#cfd6da" stroke-width="1.8" />)).collect();
+    svgr!(<g><clipPath id="munnen"><path d={bana.clone()} /></clipPath><g clip-path="url(#munnen)"><rect x={cx - rx} y={my - 6.} width={2. * rx} height={0.27 * h + 6.} fill="#fff" /><path d={streck} stroke="#dfe3e6" stroke-width="1.6" />{fram}</g>
         <path d={bana} fill="none" stroke="#5e1f14" stroke-width="3" /></g>)
+}
+/// Nallen (112:s): bilden saknar ansikte, det ritas här
+fn nalle<'a>(ctx: C<'_, 'a, '_>, (q, v, blund): (P2, f64, f64), k: Tz) -> S<'a> {
+    let ogon: Vec<S<'a>> = [352., 498.].iter().map(|x| if blund > 0.5 { svgr!(<path d={format!("M{} 246 Q{x} 268 {} 246", x - 24., x + 24.)} fill="none" stroke="#140c08" stroke-width="9" stroke-linecap="round" />) }
+        else { svgr!(<g><ellipse cx={*x} cy="246" rx="20" ry={f1(27. * (1. - 1.6 * blund))} fill="#140c08" /><circle cx={x - 6.} cy="236" r={f1(7.5 * (1. - 1.6 * blund))} fill="#fff" /></g>) }).collect();
+    ram("nalle", vid([425., 430.], q, v, NS * K), NS * K, k, 848., 856., svgr!(<g>{bild(ctx, "nalle-v2-ljus-tunn.png")}
+        <ellipse cx="425" cy="314" rx="70" ry="52" fill="#F1DFC1" /><ellipse cx="425" cy="300" rx="20" ry="14" fill="#3a1d12" />
+        <path d="M425 312 V326 M403 332 Q414 344 425 334 Q436 344 447 332" fill="none" stroke="#3a2a22" stroke-width="6" stroke-linecap="round" />
+        <ellipse cx="306" cy="304" rx="28" ry="17" fill="#ec8f96" opacity="0.8" /><ellipse cx="544" cy="304" rx="28" ry="17" fill="#ec8f96" opacity="0.8" />
+        {ogon}</g>))
 }
 
 /// badkaret, skummet längs kanten (vag: hur mycket det guppar), ankan och dropparna (112)
@@ -154,7 +166,9 @@ fn kantskum<'a>(m: f64, s: f64, vag: f64, fram: bool) -> Vec<S<'a>> {
 }
 fn anka<'a>(ctx: C<'_, 'a, '_>, q: P2, v: f64, b: f64, k: Tz) -> S<'a> {
     const A: f64 = 0.175;
-    sak(ctx, "badanka.png", mul(mul(mul(fl(q[0], q[1]), vr(v)), sk(A * (1. + b), A * (1. - b))), fl(-370., -650.)), A, k)
+    // bilden är gjord utan öga: det ritas här (rekvisita/badanka.md)
+    ram("badanka", mul(mul(mul(fl(q[0], q[1]), vr(v)), sk(A * (1. + b), A * (1. - b))), fl(-370., -650.)), A, k, 716., 661., svgr!(<g>{bild(ctx, "badanka.png")}
+        <ellipse cx="222" cy="132" rx="25" ry="32" fill="#241812" /><circle cx="213" cy="119" r="10" fill="#fff" /></g>))
 }
 fn droppe<'a>(x: f64, y: f64, s: f64, op: f64) -> S<'a> {
     svgr!(<path d={format!("M{} {} Q{} {} {} {} Q{} {} {} {} Q{} {} {} {}Z", f1(x), f1(y - 14. * s), f1(x + 9. * s), f1(y), f1(x), f1(y + 7. * s), f1(x), f1(y + 7. * s), f1(x), f1(y + 7. * s), f1(x - 9. * s), f1(y), f1(x), f1(y - 14. * s))} fill="#9fd4ee" stroke="#fff" stroke-width="2.5" opacity={op} />)
@@ -233,6 +247,10 @@ fn klockan<'a>(ctx: C<'_, 'a, '_>, h: f64, platta: Platta, farg: Farg, x: Kl, k:
     svgr!(<g transform={svg(mul(mul(fl(px, py), sk(z, z)), fl(-KLOCKA[0], -KLOCKA[1])))}><g opacity={x.himmel}>{sol}{mane}</g>{skugga(ram("klockan", vid(KM, KLOCKA, x.vick, KSK * x.stuns), KSK, k, 898., 894., inne))}</g>)
 }
 
+// ---- golvet ----
+/// Golvlinjen, från x -5700 till 5700: en svag våg som går om var 950:e px. fas flyttar vågen, så att den ligger still mot sakerna i en resa
+fn golvlinje(fas: f64) -> String { (0..14).fold(format!("M{:.1} {MARK}", (fas / 950.).fract() * 950. - 6650.), |a, _| a + " c 160 5 315 -5 475 0 s 315 5 475 0") }
+
 // ---- skuggorna på golvet (2026-12-30, *"polish design"*) ----
 /// en mjuk skugga på golvlinjen: mitten x, halva bredden, styrkan 0–1
 fn golvskugga<'a>(x: f64, rx: f64, k: f64) -> S<'a> {
@@ -266,8 +284,8 @@ fn gunga<'a>(ctx: C<'_, 'a, '_>, vn: f64, m: M, k: Tz) -> S<'a> {
         <g clip-path="url(#ramen)">{stl()}</g>{fasten}{rorliga}</g>))
 }
 /// grästuvorna vid marklinjen när kaninen är ute: några få stora, mjuka former utan kontur, bakom allt annat. Golvet täcker rötterna
-fn tuvor<'a>() -> S<'a> {
-    let l: Vec<S<'a>> = [(-1690., 1.), (-1290., 0.75), (-930., 1.), (870., 0.8), (1120., 1.05)].iter().map(|(x, k)| {
+fn tuvor<'a>(o: f64) -> S<'a> {
+    let l: Vec<S<'a>> = [(-930., 1.), (-760., 0.7), (800., 0.8), (1000., 1.05)].iter().map(|(x, k)| { let x = x + o;
         let blad = |l: &[(f64, f64, f64)]| l.iter().map(|(dx, h, lut)| { let (a, h) = (x + dx * k, h * k);
             format!("M{:.1} {} Q{:.1} {:.1} {:.1} {:.1} Q{:.1} {:.1} {:.1} {}Z ", a - 21. * k, MARK + 12., a - 15. * k + 0.2 * lut * k, MARK - 0.6 * h, a + lut * k, MARK - h, a + 19. * k + 0.4 * lut * k, MARK - 0.5 * h, a + 21. * k, MARK + 12.) }).collect::<String>();
         svgr!(<g><path d={blad(&[(-40., 74., -34.), (8., 112., 5.), (52., 80., 40.)])} fill="#9CCB8B" /><path d={blad(&[(-16., 92., -20.), (32., 88., 22.)])} fill="#B5DBA0" /></g>) }).collect();
@@ -281,7 +299,7 @@ pub fn kam(v: Klipp, s: f64) -> [f64; 3] {
         Klipp::Klocka(_) => [960., 540., 1.],
         Klipp::Vaknar | Klipp::Somnar => [0., 440., 1.],
         Klipp::Bygger => if s < BYGG[0] { [-110., 545., 1.15] } else if s < BYGG[1] { [118., 640., 1.9] } else { [110., 520., 1.1] },
-        Klipp::Ater => match AT.iter().filter(|t| s >= **t).count() { 0 => [-20., 462., 1.1], 1 => [150., 490., 1.42], 2 => [0., 475., 2.2], _ => [60., 510., 1.35] },
+        Klipp::Ater => match AT.iter().filter(|t| s >= **t).count() { 0 => [-20., 462., 1.1], 1 => [150., 490., 1.42], 2 => [0., 475., 2.2], _ => [60., 505., 1.25] },
         // gungan: helbild, halvnära när den gungar lågt, helbild när det går högt, halvnära när den stannar
         Klipp::Gungar => match G_KLIPP.iter().filter(|t| s >= **t).count() { 1 => [200., 460., 1.3], 3 => [-120., 400., 1.15], _ => [0., 420., 0.92] },
         Klipp::Dricker => [60., 560., 1.3],
@@ -302,7 +320,9 @@ fn klippet<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, x: &Till, k: Tz) -> Vec<S<'
 /// täcket 0–1, efter = så länge klippet har stått stilla (dropparna faller ändå), morot = s sedan kritans morot började fyllas, vatten = kranens stråle 0–1, utan_bord = märket "äter" har bara pallen
 /// skuggor = mjuka skuggor på golvet under kaninen och sakerna (filmen, inte riggprovet och märkena), fran = radens första sekund i klippet: droppar
 /// från slag före den har redan fallit, pallen = på väg till handfatet syns pallen och flaskan där de står
-#[derive(Default)] struct Till { glid: f64, efter: f64, fran: f64, pallen: bool, andas: f64, morot: Option<f64>, vatten: f64, utan_bord: bool, skuggor: bool }
+/// gung = så mycket svänger gungan kvar när kaninen har hoppat av, dyk = sekunden i tittut-raden, skagg = skäggets storlek 0–1 (av skum, tills
+/// kaninen skakar av sig)
+#[derive(Default)] struct Till { gung: f64, dyk: Option<f64>, skagg: f64, glid: f64, efter: f64, fran: f64, pallen: bool, andas: f64, morot: Option<f64>, vatten: f64, utan_bord: bool, skuggor: bool }
 fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: &Till, k: Tz) -> Vec<S<'a>> {
     let till = |m: M| if x.glid == 0. { m } else { mul(fl(x.glid, 0.), m) };
     let folj = kanel::Ny { boj_ora: folj.boj_ora.map(|b| b * (1. - q.ligg)), boj_svans: folj.boj_svans * (1. - q.ligg) };
@@ -320,7 +340,9 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
             let m = if x.andas > 0. { let y = MADRASS + 60.; mul(mul(fl(0., y), sk(1., 1. + 0.018 * x.andas)), mul(fl(0., -y), m)) } else { m };
             let (tacket, kan) = (sak(ctx, "tacket.png", m, st, k), figur(ctx, q, folj, &vid_armen, k));
             // framför sängen är kaninen framför täcket, i sängen bakom det
-            if if v == Klipp::Vaknar { s > VAKNA_HOPP[0] } else { s < SOMNA_HOPP[0] + SOMNA_HOPP[1] } { l.push(tacket); l.push(kan); } else { l.push(kan); l.push(tacket); }
+            // nallen ligger under täcket, och sitter framför det när det är vikt
+            let nallen = nalle(ctx, r::nallen(v, s, q), k);
+            l.extend(if if v == Klipp::Vaknar { s > VAKNA_HOPP[0] } else { s < SOMNA_HOPP[0] + SOMNA_HOPP[1] } { [tacket, nallen, kan] } else if (if v == Klipp::Vaknar { vaknar_tacke(s) } else { somnar_tacke(s) }) < 0.02 { [kan, tacket, nallen] } else { [kan, nallen, tacket] });
             l.push(tassar(ctx, q, k, &vid_armen));
         }
         Klipp::Bygger => {
@@ -328,7 +350,7 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
             l.push(armar(ctx, q, k, true, [false, true], &vid_armen));   // klossen ligger på höger tass
             for i in 0..4 { let (p, lut) = kloss(i, s); let (fil, mitt, _) = KLOSS[i];
                 let m = vid(mitt, p, lut, KS);
-                let m = till(if s >= STALL[i] { mul(torn_m(s), m) } else { m });
+                let m = till(if s >= STALL[i] && !(i == 3 && s > DUNS) { mul(torn_m(s), m) } else { m });
                 skg.push(under(ctx, fil, m));
                 l.push(svgr!(<g>{ram(["kl0", "kl1", "kl2", "kl3"][i], m, KS, k, matt(ctx, fil)[0], matt(ctx, fil)[1], bild(ctx, fil))}</g>)); }
             l.push(armar(ctx, q, k, true, [true, false], &vid_armen));
@@ -367,20 +389,25 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
         Klipp::Gungar => {
             // en skugga under var sida av ramen och en svag under sitsen. Kaninen står framför ramen och repen, och hoppar rakt upp på sitsen
             for (a, rx, st) in [(200., 190., 1.), (1610., 190., 1.), (909., 300., 0.5)] { skg.push(golvskugga(pa(gunga_m(), [a, 0.])[0] + x.glid, rx, st)); }
-            l.push(gunga(ctx, g_vn(s), till(gunga_m()), k));
+            l.push(gunga(ctx, g_vn(s) + x.gung, till(gunga_m()), k));
             l.push(figur(ctx, q, folj, &vid_armen, k));
         }
         Klipp::Badar | Klipp::Plaskar => {
             let plaskar = v == Klipp::Plaskar;
             let (m, vag) = if plaskar { (1., SLAG.iter().map(|(t, _)| stund(s, *t, t + 0.6, 0.2)).sum::<f64>().min(1.) + stund(s, 6.4, 7.4, 0.3)) } else { (bad_skum(s).0, stund(s, 1.9, 3.2, 0.3)) };
             let flytt = svg(till(fl(0., 0.)));
+            // tittut: kaninen står stilla i klippet medan skummet och ankan guppar vidare
+            let gupp = if x.dyk.is_some() { s + x.efter } else { s };
             skg.push(under(ctx, "badkar-bla-kran-tunn.png", till(vid([522., 660.], [TX, MARK], 0., KARS))));
-            l.push(svgr!(<g transform={flytt.clone()}>{kantskum(m * 0.9, s, vag, false)}</g>));
+            l.push(svgr!(<g transform={flytt.clone()}>{kantskum(m * 0.9, gupp, vag, false)}</g>));
             // över badkaret syns bara det som är ovanför kanten (fötterna är över den när de passerar änden)
-            let kan = figur(ctx, q, folj, &vid_armen, k);
+            // skägget och mössan av skum, och i tittut går också tassarna ner bakom kanten
+            let g = x.skagg;
+            let skum: Vec<S<'a>> = if g <= 0. { vec![] } else { [(-74., 474., 25.), (-44., 506., 32.), (0., 524., 38.), (44., 506., 32.), (74., 474., 25.), (-46., 226., 28.), (46., 226., 28.), (0., 202., 40.)].iter().map(|(x, y, r)| tuss(512. + x, *y, r * g)).collect() };
+            let kan = svgr!(<g>{figur(ctx, q, folj, &vid_armen, k)}<g transform={svg(ansikte)}>{skum}</g>{if x.dyk.is_some() { tassar(ctx, q, k, &vid_armen) } else { Svgr::empty() }}</g>);
             l.push(if q.x > TX - 500. * KARS { svgr!(<g><clipPath id="vattnet"><rect x="-1200" y="-900" width="2600" height={KANT + 30. + 900.} /></clipPath><g clip-path="url(#vattnet)">{kan}</g></g>) } else { kan });
-            l.push(svgr!(<g transform={flytt}>{kar(ctx, k)}{kantskum(m, s, vag, true)}</g>));
-            l.push(tassar(ctx, q, k, &vid_armen));
+            l.push(svgr!(<g transform={flytt}>{kar(ctx, k)}{kantskum(m, gupp, vag, true)}</g>));
+            if x.dyk.is_none() { l.push(tassar(ctx, q, k, &vid_armen)); }
             let (mut d, mut stank) = (vec![], vec![]);
             if plaskar {
                 // stänket mot oss (rad 75): några droppar från båda tassarna växer, flyger ut åt sidorna och uppåt och är utanför bilden innan de faller
@@ -388,16 +415,19 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
                 if x.fran > 0. && (0. ..0.9).contains(&u) { stank = [(-105., -560., -760.), (-85., -330., -900.), (-120., -780., -560.), (90., 560., -800.), (75., 300., -930.), (110., 800., -520.)].iter().enumerate()
                     .map(|(i, (dx, vx, vy))| { let u = (u - 0.025 * i as f64).max(0.); droppe(90. + I_BADET[0] + dx + vx * u * (1. + 0.6 * u), KANT - 22. + vy * u * (1. + 0.3 * u), 1.6 + 9. * u, kl(0., 1., u / 0.06)) }).collect(); }
                 // Ankan guppar framför tassen, nersänkt i skummet: det som är under kanten syns inte, och skummet närmast ligger framför den
-                let (p, v, b, pa_huvudet) = ankan(s);
+                let (p, v, b, pa_huvudet) = ankan(gupp);
                 if pa_huvudet { l.push(anka(ctx, p, v, b, k)); } else {
                     l.push(svgr!(<g><clipPath id="ankvatten"><rect x="-1200" y="-900" width="2600" height={KANT + 6. + 900.} /></clipPath><g clip-path="url(#ankvatten)">{anka(ctx, p, v, b, k)}</g></g>));
-                    l.extend(kantskum(m, s, vag, true).into_iter().enumerate().filter(|(i, _)| (skum_x(*i) - p[0]).abs() < 85.).map(|(_, t)| t));
+                    l.extend(kantskum(m, gupp, vag, true).into_iter().enumerate().filter(|(i, _)| (skum_x(*i) - p[0]).abs() < 85.).map(|(_, t)| t));
                 }
                 for (t0, j) in SLAG { for i in 0..2 { if j == i || j == 2 { let h = r::fig(Klipp::Plaskar, t0); let h = h.varld(h.tass(i).0); let ut = if i == 0 { -1. } else { 1. }; for a in 0..6 { let w = a as f64; d.push((h[0] + ut * 8. * w, KANT - 18., ut * (20. + 48. * w), -380. + 34. * w - if j == 2 { 90. } else { 0. }, t0 + 0.01 * w)); } } } }
                 for i in 0..12 { let t0 = 8.0 + 0.065 * i as f64; let sg = if i % 2 == 0 { -1. } else { 1. }; let h = r::fig(Klipp::Plaskar, t0).varld([512. + sg * 250., 300. + 45. * (i % 5) as f64]); d.push((h[0], h[1], sg * (150. + 26. * (i % 4) as f64), -170. - 34. * (i % 3) as f64, t0)); }
             } else { for i in 0..9 { let w = i as f64 - 4.; d.push((58. + I_BADET[0] + 34. * w, KANT - 14., 46. * w, -330. + 22. * w.abs(), 1.93 + 0.012 * i as f64)); } }
             d.retain(|q| q.4 >= x.fran);
-            l.extend(droppar(&d, s + x.efter)); l.extend(stank);
+            // i tittut stänker det när kaninen kommer upp
+            if let Some(r) = x.dyk { d = (0..10).map(|i| { let w = i as f64 - 4.5; (I_BADET[0] + 90. + 30. * w, KANT - 14., 60. * w, -400. + 26. * w.abs(), film::DYK[2] + 0.05 + 0.012 * i as f64) }).collect(); l.extend(droppar(&d, r)); }
+            else { l.extend(droppar(&d, s + x.efter)); }
+            l.extend(stank);
         }
         _ => { // borstar: 112:s rörelse och bild
             skg.push(under(ctx, "handfatet-utan-kran.png", till(vid_hf())));
@@ -410,11 +440,9 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
             l.push(svgr!(<g transform={svg(ansikte)}>{fm}</g>));
             let (g, v) = borste(s);
             let borsten = sak(ctx, "tandborsten.png", till(mul(mul(mul(fl(g[0], g[1]), vr(v)), sk(-BS, BS)), fl(-GREPP, -150.))), BS, k);
-            let muggen = sak(ctx, "tandborstmuggen.png", till(vid([379., 760.], MUGG, 0., 0.1)), 0.1, k);
-            // borsten står i muggen tills skaftets ände är ovanför kanten, sedan är den framför som tassen. Armen är framför båda hela tiden
-            let i_mugg = (s < 1.325 || s > 6.65) && g[1] + (876. - GREPP) * BS * (-v).to_radians().sin() > MUGG[1] - 78.;
-            l.extend(if i_mugg { [borsten, muggen] } else { [muggen, borsten] });
-            l.push(tassar(ctx, q, k, &vid_armen));
+            let muggen = sak(ctx, "tandborstmuggen.png", till(vid([379., 760.], MUGG, 0., 0.078)), 0.078, k);
+            // Muggen står framför armen (30/12 kväll, *"arm behund cup"*). Borsten är bakom muggen tills skaftets ände är ovanför kanten, sedan i tassen
+            l.extend([borsten, tassar(ctx, q, k, &vid_armen), muggen]);
             l.push(strale(PIP, LAPP + 8., x.vatten, s));
             l.push(svgr!(<g transform={svg(till(fl(0., 0.)))}>{handfat(ctx, k)}{kran(k, "kran")}</g>));
             let u = stund(s, LER + 0.2, LER + 1.05, 0.2); let h = pa(ansikte, [548., 452.]);
@@ -446,57 +474,57 @@ fn flaskan<'a>(ctx: C<'_, 'a, '_>, s: f64, glid: f64, k: Tz) -> S<'a> {
 }
 
 // ---- filmen ----
-/// marken: kaninen och dess saker i raden n
-fn marken<'a>(ctx: C<'_, 'a, '_>, n: &Nu, k: Tz) -> Vec<S<'a>> {
-    let (rad, t) = (&film::RADER[n.i], k.t);
-    let Some(q) = film::kanin(n.i, t) else { return vec![] };
-    let folj = kanel::folj(&|u| { let g = film::kanin(n.i, u).unwrap_or(q.clone()); (g.f.clone(), g.p.clone(), [(g.x - q.x) / K, (g.y - q.y) / K]) }, t);
+/// scenen i raden n: klippet, dess sekund och tilläggen
+fn scenen(n: &Nu, t: f64) -> (Klipp, f64, Till) {
+    let rad = &film::RADER[n.i];
     let mut x = Till { glid: film::glid(n), skuggor: true, ..Default::default() };
     let (v, s) = match rad.vy {
         Vy::Sover => { x.andas = film::andas(t); (Klipp::Vaknar, 0.) }
-        Vy::GarBygg => (Klipp::Bygger, -1.),
-        Vy::GarGunga => (Klipp::Gungar, -1.),
         Vy::GarDrick => (Klipp::Dricker, -1.),
-        Vy::GarBad => (Klipp::Badar, -1.),
         Vy::GarHf => { x.pallen = true; (Klipp::Borstar, -1.) }
-        Vy::Kvall => return vec![figskugga(&q), figur(ctx, &q, folj, &vec![], k)],
+        Vy::Kvall => (Klipp::Borstar, 8.8),
         Vy::Klp(v) => { x.efter = n.r - (n.s - rad.a); x.fran = rad.a; (v, n.s) }
-        _ => return vec![],
+        _ => unreachable!("raden {} har ingen scen på marken", rad.id),
     };
     if v == Klipp::Ater { x.morot = Some(t - film::vid("27", POPP)); }
+    if rad.id == "75t" { x.dyk = Some(n.r); x.skagg = e(n.r, film::DYK[0] + 0.65, film::DYK[0] + 0.8); }
+    if rad.nr() == "74" { x.skagg = 1. - e(s, 8.0, 8.7); }
     // vattnet rinner innan skummet försvinner (klippets 6,5–7,0) och tills munnen är ren
     if v == Klipp::Borstar { x.vatten = stund(t, film::vid("92", 6.25) - 0.35, film::vid("92", 7.4), 0.15); }
-    saker(ctx, v, s, &q, folj, &x, k)
+    (v, s, x)
 }
-/// nivån ovanför i raden n: kritan som ritar klockan, eller dagsarket. Klockan själv ritas av `klocka`
-/// Arket tonas fram när kameran nästan är framme (u nära 1) och bort så fort den lämnar det: då glider raden aldrig över klockan på väg till hörnet
-fn uppe<'a>(ctx: C<'_, 'a, '_>, n: &Nu, krita: &Kritan, u: f64, k: Tz) -> S<'a> {
-    match film::RADER[n.i].vy { Vy::Ritar => krita.rita(ctx, k.t), Vy::Ark => svgr!(<g opacity={e(u, 0.95, 0.995)}>{arket(ctx, k)}</g>), _ => Svgr::empty() }
+/// marken: kaninen och dess saker i raden n
+fn marken<'a>(ctx: C<'_, 'a, '_>, n: &Nu, k: Tz) -> Vec<S<'a>> {
+    let t = k.t;
+    let Some(q) = film::kanin(n.i, t) else { return vec![] };
+    let folj = kanel::folj(&|u| { let g = film::kanin(n.i, u).unwrap_or(q.clone()); (g.f.clone(), g.p.clone(), [(g.x - q.x) / K, (g.y - q.y) / K]) }, t);
+    let Vy::Resa(j) = film::RADER[n.i].vy else { let (v, s, x) = scenen(n, t); return saker(ctx, v, s, &q, folj, &x, k) };
+    // resan: båda scenernas saker utan kanin, och kaninen framför dem (eller bakom handfatet)
+    let utan = |m: Nu, r: f64| { let (v, s, mut x) = scenen(&m, t); x.efter += r;
+        if v == Klipp::Gungar && r > 0. { x.gung = 0.16 * (-0.9 * r).exp() * (2. * PI * r / G_T).sin() * e(r, 0.5, 0.9); }
+        let mut g = q.clone(); g.x = BORTA; g.tand = 0.; saker(ctx, v, s, &g, Default::default(), &x, k) };
+    let forra = svgr!(<g transform={format!("translate({} 0)", film::RESOR[j].o)}>{utan(film::fore(n.i), n.r)}</g>);
+    let (_, golv) = film::resan(j, n.s);
+    let skugga = svgr!(<g transform={format!("translate(0 {:.1})", golv - MARK)}>{figskugga(&Fig { y: q.y - golv + MARK, ..q.clone() })}</g>);
+    let kan = figur(ctx, &q, folj, &vec![], k);
+    let tass = tassar(ctx, &q, k, &vec![]);
+    let mut l = utan(film::efter(n.i), 0.);
+    l.extend(if film::RESOR[j].bakom { [skugga, kan, tass, forra] } else { [forra, skugga, kan, tass] });
+    l
 }
-/// klockan: stor mitt i bild däruppe, liten i hörnet på marken, och till vänster på dagsarket
+/// klockan mitt i bild på nivån ovanför
 fn klocka<'a>(ctx: C<'_, 'a, '_>, t: f64) -> S<'a> {
-    let Some((n, s, u, plats)) = film::klockan(t) else { return Svgr::empty() };
+    let Some((n, s)) = film::klockan(t) else { return Svgr::empty() };
     let (i, f0) = (film::rad_vid(t), film::start("05") + 0.1);
     let (rad, r, v) = (film::RADER[i].nr(), t - film::START[i], t - f0);
-    // klockan vickar till två gånger (rad 06 och 45), en gång per tick
+    // klockan vickar till två gånger, en gång per tick: när den tickar (rad 06), och som svar på "God natt, klockan!"
     let vick = |a: f64| 2.6 * stund(r, a, a + 1.2, 0.15) * (2. * PI * (r - a) / 0.8).sin();
-    let x = Kl { plats, bage: mix(film::BAGE_HORN, 1., u), visarna: film::svaret(t),
-        fyll: kl(0., 1., v / 0.7), himmel: e(v, 1.0, 1.9) * e(u, 0.3, 0.85), stuns: 1. + 0.05 * (PI * kl(0., 1., (v - 0.6) / 0.5)).sin(),
-        vick: match rad { "06" => vick(0.2), "45" => vick(1.45), _ => 0. },
+    let x = Kl { fyll: kl(0., 1., v / 0.7), himmel: e(v, 1.0, 1.9), stuns: 1. + 0.05 * (PI * kl(0., 1., (v - 0.6) / 0.5)).sin(),
+        vick: match rad { "06" => vick(0.2), "45" => vick(film::malin("45")[1] - film::start("45") + 0.1), _ => 0. },
         puls: if rad == "46" { 1. + 0.12 * (PI * kl(0., 1., (r - 0.1) / 0.8)).sin() } else { 1. },
-        gnista: ((GLID[n][1] as usize + 11) % 12 + 1, t - tands(n)) };
-    let k = Tz { t, z: 1. };
-    if t < film::start("48") { let (h, p, f) = tavla(n, s); return klockan(ctx, h, &p, &f, x, k); }
-    // dagsarket: klockslagets siffra tänds i sin färg (sjuan lyser redan, den pulserar och byter färg), förra slocknar, och lilla visaren vickar
-    let (i, _) = film::ark_nu(t);
-    let [gar, tand, ..] = film::ark_tider(i);
-    let siffra = |j: usize| (film::ARK_TIM[j] as usize + 11) % 12 + 1;
-    let (u, w) = (kl(0., 1., (t - tand) / 0.3), (t - tand) / 0.9);
-    let tand_ = [if i == 0 { 1. } else { mjuk(u) } + 0.14 * (PI * u).sin(), (PI * u).sin()];
-    let vick = if (0. ..1.).contains(&w) { let k = stund(w, 0., 1., 0.25); [1. + 0.25 * k, 5. * k * (4. * PI * w).sin()] } else { VILA[0] };
-    let x = Kl { visarna: [vick, VILA[1]], gnista: (siffra(i), t - tand), ..x };
-    klockan(ctx, film::ark_klockslag(t), &|j| if j == siffra(i) { tand_ } else if j == siffra((i + 6) % 7) { [1. - e(t, gar, gar + 0.25), 0.] } else { [0.; 2] },
-        &|_| FARG[if t >= tand { i } else { (i + 6) % 7 }], x, k)
+        gnista: ((GLID[n][1] as usize + 11) % 12 + 1, t - tands(n)), ..HEL };
+    let (h, p, f) = tavla(n, s);
+    klockan(ctx, h, &p, &f, x, Tz { t, z: 1. })
 }
 /// märkena: (bilden, plattans färg, lutning). Klockans färger, ljusare
 const MARKEN_FARG: [(&str, &str, f64); 7] = [("marke-vaknar.png", "#FFE48A", -4.), ("marke-leker.png", "#BFE5AB", 3.), ("marke-ater.png", "#FFCB94", -3.), ("marke-gungar.png", "#A6E0D6", 3.), ("marke-badar.png", "#F9C3CF", -4.), ("marke-borstar.png", "#B5DDF3", 4.), ("marke-sover.png", "#D9CCF6", -3.)];
@@ -506,32 +534,6 @@ fn market<'a>(ctx: C<'_, 'a, '_>, i: usize, t: f64, [x, y, d]: [f64; 3], [t0, t1
     if im.is_none() { eprintln!("bilden saknas: {fil}"); }
     skiva_bild(t, x, y, d, t0, t1, farg, tilt, gnistor, im.map(|b| (b, 0.98)))
 }
-/// märket ovanför kaninen: slås upp på ordet, sitter 1,5 s och flyger upp. Det sista faller mjukt i stället för att slå i.
-fn market_nu<'a>(ctx: C<'_, 'a, '_>, t: f64) -> S<'a> {
-    let l: Vec<S<'a>> = (0..7).map(|i| { let (t0, [x, y, d]) = (film::marke_t0(i), film::MARKE1[i].1);
-        let sista = i == 6;
-        let ner = if sista { 520. * (1. - e(t, t0 - 0.9, t0 + 0.3)) } else { 0. };
-        if sista && t < t0 - 0.9 { return Svgr::empty(); }
-        market(ctx, i, t, [x, y - ner - 560. * e(t, t0 + 1.5, t0 + 2.2), d], [if sista { t0 - 9. } else { t0 }, t0 + 2.3], !sista) }).collect();
-    svgr!(<g>{l}</g>)
-}
-/// Dagsarket: märket slås upp stort bredvid klockan på ordet (med gnistor), står kvar repliken ut och flyger ner till sin tomma plats i raden. Där får det klockslaget som siffra över sig, i klockans färg. Klockan själv ritas av `klocka`
-fn arket<'a>(ctx: C<'_, 'a, '_>, k: Tz) -> S<'a> {
-    let t = k.t;
-    let l: Vec<S<'a>> = (0..7).map(|i| { let ([_, _, ord, flyg, framme], [x1, y1, d1]) = (film::ark_tider(i), film::ark_plats(i));
-        // först ner, sedan i sidled längs raden: då går märket under klockan och aldrig över den. Det krymper fort, så att det är litet när det når raden
-        let u = kl(0., 1., (t - flyg) / (framme - flyg));
-        let [x0, y0, d0] = film::ARK_STORT;
-        let (x, y, d) = (mix(x0, x1, u * u), mix(y0, y1, 1. - (1. - u).powf(2.5)), mix(d0, d1, 1. - (1. - u).powi(4)));
-        let b = kl(0., 1., (t - framme + 0.1) / 0.3);
-        let siffran = if b <= 0. { Svgr::empty() } else {
-            let inne = svgr!(<g><circle cx="44" cy="44" r="40" fill={FARG[i]} /><text x="44" y="61" font-family="Fredoka" font-weight="600" font-size="48" text-anchor="middle" fill="#4A3B33">{((film::ARK_TIM[i] as usize + 11) % 12 + 1).to_string()}</text></g>);
-            skugga(ram(&format!("ark-s{i}"), vid([44., 44.], [x1, y1 - 0.5 * d1 - 26.], 0., (mjuk(b) + 0.14 * (PI * b).sin()).max(0.01)), 1., k, 88., 88., inne)) };
-        svgr!(<g><circle cx={x1} cy={y1} r={0.5 * d1 - 4.} fill="#fff" opacity="0.45" />{market(ctx, i, t, [x, y, d], [ord, 1e6], true)}{siffran}</g>) }).collect();
-    // den tomma platsen bredvid klockan: här kommer märket
-    let [x0, y0, d0] = film::ARK_STORT;
-    svgr!(<g><circle cx={x0} cy={y0} r={0.5 * d0 - 10.} fill="#fff" opacity="0.4" />{l}</g>)
-}
 /// Malins replik längst ner medan den skulle sägas. Bara för förhandsvisningen utan röst: av när någon röstfil finns (film::ROST), eller med TEXT=0.
 fn remsan<'a>(t: f64) -> S<'a> {
     let q = &film::RADER[film::rad_vid(t)];
@@ -540,10 +542,11 @@ fn remsan<'a>(t: f64) -> S<'a> {
     svgr!(<text x="960" y="1046" font-family="Fredoka" font-weight="600" font-size="38" text-anchor="middle" fill="#5B4636" stroke={PAPPER} stroke-width="9" stroke-linejoin="round" paint-order="stroke" opacity={stund(t, a - 0.1, b + 0.1, 0.12)}>{q.text}</text>)
 }
 /// Väggens svaga mönster (Sanna 2026-12-25, *"add slight pattern to wall"*): små blad i förskjutna rader, i väggens egen färg en ton mörkare.
-/// Det sitter fast i världen som golvet, [cx, cy, z] är kameran och u hur långt marken har glidit ner. Tonar bort på vägen upp: klockbilden är slät
-fn tapet<'a>(ton: String, [cx, cy, z]: [f64; 3], u: f64) -> S<'a> {
+/// Det sitter fast i världen som golvet, [cx, cy, z] är kameran och u hur långt marken har glidit ner. Tonar bort på vägen upp: klockbilden är slät.
+/// inne: 1 i rummet, 0 ute vid gungan
+fn tapet<'a>(ton: String, [cx, cy, z]: [f64; 3], u: f64, inne: f64) -> S<'a> {
     const DX: f64 = 190.; const DY: f64 = 120.;
-    let syns = 1. - e(u, 0., 0.5);
+    let syns = inne * (1. - e(u, 0., 0.5));
     if syns <= 0. { return Svgr::empty(); }
     let (hx, hy, dy) = (960. / z + DX, 540. / z + DY, film::UPP * u / z);
     let mut d = String::new();
@@ -609,9 +612,9 @@ const LJUD: &[(Klipp, f64, &str, f64, Option<f64>)] = &[
     (Klipp::Borstar, 1.8, "borsta/borsta-1", 0.6, Some(1.5)), (Klipp::Borstar, 4.8, "borsta/borsta-2", 0.6, Some(1.4)), (Klipp::Borstar, LER + 0.2, "glimt/glimt-2", 0.6, None),
     (Klipp::Somnar, SOMNA_HOPP[0], "hopp-mjuk/hopp-mjuk-3", 0.6, None), (Klipp::Somnar, SOMNA_HOPP[0] + SOMNA_HOPP[1], "landa-mjuk/landa-mjuk-2", 0.6, None), (Klipp::Somnar, 10.2, "snark-pip/snark-pip-1", 0.45, None)];
 
-/// raden där klockbild n börjar, och filmens sekund när dess siffra tänds (dinget och gnistorna): vid tre och sex först i svaret
-const KLRAD: [&str; 7] = ["07", "13", "20", "66", "69", "32", "38"];
-fn tands(n: usize) -> f64 { film::vid(match n { 3 => "61", 5 => "32c", _ => KLRAD[n] }, lyser(n)) }
+/// raden där klockbild n (0 morgonen, SIST kvällen) börjar, och filmens sekund när dess siffra tänds (dinget och gnistorna)
+fn klrad(n: usize) -> &'static str { if n == SIST { "39" } else { "07" } }
+fn tands(n: usize) -> f64 { film::vid(klrad(n), lyser(n)) }
 /// filmens effektljud: (filmens sekund, fil, volym, längd om filen klipps). Filerna och nivåerna är ljud.md:s. Kaninens läten ligger aldrig
 /// under Malin: före repliken eller just efter den.
 fn filmljud() -> Vec<(f64, String, f64, Option<f64>)> {
@@ -627,16 +630,21 @@ fn filmljud() -> Vec<(f64, String, f64, Option<f64>)> {
     in_(start("04") + 0.7, "krita-ritar/krita-ritar-1", 0.5, Some(2.7)); in_(start("04") + 3.2, "krita-ritar/krita-ritar-3", 0.5, Some(2.0));
     in_(start("26") + 0.8, "krita-ritar/krita-ritar-2", 0.5, Some(2.8));
     for t in [start("05") + 0.65, vid("27", POPP) + 0.4] { in_(t, "pop/pop-1", 0.5, None); }
-    for t in [0.4, 0.8] { in_(start("06") + t, TICK, 0.3, None); in_(start("45") + 1.25 + t, TICK, 0.25, None); }
-    // klockan: ett tick per siffra som visaren passerar, och ding när plattan tänds (vid tre och sex i svaret)
-    for n in 0..GLID.len() {
-        for t in tickar(n) { in_(vid(KLRAD[n], t), TICK, 0.3, None); }
-        in_(tands(n), DING, if n == SIST { 0.3 } else { 0.4 }, None);
-    }
-    for i in 0..VARVET.len() { in_(vid("40", VARV + 0.5 * i as f64), "pop/pop-1", 0.25, None); }
-    // märkena: på ordet, det sista faller tyst
-    for i in 0..6 { in_(film::marke_t0(i), "pop/pop-1", 0.5, None); }
-    in_(film::marke_t0(6) + 0.2, "pop/pop-1", 0.2, None);
+    for t in [0.4, 0.8] { in_(start("06") + t, TICK, 0.3, None); in_(malin("45")[1] + t - 0.1, TICK, 0.25, None); }
+    // klockan: ett tick per siffra som visaren passerar, och ding när plattan tänds
+    for n in [0, SIST] { for t in tickar(n) { in_(vid(klrad(n), t), TICK, 0.3, None); } in_(tands(n), DING, if n == SIST { 0.3 } else { 0.4 }, None); }
+    // resorna: skutten
+    for (i, ([a, b], stort)) in film::skutten().into_iter().enumerate() { in_(a, &format!("hopp-mjuk/hopp-mjuk-{}", i % 3 + 1), if stort { 0.6 } else { 0.35 }, None); in_(b - 0.03, &format!("landa-mjuk/landa-mjuk-{}", i % 2 + 1), if stort { 0.6 } else { 0.35 }, None); }
+    in_(film::skutten()[3].0[1] + 0.35, "kanin-ny/kanin-ny-fortjust-2", 0.6, None);
+    // hatten: glädjehoppet, trekanten upp ur tornet, på huvudet, fniss, ner på golvet
+    for (s, f, v) in [(DUNS - 0.55, "hopp-mjuk/hopp-mjuk-1", 0.6), (DUNS - 0.03, "landa-mjuk/landa-mjuk-1", 0.6), (DUNS + 0.05, "boing/boing-1", 0.4), (HATT[0], "plopp/plopp-1", 0.6), (HATT[0] + 0.75, "kanin-ny/kanin-ny-fniss-4", 0.7), (HATT[2], "plopp/plopp-1", 0.4)] { in_(vid("19h", s), f, v, None); }
+    // glädjeskutten före gungan
+    for (i, t) in film::glada_skutt().into_iter().enumerate() { in_(start("81") + t, &format!("hopp-mjuk/hopp-mjuk-{}", i + 1), 0.4, None); in_(start("81") + t + 0.4, "landa-mjuk/landa-mjuk-2", 0.35, None); }
+    // tittut i skummet
+    for (r, f, v, d) in [(film::DYK[0] + 0.2, "plopp/plopp-1", 0.5, None), (film::DYK[1] + 0.55, "kanin-ny/kanin-ny-fniss-2", 0.5, None), (film::DYK[2] + 0.05, "plask/plask-2", 0.5, None), (film::DYK[2] + 0.45, "kanin-ny/kanin-ny-fortjust-1", 0.8, None)] { in_(start("75t") + r, f, v, d); }
+    // kvällen: gäspningen före vällingen (30/12 kväll, *"sound effect yawn"*), och kikandet i sängen
+    in_(start("90") + 0.95, "gaspning/gaspning-2", 0.6, None);
+    in_(vid("47", KIK[0]), "kanin-gullig/kanin-gullig-2", 0.35, None);
     // rörelserna: samma ljud på samma ställe i klippet som i riggprovet
     for (rad, s, f, v, d) in [("10", 3.7, "prassel-tyg/prassel-tyg-1", 0.5, Some(1.0)), ("10", 5.75, "gaspning/gaspning-2", 0.6, None), ("12", 11.2, "hopp-mjuk/hopp-mjuk-1", 0.6, None), ("12", 12.05, "landa-mjuk/landa-mjuk-1", 0.6, None),
         ("16", STALL[0], "plopp/plopp-1", 0.6, None), ("17", STALL[1], "plopp/plopp-1", 0.6, None), ("17", STALL[2], "plopp/plopp-1", 0.6, None), ("18", STALL[3], "plopp/plopp-1", 0.6, None), ("18", STALL[3] + 0.2, "tra-knarr/tra-knarr-2", 0.35, None),
@@ -659,12 +667,7 @@ fn filmljud() -> Vec<(f64, String, f64, Option<f64>)> {
         ("90", "kanin-ny/kanin-ny-ja-3", 0.5), ("65", "kanin-ny/kanin-ny-mmm-2", 0.6), ("92", "kanin-ny/kanin-ny-ja-2", 0.6)] { in_(malin(rad)[1] + 0.1, f, v, None); }
     // stegen: ett tass var 0,35 s medan kaninen går
     for [a, b] in film::gangar() { for i in 0..((b - a) / 0.35) as usize { in_(a + 0.35 * i as f64, &format!("tass/tass-{}", i % 6 + 1), 0.25, None); } }
-    // dagsarket och slutet
-    // klockan är framme, sedan för varje klockslag: ding när siffran tänds, pop och handlingens ljud när märket slås upp på ordet
-    in_(start("48") + 1.2, "glimt/glimt-2", 0.5, None);
-    for i in 0..7 { let [_, tand, ord, ..] = film::ark_tider(i); in_(tand, DING, 0.3, None); in_(ord, "pop/pop-1", 0.3, None); }
-    in_(malin("49")[1] + 0.05, "gaspning/gaspning-2", 0.3, Some(0.9));
-    for (i, f, d) in [(1, "plopp/plopp-1", None), (2, "knaper-morot/knaper-morot-1", None), (3, "gung-knarr/gung-knarr-1", None), (4, "plask/plask-3", None), (5, "borsta/borsta-1", Some(1.2))] { in_(film::ark_tider(i)[2], f, 0.3, d); }
+    // slutet
     in_(start("54") + 0.9, "snark-pip/snark-pip-1", 0.45, Some(0.9)); in_(malin("54")[1] + 0.1, "snark-pip/snark-pip-1", 0.45, Some(0.9));
     l
 }
@@ -689,8 +692,8 @@ impl Filmen {
             l.extend(film::ROST.iter().map(|(id, _)| post(film::malin(id)[0], film::rostfil(id), 2.5, None)));
             let badd = |t0: f64, t1: f64, fil: &str, v: f64, inn: f64, ut: f64| { let mut x = post(t0, fil.into(), v, Some(t1 - t0)); x["fadeIn"] = inn.into(); x["fade"] = ut.into(); x };
             l.push(badd(0., musik_slut(), MUSIK, 0.65, 0.4, 2.));
-            // fåglarna från att marken glider upp klockan tre till att den glider ner igen, i bitar på 24 s med 1,5 s övertoning (filen är 25 s)
-            let (a, b) = (film::start("62g"), film::start("69") + film::GLIDER);
+            // fåglarna från att kaninen skuttar ut till att den är inne igen, i bitar på 24 s med 1,5 s övertoning (filen är 25 s)
+            let (a, b) = (film::start("r2") + 1.5, film::start("r3") + 2.5);
             l.extend((0..((b - a) / 22.5).ceil() as usize).map(|i| a + 22.5 * i as f64).map(|t| badd(t, (t + 24.).min(b), FAGLAR, FAGELVOL, 1.5, 1.5)));
             return Filmen { ljud: ljud::las(&serde_json::Value::from(l).to_string(), ROT), kritor, lage, text };
         }
@@ -727,18 +730,23 @@ impl Video for Filmen {
         if self.lage == Lage::Film {
             let t = (i + 0.01) / FPS as f64;
             let (ner, upp, u) = film::lager(t);
-            // väggen är hela bilden, i klockslagets ljusa färg. Golvet är vitt och följer marken: kanten är den vågiga kritlinjen
-            let kant = format!("C-2500 {} -1900 {} -1400 {MARK} C-900 {} -500 {} 0 {MARK} S900 {} 1400 {} S2300 {} 3000 {MARK}", MARK + 4., MARK - 4., MARK - 5., MARK + 5., MARK - 4., MARK + 3., MARK + 4.);
+            // väggen är hela bilden, i scenens ljusa färg. Golvet är vitt och följer marken: kanten är den vågiga kritlinjen
             let nere = |inne: S<'a>, n: &Nu| { let c = film::kam(n); svgr!(<g transform={format!("translate(0 {:.2})", film::UPP * u)}><g transform={kamera(c)}>{inne}</g></g>) };
-            let (n, s) = film::klockslaget(t);
-            // väggens färg och mönstrets ton: i introt går hela dagens färger förbi
             let rgb = |[r, g, b]: [f64; 3]| format!("rgb({r:.0},{g:.0},{b:.0})");
-            let (farg, ton) = if t < film::INTRO { let v = film::intro_vagg(t); (rgb(v), rgb(v.map(|c| c * c / 255.))) } else { (if t < film::start("48") { vagg(n, s) } else { film::ark_vagg(t) }, vaggton(n, s)) };
-            let golv = ner.map_or(Svgr::empty(), |nu| nere(svgr!(<g>{if film::RADER[nu.i].vy.ute() { tuvor() } else { tapet(ton, film::kam(&nu), u) }}<path d={format!("M-3000 {MARK} {kant} V4000 H-3000Z")} fill={PAPPER} /></g>), &nu));
-            let mark = ner.map_or(Svgr::empty(), |n| nere(svgr!(<g><g filter="url(#krita)"><path d={format!("M-3000 {MARK} {kant}")} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" /></g>{marken(ctx, &n, Tz { t, z: film::kam(&n)[2] })}</g>), &n));
-            let ovan = upp.map_or(Svgr::empty(), |n| svgr!(<g transform={format!("translate(0 {:.2})", film::UPP * (u - 1.))}>{uppe(ctx, &n, &self.kritor[0], u, Tz { t, z: 1. })}</g>));
-            // ljuset: väggen är ljusast mitt i bilden och djupare ut mot kanterna (golvet ligger ovanpå och är vitt som förut)
-            return arkbild(ctx, svgr!(<g>{mark}{introt(ctx, t)}{klocka(ctx, t)}{ovan}{self.kritor[1].rita(ctx, t)}{market_nu(ctx, t)}{if self.text { remsan(t) } else { Svgr::empty() }}</g>),
+            let v = film::vaggen(t);
+            let (farg, ton) = (rgb(v), rgb(v.map(|c| c * c / 255.)));   // mönstret: samma färg, en ton mörkare
+            // i en resa ligger golvets våg still mot förra scenen först och mot den nya sist, och tapeten tonar ut och in vid gungan
+            let ute = |i: usize| film::RADER[i].vy.ute();
+            let (fas, tuv, inomhus) = |n: &Nu| -> (f64, Option<f64>, f64) { if let Vy::Resa(j) = film::RADER[n.i].vy { let (o, w) = (film::RESOR[j].o, e(n.r, 0.6, 2.8));
+                (o % 950. * (1. - e(n.r, 0., 3.)), if ute(n.i - 1) { Some(o) } else if ute(n.i + 1) { Some(0.) } else { None }, if ute(n.i - 1) { w } else if ute(n.i + 1) { 1. - w } else { 1. }) } else { (0., ute(n.i).then_some(0.), if ute(n.i) { 0. } else { 1. }) } }
+                (&ner.unwrap_or(Nu { i: 0, r: 0., s: 0., vila: [0.; 2] }));
+            let linje = golvlinje(fas);
+            let golv = ner.map_or(Svgr::empty(), |nu| nere(svgr!(<g>{tapet(ton, film::kam(&nu), u, inomhus)}{tuv.map_or(Svgr::empty(), tuvor)}<path d={format!("{linje} V4000 H-7000Z")} fill="url(#golvet)" /></g>), &nu));
+            let mark = ner.map_or(Svgr::empty(), |n| nere(svgr!(<g><g filter="url(#krita)"><path d={linje.clone()} fill="none" stroke={LINJE} stroke-width="7" stroke-linecap="round" /></g>{marken(ctx, &n, Tz { t, z: film::kam(&n)[2] })}</g>), &n));
+            // nivån ovanför: klockan, och kritan som ritar den
+            let ovan = upp.map_or(Svgr::empty(), |_| svgr!(<g transform={format!("translate(0 {:.2})", film::UPP * (u - 1.))}>{klocka(ctx, t)}{self.kritor[0].rita(ctx, t)}</g>));
+            // ljuset: väggen är ljusast mitt i bilden och djupare ut mot kanterna (golvet ligger ovanpå)
+            return arkbild(ctx, svgr!(<g>{mark}{introt(ctx, t)}{ovan}{self.kritor[1].rita(ctx, t)}{if self.text { remsan(t) } else { Svgr::empty() }}</g>),
                 Some(svgr!(<g><rect width="1920" height="1080" fill={farg} /><rect width="1920" height="1080" fill="url(#ljus)" />{golv}</g>)));
         }
         let (v, s, [cx, cy, z], t, (skylt, skyltfarg)) = match self.lage {
@@ -768,6 +776,7 @@ fn arkbild<'a>(ctx: C<'_, 'a, '_>, inne: S<'a>, botten: Option<S<'a>>) -> S<'a> 
             <feFlood flood-color="#6b5a45" flood-opacity="0.16" /><feComposite in2="sk2" operator="in" result="skugga" />
             <feMerge><feMergeNode in="skugga" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
         <radialGradient id="ljus" gradientUnits="userSpaceOnUse" cx="960" cy="470" r="1150"><stop offset="0" stop-color="#fff" stop-opacity="0.5" /><stop offset="0.5" stop-color="#fff" stop-opacity="0.16" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+        <linearGradient id="golvet" gradientUnits="userSpaceOnUse" x1="0" y1={MARK} x2="0" y2={MARK + 230.}><stop offset="0" stop-color="#FBF6EA" /><stop offset="1" stop-color="#F3E9D4" /></linearGradient>
         <radialGradient id="golvskugga"><stop offset="0" stop-color="#6b5a45" stop-opacity="0.3" /><stop offset="0.55" stop-color="#6b5a45" stop-opacity="0.15" /><stop offset="1" stop-color="#6b5a45" stop-opacity="0" /></radialGradient></defs>
         {papper}
         {inne}

@@ -50,7 +50,7 @@ pub const VAGG: [[f64; 3]; 8] = [[224., 214., 246.], [255., 237., 170.], [208., 
 pub fn vagg(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s); format!("rgb({r:.0},{g:.0},{b:.0})") }
 /// väggens färg gånger sig själv: samma färg, en ton mörkare (mönstret på väggen)
 pub fn vaggton(n: usize, s: f64) -> String { let [r, g, b] = vaggfarg(n, s).map(|c| c * c / 255.); format!("rgb({r:.0},{g:.0},{b:.0})") }
-fn vaggfarg(n: usize, s: f64) -> [f64; 3] { let ([a, b], h) = (GLID[n], klockslag(n, s)); let k = (h - a) / (b - a);
+pub fn vaggfarg(n: usize, s: f64) -> [f64; 3] { let ([a, b], h) = (GLID[n], klockslag(n, s)); let k = (h - a) / (b - a);
     std::array::from_fn(|i| mix(VAGG[n][i], VAGG[n + 1][i], k)) }
 /// plattans färg bakom siffran i klockbild n
 pub fn farg(n: usize, siffra: usize) -> &'static str { if n == SIST && siffra == 7 { FARG[SIST] } else { FARG[VARVET.iter().position(|v| *v == siffra).unwrap_or(0)] } }
@@ -87,7 +87,7 @@ pub(crate) fn p0() -> Pose { KANIN.pose0() }
 fn sitt() -> Pose { let mut p = KANIN.pose("sitter"); p.armar = [0.; 2]; p }
 fn huk(p: &mut Pose, k: f64) { p.strack -= 0.08 * k; p.bred += 0.05 * k; }
 /// ett lugnt hopp från a till b (d s, h px upp): laddar först (huk, öronen bakåt), sträcks i luften och tar emot i knäna
-fn hopp(s: f64, t0: f64, d: f64, a: P2, b: P2, h: f64, p: &mut Pose) -> P2 {
+pub(crate) fn hopp(s: f64, t0: f64, d: f64, a: P2, b: P2, h: f64, p: &mut Pose) -> P2 {
     let q = kl(0., 1., (s - t0) / d);
     let ladda = stund(s, t0 - 0.5, t0 + 0.08, 0.25);
     huk(p, ladda + 0.9 * stund(s, t0 + d - 0.04, t0 + d + 0.36, 0.17));
@@ -151,11 +151,11 @@ pub const AGG: &str = "M230.5 575 A276 383 0 0 1 782.5 575 A276 256 0 0 1 230.5 
 pub fn tryck(q: &Fig) -> M { let (sx, sy) = (1. + q.p.bred, q.f.strack + q.p.strack); [sx, 0., 0., sy, 512. * (1. - sx), q.fot() * (1. - sy) + q.p.sank] }
 /// punkten utan trycket
 fn otryckt(q: &Fig, [x, y]: P2) -> P2 { let m = tryck(q); [(x - m[4]) / m[0], (y - m[5]) / m[3]] }
-/// sakerna i klippet v som ligger vid vänster arm: rutan i världen [x0, y0, x1, y1], och om den ligger framför armen (tvättstället) eller bakom
+/// sakerna i klippet v som ligger vid vänster arm: rutan i världen [x0, y0, x1, y1], och om den ligger framför armen (tvättstället och muggen) eller bakom
 pub type Saker = Vec<([f64; 4], bool)>;
 pub fn vid_armen(v: Klipp, s: f64) -> Saker {
     match v {
-        Borstar => vec![([MUGG[0] - 50., r112::LAPP + 2., 1e4, 1e4], true), ([MUGG[0] - 41., MUGG[1] - 80., MUGG[0] + 41., MUGG[1]], false)],
+        Borstar => vec![([MUGG[0] - 50., r112::LAPP + 2., 1e4, 1e4], true), ([MUGG[0] - 32., MUGG[1] - 62., MUGG[0] + 32., MUGG[1]], true)],
         Bygger => (0..4).map(|i| { let ([x, y], [b, h]) = (kloss(i, s).0, KLOSS[i].2); ([x - b - 4., y - h - 4., x + b + 4., y + h + 4.], false) }).collect(),
         _ => vec![],
     }
@@ -200,7 +200,7 @@ pub fn rot(q: &Fig, i: usize, saker: &Saker) -> Rot {
 
 // ---- sängen: vaknar och somnar ----
 /// där kaninen sitter på sängen, och där den står framför den
-const SITT: P2 = [-40., MADRASS + 46.]; const FRAMFOR: P2 = [-110., MARK];
+const SITT: P2 = [-40., MADRASS + 46.]; pub const FRAMFOR: P2 = [-110., MARK];
 /// Kaninen på sängen: ligg 0 sitter, 1 ligger på sidan med huvudet på kudden (112:s blundar, utan nallen). hang: hur mycket [undre, övre] örat hänger
 pub(crate) fn i_sangen(f: Ansikte, s: f64, ligg: f64, hang: P2, luta: f64) -> Fig {
     let mut f = f; f.oron = mix2(f.oron, [0.; 2], ligg);
@@ -223,6 +223,16 @@ pub fn tacke(u: f64) -> (M, f64) {
 pub(crate) fn pa_kanten(fig: &Fig, u: f64) -> [Hand; 2] {
     let (y, uppe, x) = (fig.varld([512., 512.])[1], tacke(1.).0, 112.);
     std::array::from_fn(|i| tass(i, fig.nar(pa(tacke(u).0, [x, (y + [105., -82.][i] - pa(uppe, [x, 0.])[1]) / uppe[3]]))))
+}
+/// Nallen (30/12, *"nallen also v2"*): bildens mitt i världen, lutning, och om den blundar. Den sitter på madrassen till höger om kaninen, och ligger
+/// i famnen när kaninen sover. Den studsar till när kaninen hoppar ur sängen och i den
+pub const NS: f64 = 0.4;
+pub fn nallen(v: Klipp, s: f64, fig: &Fig) -> (P2, f64, f64) {
+    let vaknar = v == Vaknar;
+    let i_famn = if vaknar { 1. - e(s, 4.5, 5.4) } else { e(s, 4.3, 5.1) };
+    let studs = { let q = (s - if vaknar { VAKNA_HOPP[0] + 0.05 } else { SOMNA_HOPP[0] + SOMNA_HOPP[1] }).max(0.); 34. * (-3.2 * q).exp() * (2. * PI * 1.25 * q).sin().abs() };
+    let q = mix2([196., MADRASS + 26. - 410. * NS * K - studs], fig.varld([512., mix(742., 706., fig.ligg)]), i_famn);
+    ([q[0], q[1] - 26. * (PI * i_famn).sin()], mix(6., fig.p.luta - 90. * fig.ligg, i_famn), if vaknar { 1. - e(s, 3.3, 3.45) } else { e(s, 9.2, 9.35) })
 }
 pub const VAKNA_HOPP: P2 = [11.2, 0.85];
 pub fn vaknar_tacke(s: f64) -> f64 { 1. - e(s, 3.6, 4.3) }
@@ -249,6 +259,7 @@ pub fn vaknar(s: f64) -> Fig {
     fig
 }
 pub const SOMNA_HOPP: P2 = [2.95, 0.85];
+pub const KIK: P2 = [11.9, 13.1];
 pub fn somnar_tacke(s: f64) -> f64 { e(s, 6.55, 7.6) }
 pub fn somnar(s: f64) -> Fig {
     if s < SOMNA_HOPP[0] + SOMNA_HOPP[1] + 0.5 {
@@ -260,7 +271,10 @@ pub fn somnar(s: f64) -> Fig {
         return Fig::ny(f, p, q[0], q[1]);
     }
     let f = ansikten(s, &[(0., "glad"), (8.9, "sover")]);
-    let mut fig = i_sangen(f, s, e(s, 4.9, 6.4), [e(s, 5.6, 6.4), e(s, 9.3, 10.2)], -5. * stund(s, 4.5, 5.8, 0.5));
+    // efter "God natt, kaninen.": ett öga kikar, och stängs igen (112:s)
+    let kik = stund(s, KIK[0], KIK[1], 0.12);
+    let f = if kik > 0. { let mut f = u("glad"); f.lock = [1., 1. - kik]; f.ogon_s = [1.; 2]; f.titt = [3. * kik, 0.]; f.le = 1.4; f } else { f };
+    let mut fig = i_sangen(f, s, e(s, 4.9, 6.4), [e(s, 5.6, 6.4), e(s, 9.3, 10.2) * (1. - 0.4 * kik)], -5. * stund(s, 4.5, 5.8, 0.5));
     // nedre tassen tar kanten först och drar upp täcket, den övre tar i när kanten når den
     let (k, m, kant) = ([e(s, 6.0, 6.55), e(s, 6.85, 7.3)], magen(0.), pa_kanten(&fig, somnar_tacke(s)));
     fig.f.titt = mix2(fig.f.titt, [-8., 2.], stund(s, 4.2, 5.4, 0.3));
@@ -280,15 +294,28 @@ pub const BYGG: P2 = [7.0, 12.0];
 /// när klossen står: plopp
 pub const STALL: [f64; 4] = [6.0, 8.6, 11.2, 14.75];
 /// tornets lutning efter sista klossen (grader), hela tornet kring hörnet det står på
-pub fn vickar(s: f64) -> f64 { let q = (s - STALL[3] - 0.1).max(0.); 3.4 * (-1.15 * q).exp() * (2. * PI * 0.85 * q).sin() * (1. - e(q, 1.75, 2.15)) * e(q, 0., 0.25) }
+pub fn vickar(s: f64) -> f64 { let (q, u) = ((s - STALL[3] - 0.1).max(0.), (s - DUNS).max(0.)); 2. * (-1.6 * u).exp() * (2. * PI * 1.1 * u).sin() * (1. - e(u, 1.6, 2.)) * e(u, 0., 0.12) + 3.4 * (-1.15 * q).exp() * (2. * PI * 0.85 * q).sin() * (1. - e(q, 1.75, 2.15)) * e(q, 0., 0.25) }
 /// matrisen för det som står i tornet
 pub fn torn_m(s: f64) -> M { let v = vickar(s); kring(vr(v), [TORN + KLOSS[0].2[0] * 0.85 * v.signum(), MARK]) }
+/// Trekanten som hatt (30/12, *"more fun with bunny"*): glädjehoppet efter rad 19 landar vid DUNS, trekanten far upp ur tornet och ner på
+/// kaninens huvud, sitter där, och glider av när kaninen lutar sig (HATT = [på huvudet, glider, på golvet])
+pub const DUNS: f64 = 20.55; pub const HATT: [f64; 3] = [DUNS + 0.8, DUNS + 3.0, DUNS + 3.6]; pub const HATT_SLUT: f64 = DUNS + 4.1;
+fn hatten(s: f64) -> (P2, f64) {
+    let kropp = bygger_kropp(s);
+    let huvud = kropp.varld([506., 208. + kropp.lyft(208.) - 64.]);
+    let (a, b) = (kl(0., 1., (s - DUNS) / (HATT[0] - DUNS)), kl(0., 1., (s - HATT[1]) / (HATT[2] - HATT[1])));
+    let (fran, golv) = ([TORN, torn_y(3)], [-420., MARK + 2. - KLOSS[3].2[1]]);
+    let q = mix2(fran, huvud, a);
+    let q = mix2([q[0], q[1] - 4. * 235. * a * (1. - a)], golv, b);
+    ([q[0], if b > 0. { mix(huvud[1], golv[1], b * b) } else { q[1] }], kropp.p.luta * a * (1. - b) + 10. * (2. * PI * a).sin() * (1. - a) - 30. * (PI * b).sin())
+}
 /// när vänster tass hämtar kloss i från golvet och har den framme vid magen (kloss 1 och 3 hämtas mellan klippen)
 fn hamtad(i: usize, s: f64) -> f64 { match i { 0 => e(s, 1.7, 2.5), 2 => e(s, 8.9, 9.6), _ => 1. } }
 /// klossens mitt och lutning: från golvet till magen, ut till höger om kroppen, upp, in över tornet och rakt ner
 pub fn kloss(i: usize, s: f64) -> (P2, f64) {
     let hem = [-272. - 120. * i as f64, MARK + 2. - KLOSS[i].2[1]];
     let plats = [TORN, torn_y(i)];
+    if i == 3 && s > DUNS { return hatten(s); }
     if s >= STALL[i] { return (plats, 0.); }
     if (i > 0 && s < BYGG[0]) || (i == 3 && s < BYGG[1]) { return (hem, 0.); }
     let mage = bygger_kropp(s).varld([508., 612.]);
@@ -303,7 +330,7 @@ pub fn kloss(i: usize, s: f64) -> (P2, f64) {
     ([mix(mix(q[0], vx, ut), plats[0], over), mix(q[1] - 30. * (PI * a).sin(), plats[1] - hojd, upp) + hojd * ner], vand - 5. * stund(t, -1.3, -0.1, 0.4))
 }
 fn bygger_kropp(s: f64) -> Fig {
-    let mut f = ansikten(s, &[(0., "glad"), (0.3, "jatteglad"), (1.0, "glad"), (2.5, "glad"), (4.6, "jatteglad"), (5.0, "glad"), (6.2, "jatteglad"), (6.8, "glad"), (STALL[3] + 0.25, "overraskad"), (STALL[3] + 2.65, "jatteglad")]);
+    let mut f = ansikten(s, &[(0., "glad"), (0.3, "jatteglad"), (1.0, "glad"), (2.5, "glad"), (4.6, "jatteglad"), (5.0, "glad"), (6.2, "jatteglad"), (6.8, "glad"), (STALL[3] + 0.25, "overraskad"), (STALL[3] + 2.65, "jatteglad"), (DUNS + 0.1, "overraskad"), (HATT[0] + 0.75, "fnissig"), (HATT[1] - 0.35, "glad"), (HATT[2], "jatteglad")]);
     let mut p = liv(&f, &p0(), s);
     let (tar, ner) = (stund(s, 0.9, 2.3, 0.5), stund(s, 5.0, 6.7, 0.5));
     huk(&mut p, 1.3 * tar + 1.7 * ner); p.luta += 2.5 * ner - 2. * tar; p.boj += 10. * ner - 8. * tar;   // mest boj och lite lutning: då står fötterna kvar på golvet
@@ -320,7 +347,11 @@ fn bygger_kropp(s: f64) -> Fig {
     p.oron = p.oron.map(|o| o + 12. * ladda - 5. * upp);
     if s > BYGG[1] && t < 0.25 { f.titt = [9., -5.]; }
     if (0.25..2.65).contains(&t) { f.titt = [8. + 3. * (vickar(s) / 3.4), -4.]; p.oron = p.oron.map(|o| o - 4.); }
-    let q = hopp(s, SKUTT[0], SKUTT[1], [0., MARK], [-105., MARK], 62., &mut p);
+    let mut q = hopp(s, SKUTT[0], SKUTT[1], [0., MARK], [-105., MARK], 62., &mut p);
+    if s > DUNS - 1.2 { q = hopp(s, DUNS - 0.55, 0.55, q, q, 85., &mut p); }
+    // tittar upp på hatten, och lutar sig så att den glider av
+    let (upp, av) = (stund(s, DUNS + 0.1, HATT[1] - 0.4, 0.25), stund(s, HATT[1] - 0.45, HATT[2] + 0.3, 0.4));
+    f.titt = mix2(mix2(f.titt, [2., -9.], upp), [-10., 6.], av); p.upp += 0.35 * upp; p.luta -= 9. * av; p.oron = p.oron.map(|o| o + 6. * upp);
     Fig::ny(f, p, q[0], q[1])
 }
 pub const SKUTT: P2 = [17.95, 0.6];
@@ -516,10 +547,9 @@ pub fn gungar(s: f64) -> Fig {
     let (amp, gf, gp, x) = gar(s, G_GAR[0], G_GAR[1], VID_GUNGA, 0.);
     f = bl(&f, &gf, amp);
     let mut p = KANIN.blanda_rak(&KANIN.blanda_rak(&liv(&f, &p0(), s), &gp, if amp > 0. { 1. } else { 0. }), &liv(&f, &sitt(), s), sitter);
-    // ser gungan, öronen upp. Sedan på oss, och nickar efter frågan
+    // ser gungan, öronen upp. Sedan på oss (glädjeskutten efter frågan ligger i film.rs)
     let ser = stund(s, -1., 0.95, 0.3) + stund(s, 2.5, 3.5, 0.3);
     f.titt = mix2(f.titt, [11., -1.], ser); p.rikt += 0.35 * ser; p.oron = p.oron.map(|o| o - 8. * ser);
-    if s > 1.15 && s < 2.4 { (f, p) = KANIN.nicka(&f, &p, s - 1.15, 1.15, 2.); }
     // tittar på repet den tar
     f.titt = mix2(mix2(f.titt, [-10., -3.], stund(s, 8.45, 9.2, 0.2)), [10., -3.], stund(s, 9.15, 9.9, 0.2));
     // 109:s gungställning: tittar upp längst fram, fötterna sträcks fram, öronen släpar efter
@@ -551,7 +581,7 @@ pub fn gungar(s: f64) -> Fig {
 pub enum Klipp { Klocka(usize), Vaknar, Bygger, Ater, Gungar, Dricker, Badar, Plaskar, Borstar, Somnar }
 use Klipp::*;
 /// klippen i manusordning: (skylten, längden, vad)
-pub const KLIPP: [(&str, f64, Klipp); 16] = [("klockan fem till sju", 4.0, Klocka(0)), ("vaknar", 13.6, Vaknar), ("klockan sju till tio", 4.3, Klocka(1)), ("bygger tornet", 19.6, Bygger), ("klockan tio till tolv", 4.0, Klocka(2)), ("äter moroten", 25.8, Ater),
+pub const KLIPP: [(&str, f64, Klipp); 16] = [("klockan fem till sju", 4.0, Klocka(0)), ("vaknar", 13.6, Vaknar), ("klockan sju till tio", 4.3, Klocka(1)), ("bygger tornet", HATT_SLUT, Bygger), ("klockan tio till tolv", 4.0, Klocka(2)), ("äter moroten", 25.8, Ater),
     ("klockan tolv till tre", 4.3, Klocka(3)), ("gungar", 28.2, Gungar), ("klockan tre till fem", 4.0, Klocka(4)), ("badar (112)", r112::NARA[0], Badar), ("plaskar (112)", 9.4, Plaskar),
     ("klockan fem till sex", 4.0, Klocka(5)), ("dricker (112)", 8.8, Dricker), ("borstar tänderna (112)", 8.9, Borstar), ("klockan sex till sju", 8.8, Klocka(6)), ("somnar", 14.0, Somnar)];
 /// (klippets nummer, tiden i klippet)
