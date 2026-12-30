@@ -26397,9 +26397,11 @@
   "duration": 38.4,
   "rendered": "2026-12-28 01:45 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/grisen-badar/de/grisen-badar-3-plask-plask-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 020-3 stående: Plitsch, platsch in der Wanne! 🫧🐷 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-13 12:00",
+  "youtube": "https://youtube.com/shorts/dz5MrBvL94c"
  },
  "JP-short-021-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-021-3-de-1228-0145.mp4",
