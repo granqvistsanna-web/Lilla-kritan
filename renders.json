@@ -1,5 +1,5 @@
 {
- "at": 1798620938,
+ "at": 1798620939,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -7,14 +7,6 @@
    "koad": 1798619877,
    "start": 1798619877,
    "slut": 1798620454,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798620177,
-   "start": 1798620222,
-   "slut": 1798620267,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798620774,
-   "start": 1798620910
+   "start": 1798620910,
+   "slut": 1798620939,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
