@@ -26318,9 +26318,11 @@
   "duration": 35.3,
   "rendered": "2026-12-28 02:16 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/bjornen-hander/de/bjornen-hander-2-var-ar-honungen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 023-3 stående: Wo klebt noch Honig? 🍯🐻 (tyska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-21 12:00",
+  "youtube": "https://youtube.com/shorts/YgZzM6HkCxA"
  },
  "JP-short-022-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-2-de-1228-0144.mp4",
