@@ -1,5 +1,5 @@
 {
- "at": 1798620857,
+ "at": 1798620864,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -8,14 +8,6 @@
    "start": 1798619877,
    "slut": 1798620454,
    "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798620100,
-   "start": 1798620130,
-   "slut": 1798620136,
-   "kod": 101
   },
   {
    "text": "okänt jobb",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798620645,
-   "start": 1798620856
+   "start": 1798620856,
+   "slut": 1798620863,
+   "kod": 0
   },
   {
    "text": "bygg-sprak.sh",
