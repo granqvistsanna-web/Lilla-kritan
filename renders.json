@@ -1,5 +1,5 @@
 {
- "at": 1798625210,
+ "at": 1798625226,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -8,14 +8,6 @@
    "start": 1798623004,
    "slut": 1798623131,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798622698,
-   "start": 1798623015,
-   "slut": 1798623047,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/sapbubblor",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798624550,
-   "start": 1798625200
+   "start": 1798625200,
+   "slut": 1798625217,
+   "kod": 1
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
