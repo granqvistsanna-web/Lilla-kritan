@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Drakprovet 2 (141), valt av Sanna 30/12: draken på kajen med slottskullen bakom lågan (Sanna 30/12:
-"put the castle hill behind the flame"). Samma drake och samma form på lågan som i lagan.py, plus sken runt
+"put the castle hill behind the flame", och kullens sida mot oss i skugga: "Shade the hill"). Samma drake och samma form på lågan som i lagan.py, plus sken runt
 lågan, varmt ljus på draken och stenen, skimmer i vattnet, gnistor, en glimt i metallen och rök som stiger.
-uv run --with pillow --with numpy --with scipy python prov/lagan-2.py [--hel] [--skugga] [--still]
+uv run --with pillow --with numpy --with scipy python prov/lagan-2.py [--hel] [--still]
   ->  prov/drake-slott-halv.mp4 och stillbilderna drake-slott-halv-glimt/-eld/-rok.jpg
 --hel     helbilden (rad 43: slottet på kullen, draken nedanför) i stället för halvbilden (rad 45)
---skugga  kullens sida mot oss i skugga, så att lågan syns starkare (prov, ändrar inte lagret)
-Platsen är de godkända lagren (flod, husrad, slott) uppställda som i prov/platser.py. Bussen är inte med."""
+Platsen är de godkända lagren (flod, husrad, slott) uppställda som i prov/platser.py. Kullens skugga läggs på här, i kod, och ändrar inte lagret. Bussen är inte med."""
 import subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -14,8 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
 H = Path(__file__).resolve().parent; L = H.parent / 'lager'; R = H.parents[2]
-HEL, SKUGGSIDA = '--hel' in sys.argv, '--skugga' in sys.argv
-NAMN = 'drake-slott-' + ('hel' if HEL else 'halv') + ('-skugga' if SKUGGSIDA else '')
+HEL = '--hel' in sys.argv; NAMN = 'drake-slott-' + ('hel' if HEL else 'halv')
 B, HO, FPS, T = 1920, 1080, 25, 7.2
 Z, KX, KY = (1, 0, 0) if HEL else (1.34, 420, 240)      # kamerans zoom och övre vänstra hörn, i helbildens mått
 S = .88 * Z; F = S / 1.18                                # draken i bild mot Flow-bilden; F = allt annat mot första provet
@@ -46,13 +44,11 @@ f = f.resize((round(f.width * k), round(f.height * k)), Image.LANCZOS); x0, y0 =
 bg = f.crop((x0, y0, x0 + B, y0 + HO)).convert('RGBA')
 hus = bild('husrad.png'); w = round(hus.width * 250 / hus.height) - 4
 for x in range(200 - w, B + w, w): lagg(bg, hus, x + w // 2, KAJ, 250)
-slott = bild('slott.png')
-if SKUGGSIDA:      # bara kullen (det gröna under muren), inte slottet
-    a = np.asarray(slott).astype(float); gron = (a[..., 1] > a[..., 0] + 10) & (a[..., 3] > 250); gron[:650] = False
-    gron = nd.gaussian_filter(gron.astype(float), 3)[..., None]; ner = np.clip((np.arange(a.shape[0]) - 671) / 259, 0, 1)[:, None, None]      # 0 vid krönet, 1 vid foten
-    a[..., :3] *= 1 - gron * (1 - (np.array([.84, .9, .88]) * (1 - ner) + np.array([.56, .7, .76]) * ner))
-    slott = Image.fromarray(a.astype('uint8'))
-lagg(bg, slott, *SLOTT)
+slott = bild('slott.png')      # kullens sida mot oss i skugga, mörkast vid foten: bara det gröna under muren, inte slottet
+a = np.asarray(slott).astype(float); gron = (a[..., 1] > a[..., 0] + 10) & (a[..., 3] > 250); gron[:650] = False
+gron = nd.gaussian_filter(gron.astype(float), 3)[..., None]; ner = np.clip((np.arange(a.shape[0]) - 671) / 259, 0, 1)[:, None, None]      # 0 vid krönet, 1 vid foten
+a[..., :3] *= 1 - gron * (1 - (np.array([.84, .9, .88]) * (1 - ner) + np.array([.56, .7, .76]) * ner))
+lagg(bg, Image.fromarray(a.astype('uint8')), *SLOTT)
 
 # draken på sin plats, mätt ur Flow-bilden som i lagan.py
 dr = bild('drake.png'); J = np.asarray(Image.open(L / 'original/drake.jpeg').convert('RGB')).astype(float)

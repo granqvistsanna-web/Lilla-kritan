@@ -1,0 +1,18 @@
+plats 2: /Users/sannagranqvist/Documents/Lilla-kritan/target-rust/release/gissa-bokstaven render -o ../prov/prov.mp4
+rendering 2710 frames
+frames 271/2710 (10%) 1.2s
+frames 542/2710 (20%) 2.7s
+frames 813/2710 (30%) 4.9s
+frames 1084/2710 (40%) 6.0s
+frames 1355/2710 (50%) 7.9s
+frames 1626/2710 (60%) 9.3s
+frames 1897/2710 (70%) 10.9s
+frames 2168/2710 (80%) 12.7s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 2439/2710 (90%) 14.6s
+frames 2710/2710 (100%) 16.5s
+encoding audio
+wrote ../prov/prov.mp4 in 19.6s
+../prov/prov.mp4 frames 0..2710 (0.00s..90.33s) 1920x1080 in 19.6s
+prov/prov.mp4 90.333333 s
+exit 0

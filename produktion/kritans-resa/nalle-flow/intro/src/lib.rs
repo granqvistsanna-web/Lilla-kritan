@@ -63,9 +63,11 @@ pub const ROM: Plats = Plats { namn: "Rom", ikon: include_bytes!("../media/colos
 pub const OSLO: Plats = Plats { namn: "Oslo", ikon: include_bytes!("../media/hoppbacken.png"), ikon_hb: 756. / 974., karta: [0.4985, 0.281], skugga: None };
 /// London (134): klocktornet, i England (avsnitt/134-bussen-till-london/intro/bygg.py)
 pub const LONDON: Plats = Plats { namn: "London", ikon: include_bytes!("../media/klocktornet.png"), ikon_hb: 770. / 188., karta: [0.497, 0.335], skugga: None };
+/// Polen (141): slottet på kullen, söder om Östersjön (avsnitt/141-bussen-till-polen/intro/bygg.py)
+pub const POLEN: Plats = Plats { namn: "Polen", ikon: include_bytes!("../media/slottet-pa-kullen.png"), ikon_hb: 770. / 1494., karta: [0.52, 0.345], skugga: None };
 /// Helsingfors (137): isbrytaren, uppe i Finland (avsnitt/137-bussen-till-helsingfors/intro/bygg.py)
 pub const HELSINGFORS: Plats = Plats { namn: "Helsingfors", ikon: include_bytes!("../media/isbrytare.png"), ikon_hb: 893. / 1400., karta: [0.535, 0.275], skugga: None };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "rom" => ROM, "oslo" => OSLO, "london" => LONDON, "helsingfors" => HELSINGFORS, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "rom" => ROM, "oslo" => OSLO, "london" => LONDON, "polen" => POLEN, "helsingfors" => HELSINGFORS, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -177,7 +179,7 @@ impl Intro {
         let mut sc = Scene::new();
         sc.add(Node::light(Light::hemisphere(Rgb::WHITE, Rgb::hex(0xF4EDE4), 2.3)));
         sc.add(Node::light(Light::sun(Rgb::hex(0xFFF6E6), 1.3, vec3(-2.5, 4.5, 3.5))));
-        let (a, b) = (punkt(if plats.namn == "Rom" { HEMMA_OST } else if ["Paris", "Berlin", "Köpenhamn", "Stockholm", "London", "Oslo", "Helsingfors"].contains(&plats.namn) { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
+        let (a, b) = (punkt(if plats.namn == "Rom" { HEMMA_OST } else if ["Paris", "Berlin", "Köpenhamn", "Stockholm", "London", "Oslo", "Helsingfors", "Polen"].contains(&plats.namn) { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
         let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else if plats.namn == "Tokyo" { &include_bytes!("../media/varldskarta-tokyo.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");

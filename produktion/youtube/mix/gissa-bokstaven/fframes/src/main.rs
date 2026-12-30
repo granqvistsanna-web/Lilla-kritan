@@ -15,6 +15,7 @@ type C<'c, 'a, 'm> = &'c FFramesContext<'a, 'm>;
 const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../../..");
 const ALF: &str = "assets/ljud/roster/alfabet";
 const VASKA: &str = "produktion/youtube/alfabet/abc-vaska";
+const VEM: &str = "assets/ljud/roster/vem-later-sa-1.m4a";     // "Vem låter så?"
 const FRAGA: &str = "assets/ljud/roster/vad-blir-det-1.m4a";   // "Vad blir det?", tills "Vilken bokstav är det?" är inspelad
 const PAPPER: &str = "#FBF7EE";
 const BRUN: &str = "#6B3F1D";
@@ -23,61 +24,76 @@ const BRUN: &str = "#6B3F1D";
 const MARK: f64 = 905.;     // där kompisen står
 const BY: f64 = 600.;       // bokstavens mitt
 const BD: f64 = 720.;       // bokstavsbildens sida (512 px i filen): bokstaven blir ca 590 px hög, 55 % av bilden
-const BX: f64 = 620.;       // bokstaven när kompisen har kommit
-const FX: f64 = 1300.;      // kompisen
 const FS: f64 = 0.62;       // kompisen: riggpx → bild
-const UTE: f64 = 2380.;     // utanför bild till höger
+const XV: f64 = 400.;       // kompisen bredvid bokstaven, till vänster
+const UTE_V: f64 = -460.;   // utanför bild till vänster
+const KIK: [f64; 2] = [2200., 1850.];   // kompisen kikar in från högerkanten: gömd, framme
 const PAUS: f64 = 4.0;      // gisspausen, aldrig kortare
 const KS: f64 = 0.4125;     // kritans skala (kritan_ritar KS)
 // runda 2: märkena
 const MX: [f64; 2] = [660., 1260.];
-const MY: f64 = 520.;
-const MR: f64 = 150.;
+const MY: f64 = 530.;
+const MR: f64 = 185.;
 const RATT: usize = 1;      // "Var är B?": aldrig först i raden
 
-/// en bokstav: mappen i abc-vaska, kritans linje, ansiktet (HUVUD_M), tonerna [ja, glad], Malins rader [nu ritar kritan, bokstaven X,
-/// X börjar på bokstaven X], kompisen (mappen i assets/karaktarer, delarnas mapp där) och kompisens läte
-struct B { b: &'static str, kontur: &'static str, linje: &'static str, huvud: [f64; 4], toner: [&'static str; 2], rader: [&'static str; 3], mapp: &'static str, delar: &'static str, lat: &'static str }
+/// en bokstav: mappen i abc-vaska, kritans linje, ansiktet (HUVUD_M), tonerna [ja, glad, undrar], Malins rader [nu ritar kritan, bokstaven X,
+/// ordet, X börjar på bokstaven X], kompisen (mappen i assets/karaktarer, delarnas mapp där), kompisens läte (det barnet gissar på, utan ord) och fniss
+struct B { b: &'static str, kontur: &'static str, linje: &'static str, huvud: [f64; 4], toner: [&'static str; 3], rader: [&'static str; 4], mapp: &'static str, delar: &'static str, lat: &'static str, fniss: &'static str }
 const BOKSTAVER: [B; 2] = [
     B { b: "a", kontur: include_str!("../../../../alfabet/abc-vaska/a/data/bokstav-kontur.json"), linje: "#B3201C", huvud: [0., -95., 42., 52.],
-        toner: ["abc-a-recept-3/a-ja", "abc-a-recept-3/a-glad"], rader: ["abc-a-recept-3/n-nu-ritar", "abc-a-recept-3/p-bokstaven-a", "abc-a-recept-3/p-apa-a"],
-        mapp: "apan-alfons", delar: "premium/cut", lat: "hej-babbel-1" },
+        toner: ["abc-a-recept-3/a-ja", "abc-a-recept-3/a-glad", "abc-a-recept-3/a-undrar"],
+        rader: ["abc-a-recept-3/n-nu-ritar", "abc-a-recept-3/p-bokstaven-a", "abc-a-recept-3/p-apa", "abc-a-recept-3/p-apa-a"],
+        mapp: "apan-alfons", delar: "premium/cut", lat: "apa-1", fniss: "hej-babbel-3" },
     B { b: "b", kontur: include_str!("../../../../alfabet/abc-vaska/b/data/bokstav-kontur.json"), linje: "#1F5AA8", huvud: [-15., -150., 54., 68.],
-        toner: ["abc-b-recept-3/x-ja", "abc-b-recept-3/x-glad"], rader: ["abc-b-recept-3/n-nu-ritar", "abc-b-recept-3/p-bokstaven-b", "abc-b-recept-3/p-bjorn-b"],
-        mapp: "bjornen-bulle", delar: "premium/cut-tunn", lat: "brum-glad-3" },
+        toner: ["abc-b-recept-3/x-ja", "abc-b-recept-3/x-glad", "abc-b-recept-3/x-undrar"],
+        rader: ["abc-b-recept-3/n-nu-ritar", "abc-b-recept-3/p-bokstaven-b", "abc-b-recept-3/p-bjorn", "abc-b-recept-3/p-bjorn-b"],
+        mapp: "bjornen-bulle", delar: "premium/cut-tunn", lat: "brum-glad-2", fniss: "brum-fniss-1" },
 ];
 fn rost(n: &str) -> String { format!("{ALF}/{n}.m4a") }
 fn langd(fil: &str) -> f64 { ljud::probe(&format!("{ROT}/{fil}")).0 }
-fn fx(namn: &str, t: f64, vol: f64) -> Value { json!({ "fil": format!("assets/ljud/effekter/{}/{namn}.m4a", namn.rsplit_once('-').unwrap().0), "t": t, "vol": vol }) }
+fn fxfil(namn: &str) -> String { format!("assets/ljud/effekter/{}/{namn}.m4a", namn.rsplit_once('-').unwrap().0) }
+fn fx(namn: &str, t: f64, vol: f64) -> Value { json!({ "fil": fxfil(namn), "t": t, "vol": vol }) }
+/// ett läte, högst l s långt
+fn lat(namn: &str, t: f64, vol: f64, l: f64) -> Value { json!({ "fil": fxfil(namn), "t": t, "vol": vol, "langd": l, "fade": 0.3 }) }
 fn kl(x: f64) -> f64 { x.clamp(0., 1.) }
 
-/// runda 1 i tid: kritan ritar, frågan, pausen, svaret, tonen, namnet, bokstaven skuttar åt sidan, kompisen in, raden, hoppet, lätet, ut
-struct R1 { t0: f64, nu: f64, rit: [f64; 2], fraga: f64, svar: f64, ton: f64, d_ton: f64, namn: f64, flytt: f64, inn: [f64; 2], rad: f64, hopp: f64, lat: f64, ut: [f64; 2], slut: f64 }
+/// runda 1 i tid. Gissa bokstaven: kritan ritar, frågan, pausen, svaret, tonen, namnet. Gissa ljudet: kompisen hörs utanför bild, bokstaven
+/// undrar, "Vem låter så?", pausen (med lätet en gång till), kompisen kikar in från höger och ordet sägs. Buset: bokstaven tittar kvar åt höger,
+/// kompisen smyger in från vänster och hoppar fram med sitt läte (bu), de fnissar, raden, hoppet, ut åt vänster
+struct R1 { t0: f64, nu: f64, rit: [f64; 2], fraga: f64, svar: f64, ton: f64, d_ton: f64, namn: f64, lat: [f64; 2], d_lat: f64, undrar: f64, vem: f64, kik: [f64; 2], ord: f64,
+    smyg: [f64; 2], bu: f64, rad: f64, hopp: f64, ut: [f64; 2], slut: f64 }
 impl R1 {
     fn ny(t0: f64, b: &B) -> R1 {
-        let [d_nu, d_namn, d_rad] = b.rader.map(|r| langd(&rost(r)));
-        let d_ton = langd(&rost(b.toner[0]));
+        let [d_nu, d_namn, d_ord, d_rad] = b.rader.map(|r| langd(&rost(r)));
+        let (d_ton, d_lat) = (langd(&rost(b.toner[0])), langd(&fxfil(b.lat)).min(1.6));
         let nu = t0 + 0.5;
         let rit = [nu + d_nu - 0.4, nu + d_nu + 2.6];   // kritan börjar när repliken tar slut
         let fraga = rit[1] + 0.5;
         let svar = fraga + langd(FRAGA) + PAUS;
         let ton = svar + 0.8;
         let namn = ton + d_ton + 0.6;
-        let flytt = namn + d_namn + 0.3;
-        let inn = [flytt + 0.3, flytt + 2.1];
-        let rad = inn[1] + 0.5;                          // Malin efter att kompisen har stannat
+        let lat1 = namn + d_namn + 0.8;
+        let undrar = lat1 + d_lat + 0.1;
+        let vem = undrar + 0.65;
+        let paus = vem + langd(VEM);
+        let ord = paus + PAUS + 0.9;                     // ordet när kompisen har kikat fram
+        let kik = [paus + PAUS, ord + d_ord + 0.5];
+        let smyg = [kik[1] + 0.6, kik[1] + 2.6];
+        let bu = smyg[1] + 0.5;
+        let rad = bu + 2.7;
         let hopp = rad + d_rad - 0.45;                   // hoppets topp på sista ordet
-        let lat = rad + d_rad + 0.5;
-        let ut = [lat + 1.9, lat + 3.9];
-        R1 { t0, nu, rit, fraga, svar, ton, d_ton, namn, flytt, inn, rad, hopp, lat, ut, slut: ut[0] + 3.2 }
+        let ut = [rad + d_rad + 0.9, rad + d_rad + 2.9];
+        R1 { t0, nu, rit, fraga, svar, ton, d_ton, namn, lat: [lat1, paus + 1.4], d_lat, undrar, vem, kik, ord, smyg, bu, rad, hopp, ut, slut: ut[0] + 3.2 }
     }
     /// bokstaven när den lever: (x, hopp i px, blicken −1–1, munnen 0–1)
     fn bokstav(&self, t: f64) -> (f64, f64, f64, f64) {
-        let (fl, ut) = (kl((t - self.flytt) / 0.8), kl((t - self.ut[0] - 0.6) / 2.0));
-        let x = mix(960., BX, mjuk(fl)) + (UTE - BX) * ut.powf(1.3);
-        let skutt = |k: f64, n: f64, h: f64| if k > 0. && k < 1. { h * (PI * n * k).sin().abs() } else { 0. };
-        let hopp = 30. * puls(t, self.ton, self.ton + 0.4) + skutt(fl, 2., 38.) + 34. * puls(t, self.hopp - 0.25, self.hopp + 0.25) + skutt(ut, 5., 46.);
-        (x, hopp, 0.8 * kl((t - self.inn[0]) / 0.3), puls(t, self.ton - 0.04, self.ton + self.d_ton.min(0.7)))
+        let ut = kl((t - self.ut[0] - 0.6) / 2.0);
+        let skutt = if ut > 0. && ut < 1. { 46. * (PI * 5. * ut).sin().abs() } else { 0. };
+        let hopp = 30. * puls(t, self.ton, self.ton + 0.4) + 50. * puls(t, self.bu + 0.15, self.bu + 0.6) + 34. * puls(t, self.hopp - 0.25, self.hopp + 0.25) + skutt;
+        // den tittar dit det lät (höger) och märker inte kompisen bakom sig förrän den hoppar fram
+        let blick = 0.8 * kl((t - self.lat[0] - 0.3) / 0.3) - 1.6 * kl((t - self.bu - 0.15) / 0.15);
+        let mun = puls(t, self.ton - 0.04, self.ton + self.d_ton.min(0.7)).max(puls(t, self.undrar - 0.04, self.undrar + 0.35)).max(puls(t, self.bu + 0.15, self.bu + 1.0));
+        (960. - (960. - UTE_V + 80.) * ut.powf(1.3), hopp, blick, mun)
     }
 }
 /// runda 2 i tid: märkena landar, frågan, pausen, kritans ring, tonen, "Där är den!", ut
@@ -125,11 +141,15 @@ impl Film {
         let tal = |fil: String, t: f64| json!({ "fil": fil, "t": t, "vol": 2.5 });
         let ton = |n: &str, t: f64| json!({ "fil": rost(n), "t": t, "vol": 1.6 });
         for (i, (r, b)) in self.r1.iter().zip(&BOKSTAVER).enumerate() {
-            l.extend([tal(rost(b.rader[0]), r.nu), tal(rost(&format!("abc-{}-recept-3/p-hmm", b.b)), r.rit[0] + 1.0), tal(FRAGA.into(), r.fraga), tal(rost(b.rader[1]), r.namn), tal(rost(b.rader[2]), r.rad)]);
+            l.extend([tal(rost(b.rader[0]), r.nu), tal(rost(&format!("abc-{}-recept-3/p-hmm", b.b)), r.rit[0] + 1.0), tal(FRAGA.into(), r.fraga), tal(rost(b.rader[1]), r.namn), tal(rost(b.rader[3]), r.rad)]);
             l.push(json!({ "fil": format!("assets/ljud/effekter/krita-ritar/krita-ritar-{}.m4a", 1 + i % 2), "t": r.rit[0], "vol": 0.7, "langd": r.rit[1] - r.rit[0] }));
             l.extend([fx("pop-1", r.svar, 0.5), fx("ding-1", r.svar + 0.05, 0.6), ton(b.toner[0], r.ton)]);
-            l.push(json!({ "fil": format!("assets/ljud/effekter/{}/{}.m4a", b.lat.rsplit_once('-').unwrap().0, b.lat), "t": r.lat, "vol": 0.8, "langd": 1.2, "fade": 0.3 }));
-            for [a, e] in [r.inn, r.ut] { let mut t = a + 0.15; let mut n = 0; while t < e - 0.3 { l.push(fx(&format!("steg-{}", 1 + n % 4), t, 0.4)); n += 1; t += 0.32; } }
+            // gissa ljudet: lätet, bokstaven undrar, frågan, lätet igen i pausen, fnisset när kompisen kikar fram och ordet
+            l.extend([lat(b.lat, r.lat[0], 0.8, r.d_lat), ton(b.toner[2], r.undrar), tal(VEM.into(), r.vem), lat(b.lat, r.lat[1], 0.7, r.d_lat), lat(b.fniss, r.kik[0] + 0.3, 0.6, 0.9), tal(rost(b.rader[2]), r.ord)]);
+            // buset: tåsteg, lätet när den hoppar fram, bokstavens glada ton och fnisset
+            let mut t = r.smyg[0] + 0.1; let mut n = 0; while t < r.smyg[1] - 0.2 { l.push(fx(&format!("smyg-{}", 1 + n % 5), t, 0.5)); n += 1; t += 0.33; }
+            l.extend([lat(b.lat, r.bu, 0.9, 1.2), ton(b.toner[1], r.bu + 0.45), lat(b.fniss, r.bu + 1.3, 0.7, 1.2)]);
+            let mut t = r.ut[0] + 0.15; let mut n = 0; while t < r.ut[1] - 0.3 { l.push(fx(&format!("steg-{}", 1 + n % 4), t, 0.4)); n += 1; t += 0.32; }
         }
         let r = &self.r2;
         for (i, b) in BOKSTAVER.iter().enumerate() { l.extend([fx(&format!("pop-{}", i + 1), r.m[i], 0.7), ton(b.toner[1], r.m[i] + 0.15)]); }
@@ -138,27 +158,32 @@ impl Film {
         l
     }
 
-    /// kompisen i runda 1: var den står och hur
-    fn kompis(&self, i: usize, r: &R1, t: f64) -> Option<(f64, Fp)> {
-        if t < r.inn[0] || t >= r.ut[1] { return None; }
+    /// kompisen i runda 1: var den står, hur den lutar (grader) och hur
+    fn kompis(&self, i: usize, r: &R1, t: f64) -> Option<(f64, f64, Fp)> {
         let m = Ror::ny(&self.rigg[i], BOKSTAVER[i].mapp);
+        if t >= r.kik[0] && t < r.kik[1] {   // kikar in från högerkanten, lutad in i bilden
+            let k = mjuk(kl((t - r.kik[0]) / 0.45)) * mjuk(kl((r.kik[1] - t) / 0.45));
+            return Some((mix(KIK[0], KIK[1], k), -9. * k, m.stilla("fnissig", "neutral", t)));
+        }
+        if t < r.smyg[0] || t >= r.ut[1] { return None; }
         let ga = |x0: f64, x1: f64, [a, e]: [f64; 2]| { let (f, mut p) = m.gang(x0, x1, e - a, t - a); let x = p.x; p.x = 0.; (x, (f, p)) };
-        let hc = r.hopp - 0.85;   // hoppa(): i luften 0,35–1,35 s in
-        Some(if t < r.inn[1] { ga(UTE, FX, r.inn) } else if t >= r.ut[0] { ga(FX, UTE, r.ut) }
-            else if t >= hc && t < hc + 1.65 { (FX, m.rorelse("hoppa", t - hc)?) }
-            else if t >= r.lat && t < r.lat + 1.7 { (FX, m.film_vinka([92., 12.], 1.7, 0., t - r.lat)) }
-            else { (FX, m.stilla("glad", "neutral", t)) })
+        let hopp = |topp: f64| { let h = topp - 0.85; if t >= h && t < h + 1.65 { m.rorelse("hoppa", t - h) } else { None } };   // hoppa(): i luften 0,35–1,35 s in
+        let (x, fp) = if t < r.smyg[1] { ga(UTE_V, XV, r.smyg) } else if t >= r.ut[0] { ga(XV, UTE_V, r.ut) }
+            else if let Some(fp) = hopp(r.bu + 0.5).or_else(|| hopp(r.hopp)) { (XV, fp) }
+            else if t >= r.bu + 1.3 && t < r.bu + 2.5 { (XV, m.rorelse("skratta", t - r.bu - 1.3).unwrap_or_else(|| m.stilla("jatteglad", "neutral", t))) }
+            else { (XV, m.stilla(if t < r.bu { "fnissig" } else { "glad" }, "neutral", t)) };
+        Some((x, 0., fp))
     }
     fn runda1<'a>(&self, c: C<'_, 'a, '_>, i: usize, t: f64) -> S<'a> {
         let (r, b) = (&self.r1[i], &BOKSTAVER[i]);
         let mut v: Vec<S<'a>> = vec![];
         if t >= r.svar + 0.7 {
             let (x, hopp, blick, mun) = r.bokstav(t);
-            if x < UTE { v.extend([skugga(x, 897., 200. * (1. - hopp / 260.)), bokstav(c, b, x, BY - hopp, BD, 1.5 * (1.3 * t).sin(), blick, mun, t)]); }
+            if x > UTE_V { v.extend([skugga(x, 897., 200. * (1. - hopp / 260.)), bokstav(c, b, x, BY - hopp, BD, 1.5 * (1.3 * t).sin(), blick, mun, t)]); }
         }
-        if let Some((x, (f, p))) = self.kompis(i, r, t) {
+        if let Some((x, lut, (f, p))) = self.kompis(i, r, t) {
             let inne = v2::rita_med(b.mapp, c, &f, &p, FS, t, v2::VB, &Default::default()).expect("figurens feature");
-            v.extend([skugga(x, MARK + 2., 170.), svgr!(<g transform={format!("translate({x:.2} {MARK}) scale({FS}) translate({} {})", v2::VB.0 - 512., v2::VB.1 - self.rigg[i].fotter)}>{inne}</g>)]);
+            v.extend([skugga(x, MARK + 2., 170.), svgr!(<g transform={format!("translate({x:.2} {MARK}) rotate({lut:.2}) scale({FS}) translate({} {})", v2::VB.0 - 512., v2::VB.1 - self.rigg[i].fotter)}>{inne}</g>)]);
         }
         svgr!(<g>{v}</g>)
     }
@@ -253,10 +278,18 @@ fn main() -> ExitCode {
     let film = Film::ny();
     // `tid`: när varje steg börjar, för stillbilder och manuset
     if std::env::args().nth(1).as_deref() == Some("tid") {
-        for (r, b) in film.r1.iter().zip(&BOKSTAVER) { println!("{}: start {:.2} rit {:.2}-{:.2} fraga {:.2} svar {:.2} ton {:.2} namn {:.2} flytt {:.2} in {:.2}-{:.2} rad {:.2} hopp {:.2} lat {:.2} ut {:.2} slut {:.2}",
-            b.b, r.t0, r.rit[0], r.rit[1], r.fraga, r.svar, r.ton, r.namn, r.flytt, r.inn[0], r.inn[1], r.rad, r.hopp, r.lat, r.ut[0], r.slut); }
+        for (r, b) in film.r1.iter().zip(&BOKSTAVER) { println!("{}: start {:.2} rit {:.2}-{:.2} fraga {:.2} svar {:.2} ton {:.2} namn {:.2} lat {:.2} vem {:.2} lat {:.2} kik {:.2}-{:.2} ord {:.2} smyg {:.2}-{:.2} bu {:.2} rad {:.2} hopp {:.2} ut {:.2} slut {:.2}",
+            b.b, r.t0, r.rit[0], r.rit[1], r.fraga, r.svar, r.ton, r.namn, r.lat[0], r.vem, r.lat[1], r.kik[0], r.kik[1], r.ord, r.smyg[0], r.smyg[1], r.bu, r.rad, r.hopp, r.ut[0], r.slut); }
         let r = &film.r2;
         println!("2: start {:.2} marken {:.2} {:.2} fraga {:.2} ring {:.2}-{:.2} ton {:.2} dar {:.2} ut {:.2} slut {:.2}", r.t0, r.m[0], r.m[1], r.fraga, r.ring[0], r.ring[1], r.ton, r.dar, r.ut, r.slut);
+        return ExitCode::SUCCESS;
+    }
+    // `provtider`: en stillbild ur varje steg i första rundan 1 och i runda 2, till `frame`
+    if std::env::args().nth(1).as_deref() == Some("provtider") {
+        let (r, q) = (&film.r1[0], &film.r2);
+        let tider = [r.rit[0] + 1.5, r.svar - 2., r.svar + 0.4, r.ton + 0.3, r.undrar + 0.15, r.kik[0] + 1.0, r.smyg[0] + 1.2, r.bu - 0.1, r.bu + 0.5, r.bu + 1.8, r.hopp, r.ut[0] + 1.2,
+            q.m[1] + 0.6, q.fraga + 3., q.ring[0] + 0.6, q.ton + 0.3, q.dar + 0.3];
+        println!("{}", tider.map(|t| format!("{t:.2}s")).join(","));
         return ExitCode::SUCCESS;
     }
     // bilderna länkas in i ljudmappen (MediaDirectory läser en platt mapp)

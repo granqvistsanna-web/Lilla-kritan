@@ -21,7 +21,7 @@ stad('tekanna', {
   g: ({ kontur, fyll, drag }) => {
     let lock, anga;
     const O = '#B5522A', F = '#F29254';
-    const hopp = u => HOPP.reduce((s, t, i) => { const k = (u - t) / 0.3; return k > 0 && k < 1 ? [Math.sin(Math.PI * k) * (i % 2 ? 8 : 13), Math.sin(Math.PI * k) * (i % 2 ? -1.4 : 1.8)] : s; }, [0, 0]);
+    const hopp = u => HOPP.reduce((s, t, i) => { const k = (u - t) / 0.3; return k > 0 && k < 1 ? [Math.sin(Math.PI * k) * (i % 2 ? 12 : 20), Math.sin(Math.PI * k) * (i % 2 ? -2 : 2.6)] : s; }, [0, 0]);
     return {
       rost: 3, svar: 'En tekanna!', fragaFore: 'pip', under: ['pip'],
       streck: [kontur('kanna', 2.0, O), fyll('orange', 'kanna', F, 2.8), kontur('lock', 0.9, O), fyll('lockfarg', 'lock', '#EE7238', 0.7), kontur('knopp', 0.45, '#B98A1F'), fyll('gul', 'knopp', '#F4C84A', 0.35),
@@ -32,13 +32,13 @@ stad('tekanna', {
         lager: ({ inne, fram, el }) => {
           el('path', { d: 'M404 270 Q655 352 910 270 Q655 318 404 270 Z', fill: '#8E3D1C' }, inne);   // kannans öppning, syns bara när locket lyfter
           lock = el('image', { href: B + 'tekanna-lock.png', width: 1313, height: 875 }, inne);
-          anga = [[1218, 0], [1246, 0.75], [1206, 1.5], [1238, 2.25], [1224, 2.9]].map(([x, t0]) => [el('path', { fill: 'none', stroke: '#8FA9B8', 'stroke-width': 46, 'stroke-linecap': 'round', filter: 'url(#vax)' }, fram), x, t0]);
+          anga = [[1222, 0], [1236, 1], [1226, 2]].map(([x, t0]) => [el('path', { fill: 'none', stroke: '#8FA9B8', 'stroke-width': 46, 'stroke-linecap': 'round', filter: 'url(#vax)' }, fram), x, t0]);
         },
         rita: u => {
           const [dy, v] = hopp(u); lock.setAttribute('transform', `translate(0 ${(-dy).toFixed(1)}) rotate(${v.toFixed(2)} 655 290)`);
           for (const [p, x, t0] of anga) {
-            const w = u - 0.25 - t0, k = w / 3 % 1, syns = w > 0 ? mjukt(k / 0.25) * (1 - mjukt((k - 0.55) / 0.45)) * igang(u) : 0, y = 262 - 250 * k;   // som kokets ånga, i tekannans skala (bilden är 1,7 gånger större)
-            p.setAttribute('d', linje([0, 1, 2, 3, 4, 5].map(i => [x + i * 8 + (14 + 8 * i) * Math.sin(i * 1.15 + u * 2 + t0), y - i * 46 * (0.6 + 0.5 * k)])));
+            const w = u - 0.25 - t0, k = w / 3 % 1, syns = w > 0 ? mjukt(k / 0.2) * (1 - mjukt((k - 0.6) / 0.4)) * igang(u) : 0, y = 270 - 360 * k;   // tre korta slingor efter varandra, 120 px isär, så att de aldrig korsar varandra
+            p.setAttribute('d', linje([0, 1, 2, 3].map(i => [x + 40 * k + 22 * Math.sin(i * 1.5 + u * 1.2 + t0 * 2.1), y - i * 34])));
             p.setAttribute('opacity', syns.toFixed(3));
           }
         },

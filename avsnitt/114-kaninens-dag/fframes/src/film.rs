@@ -416,7 +416,7 @@ fn far_blinka(t: f64, min: &dyn Fn(f64) -> Option<Ansikte>) -> bool {
 
 // ---- märkena ----
 /// (raden, [x, y, storlek] i bild): slås upp när Malin säger ordet, sitter 1,5 s och flyger upp
-pub const MARKE1: [(&str, [f64; 3]); 7] = [("10", [1490., 270., 340.]), ("16", [1610., 250., 320.]), ("24", [1560., 260., 320.]), ("82", [1715., 250., 310.]), ("72", [1560., 260., 330.]), ("35", [1560., 270., 340.]), ("44", [1500., 270., 320.])];
+pub const MARKE1: [(&str, [f64; 3]); 7] = [("10", [1490., 270., 340.]), ("16", [1610., 250., 320.]), ("24", [1560., 260., 320.]), ("82", [1748., 250., 280.]), ("72", [1560., 260., 330.]), ("35", [1560., 270., 340.]), ("44", [1500., 270., 320.])];
 /// I rad 82 kommer ordet *gunga* 1,15 s in i repliken (mätt i röstfilen 30/12)
 pub fn marke_t0(i: usize) -> f64 { malin(MARKE1[i].0)[0] + if MARKE1[i].0 == "82" { 1.15 } else { 0.1 } }
 /// när kaninen går (stegen hörs): [börjar, slutar]
@@ -528,7 +528,8 @@ mod test {
     /// gungan går i ett svep: från att den tar fart (rad 83) till att den står still väntar klippet aldrig på en replik
     #[test]
     fn gungan_star_aldrig_still() { for id in ["83", "84", "85", "86", "87"] { let q = &RADER[nr(id)]; assert!(q.d() - (q.b - q.a) < 1e-9, "rad {id} väntar {:.2} s", q.d() - (q.b - q.a)); } }
-    /// solen och månen ryms vid den stora klockan, med minst 30 px luft: strålarna (111 px), kanten och darret
+    /// solen och månen ryms vid den stora klockan, med minst 30 px luft: strålarna (111 px), kanten och darret.
+    /// Skuggfiltret (`#skugga` i video.rs) räknar i klockans px och måste nå utanför bilden: förr klippte det solen 54 px från överkanten
     #[test]
     fn solen_ryms() { let [x, y, z] = STOR;
         for n in 0..=110 { let h = 7. + n as f64 / 10.; let [v, a] = solen(h); let (cx, cy, k) = (x + a * z * v.to_radians().cos(), y - a * z * v.to_radians().sin(), 111. * z + 3. + 2.5);

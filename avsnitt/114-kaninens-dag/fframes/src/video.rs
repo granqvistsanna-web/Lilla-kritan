@@ -256,7 +256,8 @@ fn gunga<'a>(ctx: C<'_, 'a, '_>, vn: f64, m: M, k: Tz) -> S<'a> {
     let stl = || bild(ctx, "gungstallning.png");
     let fasten: Vec<S<'a>> = [489., 781., 1035., 1327.].iter().map(|x| svgr!(<rect x={x - 12.} y="169" width="24" height="20" fill="#fffdf5" />)).collect();
     let rorliga: Vec<S<'a>> = ["rep-l", "rep-r", "sits"].iter().zip(g_delar(vn)).map(|(i, m)| svgr!(<g transform={svg(m)}><g clip-path={format!("url(#{i})")}><g filter="url(#smalkant)">{stl()}</g></g></g>)).collect();
-    ram("gungan", m, GQ, k, 1818., 1187., svgr!(<g>
+    // bilden ligger 20 px åt vänster i ramen: ramens filteryta slutar vid x 1800 och klippte annars högra benets vita kant
+    ram("gungan", mul(m, fl(20., 0.)), GQ, k, 1818., 1187., svgr!(<g transform="translate(-20 0)">
         <filter id="smalkant" x="0" y="0" width="1" height="1"><feMorphology in="SourceAlpha" operator="erode" radius="12" result="a" /><feComposite in="SourceGraphic" in2="a" operator="in" /></filter>
         <clipPath id="rep-l"><rect x="459" y="170" width="60" height="631" /></clipPath>
         <clipPath id="rep-r"><rect x="751" y="170" width="60" height="631" /></clipPath>
@@ -282,7 +283,7 @@ pub fn kam(v: Klipp, s: f64) -> [f64; 3] {
         Klipp::Bygger => if s < BYGG[0] { [-110., 545., 1.15] } else if s < BYGG[1] { [118., 640., 1.9] } else { [110., 520., 1.1] },
         Klipp::Ater => match AT.iter().filter(|t| s >= **t).count() { 0 => [-20., 462., 1.1], 1 => [150., 490., 1.42], 2 => [0., 475., 2.2], _ => [60., 510., 1.35] },
         // gungan: helbild, halvnära när den gungar lågt, helbild när det går högt, halvnära när den stannar
-        Klipp::Gungar => match G_KLIPP.iter().filter(|t| s >= **t).count() { 1 => [60., 500., 1.45], 3 => [60., 400., 1.15], _ => [0., 420., 0.92] },
+        Klipp::Gungar => match G_KLIPP.iter().filter(|t| s >= **t).count() { 1 => [200., 460., 1.3], 3 => [-120., 400., 1.15], _ => [0., 420., 0.92] },
         Klipp::Dricker => [60., 560., 1.3],
         // badet har två bilder: hela hoppet, och halvnära när kaninen plaskar, med hela badkaret i bild
         Klipp::Badar => BAD_VY,
@@ -437,7 +438,7 @@ fn flaskan<'a>(ctx: C<'_, 'a, '_>, s: f64, glid: f64, k: Tz) -> S<'a> {
         <path d={format!("{GLAS} {VALLING}")} fill="#B5D8E8" fill-rule="evenodd" style="mix-blend-mode:multiply" />
         <path d={VALLING} fill="#E9B872" opacity="0.5" style="mix-blend-mode:multiply" />
         {if tom > 0. { svgr!(<g><clipPath id="tomt"><path d={format!("M0 380 H496 V{} {ytan}Z", f1(yta + 8.))} /></clipPath>
-            <g clip-path="url(#tomt)"><path d={VALLING} fill="#9CC7DA" stroke="#9CC7DA" stroke-width="14" stroke-linejoin="round" /></g>
+            <g clip-path="url(#tomt)"><path d={VALLING} fill="#9CC7DA" stroke="#9CC7DA" stroke-width="24" stroke-linejoin="round" /></g>
             {if tom < 0.97 { svgr!(<g clip-path="url(#glaset)"><path d={format!("M476 {} {ytan}", f1(yta + 8.))} fill="none" stroke="#C99A62" stroke-width="10" /></g>) } else { Svgr::empty() }}</g>) } else { Svgr::empty() }}
         <path d={GLAS} fill="none" stroke="#5E9DB8" stroke-width="13" stroke-linejoin="round" opacity="0.8" />
         <path d="M84 440 Q92 384 122 344" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity="0.85" />
@@ -762,7 +763,7 @@ fn arkbild<'a>(ctx: C<'_, 'a, '_>, inne: S<'a>, botten: Option<S<'a>>) -> S<'a> 
             <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="4" result="n" />
             <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1" result="m" />
             <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" /><feComposite in="d" in2="m" operator="in" /></filter>
-        <filter id="skugga" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080" color-interpolation-filters="sRGB">
+        <filter id="skugga" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2320" height="1480" color-interpolation-filters="sRGB">
             <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="sk" /><feOffset in="sk" dy="7" result="sk2" />
             <feFlood flood-color="#6b5a45" flood-opacity="0.16" /><feComposite in2="sk2" operator="in" result="skugga" />
             <feMerge><feMergeNode in="skugga" /><feMergeNode in="SourceGraphic" /></feMerge></filter>

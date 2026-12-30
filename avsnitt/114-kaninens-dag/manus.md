@@ -53,6 +53,20 @@ Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consi
 
 **Tillbaka till det gamla:** `INTRO` till 3.3 och `titeln` ur git ger den gamla titeln, `VAGG`-talen står i kommentaren, och `MUSIK` pekar på den gamla filen med `MUSIKVOL` [0.5, 0.5, 0.25].
 
+### Bygget 2026-12-30 (inte sett av Sanna)
+
+Scenfilmen är 6:28,5 (388,5 s) före prenumerera-kortet, 48 s längre än den förra. Kapitlen: 0:00, 0:19, 0:41, 1:09, 1:49, 2:42 (tre: gunga), 3:32 (fem), 4:04 (sex), 5:05 (sju igen), 5:52 (dagsarket). Val som Sanna inte har sett:
+
+- **Gungscenen:** turkos himmel utan tapet, fem gröna grästuvor vid marklinjen, raka klipp mellan helbild (zoom 0,92) och halvnära (1,3 lågt, 1,15 när den stannar, tätare klippte öronen). Kaninen står först framför ramens vänstra ben, går till sitsen och hoppar rakt upp. Den håller sina vanliga armar (bakom kroppen) med tassarna på repen, och fötterna sticker ut framför sitsen. Testerna `gungan` och `gungan_star_aldrig_still` håller det.
+- **Ljudet ute:** fågelkvitter på 0,3 (`FAGELVOL`; filen är tyst, 0,1 hördes inte i mätningen), `gung-knarr` på varje gungning, kaninens fniss efter rad 85 och 87.
+- **Klockan sex:** kaninen gäspar och nickar till, går till pallen med flaskan, dricker, ställer tillbaka den tomma flaskan och går vidare till handfatet i en rörelse utan klipp (`trott`, `vidare` i `film.rs`). Handfatet står redan där och kommer in i bild när kameran följer. Det stora leendet i rad 37 kommer 0,5 s senare så att rad 92 hinner före.
+- **Badet:** efter rad 73 flyger sex stora droppar upp och ut ur bild, sedan säger Malin rad 75 och kaninen fnissar.
+- **Solen:** två orsaker. Bågen var för hög (`BAGE` 480 → 450) och skuggfiltret klippte solen ca 54 px under bildkanten. Testet `solen_ryms` kräver minst 30 px luft klockan 7–18; klockan tolv är det ca 37 px.
+- **Musiken:** 0,65 över titeln, borta 0,4 s före Malins första rad (0:08,5). `MUSIKVOL` och bakgrundsmusiken i resten av filmen är borttagna ur `video.rs`.
+- **Dagsarket och introt:** märket *gungar* (urklippt i en cirkel, bommen och en bit av ramen syns) på plats tre, ljudet där är `gung-knarr`. `marke-dricker.png` är borttagen. `ARK_ORD` är mätt om.
+- **Gungställningens kant:** bilden är 1 818 px bred och den delade ramens filteryta (`v2::ram`) slutar vid x 1 800, så högra benets vita kant klipptes rakt av. I `video::gunga` ligger bilden därför 20 px åt vänster i ramen. Den delade koden är orörd.
+- **Lämnat:** den tomma flaskan på pallen är ljusblå mot den ljusblå väggen i helbilden (den mörkare kanten bär den). Ljudet är mätt men inte lyssnat på av någon.
+
 ## Status
 
 | Grind | Status | Underlag |
@@ -63,7 +77,7 @@ Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consi
 | 4 · Ljud | förslag i kolumnen *Ljud*, allt ur banken. Dinget väljs bland `ding`, `pling` och `godnatt-pling`. Ingen har lyssnat för den här filmen. Natten 2026-12-25: alla ljud är mätta (inte avlyssnade) och fyra tysta filer är utbytta, se `ljud.md`. Bara `borsta` kräver en rad i beskrivningen (CC BY 4.0) | [`ljud.md`](ljud.md) |
 | Rörelserna (före 5) | **riggprov klart 2026-12-24, väntar på Sanna** under *Att granska* (`114-rorelser`): klockbilden med alla fem glidningarna, vaknar, bygger tornet, äter moroten, borstar (112) och somnar, med ljudeffekter, utan röst. **En färg per klockslag** (Sanna 2026-12-24: *"lets add a color to each time"*) | *Rörelserna (riggprov)* nedan |
 | 5 · Animatik | hoppas över, rösten ligger direkt i filmen (2026-12-28) | – |
-| 6 · Scenen | **2026-12-28: renderad med Malins röst och prenumerera-kortet, `film/114-kaninens-dag.mp4`, under Att granska.** Orden på dagsarket är mätta (`ARK_ORD` i `film.rs`). i fframes. Hela filmen som förhandsvisning utan röst, väntar på Sanna. Rösten återstår (se *Scenen* nedan) | `fframes/` |
+| 6 · Scenen | **2026-12-30: byggd om efter feedbacken kl. 9 (gungan klockan tre, vällingen klockan sex, musik bara i introt, solen, flaskan, klossarnas håll), 6:28 före kortet, under Att granska.** Före: 2026-12-28 renderad med Malins röst och prenumerera-kortet, `film/114-kaninens-dag.mp4`. Orden på dagsarket är mätta (`ARK_ORD` i `film.rs`). i fframes. Hela filmen som förhandsvisning utan röst, väntar på Sanna. Rösten återstår (se *Scenen* nedan) | `fframes/` |
 
 ## Kort
 
@@ -78,7 +92,7 @@ Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consi
 | **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, gungar, badar, borstar tänderna, sover. På dagsarket ett i taget stort bredvid klockan, sedan i en rad med klockslaget som siffra över varje |
 | **Kärna** | Klockan visar ett klockslag, kaninen går till nästa sak och gör det som hör dit, och solen går i en båge över klockan. När visaren har gått hela varvet är kaninen tillbaka vid sängen |
 | **Musik** | **bara i introt** sedan feedbacken 2026-12-30 kl. 9 (Landet, 0,65, tonar bort före Malin). Natten före: **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,65 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
-| **Längd** | ca 5:30 före prenumerera-kortet med sju klockslag |
+| **Längd** | 6:28 före prenumerera-kortet med sju klockslag (2026-12-30) |
 
 ## Ändrat från bokversionen
 

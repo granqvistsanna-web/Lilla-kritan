@@ -14,7 +14,11 @@ def spara(im, h, ut):
     if h and h < im.height: im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
     q = eget(*im.size); im = im if q == im.size else im.resize(q, Image.LANCZOS); im.save(M / ut, optimize=True); return im
 def lager(namn, im, h, const): im = spara(im, h, f'polen-{namn}.png'); BILD[const] = (f'polen-{namn}.png', im.width / im.height)
-oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
+def oppna(f): im = Image.open(L / f'{f}.png').convert('RGBA'); return skuggad(im) if f == 'slott' else im
+def skuggad(im):
+    """kullens sida mot oss i skugga, mörkast vid foten (Sanna 30/12: "Shade the hill"), samma räkning som 141:s prov/lagan-2.py. Bakas in här, så att kullen har samma färg i alla bilder"""
+    a = np.asarray(im).astype(float); g = (a[..., 1] > a[..., 0] + 10) & (a[..., 3] > 250); g[:650] = False; g = nd.gaussian_filter(g.astype(float), 3)[..., None]; ner = np.clip((np.arange(a.shape[0]) - 671) / 259, 0, 1)[:, None, None]
+    a[..., :3] *= 1 - g * (1 - (np.array([.84, .9, .88]) * (1 - ner) + np.array([.56, .7, .76]) * ner)); return Image.fromarray(a.astype('uint8'))
 # (lagret, filnamnet, höjden i px, konstanten, höjden på en liten kopia). "trad" i filnamnet = vajar i vinden (paris::liv)
 LAGER = (('husrad', 'husrad', 720, 'RAD', 270), ('kiosk', 'kiosk', 640, 'KIOSK', 0), ('malat-hus', 'malat-hus', 1000, 'HUSET', 400), ('grannhus', 'grannhus', 430, 'GRANNHUS', 0), ('fonster-krans', 'krans', 1100, 'KRANS', 0), ('lucka-v', 'lucka-v', 652, 'LUCKA_V', 0), ('lucka-h', 'lucka-h', 650, 'LUCKA_H', 0),
          ('gras-hogt', 'gras-hogt', 560, 'GRAS_HOGT', 0), ('gras-lagt', 'gras-lagt', 300, 'GRAS_LAGT', 90), ('vallmo-remsa', 'vallmo', 220, 'VALLMO', 0), ('appeltrad', 'appeltrad', 700, 'APPELTRAD', 0), ('buske', 'buske', 260, 'BUSKE', 0),

@@ -10,9 +10,7 @@ cargo build --release 2>&1 | grep -E '^error' -A12 && exit 1 || true
 B=$R/target-rust/release/gissa-bokstaven
 if [ "$1" = bilder ]; then
   $B tid
-  # stegen i A:s runda (kritan ritar, pausen, svaret, tonen, kompisen in, hoppet, vinkningen, ut) och runda 2
-  T=$($B tid | awk '/^a:/{printf "%.2fs,%.2fs,%.2fs,%.2fs,%.2fs,%.2fs,%.2fs,%.2fs,", $5+1.5, $9-2, $9+0.4, $11+0.3, $17+1.0, $21, $23+0.6, $25+1.2}
-                    /^2:/{printf "%.2fs,%.2fs,%.2fs,%.2fs,%.2fs", $6+0.6, $8+3, $10+0.6, $12+0.3, $14+0.3}')
+  T=$($B provtider)
   rm -rf ../prov/bilder; mkdir -p ../prov/bilder
   $B frame "$T" -o ../prov/bilder
   exit

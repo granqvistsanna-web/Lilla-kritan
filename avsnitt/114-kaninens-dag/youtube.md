@@ -48,14 +48,14 @@ Prenumerera gärna på lilla kritan, så hittar ni nya sånger och små berätte
 0:41 Klockan är sju: vakna
 1:09 Klockan är tio: leka
 1:49 Klockan är tolv: äta
-2:42 Klockan är tre: dricka
-3:11 Klockan är fem: bada
-3:41 Klockan är sex: borsta tänderna
-4:17 Klockan är sju igen: sova
-5:04 En gång till! Hela dagen i sju bilder
+2:42 Klockan är tre: gunga
+3:32 Klockan är fem: bada
+4:04 Klockan är sex: välling och borsta tänderna
+5:05 Klockan är sju igen: sova
+5:52 En gång till! Hela dagen i sju bilder
 ```
 
-Tiderna är ur filmen med det nya introt (2026-12-30, 3,7 s längre). Före: 0:15, 0:37, 1:05, 1:46, 2:38, 3:08, 3:37, 4:13, 5:00.
+Tiderna är ur filmen från 2026-12-30 efter feedbacken kl. 9 (gungan klockan tre, vällingen klockan sex, 6:28 före kortet). Före: 2:42, 3:11, 3:41, 4:17, 5:04.
 
 ## Taggar
 
