@@ -1,5 +1,5 @@
 {
- "at": 1798659902,
+ "at": 1798659938,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -157,6 +157,11 @@
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798659564
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798659936
   }
  ]
 }
