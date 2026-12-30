@@ -1,5 +1,5 @@
 {
- "at": 1798656678,
+ "at": 1798656797,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -187,6 +187,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798656672
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-stopp-c",
+   "vad": "render",
+   "koad": 1798656795
   }
  ]
 }
