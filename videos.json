@@ -24917,9 +24917,11 @@
   "duration": 40.5,
   "rendered": "2026-12-27 19:44 (omgjord med filmens rättningar: hela figurer i bild, näbbarna i bladen, leoparden syns när hon sjasar; ljudet är detsamma)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/en/02-en-bla-och-en-rod-fagel-staende-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 080-2 stående: A blue bird and a red bird 🐦 (engelska)",
-  "approved": 1798378447449
+  "approved": 1798378447449,
+  "publish": "2027-02-23 12:00",
+  "youtube": "https://youtube.com/shorts/k6AQutBOKaY"
  },
  "JP-short-080-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-080-2-de-1227-2302.mp4",
