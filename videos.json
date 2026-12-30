@@ -27009,7 +27009,9 @@
   "rendered": "2026-12-30 02:01 (Den slutliga filmen från 29/12, extrakontrollen klar. Språket är kollat av maskin, inte av en tysktalande)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-de.mp4",
   "status": "schemalagd",
-  "name": "107 Mit dem Bus in den Dschungel (tyska)"
+  "name": "107 Mit dem Bus in den Dschungel (tyska)",
+  "publish": "2027-02-24 09:00",
+  "youtube": "https://youtu.be/OXT6foY1Oog"
  },
  "107-pl": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/107-pl-1230-0201.mp4",
