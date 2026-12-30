@@ -1,14 +1,6 @@
 {
- "at": 1798633347,
+ "at": 1798633609,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798625647,
-   "start": 1798625647,
-   "slut": 1798625967,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798633345,
-   "start": 1798633345
+   "start": 1798633345,
+   "slut": 1798633608,
+   "kod": 0
   }
  ]
 }
