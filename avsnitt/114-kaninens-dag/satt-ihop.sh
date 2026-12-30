@@ -4,7 +4,9 @@
 # Scenfilmen (med Malin och effekterna) + prenumerera-kortet → film/114-kaninens-dag.mp4. Mönstret är 103:s film/satt-ihop.sh, utan bokens musik.
 # Outrot är prenumerera-kortet (Sanna 2026-12-22, produktion/youtube/intro-outro-kort-status.md): inget intro, inget bilderboksoutro (kaninen sover).
 # Scenen slutar på det vita papperet och kortet öppnar ur svart, därför tonas de sista 0,5 s till svart (längden ändras inte).
-# Mastras i två pass till −14 LUFS / −1,5 dBTP, AAC 192k. En befintlig utfil flyttas till aldre/ bredvid den.
+# Mastras till ca −14 LUFS med en rak höjning och en begränsare, AAC 192k. En befintlig utfil flyttas till aldre/ bredvid den.
+# Inte loudnorm i två pass längre (2026-12-30): filmens omfång är 18 LU, då går loudnorm över till sitt dynamiska läge och lyfter allt som är
+# tyst. Den låga musiken pumpades upp överallt där Malin inte pratar, och introt blev starkare än rösten.
 set -e
 HAR=$(cd "$(dirname "$0")" && pwd)
 SCEN=${1:-$HAR/film/114-kaninens-dag-scen.mp4}; UT=${2:-$HAR/film/114-kaninens-dag.mp4}
@@ -20,10 +22,12 @@ ffmpeg -loglevel error -y -i "$SCEN" -i "$PREN/prenumerera-effekter.wav" -filter
   -map "[a]" -c:a pcm_s24le "$T/mix.wav"
 M=$(ffmpeg -hide_banner -i "$T/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/,/^\}/')
 v() { echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
+# höjningen: så långt är mixen från −13,5 LUFS (begränsaren tar ca en halv LU på topparna)
+G=$(awk "BEGIN{print -13.5-($(v input_i))}")
 
 V="scale=1920:1080:out_range=tv,fps=30,format=yuv420p,setsar=1"
 ffmpeg -loglevel error -y -i "$SCEN" -i "$PREN/prenumerera.mp4" -i "$T/mix.wav" -filter_complex \
-  "[0:v]$V,fade=t=out:st=$TON:d=0.5[s];[1:v]$V[p];[s][p]concat=n=2:v=1:a=0[v];[2:a]loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(v input_i):measured_TP=$(v input_tp):measured_LRA=$(v input_lra):measured_thresh=$(v input_thresh):offset=$(v target_offset):linear=true,volume=1.9dB,aresample=48000,alimiter=limit=0.76:attack=5:release=50:level=false[a]" \
+  "[0:v]$V,fade=t=out:st=$TON:d=0.5[s];[1:v]$V[p];[s][p]concat=n=2:v=1:a=0[v];[2:a]volume=${G}dB,aresample=48000,alimiter=limit=0.76:attack=5:release=50:level=false[a]" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -color_range tv -c:a aac -b:a 192k -movflags +faststart "$T/ut.mp4"
 
 mkdir -p "$(dirname "$UT")"

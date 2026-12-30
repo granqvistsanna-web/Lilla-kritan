@@ -1,0 +1,83 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "ben",
+  "nabb",
+  "huvud",
+  "kropp",
+  "vinge"
+ ],
+ "kopplad": {
+  "nabb": "huvud"
+ },
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/stork-ben-bort.png",
+   "vridpunkt": [
+    551.2,
+    498.0
+   ]
+  },
+  "ben": {
+   "fil": "cut/stork-ben.png",
+   "vridpunkt": [
+    626.8,
+    512.0
+   ]
+  },
+  "nabb": {
+   "fil": "cut/stork-nabb.png",
+   "vridpunkt": [
+    335.6,
+    177.4
+   ]
+  },
+  "huvud": {
+   "fil": "cut/stork-huvud.png",
+   "vridpunkt": [
+    428.0,
+    416.8
+   ]
+  },
+  "kropp": {
+   "fil": "cut/stork-kropp.png",
+   "vridpunkt": [
+    596.0,
+    414.0
+   ]
+  },
+  "vinge": {
+   "fil": "cut/stork-vinge.png",
+   "vridpunkt": [
+    516.2,
+    365.0
+   ]
+  }
+ },
+ "oga": [
+  [
+   385,
+   120,
+   15
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   428,
+   166,
+   19
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

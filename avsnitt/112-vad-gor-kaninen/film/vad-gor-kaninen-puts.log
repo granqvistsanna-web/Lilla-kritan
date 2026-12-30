@@ -1,20 +1,20 @@
-plats 1: ../../../target-rust/release/ord112 render --scale 0.5 -o ../film/vad-gor-kaninen-puts.mp4
+plats 2: ../../../target-rust/release/ord112 render --scale 0.5 -o ../film/vad-gor-kaninen-puts-2.mp4
 rendering 7445 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 745/7445 (10%) 58.8s
-frames 1489/7445 (20%) 100.6s
-frames 2234/7445 (30%) 125.8s
-frames 2978/7445 (40%) 140.9s
-frames 3723/7445 (50%) 157.4s
-frames 4467/7445 (60%) 180.5s
-frames 5212/7445 (70%) 199.4s
-frames 5956/7445 (80%) 219.1s
-frames 6701/7445 (90%) 237.9s
-frames 7445/7445 (100%) 261.0s
+frames 745/7445 (10%) 33.0s
+frames 1489/7445 (20%) 61.0s
+frames 2234/7445 (30%) 88.3s
+frames 2978/7445 (40%) 112.2s
+frames 3723/7445 (50%) 135.1s
+frames 4467/7445 (60%) 160.1s
+frames 5212/7445 (70%) 186.5s
+frames 5956/7445 (80%) 213.1s
+frames 6701/7445 (90%) 241.6s
+frames 7445/7445 (100%) 258.8s
 encoding audio
-wrote ../film/vad-gor-kaninen-puts.mp4 in 267.3s
+wrote ../film/vad-gor-kaninen-puts-2.mp4 in 265.3s
 warning: Image "greta-arm-l-klapp.png" was requested by render_frame but is not in the media provider
 warning: Image "greta-arm-r-klapp.png" was requested by render_frame but is not in the media provider
 warning: Image "kanel-arm-l-klapp.png" was requested by render_frame but is not in the media provider
 warning: Image "kanel-arm-r-klapp.png" was requested by render_frame but is not in the media provider
-../film/vad-gor-kaninen-puts.mp4 frames 0..7445 (0.00s..248.17s) 960x540 in 267.3s
+../film/vad-gor-kaninen-puts-2.mp4 frames 0..7445 (0.00s..248.17s) 960x540 in 265.3s

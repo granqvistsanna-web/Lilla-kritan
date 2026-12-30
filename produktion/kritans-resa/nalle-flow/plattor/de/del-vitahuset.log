@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1032 frames
+frames 104/1032 (10%) 2.4s
+frames 207/1032 (20%) 3.8s
+frames 310/1032 (30%) 5.2s
+frames 413/1032 (40%) 6.4s
+frames 516/1032 (50%) 7.7s
+frames 620/1032 (60%) 12.5s
+frames 723/1032 (70%) 14.1s
+frames 826/1032 (80%) 15.8s
+frames 929/1032 (90%) 19.4s
+frames 1032/1032 (100%) 22.3s
+wrote film/de/del-vitahuset.mp4 in 27.4s
+film/de/del-vitahuset.mp4 frames 0..1032 (0.00s..34.40s) 1920x1080 in 27.4s

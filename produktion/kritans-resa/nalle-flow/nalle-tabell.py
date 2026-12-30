@@ -19,7 +19,7 @@ def ansiktet(q,i,namn,m):
     return [bl,glad,ga,fo,styrka,*(bryn[:4] if bryn is not None else (0,)*4),tk,tv,egen,kx,ky,kb,float(q['R']),*(v for p,b in [*og,*ki] for v in (*p,b)),gr,
             float(q['mun'][i]) if 'mun' in q else 1.,q['yaw'][i],*q['n'][i],q['nb'][i],q['nr'][i],namn=='kakao']
 def en(kn,t,w):
-    namn,kt=kn; g=L.laget(d,namn,kt,t)
+    namn,kt=kn; kt+=2e-5*bool(TID); g=L.laget(d,namn,kt,t)      # tid-filerna har fem decimaler: utan påslaget blev var tredje ruta samma som den förra i hoppet (1,25 × 24 = en klippruta per bildruta)
     if g is None: return None
     i,k,M,sk,vrid,c,pad,lyft,m=g; kid=klipp.setdefault(namn,len(klipp)); q=L.sparat(namn)
     return ' '.join(['nalle',str(kid),str(i)]+[f'{float(v):.6g}' if abs(v)<1e-3 else f'{float(v):.5f}' for v in [w,k,*M,sk,vrid,*c,pad,lyft,m is not None,*(ansiktet(q,i,namn,m) if m is not None else [])]])

@@ -8,10 +8,10 @@ Skriven 30/12 2026 på Sannas ord: *"planera lite översättningar till kritans 
 |---|---|---|---|
 | 104 Savannen | schemalagd | klar | klar |
 | 106 Nordpolen | schemalagd | klar | klar |
-| 107 Djungeln | schemalagd | klar, kortet visar en äldre version | klar, kortet visar en äldre version |
-| **108 Bondgården** | live | saknas | saknas |
-| **128 Berlin** | klar | saknas | saknas |
-| **130 Washington** | klar | saknas | saknas |
+| 107 Djungeln | schemalagd | klar | klar |
+| **108 Bondgården** | live | klar 30/12 | klar 30/12 |
+| **128 Berlin** | klar | klar 30/12 | klar 30/12 |
+| **130 Washington** | klar | klar 30/12 | klar 30/12 |
 | 110, 120, 122, 123, 124, 126, 127, 129, 131, 132, 134–137 | väntar på Sannas ja | vänta | vänta |
 
 Bara godkända svenska filmer översätts. De 14 som väntar kommer med i en senare omgång när de fått ja.

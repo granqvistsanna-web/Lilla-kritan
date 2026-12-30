@@ -1,0 +1,17 @@
+rendering 523 frames
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 53/523 (10%) 4.2s
+frames 105/523 (20%) 4.7s
+frames 157/523 (30%) 5.2s
+frames 210/523 (40%) 5.9s
+frames 262/523 (50%) 6.8s
+frames 314/523 (60%) 8.5s
+frames 367/523 (70%) 9.9s
+frames 419/523 (80%) 11.4s
+frames 471/523 (90%) 12.8s
+frames 523/523 (100%) 14.2s
+wrote film/pl/del-vagen-in-berlin.mp4 in 21.7s
+film/pl/del-vagen-in-berlin.mp4 frames 0..523 (0.00s..17.43s) 1920x1080 in 21.7s

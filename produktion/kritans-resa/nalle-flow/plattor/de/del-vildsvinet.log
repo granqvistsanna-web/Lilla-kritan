@@ -1,0 +1,19 @@
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+rendering 1000 frames
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+frames 100/1000 (10%) 5.9s
+frames 200/1000 (20%) 7.7s
+frames 300/1000 (30%) 10.0s
+frames 400/1000 (40%) 12.4s
+frames 500/1000 (50%) 18.0s
+frames 600/1000 (60%) 20.6s
+frames 700/1000 (70%) 23.0s
+frames 800/1000 (80%) 26.3s
+frames 900/1000 (90%) 29.9s
+frames 1000/1000 (100%) 32.3s
+wrote film/de/del-vildsvinet.mp4 in 40.9s
+film/de/del-vildsvinet.mp4 frames 0..1000 (0.00s..33.33s) 1920x1080 in 40.9s

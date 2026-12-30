@@ -1,0 +1,14 @@
+rendering 2976 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 298/2976 (10%) 9.7s
+frames 596/2976 (20%) 17.8s
+frames 893/2976 (30%) 27.2s
+frames 1191/2976 (40%) 35.9s
+frames 1488/2976 (50%) 46.2s
+frames 1786/2976 (60%) 56.2s
+frames 2084/2976 (70%) 70.2s
+frames 2381/2976 (80%) 83.5s
+frames 2679/2976 (90%) 96.0s
+frames 2976/2976 (100%) 107.4s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/pl/del-gard-fika.mp4 in 112.1s
+/Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/film/pl/del-gard-fika.mp4 frames 0..2976 (0.00s..99.20s) 1920x1080 in 112.1s

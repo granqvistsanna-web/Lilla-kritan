@@ -6,7 +6,7 @@ Sanna 2026-12-30: *"plan kritans resa to poland"*, och sedan *"Ja, skriv manuset
 
 ## LÄGE 2026-12-30 (för en ny session)
 
-Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken godkänd av Sanna 30/12** (*"Draken är godkänd"*), på tre stillbilder av lågan (`prov/lagan-tre-rutor.jpg`), innan filmprovet var färdigrenderat. Röken är ändrad efter det: ett litet vitt moln framför nosen. Inga andra bilder är gjorda och scenerna är inte byggda. Rösten är inspelad 30/12 (Sanna: *"spela in Malins röst"*). Omtagningar kräver ett nytt ja.
+Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken godkänd av Sanna 30/12** (*"Draken är godkänd"*), på tre stillbilder av lågan (`prov/lagan-tre-rutor.jpg`), innan filmprovet var färdigrenderat. Röken är ändrad efter det: ett litet vitt moln framför nosen. **Alla bilder godkända av Sanna 30/12** (*"Bilderna är godkända"*): provbilder av varje plats i `prov/platser.jpg` (`prov/platser.py`, hopsatta för hand, inte filmens scener). Scenerna är inte byggda. Rösten är inspelad 30/12 (Sanna: *"spela in Malins röst"*). Omtagningar kräver ett nytt ja.
 
 **Mina val, godkända med manuset:**
 - **Draken är snäll och av metall** (42), och det sägs före elden, så att barnet vet att den inte är på riktigt.
@@ -22,9 +22,9 @@ Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken god
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-30 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | draken klar och godkänd 30/12 (`lager/drake.png`, lågan i `prov/lagan.py`), resten inte börjat | |
+| 2 · Lager, djur och saker | draken godkänd 30/12 (`lager/drake.png`, lågan i `prov/lagan.py`). Resten gjort och godkänt 30/12 | `prov/platser.jpg`, `lager/klipp.py`, `lager/prompter.py`, `dockor/bygg.py`, `dockor/stork/prov.jpg`, `dockor/visent/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inte inspelad, kräver Sannas ja | `rost-*.txt` |
+| 4 · Röst | inspelad 30/12 och delad i 61 filer, inte avlyssnad av Sanna | `assets/ljud/roster/bussen-till-polen/`, `prov/rost-att-lyssna-pa.m4a` (06, 07, 19, 26, 27, 30, 41, 42, 44, 45, 51–55) |
 | 5 · Ljud | inte börjat | |
 | 6 · Förhandsvisning | inte börjat | |
 
@@ -220,7 +220,7 @@ Kollade 2026-12-30. *Läst* = sidan är läst, *träff* = bara sökträffen.
 1. ~~Sannas ja till manuset.~~ Klart 30/12.
 2. ~~Draken först.~~ Godkänd 30/12. Lågan i `prov/lagan.py` skrivs om till scenens kod.
 3. ~~**Röst:** kräver Sannas ja till krediterna.~~ Inspelad 30/12 på Sannas ord. Omtagningar kräver ett nytt ja.
-4. **Bilder:** Dockor: storken och visenten i profil. Lager: husraden, kiosken med kafémannen, äng med vallmo, det målade huset med lösa luckor, granskog, flod med kaj, slottet på kullen, draken (lågan och röken i kod). Fikasaker: pierogi på fat, papperstuppen i lager, boet på stolpen.
+4. ~~**Bilder.**~~ Godkända 30/12. Till bygget: husraden går skarvad i två djup, `polen.jpg` och `flod.jpg` speglas i skarven. Väggen runt fönsterkransen är `#f9f5ea`. Luckorna får inte täcka kransen när de är öppna: ställ dem utanför den. Papperstuppen: `tupp-bas` först, sedan `tupp-bit-01` till `-12`. Storkens underdel av näbben (`nabb`) ligger gömd och vrids 0 till 13 grader när den klapprar, aldrig åt andra hållet. Kafémannen är `130`:s `lager/kafeman.png`. Tåget är `lager/tag.png`.
 5. **Ljud:** prova `albatross-klapper-1` till storken. `fnys-1` till `-9` provas till visenten. Pusten och trägnisslet: sök i effekterna först, sedan på Openverse.
 6. **Bygget:** efter 138–140.
 

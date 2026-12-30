@@ -31,7 +31,7 @@ Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consi
 | **Skuggor på golvet** | En mjuk skugga under kaninen och under varje sak som står på golvet (sängen, klossarna, bordet, pallen, badkaret, handfatet). Kaninens skugga krymper och ljusnar i hoppen och är borta på pallen, i sängen och i badet. `golvskugga`, `under`, `figskugga` |
 | **Siffran tänds** | Fem krit-gnistor far ut från plattan när siffran tänds (0,8 s), två in mot mitten och tre ut på den röda ramen, ingen över grannsiffrorna. Också på dagsarket |
 | **Solen** | Strålarna snurrar sakta (7 grader i sekunden) vid den stora klockan |
-| **Musiken** | **Landet** (`assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang-360.m4a`), en av de långa melodierna från 29/12: akustisk gitarr, cello och filtpiano, 76 slag/min. Sex minuter, så den börjar aldrig om i filmen (tagningen är 3:58 och går ett varv till). Nivån är 0,2 under Malin (ca 20 dB under rösten, 6 dB lägre än `gissa-glad-plockig` låg), 0,4 i introt där ingen pratar och 0,1 från kvällen (rad 38). `MUSIK` och `MUSIKVOL` i `video.rs` |
+| **Musiken** | **Landet** (`assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang-360.m4a`), en av de långa melodierna från 29/12: akustisk gitarr, cello och filtpiano, 76 slag/min. Sex minuter, så den börjar aldrig om i filmen (tagningen är 3:58 och går ett varv till). Nivån är 0,2 under Malin (ca 20 dB under rösten, 6 dB lägre än `gissa-glad-plockig` låg), 0,65 i introt där ingen pratar (ca 8 dB under rösten) och 0,1 från kvällen (rad 38). `MUSIK` och `MUSIKVOL` i `video.rs`. **Ljudnivån i `satt-ihop.sh` är ändrad:** en rak höjning till ca −14 LUFS med en begränsare i stället för loudnorm i två pass. Filmens omfång är 18 LU, och då lyfte loudnorm allt som var tyst, så att musiken pumpades upp mellan replikerna och introt blev starkare än rösten. Mätt i den färdiga filmen: rösten −15,8 dB, musiken i luckorna −34 dB, introt −24 dB, kvällen −39 dB |
 
 **Inte gjort, med flit:** inga moln eller stjärnor på väggen (Sanna tog bort solen och månen ur hörnet och dagsarket 25/12), ingen ny röstrad i introt och ingen ny musik gjord.
 
@@ -61,7 +61,7 @@ Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consi
 | **Kritans teckningar** | **klockan** (den saknas på papperet) och **moroten** (tallriken är tom) |
 | **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, dricker, badar, borstar tänderna, sover. På dagsarket ett i taget stort bredvid klockan, sedan i en rad med klockslaget som siffra över varje |
 | **Kärna** | Klockan visar ett klockslag, kaninen går till nästa sak och gör det som hör dit, och solen går i en båge över klockan. När visaren har gått hela varvet är kaninen tillbaka vid sängen |
-| **Musik** | sedan 2026-12-30 **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,4 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
+| **Musik** | sedan 2026-12-30 **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,65 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
 | **Längd** | ca 5:30 före prenumerera-kortet med sju klockslag |
 
 ## Ändrat från bokversionen

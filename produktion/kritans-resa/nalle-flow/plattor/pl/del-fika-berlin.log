@@ -1,0 +1,19 @@
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+rendering 2584 frames
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+frames 259/2584 (10%) 11.0s
+frames 517/2584 (20%) 20.3s
+frames 776/2584 (30%) 28.6s
+frames 1034/2584 (40%) 37.1s
+frames 1292/2584 (50%) 46.3s
+frames 1551/2584 (60%) 54.5s
+frames 1809/2584 (70%) 61.5s
+frames 2068/2584 (80%) 68.9s
+frames 2326/2584 (90%) 76.4s
+frames 2584/2584 (100%) 85.0s
+wrote film/pl/del-fika-berlin.mp4 in 95.0s
+film/pl/del-fika-berlin.mp4 frames 0..2584 (0.00s..86.13s) 1920x1080 in 95.0s

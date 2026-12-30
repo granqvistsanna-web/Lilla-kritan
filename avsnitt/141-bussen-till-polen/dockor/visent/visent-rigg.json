@@ -1,0 +1,89 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "svans",
+  "ben-bak-bort",
+  "ben-fram-bort",
+  "ben-bak",
+  "ben-fram",
+  "kropp",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "svans": {
+   "fil": "cut/visent-svans.png",
+   "vridpunkt": [
+    927.5,
+    362.0
+   ]
+  },
+  "ben-bak-bort": {
+   "fil": "cut/visent-ben-bak-bort.png",
+   "vridpunkt": [
+    699.5,
+    546.5
+   ]
+  },
+  "ben-fram-bort": {
+   "fil": "cut/visent-ben-fram-bort.png",
+   "vridpunkt": [
+    342.5,
+    600.5
+   ]
+  },
+  "ben-bak": {
+   "fil": "cut/visent-ben-bak.png",
+   "vridpunkt": [
+    797.0,
+    561.5
+   ]
+  },
+  "ben-fram": {
+   "fil": "cut/visent-ben-fram.png",
+   "vridpunkt": [
+    432.5,
+    615.5
+   ]
+  },
+  "kropp": {
+   "fil": "cut/visent-kropp.png",
+   "vridpunkt": [
+    591.5,
+    440.0
+   ]
+  },
+  "huvud": {
+   "fil": "cut/visent-huvud.png",
+   "vridpunkt": [
+    294.5,
+    435.5
+   ]
+  }
+ },
+ "oga": [
+  [
+   190,
+   432,
+   13
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   234,
+   498,
+   16
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

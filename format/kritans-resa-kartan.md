@@ -28,17 +28,17 @@ Resorna har inga flaggor (regeln i `kritans-resa.md` och i planen för städer o
 - Gissa flaggan ligger först i mellanrummet, medan resan är färsk. Land 4 får ingen, för mixen slutar med resans kort.
 - Mellanrummet har fortfarande två eller tre spel utöver kartan (mixregeln från 25/12), ett enda musikspår (`gissa-glad-plockig`) och kritövergång bara mellan resa och mellanrum.
 
-## Kartan, ca 20 s
+## Kartan, ca 22 s
 
 Bilden är introts världskarta som platt papper (`produktion/kritans-resa/nalle-flow/intro/media/varldskarta.jpg`), samma karta som ligger på klotet. Därför känner barnet igen den när bussen kör.
 
 | Steg | Tid | Bild | Malin |
 |---|---|---|---|
-| 1. Hela kartan | 0–3 s | Hela världskartan. Länderna vi redan har varit i har sin flagga kvar som ett litet klistermärke | *"Titta, kartan!"* |
-| 2. Kritan ritar landet | 3–8 s | Kritan flyger in och ritar landets kontur med gul krita i ett drag. Landet fylls svagt gult inifrån | efter att konturen är klar: *"Här ligger Indien."* |
-| 3. Närmare | 8–10 s | Rakt klipp till ett närmare utsnitt, så att landet är minst en sjättedel av bildens höjd. Ett reaktionsslag, landet gör ett litet pop | tyst |
-| 4. Flaggan | 10–17 s | Flaggan poppar upp som ett klistermärke bredvid landet, stor (ca 40 % av bildens höjd). Fälten lyser till ett i taget när färgen sägs | *"Indiens flagga! Orange … vit … och grön."* |
-| 5. Iväg | 17–20 s | Flaggan krymper och sätter sig på landet. Klipp tillbaka till hela kartan, kritövergång till bussintrot | *"Nu åker vi till Indien!"* |
+| 1. Hela kartan | 0–3 s | Hela världskartan. Länderna vi redan har varit i har sin flagga kvar som ett litet klistermärke. Kritan flyger in och stannar över landet | *"Titta, kartan!"* |
+| 2. Närmare | 3 s | Rakt klipp till ett närmare utsnitt, där landet är ca 45 % av bildens höjd. Kritan står kvar på samma punkt på kartan | tyst |
+| 3. Kritan ritar landet | 3–7 s | Kritan ritar landets kontur med gul krita i ett drag och flyger ut. Landet fylls svagt gult inifrån och lyser till | när landet är fyllt: *"Här ligger Indien."* |
+| 4. Flaggan | 9–17 s | Ett reaktionsslag, sedan poppar flaggan upp som ett klistermärke bredvid landet, stor (ca 40 % av bildens höjd). En gul kritkontur runt fältet vars färg sägs | *"Indiens flagga! Orange … vit … och grön."* |
+| 5. Iväg | 17–22 s | Flaggan krymper och sätter sig på landet. Klipp tillbaka till hela kartan, kritövergång till bussintrot | *"Nu åker vi till Indien!"* |
 
 - **Färgerna sägs en i taget**, med 0,6 s mellan, och fältet lyser när ordet sägs (bilden på orden). Högst tre färgord per flagga.
 - **Gul krita** är resans färg för att peka ut något (samma som den gula kritkonturen på ordet i stoppen).
@@ -115,9 +115,9 @@ Ungefär 250 tecken per land, alltså runt 1 000 för hela mixen. Fråga före k
 
 ## Bygge
 
-- Byggs i fframes som resten av resan, i en egen mapp under mixen (`produktion/youtube/mix/lander-mix/karta/`), ett klipp per land och inslag.
-- Flaggorna i en fil med mått och färger per land, så att Kartan och Gissa flaggan ritar samma flagga.
-- Prova först **ett** land (Indien: tre tydliga fält och lätt att hitta på kartan) i båda inslagen och visa Sanna, innan de andra tre görs.
+- Byggs i fframes: [`produktion/youtube/mix/lander-mix/karta/`](../produktion/youtube/mix/lander-mix/karta/README.md), ett klipp per land och inslag (`bash bygg.sh <land>`).
+- Flaggornas mått och färger står per land i `land()` i `src/lib.rs`, så att Kartan och Gissa flaggan ritar samma flagga. Landets kontur på kartan räknas av `prep.py`.
+- **Provet med Indien är byggt 2026-12-30** (`film/prov-indien.mp4`) och väntar på Sanna. De andra tre länderna görs efter hennes ja.
 
 ## Frågor till Sanna
 

@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 993 frames
+frames 100/993 (10%) 4.0s
+frames 199/993 (20%) 5.4s
+frames 298/993 (30%) 7.0s
+frames 398/993 (40%) 9.7s
+frames 497/993 (50%) 12.2s
+frames 596/993 (60%) 14.6s
+frames 696/993 (70%) 16.4s
+frames 795/993 (80%) 18.5s
+frames 894/993 (90%) 20.4s
+frames 993/993 (100%) 22.1s
+wrote film/pl/del-tvattbjornen.mp4 in 25.8s
+film/pl/del-tvattbjornen.mp4 frames 0..993 (0.00s..33.10s) 1920x1080 in 25.8s

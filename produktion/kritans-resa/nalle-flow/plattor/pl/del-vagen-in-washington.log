@@ -1,0 +1,14 @@
+rendering 539 frames
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 54/539 (10%) 9.3s
+frames 108/539 (20%) 15.4s
+frames 162/539 (30%) 20.6s
+frames 216/539 (40%) 25.8s
+frames 270/539 (50%) 32.0s
+frames 324/539 (60%) 37.0s
+frames 378/539 (70%) 43.4s
+frames 432/539 (80%) 48.3s
+frames 486/539 (90%) 53.8s
+frames 539/539 (100%) 59.8s
+wrote film/pl/del-vagen-in-washington.mp4 in 61.8s
+film/pl/del-vagen-in-washington.mp4 frames 0..539 (0.00s..17.97s) 1920x1080 in 61.8s

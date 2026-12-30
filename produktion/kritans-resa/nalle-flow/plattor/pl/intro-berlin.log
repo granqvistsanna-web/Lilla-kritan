@@ -1,0 +1,14 @@
+rendering 300 frames
+frames 30/300 (10%) 0.4s
+frames 60/300 (20%) 0.5s
+frames 90/300 (30%) 0.7s
+frames 120/300 (40%) 1.0s
+frames 150/300 (50%) 1.1s
+frames 180/300 (60%) 1.3s
+frames 210/300 (70%) 1.5s
+frames 240/300 (80%) 1.7s
+frames 270/300 (90%) 2.0s
+frames 300/300 (100%) 2.3s
+encoding audio
+wrote film/pl/del-intro-berlin.mp4 in 11.3s
+film/pl/del-intro-berlin.mp4 frames 0..300 (0.00s..10.00s) 1920x1080 in 11.3s

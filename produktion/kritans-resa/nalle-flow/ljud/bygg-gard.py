@@ -47,7 +47,7 @@ SPR=os.environ.get('EN'); EN=json.load(open('plattor/%s/karta-%s.json'%(SPR,dict
 if EN: KS,KE=zip(*EN['P']); fram=lambda t:np.interp(t,KS,KE); till=lambda t:np.interp(t,KE,KS); ro=ro[:-1]+f'-{SPR}/'; KORT=f'kort/kort-resa-{SPR}.mp4'
 lang=lambda a,l:fram(a+l)-fram(a) if EN else l                      # en längd i svensk tid från a
 HEJ=(ef+'brum-gullig/brum-gullig-1.m4a','-6,4') if SPR=='en' else (ef+'nalle-glad/nalle-glad-2.m4a','-11,5'); OJ={'nalle-oj/nalle-oj-5':('nalle-ah/nalle-ah-1',.8)} if SPR in ('en','de') else {}
-if SPR: OJ|={'nalle-hejda/nalle-hejda-1':('nalle-glad/nalle-glad-2',-7.3),'nalle-mums/nalle-mums-1':('nalle-nojd/nalle-nojd-1',.4),'nalle-tack/nalle-tack-1':('nalle-glad/nalle-glad-1',-11.9)}      # svenska ord (hej då, mums, tack i 107) blir ordlösa på andra språk, lika starka
+if SPR: OJ|={'nalle-hejda/nalle-hejda-1':('nalle-glad/nalle-glad-2',-7.3),'nalle-hejda/nalle-hejda-2':('nalle-glad/nalle-glad-1',-5.),'nalle-hejda/nalle-hejda-3':('nalle-glad/nalle-glad-2',-6.5),'nalle-hej/nalle-hej-1':('nalle-glad/nalle-glad-1',-6.),'nalle-mums/nalle-mums-1':('nalle-nojd/nalle-nojd-1',.4),'nalle-tack/nalle-tack-1':('nalle-glad/nalle-glad-1',-11.9)}      # svenska ord (hej då, mums, tack i 107) blir ordlösa på andra språk, lika starka
 # HEJ och OJ: nallens "hej" och "oj" på språket (som i bygg-ljud.py), lika starka i röst A
 db=lambda x:10**(x/20); tid=lambda s:int(s.split(':')[0])*60+float(s.split(':')[1]); tal=lambda s:float(s.replace('−','-').replace(',','.'))
 def las(f,a=0,d=None):

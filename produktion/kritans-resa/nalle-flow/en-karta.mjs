@@ -39,7 +39,8 @@ const klippen = n => { const k = readFileSync(`plattor/${KAM[n]}.txt`, 'utf8').t
 const delar = G.map(([n, t0, r], i) => { const e0 = Math.round(fram(gr[i]) * FPS), e1 = Math.round(fram(gr[i + 1]) * FPS);
   if (KAM[n]) { const C = klippen(n), hopp = t => { const c = C.find(c => t > c - 1 / FPS + 1e-4 && t < c); return c == null ? t : Math.round(c * FPS) / FPS; }; 
     // en ruta precis på klippet läggs 1 ms efter, annars kan nallen klippa en ruta före bakgrunden (107, sengångaren 18,80 s). Inte 104 och 106, som är färdiga
-    const efter = t => R?.namn && C.some(c => Math.abs(t - c) < 1e-3) ? t + .001 : t; console.log(n, 'klipp', C.map(c => c.toFixed(2)).join(' '));
+    // vägen in: samma sak där åkningen in i bussen slutar (3,6 s före delens slut). Annars saknas nallen i en ruta (128 tyska, 23,5 s)
+    const G2 = n === R?.vagen ? [...C, r / FPS - 3.6] : C, efter = t => R?.namn && G2.some(c => Math.abs(t - c) < 2e-3) ? t + .002 : t; console.log(n, 'klipp', C.map(c => c.toFixed(2)).join(' '));
     writeFileSync(`plattor/${SPR}/tid-${n}.txt`, Array.from({ length: e1 - e0 }, (_, j) => efter(hopp(Math.max(0, Math.min(till((e0 + j) / FPS) - t0, (r - 1) / FPS)))).toFixed(5)).join('\n') + '\n'); }
   return { n, sv: [t0, r], en: [e0 / FPS, e1 - e0] }; });
 writeFileSync(`plattor/${SPR}/karta${R?.karta ?? ''}.json`, JSON.stringify({ P, delar, rutor: Math.round(P.at(-1)[1] * FPS), malin: malin.map(m => m.n) }));

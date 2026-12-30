@@ -1,0 +1,197 @@
+{
+ "bakgrund": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/1-bakgrund.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel, smooth simple shapes with no outlines, two or three close tones per shape, subtle paper grain, completely matte. Draw only an empty background plate for a toddler picture book, seen straight from the side: a wide, open, flat countryside in early summer on a mild, bright day. The upper half is sky: a smooth soft gradient from clear blue at the top to very pale warm creamy white near the horizon, with nothing in it. Under it one long, low, perfectly level soft band of distant forest in muted blue green, all the same height. Then one narrow level band of pale golden rye field. The lower part is one open, flat, smooth meadow in warm fresh green in almost one single tone, a little lighter far away. All bands are perfectly level all the way from the left edge to the right edge. Nothing distinctive near the left and right edges, so that the picture can be mirrored and repeated side by side. No houses, no road, no water, no single trees, no bushes, no flowers, no stones, no clouds, no sun, no birds. Bright, clean, calm and friendly. No animals, no people, no text. Fills the whole picture edge to edge."
+ },
+ "husrad": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/2-husrad.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw one single long connected row of eight narrow old town houses standing wall to wall with no gaps, seen exactly straight from the front, on one perfectly straight level ground line, all completely inside the picture. Each house has a tall decorative gable in a different simple shape: stepped, softly curved, pointed, bell shaped. The walls are clearly different warm colours next to each other: golden ochre, dusty rose pink, soft light green, warm terracotta, pale butter yellow, rose pink, ochre, light green. Three or four floors, almost the same height, simple tall cream white window frames with calm blue grey glass, one simple rounded wooden door each, and steep small terracotta roofs behind the gables. The colours are strong and clearly darker than the sky. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no shops, no lamps, no plants, no cars, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "kiosk": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/2-husrad.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw one single object for layering in a toddler picture book, very large, completely inside the picture, seen exactly straight from the front, standing on one straight ground line: one small friendly wooden food kiosk, a little wider than it is tall, with walls of broad vertical boards in calm cornflower blue, a simple low pointed roof of warm brown wood, and one short awning in broad stripes of cream white and golden ochre. In the middle one single very big, wide, tall open serving window, completely EMPTY, more than two thirds as wide as the kiosk and half as tall, showing only a plain calm dark warm brown room, and under it one thick, wide, level pale wooden counter, completely empty. Below the counter three big simple painted red flowers with green leaves on the blue boards. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no food, no plates, no lamps, no menu, no plants, no wheels, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "ang": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/7-trad.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw a sheet with exactly five separate things for layering in a toddler picture book, well apart, not touching, all completely inside the picture, all with flat bottoms, seen straight from the side. 1) top left, very large and wide: one tall, dense, wide clump of high meadow grass, about twice as wide as it is tall, about thirty broad simple upright blades in three close fresh greens, with seven big simple round red poppies on stalks among the blades. 2) top right: one smaller low clump of the same grass with three big red poppies. 3) bottom left, very wide and low: one long low strip of short green grass, about seven times as wide as it is tall, with about ten simple round red poppies. 4) bottom middle: one round apple tree with a short sturdy brown trunk, a wide round crown of a few big green leaf masses and about eight simple red apples. 5) bottom right: one low rounded green bush. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no insects, no birds, no stones, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "malat-hus": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/2-husrad.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light blue background. Draw a sheet with exactly two separate old village cottages for layering in a toddler picture book, side by side, well apart, not touching, both completely inside the picture, seen exactly straight from the front, flat straight bottoms on the same ground line. 1) left, very large, about twice as wide as it is tall: one low cottage with smooth clean warm white walls and one big, thick, softly rounded roof of golden brown straw thatch. To the left one big square window with a cornflower blue frame and a plain calm pale curtain, in the middle one simple blue wooden door, and to the right one wide plain white wall. On the white walls there are few, very big, bold, simple hand painted folk flowers: one enormous round red flower with blue centre and big green leaves on the wall to the right, two medium flowers in blue and red between the door and the window, and one low painted garland of simple red and blue flowers under the roof. 2) right, smaller: one simple similar white cottage with thatched roof, one blue door, one window and three big painted flowers in red and blue. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no chimney smoke, no fence, no plants on the ground, no small ornaments, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "fonster": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/3-fonster.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light green background. Draw a sheet with exactly three separate things for layering in a toddler picture book, side by side, well apart, not touching, all completely inside the picture, seen exactly straight from the front. 1) left, very large: one big square piece of smooth warm white cottage wall with one large square window exactly in the middle, about half as wide as the wall. The window has a thick cornflower blue wooden frame, four big panes and two simple plain cream curtains drawn a little to the sides, calm pale yellow inside. All around the window, on the white wall, one wide wreath of very big, bold, simple hand painted folk flowers in clear red, blue and yellow with big green leaves, close to each other, well clear of the frame. 2) top right: one single tall plain cornflower blue wooden window shutter, exactly half as wide as it is tall, made of three broad boards with one simple painted red flower in the middle. 3) bottom right: exactly the same shutter, mirrored. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no hinges, no plants, no roof, no door, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "granskog": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/7-trad.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw a sheet with exactly six separate things for layering in a toddler picture book, well apart, not touching, all completely inside the picture, all with flat bottoms, seen straight from the side. 1) left, almost as tall as the picture: one very tall, slim old spruce tree with a short brown trunk and five broad, soft, drooping layers of branches in three close deep greens. 2) next to it, a little shorter and wider: one more tall spruce in the same greens. 3) top right, wide: one dense row of about nine distant spruces standing close together as one single connected mass in muted blue green, all almost the same height. 4) middle right: one single small, chubby, bushy young spruce, as wide as it is tall, in fresh lighter green, with branches all the way to the ground. 5) bottom right: one more small bushy young spruce with a slightly different shape. 6) bottom middle: one low tuft of forest grass with three simple fern leaves. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no snow, no cones, no decorations, no star, no mushrooms, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "flod": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/9-flod.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel, smooth simple shapes with no outlines, two or three close tones per shape, subtle paper grain, completely matte. Draw only an empty background plate for a toddler picture book, seen straight from the side: a wide, calm river in an old town on a mild, bright early summer day. The upper three fifths is sky: a smooth soft gradient from clear blue at the top to very pale warm creamy white near the horizon, with nothing in it. Under it one long, low, perfectly level grassy river bank in soft fresh green with a pale stone edge. Then one wide, perfectly level band of calm blue green river water, about one sixth of the picture, with only three long, thin, soft, level lighter lines. In front, along the bottom, one wide, flat, level quay of pale warm sandstone in almost one single tone, with one straight, slightly darker edge toward the water. All bands are perfectly level all the way from the left edge to the right edge. Nothing distinctive near the left and right edges, so that the picture can be mirrored and repeated side by side. No houses, no castle, no bridge, no boats, no trees, no lamps, no railing, no clouds, no sun, no birds. Bright, clean, calm and friendly. No animals, no people, no text. Fills the whole picture edge to edge."
+ },
+ "slott": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/8-klocktorn.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw a sheet with exactly two separate things for layering in a toddler picture book, well apart, not touching, both completely inside the picture, seen exactly straight from the front. 1) top, very large: one friendly old royal castle standing on top of one wide, low, softly rounded green grassy hill with a flat straight bottom, castle and hill as one single connected object, about twice as wide as it is tall. The castle has long smooth walls in warm brick red and cream sandstone, one low rounded arched gate, a few big simple windows, and exactly three towers of different height: one tall square brick tower with a green copper onion shaped roof, one round tower with a pointed terracotta roof, and one wide lower tower with a small golden dome. Around the foot of the castle one simple low pale stone wall. 2) bottom, very wide: one low, thick, old stone wall, about five times as wide as it is tall, of big, simple, softly rounded pale grey limestone blocks in three close tones, with a straight level top edge and straight vertical ends. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no dragon, no crosses, no clock, no path, no trees, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "pierogi": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/15-fisk-pommes.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw a sheet with exactly three separate things for a toddler picture book, well apart, not touching, all completely inside the picture. 1) very large, to the left: one wide, low, cream white plate with a row of simple blue dots around its rim, seen from the front a little from above, and on it exactly five big, plump, soft, half-moon shaped filled dumplings with a wide crimped, pleated edge, creamy pale dough with a few soft golden brown fried patches, lying close together, each one large and easy to see. The dumpling in front is cut in half and shows a soft pale yellow mashed potato filling. 2) top right: one single whole dumpling alone, the same kind, with the flat side down and the crimped edge in a round arch on top. 3) bottom right: one half of a dumpling, seen from the cut side, with the potato filling. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no sauce, no herbs, no fork, no cup, no table, no steam, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "papperstupp": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/15-fisk-pommes.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light yellow background. Draw a sheet with exactly two separate things, side by side, well apart, not touching, both completely inside the picture, both the same size and exactly the same outer shape. A traditional folk art rooster made of layered cut paper, seen exactly from the side, facing left, proud and friendly, with one big rounded body, a big comb with three round points, a short pointed beak, a round wattle, two short simple legs, and a high tail of six very big, broad, curved feathers like a fountain. 1) left: only the plain base silhouette of the rooster cut out of one single dark navy blue paper, completely flat, with no details at all inside. 2) right: the same dark navy rooster with separate, clearly spaced, flat paper pieces glued on top, so that the navy paper shows as a clear border between all pieces: red comb and wattle, yellow beak and legs, one big scalloped collar in orange, one big round green and pink flower on the body, one simple turquoise wing, and each of the six tail feathers with one long inner piece in its own colour: red, orange, yellow, green, blue, pink. One small round white dot as the eye. Large simple shapes, few details, no tiny patterns, no white rims, no drop shadows, no ground, no other animals, no people, no letters, no text."
+ },
+ "bo": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/7-trad.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw a sheet with exactly two separate things for layering in a toddler picture book, side by side, well apart, not touching, both completely inside the picture, seen exactly straight from the side. 1) left, as tall as the picture: one straight, sturdy, round wooden pole in warm grey brown with a flat bottom, and on top of it one enormous, wide, deep, round bird nest made of many big, simple, crossing brown twigs and sticks in three close brown tones, with some golden straw, about four times as wide as the pole is thick and much bigger than you expect, completely EMPTY. Pole and nest are one single connected object. 2) right, large: only the front half of the same nest alone, one wide low bowl shape of big crossing twigs with an uneven upper edge. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no eggs, no birds, no feathers, no wires, no leaves, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ },
+ "stork": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/dockor/pelikan/original/forlaga-b.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, friendly toddler picture book white stork, seen exactly from the side, facing left, standing calmly on two legs. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One plump, smooth, rounded egg-shaped body in warm creamy white. One big, simple, rounded wing, creamy white at the front and with four broad, soft, rounded black feather tips along the back half. A very short rounded white tail. One rather long, softly curved creamy white neck with a small soft tuft on the chest and a round white head. One very long, straight, pointed but softly rounded beak in clear warm red, pointing left and a little down. Two very long, straight, simple legs in clear warm red with three soft rounded toes; the far leg is a little darker and behind. The face is blank: no eyes, no mouth line, no smile, no cheeks. Flat colors with soft wax crayon texture, thin slightly darker warm grey crayon outline, very little shading, no single small feathers. No ground, no nest, no grass. Plain medium blue background, nothing else in the picture."
+ },
+ "visent": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/dockor/korp/original/forlaga-b.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing style, the thin white sticker rims and the simple big rounded shapes. Draw a different animal: a very cute, chubby, friendly toddler picture book European bison, seen exactly from the side, facing left, standing calmly on four legs. Made like a paper sticker puppet: every part is its own sticker with a thin white sticker rim, and the parts overlap. One very big, heavy, rounded body with a high soft hump over the shoulders, sloping gently down to the back, in warm chestnut brown. A big shaggy darker brown mane over the shoulders, chest and forehead made of a few very big, soft, rounded tufts. One big, broad, low-held rounded head in profile with a soft dark brown beard, a paler beige brown muzzle, one small rounded ear and two short, thick, pale grey horns curving up with soft round tips. Four short, sturdy, simple brown legs with soft rounded dark hooves; the two far legs are a little darker and behind. A thin short tail with a dark tuft. The face is blank: no eyes, no mouth line, no smile, no cheeks. Friendly, soft and round, not scary. Flat colors with soft wax crayon texture, thin slightly darker crayon outline, very little shading, no small details. No ground. Plain light green background, nothing else in the picture."
+ },
+ "tag": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/134-bussen-till-london/lager/original/5-rod-buss.jpeg"
+  ],
+  "prompt": "Use the reference only for the drawing technique: soft wax crayon and oil pastel shapes with NO outlines, flat colours with two or three close tones per shape, subtle paper grain, completely matte like dry chalk, no shine, no glossy highlights. Plain flat light pink background. Draw one single wide object for layering in a toddler picture book, completely inside the picture: one small, friendly, simple passenger train seen exactly straight from the side, driving to the right, one softly rounded locomotive and three equally big carriages close together, in calm teal blue with one broad cream white band along the whole train, a row of big simple rounded square windows with pale light blue glass, plain dark grey round wheels on one straight level line. Large simple shapes, few details, like a big paper cut-out. NO outlines, no dark contour lines, no white rims, no rails, no wires, no smoke, no driver, no logo, no flags, no signs, no ground, no sky, no shadow, no animals, no people, no faces, no letters, no numbers, no text."
+ }
+}

@@ -1,0 +1,17 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 2566 frames
+frames 257/2566 (10%) 6.8s
+frames 514/2566 (20%) 12.1s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 770/2566 (30%) 15.7s
+frames 1027/2566 (40%) 20.0s
+frames 1283/2566 (50%) 25.4s
+frames 1540/2566 (60%) 32.1s
+frames 1797/2566 (70%) 37.4s
+frames 2053/2566 (80%) 42.9s
+frames 2310/2566 (90%) 47.6s
+frames 2566/2566 (100%) 52.5s
+wrote film/de/del-fika-washington.mp4 in 56.3s
+film/de/del-fika-washington.mp4 frames 0..2566 (0.00s..85.53s) 1920x1080 in 56.3s

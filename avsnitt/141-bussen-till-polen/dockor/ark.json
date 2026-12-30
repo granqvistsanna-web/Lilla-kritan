@@ -1,0 +1,28 @@
+{
+ "stork": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/141-bussen-till-polen/dockor/stork/original/forlaga-b.jpeg"
+  ],
+  "prompt": "Character parts sheet for the same cute cartoon white stork puppet as the reference, exactly the same crayon style, warm creamy white, black and clear warm red colors and line: soft wax crayon texture, flat colors, thin darker warm grey crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain medium blue background, parts spaced well apart and not touching. Exactly five parts. 1) top right, very large: the body alone from the side, one plump smooth egg shape in creamy white with the very short rounded white tail at the right, complete and closed and evenly rounded all the way around also where the wing, the neck and the legs cover it in the reference, NO wing, NO neck, NO head, NO legs. 2) top left, large: the round creamy white head together with the whole long softly curved neck with the small soft tuft on the chest, and only the long, straight, slim, pointed upper half of the red beak pointing left and a little down, all in one single piece, the neck ending at the bottom in a plain wide rounded closed end for attaching, NO lower beak, NO eye, NO mouth line, NO cheeks. 3) middle left: the lower half of the beak alone, one long, straight, slim, pointed red piece exactly as long as the upper beak, with a rounded end at the right for attaching. 4) bottom middle: the one big simple rounded wing, creamy white at the front with broad soft rounded black feather tips along the back, pointing right, complete. 5) far right, from the top to the bottom of the picture: one very long, very slim, perfectly straight, upright, clear warm red leg, much longer than in the reference, almost as tall as the whole picture, with a small rounded creamy white thigh at the top for attaching, one small knee bump in the middle and a simple foot with three soft rounded toes pointing left. Only one leg. No text, no numbers, no other objects."
+ },
+ "visent": {
+  "type": "image",
+  "model": "Nano Banana 2.1",
+  "aspect_ratio": "16:9",
+  "variants": 2,
+  "max_credits": 0,
+  "retries": 1,
+  "download_quality": "upscaled",
+  "reference_images": [
+   "/Users/sannagranqvist/Documents/Lilla-kritan/avsnitt/141-bussen-till-polen/dockor/visent/original/forlaga-b.jpeg"
+  ],
+  "prompt": "Character parts sheet for the same cute cartoon European bison puppet as the reference, exactly the same crayon style, warm chestnut brown, dark brown, beige and pale grey colors and line: soft wax crayon texture, flat colors, thin darker crayon outline. Each part is a separate sticker with a thin white sticker rim, on a plain light green background, parts spaced well apart and not touching. Exactly five parts. 1) top right, very large: the body alone from the side, one big heavy rounded shape with the high soft hump over the shoulders at the left, sloping gently down to the back at the right, with the big shaggy darker brown mane of a few big soft tufts covering the shoulders and the chest at the left, body and mane in one single piece, complete and closed and evenly rounded along the belly also where the legs cover it in the reference, NO head, NO legs, NO tail. 2) top left, large: the big broad rounded head alone in strict side profile, facing exactly left like a coin, NOT turned towards the viewer: only one single short thick pale grey horn curving up with a soft round tip, only one small rounded ear behind it, the shaggy dark brown forehead tuft, the soft dark brown beard under the chin and a rounded pale beige muzzle at the far left with one small simple nostril, the back of the head completely round and closed for attaching, NO eye, NO mouth line, NO smile, NO cheeks. 3) bottom left: one straight upright sturdy brown front leg with a wide rounded shaggy top for attaching and a soft rounded dark hoof. 4) bottom middle: one upright sturdy brown hind leg with a big wide rounded thigh at the top for attaching and the same dark hoof pointing left. 5) bottom right: the thin short tail alone hanging straight down, with a dark tuft at the end. Only two legs. No text, no numbers, no other objects."
+ }
+}

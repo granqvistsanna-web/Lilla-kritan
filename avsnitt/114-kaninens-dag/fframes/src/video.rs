@@ -611,7 +611,7 @@ fn filmljud() -> Vec<(f64, String, f64, Option<f64>)> {
 /// filtpiano, 76 slag/min), i sex minuter så att den aldrig börjar om i filmen. Före: `gissa-ljudet/glad/gissa-glad-plockig.m4a` på 0,5 och 0,25.
 pub(crate) const MUSIK: &str = "assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang-360.m4a";
 /// musikens nivå: i introt (ingen pratar), under Malin (ca 20 dB under rösten, 6 dB lägre än förr) och på kvällen (halverad)
-const MUSIKVOL: [f64; 3] = [0.4, 0.2, 0.1];
+const MUSIKVOL: [f64; 3] = [0.65, 0.2, 0.1];
 
 #[derive(PartialEq)] enum Lage { Film, Prov, Marke }
 /// musik: (biten, var i filen den börjar)

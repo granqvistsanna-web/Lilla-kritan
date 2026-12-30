@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1319 frames
+frames 132/1319 (10%) 4.1s
+frames 264/1319 (20%) 5.5s
+frames 396/1319 (30%) 7.9s
+frames 528/1319 (40%) 9.9s
+frames 660/1319 (50%) 12.2s
+frames 792/1319 (60%) 14.0s
+frames 924/1319 (70%) 17.7s
+frames 1056/1319 (80%) 19.5s
+frames 1188/1319 (90%) 22.4s
+frames 1319/1319 (100%) 25.1s
+wrote film/pl/del-washingtontornet.mp4 in 29.2s
+film/pl/del-washingtontornet.mp4 frames 0..1319 (0.00s..43.97s) 1920x1080 in 29.2s

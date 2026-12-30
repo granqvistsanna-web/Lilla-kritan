@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1134 frames
+frames 114/1134 (10%) 8.6s
+frames 227/1134 (20%) 13.3s
+frames 341/1134 (30%) 17.0s
+frames 454/1134 (40%) 23.1s
+frames 567/1134 (50%) 29.2s
+frames 681/1134 (60%) 33.2s
+frames 794/1134 (70%) 39.8s
+frames 908/1134 (80%) 44.9s
+frames 1021/1134 (90%) 49.1s
+frames 1134/1134 (100%) 53.4s
+wrote film/de/del-gasen.mp4 in 70.4s
+film/de/del-gasen.mp4 frames 0..1134 (0.00s..37.80s) 1920x1080 in 70.4s

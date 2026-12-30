@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 2584 frames
+frames 259/2584 (10%) 4.4s
+frames 517/2584 (20%) 8.7s
+frames 776/2584 (30%) 12.2s
+frames 1034/2584 (40%) 16.4s
+frames 1292/2584 (50%) 21.2s
+frames 1551/2584 (60%) 25.5s
+frames 1809/2584 (70%) 28.7s
+frames 2068/2584 (80%) 32.8s
+frames 2326/2584 (90%) 36.9s
+frames 2584/2584 (100%) 41.2s
+wrote film/pl/del-fika-washington.mp4 in 44.1s
+film/pl/del-fika-washington.mp4 frames 0..2584 (0.00s..86.13s) 1920x1080 in 44.1s

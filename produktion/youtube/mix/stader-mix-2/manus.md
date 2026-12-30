@@ -1,6 +1,6 @@
 # Städer 2: manus till de tio nya spelen
 
-**Status:** utkast av Claude 2026-12-30. Sakerna är valda av Sanna 30/12 (*"Ta dina förslag"*). Manuset, bilderna och inspelningen väntar på hennes ja. Planen för mixen står i [`resa-mixar-plan.md`](../resa-mixar-plan.md), receptet i [Städer 1](../stader-mix/manus.md).
+**Status:** utkast av Claude 2026-12-30. Sakerna är valda av Sanna 30/12 (*"Ta dina förslag"*). Bilderna är gjorda 30/12 på hennes ord (*"Gör bilderna"*). Manuset, bilderna och inspelningen väntar på hennes ja. Planen för mixen står i [`resa-mixar-plan.md`](../resa-mixar-plan.md), receptet i [Städer 1](../stader-mix/manus.md).
 
 Malin, ElevenLabs v4. Öppningarna (*"Ett nytt pussel!"* med flera), *"Hmm … vad blir det?"* och jublet finns redan.
 
@@ -48,9 +48,15 @@ När svaret är sagt blir teckningen levande. Malin säger sin rad när det har 
 - **Tekannan visslar inte.** En vissling blir lätt gäll, så den bara ryker. Vill Sanna ha visslingen görs den låg och mjuk.
 - **Inga nya ljud eller ny musik behövs** om förslagen ovan duger. Alla sju filerna finns i `assets/ljud/effekter/` och `assets/ljud/musik/`.
 
-## Bilder som behövs
+## Bilderna
 
-Nio nya bilder ur Flow (Nano Banana 2.1), en per sak, i samma stil som Städer 1 och med samma stilreferens (`assets/rekvisita/ryggsack/cut/ryggsack.png`). Brevlådan finns redan från 29/12 (`assets/rekvisita/stader-mix/cut/brevlada.png`). De nya läggs i `assets/rekvisita/stader-mix-2/`. Kylskåpet behöver också en bild med öppen dörr, och brödrosten brödet för sig.
+Gjorda 2026-12-30 i Flow (Nano Banana 2.1, 0 krediter), två varianter per sak, med ryggsäcken som stilreferens och samma promptslut som Städer 1. Variant 1 är vald för alla nio. Väntar på Sannas ja.
+
+- Original: `assets/rekvisita/stader-mix-2/original/`, utklippta med kant: `cut/`, alla tio på ett ark: [`oversikt.jpg`](../../../../assets/rekvisita/stader-mix-2/oversikt.jpg).
+- Brevlådan är reservbilden från 29/12 (`assets/rekvisita/stader-mix/cut/brevlada.png`).
+- Klipps ut med `MAPP=../stader-mix-2 python3 bygg.py` i `assets/rekvisita/stader-mix/`.
+- De andra varianterna ligger kvar i `~/flow-mcp-out/stader-mix-2/` (`scene-NN-v2.jpeg`).
+- **Kvar att göra när teckningarna byggs:** kylskåpet med öppen dörr (mjölkflaskan och äpplet på hyllan) och speldosan med öppet lock. Brödskivorna klipps ur brödrostens bild.
 
 ## Repliker att spela in
 

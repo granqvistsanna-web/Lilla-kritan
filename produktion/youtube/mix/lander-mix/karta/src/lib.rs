@@ -30,12 +30,12 @@ const VID: [f32; 3] = [1080. / 2048., -120., 0.];
 const LAND_H: f32 = 470.; // landets höjd i det närmare utsnittet
 const LAND_MITT: (f32, f32) = (620., 560.); // och dess mitt
 const FLAGGA_K: (f32, f32, f32) = (1370., 500., 400.); // den stora flaggan bredvid landet: mitt x, y och höjd
-const FLAGGA_LITEN: (f32, f32) = (120., 74.); // flaggans höjd på landet: närmare utsnittet, hela kartan
+const FLAGGA_LITEN: (f32, f32) = (120., 86.); // flaggans höjd på landet: närmare utsnittet, hela kartan
 
 // ---------- Gissa flaggan ----------
-const FLAGGA_G: (f32, f32, f32) = (960., 410., 460.);
-const KLICK: ([f32; 3], f32, f32) = ([700., 960., 1220.], 880., 58.); // färgklickarnas x, y och radie
-const VANTA: (f32, f32) = (1560., 330.); // kritan väntar till höger om flaggan
+const FLAGGA_G: (f32, f32, f32) = (960., 440., 460.);
+const KLICK: ([f32; 3], f32, f32) = ([660., 960., 1260.], 900., 78.); // färgklickarnas x, y och radie
+const VANTA: (f32, f32) = (1560., 360.); // kritan väntar till höger om flaggan
 
 fn clamp(x: f32) -> f32 { x.clamp(0., 1.) }
 fn lerp(a: f32, b: f32, k: f32) -> f32 { a + (b - a) * k }
@@ -256,7 +256,7 @@ impl Klipp {
             sp.fx("skrrrrt-lang", t.rit.0, Some(t.rit.1 - t.rit.0), 1.2);
             // kritan fyller de färgade fälten utom det som fattas (de vita tonar fram), sedan hjulet
             let (mut a, mut var) = (t.rit.1, linjer[0].punkt(1.));
-            let mut steg = |a: &mut f32, var: &mut (f32, f32), l: Linje, sek: f32, jmn: bool, farg: &str, linjer: &mut Vec<Linje>, bana: &mut Vec<(f32, f32, Steg)>, farger: &mut Vec<(f32, String)>, sp: &mut Spar| {
+            let steg = |a: &mut f32, var: &mut (f32, f32), l: Linje, sek: f32, jmn: bool, farg: &str, linjer: &mut Vec<Linje>, bana: &mut Vec<(f32, f32, Steg)>, farger: &mut Vec<(f32, String)>, sp: &mut Spar| {
                 bana.push((*a, *a + 0.3, Steg::Glid(*var, l.punkt(0.), 20.)));
                 farger.push((*a + 0.15, farg.to_string()));
                 bana.push((*a + 0.3, *a + 0.3 + sek, Steg::Rita(linjer.len(), jmn, SKARM)));
@@ -365,7 +365,7 @@ impl Klipp {
         let falt: Vec<Svgr<'a>> = self.land.falt.iter().map(|f| fframes::svgr!(<rect x={f.r[0]} y={f.r[1]} width={f.r[2]} height={f.r[3] + 0.1} fill={f.farg} />)).collect();
         let ring = self.land.hjul.map_or(Svgr::empty(), |(x, y, r, farg)| fframes::svgr!(<circle cx={x} cy={y} r={r - 0.7} fill="none" stroke={farg} stroke-width="1.4" />));
         let gul = self.markerat(t).map_or(Svgr::empty(), |(i, s)| { let r = self.land.falt[i].r;
-            fframes::svgr!(<g filter="url(#vax)"><rect x={r[0] + 1.2} y={r[1] + 1.2} width={r[2] - 2.4} height={r[3] - 2.4} rx="2" fill="none" stroke={GUL} stroke-width="2.6" opacity={s} /></g>) });
+            fframes::svgr!(<rect x={r[0] + 1.5} y={r[1] + 1.5} width={r[2] - 3.} height={r[3] - 3.} rx="2" fill="none" stroke={GUL} stroke-width="3" opacity={s} />) });
         fframes::svgr!(<g>
             <rect x={1.2 / k} y={5. / k} width={b} height="100" rx={kant} fill="rgba(70,45,20,0.28)" filter="url(#skugga)" />
             <rect x={-kant} y={-kant} width={b + 2. * kant} height={100. + 2. * kant} rx={kant * 1.3} fill="#fff" />
@@ -384,14 +384,14 @@ impl Klipp {
         let h = FLAGGA_K.2 * fjader(t - tt.fl) * (1. + 0.03 * self.markerat(t).map_or(0., |m| m.1));
         (lerp(FLAGGA_K.0, p.0, u), lerp(FLAGGA_K.1, p.1, u) - 60. * (PI * u).sin(), lerp(h, FLAGGA_LITEN.0, u))
     }
-    fn bild_karta<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f32) -> (Svgr<'a>, f32) {
+    fn bild_karta<'a>(&'a self, ctx: &FFramesContext<'a, '_>, t: f32) -> (Svgr<'a>, f32) {
         let tt = &self.t;
         let c = if t >= tt.klipp && t < tt.klipp2 { self.nara } else { VID };
         let kam = format!("translate({:.2} {:.2}) scale({:.5})", c[1], c[2], c[0]);
         let karta = ctx.get_image(&lank(KARTA)).map_or(Svgr::empty(), |im| fframes::svgr!(<image href={im.href()} width="4096" height="2048" transform={kam.clone()} />));
         let (ritat, fyllt) = (in_ut(del(tt.rit, t)), in_ut(del(tt.fyll, t)));
         let linje = if ritat > 0. { fframes::svgr!(<g filter="url(#boil)"><g filter="url(#vax)"><g transform={kam.clone()}>
-            <path d={self.linjer[0].fram_till(ritat)} fill="none" stroke={GUL} stroke-width={12. / c[0]} stroke-linecap="round" stroke-linejoin="round" /></g></g></g>) } else { Svgr::empty() };
+            <path d={self.linjer[0].fram_till(ritat)} fill="none" stroke={GUL} stroke-width={16. / c[0]} stroke-linecap="round" stroke-linejoin="round" /></g></g></g>) } else { Svgr::empty() };
         let (fx, fy, fh) = self.flagga_lage(t);
         let flagga = if t >= tt.fl && fh > 1. { fframes::svgr!(<g filter="url(#boil)"><g transform={format!("translate({:.2} {:.2}) scale({:.5})", fx - self.land.b * fh / 200., fy - fh / 2., fh / 100.)}>{self.dekal(fh, t)}</g></g>) } else { Svgr::empty() };
         (fframes::svgr!(<g>
@@ -434,9 +434,9 @@ impl Klipp {
             // det tomma fältet: streckad ram som andas svagt i gisspausen
             let r = px(self.land.falt[self.land.fattas].r);
             let streck = del((tt.streck, tt.streck + 0.3), t) * (1. - del((tt.fyll.0, tt.fyll.0 + 0.3), t)) * (0.8 + 0.2 * (t * 2.4).sin());
-            fframes::svgr!(<g opacity={1. - b}>
+            fframes::svgr!(<g>
                 {vita}{forst}{fyllt(self.land.fattas, self.linjer.len() - 1, tt.fyll)}{hjul}
-                <rect x={r[0] + 16.} y={r[1] + 16.} width={r[2] - 32.} height={r[3] - 32.} rx="10" fill="none" stroke="#B5A791" stroke-width="5" stroke-dasharray="20 14" stroke-linecap="round" opacity={streck} />
+                <rect x={r[0] + 16.} y={r[1] + 16.} width={r[2] - 32.} height={r[3] - 32.} rx="10" fill="none" stroke="#A39379" stroke-width="6" stroke-dasharray="20 14" stroke-linecap="round" opacity={streck} />
                 <g filter="url(#vax)"><path d={self.linjer[0].fram_till(in_ut(del(tt.rit, t)))} fill="none" stroke={LINJE} stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g>
             </g>)
         } else { Svgr::empty() };
