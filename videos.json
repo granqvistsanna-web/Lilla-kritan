@@ -27452,5 +27452,12 @@
   "file": "avsnitt/133-vad-gor-raven/film/avsnitt-133.mp4",
   "status": "granska",
   "name": "133 Vad gör räven?"
+ },
+ "141": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/141-1230-1324.mp4",
+  "duration": 307.8,
+  "rendered": "2026-12-30 13:24 (Förhandsvisning med Malins röst, 5:08 (halv upplösning). Titta gärna på draken (3:50–4:07, två lågor), fönsterluckorna (1:18) och tåget efter huset (1:29). Bussen står stilla ca 4 s vid 0:12 medan Malin berättar var Polen ligger, som i London.)",
+  "file": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
+  "status": "granska"
  }
 }
