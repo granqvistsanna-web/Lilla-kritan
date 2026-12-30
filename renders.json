@@ -1,5 +1,5 @@
 {
- "at": 1798620955,
+ "at": 1798621235,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -7,14 +7,6 @@
    "koad": 1798619877,
    "start": 1798619877,
    "slut": 1798620454,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/stader/brodrost",
-   "vad": "render",
-   "koad": 1798620177,
-   "start": 1798620268,
-   "slut": 1798620317,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798620782,
-   "start": 1798620948
+   "start": 1798620948,
+   "slut": 1798621234,
+   "kod": 0
   },
   {
    "text": "bygg-sprak.sh",
