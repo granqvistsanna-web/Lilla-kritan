@@ -1,22 +1,6 @@
 {
- "at": 1798635023,
+ "at": 1798635258,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798626013,
-   "start": 1798626013,
-   "slut": 1798626034,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798626034,
-   "start": 1798626034,
-   "slut": 1798626195,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,13 +109,17 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798634683,
-   "start": 1798634683
+   "start": 1798634683,
+   "slut": 1798635257,
+   "kod": 2
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798635020,
-   "start": 1798635021
+   "start": 1798635021,
+   "slut": 1798635257,
+   "kod": 137
   }
  ]
 }
