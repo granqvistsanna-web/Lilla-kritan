@@ -28,7 +28,7 @@
 
 26-vad-fattas-har  [curious] Vad fattas här?
 27-vad-ar-det-som-brummar  [curious] Vad är det som brummar?
-28-en-gravskopa  [happy] En grävskopa!
+28-en-gul-gravskopa  [happy] En gul grävskopa!
 29-oj-gravskopan-tog-kepsen  [surprised] Oj! Grävskopan tog kepsen!
 30-gravskopa-borjar-pa-ghe  [warm] Grävskopa börjar på Ghé.
 31-gravskopan-ligger-i-vaskan  [warm] Grävskopan ligger i väskan.

@@ -1,5 +1,15 @@
 # Läget för ABC väska F
 
+## Sannas feedback 30/12, rättad (börja här)
+
+**Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
+
+- **0:15, mössan:** `plagg_under: false`, så att mössan och banden ligger framför kinderna.
+- **1:16, flytvästen:** ny bild ur Flow, älgen med västen på (`bilder.md`, 8). Västen är urklippt till `vast-pa.png` i riggens ruta (`skript/vast.py`), och `vasten()` lägger den rakt på kroppen. Den gäller `2x`, `g5`, `g6`, `g7` och `h2`. Saken som ligger i väskan är den gamla bilden.
+- **1:45, båten:** inga ben syns i båten. Benen över flottens kant (`g6`, `g7`, `h2`) är spretade som på ankan i A.
+
+---
+
 ## Börja här (28/12, kl. 00.50)
 
 **Rösten 28/12:** Sanna 28/12: *"Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"*. Sex tagningar (62 repliker, 1797 tecken) ligger sist i `alla.py`, en gång var, omtagningar kräver ett nytt ja. Tagningarna hamnar i `produktion/ljud-original/roster/alfabet/abc-vaska-f/`. Nästa steg: dela, kontrollera och lägga rösten i filmen. Inget jobb är schemalagt för det.

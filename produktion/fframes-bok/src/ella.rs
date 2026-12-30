@@ -98,6 +98,8 @@ const SOV_ANSIKTE: f64 = 34.;
 const SOV_TYNGD: [f64; 2] = [0.04, 0.1];
 const SOV_GOLV: f64 = 909.;
 const SOV_ARM: [f64; 3] = [112., 34., -80.];
+/// kroppens kant med den vita kanten, mätt i ella-body-tom.png: utanför den ritas hela armen ovanpå saken (sak_lager 3)
+const KROPPSKANT: &str = "M510 224 L480 227 L445 236 L384 264 L359 279 L341 293 L327 307 L312 326 L277 386 L264 413 L252 445 L244 481 L240 509 L237 611 L239 629 L244 648 L254 676 L265 698 L279 720 L307 752 L332 773 L381 800 L422 815 L475 825 L525 827 L577 820 L597 815 L633 802 L657 790 L681 775 L716 745 L739 716 L751 696 L766 663 L776 625 L777 590 L773 516 L764 468 L739 376 L729 355 L718 338 L702 318 L677 293 L654 275 L634 263 L589 241 L559 229Z";
 /// RORELSE.lagga.kropp: kroppens ellips [cx, cy, rx, ry]
 const LAGGA: [f64; 4] = [511., 525., 268., 300.];
 
@@ -384,6 +386,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
         arm_m[i] = mul(flytt((m.0 - hand.0) * k, (m.1 - hand.1) * k), arm_m[i]);
     } } }
     let (mut sak_bak, mut sak_fram) = (Svgr::empty(), Svgr::empty());
+    let mut hel_arm = [0.; 2];   // sak_lager 3: hela armen ovanpå saken, ut ur kroppens kant, så att den aldrig går igenom den (ABC väska F, G, H)
     if let Some(t) = tal {
         let i = if b.hall[1] + p.rack[1] > b.hall[0] + p.rack[0] { 1 } else { 0 };
         let (k, gr, [fx, fy, fv]) = (kl(0., 1., b.hall[i]), kl(0., 1., p.sak_grepp), p.sak_fri);
@@ -408,7 +411,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
             arm_op[i][0] = 1.; arm_op[i][2] = tona;
             if k > 0.5 { op = (1., tona); }
         }
-        if t.hand_over && op.1 > 0. && arm_op[i][0] > 0. { arm_op[i][2] = (k + rk).min(1.); }
+        if t.hand_over && op.1 > 0. && arm_op[i][0] > 0. { if p.sak_lager > 2.5 { hel_arm[i] = (k + rk).min(1.); } else { arm_op[i][2] = (k + rk).min(1.); } }
         sak_bak = sak_svg(ctx, "bak", t, m, p.sak_bett, op.0);
         sak_fram = sak_svg(ctx, "fram", t, m, p.sak_bett, op.1);
     }
@@ -428,6 +431,13 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
         if !pa { return fframes::svgr!(<g opacity={arm_op[i][j]}>{led(ctx, namn, arm_m[i], RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])}</g>); }
         // rita_med: saken kan ha skjutit armen (arm_tr)
         fframes::svgr!(<g opacity={arm_op[i][j]} transform={arm_tr[i].clone()}>{led(ctx, namn, EN, RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])}</g>)
+    };
+
+    let over_saken = |i: usize| -> Svgr<'a> {
+        if hel_arm[i] == 0. { return Svgr::empty(); }
+        fframes::svgr!(<g><mask id="ella-utanfor" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000">
+            <rect x="-1000" y="-1000" width="3000" height="3000" fill="#fff" /><path d={KROPPSKANT} transform={ms(kropp)} fill="#000" /></mask>
+            <g mask="url(#ella-utanfor)" opacity={hel_arm[i]}>{led(ctx, ["arm-l", "arm-r"][i], arm_m[i], RIGG_ARM[i], 54. * sg(i), &[(handled[i], HANDLED)])}</g></g>)
     };
 
     // ögonen: öppet öga (kläms ihop) eller båge, bytet är hårt vid 0,5
@@ -495,7 +505,7 @@ fn inre<'a>(ctx: &FFramesContext<'a, '_>, f: &Ansikte, p: &Pose, sak: Sak, med: 
     let gnistor = if pa { v2::gnistor(b.gnista, (RIGG_ARM[0].0 + RIGG_ARM[1].0) / 2., lyft(RIGG_ARM[0].1) + RIGG_ARM[0].1 + 20. + b.arm_y - 32., [50., 22.]) } else { vec![] };
 
     let skugga = fframes::svgr!(<ellipse cx={512. + b.x} cy={FOTTER - 18.} rx={skugga_rx} ry="34" fill="#000" opacity={skugga_op} transform={format!("translate(0 {skugga_y})")} />);
-    let fram = if del_ == Del::UtanFram { Svgr::empty() } else { fframes::svgr!(<g>{sak_fram}{hand_fram}{arm(0, 1)}{arm(1, 1)}{arm(0, 2)}{arm(1, 2)}</g>) };
+    let fram = if del_ == Del::UtanFram { Svgr::empty() } else { fframes::svgr!(<g>{sak_fram}{over_saken(0)}{over_saken(1)}{hand_fram}{arm(0, 1)}{arm(1, 1)}{arm(0, 2)}{arm(1, 2)}</g>) };
     if del_ == Del::BaraFram { return (skugga, fframes::svgr!(<g transform={ms(figuren)}>{fram}</g>)); }
     let figur = fframes::svgr!(<g transform={ms(figuren)}>
             {bild(ctx, "tail", svans)}{horn(0)}{horn(1)}{ora(0)}{ora(1)}{ben_vid(0, false)}{ben_vid(1, false)}

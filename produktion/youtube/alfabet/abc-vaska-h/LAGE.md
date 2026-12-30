@@ -1,5 +1,14 @@
 # Läget för ABC väska H
 
+## Sannas feedback 30/12, rättad (börja här)
+
+**Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
+
+- **3:36, hårborsten:** ny bild ur Flow från sidan, med riktiga borst (`bilder.md`, sist).
+- **4:36, benen:** samma ben som på ankan i A (benvariant 2): `benen()` ritar dem bakom kroppen och framför hästens sida, och älgen sitter lägre på ryggen (`SITS_R`).
+
+---
+
 ## Börja här (29/12)
 
 **Läge:** klar för granskning som `ABC-h4` med Malins röst (4:58, 960 × 540). Inget är committat. **Rendera inte om, ändra inget** innan Sanna har svarat.

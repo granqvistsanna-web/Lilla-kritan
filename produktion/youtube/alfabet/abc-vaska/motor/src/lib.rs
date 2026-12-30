@@ -135,6 +135,8 @@ pub trait Bokstav: Send + Sync {
     fn algen(&self, _m: &M, _t: f64, _id: &str, _s: f64) -> Option<Option<Alg>> { None }
     /// plagget på huvudet, i riggens mått: rör det (en grupp med transform) eller lägg något på det (K: lampans ljus)
     fn plagget<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64, plagg: Svgr<'a>) -> Svgr<'a> { plagg }
+    /// hela armen framför saken i handen i stället för bara hoven, så att armen inte går igenom den (F, G, H, Sanna 30/12)
+    fn hel_arm(&self) -> bool { false }
     /// kamerans mitt och zoom, i raka klipp. None: motorns
     fn kamera(&self, _m: &M, _id: &str) -> Option<[f64; 3]> { None }
     /// hemma: det som hör till skämten (något flyger förbi, står på golvet, fångas)
@@ -271,6 +273,7 @@ impl M {
     pub fn rita_algen<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f64) -> Option<Svgr<'a>> {
         self.algen(t).map(|(x, (f, p), sak)| {
             let sak = sak.map_or(ella::Sak::Ingen, ella::Sak::Annan);
+            let p = if p.sak_lager > 1.5 && self.b.hel_arm() { Pose { sak_lager: 3., ..p } } else { p };
             let [px, py, pb, ph] = self.f.plagg;
             let plagg = ctx.get_image("plagg.png").map(|im| svgr!(<image href={im.href()} x={px} y={py} width={pb} height={ph} />)).unwrap_or_else(Svgr::empty);
             let plagg = self.b.plagget(self, ctx, t, plagg);
