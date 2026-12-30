@@ -1,5 +1,5 @@
 {
- "at": 1798623123,
+ "at": 1798623126,
  "jobb": [
   {
    "text": "bygg-sprak.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
-   "koad": 1798622912
+   "koad": 1798622912,
+   "start": 1798623124
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/brodrost",
