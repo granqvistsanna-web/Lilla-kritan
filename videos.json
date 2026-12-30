@@ -27216,5 +27216,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-de.mp4",
   "status": "klar",
   "name": "128 Mit dem Bus nach Berlin (tyska)"
+ },
+ "128-pl": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-pl-1230-0200.mp4",
+  "duration": 302.9,
+  "rendered": "2026-12-30 02:01 (Julias röst. Extrakontrollen klar, nallens hej då på svenska borttaget. Språket är kollat av maskin, inte av en polsktalande)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-pl.mp4",
+  "status": "klar",
+  "name": "128 Autobusem do Berlina (polska)"
  }
 }
