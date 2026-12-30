@@ -1,5 +1,5 @@
 {
- "at": 1798590338,
+ "at": 1798590340,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/bygg-sprak.sh",
    "vad": "render",
-   "koad": 1798590338
+   "koad": 1798590338,
+   "start": 1798590338
   }
  ]
 }
