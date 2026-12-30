@@ -1,14 +1,6 @@
 {
- "at": 1798623653,
+ "at": 1798623657,
  "jobb": [
-  {
-   "text": "avsnitt/114-kaninens-dag/fframes",
-   "vad": "render",
-   "koad": 1798621285,
-   "start": 1798622607,
-   "slut": 1798622856,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798623526,
-   "start": 1798623648
+   "start": 1798623648,
+   "slut": 1798623649,
+   "kod": 2
   }
  ]
 }
