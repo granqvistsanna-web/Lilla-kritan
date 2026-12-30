@@ -27248,5 +27248,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-de.mp4",
   "status": "klar",
   "name": "108 Mit dem Bus auf den Bauernhof (tyska)"
+ },
+ "108-pl": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/108-pl-1230-0244.mp4",
+  "duration": 320.5,
+  "rendered": "2026-12-30 02:44 (Julias röst. Extrakontrollen klar. Språket är kollat av maskin, inte av en polsktalande)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-pl.mp4",
+  "status": "klar",
+  "name": "108 Autobusem na wieś (polska)"
  }
 }
