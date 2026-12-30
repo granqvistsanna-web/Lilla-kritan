@@ -1,5 +1,5 @@
 {
- "at": 1798620804,
+ "at": 1798620806,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -161,6 +161,11 @@
    "text": "avsnitt/114-kaninens-dag/fframes",
    "vad": "render",
    "koad": 1798620782
+  },
+  {
+   "text": "bygg-sprak.sh",
+   "vad": "render",
+   "koad": 1798620804
   },
   {
    "text": "bygg-sprak.sh",
