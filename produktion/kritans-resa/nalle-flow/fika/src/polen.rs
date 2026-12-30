@@ -40,8 +40,8 @@ pub const FRAMME: f64 = 1.3;
 pub const KLAPPER: [f64; 2] = [FRAMME + R37 + 0.25, 0.95];
 /// den lilla storken i återblickens storlek
 pub fn storken() -> StoppFilm { StoppFilm::new(Stopp { djur: "storkliten", ..STORKEN }, None) }
-/// storken reser sig bakom boets framkant. STORK_S: storleken, STORK_X/STORK_Y: fötterna i sakens ruta (nere i boet), KLIPP_Y: så långt ner i boet syns den som mest, resten döljs av framkanten
-const STORK_S: f64 = 0.36; const STORK_X: f64 = 690.; const STORK_Y: f64 = 400.; const KLIPP_Y: f64 = 330.;
+/// storken reser sig ur boet: den ritas bakom hela bobilden, som ses rakt från sidan, så att benen är nere i riset. STORK_S: storleken, STORK_X/STORK_Y: fötterna i sakens ruta, KLIPP_Y: inget av den syns under boet
+const STORK_S: f64 = 0.36; const STORK_X: f64 = 730.; const STORK_Y: f64 = 285.; const KLIPP_Y: f64 = 340.;
 pub fn reser_sig<'a>(f: Option<&StoppFilm>, t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let (u, k) = (t - liv, &SAKER[2]); let Some(f) = f else { return Svgr::empty() }; if u < 0. { return Svgr::empty(); }
     let v = mjuk((u - 0.1) / 1.1); let mut p = vila(Djur::Stork, t); p.kring = STORK_FOT; let kl = u - KLAPPER[0];
@@ -49,5 +49,5 @@ pub fn reser_sig<'a>(f: Option<&StoppFilm>, t: f64, liv: f64, ctx: &FFramesConte
     let [x, y] = px(k, STORK_X, STORK_Y); let y = y + 380. * (1. - v); let ([x0, y0], [w, h]) = (px(k, 0., 0.), [k.wh[0] * k.s, k.wh[1] * k.s]);
     fframes::svgr!(<g><clipPath id="pl-boet"><rect x="600" y="30" width="1284" height={px(k, 0., KLIPP_Y)[1] - 30.} /></clipPath>
         <g clip-path="url(#pl-boet)"><g transform={format!("translate({x:.1} {y:.1}) scale({STORK_S}) translate({} {})", -STORK_FOT[0], -STORK_FOT[1])}>{f.pl_fri(blinkar(t), [-1., 12.], &p, "fika", ctx)}</g></g>
-        {ctx.get_image("polen-bo-fram.png").map(|im| fframes::svgr!(<image href={im.href()} x={x0} y={y0} width={w} height={h} preserveAspectRatio="none" />))}</g>)
+        {ctx.get_image("polen-bo-fika.png").map(|im| fframes::svgr!(<image href={im.href()} x={x0} y={y0} width={w} height={h} preserveAspectRatio="none" />))}</g>)
 }

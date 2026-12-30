@@ -8,6 +8,14 @@ Sanna 2026-12-30: *"plan kritans resa to poland"*, och sedan *"Ja, skriv manuset
 
 Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken godkänd av Sanna 30/12** (*"Draken är godkänd"*), på tre stillbilder av lågan (`prov/lagan-tre-rutor.jpg`), innan filmprovet var färdigrenderat. Röken är ändrad efter det: ett litet vitt moln framför nosen. **Nytt drakprov valt av Sanna 30/12** (*"Use it"*): `prov/lagan-2.py` ersätter `lagan.py` när scenen byggs. Samma drake och samma form på lågan, plus sken runt lågan, varmt ljus på draken och stenen, ljus kärna, skimmer i vattnet, fem gnistor, en glimt i metallen och röken som tre puffar som stiger framför nosen (`prov/drake-jamforelse.jpg`, `prov/drake-prov-2.mp4`). **Slottskullen bakom lågan, Sanna 30/12** (*"put the castle hill behind the flame"*): i helbilden (43) och halvbilden (45) står draken så att hela lågan ligger mot kullens gröna sida, inte mot himlen, husen eller slottets tegel. Måtten står i `prov/lagan-2.py` (`DRAKE`, `SLOTT`, kameran `Z, KX, KY`), bilder i `prov/drake-slott-jamforelse.jpg`. **Kullens sida mot oss ligger i skugga, Sanna 30/12** (*"Shade the hill"*, högra kolumnen i jämförelsen): mörkast vid foten, ljusare mot krönet, lagd på i kod i `lagan-2.py` så att `lager/slott.png` är orörd. Slottet självt skuggas inte. **Alla bilder godkända av Sanna 30/12** (*"Bilderna är godkända"*): provbilder av varje plats i `prov/platser.jpg` (`prov/platser.py`, hopsatta för hand, inte filmens scener). Scenerna är inte byggda. Rösten är inspelad 30/12 (Sanna: *"spela in Malins röst"*) och **godkänd 30/12** (*"Rösten är bra"*, på de 15 replikerna i provet). Omtagningar kräver ett nytt ja.
 
+**Omgång 2 efter Sannas två anteckningar 30/12** (0:45 *"improve animation, polish assets … improve the bird nest on pole"*, 3:37 *"polish transitions"*):
+- Rad 01b och 27 är strukna. Vägen in har ingen extra vila (`VILA = 0`), och nallen fikar utan replik (`fika_polen_kort.py`).
+- **Boet** är en ny bild: ett stort risbo ovanpå en stolpe med snedsträvor. Storken står nere i boet i fikapausen, bakom riset.
+- **Kritteckningarna** (pierogi, tuppen, boet) har kontur och detaljstreck mätta ur bilderna (`DETALJER` i `stopp/klipp-polen.py`).
+- **Nya bilder i samma stil:** lindar, häck, grässträngar, gatsten, borgmur och fönsterluckor (`original/14`–`18`).
+- **Rörelsen:** storken reser sig ur gräset, visenten kliver fram med tyngd, skakar och tuggar, luckorna svänger på gångjärnen.
+- **Övergångarna:** lindar och en lång borgmur leder från ängen till floden före draken, och bussen har en väg att stå på i alla utebilder.
+
 **Mina val, godkända med manuset:**
 - **Draken är snäll och av metall** (42), och det sägs före elden, så att barnet vet att den inte är på riktigt.
 - **Två lågor** (44, 45): en att bli förvånad av och en att vänta på.
@@ -26,7 +34,7 @@ Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken god
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | inspelad 30/12 och delad i 61 filer, **godkänd av Sanna 30/12** | `assets/ljud/roster/bussen-till-polen/`, `prov/rost-att-lyssna-pa.m4a` (06, 07, 19, 26, 27, 30, 41, 42, 44, 45, 51–55) |
 | 5 · Ljud | ljuden valda av Sanna 30/12, inlagda i förhandsvisningen (`ljud/bygg-polen.py`) | `ljud/gor-ljud.py`, `prov/ljud-att-lyssna-pa.m4a` |
-| 6 · Förhandsvisning | ⏳ 30/12: hela filmen med Malins röst och ljuden, 5:08 i halv upplösning, väntar på Sanna på kort 141. `qa-film.sh` ren; bussen står stilla ca 4 s vid 0:12 medan 01b sägs, som i 134 | `film/avsnitt-141-forhandsvisning.mp4` |
+| 6 · Förhandsvisning | ⏳ 30/12, omgång 2: 5:04 i halv upplösning, väntar på Sanna på kort 141. `qa-film.sh`: allt tomt utom kritirisen till prenumerera-kortet (svart 4:56, som i alla resor) och nallens fniss vid 1:50, som flaggas som röst men inte är klippt. Ingen har lyssnat igenom filmen. | `film/avsnitt-141-forhandsvisning.mp4` |
 
 ## Kort
 
@@ -45,7 +53,7 @@ Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken god
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan *Landet* (gitarr, cello, piano, förslag), se `assets/ljud/musik/kritans-resa/README.md` |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
-| **Längd** | ca 4:40 med prenumerera-kortet, skattad mot 140 (se Delarna) |
+| **Längd** | 5:04 med prenumerera-kortet (se Delarna) |
 
 **Det som skiljer den från de andra:** elden. Ingen annan resa har det. Färgerna är gröna ängar, röda vallmor och hus i ockra, rosa och ljusgrönt. Starkt orange sparas till lågan.
 
@@ -55,19 +63,19 @@ Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya sa
 
 ## Delarna i filmen
 
-Skattade mot 140. Räknas om när scenerna byggs.
+Mätta i förhandsvisningen 30/12, omgång 2.
 
 | Del | Börjar | Längd |
 |---|---|---|
 | Intro | 0:00 | 10 s |
-| Vägen in | 0:10 | 16 s |
-| Stopp 1, storken | 0:26 | 28 s |
-| Stopp 2, det målade huset | 0:54 | 29 s |
-| Stopp 3, visenten | 1:23 | 29 s |
-| Fikapausen | 1:52 | 74 s |
-| Stopp 4, draken | 3:06 | 45 s |
-| Återblick och hej då | 3:51 | 42 s |
-| Prenumerera-kortet | 4:33 | 7 s |
+| Vägen in | 0:10 | 15 s |
+| Stopp 1, storken | 0:25 | 31 s |
+| Stopp 2, det målade huset | 0:56 | 35 s |
+| Stopp 3, visenten | 1:31 | 34 s |
+| Fikapausen | 2:04 | 85 s |
+| Stopp 4, draken | 3:30 | 44 s |
+| Återblick och hej då | 4:13 | 44 s |
+| Prenumerera-kortet | 4:57 | 7 s |
 
 ## Raderna
 
@@ -83,7 +91,6 @@ Planeten, bussen landar, kritan ritar vägen till Polen, **slottet på kullen** 
 |---|---|---|
 | utsidan, helbild: en gata av kullersten med en sammanhängande husrad på två djup, smala gavlar i ockra, rosa och ljusgrönt. Bussen rullar in från vänster och stannar, tut | – | bussen, `leksakstut-2` |
 | gatan syns helt | 01 *Titta! Bussen har kommit till Polen.* | |
-| samma bild | 01b *Polen ligger på andra sidan havet!* | |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret, samma hus på samma plats | 03 *Vad finns det i Polen?* | svagt swoosh |
 | bussen startar. Längre bort på gatan glider **kiosken** förbi: **kafémannen** med pierogi på ett fat, han vinkar en gång. I ett fönster hänger papperstuppen. Husen tar slut och ängen börjar | 04 *Nu åker vi!* | `leksakstut-2` |
@@ -101,7 +108,7 @@ Kiosken syns inte när vi ser bussen utifrån. Inga djur, inget slott och ingen 
 | klipp: halvbild. **Storken lyfter näbben och klapprar** | 0,6 s in: 07 *Storken klapprar med näbben.* | `albatross-klapper-1`, sedan `nalle-fniss-4` (−2,7) |
 | klipp: närbild på näbben, ett kort klapper till | efter klappret: 08 *Så pratar storken!* | klappret, `nalle-ooo-2` (−16,3) |
 | klipp: helbild. Storken nickar | 10 *Hej då, storken!* | `nalle-hejda-1` (−6,3) |
-| tut, ängen glider. **Långt bort står en stolpe med ett tomt risbo** | 11 *Vi åker vidare!* | `leksakstut-2` |
+| tut, ängen glider. **På ängen står en hög stolpe med ett stort, tomt risbo** | 11 *Vi åker vidare!* | `leksakstut-2` |
 
 Storken går, den flyger aldrig.
 
@@ -142,7 +149,7 @@ Visenten är lugn och går sakta, den springer aldrig. Hornen är korta och rund
 | bussen stannar, nallen vänder sig mot oss | 24 *Nu tar bussen en paus.* | bussen tystnar |
 | | 25 *Vill du fika och lära dig mer om Polen, nallen?* | |
 | nallen blir glad | 26 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
-| **nallen dricker ur muggen**, klunken först | 0,6 s in: 27 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
+| **nallen fikar**: dricker ur muggen, ingen rad (Sanna 30/12) | – | `slurp-5`, `nalle-mums-1` (−12,7) |
 | **vallmoröd rullgardin**, kritan ritar tre halvmånar med veckad kant på ett fat | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* | |
 | pierogin fylls i, gräddvit och lite gyllene, på ett fat med blå prickar | 30 *Pierogi!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
@@ -152,7 +159,7 @@ Visenten är lugn och går sakta, den springer aldrig. Hornen är korta och rund
 | **pappersbitar lägger sig på, färg för färg**, med en liten skugga under varje | när de första ligger: 34 *Den är av papper, i många färger.* | `prassel` (lågt), `nalle-wow-2` (−8,6) efter raden |
 | **himmelsblå rullgardin**, kritan ritar stolpen först och sedan det stora risboet, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | boet fylls i | 36 *Ett bo på en stolpe!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **den lilla storken reser sig i boet** och klapprar | 37 *Här bor storken, högt uppe.* | klappret, lågt |
+| **storken reser sig ur boet**, med benen nere i riset, och klapprar | 37 *Här bor storken, högt uppe.* | klappret, lågt |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -162,7 +169,7 @@ Draken varken syns eller nämns i pausen.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| helbild: en flod med stenkaj, en husrad på andra sidan. **En grön, taggig svans sticker fram bakom en mur.** Bussen bromsar, nallen lutar sig fram mot rutan | – | `nalle-ooo-3` (−11,7) |
+| helbild: en flod med stenkaj, en husrad på andra sidan. **En lång tegelmur glider förbi med slottet ovanför, och vid murens hörntorn sticker en grön, taggig svans fram.** Bussen bromsar, nallen lutar sig fram mot rutan | – | `nalle-ooo-3` (−11,7) |
 | klipp: detalj på svansen, som är helt stilla | 40 *Oj, en taggig svans! Vem är det där?* | |
 | gisspaus 3 s: bussen rullar några meter till, muren tar slut och hela draken syns på sin sten | – | bussen, lågt |
 | draken poppar | 41 *En drake!* | `pop`, `nalle-wow-1` (−15,9) |
@@ -196,7 +203,7 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 
 ## Rösten
 
-Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-polen/`. 61 rader, 1941 tecken med taggarna.
+Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-polen/`. 61 rader spelades in, 59 används: 01b och 27 är strukna (Sanna 30/12), filerna ligger kvar.
 
 Lyssna särskilt på *pierogi* (betoning på *ro*), *visent* (betoning på *sent*), *klapprar*, *storkboet* och *papperstuppen*.
 
@@ -206,7 +213,6 @@ Kollade 2026-12-30. *Läst* = sidan är läst, *träff* = bara sökträffen.
 
 | Rad | Påstående | Källa |
 |---|---|---|
-| 01b | Polen ligger på andra sidan Östersjön, sett från Sverige | allmänt känt. Raden måste skrivas om på polska och tyska |
 | 05–08 | storken har röd näbb och röda ben, nästan ingen röst, och klapprar med näbben | [Wikipedia](https://en.wikipedia.org/wiki/White_stork) (läst). Att den talar med de andra så: [Countryfile](https://www.countryfile.com/msn-feed/white-storks-are-almost-voiceless) (träff) |
 | 13–15 | i byn Zalipie målar man blommor på husen, än i dag | [Wikipedia](https://en.wikipedia.org/wiki/Zalipie,_Lesser_Poland_Voivodeship) (läst, säger *dekorativa motiv*), [My Modern Met](https://mymodernmet.com/zalipie-poland-painted-village) (träff, blommorna). Inte alla hus är målade |
 | 19–21 | visenten är Europas tyngsta vilda landdjur, äter gräs och lever i skogen Białowieża | [Wikipedia](https://en.wikipedia.org/wiki/European_bison) (läst). *Störst* gäller skogen, inte världen |
@@ -220,7 +226,7 @@ Kollade 2026-12-30. *Läst* = sidan är läst, *träff* = bara sökträffen.
 1. ~~Sannas ja till manuset.~~ Klart 30/12.
 2. ~~Draken först.~~ Godkänd 30/12. Lågan, ljuset och röken i `prov/lagan-2.py` (valt 30/12) skrivs om till scenens kod. Slottskullen ligger bakom lågan och kullens sida mot oss är i skugga (båda Sanna 30/12), uppställningen och skuggan i `lagan-2.py` förs över till scenen. Claudes råd, inte beslutat: samma skugga på kullen i alla bilder där slottet syns (stopp 4, återblicken och framme), så att kullen inte byter färg mellan klippen, och glimten syns svagt på den ljusa draken.
 3. ~~**Röst:** kräver Sannas ja till krediterna.~~ Inspelad och godkänd 30/12. Omtagningar kräver ett nytt ja.
-4. ~~**Bilder.**~~ Godkända 30/12. Till bygget: husraden går skarvad i två djup, `polen.jpg` och `flod.jpg` speglas i skarven. Väggen runt fönsterkransen är `#f9f5ea`. Luckorna får inte täcka kransen när de är öppna: ställ dem utanför den. Papperstuppen: `tupp-bas` först, sedan `tupp-bit-01` till `-12`. Storkens underdel av näbben (`nabb`) ligger gömd och vrids 0 till 13 grader när den klapprar, aldrig åt andra hållet. Kafémannen är `130`:s `lager/kafeman.png`. Tåget är `lager/tag.png`.
+4. ~~**Bilder.**~~ Godkända 30/12. Omgång 2 efter Sannas anteckningar 30/12 (`original/14`–`18`): boet på stolpen, borgmuren, linden med häck och gräs, gatstenen och fönsterluckan. Till bygget: husraden går skarvad i två djup, `polen.jpg` och `flod.jpg` speglas i skarven. Väggen runt fönsterkransen är `#f9f5ea`. Luckorna får inte täcka kransen när de är öppna: ställ dem utanför den. Papperstuppen: `tupp-bas` först, sedan `tupp-bit-01` till `-12`. Storkens underdel av näbben (`nabb`) ligger gömd och vrids 0 till 13 grader när den klapprar, aldrig åt andra hållet. Kafémannen är `130`:s `lager/kafeman.png`. Tåget är `lager/tag.png`.
 5. **Ljud:** ~~Valet.~~ Klart 30/12 (Sanna: *"Ta dina förslag"*): `albatross-klapper-1`, `noshorning-puff-3`, `drak-pust-1`, `garderob-knarr-1`, `triceratops-steg-1`. Kvar att lägga i bygget: nivåerna, metallplinget (rad 42) och resten som i 140.
 6. **Bygget:** efter 138–140.
 
@@ -228,7 +234,7 @@ Kollade 2026-12-30. *Läst* = sidan är läst, *träff* = bara sökträffen.
 
 - Inga djurnamn, aldrig *"Vad kan det vara?"*, inga stödrepliker, inget *"du"* om nallens handling. ✅
 - Ingen härmning. Nallen reagerar på elden, som händer framför den. ✅
-- Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul eller vit rullgardin, mat på fat. ✅
+- Nallen fikar direkt efter fikafrågan, utan rad om mjölken (Sanna 30/12), inget "ja" från nallen, ingen gul eller vit rullgardin, mat på fat. ✅
 - Maten säljs av en kaféman, och kiosken syns inte i första bilden. De senaste resorna har mest kvinnor. ✅
 - Avfärden är olika vid varje stopp: 11, 17, 23, 47. ✅
 - Draken avslöjas inte före stopp 4, inte heller i introt eller fikapausen. ✅
