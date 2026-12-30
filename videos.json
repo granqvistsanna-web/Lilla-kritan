@@ -27202,12 +27202,12 @@
   "name": "Short 072-2: Rakt in i snön"
  },
  "lander-karta-prov": {
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-prov-1230-0117.mp4",
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-prov-1230-1024.mp4",
   "duration": 48.9,
-  "rendered": "2026-12-30 01:17 (Prov till länder-mixen: först Kartan (ca 21 s), sedan Gissa flaggan (ca 28 s). Receptet: format/kritans-resa-kartan.md)",
+  "rendered": "2026-12-30 10:25 (Omrenderad 30/12: Australiens flagga sitter kvar på kartan, och flaggans första kritstreck syns från början)",
   "file": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
   "status": "granska",
-  "name": "Kartan och Gissa flaggan: prov med Indien"
+  "name": "Kartan och Gissa flaggan: Indien"
  },
  "128-de": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-de-1230-0159.mp4",
