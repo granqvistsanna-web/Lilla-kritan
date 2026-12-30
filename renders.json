@@ -1,5 +1,5 @@
 {
- "at": 1798636592,
+ "at": 1798636594,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,12 @@
    "start": 1798636555,
    "slut": 1798636592,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-sydpolen.sh",
+   "vad": "sätter ihop",
+   "koad": 1798636592,
+   "start": 1798636592
   }
  ]
 }
