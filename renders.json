@@ -1,5 +1,5 @@
 {
- "at": 1798622562,
+ "at": 1798622565,
  "jobb": [
   {
    "text": "bygg-sprak.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798620941
+   "koad": 1798620941,
+   "start": 1798622562
   },
   {
    "text": "avsnitt/114-kaninens-dag/fframes",
