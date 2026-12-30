@@ -21432,8 +21432,10 @@
   "duration": 236.4,
   "rendered": "2026-12-28 21:07 (Rad 08 (0:37, Pyk) omtagen 28/12. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/059-raven-plockar-blabar/film/avsnitt-059-pl.mp4",
-  "status": "klar",
-  "name": "059 Räven plockar blåbär (polska)"
+  "status": "schemalagd",
+  "name": "059 Räven plockar blåbär (polska)",
+  "publish": "2027-03-06 17:00",
+  "youtube": "https://youtu.be/3Q0jLQEVnYI"
  },
  "078-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/078-en-1224-1347.mp4",
