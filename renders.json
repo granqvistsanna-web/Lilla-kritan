@@ -1,5 +1,5 @@
 {
- "at": 1798665935,
+ "at": 1798666043,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798657981,
    "start": 1798658809,
    "slut": 1798660119,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798658372,
-   "start": 1798659565,
-   "slut": 1798659891,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/da2/hel.py",
    "vad": "förhandsvisning",
    "koad": 1798662274,
-   "start": 1798665395
+   "start": 1798665395,
+   "slut": 1798666042,
+   "kod": 0
   },
   {
    "text": "avsnitt/114-kaninens-dag/film/114-kaninens-dag-scen.mp4",
