@@ -1,5 +1,5 @@
 {
- "at": 1798633021,
+ "at": 1798633027,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798632997
+   "koad": 1798632997,
+   "start": 1798633027
   }
  ]
 }
