@@ -19356,9 +19356,11 @@
   "duration": 350.8,
   "rendered": "2026-12-24 01:26 (Du godkände den 23/12. Bara tre saker är ändrade sedan dess, efter dina anteckningar på den svenska: rörelser på sakerna, ny ringsignal och text i boken. Rösten är densamma. Filmen är 5:51, för varje sak får låta klart innan den lämnar bilden.\nRingsignalen (hörs 0:41, 0:47 och 1:08): klassisk ringklocka, rrrring … rrrring, med paus emellan.\nBoken (4:57): båda sidorna har kritrader som text i stycken och en liten bildruta, inga riktiga bokstäver.\nRörelserna:\n0:34 Dörren ger efter vid varje knackning, handtaget går ner och dörren öppnas.\n1:08 Telefonen skakar medan det ringer och är stilla i pausen, ringstrecken pulserar.\n1:40 Nycklarna svänger var för sig i ringen.\n2:10 Klockans visare hoppar ett steg per tick, sedan går den ut på sina ben.\n2:46 Dammsugarens munstycke går fram och tillbaka och suger in smulor, slangen buktar.\n3:22 Kranen droppar tre gånger, handtaget lyfts och vattnet rinner till en pöl.\n3:55 Tandborstens strån böjs i varje drag, med skumbubblor.\n4:28 Tvättmaskinen är som förut.\n4:59 Boken vänder ett blad på varje prassel.\n5:33 Sängens kudde trycks ner på knarret, täcket höjs och sänks med gäspningen.)",
   "file": "produktion/youtube/mix/gissa-ljudet-hemma/gissa-ljudet-hemma-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Guess the Sound: At Home (engelska)",
-  "approved": 1798176359359
+  "approved": 1798176359359,
+  "publish": "2027-02-03 09:00",
+  "youtube": "https://youtu.be/b6ezuQdFWyQ"
  },
  "MIX-gissa-ljudet-musikinstrument": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/MIX-gissa-ljudet-musikinstrument-1224-0211.mp4",
