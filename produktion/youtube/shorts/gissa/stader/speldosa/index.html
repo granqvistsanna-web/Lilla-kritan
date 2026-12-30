@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – speldosa</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, oval, klamp, mjukt, effekt } from '../stad.js';
+// Städer 2 (2026-12-30). Veven snurrar (armen är en egen bild som trycks ihop kring axeln, knoppen följer med), locket öppnas
+// (dosan med öppet lock är en egen Flow-bild, tonas in över den stängda) och kritringar stiger ur dosan i vaggvisans takt (60 BPM).
+const ROST = 'assets/ljud/roster/stader-mix-2/', B = '/produktion/youtube/shorts/gissa/stader/bilder/';
+const MUSIK = 'assets/ljud/musik/godnatt-vaggvisa/Instrumental Lullaby For Toddlers At Bedtime, 60 Bpm, 3_4 Waltz Feel But No D... (1).m4a';
+const SEK = 8.4, M0 = 1.0, OPPNA = [1.0, 1.45], AXEL = 458, KNOPP = [1217, 625];
+const igang = u => mjukt((u - 0.2) / 0.5) * (1 - mjukt((u - SEK + 1.1) / 0.9));
+const vinkel = u => 2 * Math.PI * 0.5 * (Math.max(0, u - 0.2) - Math.max(0, u - SEK + 1.0)) * 1;   // ett halvt varv i sekunden, stannar med armen ner
+stad('speldosa', {
+  fil: 'produktion/youtube/shorts/gissa/stader/bilder/speldosa-bas.png', w: 1340, h: 879, hojd: 470,
+  former: {
+    lada: kurva([[72, 352], [450, 370], [835, 392], [1042, 302], [1040, 480], [1004, 690], [842, 800], [700, 818], [180, 792], [100, 752], [76, 650]]),
+    lock: kurva([[62, 244], [150, 172], [345, 64], [700, 70], [1000, 90], [1048, 152], [1046, 290], [850, 386], [450, 368], [66, 348]]),
+    knopp: oval(...KNOPP, 68),
+  },
+  g: ({ kontur, fyll, drag }) => {
+    let stangd, oppen, arm, knopp, ringar;
+    const R = '#A54558';
+    return {
+      rost: 4, svar: 'En speldosa!', fragaFore: 'vev', under: ['lada'],
+      streck: [kontur('lada', 1.8, R), fyll('rosa', 'lada', '#E88B96', 2.4), kontur('lock', 1.5, R), fyll('lockfarg', 'lock', '#DC7C8E', 1.6),
+        drag('rand', linje([[74, 252], [450, 278], [850, 300], [1038, 140]]), '#F4E6C6', 50, 0.9),
+        drag('vev', linje([[966, 458], [1082, 458], [1084, 622], [1160, 626]]), '#F3C64B', 78, 0.8), kontur('knopp', 0.4, '#A63A34'), fyll('rod', 'knopp', '#D9524C', 0.35)],
+      liv: {
+        sek: SEK, egenMusik: true,
+        lager: ({ inne, fram, el }) => {
+          stangd = document.querySelector('#ritning image');
+          oppen = el('image', { href: B + 'speldosa-oppen-bas.png', width: 1280, height: 932, transform: 'translate(14 -79) scale(1.04)', opacity: 0 }, inne);
+          el('circle', { cx: 1078, cy: AXEL, r: 40, fill: '#EFC24A' }, inne);   // axelns ände, så att armen sitter fast när den står på kant
+          const defs = document.querySelector('defs');
+          el('circle', { cx: KNOPP[0], cy: KNOPP[1], r: 74 }, el('clipPath', { id: 'vevknopp' }, defs));
+          el('path', { d: `M1040 380 H1340 V720 H1040 Z M${KNOPP[0] + 70} ${KNOPP[1]} a70 70 0 1 0 -140 0 a70 70 0 1 0 140 0 Z`, 'clip-rule': 'evenodd' }, el('clipPath', { id: 'vevarm' }, defs));
+          arm = el('g', {}, inne); el('image', { href: B + 'speldosa-vev.png', width: 1340, height: 879, 'clip-path': 'url(#vevarm)' }, arm);
+          knopp = el('g', {}, inne); el('image', { href: B + 'speldosa-vev.png', width: 1340, height: 879, 'clip-path': 'url(#vevknopp)' }, knopp);
+          ringar = [['#E8743B', 0], ['#2F8FA3', 1], ['#E0A21B', 2], ['#D94F70', 3], ['#5FA65A', 4]].map(([farg, n]) => [el('ellipse', { fill: 'none', stroke: farg, 'stroke-width': 24, filter: 'url(#vax)' }, fram), n]);
+        },
+        rita: u => {
+          const k = mjukt((u - OPPNA[0]) / (OPPNA[1] - OPPNA[0]));   // den öppna tonas in över den stängda, sedan tonas den stängda bort: aldrig genomskinlig
+          oppen.setAttribute('opacity', mjukt(k / 0.6).toFixed(3)); stangd.setAttribute('opacity', (1 - mjukt((k - 0.6) / 0.4)).toFixed(3));
+          const c = Math.cos(vinkel(u)), s = Math.sin(vinkel(u)), cs = Math.sign(c || 1) * Math.max(Math.abs(c), 0.06);
+          arm.setAttribute('transform', `translate(0 ${AXEL}) scale(1 ${cs.toFixed(4)}) translate(0 ${-AXEL})`);
+          const ky = AXEL + (KNOPP[1] - AXEL) * c, z = 1 + 0.07 * s;   // knoppen är rund hela varvet, lite större när den är närmast
+          knopp.setAttribute('transform', `translate(${KNOPP[0]} ${ky.toFixed(1)}) scale(${z.toFixed(3)}) translate(${-KNOPP[0]} ${-KNOPP[1]})`);
+          for (const [e, n] of ringar) {   // en ring per taktslag, fem i omlopp
+            const w = u - M0 - 0.6 - n, q = w / 5 % 1, v = w > 0 ? Math.min(w % 5, 2.4) / 2.4 : 0, syns = w > 0 && w % 5 < 2.4 ? mjukt(v / 0.2) * (1 - mjukt((v - 0.5) / 0.5)) * 0.9 * igang(u) : 0;
+            e.setAttribute('cx', (560 + 110 * Math.sin(n * 2.1) + 40 * v).toFixed(1)); e.setAttribute('cy', (330 - 520 * v).toFixed(1));
+            e.setAttribute('rx', (60 + 120 * v).toFixed(1)); e.setAttribute('ry', (36 + 70 * v).toFixed(1)); e.setAttribute('opacity', syns.toFixed(3));
+          }
+        },
+        klipp: [[M0, MUSIK, { vol: 1.1, langd: SEK - M0 - 0.2, fade: 1.2 }], [OPPNA[0] - 0.05, effekt('pop', 3), { vol: 0.45 }],
+          [1.75, ROST + 'speldosa-saga.m4a', { vol: 2.5, tal: 'Veven snurrar. Speldosan spelar!' }]],
+      },
+    };
+  },
+});
+</script>
+</html>

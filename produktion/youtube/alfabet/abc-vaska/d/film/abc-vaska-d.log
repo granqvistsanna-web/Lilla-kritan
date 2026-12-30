@@ -1,0 +1,14 @@
+rendering 8160 frames
+frames 816/8160 (10%) 13.3s
+frames 1632/8160 (20%) 34.9s
+frames 2448/8160 (30%) 57.8s
+frames 3264/8160 (40%) 79.5s
+frames 4080/8160 (50%) 100.0s
+frames 4896/8160 (60%) 124.9s
+frames 5712/8160 (70%) 142.1s
+frames 6528/8160 (80%) 168.9s
+frames 7344/8160 (90%) 183.2s
+frames 8160/8160 (100%) 199.2s
+encoding audio
+wrote film/abc-vaska-d.mp4 in 208.4s
+film/abc-vaska-d.mp4 frames 0..8160 (0.00s..272.00s) 1920x1080 in 208.4s

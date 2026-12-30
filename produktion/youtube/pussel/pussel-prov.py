@@ -107,7 +107,9 @@ FORDON = [f'pussel-fordon-{n}' for n in range(1, 7)]
 OPPNA.update({f: OPPNA[r] for f, r in zip(FORDON, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(FORDON, RESA)})
 STADER = [f'pussel-stader-{n}' for n in range(1, 6)]     # städmixen (2026-12-29), likadant
 OPPNA.update({f: OPPNA[r] for f, r in zip(STADER, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(STADER, RESA)})
-RESA += FORDON + STADER
+STADER2 = [f'pussel-stader2-{n}' for n in range(1, 6)]   # Städer 2 (2026-12-30), likadant
+OPPNA.update({f: OPPNA[r] for f, r in zip(STADER2, RESA)}); FRAGOR_TAGNA.update({f: FRAGOR_TAGNA[r] for f, r in zip(STADER2, RESA)})
+RESA += FORDON + STADER + STADER2
 SVARARE = ('pussel-svarare-prov', 'pussel-svarare-prov-12')       # prov 2026-12-25: ladan i 16 bitar med fina snitt och det raskare tempot (snabb), mix 9:s inställningar
 # tider (s)
 IN, VISA, LAGG, MELLAN = 0.8, 1.3, 0.8, 0.8      # lugnare: biten visas längre, längre paus mellan bitarna

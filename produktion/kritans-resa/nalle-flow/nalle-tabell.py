@@ -23,11 +23,14 @@ def en(kn,t,w):
     if g is None: return None
     i,k,M,sk,vrid,c,pad,lyft,m=g; kid=klipp.setdefault(namn,len(klipp)); q=L.sparat(namn)
     return ' '.join(['nalle',str(kid),str(i)]+[f'{float(v):.6g}' if abs(v)<1e-3 else f'{float(v):.5f}' for v in [w,k,*M,sk,vrid,*c,pad,lyft,m is not None,*(ansiktet(q,i,namn,m) if m is not None else [])]])
-rader=[]
+rader=[]; K=d['klipp']; SV=K[-1][0] if TID and del_=='gard-fika' else 1e9
 for j in range(len(TID) if TID else antal):
-    t=TID[j] if TID else j/L.FPS; K=d['klipp']; k=max(i for i,x in enumerate(K) if x[0]<=t+1e-3); u=1.       # som bild() i lagg-pa.py
-    if K[k][2]=='mjuk' and t-K[k][0]<L.TONA: u=(t-K[k][0]+1/L.FPS)/(L.TONA+1/L.FPS)
-    rader.append(f'ruta {int(t<d["ute"])}'); rader+=[x for x in ([en(K[k-1][1](t),t,1-u)] if u<1 else [])+[en(K[k][1](t),t,u)] if x]
+    t=TID[j] if TID else j/L.FPS; tn=t
+    # 108: repliken "nu åker vi" är dubbelt så lång på tyska och polska, så vändningen mot fönstret gick i halv fart och hackade. Den går nu i vanlig fart, räknat från delens slut (nästa del tar vid i samma ruta)
+    if t>=SV: tn=max(TID[-1]-(len(TID)-1-j)/L.FPS,K[-2][0]+L.TONA)
+    k=max(i for i,x in enumerate(K) if x[0]<=tn+1e-3); u=1.       # som bild() i lagg-pa.py
+    if K[k][2]=='mjuk' and tn-K[k][0]<L.TONA: u=(tn-K[k][0]+1/L.FPS)/(L.TONA+1/L.FPS)
+    rader.append(f'ruta {int(t<d["ute"])}'); rader+=[x for x in ([en(K[k-1][1](tn),t,1-u)] if u<1 else [])+[en(K[k][1](tn),t,u)] if x]
 with open(ut,'w') as f:
     for n in klipp: x=form(n); f.write(f"klipp {x.shape[2]} {x.shape[1]} {os.path.abspath(fil(n)+'.mp4')}\n")
     f.write('\n'.join(rader)+'\n')

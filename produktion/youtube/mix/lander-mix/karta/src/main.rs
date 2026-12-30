@@ -9,11 +9,13 @@ use fframes_skia_renderer::{SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, 
 use lander_karta::{HEIGHT, Klipp, WIDTH};
 use std::process::ExitCode;
 
-/// Vilket klipp och vilket land: KLIPP=karta|flagga LAND=indien cargo run --release -- render -o ...
+/// Vilket klipp och vilket land: KLIPP=karta|flagga LAND=indien FORE=australien cargo run --release -- render -o ...
 fn main() -> ExitCode {
     let land = std::env::var("LAND").unwrap_or_else(|_| "indien".into());
     let karta = std::env::var("KLIPP").as_deref() != Ok("flagga");
-    let video = Klipp::new(&land, karta);
+    // FORE=australien,indien: länderna före i mixen, vars flaggor sitter kvar på kartan
+    let fore: Vec<String> = std::env::var("FORE").unwrap_or_default().split(',').filter(|x| !x.is_empty()).map(String::from).collect();
+    let video = Klipp::new(&land, karta, &fore);
     let mapp = MediaDirectory::read_folder(video.mediamapp()).expect("mediamappen");
     let media = mapp.process_media_source().expect("media");
     let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");

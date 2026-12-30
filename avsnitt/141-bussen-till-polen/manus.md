@@ -6,7 +6,7 @@ Sanna 2026-12-30: *"plan kritans resa to poland"*, och sedan *"Ja, skriv manuset
 
 ## LÄGE 2026-12-30 (för en ny session)
 
-Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken godkänd av Sanna 30/12** (*"Draken är godkänd"*), på tre stillbilder av lågan (`prov/lagan-tre-rutor.jpg`), innan filmprovet var färdigrenderat. Röken är ändrad efter det: ett litet vitt moln framför nosen. **Alla bilder godkända av Sanna 30/12** (*"Bilderna är godkända"*): provbilder av varje plats i `prov/platser.jpg` (`prov/platser.py`, hopsatta för hand, inte filmens scener). Scenerna är inte byggda. Rösten är inspelad 30/12 (Sanna: *"spela in Malins röst"*). Omtagningar kräver ett nytt ja.
+Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken godkänd av Sanna 30/12** (*"Draken är godkänd"*), på tre stillbilder av lågan (`prov/lagan-tre-rutor.jpg`), innan filmprovet var färdigrenderat. Röken är ändrad efter det: ett litet vitt moln framför nosen. **Nytt drakprov valt av Sanna 30/12** (*"Use it"*): `prov/lagan-2.py` ersätter `lagan.py` när scenen byggs. Samma drake och samma form på lågan, plus sken runt lågan, varmt ljus på draken och stenen, ljus kärna, skimmer i vattnet, fem gnistor, en glimt i metallen och röken som tre puffar som stiger framför nosen (`prov/drake-jamforelse.jpg`, `prov/drake-prov-2.mp4`). **Alla bilder godkända av Sanna 30/12** (*"Bilderna är godkända"*): provbilder av varje plats i `prov/platser.jpg` (`prov/platser.py`, hopsatta för hand, inte filmens scener). Scenerna är inte byggda. Rösten är inspelad 30/12 (Sanna: *"spela in Malins röst"*) och **godkänd 30/12** (*"Rösten är bra"*, på de 15 replikerna i provet). Omtagningar kräver ett nytt ja.
 
 **Mina val, godkända med manuset:**
 - **Draken är snäll och av metall** (42), och det sägs före elden, så att barnet vet att den inte är på riktigt.
@@ -22,10 +22,10 @@ Manuset är **godkänt av Sanna 30/12** (*"Manuset är godkänt"*). **Draken god
 | Grind | Status | Underlag |
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-30 | den här filen, `rost-1.txt` … `rost-5.txt` |
-| 2 · Lager, djur och saker | draken godkänd 30/12 (`lager/drake.png`, lågan i `prov/lagan.py`). Resten gjort och godkänt 30/12 | `prov/platser.jpg`, `lager/klipp.py`, `lager/prompter.py`, `dockor/bygg.py`, `dockor/stork/prov.jpg`, `dockor/visent/prov.jpg` |
+| 2 · Lager, djur och saker | draken godkänd 30/12 (`lager/drake.png`, lågan i `prov/lagan-2.py`, valt 30/12). Resten gjort och godkänt 30/12 | `prov/platser.jpg`, `lager/klipp.py`, `lager/prompter.py`, `dockor/bygg.py`, `dockor/stork/prov.jpg`, `dockor/visent/prov.jpg` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
-| 4 · Röst | inspelad 30/12 och delad i 61 filer, inte avlyssnad av Sanna | `assets/ljud/roster/bussen-till-polen/`, `prov/rost-att-lyssna-pa.m4a` (06, 07, 19, 26, 27, 30, 41, 42, 44, 45, 51–55) |
-| 5 · Ljud | inte börjat | |
+| 4 · Röst | inspelad 30/12 och delad i 61 filer, **godkänd av Sanna 30/12** | `assets/ljud/roster/bussen-till-polen/`, `prov/rost-att-lyssna-pa.m4a` (06, 07, 19, 26, 27, 30, 41, 42, 44, 45, 51–55) |
+| 5 · Ljud | ljuden valda av Sanna 30/12, läggs i bygget | `ljud/gor-ljud.py`, `prov/ljud-att-lyssna-pa.m4a` |
 | 6 · Förhandsvisning | inte börjat | |
 
 ## Kort
@@ -98,7 +98,7 @@ Kiosken syns inte när vi ser bussen utifrån. Inga djur, inget slott och ingen 
 | klipp: detalj på näbben, som vickar till | 05 *Oj, en lång, röd näbb! Vem är det där?* | |
 | gisspaus 3 s: storken kliver fram på långa, röda ben, vit med svart på vingen | – | gräset, lågt |
 | storken poppar | 06 *En stork!* | `pop` |
-| klipp: halvbild. **Storken lyfter näbben och klapprar** | 0,6 s in: 07 *Storken klapprar med näbben.* | `albatross-klapper-1` (prova), sedan `nalle-fniss-4` (−2,7) |
+| klipp: halvbild. **Storken lyfter näbben och klapprar** | 0,6 s in: 07 *Storken klapprar med näbben.* | `albatross-klapper-1`, sedan `nalle-fniss-4` (−2,7) |
 | klipp: närbild på näbben, ett kort klapper till | efter klappret: 08 *Så pratar storken!* | klappret, `nalle-ooo-2` (−16,3) |
 | klipp: helbild. Storken nickar | 10 *Hej då, storken!* | `nalle-hejda-1` (−6,3) |
 | tut, ängen glider. **Långt bort står en stolpe med ett tomt risbo** | 11 *Vi åker vidare!* | `leksakstut-2` |
@@ -114,7 +114,7 @@ Storken går, den flyger aldrig.
 | gisspaus 3 s: trädet glider undan och hela huset syns | – | bussen, lågt |
 | huset poppar | 13 *Ett hus med målade blommor!* | `pop`, `nalle-wow-1` (−15,9) |
 | klipp till utsidan, helbild: huset i byn med bussen bredvid. Grannhuset har också blommor | 14 *I den här byn målar de blommor på husen.* | |
-| klipp: närbild på fönstret. **Fönsterluckorna öppnas**, och en krans av målade blommor syns runt rutan | när luckorna är öppna: 15 *Titta, runt fönstret också!* | ett mjukt trägnissel, `pling` lågt |
+| klipp: närbild på fönstret. **Fönsterluckorna öppnas**, och en krans av målade blommor syns runt rutan | när luckorna är öppna: 15 *Titta, runt fönstret också!* | `garderob-knarr-1` lågt, `pling` lågt |
 | klipp: helbild i bussen. En solglimt på rutan | 16 *Hej då, huset!* | `nalle-hejda-2` (−5,2) |
 | tut, byn tar slut. **Ett litet tåg åker långt bort bakom vallmofältet** och är ute ur bild innan skogen börjar | 17 *Bussen rullar igen!* | `leksakstut-2`, `tag-tjoff` (lågt) |
 
@@ -126,8 +126,8 @@ Blommorna är stora och få, i rött, blått och grönt. Ingen nämner tåget. I
 |---|---|---|
 | helbild: en skogsglänta med höga granar. **En lurvig, brun rygg syns bakom de små granarna.** Bussen bromsar | – | – |
 | klipp: detalj på ryggen, som rör sig lite | 18 *Oj, en lurvig, brun rygg! Vem är det där?* | |
-| gisspaus 3 s: visenten kliver fram ur granarna, lugnt | – | tunga, mjuka steg |
-| visenten poppar | 19 *En visent!* | `pop`, en mjuk frustning (prova `fnys-*`) |
+| gisspaus 3 s: visenten kliver fram ur granarna, lugnt | – | `triceratops-steg-1`, lågt |
+| visenten poppar | 19 *En visent!* | `pop`, `noshorning-puff-3` |
 | klipp: halvbild. **Visenten skakar på pälsen** och lite damm yr | 0,6 s in: 20 *Visenten skakar på pälsen.* | `prassel`, `nalle-fniss-4` (−2,7) |
 | klipp: helbild. Visenten äter gräs, lika hög som de små granarna | 21 *Visenten är störst av alla djur i skogen!* | `nalle-wow-2` (−8,6) efter raden |
 | visenten lyfter huvudet och nickar | 22 *Hej då, visenten!* | `nalle-hejda-3` (−8,4) |
@@ -168,9 +168,9 @@ Draken varken syns eller nämns i pausen.
 | draken poppar | 41 *En drake!* | `pop`, `nalle-wow-1` (−15,9) |
 | klipp: närbild på draken. Den ler, solen blänker i metallen | 42 *Draken är av metall.* | ett svagt metalliskt pling |
 | **klipp till utsidan, helbild: slottet på kullen, draken nedanför, bussen liten en bit bort.** Allt står still | 43 *Titta på munnen …* | melodin ensam, 2 s |
-| **en liten, rund låga puffar ut ur munnen**, snett uppåt, bort från bussen, och är borta efter 1 s | när lågan syns: 44 *Oj! Draken sprutar eld!* | en mjuk pust, *fffuh* |
+| **en liten, rund låga puffar ut ur munnen**, snett uppåt, bort från bussen, och är borta efter 1 s | när lågan syns: 44 *Oj! Draken sprutar eld!* | `drak-pust-1` |
 | klipp: helbild i bussen. Nallen rycker till bakåt, tittar och **skrattar** | – | `nalle-oj-5` (−7,6), sedan `nalle-fniss-4` (−2,7) |
-| klipp: halvbild på draken. Paus 1,5 s, sedan **en låga till**, mindre | när lågan syns: 45 *Och där kom en låga till!* | pusten, lägre |
+| klipp: halvbild på draken. Paus 1,5 s, sedan **en låga till**, mindre | när lågan syns: 45 *Och där kom en låga till!* | `drak-pust-1`, lägre |
 | klipp: helbild i bussen. Ett litet rökmoln stiger ur drakens näsa | 46 *Hej då, draken!* | `nalle-hejda-1` (−6,3) |
 | tut, floden glider | 47 *Snart är vi framme!* | `leksakstut-2` |
 
@@ -218,10 +218,10 @@ Kollade 2026-12-30. *Läst* = sidan är läst, *träff* = bara sökträffen.
 ## Att göra
 
 1. ~~Sannas ja till manuset.~~ Klart 30/12.
-2. ~~Draken först.~~ Godkänd 30/12. Lågan i `prov/lagan.py` skrivs om till scenens kod.
-3. ~~**Röst:** kräver Sannas ja till krediterna.~~ Inspelad 30/12 på Sannas ord. Omtagningar kräver ett nytt ja.
+2. ~~Draken först.~~ Godkänd 30/12. Lågan, ljuset och röken i `prov/lagan-2.py` (valt 30/12) skrivs om till scenens kod. Claudes råd, inte beslutat: något mörkt bakom lågan (slottskullen), för skenet syns svagt mot ljus himmel (`prov/drake-prov-2-kulle.mp4`), och glimten syns svagt på den ljusa draken.
+3. ~~**Röst:** kräver Sannas ja till krediterna.~~ Inspelad och godkänd 30/12. Omtagningar kräver ett nytt ja.
 4. ~~**Bilder.**~~ Godkända 30/12. Till bygget: husraden går skarvad i två djup, `polen.jpg` och `flod.jpg` speglas i skarven. Väggen runt fönsterkransen är `#f9f5ea`. Luckorna får inte täcka kransen när de är öppna: ställ dem utanför den. Papperstuppen: `tupp-bas` först, sedan `tupp-bit-01` till `-12`. Storkens underdel av näbben (`nabb`) ligger gömd och vrids 0 till 13 grader när den klapprar, aldrig åt andra hållet. Kafémannen är `130`:s `lager/kafeman.png`. Tåget är `lager/tag.png`.
-5. **Ljud:** prova `albatross-klapper-1` till storken. `fnys-1` till `-9` provas till visenten. Pusten och trägnisslet: sök i effekterna först, sedan på Openverse.
+5. **Ljud:** ~~Valet.~~ Klart 30/12 (Sanna: *"Ta dina förslag"*): `albatross-klapper-1`, `noshorning-puff-3`, `drak-pust-1`, `garderob-knarr-1`, `triceratops-steg-1`. Kvar att lägga i bygget: nivåerna, metallplinget (rad 42) och resten som i 140.
 6. **Bygget:** efter 138–140.
 
 ## Regelkoll

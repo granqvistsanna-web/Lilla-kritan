@@ -1,6 +1,6 @@
 # Städer 2: manus till de tio nya spelen
 
-**Status:** utkast av Claude 2026-12-30. Sakerna är valda av Sanna 30/12 (*"Ta dina förslag"*). Bilderna är gjorda 30/12 på hennes ord (*"Gör bilderna"*). Manuset, bilderna och inspelningen väntar på hennes ja. Planen för mixen står i [`resa-mixar-plan.md`](../resa-mixar-plan.md), receptet i [Städer 1](../stader-mix/manus.md).
+**Status:** manuset och bilderna är godkända av Sanna 2026-12-30 (*"Godkänn båda"*). Sakerna valde hon samma dag (*"Ta dina förslag"*). Inspelningen fick hennes ja samma dag. Planen för mixen står i [`resa-mixar-plan.md`](../resa-mixar-plan.md), receptet i [Städer 1](../stader-mix/manus.md).
 
 Malin, ElevenLabs v4. Öppningarna (*"Ett nytt pussel!"* med flera), *"Hmm … vad blir det?"* och jublet finns redan.
 
@@ -28,9 +28,14 @@ Frågan kommer efter bit 3 och det som avgör kommer sist. Snitten läggs efter 
 | Berlin | brevlådan | *Något gult.* | *En stolpe.* | *Ett lock.* | *En smal lucka.* | *Ett brev sticker ut!* | *En brevlåda!* |
 | Oslo | linbanan | *Något rött.* | *Ett fönster.* | *Ett fönster till.* | *En krok på taket.* | *En lång lina!* | *En linbana!* |
 | Brasilia | rullskridskon | *Något lila.* | *Gula snören.* | *En hög sko.* | *Ett hjul.* | *Ett hjul till!* | *En rullskridsko!* |
-| Helsingfors | termosen | *Något grönt.* | *Något långt.* | *Ett handtag.* | *En gul rand.* | *En liten kopp på toppen!* | *En termos!* |
+| Helsingfors | termosen | *Något grönt.* | *Grönt här också.* | *Ett handtag.* | *En gul rand.* | *En liten kopp på toppen!* | *En termos!* |
 
 Fem saker i fem färger. Barnvagnen är tom, ingen ligger i den.
+
+**Snitten är lagda 30/12**, se [`pussel-remsor.jpg`](pussel-remsor.jpg). Bitarna kommer i manusets ordning. Datan står i `produktion/youtube/pussel/pusseldata.py` (filmerna `pussel-stader2-1` till `-5`).
+
+- **Termosens bit 2 är ändrad** från *"Något långt."* till *"Grönt här också."* (Claudes förslag, godkänt av Sanna 30/12). Den gula randen delar kroppen på mitten, så ingen bit blir lång utan att randen syns för tidigt. Bit 2 är det gröna ovanför randen.
+- **Slutet på varje pussel** (Claudes val): barnvagnen gungar (`ding`), brevlådan skuttar (`pop`), linbanan gungar (`tindra`), rullskridskon rullar ut och in (`swoosh`), termosen skuttar (`klunk`).
 
 ## Teckningarna: fem saker där något händer
 
@@ -48,9 +53,21 @@ När svaret är sagt blir teckningen levande. Malin säger sin rad när det har 
 - **Tekannan visslar inte.** En vissling blir lätt gäll, så den bara ryker. Vill Sanna ha visslingen görs den låg och mjuk.
 - **Inga nya ljud eller ny musik behövs** om förslagen ovan duger. Alla sju filerna finns i `assets/ljud/effekter/` och `assets/ljud/musik/`.
 
+### Byggda 30/12
+
+Teckningarna ligger i `produktion/youtube/shorts/gissa/stader/` (`brodrost`, `kylskap`, `tekanna`, `speldosa`, `sapbubblor`), Malins rader i `assets/ljud/roster/stader-mix-2/`. De rörliga delarna (brödet, spaken, tekannans lock, vevens arm, bubblan) är egna lager ur samma bilder, gjorda med `assets/rekvisita/stader-mix-2/lager.py`.
+
+Det här skiljer sig från tabellen (Claudes val vid bygget, inte godkända av Sanna än):
+
+- **Kylskåpets ljud är bytta.** `gissa-dorr` är en dörrknackning och `surr` är en humla. I stället: `ugnslucka` när dörren öppnas, `lampa-klick` när det tänds, `flakt` mycket lågt medan dörren står öppen och `duns` lågt när den stängs. Lite kall dimma sjunker ur skåpet vid *"Här är det kallt."*
+- **Brödrosten:** brödet är blekt före och gyllenbrunt efter, och det ryker lite ur det. `pop` ligger under `kiosk-pling` när brödet hoppar upp.
+- **Tekannan:** `skrammel` mycket lågt när locket hoppar, utöver `blubb`.
+- **Speldosan:** vaggvisan spelas från början i 7 s. `pop` lågt när locket öppnas.
+- **Såpbubblorna:** den stora bubblan lossnar från ringen och svävar högst, fyra små blåses ur ringen och stannar lägre. `pop` mycket lågt för varje liten bubbla, `plopp` när den stora spricker.
+
 ## Bilderna
 
-Gjorda 2026-12-30 i Flow (Nano Banana 2.1, 0 krediter), två varianter per sak, med ryggsäcken som stilreferens och samma promptslut som Städer 1. Variant 1 är vald för alla nio. Väntar på Sannas ja.
+Gjorda 2026-12-30 i Flow (Nano Banana 2.1, 0 krediter), två varianter per sak, med ryggsäcken som stilreferens och samma promptslut som Städer 1. Variant 1 är vald för alla nio. Godkända av Sanna 30/12.
 
 - Original: `assets/rekvisita/stader-mix-2/original/`, utklippta med kant: `cut/`, alla tio på ett ark: [`oversikt.jpg`](../../../../assets/rekvisita/stader-mix-2/oversikt.jpg).
 - Brevlådan är reservbilden från 29/12 (`assets/rekvisita/stader-mix/cut/brevlada.png`).
@@ -88,7 +105,7 @@ Gjorda 2026-12-30 i Flow (Nano Banana 2.1, 0 krediter), två varianter per sak, 
 [happy] Ett hjul till!
 [happy] En rullskridsko!
 [curious] Något grönt.
-[curious] Något långt.
+[curious] Grönt här också.
 [curious] Ett handtag.
 [curious] En gul rand.
 [happy] En liten kopp på toppen!

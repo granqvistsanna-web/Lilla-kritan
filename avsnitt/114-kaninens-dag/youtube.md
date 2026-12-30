@@ -23,7 +23,7 @@ Lär dig klockan med kaninen 🕖 Kaninens dag | Tecknat för barn på svenska |
 ```
 Vad gör kaninen i dag? Först saknas klockan, så kritan ritar en. Tick, tack! Klockan har två visare, en liten och en stor. Nu går lilla visaren runt, och kaninens dag börjar.
 
-Klockan är sju: dags att vakna. Klockan är tio: dags att leka, och kaninen bygger ett högt torn. Klockan är tolv: dags att äta, men tallriken är tom. Vad ritar kritan då? Klockan är tre: dags att dricka. Klockan är fem: dags att bada, med ankan. Klockan är sex: dags att borsta tänderna. Och när klockan är sju igen har lilla visaren gått hela varvet runt. God natt, kaninen!
+Klockan är sju: dags att vakna. Klockan är tio: dags att leka, och kaninen bygger ett högt torn. Klockan är tolv: dags att äta, men tallriken är tom. Vad ritar kritan då? Klockan är tre: kaninen är ute, och det är dags att gunga. Oj, vad högt! Klockan är fem: dags att bada, med ankan. Klockan är sex: först välling, och sedan är det dags att borsta tänderna. Och när klockan är sju igen har lilla visaren gått hela varvet runt. God natt, kaninen!
 
 En berättelse om klockan för små barn, ungefär 1–4 år. Bara hela klockslag. Lilla visaren pekar på en siffra som lyser, stora visaren pekar rakt upp, och solen går över klockan. På kvällen kommer månen. Sex gånger får barnet gissa innan svaret kommer, och sist kommer hela dagen en gång till i sju bilder.
 
@@ -60,7 +60,7 @@ Tiderna är ur filmen med det nya introt (2026-12-30, 3,7 s längre). Före: 0:1
 ## Taggar
 
 ```
-klockan, lär dig klockan, klockan för barn, lära sig klockan, vad är klockan, hela klockslag, klockslag, lilla visaren, stora visaren, visare, dagens rutiner, rutiner för barn, morgonrutin, kvällsrutin, vakna, leka, äta, dricka, bada, borsta tänderna, sova, god natt, första orden, första orden för barn, ord för barn, lär dig ord, kanin, kaninen, morot, klossar, tecknat för barn, tecknat för barn på svenska, barnprogram på svenska, berättelse för barn, för de minsta, småbarn, små barn, 1 år, 2 år, 3 år, 4 år, lilla kritan
+klockan, lär dig klockan, klockan för barn, lära sig klockan, vad är klockan, hela klockslag, klockslag, lilla visaren, stora visaren, visare, dagens rutiner, rutiner för barn, morgonrutin, kvällsrutin, vakna, leka, äta, gunga, gungan, lekplats, bada, välling, borsta tänderna, sova, god natt, första orden, första orden för barn, ord för barn, lär dig ord, kanin, kaninen, morot, klossar, tecknat för barn, tecknat för barn på svenska, barnprogram på svenska, berättelse för barn, för de minsta, småbarn, små barn, 1 år, 2 år, 3 år, 4 år, lilla kritan
 ```
 
 ## Inställningar

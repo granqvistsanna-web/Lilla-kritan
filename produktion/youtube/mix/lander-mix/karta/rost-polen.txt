@@ -1,0 +1,11 @@
+karta-1  [warm] Titta, kartan!
+karta-2  [curious] Här ligger Polen.
+karta-3  [happy] Polens flagga!
+karta-4  [calm] Vit …
+karta-5  [calm] och röd.
+karta-6  [excited] Nu åker vi till Polen!
+flagga-1  [curious] En flagga!
+flagga-2  [curious] Vilken färg fattas?
+flagga-3  [happy] Röd!
+flagga-4  [warm] Vit och röd.
+flagga-5  [happy] Det är Polens flagga!

@@ -1,6 +1,6 @@
 # Kritans resa: kartan och flaggan (inslag i länder-mixen)
 
-**Status:** utkast från Claude 2026-12-30, inget är godkänt eller byggt. Sanna 30/12: *"lägg till ett kart recept med karta på läder och flagga att ha med i kritans resa länder mix"* (läst som *karta på länder*) och *"och sen kanske gissa flagga med fokus på färger"*.
+**Status:** utkast från Claude 2026-12-30, inget är godkänt. Prov är byggda för alla fyra länderna (Sanna 30/12: *"Bygg provet"*, *"Bygg de tre andra"*) och väntar på henne. Sanna 30/12: *"lägg till ett kart recept med karta på läder och flagga att ha med i kritans resa länder mix"* (läst som *karta på länder*) och *"och sen kanske gissa flagga med fokus på färger"*.
 
 Två korta inslag som bara finns i mixen av länderresorna, inte i resorna själva:
 
@@ -52,7 +52,7 @@ Fokus på färgerna. Barnet behöver inte kunna landet, bara se vilken färg som
 
 | Steg | Tid | Bild | Malin |
 |---|---|---|---|
-| 1. Flaggan ritas | 0–8 s | Tomt papper. Kritan ritar flaggans kontur och fyller alla fält utom ett, som står kvar pappersvitt med streckad kant | efter första fältet: *"En flagga!"* |
+| 1. Flaggan ritas | 0–8 s | Tomt papper. Kritan ritar flaggans kontur och fyller alla fält utom ett, som står kvar pappersvitt med streckad kant | när kritan har fyllt sitt: *"En flagga!"* |
 | 2. Frågan | 8–11 s | Tre färgklickar av krita poppar upp under flaggan: den rätta och två som inte finns i flaggan | *"Vilken färg fattas?"* |
 | 3. Gisspaus | 11–15 s | Stilla, minst 4 s. Klickarna gungar svagt i tur och ordning | tyst, bara musiken |
 | 4. Svaret | 15–21 s | Kritan flyger till rätt klick, tar färgen och fyller fältet inifrån. Pop | när fältet är fyllt: *"Röd!"* |
@@ -63,6 +63,8 @@ Fokus på färgerna. Barnet behöver inte kunna landet, bara se vilken färg som
 - **De två felaktiga färgerna finns inte i flaggan** och ligger långt från den rätta (inte orange bredvid röd).
 - Frågan är alltid *"Vilken färg fattas?"*. Aldrig *"Vad kan det vara?"*.
 - Djuret i steg 5 är ett av resans djur, utan namn (*kängurun*, *påfågeln*). Det får inte vara ett djur som finns i ett pussel eller ett ljud i samma mix.
+- **Det vita som ligger på färgen som fattas syns först när färgen kommer.** Kubas stjärna dyker upp när trekanten blir röd, och Australiens stjärnor och de vita korsen när flaggan blir blå. Stjärnorna ritas alltså inte med kontur först.
+- **Australien:** före frågan drar kritan det röda korset och de röda snedstrecken i hörnet. När det blå är fyllt säger Malin *"Titta, stjärnor!"* och stjärnorna får gul kritkontur.
 - Renderas utan musik, som de andra spelen. Mellanrummets spår läggs på en gång.
 
 ## Flaggorna
@@ -80,15 +82,18 @@ Förslag på de fyra länderna: de tre länderresorna och Polen (141), som ocks�
 - Ovanpå kodformen ligger svagt kritkorn och den vanliga vita klistermärkeskanten (skillen `vita-kanter`). Färgerna är flaggans egna, lite mjukare i ton som resten av papperet, men orange ska förbli orange och inte bli gul.
 - Australien och Kuba har samma tre färgord. De ligger därför inte intill varandra i mixen, och i Gissa flaggan fattas olika färger (blå och röd).
 - Alla flaggor är lika höga i bild. Bredden följer flaggans egna mått.
-- **Australiens flagga har många detaljer.** Malin säger bara färgerna och *"Titta, stjärnor!"*. Hörnflaggan nämns inte.
+- **Australiens flagga har många detaljer.** Malin säger bara färgerna och *"Titta, stjärnor!"* (i Gissa flaggan). Hörnflaggan nämns inte. Det blå är lite ljusare än flaggans eget (`#17338C` mot `#012169`), för det riktiga blir nästan svart som färgklick.
+- **När färgen sägs** får de stora fälten gul kritkontur på kanten. Små former (stjärnorna, Australiens röda kors) får konturen runt sig, så att formen syns.
 - Kontrollera varje flagga mot landets officiella mått före bygget, och igen i QA-passet.
 
 ## Länderna på kartan
 
-- Kartan är ritad för hand och stämmer inte exakt med en riktig karta. Landets kontur tas ur en fri karta (Natural Earth), förenklas till få mjuka bågar och passas in för hand på vår karta.
+- Kartan är ritad för hand och stämmer inte exakt med en riktig karta. Landets kontur tas därför ur kartbilden själv: kusten där det gröna tar slut, och gränsen inåt land en månghörning satt för hand (`prep.py`).
 - **Australien** är hela den lösa ön nere till höger. **Indien** är halvön som pekar neråt i söder om Asien.
-- **Kuba** finns inte på kartan. Den ritas dit i en egen kopia av kartan, som Madagaskar fick (`varldskarta-madagaskar.jpg`).
-- **Polen och Kuba är små.** Därför klippet till det närmare utsnittet i steg 3. I helbilden får de en gul ring runt sig så att barnet ser var de är.
+- **Kuba** finns inte på kartan. Den är inlagd i mixens egen kopia av kartan (`karta/data/varldskarta-lander.jpg`), gjord som Madagaskars. Ön är större än den skulle vara, annars får kanten och konturen inte plats. Resans bussintro (140) har inte Kuba på sitt klot än.
+- **Polen och Kuba är små.** Det närmare utsnittet zoomar högst 4 gånger, sedan blir kartbilden suddig, så Polen är ca 300 px brett där. I helbilden pekar kritan ut landet, och i slutet sitter flaggan på det. Ingen gul ring.
+- **Australien** ligger vid kartans högerkant. Där byter land och flagga sida: landet till höger, flaggan till vänster.
+- **Ordningen** i proven är resornas nummer: Australien, Indien, Kuba, Polen. Då ligger Australien och Kuba inte intill varandra. Flaggorna från länderna före sitter kvar på hela kartan.
 
 ## Malins repliker
 
@@ -109,7 +114,7 @@ En tagning per land för Kartan och en för Gissa flaggan, delade vid pauserna. 
 [warm] Orange, vit och grön. Det är Indiens flagga!
 ```
 
-Ungefär 250 tecken per land, alltså runt 1 000 för hela mixen. Fråga före krediter.
+Varje replik spelas in som en egen fil (`eleven-repliker.py`). De tre repliker som är lika i alla länder (*"Titta, kartan!"*, *"En flagga!"*, *"Vilken färg fattas?"*) är samma inspelning överallt. Ungefär 250 tecken för första landet och 100–230 för nästa. Fråga före krediter.
 
 **Andra språk:** raderna skrivs om för varje språk, inte ord för ord. I den polska mixen bor barnen i Polen, så Polens karta säger *vår flagga* i stället för att peka ut ett land långt bort.
 
@@ -117,7 +122,7 @@ Ungefär 250 tecken per land, alltså runt 1 000 för hela mixen. Fråga före k
 
 - Byggs i fframes: [`produktion/youtube/mix/lander-mix/karta/`](../produktion/youtube/mix/lander-mix/karta/README.md), ett klipp per land och inslag (`bash bygg.sh <land>`).
 - Flaggornas mått och färger står per land i `land()` i `src/lib.rs`, så att Kartan och Gissa flaggan ritar samma flagga. Landets kontur på kartan räknas av `prep.py`.
-- **Provet med Indien är byggt 2026-12-30** (`film/prov-indien.mp4`) och väntar på Sanna. De andra tre länderna görs efter hennes ja.
+- **Proven är byggda 2026-12-30** (`film/prov-<land>.mp4`, fyra länder) och väntar på Sanna. Kvar: djuret bakom flaggan och inslagens plats i mixen.
 
 ## Frågor till Sanna
 

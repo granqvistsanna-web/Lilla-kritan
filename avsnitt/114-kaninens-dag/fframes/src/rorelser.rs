@@ -19,7 +19,8 @@ pub fn klockslag(n: usize, s: f64) -> f64 { let g = GLID[n]; mix(g[0], g[1], e(s
 /// den korta visarens vinkel, medurs från tolv
 pub fn visare(h: f64) -> f64 { h * 30. }
 /// avståndet från klockans mitt: i bågen, och helt gömd bakom klockan (som går upp och ner som bakom en kulle)
-pub const BAGE: f64 = 480.; pub const BAKOM: f64 = 195.;
+/// 450 (före 480) sedan Sanna 2026-12-30 (*"sun is clipped"*): klockan tolv är strålarna minst 30 px från bildens överkant
+pub const BAGE: f64 = 450.; pub const BAKOM: f64 = 195.;
 /// solens [vinkel (180 vänster, 90 rakt över), avstånd]: tabellen i receptet, rakt mellan klockslagen
 pub fn solen(h: f64) -> P2 {
     if h < 7. { let k = e(h, 5.7, 7.); return [mix(185., 163., k), mix(BAKOM, BAGE, k)]; }
@@ -452,6 +453,8 @@ pub fn flaska(s: f64) -> (P2, f64, f64) { let (q, v, _, tom) = r112::flaska(s); 
 pub const PALL_D: P2 = [39., r112::PALL.1[1]];
 /// här står kaninen när vandringen är slut: vid pallen, och bredvid badkaret
 pub const VID_PALL: f64 = -60.; pub const VID_KAR: f64 = -470.;
+/// klockan sex ligger pallen så här långt till vänster om handfatet: kaninen går från den ena till den andra utan klipp, och ingen av dem syns i den andras bild
+pub const PALL_X: f64 = -1045.;
 /// Badkaret är 1,3 gånger 112:s (Sanna 2026-12-25, *"bigger bathtub"*): mitten, skalan och kantens överkant. Vänstra änden står kvar, så att
 /// det inte når kaninen som står bredvid
 pub const KST: f64 = 1.3; pub const KARS: f64 = r112::TS * KST;
@@ -466,14 +469,91 @@ pub const BAD_VY: [f64; 3] = [-60., 372., 0.94];
 /// 112:s anka, på samma plats mot kaninen och kanten
 pub fn ankan(s: f64) -> (P2, f64, f64, bool) { let (q, v, b, pa_huvudet) = r112::ankan(s); ([q[0] + I_BADET[0], q[1] + I_BADET[1]], v, b, pa_huvudet) }
 
+// ---- gungar (klockan tre, Sanna 2026-12-30: *"kan vara leker ute på lekplatsen typ gungar"*) ----
+// 109:s gunga (alg.rs `G`, `gl`, `gung_rita`), sedd rakt framifrån: ramen står still, repen och sitsen flyttas av repets vinkel, och kaninen
+// kommer mot oss och bort. Gungans mitt är världens x 0. Måtten är bildens px (gungstallning.png, 1818 × 1187).
+pub const GQ: f64 = 0.86;
+const G_MITT: f64 = 909.; const G_B: P2 = [2.07, 1.5]; const G_Y0: f64 = 170.; const G_SITS: f64 = 985.; const G_REP: f64 = 815.; const G_MAX: f64 = 30.; const G_FOT: f64 = 1175.; const G_U0: f64 = 634.;
+/// ett varv fram och tillbaka
+pub const G_T: f64 = 2.6;
+/// repens mitt i bilden
+const REP: P2 = [489., 781.];
+/// här stannar kaninen och ser gungan, bredvid sitsen
+pub const VID_GUNGA: f64 = -560.;
+/// kaninen går fram framför sitsen, hoppar rakt upp på den och landar
+pub const G_GAR: P2 = [3.1, 2.38]; pub const G_HOPP: P2 = [6.1, 0.8]; pub const G_LAND: f64 = G_HOPP[0] + G_HOPP[1];
+/// tassarna tar repen, en i taget
+const G_TAR: P2 = [8.75, 9.35];
+/// klippen: halvnära när den gungar lågt, helbild när det går högt, halvnära när den stannar
+pub const G_KLIPP: [f64; 3] = [10.9, 14.9, 23.9];
+/// gungans mitt längst fram, varv n
+pub const fn g_fram(n: usize) -> f64 { G_LAND + 0.75 * G_T + G_T * n as f64 }
+/// bildens px → världen
+pub fn gunga_m() -> M { mul(fl(-G_MITT * GQ, MARK - G_FOT * GQ), sk(GQ, GQ)) }
+/// hur högt den gungar 0–1: gungar till när kaninen landar, lågt när båda tassarna håller, högt från rad 85, och stannar i rad 87
+pub fn g_styrka(s: f64) -> f64 { mix(mix(0.06 * e(s, G_LAND, G_LAND + 0.3), 0.42, e(s, 9.9, 11.4)), 1., e(s, 15.1, 16.7)) * (1. - e(s, 24.4, 27.4)) }
+/// repets vinkel −1–1 av 30 grader, + = mot oss
+pub fn g_vn(s: f64) -> f64 { -g_styrka(s) * (2. * PI * (s - G_LAND) / G_T).sin() }
+/// storleken och sitsens höjd (bildens px) ur vinkeln
+fn g_lage(vn: f64) -> P2 { let r = (vn * G_MAX).to_radians(); [1. / (1. - r.sin() / 4.), G_SITS - G_REP * (1. - r.cos())] }
+/// vänster rep, höger rep och sitsen, i bildens px
+pub fn g_delar(vn: f64) -> [M; 3] {
+    let [k, y] = g_lage(vn);
+    let (b, by) = (G_B[0] * k, G_B[1] * k);
+    let yr = y + (800. - 906.) * by;
+    let rep = |x: f64| { let sy = (yr - G_Y0) / (800. - G_Y0); let sh = (x - G_U0) * (b - G_B[0]) / (yr - G_Y0) * sy;
+        mul(mul(fl(G_MITT + (x - G_U0) * G_B[0], G_Y0), [1.7, 0., sh, sy, 0., 0.]), fl(-x, -G_Y0)) };
+    [rep(REP[0]), rep(REP[1]), mul(mul(fl(G_MITT, y), sk(b, by)), fl(-G_U0, -906.))]
+}
+/// repets mitt i världen på höjden y
+pub fn repet(vn: f64, i: usize, y: f64) -> f64 { let m = mul(gunga_m(), g_delar(vn)[i]); let (a, b) = (pa(m, [REP[i], 170.]), pa(m, [REP[i], 800.])); mix(a[0], b[0], (y - a[1]) / (b[1] - a[1])) }
+pub fn gungar(s: f64) -> Fig {
+    let (vn, sitter) = (g_vn(s), e(s, G_HOPP[0] + 0.35, G_LAND));
+    let mut f = ansikten(s, &[(0., "glad"), (1.05, "jatteglad"), (2.35, "glad"), (G_HOPP[0], "jatteglad"), (G_LAND + 0.9, "glad"), (18.65, "fnissig"), (20.0, "glad"), (22.1, "fnissig"), (24.0, "glad"), (24.6, "fnissig"), (26.4, "jatteglad"), (27.9, "glad")]);
+    // högt: jätteglad varje gång den är längst fram, utom när den redan fnissar
+    let fniss = stund(s, 18.4, 20.2, 0.2) + stund(s, 21.9, 24.2, 0.2);
+    f = bl(&f, &u("jatteglad"), kl(0., 1., (g_styrka(s) - 0.75) / 0.1) * kl(0., 1., 3. * vn - 0.6) * (1. - fniss));
+    let (amp, gf, gp, x) = gar(s, G_GAR[0], G_GAR[1], VID_GUNGA, 0.);
+    f = bl(&f, &gf, amp);
+    let mut p = KANIN.blanda_rak(&KANIN.blanda_rak(&liv(&f, &p0(), s), &gp, if amp > 0. { 1. } else { 0. }), &liv(&f, &sitt(), s), sitter);
+    // ser gungan, öronen upp. Sedan på oss, och nickar efter frågan
+    let ser = stund(s, -1., 0.95, 0.3) + stund(s, 2.5, 3.5, 0.3);
+    f.titt = mix2(f.titt, [11., -1.], ser); p.rikt += 0.35 * ser; p.oron = p.oron.map(|o| o - 8. * ser);
+    if s > 1.15 && s < 2.4 { (f, p) = KANIN.nicka(&f, &p, s - 1.15, 1.15, 2.); }
+    // tittar på repet den tar
+    f.titt = mix2(mix2(f.titt, [-10., -3.], stund(s, 8.45, 9.2, 0.2)), [10., -3.], stund(s, 9.15, 9.9, 0.2));
+    // 109:s gungställning: tittar upp längst fram, fötterna sträcks fram, öronen släpar efter
+    let (fr, ba, slap) = (vn.max(0.), (-vn).max(0.), g_vn(s - 0.22));
+    p.upp += 0.35 * fr - 0.3 * ba; p.ben = p.ben.map(|b| b + 10. * fr - 6. * ba); p.strack += 0.02 * vn; p.oron = p.oron.map(|o| o - 11. * slap);
+    // det kittlar i tassarna: fötterna vickar växelvis
+    let vick = 9. * stund(s, 24.3, 26.6, 0.4);
+    p.ben = [p.ben[0] + vick * sv(1.6, s), p.ben[1] - vick * sv(1.6, s)];
+    let [k, y] = g_lage(vn);
+    // sittställningen är sänkt 48 px, som på pallen
+    let sits = |y: f64, k: f64| pa(gunga_m(), [0., y])[1] + 48. * k;
+    let q = hopp(s, G_HOPP[0], G_HOPP[1], [x, MARK], [0., sits(G_SITS, 1.)], 105., &mut p);
+    let mut fig = Fig::ny(f, p, q[0], q[1]);
+    if s >= G_LAND { (fig.sk, fig.y) = (k, sits(y, k)); }
+    // riggens egna armar, bakom kroppen: vinkeln där tassen ligger på repet
+    for i in 0..2 { let tar = e(s, G_TAR[i], G_TAR[i] + 0.5); if tar > 0. {
+        // tre steg (Newton) räcker: avståndet från kroppens mitt ändras med armens längd gånger sinus av vinkeln
+        let ([a, h], fran) = (<[P2; 2]>::from(fig.arm(i)), fig.p.armar[i]);
+        let mut v = 50f64;
+        for _ in 0..4 { fig.p.armar[i] = v + 37.; let t = fig.varld(fig.tass(i).0);
+            let fel = (t[0] - repet(vn, i, t[1])) * if i == 0 { -1. } else { 1. };
+            v = (v + (fel / (K * fig.sk * (h[0] - a[0]).hypot(h[1] - a[1]) * v.to_radians().sin())).to_degrees()).clamp(15., 85.); }
+        fig.p.armar[i] = mix(fran, v + 37., tar); } }
+    fig
+}
+
 // ---- provfilmen ----
 #[derive(Clone, Copy, PartialEq)]
-pub enum Klipp { Klocka(usize), Vaknar, Bygger, Ater, Dricker, Badar, Plaskar, Borstar, Somnar }
+pub enum Klipp { Klocka(usize), Vaknar, Bygger, Ater, Gungar, Dricker, Badar, Plaskar, Borstar, Somnar }
 use Klipp::*;
 /// klippen i manusordning: (skylten, längden, vad)
-pub const KLIPP: [(&str, f64, Klipp); 15] = [("klockan fem till sju", 4.0, Klocka(0)), ("vaknar", 13.6, Vaknar), ("klockan sju till tio", 4.3, Klocka(1)), ("bygger tornet", 19.6, Bygger), ("klockan tio till tolv", 4.0, Klocka(2)), ("äter moroten", 25.8, Ater),
-    ("klockan tolv till tre", 4.3, Klocka(3)), ("dricker (112)", 8.8, Dricker), ("klockan tre till fem", 4.0, Klocka(4)), ("badar (112)", r112::NARA[0], Badar), ("plaskar (112)", 9.4, Plaskar),
-    ("klockan fem till sex", 4.0, Klocka(5)), ("borstar tänderna (112)", 8.4, Borstar), ("klockan sex till sju", 8.8, Klocka(6)), ("somnar", 14.0, Somnar)];
+pub const KLIPP: [(&str, f64, Klipp); 16] = [("klockan fem till sju", 4.0, Klocka(0)), ("vaknar", 13.6, Vaknar), ("klockan sju till tio", 4.3, Klocka(1)), ("bygger tornet", 19.6, Bygger), ("klockan tio till tolv", 4.0, Klocka(2)), ("äter moroten", 25.8, Ater),
+    ("klockan tolv till tre", 4.3, Klocka(3)), ("gungar", 28.2, Gungar), ("klockan tre till fem", 4.0, Klocka(4)), ("badar (112)", r112::NARA[0], Badar), ("plaskar (112)", 9.4, Plaskar),
+    ("klockan fem till sex", 4.0, Klocka(5)), ("dricker (112)", 8.8, Dricker), ("borstar tänderna (112)", 8.9, Borstar), ("klockan sex till sju", 8.8, Klocka(6)), ("somnar", 14.0, Somnar)];
 /// (klippets nummer, tiden i klippet)
 pub fn klipp(t: f64) -> (usize, f64) { let mut a = 0.; for (i, k) in KLIPP.iter().enumerate() { if t < a + k.1 { return (i, t - a); } a += k.1; } (KLIPP.len() - 1, KLIPP[KLIPP.len() - 1].1 - 1e-3) }
 pub fn start(v: Klipp) -> f64 { KLIPP.iter().take_while(|k| k.2 != v).map(|k| k.1).sum() }
@@ -487,7 +567,7 @@ fn badet(v: Klipp, s: f64) -> Fig {
     q.x += I_BADET[0] * i; q.y += I_BADET[1] * mjuk(i) - HOGRE * (PI * i.powf(0.63)).sin().powi(2);
     q
 }
-pub fn fig(v: Klipp, s: f64) -> Fig { match v { Vaknar => vaknar(s), Bygger => bygger(s), Ater => ater(s), Somnar => somnar(s), Dricker => dricker(s), Badar | Plaskar => badet(v, s), _ => r112::borstar(s) } }
+pub fn fig(v: Klipp, s: f64) -> Fig { match v { Vaknar => vaknar(s), Bygger => bygger(s), Ater => ater(s), Somnar => somnar(s), Gungar => gungar(s), Dricker => dricker(s), Badar | Plaskar => badet(v, s), _ => r112::borstar(s) } }
 
 #[cfg(test)]
 mod test {
@@ -553,6 +633,22 @@ mod test {
         for (v, d) in [(Badar, r112::NARA[0]), (Plaskar, 9.4)] { for n in 0..(d * 30.) as usize { let q = fig(v, n as f64 / 30.);
             if q.x - 95. < ande && q.x + 95. > ande { assert!(q.y < KANT, "fötterna genom badkarets ände vid {:.2}: x {:.0} y {:.0}, kanten {KANT:.0}", n as f64 / 30., q.x, q.y); } } }
         assert!((fig(Plaskar, 1.).y - r112::plaskar(1.).y - I_BADET[1]).abs() < 1e-9);
+    }
+    /// Gungan: tassarna ligger på repen, fötterna syns under kroppen, kroppen är mellan repen, och hoppet upp går mellan dem
+    #[test]
+    fn gungan() {
+        let rx = |s: f64, i: usize, y: f64| repet(g_vn(s), i, y);
+        for n in (G_HOPP[0] * 60.) as usize..(28.2 * 60.) as usize { let s = n as f64 / 60.; let q = gungar(s);
+            let (l, h) = (q.varld([234., 575.]), q.varld([779., 575.]));
+            assert!(l[0] > rx(s, 0, l[1]) + 20. && h[0] < rx(s, 1, h[1]) - 20., "kroppen i repet vid {s:.2}");
+            if s > G_TAR[1] + 0.5 { for i in 0..2 { let t = q.varld(q.tass(i).0); assert!((t[0] - rx(s, i, t[1])).abs() < 8., "tass {i} {:.0} px från repet vid {s:.2}", t[0] - rx(s, i, t[1])); } }
+            // foten (mitt i bildens tår) kring benets fäste
+            if s > G_LAND { for (i, (b, fot)) in [([435., 839.], [400., 915.]), ([601., 835.], [640., 915.])].into_iter().enumerate() {
+                let v = if i == 0 { q.p.ben[0] } else { -q.p.ben[1] };
+                let t = pa(mul(fl(0., q.p.sank + q.p.ben_y[i]), kring(vr(v), b)), fot);
+                assert!(!i_kroppen(&q, t, -12.), "fot {i} gömd bakom kroppen vid {s:.2}"); } } }
+        // Malin säger "Oj, vad högt!" efter första gången längst fram, och gungan står still när rad 87 är slut
+        assert!(g_vn(g_fram(3)) > 0.9 && g_vn(g_fram(2)) < 0.45 && g_vn(28.) == 0.);
     }
     /// hoppen: fötterna är över pallens låga steg, och över sängkanten när de landar på madrassen
     #[test]

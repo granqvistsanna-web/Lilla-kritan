@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – tekanna</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, oval, klamp, mjukt, effekt } from '../stad.js';
+// Städer 2 (2026-12-30). Ånga stiger ur pipen och locket (egen bild) skallrar lite. Kannan visslar inte.
+const ROST = 'assets/ljud/roster/stader-mix-2/', B = '/produktion/youtube/shorts/gissa/stader/bilder/';
+const SEK = 6.8, HOPP = [0.7, 1.35, 1.8, 2.7, 3.3, 3.75, 4.6, 5.2];
+const igang = u => mjukt(u / 0.6) * (1 - mjukt((u - SEK + 0.8) / 0.8));
+stad('tekanna', {
+  fil: 'assets/rekvisita/stader-mix-2/cut/tekanna.png', w: 1313, h: 875, hojd: 460,
+  former: {
+    kanna: kurva([[655, 300], [800, 292], [930, 330], [1010, 420], [1044, 540], [1010, 680], [900, 780], [760, 822], [655, 830], [540, 822], [400, 780], [300, 690], [264, 540], [300, 400], [390, 322], [520, 294]]),
+    lock: kurva([[402, 268], [450, 212], [540, 176], [655, 164], [770, 176], [860, 212], [912, 268], [840, 302], [655, 327], [470, 302]]),
+    knopp: oval(655, 124, 80),
+    pip: kurva([[1010, 440], [1070, 426], [1120, 370], [1150, 316], [1200, 298], [1256, 312], [1250, 360], [1212, 420], [1196, 520], [1150, 610], [1080, 664], [1004, 684], [1034, 560]]),
+  },
+  g: ({ kontur, fyll, drag }) => {
+    let lock, anga;
+    const O = '#B5522A', F = '#F29254';
+    const hopp = u => HOPP.reduce((s, t, i) => { const k = (u - t) / 0.3; return k > 0 && k < 1 ? [Math.sin(Math.PI * k) * (i % 2 ? 8 : 13), Math.sin(Math.PI * k) * (i % 2 ? -1.4 : 1.8)] : s; }, [0, 0]);
+    return {
+      rost: 3, svar: 'En tekanna!', fragaFore: 'pip', under: ['pip'],
+      streck: [kontur('kanna', 2.0, O), fyll('orange', 'kanna', F, 2.8), kontur('lock', 0.9, O), fyll('lockfarg', 'lock', '#EE7238', 0.7), kontur('knopp', 0.45, '#B98A1F'), fyll('gul', 'knopp', '#F4C84A', 0.35),
+        drag('handtag', linje([[300, 330], [220, 302], [130, 340], [82, 440], [84, 540], [130, 630], [220, 664], [292, 640]]), F, 74, 1.0),
+        kontur('pip', 0.9, O), fyll('pipfarg', 'pip', F, 0.7)],
+      liv: {
+        sek: SEK,
+        lager: ({ inne, fram, el }) => {
+          el('path', { d: 'M404 270 Q655 352 910 270 Q655 318 404 270 Z', fill: '#8E3D1C' }, inne);   // kannans öppning, syns bara när locket lyfter
+          lock = el('image', { href: B + 'tekanna-lock.png', width: 1313, height: 875 }, inne);
+          anga = [[1218, 0], [1246, 0.75], [1206, 1.5], [1238, 2.25], [1224, 2.9]].map(([x, t0]) => [el('path', { fill: 'none', stroke: '#8FA9B8', 'stroke-width': 46, 'stroke-linecap': 'round', filter: 'url(#vax)' }, fram), x, t0]);
+        },
+        rita: u => {
+          const [dy, v] = hopp(u); lock.setAttribute('transform', `translate(0 ${(-dy).toFixed(1)}) rotate(${v.toFixed(2)} 655 290)`);
+          for (const [p, x, t0] of anga) {
+            const w = u - 0.25 - t0, k = w / 3 % 1, syns = w > 0 ? mjukt(k / 0.25) * (1 - mjukt((k - 0.55) / 0.45)) * igang(u) : 0, y = 262 - 250 * k;   // som kokets ånga, i tekannans skala (bilden är 1,7 gånger större)
+            p.setAttribute('d', linje([0, 1, 2, 3, 4, 5].map(i => [x + i * 8 + (14 + 8 * i) * Math.sin(i * 1.15 + u * 2 + t0), y - i * 46 * (0.6 + 0.5 * k)])));
+            p.setAttribute('opacity', syns.toFixed(3));
+          }
+        },
+        klipp: [[0.15, effekt('blubb', 1), { vol: 0.9 }], [2.3, effekt('blubb', 2), { vol: 0.7 }], [4.3, effekt('blubb', 1), { vol: 0.8 }],
+          [0.75, effekt('skrammel', 1), { vol: 0.2 }], [2.75, effekt('skrammel', 2), { vol: 0.2 }], [4.65, effekt('skrammel', 1), { vol: 0.18 }],
+          [1.25, ROST + 'tekanna-saga.m4a', { vol: 2.5, tal: 'Vattnet är varmt. Nu ryker det!' }]],
+      },
+    };
+  },
+});
+</script>
+</html>

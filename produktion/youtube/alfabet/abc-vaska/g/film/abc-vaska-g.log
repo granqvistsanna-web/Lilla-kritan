@@ -1,0 +1,14 @@
+rendering 8451 frames
+frames 846/8451 (10%) 9.6s
+frames 1691/8451 (20%) 20.2s
+frames 2536/8451 (30%) 30.5s
+frames 3381/8451 (40%) 43.3s
+frames 4226/8451 (50%) 54.2s
+frames 5071/8451 (60%) 64.8s
+frames 5916/8451 (70%) 76.6s
+frames 6761/8451 (80%) 89.9s
+frames 7606/8451 (90%) 100.5s
+frames 8451/8451 (100%) 112.7s
+encoding audio
+wrote film/abc-vaska-g.mp4 in 122.2s
+film/abc-vaska-g.mp4 frames 0..8451 (0.00s..281.70s) 1920x1080 in 122.2s

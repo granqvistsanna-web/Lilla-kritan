@@ -1,0 +1,13 @@
+karta-1  [warm] Titta, kartan!
+karta-2  [curious] Här ligger Australien.
+karta-3  [happy] Australiens flagga!
+karta-4  [calm] Blå …
+karta-5  [calm] vit …
+karta-6  [calm] och röd.
+karta-7  [excited] Nu åker vi till Australien!
+flagga-1  [curious] En flagga!
+flagga-2  [curious] Vilken färg fattas?
+flagga-3  [happy] Blå!
+flagga-6  [excited] Titta, stjärnor!
+flagga-4  [warm] Blå, vit och röd.
+flagga-5  [happy] Det är Australiens flagga!

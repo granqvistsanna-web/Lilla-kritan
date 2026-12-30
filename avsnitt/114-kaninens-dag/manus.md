@@ -20,7 +20,23 @@ Sanna om förhandsvisningen utan röst: *"I like the transitions but i would lik
 
 **✅ Godkänt av Sanna 2026-12-25 (*"Approve the lines"*):** de 23 nya raderna och den ändrade rad 08 och 40 (märkta **ny** och **ändrad** i tabellen). Manuset som godkändes 2026-12-24 hade 48 repliker, nu är det 71. Raderna 60–74 ligger mellan 31 och 32 (numren är bara namn på röstfilerna). Hon valde inte *pekaren*, så raderna säger *visaren*.
 
-## Putsen 2026-12-30 (inte sedd av Sanna)
+## Feedback 2026-12-30 kl. 9 (på putsade filmen från 01:21)
+
+Sju punkter från Sanna. Hon valde själv de tre öppna sakerna (frågorna i chatten): musiken **bara i introt**, vällingen **flyttad till kvällen**, och de nya replikerna **spelas in direkt**. Replikerna och lösningarna är Claudes förslag och är inte sedda av Sanna förrän filmen ligger under *Att granska*.
+
+| Tid | Hon sa | Gjort |
+|---|---|---|
+| 1:19 | *"makes to the right but toys enter to left, fix please."* | Rad 15: kaninen ser något till **vänster** och går åt vänster till klossarna, som kommer in från vänster. Klossarna står kvar till vänster om kaninen, som tornbygget kräver |
+| 1:51 | *"remove bg music"* | Musiken (Landet) hörs bara i introt, 7 s, och tonar bort innan Malin börjar. Resten av filmen har röst och ljudeffekter. Ute vid gungan ligger ett lågt fågelkvitter |
+| 1:56 | *"su n is clipped"* | Solens båge över den stora klockan är lägre, så att hela solen med strålarna ryms i bild klockan tolv. Klockan står kvar mitt i bilden |
+| 2:43 | *"maybe a bit more fun and playful script and interaction betweeen bunny and malin to make it more engagng"* | Från klockan tre pratar Malin med kaninen i varje scen: en fråga, kaninens ljud till svar och en reaktion som säger något nytt. Tolv nya rader, se tabellen *Rader*. Morgonen och förmiddagen (rad 01–31) är orörda: de hör till tagning 1 och 2, och en ny rad mitt i en gammal tagning låter ihopklippt. Vill Sanna ha samma ton där spelas de två tagningarna in om (ca 1 300 tecken) |
+| 2:58 | *"kl 3 kanske kan vara leker ute på lekplatsen typ gungar"* | **Klockan tre: kaninen är ute och gungar.** Gungställningen från 109, gräs längs marken, himlen i klockslagets turkos utan tapet. Märket *gungar* ersätter *dricker* |
+| 3:08 | *"kl 3 är lite tidigt för välling"* | Vällingen ligger **klockan sex, före tandborstningen**: kaninen gäspar, *"Är du trött nu, kaninen?"*, *"Då blir det välling."* Sedan går den vidare till handfatet. Vällingen har inget eget märke, klockan sex är fortfarande *borsta tänderna* |
+| 3:11 | *"better contrast of bottle"* | Flaskan har tydligare glas (mellanblått med en ljus strimma och en mörkare kant i glasets egen färg) och varmare, starkare välling |
+
+**Rösten:** tagning 3 (eftermiddagen och kvällen före sju, 29 repliker, 928 tecken) och tagning 5 (dagsarket, 9 repliker, 261 tecken) är inspelade om som hela tagningar 2026-12-30, Malin, Eleven v4, **1 189 tecken**. Alla 38 filer säger sin rad. De gamla filerna ligger i `produktion/ljud-original/roster/kaninens-dag/filer-1228/`, tagningarna i `…/1230/`. Tagning 1, 2 och 4 är orörda. 82 repliker nu (71 före).
+
+## Putsen 2026-12-30 (sedd av Sanna 30/12 kl. 9, se feedbacken ovan)
 
 Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consider how to make more visually stunning and egaging. use more new music bg long soundtrack on low"*. Allt nedan är Claudes förslag. Replikerna, rörelserna och klippen är orörda, filmen är 3,7 s längre (5:40,6 före kortet).
 
@@ -56,12 +72,12 @@ Sanna 2026-12-30: *"114 Kaninens dag polish design and more eneging intro. consi
 | **Titel** | Kaninens dag (avsnitt 114) |
 | **YouTube-titel (förslag)** | *Kaninens dag 🕖 Lär dig klockan \| Första orden för små barn \| Lilla Kritan* |
 | **Figur (1)** | **kaninen** ([`kaninen-kanel`](../../karaktarer/kaninen-kanel.md)) |
-| **Plats (1)** | papperet: en ljus färg per klockslag ovanför golvlinjen, vitt golv `#FAF8F2` under den. Inga grästuvor, det är inne |
-| **Klockslagen (7)** | sju vakna · tio leka · tolv äta · tre dricka · fem bada · sex borsta tänderna · sju sova |
+| **Plats (1)** | papperet: en ljus färg per klockslag ovanför golvlinjen, vitt golv `#FAF8F2` under den. Inne utan grästuvor. Klockan tre är kaninen ute: gräs längs marken, ingen tapet |
+| **Klockslagen (7)** | sju vakna · tio leka · tolv äta · tre gunga (ute) · fem bada · sex välling och borsta tänderna · sju sova |
 | **Kritans teckningar** | **klockan** (den saknas på papperet) och **moroten** (tallriken är tom) |
-| **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, dricker, badar, borstar tänderna, sover. På dagsarket ett i taget stort bredvid klockan, sedan i en rad med klockslaget som siffra över varje |
+| **Klistermärken (7)** | kaninen i handlingen: vaknar, leker, äter, gungar, badar, borstar tänderna, sover. På dagsarket ett i taget stort bredvid klockan, sedan i en rad med klockslaget som siffra över varje |
 | **Kärna** | Klockan visar ett klockslag, kaninen går till nästa sak och gör det som hör dit, och solen går i en båge över klockan. När visaren har gått hela varvet är kaninen tillbaka vid sängen |
-| **Musik** | sedan 2026-12-30 **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,65 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
+| **Musik** | **bara i introt** sedan feedbacken 2026-12-30 kl. 9 (Landet, 0,65, tonar bort före Malin). Natten före: **Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`), lågt: 0,2 under Malin, 0,65 i introt, 0,1 från kvällen. Sex minuter, börjar aldrig om. Före: `gissa-glad-plockig` |
 | **Längd** | ca 5:30 före prenumerera-kortet med sju klockslag |
 
 ## Ändrat från bokversionen
@@ -86,8 +102,9 @@ Från vänster till höger på remsan. Alla har urklipp i `assets/rekvisita/<sak
 | Klossarna, fyra stycken | `klossar` (cirkel, fyrkant, trekant) | tio leka |
 | Bordet, pallen och tallriken | `bordet`, `pall`, `tallrik` | tolv äta |
 | Moroten, kritans teckning | `morot`, konturen finns (`morot-kontur.json`) | tolv äta |
-| Pallen med vällingflaskan (ny 25/12, som i 112) | `pall`, `vallingflaska` | tre dricka |
+| Gungställningen (ny 30/12, 109:s) | `gungstallning` | tre gunga |
 | Badkaret och badankan (ny 25/12, som i 112) | `badkar-bla-kran`, `badanka` | fem bada |
+| Pallen med vällingflaskan (ny 25/12, som i 112, flyttad till sex 30/12) | `pall`, `vallingflaska` | sex välling |
 | Handfatet med muggen och tandborsten | `handfatet`, `tandborstmuggen`, `tandborsten` | sex borsta tänderna |
 | **Klockan**, kritans teckning | `klocka-rod-tom` (022:s röda köksklocka med tom tavla) med kontur, siffror och visare i kod | sju, tio, tolv, sex, sju |
 | Solen, månen, stjärnan, golvlinjen, skummet | kod | – |
@@ -140,7 +157,7 @@ Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken 
 | 13 | Klockbilden. Lilla visaren glider från sju till tio. Solen stiger, väggen blir grön. Tian lyser | – | `tick` × 3, ding |
 | 13b **ny** | Lilla visaren vickar | Lilla visaren pekar på tio. | – |
 | 14 | – | Klockan är tio. | – |
-| 15 | Kameran glider ner. Kaninen spetsar öronen, ser något till höger och går dit. Klossarna glider in. Kaninen blir glad och tar upp en kloss. **Gisspaus 2,5 s**, kaninen vänder på klossen | Vad ska kaninen göra nu? | `smasteg` |
+| 15 | Kameran glider ner. Kaninen spetsar öronen, ser något till **vänster** och går dit (sedan 30/12). Klossarna glider in från vänster. Kaninen blir glad och tar upp en kloss. **Gisspaus 2,5 s**, kaninen vänder på klossen | Vad ska kaninen göra nu? | `smasteg` |
 | 16 | Kaninen ställer klossen på golvet. Märket *leker* | Leka! Dags att leka. | `plopp`, `pop` |
 | 17 | Närbild tassarna. En kloss till ovanpå, och en till | Kaninen bygger ett torn. | `plopp` × 2 |
 | 18 | Helbild. Kaninen sträcker sig med den sista klossen och ställer den överst. Tornet vickar. Kaninen får stora ögon. **Paus 1 s utan ord** | Oj! | `tra-knarr` lågt |
@@ -159,15 +176,20 @@ Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken 
 | 29 | Kaninen vinkar mot kritan (armen bakom kroppen), kritan flyger ut | Tack, kritan! | `kanin-gullig-2` |
 | 30 | Närbild. Kaninen knaprar, kinderna rör sig, moroten blir kortare | Mums! Kaninen äter moroten. | `knaper-morot`, `kanin-ny-mmm` |
 | 31 | Kaninen klappar sig på magen | Nu är kaninen mätt. | – |
-| **Tre · dricka (ny 25/12)** | | | |
+| **Tre · gunga, ute (ny 30/12)** | | | |
 | – | Klockbilden. Lilla visaren glider från tolv till tre. Solen på väg ner till höger, väggen blir turkos. Siffran lyser **inte** än | – | `tick` × 3 |
-| 60 **ny** | Lilla visaren sväller lugnt två gånger. **Gisspaus 2,5 s** | Var pekar lilla visaren nu? | – |
-| 61 **ny** | Trean får sin platta och hoppar | På tre! | ding |
-| 62 **ny** | – | Klockan är tre. | – |
-| – | Marken glider upp. Kaninen ser något till höger och går dit. Pallen med vällingflaskan glider in | – | `smasteg` |
-| 63 **ny** | Kaninen blir glad och tar flaskan. Märket *dricker* | Dags att dricka! | `pop` |
-| 64 **ny** | Kaninen dricker, flaskan ligger på tassarna | Kaninen dricker välling. | `slurp` |
-| 65 **ny** | Kaninen ställer ner flaskan och ler | Mm, vad gott! | kaninens ljud efter repliken |
+| 60 | Lilla visaren sväller lugnt två gånger. **Gisspaus 2,5 s** | Var pekar lilla visaren nu? | – |
+| 61 | Trean får sin platta och hoppar | På tre! | ding |
+| 62 | – | Klockan är tre. | – |
+| – | Marken glider upp. Vi är ute: gräs längs marken, ingen tapet. Kaninen ser något till höger och går dit. Gungställningen glider in | – | `smasteg`, fågelkvitter lågt |
+| 80 **ny 30/12** | Kaninen tittar på gungan, öronen upp | Kaninen är ute. Titta, en gunga! | – |
+| 81 **ny** | Kaninen tittar på oss. Efter frågan nickar den och svarar | Vill du gunga, kaninen? | kaninens ljud i pausen |
+| 82 **ny** | Märket *gungar* på ordet. Kaninen laddar och hoppar upp på sitsen, fötterna sticker fram | Ja! Dags att gunga! | `pop`, hopp |
+| 83 **ny** | Tassarna tar repen, en i taget. Gungan börjar gå, lågt | Håll i dig, kaninen! | `gung-knarr` |
+| 84 **ny** | Halvnära. Lugn gungning | Kaninen gungar. | `gung-knarr` |
+| 85 **ny** | Gungan går högre, öronen släpar efter, kaninen fnissar | Oj, vad högt! | `gung-knarr`, fniss |
+| 86 **ny** | Kaninen fnissar till svar | Kittlar det i magen, kaninen? | fniss i pausen |
+| 87 **ny** | Fötterna sprattlar lite. Gungan saktar in och stannar | Hela vägen ner i tassarna! | – |
 | **Fem · bada (ny 25/12)** | | | |
 | – | Klockbilden. Lilla visaren glider från tre till fem. Solen lägre till höger, väggen blir rosa. Femman lyser | – | `tick` × 2, ding |
 | 70 **ny** | Lilla visaren vickar | Lilla visaren pekar på fem. | – |
@@ -175,18 +197,24 @@ Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken 
 | – | Marken glider upp. Kaninen ser något till höger och går dit. Badkaret glider in | – | `smasteg` |
 | 72 **ny** | Kaninen laddar och hoppar i, över kanten. Skum. Märket *badar* | Dags att bada! | hopp, plask |
 | 73 **ny** | Kaninen plaskar med ankan | Plask! Kaninen plaskar med ankan. | plask |
+| 75 **ny 30/12** | Ett större plask, några droppar far upp mot oss och ut ur bild. Efter repliken fnissar kaninen | Oj! Nu blev jag också blöt. | plask, fniss |
 | 74 **ny** | Kaninen hoppar ur, över kanten, och står bredvid badkaret | Nu är kaninen ren. | – |
-| **Sex · borsta tänderna** | | | |
+| **Sex · välling och borsta tänderna** | | | |
 | 32 | Klockbilden. Lilla visaren glider från fem till sex. Solen lågt till höger, väggen blir blå. Siffran lyser **inte** än | – | `tick` |
 | 32b **ny** | Lilla visaren sväller lugnt två gånger. **Gisspaus 2,5 s** | Var pekar lilla visaren nu? | – |
 | 32c **ny** | Sexan får sin platta och hoppar | På sex! | ding |
 | 33 | – | Klockan är sex. | – |
-| 34 | Kameran glider ner. Kaninen gäspar litet, ser något till höger och går dit. Handfatet glider in. Kaninen tar tandborsten ur muggen. **Gisspaus 2,5 s**, kaninen håller upp borsten | Vad ska kaninen göra nu? | `smasteg` |
+| 90 **ny 30/12** | Kameran glider ner. Kaninen gäspar litet. Efter frågan nickar den och svarar | Är du trött nu, kaninen? | `gaspning`, kaninens ljud i pausen |
+| 91 **ny** | Kaninen piggnar till, ser något till höger och går dit. Pallen med vällingflaskan glider in. Kaninen tar flaskan | Då blir det välling. | `smasteg` |
+| 64 **flyttad från tre** | Kaninen dricker, flaskan ligger på tassarna | Kaninen dricker välling. | `slurp` |
+| 65 **flyttad** | Kaninen ställer ner flaskan och ler | Mm, vad gott! | kaninens ljud efter repliken |
+| 34 | Kaninen går vidare åt höger, utan klipp. Pallen lämnar bilden och handfatet glider in. Kaninen tar tandborsten ur muggen. **Gisspaus 2,5 s**, kaninen håller upp borsten | Vad ska kaninen göra nu? | `smasteg` |
 | 35 | Kaninen visar tänderna. Märket *borstar tänderna* | Borsta tänderna! Dags att borsta tänderna. | `pop` |
 | 36 | Närbild munnen. Kaninen borstar, skum och bubblor | Kaninen borstar tänderna. | `borsta` |
-| 37 | Kaninen sköljer, ställer borsten i muggen och ler stort, tänderna glimmar | Så rena tänder! | `kran`, `glimt` |
+| 92 **ny 30/12** | Kaninen sköljer och ställer borsten i muggen | Får jag se tänderna, kaninen? | `kran` |
+| 37 | Kaninen ler stort, tänderna glimmar | Så rena tänder! | `glimt` |
 | **Sju · sova** | | | |
-| 38 | Klockbilden. Lilla visaren glider från sex till sju. Solen går ner, månen kommer upp och en stjärna tänds, väggen blir lila. Sjuan lyser. Musiken halveras | – | `tick`, ding (svagare) |
+| 38 | Klockbilden. Lilla visaren glider från sex till sju. Solen går ner, månen kommer upp och en stjärna tänds, väggen blir lila. Sjuan lyser | – | `tick`, ding (svagare) |
 | 38b **ny** | Lilla visaren vickar | Lilla visaren pekar på sju igen. | – |
 | 39 | – | Klockan är sju igen. | – |
 | 40 **ändrad** | Plattorna vid sju, tio, tolv, tre, fem och sex tänds en i taget runt tavlan i sina färger och slocknar igen | Lilla visaren har gått hela varvet runt. | – |
@@ -202,7 +230,7 @@ Bildkolumnen står i den ordning det händer. Där bilden kommer före repliken 
 | 49 | Sjuan på klockan blir gul och väggen gul, lilla visaren vickar. På ordet slås märket *vaknar* upp stort bredvid klockan. Efter repliken flyger det ner till första platsen i raden och får en gul sjua över sig | Klockan sju. Vakna! | ding, `pop`, `gaspning` lågt |
 | 50 | Lilla visaren går till tio, tian tänds grön, väggen grön. Märket *leker*, sedan ner i raden | Klockan tio. Leka! | ding, `pop`, `plopp` lågt |
 | 51 | Tolv, orange. Märket *äter* | Klockan tolv. Äta! | ding, `pop`, `knaper-morot` lågt |
-| 51b **ny** | Tre, turkos. Märket *dricker* | Klockan tre. Dricka! | ding, `pop`, `slurp` lågt |
+| 51b **ändrad 30/12** | Tre, turkos. Märket *gungar* | Klockan tre. Gunga! | ding, `pop`, `gung-knarr` lågt |
 | 51c **ny** | Fem, rosa. Märket *badar* | Klockan fem. Bada! | ding, `pop`, plask lågt |
 | 52 | Sex, blå. Märket *borstar* | Klockan sex. Borsta tänderna! | ding, `pop`, `borsta` lågt |
 | 53 | Sju igen, lila. Märket *sover*. Hela raden är full: sju, tio, tolv, tre, fem, sex, sju | Klockan sju. Sova. | ding, `pop` |
@@ -345,7 +373,7 @@ Granskaren gick igenom sina 14 fynd en gång till i den nya filmen: inget måste
 ## Gissa, lära, lugnt
 
 - **Gissa (sex gånger, 2,5 s):** klockan (rad 04), leka (15), moroten (26), var lilla visaren pekar (60 och 32b), borsta tänderna (34). Varje gång syns ledtråden innan frågan kommer.
-- **Lära:** dagens ordning (solen går över klockan, månen kommer och väggen byter färg), klockans två visare (lilla visaren pekar på siffran, stora visaren pekar rakt upp), sex siffror som lyser och sägs (sju, tio, tolv, tre, fem, sex), och sju ord för vad man gör (vakna, leka, äta, dricka, bada, borsta tänderna, sova). Dagsarket säger alla en gång till.
+- **Lära:** dagens ordning (solen går över klockan, månen kommer och väggen byter färg), klockans två visare (lilla visaren pekar på siffran, stora visaren pekar rakt upp), sex siffror som lyser och sägs (sju, tio, tolv, tre, fem, sex), och sju ord för vad man gör (vakna, leka, äta, gunga, bada, borsta tänderna, sova). Dagsarket säger alla en gång till.
 - **Visa, vänta, säg:** visaren är framme innan Malin säger klockslaget. Kaninen vaknar, bygger, äter och borstar innan Malin säger det. Två pauser utan ord: tornet som vickar (18) och magen som kurrar (22).
 - **Lugnt:** ticket bara när visaren går, ett ding per klockslag, lugna skutt, ingen räkning, inga uppmaningar till barnet.
 

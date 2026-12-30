@@ -8,8 +8,10 @@ use std::{f64::consts::PI, sync::LazyLock};
 use Vy::*;
 
 #[derive(Clone, Copy, PartialEq)]
-pub enum Vy { Titel, Sover, Klp(Klipp), GarBygg, GarDrick, GarBad, GarHf, Kvall, Tomt, Ritar, Ark }
-impl Vy { pub fn uppe(self) -> bool { matches!(self, Klp(Klipp::Klocka(_)) | Tomt | Ritar | Ark) } }
+pub enum Vy { Titel, Sover, Klp(Klipp), GarBygg, GarGunga, GarDrick, GarBad, GarHf, Kvall, Tomt, Ritar, Ark }
+impl Vy { pub fn uppe(self) -> bool { matches!(self, Klp(Klipp::Klocka(_)) | Tomt | Ritar | Ark) }
+    /// klockan tre är kaninen ute: ingen tapet, och grästuvor vid marklinjen
+    pub fn ute(self) -> bool { matches!(self, GarGunga | Klp(Klipp::Gungar)) } }
 
 /// id som i rost.txt, Malins text, vy, klippets a och b, m = s från radens början till Malin, vila = (klippets sekund, så långt klippet får
 /// vagga fram och tillbaka under vilan), luft = minst så många s efter repliken
@@ -32,7 +34,7 @@ pub fn langd(q: &Rad) -> f64 {
 const fn kl(n: usize) -> Vy { Klp(Klipp::Klocka(n)) }
 /// visaren är framme (`framme`): 0,55 s senare kommer Malin
 const FR: [f64; 7] = [2.05, 2.35, 2.05, 2.35, 2.05, 2.05, 2.05];
-/// vandringarna börjar så här långt till vänster om saken
+/// vandringarna börjar så här långt till vänster om saken (till klossarna: till höger)
 const GX: f64 = -600.;
 pub static RADER: LazyLock<Vec<Rad>> = LazyLock::new(|| { use Klipp::*; vec![
     rad("00", "", Titel, [0., INTRO], 0., [INTRO, 0.], 0.),
@@ -56,7 +58,7 @@ pub static RADER: LazyLock<Vec<Rad>> = LazyLock::new(|| { use Klipp::*; vec![
     rad("13", "", kl(1), [-0.5, FR[1]], 0., [FR[1], 0.], 0.),
     rad("13b-lilla-pa-tio", "Lilla visaren pekar på tio.", kl(1), [FR[1], FR[1] + 0.5], 0.55, [FR[1] + 0.5, 0.], 0.6),
     rad("14-klockan-ar-tio", "Klockan är tio.", kl(1), [FR[1] + 0.5; 2], 0.3, [FR[1] + 0.5, 0.], 0.5),
-    rad("15g", "", GarBygg, [0., vandrat(false)], 0., [0., 0.], 0.),
+    rad("15g", "", GarBygg, [0., VANDRAT], 0., [0., 0.], 0.),
     rad("15-vad-ska-kaninen-gora-1", "Vad ska kaninen göra nu?", Klp(Bygger), [-1., 4.5], 2.6, [4.5, 1.], 2.5),
     rad("16-leka", "Leka! Dags att leka.", Klp(Bygger), [4.5, BYGG[0]], 1.9, [6.78, 0.], 1.1),
     rad("17-bygger-ett-torn", "Kaninen bygger ett torn.", Klp(Bygger), BYGG, 2.1, [11.95, 0.], 0.5),
@@ -80,28 +82,44 @@ pub static RADER: LazyLock<Vec<Rad>> = LazyLock::new(|| { use Klipp::*; vec![
     rad("60-var-pekar-lilla-1", "Var pekar lilla visaren nu?", kl(3), [FR[3]; 2], 0.4, [FR[3], 0.], 2.5),
     rad("61-pa-tre", "På tre!", kl(3), [FR[3], FR[3] + 1.], 0.3, [FR[3] + 1., 0.], 0.8),
     rad("62-klockan-ar-tre", "Klockan är tre.", kl(3), [FR[3] + 1.; 2], 0.3, [FR[3] + 1., 0.], 0.5),
-    rad("62g", "", GarDrick, [0., vandrat(false)], 0., [0., 0.], 0.),
-    rad("63-dags-att-dricka", "Dags att dricka!", Klp(Dricker), [-1., 1.0], 1.9, [0.98, 0.], 1.4),
-    rad("64-dricker-valling", "Kaninen dricker välling.", Klp(Dricker), [1.0, 4.35], 1.7, [4.3, 0.], 0.3),
-    rad("65-vad-gott", "Mm, vad gott!", Klp(Dricker), [4.35, 8.6], 2.4, [8.6, 0.], 0.5),
+    // ute på gungan. Från rad 83 går gungan hela tiden: raderna måste rymma replikerna utan vila (testet `gungan_star_aldrig_still`)
+    rad("62g", "", GarGunga, [0., VANDRAT], 0., [0., 0.], 0.),
+    rad("80-kaninen-ar-ute", "Kaninen är ute. Titta, en gunga!", Klp(Gungar), [-1., 0.6], 0.5, [0.55, 0.], 0.5),
+    rad("81-vill-du-gunga", "Vill du gunga, kaninen?", Klp(Gungar), [0.6, 2.9], 0.4, [1.0, 0.], 1.9),
+    rad("82-dags-att-gunga", "Ja! Dags att gunga!", Klp(Gungar), [2.9, 7.6], 0.2, [7.6, 0.], 0.5),
+    rad("83-hall-i-dig", "Håll i dig, kaninen!", Klp(Gungar), [7.6, G_KLIPP[0]], 0.3, [G_KLIPP[0], 0.], 0.5),
+    rad("84-kaninen-gungar", "Kaninen gungar.", Klp(Gungar), [G_KLIPP[0], G_KLIPP[1]], 1.2, [G_KLIPP[1], 0.], 0.5),
+    // Malin 0,5 s efter att den har varit längst fram för första gången
+    rad("85-oj-vad-hogt", "Oj, vad högt!", Klp(Gungar), [G_KLIPP[1], 20.0], g_fram(3) + 0.5 - G_KLIPP[1], [20.0, 0.], 1.3),
+    rad("86-kittlar-det", "Kittlar det i magen, kaninen?", Klp(Gungar), [20.0, G_KLIPP[2]], 0.3, [G_KLIPP[2], 0.], 1.5),
+    rad("87-ner-i-tassarna", "Hela vägen ner i tassarna!", Klp(Gungar), [G_KLIPP[2], 28.2], 0.3, [28.2, 0.], 0.5),
     rad("69", "", kl(4), [-0.5, FR[4]], 0., [FR[4], 0.], 0.),
     rad("70-lilla-pa-fem", "Lilla visaren pekar på fem.", kl(4), [FR[4], FR[4] + 0.5], 0.55, [FR[4] + 0.5, 0.], 0.6),
     rad("71-klockan-ar-fem", "Klockan är fem.", kl(4), [FR[4] + 0.5; 2], 0.3, [FR[4] + 0.5, 0.], 0.5),
-    rad("71g", "", GarBad, [0., vandrat(false)], 0., [0., 0.], 0.),
+    rad("71g", "", GarBad, [0., VANDRAT], 0., [0., 0.], 0.),
     // helbild tills kaninen sitter i badet: Malin när den har landat (klippets 2,05). Rad 73 klipper till närbilden, rad 74 tillbaka
     rad("72-dags-att-bada", "Dags att bada!", Klp(Badar), [-1., BAD], 3.3, [BAD - 0.05, 0.], 1.2),
-    rad("73-plaskar", "Plask! Kaninen plaskar med ankan.", Klp(Plaskar), [0., PLASK], 1.2, [5.0, 0.], 0.5),
+    rad("73-plaskar", "Plask! Kaninen plaskar med ankan.", Klp(Plaskar), [0., STANK], 1.2, [STANK, 0.], 0.3),
+    // båda tassarna slår (3,35) och det stänker mot oss. Vilan vid 5,0: ankan sitter på huvudet, och kaninen fnissar efter repliken
+    rad("75-jag-blev-blot", "Oj! Nu blev jag också blöt.", Klp(Plaskar), [STANK, PLASK], 0.95, [5.0, 0.], 1.4),
     rad("74-kaninen-ar-ren", "Nu är kaninen ren.", Klp(Plaskar), [PLASK, 9.4], 3.0, [9.4, 0.], 0.7),
     rad("32", "", kl(5), [-0.5, FR[5]], 0., [FR[5], 0.], 0.),
     rad("32b-var-pekar-lilla-2", "Var pekar lilla visaren nu?", kl(5), [FR[5]; 2], 0.4, [FR[5], 0.], 2.5),
     rad("32c-pa-sex", "På sex!", kl(5), [FR[5], FR[5] + 1.], 0.3, [FR[5] + 1., 0.], 0.8),
     rad("33-klockan-ar-sex", "Klockan är sex.", kl(5), [FR[5] + 1.; 2], 0.3, [FR[5] + 1., 0.], 0.5),
-    rad("34g", "", GarHf, [0., vandrat(true)], 0., [0., 0.], 0.),
+    // gäspar, svarar på frågan, spetsar öronen och går till pallen. Efter vällingen går den vidare till handfatet utan klipp
+    rad("90-ar-du-trott", "Är du trött nu, kaninen?", GarDrick, [-5.2, -0.9], 2.7, [-2.2, 0.], 1.5),
+    rad("91-da-blir-det-valling", "Då blir det välling.", GarDrick, [-0.9, VANDRAT], 0.35, [VANDRAT, 0.], 0.5),
+    rad("64-dricker-valling", "Kaninen dricker välling.", Klp(Dricker), [-1., 4.35], 3.7, [4.3, 0.], 0.3),
+    rad("65-vad-gott", "Mm, vad gott!", Klp(Dricker), [4.35, 8.6], 2.4, [8.6, 0.], 1.5),
+    rad("34g", "", GarHf, [0., HFTID], 0., [0., 0.], 0.),
     // vilan vid 0,95: tassen har tagit tandborsten i muggen. Vid 1,35 låg tassen och borsten över ögat hela gissningspausen
     rad("34-vad-ska-kaninen-gora-2", "Vad ska kaninen göra nu?", Klp(Borstar), [-1., 0.95], 2.4, [0.95, 0.], 2.5),
     rad("35-borsta-tanderna", "Borsta tänderna! Dags att borsta tänderna.", Klp(Borstar), [0.95, 2.2], 0.8, [2.2, 0.4], 0.7),
     rad("36-kaninen-borstar", "Kaninen borstar tänderna.", Klp(Borstar), [2.2, 6.25], 1.4, [5.9, 0.9], 1.2),
-    rad("37-rena-tander", "Så rena tänder!", Klp(Borstar), [6.25, 8.3], 1.7, [8.3, 0.], 0.6),
+    // sköljer och ställer tillbaka borsten, Malin frågar, kaninen svarar, och sedan ler den stort
+    rad("92-far-jag-se", "Får jag se tänderna, kaninen?", Klp(Borstar), [6.25, 7.55], 1.4, [7.55, 0.], 1.1),
+    rad("37-rena-tander", "Så rena tänder!", Klp(Borstar), [7.55, 8.8], 0.75, [8.8, 0.], 0.6),
     rad("38", "", kl(6), [-0.5, FR[6]], 0., [FR[6], 0.], 0.),
     rad("38b-lilla-pa-sju-igen", "Lilla visaren pekar på sju igen.", kl(6), [FR[6], FR[6] + 0.5], 0.55, [FR[6] + 0.5, 0.], 0.6),
     rad("39-klockan-ar-sju-igen", "Klockan är sju igen.", kl(6), [FR[6] + 0.5, VARV - 0.1], 0.3, [2.6, 0.], 0.5),
@@ -118,7 +136,7 @@ pub static RADER: LazyLock<Vec<Rad>> = LazyLock::new(|| { use Klipp::*; vec![
     rad("49-sju-vakna", "Klockan sju. Vakna!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
     rad("50-tio-leka", "Klockan tio. Leka!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
     rad("51-tolv-ata", "Klockan tolv. Äta!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
-    rad("51b-tre-dricka", "Klockan tre. Dricka!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
+    rad("51b-tre-gunga", "Klockan tre. Gunga!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
     rad("51c-fem-bada", "Klockan fem. Bada!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
     rad("52-sex-borsta", "Klockan sex. Borsta tänderna!", Ark, [0.; 2], 0.9, [0., 0.], 1.0),
     rad("53-sju-sova", "Klockan sju. Sova.", Ark, [0.; 2], 0.9, [0., 0.], 1.6),
@@ -232,23 +250,26 @@ pub fn kam(n: &Nu) -> [f64; 3] {
         Sover if q.nr() == "02" => [-60., 575., 1.45],
         Klp(Klipp::Ater) if n.s < AT[0] => [mix(-440., -20., e(n.s, 4.9, 7.2)), 462., 1.1],
         Klp(Klipp::Borstar) if q.nr() == "36" => [HX, 545., 2.1],
-        GarBygg => [mix(GX + 130., -110., e(n.s, G0[0], vandrat(false))), 545., 1.15],
-        GarDrick => [mix(VID_PALL + GX + 60., 60., e(n.s, G0[0], vandrat(false))), 560., 1.3],
-        GarBad => [mix(VID_KAR + GX + 60., BAD_VY[0], e(n.s, G0[0], vandrat(false))), BAD_VY[1], BAD_VY[2]],
-        GarHf => [mix(GX + 60., HX, e(n.s, G0[1], vandrat(true))), 560., 1.3],
+        GarBygg => [mix(-GX - 130., -110., e(n.s, G0, VANDRAT)), 545., 1.15],
+        GarGunga => { let [x, y, z] = crate::video::kam(Klipp::Gungar, -1.); [mix(VID_GUNGA + GX + 300., x, e(n.s, G0, VANDRAT)), y, z] }
+        GarDrick => [PALL_X + mix(VID_PALL + GX + 60., 60., e(n.s, G0, VANDRAT)), 560., 1.3],
+        Klp(Klipp::Dricker) => [PALL_X + 60., 560., 1.3],
+        GarBad => [mix(VID_KAR + GX + 60., BAD_VY[0], e(n.s, G0, VANDRAT)), BAD_VY[1], BAD_VY[2]],
+        GarHf => [mix(PALL_X + 60., HX, e(n.s, HFGAR, HFTID)), 560., 1.3],
         Kvall => [-60., 520., 1.1],
         Klp(v) => crate::video::kam(v, n.s),
         _ => [0., 440., 1.],
     }
 }
-/// så långt från sin plats är sakerna medan kaninen går dit: de kommer från höger, och klossarna från vänster, bakom kaninen, så att den
-/// aldrig går genom dem
+/// så långt från sin plats är sakerna medan kaninen går dit: sakerna och kaninen
+/// möts, från höger, och klossarna från vänster. Pallen klockan sex står `PALL_X` från sin plats, och handfatet står redan där det står
 pub fn glid(n: &Nu) -> f64 {
     match RADER[n.i].vy {
-        GarBygg => -1100. * (1. - e(n.s, G0[0], vandrat(false))),
-        GarDrick => 1300. * (1. - e(n.s, G0[0], vandrat(false) - 0.1)),
-        GarBad => 1500. * (1. - e(n.s, G0[0], vandrat(false) - 0.1)),
-        GarHf => 1300. * (1. - e(n.s, G0[1], vandrat(true) - 0.1)),
+        GarBygg => -1100. * (1. - e(n.s, G0, VANDRAT)),
+        GarGunga => 1700. * (1. - e(n.s, G0, VANDRAT - 0.1)),
+        GarDrick => PALL_X + 1300. * (1. - e(n.s, G0, VANDRAT - 0.1)),
+        Klp(Klipp::Dricker) => PALL_X,
+        GarBad => 1500. * (1. - e(n.s, G0, VANDRAT - 0.1)),
         Klp(Klipp::Ater) => 1000. * (1. - e(n.s, 4.7, 6.9)),
         _ => 0.,
     }
@@ -258,31 +279,54 @@ pub fn glid(n: &Nu) -> f64 {
 use crate::r112::{HX, NARA};
 /// hoppet i badet och plasket slutar där 112 klipper mellan helbilden och närbilden
 const BAD: f64 = NARA[0]; const PLASK: f64 = NARA[1];
-/// när kaninen börjar gå i vandringen: till klossarna, och till handfatet (den gäspar först)
-const G0: P2 = [1.9, 3.3];
+/// före det stora stänket i badet: tassarna är på väg upp
+const STANK: f64 = 2.95;
+/// när kaninen börjar gå i vandringen
+const G0: f64 = 1.9;
 const fn gangtid(x: f64) -> f64 { 0.45 + x / 290. }
 /// vandringens längd, med 0,2 s stilla på slutet
-const fn vandrat(gasp: bool) -> f64 { G0[gasp as usize] + gangtid(-GX) + 0.2 }
+const VANDRAT: f64 = G0 + gangtid(-GX) + 0.2;
+/// från pallen till handfatet: [börjar gå, framme]
+const HFGAR: f64 = 1.0; const HFX: P2 = [VID_PALL + PALL_X, HX - 38.]; const HFTID: f64 = HFGAR + gangtid(HFX[1] - HFX[0]) + 0.2;
 /// gäspningen ur vaknar, med ansiktet "gasp" från t0 till t0 + 1,7. Den lilla (stor < 1) har armarna nere
 fn gaspa(f: &mut Ansikte, p: &mut Pose, s: f64, t0: f64, stor: f64) {
     let (gasp, str_) = (stund(s, t0 + 0.15, t0 + 1.75, 0.5), stund(s, t0 - 0.05, t0 + 1.95, 0.55));
     if s > t0 - 0.1 && s < t0 + 1.95 { f.mun = [mix(f.mun[0], 27. * stor, gasp), mix(f.mun[1], 30. * stor, gasp), mix(f.mun[2], 0.2, gasp), mix(f.mun[3], 470., gasp)]; }
     p.strack += 0.055 * str_ * stor; p.bred -= 0.02 * str_; if stor >= 1. { p.armar = p.armar.map(|a| a + 78. * str_); } p.upp += 0.35 * gasp; p.oron = p.oron.map(|o| o + 12. * gasp);
 }
-/// Ensam på papperet: ser något till höger och går 600 px åt höger, till x1. Slutar i samma läge som klippen (bygger, dricker, badar, borstar) börjar i vid −1
-fn vandra(s: f64, x1: f64, gasp: bool) -> Fig {
-    let t0 = G0[gasp as usize];
-    let ser = t0 - 0.8;
-    let mut l = vec![(0., "glad")];
-    if gasp { l.extend([(1.1, "gasp"), (2.7, "glad")]); }
-    l.extend([(ser, "nyfiken"), (t0 - 0.05, "glad")]);
-    let (amp, gf, gp, x) = gar(s, t0, gangtid(-GX), x1 + GX, x1);
-    let mut f = bl(&ansikten(s, &l), &gf, amp);
-    let mut p = liv(&f, &p0(), s - vandrat(gasp) - 1.);
-    let k = stund(s, ser, t0 + 0.4, 0.3);
-    f.titt = mix2(f.titt, [11., 1.], k); p.rikt = 0.35 * k; p.oron = p.oron.map(|o| o - 7. * k);
-    if gasp { gaspa(&mut f, &mut p, s, 1.1, 0.7); }
+/// Ensam på papperet: ser något till höger (hall 1) eller vänster (−1) och går 600 px dit, till x1. Slutar i samma läge som klippen (bygger,
+/// gungar, dricker, badar) börjar i vid −1
+fn vandra(s: f64, x1: f64, hall: f64) -> Fig {
+    let ser = G0 - 0.8;
+    let (amp, gf, gp, x) = gar(s, G0, gangtid(-GX), x1 + hall * GX, x1);
+    let mut f = bl(&ansikten(s, &[(0., "glad"), (ser, "nyfiken"), (G0 - 0.05, "glad")]), &gf, amp);
+    let mut p = liv(&f, &p0(), s - VANDRAT - 1.);
+    let k = stund(s, ser, G0 + 0.4, 0.3);
+    f.titt = mix2(f.titt, [11. * hall, 1.], k); p.rikt = 0.35 * hall * k; p.oron = p.oron.map(|o| o - 7. * k);
     Fig::ny(f, KANIN.blanda_rak(&p, &gp, 4. * amp), x, MARK)
+}
+/// Klockan sex, före vandringen till pallen (s < 0): gäspar litet med hängande öron, nickar efter frågan och spetsar öronen på "välling"
+fn trott(s: f64) -> Fig {
+    let mut q = vandra(s, HFX[0], 1.);
+    if s < 1. { q.f = ansikten(s, &[(-9., "glad"), (-4.3, "gasp"), (-2.7, "glad"), (0.15, "jatteglad"), (0.8, "glad")]); }
+    gaspa(&mut q.f, &mut q.p, s, -4.3, 0.7);
+    if s > -2.1 && s < -0.9 { (q.f, q.p) = KANIN.nicka(&q.f, &q.p, s + 2.1, 1.15, 2.); }
+    let (hang, spets) = (1. - e(s, 0.05, 0.4), stund(s, 0.05, 1.3, 0.25));
+    q.p.oron = q.p.oron.map(|o| o + 9. * hang - 8. * spets); q.p.strack += 0.02 * spets;
+    q
+}
+/// Från pallen till handfatet: står som när vällingen är slut (`dricker` efter 8,6), släpper magen, ser något till höger och går dit
+fn vidare(s: f64) -> Fig {
+    let d = r::dricker(8.6 + s);
+    let (amp, gf, gp, x) = gar(s, HFGAR, gangtid(HFX[1] - HFX[0]), HFX[0], HFX[1]);
+    let mut f = bl(&ansikten(s, &[(-9., "jatteglad"), (0.3, "nyfiken"), (HFGAR - 0.05, "glad")]), &gf, amp);
+    let mut p = if s < 2. { d.p.clone() } else { liv(&f, &p0(), s - HFTID - 1.) };
+    let k = stund(s, 0.35, HFGAR + 0.4, 0.3);
+    f.titt = mix2(f.titt, [11., 1.], k); p.rikt = 0.35 * k; p.oron = p.oron.map(|o| o - 7. * k);
+    let mut fig = Fig::ny(f, KANIN.blanda_rak(&p, &gp, 4. * amp), x, MARK);
+    // armen vrids mjukt från vällingklippets riktning till den som fran_vila räknar
+    fig.hand = std::array::from_fn(|i| { let h = fran_vila(&fig, i, d.hand[i], 1. - e(s, 0.15, 0.7)); Hand { rikt: mix(d.hand[i].rikt, h.rikt, e(s, 0., 0.3)), ..h } });
+    fig
 }
 /// Kvällen: sträcker på sig och gäspar, säger något och tittar åt vänster, nickar och går åt vänster ur bild
 fn kvall(s: f64) -> Fig {
@@ -313,10 +357,12 @@ fn kanin_i(n: &Nu, t: f64) -> Option<Fig> {
     let mut fig = match q.vy {
         Titel => return None,
         Sover => return Some(sover(t, if rad == "01" { 0. } else { stund(n.r, 1.0, 1.45, 0.18) + 0.6 * stund(n.r, 1.5, 1.9, 0.18) })),
-        GarBygg => vandra(s, 0., false),
-        GarDrick => vandra(s, VID_PALL, false),
-        GarBad => vandra(s, VID_KAR, false),
-        GarHf => vandra(s, HX - 38., true),
+        GarBygg => vandra(s, 0., -1.),
+        GarGunga => vandra(s, VID_GUNGA, 1.),
+        GarDrick => trott(s),
+        GarBad => vandra(s, VID_KAR, 1.),
+        GarHf => vidare(s),
+        Klp(Klipp::Dricker) => { let mut q = r::dricker(s); q.x += PALL_X; q }
         Kvall => kvall(s),
         // rad 29: vänster tass släpper moroten, vinkar bakom kroppen och tar tag igen
         Klp(Klipp::Ater) if rad == "29" => {
@@ -370,12 +416,14 @@ fn far_blinka(t: f64, min: &dyn Fn(f64) -> Option<Ansikte>) -> bool {
 
 // ---- märkena ----
 /// (raden, [x, y, storlek] i bild): slås upp när Malin säger ordet, sitter 1,5 s och flyger upp
-pub const MARKE1: [(&str, [f64; 3]); 7] = [("10", [1490., 270., 340.]), ("16", [1610., 250., 320.]), ("24", [1560., 260., 320.]), ("63", [1560., 260., 330.]), ("72", [1560., 260., 330.]), ("35", [1560., 270., 340.]), ("44", [1500., 270., 320.])];
-pub fn marke_t0(i: usize) -> f64 { malin(MARKE1[i].0)[0] + 0.1 }
+pub const MARKE1: [(&str, [f64; 3]); 7] = [("10", [1490., 270., 340.]), ("16", [1610., 250., 320.]), ("24", [1560., 260., 320.]), ("82", [1715., 250., 310.]), ("72", [1560., 260., 330.]), ("35", [1560., 270., 340.]), ("44", [1500., 270., 320.])];
+/// I rad 82 kommer ordet *gunga* 1,15 s in i repliken (mätt i röstfilen 30/12)
+pub fn marke_t0(i: usize) -> f64 { malin(MARKE1[i].0)[0] + if MARKE1[i].0 == "82" { 1.15 } else { 0.1 } }
 /// när kaninen går (stegen hörs): [börjar, slutar]
-pub fn gangar() -> [P2; 7] {
+pub fn gangar() -> [P2; 9] {
     let g = |id: &str, a: f64, b: f64| [vid(id, a) + 0.25, vid(id, b)];
-    [g("15g", G0[0], G0[0] + gangtid(-GX)), g("24", 5.2, 7.1), g("62g", G0[0], G0[0] + gangtid(-GX)), g("71g", G0[0], G0[0] + gangtid(-GX)), g("34g", G0[1], G0[1] + gangtid(-GX)), g("43", 8.95, 11.6), g("44", 0.6, 2.1)]
+    let v = |id: &str| g(id, G0, G0 + gangtid(-GX));
+    [v("15g"), g("24", 5.2, 7.1), v("62g"), g("82", G_GAR[0], G_GAR[0] + G_GAR[1]), v("71g"), v("91"), g("34g", HFGAR, HFTID - 0.2), g("43", 8.95, 11.6), g("44", 0.6, 2.1)]
 }
 
 // ---- dagsarket ----
@@ -387,8 +435,8 @@ pub const ARK_TIM: [f64; 7] = [7., 10., 12., 15., 17., 18., 19.];
 pub const ARK_KLOCKA: [f64; 3] = [610., 425., 0.8]; pub const ARK_STORT: [f64; 3] = [1290., 425., 460.];
 pub fn ark_plats(i: usize) -> [f64; 3] { [960. + 215. * (i as f64 - 3.), 905., 150.] }
 /// rad 49–53 (sju rader): [visaren börjar gå, siffran tänds, ordet sägs (sista meningen i repliken), märket flyger ner, är framme i raden]
-/// ordet efter klockslaget i Malins filer (s in), mätt 28/12 med silencedetect -35 dB
-const ARK_ORD: [f64; 7] = [1.16, 1.28, 1.15, 1.17, 1.16, 1.14, 1.09];
+/// ordet efter klockslaget i Malins filer (s in), mätt 30/12 med silencedetect -35 dB
+const ARK_ORD: [f64; 7] = [1.13, 1.28, 1.21, 1.20, 1.15, 1.09, 1.11];
 pub fn ark_tider(i: usize) -> [f64; 5] {
     let q = &RADER[nr("49") + i];
     let (a, [m0, m1]) = (start(q.id), malin(q.id));
@@ -428,12 +476,11 @@ mod test {
         for q in RADER.iter().filter(|q| !q.text.is_empty()) { let [a, b] = malin(q.id);
             println!("| `{}` | {} | {} | {:.1} s{} | {:.1} s | {} |", q.id, ms(a), ms(b), b - a, if ROST.iter().any(|x| x.0 == q.id) { "" } else { " (uppskattad)" }, (q.b - q.a - q.m - q.luft).max(0.), q.text); }
         println!("filmen {} ({:.1} s), {} av {} röstfiler finns", ms(filmlangd()), filmlangd(), ROST.len(), RADER.iter().filter(|q| !q.text.is_empty()).count());
-        // musiken börjar om med 2 s övertoning när den tar slut
-        let musik = kritan::ljud::probe(&format!("{ROT}/{}", crate::video::MUSIK)).0;
-        println!("musiken är {musik:.1} s: {}", if musik >= filmlangd() { format!("räcker, {:.1} s över", musik - filmlangd()) } else { format!("börjar om vid {} med 2 s övertoning", ms(musik - 2.)) });
+        println!("musiken hörs bara i introt, borta vid {}", ms(crate::video::musik_slut()));
+        assert!(crate::video::musik_slut() < malin("01")[0]);
         // kapitlen till youtube.md: hela sekunder, det första på 0:00
         println!("\nKAPITEL");
-        for (id, namn) in [("00", "Titta! En kanin"), ("04", "Kritan ritar en klocka"), ("07", "Klockan är sju: vakna"), ("13", "Klockan är tio: leka"), ("20", "Klockan är tolv: äta"), ("66", "Klockan är tre: dricka"), ("69", "Klockan är fem: bada"), ("32", "Klockan är sex: borsta tänderna"), ("38", "Klockan är sju igen: sova"), ("48", "En gång till! Hela dagen i sju bilder")] {
+        for (id, namn) in [("00", "Titta! En kanin"), ("04", "Kritan ritar en klocka"), ("07", "Klockan är sju: vakna"), ("13", "Klockan är tio: leka"), ("20", "Klockan är tolv: äta"), ("66", "Klockan är tre: gunga"), ("69", "Klockan är fem: bada"), ("32", "Klockan är sex: borsta tänderna"), ("38", "Klockan är sju igen: sova"), ("48", "En gång till! Hela dagen i sju bilder")] {
             let t = start(id).round() as usize; println!("{}:{:02} {namn}", t / 60, t % 60); }
     }
     /// inget hoppar från en bildruta till nästa i en scen, inte heller mellan raderna
@@ -470,7 +517,7 @@ mod test {
                 if !ok { fel.push(format!("{n} {} arm {a} {:?}", RADER[i].id, z.ton)); } } }
         assert!(fel.is_empty(), "{} fel\n{}", fel.len(), fel.join("\n"));
     }
-    /// kaninens vänstra fot når aldrig klossarna som glider in bakom den
+    /// kaninen går åt vänster mot klossarna som glider in därifrån, men foten når dem aldrig
     #[test]
     fn klossarna() {
         let i = nr("15g");
@@ -478,6 +525,14 @@ mod test {
             let (kant, fot) = (kloss(0, -1.).0[0] + 50. + glid(&u), kanin(i, t).unwrap().x - 150.);
             assert!(kant < fot, "{t:.2}: kanten {kant:.0}, foten {fot:.0}"); }
     }
+    /// gungan går i ett svep: från att den tar fart (rad 83) till att den står still väntar klippet aldrig på en replik
+    #[test]
+    fn gungan_star_aldrig_still() { for id in ["83", "84", "85", "86", "87"] { let q = &RADER[nr(id)]; assert!(q.d() - (q.b - q.a) < 1e-9, "rad {id} väntar {:.2} s", q.d() - (q.b - q.a)); } }
+    /// solen och månen ryms vid den stora klockan, med minst 30 px luft: strålarna (111 px), kanten och darret
+    #[test]
+    fn solen_ryms() { let [x, y, z] = STOR;
+        for n in 0..=110 { let h = 7. + n as f64 / 10.; let [v, a] = solen(h); let (cx, cy, k) = (x + a * z * v.to_radians().cos(), y - a * z * v.to_radians().sin(), 111. * z + 3. + 2.5);
+            assert!(cy - k >= 30. && cx - k >= 30. && cx + k <= 1890., "solen klockan {h:.1}: {cx:.0} {cy:.0}"); } }
     /// inget märke ligger på klockan i hörnet, solen eller månen
     #[test]
     fn marken_och_klockan() {

@@ -1,0 +1,13 @@
+brodrost-svar  [happy] En brödrost!
+brodrost-ner  [curious] Brödet åker ner.
+brodrost-hopp  [happy] Hopp! Nu är det varmt.
+kylskap-svar  [happy] Ett kylskåp!
+kylskap-oppnas  [happy] Dörren öppnas. Det lyser!
+kylskap-kallt  [warm] Här är det kallt.
+tekanna-svar  [happy] En tekanna!
+tekanna-saga  [warm] Vattnet är varmt. Nu ryker det!
+speldosa-svar  [happy] En speldosa!
+speldosa-saga  [happy] Veven snurrar. Speldosan spelar!
+sapbubblor-svar  [happy] Såpbubblor!
+sapbubblor-flyger  [warm] Bubblorna flyger upp.
+sapbubblor-plopp  [happy] Plopp!

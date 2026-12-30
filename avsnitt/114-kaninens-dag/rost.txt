@@ -35,20 +35,31 @@
 60-var-pekar-lilla-1  [curious] Var pekar lilla visaren nu?
 61-pa-tre  [happy] På tre!
 62-klockan-ar-tre  [warm] Klockan är tre.
-63-dags-att-dricka  [happy] Dags att dricka!
-64-dricker-valling  [warm] Kaninen dricker välling.
-65-vad-gott  [happy] Mm, vad gott!
+80-kaninen-ar-ute  [happy] Kaninen är ute. Titta, en gunga!
+81-vill-du-gunga  [curious] Vill du gunga, kaninen?
+82-dags-att-gunga  [happy] Ja! Dags att gunga!
+83-hall-i-dig  [playful] Håll i dig, kaninen!
+84-kaninen-gungar  [warm] Kaninen gungar.
+85-oj-vad-hogt  [surprised] Oj, vad högt!
+86-kittlar-det  [curious] Kittlar det i magen, kaninen?
+87-ner-i-tassarna  [giggly] Hela vägen ner i tassarna!
 70-lilla-pa-fem  [warm] Lilla visaren pekar på fem.
 71-klockan-ar-fem  [warm] Klockan är fem.
 72-dags-att-bada  [happy] Dags att bada!
 73-plaskar  [playful] Plask! Kaninen plaskar med ankan.
+75-jag-blev-blot  [giggly] Oj! Nu blev jag också blöt.
 74-kaninen-ar-ren  [warm] Nu är kaninen ren.
 32b-var-pekar-lilla-2  [curious] Var pekar lilla visaren nu?
 32c-pa-sex  [happy] På sex!
 33-klockan-ar-sex  [warm] Klockan är sex.
+90-ar-du-trott  [curious] Är du trött nu, kaninen?
+91-da-blir-det-valling  [warm] Då blir det välling.
+64-dricker-valling  [warm] Kaninen dricker välling.
+65-vad-gott  [happy] Mm, vad gott!
 34-vad-ska-kaninen-gora-2  [curious] Vad ska kaninen göra nu?
 35-borsta-tanderna  [happy] Borsta tänderna! Dags att borsta tänderna.
 36-kaninen-borstar  [warm] Kaninen borstar tänderna.
+92-far-jag-se  [curious] Får jag se tänderna, kaninen?
 37-rena-tander  [happy] Så rena tänder!
 38b-lilla-pa-sju-igen  [warm] Lilla visaren pekar på sju igen.
 39-klockan-ar-sju-igen  [warm] Klockan är sju igen.
@@ -64,7 +75,7 @@
 49-sju-vakna  [happy] Klockan sju. Vakna!
 50-tio-leka  [happy] Klockan tio. Leka!
 51-tolv-ata  [happy] Klockan tolv. Äta!
-51b-tre-dricka  [happy] Klockan tre. Dricka!
+51b-tre-gunga  [happy] Klockan tre. Gunga!
 51c-fem-bada  [happy] Klockan fem. Bada!
 52-sex-borsta  [warm] Klockan sex. Borsta tänderna!
 53-sju-sova  [warm] Klockan sju. Sova.

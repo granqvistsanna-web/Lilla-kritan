@@ -1,0 +1,12 @@
+karta-1  [warm] Titta, kartan!
+karta-2  [curious] Här ligger Kuba.
+karta-3  [happy] Kubas flagga!
+karta-4  [calm] Blå …
+karta-5  [calm] vit …
+karta-6  [calm] och röd.
+karta-7  [excited] Nu åker vi till Kuba!
+flagga-1  [curious] En flagga!
+flagga-2  [curious] Vilken färg fattas?
+flagga-3  [happy] Röd!
+flagga-4  [warm] Blå, vit och röd.
+flagga-5  [happy] Det är Kubas flagga!

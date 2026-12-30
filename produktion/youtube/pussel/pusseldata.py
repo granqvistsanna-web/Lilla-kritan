@@ -362,6 +362,53 @@ NYA += [
          svar=('en-taxi', '[happy] En taxi!'), levande='kora', ljud='leksakstut'),
 ]
 
+# Städer 2 (2026-12-30): fem nya saker, valda och godkända av Sanna 30/12. Samma rutnät som städmixen
+ST2 = 'assets/rekvisita/stader-mix-2/cut/'
+NYA += [
+    dict(namn='barnvagnen', bild=ST2 + 'barnvagn.png', bg=(250, 226, 160), hojd=0.95, yfast=0.5,
+         snitt=dict(x=(0.30, 0.60), y=(0.42, 0.66), ihop={2: 1, 3: 4, 5: 4, 6: 7}, utan=[(1, 2), (3, 4), (4, 5), (6, 7), (0, 1), (3, 6), (2, 5), (5, 8), (7, 8)],
+                    agare={(0, 3): 0, (1, 4): 4, (4, 7): 7}),
+         # 4: korgen  7: stora hjulet  8: lilla hjulet  0: handtaget  1: suffletten
+         ordning=[(4, 'barnvagnen-blatt', '[curious] Något blått.'), (7, 'barnvagnen-stort-hjul', '[curious] Ett stort hjul.'),
+                  (8, 'barnvagnen-litet-hjul', '[curious] Ett litet hjul.'), (0, 'barnvagnen-handtag', '[curious] Ett handtag.'),
+                  (1, 'barnvagnen-tak', '[happy] Ett runt tak!')],
+         svar=('en-barnvagn', '[happy] En barnvagn!'), levande='gunga', ljud='ding'),
+    dict(namn='brevladan', bild=ST + 'brevlada.png', bg=(200, 226, 238), hojd=0.96, yfast=0.5,
+         snitt=dict(x=(0.27, 0.73), y=(0.236, 0.325, 0.452, 0.711), ihop={0: 1, 2: 1, 3: 1, 5: 1, 6: 1, 8: 1, 9: 10, 11: 10, 12: 13, 14: 13},
+                    utan=[(0, 1), (1, 2), (0, 3), (2, 5), (3, 6), (5, 8), (9, 10), (10, 11), (12, 13), (13, 14), (3, 4), (4, 5), (6, 7), (7, 8), (1, 4), (4, 7), (6, 9), (8, 11), (10, 13)],
+                    agare={(7, 10): 7, (9, 12): 12, (11, 14): 14}),
+         # 10: lådans gula nederdel  13: stolpen  1: locket  4: luckan  7: brevet
+         ordning=[(10, 'brevladan-gult', '[curious] Något gult.'), (13, 'brevladan-stolpe', '[curious] En stolpe.'),
+                  (1, 'brevladan-lock', '[curious] Ett lock.'), (4, 'brevladan-lucka', '[curious] En smal lucka.'),
+                  (7, 'brevladan-brev', '[happy] Ett brev sticker ut!')],
+         svar=('en-brevlada', '[happy] En brevlåda!'), levande='skutta', ljud='pop'),
+    dict(namn='linbanan', bild=ST2 + 'linbana.png', bg=(196, 230, 214), hojd=1.0, yfast=0.5,
+         snitt=dict(x=(0.40, 0.505, 0.62), y=(0.17, 0.43, 0.78), ihop={1: 0, 2: 0, 3: 0, 4: 0, 7: 0, 6: 5, 9: 8, 11: 10, 13: 12, 14: 12, 15: 12},
+                    utan=[(0, 1), (1, 2), (2, 3), (0, 4), (3, 7), (5, 6), (8, 9), (10, 11), (12, 13), (13, 14), (14, 15), (1, 5), (2, 6), (5, 9), (6, 10), (9, 10), (4, 5), (6, 7), (9, 13), (10, 14)],
+                    agare={(4, 8): 8, (7, 11): 11, (8, 12): 8, (11, 15): 11}),
+         # 12: kabinens röda nederdel  8, 10: fönstren  5: kroken  0: linan (med de tomma hörnen bredvid kroken)
+         ordning=[(12, 'linbanan-rott', '[curious] Något rött.'), (8, 'linbanan-fonster', '[curious] Ett fönster.'),
+                  (10, 'linbanan-fonster-till', '[curious] Ett fönster till.'), (5, 'linbanan-krok', '[curious] En krok på taket.'),
+                  (0, 'linbanan-lina', '[happy] En lång lina!')],
+         svar=('en-linbana', '[happy] En linbana!'), levande='gunga', ljud='tindra'),
+    dict(namn='rullskridskon', bild=ST2 + 'rullskridsko.png', bg=(250, 224, 196), hojd=1.0, yfast=0.5,
+         snitt=dict(x=(0.37, 0.46), y=(0.52, 0.655), ihop={1: 2, 3: 4, 5: 4, 7: 6},
+                    utan=[(1, 2), (3, 4), (4, 5), (6, 7), (1, 4), (3, 6), (4, 7), (5, 8), (7, 8)], agare={(0, 1): 1, (0, 3): 3, (2, 5): 5}),
+         # 4: skons lila nederdel  2: snörena  0: skaftet  6: bakhjulet  8: framhjulet
+         ordning=[(4, 'rullskridskon-lila', '[curious] Något lila.'), (2, 'rullskridskon-snoren', '[curious] Gula snören.'),
+                  (0, 'rullskridskon-sko', '[curious] En hög sko.'), (6, 'rullskridskon-hjul', '[curious] Ett hjul.'),
+                  (8, 'rullskridskon-hjul-till', '[happy] Ett hjul till!')],
+         svar=('en-rullskridsko', '[happy] En rullskridsko!'), levande='kora', ljud='swoosh'),
+    dict(namn='termosen', bild=ST2 + 'termos.png', bg=(196, 218, 240), hojd=0.96, yfast=0.5,
+         snitt=dict(x=(0.62,), y=(0.305, 0.47, 0.71), ihop={1: 0, 5: 3, 7: 3}, utan=[(0, 1), (3, 5), (5, 7), (2, 3), (4, 5), (2, 4), (4, 6)],
+                    agare={(0, 2): 0, (6, 7): 6}),
+         # 6: det gröna nertill  2: det gröna upptill  3: handtaget  4: gula randen  0: koppen
+         ordning=[(6, 'termosen-gront', '[curious] Något grönt.'), (2, 'termosen-gront-ocksa', '[curious] Grönt här också.'),
+                  (3, 'termosen-handtag', '[curious] Ett handtag.'), (4, 'termosen-rand', '[curious] En gul rand.'),
+                  (0, 'termosen-kopp', '[happy] En liten kopp på toppen!')],
+         svar=('en-termos', '[happy] En termos!'), levande='skutta', ljud='klunk'),
+]
+
 FILMER = {
     'pussel-vanliga': ['applet', 'bilen', 'kaninen', 'kon', 'grisen', 'katten', 'hunden', 'traktorn', 'flygplanet', 'brandbilen', 'baten'],
     'pussel-jul': ['pepparkakan', 'julgranen', 'tomten', 'tomteluvan', 'snoflingan', 'snogubben', 'julklappen', 'groten', 'julskinkan', 'kalken'],
@@ -383,6 +430,7 @@ FILMER = {
     **{f'pussel-fordon-{i + 1}': [n] for i, n in enumerate(['brandbilen', 'ambulansen', 'bilen', 'flygplanet-mix', 'traktorn', 'baten-mix'])},   # fordon-mixen (2026-12-25), som resa-mixen
     **{f'pussel-resa-{i + 1}': [n] for i, n in enumerate(['hunden', 'katten', 'noshorningen', 'strutsen', 'kalken', 'vanten'])},   # resa-mixen (2026-12-23): ett pussel per film, varvas med Gissa ljudet
     **{f'pussel-stader-{i + 1}': [n] for i, n in enumerate(['kikaren', 'sparkcykeln', 'kameran', 'solglasogonen', 'taxin'])},   # städmixen (2026-12-29), som resa-mixen
+    **{f'pussel-stader2-{i + 1}': [n] for i, n in enumerate(['barnvagnen', 'brevladan', 'linbanan', 'rullskridskon', 'termosen'])},   # Städer 2 (2026-12-30)
     'pussel-svarare-prov': ['ladugarden-16'],   # prov på de svårare pusslen (2026-12-25)
     'pussel-svarare-prov-12': ['ladugarden-12'],   # samma prov med 12 bitar (2026-12-25)
     'pussel-lucka-10': ['julgranen', 'snogubben', 'julklappen'],   # julkalenderns lucka 10 (Sanna 2026-11-19: ett till julpussel)   # julkalenderns lucka 13 (Sanna 2026-11-17: tre pussel i stället för Lucia)

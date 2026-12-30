@@ -159,6 +159,7 @@ Samma ordning vid varje klockslag. Det som byts är siffran, saken på remsan, l
 
 - **Ticket** (`tick`) högst 0,3, och bara när visaren går.
 - **Dinget** är samma ljud i alla filmer. Prova `ding`, `pling` och `godnatt-pling` ur banken först. Ett nytt görs bara om inget passar, och då utan ord i prompten.
+- **Musik bara i introt (Sanna 2026-12-30 om 114: *"remove bg music"*, och i frågan efteråt: hela filmen utom introt).** Resten av filmen har röst och ljudeffekter. Det som står nedan om musik under Malin gäller inte längre.
 - **Ingen ny musik.** `gissa-glad-plockig` på 0,2 under, som i 109 och 112, halverad från sista klockslaget. **114 har sedan 2026-12-30 Landet** (`kritans-resa/landet/landet-badd-a-lang-360.m4a`, sex minuter, lägre: ca 20 dB under rösten), efter Sannas *"use more new music bg long soundtrack on low"*. Hon har inte lyssnat på den i filmen än.
 - Djurets ljud ett i taget och aldrig under Malin.
 
@@ -170,7 +171,7 @@ Djuret, sakerna på remsan, de fem klockslagen med sina handlingar, problemet oc
 
 | Film | Djur och remsa | Klockslagen | Status |
 |---|---|---|---|
-| 1 · Kaninens dag | kaninen: sängen, klossarna, bordet, pallen med flaskan, badkaret, handfatet och tillbaka till sängen | sju vakna · tio leka · tolv äta · tre dricka · fem bada · sex borsta tänderna · sju sova | ✅ grind 1 godkänd 2026-12-24, [avsnitt 114](../avsnitt/114-kaninens-dag/manus.md) |
+| 1 · Kaninens dag | kaninen: sängen, klossarna, bordet, gungan (ute), badkaret, pallen med flaskan, handfatet och tillbaka till sängen | sju vakna · tio leka · tolv äta · tre gunga (ute) · fem bada · sex välling och borsta tänderna · sju sova | ✅ grind 1 godkänd 2026-12-24, [avsnitt 114](../avsnitt/114-kaninens-dag/manus.md) |
 | 2 | förslag: ett annat djur ute (lekplatsens saker) | – | idé |
 
 Senare, när formen är godkänd: halva timmar för de äldsta barnen, en mix med flera dagar i rad, och engelska versioner (*"It's seven o'clock. Time to wake up!"*) efter godkänd svensk film.

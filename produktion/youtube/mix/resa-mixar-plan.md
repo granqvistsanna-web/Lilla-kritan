@@ -40,7 +40,7 @@ Tiderna är räknade på förhandsvisningarna från 29/12, med 16 s bort i slute
 - **Från snön till värmen:** Oslo är mixens enda vinter, och Brasilia direkt efter är störst omväxling i färg.
 - **Ljuden hör ihop med resan som just var:** flöjten hörs i Stockholms melodi, pianot i Stadens, xylofonen låter som vibrafonen i Oslos melodi, maracasen passar bossan i Brasilia, och trumpeten kommer efter isbrytarens tuta. Alla fem finns färdiga i `gissa-ljudet-musikinstrument/klipp/` och ingen är med i Städer 1.
 
-**Sakerna är valda av Sanna 30/12** (*"Ta dina förslag"*). Manuset till de tio spelen står i [`stader-mix-2/manus.md`](stader-mix-2/manus.md) och väntar på hennes ja, liksom bilderna och inspelningen.
+**Sakerna är valda av Sanna 30/12** (*"Ta dina förslag"*). Manuset till de tio spelen står i [`stader-mix-2/manus.md`](stader-mix-2/manus.md). Manuset och bilderna godkände hon samma dag (*"Godkänn båda"*). Malin spelades in samma dag (43 repliker, hennes ja i frågerutan), och de tio spelen är byggda och väntar på hennes ja (`stader-mix-2-spel` på feedbacksidan).
 
 | Efter | Pussel | Teckning | Ljud |
 |---|---|---|---|

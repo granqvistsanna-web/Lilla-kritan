@@ -60,7 +60,17 @@ const HOJD: [f64; 2] = [0.24, 0.24];
 /// hejdå-bilden: x från bussen (m) och z: tvättbjörnen, gåsen, tornet
 const VID: [(f64, f32); 3] = [(0.80, -0.26), (0.44, 0.42), (-0.80, -1.2)];
 
+/// bussens klocka i återblicken på andra språk (EN_TID): jämn fart fram till inbromsningen, även där en längre replik sträcker tiden.
+/// Orden och sakernas pop följer t som förut. Utan EN_TID är den t, så den svenska filmen är oförändrad
+fn kor_t(t: f64) -> f64 {
+    static TID: std::sync::OnceLock<Option<Vec<f64>>> = std::sync::OnceLock::new();
+    let tid = TID.get_or_init(|| std::env::var("EN_TID").ok().map(|f| std::fs::read_to_string(&f).expect("EN_TID").split_whitespace().map(|x| x.parse().expect("tid")).collect()));
+    let Some(tid) = tid else { return t }; if t <= 0. || t >= T_BROMS || tid[tid.len() - 1] < T_BROMS { return t; }
+    let ruta = |t: f64| { let i = tid.partition_point(|x| *x < t).max(1); i as f64 - 1. + (t - tid[i - 1]) / (tid[i] - tid[i - 1]) };
+    T_BROMS * ruta(t) / ruta(T_BROMS)
+}
 fn buss_x(t: f64) -> f64 {
+    let t = kor_t(t);
     let d = T_STOPP - T_BROMS; let u = ((t - T_BROMS) / d).clamp(0., 1.);
     FART * (t.min(T_BROMS) + d * (u - u.powi(3) + 0.5 * u.powi(4)))
 }
@@ -75,7 +85,7 @@ impl SlutWashington {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - [Z, HUS.0, GAS_Z, TORN_LANGT.0, Z, SKOLBUSS_Z, Z][i]) as f64 / f + if i == 5 { 0.13 } else { 0. });
+        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - [Z, HUS.0, GAS_Z, TORN_LANGT.0, Z, SKOLBUSS_Z, Z][i]) as f64 / f + if i == 5 { 0.13 } else if i == 6 { FART * (ORD[6] - kor_t(ORD[6])) } else { 0. });   // raketen står kvar på sin plats, annars sticker fenan in i bild när bussen har stannat
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutWashington { x, djur: [ny("tvattliten", TVATTEN), ny("gasliten", GASEN)], ute }
     }

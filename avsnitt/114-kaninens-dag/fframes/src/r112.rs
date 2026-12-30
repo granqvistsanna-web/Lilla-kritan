@@ -53,14 +53,16 @@ pub struct Fig { pub gris: bool, pub f: Ansikte, pub p: Pose, pub x: f64, pub y:
     /// 0 står, 1 ligger på sidan med huvudet åt vänster
     pub ligg: f64,
     /// öronen är våta och hänger utåt (grader)
-    pub vat: P2, pub tand: f64 }
+    pub vat: P2, pub tand: f64,
+    /// figurens storlek mot K (gungan: 114)
+    pub sk: f64 }
 impl Fig {
-    pub fn ny(f: Ansikte, p: Pose, x: f64, y: f64) -> Self { Self { gris: false, f, p, x, y, hand: [Hand::default(); 2], ligg: 0., vat: [0.; 2], tand: 0. } }
+    pub fn ny(f: Ansikte, p: Pose, x: f64, y: f64) -> Self { Self { gris: false, f, p, x, y, hand: [Hand::default(); 2], ligg: 0., vat: [0.; 2], tand: 0., sk: 1. } }
     pub fn rigg(&self) -> &'static Rigg { if self.gris { &GRIS } else { &KANIN } }
     pub fn fot(&self) -> f64 { self.rigg().fotter }
     /// figurens ruta → världen, utan figurens egen lutning (det som ligger utanför ritningen i kritan)
     pub fn plats(&self) -> M {
-        let bas = mul(mul(fl(self.x, self.y), sk(K, K)), fl(-512., -self.fot()));
+        let bas = mul(mul(fl(self.x, self.y), sk(K * self.sk, K * self.sk)), fl(-512., -self.fot()));
         if self.ligg == 0. { return bas; }
         // som kroppRita i rigg-motor.js: vrid kring kroppens ellips, och sänk så att ellipsens lägsta punkt ligger på underlaget
         let ([cx, cy, rx, ry], (sx, sy)) = (self.rigg().kropp, (1. + self.p.bred, self.f.strack + self.p.strack));
@@ -359,15 +361,17 @@ pub fn borste(s: f64) -> (P2, f64) {
     q[1] -= 60. * ((PI * a).sin() + (PI * b).sin());
     (q, mix(mix(-88., v, e(s, 1.1, 1.7)), -88., e(s, 6.3, 6.85)))
 }
+/// ler stort med tänderna: 0,5 s senare än i 112, så att tassen har släppt borsten innan Malin frågar efter tänderna (114, rad 92)
+pub const LER: f64 = 7.6;
 fn borstar_kropp(s: f64) -> Fig {
-    let mut f = ansikten(s, &[(0., "glad"), (2.0, "jatteglad"), (3.35, "forvanad"), (3.75, "glad"), (4.75, "jatteglad"), (6.3, "glad"), (7.1, "jatteglad")]);
-    let tand = stund(s, 1.6, 6.4, 0.15) + e(s, 7.1, 7.25);
+    let mut f = ansikten(s, &[(0., "glad"), (2.0, "jatteglad"), (3.35, "forvanad"), (3.75, "glad"), (4.75, "jatteglad"), (6.3, "glad"), (LER, "jatteglad")]);
+    let tand = stund(s, 1.6, 6.4, 0.15) + e(s, LER, LER + 0.15);
     // tandmunnen: bred och platt upptill (tänderna ritas i den)
-    let bred = e(s, 7.1, 7.25);
+    let bred = e(s, LER, LER + 0.15);
     f.mun = std::array::from_fn(|i| mix(f.mun[i], [mix(30., 42., bred), mix(17., 23., bred), 0.95, 455.][i], tand)); f.streck *= 1. - tand;
     let mut p = liv(&f, &p0(), s);
     let ser = stund(s, -1., 1.2, 0.3);
-    f.titt = mix2(f.titt, [-10., 5.], ser); p.rikt = -0.25 * ser; p.upp = 0.35 * e(s, 7.1, 7.4);
+    f.titt = mix2(f.titt, [-10., 5.], ser); p.rikt = -0.25 * ser; p.upp = 0.35 * e(s, LER, LER + 0.3);
     if s > 3.7 && s < 4.8 { (f, p) = KANIN.skaka_huvud(&f, &p, s - 3.7, 1.1, 1.5); f.titt[1] = 0.; }
     Fig { tand, ..Fig::ny(f, p, VID_HF, MARK) }
 }

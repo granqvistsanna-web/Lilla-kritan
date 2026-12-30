@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Gissa teckningen – brodrost</title>
+<script src="/produktion/youtube/shorts/gissa/gissa.js"></script>
+<script src="/verktyg/kant.js"></script>
+<script type="module">
+import { stad, kurva, linje, ruta, klamp, mjukt, effekt } from '../stad.js';
+// Städer 2 (2026-12-30). Spaken åker ner och brödet sjunker. Paus i 2 s. Brödet hoppar upp, gyllenbrunt, och det ryker lite.
+// Brödet och spaken är egna bilder (assets/rekvisita/stader-mix-2/lager.py); brödet klipps vid lådans överkant, så att det går ner i rosten.
+const ROST = 'assets/ljud/roster/stader-mix-2/', B = '/produktion/youtube/shorts/gissa/stader/bilder/';
+const NER = [0.3, 0.75], UPP = 3.3, SEK = 7.2, DJUP = 168, SPAK = 175;
+const TOPP = [[150, 300], [200, 286], [350, 271], [600, 267], [900, 271], [1000, 296], [1020, 310]];
+stad('brodrost', {
+  fil: 'produktion/youtube/shorts/gissa/stader/bilder/brodrost-bas.png', w: 1227, h: 990, hojd: 500,
+  former: {
+    lada: kurva([[600, 268], [900, 272], [1000, 294], [1062, 350], [1084, 470], [1086, 700], [1066, 820], [1000, 872], [600, 880], [140, 872], [78, 820], [56, 700], [58, 470], [84, 360], [150, 300], [250, 276]]),
+    fot1: ruta(150, 850, 296, 934, 30), fot2: ruta(846, 850, 992, 934, 30), spak: ruta(1078, 468, 1168, 574, 44),
+    brod1: kurva([[212, 290], [208, 215], [180, 180], [182, 120], [230, 78], [370, 58], [500, 76], [552, 120], [556, 180], [528, 215], [528, 290], [370, 296]]),
+    brod2: kurva([[634, 290], [632, 215], [604, 180], [606, 120], [660, 78], [800, 58], [930, 76], [988, 120], [994, 180], [962, 215], [958, 290], [800, 296]]),
+  },
+  g: ({ kontur, fyll }) => {
+    let brod, spak, anga;
+    const T = '#2E7F86', BR = '#A8632A';
+    // brödets höjd över viloläget (px uppåt) och hur rostat det är
+    const lyft = u => u < UPP ? -DJUP * mjukt((u - NER[0]) / (NER[1] - NER[0])) : (k => -DJUP + (DJUP + 46) * mjukt(k / 0.2) - 46 * mjukt((k - 0.2) / 0.45) + 10 * Math.sin(Math.PI * klamp((k - 0.65) / 0.3)))(u - UPP);
+    return {
+      rost: 1, svar: 'En brödrost!', fragaFore: 'brod1', under: ['fot1', 'fot2', 'brod1', 'brod2'],
+      streck: [kontur('fot1', 0.3, '#4B4D55'), fyll('f1', 'fot1', '#666972', 0.25), kontur('fot2', 0.3, '#4B4D55'), fyll('f2', 'fot2', '#666972', 0.25),
+        kontur('lada', 2.0, T), fyll('turkos', 'lada', '#5FB9BD', 2.8), kontur('spak', 0.45, '#B4A57E'), fyll('gradde', 'spak', '#EFE3C4', 0.3),
+        kontur('brod1', 0.9, BR), fyll('b1', 'brod1', '#E3A95A', 0.8), kontur('brod2', 0.9, BR), fyll('b2', 'brod2', '#E3A95A', 0.8)],
+      liv: {
+        sek: SEK,
+        lager: ({ inne, fram, el }) => {
+          const klipp = el('clipPath', { id: 'ovanrost' }, document.querySelector('defs'));
+          el('path', { d: 'M150 -400 L1020 -400 ' + TOPP.slice().reverse().map(p => `L${p[0]} ${p[1]}`).join(' ') + ' Z' }, klipp);
+          const G = el('g', { 'clip-path': 'url(#ovanrost)' }, inne);
+          brod = el('image', { href: B + 'brodrost-brod.png', width: 1227, height: 1190 }, G);
+          spak = el('image', { href: B + 'brodrost-spak.png', width: 1227, height: 990 }, inne);
+          anga = [[330, 0], [780, 0.5], [430, 1.3], [860, 1.8]].map(([x, t0]) => [el('path', { fill: 'none', stroke: '#B9A48C', 'stroke-width': 26, 'stroke-linecap': 'round', filter: 'url(#vax)' }, fram), x, t0]);
+        },
+        rita: u => {
+          const dy = -lyft(u), rostat = mjukt((u - 1.2) / 1.8);   // blekt bröd före, gyllenbrunt efter
+          brod.setAttribute('transform', `translate(0 ${dy.toFixed(1)})`); brod.style.filter = `saturate(${(0.5 + 0.5 * rostat).toFixed(3)}) brightness(${(1.16 - 0.16 * rostat).toFixed(3)})`;
+          const s = u < UPP ? mjukt((u - NER[0]) / (NER[1] - NER[0])) : 1 - mjukt((u - UPP) / 0.22);
+          spak.setAttribute('transform', `translate(0 ${(SPAK * s).toFixed(1)})`);
+          for (const [p, x, t0] of anga) {   // lite ånga ur det varma brödet
+            const w = u - UPP - 0.45 - t0, k = w / 2.2, syns = w > 0 && k < 1 ? mjukt(k / 0.25) * (1 - mjukt((k - 0.5) / 0.5)) * 0.8 : 0, y = 20 - 150 * Math.max(0, k);
+            p.setAttribute('d', linje([0, 1, 2, 3, 4].map(i => [x + (8 + 5 * i) * Math.sin(i * 1.15 + u * 2 + t0), y - i * 26 * (0.6 + 0.5 * Math.max(0, k))])));
+            p.setAttribute('opacity', syns.toFixed(3));
+          }
+        },
+        klipp: [[NER[1] - 0.08, effekt('lampa-klick', 2), { vol: 1.2 }], [0.95, ROST + 'brodrost-ner.m4a', { vol: 2.5, tal: 'Brödet åker ner.' }],
+          [UPP, effekt('kiosk-pling', 1), { vol: 0.8 }], [UPP + 0.02, effekt('pop', 2), { vol: 0.6 }], [UPP + 0.35, ROST + 'brodrost-hopp.m4a', { vol: 2.5, tal: 'Hopp! Nu är det varmt.' }]],
+      },
+    };
+  },
+});
+</script>
+</html>

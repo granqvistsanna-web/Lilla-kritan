@@ -1,0 +1,15 @@
+rendering 7074 frames
+frames 708/7074 (10%) 8.8s
+frames 1415/7074 (20%) 18.0s
+frames 2123/7074 (30%) 25.9s
+frames 2830/7074 (40%) 34.3s
+frames 3537/7074 (50%) 43.1s
+frames 4245/7074 (60%) 52.7s
+frames 4952/7074 (70%) 61.6s
+frames 5660/7074 (80%) 70.3s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 6367/7074 (90%) 79.0s
+frames 7074/7074 (100%) 88.3s
+encoding audio
+wrote film/abc-vaska-b.mp4 in 94.6s
+film/abc-vaska-b.mp4 frames 0..7074 (0.00s..235.80s) 1920x1080 in 94.6s

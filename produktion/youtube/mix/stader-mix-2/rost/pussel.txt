@@ -1,0 +1,30 @@
+barnvagnen-blatt  [curious] Något blått.
+barnvagnen-stort-hjul  [curious] Ett stort hjul.
+barnvagnen-litet-hjul  [curious] Ett litet hjul.
+barnvagnen-handtag  [curious] Ett handtag.
+barnvagnen-tak  [happy] Ett runt tak!
+en-barnvagn  [happy] En barnvagn!
+brevladan-gult  [curious] Något gult.
+brevladan-stolpe  [curious] En stolpe.
+brevladan-lock  [curious] Ett lock.
+brevladan-lucka  [curious] En smal lucka.
+brevladan-brev  [happy] Ett brev sticker ut!
+en-brevlada  [happy] En brevlåda!
+linbanan-rott  [curious] Något rött.
+linbanan-fonster  [curious] Ett fönster.
+linbanan-fonster-till  [curious] Ett fönster till.
+linbanan-krok  [curious] En krok på taket.
+linbanan-lina  [happy] En lång lina!
+en-linbana  [happy] En linbana!
+rullskridskon-lila  [curious] Något lila.
+rullskridskon-snoren  [curious] Gula snören.
+rullskridskon-sko  [curious] En hög sko.
+rullskridskon-hjul  [curious] Ett hjul.
+rullskridskon-hjul-till  [happy] Ett hjul till!
+en-rullskridsko  [happy] En rullskridsko!
+termosen-gront  [curious] Något grönt.
+termosen-gront-ocksa  [curious] Grönt här också.
+termosen-handtag  [curious] Ett handtag.
+termosen-rand  [curious] En gul rand.
+termosen-kopp  [happy] En liten kopp på toppen!
+en-termos  [happy] En termos!
