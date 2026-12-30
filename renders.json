@@ -1,14 +1,6 @@
 {
- "at": 1798622673,
+ "at": 1798622684,
  "jobb": [
-  {
-   "text": "bygg-sprak.sh",
-   "vad": "render",
-   "koad": 1798620215,
-   "start": 1798620711,
-   "slut": 1798620800,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/shorts/gissa/stader/kylskap",
    "vad": "render",
@@ -85,7 +77,9 @@
    "text": "bygg-sprak.sh",
    "vad": "render",
    "koad": 1798620804,
-   "start": 1798621241
+   "start": 1798621241,
+   "slut": 1798622683,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/shorts/gissa/stader/tekanna",
