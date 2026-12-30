@@ -26019,9 +26019,11 @@
   "duration": 41.1,
   "rendered": "2026-12-28 01:38 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/katten-hander/de/katten-hander-1-skumskagg-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 057-1 stående: Haha! Ein Bart aus Schaum! 🫧🐱 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-01-05 12:00",
+  "youtube": "https://youtube.com/shorts/_fnUKNgLyy4"
  },
  "JP-short-057-2-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-057-2-de-1228-0319.mp4",
