@@ -2,11 +2,11 @@
 
 **UTKAST, inte sett av Sanna än. Inget är uppladdat.**
 
-**Film:** `dinon-gommer-sig-omg8.mp4` (förhandsvisning i 960 × 540, 4:31 med prenumerera-kortet). Slutfilmen i 1920 × 1080 är inte renderad än.
+**Film:** `dinon-gommer-sig-omg10.mp4` (förhandsvisning i 960 × 540, ca 4:25 med prenumerera-kortet, puts 30/12). Slutfilmen i 1920 × 1080 är inte renderad än.
 **Miniatyr:** `thumbnail/miniatyr-dinoland.png`
 **Målgrupp:** Gjort för barn
 
-**Kapitlen är mätta på klippen i `dinon-gommer-sig-dalen.mp4`**, minst 10 s, det första på 0:00. Filmen har Dinolands intro Flygturen sedan 2026-12-26, lagt över det gamla introt på samma tider: kapitlens tider ändrades inte av det. **Kapitlen är för gamla:** den senaste filmen är `dinon-gommer-sig-omg8.mp4` (4:31, fler rundor kurragömma), så tiderna mäts om när Malins nya rader är inspelade (28/12).
+**Kapitlen är mätta på klippen i scenens tidslinje (`window.TIDER`) 2026-12-30**, samma tider som i `dinon-gommer-sig-omg10.mp4`: introt Flygturen ligger över filmens första 8 s och flyttar inget. Varje kapitel börjar på hel sekund strax efter ett klipp, minst 10 s isär, det första på 0:00. Mät om dem om filmens längd ändras igen.
 
 ## Titel
 ```
@@ -22,17 +22,17 @@ Då ritar kritan en buske. Och en till, som är större. Får hela rosa dinon pl
 Leta tillsammans! En liten berättelse för små barn om att leka kurragömma, vara olika stora och hjälpa varandra.
 
 0:00 Dinorna leker kurragömma
-0:20 Bakom palmen
-0:37 Små rosa kullar i gräset
-1:03 Kritan ritar en buske
-1:31 En större buske
-1:50 Men halsen är lång!
-2:05 En riktig jättebuske
-2:20 Var är rosa dinon?
-2:38 Trollsländan landar
-2:58 Nu gömmer sig lilla dinon
-3:08 Var är lilla dinon?
-3:26 Trollsländan letar
+0:23 Bakom palmen
+0:47 Små rosa kullar i gräset
+1:26 Kritan ritar en buske
+1:55 En större buske
+2:14 Men halsen är lång!
+2:33 En riktig jättebuske
+2:50 Var är rosa dinon?
+3:01 Trollsländan landar
+3:22 Nu gömmer sig lilla dinon
+3:36 Var är lilla dinon?
+3:54 Trollsländan letar
 
 Dinoland är en serie från Lilla Kritan, med dinosaurier, kritan och små äventyr.
 

@@ -305,3 +305,27 @@ Film: `dinon-gommer-sig-omg9.mp4` (4:30 med kortet, 960 × 540, J5-introt). Namn
 ```bash
 LK_KODA=1 python3 produktion/da2/hel.py dinon-gommer-sig --ut produktion/da2/dinon-gommer-sig/<ny>.mp4 --snabb --intro --fraga dal
 ```
+
+## Omgång 9: puts (30/12)
+
+Sanna: *"polera och utveckla denna videon … kanske ska några delar tas bort eller så kan annat ändras eller stärkas"*. Hela `dinon-gommer-sig-full.mp4` sågs igenom på kontaktark (1 bild/s) och i täta remsor över de fem längsta sträckorna utan röst. Bilden håller. Det som drog ner var tre ställen där inget hände eller där bilden var trång, och några pauser som låg kvar för länge. Ingen runda är struken: receptet (två egna försök, kritan ritar tre gånger, kompisens tur) och de inspelade raderna (*"Två buskar"*, *"Tre buskar"*) bygger på alla, och en struken runda kräver nya rader av Malin.
+
+Film: `dinon-gommer-sig-omg10.mp4` (960 × 540, J5-introt, kortet). Tidslinjen är 258,4 s, 4,6 s kortare än förut. Röst, ljud och texter är desamma, inga nya rader och inga nya ljud.
+
+| Var (nya tider) | Förut | Nu | Bild |
+|---|---|---|---|
+| 0:47–0:59, runda 2 | Lilla dinon stod med nosen mot palmen i 7 s medan Malin sa *"En gång till!"* och räknade. Rosa dinon låg redan gömd när gräset kom i bild | Bilden vid palmen håller bara *"En gång till! Lilla dinon blundar igen."* (4,3 s). Räkningen hörs över gräset: rosa dinon står i det höga gräset och ler mot oss på *"Ett"*, duckar på *"Två"*, och på *"Tre"* syns bara kullarna. Sedan landar trollsländan som förut. Huvudet står i luckan mellan två stammar (`SKOG_DZ '8.1'` −1,2) | [bild](st/puts-30-dec-graset.jpg) |
+| 1:54–2:03, lilla dinon ber kritan om hjälp | Halvbild 3,0 m där lilla dinon skars av bildkanten och dinorna stod i varandra, 9,8 s | Helbild 3,6 m, lite högre kamera (1,18) och sned 0,08 åt vänster så att lilla dinons huvud går fritt från stammen. Hon stannar 0,3 m längre från rosa dinon. 8,8 s | [bild](st/puts-30-dec-trost.jpg) |
+| 2:54–3:01, *"Var är rosa dinon?"* | 4,6 s gissningspaus | 3,6 s. Lilla dinons blick mot busken, svanstippen som vickar och prasslet ligger 0,3–0,4 s tidigare | [bild](st/puts-30-dec-jattebusken.jpg) |
+| 0:33 och 1:00, *"Nu kommer jag!"* | 1,75 s efter repliken | 1,3 s. Blicken mot gömstället kommer 0,25 s tidigare, en blinkning i stället för två | |
+| 0:44, *"Hittad!"* | 2,0 s efter repliken | 1,7 s | |
+| 1:02, lilla dinon kikar fram bakom palmen | 2,75 s | 2,45 s | |
+| 3:59, två svansar ur jättebusken | 4,4 s innan svansarna dras in | 3,9 s | |
+
+**Klippen som är ändrade** är sedda 0,02 s före och efter (0:51,2 bara efter, där byter bilden figur): 0:35,5, 0:46,9, 0:51,2, 0:59,5, 1:02,7, 1:05,2, 1:54,3, 2:03,1, 3:04,1, 3:59,0 och 4:08,6. Ingen figur byter ställning i något av dem utöver det som redan fanns (lilla dinon är framme vid palmen igen efter *"Hittad!"*, en tidslucka som förut).
+
+**Kontroller (30/12):** ljudkollen 50 repliker och 61 läten utan krockar. Glidkollen 19 rader, samma landningar och klipp som i förra versionen (körd på båda och jämförd), ingen ny i de ändrade scenerna. Ansiktskollen flaggar introt som förut och nu också 0:55,0–0:58,2: där ligger rosa dinon gömd i gräset och bara kullarna syns, medan trollsländan landar. Täta stillbilder (6 per sekund) över den nya gömscenen, och 2 per sekund över de andra ändrade scenerna. Hela filmen sedd på kontaktark, 1 bild/s: figurerna finns i alla bilder. `qa-film.sh`: −14,5 LUFS, topp −1,6 dBFS, svart bara vid toningen till kortet och i slutet, resten tomt. **Filmen är mätt och sedd i stillbilder, inte lyssnad på och inte sedd i rörelse.**
+
+**Inte gjort:** slutfilmen i 1920 × 1080 (`dinon-gommer-sig-full.mp4` är förra versionen). `omg9` och `full` ligger kvar i huvudkatalogen tills Sanna har godkänt `omg10`. Arbetet ligger på grenen `claude/dinoland-3-video-edit-396700`, inget är committat.
+
+**Möjligt nästa steg, kräver nya rader av Malin (krediter):** filmen är 4:18 före kortet mot receptets 3:20–3:45. Det enda som kortar den på riktigt är att stryka en runda, t.ex. gräset (runda 2) eller den första busken, och det ändrar *"Två buskar"* och *"Tre buskar"*.
