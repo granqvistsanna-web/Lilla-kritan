@@ -120,6 +120,7 @@ Funktioner i `impl Bokstav`. Bara `film` och `ute_bak` måste skrivas. `t` är s
 | `pa_market` | något som har landat på bokstavens märke (popcorn, stänk), i märkets egna mått: mitten 0, 0, radien 105 |
 | `kast` | sakens egen bana i luften, utöver motorns båge: `[x, y, grader]` för u 0–1. Låt den vara 0 vid 0 och 1 |
 | `i_facket` | en liten rörelse när saken har landat i facket (s från landningen): `[x, y, grader]` |
+| `hel_arm` | `true`: hela armen ligger framför saken i handen, klippt vid kroppens kant, i stället för en klöv som tonar ut mitt i saken (Sanna 30/12, F, G och H). Standard `false`, så att de andra filmerna är orörda |
 | `tyst` | filmens bakgrundsmusik är tyst mellan tiderna, `vec![[från, till]]` i sekunder i filmen (radion i R spelar sin egen musik). Tonas ut 0,15 s och in 0,4 s, och låten börjar om från början, på en taktstart. Tom lista som standard: då är ljudet oförändrat |
 | `landljud` | sakens eget ljud efter landningen i stället för motorns ton: `Some(("ding-1", 0.5))` |
 | `rost` | Malins röst när den är inspelad och delad: `("alfabet/abc-vaska-s", ROST)`, mappen under `assets/ljud/roster/` och en fil per replik i slagens text, i filmens ordning. `python3 motor/rost-tider.py s` skriver listan och visar var rösten inte får plats (under 0,6 s till nästa replik, eller slut efter slaget). Med röst tas textremsan bort och ljudet dubblas inte längre. Tom som standard: då är allt som förut (B) |

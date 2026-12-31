@@ -1,5 +1,26 @@
 # Läget för ABC väska G
 
+## Slutrenderad 31/12 (börja här)
+
+Sanna godkände G 30/12 och sa ja till lokal rendering (molnet klarar inte fframes). Filmen: `../abc-vaska/g/film/abc-vaska-g-klar.mp4`, 1920 × 1080, 279,4 s, 4:39, −15,1 LUFS, på feedbacksidan som `ABC-g4` (klar).
+
+- Alla bildrutor jämförda med den godkända förhandsvisningen. Gungan saknades i en enda ruta (6896, 3:49,87, `Compilation took longer` i loggen). Rutan är omritad med `frame 229.8667s` och inlagd i `abc-vaska-g-lappad.mp4`, som slutet ligger på. Rendera om G: gör om jämförelsen.
+- Slutet, från `../abc-vaska/`: `bash ../../../../verktyg/rendera-plats.sh bash avslut.sh g g/film/abc-vaska-g-lappad.mp4 --mitt 1068,603 --ring 400 --ut g/film/abc-vaska-g-klar.mp4`. Sanna har inte sett slutet på G.
+- Miniatyren: `thumbnail/miniatyr-strimma.png`, raden `abc-vaska-g` i `verktyg/miniatyr.html`, hjälten ur slutfilmen med `thumbnail/hjalte.sh`. Väntar på Sannas ja.
+- Ingen har lyssnat på slutfilmen. Kvar: `youtube.md` och uppladdning på YouTube.
+
+## Sannas feedback 30/12, rättad
+
+**Greppet (F, G och H):** hela armen ligger nu framför saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i älgens rigg `ella.rs`). Förr tonade klöven ut mitt i saken medan armen låg bakom den. Bara de tre filmerna använder det.
+
+- **Uppladdad 30/12 kl. 20.34** som `ABC-g4` (*Att granska*, halv upplösning, 272,7 s mot 281,1 förut), Sannas punkter avbockade. `qa-film.sh` tom efter kolonen. Alla saker älgen håller i granskade i 6 bilder/s. Älgen klipps vid tyget från hoppets topp (`s >= 2.3` i `3x`), annars syntes klövarna i två bildrutor när den landar. När den står bakom hängmattan före hoppet syns klövarna, det är meningen. Pauserna i uppräkningarna (`f1`, `g5`, `h1`) är kortare än 0,6 s, som förut.
+- **0:13, hornen:** mörkare linje i egen färg, gjord i `g/bilder.py`. Riggens bilder är orörda, så det gäller bara G.
+- **1:53, hängmattan:** inga ben utanför tyget.
+- **2:25, grävskopan:** klargul (`gul()` i `g/bilder.py`). Repliken i `4d` är ny: *"En gul grävskopa!"*, inspelad en gång med Malin (eleven_v4, `[happy]`, 17 tecken, 25 med taggen, grannraderna som sammanhang). Sannas ja 30/12, via samordningssessionen: *"Ja, spela in "En gul grävskopa!" för ABC väska G och säg det till sessionen."* Whisper hör rätt ord, **ingen har lyssnat**. Filen `28-en-gul-gravskopa.m4a` (−3 dBFS), originalet i `produktion/ljud-original/roster/alfabet/abc-vaska-g/`. Den gamla `28-en-gravskopa.m4a` är kvar men används inte.
+- **3:12, takten:** slagen `1e`, `1i`, `2e`, `2i`, `3e`, `4r`, `4e`, `4h`, `4i`, `5q`, `5y`–`5e`, `5h`, `5i`, `f2`, `g5` och `g6` är kortare, ihop 10 s. Mest i slinga 5 och `f2` (skopan kommer 0,7 s tidigare, `FORT`). Rösten är inte snabbare.
+
+---
+
 ## Börja här (28/12, kl. 01.00)
 
 **Rösten 28/12:** Sanna 28/12: *"Ja, spela in ABC väska V, D, G och F med Malin i dag, lägg dem i kön före 16.20"*. Sex tagningar (61 repliker, 1774 tecken) ligger sist i `alla.py`, en gång var, omtagningar kräver ett nytt ja. Tagningarna hamnar i `produktion/ljud-original/roster/alfabet/abc-vaska-g/`. Nästa steg: dela, kontrollera och lägga rösten i filmen. Inget jobb är schemalagt för det.

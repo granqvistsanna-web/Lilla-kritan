@@ -26,6 +26,7 @@ def efter():
     # spöet i tvärgående skivor från rullen till spetsen: läggs längs en kurva när det nappar. Resten (handtaget och rullen) är skiva 0
     s = Image.open(R / "fiskespo/cut/spo.png").convert("RGBA"); W, H = s.size; Y0, ST, OV = 440, 26, 5; spara(s.crop((0, Y0 - OV, W, H)), "spo-00.png"); n = 0; y = Y0
     while y > 0: n += 1; spara(s.crop((0, max(0, y - ST - (OV if y > ST else 0)), W, y)), f"spo-{n:02d}.png"); y -= ST
+    spara(Image.open(ROT / "assets/karaktarer/algen-ella/klader/flytvast/cut/vast-pa.png").convert("RGBA"), "vast-pa.png")      # västen på älgen, i riggens ruta (abc-vaska-f/skript/vast.py)
     print("spöet", W, H, "skivor", n)
     krymp(R / "fiskespo/cut/flottor.png", "flottor.png", 240); krymp(R / "stovlar-gula/cut/stovel-gul-1.png", "stovel-1.png", 420); krymp(R / "stovlar-gula/cut/stovel-gul-2.png", "stovel-2.png", 422)
     # båtens framsida, flaskans delar och banden på mössan, i sakernas mått

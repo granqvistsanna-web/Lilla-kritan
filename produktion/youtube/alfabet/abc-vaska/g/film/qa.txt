@@ -1,9 +1,9 @@
-abc-vaska-g-snabb längd 278.100000   I: -25.7 LUFS  Peak: -1.8 dBFS 
+abc-vaska-g-snabb längd 272.700000   I: -19.6 LUFS  Peak: -2.7 dBFS 
  svart: 
  fryst >3s: 
  tyst >3s: 
  färgomfång: 
  boil film (median 0.0 px/s, gräns 4.0): 
  röst tvärt vid klipp (34 klipp): 
- kontaktark: /Users/sannagranqvist/Documents/Lilla-kritan/produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-snabb-qa.jpg
+ kontaktark: produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-snabb-qa.jpg
  titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

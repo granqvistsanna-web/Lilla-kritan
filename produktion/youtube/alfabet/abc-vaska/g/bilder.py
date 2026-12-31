@@ -25,6 +25,11 @@ def kantad(im, linje=6, vit=5):
     d = ndimage.distance_transform_edt(~form); inre = ndimage.binary_erosion(form, iterations=2); _, (iy, ix) = ndimage.distance_transform_edt(~inre, return_indices=True); rgb = a[iy, ix, :3]
     k = np.clip(1 - d, 0, 1)[..., None]; t = np.clip(linje + 0.5 - d, 0, 1)[..., None]; v = np.clip(linje + vit + 0.5 - d, 0, 1)
     ut = 255 * (1 - t) + np.array([139, 74, 33.]) * t; ut = ut * (1 - k) + rgb * k; return Image.fromarray(np.dstack([ut, 255 * v]).round().clip(0, 255).astype(np.uint8)[12:-12, 12:-12])
+def gul(im):
+    """den orangegula plåten blir klargul (gul är också ett ord på G, Sanna 2026-12-30). Hjulen, skopan och linjen rörs inte"""
+    a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; k = np.clip((r - b - 70) / 50, 0, 1) * np.clip((g - 110) / 30, 0, 1)
+    a[..., 1] = g + k * (np.minimum(g * 1.155, 226) - g); a[..., 0] = r + k * (np.minimum(r * 1.045, 255) - r); a[..., 2] = b * (1 - 0.45 * k); return Image.fromarray(a.round().clip(0, 255).astype(np.uint8))
+_d = {n: gul(im) if n in ("kaross", "arm") else im for n, im in _d.items()}; _bas = gul(_bas)
 GRAV = {"bas": kantad(_lit(_bas)), "sticka": kantad(armdel(False)), "bom": kantad(armdel(True)), "skopa": kantad(_lit(_d["skopa"]))}
 _hel = Image.new("RGBA", _wh)
 for n in ("bas", "sticka", "bom", "skopa"): _hel.alpha_composite(GRAV[n])
@@ -58,6 +63,12 @@ for src, namn, b in [("ek/cut/ek-stor.png", "ek.png", 1100), ("grastuvor/cut/tuv
                      ("moln/cut/moln-mellan.png", "moln-mellan.png", 514), ("moln/cut/moln-liten.png", "moln-liten.png", 404)]: krymp(R / src, namn, b)
 def efter():
     for n, im in GRAV.items(): spara(im, f"gravskopa-{n}.png")
+    # hornen med en mörkare linje i egen färg, så att de syns mot den ljusa väggen (Sanna 2026-12-30). Bara i G: riggens bilder är orörda
+    from scipy import ndimage
+    for n in ("ella-horn-l", "ella-horn-r"):
+        a = np.asarray(Image.open(M / f"{n}.png").convert("RGBA")).astype(np.float32); horn = ndimage.binary_opening((a[..., 3] > 128) & (a[..., 2] < 214), iterations=1); horn = ndimage.binary_fill_holes(ndimage.binary_closing(horn, iterations=3))
+        ut = ndimage.gaussian_filter(np.clip(5.4 - np.abs(ndimage.distance_transform_edt(horn) - 3.) * 1.7, 0, 1) * horn, .7)[..., None]
+        a[..., :3] = a[..., :3] * (1 - ut) + np.array([171, 122, 66.]) * ut; spara(Image.fromarray(a.round().clip(0, 255).astype(np.uint8)), f"{n}.png")
     # hängmattans framsida: allt nedanför den främre kanten. Älgen sitter bakom den
     im = Image.open(M / "hangmatta.png").convert("RGBA"); a = np.asarray(im).copy(); y, x = np.mgrid[:im.height, :im.width]; k = im.width / 1732; u = (x / k - 866) / 800
     kant = k * (660 - 232 * np.abs(u) ** 2.1); a[..., 3] = (a[..., 3] * np.clip(y - kant, 0, 1)).astype(np.uint8); spara(Image.fromarray(a), "hangmatta-fram.png")
