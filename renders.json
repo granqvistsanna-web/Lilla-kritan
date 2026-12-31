@@ -1,5 +1,5 @@
 {
- "at": 1798719091,
+ "at": 1798719093,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -120,6 +120,12 @@
    "start": 1798719045,
    "slut": 1798719091,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
+   "vad": "sätter ihop",
+   "koad": 1798719091,
+   "start": 1798719091
   }
  ]
 }
