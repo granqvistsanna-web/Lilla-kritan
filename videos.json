@@ -27262,9 +27262,11 @@
   "duration": 26.9,
   "rendered": "2026-12-29 20:20 (ny, stående helskärm, 27 s)",
   "file": "avsnitt/065-varen-i-boken/shorts/01-aggen-ror-sig-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 065-1: Äggen rör sig",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-24 17:00",
+  "youtube": "https://youtube.com/shorts/ITWwiF0wEvY"
  },
  "short-065-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-065-2-staende-1229-2020.mp4",
