@@ -27306,9 +27306,11 @@
   "duration": 20.9,
   "rendered": "2026-12-29 20:42 (ny, stående helskärm, 21 s)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/shorts/01-kaninen-halkar-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 072-1: Kaninen halkar",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-27 17:00",
+  "youtube": "https://youtube.com/shorts/1bBCHV-zinE"
  },
  "short-072-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-072-3-staende-1229-2042.mp4",
