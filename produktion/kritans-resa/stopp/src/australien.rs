@@ -1,13 +1,13 @@
-//! 138 Bussen till Australien: koalan, näbbdjuret och kängurun. Som polen.rs: egen plats bredvid, inget i de andra resorna ändras. Operahuset (stopp 2) är inte byggt, se manus.md.
+//! 138 Bussen till Australien: koalan, den rosa sjön, näbbdjuret och kängurun. Som polen.rs: egen plats bredvid, inget i de andra resorna ändras. Sjön utifrån ritas av australien_vag.rs med samma landskap.
 //! Dockorna: avsnitt/138-bussen-till-australien/dockor/bygg.py och prov-poser.py (rörelserna), lagren och måtten: ../klipp-australien.py. Alla mått i fönstrets px (1640 × 923, ca 834 syns). Grader som i SVG: + = medurs.
-//! Nallen sitter över x < 385. x0 = djurets plats i bild, u = hur långt bussen är från stoppet. Skogen och bäcken hör ihop. Kängurun står i ett eget landskap, för rullgardinen är nere emellan.
-use crate::{australien_matt::*, australien_rader::*, blink, bump, droppe, fonster, gulkrita, kopenhamn::{bild, ringar}, mjuk, paris::{defs, liv_sak, narbild, skugga, stall, vind, Pose}, paris_matt::Bild, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
+//! Nallen sitter över x < 385. x0 = djurets plats i bild, u = hur långt bussen är från stoppet. Skogen, sjön och bäcken hör ihop. Kängurun står i ett eget landskap, för rullgardinen är nere emellan.
+use crate::{australien_matt::*, australien_rader::*, blink, bump, droppe, fonster, gulkrita, kopenhamn::{bild, ringar}, mjuk, paris::{defs, liv_sak, narbild, skugga, stall, vind, Pose}, paris_matt::Bild, paris_vag::glimt, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
 use fframes::{FFramesContext, Svgr};
 use kresa_savann::{Land, Prov};
 use std::f64::consts::{PI, TAU};
 
 #[derive(Clone, Copy, PartialEq)]
-pub enum Djur { Koala, Nabbdjur, Kanguru }
+pub enum Djur { Koala, Sjo, Nabbdjur, Kanguru }
 use Djur::*;
 
 const SKOGEN: Land = Land { bakgrund: "australien-skog.jpg", nara: Some(("", 1.)), saker: &[(BUSKE.0, BUSKE.1, 0.001, 0.)], liv: Some((skogen, liv_sak)) };   // mellanlagrets saker osynligt små, som paris.rs
@@ -17,7 +17,7 @@ pub fn landet(djur: Djur) -> (Land, f64) { if djur == Kanguru { (RODA, 330.) } e
 pub const MARKEN: f64 = 806.;
 
 /// de ljusa träden längst bort, en rad utan slut. Koordinaterna är bakgrundsbildens, 40 px högre än stoppens (savann-prov: BG_Y)
-fn skogen<'a>(_t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+pub(crate) fn skogen<'a>(_t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let steg = 538.; let x0 = (-2. * bx).rem_euclid(steg) - steg; let rad: Vec<Svgr<'a>> = (0..6).map(|i| bild(EUKALYPTUS_FJARRAN, x0 + steg * i as f64, 655., 284., false, ctx)).collect();
     fframes::svgr!(<g>{defs()}{rad}</g>)
 }
@@ -28,6 +28,8 @@ const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000.,
 /// koalan: fot är stammens mitt i höjd med rumpan. Den tjocka stammen nära bussen glider undan medan bussen rullar fram
 pub const KOALAN: Stopp = Stopp { djur: "koala", rigg: include_str!("../../../../avsnitt/138-bussen-till-australien/dockor/koala/koala-rigg.json"), hojd: 640., fot: [192.5, 978.], x: 770., kryp: 330.,
     repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R10), ("", R11)], ..GRUND };
+/// den rosa sjön: x är dess mitt när dungen har glidit undan
+pub const SJON: Stopp = Stopp { djur: "rosa-sjo", x: 960., kliv_d: 2.7, kryp: 700., handling: Handling::Australien(Sjo), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// näbbdjuret: simmar fram ur vassen
 pub const NABBDJURET: Stopp = Stopp { djur: "nabbdjur", rigg: include_str!("../../../../avsnitt/138-bussen-till-australien/dockor/nabbdjur/nabbdjur-rigg.json"), hojd: 690., fot: NABBDJUR_FOT, x: 1000., kliv: 480.,
     handling: Handling::Australien(Nabbdjur), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
@@ -42,6 +44,11 @@ pub fn ungen(namn: f64) -> Ungen {
     let ben = namn + R41 + 0.7; let hopp = ben + 0.4; let m42 = hopp + 0.4; let mage = m42 + R42 + 0.8; let m43 = mage + 2.4; let oron = m43 + R43 + 0.4; let upp = oron + 1.1; let m44 = upp + 0.6; let nos = m44 + R44 + 0.6; let m45 = nos + 0.6;
     Ungen { ben, hopp, m42, mage, buk: [mage + 0.45, mage + 1.4], m43, oron, upp, m44, nos, m45, hel: m45 + R45 + 1.2 }
 }
+/// den rosa sjön: 14, ut, 15, in igen
+#[derive(Clone, Copy)]
+pub struct Sjon { pub m14: f64, pub ut: f64, pub m15: f64, pub inn: f64 }
+pub fn sjon(namn: f64) -> Sjon { let m14 = namn + R13 + 0.8; let ut = m14 + R14 + 0.9; let m15 = ut + 0.6; Sjon { m14, ut, m15, inn: m15 + R15 + 1.8 } }
+pub(crate) fn utifran(tt: &Tider, t: f64) -> bool { let m = sjon(tt.namn); let t = t + 1e-3; t >= m.ut && t < m.inn }
 /// koalan somnar: när ögonen börjar falla ihop, i pausen före "och somnar" (1,52 s in i 07)
 fn somnar(t: &Tider) -> f64 { t.m_handl + 1.3 }
 /// näbbdjuret är uppe på strandkanten så här långt efter klippet, och skakar sig sedan
@@ -50,6 +57,10 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
     let r = &stopp.repliker; let mut t = Tider::ny(r, stopp.kliv_d, 0., false, false, 0.);
     match djur {
         Koala => { t.handl = t.namn + R06 + 0.6; t.m_handl = t.handl + 1.2; let a = t.m_handl + R07 + 1.; let b = a + 0.6 + R08 + 1.2; narbild(&mut t, a, a + 0.6, b, b + 0.2); }
+        Sjo => {
+            let m = sjon(t.namn); t.handl = m.m14; t.m_handl = m.m14; t.k2 = m.ut; t.harm = m.ut; t.m_harm = m.m15; t.k3 = m.inn; t.nick = m.inn + 0.3; t.hejda = m.inn + 0.9; t.tut = t.hejda + R16 + 0.7;
+            t.gas = [t.tut + 0.1, t.tut + 1.6]; t.aker = t.tut + 0.7; t.slut = t.aker + R17 + 6.3;          // 1,5 s längre än de andra, så att det blir skog mellan sjön och bäcken
+        }
         Nabbdjur => { let a = t.m_handl + R20 + 0.4; narbild(&mut t, a, a + 1.4, a, a + 1.4 + R21 + 0.8); }          // 21 sägs i helbilden medan det skakar sig
         Kanguru => {
             let m = ungen(t.namn); t.handl = m.ben; t.m_handl = m.m42; t.k2 = m.mage; t.harm = m.mage; t.m_harm = m.m43; t.k3 = m.hel; t.nick = m.hel + 0.4; t.hejda = m.hel + 1.2; t.tut = t.hejda + R46 + 0.7;
@@ -61,7 +72,7 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
 /// lugn vila, samma i fönstret, i fikan och i slutet
 pub fn vila(djur: Djur, t: f64) -> Pose {
     let s = |p: f64, f: f64| (TAU * (t / p + f)).sin();
-    match djur { Koala => Pose { v: vec![("huvud", 0.7 * s(3.4, 0.))], ..Default::default() }, Nabbdjur => Pose { v: vec![("huvud", 1.4 * s(3.8, 0.)), ("svans", 4. * s(2.7, 0.2))], ..Default::default() }, Kanguru => Pose { v: vec![("huvud", 1.2 * s(4.2, 0.)), ("svans", 1.6 * s(3.1, 0.3))], ..Default::default() } }
+    match djur { Koala => Pose { v: vec![("huvud", 0.7 * s(3.4, 0.))], ..Default::default() }, Nabbdjur => Pose { v: vec![("huvud", 1.4 * s(3.8, 0.)), ("svans", 4. * s(2.7, 0.2))], ..Default::default() }, Sjo => Pose::default(), Kanguru => Pose { v: vec![("huvud", 1.2 * s(4.2, 0.)), ("svans", 1.6 * s(3.1, 0.3))], ..Default::default() } }
 }
 
 // ---- 1: koalan ----
@@ -71,11 +82,18 @@ const KOALA_Y: f64 = 738.; const KLATTRAR: f64 = 74.;
 const NARA: [f64; 4] = [150., 3.2, 900., 1560.];
 /// tuggandet: s sedan det började → (fasen, styrkan). Långsammare och långsammare tills den somnar
 fn tugg(u: f64, d: f64) -> (f64, f64) { let w = u.clamp(0., d); (TAU * 1.9 * (w - 0.42 * w * w / d), if u < 0. { 0. } else { 1. - mjuk((u - d + 0.7) / 0.7) }) }
+// ---- 2: den rosa sjön ----
+/// sjöns ändar från dess mitt, och höjderna: saltkanten längst bort, vattnet, stranden
+pub const SJO_X: [f64; 2] = [-1150., 960.]; const SJO_Y: [f64; 3] = [612., 623., 744.];
+/// dungen nära bussen: stammarnas mitt när bussen har stannat, farten medan bussen rullar fram, foten (under rutan) och höjden
+const DUNGEN: [f64; 3] = [-1970., -1550., -1130.]; const DUNGEN_F: [f64; 3] = [2.5, 910., 1500.];
+/// solglimten som glider över vattnet utifrån: från x, till x (från sjöns mitt), s
+const SOLEN: [f64; 3] = [-560., 620., 2.6];
 // ---- 3: näbbdjuret ----
 /// vattenlinjen där det simmar, strandkantens fot och höjd, där det står på stranden, och så djupt det ligger (riggens px: vattenlinjen på kroppen)
 const VATTEN_Y: f64 = 738.; const STRAND_Y: [f64; 2] = [684., 160.]; const STAR_Y: f64 = 604.; const DJUP: f64 = 568.;
 /// bäcken: början från näbbdjurets plats, där stranden rundar av
-const BACKEN: f64 = -1750.;
+const BACKEN: f64 = -1450.;
 /// vassen framför: x från platsen när bussen står, fart, fot, höjd
 const VASSEN: [f64; 4] = [760., 1.25, 880., 372.];
 /// före gissningen ligger det på snedden under vattnet: nosen upp så här många grader kring näbbens rot (riggens px), som då är så här djupt
@@ -93,6 +111,7 @@ type Vagsak = (Bild, f64, f64, f64);
 fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
         Koala => &[(EUKALYPTUS_1, -1130., 772., 650.), (BUSKE, -760., 796., 120.), (GRAS_REMSA, -420., 818., 62.), (GRAS_REMSA, 420., 820., 62.), (EUKALYPTUS_2, 640., 768., 560.), (BUSKE, 1010., 796., 125.), (EUKALYPTUS_1, 1480., 772., 670.), (GRAS_REMSA, 1840., 818., 62.)],
+        Sjo => &[(EUKALYPTUS_2, -1880., 768., 580.), (BUSKE, -1660., 796., 120.), (EUKALYPTUS_1, -1450., 772., 650.), (GRAS_REMSA, 1180., 820., 62.), (EUKALYPTUS_1, 1330., 772., 660.), (BUSKE, 1570., 796., 125.)],
         Nabbdjur => &[(EUKALYPTUS_2, -1180., 566., 420.), (EUKALYPTUS_1, 560., 566., 440.), (BUSKE, 900., 566., 90.), (EUKALYPTUS_2, 1620., 566., 430.), (BUSKE, 1960., 566., 95.)],
         Kanguru => &[(GRAS_GUL_REMSA, -1500., 690., 74.), (TORR_BUSKE, -1050., 742., 140.), (GRAS_GUL_REMSA, -330., 688., 74.), (GRAS_GUL_REMSA, 760., 688., 74.), (TORR_BUSKE, 700., 742., 150.), (RODA_STENAR, 1130., 812., 96.), (GRAS_GUL_REMSA, 1650., 690., 74.), (TORR_BUSKE, 2000., 744., 145.), (RODA_STENAR, -760., 812., 90.)],
     }
@@ -133,6 +152,7 @@ impl StoppFilm {
                 let sn = self.au_snett(t); if sn > 0. { p.kring = NABBROT; p.hel += sn * (NOSEN_UPP + 2.5 * (TAU * t / 1.9).sin()); }
                 ([self.lag_x + self.stopp.kliv * (1. - v), i_vatten + (STAR_Y - i_vatten) * ut + sn * (DJUP - NABBROT[1] + ROTEN_DJUP) * rs], rs, p)
             }
+            Sjo => ([self.lag_x, MARKEN], 1., p),
             Kanguru => {
                 let m = ungen(tt.namn); let (fram, h) = self.au_hopp(t); let upp = mjuk(u / 0.6); let landar: f64 = (1..=3).map(|i| bump(t, tt.kliv[0] + HOPP[0] + HOPP[1] * i as f64 - 0.12, 0.3)).sum::<f64>() + bump(t, m.hopp + HOPP[2], 0.35);
                 for (d, v) in [("ben", -26.), ("ben-bort", -26.), ("svans", 9.), ("arm", 8.), ("huvud", -4.)] { p.v.push((d, v * h)); } p.hel = -8. * h; p.kring = [420., 700.]; p.v.push(("svans", 5. * landar)); p.v.push(("arm", 6. * landar));
@@ -145,17 +165,18 @@ impl StoppFilm {
         }
     }
     /// riggens punkt i bildens px (helbild), utan delarnas egna vridningar
-    pub(crate) fn au_px(&self, djur: Djur, t: f64, p: [f64; 2]) -> [f64; 2] { let (q, rs, _) = self.au_lage(djur, t); Prov::i_bild([q[0] - self.s(t) + (p[0] - self.stopp.fot[0]) * rs, q[1] + (p[1] - self.stopp.fot[1]) * rs]) }
+    pub(crate) fn au_px(&self, djur: Djur, t: f64, p: [f64; 2]) -> [f64; 2] { let (q, rs, _) = self.au_lage(djur, t); if djur == Sjo { return Prov::i_bild([q[0] - self.s(t) + p[0], p[1]]); } Prov::i_bild([q[0] - self.s(t) + (p[0] - self.stopp.fot[0]) * rs, q[1] + (p[1] - self.stopp.fot[1]) * rs]) }
     /// kameran: (punkt, zoom); kamera() håller den inom plattan
     pub(crate) fn au_kamera(&self, djur: Djur, t: f64) -> ([f64; 2], f64) {
         let t = t + 1e-3; let tt = &self.t; let hel = ([960., 540.], 1.); let x = self.stopp.x; let b = |x: f64, y: f64, z: f64| (Prov::i_bild([x, y]), z);
         match djur {
             Koala => { if t >= tt.handl - 0.25 && t < tt.k2 { return b(x + 160., 420., 1.75); } if t >= tt.k2 && t < tt.k3 { return b(x + 170., 330., 2.7); } }
+            Sjo => {}
             Nabbdjur => if t >= tt.handl - 0.25 && t < tt.k2 { return b(x - 190., 640., 2.1); },
             Kanguru => { let m = ungen(tt.namn); if t >= m.ben && t < m.mage { return b(x + 200., 640., 1.75); } if t >= m.mage && t < m.hel { return b(x - 60., 520., 2.35); } }
         }
         if t < tt.k1 || t >= tt.kliv[1] + 0.2 { return hel; }
-        let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let (del, z) = match djur { Koala => ([x + 330. + 300., 350.], 2.1), Nabbdjur => ([x + 480. - 250., 650.], 2.4), Kanguru => ([x + 4. * HOPP[3] - 40., 420.], 2.3) }; let del = Prov::i_bild(del);
+        let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let (del, z) = match djur { Koala => ([x + 330. + 300., 350.], 2.1), Sjo => ([x - 10., 660.], 2.3), Nabbdjur => ([x + 480. - 250., 650.], 2.4), Kanguru => ([x + 4. * HOPP[3] - 40., 420.], 2.3) }; let del = Prov::i_bild(del);
         ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], f64::powf(z, 1. - u))
     }
     /// dockan i riggens px, som pl_docka. `grupp`: lagren som ritas nu (koalans bortre arm och ben ligger bakom stammen). `till`: koalans blad (0–1 uppätet) eller ungens blinkning
@@ -196,8 +217,28 @@ impl StoppFilm {
                 let atit = mjuk((t - tt.handl) / (somnar(tt) + 0.4 - tt.handl)); let w = (KOALA_STAM_H[0] - KOALA_STAM_V[0]) * rs; let sv = 0.8 * vind(t, 1.3);
                 let gren = |dx: f64, y: f64, h: f64, sp: f64| ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({:.1} {y}) rotate({:.2}) scale({sp} 1)", x0 + dx, sp * sv)} x={-h * GREN.1} y="0" width={h * GREN.1} height={h} preserveAspectRatio="none" />));
                 let (bak, fram) = if syns { (docka("koala", 0..2, 0.), docka("koalaf", 2..7, atit)) } else { (Svgr::empty(), Svgr::empty()) };
-                let [a, fart, y, h] = NARA; let kr = self.stopp.kryp; let nx = a + fart * u.min(kr) + (u - kr).max(0.);          // medan bussen rullar in följer den koalan, så att bara örat syns från början let nara = if !(-900. ..2600.).contains(&nx) { Svgr::empty() } else { fframes::svgr!(<g>{stam(nx, y, STAM, h * STAM.1, h)}</g>) };
+                let [a, fart, y, h] = NARA; let kr = self.stopp.kryp; let nx = a + fart * u.min(kr) + (u - kr).max(0.);          // medan bussen rullar in följer den koalan, så att bara örat syns från början
+                let nara = if !(-900. ..2600.).contains(&nx) { Svgr::empty() } else { fframes::svgr!(<g>{stam(nx, y, STAM, h * STAM.1, h)}</g>) };
                 fframes::svgr!(<g>{vag()}{gren(-22., 34., 300., 1.)}{skugga(x0, 786., 0.9 * w, 1.)}{bak}{stam(x0, 790., STAM_LANG, w, 860.)}{gren(26., 8., 190., -1.)}{stall(t, GRAS_REMSA, x0 - 20., 812., 58., false, 0., ctx)}{fram}{nara}</g>)
+            }
+            Sjo => {
+                // en hel sjö med rund strand i båda ändar. Saltet når ner under rutans kant på den här sidan
+                let [v, h] = [x0 + SJO_X[0], x0 + SJO_X[1]]; if h < -200. || v > 2100. { return fframes::svgr!(<g>{vag()}</g>); } let [y0, y1, y2] = SJO_Y;
+                let strand = format!("M{:.1} 960 C{:.1} 780 {:.1} {y0} {:.1} {y0} L{:.1} {y0} C{:.1} {y0} {:.1} 780 {:.1} 960 Z", v - 150., v - 70., v + 20., v + 170., h - 170., h - 20., h + 70., h + 150.);
+                let vatten = format!("M{:.1} {y1} L{:.1} {y1} C{:.1} {y1} {:.1} {} {:.1} 960 L{:.1} 960 C{:.1} {} {:.1} {y1} {:.1} {y1} Z", v + 210., h - 210., h - 80., h - 20., y2 - 10., h - 60., v + 60., v + 20., y2 - 10., v + 80., v + 210.);
+                let form = || fframes::svgr!(<path d={vatten.clone()} fill="#F08E96" />); let g = t - tt.pop; let gung = 16. * (TAU * t / 5.2).sin();          // vattnet driver sakta fram och tillbaka
+                // solen glittrar mellan stammarna medan barnet gissar, så att bilden inte står still
+                let gnist = if t >= tt.k1 && t < tt.kliv[0] { glimt(x0 - 710., y1 + 30., 20., (t - tt.k1 - 0.5).rem_euclid(1.9)) } else { Svgr::empty() };
+                // gulkritan går runt det som syns av sjön, så att hela linjen hinner ritas i bild
+                let gul = if (0. ..2.8).contains(&g) { gulkrita::kontur("rosasjo", vec![fframes::svgr!(<rect x={x0 - 520.} y={y1 + 2.} width="1140" height={y2 - y1 - 18.} rx="50" fill="#F08E96" />).into()], g, 12., [x0 + 50., (y1 + y2) / 2.], [x0 - 620., y1 - 80., 1340., y2 - y1 + 180.]) } else { Svgr::empty() };
+                let sol = if utifran(tt, t) { let w = t - sjon(tt.namn).ut - 0.5; let k = w / SOLEN[2]; let sx = x0 + SOLEN[0] + (SOLEN[1] - SOLEN[0]) * mjuk(k); let a = fonster(w, 0., SOLEN[2] - 0.3, 0.4);
+                    let gl: Vec<Svgr<'a>> = (0..5).map(|j| { let q = (j as f64 + 0.5) / 5.; glimt(x0 + SOLEN[0] + (SOLEN[1] - SOLEN[0]) * mjuk(q), y1 + 30. + 26. * ((j * 2) % 3) as f64, 30., w - q * SOLEN[2] + 0.5) }).collect();
+                    fframes::svgr!(<g><ellipse cx={sx} cy={(y1 + y2) / 2.} rx="230" ry="46" fill="#FFE3DC" opacity={0.5 * a} filter="url(#au-sol)" />{gl}</g>) } else { Svgr::empty() };
+                let [f, y, ho] = DUNGEN_F; let kr = self.stopp.kryp; let du = f * u.min(kr) + (u - kr).max(0.);          // som koalans stam: följer sjön medan bussen rullar in
+                let dunge: Vec<Svgr<'a>> = DUNGEN.iter().enumerate().map(|(j, a)| { let nx = self.stopp.x + a + du; let w = ho * STAM.1; if !(-w..1640. + w).contains(&nx) { return Svgr::empty(); }
+                    fframes::svgr!(<g>{ctx.get_image(STAM.0).filter(|_| !utifran(tt, t)).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({nx:.1} {}) scale({} 1)", y - ho, if j == 1 { -1 } else { 1 })} x={-w / 2.} y={-60. * j as f64} width={w} height={ho + 120.} preserveAspectRatio="none" />))}{stall(t, BUSKE, nx + 190., 850., 150., j == 1, 1.6 * (TAU * t / 3.4 + j as f64).sin(), ctx)}</g>).into() }).collect();
+                fframes::svgr!(<g><defs><clipPath id="au-strand"><path d={strand.clone()} /></clipPath><clipPath id="au-sjo"><path d={vatten.clone()} /></clipPath><clipPath id="au-sjo-in"><rect x={x0 - 520.} y={y1 + 2.} width="1140" height={y2 - y1 - 18.} rx="50" /></clipPath><filter id="au-sol" x="-0.3" y="-0.6" width="1.6" height="2.2"><feGaussianBlur stdDeviation="22" /></filter></defs>
+                    <path d={strand} fill="#FBF3E1" />{form()}<g clip-path="url(#au-sjo)">{varv(SJO_REMSA, v + gung, y1 + 4., 142., ctx)}{sol}</g>{gul}{if (0. ..2.8).contains(&g) { fframes::svgr!(<g clip-path="url(#au-sjo-in)">{form()}{varv(SJO_REMSA, v + gung, y1 + 4., 142., ctx)}</g>) } else { Svgr::empty() }}<g clip-path="url(#au-strand)">{varv(SALTSTRAND, v - 160., y2 - 6., 230., ctx)}</g>{gnist}{vag()}{dunge}</g>)
             }
             Nabbdjur => {
                 // vattnet börjar i en rund vik och når ner under rutans kant. Strandkanten på andra sidan står i vattnet
@@ -238,9 +279,12 @@ mod tests {
     fn au_skarven_inte_i_mitten() { let mut ok = true; for f in crate::australien_vag::stoppen() { let d = match f.stopp.handling { Handling::Australien(d) => d, _ => unreachable!() }; let x = (-(f.s(f.t.pop) * 0.15 + landet(d).1)).rem_euclid(1640.); eprintln!("{} skarv {x:.0} lag_x {:.0} s {:.0}", f.stopp.djur, f.lag_x, f.s(f.t.slut)); ok &= (x - 820.).abs() > 250.; } assert!(ok, "landet"); }
     #[test]
     fn au_tiderna_gar_framat() {
-        for (d, s) in [(Koala, KOALAN), (Nabbdjur, NABBDJURET), (Kanguru, KANGURUN)] {
+        for (d, s) in [(Koala, KOALAN), (Sjo, SJON), (Nabbdjur, NABBDJURET), (Kanguru, KANGURUN)] {
             let t = tider(d, &s); let rad = [t.k1, t.vem, t.kliv[0], t.kliv[1], t.pop, t.namn, t.handl, t.m_handl, t.k2, t.harm, t.m_harm, t.nick, t.hejda, t.tut, t.aker, t.slut];
             assert!(rad.windows(2).all(|w| w[0] <= w[1] + 1e-9), "{} {rad:?}", s.djur); eprintln!("{} slut {:.1}", s.djur, t.slut);
         }
     }
+    /// skog mellan koalan och sjön, och mellan sjön och bäcken
+    #[test]
+    fn au_sjon_och_backen_mots_inte() { let f = crate::australien_vag::stoppen(); let (v, h) = (f[1].lag_x + SJO_X[0] - 150., f[1].lag_x + SJO_X[1] + 150.); let b = f[2].lag_x + BACKEN - 210.; eprintln!("koalan {:.0} sjön {v:.0}-{h:.0} bäcken {b:.0}, koalans ruta slutar {:.0}", f[0].lag_x, f[0].s(f[0].t.tut) + 1640.); assert!(b - h > 500. && v - f[0].s(f[0].t.tut) > 1640.); }
 }

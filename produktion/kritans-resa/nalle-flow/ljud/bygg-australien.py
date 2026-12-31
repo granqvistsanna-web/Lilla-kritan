@@ -1,6 +1,6 @@
 """Ljudet till 138 Bussen till Australien: Malin och effekterna ur manus.md, tiderna ur plattor/australien-*.txt (rendera-australien.sh tider). Som bygg-polen.py.
-Bara stoppen som är byggda (koalan, näbbdjuret, kängurun). Från nalle-flow/, provet med de tre efter varandra: python3 ljud/bygg-australien.py film/australien-prov.mp4 [snabb]
-När vägen in, Operahuset, fikan och slutet finns: egen gren i bygg-gard.py ur STOPP, som de andra resorna. Nallens nivåer: verktyg/nalleljud.json."""
+Bara stoppen som är byggda (koalan, den rosa sjön, näbbdjuret, kängurun). Från nalle-flow/, provet med de fyra efter varandra: python3 ljud/bygg-australien.py film/australien-prov.mp4 [snabb]
+När vägen in, fikan och slutet finns: egen gren i bygg-gard.py ur STOPP, som de andra resorna. Nallens nivåer: verktyg/nalleljud.json."""
 import re,sys,glob,os,json,subprocess,numpy as np
 R='../../..'; A=R+'/avsnitt/138-bussen-till-australien'; ro=R+'/assets/ljud/roster/bussen-till-australien/'; ef=R+'/assets/ljud/effekter/'
 L={a.lstrip('R').lower().lstrip('0'):float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',open('../stopp/src/australien_rader.rs').read())}
@@ -9,6 +9,7 @@ def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'pl
 def ungen(t):
     """ungen() i ../stopp/src/australien.rs"""
     b=t['pop']+.7+L['41']+.7; h=b+.4; m42=h+.4; mage=m42+L['42']+.8; m43=mage+2.4; o=m43+L['43']+.4; u=o+1.1; m44=u+.6; nos=m44+L['44']+.6; return dict(hopp=h,m42=m42,mage=mage,m43=m43,oron=o,upp=u,m44=m44,nos=nos,m45=nos+.6)
+U=tid('sjo-ute')      # tiderna då sjön ses utifrån
 def stopp(n,nr,mitt,eff):
     t=tid(n); m=[(t['vem'],nr[0]),(t['pop']+.7,nr[1]),*mitt(t),(t['hejda'],nr[2]),(t['tut']+.7,nr[3])]; e={k:a+L[k] for a,k in m}
     assert all(a+L[k]<=b+.02 for (a,k),(b,_) in zip(m,m[1:])),m
@@ -16,6 +17,7 @@ def stopp(n,nr,mitt,eff):
 HOPP=lambda a:[(a,'dino-hopp/dino-hopp-1',-12),(a+.56,'landa-mjuk/landa-mjuk-1',-6)]
 STOPP={
   'koalan':stopp('koalan',('5','6','10','11'),lambda t:[(t['handl']+1.2,'7'),(t['k2']+.6,'8')],lambda t,e:[(t['kliv']+.35,'skrap-bark/skrap-bark-1',-19),(t['kliv']+1.35,'skrap-bark/skrap-bark-2',-19),(t['handl']+.1,'mums/mums-5',-13),(e['7']+.05,'nalle-fniss/nalle-fniss-4',-2.7),(e['8']+.1,'nalle-ooo/nalle-ooo-2',-16.3),(e['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
+  'sjon':stopp('sjon',('12','13','16','17'),lambda t:[(U['m14'],'14'),(U['m15'],'15')],lambda t,e:[(e['13']+.02,'nalle-wow/nalle-wow-1',-15.9),(U['ut']+.6,'glimt/glimt-2',-13),(U['ut']+1.,'pling/pling-1',-14),(e['15']+.1,'nalle-ooo/nalle-ooo-2',-16.3),(e['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
   'nabbdjuret':stopp('nabbdjuret',('18','19','22','23'),lambda t:[(t['handl']+.6,'20'),(t['k2']+1.4,'21')],lambda t,e:[(t['kliv']+.1,'prassel-gras/prassel-gras-1',-8),(t['kliv']+.3,'plask/plask-2',-9),(t['kliv']+1.6,'plask/plask-2',-13),(e['19']+.05,'nalle-wow/nalle-wow-2',-8.6),(t['handl']+.15,'plask/plask-2',-8),(t['k2'],'plask/plask-1',-10),(t['k2']+.85,'skaka-vatten/skaka-vatten-1',-9),(e['21']+.05,'nalle-fniss/nalle-fniss-4',-2.7),(e['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   'kangurun':stopp('kangurun',('40','41','46','47'),lambda t:[(ungen(t)['m'+k],k) for k in ('42','43','44','45')],lambda t,e:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['kliv']+.1,'prassel-gras/prassel-gras-1',-4)]+[x for i in range(3) for x in HOPP(t['kliv']+.65+.7*i)]+[(e['41']+.05,'nalle-wow/nalle-wow-1',-15.9)]+HOPP(ungen(t)['hopp'])
       +[(t['harm']+.45,'prassel-tyg/prassel-tyg-1',-14),(t['harm']+1.4,'prassel-tyg/prassel-tyg-1',-14),(ungen(t)['m43']-.75,'nalle-hmm/nalle-hmm-2',-15.5),(ungen(t)['upp']+.1,'mus-pip/mus-pip-6',-13),(e['45']+.1,'nalle-nojd/nalle-nojd-2',-18.2),(e['46']+.1,'nalle-hejda/nalle-hejda-1',-6.3)])}

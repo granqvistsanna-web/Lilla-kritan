@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """138: lägger Australiens lager och dockorna i media-d/ som australien-*.png och *.jpg, och skriver src/australien_matt.rs och src/australien-rutor.json (python3 klipp-australien.py, efter ../media-b.sh d, 138:s lager/klipp.py och dockor/bygg.py).
-Samma verktyg som klipp-polen.py. Operahuset, kiosken, fikans saker och de små kopiorna läggs till när de delarna byggs."""
+Samma verktyg som klipp-polen.py. Kiosken, fikans saker och de små kopiorna läggs till när de delarna byggs."""
 import importlib.util, json
 from pathlib import Path
 import numpy as np
@@ -9,7 +9,7 @@ from scipy import ndimage as nd
 H = Path(__file__).resolve().parent; A = H.parents[2] / 'avsnitt/138-bussen-till-australien'; sp = importlib.util.spec_from_file_location('P', H / 'klipp-polen.py'); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
 M = P.M = H / 'media-d'; P.SEDDA = {Image.open(f).size for f in M.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('australien')}
 LAGER = (('eukalyptus-1', 900), ('eukalyptus-2', 760), ('eukalyptus-fjarran', 400), ('buske', 230), ('gras-remsa', 100), ('stam', 1470), ('stam-lang', 1500), ('gren', 560), ('blad', 200), ('strand-start', 220), ('strand', 220), ('back', 300), ('vass', 523),
-         ('stenar', 260), ('gras-hogt', 743), ('gras-gul-remsa', 130), ('torr-buske', 260), ('roda-stenar', 170))
+         ('stenar', 260), ('gras-hogt', 743), ('gras-gul-remsa', 130), ('torr-buske', 260), ('roda-stenar', 170), ('sjo-remsa', 150), ('saltstrand', 200))
 def utan_glipor(im):
     """grässtråna: de små ljusa, färglösa flisorna mellan stråna får färgen från strået bredvid"""
     a = np.asarray(im).copy(); f = a[..., :3].astype(int); flisa = (f.max(2) - f.min(2) < 62) & (f.max(2) > 175) & (a[..., 3] > 0); flisa = nd.binary_dilation(flisa, iterations=2) & (a[..., 3] > 0)
@@ -20,6 +20,7 @@ def oppna(n):
     if n == 'stam-lang': s = o('stam'); s = s.crop((0, 8, s.width, s.height - 8)); return ihop(s, s.transpose(Image.FLIP_TOP_BOTTOM), True)          # två varv, för den smala, höga stammen koalan sitter i
     if n == 'strand-start': s = o('strand'); return s.crop((0, 0, s.width // 2, s.height))          # den runda början, sedan `strand` varv efter varv
     if n in ('strand', 'back'): s = o(n); a, b, y0, y1 = (s.width // 2, round(s.width * .9), 0, s.height) if n == 'strand' else (20, s.width - 20, 8, s.height - 12); s = s.crop((a, y0, b, y1)); return ihop(s, s.transpose(Image.FLIP_LEFT_RIGHT))
+    if n in ('sjo-remsa', 'saltstrand'): s = o(n); k = .07 if n == 'sjo-remsa' else .15; s = s.crop((round(s.width * k), 24 if n == 'sjo-remsa' else 0, round(s.width * (1 - k)), s.height - 12)); return ihop(s, s.transpose(Image.FLIP_LEFT_RIGHT))
     return utan_glipor(o(n)) if n in ('gras-hogt', 'vass', 'gras-gul-remsa') else o(n)
 def main():
     [f.unlink() for f in M.glob('australien*')]; bild = {}
