@@ -1,0 +1,68 @@
+01-hej-algen  [happy] Hej, älgen!
+02-vart-ska-algen  [curious] Vart ska älgen?
+03-algen-ska-ut-pa-aventyr  [happy] Älgen ska ut på äventyr!
+04-kritan-ritar-en-bokstav  [warm] Kritan ritar en bokstav.
+05-bokstaven-ae  [happy] Bokstaven Ä!
+06-bara-saker-pa-ae-far-folja  [warm] Bara saker på Ä får följa med.
+
+07-vad-letar-algen-efter  [curious] Vad letar älgen efter?
+08-namen-tre-prickar  [surprised] Nämen! Tre prickar!
+09-artor-glad  [happy] Ärtor!
+10-borjar-artor-pa-ae  [curious] Börjar ärtor på Ä?
+11-ja-artor-borjar-pa-ae  [happy] Ja! Ärtor börjar på Ä.
+12-artorna-ligger-i-vaskan  [warm] Ärtorna ligger i väskan.
+
+13-vad-hamtar-algen-nu  [curious] Vad hämtar älgen nu?
+14-vem-tog-en-bit  [curious] Vem tog en bit?
+15-en-appelkaka  [happy] En äppelkaka!
+16-ja-appelkaka-borjar-ocksa-pa  [happy] Ja! Äppelkaka börjar också på Ä.
+17-appelkakan-ligger-i-vaskan  [warm] Äppelkakan ligger i väskan.
+
+18-vad-hittar-algen-nu  [curious] Vad hittar älgen nu?
+19-namen-samma-hatt  [surprised] Nämen! Samma hatt!
+20-en-docka  [happy] En docka!
+21-borjar-docka-pa-ae  [curious] Börjar docka på Ä?
+22-nej-docka-borjar-pa-de  [thoughtful] Nej. Docka börjar på Dé.
+23-dockan-far-stanna-hemma  [warm] Dockan får stanna hemma.
+
+24-vad-ar-det-som-rasslar  [curious] Vad är det som rasslar?
+25-algen-har-en-pase-pa-hatten  [laughs] Älgen har en påse på hatten!
+26-en-artpase  [happy] En ärtpåse!
+27-artpasen-ligger-i-vaskan  [warm] Ärtpåsen ligger i väskan.
+
+28-vad-fattas-har  [curious] Vad fattas här?
+29-vad-sitter-algen-pa  [curious] Vad sitter älgen på?
+30-ett-agg  [surprised] Ett ägg!
+31-algen-ar-ingen-hona  [laughs] Älgen är ingen höna!
+32-agget-ligger-i-vaskan  [warm] Ägget ligger i väskan.
+
+33-vaskan-ar-full  [happy] Väskan är full.
+34-tre-prickar-igen  [surprised] Tre prickar igen!
+35-hej-da-dockan  [warm] Hej då, dockan!
+36-nu-gar-algen-ut-pa-aventyr  [happy] Nu går älgen ut på äventyr.
+
+37-framme  [happy] Framme!
+38-nu-blir-det-appelkaka  [happy] Nu blir det äppelkaka!
+39-vem-ska-algen-dela-med  [curious] Vem ska älgen dela med?
+40-dockan-ar-ju-hemma  [warm] Dockan är ju hemma.
+41-kritan-ritar-nagon  [warm] Kritan ritar någon.
+42-hmm  [thoughtful] Hmm.
+43-vem-blir-det  [curious] Vem blir det?
+44-en-liten-alg  [happy] En liten älg!
+45-tack-kritan  [happy] Tack, kritan!
+46-algarna-delar-pa-kakan  [warm] Älgarna delar på kakan.
+47-mums  [happy] Mums!
+48-algen-kastar-artpasen  [happy] Älgen kastar ärtpåsen.
+49-den-landar-pa-huvudet  [laughs] Den landar på huvudet!
+50-titta-den-lilla-algen-sitter  [laughs] Titta! Den lilla älgen sitter på ägget!
+
+51-bokstaven-ae-lugn  [warm] Bokstaven Ä.
+52-artor  [happy] Ärtor.
+53-appelkaka  [happy] Äppelkaka.
+54-artpase  [happy] Ärtpåse.
+55-agg  [happy] Ägg.
+56-och-algen  [curious] Och älgen?
+57-ja-alg-borjar-ocksa-pa-ae  [happy] Ja! Älg börjar också på Ä!
+58-alla-borjar-pa-ae  [happy] Alla börjar på Ä!
+59-hej-da-algarna  [warm] Hej då, älgarna!
+60-hej-da-ae  [happy] Hej då, Ä!

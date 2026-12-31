@@ -86,6 +86,7 @@ pub fn kor(b: impl Bokstav + 'static, bilder: &(impl for<'x> MediaProvider<'x> +
         for a in &arg[1..] { let (id, o) = a.split_at(a.find(['+', '-']).unwrap_or(a.len())); let t = m.t0(id) + if o.is_empty() { 0. } else { o.parse::<f64>().expect("sekunder") }; let [x, y, z] = m.kamera(t); println!("{a} {t:.4} {x} {y} {z}"); }
         return ExitCode::SUCCESS;
     }
+    if arg.first().is_some_and(|a| a == "ljud") { for x in m.ljudlista() { println!("{x}"); } return ExitCode::SUCCESS; }      // `-- ljud`: hela ljudlistan, en rad per ljud
     if arg.first().is_some_and(|a| a == "saker") { for (i, t) in m.f.ting.iter().enumerate() { println!("{} {} {} {}", i + 1, t.bild, t.v, t.tal.skala); } return ExitCode::SUCCESS; }
     let film = Filmen::ny(m);
     let ljudmapp = MediaDirectory::read_folder(ljud::ljudmapp(&film.ljud, ROT, film.m.f.namn)).expect("ljudmappen");

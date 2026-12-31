@@ -21,6 +21,7 @@ mod scen;
 pub use algen::*;
 pub use film::kor;
 pub use ljud::{fx, matta};
+pub use market::HORN;
 pub use scen::*;
 
 pub const WIDTH: usize = 1920;
@@ -124,9 +125,10 @@ pub type Alg = (f64, Fp, Option<&'static SakTal>);
 /// väskans framsida · mellan · älgen · fram
 #[derive(Default)]
 pub struct Lager<'a> { pub bak: Vec<Svgr<'a>>, pub i_vaskan: Vec<Svgr<'a>>, pub mellan: Vec<Svgr<'a>>, pub fram: Vec<Svgr<'a>> }
-/// hörnmärkets egna rörelser: blicken åt sidan (−1–1, None: följer älgen), hopp i px, vick i grader, kisar 0–1 och blundar
+/// hörnmärkets egna rörelser: blicken åt sidan (−1–1, None: följer älgen), hopp i px, vick i grader, kisar 0–1 och blundar.
+/// dx: märket åt sidan i px (ner: negativt hopp), mun: gapar 0–1 utan ton (Ä: bokstaven tar en tugga av kakan)
 #[derive(Default)]
-pub struct Min { pub blick: Option<f64>, pub hopp: f64, pub vick: f64, pub kisar: f64, pub blundar: bool }
+pub struct Min { pub blick: Option<f64>, pub hopp: f64, pub vick: f64, pub kisar: f64, pub blundar: bool, pub dx: f64, pub mun: f64 }
 
 /// En film i serien. Bara film() måste skrivas. id och s är slaget i sekund t och hur långt in i det vi är.
 pub trait Bokstav: Send + Sync {
@@ -145,6 +147,8 @@ pub trait Bokstav: Send + Sync {
     fn ute_bak<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a>;
     /// framme: det som står på platsen och slutets egna saker. bak ritas bakom det kritan ritar, fram närmast oss
     fn ute<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64, _id: &str, _s: f64) -> Lager<'a> { Lager::default() }
+    /// syns bilden av det kritan ritade (från g4 + 0,8)? Nej när filmen ritar den själv, som en levande figur (Ä: den lilla älgen)
+    fn ritad_syns(&self, _m: &M, _t: f64) -> bool { true }
     /// över hela världen men under bokstaven, i skärmens mått (K: natten)
     fn over<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64) -> Svgr<'a> { Svgr::empty() }
     /// en sak som har hoppat upp ur väskan rör sig: [x, y, grader]

@@ -64,7 +64,7 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Gröna traktorn, öppen | [traktor-gron-oppen.md](traktor-gron-oppen.md) | 014 |
 | Gröna traktorn v2 | [traktor-gron-v2.md](traktor-gron-v2.md) | 014 v2 |
 | Röda släpet | [slap-rott.md](slap-rott.md) | 082 |
-| Ärtskidan | [artskida.md](artskida.md) | 014 |
+| Ärtskidan | [artskida.md](artskida.md) | 014, ABC väska Ä (ny bild) |
 | Trafikljuset | [trafikljus.md](trafikljus.md) | 014 |
 | Trafikljuset v2 | [trafikljus-v2.md](trafikljus-v2.md) | 014 v2 |
 | Röda brandbilen | [brandbil-rod.md](brandbil-rod.md) | 013 |
@@ -312,7 +312,8 @@ Generera: `python3 verktyg/prompt.py --sak <sak>`. Spara bilden i `assets/rekvis
 | Åran (ABC) | [ara.md](ara.md) | Kritans ABC: Å (recept 3) |
 | Ålen (ABC) | [al-abc.md](al-abc.md) | Kritans ABC: Å (recept 3) |
 | Ångbåten | [angbat.md](angbat.md) | Kritans ABC: Å (recept 3) |
-| Äppelkakan (ABC) | [appelkaka.md](appelkaka.md) | Kritans ABC: Ä (recept 3) |
+| Äppelkakan (ABC) | [appelkaka.md](appelkaka.md) | Kritans ABC: Ä (recept 3), ABC väska Ä |
+| Ärtpåsen | [artpase.md](artpase.md) | ABC väska Ä |
 | Ön (ABC) | [o-abc.md](o-abc.md) | Kritans ABC: Ö (recept 3) |
 | Vaxkritan (ABC) | [vaxkrita.md](vaxkrita.md) | Kritans ABC: X (recept 3) |
 | Kexet (ABC) | [kex.md](kex.md) | Kritans ABC: X (recept 3) |
