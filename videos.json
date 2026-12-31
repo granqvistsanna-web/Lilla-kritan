@@ -25303,9 +25303,11 @@
   "duration": 22.7,
   "rendered": "2026-12-28 02:58 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/075-leoparden-matar-djuren-i-boken/shorts/pl/03-vem-sager-noff-staende-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 075-3 stående: Kto robi chrum, chrum? 🐷 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-03 12:00",
+  "youtube": "https://youtube.com/shorts/ef2NhOikEYk"
  },
  "JP-short-075-3-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-3-de-1228-0258.mp4",
