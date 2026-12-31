@@ -1,5 +1,5 @@
 {
- "at": 1798716831,
+ "at": 1798716843,
  "jobb": [
   {
    "text": "bygg-sprak.sh",
@@ -120,6 +120,11 @@
    "start": 1798716376,
    "slut": 1798716830,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
+   "vad": "render",
+   "koad": 1798716842
   }
  ]
 }
