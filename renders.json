@@ -1,5 +1,5 @@
 {
- "at": 1798703786,
+ "at": 1798703802,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -130,7 +130,8 @@
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
-   "koad": 1798701814
+   "koad": 1798701814,
+   "start": 1798703800
   },
   {
    "text": "bygg-sprak.sh",
