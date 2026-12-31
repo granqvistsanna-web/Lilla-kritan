@@ -25927,9 +25927,11 @@
   "duration": 41.7,
   "rendered": "2026-12-27 23:58 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/en/sanden-4-plask-plask-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-4 stående: Splash, splash! A floatie! 🛟🐆 (engelska)",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-19 12:00",
+  "youtube": "https://youtube.com/shorts/aEGboDY8dOU"
  },
  "JP-short-029-1-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-029-1-en-1227-2358.mp4",
