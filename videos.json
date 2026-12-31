@@ -27331,9 +27331,11 @@
   "duration": 29.5,
   "rendered": "2026-12-29 20:42 (ny, stående helskärm, 30 s)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/shorts/03-sma-skridskor-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 072-3: Små skridskor",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-05 17:00",
+  "youtube": "https://youtube.com/shorts/-idE2a6QDHc"
  },
  "short-072-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-072-2-staende-1229-2051.mp4",
