@@ -28,8 +28,8 @@ pub const BONDGARDEN: Plats = Plats { namn: "Bondgården", ikon: include_bytes!(
 pub const DJUNGELN: Plats = Plats { namn: "Djungeln", ikon: include_bytes!("../media/palm.png"), ikon_hb: 640. / 617., karta: [0.315, 0.645], skugga: None };
 /// floden (110): vassen i södra Afrika, väster om savannens punkt
 pub const FLODEN: Plats = Plats { namn: "Floden", ikon: include_bytes!("../media/vass.png"), ikon_hb: 760. / 457., karta: [0.538, 0.745], skugga: None };
-/// Sydpolen (119): isgrottan på en vit iskant, rakt söderut över Afrika. Egen kopia av kartan (avsnitt/119-bussen-till-sydpolen/intro/bygg.py)
-pub const SYDPOLEN: Plats = Plats { namn: "Sydpolen", ikon: include_bytes!("../media/isgrotta.png"), ikon_hb: 791. / 1280., karta: [0.56, 0.905], skugga: Some(include_bytes!("../media/isgrotta-skugga.png")) };
+/// Sydpolen (119): stolpen med den blanka kulan (dit bussen kommer i slutet, 30/12; förr isgrottan) på en vit iskant, rakt söderut över Afrika. Egen kopia av kartan (avsnitt/119-bussen-till-sydpolen/intro/bygg.py)
+pub const SYDPOLEN: Plats = Plats { namn: "Sydpolen", ikon: include_bytes!("../media/sydpolsstolpe.png"), ikon_hb: 1180. / 767., karta: [0.56, 0.905], skugga: Some(include_bytes!("../media/sydpolsstolpe-skugga.png")) };
 /// hagen (122): äpplet i östra Asien, så att bussen kör över ett helt land
 pub const HAGEN: Plats = Plats { namn: "Hagen", ikon: include_bytes!("../media/apple.png"), ikon_hb: 640. / 554., karta: [0.78, 0.40], skugga: None };
 /// Madagaskar (123): det tjocka baobabträdet på ön. Kartan saknade ön, så den är inlagd i en egen kopia (avsnitt/123-bussen-till-madagaskar/intro/bygg.py)

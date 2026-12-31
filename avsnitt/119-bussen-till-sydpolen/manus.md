@@ -11,9 +11,9 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-25 (*"Godkänn manuset"*). Förslagen under **Öppet** gäller tills Sanna säger annat | den här filen, `rost-1.txt` … `rost-5.txt` |
 | 2 · Lager och djur | ⏳ djurens förlagor gjorda 2026-12-25 ([`djur-prov-ogon.jpg`](djur-prov-ogon.jpg)), ✅ Sanna valde A, A, A och B (*"A, A, A och B"*). Dockorna godkända, putsade och riggade ([`rorelseprov/alla-fyra.mp4`](rorelseprov/alla-fyra.mp4)), ✅ djuren och rörelserna godkända 2026-12-25 (*"Godkänn djuren"*). Bakgrund B vald (*"B"*). Lagren gjorda ([`lager-prov.jpg`](lager-prov.jpg)), ✅ godkända av Sanna 2026-12-25 (*"Godkänn landskapet"*). Introt ([`film/del-intro.mp4`](film/del-intro.mp4)) och fikapausens tre teckningar ([`fika-prov.jpg`](fika-prov.jpg)) ✅ godkända av Sanna 2026-12-25 (*"Godkänn båda"*). Fyra dockor (albatrossen, sjöelefanten, späckhuggaren och pingvinen som docka) | [`bildlista.md`](bildlista.md) |
 | 3 · Flow-klippet | behövs inte, nallens klipp finns | [`bildlista.md`](bildlista.md) |
-| 4 · Röst | ✅ inspelningen godkänd av Sanna 2026-12-25 (*"Ja, spela in"*), 1 966 tecken, en tagning per del. Inspelad, 63 filer i `assets/ljud/roster/bussen-till-sydpolen/`. 63 repliker, fem tagningar | `rost-*.txt` |
+| 4 · Röst | ✅ inspelningen godkänd av Sanna 2026-12-25 (*"Ja, spela in"*), 1 966 tecken, en tagning per del. Inspelad, 63 filer i `assets/ljud/roster/bussen-till-sydpolen/`. 63 repliker, fem tagningar. **30/12:** fikapausens saker bytta (se **Ändrat efter första förhandsvisningen**): rad 32, 33, 35, 36, 38, 39 och 55–58 nyinspelade (`tagning-3b`, `tagning-5d`), 29 struken, nu 62 filer | `rost-*.txt` |
 | 5 · Ljud | ✅ djurlätena valda av Sanna 2026-12-25 (*"A, A och A"*): `albatross-klapper-1`, `sjoelefant-moo-1` och `pingvin-trut-1`, i ljudbanken med källor. Ljudspåret görs med scenerna | [`ljud/lyssna.mp4`](ljud/lyssna.mp4), `ljud/djurljud.py`, listan under **Ljud** |
-| 6 · Stillbilder, sedan förhandsvisning | ⏳ förhandsvisningen (4:59) ligger på kort 119 sedan 2026-12-30 och väntar på Sanna. Späckhuggaren är ny och albatrossens vingar mörkare | `film/avsnitt-119-forhandsvisning.mp4`, `rendera-sydpolen.sh` och `satt-ihop-sydpolen.sh` i `produktion/kritans-resa/nalle-flow/` |
+| 6 · Stillbilder, sedan förhandsvisning | ⏳ första förhandsvisningen (4:59) fick nio anteckningar av Sanna 2026-12-30. Andra förhandsvisningen: isen står i snön, vattnet och ringarna är putsade, och fikapausen har huset på ben, den röda båten och stolpen | `film/avsnitt-119-forhandsvisning.mp4`, `rendera-sydpolen.sh` och `satt-ihop-sydpolen.sh` i `produktion/kritans-resa/nalle-flow/` |
 
 ## Kort
 
@@ -25,10 +25,10 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | **Resenären** | nallen ur Flow |
 | **Platser (2)** | utsidan (bussen på isen) och bussen (fönsterbilden, även fikapausen) |
 | **Djuren (4 stopp)** | albatrossen, sjöelefanten, späckhuggaren, pingvinerna |
-| **Fikapausens saker (3)** | istappen (hur det känns), isgrottan (hur det ser ut, för på isen växer inget), vågen (var djuren är) |
+| **Fikapausens saker (3)** | huset på ben (så bor man där, snön blåser under), den röda båten (så kommer man dit, den knäcker isen), stolpen (här är Sydpolen, längst ner på jorden). Bara sådant som finns just där (Sanna 30/12) |
 | **Stora ögonblicket** | stilla vatten, bubblor, och så hoppar pingvinerna upp på isen, en efter en. Den minsta kommer sist |
 | **Kärna** | Man ser först en vinge, sedan en nos och en fena. Till sist syns bara bubblor |
-| **Barnet övar på** | fyra nya djur, tre nya ord (istapp, isgrotta, våg), att vänta och att gissa på en liten del |
+| **Barnet övar på** | fyra nya djur, tre nya saker (huset på ben, båten som knäcker isen, stolpen), att vänta och att gissa på en liten del |
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan isens melodi A som i vinterresorna (`isen-badd-a-lang.m4a`, −15,9 dB, Sanna 2026-12-29) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
@@ -43,7 +43,7 @@ Sanna valde resan 2026-12-25. Stopptabellen är Claudes förslag i [planen för 
 | vit och turkos, blå himmel | blå is, mörkblått hav, rosa himmel |
 | sälen glider på magen | pingvinerna landar på fötterna, ingen glider |
 | valen sprutar vatten | späckhuggaren tittar upp, ingen stråle |
-| det snöar, snöflingan, isberget, isflaket | ingen snö i luften, istappen, isgrottan, vågen |
+| det snöar, snöflingan, isberget, isflaket | ingen snö i luften (bara under huset på teckningen), huset på ben, den röda båten, stolpen |
 | isbjörnen kommer fram till rutan, nos mot nos | ingen kommer fram till rutan. Överraskningen är att det kommer en till |
 
 Inga djur från Arktis: ingen isbjörn, vit räv eller valross.
@@ -65,7 +65,7 @@ Samma som i 104, 106, 108, 110 och 111: ingen sång, fler än 6 utsnitt, fler ä
 
 ### Intro ⚓, 10 s
 
-Planeten, bussen landar, kritan ritar vägen söderut över havet, **isgrottan** poppar på ta-da:t med brickan *Sydpolen*. Kritövergången (snurran) i isrosa. Ingen röst.
+Planeten, bussen landar, kritan ritar vägen söderut över havet, **stolpen med den blanka kulan** poppar på ta-da:t med brickan *Sydpolen* (isgrottan till 30/12). Kritövergången (snurran) i isrosa. Ingen röst.
 
 ### Vägen in ⚓, `rost-1`
 
@@ -109,7 +109,7 @@ Vingarna fälls uppåt och bakåt, bort från nallen och bussen. De går inte ge
 
 - Sjöelefanten är sömnig och snäll. Munnen öppnas som ett litet runt O i kod, utan tänder, och bröllet låter som ett långt, lågt *mööö*.
 - Den hasar högst en halv kroppslängd och glider inte, så att den inte liknar sälen i 106.
-- **En isgrotta glider förbi** mellan stopp 2 och 3 utan att Malin säger vad det är.
+- **Huset på ben syns långt bort** vid stopp 2 och vid viken i stopp 4 utan att Malin säger vad det är (isgrottan till 30/12).
 
 ### Stopp 3, späckhuggaren, `rost-4`
 
@@ -137,23 +137,25 @@ Vingarna fälls uppåt och bakåt, bort från nallen och bussen. De går inte ge
 | bussen stannar, nallen vänder sig mot oss | 26 *Nu tar bussen en paus.* | bussen tystnar |
 | | 27 *Vill du fika och lära dig mer om Sydpolen, nallen?* | |
 | nallen blir glad | 28 *Ja, vad kul!* | före Malin: `nalle-glad-1` (−10,1) |
-| **nallen dricker ur den gula muggen**, klunken först | 0,6 s in: 29 *Mm! Nallen dricker varm mjölk.* | `slurp-5`, `nalle-mums-1` (−12,7) |
-| muggen är borta. **Korallröd rullgardin**, kritan ritar istappen | 30 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
+| **nallen dricker ur den gula muggen**, klunken först | – (rad 29 struken 30/12, ingen mjölkkommentar) | `slurp-5`, `nalle-mums-1` (−12,7) |
+| muggen är borta. **Blåviolett rullgardin**, kritan ritar huset på ben | 30 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 31 *Hm … vad blir det?* | |
-| istappen fylls i, hängande från en liten snökant | 32 *En istapp!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| en droppe växer på spetsen och faller. Nallen huttrar till | 33 *Istappen är kall och blank.* | `droppar-1` (en droppe), `nalle-brr-1` (−7,9) |
-| mjukt färgbyte: **mossgrön rullgardin**, kritan ritar isgrottan, gisspaus 3 s | 34 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-1` (−11,2) |
-| isgrottan fylls i | 35 *En isgrotta!* | `pling`, `pop`, `nalle-wow-2` (−8,6) |
-| ljuset inne i grottan blir klarare blått, och nallen lutar sig fram och tittar in | 36 *Isen är blå inuti.* | `glimt` |
-| mjukt färgbyte: **hallonrosa rullgardin**, kritan ritar vågen, gisspaus 3 s | 37 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-2` (−16,3) |
-| vågen fylls i | 38 *En våg!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
-| en liten albatross med utfällda vingar seglar in över vågen och följer den, upp och ner | 39 *Här flyger albatrossen.* | `vagor-1` (lågt) |
+| huset fylls i: orange, snö på taket, fyra gula fönster, fyra höga ben | 32 *Ett hus på ben!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
+| snön blåser under huset, bakom benen, i vita streck och flingor. Nallen huttrar till | 33 *Snön blåser under huset.* | `swoosh-2` (lågt), `nalle-brr-1` (−7,9) |
+| mjukt färgbyte: **turkos rullgardin**, kritan ritar båten, gisspaus 3 s | 34 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-1` (−11,2) |
+| båten fylls i: rött skrov, vit hytt, gul skorsten | 35 *En röd båt!* | `pling`, `pop`, `nalle-wow-2` (−8,6) |
+| vatten under båten och ett isflak framför stäven. Stäven kliver upp på isen, isen knäcks i tre bitar och båten sjunker ner igen | 36 *Båten knäcker isen.* | `knack-is-1` och `-2` |
+| mjukt färgbyte: **hallonrosa rullgardin**, kritan ritar stolpen, gisspaus 3 s | 37 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-2` (−16,3) |
+| stolpen fylls i: röda och vita ränder, en stor blank kula, en liten snöhög | 38 *En stolpe!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
+| kulan blänker, små glimtar runt om | 39 *Här är Sydpolen, längst ner på jorden.* | `glimt-2` |
 | | 40 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 41 *Nu åker vi!* | `leksakstut-2` |
 
-- **Istappen ritas med snökanten den hänger från.** En ensam spets kan vara en morot. Kanten och två små istappar bredvid gör den lätt att känna igen.
-- **Isgrottan** är en rund kulle med en stor, rundad öppning. Öppningen är klarblå, aldrig svart.
-- **Albatrossen flyger bara här**, på teckningen. Landskapet utanför fönstret har inga fåglar i luften (Sannas regel).
+- **Sakerna finns bara vid Sydpolen** (Sanna 30/12: *"more drawing facts unique to the place"*). Istappen och vågen finns överallt, och isgrottan, ritad som en kupol, såg ut som en igloo (*"heter det inte igloo"*). En igloo är ett snöhus i Arktis och finns inte på Sydpolen, så den är borta ur hela filmen.
+- **Huset på ben** är en forskningsstation, men det ordet sägs inte. Husen står på ben för att snön ska blåsa under dem i stället för att begrava dem. Inga människor och ingen flagga.
+- **Båten** är en isbrytare, en liten rund båt som åker åt vänster. Den heter *den röda båten* i det som sägs.
+- **Stolpen** är den randiga stolpen med en blank kula som står vid Sydpolen. Samma stolpe är ikonen i introt och platsen dit bussen kommer i slutet. Inga flaggor runt den.
+- Ordningen är huset, båten, stolpen, så att stolpen kommer sist i återblicken och bussen stannar vid just den.
 - Pingvinerna varken syns eller nämns i pausen.
 
 ### Stopp 4, pingvinerna, det stora ögonblicket, `rost-4`
@@ -188,9 +190,9 @@ Utsidan: bussen åker förbi allt en gång till. Varje sak poppar på sitt ord, 
 | sjöelefanten i snön | 52 *Sjöelefanten.* | sjöelefanten, kort |
 | späckhuggaren i havet, huvudet uppe | 53 *Späckhuggaren.* | `porl`, kort |
 | de tre pingvinerna på en hög iskant, långt från vattnet | 54 *Pingvinerna.* | pingvinen, kort |
-| istapparna under ett isblock | 55 *Istappen.* | `glimt` |
-| isgrottan långt bort, dit bussen är på väg | 56 *Isgrottan.* | `glimt` |
-| en låg våg som rullar in mot isen | 57 *Och vågen.* | `vagor-1`, kort |
+| huset på ben långt bort | 55 *Huset på ben.* | `swoosh-2`, lågt |
+| den röda båten i en vik i isen, med ringar på vattnet | 56 *Den röda båten.* | `knack-is-1` |
+| stolpen, dit bussen är på väg: bussen bromsar redan och rullar fram till den | 57 *Och stolpen.* | `glimt-2` |
 
 Späckhuggaren har lämnat bilden innan pingvinerna kommer in.
 
@@ -198,7 +200,7 @@ Späckhuggaren har lämnat bilden innan pingvinerna kommer in.
 
 | Bild | Malin | Ljud |
 |---|---|---|
-| samma tagning: bussen stannar vid **den blå isgrottan**, samma form som i introt och på teckningen | 58 *Nu är bussen framme, vid den blå isgrottan!* | `pschhh` |
+| samma tagning: bussen stannar vid **stolpen**, samma som i introt och på teckningen | 58 *Nu är bussen framme, vid stolpen på Sydpolen!* | `pschhh` |
 | bussen tutar tillbaka | 59 *Tack, bussen!* | `leksakstut-2` |
 | klipp närmare: nallen i fönstret ler | 60 *Åh, vilken fin resa!* | `nalle-nojd-1` (−14,0) |
 | | 61 *Då säger vi hej då.* | |
@@ -229,7 +231,7 @@ Osäkrast är stopp 4, för inget tidigare stopp har tre hopp. Ska filmen kortas
 
 Fem tagningar, en per `rost-N.txt`, Eleven v4, Malin, stability 0,5. Hela blocket i en tagning, dela vid pauserna. `rost-4` har stopp 3 och 4, och `rost-3-fika` ligger mellan dem i filmen. Filerna till `assets/ljud/roster/bussen-till-sydpolen/`.
 
-Lyssna särskilt på *albatross* (betoningen först, **al**batross), *sjöelefant* (betoningen sist, sjöele**fant**), *brölar* (inte *bölar*), *istapp* (inte *i stapp*) och *isgrotta*. *Och en till!* ska låta förvånat, inte som en räkning.
+Lyssna särskilt på *albatross* (betoningen först, **al**batross), *sjöelefant* (betoningen sist, sjöele**fant**), *brölar* (inte *bölar*), *stolpe* (hördes en gång som *stolte*) och *knäcker*. *Och en till!* ska låta förvånat, inte som en räkning.
 
 ## Ljud
 
@@ -244,16 +246,16 @@ Lyssna särskilt på *albatross* (betoningen först, **al**batross), *sjöelefan
 - En närbild på nallen bara vid stopp 3 och 4 (22, 47). Nallen härmar inte (Sanna 30/12). ✅
 - Mjölken direkt efter fikafrågan, inget "ja" från nallen, ingen gul rullgardin. ✅
 - Avfärden är olika vid varje stopp: 11, 18, 25, 49. ✅
-- Två små sanna saker: albatrossen har störst vingspann av alla fåglar (vandringsalbatrossen, upp till ca 3,5 m), och sjöelefanten är den största sälen. I fikapausen: is som är tjock är blå inuti, och albatrosser seglar lågt över vågorna. ✅
+- Två små sanna saker: albatrossen har störst vingspann av alla fåglar (vandringsalbatrossen, upp till ca 3,5 m), och sjöelefanten är den största sälen. I fikapausen (30/12): husen vid Sydpolen står på ben så att snön blåser under dem, båtar som åker dit knäcker isen, och Sydpolen ligger längst ner på jorden, med en randig stolpe med blank kula. ✅
 - Alla fyra djuren lever i och vid havet runt Antarktis. Inget av dem är med i 106. Späckhuggaren finns också i norr, de andra tre hör till södra halvklotet här. ✅
-- Varje djur nämns högst fyra gånger i stoppen och återblicken. Albatrossen får en femte i fikapausen med flit, som sälen i 106. ✅
-- Inget avslöjas före gissningen: istapparna och isgrottan syns utan namn, vågorna i stopp 3 nämns inte, och pingvinerna syns inte alls före stopp 4. ✅
+- Varje djur nämns högst fyra gånger i stoppen och återblicken. Inget djur nämns i fikapausen längre (albatrossen flög över vågen till 30/12). ✅
+- Inget avslöjas före gissningen: istapparna på blocket och huset på ben syns utan namn, vågorna i stopp 3 nämns inte, och pingvinerna syns inte alls före stopp 4. ✅
 - Inget läskigt och ingen jakt: späckhuggaren och pingvinerna är aldrig i samma vatten, och på gruppbilden är de längst ifrån varandra. ✅
 - **Kolla i täta bilder:** albatrossens vingar mot isblocket och rutans kant, sjöelefanten mot snökanten, späckhuggaren mot vattenytan, pingvinernas båge över iskanten och fötterna på isen, nosen och vingspetsarna på gruppbilden.
 
 ## Öppet
 
-Manuset godkändes utan svar på frågorna här. Förslagen gäller därför: *Sydpolen*, isgrottan som ikon, pingvinen som ny docka, ingen extra rad om pingvinerna och en egen karta med vit iskant.
+Manuset godkändes utan svar på frågorna här. Förslagen gäller därför: *Sydpolen*, isgrottan som ikon (sedan 30/12 stolpen, se nedan), pingvinen som ny docka, ingen extra rad om pingvinerna och en egen karta med vit iskant.
 
 1. **Sydpolen eller Antarktis?** Djuren bor vid Antarktis kust, inte på själva polen. Förslag: *Sydpolen*, för 106 heter Nordpolen och det är ordet barn känner till. *Antarktis* ändrar 01, 03, 27 och 62.
 2. **Isgrottan som ikon** i stället för planens istapp. En istapp hänger och ser konstig ut stående på klotet. Isgrottan står, och bussen kan stanna vid den på slutet som vid isberget i 106. Okej?
@@ -261,3 +263,18 @@ Manuset godkändes utan svar på frågorna här. Förslagen gäller därför: *S
 4. **En sak till om pingvinerna?** *"Pingviner kan inte flyga. De simmar!"* (efter 46, ca 5 s) är sant och knyter ihop dem med albatrossen. Den är inte med, för den bromsar det stora ögonblicket.
 5. **Punkten på introts planet.** Förslag: `karta: [0.55, 0.88]`, 2,04 rad (117°) från `HEMMA`, rakt söderut över Afrika och havet. Djungeln, den längsta hittills, är 1,79 rad, så bussen kör ca 14 % fortare. Kartan har inget land vid Sydpolen, så isgrottan hamnar mitt i havet. Förslag: måla en vit iskant längst ner i en egen kopia av kartan för den här resan.
 6. **Shorten:** stopp 4, pingvinerna (förslag).
+
+## Ändrat efter första förhandsvisningen (Sanna 2026-12-30)
+
+| Anteckning | Ändring |
+|---|---|
+| 0:28 *"make ice sit better on ground"*, 4:06 *"make ice block sit better on ground"* | Isblocken, drivorna, kullarna, iskanten, huset och stolpen har fått marken inbakad i bilden: en mjuk skugga och en snödriva som går upp över foten (`lager/mark.py`, filerna `syd-*-mark.png`). Bilder med `-mark` i namnet ritas med 12 % extra nertill och utan den gamla ovala skuggan (`paris::mark`). De små blocken är också skarpare (uppskalade ×2 före klippningen) |
+| 0:28 *"polish video assets overall and make them feel more stunning integrated"* | Samma sak för alla lager i landskapet, plus viken med en ny iskant och snövall runt om (`syd-vik-is.png`) och ett djupare hav (`syd-hav-djup.png`) |
+| 1:36 *"make water look more integrated"* | Havet i stopp 3 har fått en iskant närmast oss, ljust grunt vatten längs kanterna och samma blå i hela bilden |
+| 1:37 *"polish circles"*, 1:43 *"polish water circles"* | Ringarna på vattnet är omritade (`sydpolen::ringar`): tre brutna kritbågar som vidgas, ljus kam och mörk dal, halvan bakom djuret ritas före det och halvan framför efter. Samma ringar vid pingvinernas bubblor och i återblicken |
+| 2:59 *"heter det inte igloo"* | Isgrottan var ritad som en kupol och såg ut som en igloo. Den är borta ur fikapausen, landskapet, slutet och introt |
+| 3:01 *"more better fact"*, 3:22 *"more drawing facts unique to the place"* | Sanna valde *Stolpen, huset, båten*: tre saker som bara finns där, med en sann sak var (tabellen under **Fikapausen**) |
+
+**Vikarna i återblicken ligger bakom vägen.** Späckhuggarens vik och båtens vik ligger 0,85 m in (`VIK_Z` i `slut_sydpolen.rs`), så att iskanten syns ovanför bussens hjul. Vid vägen körde bussen över vattnet. Båten säger sitt ord vid x 1060, så att den hinner förbi bussen innan bussen stannar vid stolpen. I fikapausen slutar båtens vatten vid x 715, till höger om nallens arm.
+
+Bilderna är gjorda i Google Flow (Nano Banana 2.1, 4:3) med akacian och Sydpolens bakgrund som stilreferens, se [`bildlista.md`](bildlista.md). Teckningarnas detaljstreck mäts ur bilderna med `fika/detaljer.py`.
