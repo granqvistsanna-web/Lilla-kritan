@@ -27279,9 +27279,11 @@
   "duration": 20.2,
   "rendered": "2026-12-29 20:20 (ny, stående helskärm, 20 s)",
   "file": "avsnitt/065-varen-i-boken/shorts/02-fjarilen-pa-huvudet-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 065-2: Fjärilen på huvudet",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-30 17:00",
+  "youtube": "https://youtube.com/shorts/5_y4-69BRXY"
  },
  "short-062-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-062-1-staende-1229-2021.mp4",
