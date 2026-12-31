@@ -1,6 +1,5 @@
 //! Malins längder i 141, skrivna av avsnitt/141-bussen-till-polen/langder.py: ändra inte för hand.
 pub const R01: f64 = 2.40;
-pub const R01B: f64 = 2.41;
 pub const R02: f64 = 2.20;
 pub const R03: f64 = 1.32;
 pub const R04: f64 = 0.98;
@@ -25,7 +24,6 @@ pub const R23: f64 = 1.46;
 pub const R24: f64 = 1.83;
 pub const R25: f64 = 2.89;
 pub const R26: f64 = 1.41;
-pub const R27: f64 = 2.62;
 pub const R28: f64 = 1.50;
 pub const R29: f64 = 1.76;
 pub const R30: f64 = 0.98;

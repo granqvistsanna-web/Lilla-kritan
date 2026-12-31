@@ -19,11 +19,11 @@ STOPP={
   'visenten':stopp('visenten',lambda t:[(t['kliv']+.2,'triceratops-steg/triceratops-steg-1',-14),(t['pop']+.15,PUFF,-15),(rad('visenten','19')+L['19']+.05,'nalle-wow/nalle-wow-1',-15.9),(t['handl']+.1,'prassel-gras/prassel-gras-2',-3),(t['handl']+.9,'prassel-gras/prassel-gras-1',-4),(rad('visenten','20')+L['20']+.05,'nalle-fniss/nalle-fniss-4',-2.7),
       (rad('visenten','21')+L['21']+.05,'nalle-wow/nalle-wow-2',-8.6),(t['nick']+.1,PUFF,-19),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   'draken':stopp('draken',lambda t:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['pop']+.4+L['41']+.05,'nalle-wow/nalle-wow-1',-15.9),(U['nar']+.75,'glimt/glimt-2',-10),(U['nar']+.85,'pling/pling-3',-12),(U['eld1']+.02,ELD,-1),(U['inn']+.05,'nalle-oj/nalle-oj-5',-7.6),(U['inn']+1.2,'nalle-fniss/nalle-fniss-4',-2.7),(U['eld2']+.02,ELD,-4),(t['hejda']+L['46']+.05,'nalle-hejda/nalle-hejda-1',-6.3)])}
-# fikapausen: plattor/fika-polen-tider.txt (fika/src/polen.rs)
-F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-polen-tider.txt'))}; l1,l2=F['liv_1'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
+# fikapausen: plattor/fika-polen-tider.txt (fika/src/polen.rs), kortad (fika_polen_kort.py)
+F=T_.KORT.tider(); l1,l2=F['liv_1'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
 KLAPP=l2+1.3+L['37']+.25          # KLAPPER i fika/src/polen.rs
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),malin=malin('fika-polen'),
-  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
+  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['mums'],'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(F['fakta_0']+L['31']+.15,'nalle-fniss/nalle-fniss-4',-2.7),
        (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
        (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+.1,'prassel-ho/prassel-ho-1',-14),(KLAPP,KL,-14,.95),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]

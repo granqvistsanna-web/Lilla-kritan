@@ -1,7 +1,7 @@
 """Nallen i 141 Bussen till Polen: samma recept som lagg-pa-london.py. Nallen ritas av fframes i samma rendering som resten (NALLE_TABELL).
 python3 nalle-tabell.py <del> <ut.txt> <antal rutor> lagg-pa-polen.py      del: vagen-in-polen storken malade-huset visenten fika-polen draken slut-polen
 Tiderna: plattor/polen-<del>.txt, kamera-<djur>.txt, kamera-hus-lage.txt, kamera-drake-lage.txt, polen-hus-ute.txt, polen-drake-ute.txt, fika-polen-tider.txt och slut-polen.json, skrivs av rendera-polen.sh."""
-import re,json,importlib.util,numpy as np
+import re,json,importlib.util,numpy as np,fika_polen_kort as KORT
 sp=importlib.util.spec_from_file_location('H','lagg-pa-hav.py'); H=importlib.util.module_from_spec(sp); sp.loader.exec_module(H)      # LUT, laget, skutt och vägen in är havets
 H.VILA=VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/polen_vag.rs').read())[1]); L,LUT=H.L,H.LUT; titta,lugn,bortat=L.titta,L.lugn,L.bortat
 def laget(d,namn,kt,t):
@@ -24,7 +24,9 @@ def vagen_in():
     np.savetxt('plattor/lage-vagen-in-polen.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f'); return {**d,'film':'lager/vagen-in-polen'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-polen-tider.txt'))}; T=tid('visenten'); l0,l2=F['liv_0'],F['liv_2']
-    d=L.fikan(F,'fika-polen',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+1.2,'hapen'),(F['liv_1']+3.2,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); d['blunda']=[(F['sakslut_0']-1.3,F['sakslut_0']-.3)]; return d          # känner ångan från pierogin, blundar nöjt en kort stund sist
+    d=L.fikan(F,'fika-polen',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+1.2,'hapen'),(F['liv_1']+3.2,'av'),(l2+.2,'glad'),(l2+3.4,'av')])
+    K=KORT; d['klipp']=sorted([x for x in d['klipp'] if abs(x[0]-(F['klunk']-3.))>1e-6]+[(K.K0,lambda t:('kakao',min(max((K.spelad(t)-K.K0)*K.FART*24,0),191)/24),'mjuk')],key=lambda x:x[0])          # muggen direkt efter "Ja, vad kul!", ingen rad om mjölken
+    d['blunda']=[(F['sakslut_0']-1.3,F['sakslut_0']-.3)]; return d          # känner ångan från pierogin, blundar nöjt en kort stund sist
 def slutet():
     T=json.load(open('plattor/slut-polen.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-polen',ute=1e9,iris=c,
