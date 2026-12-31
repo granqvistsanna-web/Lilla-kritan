@@ -26485,9 +26485,11 @@
   "duration": 38.7,
   "rendered": "2026-12-28 01:45 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/de/hunden-leker-3-kliv-kliv-hopp-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-3 stående: Rauf, rauf, rauf… und hopp! 🐶🪜 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-14 12:00",
+  "youtube": "https://youtube.com/shorts/GlT-2cxohvk"
  },
  "JP-short-055-1-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-055-1-pl-1228-0234.mp4",
