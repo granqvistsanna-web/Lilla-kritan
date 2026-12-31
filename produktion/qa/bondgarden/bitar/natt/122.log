@@ -1,0 +1,26 @@
+plats 2: bash -c set -e; (cd ../stopp && cargo build --release 2>&1 | tail -3); (cd fika && cargo build --release 2>&1 | tail -3); bash rendera-hagen.sh snabb; bash satt-ihop-hagen.sh; cd ../../..; f=avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning-text.mp4; python3 verktyg/qa-blixt.py $f; bash verktyg/qa-film.sh $f; echo KLAR 122
+    Finished `release` profile [optimized] target(s) in 9m 59s
+warning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+    Finished `release` profile [optimized] target(s) in 3m 25s
+warning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+vagen-in-hagen klar 08:31:37
+hasten klar 08:31:48
+ankan klar 08:32:00
+hunden klar 08:32:12
+fika-hagen klar 08:32:37
+geten klar 08:33:00
+slut-hagen klar 08:33:19
+/Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/verktyg/kritovergang/bilder/b-7fb04c.mov 63
+24.600000
+Traceback (most recent call last):
+  File "/Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py", line 73, in <module>
+    diesel=norm(bp(slinga(mono(o+'brum-540398.mp3',1,18)),65,3200)); vag=norm(bp(slinga(mono(o+'brum-453419.mp3',10,120),2.),110,1800))
+  File "/Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py", line 71, in <lambda>
+    bp=lambda x,l,h:sosfiltfilt(butter(2,[l,h],'bandpass',fs=SR,output='sos'),x); norm=lambda x:x/np.sqrt((x**2).mean()); mono=lambda f,a=0,d=None:las(f,a,d).mean(1)
+  File "/Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/farm-videos-animal-polish-360386/produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py", line 28, in las
+    r=subprocess.run(['ffmpeg','-v','error','-ss',str(a)]+(['-t',str(d)] if d else [])+['-i',f,'-vn','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-v', 'error', '-ss', '1', '-t', '18', '-i', '../../../produktion/ljud-original/047-buss/brum-540398.mp3', '-vn', '-ac', '2', '-ar', '48000', '-f', 'f32le', '-']' returned non-zero exit status 254.
