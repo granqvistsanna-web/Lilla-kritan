@@ -27215,9 +27215,11 @@
   "duration": 32.3,
   "rendered": "2026-12-29 19:50 (ny, stående helskärm, 32 s)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/shorts/01-blas-upp-badbollen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 067-1: Grodan blåser upp badbollen",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-25 17:00",
+  "youtube": "https://youtube.com/shorts/xeu7uflcIDs"
  },
  "short-067-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-067-2-staende-1229-1951.mp4",
