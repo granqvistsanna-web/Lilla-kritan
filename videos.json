@@ -26337,9 +26337,11 @@
   "duration": 38.0,
   "rendered": "2026-12-28 01:43 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/de/hunden-leker-2-en-stege-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-1 stående: Eine Leiter für den Hund! 🐶🪜 (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-10 12:00",
+  "youtube": "https://youtube.com/shorts/IFriiFbR7kQ"
  },
  "JP-short-022-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-022-1-de-1228-0321.mp4",
