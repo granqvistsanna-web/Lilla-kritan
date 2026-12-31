@@ -26705,9 +26705,11 @@
   "duration": 32.5,
   "rendered": "2026-12-28 02:38 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/grisen-badar/pl/grisen-badar-1-i-badkaret-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 020-1 stående: Hop do wanny! 🐷🛁 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-02 12:00",
+  "youtube": "https://youtube.com/shorts/1XSRHkAIku8"
  },
  "JP-short-020-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-020-2-pl-1228-0238.mp4",
