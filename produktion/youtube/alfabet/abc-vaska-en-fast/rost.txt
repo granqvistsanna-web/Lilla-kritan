@@ -1,0 +1,14 @@
+hej-algen  [happy] Hello, little moose!
+vart-ska-algen  [curious] Where are you going?
+kritan-ritar-en-bokstav  [warm] Look! The crayon is drawing a letter.
+vad-letar-algen-efter  [curious] What's the moose looking for?
+vad-hamtar-algen-nu  [curious] What's the moose getting now?
+vad-fattas-har  [curious] What's missing here?
+och-vad-fattas-har  [curious] And what's missing here?
+vad-ligger-i-vaskan  [curious] What's in the bag?
+vaskan-ar-full  [warm] All packed!
+framme  [happy] Here we are!
+hmm  [curious] Hmm.
+vad-blir-det  [curious] What's it going to be?
+tack-kritan  [happy] Thank you, crayon!
+hej-da-algen  [warm] Bye-bye, moose!
