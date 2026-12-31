@@ -27297,9 +27297,11 @@
   "duration": 20.8,
   "rendered": "2026-12-29 20:21 (ny, stående helskärm, 21 s)",
   "file": "avsnitt/062-sommaren-i-boken/shorts/02-ett-sandslott-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 062-2: Ett sandslott",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-28 17:00",
+  "youtube": "https://youtube.com/shorts/k3647IxWbBM"
  },
  "short-072-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-072-1-staende-1229-2042.mp4",
