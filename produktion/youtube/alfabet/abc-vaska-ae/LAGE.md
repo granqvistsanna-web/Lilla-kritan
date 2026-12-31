@@ -77,7 +77,8 @@ Kvar att tycka till om, inte rättat:
 - **Kvar under rösten:** motorns egna ljud, som i alla bokstäver (kritan som ritar, jublet vid *"Ja!"* och *"Framme!"*, Ä:ets toner, poppen i `h1`), och tre mjuka, korta skuttljud (`g4`, `f3`) plus gunget i `g7` (styrka 0,2). Listan över vad som ligger över rösten görs med `abc_vaska_ae ljud` (motorns nya utskrift, se `../abc-vaska/MOTORN-KLAR.md`) mot röstfilernas tider.
 - **Delade filer som rördes:** `motor/rost-tider.py` (tål nu en bokstav med två tecken, `ae`) och `motor/src/film.rs` (kommandot `ljud`). Ingen av dem ändrar någon film. `motor/jamfor.py` är inte körd om efter de två.
 - **Tittat på** (täta bilder, 6/s): `2x`, `5d`, `f2`, `g2`, `g5`, `g6` och `g7`: rörelsen följer ljudet, inget går genom något. Inte tittat på i täta bilder efter flytten: `3x`, `3g`, `4h`, `h1` (där flyttades bara repliker och ljud, inte rörelse, utom fnisset i `3x`).
-- **Ljudnivå:** −20,0 LUFS, topp −4,9 dBFS (K låg på ca −20).
+- **Efter omtagningen:** filmen renderad om (bara ljudet är nytt), `qa-film.sh` tom efter kolon, loggen ren, whisper hör *äppelkaka* på alla tre ställena i filmen, uppladdad som `ABC-ä4`.
+- **Ljudnivå:** −20,0 LUFS, topp −4,8 dBFS (K låg på ca −20).
 - **`skript/liten-alg.py` är inte körd om.** Bilden tas vid `g6` + 3,42 s (`AE_STILL` i `film.rs`). Kastet börjar nu vid 3,4 s: se över den tiden om bilden görs om.
 
 ## Ljud
