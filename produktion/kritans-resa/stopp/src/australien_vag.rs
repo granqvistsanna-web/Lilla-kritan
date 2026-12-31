@@ -7,7 +7,7 @@ use kresa_savann::Ute;
 use kresa_utsidan::{Lage as Bussen, Lager, Sak, VagenIn, SAVANNEN};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [87., 800.];
+pub const FIKA: [f64; 2] = [86.5, 794.5];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(KOALAN, None);
@@ -72,7 +72,7 @@ const UTE: Lager = Lager { bakgrund: "australien-skog.jpg", saker: &[
 /// utifrån är bx 0 och bilden flyttad som om bussen redan stod BX_UTE in i landskapet, som i polen_vag.rs
 const BX_UTE: f64 = 450. + 540.;
 /// så länge väntar åkningen in på rad 01b
-pub const VILA: f64 = 2.5;
+pub const VILA: f64 = 3.9;   // rad 01b är 3,97 s, den längsta i serien
 pub struct VagenInAustralien(VagenIn);
 fn skogen_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { if bx != 0. { return skogen(t, bx, ctx); } fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{skogen(t, BX_UTE, ctx)}</g>) }
 /// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T), som i polen_vag.rs

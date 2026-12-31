@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -409 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -662 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1264 (ska vara < 0)
+rendering 2595 frames
+frames 260/2595 (10%) 7.7s
+frames 519/2595 (20%) 9.9s
+frames 779/2595 (30%) 14.8s
+frames 1038/2595 (40%) 18.6s
+frames 1298/2595 (50%) 21.1s
+frames 1557/2595 (60%) 28.0s
+frames 1817/2595 (70%) 30.4s
+frames 2076/2595 (80%) 36.7s
+frames 2336/2595 (90%) 39.6s
+frames 2595/2595 (100%) 44.7s
+wrote film/australien-fika-australien-snabb.mp4 in 48.6s
+film/australien-fika-australien-snabb.mp4 frames 0..2595 (0.00s..86.50s) 960x540 in 48.6s

@@ -60,7 +60,9 @@ def oppna(n):
     if n in ('strand', 'back'): s = o(n); a, b, y0, y1 = (s.width // 2, round(s.width * .9), 0, s.height) if n == 'strand' else (20, s.width - 20, 8, s.height - 12); s = s.crop((a, y0, b, y1)); return ihop(s, s.transpose(Image.FLIP_LEFT_RIGHT))
     if n == 'sjo-hel-liten': return o('sjo-hel')
     if n == 'stam-liten': return o('stam')
-    if n == 'hal-liten': im, h = halet(); return im.crop((0, 0, im.width, round(h[3]) - 4))          # utan vattnet: en kulle med hålet i
+    if n == 'hal-liten':          # utan vattnet, och rundad upptill: en kulle med hålet i
+        im, h = halet(); im = im.crop((0, 0, im.width, round(h[3]) - 4)); R = round(.42 * im.height); m = Image.new('L', (im.width, im.height + R), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height + R - 1), R, fill=255)
+        a = np.asarray(im).copy(); a[..., 3] = np.minimum(a[..., 3], np.asarray(m)[:im.height]); return Image.fromarray(a)
     if n in ('sjo-remsa', 'saltstrand'): s = o(n); k = .07 if n == 'sjo-remsa' else .15; s = s.crop((round(s.width * k), 24 if n == 'sjo-remsa' else 0, round(s.width * (1 - k)), s.height - 12)); return ihop(s, s.transpose(Image.FLIP_LEFT_RIGHT))
     return utan_glipor(o(n)) if n in ('gras-hogt', 'vass', 'gras-gul-remsa') else o(n)
 def main():

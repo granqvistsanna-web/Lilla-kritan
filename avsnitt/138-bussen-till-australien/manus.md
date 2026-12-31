@@ -24,8 +24,8 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | 2 · Lager, djur och saker | ⏳ 30/12: lagren och djurens förlagor (två av varje) gjorda i Flow, 0 krediter, ✅ **godkända av Sanna 30/12** (*"Yes, approve both"*): B för alla tre djuren, och platserna. **Dockorna är byggda 30/12** (`dockor/bygg.py`, prov `dockor/riggtest.mp4` och `poser.jpg`), väntar på Sannas ja. Näbbdjuret har två ögon (Sanna 30/12: *"platypus might need 2 eyes"*), det bortre lite mindre. I filmen: koalans `arm-bort` och `ben-bort` ritas bakom stammen, siluetterna följer `kopplad`, och ungen klipps vid `pungkant` och åker 170 px upp ur pungen. **Operahuset byts ut (Sanna 30/12:** *"Replace the Opera House in 138 with another Australian stop"*), för det kan kräva tillstånd. Sanna valde **den rosa sjön** 30/12. Sju rader är nya (12–16, 50 och 56), godkända och inspelade 30/12 (*"Yes, record them"*). Lagren är `14-rosa-sjo.jpeg` och `15-sjo-lager.jpeg`, 0 krediter. Kokoskakorna säljs i en kiosk av kafékvinnan från 126 (regeln från 28/12), inte från ett fönster som i *Vägen in* | `prov/djur.jpg`, `prov/platser.jpg`, `lager/prompter.py`, `lager/klipp.py`, `prov/platser.py` |
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | **inspelad, delad och kontrollerad av maskin 28/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till 27. **30/12: 12–16, 50 och 56 inspelade om för den rosa sjön**, 7 av 7 kontrollerade av maskin. Lyssna på 52 *Kängurun.* (maskinen hör "Schengren"). Ingen människa har lyssnat än | `rost-*.txt`, `assets/ljud/roster/bussen-till-australien/` |
-| 5 · Ljud | ⏳ alla fyra stoppen mixade med Malin och effekter i provet 31/12. Melodi: `varm/` (Claudes förslag), inte vald av Sanna | `nalle-flow/ljud/bygg-australien.py` |
-| 6 · Förhandsvisning | ⏳ 31/12: alla fyra stoppen byggda i fframes (`stopp/src/australien.rs`, sjön utifrån i `australien_vag.rs`, program d). Den rosa sjön göms av en dunge och glider fram, koalan är dold tills örat syns. Provet (2:22) väntar på Sanna. Kvar: introt, vägen in, fikapausen, återblicken och slutet | `nalle-flow/film/australien-prov.mp4`, `rendera-australien.sh` |
+| 5 · Ljud | hela filmen mixad med Malin och effekter 31/12 (−15,2 LUFS). Melodi: `varm/` (Claudes förslag), inte vald av Sanna. Ingen har lyssnat igenom filmen | `nalle-flow/ljud/bygg-australien.py`, `satt-ihop-australien.sh` |
+| 6 · Förhandsvisning | ⏳ 31/12: hela filmen byggd i fframes, 5:07 i halv upplösning, väntar på Sanna på kort 138. Nytt: introt (den rosa sjön på kartan), vägen in (`australien_vag.rs`), fikapausen (`fika/src/australien.rs`, program `kresa-fika-d`) och slutet (`slut_australien.rs`). `qa-film.sh`: allt tomt utom kritirisen till prenumerera-kortet (svart 4:59, som i alla resor). Täta bilder tittade på: kakan, näbbdjuret i hålet, rullgardinen, skarvarna och slutet | `film/avsnitt-138-forhandsvisning.mp4`, `rendera-australien.sh` |
 
 ## Kort
 
@@ -44,7 +44,7 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | **Vardag och tack** | *"Tack, kritan!"* och *"Tack, bussen!"* |
 | **Musik** | `resa-jingel-f` i introt och slutet, däremellan en melodi som passar platsen (inte vald än), se `assets/ljud/musik/kritans-resa/README.md` (Sanna 2026-12-29: den som passar platsen bäst) |
 | **Ordet markeras** | gul kritkontur (`GULKRITA=1`), inga gnistor |
-| **Längd** | ca 4:46 med prenumerera-kortet, skattad mot 136 (se Delarna) |
+| **Längd** | 5:07 med prenumerera-kortet (se Delarna) |
 
 **Det som skiljer den från de andra:** tre landskap i samma film. Först ljus eukalyptusskog, sedan den rosa sjön, och efter fikapausen röd jord med torrt, gult gräs. Bytet till röd jord sker medan rullgardinen är nere, så att inget landskap behöver tona om i bild.
 
@@ -54,19 +54,19 @@ Samma som i de andra resorna: ingen sång, fler än 6 utsnitt, fler än 2 nya sa
 
 ## Delarna i filmen
 
-Skattade mot 136 ur stavelserna. Räknas om när scenerna byggs.
+Mätta i förhandsvisningen 31/12.
 
 | Del | Börjar | Längd |
 |---|---|---|
 | Intro | 0:00 | 10 s |
-| Vägen in | 0:10 | 18 s |
-| Stopp 1, koalan | 0:28 | 30 s |
-| Stopp 2, den rosa sjön | 0:58 | 30 s |
-| Stopp 3, näbbdjuret | 1:28 | 30 s |
-| Fikapausen | 1:58 | 75 s |
-| Stopp 4, kängurun | 3:13 | 44 s |
-| Återblick och hej då | 3:57 | 42 s |
-| Prenumerera-kortet | 4:39 | 7 s |
+| Vägen in | 0:10 | 19 s |
+| Stopp 1, koalan | 0:29 | 33 s |
+| Stopp 2, den rosa sjön | 1:02 | 34 s |
+| Stopp 3, näbbdjuret | 1:35 | 32 s |
+| Fikapausen | 2:08 | 87 s |
+| Stopp 4, kängurun | 3:34 | 42 s |
+| Återblick och hej då | 4:17 | 43 s |
+| Prenumerera-kortet | 5:00 | 7 s |
 
 ## Raderna
 
@@ -85,7 +85,7 @@ Planeten, bussen landar, kritan ritar vägen till Australien, **den rosa sjön**
 | samma bild | 01b *Australien är ett stort land, långt, långt bort!* |  |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Australien?* | svagt swoosh |
-| bussen startar. I ett fönster vid vägen står ett fat med kokoskakor, och gula blommor hänger vid vägkanten | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. I en liten kiosk vid vägen står ett fat med kokoskakor på disken, och buskar med gula blommor står vid vägkanten | 04 *Nu åker vi!* | `leksakstut-2` |
 
 Inga djur syns här, och ingenting rosa. Fikasakerna glider förbi utan namn.
 
@@ -145,13 +145,13 @@ Raderna 20 och 21 är en mening i två bilder. Vattnet skvätter aldrig mot ruta
 | **plommonlila rullgardin**, kritan ritar kakan: en fyrkantig bit på ett runt fat | 28 *Kritan ritar …* | `prassel-tyg`, `krita-ritar`, `nalle-ooo-1` (−16,3) |
 | kritan väntar helt i bild, gisspaus 3 s | 29 *Hm … vad blir det?* |  |
 | kakan fylls i, chokladbrun med vit kokos på ett blått fat | 30 *En kaka!* | `pling`, `pop`, `nalle-ah-1` (−6,4) |
-| kakan rullar ett halvt varv på fatet och lite kokos dalar ner, nallen fnissar | 0,6 s in: 31 *Kakan är rullad i vit kokos!* | `nalle-fniss-4` (−2,7) |
+| kakan tippar över på ett hörn och tillbaka på fatet, och lite kokos dalar ner. Nallen fnissar | 0,6 s in: 31 *Kakan är rullad i vit kokos!* | `nalle-fniss-4` (−2,7) |
 | **blågrön rullgardin**, kritan ritar blomman: en kvist med runda bollar, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | blomman fylls i, varmt gul med gröna blad | 33 *En gul blomma!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | bollarna gungar mjukt | 34 *Den är full av små, mjuka bollar.* | `nalle-wow-2` (−8,6) efter raden |
 | **tegelröd rullgardin**, kritan ritar hålet: en strandkant med gräs, vatten och en rund öppning, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
 | hålet fylls i, mörkt med gröna strån runt om | 36 *Ett hål vid vattnet!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| **det lilla näbbdjuret kryper in i hålet**, vänder nosen utåt och blundar | 37 *Här bor näbbdjuret.* | mjukt, efter handlingen |
+| **det lilla näbbdjuret simmar fram i vattnet, dyker och kommer fram i hålet** med nosen utåt, och blundar | 37 *Här bor näbbdjuret.* | mjukt, efter handlingen |
 |  | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
@@ -229,6 +229,6 @@ Kollade 2026-12-27 mot sökträffar på webben, om inget annat står. Sidorna ä
 - Det stora ögonblicket avslöjas inte före stopp 4, inte heller i introt eller fikapausen. ✅
 - Kängurun, koalan och näbbdjuret har inte varit med i någon annan byggd resa (sökt 27/12). ✅
 - Fikapausens tre saker har glidit förbi utan namn: kakorna i fönstret och blommorna vid vägen in, hålet efter näbbdjuret. ✅
-- Inga människor, inga flaggor, inga varumärken, ingen text på husen. ✅
+- Inga människor utom kafékvinnan i kiosken (receptets regel om maten, `format/kritans-resa.md`), inga flaggor, inga varumärken, ingen text på husen. ✅
 - Kimi har granskat. **Rättat:** kängurun tar ett skutt på raden om benen (42), kakan är inte längre *luddig* (31), *en* näbb (20), och raderna 34 och 45 är enklare. **Behållet:** 07 (Malin gör en paus före *somnar*, och ögonen faller ihop i den), 01b och 56 (samma form som i de andra resorna). ✅
-- **Inte kollat än:** allt i bild. Täta bilder behövs särskilt för ungen i pungen, koalans tassar runt stammen och näbbdjuret i vattenlinjen.
+- **Kollat i bild 31/12** (ark med täta bilder ur de snabba delarna): ungen bakom pungens kant, koalans tassar runt stammen, näbbdjuret i vattenlinjen och i hålet, kakan på fatet. **Inte kollat:** filmen i full upplösning, och ingen har lyssnat.

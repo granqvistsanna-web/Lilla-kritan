@@ -30,25 +30,28 @@ const T_IRIS: f64 = T_HEJDA + R61 + 1.6;
 const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 
 // ---- platserna (m), som slut_polen.rs ----
-/// sakerna står på gräset precis bakom vägen. Den lilla sjön i återblicken ligger längre in, mellan de här djupen
-const Z: f32 = -0.45; const Z_SJO: [f32; 2] = [-0.70, -1.45];
-fn ord_z(i: usize) -> f32 { if i == 1 { Z_SJO[0] } else { Z } }
+/// sakerna står på gräset precis bakom vägen. Sjön i återblicken ligger lite längre in
+const Z: f32 = -0.45; const Z_SJO: f32 = -0.62;
+fn ord_z(i: usize) -> f32 { if i == 1 { Z_SJO } else { Z } }
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
 const ORD_X: [f64; 7] = [1230., 1230., 1230., 1150., 1130., 1130., 1130.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 780.;
 /// riggarnas höjd (m, hela 1000-riggen): koalan, näbbdjuret, kängurun. Bussen är 0,22 m hög
-const HOJD: [f64; 3] = [0.26, 0.34, 0.30];
+const HOJD: [f64; 3] = [0.24, 0.23, 0.30];
 /// vilket ord djuret hör till
 const DJUR_ORD: [usize; 3] = [0, 2, 3];
 /// så högt på stammen sitter koalan (m)
 const KOALA_UPP: f64 = 0.10;
 const KIOSK_M: f64 = 0.42; const BUSKE_M: f64 = 0.16; const HAL_M: f64 = 0.20;
-/// den lilla sjöns halva bredd (m)
-const SJO_B: f64 = 0.27;
-/// den rosa sjön när bussen är framme: x från bussen (m) och djupen
-const SJO_FRAMME: ([f64; 2], [f32; 2]) = ([-0.38, 2.3], [-0.66, -2.4]);
+/// återblickens sjö är introts bild, liggande i gräset: bredden (m). Bilden är sedd lite uppifrån, så den hålls så liten att bortre stranden hamnar under horisonten
+const SJO_B: f64 = 0.62;
+/// den rosa sjön när bussen är framme: sjöns vänstra ände når hit (x från bussen, m), och vattnet går från saltstranden bakom vägen bort till andra stranden (djupen).
+/// Från bussens låga kamera blir en sjö med två stränder nära varandra bara ett smalt band, så vattnet fyller hela vägen bort, som vattnet i slut_stockholm.rs
+const SJO_FRAMME: (f64, [f32; 2]) = (-2.2, [-0.62, -9.0]);
+/// änden är en halv oval på marken: så långt in (m) börjar de raka stränderna. En rak kant i djupled blir en spetsig kil i bild
+const SJO_RUND: f64 = 1.6;
 /// hejdå-bilden: x från bussen (m): koalan, näbbdjuret, kängurun
 const VID: [f64; 3] = [-0.62, 0.55, 1.02];
 /// vägen som bussen kör på börjar här (z)
@@ -133,17 +136,18 @@ impl SlutAustralien {
         let gh = 0.2 * m; let gren = ctx.get_image(GREN.0).map(|im| fframes::svgr!(<image href={im.href()} transform={format!("translate({:.1} {:.1}) rotate({:.2}) scale(-1 1)", x + 0.4 * w, mark - 0.62 * m, -0.8 * (TAU * t / 4.6).sin())} x={-gh * GREN.1} y="0" width={gh * GREN.1} height={gh} preserveAspectRatio="none" />));
         fframes::svgr!(<g>{skugga(x, mark, 0.9 * w, 1.)}{docka("", 0..2)}{stam}{gren}{docka("f", 2..7)}</g>)
     }
-    /// den rosa sjön på marken mellan x0 och x1 (m) och mellan djupen z: formen (till gulkritan) och dess ruta i bild
-    fn sjo_form(&self, k: Vec3, [x0, x1]: [f64; 2], [z0, z1]: [f32; 2]) -> (String, [f64; 4]) {
-        let (a, b, c, d) = (self.plats(k, x0, z0), self.plats(k, x1, z0), self.plats(k, x1, z1), self.plats(k, x0, z1)); let r = 0.9 * (a.1 - d.1);
-        (format!("M{:.1} {:.1} L{:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {:.1} {:.1} L{:.1} {:.1} C{:.1} {:.1} {:.1} {:.1} {:.1} {:.1} Z", a.0 + r, a.1, b.0 - r, b.1, b.0 + 0.6 * r, b.1, c.0 + 0.6 * r, c.1, c.0 - 0.5 * r, c.1, d.0 + 0.5 * r, d.1, d.0 - 0.6 * r, d.1, a.0 - 0.6 * r, a.1, a.0 + r, a.1),
-            [a.0.min(d.0) - r, d.1, b.0.max(c.0) - a.0.min(d.0) + 2. * r, a.1 - d.1])
-    }
-    /// sjön: saltkanten runt om och det rosa vattnet med sina ljusa streck, som driver sakta
-    fn sjon<'a>(&self, id: &str, t: f64, k: Vec3, x: [f64; 2], z: [f32; 2], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let (d, [rx, ry, rw, rh]) = self.sjo_form(k, x, z); if rx > 1960. || rx + rw < -40. { return Svgr::empty(); } let salt = 0.3 * rh; let w = 1.25 * rh * SJO_REMSA.1; let x0 = rx - 0.4 * w + 0.05 * w * (TAU * t / 9.).sin();
-        let streck: Vec<Svgr<'a>> = ctx.get_image(SJO_REMSA.0).map(|im| (0..6).filter_map(|j| { let a = x0 + w * j as f64; if a > rx + rw || a > 1960. || a + w < -40. { return None; } Some(fframes::svgr!(<image href={im.href()} x={a} y={ry} width={w + 1.5} height={rh} preserveAspectRatio="none" />)) }).collect()).unwrap_or_default();
-        fframes::svgr!(<g><clipPath id={id.to_string()}><path d={d.clone()} /></clipPath><path d={d.clone()} fill="#FBF3E1" stroke="#FBF3E1" stroke-width={salt} stroke-linejoin="round" /><path d={d} fill="#F08E96" /><g clip-path={format!("url(#{id})")}>{streck}</g></g>)
+    /// den rosa sjön vid målet: saltkanten, det rosa vattnet med sina ljusa streck som driver sakta, och disiga träd på andra stranden
+    fn sjon<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let xb = buss_x(SLUT); let (x0, [z0, z1]) = SJO_FRAMME; let (zm, hz) = ((z0 + z1) as f64 / 2., (z0 - z1) as f64 / 2.);
+        // v = 0 är stranden närmast, v = π den bortre
+        let rand: Vec<[f64; 2]> = (0..=24).map(|i| { let v = PI * i as f64 / 24.; let p = self.plats(k, xb + x0 + SJO_RUND * (1. - v.sin()), (zm + hz * v.cos()) as f32); [p.0, p.1] }).collect();
+        let (a, d) = (rand[0], rand[24]); let r = a[1] - d[1]; let vx = rand.iter().map(|p| p[0]).fold(f64::MAX, f64::min); if vx > 1960. { return Svgr::empty(); }
+        let hx = a[0].max(d[0]).max(2090.) + 10.;
+        let form = format!("M{hx:.1} {:.1} L{} L{hx:.1} {:.1} Z", a[1], rand.iter().map(|p| format!("{:.1} {:.1}", p[0], p[1])).collect::<Vec<_>>().join(" L"), d[1]);
+        let w = r * SJO_REMSA.1; let v0 = vx - 0.3 * w + 0.02 * w * (TAU * t / 9.).sin();
+        let streck: Vec<Svgr<'a>> = ctx.get_image(SJO_REMSA.0).map(|im| (0..12).filter_map(|j| { let x = v0 + w * j as f64; if x > 1960. || x + w < -40. { return None; } Some(fframes::svgr!(<image href={im.href()} x={x} y={d[1]} width={w + 1.5} height={r} preserveAspectRatio="none" />)) }).collect()).unwrap_or_default();
+        let trad: Vec<Svgr<'a>> = [(-1.6, EUKALYPTUS_2, 1.5), (0.3, EUKALYPTUS_1, 1.9), (2.0, EUKALYPTUS_2, 1.6), (3.9, EUKALYPTUS_1, 1.8), (5.6, EUKALYPTUS_2, 1.5), (7.4, EUKALYPTUS_1, 1.9), (9.3, EUKALYPTUS_2, 1.6)].iter().map(|&(dx, b, h)| self.sak(t, k, b, xb + dx, z1 - 0.4, h, false, ctx)).collect();
+        fframes::svgr!(<g><g filter="url(#au-dis)">{trad}</g><clipPath id="au-sjon"><path d={form.clone()} /></clipPath><path d={form.clone()} fill="#FBF3E1" stroke="#FBF3E1" stroke-width={0.14 * r} stroke-linejoin="round" /><path d={form} fill="#F08E96" /><g clip-path="url(#au-sjon)">{streck}</g></g>)
     }
     /// kiosken med kafékvinnan, ställd så att kakfatet på disken hamnar på ordets plats
     fn matkiosken<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[4] + (0.5 - PA_DISKEN[0]) * KIOSK_M * KIOSK.1, Z); kiosken("au-slutkiosk", t, ORD[4] - 1.5, sx, sy, KIOSK_M * m, false, ctx) }
@@ -151,21 +155,16 @@ impl SlutAustralien {
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, dz: f32, h: f64| self.sak(t, k, b, self.x[i] + dx, Z + dz, h, false, ctx);
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
-        // den lilla sjön längre in, med gulkritan runt på sitt ord
-        let sx = [self.x[1] - SJO_B, self.x[1] + SJO_B]; let (d, [rx, ry, rw, rh]) = self.sjo_form(k, sx, Z_SJO); let [g, r] = gul(1, t, 1.);
-        let sjo = if rx > 1960. || rx + rw < -40. { Svgr::empty() } else { fframes::svgr!(<g>{if g > 0. && t < T_TUT { gulkrita::kontur("au-ord1", vec![fframes::svgr!(<path d={d} fill="#F08E96" stroke="#FBF3E1" stroke-width={0.3 * rh} stroke-linejoin="round" />).into()], g, r, [rx + rw / 2., ry + rh / 2.], [rx - 40., ry - 50., rw + 80., rh + 100.]) } else { Svgr::empty() }}{self.sjon("au-lillsjo", t, k, sx, Z_SJO, ctx)}</g>) };
-        fframes::svgr!(<g>{runt(EUKALYPTUS_1, 0, -0.52, -0.22, 0.70)}{runt(EUKALYPTUS_2, 1, 0.42, -1.2, 0.74)}{sjo}{runt(BUSKE, 1, -0.30, -0.12, 0.07)}
+        fframes::svgr!(<g>{runt(EUKALYPTUS_1, 0, -0.52, -0.22, 0.70)}{runt(EUKALYPTUS_2, 1, 0.62, -1.2, 0.74)}{self.sak_ord(1, t, k, SJO_B / SJO_HEL_LITEN.1, SJO_HEL_LITEN.1, 0., 0., |hp| bild(SJO_HEL_LITEN, hp))}
             {self.djuret(0, t, k, self.x[0], Z, ctx)}{runt(GRAS_REMSA, 0, 0.02, 0.03, 0.035)}
             {runt(EUKALYPTUS_2, 2, 0.31, -0.24, 0.62)}{self.djuret(1, t, k, self.x[2], Z, ctx)}{self.djuret(2, t, k, self.x[3], Z, ctx)}
             {self.matkiosken(t, k, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KIOSK_M, KAKA_HOG.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| bild(KAKA_HOG, hp))}
-            {runt(EUKALYPTUS_1, 5, 0.34, -0.22, 0.70)}{self.sak_ord(5, t, k, BUSKE_M, BLOMSTERBUSKE.1, 0.42, 0., |hp| bild(BLOMSTERBUSKE, hp))}
+            {self.sak_ord(5, t, k, BUSKE_M, BLOMSTERBUSKE.1, 0.42, 0., |hp| bild(BLOMSTERBUSKE, hp))}
             {self.sak_ord(6, t, k, HAL_M, HAL_LITEN.1, 0.5, 0., |hp| bild(HAL_LITEN, hp))}{runt(GRAS_REMSA, 6, 0.0, 0.03, 0.035)}</g>)
     }
-    /// framme: den rosa sjön med träd på andra sidan, och i hejdå-bilden koalan i sitt träd, näbbdjuret vid stranden och kängurun
+    /// framme: den rosa sjön, och i hejdå-bilden koalan i sitt träd, näbbdjuret vid stranden och kängurun
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let xb = buss_x(SLUT); let (x, z) = SJO_FRAMME; let x = [xb + x[0], xb + x[1]];
-        let trad: Vec<Svgr<'a>> = [(0.25, EUKALYPTUS_1, 0.80), (1.05, EUKALYPTUS_2, 0.72), (1.75, EUKALYPTUS_1, 0.84)].iter().map(|&(dx, b, h)| self.sak(t, k, b, xb + dx, z[1] - 0.25, h, false, ctx)).collect();
-        let bort = fframes::svgr!(<g><g filter="url(#au-dis)">{trad}</g>{self.sjon("au-storsjo", t, k, x, z, ctx)}</g>);
+        let xb = buss_x(SLUT); let bort = self.sjon(t, k, ctx);
         if !(K_HEL..K_NALLE).contains(&t) { return bort; }
         fframes::svgr!(<g>{bort}{self.djuret(0, t, k, xb + VID[0], Z, ctx)}{self.djuret(1, t, k, xb + VID[1], Z - 0.08, ctx)}{self.djuret(2, t, k, xb + VID[2], Z + 0.05, ctx)}</g>)
     }
