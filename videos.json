@@ -27483,5 +27483,13 @@
    }
   ],
   "approved": 1798645059819
+ },
+ "ABC-ä4": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC--4-1231-0222.mp4",
+  "duration": 279.5,
+  "rendered": "2026-12-31 02:23 (utkast utan röst, replikerna som textremsa)",
+  "file": "produktion/youtube/alfabet/abc-vaska/ae/film/abc-vaska-ae-snabb.mp4",
+  "status": "granska",
+  "name": "ABC väska Ä"
  }
 }
