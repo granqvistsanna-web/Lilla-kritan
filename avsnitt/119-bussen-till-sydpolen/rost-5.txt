@@ -3,10 +3,10 @@
 52-sjoelefanten  [warm] Sjöelefanten.
 53-spackhuggaren  [warm] Späckhuggaren.
 54-pingvinerna  [warm] Pingvinerna.
-55-istappen  [warm] Istappen.
-56-isgrottan  [warm] Isgrottan.
-57-och-vagen  [happy] Och vågen.
-58-framme-vid-isgrottan  [happy] Nu är bussen framme, vid den blå isgrottan!
+55-huset-pa-ben  [warm] Huset på ben.
+56-den-roda-baten  [warm] Den röda båten.
+57-och-stolpen  [happy] Och stolpen.
+58-framme-vid-stolpen  [happy] Nu är bussen framme, vid stolpen på Sydpolen!
 59-tack-bussen  [cheerful] Tack, bussen!
 60-fin-resa  [warm] Åh, vilken fin resa!
 61-da-sager-vi-hej-da  [warm] Då säger vi hej då.

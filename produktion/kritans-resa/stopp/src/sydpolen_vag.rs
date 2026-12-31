@@ -5,7 +5,7 @@ use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_utsidan::{Lager, VagenIn};
 
 /// fikapausens längd (s) och bussens sträcka i den (fönstrets px): fikan kontrollerar att de stämmer
-pub const FIKA: [f64; 2] = [85.33333333333333, 801.5000037037036];
+pub const FIKA: [f64; 2] = [85.83333333333333, 801.5000037037036];
 
 pub fn stoppen() -> [StoppFilm; 4] {
     let a = StoppFilm::new(ALBATROSSEN, None);
@@ -42,7 +42,7 @@ pub struct VagenInSydpolen(VagenIn);
 /// isen närmast i helbilden utifrån: x, fot, höjd. Den glider undan när kameran går in mot fönstret
 fn gatan_ute<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
     let v = mjuk((t - 11.45) / 1.5); let g = if bx != 0. { gata(t, bx, ctx) } else { fframes::svgr!(<g transform={format!("translate({BX_UTE} 0)")}>{gata(t, BX_UTE, ctx)}</g>) };
-    let nara: Vec<Svgr<'a>> = if v >= 1. { vec![] } else { [(BLOCK_2, 300., 640., 150.), (GROTTA, 1330., 634., 170.)].iter().map(|&(b, x, y, h)| liv_sak(t, b, [x + if x < 800. { -1500. } else { 1500. } * v, y, h], ctx)).collect() };
+    let nara: Vec<Svgr<'a>> = if v >= 1. { vec![] } else { [(BLOCK_2, 300., 640., 150.), (HUS, 1330., 634., 150.)].iter().map(|&(b, x, y, h)| liv_sak(t, b, [x + if x < 800. { -1500. } else { 1500. } * v, y, h], ctx)).collect() };
     fframes::svgr!(<g>{g}{nara}</g>)
 }
 /// provets klocka när vägen in slutar (utsidan: SLUT + PROV_T), som i kapstaden_vag.rs

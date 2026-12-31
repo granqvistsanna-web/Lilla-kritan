@@ -4,21 +4,24 @@ Det fasta (planeten, bussen, fönstret, kritan, rullgardinen, muggen, nallen, pr
 
 | # | Typ | Vad | Finns? | Klar |
 |---|---|---|---|---|
-| 1 | Intro | platsen *Sydpolen* (en ny `Plats`), ikonen isgrottan med tunn vit kant och skugga som isberget | ny, samma bild som nr 6. Punkten på kartan och iskanten: se **Öppet** i [`manus.md`](manus.md). ✅ gjort 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `film/del-intro.mp4`, bilderna ur `intro/bygg.py`, punkt [0.56, 0.905] | ☑ |
+| 1 | Intro | platsen *Sydpolen* (en ny `Plats`), ikonen isgrottan med tunn vit kant och skugga som isberget | ny, samma bild som nr 6. Punkten på kartan och iskanten: se **Öppet** i [`manus.md`](manus.md). ✅ gjort 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `film/del-intro.mp4`, bilderna ur `intro/bygg.py`, punkt [0.56, 0.905] **30/12:** ikonen är nu stolpen (nr 21), `intro/bygg.py` gör `sydpolsstolpe.png`. | ☑ |
 | 2 | Bakgrund | blekt rosa himmel, låga blå isåsar, blåvit mark. Mjuka moln | ny, 16:9, `isen.jpg` som referens för kompositionen | ☑ |
 | 3 | Lager | isblocken, den höga och den låga drivan, snöhögen | `isen-block-1`, `isen-block-2`, `isen-driva-hog`, `isen-driva-lag` och `isen-hog` finns, men är turkosa. Färgas om till klarblått i kod, i egna kopior (`syd-…`) | ☑ |
 | 4 | Lager | mörkblått hav med låga, runda vågor | `isen-hav` är en smal turkos remsa. Ny | ☑ |
 | 5 | Lager | den lugna viken med låg iskant, i två lager: vattnet bakom, iskanten framför | ny. Pingvinerna kommer upp mellan lagren | ☑ |
-| 6 | Lager | **isgrottan**: en rund blå kulle med stor, rundad öppning, klarblå inuti | ny. Används i introt, landskapet, fikapausen och slutet | ☑ |
+| 6 | Lager | **isgrottan**: en rund blå kulle med stor, rundad öppning, klarblå inuti | ny. Används i introt, landskapet, fikapausen och slutet **30/12: borta ur filmen** (såg ut som en igloo, Sanna: *"heter det inte igloo"*). Ersatt av nr 19–21. | ☑ |
 | 7 | Lager | istappar under ett isblocks kant | ny, samma bild som nr 13 | ☑ |
 | 8 | Djur | **albatrossen** i profil, med infälld vinge och två utfällda | ny docka, prompt nedan | ☑ |
 | 9 | Djur | **sjöelefanten** i profil, på magen | ny docka, prompt nedan. Riggas som sälen (`assets/rekvisita/sal-gra/bygg.py`), som också saknar ben | ☑ |
 | 10 | Djur | **späckhuggaren**, upprätt i vattnet | ny docka i ett stycke 2026-12-30, prompt i [`rekvisita/spackhuggare.md`](../../rekvisita/spackhuggare.md) | ☑ |
 | 11 | Djur | **pingvinen** i tre storlekar | bilden finns, men behöver bli docka, prompt nedan | ☑ |
 | 12 | Liten kopia | djuren i återblicken och på gruppbilden (`…liten`) | görs ur dockorna | ☐ |
-| 13 | Fikapausen | istappen som hänger från en snökant, med två små bredvid | ny, och kontur med `verktyg/kontur.py`. Droppen ritas i kod. ✅ gjord 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/`, [`fika-prov.jpg`](fika-prov.jpg) | ☑ |
-| 14 | Fikapausen | isgrottan | samma bild som nr 6, och kontur. ✅ gjord 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/` | ☑ |
-| 15 | Fikapausen | vågen | `vag.png` finns i `nalle-flow/intro/media/`. Behöver kontur. **Samma våg är ikon för havet** (120), så prova den bredvid och gör en egen om de blir för lika. ✅ 25/12: egen våg ur Flow (0 krediter, `lager/syd-vag.png`), inte havets ikon. godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/` | ☑ |
+| 13 | Fikapausen | istappen som hänger från en snökant, med två små bredvid | ny, och kontur med `verktyg/kontur.py`. Droppen ritas i kod. ✅ gjord 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/`, [`fika-prov.jpg`](fika-prov.jpg) **30/12: ersatt av nr 19.** | ☑ |
+| 14 | Fikapausen | isgrottan | samma bild som nr 6, och kontur. ✅ gjord 25/12, godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/` **30/12: ersatt av nr 20.** | ☑ |
+| 15 | Fikapausen | vågen | `vag.png` finns i `nalle-flow/intro/media/`. Behöver kontur. **Samma våg är ikon för havet** (120), så prova den bredvid och gör en egen om de blir för lika. ✅ 25/12: egen våg ur Flow (0 krediter, `lager/syd-vag.png`), inte havets ikon. godkänt av Sanna 25/12 (*"Godkänn båda"*): `fika/` **30/12: ersatt av nr 21.** | ☑ |
+| 19 | Fikapausen, lager | **huset på ben**: orange hus med snö på taket, fyra gula fönster och fyra höga mörka ben | ny 30/12, Flow (0 krediter): `original/lager-flow/sak-hus.jpeg` → `lager/syd-hus.png`. Står också långt bort i landskapet och i återblicken (`syd-hus-mark.png`, med skugga och snö vid fötterna) | ☑ |
+| 20 | Fikapausen, lager | **den röda båten**: liten rund isbrytare åt vänster, rött skrov med vit rand, vit hytt med tre runda fönster, gul skorsten | ny 30/12, Flow: `sak-bat.jpeg` → `lager/syd-bat.png`. Vattnet och isflaket i fikapausen ritas i kod. I återblicken ligger den i en vik | ☑ |
+| 21 | Fikapausen, lager, intro | **stolpen**: röd- och vitrandig stolpe med stor blank silverkula i en liten snöhög | ny 30/12, Flow: `sak-stolpe.jpeg` → `lager/syd-stolpe.png`. Ikon i introt, och platsen där bussen stannar i slutet (`syd-stolpe-mark.png`) | ☑ |
 | 16 | Nallen | breder ut armarna, sträcker på sig, fnissar, vinkar | `gungar` i lugn fart, `stracker`, `fnissar`, `arm`. Inget nytt Flow-klipp | ☑ |
 | 17 | Nallen | brummar tillbaka, huttrar, tittar ner i vattnet | `andas`, och hakan, munnen (ett litet O) och blicken i kod | ☐ |
 | 18 | Kod | vingarna som fälls ut, nosen som dinglar, fenan som sjunker, bubblorna, pingvinernas båge och landning, droppen, ljuset i grottan | i `produktion/kritans-resa/stopp/` och `nalle-flow/fika/` | ☐ |
@@ -165,4 +168,32 @@ Istapparna (rad 7 och 13):
 
 ```prompt
 Two separate objects. Left: a wide, low overhanging edge of soft snow with five chubby icicles hanging from it in different lengths, clear light blue with rounded tips, never sharp. Right: a short snow edge with one large, plump icicle in the middle and one small icicle on each side, all with rounded tips.
+```
+
+## Fikapausens nya saker (2026-12-30)
+
+Gjorda efter Sannas val *"Stolpen, huset, båten"*. Google Flow, `model: "Nano Banana 2.1"`, 4:3, två varianter var (variant 2 vald av alla tre), 0 krediter. Referensbilder: `produktion/kritans-resa/utsidan/media/akacia-1.png` (stilen) och `lager/syd.jpg` (snöns och isens färger). Klippta ur den gröna bakgrunden med `python3 produktion/kritans-resa/stopp/klipp-isen.py`. Marken (skugga och snö vid foten) läggs på av `lager/mark.py`, teckningarna byggs av `fika/bygg.py` med detaljstrecken ur `fika/detaljer.py`.
+
+Gemensam början i alla tre:
+
+```prompt
+Same drawing style as image 1 and same snow and ice colors as image 2: soft wax crayon texture with subtle grain, large smooth rounded shapes, two or three flat tones per shape, NO outline, no white sticker rim, very few details, no animals, no people, no text, no flags. Seen straight from the side. Flat plain bright green background, the object completely inside the picture with air all around it.
+```
+
+Stolpen (rad 21):
+
+```prompt
+One single object: a friendly marker pole standing in a small, low, soft mound of white snow. The pole is short and thick, with wide red and white stripes winding around it like a candy cane. On top of the pole sits one big, perfectly round, shiny silver ball, about three times as wide as the pole, with one soft pale blue reflection across it and one small white highlight. The pole is about three ball-heights tall. A simple silhouette that is easy to draw in one stroke.
+```
+
+Huset på ben (rad 19):
+
+```prompt
+One single object: a small, friendly polar research house standing on four tall, straight, thick legs high above the ground. The house is a long, low box with softly rounded corners in warm orange, with a slightly darker orange band along its lower edge, a thick layer of white snow on its flat roof, and four small windows with rounded corners in a row, glowing soft pale yellow. The four legs are dark blue-grey, as tall as the house itself, evenly spaced, and each leg ends in a small flat foot. Under the house there is clear empty space, so the green background shows through between the legs. No stairs, no ladder, no antennas, no door. A simple silhouette that is easy to draw in one stroke.
+```
+
+Den röda båten (rad 20):
+
+```prompt
+One single object: a small, chubby, friendly icebreaker boat sailing to the left. The hull is bright red with a rounded bow that slopes forward, and one white stripe along its top edge. On the deck stands a white cabin with three small round blue windows, and behind the cabin one short, wide, yellow funnel. The bottom of the hull is cut perfectly straight and flat at the waterline, with nothing below it: no water, no waves, no ice. A simple silhouette that is easy to draw in one stroke.
 ```

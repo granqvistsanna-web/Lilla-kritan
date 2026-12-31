@@ -1,13 +1,85 @@
-rendering 1293 frames
-frames 130/1293 (10%) 3.6s
-frames 259/1293 (20%) 5.1s
-frames 388/1293 (30%) 6.7s
-frames 518/1293 (40%) 7.9s
-frames 647/1293 (50%) 9.2s
-frames 776/1293 (60%) 10.8s
-frames 906/1293 (70%) 13.1s
-frames 1035/1293 (80%) 15.1s
-frames 1164/1293 (90%) 17.0s
-frames 1293/1293 (100%) 18.6s
-wrote film/sydpolen-slut-sydpolen-snabb.mp4 in 19.8s
-film/sydpolen-slut-sydpolen-snabb.mp4 frames 0..1293 (0.00s..43.10s) 960x540 in 19.8s
+rendering 1230 frames
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float2 vTransformedCoords_3_S0 [[user(locn1)]];
+  10	};
+  11	struct Outputs {
+  12	    half4 sk_FragColor [[color(0)]];
+  13	};
+  14	struct uniformBuffer {
+  15	float4 sk_RTAdjust;
+  16	float3x3 umatrix_S1_c0;
+  17	array<half3, 4> uedgeArray_S2_c0_c0;
+  18	float3x3 umatrix_S2_c0_c1;
+  19	half2 ucoverageInvert_S2_c0;
+  20	char pad0[12];
+  21	float3x3 umatrix_S2_c1;
+  22	half2 ucoverageInvert_S2;
+  23	float2 u_skRTFlip;
+  24	};
+  25	struct Globals {
+  26	    sampler2D uTextureSampler_0_S1;
+  27	    sampler2D uTextureSampler_0_S2;
+  28	    sampler2D uTextureSampler_1_S2;
+  29	    constant uniformBuffer* _anonInterface0;
+  30	};
+  31	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  32	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  33	}
+  34	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(0)]], sampler uTextureSampler_0_S1_Smplr [[sampler(0)]], texture2d<half> uTextureSampler_0_S2_Tex [[texture(1)]], sampler uTextureSampler_0_S2_Smplr [[sampler(1)]], texture2d<half> uTextureSampler_1_S2_Tex [[texture(2)]], sampler uTextureSampler_1_S2_Smplr [[sampler(2)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  35	Globals _globals{{uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, {uTextureSampler_0_S2_Tex, uTextureSampler_0_S2_Smplr}, {uTextureSampler_1_S2_Tex, uTextureSampler_1_S2_Smplr}, &_anonInterface0};
+  36	(void)_globals;
+  37	Outputs _out;
+  38	(void)_out;
+  39	half4 outputColor_S0 = _in.vcolor_S0;
+  40	half4 _5_input = outputColor_S0;
+  41	_5_input = sample(_globals.uTextureSampler_0_S1, _in.vTransformedCoords_3_S0);
+  42	half4 output_S1 = _5_input;
+  43	half _7_coverage = 0.0h;
+  44	{
+  45	_7_coverage = sample(_globals.uTextureSampler_1_S2, float3x2_from_float3x3(_globals._anonInterface0->umatrix_S2_c1) * float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0)).x;
+  46	}
+  47	_7_coverage = _7_coverage * _globals._anonInterface0->ucoverageInvert_S2.x + _globals._anonInterface0->ucoverageInvert_S2.y;
+  48	half _8_coverage = 0.0h;
+  49	{
+  50	_8_coverage = sample(_globals.uTextureSampler_0_S2, float3x2_from_float3x3(_globals._anonInterface0->umatrix_S2_c0_c1) * float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0)).x;
+  51	}
+  52	_8_coverage = _8_coverage * _globals._anonInterface0->ucoverageInvert_S2_c0.x + _globals._anonInterface0->ucoverageInvert_S2_c0.y;
+  53	float _9_alpha = 1.0;
+  54	float _10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2_c0_c0[0]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  55	_9_alpha *= saturate(_10_edge);
+  56	_10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2_c0_c0[1]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  57	_9_alpha *= saturate(_10_edge);
+  58	_10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2_c0_c0[2]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  59	_9_alpha *= saturate(_10_edge);
+  60	_10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2_c0_c0[3]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  61	_9_alpha *= saturate(_10_edge);
+  62	half4 output_S2 = (half4(half(_9_alpha)) * _8_coverage) * _7_coverage;
+  63	{
+  64	_out.sk_FragColor = output_S1 * output_S2;
+  65	}
+  66	return _out;
+  67	}
+  68	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 123/1230 (10%) 6.2s
+frames 246/1230 (20%) 7.4s
+frames 369/1230 (30%) 9.3s
+frames 492/1230 (40%) 10.6s
+frames 615/1230 (50%) 12.3s
+frames 738/1230 (60%) 14.9s
+frames 861/1230 (70%) 16.0s
+frames 984/1230 (80%) 17.7s
+frames 1107/1230 (90%) 19.5s
+frames 1230/1230 (100%) 21.8s
+wrote film/sydpolen-slut-sydpolen-snabb.mp4 in 24.9s
+film/sydpolen-slut-sydpolen-snabb.mp4 frames 0..1230 (0.00s..41.00s) 960x540 in 24.9s

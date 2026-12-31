@@ -111,12 +111,31 @@ const YTAN: f64 = 683.;
 const LAGEN: [[f64; 2]; 4] = [[0., 104.], [36., 62.], [62., 4.], [40., 470.]];
 /// havet: vänstra och högra stranden där bussen står
 const HAVET: [f64; 2] = [-420., 1790.];
+/// iskanten närmast oss i havsbilden (fönstret visar ner till ca 834)
+const NARA: f64 = 803.;
 // ---- 4: pingvinerna ----
 /// x, fot, skala av den största
 pub const TRE: [[f64; 3]; 3] = [[820., 757., 1.], [1069., 755., 0.91], [1273., 752., 0.62]];
 /// bubblornas plats, och iskantens överkant och fot
 const BUBBLOR: [f64; 2] = [1086., 676.]; const KANTEN: [f64; 2] = [701., 879.];
 fn uppe(i: usize) -> f64 { 266. * TRE[i][2] }
+
+/// ringar på vattnet runt (x, y), ritade som kritstreck: en ljus kam med en mörk dal utanför, i brutna bågar som vidgas och tonar bort.
+/// Halvan bakom djuret (fram = false) ritas före djuret, med det ljusa, rörda vattnet innanför, och halvan framför ritas efter (Sanna 30/12: "polish water circles").
+/// b: ringens halva bredd, fas: s sedan ringarna började
+pub fn ringar<'a>(id: &str, fas: f64, x: f64, y: f64, b: f64, op: f64, fram: bool) -> Svgr<'a> {
+    if op <= 0.01 || b < 4. { return Svgr::empty(); }
+    let r: Vec<Svgr<'a>> = (0..3).map(|k| { let w = (fas / 2.8 + k as f64 / 3.).rem_euclid(1.); let (rx, ry) = (b * (0.66 + 0.5 * w), 0.15 * b * (0.66 + 0.5 * w)); let o = op * (PI * w).sin().powf(0.8);
+        let c = PI * (3. * (rx + ry) - ((3. * rx + ry) * (rx + 3. * ry)).sqrt()); let tj = (b / 150.).clamp(0.45, 1.2);
+        let streck = format!("{:.1} {:.1} {:.1} {:.1} {:.1} {:.1}", 0.34 * c, 0.05 * c, 0.2 * c, 0.07 * c, 0.24 * c, 0.1 * c);
+        fframes::svgr!(<g fill="none" stroke-linecap="round" stroke-dasharray={streck} stroke-dashoffset={c * (0.13 + 0.31 * k as f64)}>
+            <ellipse cx={x} cy={y + 3. * tj} rx={rx + 3. * tj} ry={ry + 2.5 * tj} stroke="#16376A" stroke-width={tj * 6. * (1. - 0.5 * w)} opacity={0.4 * o} />
+            <ellipse cx={x} cy={y} rx={rx} ry={ry} stroke="#CFE9FA" stroke-width={tj * (6.5 * (1. - 0.55 * w) + 1.5)} opacity={0.85 * o} /></g>).into() }).collect();
+    let rort = if fram { Svgr::empty() } else { fframes::svgr!(<g><radialGradient id={format!("{id}-g")}><stop offset="0.25" stop-color="#5C96D4" stop-opacity="0.55" /><stop offset="1" stop-color="#5C96D4" stop-opacity="0" /></radialGradient>
+        <ellipse cx={x} cy={y + 2.} rx={0.95 * b} ry={0.17 * b} fill={format!("url(#{id}-g)")} opacity={op.min(1.)} /></g>) };
+    let y0 = if fram { y } else { y - 600. };
+    fframes::svgr!(<g>{rort}<clipPath id={id.to_string()}><rect x={x - 3. * b} y={y0} width={6. * b} height="600" /></clipPath><g clip-path={format!("url(#{id})")}>{r}</g></g>)
+}
 
 /// det som glider förbi före och efter stoppet: x från djurets plats, fot, höjd
 type Vagsak = (Bild, f64, f64, f64);
@@ -243,17 +262,17 @@ impl StoppFilm {
                 let v = mjuk((t - tt.kliv[0]) / 1.5); let kvar = 1. - mjuk((v - 0.72) / 0.28); let driva = if kvar <= 0. { Svgr::empty() } else { fframes::svgr!(<g transform={format!("translate({:.1} 806) scale({:.4} {:.4})", x0 + 215. + 130. * v, 1. + 0.12 * v, 1. - 0.7 * v)} opacity={kvar}>{bild(DRIVA_HOG, 0., 0., 570., false, ctx)}</g>) };
                 let sno: Vec<Svgr<'a>> = (0..14).map(|j| { let q = |n: f64| sl(j as f64 + 31. * n); let w = (t - tt.kliv[0] - 0.15 - 0.9 * q(1.)) / 0.9; if !(0. ..1.).contains(&w) { return Svgr::empty(); }
                     fframes::svgr!(<circle cx={x0 - 60. + 520. * q(2.) + 40. * w} cy={800. - (110. + 190. * q(3.)) * (1. - w) - 90. * w * (1. - w)} r={8. + 10. * q(4.)} fill="#FFFFFF" stroke="#CFE4F1" stroke-width="2.5" opacity={0.95 * (1. - mjuk((w - 0.7) / 0.3))} />).into() }).collect();
-                fframes::svgr!(<g>{bort(GROTTA, 1430., 612., 176.)}{if syns { fframes::svgr!(<g>{skugga(x + 20., S_FOT - 4., 300., 1.)}{docka("sjoelefant")}</g>) } else { Svgr::empty() }}{driva}<g opacity={1. - 0.999 * kvar}>{stall(t, DRIVA_LAG, x0 + 330., 822., 158., false, 0., ctx)}</g>{sno}</g>)
+                fframes::svgr!(<g>{bort(HUS, 1430., 612., 150.)}{if syns { fframes::svgr!(<g>{skugga(x + 20., S_FOT - 4., 300., 1.)}{docka("sjoelefant")}</g>) } else { Svgr::empty() }}{driva}<g opacity={1. - 0.999 * kvar}>{stall(t, DRIVA_LAG, x0 + 330., 822., 158., false, 0., ctx)}</g>{sno}</g>)
             }
             Spackhuggare => { let hav = self.sy_havet(t, u, ctx); if !syns { hav } else {
                 let vag = |dy: f64| (0..=50).map(|i| { let a = x - 750. + 30. * i as f64; format!("{}{a:.1} {:.1}", if i == 0 { "" } else { " L" }, YTAN + dy + 4.5 * (a / 62. + 1.7 * t).sin() + 2. * (a / 27. - 1.1 * t).sin()) }).collect::<String>(); let (h, v) = (x + 750., x - 750.); let d = self.sy_djup(&q);
                 let (yt, op) = ([x - 60., YTAN + 3.], (1. - mjuk((d - 170.) / 90.)).clamp(0., 1.)); let b = if tt.handl < t { 170. } else if t < tt.kliv[0] + 0.9 { 90. } else { 190. }; let bx = if t < tt.kliv[0] + 0.95 { x + 30. } else { yt[0] };
-                let ringar: Vec<Svgr<'a>> = (0..3).map(|k| { let w = (t / 2.6 + k as f64 / 3.).fract(); let r = b * (0.8 + 0.5 * w); fframes::svgr!(<ellipse cx={bx} cy={yt[1]} rx={r} ry={0.13 * r} fill="none" stroke="#BFE0F5" stroke-width="4" opacity={0.75 * op * (PI * w).sin()} />).into() }).collect();
+                let ring = |fram: bool| ringar(if fram { "sy-rf" } else { "sy-rb" }, t, bx, yt[1], 1.12 * b, op, fram);
                 // stänk när huvudet bryter ytan, när det reser sig, och när det sjunker
                 let stank: Vec<Svgr<'a>> = [(tt.kliv[0] + 1.55, 260., 16), (tt.handl + 0.35, 230., 12), (tt.nick + 1.7, 240., 12)].iter().enumerate().flat_map(|(n, &(a, b, m))| (0..m).filter_map(move |i| { let i = i as f64 + 50. * n as f64; let w = (t - a - 0.6 * sl(i + 2.)) / (0.55 + 0.3 * sl(i + 5.)); if !(0. ..1.).contains(&w) { return None; }
                     let k = 2. * sl(i + 9.) - 1.; Some(droppe(x - 70. + 0.5 * b * k + 30. * k * w, YTAN - (40. + 70. * sl(i + 7.)) * 4. * w * (1. - w), 6. + 6. * sl(i + 11.), 1.2, mjuk(w / 0.1) * (1. - mjuk((w - 0.8) / 0.2)))) })).collect();
                 fframes::svgr!(<g>{hav}<clipPath id="sy-ytan"><path d={format!("M{} L{h:.1} -900 L{v:.1} -900 Z", vag(0.))} /></clipPath><clipPath id="sy-skum"><path d={format!("M{} L{h:.1} {:.1} L{v:.1} {:.1} Z", vag(-4.), YTAN + 60., YTAN + 60.)} /></clipPath>
-                    <g clip-path="url(#sy-ytan)">{docka("orca")}<g clip-path="url(#sy-skum)" opacity="0.45"><g filter="url(#vitt)">{docka("orcaskum")}</g></g></g>{ringar}{stank}</g>) } }
+                    {ring(false)}<g clip-path="url(#sy-ytan)">{docka("orca")}<g clip-path="url(#sy-skum)" opacity="0.45"><g filter="url(#vitt)">{docka("orcaskum")}</g></g></g>{ring(true)}{stank}</g>) } }
             Pingvin => self.sy_viken(t, u, &l, ctx),
         };
         if djur == Spackhuggare { fframes::svgr!(<g>{scen}{vag}</g>) } else { fframes::svgr!(<g>{vag}{scen}</g>) }
@@ -267,7 +286,13 @@ impl StoppFilm {
         // stränderna svänger utåt mot oss
         let (vk, hk) = (format!("{v:.1} 566 C{:.1} 640 {:.1} 700 {:.1} 1000", v - 10., v - 150., v - 150.), format!("{h:.1} 566 C{:.1} 640 {:.1} 700 {:.1} 1000", h + 10., h + 150., h + 150.));
         let strand = |d: &str, dx: f64| fframes::svgr!(<g fill="none" stroke-linecap="round"><path d={format!("M{d}")} stroke="#8FC4E8" stroke-width="30" /><path d={format!("M{d}")} stroke="#F4FAFD" stroke-width="22" transform={format!("translate({dx} -5)")} /></g>);
-        fframes::svgr!(<g><clipPath id="sy-hav"><path d={format!("M{vk} L{:.1} 1000 C{:.1} 700 {:.1} 640 {h:.1} 566 L{h:.1} 300 L{v:.1} 300 Z", h + 150., h + 150., h + 10.)} /></clipPath><g clip-path="url(#sy-hav)">{vatten}{krus(t, 4000. - u, 640., 900., 1920., 0.8)}</g>{strand(&vk, -13.)}{strand(&hk, 13.)}</g>)
+        // isen närmast oss, som bussen står på: en vågig kant tvärs över, fast i landskapet (Sanna 30/12: "make water look more integrated")
+        let kant = (0..=48).map(|i| { let a = v - 150. + (h - v + 300.) * i as f64 / 48.; let w = a - u; format!("{}{a:.1} {:.1}", if i == 0 { "M" } else { " L" }, NARA + 5. * (w / 210.).sin() + 3. * (w / 83. + 1.).sin()) }).collect::<String>();
+        let grunt = |d: &str, b: f64, o: f64| fframes::svgr!(<path d={d.to_string()} fill="none" stroke="#63B4DD" stroke-width={b} stroke-linecap="round" opacity={o} />);
+        fframes::svgr!(<g><clipPath id="sy-hav"><path d={format!("M{vk} L{:.1} 1000 C{:.1} 700 {:.1} 640 {h:.1} 566 L{h:.1} 300 L{v:.1} 300 Z", h + 150., h + 150., h + 10.)} /></clipPath>
+            <g clip-path="url(#sy-hav)">{vatten}{grunt(&format!("M{vk}"), 120., 0.16)}{grunt(&format!("M{vk}"), 64., 0.22)}{grunt(&format!("M{hk}"), 120., 0.16)}{grunt(&format!("M{hk}"), 64., 0.22)}{krus(t, 4000. - u, 640., 900., 1920., 0.8)}
+                {grunt(&kant, 84., 0.2)}{grunt(&kant, 44., 0.3)}<path d={format!("{kant} L{:.1} 1000 L{:.1} 1000 Z", h + 150., v - 150.)} fill="#E6F0F5" /><path d={kant.clone()} fill="none" stroke="#F8FCFE" stroke-width="9" stroke-linecap="round" /></g>
+            {strand(&vk, -13.)}{strand(&hk, 13.)}</g>)
     }
     /// bubblor som buktar upp ur ytan och spricker. fodda: när, hur stora och hur långt åt sidan
     fn sy_bubblor<'a>(t: f64, x: f64, y: f64, k: f64, fodda: &[(f64, f64, f64)]) -> Svgr<'a> {
@@ -280,7 +305,8 @@ impl StoppFilm {
         let m = skutt(); let rs = self.rs(); if !(-2200. ..2600.).contains(&u) { return Svgr::empty(); } let [bx, by] = BUBBLOR; let ute = |i: usize| (TRE[i][0] + uppe(i) + u, by + 6.);
         // bubblorna: först några, sedan fler, sedan tyst. En enda före den minsta
         let mut fodda: Vec<(f64, f64, f64)> = (0..16).map(|i| { let i = i as f64; (m.bub + 0.34 * i * (1. - 0.012 * i), 9. + 11. * sl(i + 3.), 74. * (sl(i + 9.) - 0.5)) }).filter(|b| b.0 < m.tyst - 0.85).collect(); fodda.push((m.tyst - 0.95, 17., 4.));
-        let ringar: Vec<Svgr<'a>> = [(bx + u, m.bub, m.tyst, 1.), (ute(2).0, m.sist, m.sist + 0.9, 0.5), (ute(0).0, m.hopp[0], m.hopp[0] + 1.6, 1.3), (ute(1).0, m.hopp[1], m.hopp[1] + 1.6, 1.2), (ute(2).0, m.hopp[2] - 1.2, m.hopp[2] + 1.6, 0.8)].iter().flat_map(|&(x, a, b, k)| (0..2).map(move |j| { let w = ((t - a) / 1.5 + 0.5 * j as f64).fract(); let r = k * (34. + 78. * w); fframes::svgr!(<ellipse cx={x} cy={by + 5.} rx={r} ry={0.2 * r} fill="none" stroke="#BFE0F5" stroke-width="3.5" opacity={0.85 * (PI * w).sin() * fonster(t, a, b + 0.3, 0.3)} />).into() })).collect();
+        let ring = |fram: bool| -> Vec<Svgr<'a>> { [(bx + u, m.bub, m.tyst, 1.), (ute(2).0, m.sist, m.sist + 0.9, 0.5), (ute(0).0, m.hopp[0], m.hopp[0] + 1.6, 1.3), (ute(1).0, m.hopp[1], m.hopp[1] + 1.6, 1.2), (ute(2).0, m.hopp[2] - 1.2, m.hopp[2] + 1.6, 0.8)].iter().enumerate()
+            .map(|(i, &(x, a, b, k))| ringar(&format!("sy-vr{i}{fram}"), 1.6 * (t - a), x, by + 5., 92. * k, 0.9 * fonster(t, a, b + 0.3, 0.3), fram)).collect() };
         let stank: Vec<Svgr<'a>> = (0..3).flat_map(|n| { let k = TRE[n][2]; let (x, y) = ute(n); let a = m.hopp[n] + 0.1; (0..12).filter_map(move |i| { let i = i as f64 + 40. * n as f64; let w = (t - a - 0.12 * sl(i)) / (0.55 + 0.25 * sl(i + 5.)); if !(0. ..1.).contains(&w) { return None; } let q = 2. * sl(i + 9.) - 1.;
             Some(droppe(x + (26. + 60. * w) * q * k, y - (50. + 90. * sl(i + 7.)) * k * 4. * w * (1. - w), (6. + 6. * sl(i + 11.)) * k.max(0.7), 1.2, 1. - mjuk((w - 0.8) / 0.2))) }) }).collect();
         let gul = |i: usize| if i == 0 { [l.gul[0], 13. / rs] } else { [-1., 13.] };
@@ -288,8 +314,8 @@ impl StoppFilm {
             let landat = t - m.hopp[i] > LUFT - 0.12; let la = Lage { bl: b, lock: 1. - b, gl: 1., gul: gul(i), ..Default::default() };
             fframes::svgr!(<g>{if landat { skugga(q[0] + u + 4., TRE[i][1] - 1., 66. * TRE[i][2], 1.) } else { Svgr::empty() }}<g transform={format!("translate({:.1} {:.1}) rotate({lut:.2}) scale({:.4} {:.4}) translate({} {})", q[0] + u, q[1], k * (1. + 0.6 * ihop), k * (1. - ihop) * (1. + 0.4 * l.andas), -fot[0], -fot[1])}>{self.sy_docka(&la, &p, Eget::default(), &format!("ping{i}{fram}"), ctx)}</g></g>) };
         let mitt = 1113. + u;
-        fframes::svgr!(<g>{stall(t, GROTTA, 1430. + u * pp(604.), 604., 160., false, 0., ctx)}{bild(VIK, mitt, 763., 190., false, ctx)}{ringar}{Self::sy_bubblor(t, bx + u, by, 1., &fodda)}{Self::sy_bubblor(t, ute(2).0, by, 0.9, &[(m.sist, 15., 0.)])}{en(1, false)}{en(0, false)}{en(2, false)}{stank}
-            {skugga(mitt, KANTEN[1] - 3., 560., 0.8)}{bild(ISKANT, mitt, KANTEN[1], KANTEN[1] - KANTEN[0], false, ctx)}{en(2, true)}{en(1, true)}{en(0, true)}</g>)
+        fframes::svgr!(<g>{stall(t, HUS, 1430. + u * pp(604.), 604., 140., false, 0., ctx)}{bild(VIK, mitt, 763., 190., false, ctx)}{ring(false)}{Self::sy_bubblor(t, bx + u, by, 1., &fodda)}{Self::sy_bubblor(t, ute(2).0, by, 0.9, &[(m.sist, 15., 0.)])}{en(1, false)}{en(0, false)}{en(2, false)}{ring(true)}{stank}
+            {bild(ISKANT, mitt, KANTEN[1], KANTEN[1] - KANTEN[0], false, ctx)}{en(2, true)}{en(1, true)}{en(0, true)}</g>)
     }
 }
 /// blinkningarna i slutet
