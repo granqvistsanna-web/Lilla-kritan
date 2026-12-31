@@ -27257,9 +27257,11 @@
   "duration": 25.5,
   "rendered": "2026-12-29 20:20 (ny, stående helskärm, 26 s)",
   "file": "avsnitt/063-hosten-i-boken/shorts/02-hopp-plask-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 063-2: Hopp … plask",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-29 17:00",
+  "youtube": "https://youtube.com/shorts/-2E_s5H_dug"
  },
  "short-065-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-065-1-staende-1229-2020.mp4",
