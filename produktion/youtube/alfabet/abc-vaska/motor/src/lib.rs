@@ -135,8 +135,8 @@ pub trait Bokstav: Send + Sync {
     fn algen(&self, _m: &M, _t: f64, _id: &str, _s: f64) -> Option<Option<Alg>> { None }
     /// plagget på huvudet, i riggens mått: rör det (en grupp med transform) eller lägg något på det (K: lampans ljus)
     fn plagget<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64, plagg: Svgr<'a>) -> Svgr<'a> { plagg }
-    /// hela armen framför saken i handen i stället för bara hoven, så att armen inte går igenom den (F, G, H, Sanna 30/12)
-    fn hel_arm(&self) -> bool { false }
+    /// hela armen framför saken i handen i stället för bara hoven, så att armen inte går igenom den (alla bokstäver, Sanna 30/12). false: som B-facit, klöven tonar ut i saken
+    fn hel_arm(&self) -> bool { true }
     /// kamerans mitt och zoom, i raka klipp. None: motorns
     fn kamera(&self, _m: &M, _id: &str) -> Option<[f64; 3]> { None }
     /// hemma: det som hör till skämten (något flyger förbi, står på golvet, fångas)

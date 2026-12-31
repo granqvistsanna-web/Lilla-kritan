@@ -5,8 +5,8 @@ use fframes::{FFramesContext, Svgr, svgr};
 
 // Greppet ligger i sakens kant, så att armen syns hela vägen från kroppen och bara klöven ligger på saken. Längre in tonas armen ut mitt på saken
 // och ser ut att gå igenom den (Sanna 2026-12-29: "arm goes through item")
-const NAPP: SakTal = sak("napp.png", 460., 351., (398., 200.), (398., 200.), 0.42, None, &[]);
-const DUK: SakTal = sak("nasduk.png", 556., 560., (550., 335.), (550., 335.), 0.5, None, &[]);
+const NAPP: SakTal = sak("napp.png", 460., 351., (408., 219.), (398., 200.), 0.42, None, &[]);
+const DUK: SakTal = sak("nasduk.png", 556., 560., (582., 327.), (550., 335.), 0.5, None, &[]);
 const LAMPA: SakTal = sak("ficklampa.png", 640., 415., (520., 305.), (520., 305.), 0.48, None, &[]);
 const NOSH: SakTal = sak("noshorning.png", 586., 700., (500., 655.), (500., 655.), 0.42, None, &[]);
 const SKAL: SakTal = sak("nudlar.png", 696., 700., (585., 546.), (585., 546.), 0.44, None, &[]);
@@ -93,8 +93,8 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [332.7, 59.4, 512.5, 291.1], plagg_under: true,
     ting: [
-        Ting { bild: "napp", wh: [460., 351.], ord: "napp", tal: &NAPP, v: 0., ut: 1., hand: [899., 534.], slapp: [881., 526.] },
-        Ting { bild: "nasduk", wh: [556., 560.], ord: "näsduk", tal: &DUK, v: 0., ut: -1., hand: [807., 508.], slapp: [793., 508.] },
+        Ting { bild: "napp", wh: [460., 351.], ord: "napp", tal: &NAPP, v: 0., ut: 1., hand: [896., 527.], slapp: [878., 519.] },
+        Ting { bild: "nasduk", wh: [556., 560.], ord: "näsduk", tal: &DUK, v: 0., ut: -1., hand: [793., 511.], slapp: [779., 511.] },
         Ting { bild: "ficklampa", wh: [640., 415.], ord: "ficklampa", tal: &LAMPA, v: 12., ut: 1., hand: [888., 486.], slapp: [835., 414.] },
         Ting { bild: "noshorning", wh: [586., 700.], ord: "noshörning", tal: &NOSH, v: -4., ut: 1., hand: [867., 452.], slapp: [848., 445.] },
         Ting { bild: "nudlar", wh: [696., 700.], ord: "nudlar", tal: &SKAL, v: 0., ut: 1., hand: [870., 468.], slapp: [846., 459.] },

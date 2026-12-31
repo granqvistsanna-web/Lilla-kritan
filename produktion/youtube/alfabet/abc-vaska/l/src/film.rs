@@ -3,18 +3,18 @@
 use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
-const fn lykta(fil: &'static str) -> SakTal { sak(fil, 422., 700., (211., 660.), (211., 660.), 0.50, None, &[]) }
+const fn lykta(fil: &'static str) -> SakTal { sak(fil, 422., 700., (209., 684.), (211., 660.), 0.50, None, &[]) }
 /// lyktan från släckt till tänd: bytet mellan de fem bilderna är toningen
 const LYKTA: [SakTal; 5] = [lykta("lykta-0.png"), lykta("lykta-1.png"), lykta("lykta-2.png"), lykta("lykta-3.png"), lykta("lykta.png")];
-const LOK: SakTal = sak("lok.png", 553., 700., (276., 640.), (276., 640.), 0.46, None, &[]);
+const LOK: SakTal = sak("lok.png", 553., 700., (292., 667.), (276., 640.), 0.46, None, &[]);
 /// löken framför magen, när den gnuggas
 const LOK_MAGE: SakTal = sak("lok.png", 553., 700., (276., 640.), (120., 380.), 0.40, None, &[]);
-const fn flyg(fil: &'static str) -> SakTal { sak(fil, 800., 503., (600., 440.), (600., 440.), 0.48, None, &[]) }
+const fn flyg(fil: &'static str) -> SakTal { sak(fil, 800., 503., (665., 455.), (600., 440.), 0.48, None, &[]) }
 /// flygplanet med propellern i fyra lägen: hela bladen, kortare, ännu kortare, från kanten
 const FLYG: [SakTal; 4] = [flyg("flygplan.png"), flyg("flygplan-0.png"), flyg("flygplan-1.png"), flyg("flygplan-2.png")];
-const fn lejon(fil: &'static str) -> SakTal { sak(fil, 565., 700., (282., 640.), (282., 640.), 0.48, None, &[]) }
+const fn lejon(fil: &'static str) -> SakTal { sak(fil, 565., 700., (296., 674.), (282., 640.), 0.48, None, &[]) }
 const LEJON: [SakTal; 4] = [lejon("lejon.png"), lejon("lejon-v.png"), lejon("lejon-h.png"), lejon("lejon-raah.png")];
-const fn bil(fil: &'static str) -> SakTal { sak(fil, 600., 434., (300., 420.), (300., 420.), 0.40, None, &[]) }
+const fn bil(fil: &'static str) -> SakTal { sak(fil, 600., 434., (282., 389.), (300., 420.), 0.40, None, &[]) }
 const BIL: [SakTal; 4] = [bil("lastbil.png"), bil("lastbil-0.png"), bil("lastbil-1.png"), bil("lastbil-2.png")];
 
 const SLAG: &[Slag] = &[
@@ -101,11 +101,11 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [241., 139., 533., 404.], plagg_under: false,
     ting: [
-        Ting { bild: "lykta", wh: [422., 700.], ord: "lykta", tal: &LYKTA[4], v: -4., ut: -1., hand: [948., 408.], slapp: [925., 401.] },
-        Ting { bild: "lok", wh: [553., 700.], ord: "lök", tal: &LOK, v: -4., ut: 1., hand: [950., 429.], slapp: [928., 415.] },
-        Ting { bild: "flygplan", wh: [800., 503.], ord: "flygplan", tal: &FLYG[0], v: -6., ut: -1., hand: [869.5, 473.], slapp: [845.5, 461.] },
-        Ting { bild: "lejon", wh: [565., 700.], ord: "lejon", tal: &LEJON[0], v: -4., ut: 1., hand: [951., 424.], slapp: [925., 414.] },
-        Ting { bild: "lastbil", wh: [600., 434.], ord: "lastbil", tal: &BIL[0], v: -4., ut: -1., hand: [953., 470.], slapp: [932., 458.] },
+        Ting { bild: "lykta", wh: [422., 700.], ord: "lykta", tal: &LYKTA[4], v: -4., ut: -1., hand: [948., 398.], slapp: [925., 391.] },
+        Ting { bild: "lok", wh: [553., 700.], ord: "lök", tal: &LOK, v: -4., ut: 1., hand: [943., 419.], slapp: [921., 405.] },
+        Ting { bild: "flygplan", wh: [800., 503.], ord: "flygplan", tal: &FLYG[0], v: -6., ut: -1., hand: [842., 470.], slapp: [818., 458.] },
+        Ting { bild: "lejon", wh: [565., 700.], ord: "lejon", tal: &LEJON[0], v: -4., ut: 1., hand: [944., 410.], slapp: [918., 400.] },
+        Ting { bild: "lastbil", wh: [600., 434.], ord: "lastbil", tal: &BIL[0], v: -4., ut: -1., hand: [960., 480.], slapp: [939., 468.] },
     ],
     slag: SLAG,
     ja_s: [5.0, 4.0, 5.0, 2.2, 2.2],

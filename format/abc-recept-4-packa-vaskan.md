@@ -91,7 +91,19 @@ Rörelsen kommer först och Malin 0,4–0,8 s efter ([[malin-efter-handlingen]])
 
 **Varje slinga har sitt eget skämt**, så att den inte ser likadan ut fem gånger. I B: älgen letar på båda sidor och springer tvärs över bilden (bananen), luktar på bullen och är nära att ta en tugga (*"Vänta, älgen!"*), kommer in som en rutig klump under filten (*"Vem är det där?"*), tappar ett blåbär som rullar iväg och hoppar tillbaka, och kommer läsande rakt in i väskan (boken). Letandet låter olika varje gång, och en gång är det tyst.
 
-**Älgen bär saken** högt i handen på bokstavens sida, armen över ca 38° (lägre ligger armen bakom den runda kroppen och saken hamnar över ansiktet). Sakens plats i handen mäts i bild (`packa-b/fframes/mat-hand.py`), så att saken i luften börjar precis där handen släpper den. Mät om varje gång ett grepp ändras.
+**Älgen bär saken** högt i handen på bokstavens sida, armen över ca 38° (lägre ligger armen bakom den runda kroppen och saken hamnar över ansiktet). Sakens plats i handen mäts i bild (`abc-vaska/motor/mat-hand.py`), så att saken i luften börjar precis där handen släpper den. Mät om varje gång ett grepp ändras.
+
+### Greppet: klöven ligger på saken, armen går aldrig genom den
+
+Sanna 2026-12-30, om alla femton filmerna: *"all abc väska videos have issues with hand going through items holding"*. Två fel låg bakom. Saken ritades framför armen med bara en lös klöv ovanpå, så att en sak som nådde ner över underarmen skar av armen (bananen i B, fiskespöet och ficklampan i F). Och greppet satt inne i saken, så att klöven stack in mot sakens mitt (avokadon, flytvästen). Regeln, som gäller varje sak i varje film:
+
+1. **Armen ligger alltid ovanpå saken, och saken framför kroppen.** Motorn ritar hela armen en gång till över saken, klippt vid kroppens kant (`hel_arm` i motorn, `sak_lager` 3 i `ella.rs`; först i F, G och H, sedan 30/12 på för alla bokstäver). Ingen egen kod får lägga en sak över armen som håller den.
+2. **Saken hålls i sin nedre kant och reser sig ur klöven.** Greppet (`grepp`) ligger på sakens kant närmast armen, så att bara klöven ligger på saken och underarmen är fri. Förebilderna är bullen, blåbären och boken i B.
+3. **Smala saker hålls i änden,** tvärs över klöven: bananen i nedre änden, spöet och vindsnurran i skaftet, gaffeln i skaftet. Aldrig på mitten, då sticker saken ut på båda sidor om armen.
+4. **Saker med hål** (armbandet, diademet, glasögonen) hålls i kanten. Klöven går inte in i hålet.
+5. **Framför magen** (`fram_haller`) ligger en klöv på var sida om sakens kant, armens rot på den bruna kroppen. Saken får inte vara smalare än avståndet mellan klövarna.
+6. **Mät varje sak:** `uv run --with pillow --with numpy motor/qa-grepp.py <bokstav> --ark <mapp>` lägger saken i handen som motorn gör och räknar hur mycket av underarmen den täcker (högst 10 %) och hur mycket av klöven som ligger på den (45–92 %; för en smal sak, ett skaft eller en pinne, räcker 25 % när underarmen är fri, och raden slutar med *ok (smal)*). Saker som inte hålls upp i handen (bärs framför magen, står på golvet) mäts inte: titta på bilderna. `--foresla` ger ett nytt grepp och nya `hand` och `slapp`. Raderna ska sluta med *ok*. Titta ändå på arket: måtten ser inte om en sak hålls i fel ände.
+7. **Egna grepp i skämten** (saken på huvudet, mot munnen, i den sittande älgens hand, i båda klövarna) mäts inte av verktyget. Titta på täta bilder, 6 per sekund, där saken tas, hålls och lämnas.
 
 **Munnen syns alltid** när älgen håller något framför sig: en sak som vilar i handen ligger vid magen, och i ett skämt med munnen (gapa, sniffa) stannar saken strax under den. En biten sak är biten resten av filmen.
 
@@ -254,13 +266,13 @@ B är byggd. K har ett manus efter riktningen 25/12 ([`packa-k/manus.md`](../pro
 - Bilderna byggs av `abc-vaska/motor/bygg-media.py <bokstav>` (storlek, tonkant, siluetter, konturer, ett eget mått per bild).
 - **Uttryck byts snabbt** (`min()` i motorn, ca 0,15 s): i en långsam blandning syns två munnar samtidigt. Någon enstaka bildruta med dubbel mun finns kvar i B.
 - **Framme** får tre saker plats bredvid varandra: väskan till vänster, älgen, och det kritan ritar till höger. Lämna tomt där kritan ritar, inga blommor eller tuvor bakom teckningen.
-- QA: `qa-film.sh`, och täta bilder (6 per sekund) runt varje kast, landning och byte av uttryck.
+- QA: `qa-film.sh`, `motor/qa-grepp.py <bokstav>` (se *Greppet*), och täta bilder (6 per sekund) runt varje kast, landning, grepp och byte av uttryck.
 
 ## Stegen för nästa bokstav
 
 1. **Orden och skämten:** listan under *Vad en bokstav behöver*. Sanna godkänner manuset.
 2. **Bilderna i Flow:** plagget på älgen, saker som saknas, och bilden till skämtet (B: filtklumpen). Mörkare linje på ljusa saker. Sanna godkänner plagget.
-3. **Bygg** på motorn, efter [`MOTORN-KLAR.md`](../produktion/youtube/alfabet/abc-vaska/MOTORN-KLAR.md).
+3. **Bygg** på motorn, efter [`MOTORN-KLAR.md`](../produktion/youtube/alfabet/abc-vaska/MOTORN-KLAR.md). Varje sak får sitt grepp efter *Greppet* innan något renderas (`motor/qa-grepp.py`).
 4. **Förhandsvisning utan röst,** med replikerna som textremsa. QA och en oberoende granskning av hela filmen, sedan feedbacksidan.
 5. **Rösten:** `rost.txt` i hela tagningar (B: 57 repliker, 1 489 tecken i sex tagningar). Sanna godkänner tecknen. Dela, mät om tiderna i `SLAG`, ta bort textremsan och väg ljudet.
 6. Ny förhandsvisning, titelbild, prenumerera-kort, outro, miniatyr.

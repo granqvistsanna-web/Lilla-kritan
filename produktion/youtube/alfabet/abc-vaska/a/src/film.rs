@@ -3,10 +3,10 @@
 use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
-const PUFFAR: SakTal = sak("armpuffar.png", 640., 422., (560., 300.), (560., 300.), 0.46, None, &[]);
-const AVOKADO: SakTal = sak("avokado.png", 426., 560., (330., 470.), (230., 490.), 0.42, None, &[]);
+const PUFFAR: SakTal = sak("armpuffar.png", 640., 422., (567., 369.), (560., 300.), 0.46, None, &[]);
+const AVOKADO: SakTal = sak("avokado.png", 426., 560., (335., 509.), (248., 562.), 0.42, None, &[]);      // framför magen: klöven på nedre kanten, inte på kärnan (30/12)
 const MADRASS: SakTal = sak("luftmadrass.png", 1200., 530., (420., 500.), (420., 500.), 0.4, None, &[]);
-const BAND: SakTal = sak("armband.png", 452., 460., (395., 300.), (395., 300.), 0.48, None, &[]);
+const BAND: SakTal = sak("armband.png", 452., 460., (420., 317.), (395., 300.), 0.48, None, &[]);
 const GATOR: SakTal = sak("alligator.png", 640., 281., (470., 232.), (470., 232.), 0.48, None, &[]);
 
 const SLAG: &[Slag] = &[
@@ -90,10 +90,10 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [306.5, 214., 406., 366.5], plagg_under: true,
     ting: [
-        Ting { bild: "armpuffar", wh: [640., 422.], ord: "armpuffar", tal: &PUFFAR, v: 6., ut: 1., hand: [869., 497.], slapp: [849., 495.] },
-        Ting { bild: "avokado", wh: [426., 560.], ord: "avokado", tal: &AVOKADO, v: -6., ut: -1., hand: [910., 477.], slapp: [891., 471.] },
+        Ting { bild: "armpuffar", wh: [640., 422.], ord: "armpuffar", tal: &PUFFAR, v: 6., ut: 1., hand: [869., 470.], slapp: [849., 468.] },
+        Ting { bild: "avokado", wh: [426., 560.], ord: "avokado", tal: &AVOKADO, v: -6., ut: -1., hand: [907., 463.], slapp: [888., 457.] },
         Ting { bild: "luftmadrass", wh: [1200., 530.], ord: "luftmadrass", tal: &MADRASS, v: 0., ut: 1., hand: [1646., 813.], slapp: [840., 430.] },
-        Ting { bild: "armband", wh: [452., 460.], ord: "armband", tal: &BAND, v: 0., ut: -1., hand: [890., 513.], slapp: [868., 506.] },
+        Ting { bild: "armband", wh: [452., 460.], ord: "armband", tal: &BAND, v: 0., ut: -1., hand: [880., 506.], slapp: [858., 499.] },
         Ting { bild: "alligator", wh: [640., 281.], ord: "alligator", tal: &GATOR, v: 8., ut: 1., hand: [903., 495.], slapp: [882., 487.] },
     ],
     slag: SLAG,
@@ -155,11 +155,11 @@ fn puffarm(fp: Fp, i: usize, h: f64) -> Fp { framarm(fp, i, h, 1., -34.) }
 fn framarm(fp: Fp, i: usize, h: f64, k: f64, inn: f64) -> Fp { let (f, mut p) = arm(fp, i, h, 1.); if k > 0. { p.bas.fram[i] = k; p.bas.klapp = inn * k - 0.01; } (f, p) }
 /// saken som en mikrofon under hakan (k 1), eller upphållen åt sidan som vanligt (k 0)
 fn mikrofon(fp: Fp, k: f64, v: f64) -> Fp {
-    let (mut a, b) = (fram_haller(fp.clone(), [MIK[1]; 2], 1., false), haller(fp, 50., 1., v)); if k >= 1. { a.1.sak_v = MIK[0]; a.1.sak_lager = 2.; return a; }
+    let (mut a, b) = (fram_haller(fp.clone(), [MIK[1]; 2], 1., false), haller(fp, 50., 1., v)); if k >= 1. { a.1.sak_v = MIK[0]; a.1.sak_lager = 2.; a.1.bas.klapp = MIK[2]; return a; }
     let (f, mut p) = b; let (vinkel, q) = (|x: &Fp| x.0.armar[0] + x.1.bas.armar[0], &a); p.bas.armar[0] = mix(f.armar[0] + p.bas.armar[0], vinkel(q), k) - f.armar[0];
-    if k > 0. { p.bas.fram[0] = f64::from(k > 0.35); p.bas.hand = 1.; p.bas.klapp = GREPP[1] * k + 0.01; p.bas.arm_y = MIK[1] * k; p.sak_grepp = k; p.sak_v = mix(v, MIK[0], k); } (f, p)
+    if k > 0. { p.bas.fram[0] = f64::from(k > 0.35); p.bas.hand = 1.; p.bas.klapp = MIK[2] * k + 0.01; p.bas.arm_y = MIK[1] * k; p.sak_grepp = k; p.sak_v = mix(v, MIK[0], k); } (f, p)
 }
-const MIK: [f64; 2] = [14., 104.];         // avokadons lutning under hakan, och hur långt ner armen flyttas
+const MIK: [f64; 3] = [14., 135., 58.];         // avokadons lutning under hakan, hur långt ner armen flyttas och hur långt in: klöven håller i avokadons nedre kant
 fn nickar(fp: Fp, s: f64, d: f64, n: f64) -> Fp { bas(fp, move |f, p| R.nicka(f, p, s, d, n)) }
 fn guppar(tau: f64) -> f64 { if tau < 0. { 0. } else { (-2.6 * tau).exp() * (2. * PI * 2.2 * tau).sin() } }
 /// mellan nycklarna med mjuk start och mjukt stopp

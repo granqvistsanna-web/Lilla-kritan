@@ -5,7 +5,7 @@ use fframes::{FFramesContext, Svgr, svgr};
 
 const MACKA: SakTal = sak("macka.png", 560., 393., (280., 372.), (280., 372.), 0.50, None, &[]);
 const MOROT: SakTal = sak("morot.png", 620., 223., (330., 200.), (330., 200.), 0.56, None, &[]);
-const CYKEL: SakTal = sak("cykel.png", 760., 709., (380., 600.), (380., 600.), 0.45, None, &[]);
+const CYKEL: SakTal = sak("cykel.png", 760., 709., (433., 653.), (380., 600.), 0.45, None, &[]);
 const MELON: SakTal = sak("melon.png", 700., 415., (350., 380.), (89., 150.), 0.57, None, &[]);
 const MUGG: SakTal = sak("mugg.png", 520., 426., (190., 404.), (190., 404.), 0.46, None, &[]);
 const MJOLK: SakTal = sak("mugg-mjolk.png", 520., 426., (190., 404.), (190., 404.), 0.46, None, &[]);
@@ -95,7 +95,7 @@ const FILM: Film = Film {
     ting: [
         Ting { bild: "macka", wh: [560., 393.], ord: "macka", tal: &MACKA, v: -6., ut: 1., hand: [950., 465.], slapp: [931., 455.] },
         Ting { bild: "morot", wh: [620., 223.], ord: "morot", tal: &MOROT, v: -14., ut: -1., hand: [938., 501.], slapp: [920., 491.] },
-        Ting { bild: "cykel", wh: [760., 709.], ord: "cykel", tal: &CYKEL, v: 0., ut: 1., hand: [HEMMA + CYK_DX, 720.], slapp: [950., 465.] },
+        Ting { bild: "cykel", wh: [760., 709.], ord: "cykel", tal: &CYKEL, v: 0., ut: 1., hand: [HEMMA + CYK_DX, 720.], slapp: [930., 445.] },
         Ting { bild: "melon", wh: [700., 415.], ord: "melon", tal: &MELON, v: 0., ut: -1., hand: [HEMMA, 686.], slapp: [1193., 659.] },
         Ting { bild: "mugg", wh: [520., 426.], ord: "mugg", tal: &MUGG, v: -4., ut: 1., hand: [981., 464.], slapp: [959., 450.] },
     ],
@@ -467,7 +467,8 @@ impl Bokstav for M_ {
         }
         if id == "2x" { if let Some((x, fp, _)) = m.algen(t) {
             let borst = stund(s, 0.9, 2.9, 0.15); let ner = e(s, 2.8, 3.1); let titt = stund(s, 5.1, 6.4, 0.2);
-            let inre = bild(ctx, "morot.png", [620., 223.], 372., 540., 350., -13., [1., 1.], 1.);
+            // moroten ligger nästan vågrätt ovanför armen, med klöven i dess nederkant: lutad längs armen låg armen mitt i moroten (Sanna 30/12)
+            let inre = bild(ctx, "morot.png", [620., 223.], 369., 512., 350., -3., [1., 1.], 1.);
             let (_, b) = (0, &fp.1.bas); let my = ella::FOTTER + (fp.0.strack + b.strack) * (493. - ella::FOTTER);
             if borst > 0.3 { l.fram.push(i_riggen(x, svgr!(<g transform={figuren(&fp)}><g transform={format!("translate(511 {my:.2})")}><rect x="-62" y="-24" width="124" height="50" rx="24" fill="#FFFDF5" stroke="#5A2B1C" stroke-width="7" /><path d="M-56 1 H56 M-28 -20 V22 M0 -20 V22 M28 -20 V22" stroke="#D9CDB8" stroke-width="4" /></g></g>))); }
             l.fram.push(vid_munnen(ctx, x, &fp, inre, [38. * sv(s, 2.2) * borst - 8. * ner, 5. * sv(s, 4.4) * borst - 14. * titt], 26. * ner));
