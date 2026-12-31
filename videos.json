@@ -24598,9 +24598,11 @@
   "duration": 43.3,
   "rendered": "2026-12-27 23:02 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "avsnitt/080-leoparden-odlar-morotter-i-boken/shorts/pl/01-vattna-vattna-staende-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 080-1 stående: Podlewamy, podlewamy! 💧🥕 (polska)",
-  "approved": 1798253374471
+  "approved": 1798253374471,
+  "publish": "2027-01-05 12:00",
+  "youtube": "https://youtube.com/shorts/aTUxhhwS1Jw"
  },
  "short-075-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/short-075-2-staende-1226-0942.mp4",
