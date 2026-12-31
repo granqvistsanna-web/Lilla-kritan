@@ -1,0 +1,192 @@
+delar {'lemuren': 27.0, 'flamingon': 60.25, 'geckon': 95.79, 'fika': 126.47, 'kameleonten': 206.94, 'slut': 244.99} slut 286.46 film 293.16
+0:00.40   resa-jingel-f.m4a
+0:00.46   leksakstut-2.m4a
+0:00.46   pop-2.m4a
+0:00.96   krita-ritar-1.m4a
+0:03.16   krita-ritar-1.m4a
+0:07.66   pop-2.m4a
+0:07.92   leksakstut-2.m4a
+0:08.27   swoosh-1.m4a
+0:11.90   leksakstut-2.m4a
+0:12.20 MALIN 01-bussen-till-madagaskar.m4a
+0:15.49 MALIN 01b-en-stor-varm-o.m4a
+0:17.35   swoosh-1.m4a
+0:18.30 MALIN 02-hej-nallen.m4a
+0:20.85   brum-hej-2.m4a
+0:22.35   swoosh-1.m4a
+0:23.50 MALIN 03-vem-bor-pa-madagaskar.m4a
+0:25.30   leksakstut-2.m4a
+0:25.60 MALIN 04-nu-aker-vi.m4a
+0:32.35 MALIN 05-vem-ar-det.m4a
+0:34.40   prassel-gras/prassel-gras-1
+0:37.80   pop/pop-2
+0:37.85   glimt/glimt-1
+0:38.00   ../../../avsnitt/123-bussen-till-madagaskar/ljud/lemur-1
+0:38.50 MALIN 06-en-lemur.m4a
+0:40.02 MALIN 07-lang-randig-svans.m4a
+0:43.41   prassel-gras/prassel-gras-2
+0:43.91 MALIN 08-lemuren-solar.m4a
+0:46.70   nalle-nojd/nalle-nojd-1
+0:48.10 MALIN 09-nallen-solar.m4a
+0:51.46   ../../../avsnitt/123-bussen-till-madagaskar/ljud/lemur-2
+0:51.96 MALIN 10-hej-da-lemuren.m4a
+0:53.22   nalle-hejda/nalle-hejda-1
+0:53.62   leksakstut/leksakstut-2
+0:54.32 MALIN 11-vi-aker-vidare.m4a
+1:05.60 MALIN 12-ett-langt-ben-vem-ar-det.m4a
+1:09.83   plask/plask-4
+1:10.43   plask/plask-4
+1:11.03   plask/plask-4
+1:12.18   pop/pop-2
+1:12.23   glimt/glimt-1
+1:12.38   ../../../avsnitt/123-bussen-till-madagaskar/ljud/flamingo-1
+1:12.88 MALIN 13-en-flamingo.m4a
+1:14.51 MALIN 13b-en-rosa-fagel.m4a
+1:18.11 MALIN 14-langa-ben-lang-hals.m4a
+1:22.99 MALIN 15-ater-upp-och-ner.m4a
+1:23.29   blubb/blubb-3
+1:26.69   ../../../avsnitt/123-bussen-till-madagaskar/ljud/flamingo-1
+1:27.19 MALIN 16-hej-da-flamingon.m4a
+1:28.49   nalle-hejda/nalle-hejda-2
+1:28.89   leksakstut/leksakstut-2
+1:29.59 MALIN 17-bussen-rullar-igen.m4a
+1:41.14 MALIN 18-en-gron-svans-vem-ar-det.m4a
+1:44.39   tass/tass-1
+1:44.61   tass/tass-2
+1:44.83   tass/tass-3
+1:45.05   tass/tass-1
+1:45.27   tass/tass-2
+1:45.49   tass/tass-3
+1:45.71   tass/tass-1
+1:46.89   pop/pop-2
+1:46.94   glimt/glimt-1
+1:47.09   ../../../avsnitt/123-bussen-till-madagaskar/ljud/gecko-1
+1:47.59 MALIN 19-en-gecko.m4a
+1:49.10 MALIN 20-klibbiga-tar.m4a
+1:49.20   glimt/glimt-1
+1:52.31   tass/tass-1
+1:52.57   tass/tass-2
+1:52.71 MALIN 21-rakt-upp.m4a
+1:52.83   tass/tass-3
+1:53.09   tass/tass-1
+1:53.35   tass/tass-2
+1:53.61   tass/tass-3
+1:53.87   tass/tass-1
+1:54.13   tass/tass-2
+1:54.39   tass/tass-3
+1:54.65   tass/tass-1
+1:54.91   tass/tass-2
+1:55.11 MALIN 22-nallen-tittar-upp.m4a
+1:55.17   tass/tass-3
+1:55.43   tass/tass-1
+1:55.69   tass/tass-2
+1:55.95   tass/tass-3
+1:56.21   tass/tass-1
+1:56.47   tass/tass-2
+1:56.97   nalle-ooo/nalle-ooo-1
+1:57.52   ../../../avsnitt/123-bussen-till-madagaskar/ljud/gecko-1
+1:58.02 MALIN 23-hej-da-geckon.m4a
+1:59.20   nalle-hejda/nalle-hejda-3
+1:59.60   leksakstut/leksakstut-2
+2:00.30 MALIN 24-vi-aker-lite-till.m4a
+2:09.37 MALIN 25-bussen-tar-paus.m4a
+2:11.40 MALIN 26-vill-du-fika.m4a
+2:14.80   nalle-glad/nalle-glad-1
+2:16.83 MALIN 27-ja-vad-kul.m4a
+2:19.93   slurp/slurp-5
+2:21.83   nalle-mums/nalle-mums-1
+2:25.03   prassel-tyg/prassel-tyg-1
+2:27.13 MALIN 29-kritan-ritar.m4a
+2:27.23   krita-ritar/krita-ritar-1
+2:28.76   nalle-ooo/nalle-ooo-1
+2:33.23 MALIN 30-vad-blir-det.m4a
+2:37.94   pling/pling-1
+2:39.14   pop/pop-2
+2:39.39 MALIN 31-vanilj.m4a
+2:40.29   nalle-ah/nalle-ah-1
+2:40.92   glimt/glimt-1
+2:41.37 MALIN 32-vaniljen-luktar-gott.m4a
+2:43.80   nalle-nojd/nalle-nojd-2
+2:46.90   krita-ritar/krita-ritar-2
+2:52.70 MALIN 33-vad-blir-det-nu.m4a
+2:54.09   nalle-hmm/nalle-hmm-2
+2:56.64   pling/pling-1
+2:57.84   pop/pop-2
+2:58.09 MALIN 34-en-bat.m4a
+2:59.11   nalle-ah/nalle-ah-2
+2:59.69   plask/plask-2
+3:00.29 MALIN 35-baten-seglar.m4a
+3:02.72   nalle-wow/nalle-wow-2
+3:04.17   krita-ritar/krita-ritar-3
+3:09.57 MALIN 36-och-vad-blir-det-nu.m4a
+3:11.03   nalle-ooo/nalle-ooo-3
+3:13.58   pling/pling-1
+3:14.78   pop/pop-2
+3:15.03 MALIN 37-en-kakaofrukt.m4a
+3:16.41   nalle-aaa/nalle-aaa-3
+3:17.19 MALIN 38-blir-choklad.m4a
+3:18.14   pop/pop-2
+3:19.27   nalle-mums/nalle-mums-1
+3:20.72 MALIN 39-tack-kritan.m4a
+3:22.12   prassel-tyg/prassel-tyg-1
+3:22.13   nalle-tack/nalle-tack-1
+3:23.82 MALIN 40-nu-aker-vi-2.m4a
+3:24.85   leksakstut/leksakstut-2
+3:32.29 MALIN 41-rullad-svans-vem-ar-det.m4a
+3:35.41   prassel-lov/prassel-lov-1
+3:38.31   pop/pop-2
+3:38.36   glimt/glimt-1
+3:39.01 MALIN 42-en-kameleont.m4a
+3:41.72   glimt/glimt-2
+3:42.22 MALIN 43-byter-farg.m4a
+3:44.75 MALIN 44-gul.m4a
+3:45.64   nalle-oj/nalle-oj-5
+3:47.04   glimt/glimt-2
+3:48.64 MALIN 45-och-rod.m4a
+3:49.65   nalle-wow/nalle-wow-1
+3:52.30 MALIN 46-rod-som-trojan.m4a
+3:52.45   tass-klapp/tass-klapp-1
+3:52.87   tass-klapp/tass-klapp-2
+3:53.29   tass-klapp/tass-klapp-3
+3:53.71   tass-klapp/tass-klapp-1
+3:54.13   tass-klapp/tass-klapp-2
+3:54.83   nalle-fniss/nalle-fniss-4
+3:56.38 MALIN 47-hej-da-kameleonten.m4a
+3:57.88   nalle-hejda/nalle-hejda-1
+3:58.28   leksakstut/leksakstut-2
+3:58.98 MALIN 48-snart-framme.m4a
+4:05.59 MALIN 49-vad-mycket-vi-har-sett.m4a
+4:08.24   pop/pop-2
+4:08.49 MALIN 50-lemuren.m4a
+4:09.67   ../../../avsnitt/123-bussen-till-madagaskar/ljud/lemur-1
+4:10.39   pop/pop-2
+4:10.64 MALIN 51-flamingon.m4a
+4:11.74   ../../../avsnitt/123-bussen-till-madagaskar/ljud/flamingo-1
+4:12.54   pop/pop-2
+4:12.79 MALIN 52-geckon.m4a
+4:13.85   ../../../avsnitt/123-bussen-till-madagaskar/ljud/gecko-1
+4:14.69   pop/pop-2
+4:14.94 MALIN 53-kameleonten.m4a
+4:16.07   glimt/glimt-2
+4:16.84   pop/pop-2
+4:17.09 MALIN 54-vaniljen.m4a
+4:18.09   glimt/glimt-1
+4:18.99   pop/pop-2
+4:19.24 MALIN 55-baten.m4a
+4:20.10   plask/plask-2
+4:21.14   pop/pop-2
+4:21.39 MALIN 56-och-kakaofrukten.m4a
+4:24.64   pschhh/pschhh-2
+4:24.69 MALIN 57-framme-vid-tradet.m4a
+4:27.76 MALIN 58-tack-bussen.m4a
+4:28.99   leksakstut/leksakstut-2
+4:31.09 MALIN 59-fin-resa.m4a
+4:33.23   nalle-nojd/nalle-nojd-2
+4:35.13 MALIN 60-da-sager-vi-hej-da.m4a
+4:37.60 MALIN 61-hej-da-madagaskar.m4a
+4:39.15   ../../../avsnitt/123-bussen-till-madagaskar/ljud/lemur-2
+4:39.60   ../../../avsnitt/123-bussen-till-madagaskar/ljud/flamingo-1
+4:39.95   ../../../avsnitt/123-bussen-till-madagaskar/ljud/gecko-1
+4:41.35 MALIN 62-hej-da-nallen.m4a
+4:43.41   nalle-hejda/nalle-hejda-2
+4:43.91   ../musik/kritans-resa/resa-jingel-f

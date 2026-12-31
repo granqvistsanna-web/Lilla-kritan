@@ -1,0 +1,63 @@
+01-bussen-till-madagaskar  [happy] Look! The bus made it to Madagascar!
+01b-en-stor-varm-o  [surprised] It's a big, warm island!
+02-hej-nallen  [warm] And there's the teddy bear! Hello, teddy bear!
+03-vem-bor-pa-madagaskar  [curious] Who lives on this island?
+04-nu-aker-vi  [cheerful] Here we go!
+05-vem-ar-det  [curious] Oh! Who's that?
+06-en-lemur  [happy] A lemur!
+07-lang-randig-svans  [warm] What a long, stripy tail!
+08-lemuren-solar  [warm] The lemur is warming its tummy in the sun.
+09-nallen-solar  [laughs] Now the teddy bear is sunning its tummy too!
+10-hej-da-lemuren  [happy] Bye, lemur!
+11-vi-aker-vidare  [cheerful] Off we go again!
+12-ett-langt-ben-vem-ar-det  [curious] Hmm… one long leg! Who's that?
+13-en-flamingo  [happy] A flamingo!
+13b-en-rosa-fagel  [warm] A flamingo is a big pink bird.
+14-langa-ben-lang-hals  [surprised] Such long legs, and a long, long neck!
+15-ater-upp-och-ner  [playful] The flamingo eats upside down!
+16-hej-da-flamingon  [happy] Bye, flamingo!
+17-bussen-rullar-igen  [cheerful] Roll along, little bus!
+25-bussen-tar-paus  [warm] Time for a little break.
+26-vill-du-fika  [curious] Let's find out more about Madagascar! And how about a snack, teddy bear?
+27-ja-vad-kul  [happy] Yay, snack time!
+29-kritan-ritar  [warm] Look, the crayon is drawing something.
+30-vad-blir-det  [curious] Hmm… what's it going to be?
+31-vanilj  [happy] Vanilla!
+32-vaniljen-luktar-gott  [warm] Vanilla smells so sweet.
+33-vad-blir-det-nu  [curious] And what's this one going to be?
+34-en-bat  [happy] A sailboat!
+35-baten-seglar  [warm] It sails all the way around the island.
+36-och-vad-blir-det-nu  [curious] One more! Can you guess?
+37-en-kakaofrukt  [happy] A cocoa pod!
+38-blir-choklad  [surprised] That's what chocolate is made from!
+39-tack-kritan  [warm] Thank you, crayon!
+40-nu-aker-vi-2  [cheerful] All aboard! Here we go!
+18-en-gron-svans-vem-ar-det  [curious] A green tail! Who is it?
+19-en-gecko  [happy] A gecko!
+20-klibbiga-tar  [warm] The gecko has sticky toes.
+21-rakt-upp  [surprised] It can climb straight up!
+22-nallen-tittar-upp  [playful] The teddy bear is looking way, way up!
+23-hej-da-geckon  [happy] Bye, gecko!
+24-vi-aker-lite-till  [cheerful] Let's go a little farther!
+41-rullad-svans-vem-ar-det  [curious] Oh, a curly tail! Who's that?
+42-en-kameleont  [happy] A chameleon!
+43-byter-farg  [surprised] Whoa! The chameleon is changing colors!
+44-gul  [surprised] Yellow!
+45-och-rod  [surprised] And red!
+46-rod-som-trojan  [laughs] Red, just like the teddy bear's shirt!
+47-hej-da-kameleonten  [happy] Bye, chameleon!
+48-snart-framme  [cheerful] We're almost there!
+49-vad-mycket-vi-har-sett  [happy] Wow, look at everything we saw!
+50-lemuren  [warm] The lemur.
+51-flamingon  [warm] The flamingo.
+52-geckon  [warm] The gecko.
+53-kameleonten  [warm] The chameleon.
+54-vaniljen  [warm] The vanilla.
+55-baten  [warm] The sailboat.
+56-och-kakaofrukten  [happy] And the cocoa pod.
+57-framme-vid-tradet  [happy] We're here! At the great big tree!
+58-tack-bussen  [warm] Thank you, bus!
+59-fin-resa  [happy] Oh, what a fun ride!
+60-da-sager-vi-hej-da  [warm] Let's say goodbye.
+61-hej-da-madagaskar  [happy] Bye, Madagascar!
+62-hej-da-nallen  [happy] And bye-bye, teddy bear! See you soon!

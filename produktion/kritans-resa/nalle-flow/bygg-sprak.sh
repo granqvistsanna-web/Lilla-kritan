@@ -1,14 +1,15 @@
 #!/bin/bash
-# 108, 128 eller 130 på ett annat språk: samma film vid omräknade tider (en-karta.mjs), nallen i samma rendering. Den svenska filmen rörs inte.
+# 108, 123, 128 eller 130 på ett annat språk: samma film vid omräknade tider (en-karta.mjs), nallen i samma rendering. Den svenska filmen rörs inte.
 # 104, 106 och 107 har bygg-en.sh. Programmen byggs först: ../bygg-resor.sh a (128) | b (130) | a intro, och gard/bygg.sh (108).
 #   A=128 SPR=de bash ../../../verktyg/rendera-plats.sh bash bygg-sprak.sh [karta|delar|intro|ihop|ljud …]     (utan steg: allt)  → film/avsnitt-$A-$SPR.mp4
 #   BARA="sparven": steget delar renderar bara de delarna.  SNABB=1: halv storlek → film/avsnitt-$A-$SPR-snabb.mp4
 # Kräver <avsnitt>/<språk>/langder.json (verktyg/sprak-inspelning.py) och ljud/<plats>-lista.txt (den svenska utskriften från bygg-gard.py).
-set -e; cd "$(dirname "$0")"; A=${A:?108, 128 eller 130}; L=${SPR:?de eller pl}; R=../../..; P=$PWD/plattor/$L; M=$R/assets/ljud/musik/kritans-resa; B=$HOME/.cache/lk-resa-$A
+set -e; cd "$(dirname "$0")"; A=${A:?108, 123, 128 eller 130}; L=${SPR:?en, de eller pl}; R=../../..; P=$PWD/plattor/$L; M=$R/assets/ljud/musik/kritans-resa; B=$HOME/.cache/lk-resa-$A
 case $A in
+123) PL=madagaskar; X=; TAB=lagg-pa-mada.py; FARG=b98ad0; MEL="$M/varm/varm-badd-a-lang.m4a -17.4"; DEL="vagen-in-madagaskar lemuren flamingon geckon fika-madagaskar kameleonten slut-madagaskar"; NAMN=Madagaskar; [ $L != en ] || NAMN=Madagascar;;      # ljud/mada-lista.txt: AVSNITT=madagaskar python3 ljud/bygg-gard.py <ut.wav> <melodin> -17.4 > ljud/mada-lista.txt
 128) PL=berlin; X=; TAB=lagg-pa-berlin.py; FARG=a8c46c; MEL="$M/staden/staden-badd-a-lang.m4a -14.5"; DEL="vagen-in-berlin sparven sparvagnen vildsvinet fika-berlin stenbjornen slut-berlin"; NAMN=Berlin;;
 130) PL=washington; X=-b; TAB=lagg-pa-washington.py; FARG=8fbf5f; MEL="$M/landet/landet-badd-a-lang.m4a -14.8"; DEL="vagen-in-washington tvattbjornen vitahuset gasen fika-washington washingtontornet slut-washington"; NAMN=Washington; [ $L != pl ] || NAMN=Waszyngton;;
-108) PL=bondgarden; X=; TAB=lagg-pa-gard.py; FARG=4fae4a; MEL="$M/landet/landet-badd-a-lang.m4a -14.8"; DEL="gard-vagen-in kon grisen honan gard-fika lamm-a lamm-ute lamm-b gard-slut"; case $L in de) NAMN=Bauernhof;; pl) NAMN=$'Wieś\xc2\xa0\xc2\xa0';; esac;;      # ś saknas när introt mäter skyltens bredd, som i Dżungla
+108) PL=bondgarden; X=; TAB=lagg-pa-gard.py; FARG=4fae4a; MEL="$M/landet/landet-badd-a-lang.m4a -14.8"; DEL="gard-vagen-in kon grisen honan gard-fika lamm-a lamm-ute lamm-b gard-slut"; case $L in en) NAMN=Farm;; de) NAMN=Bauernhof;; pl) NAMN=$'Wieś\xc2\xa0\xc2\xa0';; esac;;      # ś saknas när introt mäter skyltens bredd, som i Dżungla
 esac
 export NAMN UTAN_NALLE=1 EN_KONTEXT=1 KVINNA=1 PATH="$HOME/.cargo/bin:$PATH"; export DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib/rustlib/aarch64-apple-darwin/lib"; [ $A = 108 ] || export GULKRITA=1
 mkdir -p $B; for x in intro $([ $A = 108 ] || echo stopp$X fika$X); do [ -f $B/kresa-$x ] || cp -c $R/target-rust/release/kresa-$x $B/ 2>/dev/null || true; done      # kloner (ingen extra disk), så att ett bygge i en annan session inte byter program mitt i. Efter en kodändring: ta bort mappen
