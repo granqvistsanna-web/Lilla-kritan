@@ -26328,9 +26328,11 @@
   "duration": 36.1,
   "rendered": "2026-12-28 01:43 (helskärm ur scenen på tyska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/hunden-leker/de/hunden-leker-1-var-ar-bollen-de.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 021-2 stående: Wo ist der Ball? 🐶⚽ (tyska)",
-  "approved": 1798420263575
+  "approved": 1798420263575,
+  "publish": "2027-02-12 12:00",
+  "youtube": "https://youtube.com/shorts/kHepPBG22mg"
  },
  "JP-short-021-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-021-1-de-1228-0143.mp4",
