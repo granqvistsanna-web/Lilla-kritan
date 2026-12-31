@@ -1,5 +1,5 @@
 {
- "at": 1798716082,
+ "at": 1798716101,
  "jobb": [
   {
    "text": "bygg-sprak.sh",
@@ -7,14 +7,6 @@
    "koad": 1798701804,
    "start": 1798701805,
    "slut": 1798703827,
-   "kod": 0
-  },
-  {
-   "text": "bygg-sprak.sh",
-   "vad": "render",
-   "koad": 1798701805,
-   "start": 1798701806,
-   "slut": 1798703785,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
    "vad": "render",
    "koad": 1798716080,
-   "start": 1798716080
+   "start": 1798716080,
+   "slut": 1798716100,
+   "kod": 0
   }
  ]
 }
