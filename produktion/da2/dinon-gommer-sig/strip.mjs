@@ -1,7 +1,7 @@
 // node strip.mjs namn "a:b:steg,t,t…" [kolumner] [bredd] [--js uttryck]   (scenen en gång, bilder till st/<namn>.jpg)
 import { createServer } from 'node:http'; import { readFile, mkdir, rm } from 'node:fs/promises'; import { execFileSync } from 'node:child_process'; import { join, extname } from 'node:path'; import { homedir } from 'node:os';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
-const ROT = '/Users/sannagranqvist/Documents/Lilla-kritan', TYP = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const ROT = new URL('../../..', import.meta.url).pathname.replace(/\/$/, ''), TYP = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const s = createServer(async (q, r) => { try { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), d = await readFile(join(ROT, p)); r.writeHead(200, { 'Content-Type': TYP[extname(p)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
 const A = process.argv.slice(2), ji = A.indexOf('--js'), js = ji >= 0 ? A.splice(ji, 2)[1] : null;
 const b = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 960, height: 540 } }); p.setDefaultTimeout(90000);
