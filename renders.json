@@ -1,14 +1,6 @@
 {
- "at": 1798718067,
+ "at": 1798718516,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798704359,
-   "start": 1798705463,
-   "slut": 1798705512,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798718064,
-   "start": 1798718065
+   "start": 1798718065,
+   "slut": 1798718516,
+   "kod": 0
   }
  ]
 }
