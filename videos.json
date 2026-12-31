@@ -27241,9 +27241,11 @@
   "duration": 26.6,
   "rendered": "2026-12-29 19:51 (ny, stående helskärm, 27 s)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/shorts/03-smultron-pa-stra-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 067-3: Smultron på strå",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-03 17:00",
+  "youtube": "https://youtube.com/shorts/fpgygBZWC4I"
  },
  "short-063-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-063-1-staende-1229-2019.mp4",
