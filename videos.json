@@ -27170,9 +27170,11 @@
   "duration": 22.8,
   "rendered": "2026-12-29 18:54 (ny, stående helskärm, 23 s)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/01-kritan-ritar-regn-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 068-1: Kritan ritar regn",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-26 17:00",
+  "youtube": "https://youtube.com/shorts/eQp6H3U4fHo"
  },
  "short-069-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-069-2-staende-1229-1854.mp4",
