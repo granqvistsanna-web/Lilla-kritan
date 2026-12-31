@@ -26867,9 +26867,11 @@
   "duration": 319.4,
   "rendered": "2026-12-28 21:08 (polska, omtagning kret 28/12, molnet. Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/film/avsnitt-068-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "068 Musen och moroten i boken (polska)",
-  "approved": 1798488827998
+  "approved": 1798488827998,
+  "publish": "2027-03-16 17:00",
+  "youtube": "https://youtu.be/6_wF3S7jmMQ"
  },
  "099-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/099-de-1228-2244.mp4",
