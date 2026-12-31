@@ -1,5 +1,5 @@
 {
- "at": 1798679625,
+ "at": 1798701761,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,11 @@
    "start": 1798679516,
    "slut": 1798679624,
    "kod": 0
+  },
+  {
+   "text": "bygg-sprak.sh",
+   "vad": "render",
+   "koad": 1798701761
   }
  ]
 }
