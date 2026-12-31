@@ -79,19 +79,20 @@ impl Djur {
     fn mapp(self) -> &'static str { if self == Rav { "raven-rut" } else { "lammet-ludde" } }
 }
 #[derive(Clone)]
-struct Q { f: Ansikte, p: Pose, x: f64, y: f64 }
+/// fart: −1 … 1 när figuren springer (håll och styrka), för fartstrecken och dammet
+struct Q { f: Ansikte, p: Pose, x: f64, y: f64, fart: f64 }
 #[derive(Clone, Copy, PartialEq)]
 enum Lager { Framme, Tunneln, BakomStocken }
 /// kotten: mitten, vridningen, och om den är bakom kullen
-struct Kotte { p: [f64; 2], v: f64, bakom: bool }
-struct Scen { kam: [f64; 3], rav: Option<Q>, lamm: Option<Q>, lager: Lager, kottar: Vec<Kotte>, haller: bool }
+struct Kotte { i: usize, p: [f64; 2], v: f64, bakom: bool }
+struct Scen { kam: [f64; 3], rav: Option<Q>, lamm: Option<Q>, lager: Lager, kottar: Vec<Kotte>, haller: bool, svis: f64 }
 /// kameran med golvet (y 0) på skärmens y 930
 fn hel(cx: f64, z: f64) -> [f64; 3] { [cx, -390. / z, z] }
 
 fn figur<'a>(c: C<'_, 'a, '_>, d: Djur, q: &Q, z: f64, t: f64) -> S<'a> {
     let inne = v2::rita_med(d.mapp(), c, &q.f, &q.p, z, t, v2::VB, &Default::default()).expect("figuren");
     let sk = (1. + q.p.lyft / 300.).clamp(0.4, 1.);
-    svgr!(<g>{if q.y == 0. { svgr!(<ellipse cx={q.x + q.p.x} cy="-4" rx={270. * sk} ry="27" fill="#000" opacity={0.1 * sk} />) } else { Svgr::empty() }}
+    svgr!(<g>{if q.y == 0. { svgr!(<ellipse cx={q.x + q.p.x} cy="-2" rx={330. * sk} ry="40" fill="url(#skugga)" opacity={sk} />) } else { Svgr::empty() }}{fartstreck(q)}
         <g transform={format!("translate({:.2} {:.2}) translate({} {})", q.x, q.y, v2::VB.0 - 512., v2::VB.1 - d.fot())}>{inne}</g></g>)
 }
 /// rävens armar en gång till, över kotten (samma räkning som i kritan::v2::rut när armarna är framför kroppen)
@@ -114,7 +115,35 @@ fn sak<'a>(c: C<'_, 'a, '_>, id: &str, fil: &str, [px, py]: [f64; 2], [x, y]: [f
     let (w, h) = (im.metadata.width as f64, im.metadata.height as f64);
     svgr!(<g transform={format!("translate({x:.2} {y:.2}) rotate({v:.2}) scale({s}) translate({} {})", -160. - px, -160. - py)}>{v2::ram(id, (-160., -160., w + 320., h + 320.), s * z, 0., svgr!(<image href={im.href()} width={w} height={h} />))}</g>)
 }
-fn skugga<'a>(x: f64, rx: f64) -> S<'a> { svgr!(<ellipse cx={x} cy="-4" rx={rx} ry={(rx * 0.09).clamp(12., 28.)} fill="#000" opacity="0.09" />) }
+fn skugga<'a>(x: f64, rx: f64) -> S<'a> { svgr!(<ellipse cx={x} cy="-2" rx={rx * 1.2} ry={(rx * 0.13).clamp(16., 42.)} fill="url(#skugga)" opacity="0.9" />) }
+/// en liten dammtuss i golvets färg: a 0–1 åldern (växer, lyfter och tonas bort)
+fn tuss<'a>(x: f64, y: f64, dir: f64, a: f64, s: f64, op: f64) -> S<'a> {
+    if a <= 0. || a >= 1. || op <= 0.01 { return Svgr::empty(); }
+    let e = 1. - (1. - a) * (1. - a); let r = s * (20. + 34. * e); let (cx, cy) = (x + dir * s * 150. * e, y - 16. - s * 44. * e);
+    svgr!(<g fill="#DDD0BC" opacity={(1. - a * a) * op}><circle cx={cx} cy={cy} r={r} /><circle cx={cx + dir * r * 0.95} cy={cy + r * 0.25} r={r * 0.7} /><circle cx={cx - dir * r * 0.85} cy={cy + r * 0.3} r={r * 0.58} /></g>)
+}
+/// tre korta kritstreck och små dammtussar bakom den som springer. Tussarna står kvar där foten satte ner (var 300:e px)
+fn fartstreck<'a>(q: &Q) -> S<'a> {
+    let (k, dir) = (q.fart.abs().min(1.), q.fart.signum()); if k < 0.04 || q.y != 0. { return Svgr::empty(); }
+    let streck: Vec<S<'a>> = [(-300., 0.), (-430., 1.9), (-545., 4.1)].iter().map(|(y, fas)| { let w = 0.5 + 0.5 * (q.x / 120. + fas).sin(); let x0 = q.x - dir * (345. + 45. * w);
+        svgr!(<line x1={x0} y1={*y} x2={x0 - dir * (80. + 120. * w)} y2={*y} opacity={0.3 + 0.5 * w} />) }).collect();
+    let n = (q.x * dir / 300.).floor();
+    let damm: Vec<S<'a>> = (0..3).map(|j| { let xk = (n - j as f64) * 300. * dir; tuss(xk - dir * 120., -4., -dir, ((q.x - xk).abs() / 880.).min(1.), 0.62, 0.9 * k) }).collect();
+    svgr!(<g>{damm}<g stroke="#fff" stroke-width="11" stroke-linecap="round" opacity={0.62 * k}>{streck}</g></g>)
+}
+/// poff: två dammtussar åt var sitt håll när någon landar. (raden, s, x, hur långt ut de börjar, storlek)
+const POFF: &[(&str, f64, f64, f64, f64)] = &[("10s", 0.85, STUBBE + 686., 150., 0.8), ("15", 0.9, RUMPAN, 270., 1.4), ("16", 0.85, RUMPAN, 270., 1.4), ("19s", 0.95, RUMPAN, 190., 0.95)];
+fn poff<'a>(t: f64) -> Vec<S<'a>> {
+    POFF.iter().flat_map(|&(id, s0, x, ut0, s)| { let a = (t - rad(id).t0 - s0) / 0.75; [tuss(x - ut0, -6., -1., a, s, 0.95), tuss(x + ut0, -6., 1., a, s, 0.95)] }).collect()
+}
+/// kotten i tassen följer kroppen när räven tar sats. TASS gäller i viloläget [lutning, böj, sträck]
+fn i_tassen(q: &Q, [l0, b0, s0]: [f64; 3]) -> [f64; 2] {
+    let rot = |[x, y]: [f64; 2], v: f64| { let (s, c) = v.to_radians().sin_cos(); [x * c - y * s, x * s + y * c] };
+    let [x, y] = rot(TASS, -l0); let bx = x - y * (-b0).to_radians().tan();
+    let y1 = y - (q.f.strack + q.p.strack - s0) * 350.;
+    let p = rot([bx + y1 * (-q.p.boj).to_radians().tan(), y1], q.f.luta + q.p.luta + 2. * q.p.rikt);
+    [q.x + q.p.x + p[0], q.y + q.p.lyft + p[1]]
+}
 fn kullen<'a>(c: C<'_, 'a, '_>, fil: &str) -> S<'a> {
     let im = c.get_image(fil).expect("kullen"); let s = KULLE_B / 2752.;
     svgr!(<image href={im.href()} x={KULLE - KULLE_B / 2.} y={-1250. * s} width={im.metadata.width as f64 * s} height={im.metadata.height as f64 * s} />)
@@ -162,15 +191,15 @@ fn kottarna(t: f64) -> (Vec<Kotte>, bool) {
     let l = (0..3).filter_map(|i| {
         let (u, s, f, n) = (tas_upp()[i], slapp()[i], fangas()[i], laggs()[i]);
         let v0 = [-6., 8., 3.][i];
-        if t < u + 0.5 { let k = ut(t, u, u + 0.5); return Some(Kotte { p: bage([KAST_K[i], -128.], [F + TASS[0], TASS[1]], 40., k), v: v0 * (1. - k), bakom: false }); }
-        if t < s { let k = stund(t, s - 0.4, s + 0.2, 0.3); return Some(Kotte { p: [F + TASS[0] - 35. * k, TASS[1] - 40. * k], v: -10. * k, bakom: false }); }
-        if t < s + FLYKT { let k = (t - s) / FLYKT; return Some(Kotte { p: kast_punkt(i, k, false), v: 300. * k, bakom: k > 0.5 }); }
+        if t < u + 0.5 { let k = ut(t, u, u + 0.5); return Some(Kotte { i, p: bage([KAST_K[i], -128.], [F + TASS[0], TASS[1]], 40., k), v: v0 * (1. - k), bakom: false }); }
+        if t < s { let k = stund(t, s - 0.4, s + 0.2, 0.3); return Some(Kotte { i, p: [F + TASS[0] - 35. * k, TASS[1] - 40. * k], v: -10. * k, bakom: false }); }
+        if t < s + FLYKT { let k = (t - s) / FLYKT; return Some(Kotte { i, p: kast_punkt(i, k, false), v: 300. * k, bakom: k > 0.5 }); }
         if t < f - FLYKT { return None; }
-        if t < f { let k = 1. - (f - t) / FLYKT; return Some(Kotte { p: kast_punkt(i, k, true), v: 360. * k, bakom: k < 0.45 }); }
-        if t < f + IN { haller = true; let p = mix2([F + MOTE[0], MOTE[1]], [F, MAGE], ut(t, f, f + IN)); return Some(Kotte { p, v: 0., bakom: false }); }
+        if t < f { let k = 1. - (f - t) / FLYKT; return Some(Kotte { i, p: kast_punkt(i, k, true), v: 360. * k, bakom: k < 0.45 }); }
+        if t < f + IN { haller = true; let p = mix2([F + MOTE[0], MOTE[1]], [F, MAGE], ut(t, f, f + IN)); return Some(Kotte { i, p, v: 0., bakom: false }); }
         let k = ut(t, n, n + 0.6);
-        if t < n + 0.6 { if k < 0.15 { haller = true; } return Some(Kotte { p: bage([F, MAGE], [FANGAD[i], -128.], 60., k), v: v0 * k, bakom: false }); }
-        Some(Kotte { p: [FANGAD[i], -128.], v: v0, bakom: false })
+        if t < n + 0.6 { if k < 0.15 { haller = true; } return Some(Kotte { i, p: bage([F, MAGE], [FANGAD[i], -128.], 60., k), v: v0 * k, bakom: false }); }
+        Some(Kotte { i, p: [FANGAD[i], -128.], v: v0, bakom: false })
     }).collect();
     (l, haller)
 }
@@ -181,9 +210,11 @@ impl Film {
     fn rig(&self, d: Djur) -> &Rigg { if d == Rav { &self.r } else { &self.l } }
     fn sta(&self, d: Djur, min: &str, titt: [f64; 2], x: f64, t: f64) -> Q {
         let (r, o) = (self.rig(d), d as usize as f64);
-        let mut f = r.blinka(&r.uttryck(min), t + 0.7 * o); f.titt = titt;
-        let p = liv(&f, &r.pose0(), t + 1.1 * o);
-        Q { f, p, x, y: 0. }
+        let mut f = r.uttryck(min); f.titt = titt;
+        let (f, p) = r.vila(&f, &r.pose0(), t + 2.3 * o);
+        let f = r.blinka(&f, t + 0.7 * o);
+        let mut p = liv(&f, &p, t + 1.1 * o); p.svans += 3.5 * (2.6 * t + 1.7 * o).sin();
+        Q { f, p, x, y: 0., fart: 0. }
     }
     fn min(&self, d: Djur, q: &mut Q, min: &str, k: f64) { let r = self.rig(d); let titt = q.f.titt; q.f = Ansikte { titt, ..r.blanda(&q.f, &r.uttryck(min), k) }; }
     fn pose(&self, d: Djur, q: &mut Q, p: &Pose, k: f64) { q.p = self.rig(d).blanda_rak(&q.p, p, k); }
@@ -196,14 +227,18 @@ impl Film {
         let kant = (s - s0).min(s1 - s);
         let (_, p) = r.steg((x - x0).abs() / steg / 2.4, mjuk(kant / 0.3), dir, 0., &StegTal { luta: 3., boj: false });
         let k = mjuk(kant / 0.35);
-        Q { f: Ansikte { titt: mix2(q.f.titt, [6. * dir, 0.], k), ..q.f }, p: r.blanda_rak(&q.p, &p, k), x, y: 0. }
+        let mut p = r.blanda_rak(&q.p, &p, k); p.svans += 7. * k * (PI * (x - x0).abs() / steg - 0.7).sin();
+        Q { f: Ansikte { titt: mix2(q.f.titt, [6. * dir, 0.], k), ..q.f }, p, x, y: 0., fart: 0. }
     }
     /// smyger: låg kropp och höga, långsamma steg. lag 0–1: ännu lägre med öronen bakåt
-    fn smyg(&self, x: f64, x0: f64, lag: f64, t: f64) -> Q {
+    /// fi: stegens fas (π per steg). paus −1 … 1: står stilla på tå och lyssnar, bakåt (+) eller ut mot oss (−), med öronen upp
+    fn smyg(&self, x: f64, fi: f64, lag: f64, paus: f64, t: f64) -> Q {
         let mut q = self.sta(Rav, "nyfiken", [7., 0.], x, t);
-        let fi = PI * (x - x0) / 135.; let f = fi.sin();
-        q.p.rikt = 0.8; q.p.bada = 1.; q.p.strack = -0.13 - 0.08 * lag; q.p.bred = 0.05 + 0.02 * lag; q.p.luta = 3. + 1.5 * f; q.p.lyft = -5. * f.abs();
-        q.p.ben = [14. * f, 14. * f]; q.p.ben_y = [-62. * (-f).max(0.), -62. * f.max(0.)]; q.p.oron = [10. + 12. * lag, 10. + 12. * lag]; q.p.svans = 6. * (fi - 0.8).sin();
+        let (f, pa) = (fi.sin(), paus.abs());
+        q.p.rikt = 0.8 - 0.35 * pa; q.p.bada = 1.; q.p.strack = -0.13 - 0.08 * lag + 0.04 * pa; q.p.bred = 0.05 + 0.02 * lag; q.p.luta = 3. + 1.5 * f - 1.5 * pa; q.p.lyft = -5. * f.abs();
+        q.p.ben = [14. * f, 14. * f]; q.p.ben_y = [-62. * (-f).max(0.), -62. * f.max(0.)]; let o = 10. + 12. * lag - 15. * pa; q.p.oron = [o, o - 6. * pa * (2. * PI * 1.4 * t).sin()];
+        q.p.svans = 6. * (fi - 0.8).sin() + 6. * pa * (2. * PI * 1.5 * t).sin();
+        q.f.titt[0] -= if paus > 0. { 15. * paus } else { 7. * pa };
         q
     }
     /// bakom stubben: g −1 … 1 kikar fram åt vänster eller höger, 0 gömd
@@ -217,7 +252,9 @@ impl Film {
     fn balans(&self, x: f64, v: f64, t: f64) -> Q {
         let mut q = self.sta(Rav, "klurig", [3., 6.], x, t); q.y = STOCK_Y;
         let (w, fi) = ((2. * PI * 0.42 * t).sin(), PI * (x - UPPE[0]) / 62.); let f = fi.sin();
-        q.p.armar = [84. + 9. * w, 84. - 9. * w]; q.p.luta = 4.5 * v * w; q.p.svans = -13. * v * (2. * PI * 0.42 * t - 0.5).sin(); q.p.ben_y = [-26. * (-f).max(0.), -26. * f.max(0.)]; q.p.ben = [6. * f, 6. * f];
+        let w2 = (2. * PI * 0.42 * t - 0.6).sin();
+        q.p.armar = [82. + 13. * v.min(1.6) * w, 82. - 13. * v.min(1.6) * w]; q.p.luta = 4.5 * v * w; q.p.boj = -2.6 * v * w2; q.p.svans = -15. * v * w2; q.p.oron = [5. * v * w2, -5. * v * w2];
+        q.p.ben_y = [-30. * (-f).max(0.), -30. * f.max(0.)]; q.p.ben = [7. * f, 7. * f]; q.f.tungan = [0.75, 0.3, 12.];
         q
     }
     fn sitt(&self) -> Pose { let mut p = self.r.pose("sitter"); p.ben = [46., 46.]; p.ben_y = [-36., -36.]; p.ben_s = [0.3, 0.3]; p.armar = [14., 14.]; p }
@@ -225,8 +262,9 @@ impl Film {
     fn spring(&self, d: Djur, min: &str, x: f64, dir: f64, k: f64, t: f64) -> Q {
         let mut q = self.sta(d, min, [6. * dir * k, 0.], x, t);
         let (_, mut p) = self.rig(d).steg(x.abs() / 190. / 2.4, 1., dir, 0., &StegTal { luta: 3., boj: false });
-        p.luta += 7. * dir; p.lyft *= 1.8; for n in 0..2 { p.ben[n] *= 1.6; p.ben_y[n] *= 1.35; } if d == Rav { p.svans = -8.; }
-        self.pose(d, &mut q, &p, k);
+        let fi = x.abs() / 190. * PI;
+        p.luta += 7. * dir; p.lyft *= 1.8; for n in 0..2 { p.ben[n] *= 1.6; p.ben_y[n] *= 1.35; p.oron[n] += 7. + 3. * (2. * fi).sin(); } p.svans = if d == Rav { -8. } else { 0. } + 7. * (2. * fi - 0.9).sin();
+        self.pose(d, &mut q, &p, k); q.fart = dir * k;
         q
     }
     /// ett lopp från x0 till x1 mellan s0 och s1, mjukt i starten och slutet
@@ -260,13 +298,23 @@ impl Film {
         q.p.oron = [11. * k * w(1.), -11. * k * w(1.)]; q.p.svans += 17. * k * w(1.3); q.p.armar = [q.p.armar[0] + 14. * k * w(0.3), q.p.armar[1] - 14. * k * w(0.3)];
     }
 
+    /// i luften (l 0–1 genom hoppet): öronen och svansen släpar efter, fötterna dras upp lite
+    fn luft(&self, q: &mut Q, l: f64) {
+        if l <= 0. || l >= 1. { return; }
+        let (kant, v) = (mjuk(l / 0.12) * mjuk((1. - l) / 0.12), 1. - 2. * l);
+        for n in 0..2 { q.p.oron[n] += 9. * v * kant; q.p.ben_y[n] -= 20. * kant; } q.p.svans += 11. * v * kant;
+    }
+
     fn scen(&self, id: &str, s: f64, t: f64) -> Scen {
         let r = rad(id); let (tal, ts, d) = (r.tal - r.t0, r.slut_tal - r.t0, r.slut - r.t0);
         let nr: i32 = id[..2].parse().unwrap(); let svar = id.ends_with('s');
         let (kottar, haller) = kottarna(t);
-        let mut sc = Scen { kam: hel(0., 0.78), rav: None, lamm: None, lager: Lager::Framme, kottar, haller };
+        let mut sc = Scen { kam: hel(0., 0.78), rav: None, lamm: None, lager: Lager::Framme, kottar, haller, svis: 0. };
         // räven väntar till höger om stubben … varje del har en egen väg i x som bara beror på filmens tid
         let smyg_x = || mix(START, 440., lin(t, rad("03").t0, rad("06").slut));
+        // smyger på tå: ett steg, stannar och lyssnar, ett steg till. (x, stegens fas, pausen −1 … 1)
+        let smyg = || { let (a, dd, n) = smyg_steg(); let u = ((t - a) / dd).clamp(0., n as f64); let (i, fr) = (u.floor(), u.fract());
+            let g = (i + ut(fr, 0., 0.62)) / n as f64; (mix(START, 440., g), PI * n as f64 * g, stund(fr, 0.62, 1., 0.14) * if i as i32 % 2 == 0 { 1. } else { -1. }) };
         let bal_x = || mix(UPPE[0], UPPE[1], lin(t, rad("11").t0, rad("14").slut));
         match (nr, svar) {
             (0..=1, _) => {   // introt som i 112: titeln poppar in, räven går in under den, ser upp på den och vinkar. Kameran går mjukt in
@@ -278,13 +326,13 @@ impl Film {
             }
             (2, _) => { sc.kam = [START + 60., -430., 1.25]; let mut q = self.sta(Rav, "glad", [0., 0.], START, t); self.min(Rav, &mut q, "busig", ut(s, 0.2, 0.6)); q.f.titt = [9. * ut(s, ts, ts + 0.3), 0.]; q.p.rikt = 0.5 * ut(s, ts, ts + 0.4); sc.rav = Some(q); }
             (3..=6, false) => {
-                let x = smyg_x(); let mut q = self.smyg(x, START, if nr == 6 { 1. } else { 0. }, t);
+                let x = smyg_x(); let (rx, fi, paus) = smyg(); let mut q = self.smyg(rx, fi, if nr == 6 { 1. } else { 0. }, paus, t);
                 self.min(Rav, &mut q, "busig", match nr { 3 => 1. - ut(s, 0.3, 0.7), 4 => stund(s, tal, d - 0.3, 0.3), 6 => ut(s, 0.3, 0.6), _ => 0. });
                 sc.kam = match nr { 5 => [x + 30., -290., 1.55], 6 => [x + 90., -330., 1.25], _ => hel(x + 260., 0.78) }; sc.rav = Some(q);
             }
             (6, true) => {   // fnissar, och smyger in bakom stubben
                 sc.kam = hel(900., 0.78);
-                let mut q = self.smyg(mix(440., STUBBE, ut(s, 0.7, 3.)), 440., 0.6, t); self.min(Rav, &mut q, "fnissig", stund(s, 0., 0.9, 0.2));
+                let x = mix(440., STUBBE, ut(s, 0.7, 3.)); let mut q = self.smyg(x, PI * (x - 440.) / 140., 0.6, 0., t); self.min(Rav, &mut q, "fnissig", stund(s, 0., 0.9, 0.2));
                 let g = self.kika(0., t); let k = ut(s, 1.9, 3.); q.p = self.r.blanda_rak(&q.p, &g.p, k); sc.rav = Some(q);
             }
             // gömd bakom stubben: bara öronen och svansen syns, och de kan inte vara stilla. Den duckar en gång i pausen
@@ -295,21 +343,25 @@ impl Film {
                 let o = 13. * g * match nr { 7 => ryck(0.5) + ryck(ts + 1.7), 8 => ryck(0.7), 9 => ryck(0.2) + ryck(1.2), _ => ryck(0.9) };
                 q.p.oron[0] += o; q.p.oron[1] -= o; q.p.svans += g * (-6. + 9. * (2. * PI * 0.8 * t).sin());
                 q.p.strack += g * 0.05;
-                if nr == 7 { q.p.strack -= 0.17 * stund(s, ts + 0.4, ts + 1.5, 0.25); }
+                // tittut: ögonen kommer upp över stubben och ser sig om. I gisspausen duckar den sedan helt
+                let upp = match nr { 7 => stund(s, ts + 0.4, ts + 1.4, 0.28), 9 => stund(s, 0.25, d - 0.1, 0.4), _ => 0. };
+                q.p.strack += KIK * upp; q.p.lyft -= 90. * upp; q.p.oron = [q.p.oron[0] - 6. * upp, q.p.oron[1] - 6. * upp]; q.f.titt = [q.f.titt[0] + 9. * upp * (2. * PI * 0.5 * (s - 0.3)).sin(), -3. * upp];
+                if nr == 7 { q.p.strack -= 0.15 * stund(s, ts + 1.35, ts + 2.25, 0.2); }
+                if nr == 8 { q.p.svans += 13. * stund(s, tal, d, 0.3) * (2. * PI * 2.2 * t).sin(); }
                 self.min(Rav, &mut q, "jatteglad", fram);
-                sc.kam = match nr { 7 => hel(STUBBE, 0.78), 8 => hel(STUBBE + 60., 1.0), 9 => [STUBBE + 110., -470., 1.55], _ => hel(STUBBE + 200., 0.82) };
+                sc.kam = match nr { 7 => hel(STUBBE, 0.78), 8 => hel(STUBBE + 60., 1.0), 9 => [STUBBE + 80., -540., 1.4], _ => hel(STUBBE + 200., 0.82) };
                 sc.rav = Some(q);
             }
             (10, true) => {   // ett glatt hopp, till stocken och upp
                 sc.kam = hel(2150., 0.66); let x0 = STUBBE + 520. * 1.32;
                 let mut q = self.ga(Rav, self.sta(Rav, "jatteglad", [0., 0.], x0, t), x0, 1870., s, 0.9, 1.8, 105.);
                 let g = self.kika(1.32, t); let k = 1. - ut(s, 0., 0.3); q.p = self.r.blanda_rak(&q.p, &g.p, k);
-                let l = lin(s, 0.3, 0.85); q.p.lyft -= 240. * l * (1. - l);
-                if s > 1.9 { let l = lin(s, 2.2, 2.9); q.p.strack -= 0.07 * stund(s, 1.95, 2.3, 0.15) + 0.06 * stund(s, 2.85, 3.15, 0.12); let p = bage([1870., 0.], [UPPE[0], STOCK_Y], 130., l); q.x = p[0]; q.y = p[1];
+                let l = lin(s, 0.3, 0.85); q.p.lyft -= 240. * l * (1. - l); self.luft(&mut q, l); q.p.strack -= 0.05 * stund(s, 0.83, 1.1, 0.1);
+                if s > 1.9 { let l = lin(s, 2.2, 2.9); self.luft(&mut q, l); q.p.strack -= 0.07 * stund(s, 1.95, 2.3, 0.15) + 0.06 * stund(s, 2.85, 3.15, 0.12); let p = bage([1870., 0.], [UPPE[0], STOCK_Y], 130., l); q.x = p[0]; q.y = p[1];
                     let b = self.balans(UPPE[0], 0.6, t); let k = ut(s, 2.8, 3.3); q.p = self.r.blanda_rak(&q.p, &b.p, k); self.min(Rav, &mut q, "klurig", k); }
                 sc.rav = Some(q);
             }
-            (11..=14, false) => { let x = bal_x(); sc.kam = match nr { 13 => [x + 40., STOCK_Y - 110., 1.9], _ => hel(STOCK, 0.67) }; let mut q = self.balans(x, 1., t); if nr == 14 { self.min(Rav, &mut q, "glad", ut(s, 0.2, 0.6)); } sc.rav = Some(q); }
+            (11..=14, false) => { let x = bal_x(); sc.kam = match nr { 13 => [x + 40., STOCK_Y - 110., 1.9], _ => hel(STOCK, 0.67) }; let oj = if nr == 11 { stund(s, ts + 0.8, ts + 2.1, 0.35) } else { 0. }; let mut q = self.balans(x, 1. + 0.8 * oj, t); self.min(Rav, &mut q, "overraskad", 0.85 * oj); if nr == 14 { self.min(Rav, &mut q, "glad", ut(s, 0.2, 0.6)); } sc.rav = Some(q); }
             (14, true) => { sc.kam = [STOCK + 60., -790., 1.05]; let mut q = self.balans(UPPE[1], 1. + 0.7 * ut(s, 0.9, 1.8), t); self.min(Rav, &mut q, "mallig", stund(s, 0., 1.4, 0.3)); self.min(Rav, &mut q, "forvanad", ut(s, 1.3, 1.6)); q.f.titt = [0., 0.]; sc.rav = Some(q); }
             (15..=16, _) => {   // glider ner på rumpan, blir förvånad och skrattar; klättrar upp igen i gisspausen och ramlar en gång till på ordet
                 sc.kam = hel(2850., 0.67);
@@ -318,7 +370,7 @@ impl Film {
                 let q = if nr == 15 {
                     if s < ts + 0.7 { let mut q = ner(s, 0.15); self.min(Rav, &mut q, "skrattar", ut(s, 1.7, 2.)); if s > 1.8 { q.p.strack += 0.012 * (2. * PI * 3. * s).sin() * stund(s, 1.8, tal, 0.2); } q }
                     else { let l = lin(s, ts + 1.05, ts + 1.75); let mut q = self.sta(Rav, "glad", [0., 0.], RUMPAN, t); let si = self.sitt(); self.pose(Rav, &mut q, &si, 1. - ut(s, ts + 0.7, ts + 1.05));
-                        let p = bage([RUMPAN, 0.], [UPPE[1], STOCK_Y], 130., l); q.x = p[0]; q.y = p[1]; let b = self.balans(UPPE[1], 1.5, t); let k = ut(s, ts + 1.6, ts + 2.); q.p = self.r.blanda_rak(&q.p, &b.p, k); self.min(Rav, &mut q, "klurig", k); q }
+                        let p = bage([RUMPAN, 0.], [UPPE[1], STOCK_Y], 130., l); q.x = p[0]; q.y = p[1]; self.luft(&mut q, l); let b = self.balans(UPPE[1], 1.5, t); let k = ut(s, ts + 1.6, ts + 2.); q.p = self.r.blanda_rak(&q.p, &b.p, k); self.min(Rav, &mut q, "klurig", k); q }
                 } else { let mut q = ner(s, 0.1); self.min(Rav, &mut q, "skrattar", ut(s, tal + 0.2, tal + 0.5)); q };
                 sc.rav = Some(q);
             }
@@ -327,25 +379,43 @@ impl Film {
                 sc.kam = hel(2620., 0.64);
                 let mut q = self.ga(Rav, self.sta(Rav, "glad", [0., 0.], RUMPAN, t), RUMPAN, 1870., s, 0.5, 4., 150.); let si = self.sitt(); self.pose(Rav, &mut q, &si, 1. - ut(s, 0., 0.45));
                 if s < 4.1 { sc.lager = Lager::BakomStocken; }
-                if s > 4.1 { let l = lin(s, 4.35, 5.05); let p = bage([1870., 0.], [UPPE[0], STOCK_Y], 130., l); q.p.strack -= 0.07 * stund(s, 4.1, 4.45, 0.15); q.x = p[0]; q.y = p[1];
+                if s > 4.1 { let l = lin(s, 4.35, 5.05); self.luft(&mut q, l); let p = bage([1870., 0.], [UPPE[0], STOCK_Y], 130., l); q.p.strack -= 0.07 * stund(s, 4.1, 4.45, 0.15); q.x = p[0]; q.y = p[1];
                     if s > 4.95 { let x = mix(UPPE[0], UPPE[1], lin(s, 5.2, d)); let b = self.balans(x, 0.8, t); q.p = self.r.blanda_rak(&q.p, &b.p, ut(s, 4.95, 5.35)); q.x = if s > 5.05 { x } else { q.x }; self.min(Rav, &mut q, "stolt", ut(s, 5., 5.4)); } }
                 sc.rav = Some(q);
             }
             (19, true) => {
                 sc.kam = hel(mix(3000., 3700., ut(s, 0.6, 3.)), 0.62); let l = lin(s, 0.25, 0.95);
                 let mut q = self.ga(Rav, self.sta(Rav, "stolt", [6., 0.], RUMPAN, t), RUMPAN, F, s, 1.5, 3.2, 125.); let b = self.balans(UPPE[1], 0.5, t); q.p = self.r.blanda_rak(&q.p, &b.p, 1. - ut(s, 0.1, 0.7)); q.p.strack -= 0.07 * stund(s, 0.92, 1.25, 0.13);
-                if s < 1.3 { let p = bage([UPPE[1], STOCK_Y], [RUMPAN, 0.], 110., l); q.x = p[0]; q.y = p[1]; } sc.rav = Some(q);
+                if s < 1.3 { let p = bage([UPPE[1], STOCK_Y], [RUMPAN, 0.], 110., l); q.x = p[0]; q.y = p[1]; self.luft(&mut q, l); } sc.rav = Some(q);
             }
             (20..=30, _) => {
-                sc.kam = match nr { 22 | 21 => [F + 60., -430., 1.1], 24 => [F + 170., -430., 1.5], 28 => [F, -330., 1.7], 30 => [F + 80., -430., 1.], _ => hel(5010., 0.5) };
+                // halvbild när räven tar sats och när den kramar kotten, helbild när kotten flyger (klipp i kastet och efter fångsten)
+                let (vid, kast, fanga, nara) = (hel(5010., 0.5), [F + 60., -430., 1.1], [F - 40., -430., 1.05], [F + 170., -430., 1.5]);
+                let (sl, fa) = (slapp(), fangas());
+                sc.kam = match nr { 20 => if t < sl[0] + 0.12 { hel(F + 330., 0.8) } else { vid }, 21 | 22 => kast, 23 => if t < sl[1] + 0.12 { kast } else { vid }, 24 => nara, 25 if !svar => if t < sl[2] + 0.12 { nara } else { vid },
+                    26 => if t < fa[0] - 0.45 || t > fa[1] - FLYKT - 0.15 { vid } else { fanga }, 27 => if t < fa[1] - 0.45 { vid } else { fanga }, 28 => [F, -330., 1.7], 29 => if t < fa[2] - 0.45 { vid } else { fanga }, 30 => fanga, _ => vid };
                 let mut q = self.sta(Rav, "glad", [7., -3.], F, t);
-                // armen fram när en kotte tas upp, bakåt och fram i kastet
-                for i in 0..3 { let (u, sl) = (tas_upp()[i], slapp()[i]); let k = stund(t, u, sl + 0.7, 0.4);
-                    if k > 0. { let mut p = self.r.pose("nar"); p.bada = 0.; p.rikt = 0.6; p.luta = -5. * stund(t, sl - 0.45, sl + 0.05, 0.25) + 6. * stund(t, sl, sl + 0.6, 0.2); self.pose(Rav, &mut q, &p, k); self.min(Rav, &mut q, "jatteglad", ut(t, sl + 0.1, sl + 0.4)); } }
-                if nr == 22 { self.min(Rav, &mut q, "fnissig", ut(s, 0.1, 0.4)); let (f, p) = self.r.skaka_huvud(&q.f, &q.p, s - 0.1, 1.2, 2.); q.f = f; q.p = p; }
+                // armen fram när en kotte tas upp. Kastet: tar sats bakåt och ner, och följer med framåt upp på tå
+                for i in 0..3 { let (u, sl) = (tas_upp()[i], sl[i]); let k = stund(t, u, sl + 0.85, 0.4);
+                    if k > 0. { let mut p = self.r.pose("nar"); p.bada = 0.; p.rikt = 0.6; p.luta = 0.; self.pose(Rav, &mut q, &p, k);
+                        let vila = [q.f.luta + q.p.luta + 2. * q.p.rikt, q.p.boj, q.f.strack + q.p.strack];
+                        let (w, f) = (ut(t, sl - 0.62, sl - 0.3) * (1. - ut(t, sl - 0.15, sl)), stund(t, sl, sl + 0.8, 0.2));
+                        q.p.luta += -9. * w + 6. * f; q.p.boj += -4. * w + 3. * f; q.p.strack += -0.065 * w + 0.035 * f; q.p.bred += 0.03 * w; q.p.lyft -= 16. * f;
+                        q.p.oron = [q.p.oron[0] + 8. * w - 6. * f, q.p.oron[1] + 8. * w - 6. * f]; q.p.svans += 12. * w - 9. * f;
+                        self.min(Rav, &mut q, "klurig", w); self.min(Rav, &mut q, "jatteglad", ut(t, sl + 0.1, sl + 0.4));
+                        if t >= u + 0.5 && t < sl { let p = i_tassen(&q, vila); if let Some(k) = sc.kottar.iter_mut().find(|k| k.i == i) { k.p = p; k.v = q.f.luta + q.p.luta + 2. * q.p.rikt - vila[0]; } } } }
+                if nr == 21 { self.min(Rav, &mut q, "skeptisk", ut(s, tal + 0.3, tal + 0.8)); }
+                if nr == 22 { self.min(Rav, &mut q, "skeptisk", 1. - ut(s, 0., 0.3)); self.min(Rav, &mut q, "fnissig", ut(s, 0.1, 0.4)); let (f, p) = self.r.skaka_huvud(&q.f, &q.p, s - 0.1, 1.2, 2.); q.f = f; q.p = p; }
+                if nr == 24 { let (f, p) = self.r.nicka(&q.f, &q.p, s - tal - 0.5, 1.3, 2.); q.f = f; q.p = p; }
                 // kotten som flyger: blicken följer den
-                if nr >= 25 && t > slapp()[2] + FLYKT { self.min(Rav, &mut q, if svar { "stolt" } else { "nyfiken" }, 1.); for f in fangas() { let k = stund(t, f - FLYKT + 0.3, f + 0.1, 0.25); if k > 0. { self.min(Rav, &mut q, "forvanad", k); q.f.titt = [8. * k, -9. * k]; } } }
-                for i in 0..3 { let (f, n) = (fangas()[i], laggs()[i]); let k = stund(t, f, n + 0.2, IN); self.famn(&mut q, k); q.p.strack -= 0.05 * stund(t, f - 0.02, f + 0.4, 0.12); if t > f && t < n { self.min(Rav, &mut q, "jatteglad", ut(t, f, f + 0.2)); q.f.titt = [0., 6.]; } }
+                if nr >= 25 && t > sl[2] + FLYKT { self.min(Rav, &mut q, if svar { "stolt" } else { "nyfiken" }, 1.); for f in fa { let k = stund(t, f - FLYKT + 0.3, f + 0.1, 0.25); if k > 0. { self.min(Rav, &mut q, "forvanad", k); q.f.titt = [8. * k, -9. * k]; } } }
+                // fångar: kotten trycker räven lite bakåt, öronen och svansen far efter, och sedan vaggar den kotten
+                for i in 0..3 { let (f, n) = (fa[i], laggs()[i]); let k = stund(t, f, n + 0.2, IN); self.famn(&mut q, k); q.p.strack -= 0.05 * stund(t, f - 0.02, f + 0.4, 0.12);
+                    let (st, va) = (stund(t, f, f + 0.6, 0.14), stund(t, f + 0.7, n.min(rad("30").slut), 0.3)); let lu = -4.5 * st + 2.4 * va * (2. * PI * 0.8 * (t - f)).sin();
+                    q.p.luta += lu; q.p.oron = [q.p.oron[0] + 9. * st, q.p.oron[1] + 9. * st]; q.p.svans += 10. * st + 6. * va * (2. * PI * 0.8 * (t - f) - 0.7).sin();
+                    if t > f && t < n { self.min(Rav, &mut q, "jatteglad", ut(t, f, f + 0.2)); q.f.titt = [0., 6.];
+                        let v = (q.f.luta + q.p.luta).to_radians() * ut(t, f, f + IN); if let Some(k) = sc.kottar.iter_mut().find(|k| k.i == i) { k.p = [k.p[0] - MAGE * v.sin(), k.p[1] + MAGE * (v.cos() - 1.)]; k.v += v.to_degrees(); } } }
+                if nr == 28 { self.min(Rav, &mut q, "kawaii", 1.); q.f.titt = [0., 0.]; }
                 if nr == 30 { self.min(Rav, &mut q, "tanker", ut(s, 0.2, 0.6)); q.f.titt = mix2(mix2([0., 10.], [10., 0.], ut(s, 1., 1.4)), [0., 0.], ut(s, ts + 0.3, ts + 0.7)); }
                 sc.rav = Some(q);
             }
@@ -395,8 +465,9 @@ impl Film {
                     _ => {   let fm = if nr == 43 { ut(s, 0.05, 0.5) } else { 1. }; if nr == 43 { q.p.rikt = 0.8 * (1. - ut(s, 0., 0.4)); q.f.titt = mix2([10., -8.], [0., 0.], ut(s, 0., 0.4)); self.min(Lamm, &mut l, "fnissig", 1. - ut(s, 0., 0.4)); }
                         self.magen(Lamm, &mut l, fm);   // viftar: stora mjuka vift med svansen, som stannar i 44 och 45
                         let k = match nr { 43 => ut(s, 0.3, 0.9), 44 => 1. - ut(s, 0., 0.35), 45 => 0., 46 => ut(s, 0., 0.3), _ => 1. };
-                        let w = (2. * PI * 1.3 * t).sin(); q.p.svans = k * (-14. + 24. * w); self.magen(Rav, &mut q, fm); q.p.luta += 1.6 * k * w; q.p.x += 7. * k * w;   // händerna på magen: en lyft arm skymmer svansen och ser ut som en vinkning
-                        if nr == 45 { self.min(Rav, &mut q, "fnissig", ut(s, 0.1, 0.4)); let (f, p) = self.r.skaka_huvud(&q.f, &q.p, s - 0.1, 1.2, 2.); q.f = f; q.p = p; self.min(Lamm, &mut l, "fnissig", ut(s, 0.3, 0.6)); }
+                        let w = (2. * PI * 1.3 * t).sin(); q.p.svans = k * (-14. + 24. * w); sc.svis = k * (2. * PI * 1.3 * t).cos(); self.magen(Rav, &mut q, fm); q.p.luta += 1.6 * k * w; q.p.x += 7. * k * w;   // händerna på magen: en lyft arm skymmer svansen och ser ut som en vinkning
+                        if nr == 44 { self.min(Rav, &mut q, "skeptisk", ut(s, tal + 0.3, tal + 0.8)); }
+                        if nr == 45 { self.min(Rav, &mut q, "skeptisk", 1. - ut(s, 0., 0.3)); self.min(Rav, &mut q, "fnissig", ut(s, 0.1, 0.4)); let (f, p) = self.r.skaka_huvud(&q.f, &q.p, s - 0.1, 1.2, 2.); q.f = f; q.p = p; self.min(Lamm, &mut l, "fnissig", ut(s, 0.3, 0.6)); }
                         if nr >= 46 { self.min(Rav, &mut q, "jatteglad", 1.); }
                         if nr == 49 { l.f.titt = [0., 0.]; self.min(Lamm, &mut l, "jatteglad", 1.); l.p.svans = 22. * (2. * PI * 2.1 * t).sin(); l.p.luta += 1.4 * w; }
                     }
@@ -413,9 +484,21 @@ impl Film {
                     if d == Rav { sc.rav = Some(q) } else { sc.lamm = Some(q) } } }
             }
         }
+        // räven ser upp på märket när det poppar in, med öronen upp och en liten sträckning
+        if let (Some(m), Some(q)) = (MARKE.iter().find(|m| m.0 == id && ["04", "12", "23", "27", "46"].contains(&id)), sc.rav.as_mut()) {
+            let a = tal + ordet(id); let (k, sida) = (stund(s, a + 0.08, a + 1.15, 0.2), if m.1 > 960. { 1. } else { -1. });
+            q.f.titt = mix2(q.f.titt, [8. * sida, -9.], k); q.p.strack += 0.022 * stund(s, a + 0.1, a + 0.55, 0.16); q.p.oron = [q.p.oron[0] - 6. * k, q.p.oron[1] - 6. * k]; }
         sc
     }
 }
+/// svansens fäste från fötterna, riktningen i vila (grader, medurs från höger) och spetsens avstånd: för svisstrecken
+const SVANS: [f64; 2] = [178., -145.];
+const SVANS_V: f64 = -36.;
+const SVANS_R: f64 = 348.;
+/// hur högt räven sträcker sig när den kikar över stubben
+const KIK: f64 = 0.3;
+/// smygstegen: (start, s per steg, antal) från rad 03 till rad 06, ett steg och en liten paus
+fn smyg_steg() -> (f64, f64, usize) { let (a, b) = (rad("03").t0 + 0.3, rad("06").slut); let n = ((b - a) / 1.45).round() as usize; (a, (b - a) / n as f64, n) }
 /// titelns ord poppar in från 0,12 s med 0,2 s emellan, och flyger upp ur bild före närbilden (rad 02)
 fn titel_ut() -> f64 { rad("02").t0 - 0.95 }
 /// titeln på väggen ovanför räven (världens px), samma som i 112
@@ -423,7 +506,7 @@ fn titeln<'a>(t: f64) -> S<'a> {
     let u0 = titel_ut(); if t > u0 + 0.8 { return Svgr::empty(); }
     let sv = |f: f64, x: f64| (2. * PI * f * x).sin();
     let lyft = |i: usize| { let k = ut(t, u0 + 0.07 * i as f64, u0 + 0.07 * i as f64 + 0.5); 560. * k * k };
-    let ord: Vec<S<'a>> = [("Vad", -435., "#FAF8F2", -2.), ("gör", -108., "#FAF8F2", 1.5), ("räven?", 325., "#FFD978", -1.)].into_iter().enumerate().map(|(i, (o, x, farg, v))| {
+    let ord: Vec<S<'a>> = [("Vad", -435., "#FAF8F2", -2.), ("gör", -108., "#FAF8F2", 1.5), ("räven?", 325., "#FAF8F2", -1.)].into_iter().enumerate().map(|(i, (o, x, farg, v))| {
         let a = 0.12 + 0.2 * i as f64; let k = ut(t, a, a + 0.16); if k <= 0. { return Svgr::empty(); }
         let s = k * (1. + 0.07 * stund(t, a + 0.06, a + 0.44, 0.15));
         svgr!(<g transform={format!("translate({x} {:.1}) rotate({:.1}) scale({s:.3})", 3. * sv(0.3, t + 0.9 * i as f64) - lyft(i), v - 7. * (1. - k))} font-family="Fredoka" font-weight="600" font-size="165" text-anchor="middle">
@@ -465,7 +548,21 @@ fn marken<'a>(c: C<'_, 'a, '_>, r: &Rad, t: f64) -> Vec<S<'a>> {
     if nr < 50 { return MARKE.iter().enumerate().filter(|(_, m)| m.0 == r.id).map(|(i, m)| ett(i, m.1, m.2, 360., r.tal + ordet(r.id), 1e9)).collect(); }
     let a = rad("50"); let dy = if nr == 60 { 1080. * ut(t, r.t0, r.t0 + 1.2) * 1.15 } else { 0. };
     let mut l: Vec<(bool, S<'a>)> = (0..9).map(|i| { let k = i as f64; let o = rad(["51", "52", "53", "54", "55", "56", "57", "58", "59"][i]); let stor = stund(t, o.tal - 0.1, o.slut_tal + 0.5, 0.25);
-        (stor > 0., ett(i, if i < 5 { 960. + (k - 2.) * 350. } else { 960. + (k - 6.5) * 350. }, if i < 5 { 300. } else { 700. } + dy, 310. + 70. * stor, a.t0 + 1.3 + 0.2 * k, 1e9)) }).collect();
+        let (x, y) = (if i < 5 { 960. + (k - 2.) * 350. } else { 960. + (k - 6.5) * 350. }, if i < 5 { 300. } else { 700. } + dy);
+        // märket gör sitt ord: (dx, dy, vridning, höjd)
+        let (u, w) = (t - o.tal, |f: f64| (2. * PI * f * (t - o.tal)).sin());
+        let [mx, my, mv, ms] = match i {
+            0 => [34. * w(0.75), -12. * w(1.5).abs(), 3. * w(0.75), 0.],                                             // smyger: på tå åt sidan
+            1 => { let g = stund(u, 0.15, 1.15, 0.22); [0., 46. * g, 0., -0.34 * g] }                             // gömmer sig: duckar och kommer upp
+            2 => [0., 0., 9. * w(0.6), 0.],                                                                          // balanserar: vajar
+            3 => { let g = stund(u, 0.1, 1.2, 0.2); [16. * g, 30. * stund(u, 0.45, 1.2, 0.14), 20. * g, -0.08 * stund(u, 0.5, 0.9, 0.1)] }   // ramlar: tippar och dunsar
+            4 => { let l = lin(u, 0.1, 0.85); [0., -62. * (PI * l).sin(), -8. * (2. * PI * l).sin(), 0.] }           // kastar: en båge upp
+            5 => { let g = stund(u, 0.1, 0.75, 0.14); [0., 34. * g, 0., -0.12 * g] }                              // fångar: tar emot
+            6 => [58. * w(1.1), -8. * w(2.2).abs(), 5. * (2. * PI * 1.1 * u).cos(), 0.],                              // springer: fram och tillbaka
+            7 => [5. * w(3.2), 0., 7. * w(3.2), 0.],                                                                  // skakar på sig
+            _ => [0., 0., 12. * w(1.6), 0.] }.map(|v| v * stor.min(1.));
+        let m = ett(i, x, y, 310. + 70. * stor, a.t0 + 1.3 + 0.2 * k, 1e9);
+        (stor > 0., svgr!(<g transform={format!("translate({:.1} {:.1}) rotate({mv:.2}) scale({:.3}) translate({} {})", x + mx, y + 150. + my, 1. + ms, -x, -y - 150.)}>{m}</g>)) }).collect();
     l.sort_by_key(|m| m.0); l.into_iter().map(|m| m.1).collect()
 }
 
@@ -485,13 +582,14 @@ const LJUDEN: &[(&str, char, f64, &str, f32)] = &[("00", 'b', 0.12, "pop/pop-1",
     ("51", 'e', 0.05, "smyg/smyg-2", 0.3), ("52", 'e', 0.05, "rav-fniss/rav-fniss-4", 0.18), ("53", 'e', 0.05, "tra-knarr/tra-knarr-1", 0.22), ("54", 'e', 0.05, "landa-mjuk/landa-mjuk-5", 0.25), ("55", 'e', 0.05, "frukt-kast/frukt-kast-1", 0.22), ("56", 'e', 0.05, "landa-mjuk/landa-mjuk-4", 0.25), ("57", 'e', 0., "smasteg/smasteg-1", 0.22), ("58", 'e', 0., "prassel-gras/prassel-gras-1", 0.22), ("59", 'e', 0., "svansvift/svansvift-1", 0.2),
     ("60", 't', 0.9, "rav-gullig/rav-gullig-8", 0.35), ("60", 't', 2.2, "ba-gullig/ba-gullig-8", 0.35)];
 /// steg: (rad, s från, s till, s mellan stegen, mapp, antal filer, volym)
-const STEG: &[(&str, f64, f64, f64, &str, usize, f32)] = &[("01", 0.1, 2.2, 0.3, "steg", 4, 0.25), ("03", 0.3, 99., 1.5, "smyg", 5, 0.4), ("04", 0.3, 99., 1.5, "smyg", 5, 0.4), ("05", 0.3, 99., 1.5, "smyg", 5, 0.45), ("06", 0.3, 99., 1.5, "smyg", 5, 0.25), ("06s", 1., 3., 0.6, "smyg", 5, 0.3), ("10s", 1., 1.7, 0.35, "steg", 4, 0.25), ("19", 0.7, 3.9, 0.35, "steg", 4, 0.25), ("19s", 1.6, 3.1, 0.35, "steg", 4, 0.25), ("31", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("32", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("33", 0., 99., 0.2, "smasteg", 2, 0.25), ("35", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("36", 0., 99., 0.2, "smasteg", 2, 0.4), ("37", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("37", 4., 99., 0.2, "smasteg", 2, 0.3), ("38", 0.2, 3., 0.2, "smasteg", 2, 0.3)];
+const STEG: &[(&str, f64, f64, f64, &str, usize, f32)] = &[("01", 0.1, 2.2, 0.3, "steg", 4, 0.25), ("06s", 1., 3., 0.6, "smyg", 5, 0.3), ("10s", 1., 1.7, 0.35, "steg", 4, 0.25), ("19", 0.7, 3.9, 0.35, "steg", 4, 0.25), ("19s", 1.6, 3.1, 0.35, "steg", 4, 0.25), ("31", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("32", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("33", 0., 99., 0.2, "smasteg", 2, 0.25), ("35", 0.2, 99., 0.2, "smasteg", 2, 0.3), ("36", 0., 99., 0.2, "smasteg", 2, 0.4), ("37", 0.2, 1.6, 0.2, "smasteg", 2, 0.3), ("37", 4., 99., 0.2, "smasteg", 2, 0.3), ("38", 0.2, 3., 0.2, "smasteg", 2, 0.3)];
 const FX: f32 = 1.6;
 fn ljuden() -> Vec<Ljud> {
     let bit = |t0: f64, fil: String, vol: f32| Ljud { namn: fil.rsplit('/').next().unwrap().into(), fil, t0: t0 as f32, t1: None, vol, fin: 0.01, fut: 0. };
     let mut l: Vec<Ljud> = LJUDEN.iter().map(|(id, v, s, fil, vol)| { let r = rad(id); bit(match v { 'b' => r.t0, 't' => r.tal, _ => r.slut_tal } + s, format!("assets/ljud/effekter/{fil}.m4a"), vol * FX) }).collect();
     let mut k = 0;
     for (id, a, b, d, mapp, n, vol) in STEG { let r = rad(id); let mut u = *a; while u < b.min(r.slut - r.t0 - 0.2) { k += 1; l.push(bit(r.t0 + u, format!("assets/ljud/effekter/{mapp}/{mapp}-{}.m4a", 1 + k % n), vol * FX)); u += d; } }
+    { let (a, d, n) = smyg_steg(); l.extend((0..n).map(|i| { let t0 = a + (i as f64 + 0.55) * d; bit(t0, format!("assets/ljud/effekter/smyg/smyg-{}.m4a", 1 + i % 5), if t0 > rad("06").t0 { 0.25 } else { 0.4 } * FX) })); }
     l.extend(MARKE.iter().enumerate().map(|(i, m)| bit(rad(m.0).tal + ordet(m.0), format!("assets/ljud/effekter/pop/pop-{}.m4a", 1 + i % 4), 0.35 * FX)));
     l.extend((0..9).map(|i| bit(rad("50").t0 + 1.3 + 0.2 * i as f64, format!("assets/ljud/effekter/pop/pop-{}.m4a", 1 + i % 4), 0.22 * FX)));
     l.extend(FILM.iter().filter_map(|r| r.fil.clone().map(|f| bit(r.tal, f, 1.))));
@@ -511,7 +609,9 @@ impl Video for Film {
     fn render_frame<'a>(&'a self, frame: Frame, c: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = ((frame.seconds() as f64 * Self::FPS as f64).round() + 0.01) / Self::FPS as f64;
         let r = vid(t); let s = t - r.t0; let sc = self.scen(r.id, s, t);
-        let [cx, cy, z] = sc.kam;
+        // kameran andas: en knappt märkbar, långsam rörelse (6 px i bild), så att stilla bilder inte är helt frusna
+        let kam = { let [x, y, z] = sc.kam; [x + 6. / z * (2. * PI * t / 11.).sin(), y + 3.5 / z * (2. * PI * t / 7.3 + 1.).sin(), z] };
+        let [cx, cy, z] = kam;
         let syns = |x: f64, w: f64| (x - cx).abs() < 960. / z + w;
         let kotte = |i: usize, k: &Kotte| sak(c, &format!("kotte{i}"), "kotte-v2-premium.png", [346., 440.], k.p, KOTTE_B / 693., k.v, z);
         let fig = |d: Djur| { let q = if d == Rav { &sc.rav } else { &sc.lamm }; q.as_ref().filter(|q| syns(q.x, 600.)).map(|q| figur(c, d, q, z, t)) };
@@ -528,15 +628,27 @@ impl Video for Film {
         if syns(STOCK, 420.) { l.push(skugga(STOCK, 400.)); l.push(sak(c, "stock", "stock-abc.png", [435., 484.], [STOCK, 12.], 820. / 871., 0., z)); }
         for (i, k) in sc.kottar.iter().enumerate().filter(|(i, k)| !k.bakom && k.p[1] > -129. && !(sc.haller && *i == 9)) { if syns(k.p[0], 200.) { l.push(skugga(k.p[0], 85.)); l.push(kotte(i, k)); } }
         if sc.lager == Lager::Framme || (31..=36).contains(&r.id[..2].parse::<i32>().unwrap()) { l.extend(fig(Rav)); if sc.lager == Lager::Framme { l.extend(fig(Lamm)); } }
+        l.extend(poff(t));
+        // svansens vift: två små kritbågar efter svansspetsen, starkast när svansen far som fortast
+        if let (true, Some(q)) = (sc.svis.abs() > 0.2, &sc.rav) { let (v, dir) = (SVANS_V + q.p.svans, sc.svis.signum()); let op = ((sc.svis.abs() - 0.2) / 0.5).min(1.) * 0.75;
+            let bage = |r: f64, a: f64, b: f64| { let pt = |g: f64| { let g = (v + g).to_radians(); format!("{:.1} {:.1}", q.x + q.p.x + SVANS[0] + r * g.cos(), SVANS[1] + r * g.sin()) }; format!("M{} A{r} {r} 0 0 {} {}", pt(-dir * a), if dir > 0. { 1 } else { 0 }, pt(-dir * b)) };
+            l.push(svgr!(<g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity={op}><path d={bage(SVANS_R, 20., 4.)} /><path d={bage(SVANS_R - 36., 24., 9.)} /></g>)); }
         if syns(STUBBE, 460.) { l.push(skugga(STUBBE, 440.)); l.push(sak(c, "stubbe", "stubbe.png", [556., 718.], [STUBBE, 18.], 897. / 1068., 0., z)); }
         for (i, k) in sc.kottar.iter().enumerate().filter(|(_, k)| !k.bakom && k.p[1] <= -129.) { if syns(k.p[0], 200.) { l.push(kotte(i, k)); } }
         if let (true, Some(q)) = (sc.haller, &sc.rav) { l.push(armar(c, q)); }
         if let (true, Some(q)) = ((0..3).any(|i| t > tas_upp()[i] + 0.42 && t < slapp()[i] + 0.03), &sc.rav) { l.push(tassen(c, q)); }
+        for f in fangas() { l.extend(v2::gnistor((t - f) / 0.32, F + MOTE[0] + 20., MOTE[1], [128., 58.])); }
         if r.id != "38" { l.extend(graset(&sc, r.id, t)); }
         let textur = c.get_image("papper-textur.png").map(|im| svgr!(<image href={im.href()} width="1920" height="1920" opacity="0.3" style="mix-blend-mode:soft-light" />));
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+            <defs>
+                <radialGradient id="skugga"><stop offset="0" stop-color="#2a2018" stop-opacity="0.2" /><stop offset="0.55" stop-color="#2a2018" stop-opacity="0.1" /><stop offset="1" stop-color="#2a2018" stop-opacity="0" /></radialGradient>
+                <radialGradient id="ljus" cx="0.3" cy="0.12" r="0.85"><stop offset="0" stop-color="#fff6dc" stop-opacity="0.2" /><stop offset="1" stop-color="#fff6dc" stop-opacity="0" /></radialGradient>
+                <radialGradient id="vinjett" cx="0.5" cy="0.5" r="0.75"><stop offset="0.62" stop-color="#16283a" stop-opacity="0" /><stop offset="1" stop-color="#16283a" stop-opacity="0.13" /></radialGradient>
+            </defs>
             <rect width="1920" height="1080" fill="#FAF8F2" />
-            <g transform={format!("translate(960 540) scale({z}) translate({} {})", -cx, -cy)}>{vaggen(c, sc.kam)}{titeln(t)}{l}</g>
+            <g transform={format!("translate(960 540) scale({z}) translate({} {})", -cx, -cy)}>{vaggen(c, kam)}{titeln(t)}{l}</g>
+            <rect width="1920" height="1080" fill="url(#ljus)" /><rect width="1920" height="1080" fill="#FFC98A" opacity="0.07" style="mix-blend-mode:soft-light" /><rect width="1920" height="1080" fill="url(#vinjett)" />
             {marken(c, r, t)}{textur}
         </svg>)
     }
