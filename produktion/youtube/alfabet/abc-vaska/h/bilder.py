@@ -4,7 +4,7 @@ from PIL import Image
 
 VASKA = "lime"
 PLAGG = "cowboyhatt/cut/cowboyhatt.png"
-SAKER = {"hopprep": "hopprep/cut/hopprep.png", "ho": "ho-bal/cut/ho-bal.png", "sadel": "sadel/cut/sadel.png", "hink": "hink-oppen/cut/hink-oppen.png", "harborste": "harborste/cut/harborste.png"}      # sadeln stannar hemma
+SAKER = {"hopprep": "hopprep/cut/hopprep.png", "ho": "ho-bal/cut/ho-bal.png", "sadel": "sadel/cut/sadel.png", "hink": "hink-oppen/cut/hink-oppen.png", "harborste": "harborste/cut/harborste-2.png"}      # sadeln stannar hemma
 BREDD = {"hopprep": 700, "ho": 700, "sadel": 680, "hink": 690, "harborste": 710}
 UTAN_TON = {"hopprep", "sadel", "hink", "harborste"}      # de har redan en mörkare linje i egen färg; höet är ljust
 SILUETT = {}

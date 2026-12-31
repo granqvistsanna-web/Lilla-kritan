@@ -1,0 +1,73 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1354 frames
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float2 vTransformedCoords_3_S0 [[user(locn1)]];
+  10	};
+  11	struct Outputs {
+  12	    half4 sk_FragColor [[color(0)]];
+  13	};
+  14	struct uniformBuffer {
+  15	float4 sk_RTAdjust;
+  16	float3x3 umatrix_S1_c0;
+  17	float4 urectUniform_S2_c0_c0;
+  18	array<half3, 4> uedgeArray_S2;
+  19	float2 u_skRTFlip;
+  20	};
+  21	struct Globals {
+  22	    sampler2D uTextureSampler_0_S1;
+  23	    constant uniformBuffer* _anonInterface0;
+  24	};
+  25	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(0)]], sampler uTextureSampler_0_S1_Smplr [[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  26	Globals _globals{{uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, &_anonInterface0};
+  27	(void)_globals;
+  28	Outputs _out;
+  29	(void)_out;
+  30	half4 outputColor_S0 = _in.vcolor_S0;
+  31	half4 output_S1 = sample(_globals.uTextureSampler_0_S1, _in.vTransformedCoords_3_S0) * outputColor_S0.w;
+  32	float _9_alpha = 1.0;
+  33	float _10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[0]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  34	_9_alpha *= saturate(_10_edge);
+  35	_10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[1]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  36	_9_alpha *= saturate(_10_edge);
+  37	_10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[2]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  38	_9_alpha *= saturate(_10_edge);
+  39	_10_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[3]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  40	_9_alpha *= saturate(_10_edge);
+  41	half _12_coverage;
+  42	{
+  43	half4 _13_dists4 = saturate(half4(1.0h, 1.0h, -1.0h, -1.0h) * half4(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xyxy - _globals._anonInterface0->urectUniform_S2_c0_c0));
+  44	half2 _14_dists2 = (_13_dists4.xy + _13_dists4.zw) - 1.0h;
+  45	_12_coverage = _14_dists2.x * _14_dists2.y;
+  46	}
+  47	half4 output_S2 = half4(_12_coverage) * half(_9_alpha);
+  48	{
+  49	_out.sk_FragColor = output_S1 * output_S2;
+  50	}
+  51	return _out;
+  52	}
+  53	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 136/1354 (10%) 38.3s
+frames 271/1354 (20%) 50.3s
+frames 407/1354 (30%) 67.0s
+frames 542/1354 (40%) 85.0s
+frames 677/1354 (50%) 93.0s
+frames 813/1354 (60%) 99.6s
+frames 948/1354 (70%) 106.9s
+frames 1084/1354 (80%) 116.6s
+frames 1219/1354 (90%) 126.2s
+frames 1354/1354 (100%) 138.9s
+wrote film/en/del-washingtontornet-snabb.mp4 in 152.1s
+film/en/del-washingtontornet-snabb.mp4 frames 0..1354 (0.00s..45.13s) 960x540 in 152.2s

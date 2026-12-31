@@ -1,22 +1,23 @@
 stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1293 (ska vara < 0)
 rendering 1010 frames
 stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1293 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
-frames 101/1010 (10%) 3.3s
-frames 202/1010 (20%) 4.2s
-frames 303/1010 (30%) 5.0s
-frames 404/1010 (40%) 5.9s
-frames 505/1010 (50%) 6.9s
-frames 606/1010 (60%) 8.0s
-frames 707/1010 (70%) 9.9s
-frames 808/1010 (80%) 11.2s
-frames 909/1010 (90%) 12.7s
-frames 1010/1010 (100%) 14.2s
-wrote film/polen-visenten-snabb.mp4 in 16.9s
-film/polen-visenten-snabb.mp4 frames 0..1010 (0.00s..33.67s) 960x540 in 16.9s
+stoppet före: djurets högerkant i fönstret vid start -1293 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'pl-dis' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 101/1010 (10%) 11.2s
+frames 202/1010 (20%) 15.1s
+frames 303/1010 (30%) 18.0s
+frames 404/1010 (40%) 21.1s
+frames 505/1010 (50%) 24.9s
+frames 606/1010 (60%) 26.7s
+frames 707/1010 (70%) 28.1s
+frames 808/1010 (80%) 30.4s
+frames 909/1010 (90%) 34.4s
+frames 1010/1010 (100%) 36.5s
+wrote film/polen-visenten-snabb.mp4 in 37.9s
+film/polen-visenten-snabb.mp4 frames 0..1010 (0.00s..33.67s) 960x540 in 37.9s

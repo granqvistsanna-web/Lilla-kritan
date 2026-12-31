@@ -1,6 +1,6 @@
-//! 119 Bussen till Sydpolen, slutet (STOPP=slut-sydpolen): återblicken, framme vid den blå isgrottan och hej då, utsidan. Samma kamera, buss och takt som slut_polen.rs.
+//! 119 Bussen till Sydpolen, slutet (STOPP=slut-sydpolen): återblicken, framme vid stolpen på Sydpolen och hej då, utsidan. Samma kamera, buss och takt som slut_polen.rs.
 //! Tiderna skrivs av TIDER=<mapp> till slut-sydpolen.json. Replikernas längder: sydpolen_rader.rs.
-use crate::{blink, bump, gulkrita, mjuk, paris::{defs, skugga, slag, stall, Pose}, paris_matt::Bild, sydpolen::*, sydpolen_matt::*, sydpolen_rader::*, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
+use crate::{blink, bump, gulkrita, mjuk, paris::{defs, skugga, stall, Pose}, paris_matt::Bild, sydpolen::*, sydpolen_matt::*, sydpolen_rader::*, tona_in, Stopp, StoppFilm, HEIGHT, WIDTH};
 use fframes::three_d::*;
 use fframes::{AudioMap, Duration, FFramesContext, Frame, Svgr, Video};
 use kresa_savann::Ute;
@@ -8,11 +8,11 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// albatrossen, sjöelefanten, späckhuggaren, pingvinerna, istappen, isgrottan, vågen: 2,15 s emellan
+/// albatrossen, sjöelefanten, späckhuggaren, pingvinerna, huset på ben, den röda båten, stolpen: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.31;
-/// bussen stannar strax efter vågen, med isgrottan bakom
-const T_BROMS: f64 = ORD[6] + 2.2;
+/// bussen bromsar redan före "Och stolpen", så att den rullar sakta fram till stolpen medan ordet sägs och stannar vid den (Sanna 30/12: stolpen i stället för isgrottan)
+const T_BROMS: f64 = ORD[6] - 0.3;
 const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
 const T_TACK: f64 = T_FRAMME + R58 + 0.6;
@@ -31,11 +31,13 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 
 // ---- platserna (m), som slut_paris.rs ----
 const Z: f32 = -0.45;
-/// isgrottan står långt bort
-fn ord_z(i: usize) -> f32 { if i == 5 { -1.0 } else { Z } }
+/// huset på ben står långt bort, stolpen står där bussen stannar. Vikarna (späckhuggarens och båtens) ligger en bit bakom vägen, så att hela iskanten syns
+/// ovanför bussens hjul och bussen aldrig kör över vattnet (inget går genom något)
+fn ord_z(i: usize) -> f32 { match i { 2 | 5 => VIK_Z, 4 => -1.05, 6 => STOLPEN.0, _ => Z } }
+const VIK_Z: f32 = -0.85;
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
-const ORD_X: [f64; 7] = [1230., 1230., 1230., 1300., 1250., 1180., 1240.];
+const ORD_X: [f64; 7] = [1230., 1230., 1230., 1300., 1250., 1060., 1240.];
 const HEL_D: f32 = 2.1;
 const HEL_X: f64 = 560.;
 /// riggarnas höjd (m, hela 1000-riggen): albatrossen, sjöelefanten, späckhuggaren, pingvinen. Bussen är 0,22 m hög
@@ -43,12 +45,12 @@ const HOJD: [f64; 4] = [0.25, 0.32, 0.27, 0.215];
 const FOT: [Djur; 4] = [Djur::Albatross, Djur::Sjoelefant, Djur::Spackhuggare, Djur::Pingvin];
 /// pingvinernas plats på iskanten (m från mitten) och storlek, iskantens höjd
 const PING: [(f64, f64); 3] = [(-0.15, 1.), (0.02, 0.91), (0.155, 0.62)]; const KANT_M: f64 = 0.095;
-/// istapparna på sitt block: blockets höjd, istapparnas höjd och hur högt spetsen hänger
-const BLOCK_M: f64 = 0.235; const ISTAPP_M: [f64; 2] = [0.215, 0.035];
-/// isgrottan när bussen är framme: z, höjden (m), x från bussen
-const GROTTAN: (f32, f64, f64) = (-0.95, 0.52, 0.50);
-/// hejdå-bilden, x från bussen (m) och z: de tre pingvinerna med den minsta i mitten, albatrossen, sjöelefanten, viken med späckhuggaren
-const VID: [(f64, f32); 6] = [(0.30, -0.40), (0.52, -0.40), (0.41, -0.36), (0.68, -0.47), (0.93, -0.50), (1.50, -0.75)];
+/// huset på ben och den röda båten: höjden (m). Båten ligger i en vik som är VIKEN m bred och sjunker SJUNKER av sin höjd under ytan
+const HUS_M: f64 = 0.40; const BAT_M: f64 = 0.20; const VIKEN: f64 = 0.72; const SJUNKER: f64 = 0.1;
+/// stolpen där bussen stannar: z, höjden (m), x från bussen. Samma stolpe poppar på sitt ord
+const STOLPEN: (f32, f64, f64) = (-0.62, 0.42, 0.60);
+/// hejdå-bilden, x från bussen (m) och z: de tre pingvinerna med den minsta i mitten, albatrossen, sjöelefanten, viken med späckhuggaren. Stolpen står mellan pingvinerna och albatrossen
+const VID: [(f64, f32); 6] = [(0.30, -0.40), (0.52, -0.40), (0.41, -0.36), (0.76, -0.47), (1.03, -0.50), (1.52, -0.75)];
 
 /// så mycket av himlen ligger ovanför bilden
 const UPP: f64 = 250.;
@@ -68,7 +70,7 @@ impl SlutSydpolen {
     pub fn new() -> Self {
         let ute = VagenIn::new(SAVANNEN);   // bara bussen och kameran används
         let f = ute.f as f64;
-        let x = std::array::from_fn(|i| kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - ord_z(i)) as f64 / f);
+        let x = std::array::from_fn(|i| if i == 6 { buss_x(SLUT) + STOLPEN.2 } else { kam_x(ORD[i]) + (ORD_X[i] - 960.) * (K0[2] - ord_z(i)) as f64 / f });
         let ny = |djur, s| StoppFilm::new(Stopp { djur, ..s }, None);
         SlutSydpolen { x, djur: [ny("albatrossliten", ALBATROSSEN), ny("sjoelefantliten", SJOELEFANTEN), ny("spackhuggareliten", SPACKHUGGAREN), ny("pingvinliten", PINGVINERNA)], ute }
     }
@@ -93,15 +95,24 @@ impl SlutSydpolen {
     }
     #[allow(clippy::too_many_arguments)]
     fn sak<'a>(&self, t: f64, k: Vec3, b: Bild, x: f64, z: f32, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (sx, sy, m) = self.plats(k, x, z); stall(t, b, sx, sy, h * m, vand, 0., ctx) }
-    /// saken med gul kritkontur på sitt ord, `lyft` m över marken. `bild` ritar den med foten i (0, 0) och höjden 1 × hp px
+    /// huset eller stolpen med gul kritkontur på sitt ord. Konturen ritas runt saken utan mark (ren), så att den inte går runt skuggan och snön vid foten
     #[allow(clippy::too_many_arguments)]
-    fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, bh: f64, sk: f64, lyft: f64, bild: impl Fn(f64) -> Svgr<'a>) -> Svgr<'a> {
-        let (sx, mark, m) = self.plats(k, self.x[i], ord_z(i)); let sy = mark - lyft * m; let (hp, w) = (h * m, h * m * bh);
-        if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
-        let s = 1. + 0.05 * bump(t, ORD[i] - 0.25, 0.45); let b = || fframes::svgr!(<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4})")}>{bild(hp)}</g>);
+    fn sak_ord<'a>(&self, i: usize, t: f64, k: Vec3, h: f64, ren: Bild, stor: Bild, liten: Bild, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (sx, sy, m) = self.plats(k, self.x[i], ord_z(i)); let hp = h * m; let w = hp * ren.1; if sx + w < -100. || sx - w > 2020. { return Svgr::empty(); }
+        let s = 1. + 0.05 * bump(t, ORD[i] - 0.25, 0.45); let b = |b: Bild| fframes::svgr!(<g transform={format!("translate({sx:.1} {sy:.1}) scale({s:.4})")}>{crate::kopenhamn::bild(b, 0., 0., hp, false, ctx)}</g>);
         let [g, r] = gul(i, t, 1.);
-        let kontur = if g > 0. && t < T_TUT { gulkrita::kontur(&format!("sydpolen-ord{i}"), vec![b()], g, r, [sx, sy - hp / 2.], [sx - w / 2. - 30., sy - hp - 30., w + 60., hp + 60.]) } else { Svgr::empty() };
-        fframes::svgr!(<g>{if sk > 0. { fframes::svgr!(<g>{slag(sx, sy - 2., [0.4, 0.13], bild(hp))}{skugga(sx, sy, sk * w, 1.)}</g>) } else { Svgr::empty() }}{kontur}{b()}</g>)
+        let kontur = if g > 0. && t < T_TUT { gulkrita::kontur(&format!("sydpolen-ord{i}"), vec![b(ren)], g, r, [sx, sy - hp / 2.], [sx - w / 2. - 30., sy - hp - 30., w + 60., hp + 60.]) } else { Svgr::empty() };
+        fframes::svgr!(<g>{kontur}{b(if hp > 1.2 * 220. { stor } else { liten })}</g>)
+    }
+    /// den röda båten i sin vik: guppar lugnt, ligger en bit ner i vattnet, med ringar bakom och framför
+    fn baten<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let (x, y, m) = self.plats(k, self.x[5], VIK_Z); let hp = BAT_M * m; let w = hp * BAT.1; if x + 0.6 * VIKEN * m < -100. || x - 0.6 * VIKEN * m > 2020. { return Svgr::empty(); }
+        let s = 1. + 0.05 * bump(t, ORD[5] - 0.25, 0.45); let (v, dy) = (1.3 * (TAU * t / 3.4).sin(), 0.012 * hp * (TAU * t / 2.6).sin());
+        let b = || fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) rotate({v:.2}) scale({s:.4})", y + SJUNKER * hp + dy)}>{crate::kopenhamn::bild(BAT, 0., 0., hp, false, ctx)}</g>); let [g, r] = gul(5, t, 1.);
+        let yta = || fframes::svgr!(<clipPath id="slut-baten"><rect x={x - w} y={y - 2. * hp} width={2. * w} height={2. * hp} /></clipPath>);
+        let kontur = if g > 0. && t < T_TUT { gulkrita::kontur("sydpolen-ord5", vec![fframes::svgr!(<g clip-path="url(#slut-baten)">{b()}</g>)], g, r, [x, y - hp / 2.], [x - w / 2. - 30., y - hp - 30., w + 60., hp + 60.]) } else { Svgr::empty() };
+        let ring = |fram: bool| ringar(if fram { "slut-brf" } else { "slut-brb" }, t, x, y, 0.56 * w, 0.8, fram);
+        fframes::svgr!(<g>{self.vik(k, self.x[5], VIK_Z, VIKEN, ctx)}{yta()}{ring(false)}{kontur}<g clip-path="url(#slut-baten)">{b()}</g>{ring(true)}</g>)
     }
     /// djuret med fotpunkten på (x, y) i bild, m px per meter. i: 0 albatrossen, 1 sjöelefanten, 2 späckhuggaren (y = vattenytan), 3 pingvinen. st: storlek, ord: när det sägs, hej: när det nickar i hejdå-bilden
     #[allow(clippy::too_many_arguments)]
@@ -112,7 +123,7 @@ impl SlutSydpolen {
         let skala = 1. + if hel { 0. } else { 0.06 * bump(t, ord - 0.25, 0.45) }; let blinkar = [2.6 + f, 7.3 + f, 12.9 + f, K_HEL + 0.6 + 0.3 * f, K_HEL + 3. + 0.2 * f]; let g = if hel { [-1., 12.] } else { [1.5 * (t - ord + 0.25), 12. / s] };
         let docka = |dy: f64| fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4}) translate({} {})", y + dy, s * skala, -s0.fot[0], -s0.fot[1])}>{self.djur[i].sy_fri(1. - blink(t, &blinkar), g, &p, e, &format!("{n}"), ctx)}</g>);
         if i == 2 { let b = 260. * s; let vag = (0..=20).map(|j| { let a = x - 900. * s + 90. * s * j as f64; format!("{}{a:.1} {:.1}", if j == 0 { "" } else { " L" }, y + 5. * s * (a / (75. * s) + 1.7 * t).sin()) }).collect::<String>();
-            return fframes::svgr!(<g><clipPath id={format!("slut-ytan{n}")}><path d={format!("M{vag} L{:.1} -900 L{:.1} -900 Z", x + 900. * s, x - 900. * s)} /></clipPath><g clip-path={format!("url(#slut-ytan{n})")}>{docka(30. * s + 5. * s * (TAU * t / 3.2).sin())}</g>{crate::kopenhamn::ringar(t, x - 60. * s, y + 3., 1.25 * b, 0.9)}</g>); }
+            return fframes::svgr!(<g><clipPath id={format!("slut-ytan{n}")}><path d={format!("M{vag} L{:.1} -900 L{:.1} -900 Z", x + 900. * s, x - 900. * s)} /></clipPath>{ringar(&format!("slut-rb{n}"), t, x - 60. * s, y + 3., 0.7 * b, 0.9, false)}<g clip-path={format!("url(#slut-ytan{n})")}>{docka(30. * s + 5. * s * (TAU * t / 3.2).sin())}</g>{ringar(&format!("slut-rf{n}"), t, x - 60. * s, y + 3., 0.7 * b, 0.9, true)}</g>); }
         fframes::svgr!(<g>{skugga(x, y, [160., 430., 0., 150.][i] * s, 1.)}{docka(0.)}</g>)
     }
     /// en vik i isen: mitten på marken, bredden (m)
@@ -121,29 +132,21 @@ impl SlutSydpolen {
     /// återblickens djur och saker
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, dz: f32, h: f64| self.sak(t, k, b, self.x[i] + dx, ord_z(i) + dz, h, false, ctx);
-        let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
-        let pa = |i: usize| { let (x, y, m) = self.plats(k, self.x[i], Z); [x, y, m] }; let ps = pa(3); let kant = pa(3);
+        let pa = |i: usize| { let (x, y, m) = self.plats(k, self.x[i], ord_z(i)); [x, y, m] }; let ps = pa(3); let kant = pa(3);
         let ping: Vec<Svgr<'a>> = PING.iter().enumerate().rev().map(|(n, &(dx, st))| self.djuret(3, n, t, [ps[0] + dx * ps[2], ps[1] - 0.72 * KANT_M * ps[2], ps[2]], st, ORD[3], 0., ctx)).collect();
-        let rull = 0.10 * (1. - mjuk((t - ORD[6] + 1.2) / 2.6)); let mut vp = pa(6); vp[0] += rull * vp[2];
-        fframes::svgr!(<g>{runt(HOG_LITEN, 1, 0.42, -0.2, 0.10)}{runt(HOG_LITEN, 4, -0.55, -0.2, 0.09)}{self.sak_ord(5, t, k, 0.40, GROTTA_LITEN.1, 0.5, 0., |hp| bild(if hp > 300. { GROTTA } else { GROTTA_LITEN }, hp))}
+        // längst bort först: huset och blocket bredvid det, sedan kullarna
+        fframes::svgr!(<g>{self.sak_ord(4, t, k, HUS_M, HUS_REN, HUS, HUS_LITEN, ctx)}{runt(BLOCK_1_LITEN, 4, -0.5, 0.02, 0.12)}{runt(HOG_LITEN, 1, 0.42, -0.2, 0.10)}{runt(HOG_LITEN, 5, -0.95, 0.15, 0.09)}
             {runt(BLOCK_2, 0, 0.25, -0.1, 0.17)}{self.djuret(0, 0, t, pa(0), 1., ORD[0], 0., ctx)}{self.djuret(1, 0, t, pa(1), 1., ORD[1], 0., ctx)}{runt(DRIVA_LAG_LITEN, 1, 0.13, 0.03, 0.07)}
-            {self.vik(k, self.x[2], Z, 0.80, ctx)}{self.djuret(2, 0, t, pa(2), 1., ORD[2], 0., ctx)}
-            {skugga(kant[0], kant[1] - 1., 0.33 * kant[2], 0.8)}{crate::kopenhamn::bild(ISKANT, kant[0], kant[1], KANT_M * kant[2], false, ctx)}{ping}
-            {runt(BLOCK_1, 4, 0., -0.01, BLOCK_M)}{self.sak_ord(4, t, k, ISTAPP_M[0], ISTAPPAR.1, 0., ISTAPP_M[1], |hp| bild(ISTAPPAR, hp))}
-            {self.vik(k, self.x[6] + 0.06, Z, 0.62, ctx)}{self.vagen_rullar(t, vp, ctx)}</g>)
+            {self.vik(k, self.x[2], VIK_Z, VIKEN, ctx)}{self.djuret(2, 0, t, pa(2), 1., ORD[2], 0., ctx)}
+            {crate::kopenhamn::bild(ISKANT, kant[0], kant[1], KANT_M * kant[2], false, ctx)}{ping}
+            {self.baten(t, k, ctx)}</g>)
     }
-    /// den låga vågen som rullar in mot isen: gungar framåt och står i vattnet
-    fn vagen_rullar<'a>(&self, t: f64, [x, y, m]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let hp = 0.135 * m; let w = hp * VAG_LITEN.1; if x + w < -100. || x - w > 2020. { return Svgr::empty(); } let s = 1. + 0.05 * bump(t, ORD[6] - 0.25, 0.45); let v = 2.2 * (TAU * t / 2.4).sin();
-        let b = || fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) rotate({v:.2}) scale({s:.4})", y + 0.012 * m)}>{crate::kopenhamn::bild(VAG_LITEN, 0., 0., hp, false, ctx)}</g>); let [g, r] = gul(6, t, 1.);
-        let kontur = if g > 0. && t < T_TUT { gulkrita::kontur("sydpolen-vagen", vec![b()], g, r, [x, y - hp / 2.], [x - w / 2. - 30., y - hp - 30., w + 60., hp + 60.]) } else { Svgr::empty() }; fframes::svgr!(<g>{kontur}{b()}{crate::kopenhamn::ringar(t, x, y + 0.012 * m, 0.5 * w, 0.6)}</g>)
-    }
-    /// framme: den blå isgrottan, och i hejdå-bilden alla djuren
+    /// framme: stolpen på Sydpolen, som poppar med gul kontur på sitt ord, och i hejdå-bilden alla djuren
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let xb = buss_x(SLUT); let (z, h, dx) = GROTTAN; let grotta = self.sak(t, k, GROTTA, xb + dx, z, h, false, ctx); let hog = |dx: f64, z: f32, h: f64| self.sak(t, k, HOG, xb + dx, z, h, false, ctx);
-        if !(K_HEL..K_NALLE).contains(&t) { return fframes::svgr!(<g>{hog(1.35, -1.2, 0.16)}{grotta}</g>); }
+        let xb = buss_x(SLUT); let stolpe = self.sak_ord(6, t, k, STOLPEN.1, STOLPE_REN, STOLPE, STOLPE_LITEN, ctx); let hog = |dx: f64, z: f32, h: f64| self.sak(t, k, HOG, xb + dx, z, h, false, ctx);
+        if !(K_HEL..K_NALLE).contains(&t) { return fframes::svgr!(<g>{hog(1.35, -1.2, 0.16)}{stolpe}</g>); }
         let pa = |i: usize| { let (x, y, m) = self.plats(k, xb + VID[i].0, VID[i].1); [x, y, m] };
-        fframes::svgr!(<g>{hog(-0.70, -0.9, 0.13)}{grotta}{self.vik(k, xb + VID[5].0, VID[5].1, 0.50, ctx)}{self.djuret(2, 0, t, pa(5), 1., 0., T_NICK + 0.2, ctx)}{self.djuret(1, 0, t, pa(4), 1., 0., T_NICK + 0.1, ctx)}{self.djuret(0, 0, t, pa(3), 1., 0., T_NICK, ctx)}
+        fframes::svgr!(<g>{hog(-0.70, -0.9, 0.13)}{stolpe}{self.vik(k, xb + VID[5].0, VID[5].1, 0.50, ctx)}{self.djuret(2, 0, t, pa(5), 1., 0., T_NICK + 0.2, ctx)}{self.djuret(1, 0, t, pa(4), 1., 0., T_NICK + 0.1, ctx)}{self.djuret(0, 0, t, pa(3), 1., 0., T_NICK, ctx)}
             {self.djuret(3, 0, t, pa(0), 1., 0., T_NICK, ctx)}{self.djuret(3, 1, t, pa(1), 0.91, 0., T_NICK + 0.15, ctx)}{self.djuret(3, 2, t, pa(2), 0.62, 0., T_NICK + 0.4, ctx)}</g>)
     }
     fn nallen(&self, t: f64) -> Ute { Ute { glad: 0.6, vrid: if t >= K_NARA { -18. } else { 10. }, ..Default::default() } }

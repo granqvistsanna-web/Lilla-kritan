@@ -56,7 +56,7 @@ import json
 karta = {r["namn"]: r["filer"] for r in json.loads((ROT / "verktyg/algljud.json").read_text())["reaktioner"]}
 rost = [(t0 + s, t0 + s + l) for _, t0, _, s, _, _, l in rep]
 tid = {sid: (t0, d) for sid, t0, d, _ in slag}
-alg, n = [], ord(b) - 97
+alg, n = [], sum(map(ord, b)) - 97      # "ae" är två tecken
 for sid, s0, namn, v in (("1a", 0.3, "aha", 0), ("2i", 0.5, "hihi", 0), ("3a", 0.3, "hmm", 0), ("3g", 2.4, "hmpf", 0), ("4i", 0.5, "hihi", 1), ("f2", 2.2, "suck", 0)):
     if sid not in tid: continue      # slaget är struket i den här filmen
     f = karta[namn][(n + v) % len(karta[namn])]; t0, d = tid[sid]; s = s0      # v: en annan fil andra gången samma känsla kommer

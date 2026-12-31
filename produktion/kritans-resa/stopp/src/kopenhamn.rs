@@ -42,7 +42,7 @@ pub fn molnen<'a>(t: f64, bx: f64, (fil, bh): Bild, lista: &[(f64, f64, f64)], c
     fframes::svgr!(<g>{v}</g>)
 }
 /// en bild med mitten nertill på (x, y)
-pub fn bild<'a>((fil, bh): Bild, x: f64, y: f64, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let w = h * bh; if h < 2. || !(-w..2400. + w).contains(&x) { return Svgr::empty(); }
+pub fn bild<'a>((fil, bh): Bild, x: f64, y: f64, h: f64, vand: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { let (y, h) = crate::paris::mark(fil, y, h); let w = h * bh; if h < 2. || !(-w..2400. + w).contains(&x) { return Svgr::empty(); }
     ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {y:.1}) scale({} 1)", if vand { -1 } else { 1 })} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />)).into() }
 /// lugna krusningar i vattnet mellan y0 och y1: ljusa och mörka kritstreck i rader, långsammast längst bort. b: bildens bredd
 pub fn krus<'a>(t: f64, s: f64, y0: f64, y1: f64, b: f64, k: f64) -> Svgr<'a> {

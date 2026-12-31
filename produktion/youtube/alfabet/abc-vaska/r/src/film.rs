@@ -4,10 +4,10 @@ use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
 const RADIO: SakTal = sak("radio.png", 620., 518., (310., 494.), (310., 494.), 0.50, None, &[]);
-const ROBOT: SakTal = sak("robot.png", 636., 700., (318., 640.), (318., 640.), 0.50, None, &[]);
+const ROBOT: SakTal = sak("robot.png", 636., 700., (315., 680.), (318., 640.), 0.50, None, &[]);
 const STEGE: SakTal = sak("stege.png", 640., 322., (320., 290.), (320., 290.), 0.50, None, &[]);
-const ROS: SakTal = sak("ros.png", 553., 760., (278., 640.), (278., 640.), 0.46, None, &[]);
-const RYGG: SakTal = sak("ryggsack.png", 543., 640., (272., 600.), (272., 600.), 0.60, None, &[]);
+const ROS: SakTal = sak("ros.png", 553., 760., (324., 690.), (278., 640.), 0.46, None, &[]);
+const RYGG: SakTal = sak("ryggsack.png", 543., 640., (277., 620.), (272., 600.), 0.60, None, &[]);
 
 const SLAG: &[Slag] = &[
     // öppningen: svävar in i rymdhjälm och pekar rakt upp
@@ -93,10 +93,10 @@ const FILM: Film = Film {
     plagg: [188., 154.5, 648., 512.5], plagg_under: false,
     ting: [
         Ting { bild: "radio", wh: [620., 518.], ord: "radio", tal: &RADIO, v: -6., ut: 1., hand: [949., 443.], slapp: [926., 429.] },
-        Ting { bild: "robot", wh: [636., 700.], ord: "robot", tal: &ROBOT, v: -4., ut: -1., hand: [950., 420.], slapp: [926., 406.] },
+        Ting { bild: "robot", wh: [636., 700.], ord: "robot", tal: &ROBOT, v: -4., ut: -1., hand: [950., 403.], slapp: [926., 389.] },
         Ting { bild: "stege", wh: [640., 322.], ord: "stege", tal: &STEGE, v: 0., ut: 1., hand: [HEMMA - 330., 740.], slapp: [950., 465.] },
-        Ting { bild: "ros", wh: [553., 760.], ord: "ros", tal: &ROS, v: -8., ut: -1., hand: [942., 440.], slapp: [916., 428.] },
-        Ting { bild: "ryggsack", wh: [543., 640.], ord: "ryggsäck", tal: &RYGG, v: -4., ut: 1., hand: [948., 400.], slapp: [924., 389.] },
+        Ting { bild: "ros", wh: [553., 760.], ord: "ros", tal: &ROS, v: -8., ut: -1., hand: [922., 423.], slapp: [896., 411.] },
+        Ting { bild: "ryggsack", wh: [543., 640.], ord: "ryggsäck", tal: &RYGG, v: -4., ut: 1., hand: [945., 390.], slapp: [921., 379.] },
     ],
     slag: SLAG,
     ja_s: [5.0, 4.0, 5.0, 2.2, 2.2],

@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+rendering 2573 frames
+stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 258/2573 (10%) 28.1s
+frames 515/2573 (20%) 39.3s
+frames 772/2573 (30%) 49.6s
+frames 1030/2573 (40%) 59.0s
+frames 1287/2573 (50%) 64.0s
+frames 1544/2573 (60%) 74.7s
+frames 1802/2573 (70%) 80.0s
+frames 2059/2573 (80%) 91.1s
+frames 2316/2573 (90%) 99.5s
+frames 2573/2573 (100%) 110.8s
+wrote film/en/del-fika-madagaskar-snabb.mp4 in 113.0s
+film/en/del-fika-madagaskar-snabb.mp4 frames 0..2573 (0.00s..85.77s) 960x540 in 113.0s

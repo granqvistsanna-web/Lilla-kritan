@@ -1,21 +1,88 @@
-rendering 513 frames
+rendering 438 frames
 stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1293 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -360 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -264 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1343 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1293 (ska vara < 0)
 WARN  usvgr::parser::filter: Filter 'boil-sak' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
 WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
-frames 52/513 (10%) 4.0s
-frames 103/513 (20%) 4.7s
-frames 154/513 (30%) 4.9s
-frames 206/513 (40%) 5.4s
-frames 257/513 (50%) 6.7s
-frames 308/513 (60%) 7.7s
-frames 360/513 (70%) 10.4s
-frames 411/513 (80%) 13.0s
-frames 462/513 (90%) 16.1s
-frames 513/513 (100%) 19.3s
-wrote film/polen-vagen-in-polen-snabb.mp4 in 21.1s
-film/polen-vagen-in-polen-snabb.mp4 frames 0..513 (0.00s..17.10s) 960x540 in 21.1s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float2 vTransformedCoords_4_S0 [[user(locn1)]];
+  10	};
+  11	struct Outputs {
+  12	    half4 sk_FragColor [[color(0)]];
+  13	};
+  14	struct uniformBuffer {
+  15	float4 sk_RTAdjust;
+  16	float4 uclamp_S1_c0_c0_c0;
+  17	float3x3 umatrix_S1_c0_c0;
+  18	array<float, 7> uSrcTF_S1_c0;
+  19	};
+  20	struct Globals {
+  21	    sampler2D uTextureSampler_0_S1;
+  22	    constant uniformBuffer* _anonInterface0;
+  23	};
+  24	float src_tf_S1_c0_ff(thread Globals& _globals, float x) {
+  25	float G = _globals._anonInterface0->uSrcTF_S1_c0[0];
+  26	float A = _globals._anonInterface0->uSrcTF_S1_c0[1];
+  27	float B = _globals._anonInterface0->uSrcTF_S1_c0[2];
+  28	float C = _globals._anonInterface0->uSrcTF_S1_c0[3];
+  29	float D = _globals._anonInterface0->uSrcTF_S1_c0[4];
+  30	float E = _globals._anonInterface0->uSrcTF_S1_c0[5];
+  31	float F = _globals._anonInterface0->uSrcTF_S1_c0[6];
+  32	float s = sign(x);
+  33	x = abs(x);
+  34	x = x < D ? C * x + F : powr(A * x + B, G) + E;
+  35	return s * x;
+  36	}
+  37	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(0)]], sampler uTextureSampler_0_S1_Smplr [[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  38	Globals _globals{{uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, &_anonInterface0};
+  39	(void)_globals;
+  40	Outputs _out;
+  41	(void)_out;
+  42	half4 outputColor_S0 = _in.vcolor_S0;
+  43	half4 _14_input = outputColor_S0;
+  44	float2 _15_inCoord = _in.vTransformedCoords_4_S0;
+  45	float2 _16_subsetCoord;
+  46	_16_subsetCoord.x = _15_inCoord.x;
+  47	_16_subsetCoord.y = _15_inCoord.y;
+  48	float2 _17_clampedCoord = clamp(_16_subsetCoord, _globals._anonInterface0->uclamp_S1_c0_c0_c0.xy, _globals._anonInterface0->uclamp_S1_c0_c0_c0.zw);
+  49	half4 _18_textureColor = sample(_globals.uTextureSampler_0_S1, _17_clampedCoord);
+  50	float4 _19_color = float4(_18_textureColor);
+  51	_19_color = float4(_19_color.xyz / max(_19_color.w, 0.0001), _19_color.w);
+  52	_19_color.x = src_tf_S1_c0_ff(_globals, _19_color.x);
+  53	_19_color.y = src_tf_S1_c0_ff(_globals, _19_color.y);
+  54	_19_color.z = src_tf_S1_c0_ff(_globals, _19_color.z);
+  55	_19_color.xyz = _19_color.xyz * _19_color.w;
+  56	_14_input = half4(_19_color);
+  57	half4 output_S1 = _14_input;
+  58	{
+  59	_out.sk_FragColor = output_S1;
+  60	}
+  61	return _out;
+  62	}
+  63	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 44/438 (10%) 17.3s
+frames 88/438 (20%) 18.7s
+frames 132/438 (30%) 19.9s
+frames 176/438 (40%) 20.5s
+frames 219/438 (50%) 22.6s
+frames 263/438 (60%) 27.8s
+frames 307/438 (70%) 32.9s
+frames 351/438 (80%) 38.5s
+frames 395/438 (90%) 45.3s
+frames 438/438 (100%) 48.8s
+wrote film/polen-vagen-in-polen-snabb.mp4 in 49.6s
+film/polen-vagen-in-polen-snabb.mp4 frames 0..438 (0.00s..14.60s) 960x540 in 49.6s

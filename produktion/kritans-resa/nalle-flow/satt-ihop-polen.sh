@@ -14,6 +14,8 @@ if [ "$1" != ljud ]; then
   ffmpeg -v error -y $I -filter_complex "${G}concat=n=$n:v=1,setparams=range=tv:colorspace=smpte170m:color_primaries=smpte170m:color_trc=smpte170m[v]" -map "[v]" -an -c:v libx264 -preset fast -crf 17 film/bild-polen$X.mp4
 fi
 # utan Malins röst drar mastringen upp musiken: textversionen sänks 5 dB
-AVSNITT=polen python3 ljud/bygg-gard.py ljud/polen-mix.wav $R/assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a -14.8
+# bygg-gard.py räknar med 2,2 s vila för rad 01b, som är struken i 141: här körs den med vilan 0 (VILA i stopp/src/polen_vag.rs)
+G=$(mktemp); sed "/__name__':'polen'/s/V=2.2;/V=q['T_'].VILA;/" ljud/bygg-gard.py > $G; grep -q "V=q\['T_'\].VILA" $G || { echo "FEL: polen-raden i bygg-gard.py har ändrats"; exit 1; }
+AVSNITT=polen python3 $G ljud/polen-mix.wav $R/assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a -14.8
 ffmpeg -v error -y -i film/bild-polen$X.mp4 -i ljud/polen-mix.wav -map 0:v -map 1:a -af volume=$([ -n "$X" ] && echo -5dB || echo 0dB) -c:v copy -c:a aac -b:a 192k -movflags +faststart $U/avsnitt-141-forhandsvisning$X.mp4
 ffprobe -v error -show_entries stream=codec_type,duration,nb_frames -of csv=p=0 $U/avsnitt-141-forhandsvisning$X.mp4

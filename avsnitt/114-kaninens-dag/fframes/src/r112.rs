@@ -343,14 +343,14 @@ pub fn fluff(s: f64) -> P2 { [e(s, PLOPP[0], PLOPP[0] + 0.12), e(s, PLOPP[1], PL
 
 // ---- 6 borstar ----
 pub const BS: f64 = 0.17;   // tandborsten, 149 px lång
-pub const MUGG: P2 = [HX - 150., LAPP + 8.];
+pub const MUGG: P2 = [HX - 158., LAPP + 8.];
 const MUN: P2 = [512., 470.];
 /// där tassen håller borsten, x i borstens bild (borsthuvudet på 115, skaftets ände på 876)
 pub const GREPP: f64 = 620.;
 /// borsten: greppet i världen och vinkeln (−90 = i muggen, borsthuvudet uppåt; −20 = i munnen)
 pub fn borste(s: f64) -> (P2, f64) {
     let fig = borstar_kropp(s);
-    let i_mugg = [MUGG[0] + 4., MUGG[1] - 88. - (700. - GREPP) * BS];
+    let i_mugg = [MUGG[0] + 4., MUGG[1] - 78. - (700. - GREPP) * BS];
     let (a, b) = (e(s, 0.95, 1.7), e(s, 6.3, 7.0));
     let gn = stund(s, 1.75, 3.35, 0.2) + stund(s, 4.75, 6.25, 0.2);
     let v = -20. + 3. * gn * sv(2.3, s);

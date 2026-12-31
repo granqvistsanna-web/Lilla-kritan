@@ -10,7 +10,7 @@ pub(crate) const KORT_S: f64 = 2.3;
 
 impl M {
     /// [växer 0–1, hopp i px, vickning i grader, blicken x, blicken y (−1–1), ansiktet 0–1, munnen 0–1] och om den blundar
-    fn market_ror(&self, t: f64) -> ([f64; 7], bool, f64) {
+    fn market_ror(&self, t: f64) -> ([f64; 7], bool, f64, f64) {
         let (mut svar, mut hopp, mut vick, mut mun) = (0., 0., 2. * (1.3 * t).sin(), 0f64);
         for &(tt, n, vaxer) in &self.toner {
             let s = t - tt;
@@ -25,10 +25,10 @@ impl M {
         // blicken följer älgen hemma, annars rakt fram
         let (sl, s) = self.slag_vid(t);
         let egen = self.b.market(self, t, sl.id, s);
-        hopp += egen.hopp; vick += egen.vick;
+        hopp += egen.hopp; vick += egen.vick; mun = mun.max(egen.mun);
         let bx = egen.blick.unwrap_or_else(|| (1. - svar) * if self.ute(t) { 0.5 } else { self.algen(t).map_or(0., |a| kl(-1., 1., (a.0 - 300.) / 900.)) });
         let a3 = self.t0("a3");
-        ([svar, hopp, vick, bx, 0.45 * bx.abs(), e(t, a3 + 5.3, a3 + 5.6), mun], egen.blundar, egen.kisar)
+        ([svar, hopp, vick, bx, 0.45 * bx.abs(), e(t, a3 + 5.3, a3 + 5.6), mun], egen.blundar, egen.kisar, egen.dx)
     }
     /// arkets underkant i bild (y), eller None när inget ark syns. Kommer uppifrån före kortets slag och dras upp i början av nästa
     pub(crate) fn ark(&self, t: f64) -> Option<f64> {
@@ -46,9 +46,9 @@ impl M {
         Some([mix(horn[0], KORT[0], k), mix(horn[1], KORT[1], k) - 110. * (PI * k).sin(), mix(horn[2], KORT_S, k) * pop])
     }
     pub(crate) fn market<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
-        let ([svar, hopp, vick, bx, by, ans, mun], sover, kisar) = self.market_ror(t);
+        let ([svar, hopp, vick, bx, by, ans, mun], sover, kisar, dx) = self.market_ror(t);
         let Some([x, y, s]) = self.market_plats(t, svar) else { return Svgr::empty() };
-        let y = y - hopp * s.min(1.6);
+        let (x, y) = (x + dx, y - hopp * s.min(1.6));
         let h = self.f.huvud;
         let (r, hh, hx, hy) = (h[2] * BU * ans, h[3] * BU, h[0] * BU, h[1] * BU);
         let blundar = sover || (t * 0.3125).fract() > 0.953;

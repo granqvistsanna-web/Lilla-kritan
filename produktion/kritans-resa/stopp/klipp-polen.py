@@ -20,33 +20,42 @@ def skuggad(im):
     a = np.asarray(im).astype(float); g = (a[..., 1] > a[..., 0] + 10) & (a[..., 3] > 250); g[:650] = False; g = nd.gaussian_filter(g.astype(float), 3)[..., None]; ner = np.clip((np.arange(a.shape[0]) - 671) / 259, 0, 1)[:, None, None]
     a[..., :3] *= 1 - g * (1 - (np.array([.84, .9, .88]) * (1 - ner) + np.array([.56, .7, .76]) * ner)); return Image.fromarray(a.astype('uint8'))
 # (lagret, filnamnet, höjden i px, konstanten, höjden på en liten kopia). "trad" i filnamnet = vajar i vinden (paris::liv)
-LAGER = (('husrad', 'husrad', 720, 'RAD', 270), ('kiosk', 'kiosk', 640, 'KIOSK', 0), ('malat-hus', 'malat-hus', 1000, 'HUSET', 400), ('grannhus', 'grannhus', 430, 'GRANNHUS', 0), ('fonster-krans', 'krans', 1100, 'KRANS', 0), ('lucka-v', 'lucka-v', 652, 'LUCKA_V', 0), ('lucka-h', 'lucka-h', 650, 'LUCKA_H', 0),
+LAGER = (('husrad', 'husrad', 720, 'RAD', 270), ('kiosk', 'kiosk', 640, 'KIOSK', 0), ('malat-hus', 'malat-hus', 1000, 'HUSET', 400), ('grannhus', 'grannhus', 430, 'GRANNHUS', 0), ('fonster-krans', 'krans', 1100, 'KRANS', 0), ('lucka', 'lucka', 700, 'LUCKA', 0),
          ('gras-hogt', 'gras-hogt', 560, 'GRAS_HOGT', 0), ('gras-lagt', 'gras-lagt', 300, 'GRAS_LAGT', 90), ('vallmo-remsa', 'vallmo', 220, 'VALLMO', 0), ('appeltrad', 'appeltrad', 700, 'APPELTRAD', 0), ('buske', 'buske', 260, 'BUSKE', 0),
          ('gran-1', 'gran-1', 1000, 'GRAN_1', 0), ('gran-2', 'gran-2', 980, 'GRAN_2', 0), ('gran-liten-1', 'smagran-1', 395, 'SMAGRAN_1', 0), ('gran-liten-2', 'smagran-2', 540, 'SMAGRAN_2', 0), ('granar-fjarran', 'granar-langt', 330, 'GRANAR_LANGT', 0), ('ormbunke', 'ormbunke', 210, 'ORMBUNKE', 0),
-         ('slott', 'slott', 760, 'SLOTT', 0), ('mur', 'mur', 330, 'MUR', 110), ('drake', 'drake', 672, 'DRAKE', 270), ('tag', 'tag', 120, 'TAG', 0), ('bo-stolpe', 'bo-liten', 330, 'BO_LITEN', 0), ('tupp', 'tupp-liten', 210, 'TUPP_LITEN', 0), ('pierogi-fat', 'pierogi-liten', 190, 'PIEROGI_LITEN', 0))
+         ('slott', 'slott', 760, 'SLOTT', 0), ('mur', 'mur', 330, 'MUR', 110), ('borgmur', 'borgmur', 760, 'BORGMUR', 0), ('lindtrad', 'lindtrad', 940, 'LINDTRAD', 270), ('hack', 'hack', 230, 'HACK', 0), ('grasremsa', 'grasblommor', 200, 'GRASREMSA', 0), ('drake', 'drake', 672, 'DRAKE', 270), ('tag', 'tag', 120, 'TAG', 0), ('bo', 'bo', 640, 'BO', 0), ('tupp', 'tupp-liten', 210, 'TUPP_LITEN', 0), ('pierogi-fat', 'pierogi-liten', 190, 'PIEROGI_LITEN', 0))
 def kurva(*p, n=9):
     """Catmull-Rom genom punkterna"""
     p = np.array(p, float); q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); ut = []
     for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
         t = np.linspace(0, 1, n, endpoint=False)[:, None]; ut.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3))
     return 'M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in np.vstack([*ut, p[-1:]]))
+def ring(x, y, r): return kurva(*((x + r * np.cos(v), y + r * np.sin(v)) for v in np.linspace(-1.6, 4.8, 13)))
 # kritans detaljstreck, avlästa på bilderna i deras egna px
 DETALJER = {
- 'pierogi': [kurva((220, 330), (250, 230), (320, 125), (430, 45), (570, 12), (700, 32), (810, 92), (880, 165), (930, 230)), kurva((905, 385), (850, 310), (740, 268), (600, 245), (470, 268), (370, 318), (305, 410), (290, 500), (252, 590), (285, 640), (430, 650), (640, 632), (832, 580)),
-   kurva((880, 325), (930, 235), (1030, 150), (1170, 92), (1300, 90), (1420, 135), (1510, 225), (1560, 330), (1612, 440), (1560, 478), (1425, 482)), kurva((850, 610), (842, 520), (900, 430), (1000, 402), (1080, 455), (1165, 580), (1182, 700), (1140, 738), (1010, 712), (895, 655), (850, 610)),
-   kurva((1000, 402), (1110, 368), (1250, 388), (1360, 440), (1412, 510), (1330, 600), (1180, 725)), kurva((872, 560), (890, 480), (960, 455), (1040, 510), (1120, 600), (1132, 685), (1060, 690), (930, 640), (872, 560)), kurva((400, 495), (480, 385), (600, 330), (740, 345), (835, 415))],
- 'tupp': [kurva((140, 185), (85, 105), (115, 18), (170, 8), (203, 58), (250, 2), (300, 20), (308, 78), (375, 62), (405, 110), (325, 205)), kurva((110, 215), (5, 262), (100, 295)), kurva((78, 450), (190, 458), (370, 378), (440, 480), (390, 545), (330, 530), (290, 595), (235, 565), (180, 615), (120, 562), (50, 600)),
-   kurva((345, 585), (450, 590), (650, 645), (560, 695), (625, 750), (540, 760), (580, 815), (450, 780), (345, 680), (345, 585)), kurva((610, 510), (640, 350), (740, 190), (860, 130), (975, 165)), kurva((665, 530), (760, 380), (900, 290), (1045, 365)), kurva((700, 565), (820, 465), (940, 465), (1040, 590)), kurva((715, 595), (830, 600), (900, 660), (925, 740))],
- 'bo': [kurva((190, 200), (270, 300), (430, 350), (632, 365), (840, 350), (1000, 300), (1075, 200)), kurva((190, 200), (330, 130), (632, 100), (940, 130), (1075, 200)), 'M 90 220 L 470 400', 'M 380 270 L 1010 480', 'M 330 660 L 1020 380', 'M 200 560 L 760 470', 'M 520 640 L 1090 570', 'M 560 760 L 690 760']}
-def fram():
-    """boets framkant: pinnarna nedanför öppningens nedre kant, ur samma bild, så att inget syns när den läggs över storken"""
-    a = np.asarray(oppna('bo-stolpe')).copy(); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]; k = 222 + 105 * np.sqrt(np.clip(1 - ((xx - 632) / 445) ** 2, 0, 1)) + 9 * np.sin(xx / 23) + 6 * np.sin(xx / 9.); a[..., 3] = (a[..., 3] * np.clip((yy - k) / 3, 0, 1)).astype('uint8'); return Image.fromarray(a)
+ 'pierogi': [kurva((172, 716), (300, 772), (580, 838), (880, 857), (1200, 835), (1480, 765), (1598, 716)),          # fatets kant
+   kurva((272, 188), (232, 238), (228, 290), (207, 345), (238, 390), (318, 395)), kurva((800, 85), (850, 112), (862, 152), (896, 182), (908, 218), (935, 236)),          # den bakre
+   kurva((900, 385), (878, 330), (828, 308), (790, 278), (740, 270), (690, 252), (620, 243), (568, 258), (520, 255), (470, 290), (412, 308), (372, 355), (318, 392), (300, 442), (272, 482), (274, 532), (250, 585), (262, 622), (320, 641), (400, 632), (500, 648), (640, 640), (760, 606), (830, 574)),
+   kurva((1160, 88), (1128, 106), (1082, 116), (1040, 155), (985, 170), (962, 202), (928, 243), (908, 290), (884, 318)), kurva((1492, 172), (1510, 190), (1522, 236), (1560, 270), (1566, 312), (1596, 352), (1592, 400), (1610, 440), (1590, 474), (1500, 474), (1420, 486)),
+   kurva((835, 575), (836, 520), (872, 440), (920, 412), (990, 406), (1050, 432), (1110, 482), (1150, 560), (1180, 650), (1184, 710), (1140, 739), (1060, 727), (980, 702), (890, 662), (838, 620), (835, 575)), kurva((975, 402), (1050, 380), (1110, 366), (1170, 380), (1230, 386), (1290, 416), (1340, 450), (1405, 482), (1398, 530), (1340, 582), (1290, 650), (1190, 725)),
+   kurva((905, 482), (960, 456), (1015, 462), (1050, 500), (1108, 532), (1140, 610), (1138, 680), (1090, 700), (1020, 670), (920, 650), (872, 602), (898, 540), (905, 482)),          # potatisen
+   kurva((388, 500), (404, 452), (452, 395), (510, 358), (556, 342)), kurva((345, 250), (382, 182), (440, 132), (505, 105)), kurva((1022, 282), (1062, 236), (1132, 206)),          # vecket innanför kanten
+   *(f'M {a} {b} L {c} {d}' for a, b, c, d in ((380, 372, 404, 408), (597, 270, 606, 316), (703, 268, 698, 318), (808, 312, 790, 355), (770, 75, 746, 112), (655, 38, 650, 82), (548, 32, 556, 76), (434, 68, 453, 102), (1142, 128, 1157, 182), (1250, 112, 1250, 168), (1352, 126, 1336, 180), (1436, 176, 1406, 216)))],          # knipsen i degkanten
+ 'tupp': [kurva((118, 185), (165, 158), (215, 148), (272, 166), (325, 207)), kurva((97, 214), (112, 246), (100, 298)), ring(184, 230, 20), kurva((92, 297), (132, 318), (151, 367), (130, 414), (78, 437)),          # kammen, näbben, ögat, haklappen
+   kurva((72, 452), (150, 461), (240, 450), (318, 420), (370, 380)), kurva((32, 603), (62, 612), (108, 596), (122, 562), (142, 606), (185, 625), (228, 602), (240, 562), (268, 594), (306, 602), (342, 572), (350, 526), (388, 543), (430, 531), (445, 495)),          # kragen
+   kurva((335, 610), (370, 580), (420, 574), (550, 612), (640, 635), (655, 665), (632, 692), (598, 695), (630, 728), (615, 758), (560, 758), (585, 800), (570, 828), (520, 828), (440, 785), (375, 720), (340, 660), (335, 610)),
+   ring(200, 760, 57), 'M 160 672 ' + ' '.join(f'Q {a} {b} {c} {d}' for a, b, c, d in ((182, 612, 220, 674), (296, 640, 285, 718), (345, 752, 290, 793), (326, 852, 254, 845), (225, 908, 184, 852), (118, 884, 124, 808), (58, 782, 106, 742), (74, 674, 160, 672))),          # blomman
+   kurva((612, 515), (606, 440), (626, 350), (682, 250), (770, 176), (870, 142), (975, 165)), kurva((668, 535), (710, 460), (790, 382), (880, 326), (960, 310), (1045, 365)), kurva((703, 560), (780, 505), (870, 468), (950, 476), (1010, 530), (1042, 600)), kurva((720, 598), (800, 591), (870, 625), (915, 690), (930, 745)), kurva((726, 636), (790, 670), (830, 742), (806, 826))],
+ 'bo': [kurva((160, 205), (400, 132), (700, 105), (1040, 102)), kurva((345, 178), (640, 212), (900, 252), (1230, 305)), kurva((365, 368), (640, 312), (900, 262), (1290, 205)),          # de långa pinnarna korsar varandra
+   'M 32 92 L 152 134', 'M 12 242 L 122 196', 'M 1288 114 L 1345 74', 'M 1296 204 L 1364 242',          # pinnändarna sticker ut
+   kurva((332, 388), (560, 397), (760, 396), (1090, 384)), 'M 478 470 L 950 470', kurva((372, 252), (285, 370), (196, 512)), kurva((1064, 246), (1160, 345), (1222, 455))]}          # hyllan och två halmstrån
 def saker(wh):
-    for n, fil, hojd, visas, c in (('pierogi', 'pierogi-fat', 960, 1010, 'PIEROGI'), ('tupp', 'tupp-bas', 1139, 740, 'TUPP'), ('bo', 'bo-stolpe', 1325, 610, 'BO')):
+    for n, fil, hojd, visas, c in (('pierogi', 'pierogi-fat', 960, 1010, 'PIEROGI'), ('tupp', 'tupp-bas', 1139, 740, 'TUPP'), ('bo', 'bo', 1325, 610, 'BO')):
         im = oppna(fil); wh[f'{c}_WH'] = im.size; litet = visas / im.width; spara(im, round(im.height * litet), f'polen-{n}-fika.png')
-        if n == 'bo': spara(fram(), round(im.height * litet), 'polen-bo-fram.png')
         with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(nd.binary_opening(a[..., 3] > 100, iterations=14 if n == 'bo' else 1)) * 255; Image.fromarray(a).save(f'{t}/hel.png'); K = F / f'form-polen-{n}-kontur.json'
+            a = np.asarray(im).copy(); m = a[..., 3] > 100
+            if n == 'bo': m[385:, :305] = m[385:, 1100:] = False; m[:385] = nd.binary_opening(nd.binary_fill_holes(m), iterations=34)[:385]          # konturen följer boet och stolpen, inte halmen och pinnändarna
+            a[..., 3] = nd.binary_fill_holes(nd.binary_opening(m, iterations=14 if n == 'bo' else 1)) * 255; Image.fromarray(a).save(f'{t}/hel.png'); K = F / f'form-polen-{n}-kontur.json'
             subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8', '--slat', '7'], check=True, stdout=subprocess.DEVNULL)
         k = json.loads(K.read_text()); k.update(detaljer=DETALJER[n], hornradie=.006, detalj_bred=.8); K.write_text(json.dumps(k))
     bitar = []
@@ -60,6 +69,7 @@ def main():
         if liten: lager(f'{n}-liten', oppna(fil), liten, f'{c}_LITEN')
     lager('kafeman', Image.open(R / 'avsnitt/130-bussen-till-washington/lager/kafeman.png').convert('RGBA'), 900, 'KAFEMAN')
     im = Image.open(L / 'polen.jpg'); im.resize(eget(2020, 1137), Image.LANCZOS).save(M / 'polen.jpg', quality=93)
+    im = Image.open(L / 'gatsten.jpg'); im = im.resize(eget(1500, 500), Image.LANCZOS); im.save(M / 'polen-gatsten.jpg', quality=93); BILD['GATSTEN'] = ('polen-gatsten.jpg', im.width / im.height)
     f = Image.open(L / 'flod.jpg'); q = lambda y: round(y / 922 * 1520)          # vattnet och kajen var för sig, ur den godkända floden
     for n, a, b, c in (('vatten', 535, 738, 'VATTEN'), ('kaj', 738, 800, 'KAJ')): i = f.crop((0, q(a), f.width, q(b))); i = i.resize(eget(1900, round(i.height * 1900 / i.width)), Image.LANCZOS); i.save(M / f'polen-{n}.jpg', quality=93); BILD[c] = (f'polen-{n}.jpg', i.width / i.height)
     wh = {}; bitar = saker(wh); rutor = {}; P = {}

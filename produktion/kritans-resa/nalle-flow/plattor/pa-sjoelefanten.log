@@ -5,15 +5,91 @@ rendering 1029 frames
 stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
-frames 103/1029 (10%) 3.5s
-frames 206/1029 (20%) 5.3s
-frames 309/1029 (30%) 7.2s
-frames 412/1029 (40%) 9.4s
-frames 515/1029 (50%) 10.4s
-frames 618/1029 (60%) 11.1s
-frames 721/1029 (70%) 12.0s
-frames 824/1029 (80%) 12.9s
-frames 927/1029 (90%) 14.7s
-frames 1029/1029 (100%) 16.0s
-wrote film/sydpolen-sjoelefanten-snabb.mp4 in 16.6s
-film/sydpolen-sjoelefanten-snabb.mp4 frames 0..1029 (0.00s..34.30s) 960x540 in 16.6s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float vcoverage_S0 [[user(locn1)]];
+  10	    float2 vTransformedCoords_4_S0 [[user(locn2)]];
+  11	};
+  12	struct Outputs {
+  13	    half4 sk_FragColor [[color(0)]];
+  14	};
+  15	struct uniformBuffer {
+  16	float4 sk_RTAdjust;
+  17	float3x3 umatrix_S1_c0_c0;
+  18	array<float, 7> uDstTF_S1;
+  19	char pad0[4];
+  20	array<half3, 4> uedgeArray_S2;
+  21	float2 u_skRTFlip;
+  22	};
+  23	struct Globals {
+  24	    sampler2D uTextureSampler_0_S1;
+  25	    constant uniformBuffer* _anonInterface0;
+  26	};
+  27	float dst_tf_S1_ff(thread Globals& _globals, float x) {
+  28	float G = _globals._anonInterface0->uDstTF_S1[0];
+  29	float A = _globals._anonInterface0->uDstTF_S1[1];
+  30	float B = _globals._anonInterface0->uDstTF_S1[2];
+  31	float C = _globals._anonInterface0->uDstTF_S1[3];
+  32	float D = _globals._anonInterface0->uDstTF_S1[4];
+  33	float E = _globals._anonInterface0->uDstTF_S1[5];
+  34	float F = _globals._anonInterface0->uDstTF_S1[6];
+  35	float s = sign(x);
+  36	x = abs(x);
+  37	x = x < D ? C * x + F : powr(A * x + B, G) + E;
+  38	return s * x;
+  39	}
+  40	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(0)]], sampler uTextureSampler_0_S1_Smplr [[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  41	Globals _globals{{uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, &_anonInterface0};
+  42	(void)_globals;
+  43	Outputs _out;
+  44	(void)_out;
+  45	half4 outputColor_S0 = _in.vcolor_S0;
+  46	float coverage = _in.vcoverage_S0;
+  47	half4 outputCoverage_S0 = half4(half(coverage));
+  48	half4 _3_input = outputColor_S0;
+  49	_3_input = sample(_globals.uTextureSampler_0_S1, _in.vTransformedCoords_4_S0);
+  50	float4 _5_color = float4(_3_input);
+  51	_5_color = float4(_5_color.xyz / max(_5_color.w, 0.0001), _5_color.w);
+  52	_5_color.x = dst_tf_S1_ff(_globals, _5_color.x);
+  53	_5_color.y = dst_tf_S1_ff(_globals, _5_color.y);
+  54	_5_color.z = dst_tf_S1_ff(_globals, _5_color.z);
+  55	_5_color.xyz = _5_color.xyz * _5_color.w;
+  56	half4 output_S1 = half4(_5_color);
+  57	float _6_alpha = 1.0;
+  58	float _7_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[0]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  59	_6_alpha *= saturate(_7_edge);
+  60	_7_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[1]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  61	_6_alpha *= saturate(_7_edge);
+  62	_7_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[2]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  63	_6_alpha *= saturate(_7_edge);
+  64	_7_edge = dot(float3(_globals._anonInterface0->uedgeArray_S2[3]), float3(float4(_fragCoord.x, _globals._anonInterface0->u_skRTFlip.x + _globals._anonInterface0->u_skRTFlip.y * _fragCoord.y, 0.0, _fragCoord.w).xy, 1.0));
+  65	_6_alpha *= saturate(_7_edge);
+  66	half4 output_S2 = outputCoverage_S0 * half(_6_alpha);
+  67	{
+  68	_out.sk_FragColor = output_S1 * output_S2;
+  69	}
+  70	return _out;
+  71	}
+  72	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 103/1029 (10%) 69.2s
+frames 206/1029 (20%) 82.7s
+frames 309/1029 (30%) 95.8s
+frames 412/1029 (40%) 108.4s
+frames 515/1029 (50%) 119.7s
+frames 618/1029 (60%) 132.0s
+frames 721/1029 (70%) 142.4s
+frames 824/1029 (80%) 154.5s
+frames 927/1029 (90%) 168.1s
+frames 1029/1029 (100%) 176.8s
+wrote film/sydpolen-sjoelefanten-snabb.mp4 in 192.6s
+film/sydpolen-sjoelefanten-snabb.mp4 frames 0..1029 (0.00s..34.30s) 960x540 in 192.6s

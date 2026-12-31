@@ -20,65 +20,65 @@ const SLAG: &[Slag] = &[
     slag("1a", Sidan, 2.3, &[]),
     slag("1b", Sidan, 3.2, &[(1.1, "Vem pratar älgen med?")]),
     slag("1x", Sidan, 10.6, &[(6.0, "G svarar!"), (8.8, "Det är ju en gurka!")]),
-    slag("1e", Sidan, 6.2, &[(0.5, "Börjar gurka på G?")]),
+    slag("1e", Sidan, 5.6, &[(0.5, "Börjar gurka på G?")]),
     slag("1f", Sidan, 2.7, &[(0.2, "Ja! Gurka börjar på G.")]),
     slag("1g", Sidan, 1.5, &[]),
     slag("1h", Uppifran, 3.5, &[(1.5, "Gurkan ligger i väskan.")]),
-    slag("1i", Sidan, 2.6, &[]),
+    slag("1i", Sidan, 2.2, &[]),
     // 2 gaffeln kliar ryggen
     slag("2a", Sidan, 2.3, &[]),
     slag("2b", Sidan, 3.5, &[(1.0, "Vad är det som krafsar?")]),
     slag("2x", Sidan, 7.0, &[(3.0, "Kliar det på ryggen?")]),
     slag("2d", Sidan, 2.4, &[(0.4, "En gaffel!")]),
-    slag("2e", Sidan, 5.2, &[(0.5, "Börjar gaffel på G?")]),
+    slag("2e", Sidan, 4.7, &[(0.5, "Börjar gaffel på G?")]),
     slag("2f", Sidan, 3.0, &[(0.2, "Ja! Gaffel börjar också på G.")]),
     slag("2g", Sidan, 1.5, &[]),
     slag("2h", Uppifran, 3.5, &[(1.4, "Gaffeln ligger i väskan.")]),
-    slag("2i", Sidan, 2.6, &[]),
+    slag("2i", Sidan, 2.2, &[]),
     // 3 hängmattan sjunker
     slag("3a", Sidan, 2.3, &[]),
     slag("3b", Sidan, 3.0, &[(0.8, "Vad är det som släpar?")]),
     slag("3c", Sidan, 2.6, &[]),
     slag("3d", Sidan, 2.4, &[(0.4, "En hängmatta!")]),
     slag("3x", Sidan, 12.4, &[(3.2, "Är hängmattan skön?"), (9.5, "Hoppsan! Ända ner på golvet!")]),
-    slag("3e", Sidan, 6.2, &[(0.5, "Börjar hängmatta på G?")]),
+    slag("3e", Sidan, 5.3, &[(0.5, "Börjar hängmatta på G?")]),
     slag("3f", Sidan, 3.2, &[(0.2, "Nej. Hängmatta börjar på H.")]),
     slag("3g", Sidan, 5.0, &[(0.4, "Hängmattan får stanna hemma.")]),
     // 4 grävskopan norpar kepsen
     slag("4q", Uppifran, 2.6, &[(0.5, "Vad fattas här?")]),
-    slag("4r", Uppifran, 3.6, &[]),
+    slag("4r", Uppifran, 3.0, &[]),
     slag("4a", Sidan, 2.3, &[]),
     slag("4b", Sidan, 2.8, &[(0.8, "Vad är det som brummar?")]),
     slag("4c", Sidan, 2.6, &[]),
-    slag("4d", Sidan, 2.4, &[(0.4, "En grävskopa!")]),
+    slag("4d", Sidan, 2.7, &[(0.4, "En gul grävskopa!")]),
     slag("4x", Sidan, 7.6, &[(2.5, "Oj! Grävskopan tog kepsen!")]),
-    slag("4e", Sidan, 3.6, &[(0.4, "Grävskopa börjar på G.")]),
+    slag("4e", Sidan, 3.1, &[(0.4, "Grävskopa börjar på G.")]),
     slag("4g", Sidan, 1.5, &[]),
-    slag("4h", Uppifran, 3.6, &[(1.4, "Grävskopan ligger i väskan.")]),
-    slag("4i", Sidan, 2.6, &[]),
+    slag("4h", Uppifran, 3.4, &[(1.2, "Grävskopan ligger i väskan.")]),
+    slag("4i", Sidan, 2.2, &[]),
     // 5 glasögonen: jättestora ögon, närmare och närmare
-    slag("5q", Uppifran, 4.6, &[(0.4, "Och vad fattas här?")]),
+    slag("5q", Uppifran, 3.8, &[(0.4, "Och vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
     slag("5b", Sidan, 4.2, &[(2.0, "Vad var det som dunsade?")]),
     slag("5x", Sidan, 5.9, &[(3.2, "Titta, vilka stora ögon!")]),
-    slag("5y", Sidan, 1.8, &[]),
-    slag("5z", Sidan, 2.4, &[]),
+    slag("5y", Sidan, 1.5, &[]),
+    slag("5z", Sidan, 2.2, &[]),
     slag("5d", Sidan, 2.4, &[(0.4, "Glasögon!")]),
-    slag("5e", Sidan, 3.6, &[(0.4, "Glasögon börjar på G.")]),
+    slag("5e", Sidan, 3.0, &[(0.4, "Glasögon börjar på G.")]),
     slag("5g", Sidan, 1.5, &[]),
-    slag("5h", Uppifran, 3.6, &[(1.4, "Glasögonen ligger i väskan.")]),
-    slag("5i", Sidan, 2.6, &[]),
+    slag("5h", Uppifran, 3.4, &[(1.2, "Glasögonen ligger i väskan.")]),
+    slag("5i", Sidan, 2.1, &[]),
     // full väska. Grävskopan stänger den inifrån
     slag("f1", Uppifran, 9.6, &[(0.3, "Vad ligger i väskan?"), (2.4, "Gurka."), (3.6, "Gaffel."), (4.8, "Grävskopa."), (6.0, "Glasögon."), (7.8, "Alla börjar på G!")]),
-    slag("f2", Sidan, 8.2, &[(5.4, "Grävskopan stänger väskan!")]),
+    slag("f2", Sidan, 7.4, &[(4.7, "Grävskopan stänger väskan!")]),
     slag("f3", Sidan, 4.4, &[(0.6, "Nu går älgen till parken.")]),
     // parken
     slag("g1", Sidan, 5.2, &[(3.7, "Framme!")]),
     slag("g2", Sidan, 6.4, &[(1.0, "Men vad ska älgen göra här?"), (4.3, "Hängmattan är ju hemma.")]),
     slag("g3", Sidan, 7.0, &[(0.4, "Kritan ritar något på G."), (3.2, "Hmm."), (4.8, "Vad blir det?")]),
     slag("g4", Sidan, 5.7, &[(0.4, "En gunga!"), (2.1, "Gunga börjar på G."), (4.2, "Tack, kritan!")]),
-    slag("g5", Sidan, 8.4, &[(0.4, "Gurka."), (1.6, "Gaffel."), (2.8, "Grävskopa."), (5.4, "Och glasögon!")]),
-    slag("g6", Sidan, 8.0, &[(1.0, "Nu gungar älgen!")]),
+    slag("g5", Sidan, 8.0, &[(0.4, "Gurka."), (1.6, "Gaffel."), (2.8, "Grävskopa."), (5.4, "Och glasögon!")]),
+    slag("g6", Sidan, 7.0, &[(1.0, "Nu gungar älgen!")]),
     slag("g7", Sidan, 5.2, &[(0.9, "Och G gungar med!")]),      // här klipps filmen i en mix
     slag("h1", Kort, 10.8, &[(0.3, "Bokstaven G."), (2.2, "Gurka."), (3.4, "Gaffel."), (4.6, "Grävskopa."), (5.8, "Glasögon."), (7.0, "Gunga."), (8.6, "Alla börjar på G!")]),
     slag("h2", Sidan, 6.6, &[(0.8, "Hej då, älgen!"), (2.9, "Hej då, G!")]),
@@ -99,7 +99,7 @@ const FILM: Film = Film {
         Ting { bild: "glasogon", wh: [760., 345.], ord: "glasögon", tal: &GLAS, v: -6., ut: 1., hand: [952., 488.], slapp: [932., 472.] },
     ],
     slag: SLAG,
-    ja_s: [4.0, 4.0, 5.0, 2.2, 2.2],
+    ja_s: [3.5, 3.5, 4.1, 2.0, 2.0],
     broms: &[3, 4],
     charm: true, bonk: true, ute_kam: [965., 470., 0.74], vaska_ute: 50., alg_ute: AX,
     ritad: Ritad { bild: "gunga.png", wh: [1300., 849.], skala: GB / 1300., x: GX, fot: GFOT, ord: "gunga", kontur: include_str!("../data/gunga-kontur.json"), vanta: [0., 40.], farg: "#7A4A1E" },
@@ -128,7 +128,9 @@ const GLAS_G5: [f64; 2] = [5.3, 6.2];
 const GRAV_X: f64 = 985.;                 // där grävskopan landar i gräset
 const GRAV_FOT: f64 = 1150.;
 const GRAV_B: f64 = 320.;
-const LOCK_G: [f64; 2] = [4.2, 4.75];     // s in i f2: skopan drar igen locket
+const LOCK_G: [f64; 2] = [4.2, 4.75];     // s in i f2: skopan drar igen locket (före hoptryckningen, se fort)
+const FORT: f64 = 0.7;                    // så mycket kortare är väntan på skopan i f2 (Sanna 2026-12-30: "a bit faster pace")
+fn fort(s: f64) -> f64 { s + FORT * e(s, 1.4, 2.4) }
 
 fn sv(t: f64, hz: f64) -> f64 { (2. * PI * hz * t).sin() }
 /// ett hopp: 0–1–0 som en parabel mellan a och b
@@ -273,7 +275,7 @@ impl G {
                 let (f, mut p) = stora(fp, 1., stund(s, 2.45, 2.85, 0.13)); p.bas.luta += 4. * (PI * n).cos() * gar; for i in 0..2 { p.bas.ben_y[i] -= 22. * (PI * (n + i as f64)).sin().max(0.) * gar; } let tr = 1. - e(s, 2.45, 2.63); let (f, p) = arm(arm((f, p), 0, 54. + 6. * sv(s, 1.1), tr), 1, 54. - 6. * sv(s, 1.1), tr); (x, (f, p), None) }
             "5y" | "5z" => { let (f, p) = stora(star_fp(0., [0., 0.], t), 1., if id == "5z" { stund(s, 0.75, 1.3, 0.16) } else { 0. }); let (f, p) = min((f, p), "jatteglad", if id == "5z" { e(s, 1.6, 1.75) } else { 0. }); (HEMMA, (f, p), None) }
             // locket stannar på halva vägen. Skopan drar igen det
-            "f2" => { let oj = stund(s, 2.9, 4.3, 0.1); let undrar = stund(s, 1.75, 2.9, 0.12); let fp = min(min(min(star_fp(-0.35, [-13., 5.], t), "skeptisk", undrar), "overraskad", oj), "jatteglad", e(s, 4.8, 4.95)); let (f, mut p) = ser(fp, [-13., 5.], (undrar + oj).min(1.)); p.bas.lyft -= 34. * bage(s, 5.0, 5.35); fniss(&mut p, s, stund(s, 5.8, 7.4, 0.2)); (HEMMA, (f, p), None) }
+            "f2" => { let s = fort(s); let oj = stund(s, 2.9, 4.3, 0.1); let undrar = stund(s, 1.75, 2.9, 0.12); let fp = min(min(min(star_fp(-0.35, [-13., 5.], t), "skeptisk", undrar), "overraskad", oj), "jatteglad", e(s, 4.8, 4.95)); let (f, mut p) = ser(fp, [-13., 5.], (undrar + oj).min(1.)); p.bas.lyft -= 34. * bage(s, 5.0, 5.35); fniss(&mut p, s, stund(s, 5.8, 7.4, 0.2)); (HEMMA, (f, p), None) }
             // ser sig om åt båda håll. Ingenting att leka på
             "g2" => { let r = lin(s, &[(0.3, 0.), (0.7, 1.), (1.7, 1.), (2.2, -1.), (3.2, -1.), (3.6, 0.), (6.4, 0.)]); let fp = min(min(star_fp(0.45 * r, [0., 0.], t), "skeptisk", stund(s, 0.5, 4.1, 0.12)), "ledsen", e(s, 4.4, 4.55)); (AX, ser(ser(fp, [13. * r, -1.], r.abs()), [0., 9.], e(s, 4.5, 4.8)), None) }
             // följer grävskopan över huvudet, känner efter kepsen, får glasögonen
@@ -288,7 +290,7 @@ impl G {
     fn gungar(&self, m: &M, t: f64, id: &str, s: f64) -> Fp {
         let v = gung_v(m, t); let (fr, ba) = (v.max(0.), (-v).max(0.)); let hej = if id == "h2" { stund(s, 0.4, 5.8, 0.3) } else { 0. };
         let (f, mut p) = stora(min(star_fp(0., [0., 0.], t), "jatteglad", if id == "h2" { e(s, 4.6, 4.75) } else { kl(0., 1., -4. * v - 1.) }), if id == "h2" { 1. - e(s, 4.55, 4.7) } else { kl(0., 1., 0.35 + 1.1 * v) }, if id == "h2" { stund(s, 2.2, 2.6, 0.13) } else { 0. });
-        let b = &mut p.bas; b.svans = 20.; b.upp = 0.35 * fr - 0.3 * ba; b.ben = [4. + 10. * fr; 2]; b.ben_y = [14. - 20. * fr; 2]; b.ben_s = [0.1 * fr - 0.25 * ba; 2]; b.strack = 0.02 * fr - 0.02 * ba; b.oron = [-7. * v; 2];
+        let b = &mut p.bas; b.svans = 20.; b.upp = 0.35 * fr - 0.3 * ba; b.ben = [12. + 3.5 * fr; 2]; b.ben_y = [14. - 20. * fr; 2]; b.ben_s = [0.1 * fr - 0.25 * ba; 2]; b.strack = 0.02 * fr - 0.02 * ba; b.oron = [-7. * v; 2];
         for i in 0..2 { p.bas.armar[i] = 86. - f.armar[i]; } if hej > 0. { let (f, p) = arm((f, p), 0, 74. + 15. * sv(s, 1.5), hej); return (f, p); } (f, p)
     }
 }
@@ -299,12 +301,13 @@ fn hage(s: f64) -> (f64, f64, f64, usize) {
 }
 
 /// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
-const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-parken", "04-kritan-ritar-en-bokstav", "05-bokstaven-ghe", "06-bara-saker-pa-ghe-far-folja", "07-vem-pratar-algen-med", "08-ghe-svarar", "09-det-ar-ju-en-gurka", "10-borjar-gurka-pa-ghe", "11-ja-gurka-borjar-pa-ghe", "12-gurkan-ligger-i-vaskan", "13-vad-ar-det-som-krafsar", "14-kliar-det-pa-ryggen", "15-en-gaffel", "16-borjar-gaffel-pa-ghe", "17-ja-gaffel-borjar-ocksa-pa", "18-gaffeln-ligger-i-vaskan", "19-vad-ar-det-som-slapar", "20-en-hangmatta", "21-ar-hangmattan-skon", "22-hoppsan-anda-ner-pa-golvet", "23-borjar-hangmatta-pa-ghe", "24-nej-hangmatta-borjar-pa-ha", "25-hangmattan-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-brummar", "28-en-gravskopa", "29-oj-gravskopan-tog-kepsen", "30-gravskopa-borjar-pa-ghe", "31-gravskopan-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vad-var-det-som-dunsade", "34-titta-vilka-stora-ogon", "35-glasogon", "36-glasogon-borjar-pa-ghe", "37-glasogonen-ligger-i-vaskan", "38-vad-ligger-i-vaskan", "39-gurka", "40-gaffel", "41-gravskopa", "42-glasogon", "44-alla-borjar-pa-ghe", "45-gravskopan-stanger-vaskan", "46-nu-gar-algen-till-parken", "47-framme", "48-men-vad-ska-algen-gora-har", "49-hangmattan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-ghe", "51-hmm", "52-vad-blir-det", "53-en-gunga", "54-gunga-borjar-pa-ghe", "55-tack-kritan", "39-gurka", "40-gaffel", "41-gravskopa", "56-och-glasogon", "57-nu-gungar-algen", "58-och-ghe-gungar-med", "59-bokstaven-ghe", "39-gurka", "40-gaffel", "41-gravskopa", "35-glasogon", "43-gunga", "44-alla-borjar-pa-ghe", "60-hej-da-algen", "61-hej-da-ghe"];
+const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-till-parken", "04-kritan-ritar-en-bokstav", "05-bokstaven-ghe", "06-bara-saker-pa-ghe-far-folja", "07-vem-pratar-algen-med", "08-ghe-svarar", "09-det-ar-ju-en-gurka", "10-borjar-gurka-pa-ghe", "11-ja-gurka-borjar-pa-ghe", "12-gurkan-ligger-i-vaskan", "13-vad-ar-det-som-krafsar", "14-kliar-det-pa-ryggen", "15-en-gaffel", "16-borjar-gaffel-pa-ghe", "17-ja-gaffel-borjar-ocksa-pa", "18-gaffeln-ligger-i-vaskan", "19-vad-ar-det-som-slapar", "20-en-hangmatta", "21-ar-hangmattan-skon", "22-hoppsan-anda-ner-pa-golvet", "23-borjar-hangmatta-pa-ghe", "24-nej-hangmatta-borjar-pa-ha", "25-hangmattan-far-stanna-hemma", "26-vad-fattas-har", "27-vad-ar-det-som-brummar", "28-en-gul-gravskopa", "29-oj-gravskopan-tog-kepsen", "30-gravskopa-borjar-pa-ghe", "31-gravskopan-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vad-var-det-som-dunsade", "34-titta-vilka-stora-ogon", "35-glasogon", "36-glasogon-borjar-pa-ghe", "37-glasogonen-ligger-i-vaskan", "38-vad-ligger-i-vaskan", "39-gurka", "40-gaffel", "41-gravskopa", "42-glasogon", "44-alla-borjar-pa-ghe", "45-gravskopan-stanger-vaskan", "46-nu-gar-algen-till-parken", "47-framme", "48-men-vad-ska-algen-gora-har", "49-hangmattan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-ghe", "51-hmm", "52-vad-blir-det", "53-en-gunga", "54-gunga-borjar-pa-ghe", "55-tack-kritan", "39-gurka", "40-gaffel", "41-gravskopa", "56-och-glasogon", "57-nu-gungar-algen", "58-och-ghe-gungar-med", "59-bokstaven-ghe", "39-gurka", "40-gaffel", "41-gravskopa", "35-glasogon", "43-gunga", "44-alla-borjar-pa-ghe", "60-hej-da-algen", "61-hej-da-ghe"];
 
 /// älgens stämningsljud (motor/rost-tider.py föreslår listan, verktyg/algljud.json)
-const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.5, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 2.2, "alg-suck/alg-suck-1", 0.87)];
+const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-1", 0.77), ("2i", 0.5, "alg-hihi/alg-hihi-1", 1.12), ("3a", 0.3, "alg-hmm/alg-hmm-1", 0.92), ("3g", 2.5, "alg-hmpf/alg-hmpf-1", 0.62), ("4i", 0.5, "alg-hihi/alg-hihi-2", 1.01), ("f2", 1.8, "alg-suck/alg-suck-1", 0.87)];
 
 impl Bokstav for G {
+    fn hel_arm(&self) -> bool { true }      // hela armen framför saken (Sanna 2026-12-30)
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-g", ROST) }
     fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
@@ -313,9 +316,9 @@ impl Bokstav for G {
         match id { "1x" => Some([1120., 520., 1.2]), "2x" => Some([1290., 540., 1.15]), "3x" => Some([1130., 565., 1.08]), "4x" => Some([1140., 470., 1.35]), "5y" => Some([HEMMA, 470., 1.75]), "5z" => Some([HEMMA, 432., 3.1]), "f2" => Some([900., 560., 1.12]), "g6" => Some([B0 + GX, 440., 1.0]), "g7" => Some([B0 + 1330., 510., 0.86]), "h2" => Some([B0 + 1360., 470., 0.9]), _ => None }
     }
     fn vaskan_x(&self, m: &M, t: f64) -> f64 { if t >= m.t0("g6") - 1e-4 { return B0 - 900.; } let r = e(t - m.t0("3x"), RULL[0], RULL[1]) * (1. - e(t - m.t0("3g"), 3.05, 3.85)); if m.ute(t) { m.vaskan_x(t) } else { m.vaskan_x(t) + RULLAR * r } }
-    fn vaskan(&self, m: &M, t: f64) -> [f64; 2] { let (x, f) = (t - m.t0("3x"), t - m.t0("f2")); [1.2 * sv(x, 3.) * stund(x, RULL[0], RULL[1], 0.3) + 1.3 * sv(f, 4.) * stund(f, 2.5, 3.0, 0.1), 0.] }
-    fn lock(&self, m: &M, t: f64) -> f64 { let (f, g) = (t - m.t0("f2"), t - m.t0("g5")); if f < 0. { m.lock(t) } else if !m.ute(t) { mix(1. - 0.24 * e(f, 0.9, 1.5) + 0.03 * puls(f, 1.45, 1.8), 0., e(f, LOCK_G[0], LOCK_G[1])) } else { e(g, -0.1, 0.3) } }
-    fn small(&self, m: &M) -> Vec<f64> { vec![m.t0("3x") + RULL[1], m.t0("f2") + LOCK_G[1], m.t0("5b") + 0.9, m.t0("5b") + 1.7] }
+    fn vaskan(&self, m: &M, t: f64) -> [f64; 2] { let (x, f) = (t - m.t0("3x"), t - m.t0("f2")); [1.2 * sv(x, 3.) * stund(x, RULL[0], RULL[1], 0.3) + 1.3 * sv(f, 4.) * stund(fort(f), 2.5, 3.0, 0.1), 0.] }
+    fn lock(&self, m: &M, t: f64) -> f64 { let (f, g) = (t - m.t0("f2"), t - m.t0("g5")); let f = fort(f); if f < 0. { m.lock(t) } else if !m.ute(t) { mix(1. - 0.24 * e(f, 0.9, 1.5) + 0.03 * puls(f, 1.45, 1.8), 0., e(f, LOCK_G[0], LOCK_G[1])) } else { e(g, -0.1, 0.3) } }
+    fn small(&self, m: &M) -> Vec<f64> { vec![m.t0("3x") + RULL[1], m.t0("f2") + LOCK_G[1] - FORT, m.t0("5b") + 0.9, m.t0("5b") + 1.7] }
     fn toner(&self, m: &M) -> Vec<(f64, u8, bool)> { let x = m.t0("1x"); vec![(x + SVAR[0], 1, false), (x + SVAR[1], 1, false), (m.t0("1h") + 0.95, 1, false), (m.t0("g7") + 2.6, 1, false)] }
     fn market(&self, m: &M, t: f64, id: &str, s: f64) -> Min {
         let gung = |k: f64| Min { vick: 17. * k * gung_v(m, t), blick: Some(0.5), ..Min::default() };
@@ -353,21 +356,20 @@ impl Bokstav for G {
             "3x" => if s >= 0.9 {
                 let ([x0, x1, y, h], ner) = matta_lage(s); let (hel, fram) = hangmattan(ctx, x0, x1, y, h); let mitt = (x0 + x1) / 2.; let kant = y + 330. * h / 642.; let ut = e(s, 0.95, 1.5);
                 let grepp = [self.vaskan_x(m, t) + 8., V_MARK + (84. - V_FOT) * VS]; l.mellan.push(rep(mix2([x0, y], grepp, ut), [x0, y], 26. * (1. - ut) + 30. * e(s, RULL[0], RULL[1]))); l.mellan.push(rep([x1, y], mix2([x1, y], [2100., y - 90.], ut), 20.)); l.mellan.push(hel);
-                // hoppar upp i den och sitter: klövarna över kanten
+                // hoppar upp i den och sitter: inga ben utanför tyget (Sanna 2026-12-30)
                 let sitter = s >= 2.55; let hopp = bage(s, 2.05, 2.55); let nick = stund(s, 4.1, 5.2, 0.1); let markte = stund(s, RULL[0] + 0.9, RULL[1], 0.2); let botten = s >= RULL[1]; let kikar = e(s, 9.0, 9.35);
                 let fp = min(min(min(star_fp(0., [0., 0.], t), "klurig", stund(s, 0.9, 1.9, 0.1)), "jatteglad", stund(s, 1.9, RULL[0] + 0.8, 0.12)), "overraskad", e(s, RULL[0] + 0.9, RULL[0] + 1.1)); let fp = min(fp, "jatteglad", e(s, 10.9, 11.05)); let fp = ser(ser(fp, [-13., 3.], markte), [-12. + 24. * e(s, 9.7, 9.9), 0.], kikar * (1. - e(s, 10.4, 10.6)));
                 let (f, mut p) = bas(fp, |f, p| R.nicka(f, p, s - 4.2, 0.9, 2.)); let _ = (nick, botten); p.bas.ben_y = [-20. * hopp; 2]; p.bas.strack -= 0.05 * puls(s, 1.85, 2.1) + 0.03 * puls(s, 2.5, 2.8); let (f, p) = if sitter { arm(arm((f, p), 0, 52., 0.), 1, 52., 0.) } else { arm(arm((f, p), 0, 62., hopp), 1, 62., hopp) };
                 let fot = if sitter { kant + (ella::FOTTER - 614.) * ES + ner } else { MARK - 150. * hopp + mix(0., kant + (ella::FOTTER - 614.) * ES - MARK, e(s, 2.3, 2.55)) }; let ax = if sitter { mitt } else { mix(HEMMA, mitt, e(s, 2.05, 2.55)) };
                 let plagg = { let [px, py, pb, ph] = FILM.plagg; ctx.get_image("plagg.png").map(|im| svgr!(<image href={im.href()} x={px} y={py} width={pb} height={ph} />)).unwrap_or_else(Svgr::empty) };
                 let alg = svgr!(<g transform={format!("translate({ax:.2} {fot:.2}) translate(-960 -1000)")} filter="url(#boil-a)"><g transform={format!("translate(960 1000) scale({ES}) translate(-512 {})", -ella::FOTTER)}>{ella::rita_plagg(ctx, &f, &p, ella::Sak::Ingen, Svgr::empty(), plagg)}</g></g>);
-                l.mellan.push(svgr!(<g><clipPath id="i-tyget"><rect x="-500" y="-900" width="3500" height={900. + if sitter { kant + 0.42 * (y + h - kant) } else { 1100. }} /></clipPath><g clip-path="url(#i-tyget)">{alg}</g></g>)); l.mellan.push(fram);
-                if sitter { let upp = 1. - 0.12 * puls(s, 2.55, 2.85); for (i, n) in ["ella-leg-l.png", "ella-leg-r.png"].into_iter().enumerate() { let sg = [-1., 1.][i]; let dx = sg * (92. + 70. * e(s, RULL[0], RULL[1])) + 4. * sv(s + 0.4 * i as f64, 0.6); let topp = kant - 6. - 5.;
-                    l.mellan.push(ctx.get_image(n).map(|im| svgr!(<g transform={format!("translate({:.2} {topp:.2}) rotate({:.2}) scale({ES} {:.3}) translate({} -822)", mitt + dx, -sg * 9. + 5. * sv(s, 0.8 + 0.2 * i as f64), ES * upp, -[434., 604.][i])}><clipPath id={["ben-v", "ben-h"][i]}><rect x="300" y="822" width="440" height="150" /></clipPath><g clip-path={["url(#ben-v)", "url(#ben-h)"][i]}><image href={im.href()} width="1024" height="1024" /></g></g>)).unwrap_or_else(Svgr::empty)); } } }
+                l.mellan.push(svgr!(<g><clipPath id="i-tyget"><rect x="-500" y="-900" width="3500" height={900. + if s >= 2.3 { kant + 0.42 * (y + h - kant) } else { 1100. }} /></clipPath><g clip-path="url(#i-tyget)">{alg}</g></g>)); l.mellan.push(fram);
+            }
             // hängmattan faller och glider ut åt höger
             "3g" => if s >= 1.4 && s < 2.7 { let tg = &m.f.ting[2]; let u = kl(0., 1., (s - 1.4) / 0.35); let ut = ((s - 1.75).max(0.) / 0.9).powi(2); let b = 1000. * MATTA.skala * ES; l.fram.push(sakbild(ctx, tg, tg.hand[0] + 40. * u + 1500. * ut, mix(tg.hand[1], MARK + 40. - b * 0.3, u * u), b, tg.v * (1. - u) + 6. * (ut).min(1.), [1. + 0.12 * ut.min(1.), 1. - 0.12 * ut.min(1.)])); },
             "4x" => { let (mal, v, keps) = self.norpar(m, s); if let Some([x, y, kv]) = keps { l.fram.push(kepsen(ctx, x, y, KEPS_B, kv)); } l.fram.push(grav(ctx, m.f.ting[3].hand, 760. * GRAV.skala * ES, 0., Some(mal), v, true)); }
             // skopan kommer upp ur väskan, tar locket och drar igen det
-            "f2" => { let upp = e(s, 2.6, 3.4); let k = self.lock(m, t); if k > 0.5 { let lk = mjuk((k - 0.5) * 2.).max(0.12); let kant = [VX + 118., V_MARK + (429. - 385. * lk - V_FOT) * VS - 24.]; let vila = [VX + 120., 800.]; let over = [kant[0] + 10., kant[1] - 70.]; let ta = e(s, 3.65, 4.0); let ner = 190. * kl(0., 1., (0.74 - k) / 0.22); let mal = mix2(mix2(vila, over, upp), kant, ta);
+            "f2" => { let s = fort(s); let upp = e(s, 2.6, 3.4); let k = self.lock(m, t); if k > 0.5 { let lk = mjuk((k - 0.5) * 2.).max(0.12); let kant = [VX + 118., V_MARK + (429. - 385. * lk - V_FOT) * VS - 24.]; let vila = [VX + 120., 800.]; let over = [kant[0] + 10., kant[1] - 70.]; let ta = e(s, 3.65, 4.0); let ner = 190. * kl(0., 1., (0.74 - k) / 0.22); let mal = mix2(mix2(vila, over, upp), kant, ta);
                 l.i_vaskan.push(grav(ctx, [VX - 60., 830. + ner], 400., 0., Some([mal[0], mal[1] + ner]), 24. * ta, false)); } }
             _ => {}
         }
@@ -400,7 +402,7 @@ impl Bokstav for G {
     }
 
     fn ljud(&self, m: &M) -> Vec<Value> {
-        let at = |id: &str, s: f64| m.t0(id) + s; let bit = |fil: &str, t: f64, vol: f64, langd: f64, fade: f64| json!({ "fil": format!("assets/ljud/effekter/{fil}.m4a"), "t": t, "vol": vol, "langd": langd, "fadeIn": 0.05, "fade": fade });
+        let at = |id: &str, s: f64| m.t0(id) + s - if id == "f2" { FORT } else { 0. }; let bit = |fil: &str, t: f64, vol: f64, langd: f64, fade: f64| json!({ "fil": format!("assets/ljud/effekter/{fil}.m4a"), "t": t, "vol": vol, "langd": langd, "fadeIn": 0.05, "fade": fade });
         let mut l = vec![fx("fniss-5", at("a1", 5.1), 0.4)]; for i in 0..5 { l.extend([fx(&format!("hopp-mjuk-{}", 1 + i % 6), at("a1", HAGE * i as f64 + 0.07), 0.5), fx(&format!("landa-mjuk-{}", 1 + i % 8), at("a1", HAGE * (i + 1) as f64 - 0.07), 0.7)]); }
         // gurkan: letar, mumlar, och G svarar
         l.extend([fx("klonk-1", at("1b", 0.2), 0.25), fx("klad-sus-2", at("1b", 0.5), 0.5), fx("rar-undrar-1", at("1b", 0.1), 0.4), fx("hast-mhm-1", at("1b", 2.1), 0.3), fx("hast-mhm-1", at("1x", 2.4), 0.5), fx("rar-undrar-2", at("1x", 4.1), 0.6), fx("fniss-6", at("1x", 8.2), 0.5), fx("landa-mjuk-2", at("1h", 0.7), 0.6)]);

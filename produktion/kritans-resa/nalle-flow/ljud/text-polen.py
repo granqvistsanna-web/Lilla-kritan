@@ -1,6 +1,7 @@
 """141 utan röst: Malins rader som text längst ner i den snabba förhandsvisningen (rösten är inspelad 30/12, listan används av bygg-polen.py). Från nalle-flow/, efter `rendera-polen.sh snabb`:
 python3 ljud/text-polen.py ut.mp4          Tiderna är samma som koden räknar med (Tider::ny och polen.rs), så listan RAD kan bli Malins lista i ljudbygget sedan."""
 import re,sys,json,subprocess,tempfile,importlib.util,pathlib
+sys.path.insert(0,'.'); import fika_polen_kort as KORT
 from PIL import Image,ImageDraw,ImageFont
 R=pathlib.Path('../../..').resolve(); A=R/'avsnitt/141-bussen-till-polen'
 L={a.lstrip('R').lower().lstrip('0') or '0':float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',open('../stopp/src/polen_rader.rs').read())}
@@ -15,18 +16,18 @@ def stopp(n,nr,harm,handl=.6):
 VILA=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/polen_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
 def rader():
     D={}; V=VILA
-    D['vagen-in-polen']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i polen_vag.rs)
+    D['vagen-in-polen']=[(2.2,'1'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py
     D['storken']=stopp('storken',('5','6','7','8','10','11'),1.45)          # KLAPP2 + 0,2
     H=tid('malade-huset'); U=tid('hus-ute'); D['malade-huset']=[(H['vem'],'12'),(H['pop']+.7,'13'),(U['m14'],'14'),(U['m15'],'15'),(H['hejda'],'16'),(H['tut']+.7,'17')]
     D['visenten']=stopp('visenten',[str(i) for i in range(18,24)],.6)
-    F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-polen-tider.txt'))}
-    D['fika-polen']=[(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['dricker'],'27'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]
+    F=KORT.tider()          # den kortade fikapausen
+    D['fika-polen']=[(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]
     T=tid('draken'); U=tid('drake-ute')      # elden() i polen.rs
     D['draken']=[(T['vem'],'40'),(T['pop']+.4,'41'),*((U['m'+n],n) for n in ('42','43','44','45')),(T['hejda'],'46'),(T['tut']+.7,'47')]
     Z=json.load(open('plattor/slut-polen.json')); D['slut-polen']=[(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','56'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]
     return {k:sorted(v) for k,v in D.items()}
 RAD=rader(); alla=[n for v in RAD.values() for _,n in v]
-assert sorted(alla)==sorted(TEXT) and len(alla)==61,(set(TEXT)^set(alla),len(alla))
+assert sorted(alla)==sorted(TEXT) and len(alla)==59,(set(TEXT)^set(alla),len(alla))
 for k,v in RAD.items(): assert all(a+L[n]<=b+.02 for (a,n),(b,_) in zip(v,v[1:])),(k,[(round(a,2),n,round(a+L[n],2),round(b,2)) for (a,n),(b,_) in zip(v,v[1:]) if a+L[n]>b+.02])
 if __name__=='__main__':
     T=pathlib.Path(tempfile.mkdtemp()); ty=ImageFont.truetype(str(R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media/fredoka-600.ttf') if (R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media/fredoka-600.ttf').exists() else str(R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media-matt/fredoka-600.ttf'),27)

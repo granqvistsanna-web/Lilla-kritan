@@ -1,0 +1,55 @@
+rendering 3022 frames
+frames 303/3022 (10%) 24.1s
+frames 605/3022 (20%) 33.4s
+frames 907/3022 (30%) 41.0s
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   8	    half4 vcolor_S0 [[user(locn0) flat]];
+   9	    float2 vlocalCoord_S0 [[user(locn1)]];
+  10	    float2 vTransformedCoords_4_S0 [[user(locn2)]];
+  11	};
+  12	struct Outputs {
+  13	    half4 sk_FragColor [[color(0)]];
+  14	};
+  15	struct uniformBuffer {
+  16	float4 sk_RTAdjust;
+  17	float3x3 umatrix_S1_c0_c0;
+  18	};
+  19	struct Globals {
+  20	    sampler2D uTextureSampler_0_S0;
+  21	    sampler2D uTextureSampler_0_S1;
+  22	    constant uniformBuffer* _anonInterface0;
+  23	};
+  24	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S0_Tex [[texture(0)]], sampler uTextureSampler_0_S0_Smplr [[sampler(0)]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(1)]], sampler uTextureSampler_0_S1_Smplr [[sampler(1)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  25	Globals _globals{{uTextureSampler_0_S0_Tex, uTextureSampler_0_S0_Smplr}, {uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, &_anonInterface0};
+  26	(void)_globals;
+  27	Outputs _out;
+  28	(void)_out;
+  29	half4 outputColor_S0 = _in.vcolor_S0;
+  30	float2 texCoord = _in.vlocalCoord_S0;
+  31	outputColor_S0 = sample(_globals.uTextureSampler_0_S0, texCoord) * outputColor_S0;
+  32	half4 output_S1 = half4(sample(_globals.uTextureSampler_0_S1, _in.vTransformedCoords_4_S0).x);
+  33	{
+  34	_out.sk_FragColor = outputColor_S0 * output_S1;
+  35	}
+  36	return _out;
+  37	}
+  38	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 1209/3022 (40%) 51.9s
+frames 1511/3022 (50%) 58.9s
+frames 1814/3022 (60%) 71.6s
+frames 2116/3022 (70%) 80.4s
+frames 2418/3022 (80%) 91.0s
+frames 2720/3022 (90%) 99.9s
+frames 3022/3022 (100%) 110.5s
+wrote /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/kritans-resa-translations-afe45d/produktion/kritans-resa/nalle-flow/film/en/del-gard-fika-snabb.mp4 in 117.5s
+/Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/kritans-resa-translations-afe45d/produktion/kritans-resa/nalle-flow/film/en/del-gard-fika-snabb.mp4 frames 0..3022 (0.00s..100.73s) 960x540 in 117.5s

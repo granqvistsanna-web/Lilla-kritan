@@ -1,21 +1,19 @@
 stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
-rendering 2560 frames
+rendering 2575 frames
 stoppet före: djurets högerkant i fönstret vid start -696 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -410 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1380 (ska vara < 0)
-WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 256/2560 (10%) 3.7s
-frames 512/2560 (20%) 6.5s
-frames 768/2560 (30%) 8.6s
-frames 1024/2560 (40%) 10.5s
-WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
-frames 1280/2560 (50%) 12.3s
-frames 1536/2560 (60%) 15.2s
-frames 1792/2560 (70%) 17.2s
-frames 2048/2560 (80%) 19.2s
-frames 2304/2560 (90%) 21.0s
-frames 2560/2560 (100%) 23.4s
-wrote film/sydpolen-fika-sydpolen-snabb.mp4 in 24.3s
-film/sydpolen-fika-sydpolen-snabb.mp4 frames 0..2560 (0.00s..85.33s) 960x540 in 24.3s
+frames 258/2575 (10%) 17.5s
+frames 515/2575 (20%) 22.5s
+frames 773/2575 (30%) 29.4s
+frames 1030/2575 (40%) 35.6s
+frames 1288/2575 (50%) 39.8s
+frames 1545/2575 (60%) 46.2s
+frames 1803/2575 (70%) 50.9s
+frames 2060/2575 (80%) 56.8s
+frames 2318/2575 (90%) 60.7s
+frames 2575/2575 (100%) 66.0s
+wrote film/sydpolen-fika-sydpolen-snabb.mp4 in 66.8s
+film/sydpolen-fika-sydpolen-snabb.mp4 frames 0..2575 (0.00s..85.83s) 960x540 in 66.8s

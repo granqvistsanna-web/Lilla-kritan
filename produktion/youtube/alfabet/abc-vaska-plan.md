@@ -27,8 +27,9 @@ Förslag 2026-12-25. Receptet är [`format/abc-recept-4-packa-vaskan.md`](../../
 | **N** (ny 29/12) | sova borta | napp, näsduk, noshörning (gosedjur), nudlar | ficklampa | nattlampa | nattmössa | 7 |
 | **H** (ny 29/12) | ut och rida | hopprep, hö, hink, hårborste | sadel | häst (en gunghäst) | cowboyhatt | 7 |
 | **A** (ny 29/12) | till simhallen | armpuffar, avokado, armband, alligator | luftmadrass | anka | badmössa | 7 |
+| **Ä** (förslag 30/12, den sista) | ut på äventyr | ärtor, äppelkaka, ärtpåse, ägg | docka | en liten älg | äventyrarhatt med fjäder | 3–4 |
 
-Tillsammans blir det tolv bokstäver.
+Femton bokstäver har film. Ä blir den sextonde och sista, se *Våg 5*.
 
 ## Ordningen
 
@@ -282,6 +283,77 @@ Simhallen är Sannas eget förslag från 24/12.
 
 **Färgerna** är nya toner mellan de tolv som finns: lime (mellan gult och gräsgrönt), indigo (mellan mörkblått och lila) och turkos (mellan teal och havsblått). Prova var och en bredvid grannarna och flytta tonen om de ser lika ut.
 
+## Våg 5: Ä, den sista (förslag 30/12, inte godkänt)
+
+Sanna 2026-12-30: *"plan the last abc väska"*. Alla fjorton bokstäver som väntade är genomgångna en gång till (se *Bokstäver som väntar*). **Bara Ä går att lösa nu**, och den passar som seriens sista film: det är älgens egen bokstav. J går att göra som julfilm till december 2027. Med Ä blir serien sexton filmer, alltså fyra mixar med fyra bokstäver i varje.
+
+Inget är byggt, beställt eller inspelat. Sanna har inte läst förslaget.
+
+### Ä – Älgen ska ut på äventyr
+
+**Meningen:** Älgen ska ut på äventyr och packar väskan. Bara saker på Ä får följa med: ärtorna, äppelkakan, ärtpåsen och ägget. Dockan börjar på D och får stanna hemma. Framme i skogen finns ingen att dela kakan med, och kritan ritar en liten älg.
+
+**Den egna idén:** i alla andra filmer är bokstaven någon annans. Här är den älgens, och det får barnet veta allra sist. I helbilden står de fem sakerna runt Ä:et, och så kliver älgen själv in bland dem: *"Och älgen?"*, paus, Ä:et hoppar och säger ja. *"Ja! Älg börjar också på Ä!"*
+
+| | |
+|---|---|
+| Älgen ska | ut på äventyr (i skogen, på dagen) |
+| I väskan | ärtor (en ärtskida), äppelkaka, ärtpåse, ägg |
+| Stannar hemma | docka (*"Docka börjar på Dé."*) |
+| Kritan ritar | en liten älg |
+| Plagg | grön äventyrarhatt med röd fjäder |
+| Väskan | plommon |
+
+**Luckan:** dockan stannar hemma. Framme ställer älgen fram äppelkakan och ser sig om åt båda håll. *"Vem ska älgen dela med? Dockan är ju hemma."* Kritan ritar en liten älg, som får en bit kaka.
+**Öppningen:** älgen kommer in på tå med handen över ögonen och spanar åt båda håll, och fjädern vippar. Älgen hälsar tillbaka med sitt hej-ljud och en stor vink. *"Vart ska älgen?"*, paus 2 s, *"Älgen ska ut på äventyr!"*
+
+| Sak | Förslag på skämt |
+|---|---|
+| Ärtorna | **Bokstavens skämt.** Älgen klämmer på skidan: *plopp, plopp, plopp*. Två ärtor landar i skidan igen, den tredje bredvid Ä:ets prickar. Ä:et har tre prickar, skelar uppåt och skakar av sig den. *"Nämen! Tre prickar!"* |
+| Äppelkakan | Älgen håller upp kakan och tittar åt andra hållet. Ä:et lutar sig ner ur hörnet och tar en bit. Älgen vänder sig om: ett hack i kakan. Ä:et tuggar och ser oskyldigt ut. *"Vem tog en bit?"* Barnet har sett det, älgen har det inte |
+| Dockan (fel) | Dockan har en likadan grön hatt med fjäder. Älgen håller upp den bredvid sitt ansikte, och båda fjädrarna vippar. *"Nämen! Samma hatt!"* |
+| Ärtpåsen | **Gissa ljudet:** *rassel, rassel* utanför bild. *"Vad är det som rasslar?"*, paus 3 s. Älgen kommer in med påsen på hatten, armarna rakt ut och små steg. Påsen glider, älgen nickar till och den far i en båge ner i väskan |
+| Ägget | **Det tokiga och gömstället:** älgen går in, sätter sig mitt på golvet och ser mycket nöjd ut. *"Vad sitter älgen på?"*, paus 3 s. Älgen reser sig: ett ägg. *"Älgen är ingen höna!"* Klövarna syns hela tiden. Ägget landar mjukt i väskan och vickar som en vippdocka |
+
+**Tråden:** den tredje pricken. Ärtan landar på Ä:et när ärtorna hittas, den skjuts ut ur springan när locket stängs och landar på Ä:et igen, och i helbilden har Ä:et tre prickar en sista gång. *"Tre prickar? Nej, två!"*
+**Hatten** är med tre gånger: dockan har en likadan, ärtpåsen balanseras på den, och i slutet får den lilla älgen fjädern.
+**Framme:** en glänta med ett par träd långt bort och ren himmel där kritan ritar. Väskan dunsar in i älgen bakifrån. Kritan ritar den lilla älgen (hornen och mulen sent i teckningen, *"Vad blir det?"*). *"En liten älg!"*, *"Tack, kritan!"*. De delar kakan (**här klipps filmen i en mix**), kastar ärtpåsen mellan sig i två lugna bågar, och den lilla älgen sätter sig på ägget, den också.
+**Slutet:** helbilden med de fem sakerna, och sedan älgen själv. Hej då till älgen, den lilla älgen och Ä:et.
+
+**Gissningarna** (två, olika sorter): gissa ljudet (ärtpåsen) och gömstället (ägget). Siluetten visas en gång, för ägget. Bokstavsfrågan ställs bara för ärtorna och dockan. Samma par finns i S, P, R, N, A och F, så Ä ska inte ligga intill dem i en mix. **Om hunden fungerar i V och D** kan den komma med ärtpåsen i munnen i stället för rasslet: en ärtpåse går att bära och är ingen mat.
+
+**Väskan:** plommon, `#8E3A7D`, med ljust lila på väggen. Första tanken var korall, men provad mot de andra föll den: för nära P:s röda och V:s orange, och den varma kakan och den gulröda ärtpåsen försvann mot persikoväggen. Det gröna (hatten, ärtskidan, Ä:et) syns bäst mot lila.
+
+**Finns:** ärtskidan med tre lösa ärtor (`artskida`, öppen, stängd och tom; gjord i november, kolla stilen mot de nya sakerna), ägget (`agg-abc`, urklippt med kontur), äppelkakan (`appelkaka`, Sannas val nr 2, inte urklippt), dockan (`docka`, kolla om den går att använda), `plopp` och `prassel` bland ljuden. Den lilla älgen är samma rigg (`kritan::ella`) i liten skala utan hatt, så den kräver ingen ny bild.
+**Nya (3–4, Flow 2.1, 0 krediter):** äventyrarhatten på älgen (spetsig grön filthatt med en röd fjäder, tydligt olik B:s halmhatt, H:s cowboyhatt och G:s keps), ärtpåsen (rutigt tyg, lite slapp), dockan med samma hatt (ny bild eller hatten lagd på den som finns), äppelkakan med en bit borta (redigerad ur den hela). Ägget är ljust och får `tonkant`.
+
+**Mot reglerna:**
+- **Ett undantag, och det är Sannas beslut:** ägget är med i Ä:s recept 3-film (älgen, ägget och äpplet), och regeln säger att sakerna inte får vara desamma. Ä har för få ord som små barn kan: äpple, ägg, älg, ärtor, ängel. Utan ägget blir den fjärde saken en ängel eller en burk äppelmos, och båda är sämre. Utflykten är en annan (där en rutschkana, här skogen), och de två Ä-filmerna läggs inte intill varandra i en mix.
+- Äppelkakan gjordes för Ä:s första recept 3-manus och ströks där, så den är ledig.
+- Dockan har inte varit fel i någon bokstav. Kikaren var första tanken för den som stannar hemma, men flaskan är redan en kikare i F.
+- Inget skämt finns i en annan bokstav. Närmast: osten som landar på M:et och smörgåsens tugga i S. Här är det prickarna och bokstaven som äter.
+- *Ärtor* och *ärtpåse* har ett öppnare ä före r än *ägg* och *äppelkaka*, som *örn* i Ö. Lyssna på första tagningen.
+- K är också i skogen, på natten med kojan: lägg inte Ä och K intill varandra, och gör gläntan ljus och öppen.
+
+**Motorn behöver:** en figur till framme (riggen ritad två gånger, den lilla i ca 0,6), och slaget *"Och älgen?"* efter helbilden. Att bokstaven lämnar hörnet finns redan (A:et i A). B ska fortfarande bli lika i `jamfor.py`.
+
+**Bygget:** en session på Opus, som de förra, och efter genomgången 29/12 från början: älgen hälsar, gladdansen bara efter sak 1 och 5, ingen uppräkning i den fulla väskan, 3 s paus på de två gissningarna. Mål ca 4:30. Förhandsvisning med textremsa under *Att granska* som `ABC-ä4`. Malins röst (ca 55 repliker, runt 1 650 tecken) spelas in först när Sanna sagt ja till tecknen.
+
+**Det Sanna behöver bestämma:**
+1. Ägget, trots att det finns i Ä:s recept 3-film?
+2. En liten älg som kritan ritar, alltså en figur till i slutet?
+3. Ska J göras som julfilm till december 2027?
+
+### J – Älgen ska fira jul (skelett, byggs i november 2027)
+
+| | |
+|---|---|
+| I väskan | julklapp, julkula, jojo, julstjärna |
+| Kritan ritar | julgran |
+| Plagg | tomteluva |
+
+Bilderna finns nästan alla: `paket`, `julkula`, `jojo-abc`, `julgran`, `tomteluva`, och `jordglob-abc` som reserv. Inget av orden är med i J:s recept 3-film (jordgubbe, jacka, juice). **Öppet:** saken som stannar hemma och luckan den lämnar. Ett ljus (*"Ljus börjar på Ell"*, mörkt framme, granen lyser) liknar N:s nattlampa. Bestäm det när filmen skrivs.
+
 ## Gissningar per bokstav (förslag 29/12, inte godkänt)
 
 Sanna 2026-12-29: för mycket lärande, fler gissningar som inte är likadana i varje film, älgen ska hälsa och svara mer i början, Malin ser hatten ibland, och älgen får en nalle i en film. Reglerna står i receptet under *Mer gissa, mindre lära*. **Gemensamt för alla femton:** älgens hej-ljud och stora vink efter *"Hej, älgen!"*, bokstavsfrågan bara för sak 1 och den som stannar hemma, ingen uppräkning i den fulla väskan, och siluetten en gång.
@@ -314,14 +386,22 @@ Sanna 2026-12-29: för mycket lärande, fler gissningar som inte är likadana i 
 
 ## Bokstäver som väntar
 
-Genomgånget igen 29/12. De här får ingen film förrän någon hittar fyra packbara saker som små barn kan, ett fel som hör till utflykten och en lucka som kritan kan lösa.
+Genomgånget igen 29/12 och 30/12. De här får ingen film förrän någon hittar fyra packbara saker som små barn kan, ett fel som hör till utflykten och en lucka som kritan kan lösa.
 
-- **Ä:** älgen börjar själv på Ä, så filmen kräver en egen idé. Ägget och äpplet är upptagna av recept 3.
-- **J:** jul (julklapp, julkula, jojo, kritan ritar en julgran) fungerar, men hör hemma i december 2027. Utan jul finns bara jojo, jeans och jordglob.
-- **C, E, I, O, U, Ö:** för få saker som går att packa och som små barn kan, eller två olika ljud på bokstaven.
-- **Q, W, X, Y, Z, Å:** för få saker som går att packa.
+- **Ä:** har ett förslag sedan 30/12, se *Våg 5*. Den blir seriens sista film.
+- **J:** jul fungerar och har ett skelett under *Våg 5*, men hör hemma i december 2027. Utan jul finns bara jojo, jeans och jordglob, och inget som kritan kan rita.
+- **C:** cirkus vore en bra utflykt, men de enda C-orden små barn kan är citron, cykel och cirkel, och alla tre är med i C:s recept 3-film. Resten (cymbal, cello, cylinderhatt) kan de inte.
+- **E:** enhörning och elefant, sedan tar det slut. Elvisp och elgitarr är inga ord för små barn, och E har två ljud.
+- **I:** isbjörn och inneskor. Is, igloo och igelkott är upptagna av recept 3.
+- **O:** orm, ost och oxe är upptagna, och resten låter som å (overall, omelett).
+- **U:** ubåt och ukulele har långt u, underbyxor och ullsockor kort. Inte fyra med samma ljud.
+- **Y:** bara yllesaker (mössa, vantar, sockor), och vantar och mössa finns redan i V.
+- **Ö:** örhänge och öronmuffar, inget mer.
+- **Å:** inget som går att packa.
+- **Z:** zoo vore en bra utflykt, men det enda Z-ordet utöver recept 3 är zebra.
+- **Q, W, X:** inga ord som små barn kan utöver dem i recept 3.
 
-Lova alltså inte hela alfabetet i titlarna.
+Lova alltså inte hela alfabetet i titlarna. Med Ä slutar serien på sexton filmer, sjutton med J.
 
 ## Bygget i subsessioner (26/12)
 
@@ -411,6 +491,7 @@ Varje mapp har `manus.md`, `bilder.md` och `rost.txt`. Inget är beställt, bygg
 | N | näsduken är ett täcke | noshörningen: gömmer sig bakom locket, tar nappen i den stängda väskan, sover under näsduken | N:et suger på nappen och somnar |
 | H | hopprepet är ett lasso, hinken svarar själv | höet kittlas: först älgen och H:et, sedan väskan, till sist hästen | H:et fångas i lassot och låtsas vara ekot i hinken |
 | A | avokadon är en mikrofon | alligatorn: sprutar på A:et, ur den stängda väskan, på ankan så att den åker, på badmössan | A:et leker tittut med strålen |
+| Ä (förslag 30/12) | älgen sitter på ägget som en höna | den tredje pricken: ärtan landar på Ä:et, skjuts ut ur den stängda väskan, sitter där igen i helbilden | Ä:et får tre prickar och tar en bit av kakan |
 
 **Siluetterna:** de svaga (gurka, gaffel, duk, domino, reflexväst) ligger som sak 1 eller 2, där barnet ser saken direkt. Limpan är borta. Diademet är det som är mest osäkert av dem som ska gissas.
 **Färgerna** stämmer med tabellen ovan. Lägg inte R, P och D intill varandra i en mix (alla har rosa vägg), och inte heller M, F och B (grönt och teal).

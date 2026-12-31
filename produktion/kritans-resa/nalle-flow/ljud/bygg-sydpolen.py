@@ -20,16 +20,16 @@ STOPP={
       +[e for i in (1,2,3) for e in ((S[f'hopp{i}']+.02,f'plupp/plupp-{i}',-5),(S[f'hopp{i}']+.9,f'landa-mjuk/landa-mjuk-{i}',-8))]),'sanka':[(4.6,S['m46']+L['46'],-6)]}}
 # fikapausen: plattor/fika-sydpolen-tider.txt (fika/src/sydpolen.rs)
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-sydpolen-tider.txt'))}; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
-DROPPE=1.5+.55          # DROPPE i fika/src/sydpolen.rs, och fallet
+KNAK=1.35          # KNAK i fika/src/sydpolen.rs: då knäcks isen framför båten
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),malin=malin('fika-sydpolen'),
-  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['29']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
-       (F['rit0_0']+L['30']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'32'),'nalle-ah/nalle-ah-1',-6.4),(F['liv_0']+DROPPE,'droppar/droppar-1',-12,.5),(F['fakta_0']+L['33']+.15,'nalle-brr/nalle-brr-1',-7.9),
-       (svar(1,'34'),'nalle-hmm/nalle-hmm-1',-11.2),(namn(1,'35'),'nalle-wow/nalle-wow-2',-8.6),(F['liv_1']+.3,'glimt/glimt-2',-10),
-       (svar(2,'37'),'nalle-ooo/nalle-ooo-2',-16.3),(namn(2,'38'),'nalle-ah/nalle-ah-2',-10),(F['liv_2']+.1,'vagor/vagor-1',-18),(F['tack']+L['40']+.1,'nalle-tack/nalle-tack-1',.2)]
+  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['klunk']+1.6,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
+       (F['rit0_0']+L['30']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'32'),'nalle-ah/nalle-ah-1',-6.4),(F['liv_0']+.1,'swoosh/swoosh-2',-22),(F['fakta_0']+L['33']+.15,'nalle-brr/nalle-brr-1',-7.9),
+       (svar(1,'34'),'nalle-hmm/nalle-hmm-1',-11.2),(namn(1,'35'),'nalle-wow/nalle-wow-2',-8.6),(F['liv_1']+KNAK,'knack-is/knack-is-1',-5),(F['liv_1']+KNAK+.14,'knack-is/knack-is-2',-8),
+       (svar(2,'37'),'nalle-ooo/nalle-ooo-2',-16.3),(namn(2,'38'),'nalle-ah/nalle-ah-2',-10),(F['liv_2']+.3,'glimt/glimt-2',-10),(F['tack']+L['40']+.1,'nalle-tack/nalle-tack-1',.2)]
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-sydpolen.json (../stopp/src/slut_sydpolen.rs)
 Z=json.load(open('plattor/slut-sydpolen.json')); O=Z['ord']; efter=lambda i:O[i]+L[str(51+i)]-.05
 STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,malin=malin('slut-sydpolen'),
-  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),KL,-17,.8),(efter(1),MOO,-16,.8),(efter(2),'porl/porl-1',-17,.7),(efter(3),TRUT,-16,.7),(efter(4),'glimt/glimt-2',-13),(efter(5),'glimt/glimt-1',-14),(efter(6),'vagor/vagor-1',-17,1.6),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(efter(0),KL,-17,.8),(efter(1),MOO,-16,.8),(efter(2),'porl/porl-1',-17,.7),(efter(3),TRUT,-16,.7),(efter(4),'swoosh/swoosh-2',-25),(efter(5),'knack-is/knack-is-1',-9),(efter(6),'glimt/glimt-2',-13),
         (Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-1',-14),
         (Z['nick']+.15,KL,-17,.8),(Z['nick']+.5,TRUT,-17,.7),(Z['hejda']+L['63']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])

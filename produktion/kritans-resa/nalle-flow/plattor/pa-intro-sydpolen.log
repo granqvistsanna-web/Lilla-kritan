@@ -1,0 +1,14 @@
+rendering 300 frames
+frames 30/300 (10%) 12.7s
+frames 60/300 (20%) 13.0s
+frames 90/300 (30%) 13.3s
+frames 120/300 (40%) 13.6s
+frames 150/300 (50%) 14.6s
+frames 180/300 (60%) 15.1s
+frames 210/300 (70%) 17.3s
+frames 240/300 (80%) 19.2s
+frames 270/300 (90%) 20.3s
+frames 300/300 (100%) 21.4s
+encoding audio
+wrote film/intro-sydpolen.mp4 in 51.9s
+film/intro-sydpolen.mp4 frames 0..300 (0.00s..10.00s) 1920x1080 in 51.9s

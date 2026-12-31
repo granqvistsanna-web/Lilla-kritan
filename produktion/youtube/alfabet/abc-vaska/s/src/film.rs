@@ -4,11 +4,11 @@ use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
 /// spaden: i handen mitt på skaftet, och framför magen (när älgen gräver) i handtaget
-const SPADE: SakTal = sak("spade.png", 282., 560., (141., 215.), (141., 62.), 0.72, None, &[]);
+const SPADE: SakTal = sak("spade.png", 282., 560., (197., 123.), (141., 62.), 0.72, None, &[]);
 const SIMRING: SakTal = sak("simring.png", 600., 384., (300., 352.), (300., 352.), 0.46, None, &[]);
 const KANNA: SakTal = sak("vattenkanna.png", 388., 336., (232., 306.), (232., 306.), 0.62, None, &[]);
 const SANDALER: SakTal = sak("sandaler.png", 520., 385., (260., 345.), (260., 345.), 0.52, None, &[]);
-const SMORGAS: SakTal = sak("smorgas.png", 448., 480., (215., 440.), (20., 300.), 0.56, None, &[]);
+const SMORGAS: SakTal = sak("smorgas.png", 448., 480., (213., 454.), (20., 300.), 0.56, None, &[]);
 const SMORGAS_2: SakTal = sak("smorgas-2.png", 448., 480., (215., 440.), (20., 300.), 0.56, None, &[]);
 
 const SLAG: &[Slag] = &[
@@ -97,11 +97,11 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [290., 188., 445., 186.5], plagg_under: true,      // simglasögonen: ögonen och ögonbrynen ritas ovanpå
     ting: [
-        Ting { bild: "spade", wh: [282., 560.], ord: "spade", tal: &SPADE, v: -10., ut: 1., hand: [967., 580.], slapp: [955., 568.] },
+        Ting { bild: "spade", wh: [282., 560.], ord: "spade", tal: &SPADE, v: -10., ut: 1., hand: [943., 641.], slapp: [931., 629.] },
         Ting { bild: "simring", wh: [600., 384.], ord: "simring", tal: &SIMRING, v: -12., ut: -1., hand: [945., 481.], slapp: [927., 470.] },
         Ting { bild: "vattenkanna", wh: [388., 336.], ord: "vattenkanna", tal: &KANNA, v: -12., ut: 1., hand: [924., 474.], slapp: [904., 464.] },
         Ting { bild: "sandaler", wh: [520., 385.], ord: "sandaler", tal: &SANDALER, v: -8., ut: -1., hand: [950., 476.], slapp: [928., 466.] },
-        Ting { bild: "smorgas", wh: [448., 480.], ord: "smörgås", tal: &SMORGAS, v: -8., ut: 1., hand: [949., 446.], slapp: [927., 433.] },
+        Ting { bild: "smorgas", wh: [448., 480.], ord: "smörgås", tal: &SMORGAS, v: -8., ut: 1., hand: [949., 439.], slapp: [927., 426.] },
     ],
     slag: SLAG,
     ja_s: [5.0, 4.0, 5.0, 2.4, 2.4],

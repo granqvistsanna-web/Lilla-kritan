@@ -66,12 +66,16 @@ pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Sv
     fframes::svgr!(<g>{defs()}{langt}{hus}{trottoar}{park}{hack}</g>)
 }
 /// (graderna i vinden, markskuggans halva bredd i delar av bildens bredd)
-fn liv(fil: &str) -> (f64, f64) { if fil.contains("trad") { (0.7, 0.2) } else if fil.contains("hack") { (0.25, 0.47) } else if fil.contains("lykta") { (0., 0.36) } else if fil.contains("vagg") || fil.contains("gata") || (fil.contains("lada") && fil != "paris-blomlada-liten.png") || fil.contains("fonster") || fil.contains("blommor") { (0., 0.) } else { (0., 0.5) } }
+fn liv(fil: &str) -> (f64, f64) { if har_mark(fil) { (0., 0.) } else if fil.contains("trad") { (0.7, 0.2) } else if fil.contains("hack") { (0.25, 0.47) } else if fil.contains("lykta") { (0., 0.36) } else if fil.contains("vagg") || fil.contains("gata") || (fil.contains("lada") && fil != "paris-blomlada-liten.png") || fil.contains("fonster") || fil.contains("blommor") { (0., 0.) } else { (0., 0.5) } }
 /// en sak med mitten nertill på (x, botten): kontaktskugga, vajar kring foten
 pub fn liv_sak<'a>(t: f64, bild: (&'static str, f64), [x, botten, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, bild, x, botten, h, false, 0., ctx) }
+/// Sydpolens bilder med "-mark" i namnet har sin egen skugga och mark inbakad, med luft under foten (119: lager/mark.py, NER). Foten och höjden gäller saken själv
+pub const MARK_NER: f64 = 0.12;
+pub fn har_mark(fil: &str) -> bool { fil.starts_with("sydpolen-") && fil.contains("-mark") }
+pub fn mark(fil: &str, botten: f64, h: f64) -> (f64, f64) { if har_mark(fil) { (botten + MARK_NER * h, h * (1. + MARK_NER)) } else { (botten, h) } }
 #[allow(clippy::too_many_arguments)]
 pub fn stall<'a>(t: f64, (fil, bh): Bild, x: f64, botten: f64, h: f64, vand: bool, extra: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let w = h * bh; if fil.is_empty() || !(-300. - w..1950. + w).contains(&x) { return Svgr::empty(); }
+    let (botten, h) = mark(fil, botten, h); let w = h * bh; if fil.is_empty() || !(-300. - w..1950. + w).contains(&x) { return Svgr::empty(); }
     if h < 2. { return Svgr::empty(); }
     let (v, sk) = liv(fil); let lut = v * vind(t, 0.37 * h) + extra; let sp = if vand { -1 } else { 1 };
     let b = ctx.get_image(fil).map(|im| fframes::svgr!(<image transform={format!("translate({x:.1} {botten:.1}) skewX({lut:.3}) scale({sp} 1)")} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" />));

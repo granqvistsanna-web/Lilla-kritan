@@ -1,0 +1,62 @@
+01-hej-algen  [happy] Hello, little moose!
+02-vart-ska-algen  [curious] Where are you going?
+03-algen-ska-till-stranden  [happy] The moose is going to the beach!
+04-kritan-ritar-en-bokstav  [warm] Look! The crayon is drawing a letter.
+05-bokstaven-ess  [happy] The letter S!
+06-bara-saker-pa-ess-far  [warm] Only things that start with S can come along.
+07-vad-letar-algen-efter  [curious] What's the moose looking for?
+08-namen-sa-mycket-sand  [surprised] Whoa! So much sand!
+09-en-spade  [happy] A spade!
+10-borjar-spade-pa-ess  [curious] Does spade start with S?
+11-ja-spade-borjar-pa-ess  [happy] Yes! Spade starts with S.
+12-spaden-ligger-i-vaskan  [warm] The spade is in the bag.
+13-vad-hamtar-algen-nu  [curious] What's the moose getting now?
+14-titta-den-gungar-runt-magen  [happy] Look! Round and round it goes!
+15-hoppsan-dar-ramlade-den  [surprised] Whoops! Down it went!
+16-en-simring  [happy] A swim ring!
+17-borjar-simring-pa-ess  [curious] Does swim ring start with S?
+18-ja-simring-borjar-ocksa-pa  [happy] Yes! Swim ring starts with S, too!
+19-simringen-ligger-i-vaskan  [warm] The swim ring is in the bag.
+20-vad-ar-det-som-rinner  [curious] What's that splashing?
+21-oj-algen-duschar  [surprised] Oh my! The moose is taking a shower!
+22-en-vattenkanna  [happy] A watering can!
+23-borjar-vattenkanna-pa-ess  [curious] Does watering can start with S?
+24-nej-vattenkanna-borjar-pa-ve  [warm] No. Watering can starts with W.
+25-vattenkannan-far-stanna-hemma  [warm] The watering can stays home.
+26-vad-fattas-har  [curious] What's missing here?
+27-vad-ar-det-som-klapprar  [curious] What's that clapping sound?
+28-sandaler-pa-handerna  [surprised] Sandals on your hands?
+29-de-ska-ju-sitta-pa  [warm] Silly moose! They go on your feet!
+30-sandaler-borjar-pa-ess  [warm] Sandals start with S.
+31-sandalerna-ligger-i-vaskan  [warm] The sandals are in the bag.
+32-och-vad-fattas-har  [curious] And what's missing here?
+33-vem-ar-det-som-smaskar  [curious] Who's that munching?
+34-har-algen-atit-nagot  [curious] Did you eat something, moose?
+35-en-tugga-ar-borta  [laughs] Ha-ha! Somebody took a bite!
+36-en-smorgas  [happy] A sandwich!
+37-smorgas-borjar-pa-ess  [warm] Sandwich starts with S.
+38-smorgasen-ligger-i-vaskan  [warm] The sandwich is in the bag.
+39-vad-ligger-i-vaskan  [curious] What's in the bag?
+40-spade  [happy] Spade.
+41-simring  [happy] Swim ring.
+42-sandaler  [happy] Sandals.
+43-smorgas  [happy] Sandwich.
+44-alla-borjar-pa-ess  [happy] They all start with S!
+45-vaskan-ar-full  [warm] All packed!
+46-nu-gar-algen-till-stranden  [happy] Off to the beach!
+47-framme  [happy] Here we are!
+48-varfor-gar-tornet-sonder  [curious] Why does the tower keep falling down?
+49-sanden-ar-for-torr  [warm] The sand is too dry.
+50-vattenkannan-ar-ju-hemma  [warm] And the watering can is at home.
+51-kritan-ritar-nagot-pa-ess  [warm] The crayon is drawing something that starts with S.
+52-hmm  [curious] Hmm.
+53-vad-blir-det  [curious] What's it going to be?
+54-ett-sandslott  [happy] A sandcastle!
+55-sandslott-borjar-pa-ess  [warm] Sandcastle starts with S.
+56-tack-kritan  [happy] Thank you, crayon!
+57-och-en-smorgas  [happy] And a sandwich!
+58-en-tugga-till  [happy] One more bite!
+59-bokstaven-ess  [warm] The letter S.
+60-sandslott  [happy] Sandcastle.
+61-hej-da-algen  [warm] Bye-bye, moose!
+62-hej-da-ess  [happy] Bye, S!

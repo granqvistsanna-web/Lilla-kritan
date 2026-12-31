@@ -50,7 +50,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | `3e`–`3f` | Älgen håller upp ena änden. Frågan, G:et skakar på sig. Närbild: älgen är tveksam och skakar på huvudet | [curious] Börjar hängmatta på Ghé? · [thoughtful] Nej. Hängmatta börjar på Hå. |
 | `3g` | Älgen hakar loss repet, lite ledsen, och drar i det andra. Hängmattan glider ut åt höger, *svisch*. Älgen rullar tillbaka väskan och rycker på sig | [warm] Hängmattan får stanna hemma. |
 | **4 Grävskopan** `4q`–`4r` | Uppifrån: två fack är tomma. Närbild på grävskopans siluett. Paus 3 s | [curious] Vad fattas här? |
-| `4a`–`4d` | Ut åt vänster. En leksaksmotor brummar, armen gnisslar. In med grävskopan högt i handen. Närbild | [curious] Vad är det som brummar? · [happy] En grävskopa! |
+| `4a`–`4d` | Ut åt vänster. En leksaksmotor brummar, armen gnisslar. In med grävskopan högt i handen. Närbild | [curious] Vad är det som brummar? · [happy] En gul grävskopa! |
 | `4x` | Grävskopans arm sträcker på sig. Skopan nafsar tag i kepsens skärm och lyfter den rakt upp. Kepsen hänger i luften ovanför hornen. Älgen tittar upp på den. Skopan sänker ner den igen, noga, och den hamnar på sned | [surprised] Oj! Grävskopan tog kepsen! |
 | `4e`–`4i` | Älgen tittar på grävskopan. Den ser oskyldig ut. Påståendet (G:et svarar ja), kastet, väskan uppifrån | [warm] Grävskopa börjar på Ghé. · [warm] Grävskopan ligger i väskan. |
 | **5 Glasögonen** `5q` | Uppifrån, närbild på glasögonens siluett. Paus 3 s | [curious] Och vad fattas här? |

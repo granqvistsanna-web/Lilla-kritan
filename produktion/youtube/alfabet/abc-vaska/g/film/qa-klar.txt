@@ -1,0 +1,9 @@
+abc-vaska-g-klar längd 279.400000   I: -15.1 LUFS  Peak: -2.1 dBFS 
+ svart: black_start:272.1 black_end:272.833333;black_start:278.7 black_end:279.366667;
+ fryst >3s: freeze_start: 27.466667 freeze_duration: 3.433333 freeze_start: 59.133333 freeze_duration: 3.666667 freeze_start: 89.166667 freeze_duration: 3.233333 freeze_start: 131.033333 freeze_duration: 3.2 
+ tyst >3s: 
+ färgomfång: 
+ boil film (median 0.6 px/s, gräns 4.0): 
+ röst tvärt vid klipp (33 klipp): 
+ kontaktark: produktion/youtube/alfabet/abc-vaska/g/film/abc-vaska-g-klar-qa.jpg
+ titta själv: inget går genom väggar, golv, lådkanter eller figurer (täta bilder, 6/s, runt varje rörelse där något når fram till eller rör något)

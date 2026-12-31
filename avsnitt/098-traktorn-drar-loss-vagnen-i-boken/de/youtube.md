@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 098 Der Traktor hilft dem Pferd
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-098-de.mp4` (färdig 2026-12-28, 2:21). Miniatyr: **saknas på språket** (hjältebilden `thumbnail/miniatyr-utan-text.png` finns). Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `film/avsnitt-098-de.mp4` (färdig 2026-12-28, 2:21). Miniatyr: `thumbnail/miniatyr-strimma-de.png` (förslag 30/12, samma hjältebild som den svenska, inte sedd av Sanna än). Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur `de/rost.txt` och manuset, för avsnittet har ingen svensk YouTube-text än. **Ingen tysktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

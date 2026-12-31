@@ -1,0 +1,71 @@
+01-bussen-till-bondgarden  [happy] Look! The bus made it to the farm!
+02-hej-nallen  [warm] And there's the teddy bear! Hello, teddy bear!
+03-vem-bor-pa-bondgarden  [curious] Who lives on the farm?
+04-nu-aker-vi  [cheerful] Here we go!
+05-vem-ar-det  [curious] Oh! Who's that?
+06-en-ko  [happy] A cow!
+06b-kon-horn  [warm] She has two horns and big, soft ears.
+07-kon-tuggar  [warm] Munch, munch. The cow is chewing grass.
+08-nallen-tuggar  [laughs] Now the teddy bear is chewing too!
+09-hej-da-kon  [happy] Bye, cow!
+10-nu-aker-vi-2  [cheerful] Off we go again!
+11-vem-ar-det-2  [curious] Hmm… who's over there?
+12-en-gris  [happy] A pig!
+12b-grisens-tryne  [warm] The pig has a round snout. It's great for sniffing!
+13-grisen-hoppar  [surprised] Whoa! The pig jumps right in the mud!
+14-nallen-hoppar  [laughs] Hop! There goes the teddy bear!
+15-hej-da-grisen  [happy] Bye, pig!
+16-nu-aker-vi-3  [cheerful] Roll along, little bus!
+33-vem-ar-det-3  [curious] Who's hiding over there?
+34-en-hona  [happy] A hen!
+34b-honans-kam  [warm] The hen has a red comb on her head.
+35-honan-pickar  [warm] Peck, peck. The hen is pecking at the ground.
+36-en-kyckling  [surprised] Oh, and a little chick!
+36b-honan-mamma  [warm] The hen is the chick's mommy.
+38-hej-da-honan  [happy] Bye, hen!
+39-nu-aker-vi-4  [cheerful] Let's go a little farther!
+17-bussen-tar-en-paus  [warm] Time for a little break.
+18-vill-du-fika  [curious] Let's find out more about the farm! And how about a snack, teddy bear?
+19-ja-vad-kul  [happy] Yay, snack time!
+20-kritan-ritar  [warm] Look, the crayon is drawing something.
+21-vad-blir-det  [curious] Hmm… what's it going to be?
+22-en-hostack  [happy] A haystack!
+23-hoet-ar-mjukt  [warm] The hay is so soft.
+23b-ho-ar-gras  [warm] Hay is dried grass. The cow loves to eat it!
+24-vad-blir-det-nu  [curious] And what's this one going to be?
+25-en-morot  [happy] A carrot!
+26-moroten-vaxer  [warm] Carrots grow down in the ground.
+26b-blasten  [curious] Only the green top peeks out.
+26c-moroten-ar-en-rot  [happy] A carrot is a root. A root you can eat!
+27-och-vad-blir-det-nu  [curious] One more! Can you guess?
+28-en-lada  [happy] A barn!
+28b-stor-dorr  [warm] The door is big, so the cow can fit inside.
+29-har-sover-djuren  [warm] This is where the animals sleep.
+30-varm-mjolk  [warm] Mmm! Warm milk for the teddy bear.
+30b-mjolken-fran-kon  [happy] And milk comes from the cow!
+31-tack-kritan  [happy] Thank you, crayon!
+32-nu-aker-vi-5  [cheerful] All aboard! Here we go!
+40-bussen-stannar  [surprised] Uh-oh! The bus is stopping.
+41-vem-star-dar  [curious] Who's that?
+42-ett-lamm  [happy] A lamb!
+42b-lammets-ull  [warm] The lamb has curly wool. So warm and cozy!
+43-mitt-pa-vagen  [surprised] Oh my, right in the middle of the road!
+44-vill-lammet-aka-med  [curious] Want to ride along, little lamb?
+45-lammet-bredvid-nallen  [happy] Now the lamb is sitting next to the teddy bear.
+46-nallen-blir-glad  [laughs] The teddy bear is so happy!
+48-nu-aker-vi-6  [cheerful] Here we go!
+47-de-aker-tillsammans  [warm] Riding along together.
+49-vad-mycket-vi-har-sett  [happy] Wow, look at everything we saw!
+50-kon  [warm] The cow.
+51-grisen  [warm] The pig.
+52-honan  [warm] The hen.
+53-lammet  [warm] The lamb.
+54-hostacken  [warm] The haystack.
+55-moroten  [warm] The carrot.
+56-och-ladan  [happy] And the barn.
+57-framme-vid-ladan  [happy] We're here! At the big red barn!
+58-tack-bussen  [warm] Thank you, bus!
+59-fin-resa  [happy] Oh, what a fun ride!
+60-da-sager-vi-hej-da  [warm] Let's say goodbye.
+61-hej-da-bondgarden  [happy] Bye, farm!
+62-hej-da-nallen  [happy] And bye-bye, teddy bear! See you soon!

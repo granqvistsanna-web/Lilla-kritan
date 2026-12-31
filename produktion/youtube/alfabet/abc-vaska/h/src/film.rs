@@ -17,7 +17,7 @@ const HOPPREP: [f64; 2] = [502., 700.];
 const HOBAL: [f64; 2] = [700., 530.];
 const SADEL: [f64; 2] = [509., 680.];
 const HINK: [f64; 2] = [550., 690.];
-const BORSTE: [f64; 2] = [710., 344.];
+const BORSTE: [f64; 2] = [710., 350.];
 const HAST: [f64; 2] = [1200., 966.];
 const TOFS: [f64; 2] = [420., 552.];
 const BOCK: [f64; 2] = [620., 452.];
@@ -408,15 +408,24 @@ impl H {
     /// älgen på hästens rygg: sitsen följer gungningen, klövarna hänger, och vänster klöv håller repet
     fn rider(&self, (f, mut p): Fp, g: [f64; 2], hall: f64) -> (f64, Fp) {
         let sits = gungad(pa_hast(H_SITS), g); let v = 0.7 * g[0]; let d = vrid([0., -(ella::FOTTER - SITS_R) * ES], v); let fot = [sits[0] - d[0], sits[1] - d[1]];
-        let h = (MARK - fot[1]) / ES; p.golv = vec![h, h, 0.]; p.bas.luta += v; p.bas.ben = [9., 9.]; p.bas.ben_y = [46., 46.]; let x = B0 + fot[0];
+        let h = (MARK - fot[1]) / ES; p.golv = vec![h, h, 0.]; p.bas.luta += v; for i in 0..2 { p.bas.ben[i] = 0.; p.bas.ben_y[i] = -90.; p.bas.ben_s[i] = -0.95; }      // riggens ben göms, benen() ritar dem
+        let x = B0 + fot[0];
         let hand = gungad(pa_hast(H_TYGEL), g); (x, nar((f, p), 0, [512. + (B0 + hand[0] - x) / ES, ella::FOTTER + (hand[1] - MARK) / ES], hall))
     }
 }
+/// älgens ben på hästen, som på ankan i A (benvariant 2, Sannas val 29/12): bakom kroppen och framför hästens sida, så att bara nedre delen och klövarna sticker fram. De dinglar i otakt
+const BEN: [f64; 3] = [27., 30., -8.];    // vinkel, isär, ner
+fn benen<'a>(m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a> {
+    let Some((x, (f, p), _)) = m.algen(t) else { return Svgr::empty() }; let b = &p.bas; let [v, isar, ner] = BEN;
+    let ben: Vec<Svgr<'a>> = [("ella-leg-l.png", 434., 1.), ("ella-leg-r.png", 604., -1.)].into_iter().enumerate().filter_map(|(i, (n, px, sg))| ctx.get_image(n).map(|im| svgr!(<g transform={format!("translate({:.2} {:.2}) rotate({:.3} {px} 730)", -sg * isar, b.sank + ner, sg * v + 4. * sv(t + 0.8 * i as f64, 0.45))}><image href={im.href()} width="1024" height="1024" /></g>))).collect();
+    svgr!(<g transform={format!("translate({x:.2} {MARK}) translate(-960 -1000)")} filter="url(#boil-a)"><g transform={format!("translate(960 1000) scale({ES}) translate({:.3} {:.3}) rotate({:.3} 512 {})", b.x - 512., b.lyft - p.golv.first().unwrap_or(&0.) - ella::FOTTER, f.luta + b.luta + 2. * b.rikt, ella::FOTTER)}>{ben}</g></g>)
+}
 const H_SITS: [f64; 2] = [715., 366.];    // hästens rygg under älgen, i bildens px
-const SITS_R: f64 = 822.;                 // den punkt på älgen som ligger mot ryggen, i riggpx
+const SITS_R: f64 = 786.;                 // den punkt på älgen som ligger mot ryggen, i riggpx
 const H_TYGEL: [f64; 2] = [372., 190.];   // där klöven håller repet
 
 impl Bokstav for H {
+    fn hel_arm(&self) -> bool { true }      // hela armen framför saken (Sanna 2026-12-30)
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-h", ROST) }
     fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
@@ -515,7 +524,7 @@ impl Bokstav for H {
         let mut h: Vec<Svgr<'a>> = vec![star_bild(ctx, "hast.png", HAST, HX, MARK, HB), svgr!(<g transform={format!("translate({} {}) scale({HK})", HX - HB / 2., MARK - HAST[1] * HK)}>{hastansikte(ctx, hm)}</g>)];
         let g7 = t - m.t0("g7");
         if g7 >= REP_UPP { let [baksida, framsida] = self.repet(g7); h.insert(0, baksida); h.push(framsida); }
-        l.bak.push(m.skugga(B0 + HX + g[1], MARK + 5., HB * 0.42, 12., 0.13)); l.bak.push(svgr!(<g transform={format!("translate({B0} 0) {}", gung_tr(g))}>{h}</g>));
+        l.bak.push(m.skugga(B0 + HX + g[1], MARK + 5., HB * 0.42, 12., 0.13)); l.bak.push(svgr!(<g transform={format!("translate({B0} 0) {}", gung_tr(g))}>{h}</g>)); if rider { l.mellan.push(benen(m, ctx, t)); }
         // sakerna ur väskan
         let fran = [B0 + 170., MARK - 110.]; let hand = m.algen(t).filter(|_| !rider).map(|(x, fp, _)| klov(x, &fp, 1)).unwrap_or([0.; 2]);
         let g5 = t - m.t0("g5");

@@ -2,6 +2,7 @@
 //! Bokstavens bild och kontur är ABC väskans (alfabet/abc-vaska/<b>/media/bokstav.png, data/bokstav-kontur.json), kritan ritar den som
 //! där (kritan::kritan_ritar), ansiktet är hörnmärkets (abc-vaska/motor/src/market.rs) och kompisen är filmens figur (kritan::v2).
 //! Tiderna räknas ur röstfilernas längder. Rendera: bash ../prov.sh. Tiderna: cargo run --release -- tid
+//! BOKSTAV=a ger bara runda 1 för den bokstaven, som inslag i en mix: bash ../inslag.sh a
 #[cfg(all(not(test), feature = "dynamic-linking", any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))]
 use fframes_dylib as _;
 use fframes::{AudioMap, Color, Duration, EncoderOptions, FFramesContext, Frame, MediaDirectory, MediaProvider, RenderOptions, Svgr, Video, cli, svgr};
@@ -12,7 +13,9 @@ use std::{f64::consts::PI, process::ExitCode};
 
 type S<'a> = Svgr<'a>;
 type C<'c, 'a, 'm> = &'c FFramesContext<'a, 'm>;
-const ROT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../../..");
+/// repots rot. HUVUD vid bygget: huvudmappen, när koden byggs i ett arbetsträd utan ljud och bilder
+const ROT: &str = match option_env!("HUVUD") { Some(r) => r, None => concat!(env!("CARGO_MANIFEST_DIR"), "/../../../../..") };
+const ALDRIG: f64 = 1e5;    // starten för de rundor som inte är med när BOKSTAV är satt
 const ALF: &str = "assets/ljud/roster/alfabet";
 const VASKA: &str = "produktion/youtube/alfabet/abc-vaska";
 const VEM: &str = "assets/ljud/roster/vem-later-sa-1.m4a";     // "Vem låter så?"
@@ -111,12 +114,16 @@ impl R2 {
     }
 }
 
-struct Film { r1: Vec<R1>, r2: R2, rigg: Vec<Rigg>, kritan: Kritan<'static>, ring: (Vec<Drag>, [f64; 4]), ljud: Vec<Ljud> }
+struct Film { bara: Option<usize>, r1: Vec<R1>, r2: R2, rigg: Vec<Rigg>, kritan: Kritan<'static>, ring: (Vec<Drag>, [f64; 4]), ljud: Vec<Ljud> }
 impl Film {
     fn ny() -> Film {
         let mut r1: Vec<R1> = vec![];
-        for b in &BOKSTAVER { let t0 = r1.last().map_or(0., |r| r.slut); r1.push(R1::ny(t0, b)); }
-        let r2 = R2::ny(r1.last().unwrap().slut);
+        let bara = std::env::var("BOKSTAV").ok().map(|v| BOKSTAVER.iter().position(|b| b.b == v).expect("BOKSTAV finns inte i BOKSTAVER"));
+        for (i, b) in BOKSTAVER.iter().enumerate() {
+            let t0 = match bara { Some(j) => if i == j { 0. } else { ALDRIG }, None => r1.last().map_or(0., |r| r.slut) };
+            r1.push(R1::ny(t0, b));
+        }
+        let r2 = R2::ny(if bara.is_some() { ALDRIG } else { r1.last().unwrap().slut });
         // kritan ritar bokstavens kontur i ett drag och bilden fylls i inifrån på svaret
         let mut kritan = Kritan::new();
         let s = BD / 512.;
@@ -129,12 +136,12 @@ impl Film {
         let (cx, cy, r, k) = (MX[RATT], MY, MR + 48., (MR + 48.) * 0.5523);
         let ring = kritan_ritar::mat(&[format!("M{cx} {} C{} {} {} {} {} {cy} C{} {} {} {} {cx} {} C{} {} {} {} {} {cy} C{} {} {} {} {cx} {}",
             cy - r, cx + k, cy - r, cx + r, cy - k, cx + r, cx + r, cy + k, cx + k, cy + r, cy + r, cx - k, cy + r, cx - r, cy + k, cx - r, cx - r, cy - k, cx - k, cy - r, cy - r)]);
-        let mut f = Film { rigg: BOKSTAVER.iter().map(|b| v2::rigg(b.mapp).expect("figurens feature")).collect(), ljud: vec![], r1, r2, kritan, ring };
+        let mut f = Film { rigg: BOKSTAVER.iter().map(|b| v2::rigg(b.mapp).expect("figurens feature")).collect(), ljud: vec![], bara, r1, r2, kritan, ring };
         f.ljud = ljud::las(&serde_json::to_string(&f.ljudlista()).unwrap(), ROT);
         for l in &mut f.ljud { l.namn = l.fil.replace('/', "_"); }   // A och B har röstfiler med samma namn
         f
     }
-    fn langd(&self) -> f64 { self.r2.slut }
+    fn langd(&self) -> f64 { self.bara.map_or(self.r2.slut, |i| self.r1[i].slut) }
 
     fn ljudlista(&self) -> Vec<Value> {
         let mut l = vec![json!({ "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a", "t": 0., "vol": 0.12, "langd": self.langd(), "loop": true, "fade": 2.0 })];
@@ -155,6 +162,7 @@ impl Film {
         for (i, b) in BOKSTAVER.iter().enumerate() { l.extend([fx(&format!("pop-{}", i + 1), r.m[i], 0.7), ton(b.toner[1], r.m[i] + 0.15)]); }
         l.push(json!({ "fil": "assets/ljud/effekter/krita-ritar/krita-ritar-2.m4a", "t": r.ring[0], "vol": 0.7, "langd": r.ring[1] - r.ring[0] }));
         l.extend([fx("ding-2", r.ring[1], 0.6), ton(BOKSTAVER[RATT].toner[1], r.ton), tal(rost(&format!("abc-{}-recept-3/n-dar-ar-den", BOKSTAVER[RATT].b)), r.dar)]);
+        l.retain(|x| x["t"].as_f64().unwrap() < self.langd());
         l
     }
 
@@ -286,10 +294,10 @@ fn main() -> ExitCode {
     }
     // `provtider`: en stillbild ur varje steg i första rundan 1 och i runda 2, till `frame`
     if std::env::args().nth(1).as_deref() == Some("provtider") {
-        let (r, q) = (&film.r1[0], &film.r2);
+        let (r, q) = (&film.r1[film.bara.unwrap_or(0)], &film.r2);
         let tider = [r.rit[0] + 1.5, r.svar - 2., r.svar + 0.4, r.ton + 0.3, r.undrar + 0.15, r.kik[0] + 1.0, r.smyg[0] + 1.2, r.bu - 0.1, r.bu + 0.5, r.bu + 1.8, r.hopp, r.ut[0] + 1.2,
             q.m[1] + 0.6, q.fraga + 3., q.ring[0] + 0.6, q.ton + 0.3, q.dar + 0.3];
-        println!("{}", tider.map(|t| format!("{t:.2}s")).join(","));
+        println!("{}", tider.iter().filter(|&&t| t < film.langd()).map(|t| format!("{t:.2}s")).collect::<Vec<_>>().join(","));
         return ExitCode::SUCCESS;
     }
     // bilderna länkas in i ljudmappen (MediaDirectory läser en platt mapp)

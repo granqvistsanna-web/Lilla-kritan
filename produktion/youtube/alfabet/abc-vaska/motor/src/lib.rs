@@ -21,6 +21,7 @@ mod scen;
 pub use algen::*;
 pub use film::kor;
 pub use ljud::{fx, matta};
+pub use market::HORN;
 pub use scen::*;
 
 pub const WIDTH: usize = 1920;
@@ -124,9 +125,10 @@ pub type Alg = (f64, Fp, Option<&'static SakTal>);
 /// väskans framsida · mellan · älgen · fram
 #[derive(Default)]
 pub struct Lager<'a> { pub bak: Vec<Svgr<'a>>, pub i_vaskan: Vec<Svgr<'a>>, pub mellan: Vec<Svgr<'a>>, pub fram: Vec<Svgr<'a>> }
-/// hörnmärkets egna rörelser: blicken åt sidan (−1–1, None: följer älgen), hopp i px, vick i grader, kisar 0–1 och blundar
+/// hörnmärkets egna rörelser: blicken åt sidan (−1–1, None: följer älgen), hopp i px, vick i grader, kisar 0–1 och blundar.
+/// dx: märket åt sidan i px (ner: negativt hopp), mun: gapar 0–1 utan ton (Ä: bokstaven tar en tugga av kakan)
 #[derive(Default)]
-pub struct Min { pub blick: Option<f64>, pub hopp: f64, pub vick: f64, pub kisar: f64, pub blundar: bool }
+pub struct Min { pub blick: Option<f64>, pub hopp: f64, pub vick: f64, pub kisar: f64, pub blundar: bool, pub dx: f64, pub mun: f64 }
 
 /// En film i serien. Bara film() måste skrivas. id och s är slaget i sekund t och hur långt in i det vi är.
 pub trait Bokstav: Send + Sync {
@@ -135,6 +137,8 @@ pub trait Bokstav: Send + Sync {
     fn algen(&self, _m: &M, _t: f64, _id: &str, _s: f64) -> Option<Option<Alg>> { None }
     /// plagget på huvudet, i riggens mått: rör det (en grupp med transform) eller lägg något på det (K: lampans ljus)
     fn plagget<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64, plagg: Svgr<'a>) -> Svgr<'a> { plagg }
+    /// hela armen framför saken i handen i stället för bara hoven, så att armen inte går igenom den (alla bokstäver, Sanna 30/12). false: som B-facit, klöven tonar ut i saken
+    fn hel_arm(&self) -> bool { true }
     /// kamerans mitt och zoom, i raka klipp. None: motorns
     fn kamera(&self, _m: &M, _id: &str) -> Option<[f64; 3]> { None }
     /// hemma: det som hör till skämten (något flyger förbi, står på golvet, fångas)
@@ -145,6 +149,8 @@ pub trait Bokstav: Send + Sync {
     fn ute_bak<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64) -> Svgr<'a>;
     /// framme: det som står på platsen och slutets egna saker. bak ritas bakom det kritan ritar, fram närmast oss
     fn ute<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64, _id: &str, _s: f64) -> Lager<'a> { Lager::default() }
+    /// syns bilden av det kritan ritade (från g4 + 0,8)? Nej när filmen ritar den själv, som en levande figur (Ä: den lilla älgen)
+    fn ritad_syns(&self, _m: &M, _t: f64) -> bool { true }
     /// över hela världen men under bokstaven, i skärmens mått (K: natten)
     fn over<'a>(&self, _m: &M, _ctx: &FFramesContext<'a, '_>, _t: f64) -> Svgr<'a> { Svgr::empty() }
     /// en sak som har hoppat upp ur väskan rör sig: [x, y, grader]
@@ -271,6 +277,7 @@ impl M {
     pub fn rita_algen<'a>(&self, ctx: &FFramesContext<'a, '_>, t: f64) -> Option<Svgr<'a>> {
         self.algen(t).map(|(x, (f, p), sak)| {
             let sak = sak.map_or(ella::Sak::Ingen, ella::Sak::Annan);
+            let p = if p.sak_lager > 1.5 && self.b.hel_arm() { Pose { sak_lager: 3., ..p } } else { p };
             let [px, py, pb, ph] = self.f.plagg;
             let plagg = ctx.get_image("plagg.png").map(|im| svgr!(<image href={im.href()} x={px} y={py} width={pb} height={ph} />)).unwrap_or_else(Svgr::empty);
             let plagg = self.b.plagget(self, ctx, t, plagg);

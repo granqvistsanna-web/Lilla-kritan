@@ -74,3 +74,17 @@ och `SLUT` för:
 ```prompt
 Centered with space around, pure solid white background, no shadow.
 ```
+
+## Hårborsten, ny (30/12)
+
+Sanna 30/12: *"imporve hårborste asset or change to other better asste"*. `Nano Banana 2.1`, 0 krediter, två stilreferenser. Vald: från sidan, tagning 1 (`harborste-3.jpeg`), klippt med `skript/borste.py` till `cut/harborste-2.png`. Den känns igen även som siluett. Den gamla `cut/harborste.png` är kvar.
+
+```prompt
+Images 1 and 2 are STYLE references only: copy their premium toddler picture-book look exactly (neat, controlled soft wax crayon with fine crayon hatching and a little soft depth, bold colours, NO black outlines, and a clean, even, smooth white sticker border all around the whole silhouette like a die-cut vinyl sticker), not their subjects. Draw ONE chunky child's hairbrush for a toddler picture book in a gentle three-quarter view from the side, lying horizontally with the handle pointing to the RIGHT and the bristles pointing UP: a rounded oval brush head in strong pink (#E8578F) with a thick darker pink edge (#B93468), a plump pale cream cushion (#FFF1D6) on top of the head, and out of the cushion two dense rows of long, thick, straight bristles in deep purple (#6B3FA0) with round ball tips, the bristles as tall as the brush head is thick. A thick rounded handle with a slim waist where it meets the head. Instantly recognisable as a hairbrush, also as a black silhouette. Chunky and very simple shapes for 2-year-olds. No hair, no mirror, no face, no text, no hands. Centered with space around, pure solid white background, no shadow.
+```
+
+Provad men inte vald, framifrån (`harborste-4-framifran.jpeg`): fin, men siluetten kan läsas som en spegel.
+
+```prompt
+Images 1 and 2 are STYLE references only: copy their premium toddler picture-book look exactly (neat, controlled soft wax crayon with fine crayon hatching and a little soft depth, bold colours, NO black outlines, and a clean, even, smooth white sticker border all around the whole silhouette like a die-cut vinyl sticker), not their subjects. Draw ONE classic paddle hairbrush for a toddler picture book, seen straight from the FRONT with the bristle side facing us, lying horizontally with the handle pointing to the RIGHT: a big chubby oval brush head in strong pink (#E8578F) with a thick darker pink edge (#B93468), inside it one big oval soft cushion in pale cream (#FFF1D6), and on the cushion three neat rows of short, thick, well separated bristles in deep purple (#6B3FA0) with small round ball tips, all standing slightly upward. The handle is short, thick and rounded in the same pink with a darker pink edge and one round hole near its end. It must be instantly recognisable as a hairbrush, also as a black silhouette. Chunky and very simple shapes for 2-year-olds. No hair, no mirror, no comb, no face, no text, no hands. Centered with space around, pure solid white background, no shadow.
+```

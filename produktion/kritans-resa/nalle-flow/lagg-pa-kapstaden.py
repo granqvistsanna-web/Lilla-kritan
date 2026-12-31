@@ -13,7 +13,7 @@ L.laget=laget
 import ogon_mjuka; ogon_mjuka.pa(L)      # mjukare ögon i vändningarna (Sanna 27/12)
 DJUR=dict(parlhonan='parlhona',fyren='fyr',klippgravlingen='klippgravling',taffelberget='berg'); FORE=dict(fyren='parlhonan',klippgravlingen='fyren')          # berget kommer efter fikapausen
 def tid(n): return {a:float(b) for a,b in re.findall(r'(\w+) ([\d.]+)',open(f'plattor/kapstaden-{n}.txt').read())}
-vand=lambda T:T['tut']+2.5
+vand=lambda T:T['tut']+1.6      # nallen går rakt från djuret till fönstret (titta_vidare i lagg-pa.py)
 class Ute:
     """tiderna då fyren eller berget ses utifrån, i stället för ett enda klockslag: `t<d['ute']` är sant där (kapstaden::utifran)"""
     def __init__(s,*r): s.r=r
@@ -24,7 +24,7 @@ def vagen_in():
     np.savetxt('plattor/lage-vagen-in-kapstaden.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f'); return {**d,'film':'lager/vagen-in-kapstaden'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-kapstaden-tider.txt'))}; T=tid('klippgravlingen'); l0,l2=F['liv_0'],F['liv_2']
-    d=L.fikan(F,'fika-kapstaden',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.4,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); return d
+    d=L.fikan(F,'fika-kapstaden',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+.3,'glad'),(l0+2.2,'av'),(F['liv_1']+.6,'hapen'),(F['liv_1']+2.4,'av'),(l2+.2,'glad'),(l2+3.4,'av')]); k=d['klipp']; i=next(i for i,x in enumerate(k) if abs(x[0]-F['ner0']+.1)<1e-6); T0=F['klunk']+4.; k[i]=(T0,L.tittafram(T0,F['fakta_0']+.1),'mjuk'); return d      # rullgardinen börjar medan nallen ställer ner muggen
 def slutet():
     T=json.load(open('plattor/slut-kapstaden.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-kapstaden',ute=1e9,iris=c,
@@ -34,19 +34,17 @@ SKARVAR={'vagen-in-kapstaden':vagen_in,'fika-kapstaden':fikan,'slut-kapstaden':s
 def delen(n):
     LUT[:]=[]
     if n in SKARVAR: return SKARVAR[n]()
-    T=tid(n); a,b,h,v,f=T['k2'],T['k3'],T['handl'],vand(T),tid(FORE[n]) if n in FORE else None; u=v-1.3; k=np.loadtxt(f'plattor/kamera-{DJUR[n]}.txt')
+    T=tid(n); a,b,h,v,f=T['k2'],T['k3'],T['handl'],vand(T),tid(FORE[n]) if n in FORE else None; k=np.loadtxt(f'plattor/kamera-{DJUR[n]}.txt')
+    tittar,s=L.titta_vidare(T['vem']+1.15,T['vem']+1.15 if n=='taffelberget' else T['pop']-2.6,v)
     d=dict(film='kapstaden-'+n,kam=lambda t:L.rad(k,t),undan=780,
-      klipp=[(0,bortat(vand(f)-f['slut'] if f else -2.3),'klipp'),(T['vem']+1.15,titta('buss-1',T['pop']-2.6,.9,4.2),'klipp'),(a,lugn(a),'klipp'),(b,titta('buss-3',b,2.6,3.7,u-1.45,4.9),'klipp'),(u,lugn(u),'mjuk'),(v,bortat(v),'mjuk')],
-      nara=(1e9,1e9),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,u+.3])
+      klipp=[(0,bortat(vand(f)-f['slut'] if f else -2.3),'klipp'),*tittar],
+      nara=(1e9,1e9),glad=[(T['pop']+.1,T['pop']+1.6),(T['nick'],T['hejda']+1.4)],blink=[T['pop']-2.8,T['pop']-.8,h+.2,b-.9,s+.05])
     # ingen närbild på nallen (format/kritans-resa.md): den sitter kvar och tittar, och ler
-    d['klipp']=[x for x in d['klipp'] if x[0]!=a or x[0]==b]
-    if a==b: d['klipp'].pop(2)
     if n=='parlhonan': d['glad']+=[(h+1.5,h+3.6)]
     if n=='klippgravlingen': d.update(glad=d['glad']+[(h+1.6,h+3.4)],bryn=[(T['vem']-.4,'hapen'),(T['vem']+1.6,'av'),(a+2.4,'hapen'),(b+.2,'av')])
     if n=='fyren':
         U=tid('fyr-ute'); l=np.loadtxt('plattor/kamera-fyr-lage.txt'); d['ute']=Ute((U['ut'],U['inn'])); d['lage']=lambda t:L.rad(l,t); d['bryn']=[(h+.3,'hapen'),(h+2.6,'av')]
     if n=='taffelberget':
         U=tid('berg-ute'); l=np.loadtxt('plattor/kamera-berg-lage.txt'); d['ute']=Ute((U['ut'],U['inn'])); d['lage']=lambda t:L.rad(l,t)
-        d['klipp'][1]=(T['vem']+1.15,titta('buss-1',T['vem']+1.15,.9,4.2),'klipp')
-        d.update(glad=[(T['pop']+.1,U['ut']),(U['inn'],T['hejda']+1.4)],bryn=[(T['vem']-1.6,'hapen'),(T['pop']+.2,'glad'),(U['ut']+.1,'av'),(U['m44'],'hapen'),(U['m45']+2.,'av')],blink=[T['vem']+2.2,U['m43']+.6,u+.3])
+        d.update(glad=[(T['pop']+.1,U['ut']),(U['inn'],T['hejda']+1.4)],bryn=[(T['vem']-1.6,'hapen'),(T['pop']+.2,'glad'),(U['ut']+.1,'av'),(U['m44'],'hapen'),(U['m45']+2.,'av')],blink=[T['vem']+2.2,U['m43']+.6,s+.05])
     return d
