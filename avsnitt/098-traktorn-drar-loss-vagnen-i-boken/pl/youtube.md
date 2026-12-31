@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 098 Traktor pomaga konikowi
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-098-pl.mp4` (färdig 2026-12-28, 2:21). Miniatyr: **saknas på språket** (hjältebilden `thumbnail/miniatyr-utan-text.png` finns). Prompten och raden ligger klara i `thumbnail/flow/README.md`. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `film/avsnitt-098-pl.mp4` (färdig 2026-12-28, 2:21). Miniatyr: `thumbnail/miniatyr-strimma-pl.png` (förslag 30/12, samma hjältebild som den svenska, inte sedd av Sanna än). Inte uppladdad.
 
 Skriven av Claude (miniatyrsessionen 2026-12-24) ur `pl/rost.txt` och manuset, för avsnittet har ingen svensk YouTube-text än. **Ingen polsktalande har läst texten.** **Titeln godkänd av Sanna 2026-12-24.**
 

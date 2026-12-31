@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 128 Autobusem do Berlina
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-128-pl.mp4` (färdig 2026-12-30, 5:03). Miniatyr: **finns inte än**, den svenska filmen har ingen hjältebild att bygga på. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-128-pl.mp4` (färdig 2026-12-30, 5:03). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png` (förslag 30/12, hjälten ur Google Flow, inte sedd av Sanna än). Inte uppladdad.
 
 Skriven av Claude 2026-12-30 ur `pl/rost.txt`, efter 107. Det finns ingen svensk text för 128 än. Kortnamnet i titeln är godkänt av Sanna 2026-12-30, **resten av titeln och texten är inte sedd av Sanna än.** **Ingen polsktalande har läst den.** Ingen sång, så texten kallar den aldrig en sång.
 

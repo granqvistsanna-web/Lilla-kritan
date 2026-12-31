@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 130 Mit dem Bus nach Washington
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-130-de.mp4` (färdig 2026-12-30, 5:14). Miniatyr: **finns inte än**, den svenska filmen har ingen hjältebild att bygga på. Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-130-de.mp4` (färdig 2026-12-30, 5:14). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png` (förslag 30/12, hjälten ur Google Flow, inte sedd av Sanna än). Inte uppladdad.
 
 Skriven av Claude 2026-12-30 ur `de/rost.txt`, efter 107 och 128. Kortnamnet i titeln är godkänt av Sanna 2026-12-30, **resten av titeln och texten är inte sedd av Sanna än.** **Ingen tysktalande har läst den.** Ingen sång, så texten kallar den aldrig en sång.
 

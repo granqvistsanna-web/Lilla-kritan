@@ -1,6 +1,6 @@
 # YouTube (tyska) – Avsnitt 128 Mit dem Bus nach Berlin
 
-Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-128-de.mp4` (färdig 2026-12-30, 5:02). Miniatyr: **finns inte än**, den svenska filmen har ingen hjältebild att bygga på. Inte uppladdad.
+Kanal: **Kleine Kreide** (`@KleineKreide`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-128-de.mp4` (färdig 2026-12-30, 5:02). Miniatyr: `thumbnail/flow/miniatyr-strimma-de.png` (förslag 30/12, hjälten ur Google Flow, inte sedd av Sanna än). Inte uppladdad.
 
 Skriven av Claude 2026-12-30 ur `de/rost.txt`, efter 107. Det finns ingen svensk text för 128 än. Kortnamnet i titeln är godkänt av Sanna 2026-12-30, **resten av titeln och texten är inte sedd av Sanna än.** **Ingen tysktalande har läst den.** Ingen sång, så texten kallar den aldrig en sång.
 

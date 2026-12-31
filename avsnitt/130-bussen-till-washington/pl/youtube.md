@@ -1,6 +1,6 @@
 # YouTube (polska) – Avsnitt 130 Autobusem do Waszyngtonu
 
-Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-130-pl.mp4` (färdig 2026-12-30, 5:13). Miniatyr: **finns inte än**, den svenska filmen har ingen hjältebild att bygga på. Inte uppladdad.
+Kanal: **Mała Kredka** (`@MalaKredkaBajki`). Fil: `produktion/kritans-resa/nalle-flow/film/avsnitt-130-pl.mp4` (färdig 2026-12-30, 5:13). Miniatyr: `thumbnail/flow/miniatyr-strimma-pl.png` (förslag 30/12, hjälten ur Google Flow, inte sedd av Sanna än). Inte uppladdad.
 
 Skriven av Claude 2026-12-30 ur `pl/rost.txt`, efter 107 och 128. Kortnamnet i titeln är godkänt av Sanna 2026-12-30, **resten av titeln och texten är inte sedd av Sanna än.** **Ingen polsktalande har läst den.** Ingen sång, så texten kallar den aldrig en sång.
 
