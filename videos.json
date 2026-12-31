@@ -26720,9 +26720,11 @@
   "duration": 25.9,
   "rendered": "2026-12-28 02:38 (helskärm ur scenen på polska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/grisen-badar/pl/grisen-badar-2-var-ar-leran-pl.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 020-2 stående: Gdzie jest błotko? 🐷 (polska)",
-  "approved": 1798423135823
+  "approved": 1798423135823,
+  "publish": "2027-01-06 12:00",
+  "youtube": "https://youtube.com/shorts/Sdm4x1PUEFY"
  },
  "JP-short-021-2-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-021-2-pl-1228-0238.mp4",
