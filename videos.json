@@ -27507,5 +27507,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-123-en-snabb.mp4",
   "status": "granska",
   "name": "123 The Bus to Madagascar (engelska)"
+ },
+ "128-en": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/128-en-1231-0928.mp4",
+  "duration": 308.0,
+  "rendered": "2026-12-31 09:28 (Första engelska förhandsvisningen, halv storlek. Shannys röst, ingen människa har lyssnat. Bilden är den godkända svenska filmen, omtajmad till de engelska replikerna. Nallens hej är bytt mot ett ljud utan ord. Titel och YouTube-text i en/youtube.md är inte sedda än. Amerikanska ord: streetcar, jelly donut. Mjölkraden är kvar.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
+  "status": "granska",
+  "name": "128 The Bus to Berlin (engelska)"
  }
 }
