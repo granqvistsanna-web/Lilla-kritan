@@ -31,6 +31,31 @@ def brun_kolv(im):
     a = np.asarray(im).astype(float); h, w = a.shape[:2]; m = a[..., 3] > 128; r = round(0.022 * h); m = nd.binary_dilation(nd.binary_erosion(m, iterations=r), iterations=r + 3); m[round(0.24 * h):] = 0; m[:, round(0.42 * w):] = 0
     m = nd.gaussian_filter(m.astype(float), 1.2)[..., None]; ljus = a[..., :3].mean(2, keepdims=True); ljus = ljus / ljus[m > 0.5].mean(); a[..., :3] = a[..., :3] * (1 - m) + (np.array((146., 98, 70)) * ljus).clip(0, 255) * m
     return Image.fromarray(a.astype('uint8'))
+FAT = dict(dx=123, w=960, h=640, y=500, rx=474, ry=114, fot=(330, 84, 548))          # brödets plats på fatet, bildens mått, fatets ellips och foten
+def pa_fat(im):
+    """brödet på ett vitt fat med blå kant, som i slutets återblick. Ger bilden och de två streck kritan ritar till: brödets underkant mot fatet och fatets blå rand"""
+    f, q = FAT, 3; W, H = f['w'], f['h']; cx = W / 2; rng = np.random.default_rng(131); yy, xx = np.mgrid[0:H * q, 0:W * q] / q
+    e = lambda rx, ry, y: np.hypot((xx - cx) / rx, (yy - y) / ry); ut = np.zeros((H * q, W * q, 4)); ned = lambda m: nd.gaussian_filter(m.astype(float), q * .6)[..., None]
+    def pa(m, farg, a=1.): m = ned(m) * a; ut[..., :3] = ut[..., :3] * (1 - m) + np.array(farg) * m; ut[..., 3:] = np.maximum(ut[..., 3:], m * 255)
+    d = e(f['rx'], f['ry'], f['y']); inre = e(.66 * f['rx'], .6 * f['ry'], f['y'] + 6)
+    hel = (d < 1) | (e(*f['fot'][:2], f['fot'][2]) < 1); ut[..., :3] = (255, 253, 246); pa(hel, (222, 214, 198)); pa(d < 1, (255, 253, 246)); pa((d < .86) & (d > .79), (95, 169, 214)); pa(inre < 1, (244, 238, 226))
+    brod = np.zeros((H, W, 4)); brod[:im.height, f['dx']:f['dx'] + im.width] = np.asarray(im).astype(float); m = brod[..., 3] > 128
+    under = f['y'] + .25 * f['ry']; sk = np.exp(-(((xx - cx) / 385) ** 2 + ((yy - under - 22) / 46) ** 2) ** 1.6); sk = (.34 * sk * (d < 1))[..., None]; ut[..., :3] = ut[..., :3] * (1 - sk) + np.array((150., 122, 92)) * sk
+    korn = nd.gaussian_filter(rng.standard_normal((H, W)), 1.1); korn /= korn.std(); bas = np.asarray(Image.fromarray(ut.clip(0, 255).astype('uint8')).resize((W, H), Image.LANCZOS)).astype(float); bas[..., :3] += 2.2 * korn[..., None]
+    a = brod[..., 3:] / 255; u = bas[..., 3:] / 255 * (1 - a); bas[..., :3] = (bas[..., :3] * u + brod[..., :3] * a) / np.maximum(a + u, 1e-6); bas[..., 3:] = 255 * (a + u)
+    # brödets underkant: från fatets bortre kant på vänster sida, runt under och upp på höger sida
+    topp = lambda x: f['y'] - f['ry'] * np.sqrt(max(0, 1 - ((x - cx) / f['rx']) ** 2)); rad = [y for y in range(int(f['y'] - f['ry']), im.height) if m[y].any()]; ka = [(np.flatnonzero(m[y])[[0, -1]], y) for y in rad]
+    v = [(k[0], y) for k, y in ka if y > topp(k[0]) + 4]; h = [(k[1], y) for k, y in ka if y > topp(k[1]) + 4]; pkt = np.array(v + h[::-1], float); pkt = pkt[np.r_[True, np.hypot(*np.diff(pkt, axis=0).T) > 0]]; l_ = np.r_[0, np.hypot(*np.diff(pkt, axis=0).T).cumsum()]; u = np.linspace(0, l_[-1], 60); kurva = np.stack([nd.gaussian_filter1d(np.interp(u, l_, pkt[:, i]), 2.2, mode='nearest') for i in (0, 1)], 1); under_ = 'M ' + ' L '.join(f'{x:.0f} {y:.0f}' for x, y in kurva)
+    rx, ry = .8 * f['rx'], .8 * f['ry']; vi = np.radians(np.linspace(166, 14, 25)); rand = 'M ' + ' L '.join(f'{cx + rx * np.cos(w):.0f} {f["y"] + ry * np.sin(w):.0f}' for w in vi)
+    return Image.fromarray(bas.clip(0, 255).astype('uint8')), [under_, rand]
+def flytta(d, dx): i = iter(range(10 ** 6)); return re.sub(r'-?[\d.]+', lambda q: f'{float(q[0]) + (dx if next(i) % 2 == 0 else 0):g}', d)
+def fikasak(n, b, c, wh):
+    im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS); lager(f'{n}-fika-liten', im, 240, f'{c}_LITEN'); det = DETALJER[n]          # den lilla är brödet utan fat: slutet ritar sitt eget
+    if n == 'ostbrod': im, nya = pa_fat(im); det = [flytta(d, FAT['dx']) for d in det] + nya
+    M = 30; im = spara(im, None, f'brasilia-{n}-fika.png'); wh[f'{c}_WH'] = im.size; K = F / f'form-brasilia-{n}-kontur.json'          # M: luft runt saken när konturen mäts, annars får den en buckla där bilden slutar
+    with tempfile.TemporaryDirectory() as t:
+        a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(np.pad(a, ((M, M), (M, M), (0, 0)))).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
+    k = json.loads(K.read_text()); k['d'] = re.sub(r'-?[\d.]+', lambda q: f'{float(q[0]) - M:.1f}', k['d']); k['bbox'] = [v - M for v in k['bbox']]; k['start'] = [v - M for v in k['start']]; k['detaljer'] = det; K.write_text(json.dumps(k))
 def main():
     # (lagrets fil, namnet i media, höjden, konstanten, höjden på den lilla kopian)
     for fil, n, h, c, liten in (('husrad', 'husrad', 700, 'HUS', 0), ('mangotrad', 'mangotrad', 760, 'MANGOTRAD', 0), ('gultrad', 'gultrad', 740, 'GULTRAD', 0), ('savtrad', 'savtrad', 560, 'SAVTRAD', 0), ('buske', 'buske', 260, 'BUSKE', 0), ('mur', 'mur', 250, 'MUR', 0),
@@ -43,12 +68,8 @@ def main():
     k = lager('katedral', oppna('katedral'), 1300, 'KATEDRAL'); lager('katedral-liten', k, 520, 'KATEDRAL_LITEN'); glas(k)
     Image.open(L / 'brasilia.jpg').resize((2047, 1152), Image.LANCZOS).save(UT / 'brasilia.jpg', quality=93)
     # fikans saker och deras konturer
-    wh = {}; M = 30          # luft runt saken när konturen mäts, annars får den en buckla där bilden slutar
-    for n, b, c in (('ostbrod', 820, 'BROD'), ('mango', 830, 'MANGO'), ('sjo', 1010, 'SJO')):
-        im = oppna(f'{n}-fika'); q = min(1, b / im.width); im = spara(im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS), None, f'brasilia-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 240, f'{c}_LITEN'); K = F / f'form-brasilia-{n}-kontur.json'
-        with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(np.pad(a, ((M, M), (M, M), (0, 0)))).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); k['d'] = re.sub(r'-?[\d.]+', lambda q: f'{float(q[0]) - M:.1f}', k['d']); k['bbox'] = [v - M for v in k['bbox']]; k['start'] = [v - M for v in k['start']]; k['detaljer'] = DETALJER[n]; K.write_text(json.dumps(k))
+    wh = {}
+    for n, b, c in (('ostbrod', 820, 'BROD'), ('mango', 830, 'MANGO'), ('sjo', 1010, 'SJO')): fikasak(n, b, c, wh)
     # dockorna: delens ruta i riggens px (1024), -liten till slutet. Fågeln är en enda bild
     rutor, P = {}, {}
     for djur, sl in (('tukan', .3), ('kapybara', .42)):

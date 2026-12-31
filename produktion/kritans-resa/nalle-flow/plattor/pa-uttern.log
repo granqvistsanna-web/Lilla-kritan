@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
+rendering 963 frames
+stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'pdis' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 97/963 (10%) 5.5s
+frames 193/963 (20%) 6.8s
+frames 289/963 (30%) 7.6s
+frames 386/963 (40%) 8.5s
+frames 482/963 (50%) 10.1s
+frames 578/963 (60%) 11.5s
+frames 675/963 (70%) 12.5s
+frames 771/963 (80%) 13.4s
+frames 867/963 (90%) 14.4s
+frames 963/963 (100%) 15.5s
+wrote film/helsingfors-uttern-snabb.mp4 in 16.7s
+film/helsingfors-uttern-snabb.mp4 frames 0..963 (0.00s..32.10s) 960x540 in 16.7s

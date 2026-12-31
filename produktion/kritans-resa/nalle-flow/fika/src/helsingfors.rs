@@ -12,7 +12,7 @@ pub const SAKER: [Sak; 3] = [
         botten: "#3F8FC4", platta: "#62A9D6", plr: [585., 415.], linje: "hsl(24 50% 24%)", rit: 4.4, vanta: [420., -290.], liv: Liv::Angar, fraga: R29, namn: R30, fakta: R31 },
     Sak { bild: "helsingfors-bjorken-fika.png", kontur: include_str!("../data/form-helsingfors-bjorken-kontur.json"), wh: BJORKEN_WH, s: 700. / BJORKEN_WH[1], mitt: [1230., 480.],
         botten: "#F2A98C", platta: "#F7C0A8", plr: [560., 425.], linje: "hsl(140 30% 24%)", rit: 4.4, vanta: [420., -260.], liv: Liv::Darrar, fraga: R32, namn: R33, fakta: R34 },
-    Sak { bild: "helsingfors-bryggan-fika.png", kontur: include_str!("../data/form-helsingfors-bryggan-kontur.json"), wh: BRYGGAN_WH, s: 880. / BRYGGAN_WH[0], mitt: [1225., 560.],
+    Sak { bild: "helsingfors-bryggan-fika.png", kontur: include_str!("../data/form-helsingfors-bryggan-kontur.json"), wh: BRYGGAN_WH, s: 1000. / BRYGGAN_WH[0], mitt: [1225., 585.],
         botten: "#8CCB8F", platta: "#A6D9A6", plr: [600., 415.], linje: "hsl(28 45% 25%)", rit: 4.2, vanta: [420., -300.], liv: Liv::Rullad, fraga: R35, namn: R36, fakta: R37 },
 ];
 /// lite ånga ur gröten: tre mjuka vita slingor som stiger och tunnas ut
@@ -26,6 +26,6 @@ pub fn anga<'a>(t: f64, liv: f64) -> Svgr<'a> {
 pub fn darrar(u: f64) -> f64 { mjuk(u / 0.5) * (1.7 * (TAU * u / 1.5).sin() + 0.7 * (TAU * u / 0.42).sin() * (1. - mjuk((u - 1.8) / 1.2))) }
 /// den lilla uttern ligger hoprullad på bryggan och blundar. Den växer fram mjukt och andas
 pub fn rullad<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let u = t - liv; if u <= 0. { return Svgr::empty(); } let k = &SAKER[2]; let topp = k.mitt[1] - k.s * k.wh[1] / 2. + k.s * k.wh[1] * BRYGGA_TOPP; let x = k.mitt[0] + 30.; let v = mjuk(u / 0.35); let s = (0.7 + 0.3 * v) * (1. + 0.05 * (std::f64::consts::PI * (u / 0.5).clamp(0., 1.)).sin()); let a = 1. + 0.018 * (TAU * u / 3.).sin(); let h = 215.; let w = h * RULLAD.1;
+    let u = t - liv; if u <= 0. { return Svgr::empty(); } let k = &SAKER[2]; let topp = k.mitt[1] - k.s * k.wh[1] / 2. + k.s * k.wh[1] * BRYGGA_TOPP / 1.3; let x = k.mitt[0] + 30.; let v = mjuk(u / 0.35); let s = (0.7 + 0.3 * v) * (1. + 0.05 * (std::f64::consts::PI * (u / 0.5).clamp(0., 1.)).sin()); let a = 1. + 0.018 * (TAU * u / 3.).sin(); let h = 215.; let w = h * RULLAD.1;
     ctx.get_image(RULLAD.0).map(|im| fframes::svgr!(<g opacity={v}><ellipse cx={x} cy={topp + 3.} rx={0.44 * w} ry="9" fill="#6B4A2C" opacity="0.3" /><image transform={format!("translate({x:.1} {:.1}) scale({s:.3} {:.4})", topp + 6., s * a)} href={im.href()} x={-w / 2.} y={-h} width={w} height={h} preserveAspectRatio="none" /></g>)).into()
 }

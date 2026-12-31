@@ -29,7 +29,7 @@ pub fn glider<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 }
 /// rosen öppnar sig: den stora, utslagna blomman växer fram ur knoppens mitt
 pub fn slar_ut<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let u = (t - liv) / 2.1; if u <= 0. { return Svgr::empty(); } let k = &SAKER[1]; let v = mjuk(u); let h = k.wh[1] * (0.30 + 0.92 * v);
+    let u = (t - liv) / 2.1; if u <= 0. { return Svgr::empty(); } let k = &SAKER[1]; let v = mjuk(u); let h = k.wh[1] * (0.30 + 0.78 * v);
     fframes::svgr!(<g opacity={mjuk(u / 0.12)}>{del_(ROS_UTSLAGEN, k, ROS_MITT, h, -16. * (1. - v), ctx)}</g>)
 }
 /// Malin säger 37 när pelikanen har hoppat upp och börjar lägga näbben mot bröstet

@@ -1,0 +1,14 @@
+rendering 300 frames
+frames 30/300 (10%) 1.2s
+frames 60/300 (20%) 1.4s
+frames 90/300 (30%) 1.5s
+frames 120/300 (40%) 1.7s
+frames 150/300 (50%) 2.0s
+frames 180/300 (60%) 2.2s
+frames 210/300 (70%) 2.4s
+frames 240/300 (80%) 2.5s
+frames 270/300 (90%) 2.7s
+frames 300/300 (100%) 2.9s
+encoding audio
+wrote film/intro-oslo.mp4 in 4.1s
+film/intro-oslo.mp4 frames 0..300 (0.00s..10.00s) 960x540 in 4.1s

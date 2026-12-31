@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
+rendering 928 frames
+stoppet före: djurets högerkant i fönstret vid start -565 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start 23 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1112 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'pdis' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 93/928 (10%) 3.5s
+frames 186/928 (20%) 5.9s
+frames 279/928 (30%) 7.1s
+frames 372/928 (40%) 8.7s
+frames 464/928 (50%) 9.9s
+frames 557/928 (60%) 11.2s
+frames 650/928 (70%) 12.5s
+frames 743/928 (80%) 13.8s
+frames 836/928 (90%) 16.7s
+frames 928/928 (100%) 18.4s
+wrote film/helsingfors-doppingen-snabb.mp4 in 19.2s
+film/helsingfors-doppingen-snabb.mp4 frames 0..928 (0.00s..30.93s) 960x540 in 19.2s

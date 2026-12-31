@@ -23,14 +23,34 @@ LAGER = (('laga-1', 520, 'LAGA1', 0), ('laga-skorpor', 560, 'SKORPHUS', 0), ('la
          ('fyr', 1180, 'FYREN_B', 520), ('bat', 230, 'BAT', 0), ('dyn', 420, 'DYN', 0), ('dyn-lag', 240, 'DYN_LAG', 0), ('stenhog', 520, 'STENHOG', 0), ('sittsten', 260, 'SITTSTEN', 0), ('rund-sten', 280, 'RUND_STEN', 0), ('smastenar', 110, 'SMASTENAR', 0),
          ('berg', 1150, 'BERG', 420), ('molnbank', 330, 'BANK', 0), ('molnduk-1', 520, 'DUK', 0), ('molnduk-2', 500, 'DUK2', 0), ('platta-hus', 620, 'PLATTA_HUS', 250), ('hoga-hus', 1060, 'HOGA_HUS', 0))
 NAMN = {'FYREN_B': 'FYREN_LITEN', 'PLATTA_HUS': 'PLATTA_LITEN'}
-def horn(im, litet):
+def horn(im):
     """skorpans övre högra hörn går av längs en ojämn linje: bilden utan hörnet i samma ruta, biten för sig, och bitens ruta i skorpans px"""
     a = np.asarray(im).astype(int); b, h = im.size; x0, y0, x1, y1 = im.getchannel('A').point(lambda v: 255 * (v > 100)).getbbox(); d = .34 * (y1 - y0); n = 9; rng = np.random.default_rng(132)
     linje = [(x1 - 1.25 * d + (1.25 * d + 12) * i / (n - 1), y0 - 12 + (d + 12) * (i / (n - 1)) + (0 if i in (0, n - 1) else rng.uniform(-9, 9))) for i in range(n)]
     m = Image.new('L', (b * 2, h * 2)); ImageDraw.Draw(m).polygon([(2 * x, 2 * y) for x, y in linje + [(b, y0 + d), (b, 0), (linje[0][0], 0)]], fill=255); m = np.asarray(m.resize((b, h), Image.LANCZOS)) / 255.
     def med(w):          # brottytan är ljusare: inkråmet
         ut = np.asarray(im).astype(float).copy(); ut[..., 3] *= w; inne = ut[..., 3] > 128; djup = nd.distance_transform_edt(w > .5); z = np.clip((9 - djup) / 5, 0, 1) * (inne & (a[..., 3] > 128)); ut[..., :3] = ut[..., :3] * (1 - .75 * z[..., None]) + np.array([244, 214, 156.]) * .75 * z[..., None]; return Image.fromarray(ut.clip(0, 255).astype(np.uint8))
-    rest, bit = med(1 - m), med(m); r = bit.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox(); spara(rest, round(h * litet), 'kapstaden-skorpan-rest.png'); spara(bit.crop(r), round((r[3] - r[1]) * litet), 'kapstaden-skorpan-horn.png'); return [r[0], r[1], r[2] - r[0], r[3] - r[1]]
+    rest, bit = med(1 - m), med(m); r = bit.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox(); return rest, bit.crop(r), [r[0], r[1], r[2] - r[0], r[3] - r[1]]
+FAT = (1860, 716, 255, 14)          # rutan med fatet, och var skorpans ruta (1349 × 507) ligger i den
+def pa_fat(im):
+    """skorpan ligger på samma blåa fat som i fönstret (mat som står framme ligger på ett fat, Sanna 27/12): sett lite uppifrån, som skorpan. I bilden, så att teckningen och konturen får samma form"""
+    B, H_, ox, oy = FAT; q = 2; y, x = np.mgrid[0:H_ * q, 0:B * q] / q; cx, cy = B / 2, 424; rng = np.random.default_rng(7)
+    v = np.arctan2((y - cy) / 252, (x - cx) / 902); vag = 1.6 * np.sin(5 * v) + 1.1 * np.sin(9 * v + 1)          # en lätt handritad kant
+    e = lambda rx, ry, dy=0: np.clip((1 - np.hypot((x - cx) / rx, (y - cy - dy) / ry)) * min(rx, ry) + vag + .5, 0, 1)
+    korn = nd.gaussian_filter(rng.normal(size=x.shape), (1.4, 3.2)); korn /= korn.std(); ut = np.zeros((*x.shape, 4))
+    def lagg(a, f, k=0.): f = np.array(f, float) * (1 + k * korn[..., None]); ut[..., :3] = ut[..., :3] * (1 - a[..., None]) + f * a[..., None]; ut[..., 3] = np.maximum(ut[..., 3], a)
+    lagg(e(902, 252, 24), (62, 92, 138)); lagg(e(897, 247, 22), (86, 122, 172), .02)          # fatets tjocklek nedtill, med en mörkare linje i fatets egen färg
+    lagg(e(902, 252), (62, 92, 138)); lagg(e(896, 246), (148, 183, 214), .025); lagg(e(846, 222, 3), (108, 146, 192)); lagg(e(841, 218, 5), (122, 160, 203), .02)          # kanten, linjen innanför och ytan
+    sk = nd.gaussian_filter(e(600, 78, 58), (9, 20)); lagg(np.minimum(sk * .42, ut[..., 3]), (52, 78, 118))          # skorpans skugga på fatet
+    fat = Image.fromarray((np.dstack([ut[..., :3].clip(0, 255), ut[..., 3] * 255])).astype(np.uint8)).resize((B, H_), Image.LANCZOS); fat.alpha_composite(im, (ox, oy)); return fat
+def skorpan():
+    """skorpan på sitt fat i fikapausen: bilden, bilden utan hörnet, biten och kritans kontur. Återblickens skorpa (-liten) är utan, den får sitt fat i slut_kapstaden.rs"""
+    im = oppna('skorpan-fika'); assert im.size == (1349, 507), im.size
+    litet = 970 / FAT[0]; hel = pa_fat(im); spara(hel, round(hel.height * litet), 'kapstaden-skorpan-fika.png'); rest, bit, r = horn(im); spara(pa_fat(rest), round(hel.height * litet), 'kapstaden-skorpan-rest.png'); spara(bit, round(bit.height * litet), 'kapstaden-skorpan-horn.png')
+    k = kontur(hel, 'skorpan'); k['detaljer'] = DETALJER['skorpan']; (F / 'form-kapstaden-skorpan-kontur.json').write_text(json.dumps(k)); return hel.size, [r[0] + FAT[2], r[1] + FAT[3], r[2], r[3]]
+def kontur(im, n):
+    with tempfile.TemporaryDirectory() as t:
+        a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', f'{t}/k.json', '--rund', '8'], check=True, stdout=subprocess.DEVNULL); return json.loads(Path(f'{t}/k.json').read_text())
 def main():
     M.mkdir(exist_ok=True)
     for n, h, c, liten in LAGER:
@@ -40,11 +60,10 @@ def main():
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Själva bilden sparas så stor som den visas (visas: bredden i bild), eftersom varje bild tar bredd × höjd × 4 byte i programmet
     for n, hojd, c, visas in (('skorpan', 640, 'SKORPAN', 770), ('blomman', 760, 'BLOMMAN', 781), ('stenen', 900, 'STENEN', 810)):
-        im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'kapstaden-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 330, f'{c}_LITEN'); K = F / f'form-kapstaden-{n}-kontur.json'
-        with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
-        if n == 'skorpan': wh['SKORPAN_HORN'] = horn(im, litet)
-        k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
+        im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width)
+        if n == 'skorpan': lager('skorpan-fika-liten', im, 330, 'SKORPAN_LITEN'); wh['SKORPAN_WH'], wh['SKORPAN_HORN'] = skorpan(); continue
+        spara(im, round(im.height * litet), f'kapstaden-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 330, f'{c}_LITEN')
+        k = kontur(im, n); k['detaljer'] = DETALJER.get(n, []); (F / f'form-kapstaden-{n}-kontur.json').write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet och fikan
     rutor = {}; P = {}
     for djur, sl in (('parlhona', .42), ('klippgravling', .42)):
@@ -62,4 +81,9 @@ def skriv(wh, P):
     rader += [f'pub const {n}: [f64; {len(v)}] = {[float(q) for q in v]};' if isinstance(v, list) else f'pub const {n}: {typ(v)} = {tal(v)};' for n, v in X.items()]
     rader += [f'pub const {d.upper()}_{n.upper()}: [f64; 2] = [{v[0]:.1f}, {v[1]:.1f}];' for d, q in P.items() for n, v in q.items()]
     (H / 'src/kapstaden_matt.rs').write_text('\n'.join(rader) + '\n')
+if '--skorpan' in sys.argv:          # bara skorpan: de andra bilderna och måtten rörs inte
+    import re
+    F = Path(os.environ.get('KAPSTADEN_DATA', F)); SEDDA |= {Image.open(f).size for f in MED.iterdir() if f.suffix in ('.png', '.jpg') and 'skorpan-' not in f.name}; wh, hn = skorpan(); m = Path(os.environ.get('KAPSTADEN_MATT', H / 'src/kapstaden_matt.rs')); t = m.read_text()
+    for c, v in (('SKORPAN_WH', wh), ('SKORPAN_HORN', hn)): t, n = re.subn(rf'(pub const {c}: \[f64; \d\] = )\[.*?\];', lambda q: q[1] + f'{[float(x) for x in v]};', t); assert n == 1, c
+    m.write_text(t); print(wh, hn); sys.exit()
 if __name__ == '__main__': assert '--matt' not in sys.argv or 'KAPSTADEN_MEDIA' in os.environ; main()

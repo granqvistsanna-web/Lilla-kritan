@@ -110,4 +110,31 @@ def skogsrand():
 def hare():
     """haren på skidor i tre lägen, med Flows vita kant som de andra djuren"""
     K.marke(O / '13-hare.jpeg', 92, ['hare-ner', 'hare-flyger', 'hare-star'])
+def luft(namn, m=14): im = oppna(namn); ut = Image.new('RGBA', (im.width + 2 * m, im.height + 2 * m)); ut.paste(im, (m, m)); ut.save(H / f'{namn}.png')
+def hornet(fil, tal, kontur=5):
+    """var den klippta bildens övre vänstra hörn (med luft) ligger i arket: bilden är sakens ruta, krympt som i K.lager"""
+    J = np.asarray(Image.open(O / fil).convert('RGB')).astype(float); b = np.median(np.r_[J[:8].reshape(-1, 3), J[-8:].reshape(-1, 3)], 0); lab, n = nd.label(nd.binary_opening(np.linalg.norm(J - b, axis=2) >= tal, iterations=2)); q = lab == 1 + int(np.argmax(nd.sum(lab > 0, lab, range(1, n + 1)))); ys, xs = np.nonzero(nd.binary_erosion(q, iterations=kontur - 2)); return int(xs.min()) - 2 - 14, int(ys.min()) - 2 - 14
+# ärmarnas sömmar i arket 14-trojan.jpeg, från axeln till under armen: där delas tröjan i kropp och ärmar
+SOM_V = ((247, 190), (258, 250), (262, 280), (266, 330), (269, 400), (266, 485), (267, 515), (261, 560), (256, 600), (238, 700), (226, 800), (205, 960)); SOM_H = ((777, 190), (764, 250), (757, 285), (756, 340), (754, 400), (756, 480), (758, 520), (762, 560), (769, 600), (788, 700), (800, 800), (820, 960))
+@ark
+def troja():
+    """tröjan i fikapausen -> trojan-fika.png (hel), trojan-kropp.png, trojan-arm-v.png och trojan-arm-h.png i samma ruta, och AXEL_V/AXEL_H i matt.json. Ärmens rot under kroppen är ärmen speglad i sömmen, så att det inte blir en glipa när den lyfts"""
+    klipp('14-trojan.jpeg', 18, ['trojan-fika'], 5); luft('trojan-fika'); ox, oy = hornet('14-trojan.jpeg', 18); im = np.asarray(oppna('trojan-fika')).copy(); r_, g_, b_ = (nd.gaussian_filter(im[..., i].astype(float), 1) for i in range(3)); yy = np.arange(im.shape[0])[:, None] + oy; im[..., 3][nd.binary_dilation((g_ > r_ + 6) & (g_ > b_ + 6) & (yy > 545) & (yy < 640), iterations=2)] = 0          # glipan under armen: Flows gröna botten syntes längst upp i den
+    Image.fromarray(im).save(H / 'trojan-fika.png'); h, b = im.shape[:2]; y, x = np.mgrid[:h, :b]; M = json.loads((H / 'matt.json').read_text()); kropp = im.astype(float)
+    for namn, som, sida in (('v', SOM_V, -1), ('h', SOM_H, 1)):
+        P = np.array(som, float) - (ox, oy); sx = np.interp(np.arange(h), P[:, 1], P[:, 0]); ut = (x - sx[:, None]) * sida; arm = ut >= 0; arm &= (np.arange(h) >= P[0, 1])[:, None]
+        bit = im.astype(float); rot = ~arm & (ut < 0) & (-ut < np.minimum(95, (P[8, 1] - np.arange(h)).clip(0) * .7)[:, None]) & (np.arange(h) >= P[0, 1] + 4)[:, None]; sp = np.clip(np.round(2 * sx[:, None] - x).astype(int), 0, b - 1); bit[rot] = im[y, sp][rot]; bit[~(arm | rot)] = 0
+        bit[..., 3] *= np.clip(nd.gaussian_filter((arm | rot).astype(float), 1) * 1.2, 0, 1); Image.fromarray(bit.clip(0, 255).astype(np.uint8)).save(H / f'trojan-arm-{namn}.png'); kropp[..., 3] *= 1 - np.clip(nd.gaussian_filter((arm & (sida * (x - sx[:, None]) > 1.5)).astype(float), .8), 0, 1)
+        M[f'AXEL_{namn.upper()}'] = [round(float(P[0, 0] / b), 4), round(float((P[0, 1] + 6) / h), 4)]
+    Image.fromarray(kropp.clip(0, 255).astype(np.uint8)).save(H / 'trojan-kropp.png'); (H / 'matt.json').write_text(json.dumps(M, ensure_ascii=False) + '\n')
+@ark
+def skidor():
+    """skidorna i fikapausen: hålen mellan skidorna och stavarna är genomskinliga"""
+    klipp('15-skidorna.jpeg', 18, ['skidorna-fika'], 5, hal=60); luft('skidorna-fika')
+@ark
+def vaffelhus():
+    """gula huset med tomt fönster -> hus-gult-tomt.png: rummet innanför målas helt och fönsterbrädan utan fat, så att kafékvinnan får plats bakom våfflorna (krav 2, Sanna 28/12). Måtten är andelar av bilden (503 × 600)"""
+    a = np.asarray(oppna('hus-gult')).astype(float).copy(); h, b = a.shape[:2]; X = lambda v: round(v / 503 * b); Y = lambda v: round(v / 600 * h); rum = a[Y(255):Y(325), X(178):X(338), :3]; korn = rum - nd.gaussian_filter(rum, (6, 6, 0)); ton = rum.mean((0, 1))
+    y0, y1, x0, x1 = Y(325), Y(431), X(174), X(342); n = (y1 - y0) // len(korn) + 1; k = np.concatenate([korn, korn[::-1]] * n)[:y1 - y0]; k = np.concatenate([k, k[:, ::-1]], 1)[:, :x1 - x0]; ny = ton * np.linspace(1, .93, y1 - y0)[:, None, None] + k; a[y0:y1, x0:x1, :3] = ny
+    vit = np.median(a[Y(443):Y(455), X(122):X(160), :3], (0, 1)); a[y1:Y(459), X(168):X(352), :3] = vit + k[:Y(459) - y1, :1].mean(2, keepdims=True) * .3; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(H / 'hus-gult-tomt.png')
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

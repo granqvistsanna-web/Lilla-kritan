@@ -51,11 +51,21 @@ pub const TOKYO: Plats = Plats { namn: "Tokyo", ikon: include_bytes!("../media/r
 pub const BRASILIA: Plats = Plats { namn: "Brasilia", ikon: include_bytes!("../media/katedral.png"), ikon_hb: KATEDRAL_HB, karta: [0.3375, 0.70], skugga: None };
 const KATEDRAL_HB: f32 = 900. / 928.;
 const HEMMA_SYD: [f32; 2] = [0.545, 0.77];
+/// Rom (135) ligger för nära både HEMMA och HEMMA_SYD, så här börjar bussen i Asien och kör västerut
+const HEMMA_OST: [f32; 2] = [0.755, 0.39];
 /// Washington (130): Vita huset, på Nordamerikas östkust (avsnitt/130-bussen-till-washington/intro/bygg.py)
 pub const WASHINGTON: Plats = Plats { namn: "Washington", ikon: include_bytes!("../media/vita-huset.png"), ikon_hb: 600. / 900., karta: [0.262, 0.42], skugga: None };
 /// Kapstaden (132): Taffelberget, längst ner i Afrika (avsnitt/132-bussen-till-kapstaden/intro/bygg.py)
-pub const KAPSTADEN: Plats = Plats { namn: "Kapstaden", ikon: include_bytes!("../media/taffelberget.png"), ikon_hb: 573. / 1400., karta: [0.535, 0.775], skugga: None };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
+pub const KAPSTADEN: Plats = Plats { namn: "Kapstaden", ikon: include_bytes!("../media/taffelberget.png"), ikon_hb: 770. / 1190., karta: [0.535, 0.775], skugga: None };
+/// Rom (135): Colosseum, i Italien (avsnitt/135-bussen-till-rom/intro/bygg.py)
+pub const ROM: Plats = Plats { namn: "Rom", ikon: include_bytes!("../media/colosseum.png"), ikon_hb: 810. / 1400., karta: [0.509, 0.398], skugga: None };
+/// Oslo (136): hoppbacken, i södra Norge, strax till vänster om Stockholm (avsnitt/136-bussen-till-oslo/intro/bygg.py)
+pub const OSLO: Plats = Plats { namn: "Oslo", ikon: include_bytes!("../media/hoppbacken.png"), ikon_hb: 606. / 996., karta: [0.4985, 0.281], skugga: None };
+/// London (134): klocktornet, i England (avsnitt/134-bussen-till-london/intro/bygg.py)
+pub const LONDON: Plats = Plats { namn: "London", ikon: include_bytes!("../media/klocktornet.png"), ikon_hb: 770. / 188., karta: [0.497, 0.335], skugga: None };
+/// Helsingfors (137): isbrytaren, uppe i Finland (avsnitt/137-bussen-till-helsingfors/intro/bygg.py)
+pub const HELSINGFORS: Plats = Plats { namn: "Helsingfors", ikon: include_bytes!("../media/isbrytare.png"), ikon_hb: 893. / 1400., karta: [0.535, 0.275], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "rom" => ROM, "oslo" => OSLO, "london" => LONDON, "helsingfors" => HELSINGFORS, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 
@@ -167,7 +177,7 @@ impl Intro {
         let mut sc = Scene::new();
         sc.add(Node::light(Light::hemisphere(Rgb::WHITE, Rgb::hex(0xF4EDE4), 2.3)));
         sc.add(Node::light(Light::sun(Rgb::hex(0xFFF6E6), 1.3, vec3(-2.5, 4.5, 3.5))));
-        let (a, b) = (punkt(if ["Paris", "Berlin", "Köpenhamn", "Stockholm"].contains(&plats.namn) { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
+        let (a, b) = (punkt(if plats.namn == "Rom" { HEMMA_OST } else if ["Paris", "Berlin", "Köpenhamn", "Stockholm", "London", "Oslo", "Helsingfors"].contains(&plats.namn) { HEMMA_SYD } else { HEMMA }), punkt(plats.karta));
         let vag = Vag { a, b, l: a.dot(b).clamp(-1., 1.).acos() };
         let klot = sc.add(Node::group());
         let karta = Texture::decode(if plats.karta[1] > 0.85 { &include_bytes!("../media/varldskarta-syd.jpg")[..] } else if plats.namn == "Madagaskar" { &include_bytes!("../media/varldskarta-madagaskar.jpg")[..] } else if plats.namn == "Tokyo" { &include_bytes!("../media/varldskarta-tokyo.jpg")[..] } else { &include_bytes!("../media/varldskarta.jpg")[..] }).expect("varldskarta");

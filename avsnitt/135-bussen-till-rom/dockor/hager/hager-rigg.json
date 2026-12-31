@@ -1,0 +1,97 @@
+{
+ "storlek": 1024,
+ "skugga": [
+  7,
+  3,
+  6,
+  0.35
+ ],
+ "lager": [
+  "ben-bort",
+  "stjart",
+  "ben",
+  "hals",
+  "hals-ut",
+  "kropp",
+  "vinge",
+  "huvud"
+ ],
+ "kopplad": {},
+ "ansikte_pa": "huvud",
+ "delar": {
+  "ben-bort": {
+   "fil": "cut/hager-ben-bort.png",
+   "vridpunkt": [
+    602.2,
+    567.8
+   ]
+  },
+  "stjart": {
+   "fil": "cut/hager-stjart.png",
+   "vridpunkt": [
+    862.6,
+    502.7
+   ]
+  },
+  "ben": {
+   "fil": "cut/hager-ben.png",
+   "vridpunkt": [
+    671.6,
+    577.1
+   ]
+  },
+  "hals": {
+   "fil": "cut/hager-hals.png",
+   "vridpunkt": [
+    534.0,
+    468.6
+   ]
+  },
+  "hals-ut": {
+   "fil": "cut/hager-hals-ut.png",
+   "vridpunkt": [
+    468.9,
+    437.6
+   ]
+  },
+  "kropp": {
+   "fil": "cut/hager-kropp.png",
+   "vridpunkt": [
+    783.8,
+    501.5
+   ]
+  },
+  "vinge": {
+   "fil": "cut/hager-vinge.png",
+   "vridpunkt": [
+    571.2,
+    384.9
+   ]
+  },
+  "huvud": {
+   "fil": "cut/hager-huvud.png",
+   "vridpunkt": [
+    450.3,
+    202.0
+   ]
+  }
+ },
+ "oga": [
+  [
+   387,
+   144,
+   16
+  ]
+ ],
+ "oga_hojd": 1.2,
+ "kinder": [
+  [
+   431,
+   175,
+   14
+  ]
+ ],
+ "kind_farg": "#EE8C95",
+ "dolda": [],
+ "bakom_gren": []
+}

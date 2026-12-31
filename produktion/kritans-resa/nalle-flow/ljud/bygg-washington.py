@@ -7,7 +7,7 @@ R='../../..'; ro=R+'/assets/ljud/roster/bussen-till-washington/'; E='../../../av
 REP={r.split()[0].split('-')[0].lstrip('0'):r.split()[0] for f in sorted(T_.A.glob('rost-*.txt')) for r in f.read_text().splitlines() if r.strip()}
 malin=lambda d:[(t,REP[n]) for t,n in RAD[d]]
 rad=lambda d,n:next(t for t,m in RAD[d] if m==n)
-def T(n): x=open(f'plattor/washington-{n}.txt').read(); return {**T_.tid(n),'kliv1':float(re.search(r'kliv [\d.]+-([\d.]+)',x)[1])}
+def T(n): t=T_.tid(n); return {**t,'namn':t['pop']+.4,'aker':t['tut']+.7}      # som Tider::ny och washington.rs (skrivs inte ut av programmet)
 def stopp(n,eff):
     t=T(n); return dict(slut=t['slut'],broms=(3,5),tut=t['tut'],malin=malin(n),eff=[(t['pop'],'pop/pop-2',-3.1),(t['pop']+.05,'glimt/glimt-1',-7)]+eff(t)+[(t['tut'],'leksakstut/leksakstut-2',-6)])
 U,H_=T_.tid('torn-ute'),T_.tid('hus-ute')      # torn-ute: spegelbildens tider. hus-ute: husets klipp, fontänen och ungarna (washington_vag.rs)
@@ -16,8 +16,8 @@ STOPP=dict(
   tvattbjornen=stopp('tvattbjornen',lambda t:[(t['vem']-2.2,E+'back-1',-26,t['aker']-t['vem']+2.),(t['pop']+.2,'tvattbjorn-gullig/tvattbjorn-gullig-5',-10),(t['handl']-.05,'plask/plask-1',-20),(t['handl']+.6+L['7']+.2,'nalle-fniss/nalle-fniss-4',-2.7),(t['k2']+.4,'droppar/droppar-1',-18,1.2),
       (t['k2']+1.5+L['8']+.1,'nalle-ooo/nalle-ooo-2',-16.3),(t['hejda']-.75,'tvattbjorn-gullig/tvattbjorn-gullig-2',-14),(t['hejda']+L['10']+.1,'nalle-hejda/nalle-hejda-1',-6.3)]),
   vitahuset=stopp('vitahuset',lambda t:[(t['namn']+L['13']+.05,'nalle-wow/nalle-wow-1',-15.9),(H_['ut2']+.1,'nalle-ooo/nalle-ooo-2',-16.3),(H_['ut1'],FONT,-34,H_['ut2']-H_['ut1']),(H_['fontan']-.05,FONT,-22,t['aker']-t['handl']+2.),(t['hejda']+L['16']+.1,'nalle-hejda/nalle-hejda-2',-5.2)]),
-  gasen=stopp('gasen',lambda t:[(t['kliv']+.7,KACKEL+'-1',-20),(t['pop']+.15,KACKEL+'-2',-14),*((H_[f'unge{i}']+.35,PIP+f'-{i+1}',-20) for i in range(3)),(t['handl']+3.3+L['20']+.1,'nalle-fniss/nalle-fniss-4',-2.7),(t['k2']+.9,'plask/plask-1',-24),
-      *((H_[f'plums{i}']-.03,E+f'plums-{i+1}',-10) for i in range(3)),(H_['plums2']+.3+L['21']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']-.6,KACKEL+'-1',-22),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
+  gasen=stopp('gasen',lambda t:[(t['vem']-.25,'prassel-gras/prassel-gras-1',-18),(t['kliv']+.1,'prassel-gras/prassel-gras-2',-18),(t['kliv']+.7,KACKEL+'-1',-20),(t['pop']+.15,KACKEL+'-2',-14),*((H_[f'unge{i}']+.35,PIP+f'-{i+1}',-20) for i in range(3)),(t['handl']+3.3+L['20']+.1,'nalle-fniss/nalle-fniss-4',-2.7),(t['k2']+.9,'plask/plask-1',-24),
+      *((H_[f'plums{i}']-.03,E+f'plums-{i+1}',-10) for i in range(3)),(H_['plums2']+.3+L['21']+.1,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']-.6,KACKEL+'-2',-22),(t['hejda']+L['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   washingtontornet=stopp('washingtontornet',lambda t:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['namn']+L['41']+.05,'nalle-wow/nalle-wow-1',-15.9),(U['m43']+L['43']+.1,'nalle-fniss/nalle-fniss-4',-2.7),(U['vind']-.1,'sus/sus-1',-20,U['tyst']-U['vind']+1.),(U['hel']+.25+L['45']+.05,'nalle-wow/nalle-wow-2',-8.6),(t['hejda']+L['46']+.05,'nalle-hejda/nalle-hejda-1',-6.3)]))
 # fikapausen: plattor/fika-washington-tider.txt (fika/src/washington.rs: FALLER, GAR, KLATTRAR)
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-washington-tider.txt'))}; l1,l2=F['liv_1'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02

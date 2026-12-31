@@ -10,6 +10,7 @@ from scipy import ndimage as nd
 R = Path(__file__).resolve().parents[3]; A = R / 'avsnitt/130-bussen-till-washington'; L = A / 'lager'; M = Path(__file__).parent / 'media-b'; F = R / 'produktion/kritans-resa/nalle-flow/fika/data'
 SKARPT = '--media' in sys.argv; RIKTIG = M
 if not SKARPT: M = F = L / 'media'; M.mkdir(exist_ok=True)
+SKAFTETS_FASTE = (367, 612)          # där skaftet lämnar bladet, i washington-lonnlov-fika.png
 SEDDA = {Image.open(f).size for f in RIKTIG.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('washington')}; BILD = {}
 def spara(im, h, ut):
     if h and h < im.height: im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
@@ -25,8 +26,26 @@ LAGER = (('husrad', 760, 'HUSRAD', 0), ('gatlykta', 584, 'LYKTA', 0), ('lonntrad
          ('gras-brett', 640, 'GRAS_BRED', 0), ('gras-hogt', 600, 'GRAS_HOG', 0), ('gras-remsa', 120, 'GRAS_REMSA', 0), ('maskros', 170, 'MASKROS', 0),
          ('torn', 1400, 'TORN', 0), ('almradtrad', 820, 'ALMRAD', 0), ('almtrad', 1080, 'ALM', 0), ('krona', 700, 'KRONA', 0), ('krona2', 700, 'KRONA2', 0), ('stam', 420, 'STAM', 0),
          ('gas-nacke', 760, 'NACKE', 0), ('unge-gar', 260, 'UNGE_GAR', 0), ('unge-sim', 230, 'UNGE_SIM', 0))
+def lovkontur(im):
+    """lönnlövets teckning (Sanna 28/12: "improve drawing"): bladets kant med alla uddar kvar, från skaftet varvet runt. Mittnerven och skaftet är ett eget drag (washington-detaljer.json).
+    kontur.py rundar bort uddarna och tappar skaftet; `hornradie` läses av fikapausen och ger skarpa hörn"""
+    a = nd.binary_fill_holes(np.asarray(im)[..., 3] > 128); q = a.copy(); y, x = np.mgrid[:q.shape[0], :q.shape[1]]; q[(y > SKAFTETS_FASTE[1]) & (np.abs(x - SKAFTETS_FASTE[0]) < 0.55 * (y - SKAFTETS_FASTE[1]) + 4) & (np.abs(x - SKAFTETS_FASTE[0]) < 26)] = 0          # utan skaftet, med en liten skåra där det satt
+    m, _ = nd.label(q); q = m == np.bincount(m[m > 0]).argmax(); q = nd.binary_erosion(q, iterations=4)
+    import cv2
+    c = max(cv2.findContours(q.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea); h = cv2.approxPolyDP(c, 9, True)[:, 0]; c = c[:, 0].astype(float)
+    ix = sorted(int(np.argmin(np.hypot(*(c - v).T))) for v in h); bitar = []
+    for i, j in zip(ix, ix[1:] + [ix[0] + len(c)]):          # mjukt mellan hörnen, hörnen orörda
+        b = c[np.arange(i, j + 1) % len(c)]; n = max(2, round(len(b) / 12)); x = np.linspace(0, len(b) - 1, n + 1)
+        g = np.stack([nd.gaussian_filter1d(b[:, k], 7, mode='nearest') for k in (0, 1)], 1); v = np.minimum(1, np.minimum(np.arange(len(b)), len(b) - 1 - np.arange(len(b))) / 14)[:, None]; g = b * (1 - v) + g * v
+        bitar += [[np.interp(u, np.arange(len(b)), g[:, k]) for k in (0, 1)] for u in x[:-1]]
+    p = np.array(bitar)
+    if cv2.contourArea(p.astype(np.float32), oriented=True) > 0: p = p[::-1]
+    fot = SKAFTETS_FASTE; p = np.roll(p, -int(np.argmin(np.hypot(*(p - fot).T))), axis=0); f = lambda v: f'{v:.1f}'
+    return {'d': 'M' + ' L'.join(f'{f(x)} {f(y)}' for x, y in p) + ' Z', 'punkter': len(p), 'start': p[0].round(1).tolist(), 'hornradie': 0.006}
+def skriv_lovet(im): (F / 'form-washington-lonnlov-kontur.json').write_text(json.dumps({**lovkontur(im), 'detaljer': DETALJER['lonnlov']}))
 def bara(namn):
     """provbiten: bara de här lagren (och bakgrunden om den finns) in i media, och deras rader i washington_matt.rs"""
+    if 'lonnlov' in namn: return skriv_lovet(Image.open(M / 'washington-lonnlov-fika.png'))
     for n, h, c, liten in LAGER:
         if n in namn: im = oppna(n); lager(n, im, h, c); liten and lager(f'{n}-liten', im, liten, f'{c}_LITEN')
     if (L / 'washington.jpg').exists(): Image.open(L / 'washington.jpg').resize((2045, 1149), Image.LANCZOS).save(M / 'washington.jpg', quality=93)
@@ -48,6 +67,7 @@ def main():
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
         if n == 'pannkaka': x, y, b_, h_ = [round(v * q) for v, q in zip(X['SMOR'], im.size * 2)]; q = np.asarray(im.crop((x, y, x + b_, y + h_))).copy(); m, _ = nd.label((q[..., 1] > 195) & (q[..., 3] > 200)); m = nd.binary_fill_holes(m == np.bincount(m[m > 0]).argmax()); q[..., 3] = nd.gaussian_filter(m * 255., .8); spara(Image.fromarray(q), None, 'washington-smor.png')          # klicken ligger ovanpå sirapen
         k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
+        if n == 'lonnlov': skriv_lovet(im)
     wh['TVATT_SOVER_WH'] = spara(oppna('tvatt-sover'), 420, 'washington-tvatt-sover.png').size
     # dockorna: delens ruta i riggens px (1024), -liten till slutet
     rutor = {}; P = {}

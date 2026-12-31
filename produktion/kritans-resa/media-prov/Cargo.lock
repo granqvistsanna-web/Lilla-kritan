@@ -1745,18 +1745,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00af7901ba50898c9e545c24d5c580c96a982298134e8037d8978b6594782c07"
 
 [[package]]
-name = "kresa-savann"
-version = "0.1.0"
-dependencies = [
- "fframes",
- "fframes-dylib",
- "fframes_native_player",
- "fframes_skia_renderer",
- "kritan",
- "serde_json",
-]
-
-[[package]]
 name = "kresa-mediaprov"
 version = "0.1.0"
 dependencies = [
@@ -1766,6 +1754,18 @@ dependencies = [
  "fframes_skia_renderer",
  "kresa-savann",
  "kresa-utsidan",
+ "kritan",
+ "serde_json",
+]
+
+[[package]]
+name = "kresa-savann"
+version = "0.1.0"
+dependencies = [
+ "fframes",
+ "fframes-dylib",
+ "fframes_native_player",
+ "fframes_skia_renderer",
  "kritan",
  "serde_json",
 ]

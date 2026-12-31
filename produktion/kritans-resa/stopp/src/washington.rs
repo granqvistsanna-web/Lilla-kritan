@@ -46,7 +46,7 @@ pub const TVATTEN: Stopp = Stopp { djur: "tvatt", rigg: include_str!("../../../.
 pub const HUSET: Stopp = Stopp { djur: "hus", x: 1100., kliv_d: 2.9, kryp: 640., handling: Handling::Washington(Hus), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// gåsen: x är fötterna på gräset till höger om dammen
 pub const GASEN: Stopp = Stopp { djur: "gas", rigg: include_str!("../../../../avsnitt/130-bussen-till-washington/dockor/gas/gas-rigg.json"), hojd: GAS_H, fot: GAS_FOT, nos_x: 60., x: 1170.,
-    kliv: 330., kliv_d: 2.4, handling: Handling::Washington(Gas), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
+    kliv: 290., kliv_d: 2.4, handling: Handling::Washington(Gas), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// repliker: 40, 41, 43, 44, 46, 47 (42 i klippet utifrån, 45 när spegelbilden är tillbaka, se `Spegel`)
 pub const TORNET: Stopp = Stopp { djur: "torn", x: 1100., kliv_d: 3.0, kryp: 560., handling: Handling::Washington(Torn), repliker: [("", R40), ("", R41), ("", R43), ("", R44), ("", R46), ("", R47)], ..GRUND };
 
@@ -94,13 +94,14 @@ pub fn vila(djur: Djur, t: f64) -> Pose {
         _ => Pose::default(),
     }
 }
-/// tvättbjörnen sitter på bakbenen (0–1) med framtassarna framför magen: hela kroppen reser sig kring höften, bakbenen står kvar
+/// tvättbjörnen sitter på bakbenen (0–1) med framtassarna framför magen: hela kroppen reser sig kring höften, bakfötterna står plant kvar
 pub fn sitter(p: &mut Pose, u: f64) {
     let [hel, bak, fram, huvud, svans] = TVATT_SITT; p.hel += hel * u; p.kring = TVATT_HOFT;
     for (d, v) in [("ben-bak", bak - hel), ("ben-bak-bort", bak - hel - 6.), ("ben-fram", fram - hel), ("ben-fram-bort", fram - hel - 8.), ("huvud", huvud - hel), ("svans", svans - hel)] { p.v.push((d, v * u)); }
+    p.glid.push(("ben-bak-bort", [12. * u, 55. * u]));      // det bortre benet följer annars med upp från marken
 }
 /// tassarna i vattnet (0–1): kroppen lutar ner över bäcken och framtassarna känner sig fram, en i taget
-fn kanner(p: &mut Pose, u: f64, t: f64) { p.hel += -13. * u; p.kring = TVATT_HOFT; let k = |f: f64| (TAU * t / 1.5 + f).sin(); for (d, v) in [("ben-bak", 13.), ("ben-bak-bort", 13.), ("ben-fram", 42. + 6. * k(0.)), ("ben-fram-bort", 50. + 6. * k(PI)), ("huvud", -9.), ("svans", 8.)] { p.v.push((d, v * u)); } }
+fn kanner(p: &mut Pose, u: f64, t: f64) { p.hel += -13. * u; p.kring = TVATT_HOFT; let k = |f: f64| (TAU * t / 1.5 + f).sin(); for (d, v) in [("ben-bak", 13.), ("ben-bak-bort", 13.), ("ben-fram", 54. + 6. * k(0.)), ("ben-fram-bort", 50. + 6. * k(PI)), ("huvud", -9.), ("svans", 8.)] { p.v.push((d, v * u)); } }
 /// fyra ben som går, fas 0–1 per cykel
 pub fn gar(p: &mut Pose, fas: f64, a: f64) { for (d, f) in [("ben-fram", 0.), ("ben-bak-bort", 0.05), ("ben-fram-bort", 0.5), ("ben-bak", 0.55)] { p.v.push((d, 19. * a * steg(fas + 0.25 + f))); } }
 
@@ -172,8 +173,6 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
 // ---- stoppens mått ----
 /// trädet med hålet: x från tvättbjörnens plats, botten, höjd
 const HAL: [f64; 3] = [TVATT_KLIV - 30., 786., HALTRAD_H];
-/// så långt sjunker kroppen när den sätter sig, så att bakdelen når marken
-pub const SJUNK: f64 = 22.;
 /// bäckens strand där framtassarna står, och vattenytans linje vid tassarna
 const STRAND: f64 = 804.;
 /// Vita huset: hur fort det glider, botten, höjd
@@ -181,10 +180,14 @@ const VITA: [f64; 3] = [0.45, 690., VITA_H];
 /// träden närmast bussen glider fortare än djuren: hur fort, och x från husets mitt när bussen stannat, botten, höjd
 const NARA_P: f64 = 1.6;
 /// dammen vid gåsen: mitten från gåsens plats, och radierna
-const DAMM: [f64; 4] = [-470., 790., 385., 50.];
+const DAMM: [f64; 4] = [-440., 790., 385., 50.];
 const LINJE: f64 = 794.;
+/// så mycket sträcker gåsen på halsen i gräset, i riggens px (halsens rot är då bakom gräset)
+const HALS_UPP: f64 = 70.;
+/// så djupt ligger den i gräset tills den reser sig och går, i lagrets px: ryggen får inte synas över stråna
+const LIGGER: f64 = 78.;
 /// gåsens och ungarnas platser i vattnet, ungarnas platser i gräset, strandkanten
-const GAS_VX: f64 = -590.; const UNGE_VX: [f64; 3] = [-412., -314., -216.]; const UNGE_GX: [f64; 3] = [190., 285., 380.]; const KANT: f64 = -62.; const LANDAR: f64 = -160.;
+const GAS_VX: f64 = -365.; const UNGE_VX: [f64; 3] = [-262., -181., -100.]; const UNGE_GX: [f64; 3] = [190., 285., 380.]; const KANT: f64 = -28.; const LANDAR: f64 = -126.;
 /// den långa dammen: bortre kanten, spegelbildens längd, vänster och höger ände från tornet, hitre kanten. Bakgrundens gräs måste börja vid HORISONT <= 560 (../klipp-washington.py kollar det)
 pub const LANGA: [f64; 5] = [600., 200., -1160., 3600., 846.];
 /// tornet, träden och häcken står på gräset, så här långt ovanför vattnet: inget får se ut att flyta (Sanna 27/12 om 127)
@@ -220,14 +223,15 @@ impl StoppFilm {
                 // framme vid bäcken står framtassarna på strandkanten, inte i vattnet
                 let still = mjuk((t - tt.kliv[1] + 0.35) / 0.6) * (1. - self.dopp(t)) * (1. - self.upp(t)); p.v.push(("ben-fram", -12. * still)); p.v.push(("ben-fram-bort", -26. * still));
                 kanner(&mut p, self.dopp(t), t); sitter(&mut p, self.upp(t)); let tittar = mjuk((t - tt.k3 + 0.1) / 0.5); p.v.push(("huvud", 5. * tittar - 8. * bump(t, tt.nick, 0.8) - 6. * bump(t, tt.hejda + 0.5, 0.7)));
-                ([x, 742. + (MARKEN - 6. - 742.) * mjuk((u - 0.3) / 0.7) + guppa + SJUNK * self.upp(t)], rs, p)
+                ([x, 706. + (MARKEN - 6. - 706.) * mjuk((u - 0.3) / 0.7) + guppa], rs, p)
             }
             Gas => {
-                let (ned, sim) = self.simmar(t); let duck = 1. - mjuk((t - tt.kliv[0] - 0.3) / 0.55); let x = self.djur_x(t) + GAS_VX * sim + self.bort(t); let land = (gang + fonster(t, tt.k2 + 0.1, tt.k2 + 1.5, 0.3)) * (1. - ned);
+                // gömd i det höga gräset från början. Efter klippet till detaljbilden sträcker den mjukt upp halsen och tittar sig om, sedan går samma gås fram (Sanna 28/12: "improve transition bird neck")
+                let (ned, sim) = self.simmar(t); let upp = mjuk((t - tt.k1 - 0.1) / 1.1); let fram = mjuk((t - tt.kliv[0]) / 0.9); let tittar = fonster(t, tt.k1 + 1.1, tt.kliv[0] + 0.2, 0.5) * (TAU * 0.42 * (t - tt.k1 - 1.1)).sin(); let x = self.djur_x(t) + GAS_VX * sim + self.bort(t); let land = (gang + fonster(t, tt.k2 + 0.1, tt.k2 + 1.5, 0.3)) * (1. - ned);
                 for (d, f) in [("ben", 0.), ("ben-bort", 0.5)] { p.v.push((d, 17. * land * steg((x - self.lag_x) / -GAS_STEG + 0.25 + f))); }
-                p.hel = 2.2 * land * (TAU * (x - self.lag_x) / GAS_STEG).sin(); p.kring = GAS_FOT; p.v.push(("huvud", 24. * duck - 9. * bump(t, tt.pop + 0.15, 0.7) - 7. * bump(t, tt.hejda + 0.35, 0.8) - 5. * bump(t, tt.hejda + 1.3, 0.8))); p.glid.push(("huvud", [0., 230. * duck]));
+                p.hel = 2.2 * land * (TAU * (x - self.lag_x) / GAS_STEG).sin(); p.kring = GAS_FOT; p.v.push(("huvud", 14. * (1. - upp) + 4.5 * tittar - 9. * bump(t, tt.pop + 0.15, 0.7) - 7. * bump(t, tt.hejda + 0.35, 0.8) - 5. * bump(t, tt.hejda + 1.3, 0.8))); p.glid.push(("huvud", [0., 200. * (1. - upp) - (HALS_UPP + LIGGER / rs) * upp * (1. - fram)]));
                 let sjunk = (GAS_FOT[1] - GAS_VATTEN) * rs - (MARKEN - 6. - LINJE); let gupp = 1.8 * (TAU * t / 2.9).sin() * ned;
-                ([x, MARKEN - 6. + sjunk * ned + gupp], rs, p)
+                ([x, MARKEN - 6. + LIGGER * (1. - fram) + sjunk * ned + gupp], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
         }
@@ -252,8 +256,8 @@ impl StoppFilm {
         }
         if t < tt.k1 || t >= tt.k3 || (t >= tt.kliv[1] + 0.3) { return hel; }
         let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4));
-        let del = Prov::i_bild(match djur { Tvatt => [x + self.stopp.kliv + SVANS_DX, 610.], Hus => [x + VITA[0] * self.stopp.kryp, 560.], Gas => [x + self.stopp.kliv, 440.], Torn => [x + TORN_P * self.stopp.kryp, 690.] });
-        ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], 2.1_f64.powf(1. - u))
+        let del = Prov::i_bild(match djur { Tvatt => [x + self.stopp.kliv + SVANS_DX, 610.], Hus => [x + VITA[0] * self.stopp.kryp, 560.], Gas => [x + self.stopp.kliv - 40., 530.], Torn => [x + TORN_P * self.stopp.kryp, 690.] });
+        ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], (if djur == Gas { 2.4_f64 } else { 2.1 }).powf(1. - u))
     }
     /// framtassens spets i riggens px, med delens och kroppens vridning
     fn tass(&self, p: &Pose, d: &str) -> [f64; 2] { let v = [self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])]; let q = [v[0] + TVATT_TASS[0], v[1] + TVATT_TASS[1]]; pa(mul(vrid(p.hel, p.kring), vrid(p.g(d), v)), q[0], q[1]) }
@@ -313,8 +317,8 @@ impl StoppFilm {
                 fframes::svgr!(<g>{i(SKOGTRAD, -760., 716., 600., 0.)}{i(SKOGTRAD, 130., 712., 560., 0.)}{i(LONN_LITEN, 760., 726., 480., 0.)}{i(SKOGTRAD, 1010., 730., 640., 0.)}
                     <path d={back(20.)} fill="#8DB765" /><path d={back(8.)} fill="#C9BE9F" /><path d={back(0.)} fill="url(#wa-damm)" /><clipPath id="wa-back"><path d={back(0.)} /></clipPath><g clip-path="url(#wa-back)">{krus(t * 1.6, s + 26. * t, 716., 900., 1640., 0.75)}</g>
                     {i(STENAR, -240., 712., 40., 0.)}{i(STENAR, -650., 764., 58., 0.)}{ringar(t, x0 + BACK_X - 150., 789., 40., 0.9)}{platt(STEN, BACK_X - 150., 792., 46.)}
-                    {if syns { fframes::svgr!(<g>{skugga(x, q[1] - SJUNK * self.upp(t), 0.3 * self.stopp.hojd, 0.9)}{docka("tvatt", &l, not, x, q[1])}</g>) } else { Svgr::empty() }}<g clip-path="url(#wa-back)">{tassar}</g>{dropp}
-                    {i(HALTRAD, HAL[0], HAL[1], HAL[2], 0.)}{i(GRAS_REMSA, HAL[0] - 10., HAL[1] + 16., 68., 0.)}{ringar(t, x0 + BACK_X - 250., 842., 60., 0.9)}{platt(STEN, BACK_X - 250., 846., 70.)}{i(MASKROS, 170., 846., 54., 0.)}{i(GRAS_HOG, 640., 838., 120., 0.)}</g>)
+                    {if syns { fframes::svgr!(<g>{skugga(x, q[1], 0.3 * self.stopp.hojd, 0.9)}{docka("tvatt", &l, not, x, q[1])}</g>) } else { Svgr::empty() }}<g clip-path="url(#wa-back)">{tassar}</g>{dropp}
+                    {skugga(x0 + HAL[0], HAL[1] - 34., 0.27 * HAL[2], 1.)}{platt(HALTRAD, HAL[0], HAL[1], HAL[2])}{ringar(t, x0 + BACK_X - 250., 842., 60., 0.9)}{platt(STEN, BACK_X - 250., 846., 70.)}{i(MASKROS, 170., 846., 54., 0.)}{i(GRAS_HOG, 640., 838., 120., 0.)}</g>)
             }
             Hus => {
                 let hx = lag(0., VITA[0]); if hx < -900. || hx > 2700. { return Svgr::empty(); }
@@ -327,20 +331,21 @@ impl StoppFilm {
                 fframes::svgr!(<g>{bak(PARKTRAD, -640., 330.)}{bak(PARKTRAD, 650., 350.)}{bak(ALM, -900., 380.)}{bak(ALM, 900., 380.)}
                     <g transform={format!("translate({hx:.1} {y}) scale({k:.4}) translate({:.1} {:.1})", -hx, -y)}>{gul}{hus()}</g>{skugga(hx, y, 0.46 * w, 0.6)}{hack}
                     {bild(RABATT, lag(-330., 0.66), 776., 40., false, ctx)}{bild(RABATT, lag(330., 0.66), 776., 40., true, ctx)}{skugga(fx, fy, 0.5 * fh * FONTAN.1, 0.7)}{bild(FONTAN, fx, fy, fh, false, ctx)}{fontan(t, fx, fy - FONTAN_YTA * fh, str, 0.9)}
-                    {nara(SKOGTRAD, NARA_X[0], 838., 820.)}{nara(PARKTRAD, NARA_X[1], 842., 640.)}{nara(SKOGTRAD, NARA_X[2], 838., 800.)}{nara(PARKTRAD, NARA_X[3], 842., 660.)}{nara(SKOGTRAD, NARA_X[4], 838., 820.)}</g>)
+                    {nara(PARKTRAD, NARA_X[0] - 200., 840., 620.)}{nara(SKOGTRAD, NARA_X[0], 838., 820.)}{nara(PARKTRAD, NARA_X[1], 842., 640.)}{nara(SKOGTRAD, NARA_X[2], 838., 800.)}{nara(PARKTRAD, NARA_X[3], 842., 660.)}{nara(SKOGTRAD, NARA_X[4], 838., 820.)}</g>)
             }
             Gas => {
                 if !(-2600. ..3600.).contains(&x0) { return fframes::svgr!(<g>{vag}</g>); }
                 let [cx, cy, rx, ry] = DAMM; let yta = |ut: f64| ytan([x0 + cx, cy], [rx + 1.6 * ut, ry + 0.7 * ut], 0.9);
-                let (ned, _) = self.simmar(t); let nacke = t < tt.kliv[0] + 0.3; let hals = 330. * mjuk((t - tt.kliv[0] + 0.02) / 0.3);
-                // halsen bakifrån sticker upp ur gräset, vrider sig lite och dyker ner. Sedan kommer gåsen fram ur samma gräs
-                let bakom = if nacke { let v = 3.4 * (TAU * 0.55 * (t - tt.vem)).sin(); fframes::svgr!(<g><clipPath id="wa-tuvan"><rect x="-600" y="-200" width="3000" height="1012" /></clipPath><g clip-path="url(#wa-tuvan)"><g transform={format!("translate({:.1} {:.1}) rotate({v:.2})", x0 + self.stopp.kliv, 770. + hals)}>{bild(NACKE, 0., 0., NACKE_H, false, ctx)}</g></g></g>) } else { Svgr::empty() };
-                let form = |dy: f64| docka("gas", &l, None, x, q[1] + dy);
-                let gas = if nacke || !syns { Svgr::empty() } else if ned > 0.02 { flyter("wa-gas", t, x, LINJE, 0.26 * self.stopp.hojd, 120. * ned, form(0.)) } else { fframes::svgr!(<g>{skugga(x, q[1], 0.24 * self.stopp.hojd, 0.9)}{form(0.)}</g>) };
+                let (ned, _) = self.simmar(t);
+                // tätt gräs framför och bakom gåsen, så att bara halsen syns tills den går fram. Det rasslar när halsen kommer upp och när gåsen går ut
+                let rassel = 2.2 * (TAU * 1.5 * t).sin() * (fonster(t, tt.k1 + 0.05, tt.k1 + 1.1, 0.25) + fonster(t, tt.kliv[0], tt.kliv[0] + 1.6, 0.3));
+                let tuva = |b: Bild, dx: f64, y: f64, h: f64, sp: bool, k: f64| stall(t, b, x0 + self.stopp.kliv + dx, y, h, sp, k * rassel, ctx);
+                let form = |dy: f64| docka("gas", &l, None, x, q[1] + dy); let ligger = t < tt.kliv[0] + 0.9;          // det som är under markens linje när den ligger ritas inte
+                let gas = if !syns { Svgr::empty() } else if ligger { fframes::svgr!(<g><clipPath id="wa-tuvan"><rect x="-600" y="-200" width="3000" height="1010" /></clipPath><g clip-path="url(#wa-tuvan)">{form(0.)}</g></g>) } else if ned > 0.02 { flyter("wa-gas", t, x, LINJE, 0.26 * self.stopp.hojd, 120. * ned, form(0.)) } else { fframes::svgr!(<g>{skugga(x, q[1], 0.24 * self.stopp.hojd, 0.9)}{form(0.)}</g>) };
                 let ungar: Vec<Svgr<'a>> = (0..3).map(|n| self.ungen(n, t, x0, ctx)).collect();
                 fframes::svgr!(<g>{i(ALM, -520., 700., 520., 0.)}{i(LONN_LITEN, 420., 720., 430., 0.)}{i(PARKTRAD, 1050., 716., 420., 0.)}
                     <path d={yta(26.)} fill="#93BD68" /><path d={yta(10.)} fill="#C9BE9F" /><path d={yta(0.)} fill="url(#wa-damm)" /><clipPath id="wa-dammen"><path d={yta(0.)} /></clipPath><g clip-path="url(#wa-dammen)">{krus(t, s, 744., 842., 1640., 0.75)}</g>
-                    {i(GRAS_HOG, cx - rx - 20., 800., 150., 0.)}{bakom}{gas}{i(GRAS_BRED, self.stopp.kliv + 30., 822., GRAS_H, 0.)}{i(GRAS_HOG, self.stopp.kliv + 330., 826., GRAS_H * 0.95, 0.)}{ungar}
+                    {i(GRAS_HOG, cx - rx - 20., 800., 150., 0.)}{tuva(GRAS_BRED, 20., 796., 0.95 * GRAS_H, true, 0.5)}{gas}{tuva(GRAS_BRED, 60., 812., 1.1 * GRAS_H, true, -0.8)}{tuva(GRAS_BRED, -30., 818., 1.02 * GRAS_H, false, 0.7)}{tuva(GRAS_BRED, 30., 824., 1.06 * GRAS_H, false, 1.)}{i(GRAS_HOG, self.stopp.kliv + 330., 826., GRAS_H * 0.95, 0.)}{ungar}
                     {i(GRAS_REMSA, cx - 30., 850., 34., 0.)}{i(MASKROS, -190., 874., 56., 0.)}{i(MASKROS, 660., 852., 60., 0.)}</g>)
             }
             Torn => {

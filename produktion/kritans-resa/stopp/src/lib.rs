@@ -48,11 +48,31 @@ pub mod tokyo_matt;
 pub mod tokyo_rader;
 pub mod tokyo_vag;
 pub mod slut_tokyo;
+pub mod london;
+pub mod london_matt;
+pub mod london_rader;
+pub mod london_vag;
+pub mod slut_london;
+pub mod oslo;
+pub mod oslo_matt;
+pub mod oslo_rader;
+pub mod oslo_vag;
+pub mod slut_oslo;
+pub mod rom;
+pub mod rom_matt;
+pub mod rom_rader;
+pub mod rom_vag;
+pub mod slut_rom;
 pub mod kapstaden;
 pub mod kapstaden_matt;
 pub mod kapstaden_rader;
 pub mod kapstaden_vag;
 pub mod slut_kapstaden;
+pub mod helsingfors;
+pub mod helsingfors_matt;
+pub mod helsingfors_rader;
+pub mod helsingfors_vag;
+pub mod slut_helsingfors;
 pub mod brasilia;
 pub mod brasilia_matt;
 pub mod brasilia_rader;
@@ -133,8 +153,16 @@ pub enum Handling {
     Berlin(berlin::Djur),
     /// 129: karpen, tåget, glasögonfågeln eller träden (src/tokyo.rs)
     Tokyo(tokyo::Djur),
+    /// 134: korpen, den röda bussen, pelikanen eller klocktornet (src/london.rs)
+    London(london::Djur),
+    /// 136: domherren, skeppet, rådjuret eller hoppbacken (src/oslo.rs)
+    Oslo(oslo::Djur),
+    /// 135: svalan, fontänen, hägern eller Colosseum (src/rom.rs)
+    Rom(rom::Djur),
     /// 132: pärlhönan, fyren, klippgrävlingen eller Taffelberget (src/kapstaden.rs)
     Kapstaden(kapstaden::Djur),
+    /// 137: doppingen, kyrkan, uttern eller isbrytaren (src/helsingfors.rs)
+    Helsingfors(helsingfors::Djur),
     /// 131: tukanen, katedralen, bron eller kapybaran (src/brasilia.rs)
     Brasilia(brasilia::Djur),
     /// 130: tvättbjörnen, Vita huset, gåsen eller tornet (src/washington.rs)
@@ -379,7 +407,11 @@ impl StoppFilm {
         let t = if let Handling::Stockholm(d) = stopp.handling { stockholm::tider(d, &stopp) } else if let Handling::Kopenhamn(d) = stopp.handling { kopenhamn::tider(d, &stopp) } else if let Handling::Paris(d) = stopp.handling { paris::tider(d, &stopp) } else if let Handling::NosMotNos = stopp.handling { isbjornen::tider(&stopp.repliker, stopp.kliv_d) } else if let Handling::Djungel(d) = stopp.handling { djungeln::tider(d, &stopp) } else if let Handling::Floden(d) = stopp.handling { floden::tider(d, &stopp) } else if let Handling::Havet(d) = stopp.handling { havet::tider(d, &stopp) } else if let Handling::Hagen(d) = stopp.handling { hagen::tider(d, &stopp) } else if let Handling::Madagaskar(d) = stopp.handling { madagaskar::tider(d, &stopp) } else { Tider::ny(&stopp.repliker, stopp.kliv_d, rull_v, matches!(stopp.handling, Handling::Sprutar), matches!(stopp.handling, Handling::Glider), if let Handling::Dyker = stopp.handling { raven::FAKTA } else { 0. }) };
         let t = if let Handling::Berlin(d) = stopp.handling { berlin::tider(d, &stopp) } else { t };
         let t = if let Handling::Tokyo(d) = stopp.handling { tokyo::tider(d, &stopp) } else { t };
+        let t = if let Handling::London(d) = stopp.handling { london::tider(d, &stopp) } else { t };
+        let t = if let Handling::Oslo(d) = stopp.handling { oslo::tider(d, &stopp) } else { t };
+        let t = if let Handling::Rom(d) = stopp.handling { rom::tider(d, &stopp) } else { t };
         let t = if let Handling::Kapstaden(d) = stopp.handling { kapstaden::tider(d, &stopp) } else { t };
+        let t = if let Handling::Helsingfors(d) = stopp.handling { helsingfors::tider(d, &stopp) } else { t };
         let t = if let Handling::Brasilia(d) = stopp.handling { brasilia::tider(d, &stopp) } else { t };
         let t = if let Handling::Washington(d) = stopp.handling { washington::tider(d, &stopp) } else { t };
         let mut prov = Prov::new();
@@ -395,7 +427,11 @@ impl StoppFilm {
         if let Handling::Kopenhamn(_) = stopp.handling { prov.land = kopenhamn::KOPENHAMN; prov.bg_fas = kopenhamn::BG_FAS; }
         if let Handling::Berlin(_) = stopp.handling { prov.land = berlin::BERLIN; prov.bg_fas = berlin::BG_FAS; }
         if let Handling::Tokyo(_) = stopp.handling { prov.land = tokyo::TOKYO; prov.bg_fas = tokyo::BG_FAS; }
+        if let Handling::London(_) = stopp.handling { prov.land = london::LONDON; prov.bg_fas = london::BG_FAS; }
+        if let Handling::Oslo(_) = stopp.handling { prov.land = oslo::OSLO; prov.bg_fas = oslo::BG_FAS; }
+        if let Handling::Rom(_) = stopp.handling { prov.land = rom::ROM; prov.bg_fas = rom::BG_FAS; }
         if let Handling::Kapstaden(_) = stopp.handling { prov.land = kapstaden::KAPSTADEN; prov.bg_fas = kapstaden::BG_FAS; }
+        if let Handling::Helsingfors(_) = stopp.handling { prov.land = helsingfors::HELSINGFORS; prov.bg_fas = helsingfors::BG_FAS; }
         if let Handling::Brasilia(_) = stopp.handling { prov.land = brasilia::BRASILIA; prov.bg_fas = brasilia::BG_FAS; }
         if let Handling::Washington(_) = stopp.handling { prov.land = washington::WASHINGTON; prov.bg_fas = washington::BG_FAS; }
         let start = match fore {
@@ -502,7 +538,11 @@ impl StoppFilm {
             Handling::Kopenhamn(_) => {}   // src/kopenhamn.rs
             Handling::Berlin(_) => {}   // src/berlin.rs
             Handling::Tokyo(_) => {}   // src/tokyo.rs
+            Handling::London(_) => {}   // src/london.rs
+            Handling::Oslo(_) => {}   // src/oslo.rs
+            Handling::Rom(_) => {}   // src/rom.rs
             Handling::Kapstaden(_) => {}   // src/kapstaden.rs
+            Handling::Helsingfors(_) => {}   // src/helsingfors.rs
             Handling::Brasilia(_) => {}   // src/brasilia.rs
             Handling::Washington(_) => {}   // src/washington.rs
             Handling::Sprutar => {
@@ -669,7 +709,11 @@ impl StoppFilm {
         if let Handling::Kopenhamn(d) = self.stopp.handling { return self.ko_landskap(d, t, s, ctx); }
         if let Handling::Berlin(d) = self.stopp.handling { return self.be_landskap(d, t, s, ctx); }
         if let Handling::Tokyo(d) = self.stopp.handling { return self.to_landskap(d, t, s, ctx); }
+        if let Handling::London(d) = self.stopp.handling { return self.lo_landskap(d, t, s, ctx); }
+        if let Handling::Oslo(d) = self.stopp.handling { return self.os_landskap(d, t, s, ctx); }
+        if let Handling::Rom(d) = self.stopp.handling { return self.ro_landskap(d, t, s, ctx); }
         if let Handling::Kapstaden(d) = self.stopp.handling { return self.ka_landskap(d, t, s, ctx); }
+        if let Handling::Helsingfors(d) = self.stopp.handling { return self.he_landskap(d, t, s, ctx); }
         if let Handling::Brasilia(d) = self.stopp.handling { return self.br_landskap(d, t, s, ctx); }
         if let Handling::Washington(d) = self.stopp.handling { return self.wa_landskap(d, t, s, ctx); }
         let sak = |k: &Sak| { let x = self.lag_x + k.dx - s; self.rita_sak(k, x, ctx) };
@@ -704,7 +748,11 @@ impl StoppFilm {
         if let Handling::Kopenhamn(d) = self.stopp.handling { return self.ko_px(d, t, p); }
         if let Handling::Berlin(d) = self.stopp.handling { return self.be_px(d, t, p); }
         if let Handling::Tokyo(d) = self.stopp.handling { return self.to_px(d, t, p); }
+        if let Handling::London(d) = self.stopp.handling { return self.lo_px(d, t, p); }
+        if let Handling::Oslo(d) = self.stopp.handling { return self.os_px(d, t, p); }
+        if let Handling::Rom(d) = self.stopp.handling { return self.ro_px(d, t, p); }
         if let Handling::Kapstaden(d) = self.stopp.handling { return self.ka_px(d, t, p); }
+        if let Handling::Helsingfors(d) = self.stopp.handling { return self.he_px(d, t, p); }
         if let Handling::Brasilia(d) = self.stopp.handling { return self.br_px(d, t, p); }
         if let Handling::Washington(d) = self.stopp.handling { return self.wa_px(d, t, p); }
         let rs = self.rs();
@@ -748,7 +796,11 @@ impl StoppFilm {
             val
         };
         let (c, z) = if let Handling::Tokyo(d) = self.stopp.handling { self.to_kamera(d, t) } else { (c, z) };
+        let (c, z) = if let Handling::London(d) = self.stopp.handling { self.lo_kamera(d, t) } else { (c, z) };
+        let (c, z) = if let Handling::Oslo(d) = self.stopp.handling { self.os_kamera(d, t) } else { (c, z) };
+        let (c, z) = if let Handling::Rom(d) = self.stopp.handling { self.ro_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Kapstaden(d) = self.stopp.handling { self.ka_kamera(d, t) } else { (c, z) };
+        let (c, z) = if let Handling::Helsingfors(d) = self.stopp.handling { self.he_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Brasilia(d) = self.stopp.handling { self.br_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Washington(d) = self.stopp.handling { self.wa_kamera(d, t) } else { (c, z) };
         let (c, z) = if let Handling::Berlin(d) = self.stopp.handling { self.be_kamera(d, t) } else { (c, z) };
@@ -885,7 +937,11 @@ impl Video for StoppFilm {
     fn audio(&self) -> AudioMap<'_> {
         if let Handling::Berlin(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Tokyo(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::London(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::Oslo(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::Rom(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Kapstaden(_) = self.stopp.handling { return AudioMap::from(vec![]); }
+        if let Handling::Helsingfors(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Brasilia(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Washington(_) = self.stopp.handling { return AudioMap::from(vec![]); }
         if let Handling::Glider | Handling::Blaser | Handling::Dyker | Handling::NosMotNos | Handling::Djungel(_) | Handling::Floden(_) | Handling::Havet(_) | Handling::Hagen(_) | Handling::Madagaskar(_) | Handling::Paris(_) | Handling::Stockholm(_) | Handling::Kopenhamn(_) = self.stopp.handling { return AudioMap::from(vec![]); }

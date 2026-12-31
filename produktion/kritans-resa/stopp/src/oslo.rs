@@ -263,6 +263,12 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     }
 }
 
+/// det gula huset: kafékvinnan (126) i fönstret och våfflorna på brädan framför henne (krav 2, Sanna 28/12). I bildens px (503 × 600)
+fn vaffelhuset<'a>(t: f64, x: f64, y: f64, h: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    if !(-h..1920. + h).contains(&x) { return Svgr::empty(); } let b = 88. * FAT_VAFFLOR.1;
+    let fat = ctx.get_image(FAT_VAFFLOR.0).map(|im| fframes::svgr!(<image href={im.href()} x={222. - b / 2.} y="364" width={b} height="88" preserveAspectRatio="none" />));
+    fframes::svgr!(<g>{liv_sak(t, HUS_GULT, [x, y, h], ctx)}<g transform={format!("translate({:.2} {:.2}) scale({:.5})", x - 0.5 * h * HUS_GULT.1, y - h, h / 600.)}>{crate::kopenhamn::kvinnan("os-hus", t, [173., 237., 343., 432.], [196., 236., 0.162], true, ctx)}<ellipse cx="222" cy="448" rx="56" ry="5" fill="#7A6A58" opacity="0.3" />{Svgr::from(fat)}</g></g>)
+}
 impl StoppFilm {
     /// domherrens tre små hopp: x i lagret, och hur högt den är över grenen
     fn os_hopp(&self, t: f64) -> [f64; 2] { let u = |n: usize| ((t - self.t.kliv[0] - LANDAR[n]) / 0.38 + 1.).clamp(0., 1.); let v: f64 = (0..3).map(|n| mjuk(u(n))).sum(); let upp: f64 = (0..3).map(|n| 4. * u(n) * (1. - u(n))).sum(); [self.lag_x + self.stopp.kliv * (1. - v / 3.), 44. * upp] }
@@ -334,7 +340,7 @@ impl StoppFilm {
     pub(crate) fn os_landskap<'a>(&self, djur: Djur, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (tt, x0) = (&self.t, self.lag_x - s);
         if !(-6500. ..6500.).contains(&x0) { return Svgr::empty(); }
-        let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx)).collect();
+        let vag: Vec<Svgr<'a>> = vagen(djur).iter().map(|v| if v.0.0 == HUS_GULT.0 { vaffelhuset(t, x0 + v.1, v.2, v.3, ctx) } else { liv_sak(t, v.0, [x0 + v.1, v.2, v.3], ctx) }).collect();
         let (q, rs, p) = self.os_lage(djur, t); let x = q[0] - s; let syns = (-900. ..2600.).contains(&x);
         let mut l = self.lage(t); l.gul[1] = 13. / rs; l.gl = 1.;
         let docka = |id: &str, l: &Lage, burr: f64| fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({:.4} {:.4}) translate({} {})", q[1], rs * l.skala, rs * l.skala * (1. + 0.4 * l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.os_docka(l, &p, burr, id, ctx)}</g>);

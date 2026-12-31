@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
+rendering 2484 frames
+stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
+frames 249/2484 (10%) 3.5s
+frames 497/2484 (20%) 6.2s
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 746/2484 (30%) 8.5s
+frames 994/2484 (40%) 10.4s
+frames 1242/2484 (50%) 12.3s
+frames 1491/2484 (60%) 13.9s
+frames 1739/2484 (70%) 16.2s
+frames 1988/2484 (80%) 18.8s
+frames 2236/2484 (90%) 20.7s
+frames 2484/2484 (100%) 22.7s
+wrote film/oslo-fika-oslo-snabb.mp4 in 23.2s
+film/oslo-fika-oslo-snabb.mp4 frames 0..2484 (0.00s..82.80s) 960x540 in 23.2s

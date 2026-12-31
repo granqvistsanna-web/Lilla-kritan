@@ -22,6 +22,8 @@ pub fn stoppen() -> [StoppFilm; 4] {
 const KAM: [[f32; 3]; 3] = [[0.0, 0.55, 3.6], [-0.86, 0.62, 0.62], [0.30, 1.25, 5.2]];
 /// så mycket högre upp ligger hela bilden i klippet vid tornet (px): kameran står högre, så att dammen är djup nog för hela spegelbilden (27/12)
 const LYFT: [f64; 3] = [0., 0., 150.];
+/// bussens plats i klippen utifrån (m): till vänster om fontänen vid Vita huset
+const BUSS_X: [f32; 3] = [-0.85, 0., 0.];
 /// Vita huset utifrån: z, höjd (m). Tornet: x, z, höjd. Den långa dammen: z för bortre och hitre kanten, vänster ände
 const HUS_UTE: (f32, f64) = (-1.2, 1.12);
 const TORN_UTE: (f64, f32, f64) = (0.62, -3.3, 2.15);
@@ -50,7 +52,7 @@ impl Washington {
     fn skriv(&self, fil: &str) {
         let (u, tt, i) = (self.ute.as_ref().unwrap(), &self.f[self.i].t, self.i); let f = u.f as f64; let namn = ["", "hus", "", "torn"][i];
         let rader: Vec<String> = (0..(tt.slut * 30.) as usize + 2).map(|j| { let t = j as f64 / 30.; let Some(n) = utifran(DJUR[i], tt, t).filter(|n| *n != 1) else { return format!("{t:.4} -9000 -9000 10 0") };
-            let k = self.kam(n, t); let q = u.nalle_px(k, 0.); format!("{t:.4} {:.2} {:.2} {:.3} 0", q[0], q[1] - LYFT[n], f / (k.z as f64 - 0.02) * u.nalle_h as f64) }).collect();
+            let k = self.kam(n, t); let q = u.nalle_px(k, BUSS_X[n]); format!("{t:.4} {:.2} {:.2} {:.3} 0", q[0], q[1] - LYFT[n], f / (k.z as f64 - 0.02) * u.nalle_h as f64) }).collect();
         std::fs::write(format!("{fil}-{namn}-lage.txt"), rader.join("\n") + "\n").expect("läget utifrån");
         let (k, b) = (klipp(tt.namn), spegel(tt.namn));
         let par: Vec<(&str, f64)> = if i == 1 { let g = &self.f[2].t; let u = |n: usize| ungtid(g, n); vec![("ut1", k.ut1), ("ut2", k.ut2), ("m15", k.m15), ("in", k.inn), ("fontan", tt.handl), ("unge0", u(0)[0]), ("unge1", u(1)[0]), ("unge2", u(2)[0]), ("plums0", u(0)[1] + HOPP), ("plums1", u(1)[1] + HOPP), ("plums2", u(2)[1] + HOPP)] }
@@ -76,7 +78,7 @@ impl Washington {
                 {vatten("wa-damm")}<path d={d(11.)} fill="#D9D4C6" /><path d={d(4.)} fill="#B5B0A3" /><path d={d(0.)} fill="url(#wa-damm)" /><clipPath id="wa-ute"><path d={d(0.)} /></clipPath>
                 <g clip-path="url(#wa-ute)">{tspeg(x - 2.35, z - 0.5, 0.86)}{tspeg(x + 2.3, z - 0.5, 0.9)}{spegelbild("spu", t, TORN, p[0], a[1], 0.86 * (b[1] - a[1]), ho * TORN.1, 0., 1.2, ctx)}{krus(t, 300., a[1] + 4., b[1], 1920., 0.5)}</g>{s(ALM, -2.05, -0.3, 0.95)}</g>)
         };
-        let buss = if n == 1 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: 0., hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
+        let buss = if n == 1 { Svgr::empty() } else { u.rita_buss(k, t, Bussen { x: BUSS_X[n], hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx) };
         let fro = (t * 6.).floor() as i64 % 97 + 1;
         fframes::svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             {u.defs(t)}
@@ -107,7 +109,7 @@ impl Video for Washington {
 
 /// vägen in utifrån: två gatlyktor och lönnar på gatan; husraden ligger i landskapet (`stad`). Inga djur, inget vitt hus och inget torn
 const UTE: Lager = Lager { bakgrund: "washington.jpg",
-    saker: &[Sak { fil: LYKTA.0, bh: LYKTA.1, x: 330., y: 842., h: 470. }, Sak { fil: LYKTA.0, bh: LYKTA.1, x: 1660., y: 842., h: 470. }, Sak { fil: LONN_LITEN.0, bh: LONN_LITEN.1, x: 1400., y: 840., h: 450. }],
+    saker: &[Sak { fil: LYKTA.0, bh: LYKTA.1, x: 330., y: 808., h: 460. }, Sak { fil: LYKTA.0, bh: LYKTA.1, x: 1660., y: 808., h: 460. }, Sak { fil: LONN_LITEN.0, bh: LONN_LITEN.1, x: 1400., y: 806., h: 440. }],
     tuvor: &[], tuvfarg: ["#8DB765", "#8DB765"] };
 /// så länge väntar åkningen in på rad 01b
 pub const VILA: f64 = 2.2;

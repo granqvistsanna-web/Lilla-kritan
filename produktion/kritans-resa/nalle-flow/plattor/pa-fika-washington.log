@@ -1,0 +1,17 @@
+stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
+rendering 2476 frames
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 248/2476 (10%) 2.8s
+frames 496/2476 (20%) 5.3s
+frames 743/2476 (30%) 7.3s
+frames 991/2476 (40%) 9.1s
+frames 1238/2476 (50%) 11.0s
+frames 1486/2476 (60%) 12.8s
+frames 1734/2476 (70%) 14.6s
+frames 1981/2476 (80%) 16.5s
+frames 2229/2476 (90%) 18.2s
+frames 2476/2476 (100%) 19.9s
+wrote film/washington-fika-washington-snabb.mp4 in 20.4s
+film/washington-fika-washington-snabb.mp4 frames 0..2476 (0.00s..82.53s) 960x540 in 20.4s

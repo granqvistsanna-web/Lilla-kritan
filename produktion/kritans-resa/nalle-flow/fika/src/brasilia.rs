@@ -8,7 +8,7 @@ use std::f64::consts::{PI, TAU};
 /// 24 paus, 25 vill du fika, 39 nu åker vi
 pub const LANGD: [f64; 3] = [R24, R25, R39];
 pub const SAKER: [Sak; 3] = [
-    Sak { bild: "brasilia-ostbrod-fika.png", kontur: include_str!("../data/form-brasilia-ostbrod-kontur.json"), wh: BROD_WH, s: 600. / BROD_WH[0], mitt: [1225., 570.],
+    Sak { bild: "brasilia-ostbrod-fika.png", kontur: include_str!("../data/form-brasilia-ostbrod-kontur.json"), wh: BROD_WH, s: 760. / BROD_WH[0], mitt: [1225., 580.],
         botten: "#3FB6AC", platta: "#66CBC2", plr: [560., 410.], linje: "hsl(24 60% 26%)", rit: 4.4, vanta: [410., -280.], liv: Liv::Ostbrod, fraga: R29, namn: R30, fakta: R31 },
     Sak { bild: "brasilia-mango-fika.png", kontur: include_str!("../data/form-brasilia-mango-kontur.json"), wh: MANGO_WH, s: 640. / MANGO_WH[1], mitt: [1225., 520.],
         botten: "#A78BD9", platta: "#BCA5E6", plr: [550., 420.], linje: "hsl(14 65% 28%)", rit: 4.8, vanta: [420., -220.], liv: Liv::Mango, fraga: R32, namn: R33, fakta: R34 },

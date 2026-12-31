@@ -22,7 +22,7 @@ DETALJER = json.loads((H / 'london-detaljer.json').read_text())          # krita
 LAGER = (('husrad', 760, 'RAD', 0), ('fonster', 520, 'FONSTER', 0), ('moln', 110, 'MOLN', 0), ('trad', 720, 'TRAD', 0), ('trad-ungt', 560, 'TRAD_UNGT', 0), ('rosbuske', 220, 'ROSBUSKE', 0), ('grind', 480, 'GRIND', 0), ('gras', 100, 'GRAS', 0),
          ('stenmur', 420, 'STENMUR', 0), ('flatsten', 118, 'FLATSTEN', 0), ('bar', 104, 'BAR', 0), ('rod-mur', 290, 'ROD_MUR', 0), ('rod-buss', 900, 'ROD_BUSS', 330), ('dorr-v', 620, 'DORR_V', 0), ('dorr-h', 612, 'DORR_H', 0),
          ('damm', 330, 'DAMM', 90), ('vass', 640, 'VASS', 0), ('vass-liten', 300, 'VASS_LITEN', 0), ('bank', 230, 'BANK', 0), ('fisk', 130, 'FISK', 0),
-         ('torn', 1130, 'TORN', 460), ('urtavla', 830, 'URTAVLA', 170), ('narvagg', 1240, 'NARVAGG', 0), ('bro', 260, 'BRO', 0), ('gurkskiva', 300, 'GURKSKIVA', 0), ('ros-utslagen', 700, 'ROS_UTSLAGEN', 0))
+         ('torn', 1130, 'TORN', 460), ('urtavla', 830, 'URTAVLA', 170), ('narvagg', 1170, 'NARVAGG', 0), ('bro', 260, 'BRO', 0), ('gurkskiva', 300, 'GURKSKIVA', 0), ('ros-utslagen', 700, 'ROS_UTSLAGEN', 0))
 def main():
     M.mkdir(exist_ok=True)
     for n, h, c, liten in LAGER:

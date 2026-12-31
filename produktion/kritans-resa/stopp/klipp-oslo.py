@@ -20,8 +20,8 @@ oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
 DETALJER = json.loads((H / 'oslo-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, höjden i px, konstanten, höjden på en liten kopia)
 LAGER = (('gren', 330, 'GREN', 0), ('granris', 300, 'GRANRIS', 0), ('gran-stor', 1250, 'GRAN1', 0), ('gran-2', 560, 'GRAN2', 0), ('gran-3', 330, 'GRAN3', 0), ('skog', 760, 'SKOG', 250),
-         ('hus-rott', 560, 'HUS_ROTT', 0), ('hus-gult', 600, 'HUS_GULT', 0), ('hus-vitt', 330, 'HUS_VITT', 0), ('skrov', 640, 'SKROV', 270), ('segel', 700, 'SEGEL', 330), ('klippa', 260, 'KLIPPA', 0),
-         ('driva-hog', 430, 'DRIVA_HOG', 0), ('driva-lag', 170, 'DRIVA_LAG', 0), ('blad', 230, 'BLAD', 0), ('buske', 210, 'BUSKE', 0), ('staket', 260, 'STAKET', 0), ('backe', 900, 'BACKE', 460), ('fat-vafflor', 200, 'FAT_VAFFLOR', 0),
+         ('hus-rott', 560, 'HUS_ROTT', 0), ('hus-gult-tomt', 600, 'HUS_GULT', 0), ('hus-vitt', 330, 'HUS_VITT', 0), ('skrov', 640, 'SKROV', 270), ('segel', 700, 'SEGEL', 330), ('klippa', 260, 'KLIPPA', 0),
+         ('driva-hog', 430, 'DRIVA_HOG', 0), ('driva-lag', 170, 'DRIVA_LAG', 0), ('blad', 230, 'BLAD', 0), ('buske', 210, 'BUSKE', 0), ('staket', 260, 'STAKET', 0), ('backe', 900, 'BACKE', 460), ('fat-vafflor', 200, 'FAT_VAFFLOR', 0), ('fagelbordet-fika', 340, 'FAGELBORD', 0),          # fågelbordet står vid vägen efter rådjuret
          # staden, skogen och haren på skidor (28/12)
          ('husrad', 640, 'HUSRAD', 150), ('radhuset', 560, 'RADHUSET', 138), ('opera', 300, 'OPERA', 0), ('sparvagn', 230, 'SPARVAGN', 0), ('lykta', 440, 'LYKTA', 0), ('skogsrand', 560, 'SKOGSRAND', 0),
          ('hare-ner', 230, 'HARE_NER', 0), ('hare-flyger', 210, 'HARE_FLYGER', 0), ('hare-star', 330, 'HARE_STAR', 0))
@@ -34,11 +34,14 @@ def main():
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'oslo.jpg').resize(matt, Image.LANCZOS); im.save(M / 'oslo.jpg', quality=93); print('oslo.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Själva bilden sparas så stor som den visas (visas: bredden i bild), eftersom varje bild tar bredd × höjd × 4 byte i programmet
-    for n, hojd, c, visas in (('vafflan', 760, 'VAFFLAN', 740), ('granen', 860, 'GRANEN', 600), ('fagelbordet', 860, 'FAGELBORDET', 640)):
-        im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'oslo-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 340, 'FAGELBORD' if n == 'fagelbordet' else f'{c}_LITEN'); K = F / f'form-oslo-{n}-kontur.json'
+    for n, hojd, c, visas in (('vafflan', 760, 'VAFFLAN', 740), ('trojan', 860, 'TROJAN', 900), ('skidorna', 860, 'SKIDORNA', 860)):
+        im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'oslo-{n}-fika.png'); wh[f'{c}_WH'] = im.size; lager(f'{n}-fika-liten', im, 340, f'{c}_LITEN'); K = F / f'form-oslo-{n}-kontur.json'
         with tempfile.TemporaryDirectory() as t:
-            a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(a[..., 3] > 100) * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
+            a = np.asarray(im).copy(); m = nd.binary_fill_holes(a[..., 3] > 100)
+            if n == 'skidorna': y, x = np.mgrid[-19:20, -19:20]; m = nd.binary_opening(m, x * x + y * y <= 361)          # stavarna är för smala för konturen: de är egna streck i detaljerna
+            a[..., 3] = m * 255; Image.fromarray(a).save(f'{t}/hel.png'); subprocess.run(['python3', R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8'], check=True, stdout=subprocess.DEVNULL)
         if n == 'vafflan': [spara(oppna(f'vafflan-{q}'), round(im.height * litet), f'oslo-vafflan-{q}.png') for q in ('rest', 'hjarta')]
+        if n == 'trojan': [spara(oppna(f'trojan-{q}'), round(im.height * litet), f'oslo-trojan-{q}.png') for q in ('kropp', 'arm-v', 'arm-h')]
         k = json.loads(K.read_text()); k['detaljer'] = DETALJER.get(n, []); K.write_text(json.dumps(k))
     # dockorna: delens ruta i riggens px (1024), -liten till slutet och fikan
     rutor = {}; P = {}

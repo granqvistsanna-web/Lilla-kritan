@@ -12,13 +12,16 @@ T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 for s in roda-bussen klocktornet; do STOPP=$s TIDER=1 KAMERA=$P/kamera $B/kresa-stopp-c frame 0s --scale 0.1 -o $T >>$T/logg 2>&1; done
 for d in korpen:korp roda-bussen:rod-buss pelikanen:pelikan klocktornet:klocktorn; do grep -m1 "^${d#*:}[: ].*vem" $T/logg > $P/london-${d%:*}.txt; done
 cp $P/kamera-torn-ute.txt $P/london-torn-ute.txt
-STOPP=slut-london TIDER=$P $B/kresa-stopp-c timeline >/dev/null 2>&1; PLATS=london TIDER=$P $B/kresa-fika-c timeline >/dev/null 2>&1
+STOPP=slut-london TIDER=$P $B/kresa-stopp-c timeline >/dev/null 2>&1
+case " $D " in *" fika-london "*) PLATS=london TIDER=$P $B/kresa-fika-c timeline >/dev/null 2>&1 || { echo 'FEL: fikans tider, kör PLATS=london kresa-fika-c timeline (FIKA i london_vag.rs?)'; exit 1; };; esac
 rutor() { python3 - $1 <<'P'
 import re,sys,json; n=sys.argv[1]
 s={'vagen-in-london':lambda:16.8,'slut-london':lambda:json.load(open('plattor/slut-london.json'))['slut'],'fika-london':lambda:float(re.search(r'^slut ([\d.]+)',open('plattor/fika-london-tider.txt').read(),re.M)[1])}
 print(round((s[n]() if n in s else float(re.search(r' slut ([\d.]+)',open(f'plattor/london-{n}.txt').read())[1]))*30)+2)
 P
 }
+# introt för sig, alltid i full storlek: bash rendera-london.sh intro
+[ "$D" = intro ] && { PLATS=london $B/kresa-intro render -o film/intro-london.mp4 >$P/pa-intro-london.log 2>&1 && echo "introt klart" || { echo "FEL intro"; tail -5 $P/pa-intro-london.log; exit 1; }; exit; }
 for d in $D; do python3 nalle-tabell.py $d plattor/london-tabell-$d.txt $(rutor $d) lagg-pa-london.py; done
 [ -n "$TIDER_BARA" ] && exit
 for d in $D; do export NALLE_TABELL=$P/london-tabell-$d.txt; unset GLID; [ $d = vagen-in-london ] && export GLID=1      # GLID gömmer nallen efter 9,8 s i alla andra delar

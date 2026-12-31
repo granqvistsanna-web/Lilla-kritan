@@ -63,13 +63,13 @@ const BAKOM_V: f64 = 0.3;
 
 const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000., fot: [0., 0.], nos_x: 0., hojd: 600., x: 0., del: [0., 0.], kliv: 0., kliv_d: 2.4, kryp: 30.,
     saker: &[], hela: &[], nyckel: "", gom_huvud: 0., forst: None, handling: Handling::Helsingfors(Dopping), harmning: Harmning::Gungar, avsked: Avsked::Nick, ljud: [("", 0.); 5], repliker: [("", 0.); 6] };
-/// doppingen: simmar fram ur vassen åt vänster med ungarna på ryggen. `fot` är vattenlinjen på kroppen
+/// doppingen: simmar fram ur vassen åt vänster, och ungarna simmar efter och stannar bredvid (`ungar`). `fot` är vattenlinjen på kroppen
 pub const DOPPINGEN: Stopp = Stopp { djur: "dopping", rigg: include_str!("../../../../avsnitt/137-bussen-till-helsingfors/dockor/dopping/dopping-rigg.json"), hojd: DOPPING_HOJD, fot: DOPPING_FOT, nos_x: 60., x: 930.,
-    kliv: 430., kliv_d: 2.5, repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R10), ("", R11)], ..GRUND };
+    kliv: 560., kliv_d: 2.5, repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R10), ("", R11)], ..GRUND };
 /// kyrkan: x är mitten när bussen har rullat klart
 pub const KYRKAN: Stopp = Stopp { djur: "kyrka", x: 1180., kliv_d: 3.0, kryp: 900., handling: Handling::Helsingfors(Kyrka), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// uttern: x är klippans mitt
-pub const UTTERN: Stopp = Stopp { djur: "utter", rigg: include_str!("../../../../avsnitt/137-bussen-till-helsingfors/dockor/utter/utter-rigg.json"), hojd: UTTER_HOJD, fot: UTTER_FOT, nos_x: 60., x: 1080.,
+pub const UTTERN: Stopp = Stopp { djur: "utter", rigg: include_str!("../../../../avsnitt/137-bussen-till-helsingfors/dockor/utter/utter-rigg.json"), hojd: UTTER_HOJD, fot: UTTER_FOT, nos_x: 60., x: 1230.,
     kliv_d: 2.9, handling: Handling::Helsingfors(Utter), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// x är skorstenens mitt. repliker: 40, 41, 42, 43, 46, 47 (43b, 44 och 45 i klippet utifrån, se `Tutar`)
 pub const BATEN: Stopp = Stopp { djur: "bat", x: 1200., kliv_d: 3.0, kryp: 860., handling: Handling::Helsingfors(Bat), repliker: [("", R40), ("", R41), ("", R42), ("", R43), ("", R46), ("", R47)], ..GRUND };
@@ -81,6 +81,8 @@ pub struct Tutar { pub ut: f64, pub m42: f64, pub m43: f64, pub m43b: f64, pub t
 pub const TUT_D: f64 = 2.3;
 const SVAR_D: f64 = 0.8;
 pub fn tutar(namn: f64) -> Tutar { let ut = namn + R41 + 1.3; let m42 = ut + 0.8; let m43 = m42 + R42 + 0.8; let m43b = m43 + R43 + 0.6; let tut = m43b + R43B + 1.5; let m44 = tut + TUT_D + 0.3; let svar = m44 + R44 + 0.8; let m45 = svar + SVAR_D + 0.5; Tutar { ut, m42, m43, m43b, tut, m44, svar, m45, inn: m45 + R45 + 1.6 } }
+/// kameran utanför åker så här långt i sidled (fönstrets px), så att hela fartyget kommer fram bakom husen, och tillbaka före klippet in
+pub(crate) fn ute_glid(m: &Tutar, t: f64) -> f64 { 560. * mjuk((t - m.ut - 0.25) / 2.8) * (1. - mjuk((t - m.inn + 2.5) / 2.3)) }
 /// klippen utifrån: kyrkan på sin trappa, och hela fartyget. false = inne i bussen
 pub(crate) fn utifran(djur: Djur, tt: &Tider, t: f64) -> bool { let t = t + 1e-3; match djur { Kyrka => t >= tt.k2 && t < tt.k3, Bat => { let m = tutar(tt.namn); t >= m.ut && t < m.inn } _ => false } }
 
@@ -110,8 +112,7 @@ pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
 pub fn vila(djur: Djur, t: f64) -> Pose {
     let s = |p: f64, f: f64| (TAU * (t / p + f)).sin();
     match djur {
-        // ungarna sitter på ryggen och gungar med kroppen, var och en i sin takt
-        Dopping => Pose { v: vec![("huvud", 1.8 * s(3.4, 0.)), ("tofs", 2.5 * s(2.7, 0.3)), ("unge-1", 2.2 * s(2.9, 0.15)), ("unge-2", 2.2 * s(3.3, 0.6))], glid: vec![("unge-1", [0., 3. * s(2.9, 0.4)]), ("unge-2", [0., 3. * s(3.3, 0.)])], hel: 0.9 * s(3.8, 0.2), kring: DOPPING_FOT },
+        Dopping => Pose { v: vec![("huvud", 1.8 * s(3.4, 0.)), ("tofs", 2.5 * s(2.7, 0.3))], glid: vec![], hel: 0.9 * s(3.8, 0.2), kring: DOPPING_FOT },
         Utter => Pose { v: vec![("huvud", 1.6 * s(3.5, 0.)), ("svans", 2.2 * s(2.8, 0.2))], kring: UTTER_FOT, ..Default::default() },
         _ => Pose::default(),
     }
@@ -125,16 +126,18 @@ pub fn paddlar(p: &mut Pose, t: f64, u: f64) { for (d, f) in [("ben-fram", 0.), 
 
 // ---- 3: klippan ----
 /// klippan: höjden, och hur djupt under vattenlinjen dess underkant ligger
-const KLIPPA_H: f64 = 205.;
+const KLIPPA_H: f64 = 160.;
 const KLIPPA_D: f64 = 16.;
 /// hur djupt fötterna är när uttern simmar: bara ryggen och huvudet syns
 const DJUP: f64 = 82.;
 /// utterns väg från klippans mitt: börjar i vattnet till höger, stannar uppe, slutar i vattnet till vänster
-const SIM: [f64; 3] = [585., 30., -490.];
+const SIM: [f64; 3] = [435., 75., -415.];          // 75: alla fyra tassarna står på klippans platta del
+/// tassarna står så här långt in på klippans ovansida
+const TASS_IN: f64 = 9.;
 /// klippans ovansida vid x (från mitten), i fönstrets px. Utanför klippan: långt ner
 pub fn klippan_y(x: f64, k: f64) -> f64 {
     let (w, h) = (k * KLIPPA_H * KLIPPA.1, k * KLIPPA_H); let u = (x / w + 0.5) * (PROFIL.len() - 1) as f64; let n = PROFIL.len() - 1; let bot = VATTEN + KLIPPA_D * k;
-    if u <= 0. { return bot - h * (1. - PROFIL[0]) + 1.3 * -u * w / n as f64; } if u >= n as f64 { return bot - h * (1. - PROFIL[n]) + 1.3 * (u - n as f64) * w / n as f64; }
+    if u <= 0. { return bot - h * (1. - PROFIL[0]) + 2.6 * -u * w / n as f64; } if u >= n as f64 { return bot - h * (1. - PROFIL[n]) + 1.3 * (u - n as f64) * w / n as f64; }
     let i = u.floor() as usize; bot - h * (1. - (PROFIL[i] + (PROFIL[(i + 1).min(n)] - PROFIL[i]) * (u - i as f64)))
 }
 /// så högt når fötterna vid x: klippan där den är, annars simdjupet. Medelvärdet över kroppens fotlängd, så att uttern inte hackar
@@ -142,11 +145,11 @@ fn fotens_y(x: f64) -> f64 { (0..9).map(|i| klippan_y(x + 15. * (i as f64 - 4.),
 
 // ---- 4: fartyget ----
 /// fartygets höjd i fönstret (med skorstenen), och underkanten bakom kajen
-const BAT_H: f64 = 690.;
+const BAT_H: f64 = 605.;
 const BAT_Y: f64 = 792.;
 /// husraderna framför kyrkan och fartyget: högra kanten när bussen har krupit klart, höjden, och där husen börjar igen
 const HUS_R: f64 = -400.;
-const HUS_H: f64 = 440.;
+const HUS_H: f64 = 480.;
 const HUS_IGEN: f64 = 560.;
 /// kyrkan: höjden på kyrkan och trappan, trappans fot
 const KYRKA_H: f64 = 500.;
@@ -159,14 +162,20 @@ pub fn rokpuff<'a>(u: f64, x: f64, y: f64, k: f64) -> Svgr<'a> {
     fframes::svgr!(<g>{v}</g>)
 }
 
+/// röken medan fartyget ligger där: en ny lugn puff var fjärde sekund, hela tiden (Sanna 28/12: "animate puffs from boat")
+pub fn roken<'a>(t: f64, x: f64, y: f64, k: f64) -> Svgr<'a> { let u = t.rem_euclid(4.2); fframes::svgr!(<g>{rokpuff(u, x, y, k)}{rokpuff(u + 4.2, x, y, k)}</g>) }
+/// raden med hus: så långt går takfoten på ett hus in över nästa, så att väggarna möts (Sanna 28/12: "polish skarv between house")
+const FOG: f64 = 26.;
+
 /// det som glider förbi före och efter stoppet: x från djurets slutplats, botten, höjd
 type Vagsak = (Bild, f64, f64, f64);
 pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        // huset med pirogerna i fönstret och björkarna syns första gången vid vägen in
-        Dopping => &[(HUSRAD, -3560., 790., 330.), (LITET_HUS, -2130., 794., 400.), (BJORK, -2600., 792., 560.), (BJORKPAR, -1620., 792., 520.), (TUVA, -1330., 808., 80.), (BJORK2, -1010., 792., 540.)],
+        // staden längs kajen, med huset med pirogerna i fönstret: hus på två djup, och björkar framför skarvarna. Samma saker ses utifrån på vägen in (`helsingfors_vag::ute_saker`)
+        Dopping => &[(HUSRAD_LANGT, -3520., 772., 440.), (HUSRAD_LANGT, -2540., 772., 440.), (HUSRAD_LANGT, -1560., 772., 440.), (HUSRAD, -3664., 790., 400.), (HUSRAD, -2766., 790., 400.), (LITET_HUS, -2010., 792., 330.), (HUSRAD, -1250., 790., 400.),
+            (BJORK, -2330., 798., 500.), (BJORK2, -1690., 798., 470.), (TUVA, -1330., 808., 80.), (BJORKPAR, 1270., 792., 500.)],
         Kyrka => &[],
-        Utter => &[(BJORK, -1500., 792., 580.), (KULLE, -1220., 806., 170.), (BJORK2, 2010., 792., 550.), (TUVA, 2300., 806., 76.)],
+        Utter => &[(BJORK, -1500., 792., 580.), (KULLE, -1220., 806., 170.), (BJORK2, 1800., 792., 550.)],
         Bat => &[],
     }
 }
@@ -179,9 +188,8 @@ impl StoppFilm {
             Dopping => {
                 let v = mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])); let ga = fonster(t, tt.kliv[0], tt.kliv[1], 0.4);
                 p.v.push(("huvud", 4. * ga * (TAU * t / 1.1).sin()));
-                // tofsen vickar till i detaljbilden, reser sig på hej då, och ena ungen sträcker på halsen
+                // tofsen vickar till i detaljbilden och reser sig på hej då
                 p.v.push(("tofs", 9. * bump(t, tt.k1 + 0.7, 0.5) - 6. * bump(t, tt.k1 + 1.2, 0.4))); reser_tofsen(&mut p, fonster(t, tt.nick, tt.nick + 1.7, 0.3)); p.v.push(("huvud", 5. * (TAU * 1.7 * (t - tt.nick)).sin() * fonster(t, tt.nick + 0.3, tt.nick + 1.5, 0.25)));
-                let str = fonster(t, tt.handl + 0.9, tt.handl + 2.1, 0.35).max(fonster(t, tt.k2 + 1.1, tt.k2 + 2.4, 0.35)); p.glid.push(("unge-1", [0., -UNGE_UPP * str])); p.v.push(("unge-1", -5. * str));
                 ([self.lag_x + self.stopp.kliv * (1. - v), VATTEN + 3.5 * (TAU * t / 3.1).sin()], rs, p)
             }
             Utter => {
@@ -195,7 +203,7 @@ impl StoppFilm {
                 let lut = ((fotens_y(x + 70.) - fotens_y(x - 70.)) / 140.).atan().to_degrees(); p.hel += lut * (0.75 + 0.25 * mage) * (1. - 0.8 * vat);
                 // dyker under ett ögonblick efter kanan, och kommer upp igen. I vattnet före stoppet är bara ryggen uppe tills klivet
                 let dyk = 62. * bump(t, kana0 + KANA_D - 0.12, 1.5); let rygg = 1. - mjuk((t - tt.kliv[0] + 0.1) / 0.7); p.v.push(("huvud", RYGG[0] * rygg)); p.glid.push(("huvud", [0., RYGG[1] * rygg])); p.v.push(("huvud", -7. * bump(t, tt.nick + 0.1, 1.1)));
-                ([self.lag_x + x, y + dyk + 4. * vat * (TAU * t / 1.8).sin()], rs, p)
+                ([self.lag_x + x, y + TASS_IN * (1. - vat) + dyk + 4. * vat * (TAU * t / 1.8).sin()], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
         }
@@ -210,20 +218,20 @@ impl StoppFilm {
         let t = t + 1e-3;   // som pa_kamera: rutans tid avrundas nedåt
         let tt = &self.t; let hel = ([960., 540.], 1.); let x = self.stopp.x;
         // raka klipp: halvbilden på det Malin berättar om, från strax före handlingen till k2
-        if djur != Bat && t >= tt.handl - 0.25 && t < tt.k2 { return match djur { Dopping => (Prov::i_bild([x + 40., VATTEN - 105.]), 2.3), Kyrka => (Prov::i_bild([x + STJARNKUPOL[0] * KYRKA_H * KYRKA.1, TRAPPA_Y - TRAPPA_H - (1. - STJARNKUPOL[1]) * KYRKA_H]), 4.2), _ => (Prov::i_bild([x + SIM[1] + 20., klippan_y(SIM[1], 1.) - 85.]), 2.2) }; }
+        if djur != Bat && t >= tt.handl - 0.25 && t < tt.k2 { return match djur { Dopping => (Prov::i_bild([x + 65., VATTEN - 105.]), 2.15), Kyrka => (Prov::i_bild([x + STJARNKUPOL[0] * KYRKA_H * KYRKA.1, TRAPPA_Y - TRAPPA_H - (1. - STJARNKUPOL[1]) * KYRKA_H]), 4.2), _ => (Prov::i_bild([x + SIM[1] + 40., klippan_y(SIM[1], 1.) - 85.]), 2.2) }; }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
             let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Dopping => [x + self.stopp.kliv - 70., 540.], Kyrka => [x + BAKOM_V * self.stopp.kryp, TRAPPA_Y - TRAPPA_H - 0.86 * KYRKA_H], Utter => [x + SIM[0], VATTEN - 40.], Bat => [x + BAKOM_V * self.stopp.kryp, BAT_Y - 0.88 * BAT_H] });
             return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], if djur == Utter { 2.6_f64 } else { 2.2 }.powf(1. - u));
         }
-        if djur == Dopping { (self.he_px(djur, tt.k2, UNGAR_MITT), 4.2) } else { hel }
+        if djur == Dopping { (Prov::i_bild([x + 172., VATTEN - 42.]), 3.9) } else { hel }
     }
-    /// dockan i riggens px, som sth_docka (127): ytterkanten längst bak, delarna utan vit kant, den mjuka skuggan där en del ligger på en annan, och ansiktet i kod. Ungarnas ögon sitter på ungarna
+    /// dockan i riggens px, som sth_docka (127): ytterkanten längst bak, delarna utan vit kant, den mjuka skuggan där en del ligger på en annan, och ansiktet i kod. Ungarna är egna: `ungar`
     fn he_docka<'a>(&self, l: &Lage, p: &Pose, id: &str, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let vr = |d: &str| { let g = p.dx(d); format!("translate({:.2} {:.2}) rotate({:.2} {} {})", g[0], g[1], p.g(d), self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])) };
         let tr = |d: &str| format!("{} {}", self.rigg["kopplad"][d].as_str().map(|k| vr(k)).unwrap_or_default(), vr(d));
         let namn = self.stopp.djur; let rigg = namn.trim_end_matches("liten");
-        let lager: Vec<(&str, String)> = self.rigg["lager"].as_array().unwrap().iter().filter_map(|d| d.as_str()).map(|d| (d, tr(d))).collect();
+        let lager: Vec<(&str, String)> = self.rigg["lager"].as_array().unwrap().iter().filter_map(|d| d.as_str()).filter(|d| !d.starts_with("unge")).map(|d| (d, tr(d))).collect();
         let en = |d: &str, tr: &str, filter: &str| -> Svgr<'a> { ctx.get_image(&format!("helsingfors-{namn}-{d}.png")).map(|im| { let r = |i: usize| RUTOR.with(|r| r[rigg][d][i].as_f64().unwrap());
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x={r(0)} y={r(1)} width={r(2)} height={r(3)} preserveAspectRatio="none" filter={filter.to_string()} />) }).into() };
         let alla = |n: usize| lager[..n].iter().map(|(d, tr)| en(d, tr, "")).collect::<Vec<Svgr<'a>>>();
@@ -237,6 +245,21 @@ impl StoppFilm {
         }
         fframes::svgr!(<g transform={format!("rotate({:.2} {} {})", p.hel, p.kring[0], p.kring[1])}>{ut}</g>)
     }
+    /// doppingens två ungar, som simmar bredvid mamman (Sanna 28/12: "have kids swim next to mama"). (x, y) är mammans vattenlinje, rs hennes skala.
+    /// sen: hur långt efter varje unge är (px), str: den ena sträcker på halsen (0–1)
+    #[allow(clippy::too_many_arguments)]
+    pub fn ungar<'a>(&self, t: f64, x: f64, y: f64, rs: f64, sen: [f64; 2], str: f64, bl: f64, gul: [f64; 2], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+        let namn = self.stopp.djur; let rigg = namn.trim_end_matches("liten"); let r = |d: &str, i: usize| RUTOR.with(|r| r[rigg][d][i].as_f64().unwrap());
+        // (namn, åt sidan, närmare oss, storlek) i riggens px: en vid stjärten och en närmare, framför
+        let v: Vec<Svgr<'a>> = [("unge-2", 560., 20., 1.2), ("unge-1", 225., 66., 1.35)].iter().enumerate().map(|(i, &(d, dx, dy, k))| {
+            let s = rs * k; let f = i as f64; let (ux, uy) = (x + sen[i] + dx * rs, y + dy * rs + 2.4 * rs * 2.2 * (TAU * (t / (2.6 + 0.5 * f) + 0.3 * f)).sin()); let vl = r(d, 1) + 0.80 * r(d, 3); let cx = r(d, 0) + 0.5 * r(d, 2); let st = if i == 1 { str } else { 0. };
+            let tr = format!("translate({ux:.2} {:.2}) scale({s:.4}) rotate({:.2}) translate({:.1} {:.1})", uy - 0.5 * UNGE_UPP * s * st, 1.8 * (TAU * (t / (2.9 + 0.4 * f) + 0.2)).sin() - 5. * st, -cx, -vl);
+            let en = |d: &str| -> Svgr<'a> { ctx.get_image(&format!("helsingfors-{namn}-{d}.png")).map(|im| fframes::svgr!(<image href={im.href()} x={r(d, 0)} y={r(d, 1)} width={r(d, 2)} height={r(d, 3)} preserveAspectRatio="none" />)).into() };
+            let o = &self.rigg["ungars_oga"][d]; let o = |i: usize| o[i].as_f64().unwrap(); let (ox, oy, or) = (o(0), o(1), o(2)); let b = bl.max(0.08); let id = format!("hel-{namn}-{d}"); let kant = format!("kant-{d}");
+            let kontur = if gul[0] > 0. { gulkrita::kontur(&id, vec![fframes::svgr!(<g transform={tr.clone()}>{en(&kant)}</g>)], gul[0], gul[1], [ux, uy - 90. * s], [ux - 300. * s, uy - 330. * s, 600. * s, 420. * s]) } else { Svgr::empty() };
+            fframes::svgr!(<g>{ringar(t + 0.7 * f, ux, uy + 2., 0.44 * r(d, 2) * s, 0.9)}<clipPath id={format!("{id}-yta")}><path d={format!("M-1200 -1200H3200V{:.1}H-1200Z", y + dy * rs + 1.5)} /></clipPath><g clip-path={format!("url(#{id}-yta)")}>{kontur}<g transform={tr}>{en(&kant)}{en(d)}<ellipse cx={ox} cy={oy} rx={or} ry={1.1 * or * b} fill="#2B2523" /><circle cx={ox - 0.33 * or} cy={oy - 0.38 * or} r={0.31 * or * b} fill="#FFFFFF" opacity="0.9" /></g></g></g>) }).collect();
+        fframes::svgr!(<g>{v}</g>)
+    }
     /// djuret för sig, i slutet (`Stopp::djur` = "<djur>liten"). Riggens px
     pub fn he_fri<'a>(&self, bl: f64, gul: [f64; 2], p: &Pose, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { self.he_docka(&Lage { bl, lock: 1. - bl, gl: 1., gul, ..Default::default() }, p, &format!("fri-{}", self.stopp.djur), ctx) }
 
@@ -249,13 +272,17 @@ impl StoppFilm {
         let docka = |id: &str, l: &Lage| { let k = rs * l.skala; fframes::svgr!(<g transform={format!("translate({x:.1} {:.1}) scale({k:.4} {:.4}) translate({} {})", q[1], k * (1. + 0.4 * l.andas), -self.stopp.fot[0], -self.stopp.fot[1])}>{self.he_docka(l, &p, id, ctx)}</g>) };
         let i = |b: Bild, dx: f64, y: f64, h: f64| stall(t, b, x0 + dx, y, h, false, 0., ctx); let iv = |b: Bild, dx: f64, y: f64, h: f64| stall(t, b, x0 + dx, y, h, true, 0., ctx);
         // en rad hus med högra eller vänstra kanten på r (från stoppets mitt)
-        let radw = HUS_H * HUSRAD.1; let hus = |mitt: f64, vand: bool| fframes::svgr!(<g>{skugga(x0 + mitt, 796., 0.5 * radw, 0.5)}{bild(HUSRAD, x0 + mitt, 798., HUS_H, vand, ctx)}</g>);
-        let husen = || fframes::svgr!(<g>{hus(HUS_R - 2.5 * radw + 12., false)}{hus(HUS_R - 1.5 * radw + 6., true)}{hus(HUS_R - 0.5 * radw, false)}{hus(HUS_IGEN + 0.5 * radw, false)}{hus(HUS_IGEN + 1.5 * radw - 6., true)}</g>);
+        let radw = HUS_H * HUSRAD.1; let hus = |mitt: f64| fframes::svgr!(<g>{skugga(x0 + mitt, 796., 0.5 * radw, 0.5)}{bild(HUSRAD, x0 + mitt, 798., HUS_H, false, ctx)}</g>);
+        let vanster = |n: f64| hus(HUS_R - (n + 0.5) * radw + n * FOG); let hoger = |n: f64| hus(HUS_IGEN + (n + 0.5) * radw - n * FOG);
+        let husen = || fframes::svgr!(<g>{vanster(2.)}{vanster(1.)}{vanster(0.)}{hoger(0.)}{hoger(1.)}</g>);
         let scen = match djur {
             Dopping => {
                 // vassen på två djup: doppingen simmar mellan dem, och bara tofsen syns över de främre
-                let k = self.stopp.kliv; let gom = fframes::svgr!(<g>{i(VASS, k - 150., 812., VASS_H)}{iv(VASS2, k + 30., 818., 0.86 * VASS_H)}{iv(VASS, k + 200., 814., 0.98 * VASS_H)}</g>);
-                let fagel = if syns { fframes::svgr!(<g><clipPath id="hel-yta1"><path d={format!("M-900 -900H2700V{:.1}H-900Z", VATTEN + 2.)} /></clipPath>{ringar(t, x, VATTEN + 3., 0.40 * self.stopp.hojd, 1.)}<g clip-path="url(#hel-yta1)">{docka("dopping", &l)}</g></g>) } else { Svgr::empty() };
+                let k = self.stopp.kliv; let gom = fframes::svgr!(<g>{iv(VASS, k - 60., 808., 1.02 * VASS_H)}{i(VASS2, k - 100., 810., 0.84 * VASS_H)}{i(VASS, k - 150., 812., VASS_H)}{iv(VASS2, k + 30., 818., 0.86 * VASS_H)}{iv(VASS, k + 200., 814., 0.98 * VASS_H)}</g>);
+                // ungarna simmar ur vassen strax efter mamman. Den ena sträcker på halsen när Malin berättar om dem
+                let v = |a: f64| 1. - mjuk((t - tt.kliv[0] - a) / (tt.kliv[1] - tt.kliv[0] + 0.3)); let sen = [0.3, 0.55].map(|a| k * v(a) - k * (1. - mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0]))));
+                let str = fonster(t, tt.handl + 0.9, tt.handl + 2.1, 0.35).max(fonster(t, tt.k2 + 1.1, tt.k2 + 2.4, 0.35));
+                let fagel = if syns { fframes::svgr!(<g><clipPath id="hel-yta1"><path d={format!("M-900 -900H2700V{:.1}H-900Z", VATTEN + 2.)} /></clipPath>{ringar(t, x, VATTEN + 3., 0.40 * self.stopp.hojd, 1.)}<g clip-path="url(#hel-yta1)">{docka("dopping", &l)}</g>{self.ungar(t, x, VATTEN, rs, sen, str, l.bl, l.gul, ctx)}</g>) } else { Svgr::empty() };
                 fframes::svgr!(<g>{i(KULLE, VIK[0][0] + 20., 786., 150.)}{i(VASS2, k + 330., 772., 0.8 * VASS_H)}{i(VASS, k - 10., 768., 0.72 * VASS_H)}{i(KLIPPLAG, VIK[0][1] - 60., 790., 120.)}{fagel}{gom}{i(STENAR, -330., 838., 64.)}{i(KLIPPLAG, 940., 836., 120.)}</g>)
             }
             Kyrka => {
@@ -264,25 +291,29 @@ impl StoppFilm {
                 let form = || kyrkan(kx, TRAPPA_Y, 1., false, ctx); let ky = TRAPPA_Y - TRAPPA_H; let hh = KYRKA_H + TRAPPA_H;
                 let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur("kyrka", vec![form()], g, 14., [kx, TRAPPA_Y - hh / 2.], [kx - 420., TRAPPA_Y - hh - 50., 840., hh + 100.]) } else { Svgr::empty() };
                 // staden bakom, i dis: kyrkan står bland hus och aldrig framför vattnet
-                let bh = 215.; let bw = bh * HUSRAD_LANGT.1; let stad: Vec<Svgr<'a>> = (-3..3).map(|n| bild(HUSRAD_LANGT, kx + (n as f64 + 0.5) * (bw - 4.), MARK_Y + 14., bh, n % 2 == 0, ctx)).collect();
-                let stjarnor: Vec<Svgr<'a>> = STJARNOR.iter().enumerate().map(|(n, q)| glimt(kx + q[0] * KYRKA_H * KYRKA.1, ky - (1. - q[1]) * KYRKA_H, 21., t - tt.handl - 0.25 - 0.75 * n as f64)).collect();
-                fframes::svgr!(<g><g filter="url(#pdis)">{stad}</g>{marken(kx - 3. * bw, kx + 3. * bw, MARK_Y + 12., 923. - MARK_Y - 12., 0., ctx)}{skugga(kx, TRAPPA_Y - 1., 0.5 * TRAPPA_H * TRAPPA.1, 0.8)}<g transform={format!("translate({kx:.1} {TRAPPA_Y}) scale({pop:.4}) translate({:.1} {})", -kx, -TRAPPA_Y)}>{gul}{form()}</g>{stjarnor}{husen()}{i(TUVA, 470., 812., 66.)}</g>)
+                let bh = 215.; let bw = bh * HUSRAD_LANGT.1; let stad: Vec<Svgr<'a>> = (-3..3).map(|n| bild(HUSRAD_LANGT, kx + (n as f64 + 0.5) * (bw - 16.), MARK_Y + 14., bh, n % 2 == 0, ctx)).collect();
+                let stjarnor: Vec<Svgr<'a>> = STJARNOR.iter().enumerate().map(|(n, q)| glimt(kx + q[0] * KYRKA_H * KYRKA.1, ky - (1. - q[1]) * KYRKA_H, 21., t - tt.handl - 0.25 - 0.75 * n as f64)).chain([glimt(kx, ky - 0.98 * KYRKA_H, 26., t - tt.vem - 1.2)]).collect();   // kulan glimmar medan bara kupolen syns
+                fframes::svgr!(<g><g filter="url(#pdis)">{stad}</g>{marken(kx - 3. * bw, kx + 3. * bw, MARK_Y + 12., 923. - MARK_Y - 12., 0., ctx)}{skugga(kx, TRAPPA_Y - 1., 0.5 * TRAPPA_H * TRAPPA.1, 0.5)}<g transform={format!("translate({kx:.1} {TRAPPA_Y}) scale({pop:.4}) translate({:.1} {})", -kx, -TRAPPA_Y)}>{gul}{form()}</g>{stjarnor}{vanster(1.)}{vanster(0.)}{hoger(0.)}{i(TUVA, 470., 812., 66.)}</g>)
             }
             Utter => {
                 // vattnet döljer det som är under ytan; på klippan syns hela uttern
                 let kana0 = tt.k2 + KANA_0; let vat = ((q[1] - VATTEN) / DJUP).clamp(0., 1.); let ring = if vat > 0.05 && syns { ringar(t, x, VATTEN + 5., 150., vat) } else { Svgr::empty() };
                 let djuret = if syns && t > tt.broms[0] - 3. { fframes::svgr!(<g><clipPath id="hel-yta3"><path d={format!("M-900 -900H2700V{:.1}H-900Z", VATTEN + 5.)} /></clipPath><g clip-path="url(#hel-yta3)">{docka("uttern", &l)}</g></g>) } else { Svgr::empty() };
                 let sk = (1. - vat) * mjuk((t - tt.kliv[0]) / 0.5); let vinkel = ((fotens_y(x - x0 + 70.) - fotens_y(x - x0 - 70.)) / 140.).atan().to_degrees();
-                let skug = fframes::svgr!(<g transform={format!("rotate({vinkel:.1} {x:.1} {:.1})", q[1])}><ellipse cx={x} cy={q[1] + 4.} rx="150" ry="11" fill="url(#gatskugga)" opacity={sk} /></g>);
+                let skug = fframes::svgr!(<g transform={format!("rotate({vinkel:.1} {x:.1} {:.1})", q[1])}><ellipse cx={x + 45.} cy={q[1] + 4.} rx="110" ry="9" fill="url(#gatskugga)" opacity={sk * (1. - vinkel.abs() / 16.).clamp(0., 1.)} /></g>);
                 let kw = KLIPPA_H * KLIPPA.1; let klippa = fframes::svgr!(<g><ellipse cx={x0} cy={VATTEN + 8.} rx={0.53 * kw} ry="20" fill="#2F6E8C" opacity="0.25" />{bild(KLIPPA, x0, VATTEN + KLIPPA_D, KLIPPA_H, false, ctx)}<ellipse cx={x0} cy={VATTEN + 18.} rx={0.5 * kw} ry="8" fill="none" stroke="#E8F7FB" stroke-width="5" opacity="0.5" /></g>);
-                fframes::svgr!(<g>{i(KLIPPLAG, 560., 764., 104.)}{i(BJORKPAR, 590., 700., 430.)}{i(BRYGGA, 1240., 800., 170.)}{i(BJORK2, -770., 792., 540.)}{klippa}{skug}{djuret}{ring}{stank(t - tt.handl, x, q[1] - 0.62 * self.stopp.hojd)}{plask(t - kana0 - 0.86 * KANA_D, x - 110., VATTEN)}{i(STENAR, 330., 846., 66.)}</g>)
+                fframes::svgr!(<g>{i(KLIPPLAG, 560., 764., 104.)}{i(BJORKPAR, 590., 700., 430.)}{i(BJORK2, -1020., 792., 540.)}{klippa}{skug}{djuret}{ring}{stank(t - tt.handl, x + 40., q[1] - 0.33 * self.stopp.hojd)}{plask(t - kana0 - 0.86 * KANA_D, x - 110., VATTEN)}{i(STENAR, 330., 846., 66.)}</g>)
             }
             Bat => {
-                let g = t - tt.pop; let kx = BATEN.x + bakom(x0 - BATEN.x, BATEN.kryp, BAKOM_V); if !(-3200. ..5200.).contains(&kx) { return fframes::svgr!(<g>{vag}</g>); }
-                let form = || fartyget(kx, BAT_Y, BAT_H, false, ctx); let w = BAT_H * BATBILD.1; let pop = 1. + 0.012 * bump(t, tt.pop, 0.45);
+                let g = t - tt.pop; let ute = utifran(Bat, tt, t); let by = BAT_Y + 2. * (TAU * t / 5.).sin(); let m = tutar(tt.namn);
+                // utifrån åker kameran i sidled (`ute_glid`): fartyget är längre bort än husen och flyttar sig mindre
+                let kx = BATEN.x + if ute { BAKOM_V * (x0 - BATEN.x) } else { bakom(x0 - BATEN.x, BATEN.kryp, BAKOM_V) }; if !(-3200. ..5200.).contains(&kx) { return fframes::svgr!(<g>{vag}</g>); }
+                let form = || fartyget(kx, by, BAT_H, false, ctx); let w = BAT_H * BATBILD.1; let pop = 1. + 0.012 * bump(t, tt.pop, 0.45);
                 let gul = if (0. ..2.6).contains(&g) { gulkrita::kontur("fartyg", vec![form()], g, 16., [kx, BAT_Y - BAT_H / 2.], [kx - SKORSTEN[0] * w - 60., BAT_Y - BAT_H - 60., w + 120., BAT_H + 120.]) } else { Svgr::empty() };
                 // kajen framför skrovet, så att fartyget ligger i vattnet på andra sidan
-                fframes::svgr!(<g><g transform={format!("translate({kx:.1} {BAT_Y}) scale({pop:.4}) translate({:.1} {})", -kx, -BAT_Y)}>{gul}{form()}</g>{marken(-1300., 3300., MARK_Y, 923. - MARK_Y, s, ctx)}{husen()}{i(TUVA, 380., 812., 70.)}</g>)
+                let (topp, mynt) = (by - (1. - SKORSTEN[1]) * BAT_H, 1.05);
+                // marken är samma bit som i `strand`, så den glider in med resten av stranden
+                let (a, b) = marker()[2]; fframes::svgr!(<g>{roken(t, kx, topp, mynt)}{if ute { rokpuff(t - m.tut - 0.1, kx, topp, 1.5 * mynt) } else { Svgr::empty() }}<g transform={format!("translate({kx:.1} {BAT_Y}) scale({pop:.4}) translate({:.1} {})", -kx, -BAT_Y)}>{gul}{form()}</g>{marken(a - s, b - s, MARK_Y, 923. - MARK_Y, s, ctx)}{husen()}{i(TUVA, 380., 812., 70.)}</g>)
             }
         };
         fframes::svgr!(<g>{vag}{scen}</g>)

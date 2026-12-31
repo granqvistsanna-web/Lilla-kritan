@@ -5,15 +5,15 @@ rendering 909 frames
 stoppet före: djurets högerkant i fönstret vid start -651 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -44 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1244 (ska vara < 0)
-frames 91/909 (10%) 3.1s
-frames 182/909 (20%) 3.7s
-frames 273/909 (30%) 5.0s
-frames 364/909 (40%) 6.3s
-frames 455/909 (50%) 8.2s
-frames 546/909 (60%) 9.6s
-frames 637/909 (70%) 10.8s
-frames 728/909 (80%) 12.2s
-frames 819/909 (90%) 13.9s
-frames 909/909 (100%) 15.3s
-wrote film/kopenhamn-cykeln-snabb.mp4 in 16.2s
-film/kopenhamn-cykeln-snabb.mp4 frames 0..909 (0.00s..30.30s) 960x540 in 16.2s
+frames 91/909 (10%) 2.8s
+frames 182/909 (20%) 3.5s
+frames 273/909 (30%) 4.3s
+frames 364/909 (40%) 5.1s
+frames 455/909 (50%) 6.1s
+frames 546/909 (60%) 7.1s
+frames 637/909 (70%) 8.3s
+frames 728/909 (80%) 9.1s
+frames 819/909 (90%) 10.3s
+frames 909/909 (100%) 11.4s
+wrote film/kopenhamn-cykeln-snabb.mp4 in 12.4s
+film/kopenhamn-cykeln-snabb.mp4 frames 0..909 (0.00s..30.30s) 960x540 in 12.4s

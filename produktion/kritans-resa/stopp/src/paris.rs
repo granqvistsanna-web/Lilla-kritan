@@ -65,7 +65,7 @@ pub fn gata<'a>(t: f64, bx: f64, hus_y: f64, ctx: &FFramesContext<'a, '_>) -> Sv
     fframes::svgr!(<g>{defs()}{langt}{hus}{trottoar}{park}{hack}</g>)
 }
 /// (graderna i vinden, markskuggans halva bredd i delar av bildens bredd)
-fn liv(fil: &str) -> (f64, f64) { if fil.contains("trad") { (0.7, 0.2) } else if fil.contains("hack") { (0.25, 0.47) } else if fil.contains("lykta") { (0., 0.36) } else if fil.contains("vagg") || fil.contains("gata") || fil.contains("lada") || fil.contains("fonster") || fil.contains("blommor") { (0., 0.) } else { (0., 0.5) } }
+fn liv(fil: &str) -> (f64, f64) { if fil.contains("trad") { (0.7, 0.2) } else if fil.contains("hack") { (0.25, 0.47) } else if fil.contains("lykta") { (0., 0.36) } else if fil.contains("vagg") || fil.contains("gata") || (fil.contains("lada") && fil != "paris-blomlada-liten.png") || fil.contains("fonster") || fil.contains("blommor") { (0., 0.) } else { (0., 0.5) } }
 /// en sak med mitten nertill på (x, botten): kontaktskugga, vajar kring foten
 pub fn liv_sak<'a>(t: f64, bild: (&'static str, f64), [x, botten, h]: [f64; 3], ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { stall(t, bild, x, botten, h, false, 0., ctx) }
 #[allow(clippy::too_many_arguments)]
@@ -86,7 +86,7 @@ const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000.,
 pub const DUVAN: Stopp = Stopp { djur: "duva", rigg: include_str!("../../../../avsnitt/124-bussen-till-paris/dockor/duva/duva-rigg.json"), hojd: 260., fot: DUVA_FOT, nos_x: 60., x: 1040.,
     kliv: 240., kliv_d: 2.6, repliker: [("", R05), ("", R06), ("", R08), ("", 0.), ("", R10), ("", R11)], ..GRUND };
 pub const KATTEN: Stopp = Stopp { djur: "katt", rigg: include_str!("../../../../avsnitt/124-bussen-till-paris/dockor/katt/katt-rigg.json"), hojd: 430., fot: KATT_FOT, nos_x: 60., x: 1160.,
-    kliv: 90., handling: Handling::Paris(Katt), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
+    kliv: 0., handling: Handling::Paris(Katt), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// karusellen: x är mitten, bussen rullar `kryp` px i gisspausen
 pub const KARUSELLEN: Stopp = Stopp { djur: "karusell", x: 1130., kliv_d: 2.5, kryp: 300., handling: Handling::Paris(Karusell), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// repliker: 40, 43, 44, 45, 46, 47 (41 och 42 i klippen utifrån, se `ute`)
@@ -179,7 +179,7 @@ pub fn stracker(p: &mut Pose, u: f64) { p.hel += STRACK[0] * u; p.kring = KATT_H
 const STRACK: [f64; 4] = [-20., 78., 24., 16.];
 /// katten sitter: kroppen upp, bakbenen fram under den, 0–1. Hur långt höften sjunker (riggens px)
 pub fn sitter(p: &mut Pose, u: f64) { p.hel += SITT[0] * u; p.kring = KATT_HOFT; for (d, v) in [("ben-bak", SITT[1]), ("ben-bak-bort", SITT[1] - 6.), ("ben-fram", -SITT[0] + 4.), ("ben-fram-bort", -SITT[0] - 4.), ("huvud", SITT[2]), ("svans", SITT[3])] { p.v.push((d, v * u)); } for (d, g) in [("ben-fram", [35., 42.]), ("ben-fram-bort", [85., 101.]), ("ben-bak-bort", [69., -58.])] { p.glid.push((d, [g[0] * u, g[1] * u])); } }
-pub const SITT: [f64; 5] = [40., 24., -34., 40., 118.];
+pub const SITT: [f64; 5] = [40., 24., -34., -40., 118.];
 
 /// karusellens fart: noll, upp på 1,6 s från a, ner på 2,2 s före b. Ger varven (hela sjättedelar när den stannat, så att hästarna står fint)
 pub fn varv(t: f64, a: f64, b: f64) -> f64 {
@@ -209,13 +209,16 @@ pub fn tornet<'a>(x: f64, botten: f64, h: f64, liten: bool, ctx: &FFramesContext
 /// stoppens saker: x från djurets slutplats
 /// 1: häcken som duvan står bakom, och kafébordet och stolen framför den
 const HACK_X: f64 = 480.;
-/// 2: fönstrets öppning. Brädans ovansida är där katten står, lådan sitter under den
+/// 2: fönstrets öppning och brädans ovansida. Blomlådan hänger framför brädan, och katten är i lådan, bakom blommorna (Sanna 28/12: *"should come out of flowers"*)
 const BRADA: f64 = 590.;
 const FONSTER_H: f64 = 560.;
 const FONSTER_X: f64 = 10.;
-const LADA_H: f64 = 172.;
-/// lådan hänger tätt under brädan, blommorna når upp framför den
-const LADA_NER: f64 = 10.;
+const LADA_H: f64 = 225.;
+/// lådans mitt från katten: lite åt vänster, så att nosen är bakom blommorna hela vägen upp
+const LADA_X: f64 = -18.;
+/// lådans botten, och jorden där kattens tassar står, gömda bakom blommorna
+const LADA_Y: f64 = 762.;
+const JORD: f64 = 640.;
 /// 3: karusellens höjd och botten, och träden framför den som glider undan
 const KAR_H: f64 = 640.;
 const KAR_Y: f64 = 812.;
@@ -254,11 +257,10 @@ impl StoppFilm {
                 ([self.lag_x + self.stopp.kliv - vag - SMASTEG, MARKEN + y], rs, p)
             }
             Katt => {
-                // reser sig bakom brädan, sträcker sig, och sätter sig före hej då
-                let upp = mjuk((t - tt.kliv[0]) / 1.1); let vag = self.stopp.kliv * mjuk((t - tt.kliv[0] - 0.7) / (tt.kliv[1] - tt.kliv[0] - 0.7)); let steg_ = fonster(t, tt.kliv[0] + 0.7, tt.kliv[1], 0.25);
-                for (d, f) in [("ben-fram", 0.), ("ben-bak", 0.5), ("ben-fram-bort", 0.5), ("ben-bak-bort", 0.)] { p.v.push((d, 12. * steg_ * steg(vag / 90. + 0.25 + f))); }
-                stracker(&mut p, fonster(t, tt.handl, tt.k2 - SATT - 0.5, 1.1)); let sitt = mjuk((t - tt.k2 + SATT - 0.65) / 0.9); sitter(&mut p, sitt); p.v.push(("huvud", -7. * nicka));
-                ([self.lag_x + self.stopp.kliv - vag, BRADA + 330. * (1. - upp) + SITT[4] * rs * sitt], rs, p)
+                // reser sig rakt upp ur blommorna, där svansen hängde, sträcker sig, och sätter sig före hej då
+                let upp = mjuk((t - tt.kliv[0]) / 1.4); let str_ = fonster(t, tt.handl, tt.k2 - SATT - 0.5, 1.1);
+                stracker(&mut p, str_); let sitt = mjuk((t - tt.k2 + SATT - 0.65) / 0.9); sitter(&mut p, sitt); p.v.push(("huvud", -7. * nicka));
+                ([self.lag_x, JORD + 330. * (1. - upp) - 42. * str_ + SITT[4] * rs * sitt], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
         }
@@ -277,11 +279,11 @@ impl StoppFilm {
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
             if djur == Torn { return if t < tt.kliv[0] - 0.2 { (Prov::i_bild([890., 420.]), 2.) } else { hel }; }   // raka klipp
-            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Duva => [1290., 620.], Katt => [1330., 640.], _ => [1130. + 0.8 * self.stopp.kryp, 290.] });
+            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Duva => [1290., 620.], Katt => [1330., 610.], _ => [1130. + 0.8 * self.stopp.kryp, 290.] });
             return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], 2.1_f64.powf(1. - u));
         }
         // närbild på katten och på trähästarna
-        if djur == Katt { (self.pa_px(djur, tt.k2, [self.stopp.fot[0] - 130., self.stopp.fot[1] - 590.]), 2.) } else { (self.pa_px(djur, tt.k2, [-30., KAR_Y - 0.4 * KAR_H]), 2.1) }
+        if djur == Katt { (self.pa_px(djur, tt.k2, [self.stopp.fot[0] - 130., self.stopp.fot[1] - 500.]), 2.) } else { (self.pa_px(djur, tt.k2, [-30., KAR_Y - 0.4 * KAR_H]), 2.1) }
     }
     /// dockan i riggens px: som md_docka, utan färger och med huvudets glid
     fn pa_docka<'a>(&self, l: &Lage, p: &Pose, bara: &[&str], id: &str, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
@@ -323,20 +325,19 @@ impl StoppFilm {
             Katt => {
                 // blundar långsamt till hej då
                 let lang = fonster(t, tt.hejda + 0.1, tt.hejda + 1.3, 0.45); l.bl = l.bl.min(1. - lang).min(1. - fonster(t, tt.handl + 0.5, tt.k2 - SATT - 0.6, 0.4)).min(1. - fonster(t, tt.m_harm + 0.2, tt.k3 - 0.1, 1.1)); l.lock = 1. - l.bl;
-                let ly = BRADA + LADA_NER + LADA_H; let fx = FONSTER_X; let fy = BRADA + (1. - FONSTER_BRADA) * FONSTER_H;
-                // svansen hänger fram mellan blommorna och ner över lådans kant, bakom blommorna och bladen, tills katten reser sig inne i rummet
+                let ly = LADA_Y; let fx = FONSTER_X; let fy = BRADA + (1. - FONSTER_BRADA) * FONSTER_H;
+                // svansen hänger fram mellan blommorna och ner över lådans kant, bakom blommorna och bladen, tills katten reser sig ur lådan på samma ställe
                 let svans = if syns && t < tt.kliv[0] + 0.4 {
-                    let ner = mjuk((t - tt.kliv[0]) / 0.45); let r = remsor("katt"); let n = r.len(); let v = [808.4, 521.1]; let q = [x0 + FONSTER_X + 95. - 12. * ner, BRADA + LADA_NER + LADA_H - 128. - 175. * ner];
+                    let ner = mjuk((t - tt.kliv[0]) / 0.45); let r = remsor("katt"); let n = r.len(); let v = [808.4, 521.1]; let q = [x0 + (808.4 - self.stopp.fot[0]) * rs, LADA_Y - 0.62 * LADA_H - 175. * ner];
                     let bit: Vec<Svgr<'a>> = svansvag(&r, t).into_iter().enumerate().map(|(k, tr)| { let i = n - 1 - k; let q = &r[i]; ctx.get_image(&format!("paris-katt-svans-{i}.png")).map(|im| fframes::svgr!(<image href={im.href()} transform={tr} x={q[0]} y={q[1]} width={q[2]} height={q[3]} preserveAspectRatio="none" />)).into() }).collect();
                     let hela = fframes::svgr!(<g transform={format!("translate({:.1} {:.1}) scale({rs:.4}) rotate({KATT_HANG}) translate({} {})", q[0], q[1], -v[0], -v[1])}>{bit}</g>);
                     // dras rakt upp: det som är ovanför lådans kant är gömt bakom blommorna
-                    fframes::svgr!(<g><clipPath id="paris-svans"><rect x="-3000" y={ly - 0.62 * LADA_H} width="9000" height="2000" /></clipPath><g clip-path="url(#paris-svans)">{vaggskugga(6., hela.clone())}{hela}</g></g>) } else { Svgr::empty() };
-                let kropp = if gomd { Svgr::empty() } else { fframes::svgr!(<g><clipPath id="paris-brada"><rect x="-3000" y="-3000" width="9000" height={3000. + BRADA - 47. + 90. * mjuk((t - tt.kliv[0] - 0.8) / 1.1)} /></clipPath><g clip-path="url(#paris-brada)">{docka(&[], &id, &l)}</g></g>) };
+                    fframes::svgr!(<g><clipPath id="paris-svans"><rect x="-3000" y={ly - 0.58 * LADA_H} width="9000" height="2000" /></clipPath><g clip-path="url(#paris-svans)">{vaggskugga(6., hela.clone())}{hela}</g></g>) } else { Svgr::empty() };
+                let kropp = if gomd { Svgr::empty() } else { fframes::svgr!(<g><clipPath id="paris-brada"><rect x="-3000" y="-3000" width="9000" height={3000. + LADA_Y - 0.3 * LADA_H} /></clipPath><g clip-path="url(#paris-brada)">{docka(&[], &id, &l)}</g></g>) };
                 let (v0, v1) = (x0 + 130. - 505. * VAGG.1, x0 + 130. + 505. * VAGG.1); let fw = FONSTER_H * FONSTER.1; let f0 = x0 + fx - fw / 2.;
                 // väggen: stuprör vid hörnet, skugga på gatan åt höger och på marken. Luckorna, brädan och lådan kastar skugga på putsen, och rummet är mörkast upptill
                 let ror = fframes::svgr!(<g><rect x={v0 + 26.} y="-260" width="12" height="1054" fill="#3C465C" opacity="0.2" /><rect x={v0 + 6.} y="-260" width="22" height="1058" rx="7" fill="#8494A3" /><rect x={v0 + 10.} y="-260" width="5" height="1050" rx="2" fill="#A9B7C3" />{[90., 420., 700.].into_iter().map(|y| fframes::svgr!(<rect x={v0 + 1.} y={y} width="32" height="13" rx="4" fill="#64758A" />)).collect::<Vec<Svgr<'a>>>()}</g>);
-                let katt_sk = if gomd || t < tt.kliv[0] + 0.9 { Svgr::empty() } else { skugga(x + 20., BRADA + 4., 0.36 * rs * 1000., 0.8 * mjuk((t - tt.kliv[0] - 0.9) / 0.4)) };
-                fframes::svgr!(<g><rect x={v1 - 2.} y="-260" width="80" height="1066" fill="url(#pbort)" /><rect x={v0 - 8.} y="797" width={v1 - v0 + 10.} height="30" fill="url(#pner)" />{i(VAGG, 130., 800., 1010.)}{ror}{vaggskugga(11., i(FONSTER, fx, fy, FONSTER_H))}{i(FONSTER, fx, fy, FONSTER_H)}<rect x={f0 + 0.207 * fw} y={fy - 0.876 * FONSTER_H} width={0.586 * fw} height={0.32 * FONSTER_H} fill="url(#pner)" />{vaggskugga(9., i(LADA, fx, ly, LADA_H))}{i(LADA, fx, ly, LADA_H)}{katt_sk}{svans}{i(BLOMMOR, fx, ly, LADA_H)}{kropp}</g>)
+                fframes::svgr!(<g><rect x={v1 - 2.} y="-260" width="80" height="1066" fill="url(#pbort)" /><rect x={v0 - 8.} y="797" width={v1 - v0 + 10.} height="30" fill="url(#pner)" />{i(VAGG, 130., 800., 1010.)}{ror}{vaggskugga(11., i(FONSTER, fx, fy, FONSTER_H))}{i(FONSTER, fx, fy, FONSTER_H)}<rect x={f0 + 0.207 * fw} y={fy - 0.876 * FONSTER_H} width={0.586 * fw} height={0.32 * FONSTER_H} fill="url(#pner)" />{vaggskugga(9., i(LADA, LADA_X, ly, LADA_H))}{kropp}{i(LADA, LADA_X, ly, LADA_H)}{svans}{i(BLOMMOR, LADA_X, ly, LADA_H)}</g>)
             }
             Karusell => {
                 let und = UNDAN * mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0])); let bild = |liten| karusell(x0, KAR_Y, KAR_H, snurr(tt, t), liten, ctx); let k = 1. + 0.05 * bump(t, tt.pop, 0.45);

@@ -4,8 +4,8 @@
 51-radjuret  [warm] Rådjuret.
 52-hoppbacken  [warm] Hoppbacken.
 53-vafflan  [warm] Våfflan.
-54-granen  [warm] Granen.
-55-och-fagelbordet  [warm] Och fågelbordet.
+54-trojan  [warm] Tröjan.
+55-och-skidorna  [warm] Och skidorna.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid hoppbacken!
 57-tack-bussen  [warm] Tack, bussen!
 58-vilken-fin-resa  [warm] Åh, vilken fin resa!

@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -630 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -72 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1191 (ska vara < 0)
+rendering 1111 frames
+frames 112/1111 (10%) 1.9s
+frames 223/1111 (20%) 2.7s
+frames 334/1111 (30%) 3.6s
+frames 445/1111 (40%) 4.6s
+frames 556/1111 (50%) 5.5s
+frames 667/1111 (60%) 6.5s
+frames 778/1111 (70%) 7.7s
+frames 889/1111 (80%) 8.7s
+frames 1000/1111 (90%) 9.8s
+frames 1111/1111 (100%) 10.7s
+wrote film/washington-gasen-snabb.mp4 in 11.3s
+film/washington-gasen-snabb.mp4 frames 0..1111 (0.00s..37.03s) 960x540 in 11.3s

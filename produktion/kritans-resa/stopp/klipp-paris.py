@@ -39,7 +39,7 @@ def fonsterhus():
     ut = Image.new('RGBA', (w, tak.height + yta.height - 14)); ut.alpha_composite(yta, ((w - vb) // 2, tak.height - 14)); ut.alpha_composite(tak, (0, 0)); return ut
 def main():
     for n, h, c, liten in (('husrad', 900, 'GATA', 0), ('gatlykta', 584, 'LYKTA', 0), ('parktrad', 600, 'PARKTRAD', 0), ('kastanjetrad', 660, 'KASTANJETRAD', 0), ('hack', 228, 'HACK', 0), ('stol-1', 402, 'STOL1', 0), ('stol-2', 402, 'STOL2', 0), ('kafebord', 415, 'BORD', 0),
-                           ('vagg', 999, 'VAGG', 0), ('fonster', 900, 'FONSTER', 0), ('blomlada', 300, 'LADA', 0), ('mur', 170, 'MUR', 0), ('moln', 215, 'MOLN', 0), ('karusell-tak', 620, 'K_TAK', 190), ('karusell-pelare', 434, 'K_PELARE', 220), ('karusell-golv', 240, 'K_GOLV', 90),
+                           ('vagg', 999, 'VAGG', 0), ('fonster', 900, 'FONSTER', 0), ('blomlada', 300, 'LADA', 200), ('mur', 170, 'MUR', 0), ('moln', 215, 'MOLN', 0), ('karusell-tak', 620, 'K_TAK', 190), ('karusell-pelare', 434, 'K_PELARE', 220), ('karusell-golv', 240, 'K_GOLV', 90),
                            ('hast-1', 320, 'HAST1', 130), ('hast-2', 320, 'HAST2', 130), ('hast-3', 320, 'HAST3', 130), ('torn', 2400, 'TORN', 760), ('kastanj-oppen', 560, 'SKAL', 0), ('kastanj-not', 300, 'NOT', 0)):
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, f'{c}_LITEN')

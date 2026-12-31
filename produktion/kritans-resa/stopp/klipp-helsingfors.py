@@ -20,10 +20,10 @@ def dis(im, t, farg): r = np.asarray(im).astype(float); r[..., :3] = r[..., :3] 
 oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
 DETALJER = json.loads((H / 'helsingfors-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, filens namn, höjden i px, konstanten, höjden på en liten kopia och dess konstant)
-LAGER = (('husrad', 'husrad', 500, 'HUSRAD', 0, ''), ('litet-hus', 'litet-hus', 460, 'LITET_HUS', 0, ''), ('kyrka', 'kyrka', 1150, 'KYRKA', 420, 'KYRKA_LITEN'), ('trappa', 'trappa', 230, 'TRAPPA', 0, ''), ('isbrytare', 'isbrytare', 860, 'BATBILD', 420, 'BAT_LITEN'),
+LAGER = (('husrad', 'husrad', 500, 'HUSRAD', 0, ''), ('litet-hus', 'litet-hus', 460, 'LITET_HUS', 0, ''), ('kyrka', 'kyrka', 1370, 'KYRKA', 420, 'KYRKA_LITEN'), ('trappa', 'trappa', 230, 'TRAPPA', 0, ''), ('isbrytare', 'isbrytare', 860, 'BATBILD', 420, 'BAT_LITEN'),
          ('klippa', 'klippa', 330, 'KLIPPA', 110, 'KLIPPA_LITEN'), ('kulle', 'kulle', 240, 'KULLE', 0, ''), ('klipplag', 'klipplag', 190, 'KLIPPLAG', 0, ''), ('stenar', 'stenar', 110, 'STENAR', 0, ''), ('remsa', 'remsa', 90, 'REMSA', 0, ''),
          ('bjork', 'bjork-trad', 760, 'BJORK', 0, ''), ('bjork-2', 'bjork-2-trad', 700, 'BJORK2', 0, ''), ('bjork-par', 'bjork-par-trad', 680, 'BJORKPAR', 0, ''), ('vass', 'vass-trad', 420, 'VASS', 0, ''), ('vass-2', 'vass-2-trad', 340, 'VASS2', 0, ''), ('tuva', 'tuva', 140, 'TUVA', 0, ''),
-         ('brygga', 'brygga', 250, 'BRYGGA', 90, 'BRYGGA_LITEN'), ('oarna', 'oarna', 100, 'OARNA', 0, ''))
+         ('brygga-i-vatten', 'brygga', 250, 'BRYGGA', 170, 'BRYGGA_LITEN'), ('oarna', 'oarna', 100, 'OARNA', 0, ''))
 def main():
     M.mkdir(exist_ok=True); [f.unlink() for f in M.glob('helsingfors*') if not f.is_symlink()]
     for n, fil, h, c, liten, c2 in LAGER:
@@ -33,7 +33,7 @@ def main():
     matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(60)) if q not in SEDDA); SEDDA.add(matt); PX.append((matt[0] * matt[1] * 4 / 1e6, 'helsingfors.jpg')); Image.open(L / 'helsingfors.jpg').resize(matt, Image.LANCZOS).save(M / 'helsingfors.jpg', quality=93)
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Bilden sparas så stor som den visas (visas: bredden i bild)
-    for n, hojd, c, visas, liten in (('pirogen', 620, 'PIROGEN', 800, 150), ('bjorken', 860, 'BJORKEN', 640, 600), ('bryggan', 420, 'BRYGGAN', 880, 0)):
+    for n, hojd, c, visas, liten in (('pirogen', 620, 'PIROGEN', 800, 150), ('bjorken', 860, 'BJORKEN', 640, 600), ('bryggan', 420, 'BRYGGAN', 1000, 0)):
         im = oppna(f'{n}-fika'); im = im.resize((round(im.width * hojd / im.height), hojd), Image.LANCZOS) if hojd < im.height else im; litet = min(1, visas / im.width); spara(im, round(im.height * litet), f'helsingfors-{n}-fika.png'); wh[f'{c}_WH'] = im.size; K = F / f'form-helsingfors-{n}-kontur.json'
         if liten: lager(f'{n}-fika-liten', im, liten, f'{c}_LITEN')
         with tempfile.TemporaryDirectory() as t:

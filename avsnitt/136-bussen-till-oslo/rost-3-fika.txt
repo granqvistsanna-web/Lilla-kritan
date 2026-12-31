@@ -7,10 +7,10 @@
 30-en-vaffla  [happy] En våffla!
 31-full-av-hjartan  [playful] Våfflan är varm, och full av hjärtan!
 32-vad-blir-det-nu  [curious] Vad blir det nu?
-33-en-gran  [happy] En gran!
-34-gron-hela-vintern  [warm] Granen är grön hela vintern.
+33-en-stickad-troja  [happy] En stickad tröja!
+34-varm-och-mjuk  [warm] Tröjan är varm och mjuk.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-36-ett-fagelbord  [happy] Ett fågelbord!
-37-har-ater-domherren-fron  [warm] Här äter domherren frön.
+36-ett-par-skidor  [happy] Ett par skidor!
+37-fort-i-snon  [cheerful] Med skidor åker man fort i snön.
 38-tack-kritan  [happy] Tack, kritan!
 39-nu-aker-vi  [cheerful] Nu åker vi!

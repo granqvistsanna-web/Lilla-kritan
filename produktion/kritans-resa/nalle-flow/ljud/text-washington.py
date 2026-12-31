@@ -16,12 +16,12 @@ def rader():
     D={}; V=2.2
     D['vagen-in-washington']=[(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')]      # som bygg-gard.py, V senare efter 01b (VILA i washington_vag.rs)
     t=tid('tvattbjornen'); D['tvattbjornen']=[(t['vem'],'5'),(t['pop']+.7,'6'),(t['handl']+.6,'7'),(t['k2']+1.5,'8'),(t['hejda'],'10'),(t['tut']+.7,'11')]      # 8 när nöten är uppe
-    t=tid('vitahuset'); u=tid('hus-ute'); D['vitahuset']=[(t['vem'],'12'),(t['namn'],'13'),(u['ut1']+.5,'14'),(u['m15'],'15'),(t['hejda'],'16'),(t['tut']+.7,'17')]      # klipp() i washington.rs
+    t=tid('vitahuset'); u=tid('hus-ute'); D['vitahuset']=[(t['vem'],'12'),(t['pop']+.4,'13'),(u['ut1']+.5,'14'),(u['m15'],'15'),(t['hejda'],'16'),(t['tut']+.7,'17')]      # klipp() i washington.rs
     t=tid('gasen'); D['gasen']=[(t['vem'],'18'),(t['pop']+.7,'19'),(t['handl']+3.3,'20'),(u['plums2']+.3,'21'),(t['hejda'],'22'),(t['tut']+.7,'23')]      # 20 när den tredje ungen är framme, 21 efter det tredje plumset
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-washington-tider.txt'))}
     D['fika-washington']=[(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['dricker'],'27'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]
     T=tid('washingtontornet'); U=tid('torn-ute')      # spegel() i washington.rs
-    D['washingtontornet']=[(T['vem'],'40'),(T['namn'],'41'),(U['ut']+.5,'42'),(U['m43'],'43'),(U['vind']+1.,'44'),(U['hel']+.25,'45'),(T['hejda'],'46'),(T['tut']+.7,'47')]
+    D['washingtontornet']=[(T['vem'],'40'),(T['pop']+.4,'41'),(U['ut']+.5,'42'),(U['m43'],'43'),(U['vind']+1.,'44'),(U['hel']+.25,'45'),(T['hejda'],'46'),(T['tut']+.7,'47')]
     Z=json.load(open('plattor/slut-washington.json')); D['slut-washington']=[(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','56'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]
     return {k:sorted(v) for k,v in D.items()}
 RAD=rader(); alla=[n for v in RAD.values() for _,n in v]

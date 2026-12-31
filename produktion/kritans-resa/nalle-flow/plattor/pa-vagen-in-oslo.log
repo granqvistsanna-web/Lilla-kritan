@@ -1,0 +1,17 @@
+rendering 504 frames
+stoppet före: djurets högerkant i fönstret vid start -560 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -157 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1268 (ska vara < 0)
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 51/504 (10%) 2.2s
+frames 101/504 (20%) 3.4s
+frames 152/504 (30%) 3.8s
+frames 202/504 (40%) 4.3s
+frames 252/504 (50%) 5.4s
+frames 303/504 (60%) 7.2s
+frames 353/504 (70%) 9.5s
+frames 404/504 (80%) 12.9s
+frames 454/504 (90%) 16.0s
+frames 504/504 (100%) 19.3s
+wrote film/oslo-vagen-in-oslo-snabb.mp4 in 19.8s
+film/oslo-vagen-in-oslo-snabb.mp4 frames 0..504 (0.00s..16.80s) 960x540 in 19.8s

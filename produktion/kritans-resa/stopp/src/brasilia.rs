@@ -117,7 +117,7 @@ pub(crate) const TREDJE: f64 = 5.2;
 /// kapybarans stopp: första fågeln hoppar, den är på ryggen, den flyttar sig ett hopp bakåt, andra fågeln hoppar, den är på ryggen, den är på huvudet, rad 43, gäspningen (från, till), klippet till närbilden, 44, klippet tillbaka, 45
 pub struct Kapy { pub f1: [f64; 2], pub flytt: f64, pub f2: [f64; 3], pub m43: f64, pub gasp: [f64; 2], pub k44: f64, pub m44: f64, pub k45: f64, pub m45: f64 }
 pub(crate) fn kapybaran(t: &Tider) -> Kapy {
-    let f1 = [t.handl + 0.5, t.handl + 1.05]; let slut42 = t.m_handl + R42; let flytt = slut42 + 0.2; let f = slut42 + 0.9; let f2 = [f, f + 0.55, f + 1.15]; let m43 = f2[2] + 0.3;
+    let f1 = [t.handl + 0.5, t.handl + 1.05]; let slut42 = t.m_handl + R42; let flytt = slut42 + 0.2; let f = slut42 + 0.9; let f2 = [f, f + 0.5, f + 1.15]; let m43 = f2[2] + 0.3;
     let g = m43 + R43 + 0.5; let gasp = [g, g + 2.6]; let k44 = gasp[1] + 0.5; let m44 = k44 + 0.6; let k45 = m44 + R44 + 0.7; Kapy { f1, flytt, f2, m43, gasp, k44, m44, k45, m45: k45 + 0.8 }
 }
 pub(crate) fn tider(djur: Djur, stopp: &Stopp) -> Tider {
@@ -265,13 +265,13 @@ impl StoppFilm {
         let rygg = |a: [f64; 2]| st(self.br_pa(&p, "kropp", a)); let sitt = |j: usize| { let w = STRA[2] * VASSTRA.1; [x0 + STRA[0] + (STRA_SITT[j][0] - 0.5) * w, STRA[1] - (1. - STRA_SITT[j][1]) * STRA[2] + 2. * (TAU * t / 2.8 + j as f64).sin()] };
         let hopp = |a: [f64; 2], b: [f64; 2], u: f64, h: f64| { let u = u.clamp(0., 1.); let v = u * (1.5 - 0.5 * u); [a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * u * u - h * 4. * u * (1. - u)] };
         if i == 0 { if t < k.f1[1] { hopp(sitt(0), rygg(KAPYBARA_RYGG), (t - k.f1[0]) / (k.f1[1] - k.f1[0]), 34.) } else { hopp(rygg(KAPYBARA_RYGG), rygg(KAPYBARA_BAK), (t - k.flytt) / 0.32, 20.) } }
-        else if t < k.f2[1] { hopp(sitt(1), rygg(KAPYBARA_RYGG), (t - k.f2[0]) / (k.f2[1] - k.f2[0]), 34.) } else { hopp(rygg(KAPYBARA_RYGG), st(self.br_pa(&p, "huvud", KAPYBARA_HJASSA)), (t - k.f2[1] - 0.16) / (k.f2[2] - k.f2[1] - 0.16), 46.) }
+        else { hopp(sitt(1), st(self.br_pa(&p, "huvud", KAPYBARA_HJASSA)), (t - k.f2[1]) / (k.f2[2] - k.f2[1]), 62.) }   // ett enda hopp, över den första fågeln och öronen
     }
     /// fågeln: lutar framåt i hoppen, trycks ihop lite när den landar, och den på ryggen pickar i närbilden
     fn br_rita_fagel<'a>(&self, t: f64, i: usize, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let tt = &self.t; let k = kapybaran(tt); let q = self.br_fagel(t, i); let land = if i == 0 { [k.f1[1], k.flytt + 0.32] } else { [k.f2[1], k.f2[2]] }; let tryck = bump(t, land[0] - 0.02, 0.26).max(bump(t, land[1] - 0.02, 0.26));
+        let tt = &self.t; let k = kapybaran(tt); let q = self.br_fagel(t, i); let land = if i == 0 { [k.f1[1], k.flytt + 0.32] } else { [k.f2[2]; 2] }; let tryck = bump(t, land[0] - 0.02, 0.26).max(bump(t, land[1] - 0.02, 0.26));
         let pick = if i == 0 { let a = k.k44 + 0.35; [0., 0.42, 1.25, 1.62, 2.5].iter().map(|&d| bump(t, a + d, 0.34)).fold(0., f64::max) } else { 0. };
-        let luft = if i == 0 { bump(t, k.f1[0], k.f1[1] - k.f1[0]).max(bump(t, k.flytt, 0.32)) } else { bump(t, k.f2[0], k.f2[1] - k.f2[0]).max(bump(t, k.f2[1] + 0.16, k.f2[2] - k.f2[1] - 0.16)) };
+        let luft = if i == 0 { bump(t, k.f1[0], k.f1[1] - k.f1[0]).max(bump(t, k.flytt, 0.32)) } else { bump(t, k.f2[1], k.f2[2] - k.f2[1]) };
         let blinkar = crate::blink(t, &[2.1, 6.4 + 0.7 * i as f64, 11.2, 15.8 + 0.5 * i as f64, 20.3, 24.1, 28.6, 33.2, 37.9].map(|b| b + 0.3 * i as f64));
         fagel(q[0], q[1], FAGEL_H, -34. * pick - 7. * luft + 2. * (TAU * t / 2.3 + 2. * i as f64).sin(), 1. - 0.1 * tryck, 1. - blinkar, false, ctx)
     }
@@ -297,15 +297,17 @@ impl StoppFilm {
             Katedral => {
                 let kx = mark_x(x0, KAT_Y, 0.); let ljus = glasljus(tt, t); let k = |id: &str| katedral(id, kx, KAT_Y, KAT_H, ljus, false, ctx);
                 let gul = if (0. ..2.7).contains(&gang) { fframes::svgr!(<g>{gulkrita::kontur(&id, vec![bild(KATEDRAL, kx, KAT_Y, KAT_H, false, ctx)], gang, 15., [kx, KAT_Y - KAT_H / 2.], [kx - 0.5 * KAT_H * KATEDRAL.1 - 40., KAT_Y - KAT_H - 40., KAT_H * KATEDRAL.1 + 80., KAT_H + 80.])}</g>) } else { Svgr::empty() };
-                let sx = SOLEN[0] + 0.15 * (self.stopp.x - x0); let kl = mark_x(x0, KLUNGA_Y, 0.);
+                let d = x0 - self.stopp.x; let sx = SOLEN[0] + d * if d > 0. { 0.28 } else { 0.5 };   // till höger om spetsarna när bussen kommer, och borta före bron
+                // klungan står framför katedralen när bussen bromsar, så att bara spetsarna syns, och glider undan medan bussen kryper
+                let e = d - self.stopp.kryp; let kl = mark_x(self.stopp.x + self.stopp.kryp, KAT_Y, 0.) - 10. + e * if e > 0. { pp(KAT_Y) } else { 1.12 };
                 let nyp = |dx: f64, y: f64, h: f64, v: bool| stall(t, SAVTRAD, kl + dx, y, h, v, ctx);
-                fframes::svgr!(<g>{solen(t, sx, tt, ctx)}{skugga(kx, KAT_Y - 2., 0.42 * KAT_H * KATEDRAL.1, 1.)}<g transform={format!("translate({kx:.1} {KAT_Y}) scale({popp:.4}) translate({:.1} {})", -kx, -KAT_Y)}>{gul}{k("kat")}</g>{nyp(-150., KLUNGA_Y - 6., 300., false)}{nyp(150., KLUNGA_Y - 4., 312., true)}{nyp(0., KLUNGA_Y + 4., 290., false)}</g>)
+                fframes::svgr!(<g>{solen(t, sx, tt, ctx)}{skugga(kx, KAT_Y - 2., 0.42 * KAT_H * KATEDRAL.1, 1.)}<g transform={format!("translate({kx:.1} {KAT_Y}) scale({popp:.4}) translate({:.1} {})", -kx, -KAT_Y)}>{gul}{k("kat")}</g>{nyp(-140., KLUNGA_Y - 6., 300., false)}{nyp(140., KLUNGA_Y - 4., 312., true)}{nyp(0., KLUNGA_Y, 290., false)}{nyp(-78., KLUNGA_Y + 8., 205., true)}{nyp(84., KLUNGA_Y + 10., 214., false)}</g>)
             }
             Bro => {
                 let bx = 1180. + (x0 - self.stopp.x) * pp(BRO_Y); let b = || bron(&id, bx, BRO_Y, BAGE_B, BAGE_STEG, false, ctx);
                 let gul = if (0. ..2.7).contains(&gang) { gulkrita::kontur(&id, vec![b()], gang, 13., [bx, BRO_Y - 80.], [bx - 700., BRO_Y - 0.5 * BAGE_B - 50., 2300., 0.5 * BAGE_B + 110.]) } else { Svgr::empty() };
                 let kr = self.stopp.kryp; let slutet = bx + 2. * BAGE_STEG + BAGE_B / 2. + 700.;   // brobanans högra ände: den vilar på en udde, inte i vattnet
-                fframes::svgr!(<g>{udde(t, slutet + 190., ctx)}{spegel(BRO_Y, b())}<g transform={format!("translate({bx:.1} {BRO_Y}) scale(1 {popp:.4}) translate({:.1} {})", -bx, -BRO_Y)}>{gul}{b()}</g>{blank(t, tt)}{i(PALM2, kr - 420., 792., 420.)}{i(BUSKE, kr - 250., 804., 150.)}{i(BUSKE, kr - 20., 800., 138.)}{i(BUSKE, kr + 200., 806., 150.)}{i(PALM, 455., 796., 620.)}</g>)
+                fframes::svgr!(<g>{udde(t, slutet + 190., ctx)}{spegel(BRO_Y, b())}<g transform={format!("translate({bx:.1} {BRO_Y}) scale(1 {popp:.4}) translate({:.1} {})", -bx, -BRO_Y)}>{gul}{b()}</g>{blank(t, tt)}{i(PALM2, kr - 180., 792., 420.)}{i(BUSKE, kr - 250., 804., 150.)}{i(BUSKE, kr - 20., 800., 138.)}{i(BUSKE, kr + 200., 806., 150.)}{i(PALM, 455., 796., 620.)}</g>)
             }
             Kapybara => {
                 let k = kapybaran(tt); let gasp = fonster(t, k.gasp[0], k.gasp[1], 0.7); let blund = fonster(t, k.k45 - 0.01, tt.k3 - 0.9, 0.5);
@@ -313,7 +315,7 @@ impl StoppFilm {
                 let sakta = [k.f1[1] + 0.5, k.f2[1] + 0.7, k.k44 + 1.4].iter().map(|&a| bump(t, a, 0.9)).fold(0., f64::max); let gomd = 1. - mjuk((t - tt.kliv[0]) / (tt.kliv[1] - tt.kliv[0]) / 0.4); let ihop = gasp.max(blund).max(gomd).max(mjuk(1.4 * sakta)); l.bl = l.bl.min(1. - ihop); l.lock = l.lock.max(ihop); l.gap = l.gap.max(gasp); l.gl = 1.;
                 let fram = (0..2).map(|n| self.br_rita_fagel(t, n, ctx)); let fagel_syns = t + 1e-3 >= tt.handl - 9.; let faglar: Vec<Svgr<'a>> = if fagel_syns && syns { fram.collect() } else { vec![] };
                 let kapy = if syns { fframes::svgr!(<g>{skugga(x + 6., MARKEN + 4., 0.4 * rs * 1000., 1.)}{docka(&l, None)}</g>) } else { Svgr::empty() };
-                let bojd = 3.5 * bump(t, k.f1[0], 1.1) + 3. * bump(t, k.f2[0], 1.1);
+                let bojd = 3.5 * bump(t, k.f1[0], 1.1) + 3. * bump(t, k.f2[1], 1.1);
                 // gräset närmast oss glider fortare: det täcker kapybaran när bussen bromsar, och är förbi när den sitter
                 let [ny, nh, nf] = NARA; let d = x0 - self.stopp.x - self.stopp.kryp; let nx = self.stopp.x + self.stopp.kryp - 30. + d * if d > 0. { 1. } else { nf };   // fram till stoppet följer gräset kapybaran, så att den är gömd hela vägen in
                 fframes::svgr!(<g>{i(VASS, -330., 780., 330.)}{i(GRASHOG, 470., 786., 270.)}{i(GRASHOG, -560., 790., 210.)}{stall_lut(t, VASSTRA, x0 + STRA[0], STRA[1], STRA[2], false, bojd, ctx)}{i(GRASLAG, 330., 802., 74.)}{kapy}{faglar}{i(GRASLAG, 690., 812., 92.)}{bild(GRASHOG, nx - 0.3 * nh, ny, nh, true, ctx)}{bild(GRASHOG, nx + 0.42 * nh, ny + 8., 0.96 * nh, false, ctx)}{bild(GRASLAG, nx, ny + 10., 0.52 * nh, false, ctx)}</g>)
