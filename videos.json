@@ -27491,5 +27491,13 @@
   "file": "produktion/youtube/alfabet/abc-vaska/ae/film/abc-vaska-ae-snabb.mp4",
   "status": "granska",
   "name": "ABC väska Ä"
+ },
+ "108-en": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/108-en-1231-0926.mp4",
+  "duration": 326.8,
+  "rendered": "2026-12-31 09:27 (Första engelska förhandsvisningen, halv storlek. Shannys röst, ingen människa har lyssnat. Bilden är den godkända svenska filmen, omtajmad till de engelska replikerna. Nallens hej är bytt mot ett ljud utan ord. Titel och YouTube-text i en/youtube.md är inte sedda än. Mjölkraden är kvar: Warm milk for the teddy bear / And milk comes from the cow.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
+  "status": "granska",
+  "name": "108 The Bus to the Farm (engelska)"
  }
 }
