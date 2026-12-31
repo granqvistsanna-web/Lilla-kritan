@@ -53,6 +53,12 @@ uv run --with pillow --with numpy motor/mat-hand.py s
 cd s && cargo run --release -q -- tid 1c+1.6 g4+2
 ```
 
+Hela ljudlistan, en rad per ljud med fil, tid och styrka (för att se vad som ligger över Malins röst; tillagt 31/12 för Ä):
+
+```bash
+cd s && cargo run --release -q -- ljud
+```
+
 ```bash
 cd s && bash ../../../../../verktyg/rendera-plats.sh cargo run --release -q -- frame 33.5s,220.5s -o /tmp/s-prov
 ```

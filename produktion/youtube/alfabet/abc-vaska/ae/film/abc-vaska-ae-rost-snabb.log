@@ -1,0 +1,16 @@
+plats 1: /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/plan-abc-vaska-224c04/target-rust/release/abc_vaska_ae render --draft -o film/abc-vaska-ae-rost-snabb.mp4
+rendering 8568 frames
+frames 857/8568 (10%) 21.3s
+frames 1714/8568 (20%) 35.0s
+WARN  usvgr::parser::image: Image has an invalid size. Skipped.
+frames 2571/8568 (30%) 52.6s
+frames 3428/8568 (40%) 72.5s
+frames 4284/8568 (50%) 86.3s
+frames 5141/8568 (60%) 102.2s
+frames 5998/8568 (70%) 117.3s
+frames 6855/8568 (80%) 135.2s
+frames 7712/8568 (90%) 152.1s
+frames 8568/8568 (100%) 170.8s
+encoding audio
+wrote film/abc-vaska-ae-rost-snabb.mp4 in 193.3s
+film/abc-vaska-ae-rost-snabb.mp4 frames 0..8568 (0.00s..285.60s) 960x540 in 193.3s

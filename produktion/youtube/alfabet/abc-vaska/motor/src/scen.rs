@@ -135,7 +135,7 @@ impl M {
         let mut l = self.b.ute(self, ctx, t, sl.id, s);
         let r = &self.f.ritad;
         let b = r.wh[0] * r.skala;
-        let ritad = (t >= self.t0("g4") + 0.8).then(|| svgr!(<g>{self.skugga(r.x, r.fot + 5., b * 0.46, 11., 0.12)}{star_bild(ctx, r.bild, r.wh, r.x, r.fot, b)}</g>));
+        let ritad = (t >= self.t0("g4") + 0.8 && self.b.ritad_syns(self, t)).then(|| svgr!(<g>{self.skugga(r.x, r.fot + 5., b * 0.46, 11., 0.12)}{star_bild(ctx, r.bild, r.wh, r.x, r.fot, b)}</g>));
         let vx = self.b.vaskan_x(self, t);
         let mut saker: Vec<Svgr<'a>> = vec![];
         for h in self.f.hopp {

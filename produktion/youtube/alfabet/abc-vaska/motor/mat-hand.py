@@ -19,9 +19,10 @@ subprocess.run(["cargo", "build", "--release", "-q"], cwd=HAR, check=True, stder
 prog = str(ROT / f"target-rust/release/abc_vaska_{sys.argv[1]}")
 kor = lambda *a: subprocess.run([prog, *a], cwd=HAR, check=True, capture_output=True, text=True).stdout.split("\n")[:-1]
 jobb = []      # (namn, tid, bild, vinkel, skala, gissning)
+slagen = {r.split()[0] for r in kor("tid")}      # en slinga utan frågan (e) mäts i närbilden (d): samma pose
 for r in kor("saker"):
     i, bild, v, sk = r.split(); v, sk = float(v), float(sk)
-    jobb.append((f"{bild} hand", f"{i}e+0.3", bild, v, sk, (960, 450)))
+    jobb.append((f"{bild} hand", f"{i}e+0.3" if f"{i}e" in slagen else f"{i}d+0.3", bild, v, sk, (960, 450)))
     if i != "3": jobb.append((f"{bild} slapp", f"{i}g+{0.6 - 1 / 30:.4f}", bild, v, sk, (950, 430)))
 for x in sys.argv[sys.argv.index("--till") + 1:] if "--till" in sys.argv else []:
     nar, bild, v, sk, var = x.split(":"); jobb.append((f"{bild} {nar}", nar, bild, float(v), float(sk), tuple(map(int, var.split(",")))))
