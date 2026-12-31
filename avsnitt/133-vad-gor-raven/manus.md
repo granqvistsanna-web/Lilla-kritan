@@ -10,10 +10,10 @@ Idé: Sanna 2026-12-27 (*"plan more but with fox and lamm 109-ny Vad gör älgen
 |---|---|---|
 | 1 · Manus | ✅ godkänt av Sanna 2026-12-27 (*"Godkänn manuset"*). Förslagen under *Öppet* gäller tills Sanna säger annat | den här filen, [`rost.txt`](rost.txt) |
 | 2 · Stillbilder och saker | ✅ godkända av Sanna 2026-12-27 (*"Blå, spela in"*): tolv bilder, alla nio orden går att visa med riggarna och sakerna som finns. Väggen är **blå** `#5A93C0` | [`grepp/grepp.jpg`](grepp/grepp.jpg), [`grepp/vaggfarger.jpg`](grepp/vaggfarger.jpg), *Greppen* |
-| 3 · Röst | ✅ får spelas in (Sanna 2026-12-27), **inte inspelad**: kontot hade 0 krediter. Ligger sist i kön till 28/12 (`produktion/youtube/inspelning-2026-12-28/alla.py`): en tagning, 60 rader, 1 572 tecken med taggarna. Omtagningar kräver ett nytt ja | [`rost.txt`](rost.txt) |
-| 4 · Ljud | förslag, allt finns i ljudbanken. Ingen har lyssnat för den här filmen | *Ljuden* |
-| 5 · Animatik | första versionen godkänd 2026-12-27 (*"Godkänn animatiken"*). Därefter Sanna samma kväll: krypningen ser *"very odd"* ut (*"im not sure if these characters ca krypa"*), *kikar* ser ut som att gömma sig (*"maybe change to hiding"*) och *viftar* ska bli tydligare. **Version 2 godkänd för inspelning av Sanna samma kväll (*"Ja, slå ihop"*):** *kikar* → *gömmer sig*, *kryper* → *springer* (Claudes förslag), *viftar* med händerna på magen och större vift. Repliklängderna är uppskattade ur texten; när röstfilerna ligger i `assets/ljud/roster/vad-gor-raven/` räknas tiderna om av sig själva | `film/animatik-tre-ord.mp4` (de tre ändrade orden, 1:14) och `film/animatik.mp4` (första versionen), båda utanför git, [`fframes/src/main.rs`](fframes/src/main.rs), `bash fframes/animatik.sh` |
-| 6 · Scenen | – (fframes, som 109) | – |
+| 3 · Röst | inspelad (Malin), delad i 60 filer i `assets/ljud/roster/vad-gor-raven/`. Kontrollerad 2026-12-30 med whisper och nivåmätning: rätt rad i alla 60, ingen fil börjar eller slutar mitt i ett ord. Whisper hör *även* för *räven* i 26 och 43. **Ingen har lyssnat** | [`rost.txt`](rost.txt) |
+| 4 · Ljud | inlagda 2026-12-30 ur ljudbanken, inget nytt gjort. `frukt-kast-1` har två varianter i tonhöjd (0,93 och 1,07) för kottarna som kommer tillbaka, i `fframes/ljud/`. **Ingen har lyssnat** | *Ljuden* |
+| 5 · Animatik | första versionen godkänd 2026-12-27 (*"Godkänn animatiken"*). Därefter Sanna samma kväll: krypningen ser *"very odd"* ut (*"im not sure if these characters ca krypa"*), *kikar* ser ut som att gömma sig (*"maybe change to hiding"*) och *viftar* ska bli tydligare. **Version 2 godkänd för inspelning av Sanna samma kväll (*"Ja, slå ihop"*):** *kikar* → *gömmer sig*, *kryper* → *springer* (Claudes förslag), *viftar* med händerna på magen och större vift. Repliklängderna är uppskattade ur texten; när röstfilerna ligger i `assets/ljud/roster/vad-gor-raven/` räknas tiderna om av sig själva | `film/animatik-tre-ord.mp4` (de tre ändrade orden, 1:14) och `film/animatik.mp4` (första versionen), båda utanför git, [`fframes/src/main.rs`](fframes/src/main.rs) |
+| 6 · Scenen | förhandsvisning i 1080p byggd 2026-12-30 i fframes, 4:05 med prenumerera-kortet. **Väntar på Sannas granskning** (kortet 133, [förhandsvisning 1](https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/133-1230-1324.mp4)). `qa-film.sh` utan anmärkning, −13,6 LUFS. Mot animatiken: introt med titeln som i 112, tassen ligger på kotten, kottarna som kommer tillbaka fångas bredvid kroppen och aldrig framför ansiktet, händerna glider till magen i *viftar* | [`fframes/src/main.rs`](fframes/src/main.rs), `bash fframes/rendera.sh` och sedan `bash film/satt-ihop.sh` → `film/avsnitt-133.mp4` (utanför git) |
 
 ## Kort
 
@@ -30,7 +30,7 @@ Idé: Sanna 2026-12-27 (*"plan more but with fox and lamm 109-ny Vad gör älgen
 | **Gåtan** | vem kastar tillbaka kottarna? |
 | **Skämtet** | räven gömmer sig bakom stubben, men öronen och den stora svansen sticker ut |
 | **Musik** | ingen ny: `gissa-glad-plockig` på 0,2 som i 109 |
-| **Längd** | ca 4 min före prenumerera-kortet, se *Längden* |
+| **Längd** | 3:58 före prenumerera-kortet |
 
 ## Saker på papperet
 
@@ -120,7 +120,7 @@ Slingan är receptets: handlingen först → frågan → **gisspaus 2,5 s** → 
 | 50 | Kameran glider upp till den tomma väggen. Nio märken faller in i två rader | En gång till! | `glimt-2`, `pop` |
 | 51–59 | Ett märke i taget studsar till på sitt ord, ca 2,5 s var | Smyger! Gömmer sig! Balanserar! Ramlar! Kastar! Fångar! Springer! Skakar på sig! Viftar! | handlingens ljud lågt |
 | **Hej då** | | | |
-| 60 | Kameran glider ner. Räven och lammet står bredvid varandra med var sin kotte och vinkar med den lediga armen, räven och lammet på sina hej då | Hej då, räven! Hej då, lammet! Vi ses! | `rav-gullig-8`, `ba-gullig-8` |
+| 60 | Kameran glider ner. Räven och lammet står bredvid varandra med kottarna på golvet och vinkar, räven och lammet på sina hej då | Hej då, räven! Hej då, lammet! Vi ses! | `rav-gullig-8`, `ba-gullig-8` |
 | – | Prenumerera-kortet | – | – |
 
 ## Klistermärkesarket
@@ -180,7 +180,7 @@ Ingen CC BY-krediterad fil används i förslaget. Kontrolleras mot filmens ljudl
 
 ## Längden
 
-Uppskattning med 109:s tempo: början 12 s, smyger 17, gömmer sig 18, balanserar 18, ramlar 25, kastar 21, fångar 25, springer 32, skakar på sig 19, viftar 22, arket 26, hej då 6 = 241 s, alltså **ca 4:00**. Räknas om ur röstfilerna.
+Uppskattning med 109:s tempo: början 12 s, smyger 17, gömmer sig 18, balanserar 18, ramlar 25, kastar 21, fångar 25, springer 32, skakar på sig 19, viftar 22, arket 26, hej då 6 = 241 s, alltså **ca 4:00**. **Med röstfilerna (2026-12-30): 238 s, 3:58.**
 
 ## Öppet
 
