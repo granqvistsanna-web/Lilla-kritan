@@ -27515,5 +27515,13 @@
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
   "status": "granska",
   "name": "128 The Bus to Berlin (engelska)"
+ },
+ "130-en": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/130-en-1231-0928.mp4",
+  "duration": 318.5,
+  "rendered": "2026-12-31 09:29 (Första engelska förhandsvisningen, halv storlek. Shannys röst, ingen människa har lyssnat. Bilden är den godkända svenska filmen, omtajmad till de engelska replikerna. Nallens hej är bytt mot ett ljud utan ord. Titel och YouTube-text i en/youtube.md är inte sedda än. Öppnar med Washington, D.C. och the capital city of the United States. Mjölkraden är kvar.)",
+  "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-en-snabb.mp4",
+  "status": "granska",
+  "name": "130 The Bus to Washington, D.C. (engelska)"
  }
 }
