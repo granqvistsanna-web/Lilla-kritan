@@ -187,7 +187,7 @@ Vad fattas här? Vem är det som ryter? Det är ju älgen! Ett lejon! Lejon bör
 
 **5 Lastbilen**
 
-Och vad fattas här? Oj! Vad stort det låter! En liten, liten lastbil! En lastbil! Lastbil börjar på Ell. Lastbilen ligger i väskan.
+Och vad fattas här? Oj! Den låter jättestor! En liten, liten lastbil! En lastbil! Lastbil börjar på Ell. Lastbilen ligger i väskan.
 
 **Full väska**
 

@@ -34,7 +34,7 @@
 31-lejon-borjar-pa-ell  [warm] Lejon börjar på Ell.
 32-lejonet-ligger-i-vaskan  [warm] Lejonet ligger i väskan.
 33-och-vad-fattas-har  [curious] Och vad fattas här?
-34-oj-vad-stort-det-later  [surprised] Oj! Vad stort det låter!
+34-oj-den-later-jattestor  [surprised] Oj! Den låter jättestor!
 35-en-liten-liten-lastbil  [happy] En liten, liten lastbil!
 36-en-lastbil  [happy] En lastbil!
 37-lastbil-borjar-pa-ell  [warm] Lastbil börjar på Ell.

@@ -49,7 +49,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | `3d`–`3f` | Närbild på tältet med älgen i kanten. Frågan, K:et skakar på sig. Närbild: älgen är tveksam och skakar på huvudet | [happy] Ett tält! · [curious] Börjar tält på Kå? · [thoughtful] Nej. Tält börjar på Te. |
 | `3g` | Älgen tittar på tältet och på väskan, lite ledsen, och skjuter tältet framför sig ut åt höger. Älgen kommer tillbaka och rycker på sig | [warm] Tältet får stanna hemma. |
 | **4 Klockan** `4q`–`4r` | Uppifrån: två fack är tomma. Närbild på klockans siluett. Paus 3 s | [curious] Vad fattas här? |
-| `4a`–`4b` | Ut åt vänster. Det blir **tyst**. Sedan **RIIING!** K:et hoppar till, väskan skakar | [surprised] Oj! Vad var det? |
+| `4a`–`4b` | Ut åt vänster. Det blir **tyst**. Sedan **RIIING!** K:et hoppar till, väskan skakar | [surprised] Nämen! Vad var det? |
 | `4c`–`4x` | In med klockan. Den ringer så att hela älgen skakar. Älgen trycker den mot magen, och den tystnar. Älgen pustar ut | [warm] Nu är den tyst. |
 | `4d`–`4i` | Närbild, påståendet (K:et svarar ja), kastet, väskan uppifrån. När klockan landar säger den ett enda litet *pling* | [happy] En klocka! · [warm] Klocka börjar på Kå. · [warm] Klockan ligger i väskan. |
 | **5 Kudden** `5q` | Uppifrån, närbild på kuddens siluett. Paus 3 s | [curious] Och vad fattas här? |

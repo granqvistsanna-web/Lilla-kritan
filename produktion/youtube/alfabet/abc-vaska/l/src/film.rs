@@ -67,7 +67,7 @@ const SLAG: &[Slag] = &[
     // 5 lastbilen låter jättestor
     slag("5q", Uppifran, 4.4, &[(0.4, "Och vad fattas här?")]),
     slag("5a", Sidan, 2.3, &[]),
-    slag("5b", Sidan, 2.8, &[(1.0, "Oj! Vad stort det låter!")]),
+    slag("5b", Sidan, 2.8, &[(1.0, "Oj! Den låter jättestor!")]),
     slag("5x", Sidan, 5.2, &[]),
     slag("5y", Sidan, 2.8, &[(0.5, "En liten, liten lastbil!")]),
     slag("5d", Sidan, 2.4, &[(0.4, "En lastbil!")]),

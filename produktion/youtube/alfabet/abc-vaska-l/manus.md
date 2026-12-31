@@ -51,7 +51,7 @@ Rörelsen först, Malin 0,4–0,8 s efter. Slingans steg (a idén, b letar, c in
 | `4x` | Lejonet tittar in vid högra kanten, i höjd med älgens hand. Det tittar åt vänster, åt höger, *raah*, och nickar. Bakom det syns ett horn, sedan ett till, och så hela älgen, som ryter med | [happy] Det är ju älgen! |
 | `4d`–`4i` | Närbild, påståendet (L:et svarar ja), kastet, väskan uppifrån. När lejonet landar säger det ett pyttelitet *raah* | [happy] Ett lejon! · [warm] Lejon börjar på Ell. · [warm] Lejonet ligger i väskan. |
 | **5 Lastbilen** `5q` | Uppifrån, närbild på lastbilens siluett. Paus 3 s | [curious] Och vad fattas här? |
-| `5a`–`5b` | Ut åt vänster. **BRUM!** Något jättestort startar. Väskan skallrar och L:et guppar | [surprised] Oj! Vad stort det låter! |
+| `5a`–`5b` | Ut åt vänster. **BRUM!** Något jättestort startar. Väskan skallrar och L:et guppar | [surprised] Oj! Den låter jättestor! |
 | `5x` | Älgen går in i sidled från vänster och vinkar in den, med armarna rakt ut åt sidorna som en vakt: hit, hit, stopp. In rullar en **pytteliten** lastbil. *Brum*, säger den, tunt. Älgen lutar sig ner och tittar | [happy] En liten, liten lastbil! |
 | `5d`–`5i` | Älgen lyfter upp den, hjulen snurrar i luften. Närbild, påståendet, kastet, väskan uppifrån, dansen | [happy] En lastbil! · [warm] Lastbil börjar på Ell. · [warm] Lastbilen ligger i väskan. |
 | **Full väska** `f1` | Uppifrån. Varje sak poppar på sitt ord. L:et säger sin ton | [curious] Vad ligger i väskan? · [happy] Lykta. · [happy] Lök. · [happy] Lejon. · [happy] Lastbil. · [happy] Alla börjar på Ell! |
