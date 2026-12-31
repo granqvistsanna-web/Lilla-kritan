@@ -20,7 +20,7 @@ const EK_X: f64 = 550.;
 const EK_B: f64 = 1000.;
 
 // Bullen och boken kan också hållas framför magen och lyftas mot munnen (grepp_fram, mun): bullen när älgen luktar på den och äter, boken när älgen läser
-const BANAN: SakTal = sak("banan.png", 420., 389., (48., 266.), (48., 266.), 0.7, None, &[]);
+const BANAN: SakTal = sak("banan.png", 420., 389., (47., 319.), (48., 266.), 0.7, None, &[]);
 const BULLE: SakTal = sak("bulle.png", 420., 415., (210., 385.), (15., 255.), 0.62, None, &[[212., 42., 82.], [140., 28., 72.], [284., 28., 72.]]);      // tuggan: tre bågar bredvid varandra, mitten först
 const FILT: SakTal = sak("filt.png", 700., 283., (520., 262.), (520., 262.), 0.6, None, &[]);
 const BLABAR: SakTal = sak("blabar.png", 420., 374., (210., 345.), (210., 345.), 0.62, None, &[]);
@@ -107,7 +107,7 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [191.5, 116.5, 640., 291.], plagg_under: false,      // halmhatten
     ting: [
-        Ting { bild: "banan", wh: [420., 389.], ord: "banan", tal: &BANAN, v: -50., ut: 1., hand: [987., 438.], slapp: [965., 432.] },
+        Ting { bild: "banan", wh: [420., 389.], ord: "banan", tal: &BANAN, v: -50., ut: 1., hand: [963., 418.], slapp: [941., 412.] },
         Ting { bild: "bulle", wh: [420., 415.], ord: "bulle", tal: &BULLE, v: -12., ut: -1., hand: [938., 448.], slapp: [916., 440.] },
         Ting { bild: "filt", wh: [700., 283.], ord: "filt", tal: &FILT, v: -6., ut: 1., hand: [865., 490.], slapp: [899., 448.] },
         Ting { bild: "blabar", wh: [420., 374.], ord: "blåbär", tal: &BLABAR, v: -12., ut: -1., hand: [942., 461.], slapp: [919., 451.] },

@@ -8,7 +8,7 @@ const TULPAN: SakTal = sak("tulpan.png", 320., 560., (160., 522.), (160., 470.),
 const TROJA: SakTal = sak("troja-ritas-av-filmen", 560., 352., (280., 322.), (280., 322.), 0.60, None, &[]);
 const KAKA: SakTal = sak("kaka.png", 560., 558., (280., 520.), (280., 520.), 0.504, None, &[]);
 const TAG: SakTal = sak("tag.png", 560., 253., (290., 228.), (290., 228.), 0.62, None, &[]);
-const TUTA: SakTal = sak("tuta.png", 560., 320., (398., 262.), (398., 262.), 0.504, None, &[]);
+const TUTA: SakTal = sak("tuta.png", 560., 320., (395., 286.), (398., 262.), 0.504, None, &[]);
 
 const SLAG: &[Slag] = &[
     // öppningen: hatten fortsätter när älgen bromsar. Älgen hälsar tillbaka med en stor vink och sitt hej-ljud, och svarar med hatten (receptets Älgen hälsar)
@@ -101,7 +101,7 @@ const FILM: Film = Film {
         Ting { bild: "troja", wh: [560., 352.], ord: "tröja", tal: &TROJA, v: -10., ut: -1., hand: [960., 620.], slapp: [926., 454.] },
         Ting { bild: "kaka", wh: [560., 558.], ord: "kaka", tal: &KAKA, v: -8., ut: 1., hand: [943., 437.], slapp: [953., 465.] },
         Ting { bild: "tag", wh: [560., 253.], ord: "tåg", tal: &TAG, v: -8., ut: -1., hand: [946., 488.], slapp: [926., 474.] },
-        Ting { bild: "tuta", wh: [560., 320.], ord: "tuta", tal: &TUTA, v: -8., ut: 1., hand: [903., 505.], slapp: [883., 501.] },
+        Ting { bild: "tuta", wh: [560., 320.], ord: "tuta", tal: &TUTA, v: -8., ut: 1., hand: [903., 495.], slapp: [883., 491.] },
     ],
     slag: SLAG,
     ja_s: [4.0, 1.3, 5.0, 1.2, 1.2],

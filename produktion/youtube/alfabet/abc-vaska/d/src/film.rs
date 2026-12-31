@@ -5,12 +5,12 @@ use fframes::{FFramesContext, Svgr, svgr};
 
 const DUK: SakTal = sak("duk.png", 640., 639., (586., 590.), (586., 590.), 0.46, None, &[]);
 const DOMINO: SakTal = sak("domino.png", 640., 561., (320., 530.), (320., 530.), 0.46, None, &[]);
-const fn vind(fil: &'static str) -> SakTal { sak(fil, 700., 881., (350., 800.), (350., 800.), 0.44, None, &[]) }
+const fn vind(fil: &'static str) -> SakTal { sak(fil, 700., 881., (382., 854.), (350., 800.), 0.44, None, &[]) }
 /// vindsnurran i 24 lägen, 15 grader emellan
 const VIND: [SakTal; 24] = [vind("vind-00.png"), vind("vind-01.png"), vind("vind-02.png"), vind("vind-03.png"), vind("vind-04.png"), vind("vind-05.png"), vind("vind-06.png"), vind("vind-07.png"),
     vind("vind-08.png"), vind("vind-09.png"), vind("vind-10.png"), vind("vind-11.png"), vind("vind-12.png"), vind("vind-13.png"), vind("vind-14.png"), vind("vind-15.png"),
     vind("vind-16.png"), vind("vind-17.png"), vind("vind-18.png"), vind("vind-19.png"), vind("vind-20.png"), vind("vind-21.png"), vind("vind-22.png"), vind("vind-23.png")];
-const DIADEM: SakTal = sak("diadem.png", 660., 650., (490., 600.), (490., 600.), 0.42, None, &[]);
+const DIADEM: SakTal = sak("diadem.png", 660., 650., (549., 586.), (490., 600.), 0.42, None, &[]);
 /// dynan i handen, och framför magen som en ratt: klövarna på kanterna, RATT_R från mitten (riggpx)
 const DYNA: SakTal = sak("dyna.png", 700., 478., (350., 440.), (24., 239.), 0.42, None, &[]);
 const RATT_R: f64 = 326. * 0.42;
@@ -97,8 +97,8 @@ const FILM: Film = Film {
     ting: [
         Ting { bild: "duk", wh: [640., 639.], ord: "duk", tal: &DUK, v: -5., ut: -1., hand: [844., 444.], slapp: [822., 443.] },
         Ting { bild: "domino", wh: [640., 561.], ord: "domino", tal: &DOMINO, v: -5., ut: 1., hand: [951., 446.], slapp: [927., 434.] },
-        Ting { bild: "vindsnurra", wh: [497., 760.], ord: "vindsnurra", tal: &VIND[0], v: -10., ut: -1., hand: [940., 429.], slapp: [910., 390.] },
-        Ting { bild: "diadem", wh: [660., 650.], ord: "diadem", tal: &DIADEM, v: -5., ut: 1., hand: [892., 447.], slapp: [873., 439.] },
+        Ting { bild: "vindsnurra", wh: [497., 760.], ord: "vindsnurra", tal: &VIND[0], v: -10., ut: -1., hand: [925., 411.], slapp: [895., 372.] },
+        Ting { bild: "diadem", wh: [660., 650.], ord: "diadem", tal: &DIADEM, v: -5., ut: 1., hand: [872., 454.], slapp: [853., 446.] },
         Ting { bild: "dyna", wh: [700., 478.], ord: "dyna", tal: &DYNA, v: -5., ut: -1., hand: [952., 468.], slapp: [930., 456.] },
     ],
     slag: SLAG,

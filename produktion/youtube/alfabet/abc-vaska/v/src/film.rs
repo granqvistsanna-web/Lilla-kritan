@@ -4,8 +4,8 @@
 use abc_vaska::*;
 use fframes::{FFramesContext, Svgr, svgr};
 
-const VANTAR: SakTal = sak("vantar.png", 700., 508., (350., 470.), (350., 470.), 0.46, None, &[]);
-const VAST: SakTal = sak("vast.png", 616., 640., (308., 600.), (308., 600.), 0.46, None, &[]);
+const VANTAR: SakTal = sak("vantar.png", 700., 508., (325., 451.), (350., 470.), 0.46, None, &[]);
+const VAST: SakTal = sak("vast.png", 616., 640., (324., 619.), (308., 600.), 0.46, None, &[]);
 const KORG: SakTal = sak("korg.png", 599., 640., (300., 600.), (300., 600.), 0.42, None, &[]);
 const VAFFLA: SakTal = sak("vaffla.png", 640., 625., (320., 590.), (320., 590.), 0.44, None, &[]);
 const DRUVOR: SakTal = sak("druvor.png", 585., 700., (292., 660.), (292., 660.), 0.44, None, &[]);
@@ -90,8 +90,8 @@ const FILM: Film = Film {
     kontur: include_str!("../data/bokstav-kontur.json"), matt: include_str!("../data/matt.json"),
     plagg: [297.8, 51.4, 416.0, 279.6], plagg_under: false,
     ting: [
-        Ting { bild: "vantar", wh: [700., 508.], ord: "vantar", tal: &VANTAR, v: -4., ut: 1., hand: [954., 459.], slapp: [931., 449.] },
-        Ting { bild: "vast", wh: [616., 640.], ord: "väst", tal: &VAST, v: -4., ut: -1., hand: [951., 434.], slapp: [921., 420.] },
+        Ting { bild: "vantar", wh: [700., 508.], ord: "vantar", tal: &VANTAR, v: -4., ut: 1., hand: [964., 466.], slapp: [941., 456.] },
+        Ting { bild: "vast", wh: [616., 640.], ord: "väst", tal: &VAST, v: -4., ut: -1., hand: [944., 427.], slapp: [914., 413.] },
         Ting { bild: "korg", wh: [599., 640.], ord: "korg", tal: &KORG, v: -4., ut: 1., hand: [952., 442.], slapp: [928., 415.] },
         Ting { bild: "vaffla", wh: [640., 625.], ord: "våffla", tal: &VAFFLA, v: -4., ut: -1., hand: [950., 436.], slapp: [926., 426.] },
         Ting { bild: "druvor", wh: [585., 700.], ord: "vindruvor", tal: &DRUVOR, v: -4., ut: 1., hand: [950., 427.], slapp: [924., 415.] },

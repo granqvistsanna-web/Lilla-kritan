@@ -35,7 +35,13 @@ uv run --with pillow --with numpy --with scipy --with opencv-python-headless mot
 
 **4. Filmen.** Fyll i `s/src/film.rs`: sakerna (`sak(…)` och `ting`), `SLAG` med replikerna ur manuset, färgerna, och skämten i krokarna nedan. Måtten (`wh`) tas ur `s/data/matt.json`. Stämmer de inte, eller fattas ett slag, stannar programmet och säger vilket.
 
-**5. Handmåtten.** Mäter `hand` och `slapp` för varje sak. Klistra in raderna i `ting`. Kör om när du har ändrat en saks grepp, vinkel eller storlek:
+**5. Greppet och handmåtten.** Först greppet (receptets *Greppet*): bara klöven ligger på saken, underarmen är fri. Ingen rendering behövs, raderna ska sluta med *ok*, och arket visar varje sak i handen:
+
+```bash
+uv run --with pillow --with numpy motor/qa-grepp.py s --foresla --ark /tmp/grepp
+```
+
+Sedan mäts `hand` och `slapp` för varje sak. Klistra in raderna i `ting`. Kör om båda när du har ändrat en saks grepp, vinkel eller storlek:
 
 ```bash
 uv run --with pillow --with numpy motor/mat-hand.py s
@@ -120,6 +126,7 @@ Funktioner i `impl Bokstav`. Bara `film` och `ute_bak` måste skrivas. `t` är s
 | `pa_market` | något som har landat på bokstavens märke (popcorn, stänk), i märkets egna mått: mitten 0, 0, radien 105 |
 | `kast` | sakens egen bana i luften, utöver motorns båge: `[x, y, grader]` för u 0–1. Låt den vara 0 vid 0 och 1 |
 | `i_facket` | en liten rörelse när saken har landat i facket (s från landningen): `[x, y, grader]` |
+| `hel_arm` | hela armen ligger framför saken i handen, klippt vid kroppens kant, i stället för en klöv som tonar ut mitt i saken (Sanna 30/12). Standard `true` för alla bokstäver; `false` ger bilden som i B-facit |
 | `tyst` | filmens bakgrundsmusik är tyst mellan tiderna, `vec![[från, till]]` i sekunder i filmen (radion i R spelar sin egen musik). Tonas ut 0,15 s och in 0,4 s, och låten börjar om från början, på en taktstart. Tom lista som standard: då är ljudet oförändrat |
 | `landljud` | sakens eget ljud efter landningen i stället för motorns ton: `Some(("ding-1", 0.5))` |
 | `rost` | Malins röst när den är inspelad och delad: `("alfabet/abc-vaska-s", ROST)`, mappen under `assets/ljud/roster/` och en fil per replik i slagens text, i filmens ordning. `python3 motor/rost-tider.py s` skriver listan och visar var rösten inte får plats (under 0,6 s till nästa replik, eller slut efter slaget). Med röst tas textremsan bort och ljudet dubblas inte längre. Tom som standard: då är allt som förut (B) |
@@ -165,6 +172,7 @@ Det lägger kritövergången (regnbågen, `verktyg/kritovergang`) över klippet 
 - Älgen på något högt: `p.golv = [höjd, skuggans höjd, skuggans styrka]` i riggpx. Utan skuggans höjd blir skuggan en mörk fläck nere på framsidan.
 - Tomma armar: `R.satt(f, p, arm, höjd, k)` göms bakom kroppen mellan ca −11 och 43 grader. Håll dig över 48 eller låt armen vila. En hand på en punkt: `p.rack[0]` och `p.mal[0]` (K:s `f2`).
 - Handen hålls över ca 38 grader, annars hamnar saken över ansiktet.
+- Armen som håller saken ritas ovanpå den (`hel_arm`, på för alla bokstäver sedan 30/12). Lägg aldrig en sak över armen i egen kod, och ge varje ny `SakTal` ett grepp i sakens nedre kant (`motor/qa-grepp.py`).
 - Framme: väskan till vänster, älgen i mitten, det kritan ritar till höger. Tomt bakom teckningen.
 - `Hopp.hojd` är bågens höjd när en sak hoppar ur väskan framme: 330 räcker när den landar mellan väskan och älgen, 800 när den ska över älgens horn.
 - Mycket ljusa saker (kartan): sätt `VITKANT` i `bilder.py`, annars hamnar den mörkare linjen inne i saken. Titta alltid på siluetternas färg, `SILUETT` byter den.
