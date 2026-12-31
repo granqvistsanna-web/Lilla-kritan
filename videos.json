@@ -27228,9 +27228,11 @@
   "duration": 24.3,
   "rendered": "2026-12-29 19:51 (ny, stående helskärm, 24 s)",
   "file": "avsnitt/067-grodan-och-badbollen-i-boken/shorts/02-vem-kommer-i-vassen-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 067-2: Vem kommer i vassen",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-31 17:00",
+  "youtube": "https://youtube.com/shorts/_S8AKqCrE1I"
  },
  "short-067-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-067-3-staende-1229-1951.mp4",
