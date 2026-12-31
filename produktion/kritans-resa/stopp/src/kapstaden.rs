@@ -34,7 +34,7 @@ pub fn husraden<'a>(x: f64, y: f64, h: f64, n: usize, liten: bool, mark: f64, di
     let bort: Vec<Svgr<'a>> = (0..m).filter(|&i| syns(x + lucka * i as f64, wb)).map(|i| bild(bak, x + 0.03 * w + lucka * (i as f64 + 0.5), y - 0.5 * h, 1.02 * hb * (lucka / wb).max(1.), i % 2 == 1, ctx)).collect();
     let fram: Vec<Svgr<'a>> = (0..n).filter(|&i| syns(x + w * i as f64, w)).map(|i| bild(rad, x + w * (i as f64 + 0.5), y, h, false, ctx)).collect();
     let (g, gx, gb) = (0.075 * h, x - 0.05 * h, hel + 0.1 * h);
-    fframes::svgr!(<g filter={dis.to_string()}><ellipse cx={gx + gb / 2.} cy={mark} rx={0.505 * gb} ry={0.3 * g} fill="#8C7F68" opacity="0.3" />{bort}{fram}<rect x={gx} y={y - 0.012 * h} width={gb} height={mark - y + 0.012 * h} rx={0.02 * h} fill="#E0D8CA" /><rect x={gx} y={mark - 0.42 * g} width={gb} height={0.42 * g} rx={0.012 * h} fill="#B5A994" /></g>)
+    fframes::svgr!(<g filter={dis.to_string()}><ellipse cx={gx + gb / 2.} cy={mark} rx={0.505 * gb} ry={0.3 * g} fill="#8C7F68" opacity="0.3" />{bort}{fram}<rect x={gx} y={y - 0.012 * h} width={gb} height={mark - y + 0.012 * h} rx={0.02 * h} fill="#CBBFAB" /><rect x={gx} y={mark - 0.42 * g} width={gb} height={0.42 * g} rx={0.012 * h} fill="#93866F" /></g>)
 }
 /// kafémannen vinkar när kiosken glider förbi mellan pärlhönan och fyren, på fyrens klocka (den börjar om vid 0 i skarven)
 const VINK: f64 = -4.2;
@@ -126,7 +126,7 @@ const GRUND: Stopp = Stopp { djur: "", spegel: false, rigg: "{}", rigg_h: 1000.,
 pub const PARLAN: Stopp = Stopp { djur: "parlhona", rigg: include_str!("../../../../avsnitt/132-bussen-till-kapstaden/dockor/parlhona/parlhona-rigg.json"), hojd: 390., fot: PARLHONA_FOT, nos_x: 60., x: 850.,
     kliv: 400., kliv_d: 1.9, repliker: [("", R05), ("", R06), ("", R07), ("", R08), ("", R10), ("", R11)], ..GRUND };
 /// fyren: x är tornets mitt när bussen rullat klart
-pub const FYREN: Stopp = Stopp { djur: "fyr", x: 1130., kliv_d: 2.6, kryp: 700., handling: Handling::Kapstaden(Fyr), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
+pub const FYREN: Stopp = Stopp { djur: "fyr", x: 1130., kliv_d: 2.6, kryp: 440., handling: Handling::Kapstaden(Fyr), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// klippgrävlingen: x är mitten på den platta stenen
 pub const KLIPPIS: Stopp = Stopp { djur: "klippgravling", rigg: include_str!("../../../../avsnitt/132-bussen-till-kapstaden/dockor/klippgravling/klippgravling-rigg.json"), hojd: KLIPP_HOJD, fot: KLIPPGRAVLING_FOT, nos_x: 60., x: 950.,
     kliv_d: 2.4, handling: Handling::Kapstaden(Klipp), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
@@ -183,25 +183,22 @@ pub const SPRATT: [(f64, bool); 5] = [(0.15, false), (0.72, true), (1.29, false)
 fn stank<'a>(u: f64, x: f64, y: f64, k: f64, fro: i64) -> Svgr<'a> {
     if !(0. ..0.75).contains(&u) { return Svgr::empty(); }
     let r: Vec<Svgr<'a>> = (0..13).filter_map(|i| { let q = fro * 31 + i; let (vx, vy) = (k * (120. + 230. * h(q)), -k * (170. + 220. * h(q + 7))); let y1 = k * (vy / k * u + 0.5 * 1500. * u * u); if y1 > 10. * k * h(q + 3) + 2. { return None; }
-        Some(fframes::svgr!(<ellipse cx={x + vx * u} cy={y + y1} rx={k * (4. + 5. * h(q + 11))} ry={k * (3.5 + 3.5 * h(q + 13))} fill={if h(q + 17) < 0.5 { "#E3CC9B" } else { "#D3B981" }} />)) }).collect();
+        Some(fframes::svgr!(<ellipse cx={x + vx * u} cy={y + y1} rx={k * (4. + 5. * h(q + 11))} ry={k * (3.5 + 3.5 * h(q + 13))} fill={if h(q + 17) < 0.5 { "#D9B97C" } else { "#C4A264" }} />)) }).collect();
     fframes::svgr!(<g>{r}</g>)
 }
 fn h(i: i64) -> f64 { let x = ((i as f64 * 12.9898).sin() * 43758.5453).abs(); x - x.floor() }
 /// den krafsade fläcken i sanden: en mörkare grop och en liten hög bakom. v: hur mycket hon har krafsat
-fn grop<'a>(x: f64, y: f64, v: f64) -> Svgr<'a> { fframes::svgr!(<g opacity={(1.4 * v).min(1.)}><ellipse cx={x} cy={y} rx={70. + 40. * v} ry={9. + 5. * v} fill="#DFC592" /><ellipse cx={x - 6.} cy={y - 1.} rx={48. + 30. * v} ry={5. + 3. * v} fill="#CFB37B" /><path d={format!("M{:.1} {:.1} q{:.1} {:.1} {:.1} 0 Z", x + 74., y + 6., 34., -30. * v, 78.)} fill="#EBD6A8" /></g>) }
+fn grop<'a>(x: f64, y: f64, v: f64) -> Svgr<'a> { fframes::svgr!(<g opacity={(1.4 * v).min(1.)}><ellipse cx={x} cy={y} rx={70. + 40. * v} ry={9. + 5. * v} fill="#D8B77A" /><ellipse cx={x - 6.} cy={y - 1.} rx={48. + 30. * v} ry={5. + 3. * v} fill="#C09C60" /><path d={format!("M{:.1} {:.1} q{:.1} {:.1} {:.1} 0 Z", x + 74., y + 6., 34., -30. * v, 78.)} fill="#EACF97" /></g>) }
 
 // ---- 2: fyren ----
-/// tornets höjd i fönstret, foten, var lyktan sitter (del av höjden ovanifrån: matt.json), och hur nära bussen den står i början
-const FYR_H: f64 = 650.; const FYR_Y: f64 = 752.; const FYR_NARA: f64 = 1.72;
+/// tornets höjd i fönstret och foten. Fyren står på marken: samma storlek hela tiden och samma fart som sanden (Sanna 30/12: "the fyr moves oddly in coming in to view").
+/// När bussen har stannat syns bara den randiga kanten till höger; resten rullar in i gisspausen
+const FYR_H: f64 = 650.; const FYR_Y: f64 = 758.;
 /// dynen: x från stoppets mitt, höjden
 const DYN_X: f64 = -590.; const DYN_H: f64 = 262.;
-/// tornets mitt i fönstret: långt bort före stoppet, närmare efteråt så att den hinner ur bild
-fn fyr_x(x0: f64) -> f64 { let d = x0 - FYREN.x; FYREN.x + d * if d > 0. { 0.25 } else { 0.8 } }
-/// vägen svänger bort från havet i gisspausen: fyren blir mindre medan kameran backar, och hela syns
-fn fyr_k(tt: &Tider, t: f64) -> f64 { 1. + (FYR_NARA - 1.) * (1. - mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4))) }
-/// den lilla båten långt ute (samma som i klippet utifrån) glider in från höger bakom tornet medan Malin frågar, så att närbilden på ränderna lever. Efter klippet utifrån har den seglat förbi
+/// den lilla båten långt ute (samma som i klippet utifrån) glider åt vänster bredvid tornet medan Malin frågar, så att närbilden på ränderna lever. Efter klippet utifrån har den seglat förbi
 fn baten<'a>(tt: &Tider, t: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let (x, y) = (1620. - 34. * (t - tt.vem), HORISONT - 30. + 1.2 * (TAU * t / 3.4).sin()); if t >= tt.k2 || x > 1720. { return Svgr::empty(); }
+    let (x, y) = (1440. - 46. * (t - tt.vem), HORISONT - 30. + 1.2 * (TAU * t / 3.4).sin()); if t >= tt.k2 || x > 1720. { return Svgr::empty(); }
     fframes::svgr!(<g><ellipse cx={x} cy={y - 1.} rx="28" ry="3" fill="#FFFFFF" opacity="0.6" /><g transform={format!("rotate({:.2} {x:.1} {y:.1})", 1.6 * (TAU * t / 4.1).sin())}>{bild(BAT, x, y + 3., 54., true, ctx)}</g></g>)
 }
 /// en större våg som rullar in: från en bit ut till vattenbrynet på 2,6 s. Havet ritas 40 px högre upp än fyren. Den börjar bakom nallen (x 330), så att den inte går över huset vid vänsterkanten
@@ -277,8 +274,8 @@ impl StoppFilm {
         if djur != Berg && t >= tt.handl - 0.25 && t < tt.k2 { return match djur { Parla => (Prov::i_bild([x + 30., 700.]), 2.3), Fyr => (Prov::i_bild([x, FYR_Y - FYR_H * (1. - LYKTA_Y)]), 2.7), _ => (Prov::i_bild([x - 10., LIGG_Y - 70.]), 2.5) }; }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
-            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Parla => [x + self.stopp.kliv + 10., 640.], Fyr => [x + 0.25 * self.stopp.kryp, 330.], Klipp => [x, LIGG_Y - 70.], Berg => [900., KANT_Y + 60.] });
-            return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], match djur { Klipp => 2.8_f64, Berg => 2.2 + 0.09 * ((t - tt.k1) / 3.5).clamp(0., 1.), _ => 2.2 }.powf(1. - u));   // berget står still: kameran kryper in 4 % under frågan, som på tåget i 129
+            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Parla => [x + self.stopp.kliv + 10., 640.], Fyr => [x + self.stopp.kryp - 40., FYR_Y - 0.42 * FYR_H], Klipp => [x, LIGG_Y - 70.], Berg => [900., KANT_Y + 60.] });
+            return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], match djur { Klipp => 2.8_f64, Berg => 2.2 + 0.09 * ((t - tt.k1) / 3.5).clamp(0., 1.), Fyr => 2.6, _ => 2.2 }.powf(1. - u));   // berget står still: kameran kryper in 4 % under frågan, som på tåget i 129
         }
         match djur { Parla => (Prov::i_bild([x + 45., 640.]), 3.4), Klipp => (Prov::i_bild([x - 95., LIGG_Y - 62.]), 3.6), _ => hel }
     }
@@ -323,11 +320,11 @@ impl StoppFilm {
                 fframes::svgr!(<g>{i(GRASTUVA2, 640., 770., 74.)}{till}{if kraf > 0. { grop(gx + 20., MARKEN + 5., kraf) } else { Svgr::empty() }}{host}{sand}{i(BUSKE, self.stopp.kliv + 40., 814., BUSK_H)}{iv(BUSKE_LITEN, -640., 812., 150.)}{i(GRASTUVA, 740., 820., 100.)}</g>)
             }
             Fyr => {
-                let (fx, k) = (fyr_x(x0), fyr_k(tt, t)); let pop = 1. + 0.03 * bump(t, tt.pop, 0.45); let g = t - tt.pop; let (hh, y) = (FYR_H * k * pop, FYR_Y + 14. * (k - 1.) / (FYR_NARA - 1.)); let form = || bild(FYREN_B, fx, y, hh, false, ctx);
+                let (fx, hh, y, g) = (x0, FYR_H, FYR_Y, t - tt.pop); let form = || bild(FYREN_B, fx, y, hh, false, ctx);
                 let gul = if (0. ..2.6).contains(&g) { let w = hh * FYREN_B.1; gulkrita::kontur("fyr", vec![form()], g, 14., [fx, y - hh / 2.], [fx - w / 2. - 50., y - hh - 50., w + 100., hh + 100.]) } else { Svgr::empty() };
                 let torn = if (-260. ..1900.).contains(&fx) { fframes::svgr!(<g>{skugga(fx, y - 2., 0.46 * hh * FYREN_B.1, 0.9)}{gul}{form()}{glimt(fx - 0.018 * hh, y - hh * (1. - LYKTA_Y) - 0.012 * hh, 0.085 * hh, t - tt.handl - 0.2)}{glimt(fx - 0.018 * hh, y - hh * (1. - LYKTA_Y) - 0.012 * hh, 0.07 * hh, t - tt.handl - 2.2)}</g>) } else { Svgr::empty() };
                 let bx = s * 0.15 + BG_FAS; let dyn_ = |b: Bild, dx: f64, y: f64, h: f64| bild(b, x0 + dx, y, h, false, ctx);   // dynerna går mjukt över i sanden: ingen skugga under
-                fframes::svgr!(<g>{baten(tt, t, ctx)}{vagen_in(t, t - tt.k3 - 0.1, bx)}{torn}{dyn_(DYN_LAG, 760., 800., 92.)}{dyn_(DYN, DYN_X, 818., DYN_H)}{dyn_(DYN_LAG, -1500., 806., 110.)}</g>)
+                fframes::svgr!(<g>{baten(tt, t, ctx)}{vagen_in(t, t - tt.k3 - 0.1, bx)}{torn}{dyn_(DYN_LAG, 30., FYR_Y + 30., 60.)}{dyn_(DYN_LAG, 760., 800., 92.)}{dyn_(DYN, DYN_X, 818., DYN_H)}{dyn_(DYN_LAG, -1500., 806., 110.)}</g>)
             }
             Klipp => {
                 if !(-1900. ..3400.).contains(&x0) { return fframes::svgr!(<g>{vag}</g>); }
@@ -355,7 +352,7 @@ impl StoppFilm {
                 let hw = HOGT_H * HOGA_HUS.1; let hogt = bild(HOGA_HUS, x0 + HOGT_R - hw / 2., 806., HOGT_H, false, ctx);
                 // konturen runt berget syns ovanför kanten: den ritas under en kopia av berget, klippt i fönstret så att den aldrig når det höga huset
                 let ovan = if (0. ..2.6).contains(&g) || efter { fframes::svgr!(<g><clipPath id="kvagg"><rect x="-60" y="-60" width="1760" height={FOT + 60.} /></clipPath><g clip-path="url(#kvagg)">{gul}{if efter { molnbank(t, 9., kx, KY, kw, ctx) } else { Svgr::empty() }}{berg(bx, KY, BERG_W, false, ctx)}{duk}</g></g>) } else { Svgr::empty() };
-                fframes::svgr!(<g>{ovan}{rad(LAGA_R - 2. * rw, 2)}{rad(LAGA_IGEN, 3)}{i(BUSKE_LITEN, 120., 770., 110.)}{i(BUSKE_LITEN, 420., 764., 96.)}{i(GRASTUVA, -60., 812., 80.)}<rect x={x0 + HOGT_R - hw - 26.} y="800" width={hw + 52.} height="20" rx="7" fill="#E0D8CA" /><rect x={x0 + HOGT_R - hw - 26.} y="811" width={hw + 52.} height="9" rx="4" fill="#B5A994" />{hogt}</g>)
+                fframes::svgr!(<g>{ovan}{rad(LAGA_R - 2. * rw, 2)}{rad(LAGA_IGEN, 3)}{i(BUSKE_LITEN, 120., 770., 110.)}{i(BUSKE_LITEN, 420., 764., 96.)}{i(GRASTUVA, -60., 812., 80.)}<rect x={x0 + HOGT_R - hw - 26.} y="800" width={hw + 52.} height="20" rx="7" fill="#CBBFAB" /><rect x={x0 + HOGT_R - hw - 26.} y="811" width={hw + 52.} height="9" rx="4" fill="#93866F" />{hogt}</g>)
             }
         };
         fframes::svgr!(<g>{vag}{scen}</g>)

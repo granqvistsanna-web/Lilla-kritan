@@ -45,6 +45,10 @@ def bortat(a):
     """vänder sig till fönstret från a (slut-tur) och går vidare i slingan bortvänd (samma bilder: slut-tur 88 = aker-loop 0)"""
     def f(t): k=(t-a)*24; return ('slut-tur',k/24) if k<88 else ('aker-loop',((k-88)%184)/24)
     return f
+def titta_vidare(fran,a,v):
+    """tittar på djuret och vänder sig sedan vidare mot fönstret i ett drag, utan att först svänga fram mot oss (137, Sanna 30/12: "polish nalle transition").
+    buss-1 från `fran` (vändningen börjar vid a). Skarven till bortat(v): buss-1 ruta 63 är samma pose som slut-tur ruta 34 (nosen 2 px isär). Ger klippen och skarvens tid"""
+    s=v+34/24; return [(fran,titta('buss-1',a,.9,4.2,s,63/24),'klipp'),(s,bortat(v),'mjuk')],s
 def tittafram(a,ut):
     """buss-1 från vila vid a: vänder sig mot fönstret, vajar kring 4 s, och är tillbaka i exakt vila vid ut"""
     def f(t):

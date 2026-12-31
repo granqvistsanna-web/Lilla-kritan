@@ -1,19 +1,19 @@
 stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-rendering 2442 frames
+rendering 2397 frames
 stoppet före: djurets högerkant i fönstret vid start -676 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -100 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1567 (ska vara < 0)
-frames 245/2442 (10%) 3.8s
-frames 489/2442 (20%) 5.8s
-frames 733/2442 (30%) 7.8s
-frames 977/2442 (40%) 9.9s
-frames 1221/2442 (50%) 12.1s
-frames 1466/2442 (60%) 13.9s
-frames 1710/2442 (70%) 15.9s
-frames 1954/2442 (80%) 18.6s
-frames 2198/2442 (90%) 21.5s
-frames 2442/2442 (100%) 23.4s
-wrote film/kapstaden-fika-kapstaden-snabb.mp4 in 24.1s
-film/kapstaden-fika-kapstaden-snabb.mp4 frames 0..2442 (0.00s..81.40s) 960x540 in 24.1s
+frames 240/2397 (10%) 17.7s
+frames 480/2397 (20%) 36.9s
+frames 720/2397 (30%) 49.5s
+frames 959/2397 (40%) 60.1s
+frames 1199/2397 (50%) 75.7s
+frames 1439/2397 (60%) 98.1s
+frames 1678/2397 (70%) 116.6s
+frames 1918/2397 (80%) 127.0s
+frames 2158/2397 (90%) 130.3s
+frames 2397/2397 (100%) 138.4s
+wrote film/kapstaden-fika-kapstaden-snabb.mp4 in 139.6s
+film/kapstaden-fika-kapstaden-snabb.mp4 frames 0..2397 (0.00s..79.90s) 960x540 in 139.7s

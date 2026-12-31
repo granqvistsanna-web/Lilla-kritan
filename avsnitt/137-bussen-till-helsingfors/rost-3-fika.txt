@@ -1,7 +1,6 @@
 24-bussen-tar-paus  [warm] Nu tar bussen en paus.
 25-vill-du-fika  [curious] Vill du fika och lära dig mer om Helsingfors, nallen?
 26-ja-vad-kul  [happy] Ja, vad kul!
-27-nallen-dricker-varm-mjolk  [warm] Mm! Nallen dricker varm mjölk.
 28-kritan-ritar  [warm] Kritan ritar …
 29-vad-blir-det  [curious] Hm … vad blir det?
 30-en-pirog  [happy] En pirog!

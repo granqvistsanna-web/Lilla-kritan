@@ -25,7 +25,7 @@ const HOR: f64 = HORISONT - 40.;
 // ---- landskapet: samma i fönstret, vägen in och fikapausen, räknat ur hur långt bussen kört ----
 fn lagen() -> &'static [f64; 4] { static L: std::sync::OnceLock<[f64; 4]> = std::sync::OnceLock::new(); L.get_or_init(|| { let f = crate::helsingfors_vag::stoppen(); let s = f[3].s(f[3].t.slut) * 0.15 + BG_FAS; if s > 3280. { eprintln!("bakgrunden hinner runt ett varv {s:.0}"); } f.map(|f| f.lag_x) }) }
 /// vikarna, från stoppets mitt: doppingens och utterns
-pub const VIK: [[f64; 2]; 2] = [[-640., 1010.], [-800., 760.]];
+pub const VIK: [[f64; 2]; 2] = [[-640., 1010.], [-610., 950.]];
 /// marken i bussens lager: (från, till). Mellan bitarna är det vatten
 pub fn marker() -> [(f64, f64); 3] { let l = lagen(); [(-9000., l[0] + VIK[0][0]), (l[0] + VIK[0][1], l[2] + VIK[1][0]), (l[2] + VIK[1][1], l[3] + 9000.)] }
 fn stranden<'a>(t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { strand(t, bx, 0., ctx) }
@@ -69,7 +69,7 @@ pub const DOPPINGEN: Stopp = Stopp { djur: "dopping", rigg: include_str!("../../
 /// kyrkan: x är mitten när bussen har rullat klart
 pub const KYRKAN: Stopp = Stopp { djur: "kyrka", x: 1180., kliv_d: 3.0, kryp: 900., handling: Handling::Helsingfors(Kyrka), repliker: [("", R12), ("", R13), ("", R14), ("", R15), ("", R16), ("", R17)], ..GRUND };
 /// uttern: x är klippans mitt
-pub const UTTERN: Stopp = Stopp { djur: "utter", rigg: include_str!("../../../../avsnitt/137-bussen-till-helsingfors/dockor/utter/utter-rigg.json"), hojd: UTTER_HOJD, fot: UTTER_FOT, nos_x: 60., x: 1230.,
+pub const UTTERN: Stopp = Stopp { djur: "utter", rigg: include_str!("../../../../avsnitt/137-bussen-till-helsingfors/dockor/utter/utter-rigg.json"), hojd: UTTER_HOJD, fot: UTTER_FOT, nos_x: 60., x: 1040.,
     kliv_d: 2.9, handling: Handling::Helsingfors(Utter), repliker: [("", R18), ("", R19), ("", R20), ("", R21), ("", R22), ("", R23)], ..GRUND };
 /// x är skorstenens mitt. repliker: 40, 41, 42, 43, 46, 47 (43b, 44 och 45 i klippet utifrån, se `Tutar`)
 pub const BATEN: Stopp = Stopp { djur: "bat", x: 1200., kliv_d: 3.0, kryp: 860., handling: Handling::Helsingfors(Bat), repliker: [("", R40), ("", R41), ("", R42), ("", R43), ("", R46), ("", R47)], ..GRUND };
@@ -130,8 +130,11 @@ const KLIPPA_H: f64 = 160.;
 const KLIPPA_D: f64 = 16.;
 /// hur djupt fötterna är när uttern simmar: bara ryggen och huvudet syns
 const DJUP: f64 = 82.;
+/// Ryggen före klivet ligger i öppet vatten mellan klippan och fönsterkanten (Sanna 30/12: "make rygg more visable"). Uttern lutar framåt med huvudet under ytan, så att bara den runda ryggen syns: aldrig halsen utan huvud.
+/// (kroppens lutning, så mycket djupare, svansen ner i vattnet, huvudets vinkel och hur långt det sänks i riggens px)
+const RYGGEN: [f64; 5] = [-38., 34., 42., -12., 60.];
 /// utterns väg från klippans mitt: börjar i vattnet till höger, stannar uppe, slutar i vattnet till vänster
-const SIM: [f64; 3] = [435., 75., -415.];          // 75: alla fyra tassarna står på klippans platta del
+const SIM: [f64; 3] = [402., 75., -385.];          // 75: alla fyra tassarna står på klippans platta del
 /// tassarna står så här långt in på klippans ovansida
 const TASS_IN: f64 = 9.;
 /// klippans ovansida vid x (från mitten), i fönstrets px. Utanför klippan: långt ner
@@ -177,7 +180,7 @@ pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
         Dopping => &[(HUSRAD_LANGT, -3520., 772., 440.), (HUSRAD_LANGT, -2540., 772., 440.), (HUSRAD_LANGT, -1560., 772., 440.), (HUSRAD, -3664., 790., 400.), (HUSRAD, -2766., 790., 400.), (LITET_HUS, -2010., 792., 330.), (HUSRAD, -1250., 790., 400.),
             (BJORK, -2330., 798., 500.), (BJORK2, -1690., 798., 470.), (TUVA, -1330., 808., 80.), (BJORKPAR, 1270., 792., 500.)],
         Kyrka => &[],
-        Utter => &[(BJORK, -1500., 792., 580.), (KULLE, -1220., 806., 170.), (BJORK2, 885., 794., 550.)],
+        Utter => &[(BJORK, -1310., 792., 580.), (KULLE, -1030., 806., 170.), (BJORK2, 1075., 794., 550.)],
         Bat => &[],
     }
 }
@@ -204,8 +207,8 @@ impl StoppFilm {
                 let skak = |a: f64| { let v = t - tt.handl - a; (TAU * 5.5 * v).sin() * fonster(v, 0.05, SKAK_D, 0.2) }; p.v.push(("huvud", 7. * skak(0.))); p.v.push(("kropp", 1.6 * skak(0.08))); p.v.push(("svans", 9. * skak(0.22)));
                 let lut = ((fotens_y(x + 70.) - fotens_y(x - 70.)) / 140.).atan().to_degrees(); p.hel += lut * (0.75 + 0.25 * mage) * (1. - 0.8 * vat);
                 // dyker under ett ögonblick efter kanan, och kommer upp igen. I vattnet före stoppet är bara ryggen uppe tills klivet
-                let dyk = 62. * bump(t, kana0 + KANA_D - 0.12, 1.5); let rygg = 1. - mjuk((t - tt.kliv[0] + 0.1) / 0.7); p.v.push(("huvud", RYGG[0] * rygg)); p.glid.push(("huvud", [0., RYGG[1] * rygg])); p.v.push(("huvud", -7. * bump(t, tt.nick + 0.1, 1.1)));
-                ([self.lag_x + x, y + TASS_IN * (1. - vat) + dyk + 4. * vat * (TAU * t / 1.8).sin()], rs, p)
+                let dyk = 62. * bump(t, kana0 + KANA_D - 0.12, 1.5); let rygg = 1. - mjuk((t - tt.kliv[0] + 0.1) / 1.1); p.hel += RYGGEN[0] * rygg; p.v.push(("svans", RYGGEN[2] * rygg)); p.v.push(("huvud", RYGGEN[3] * rygg)); p.glid.push(("huvud", [0., RYGGEN[4] * rygg])); p.v.push(("huvud", -7. * bump(t, tt.nick + 0.1, 1.1)));
+                ([self.lag_x + x, y + TASS_IN * (1. - vat) + RYGGEN[1] * rygg + dyk + 4. * vat * (TAU * t / 1.8).sin()], rs, p)
             }
             _ => ([self.lag_x, MARKEN], 1., p),
         }
@@ -223,7 +226,7 @@ impl StoppFilm {
         if djur != Bat && t >= tt.handl - 0.25 && t < tt.k2 { return match djur { Dopping => (Prov::i_bild([x + 65., VATTEN - 105.]), 2.15), Kyrka => (Prov::i_bild([x + STJARNKUPOL[0] * KYRKA_H * KYRKA.1, TRAPPA_Y - TRAPPA_H - (1. - STJARNKUPOL[1]) * KYRKA_H]), 4.2), _ => (Prov::i_bild([x + SIM[1] + 40., klippan_y(SIM[1], 1.) - 85.]), 2.2) }; }
         if t < tt.k1 || t >= tt.k3 { return hel; }
         if t < tt.k2 {
-            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Dopping => [x + self.stopp.kliv - 70., 540.], Kyrka => [x + BAKOM_V * self.stopp.kryp, TRAPPA_Y - TRAPPA_H - 0.86 * KYRKA_H], Utter => [x + SIM[0], VATTEN - 40.], Bat => [x + BAKOM_V * self.stopp.kryp, BAT_Y - 0.88 * BAT_H] });
+            let u = mjuk((t - tt.kliv[0] + 0.2) / (tt.kliv[1] - tt.kliv[0] + 0.4)); let del = Prov::i_bild(match djur { Dopping => [x + self.stopp.kliv - 70., 540.], Kyrka => [x + BAKOM_V * self.stopp.kryp, TRAPPA_Y - TRAPPA_H - 0.86 * KYRKA_H], Utter => [x + SIM[0] - 40., VATTEN - 60.], Bat => [x + BAKOM_V * self.stopp.kryp, BAT_Y - 0.88 * BAT_H] });
             return ([del[0] + (960. - del[0]) * u, del[1] + (540. - del[1]) * u], if djur == Utter { 2.6_f64 } else { 2.2 }.powf(1. - u));
         }
         if djur == Dopping { (Prov::i_bild([x + 172., VATTEN - 42.]), 3.9) } else { hel }
@@ -305,7 +308,7 @@ impl StoppFilm {
                 let sk = (1. - vat) * mjuk((t - tt.kliv[0]) / 0.5); let vinkel = ((fotens_y(x - x0 + 70.) - fotens_y(x - x0 - 70.)) / 140.).atan().to_degrees();
                 let skug = fframes::svgr!(<g transform={format!("rotate({vinkel:.1} {x:.1} {:.1})", q[1])}><ellipse cx={x + 45.} cy={q[1] + 4.} rx="110" ry="9" fill="url(#gatskugga)" opacity={sk * (1. - vinkel.abs() / 16.).clamp(0., 1.)} /></g>);
                 let kw = KLIPPA_H * KLIPPA.1; let klippa = fframes::svgr!(<g><ellipse cx={x0} cy={VATTEN + 8.} rx={0.53 * kw} ry="20" fill="#2F6E8C" opacity="0.25" />{bild(KLIPPA, x0, VATTEN + KLIPPA_D, KLIPPA_H, false, ctx)}<ellipse cx={x0} cy={VATTEN + 18.} rx={0.5 * kw} ry="8" fill="none" stroke="#E8F7FB" stroke-width="5" opacity="0.5" /></g>);
-                fframes::svgr!(<g>{i(KLIPPLAG, 560., 764., 104.)}{i(BJORKPAR, 590., 700., 430.)}{i(BJORK2, -1020., 792., 540.)}{klippa}{skug}{djuret}{ring}{stank(t - tt.handl, x + 40., q[1] - 0.33 * self.stopp.hojd)}{plask(t - kana0 - 0.86 * KANA_D, x - 110., VATTEN)}{i(STENAR, 330., 846., 66.)}</g>)
+                fframes::svgr!(<g>{i(KLIPPLAG, 750., 764., 104.)}{i(BJORKPAR, 780., 700., 430.)}{i(BJORK2, -830., 792., 540.)}{klippa}{skug}{djuret}{ring}{stank(t - tt.handl, x + 40., q[1] - 0.33 * self.stopp.hojd)}{plask(t - kana0 - 0.86 * KANA_D, x - 110., VATTEN)}{i(STENAR, 190., 850., 60.)}</g>)
             }
             Bat => {
                 let g = t - tt.pop; let ute = utifran(Bat, tt, t); let by = BAT_Y + 2. * (TAU * t / 5.).sin(); let m = tutar(tt.namn);

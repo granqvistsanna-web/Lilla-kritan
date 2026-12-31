@@ -19,7 +19,6 @@ pub const R17: f64 = 1.50;
 pub const R24: f64 = 1.73;
 pub const R25: f64 = 3.09;
 pub const R26: f64 = 1.49;
-pub const R27: f64 = 2.72;
 pub const R28: f64 = 1.57;
 pub const R29: f64 = 1.77;
 pub const R30: f64 = 1.53;

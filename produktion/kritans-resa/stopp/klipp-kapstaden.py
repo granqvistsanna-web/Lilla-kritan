@@ -16,7 +16,27 @@ def spara(im, h, ut):
     if q != im.size: im = im.resize(q, Image.LANCZOS)
     im.save(M / ut, optimize=True); return im
 def lager(namn, im, h, const): im = spara(im, h, f'kapstaden-{namn}.png'); BILD[const] = (f'kapstaden-{namn}.png', im.width / im.height); return im
-oppna = lambda f: Image.open(L / f'{f}.png').convert('RGBA')
+# kontrasten (Sanna 30/12: "polish contrast overall, such as flowers"), som i klipp-helsingfors.py: kurvor per lager, så att blommor, blad, stenar och hus skiljer sig från sanden, havet och varandra. Klippgrävlingen får varmare päls, PALS, annars är den lika grå som stenarna; de andra dockorna och fikans saker rörs inte
+def kurva(a, g, m=1.): a = 255 * (np.clip(a, 0, 255) / 255) ** np.asarray(g); l = a @ [.3, .59, .11]; return np.clip(l[..., None] + (a - l[..., None]) * m, 0, 255)          # g: gamma (gärna per kanal), m: mättnaden
+SAND = (1.35, 1.6, 2.1), 1.          # varmare och mörkare, samma i bakgrunden, dynerna och gatans strand
+def blad(a):
+    """bladen är grågröna: riktigt gröna, med samma ljus och skugga som förut"""
+    l = 255 * ((a @ [.3, .59, .11]) / 255) ** 1.5; return np.clip(l[..., None] * [.84, 1.07, .62] + [0, 2, 4], 0, 255)
+def farga(f, a):
+    vikt = lambda v, d=10.: np.clip(v / d + .5, 0, 1)[..., None]
+    if f.startswith(('buske', 'gras', 'dyn')):
+        gron = vikt(a[..., 1] - a[..., 0] - 2); ut = kurva(a, (1.2, 1.35, 1.75)) if f.startswith('dyn') else kurva(a, (1.05, 1.6, 1.25), 1.05); return ut * (1 - gron) + blad(a) * gron
+    g, m = KONTRAST.get(f, (1., 1.)); return kurva(a, g, m)
+KONTRAST = {**dict.fromkeys(('stenhog', 'sittsten', 'rund-sten', 'smastenar'), ((1.35, 1.38, 1.38), 1.)), **dict.fromkeys(('laga-1', 'laga-skorpor', 'laga-3'), (1.35, 1.12)), 'platta-hus': (1.45, 1.1), 'hoga-hus': (1.45, 1.1), 'stad': (1.3, 1.), 'fyr': (1.3, 1.06), 'bat': (1.35, 1.1), 'berg': (1.05, 1.1), 'molnbank': (1.5, 1.), 'molnduk-1': (1.6, 1.), 'molnduk-2': (1.6, 1.), 'kiosk': (1.2, 1.05), 'kiosk-markis': (1.2, 1.05)}
+PALS = (1.12, 1.42, 1.7), 1.
+def pals(im): a = np.asarray(im).astype(float); return Image.fromarray(np.dstack([kurva(a[..., :3], *PALS), a[..., 3]]).round().astype(np.uint8))
+def oppna(f): im = Image.open(L / f'{f}.png').convert('RGBA'); a = np.asarray(im).astype(float); return Image.fromarray(np.dstack([farga(f, a[..., :3]), a[..., 3]]).round().astype(np.uint8))
+def bakgrund():
+    """himlen, havet och sanden var för sig, med mjuka gränser där bilden själv byter"""
+    a = np.asarray(Image.open(L / 'kapstaden.jpg').convert('RGB')).astype(float); y = np.arange(len(a))[:, None, None]; X = json.loads((L / 'matt.json').read_text()); k = len(a) / 1080
+    sand = np.clip((a[..., 0] - a[..., 2] - 4) / 14, 0, 1)[..., None] * (y > (X['STRAND'] - 60) * k); hav = (y > X['HORISONT'] * k).astype(float); him = kurva(a, 1.35, 1.12); ut = him * (1 - hav) + kurva(a, 1.5, 1.08) * hav
+    return Image.fromarray((ut * (1 - sand) + kurva(a, *SAND) * sand).round().astype(np.uint8))
+sandfarg = lambda h: '#' + ''.join(f'{round(v):02X}' for v in kurva(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)[None], *SAND)[0])          # sandens enfärgade ytor i koden (SAND_O, SAND_N)
 DETALJER = json.loads((H / 'kapstaden-detaljer.json').read_text())          # kritans detaljstreck i fikapausens saker, i bildens px
 # (lagret, höjden i px, konstanten, höjden på en liten kopia)
 LAGER = (('laga-1', 520, 'LAGA1', 0), ('laga-skorpor', 560, 'SKORPHUS', 0), ('laga-3', 520, 'LAGA3', 0), ('buske', 420, 'BUSKE', 0), ('buske-liten', 260, 'BUSKE_LITEN', 0), ('buske-gron', 300, 'BUSKE_GRON', 0), ('gras-1', 190, 'GRASTUVA', 0), ('gras-2', 170, 'GRASTUVA2', 0),
@@ -89,7 +109,7 @@ def main():
     for n, h, c, liten in LAGER:
         im = oppna(n); lager(n, im, h, c)
         if liten: lager(f'{n}-liten', im, liten, NAMN.get(c, f'{c}_LITEN'))
-    matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = Image.open(L / 'kapstaden.jpg').resize(matt, Image.LANCZOS); im.save(M / 'kapstaden.jpg', quality=93); print('kapstaden.jpg', matt)          # ett eget mått, inte en annan stads
+    matt = next(q for q in ((2043 - n, 1149 - n // 2) for n in range(40)) if q not in SEDDA); SEDDA.add(matt); im = bakgrund().resize(matt, Image.LANCZOS); im.save(M / 'kapstaden.jpg', quality=93); print('kapstaden.jpg', matt)          # ett eget mått, inte en annan stads
     wh = {}
     # *_WH är sakens ruta, som konturen och strecken är mätta i. Själva bilden sparas så stor som den visas (visas: bredden i bild), eftersom varje bild tar bredd × höjd × 4 byte i programmet
     wh['SKORPAN_WH'], wh['SKORPAN_HORN'] = skorpan(); im = oppna('skorpan-fika'); lager('skorpan-fika-liten', im.resize((round(im.width * 640 / im.height), 640), Image.LANCZOS) if im.height > 640 else im, 330, 'SKORPAN_LITEN'); wh.update(saker())
@@ -98,12 +118,12 @@ def main():
     for djur, sl in (('parlhona', .42), ('klippgravling', .42)):
         D = A / 'dockor' / djur; rutor[djur] = {}; P[djur] = json.loads((D / 'punkter.json').read_text()); L_ = json.loads((D / f'{djur}-rigg.json').read_text())['lager']
         for d in L_ + [f'kant-{q}' for q in L_]:          # kant-: delens vita siluett, längst bak
-            im = Image.open(D / f'cut/{djur}-{d}.png').convert('RGBA'); x0, y0, x1, y1 = im.getchannel('A').getbbox(); rutor[djur][d] = [x0, y0, x1 - x0, y1 - y0]; im = im.crop((x0, y0, x1, y1))
+            im = Image.open(D / f'cut/{djur}-{d}.png').convert('RGBA'); x0, y0, x1, y1 = im.getchannel('A').getbbox(); rutor[djur][d] = [x0, y0, x1 - x0, y1 - y0]; im = im.crop((x0, y0, x1, y1)); im = pals(im) if djur == 'klippgravling' and not d.startswith('kant-') else im
             for namn, k in ((djur, 1), (f'{djur}liten', sl)): spara(im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS), None, f'kapstaden-{namn}-{d}.png')
-    lager('klippgravling-boll', Image.open(A / 'dockor/klippgravling/boll.png').convert('RGBA'), 420, 'BOLL')
+    lager('klippgravling-boll', pals(Image.open(A / 'dockor/klippgravling/boll.png').convert('RGBA')), 420, 'BOLL')
     (H / 'src/kapstaden-rutor.json').write_text(json.dumps(rutor) + '\n'); skriv(wh, P); print(len(SEDDA), 'mått')
 def skriv(wh, P):
-    X = json.loads((L / 'matt.json').read_text())          # mått som läses av på bilderna: horisonten, bergets kant, stenens yta
+    X = json.loads((L / 'matt.json').read_text()); X |= {n: sandfarg(X[n]) for n in ('SAND_O', 'SAND_N')}          # mått som läses av på bilderna: horisonten, bergets kant, stenens yta
     tal = lambda v: f'"{v}"' if isinstance(v, str) else repr(float(v)); typ = lambda v: '&str' if isinstance(v, str) else 'f64'
     rader = ['//! Måtten på Kapstadens bilder (132), skrivna av ../klipp-kapstaden.py: ändra inte för hand. Talen: avsnitt/132-bussen-till-kapstaden/lager/matt.json', 'use crate::paris_matt::Bild;']
     rader += [f'pub const {c}: Bild = ("{f}", {q:.4f});' for c, (f, q) in BILD.items()] + ['pub const LAGA: [Bild; 3] = [LAGA1, SKORPHUS, LAGA3];'] + [f'pub const {c}: [f64; {len(v)}] = {[float(q) for q in v]};' for c, v in wh.items()]
