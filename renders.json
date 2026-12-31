@@ -1,5 +1,5 @@
 {
- "at": 1798716962,
+ "at": 1798717115,
  "jobb": [
   {
    "text": "bygg-sprak.sh",
@@ -120,6 +120,11 @@
    "start": 1798716937,
    "slut": 1798716961,
    "kod": 1
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
+   "vad": "sätter ihop",
+   "koad": 1798717114
   }
  ]
 }
