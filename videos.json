@@ -26896,8 +26896,10 @@
   "duration": 268.4,
   "rendered": "2026-12-29 00:22 (Språket är kollat av maskin, inte av en polsktalande.)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091-pl.mp4",
-  "status": "klar",
-  "name": "091 Piesek buduje plac zabaw (polska)"
+  "status": "schemalagd",
+  "name": "091 Piesek buduje plac zabaw (polska)",
+  "publish": "2027-03-18 17:00",
+  "youtube": "https://youtu.be/Yx_bqCGn1U4"
  },
  "078-pl": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/078-pl-1229-0112.mp4",
