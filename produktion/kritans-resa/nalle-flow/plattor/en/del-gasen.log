@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1149 frames
+frames 115/1149 (10%) 4.2s
+frames 230/1149 (20%) 8.6s
+frames 345/1149 (30%) 10.0s
+frames 460/1149 (40%) 11.6s
+frames 575/1149 (50%) 14.2s
+frames 690/1149 (60%) 21.0s
+frames 805/1149 (70%) 22.1s
+frames 920/1149 (80%) 23.7s
+frames 1035/1149 (90%) 29.2s
+frames 1149/1149 (100%) 31.0s
+wrote film/en/del-gasen-snabb.mp4 in 32.4s
+film/en/del-gasen-snabb.mp4 frames 0..1149 (0.00s..38.30s) 960x540 in 32.4s

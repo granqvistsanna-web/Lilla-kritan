@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1015 frames
+frames 102/1015 (10%) 19.4s
+frames 203/1015 (20%) 23.1s
+frames 305/1015 (30%) 30.0s
+frames 406/1015 (40%) 33.0s
+frames 508/1015 (50%) 39.2s
+frames 609/1015 (60%) 41.1s
+frames 711/1015 (70%) 46.7s
+frames 812/1015 (80%) 48.9s
+frames 914/1015 (90%) 50.8s
+frames 1015/1015 (100%) 52.3s
+wrote film/en/del-tvattbjornen-snabb.mp4 in 58.7s
+film/en/del-tvattbjornen-snabb.mp4 frames 0..1015 (0.00s..33.83s) 960x540 in 58.7s

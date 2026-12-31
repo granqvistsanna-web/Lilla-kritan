@@ -1,0 +1,14 @@
+rendering 300 frames
+frames 30/300 (10%) 0.5s
+frames 60/300 (20%) 0.7s
+frames 90/300 (30%) 0.9s
+frames 120/300 (40%) 1.1s
+frames 150/300 (50%) 1.2s
+frames 180/300 (60%) 1.7s
+frames 210/300 (70%) 2.7s
+frames 240/300 (80%) 3.6s
+frames 270/300 (90%) 4.7s
+frames 300/300 (100%) 5.8s
+encoding audio
+wrote film/en/del-intro-berlin-snabb.mp4 in 10.1s
+film/en/del-intro-berlin-snabb.mp4 frames 0..300 (0.00s..10.00s) 960x540 in 10.1s
