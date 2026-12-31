@@ -144,7 +144,7 @@ Fem märken i övre raden, fyra i den nedre, i filmens ordning. Pastellfärgerna
 Provade 2026-12-27 i [`grepp/`](grepp/) med JS-riggarna (`node grepp/bygg.mjs`, väggarna ur `grepp/vaggen.py`). Skala 0,78, marken på 930. Talen står i `grepp/scener.mjs`. Bara stillbilder, rörelserna är inte provade.
 
 1. **Kryper är utbytt mot springer** (Sanna 2026-12-27: *"looks very odd"*). Figurerna är runda ägg med korta ben, så krypningen blev en hopklämd kropp på sned. Föreslå inte *kryper* för dem igen.
-2. **Kullen** är 2300 px bred (hela bildfilen). Kast och tunnel visas i helbild, zoom 0,66–0,74.
+2. **Kullen** är 2300 px bred (hela bildfilen). I filmen är den 1,4 gånger större än i stillbilderna (`KULLE_B` 4150 i stället för 2949), så att räven går rak genom valven (Sanna 2026-12-27: *"make the opening of cave larger"*). Kast och tunnel visas i helbild, zoom 0,66–0,74.
 3. **Stocken** är 640 bred. Räven ryms ovanpå i zoom 0,86, men får bara två–tre små steg.
 4. **Ramlar:** räven sitter med benen ut åt sidorna och båda fötterna synliga, inte rakt fram. Raka ben framför kroppen korsades.
 5. **Kotten** är 165 px, så att tassarna når den på båda sidor. Större kotte täcker nosen. Armarna ritas en gång till framför den.
