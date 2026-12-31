@@ -1,0 +1,20 @@
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+rendering 2655 frames
+stoppet före: djurets högerkant i fönstret vid start -730 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -79 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1346 (ska vara < 0)
+WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
+frames 266/2655 (10%) 57.8s
+frames 531/2655 (20%) 78.8s
+frames 797/2655 (30%) 89.3s
+frames 1062/2655 (40%) 101.0s
+frames 1328/2655 (50%) 118.1s
+frames 1593/2655 (60%) 137.0s
+frames 1859/2655 (70%) 150.1s
+frames 2124/2655 (80%) 167.9s
+frames 2390/2655 (90%) 198.4s
+frames 2655/2655 (100%) 233.4s
+wrote film/en/del-fika-berlin-snabb.mp4 in 241.6s
+film/en/del-fika-berlin-snabb.mp4 frames 0..2655 (0.00s..88.50s) 960x540 in 241.7s

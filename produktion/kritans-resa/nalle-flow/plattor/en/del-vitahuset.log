@@ -1,0 +1,16 @@
+stoppet före: djurets högerkant i fönstret vid start -625 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -81 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1207 (ska vara < 0)
+rendering 1023 frames
+frames 103/1023 (10%) 10.0s
+frames 205/1023 (20%) 10.8s
+frames 307/1023 (30%) 12.6s
+frames 410/1023 (40%) 14.0s
+frames 512/1023 (50%) 15.4s
+frames 614/1023 (60%) 16.9s
+frames 717/1023 (70%) 18.4s
+frames 819/1023 (80%) 20.0s
+frames 921/1023 (90%) 26.8s
+frames 1023/1023 (100%) 30.4s
+wrote film/en/del-vitahuset-snabb.mp4 in 37.8s
+film/en/del-vitahuset-snabb.mp4 frames 0..1023 (0.00s..34.10s) 960x540 in 37.8s

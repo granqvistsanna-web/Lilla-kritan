@@ -1,0 +1,19 @@
+stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+rendering 1005 frames
+stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
+frames 101/1005 (10%) 11.2s
+frames 201/1005 (20%) 18.1s
+frames 302/1005 (30%) 20.8s
+frames 402/1005 (40%) 26.4s
+frames 503/1005 (50%) 30.3s
+frames 603/1005 (60%) 39.1s
+frames 704/1005 (70%) 45.3s
+frames 804/1005 (80%) 49.1s
+frames 905/1005 (90%) 56.9s
+frames 1005/1005 (100%) 62.7s
+wrote film/en/del-lemuren-snabb.mp4 in 64.8s
+film/en/del-lemuren-snabb.mp4 frames 0..1005 (0.00s..33.50s) 960x540 in 64.8s

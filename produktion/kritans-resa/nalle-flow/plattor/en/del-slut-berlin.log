@@ -1,0 +1,95 @@
+rendering 1488 frames
+WARN  usvgr::parser::filter: Filter 'vagnkontur' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+Shader compilation error
+------------------------
+   1	#include <metal_stdlib>
+   2	#include <simd/simd.h>
+   3	#ifdef __clang__
+   4	#pragma clang diagnostic ignored "-Wall"
+   5	#endif
+   6	using namespace metal;
+   7	constant const int kMaxLoopLimit_S1_c0 = 7;
+   8	struct sampler2D {texture2d<half> tex;sampler smp;};half4 sample(sampler2D i, float2 p, float b=-0.475) { return i.tex.sample(i.smp, p, bias(b)); }half4 sample(sampler2D i, float3 p, float b=-0.475) { return i.tex.sample(i.smp, p.xy / p.z, bias(b)); }half4 sampleLod(sampler2D i, float2 p, float lod) { return i.tex.sample(i.smp, p, level(lod)); }half4 sampleLod(sampler2D i, float3 p, float lod) {return i.tex.sample(i.smp, p.xy / p.z, level(lod));}half4 sampleGrad(sampler2D i, float2 p, float2 dPdx, float2 dPdy) {return i.tex.sample(i.smp, p, gradient2d(dPdx, dPdy));}struct Inputs {
+   9	    half4 vcolor_S0 [[user(locn0) flat]];
+  10	    float2 vTransformedCoords_2_S0 [[user(locn1)]];
+  11	};
+  12	struct Outputs {
+  13	    half4 sk_FragColor [[color(0)]];
+  14	};
+  15	struct uniformBuffer {
+  16	float4 sk_RTAdjust;
+  17	float4 uclamp_S1_c0_c0_c0;
+  18	float3x3 umatrix_S1_c0_c0;
+  19	array<half4, 7> ukernel_S1_c0;
+  20	array<half4, 14> uoffsets_S1_c0;
+  21	char pad0[8];
+  22	float3x3 umatrix_S1;
+  23	};
+  24	struct Globals {
+  25	    sampler2D uTextureSampler_0_S1;
+  26	    constant uniformBuffer* _anonInterface0;
+  27	};
+  28	float3x2 float3x2_from_float3x3(float3x3 x0) {
+  29	    return float3x2(float2(x0[0].xy), float2(x0[1].xy), float2(x0[2].xy));
+  30	}
+  31	fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<half> uTextureSampler_0_S1_Tex [[texture(0)]], sampler uTextureSampler_0_S1_Smplr [[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+  32	Globals _globals{{uTextureSampler_0_S1_Tex, uTextureSampler_0_S1_Smplr}, &_anonInterface0};
+  33	(void)_globals;
+  34	Outputs _out;
+  35	(void)_out;
+  36	float2 _43_tmp_1_coords = _in.vTransformedCoords_2_S0;
+  37	half4 _44_sum = half4(0.0h);
+  38	for (int _45_i = 0;_45_i < kMaxLoopLimit_S1_c0; ++_45_i) {
+  39	half4 _46_k = _globals._anonInterface0->ukernel_S1_c0[_45_i];
+  40	half4 _47_o = _globals._anonInterface0->uoffsets_S1_c0[2 * _45_i];
+  41	float2 _48_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_43_tmp_1_coords + float2(_47_o.xy), 1.0);
+  42	float2 _49_subsetCoord;
+  43	_49_subsetCoord.x = _48_inCoord.x;
+  44	_49_subsetCoord.y = _48_inCoord.y;
+  45	float2 _50_clampedCoord = clamp(_49_subsetCoord, _globals._anonInterface0->uclamp_S1_c0_c0_c0.xy, _globals._anonInterface0->uclamp_S1_c0_c0_c0.zw);
+  46	half4 _51_textureColor = sample(_globals.uTextureSampler_0_S1, _50_clampedCoord);
+  47	_44_sum += _46_k.x * _51_textureColor;
+  48	float2 _52_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_43_tmp_1_coords + float2(_47_o.zw), 1.0);
+  49	float2 _53_subsetCoord;
+  50	_53_subsetCoord.x = _52_inCoord.x;
+  51	_53_subsetCoord.y = _52_inCoord.y;
+  52	float2 _54_clampedCoord = clamp(_53_subsetCoord, _globals._anonInterface0->uclamp_S1_c0_c0_c0.xy, _globals._anonInterface0->uclamp_S1_c0_c0_c0.zw);
+  53	half4 _55_textureColor = sample(_globals.uTextureSampler_0_S1, _54_clampedCoord);
+  54	_44_sum += _46_k.y * _55_textureColor;
+  55	_47_o = _globals._anonInterface0->uoffsets_S1_c0[2 * _45_i + 1];
+  56	float2 _56_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_43_tmp_1_coords + float2(_47_o.xy), 1.0);
+  57	float2 _57_subsetCoord;
+  58	_57_subsetCoord.x = _56_inCoord.x;
+  59	_57_subsetCoord.y = _56_inCoord.y;
+  60	float2 _58_clampedCoord = clamp(_57_subsetCoord, _globals._anonInterface0->uclamp_S1_c0_c0_c0.xy, _globals._anonInterface0->uclamp_S1_c0_c0_c0.zw);
+  61	half4 _59_textureColor = sample(_globals.uTextureSampler_0_S1, _58_clampedCoord);
+  62	_44_sum += _46_k.z * _59_textureColor;
+  63	float2 _60_inCoord = float3x2_from_float3x3(_globals._anonInterface0->umatrix_S1_c0_c0) * float3(_43_tmp_1_coords + float2(_47_o.zw), 1.0);
+  64	float2 _61_subsetCoord;
+  65	_61_subsetCoord.x = _60_inCoord.x;
+  66	_61_subsetCoord.y = _60_inCoord.y;
+  67	float2 _62_clampedCoord = clamp(_61_subsetCoord, _globals._anonInterface0->uclamp_S1_c0_c0_c0.xy, _globals._anonInterface0->uclamp_S1_c0_c0_c0.zw);
+  68	half4 _63_textureColor = sample(_globals.uTextureSampler_0_S1, _62_clampedCoord);
+  69	_44_sum += _46_k.w * _63_textureColor;
+  70	}
+  71	half4 output_S1 = _44_sum;
+  72	{
+  73	_out.sk_FragColor = output_S1;
+  74	}
+  75	return _out;
+  76	}
+  77	
+Errors:
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 1000 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 1000 ms}
+frames 149/1488 (10%) 21.2s
+frames 298/1488 (20%) 35.3s
+frames 447/1488 (30%) 42.8s
+frames 596/1488 (40%) 55.8s
+frames 744/1488 (50%) 59.3s
+frames 893/1488 (60%) 66.1s
+frames 1042/1488 (70%) 78.9s
+frames 1191/1488 (80%) 96.5s
+frames 1340/1488 (90%) 109.2s
+frames 1488/1488 (100%) 132.7s
+wrote film/en/del-slut-berlin-snabb.mp4 in 145.2s
+film/en/del-slut-berlin-snabb.mp4 frames 0..1488 (0.00s..49.60s) 960x540 in 145.3s

@@ -1,0 +1,62 @@
+01-bussen-till-berlin  [happy] Look! The bus made it to Berlin!
+01b-en-stor-stad  [surprised] Berlin is a great big city in Germany!
+02-hej-nallen  [warm] And there's the teddy bear! Hello, teddy bear!
+03-vad-finns-i-berlin  [curious] What will we see in Berlin?
+04-nu-aker-vi  [cheerful] Here we go!
+05-vem-ar-det  [curious] Oh! Who's that?
+06-en-sparv  [happy] A sparrow!
+07-sparven-badar-i-sand  [playful] The sparrow is taking a bath in the sand!
+08-fjadrarna-rena  [warm] Sand keeps its feathers nice and clean.
+10-hej-da-sparven  [happy] Bye, little sparrow!
+11-vi-aker-vidare  [cheerful] Off we go again!
+12-skenor-i-gatan  [curious] Hmm… tracks in the street! What's coming?
+13-en-sparvagn  [happy] A streetcar!
+14-sparvagnen-plingar  [playful] Ding, ding! goes the streetcar.
+15-sparvagnarna-ar-gula  [surprised] In Berlin, the streetcars are yellow!
+16-hej-da-sparvagnen  [happy] Bye, streetcar!
+17-bussen-rullar-igen  [cheerful] Roll along, little bus!
+24-bussen-tar-paus  [warm] Time for a little break.
+25-vill-du-fika  [curious] Let's find out more about Berlin! And how about a snack, teddy bear?
+26-ja-vad-kul  [happy] Yay, snack time!
+27-nallen-dricker-varm-mjolk  [warm] Mmm! Warm milk for the teddy bear.
+28-kritan-ritar  [warm] Look, the crayon is drawing something.
+29-vad-blir-det  [curious] Hmm… what's it going to be?
+30-en-munk  [happy] A jelly donut!
+31-mjuk-och-full-av-sylt  [warm] So soft, with sweet jelly inside.
+32-vad-blir-det-nu  [curious] And what's this one going to be?
+33-ett-hogt-torn  [happy] A tall, tall tower!
+34-kulan-glittrar  [surprised] The ball on top sparkles in the sun!
+35-och-vad-blir-det-nu  [curious] One more! Can you guess?
+36-en-kringla  [happy] A pretzel!
+37-sparven-far-en-smula  [warm] And a little crumb for the sparrow.
+38-tack-kritan  [happy] Thank you, crayon!
+39-nu-aker-vi  [cheerful] All aboard! Here we go!
+18-en-borstig-rygg  [curious] A bristly back! Who is it?
+19-ett-vildsvin  [happy] A wild boar!
+20-letar-mat-med-trynet  [playful] Sniff, sniff! It's looking for food with its snout.
+21-i-berlin-bor-vildsvin  [surprised] Wild boars really live in Berlin!
+22-hej-da-vildsvinet  [happy] Bye, wild boar!
+23-da-aker-vi-lite-till  [cheerful] Let's go a little farther!
+40-tva-runda-oron  [curious] Two round ears! Who's over there?
+41-en-bjorn  [happy] A bear!
+42-nallen-vinkar  [warm] The teddy bear is waving.
+43-bjornen-vinkar-inte  [curious] Hmm. The bear isn't waving back.
+44-den-ar-av-sten  [surprised] Oh! It's made of stone!
+45-berlins-eget-djur  [warm] The bear is Berlin's very own animal.
+46-hej-da-stenbjornen  [happy] Bye, stone bear!
+47-snart-framme  [cheerful] We're almost there!
+48-vad-mycket-vi-har-sett  [happy] Wow, look at everything we saw!
+49-sparven  [warm] The sparrow.
+50-sparvagnen  [warm] The streetcar.
+51-vildsvinet  [warm] The wild boar.
+52-stenbjornen  [warm] The stone bear.
+53-munken  [warm] The jelly donut.
+54-tornet  [warm] The tower.
+55-och-kringlan  [warm] And the pretzel.
+56-bussen-ar-framme  [happy] We're here! At the Brandenburg Gate!
+56b-fyra-hastar  [surprised] Way up on top, there are four horses!
+57-tack-bussen  [warm] Thank you, bus!
+58-vilken-fin-resa  [happy] Oh, what a fun ride!
+59-da-sager-vi-hej-da  [warm] Let's say goodbye.
+60-hej-da-berlin  [happy] Bye, Berlin!
+61-hej-da-nallen  [happy] And bye-bye, teddy bear! See you soon!
