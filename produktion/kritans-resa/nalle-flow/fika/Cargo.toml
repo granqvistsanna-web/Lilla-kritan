@@ -26,6 +26,7 @@ dynamic-linking = ["dep:fframes-dylib"]
 # 130–132: eget program med stoppens bildmapp media-b, se ../../stopp/Cargo.toml. Bygg med ../../bygg-resor.sh
 b = ["kresa-stopp/b"]
 c = ["kresa-stopp/c"]
+d = ["kresa-stopp/d"]
 
 [[bin]]
 name = "kresa-fika"
@@ -40,6 +41,11 @@ required-features = ["b"]
 name = "kresa-fika-c"
 path = "src/main.rs"
 required-features = ["c"]
+
+[[bin]]
+name = "kresa-fika-d"
+path = "src/main.rs"
+required-features = ["d"]
 
 
 [patch.crates-io]

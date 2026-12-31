@@ -3,7 +3,7 @@
 #   a = kresa-stopp och kresa-fika (bildmappen stopp/media: allt till och med 129)
 #   b = kresa-stopp-b och kresa-fika-b (stopp/media-b: 130–132, se media-b.sh)
 #   c = kresa-stopp-c och kresa-fika-c (stopp/media-c: 119, 134–137 och 141)
-#   d = kresa-stopp-d (stopp/media-d: 138; fikan görs när den byggs)
+#   d = kresa-stopp-d och kresa-fika-d (stopp/media-d: 138)
 # Utan steg byggs stopp och fika. Steget intro bygger kresa-intro, som är ett och samma för alla resor (liten, egen bildmapp).
 # Bilderna bakas in avkodade (bredd × höjd × 4 byte per bild). macOS startar inte ett program över ca 2,0 GB:
 # 1,98 GB startade 60 av 60 gånger, 2,07 GB kraschade var tredje (kod 134, "dyld cache '(null)' not loaded", mätt 27/12).
