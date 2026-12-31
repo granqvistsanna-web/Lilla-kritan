@@ -27336,9 +27336,11 @@
   "duration": 17.9,
   "rendered": "2026-12-29 20:51 (ny, stående helskärm, 18 s)",
   "file": "avsnitt/072-kaninen-och-isen-i-boken/shorts/02-rakt-in-i-snon-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 072-2: Rakt in i snön",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-02 17:00",
+  "youtube": "https://youtube.com/shorts/tRFxecQZ48Y"
  },
  "lander-karta-prov": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-prov-1230-1024.mp4",
