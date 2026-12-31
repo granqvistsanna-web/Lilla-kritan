@@ -27199,9 +27199,11 @@
   "duration": 16.5,
   "rendered": "2026-12-29 19:05 (ny, stående helskärm, 17 s)",
   "file": "avsnitt/068-musen-och-moroten-i-boken/shorts/02-ett-fro-vaknar-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 068-2: Ett frö vaknar",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-02-01 17:00",
+  "youtube": "https://youtube.com/shorts/qTYd_SCv9lE"
  },
  "short-069-3-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-069-3-staende-1229-1910.mp4",
