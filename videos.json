@@ -25971,9 +25971,11 @@
   "duration": 32.0,
   "rendered": "2026-12-27 23:58 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-applen/en/applen-4-tittut-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 029-4 stående: Peekaboo in the apple tree! 🌳🐆 (engelska)",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-21 12:00",
+  "youtube": "https://youtube.com/shorts/DZDKg2xPSUo"
  },
  "105-miniatyr": {
   "stills": [
