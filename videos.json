@@ -25903,9 +25903,11 @@
   "duration": 38.5,
   "rendered": "2026-12-28 03:21 (helskärm ur scenen på engelska, samma utsnitt som den svenska)",
   "file": "produktion/youtube/shorts/leoparden-sanden/en/sanden-2-hinkhatt-och-sandkakor-en.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 028-2 stående: Ha-ha! A bucket hat! 🪣🐆 (engelska)",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-09 12:00",
+  "youtube": "https://youtube.com/shorts/JH-cEf64hMQ"
  },
  "JP-short-028-3-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-028-3-en-1228-0321.mp4",
