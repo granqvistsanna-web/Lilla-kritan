@@ -1,14 +1,6 @@
 {
- "at": 1798711365,
+ "at": 1798712170,
  "jobb": [
-  {
-   "text": "bygg-sprak.sh",
-   "vad": "render",
-   "koad": 1798701761,
-   "start": 1798701761,
-   "slut": 1798701763,
-   "kod": 1
-  },
   {
    "text": "bygg-sprak.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/fframes-bok",
    "vad": "render",
    "koad": 1798711359,
-   "start": 1798711361
+   "start": 1798711361,
+   "slut": 1798712169,
+   "kod": 0
   }
  ]
 }
