@@ -27242,9 +27242,11 @@
   "duration": 33.2,
   "rendered": "2026-12-29 20:19 (ny, stående helskärm, 33 s)",
   "file": "avsnitt/063-hosten-i-boken/shorts/01-en-varm-halsduk-staende.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Short 063-1: En varm halsduk",
-  "approved": 1798711427626
+  "approved": 1798711427626,
+  "publish": "2027-01-22 17:00",
+  "youtube": "https://youtube.com/shorts/Xp2m-UTizsA"
  },
  "short-063-2-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-4/short-063-2-staende-1229-2019.mp4",
