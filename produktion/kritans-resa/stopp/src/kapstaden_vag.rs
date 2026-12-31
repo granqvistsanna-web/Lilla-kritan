@@ -49,7 +49,7 @@ impl Kapstaden {
         let n = self.i / 2; let (u, tt) = (self.ute.as_ref().unwrap(), &self.f[self.i].t); let k = Vec3::from_array(KAM[n]); let f = u.f as f64;
         let px = |x: f64, y: f64, z: f32| { let m = f / (k.z - z) as f64; [960. + (x - k.x as f64) * m, 540. - (y - k.y as f64) * m, m] };
         let dynen = |x: f64, z: f32, h: f64, vand: bool| { let p = px(x, 0., z); bild(DYN_LAG, p[0], p[1], h * p[2], vand, ctx) };   // utan skugga: dynen går över i sanden
-        let sak = |b, x: f64, z: f32, h: f64, vand: bool| { let p = px(x, 0., z); stall(t, b, p[0], p[1], h * p[2], vand, 0., ctx) };
+        let sak = |b, x: f64, z: f32, h: f64, vand: bool| { let p = px(x, 0., z); stall(t, b, p[0], p[1], h * p[2], vand, if n == 1 { 2.6 * crate::kapstaden::vajar(t, 2. * x) } else { 0. }, ctx) };   // vid berget blåser det lite, annars står hela bilden still tills molnet kommer (qa-film 31/12)
         let buss = u.rita_buss(k, t, Bussen { x: BUSS[n] as f32, hopp: 0., nos: 0., rull: 0. }, Ute::default(), ctx);
         let (bak, fram) = if n == 0 {
             // fyren på stranden med havet bakom, och en liten båt långt ute
