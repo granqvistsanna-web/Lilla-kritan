@@ -1,5 +1,5 @@
 {
- "at": 1798802616,
+ "at": 1798803036,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798801581,
    "start": 1798801972,
    "slut": 1798802317,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798802076,
-   "start": 1798802092,
-   "slut": 1798802291,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/autobusem-mix-pl/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798802612,
-   "start": 1798802613
+   "start": 1798802613,
+   "slut": 1798803035,
+   "kod": 0
   }
  ]
 }
