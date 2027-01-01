@@ -1,14 +1,6 @@
 {
- "at": 1798847848,
+ "at": 1798847903,
  "jobb": [
-  {
-   "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798841730,
-   "start": 1798841731,
-   "slut": 1798841885,
-   "kod": 0
-  },
   {
    "text": "jmfalla.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798847846,
-   "start": 1798847847
+   "start": 1798847847,
+   "slut": 1798847903,
+   "kod": 0
   }
  ]
 }
