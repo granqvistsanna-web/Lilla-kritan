@@ -1,19 +1,11 @@
 {
- "at": 1798801582,
+ "at": 1798801936,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798800694,
    "start": 1798800905
-  },
-  {
-   "text": "produktion/youtube/shorts/gissa/",
-   "vad": "render",
-   "koad": 1798800713,
-   "start": 1798800954,
-   "slut": 1798801030,
-   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/autobusem-mix-pl/intro/intro.mp4",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
    "koad": 1798801540,
-   "start": 1798801555
+   "start": 1798801555,
+   "slut": 1798801935,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
