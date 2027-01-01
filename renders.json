@@ -1,5 +1,5 @@
 {
- "at": 1798841351,
+ "at": 1798841353,
  "jobb": [
   {
    "text": "avsnitt/138-bussen-till-australien/film",
@@ -142,6 +142,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798841281
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "render",
+   "koad": 1798841352
   }
  ]
 }
