@@ -1,5 +1,5 @@
 {
- "at": 1798842902,
+ "at": 1798842921,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798840857,
    "slut": 1798841698,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798841281,
-   "start": 1798841492,
-   "slut": 1798841513,
-   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -125,7 +117,9 @@
    "text": "avsnitt/126-bussen-till-kopenhamn/film",
    "vad": "render",
    "koad": 1798842901,
-   "start": 1798842901
+   "start": 1798842901,
+   "slut": 1798842921,
+   "kod": 0
   }
  ]
 }
