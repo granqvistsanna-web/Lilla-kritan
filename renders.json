@@ -1,14 +1,6 @@
 {
- "at": 1798800651,
+ "at": 1798800662,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798798892,
-   "start": 1798798892,
-   "slut": 1798798939,
-   "kod": 0
-  },
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798800195,
-   "start": 1798800195
+   "start": 1798800195,
+   "slut": 1798800662,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-fika-d",
