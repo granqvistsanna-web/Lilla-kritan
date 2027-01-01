@@ -1,5 +1,5 @@
 {
- "at": 1798841732,
+ "at": 1798841769,
  "jobb": [
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798840163,
    "slut": 1798840593,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798839719,
-   "start": 1798840501,
-   "slut": 1798840508,
-   "kod": 1
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb.mp4",
@@ -109,7 +101,9 @@
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798841589,
-   "start": 1798841604
+   "start": 1798841604,
+   "slut": 1798841768,
+   "kod": 0
   },
   {
    "text": "jmf.sh",
