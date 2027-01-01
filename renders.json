@@ -1,14 +1,6 @@
 {
- "at": 1798840827,
+ "at": 1798840848,
  "jobb": [
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798837041,
-   "start": 1798837763,
-   "slut": 1798838412,
-   "kod": 0
-  },
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798839861,
-   "start": 1798840523
+   "start": 1798840523,
+   "slut": 1798840848,
+   "kod": 0
   },
   {
    "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
