@@ -27653,5 +27653,13 @@
   "file": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
   "status": "granska",
   "name": "138 Bussen till Australien"
+ },
+ "mix-stader-lander": {
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/mix-stader-lander-0101-1225.mp4",
+  "duration": 2150.6,
+  "rendered": "2027-01-01 12:29 (Utkast 1 (35:51), byggt ur dagens förhandsvisningar: Stockholm, Polen, Paris, London, Australien, Tokyo. Nytt: tre pussel (glassbilen 5:11, kepsen 17:05, kompassen 23:10), kartan (Polen ca 6:18, Australien ca 24:22), Gissa flaggan (11:33 och 29:38) och fem Gissa ljudet (bussen, hönan, katten, telefonen, flygplanet). Ingen har lyssnat på ljudet än. Lyssna särskilt på \"En keps!\" vid ca 17:40. Sakerna, ordningen, ljuden och titeln \"Städer och länder\" är Claudes val.)",
+  "file": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-1.mp4",
+  "status": "granska",
+  "name": "Resa med nallen: städer och länder (mix), utkast 1"
  }
 }
