@@ -1,14 +1,6 @@
 {
- "at": 1798834987,
+ "at": 1798835006,
  "jobb": [
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
-   "vad": "render",
-   "koad": 1798832697,
-   "start": 1798832892,
-   "slut": 1798833114,
-   "kod": 0
-  },
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "qa-blixt.py",
    "vad": "render",
    "koad": 1798834956,
-   "start": 1798834986
+   "start": 1798834986,
+   "slut": 1798835006,
+   "kod": 0
   }
  ]
 }
