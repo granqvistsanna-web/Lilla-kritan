@@ -1,14 +1,6 @@
 {
- "at": 1798799689,
+ "at": 1798799860,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798716937,
-   "start": 1798716937,
-   "slut": 1798716961,
-   "kod": 1
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
    "vad": "sätter ihop",
    "koad": 1798799553,
-   "start": 1798799689
+   "start": 1798799689,
+   "slut": 1798799860,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
