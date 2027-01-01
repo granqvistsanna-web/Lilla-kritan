@@ -1,5 +1,5 @@
 {
- "at": 1798836660,
+ "at": 1798836951,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-en-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798834293,
    "start": 1798834293,
    "slut": 1798834760,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798834522,
-   "start": 1798834627,
-   "slut": 1798834630,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
    "vad": "render",
    "koad": 1798836300,
-   "start": 1798836526
+   "start": 1798836526,
+   "slut": 1798836950,
+   "kod": 0
   },
   {
    "text": "119k.sh",
