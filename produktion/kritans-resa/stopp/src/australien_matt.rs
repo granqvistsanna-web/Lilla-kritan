@@ -2,7 +2,7 @@
 use crate::paris_matt::Bild;
 pub const EUKALYPTUS_1: Bild = ("australien-eukalyptus-1.png", 0.5344);
 pub const EUKALYPTUS_2: Bild = ("australien-eukalyptus-2.png", 0.4632);
-pub const EUKALYPTUS_FJARRAN: Bild = ("australien-eukalyptus-fjarran.png", 1.9800);
+pub const EUKALYPTUS_FJARRAN: Bild = ("australien-eukalyptus-fjarran.png", 1.8750);
 pub const BUSKE: Bild = ("australien-buske.png", 2.1957);
 pub const GRAS_REMSA: Bild = ("australien-gras-remsa.png", 8.3300);
 pub const STAM: Bild = ("australien-stam.png", 0.2592);

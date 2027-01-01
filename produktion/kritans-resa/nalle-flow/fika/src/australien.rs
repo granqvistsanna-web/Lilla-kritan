@@ -11,7 +11,7 @@ pub const SAKER: [Sak; 3] = [
     Sak { bild: "australien-kaka-fika.png", kontur: include_str!("../data/form-australien-kaka-kontur.json"), wh: KAKA_WH, s: 900. / KAKA_WH[0], mitt: [1232., 512.],
         botten: "#7A5A8C", platta: "#9479A5", plr: [585., 420.], linje: "hsl(18 55% 15%)", rit: 5.8, vanta: [430., -300.], liv: Liv::Kaka, fraga: R29, namn: R30, fakta: R31 },
     Sak { bild: "australien-blomma-fika.png", kontur: include_str!("../data/form-australien-blomma-kontur.json"), wh: BLOMMA_WH, s: 760. / BLOMMA_WH[0], mitt: [1232., 500.],
-        botten: "#3F8F8C", platta: "#62A8A4", plr: [560., 425.], linje: "hsl(105 40% 14%)", rit: 6.6, vanta: [420., -300.], liv: Liv::Blomma, fraga: R32, namn: R33, fakta: R34 },
+        botten: "#3F8F8C", platta: "#62A8A4", plr: [560., 425.], linje: "hsl(105 40% 14%)", rit: 8.0, vanta: [420., -300.], liv: Liv::Blomma, fraga: R32, namn: R33, fakta: R34 },
     Sak { bild: "australien-hal-fika.png", kontur: include_str!("../data/form-australien-hal-kontur.json"), wh: HAL_WH, s: 1081. / HAL_WH[0], mitt: [1232., 512.],
         botten: "#B9563C", platta: "#D07A5E", plr: [610., 425.], linje: "hsl(20 55% 15%)", rit: 6.0, vanta: [420., -320.], liv: Liv::Hal, fraga: R35, namn: R36, fakta: R37 },
 ];

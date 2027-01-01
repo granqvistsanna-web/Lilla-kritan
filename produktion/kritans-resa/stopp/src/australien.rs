@@ -17,8 +17,9 @@ pub fn landet(djur: Djur) -> (Land, f64) { if djur == Kanguru { (RODA, 330.) } e
 pub const MARKEN: f64 = 806.;
 
 /// de ljusa träden längst bort, en rad utan slut. Koordinaterna är bakgrundsbildens, 40 px högre än stoppens (savann-prov: BG_Y)
+/// raden längst bort: bilden slutar 16 px under stammarnas fot, där skuggan och tuvorna ligger (klipp-australien.py: pa_marken)
 pub(crate) fn skogen<'a>(_t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let steg = 538.; let x0 = (-2. * bx).rem_euclid(steg) - steg; let rad: Vec<Svgr<'a>> = (0..6).map(|i| bild(EUKALYPTUS_FJARRAN, x0 + steg * i as f64, 655., 284., false, ctx)).collect();
+    let steg = 538.; let x0 = (-2. * bx).rem_euclid(steg) - steg; let rad: Vec<Svgr<'a>> = (0..6).map(|i| bild(EUKALYPTUS_FJARRAN, x0 + steg * i as f64, 666., 300., false, ctx)).collect();
     fframes::svgr!(<g>{defs()}{rad}</g>)
 }
 fn roda<'a>(_t: f64, _bx: f64, _ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { fframes::svgr!(<g>{defs()}</g>) }
@@ -118,14 +119,14 @@ pub(crate) fn kiosken<'a>(id: &str, t: f64, vink: f64, x: f64, y: f64, h: f64, m
     let fat = if mat { fframes::svgr!(<g><ellipse cx={px} cy={py - 2.} rx={0.42 * bh * h * KAKA_HOG.1} ry={0.012 * h} fill="#7A4A18" opacity="0.35" />{bild(KAKA_HOG, px, py, bh * h, false, ctx)}</g>) } else { Svgr::empty() };
     fframes::svgr!(<g>{stall(t, KIOSK, x, y, h, false, 0., ctx)}<clipPath id={format!("{id}-lucka")}><rect x={x0} y={y0} width={x1 - x0} height={dy - y0} /></clipPath><g clip-path={format!("url(#{id}-lucka)")}>{hon}</g>{fat}</g>)
 }
-/// kiosken glider förbi nära bussen under avfärden: mitten från koalan, fart, fot, höjd. Den är utanför bild när bussen syns utifrån och när bussen står hos koalan
-const KIOSKEN: [f64; 4] = [-1400., 1.25, 830., 400.];
+/// kiosken kommer efter koalan, på marken som träden och i samma fart (Sanna 1/1: "improve transition house"; förut dök den upp när kameran gick in i bussen): mitten från koalan, foten, höjden, och när kvinnan vinkar (koalans klocka)
+const KIOSKEN: [f64; 4] = [1340., 802., 410., 29.1];
 
-type Vagsak = (Bild, f64, f64, f64);
+pub(crate) type Vagsak = (Bild, f64, f64, f64);
 /// det som står vid vägen: x från djurets slutplats, foten, höjden. Högst två djup av träd
-fn vagen(djur: Djur) -> &'static [Vagsak] {
+pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Koala => &[(BLOMSTERBUSKE, -2090., 800., 135.), (BLOMSTERBUSKE, -1790., 804., 160.), (EUKALYPTUS_1, -1130., 772., 650.), (BUSKE, -760., 796., 120.), (GRAS_REMSA, -420., 818., 62.), (GRAS_REMSA, 420., 820., 62.), (EUKALYPTUS_2, 640., 768., 560.), (BUSKE, 1010., 796., 125.), (EUKALYPTUS_1, 1480., 772., 670.), (GRAS_REMSA, 1840., 818., 62.)],
+        Koala => &[(EUKALYPTUS_2, -3010., 768., 580.), (EUKALYPTUS_1, -2710., 772., 680.), (BUSKE, -2860., 796., 110.), (BLOMSTERBUSKE, -2090., 800., 135.), (BLOMSTERBUSKE, -1790., 804., 160.), (EUKALYPTUS_1, -1130., 772., 650.), (BUSKE, -760., 796., 120.), (EUKALYPTUS_2, -560., 768., 560.), (GRAS_REMSA, -420., 818., 62.), (GRAS_REMSA, 420., 820., 62.), (EUKALYPTUS_2, 640., 768., 560.), (BUSKE, 930., 796., 125.), (GRAS_REMSA, 1960., 818., 62.)],
         Sjo => &[(EUKALYPTUS_2, -1880., 768., 580.), (BUSKE, -1660., 796., 120.), (EUKALYPTUS_1, -1450., 772., 650.), (GRAS_REMSA, 1180., 820., 62.), (EUKALYPTUS_1, 1330., 772., 660.), (BUSKE, 1570., 796., 125.)],
         Nabbdjur => &[(EUKALYPTUS_2, -1180., 566., 420.), (EUKALYPTUS_1, 560., 566., 440.), (BUSKE, 900., 566., 90.), (EUKALYPTUS_2, 1620., 566., 430.), (BUSKE, 1960., 566., 95.)],
         Kanguru => &[(GRAS_GUL_REMSA, -1500., 690., 74.), (TORR_BUSKE, -1050., 742., 140.), (GRAS_GUL_REMSA, -330., 688., 74.), (GRAS_GUL_REMSA, 760., 688., 74.), (TORR_BUSKE, 700., 742., 150.), (RODA_STENAR, 1130., 812., 96.), (GRAS_GUL_REMSA, 1650., 690., 74.), (TORR_BUSKE, 2000., 744., 145.), (RODA_STENAR, -760., 812., 90.)],
@@ -238,8 +239,8 @@ impl StoppFilm {
                 let (bak, fram) = if syns { (docka("koala", 0..2, 0.), docka("koalaf", 2..7, atit)) } else { (Svgr::empty(), Svgr::empty()) };
                 let [a, fart, y, h] = NARA; let kr = self.stopp.kryp; let nx = a + fart * u.min(kr) + (u - kr).max(0.);          // medan bussen rullar in följer den koalan, så att bara örat syns från början
                 let nara = if !(-900. ..2600.).contains(&nx) { Svgr::empty() } else { fframes::svgr!(<g>{stam(nx, y, STAM, h * STAM.1, h)}</g>) };
-                let [kx, kp, ky, kh] = KIOSKEN;
-                fframes::svgr!(<g>{vag()}{gren(-22., 34., 300., 1.)}{skugga(x0, 786., 0.9 * w, 1.)}{bak}{stam(x0, 790., STAM_LANG, w, 860.)}{gren(26., 8., 190., -1.)}{stall(t, GRAS_REMSA, x0 - 20., 812., 58., false, 0., ctx)}{fram}{kiosken("au-kiosk", t, -0.4, 820. + (x0 + kx - 820.) * kp, ky, kh, true, ctx)}{nara}</g>)
+                let [kx, ky, kh, vink] = KIOSKEN;
+                fframes::svgr!(<g>{vag()}{gren(-22., 34., 300., 1.)}{skugga(x0, 786., 0.9 * w, 1.)}{bak}{stam(x0, 790., STAM_LANG, w, 860.)}{gren(26., 8., 190., -1.)}{stall(t, GRAS_REMSA, x0 - 20., 812., 58., false, 0., ctx)}{fram}{kiosken("au-kiosk", t, vink, x0 + kx, ky, kh, true, ctx)}{nara}</g>)
             }
             Sjo => {
                 // en hel sjö med rund strand i båda ändar. Saltet når ner under rutans kant på den här sidan

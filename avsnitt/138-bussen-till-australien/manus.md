@@ -25,7 +25,8 @@ Manuset är skrivet, granskat av Kimi på Sannas önskan (rättat 27/12, se nede
 | 3 · Flow-klipp på nallen | behövs inte, ingen härmning | |
 | 4 · Röst | **inspelad, delad och kontrollerad av maskin 28/12:** 61 av 61 repliker, −3 dBFS. *"Mm!"* låg i raden före (*"Ja, vad kul!"*) och är flyttat till 27. **30/12: 12–16, 50 och 56 inspelade om för den rosa sjön**, 7 av 7 kontrollerade av maskin. Lyssna på 52 *Kängurun.* (maskinen hör "Schengren"). Ingen människa har lyssnat än | `rost-*.txt`, `assets/ljud/roster/bussen-till-australien/` |
 | 5 · Ljud | hela filmen mixad med Malin och effekter 31/12 (−15,2 LUFS). Melodi: `varm/` (Claudes förslag), inte vald av Sanna. Ingen har lyssnat igenom filmen | `nalle-flow/ljud/bygg-australien.py`, `satt-ihop-australien.sh` |
-| 6 · Förhandsvisning | ⏳ 31/12: hela filmen byggd i fframes, 5:07 i halv upplösning, väntar på Sanna på kort 138. Nytt: introt (den rosa sjön på kartan), vägen in (`australien_vag.rs`), fikapausen (`fika/src/australien.rs`, program `kresa-fika-d`) och slutet (`slut_australien.rs`). `qa-film.sh`: allt tomt utom kritirisen till prenumerera-kortet (svart 4:59, som i alla resor). Täta bilder tittade på: kakan, näbbdjuret i hålet, rullgardinen, skarvarna och slutet | `film/avsnitt-138-forhandsvisning.mp4`, `rendera-australien.sh` |
+| 6 · Förhandsvisning | ⏳ 31/12: hela filmen byggd i fframes, 5:08 i halv upplösning (omgjord 1/1, se 6b), väntar på Sanna på kort 138. Nytt: introt (den rosa sjön på kartan), vägen in (`australien_vag.rs`), fikapausen (`fika/src/australien.rs`, program `kresa-fika-d`) och slutet (`slut_australien.rs`). `qa-film.sh`: allt tomt utom kritirisen till prenumerera-kortet (svart 4:59, som i alla resor). Täta bilder tittade på: kakan, näbbdjuret i hålet, rullgardinen, skarvarna och slutet | `film/avsnitt-138-forhandsvisning.mp4`, `rendera-australien.sh` |
+| 6b · Sannas anteckningar 1/1 2027 | 0:17 *"more contrast in assets, some trees are floating"*: lagren omfärgade efter djup (`klipp-australien.py`: nära träd varmt gröna, raden längst bort blågrön med mark under), och träden utifrån är fönstrets egna (`ute_saker`). 0:26 *"improve transitio house"*: kiosken står efter koalan, på marken och i trädens fart, och kvinnan vinkar en gång. 3:01 *"better drawing"*: hela kvisten ritas, avläst på bilden (skaftet, sju blad, nitton bollar), 8,0 s. **3:21 *"something else"* är öppen:** hålet vid vattnet byts när Sanna har valt vad | `stopp/klipp-australien.py`, `stopp/src/australien.rs`, `australien_vag.rs` |
 
 ## Kort
 
@@ -85,7 +86,7 @@ Planeten, bussen landar, kritan ritar vägen till Australien, **den rosa sjön**
 | samma bild | 01b *Australien är ett stort land, långt, långt bort!* |  |
 | kameran går in mot fönstret, nallen ler och vinkar | 02 *Och där är nallen! Hej, nallen!* | `brum-hej-2` (−8,2) |
 | kameran har glidit in genom fönstret | 03 *Vad finns det i Australien?* | svagt swoosh |
-| bussen startar. I en liten kiosk vid vägen står ett fat med kokoskakor på disken, och buskar med gula blommor står vid vägkanten | 04 *Nu åker vi!* | `leksakstut-2` |
+| bussen startar. Buskar med gula blommor står vid vägkanten (kiosken med kakfatet kommer efter koalan, Sanna 1/1) | 04 *Nu åker vi!* | `leksakstut-2` |
 
 Inga djur syns här, och ingenting rosa. Fikasakerna glider förbi utan namn.
 
@@ -100,7 +101,7 @@ Inga djur syns här, och ingenting rosa. Fikasakerna glider förbi utan namn.
 | klipp: halvbild. **Koalan tuggar på ett blad, långsammare och långsammare.** Ögonen faller ihop i pausen mitt i raden, före ordet *somnar* | 1,2 s in: 07 *Koalan äter ett blad … och somnar.* | mums, sedan `nalle-fniss-4` (−2,7) |
 | klipp: närbild på koalan, som sover med kinden mot stammen | 08 *Koalan sover nästan hela dagen.* | `nalle-ooo-2` (−16,3) |
 | klipp: helbild. Koalan sover vidare, nallen ler | 10 *Sov gott, koalan!* | `nalle-hejda-1` (−6,3) |
-| tut, skogen glider och tätnar | 11 *Vi åker vidare!* | `leksakstut-2` |
+| tut, skogen glider. En liten kiosk med ett fat kokoskakor på disken glider förbi, och kvinnan i luckan vinkar en gång. Sedan tätnar skogen | 11 *Vi åker vidare!* | `leksakstut-2` |
 
 Koalan håller i stammen med alla fyra tassarna hela tiden. Bladet är kvar i munnen när den somnar.
 
