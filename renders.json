@@ -1,5 +1,5 @@
 {
- "at": 1798841395,
+ "at": 1798841491,
  "jobb": [
   {
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798838422,
    "start": 1798838828,
    "slut": 1798839430,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798838567,
-   "start": 1798838958,
-   "slut": 1798839140,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
    "vad": "render",
    "koad": 1798840942,
-   "start": 1798841394
+   "start": 1798841394,
+   "slut": 1798841490,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
