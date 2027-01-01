@@ -1,14 +1,6 @@
 {
- "at": 1798839692,
+ "at": 1798839709,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
-   "vad": "render",
-   "koad": 1798836300,
-   "start": 1798836526,
-   "slut": 1798836950,
-   "kod": 0
-  },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798838646,
-   "start": 1798839143
+   "start": 1798839143,
+   "slut": 1798839709,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-rost-snabb.mp4",
