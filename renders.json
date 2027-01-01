@@ -1,5 +1,5 @@
 {
- "at": 1798841664,
+ "at": 1798841698,
  "jobb": [
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798838953,
    "start": 1798839871,
    "slut": 1798840162,
-   "kod": 0
-  },
-  {
-   "text": "qa-blixt.py",
-   "vad": "render",
-   "koad": 1798839173,
-   "start": 1798840061,
-   "slut": 1798840074,
    "kod": 0
   },
   {
@@ -69,7 +61,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798840571,
-   "start": 1798840857
+   "start": 1798840857,
+   "slut": 1798841698,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
