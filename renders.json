@@ -1,14 +1,6 @@
 {
- "at": 1798837824,
+ "at": 1798838040,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
-   "vad": "render",
-   "koad": 1798834843,
-   "start": 1798834963,
-   "slut": 1798835476,
-   "kod": 0
-  },
   {
    "text": "avsnitt/138-bussen-till-australien/film",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
    "vad": "render",
    "koad": 1798836958,
-   "start": 1798837515
+   "start": 1798837515,
+   "slut": 1798838040,
+   "kod": 0
   },
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
