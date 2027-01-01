@@ -1,5 +1,5 @@
 {
- "at": 1798800662,
+ "at": 1798800663,
  "jobb": [
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
@@ -131,6 +131,16 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798800619
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798800662
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798800662
   }
  ]
 }
