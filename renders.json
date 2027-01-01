@@ -1,14 +1,6 @@
 {
- "at": 1798833116,
+ "at": 1798833118,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
-   "vad": "render",
-   "koad": 1798829397,
-   "start": 1798829397,
-   "slut": 1798829464,
-   "kod": 0
-  },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
    "vad": "render",
    "koad": 1798833114,
-   "start": 1798833114
+   "start": 1798833114,
+   "slut": 1798833118,
+   "kod": 0
   }
  ]
 }
