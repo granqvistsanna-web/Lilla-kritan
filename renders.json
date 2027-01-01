@@ -1,5 +1,5 @@
 {
- "at": 1798837515,
+ "at": 1798837752,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798834843,
    "start": 1798834963,
    "slut": 1798835476,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg10.mp4",
-   "vad": "render",
-   "koad": 1798835053,
-   "start": 1798835053,
-   "slut": 1798835475,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798836659,
-   "start": 1798837426
+   "start": 1798837426,
+   "slut": 1798837752,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
