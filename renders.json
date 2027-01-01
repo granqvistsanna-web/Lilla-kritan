@@ -1,14 +1,6 @@
 {
- "at": 1798839872,
+ "at": 1798840050,
  "jobb": [
-  {
-   "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798836624,
-   "start": 1798836955,
-   "slut": 1798837339,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-rost-snabb.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/094-frukten-dansar/film/avsnitt-094.mp4",
    "vad": "render",
    "koad": 1798838907,
-   "start": 1798839719
+   "start": 1798839719,
+   "slut": 1798840050,
+   "kod": 0
   },
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
