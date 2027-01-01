@@ -1,14 +1,6 @@
 {
- "at": 1798835629,
+ "at": 1798836152,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-2.mp4",
-   "vad": "render",
-   "koad": 1798833125,
-   "start": 1798833125,
-   "slut": 1798833449,
-   "kod": 0
-  },
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798835542,
-   "start": 1798835542
+   "start": 1798835542,
+   "slut": 1798836152,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-123-en-snabb.mp4",
