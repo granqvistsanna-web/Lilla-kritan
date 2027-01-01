@@ -1,4 +1,15 @@
-# 112 Vad gör kaninen? – läget 2026-12-30
+# 112 Vad gör kaninen? – läget 2027-01-01
+
+**Sannas två anteckningar från 1/1 är rättade.** Ny förhandsvisning: `film/vad-gor-kaninen-musik.mp4` (4:08, 7 445 bildrutor, halv storlek), på kortet `112`. Rösten, effekterna och rörelserna är orörda.
+
+- **0:02** *"no contarst color in text please"*: hela titeln är gräddvit (*kaninen?* var gult). Skuggan, glimtarna och hur den poppar in är som förut.
+- **0:18** *"music is too boring, we need something more happy but not too hectic"*: `gissa-ljudet/glad/gissa-glad-piano.m4a` (filtpiano, gitarr, kontrabas, 86 slag/min, C-dur) i stället för Landet. Den fanns redan och har inte använts i någon film. Samma nivå: −35,1 LUFS före sängen (Landet −35,0), −41,2 från sängen (−41,4). Malin ligger i median 16 dB över musiken, minst 10 dB (rad 37). Filen är 3:43, så vid klistermärkesarket (3:35) går den 32 takter bakåt.
+- **Att välja på:** tio sekunder ur samma scen (0:14–0:24) på samma nivå i `film/musikprov/`: a pianot (valt), b bossan `kritans-resa/varm` (gitarr och flöjt, 88 slag/min, hörs i fyra bussresor), c `playtime-groove` (ljusast och livligast, 99 slag/min, hörs i 095). Byt `MUSIK`, `MUSIKVOL` och `MUSIKLANGD` i `bygg-rader.mjs` (`DEL` gäller pianot).
+- **Så här byggdes den:** bara 0:00–0:07,2 är omrenderad (`render --scale 0.5 … 0s..7.2s`), resten av bilden är den gamla filmen oförändrad och ljudet kommer från `audio render`. Slutfilmen renderas hel.
+- **Kontroll:** `cargo test --release` går igenom, `qa-film.sh` utan anmärkningar (−20,0 LUFS, omastrad).
+- **Inte kontrollerat:** ingen människa har lyssnat på musiken, den är vald på mätningar och på vad den beställdes som.
+
+## Läget 2026-12-30
 
 **Putsad bild, nytt intro och ny musik** (Sanna 2026-12-30: *"polish design and more engaging intro"*, *"more visually stunning and engaging"*, *"use more new music bg long soundtrack on low"*). Allt är Claudes förslag och inget av det är godkänt. Rösten, replikerna och rörelserna vid sakerna är orörda.
 

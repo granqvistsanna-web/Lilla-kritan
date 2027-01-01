@@ -15,8 +15,9 @@ const ordet = (s, fil) => { if (!/^Jag vet/.test(s)) return 0; if (!fil) return 
 const ROST = Object.fromEntries(readFileSync(HAR + '../rost.txt', 'utf8').trim().split('\n').map(l => { const [, n, s] = /^(\S+)\s+(?:\[[^\]]*\]\s*)?(.+)$/.exec(l);
   const fil = existsSync(`${ROT}${MAPP}${n}.m4a`) ? `${MAPP}${n}.m4a` : null;
   return [n.split('-')[0], { text: s, fil, l: fil ? probe(fil) : 0.726 + 0.0405 * s.length + 0.254 * (s.match(/[!.,?…]+ (?=\S)/g) || []).length, ord: ordet(s, fil) }]; }));
-// musiken: den långa melodin Landet (gitarr, cello, filtpiano; 5:00, -17,8 LUFS) lågt, ca -35,5 LUFS i filmen (Sanna 2026-12-30: "new music bg long soundtrack on low")
-const MUSIK = 'assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a', MUSIKVOL = 0.13, MUSIKLANGD = 300, FRAGA = 2.5;
+// musiken: gissa-glad-piano (filtpiano, gitarr, kontrabas, 86 slag/min, C-dur; 3:43, -20,1 LUFS) lågt, ca -35,5 LUFS i filmen som förut
+// (Sanna 2027-01-01 om Landet: "music is too boring, we need something more happy but not too hectic"). DEL = 8 takter, tio delar i filen
+const MUSIK = 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-piano.m4a', MUSIKVOL = 0.17, MUSIKLANGD = 223.256, DEL = MUSIKLANGD / 10, FRAGA = 2.5;
 // [rad, Malin börjar (s in, efter handlingen), paus efter repliken, radens minsta längd för rörelsen]
 const RADER = [
   ['00', null, 0, 0.8], ['01', 2.3, 1.0, 6.4], ['02', 0.5, 0.8, 0], ['02s', null, 0, 3.6],
@@ -41,9 +42,10 @@ for (const [id, malin, efter, min] of RADER) {
   t += d; }
 if (ut.filter(r => r.text).length !== Object.keys(ROST).length) throw new Error('rader utan replik eller repliker utan rad');
 const LANGD = +t.toFixed(3), tid = id => ut.find(r => r.id === id).t;
-// musiken från 0, halverad från sängen (samma ställe i filen); bitarna går 0,6 s i varandra. Är filmen längre än filen börjar den om vid arket
+// musiken från 0, halverad från sängen (samma ställe i filen); bitarna går 0,6 s i varandra. Är filmen längre än filen går den fyra delar
+// (32 takter) bakåt vid arket, så att takten håller
 const ark = tid('48'), lang = LANGD > MUSIKLANGD;
-for (const [a, b, k, ss, sist] of [[0, tid('44'), 1, 0, false], ...(lang ? [[tid('44'), ark, 0.5, tid('44'), false], [ark, LANGD, 0.5, 0, true]] : [[tid('44'), LANGD, 0.5, tid('44'), true]])])
+for (const [a, b, k, ss, sist] of [[0, tid('44'), 1, 0, false], ...(lang ? [[tid('44'), ark, 0.5, tid('44'), false], [ark, LANGD, 0.5, +(ark - 4 * DEL).toFixed(3), true]] : [[tid('44'), LANGD, 0.5, tid('44'), true]])])
   LJUD.push({ fil: MUSIK, t: a, ss, langd: +(b - a + (sist ? 0 : 0.6)).toFixed(3), vol: +(MUSIKVOL * k / 0.4).toFixed(3), fadeIn: a ? 0.6 : 1.5, fade: sist ? 2.5 : 0.6 });
 writeFileSync(HAR + 'src/rader.json', JSON.stringify({ LANGD, RADER: ut, LJUD }, null, 1));
 console.log(`${ut.length} rader, ${ut.filter(r => r.tyst).length} tysta (uppskattade), ${Math.floor(LANGD / 60)}:${(LANGD % 60).toFixed(1).padStart(4, '0')}, sängen ${tid('44')} s`);

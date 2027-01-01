@@ -954,20 +954,29 @@
    "vol": 2.5
   },
   {
-   "fil": "assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a",
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-piano.m4a",
    "t": 0,
    "ss": 0,
    "langd": 197.682,
-   "vol": 0.325,
+   "vol": 0.425,
    "fadeIn": 1.5,
    "fade": 0.6
   },
   {
-   "fil": "assets/ljud/musik/kritans-resa/landet/landet-badd-a-lang.m4a",
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-piano.m4a",
    "t": 197.082,
    "ss": 197.082,
-   "langd": 51.102,
-   "vol": 0.163,
+   "langd": 18.83,
+   "vol": 0.212,
+   "fadeIn": 0.6,
+   "fade": 0.6
+  },
+  {
+   "fil": "assets/ljud/musik/gissa-ljudet/glad/gissa-glad-piano.m4a",
+   "t": 215.312,
+   "ss": 126.01,
+   "langd": 32.872,
+   "vol": 0.212,
    "fadeIn": 0.6,
    "fade": 2.5
   }

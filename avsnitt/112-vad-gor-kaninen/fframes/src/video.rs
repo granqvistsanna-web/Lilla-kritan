@@ -509,19 +509,19 @@ fn natten<'a>(t: f64, [cx, cy, z]: [f64; 3]) -> S<'a> {
     svgr!(<g><radialGradient id="natt" gradientUnits="userSpaceOnUse" cx={f1(x)} cy={f1(y)} r={f1(1050. * z)}><stop offset="0" stop-color="#F6EEF4" /><stop offset="0.4" stop-color="#C3BCE4" /><stop offset="1" stop-color="#7A74B6" /></radialGradient>
         <rect width="1920" height="1080" fill="url(#natt)" opacity={format!("{n:.3}")} style="mix-blend-mode:multiply" /></g>)
 }
-/// Titeln på väggen ovanför kaninen (världens px): orden poppar in ett i taget, svävar svagt, glimtar, och flyger upp som klistermärkena före närbilden
+/// Titeln på väggen ovanför kaninen (världens px): en färg på hela texten (Sanna 2027-01-01), orden poppar in ett i taget, svävar svagt, glimtar, och flyger upp som klistermärkena före närbilden
 fn titeln<'a>(t: f64) -> S<'a> {
     let ut = *film::TITEL_UT;
     if t > ut + 0.8 { return Svgr::empty(); }
     const X: f64 = film::HEJ;   // där kaninen stannar
     let lyft = |i: usize| { let k = e(t, ut + 0.07 * i as f64, ut + 0.07 * i as f64 + 0.5); 700. * k * k };
-    let ord: Vec<S<'a>> = [("Vad", -507., PAPPER, -2.), ("gör", -181., PAPPER, 1.5), ("kaninen?", 328., "#FFD978", -1.)].into_iter().enumerate().map(|(i, (o, x, farg, v))| {
+    let ord: Vec<S<'a>> = [("Vad", -507., -2.), ("gör", -181., 1.5), ("kaninen?", 328., -1.)].into_iter().enumerate().map(|(i, (o, x, v))| {
         let a = film::TITEL_IN[0] + film::TITEL_IN[1] * i as f64; let k = e(t, a, a + 0.16);
         if k <= 0. { return Svgr::empty(); }
         let s = k * (1. + 0.07 * stund(t, a + 0.06, a + 0.44, 0.15));
         let tr = format!("translate({} {}) rotate({}) scale({s:.3})", f1(X + x), f1(150. + 3. * sv(0.3, t + 0.9 * i as f64) - lyft(i)), f1(v - 7. * (1. - k)));
         svgr!(<g transform={tr} font-family="Fredoka" font-weight="600" font-size="165" text-anchor="middle">
-            <text x="0" y="9" fill="#4F3D7E" opacity="0.55">{o}</text><text x="0" y="0" fill={farg}>{o}</text></g>) }).collect();
+            <text x="0" y="9" fill="#4F3D7E" opacity="0.55">{o}</text><text x="0" y="0" fill={PAPPER}>{o}</text></g>) }).collect();
     let a = film::TITEL_IN[0] + 2. * film::TITEL_IN[1] + 0.1;
     let glimtar: Vec<S<'a>> = [(-680., 62., 30., 0.), (718., 38., 34., 0.12), (595., 205., 18., 0.24), (-572., 200., 16., 0.3)].into_iter().enumerate().map(|(i, (x, y, r, d))| {
         let q = i as f64; glimt(X + x, y - lyft(i % 3), r * e(t, a + d, a + d + 0.18) * (0.78 + 0.22 * sv(0.55, t + 0.4 * q)) * (1. - e(t, ut, ut + 0.3)), 10. * sv(0.35, t + q)) }).collect();
