@@ -1,14 +1,6 @@
 {
- "at": 1798833120,
+ "at": 1798833122,
  "jobb": [
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
-   "vad": "render",
-   "koad": 1798829639,
-   "start": 1798829639,
-   "slut": 1798829970,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/112-vad-gor-kaninen/film/aldre/vad-gor-kaninen-musik-fore-sangen.mp4",
    "vad": "render",
    "koad": 1798833118,
-   "start": 1798833118
+   "start": 1798833118,
+   "slut": 1798833122,
+   "kod": 0
   }
  ]
 }
