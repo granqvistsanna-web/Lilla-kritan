@@ -1,5 +1,5 @@
 {
- "at": 1798840858,
+ "at": 1798840865,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/p/film/abc-vaska-p-rost-snabb-3.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798837372,
    "start": 1798838426,
    "slut": 1798838819,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-kuba.mp4",
-   "vad": "render",
-   "koad": 1798837421,
-   "start": 1798838655,
-   "slut": 1798838762,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "qa-blixt.py",
    "vad": "render",
    "koad": 1798840163,
-   "start": 1798840855
+   "start": 1798840855,
+   "slut": 1798840865,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
