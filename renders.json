@@ -1,5 +1,5 @@
 {
- "at": 1798842867,
+ "at": 1798842875,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798840571,
    "start": 1798840857,
    "slut": 1798841698,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
-   "vad": "render",
-   "koad": 1798840942,
-   "start": 1798841394,
-   "slut": 1798841490,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "qa-blixt.py",
    "vad": "render",
    "koad": 1798842865,
-   "start": 1798842865
+   "start": 1798842865,
+   "slut": 1798842874,
+   "kod": 0
   }
  ]
 }
