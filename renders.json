@@ -1,14 +1,6 @@
 {
- "at": 1798832521,
+ "at": 1798832569,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/autobusem-mix-pl/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798802612,
-   "start": 1798802613,
-   "slut": 1798803035,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "r.sh",
    "vad": "render",
    "koad": 1798832395,
-   "start": 1798832516
+   "start": 1798832516,
+   "slut": 1798832568,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
