@@ -1,5 +1,5 @@
 {
- "at": 1798833863,
+ "at": 1798834190,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798829639,
    "start": 1798829639,
    "slut": 1798832513,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/109-vad-gor-algen/film/avsnitt-109.mp4",
-   "vad": "render",
-   "koad": 1798831298,
-   "start": 1798831298,
-   "slut": 1798831315,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/ae/film/abc-vaska-ae-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798833861,
-   "start": 1798833861
+   "start": 1798833861,
+   "slut": 1798834189,
+   "kod": 0
   }
  ]
 }
