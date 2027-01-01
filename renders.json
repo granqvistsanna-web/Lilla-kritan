@@ -1,5 +1,5 @@
 {
- "at": 1798800776,
+ "at": 1798800851,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -147,11 +147,6 @@
    "text": "produktion/youtube/shorts/gissa/",
    "vad": "render",
    "koad": 1798800713
-  },
-  {
-   "text": "produktion/youtube/mix/autobusem-mix-pl/intro/intro.mp4",
-   "vad": "render",
-   "koad": 1798800775
   }
  ]
 }
