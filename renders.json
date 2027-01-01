@@ -1,14 +1,6 @@
 {
- "at": 1798841493,
+ "at": 1798841513,
  "jobb": [
-  {
-   "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798838422,
-   "start": 1798838828,
-   "slut": 1798839430,
-   "kod": 0
-  },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798841281,
-   "start": 1798841492
+   "start": 1798841492,
+   "slut": 1798841513,
+   "kod": 1
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
