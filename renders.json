@@ -1,14 +1,6 @@
 {
- "at": 1798841709,
+ "at": 1798841711,
  "jobb": [
-  {
-   "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798839440,
-   "start": 1798840087,
-   "slut": 1798840500,
-   "kod": 0
-  },
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/137-bussen-till-helsingfors/film",
    "vad": "render",
    "koad": 1798841663,
-   "start": 1798841709
+   "start": 1798841709,
+   "slut": 1798841709,
+   "kod": 1
   }
  ]
 }
