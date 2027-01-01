@@ -1,14 +1,6 @@
 {
- "at": 1798801441,
+ "at": 1798801454,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/stader-lander-mix/intro/intro-stader-lander.mp4",
-   "vad": "render",
-   "koad": 1798800440,
-   "start": 1798800651,
-   "slut": 1798800702,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798801410,
-   "start": 1798801441
+   "start": 1798801441,
+   "slut": 1798801453,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
