@@ -1,14 +1,6 @@
 {
- "at": 1798847422,
+ "at": 1798847817,
  "jobb": [
-  {
-   "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798841589,
-   "start": 1798841604,
-   "slut": 1798841768,
-   "kod": 0
-  },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798847420,
-   "start": 1798847420
+   "start": 1798847420,
+   "slut": 1798847817,
+   "kod": 0
   }
  ]
 }
