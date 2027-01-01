@@ -9,7 +9,8 @@ import { SCENER, MARKEN } from './scener.mjs';
 const { chromium } = await import(join(homedir(), '.claude/skills/launch-video/scripts/node_modules/playwright/index.mjs'));
 const ROT = new URL('../../../', import.meta.url).pathname, UT = new URL('./', import.meta.url).pathname, HAR = 'avsnitt/133-vad-gor-raven/grepp/';
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' };
-const srv = createServer(async (q, r) => { try { const f = join(ROT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); const d = await readFile(f); r.writeHead(200, { 'Content-Type': TYP[extname(f)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
+const srv = createServer(async (q, r) => { try { const f = join(ROT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/^.*raven-rut\/premium\/cut[^/]*(?=\/rut-ear-[lr]\.png$)/, '/avsnitt/133-vad-gor-raven/fframes/oron/tunn'));   // rävens hela öron, ../fframes/oron.py
+  const d = await readFile(f); r.writeHead(200, { 'Content-Type': TYP[extname(f)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
 const BAS = `http://localhost:${srv.address().port}/`, b = await chromium.launch(), arg = process.argv.slice(2), fi = arg.indexOf('--farg'), farg = fi < 0 ? 'plommon' : arg.splice(fi, 2)[1];
 const marken = arg.includes('--marken');   // -> ../fframes/marke-<n>.png, genomskinliga (kör ../fframes/bygg-media.py efteråt)
 const namn = marken ? MARKEN.map(m => m[0]) : arg.length ? arg : Object.keys(SCENER).filter(n => !n.startsWith('m-')), ko = [...namn], fil = n => farg === 'plommon' ? n : `${n}-${farg}`;

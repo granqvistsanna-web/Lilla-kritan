@@ -216,7 +216,7 @@ impl Film {
         let mut p = liv(&f, &p, t + 1.1 * o); p.svans += 3.5 * (2.6 * t + 1.7 * o).sin();
         Q { f, p, x, y: 0., fart: 0. }
     }
-    fn min(&self, d: Djur, q: &mut Q, min: &str, k: f64) { let r = self.rig(d); let titt = q.f.titt; q.f = Ansikte { titt, ..r.blanda(&q.f, &r.uttryck(min), k) }; }
+    fn min(&self, d: Djur, q: &mut Q, min: &str, k: f64) { let r = self.rig(d); let titt = q.f.titt; let mut u = r.uttryck(min); u.tungan = [0.; 3]; q.f = Ansikte { titt, ..r.blanda(&q.f, &u, k) }; }   // busig utan tunga (Sanna 2027-01-01: "less with the tounge")
     fn pose(&self, d: Djur, q: &mut Q, p: &Pose, k: f64) { q.p = self.rig(d).blanda_rak(&q.p, p, k); }
     /// går från x0 till x1 mellan s0 och s1. Stegen följer sträckan (steg px per steg), så att fötterna inte glider
     #[allow(clippy::too_many_arguments)]
@@ -254,7 +254,7 @@ impl Film {
         let (w, fi) = ((2. * PI * 0.42 * t).sin(), PI * (x - UPPE[0]) / 62.); let f = fi.sin();
         let w2 = (2. * PI * 0.42 * t - 0.6).sin();
         q.p.armar = [82. + 13. * v.min(1.6) * w, 82. - 13. * v.min(1.6) * w]; q.p.luta = 4.5 * v * w; q.p.boj = -2.6 * v * w2; q.p.svans = -15. * v * w2; q.p.oron = [5. * v * w2, -5. * v * w2];
-        q.p.ben_y = [-30. * (-f).max(0.), -30. * f.max(0.)]; q.p.ben = [7. * f, 7. * f]; q.f.tungan = [0.75, 0.3, 12.];
+        q.p.ben_y = [-30. * (-f).max(0.), -30. * f.max(0.)]; q.p.ben = [7. * f, 7. * f];
         q
     }
     fn sitt(&self) -> Pose { let mut p = self.r.pose("sitter"); p.ben = [46., 46.]; p.ben_y = [-36., -36.]; p.ben_s = [0.3, 0.3]; p.armar = [14., 14.]; p }
@@ -362,7 +362,9 @@ impl Film {
                     let b = self.balans(UPPE[0], 0.6, t); let k = ut(s, 2.8, 3.3); q.p = self.r.blanda_rak(&q.p, &b.p, k); self.min(Rav, &mut q, "klurig", k); }
                 sc.rav = Some(q);
             }
-            (11..=14, false) => { let x = bal_x(); sc.kam = match nr { 13 => [x + 40., STOCK_Y - 110., 1.9], _ => hel(STOCK, 0.67) }; let oj = if nr == 11 { stund(s, ts + 0.8, ts + 2.1, 0.35) } else { 0. }; let mut q = self.balans(x, 1. + 0.8 * oj, t); self.min(Rav, &mut q, "overraskad", 0.85 * oj); if nr == 14 { self.min(Rav, &mut q, "glad", ut(s, 0.2, 0.6)); } sc.rav = Some(q); }
+            (11..=14, false) => { let x = bal_x(); sc.kam = match nr { 13 => [x + 40., STOCK_Y - 110., 1.9], _ => hel(STOCK, 0.67) }; let oj = if nr == 11 { stund(s, ts + 0.8, ts + 2.1, 0.35) } else { 0. }; let mut q = self.balans(x, 1. + 0.8 * oj, t); self.min(Rav, &mut q, "overraskad", 0.85 * oj);
+                if nr == 11 { q.f.tungan = [0.42 * stund(s, 0.5, tal + 0.1, 0.2), 0.3, 12.]; }   // filmens enda tunga: en liten spets medan räven koncentrerar sig, före frågan
+                if nr == 14 { self.min(Rav, &mut q, "glad", ut(s, 0.2, 0.6)); } sc.rav = Some(q); }
             (14, true) => { sc.kam = [STOCK + 60., -790., 1.05]; let mut q = self.balans(UPPE[1], 1. + 0.7 * ut(s, 0.9, 1.8), t); self.min(Rav, &mut q, "mallig", stund(s, 0., 1.4, 0.3)); self.min(Rav, &mut q, "forvanad", ut(s, 1.3, 1.6)); q.f.titt = [0., 0.]; sc.rav = Some(q); }
             (15..=16, _) => {   // glider ner på rumpan, blir förvånad och skrattar; klättrar upp igen i gisspausen och ramlar en gång till på ordet
                 sc.kam = hel(2850., 0.67);
@@ -489,6 +491,9 @@ impl Film {
         if let (Some(m), Some(q)) = (MARKE.iter().find(|m| m.0 == id && ["04", "12", "23", "27", "46"].contains(&id)), sc.rav.as_mut()) {
             let a = tal + ordet(id); let (k, sida) = (stund(s, a + 0.08, a + 1.15, 0.2), if m.1 > 960. { 1. } else { -1. });
             q.f.titt = mix2(q.f.titt, [8. * sida, -9.], k); q.p.strack += 0.022 * stund(s, a + 0.1, a + 0.55, 0.16); q.p.oron = [q.p.oron[0] - 6. * k, q.p.oron[1] - 6. * k]; }
+        // öronen fälls mjukt utåt och aldrig längre än 20° (förut 38° när räven smög: som lösa blad). Räknat som rut.rs: uttrycket, posen och riktningen
+        if let Some(q) = sc.rav.as_mut() { let r = q.p.rikt.clamp(-1., 1.); for i in 0..2 { let sg = if i == 1 { r } else { -r }; let u = q.f.oron[i] + q.p.oron[i] + sg * if sg > 0. { 10. } else { 6. };
+            if u > 8. { q.p.oron[i] += 8. + 12. * ((u - 8.) / 12.).tanh() - u; } } }
         // lammets vänstra arm hänger, så att klöven inte når in i rävens svans när de står bredvid varandra
         if let Some(l) = sc.lamm.as_mut() { l.p.armar[0] -= (48. + match (nr, svar) { (31, _) => 34. * stund(s, 1.3, ts + 0.8, 0.3), (37, _) => 34. * stund(s, 1.0, d - 1.7, 0.3), (38, false) => 34. * ut(s, 2.7, 3.1), _ => 0. }) * (1. - l.p.klapp / 104.); }
         sc
@@ -644,12 +649,12 @@ impl Video for Film {
         svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
             <defs>
                 <radialGradient id="skugga"><stop offset="0" stop-color="#2a2018" stop-opacity="0.2" /><stop offset="0.55" stop-color="#2a2018" stop-opacity="0.1" /><stop offset="1" stop-color="#2a2018" stop-opacity="0" /></radialGradient>
-                <radialGradient id="ljus" cx="0.3" cy="0.12" r="0.85"><stop offset="0" stop-color="#fff6dc" stop-opacity="0.2" /><stop offset="1" stop-color="#fff6dc" stop-opacity="0" /></radialGradient>
-                <radialGradient id="vinjett" cx="0.5" cy="0.5" r="0.75"><stop offset="0.62" stop-color="#16283a" stop-opacity="0" /><stop offset="1" stop-color="#16283a" stop-opacity="0.13" /></radialGradient>
+                <radialGradient id="ljus" cx="0.3" cy="0.12" r="0.85"><stop offset="0" stop-color="#ffe2a0" stop-opacity="0.16" /><stop offset="1" stop-color="#ffe2a0" stop-opacity="0" /></radialGradient>
+                <radialGradient id="vinjett" cx="0.5" cy="0.5" r="0.75"><stop offset="0.62" stop-color="#3a2416" stop-opacity="0" /><stop offset="1" stop-color="#3a2416" stop-opacity="0.11" /></radialGradient>
             </defs>
             <rect width="1920" height="1080" fill="#FAF8F2" />
             <g transform={format!("translate(960 540) scale({z}) translate({} {})", -cx, -cy)}>{vaggen(c, kam)}{titeln(t)}{l}</g>
-            <rect width="1920" height="1080" fill="url(#ljus)" /><rect width="1920" height="1080" fill="#FFC98A" opacity="0.07" style="mix-blend-mode:soft-light" /><rect width="1920" height="1080" fill="url(#vinjett)" />
+            <rect width="1920" height="1080" fill="url(#ljus)" style="mix-blend-mode:soft-light" /><rect width="1920" height="1080" fill="#FFC98A" opacity="0.07" style="mix-blend-mode:soft-light" /><rect width="1920" height="1080" fill="url(#vinjett)" />
             {marken(c, r, t)}{textur}
         </svg>)
     }

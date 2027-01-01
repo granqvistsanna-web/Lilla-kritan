@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Lägger bilderna i media/, var och en med ett eget mått (fframes blandar ihop lika stora, se format/fframes.md). Kör före cargo build, efter
-node ../grepp/bygg.mjs --marken (klistermärkena) och python3 vaggen.py. Samma sätt som ../../125-algen-dukar-till-fika/fframes/bygg-media.py."""
+oron.py (rävens öron), node ../grepp/bygg.mjs --marken (klistermärkena) och python3 vaggen.py. Samma sätt som ../../125-algen-dukar-till-fika/fframes/bygg-media.py."""
 from pathlib import Path
 import shutil
 from PIL import Image, ImageDraw
 H = Path(__file__).parent; R = H / "../../.."; A = R / "assets"; ut = H / "media"; ut.mkdir(exist_ok=True)
 UTAN = ("-faceless.png", "rut-body.png", "-sover.png", "-utan-nasa.png", "-kropp-mask.png", "ludde-tail.png")   # lammets svans görs av svans.py
 bilder = [(f.name, f) for m in ("raven-rut", "lammet-ludde") for f in sorted((A / f"karaktarer/{m}/premium/cut-krita").glob("*.png")) if not f.name.endswith(UTAN)]
+bilder = [(n, H / "oron/krita" / n if n.startswith("rut-ear-") else f) for n, f in bilder]   # rävens hela öron, av oron.py
 bilder += [(Path(f).name, A / "rekvisita" / f) for f in ("stubbe/cut/stubbe.png", "stock-abc/cut/stock-abc.png", "kotte/cut/kotte-v2-premium.png", "tunnelkulle/cut/tunnel-bak.png", "tunnelkulle/cut/tunnel-fram.png")]
 bilder += [("papper-textur.png", R / "verktyg/papper-textur.png")] + [(f"marke-{i}.png", H / f"marke-{i}.png") for i in range(1, 10)]
 steg = sorted(((a, b) for a in range(12) for b in range(12)), key=lambda p: (max(p), sum(p))); sedda = set()
