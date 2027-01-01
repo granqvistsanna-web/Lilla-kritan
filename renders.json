@@ -1,5 +1,5 @@
 {
- "at": 1798846366,
+ "at": 1798846368,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,12 @@
    "start": 1798846126,
    "slut": 1798846366,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-hav.sh",
+   "vad": "sätter ihop",
+   "koad": 1798846366,
+   "start": 1798846366
   }
  ]
 }
