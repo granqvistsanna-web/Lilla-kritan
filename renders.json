@@ -1,14 +1,6 @@
 {
- "at": 1798834964,
+ "at": 1798834978,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798832521,
-   "start": 1798832581,
-   "slut": 1798833008,
-   "kod": 0
-  },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/d/film/abc-vaska-d-rost-snabb.mp4",
    "vad": "render",
    "koad": 1798834648,
-   "start": 1798834648
+   "start": 1798834648,
+   "slut": 1798834978,
+   "kod": 0
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
