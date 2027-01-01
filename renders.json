@@ -1,5 +1,5 @@
 {
- "at": 1798805996,
+ "at": 1798806044,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,11 @@
    "start": 1798805983,
    "slut": 1798805996,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/stader-lander-mix/spel.sh",
+   "vad": "render",
+   "koad": 1798806044
   }
  ]
 }
