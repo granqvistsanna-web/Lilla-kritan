@@ -1,14 +1,6 @@
 {
- "at": 1798834843,
+ "at": 1798834956,
  "jobb": [
-  {
-   "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798832269,
-   "start": 1798832345,
-   "slut": 1798832879,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798834805,
-   "start": 1798834805
+   "start": 1798834805,
+   "slut": 1798834955,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
