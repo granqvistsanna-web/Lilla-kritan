@@ -1,5 +1,5 @@
 {
- "at": 1798842487,
+ "at": 1798842529,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,11 @@
    "start": 1798842174,
    "slut": 1798842486,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
+   "vad": "render",
+   "koad": 1798842528
   }
  ]
 }
