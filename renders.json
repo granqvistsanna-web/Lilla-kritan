@@ -1,5 +1,5 @@
 {
- "at": 1798844496,
+ "at": 1798845664,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798840571,
    "start": 1798840857,
    "slut": 1798841698,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798841352,
-   "start": 1798841518,
-   "slut": 1798841552,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-london.sh",
    "vad": "render",
    "koad": 1798844494,
-   "start": 1798844495
+   "start": 1798844495,
+   "slut": 1798845663,
+   "kod": 0
   }
  ]
 }
