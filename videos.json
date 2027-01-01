@@ -24961,11 +24961,11 @@
   "youtube": "https://youtube.com/shorts/9TvTcjk7vU0"
  },
  "ABC-m4": {
-  "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-m4-1229-1540.mp4",
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC-m4-0101-1146.mp4",
   "duration": 270.6,
-  "rendered": "2026-12-29 15:41 (Bakgrundsmusiken halverad (-6 dB), i övrigt samma film som förut.)",
-  "file": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb.mp4",
-  "status": "klar",
+  "rendered": "2027-01-01 11:47 (förhandsvisning: titta vid 3:46–3:49, älgens arm går nu mjukt upp till hjälmen och ner igen. Bara armen där är ändrad sedan du godkände, resten är samma film)",
+  "file": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-2.mp4",
+  "status": "granska",
   "name": "ABC väska M",
   "approved": 1798666680527
  },
