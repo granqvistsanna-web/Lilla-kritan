@@ -1,5 +1,5 @@
 {
- "at": 1798802349,
+ "at": 1798802353,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -7,14 +7,6 @@
    "koad": 1798800694,
    "start": 1798800905,
    "slut": 1798801973,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798801380,
-   "start": 1798801425,
-   "slut": 1798801437,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798802335,
-   "start": 1798802336
+   "start": 1798802336,
+   "slut": 1798802353,
+   "kod": 0
   }
  ]
 }
