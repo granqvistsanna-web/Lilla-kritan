@@ -1,14 +1,6 @@
 {
- "at": 1798800665,
+ "at": 1798800677,
  "jobb": [
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/fframes",
-   "vad": "render",
-   "koad": 1798798912,
-   "start": 1798798912,
-   "slut": 1798799060,
-   "kod": 0
-  },
   {
    "text": "okänt jobb",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "okänt jobb",
    "vad": "render",
    "koad": 1798800619,
-   "start": 1798800664
+   "start": 1798800664,
+   "slut": 1798800677,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
