@@ -26033,8 +26033,8 @@
  },
  "137": {
   "duration": 303.5,
-  "rendered": "2026-12-31 00:20 (Feedback 30/12: utterns rygg syns tydligt över vattnet, brun med hel vit kant (1:39–1:46). Nallen vänder sig vidare i en enda mjuk rörelse när bussen åker (2:01–2:06, och på samma sätt vid de andra stoppen). Malin säger inget om den varma mjölken, nallen bara fikar och gardinen kommer tidigare (2:12–2:28). Ingen har lyssnat på ljudet än.)",
-  "file": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
+  "rendered": "2027-01-01 23:13 (Feedback 30/12: utterns rygg syns tydligt över vattnet, brun med hel vit kant (1:39–1:46). Nallen vänder sig vidare i en enda mjuk rörelse när bussen åker (2:01–2:06, och på samma sätt vid de andra stoppen). Malin säger inget om den varma mjölken, nallen bara fikar och gardinen kommer tidigare (2:12–2:28). Ingen har lyssnat på ljudet än. Rättat i kväll 1/1: 2:46 rullgardinen försvann i en enda bildruta i fikapausen, resten av filmen är som förut)",
+  "file": ".claude/worktrees/132-137-feedback-3012-3375b4/avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
   "status": "granska",
   "stills": [
    {
@@ -26043,7 +26043,7 @@
    }
   ],
   "name": "137 Bussen till Helsingfors",
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/137-1231-0019.mp4"
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/137-0101-2312.mp4"
  },
  "ABC-f4": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/ABC-f4-1231-0042.mp4",
