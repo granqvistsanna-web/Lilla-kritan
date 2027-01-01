@@ -1,5 +1,5 @@
 {
- "at": 1798802574,
+ "at": 1798802613,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,11 @@
    "start": 1798802561,
    "slut": 1798802571,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/autobusem-mix-pl/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798802612
   }
  ]
 }
