@@ -1,5 +1,5 @@
 {
- "at": 1798801031,
+ "at": 1798801039,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/autobusem-mix-pl/intro/intro.mp4",
    "vad": "render",
-   "koad": 1798800857
+   "koad": 1798800857,
+   "start": 1798801038
   },
   {
    "text": "okänt jobb",
