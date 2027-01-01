@@ -1,5 +1,5 @@
 {
- "at": 1798798912,
+ "at": 1798798914,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -122,7 +122,8 @@
   {
    "text": "avsnitt/112-vad-gor-kaninen/fframes",
    "vad": "render",
-   "koad": 1798798912
+   "koad": 1798798912,
+   "start": 1798798912
   }
  ]
 }
