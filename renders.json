@@ -1,14 +1,6 @@
 {
- "at": 1798836301,
+ "at": 1798836494,
  "jobb": [
-  {
-   "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798833401,
-   "start": 1798833402,
-   "slut": 1798833809,
-   "kod": 0
-  },
   {
    "text": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "render",
    "koad": 1798835628,
-   "start": 1798836201
+   "start": 1798836201,
+   "slut": 1798836493,
+   "kod": 0
   },
   {
    "text": "119k.sh",
