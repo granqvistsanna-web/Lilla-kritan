@@ -1,5 +1,5 @@
 {
- "at": 1798801165,
+ "at": 1798801167,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
-   "koad": 1798801136
+   "koad": 1798801136,
+   "start": 1798801166
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
