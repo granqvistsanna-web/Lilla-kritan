@@ -1,5 +1,5 @@
 {
- "at": 1798806392,
+ "at": 1798829397,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,11 @@
    "start": 1798806097,
    "slut": 1798806392,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
+   "vad": "render",
+   "koad": 1798829397
   }
  ]
 }
