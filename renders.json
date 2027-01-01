@@ -1,5 +1,5 @@
 {
- "at": 1798840163,
+ "at": 1798840165,
  "jobb": [
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
    "vad": "render",
-   "koad": 1798839712
+   "koad": 1798839712,
+   "start": 1798840163
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -146,6 +147,11 @@
    "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
    "vad": "render",
    "koad": 1798840050
+  },
+  {
+   "text": "qa-blixt.py",
+   "vad": "render",
+   "koad": 1798840163
   }
  ]
 }
