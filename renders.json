@@ -1,5 +1,5 @@
 {
- "at": 1798803036,
+ "at": 1798805984,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -120,6 +120,11 @@
    "start": 1798802613,
    "slut": 1798803035,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/pussel/pussel-prov.py",
+   "vad": "render",
+   "koad": 1798805983
   }
  ]
 }
