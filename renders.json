@@ -1,14 +1,6 @@
 {
- "at": 1798840856,
+ "at": 1798840858,
  "jobb": [
-  {
-   "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798837342,
-   "start": 1798838049,
-   "slut": 1798838643,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/p/film/abc-vaska-p-rost-snabb-3.mp4",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
    "vad": "render",
    "koad": 1798840050,
-   "start": 1798840607
+   "start": 1798840607,
+   "slut": 1798840856,
+   "kod": 0
   },
   {
    "text": "qa-blixt.py",
@@ -136,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798840571
+   "koad": 1798840571,
+   "start": 1798840857
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
