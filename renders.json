@@ -1,5 +1,5 @@
 {
- "at": 1798840848,
+ "at": 1798840856,
  "jobb": [
   {
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "qa-blixt.py",
    "vad": "render",
-   "koad": 1798840163
+   "koad": 1798840163,
+   "start": 1798840855
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
