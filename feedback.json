@@ -31539,9 +31539,10 @@
   "sec": 45,
   "tags": [],
   "note": "banan wrong pronounciation here of malin",
-  "fixed": false,
+  "fixed": true,
   "at": 1798660458792,
-  "render": "2026-12-29 16:34"
+  "render": "2026-12-29 16:34",
+  "fixedAt": 1798800429991
  },
  "4f0tqkb2vlmyanonw3": {
   "ep": "ABC-m4",
@@ -31549,9 +31550,10 @@
   "sec": 226,
   "tags": [],
   "note": "improve arm mocement",
-  "fixed": false,
+  "fixed": true,
   "at": 1798666653170,
-  "render": "2026-12-29 15:41 (Bakgrundsmusiken halverad (-6 dB), i övrigt samma film som förut.)"
+  "render": "2026-12-29 15:41 (Bakgrundsmusiken halverad (-6 dB), i övrigt samma film som förut.)",
+  "fixedAt": 1798800429991
  },
  "tziudfu6cgmyanpp16": {
   "ep": "133",
