@@ -1,5 +1,5 @@
 {
- "at": 1798801467,
+ "at": 1798801468,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798801437
+   "koad": 1798801437,
+   "start": 1798801467
   },
   {
    "text": "produktion/youtube/mix/stader-lander-mix/spel.sh",
