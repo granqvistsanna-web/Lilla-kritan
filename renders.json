@@ -1,14 +1,6 @@
 {
- "at": 1798842052,
+ "at": 1798842160,
  "jobb": [
-  {
-   "text": "qa-blixt.py",
-   "vad": "render",
-   "koad": 1798840163,
-   "start": 1798840855,
-   "slut": 1798840865,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/131-bussen-till-brasilia/film",
    "vad": "render",
    "koad": 1798842027,
-   "start": 1798842027
+   "start": 1798842027,
+   "slut": 1798842159,
+   "kod": 0
   }
  ]
 }
