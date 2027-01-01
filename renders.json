@@ -1,14 +1,6 @@
 {
- "at": 1798838655,
+ "at": 1798838762,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-123-en-snabb.mp4",
-   "vad": "render",
-   "koad": 1798835545,
-   "start": 1798835546,
-   "slut": 1798836191,
-   "kod": 0
-  },
   {
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-kuba.mp4",
    "vad": "render",
    "koad": 1798837421,
-   "start": 1798838655
+   "start": 1798838655,
+   "slut": 1798838762,
+   "kod": 0
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film",
