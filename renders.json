@@ -1,5 +1,5 @@
 {
- "at": 1798842866,
+ "at": 1798842867,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -124,7 +124,8 @@
   {
    "text": "qa-blixt.py",
    "vad": "render",
-   "koad": 1798842865
+   "koad": 1798842865,
+   "start": 1798842865
   }
  ]
 }
