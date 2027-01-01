@@ -1,14 +1,6 @@
 {
- "at": 1798836529,
+ "at": 1798836607,
  "jobb": [
-  {
-   "text": "avsnitt/141-bussen-till-polen/film/avsnitt-141-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798833812,
-   "start": 1798833812,
-   "slut": 1798834206,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/n/film/abc-vaska-n-rost-snabb.mp4",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798835588,
-   "start": 1798836160
+   "start": 1798836160,
+   "slut": 1798836607,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
