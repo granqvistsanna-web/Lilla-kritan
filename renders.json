@@ -1,14 +1,6 @@
 {
- "at": 1798800255,
+ "at": 1798800257,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
-   "vad": "sätter ihop",
-   "koad": 1798719091,
-   "start": 1798719091,
-   "slut": 1798719398,
-   "kod": 0
-  },
   {
    "text": "forhand.sh",
    "vad": "render",
@@ -130,7 +122,10 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-fika-d",
    "vad": "render",
-   "koad": 1798800195
+   "koad": 1798800195,
+   "start": 1798800255,
+   "slut": 1798800256,
+   "kod": 134
   }
  ]
 }
