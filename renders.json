@@ -1,5 +1,5 @@
 {
- "at": 1798802364,
+ "at": 1798802371,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -120,6 +120,11 @@
    "start": 1798802353,
    "slut": 1798802364,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
+   "vad": "sätter ihop",
+   "koad": 1798802370
   }
  ]
 }
