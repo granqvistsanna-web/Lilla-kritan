@@ -1,14 +1,6 @@
 {
- "at": 1798799560,
+ "at": 1798799664,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/bygg-resor.sh",
-   "vad": "render",
-   "koad": 1798716375,
-   "start": 1798716376,
-   "slut": 1798716830,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "forhand.sh",
    "vad": "render",
    "koad": 1798799227,
-   "start": 1798799559
+   "start": 1798799559,
+   "slut": 1798799663,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
