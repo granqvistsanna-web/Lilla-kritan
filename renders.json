@@ -1,5 +1,5 @@
 {
- "at": 1798800104,
+ "at": 1798800136,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
@@ -120,6 +120,11 @@
    "start": 1798800033,
    "slut": 1798800055,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798800136
   }
  ]
 }
