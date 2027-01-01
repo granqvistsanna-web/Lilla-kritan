@@ -1,5 +1,5 @@
 {
- "at": 1798834978,
+ "at": 1798834987,
  "jobb": [
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "qa-blixt.py",
    "vad": "render",
-   "koad": 1798834956
+   "koad": 1798834956,
+   "start": 1798834986
   }
  ]
 }
