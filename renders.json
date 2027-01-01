@@ -1,14 +1,6 @@
 {
- "at": 1798832396,
+ "at": 1798832513,
  "jobb": [
-  {
-   "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798802370,
-   "start": 1798802370,
-   "slut": 1798802574,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/autobusem-mix-pl/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -61,7 +53,9 @@
    "text": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
    "vad": "render",
    "koad": 1798829639,
-   "start": 1798829639
+   "start": 1798829639,
+   "slut": 1798832513,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
