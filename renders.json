@@ -1,14 +1,6 @@
 {
- "at": 1798799875,
+ "at": 1798800027,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
-   "vad": "sätter ihop",
-   "koad": 1798717114,
-   "start": 1798717115,
-   "slut": 1798717578,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798799162,
-   "start": 1798799162
+   "start": 1798799162,
+   "slut": 1798800026,
+   "kod": 0
   },
   {
    "text": "forhand.sh",
