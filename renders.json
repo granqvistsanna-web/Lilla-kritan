@@ -1,5 +1,5 @@
 {
- "at": 1798833118,
+ "at": 1798833120,
  "jobb": [
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
@@ -126,6 +126,12 @@
    "start": 1798833114,
    "slut": 1798833118,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/112-vad-gor-kaninen/film/aldre/vad-gor-kaninen-musik-fore-sangen.mp4",
+   "vad": "render",
+   "koad": 1798833118,
+   "start": 1798833118
   }
  ]
 }
