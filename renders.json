@@ -1,5 +1,5 @@
 {
- "at": 1798800195,
+ "at": 1798800197,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
@@ -129,6 +129,12 @@
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798800195,
+   "start": 1798800195
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-fika-d",
    "vad": "render",
    "koad": 1798800195
   }
