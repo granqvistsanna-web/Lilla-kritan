@@ -1,5 +1,5 @@
 {
- "at": 1798833127,
+ "at": 1798833399,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798829639,
    "start": 1798829639,
    "slut": 1798832513,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
-   "vad": "render",
-   "koad": 1798829987,
-   "start": 1798829987,
-   "slut": 1798830000,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798832883,
-   "start": 1798833018
+   "start": 1798833018,
+   "slut": 1798833398,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
