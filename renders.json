@@ -1,5 +1,5 @@
 {
- "at": 1798830448,
+ "at": 1798830837,
  "jobb": [
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798802370,
    "start": 1798802370,
    "slut": 1798802574,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798802484,
-   "start": 1798802484,
-   "slut": 1798802504,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/114-kaninens-dag/film/114-kaninens-dag-forhand.mp4",
    "vad": "render",
    "koad": 1798830446,
-   "start": 1798830447
+   "start": 1798830447,
+   "slut": 1798830837,
+   "kod": 0
   }
  ]
 }
