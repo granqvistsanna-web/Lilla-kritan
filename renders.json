@@ -1,5 +1,5 @@
 {
- "at": 1798846128,
+ "at": 1798846366,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798840571,
    "start": 1798840857,
    "slut": 1798841698,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/137-bussen-till-helsingfors/film",
-   "vad": "render",
-   "koad": 1798841568,
-   "start": 1798841568,
-   "slut": 1798841599,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-hav.sh",
    "vad": "render",
    "koad": 1798846126,
-   "start": 1798846126
+   "start": 1798846126,
+   "slut": 1798846366,
+   "kod": 0
   }
  ]
 }
