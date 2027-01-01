@@ -1,14 +1,6 @@
 {
- "at": 1798832698,
+ "at": 1798832879,
  "jobb": [
-  {
-   "text": "produktion/youtube/pussel/pussel-prov.py",
-   "vad": "render",
-   "koad": 1798805983,
-   "start": 1798805983,
-   "slut": 1798805996,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/stader-lander-mix/spel.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "avsnitt/132-bussen-till-kapstaden/film/avsnitt-132-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798832269,
-   "start": 1798832345
+   "start": 1798832345,
+   "slut": 1798832879,
+   "kod": 0
   },
   {
    "text": "r.sh",
