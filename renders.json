@@ -1,5 +1,5 @@
 {
- "at": 1798801167,
+ "at": 1798801187,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -8,14 +8,6 @@
    "start": 1798800195,
    "slut": 1798800662,
    "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow/../../../target-rust/release/kresa-fika-d",
-   "vad": "render",
-   "koad": 1798800195,
-   "start": 1798800255,
-   "slut": 1798800256,
-   "kod": 134
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798801136,
-   "start": 1798801166
+   "start": 1798801166,
+   "slut": 1798801186,
+   "kod": 0
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
