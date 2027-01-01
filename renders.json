@@ -1,5 +1,5 @@
 {
- "at": 1798834628,
+ "at": 1798834631,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798829639,
    "start": 1798829639,
    "slut": 1798832513,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798831927,
-   "start": 1798832274,
-   "slut": 1798832331,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798834522,
-   "start": 1798834627
+   "start": 1798834627,
+   "slut": 1798834630,
+   "kod": 0
   }
  ]
 }
