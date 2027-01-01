@@ -265,9 +265,15 @@ fn under<'a>(ctx: C<'_, '_, '_>, fil: &str, m: M) -> S<'a> {
     if (y - MARK).abs() > 70. { Svgr::empty() } else { golvskugga(x, 0.47 * w * m[0].hypot(m[1]), 1.) }
 }
 /// skuggan under kaninen: mindre och svagare ju högre fötterna är över golvet (hoppen), borta på pallen, i sängen och i badet
-fn figskugga<'a>(q: &Fig) -> S<'a> {
-    let h = (MARK - q.y).max(0.);
-    golvskugga(q.x, q.rigg().kropp[2] * K * (1. - 0.3 * kl(0., 1., h / 150.)), (1. - q.ligg) * (1. - e(h, 15., 115.)))
+fn figskugga<'a>(q: &Fig, golv: f64) -> S<'a> {
+    let h = (golv - q.y).max(0.);
+    svgr!(<g transform={format!("translate(0 {:.1})", golv - MARK)}>{golvskugga(q.x, q.rigg().kropp[2] * K * (1. - 0.3 * kl(0., 1., h / 150.)), (1. - q.ligg) * (1. - e(h, 15., 115.)))}</g>)
+}
+/// sängens skugga: en mjuk under hela sängen, och en liten där varje ben står (två fram, två bak)
+fn sangskugga<'a>() -> S<'a> {
+    let l: Vec<S<'a>> = [(0., -26., 500., 46., 1.), (-429., 1., 62., 12., 1.), (432., 1., 62., 12., 1.), (-362., -39., 52., 10., 0.9), (362., -39., 52., 10., 0.9)].iter()
+        .map(|(x, y, rx, ry, k)| svgr!(<ellipse cx={f1(*x)} cy={f1(SANGFOT + y)} rx={f1(*rx)} ry={f1(*ry)} fill="url(#golvskugga)" opacity={f1(*k)} />)).collect();
+    svgr!(<g>{l}</g>)
 }
 
 /// gungställningen i bildens px (109): ramen med bara en gunga, repen och sitsen flyttade av repets vinkel
@@ -331,11 +337,11 @@ fn saker<'a>(ctx: C<'_, 'a, '_>, v: Klipp, s: f64, q: &Fig, folj: kanel::Ny, x: 
     let vid_armen = r::vid_armen(v, s);
     let mut l: Vec<S<'a>> = vec![];
     // skuggorna på golvet ligger under allt annat
-    let mut skg: Vec<S<'a>> = vec![figskugga(q)];
+    let mut skg: Vec<S<'a>> = vec![figskugga(q, if matches!(v, Klipp::Vaknar | Klipp::Somnar) { FRAMFOR[1] } else { MARK })];
     match v {
         Klipp::Vaknar | Klipp::Somnar => {
-            skg.push(under(ctx, "sangen.png", vid([636., 653.], [0., MARK], 0., SS)));
-            l.push(sak(ctx, "sangen.png", vid([636., 653.], [0., MARK], 0., SS), SS, k));
+            skg.push(sangskugga());
+            l.push(sak(ctx, "sangen.png", vid([636., 653.], [0., SANGFOT], 0., SS), SS, k));
             l.push(sak(ctx, "kudde-v2-tunn.png", vid([414., 620.], [-292., MADRASS + 22.], -8., 0.29), 0.29, k));
             let (m, st) = tacke(if v == Klipp::Vaknar { vaknar_tacke(s) } else { somnar_tacke(s) });
             let m = if x.andas > 0. { let y = MADRASS + 60.; mul(mul(fl(0., y), sk(1., 1. + 0.018 * x.andas)), mul(fl(0., -y), m)) } else { m };
@@ -508,7 +514,7 @@ fn marken<'a>(ctx: C<'_, 'a, '_>, n: &Nu, k: Tz) -> Vec<S<'a>> {
         let mut g = q.clone(); g.x = BORTA; g.tand = 0.; saker(ctx, v, s, &g, Default::default(), &x, k) };
     let forra = svgr!(<g transform={format!("translate({} 0)", film::RESOR[j].o)}>{utan(film::fore(n.i), n.r)}</g>);
     let (_, golv) = film::resan(j, n.s);
-    let skugga = svgr!(<g transform={format!("translate(0 {:.1})", golv - MARK)}>{figskugga(&Fig { y: q.y - golv + MARK, ..q.clone() })}</g>);
+    let skugga = figskugga(&q, golv);
     let kan = figur(ctx, &q, folj, &vec![], k);
     let tass = tassar(ctx, &q, k, &vec![]);
     let mut l = utan(film::efter(n.i), 0.);
@@ -718,7 +724,7 @@ impl Filmen {
 impl Default for Filmen { fn default() -> Self { Self::new() } }
 
 /// klippets tydligaste läge, till klistermärkena: (namn, klipp, sekund, mitten x, y, zoom)
-pub const MARKEN: [(&str, Klipp, f64, f64, f64, f64); 7] = [("vaknar", Klipp::Vaknar, 6.7, 0., 455., 0.86), ("leker", Klipp::Bygger, 15.0, 128., 570., 1.2), ("ater", Klipp::Ater, 16.5, 15., 531., 1.22), ("gungar", Klipp::Gungar, g_fram(3) - 0.2, 0., 417., 0.92), ("badar", Klipp::Plaskar, 0.64, TX, 545., 0.98), ("borstar", Klipp::Borstar, 5.6, 46., 570., 1.32), ("sover", Klipp::Somnar, 12., 0., 588., 0.94)];
+pub const MARKEN: [(&str, Klipp, f64, f64, f64, f64); 7] = [("vaknar", Klipp::Vaknar, 6.7, 0., 540., 0.86), ("leker", Klipp::Bygger, 15.0, 128., 570., 1.2), ("ater", Klipp::Ater, 16.5, 15., 531., 1.22), ("gungar", Klipp::Gungar, g_fram(3) - 0.2, 0., 417., 0.92), ("badar", Klipp::Plaskar, 0.64, TX, 545., 0.98), ("borstar", Klipp::Borstar, 5.6, 46., 570., 1.32), ("sover", Klipp::Somnar, 12., 0., 673., 0.94)];
 
 impl Video for Filmen {
     const FPS: usize = FPS;

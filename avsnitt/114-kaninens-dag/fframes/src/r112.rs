@@ -504,7 +504,10 @@ pub fn famnen(s: f64) -> P2 { [512., mix(690., 742., e(s, 2.25, 2.75))] }
 
 // ---- 9 blundar ----
 pub const SS: f64 = 0.74;   // sängen: 942 px bred, mitten på x 0; bildens madrass på y 270, fötterna 653
-pub const MADRASS: f64 = MARK - (653. - 262.) * SS;
+/// främre benens fötter: sängen står en bit in på golvet, så att de bakre benen också gör det (de slutar 53 px högre upp i bilden, 39 px i världen).
+/// Sanna 2027-01-01, *"place bed more on floor"*: förr stod främre benen på golvlinjen och de bakre på väggen
+pub const SANGFOT: f64 = MARK + 85.;
+pub const MADRASS: f64 = SANGFOT - (653. - 262.) * SS;
 /// hur långt kaninen tippar när den ligger (1 = 90°)
 pub const LIGG: f64 = 0.91;
 pub fn blundar(s: f64) -> Fig {

@@ -1,7 +1,7 @@
 //! Riggprovets rörelser: klockslaget, solen och månen, och var kaninen och sakerna är vid tiden s i varje klipp. Bara tal (video.rs ritar).
 //! Kaninen i världen (`Fig`, `Hand`), handfatet och `borstar` kommer ur 112. Världen: marken på y 900, 1 px = 1 px i bild vid zoom 1.
 use kritan::rigg::{Ansikte, Pose, StegTal, kl, liv, mix, mix2, mjuk};
-pub use crate::r112::{Fig, Hand, K, KANIN, M, MADRASS, MARK, P2, SS, e, fl, hand, kring, mul, pa, sk, stund, sv, svg, vr};
+pub use crate::r112::{Fig, Hand, K, KANIN, M, MADRASS, MARK, P2, SANGFOT, SS, e, fl, hand, kring, mul, pa, sk, stund, sv, svg, vr};
 use crate::r112;
 use std::f64::consts::PI;
 
@@ -196,8 +196,8 @@ pub fn rot(q: &Fig, i: usize, saker: &Saker) -> Rot {
 }
 
 // ---- sängen: vaknar och somnar ----
-/// där kaninen sitter på sängen, och där den står framför den
-const SITT: P2 = [-40., MADRASS + 46.]; pub const FRAMFOR: P2 = [-110., MARK];
+/// där kaninen sitter på sängen, och där den står framför den: närmare oss än sängens främre ben
+const SITT: P2 = [-40., MADRASS + 46.]; pub const FRAMFOR: P2 = [-110., SANGFOT + 22.];
 /// Kaninen på sängen: ligg 0 sitter, 1 ligger på sidan med huvudet på kudden (112:s blundar, utan nallen). hang: hur mycket [undre, övre] örat hänger
 pub(crate) fn i_sangen(f: Ansikte, s: f64, ligg: f64, hang: P2, luta: f64) -> Fig {
     let mut f = f; f.oron = mix2(f.oron, [0.; 2], ligg);
@@ -264,7 +264,7 @@ pub fn somnar(s: f64) -> Fig {
         let mut f = bl(&ansikten(s, &[(0., "glad"), (SOMNA_HOPP[0], "jatteglad"), (3.9, "glad")]), &gf, amp);
         f.titt = mix2(f.titt, [-6., 0.], stund(s, 1.5, 2.6, 0.3));
         let mut p = KANIN.blanda_rak(&KANIN.blanda_rak(&liv(&f, &p0(), s), &gp, if amp > 0. { 1. } else { 0. }), &{ let mut q = sitt(); q.oron = [0.; 2]; q }, e(s, SOMNA_HOPP[0] + 0.4, SOMNA_HOPP[0] + SOMNA_HOPP[1]));
-        let q = hopp(s, SOMNA_HOPP[0], SOMNA_HOPP[1], [x, MARK], SITT, 160., &mut p);
+        let q = hopp(s, SOMNA_HOPP[0], SOMNA_HOPP[1], [x, FRAMFOR[1]], SITT, 160., &mut p);
         return Fig::ny(f, p, q[0], q[1]);
     }
     let f = ansikten(s, &[(0., "glad"), (8.9, "sover")]);

@@ -215,7 +215,7 @@ pub const RESOR: [Resa; 6] = [
     Resa { o: -2280., hopp: &[(-1900., 70., 0.6), (-1540., 85., 0.52), (-1180., 85., 0.52), (-820., 85., 0.52), (VID_KAR, 85., 0.52)], vila: 0.18, bakom: false },
     Resa { o: -3230., hopp: &[(-3300., 80., 0.54), (-2900., 80., 0.54), (-2500., 80., 0.54), (-2100., 80., 0.54), (HFX[0] + GX, 80., 0.54)], vila: 0.18, bakom: false },
     // handfatet → sängen: trötta små skutt åt vänster
-    Resa { o: 1520., hopp: &[(720., 42., 0.62), (305., 42., 0.62), (FRAMFOR[0], 42., 0.62)], vila: 0.34, bakom: true },
+    Resa { o: 1520., hopp: &[(760., 42., 0.62), (320., 42., 0.62), (FRAMFOR[0], 42., 0.62)], vila: 0.34, bakom: true },
 ];
 const FRAM: f64 = 30.;
 /// när hopp n börjar. Före det stora hoppet över klossarna tar den sats lite längre
@@ -250,7 +250,8 @@ pub fn resan(k: usize, s: f64) -> (Fig, f64) {
     let (mut x, mut y, mut golv, mut fran) = (a.x, a.y, a.y.max(MARK), [a.x, a.y]);
     for (n, (till, h, tid)) in q.hopp.iter().enumerate() {
         let (t0, t1) = (resa_t0(k, n), resa_landar(k, n));
-        let mal = [*till, if n == sist || q.bakom { MARK } else { MARK + FRAM }];
+        // vid sängen är marken närmare oss: ut från den i två skutt (resa 0), och fram till den i två (den sista)
+        let mal = [*till, if n == sist { b.y } else if q.bakom { mix(MARK, b.y, (n + 1) as f64 / sist as f64) } else if k == 0 { mix(a.y, MARK + FRAM, n as f64 / 2.) } else { MARK + FRAM }];
         let u = ((s - t0) / tid).clamp(0., 1.);
         let huk = 0.9 * if n == sist { stund(s, t1 - 0.04, t1 + 0.36, 0.17) } else { stund(s, t1 - 0.06, resa_t0(k, n + 1) + 0.08, 0.14) } + if n == 0 { stund(s, t0 - 0.45, t0 + 0.08, 0.22) } else { 0. };
         p.strack -= 0.08 * huk; p.bred += 0.05 * huk;
@@ -282,7 +283,7 @@ pub fn kam(n: &Nu) -> [f64; 3] {
         Titel => [-1800., SANG[1], SANG[2]],
         // rad 01: sängen glider in från höger. Rad 02: halvnära
         Sover if q.nr() == "01" => [mix(-1800., 0., e(n.r, 0., 2.0)), SANG[1], SANG[2]],
-        Sover if q.nr() == "02" => [-60., 600., 1.4],
+        Sover if q.nr() == "02" => [-60., 685., 1.4],
         Klp(Klipp::Vaknar | Klipp::Somnar) => SANG,
         Resa(k) => resa_kam(k, n.s),
         Klp(Klipp::Ater) if n.s < AT[0] => [mix(-440., -20., e(n.s, 4.9, 7.2)), 462., 1.1],

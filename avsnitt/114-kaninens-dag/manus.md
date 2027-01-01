@@ -20,6 +20,14 @@ Sanna om förhandsvisningen utan röst: *"I like the transitions but i would lik
 
 **✅ Godkänt av Sanna 2026-12-25 (*"Approve the lines"*):** de 23 nya raderna och den ändrade rad 08 och 40 (märkta **ny** och **ändrad** i tabellen). Manuset som godkändes 2026-12-24 hade 48 repliker, nu är det 71. Raderna 60–74 ligger mellan 31 och 32 (numren är bara namn på röstfilerna). Hon valde inte *pekaren*, så raderna säger *visaren*.
 
+## Feedback 2027-01-01 (på förhandsvisningen från 30/12 23:51)
+
+| Tid | Hon sa | Gjort |
+|---|---|---|
+| 0:09 | *"pace bed more on floow"* (tolkat: ställ sängen mer på golvet) | Sängens främre ben stod på golvlinjen och de bakre på väggen. Nu står sängen 85 px längre in på golvet (`SANGFOT` i `r112.rs`), så att alla fyra benen har golv under sig, med en mjuk skugga under sängen och en liten vid varje ben. Kudden, täcket, nallen och kaninen räknas från samma tal och följer med. Kaninen landar framför sängens främre ben, och skutten till och från sängen går snett över golvet. Närbilden 0:12 är flyttad lika mycket. Samma säng i alla bilder |
+
+Förhandsvisningen ligger i `film/114-kaninens-dag-forhand.mp4` (halv upplösning, 1/1). Slutfilmen `film/114-kaninens-dag.mp4` är fortfarande den från 30/12 kl. 11 och ska renderas om när Sanna har godkänt.
+
 ## Feedback 2026-12-30 kväll (på förhandsvisningen från kl. 13)
 
 Sju punkter. Lösningarna är Claudes förslag och är inte sedda av Sanna förrän filmen ligger under *Att granska*. Inga nya repliker: allt är byggt av det som redan är inspelat.
