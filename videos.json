@@ -20461,8 +20461,9 @@
   "duration": 237.9,
   "rendered": "2026-12-30 00:02 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 27/12)",
   "file": "produktion/da2/dinon-sitter-fast/dinon-sitter-fast-full.mp4",
-  "status": "granska",
-  "name": "Dinoland 2: Dinon sitter fast"
+  "status": "klar",
+  "name": "Dinoland 2: Dinon sitter fast",
+  "approved": 1798660222037
  },
  "dinoland-4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/dinoland-4-1224-1354.mp4",
@@ -23554,11 +23555,12 @@
    }
   ],
   "rendered": "2026-12-30 00:02 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 27/12)",
-  "status": "granska",
+  "status": "klar",
   "name": "Dinoland 4: Dinorna gungar vid klippans kant (film och stillbilder)",
   "duration": 210.8,
   "file": "produktion/da2/dinorna-gungar/dinorna-gungar-full.mp4",
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/dinoland-4-dal-1229-2358.mp4"
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/dinoland-4-dal-1229-2358.mp4",
+  "approved": 1798660229153
  },
  "113": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/113-1225-0809.mp4",
@@ -23627,11 +23629,12 @@
    }
   ],
   "rendered": "2026-12-30 00:05 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 28/12)",
-  "status": "granska",
+  "status": "klar",
   "name": "Dinoland 5: Dinon vill bada vid Dammen (film och stillbilder)",
   "duration": 233.3,
   "file": "produktion/da2/dinon-vill-bada/dinon-vill-bada-full.mp4",
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/dinoland-5-dal-1230-0002.mp4"
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/dinoland-5-dal-1230-0002.mp4",
+  "approved": 1798660187449
  },
  "dinoland-6-dal": {
   "stills": [
@@ -23641,11 +23644,12 @@
    }
   ],
   "rendered": "2026-12-30 00:04 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 26/12)",
-  "status": "granska",
+  "status": "klar",
   "name": "Dinoland 6: God natt, dinon vid grottan (film och stillbilder)",
   "duration": 207.9,
   "file": "produktion/da2/god-natt-dinon/god-natt-dinon-full.mp4",
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/dinoland-6-dal-1230-0002.mp4"
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/dinoland-6-dal-1230-0002.mp4",
+  "approved": 1798660202482
  },
  "113-miniatyr": {
   "stills": [
@@ -24454,9 +24458,9 @@
   "duration": 297.1,
   "rendered": "2026-12-29 16:14 (förhandsvisning, tången framför stenen, lägre musik)",
   "file": "avsnitt/120-bussen-till-havet/film/avsnitt-120-forhandsvisning.mp4",
-  "status": "granska",
+  "status": "klar",
   "name": "120 Bussen till havet",
-  "approved": 1798278886446
+  "approved": 1798666813342
  },
  "JP-short-075-1-staende": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-staende-1225-2205.mp4",
@@ -24830,8 +24834,9 @@
   "duration": 286.0,
   "rendered": "2026-12-29 23:11 (Slutrenderad i 1920×1080, samma film och ljud som förhandsvisningen från 29/12)",
   "file": "produktion/youtube/alfabet/abc-vaska/t/film/abc-vaska-t-klar.mp4",
-  "status": "granska",
-  "name": "ABC väska T"
+  "status": "klar",
+  "name": "ABC väska T",
+  "approved": 1798658516207
  },
  "JP-short-075-1-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-1-de-1226-0645.mp4",
@@ -24960,8 +24965,9 @@
   "duration": 270.6,
   "rendered": "2026-12-29 15:41 (Bakgrundsmusiken halverad (-6 dB), i övrigt samma film som förut.)",
   "file": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb.mp4",
-  "status": "granska",
-  "name": "ABC väska M"
+  "status": "klar",
+  "name": "ABC väska M",
+  "approved": 1798666680527
  },
  "JP-short-075-2-en": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/JP-short-075-2-en-1226-0944.mp4",
@@ -25413,8 +25419,9 @@
   "duration": 247.4,
   "rendered": "2026-12-28 23:21 (hela filmen med Malins röst (28/12), ingen har lyssnat på den än. Lyssna extra: 3:00 En liten fågel (maskinen hör Det är en liten fågel) och 0:24 Tre djur (maskinen hör Tringa djur). Älgens nya ljud på sju ställen: 0:12, 0:27, 1:11, 2:53, 2:59, 3:12 och 3:38. Halv storlek, utan prenumerera-kort och mastring)",
   "file": "avsnitt/125-algen-dukar-till-fika/film/algen-dukar-till-fika-snabb.mp4",
-  "status": "granska",
-  "name": "125 Älgen dukar till fika"
+  "status": "klar",
+  "name": "125 Älgen dukar till fika",
+  "approved": 1798660402454
  },
  "093-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/093-ny-1226-1612.mp4",
@@ -25761,11 +25768,12 @@
    }
   ],
   "rendered": "2026-12-30 13:06 (dina fyra anteckningar rättade: husen lika stora, nya teckningar av fisken och rosen, ny replik I London heter det fish and chips (2:42). Ingen har lyssnat på den nya repliken än)",
-  "status": "granska",
+  "status": "klar",
   "name": "134 Bussen till London",
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/134-1230-1305.mp4",
   "duration": 307.1,
-  "file": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning.mp4"
+  "file": "avsnitt/134-bussen-till-london/film/avsnitt-134-forhandsvisning.mp4",
+  "approved": 1798658630173
  },
  "ABC-v4": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/ABC-v4-1229-1542.mp4",
@@ -25820,8 +25828,9 @@
   "duration": 267.0,
   "rendered": "2026-12-27 22:51 (Bilden är den godkända. Nytt: bokens musik i början och slutet, jämnare röstnivå och prenumerera-kortet. Lyssna på ljudet.)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091.mp4",
-  "status": "granska",
-  "name": "091 Hunden bygger en lekplats (slutfilmen)"
+  "status": "klar",
+  "name": "091 Hunden bygger en lekplats (slutfilmen)",
+  "approved": 1798660407638
  },
  "105-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/105-ny-1227-2352.mp4",
@@ -25844,8 +25853,9 @@
   "duration": 404.7,
   "rendered": "2026-12-27 23:54 (Scenen blev klar efter godkännandet 23/12: nya kaninen, färgfälten och tre rättningar. Titta igenom hela. Intro, prenumerera-kort och outro är med.)",
   "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092.mp4",
-  "status": "granska",
-  "name": "092 Kritan överraskar med färger (slutfilmen)"
+  "status": "klar",
+  "name": "092 Kritan överraskar med färger (slutfilmen)",
+  "approved": 1798660412972
  },
  "097-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/097-ny-1227-2354.mp4",
@@ -27005,8 +27015,9 @@
   "duration": 414.2,
   "rendered": "2026-12-29 13:26 (nytt kort intro, bara instrumentalt (5,5 s, ingen sång); resten som förut)",
   "file": "avsnitt/092-kritan-overraskar-med-farger/film/avsnitt-092-en.mp4",
-  "status": "granska",
-  "name": "092 Learn Colors with the Crayon (engelska)"
+  "status": "klar",
+  "name": "092 Learn Colors with the Crayon (engelska)",
+  "approved": 1798660410354
  },
  "092-de": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/092-de-1229-0347.mp4",
@@ -27123,8 +27134,9 @@
   "duration": 292.2,
   "rendered": "2026-12-29 18:41 (En ruta rättad vid klippet till nallen, 1:44. Allt annat som förut. Shannys röst. Ingen människa har lyssnat. Nallens mums, tack och hej då är bytta mot ljud utan ord.)",
   "file": "produktion/kritans-resa/nalle-flow/film/avsnitt-107-en.mp4",
-  "status": "granska",
-  "name": "107 The Bus to the Jungle (engelska)"
+  "status": "klar",
+  "name": "107 The Bus to the Jungle (engelska)",
+  "approved": 1798660327200
  },
  "107-de": {
   "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/107-de-1230-0201.mp4",
@@ -27481,8 +27493,9 @@
   "duration": 320.5,
   "rendered": "2026-12-30 11:11 (Fem pussel (barnvagnen, brevlådan, linbanan, rullskridskon, termosen) och fem teckningar (brödrosten, kylskåpet, tekannan, speldosan, såpbubblorna) i mixens ordning. Mixen byggs när spelen och resorna är godkända.)",
   "file": "produktion/youtube/mix/stader-mix-2/kallor/spelen-forhandsvisning.mp4",
-  "status": "granska",
-  "name": "Städer 2: de tio spelen"
+  "status": "klar",
+  "name": "Städer 2: de tio spelen",
+  "approved": 1798666799121
  },
  "098-miniatyr-de-pl": {
   "stills": [
