@@ -1,14 +1,6 @@
 {
- "at": 1798840165,
+ "at": 1798840500,
  "jobb": [
-  {
-   "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
-   "vad": "sätter ihop",
-   "koad": 1798836644,
-   "start": 1798837381,
-   "slut": 1798837512,
-   "kod": 1
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798839440,
-   "start": 1798840087
+   "start": 1798840087,
+   "slut": 1798840500,
+   "kod": 0
   },
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
