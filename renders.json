@@ -1,5 +1,5 @@
 {
- "at": 1798835476,
+ "at": 1798835477,
  "jobb": [
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798832883,
    "start": 1798833018,
    "slut": 1798833398,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/112-vad-gor-kaninen/film/aldre/vad-gor-kaninen-musik-fore-sangen.mp4",
-   "vad": "render",
-   "koad": 1798833118,
-   "start": 1798833118,
-   "slut": 1798833122,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
    "vad": "render",
    "koad": 1798834843,
-   "start": 1798834963
+   "start": 1798834963,
+   "slut": 1798835476,
+   "kod": 0
   },
   {
    "text": "qa-blixt.py",
