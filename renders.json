@@ -1,14 +1,6 @@
 {
- "at": 1798840061,
+ "at": 1798840075,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798836625,
-   "start": 1798837046,
-   "slut": 1798837372,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "qa-blixt.py",
    "vad": "render",
    "koad": 1798839173,
-   "start": 1798840061
+   "start": 1798840061,
+   "slut": 1798840074,
+   "kod": 0
   },
   {
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
