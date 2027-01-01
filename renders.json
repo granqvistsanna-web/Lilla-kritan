@@ -1,14 +1,6 @@
 {
- "at": 1798840087,
+ "at": 1798840163,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
-   "vad": "render",
-   "koad": 1798836638,
-   "start": 1798837344,
-   "slut": 1798837421,
-   "kod": 0
-  },
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -117,7 +109,9 @@
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798838953,
-   "start": 1798839871
+   "start": 1798839871,
+   "slut": 1798840162,
+   "kod": 0
   },
   {
    "text": "qa-blixt.py",
