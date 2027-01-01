@@ -192,3 +192,11 @@ Tagningarna ovan spelades in 28/12. Omskrivningen (`manus.md`, *Ändrat 2026-12-
 
 [thoughtful] Filten är ju hemma.
 ```
+
+## Omtagning 2027-01-01: fel betoning i *"Ja! Banan börjar på B."*
+
+Sanna 1/1 om 0:45: *"banan wrong pronounciation here of malin"*. Malin sa *BA-nan* (bestämd form av *bana*, lång första vokal): orden stavas lika, och modellen gissar fel när *Banan* står först i meningen. En omtagning med samma text gav samma fel.
+
+**Skriv `Banán` till ElevenLabs** i den repliken. Accenten styr betoningen och hörs inte på annat sätt. `rost.txt` har kvar *Banan*, så att `motor/rost-tider.py` hittar raden.
+
+Hela tagning 1 gjordes om (`tagning-1-banan.mp3`), och replik 08–11, som hörs efter varandra, är bytta som ett block. Replik 01–07 är de gamla. *Banan.* i uppräkningarna (37) var rätt och är orörd.

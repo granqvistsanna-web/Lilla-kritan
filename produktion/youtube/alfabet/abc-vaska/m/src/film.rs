@@ -169,6 +169,14 @@ fn hand_pa<'a>(ctx: &FFramesContext<'a, '_>, x: f64, fp: &Fp, [hx, hy]: [f64; 2]
 fn munhand((f, mut p): Fp) -> Fp { p.bas.armar[0] = 53. - f.armar[0]; p.bas.fram[0] = 0.; (f, p) }
 /// höger hand (i bild) till en punkt i riggen, bakom kroppen
 fn nar((f, mut p): Fp, i: usize, mal: [f64; 2], k: f64) -> Fp { p.rack[i] = k; p.mal[i] = mal; (f, p) }
+/// höger hand (i bild) från vilan upp till hjälmens kant, k 0–1, i en båge utanför kroppen: älgens egen arm hela vägen. tryck 0–1: klicket
+fn till_hjalmen(fp: Fp, k: f64, tryck: f64) -> Fp {
+    if k <= 0. { return fp; }
+    let (f, p) = bas(fp, |f, p| R.satt(f, p, 1, 74., k));
+    let h0 = R.hojd(1, 0.); let vila = R.tass(1, h0); let hjalm = [728. - 30. * tryck, 258. + 6. * tryck];
+    let ut = [960., 360.]; let mal = std::array::from_fn(|i| (1. - k).powi(2) * vila[i] + 2. * k * (1. - k) * ut[i] + k * k * hjalm[i]);
+    nar((f, p), 1, mal, e(k, 0., 0.3))      // tonas in, så att klöven inte hoppar när armen lämnar vilan
+}
 /// melonen framför magen med en klöv på var sida
 fn bar(fp: Fp, y: f64) -> Fp { let (f, mut p) = fram_haller(fp, [y, y], 1., true); p.bas.klapp = 30.; p.bas.gang = 0.; (f, p) }
 
@@ -349,9 +357,9 @@ impl M_ {
             "g2" => { let bl = lin(s, &[(0., 0.6), (0.4, 1.), (1.5, 1.), (1.8, 0.), (2.9, 0.), (3.2, 1.), (5.6, 1.)]); let ner = lin(s, &[(1.5, 0.), (1.8, 1.), (2.9, 1.), (3.2, 0.)]);
                 let (f, p) = ser(min(min(star_fp(0.5 * bl, [0., 0.], t), "nyfiken", stund(s, -1., 3.6, 0.15)), "ledsen", e(s, 3.7, 3.85)), [14. * bl, 13. * ner], 1.); (AX, (f, { let mut p = p; p.bas.upp -= 0.4 * ner; p }), None) }
             // klick, och upp på mopeden
-            "g5" => { let u = kl(0., 1., (s - HOPPAR) / 0.85); let klick = stund(s, 0.15, 1.35, 0.35);
+            "g5" => { let u = kl(0., 1., (s - HOPPAR) / 0.85); let klick = stund(s, 0.15, 1.35, 0.45);
                 if u <= 0. { let (f, mut p) = min(min(star_fp(0., [0., 0.], t), "jatteglad", stund(s, -1., 0.5, 0.12)), "mallig", stund(s, 0.4, 1.4, 0.12)); p.bas.strack -= 0.06 * puls(s, HOPPAR - 0.4, HOPPAR + 0.1) + 0.02 * puls(s, 0.65, 0.95); p.bas.upp += 0.4 * klick;
-                    (AX, if klick > 0. { munhand((f, p)) } else { (f, p) }, None) }
+                    (AX, till_hjalmen((f, p), klick, puls(s, 0.6, 0.9)), None) }
                 else { let duns = 1. - 0.10 * puls(s, HOPPAR + 0.85, HOPPAR + 1.25); let (x, (f, mut p)) = pa_mopeden(min(star_fp(0.25, [8., 0.], t), "jatteglad", 1.), MOPED_X, [0., 0.]);
                     let k = e(u, 0., 1.); p.golv[0] = p.golv[0] * u * duns + 260. * 4. * u * (1. - u); p.golv[1] = 0.; p.golv[2] = 1. - k; p.rack[1] = e(u, 0.7, 1.); for i in 0..2 { p.ben_x[i] *= k; }
                     p.bas.strack -= 0.05 * puls(s, HOPPAR + 0.85, HOPPAR + 1.2); (mix(AX, x, u), (f, p), None) } }
@@ -535,8 +543,6 @@ impl Bokstav for M_ {
             // i hejdåbilden står muggen i gräset
             if id == "h2" { l.mellan.push(m.skugga(C0 + 745., 1018., 60., 8., 0.15)); l.mellan.push(star_bild(ctx, "mugg.png", [520., 426.], C0 + 760., 1022., 160.)); }
         }
-        // spännet under hakan: klick
-        if id == "g5" && s < 1.4 { let k = stund(s, 0.15, 1.35, 0.35); if k > 0. { if let Some((x, fp, _)) = m.algen(t) { l.fram.push(vid_munnen(ctx, x, &fp, Svgr::empty(), [74. * k, 34. + 5. * puls(s, 0.6, 0.9)], 150. * (1. - k))); } } }
         if id == "g8b" { if let Some((x, fp, _)) = m.algen(t) {
             let ner = 1. - stund(s, GLUGG[0] - 0.4, GLUGG[1] + 0.4, 0.4); let v = -9. * stund(s, GLUGG[0], GLUGG[1], 0.2);
             let kvar = 1. - e(s, GLUGG[0] + 0.3, GLUGG[1]);

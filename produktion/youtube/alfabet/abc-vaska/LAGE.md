@@ -50,3 +50,9 @@ Sanna 30/12: *"all abc väska videos have issues with hand going through items h
 - **Regeln** står i `format/abc-recept-4-packa-vaskan.md` under "Greppet", kommandot i `MOTORN-KLAR.md` steg 5.
 - **Förhandsvisningar** (31/12, `--draft`, med röst och stämningsljud, utan slut och ljudnivå från `avslut.sh`): `<b>/film/abc-vaska-<b>-snabb.mp4` för a, b, d, k, l, m, n, p, r, s, t, v, **i den här arbetskopian** (`.claude/worktrees/abc-vaska-hand-clipping-2dec3c`), inte i huvudmappen. Granskade i kontaktark (var sekund i varje slag där älgen håller något) och förstoringar: inget kvar som går genom. Tröjan i T hänger med flit på klöven genom halshålet.
 - **Inte gjort:** `avslut.sh`, `qa-film.sh` och feedbacksidan (A, K och S står som klara där, övriga under Att granska, med de gamla filmerna). `jamfor.py`: B skiljer sig nu med flit från `b-facit/` i bilderna där något hålls; facit behöver göras om när greppet är godkänt. F, G, H är inte rörda här; mätta greppförslag till dem som inte är inskrivna: F spö (587, 644), väst (776, 691), båt (420, 360), lampa (549, 302), flaska (524, 493); G gurka (428, 317), gaffel (156, 717), hängmatta (497, 686), grävskopa (438, 565), glasögon (359, 274); H rep (405, 503), sadel (358, 451), bo (670, 189). Inte committat.
+
+## Sannas noter på B och M (2027-01-01)
+
+- **B, 0:45, *banan*:** fel betoning i replik 10 (*BA-nan* i stället för *ba-NAN*). Ny tagning med `Banán` i texten, replik 08–11 bytta. Bilden är orörd. Se `../packa-b/inspelning.md`.
+- **M, 3:47, armen vid hjälmens klick (`g5`):** förut försvann älgens egen arm och en lös arm svepte tvärs över magen. Nu går älgens egen högra arm i en båge utanför kroppen upp till hjälmens kant, trycker till och går ner igen (`till_hjalmen` i `m/src/film.rs`). Bara den rörelsen är ändrad; resten av filmen är den godkända, oomrenderad.
+- **Kvar:** båda förhandsvisningarna har det gamla greppet (före 30/12). Nästa hela rendering tar med det nya.
