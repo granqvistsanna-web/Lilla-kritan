@@ -1,14 +1,6 @@
 {
- "at": 1798842029,
+ "at": 1798842052,
  "jobb": [
-  {
-   "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
-   "vad": "render",
-   "koad": 1798840050,
-   "start": 1798840607,
-   "slut": 1798840856,
-   "kod": 0
-  },
   {
    "text": "qa-blixt.py",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "jmfalla.sh",
    "vad": "render",
    "koad": 1798841836,
-   "start": 1798841836
+   "start": 1798841836,
+   "slut": 1798842051,
+   "kod": 0
   },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
