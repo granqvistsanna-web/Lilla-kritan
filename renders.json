@@ -1,5 +1,5 @@
 {
- "at": 1798801039,
+ "at": 1798801053,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798799162,
    "start": 1798799162,
    "slut": 1798800026,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/133-vad-gor-raven/film/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798799553,
-   "start": 1798799689,
-   "slut": 1798799860,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/autobusem-mix-pl/intro/intro.mp4",
    "vad": "render",
    "koad": 1798800857,
-   "start": 1798801038
+   "start": 1798801038,
+   "slut": 1798801052,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
