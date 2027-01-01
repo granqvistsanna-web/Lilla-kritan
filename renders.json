@@ -1,5 +1,5 @@
 {
- "at": 1798846993,
+ "at": 1798847122,
  "jobb": [
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -8,14 +8,6 @@
    "start": 1798841604,
    "slut": 1798841768,
    "kod": 0
-  },
-  {
-   "text": "avsnitt/137-bussen-till-helsingfors/film",
-   "vad": "render",
-   "koad": 1798841663,
-   "start": 1798841709,
-   "slut": 1798841709,
-   "kod": 1
   },
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
    "vad": "sätter ihop",
    "koad": 1798846991,
-   "start": 1798846991
+   "start": 1798846991,
+   "slut": 1798847122,
+   "kod": 0
   }
  ]
 }
