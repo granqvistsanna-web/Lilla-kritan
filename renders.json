@@ -1,5 +1,5 @@
 {
- "at": 1798833404,
+ "at": 1798833449,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798829639,
    "start": 1798829639,
    "slut": 1798832513,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/133-vad-gor-raven/film/avsnitt-133.mp4",
-   "vad": "render",
-   "koad": 1798830022,
-   "start": 1798830022,
-   "slut": 1798830434,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-2.mp4",
    "vad": "render",
    "koad": 1798833125,
-   "start": 1798833125
+   "start": 1798833125,
+   "slut": 1798833449,
+   "kod": 0
   },
   {
    "text": "avsnitt/137-bussen-till-helsingfors/film/avsnitt-137-forhandsvisning.mp4",
