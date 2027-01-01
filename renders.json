@@ -1,5 +1,5 @@
 {
- "at": 1798839173,
+ "at": 1798839431,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798836300,
    "start": 1798836526,
    "slut": 1798836950,
-   "kod": 0
-  },
-  {
-   "text": "119k.sh",
-   "vad": "render",
-   "koad": 1798836529,
-   "start": 1798836619,
-   "slut": 1798836636,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798838422,
-   "start": 1798838828
+   "start": 1798838828,
+   "slut": 1798839430,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
