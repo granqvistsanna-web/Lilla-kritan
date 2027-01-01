@@ -1,14 +1,6 @@
 {
- "at": 1798830024,
+ "at": 1798830434,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798802353,
-   "start": 1798802353,
-   "slut": 1798802364,
-   "kod": 0
-  },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/133-vad-gor-raven/film/avsnitt-133.mp4",
    "vad": "render",
    "koad": 1798830022,
-   "start": 1798830022
+   "start": 1798830022,
+   "slut": 1798830434,
+   "kod": 0
   }
  ]
 }
