@@ -1,5 +1,5 @@
 {
- "at": 1798801150,
+ "at": 1798801154,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798801078
+   "koad": 1798801078,
+   "start": 1798801154
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
