@@ -1,5 +1,5 @@
 {
- "at": 1798838427,
+ "at": 1798838567,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -139,11 +139,6 @@
    "koad": 1798837421
   },
   {
-   "text": "qa-blixt.py",
-   "vad": "render",
-   "koad": 1798837512
-  },
-  {
    "text": "avsnitt/138-bussen-till-australien/film",
    "vad": "render",
    "koad": 1798837823
@@ -152,6 +147,11 @@
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798838422
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow",
+   "vad": "render",
+   "koad": 1798838567
   }
  ]
 }
