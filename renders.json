@@ -1,5 +1,5 @@
 {
- "at": 1798800695,
+ "at": 1798800702,
  "jobb": [
   {
    "text": "okänt jobb",
@@ -7,14 +7,6 @@
    "koad": 1798798923,
    "start": 1798798953,
    "slut": 1798799159,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798799083,
-   "start": 1798799083,
-   "slut": 1798799107,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/mix/stader-lander-mix/intro/intro-stader-lander.mp4",
    "vad": "render",
    "koad": 1798800440,
-   "start": 1798800651
+   "start": 1798800651,
+   "slut": 1798800702,
+   "kod": 0
   },
   {
    "text": "okänt jobb",
