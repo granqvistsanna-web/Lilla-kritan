@@ -1,5 +1,5 @@
 {
- "at": 1798830872,
+ "at": 1798831273,
  "jobb": [
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798802370,
    "start": 1798802370,
    "slut": 1798802574,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798802505,
-   "start": 1798802505,
-   "slut": 1798802517,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "avsnitt/109-vad-gor-algen/film/avsnitt-109.mp4",
    "vad": "render",
    "koad": 1798830870,
-   "start": 1798830870
+   "start": 1798830870,
+   "slut": 1798831272,
+   "kod": 0
   }
  ]
 }
