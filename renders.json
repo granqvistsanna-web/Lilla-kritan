@@ -1,30 +1,6 @@
 {
- "at": 1798719400,
+ "at": 1798798799,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798707861,
-   "start": 1798707862,
-   "slut": 1798707892,
-   "kod": 0
-  },
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798707892,
-   "start": 1798707892,
-   "slut": 1798708147,
-   "kod": 0
-  },
-  {
-   "text": "produktion/fframes-bok",
-   "vad": "render",
-   "koad": 1798711359,
-   "start": 1798711361,
-   "slut": 1798712169,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
