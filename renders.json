@@ -1,5 +1,5 @@
 {
- "at": 1798836646,
+ "at": 1798836660,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-en-snabb.mp4",
@@ -152,6 +152,11 @@
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798836644
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798836659
   }
  ]
 }
