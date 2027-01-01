@@ -1,14 +1,6 @@
 {
- "at": 1798832893,
+ "at": 1798833009,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/stader-lander-mix/spel.sh",
-   "vad": "render",
-   "koad": 1798806044,
-   "start": 1798806044,
-   "slut": 1798806078,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798832521,
-   "start": 1798832581
+   "start": 1798832581,
+   "slut": 1798833008,
+   "kod": 0
   },
   {
    "text": "avsnitt/112-vad-gor-kaninen/film/vad-gor-kaninen-musik.mp4",
