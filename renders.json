@@ -1,14 +1,6 @@
 {
- "at": 1798841589,
+ "at": 1798841600,
  "jobb": [
-  {
-   "text": "avsnitt/094-frukten-dansar/film/avsnitt-094.mp4",
-   "vad": "render",
-   "koad": 1798838907,
-   "start": 1798839719,
-   "slut": 1798840050,
-   "kod": 0
-  },
   {
    "text": "avsnitt/119-bussen-till-sydpolen/film/avsnitt-119-forhandsvisning.mp4",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/137-bussen-till-helsingfors/film",
    "vad": "render",
    "koad": 1798841568,
-   "start": 1798841568
+   "start": 1798841568,
+   "slut": 1798841599,
+   "kod": 0
   },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
