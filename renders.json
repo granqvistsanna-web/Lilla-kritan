@@ -1,5 +1,5 @@
 {
- "at": 1798847817,
+ "at": 1798847847,
  "jobb": [
   {
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
@@ -120,6 +120,11 @@
    "start": 1798847420,
    "slut": 1798847817,
    "kod": 0
+  },
+  {
+   "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
+   "vad": "sätter ihop",
+   "koad": 1798847846
   }
  ]
 }
