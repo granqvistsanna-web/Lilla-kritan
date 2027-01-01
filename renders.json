@@ -1,5 +1,5 @@
 {
- "at": 1798840594,
+ "at": 1798840607,
  "jobb": [
   {
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "avsnitt/105-blunda-blunda/film/avsnitt-105.mp4",
    "vad": "render",
-   "koad": 1798840050
+   "koad": 1798840050,
+   "start": 1798840607
   },
   {
    "text": "qa-blixt.py",
