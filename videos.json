@@ -27660,6 +27660,12 @@
   "rendered": "2027-01-01 13:28 (Utkast 2 (35:45) efter Sannas noter 1/1: glassbilen är bytt mot ett nytt pussel, ryggsäcken (5:11), och alla Gissa ljudet är fordon: bussen (5:48), tåget (11:56), cykeln (17:41), bilen (23:44) och flygplanet (30:03). Kepsen 17:03 och kompassen 23:06 är kvar. Ingen har lyssnat på ljudet. Lyssna särskilt på \"En keps!\" vid ca 17:37. Ryggsäcken, vilka fordon och ordningen är Claudes val.)",
   "file": "produktion/youtube/mix/stader-lander-mix/stader-lander-mix-utkast-2.mp4",
   "status": "granska",
-  "name": "Resa med nallen: städer och länder (mix), utkast 2"
+  "name": "Resa med nallen: städer och länder (mix), utkast 2",
+  "stills": [
+   {
+    "label": "Miniatyr (förslag 1/1): pelikanen, katten, visenten och koalan",
+    "src": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/mix-stader-lander-miniatyr-0101-1429.png"
+   }
+  ]
  }
 }
