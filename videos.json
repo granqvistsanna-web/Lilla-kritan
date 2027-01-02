@@ -25828,9 +25828,11 @@
   "duration": 267.0,
   "rendered": "2026-12-27 22:51 (Bilden är den godkända. Nytt: bokens musik i början och slutet, jämnare röstnivå och prenumerera-kortet. Lyssna på ljudet.)",
   "file": "avsnitt/091-leoparden-bygger-en-lekplats-i-boken/film/avsnitt-091.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "091 Hunden bygger en lekplats (slutfilmen)",
-  "approved": 1798660407638
+  "approved": 1798660407638,
+  "publish": "2027-01-05 12:00",
+  "youtube": "https://youtu.be/VsFhG03Kyaw"
  },
  "105-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/105-ny-1227-2352.mp4",
