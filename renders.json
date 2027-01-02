@@ -1,14 +1,6 @@
 {
- "at": 1798872582,
+ "at": 1798872600,
  "jobb": [
-  {
-   "text": "tabort.py",
-   "vad": "render",
-   "koad": 1798872133,
-   "start": 1798872133,
-   "slut": 1798872228,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/129-bussen-till-tokyo/film/avsnitt-129-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798872580,
-   "start": 1798872581
+   "start": 1798872581,
+   "slut": 1798872600,
+   "kod": 0
   }
  ]
 }
