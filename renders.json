@@ -1,5 +1,5 @@
 {
- "at": 1798880259,
+ "at": 1798880338,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-",
@@ -7,14 +7,6 @@
    "koad": 1798878921,
    "start": 1798878967,
    "slut": 1798879409,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/",
-   "vad": "render",
-   "koad": 1798879262,
-   "start": 1798879262,
-   "slut": 1798879367,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
    "koad": 1798880257,
-   "start": 1798880257
+   "start": 1798880257,
+   "slut": 1798880337,
+   "kod": 0
   }
  ]
 }
