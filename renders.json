@@ -1,14 +1,6 @@
 {
- "at": 1798878900,
+ "at": 1798878922,
  "jobb": [
-  {
-   "text": "foga.sh",
-   "vad": "render",
-   "koad": 1798877752,
-   "start": 1798878251,
-   "slut": 1798878334,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel",
    "vad": "render",
    "koad": 1798878869,
-   "start": 1798878900
+   "start": 1798878900,
+   "slut": 1798878921,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
