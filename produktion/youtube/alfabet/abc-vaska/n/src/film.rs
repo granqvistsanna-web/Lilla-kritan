@@ -308,6 +308,8 @@ impl N {
         };
         Some(Some((x, fp, sak)))
     }
+    /// täcket: 0 hopvikt vid fotändan, 1 uppdraget över älgen
+    fn tacket(&self, m: &M, t: f64) -> f64 { if t < m.t0("g7") { 0. } else { e(t - m.t0("g7"), TACKET[0], TACKET[1]) } }
     /// (spetsen, tofsen): grader från vilan. Släpar efter kroppen, åker med i gäspningen och faller neråt när älgen ligger
     fn tofsen(&self, m: &M, t: f64) -> (f64, f64) {
         let id = m.slag_vid(t).0.id; let q = |t: f64| m.algen(t).filter(|_| m.slag_vid(t).0.id == id).map(|(x, (f, p), _)| (x, p.bas.luta + f.luta, p.bas.lyft, p.ligg));
@@ -322,13 +324,31 @@ const ALG: &[(&str, f64, &str, f64)] = &[("1a", 0.3, "alg-aha/alg-aha-2", 1.11),
 /// Malins repliker i slagens ordning (motor/rost-tider.py skriver listan)
 const ROST: &[&str] = &["01-hej-algen", "02-vart-ska-algen", "03-algen-ska-sova-borta", "04-kritan-ritar-en-bokstav", "05-bokstaven-enn", "06-bara-saker-pa-enn-far-folja", "07-vad-ar-det-som-smackar", "08-en-napp", "09-vem-ska-ha-nappen", "10-hoppsan-enn-somnade", "11-borjar-napp-pa-enn", "12-ja-napp-borjar-pa-enn", "13-nu-ligger-nappen-i-vaskan", "14-vem-ar-det-som-gaspar", "15-ar-det-ett-tacke", "16-det-ar-ju-en-nasduk", "17-borjar-nasduk-pa-enn", "18-ja-nasduk-borjar-ocksa-pa", "19-nasduken-ligger-i-vaskan", "20-vad-hamtar-algen-nu", "21-namen-vem-ar-det", "22-det-ar-algens-skugga", "23-en-ficklampa", "24-borjar-ficklampa-pa-enn", "25-nej-ficklampa-borjar-pa-eff", "26-ficklampan-far-stanna-hemma", "27-vad-fattas-har", "28-vem-ar-det-som-tittar-fram", "29-en-noshorning", "30-noshorning-borjar-pa-enn", "31-noshorningen-ligger-i-vaskan", "32-och-vad-fattas-har", "33-vad-ar-det-som-slurpar", "34-noshorningen-vill-ocksa-ha", "35-nudlar", "36-nudlar-borjar-pa-enn", "37-nudlarna-ligger-i-vaskan", "38-vad-ligger-i-vaskan", "39-napp", "40-nasduk", "41-noshorning", "42-nudlar-ord", "44-alla-borjar-pa-enn", "45-titta-den-har-nappen", "46-nu-gar-algen-i-vag", "47-framme", "48-det-ar-morkt-har", "49-ficklampan-ar-ju-hemma", "50-kritan-ritar-nagot-pa-enn", "51-hmm", "52-vad-blir-det", "53-en-nattlampa", "54-nattlampa-borjar-pa-enn", "55-tack-kritan", "35-nudlar", "56-och-en-noshorning", "39-napp", "40-nasduk", "57-nu-ar-nasduken-ett-tacke", "58-sov-gott-noshorningen", "59-sov-gott-algen", "60-bokstaven-enn", "39-napp", "40-nasduk", "41-noshorning", "35-nudlar", "43-nattlampa", "44-alla-borjar-pa-enn", "61-hej-da-algen", "62-hej-da-enn"];
 
+// ---- filten: ligger i världens mått men ritas i älgens rigg, ovanpå kroppen och under mössans spets ----
+type Mat = [f64; 6];
+fn mul(a: Mat, b: Mat) -> Mat { [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]] }
+fn kring([a, b, c, d]: [f64; 4], x: f64, y: f64) -> Mat { [a, b, c, d, x - a * x - c * y, y - b * x - d * y] }
+fn vrid(g: f64) -> [f64; 4] { let (s, c) = g.to_radians().sin_cos(); [c, s, -s, c] }
+fn invers(m: Mat) -> Mat { let d = m[0] * m[3] - m[1] * m[2]; let [a, b, c, e] = [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d]; [a, b, c, e, -a * m[4] - c * m[5], -b * m[4] - e * m[5]] }
+/// älgens hela figur → världen: samma räkning som `figuren` i ella.rs (lutningen, liggandet, golvet, tyngden), och älgens plats i bild
+fn figuren(x: f64, f: &ella::Ansikte, p: &Pose) -> Mat {
+    let b = &p.bas; let fot = ella::FOTTER; let (sx, sy) = (1. + b.bred, f.strack + b.strack); let l = mjuk((p.ligg.abs() / 90. - 0.45) / 0.55);
+    let mut m = mul([1., 0., 0., 1., b.x, b.lyft], kring(vrid(f.luta + b.luta + 2. * b.rikt), 512., fot));
+    if p.ligg != 0. { let ([cx, cy, rx, ry], v) = ([511., 525., 268., 300.], p.ligg.to_radians()); let my = cy - (sy - 1.) * (fot - cy) + b.sank; let dy = ry * sy - (rx * sx * v.sin()).hypot(ry * sy * v.cos());
+        m = mul([1., 0., 0., 1., 0., dy], mul(kring(vrid(p.ligg), cx + b.x, my + b.lyft), m)); }
+    m = mul([1., 0., 0., 1., 0., -p.golv.first().copied().unwrap_or(0.)], m);
+    if l > 0. { m = mul(kring([1. + 0.04 * l, 0., 0., 1. - 0.1 * l], 512. + b.x, 909.), m); }
+    m = mul(m, kring([1., 0., (-b.boj).to_radians().tan(), 1.], 512., fot));
+    mul([ES, 0., 0., ES, x - 512. * ES, MARK - fot * ES], m)
+}
+
 impl Bokstav for N {
     fn film(&self) -> Film { FILM }
     fn rost(&self) -> (&'static str, &'static [&'static str]) { ("alfabet/abc-vaska-n", ROST) }
     fn algljud(&self) -> &'static [(&'static str, f64, &'static str, f64)] { ALG }
     fn algen(&self, m: &M, t: f64, id: &str, s: f64) -> Option<Option<Alg>> {
-        // raka lock ser arga ut: sömnig är här ett ihopklämt runt öga med glansen kvar
-        let mut a = self.skamt(m, t, id, s); if let Some(Some((_, (f, _), _))) = &mut a { f.ogon_s[1] *= 1. - 0.62 * f.lock[0].max(f.lock[1]); f.lock = [0., 0.]; } a }
+        // raka lock ser arga ut: sömnig är här ett ihopklämt runt öga med glansen kvar. Svansen viks in under täcket
+        let mut a = self.skamt(m, t, id, s); if let Some(Some((_, (f, p), _))) = &mut a { p.bas.svans += 70. * self.tacket(m, t); f.ogon_s[1] *= 1. - 0.62 * f.lock[0].max(f.lock[1]); f.lock = [0., 0.]; } a }
     fn plagget<'a>(&self, m: &M, ctx: &FFramesContext<'a, '_>, t: f64, plagg: Svgr<'a>) -> Svgr<'a> {
         let (v, w) = self.tofsen(m, t); let del = |namn: &str, [x, y, b, h]: [f64; 4]| ctx.get_image(namn).map(|im| svgr!(<image href={im.href()} x={x} y={y} width={b} height={h} />));
         // hornen en gång till, framför kullen men bakom kanten: riggens egna ligger bakom kroppen. Samma plats som i ella.rs, räknat genom ansiktets och kroppens transform
@@ -336,7 +356,15 @@ impl Bokstav for N {
             let ut = format!("rotate({:.4} 512 430) translate(512 430) scale({:.5} 1) translate(-512 -430) rotate({:.4} 512 430) translate({:.3} {:.3}) rotate({:.4} 512 430) translate({:.3} 0) translate(512 {FOT}) scale({:.6} {:.6}) translate(-512 -{FOT}) translate(0 {:.4})", -SOV_ANSIKTE * l, 1. / (1. - 0.08 * a), -5. * r, -36. * r, -hy, -3. * b.skak[0], -24. * b.skak[0], 1. / sx, 1. / sy, -sank, FOT = ella::FOTTER);
             let del = |namn: &str, x: f64, y: f64, g: f64, dx: f64| { let tr = format!("translate({:.3} {:.3}) rotate({g:.3} {x} {y})", (sx - 1.) * (x - 512.) + 18. * r + dx, -(sy - 1.) * (ella::FOTTER - y) + sank + 4. * a - 6. * b.upp); ctx.get_image(namn).map(|im| svgr!(<g transform={tr}><g clip-path="url(#hornen)"><image href={im.href()} width="1024" height="1024" /></g></g>)) };
             svgr!(<g transform={ut}><clipPath id="hornen"><rect x="0" y="0" width="1024" height="272" /></clipPath><g>{del("ella-horn-l.png", 392., 262., 4. * r - p.horn[0], 0.)}{del("ella-horn-r.png", 628., 262., 4. * r + p.horn[1], 0.)}</g></g>) });
-        svgr!(<g><g transform={format!("rotate({v:.2} {} {})", SPETS_FASTE[0], SPETS_FASTE[1])}><g transform={format!("rotate({w:.2} {} {})", TOFS_FASTE[0], TOFS_FASTE[1])}>{del("mossa-tofs.png", TOFS)}</g>{del("mossa-spets.png", SPETS)}</g>{plagg}{horn}{del("mossa-kant.png", KANT)}</g>)
+        // täcket: i världens mått, därför tillbaka genom ansiktet, kroppen och figuren. När älgen viftar på örat (h2) följer det med kroppen
+        let u = self.tacket(m, t);
+        let filt = (u > 0.).then(|| m.algen(t)).flatten().and_then(|(x, (f, p), _)| { let (id, s) = { let (sl, s) = m.slag_vid(t); (sl.id, s) };
+            let nu = if id == "h2" { let (f, p) = i_sangen(sover(s + 9.), PB); figuren(x, &f, &p) } else { figuren(x, &f, &p) };
+            let b = &p.bas; let (sx, sy) = (1. + b.bred, f.strack + b.strack); let l = mjuk((p.ligg.abs() / 90. - 0.45) / 0.55);
+            let ut = mul(kring(vrid(-SOV_ANSIKTE * l), 512., 430.), mul(kring([1. / sx, 0., 0., 1. / sy], 512., ella::FOTTER), [1., 0., 0., 1., 0., -b.sank])); let k = 24. * u / OVER[3]; let i = mul(mul(ut, invers(nu)), [1., 0., k, 1., -k * (OVER[1] + OVER[3]), 0.]);      // övre hörnet lite åt vänster, så att ryggen inte skymtar bakom mössan
+            let [x, y, w, h] = std::array::from_fn(|i| mix(VIKT[i], OVER[i], u)); let and = 1. + 0.012 * (2. * PI * t / 4.).sin() * u;
+            ctx.get_image("tacke-over.png").map(|im| svgr!(<g transform={format!("matrix({:.6} {:.6} {:.6} {:.6} {:.4} {:.4})", i[0], i[1], i[2], i[3], i[4], i[5])}><image href={im.href()} x={x} y={y + h * (1. - and)} width={w} height={h * and} opacity={kl(0., 1., u / 0.06)} preserveAspectRatio="none" /></g>)) });
+        svgr!(<g>{filt}<g transform={format!("rotate({v:.2} {} {})", SPETS_FASTE[0], SPETS_FASTE[1])}><g transform={format!("rotate({w:.2} {} {})", TOFS_FASTE[0], TOFS_FASTE[1])}>{del("mossa-tofs.png", TOFS)}</g>{del("mossa-spets.png", SPETS)}</g>{plagg}{horn}{del("mossa-kant.png", KANT)}</g>)
     }
     fn kamera(&self, _m: &M, id: &str) -> Option<[f64; 3]> { match id { "3x" | "3g" => Some([1270., 470., 0.84]), "f2" => Some([820., 560., 1.25]), "5q" => Some([1354., 770., 2.3]), "g3" | "g4" => Some([1090., 510., 1.02]), "g6" => Some([1650., 590., 1.7]), "g7" | "h2" => Some([1930., 500., 0.98]), _ => None } }
     fn lock(&self, m: &M, t: f64) -> f64 { m.lock(t) }
@@ -424,9 +452,11 @@ impl Bokstav for N {
          let dukb = |x: f64, y: f64, v: f64, op: f64| bild(ctx, "nasduk.png", m.f.ting[1].wh, x, y, db, v, [1., 0.5], op);
         let a = g5 - 6.4; if (0. ..1.).contains(&a) { let b = dukb(ur[0] + 260. * a, ur[1] - 1150. * a, 14. * sv(a, 1.), 1.); if a < 0.3 { l.i_vaskan.push(b); } else { l.mellan.push(b); } }
         if g6 >= 0. { let u = kl(0., 1., (g6 - 0.2) / 1.9); let sving = sv(g6, 0.62) * (1. - u * u); l.mellan.push(dukb(NX + 90. * sving, mix(170., dy, u), 15. * sving, 1.)); }
-        // täcket: hopvikt vid fotändan, och sedan upp över älgen
-        if t >= m.t0("g1") { let u = if id == "g7" { e(s, TACKET[0], TACKET[1]) } else if t < m.t0("g7") { 0. } else { 1. }; let and = 1. + 0.012 * (2. * PI * t / 4.).sin() * u; let b = mix(230., TACKE[2], u); let h = mix(96., TACKE[3], u) * and; let (x, y) = (mix(2450., TACKE[0], u), mix(MARK - PB + 6., TACKE[1], u));
-            let bi = ctx.get_image("tacke.png").map(|im| svgr!(<image href={im.href()} x={x - b / 2.} y={y - h} width={b} height={h} preserveAspectRatio="none" />)).unwrap_or_else(Svgr::empty); if u > 0. { l.fram.push(bi); } else { l.mellan.push(bi); } }
+        // täcket: hopvikt vid fotändan. Uppdraget över älgen ritas det i plagget(), och då sticker klövarna ut här, bakom det och på madrassen
+        let u = self.tacket(m, t);
+        if t >= m.t0("g1") && u < 0.14 { l.mellan.push(ctx.get_image("tacke.png").map(|im| svgr!(<image href={im.href()} x={VIKT[0]} y={VIKT[1]} width={VIKT[2]} height={VIKT[3]} opacity={1. - kl(0., 1., (u - 0.05) / 0.09)} preserveAspectRatio="none" />)).unwrap_or_else(Svgr::empty)); }
+        if u > 0.9 { let k = if id == "g7" { e(s, TACKET[1] - 0.05, TACKET[1] + 0.45) } else { 1. };
+            for (namn, [fx, fy], [x, y], v) in KLOVAR { l.mellan.push(ctx.get_image(namn).map(|im| svgr!(<g transform={format!("translate({:.2} {y}) rotate({v}) scale({ES}) translate(-{fx} -{fy})", x - 70. * (1. - k))}><image href={im.href()} width="1024" height="1024" /></g>)).unwrap_or_else(Svgr::empty)); } }
         l
     }
     /// kvällen: mjukt dämpad tills nattlampan tänds, sedan varm kring lampan
@@ -465,7 +495,9 @@ impl Bokstav for N {
 const NOSH_MUN: [f64; 2] = [0.49, 0.55];   // munnen i noshörningens bild, som del av bredden och höjden
 const NAPP_DEL: f64 = 0.36;               // nappens bredd i dess mun, som del av noshörningens
 const BORD_WH: [f64; 2] = [700., 586.];
-const TACKE: [f64; 4] = [2202., MARK - PB + 14., 236., 296.];      // täcket över älgen: mitten x, underkanten, bredden, höjden
+const VIKT: [f64; 4] = [2335., MARK - PB - 90., 230., 96.];      // täcket hopvikt vid fotändan: [x, y, bredd, höjd]
+const OVER: [f64; 4] = [1878.7, 249.3, 602., 572.];      // täcket över älgen, ur Flow-bilden av scenen (n/filt.py)
+const KLOVAR: [(&str, [f64; 2], [f64; 2], f64); 2] = [("ella-leg-r.png", [603., 900.], [2504., 606.], -98.), ("ella-leg-l.png", [434., 900.], [2482., 652.], -84.)];      // klövarna under täckets ände: bild, klöven i den, plats, vinkel
 // nattmössans lösa delar i riggen: rutorna och var de sitter fast (n/matt.py)
 const KANT: [f64; 4] = [332.7, 187.5, 379.8, 136.3];
 const SPETS: [f64; 4] = [685.3, 195.2, 232.7, 431.0];

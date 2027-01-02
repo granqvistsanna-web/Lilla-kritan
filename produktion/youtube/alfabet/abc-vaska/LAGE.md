@@ -68,3 +68,11 @@ Sanna 2/1: *"Nej, tom väska"*. Det som är packat syns bara uppifrån i facken,
   - G och T visar packade saker i väskan från sidan i de filmer som ligger på korten. Inte ändrade.
   - Manusen till V (rad 108) och P (rad 171) beskriver fortfarande saker som syns från sidan.
   - Slutrendering och `avslut.sh` är inte gjorda. Inte committat.
+
+## N filten och V västen (2027-01-02, kväll)
+
+Sannas två noter: N 5:02 *"polish how filt is position on älg when sleeping"* och V 1:15 *"improve how älg wear väst, need to generate image with väst on"*. Motorn är inte rörd.
+
+- **N, filten (`g7` från 4:41 och `h2`):** filten är klippt ur en Flow-bild av sovscenen (`assets/rekvisita/tacket/original/tacket-over-algen.jpeg`, `n/filt.py` → `media/tacke-over.png`). Den följer kroppen från bröstet, ligger över madrasskanten, och mössans spets och tofs ligger ovanpå. Den ritas i `plagget`, i världens mått, räknad tillbaka genom älgens rigg (`figuren` i `n/src/film.rs` är samma räkning som i `ella.rs`; ändras den ena måste den andra följa med). Klövarna under filtens ände är egna bilder (`KLOVAR`), eftersom älgens egna hamnar under filten. Svansen viks in.
+- **V, västen (`2x`, 1:07–1:18, enda scenen där älgen har den på sig):** ny Flow-bild av älgen med öppen väst, `assets/karaktarer/algen-ella/klader/reflexvast/` (`original/`, `skript/klipp.py`, `cut/vast-pa.png`). Samma bild hela scenen: framstyckena är sträckta tills knappen flyger, sedan fjädrar de isär. Västen sitter på kroppen och glider inte med när älgen vrider huvudet. Kinderna är dolda i `2x`, de ligger under västens axlar.
+- **Filmerna:** `n/film/abc-vaska-n-rost-snabb-3.mp4` och `v/film/abc-vaska-v-rost-snabb-3.mp4`. Bara de ändrade scenerna är renderade och inbytta på nyckelbilder (var 0,8 s) utan omkodning. Resten av bilden och allt ljud är kopierat från `-2`.
