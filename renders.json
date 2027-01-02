@@ -1,14 +1,6 @@
 {
- "at": 1798871988,
+ "at": 1798872043,
  "jobb": [
-  {
-   "text": "avsnitt/126-bussen-till-kopenhamn/film",
-   "vad": "render",
-   "koad": 1798842901,
-   "start": 1798842901,
-   "slut": 1798842921,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-london.sh",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "tabort.py",
    "vad": "render",
    "koad": 1798871950,
-   "start": 1798871950
+   "start": 1798871950,
+   "slut": 1798872043,
+   "kod": 0
   },
   {
    "text": "tabort.py",
