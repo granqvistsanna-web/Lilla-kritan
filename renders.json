@@ -1,5 +1,5 @@
 {
- "at": 1798872336,
+ "at": 1798872338,
  "jobb": [
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
@@ -126,6 +126,12 @@
    "vad": "render",
    "koad": 1798872330,
    "start": 1798872330
+  },
+  {
+   "text": "koll.py",
+   "vad": "render",
+   "koad": 1798872336,
+   "start": 1798872336
   }
  ]
 }
