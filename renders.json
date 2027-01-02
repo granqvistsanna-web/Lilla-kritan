@@ -1,14 +1,6 @@
 {
- "at": 1798872045,
+ "at": 1798872083,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-london.sh",
-   "vad": "render",
-   "koad": 1798844494,
-   "start": 1798844495,
-   "slut": 1798845663,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-london.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "tabort.py",
    "vad": "render",
    "koad": 1798871985,
-   "start": 1798871986
+   "start": 1798871986,
+   "slut": 1798872082,
+   "kod": 0
   },
   {
    "text": "tabort.py",
