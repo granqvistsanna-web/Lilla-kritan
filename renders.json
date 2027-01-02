@@ -1,5 +1,5 @@
 {
- "at": 1798871554,
+ "at": 1798871596,
  "jobb": [
   {
    "text": "jmfalla.sh",
@@ -7,14 +7,6 @@
    "koad": 1798841836,
    "start": 1798841836,
    "slut": 1798842051,
-   "kod": 0
-  },
-  {
-   "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798841913,
-   "start": 1798841913,
-   "slut": 1798841939,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "tabort.py",
    "vad": "render",
    "koad": 1798871551,
-   "start": 1798871551
+   "start": 1798871551,
+   "slut": 1798871595,
+   "kod": 1
   }
  ]
 }
