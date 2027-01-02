@@ -19422,9 +19422,11 @@
   "duration": 273.9,
   "rendered": "2027-01-02 13:42 (lägre bakgrundsmusik (0,52 → 0,35, som S, Å och Ö), bilden orörd)",
   "file": "produktion/youtube/alfabet/abc-x-recept-3/abc-x-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC X – recept 3",
-  "approved": 1798396509179
+  "approved": 1798396509179,
+  "publish": "2027-01-27 12:00",
+  "youtube": "https://youtu.be/zf8nSwi5cO4"
  },
  "ABC-r3": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/ABC-r3-1224-0424.mp4",
