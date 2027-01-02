@@ -124,7 +124,7 @@ Kontroll 2/1:
 
 - Jämförd med utkast 1, två bilder i sekunden och ljudet per halvsekund: bilden skiljer bara 3:11–3:37, 4:44–5:01 och 23:56–24:32, ljudet bara vid de två protea-replikerna.
 - Husens hopp mätt i slutet av 132: förut tolv hopp på 21 s i den bortre raden, nu inga.
-- `qa-film.sh` på 127 och 132: inga anmärkningar utöver outrots svarta bilder. I mixen ligger de frysta ställena i spel 2, Paris och Tokyo, i delar som är samma som i utkast 1.
+- `qa-film.sh` på 127 och 132: inga anmärkningar utöver outrots svarta bilder. I mixen ligger de frysta ställena i spel 2, Paris och Tokyo, i delar som är samma som i utkast 1. Den sista delen av `qa-film.sh` (line boil och röst vid klipp) är körd på 127 och 132, men avbruten på hela mixen.
 - Skarvarna in i och ut ur Stockholm och Kapstaden är tittade på i bild och mätta i ljud, utan anmärkning.
 - **Ingen har lyssnat på ljudet.** De två nya replikerna är bara kontrollerade med whisper.
 
