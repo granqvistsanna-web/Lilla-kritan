@@ -1,5 +1,5 @@
 {
- "at": 1798876894,
+ "at": 1798876906,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -130,7 +130,8 @@
   {
    "text": "r-b.sh",
    "vad": "render",
-   "koad": 1798876589
+   "koad": 1798876589,
+   "start": 1798876906
   },
   {
    "text": "forhand.sh",
