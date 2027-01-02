@@ -1,5 +1,5 @@
 {
- "at": 1798876687,
+ "at": 1798876697,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798875091,
    "start": 1798875091,
    "slut": 1798875295,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/karta-australien.mp4",
-   "vad": "render",
-   "koad": 1798875135,
-   "start": 1798875256,
-   "slut": 1798875275,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta",
    "vad": "render",
    "koad": 1798875782,
-   "start": 1798876686
+   "start": 1798876686,
+   "slut": 1798876696,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
@@ -147,6 +141,11 @@
    "text": "r-b.sh",
    "vad": "render",
    "koad": 1798876589
+  },
+  {
+   "text": "forhand.sh",
+   "vad": "render",
+   "koad": 1798876696
   }
  ]
 }
