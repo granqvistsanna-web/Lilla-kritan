@@ -31721,9 +31721,10 @@
   "sec": 75,
   "tags": [],
   "note": "improve how älg wear väst, need to generate image with väst on",
-  "fixed": false,
+  "fixed": true,
   "at": 1798892275440,
-  "render": "2027-01-02 10:03 (Bakgrundsmusiken halverad (-6 dB) 29/12. Nytt 2/1: hela filmen är omrenderad med nya greppet (klöven ligger på saken, armen går inte genom den), och väskan ser tom ut från sidan (ditt val 2/1). Titta vid 1:18–1:30 (västen, den suddiga fläcken är borta) och 3:18–3:20 (locket stängs över en tom väska). Hejdå-bilden på slutet är 0,6 sekunder längre, i övrigt är ljudet som förut.)"
+  "render": "2027-01-02 10:03 (Bakgrundsmusiken halverad (-6 dB) 29/12. Nytt 2/1: hela filmen är omrenderad med nya greppet (klöven ligger på saken, armen går inte genom den), och väskan ser tom ut från sidan (ditt val 2/1). Titta vid 1:18–1:30 (västen, den suddiga fläcken är borta) och 3:18–3:20 (locket stängs över en tom väska). Hejdå-bilden på slutet är 0,6 sekunder längre, i övrigt är ljudet som förut.)",
+  "fixedAt": 1798902533328
  },
  "9ea6mdt55cmyee2v9a": {
   "ep": "131",
