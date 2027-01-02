@@ -19519,9 +19519,11 @@
   "duration": 268.0,
   "rendered": "2027-01-02 13:42 (lägre bakgrundsmusik (0,52 → 0,35, som S, Å och Ö), bilden orörd)",
   "file": "produktion/youtube/alfabet/abc-ae-recept-3/abc-ae-recept-3.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "Kritans ABC Ä – recept 3",
-  "approved": 1798396480533
+  "approved": 1798396480533,
+  "publish": "2027-01-29 12:00",
+  "youtube": "https://youtu.be/D8o5B4ffqnk"
  },
  "108": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/108-1224-0120.mp4",
