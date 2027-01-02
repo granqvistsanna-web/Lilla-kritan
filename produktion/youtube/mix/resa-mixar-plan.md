@@ -7,7 +7,7 @@ Sanna 30/12: *"planera lite mixar"*, *"typ kritans resa städer"*. Allt här är
 | Mix | Resor | Läge |
 |---|---|---|
 | [Resa med bussen](resa-mix/plan.md) | bondgården, savannen, Nordpolen, djungeln | klar, schemalagd 3 februari |
-| [Städer 1](stader-mix/plan.md) | Stockholm, London, Paris, Kapstaden, Washington, Tokyo | planen godkänd 29/12, de tio spelen byggda och väntar på Sannas ja, fem av resorna väntar på ja |
+| [Städer 1](stader-mix/plan.md) | Stockholm, London, Paris, Kapstaden, Washington, Tokyo | planen godkänd 29/12. Utkast 1 (38:04) byggt 2/1 och under Att granska (`mix-stader`). De tio spelen och fyra av resorna väntar på Sannas ja |
 | **Städer 2** (nedan) | Köpenhamn, Berlin, Oslo, Brasilia, Helsingfors, Rom | ny plan |
 | **Resa med bussen 2** (nedan) | hagen, havet, floden, Madagaskar | ny plan |
 | **Länder** (nedan) | Australien, Indien, Kuba, Polen | bara manus än |

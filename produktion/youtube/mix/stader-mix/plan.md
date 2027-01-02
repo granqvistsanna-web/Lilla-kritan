@@ -2,6 +2,8 @@
 
 **Status:** godkänd av Sanna 2026-12-29 (*"Ja, kör planen"*). Pusslens och teckningarnas saker är bytta samma dag på hennes ord. [Manuset](manus.md) och bilderna är godkända 29/12. De tio spelen är byggda och väntar på hennes ja (`stader-mix-spel` på feedbacksidan).
 
+**Utkast 1 byggt 2027-01-02** (Sanna: *"Bygg ihop Städer 1 nu ur dagens förhandsvisningar, med rättad klippunkt för Stockholm (127), och lägg utkastet under Att granska"*): `stader-mix-utkast-1.mp4`, 38:04, under Att granska som `mix-stader`. Se [Utkast 1](#utkast-1-2027-01-02) nedan. Introts röda färg och titeln *Städer* är Claudes val och inte godkända.
+
 **Före ihopsättningen (29/12):** ta resorna med den nya, 4 dB lägre musiken (`MUSIK=-4` i `produktion/kritans-resa/nalle-flow/ljud/bygg-gard.py`), inte de äldre filmerna. Enligt sessionen "Kritans resa musik justering" är 127 klar 29/12 kl. 14:53, 124, 129, 130 och 132 står i renderkön, och 134 får det när dess egen session bygger klart. Kontrollera filernas tid och ljudnivå före bygget.
 
 **Sannas önskemål 29/12:** *"planera en mix av kritans resa städer"*, *"mellan resorna ska vi ha gissa ljudet och pussel och gissa teckningen, nya i alla videor"*, *"gissa ljduet kan vi återanvända intrument eller hemma"*.
@@ -10,23 +12,23 @@ Tolkat så här: varje mellanrum har ett pussel, ett Gissa ljudet och en Gissa t
 
 ## Ordningen, ca 37 min
 
-En resa runt jorden som börjar hemma. Tiderna är räknade på dagens förhandsvisningar, ny teckning räknad till 22 s och nytt pussel till 37 s.
+En resa runt jorden som börjar hemma. Tiderna är mätta i utkast 1 (2027-01-02). Teckningarna blev 26–30 s, inte 22 s som planen räknade med, så mixen är 38:04 i stället för ca 37 min.
 
-| Börjar ca | Del | Melodi |
+| Börjar | Del | Melodi |
 |---|---|---|
-| 0:00 | Intro Lilla Kritan | |
-| 0:09 | **Stockholm** (127) | Stockholm |
-| 5:08 | pussel **kikaren**, teckning **trafikljuset**, ljud **fiolen** | |
-| 6:40 | **London** (134) | Staden |
-| 11:29 | teckning **högtalaren**, pussel **sparkcykeln**, ljud **klockan** | |
-| 13:02 | **Paris** (124) | Paris |
-| 17:38 | pussel **kameran**, ljud **dragspelet**, teckning **köket** | |
-| 19:18 | **Kapstaden** (132) | Savannen A |
-| 24:05 | pussel **solglasögonen**, teckning **glödlampan**, ljud **trumman** | |
-| 25:35 | **Washington** (130) | Landet |
-| 30:30 | teckning **ljuset**, pussel **taxin**, ljud **gitarren** | |
-| 32:10 | **Tokyo** (129), hela filmen med resans prenumerera-kort | Tokyo |
-| 37:17 | slut | |
+| 0:00 | Intro Lilla Kritan, "Städer", röd | |
+| 0:08 | **Stockholm** (127) | Stockholm |
+| 5:11 | pussel **kikaren**, teckning **trafikljuset**, ljud **fiolen** | |
+| 6:47 | **London** (134) | Staden |
+| 11:42 | teckning **högtalaren**, pussel **sparkcykeln**, ljud **klockan** | |
+| 13:22 | **Paris** (124) | Paris |
+| 17:58 | pussel **kameran**, ljud **dragspelet**, teckning **köket** | |
+| 19:47 | **Kapstaden** (132) | Savannen A |
+| 24:33 | pussel **solglasögonen**, teckning **glödlampan**, ljud **trumman** | |
+| 26:09 | **Washington** (130) | Landet |
+| 31:04 | teckning **ljuset**, pussel **taxin**, ljud **gitarren** | |
+| 32:52 | **Tokyo** (129), hela filmen med resans prenumerera-kort | Tokyo |
+| 38:04 | slut | |
 
 ## Varför så
 
@@ -47,19 +49,24 @@ Gissa ljudet, färdiga klipp: `gissa-ljudet-musikinstrument/klipp/` fiol (32,2 s
 
 ## Så klipps den
 
-Samma recept som [`resa-mix`](../resa-mix/plan.md): `spel.sh` gör mellanrummen, sedan `../scenmix.sh`.
+Samma recept som [`resa-mix`](../resa-mix/plan.md): `spel.sh` gör mellanrummen (`kallor/spel-1` … `-5.mp4`), sedan `UT=stader-mix-utkast-N.mp4 bash verktyg/rendera-plats.sh bash produktion/youtube/mix/scenmix.sh stader-mix`. Delarna står i `delar.sh`.
 
 - De fem första resorna slutar på gruppbilden, efter *"Hej då, Stockholm!"* och före nallens närbild. *"Och hej då, nallen! Vi ses!"* hörs bara i Tokyo.
 
-| Resa | Klippet till nallen (mätt, kollat i bild 29/12) | Mixen klipper |
-|---|---|---|
-| 127 | 299,77 | 299,6 |
-| 134 | 289,23 | 289,0 |
-| 124 | 276,93 | 276,7 |
-| 132 | 287,27 | 287,1 |
-| 130 | 295,33 | 295,1 |
+| Resa | Fil (2/1) | Klippet till nallen (mätt och kollat i bild 2/1) | Mixen klipper |
+|---|---|---|---|
+| 127 | `avsnitt-127-forhandsvisning.mp4` (2/1 07:35) | 303,20 | 303,0 |
+| 134 | `avsnitt-134.mp4` (godkänd slutfilm, 2/1 00:23) | 294,70 | 294,5 |
+| 124 | `avsnitt-124-forhandsvisning.mp4` (2/1 07:39) | 276,93 | 276,7 |
+| 132 | `kallor/avsnitt-132-forhandsvisning.mp4` (31/12 00:55, kopierad ur arbetskopian `132-137-feedback-3012`; filen i huvudmappen är från 29/12) | 285,77 | 285,5 |
+| 130 | `avsnitt-130.mp4` (godkänd slutfilm, 29/12) | 295,33 | 295,1 |
 
-- **Mät om klippunkterna** om en resa byggs om. 129 hade en öppen feedbacksession 29/12.
+Tokyo: `avsnitt-129-forhandsvisning.mp4` (2/1 07:42), hel.
+
+- **Stockholms gamla klippunkt (299,77) var fel:** där klipper bilden *till* gruppbilden (299,20), och *"Hej då, Stockholm!"* sägs efteråt. Klippet till nallen ligger 303,20. Londons och Kapstadens klippunkter har också flyttat sedan 29/12, filmerna är ombyggda.
+- *"Hej då, <platsen>!"* är slut 1,5–2 s före klippet i alla fem (mätt i ljudet 2/1).
+- **Mät om klippunkterna** om en resa byggs om.
+- **Högtalaren:** mellanrummets musik tonas bort medan högtalaren spelar sin egen (19,7–27,1 s in i teckningen, `EGEN_hogtalare` i `spel.sh`). Mät om om teckningen byggs om.
 - Kritövergång mellan resa och spel, raka klipp mellan spelen. Ett musikspår per mellanrum, `gissa-glad-plockig`, på −33,5 LUFS som i instrumentfilmen, så att instrumenten hörs.
 - Pusslet ligger aldrig sist i ett mellanrum: jublet ska klinga ut över nästa klipps tysta början (`--svans`).
 
@@ -70,6 +77,31 @@ Samma recept som [`resa-mix`](../resa-mix/plan.md): `spel.sh` gör mellanrummen,
 3. Malins inspelning, sedan byggs pusslen och teckningarna.
 4. Sanna godkänner de sex resorna. Alla låg under Att granska 29/12.
 5. Mixen byggs ur de godkända filmerna i full kvalitet och läggs under Att granska. Miniatyr och YouTube-text.
+
+## Utkast 1 (2027-01-02)
+
+`stader-mix-utkast-1.mp4`, 2284,3 s (38:04). Kapitlen står i `kapitel.txt`, skarvarna i `skarvar.txt`.
+
+`bash verktyg/qa-film.sh`: −14,4 LUFS, topp −1,4 dBFS (gränsen är −1,5, alltså 0,1 dB över: kolla i slutbygget), ingen tystnad över 3 s, färgomfång utan anmärkning, boil median 0,0.
+
+| Vad | Var i mixen | Hör till |
+|---|---|---|
+| Stilla bild 3,1 s | 12:11 | pusslet sparkcykeln, den tomma brickan i början. Alla pussel står still 2,5–3,1 s där, det här går precis över gränsen |
+| Stilla bild 4,2 s | 13:34 | 124 Paris, 0:13 |
+| Stilla bild 3,1 s och 4,0 s | 16:51 och 17:08 | 124 Paris, 3:29 och 3:47 |
+| Stilla bild 3,8 s | 34:06 | 129 Tokyo, 1:14 |
+| Röst tvärt vid klipp | 8:43 | 134 London, 1:56 |
+| Svart 0,8 s och 0,4 s | 37:56 och 38:03 | 129 Tokyo, outrot (som det ska) |
+
+Det som ligger inne i resorna är samma som i Städer och länder och rättas i resornas egna sessioner. Stockholm, Kapstaden och Washington fick inga anmärkningar.
+
+De elva skarvarna är tittade på i bild (fyra bilder per skarv), liksom skarvarna inne i de fem mellanrummen och klippen till nallen i de fem första resorna. **Ingen har lyssnat på ljudet.**
+
+**Kvar innan den kan släppas**
+
+1. Sannas ja till utkastet, till de tio spelen (`stader-mix-spel`) och till introts färg och titel.
+2. Sannas ja till Stockholm, Paris, Kapstaden och Tokyo (London och Washington är klara). Mixen byggs då om ur de godkända filmerna, och klippunkterna mäts om.
+3. Miniatyr och YouTube-text.
 
 ## Mix 2 sedan
 
