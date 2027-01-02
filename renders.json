@@ -1,5 +1,5 @@
 {
- "at": 1798876686,
+ "at": 1798876687,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
    "vad": "render",
-   "koad": 1798875782
+   "koad": 1798875782,
+   "start": 1798876686
   },
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
