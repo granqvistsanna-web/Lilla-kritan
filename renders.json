@@ -1,5 +1,5 @@
 {
- "at": 1798877631,
+ "at": 1798877633,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska",
@@ -7,14 +7,6 @@
    "koad": 1798875491,
    "start": 1798876081,
    "slut": 1798876685,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "render",
-   "koad": 1798875515,
-   "start": 1798876599,
-   "slut": 1798876647,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-",
    "vad": "render",
    "koad": 1798877241,
-   "start": 1798877617
+   "start": 1798877617,
+   "slut": 1798877632,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
