@@ -1,5 +1,5 @@
 {
- "at": 1798878113,
+ "at": 1798878230,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798876283,
    "start": 1798876704,
    "slut": 1798877283,
-   "kod": 0
-  },
-  {
-   "text": "r-b.sh",
-   "vad": "render",
-   "koad": 1798876589,
-   "start": 1798876906,
-   "slut": 1798877122,
    "kod": 0
   },
   {
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798877385,
-   "start": 1798877671
+   "start": 1798877671,
+   "slut": 1798878230,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
