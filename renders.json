@@ -1,14 +1,6 @@
 {
- "at": 1798899228,
+ "at": 1798899295,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/scenmix.sh",
-   "vad": "render",
-   "koad": 1798882333,
-   "start": 1798882333,
-   "slut": 1798882625,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/stader-mix/stader-mix-utkast-1.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "rendera-stockholm.sh",
    "vad": "render",
    "koad": 1798899226,
-   "start": 1798899227
+   "start": 1798899227,
+   "slut": 1798899294,
+   "kod": 0
   }
  ]
 }
