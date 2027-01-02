@@ -1,14 +1,6 @@
 {
- "at": 1798877671,
+ "at": 1798877693,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska",
-   "vad": "render",
-   "koad": 1798875491,
-   "start": 1798876081,
-   "slut": 1798876685,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
    "koad": 1798877229,
-   "start": 1798877576
+   "start": 1798877576,
+   "slut": 1798877693,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-",
