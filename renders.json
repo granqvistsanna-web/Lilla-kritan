@@ -1,14 +1,6 @@
 {
- "at": 1798875280,
+ "at": 1798875295,
  "jobb": [
-  {
-   "text": "koll.py",
-   "vad": "render",
-   "koad": 1798873900,
-   "start": 1798873901,
-   "slut": 1798873936,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-en-snabb.mp4",
    "vad": "förhandsvideo",
@@ -101,7 +93,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798875091,
-   "start": 1798875091
+   "start": 1798875091,
+   "slut": 1798875295,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
