@@ -1,14 +1,6 @@
 {
- "at": 1798878392,
+ "at": 1798878416,
  "jobb": [
-  {
-   "text": "satt.sh",
-   "vad": "render",
-   "koad": 1798876931,
-   "start": 1798877307,
-   "slut": 1798877605,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
    "koad": 1798878301,
-   "start": 1798878391
+   "start": 1798878391,
+   "slut": 1798878415,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-kuba.mp4",
