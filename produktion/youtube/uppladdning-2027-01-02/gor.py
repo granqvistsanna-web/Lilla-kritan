@@ -7,6 +7,10 @@ A = glob.glob(M + 'avsnitt/091-*')[0] + '/'; B = glob.glob(M + 'avsnitt/107-*')[
 def b(f, h): return re.search(r'^## ' + h + r'\s*\n+```\n(.*?)\n```', open(f).read(), re.S | re.M).group(1).strip()
 V = {'091-sv': (A + 'youtube.md', A + 'film/avsnitt-091.mp4', A + 'thumbnail/miniatyr-strimma.png', ['Lilla Kritan – alla avsnitt'], '2027-01-05', '12:00'),
      '107-en': (B + 'en/youtube.md', M + 'produktion/kritans-resa/nalle-flow/film/avsnitt-107-en.mp4', B + 'thumbnail/elevenlabs/miniatyr-strimma-en.png', ['All episodes', 'Cars, buses and boats'], '2027-02-05', '09:00')}
+# Omgång 2 samma dag, efter Sannas "Upload ABC T, X and Ä": nästa lediga dagar kl. 12 efter Ö (21/1), varannan dag.
+C = M + 'produktion/youtube/alfabet/'; PL = ['Lilla Kritan – alla avsnitt', 'Kritans ABC – lär dig alfabetet']
+for l, d in (('t', '2027-01-25'), ('x', '2027-01-27'), ('ae', '2027-01-29')):
+    n = f'abc-{l}-recept-3'; V[f'abc-{l}-sv'] = (f'{C}{n}/youtube.md', f'{C}{n}/{n}.mp4', f'{C}{n}/thumbnail/flow/miniatyr-strimma.png', PL, d, '12:00')
 for k, (y, f, m, pl, date, time) in V.items():
     t, x, tg = b(y, 'Titel'), b(y, 'Beskrivning'), b(y, 'Taggar')
     n = sum(len(q.strip()) + (2 if ' ' in q.strip() else 0) for q in tg.split(',')) + tg.count(',')
