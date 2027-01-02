@@ -1,5 +1,5 @@
 {
- "at": 1798878352,
+ "at": 1798878363,
  "jobb": [
   {
    "text": "satt.sh",
@@ -7,14 +7,6 @@
    "koad": 1798876931,
    "start": 1798877307,
    "slut": 1798877605,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-och-flygdinon",
-   "vad": "kort bit",
-   "koad": 1798877083,
-   "start": 1798877340,
-   "slut": 1798877393,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
    "vad": "förhandsvideo",
    "koad": 1798878246,
-   "start": 1798878352
+   "start": 1798878352,
+   "slut": 1798878363,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-3.mp4",
