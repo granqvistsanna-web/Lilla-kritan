@@ -1,5 +1,5 @@
 {
- "at": 1798877325,
+ "at": 1798877331,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798875308,
    "start": 1798875429,
    "slut": 1798876586,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/karta-kuba.mp4",
-   "vad": "render",
-   "koad": 1798875429,
-   "start": 1798875760,
-   "slut": 1798875782,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798876745,
-   "start": 1798877227
+   "start": 1798877227,
+   "slut": 1798877330,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg10.mp4",
