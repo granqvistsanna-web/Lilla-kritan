@@ -1,14 +1,6 @@
 {
- "at": 1798873858,
+ "at": 1798873882,
  "jobb": [
-  {
-   "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798872478,
-   "start": 1798872479,
-   "slut": 1798872509,
-   "kod": 0
-  },
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "förhandsvideo",
@@ -125,7 +117,9 @@
    "text": "koll.py",
    "vad": "render",
    "koad": 1798873842,
-   "start": 1798873842
+   "start": 1798873842,
+   "slut": 1798873882,
+   "kod": 0
   },
   {
    "text": "koll.py",
