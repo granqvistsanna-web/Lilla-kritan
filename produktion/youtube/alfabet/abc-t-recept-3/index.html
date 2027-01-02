@@ -819,7 +819,7 @@ const IRIS = [t, t + 1.1, t + 1.45, t + 1.95], UT = [t + 1.95, t + 2.35], DURATI
 // Städa-radions sömlösa slinga (64 s) under leken och den funkiga tagningen (disco-funkig.m4a) i discot och till slutet.
 // Två musiker ligger aldrig över varandra (Sanna 2026-11-30 "some music overlapping"): den ena har tonat ut när nästa börjar.
 // Ett enda spår från introt genom klossleken (Sannas val 2026-12-23: gissa-glad-plockig, 4:13, sömlös), sedan discot.
-LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.52, loop: true, langd: LEKSLUT, fade: 1.8 },
+LJUD.unshift({ t: 0, fil: 'assets/ljud/musik/gissa-ljudet/glad/gissa-glad-plockig.m4a', vol: 0.35, loop: true, langd: LEKSLUT, fade: 1.8 },
   { t: MUSIK_DISCO, fil: SANG.fil, vol: SANG.vol, langd: SANG.langd, fade: 0.6, fadeIn: 0.12 });   // instrumentalen, tonas mjukt i sitt tvära slut
 // Efter discomusiken ligger introts bädd kvar lågt under hej då och tonas ut med bilden, så slutet inte blir tyst (Sanna 2026-12-08, ABC D 4:09: "music can play on low on ending too and then fade out").
 { const m = LJUD.find(c => c.t === MUSIK_DISCO && c.fil.includes('/musik/')), t0 = m.t + m.langd - 0.6;
