@@ -1,14 +1,6 @@
 {
- "at": 1798872688,
+ "at": 1798872704,
  "jobb": [
-  {
-   "text": "koll.py",
-   "vad": "render",
-   "koad": 1798872336,
-   "start": 1798872336,
-   "slut": 1798872371,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798872686,
-   "start": 1798872686
+   "start": 1798872686,
+   "slut": 1798872704,
+   "kod": 0
   }
  ]
 }
