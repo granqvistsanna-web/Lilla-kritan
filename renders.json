@@ -1,14 +1,6 @@
 {
- "at": 1798872299,
+ "at": 1798872309,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/rendera-mada.sh",
-   "vad": "render",
-   "koad": 1798846786,
-   "start": 1798846786,
-   "slut": 1798846991,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-mada.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "koll.py",
    "vad": "render",
    "koad": 1798872284,
-   "start": 1798872284
+   "start": 1798872284,
+   "slut": 1798872309,
+   "kod": 0
   },
   {
    "text": "koll.py",
