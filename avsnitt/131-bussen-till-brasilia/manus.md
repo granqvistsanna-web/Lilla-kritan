@@ -4,6 +4,13 @@ Sjunde **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm, german huvudstad, brazil huvudstad, sydafrika huvudstad"*, och 2026-12-27: *"Skriv manusen för Washington, Brasilia och Kapstaden"*. Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 20.
 
+## LÄGE 2027-01-02: busken i vägen in
+
+- **0:12 *"remove bush looks like it floats in air"*:** busken vid gatan är borttagen (`vagen(Tukan)` i `stopp/src/brasilia.rs`). Den ritades framför mangoträdet men hade foten högre upp än trädet, så den svävade. Samma buske skymtade vid 0:26 i fönstrets vänsterkant och är borta där också.
+- Övriga buskar, palmer, träd och vassen är genomgångna: de står på marken med kontaktskugga och är orörda.
+
+Bara delen `vagen-in-brasilia` är omrenderad. Ljudet, replikerna och längden är som förut.
+
 ## LÄGE 2026-12-29, eftermiddagen: Sannas två noter
 
 - **4:38 *"better integrate sjön"*:** sjön i återblicken stod som ett urklipp på högkant framför husen. Nu ligger den på marken bredvid torget, målad av `lager/sjo-mark.py`, och vassen och gräset växer in över kanten (`sjon` och `stranden` i `stopp/src/slut_brasilia.rs`).
