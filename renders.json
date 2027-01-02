@@ -1,5 +1,5 @@
 {
- "at": 1798882160,
+ "at": 1798882215,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb-2.mp4",
@@ -120,6 +120,11 @@
    "start": 1798882138,
    "slut": 1798882160,
    "kod": 0
+  },
+  {
+   "text": "produktion/youtube/mix/stader-mix/spel.sh",
+   "vad": "render",
+   "koad": 1798882215
   }
  ]
 }
