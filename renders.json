@@ -1,14 +1,6 @@
 {
- "at": 1798875093,
+ "at": 1798875113,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798873476,
-   "start": 1798873552,
-   "slut": 1798873850,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-indien.mp4",
    "vad": "render",
    "koad": 1798875081,
-   "start": 1798875082
+   "start": 1798875082,
+   "slut": 1798875112,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
