@@ -1,14 +1,6 @@
 {
- "at": 1798899776,
+ "at": 1798899916,
  "jobb": [
-  {
-   "text": "produktion/youtube/alfabet/satt-ihop.sh",
-   "vad": "sätter ihop",
-   "koad": 1798893333,
-   "start": 1798893333,
-   "slut": 1798893385,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -109,7 +101,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798899194,
-   "start": 1798899194
+   "start": 1798899194,
+   "slut": 1798899916,
+   "kod": 0
   },
   {
    "text": "rendera-stockholm.sh",
