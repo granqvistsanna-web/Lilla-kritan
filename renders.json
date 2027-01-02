@@ -1,5 +1,5 @@
 {
- "at": 1798893334,
+ "at": 1798893335,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -124,7 +124,8 @@
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
-   "koad": 1798893333
+   "koad": 1798893333,
+   "start": 1798893333
   }
  ]
 }
