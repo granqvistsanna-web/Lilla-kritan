@@ -1,14 +1,6 @@
 {
- "at": 1798875431,
+ "at": 1798875463,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798874061,
-   "start": 1798874061,
-   "slut": 1798874094,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-en-snabb.mp4",
    "vad": "förhandsvideo",
@@ -101,7 +93,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798875159,
-   "start": 1798875280
+   "start": 1798875280,
+   "slut": 1798875462,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
