@@ -1,14 +1,6 @@
 {
- "at": 1798872564,
+ "at": 1798872581,
  "jobb": [
-  {
-   "text": "tabort.py",
-   "vad": "render",
-   "koad": 1798872083,
-   "start": 1798872083,
-   "slut": 1798872187,
-   "kod": 0
-  },
   {
    "text": "tabort.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/126-bussen-till-kopenhamn/film/avsnitt-126-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798872562,
-   "start": 1798872563
+   "start": 1798872563,
+   "slut": 1798872580,
+   "kod": 0
   }
  ]
 }
