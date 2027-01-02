@@ -1,5 +1,5 @@
 {
- "at": 1798898670,
+ "at": 1798898672,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-mix/spel.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
-   "koad": 1798898669
+   "koad": 1798898669,
+   "start": 1798898670
   }
  ]
 }
