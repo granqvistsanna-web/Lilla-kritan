@@ -1,5 +1,5 @@
 {
- "at": 1798880351,
+ "at": 1798880548,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798879330,
    "start": 1798879390,
    "slut": 1798879642,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/r/film/abc-vaska-r-rost-snabb.mp4",
-   "vad": "render",
-   "koad": 1798879367,
-   "start": 1798879412,
-   "slut": 1798879414,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/v/film/abc-vaska-v-rost-snabb-2.mp4",
    "vad": "render",
    "koad": 1798880350,
-   "start": 1798880350
+   "start": 1798880350,
+   "slut": 1798880547,
+   "kod": 0
   }
  ]
 }
