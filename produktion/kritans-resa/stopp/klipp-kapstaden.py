@@ -81,14 +81,19 @@ def saker():
     for n, c, b, visas in (('protea', 'PROTEA', 1899, 900), ('strand', 'STRANDEN', 2618, 1160)):
         im = oppna(f'{n}-fika'); assert im.width == b, (n, im.size); wh[f'{c}_WH'] = im.size; h = round(im.height * visas / b); spara(im, h, f'kapstaden-{n}-fika.png')
         if n == 'protea': spara(oppna('protea-krans'), h, 'kapstaden-protea-krans.png'); lager('protea-fika-liten', im, 330, 'PROTEA_LITEN')
-        else:          # återblickens strand går mjukt över i sanden runt omkring
-            a = np.asarray(im).astype(float); y = np.arange(im.height)[:, None]; sand = (a[..., 0] > 235) & (y > 700); a[..., 3] *= np.where(sand, np.clip((1190 - y) / 230, 0, 1), 1); lager('strand-fika-liten', Image.fromarray(a.clip(0, 255).astype(np.uint8)), 400, 'STRANDEN_LITEN')
+        else: klippor(im)
         k = uddar(im) if n == 'protea' else kontur(im, n); k['detaljer'] = DETALJER[n]; (F / f'form-kapstaden-{n}-kontur.json').write_text(json.dumps(k))
     for n, (x, y, s) in PINGVIN.items():
         im = oppna(f'pingvin-{n}'); q = s * PSKALA; im = im.resize((round(im.width * q), round(im.height * q)), Image.LANCZOS); l = 14; ut = Image.new('RGBA', (im.width + 2 * l, im.height + 2 * l)); ut.paste(im, (l, l)); m = np.asarray(ut)[..., 3] > 110
         kant = np.clip(10.5 - nd.distance_transform_edt(~m), 0, 1); vit = Image.fromarray(np.dstack([np.full((*m.shape, 3), 253.), kant * 255]).astype(np.uint8)); spara(ut, None, f'kapstaden-pingvin-{n}.png'); spara(vit, None, f'kapstaden-pingvin-kant-{n}.png')
         wh[f'PING_{n.upper()}'] = [round(v, 1) for v in (x - l / PSKALA, y - l / PSKALA, ut.width / PSKALA, ut.height / PSKALA)]
     return wh
+def klippor(im):
+    """strandens två klippgrupper var för sig: i återblicken står de på sanden i viken mellan husraderna (Sanna 2/1: "improve the integrated strand here")"""
+    a = np.asarray(im).astype(float); gra = nd.binary_opening((np.ptp(a[..., :3], axis=2) < 16) & (a[..., 1] < 205) & (a[..., 3] > 128), iterations=3)
+    for n, c, r in (('v', 'KLIPPOR_V', np.s_[:, :1000]), ('h', 'KLIPPOR_H', np.s_[:, 1800:])):
+        lab, _ = nd.label(gra[r]); m = nd.binary_fill_holes(nd.binary_closing(lab == 1 + np.argmax(np.bincount(lab.ravel())[1:]), iterations=6)); m = nd.binary_erosion(m, iterations=3)
+        bit = a[r].copy(); bit[..., 3] = 255 * np.clip((nd.gaussian_filter(m.astype(float), 2) - .5) * 1.6 + .5, 0, 1); ut = Image.fromarray(bit.clip(0, 255).astype(np.uint8)); lager(f'strand-klippor-{n}', ut.crop(ut.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox()), 380, c)
 def uddar(im):
     """en kontur med spetsarna kvar, som lovkontur i klipp-washington.py: mjukt mellan hörnen, hörnen orörda. Börjar nere vid stjälken"""
     import cv2

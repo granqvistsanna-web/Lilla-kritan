@@ -4,7 +4,7 @@
 51-klippgravlingen  [warm] Klippgrävlingen.
 52-taffelberget  [warm] Taffelberget.
 53-kakan  [warm] Kakan.
-54-blomman  [warm] Blomman.
+54-protean  [warm] Protean.
 55-och-stranden  [warm] Och stranden.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid Taffelberget!
 57-tack-bussen  [warm] Tack, bussen!

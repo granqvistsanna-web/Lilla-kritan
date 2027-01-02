@@ -149,7 +149,7 @@ impl SlutStockholm {
         let kiosk = |i: usize, rod: bool| -> Svgr<'a> { let (sx, sy, m) = self.plats(k, self.x[i] - MAT_DX - if rod { 0.02 } else { 0. }, Z); if !(-500. ..2420.).contains(&sx) { return Svgr::empty(); } kiosken(&format!("sth-kiosk{i}"), vinka(t, ORD[i] - 0.5), sx, sy, KIOSK_M * m, rod, true, false, ctx) };
         fframes::svgr!(<g>{runt(LYKTA, 0, -0.42, 0.42)}{self.koltrasten(t, k, self.x[0], ctx)}{runt(LYKTA, 1, 0.16, 0.42)}{self.bavern(t, k, self.x[2], ctx)}
             {kiosk(4, false)}{self.sak_ord(4, t, k, BULLFAT, 0.054, 0., KIOSK_M * DISK, "none", ctx)}
-            {kiosk(5, true)}{self.sak_ord(5, t, k, DALAHAST_LITEN, 0.094, 0., KIOSK_M * DISK, "none", ctx)}{runt(LYKTA, 6, 0.32, 0.42)}{self.sak_ord(6, t, k, TAG_LITEN, 0.16, 0.42, 0., "none", ctx)}</g>)
+            {kiosk(5, true)}{self.sak_ord(5, t, k, DALAHAST_LITEN, 0.094, 0., KIOSK_M * DISK, "none", ctx)}{runt(LYKTA, 6, 0.32, 0.42)}{self.sak_ord(6, t, k, TAG_LITEN, 0.23, 0.42, 0., "none", ctx)}</g>)
     }
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let xb = buss_x(SLUT); let s = |b: Bild, dx: f64, h: f64| self.sak(t, k, b, xb + dx, Z - 0.05, h, ctx);

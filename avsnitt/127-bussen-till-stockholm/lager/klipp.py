@@ -73,6 +73,23 @@ def gren():
     lager('11-gren-b.jpeg', 17, ['gren', 'lov'], hal=60, kontur=5); lager('11-gren.jpeg', 10, ['gren', 'lov-b'], hal=60, kontur=3); (H / 'lov-b.png').unlink(); Image.open(H / 'gren.png').save(H / 'gnaggren.png', optimize=True)
 @ark
 def taget(): lager('15-taget-stort.jpeg', 17, ['tag'], kontur=4)          # tunnelbanetåget i fikapausen och återblicken: större och mer detaljerat (Sanna 28/12), originalet 12-taget.jpeg är det gamla
+TB = dict(botten=611, klipp=(80, 1120), tag=(1.05, 600.))          # tunnelbanan, i arkets px: perrongens bakkant, mitten av valvets ben (tåget klipps där) och tågets skala och mitt
+@ark
+def tunnelbana():
+    """tunnelbanestationen i fikapausen och återblicken (Sanna 2/1: "make it look more like tunnelbana"): stationen utan tåg, tåget med två vagnar för sig, och det som står framför tåget (valvets ben och perrongen). tunnelbana.png är allt ihop, det som kritan ritar"""
+    lager('16-tunnelbana-station.jpeg', 17, ['tb-station'], kontur=3); lager('17-tunnelbana-tag.jpeg', 17, ['tb-tag'], kontur=3, hal=60)
+    J = np.asarray(Image.open(O / '16-tunnelbana-station.jpeg').convert('RGB')).astype(int); st = Image.open(H / 'tb-station.png'); tag = Image.open(H / 'tb-tag.png')
+    d = np.linalg.norm(J - np.median(J[:8].reshape(-1, 3), 0), axis=2) > 40; ys, xs = np.nonzero(nd.binary_opening(d, iterations=3)); x0, y0 = (xs.min() + xs.max() - st.width) / 2, (ys.min() + ys.max() - st.height) / 2
+    # tåget utan underrede: det som är under dörrarna göms av perrongen
+    k, mx = TB['tag']; tag = tag.resize((round(tag.width * k), round(tag.height * k)), Image.LANCZOS); golv = round(tag.height * .803); tag = tag.crop((0, 0, tag.width, golv + 14)); tag.save(H / 'tb-tag.png', optimize=True)
+    # valvets insida vid tåget, mätt i förlagan där tåget fyller valvet
+    y = np.array([380, 430, 445, 460, 475, 490, 505, 520, 535, 550, 595, 612]); v = np.array([166, 143, 137, 132, 128, 124, 120, 117, 115, 113, 109, 109]); h = np.array([1034, 1056, 1062, 1067, 1071, 1075, 1079, 1082, 1084, 1087, 1090, 1090])
+    a = np.asarray(st).astype(float); Y, X = np.mgrid[:a.shape[0], :a.shape[1]]; Y = Y + y0; X = X + x0; V, HO = np.interp(Y, y, v), np.interp(Y, y, h)
+    m = np.clip(V - X + .5, 0, 1) + np.clip(X - HO + .5, 0, 1) + np.clip(Y - TB['botten'] + .5, 0, 1); fram = a.copy(); fram[..., 3] *= np.clip(m, 0, 1); skar = round(380 - y0); Image.fromarray(fram[skar:].clip(0, 255).astype('uint8')).save(H / 'tb-fram.png', optimize=True)
+    hel = st.copy(); lag = Image.new('RGBA', st.size); tx, ty = round(mx - tag.width / 2 - x0), round(TB['botten'] - golv - y0); lag.paste(tag, (tx, ty)); q = np.asarray(lag).copy(); q[:, :round(TB['klipp'][0] - x0), 3] = 0; q[:, round(TB['klipp'][1] - x0):, 3] = 0
+    hel.alpha_composite(Image.fromarray(q)); hel.alpha_composite(Image.open(H / 'tb-fram.png'), (0, skar)); hel.save(H / 'tunnelbana.png', optimize=True)
+    import json; M = json.loads((H / 'matt.json').read_text()); w, ho = st.size; M['TB_TAG_RUTA'] = [round(v, 5) for v in (tx / w, ty / ho, tag.width / w, tag.height / ho)]; M['TB_FRAM_Y'] = round(skar / ho, 5); M['TB_KLIPP'] = [round((v - x0) / w, 5) for v in TB['klipp']]
+    (H / 'matt.json').write_text(json.dumps(M)); print('tunnelbana', st.size, 'tåget', tag.size, {n: M[n] for n in M if n[:2] == 'TB'})
 @ark
 def gamlastan(): lager('13-gamlastan.jpeg', 13, ['gamlastan'], kontur=5); rosa('gamlastan')          # andra husraden, med kyrktornet: staden är sammanhängande på två djup (Sanna 28/12). Låg gräns: kyrkan är gräddvit
 @ark

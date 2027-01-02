@@ -4,6 +4,12 @@ Tredje **stadsresan** i **Kritans resa** ([`format/kritans-resa.md`](../../forma
 
 Sanna 2026-12-26: *"planera bussen till köpenhamn, tokyo, washington, stockohlm …"* och sedan *"Skriv manusen"* (Köpenhamn och Stockholm). Planen står i [`kritans-resa-plan.md`](../../format/kritans-resa-plan.md), resa 16.
 
+## LÄGE 2027-01-02
+
+**Sannas två anteckningar i städmixen (3:12 *"make it look more like tunnelbana"* och 3:29 *"tunnelbanan"*) rättade, ny förhandsvisning under Att granska:** fikapausens tredje sak är nu en hel tunnelbanestation: ett valv i berget, perrongen med den gula linjen och ett blått tåg med två vagnar, dörrar och en rad fönster. Kritan ritar samma bild: valvet, perrongen, taken, dörrarna, fönstren och två av lamporna. Stationen står stilla medan tåget rullar: det åker iväg åt höger på *"Tåget kör under marken."*, och ett tåg kommer in från vänster och stannar på *"Det heter tunnelbana!"*. Samma station står på kajen i återblicken. Replikerna, tiderna och längden är som förut. Kullen med tunneln är borttagen ur filmen (`tunnel` i `lager/rita.py` används inte längre).
+
+Bilderna är gjorda i Google Flow (`kritans-resa-stockholm-tunnelbana`, prompterna i `bildlista.md`), klippta av `tunnelbana` i `lager/klipp.py` och lagda i filmen av `stopp/klipp-stockholm.py`. Rörelsen är `tag` i `fika/src/stockholm.rs`.
+
 ## LÄGE 2026-12-29, natten
 
 **Förhandsvisning med Malins röst, 5.12, ligger under Att granska sedan natten till 29/12** (`film/avsnitt-127-forhandsvisning.mp4`, halv storlek). Sannas fyra krav är kontrollerade i bild: samma hus, björk och lyktor före, under och efter glidet in genom fönstret, bullen ligger på fat hos en person i en kiosk, staden går på två djup på kajen, och kanelbullen, dalahästen och tunnelbanan går att gissa på bara teckningen. Lyssna gärna på ordet "Bävern." (rad 51), det är kort. Ingen människa har lyssnat eller tittat än. Den här raden gäller före äldre lägen nedan.
@@ -318,10 +324,10 @@ Plasket är bäverns hej då. Vattnet stänker inte på rutan, det är 104:s sto
 | **ljusblå rullgardin**, kritan ritar en dalahäst med sadel, blomma, man och träns, gisspaus 3 s | 32 *Vad blir det nu?* | `krita-ritar`, `nalle-hmm-2` (−15,5) |
 | dalahästen fylls i | 33 *En dalahäst!* | `pling`, `pop`, `nalle-ah-2` (−10,0) |
 | dalahästen vaggar till på sina ben och ställer sig stilla | 34 *Den är röd, och gjord av trä.* | `nalle-wow-2` (−8,6) |
-| **lila rullgardin**, kritan ritar ett blått tunnelbanetåg från sidan, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
-| tåget fylls i | 36 *Ett tåg!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
-| en kulle med en tunnel kommer fram till höger, och **tåget rullar in i tunneln** tills det är borta | 37 *Tåget kör under marken.* när tåget är på väg in | `rull` (lågt) |
-| **ett likadant tåg rullar ut ur tunneln** åt andra hållet, med nosen först, och stannar på rälsen | 37b *Det heter tunnelbana!* när nosen är ute | `rull` (lågt) |
+| **lila rullgardin**, kritan ritar en tunnelbanestation med ett blått tåg, gisspaus 3 s | 35 *Och vad blir det nu?* | `krita-ritar`, `nalle-ooo-3` (−11,7) |
+| stationen och tåget fylls i | 36 *Ett tåg!* | `pling`, `pop`, `nalle-aaa-3` (−7,7) |
+| **tåget rullar iväg åt höger**, in i tunneln, medan stationen står stilla | 37 *Tåget kör under marken.* när tåget är på väg ut | `rull` (lågt) |
+| **ett tåg rullar in från vänster** och stannar vid perrongen | 37b *Det heter tunnelbana!* när tåget är halvvägs inne | `rull` (lågt) |
 | | 38 *Tack, kritan!* | `nalle-tack-1` (0,2) |
 | rullgardinen upp, bussen kör | 39 *Nu åker vi!* | `leksakstut-2` |
 
