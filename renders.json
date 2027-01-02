@@ -1,5 +1,5 @@
 {
- "at": 1798878650,
+ "at": 1798878667,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798877385,
    "start": 1798877671,
    "slut": 1798878230,
-   "kod": 0
-  },
-  {
-   "text": "satt.sh",
-   "vad": "render",
-   "koad": 1798877605,
-   "start": 1798877741,
-   "slut": 1798878071,
    "kod": 0
   },
   {
@@ -85,7 +77,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-3.mp4",
    "vad": "render",
    "koad": 1798878252,
-   "start": 1798878373
+   "start": 1798878373,
+   "slut": 1798878666,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
