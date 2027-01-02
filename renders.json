@@ -1,5 +1,5 @@
 {
- "at": 1798878431,
+ "at": 1798878433,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -130,12 +130,18 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
    "vad": "sätter ihop",
-   "koad": 1798878370
+   "koad": 1798878370,
+   "start": 1798878431
   },
   {
    "text": "foga.sh",
    "vad": "render",
    "koad": 1798878376
+  },
+  {
+   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-polen.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1798878431
   }
  ]
 }
