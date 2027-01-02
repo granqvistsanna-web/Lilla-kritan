@@ -1,14 +1,6 @@
 {
- "at": 1798872332,
+ "at": 1798872336,
  "jobb": [
-  {
-   "text": "okänt jobb",
-   "vad": "render",
-   "koad": 1798847420,
-   "start": 1798847420,
-   "slut": 1798847817,
-   "kod": 0
-  },
   {
    "text": "avsnitt/114-kaninens-dag/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -125,7 +117,9 @@
    "text": "koll.py",
    "vad": "render",
    "koad": 1798872309,
-   "start": 1798872309
+   "start": 1798872309,
+   "slut": 1798872336,
+   "kod": 0
   },
   {
    "text": "koll.py",
