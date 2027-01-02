@@ -1,14 +1,6 @@
 {
- "at": 1798876600,
+ "at": 1798876648,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/karta-indien.mp4",
-   "vad": "render",
-   "koad": 1798875081,
-   "start": 1798875082,
-   "slut": 1798875112,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-gommer-sig",
    "vad": "render",
    "koad": 1798875515,
-   "start": 1798876599
+   "start": 1798876599,
+   "slut": 1798876647,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
