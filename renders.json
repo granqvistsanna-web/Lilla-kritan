@@ -1,14 +1,6 @@
 {
- "at": 1798899339,
+ "at": 1798899776,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/stader-mix/stader-mix-utkast-1.mp4",
-   "vad": "render",
-   "koad": 1798882641,
-   "start": 1798882642,
-   "slut": 1798884403,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/alfabet/satt-ihop.sh",
    "vad": "sätter ihop",
@@ -131,7 +123,9 @@
    "text": "avsnitt/127-bussen-till-stockholm/film/avsnitt-127-forhandsvisning.mp4",
    "vad": "sätter ihop",
    "koad": 1798899336,
-   "start": 1798899336
+   "start": 1798899336,
+   "slut": 1798899775,
+   "kod": 0
   }
  ]
 }
