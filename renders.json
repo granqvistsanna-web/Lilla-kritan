@@ -1,14 +1,6 @@
 {
- "at": 1798875132,
+ "at": 1798875136,
  "jobb": [
-  {
-   "text": "koll.py",
-   "vad": "render",
-   "koad": 1798873842,
-   "start": 1798873842,
-   "slut": 1798873882,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta",
    "vad": "render",
    "koad": 1798875112,
-   "start": 1798875113
+   "start": 1798875113,
+   "slut": 1798875135,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
