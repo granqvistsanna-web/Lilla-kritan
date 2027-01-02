@@ -27405,9 +27405,9 @@
   "youtube": "https://youtube.com/shorts/tRFxecQZ48Y"
  },
  "lander-karta-prov": {
-  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-prov-1230-1024.mp4",
+  "video": "https://github.com/granqvistsanna-web/lk-verkstad/releases/download/forhandsvisningar-4/lander-karta-prov-0102-0923.mp4",
   "duration": 48.9,
-  "rendered": "2026-12-30 10:25 (Omrenderad 30/12: Australiens flagga sitter kvar på kartan, och flaggans första kritstreck syns från början)",
+  "rendered": "2027-01-02 09:24 (Omrenderad 30/12: Australiens flagga sitter kvar på kartan, och flaggans första kritstreck syns från början. Rättat 2/1: i Gissa flaggan syns färgen nu från kritans första drag (t.ex. 0:25 och 0:38), resten av filmen är som förut.)",
   "file": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
   "status": "granska",
   "name": "Kartan och Gissa flaggan: Indien"
