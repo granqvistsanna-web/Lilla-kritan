@@ -1,14 +1,6 @@
 {
- "at": 1798898746,
+ "at": 1798899191,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/stader-mix/spel.sh",
-   "vad": "render",
-   "koad": 1798882298,
-   "start": 1798882298,
-   "slut": 1798882326,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/scenmix.sh",
    "vad": "render",
@@ -117,7 +109,9 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798897973,
-   "start": 1798897973
+   "start": 1798897973,
+   "slut": 1798899190,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow",
