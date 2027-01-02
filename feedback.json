@@ -31507,9 +31507,10 @@
   "sec": 27,
   "tags": [],
   "note": "varför säger malin nu åker vi till kuba?",
-  "fixed": false,
+  "fixed": true,
   "at": 1798658381412,
-  "render": "2026-12-30 10:25 (Nytt 30/12. Kartan 0:00–0:21, Gissa flaggan 0:21–0:50. Kuba är inlagd på kartan. Den röda trekanten fattas)"
+  "render": "2026-12-30 10:25 (Nytt 30/12. Kartan 0:00–0:21, Gissa flaggan 0:21–0:50. Kuba är inlagd på kartan. Den röda trekanten fattas)",
+  "fixedAt": 1798894375269
  },
  "sf79vpkmg7myairw63": {
   "ep": "112",
@@ -31627,9 +31628,10 @@
   "sec": 201,
   "tags": [],
   "note": "something else",
-  "fixed": false,
+  "fixed": true,
   "at": 1798798047057,
-  "render": "2026-12-31 13:27 (Hela filmen för första gången: intro, vägen in, fyra stopp, fikapaus, återblick och hej då (5:07). Nytt att titta på: introt med den rosa sjön (0:00), kiosken med kakfatet (0:22), fikapausen där kakan tippar på fatet (2:42) och näbbdjuret simmar, dyker och kommer fram i hålet (3:22), återblicken och den stora rosa sjön framme (4:17). Melodin är mitt förslag, inte vald av dig. Halv upplösning. Ingen har lyssnat på ljudet än.)"
+  "render": "2026-12-31 13:27 (Hela filmen för första gången: intro, vägen in, fyra stopp, fikapaus, återblick och hej då (5:07). Nytt att titta på: introt med den rosa sjön (0:00), kiosken med kakfatet (0:22), fikapausen där kakan tippar på fatet (2:42) och näbbdjuret simmar, dyker och kommer fram i hålet (3:22), återblicken och den stora rosa sjön framme (4:17). Melodin är mitt förslag, inte vald av dig. Halv upplösning. Ingen har lyssnat på ljudet än.)",
+  "fixedAt": 1798894375269
  },
  "696groafinmyctyhfq": {
   "ep": "114",
