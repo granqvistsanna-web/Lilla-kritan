@@ -1,5 +1,5 @@
 {
- "at": 1798879208,
+ "at": 1798879209,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-3.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798878252,
    "start": 1798878373,
    "slut": 1798878666,
-   "kod": 0
-  },
-  {
-   "text": "foga.sh",
-   "vad": "render",
-   "koad": 1798878376,
-   "start": 1798878586,
-   "slut": 1798878635,
    "kod": 0
   },
   {
@@ -131,12 +123,19 @@
    "text": "produktion/youtube/alfabet/abc-vaska//film/.mp4",
    "vad": "förhandsvideo",
    "koad": 1798879192,
-   "start": 1798879207
+   "start": 1798879207,
+   "slut": 1798879207,
+   "kod": 1
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-kuba.mp4",
    "vad": "render",
    "koad": 1798879201
+  },
+  {
+   "text": "produktion/youtube/alfabet/abc-vaska/b/film/abc-vaska-b-rost-snabb-4.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1798879208
   }
  ]
 }
