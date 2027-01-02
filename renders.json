@@ -1,14 +1,6 @@
 {
- "at": 1798878335,
+ "at": 1798878348,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798876745,
-   "start": 1798877227,
-   "slut": 1798877330,
-   "kod": 0
-  },
   {
    "text": "satt.sh",
    "vad": "render",
@@ -125,12 +117,15 @@
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
    "vad": "render",
    "koad": 1798878230,
-   "start": 1798878260
+   "start": 1798878260,
+   "slut": 1798878348,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
-   "koad": 1798878242
+   "koad": 1798878242,
+   "start": 1798878348
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
