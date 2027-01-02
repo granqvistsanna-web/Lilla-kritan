@@ -1,5 +1,5 @@
 {
- "at": 1798877122,
+ "at": 1798877134,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -130,7 +130,8 @@
   {
    "text": "forhand.sh",
    "vad": "render",
-   "koad": 1798876696
+   "koad": 1798876696,
+   "start": 1798877133
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/karta-polen.mp4",
