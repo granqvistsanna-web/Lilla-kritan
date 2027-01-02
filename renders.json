@@ -1,5 +1,5 @@
 {
- "at": 1798878744,
+ "at": 1798878758,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/da2/dinon-och-flygdinon/dinon-och-flygdinon-grov.mp4",
    "vad": "förhandsvideo",
-   "koad": 1798878667
+   "koad": 1798878667,
+   "start": 1798878757
   },
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
