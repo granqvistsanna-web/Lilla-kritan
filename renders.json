@@ -1,5 +1,5 @@
 {
- "at": 1798878424,
+ "at": 1798878431,
  "jobb": [
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
@@ -7,14 +7,6 @@
    "koad": 1798877229,
    "start": 1798877576,
    "slut": 1798877693,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-",
-   "vad": "render",
-   "koad": 1798877241,
-   "start": 1798877617,
-   "slut": 1798877632,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-kuba.mp4",
    "vad": "förhandsvideo",
    "koad": 1798878363,
-   "start": 1798878423
+   "start": 1798878423,
+   "slut": 1798878431,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/satt-ihop-australien.sh",
