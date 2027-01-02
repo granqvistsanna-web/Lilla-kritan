@@ -1,5 +1,5 @@
 {
- "at": 1798878955,
+ "at": 1798878965,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
@@ -7,14 +7,6 @@
    "koad": 1798878242,
    "start": 1798878348,
    "slut": 1798878377,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/prov-australien.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798878246,
-   "start": 1798878352,
-   "slut": 1798878363,
    "kod": 0
   },
   {
@@ -69,7 +61,9 @@
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798878588,
-   "start": 1798878648
+   "start": 1798878648,
+   "slut": 1798878964,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/",
