@@ -1,14 +1,6 @@
 {
- "at": 1798874163,
+ "at": 1798874188,
  "jobb": [
-  {
-   "text": "avsnitt/110-bussen-till-floden/film/avsnitt-110-forhandsvisning.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798872686,
-   "start": 1798872686,
-   "slut": 1798872704,
-   "kod": 0
-  },
   {
    "text": "tabort.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
    "vad": "förhandsvideo",
    "koad": 1798874161,
-   "start": 1798874161
+   "start": 1798874161,
+   "slut": 1798874188,
+   "kod": 0
   }
  ]
 }
