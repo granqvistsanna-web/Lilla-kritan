@@ -1,14 +1,6 @@
 {
- "at": 1798872668,
+ "at": 1798872686,
  "jobb": [
-  {
-   "text": "koll.py",
-   "vad": "render",
-   "koad": 1798872330,
-   "start": 1798872330,
-   "slut": 1798872358,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/122-bussen-till-hagen/film/avsnitt-122-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798872666,
-   "start": 1798872666
+   "start": 1798872666,
+   "slut": 1798872686,
+   "kod": 0
   }
  ]
 }
