@@ -1,14 +1,6 @@
 {
- "at": 1798873572,
+ "at": 1798873695,
  "jobb": [
-  {
-   "text": "koll.py",
-   "vad": "render",
-   "koad": 1798872382,
-   "start": 1798872382,
-   "slut": 1798872421,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "tabort.py",
    "vad": "render",
    "koad": 1798873541,
-   "start": 1798873572
+   "start": 1798873572,
+   "slut": 1798873695,
+   "kod": 0
   },
   {
    "text": "tabort.py",
