@@ -1,5 +1,5 @@
 {
- "at": 1798878239,
+ "at": 1798878242,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798876283,
    "start": 1798876704,
    "slut": 1798877283,
-   "kod": 0
-  },
-  {
-   "text": "forhand.sh",
-   "vad": "render",
-   "koad": 1798876696,
-   "start": 1798877133,
-   "slut": 1798877196,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
    "vad": "render",
    "koad": 1798877631,
-   "start": 1798878112
+   "start": 1798878112,
+   "slut": 1798878242,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
