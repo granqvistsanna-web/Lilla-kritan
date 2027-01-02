@@ -1,14 +1,6 @@
 {
- "at": 1798872537,
+ "at": 1798872563,
  "jobb": [
-  {
-   "text": "tabort.py",
-   "vad": "render",
-   "koad": 1798872043,
-   "start": 1798872043,
-   "slut": 1798872133,
-   "kod": 0
-  },
   {
    "text": "tabort.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/124-bussen-till-paris/film/avsnitt-124-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798872535,
-   "start": 1798872535
+   "start": 1798872535,
+   "slut": 1798872562,
+   "kod": 0
   }
  ]
 }
