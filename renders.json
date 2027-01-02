@@ -1,5 +1,5 @@
 {
- "at": 1798878771,
+ "at": 1798878773,
  "jobb": [
   {
    "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
-   "koad": 1798878697
+   "koad": 1798878697,
+   "start": 1798878772
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
