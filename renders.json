@@ -1,5 +1,5 @@
 {
- "at": 1798875429,
+ "at": 1798875431,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
-   "koad": 1798875308
+   "koad": 1798875308,
+   "start": 1798875429
   },
   {
    "text": "produktion/da2/dinon-och-flygdinon",
@@ -141,6 +142,11 @@
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
    "koad": 1798875422
+  },
+  {
+   "text": "produktion/youtube/mix/lander-mix/karta/film/karta-kuba.mp4",
+   "vad": "render",
+   "koad": 1798875429
   }
  ]
 }
