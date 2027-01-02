@@ -1,5 +1,5 @@
 {
- "at": 1798877307,
+ "at": 1798877325,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -152,6 +152,11 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-",
    "vad": "render",
    "koad": 1798877241
+  },
+  {
+   "text": "produktion/youtube/mix/stader-mix/kallor/spelen-forhandsvisning.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1798877324
   }
  ]
 }
