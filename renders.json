@@ -1,5 +1,5 @@
 {
- "at": 1798878301,
+ "at": 1798878335,
  "jobb": [
   {
    "text": "produktion/kritans-resa/nalle-flow",
@@ -7,14 +7,6 @@
    "koad": 1798876745,
    "start": 1798877227,
    "slut": 1798877330,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig/dinon-gommer-sig-omg10.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798876921,
-   "start": 1798877285,
-   "slut": 1798877303,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "foga.sh",
    "vad": "render",
    "koad": 1798877752,
-   "start": 1798878251
+   "start": 1798878251,
+   "slut": 1798878334,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/rendera-australien.sh",
