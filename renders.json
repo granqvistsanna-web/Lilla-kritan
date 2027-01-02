@@ -1,5 +1,5 @@
 {
- "at": 1798878378,
+ "at": 1798878392,
  "jobb": [
   {
    "text": "satt.sh",
@@ -130,7 +130,8 @@
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
    "vad": "render",
-   "koad": 1798878301
+   "koad": 1798878301,
+   "start": 1798878391
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-kuba.mp4",
