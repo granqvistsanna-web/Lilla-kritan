@@ -1,14 +1,6 @@
 {
- "at": 1798874030,
+ "at": 1798874061,
  "jobb": [
-  {
-   "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798872629,
-   "start": 1798872629,
-   "slut": 1798872646,
-   "kod": 0
-  },
   {
    "text": "avsnitt/136-bussen-till-oslo/film/avsnitt-136-forhandsvisning.mp4",
    "vad": "förhandsvideo",
@@ -125,7 +117,9 @@
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-108-en-snabb.mp4",
    "vad": "förhandsvideo",
    "koad": 1798874028,
-   "start": 1798874028
+   "start": 1798874028,
+   "slut": 1798874061,
+   "kod": 0
   }
  ]
 }
