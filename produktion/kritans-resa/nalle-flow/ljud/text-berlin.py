@@ -17,13 +17,13 @@ def rader():
     def stopp(n,vem,namn,handl,sann,hej,tut,dit): T=tid(n); return [(T['vem'],vem),(T['pop']+.7,namn),(T['handl']+.6,handl),(T['k2']+dit,sann),(T['hejda'],hej),(T['tut']+.7,tut)]
     D['sparven']=stopp('sparven','5','6','7','8','10','11',.6); D['sparvagnen']=stopp('sparvagnen',*map(str,range(12,18)),.6); D['vildsvinet']=stopp('vildsvinet',*map(str,range(18,24)),1.1)
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-berlin-tider.txt'))}
-    D['fika-berlin']=[(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['dricker'],'27'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]
+    D['fika-berlin']=[(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]
     B={a:float(b) for a,b in (r.split() for r in open('plattor/kamera-berlin-bjorn.txt'))}
     D['stenbjornen']=stopp('stenbjornen','40','41','42','43','46','47',.8)+[(B['m_sten'],'44'),(B['m_djur'],'45')]
     Z=json.load(open('plattor/slut-berlin.json')); D['slut-berlin']=[(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(Z['ord'])]+[(Z[a],n) for a,n in (('framme','56'),('hast','56b'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]
     return {k:sorted(v) for k,v in D.items()}
 RAD=rader(); alla=[n for v in RAD.values() for _,n in v]
-assert sorted(alla)==sorted(TEXT) and len(alla)==62,(set(TEXT)^set(alla),len(alla))
+assert sorted(alla+['27'])==sorted(TEXT) and len(alla)==61,(set(TEXT)^set(alla),len(alla))
 for k,v in RAD.items(): assert all(a+L[n]<=b+.02 for (a,n),(b,_) in zip(v,v[1:])),(k,[(round(a,2),n,round(a+L[n],2),round(b,2)) for (a,n),(b,_) in zip(v,v[1:]) if a+L[n]>b+.02])
 if __name__=='__main__':
     T=pathlib.Path(tempfile.mkdtemp()); ty=ImageFont.truetype(str(R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media/fredoka-600.ttf') if (R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media/fredoka-600.ttf').exists() else str(R/'avsnitt/113-borsta-tanderna-i-tva-minuter/fframes/media-matt/fredoka-600.ttf'),27)
