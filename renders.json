@@ -1,5 +1,5 @@
 {
- "at": 1798876750,
+ "at": 1798876894,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-prov.py",
@@ -7,14 +7,6 @@
    "koad": 1798875159,
    "start": 1798875280,
    "slut": 1798875462,
-   "kod": 0
-  },
-  {
-   "text": "produktion/da2/dinon-gommer-sig",
-   "vad": "kort bit",
-   "koad": 1798875171,
-   "start": 1798875307,
-   "slut": 1798875356,
    "kod": 0
   },
   {
@@ -131,7 +123,9 @@
    "text": "r-c.sh",
    "vad": "render",
    "koad": 1798876326,
-   "start": 1798876749
+   "start": 1798876749,
+   "slut": 1798876893,
+   "kod": 0
   },
   {
    "text": "r-b.sh",
