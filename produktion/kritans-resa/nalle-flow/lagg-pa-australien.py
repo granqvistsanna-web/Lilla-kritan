@@ -24,8 +24,8 @@ def vagen_in():
     np.savetxt('plattor/lage-vagen-in-australien.txt',[l[min(round(u(j/30)*30),len(l)-1)] for j in range(round((11+v)*30))],fmt='%.4f'); return {**d,'film':'lager/vagen-in-australien'}
 def fikan():
     F={a:float(b) for a,b in (r.split() for r in open('plattor/fika-australien-tider.txt'))}; T=tid('nabbdjuret'); l0,l1,l2=F['liv_0'],F['liv_1'],F['liv_2']
-    # kakan tippar: häpen och sedan glad. Blomman: ler. Näbbdjuret dyker: häpen, och ler när det ligger i hålet
-    return L.fikan(F,'fika-australien',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+1.2,'hapen'),(l0+2.4,'glad'),(l0+4.2,'av'),(l1+.3,'glad'),(l1+2.4,'av'),(l2+1.4,'hapen'),(l2+2.9,'glad'),(l2+5.,'av')])
+    # kakan tippar: häpen och sedan glad. Blomman: ler. Bumerangen flyger: häpen, och ler när den är tillbaka
+    return L.fikan(F,'fika-australien',round((T['slut']-vand(T))*24),ut=2.3,tidigt=True,bryn=[(F['brum']-.1,'glad'),(F['brum']+1.5,'av'),(l0+1.2,'hapen'),(l0+2.4,'glad'),(l0+4.2,'av'),(l1+.3,'glad'),(l1+2.4,'av'),(l2+1.1,'hapen'),(l2+3.5,'glad'),(l2+4.9,'av')])
 def slutet():
     T=json.load(open('plattor/slut-australien.json')); o,a,h,c=T['ord'],T['nara'],T['hel'],T['nalle']
     return dict(film='lager/slut-australien',ute=1e9,iris=c,

@@ -29,11 +29,11 @@ malin=lambda d:VAGEN
 # fikapausen: plattor/fika-australien-tider.txt (fika/src/australien.rs)
 F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-australien-tider.txt'))}; l0,l2=F['liv_0'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
 STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),
-  malin=rader([(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['dricker'],'27'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]),
+  malin=rader([(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]),
   eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
        (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(l0+1.15+.55,'landa-mjuk/landa-mjuk-1',-13),(l0+1.15+1.05,'landa-mjuk/landa-mjuk-1',-17),(F['fakta_0']+L['31']+.15,'nalle-fniss/nalle-fniss-4',-2.7),          # kakan tippar över och tillbaka (GULT i fika/src/australien.rs)
        (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
-       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+.1,'plask/plask-2',-14),(l2+1.55,'plask/plask-1',-14),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]          # näbbdjuret kommer upp och dyker (DYKER)
+       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+1.,'swoosh/swoosh-1',-17),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]          # bumerangen lyfter (LYFTER)
       +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
 # slutet: plattor/slut-australien.json (../stopp/src/slut_australien.rs)
 Z=json.load(open('plattor/slut-australien.json')); O=Z['ord']
@@ -41,4 +41,4 @@ STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['st
   malin=rader([(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(O)]+[(Z[a],n) for a,n in (('framme','56'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]),
   eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
         (Z['nick']+.15,'mus-pip/mus-pip-6',-17),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])
-alla=[f for _,f in VAGEN]+[f for s in STOPP.values() for _,f in s['malin']]; assert sorted(alla)==sorted(REP.values()) and len(alla)==61,(set(alla)^set(REP.values()),len(alla))
+alla=[f for _,f in VAGEN]+[f for s in STOPP.values() for _,f in s['malin']]; assert sorted(alla+[REP['27']])==sorted(REP.values()) and len(alla)==60,(set(alla)^set(REP.values()),len(alla))

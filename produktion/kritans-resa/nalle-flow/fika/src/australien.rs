@@ -1,8 +1,8 @@
-//! Australiens saker (138, PLATS=australien): kokoskakan som tippar på fatet så att det faller lite kokos, den gula blomman som vajar, och hålet vid vattnet där det lilla näbbdjuret simmar fram, dyker och lägger sig med nosen utåt.
+//! Australiens saker (138, PLATS=australien): kokoskakan som tippar på fatet så att det faller lite kokos, den gula blomman som vajar, och bumerangen som flyger iväg i en oval och kommer tillbaka.
 //! Repliker: avsnitt/138-bussen-till-australien/rost-3-fika.txt. Längderna: ../../stopp/src/australien_rader.rs. Bilderna: ../../stopp/klipp-australien.py.
 use crate::{bump, mjuk, Liv, Sak};
 use fframes::{FFramesContext, Svgr};
-use kresa_stopp::{australien::{vila, Djur, NABBDJURET}, australien_matt::*, australien_rader::*, kopenhamn::ringar, Stopp, StoppFilm};
+use kresa_stopp::{australien_matt::*, australien_rader::*};
 use std::f64::consts::TAU;
 
 /// 24 paus, 25 vill du fika, 39 nu åker vi
@@ -12,8 +12,8 @@ pub const SAKER: [Sak; 3] = [
         botten: "#7A5A8C", platta: "#9479A5", plr: [585., 420.], linje: "hsl(18 55% 15%)", rit: 5.8, vanta: [430., -300.], liv: Liv::Kaka, fraga: R29, namn: R30, fakta: R31 },
     Sak { bild: "australien-blomma-fika.png", kontur: include_str!("../data/form-australien-blomma-kontur.json"), wh: BLOMMA_WH, s: 760. / BLOMMA_WH[0], mitt: [1232., 500.],
         botten: "#3F8F8C", platta: "#62A8A4", plr: [560., 425.], linje: "hsl(105 40% 14%)", rit: 8.0, vanta: [420., -300.], liv: Liv::Blomma, fraga: R32, namn: R33, fakta: R34 },
-    Sak { bild: "australien-hal-fika.png", kontur: include_str!("../data/form-australien-hal-kontur.json"), wh: HAL_WH, s: 1081. / HAL_WH[0], mitt: [1232., 512.],
-        botten: "#B9563C", platta: "#D07A5E", plr: [610., 425.], linje: "hsl(20 55% 15%)", rit: 6.0, vanta: [420., -320.], liv: Liv::Hal, fraga: R35, namn: R36, fakta: R37 },
+    Sak { bild: "australien-bumerang-fika.png", kontur: include_str!("../data/form-australien-bumerang-kontur.json"), wh: BUMERANG_WH, s: 800. / BUMERANG_WH[0], mitt: [1265., 555.],
+        botten: "#3E6FA3", platta: "#6A93BF", plr: [590., 400.], linje: "hsl(24 60% 14%)", rit: 7.08, vanta: [420., -320.], liv: Liv::Bumerang, fraga: R35, namn: R36, fakta: R37 },
 ];
 /// en punkt i sakens ruta, i bildens px
 fn px(k: &Sak, x: f64, y: f64) -> [f64; 2] { [k.mitt[0] + k.s * (x - k.wh[0] / 2.), k.mitt[1] + k.s * (y - k.wh[1] / 2.)] }
@@ -37,27 +37,13 @@ pub fn kakan<'a>(t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
 /// blomman vajar mjukt från skaftets fot (main.rs: skevningen)
 pub fn vajar(u: f64) -> f64 { 1.5 * mjuk(u / 0.5) * (TAU * u / 2.8).sin() }
 
-/// näbbdjuret: börjar dyka och är nere (s efter att det fått liv), och Malin säger 37 när det ligger i hålet
-const DYKER: f64 = 1.45; const NERE: f64 = 1.95;
-pub const FRAMME: f64 = 2.75;
-/// det lilla näbbdjuret i återblickens storlek
-pub fn nabbdjuret() -> StoppFilm { StoppFilm::new(Stopp { djur: "nabbdjurliten", ..NABBDJURET }, None) }
-/// storleken (riggens px → bildens), vattenlinjen på kroppen (riggens px), och varifrån och vart det simmar (fotens x i sakens ruta)
-const NS: f64 = 0.40; const VATTENLINJE: f64 = 568.; const SIM: [f64; 2] = [1320., 930.];
-/// näbbdjuret kommer upp ur vattnet, simmar bort mot hålet och dyker. Sedan kommer det fram ur mörkret i hålet med nosen utåt, och blundar när Malin har sagt att det bor här
-pub fn i_halet<'a>(f: Option<&StoppFilm>, t: f64, liv: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let (u, k) = (t - liv, &SAKER[2]); let Some(f) = f else { return Svgr::empty() }; if u < 0. { return Svgr::empty(); }
-    let [hx, hy, hr, vatten] = HAL; let fot = NABBDJUR_FOT; let mut p = vila(Djur::Nabbdjur, t); p.kring = fot;
-    let docka = |x: f64, y: f64, s: f64, bl: f64, p: &kresa_stopp::paris::Pose, id: &str| fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({s:.4}) translate({} {})", -fot[0], -fot[1])}>{f.au_fri(bl, [-1., 12.], p, id, 0..7, 0., ctx)}</g>);
-    if u < NERE {
-        let upp = mjuk(u / 0.45) - mjuk((u - DYKER) / (NERE - DYKER)); let fram = mjuk((u - 0.3) / (DYKER - 0.2)); let [x, vy] = px(k, SIM[0] + (SIM[1] - SIM[0]) * fram, vatten + 5.);
-        p.v.push(("svans", 7. * (TAU * 1.2 * u).sin())); p.hel = -14. * mjuk((u - DYKER) / 0.4);          // nosen först ner i vattnet
-        let y = vy + (fot[1] - VATTENLINJE) * NS + 112. * (1. - upp);
-        return fframes::svgr!(<g><clipPath id="au-vattenyta"><rect x="600" y="30" width="1284" height={vy - 30.} /></clipPath><g clip-path="url(#au-vattenyta)">{docka(x, y, NS, 1. - bump(u, 0.8, 0.22), &p, "sim")}</g>{ringar(t, x - 50., vy + 5., 60. + 90. * upp, 0.85 * upp.min(1.))}</g>);
-    }
-    let w = u - NERE - 0.15; if w < 0. { return Svgr::empty(); } let v = mjuk(w / 0.65); let ([cx, cy], r) = (px(k, hx, hy), hr * k.s);
-    p.v.push(("huvud", 3.5 * bump(u, FRAMME + 0.15, 0.8)));
-    let bl = (1. - bump(u, FRAMME - 0.2, 0.22)) * (1. - mjuk((u - FRAMME - R37 - 0.3) / 0.5));
-    let x = cx - r + 24. + (fot[0] - NABBDJUR_NABB[0]) * NS + 58. * (1. - v); let y = cy + 30. + (fot[1] - NABBDJUR_NABB[1]) * NS + 12. * (1. - v);
-    fframes::svgr!(<g><clipPath id="au-halet"><circle cx={cx} cy={cy} r={r - 3.} /></clipPath><g clip-path="url(#au-halet)"><g opacity={mjuk(w / 0.3)}>{docka(x, y, NS * (0.82 + 0.18 * v), bl, &p, "hal")}</g><circle cx={cx} cy={cy} r={r} fill="#3B231A" opacity={0.6 * (1. - v)} /></g></g>)
+/// bumerangen lyfter (s efter att den fått liv, när gulkritan är borta) och flyger så här länge. Malin säger 37 en halv sekund in i flykten, och den är tillbaka när hon har sagt klart
+pub const LYFTER: f64 = 1.0; const FLYKT: f64 = 2.8;
+pub const FLYGER: f64 = LYFTER + 0.5;
+/// en vid, lugn oval: åt höger, upp, längs överkanten och tillbaka från vänster, två varv kring sin egen mitt och mindre längst bort. Den landar där den lyfte och sätter sig mjukt.
+/// (flytt i bildens px, skala, vridning). Måtten håller den minst 40 px från nallen och fönsterkarmen hela vägen
+pub fn flyger(u: f64) -> ([f64; 2], f64, f64) {
+    let u = u - LYFTER; let f = mjuk(u / FLYKT); let (v, bort) = (TAU * f, 0.5 - 0.5 * (TAU * f).cos());
+    let lyft = 16. * (mjuk(u / 0.35) - mjuk((u - FLYKT + 0.35) / 0.35)); let satt = bump(u, FLYKT, 0.4);
+    ([270. * v.sin() + 30. * bort, -290. * bort - lyft + 7. * satt], 1. - 0.45 * bort.powf(0.6), -720. * f + 1.5 * satt)
 }

@@ -10,7 +10,7 @@
 33-en-gul-blomma  [happy] En gul blomma!
 34-sma-mjuka-bollar  [warm] Den är full av små, mjuka bollar.
 35-och-vad-blir-det-nu  [curious] Och vad blir det nu?
-36-ett-hal-vid-vattnet  [happy] Ett hål vid vattnet!
-37-har-bor-nabbdjuret  [warm] Här bor näbbdjuret.
+36-en-bumerang  [happy] En bumerang!
+37-kastar-man-den  [warm] Kastar man den, kommer den tillbaka.
 38-tack-kritan  [happy] Tack, kritan!
 39-nu-aker-vi  [cheerful] Nu åker vi!

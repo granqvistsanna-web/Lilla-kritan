@@ -8,10 +8,10 @@ use kresa_utsidan::{Lage as Bussen, VagenIn, K0, K1, SAVANNEN};
 use kritan::bild::kritiris;
 use std::f64::consts::{PI, TAU};
 
-/// koalan, den rosa sjön, näbbdjuret, kängurun, kakan, blomman, hålet: 2,15 s emellan
+/// koalan, den rosa sjön, näbbdjuret, kängurun, kakan, blomman, bumerangen: 2,15 s emellan
 const ORD: [f64; 7] = [3.5, 5.65, 7.8, 9.95, 12.1, 14.25, 16.4];
 const FART: f64 = 0.31;
-/// bussen stannar strax efter hålet, med den rosa sjön bakom
+/// bussen stannar strax efter bumerangen, med den rosa sjön bakom
 const T_BROMS: f64 = ORD[6] + 2.2;
 const T_STOPP: f64 = T_BROMS + 2.5;
 const T_FRAMME: f64 = T_STOPP + 0.1;
@@ -21,8 +21,9 @@ const K_NARA: f64 = T_TUT + 1.6;
 const T_FIN: f64 = K_NARA + 0.5;
 const T_BRUM: f64 = T_FIN + R58 + 0.1;
 const T_DA: f64 = T_BRUM + 1.9;
-const K_HEL: f64 = T_DA + R59 + 0.6;
-const T_PLATS: f64 = K_HEL + 0.7;
+/// 0,01 s före bildrutan (33,39 s): mitt på rutan (33,400 s) fick nallens tabell närbildens storlek i en ruta
+const K_HEL: f64 = T_DA + R59 + 0.59;
+const T_PLATS: f64 = K_HEL + 0.71;
 const T_NICK: f64 = T_PLATS + R60 + 0.15;
 const K_NALLE: f64 = T_NICK + 1.7;
 const T_HEJDA: f64 = K_NALLE + 0.5;
@@ -31,8 +32,9 @@ const SLUT: f64 = T_IRIS + 0.95 + 0.6;
 
 // ---- platserna (m), som slut_polen.rs ----
 /// sakerna står på gräset precis bakom vägen. Sjön i återblicken ligger lite längre in
-const Z: f32 = -0.45; const Z_SJO: f32 = -0.62;
-fn ord_z(i: usize) -> f32 { if i == 1 { Z_SJO } else { Z } }
+/// bumerangen står närmare vägen: där glider den fortare förbi och är helt ute ur bild när bussen stannat
+const Z: f32 = -0.45; const Z_SJO: f32 = -0.62; const Z_BUMERANG: f32 = -0.20;
+fn ord_z(i: usize) -> f32 { match i { 1 => Z_SJO, 6 => Z_BUMERANG, _ => Z } }
 const FORE: [f64; 2] = [0.27, 0.15];
 /// ordets plats i bild när det sägs
 const ORD_X: [f64; 7] = [1230., 1230., 1230., 1150., 1130., 1130., 1130.];
@@ -44,7 +46,7 @@ const HOJD: [f64; 3] = [0.24, 0.23, 0.30];
 const DJUR_ORD: [usize; 3] = [0, 2, 3];
 /// så högt på stammen sitter koalan (m)
 const KOALA_UPP: f64 = 0.10;
-const KIOSK_M: f64 = 0.42; const BUSKE_M: f64 = 0.16; const HAL_M: f64 = 0.20;
+const KIOSK_M: f64 = 0.42; const BUSKE_M: f64 = 0.16; const BUMERANG_M: f64 = 0.112;
 /// återblickens sjö är introts bild, liggande i gräset: bredden (m). Bilden är sedd lite uppifrån, så den hålls så liten att bortre stranden hamnar under horisonten
 const SJO_B: f64 = 0.62;
 /// den rosa sjön när bussen är framme: sjöns vänstra ände når hit (x från bussen, m), och vattnet går från saltstranden bakom vägen bort till andra stranden (djupen).
@@ -160,7 +162,7 @@ impl SlutAustralien {
             {runt(EUKALYPTUS_2, 2, 0.31, -0.24, 0.62)}{self.djuret(1, t, k, self.x[2], Z, ctx)}{self.djuret(2, t, k, self.x[3], Z, ctx)}
             {self.matkiosken(t, k, ctx)}{self.sak_ord(4, t, k, PA_DISKEN[2] * KIOSK_M, KAKA_HOG.1, 0., (1. - PA_DISKEN[1]) * KIOSK_M, |hp| bild(KAKA_HOG, hp))}
             {self.sak_ord(5, t, k, BUSKE_M, BLOMSTERBUSKE.1, 0.42, 0., |hp| bild(BLOMSTERBUSKE, hp))}
-            {self.sak_ord(6, t, k, HAL_M, HAL_LITEN.1, 0.5, 0., |hp| bild(HAL_LITEN, hp))}{runt(GRAS_REMSA, 6, 0.0, 0.03, 0.035)}</g>)
+            {self.sak_ord(6, t, k, BUMERANG_M, BUMERANG_LITEN.1, 0.5, 0., |hp| bild(BUMERANG_LITEN, hp))}{runt(GRAS_REMSA, 6, 0.0, Z_BUMERANG - Z + 0.03, 0.030)}</g>)
     }
     /// framme: den rosa sjön, och i hejdå-bilden koalan i sitt träd, näbbdjuret vid stranden och kängurun
     fn framme<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {

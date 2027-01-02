@@ -45,4 +45,6 @@ def kaka(): klipp('11-kokoskaka.jpeg', 34, ['kaka-fat', 'kaka-hog', 'kaka-hel'],
 def blomma(): klipp('12-gul-blomma.jpeg', 20, ['blomma', 'blomsterbuske'], 3, 120); botten('blå', 'blomma', 'blomsterbuske')
 @ark
 def hal(): klipp('13-hal.jpeg', 18, ['hal'], 4, 400)
+@ark
+def bumerang(): klipp('16-bumerang.jpeg', 20, ['bumerang'], 4, 10 ** 9)
 if __name__ == '__main__': [ARK[a]() for a in sys.argv[1:] or ARK]

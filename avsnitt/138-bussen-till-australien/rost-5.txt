@@ -5,7 +5,7 @@
 52-kangurun  [warm] Kängurun.
 53-kakan  [warm] Kakan.
 54-blomman  [warm] Blomman.
-55-och-halet  [warm] Och hålet.
+55-och-bumerangen  [warm] Och bumerangen.
 56-bussen-ar-framme  [happy] Nu är bussen framme, vid den rosa sjön!
 57-tack-bussen  [warm] Tack, bussen!
 58-vilken-fin-resa  [warm] Åh, vilken fin resa!

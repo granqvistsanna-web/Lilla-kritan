@@ -12,10 +12,10 @@ H = Path(__file__).resolve().parent; A = H.parents[2] / 'avsnitt/138-bussen-till
 M = P.M = H / 'media-d'; P.SEDDA = {Image.open(f).size for f in M.iterdir() if f.suffix in ('.png', '.jpg') and not f.name.startswith('australien')}
 LAGER = (('eukalyptus-1', 900), ('eukalyptus-2', 760), ('eukalyptus-fjarran', 400), ('buske', 230), ('gras-remsa', 100), ('stam', 1470), ('stam-lang', 1500), ('gren', 560), ('blad', 200), ('strand-start', 220), ('strand', 220), ('back', 300), ('vass', 523),
          ('stenar', 260), ('gras-hogt', 743), ('gras-gul-remsa', 130), ('torr-buske', 260), ('roda-stenar', 170), ('sjo-remsa', 150), ('saltstrand', 200),
-         ('kiosk', 640), ('kaka-hog', 190), ('blomsterbuske', 300), ('sjo-hel', 420), ('sjo-hel-liten', 150), ('stam-liten', 560), ('hal-liten', 260))
+         ('kiosk', 640), ('kaka-hog', 190), ('blomsterbuske', 300), ('sjo-hel', 420), ('sjo-hel-liten', 150), ('stam-liten', 560), ('bumerang-liten', 200))
 # fikans saker: bilden visas så här bred (px), kritans detaljstreck avlästa på bilderna i deras egna px
 ring = lambda x, y, r: 'M ' + ' L '.join(f'{x + r * np.cos(v):.1f} {y + r * np.sin(v):.1f}' for v in np.linspace(0, 2 * np.pi, 25))
-FIKA = {'kaka': 900, 'blomma': 760, 'hal': 1081}
+FIKA = {'kaka': 900, 'blomma': 760, 'bumerang': 800}
 # hela blomkvisten, avläst på bilden: skaftet, de sju bladen (kanten, och mittnerven i samma drag på de blad som syns helt) och de nitton bollarna (mitt, radie), i buntar som ligger kant i kant
 SKAFT = ((12, 1318), (110, 1160), (290, 940), (440, 785), (560, 680), (650, 605), (730, 540), (860, 455), (980, 380), (1140, 300), (1270, 245), (1350, 182))
 BLAD = [(((116, 1125), (105, 1060), (62, 940), (28, 830), (25, 740), (50, 640), (110, 550), (193, 483), (178, 560), (163, 640), (162, 760), (165, 900), (150, 1000), (120, 1125)), ((115, 980), (90, 800), (95, 670), (140, 560), (180, 503))),
@@ -43,13 +43,8 @@ def blomman():
 DETALJER = {
  'kaka': ['M 375 200 L 817 371 L 1240 180', 'M 830 380 L 835 890', 'M 368 330 L 382 742 L 817 898 L 1246 718 L 1248 330', P.kurva((226, 649), (330, 820), (560, 930), (811, 965), (1060, 930), (1290, 820), (1392, 649))],
  'blomma': lambda _: blomman()[1],
- 'hal': lambda h: [ring(h[0], h[1], h[2] + 22), P.kurva((20, 275), (260, 250), (480, 235), (700, 250), (950, 225), (1200, 245), (1450, 280), (1680, 300)), f'M 30 {h[3]:.0f} L 1670 {h[3]:.0f}', P.kurva((1410, 985), (1490, 800), (1620, 610), (1690, 520))]}
-def rundad(im, r): m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), r, fill=255); a = np.asarray(im).copy(); a[..., 3] = np.minimum(a[..., 3], np.asarray(m)); return Image.fromarray(a)
-def halet():
-    """fikans hål: mitten av strandkanten, med rundade hörn. Ger också hålets mitt och radie och vattenlinjen, i bitens px"""
-    im = rundad(Image.open(A / 'lager/hal.png').convert('RGBA').crop((414, 60, 2114, 1160)), 70); a = np.asarray(im).astype(int)
-    lab, n = nd.label((a[..., 0] < 115) & (a[..., 1] < 75) & (a[..., 3] > 200)); yy, xx = np.nonzero(lab == 1 + np.argmax(nd.sum(lab > 0, lab, range(1, n + 1)))); vatten = ((a[..., 1] > a[..., 0] + 40) & (a[..., 2] > a[..., 0] + 30)).mean(1) > .6
-    return im, [float(xx.mean()), float(yy.mean()), float(np.sqrt(len(xx) / np.pi)), float(np.argmax(vatten & (np.arange(len(vatten)) > 700)))]
+ # banden (ett drag var: ner, längs kanten och upp) och de åtta prickarna, från vänster till höger
+ 'bumerang': ['M 112 794 L 328 1030 L 424 950 L 194 696', *(ring(x, y, 52) for x, y in ((394, 732), (538, 600), (688, 480), (844, 359))), 'M 1066 26 L 1078 490 L 1181 482 L 1283 490 L 1298 26', *(ring(x, y, 52) for x, y in ((1518, 359), (1674, 480), (1824, 600), (1968, 732))), 'M 2168 696 L 1938 950 L 2034 1030 L 2250 794']}
 def fatet():
     """kakfatet: hela bilden, fatet utan kakan, kakan för sig, kakans ruta och fatets ellips. Det kakan döljer får fatets färg på samma avstånd från mitten (fatet är ringar runt mitten), den bortre och den närmare halvan för sig"""
     im = Image.open(A / 'lager/kaka-fat.png').convert('RGBA'); a = np.asarray(im).astype(float); r, g, b, al = (a[..., i] for i in range(4))
@@ -64,14 +59,14 @@ def fatet():
     ensam = a.copy(); ensam[..., 3] = np.minimum(al, nd.gaussian_filter(form * 255., 1.2)); x0, y0, x1, y1 = (int(v) for v in (*hull.min(0), *hull.max(0)))
     return im, Image.fromarray(ut.clip(0, 255).astype('uint8')), Image.fromarray(ensam.clip(0, 255).astype('uint8')).crop((x0, y0, x1, y1)), [x0, y0, x1 - x0, y1 - y0], [float(cx), float(cy), float(ha), float(hb)]
 def fikan(bild, matt):
-    hal, h = halet(); fat, tomt, ensam, ruta, ell = fatet(); matt.update(HAL=h, KAKA_RUTA=[float(v) for v in ruta], FAT=ell)
-    for n, im in (('kaka', fat), ('blomma', Image.open(A / 'lager/blomma.png').convert('RGBA')), ('hal', hal)):
+    fat, tomt, ensam, ruta, ell = fatet(); matt.update(KAKA_RUTA=[float(v) for v in ruta], FAT=ell)
+    for n, im in (('kaka', fat), ('blomma', Image.open(A / 'lager/blomma.png').convert('RGBA')), ('bumerang', Image.open(A / 'lager/bumerang.png').convert('RGBA'))):
         matt[f'{n.upper()}_WH'] = [float(v) for v in im.size]; hojd = round(im.height * FIKA[n] / im.width); P.spara(im, hojd, f'australien-{n}-fika.png')
         if n == 'kaka': P.spara(tomt, hojd, 'australien-fat-fika.png'); P.spara(ensam, round(ruta[3] * FIKA[n] / im.width), 'australien-kaka-ensam.png')
         with tempfile.TemporaryDirectory() as t:
             a = np.asarray(im).copy(); a[..., 3] = nd.binary_fill_holes(nd.binary_opening(a[..., 3] > 100, iterations=1)) * 255; Image.fromarray(a).save(f'{t}/hel.png'); K = P.F / f'form-australien-{n}-kontur.json'
             subprocess.run(['python3', P.R / 'verktyg/kontur.py', f'{t}/hel.png', K, '--rund', '8', '--slat', '7'], check=True, stdout=subprocess.DEVNULL)
-        k = json.loads(K.read_text()); d = DETALJER[n]; k.update(detaljer=d(h) if callable(d) else d, hornradie=.006, detalj_bred=.8); k.update({'d': blomman()[0]} if n == 'blomma' else {}); K.write_text(json.dumps(k))
+        k = json.loads(K.read_text()); d = DETALJER[n]; k.update(detaljer=d(n) if callable(d) else d, hornradie=.006, detalj_bred=.8); k.update({'d': blomman()[0]} if n == 'blomma' else {}); K.write_text(json.dumps(k))
 def utan_glipor(im):
     """grässtråna: de små ljusa, färglösa flisorna mellan stråna får färgen från strået bredvid"""
     a = np.asarray(im).copy(); f = a[..., :3].astype(int); flisa = (f.max(2) - f.min(2) < 62) & (f.max(2) > 175) & (a[..., 3] > 0); flisa = nd.binary_dilation(flisa, iterations=2) & (a[..., 3] > 0)
@@ -103,9 +98,7 @@ def oppna(n):
     if n in ('strand', 'back'): s = o(n); a, b, y0, y1 = (s.width // 2, round(s.width * .9), 0, s.height) if n == 'strand' else (20, s.width - 20, 8, s.height - 12); s = s.crop((a, y0, b, y1)); return ihop(s, s.transpose(Image.FLIP_LEFT_RIGHT))
     if n == 'sjo-hel-liten': return o('sjo-hel')
     if n == 'stam-liten': return o('stam')
-    if n == 'hal-liten':          # utan vattnet, och rundad upptill: en kulle med hålet i
-        im, h = halet(); im = im.crop((0, 0, im.width, round(h[3]) - 4)); R = round(.42 * im.height); m = Image.new('L', (im.width, im.height + R), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height + R - 1), R, fill=255)
-        a = np.asarray(im).copy(); a[..., 3] = np.minimum(a[..., 3], np.asarray(m)[:im.height]); return Image.fromarray(a)
+    if n == 'bumerang-liten': return o('bumerang')
     if n in ('sjo-remsa', 'saltstrand'): s = o(n); k = .07 if n == 'sjo-remsa' else .15; s = s.crop((round(s.width * k), 24 if n == 'sjo-remsa' else 0, round(s.width * (1 - k)), s.height - 12)); return ihop(s, s.transpose(Image.FLIP_LEFT_RIGHT))
     return utan_glipor(o(n)) if n in ('gras-hogt', 'vass', 'gras-gul-remsa') else o(n)
 def main():
