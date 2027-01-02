@@ -1,5 +1,5 @@
 {
- "at": 1798877396,
+ "at": 1798877440,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -152,6 +152,11 @@
    "text": "produktion/kritans-resa/bygg-resor.sh",
    "vad": "render",
    "koad": 1798877385
+  },
+  {
+   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-106-en.mp4",
+   "vad": "förhandsvideo",
+   "koad": 1798877439
   }
  ]
 }
