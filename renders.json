@@ -1,5 +1,5 @@
 {
- "at": 1798878244,
+ "at": 1798878247,
  "jobb": [
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798876283,
    "start": 1798876704,
    "slut": 1798877283,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/mix/lander-mix/karta/film/karta-polen.mp4",
-   "vad": "render",
-   "koad": 1798876696,
-   "start": 1798877208,
-   "slut": 1798877222,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
    "vad": "förhandsvideo",
    "koad": 1798877666,
-   "start": 1798878238
+   "start": 1798878238,
+   "slut": 1798878246,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-2.mp4",
