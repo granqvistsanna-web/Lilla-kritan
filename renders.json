@@ -1,14 +1,6 @@
 {
- "at": 1798877753,
+ "at": 1798878071,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film",
-   "vad": "render",
-   "koad": 1798875776,
-   "start": 1798876680,
-   "slut": 1798876743,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/stader-mix/kallor/aldre/spelen-forhandsvisning-fore-skuggan.mp4",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "satt.sh",
    "vad": "render",
    "koad": 1798877605,
-   "start": 1798877741
+   "start": 1798877741,
+   "slut": 1798878071,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
