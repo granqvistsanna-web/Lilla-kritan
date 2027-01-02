@@ -1,5 +1,5 @@
 {
- "at": 1798876681,
+ "at": 1798876686,
  "jobb": [
   {
    "text": "produktion/kritans-resa/bygg-resor.sh",
@@ -7,14 +7,6 @@
    "koad": 1798875091,
    "start": 1798875091,
    "slut": 1798875295,
-   "kod": 0
-  },
-  {
-   "text": "produktion/kritans-resa/nalle-flow",
-   "vad": "render",
-   "koad": 1798875131,
-   "start": 1798875147,
-   "slut": 1798875252,
    "kod": 0
   },
   {
@@ -109,7 +101,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska",
    "vad": "render",
    "koad": 1798875491,
-   "start": 1798876081
+   "start": 1798876081,
+   "slut": 1798876685,
+   "kod": 0
   },
   {
    "text": "produktion/da2/dinon-gommer-sig",
