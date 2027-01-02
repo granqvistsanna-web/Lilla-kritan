@@ -1,5 +1,5 @@
 {
- "at": 1798880904,
+ "at": 1798880911,
  "jobb": [
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
@@ -7,14 +7,6 @@
    "koad": 1798879659,
    "start": 1798879749,
    "slut": 1798880147,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/",
-   "vad": "render",
-   "koad": 1798879914,
-   "start": 1798879945,
-   "slut": 1798880031,
    "kod": 0
   },
   {
@@ -125,7 +117,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/p/film/abc-vaska-p-rost-snabb-4.mp4",
    "vad": "förhandsvideo",
    "koad": 1798880902,
-   "start": 1798880902
+   "start": 1798880902,
+   "slut": 1798880911,
+   "kod": 0
   }
  ]
 }
