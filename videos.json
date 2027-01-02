@@ -19000,11 +19000,9 @@
   "duration": 153.8,
   "rendered": "2026-12-23 12:11 (långsammare musik (85 BPM i stället för 100))",
   "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/fordon.mp4",
-  "status": "schemalagd",
+  "status": "arkiv",
   "name": "Tittut med fordonen i sandlådan (fframes, trä-leksaker)",
-  "approved": 1798024479725,
-  "publish": "2027-01-20 12:00",
-  "youtube": "https://youtu.be/CPaMtvIvQTY"
+  "approved": 1798024479725
  },
  "091-sandlada": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-2/091-sandlada-1219-1138.mp4",
@@ -25497,9 +25495,11 @@
   "duration": 160.2,
   "rendered": "2026-12-27 14:48 (Ny 27/12 efter din kommentar: Malin säger \"Tittut!\" på 1:18, när traktorn kör fram bakom hinken. Det är hennes egen tagning från första rundan i samma film. Bilden och allt annat ljud är som i förra versionen.)",
   "file": "produktion/youtube/tittut/bondgarden/fordon/fframes/film/avsnitt-121-qa2.mp4",
-  "status": "klar",
+  "status": "schemalagd",
   "name": "121 Tittut med fordonen, rättad",
-  "approved": 1798379977318
+  "approved": 1798379977318,
+  "publish": "2027-01-20 12:00",
+  "youtube": "https://youtu.be/TFslGQ4CxyY"
  },
  "108-ny": {
   "video": "https://github.com/granqvistsanna-web/Lilla-kritan/releases/download/forhandsvisningar-3/108-ny-1227-0848.mp4",
