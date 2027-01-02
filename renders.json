@@ -1,5 +1,5 @@
 {
- "at": 1798873543,
+ "at": 1798873552,
  "jobb": [
   {
    "text": "koll.py",
@@ -130,7 +130,8 @@
   {
    "text": "okänt jobb",
    "vad": "render",
-   "koad": 1798873476
+   "koad": 1798873476,
+   "start": 1798873552
   },
   {
    "text": "tabort.py",
