@@ -1,5 +1,5 @@
 {
- "at": 1798880198,
+ "at": 1798880258,
  "jobb": [
   {
    "text": "produktion/youtube/pussel/pussel-",
@@ -7,14 +7,6 @@
    "koad": 1798878921,
    "start": 1798878967,
    "slut": 1798879409,
-   "kod": 0
-  },
-  {
-   "text": "produktion/youtube/alfabet/abc-vaska/m/film/abc-vaska-m-rost-snabb-3.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798879249,
-   "start": 1798879249,
-   "slut": 1798879262,
    "kod": 0
   },
   {
@@ -117,7 +109,9 @@
    "text": "produktion/youtube/alfabet/abc-vaska/l/film/abc-vaska-l-rost-snabb-2.mp4",
    "vad": "render",
    "koad": 1798880044,
-   "start": 1798880044
+   "start": 1798880044,
+   "slut": 1798880257,
+   "kod": 0
   },
   {
    "text": "avsnitt/138-bussen-till-australien/film/avsnitt-138-forhandsvisning.mp4",
