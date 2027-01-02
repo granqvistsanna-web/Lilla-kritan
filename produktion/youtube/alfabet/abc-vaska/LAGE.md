@@ -56,3 +56,15 @@ Sanna 30/12: *"all abc väska videos have issues with hand going through items h
 - **B, 0:45, *banan*:** fel betoning i replik 10 (*BA-nan* i stället för *ba-NAN*). Ny tagning med `Banán` i texten, replik 08–11 bytta. Bilden är orörd. Se `../packa-b/inspelning.md`.
 - **M, 3:47, armen vid hjälmens klick (`g5`):** förut försvann älgens egen arm och en lös arm svepte tvärs över magen. Nu går älgens egen högra arm i en båge utanför kroppen upp till hjälmens kant, trycker till och går ner igen (`till_hjalmen` i `m/src/film.rs`). Bara den rörelsen är ändrad; resten av filmen är den godkända, oomrenderad.
 - **Kvar:** båda förhandsvisningarna har det gamla greppet (före 30/12). Nästa hela rendering tar med det nya.
+
+## Tom väska från sidan och nytt grepp i åtta filmer (2027-01-02)
+
+Sanna 2/1: *"Nej, tom väska"*. Det som är packat syns bara uppifrån i facken, aldrig från sidan och inte när locket stängs.
+
+- **Koden:** de packade sakerna i sidobilden är borttagna i M (`hemma`, `ute`), V och P (`f2`). Skämten är kvar: melonen som hoppar, vanten som vinkar ur locket, popcornen som skjuter ut. R: armens rot flyttad inåt i `4x`, så att den suddiga armkanten över rosen vid magen (2:16–2:24) är borta. Motorn är inte rörd.
+- **Nya förhandsvisningar**, hela filmen omrenderad med nya greppet och upplagd på korten: M (`-3`), B (`-4`), R, L, V, N, D (`-2`), P (`-4`), alla `<b>/film/abc-vaska-<b>-rost-snabb-N.mp4`. De förra ligger i `<b>/film/aldre/`. Tittat på med 6 bilder i sekunden där något hålls, packas och stängs. `qa-film.sh` utan anmärkning. Ljudet jämfört med de förra: samma röst, läten och nivå. D, L, R och V är 0,6 s längre, för att hejdåbilden (`h2`) förlängdes 30/12.
+- **Kvar:**
+  - R 1:38–1:56: underarmarna tonar ut i en suddig mörk kant på stegen. Behöver ett val: armarna bakom stegen med klövarna över, eller hela armar framför.
+  - G och T visar packade saker i väskan från sidan i de filmer som ligger på korten. Inte ändrade.
+  - Manusen till V (rad 108) och P (rad 171) beskriver fortfarande saker som syns från sidan.
+  - Slutrendering och `avslut.sh` är inte gjorda. Inte committat.

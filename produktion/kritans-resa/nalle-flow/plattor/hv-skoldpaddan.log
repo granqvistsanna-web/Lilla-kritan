@@ -4,15 +4,15 @@ stoppet före: djurets högerkant i fönstret vid start -1351 (ska vara < 0)
 rendering 1120 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 112/1120 (10%) 2.4s
-frames 224/1120 (20%) 3.5s
-frames 336/1120 (30%) 5.5s
-frames 448/1120 (40%) 9.4s
-frames 560/1120 (50%) 10.6s
-frames 672/1120 (60%) 11.6s
-frames 784/1120 (70%) 12.8s
-frames 896/1120 (80%) 13.7s
-frames 1008/1120 (90%) 17.1s
-frames 1120/1120 (100%) 20.3s
-wrote film/hav-skoldpaddan-snabb.mp4 in 22.7s
-film/hav-skoldpaddan-snabb.mp4 frames 0..1120 (0.00s..37.33s) 960x540 in 22.7s
+frames 112/1120 (10%) 1.9s
+frames 224/1120 (20%) 3.0s
+frames 336/1120 (30%) 4.2s
+frames 448/1120 (40%) 5.3s
+frames 560/1120 (50%) 6.8s
+frames 672/1120 (60%) 8.6s
+frames 784/1120 (70%) 9.7s
+frames 896/1120 (80%) 11.2s
+frames 1008/1120 (90%) 13.3s
+frames 1120/1120 (100%) 15.2s
+wrote film/hav-skoldpaddan.mp4 in 18.2s
+film/hav-skoldpaddan.mp4 frames 0..1120 (0.00s..37.33s) 1920x1080 in 18.2s

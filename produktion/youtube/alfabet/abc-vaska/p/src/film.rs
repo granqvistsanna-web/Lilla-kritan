@@ -467,9 +467,7 @@ impl Bokstav for P {
             "5x" => { let b = KAKA.w * KAKA.skala * ES; let a = -(19. * kl(0., 1., (s - 3.8) / 0.65).powi(2) - 3. * puls(s, 4.45, 4.75)); let px = KAKA_X - 34.;
                 l.mellan.push(svgr!(<g>{m.skugga(KAKA_X, MARK + 4., b * 0.4, 9., 0.13)}<g transform={format!("rotate({a:.2} {px} {MARK})")}>{star_bild(ctx, "pepparkaka.png", m.f.ting[4].wh, KAKA_X, MARK + 6., b)}</g></g>)); }
             // popcornet far ur springan i väskan och landar i handen
-            "f2" => { if s < 1.7 { for (k, i, b, v) in [(-1.5, 0usize, 100., -8.), (-0.5, 1, 118., 5.), (0.5, 3, 170., 0.), (1.5, 4, 126., 9.)] { let tg = &m.f.ting[i];
-                    l.i_vaskan.push(sakbild(ctx, tg, VX + 152. * k, 752. + 150. * e(s, 1.0, 1.45), b, v, [1., 1.])); } }
-                let u = (s - POPPAR) / 0.65; if (0. ..1.).contains(&u) { l.fram.push(popp(ctx, 0, bage([VX + 300., 700.], varld(HEMMA, POPHAND), u, 110.), 240. * POPP.skala * ES, 360. * u)); } }
+            "f2" => { let u = (s - POPPAR) / 0.65; if (0. ..1.).contains(&u) { l.fram.push(popp(ctx, 0, bage([VX + 300., 700.], varld(HEMMA, POPHAND), u, 110.), 240. * POPP.skala * ES, 360. * u)); } }
             _ => {}
         }
         // lövet på hornet, tills päronet slår i

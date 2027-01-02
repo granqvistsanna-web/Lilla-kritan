@@ -1,18 +1,18 @@
 stoppet före: djurets högerkant i fönstret vid start -498 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -507 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -506 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1351 (ska vara < 0)
 rendering 1106 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 111/1106 (10%) 1.5s
-frames 222/1106 (20%) 2.1s
-frames 332/1106 (30%) 2.8s
-frames 443/1106 (40%) 3.5s
-frames 553/1106 (50%) 4.3s
-frames 664/1106 (60%) 4.8s
-frames 775/1106 (70%) 5.9s
-frames 885/1106 (80%) 6.9s
-frames 996/1106 (90%) 7.7s
-frames 1106/1106 (100%) 8.9s
-wrote film/hav-delfinen-snabb.mp4 in 9.4s
-film/hav-delfinen-snabb.mp4 frames 0..1106 (0.00s..36.87s) 960x540 in 9.4s
+frames 111/1106 (10%) 2.0s
+frames 222/1106 (20%) 2.8s
+frames 332/1106 (30%) 3.6s
+frames 443/1106 (40%) 4.3s
+frames 553/1106 (50%) 7.7s
+frames 664/1106 (60%) 9.0s
+frames 775/1106 (70%) 10.1s
+frames 885/1106 (80%) 12.8s
+frames 996/1106 (90%) 14.1s
+frames 1106/1106 (100%) 15.2s
+wrote film/hav-delfinen.mp4 in 20.6s
+film/hav-delfinen.mp4 frames 0..1106 (0.00s..36.87s) 1920x1080 in 20.6s

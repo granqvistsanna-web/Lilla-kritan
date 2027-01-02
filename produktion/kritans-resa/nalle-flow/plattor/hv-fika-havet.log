@@ -4,15 +4,15 @@ stoppet före: djurets högerkant i fönstret vid start -1351 (ska vara < 0)
 rendering 2415 frames
 WARN  usvgr::parser::shapes: Circle '' has an invalid 'r' value. Skipped.
 WARN  usvgr::parser::shapes: Ellipse '' has an invalid 'rx' value. Skipped.
-frames 242/2415 (10%) 72.5s
-frames 483/2415 (20%) 94.1s
-frames 725/2415 (30%) 116.8s
-frames 966/2415 (40%) 136.1s
-frames 1208/2415 (50%) 158.5s
-frames 1449/2415 (60%) 187.6s
-frames 1691/2415 (70%) 214.4s
-frames 1932/2415 (80%) 237.3s
-frames 2174/2415 (90%) 257.0s
-frames 2415/2415 (100%) 276.9s
-wrote film/hav-fika-havet-snabb.mp4 in 281.4s
-film/hav-fika-havet-snabb.mp4 frames 0..2415 (0.00s..80.50s) 960x540 in 281.5s
+frames 242/2415 (10%) 4.3s
+frames 483/2415 (20%) 7.6s
+frames 725/2415 (30%) 10.3s
+frames 966/2415 (40%) 14.1s
+frames 1208/2415 (50%) 17.2s
+frames 1449/2415 (60%) 19.9s
+frames 1691/2415 (70%) 23.2s
+frames 1932/2415 (80%) 26.5s
+frames 2174/2415 (90%) 29.3s
+frames 2415/2415 (100%) 32.3s
+wrote film/hav-fika-havet.mp4 in 36.0s
+film/hav-fika-havet.mp4 frames 0..2415 (0.00s..80.50s) 1920x1080 in 36.0s

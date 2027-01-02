@@ -5,15 +5,15 @@ rendering 2414 frames
 stoppet före: djurets högerkant i fönstret vid start -427 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -350 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -1255 (ska vara < 0)
-frames 242/2414 (10%) 6.8s
-frames 483/2414 (20%) 9.9s
-frames 725/2414 (30%) 12.4s
-frames 966/2414 (40%) 15.9s
-frames 1207/2414 (50%) 19.1s
-frames 1449/2414 (60%) 22.7s
-frames 1690/2414 (70%) 26.3s
-frames 1932/2414 (80%) 29.4s
-frames 2173/2414 (90%) 32.8s
-frames 2414/2414 (100%) 35.3s
-wrote film/mada-fika-madagaskar-snabb.mp4 in 36.7s
-film/mada-fika-madagaskar-snabb.mp4 frames 0..2414 (0.00s..80.47s) 960x540 in 36.7s
+frames 242/2414 (10%) 4.0s
+frames 483/2414 (20%) 8.1s
+frames 725/2414 (30%) 10.3s
+frames 966/2414 (40%) 13.7s
+frames 1207/2414 (50%) 16.7s
+frames 1449/2414 (60%) 20.1s
+frames 1690/2414 (70%) 23.2s
+frames 1932/2414 (80%) 26.2s
+frames 2173/2414 (90%) 30.1s
+frames 2414/2414 (100%) 33.3s
+wrote film/mada-fika-madagaskar.mp4 in 35.3s
+film/mada-fika-madagaskar.mp4 frames 0..2414 (0.00s..80.47s) 1920x1080 in 35.3s

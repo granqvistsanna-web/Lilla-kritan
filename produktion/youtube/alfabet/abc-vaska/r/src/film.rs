@@ -447,7 +447,7 @@ impl Bokstav for R_ {
             let v = lin(s, &[(0., 74.), (0.45, 80.), (DONG[0], 25.), (1.35, 66.), (1.9, 82.), (DONG[1], 23.), (2.95, 74.), (5.0, 74.), (5.7, 18.), (SNIFF[1], 18.), (8.2, 60.), (8.6, 60.)]);
             let mj = |a: f64, b: f64| e(s, a, b); let _ = mj; let k = 0.36; let [w, h] = [553. * k, 760. * k];
             let inre = svgr!(<g transform={format!("rotate({:.2})", 14. + 3. * sv(s, 1.1) * stund(s, SNIFF[0], SNIFF[1], 0.2))}>{ctx.get_image("ros.png").map(|im| svgr!(<image href={im.href()} x={-0.505 * w} y={-0.70 * h} width={w} height={h} />))}</g>);
-            l.fram.push(vid_nosen(ctx, x, &fp, inre, [16., 66.], v));
+            l.fram.push(vid_nosen(ctx, x, &fp, inre, [46., 66.], v));
             // små streck där det slår i
             for a in DONG { let u = (s - a) / 0.35; if (0. ..1.).contains(&u) { l.fram.push(i_riggen(x, svgr!(<g transform={figuren(&fp)}>{(0..5).map(|i| { let w = (200. + 35. * i as f64).to_radians(); let (r0, r1) = (120. + 40. * u, 120. + 40. * u + 46. * (1. - u)); svgr!(<path d={format!("M{:.1} {:.1} L{:.1} {:.1}", 430. + r0 * w.cos(), 520. - r0 * w.sin() * 0.8, 430. + r1 * w.cos(), 520. - r1 * w.sin() * 0.8)} stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" />) }).collect::<Vec<_>>()}</g>))); } }
         } }

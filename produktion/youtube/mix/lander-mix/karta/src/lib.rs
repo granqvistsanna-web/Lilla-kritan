@@ -524,12 +524,12 @@ impl Klipp {
                 <mask id={id.clone()} maskUnits="userSpaceOnUse" x={fx0} y={fy0} width={self.land.b * k} height={h}>
                     <g filter="url(#kritkant)"><path d={self.linjer[*linje].fram_till(jamn(del(*tid, t)))} fill="none" stroke="#fff" stroke-width={g.bredd * k} stroke-linecap="round" stroke-linejoin="round" /></g>
                     <rect x={fx0} y={fy0} width={self.land.b * k} height={h} fill="#fff" opacity={del((tid.1 - 0.08, tid.1 + 0.12), t)} /></mask>)).collect();
-            // fälten i sin ordning: de fyllda genom sitt drag, de vita tonar fram (de som ligger ovanpå det som fattas först när färgen kommer)
+            // fälten i sin ordning: de fyllda genom sitt drag, de vita tonar fram (de som ligger ovanpå det som fattas kommer genom samma drag som färgen)
             let falt: Vec<Svgr<'a>> = self.land.falt.iter().enumerate().map(|(i, f)| {
                 let form = fframes::svgr!(<path d={f.d.clone()} fill={f.farg} stroke={f.farg} stroke-width="0.25" transform={i_bild.clone()} />);
                 if let Some((id, _, _, tid)) = fyllen.iter().find(|g| g.1.falt.contains(&i)) {
                     if t > tid.0 { fframes::svgr!(<g mask={format!("url(#{id})")}>{form}</g>) } else { Svgr::empty() }
-                } else if i > self.land.fattas { if t > tt.fyll.0 { form } else { Svgr::empty() } }
+                } else if i > self.land.fattas { if t > tt.fyll.0 { fframes::svgr!(<g mask="url(#ms)">{form}</g>) } else { Svgr::empty() } }
                 else { fframes::svgr!(<g opacity={del((tt.rit.1 - 0.5, tt.rit.1), t)}>{form}</g>) }
             }).collect();
             let hjul = self.land.hjul.filter(|_| t >= tt.hj.0).map_or(Svgr::empty(), |(.., farg)| fframes::svgr!(<g>
@@ -601,7 +601,7 @@ impl Video for Klipp {
                 </g>
             </g>
         ) } else { Svgr::empty() };
-        // flaggans kontur i Gissa flaggan: första strecket är vågrätt och har ingen höjd, så filtret får en fast ruta runt flaggan
+        // flaggans kontur och fyllningens drag (kritkant) i Gissa flaggan: första strecket är vågrätt och har ingen höjd, så filtret får en fast ruta runt flaggan
         // (med rutan i andelar av strecket hoppas filtret över, och strecket syns inte förrän linjen svänger)
         let vaxl = [FLAGGA_G.0 - self.land.b * FLAGGA_G.2 / 200. - 60., FLAGGA_G.1 - FLAGGA_G.2 / 2. - 60., self.land.b * FLAGGA_G.2 / 100. + 120., FLAGGA_G.2 + 120.];
         // line boil: 2,5 px i bild, ny brusbild 6 gånger/s
@@ -612,7 +612,7 @@ impl Video for Klipp {
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width={WIDTH} height={HEIGHT}>
                 <defs>
                     {vax("vax", None)}{vax("vaxl", Some(vaxl))}
-                    <filter id="kritkant" x="-15%" y="-15%" width="130%" height="130%">
+                    <filter id="kritkant" filterUnits="userSpaceOnUse" x={vaxl[0]} y={vaxl[1]} width={vaxl[2]} height={vaxl[3]}>
                         <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" />
                         <feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G" />
                     </filter>

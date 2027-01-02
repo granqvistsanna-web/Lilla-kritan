@@ -147,6 +147,7 @@ impl SlutKopenhamn {
         fframes::svgr!(<g>{torn(-0.225 * m)}{torn(0.225 * m)}{klaff(1)}{klaff(-1)}</g>)
     }
     /// återblickens djur och saker. Först det i vattnet, sedan kajen och det som står på den
+    /// kvarnen glider lite extra åt vänster medan bussen bromsar, annars sticker vingarna in i bildkanten när den står
     fn vagen<'a>(&self, t: f64, k: Vec3, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let runt = |b: Bild, i: usize, dx: f64, z: f32, h: f64| self.sak(t, k, b, self.x[i] + dx, z, h, false, ctx);
         let bild = |(fil, bh): Bild, hp: f64| -> Svgr<'a> { ctx.get_image(fil).map(|im| fframes::svgr!(<image href={im.href()} x={-hp * bh / 2.} y={-hp} width={hp * bh} height={hp} preserveAspectRatio="none" />)).into() };
@@ -154,7 +155,7 @@ impl SlutKopenhamn {
         // vallen som väderkvarnen står på
         let kulle = { let (x, y, m) = self.plats(k, self.x[6], Z_HUS); if (-900. ..2820.).contains(&x) { fframes::svgr!(<g transform={format!("translate({x:.1} {y:.1}) scale({m:.3})")}><path d="M-0.40 0.012 C-0.30 0.008 -0.24 -0.045 -0.12 -0.045 L0.12 -0.045 C0.24 -0.045 0.30 0.008 0.40 0.012 Z" fill={GRON} /><path d="M-0.40 0.012 C-0.30 0.008 -0.24 -0.014 -0.10 -0.012 C0.05 -0.010 0.2 -0.02 0.40 0.012 Z" fill="#7FAE4C" opacity="0.6" /></g>) } else { Svgr::empty() } };
         fframes::svgr!(<g>{runt(VASS_LAG_LITEN, 2, -0.34, -0.72, 0.13)}{runt(VASS_HOG_LITEN, 2, 0.36, -0.7, 0.24)}{bro}{self.svanen(t, k, self.x[2], ctx)}{self.kajen(k)}
-            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, KIOSK_DX, Z_HUS, BAGERI_H)}{self.kiosken("ko-kiosk", en_gang(t, ORD[4] - 0.9), k, self.x[4] + KIOSK_DX, false, ctx)}{self.sak_ord(4, t, k, Z_HUS, FAT_H, FATET_LITEN.1, 0., FAT_LYFT, |hp| bild(FATET_LITEN, hp))}{kulle}{self.sak_ord(6, t, k, Z_HUS, 1.4 * KVARN_H, 0.8, 0., 0.035, |hp| kvarn(0., 0., hp / 1.4, 40. * t, true, ctx))}
+            {runt(LYKTA, 0, -0.27, Z_HUS, 0.42)}{runt(LYKTA, 3, -0.36, Z_HUS, 0.42)}{runt(LYKTA, 6, 0.42, Z_HUS, 0.42)}{runt(TUVA_BLOM, 0, 0.16, Z - 0.04, 0.06)}{runt(TUVA, 2, 0.1, Z_HUS, 0.035)}{runt(BAGERI_LITEN, 4, KIOSK_DX, Z_HUS, BAGERI_H)}{self.kiosken("ko-kiosk", en_gang(t, ORD[4] - 0.9), k, self.x[4] + KIOSK_DX, false, ctx)}{self.sak_ord(4, t, k, Z_HUS, FAT_H, FATET_LITEN.1, 0., FAT_LYFT, |hp| bild(FATET_LITEN, hp))}{kulle}{self.sak_ord(6, t, k, Z_HUS, 1.4 * KVARN_H, 0.8, 0., 0.035, |hp| kvarn(-0.13 * hp * (1. - fart(t)), 0., hp / 1.4, 40. * t, true, ctx))}
             {self.masen(t, k, self.x[0], Z, ctx)}
             {self.sak_ord(1, t, k, Z, CYKEL_H, LADCYKEL.1, 0.44, 0., |hp| ladcykel(0., 0., hp, 0.35 * (t - ORD[1]).max(-3.), 0.6 * (TAU * t / 2.3).sin(), true, ctx))}
             {runt(TUVA, 5, 0.03, Z - 0.02, 0.04)}{self.sak_ord(5, t, k, Z, 0.17, KRAGE_LITEN.1, 0.25, 0., |hp| bild(KRAGE_LITEN, hp))}</g>)

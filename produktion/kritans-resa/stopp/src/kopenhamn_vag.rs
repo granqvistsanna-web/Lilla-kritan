@@ -25,6 +25,8 @@ const YTA: f64 = -0.16;
 /// där halvorna sitter fast, deras längd, och kajernas fram- och bakkant
 const FAST: [f64; 2] = [-0.24, 0.44];
 const KLAFF: f64 = 0.337;
+/// så mycket längre blir varje halva medan den fälls ner, så att de möts helt när bron är hel igen (springan före är med mening)
+const MOTS: f64 = 0.010;
 const KAJ_Z: [f32; 2] = [0.15, -0.2];
 const BUSS_X: f32 = -0.645;
 const BOM_X: f64 = -0.262;
@@ -84,7 +86,7 @@ impl Kopenhamn {
             let fog: Vec<Svgr<'a>> = (0..28).filter_map(|i| { let q = x + ut.signum() * (0.06 + 0.115 * (i / 2) as f64 + 0.05 * (i % 2) as f64); let p = px(q, YTA * (0.36 + 0.36 * (i % 2) as f64), KAJ_Z[0]); (p[0] > -100. && p[0] < 2020.).then(|| fframes::svgr!(<rect x={p[0] - 0.022 * m} y={p[1] - 0.008 * m} width={0.044 * m} height={0.016 * m} rx={0.005 * m} fill={if i % 3 == 0 { "#D98C73" } else { "#A84F3B" }} opacity="0.55" />)) }).collect();
             fframes::svgr!(<g><path d={format!("M{} L{} L{} L{} Z", p2(a), p2(c), p2(e), p2(d))} fill="#9C4A38" /><path d={format!("M{} L{} L{} L{} Z", p2(a), p2(av), p2(cv), p2(c))} fill="#B4B7B8" />
                 <rect x={x0} y={a[1]} width={x1 - x0} height={d[1] - a[1]} fill="#C1624B" />{fog}<rect x={x0} y={d[1] - 0.012 * m} width={x1 - x0} height={0.016 * m} fill="#4F7F9B" opacity="0.35" /><rect x={x0} y={a[1] - 2.} width={x1 - x0} height={kant} rx="4" fill="#DEDCD4" /></g>) };
-        let v = vinkel(tt, t); let (kh, kw) = (KLAFF * m / BROKLAFF.1, KLAFF * m);
+        let v = vinkel(tt, t); let (kh, kw) = (KLAFF * m / BROKLAFF.1, (KLAFF + MOTS * mjuk((t - b.ner[0]) / (b.ner[1] - b.ner[0]))) * m);
         // halvan: körbanans ovansida (BRO_YTA av höjden) ligger i nivå med vägen och vrids kring fästet
         let klaff = |i: usize| ctx.get_image(BROKLAFF.0).map(|im| { let p = px(FAST[i], 0., 0.); let sx = if i == 0 { 1 } else { -1 }; fframes::svgr!(<image href={im.href()} transform={format!("translate({:.1} {:.1}) scale({sx} 1) rotate({:.3})", p[0], p[1], -v[i])} x={-0.004 * m} y={-BRO_YTA * kh} width={kw} height={kh} preserveAspectRatio="none" />) });
         let halvor = || fframes::svgr!(<g>{klaff(0)}{klaff(1)}</g>); let mx = px(0.10, 0., 0.)[0]; let pop = 1. + 0.03 * bump(t, tt.pop, 0.45);

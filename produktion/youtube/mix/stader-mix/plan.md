@@ -101,7 +101,19 @@ De elva skarvarna är tittade på i bild (fyra bilder per skarv), liksom skarvar
 
 1. Sannas ja till utkastet, till de tio spelen (`stader-mix-spel`) och till introts färg och titel.
 2. Sannas ja till Stockholm, Paris, Kapstaden och Tokyo (London och Washington är klara). Mixen byggs då om ur de godkända filmerna, och klippunkterna mäts om.
-3. Miniatyr och YouTube-text.
+3. Sannas ja till miniatyren och YouTube-texten (förslag 2/1, se nedan).
+
+## Miniatyren och YouTube-texten (2027-01-02, förslag, inte godkända)
+
+Sanna 2/1: *"Make them"* (miniatyr och YouTube-text). Samma uppställning som resa-mixen och Städer och länder: strimman i introts röda (`#E2402F`), **Städer med [nallen]**, etiketten *Djur och städer*, 38 min, och fyra rutor med var sitt djur runt nallen i bussfönstret.
+
+- **Andra djur än i Städer och länder**, så att de två mixarna inte ser likadana ut: koltrasten (Stockholm), tvättbjörnen (Washington), pärlhönan (Kapstaden) och glasögonfågeln (Tokyo). London och Paris har ingen ruta.
+- **Märket är blått** (`#2F4BB8`), inte rött som i de andra resemixarna: ett rött märke syns inte på en röd strimma.
+- Porträtten är nya Flow-bilder (Nano Banana 2.1, 0 krediter, två varianter var) med resornas egna dockark som förlaga och kattens porträtt ur Städer och länder som stilreferens: `thumbnail/flow/`. Prompten är den från Städer och länder med djuret och bakgrunden utbytta (Flow-projektet `stader-mix-miniatyr`). Valda: tvättbjörnen v1, pärlhönan v2, koltrasten v1, glasögonfågeln v1.
+- Sätts ihop med `python3 produktion/youtube/mix/stader-mix/thumbnail/hjalte.py`, renderas med `node verktyg/miniatyr-render.mjs stader-mix` (raden `stader-mix` i `verktyg/miniatyr.html`). 1,06 MB.
+- Granskad i 168 px bredvid resa-mixen och Städer och länder: ansiktena syns, titeln går att läsa, och bilden skiljer sig från de två andra (röd, andra djur).
+- Bilden ligger som stillbild på kortet `mix-stader` på feedbacksidan.
+- YouTube-texten: [`youtube.md`](youtube.md). Titeln *Resa med nallen: städer*, kapitlen ur utkast 1. Ljudkrediterna i resorna är inte samlade än.
 
 ## Mix 2 sedan
 
