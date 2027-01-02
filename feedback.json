@@ -31732,8 +31732,9 @@
   "sec": 12,
   "tags": [],
   "note": "remove bush looks like it floats in air",
-  "fixed": false,
+  "fixed": true,
   "at": 1798892384446,
-  "render": "2027-01-02 09:26 (Palmen vid sjön som skymde katedralen (4:38) är borttagen, så katedralen syns fritt. Musiken är sänkt 4 dB i hela filmen. Sedan tidigare i dag: sjön ligger på marken, och katedralen står på torget utanför nallens fönster. Rättat i kväll 1/1: 4:47 nallen hade fel storlek i bussfönstret i en enda bildruta, resten av filmen är som förut. Nytt 2/1: Malin säger inte längre \"Nallen dricker varm mjölk\" (2:29). Nallen dricker bara, med sina ljud. Bara ljudet 2:29–2:36 är bytt, bilden och resten av ljudet är som förut. Rättat 2/1: 1:36–2:15 syns brons spegling bara i vattnet, förut låg den också över sanden och den röda marken, resten av filmen är som förut)"
+  "render": "2027-01-02 09:26 (Palmen vid sjön som skymde katedralen (4:38) är borttagen, så katedralen syns fritt. Musiken är sänkt 4 dB i hela filmen. Sedan tidigare i dag: sjön ligger på marken, och katedralen står på torget utanför nallens fönster. Rättat i kväll 1/1: 4:47 nallen hade fel storlek i bussfönstret i en enda bildruta, resten av filmen är som förut. Nytt 2/1: Malin säger inte längre \"Nallen dricker varm mjölk\" (2:29). Nallen dricker bara, med sina ljud. Bara ljudet 2:29–2:36 är bytt, bilden och resten av ljudet är som förut. Rättat 2/1: 1:36–2:15 syns brons spegling bara i vattnet, förut låg den också över sanden och den röda marken, resten av filmen är som förut)",
+  "fixedAt": 1798902708610
  }
 }
