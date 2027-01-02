@@ -1,14 +1,6 @@
 {
- "at": 1798872630,
+ "at": 1798872646,
  "jobb": [
-  {
-   "text": "koll.py",
-   "vad": "render",
-   "koad": 1798872284,
-   "start": 1798872299,
-   "slut": 1798872330,
-   "kod": 0
-  },
   {
    "text": "koll.py",
    "vad": "render",
@@ -125,7 +117,9 @@
    "text": "avsnitt/135-bussen-till-rom/film/avsnitt-135-forhandsvisning.mp4",
    "vad": "förhandsvideo",
    "koad": 1798872629,
-   "start": 1798872629
+   "start": 1798872629,
+   "slut": 1798872646,
+   "kod": 0
   }
  ]
 }
