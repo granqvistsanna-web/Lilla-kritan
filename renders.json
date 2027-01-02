@@ -1,14 +1,6 @@
 {
- "at": 1798875492,
+ "at": 1798875500,
  "jobb": [
-  {
-   "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-130-en-snabb.mp4",
-   "vad": "förhandsvideo",
-   "koad": 1798874128,
-   "start": 1798874128,
-   "slut": 1798874161,
-   "kod": 0
-  },
   {
    "text": "produktion/kritans-resa/nalle-flow/film/avsnitt-128-en-snabb.mp4",
    "vad": "förhandsvideo",
@@ -131,7 +123,9 @@
    "text": "produktion/da2/dinon-och-flygdinon",
    "vad": "render",
    "koad": 1798875371,
-   "start": 1798875476
+   "start": 1798875476,
+   "slut": 1798875499,
+   "kod": 0
   },
   {
    "text": "produktion/kritans-resa/nalle-flow/film",
