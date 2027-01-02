@@ -1,14 +1,6 @@
 {
- "at": 1798898672,
+ "at": 1798898746,
  "jobb": [
-  {
-   "text": "produktion/youtube/mix/stader-mix/spel.sh",
-   "vad": "render",
-   "koad": 1798882291,
-   "start": 1798882292,
-   "slut": 1798882292,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/stader-mix/spel.sh",
    "vad": "render",
@@ -131,7 +123,9 @@
    "text": "produktion/kritans-resa/nalle-flow",
    "vad": "render",
    "koad": 1798898669,
-   "start": 1798898670
+   "start": 1798898670,
+   "slut": 1798898745,
+   "kod": 0
   }
  ]
 }
