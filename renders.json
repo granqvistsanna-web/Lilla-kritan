@@ -1,14 +1,6 @@
 {
- "at": 1798878773,
+ "at": 1798878870,
  "jobb": [
-  {
-   "text": "avsnitt/131-bussen-till-brasilia/film/avsnitt-131-forhandsvisning.mp4",
-   "vad": "render",
-   "koad": 1798877631,
-   "start": 1798878112,
-   "slut": 1798878242,
-   "kod": 0
-  },
   {
    "text": "produktion/youtube/mix/lander-mix/karta/film/prov-indien.mp4",
    "vad": "förhandsvideo",
@@ -131,7 +123,9 @@
    "text": "produktion/youtube/pussel/pussel-prov.py",
    "vad": "render",
    "koad": 1798878697,
-   "start": 1798878772
+   "start": 1798878772,
+   "slut": 1798878869,
+   "kod": 0
   },
   {
    "text": "produktion/youtube/mix/lander-mix/karta",
