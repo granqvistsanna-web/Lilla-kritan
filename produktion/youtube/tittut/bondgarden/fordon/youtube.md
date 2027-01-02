@@ -1,14 +1,14 @@
 # YouTube – 121 Tittut med fordonen i sandlådan
 
-**Schemalagd på YouTube 20 jan 2027 kl. 12:00:** https://youtu.be/CPaMtvIvQTY (uppladdad 2026-12-24).
+**Schemalagd på YouTube 20 jan 2027 kl. 12:00:** https://youtu.be/TFslGQ4CxyY (den rättade filmen, uppladdad 2027-01-02). Den äldre versionen från 2026-12-24 (https://youtu.be/CPaMtvIvQTY) är privat och går inte ut.
 
-**Titel, text och miniatyr godkända av Sanna 2026-12-24.**
+**Titel och text godkända av Sanna 2026-12-24** (kapitlen ommätta 2027-01-02).
 
-Kanal: **lilla kritan**. Fil: `fframes/film/fordon.mp4` (2:33, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png`. Ställ in **Ja, det är gjort för barn**.
+Kanal: **lilla kritan**. Fil: `fframes/film/avsnitt-121-qa2.mp4` (2:40, 1920×1080). Miniatyr: `thumbnail/miniatyr-strimma.png` (den rättade filmens färger, blågrön grävskopa, godkänd av Sanna 2027-01-02). Ställ in **Ja, det är gjort för barn**.
 
 Tittut med träfordon i stället för djur: grävskopan, lastbilen och traktorn gömmer sig i sandlådan. Inte `fordon.mp4` i mappens rot, den är äldre.
 
-Kapitlen är uppmätta med whisper på slutfilmen 2026-12-23, minst 10 s per kapitel och det första på 0:00. Ändras filmen: mät om.
+Kapitlen är uppmätta med whisper på den rättade filmen 2027-01-02, minst 10 s per kapitel och det första på 0:00. Ändras filmen: mät om.
 
 **Krediten för `klonk-1` (CC BY 4.0) måste stå i beskrivningen.** Övriga ljud och musiken kräver ingen kredit.
 
@@ -28,13 +28,13 @@ Borta! … Tittut! Grävskopan, lastbilen och traktorn gömmer sig, en i taget. 
 Tittut för de minsta, ungefär 1–3 år: samma rytm om och om igen, borta – paus – tittut, så att barnet vet vad som ska hända och kan säga det själv.
 
 0:00 Tittut i sandlådan
-0:11 Det här är grävskopan!
+0:11 Där är grävskopan!
 0:27 Bakom sandhögen?
-0:44 Det här är lastbilen!
-0:57 I hinken?
-1:19 Där är traktorn!
-1:35 Var är traktorn?
-1:51 Bakom klossarna!
+0:45 Där är lastbilen!
+1:00 I hinken?
+1:21 Där är traktorn!
+1:36 Är den i hinken?
+1:52 Bakom klossarna!
 2:05 Så nära!
 2:16 Traktorn, grävskopan och lastbilen – hej då!
 

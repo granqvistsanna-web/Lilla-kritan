@@ -44,3 +44,15 @@ Sanna: *"Upload ABC T, X and Ä"*. Filmerna är de med lägre bakgrundsmusik (0,
 - X och Ä har var sin kreditrad för ett CC BY-ljud sist i beskrivningen.
 - Paketen: `uppladdning-2027-01-02/serve/abc-{t,x,ae}-sv.json`, byggda med `gor.py`.
 
+## Omgång 3: 121 Tittut med fordonen, bytet
+
+Sanna: *"Swap 121"*. Den rättade filmen (`121-ny`, `avsnitt-121-qa2.mp4`, 2:40) har tagit platsen 20 jan kl. 12:00 på Lilla Kritan.
+
+| Film | Läge | Länk |
+|---|---|---|
+| 121 rättad (2:40) | schemalagd 20 jan 12:00 | https://youtu.be/TFslGQ4CxyY |
+| 121 äldre (2:34, från 24/12) | privat, går inte ut, inte raderad | https://youtu.be/CPaMtvIvQTY |
+
+- Samma titel, beskrivning, taggar och spellistor som förut. Bara kapiteltiderna är nya, mätta på den rättade filmen, för den är 7 s längre.
+- **Ny miniatyr**, samma upplägg men i den rättade filmens färger (blågrön grävskopa i stället för gul). Sanna: *"Use new thumbnail"*. Inlagd i Studio 2/1.
+- Fordon-mixen (utkast 4) har fortfarande den äldre versionen.
