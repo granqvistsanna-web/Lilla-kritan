@@ -1,8 +1,8 @@
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/aker-loop.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/buss-1.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/buss-3.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/andas.mp4
-klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/produktion/kritans-resa/nalle-flow/klipp/720/slut-tur-mjuk.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/rest-138-198030/produktion/kritans-resa/nalle-flow/klipp/720/aker-loop.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/rest-138-198030/produktion/kritans-resa/nalle-flow/klipp/720/buss-1.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/rest-138-198030/produktion/kritans-resa/nalle-flow/klipp/720/buss-3.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/rest-138-198030/produktion/kritans-resa/nalle-flow/klipp/720/andas.mp4
+klipp 1280 720 /Users/sannagranqvist/Documents/Lilla-kritan/.claude/worktrees/rest-138-198030/produktion/kritans-resa/nalle-flow/klipp/720/slut-tur-mjuk.mp4
 ruta 0
 nalle 0 9 1.00000 2.00000 -370.00000 190.92700 2.47800 0 413.04800 1083.00700 0 0 0
 ruta 0

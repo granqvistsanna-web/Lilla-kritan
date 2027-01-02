@@ -1,7 +1,6 @@
-"""Ljudet till 138 Bussen till Australien: Malin och effekterna ur manus.md, tiderna ur plattor/australien-*.txt (rendera-australien.sh tider). Som bygg-polen.py.
-Bara stoppen som är byggda (koalan, den rosa sjön, näbbdjuret, kängurun). Från nalle-flow/, provet med de fyra efter varandra: python3 ljud/bygg-australien.py film/australien-prov.mp4 [snabb]
-När vägen in, fikan och slutet finns: egen gren i bygg-gard.py ur STOPP, som de andra resorna. Nallens nivåer: verktyg/nalleljud.json."""
-import re,sys,glob,os,json,subprocess,numpy as np
+"""Ljudet till 138 Bussen till Australien: Malin och effekterna ur manus.md, tiderna ur plattor/ (rendera-australien.sh tider). Som bygg-polen.py.
+Hela filmen, från nalle-flow/: AVSNITT=australien python3 ljud/bygg-gard.py ljud/australien-mix.wav <melodi> <nivå> (satt-ihop-australien.sh). Nallens nivåer: verktyg/nalleljud.json."""
+import re,glob,os,json
 R='../../..'; A=R+'/avsnitt/138-bussen-till-australien'; ro=R+'/assets/ljud/roster/bussen-till-australien/'; ef=R+'/assets/ljud/effekter/'
 L={a.lstrip('R').lower().lstrip('0'):float(b) for a,b in re.findall(r'(R\w+): f64 = ([\d.]+)',open('../stopp/src/australien_rader.rs').read())}
 REP={os.path.basename(f).split('-')[0].lstrip('0'):os.path.basename(f)[:-4] for f in glob.glob(ro+'[0-9]*.m4a')}
@@ -21,28 +20,25 @@ STOPP={
   'nabbdjuret':stopp('nabbdjuret',('18','19','22','23'),lambda t:[(t['handl']+.6,'20'),(t['k2']+1.4,'21')],lambda t,e:[(t['kliv']+.1,'prassel-gras/prassel-gras-1',-8),(t['kliv']+.3,'plask/plask-2',-9),(t['kliv']+1.6,'plask/plask-2',-13),(e['19']+.05,'nalle-wow/nalle-wow-2',-8.6),(t['handl']+.15,'plask/plask-2',-8),(t['k2'],'plask/plask-1',-10),(t['k2']+.85,'skaka-vatten/skaka-vatten-1',-9),(e['21']+.05,'nalle-fniss/nalle-fniss-4',-2.7),(e['22']+.1,'nalle-hejda/nalle-hejda-3',-8.4)]),
   'kangurun':stopp('kangurun',('40','41','46','47'),lambda t:[(ungen(t)['m'+k],k) for k in ('42','43','44','45')],lambda t,e:[(t['vem']-1.4,'nalle-ooo/nalle-ooo-3',-11.7),(t['kliv']+.1,'prassel-gras/prassel-gras-1',-4)]+[x for i in range(3) for x in HOPP(t['kliv']+.65+.7*i)]+[(e['41']+.05,'nalle-wow/nalle-wow-1',-15.9)]+HOPP(ungen(t)['hopp'])
       +[(t['harm']+.45,'prassel-tyg/prassel-tyg-1',-14),(t['harm']+1.4,'prassel-tyg/prassel-tyg-1',-14),(ungen(t)['m43']-.75,'nalle-hmm/nalle-hmm-2',-15.5),(ungen(t)['upp']+.1,'mus-pip/mus-pip-6',-13),(e['45']+.1,'nalle-nojd/nalle-nojd-2',-18.2),(e['46']+.1,'nalle-hejda/nalle-hejda-1',-6.3)])}
-if __name__=='__main__':
-    from scipy.signal import butter,sosfiltfilt
-    SR=48000; o=R+'/produktion/ljud-original/047-buss/'; sn='-snabb' if 'snabb' in sys.argv[2:] else ''; db=lambda x:10**(x/20); MEL=(R+'/assets/ljud/musik/kritans-resa/varm/varm-badd-a-lang.m4a',-17.4-4)          # varm natur (README i musikmappen), hela serien 4 dB lägre
-    def las(f,a=0,d=None): g=glob.glob(f'{ef}nallerost-a/*/{os.path.basename(f)}'); return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a)]+(['-t',str(d)] if d else [])+['-i',g[0] if g else f,'-vn','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
-    filmer=[f'film/australien-{d}{sn}.mp4' for d in STOPP]; langd=[float(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip(' ,\n')) for f in filmer]
-    n=int(sum(langd)*SR); T=np.arange(n)/SR; rost,ovr,mel=(np.zeros((n,2)) for _ in range(3))
-    def lagg(ut,x,t,g=0.): x=x*db(g); a=int(t*SR); e=min(n,a+len(x)); ut[a:e]+=x[:e-a]
-    pf,br,t0,lista=[(0,1)],[],0.,[]
-    for (d,s),l in zip(STOPP.items(),langd):
-        for a,f in s['malin']: lagg(rost,las(f'{ro}{f}.m4a'),t0+a); lista.append((t0+a,'MALIN '+f))
-        for a,f,g in s['eff']: lagg(ovr,las(f'{ef}{f}.m4a'),t0+a,g); lista.append((t0+a,'  '+f))
-        pf+=[(t0+3,1),(t0+5,0),(t0+s['tut'],0),(t0+s['tut']+3.2,1)]; br.append(t0+5); t0+=l
-    # bussen: ljud C, som i bygg-gard.py
-    fart=np.interp(T,*zip(*pf)); bp=lambda x,l,h:sosfiltfilt(butter(2,[l,h],'bandpass',fs=SR,output='sos'),x); norm=lambda x:x/np.sqrt((x**2).mean())
-    diesel=norm(bp(las(o+'brum-540398.mp3',1,18).mean(1),65,3200)); vag=norm(bp(las(o+'brum-453419.mp3',10,120).mean(1),110,1800)); luft=bp(las(o+'broms-801435.mp3',1.5).mean(1),300,4500); luft/=abs(luft).max()
-    buss=np.interp(np.cumsum(1+.42*fart)%(len(diesel)-1),np.arange(len(diesel)),diesel)*(.4+.6*fart)*.07+np.resize(vag,n)*fart*.035
-    for a in br: i=int((a-.4)*SR); buss[i:i+len(luft)]+=luft*.24
-    buss=np.repeat(buss[:,None],2,1)*db(-13); m=las(MEL[0]); lagg(mel,np.concatenate([m]*int(np.ceil(n/len(m))))[:n],0,MEL[1])
-    h=480; e=np.sqrt((rost[:n//h*h].mean(1).reshape(-1,h)**2).mean(1)); y=0.; du=np.zeros(len(e))
-    for i,v in enumerate(np.clip((20*np.log10(e+1e-6)+42)/14,0,1)): y+=(v-y)*(.16 if v>y else .018); du[i]=y
-    du=np.interp(np.arange(n),np.arange(len(du))*h,du)[:,None]; mix=rost+ovr+buss*db(-5*du)+mel*db(-2.5*du); k=int(.8*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]; mix[:k]*=np.linspace(0,1,k)[:,None]
-    [print(f'{int(a//60)}:{a%60:05.2f} {f}') for a,f in sorted(lista)]
-    ut=sys.argv[1]; raw=ut+'.f32'; txt=ut+'.txt'; mix.astype(np.float32).tofile(raw); open(txt,'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in filmer)); inn=['ffmpeg','-hide_banner','-nostats','-y','-f','f32le','-ar',str(SR),'-ac','2','-i',raw]
-    q=json.loads(re.findall(r'\{[^{}]*\}',subprocess.run(inn+['-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr)[-1])
-    subprocess.run(inn+['-f','concat','-safe','0','-i',txt,'-map','1:v','-map','0:a','-c:v','copy','-af',f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}:linear=true,aresample={SR},alimiter=limit=0.68:level=false",'-c:a','aac','-b:a','192k','-movflags','+faststart',ut],capture_output=True,check=True); os.remove(raw); os.remove(txt)
+def rader(m):
+    """Malins rader i en del: (tid, nummer) -> (tid, fil). Ingen rad får gå in i nästa"""
+    m=sorted(m); assert all(a+L[k]<=b+.02 for (a,k),(b,_) in zip(m,m[1:])),m; return [(a,REP[k]) for a,k in m]
+V=float(re.search(r'VILA: f64 = ([\d.]+)',open('../stopp/src/australien_vag.rs').read())[1])      # det enda stället där vilan i vägen in står
+VAGEN=rader([(2.2,'1'),(2.2+L['1']+.5,'1b'),(5.9+V,'2'),(11.1+V,'3'),(13.2+V,'4')])      # som bygg-gard.py, V senare efter 01b
+malin=lambda d:VAGEN
+# fikapausen: plattor/fika-australien-tider.txt (fika/src/australien.rs)
+F={a:float(b) for a,b in (x.split() for x in open('plattor/fika-australien-tider.txt'))}; l0,l2=F['liv_0'],F['liv_2']; svar=lambda i,nr:F[f'fraga_{i}']+L[nr]+.45; namn=lambda i,nr:F[f'namn_{i}']+L[nr]+.02
+STOPP['fika']=dict(slut=F['slut'],broms=(.4,2.4),tut=F['tut'],tyst=(2.4,4.4,F['tut']-.5,F['tut']),
+  malin=rader([(F['paus'],'24'),(F['vill'],'25'),(F['kul'],'26'),(F['rit0_0']-.1,'28')]+[(F[f'{a}_{i}'],str(29+3*i+j)) for i in range(3) for j,a in enumerate(('fraga','namn','fakta'))]+[(F['tack'],'38'),(F['aker'],'39')]),
+  eff=[(F['brum'],'nalle-glad/nalle-glad-1',-10.1),(F['klunk'],'slurp/slurp-5',-14),(F['dricker']+L['27']+.1,'nalle-mums/nalle-mums-1',-12.7),(F['ner0'],'prassel-tyg/prassel-tyg-1',-6),(F['upp0'],'prassel-tyg/prassel-tyg-1',-6),(F['tut'],'leksakstut/leksakstut-2',-6),
+       (F['rit0_0']+L['28']+.1,'nalle-ooo/nalle-ooo-1',-16.3),(namn(0,'30'),'nalle-ah/nalle-ah-1',-6.4),(l0+1.15+.55,'landa-mjuk/landa-mjuk-1',-13),(l0+1.15+1.05,'landa-mjuk/landa-mjuk-1',-17),(F['fakta_0']+L['31']+.15,'nalle-fniss/nalle-fniss-4',-2.7),          # kakan tippar över och tillbaka (GULT i fika/src/australien.rs)
+       (svar(1,'32'),'nalle-hmm/nalle-hmm-2',-15.5),(namn(1,'33'),'nalle-ah/nalle-ah-2',-10),(F['fakta_1']+L['34']+.1,'nalle-wow/nalle-wow-2',-8.6),
+       (svar(2,'35'),'nalle-ooo/nalle-ooo-3',-11.7),(namn(2,'36'),'nalle-aaa/nalle-aaa-3',-7.7),(l2+1.,'swoosh/swoosh-1',-17),(F['tack']+L['38']+.1,'nalle-tack/nalle-tack-1',.2)]          # bumerangen lyfter (LYFTER)
+      +[e for i in range(3) for e in ((F[f'rit0_{i}'],f'krita-ritar/krita-ritar-{i+1}',1.6,F[f'rit1_{i}']-F[f'rit0_{i}']),(F[f'fyll_{i}'],'pling/pling-1',-.9),(F[f'pop_{i}'],'pop/pop-2',-3.1))])
+# slutet: plattor/slut-australien.json (../stopp/src/slut_australien.rs)
+Z=json.load(open('plattor/slut-australien.json')); O=Z['ord']
+STOPP['slut']=dict(slut=Z['slut'],broms=(Z['broms'],Z['stopp']),tut=1e6,av=Z['stopp']+.4,tid=Z,
+  malin=rader([(Z['sett'],'48')]+[(t,str(49+i)) for i,t in enumerate(O)]+[(Z[a],n) for a,n in (('framme','56'),('tack','57'),('fin','58'),('da','59'),('plats','60'),('hejda','61'))]),
+  eff=[(t-.25,'pop/pop-2',-6) for t in O]+[(Z['stopp']+.05,'pschhh/pschhh-2',-4),(Z['tut'],'leksakstut/leksakstut-2',-6),(Z['brum'],'nalle-nojd/nalle-nojd-2',-18.2),
+        (Z['nick']+.15,'mus-pip/mus-pip-6',-17),(Z['hejda']+L['61']+.1,'nalle-hejda/nalle-hejda-2',-5.2),(Z['iris']-1.,'../musik/kritans-resa/resa-jingel-f',-9,Z['slut']-Z['iris']+1.)])
+alla=[f for _,f in VAGEN]+[f for s in STOPP.values() for _,f in s['malin']]; assert sorted(alla+[REP['27']])==sorted(REP.values()) and len(alla)==60,(set(alla)^set(REP.values()),len(alla))

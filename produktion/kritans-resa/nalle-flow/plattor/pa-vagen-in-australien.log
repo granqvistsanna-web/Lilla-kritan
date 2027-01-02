@@ -1,0 +1,14 @@
+rendering 555 frames
+WARN  usvgr::parser::filter: Filter 'boil-tuva' cannot be applied to a zero-sized element (its region uses objectBoundingBox units). Skipped.
+frames 56/555 (10%) 1.4s
+frames 111/555 (20%) 1.8s
+frames 167/555 (30%) 2.5s
+frames 222/555 (40%) 2.9s
+frames 278/555 (50%) 3.6s
+frames 333/555 (60%) 4.3s
+frames 389/555 (70%) 4.9s
+frames 444/555 (80%) 7.0s
+frames 500/555 (90%) 10.2s
+frames 555/555 (100%) 14.2s
+wrote film/australien-vagen-in-australien-snabb.mp4 in 14.8s
+film/australien-vagen-in-australien-snabb.mp4 frames 0..555 (0.00s..18.50s) 960x540 in 14.8s

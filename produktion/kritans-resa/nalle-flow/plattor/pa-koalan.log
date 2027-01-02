@@ -1,16 +1,16 @@
 stoppet före: djurets högerkant i fönstret vid start -409 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -662 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1269 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1264 (ska vara < 0)
 rendering 997 frames
-frames 100/997 (10%) 4.8s
-frames 200/997 (20%) 5.5s
-frames 300/997 (30%) 7.5s
-frames 399/997 (40%) 8.3s
-frames 499/997 (50%) 9.1s
-frames 599/997 (60%) 9.8s
-frames 698/997 (70%) 11.2s
-frames 798/997 (80%) 14.0s
-frames 898/997 (90%) 14.9s
-frames 997/997 (100%) 15.8s
-wrote film/australien-koalan-snabb.mp4 in 16.5s
-film/australien-koalan-snabb.mp4 frames 0..997 (0.00s..33.23s) 960x540 in 16.5s
+frames 100/997 (10%) 2.5s
+frames 200/997 (20%) 3.3s
+frames 300/997 (30%) 3.9s
+frames 399/997 (40%) 5.0s
+frames 499/997 (50%) 5.8s
+frames 599/997 (60%) 6.6s
+frames 698/997 (70%) 7.6s
+frames 798/997 (80%) 8.5s
+frames 898/997 (90%) 9.6s
+frames 997/997 (100%) 10.9s
+wrote film/australien-koalan-snabb.mp4 in 11.8s
+film/australien-koalan-snabb.mp4 frames 0..997 (0.00s..33.23s) 960x540 in 11.8s

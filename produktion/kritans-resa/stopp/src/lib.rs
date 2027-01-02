@@ -53,6 +53,7 @@ pub mod australien;
 pub mod australien_matt;
 pub mod australien_rader;
 pub mod australien_vag;
+pub mod slut_australien;
 pub mod polen;
 pub mod sydpolen;
 pub mod polen_matt;

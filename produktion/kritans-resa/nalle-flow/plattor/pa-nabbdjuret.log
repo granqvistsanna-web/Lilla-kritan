@@ -1,16 +1,16 @@
 stoppet före: djurets högerkant i fönstret vid start -409 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -662 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1269 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1264 (ska vara < 0)
 rendering 972 frames
-frames 98/972 (10%) 2.0s
-frames 195/972 (20%) 3.0s
-frames 292/972 (30%) 4.2s
-frames 389/972 (40%) 5.0s
-frames 486/972 (50%) 6.0s
-frames 584/972 (60%) 7.4s
-frames 681/972 (70%) 10.3s
-frames 778/972 (80%) 11.1s
-frames 875/972 (90%) 12.5s
-frames 972/972 (100%) 14.1s
-wrote film/australien-nabbdjuret-snabb.mp4 in 14.7s
-film/australien-nabbdjuret-snabb.mp4 frames 0..972 (0.00s..32.40s) 960x540 in 14.7s
+frames 98/972 (10%) 2.5s
+frames 195/972 (20%) 3.6s
+frames 292/972 (30%) 4.5s
+frames 389/972 (40%) 6.0s
+frames 486/972 (50%) 7.4s
+frames 584/972 (60%) 8.6s
+frames 681/972 (70%) 9.6s
+frames 778/972 (80%) 10.9s
+frames 875/972 (90%) 11.9s
+frames 972/972 (100%) 12.9s
+wrote film/australien-nabbdjuret-snabb.mp4 in 14.1s
+film/australien-nabbdjuret-snabb.mp4 frames 0..972 (0.00s..32.40s) 960x540 in 14.1s

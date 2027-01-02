@@ -1,16 +1,16 @@
 stoppet före: djurets högerkant i fönstret vid start -409 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -662 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1269 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1264 (ska vara < 0)
 rendering 1273 frames
-frames 128/1273 (10%) 4.5s
-frames 255/1273 (20%) 5.3s
-frames 382/1273 (30%) 6.2s
-frames 510/1273 (40%) 7.5s
-frames 637/1273 (50%) 8.6s
-frames 764/1273 (60%) 9.5s
-frames 892/1273 (70%) 10.4s
-frames 1019/1273 (80%) 14.4s
-frames 1146/1273 (90%) 15.4s
-frames 1273/1273 (100%) 16.9s
-wrote film/australien-kangurun-snabb.mp4 in 18.4s
-film/australien-kangurun-snabb.mp4 frames 0..1273 (0.00s..42.43s) 960x540 in 18.4s
+frames 128/1273 (10%) 4.8s
+frames 255/1273 (20%) 6.3s
+frames 382/1273 (30%) 7.9s
+frames 510/1273 (40%) 9.7s
+frames 637/1273 (50%) 12.4s
+frames 764/1273 (60%) 14.8s
+frames 892/1273 (70%) 16.1s
+frames 1019/1273 (80%) 17.2s
+frames 1146/1273 (90%) 18.1s
+frames 1273/1273 (100%) 19.2s
+wrote film/australien-kangurun-snabb.mp4 in 20.0s
+film/australien-kangurun-snabb.mp4 frames 0..1273 (0.00s..42.43s) 960x540 in 20.0s

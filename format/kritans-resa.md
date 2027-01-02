@@ -337,7 +337,7 @@ Fyra djur vid stoppen och tre saker i fikapausen (inte djur). I naturresorna är
 | Rom (135, manus 27/12) | stoppen: svala, fontän, häger, Colosseum · fikapausen: glassen, skotern, pelaren |
 | Oslo (136, manus 27/12) | stoppen: domherre, skepp med drakhuvud, rådjur, hoppbacke · fikapausen: våfflan, tröjan, skidorna. Första stadsresan i snö |
 | Helsingfors (137, manus 27/12) | stoppen: dopping, domkyrkan, utter, isbrytare · fikapausen: pirogen, bastun, bryggan |
-| Australien (138, manus godkänt 27/12) | stoppen: koala, Operahuset, näbbdjur, känguru med unge · fikapausen: kokoskakan, den gula blomman, hålet vid vattnet |
+| Australien (138, manus godkänt 27/12) | stoppen: koala, Operahuset, näbbdjur, känguru med unge · fikapausen: kokoskakan, den gula blomman, bumerangen (ersatte hålet vid vattnet, Sanna 2/1) |
 | Indien (139, manus godkänt 27/12) | stoppen: hjort, Taj Mahal, tiger, påfågel · fikapausen: brödet, trädet med hängande rötter, dammen |
 | Kuba (140, manus godkänt 27/12) | stoppen: sjöko, rosa bil, runda berg, kolibri · fikapausen: bananchipsen, palmen, sjögräset |
 | Polen (141, manus godkänt 30/12) | stoppen: stork, målat hus, visent, drake av metall som sprutar eld · fikapausen: pierogi, papperstuppen, storkboet på en stolpe |

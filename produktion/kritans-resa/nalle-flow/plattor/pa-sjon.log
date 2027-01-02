@@ -1,16 +1,16 @@
 stoppet före: djurets högerkant i fönstret vid start -409 (ska vara < 0)
 stoppet före: djurets högerkant i fönstret vid start -662 (ska vara < 0)
-stoppet före: djurets högerkant i fönstret vid start -1269 (ska vara < 0)
+stoppet före: djurets högerkant i fönstret vid start -1264 (ska vara < 0)
 rendering 1011 frames
-frames 102/1011 (10%) 2.5s
-frames 203/1011 (20%) 3.0s
-frames 304/1011 (30%) 3.5s
-frames 405/1011 (40%) 4.0s
-frames 506/1011 (50%) 4.6s
-frames 607/1011 (60%) 8.1s
-frames 708/1011 (70%) 8.9s
-frames 809/1011 (80%) 9.5s
-frames 910/1011 (90%) 10.9s
-frames 1011/1011 (100%) 12.6s
-wrote film/australien-sjon-snabb.mp4 in 13.4s
-film/australien-sjon-snabb.mp4 frames 0..1011 (0.00s..33.70s) 960x540 in 13.4s
+frames 102/1011 (10%) 1.9s
+frames 203/1011 (20%) 2.6s
+frames 304/1011 (30%) 3.2s
+frames 405/1011 (40%) 4.3s
+frames 506/1011 (50%) 5.9s
+frames 607/1011 (60%) 7.2s
+frames 708/1011 (70%) 8.4s
+frames 809/1011 (80%) 9.7s
+frames 910/1011 (90%) 11.1s
+frames 1011/1011 (100%) 12.5s
+wrote film/australien-sjon-snabb.mp4 in 14.3s
+film/australien-sjon-snabb.mp4 frames 0..1011 (0.00s..33.70s) 960x540 in 14.3s

@@ -67,7 +67,9 @@ pub const LONDON: Plats = Plats { namn: "London", ikon: include_bytes!("../media
 pub const POLEN: Plats = Plats { namn: "Polen", ikon: include_bytes!("../media/slottet-pa-kullen.png"), ikon_hb: 770. / 1494., karta: [0.52, 0.345], skugga: None };
 /// Helsingfors (137): isbrytaren, uppe i Finland (avsnitt/137-bussen-till-helsingfors/intro/bygg.py)
 pub const HELSINGFORS: Plats = Plats { namn: "Helsingfors", ikon: include_bytes!("../media/isbrytare.png"), ikon_hb: 893. / 1400., karta: [0.535, 0.275], skugga: None };
-pub fn plats(namn: &str) -> Plats { match namn { "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "rom" => ROM, "oslo" => OSLO, "london" => LONDON, "polen" => POLEN, "helsingfors" => HELSINGFORS, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
+/// Australien (138): den rosa sjön, dit bussen kommer i slutet (avsnitt/138-bussen-till-australien/intro/bygg.py)
+pub const AUSTRALIEN: Plats = Plats { namn: "Australien", ikon: include_bytes!("../media/rosa-sjon.png"), ikon_hb: 690. / 1488., karta: [0.83, 0.75], skugga: None };
+pub fn plats(namn: &str) -> Plats { match namn { "australien" => AUSTRALIEN, "havet" => HAVET, "isen" => ISEN, "bondgarden" => BONDGARDEN, "djungeln" => DJUNGELN, "floden" => FLODEN, "sydpolen" => SYDPOLEN, "hagen" => HAGEN, "madagaskar" => MADAGASKAR, "washington" => WASHINGTON, "kapstaden" => KAPSTADEN, "rom" => ROM, "oslo" => OSLO, "london" => LONDON, "polen" => POLEN, "helsingfors" => HELSINGFORS, "paris" => PARIS, "berlin" => BERLIN, "brasilia" => BRASILIA, "kopenhamn" => KOPENHAMN, "stockholm" => STOCKHOLM, "tokyo" => TOKYO, _ => SAVANNEN } }
 /// hemma: norra Europa, där bussen står när introt börjar
 const HEMMA: [f32; 2] = [0.535, 0.23];
 

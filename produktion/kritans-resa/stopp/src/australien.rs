@@ -1,7 +1,7 @@
 //! 138 Bussen till Australien: koalan, den rosa sjön, näbbdjuret och kängurun. Som polen.rs: egen plats bredvid, inget i de andra resorna ändras. Sjön utifrån ritas av australien_vag.rs med samma landskap.
 //! Dockorna: avsnitt/138-bussen-till-australien/dockor/bygg.py och prov-poser.py (rörelserna), lagren och måtten: ../klipp-australien.py. Alla mått i fönstrets px (1640 × 923, ca 834 syns). Grader som i SVG: + = medurs.
 //! Nallen sitter över x < 385. x0 = djurets plats i bild, u = hur långt bussen är från stoppet. Skogen, sjön och bäcken hör ihop. Kängurun står i ett eget landskap, för rullgardinen är nere emellan.
-use crate::{australien_matt::*, australien_rader::*, blink, bump, droppe, fonster, gulkrita, kopenhamn::{bild, ringar}, mjuk, paris::{defs, liv_sak, narbild, skugga, stall, vind, Pose}, paris_matt::Bild, paris_vag::glimt, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
+use crate::{australien_matt::*, australien_rader::*, blink, bump, droppe, fonster, gulkrita, kopenhamn::{bild, i_fonstret_av, ringar}, mjuk, paris::{defs, liv_sak, narbild, skugga, stall, vind, Pose}, paris_matt::Bild, paris_vag::glimt, Avsked, Handling, Harmning, Lage, Stopp, StoppFilm, Tider};
 use fframes::{FFramesContext, Svgr};
 use kresa_savann::{Land, Prov};
 use std::f64::consts::{PI, TAU};
@@ -17,8 +17,9 @@ pub fn landet(djur: Djur) -> (Land, f64) { if djur == Kanguru { (RODA, 330.) } e
 pub const MARKEN: f64 = 806.;
 
 /// de ljusa träden längst bort, en rad utan slut. Koordinaterna är bakgrundsbildens, 40 px högre än stoppens (savann-prov: BG_Y)
+/// raden längst bort: bilden slutar 16 px under stammarnas fot, där skuggan och tuvorna ligger (klipp-australien.py: pa_marken)
 pub(crate) fn skogen<'a>(_t: f64, bx: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-    let steg = 538.; let x0 = (-2. * bx).rem_euclid(steg) - steg; let rad: Vec<Svgr<'a>> = (0..6).map(|i| bild(EUKALYPTUS_FJARRAN, x0 + steg * i as f64, 655., 284., false, ctx)).collect();
+    let steg = 538.; let x0 = (-2. * bx).rem_euclid(steg) - steg; let rad: Vec<Svgr<'a>> = (0..6).map(|i| bild(EUKALYPTUS_FJARRAN, x0 + steg * i as f64, 666., 300., false, ctx)).collect();
     fframes::svgr!(<g>{defs()}{rad}</g>)
 }
 fn roda<'a>(_t: f64, _bx: f64, _ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { fframes::svgr!(<g>{defs()}</g>) }
@@ -104,13 +105,28 @@ const HALET: f64 = 1330.;
 /// gömd: så långt ner i gräset. Hoppen: när det första börjar (efter kliv), från hopp till hopp, i luften, längden, höjden (riggens px)
 const GOM: f64 = 240.; const HOPP: [f64; 5] = [0.65, 0.7, 0.58, 180., 95.];
 /// så långt ner ungen är i pungen (riggens px), och när bara öronen syns
-const NERE: f64 = 170.; const ORON: f64 = 96.;
+pub(crate) const NERE: f64 = 170.; pub(crate) const ORON: f64 = 96.;
 
-type Vagsak = (Bild, f64, f64, f64);
+/// kioskens fönster (vänster, topp, höger, disken), och kakfatets mitt, fot och höjd på disken, i delar av kioskens ruta
+const LUCKA: [f64; 4] = [0.178, 0.306, 0.822, 0.650];
+pub(crate) const PA_DISKEN: [f64; 3] = [0.66, 0.672, 0.16];
+/// kiosken där kafékvinnan från 126 säljer kokoskakor (som polen::kiosken). vink: när hon vinkar, en gång. mat: fatet på disken; i återblicken ritas det för sig (slut_australien.rs)
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn kiosken<'a>(id: &str, t: f64, vink: f64, x: f64, y: f64, h: f64, mat: bool, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
+    let w = h * KIOSK.1; if !(-w..1950. + w).contains(&x) { return Svgr::empty(); } let p = |a: f64, b: f64| (x + (a - 0.5) * w, y - (1. - b) * h); let [v, topp, ho, disk] = LUCKA;
+    let k = 0.00074 * h; let (mx, dy) = p(0.35, disk); let ((x0, y0), (x1, _)) = (p(v, topp), p(ho, topp)); let [bx, by, bh] = PA_DISKEN; let (px, py) = p(bx, by);
+    let hon = i_fonstret_av(None, id, if (0. ..6.).contains(&(t - vink)) { t - vink } else { t.rem_euclid(9.) + 1800. }, mx + 126. * k, dy + 235. * k, 1341. * k, true, false, ctx);
+    let fat = if mat { fframes::svgr!(<g><ellipse cx={px} cy={py - 2.} rx={0.42 * bh * h * KAKA_HOG.1} ry={0.012 * h} fill="#7A4A18" opacity="0.35" />{bild(KAKA_HOG, px, py, bh * h, false, ctx)}</g>) } else { Svgr::empty() };
+    fframes::svgr!(<g>{stall(t, KIOSK, x, y, h, false, 0., ctx)}<clipPath id={format!("{id}-lucka")}><rect x={x0} y={y0} width={x1 - x0} height={dy - y0} /></clipPath><g clip-path={format!("url(#{id}-lucka)")}>{hon}</g>{fat}</g>)
+}
+/// kiosken kommer efter koalan, på marken som träden och i samma fart (Sanna 1/1: "improve transition house"; förut dök den upp när kameran gick in i bussen): mitten från koalan, foten, höjden, och när kvinnan vinkar (koalans klocka)
+const KIOSKEN: [f64; 4] = [1340., 802., 410., 29.1];
+
+pub(crate) type Vagsak = (Bild, f64, f64, f64);
 /// det som står vid vägen: x från djurets slutplats, foten, höjden. Högst två djup av träd
-fn vagen(djur: Djur) -> &'static [Vagsak] {
+pub(crate) fn vagen(djur: Djur) -> &'static [Vagsak] {
     match djur {
-        Koala => &[(EUKALYPTUS_1, -1130., 772., 650.), (BUSKE, -760., 796., 120.), (GRAS_REMSA, -420., 818., 62.), (GRAS_REMSA, 420., 820., 62.), (EUKALYPTUS_2, 640., 768., 560.), (BUSKE, 1010., 796., 125.), (EUKALYPTUS_1, 1480., 772., 670.), (GRAS_REMSA, 1840., 818., 62.)],
+        Koala => &[(EUKALYPTUS_2, -3010., 768., 580.), (EUKALYPTUS_1, -2710., 772., 680.), (BUSKE, -2860., 796., 110.), (BLOMSTERBUSKE, -2090., 800., 135.), (BLOMSTERBUSKE, -1790., 804., 160.), (EUKALYPTUS_1, -1130., 772., 650.), (BUSKE, -760., 796., 120.), (EUKALYPTUS_2, -560., 768., 560.), (GRAS_REMSA, -420., 818., 62.), (GRAS_REMSA, 420., 820., 62.), (EUKALYPTUS_2, 640., 768., 560.), (BUSKE, 930., 796., 125.), (GRAS_REMSA, 1960., 818., 62.)],
         Sjo => &[(EUKALYPTUS_2, -1880., 768., 580.), (BUSKE, -1660., 796., 120.), (EUKALYPTUS_1, -1450., 772., 650.), (GRAS_REMSA, 1180., 820., 62.), (EUKALYPTUS_1, 1330., 772., 660.), (BUSKE, 1570., 796., 125.)],
         Nabbdjur => &[(EUKALYPTUS_2, -1180., 566., 420.), (EUKALYPTUS_1, 560., 566., 440.), (BUSKE, 900., 566., 90.), (EUKALYPTUS_2, 1620., 566., 430.), (BUSKE, 1960., 566., 95.)],
         Kanguru => &[(GRAS_GUL_REMSA, -1500., 690., 74.), (TORR_BUSKE, -1050., 742., 140.), (GRAS_GUL_REMSA, -330., 688., 74.), (GRAS_GUL_REMSA, 760., 688., 74.), (TORR_BUSKE, 700., 742., 150.), (RODA_STENAR, 1130., 812., 96.), (GRAS_GUL_REMSA, 1650., 690., 74.), (TORR_BUSKE, 2000., 744., 145.), (RODA_STENAR, -760., 812., 90.)],
@@ -182,13 +198,13 @@ impl StoppFilm {
     /// dockan i riggens px, som pl_docka. `grupp`: lagren som ritas nu (koalans bortre arm och ben ligger bakom stammen). `till`: koalans blad (0–1 uppätet) eller ungens blinkning
     #[allow(clippy::too_many_arguments)]
     fn au_docka<'a>(&self, l: &Lage, p: &Pose, id: &str, grupp: std::ops::Range<usize>, till: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let namn = self.stopp.djur;
+        let namn = self.stopp.djur; let rigg = namn.trim_end_matches("liten");
         let vr = |d: &str| { let g = p.dx(d); format!("translate({:.2} {:.2}) rotate({:.2} {} {})", g[0], g[1], p.g(d), self.rv(&["delar", d, "vridpunkt", "0"]), self.rv(&["delar", d, "vridpunkt", "1"])) };
         let tr = |d: &str| match self.rigg["kopplad"][d].as_str() { Some(f) => format!("{} {}", vr(f), vr(d)), None => vr(d) };
         let lager: Vec<(&str, String)> = self.rigg["lager"].as_array().unwrap().iter().filter_map(|d| d.as_str()).map(|d| (d, tr(d))).collect();
         // ungen syns bara ovanför pungens kant
         let klippt = |d: &str, b: Svgr<'a>| -> Svgr<'a> { if d.trim_start_matches("kant-") == "unge" { fframes::svgr!(<g clip-path={format!("url(#{id}-pung)")}>{b}</g>) } else { b } };
-        let en = |d: &str, tr: &str, filter: &str| -> Svgr<'a> { klippt(d, ctx.get_image(&format!("australien-{namn}-{d}.png")).map(|im| { let r = |i: usize| RUTOR.with(|r| r[namn][d][i].as_f64().unwrap());
+        let en = |d: &str, tr: &str, filter: &str| -> Svgr<'a> { klippt(d, ctx.get_image(&format!("australien-{namn}-{d}.png")).map(|im| { let r = |i: usize| RUTOR.with(|r| r[rigg][d][i].as_f64().unwrap());
             fframes::svgr!(<image href={im.href()} transform={tr.to_string()} x={r(0)} y={r(1)} width={r(2)} height={r(3)} preserveAspectRatio="none" filter={filter.to_string()} />) }).into()) };
         let alla = |i: std::ops::Range<usize>| lager[i].iter().map(|(d, tr)| en(d, tr, "")).collect::<Vec<Svgr<'a>>>();
         let kg = p.dx("pung"); let mut ut: Vec<Svgr<'a>> = vec![fframes::svgr!(<clipPath id={format!("{id}-pung")}><rect x="-200" y="-200" width="1424" height={200. + KANGURU_PUNGKANT[1] + kg[1]} /></clipPath>).into()];
@@ -196,13 +212,17 @@ impl StoppFilm {
         for (d, tr) in &lager[grupp.clone()] { ut.push(en(&format!("kant-{d}"), tr, "")); }
         for i in grupp.clone() { let (d, tr) = &lager[i];
             if i > grupp.start { let mid = format!("{id}{i}"); ut.push(fframes::svgr!(<g><mask id={mid.clone()} maskUnits="userSpaceOnUse" x="-280" y="-280" width="1584" height="1584"><g filter="url(#vitt)">{alla(grupp.start..i)}</g></mask><g mask={format!("url(#{mid})")}>{en(d, tr, "url(#lskugga)")}</g></g>)); }
-            if namn == "koala" && *d == "huvud" { ut.push(blad(tr, till, ctx)); }
+            if namn == "koala" && *d == "huvud" { ut.push(blad(tr, till, ctx)); }          // de små kopiorna äter inte
             ut.push(en(d, tr, "")); if self.rigg["ansikte_pa"].as_str() == Some(*d) { ut.push(self.ansikte(l, tr.clone())); }
             // ungens öga, i kod som de andra
             if *d == "unge" { let [x, y] = KANGURU_UNGOGA; ut.push(klippt("unge", fframes::svgr!(<g transform={tr.clone()}><ellipse cx={x} cy={y} rx="8" ry={(9. * till).max(1.2)} fill="#2B2523" />{if till > 0.5 { fframes::svgr!(<circle cx={x - 2.6} cy={y - 3.4} r="2.6" fill="#FFFFFF" opacity="0.88" />) } else { Svgr::empty() }}</g>))); }
         }
         fframes::svgr!(<g transform={format!("rotate({:.2} {} {})", p.hel, p.kring[0], p.kring[1])}>{ut}</g>)
     }
+
+    /// dockan för sig, i fikan och i slutet (-liten). bl: ögonen öppna 0–1. `grupp` och `till` som au_docka
+    #[allow(clippy::too_many_arguments)]
+    pub fn au_fri<'a>(&self, bl: f64, gul: [f64; 2], p: &Pose, id: &str, grupp: std::ops::Range<usize>, till: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> { self.au_docka(&Lage { bl, lock: 1. - bl, gl: 1., gul, ..Default::default() }, p, &format!("fri-{}{id}", self.stopp.djur), grupp, till, ctx) }
 
     pub(crate) fn au_landskap<'a>(&self, djur: Djur, t: f64, s: f64, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let (tt, x0) = (&self.t, self.lag_x - s); if !(-6500. ..6500.).contains(&x0) { return Svgr::empty(); } let u = x0 - self.stopp.x;
@@ -219,7 +239,8 @@ impl StoppFilm {
                 let (bak, fram) = if syns { (docka("koala", 0..2, 0.), docka("koalaf", 2..7, atit)) } else { (Svgr::empty(), Svgr::empty()) };
                 let [a, fart, y, h] = NARA; let kr = self.stopp.kryp; let nx = a + fart * u.min(kr) + (u - kr).max(0.);          // medan bussen rullar in följer den koalan, så att bara örat syns från början
                 let nara = if !(-900. ..2600.).contains(&nx) { Svgr::empty() } else { fframes::svgr!(<g>{stam(nx, y, STAM, h * STAM.1, h)}</g>) };
-                fframes::svgr!(<g>{vag()}{gren(-22., 34., 300., 1.)}{skugga(x0, 786., 0.9 * w, 1.)}{bak}{stam(x0, 790., STAM_LANG, w, 860.)}{gren(26., 8., 190., -1.)}{stall(t, GRAS_REMSA, x0 - 20., 812., 58., false, 0., ctx)}{fram}{nara}</g>)
+                let [kx, ky, kh, vink] = KIOSKEN;
+                fframes::svgr!(<g>{vag()}{gren(-22., 34., 300., 1.)}{skugga(x0, 786., 0.9 * w, 1.)}{bak}{stam(x0, 790., STAM_LANG, w, 860.)}{gren(26., 8., 190., -1.)}{stall(t, GRAS_REMSA, x0 - 20., 812., 58., false, 0., ctx)}{fram}{kiosken("au-kiosk", t, vink, x0 + kx, ky, kh, true, ctx)}{nara}</g>)
             }
             Sjo => {
                 // en hel sjö med rund strand i båda ändar. Saltet når ner under rutans kant på den här sidan
