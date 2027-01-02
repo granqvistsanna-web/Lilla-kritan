@@ -1,5 +1,5 @@
 {
- "at": 1798899191,
+ "at": 1798899194,
  "jobb": [
   {
    "text": "produktion/youtube/mix/scenmix.sh",
@@ -120,6 +120,11 @@
    "start": 1798898670,
    "slut": 1798898745,
    "kod": 0
+  },
+  {
+   "text": "produktion/kritans-resa/bygg-resor.sh",
+   "vad": "render",
+   "koad": 1798899194
   }
  ]
 }
